@@ -958,3 +958,7 @@ r1553 轮 MEMORY 瘦身：MEMORY 超 32KB(32400B)，将 7 条早期 fullscan-验
 → r1448/r1450/r1451/r1452/r1453/r1454×2/r1455 详块见 ARCHIVE_OPERATOR_DESIGNFLOW_A.md「归档块 · 2026-11-27 r1466 瘦身 · A1」（8 行 verbose 详指针 verbatim 归档：r1448 SimMakefileVCS-001 R2首条 L2.live 11→12 / r1450 DFTTestmaxFlow-001 R2第3条 13→14 / r1451 DrvqaGateNetlist-001 R2第4条 14→15 / r1452 non-Lite R1 静态审视 6 REQ-cand→2 LIVE-REQ+4 NA / r1453 VCSMakefile-001 R2第5条 L2.live→15 EFB bc78411b8 / r1454 non-Lite R1 收口+数据卫生 TODO404→0 全 NA + 3 处误判修正 / r1455 bad-merge d60af59 数据修复+监控. 全文见 daily_A_2026-11-27.md 对应轮次）
 
 → r1408–r1446（含 r1408-r1417 / r1419-r1432 / r1433 / r1436-r1438 / r1440 / r1441 / r1442 / r1446，共 ~30 轮 teeth-guard 监控轮，只读·0 改动·9 项全绿）原文 verbatim 归档见 ARCHIVE_OPERATOR_DESIGNFLOW_A.md「归档块 · 2026-11-27 r1459 瘦身 · A1」
+
+## 归档块 · 2026-11-29 r1647 瘦身 · A1（从 MEMORY 搬迁 r1641 详块原文）
+
+→ r1641 详块见 daily_A_2026-11-29.md §r1641（fullscan 常驻令·真重跑 ssh_eda_search_20261129_043656 + teeth-guard·只读·0 改判分·0 改 case·0 碰别 shard. 04:36:56 setsid 真重跑 fullscan=043656(698 机/20 并行/DONE 04:42:38). summary_stats 刷新 scan_path=043656/mc10 5420→5418/A_pool 3205→3204, scansync OK. A 域 fresh=0(new_sessions_all=0/shard_A_new_mc10=0/shard_A_new_mc5=0, dropped=3 正常 churn). 覆盖窗 ~92min 0 genuine NEW A, 数据源无新料非未扫描. NetCellMap-001 neg_selftest OK(NEG_RC=0+5 neg FAIL 4-distinct{b,e,h,i}). A-pure 池枯竭第 100 次确认. 9 项全绿. A 三线收口不变）
