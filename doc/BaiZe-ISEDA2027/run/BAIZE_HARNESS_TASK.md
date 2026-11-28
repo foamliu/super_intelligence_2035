@@ -1,5 +1,26 @@
 # BAIZE_HARNESS_TASK.md
 
+### 🆕 用户令 · 2026-11-29（**doubao-pro 8-way 复现重跑 · SWE-bench Verified 500**）· ⬜ 待执行
+
+> **目标**：对 11-27 已闭环的 8-way doubao-pro 结果做**可复现性核查**——用**完全相同的** 8 harness / 版本 / 参数 / gw_proxy / 评测协议重跑一遍，产出 run1 vs run2 逐路 Pass% 对比，量化 run-to-run 方差。
+>
+> **8 harness 与版本（与 11-27 令完全一致，不要改）**：cline 3.0.76（`--compaction basic --thinking low`，checkpoint 已关）· codex 0.172.0（Responses API）· opencode v1.19.6（🚫 不升 v2.4）· claude-code 2.1.332 · hermes git.e0dcc39 · pi 1.6.1 · deepseek-harness 0.2.2rc2（SDK 在 `/nas_train/app.e0031982/harness_work/dsh_sdk`）· zhulong(无policy)。模型 = doubao-pro（gw_proxy 9090/9091/9092）。基准 = SWE-bench Verified 500。
+>
+> **执行步骤**：
+> 1. **先自检**（运维令 2026-10-30 + 11-02）：gw_proxy×3 健康（不在则 `launch_doubao_7way.sh` 重启）；0 失控 eval/predict 进程；mem avail 充足。pretrain step 当前 ~6.93s、gate=7.4s，**头寸薄**——predict 阶段务必 nice19+ulimit+OMP≤8，eval 阶段单进程 %cpu>8000% 立即 kill（容器内 `sudo kill -9`/`docker kill`）。
+> 2. **保留 run1 结果（不删！）**：把现有 `harness/swebench_verified_full/predictions_doubao_pro` 重命名为 `predictions_doubao_pro_run1`；现有 `progress_doubao_pro_*.json` 同步加 `_run1` 后缀；run1 的 eval 日志（`logs/evaluation` 下 doubao_pro 相关）一并归档保留。这是复现对比的基准，删了就无法对比。
+> 3. **run2 全量重跑**：`bash harness/launch_doubao_7way.sh` 启动 8-way predict（写入默认 `predictions_doubao_pro`，即 run2）。复用 11-27 令的并行度调度（opencode 跑完后把 zhulong workers 提到 12 复用算力）。8 路全部从零跑，**不要 resume run1 的进度**。
+> 4. **eval run2**：predict 全 8 路完成后 eval（与 run1 同口径：resolved/500）。
+> 5. **对比报告**：在 `gen_report_doubao_pro_7way.py` 基础上产出一份**run1 vs run2 对比 HTML**（落 `reports/report_harness_doubao_pro_8way_repro_zh.html`），含：① 逐路 run1 Pass% / run2 Pass% / Δ（绝对值与百分点）② 逐题 resolved 翻转矩阵（run1✗→run2✓、run1✓→run2✗、两轮均✓、两轮均✗ 计数）③ 复现性结论（哪些路方差大、是否在合理噪声范围内）。报告含版本号列，cline 显示为 zhulong(cline-patched)。
+>
+> **纪律**：
+> - 一次只做一个任务；不碰 MM、不碰其他线。
+> - 🚫 不要修 opencode v2.4 bug、不要 debug 版本问题——版本已固定。
+> - run1 结果是基准，**任何情况下不得覆盖/删除** run1；run2 写入独立的默认 dir，对比报告同时读 run1+run2。
+> - 重跑期间每轮心跳写 `repro run2 进度：<路> <done/total>`；predict 全部完成后心跳写 `repro run2 predict DONE`，eval+报告完成后标 ✅ 闭环。
+> - 护栏沿用运维令 2026-10-30 / 11-02（mem/CPU 自检 + pretrain step≤7.4s 监控）。
+
+
 ### 🆕 用户令 · 2026-11-27（**重启后执行：opencode v1.19.6 + 8-way doubao-pro 评测**）· ✅ 已闭环（02:13 Nov29 全8路 eval + 报告生成 + commit 完成）
 
 > ✅ **闭环结果（2026-11-29 02:13）**：全 8 路 predict + eval DONE。SWE-bench Verified Pass%（resolved/500，doubao-pro，opencode v1.19.6）：
