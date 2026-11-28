@@ -6,7 +6,8 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
-> **当前计数（2026-11-29 03:0x · r292）**：作者 **446** 人（编号最大 **446**）· X 已核验 **173**（本轮 **+1**：`@barret_zoph` 由本人主页 <https://barretzoph.github.io/> `200` / 27,657 B 外链 `twitter.com/barret_zoph` + 代理抓 `x.com/barret_zoph` `200` / 183,541 B，`og:title` = `Barret Zoph (@barret_zoph) on X` ⇒ 双源；`@quocleix` 仅 X 页 `og:title` 单源、本人 2013 主页无 X 外链 ⇒ **待核、不计入已核验**；Sherief Reda 页仅有院系账号 `@brownengin` ⇒ 记「未找到 X」，不猜）· 已发信 **198**（台账 #1–#198；本窗 **+1**：#198 Sherief Reda；今日 **2/12**）· 实质回信 **8 封 / 7 位作者**（≈4.1%；本窗 IMAP 只读再核：INBOX **71** 封，与 00:00 持平；**无新实质回信、无新退信**；退信 **9**、本窗 **+0**）。本轮 **+3**：Sherief Reda（Brown University，DRiLLS 资深作者，A 级 `Sherief_Reda@brown.edu`〔Brown 官方人员页 `200` / 85,375 B 明文〕，X 未找到 ⇒ 已发信 #198）· Barret Zoph（Thinking Machines CTO；前 OpenAI VP Research / Google Brain，NAS 一作，A 级 `barretzoph@gmail.com`〔本人主页 `mailto:` 明文，页面最后更新 2023-02〕，X `@barret_zoph` 双源 ⇒ 仅建档）· Quoc V. Le（Discovery Loop 联合创始人、前 Google Fellow，NAS 末位，本人 2013 斯坦福主页明文 `quoc.leviet@gmail.com`（时效存疑 ⇒ 记 B 级、不发信），X `@quocleix` 单源待核 ⇒ 仅建档）。
+> **当前计数（2026-11-29 06:0x · r294）**：作者 **449** 人（编号最大 **449**）· X 已核验 **173**（本轮 **+0 计入双源核验**：Jure Leskovec `@jure` 与 Rex Ying `@RexYing0923` 均由本人主页外链得出、均单源、未再抓 x.com `og:title` 二次确认 ⇒ 记「可跟踪」、**不计入已核验**；Brucek Khailany 未找到 X）· 已发信 **199**（台账 #1–#199；本窗 **+1**：#199 Rex Ying 中文信；今日 **3/12**）· 实质回信仍 **8 封 / 7 位作者**（≈4.1%；IMAP 只读再核 INBOX **71**，与 03:00 持平；无新实质回信、无新退信；退信 **9**）。本轮 **+3**：Jure Leskovec（Stanford 教授；GraphSAGE / GIN 资深作者；X `@jure` 本人主页外链；主页无 A 级明文邮箱 ⇒ 待跟踪）· **Rex (Zhitao) Ying**（Yale CS 助理教授，GraphSAGE 一作；A 级 `rex.ying@yale.edu`〔Yale 官方页 `200` / 67,522 B 明文〕；X `@RexYing0923` 本人主页外链 ⇒ **已发信 #199**，中文）· Brucek Khailany（NVIDIA Research，NVCell 合作者；NVIDIA 页无明文邮箱、未找到 X ⇒ 仅建档）。
+> **当前计数（上一轮 · 2026-11-29 03:0x · r292）**：作者 **446** 人（编号最大 **446**）· X 已核验 **173**（本轮 **+1**：`@barret_zoph` 由本人主页 <https://barretzoph.github.io/> `200` / 27,657 B 外链 `twitter.com/barret_zoph` + 代理抓 `x.com/barret_zoph` `200` / 183,541 B，`og:title` = `Barret Zoph (@barret_zoph) on X` ⇒ 双源；`@quocleix` 仅 X 页 `og:title` 单源、本人 2013 主页无 X 外链 ⇒ **待核、不计入已核验**；Sherief Reda 页仅有院系账号 `@brownengin` ⇒ 记「未找到 X」，不猜）· 已发信 **198**（台账 #1–#198；本窗 **+1**：#198 Sherief Reda；今日 **2/12**）· 实质回信 **8 封 / 7 位作者**（≈4.1%；本窗 IMAP 只读再核：INBOX **71** 封，与 00:00 持平；**无新实质回信、无新退信**；退信 **9**、本窗 **+0**）。本轮 **+3**：Sherief Reda（Brown University，DRiLLS 资深作者，A 级 `Sherief_Reda@brown.edu`〔Brown 官方人员页 `200` / 85,375 B 明文〕，X 未找到 ⇒ 已发信 #198）· Barret Zoph（Thinking Machines CTO；前 OpenAI VP Research / Google Brain，NAS 一作，A 级 `barretzoph@gmail.com`〔本人主页 `mailto:` 明文，页面最后更新 2023-02〕，X `@barret_zoph` 双源 ⇒ 仅建档）· Quoc V. Le（Discovery Loop 联合创始人、前 Google Fellow，NAS 末位，本人 2013 斯坦福主页明文 `quoc.leviet@gmail.com`（时效存疑 ⇒ 记 B 级、不发信），X `@quocleix` 单源待核 ⇒ 仅建档）。
 > **当前计数（2026-11-28 21:0x · r288）**：作者 **440** 人（编号最大 **440**）· X 已核验 **169**（本轮 **+1**：`@jeffdonahue` 由本人主页外链 `twitter.com/jeffdonahue` + 代理抓 `x.com/jeffdonahue` `200` / 185,727 B，`og:title` = `Jeff Donahue (@jeffdonahue) on X`、bio = `Research Scientist working on Omni (Veo) @DeepMind` ⇒ 双源；Qiang Xu / Mingxuan Yuan 无可核本人 X 外链 ⇒ 记「未找到 X」，不猜）· 已发信 **196**（台账 #1–#196；本窗 **+1**：#196 Qiang Xu；今日 **8/12**）· 实质回信 **8 封 / 7 位作者**（≈4.1%；本窗 IMAP 只读再核：INBOX **71** 封，较 18:00 +1 = ChatGPT 营销订阅；**无新实质回信、无新退信**；退信 **9**、本窗 **+0**）。本轮 **+3**：Qiang Xu（CUHK CSE，Dawn / LLM4EDA 作者，A 级 `qxu@cse.cuhk.edu.hk`〔本人主页反爬明文还原〕，X 未找到 ⇒ 已发信 #196）· Jeff Donahue（Google DeepMind，BigGAN 二作，无 A 级邮箱〔主页 JS 混淆〕，X `@jeffdonahue` 双源 ⇒ 仅建档）· Mingxuan Yuan（华为，LLM4EDA / Dawn 作者，B 级 `yuan.mingxuan@huawei.com`〔论文 contact 单源〕，X 未找到 ⇒ 仅建档）。
 > **当前计数（2026-11-29 00:0x · r290）**：作者 **443** 人（编号最大 **443**）· X 已核验 **172**（本轮 **+3**：`@songhan_mit` 由本人主页 <https://songhan.mit.edu/> 外链 `twitter.com/SongHan_MIT` + 代理抓 `x.com/SongHan_MIT` `og:title` 双源核；`@robrombach` 由 GitHub <https://github.com/rromb> 外链 + `x.com/robrombach` `og:title` 双源核；`@jefrankle` 由本人主页 <https://jfrankle.com/> 外链 + `x.com/jefrankle` `og:title`/bio 双源核（本轮新增 3 人全部定位到可核 X）
 > **当前计数（2026-11-28 18:0x · r286）**：作者 **437** 人（编号最大 **437**）· X 已核验 **168**（本轮 **+0**：Blocklove 个人页仅有 GitHub / Google Scholar / LinkedIn 外链、无 x/twitter；Karri 的 NYU 页与 Hessel 均无可核本人 X ⇒ 一律记「未找到 X」，不猜）· 已发信 **195**（台账 #1–#195；本窗 **+1**：#195 Jason Blocklove；今日 **7/12**）· 实质回信 **8 封 / 7 位作者**（≈4.1%；本窗 IMAP 只读再核：INBOX **70** 封，与 15:00 持平；**无新实质回信、无新退信**；退信 **9**、本窗 **+0**）。本轮 **+3**：Jason Blocklove（NYU Tandon ECE，Chip-Chat 一作，A 级 `jason.blocklove@nyu.edu`〔本人主页 `200` / 41,251 B 明文〕，X 未找到 ⇒ 已发信 #195）· Ramesh Karri（NYU Tandon ECE，硬件安全 / Chip-Chat 资深作者，A 级 `rkarri@nyu.edu`〔NYU 官方人员页 `200` / 147,330 B 明文〕，X 未找到 ⇒ 仅建档）· Matteo Hessel（Google DeepMind，Rainbow 一作，无公开邮箱，X 未找到 ⇒ 仅建档）。
@@ -6270,3 +6271,42 @@
 | X 账号 | **`@quocleix`**（**单源待核**：代理抓 `x.com/quocleix` `200` / 180,818 B，`og:title` = `Quoc Le (@quocleix) on X`、bio = `Co-founder of Discovery Loop. Former Google Fellow.`；本人可核主页无 X 外链 ⇒ 不计入已核验） |
 | 状态 | **仅建档**（无时效可靠的 A 级邮箱；X 可跟踪） |
 | 备注 | 语言=英文(判据=越南姓名族属但机构美国，英文兜底)。NAS 资深作者，对 pretrain 架构选择与 posttrain 的 RL 优化离散结构有参照价值。 |
+
+### 447. Jure Leskovec
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jure Leskovec（斯洛文尼亚姓名族属；机构美国 ⇒ 英文） |
+| 机构 | **Stanford University**（Computer Science 教授；图机器学习 / 图表示学习） |
+| 代表论文 | **Inductive Representation Learning on Large Graphs（GraphSAGE）**（NIPS 2017，末位/资深作者，B 轨 **#480**，arXiv `1706.02216`）· **How Powerful are Graph Neural Networks?（GIN）**（ICLR 2019，末位，arXiv `1810.00826`） |
+| 邮箱 | **未找到 A 级明文**（本人主页 <https://cs.stanford.edu/~jure/> `HTTP 200` / 23,563 B，HTML 内无可直接取的 `mailto:`/明文邮箱；不猜、不编） |
+| 主页 | <https://cs.stanford.edu/~jure/>（`200` / 23,563 B） |
+| X 账号 | **`@jure`**（本人主页外链 `twitter.com/jure`；✅ 已核验来自其主页；单源，未再抓 x.com 二次确认 ⇒ 可跟踪但不计为双源已核） |
+| 状态 | **待跟踪**（有 X；无 A 级明文邮箱 ⇒ 本轮不发信） |
+| 备注 | 语言=英文(判据=斯洛文尼亚姓名族属 + 美国机构)。图表示学习多位奠基作者（GraphSAGE / GIN）的资深作者；对 harness 的「图输入评测 + 未见节点泛化」与 designflow 的「读图题采样预算」有参照价值。 |
+
+### 448. Rex (Zhitao) Ying
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Rex (Zhitao) Ying（拼音姓名族属「Ying」= 中文姓氏；机构美国 Yale ⇒ **姓名族属优先 ⇒ 中文**） |
+| 机构 | **Yale University**（Computer Science 助理教授；PhD Stanford，导师 Jure Leskovec；共同创办 ChronoSense AI） |
+| 代表论文 | **Inductive Representation Learning on Large Graphs（GraphSAGE）**（NIPS 2017，**一作**，B 轨 **#480**，arXiv `1706.02216`）· PinSAGE / GNNExplainer 等图算法作者 |
+| 邮箱 | **A 级** `rex.ying@yale.edu`（Yale 官方个人页 <https://www.cs.yale.edu/homes/ying-rex/> `HTTP 200` / 67,522 B，页内明文邮箱，2026-11-29 06:0x 当场复核） |
+| 主页 | <https://www.cs.yale.edu/homes/ying-rex/>（`200` / 67,522 B；`rexying.github.io` 实测 `404`） |
+| X 账号 | **`@RexYing0923`**（本人主页外链 `twitter.com/RexYing0923`；单源，未再抓 x.com `og:title` 二次确认 ⇒ 可跟踪、**不计入双源已核**） |
+| 状态 | **已发信**（#199，2026-11-29 06:0x 中文信 · GraphSAGE 邻域采样与重尾度数图） |
+| 备注 | 语言=中文(判据=拼音姓名族属「Rex (Zhitao) Ying」+ 华人学者，名字族属优先于机构所在地)。GraphSAGE / PinSAGE 作者，图表示学习与归纳泛化方向；对 harness 图输入评测有直接借鉴价值。 |
+
+### 449. Brucek Khailany
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Brucek Khailany（英文姓名族属；美国 NVIDIA） |
+| 机构 | **NVIDIA Research**（NVCell 合作者；硬件 / EDA 研究） |
+| 代表论文 | **NVCell: Standard Cell Layout in Advanced Technology Nodes with Reinforcement Learning**（2021，合作者，B 轨 **#482**，arXiv `2107.07044`） |
+| 邮箱 | **未找到 A 级明文**（NVIDIA Research 个人页 <https://research.nvidia.com/person/brucek-khailany> `HTTP 200` / 102,718 B，页面以 JS `mailto` 类渲染、无明文邮箱；不猜、不编） |
+| 主页 | <https://research.nvidia.com/person/brucek-khailany>（`200` / 102,718 B） |
+| X 账号 | **未找到 X**（未定位到本人可核账号，不猜 handle） |
+| 状态 | **仅建档**（无 A 级明文邮箱、无 X ⇒ 待后续定位再发信） |
+| 备注 | 语言=英文(判据=英文姓名族属 + 美国机构)。NVCell 合作者，标准单元布局与 DRC 修复方向；对 designflow 布局题的「DRC + 面积」双层判分有参照价值。 |
