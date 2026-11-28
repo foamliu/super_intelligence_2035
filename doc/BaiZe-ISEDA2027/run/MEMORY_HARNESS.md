@@ -51,11 +51,12 @@ WAITING: 0
 
 PHASE:        11-29令 doubao-pro 8-way 复现重跑·run2 predict RUNNING（8路×8worker·06:23启动）
 已完成:       自检PASS·run1保留(predictions+progress+evalJSON+evallogdirs全部_run1后缀)·run2 predict启动(8路nice19/OMP8/PREDICT_WORKERS=8)·launch脚本nice10→19
-当前动作:     run2 predict 进行中·8路全部pending=500/workers=8·gw_proxy×3健康(PID3825139/3825169/3825803)·mem avail1014G·load22/224
+当前动作:     run2 predict 进行中·06:32进度: cline4/codex5/opencode6/pi6/cc7/hermes5/dsh5/zhulong5(均/500)·gw_proxy×3健康(200)·mem avail1013G·load23/224·0失控·pretrain step6.93s≤7.4s
 下一步:       监控run2 predict进度·全8路完成后eval·生成run1vsrun2对比HTML报告(report_harness_doubao_pro_8way_repro_zh.html)
 阻塞:         无
 ERROR_COUNT:  0
  体积: TASK~30KB / MEMORY≈9.5KB
+  🔔 心跳 2026-11-29 06:32: 唤醒自检PASS(gw_proxy×3健康PID3825139/3825169/3825803·port9090/9091/9092均HTTP200·0失控eval/predict进程·8路predict进程CPU0%等待API I/O·mem avail1013G·load23.4/224~10%·pretrain step6.93s≤7.4s✅)·run1完整保留(predictions_doubao_pro_run1:7×500+zhulong499)·run2 predict健康运行(06:23起·8路×8worker·nice19·OMP8·0 error/0 429)·repro run2 进度：cline-patched4/500·codex5/500·opencode6/500·pi6/500·claude-code7/500·hermes5/500·deepseek-harness5/500·zhulong5/500·ETA~15-18h(模型API吞吐瓶颈非worker数·与run1一致)·WAITING=0
   🔔 心跳 2026-11-29 06:25: 11-29令执行中·自检PASS(gw_proxy×3健康·0失控进程·mem avail1015G·load22/224·pretrain step6.93s≤7.4s✅头寸薄)·run1已保留(predictions→_run1+8progress→_run1+8evalJSON→_run1+8evallogdirs→_run1)·run2 predict已启动(06:23·PREDICT_WORKERS=8·nice19·OMP8·8路全部pending=500·cline+cc已出首patch502B)·repro run2 进度：8路刚启动·WAITING=0
   🔔 心跳 2026-11-29 05:01: 唤醒自检PASS(gw_proxy×3健康PID3990243/3990275/3990288·0失控eval进程·0运行中predict/eval作业·mem avail1016G·load24.58/224~11%·2个opencode serve残留低CPU1.7%/0.2%未达8000%kill线·高CPU/RSS进程均为pretrain线未触碰)·git fetch+sync origin(ahead0/behind0·MEMORY/TASK/report无未提交改动)·报告确认存在(report_harness_doubao_pro_7way_swebench_tb_zh.html·7648B)·11-27令全闭环·待运维下一令·WAITING=1
   🔔 心跳 2026-11-29 04:43: 唤醒自检PASS(gw_proxy×3健康PID3990243/3990275/3990288·0失控eval进程·0运行中predict/eval作业·mem avail1021G·load23.31/224~10%·CPU~90%idle)·高CPU/RSS进程均为pretrain线(pt_data_worker~87G×8+pretrain python~21G×8,非本线,未触碰)·git fetch+sync origin(ahead0/behind0·MEMORY/TASK/report无未提交改动)·报告确认存在(report_harness_doubao_pro_7way_swebench_tb_zh.html·7648B)·11-27令全闭环·待运维下一令·WAITING=1
