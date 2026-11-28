@@ -2126,3 +2126,5 @@ ywyc1					case	EDA-Eval-DesignFlow-HybridConnPathRepairProduce-001	2026-11-28 21
 1795846248385_3jwzo	haifengf	hfeg0plg100	30	waveform	case	EDA-Eval-DesignFlow-WvBusTimingAnalyzeProduce-001	2026-11-29 02:42	
 1794713069725_hvt59	yohannw	hfeg0pnd001	30	analog_context	case	EDA-Eval-DesignFlow-ZlProjPathDeriveProduce-001	2026-11-29 03:05	
 1794874841494_838zt	e0046686	hfeg0plg10	21	schematic_netlist	case	EDA-Eval-DesignFlow-MeasureConfigMultiProduce-001	2026-11-29 03:36	
+1795766179614_cct0t	tongfanl	hfeg0plg99	60	analog_context	parked		2026-11-29 03:46	wrong-domain: DDR6 d6vecgen+xrun Verilog sim vector gen debug, verilog:286 dominant = digital verification (A shard), not D
+1795764781808_e0zj7	guangmingz	hfeg0plg97	40	analog_context	claimed		2026-11-29 03:47	
