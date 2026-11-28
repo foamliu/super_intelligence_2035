@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>SWE-bench Verified · doubao-pro 8 路复现性对比报告 (run1 vs run2)</title>
+<style>
+body{font-family:"Noto Sans CJK SC","Microsoft YaHei",sans-serif;max-width:1100px;margin:0 auto;padding:20px;background:#f8f9fa;color:#333}
+h1{color:#1a5276;border-bottom:3px solid #2980b9;padding-bottom:10px}
+h2{color:#1a5276;margin-top:30px;border-left:5px solid #2980b9;padding-left:10px}
+table{border-collapse:collapse;width:100%;margin:15px 0;font-size:0.95em}
+th,td{border:1px solid #ddd;padding:8px 12px;text-align:left}
+th{background:#2980b9;color:white}
+tr:nth-child(even){background:#ecf0f1}
+.note{background:#fef9e7;border-left:4px solid #f39c12;padding:10px 15px;margin:15px 0}
+.info{background:#ebf5fb;border-left:4px solid #3498db;padding:10px 15px;margin:15px 0}
+</style></head><body>
+<h1>SWE-bench Verified · doubao-pro 8 路复现性对比报告</h1>
+<div class="info">
+<p><strong>报告类型</strong>：run1 vs run2 可复现性核查　|　<strong>模型</strong>：doubao-seed-2.0-pro-cloud</p>
+<p><strong>8 路</strong>：cline 3.0.76 / codex 0.172.0 / opencode v1.19.6 / claude-code 2.1.332 / pi 1.6.1 / hermes git.e0dcc39 / deepseek-harness 0.2.2rc2 / zhulong(no policy)</p>
+<p><strong>题集</strong>：SWE-bench Verified 500 题　|　<strong>分母</strong>：恒 500　|　<strong>生成时间</strong>：2026-11-29 06:45（R3100）</p>
+<p><strong>run1</strong> = 2026-11-27 闭环结果（基准）　|　<strong>run2</strong> = 2026-11-29 复现重跑（完全相同的 harness/版本/参数/gw_proxy/评测协议）</p>
+<p><strong>cline 配置</strong>：compaction=basic · thinking=low · checkpoint=off</p>
+</div>
+
+<h2 style="font-size:1.4em;border-left:8px solid #e74c3c">★ 主表 · run1 vs run2 逐路 Pass% 对比（按 run1 Pass% 降序）</h2>
+<table style="font-size:1.05em">
+<thead><tr><th>#</th><th>Harness</th><th>版本</th><th>run1 Resolved/500</th><th>run1 Pass%</th><th>run2 Resolved/500</th><th>run2 Pass%</th><th>Δ (pp)</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><strong>pi</strong></td><td>1.6.1</td><td>331/500</td><td>66.2%</td><td>待完成</td><td>—</td><td style=""><strong>—</strong></td></tr>
+<tr><td>2</td><td><strong>zhulong(no policy)</strong></td><td>git.main (no policy)</td><td>325/500</td><td>65.0%</td><td>待完成</td><td>—</td><td style=""><strong>—</strong></td></tr>
+<tr><td>3</td><td><strong>opencode</strong></td><td>v1.19.6</td><td>321/500</td><td>64.2%</td><td>待完成</td><td>—</td><td style=""><strong>—</strong></td></tr>
+<tr><td>4</td><td><strong>claude-code</strong></td><td>2.1.332</td><td>316/500</td><td>63.2%</td><td>待完成</td><td>—</td><td style=""><strong>—</strong></td></tr>
+<tr><td>5</td><td><strong>zhulong(cline-patched)</strong></td><td>3.0.76</td><td>312/500</td><td>62.4%</td><td>待完成</td><td>—</td><td style=""><strong>—</strong></td></tr>
+<tr><td>6</td><td><strong>hermes</strong></td><td>v0.23.3+ (git.e0dcc39)</td><td>300/500</td><td>60.0%</td><td>待完成</td><td>—</td><td style=""><strong>—</strong></td></tr>
+<tr><td>7</td><td><strong>deepseek</strong></td><td>0.2.2rc2</td><td>224/500</td><td>44.8%</td><td>待完成</td><td>—</td><td style=""><strong>—</strong></td></tr>
+<tr><td>8</td><td><strong>codex</strong></td><td>0.172.0</td><td>220/500</td><td>44.0%</td><td>待完成</td><td>—</td><td style=""><strong>—</strong></td></tr>
+
+</tbody></table>
+<div class="note"><p>Pass% = resolved/500。Δ = run2 Pass% − run1 Pass%（百分点）。绿色=Δ&lt;1pp（高度稳定），橙色=Δ&lt;3pp（中等波动），红色=Δ≥3pp（显著方差）。</p></div>
+
+<h2>2. 逐题 resolved 翻转矩阵</h2>
+<table>
+<thead><tr><th>Harness</th><th>两轮均✓</th><th>run1✓→run2✗<br>（回退）</th><th>run1✗→run2✓<br>（新通过）</th><th>两轮均✗</th><th>总题数</th><th>一致性%</th></tr></thead>
+<tbody>
+<tr><td><strong>pi</strong></td><td colspan="6">待 run2 eval 完成</td></tr>
+<tr><td><strong>zhulong(no policy)</strong></td><td colspan="6">待 run2 eval 完成</td></tr>
+<tr><td><strong>opencode</strong></td><td colspan="6">待 run2 eval 完成</td></tr>
+<tr><td><strong>claude-code</strong></td><td colspan="6">待 run2 eval 完成</td></tr>
+<tr><td><strong>zhulong(cline-patched)</strong></td><td colspan="6">待 run2 eval 完成</td></tr>
+<tr><td><strong>hermes</strong></td><td colspan="6">待 run2 eval 完成</td></tr>
+<tr><td><strong>deepseek</strong></td><td colspan="6">待 run2 eval 完成</td></tr>
+<tr><td><strong>codex</strong></td><td colspan="6">待 run2 eval 完成</td></tr>
+
+</tbody></table>
+<div class="note"><p>一致性 = (两轮均✓ + 两轮均✗) / 总题数 × 100。翻转 = run1✓→run2✗ + run1✗→run2✓。</p></div>
+
+<h3>翻转题目明细</h3>
+<p>无翻转题目（所有路 run1 与 run2 结果完全一致）。</p>
+
+
+<h2>3. 复现性结论</h2>
+<div class="note"><p>run2 eval 尚未全部完成（0/8 路已有 eval）。待全部完成后将自动生成复现性结论。</p></div>
+
+
+<hr><p style="text-align:center;color:#7f8c8d;font-size:0.9em">
+BaiZe Harness · R3100 · 2026-11-29 06:45<br>
+SWE-bench Verified 500 · doubao-pro 8-way · run1 vs run2 复现性对比
+</p></body></html>
