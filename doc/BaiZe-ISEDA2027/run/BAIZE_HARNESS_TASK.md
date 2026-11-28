@@ -1,5 +1,23 @@
 # BAIZE_HARNESS_TASK.md
 
+### 🆕 用户令 · 2026-11-29 07:3x（**先出 run1 单轮报告：一张表带 Pass@1 + token**）· ⬜ 待执行（**优先级高于下方 11-29 复现重跑令的收尾项**）
+
+> **背景**：运维要在论文/汇报里用 run1 的「Pass@1 + token 成本」单表。当前 **Pass@1 已在 `MEMORY_HARNESS.md` L17 固化为 8 路 resolved/500**，但 **token 数字在仓库里一个都没有**（全仓检索：只有 `run_single.py` 的 `USAGE_LOG` 路径定义与 7way 生成器的读取逻辑，无任何实测值）。token 只存在于 `.29` 的运行时产物里 ⇒ **必须由 harness 本线自己采出来并 push 上来**，不要转派给 ops 中继（那是别的线的通道，且 `/tmp` 产物随时可能因 HOME-wipe 消失）。
+
+> **任务（只做这一件，做完立刻 push）**：
+> 1. **取 run1 的 usage（只读）**：从 `harness/swebench_verified_full/predictions_doubao_pro_run1/` 下每路 `{harness}__*.json` 的 `usage` 字段聚合 `input_tokens / output_tokens / total_tokens / n_api_calls`（读法与 `gen_report_doubao_pro_7way.py` L56-66 完全一致）。同时探测 `/tmp/gw_proxy_usage.jsonl` 是否仍在：在 ⇒ 记录当前 `wc -l` 与 mtime（该 sidecar 是所有 run 的原始账本，**请立刻 `cp` 一份到 `/nas_train/app.e0031982/harness_work/gw_proxy_usage_20261129.jsonl` 持久化**，勿只留 `/tmp`）。
+> 2. **核对样本完整性**：每路逐个报 `有 usage 的文件数 / 总文件数 / 有 patch 的文件数`。若 run1 的 prediction 里**没有**固化 usage（`u` 全空），如实写 `BLOCKED: run1 usage 未固化，sidecar 仅覆盖 <时间段>`，**🚫 不许从 sidecar 的全局总量里按比例摊派、🚫 不许用 run2 的 token 顶替、🚫 不许估算**（铁律：取不到就写 BLOCKED）。
+> 3. **出报告**：`reports/report_harness_doubao_pro_8way_run1_zh.html`（中文、自包含、0 script、0 外链）。**要求只有一张主表**，列固定为：
+>    `# | Harness | 版本 | Resolved/500 | Pass@1 | Input tok | Output tok | Total tok | API calls | tok/解题 | 有usage文件数`
+>    按 Pass@1 降序；下附 4 行口径注（① Pass@1 = resolved/500，**分母固定 500 不按有 patch 子集** ② token 来自 prediction JSON 的 `usage`，来源 `/tmp/gw_proxy_usage.jsonl` sidecar ③ 采集时间/commit ④ 缺失项一律写 `BLOCKED: 原因`）。**不新增第二张表、不加图**。
+> 4. **交付落盘**：报告 HTML + 一个 `run1_usage_summary.json`（8 路原始计数，便于复核）+ 本令闭环行写进 `MEMORY_HARNESS.md` 顶部，然后 `git add -- <仅这些路径>` 并 push。commit 前缀 `harness: 11-29令 run1 report ...`。
+>
+> **同时回答一个问题（写进 MEMORY，不用另开活）**：现在计划是 **run1 vs run2 两轮**。若要满足论文口径（≥3 轮报 mean±std + 配对检验），需不需要排 **run3**？请给一句判断 + 若需要，给出 run3 的起跑前置（run2 eval 完成后、同一 repo_commit、连跑时长估算）。**不要自行启动 run3**，等运维确认。
+
+> **纪律**：一次只做这一件；不碰别的线、不改 harness 版本、不动 run1/run2 的任何原始产物（只读）；token 取不到就报 BLOCKED，绝不允许编数。
+
+---
+
 ### 🆕 用户令 · 2026-11-29（**doubao-pro 8-way 复现重跑 · SWE-bench Verified 500**）· ⬜ 待执行
 
 > **目标**：对 11-27 已闭环的 8-way doubao-pro 结果做**可复现性核查**——用**完全相同的** 8 harness / 版本 / 参数 / gw_proxy / 评测协议重跑一遍，产出 run1 vs run2 逐路 Pass% 对比，量化 run-to-run 方差。
