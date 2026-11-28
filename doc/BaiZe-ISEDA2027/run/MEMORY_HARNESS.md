@@ -34,11 +34,12 @@ WAITING: 1
 
 PHASE:        8路eval+报告 ALL DONE✅·任务书已标记闭环·等下一令·WAITING=1
 已完成:       H-B OK·Gate7/7·TB-2.1 7路·glm53 7way·doubao-pro 7way(上一轮)·7-harness升级✅·opencode降级v1.19.6✅·harness脚本归档✅·8way报告生成器加版本列✅(7→8路标签修复commit 4ab377953b)·opencode 0-patch根因修复✅(commit f154c8ba50)·🔧parse_eval路径bug修复✅·全8路predict+eval DONE✅·zhulong eval DONE✅(02:13,resolved=325/failed=162/infra=7)·final 8-way HTML报告生成+commit✅(44f693f090,02:13:34)·harness commits已push到origin/main✅·任务书11-27令标记闭环✅
-当前动作:     唤醒自检PASS(04:43·gw_proxy×3健康PID3990243/3990275/3990288·0失控eval进程·0运行中predict/eval作业·mem avail1021G·load23.31/224~10%·CPU~90%idle·高CPU/RSS进程均为pretrain线pt_data_worker~87G×8未触碰)·git fetch+sync origin(ahead0/behind0)·报告确认存在(report_harness_doubao_pro_7way_swebench_tb_zh.html·7648B)·待运维下一令
+当前动作:     唤醒自检PASS(05:01·gw_proxy×3健康PID3990243/3990275/3990288·0失控eval进程·0运行中predict/eval作业·mem avail1016G·load24.58/224~11%·2个opencode serve残留低CPU1.7%/0.2%未达8000%kill线·高CPU/RSS进程均为pretrain线未触碰)·git fetch+sync origin(ahead0/behind0)·报告确认存在(report_harness_doubao_pro_7way_swebench_tb_zh.html·7648B)·待运维下一令
 下一步:       待运维下一令
 阻塞:         无
 ERROR_COUNT:  0
  体积: TASK~30KB / MEMORY≈8.3KB
+  🔔 心跳 2026-11-29 05:01: 唤醒自检PASS(gw_proxy×3健康PID3990243/3990275/3990288·0失控eval进程·0运行中predict/eval作业·mem avail1016G·load24.58/224~11%·2个opencode serve残留低CPU1.7%/0.2%未达8000%kill线·高CPU/RSS进程均为pretrain线未触碰)·git fetch+sync origin(ahead0/behind0·MEMORY/TASK/report无未提交改动)·报告确认存在(report_harness_doubao_pro_7way_swebench_tb_zh.html·7648B)·11-27令全闭环·待运维下一令·WAITING=1
   🔔 心跳 2026-11-29 04:43: 唤醒自检PASS(gw_proxy×3健康PID3990243/3990275/3990288·0失控eval进程·0运行中predict/eval作业·mem avail1021G·load23.31/224~10%·CPU~90%idle)·高CPU/RSS进程均为pretrain线(pt_data_worker~87G×8+pretrain python~21G×8,非本线,未触碰)·git fetch+sync origin(ahead0/behind0·MEMORY/TASK/report无未提交改动)·报告确认存在(report_harness_doubao_pro_7way_swebench_tb_zh.html·7648B)·11-27令全闭环·待运维下一令·WAITING=1
   🔔 心跳 2026-11-29 04:25: 唤醒自检PASS(gw_proxy×3健康PID3990243/3990275/3990288·0失控eval进程·0运行中predict/eval作业·mem avail1023G·load22.75/224~10%·CPU90.9%idle)·高CPU/RSS进程均为pretrain线(pt_data~87G×8+pretrain_launcher~21G×8,非本线,未触碰)·git fetch+sync origin(ahead0/behind0·MEMORY/TASK/report无未提交改动)·报告确认存在(report_harness_doubao_pro_7way_swebench_tb_zh.html·7648B)·11-27令全闭环·待运维下一令·WAITING=1
   🔔 心跳 2026-11-29 03:50: 唤醒自检PASS(gw_proxy×3健康PID3990243/3990275/3990288·0失控eval进程·mem avail1023G·load22.75/224~10%·CPU88.3%idle·pretrain_launcher140%=1.4核非本线)·git fetch+sync origin(ahead0/behind0·harness无未提交改动)·报告确认存在(report_harness_doubao_pro_7way_swebench_tb_zh.html·7648B)·11-27令全闭环·待运维下一令·WAITING=1
