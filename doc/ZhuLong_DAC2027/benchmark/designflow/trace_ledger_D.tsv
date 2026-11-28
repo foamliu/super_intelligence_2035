@@ -2128,3 +2128,6 @@ ywyc1					case	EDA-Eval-DesignFlow-HybridConnPathRepairProduce-001	2026-11-28 21
 1794874841494_838zt	e0046686	hfeg0plg10	21	schematic_netlist	case	EDA-Eval-DesignFlow-MeasureConfigMultiProduce-001	2026-11-29 03:36	
 1795766179614_cct0t	tongfanl	hfeg0plg99	60	analog_context	parked		2026-11-29 03:46	wrong-domain: DDR6 d6vecgen+xrun Verilog sim vector gen debug, verilog:286 dominant = digital verification (A shard), not D
 1795764781808_e0zj7	guangmingz	hfeg0plg97	40	analog_context	case	EDA-Eval-DesignFlow-VamsCosimModelGen-001	2026-11-29 04:11	
+1795155575225_w0hwk	e0025730	hfhds201	88	schematic_netlist	parked		2026-11-29 04:34	near-duplicate: Step81 run_step_81_py.py (SPICE .inc/.lib path rewriter) == SpPathRewriteProduce-001(ews7x) same user/flow; Step6/Step8 logic in skill scripts not in trace; see deepread
+1789612199179_ji5a2	wellesc	hfeg0plg17	89	schematic_netlist	claimed		2026-11-29 04:29	
+1789525768397_dn20j	wellesc	hfeg0plg17	86	waveform	parked		2026-11-29 04:34	reserved-secondary: wellesc netlist:175+waveview:131; re-claim if ji5a2 parks
