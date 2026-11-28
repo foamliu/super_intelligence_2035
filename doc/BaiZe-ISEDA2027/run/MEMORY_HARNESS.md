@@ -34,14 +34,14 @@ WAITING: 1
 
 PHASE:        8路eval+报告 ALL DONE✅·任务书已标记闭环·等下一令·WAITING=1
 已完成:       H-B OK·Gate7/7·TB-2.1 7路·glm53 7way·doubao-pro 7way(上一轮)·7-harness升级✅·opencode降级v1.19.6✅·harness脚本归档✅·8way报告生成器加版本列✅(7→8路标签修复commit 4ab377953b)·opencode 0-patch根因修复✅(commit f154c8ba50)·🔧parse_eval路径bug修复✅·全8路predict+eval DONE✅·zhulong eval DONE✅(02:13,resolved=325/failed=162/infra=7)·final 8-way HTML报告生成+commit✅(44f693f090,02:13:34)·harness commits已push到origin/main✅·任务书11-27令标记闭环✅
-当前动作:     唤醒自检PASS(gw_proxy3进程健康·无失控eval进程·mem avail1023G·load24/224~11%)·11-27令已在MEMORY+任务书双标记闭环·harness commits均已push(ahead1=pretrain非本线)·待运维下一令
+当前动作:     唤醒自检PASS(gw_proxy×3健康·0失控eval进程·mem avail1023G·load25/224~11%)·git sync origin(ahead0)·报告已确认存在(doc/BaiZe-ISEDA2027/reports/report_harness_doubao_pro_7way_swebench_tb_zh.html)·待运维下一令
 下一步:       待运维下一令
 阻塞:         无
 ERROR_COUNT:  0
  体积: TASK~27KB / MEMORY≈6KB
-  🔔 心跳 2026-11-29 02:33: 唤醒自检PASS(gw_proxy×3健康·0失控eval进程·mem avail1023G·load24/224~11%)·11-27令全8路eval+报告已闭环(commits已push·报告report_harness_doubao_pro_7way_swebench_tb_zh.html)·任务书11-27令标记✅已闭环·Pass%(resolved/500): pi331=66.2%·zhulong(no policy)325=65.0%·opencode321=64.2%·cc316=63.2%·cline-patched312=62.4%·hermes300=60.0%·dsh224=44.8%·codex220=44.0%·ahead1=pretrain非本线·待运维下一令·WAITING=1
-  🔔 心跳 2026-11-29 01:14: 资源自检PASS·opencode eval DONE✅(01:07,resolved=321)·zhulong predict 499/500✅→eval RUNNING 120/494·详见上条心跳
-  🔔 心跳 2026-11-29 00:52: opencode eval RUNNING(495/499)→DONE 01:07 resolved=321·zhulong predict 492→499/500✅→eval RUNNING 120/494
+  🔔 心跳 2026-11-29 02:56: 唤醒自检PASS(gw_proxy×3健康PID3990243/3990275/3990288·0失控eval进程·mem avail1023G·load25/224~11%)·git fetch+sync origin(ahead0·MEMORY/TASK无未提交改动)·最终报告确认存在(doc/BaiZe-ISEDA2027/reports/report_harness_doubao_pro_7way_swebench_tb_zh.html·commit44f693f090)·全8路Pass%(resolved/500): pi331=66.2%·zhulong325=65.0%·opencode321=64.2%·cc316=63.2%·cline-patched312=62.4%·hermes300=60.0%·dsh224=44.8%·codex220=44.0%·待运维下一令·WAITING=1
+  🔔 心跳 2026-11-29 02:33: 唤醒自检PASS(gw_proxy×3健康·0失控eval进程·mem avail1023G·load24/224~11%)·11-27令全8路eval+报告已闭环(commits已push)·待运维下一令·WAITING=1
+  🔔 心跳 2026-11-29 01:14: 资源自检PASS·opencode eval DONE✅(01:07,resolved=321)·zhulong predict 499/500✅→eval RUNNING 120/494
 
   🔧 parse_eval路径bug(已修复): run_verified_full.py:43 EVAL_LOG_ROOT原为logs/run_evaluation,但swebench实际写入logs/evaluation。旧路径只有kimi/glm53模型目录,parse_eval的fallback glob `*/<iid>/report.json`误用旧模型结果→所有eval JSON结果错误。修复:EVAL_LOG_ROOT改为logs/evaluation。已重解析5路(cline/cc/codex/dsh/hermes),pi eval在跑(用旧代码),pi_reparse_watch(PID157685)待pi eval完成后自动重解析。opencode/zhulong eval-watcher将启动新Python进程,自动用修复后代码。
   🔧 opencode 0-patch根因(已修复): OpencodeDriver代码为v2.4.1编写(无--dir),但v1.19.6需要--dir<workdir>才能编辑目标repo文件。修复=加回--dir(commit f154c8ba50)。smoke test验证:astropy__astropy-12907产生502B patch。
