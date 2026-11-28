@@ -1,20 +1,25 @@
 # BAIZE_HARNESS_TASK.md
 
-### 🆕 用户令 · 2026-11-29 07:3x（**先出 run1 单轮报告：一张表带 Pass@1 + token**）· ⬜ 待执行（**优先级高于下方 11-29 复现重跑令的收尾项**）
+### 🆕 用户令 · 2026-11-29 08:0x（**run1 数据完整性核查 → 报 run1 单表（Pass@1 + token）**）· ⬜ 待执行
 
-> **背景**：运维要在论文/汇报里用 run1 的「Pass@1 + token 成本」单表。当前 **Pass@1 已在 `MEMORY_HARNESS.md` L17 固化为 8 路 resolved/500**，但 **token 数字在仓库里一个都没有**（全仓检索：只有 `run_single.py` 的 `USAGE_LOG` 路径定义与 7way 生成器的读取逻辑，无任何实测值）。token 只存在于 `.29` 的运行时产物里 ⇒ **必须由 harness 本线自己采出来并 push 上来**，不要转派给 ops 中继（那是别的线的通道，且 `/tmp` 产物随时可能因 HOME-wipe 消失）。
-
-> **任务（只做这一件，做完立刻 push）**：
-> 1. **取 run1 的 usage（只读）**：从 `harness/swebench_verified_full/predictions_doubao_pro_run1/` 下每路 `{harness}__*.json` 的 `usage` 字段聚合 `input_tokens / output_tokens / total_tokens / n_api_calls`（读法与 `gen_report_doubao_pro_7way.py` L56-66 完全一致）。同时探测 `/tmp/gw_proxy_usage.jsonl` 是否仍在：在 ⇒ 记录当前 `wc -l` 与 mtime（该 sidecar 是所有 run 的原始账本，**请立刻 `cp` 一份到 `/nas_train/app.e0031982/harness_work/gw_proxy_usage_20261129.jsonl` 持久化**，勿只留 `/tmp`）。
-> 2. **核对样本完整性**：每路逐个报 `有 usage 的文件数 / 总文件数 / 有 patch 的文件数`。若 run1 的 prediction 里**没有**固化 usage（`u` 全空），如实写 `BLOCKED: run1 usage 未固化，sidecar 仅覆盖 <时间段>`，**🚫 不许从 sidecar 的全局总量里按比例摊派、🚫 不许用 run2 的 token 顶替、🚫 不许估算**（铁律：取不到就写 BLOCKED）。
-> 3. **出报告**：`reports/report_harness_doubao_pro_8way_run1_zh.html`（中文、自包含、0 script、0 外链）。**要求只有一张主表**，列固定为：
->    `# | Harness | 版本 | Resolved/500 | Pass@1 | Input tok | Output tok | Total tok | API calls | tok/解题 | 有usage文件数`
->    按 Pass@1 降序；下附 4 行口径注（① Pass@1 = resolved/500，**分母固定 500 不按有 patch 子集** ② token 来自 prediction JSON 的 `usage`，来源 `/tmp/gw_proxy_usage.jsonl` sidecar ③ 采集时间/commit ④ 缺失项一律写 `BLOCKED: 原因`）。**不新增第二张表、不加图**。
-> 4. **交付落盘**：报告 HTML + 一个 `run1_usage_summary.json`（8 路原始计数，便于复核）+ 本令闭环行写进 `MEMORY_HARNESS.md` 顶部，然后 `git add -- <仅这些路径>` 并 push。commit 前缀 `harness: 11-29令 run1 report ...`。
+> **运维的直接关切**：担心 r2 启动时把 r1 结果删了。请先用硬证据回答「r1 是否完好」，再出报告。**先核查、后出表，两件事分开做，核查结论先 push 一次。**
 >
-> **同时回答一个问题（写进 MEMORY，不用另开活）**：现在计划是 **run1 vs run2 两轮**。若要满足论文口径（≥3 轮报 mean±std + 配对检验），需不需要排 **run3**？请给一句判断 + 若需要，给出 run3 的起跑前置（run2 eval 完成后、同一 repo_commit、连跑时长估算）。**不要自行启动 run3**，等运维确认。
-
-> **纪律**：一次只做这一件；不碰别的线、不改 harness 版本、不动 run1/run2 的任何原始产物（只读）；token 取不到就报 BLOCKED，绝不允许编数。
+> **第一步：r1 完整性核查（只读，先做，结论立刻写 MEMORY 并 push）**
+> 逐项给出「命令 + 输出原文 + 判定」，不许只写「已核验」：
+> 1. `predictions_doubao_pro_run1/` 存在性 + 每路文件数（`ls | wc -l`，逐路列）；与 11-27 基线应有数量对账（7 路 500 + zhulong 499）。
+> 2. 8 路 run1 eval JSON（`eval_doubao_pro_{harness}_run1.json`）逐个 `ls -l` + 内容里的 `resolved` 条数，与 **11-27 基线值逐个对账**：pi331 / zhulong325 / opencode321 / cc316 / cline312 / hermes300 / dsh224 / codex220。任何一路不等即报 🔴。
+> 3. 8 路 `progress_doubao_pro_*_run1.json`、8 个 eval log dir（`logs/evaluation` 下 `*_run1`）是否在。
+> 4. **r1 的 git 侧备份**：`reports/report_harness_doubao_pro_7way_swebench_tb_zh.html`（commit `44f693f090`）仍在库内、内容含 8 路 Pass% 与 token 列 ⇒ 这是 r1 结果的**独立于 .29 的落盘证据**，请确认它未被改。
+> 5. 若发现任何一路 r1 缺失/被覆盖 ⇒ **立即停止一切后续动作**，写 `🔴 r1 DAMAGED: <哪一路 / 证据 / 能否从 git 或 report JSON 重建>`，并评估可恢复性（`predictions_doubao_pro_run1` 是否还有快照、eval JSON 是否能从 `logs/evaluation` 重解析）。
+>
+> **第二步：run1 单表报告（核查通过后再做）**
+> 6. **token 来源**：11-27 发布的 `report_harness_doubao_pro_7way_swebench_tb_zh.html` 内已含 token 列（api calls / input / output 量级），**先用它 + run1 prediction JSON 的 `usage` 字段交叉核对**；两者口径若不一致，以能追到 `predictions_doubao_pro_run1/*.json` 的 `usage` 为准，并说明差异。凡取不到的格子写 `BLOCKED: 原因`，**🚫 不许估算、🚫 不许用 run2 的 token 顶替**。
+> 7. 产出 `reports/report_harness_doubao_pro_8way_run1_zh.html`（中文/自包含/0 script/0 外链），**只要一张主表**：
+>    `# | Harness | 版本 | Resolved/500 | Pass@1 | Input tok | Output tok | Total tok | API calls | tok/解题`
+>    按 Pass@1 降序 + 4 行口径注（分母固定 500 / token 来源与覆盖范围 / 采集时间与 commit / BLOCKED 说明）。**不加第二张表、不加图。**
+> 8. 同批落 `run1_usage_summary.json`（8 路原始计数）便于复核；`git add -- <仅上列路径>`，commit 前缀 `harness: 11-29令 r1 intact + run1 report ...`。
+>
+> **纪律**：r1 与 r2 的任何原始产物一律只读，不得再改名/删除；核查与出表都**以证据为准**，有疑点直接报 🔴 并停手，不要自行修补。
 
 ---
 
