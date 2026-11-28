@@ -1412,4 +1412,4 @@ gu7pf					case	CalibreOverlapArea-001	2026-11-28 09:01
 1794983929216_w4hlp	jcgu	hfeg0pin003	231	physical_verify	parked		2026-11-29 00:34	porting_flow GUI launcher iteration; no deterministic deliverable; GUI script hard to check
 1795092542726_o1hsg	ziyuny	hfeg0pnd001	229	layout_aether	case	WlAdjacentSkillDocGen-001	2026-11-29 01:05	
 1795500291442_v1qr3.messages.json					case	EDA-Eval-DesignFlow-AetherIpPkgCommentXlate-001	2026-11-29 02:09	
-1795773073934_6z0ga.messages.json	xxchen	hfeg0plg56	792	physical_verify	claimed		2026-11-29 02:33	
+1795773073934_6z0ga.messages.json	xxchen	hfeg0plg56	792	physical_verify	parked		2026-11-29 02:49	judgment-heavy 95-issue code-review refactor; no pre-refactor code/git on disk (only post-refactor); apply-fixes-via-revert feasible but anti-hardcode weak (A/B share codebase structure => hardcoded patches bypass report-reading); verify/triage incompatible with deliverable-as-script+hidden-B. Parked as structurally hard to cast with strong anti-hardcode; revisit only with a genuinely different B-codebase or a 2-round revert effort.
