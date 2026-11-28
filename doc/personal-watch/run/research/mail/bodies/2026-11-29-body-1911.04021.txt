@@ -1,0 +1,18 @@
+Dear Professor Reda,
+
+I am Yang Liu, a researcher working on LLM agents; you can find my work at https://foamliu.github.io/.
+
+I have been revisiting DRiLLS while building an evaluation where an agent must pick synthesis transformations under a timing constraint. Your A2C formulation on the EPFL benchmark suite—minimizing area subject to timing—is the cleanest testbed we found for separating search quality from tool noise.
+
+Three details would change how we log our own runs:
+
+1. What does the agent actually observe when the AIG changes size across steps: raw node/gate counts, or a fixed-size graph embedding?
+2. How is the timing constraint enforced during exploration—masking infeasible actions, or a penalty the critic learns?
+3. When a policy trained on one EPFL family meets an unseen design, what degrades first: the value estimate, or the action distribution over synthesis scripts?
+
+Any pointer would help us attribute a failure to search rather than to ABC version drift.
+
+Thank you for your time.
+
+Best regards,
+Yang Liu

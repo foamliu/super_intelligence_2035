@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-11-29 03:0x · r292）**：作者 **446** 人（编号最大 **446**）· X 已核验 **173**（本轮 **+1**：`@barret_zoph` 由本人主页 <https://barretzoph.github.io/> `200` / 27,657 B 外链 `twitter.com/barret_zoph` + 代理抓 `x.com/barret_zoph` `200` / 183,541 B，`og:title` = `Barret Zoph (@barret_zoph) on X` ⇒ 双源；`@quocleix` 仅 X 页 `og:title` 单源、本人 2013 主页无 X 外链 ⇒ **待核、不计入已核验**；Sherief Reda 页仅有院系账号 `@brownengin` ⇒ 记「未找到 X」，不猜）· 已发信 **198**（台账 #1–#198；本窗 **+1**：#198 Sherief Reda；今日 **2/12**）· 实质回信 **8 封 / 7 位作者**（≈4.1%；本窗 IMAP 只读再核：INBOX **71** 封，与 00:00 持平；**无新实质回信、无新退信**；退信 **9**、本窗 **+0**）。本轮 **+3**：Sherief Reda（Brown University，DRiLLS 资深作者，A 级 `Sherief_Reda@brown.edu`〔Brown 官方人员页 `200` / 85,375 B 明文〕，X 未找到 ⇒ 已发信 #198）· Barret Zoph（Thinking Machines CTO；前 OpenAI VP Research / Google Brain，NAS 一作，A 级 `barretzoph@gmail.com`〔本人主页 `mailto:` 明文，页面最后更新 2023-02〕，X `@barret_zoph` 双源 ⇒ 仅建档）· Quoc V. Le（Discovery Loop 联合创始人、前 Google Fellow，NAS 末位，本人 2013 斯坦福主页明文 `quoc.leviet@gmail.com`（时效存疑 ⇒ 记 B 级、不发信），X `@quocleix` 单源待核 ⇒ 仅建档）。
 > **当前计数（2026-11-28 21:0x · r288）**：作者 **440** 人（编号最大 **440**）· X 已核验 **169**（本轮 **+1**：`@jeffdonahue` 由本人主页外链 `twitter.com/jeffdonahue` + 代理抓 `x.com/jeffdonahue` `200` / 185,727 B，`og:title` = `Jeff Donahue (@jeffdonahue) on X`、bio = `Research Scientist working on Omni (Veo) @DeepMind` ⇒ 双源；Qiang Xu / Mingxuan Yuan 无可核本人 X 外链 ⇒ 记「未找到 X」，不猜）· 已发信 **196**（台账 #1–#196；本窗 **+1**：#196 Qiang Xu；今日 **8/12**）· 实质回信 **8 封 / 7 位作者**（≈4.1%；本窗 IMAP 只读再核：INBOX **71** 封，较 18:00 +1 = ChatGPT 营销订阅；**无新实质回信、无新退信**；退信 **9**、本窗 **+0**）。本轮 **+3**：Qiang Xu（CUHK CSE，Dawn / LLM4EDA 作者，A 级 `qxu@cse.cuhk.edu.hk`〔本人主页反爬明文还原〕，X 未找到 ⇒ 已发信 #196）· Jeff Donahue（Google DeepMind，BigGAN 二作，无 A 级邮箱〔主页 JS 混淆〕，X `@jeffdonahue` 双源 ⇒ 仅建档）· Mingxuan Yuan（华为，LLM4EDA / Dawn 作者，B 级 `yuan.mingxuan@huawei.com`〔论文 contact 单源〕，X 未找到 ⇒ 仅建档）。
 > **当前计数（2026-11-29 00:0x · r290）**：作者 **443** 人（编号最大 **443**）· X 已核验 **172**（本轮 **+3**：`@songhan_mit` 由本人主页 <https://songhan.mit.edu/> 外链 `twitter.com/SongHan_MIT` + 代理抓 `x.com/SongHan_MIT` `og:title` 双源核；`@robrombach` 由 GitHub <https://github.com/rromb> 外链 + `x.com/robrombach` `og:title` 双源核；`@jefrankle` 由本人主页 <https://jfrankle.com/> 外链 + `x.com/jefrankle` `og:title`/bio 双源核（本轮新增 3 人全部定位到可核 X）
 > **当前计数（2026-11-28 18:0x · r286）**：作者 **437** 人（编号最大 **437**）· X 已核验 **168**（本轮 **+0**：Blocklove 个人页仅有 GitHub / Google Scholar / LinkedIn 外链、无 x/twitter；Karri 的 NYU 页与 Hessel 均无可核本人 X ⇒ 一律记「未找到 X」，不猜）· 已发信 **195**（台账 #1–#195；本窗 **+1**：#195 Jason Blocklove；今日 **7/12**）· 实质回信 **8 封 / 7 位作者**（≈4.1%；本窗 IMAP 只读再核：INBOX **70** 封，与 15:00 持平；**无新实质回信、无新退信**；退信 **9**、本窗 **+0**）。本轮 **+3**：Jason Blocklove（NYU Tandon ECE，Chip-Chat 一作，A 级 `jason.blocklove@nyu.edu`〔本人主页 `200` / 41,251 B 明文〕，X 未找到 ⇒ 已发信 #195）· Ramesh Karri（NYU Tandon ECE，硬件安全 / Chip-Chat 资深作者，A 级 `rkarri@nyu.edu`〔NYU 官方人员页 `200` / 147,330 B 明文〕，X 未找到 ⇒ 仅建档）· Matteo Hessel（Google DeepMind，Rainbow 一作，无公开邮箱，X 未找到 ⇒ 仅建档）。
@@ -6230,3 +6231,42 @@
 | X 账号 | **`@robrombach`**（双源：① GitHub 个人页外链 `twitter.com/robrombach`；② 代理抓 `x.com/robrombach` `200` / 198,702 B，`og:title` = `Robin Rombach (@robrombach) on X`） |
 | 状态 | **仅建档**（无 A 级邮箱；X 可跟踪） |
 | 备注 | 语言=英文(判据=德文姓名但机构已转美国 Black Forest Labs，英文兜底)。离散视觉词表 + 高分辨率生成方向，对 vision 线的波形 / 版图离散化与可控合成有参照价值。 |
+
+### 444. Sherief Reda
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Sherief Reda（阿拉伯/英语姓名族属 ⇒ 英文信） |
+| 机构 | **Brown University**（School of Engineering；Professor） |
+| 代表论文 | **DRiLLS: Deep Reinforcement Learning for Logic Synthesis**（ASP-DAC 2020，资深/末位作者，B 轨 **#477**）· EDA 物理设计 / ML-for-EDA 方向 |
+| 邮箱 | **A 级** `Sherief_Reda@brown.edu`（Brown 官方人员页 <https://engineering.brown.edu/people/sherief-reda> 实测 `HTTP 200` / 85,375 B，页内 `mailto:` 明文） |
+| 主页 | <https://engineering.brown.edu/people/sherief-reda>（`200` / 85,375 B） |
+| X 账号 | **未找到 X**（该页仅院系账号 `twitter.com/brownengin`，非本人 ⇒ 不登记） |
+| 状态 | **已发信**（#198，2026-11-29 03:03:27；同一作者仅 1 封） |
+| 备注 | 语言=英文(判据=阿拉伯/英文姓名族属 + 美国机构；阿拉伯语不在需母语清单 ⇒ 英文兜底)。DRiLLS 把综合脚本序列搜索建成 RL 任务，对 designflow 的 EDA 任务形态与 zhulong 的搜索基线消融有直接参照。 |
+
+### 445. Barret Zoph
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Barret Zoph（英文姓名族属 ⇒ 英文信） |
+| 机构 | **Thinking Machines**（co-founder & CTO；曾任 OpenAI VP of Research (Post-Training)、Google Brain Staff Research Scientist） |
+| 代表论文 | **Neural Architecture Search with Reinforcement Learning**（2016 预印本，一作，B 轨 **#479**）· 稀疏大模型 / AutoML 方向 |
+| 邮箱 | **A 级** `barretzoph@gmail.com`（本人主页 <https://barretzoph.github.io/> 实测 `HTTP 200` / 27,657 B，页内 `mailto:` 明文；页面最后更新 2023-02 ⇒ 时效已标注） |
+| 主页 | <https://barretzoph.github.io/>（`200` / 27,657 B） |
+| X 账号 | **`@barret_zoph`**（双源：① 本人主页外链 `twitter.com/barret_zoph`；② 代理抓 `x.com/barret_zoph` `200` / 183,541 B，`og:title` = `Barret Zoph (@barret_zoph) on X`） |
+| 状态 | **仅建档**（有 A 级邮箱；本轮无对应待发信论文 ⇒ 不硬写；X 可跟踪） |
+| 备注 | 语言=英文(判据=英文姓名 + 美国机构)。NAS 一作，把架构搜索建成 RL 问题；对 pretrain 的架构对照预算与 harness 的验证/测试隔离有参照价值。 |
+
+### 446. Quoc V. Le
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Quoc V. Le（越南姓名族属；机构美国 ⇒ 英文兜底） |
+| 机构 | **Discovery Loop**（联合创始人；前 Google Fellow） |
+| 代表论文 | **Neural Architecture Search with Reinforcement Learning**（2016 预印本，末位/资深作者，B 轨 **#479**）· 大规模语言模型 / AutoML 方向 |
+| 邮箱 | **B 级** `quoc.leviet@gmail.com`（本人 2013 斯坦福主页 <https://cs.stanford.edu/~quocle/> `HTTP 200` / 7,964 B，页内反爬式明文「someone=quoc.leviet, somewhere=gmail.com」还原；**页面停在 2013 ⇒ 时效存疑、不发信**） |
+| 主页 | <https://cs.stanford.edu/~quocle/>（`200` / 7,964 B，2013 版；`research.google` 个人页 `404`） |
+| X 账号 | **`@quocleix`**（**单源待核**：代理抓 `x.com/quocleix` `200` / 180,818 B，`og:title` = `Quoc Le (@quocleix) on X`、bio = `Co-founder of Discovery Loop. Former Google Fellow.`；本人可核主页无 X 外链 ⇒ 不计入已核验） |
+| 状态 | **仅建档**（无时效可靠的 A 级邮箱；X 可跟踪） |
+| 备注 | 语言=英文(判据=越南姓名族属但机构美国，英文兜底)。NAS 资深作者，对 pretrain 架构选择与 posttrain 的 RL 优化离散结构有参照价值。 |
