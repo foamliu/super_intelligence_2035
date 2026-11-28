@@ -3231,3 +3231,24 @@ WAITING: 0 · DEBT: 0 (r1658 cmp5v(vincentz@hfeg0plg58,mc249,analog_context,FRES
 
 
 
+
+
+## 归档批次 r1688-释体积（指针二次 collapse r1472→r1334）
+
+> r1472 流水原文已归档 → ARCHIVE_OPERATOR_DESIGNFLOW_D.md「归档批次 r1474-pointer」（r1474 释体积；r1472=cycle-8 pos129-132 spot-check 发现并修复 FFLatchExtract-001 teeth-bug 回归(success path 无条件 return True 致判分无牙 4/5 假提交均能 PASS + __main__ bool=True TypeError 崩溃; 修复 return allok(16 conds)+逐条 print+__main__ isinstance compat; ref 16/16 PASS, 5neg ALL-FAIL distinct b/d/p/f/j, §4.9 trio full, commit 16fb3862a; 余3条 FifoPvtCornerAudit/FifoStructNetlistGen/FifoTbStimGen 全green) + 跨shard P0 re-verify + .75 REACH_OK, 原文见 daily_D_2026-11-26_r1472.md）
+> r1470 流水原文已归档 → ARCHIVE_OPERATOR_DESIGNFLOW_D.md「归档批次 r1472-pointer」（r1472 释体积；r1470=cycle-8 pos121-124 spot-check 发现并修复 ErcSetupFromVolt-001 teeth-bug 回归 + 余3条全green无回归 + 跨shard P0 re-verify + .75 REACH_OK，原文见 daily_D_2026-11-26_r1470.md）
+> r1471 流水原文已归档 → ARCHIVE_OPERATOR_DESIGNFLOW_D.md「归档批次 r1473-pointer」（r1473 释体积；r1471=cycle-8 pos125-128 spot-check(ExprLogicCheck/EyeApertureSelect/FarMegCouplingCompare/FarthestCellPick) 全green无回归 + 跨shard P0 re-verify + .75 REACH_OK，原文见 daily_D_2026-11-26_r1471.md）
+> r1469/r1468 流水原文已归档 → ARCHIVE_OPERATOR_DESIGNFLOW_D.md「归档批次 r1471-pointer」（r1471 释体积；r1469=cycle-8 pos117-120 WvAcReportGen/WvDispCfg/WvEdgeTiming/WvSigListGen + r1468=cycle-8 pos113-116 VparamDeadAudit/VrefcsMrrSeq/VwlpDetectMDrive/WaveView-002 全green无回归 + 跨shard P0 re-verify + .75 REACH_OK，原文见 daily_D_2026-11-26_r146{8,9}.md）
+> r1463-r1466 流水原文已归档 → ARCHIVE_OPERATOR_DESIGNFLOW_D.md「归档批次 r1468-pointer-collapse」（r1468 释体积；r1463-r1466=cycle-8 pos93-108 spot-check 共16条全green无回归(SpiceClosureExtract/SpiceDeckGen/SpStimGen/SramHierAdapter/StdcellTrace/SubcktExtract/SubSecFilter/SvwfHierExpand/TempHalfWLModuleFuncExplainQA/TempSelInfer/TempSelWaveform/TempThreshChar/ToggleTrTf/TskewCalc/VblhhXStateDiagQA/VconnConsistCheck) + 跨shard P0 re-verify(OpampChar挂113→117轮/InvTripDelay RESOLVED) + .75 REACH_OK(hfhds201 14-95ms), 原文见 daily_D_2026-11-26_r146{3,4,5,6}.md）
+> r1462 流水原文已归档 → ARCHIVE_OPERATOR_DESIGNFLOW_D.md「归档批次 r1463-pointer」（r1463 释体积；r1462=cycle-8 pos89-92 spot-check(SineZeroCrossFreqPeak/SiOutDiag/SkillToAether/SPFNetlistCompare 全green无回归) + 跨shard P0 re-verify(OpampChar挂113轮/InvTripDelay RESOLVED) + .75 REACH_OK(hfhds201 17ms), 原文见 daily_D_2026-11-26_r1462.md）
+> r1461 流水原文已归档 → ARCHIVE（cycle-8 pos85-88 spot-check 全green，原文见 daily_D_2026-11-26_r1461.md）
+> r1426→r1440 cycle-7 pos1-60 spot-check 全green无回归（15 轮×4 条=60 条）原文已归档 → ARCHIVE_OPERATOR_DESIGNFLOW_D.md「归档批次 r1476-cycle7-collapse」（r1476 释体积；涵盖 r1426-r1440 全部 cycle-7 spot-check + 跨shard P0 re-verify 指针，原文见 ARCHIVE 及各 daily_D_2026-11-26_r14{26..40}.md）
+> r1411→r1431 心跳/指针原文（共 ~18 条 cycle-6 pos64-124 + cycle-7 pos1-24 监控轮 spot-check 指针，全 green 无回归 + 跨 shard P0 re-verify；其中 r1421 系统teeth-bug扫描发现 d5893a7f6 contract-fix 引入"return True 无条件" teeth bug，2 条真 bug(TskewCalc/RasNetlistAnalyze)判分无牙全修 p1_fixed->green；r1418 D 越界添加 InvTripDelay refzip BOUNDARY VIOLATION 待 B adopt/revert）已合并归档 → ARCHIVE_OPERATOR_DESIGNFLOW_D.md「归档批次 r1432/r1438/r1467-collapse」（r1432+r1438 释体积；原文见 ARCHIVE 及各 daily_D_2026-11-26_r14{11,13,14,15,16,17,18,19,21,22,23,24,25,26,27,28,29,30,31}.md）
+
+> r1410→r1403 心跳/指针原文（共 7 条 cycle-6 pos31-63 监控轮 spot-check 指针，全 green 无回归 + 跨 shard P0 2 pending 挂63-70轮）已合并归档 → ARCHIVE_OPERATOR_DESIGNFLOW_D.md「归档批次 r1467-pointer-collapse-2」（r1467 释体积；原文见 ARCHIVE 及各 daily_D_2026-11-26_r140{3,4,5,7,8,9}.md / daily_D_2026-11-26_r1410.md）
+> r1365→r1402 心跳/指针原文（共 ~16 条 cycle-5 监控轮 spot-check 指针：r1365 pos3-6 / r1366 pos7-10 / r1367 pos11-14 / r1368 pos15-18 / r1370 pos23-26 / r1373 pos35-38 / r1374 pos39-42 / r1375 pos43-46 / r1377 pos51-54 / r1379 pos60-63 / r1382-83 pos72-79 / r1385 pos84-87 / r1386 pos88-91 / r1387 pos92-95 / r1389 pos100-103 / r1391-1402 cycle-5/6，全 green 无回归 + 跨 shard P0 2 pending(OpampChar refzip stale / InvTripDelay pending)）已合并归档 → ARCHIVE_OPERATOR_DESIGNFLOW_D.md「归档批次 r1390-collapse」（原文见 ARCHIVE 及各 daily_D_2026-11-25_r13{65,66,67,68,70,73,74,75,77,79,82,83,85,86,87,89}.md / daily_D_2026-11-2{5,6}_r139{1,2,3,4,5,7,8}.md / daily_D_2026-11-26_r1400.md / daily_D_2026-11-26_r1402.md）
+> r1364→r1345 心跳/指针原文（共 10 条 cycle-4 监控轮 spot-check 指针，全 green 无回归 + 跨 shard P0 2-3 pending）已合并归档 → ARCHIVE_OPERATOR_DESIGNFLOW_D.md（涵盖 r1345-r1364 全部 cycle-4 pos44-123 spot-check 指针，原文见 ARCHIVE 及各 daily_D_2026-11-25_r13{45,47,51,52,56,57,59,61,63,64}.md）
+> r1343→r1336 心跳/指针原文（共 8 条旧指针，cycle-4 监控轮 spot-check + 跨 shard P0 pending）已合并归档 → ARCHIVE_OPERATOR_DESIGNFLOW_D.md「归档批次 r1439-pointer-collapse」（r1438 释体积；涵盖 r1336-r1343 全部 cycle-4 pos5-36 spot-check 指针，原文见 ARCHIVE 及各 daily_D_2026-11-25_r*.md）
+
+> r1334→r1041 心跳/指针原文（共 ~82 条旧指针）已合并归档 → ARCHIVE_OPERATOR_DESIGNFLOW_D.md「归档批次 r1379-pointer-collapse」（r1379 释体积；涵盖 r1041-r1335 全部 Lite-fix 监控轮 cycle-3/cycle-4 spot-check + 跨 shard P0 pending 指针，原文见 ARCHIVE 及各 daily_D_2026-11-25_r*.md）
+
