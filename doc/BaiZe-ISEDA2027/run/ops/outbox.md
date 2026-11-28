@@ -3111,3 +3111,59 @@ W1128 15:28:07.147000 2690347 site-packages/torch/distributed/elastic/multiproce
 0 ---
 === DONE 302 | 2026-11-28 15:35:48 ===
 ```
+
+---
+
+## RUN_ID 304 · 2026-11-29 07:23:16 · host=`whag0pgpuap29` · exit=0
+
+**命令**
+```bash
+echo "[0] host=$(hostname) date=$(date '+%F %T')"
+echo "=== [1] relay 进程 ==="
+ps -eo pid,ppid,etime,stat,args | grep -E '[o]ps_relay\.sh' | cut -c1-200
+echo "relay_count=$(pgrep -fc 'ops_relay\.sh' 2>/dev/null || echo 0)"
+echo "=== [2] relay 日志 ==="
+ls -l --time-style=+%F_%T /tmp/baize_ops_relay_*.log 2>/dev/null
+for f in /tmp/baize_ops_relay_*.log; do
+  [ -f "$f" ] || continue
+  echo "## $f"
+  tail -n 8 "$f" | cut -c1-200
+done
+echo "=== [3] 游标文件 ==="
+R=/nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/ops
+for f in .last_run_id .last_run_id.12 .last_run_id.17; do
+  [ -f "$R/$f" ] && echo "$f=$(cat "$R/$f")  mtime=$(stat -c %y "$R/$f" 2>/dev/null | cut -c1-19)"
+done
+echo "=== [4] inbox 顶部 RUN_ID ==="
+grep -o 'RUN_ID: [0-9]*' "$R/inbox.md" 2>/dev/null | head -3
+echo "=== [5] outbox 最近 3 条记录头 ==="
+grep -E '^## RUN_ID ' "$R/outbox.md" 2>/dev/null | head -3
+echo "=== [6] 目录可写性（中继必须能写 outbox）==="
+test -w "$R/outbox.md" && echo "outbox.md WRITABLE" || echo "outbox.md NOT_WRITABLE"
+echo "=== DONE 304 | $(date '+%F %T') ==="
+```
+
+**输出**
+```
+[0] host=whag0pgpuap29 date=2026-11-29 07:23:16
+=== [1] relay 进程 ===
+1479210       1  8-16:56:38 Ss   bash /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/ops_relay.sh
+4137624 1479210       00:00 S    bash /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/ops_relay.sh
+relay_count=2
+=== [2] relay 日志 ===
+=== [3] 游标文件 ===
+.last_run_id=302  mtime=2026-11-29 07:23:16
+.last_run_id.12=302  mtime=2026-11-29 07:23:16
+.last_run_id.17=302  mtime=2026-11-29 07:23:16
+=== [4] inbox 顶部 RUN_ID ===
+RUN_ID: 304
+RUN_ID: 
+RUN_ID: 303
+=== [5] outbox 最近 3 条记录头 ===
+## RUN_ID 302 · 2026-11-28 22:15:30 · host=`s0pgpuap12` · exit=0
+## RUN_ID 291 · 2026-11-25 08:37:11 · host=`whag0pgpuap12` · exit=0
+## RUN_ID 291 · 2026-11-25 08:37:37 · host=`whag0pgpuap29` · exit=0
+=== [6] 目录可写性（中继必须能写 outbox）===
+outbox.md WRITABLE
+=== DONE 304 | 2026-11-29 07:23:16 ===
+```
