@@ -1,4 +1,83 @@
 # OPS INBOX — 运维下发命令（外部运维编辑，中继只读）
+<!-- RUN_ID: 303 -->
+## RUN_ID 303 — **`.29` + `.12` 双节点内存快照 + 5s×60 粒度采样（只读 · 2026-11-29 07:2x）**
+
+> 只读：不 kill / 不重启 / 不改训练 / 不改任何文件（只写 /tmp 下的采样文件）。
+> 背景：S2 训练在两节点各 8 卡上运行，论文内存曲线需要**双节点**同口径数据；现有记录多为单点（只记 MemAvailable/Swap），AnonPages 的 5s 级 CSV 只抓到过一次（2026-11-28 晚）。本 RUN 在同一台机器上**同时**采集 `.29` 与 `.12`（ssh 免密），先落盘 CSV 再 tail，避免 ssh 超时导致无数据。
+
+```bash
+echo "[0] host=$(hostname) date=$(date '+%F %T')"
+TS=$(date '+%Y%m%d_%H%M%S'); OUT=/tmp/mem_303_$TS.log
+echo "OUT=$OUT" | tee -a $OUT
+# 说明：粒度采样统一走下面 [3] 的 python 段（唯一实现 + 唯一表头，避免两套 CSV 列序冲突）
+
+echo "=== [1] 双节点一次性全量快照（/proc/meminfo 关键项 + swap + vmstat + cgroup + 最高 RSS 进程）==="
+for target in "29:ssh -o BatchMode=yes -o ConnectTimeout=5 10.239.2.29" "12:ssh -o BatchMode=yes -o ConnectTimeout=5 10.239.2.12"; do
+  N=${target%%:*}; C=${target#*:}
+  echo "----- node .$N -----" | tee -a $OUT
+  $C "echo host=\$(hostname) date=\$(date '+%F %T') cpu_cores=\$(nproc)";
+  $C "grep -E '^(MemTotal|MemFree|MemAvailable|AnonPages|Cached|Shmem|SReclaimable|Slab|SwapTotal|SwapFree|SwapCached|Committed_AS|Dirty|Writeback|PageTables|Mapped|Unevictable):' /proc/meminfo" | tee -a $OUT
+  $C "echo '--- free -g ---'; free -g" | tee -a $OUT
+  $C "echo '--- vmstat 1 5 ---'; vmstat 1 5" | tee -a $OUT
+  $C "echo '--- swappiness/overcommit ---'; cat /proc/sys/vm/swappiness /proc/sys/vm/overcommit_memory 2>/dev/null" | tee -a $OUT
+  $C "echo '--- cgroup v2 limits ---'; for f in /sys/fs/cgroup/memory.max /sys/fs/cgroup/memory.current /sys/fs/cgroup/memory.events /sys/fs/cgroup/memory.swap.max /sys/fs/cgroup/memory.swap.current; do [ -r \$f ] && echo \"\$f=\$(cat \$f 2>/dev/null)\"; done" | tee -a $OUT
+  $C "echo '--- top10 RSS ---'; ps -eo pid,user,rss,pcpu,etime,comm --sort=-rss | head -11" | tee -a $OUT
+  $C "echo '--- top RSS 明细(args) ---'; ps -eo pid,user,rss,args --sort=-rss | head -6 | cut -c1-180" | tee -a $OUT
+  $C "echo '--- GPU ---'; nvidia-smi --query-gpu=index,utilization.gpu,memory.used,memory.total --format=csv,noheader 2>/dev/null" | tee -a $OUT
+  $C "echo '--- 训练进程 ---'; ps -eo pid,etime,args | grep -E '[p]retrain_launcher|[t]orchrun' | cut -c1-160 | head -4" | tee -a $OUT
+  $C "echo '--- dmesg OOM(最后5条) ---'; dmesg -T 2>/dev/null | grep -iE 'out of memory|oom-kill|killed process' | tail -5" | tee -a $OUT
+done
+
+echo "=== [2] 落盘既有 5s 监控 CSV（若存在）==="
+for target in "29:ssh -o BatchMode=yes -o ConnectTimeout=5 10.239.2.29" "12:ssh -o BatchMode=yes -o ConnectTimeout=5 10.239.2.12"; do
+  N=${target%%:*}; C=${target#*:}
+  echo "----- node .$N -----" | tee -a $OUT
+  $C "ls -l --time-style=+%F_%T /tmp/s2_mem_monitor* 2>/dev/null" | tee -a $OUT
+  $C "for f in /tmp/s2_mem_monitor.csv /tmp/s2_mem_monitor_29.csv /tmp/s2_mem_monitor_12.csv; do [ -f \$f ] && { echo \"## \$f lines=\$(wc -l < \$f)\"; head -1 \$f; tail -5 \$f; }; done" | tee -a $OUT
+done
+
+echo "=== [3] 双节点 5s x 60 = 5 分钟粒度采样（单列 CSV，落 /tmp 不占仓库）==="
+python3 - <<'PY' 2>&1 | tee -a $OUT
+import subprocess, time, csv, os, datetime
+NODES={'29':'ssh -o BatchMode=yes -o ConnectTimeout=5 10.239.2.29','12':'ssh -o BatchMode=yes -o ConnectTimeout=5 10.239.2.12'}
+KEYS=['MemTotal','MemFree','MemAvailable','AnonPages','Cached','Shmem','SReclaimable','SwapTotal','SwapFree','Committed_AS','Dirty','Writeback']
+awk=("awk '"+" ".join("/^%s:/{v[%d]=$2}"%(k,i) for i,k in enumerate(KEYS))+
+     "END{for(i=0;i<%d;i++) printf \"%%.0f,\", v[i]; print \"\"}' /proc/meminfo"%len(KEYS))
+ts=datetime.datetime.now().strftime('%Y%m%d_%H%M%S')
+paths={n:'/tmp/mem_303_%s_%s.csv'%(ts,n) for n in NODES}
+for n in NODES:
+    with open(paths[n],'w',newline='') as f:
+        csv.writer(f).writerow(['ts','node']+[k+'_GB' for k in KEYS]+['r','b','si','so','cs','load1'])
+print('csv:', paths)
+VM="vmstat 1 2 | tail -1 | tr -s ' ' | cut -d' ' -f2- | cut -d' ' -f1,2,7,8,12"
+def run(pre, cmd):
+    # cmd 是「一条待整串传给远端 shell 的命令」；有 pre 时用双引号包一层，无 pre 时直接裸跑
+    # 注意：外层不要再用单引号包整串（/bin/sh 会把 awk 程序里的 ( ) 当语法错误）
+    sh = (pre + ' "' + cmd.replace('"', '\\"') + '"') if pre else cmd
+    return subprocess.run(sh, shell=True, capture_output=True, text=True, timeout=15)
+for i in range(60):
+    for n,pre in NODES.items():
+        t=datetime.datetime.now().strftime('%Y-%m-%dT%H:%M:%S')
+        try:
+            mi=run(pre, awk).stdout.strip().strip(',').split(',')
+            vm=run(pre, VM).stdout.split()
+            la=run(pre, "cat /proc/loadavg | cut -d' ' -f1").stdout.strip()
+            vals=[round(float(x)/1048576,1) for x in mi[:len(KEYS)]]
+            with open(paths[n],'a',newline='') as f:
+                csv.writer(f).writerow([t,n]+vals+vm[:5]+[la])
+        except Exception as e:
+            with open(paths[n],'a',newline='') as f:
+                csv.writer(f).writerow([t,n,'ERR:'+type(e).__name__+':'+str(e)[:60]])
+    time.sleep(5)
+for n,p in paths.items():
+    print('##',p,'lines=',sum(1 for _ in open(p)))
+    for line in list(open(p))[-3:]: print(line.rstrip())
+PY
+
+echo "=== [4] 采样文件摘要（供人工/后续 fetch）==="
+ls -l /tmp/mem_303_*.csv /tmp/mem_303_*.log 2>/dev/null
+echo "=== DONE 303 | $(date '+%F %T') ==="
+```
 <!-- RUN_ID: 302 -->
 ## RUN_ID 302 — **S2 训练健康细查（只读 · 2026-11-28 12:0x）**
 
