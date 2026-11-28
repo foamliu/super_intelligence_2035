@@ -2131,3 +2131,4 @@ ywyc1					case	EDA-Eval-DesignFlow-HybridConnPathRepairProduce-001	2026-11-28 21
 1795155575225_w0hwk	e0025730	hfhds201	88	schematic_netlist	parked		2026-11-29 04:34	near-duplicate: Step81 run_step_81_py.py (SPICE .inc/.lib path rewriter) == SpPathRewriteProduce-001(ews7x) same user/flow; Step6/Step8 logic in skill scripts not in trace; see deepread
 1789612199179_ji5a2	wellesc	hfeg0plg17	89	schematic_netlist	case	EDA-Eval-DesignFlow-HandoffDocRebuildProduce-001	2026-11-29 05:00	
 1789525768397_dn20j	wellesc	hfeg0plg17	86	waveform	parked		2026-11-29 04:34	reserved-secondary: wellesc netlist:175+waveview:131; re-claim if ji5a2 parks
+1795745814454_2jow1	dsgao	hfhds201	460	analog_context	case	EDA-Eval-DesignFlow-TmPatternAutoGen-001	2026-11-29 05:39	LIVE-NA pure-Python static judge, 15 conds a-o, 5 neg distinct first-fails c,d,e,f,g
