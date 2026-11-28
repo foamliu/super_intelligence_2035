@@ -1,6 +1,10 @@
 # BAIZE_HARNESS_TASK.md
 
-### 🆕 用户令 · 2026-11-27（**重启后执行：opencode v1.19.6 + 7-way doubao-pro 评测**）· 🟢 执行中
+### 🆕 用户令 · 2026-11-27（**重启后执行：opencode v1.19.6 + 8-way doubao-pro 评测**）· ✅ 已闭环（02:13 Nov29 全8路 eval + 报告生成 + commit 完成）
+
+> ✅ **闭环结果（2026-11-29 02:13）**：全 8 路 predict + eval DONE。SWE-bench Verified Pass%（resolved/500，doubao-pro，opencode v1.19.6）：
+> pi 331=66.2% · zhulong(no policy) 325=65.0% · opencode 321=64.2% · cc 316=63.2% · zhulong(cline-patched) 312=62.4% · hermes 300=60.0% · dsh 224=44.8% · codex 220=44.0%。
+> 最终 8 路 HTML 报告：`reports/report_harness_doubao_pro_7way_swebench_tb_zh.html`（含版本号列，cline=zhulong(cline-patched)，commit `44f693f090`）。途中修复：opencode 0-patch 根因（加回 `--dir`，commit `f154c8ba50`）· parse_eval 路径 bug（`EVAL_LOG_ROOT` 改 `logs/evaluation`）· gen_report 7→8 路标签（commit `4ab377953b`）。详见 `MEMORY_HARNESS.md` 顶部。
 
 > **背景**：harness agent 在执行令 F 期间失控——花大量时间 debug opencode v2.4 bug 而不降级。运维已 kill loop + cline，stash opencode 改动，opencode 回到 v1.19.6。**令 F/G/H 已被本令取代。**
 >

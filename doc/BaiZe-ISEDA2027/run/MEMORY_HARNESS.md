@@ -32,14 +32,14 @@ WAITING: 1
 
 ## 📊 进度快照
 
-PHASE:        8路eval+报告 ALL DONE✅·等下一令·WAITING=1
-已完成:       H-B OK·Gate7/7·TB-2.1 7路·glm53 7way·doubao-pro 7way(上一轮)·7-harness升级✅·opencode降级v1.19.6✅·harness脚本归档✅·8way报告生成器加版本列✅(7→8路标签修复commit 4ab377953b)·opencode 0-patch根因修复✅(commit f154c8ba50)·🔧parse_eval路径bug修复✅·全8路predict+eval DONE✅·zhulong eval DONE✅(02:13,resolved=325/failed=162/infra=7)·final 8-way HTML报告生成+commit✅(44f693f090,02:13:34)
-当前动作:     全8路eval完成·最终8路HTML报告已生成+commit(44f693f090)·gen_report脚本7→8路标签修复已commit(4ab377953b)·待push·资源自检PASS(load~25/224~11%,mem avail710G)·harness loop在岗(PID299357)✅
-下一步:       push commits→更新MEMORY→待运维下一令
+PHASE:        8路eval+报告 ALL DONE✅·任务书已标记闭环·等下一令·WAITING=1
+已完成:       H-B OK·Gate7/7·TB-2.1 7路·glm53 7way·doubao-pro 7way(上一轮)·7-harness升级✅·opencode降级v1.19.6✅·harness脚本归档✅·8way报告生成器加版本列✅(7→8路标签修复commit 4ab377953b)·opencode 0-patch根因修复✅(commit f154c8ba50)·🔧parse_eval路径bug修复✅·全8路predict+eval DONE✅·zhulong eval DONE✅(02:13,resolved=325/failed=162/infra=7)·final 8-way HTML报告生成+commit✅(44f693f090,02:13:34)·harness commits已push到origin/main✅·任务书11-27令标记闭环✅
+当前动作:     唤醒自检PASS(gw_proxy3进程健康·无失控eval进程·mem avail1023G·load24/224~11%)·11-27令已在MEMORY+任务书双标记闭环·harness commits均已push(ahead1=pretrain非本线)·待运维下一令
+下一步:       待运维下一令
 阻塞:         无
 ERROR_COUNT:  0
- 体积: TASK~26KB / MEMORY≈6KB
-  🔔 心跳 2026-11-29 02:14: 8路eval ALL DONE✅·最终8路HTML报告已生成+commit(44f693f090)·SWE-bench Verified Pass%(resolved/500): pi331=66.2%·zhulong(no policy)325=65.0%·opencode321=64.2%·cc316=63.2%·cline-patched312=62.4%·hermes300=60.0%·dsh224=44.8%·codex220=44.0%·gen_report标签7→8路修复commit 4ab377953b·资源自检PASS·harness loop(PID299357)·待push+待下一令·WAITING=1
+ 体积: TASK~27KB / MEMORY≈6KB
+  🔔 心跳 2026-11-29 02:33: 唤醒自检PASS(gw_proxy×3健康·0失控eval进程·mem avail1023G·load24/224~11%)·11-27令全8路eval+报告已闭环(commits已push·报告report_harness_doubao_pro_7way_swebench_tb_zh.html)·任务书11-27令标记✅已闭环·Pass%(resolved/500): pi331=66.2%·zhulong(no policy)325=65.0%·opencode321=64.2%·cc316=63.2%·cline-patched312=62.4%·hermes300=60.0%·dsh224=44.8%·codex220=44.0%·ahead1=pretrain非本线·待运维下一令·WAITING=1
   🔔 心跳 2026-11-29 01:14: 资源自检PASS·opencode eval DONE✅(01:07,resolved=321)·zhulong predict 499/500✅→eval RUNNING 120/494·详见上条心跳
   🔔 心跳 2026-11-29 00:52: opencode eval RUNNING(495/499)→DONE 01:07 resolved=321·zhulong predict 492→499/500✅→eval RUNNING 120/494
 
