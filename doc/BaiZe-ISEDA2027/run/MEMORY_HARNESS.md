@@ -1,16 +1,19 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-> ✅ **用户令 · 2026-11-29 08:0x — run1 数据完整性核查（先核查、后出表）** · ✅ PASS（r1 INTACT，核查结论已先 push）
+> ✅ **用户令 · 2026-11-29 08:0x — run1 数据完整性核查 + run1 单表报告** · ✅ 全闭环（07:46）
 >
-> **核查结论：r1 完好，r2 启动未删除/覆盖 r1 任何产物。** 逐项硬证据：
+> **第一步·r1 完整性核查 PASS（r1 INTACT，结论已先 push commit 0a9025281b）**：r1 完好，r2 启动未删除/覆盖 r1 任何产物。逐项硬证据：
 > 1. **predictions_doubao_pro_run1/** 存在；逐路文件数（ls wc -l）：claude-code 500·cline-patched 500·codex 500·deepseek-harness 500·hermes 500·opencode 500·pi 500·zhulong 499（=7×500+499，与 11-27 基线「7路500+zhulong499」完全一致 ✅）
 > 2. **8 路 eval JSON**（eval_doubao_pro_*_run1.json）resolved 条数 vs 11-27 基线逐路对账：pi 331=331✅·zhulong 325=325✅·opencode 321=321✅·cc 316=316✅·cline-patched 312=312✅·hermes 300=300✅·dsh 224=224✅·codex 220=220✅（全 8 路精确相等，0 路 🔴）
 > 3. **8 路 progress_doubao_pro_*_run1.json** 全在（11-27~11-29 时间戳）；**8 个 eval log dir**（logs/evaluation/verified_full_*_run1）全在 ✅
 > 4. **git 侧独立备份** reports/report_harness_doubao_pro_7way_swebench_tb_zh.html：磁盘 blob hash(d719068dd4…) = commit 44f693f090 的 blob hash（逐字节相同，未被改）✅；含 8 路 Pass% + token 列 ✅
 > 5. 无任何 r1 缺失/覆盖 → 🔴 未触发，无需恢复。
 >
-> **下一步**：核查通过后出 run1 单表报告（report_harness_doubao_pro_8way_run1_zh.html + run1_usage_summary.json），token 取自 prediction JSON 的 usage 字段。
+> **第二步·run1 单表报告**：token 取自 prediction JSON 的 usage 字段，与 11-27 报告交叉核对 8 路全部精确一致。
+> - `reports/report_harness_doubao_pro_8way_run1_zh.html`（3783B·单表10列·8路·0script/0外链✅）
+> - `run/harness/reports/run1_usage_summary.json`（2116B·8路原始计数·便于复核）
+> - `run/harness/gen_report_doubao_pro_8way_run1.py`（生成器·OUT_HTML 修正到 doc/reports）
 
 > 📦 用户令 · 2026-11-29 07:3x — run1 单轮报告（Pass@1 + token）· 已闭环（07:36）→ 被 08:0x 令的「先核查后出表」纪律覆盖，报告在 08:0x 下重新核验
 >
@@ -86,8 +89,8 @@ WAITING: 0
 
 PHASE:        11-29令 doubao-pro 8-way 复现重跑·run2 predict RUNNING（8路×8worker·06:23启动）
 已完成:       自检PASS·run1保留(predictions+progress+evalJSON+evallogdirs全部_run1后缀)·run2 predict启动(8路nice19/OMP8/PREDICT_WORKERS=8)·launch脚本nice10→19·stale非后缀evalJSON已清除(只留_run1)·repro对比报告生成器gen_report_doubao_pro_8way_repro.py已就绪(占位报告已生成·待run2 eval完成后自动填充)
-当前动作:     11-29令08:0x run1完整性核查PASS(r1 INTACT·全8路eval与基线精确相等·predictions 7×500+zhulong499·git报告blob=44f693f090未改)·核查结论已push·现出run1单表报告 | run2 predict后台继续(08:0x令不碰run2)
-下一步:       出run1单表报告(report_harness_doubao_pro_8way_run1_zh.html+run1_usage_summary.json)·同时run2 predict完成后eval+对比报告
+当前动作:     11-29令08:0x 全闭环(r1完整性核查PASS+run1单表报告已出·token交叉核对8路一致) | run2 predict后台继续(08:0x令不碰run2)
+下一步:       监控run2 predict进度·全8路完成后eval·生成run1vsrun2对比HTML报告
 阻塞:         无
 ERROR_COUNT:  0
  体积: TASK~30KB / MEMORY≈15KB

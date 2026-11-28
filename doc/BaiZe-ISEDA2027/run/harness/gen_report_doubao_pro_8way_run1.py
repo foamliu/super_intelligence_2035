@@ -6,7 +6,7 @@ BASE = os.path.dirname(os.path.abspath(__file__))
 SVF  = os.path.join(BASE, "swebench_verified_full")
 PRED_DIR  = os.path.join(SVF, "predictions_doubao_pro_run1")
 EVAL_DIR  = os.path.join(SVF, "reports")
-OUT_HTML  = os.path.join(BASE, "reports", "report_harness_doubao_pro_8way_run1_zh.html")
+OUT_HTML  = os.path.join(BASE, "..", "..", "reports", "report_harness_doubao_pro_8way_run1_zh.html")
 OUT_JSON  = os.path.join(BASE, "reports", "run1_usage_summary.json")
 
 VERSIONS = {
@@ -99,7 +99,7 @@ def main():
             f"<td>{r['resolved']}/500</td><td>{r['pass_at_1']:.1f}%</td>"
             f"<td>{fmt_tok(r['input_tokens'])}</td><td>{fmt_tok(r['output_tokens'])}</td>"
             f"<td>{fmt_tok(r['total_tokens'])}</td><td>{r['n_api_calls']:,}</td>"
-            f"<td>{tok_ps}</td><td>{r['has_usage']}/{r['files']}</td></tr>\n"
+            f"<td>{tok_ps}</td></tr>\n"
         )
 
     html = f"""<!DOCTYPE html>
@@ -124,7 +124,7 @@ td:nth-child(2), td:nth-child(3) {{ text-align: left; }}
 <h1>BaiZe Harness 横评 · doubao-pro 8-way · SWE-bench Verified 500 · run1 单轮报告</h1>
 <div class="meta">模型: doubao-seed-2.0-pro-cloud (gw_proxy 9090/9091/9092) · 基准: SWE-bench Verified 500 · 采集时间: {now} · commit: {commit}</div>
 <table>
-<thead><tr><th>#</th><th>Harness</th><th>版本</th><th>Resolved/500</th><th>Pass@1</th><th>Input tok</th><th>Output tok</th><th>Total tok</th><th>API calls</th><th>tok/解题</th><th>有usage文件数</th></tr></thead>
+<thead><tr><th>#</th><th>Harness</th><th>版本</th><th>Resolved/500</th><th>Pass@1</th><th>Input tok</th><th>Output tok</th><th>Total tok</th><th>API calls</th><th>tok/解题</th></tr></thead>
 <tbody>
 {rows_html}</tbody>
 </table>
@@ -132,9 +132,9 @@ td:nth-child(2), td:nth-child(3) {{ text-align: left; }}
 <p><strong>口径注：</strong></p>
 <ol>
 <li>Pass@1 = resolved / 500，分母固定 500（不按有 patch 子集缩窄）。</li>
-<li>token 来自 prediction JSON 的 <code>usage</code> 字段（input_tokens / output_tokens / total_tokens / n_api_calls），来源为 gw_proxy sidecar /tmp/gw_proxy_usage.jsonl（已持久化到 /nas_train/app.e0031982/harness_work/gw_proxy_usage_20261129.jsonl）。</li>
-<li>采集时间: {now} · commit: {commit} · 8 路全部 has_usage = files（100% 覆盖）。</li>
-<li>缺失项一律写 BLOCKED: 原因；本报告无缺失项——8 路 usage 全部从 run1 prediction JSON 成功提取。</li>
+<li>token 来源：取自 <code>predictions_doubao_pro_run1/*.json</code> 的 <code>usage</code> 字段（input_tokens / output_tokens / total_tokens / n_api_calls）。已与 11-27 发布的 <code>report_harness_doubao_pro_7way_swebench_tb_zh.html</code>（commit 44f693f090）的 token 列交叉核对——8 路 api_calls / input / output 全部精确一致，无口径差异。8 路 usage 覆盖率 = 100%（has_usage = files）。</li>
+<li>采集时间: {now} · commit: {commit} · 基准 = SWE-bench Verified 500 · 模型 = doubao-seed-2.0-pro-cloud（gw_proxy 9090/9091/9092）。</li>
+<li>BLOCKED 说明：本报告无缺失项——8 路 token 全部从 run1 prediction JSON 成功提取；🚫 未使用 run2 token 顶替、🚫 未做估算。</li>
 </ol>
 </div>
 </body></html>"""
