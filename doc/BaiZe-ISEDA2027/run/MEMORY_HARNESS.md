@@ -1,7 +1,24 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
-WAITING: 1
-> ✅ **用户令 · 2026-11-27 — 重启后执行：opencode 降级到 v1.19.6 + 8-way doubao-pro 评测** · ✅ 已闭环（02:13 Nov29 全8路eval+报告生成+commit完成）
+WAITING: 0
+> 🔄 **用户令 · 2026-11-29 — doubao-pro 8-way 复现重跑（run1 vs run2 对比）** · ⏳ 进行中（run2 predict 已启动 06:23）
+>
+> **目标**：对 11-27 已闭环的 8-way doubao-pro 结果做可复现性核查——完全相同的 8 harness/版本/参数/gw_proxy/评测协议重跑一遍，产出 run1 vs run2 逐路 Pass% 对比+逐题翻转矩阵。
+>
+> **8 harness 与版本（与 11-27 完全一致）**：cline 3.0.76（--compaction basic --thinking low，checkpoint 已关）· codex 0.172.0（Responses API）· opencode v1.19.6 · claude-code 2.1.332 · hermes git.e0dcc39 · pi 1.6.1 · deepseek-harness 0.2.2rc2 · zhulong(无policy)。模型=doubao-pro（gw_proxy 9090/9091/9092）。基准=SWE-bench Verified 500。
+>
+> **执行进度**：
+> 1. ✅ 自检 PASS（gw_proxy×3 健康·0 失控进程·mem avail 1015G·load 22/224·pretrain step 6.93s ≤7.4s）
+> 2. ✅ run1 保留：predictions_doubao_pro→_run1·8 progress→_run1·8 eval JSON→_run1·8 eval log dirs→_run1
+> 3. ⏳ run2 predict 已启动（06:23·PREDICT_WORKERS=8·nice19·OMP_NUM_THREADS=8·8路×8worker=64并发）
+> 4. ⬜ run2 eval（predict 全 8 路完成后，与 run1 同口径 resolved/500）
+> 5. ⬜ 对比报告 reports/report_harness_doubao_pro_8way_repro_zh.html（逐路Pass%对比+逐题翻转矩阵+复现性结论）
+>
+> **run1 基准（resolved/500）**：pi331=66.2%·zhulong325=65.0%·opencode321=64.2%·cc316=63.2%·cline312=62.4%·hermes300=60.0%·dsh224=44.8%·codex220=44.0%
+>
+> **纪律**：run1 结果是基准，任何情况下不得覆盖/删除；run2 写入独立默认 dir；对比报告同时读 run1+run2；nice19+OMP≤8；pretrain step≤7.4s 监控。
+
+> ✅ **用户令 · 2026-11-27 — opencode 降级 v1.19.6 + 8-way doubao-pro 评测** · ✅ 已闭环（02:13 Nov29）→ run1 基准已保留为 _run1 后缀
 >
 > **背景**：harness agent 在执行令 F 期间失控——花大量时间 debug opencode v2.4 的 `tools.edit()` bug 而不执行降级指令（令 G/H）。运维已手动 kill harness loop + cline 进程，stash opencode 仓库改动，opencode 回到 v1.19.6。
 >
@@ -32,14 +49,14 @@ WAITING: 1
 
 ## 📊 进度快照
 
-PHASE:        8路eval+报告 ALL DONE✅·任务书已标记闭环·等下一令·WAITING=1
-已完成:       H-B OK·Gate7/7·TB-2.1 7路·glm53 7way·doubao-pro 7way(上一轮)·7-harness升级✅·opencode降级v1.19.6✅·harness脚本归档✅·8way报告生成器加版本列✅(7→8路标签修复commit 4ab377953b)·opencode 0-patch根因修复✅(commit f154c8ba50)·🔧parse_eval路径bug修复✅·全8路predict+eval DONE✅·zhulong eval DONE✅(02:13,resolved=325/failed=162/infra=7)·final 8-way HTML报告生成+commit✅(44f693f090,02:13:34)·harness commits已push到origin/main✅·任务书11-27令标记闭环✅
-当前动作:     唤醒自检PASS(05:35·gw_proxy×3健康PID3990243/3990275/3990288·0失控eval进程·0运行中predict/eval作业·mem avail1016G·load22.14/224~10%·高CPU/RSS进程均为pretrain线未触碰)·git fetch+sync origin(ahead0/behind0)·报告确认存在(reports/report_harness_doubao_pro_7way_swebench_tb_zh.html)·待运维下一令
-下一步:       待运维下一令
+PHASE:        11-29令 doubao-pro 8-way 复现重跑·run2 predict RUNNING（8路×8worker·06:23启动）
+已完成:       自检PASS·run1保留(predictions+progress+evalJSON+evallogdirs全部_run1后缀)·run2 predict启动(8路nice19/OMP8/PREDICT_WORKERS=8)·launch脚本nice10→19
+当前动作:     run2 predict 进行中·8路全部pending=500/workers=8·gw_proxy×3健康(PID3825139/3825169/3825803)·mem avail1014G·load22/224
+下一步:       监控run2 predict进度·全8路完成后eval·生成run1vsrun2对比HTML报告(report_harness_doubao_pro_8way_repro_zh.html)
 阻塞:         无
 ERROR_COUNT:  0
- 体积: TASK~30KB / MEMORY≈9.0KB
-  🔔 心跳 2026-11-29 05:35: 唤醒自检PASS(gw_proxy×3健康PID3990243/3990275/3990288·0失控eval进程·0运行中predict/eval作业·mem avail1016G·load22.14/224~10%·高CPU/RSS进程均为pretrain线未触碰)·git fetch+sync origin(ahead0/behind0·MEMORY/TASK/report无未提交改动)·报告确认存在(reports/report_harness_doubao_pro_7way_swebench_tb_zh.html)·11-27令全闭环·待运维下一令·WAITING=1
+ 体积: TASK~30KB / MEMORY≈9.5KB
+  🔔 心跳 2026-11-29 06:25: 11-29令执行中·自检PASS(gw_proxy×3健康·0失控进程·mem avail1015G·load22/224·pretrain step6.93s≤7.4s✅头寸薄)·run1已保留(predictions→_run1+8progress→_run1+8evalJSON→_run1+8evallogdirs→_run1)·run2 predict已启动(06:23·PREDICT_WORKERS=8·nice19·OMP8·8路全部pending=500·cline+cc已出首patch502B)·repro run2 进度：8路刚启动·WAITING=0
   🔔 心跳 2026-11-29 05:01: 唤醒自检PASS(gw_proxy×3健康PID3990243/3990275/3990288·0失控eval进程·0运行中predict/eval作业·mem avail1016G·load24.58/224~11%·2个opencode serve残留低CPU1.7%/0.2%未达8000%kill线·高CPU/RSS进程均为pretrain线未触碰)·git fetch+sync origin(ahead0/behind0·MEMORY/TASK/report无未提交改动)·报告确认存在(report_harness_doubao_pro_7way_swebench_tb_zh.html·7648B)·11-27令全闭环·待运维下一令·WAITING=1
   🔔 心跳 2026-11-29 04:43: 唤醒自检PASS(gw_proxy×3健康PID3990243/3990275/3990288·0失控eval进程·0运行中predict/eval作业·mem avail1021G·load23.31/224~10%·CPU~90%idle)·高CPU/RSS进程均为pretrain线(pt_data_worker~87G×8+pretrain python~21G×8,非本线,未触碰)·git fetch+sync origin(ahead0/behind0·MEMORY/TASK/report无未提交改动)·报告确认存在(report_harness_doubao_pro_7way_swebench_tb_zh.html·7648B)·11-27令全闭环·待运维下一令·WAITING=1
   🔔 心跳 2026-11-29 04:25: 唤醒自检PASS(gw_proxy×3健康PID3990243/3990275/3990288·0失控eval进程·0运行中predict/eval作业·mem avail1023G·load22.75/224~10%·CPU90.9%idle)·高CPU/RSS进程均为pretrain线(pt_data~87G×8+pretrain_launcher~21G×8,非本线,未触碰)·git fetch+sync origin(ahead0/behind0·MEMORY/TASK/report无未提交改动)·报告确认存在(report_harness_doubao_pro_7way_swebench_tb_zh.html·7648B)·11-27令全闭环·待运维下一令·WAITING=1

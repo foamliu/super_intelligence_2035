@@ -282,7 +282,7 @@ PIDS=()
 for h in "${HARNESSES[@]}"; do
   LOG="$LOGDIR/${h}_doubao_pro.log"
   echo "Starting $h -> $LOG"
-  nice -n 10 nohup python3 "$VF_DIR/run_verified_full.py" predict \
+  nice -n 19 nohup python3 "$VF_DIR/run_verified_full.py" predict \
     --harness "$h" --workers "$PREDICT_WORKERS" \
     > "$LOG" 2>&1 &
   PID=$!
