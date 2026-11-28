@@ -1,4 +1,36 @@
 # OPS INBOX — 运维下发命令（外部运维编辑，中继只读）
+<!-- RUN_ID: 304 -->
+## RUN_ID 304 — **中继自检：relay 是否活着 / 303 是否被吃掉（只读 · 1 秒 · 2026-11-29 07:2x）**
+
+> 只读：不 kill / 不重启 / 不改任何文件。
+> 目的：303（`.29`+`.12` 内存采样）下发 ~25 分钟后 outbox 仍无记录、三台游标未推进 ⇒ 先判定 relay 进程是否存活。
+> **本 RUN 会先于 303 执行**（RUN_ID 大的在前）。若 304 都没回流 ⇒ relay 已死，需人工在 `.17` 重启。
+
+```bash
+echo "[0] host=$(hostname) date=$(date '+%F %T')"
+echo "=== [1] relay 进程 ==="
+ps -eo pid,ppid,etime,stat,args | grep -E '[o]ps_relay\.sh' | cut -c1-200
+echo "relay_count=$(pgrep -fc 'ops_relay\.sh' 2>/dev/null || echo 0)"
+echo "=== [2] relay 日志 ==="
+ls -l --time-style=+%F_%T /tmp/baize_ops_relay_*.log 2>/dev/null
+for f in /tmp/baize_ops_relay_*.log; do
+  [ -f "$f" ] || continue
+  echo "## $f"
+  tail -n 8 "$f" | cut -c1-200
+done
+echo "=== [3] 游标文件 ==="
+R=/nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/ops
+for f in .last_run_id .last_run_id.12 .last_run_id.17; do
+  [ -f "$R/$f" ] && echo "$f=$(cat "$R/$f")  mtime=$(stat -c %y "$R/$f" 2>/dev/null | cut -c1-19)"
+done
+echo "=== [4] inbox 顶部 RUN_ID ==="
+grep -o 'RUN_ID: [0-9]*' "$R/inbox.md" 2>/dev/null | head -3
+echo "=== [5] outbox 最近 3 条记录头 ==="
+grep -E '^## RUN_ID ' "$R/outbox.md" 2>/dev/null | head -3
+echo "=== [6] 目录可写性（中继必须能写 outbox）==="
+test -w "$R/outbox.md" && echo "outbox.md WRITABLE" || echo "outbox.md NOT_WRITABLE"
+echo "=== DONE 304 | $(date '+%F %T') ==="
+```
 <!-- RUN_ID: 303 -->
 ## RUN_ID 303 — **`.29` + `.12` 双节点内存快照 + 5s×60 粒度采样（只读 · 2026-11-29 07:2x）**
 
