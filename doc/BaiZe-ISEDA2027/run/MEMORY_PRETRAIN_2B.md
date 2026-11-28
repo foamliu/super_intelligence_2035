@@ -1,20 +1,20 @@
 WAITING: 0
 
-> 🔧 **心跳 · 2026-11-29 06:38 · #3624 · S2 长跑监控（只读）· iter=355,440/700,000 (50.78%) · step avg10≈6.94s ✅(≤7.4s) · loss avg10≈1.507（stable）· 0NaN · 0skip · 16×GPU 100% · S2 blend active · cursor offsets 未启用（⚠️观察项）**：
-> - **训练健康**：.29 pretrain_launcher PID 78322 活跃(uptime~10.6h·etimes=38148s) · DDP 同步正常。自 Nov28 20:00 起跑（config E: nw=2+no_mmap），已稳定运行 ~10.6h / ~5,440 步。日志 `/tmp/baize_s1_baize2b_worker.log`（.29 rank1）。
-> - **吞吐**：step 6901–6981ms（last10 逐条），avg10≈6941ms ≈ 6.94s ✅ · 吞吐 256×16384/6941 ≈ 604K tok/s。
-> - **Loss**：1.489–1.519（last10），avg10≈1.507；grad norm last10 0.078–0.090（normal）· LR 恒定 1.0e-3。
+> 🔧 **心跳 · 2026-11-29 06:46 · #3625 · S2 长跑监控（只读）· iter=355,500/700,000 (50.79%) · step avg10≈6.93s ✅(≤7.4s) · loss avg10≈1.508（stable）· 0NaN · 0skip · 16×GPU 97-100% · S2 blend active · cursor offsets 未启用（⚠️观察项）**：
+> - **训练健康**：.29 pretrain_launcher PID 78322 活跃(uptime~10.7h·etimes=38556s) · DDP 同步正常。自 Nov28 20:00 起跑（config E: nw=2+no_mmap），已稳定运行 ~10.7h / ~5,500 步。日志 `/tmp/baize_s1_baize2b_worker.log`（.29 rank1）。
+> - **吞吐**：step 6901–6981ms（last10 逐条），avg10≈6930ms ≈ 6.93s ✅ · 吞吐 256×16384/6930 ≈ 605K tok/s。
+> - **Loss**：1.489–1.518（last10），avg10≈1.508；grad norm last10 0.078–0.100（normal）· LR 恒定 1.0e-3。
 > - **NaN/skip**：last10 全 0 NaN / 0 skip ✅。
-> - **GPU**：.29 8×99-100% 73.7-74.2GB · .12 8×97-100% 73.8-74.6GB（DDP 同步正常）。
-> - **内存**：.29 RAM avail 1014G swap 7.8/8G(97.5%·si/so=0 ✅) · .12 RAM avail 975G swap 1/7G(14% ✅) · 无 OOM。
+> - **GPU**：.29 8×97-100% 73.7-74.2GB · .12 8×97-100% 73.8-74.6GB（DDP 同步正常）。
+> - **内存**：.29 RAM avail 1.0Ti swap 7.8/8G(97.5%·si/so=0 ✅) · .12 RAM avail 975G swap 1/7G(14% ✅) · 无 OOM。
 > - **S2 blend**：BLEND_TSV=blend_s2_preblend.tsv ✅ · shim applied ✅。
-> - **⚠️ cursor offsets 未启用**：`BLEND_CURSOR_OFFSETS_JSON=` (空) on both nodes → 共享源从头重读，与 S1 (0–350k) 可能重叠。影响~0.78%（5,440步/700k）。观察项，不重启（用户令「绝不退回 S1」）。
-> - **L1 eval**：340k=60.13% · 350k=58.25%（S2首点）· daemon PID 1952828 alive(idle·uptime~6.4h·etimes=23032s) · eval_next=360k (ETA≈15:25 Nov29, ~9h) · 10k cadence ✅ · 无活跃 eval（无 llama-server）。
+> - **⚠️ cursor offsets 未启用**：`BLEND_CURSOR_OFFSETS_JSON=` (空) on both nodes → 共享源从头重读，与 S1 (0–350k) 可能重叠。影响~0.79%（5,500步/700k）。观察项，不重启（用户令「绝不退回 S1」）。
+> - **L1 eval**：340k=60.13% · 350k=58.25%（S2首点）· daemon PID 1952828 alive(idle·uptime~6.5h·etimes=23406s) · eval_next=360k (ETA≈15:25 Nov29, ~8.7h) · 10k cadence ✅ · 无活跃 eval（无 llama-server）。
 > - **ckpt**：latest=iter_0354000（next=356000 ETA~07:43）。
 > - **git**：`git fetch origin` = up to date，无新运维令。
-> - **research 日报 11-29**：MoLT 建议（架构探索参考·非可执行）· 已纳入本轮计划但无即时动作。
+> - **research 日报 11-29**：MoLT 建议（循环 Transformer 架构对照臂·非可执行·不改主线配方）· 已纳入本轮计划但无即时动作。
 > - **体积**：MEMORY≈16.3KB ✅ · TASK≈30.4KB ✅（均 ≤32KB）。
-> - **结论**：S2 训练健康，继续只读监控。距 #3623（06:34）~4min，iter+40（355400→355440）。所有指标稳定。下一个里程碑：356k ckpt 落盘（ETA~07:43）→ 360k ckpt→L1 eval（ETA~15:25）。
+> - **结论**：S2 训练健康，继续只读监控。距 #3624（06:38）~8min，iter+60（355440→355500）。所有指标稳定。下一个里程碑：356k ckpt 落盘（ETA~07:43）→ 360k ckpt→L1 eval（ETA~15:25）。
 
 > 🔴 **内存清理巡检 · 2026-11-28 23:0x · #3605 · 用户令（19:0x 查两机内存+清理）**
 >
