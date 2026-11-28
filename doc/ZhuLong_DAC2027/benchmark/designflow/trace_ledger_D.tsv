@@ -2125,3 +2125,4 @@ ywyc1					case	EDA-Eval-DesignFlow-HybridConnPathRepairProduce-001	2026-11-28 21
 1789549789400_5xagb	wellesc	hfeg0plg17	180	schematic_netlist	case	EDA-Eval-DesignFlow-CrossScopeJumpProduce-001	2026-11-29 01:56	cross-scope-jump netlist trace enhancement; deepread done r1680, synthesis DEBT
 1795846248385_3jwzo	haifengf	hfeg0plg100	30	waveform	case	EDA-Eval-DesignFlow-WvBusTimingAnalyzeProduce-001	2026-11-29 02:42	
 1794713069725_hvt59	yohannw	hfeg0pnd001	30	analog_context	case	EDA-Eval-DesignFlow-ZlProjPathDeriveProduce-001	2026-11-29 03:05	
+1794874841494_838zt	e0046686	hfeg0plg10	21	schematic_netlist	claimed		2026-11-29 03:20	
