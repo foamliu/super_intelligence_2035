@@ -1,17 +1,18 @@
 WAITING: 0
 
-> 🔧 **心跳 · 2026-11-29 04:43 · #3608 · S2 长跑监控（只读）· iter=354,440/700,000 (50.6%) · step avg20≈6.93s ✅(≤7.4s) · loss≈1.505 · 0NaN · 0skip · 16×GPU 97-100% · S2 blend active · cursor offsets 未启用（⚠️观察项）**：
-> - **训练健康**：.29 PID 78322 + .12 PID 1520512 活跃，自 Nov28 20:00 起跑（config E: nw=2+no_mmap），已稳定运行 ~8.7h / ~4,440 步。日志 `/tmp/baize_s1_baize2b_worker.log`（.29 rank1）。
-> - **吞吐**：step 6892–7006ms（last20 逐条），avg20≈6.93s ✅ · 吞吐 256×16384/6934 ≈ 605K tok/s（与 S1 ~600K 同级）。
-> - **Loss**：1.494–1.540（last20），稳定无突跳 · grad norm 0.074–0.170（正常）· LR 恒定 1.0e-3。
-> - **GPU**：.29 8×97-100% 73.7–74.2GB · .12 8×100% 73.8–74.6GB。
-> - **内存**：.29 RAM avail 1022G swap 7.0G/8G(si/so=0) · load 21.5 · .12 RAM avail 984G swap 1.6G/8G · load 23.8 · 无 OOM。
+> 🔧 **心跳 · 2026-11-29 04:50 · #3609 · S2 长跑监控（只读）· iter=354,500/700,000 (50.6%) · step avg5≈6.95s ✅(≤7.4s) · loss≈1.505 · 0NaN · 0skip · 16×GPU 97-100% · S2 blend active · cursor offsets 未启用（⚠️观察项）**：
+> - **训练健康**：.29 PID 78322 + .12 PID 1520512 活跃，自 Nov28 20:00 起跑（config E: nw=2+no_mmap），已稳定运行 ~8.8h / ~4,500 步。日志 `/tmp/baize_s1_baize2b_worker.log`（.29 rank1）。
+> - **吞吐**：step 6894–7019ms（last5 逐条），avg5≈6.95s ✅ · 吞吐 256×16384/6947 ≈ 604K tok/s（与 S1 ~600K 同级）。
+> - **Loss**：1.499–1.525（last5），稳定无突跳 · grad norm 0.079–0.103（正常）· LR 恒定 1.0e-3。
+> - **GPU**：.29 8×97-100% 73.7–74.2GB · .12 8×97-100% 73.8–74.6GB。
+> - **内存**：.29 RAM avail 1021G swap 7G/7G(si/so=0) · load 21.9 · .12 RAM avail 981G swap 1G/7G · load 26.3 · 无 OOM。
 > - **S2 blend**：BLEND_TSV=blend_s2_preblend.tsv ✅ · shim `[blend-hot-switch] Bridge compat shim applied` 16/16 ranks ✅。
-> - **⚠️ cursor offsets 未启用**：`BLEND_CURSOR_OFFSETS_JSON=` (空) on both nodes → 共享源从头重读，与 S1 (0–350k) 可能重叠。影响~0.63%（4,440步/700k）。观察项，不重启（用户令「绝不退回 S1」）。
-> - **L1 eval**：340k=60.17% · 350k=59.17% (S1末点，-1.0pp 正常波动) · daemon PID 1952828 alive · eval_next=360k (ETA≈15:20 Nov29, ~10.6h) · 10k cadence ✅ · 无活跃 eval。
-> - **ckpt**：latest=iter_0354000（next=356000 ETA~07:42）。
-> - **research 日报 11-29**：1 条 pretrain 建议（MoLT 循环层架构对照臂·同吞吐 CE token 效率），属未来架构探索参考，当前 S2 训练期不可执行。
-> - **结论**：S2 训练健康，继续只读监控。cursor offsets 缺失为数据质量观察项（不构成即时风险）。
+> - **⚠️ cursor offsets 未启用**：`BLEND_CURSOR_OFFSETS_JSON=` (空) on both nodes → 共享源从头重读，与 S1 (0–350k) 可能重叠。影响~0.64%（4,500步/700k）。观察项，不重启（用户令「绝不退回 S1」）。
+> - **L1 eval**：340k=60.17% · 350k=59.17% (S1末点) · daemon PID 1952828 alive (etime~4.6h) · eval_next=360k (ETA≈15:20 Nov29, ~10.5h) · 10k cadence ✅ · 无活跃 eval。
+> - **ckpt**：latest=iter_0354000（next=356000 ETA~08:30）。
+> - **research 日报 11-29**（03:06）：1 条 pretrain 建议（MoLT 循环层架构对照臂·同吞吐 CE token 效率），属未来架构探索参考，当前 S2 训练期不可执行。已在上轮 #3608 审阅，无新增。
+> - **git**：`git fetch && merge origin/main` = Already up to date，无新运维令。
+> - **结论**：S2 训练健康，继续只读监控。距 #3608（04:43）仅 7min，数据无实质变化。cursor offsets 缺失仍为观察项。
 
 > 🔴 **内存清理巡检 · 2026-11-28 23:0x · #3605 · 用户令（19:0x 查两机内存+清理）**
 >
