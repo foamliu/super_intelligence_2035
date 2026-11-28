@@ -1,5 +1,53 @@
 # BAIZE_HARNESS_TASK.md
 
+### 🔴 用户令 · 2026-11-29 08:2x（**跑完 r2 → 妥善保存 → 启动 r3**）· ⬜ 待执行 · 最高优先（连续执行，不停在中间的等待态）
+
+> **一句话**：把 run2 跑完并存好，然后**直接起 run3**。目标是拿到 **run1/run2/run3 三轮**，满足论文口径「≥3 轮报 mean±std + 配对检验」。**不要跑完 r2 就停下等我**，按本节条件自检通过即自动接 r3。
+
+---
+
+#### 阶段 A：run2 跑完（predict + eval，闭环）
+1. **predict 跑到底**：8 路各 500，全部落 `predictions_doubao_pro_run2/`。中途任何 infra 失败（429/quota/timeout/进程死）**如实记录**，不得用 run1 数据顶替；单路重试次数与原因要写进 MEMORY。
+2. **run2 eval**：predict 8 路全完成后，按与 run1 **完全相同口径**跑 eval（resolved/500，分母固定 500）。
+3. **产出 run1 vs run2 对比**（原已计划）：
+   - `reports/report_harness_doubao_pro_8way_repro_zh.html`（逐路 Pass% 对比 + 逐题翻转矩阵 + 复现性结论）
+   - 逐路报 **翻转数**（run1 pass→run2 fail / run1 fail→run2 pass），并给 **McNemar** 或等价配对检验
+   - token 同样从 run2 prediction JSON 的 `usage` 字段聚合，**与 run1 表同列同格式**，便于横向对比
+4. **口径纪律**：run1/run2 **各自独立成表**，不得合并平均；跨轮变化若落在噪声带内，直说「不显著/在噪声带内」，🚫 不许写成「趋势向好」。
+
+#### 阶段 B：妥善保存（r2 完成后立刻做，一步都不能省）
+r1 已经因「后缀隔离」保住了；**r2 用同一套纪律**，并补上 r1 缺的持久化：
+5. **后缀隔离**：run2 的 predictions / progress / eval JSON / eval log dir 全部用 `_run2` 后缀，**禁止覆盖或删除 `_run1` 任何文件**（沿用 r1 已验证的做法）。
+6. **三重落盘**（这是「妥善保存」的硬要求，缺一不算完成）：
+   - ① **结果 JSON + 报告 + 生成器** 入 git（`reports/` + `run/harness/reports/` + `run/harness/gen_report_*.py`），**`git add -- <明确路径>` 后 push**；
+   - ② **原始 predictions 目录**（run1 与 run2 **都要**）打包到**持久存储**（NFS 如 `/nas_train/app.e0031982/harness_work/`），附 `sha256sum` 清单 + 文件数 + 打包时间，**不要只留在 `/tmp` 或 `.29` 本地**（venv-HOME-wipe 已证明本地会丢）；
+   - ③ **usage sidecar** 继续追加持久化（`gw_proxy_usage_20261129.jsonl`），并记 mtime / 行数。
+7. **保存自检（写成可复核的四证）**：run1 `7×500+zhulong499` / run2 同样对账 / 8 路 eval JSON resolved 与各自 report 一致 / 归档包 sha256 可校验。四证全过才允许进入阶段 C。
+
+#### 阶段 C：启动 r3（阶段 B 四证全过后，自动执行，不等我）
+8. **起跑前置（逐条打勾，缺一条就不起、并写 BLOCKED 等我）**：
+   - ☐ run2 predict + eval 全闭环，阶段 B 四证全过；
+   - ☐ **同 repo_commit / 同 8 harness 版本 / 同参数**（cline 3.0.76 · codex 0.172.0 · opencode v1.19.6 · claude-code 2.1.332 · hermes git.e0dcc39 · pi 1.6.1 · deepseek-harness 0.2.2rc2 · zhulong 无policy）及 `nice19 / OMP=8 / PREDICT_WORKERS=8`；
+   - ☐ gw_proxy ×3 健康、**0 个 429/quota 残留**、模型 = `doubao-seed-2.0-pro-cloud`；
+   - ☐ **pretrain step ≤ 7.4s**（当前 6.97s，余量薄；若超阈则推迟 r3 并报给我，🚫 不许为了跑 r3 影响 pretrain）；
+   - ☐ 内存 avail 充裕、无失控进程、`/nas_train` 与 `/tmp` 空间够（r2+r3 两轮产物）。
+9. **r3 执行**：`predictions_doubao_pro_run3/` + `_run3` 后缀隔离；predict → eval 同口径；**同样做阶段 B 的三重落盘**（不要在 r3 上又欠一次保存）。
+10. **三轮汇总（r3 eval 完成后交付）**：
+    - `reports/report_harness_doubao_pro_8way_3run_zh.html`：**主表一列一组 = run1 / run2 / run3 / mean±std**，Pass@1 与 token 都进表；
+    - 8 路逐路 mean±std（std 用样本标准差，注明 n=3）；
+    - **配对检验**：r1 vs r2、r2 vs r3、r1 vs r3 各做 McNemar（或 Wilcoxon signed-rank），报 p 值；不显著就写不显著；
+    - 落 `harness_3run_summary.json`（8 路 × 3 轮原始计数 + mean/std + 检验结果），便于复核。
+
+#### 纪律（贯穿 A/B/C）
+- **r1 是基准，任何情况下不得覆盖/删除**；r2、r3 同理。三轮并列，不合并。
+- **一次只推进一个阶段**，每完成 A、B、C 各 push 一次（commit 前缀 `harness: 11-29令 r2 done / r2 saved / r3 start / 3run summary ...`），便于我随时看到进度。
+- **infra ≠ 能力**：429/quota/timeout/进程死一律记 `infra`，不计入能力结论，也不得静默重跑覆盖。
+- **拿不到就 BLOCKED**：任何一格取不到写 `BLOCKED: 原因`，🚫 不许估算、🚫 不许跨轮顶替。
+- **不越界**：只动 harness 自己的产物与报告，不碰 pretrain / posttrain / vision / zhulong 的进程与文件。
+
+---
+
+
 ### 🆕 用户令 · 2026-11-29 08:0x（**run1 数据完整性核查 → 报 run1 单表（Pass@1 + token）**）· ⬜ 待执行
 
 > **运维的直接关切**：担心 r2 启动时把 r1 结果删了。请先用硬证据回答「r1 是否完好」，再出报告。**先核查、后出表，两件事分开做，核查结论先 push 一次。**
