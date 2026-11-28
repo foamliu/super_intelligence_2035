@@ -1,3 +1,18 @@
+WAITING: 0
+
+> 🔧 **心跳 · 2026-11-29 04:25 · #3606 · S2 长跑监控（只读）· iter=354,280/700,000 (50.6%) · step avg10≈6.91s ✅(≤7.4s) · loss≈1.51 · 0NaN · 0skip · 16×GPU 100% · S2 blend active · cursor offsets 未启用（⚠️见下）**：
+> - **训练健康**：.29 PID 78322 + .12 PID 1520512，自 Nov28 20:00 起跑（config E: nw=2+no_mmap），已稳定运行 ~8.4h / ~4,280 步。日志 `/tmp/baize_s1_baize2b_worker.log`（.29 rank1）。
+> - **吞吐**：step 6887–6979ms（last20 逐条），avg10≈6.91s ✅ · 吞吐 256×16384/6910 ≈ 607K tok/s（与 S1 ~600K 同级）。
+> - **Loss**：1.500–1.527（last20），稳定无突跳 · grad norm 0.074–0.232（正常）· LR 恒定 1.0e-3。
+> - **GPU**：.29 8×100% 73.7–74.2GB · .12 8×97–100% 73.8–74.6GB。
+> - **内存**：.29 RAM avail 1022G swap 7.0G/8G(si/so=0) · .12 RAM avail 983G swap 1.0G/8G(si/so=0) · 无 OOM。
+> - **S2 blend**：BLEND_TSV=blend_s2_preblend.tsv ✅ · shim `[blend-hot-switch] Bridge compat shim applied` 16/16 ranks ✅。
+> - **⚠️ cursor offsets 未启用**：`BLEND_CURSOR_OFFSETS_JSON=` (空) on both nodes → 共享源 (en_v1_4/ufw_l1_en_hq/ufw_zh/code_l2) 从头重读，与 S1 (0–350k) 已消费数据可能重叠。`cursor_offsets_350k.json` 文件在位但未被引用。**影响评估**：数据重复（质量）问题，非崩溃/NaN 问题；训练健康不中断；用户令「绝不退回 S1」⇒ 不重启。**标记为观察项，持续监控 loss 趋势**。
+> - **L1 eval**：340k harness_avg=60.17% · 350k harness_avg=59.17% (S1 末点，-1.0pp 正常波动) · daemon `baize_l1_autoqueue_continuous.sh` 运行中(PID 1952828) · eval_next=360k (ETA≈15:24 Nov29, ~5,720 步 ×6.9s≈11h)。
+> - **data 交接**：data R1179 结论「方案 E 持续达标，S2 可做」，step 2000(iter 352k) 验收通过；当前 step 4280，pretrain 长跑监控模式。
+> - **ckpt**：latest=iter_0354000（盘上 iter_0350000/352000/354000）。
+> - **结论**：S2 训练健康，继续只读监控。cursor offsets 缺失为数据质量观察项（不构成即时风险）。
+
 > 🔴 **内存清理巡检 · 2026-11-28 23:0x · #3605 · 用户令（19:0x 查两机内存+清理）**
 >
 > **OOM 定性（18:09 崩溃）**：dmesg/journalctl 无记录（权限受限或已轮转）；依 MEMORY #3582 既有定论：根因=fork-COW RSS 累积（nw=8×mmap→swap 耗尽→内核 OOM-kill rank13 DataLoader worker pid 3983423，SIGKILL `is killed by signal: Killed`）；修复=nw=2+no_mmap（commit c423bcb9cc 19:59）。当前 S2 以 nw=2 稳定运行（iter=351310 step~7.0s loss~1.498 0NaN 0skip）。
