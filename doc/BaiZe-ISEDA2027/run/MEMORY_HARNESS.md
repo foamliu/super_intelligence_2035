@@ -39,6 +39,7 @@ PHASE:        8路eval+报告 ALL DONE✅·任务书已标记闭环·等下一�
 阻塞:         无
 ERROR_COUNT:  0
  体积: TASK~27KB / MEMORY≈6KB
+  🔔 心跳 2026-11-29 03:15: 唤醒自检PASS(gw_proxy×3健康PID3990243/3990275/3990288·0失控eval进程·mem avail1023G·load22.9/224~10%·CPU89.9%idle)·git fetch+sync origin(ahead0/behind0·harness无未提交改动)·11-27令全闭环·待运维下一令·WAITING=1
   🔔 心跳 2026-11-29 02:56: 唤醒自检PASS(gw_proxy×3健康PID3990243/3990275/3990288·0失控eval进程·mem avail1023G·load25/224~11%)·git fetch+sync origin(ahead0·MEMORY/TASK无未提交改动)·最终报告确认存在(doc/BaiZe-ISEDA2027/reports/report_harness_doubao_pro_7way_swebench_tb_zh.html·commit44f693f090)·全8路Pass%(resolved/500): pi331=66.2%·zhulong325=65.0%·opencode321=64.2%·cc316=63.2%·cline-patched312=62.4%·hermes300=60.0%·dsh224=44.8%·codex220=44.0%·待运维下一令·WAITING=1
   🔔 心跳 2026-11-29 02:33: 唤醒自检PASS(gw_proxy×3健康·0失控eval进程·mem avail1023G·load24/224~11%)·11-27令全8路eval+报告已闭环(commits已push)·待运维下一令·WAITING=1
   🔔 心跳 2026-11-29 01:14: 资源自检PASS·opencode eval DONE✅(01:07,resolved=321)·zhulong predict 499/500✅→eval RUNNING 120/494
