@@ -4076,3 +4076,17 @@
 | 2026-11-28 | 本田在华首款高阶智驾车型：全新一代混动冠道搭载 Momenta R7 世界模型 | IT之家 `1/033/981` | news（第 367 轮 · §5） | https://www.ithome.com/1/033/981.htm |
 | 2026-11-28 | 我国太空数据中心在轨技术试验平台上线：辰光一号 01 星在轨 25000 TOPS，已部署 6 个模型完成在轨推理 | IT之家 `1/033/983` | news（第 367 轮 · §6） | https://www.ithome.com/1/033/983.htm |
 | 2026-11-28 | 浙江大学发布侵入式脑机接口系统 DeepAxtiv：6 例难治性抑郁症前瞻性临床，应答率 100%、缓解率 83% | IT之家 `1/034/010` | news（第 367 轮 · §6） | https://www.ithome.com/1/034/010.htm |
+| 2026-11-29 | 中国电信开源 Xing4.1-Preview：8192 张昇腾 910C 训出 285B 大模型，权重与 32 页技术报告全公开 | 量子位 `513535` | news（第 368 轮 · §1） | https://www.qbitai.com/2026/11/513535.html |
+| 2026-11-29 | 谷歌 DeepMind 工程师分享 Gemini 4 Neon「内部打开方式」：先删光旧规则 | 量子位 `513555` | news（第 368 轮 · §1） | https://www.qbitai.com/2026/11/513555.html |
+| 2026-11-29 | 实测研究：让 AI「先画图再答题」，平均准确率反降 3.7 个百分点（arXiv 2611.34935） | research 日报 `news_ready` | news（第 368 轮 · §1，论文口径 A） | https://arxiv.org/abs/2611.34935 |
+| 2026-11-29 | 纽约州总检察长设立 AI 安全执法专职部门 ASSET，将执行 2027 年生效的 RAISE 法案 | 纽约州总检察长办公室官网 | news（第 368 轮 · §3） | https://ag.ny.gov/press-release/2026/attorney-general-james-announces-creation-ai-safety-standards-enforcement-and |
+| 2026-11-29 | 韩国总理敦促三星、SK 海力士扩大招聘、增加实习与实操机会 | IT之家 `1/034/020` | news（第 368 轮 · §4） | https://www.ithome.com/1/034/020.htm |
+| 2026-11-29 | 黎曼猜想 7.6 万行 Lean 形式化证明通过 MIT、滑铁卢大学独立验证 | 量子位 `513484` | news（第 368 轮 · §4） | https://www.qbitai.com/2026/11/513484.html |
+| 2026-11-29 | xAI 联创张国栋、戴自航创办 Epochal，90 天做出「互联网时光机」Time Portal | 量子位 `513507` | news（第 368 轮 · §5） | https://www.qbitai.com/2026/11/513507.html |
+| 2026-11-29 | 从 AI 博客作者到 Anthropic 联创：Chris Olah 身价一度超 200 亿美元 | 量子位 `513577` | news（第 368 轮 · §5） | https://www.qbitai.com/2026/11/513577.html |
+| 2026-11-29 | 上汽奥迪 E7X 将成奥迪全球首个 L3 车型，搭载 Momenta R7 世界模型 | IT之家 `1/034/016` | news（第 368 轮 · §5） | https://www.ithome.com/1/034/016.htm |
+| 2026-11-29 | 华为星芒 OSTA O1 Pro 首销 3 天被爆激活约 4700 台，刘赫回应「呵呵，不予置评」 | IT之家 `1/034/026` | news（第 368 轮 · §5） | https://www.ithome.com/1/034/026.htm |
+| 2026-11-29 | 大航跃迁 150 吨级重复使用液氧甲烷发动机 QY-11 燃气发生器挤压试车成功 | IT之家 `1/034/004` | news（第 368 轮 · §6） | https://www.ithome.com/1/034/004.htm |
+| 2026-11-29 | 小鹏 X-Energy 兆瓦闪充在香港投运，计划三个月内建欧洲、澳洲首座兆瓦闪充 | IT之家 `1/034/028` | news（第 368 轮 · §6） | https://www.ithome.com/1/034/028.htm |
+| 2026-11-29 | Guardian：专家警告 AI 实验室「捂着炸弹级发现」 | Hacker News / The Guardian | analysis（第 368 轮 · 附录，仅留档防重评） | https://www.theguardian.com/technology/2026/nov/28/ai-artificial-intelligence-encryption-global-chaos |
+| 2026-11-29 | The Conversation：AI 监管可以从最危险的行业学到什么 | Hacker News / The Conversation | analysis（第 368 轮 · 附录，仅留档防重评） | https://theconversation.com/what-ai-regulation-could-learn-from-the-most-hazardous-industries-in-the-world-295475 |
