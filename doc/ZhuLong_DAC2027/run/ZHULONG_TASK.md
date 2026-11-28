@@ -1,5 +1,38 @@
 # ZHULONG_TASK.md — ZhuLong（DAC2027）EDA 消融评测 · 合并任务书
 
+> ## 🔴 2026-11-29 08:4x 用户令 · **用户质疑 CLEAN 判据：designflow 提交 ≠ Lite-500 被改 · 请用证据自查并回答** · ⬜ 待执行（优先于体温计常规轮次的心跳记录，**但不停止循环**）
+
+> **用户原话（质疑）**：「zhulong 为什么说没有 CLEAN？designflow 提交就没有 CLEAN？zhulong 跑的是 Lite-500，designflow 这边 Lite-500 早就改完了。」
+>
+> **这条令要你做的：不是直接改判据，而是先用证据回答用户的质疑。** 先查清事实、如实上报，等用户裁定后再改口径。**🚫 不要为了让 CLEAN 出现而擅自放宽判据。**
+
+> **一、必查事实（逐项给命令 + 输出 + 判定，不许只写结论）**
+> 1. **Lite-500 到底还在不在被改？**
+>    - 取 `benchmark/designflow/lite_health_all.tsv` 的 500 个 `case_id` 作为 Lite 名单（该文件恰好 500 行数据）。
+>    - 对 `benchmark/designflow/live_eval_changes.tsv` **全部历史行**逐行判断：该行 `case_id` **是否在这 500 个里**。
+>    - 输出三组数字：① 全表总行数 ② 落在 Lite-500 的行数 ③ **最后一次落在 Lite-500 的时间戳 + case_id + 改了什么**（`judge_layers` before→after、是否动 `check.py`）。
+>    - 再单独统计：**最近 48h（11-28 00:00 起）**内落在 Lite-500 的行数与时点。
+> 2. **Lite-500 的判分文件本身有没有变？** 除 `live_eval_changes.tsv` 外，直接看事实：
+>    - `git -C <EDA-Flow-Bench> log --since='2026-11-28' --name-only` 里，**涉及 Lite-500 那 500 个 case 目录的文件**有哪些（`check.py` / `cases/...` / test 字段）？
+>    - 用**文件内容哈希**（不是 commit 号）判断：把 500 个 Lite case 的 `check.py` sha256 汇总成一个总哈希，对比「11-28 00:00 那棵树」与「现在 HEAD」的总哈希。**总哈希相同 ⇒ 500 题的判分一字未动。**
+> 3. **`repo_commit` 漂移的实际影响**：统计 r1~r9 各轮起跑→收口期间，`repo_commit` 变了多少次、这些 commit 里**有多少实际触及 Lite-500 的判分文件**（按 2 的口径）。给出「漂移次数 vs 真正影响 Lite 的 commit 数」对比。
+
+> **二、必须回答的问题（写进 MEMORY 首屏，简明扼要）**
+> 1. 用户说「Lite-500 早就改完了」——按你的证据，**成立还是不成立**？给一句话结论 + 支撑数字。
+> 2. 现在 `CLEAN` 判据写的是「`live_eval_changes.tsv` 无新增行 **且** `repo_commit` 未变」。**这两条在 designflow 持续在 non-Lite 池造题的前提下，是不是永远无法满足？** 如实回答「是 / 不是」并给理由。
+> 3. 若第 2 问答案是「是」⇒ 说明**当前 CLEAN 判据与用户本意（看 Lite-500 是否收敛）不匹配**，这是判定口径的缺陷，**不是 designflow 的问题**。请明确说清：这是判据问题、还是事实问题。
+> 4. **按「只认 Lite-500」的口径回溯重算历史轮次**：r1~r9 各自在「本轮期间 Lite-500 的判分文件是否有实质变化」下，应标 `CLEAN` / `MIXED` / `VOID`（VOID 条件不变）。给一张逐轮表格。**这是回溯演练，不是宣布新判据。**
+
+> **三、处理规则**
+> - **本轮只做核查 + 回答，不改 `ZHULONG_TASK.md` 的判据文字、不改体温计循环、不停跑。** 改判据由用户看过你的回答后裁定。
+> - `thermo r9` 若已在跑：**让它跑完**，照常按现有判据标轮级状态；核查工作并行做，**🚫 不 kill r9、🚫 不重跑**。
+> - 结论落到 `run/reports/thermo_clean_criteria_audit.md`（中文，含上面三项证据的原文摘录 + 四个问题的回答 + 回溯表格），并 push。
+> - MEMORY 首屏加一行：`CLEAN判据自查: <一句话结论> · 详见 reports/thermo_clean_criteria_audit.md`。
+> - 若证据显示「Lite-500 确实仍在被频繁改动」⇒ **如实写，不要迎合用户质疑**；反之亦然。**结论跟着证据走，不跟着任何人走。**
+
+---
+
+
 > ## 🌡️ 2026-11-26 21:0x 用户令 · **本线转为 designflow 的「体温计」：lite-500 × doubao-pro 连续循环评测 · 只有用户令才停**
 >
 > **用户原话**：「安排 zhulong 不断起 lite-500+doubao-pro 评测，做 designflow 的『体温计』，需要停止时我会下用户令」
