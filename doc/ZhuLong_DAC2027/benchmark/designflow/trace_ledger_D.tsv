@@ -2133,3 +2133,6 @@ ywyc1					case	EDA-Eval-DesignFlow-HybridConnPathRepairProduce-001	2026-11-28 21
 1789525768397_dn20j	wellesc	hfeg0plg17	86	waveform	parked		2026-11-29 04:34	reserved-secondary: wellesc netlist:175+waveview:131; re-claim if ji5a2 parks
 1795745814454_2jow1	dsgao	hfhds201	460	analog_context	case	EDA-Eval-DesignFlow-TmPatternAutoGen-001	2026-11-29 05:39	LIVE-NA pure-Python static judge, 15 conds a-o, 5 neg distinct first-fails c,d,e,f,g
 1795777351808_9t4zp.messages.json	alan17z	hfhds201	121	schematic_netlist	case	EDA-Eval-DesignFlow-ZqCalibCodeSolveProduce-001	2026-11-29 06:18	
+1795412904589_hmqj3	kaixuanx	hfeg0plg57	80	waveform	case	EDA-Eval-DesignFlow-QuadClockSkewMeasureProduce-001	2026-11-29 06:41	
+1790075585215_gicrz	wellesc	hfeg0pkn004	77	waveform	parked		2026-11-29 06:41	peeked r1694 fresh waveview wellesc reserved future
+1795522826931_sj2ik	sijialv	hfeg0pgn145	80	schematic_netlist	parked		2026-11-29 06:41	peeked r1694 mixed verilog/netlist reserved future
