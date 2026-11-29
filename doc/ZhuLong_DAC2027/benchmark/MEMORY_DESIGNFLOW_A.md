@@ -1,3 +1,4 @@
+→ r1719 详块见 daily_A_2026-11-29.md §r1719
 → r1718 详块见 daily_A_2026-11-29.md §r1718
 
 → r1714 详块见 daily_A_2026-11-29.md §r1714
@@ -29,7 +30,7 @@ LITE_FIX: A=116/116 green ✅ · P0 余 0(A 自身) · 本轮 0 fix+3 spot-check
 → r1717 详块见 daily_A_2026-11-29.md §r1717
 → r1716 详块见 daily_A_2026-11-29.md §r1716
 → r1715 详块见 daily_A_2026-11-29.md §r1715
-WAITING: 0（r1718: MEMORY 体积治理(归档)轮·0 交付 case·0 改既有 check.py·0 碰别 shard. 承 r1717 收口(WAITING 0). r1717 已确认 A-domain fresh 池三档枯竭(0 genuine A, red line #1 不可造 case). 本轮核心=MEMORY 体积治理: 治理前 81KB 严重超 40KB 红线(近 10+ 轮未清), 病因=r1695-r1714 共 20 轮全量心跳 inline 与 daily 冗余. 脚本将 20 条 `^r1\d{3} ·` 全量心跳行替换为 1 行指针 `→ r1XXX 详块见 daily_A_2026-11-29.md §r1XXX`(对齐既有 r1672-r1694/r1715-r1717 指针约定, 零信息丢失, 原文已在 daily). 治理后 MEMORY 81KB→20KB(回合规). TASK_A=43KB 超 40KB 红线但为只读指令文件未动. .75 REACH_OK(eda_flow MCP list_files 结构化响应, MCP 在线; 本 session eda_flow 目录未暴露 open_session/run_commands, 本轮纯文档无需实跑). 9 项: .75 REACH_OK + scan=224220 不变 + summary_stats 不变 + scansync 一致(承 r1717) + judge_layers 0 新增 + neg-selftest 0 新增 + nonlite 469/469 + Lite 116/116 + changes.tsv A 0 改. PAPER_SKIP(no latexmk). 📦 体积: MEMORY 81KB→20KB / TASK_A=43KB(只读未动). 详 daily §r1718.）
+WAITING: 0（r1719: fullscan 常驻令·teeth-guard 监控轮·0 交付 case·0 改既有 check.py·0 碰别 shard. 承 r1718 收口(WAITING 0). A-domain fresh 池 r1717 三档确认枯竭(0 genuine A), red line #1 不可造 case. .75 REACH_OK hfhds201(open_session+run_commands 5 条 RC=0, 23:08). scan=ssh_eda_search_20261129_224220 不变(最新, 22:48 落盘 57943 行, 无更新扫描, pgrep 无 orchestrator). 距 r1717 fullscan 仅 ~20 min, 远短于其 11h45m 窗口(该窗口仅产 35 new mc10/0 genuine A) ⇒ 短期不重扫. scansync 一致(224220 自比自 0 new), summary_stats 不变(承 r1717, mc10=5435/shard_A_new_genuine=0). ledger: covered=566/parked=374/claimed=0/剩余≈4503(全 C/D/B-drift 或 thin). discuss 配额 0/4 无欠(自 r1692 末次 case 交付以来 0 造题轮). 9 项全绿: .75 REACH_OK + scan=224220 不变 + summary_stats 不变 + scansync 一致 + judge_layers 0 新增 + neg-selftest 0 新增 + nonlite 469/469 + Lite 116/116 + changes.tsv A 0 改. PAPER_SKIP(no latexmk). 📦 体积: MEMORY≈20KB(合规)/TASK_A=43KB(只读未动). 详 daily §r1719.）
 
 
 → r1694 详块见 daily_A_2026-11-29.md §r1694
