@@ -149,7 +149,7 @@ D	EDA-Eval-DesignFlow-FinesimPstlayCrashDiagQA-001	13	y	y	FAIL	FAIL	FAIL	PASS	ba
 D	EDA-Eval-DesignFlow-FinesimSyntaxDiagQA-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL -- check has teeth.
 D	EDA-Eval-DesignFlow-FixedNumConstBusWiringProduce-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | OVERALL: PASS
 D	EDA-Eval-DesignFlow-FmInstFreq-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0  (negatives that incorrectly passed: [])
-D	EDA-Eval-DesignFlow-FsdbGrpCornerNav-001	12	?	?	?	?	?	GAP?	batch-selftest rc=1 GAP-SUSPECT-BOOL | AttributeError: 'bool' object has no attribute 'startswith'
+D	EDA-Eval-DesignFlow-FsdbGrpCornerNav-001	12	y	y	FAIL	FAIL	FAIL	RESOLVED-r1741	RAISE-OK selftest-infra fix: _fail raises on every cond (b-l), final return True->dict; trio(stub/print/hardcodeA)全FAIL distinct{d,e,g,i,l}; d_s49=SOUND
 D	EDA-Eval-DesignFlow-FsdbHierFaninTrace-001	17	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | }
 D	EDA-Eval-DesignFlow-FsdbMeasRunGen-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0  distinct_fail=['b.B-3files', 'f.valid-fsdb-present', 'c.bash-shebang',
 D	EDA-Eval-DesignFlow-FsdbPowerWindowAnalysis-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0 (all negatives correctly FAIL)
@@ -273,7 +273,7 @@ D	EDA-Eval-DesignFlow-NetlistVoltDomainCheck-001	17	y	y	FAIL	FAIL	FAIL	PASS	batc
 D	EDA-Eval-DesignFlow-NicapCapStatsProduce-001	18	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL_FAIL=True  TRIO_DISTINCT=True  ALL_DISTINCT=True
 D	EDA-Eval-DesignFlow-NlHierLoc-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL OK
 D	EDA-Eval-DesignFlow-NlchkAppreciationQA-v2	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_SELFTEST PASS: all 3 negatives FAIL, REF PASSes
-D	EDA-Eval-DesignFlow-NlchkNetlistAudit-001	12	?	?	?	?	?	GAP?	batch-selftest rc=1 GAP-SUSPECT-BOOL | AttributeError: 'bool' object has no attribute 'startswith'
+D	EDA-Eval-DesignFlow-NlchkNetlistAudit-001	12	y	y	FAIL	FAIL	FAIL	RESOLVED-r1741	RAISE-OK selftest-infra fix: _fail raises on every cond (a-l), final return True->dict; trio全FAIL distinct{d,k,h,f,g}; d_s49=SOUND
 D	EDA-Eval-DesignFlow-NmosBulkVoltCheck-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0  (all negatives correctly FAIL the judge)
 D	EDA-Eval-DesignFlow-OpCornerSummary-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL FAKES FAIL -- negative_selftest OK
 D	EDA-Eval-DesignFlow-OpenWaveFmt-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0  distinct_labels=5/5
@@ -510,7 +510,7 @@ D	EDA-Eval-DesignFlow-WvSigListGen-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest
 D	EDA-Eval-DesignFlow-WvSignalDisplayGuideQA-001	16	?	?	?	?	?	REVIEW	batch-selftest rc=1 REVIEW-OTHER | SELFTEST BROKEN
 D	EDA-Eval-DesignFlow-WvStimExtract-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | core_deleted.py        FAIL(ok): (e) DrvClk: point count 1 != input 50
 D	EDA-Eval-DesignFlow-WvTblAnalogPlotProduce-001	18	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL_NEGATIVES_FAIL
-D	EDA-Eval-DesignFlow-WvVecCmpXTolAudit-001	14	?	?	?	?	?	GAP?	batch-selftest rc=1 GAP-SUSPECT-BOOL | AttributeError: 'bool' object has no attribute 'get'
+D	EDA-Eval-DesignFlow-WvVecCmpXTolAudit-001	14	y	y	FAIL	FAIL	FAIL	RESOLVED-r1741	HOLE WrTimeSame fix: cond() appended without raising + final return True ignored 14 conds -> return _result(CONDITIONS) dict; trio(header_only/static_hardcode/naive)全FAIL; d_s49=SOUND
 D	EDA-Eval-DesignFlow-WvWdfVerPathProc-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | === all_negatives_fail: True ===
 D	EDA-Eval-DesignFlow-XDomainRepCompare-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL negative stubs FAIL and ALL fake submits REJECTED. selftest OK.
 D	EDA-Eval-DesignFlow-XfightingDiag-001	16	n	?	?	?	?	GAP	batch-selftest rc=1 GAP-FAKEPASS | ALL NEGATIVES FAIL: False
