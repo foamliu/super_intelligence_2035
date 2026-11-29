@@ -152,3 +152,37 @@ GAP-FAKEPASS 修复 4/9(r1734 修 2 + r1735 修 2),剩 5 条待修:
 - cond_dict>0 二条(ScriptParamExplainQA/SimFailTimeoutDiagQA):有早 return tuple + __main__ unpack,同 r1734 WrTimeSame 改 dict + __main__。
 
 27 GAP?(SUSPECT-BOOL)疑同根(selftest unpack bool 崩),待修 check 返回形状后多数转 PASS 或显 hole。
+
+## r1528 B shard 全量 WrTimeSame 普查（2026-11-30）· 0 HOLE
+
+### 背景与动机
+r1741–r1747 D shard 连续修 12 条 `WrTimeSame` / `GAP-SUSPECT-BOOL` 真洞（check 末尾 `return True` 忽略 append-without-raise 的累积条件 → 任何到达末尾的假提交 = PASS = §4.9 红线违规）。`anti_hardcode_audit_all.tsv` 显示 D 已审 513 条，A/B/C 各仅 1 条。**B shard 647 case 从未做过该模式普查** = §4.9 红线盲区。本轮填补。
+
+### 方法（两段式：静态初筛 + 真值复核）
+1. **AST 初筛**（`_scan_B_wrts.py`）：对 `cases/B/*.json` 的内联 `test` 字段解析 AST，找 `check()` 末语句为裸 `return True` 且函数体含条件累积器（`.append(` / `Name[..]=..` / `_cond|_add|_fail|...` helper 调用）且函数体内 `raise` 计数=0 的 case。
+   - 结果：**109 条 SUSPECT**（647 中）。注：该启发式会误报，因为 `fail()` 等 raising helper 定义在 `check()` 外、AST 不计入 check 体 raise 数。
+2. **真值复核 §4.9(a) 空壳探针**（`_probe_B_empty.py`）：对 109 条逐条 `exec` check.py 后用空 `submit.zip`（仅含 placeholder.txt）调用 `check(zp,tmp)`：
+   - 返回 `True` / `{'pass':True}` ⇒ **REAL HOLE**
+   - 抛 `AssertionError` / 返回 False / dict pass=False ⇒ **CORRECT**（raise-on-fail）
+3. **14 条 EXC 复核**：空壳探针因 hidden B 未暂存抛 `FileNotFoundError`（= FAIL，非洞），改跑各自 `reference/<cid>/negative_selftest.py`（正确暂存 hidden B + 构造假提交）作终判。
+
+### 汇总
+| 判定 | 数量 | 含义 |
+|---|--:|---|
+| SUSPECT (AST 初筛) | 109 | 裸 return True + 累积器 + check 体内 raise=0 |
+| REAL HOLE (空壳探针) | **0** | 无任何假提交能 PASS |
+| OK-RAISES / OK-FailFalse | 95 | 空壳 → check 抛 AssertionError（raise-on-fail），return True 仅在全过路径 |
+| EXC → selftest rc=0 | 14 | 空壳抛 FileNotFoundError(=FAIL)；selftest rc=0（REF PASS + 全 neg FAIL）确认正确 |
+| **总 HOLE** | **0** | B shard 无 WrTimeSame 洞 |
+
+### 关键结构性结论
+**B shard check.py 一致使用 raise-on-fail 模式**：`fail(msg)` 定义为 `raise AssertionError(msg)`，每个失败条件直接 `fail(...)` 抛出，末尾 `return True` 仅在所有条件通过时到达 = 严格契约下正确 PASS。这与 D shard 的 `_cond/_add` append-without-raise 家族根本不同——后者才是 WrTimeSame 真洞温床。**B 的 `return True` 不是洞，是合规的 raise-on-fail 收尾。**
+
+### 产出
+- `designflow/anti_hardcode_audit_B.tsv`（109 行，全 PASS，含 k_check / probe 信号 / selftest rc / note）
+- 0 check.py 修改（无洞可修），0 JSON test 字段同步
+- `.75` eda_flow MCP 未触发（纯静态 AST + 本地 exec 复核）
+
+### 后续
+- B shard WrTimeSame 普查闭合。剩余 A(1)/C(1) 仍未做全量普查，按职责边界由各 shard agent 接续（本轮只读不改他人 shard）。
+- B 仍可继续扩样其它 §4.9 变体（如 dead-code 模式 r1747 TrimMuxInvDiff、NECRC selftest-infra 模式），但本轮空壳探针已覆盖最主流 FAKEPASS 路径，0 洞 ⇒ B §4.9 红线当前健康。
