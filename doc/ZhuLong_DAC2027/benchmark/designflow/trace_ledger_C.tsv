@@ -1449,3 +1449,11 @@ gu7pf					case	CalibreOverlapArea-001	2026-11-28 09:01
 1789349248631_hb6xq.messages.json	ivyli	hfeg0plg79	338	physical_verify	case	EDA-Eval-DesignFlow-DanglingDrcDeckSkillSplit-001	2026-11-29 18:14	
 1795003274428_gpy0p	liwan	hfeg0plg82	312	physical_verify	case	EDA-Eval-DesignFlow-DrcSummaryCountCompare-001	2026-11-29 19:06	
 1795586780237_g5o31	jmgu	hfeg0plg58	192	physical_verify	case	EDA-Eval-DesignFlow-DrcDeckRuleCompare-001	2026-11-29 19:43	
+1795580655703_8lo0e.messages.json	wenhanz	hfeg0plg106	342	physical_verify	parked		2026-11-29 20:22	r1589: L2 skill-driven stdcell-drc-predictor (interactive pyAether layout scan), not produce
+1795523960833_m1ctb.messages.json	legendd	hfeg0plg106	335	physical_verify	parked		2026-11-29 20:22	r1589: L2 interactive layout via-cut fix (user teaches), not produce
+1795761481116_bo0tr.messages.json	xxchen	hfeg0plg09	331	physical_verify	parked		2026-11-29 20:22	r1589: L2 repo refactor (merge gdsView into DRC_pattern_tool), repo-dependent not produce
+1789438701651_e7zap.messages.json	e0020134	hfeg0plg15	312	physical_verify	parked		2026-11-29 20:22	r1589: L2 env-config (virtuoso connection check), not produce
+1795159951898_jaay4.messages.json	chengk	hfeg0plg18	305	physical_verify	parked		2026-11-29 20:22	r1589: L2 doc-gen via brainstorming skill (HARD-GATE interactive), not produce
+1795662849809_4uvd9.messages.json	lenali	hfeg0pgn144	303	physical_verify	parked		2026-11-29 20:22	r1589: analysis task (calibre/argus refdeck new-old compare; assistant wrote analysis not script); all 6 decks share same VARIABLE names so new/old marker in TCL/.pvrs structure needs full deepread, not clean produce
+1795774832609_hs8mt.messages.json	xxchen	hfeg0plg09	290	physical_verify	parked		2026-11-29 20:22	r1589: L2 config-section merge (NCH qa_config), one-off fuzzy merge not parameterized produce
+1794816063102_dhgd8.messages.json	jmgu	hfeg0plg05	274	physical_verify	parked		2026-11-29 20:22	r1589: L2 skill install verification (5 skills), interactive not produce
