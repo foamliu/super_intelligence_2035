@@ -382,14 +382,14 @@ D	EDA-Eval-DesignFlow-SpStimLoopAudit-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selft
 D	EDA-Eval-DesignFlow-SpSweepDeckGen-001	18	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0  (3/3 negatives FAIL as required)
 D	EDA-Eval-DesignFlow-SpTestbenchParamFix-001	14	?	?	?	?	?	GAP?	batch-selftest rc=1 GAP-SUSPECT-BOOL | TypeError: 'bool' object is not iterable
 D	EDA-Eval-DesignFlow-SpfBitcellParmHack-001	18	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_SELTEST: ALL FAIL (good)
-D	EDA-Eval-DesignFlow-SpfCapResAnomaly-001	14	?	?	?	?	?	GAP?	batch-selftest rc=1 GAP-SUSPECT-BOOL | TypeError: 'bool' object is not iterable
+D	EDA-Eval-DesignFlow-SpfCapResAnomaly-001	14	y	y	n	n	n	RESOLVED-r1739	fixed WrTimeSame: return True→_result(conds) dict + _reject for REJECTED; selftest dict parse; 4neg FAIL §4.9 trio 3-distinct; REF 14/14
 D	EDA-Eval-DesignFlow-SpfCleanFlow-001	14	?	?	?	?	?	REVIEW-INFRA	batch-selftest rc=1 SELFTEST-INFRA | zipfile.BadZipFile: File is not a zip file
 D	EDA-Eval-DesignFlow-SpfCouplingCapExtract-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL
 D	EDA-Eval-DesignFlow-SpfDielectricLeakageQA-001	18	?	?	?	?	?	REF-BROKEN	batch-selftest rc=1 REF-BROKEN | !!! REF MUST PASS -- aborting
 D	EDA-Eval-DesignFlow-SpfDiffCompare-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | OK: all 3 negatives FAIL the grader
 D	EDA-Eval-DesignFlow-SpfLayerAnnotate-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | RESULT: ALL FAIL (selftest PASS)
 D	EDA-Eval-DesignFlow-SpfRccShieldDiff-001	13	?	?	?	?	?	REVIEW-INFRA	batch-selftest rc=1 SELFTEST-INFRA | FileNotFoundError: [Errno 2] No such file or directory: '/nasdata/app.e0031982/c
-D	EDA-Eval-DesignFlow-SpfResPathTrace-001	14	?	?	?	?	?	GAP?	batch-selftest rc=1 GAP-SUSPECT-BOOL | TypeError: 'bool' object is not iterable
+D	EDA-Eval-DesignFlow-SpfResPathTrace-001	14	y	y	n	n	n	RESOLVED-r1739	fixed WrTimeSame: return True→_result(conds) dict + _reject for REJECTED; added import json; selftest dict parse; 4neg FAIL §4.9 trio 3-distinct; REF 14/14
 D	EDA-Eval-DesignFlow-SpfTriggerMonitor-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_SELFTEST PASS: all 5 negatives FAIL check as expected
 D	EDA-Eval-DesignFlow-SpfTrueShortScan-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL_NEG_FAIL=True  n_distinct_labels=4/4
 D	EDA-Eval-DesignFlow-SpfstdBtn-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEGATIVE SELFTEST: OK (all negatives correctly FAIL)
