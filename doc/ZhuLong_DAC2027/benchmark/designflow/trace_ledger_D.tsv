@@ -2149,4 +2149,4 @@ c4c4w					case	EDA-Eval-DesignFlow-AgingAuditProduce-001	2026-11-29 10:05
 1792717553022_nf7ba	wellesc	hfeg0pkn004	33	schematic_netlist	parked		2026-11-29 10:34	dup-of-uz2b6-pipeline: wellesc verilog_lib_trans_v1 (older version of r1700 uz2b6 v3copy); same SPICE->Verilog stdcell conversion pipeline, same DUPIDN/mid declaration normalization angle; not distinct enough for standalone case
 1793499972483_8dvt9					case	EDA-Eval-DesignFlow-CellCalibListEnrich-001	2026-11-29 10:51	
 1795609627788_zgaf1.messages.json	jason17w	hfeg0pbn16	166	schematic_netlist	case	EDA-Eval-DesignFlow-VssPortMismatchFixProduce-001	2026-11-29 11:17	
-1795573101489_mr6f5.messages.json	junjiej	hfeg0plg53	229	schematic_netlist	deepread		2026-11-29 11:38	vlog module logic-chain extract reframe; DEBT 合成下一轮
+1795573101489_mr6f5.messages.json	junjiej	hfeg0plg53	229	schematic_netlist	case	EDA-Eval-DesignFlow-VlogModuleLogicChainExtract-001	2026-11-29 12:00	vlog module logic-chain extract reframe; DEBT 合成下一轮
