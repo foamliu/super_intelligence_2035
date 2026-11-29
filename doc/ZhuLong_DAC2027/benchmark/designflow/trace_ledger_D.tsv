@@ -1605,7 +1605,7 @@ yaddy	xinqiaoz	hfeg0pkn002	0	schematic_netlist	parked		2026-11-08 12:35	r401 pee
 1793709033851_abprg	e0017906	hfeg0plg49	161	analog_context	parked		2026-11-13 12:10	r611 peek: SKILL.md step-execution cm1_fc_WrApFIFO signal analysis (user drives steps, not clean produce)
 1793878065459_mpszz				analog_context	parked		2026-11-13 12:10	r611 peek: session NOT FOUND on .75 at expected path
 1786589935783_6u6yk				analog_context	parked		2026-11-13 12:10	r611 peek: session NOT FOUND on .75 at expected path
-1793944646737_eb49z		hfeg0plg(172.16.8.190)		analog_context	parked		2026-11-13 12:10	r611 peek: ssh to 172.16.8.190 timed out, could not peek
+1793944646737_eb49z		hfeg0plg(172.16.8.190)		analog_context	parked		2026-11-29 09:31	r1701: Q&A/analysis session (explain dejoa verilog/wrrd_sequence/top.sv, diagnose hcells_merge_CVPS errors); 245 netlist tool-calls were reads to explain, not generation. Reject (supersedes r611 ssh-timeout note).
 1791602523481_i33cs	rongtaoy	hfeg0pkn002	92	schematic_netlist	case	EDA-Eval-DesignFlow-ScriptCatalogQA-001	2026-11-15 20:45	r611 peek: Q&A 解释 coupling_compare 脚本都干啥 (analysis, not produce)
 1792546653992_vwgeo	deniss	hfeg0plg91	74	analog_context	case	EDA-Eval-DesignFlow-GenRunFuncExplainQA-001	2026-11-15 22:11	r611 peek: Q&A @gen_run.py 分析文件功能 (analysis, not produce)
 1791983748341_mx4t6	colinxu	hfeg0plg55	69	layout_aether	parked		2026-11-13 12:11	r611 peek: CLEAN produce (add TOP label to open cell+save) BUT view=and2Lx1/layout = layout_aether (shard C), wrong domain for D
@@ -2140,3 +2140,7 @@ ywyc1					case	EDA-Eval-DesignFlow-HybridConnPathRepairProduce-001	2026-11-28 21
 1795588246903_w1g29.messages.json	e03101	hfeg0plg96	135	schematic_netlist	case	EDA-Eval-DesignFlow-VlogIncludeRewriteProduce-001	2026-11-29 07:34	
 1787743463896_sjzm0					case	EDA-Eval-DesignFlow-PinEdgeClassifyProduce-001	2026-11-29 08:06	
 1795508433333_uz2b6.messages.json	wellesc	hfeg0plg17	359	schematic_netlist	case	EDA-Eval-DesignFlow-NetlistTailStripProduce-001	2026-11-29 08:58	
+1795166421741_1lqep	chuanqiz	hfeg0pnd001	32	schematic_netlist	parked		2026-11-29 09:26	r1701: Q&A/explanation session (explain preinst.pl, review skill files); not a produce task; 245 netlist tool-calls were reads to explain, not generation. Reject.
+1794987555129_579yv	adaml	hfhds201	162	schematic_netlist	parked		2026-11-29 09:31	r1701 false-positive: not a produce task (see deepread note); D-keyword counts from read/explain, not generation
+1795593122716_e6pwy	adaml	hfhds201	51	schematic_netlist	parked		2026-11-29 09:31	r1701 false-positive: not a produce task (see deepread note); D-keyword counts from read/explain, not generation
+1794968719744_90j7n	e0025768	hfeg0pnd001	25	schematic_netlist	parked		2026-11-29 09:31	r1701 false-positive: not a produce task (see deepread note); D-keyword counts from read/explain, not generation
