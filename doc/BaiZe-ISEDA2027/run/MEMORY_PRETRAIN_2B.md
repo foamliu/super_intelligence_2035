@@ -1,20 +1,20 @@
 WAITING: 0
 
-> 🔧 **心跳 · 2026-11-29 19:41 · #3715 · S2 长跑监控（只读）· iter=362,210/700,000 (51.7%) · step avg(last10)=6.93s ✅(≤7.4s) · loss avg=1.488 stable · 0NaN · 0skip · 16×GPU .29=97-100%/.12=97-100% · S2 blend active · autoqueue idle · next 10k=370k ETA~Nov30 10:41 · next ckpt=364k ETA~23:06 · 本轮无新grad norm spike**
-> - **训练健康**：.29 pretrain_launcher PID 78322 活跃(uptime~23.6h·etimes=84994s) · DDP 正常（训练持续推进✅）· 自 Nov28 20:00 起跑（config E: nw=2+no_mmap），已稳定运行 ~23.6h / ~12,210 步。
-> - **吞吐**：step times last10=6899-6990ms avg=6933ms=6.93s ✅ · 吞吐 ≈605K tok/s。
-> - **Loss**：avg=1.488（range 1.473-1.505·无趋势性上升）· LR 恒定 1.0e-3 · grad norm last10=0.075-0.166（baseline 0.075-0.093·0.166 at iter362190 minor blip·benign✅）· ⚠️历史spike top5(全S2日志sort·无变化)：iter356500=250.689(稳态·benign)·iter350420=158.748(warmup·正常)·iter357590=10.200(稳态·benign)·iter352930=2.258(post-warmup·recovered)·iter360960=1.835(benign)·全catalogued✅·本轮无新spike。
-> - **NaN/skip**：0 NaN / 0 skip ✅（全S2日志grep确认·1220 logged iters all 0/0）。
-> - **GPU**：.29 8×97-100% ~74GB ✅（nvidia-smi确认）· .12 8×97-100% ~74GB ✅（SSH确认）。
-> - **内存**：.29 avail=1003G swap=7/8G(si/so=0✅·vmstat确认) · load=27.71/29.10/28.47（正常✅）· .12 avail=966G load=22.77/23.92/24.00（正常✅·SSH确认）。
+> 🔧 **心跳 · 2026-11-29 19:47 · #3716 · S2 长跑监控（只读）· iter=362,260/700,000 (51.8%) · step avg(last10)=6.93s ✅(≤7.4s) · loss avg=1.487 stable · 0NaN · 0skip · 16×GPU .29=95-100%/.12=97-100% · S2 blend active · autoqueue idle · next 10k=370k ETA~Nov30 10:41 · next ckpt=364k ETA~23:06 · 本轮无新grad norm spike**
+> - **训练健康**：.29 pretrain_launcher PID 78322 活跃(uptime~23.7h·etimes=85470s) · DDP 正常（训练持续推进✅）· 自 Nov28 20:00 起跑（config E: nw=2+no_mmap），已稳定运行 ~23.7h / ~12,260 步。
+> - **吞吐**：step times last10=6899-6996ms avg=6927ms=6.93s ✅ · 吞吐 ≈605K tok/s。
+> - **Loss**：avg=1.487（range 1.473-1.505·无趋势性上升）· LR 恒定 1.0e-3 · grad norm last10=0.077-0.166（baseline 0.075-0.093·0.166 at iter362190 + 0.144 at iter362260 minor blips·benign✅）· ⚠️历史spike top5(全S2日志sort·无变化)：iter356500=250.689(稳态·benign)·iter350420=158.748(warmup·正常)·iter357590=10.200(稳态·benign)·iter352930=2.258(post-warmup·recovered)·iter360960=1.835(benign)·全catalogued✅·本轮无新spike。
+> - **NaN/skip**：0 NaN / 0 skip ✅（全S2日志grep确认·1226 logged iters all 0/0）。
+> - **GPU**：.29 8×95-100% ~74GB ✅（nvidia-smi确认）· .12 8×97-100% ~74GB ✅（SSH确认）。
+> - **内存**：.29 avail=1002G swap=7/8G(si/so=0✅·vmstat确认) · load=27.97/27.73/28.02（正常✅）· .12 avail=967G swap=1.6/8G(si/so=0✅) load=25.01/24.13/24.03（正常✅·SSH确认）。
 > - **shim**：blend-hot-switch 已生效✅（worker.log 确认）· cursor offsets 未应用(BLEND_CURSOR_OFFSETS_JSON=""·已知·0.63%重叠·用户令不重启)。
-> - **L1 eval**：360k eval DONE(Avg=58.00%·results.json dated Nov29 16:43) · report dated Nov29 16:50 ✅ · autoqueue daemon PID 1952828 alive(idle·sleep 300s·last check 19:39:35) · L1历史：340k=60.13% 350k=58.25% 360k=58.00%（S1→S2 -2.13pp·350k→360k flat确认噪声）。
-> - **ckpt**：latest=iter_0362000（saved✅ Nov29 19:17·distcp shards完整）· next save=364000 ETA~Nov29 23:06（save-interval=2000·~1790步×6.93s）。
-> - **autoqueue**：idle（no new ckpt to eval·log确认19:39:35 still sleeping）· next 10k eval=370k ETA~Nov30 10:41（~15.0h·7780步×6.93s）。
-> - **git**：`git fetch origin` → 0 new commits since #3714·无新pretrain指令·本轮仅MEMORY心跳。
-> - **research日报11-29**：18:00时窗已review(#3714)·pretrain建议=MoLT架构对照臂(循环层数×KV共享)·非可执行(训练中无空闲GPU·不改主线配方)·与#3713/#3714同结论。
-> - **体积**：MEMORY≈16.4KB ✅ · TASK≈29.7KB ✅（均 ≤32KB）。
-> - **结论**：S2 训练健康(23.6h+稳定)，所有指标正常。362k ckpt已落盘。本轮无新grad norm spike。autoqueue idle等待370k。下轮唤醒检查iter推进+364k ckpt落盘。
+> - **L1 eval**：360k eval DONE(Avg=58.00%·results.json dated Nov29 16:43) · report dated Nov29 16:50 ✅ · autoqueue daemon PID 1952828 alive(idle·sleep 300s·last check 19:44:36) · L1历史：340k=60.13% 350k=58.25% 360k=58.00%（S1→S2 -2.13pp·350k→360k flat确认噪声）。
+> - **ckpt**：latest=iter_0362000（saved✅ Nov29 19:17·distcp shards完整）· next save=364000 ETA~Nov29 23:06（save-interval=2000·~1740步×6.93s）。
+> - **autoqueue**：idle（no new ckpt to eval·log确认19:44:36 still sleeping）· next 10k eval=370k ETA~Nov30 10:41（~14.9h·7740步×6.93s）。
+> - **git**：`git fetch origin` → 0 new commits since #3715·无新pretrain指令·本轮仅MEMORY心跳。
+> - **research日报11-29**：18:00时窗已review(#3714)·pretrain建议=MoLT架构对照臂(循环层数×KV共享)·非可执行(训练中无空闲GPU·不改主线配方)·与#3713/#3714/#3715同结论。
+> - **体积**：MEMORY≈17.0KB ✅ · TASK≈30.4KB ✅（均 ≤32KB）。
+> - **结论**：S2 训练健康(23.7h+稳定)，所有指标正常。362k ckpt已落盘。本轮无新grad norm spike。autoqueue idle等待370k。下轮唤醒检查iter推进+364k ckpt落盘。
 
 > 🔴 **内存清理巡检 · 2026-11-28 23:0x · #3605 · 用户令（19:0x 查两机内存+清理）**
 >
