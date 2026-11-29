@@ -2152,3 +2152,4 @@ c4c4w					case	EDA-Eval-DesignFlow-AgingAuditProduce-001	2026-11-29 10:05
 1795573101489_mr6f5.messages.json	junjiej	hfeg0plg53	229	schematic_netlist	case	EDA-Eval-DesignFlow-VlogModuleLogicChainExtract-001	2026-11-29 12:00	vlog module logic-chain extract reframe; DEBT 合成下一轮
 1795425125683_x5zks	guangmingz	hfeg0plg97	144	schematic_netlist	case	EDA-Eval-DesignFlow-ValidateInputsNetlistCheckProduce-001	2026-11-29 12:39	deepread: validate_inputs.py netlist校验增强(msg35), 下一轮合成
 1792980198049_jx5kr.messages.json	wellesc	hfeg0pkn004	97	schematic_netlist	case	EDA-Eval-DesignFlow-ConePruneLevelReportProduce-001	2026-11-29 13:03	
+1795518830083_uagly	meng1l	hfeg0plg95	120	schematic_netlist	case	EDA-Eval-DesignFlow-XrunNetlistWarnAnalyzeProduce-001	2026-11-29 13:40	
