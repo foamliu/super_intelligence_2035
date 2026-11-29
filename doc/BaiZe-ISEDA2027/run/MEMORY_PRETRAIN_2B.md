@@ -1,19 +1,19 @@
 WAITING: 0
 
-> 🔧 **心跳 · 2026-11-29 23:44 · #3741 · S2 长跑监控（只读）· iter=364,210/700,000 (52.0%) · ⚠️step avg(last10)=7.41s **marginally >7.4s gate by 0.01s** (较#3740的7.44s改善0.03s·extreme spikes 7869ms@364070+8268ms@364080已滚出窗口✅·new moderate highs 7578ms@364150+7681ms@364160+7605ms@364200+7528ms@364210·last5 avg=7.43s·无eval/CPU/mem争用·avg10趋势改善中·持续观察第2轮) · loss avg=1.475 stable · 0NaN · 0skip · 16×GPU .29=8×97-100%/.12=8×89-100% · S2 blend active · 364k ckpt saved✅ · autoqueue idle · next 10k=370k ETA~Nov30 11:30 · next ckpt=366k ETA~Nov30 03:20 · 训练健康（avg10 marginal超gate但趋势改善·⚠️持续观察第2轮）**
-> - **训练健康**：.29 pretrain_launcher PID 78322 活跃(uptime~27.8h·etimes=99609s) · .12 torchrun PID 1520512 活跃(uptime~27.8h·etimes=99927s) · DDP 正常（训练持续推进✅）· 自 Nov28 20:00 起跑（config E: nw=2+no_mmap），已稳定运行 ~27.8h / ~14,210 步。
-> - **吞吐**：step times last10(364120-364210)=7177-7682ms avg=7407ms=7.41s（⚠️**>7.4s gate by 0.01s**·较#3740的7.44s改善0.03s·extreme spikes 7869ms@364070+8268ms@364080已滚出窗口✅·new moderate highs 7578ms@364150+7681ms@364160+7605ms@364200+7528ms@364210·last5 avg=7429ms=7.43s·无eval/CPU/mem争用·avg10趋势改善中·持续观察）· 吞吐 ≈565K tok/s。
-> - **Loss**：avg=1.475（range 1.460-1.497·无趋势性上升✅）· LR 恒定 1.0e-3 · grad norm last10=0.073-0.104 baseline avg=0.083（✅正常）。
-> - **NaN/skip**：0 NaN / 0 skip ✅（worker.log grep NaN count=0·最新iter364210确认全0NaN/0skip）。
-> - **GPU**：.29 8×97-100% ~73.7-74.2GB ✅（nvidia-smi确认）· .12 8×89-100% ~73.8-74.6GB ✅（SSH确认·GPU6=89%瞬读·训练正常推进）。
-> - **内存**：.29 avail=1003G swap=7/7G(si/so=0✅·vmstat确认) load=25.4 · .12 avail=969G swap=1/7G(si/so=0✅·SSH确认) · RSS稳定无增长。
+> 🔧 **心跳 · 2026-11-29 23:53 · #3742 · S2 长跑监控（只读）· iter=364,260/700,000 (52.0%) · ⚠️step avg(last10)=7.42s **marginally >7.4s gate by 0.02s**（连续3轮超gate·趋势持平 #3740=7.44→#3741=7.41→#3742=7.42s·highs 7851ms@364240+7741ms@364230·lows 7177ms@364250+7193ms@364260·last5 avg=7.43s·无eval/CPU/mem争用·nw=2+no_mmap降速路径内在瓶颈·⚠️待运维处理）· loss avg=1.477 stable · 0NaN · 0skip · 16×GPU .29=8×97-100%/.12=7×90-100%+GPU1=70%瞬读 · S2 blend active · 364k ckpt saved✅ · autoqueue idle · next 10k=370k ETA~Nov30 11:30 · next ckpt=366k ETA~Nov30 03:20 · 训练健康（loss/NaN/skip/GPU/mem全正常·仅step avg10 marginal超gate·⚠️待运维处理）**
+> - **训练健康**：.29 pretrain_launcher PID 78322 活跃(uptime~27.8h·etimes=100248s) · .12 torchrun PID 1520512 活跃(uptime~27.9h·etimes=100425s) · DDP 正常（训练持续推进✅）· 自 Nov28 20:00 起跑（config E: nw=2+no_mmap），已稳定运行 ~27.9h / ~14,260 步。
+> - **吞吐**：step times last10(364170-364260)=7177-7851ms avg=7423ms=7.42s（⚠️**>7.4s gate by 0.02s**·连续3轮超gate趋势持平 #3740=7.44→#3741=7.41→#3742=7.42s·highs 7851ms@364240+7741ms@364230·lows 7177ms@364250+7193ms@364260·last5 avg=7431ms=7.43s·无eval/CPU/mem争用·nw=2+no_mmap降速路径内在瓶颈·⚠️待运维处理）· 吞吐 ≈563K tok/s。
+> - **Loss**：avg=1.477（range 1.466-1.489·无趋势性上升✅）· LR 恒定 1.0e-3 · grad norm last10 avg=0.078（range 0.073-0.084·✅正常）。
+> - **NaN/skip**：0 NaN / 0 skip ✅（worker.log grep NaN count=0·最新iter364260确认全0NaN/0skip）。
+> - **GPU**：.29 8×97-100% ~73.7-74.2GB ✅（nvidia-smi确认）· .12 7×90-100%+GPU1=70%(瞬读) ~73.8-74.6GB ✅（SSH确认·训练正常推进）。
+> - **内存**：.29 avail=1005G swap=7/7G(si/so=0✅·vmstat确认) load=26.3 · .12 avail=967G swap=1/7G(si/so=0✅·SSH确认) load=26.9 · RSS稳定无增长。
 > - **shim**：blend-hot-switch 已生效✅ · cursor offsets 未应用(已知·0.63%重叠·用户令不重启)。
-> - **L1 eval**：360k eval DONE(Avg=58.00%) · autoqueue daemon PID 1952828 alive(idle·log 23:40:05确认idle·no llama-server·etimes=84484s) · L1历史：340k=60.13% 350k=58.25% 360k=58.00%。
+> - **L1 eval**：360k eval DONE(Avg=58.00%) · autoqueue daemon PID 1952828 alive(idle·log 23:50:07确认idle·no llama-server·etimes=85079s) · L1历史：340k=60.13% 350k=58.25% 360k=58.00%。
 > - **ckpt**：latest=iter_0364000（saved✅ Nov29 23:18）· next save=366000 ETA~Nov30 03:20。
-> - **autoqueue**：idle（no new ckpt to eval·no llama-server running·step gate check active·log 23:40:05确认）· next 10k eval=370k ETA~Nov30 11:30。
-> - **git**：`git fetch origin` → origin/main=e0463bbe5c(designflow shard C)·无pretrain新令·本轮仅MEMORY心跳。
-> - **体积**：MEMORY≈17.5KB ✅ · TASK≈30.4KB ✅（均 ≤32KB）。
-> - **结论**：S2 训练健康(27.8h+稳定)，loss/NaN/skip/GPU/内存均正常。⚠️step avg10=7.41s **marginally >7.4s gate by 0.01s**（较#3740的7.44s改善0.03s·extreme spikes已滚出窗口✅·new moderate highs进入·last5 avg=7.43s·无eval/CPU/mem争用·avg10趋势改善中·持续观察第2轮）。364k ckpt已落盘✅。autoqueue正确idle。下轮唤醒重点：①确认avg10是否回落<7.4s ②确认iter持续推进 ③366k ckpt落盘 ④若avg10仍>7.4s持续多轮→记⚠️待运维处理。
+> - **autoqueue**：idle（no new ckpt to eval·no llama-server running·step gate check active·log 23:50:07确认）· next 10k eval=370k ETA~Nov30 11:30。
+> - **git**：`git fetch origin` → origin/main有新commit(designflow D/C + zhulong)·无pretrain新令·本轮仅MEMORY心跳。
+> - **体积**：MEMORY≈17.4KB ✅ · TASK≈30.4KB ✅（均 ≤32KB）。
+> - **结论**：S2 训练健康(27.9h+稳定)，loss/NaN/skip/GPU/内存均正常。⚠️step avg10=7.42s **连续3轮marginal超7.4s gate**（趋势持平 7.44→7.41→7.42s·无外部争用·nw=2+no_mmap降速路径内在瓶颈·个别step频繁<7.4s如7177/7193/7196ms·但偶发spike 7851/7741ms拉高avg10·⚠️**待运维处理**）。364k ckpt已落盘✅。autoqueue正确idle。下轮唤醒重点：①确认avg10趋势（持平/回落/恶化）②确认iter持续推进 ③366k ckpt落盘 ④若avg10持续>7.4s→运维需评估是否调nw/no_mmap参数。
 
 > 🔴 **内存清理巡检 · 2026-11-28 23:0x · #3605 · 用户令（19:0x 查两机内存+清理）**
 >
