@@ -1825,3 +1825,4 @@ y4kgh	zjqiao	hfeahpc505	88	spice_sim	case	EDA-Eval-DesignFlow-CrcAlertFixGen-001
 1795584427494_hkqzz.messages.json	vincentz	hfeg0plg58	82	spice_sim	parked		2026-11-30 01:07	DUPLICATE of r1522 isu4j case (same vincentz noise_part 4-platform trend deck project, same .ac lin 111 9e9 2e10 + delvtrand/delvto Vt-shift); r1523 repick non-vincentz
 1795479633491_ebhpb.messages.json	e0030760	hfeg0plg52	17	spice_sim	case	EDA-Eval-DesignFlow-SolidoHsmcConvergenceDiagnosticianProduce-001	2026-11-30 01:26	
 1795610745646_d93sy.messages.json	adaml	hfhds201	169	spice_sim	case	EDA-Eval-DesignFlow-TspcFfTimingDeckManifestProduce-001	2026-11-30 01:52	
+1795425073717_i6pup.messages.json	e0039786	hfeg0plg54	21	spice_sim	case	EDA-Eval-DesignFlow-SimResultsMdMergerProduce-001	2026-11-30 02:25	
