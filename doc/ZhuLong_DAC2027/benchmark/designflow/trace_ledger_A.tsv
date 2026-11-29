@@ -943,4 +943,4 @@ xqqfo	dechaoc	hfhds201	15	cross_domain	parked		2026-11-29 22:52	r1717 fullscan n
 ohc2h	shuoran	hfeg0pkn005	86	cross_domain	parked		2026-11-29 22:52	r1717 fullscan new A-filter hit but C-drift drc:464+netlist:205 dominant, dig=217/723=30% no strong A tool
 o3t2o	ellawu	hfeg0pnd002	85	cross_domain	parked		2026-11-29 22:52	r1717 fullscan new A-filter hit but C-drift drc:441+calibre:297+.gds:192 dominant, dig=0/1439=0%
 jl461	ericwang	hfeg0plg53	69	cross_domain	parked		2026-11-29 22:52	r1717 fullscan new A-filter hit but B-drift hspice:247+pdk:174 dominant, dig=15/535=2%
-1795587321882_isk23	wellesc	hfeg0plg17	419	digital	claimed		2026-11-29 23:48	
+1795587321882_isk23	wellesc	hfeg0plg17	419	digital	case	EDA-Eval-DesignFlow-SimLogClassify-001	2026-11-30 00:11	
