@@ -1252,7 +1252,7 @@ peek:					parked		2026-11-10 23:22	peek: consultation verdi-fsdb-warning-paste
 1792490112659_zhp1c					parked		2026-11-12 14:05	peeked-r434:not-clean-B-produce
 1791537680196_nmt8f					parked		2026-11-12 14:05	peeked-r434:not-clean-B-produce
 1792397227578_q4d8h					parked		2026-11-12 14:05	peeked-r434:not-clean-B-produce
-1792548283238_of6ff					parked		2026-11-12 14:05	peeked-r434:not-clean-B-produce
+1792548283238_of6ff					case	EDA-Eval-DesignFlow-SimStatusScanReport-001	2026-11-29 10:04	peeked-r434:not-clean-B-produce
 1792630583637_kjibr					parked		2026-11-12 14:05	peeked-r434:not-clean-B-produce
 1789993978842_q63ux	yiz	hfeg0pgn145	248	spice_sim	parked		2026-11-12 14:29	peeked-r435:waveform-toggle-read-ncsim-trn-not-B-produce
 1793268873755_cwq7f	e02141	hfeg0pkn001	698	characterization	case	EDA-Eval-DesignFlow-SentaurusDeckSetupSummary-001	2026-11-15 13:25	r626 reaudit revive: sentaurus deck setup study+summarize (11-15 standard: explain/Q&A valid)
