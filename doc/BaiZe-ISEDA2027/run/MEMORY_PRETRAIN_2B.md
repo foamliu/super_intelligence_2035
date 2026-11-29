@@ -1,22 +1,17 @@
 WAITING: 0
 
-> 🔧 **心跳 · 2026-11-29 15:21 · #3688 · S2 长跑监控（只读）· iter=359,960/700,000 (51.42%) · step avg(last12)=6931ms≈6.93s ✅(≤7.4s) · loss avg(last12)≈1.496（stable·range 1.475-1.512·无趋势性上升）· 0NaN · 0skip · 16×GPU 96-100% · S2 blend active · 358k ckpt saved 11:34 ✅ · 360k ckpt ETA≈15:26（10k边界→daemon自动L1 eval）**：
-> - **训练健康**：.29 pretrain_launcher PID 78322 活跃(uptime~19.3h·etimes~69870s·stat=Sl) · .12 torchrun 活跃(SSH确认8×97-100%) · autoqueue daemon PID 1952828 活跃(uptime~15.1h·stat=Ss·idle·polling 300s·无新ckpt) · DDP 正常（双节点同步）· 自 Nov28 20:00 起跑（config E: nw=2+no_mmap），已稳定运行 ~19.3h / ~9,960 步。
-> - **吞吐**：step avg(last12)=6931ms ≈ 6.93s ✅ · 吞吐 256×16384/6.93 ≈ 605K tok/s。
-> - **Loss**：avg(last12)≈1.496（range 1.475-1.512·无趋势性上升）· LR 恒定 1.0e-3 · grad norm 0.079-0.101 baseline ✅（357590后无新major spike·全部baseline范围内·范围收紧）。
-> - **NaN/skip**：全日志 995 logged iterations（~9,950 actual steps）0 NaN / 0 skip ✅（grep -c 'nan iterations:'=995·grep -E 'nan iterations:[[:space:]]+[^0[:space:]]'=0 精确验证·skip同理）。
-> - **GPU**：.29 8×96-100% 73.7-74.2GB 56-63°C ✅（nvidia-smi实测）· .12 8×97-100% 73.8-74.6GB 56-65°C ✅（SSH实测）。
-> - **内存**：.29 RAM avail=1002G swap 7/8G(97.6%·si/so=0·vmstat id=89%·load=28.3) · .12 RAM avail=966G swap 1/8G(14.3%·si/so=0·load=24.1) · 无 OOM。
-> - **grad norm spike history**：158.748@350420(warmup·one-time·recovered✅) · 2.258@352930(post-warmup·recovered✅) · 250.689@356500(post-warmup·recovered✅) · 10.200@357590(post-warmup·recovered✅·benign bad-batch) · **357590 以后无新 major spike**（grad norm 0.079-0.101 baseline ✅·范围持续收紧） · all benign ✅。
-> - **S2 blend**：BLEND_TSV=blend_s2_preblend.tsv ✅ · shim applied ✅（日志确认 `[blend-hot-switch] Bridge compat shim applied`）· 180 shards。
-> - **⚠️ cursor offsets 未启用**：`BLEND_CURSOR_OFFSETS_JSON=` (空) on both nodes → 共享源从头重读，与 S1 (0–350k) 可能重叠。影响~1.42%（9,960步/700k）。观察项，不重启（用户令「绝不退回 S1」）。
-> - **L1 eval**：340k=60.12%（harness_avg 8集·逐集：arc_c38/arc_e64/hella55/obqa39/piqa80/sciq85/boolq63/wino57·results.json已验证✅）· 350k=58.25%（S2首点·-1.88pp·逐集：arc_c33/arc_e69/hella53/obqa39/piqa77/sciq84/boolq53/wino58·主跌boolq-10pp+arc_c-5pp·arc_e+5pp·limit=100高方差·待360k确认趋势）· daemon PID 1952828 alive(idle·uptime~15.1h·polling 300s·无新ckpt) · eval_next=360k (ETA≈15:26 ckpt + eval ≈15:46) · 10k cadence ✅ · 无活跃 eval（无llama-server进程）。
-> - **ckpt**：latest=iter_0358000（saved 11:34✅）· next save=360000 ETA≈15:26（save-interval=2000·~40步·~5min）。
-> - **git**：`git pull` → Already up to date（origin/main=7597e97cd8·含designflow r1501/r1699/r1579·无新pretrain运维令） · 无新 pretrain 运维令。
-> - **ops inbox**：RUN_ID 304(relay自检)/303(内存采样)·均ops诊断·无新 pretrain 令。
-> - **research 日报 11-29**：MoLT 架构探索建议（参考性·非可执行·不改主线配方只加对照臂）· 无新可执行项。
-> - **体积**：MEMORY≈17.4KB ✅ · TASK≈29.7KB ✅（均 ≤32KB）。
-> - **结论**：S2 训练健康，继续只读监控。距 #3687（15:12）~9min，iter+80（359880→359960）。所有指标稳定无异常。下一个里程碑：360k ckpt落盘(~15:26·~5min)→daemon自动L1 eval（ETA~15:46）· 关注 340k→350k→360k eval 趋势（340k=60.12%→350k=58.25%，待 360k 判定是噪声还是 S2 blend 效应）。
+> 🔧 **心跳 · 2026-11-29 15:32 · #3689 · S2 长跑监控（只读）· iter=360,000+/700,000 (51.4%+) · step avg(last12)≈6.94s ✅(≤7.4s) · loss stable ~1.496 · 0NaN · 0skip · 16×GPU 59-100% · S2 blend active · **360k ckpt saved ✅ · 360k L1 eval IN PROGRESS**（autoqueue daemon自动触发·GGUF已转换·llama-server PID 2287141 running port 8201·lm_eval PID 2305062 running 8集 limit=100·results目录已建待写入）· eval_running=360k **：
+> - **训练健康**：.29 pretrain_launcher PID 78322 活跃(uptime~19.5h·stat=Sl) · DDP 正常（双节点同步）· 自 Nov28 20:00 起跑（config E: nw=2+no_mmap），已稳定运行 ~19.5h / ~10,000+ 步。
+> - **吞吐**：step times last12=6.90-7.00s avg≈6.94s ✅ · TFLOP~1040-1051/GPU ✅ · 吞吐 ≈605K tok/s。
+> - **Loss**：stable ~1.496（range 1.475-1.512·无趋势性上升）· LR 恒定 1.0e-3 · grad norm 0.079-0.101 baseline ✅（357590后无新major spike）。
+> - **NaN/skip**：0 NaN / 0 skip ✅（全日志验证）。
+> - **GPU**：.29 8×59-100% 73.7-74.1GB 48-59°C ✅（nvidia-smi实测·GPU6 59%为瞬时读数·训练不受eval CPU负载影响）。
+> - **360k L1 eval**：autoqueue daemon PID 1952828 检测到360k ckpt(10k边界✅) → HF export(hf_iter_360000 15:27✅) → GGUF F16转换(bz2b-360000-f16.gguf 4.2GB 15:28✅) → llama-server启动(PID 2287141 -t4 nice19 port 8201 15:28✅) → lm_eval运行中(PID 2305062 8集 limit=100·并行2·bs32) · results目录`gguf_iter_360000_fixed_8set/`已建待写入 · **eval进行中~4min**（8集 limit=100 通常~5-10min完成）。
+> - **L1 eval 历史**：340k=60.12% · 350k=58.25%（S2首点·-1.88pp·主跌boolq-10pp+arc_c-5pp·limit=100高方差）· **360k待出**（判定350k跌是噪声还是S2 blend效应的关键点）。
+> - **ckpt**：latest=iter_0360000（confirmed via latest_checkpointed_iteration.txt=360000·saved ~15:25✅）· next save=362000 ETA~15:33（save-interval=2000）。
+> - **git**：`git pull` → Already up to date · 无新 pretrain 运维令。
+> - **体积**：MEMORY≈17.5KB ✅ · TASK≈30.4KB ✅（均 ≤32KB）。
+> - **结论**：S2 训练健康，360k ckpt已落盘，L1 eval进行中。所有训练指标稳定无异常。待360k eval完成后刷新报告+记录分数。关注 340k→350k→360k eval 趋势。下一个10k边界=370k（ETA~5h）。
 
 > 🔴 **内存清理巡检 · 2026-11-28 23:0x · #3605 · 用户令（19:0x 查两机内存+清理）**
 >
