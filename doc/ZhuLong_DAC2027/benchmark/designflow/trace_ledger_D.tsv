@@ -2169,3 +2169,4 @@ c4c4w					case	EDA-Eval-DesignFlow-AgingAuditProduce-001	2026-11-29 10:05
 1787564069550_sstk3.messages.json					parked		2026-11-29 19:22	wrong-domain: sstk3 is layout_virtuoso(C-domain); case Decoder38StructGen-001 already delivered by shard C r1223; D-ledger duplicate leak corrected r1727
 q7yb7	taodu	hfeg0pkn002	341	schematic	case	EDA-Eval-DesignFlow-SnapOriginSkill-001	2026-11-29 20:10	
 1795788351526_iuba1	taodu	hfeg0plg91	226	schematic_netlist	case	EDA-Eval-DesignFlow-GenBoundarySkill-001	2026-11-29 20:40	
+1795236890519_jylo7	hktklin	hfeg0pkn002	230	cellview	case	EDA-Eval-DesignFlow-PcellLibAudit-001	2026-11-29 21:04	
