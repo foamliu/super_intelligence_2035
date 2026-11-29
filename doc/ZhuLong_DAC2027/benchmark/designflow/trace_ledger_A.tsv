@@ -956,4 +956,4 @@ jl461	ericwang	hfeg0plg53	69	cross_domain	parked		2026-11-29 22:52	r1717 fullsca
 k3za8					case	EDA-Eval-DesignFlow-HandoverStatsGen-001	2026-11-30 04:51	
 1795687510821_wc81h	e0046913	hfeg0plg90	85	pnr_signoff	case	EDA-Eval-DesignFlow-PtReadSdcErrorParse-001	2026-11-30 05:22	
 1795403080669_xv3m3.messages.json	wellesc	hfeg0plg17	375	eda_other	case	EDA-Eval-DesignFlow-DlyCellMaxDelay-001	2026-11-30 05:47	
-1795518777122_ywyc1.messages.json	e05598	hfeg0pkn003	195	verification	claimed		2026-11-30 06:14	
+1795518777122_ywyc1.messages.json	e05598	hfeg0pkn003	195	verification	case	EDA-Eval-DesignFlow-NcelabSimlogFailParse-001	2026-11-30 06:36	
