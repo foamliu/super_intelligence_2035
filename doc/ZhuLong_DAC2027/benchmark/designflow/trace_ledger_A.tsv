@@ -948,3 +948,5 @@ jl461	ericwang	hfeg0plg53	69	cross_domain	parked		2026-11-29 22:52	r1717 fullsca
 1795655355748_v8z6j.messages.json	e13zhang	hfeg0pkn005	186	digital	case	EDA-Eval-DesignFlow-UvmScuWrapperTopo-001	2026-11-30 01:17	
 1795757110299_ktbol	lorikx	hfeg0pkn004	96	digital	case	EDA-Eval-DesignFlow-LintPortMismatchDiag-001	2026-11-30 01:42	
 1795571138939_trchw	hao21l	hfeg0pkn002	318	digital	case	EDA-Eval-DesignFlow-VcFormalLicScanDiag-001	2026-11-30 02:13	r1729 VcFormalLicScanDiag-001 delivered (FlexLM fmscan log static diagnoser, L1, 16 asserts, hidden B 14 srv 1 valid)
+1795743694936_lowkx.messages.json	e0048202	hfeg0pkn004	24	eda_other	parked		2026-11-30 02:59	r1731: 19msg conceptual Q&A about spare cell (addSpareInstance/dont_touch/tie0). No checkable deliverable, cannot meet §4 (>=8 independent conditions + hidden B + real-run). Unfit.
+1792650210446_bhzmr.messages.json	wellesc	hfeg0pkn004	385	eda_other	claimed		2026-11-30 02:59	
