@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-11-29 21:0x · r301）**：作者 **464** 人（编号最大 **464**）· X 已核验 **178**（本轮 **+1**：`@DarioAmodei` 由 X 页 `og:title`＝`Dario Amodei (@DarioAmodei) on X` + bio＝`Anthropic CEO.` 二次核对；#463 / #464 未找到 X、不猜）
 > **当前计数（2026-11-29 18:0x · r299）**：作者 **461** 人（编号最大 **461**）· X 已核验 **177**（本轮 **+1**：`@parthsarthi03` 由本人主页 <https://parthsarthi.com/> `200` / 10,745 B 外链 `twitter.com/parthsarthi03` + 代理抓 `x.com/parthsarthi03` `200` / 207,496 B，`og:title` = `Parth Sarthi (@parthsarthi03) / X`、bio = `Co-Founder @chariot_in \| CS @StanfordNLP…` ⇒ 双源；Christopher Manning `@chrmanning` 仅 `og:title` + bio 单源、本人现行主页 `nlp.stanford.edu/~manning/` 代理 `000` ⇒ **待核、不计入**；Chen Qian 未找到 X，不猜）· 已发信 **203**（台账 #1–#203；本窗 **+1**：#203 Parth Sarthi 英文信；今日 **7/12**）· 实质回信仍 **8 封 / 7 位作者**（≈4.0%；IMAP 只读再核 INBOX **71**，与 15:00 持平；无新实质回信、无新退信；退信 **9**）。本轮 **+3**：Christopher D. Manning（Stanford，RAPTOR 末位资深作者；B 级 `manning@cs.stanford.edu`〔2000 年 ex homepage 明文，时效存疑 ⇒ 不发信〕；X `@chrmanning` 单源待核 ⇒ 仅建档）· Parth Sarthi（Stanford，RAPTOR 一作；A 级 `psarthi@stanford.edu`〔本人主页明文 `200` / 10,745 B〕；X `@parthsarthi03` 双源 ⇒ **已发信 #203**，英文）· Chen Qian（清华大学，ChatDev 一作；B 级 `qianc62@gmail.com`〔论文 PDF 首页单源〕；主页未定位 / X 未找到 ⇒ 仅建档）。
 > **当前计数（2026-11-29 15:0x · r298）**：作者 **458** 人（编号最大 **458**）· X 已核验 **176**（本轮 **+1**：`@yihengxu_` 由本人主页 <https://yihengxu.com/> `200` / 10,958 B 外链 `twitter.com/yihengxu_` + 代理抓 `x.com/yihengxu_` `200` / 201,445 B，`og:title` = `Yiheng Xu (@yihengxu_) on X`、bio = `agents research @openai | computer use and more` ⇒ 双源；Ahmed Masry 主页仅有通用分享链接 `twitter.com/twitter`（非本人账号）、Shafiq Joty 未定位本人主页 ⇒ 记「未找到 X」，不猜）· 已发信 **202**（台账 #1–#202；本窗 **+1**：#202 Ahmed Masry 英文信；今日 **6/12**）· 实质回信仍 **8 封 / 7 位作者**（≈4.0%；IMAP 只读再核 INBOX **71**，与 12:00 持平；无新实质回信、无新退信；退信 **9**）。本轮 **+3**：Yiheng Xu（LayoutLM v1 一作；B 级 `charlesyihengxu@gmail.com`〔论文 PDF 首页单源〕；X `@yihengxu_` 双源；B 级 ⇒ 仅建档）· Shafiq Joty（NTU / Salesforce Research，ChartQA 资深作者；B 级 `srjoty@ntu.edu.sg`〔PDF 首页单源〕；本人主页未定位 ⇒ 仅建档）· Ahmed Masry（York University 博士生，ChartQA 一作；A 级 `ahmed.elmasry24653@gmail.com`〔本人主页 `mailto:` 明文 `200` / 21,865 B〕；X 未找到 ⇒ **已发信 #202**，英文）。
 >
@@ -3975,7 +3976,7 @@
 | 邮箱 | `georgia.gkioxari@gmail.com`（**A 级**：主页页内明文，`https://gkioxari.github.io/` `200` / 44,977 B） |
 | 主页 | <https://gkioxari.github.io/> |
 | X 账号 | **未找到**（主页未见 X 外链；🚫 不猜 handle） |
-| 状态 | **待发信**（A 级地址；同论文 ≤1 封 ⇒ 若先发 Girshick，本轮不并发） |
+| 状态 | **已发信 #204**（英文 **169 词**，`SENT OK 2026-11-29 21:04:38`；Mask R-CNN 一作未发、只发二作 Gkioxari，守「同一论文 ≤1」；Girshick 的 #118 属 Faster R-CNN，另一篇论文） |
 | 备注 | `语言=英文(判据=希腊姓名族属 + 美国机构)`。价值点：掩码分支与 RoIAlign 的**对齐精度**直接决定「区域级」标注的可用性；可问「在密集、低对比度目标上，RoIAlign 的采样点密度与上采样倍率哪个先成为瓶颈」——答复可回填 vision 线的下游头设计。 |
 
 ### 271. Ross Girshick
@@ -6473,3 +6474,42 @@
 | X 账号 | **未找到 X**（GitHub 个人页无可核 x/twitter 外链；🚫 不猜 handle） |
 | 状态 | **仅建档**（只有 B 级地址 + 无本人主页 ⇒ 守「只发 A 级」，本轮不发信） |
 | 备注 | 语言=中文(判据=拼音姓名族属 + 清华大学机构；现机构在中国大陆)。多 agent 软件开发 / 角色对话编排；对 harness 的「角色表 / 轮次 / 消息预算」记账与 designflow 的「设计→实现→验证三段 trace」直接相关。 |
+
+### 462. Dario Amodei
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Dario Amodei（意大利/美国姓名族属 ⇒ 英文正文；不全文母语） |
+| 机构 | **Anthropic**（CEO；论文 1909.08593 时为 OpenAI）；X bio 逐字 `Anthropic CEO.`，2026-11-29 21:0x 经代理实测 |
+| 代表论文 | **Fine-Tuning Language Models from Human Preferences**（2019，B 轨 **#495**，arXiv `1909.08593`，共同作者；RLHF 起点）· **Constitutional AI**（`2212.08073`） |
+| 邮箱 | **未找到 A 级公开邮箱**（Anthropic 无个人公开地址；🚫 不用猜测/通用地址） |
+| 主页 | **未定位**（未找到本人个人主页；🚫 不臆造） |
+| X 账号 | **`@DarioAmodei`**（X 页 <https://x.com/DarioAmodei> `200` / 237,181 B，`<title>`＝`Dario Amodei (@DarioAmodei) / X`、`og:title`＝`Dario Amodei (@DarioAmodei) on X`、`og:description`＝`Anthropic CEO. https://t.co/qXHIf42jTl` ⇒ handle 与身份二次核对一致） |
+| 状态 | **待跟踪**（X 可跟；**follow 需登录态 ⇒ 进「待 follow 清单」，🚫 不假装已 follow**；无 A 级邮箱 ⇒ 不发信） |
+| 备注 | 语言=英文(判据=意大利/美国姓名族属 + 美国机构)。价值点：RLHF 论文共同作者 + 规模/安全方向顶级发声者；其公开言论可作 news 的 `voice_ready` 候选（须原文+链接、不断章取义）。**本轮不新增 voice_ready 原文摘录**（未取到本人近期推文原文）。 |
+
+### 463. Akshara Prabhakar
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Akshara Prabhakar（印度姓名族属 ⇒ 英文正文） |
+| 机构 | **Princeton University**（CS 研究生；InterCode 二作；论文作者块 `Department of Computer Science, Princeton University`） |
+| 代表论文 | **InterCode**（2023，B 轨 **#497**，arXiv `2306.14898`，二作；NeurIPS） |
+| 邮箱 | **B 级** `ap5697@princeton.edu`（论文 PDF 第 1 页作者块 `{jy1682, ap5697, karthikn, shunyuy}@princeton.edu` 明文 **单源**，2026-11-29 21:0x 取 PDF `200` / 8,311,918 B 并 `pdftotext` 可解析） |
+| 主页 | **未定位**（`aksharaprabhakar.github.io` `404`；`cs.princeton.edu/people/forwarding/ap5697` 跟随 `404`） |
+| X 账号 | **未找到 X**（无可核主页外链；🚫 不猜 handle） |
+| 状态 | **仅建档**（只有 B 级地址 + 无本人主页 ⇒ 守「只发 A 级」，本轮不发信） |
+| 备注 | 语言=英文(判据=印度姓名族属 + 美国机构)。交互式编码 / 执行反馈式评测；对 harness 的「轮次预算与执行反馈判分」与 designflow 的「可执行判分」直接相关。 |
+
+### 464. Daniel M. Ziegler
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Daniel M. Ziegler（英语姓名族属 ⇒ 英文正文） |
+| 机构 | **OpenAI**（论文 1909.08593 时；**现机构未核**，不臆造） |
+| 代表论文 | **Fine-Tuning Language Models from Human Preferences**（2019，B 轨 **#495**，arXiv `1909.08593`，**一作**；RLHF 起点） |
+| 邮箱 | **B 级** `dmz@openai.com`（论文 PDF 第 1 页作者块 `{dmz,nisan,jeffwu,tom,alec,damodei,paul,irving}@openai.com` 明文 **单源**；⚠️ 2019 年论文内地址，**时效存疑**，送达率不可验证） |
+| 主页 | **未定位**（未找到本人当前个人主页；🚫 不臆造） |
+| X 账号 | **未找到 X**（无可核来源；🚫 不猜 handle） |
+| 状态 | **仅建档**（B 级旧地址 + 无本人主页 ⇒ 守「只发 A 级」，本轮不发信） |
+| 备注 | 语言=英文(判据=英语姓名族属 + 美国机构)。RLHF 第一作者；偏好学习与奖励建模，对 posttrain 的「偏好数据量 / 奖励模型口径」直接相关。 |
