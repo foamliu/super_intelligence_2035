@@ -6,7 +6,8 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
-> **当前计数（2026-11-30 03:0x · r304）**：作者 **470** 人（编号最大 **470**）· X 已核验 **181**（本轮 **+2**：`@SchmidhuberAI` 由 X 页 `og:title`＝`Jürgen Schmidhuber (@SchmidhuberAI) on X` + bio 含 `deepest learning` 二次核对；`@gizacard` 由 `og:title`＝`Gautier Izacard (@gizacard) on X` + bio `@MicrosoftAI` 二次核对；Oriol Vinyals `@OriolVinyalsML` 仅 `og:title` 单源、无 bio/主页二次核 ⇒ **待核、不计入**；Edouard Grave 未找到 X、不猜）· 已发信 **206**（台账 #1–#206；本窗 **+1**：#206 Jürgen Schmidhuber 德英混排〔英文正文 192 词〕；今日 **2/12**）· 实质回信 **9 封 / 8 位作者**（≈4.4%；IMAP 只读再核 INBOX **70**，较 r302 的 69 **+1** = 新实质回信 **#92 Kushagra Bainsla**〔`2611.23035`，`replies/2611.23035.md`；对方称我方邮件落垃圾箱 ⇒ 延迟约 10 天〕；退信 **9**）。本轮 **+3**：Oriol Vinyals（Google DeepMind，Pointer Networks 一作；邮箱未公开；X `@OriolVinyalsML` 单源待核 ⇒ 待跟踪）· Jürgen Schmidhuber（IDSIA，Highway Networks 资深作者；A 级 `juergen@idsia.ch`〔官方页明文〕；X `@SchmidhuberAI` 双源 ⇒ **已发信 #206**，德英混排）· Gautier Izacard（Microsoft AI，FiD 一作；无 A 级邮箱〔仅 2020 旧 fb.com〕；X `@gizacard` 双源 ⇒ 待跟踪）。
+> **当前计数（2026-11-30 06:0x · r305）**：作者 **473** 人（编号最大 **473**）· X 已核验 **181**（本轮 **+0**：三位新作者 Tomer Koren / Krzysztof Choromanski / Adrian Weller 的候选同名 X 均经 `og:title` / bio 核为**他人**〔`@tomerkoren` bio 为希伯来语句无机构、`@KChoromanski`=`Kmac`、`@kchoro`=`Daniel Villalobos`、`@adrianweller`=`24 followers · Adelaide`〕⇒ 记「未找到 X」，不猜、不计入）· 已发信 **207**（台账 #1–#207；本窗 **+1**：#207 Adrian Weller 英文〔正文 187 词〕；今日 **3/12**）· 实质回信 **9 封 / 8 位作者**（≈4.4%；IMAP 只读再核 INBOX **70**，较 r304 持平；无新实质回信、无新退信；退信 **9**）。本轮 **+3**：Tomer Koren（TAU，Shampoo 共同作者；无 A 级明文邮箱、候选 X 非本人 ⇒ 待跟踪）· Krzysztof Choromanski（Google DeepMind，Performers 一作；无 A 级明文邮箱、候选 X 非本人 ⇒ 待跟踪）· Adrian Weller（Cambridge，Performers 末位资深作者；A 级 `aw665@cam.ac.uk`〔工程系官方页明文〕；X 候选人非本人 ⇒ **已发信 #207**，英文）。
+> **当前计数（上一轮 · 2026-11-30 03:0x · r304）**：作者 **470** 人（编号最大 **470**）· X 已核验 **181**（本轮 **+2**：`@SchmidhuberAI` 由 X 页 `og:title`＝`Jürgen Schmidhuber (@SchmidhuberAI) on X` + bio 含 `deepest learning` 二次核对；`@gizacard` 由 `og:title`＝`Gautier Izacard (@gizacard) on X` + bio `@MicrosoftAI` 二次核对；Oriol Vinyals `@OriolVinyalsML` 仅 `og:title` 单源、无 bio/主页二次核 ⇒ **待核、不计入**；Edouard Grave 未找到 X、不猜）· 已发信 **206**（台账 #1–#206；本窗 **+1**：#206 Jürgen Schmidhuber 德英混排〔英文正文 192 词〕；今日 **2/12**）· 实质回信 **9 封 / 8 位作者**（≈4.4%；IMAP 只读再核 INBOX **70**，较 r302 的 69 **+1** = 新实质回信 **#92 Kushagra Bainsla**〔`2611.23035`，`replies/2611.23035.md`；对方称我方邮件落垃圾箱 ⇒ 延迟约 10 天〕；退信 **9**）。本轮 **+3**：Oriol Vinyals（Google DeepMind，Pointer Networks 一作；邮箱未公开；X `@OriolVinyalsML` 单源待核 ⇒ 待跟踪）· Jürgen Schmidhuber（IDSIA，Highway Networks 资深作者；A 级 `juergen@idsia.ch`〔官方页明文〕；X `@SchmidhuberAI` 双源 ⇒ **已发信 #206**，德英混排）· Gautier Izacard（Microsoft AI，FiD 一作；无 A 级邮箱〔仅 2020 旧 fb.com〕；X `@gizacard` 双源 ⇒ 待跟踪）。
 > **当前计数（上一轮 · 2026-11-30 00:0x · r302）**：作者 **467** 人（编号最大 **467**）· X 已核验 **179**（本轮 **+1**：`@jiayq` 由 X 页 `og:title`＝`Yangqing Jia (@jiayq) / X` + bio＝`Founder & CEO at Intent Lab. Built caffe, ONNX, PyTorch 1.0. Formerly Google Brain / Meta / Alibaba / Lepton AI / NVIDIA.` 二次核对〔bio 明列 Caffe，与其 GoogLeNet 作者身份一致〕；Aviral Kumar 的 `@Aviral_kumar` 200 但 bio 无 CMU 对齐 ⇒ **不认定**；Xiangning Chen 未找到 X、不猜）· 已发信 **205**（台账 #1–#205；本窗 **+1**：#205 Aviral Kumar 英文信；今日 **1/12**）· 实质回信仍 **8 封 / 7 位作者**（≈3.9%；IMAP 只读再核 INBOX **69**，较 r301 的 71 少 2〔非本线操作〕；`SINCE 30-Nov` 0 封、无新实质回信、无新退信；退信 **9**）。本轮 **+3**：Aviral Kumar（CMU，CQL 一作；A 级 `aviralku@andrew.cmu.edu`〔本人主页 <https://aviralkumar2907.github.io/> `200` / 4,045 B `mailto:` 明文〕；X 未认定 ⇒ **已发信 #205**，英文）· Xiangning Chen（Lion 一作，论文时 Google / UCLA；B 级 `xiangning@cs.ucla.edu`〔Lion PDF 首页单源〕；X 未找到 ⇒ 仅建档）· Yangqing Jia 贾扬清（Intent Lab 创始人/CEO，GoogLeNet 作者；邮箱未公开；X `@jiayq` 双源 ⇒ 仅建档）。
 > **当前计数（上一轮 · 2026-11-29 21:0x · r301）**：作者 **464** 人（编号最大 **464**）· X 已核验 **178**（本轮 **+1**：`@DarioAmodei` 由 X 页 `og:title`＝`Dario Amodei (@DarioAmodei) on X` + bio＝`Anthropic CEO.` 二次核对；#463 / #464 未找到 X、不猜）
 > **当前计数（2026-11-29 18:0x · r299）**：作者 **461** 人（编号最大 **461**）· X 已核验 **177**（本轮 **+1**：`@parthsarthi03` 由本人主页 <https://parthsarthi.com/> `200` / 10,745 B 外链 `twitter.com/parthsarthi03` + 代理抓 `x.com/parthsarthi03` `200` / 207,496 B，`og:title` = `Parth Sarthi (@parthsarthi03) / X`、bio = `Co-Founder @chariot_in \| CS @StanfordNLP…` ⇒ 双源；Christopher Manning `@chrmanning` 仅 `og:title` + bio 单源、本人现行主页 `nlp.stanford.edu/~manning/` 代理 `000` ⇒ **待核、不计入**；Chen Qian 未找到 X，不猜）· 已发信 **203**（台账 #1–#203；本窗 **+1**：#203 Parth Sarthi 英文信；今日 **7/12**）· 实质回信仍 **8 封 / 7 位作者**（≈4.0%；IMAP 只读再核 INBOX **71**，与 15:00 持平；无新实质回信、无新退信；退信 **9**）。本轮 **+3**：Christopher D. Manning（Stanford，RAPTOR 末位资深作者；B 级 `manning@cs.stanford.edu`〔2000 年 ex homepage 明文，时效存疑 ⇒ 不发信〕；X `@chrmanning` 单源待核 ⇒ 仅建档）· Parth Sarthi（Stanford，RAPTOR 一作；A 级 `psarthi@stanford.edu`〔本人主页明文 `200` / 10,745 B〕；X `@parthsarthi03` 双源 ⇒ **已发信 #203**，英文）· Chen Qian（清华大学，ChatDev 一作；B 级 `qianc62@gmail.com`〔论文 PDF 首页单源〕；主页未定位 / X 未找到 ⇒ 仅建档）。
@@ -6594,3 +6595,42 @@
 | X 账号 | **`@gizacard`**（`x.com/gizacard` `HTTP 200`；`og:title`=`Gautier Izacard (@gizacard) on X`，姓名逐字；`description`=`@MicrosoftAI` ⇒ 与其现机构一致，**双源核验**） |
 | 状态 | **待跟踪**（无 A 级邮箱 ⇒ 不发信；X 可跟踪） |
 | 备注 | 语言=法语(判据=法语姓名族属 + 法国/美国机构；法语在需「母语称谓 + 英文正文」清单)。FiD 多段检索 + 解码融合；对 harness 的「RAG 评测 / 证据聚合」与 data 的「检索器与语料口径」直接相关。 |
+
+### 471. Tomer Koren
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Tomer Koren（希伯来 / 以色列姓名族属 + 以色列 TAU / 美国 Google；无中/日/韩/欧洲对照语 ⇒ 英文兜底） |
+| 机构 | **Tel Aviv University**（Blavatnik School of Computer Science，Associate Professor；主页自述 `Associate Professor @ TAU`）· **Google**（Senior Researcher；主页自述；Shampoo 论文时在 Google） |
+| 代表论文 | **Shampoo: Preconditioned Stochastic Tensor Optimization**（`1802.09568`，B 轨 **#504**，共同作者；ICML 2018） |
+| 邮箱 | **未找到 A 级明文**（本人主页 `https://tomerkoren.github.io/` `200` / 39,225 B 页内无明文邮箱；TAU 个人页 `https://www.tau.ac.il/~tomerk/` → `403`、`https://www.cs.tau.ac.il/~tomerk/` → `404`；🚫 不臆造） |
+| 主页 | <https://tomerkoren.github.io/>（`200` / 39,225 B；2026-11-30 06:0x 当场复核） |
+| X 账号 | **未找到 X**（候选 `x.com/tomerkoren` 的 `og:title` 仅 `Tomer (@tomerkoren) on X`、bio 为希伯来语句且无机构信息，无法确认本人 ⇒ 不登记、不猜） |
+| 状态 | **待跟踪**（无 A 级明文邮箱、无确认 X ⇒ 仅建档） |
+| 备注 | 语言=英文(判据=以色列姓名族属 + 以色列/美国机构；对照表无对应母语 ⇒ 英文兜底)。Shampoo 结构化预条件优化器；对 pretrain 的「优化器对照 / 显存-吞吐」直接相关。 |
+
+### 472. Krzysztof Choromanski
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Krzysztof Choromanski（波兰姓名族属 + 美国/英国机构；对照表无对应母语 ⇒ 英文兜底） |
+| 机构 | **Google DeepMind**（研究科学家；Performer 一作；论文时 Google Brain / Columbia 方向） |
+| 代表论文 | **Rethinking Attention with Performers**（`2009.14794`，B 轨 **#506**，一作；ICLR 2021 oral） |
+| 邮箱 | **未找到 A 级明文**（未定位本人现行主页；`krzysztofchoromanski.com` `000`；🚫 不臆造） |
+| 主页 | **未定位**（🚫 不臆造） |
+| X 账号 | **未找到 X**（候选 `x.com/KChoromanski` 的 `og:title` 为 `Kmac`、`x.com/kchoro` 为 `Daniel Villalobos`，均非本人 ⇒ 不登记、不猜） |
+| 状态 | **待跟踪**（无 A 级明文邮箱、无确认 X ⇒ 仅建档） |
+| 备注 | 语言=英文(判据=波兰姓名族属 + 美/英机构)。Performers / FAVOR+ 线性时间注意力；对 pretrain 长上下文与高效注意力直接相关。 |
+
+### 473. Adrian Weller
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Adrian Weller（英国姓名族属 ⇒ 英文信） |
+| 机构 | **University of Cambridge**（Department of Engineering，教授）· **Alan Turing Institute**（AI Programme Director；论文首页作者块记 Alan Turing Institute） |
+| 代表论文 | **Rethinking Attention with Performers**（`2009.14794`，B 轨 **#506**，末位资深作者之一；ICLR 2021 oral） |
+| 邮箱 | **A 级** `aw665@cam.ac.uk`（剑桥大学工程系官方人员页 <https://www.eng.cam.ac.uk/profiles/aw665> `HTTP 200` / 52,097 B，页内 `aw665@cam.ac.uk` 明文；2026-11-30 06:0x 当场复核） |
+| 主页 | <https://www.eng.cam.ac.uk/profiles/aw665>（`200` / 52,097 B） |
+| X 账号 | **未找到 X**（`x.com/adrianweller` 的 `og:title` 姓名一致但 bio = `24 followers · Adelaide, South Australia`，与剑桥教授不符 ⇒ 判他人、不登记、不猜） |
+| 状态 | **已发信**（#207，英文正文 **187 词**，2026-11-30 06:03:57；主题 = FAVOR+ 方差标度与低精度数值稳定性） |
+| 备注 | 语言=英文(判据=英国姓名 + 剑桥机构)。Performers / FAVOR+；对 pretrain 长上下文线性注意力与 harness 解码误差口径直接相关。 |
