@@ -1457,3 +1457,8 @@ gu7pf					case	CalibreOverlapArea-001	2026-11-28 09:01
 1795662849809_4uvd9.messages.json	lenali	hfeg0pgn144	303	physical_verify	parked		2026-11-29 20:22	r1589: analysis task (calibre/argus refdeck new-old compare; assistant wrote analysis not script); all 6 decks share same VARIABLE names so new/old marker in TCL/.pvrs structure needs full deepread, not clean produce
 1795774832609_hs8mt.messages.json	xxchen	hfeg0plg09	290	physical_verify	parked		2026-11-29 20:22	r1589: L2 config-section merge (NCH qa_config), one-off fuzzy merge not parameterized produce
 1794816063102_dhgd8.messages.json	jmgu	hfeg0plg05	274	physical_verify	parked		2026-11-29 20:22	r1589: L2 skill install verification (5 skills), interactive not produce
+1791424106945_zp1c8.messages.json	kenwang	hfeg0plg54	29	physical_verify	parked		2026-11-29 20:39	recovery Q&A: files disappeared from ~/zl, how to recover skill; not produce
+1792373562582_6jzy6.messages.json	xinqiaoz	hfeg0plg56	29	physical_verify	parked		2026-11-29 20:39	analysis Q&A: what checks implemented in Dummy text qa; not produce
+1795527169921_c4x0g.messages.json	ellawu	hfeg0plg83	25	physical_verify	parked		2026-11-29 20:39	analysis Q&A: why vert width only 0.042/0.062 (PG_W_084 gate-length bins); not produce
+1795766778445_wnj5t.messages.json	junweiw	hfeg0plg91	26	physical_verify	parked		2026-11-29 20:39	flow-driving: run commands.txt line-by-line in /proj path; needs real path, not produce
+1795525472296_4ji14.messages.json	ellawu	hfeg0plg83	21	physical_verify	parked		2026-11-29 20:39	DEFERRED produce-candidate: ellawu 梳理flow + g4.rule Calibre DRC deck; analysis-Q&A reframable to deck-flow-organizer script (like DrcRuleClassify/PowerNetSvrfGen); deepread next round
