@@ -55,7 +55,7 @@
 3. **跑评测**（对齐 A0 口径，§二预注册判据不变）：
    - **158 题 / Pass@1 / 2500s / 单 trace / `-p 8 -n` / cline harness**。
    - **先跑 1 run 冒烟**，确认 serve 正常 + 量尺无异常后，再跑满 **5-run**。
-   - 口径 = **无 RAG / 无沙盒 MCP / 无 hook**（与 A0_base 同口径；A0_base_ragfix 的 ragfix 口径暂不用于 A5，除非用户另令）。
+   - 口径 = **与 A0_base_ragfix（真 A0）完全一致**：有 RAG（:9003 向量召回）+ 外部沙盒可达 + no_sandbox prompt + cline harness + PreToolUse hook。🔴 **2026-11-28 09:0x 用户令已作废**原「无 RAG / 无沙盒 MCP / 无 hook（与 A0_base 同口径）」表述——真 A0 = A0_base_ragfix（有 RAG + 沙盒可达）；A5（已改名 A1）须与 A0_base_ragfix 同口径，唯一差别 = 基座模型。
 
 4. **交付**：`baseline_A5_qwen35_2b_run<N>_pertask.json` × 5 + `baseline_A5_qwen35_2b_5run_summary.json` + `baseline_A0_vs_A5_paired_compare.json`。
 
@@ -85,7 +85,7 @@
 #### 二、A5 臂定义（预注册 · 先写判据再跑 · 跑完不许改）
 
 - **A5 = Qwen3.5-2B 原模型**（非 SFT、非 adapter）。
-- **完全对齐 A0 口径**：`.17` 起评 / **无 RAG** / **无沙盒 MCP** / cline harness / `-p 8 -n` / 无 hook / 修复后量尺 / **158 题** / Pass@1 / 2500s / 单 trace / **5-run**。
+- **完全对齐 A0_base_ragfix（真 A0）口径**：`.17` 起评 / **有 RAG**（:9003 向量召回）/ **外部沙盒可达** / no_sandbox prompt / cline harness / `-p 8 -n` / PreToolUse hook / 修复后量尺 / **158 题** / Pass@1 / 2500s / 单 trace / **5-run**。🔴 **2026-11-28 09:0x 用户令已作废**原「无 RAG / 无沙盒 MCP / 无 hook」口径——真 A0 = A0_base_ragfix；A5（已改名 A1 = Qwen3.5-2B）须与此同口径，唯一差别 = 基座模型。
 - **唯一自变量 = 基座模型**。其余六元组逐项必须一致；任一项漂移 ⇒ 视为口径错误需重跑。
 - **判据（预注册，先写进 MEMORY 再跑）**：
   1. **B1 身份四证**：`curl /v1/models` id == requested == served，否则停跑；
@@ -109,7 +109,7 @@
 **硬性要求**：
 
 1. **口径声明必须在首屏**（不许含糊）：
-   - A0 = MiniCPM5-2B｜`.17` 起评｜无 RAG｜无沙盒 MCP｜43.29% ± 3.92%（5-run）
+   - A0 = MiniCPM5-2B｜`.17` 起评｜**有 RAG（:9003 向量召回）+ 外部沙盒可达**｜**45.06% ± 3.89%（5-run，A0_base_ragfix，权威）**。🔴 **2026-11-28 09:0x 用户令已作废**原「无 RAG｜无沙盒 MCP｜43.29% ± 3.92%」口径——只认 A0_base_ragfix 45.06%±3.89%；旧 43.29% 不再采用。
    - DeepSeek-V4-Pro = **36.15** 起评｜**有 RAG**｜**有 MCP**｜82.1% ± 3.0%（5/5，来源 `PLAN_MINICPM5_PYAETHER_158.md` L24）
    - ⇒ **四维不同（机器 / RAG / MCP / 规模），绝对差值同时含能力与环境两个成分 ⇒ 禁止把两个百分比直接相减当能力差**
    - 引用 `doc/AGENTS.md` §4.3「大模型参照不可与 2B 比较」
@@ -159,8 +159,8 @@
 
 | 臂 | 底模 | 口径 | 用途 |
 |:--|:--|:--|:--|
-| **A0** | **MiniCPM5-2B 原模型**（GPU4 `:8098` 现成 standby，不占别人卡） | `.17` 口径（无 RAG / 无沙盒 MCP） | **用户要的那个数字** |
-| **A1** | SFT v39 `global_step_105` | 同上，**同一把尺** | 分离「SFT 带来的增量」 |
+| **A0** | **MiniCPM5-2B 原模型**（GPU4 `:8098` 现成 standby） | `.17` **A0_base_ragfix 口径（有 RAG :9003 + 沙盒可达）** | **用户要的那个数字 = 45.06%±3.89%（5-run，权威）** 🔴2026-11-28 09:0x 已作废原「无 RAG / 无沙盒 MCP」口径 |
+| **A1sft**（原 A1，🔴2026-11-28 09:0x 改名） | SFT v39 `global_step_105` | 同 A0_base_ragfix 口径 | 旧 4.56%±1.70% **不再采用**（历史参考）。**注：A1 现指 Qwen3.5-2B 原模型臂**（见 2026-11-27/28 用户令） |
 | A2/A3（暂缓） | +RAG / +沙盒 MCP | 36.15 口径 | 分离环境杠杆；**待 zhulong 当前 batch 跑完再排**（它正在 36.15 用 cline + providers.json） |
 
 - 两臂同：158 题 / Pass@1 / `-p 8 -n` / 2500s / 5-run / 同一抽取器 / 同一 fail_mode 分类器。
