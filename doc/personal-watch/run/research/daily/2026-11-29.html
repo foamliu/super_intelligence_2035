@@ -49,7 +49,7 @@
 <header class="hero">
   <h1>论文观察日报 · 2026-11-29</h1>
   <div class="sub">🌅 新一天首窗（00:00）· 今日进度 <b>5 / 5</b>（A 轨满，守「宁少勿凑」）· 数据源 arXiv</div>
-  <div class="meta">更新：2026-11-29 12:1x CST（r297）｜ 双轨：A 最新论文 50% · B 经典论文 50%（B 累计 488）｜ 作者网 455（X 已核验 175）｜ 作者信 201（实质回信 8 信 / 7 人 ≈4.0%）</div>
+  <div class="meta">更新：2026-11-29 15:0x CST（r298）｜ 双轨：A 最新论文 50% · B 经典论文 50%（B 累计 491）｜ 作者网 458（X 已核验 176）｜ 作者信 202（实质回信 8 信 / 7 人 ≈4.0%）</div>
 </header>
 
 <div class="note">
@@ -185,6 +185,18 @@
   </ul>
 </div>
 
+<h3 class="sec">🕒 15:00 时窗（r298 · A 轨仍满 5/5 ⇒ 0 新收；B 轨 / 作者网 / 发信 / 回信照做）</h3>
+<div class="card">
+  <ul>
+    <li><b>A 轨</b>：今日 <b>5/5 已满</b> ⇒ <b>0 新收</b>，不凑第 6 篇。</li>
+    <li><b>B 轨（+3 → 491）</b>：LayoutLM v1 <code>1912.13318</code>（1,654，2019，abs <code>comments</code> 逐字 <code>KDD 2020</code>；首次把文本 + 版式（2D 位置）放进同一框架联合预训练、可选注入词级图像特征；表格理解 70.72 → 79.27、收据 94.02 → 95.24、文档图像分类 93.07 → 94.42）· ChartQA <code>2203.10244</code>（2,373，2022，abs <code>comments</code> 逐字 <code>Accepted by ACL 2022 Findings</code>；9.6K 人工问题 + 23.1K 由人工图表摘要派生的生成问题，要求视觉 + 逻辑/算术多步推理；模型同时吃视觉特征与图表数据表，旧数据集与本基准均 SOTA 但仍暴露挑战）· STaR <code>2203.14465</code>（2,364，2022；自举循环——少量 rationale 示例提示生成、答错时给正确答案提示重生成、只用最终答对的 rationale 微调、重复；CommonsenseQA 上与 30× 大的 SOTA 模型微调相当）。三篇均 arXiv API + abs 页 + OpenAlex 3/3 <code>200</code>，PDF 首页 3/3 <code>200</code> 且 <code>pdftotext</code> 可解析，查重 0 命中。</li>
+    <li><b>作者网（+3 → 458，X 已核验 176）</b>：Yiheng Xu（LayoutLM v1 一作，现 OpenAI；B 级 <code>charlesyihengxu@gmail.com</code>〔PDF 首页单源〕；X <code>@yihengxu_</code> 主页外链 + <code>og:title</code>/bio 双源 ⇒ 仅建档）· Shafiq Joty（NTU / Salesforce Research，ChartQA 资深作者；B 级 <code>srjoty@ntu.edu.sg</code>〔PDF 首页单源〕；本人主页未定位 ⇒ 仅建档）· Ahmed Masry（York University 博士生，ChartQA 一作；A 级 <code>ahmed.elmasry24653@gmail.com</code>〔本人主页 <code>mailto:</code> 明文〕；X 未找到 ⇒ 已发信 #202）。</li>
+    <li><b>作者信（+1 → 202，今日 6/12）</b>：#202 Ahmed Masry，<b>英文 191 词</b>，<code>SENT OK 15:05:00</code>；专属细节 = 9.6K 人工问题 vs 23.1K 摘要派生问题 / 视觉 + 逻辑·算术推理 / 模型同时吃视觉特征与数据表；三问 = 视觉定位 vs 算术的误差分离 / 数据表是否让题可不看图作答 / 最难图表类型与人类是否同降。</li>
+    <li><b>回信（IMAP 只读）</b>：INBOX <b>71 封</b>（与 12:00 持平，+0）；<code>SINCE 29-Nov-2026</code> 0 封；<b>0 新实质回信、0 新退信</b>；累计 202 分账 = 实质 8 信/7 人 ≈4.0% · 自动 1 · 退信 9 · 无应答&gt;14d 32 · 未到期 152。</li>
+    <li><b>B 轨对各线的补充建议</b>：data 线对规格 / 数据手册同时保留纯文本与版式特征两档，登记「是否保留版式 / 表格是否结构化」；designflow 的多模态题显式声明「可见输入 = 图」还是「图 + 表」，禁止用底层数据表替图作答，并按图表类型分层报告；vision 线把视觉题拆成「找对坐标轴 / 曲线 / 区域」与「数值·算术推理」两段各报失败率；posttrain 线可照 STaR 做「采样 → <code>check.py</code> 判最终结果 → 只留通过样本的推理链 → 微调 → 重采样」循环，并单列每轮留存率与新增覆盖 case。以上为经典工作借鉴，<b>不是</b>「已验证可迁移」的结论。</li>
+  </ul>
+</div>
+
 <h3 class="sec">🎯 对各线的可执行建议（6 线齐全，无建议显式写「无」）</h3>
 <div class="card">
   <ul>
@@ -217,13 +229,14 @@
     <li><b>去重</b>：五个 ID 在 <code>SEEN.md</code> / <code>papers.jsonl</code> 收录前均 <b>0 命中</b>；同批候选 <code>2611.34920</code> / <code>2611.34617</code> / <code>2611.33943</code> / <code>2611.34934</code> 因相关性或篇幅取舍未收，已核不在表内。</li>
     <li><b>B 轨核验</b>（本窗 3 条）：arXiv API + abs 页 + OpenAlex 各 3/3 <code>200</code>（Deep Compression 9,997 / Lottery Ticket 3,391 / Taming Transformers 5,237；查询日 2026-11-29）；三 ID 条目级查重均 0 命中。</li>
     <li><b>B 轨核验（12:00 时窗 · 3 条）</b>：arXiv API + abs 页 + OpenAlex 各 3/3 <code>200</code>（ChipGPT 268 / AssertLLM 99 / FAISS 7,816；查询日 2026-11-29）；ChipGPT 与 AssertLLM 另取 PDF 第 1 页核通讯作者（<code>200</code> / 1,707,732 B 与 760,563 B，<code>pdftotext</code> 可解析）；三 ID 条目级查重均 0 命中。</li>
+    <li><b>B 轨核验（15:00 时窗 · 3 条）</b>：arXiv API + abs 页 + OpenAlex 各 3/3 <code>200</code>（LayoutLM v1 1,654 / ChartQA 2,373 / STaR 2,364；查询日 2026-11-29；OpenAlex source 分别记 KDD / Findings of ACL / NeurIPS）；三篇另取 PDF 首页（<code>200</code> / 1,078,240 B、2,938,574 B、771,851 B，<code>%PDF-</code> 头 + <code>pdftotext</code> 可解析）核作者与邮箱；三 ID 条目级查重均 0 命中（<code>1912.13318</code> 为 LayoutLM v1，与已在表的 v3 <code>#356</code> 不同代）。</li>
     <li><b>网络</b>：arXiv <code>200</code>、OpenAlex <code>200</code>、X 经代理 <code>200</code>（@songhan_mit / @jefrankle / @robrombach）、GitHub <code>200</code>；SMTP <code>SENT OK 00:05:00</code>、IMAP <code>LOGIN OK</code> / 71 封。</li>
   </ul>
 </div>
 
 <footer>
-  research 线 · <code>research/daily/2026-11-29.html</code> ｜ 自包含单文件（内联 CSS、零外部资源）｜ 更新于 2026-11-29 12:1x CST（r297）<br>
-  本期（r290–r297）：A 轨 <b>5/5</b> · B 轨 <b>+12 → 488</b> · 作者网 <b>+12 → 455</b>（X 已核验 175）· 作者信 <b>+5 → 201</b> · 实质回信 <b>8 信 / 7 人 ≈4.0%</b> · 📰 news_ready <b>1</b> · 🗣 voice_ready <b>0</b>
+  research 线 · <code>research/daily/2026-11-29.html</code> ｜ 自包含单文件（内联 CSS、零外部资源）｜ 更新于 2026-11-29 15:0x CST（r298）<br>
+  本期（r290–r298）：A 轨 <b>5/5</b> · B 轨 <b>+15 → 491</b> · 作者网 <b>+15 → 458</b>（X 已核验 176）· 作者信 <b>+6 → 202</b> · 实质回信 <b>8 信 / 7 人 ≈4.0%</b> · 📰 news_ready <b>1</b> · 🗣 voice_ready <b>0</b>
 </footer>
 
 </div>

@@ -6,6 +6,8 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-11-29 15:0x · r298）**：作者 **458** 人（编号最大 **458**）· X 已核验 **176**（本轮 **+1**：`@yihengxu_` 由本人主页 <https://yihengxu.com/> `200` / 10,958 B 外链 `twitter.com/yihengxu_` + 代理抓 `x.com/yihengxu_` `200` / 201,445 B，`og:title` = `Yiheng Xu (@yihengxu_) on X`、bio = `agents research @openai | computer use and more` ⇒ 双源；Ahmed Masry 主页仅有通用分享链接 `twitter.com/twitter`（非本人账号）、Shafiq Joty 未定位本人主页 ⇒ 记「未找到 X」，不猜）· 已发信 **202**（台账 #1–#202；本窗 **+1**：#202 Ahmed Masry 英文信；今日 **6/12**）· 实质回信仍 **8 封 / 7 位作者**（≈4.0%；IMAP 只读再核 INBOX **71**，与 12:00 持平；无新实质回信、无新退信；退信 **9**）。本轮 **+3**：Yiheng Xu（LayoutLM v1 一作；B 级 `charlesyihengxu@gmail.com`〔论文 PDF 首页单源〕；X `@yihengxu_` 双源；B 级 ⇒ 仅建档）· Shafiq Joty（NTU / Salesforce Research，ChartQA 资深作者；B 级 `srjoty@ntu.edu.sg`〔PDF 首页单源〕；本人主页未定位 ⇒ 仅建档）· Ahmed Masry（York University 博士生，ChartQA 一作；A 级 `ahmed.elmasry24653@gmail.com`〔本人主页 `mailto:` 明文 `200` / 21,865 B〕；X 未找到 ⇒ **已发信 #202**，英文）。
+>
 > **当前计数（2026-11-29 12:0x · r297）**：作者 **455** 人（编号最大 **455**）· X 已核验 **175**（本轮 **+0**：Ying Wang 的 UCAS 页、Huawei Li 的 UCAS 页、Hongce Zhang 的 PDF 首页均无本人 x/twitter 外链 ⇒ 记「未找到 X」，不猜；Hervé Jégou 存在 `@HerveJegou` / `@hjegou` 两个同名候选，但均无本人主页外链二次核 ⇒ **不登记**）· 已发信 **201**（台账 #1–#201；本窗 **+1**：#201 Ying Wang 中文信；今日 **5/12**）· 实质回信仍 **8 封 / 7 位作者**（≈4.0%；IMAP 只读再核 INBOX **71**，与 09:00 持平；无新实质回信、无新退信；退信 **9**）。本轮 **+3**：Ying Wang 王颖（中科院计算所 · 处理器芯片全国重点实验室，ChipGPT **通讯作者**；A 级 `wangying2009@ict.ac.cn`〔UCAS 官方个人页 `200` / 7,907 B 明文；与论文 PDF 首页通讯作者行 `wangying2009@ict.ac.cn` 一致 ⇒ 双源〕 ⇒ **已发信 #201**，中文）· Hongce Zhang（港科大 / 港科大（广州），AssertLLM 通讯作者；B 级 `hongcezh@ust.hk`〔论文 PDF 首页通讯作者行 `{hongcezh, eezhiyao}@ust.hk` 单源〕 ⇒ 仅建档，守「只发 A 级」）· Huawei Li 李华伟（中科院计算所，ChipGPT 资深合著；A 级 `lihuawei@ict.ac.cn`〔UCAS 官方个人页 `200` / 32,447 B 明文〕 ⇒ 仅建档，守「同一论文 ≤1」）。
 >
 > **当前计数（2026-11-29 09:0x · r295）**：作者 **452** 人（编号最大 **452**）· X 已核验 **175**（本轮 **+2**：`@james_y_zou` 由 Stanford 个人档案页 <https://profiles.stanford.edu/james-zou> `200` / 153,025 B 外链 + 代理抓 `x.com/james_y_zou` `200` / 200,831 B，`og:title` = `James Zou (@james_y_zou) on X`、bio = `@Stanford professor…` ⇒ 双源；`@mertyuksekgonul` 由本人 GitHub <https://github.com/mertyg> `200` / 160,640 B 外链 + 代理抓 `x.com/mertyuksekgonul` `200` / 185,136 B，`og:title` = `Mert Yuksekgonul (@mertyuksekgonul) on X` ⇒ 双源；Darren Edge `@darrenedge` 仅 X 页 `og:title` + bio `Cambridge, UK` 单源、MSR 人员页 `404` ⇒ **待核、不计入已核验**）· 已发信 **200**（台账 #1–#200；本窗 **+1**：#200 James Zou 中文信；今日 **4/12**）· 实质回信仍 **8 封 / 7 位作者**（≈4.0%；IMAP 只读再核 INBOX **71**，与 06:00 持平；无新实质回信、无新退信；退信 **9**）。本轮 **+3**：James Zou（Stanford，TextGrad 资深作者；A 级 `jamesyzou@gmail.com`〔Zou Group 官方联系页 `200` / 7,083 B 明文 `jamesyzou at gmail dot com`〕；X `@james_y_zou` 双源 ⇒ **已发信 #200**，中文）· Mert Yuksekgonul（Stanford / Zou Group，TextGrad 一作；无 A 级明文邮箱；X `@mertyuksekgonul` 双源 ⇒ 待跟踪）· Darren Edge（Microsoft Research Cambridge，GraphRAG 一作；MSR 人员页 `404` ⇒ 在职待复核；无 A 级邮箱；X `@darrenedge` 单源待核 ⇒ 仅建档）。
@@ -6392,3 +6394,42 @@
 | X 账号 | **未找到 X**（UCAS 页无 x.com / twitter.com 外链；🚫 不猜） |
 | 状态 | **仅建档**（A 级地址；本轮同论文已发通讯作者 Ying Wang，守「同一论文 ≤1」⇒ 本轮不发） |
 | 备注 | 语言=中文(判据=中文姓名族属 + 中国 `.ac.cn` 机构)。UCAS 页研究方向逐字：**集成电路设计自动化、智能EDA、处理器设计自动化、数字电路设计验证与测试、软硬件协同设计**；页内职务：2022/06 起处理器芯片全国重点实验室副主任、研究员；**2024-01-01–2027-12-31 中国计算机学会集成电路设计专委会主任**。 |
+
+### 456. Yiheng Xu
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yiheng Xu（拼音姓名族属 ⇒ 若发信应中文；汉字写法未经本人页面核实，不代拟） |
+| 机构 | **OpenAI**（X 页 `og:description` 逐字 `agents research @openai \| computer use and more`）；LayoutLM 发表时为 **哈尔滨工业大学** + **Microsoft Research Asia**（论文 PDF 第 1 页逐字） |
+| 代表论文 | **LayoutLM: Pre-training of Text and Layout for Document Image Understanding**（2019，B 轨 **#489**，arXiv `1912.13318`，一作；KDD 2020） |
+| 邮箱 | **B 级** `charlesyihengxu@gmail.com`（论文 PDF 第 1 页作者行明文 **单源**，2026-11-29 15:0x 取 PDF `200` / 1,078,240 B 并 `pdftotext` 可解析） |
+| 主页 | <https://yihengxu.com/>（`200` / 10,958 B） |
+| X 账号 | **`@yihengxu_`**（双源：本人主页 `href` 外链 `twitter.com/yihengxu_` + 代理抓 `x.com/yihengxu_` `200` / 201,445 B，`og:title` = `Yiheng Xu (@yihengxu_) on X`、bio = `agents research @openai \| computer use and more`） |
+| 状态 | **仅建档**（只有 B 级地址 ⇒ 守「只发 A 级」，本轮不发信） |
+| 备注 | 语言=中文(判据=拼音姓名族属 + 中文本科院校；现机构在海外**不作**英文判据)。文档版式预训练 / 文档理解；后转 agent 与 computer use 方向。 |
+
+### 457. Shafiq Joty
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Shafiq Joty（孟加拉/英语姓名族属；孟加拉语不在需母语清单 ⇒ 英文兜底） |
+| 机构 | **Nanyang Technological University（NTU）** · **Salesforce Research**（论文 PDF 第 1 页逐字：`Nanyang Technological University, Singapore, Salesforce Research`） |
+| 代表论文 | **ChartQA**（2022，B 轨 **#490**，arXiv `2203.10244`，资深作者；ACL 2022 Findings） |
+| 邮箱 | **B 级** `srjoty@ntu.edu.sg`（论文 PDF 第 1 页作者邮箱行 `{xuanlong001@e.ntu, C190022@e.ntu, srjoty@ntu}.edu.sg` 中 `srjoty@ntu` **单源**） |
+| 主页 | **未定位**（`shafiqjoty.github.io` `404` / 9,115 B；`personal.ntu.edu.sg/sjoty/` 与 `asjoty/` 均 `404` / 1,294 B；NTU 目录页 `404`） |
+| X 账号 | **未找到 X**（未定位本人主页，无可核外链；🚫 不猜 handle） |
+| 状态 | **仅建档**（B 级地址 + 无本人主页 ⇒ 不发信） |
+| 备注 | 语言=英文(判据=姓名族属不属中/日/韩 + 新加坡机构；孟加拉语不在母语清单)。图表理解 / 文档多模态 / 多语言 NLP；ChartQA 的「数据表旁路」问题对 designflow 多模态判分有直接参照。 |
+
+### 458. Ahmed Masry
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ahmed Masry（阿拉伯/英语姓名族属 ⇒ 英文；阿拉伯语不在需母语清单） |
+| 机构 | **York University, Canada**（本人主页 `200` / 21,865 B 页内明文 `York University` + `PhD Student`；论文 PDF 第 1 页 `York University, Canada` 一致） |
+| 代表论文 | **ChartQA**（2022，B 轨 **#490**，arXiv `2203.10244`，一作；ACL 2022 Findings） |
+| 邮箱 | **A 级** `ahmed.elmasry24653@gmail.com`（本人主页 <https://ahmedmasryku.github.io/> `HTTP 200` / 21,865 B，页内 `mailto:` 明文，2026-11-29 15:0x 当场复核） |
+| 主页 | <https://ahmedmasryku.github.io/>（`200` / 21,865 B，`<title>About me - Ahmed Masry`） |
+| X 账号 | **未找到 X**（主页只有通用分享链接 `twitter.com/twitter`，非本人账号；🚫 不猜） |
+| 状态 | **已发信 #202**（英文 **191 词**，`SENT OK 2026-11-29 15:05:00`） |
+| 备注 | 语言=英文(判据=阿拉伯姓名族属 + 加拿大机构)。图表问答 / 视觉 + 逻辑推理；信件三问 = 视觉定位 vs 算术误差分离 / 数据表是否使题可不看图作答 / 最难图表类型与人类是否同降。 |
