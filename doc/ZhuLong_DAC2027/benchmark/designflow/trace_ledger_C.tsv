@@ -1448,3 +1448,4 @@ gu7pf					case	CalibreOverlapArea-001	2026-11-28 09:01
 1794817866160_2p49w	jzeng	hfeg0plg85	114	physical_verify	case	EDA-Eval-DesignFlow-ViaPadIntersectGen-001	2026-11-29 17:33	
 1789349248631_hb6xq.messages.json	ivyli	hfeg0plg79	338	physical_verify	case	EDA-Eval-DesignFlow-DanglingDrcDeckSkillSplit-001	2026-11-29 18:14	
 1795003274428_gpy0p	liwan	hfeg0plg82	312	physical_verify	case	EDA-Eval-DesignFlow-DrcSummaryCountCompare-001	2026-11-29 19:06	
+1795586780237_g5o31	jmgu	hfeg0plg58	192	physical_verify	case	EDA-Eval-DesignFlow-DrcDeckRuleCompare-001	2026-11-29 19:43	
