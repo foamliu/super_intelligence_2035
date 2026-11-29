@@ -1816,3 +1816,4 @@ y4kgh	zjqiao	hfeahpc505	88	spice_sim	case	EDA-Eval-DesignFlow-CrcAlertFixGen-001
 1795683661658_67cp5.messages.json	jun1he	hfeg0plg101	157	spice_sim	parked		2026-11-29 21:20	WaveView ACE Tcl waveform plotting (sx_find_wave_in_file/sx_display), D-domain not B; hspice:9144/drc:9132 are false-positive from fsdb path /rundata/drcpa/V0/simdir/hspice/
 1795745979454_sxv9c.messages.json	lvyy	hfeg0plg99	44	characterization	case	EDA-Eval-DesignFlow-RshDifferentialExtractorProduce-001	2026-11-29 21:32	
 1795404142951_4wy49	e0046686	hfeg0plg10	46	spice_sim	case	EDA-Eval-DesignFlow-MemcharPvtRcConformanceValidatorProduce-001	2026-11-29 22:05	
+1795759594822_s6ks7.messages.json	chapinc	hfhds201	116	spice_sim	case	EDA-Eval-DesignFlow-BusDriverFluctuationAnalyzerProduce-001	2026-11-29 22:39	
