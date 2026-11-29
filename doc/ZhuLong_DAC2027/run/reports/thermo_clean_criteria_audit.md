@@ -6,6 +6,8 @@
 > **审查脚本**：`run/_audit_clean.py`（可复跑，结果可复现）。
 >
 > **⚠️ 脚本勘误（2026-11-29 复跑时发现并已修）**：首版 `_audit_clean.py` 在证据三的 `cases/<shard>/<case>.json` 匹配里，把文件名（带 `EDA-Eval-DesignFlow-` 前缀，如 `EDA-Eval-DesignFlow-DummyQA-001.json`）直接与 Lite bare 名集合（不带前缀）比较，导致所有 case JSON 触及都被漏判，证据三的 Lite 触及数被系统性低估（r1 22<33、r2 15<17、r5 1<5）。**本报告的表格数字是修复前的正确值**（与独立手算一致），脚本已修（去前缀后再匹配），复跑结果现与本表逐字一致：`r1=33 / r2=17 / r3=0 / r4=0 / r5=5 / r6=1 / r7=3 / r8=0 / r9=0`。证据一/二不受该 bug 影响。复跑时 `live_eval_changes.tsv` 较本报告写作时多了 1 行（110→111，均为 non-Lite 新增）、HEAD 漂移致总 sha256 变化，但**所有结论稳定**：Lite-500 check.py 仍 499/500 不变、r3/r4/r8/r9 仍 0 触及。
+>
+> **🔄 2026-11-29 ~17:1x 第二次复跑（r9 已收口 VOID 后）**：`live_eval_changes.tsv` 较写作时增 3 行（110→113，均 non-Lite 新增）、Lite-500 行数仍 45（无变化）、最近 48h 仍 2 条 Lite-500 行；Lite-500 check.py 仍 499/500 不变、唯一变化仍 `DbusMetalFlowReport-001`；r9 区间 commit 数由 4（running）增至 65（已收口），**Lite-500 触及仍 0**——r9 在 Lite-only 口径下也是 CLEAN 候选（实际因 FUSE/额度耗尽先判 VOID，VOID 优先）。**所有结论稳定且被加强**：r3/r4/r8/r9 四轮在 Lite-only 口径下均 0 触及。
 
 ---
 
