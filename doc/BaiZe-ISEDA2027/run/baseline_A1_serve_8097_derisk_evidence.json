@@ -1,0 +1,40 @@
+{
+  "wake": "wake885",
+  "timestamp": "2026-11-29T21:1x",
+  "action": "A1 serve:8097 de-risk relaunch from persistent NFS venv (deleted-inode venv replacement)",
+  "rationale": "Previous A1 serve PID997478 ran from ~/code/vllm_venv which was HOME-wiped; process kept port :8097 open but vLLM engine had already died (GPU5=4MiB despite listen). Could not be restarted from the deleted venv. Relaunched from the persistent NFS venv /nas_data/.../venvs/vllm_serve (same stack: vLLM 0.33.0 + torch 2.14 cu130 + transformers 5.20.2).",
+  "old_serve": {"pid": 997478, "venv": "/home/app.e0031982/code/vllm_venv (HOME-wiped, deleted-inode)", "killed": true},
+  "new_serve": {
+    "pid": 2791809,
+    "engine_core_pid": 2815863,
+    "venv": "/nas_data/app.e0031982/venvs/vllm_serve",
+    "script": "baize_posttrain_a1_serve_8097.sh",
+    "cmd": "python -m vllm.entrypoints.openai.api_server --model /nas_data/app.e0031982/models/Qwen3.5-2B --served-model-name qwen3.5-2b-a5 --host 0.0.0.0 --port 8097 --max-model-len 65536 --enforce-eager --max-num-seqs 4 --dtype bfloat16 --gpu-memory-utilization 0.85 --enable-auto-tool-choice --tool-call-parser qwen3_xml",
+    "gpu": 5,
+    "vram_mib": 37589,
+    "cold_start_seconds_approx": 1380
+  },
+  "B1_identity": {
+    "endpoint": "http://127.0.0.1:8097/v1/models",
+    "served_id": "qwen3.5-2b-a5",
+    "root": "/nas_data/app.e0031982/models/Qwen3.5-2B",
+    "max_model_len": 65536,
+    "requested": "qwen3.5-2b-a5",
+    "match": true
+  },
+  "tool_call_smoke": {
+    "parser": "qwen3_xml (built-in, registered in vllm/tool_parsers/__init__.py ~L217 -> Qwen3EngineToolParser; no custom install needed)",
+    "prompt": "What is 17*23? Call the multiply tool.",
+    "finish_reason": "tool_calls",
+    "tool_call": {"name": "multiply", "arguments": {"a": 17, "b": 23}},
+    "content": null,
+    "pass": true
+  },
+  "untouched": {
+    "base_8098": {"pid": 1956081, "served_id": "minicpm5-2b", "status": "UP, not touched"},
+    "gpu0_3": "root SGLang, not touched",
+    "gpu6_7": "vision / free, not touched"
+  },
+  "status": "A1 standby reproducible from persistent venv; deleted-inode fragility resolved.",
+  "mainline": "blocked on pretrain ckpt ETA ~2026-12-25 (annealing/SFT/RL)"
+}
