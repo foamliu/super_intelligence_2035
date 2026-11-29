@@ -128,7 +128,7 @@ D	EDA-Eval-DesignFlow-ExprLogicCheck-001	13	y	y	FAIL	FAIL	FAIL	PASS	batch-selfte
 D	EDA-Eval-DesignFlow-EyeApertureSelect-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0
 D	EDA-Eval-DesignFlow-EyeDiagramSliceProduce-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL_FAIL=True  TRIO_DISTINCT=True  ALL_DISTINCT=True
 D	EDA-Eval-DesignFlow-FFLatchExtract-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_SELFTEST PASS (ref_ok=True all_fail=True distinct=5)
-D	EDA-Eval-DesignFlow-FMFreqVsT-001	22	?	?	?	?	?	GAP?	batch-selftest rc=1 GAP-SUSPECT-BOOL | AttributeError: 'bool' object has no attribute 'startswith'
+D	EDA-Eval-DesignFlow-FMFreqVsT-001	22	y	y	FAIL	FAIL	FAIL	PASS	r1742 fixed WrTimeSame HOLE: final return True->_result/_summarize dict; trio all FAIL verified
 D	EDA-Eval-DesignFlow-FarMegCouplingCompare-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | SELFTEST OK
 D	EDA-Eval-DesignFlow-FarthestCellPick-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_SELFTEST PASS: 12 negatives all FAIL; distinct first-fail labels=5 ['b', 'c'
 D	EDA-Eval-DesignFlow-FifoTbStimGen-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_SELFTEST: PASS (all negatives FAIL)
@@ -349,7 +349,7 @@ D	EDA-Eval-DesignFlow-SchemExplodeLabel-001	13	?	?	?	?	?	REF-BROKEN	batch-selfte
 D	EDA-Eval-DesignFlow-Schematic-001	13	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL — teeth OK
 D	EDA-Eval-DesignFlow-ScmosStructFind-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEGATIVE SELFTEST PASS
 D	EDA-Eval-DesignFlow-ScriptCatalogQA-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC = 0 (number of negatives that incorrectly PASSED)
-D	EDA-Eval-DesignFlow-ScriptCompareMergeReviewQA-001	15	?	?	?	?	?	GAP?	batch-selftest rc=1 GAP-SUSPECT-BOOL | AttributeError: 'bool' object has no attribute 'startswith'
+D	EDA-Eval-DesignFlow-ScriptCompareMergeReviewQA-001	15	y	y	FAIL	FAIL	FAIL	PASS	r1742 fixed WrTimeSame HOLE: final return True->_result/_summarize dict; trio all FAIL verified
 D	EDA-Eval-DesignFlow-ScriptDirComprehendQA-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | stubs all FAIL: True
 D	EDA-Eval-DesignFlow-ScriptParamExplainQA-001	15	n	?	?	?	?	GAP	batch-selftest rc=1 GAP-FAKEPASS | NEG_RC>0: at least one negative PASSED (LEAK!)
 D	EDA-Eval-DesignFlow-SdfMissingDiagProduce-001	20	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL_FAIL=True  TRIO_DISTINCT=True  ALL_DISTINCT=True
@@ -380,7 +380,7 @@ D	EDA-Eval-DesignFlow-SpIncludeTrace-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selfte
 D	EDA-Eval-DesignFlow-SpStimGen-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0  (all_fail=True distinct=True labels=['c', 'd', 'k', 'e', 'f'])
 D	EDA-Eval-DesignFlow-SpStimLoopAudit-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_SELFTEST: PASS
 D	EDA-Eval-DesignFlow-SpSweepDeckGen-001	18	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0  (3/3 negatives FAIL as required)
-D	EDA-Eval-DesignFlow-SpTestbenchParamFix-001	14	?	?	?	?	?	GAP?	batch-selftest rc=1 GAP-SUSPECT-BOOL | TypeError: 'bool' object is not iterable
+D	EDA-Eval-DesignFlow-SpTestbenchParamFix-001	14	y	y	FAIL	FAIL	FAIL	PASS	r1742 fixed WrTimeSame HOLE: final return True->_result/_summarize dict; trio all FAIL verified
 D	EDA-Eval-DesignFlow-SpfBitcellParmHack-001	18	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_SELTEST: ALL FAIL (good)
 D	EDA-Eval-DesignFlow-SpfCapResAnomaly-001	14	y	y	n	n	n	RESOLVED-r1739	fixed WrTimeSame: return True→_result(conds) dict + _reject for REJECTED; selftest dict parse; 4neg FAIL §4.9 trio 3-distinct; REF 14/14
 D	EDA-Eval-DesignFlow-SpfCleanFlow-001	14	?	?	?	?	?	REVIEW-INFRA	batch-selftest rc=1 SELFTEST-INFRA | zipfile.BadZipFile: File is not a zip file
@@ -446,7 +446,7 @@ D	EDA-Eval-DesignFlow-TrimMuxInvDiff-001	16	?	?	?	?	?	GAP?	batch-selftest rc=1 G
 D	EDA-Eval-DesignFlow-TskewCalc-001	13	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0
 D	EDA-Eval-DesignFlow-TwoStepOcNetlistAudit-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL_NEG_FAIL=True NEG_RC=0 n_distinct=4
 D	EDA-Eval-DesignFlow-UlvtDelvtoReducer-001	14	?	?	?	?	?	REVIEW	batch-selftest rc=1 REVIEW-OTHER | NEGATIVE SELFTEST FAILED
-D	EDA-Eval-DesignFlow-VAMSGen-001	21	?	?	?	?	?	GAP?	batch-selftest rc=1 GAP-SUSPECT-BOOL | AttributeError: 'bool' object has no attribute 'startswith'
+D	EDA-Eval-DesignFlow-VAMSGen-001	21	y	y	FAIL	FAIL	FAIL	PASS	r1742 fixed WrTimeSame HOLE: final return True->_result/_summarize dict; trio all FAIL verified
 D	EDA-Eval-DesignFlow-VamCellReco-001	35	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_SELFTEST: 4/4 behaved as expected
 D	EDA-Eval-DesignFlow-VamCosimEnvBuild-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEGATIVE SELFTEST PASS: all three fake submissions rejected
 D	EDA-Eval-DesignFlow-VblhhXStateDiagQA-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0  ALL-FAIL at distinct labels  -> selftest PASS
