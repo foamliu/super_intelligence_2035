@@ -12,7 +12,25 @@ OUT = '/nasdata/app.e0031982/code/super_intelligence_2035/doc/ZhuLong_DAC2027/ru
 
 def load_round(n):
     f = f'{EVAL}/status_thermo_r{n}.jsonl'
-    if not os.path.exists(f): return None
+    state_path=f'{EVAL}/status_thermo_r{n}.state'
+    # parse state file (multi-line key=value) regardless of jsonl presence
+    state='?'
+    if os.path.exists(state_path):
+        raw=open(state_path).read()
+        for ln in raw.splitlines():
+            if ln.startswith('state='):
+                state=ln.split('=',1)[1].strip(); break
+        if state=='?' and raw.strip():
+            state=raw.strip().splitlines()[0].strip()
+    if not os.path.exists(f):
+        # round has a .state but no .jsonl (e.g. VOID with missing status) — show minimal row
+        if state!='?':
+            rc='?'
+            rcf=f'{EVAL}/status_thermo_r{n}.repo_commit'
+            if os.path.exists(rcf): rc=open(rcf).read().strip()[:12]
+            mtime=datetime.datetime.fromtimestamp(os.path.getmtime(state_path)).strftime('%m-%d %H:%M')
+            return dict(n=n, total=0, PASS=0, FAIL=0, ERROR=0, decided=0, p1=0, rc=rc, mtime=mtime, fuse=0, state=state)
+        return None
     rows=[json.loads(l) for l in open(f) if l.strip()]
     from collections import Counter
     c=Counter(r.get('verdict') for r in rows)
@@ -32,21 +50,27 @@ def load_round(n):
         for l in open(logf, errors='ignore'):
             if 'FUSE' in l or '额度耗尽' in l or '熔断' in l: fuse+=1
     except Exception: pass
-    # MIXED detection: live_eval_changes lines is checked separately; here we read a sidecar status if exists
-    state_path=f'{EVAL}/status_thermo_r{n}.state'
-    state='?'
-    if os.path.exists(state_path):
-        state=open(state_path).read().strip()
+    # running detection: no state file yet but batch log recently active
+    if state=='?':
+        try:
+            logf=sorted(glob.glob(f'{EVAL}/run_thermo_r{n}_*.log'))[-1]
+            age=(datetime.datetime.now().timestamp()-os.path.getmtime(logf))/60
+            if age<10: state='running'
+        except Exception: pass
     return dict(n=n, total=len(rows), PASS=c['PASS'], FAIL=c['FAIL'], ERROR=c['ERROR'],
                 decided=decided, p1=p1, rc=rc, mtime=mtime, fuse=fuse, state=state)
 
+# determine max round number from status jsonl + state files (skip missing, don't break)
+import re
+maxn=0
+for f in glob.glob(f'{EVAL}/status_thermo_r*.jsonl')+glob.glob(f'{EVAL}/status_thermo_r*.state'):
+    m=re.search(r'status_thermo_r(\d+)\.(?:jsonl|state)$', f)
+    if m: maxn=max(maxn, int(m.group(1)))
 rounds=[]
-n=1
-while True:
+for n in range(1, maxn+1):
     r=load_round(n)
-    if r is None: break
-    rounds.append(r)
-    n+=1
+    if r is not None:
+        rounds.append(r)
 
 # load live_eval_changes timeline
 le=[]
@@ -70,7 +94,7 @@ if rounds:
         x=x0+i*(bw+gap)
         bh=int((H-pad-pad-30)*(r['p1']/maxp)) if maxp else 0
         y=H-pad-30-bh
-        col={'CLEAN':'#2e7d32','MIXED':'#f9a825','VOID':'#c62828','?':'#90a4ae'}.get(r['state'],'#90a4ae')
+        col={'CLEAN':'#2e7d32','MIXED':'#f9a825','VOID':'#c62828','running':'#90a4ae','?':'#90a4ae'}.get(r['state'],'#90a4ae')
         bars.append(f'<rect x="{x}" y="{y}" width="{bw}" height="{bh}" fill="{col}" rx="3"/>')
         bars.append(f'<text x="{x+bw/2}" y="{y-5}" text-anchor="middle" font-size="11" fill="#222">{r["p1"]:.1f}%</text>')
         bars.append(f'<text x="{x+bw/2}" y="{H-pad-30+14}" text-anchor="middle" font-size="11" fill="#444">r{r["n"]}</text>')
@@ -94,7 +118,7 @@ else:
 # rounds table
 trows=''
 for r in rounds:
-    stcls={'CLEAN':'st-clean','MIXED':'st-mixed','VOID':'st-void','?':'st-unk'}.get(r['state'],'st-unk')
+    stcls={'CLEAN':'st-clean','MIXED':'st-mixed','VOID':'st-void','running':'st-unk','?':'st-unk'}.get(r['state'],'st-unk')
     trows+=f'<tr><td>r{r["n"]}</td><td>{r["mtime"]}</td><td class="{stcls}">{r["state"] or "?"}</td><td>{r["PASS"]}</td><td>{r["FAIL"]}</td><td>{r["ERROR"]}</td><td>{r["decided"]}</td><td><b>{r["p1"]:.2f}%</b></td><td>{r["fuse"]}</td><td><code>{r["rc"]}</code></td></tr>'
 
 # live_eval timeline (last 12)
