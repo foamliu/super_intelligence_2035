@@ -1,21 +1,21 @@
 WAITING: 0
 
-> 🔧 **心跳 · 2026-11-29 09:39 · #3649 · S2 长跑监控（只读）· iter=357,000/700,000 (51.00%) · step avg25≈6.93s ✅(≤7.4s) · loss avg15≈1.514（stable）· 0NaN · 0skip · 16×GPU 80-100% · S2 blend active**：
-> - **训练健康**：.29 pretrain_launcher PID 78322 活跃(uptime~13.6h·etimes~48967s) · .12 torchrun PID 1520512 活跃(uptime~13.7h·etimes~49434s·SSH确认8×GPU 95-100%) · DDP 同步正常。自 Nov28 20:00 起跑（config E: nw=2+no_mmap），已稳定运行 ~13.6h / ~7,000 步。日志 `/tmp/baize_s1_baize2b_worker.log`（.29 rank1）。
-> - **吞吐**：step 6898–7012ms（last25 逐条），avg25≈6931ms ≈ 6.93s ✅ · 吞吐 256×16384/6.93 ≈ 606K tok/s。
-> - **Loss**：1.501–1.531（last15），avg15≈1.514（stable·较 #3648 -0.003·属正常波动）· grad norm last15 0.073–0.121（全在基线区间·无 spike）· LR 恒定 1.0e-3。
-> - **NaN/skip**：last15 全 0 NaN / 0 skip ✅。
-> - **GPU**：.29 8×80-98% 73.7-74.2GB ✅ · .12 8×95-100% 73.8-74.6GB ✅（SSH 确认 DDP sync 正常）。
-> - **内存**：.29 RAM avail 1004G swap 7.8/8G(97%·si/so=0·vmstat实测) · .12 RAM avail 967G swap 1.5/8G(19%·si/so=0·vmstat实测) · 无 OOM。load .29=23.2 .12=23.3（正常）。
+> 🔧 **心跳 · 2026-11-29 09:52 · #3650 · S2 长跑监控（只读）· iter=357,100/700,000 (51.01%) · step avg≈6.93s ✅(≤7.4s) · loss avg≈1.515（stable）· 0NaN · 0skip · 16×GPU 96-100% · S2 blend active**：
+> - **训练健康**：.29 pretrain_launcher PID 78322 活跃(uptime~13.8h·etimes~49744s·stat=Sl) · autoqueue daemon PID 1952828 活跃(uptime~9.6h·stat=Ss·idle) · .12 torchrun SSH确认8×GPU 97-100% · DDP 同步正常。自 Nov28 20:00 起跑（config E: nw=2+no_mmap），已稳定运行 ~13.8h / ~7,100 步。日志 `/tmp/baize_s1_baize2b_worker.log`（.29 rank1）。
+> - **吞吐**：step 6896–7022ms（last25 逐条），avg≈6930ms ≈ 6.93s ✅ · 吞吐 256×16384/6.93 ≈ 606K tok/s。
+> - **Loss**：1.491–1.531（last20），avg≈1.515（stable·较 #3649 +0.001·属正常波动）· grad norm last20 0.073–0.272（全在基线区间·无 spike）· LR 恒定 1.0e-3。
+> - **NaN/skip**：last20 全 0 NaN / 0 skip ✅。
+> - **GPU**：.29 8×96-100% 73.7-74.2GB ✅ · .12 8×97-100% 73.7-74.6GB ✅（SSH 确认 DDP sync 正常）。
+> - **内存**：.29 RAM avail 1003G swap 7/7G(97%·si/so=0·vmstat实测) · .12 RAM avail 970G swap 1/7G(19%·si/so=0·vmstat实测) · 无 OOM。load .29=24.96 .12=22.95（正常）。
 > - **S2 blend**：BLEND_TSV=blend_s2_preblend.tsv ✅ · shim applied ✅。
-> - **⚠️ cursor offsets 未启用**：`BLEND_CURSOR_OFFSETS_JSON=` (空) on both nodes → 共享源从头重读，与 S1 (0–350k) 可能重叠。影响~1.0%（7,000步/700k）。观察项，不重启（用户令「绝不退回 S1」）。
-> - **L1 eval**：340k=60.13% · 350k=58.25%（S2首点·-1.88pp·待 360k 确认趋势）· daemon PID 1952828 alive(idle·uptime~9.5h·sleep 300s 循环) · eval_next=360k (ETA≈15:24 Nov29) · 10k cadence ✅ · 无活跃 eval（无 llama-server）。
-> - **ckpt**：latest=iter_0356000（saved 07:43✅）· next save=358000 ETA≈11:34（save-interval=2000·~1k步·~2h）。
-> - **git**：`git fetch origin` + `git merge origin/main` → Already up to date · 无新 pretrain 运维令。
-> - **ops inbox**：RUN_ID 304 为 ops 级 relay 自检（只读·非 pretrain 指令）· 无新 pretrain 运维令。
+> - **⚠️ cursor offsets 未启用**：`BLEND_CURSOR_OFFSETS_JSON=` (空) on both nodes → 共享源从头重读，与 S1 (0–350k) 可能重叠。影响~1.0%（7,100步/700k）。观察项，不重启（用户令「绝不退回 S1」）。
+> - **L1 eval**：340k=60.13% · 350k=58.25%（S2首点·-1.88pp·待 360k 确认趋势）· results.json 落盘 ✅（lm_eval_results/gguf_iter_350000_fixed_8set/）· daemon PID 1952828 alive(idle·sleep 300s 循环) · eval_next=360k (ETA≈15:24 Nov29) · 10k cadence ✅ · 无活跃 eval（无 llama-server）。
+> - **ckpt**：latest=iter_0356000（saved 07:43✅）· next save=358000 ETA≈11:34（save-interval=2000·~900步·~1.6h）。
+> - **git**：`git fetch origin` + `git merge origin/main` → Already up to date · origin 新增1 commit(designflow shard C·非pretrain) · 无新 pretrain 运维令。
+> - **ops inbox**：RUN_ID 303(双节点内存快照·只读) + 304(relay自检·只读) · 均为 ops 级监控 · 无新 pretrain 运维令。
 > - **research 日报 11-29**：MoLT 架构探索建议（参考性·非可执行）· 无新可执行项。
 > - **体积**：MEMORY≈16.9KB ✅ · TASK≈30.4KB ✅（均 ≤32KB）。
-> - **结论**：S2 训练健康，继续只读监控。距 #3648（09:33）~6min，iter+50（356950→357000）。所有指标稳定无异常。下一个里程碑：358k ckpt落盘(~11:34)→360k ckpt→L1 eval（ETA~15:24）· 关注 340k→350k→360k eval 趋势（340k=60.13%→350k=58.25%，待 360k 判定是噪声还是 S2 blend 效应）。
+> - **结论**：S2 训练健康，继续只读监控。距 #3649（09:39）~13min，iter+100（357000→357100）。所有指标稳定无异常。下一个里程碑：358k ckpt落盘(~11:34)→360k ckpt→L1 eval（ETA~15:24）· 关注 340k→350k→360k eval 趋势（340k=60.13%→350k=58.25%，待 360k 判定是噪声还是 S2 blend 效应）。
 
 > 🔴 **内存清理巡检 · 2026-11-28 23:0x · #3605 · 用户令（19:0x 查两机内存+清理）**
 >
