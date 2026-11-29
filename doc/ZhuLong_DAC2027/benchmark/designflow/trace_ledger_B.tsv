@@ -1799,4 +1799,4 @@ y4kgh	zjqiao	hfeahpc505	88	spice_sim	case	EDA-Eval-DesignFlow-CrcAlertFixGen-001
 1795138308774_d52xw	wnyu	hfeg0pkn003	257	spice_sim	case	EDA-Eval-DesignFlow-VcoRailTuneMeasDeckGen-001	2026-11-29 05:15	
 1795683447813_t9knb.messages.json	dandans	hfeg0pbn14	142	spice_sim	parked		2026-11-29 05:29	weak: 22msgs/1 real user_input (LP6 power file pattern analysis, analysis-Q&A no portable deliverable shape, cannot meet >=8 independent assertions + hidden B + neg samples); r1420 STOP-LOSS verified
 1795851181061_rg6di	haifengf	hfeg0pkn002	107	spice_sim	case	EDA-Eval-DesignFlow-IoMuxSimDeckGen-001	2026-11-29 06:54	
-1795844036082_2lqjn	e0039396	hfeg0pkn002	49	spice_sim	claimed		2026-11-29 09:18	
+1795844036082_2lqjn	e0039396	hfeg0pkn002	49	spice_sim	case	EDA-Eval-DesignFlow-OcsaSweepDeckGen-001	2026-11-29 09:41	
