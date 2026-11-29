@@ -101,3 +101,30 @@ DEBT:3（连续三轮无新 case）触发「转不依赖新候选产出」条款
 **观察（非 anti-hardcode gap，仅记录）**：A 线 `AearTbcfgCliEnhanceProduce-001` 的 check.py 用 raises-on-fail 风格（`check()` 无显式 `return`，主块 `print PASS`），与 11-24 严格判分契约（`return True/False`）口径可能不符——属 A 线契约事务，本轮不改，留 A 线核对。
 
 **进度**：跨线抽样 A/B/C 各 1/20（首增量）。后续轮次在冻结解除 / 造题主线空闲时继续逐批补全至每 shard ≥20。冻结窗口内仅做只读 selftest 跑，不触主树 `check.py`/`cases`。
+
+## r1734 批量扩样（D shard 全量 selftest 扫描 + 2 GAP 修复）· 2026-11-29
+
+### 范围与方法
+对 `cases/D/` 全部 690 条 case 中**此前未审计的 483 条**（已有 30 条在 r1233-r1235 审计），逐条跑 `reference/<tid>/negative_selftest.py`（或 `negative/negative_selftest.py`），单条 90s 超时。selftest 自动构造假提交并跑 check()：REF 须 PASS，全部 negative/§4.9 三假须 FAIL。任一假提交 PASS ⇒ GAP。
+
+### 汇总（D shard 累计 513 条审计，含 r1233-r1235 的 30 条 + r1734 新增 483 条）
+| 判定 | 数量 | 含义 |
+|---|--:|---|
+| PASS | 444 | REF PASS + 全 neg FAIL，牙齿完整 |
+| GAP（FAKEPASS，已修 2） | 7 | 假提交能 PASS，check 无牙 — **待修** |
+| GAP?（SUSPECT-BOOL/NECRC） | 27 | selftest 因 check 返回 bool/tuple 崩溃（疑同 Aplmmx 模式：check 末尾 `return True`）— **待逐条复验+修** |
+| REVIEW / REVIEW-INFRA | 29 | selftest 自身路径/zip bug 或其他，case 状态待人工复验 |
+| REF-BROKEN | 8 | 参考解自身 FAIL（非 anti-hardcode gap，但 case 不可用） |
+
+### r1734 修复的 2 条 GAP（D 自己的 case，直接修）
+两例同根：`check()` 在所有条件评估完后 `return True`（而非基于条件结果），导致任何通过 (a)(b)(c) 的假提交（打印合法 JSON）都返回 `True` ⇒ 严格契约下判 PASS。修复手法：末尾 `return True` → `return {'pass': <all_conds>, 'conds': results}`（契约合规 dict），早返回也统一为 `{'pass': False, ...}`；`__main__` 块同步读 `res['pass']`/`res['conds']`。**断言逻辑/条数未改，只改返回值形状**。
+
+1. **EDA-Eval-DesignFlow-AplmmxDanglingIncDiagQA-001**（k=18）：`return True` → `{'pass': all(v[0] for v in results.values()), 'conds': results}`；4 处 `return results` → `{'pass': False, 'conds': results}`。修复后 selftest：5 neg(always_ok/hardcode_a/print_only/wrong_diag/empty)全 FAIL(9/18,9/18,9/18,4/18,2/18) + §4.9 三假全 FAIL；REF 18/18 PASS。`SKIP_RUN=1 eval/run_one.sh` 框架接受(workdir clean no-leak)。
+2. **EDA-Eval-DesignFlow-WrTimeSameDiagQA-001**（k=15）：`return True` → `{'pass': all_pass, ...}`；2 处 `return False, {...}`(tuple) → `{'pass': False, ...}`(dict)；`__main__` `passed,details=check()` → `res=check(); passed=res.get('pass')`。修复后 selftest：3 neg(naive_hardcode_a/stub_partial/print_only)全 FAIL(correct)；REF passed=True failed=[]。`SKIP_RUN=1` 框架接受。
+
+### 待修 GAP 队列（34 条，见 `designflow/anti_hardcode_gap_queue_D.tsv`）
+- **GAP-FAKEPASS（7 条，最高优先）**：LvsMrcBrknetDiag / NetlistPortClean / ScriptParamExplainQA / SenseAmpBuild / SimAccelCellReco / SimFailTimeoutDiagQA / XfightingDiag — 假提交明确 PASS，check 无牙。
+- **GAP?-BOOL（22 条）**：DeckParamSweepQA / DecqaRwaBusCount / FMFreqVsT / FsdbGrpCornerNav / InvSchemBuild / LatchFFDiagnoseQA / NlchkNetlistAudit / OtaSimReport / PvtPwrWinAvg / PwrSpVSrcBitExpand / RcNetVizRcalc / SaTransistorExtract / ScriptCompareMergeReviewQA / SpTestbenchParamFix / SpfCapResAnomaly / SpfResPathTrace / SpiceMeasGen / SpiceMeasInject / VAMSGen / VddSensTDCRootCause / WaveCmpReuseMode / WaveCmpWarnPort / WtmWriteDataReviewQA / WvVecCmpXTolAudit — selftest `AttributeError: 'bool' object ...`，疑同 Aplmmx 模式（check 末尾 `return True`），待逐条复验。
+- **GAP?-NECRC（2 条）**：LdoCircuitReport / VdleqCellHierExtract — `NEG_RC=1`，待逐条复验（HierNetTrace 已证为 selftest 误报→PASS）。
+
+后续轮次按此队列逐批修复（D 自己的 case 直接修；A/B/C 线另行处理）。修复优先级：GAP-FAKEPASS > GAP?-BOOL > REF-BROKEN > REVIEW-INFRA。

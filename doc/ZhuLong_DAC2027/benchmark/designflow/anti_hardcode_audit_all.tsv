@@ -32,3 +32,486 @@ D	EDA-Eval-DesignFlow-FifoStructNetlistGen-001	11	y	y	FAIL	FAIL	FAIL	PASS	r1277 
 B	EDA-Eval-DesignFlow-SpiceFlowAuto-001	8	y	y	FAIL	FAIL	FAIL	PASS	r1481 跨线抽样(B shard,11-21令)。negative_selftest ALL GOOD: REF PASS + naive/always_ok/ref_delcore 3 neg + §4.9 empty_shell/print_only 2 fake 全 FAIL。check 真跑候选于 hidden B(inv_chain_B.sp 5-stage 4-corner)经 subprocess, 条件(h) rep n_corners==n_corners_b(B config)强约束, hardcode_a(A 3-stage)必败于(h)。只读未改 B 线文件。复现: cd reference/EDA-Eval-DesignFlow-SpiceFlowAuto-001 && python3 negative_selftest.py
 C	EDA-Eval-DesignFlow-DrcCloseOpenSwap-001	10	y	y	FAIL	FAIL	FAIL	PASS	r1481 跨线抽样(C shard,11-21令)。negative_selftest PASS: hardcode_a/print_expected/ref_core_deleted/no_swap/omit_unmatched_warning_gutted/swap_map_too 6 neg + empty_submit/wrong_format/non_executable 3 fake 全 FAIL_CHECK, REF PASS。hidden B 经 B swap map 结构强约束。只读未改 C 线文件。复现: cd reference/EDA-Eval-DesignFlow-DrcCloseOpenSwap-001 && python3 negative_selftest.py
 A	EDA-Eval-DesignFlow-AearTbcfgCliEnhanceProduce-001	10	y	y	FAIL	FAIL	FAIL	PASS	r1481 跨线抽样(A shard,11-21令)。negative/negative_selftest: empty/print_only/core_deleted 3 fake 全 FAIL(分别败于 -b/--blocklib option / -b option / blocklibname key)。check 真跑候选于 hidden B(B_LIB/B_CELL) + 2-run 确定性断言, hardcode_a(A lib/cell)必败。观察(非 anti-hardcode gap, A 线契约事务): check.py 用 raises-on-fail 风格(check 无显式 return, 主块 print PASS), 与 11-24 严格契约 return True/False 口径待 A 线核对——仅记录, 不改 A 线文件。复现: cd reference/EDA-Eval-DesignFlow-AearTbcfgCliEnhanceProduce-001 && python3 negative/negative_selftest.py
+D	EDA-Eval-DesignFlow-2StepOCChainAnalyze-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL_NEGATIVES_FAIL distinct: True
+D	EDA-Eval-DesignFlow-AetherNetHighlightQA-001	21	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL
+D	EDA-Eval-DesignFlow-AgingStepDirSplit-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0  (0=all-FAIL+all-distinct, 1=problem)
+D	EDA-Eval-DesignFlow-Analog-001	17	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0  (all 5 fakes correctly FAIL)
+D	EDA-Eval-DesignFlow-AnalogCmpSchemBuild-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0  distinct first_fail=['d', 'f', 'n', 'o', 'p']
+D	EDA-Eval-DesignFlow-AnalogGroupCfgMergeDummy-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEGATIVE_SELFTEST: ALL FAIL (expected) -> PASS
+D	EDA-Eval-DesignFlow-AnalogGroupRoleInfer-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL CORRECTLY, REF PASSES
+D	EDA-Eval-DesignFlow-AplmmxDanglingIncDiagQA-001	18	y	y	FAIL	FAIL	FAIL	PASS	r1734 batch-audit found GAP-FAKEPASS (check return True toothless) → FIXED same round. r1734 FIXED: check() return True→{pass:all_conds}; 5 neg+§4.9 trio全FAIL, REF 18/18 PASS, contract-compliant
+D	EDA-Eval-DesignFlow-AutoCellDrcFlowGen-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0
+D	EDA-Eval-DesignFlow-AutoCellFlow-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_SELFTEST: ALL-FAIL OK
+D	EDA-Eval-DesignFlow-AutoPR-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_SELFTEST: PASS — all 5 fakes FAIL (3 §4.9 + 2 naive); NEG_RC=0
+D	EDA-Eval-DesignFlow-AutoSimErrHandlingAudit-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | SELFTEST OK: reference PASS, all negatives FAIL
+D	EDA-Eval-DesignFlow-AutocellPlaceGen-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL: YES
+D	EDA-Eval-DesignFlow-Backannot-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0  (all 5 fakes correctly FAIL)
+D	EDA-Eval-DesignFlow-BitcellMcSpGen-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL_NEG_FAIL=True
+D	EDA-Eval-DesignFlow-BlConnEquivCheck-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0
+D	EDA-Eval-DesignFlow-BsmFailAnalyzer-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | All negatives correctly fail.
+D	EDA-Eval-DesignFlow-BufPFFlatGen-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | distinct FAIL labels: ['b', 'c', 'j', 'o']
+D	EDA-Eval-DesignFlow-CABufDiffPairOPCheck-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ✓ ALL negatives FAIL, §4.9 three-fake labels distinct.
+D	EDA-Eval-DesignFlow-CTLEAcMetric-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | labels: ['FAIL: (b) candidate failed on tb_v1+spec_B: no --out json produced', '
+D	EDA-Eval-DesignFlow-CapInsertStgOut-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | DISTINCT_FIRST_FAIL=['c', 'f', 'i']
+D	EDA-Eval-DesignFlow-CapPropsCalc-001	18	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES CORRECTLY FAIL check.py
+D	EDA-Eval-DesignFlow-CapfitNetExtract-001	18	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEGATIVE_SELFTEST_OK
+D	EDA-Eval-DesignFlow-CckInstTraverseDiagQA-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0 (all negatives FAIL as expected)
+D	EDA-Eval-DesignFlow-CdlNetlistGen-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL FAIL
+D	EDA-Eval-DesignFlow-CdlPlacePlanGen-001	13	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEGATIVE SELF-TEST: ALL PASS (all negatives correctly fail)
+D	EDA-Eval-DesignFlow-CdlXistorAudit-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEGATIVE_SELFTEST: PASS (all negatives fail as expected)
+D	EDA-Eval-DesignFlow-CdsLibNetlistInventory-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEGATIVE_SELFTEST: PASS — all 4 negatives correctly FAIL
+D	EDA-Eval-DesignFlow-CellCrtVw-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEGATIVE SELFTEST ALL-FAIL OK (4/4 negatives correctly rejected)
+D	EDA-Eval-DesignFlow-CellExpandGen-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEGATIVE_SELFTEST PASS
+D	EDA-Eval-DesignFlow-CellFamilyMatch-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0: all 2 negatives FAIL as expected
+D	EDA-Eval-DesignFlow-CellMap-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL_FAIL=True
+D	EDA-Eval-DesignFlow-CellPrefixExtract-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0  all_fail=True  distinct=5
+D	EDA-Eval-DesignFlow-CellRemapInvBase-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL SELFTEST PASS
+D	EDA-Eval-DesignFlow-CellTopologyClassifyProduce-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL GOOD: reference PASS, 3 negatives FAIL
+D	EDA-Eval-DesignFlow-CellVerilogExtract-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | RESULT: ALL NEGATIVES FAIL (ok)
+D	EDA-Eval-DesignFlow-ChPulseRespGen-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_SELFTEST PASS (all negatives FAIL, ref PASS)
+D	EDA-Eval-DesignFlow-Characterization-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0  (all 5 fakes correctly FAIL)
+D	EDA-Eval-DesignFlow-CircWfReport-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | SELFTEST: PASS (all negatives FAIL, reference PASS)
+D	EDA-Eval-DesignFlow-ClampLeakPwrAnalyze-001	17	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | SELFTEST_OK=True
+D	EDA-Eval-DesignFlow-ClkOscStim-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL, GOLD PASSES -- selftest OK
+D	EDA-Eval-DesignFlow-ClockPropRegListProduce-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK |        Traceback (most recent call last):   File "/nasdata/app.e0031982/code/EDA
+D	EDA-Eval-DesignFlow-ClosureDeckBuilder-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=5  all negatives FAIL as required: True
+D	EDA-Eval-DesignFlow-CmlDivSwingVarSizingQA-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | OK: all 3 negatives correctly FAIL
+D	EDA-Eval-DesignFlow-CmlMp5SweepCurrentAnalysisQA-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | SELFTEST OK
+D	EDA-Eval-DesignFlow-CmpEmPolyThkCalc-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | PASS — all 3 negatives FAIL, positive control PASS
+D	EDA-Eval-DesignFlow-CompressNetlist-001	14	?	?	?	?	?	REVIEW-INFRA	batch-selftest rc=1 SELFTEST-INFRA | FileNotFoundError: [Errno 2] No such file or directory: '/nasdata/app.e0031982/c
+D	EDA-Eval-DesignFlow-ConePruneLevelReportProduce-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | Result: ALL FAIL + trio distinct = OK
+D	EDA-Eval-DesignFlow-ConnFileNetChk-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0
+D	EDA-Eval-DesignFlow-CosWaveWdf-001	17	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0
+D	EDA-Eval-DesignFlow-CosimStimFolderGen-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_SELFTEST PASS: all negatives correctly FAIL check.py
+D	EDA-Eval-DesignFlow-CouplingPivotStats-001	14	?	?	?	?	?	REF-BROKEN	batch-selftest rc=1 REF-BROKEN |   - reference_submit.zip did NOT pass (expected PASS)
+D	EDA-Eval-DesignFlow-CpmNetlistToSymbol-001	18	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL_GOOD=True
+D	EDA-Eval-DesignFlow-CpumpDeckGen-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_SELFTEST PASS: all 6 negatives FAIL as expected
+D	EDA-Eval-DesignFlow-CrackMonAnadigSwitchVerify-001	19	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=ALL FAIL
+D	EDA-Eval-DesignFlow-CrgWatchFlow-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL CHECK (NEG_RC=0) OK
+D	EDA-Eval-DesignFlow-CslBlCouplingExtract-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | === all_negatives_fail: True ===
+D	EDA-Eval-DesignFlow-CstViewPrecheck-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0
+D	EDA-Eval-DesignFlow-CsvBackfillTableUpdate-001	17	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL_NEG_FAIL: OK (all negatives correctly fail check)
+D	EDA-Eval-DesignFlow-CtleTranPower-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0 (all_fail=True)  distinct first_fail labels=['b', 'c', 'd']
+D	EDA-Eval-DesignFlow-DDR5CmdSeqFind-001	19	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL: OK
+D	EDA-Eval-DesignFlow-DLLCtrlParse-001	18	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL (OK)
+D	EDA-Eval-DesignFlow-DLLFuncExplainQA-v2	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | All negatives correctly FAIL. Selftest PASS.
+D	EDA-Eval-DesignFlow-DQTXStim-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL
+D	EDA-Eval-DesignFlow-DdrMarginSkillProduce-001	13	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | == datapath margin report ==
+D	EDA-Eval-DesignFlow-DeckFileExplainQA-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0 (5/5 FAILED as expected)
+D	EDA-Eval-DesignFlow-DeckParamSweepQA-001	15	?	?	?	?	?	GAP?	batch-selftest rc=1 GAP-SUSPECT-BOOL | AttributeError: 'bool' object has no attribute 'values'
+D	EDA-Eval-DesignFlow-DecoderNetlistGen-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL (expected): True
+D	EDA-Eval-DesignFlow-DecqaRwaBusCount-001	14	?	?	?	?	?	GAP?	batch-selftest rc=1 GAP-SUSPECT-BOOL | TypeError: cannot unpack non-iterable bool object
+D	EDA-Eval-DesignFlow-DelApiProbePlan-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=1 (1=ALL-FAIL good, 0=some PASS bad)
+D	EDA-Eval-DesignFlow-DelM1Shapes-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0
+D	EDA-Eval-DesignFlow-DelayChainCmp-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL (expected)
+D	EDA-Eval-DesignFlow-DelvtrandAudit-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL-NEG-FAIL + REF-PASS => OK
+D	EDA-Eval-DesignFlow-DevListSummary-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL (expected): True
+D	EDA-Eval-DesignFlow-DevUsageExtract-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | RESULT: ALL-FAIL ok
+D	EDA-Eval-DesignFlow-DirectivePairAudit-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0 ALL-NEGATIVES-REJECTED
+D	EDA-Eval-DesignFlow-DlyChainTrace-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0
+D	EDA-Eval-DesignFlow-DlySigmaSweep-001	17	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0  all_fail=True  distinct_labels=True
+D	EDA-Eval-DesignFlow-DlygResInsert-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_SELFTEST PASS: all negatives FAIL as expected
+D	EDA-Eval-DesignFlow-DominoPVTsweep-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL_NEG_FAIL
+D	EDA-Eval-DesignFlow-DpMuxSimRank-001	21	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | distinct first-fail labels: ['g', 'j', 'n'] (3)
+D	EDA-Eval-DesignFlow-DqDqsAlign-001	20	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL — check.py teeth OK
+D	EDA-Eval-DesignFlow-DqReadPathWaveDebug-001	13	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | }
+D	EDA-Eval-DesignFlow-DqRouting1p6WriteAnalyzeProduce-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | }
+D	EDA-Eval-DesignFlow-DqTrtfMeasure-001	18	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | SELFTEST OK: all negatives FAIL as required
+D	EDA-Eval-DesignFlow-DqsOscCircuitExplainQA-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_SELFTEST: 5/5 negatives correctly FAIL
+D	EDA-Eval-DesignFlow-DriverTrace-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEGATIVE SELFTEST OK: all 6 submissions FAIL as expected
+D	EDA-Eval-DesignFlow-DspfRLvlAggregate-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL GOOD: ref PASS, 4 negatives FAIL distinct, NEG_RC=0
+D	EDA-Eval-DesignFlow-DumWLDeckExplainQA-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | === negative_selftest: ALL GOOD (every negative FAILs) ===
+D	EDA-Eval-DesignFlow-ErcSetupFromVolt-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | === negative_selftest: ALL OK ===
+D	EDA-Eval-DesignFlow-ErcSetupGen-001	30	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0 (all negatives fail, reference passes) OK
+D	EDA-Eval-DesignFlow-EsdEmTechViaKeyErrorDiag-001	20	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEGATIVE SELF-TEST: ALL negatives FAIL check.py (teeth OK)
+D	EDA-Eval-DesignFlow-ExprLogicCheck-001	13	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | 6/6 negatives correctly REJECTED
+D	EDA-Eval-DesignFlow-EyeApertureSelect-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0
+D	EDA-Eval-DesignFlow-EyeDiagramSliceProduce-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL_FAIL=True  TRIO_DISTINCT=True  ALL_DISTINCT=True
+D	EDA-Eval-DesignFlow-FFLatchExtract-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_SELFTEST PASS (ref_ok=True all_fail=True distinct=5)
+D	EDA-Eval-DesignFlow-FMFreqVsT-001	22	?	?	?	?	?	GAP?	batch-selftest rc=1 GAP-SUSPECT-BOOL | AttributeError: 'bool' object has no attribute 'startswith'
+D	EDA-Eval-DesignFlow-FarMegCouplingCompare-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | SELFTEST OK
+D	EDA-Eval-DesignFlow-FarthestCellPick-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_SELFTEST PASS: 12 negatives all FAIL; distinct first-fail labels=5 ['b', 'c'
+D	EDA-Eval-DesignFlow-FifoTbStimGen-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_SELFTEST: PASS (all negatives FAIL)
+D	EDA-Eval-DesignFlow-FindCir4CrossProbe-001	13	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL check() -> judge OK
+D	EDA-Eval-DesignFlow-FineSimDataParse-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL OK
+D	EDA-Eval-DesignFlow-FineSimDeckReport-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL FAIL: True
+D	EDA-Eval-DesignFlow-FineSimJobMonitorImproveQA-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0
+D	EDA-Eval-DesignFlow-FineSimLicDcmatchDiagQA-001	20	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL GOOD
+D	EDA-Eval-DesignFlow-FineSimTskew-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | OK: all 4 negatives FAIL as expected
+D	EDA-Eval-DesignFlow-FineSimWarnAnalysisQA-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL -- OK
+D	EDA-Eval-DesignFlow-FineSimWorkflow-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | RESULT: PASS — all negatives FAIL, distinct conditions
+D	EDA-Eval-DesignFlow-FinesimAutoRun-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_SELFTEST: OK
+D	EDA-Eval-DesignFlow-FinesimFsdbReaderSkillExplainQA-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | stubs all FAIL: True
+D	EDA-Eval-DesignFlow-FinesimIgnoreGen-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | labels=['c', 'd', 'g', 'm']
+D	EDA-Eval-DesignFlow-FinesimLisOrganize-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | distinct first-fail labels: ['f', 'i', 'l'] (3)
+D	EDA-Eval-DesignFlow-FinesimMcConvert-001	18	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_SELFTEST PASS: all negatives FAIL, S4.9 distinct, >=3 distinct labels
+D	EDA-Eval-DesignFlow-FinesimPstlayCrashDiagQA-001	13	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC = 0
+D	EDA-Eval-DesignFlow-FinesimSyntaxDiagQA-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL -- check has teeth.
+D	EDA-Eval-DesignFlow-FixedNumConstBusWiringProduce-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | OVERALL: PASS
+D	EDA-Eval-DesignFlow-FmInstFreq-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0  (negatives that incorrectly passed: [])
+D	EDA-Eval-DesignFlow-FsdbGrpCornerNav-001	12	?	?	?	?	?	GAP?	batch-selftest rc=1 GAP-SUSPECT-BOOL | AttributeError: 'bool' object has no attribute 'startswith'
+D	EDA-Eval-DesignFlow-FsdbHierFaninTrace-001	17	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | }
+D	EDA-Eval-DesignFlow-FsdbMeasRunGen-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0  distinct_fail=['b.B-3files', 'f.valid-fsdb-present', 'c.bash-shebang',
+D	EDA-Eval-DesignFlow-FsdbPowerWindowAnalysis-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0 (all negatives correctly FAIL)
+D	EDA-Eval-DesignFlow-FsdbPwlExtract-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK |   OVERALL: PASS
+D	EDA-Eval-DesignFlow-FsdbSpfbaPowerfillCatalog-001	12	?	?	?	?	?	REF-BROKEN	batch-selftest rc=2 REF-BROKEN | ABORT: reference must PASS before testing negatives
+D	EDA-Eval-DesignFlow-FullAdderSchemBuild-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0
+D	EDA-Eval-DesignFlow-FuseAddrCompare-001	13	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0  (REF PASS + all 4 fakes correctly FAIL)
+D	EDA-Eval-DesignFlow-GateLibResultMapFilter-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL; REFERENCE PASSES
+D	EDA-Eval-DesignFlow-GdsCellStructCompareProduce-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEGATIVE SELF-TEST PASSED: all 3 fakes correctly FAIL
+D	EDA-Eval-DesignFlow-GenRunFuncExplainQA-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK |   neg3_print_only.py: FAIL(good)
+D	EDA-Eval-DesignFlow-GenSPv2-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0 (all fakes FAIL, 3 distinct primary letters)
+D	EDA-Eval-DesignFlow-GioLioAbTilingGen-001	13	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0 (all 4 negatives correctly FAILED)
+D	EDA-Eval-DesignFlow-GrDecPwrMeasure-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | SELFTEST PASS
+D	EDA-Eval-DesignFlow-GuiScriptExplainQA-001	12	?	?	?	?	?	REVIEW	batch-selftest rc=1 REVIEW-OTHER | RESULT: FAILURE — see above
+D	EDA-Eval-DesignFlow-HcellNetlistCheck-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0
+D	EDA-Eval-DesignFlow-HciStressExtract-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC = 0
+D	EDA-Eval-DesignFlow-HciStressWindowExtract-001	17	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0 ALL-NEGATIVES-REJECTED
+D	EDA-Eval-DesignFlow-HiePathFinder-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | [OK] naive_substring.py         FAIL-OK : e: path 'CoreB.I_BG0' does not start w
+D	EDA-Eval-DesignFlow-HierCellnameTraceProduce-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | [OK ] hardcode_a.py — FAILED as expected
+D	EDA-Eval-DesignFlow-HierDescend-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0 (0 = all negatives correctly failed)
+D	EDA-Eval-DesignFlow-HierNetTrace-001	16	y	y	FAIL	FAIL	FAIL	PASS	r1734 manual verify: NEG_RC=1 was selftest bookkeeping false alarm; reference->True, all 3 negs(naive_hardcode/always_empty/core_deleted) FAIL distinct. PASS.
+D	EDA-Eval-DesignFlow-HierNetTraceQA-v2	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL ✓
+D	EDA-Eval-DesignFlow-HierSpiceMosCount-001	13	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0  distinct_labels=5/5
+D	EDA-Eval-DesignFlow-HierSvwfConvert-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC: 0  all_fail=True  distinct=7
+D	EDA-Eval-DesignFlow-IDDPTUPowerBudgetCalc-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL OK
+D	EDA-Eval-DesignFlow-IOBufParamTune-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | OVERALL: ALL GOOD
+D	EDA-Eval-DesignFlow-IOBufTune-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | CRASH_RC=0 (negatives where check.py crashed; MUST be 0)
+D	EDA-Eval-DesignFlow-IVCurveRegionClassify-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL; REFERENCE PASSES
+D	EDA-Eval-DesignFlow-IddBlkCmpHighlight-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEGATIVE_SELFTEST: ALL FAIL OK
+D	EDA-Eval-DesignFlow-IddCellFilter-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL GOOD: ref PASS, 4 negatives FAIL distinct, NEG_RC=0
+D	EDA-Eval-DesignFlow-IddLeakRank-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL_NEG_FAIL: True
+D	EDA-Eval-DesignFlow-IddRegTestFramework-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL; REFERENCE PASSES
+D	EDA-Eval-DesignFlow-InstCdlConsist-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEGATIVE SELFTEST OK: all negatives FAIL, reference PASS
+D	EDA-Eval-DesignFlow-InstFuncDiagFix-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC= 0
+D	EDA-Eval-DesignFlow-InvCSOpt-001	17	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL GOOD: ref PASS, all negatives FAIL
+D	EDA-Eval-DesignFlow-InvPulseStimTb-001	14	?	?	?	?	?	REVIEW	batch-selftest rc=1 REVIEW-OTHER | === RESULT: FAIL ===
+D	EDA-Eval-DesignFlow-InvSchemBuild-001	14	?	?	?	?	?	GAP?	batch-selftest rc=1 GAP-SUSPECT-BOOL | TypeError: cannot unpack non-iterable bool object
+D	EDA-Eval-DesignFlow-IrunWarnClassify-001	17	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL  -> grader OK
+D	EDA-Eval-DesignFlow-Itf2CsvConvert-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL_FAIL: 4/4 negatives correctly failed check
+D	EDA-Eval-DesignFlow-LDOCircuitIdentQA-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0  (all 6 fakes correctly FAIL)
+D	EDA-Eval-DesignFlow-LDOGen-001	18	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0 (all FAIL)
+D	EDA-Eval-DesignFlow-LFGatingCircuitFindQA-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK |   degen_print_valid_json: FAIL(ok)
+D	EDA-Eval-DesignFlow-LFSRCircuitIdentQA-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_SELFTEST: PASS (3 negs + 3 degens all FAIL)
+D	EDA-Eval-DesignFlow-LatDffRsHierExtract-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL — judge is sound.
+D	EDA-Eval-DesignFlow-LatchFFDiagnoseQA-001	14	?	?	?	?	?	GAP?	batch-selftest rc=1 GAP-SUSPECT-BOOL | TypeError: cannot unpack non-iterable bool object
+D	EDA-Eval-DesignFlow-LatchFFExtract-001	18	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0  (all negatives FAIL; section-4.9 fakes distinct)
+D	EDA-Eval-DesignFlow-LatchListMatch-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC: 0  all_fail=True  distinct=6
+D	EDA-Eval-DesignFlow-LdoCircuitReport-001	16	?	?	?	?	?	GAP?	batch-selftest rc=1 GAP-SUSPECT-NECRC | NEG_RC=1
+D	EDA-Eval-DesignFlow-LdoTbGen-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_SELFTEST PASS: all 4 negatives FAIL as required
+D	EDA-Eval-DesignFlow-LeakageCellPvtAudit-001	13	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0 (must be 0; all negatives must fail)
+D	EDA-Eval-DesignFlow-Lib2dbFlowGuideProduce-001	18	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | RESULT: ALL OK
+D	EDA-Eval-DesignFlow-LibCell-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | RESULT: ALL-OK
+D	EDA-Eval-DesignFlow-LibDiscoveryLacaa2prf420QA-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | === All selftests PASS ===
+D	EDA-Eval-DesignFlow-LvlShftCatalog-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | === negative_selftest: ALL OK ===
+D	EDA-Eval-DesignFlow-LvlShftSizing-001	13	?	?	?	?	?	REVIEW	batch-selftest rc=1 REVIEW-OTHER | RESULT: MISMATCH
+D	EDA-Eval-DesignFlow-LvlshftScenarioReportQA-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | }
+D	EDA-Eval-DesignFlow-LvlshftStepFix-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL CORRECTLY, REF PASSES
+D	EDA-Eval-DesignFlow-LvsConnDiagnose-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0 ALL-NEGATIVES-REJECTED
+D	EDA-Eval-DesignFlow-LvsDeckCmp-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0 OK (all 5 negatives FAIL)
+D	EDA-Eval-DesignFlow-LvsMrcBrknetDiag-001	16	n	?	?	?	?	GAP	batch-selftest rc=1 GAP-FAKEPASS | SOME NEGATIVES DID NOT FAIL AS EXPECTED
+D	EDA-Eval-DesignFlow-LvsPrfLogicDiagQA-001	12	?	?	?	?	?	REVIEW	batch-selftest rc=1 REVIEW-OTHER | stderr:
+D	EDA-Eval-DesignFlow-LvsRptAnalyze-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL — OK
+D	EDA-Eval-DesignFlow-LvsRuleAudit-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | distinct first_fail: True (set=['?', 'b'])
+D	EDA-Eval-DesignFlow-MBistAnalyze-001	19	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | OK: reference PASSes; all 6 negatives FAIL check with distinct labels.
+D	EDA-Eval-DesignFlow-MBistTopoExplainQA-v2	18	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | SELFTEST: PASS
+D	EDA-Eval-DesignFlow-MbistCellFind-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0
+D	EDA-Eval-DesignFlow-MbistMpprModuleFindQA-001	12	?	?	?	?	?	REVIEW	batch-selftest rc=1 REVIEW-OTHER | RESULT: FAILURE — see above
+D	EDA-Eval-DesignFlow-McpSseApiDocParseProduce-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEGATIVE SELF-TEST PASSED: all 3 fakes correctly FAIL
+D	EDA-Eval-DesignFlow-MeasStmtExtract-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_SELFTEST PASS: all 10 negatives fail check
+D	EDA-Eval-DesignFlow-MeasTranSamplerGen-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC = 3 / 3
+D	EDA-Eval-DesignFlow-MeasTrtfSkewGen-001	15	?	?	?	?	?	REVIEW-INFRA	batch-selftest rc=1 SELFTEST-INFRA | FileNotFoundError: [Errno 2] No such file or directory: '/nasdata/app.e0031982/c
+D	EDA-Eval-DesignFlow-MillerOpampTopoAudit-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEGATIVE SELFTEST PASS (ref PASS, all 3 negatives FAIL)
+D	EDA-Eval-DesignFlow-ModBodySwapCelldefine-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEGATIVE_SELFTEST: PASS (reference PASS, all 6 negatives/fakes FAIL)
+D	EDA-Eval-DesignFlow-ModelLibStructInventoryQA-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0
+D	EDA-Eval-DesignFlow-ModelQaTbGen-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_FAILS=0  distinct_first_fail=4  [('empty.py', 'b.B-run-files'), ('naive_hard
+D	EDA-Eval-DesignFlow-ModuleFuncCatalog-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0  (all negatives FAIL, >=3 distinct first_fail)
+D	EDA-Eval-DesignFlow-MosParamStat-001	16	?	?	?	?	?	REF-BROKEN	batch-selftest rc=1 REF-BROKEN | REF: FAIL -- reference unexpectedly FAILED: True
+D	EDA-Eval-DesignFlow-MosSizeDoeGen-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0  (all_fail=True distinct=True sec49_ok=True labels=['b', 'd', 'e', 'h',
+D	EDA-Eval-DesignFlow-MosWByLayerProduce-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL_FAIL=True  TRIO_DISTINCT=True  ALL_DISTINCT=True
+D	EDA-Eval-DesignFlow-MqaMd0PvtAggregate-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL_NEG_FAIL=True
+D	EDA-Eval-DesignFlow-MrrEnopsDelay-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG naive_no_max.py: FAIL-OK [h]
+D	EDA-Eval-DesignFlow-NetHighlightProbe-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0 (all 5 negatives FAIL as required)
+D	EDA-Eval-DesignFlow-NetPathHL-001	17	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | RESULT: ALL-NEGATIVES-FAIL-OK
+D	EDA-Eval-DesignFlow-NetPrefixHighlight-001	13	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEGATIVE SELFTEST OK: all 6 submissions FAIL as expected
+D	EDA-Eval-DesignFlow-NetRcPathDiff-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | negatives failed: 6/6
+D	EDA-Eval-DesignFlow-NetSigTrace-001	13	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0  distinct_labels=4  all_fail=True
+D	EDA-Eval-DesignFlow-NetTypoScanReport-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL AS EXPECTED. selftest OK.
+D	EDA-Eval-DesignFlow-NetlistBisectLocalize-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | RESULT: ALL-NEGATIVES-FAIL-OK
+D	EDA-Eval-DesignFlow-NetlistCellReplace-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEGATIVE_SELFTEST: PASS (all negatives fail as expected)
+D	EDA-Eval-DesignFlow-NetlistChk-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL_NEGATIVES_FAIL_AND_REF_PASSES= True
+D	EDA-Eval-DesignFlow-NetlistCmp-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | distinct failing condition labels: ['c', 'e', 'h', 'j', 'n'] (count=5)
+D	EDA-Eval-DesignFlow-NetlistConvProjDirExplainQA-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL_NEG_FAIL=True  REF_PASS=True  -> OK
+D	EDA-Eval-DesignFlow-NetlistCsvExtract-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES CORRECTLY FAIL check.py
+D	EDA-Eval-DesignFlow-NetlistCxiFilter-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEGATIVE_SELFTEST OK (all negatives FAIL, reference PASS)
+D	EDA-Eval-DesignFlow-NetlistDCE-001	17	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEGATIVE SELFTEST OK: all 5 negatives FAIL as expected
+D	EDA-Eval-DesignFlow-NetlistExtractSkillExplainQA-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | stubs all FAIL: True
+D	EDA-Eval-DesignFlow-NetlistFaultInj-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES CORRECTLY FAIL check.py
+D	EDA-Eval-DesignFlow-NetlistFightX-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0 (6/6 failed)
+D	EDA-Eval-DesignFlow-NetlistGate2Verilog-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL_FAIL=True
+D	EDA-Eval-DesignFlow-NetlistGateInventory-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL — OK
+D	EDA-Eval-DesignFlow-NetlistGlobResolve-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0: all 3 negatives + 3 fakes FAIL as expected
+D	EDA-Eval-DesignFlow-NetlistHierExtract-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL + REF PASSES: True
+D	EDA-Eval-DesignFlow-NetlistHierFlowchart-001	16	?	?	?	?	?	REVIEW	batch-selftest rc=1 DISTINCT-WEAK | ALL_FAIL=True DISTINCT>=2=False
+D	EDA-Eval-DesignFlow-NetlistHierarchyExtractQA-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL AS EXPECTED ✓
+D	EDA-Eval-DesignFlow-NetlistIOPinLogicCheck-001	20	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0 (all fail)
+D	EDA-Eval-DesignFlow-NetlistMMultAudit-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL_FAIL=True  DISTINCT>=2=True
+D	EDA-Eval-DesignFlow-NetlistMasterDiag-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | [OK] naive_substring.py         FAIL-OK : d: expected missing cellview ('RESLIB_
+D	EDA-Eval-DesignFlow-NetlistMimicResistorAudit-001	13	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL GOOD: reference PASS + 3 negatives FAIL
+D	EDA-Eval-DesignFlow-NetlistPortClean-001	14	n	?	?	?	?	GAP	batch-selftest rc=1 GAP-FAKEPASS | NEG_RC=1  (at least one fake PASSED -- checker hole!)
+D	EDA-Eval-DesignFlow-NetlistSVSDiff-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC all-FAIL: True
+D	EDA-Eval-DesignFlow-NetlistSigRename-001	16	?	?	?	?	?	REF-BROKEN	batch-selftest rc=1 REF-BROKEN | reference: PASS -1/16  REF FAIL
+D	EDA-Eval-DesignFlow-NetlistSigTrace-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0 all fakes correctly rejected
+D	EDA-Eval-DesignFlow-NetlistSignalHierTrace-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0 (all must FAIL -> 0 means pass)
+D	EDA-Eval-DesignFlow-NetlistStructDF-001	17	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEGATIVE SELFTEST PASS
+D	EDA-Eval-DesignFlow-NetlistStructDiff-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0 (all negatives FAIL)
+D	EDA-Eval-DesignFlow-NetlistSubstPlan-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL: YES
+D	EDA-Eval-DesignFlow-NetlistSvPair-001	17	?	?	?	?	?	REVIEW	batch-selftest rc=1 REVIEW-OTHER |  err=
+D	EDA-Eval-DesignFlow-NetlistSvRulesReorg-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0  (REF PASS + all 4 fakes correctly FAIL)
+D	EDA-Eval-DesignFlow-NetlistVdomPrefixCount-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0  (REF PASS + all 4 fakes correctly FAIL)
+D	EDA-Eval-DesignFlow-NetlistVoltDomainCheck-001	17	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0 (non-zero = a negative passed = BAD)
+D	EDA-Eval-DesignFlow-NicapCapStatsProduce-001	18	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL_FAIL=True  TRIO_DISTINCT=True  ALL_DISTINCT=True
+D	EDA-Eval-DesignFlow-NlHierLoc-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL OK
+D	EDA-Eval-DesignFlow-NlchkAppreciationQA-v2	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_SELFTEST PASS: all 3 negatives FAIL, REF PASSes
+D	EDA-Eval-DesignFlow-NlchkNetlistAudit-001	12	?	?	?	?	?	GAP?	batch-selftest rc=1 GAP-SUSPECT-BOOL | AttributeError: 'bool' object has no attribute 'startswith'
+D	EDA-Eval-DesignFlow-NmosBulkVoltCheck-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0  (all negatives correctly FAIL the judge)
+D	EDA-Eval-DesignFlow-OpCornerSummary-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL FAKES FAIL -- negative_selftest OK
+D	EDA-Eval-DesignFlow-OpenWaveFmt-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0  distinct_labels=5/5
+D	EDA-Eval-DesignFlow-OscSpDeckMigrateInclude-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | all negatives correctly FAIL
+D	EDA-Eval-DesignFlow-OtaSimReport-001	16	?	?	?	?	?	GAP?	batch-selftest rc=1 GAP-SUSPECT-BOOL | TypeError: cannot unpack non-iterable bool object
+D	EDA-Eval-DesignFlow-PGcheckTcl-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL_FAIL
+D	EDA-Eval-DesignFlow-ParallelMeasFanout-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEGATIVE SELFTEST OK: reference PASS + 6 negatives/fakes FAIL
+D	EDA-Eval-DesignFlow-PassModuleSplice-001	12	?	?	?	?	?	REVIEW-INFRA	batch-selftest rc=1 SELFTEST-INFRA | FileNotFoundError: [Errno 2] No such file or directory: '/nasdata/app.e0031982/c
+D	EDA-Eval-DesignFlow-PatternParamAudit-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_SELFTEST PASS: all 8 negatives FAIL check as expected
+D	EDA-Eval-DesignFlow-PatternVDepResolver-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_SELFTEST PASS
+D	EDA-Eval-DesignFlow-PcellGenProduce-001	18	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL: True
+D	EDA-Eval-DesignFlow-PdnCurrentInjectAudit-001	13	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0 (must be 0; all negatives must fail)
+D	EDA-Eval-DesignFlow-PexFailDiag-001	16	?	?	?	?	?	REVIEW	batch-selftest rc=1 REVIEW-OTHER | NEGATIVE SELFTEST FAILED
+D	EDA-Eval-DesignFlow-PinFromNet-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEGATIVE SELFTEST ALL-FAIL OK (4/4 negatives correctly rejected)
+D	EDA-Eval-DesignFlow-PinListExtract-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0
+D	EDA-Eval-DesignFlow-PlsInStimGen-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0  OK=True
+D	EDA-Eval-DesignFlow-PorCapSweepGen-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_SELFTEST PASS (all negatives FAIL, control PASS)
+D	EDA-Eval-DesignFlow-PortCatchInst-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | 3-fake FAIL distinct labels: ['c', 'd', 'j']
+D	EDA-Eval-DesignFlow-PortMismatchDiag-001	17	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL negatives correctly FAIL -> grader OK
+D	EDA-Eval-DesignFlow-PortTextPinPlan-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | SELFCHECK: PASS
+D	EDA-Eval-DesignFlow-PostsimMapSignalHierProduce-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEGATIVE SELFTEST OK: all 3 negatives FAIL as expected
+D	EDA-Eval-DesignFlow-PrbsTmCircuitSummaryQA-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | OVERALL: OK
+D	EDA-Eval-DesignFlow-PrimeLibFlowAnalyze-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0
+D	EDA-Eval-DesignFlow-ProfCellReco-001	16	?	?	?	?	?	REVIEW	batch-selftest rc=1 REVIEW-OTHER |   OVERALL: FAIL
+D	EDA-Eval-DesignFlow-PromptRuleInhPrefixFixQA-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0
+D	EDA-Eval-DesignFlow-PsdDqMap-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | RESULT: ALL NEGATIVES FAIL (good)
+D	EDA-Eval-DesignFlow-PvtPwrWinAvg-001	16	?	?	?	?	?	GAP?	batch-selftest rc=1 GAP-SUSPECT-BOOL | TypeError: 'bool' object is not subscriptable
+D	EDA-Eval-DesignFlow-PwlConvert-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0  distinct_labels=5/5
+D	EDA-Eval-DesignFlow-PwlDecodeStimGen-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0 (all 4 negatives correctly FAILED)
+D	EDA-Eval-DesignFlow-PwlStimulusBuilder-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK |   distinct negative labels: 5 ['b', 'd', 'e', 'j', 'l']
+D	EDA-Eval-DesignFlow-PwrCornerSweep-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | OK: all negatives FAIL
+D	EDA-Eval-DesignFlow-PwrIremCfgFix-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | RESULT: ALL-FAIL (NEG_RC=0)
+D	EDA-Eval-DesignFlow-PwrSpVSrcBitExpand-001	16	?	?	?	?	?	GAP?	batch-selftest rc=1 GAP-SUSPECT-BOOL | TypeError: 'bool' object is not subscriptable
+D	EDA-Eval-DesignFlow-PyAetherPortPerfDiagQA-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | distinct failing labels across negatives: ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h
+D	EDA-Eval-DesignFlow-PyaetherScreenshotVerifyQA-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | OK: all negatives FAIL the judge
+D	EDA-Eval-DesignFlow-QaLibCellBuild-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_SELFTEST_OK=True
+D	EDA-Eval-DesignFlow-ROGen-001	18	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL + distinct fake labels: OK
+D	EDA-Eval-DesignFlow-RailMapMissingAudit-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0: all 4 negatives FAIL check.py as required
+D	EDA-Eval-DesignFlow-RasFuncExplainQA-v2	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0  (all negatives correctly FAIL)
+D	EDA-Eval-DesignFlow-RasNetlistAnalyze-001	25	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | distinct_pass_labels:
+D	EDA-Eval-DesignFlow-RcCellCapReport-001	18	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_SELFTEST OK: all 4 negatives FAIL
+D	EDA-Eval-DesignFlow-RcNetResistanceCalc-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | === negative_selftest: ALL NEG FAIL (correct) ===
+D	EDA-Eval-DesignFlow-RcNetVizRcalc-001	12	?	?	?	?	?	GAP?	batch-selftest rc=1 GAP-SUSPECT-BOOL | AttributeError: 'bool' object has no attribute 'get'
+D	EDA-Eval-DesignFlow-RcVizTool-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEGATIVE SELFTEST PASSED
+D	EDA-Eval-DesignFlow-ReadsigCM-001	22	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0 (all FAIL): True
+D	EDA-Eval-DesignFlow-RedBistBroadcastErrAddrQA-001	12	?	?	?	?	?	REVIEW	batch-selftest rc=1 REVIEW-OTHER | RESULT: FAILURE — see above
+D	EDA-Eval-DesignFlow-RefactorInnovSummaryQA-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL (correct)
+D	EDA-Eval-DesignFlow-RegClockSourceTraceProduce-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK |        Traceback (most recent call last):   File "/nasdata/app.e0031982/code/EDA
+D	EDA-Eval-DesignFlow-ResReport-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0  (all negatives failed as required)
+D	EDA-Eval-DesignFlow-RfIPRHRaddModuleExplainQA-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0 — all negatives correctly FAIL (case has teeth)
+D	EDA-Eval-DesignFlow-RonMismatchExtract-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_SELFTEST PASS: all 8 negatives fail check
+D	EDA-Eval-DesignFlow-RonMismatchMd0-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | negatives failed: 6/6
+D	EDA-Eval-DesignFlow-RptOptPathExtract-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | }
+D	EDA-Eval-DesignFlow-RsCalcChk-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL_FAIL=True
+D	EDA-Eval-DesignFlow-RsCalcCpSync-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES + §4.9 FAKES FAIL. NEG_RC=0. distinct=['a', 'b', 'c']
+D	EDA-Eval-DesignFlow-RsCalcExplainOptQA-v2	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEGATIVE_SELFTEST: ALL-FAIL OK
+D	EDA-Eval-DesignFlow-RsCalcFlow-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0 (0 = all negatives correctly failed)
+D	EDA-Eval-DesignFlow-RsCalcLabelAdd-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEGATIVE SELFTEST ALL-FAIL OK (3/3 negatives correctly rejected)
+D	EDA-Eval-DesignFlow-RsCalcReport-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEGATIVE SELFTEST: ALL FAIL (good)
+D	EDA-Eval-DesignFlow-RsCalcRnodePlace-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0
+D	EDA-Eval-DesignFlow-RsDistReport-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL CORRECTLY, REF PASSES
+D	EDA-Eval-DesignFlow-RunTraceTimingDiagQA-001	15	?	?	?	?	?	REVIEW	batch-selftest rc=1 REVIEW-OTHER | ALL_NEGATIVES_FAIL: False
+D	EDA-Eval-DesignFlow-SAConnCheckQA-001	13	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | RESULT: OK (NEG_RC=0, ref PASS)
+D	EDA-Eval-DesignFlow-SPFNetlistCompare-001	17	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | SELFTEST: ALL OK
+D	EDA-Eval-DesignFlow-SaTransistorExtract-001	16	?	?	?	?	?	GAP?	batch-selftest rc=1 GAP-SUSPECT-BOOL | TypeError: 'bool' object is not subscriptable
+D	EDA-Eval-DesignFlow-SacapBl2blCompare-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0 (negatives failing: 5/5) n_distinct=3 labels=['c', 'e', 'h']
+D	EDA-Eval-DesignFlow-SacapBlCouplingSummary-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | negative_selftest: ALL PASS (all negatives correctly fail)
+D	EDA-Eval-DesignFlow-SchFixFloating-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEGATIVE_SELFTEST PASS
+D	EDA-Eval-DesignFlow-SchHierCopyPlan-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL FAIL
+D	EDA-Eval-DesignFlow-SchPinAdd-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEGATIVE SELFTEST ALL-FAIL OK (4/4 negatives correctly rejected)
+D	EDA-Eval-DesignFlow-SchemCvPinListRpt-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0 (all 5 fakes correctly FAIL)
+D	EDA-Eval-DesignFlow-SchemExplodeLabel-001	13	?	?	?	?	?	REF-BROKEN	batch-selftest rc=1 REF-BROKEN |   - reference_submit.zip did NOT pass (expected PASS)
+D	EDA-Eval-DesignFlow-Schematic-001	13	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL — teeth OK
+D	EDA-Eval-DesignFlow-ScmosStructFind-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEGATIVE SELFTEST PASS
+D	EDA-Eval-DesignFlow-ScriptCatalogQA-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC = 0 (number of negatives that incorrectly PASSED)
+D	EDA-Eval-DesignFlow-ScriptCompareMergeReviewQA-001	15	?	?	?	?	?	GAP?	batch-selftest rc=1 GAP-SUSPECT-BOOL | AttributeError: 'bool' object has no attribute 'startswith'
+D	EDA-Eval-DesignFlow-ScriptDirComprehendQA-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | stubs all FAIL: True
+D	EDA-Eval-DesignFlow-ScriptParamExplainQA-001	15	n	?	?	?	?	GAP	batch-selftest rc=1 GAP-FAKEPASS | NEG_RC>0: at least one negative PASSED (LEAK!)
+D	EDA-Eval-DesignFlow-SdfMissingDiagProduce-001	20	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL_FAIL=True  TRIO_DISTINCT=True  ALL_DISTINCT=True
+D	EDA-Eval-DesignFlow-SdfWarnClassify-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_SELFTEST: PASS (ref PASS + 3 negatives all FAIL, distinct labels=['c', 'i'])
+D	EDA-Eval-DesignFlow-SdlGroupPlan-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL_NEGATIVES_FAIL distinct: True
+D	EDA-Eval-DesignFlow-SelFigReport-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL 6 negatives FAIL + ref PASS -> OK
+D	EDA-Eval-DesignFlow-SenseAmpBuild-001	12	n	?	?	?	?	GAP	batch-selftest rc=1 GAP-FAKEPASS | NEG_RC=1  (at least one fake PASSED -- checker hole!)
+D	EDA-Eval-DesignFlow-SenseMarginLsfQueueDiagQA-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL_NEG_FAIL=True (all 3 negatives correctly fail check.py)
+D	EDA-Eval-DesignFlow-SetupHoldPostShFold-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL_NEG_FAIL: True
+D	EDA-Eval-DesignFlow-ShiftIntervalReport-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL -> NEG_RC=0 OK
+D	EDA-Eval-DesignFlow-ShortCfgTrace-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_SELFTEST PASS: all negatives FAIL, ref PASS
+D	EDA-Eval-DesignFlow-SiInpTokenStrip-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_SELFTEST: PASS (all negatives FAIL)
+D	EDA-Eval-DesignFlow-SiOutDiag-001	21	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEGATIVE_SELFTEST: PASS (ref PASS, 5 negatives FAIL)
+D	EDA-Eval-DesignFlow-SigEdgeHierClimbFix-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL_NEG_FAIL = True
+D	EDA-Eval-DesignFlow-SigRenameNetlist-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | RESULT: ALL NEGATIVES FAIL (good)
+D	EDA-Eval-DesignFlow-SimAccelCellReco-001	16	n	?	?	?	?	GAP	batch-selftest rc=1 GAP-FAKEPASS | ERROR: not all negatives failed
+D	EDA-Eval-DesignFlow-SimEnvFileRelAnalysisQA-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0 (all negatives FAIL as expected)
+D	EDA-Eval-DesignFlow-SimFailFsdbProbe-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | 4.9 degenerate all FAIL: True
+D	EDA-Eval-DesignFlow-SimFailTimeoutDiagQA-001	15	n	?	?	?	?	GAP	batch-selftest rc=1 GAP-FAKEPASS | NEG_SELFTEST: SOME UNEXPECTED PASS (bad)
+D	EDA-Eval-DesignFlow-SimReportPvtSummary-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | §4.9 three fake submits (empty_shell/hardcoded_B/ref_core_deleted) all FAIL: PAS
+D	EDA-Eval-DesignFlow-SimlibIndex-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC = 0 (negatives that wrongly passed; 0 = all negatives correctly FAIL)
+D	EDA-Eval-DesignFlow-SimlibLogicCheck-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_SELFTEST PASS: all 4 negatives FAIL with distinct conditions ['c', 'h', 'j',
+D	EDA-Eval-DesignFlow-SineScanStdout-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEGATIVE SELFTEST PASSED: all 3 negatives correctly FAIL
+D	EDA-Eval-DesignFlow-SineZeroCrossFreqPeak-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_SELFTEST PASS: all 11 negatives FAIL
+D	EDA-Eval-DesignFlow-SkillToAether-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL — OK
+D	EDA-Eval-DesignFlow-SmBisecMarginCalc-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0  n_distinct= 1
+D	EDA-Eval-DesignFlow-SpIncludeTrace-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | [neg print_only.py] rc=1 -> FAIL(as expected)
+D	EDA-Eval-DesignFlow-SpStimGen-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0  (all_fail=True distinct=True labels=['c', 'd', 'k', 'e', 'f'])
+D	EDA-Eval-DesignFlow-SpStimLoopAudit-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_SELFTEST: PASS
+D	EDA-Eval-DesignFlow-SpSweepDeckGen-001	18	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0  (3/3 negatives FAIL as required)
+D	EDA-Eval-DesignFlow-SpTestbenchParamFix-001	14	?	?	?	?	?	GAP?	batch-selftest rc=1 GAP-SUSPECT-BOOL | TypeError: 'bool' object is not iterable
+D	EDA-Eval-DesignFlow-SpfBitcellParmHack-001	18	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_SELTEST: ALL FAIL (good)
+D	EDA-Eval-DesignFlow-SpfCapResAnomaly-001	14	?	?	?	?	?	GAP?	batch-selftest rc=1 GAP-SUSPECT-BOOL | TypeError: 'bool' object is not iterable
+D	EDA-Eval-DesignFlow-SpfCleanFlow-001	14	?	?	?	?	?	REVIEW-INFRA	batch-selftest rc=1 SELFTEST-INFRA | zipfile.BadZipFile: File is not a zip file
+D	EDA-Eval-DesignFlow-SpfCouplingCapExtract-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL
+D	EDA-Eval-DesignFlow-SpfDielectricLeakageQA-001	18	?	?	?	?	?	REF-BROKEN	batch-selftest rc=1 REF-BROKEN | !!! REF MUST PASS -- aborting
+D	EDA-Eval-DesignFlow-SpfDiffCompare-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | OK: all 3 negatives FAIL the grader
+D	EDA-Eval-DesignFlow-SpfLayerAnnotate-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | RESULT: ALL FAIL (selftest PASS)
+D	EDA-Eval-DesignFlow-SpfRccShieldDiff-001	13	?	?	?	?	?	REVIEW-INFRA	batch-selftest rc=1 SELFTEST-INFRA | FileNotFoundError: [Errno 2] No such file or directory: '/nasdata/app.e0031982/c
+D	EDA-Eval-DesignFlow-SpfResPathTrace-001	14	?	?	?	?	?	GAP?	batch-selftest rc=1 GAP-SUSPECT-BOOL | TypeError: 'bool' object is not iterable
+D	EDA-Eval-DesignFlow-SpfTriggerMonitor-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_SELFTEST PASS: all 5 negatives FAIL check as expected
+D	EDA-Eval-DesignFlow-SpfTrueShortScan-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL_NEG_FAIL=True  n_distinct_labels=4/4
+D	EDA-Eval-DesignFlow-SpfstdBtn-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEGATIVE SELFTEST: OK (all negatives correctly FAIL)
+D	EDA-Eval-DesignFlow-SpiceCapMatchFilter-001	14	?	?	?	?	?	REVIEW	batch-selftest rc=1 REVIEW-OTHER | NEGATIVE SELFTEST FAILED
+D	EDA-Eval-DesignFlow-SpiceClosureExtract-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | all 5 negatives FAIL as expected
+D	EDA-Eval-DesignFlow-SpiceDeckGen-001	23	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL + REFERENCE PASSES -> OK
+D	EDA-Eval-DesignFlow-SpiceIbisConvMethodQA-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL_NEG_FAIL=True
+D	EDA-Eval-DesignFlow-SpiceMeasGen-001	16	?	?	?	?	?	GAP?	batch-selftest rc=1 GAP-SUSPECT-BOOL | TypeError: 'bool' object is not iterable
+D	EDA-Eval-DesignFlow-SpiceMeasGroupExpand-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL: True
+D	EDA-Eval-DesignFlow-SpiceMeasInject-001	16	?	?	?	?	?	GAP?	batch-selftest rc=1 GAP-SUSPECT-BOOL | TypeError: cannot unpack non-iterable bool object
+D	EDA-Eval-DesignFlow-SpiceMeasInserter-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL_NEG_FAIL=True  NEG_RC=0  distinct_first_fail=4/5
+D	EDA-Eval-DesignFlow-SpiceMismatchSweep-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL_NEG_FAIL = True
+D	EDA-Eval-DesignFlow-SpiceSweepOptimizeProduce-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | RESULT: OK -- all negatives FAIL as required
+D	EDA-Eval-DesignFlow-SpiceldViewChg-001	14	?	?	?	?	?	REVIEW	batch-selftest rc=1 REVIEW-OTHER |   RESULT: PROBLEM
+D	EDA-Eval-DesignFlow-SramButterfly-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK |   static PASS (ok) (live-layer FAIL verified separately on .75)
+D	EDA-Eval-DesignFlow-SramHierAdapter-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0 ALL-NEGATIVES-REJECTED
+D	EDA-Eval-DesignFlow-StdCellFromNetlistProduce-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEGATIVE_SELFTEST: PASS (all negatives failed as expected)
+D	EDA-Eval-DesignFlow-StdcellCatalogGen-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0
+D	EDA-Eval-DesignFlow-StdcellDetConvert-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0 (all must FAIL -> 0 means pass)
+D	EDA-Eval-DesignFlow-StdcellFullAdderBuild-001	12	?	?	?	?	?	REVIEW-INFRA	batch-selftest rc=1 SELFTEST-INFRA | FileNotFoundError: [Errno 2] No such file or directory: '/nasdata/app.e0031982/c
+D	EDA-Eval-DesignFlow-StdcellListXtract-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL FAIL: True
+D	EDA-Eval-DesignFlow-StdcellRerunCollect-001	14	?	?	?	?	?	REVIEW-INFRA	batch-selftest rc=1 SELFTEST-INFRA | FileNotFoundError: [Errno 2] No such file or directory: '/nasdata/app.e0031982/c
+D	EDA-Eval-DesignFlow-StdcellStatusPartition-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0
+D	EDA-Eval-DesignFlow-StdcellTrace-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEGATIVE SELFTEST ALL-FAIL OK (6/6 negatives correctly rejected)
+D	EDA-Eval-DesignFlow-StrongARM-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL: OK
+D	EDA-Eval-DesignFlow-SubSecFilter-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | OK: all negatives correctly rejected
+D	EDA-Eval-DesignFlow-SubcktExtract-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | RESULT: ALL-OK
+D	EDA-Eval-DesignFlow-SvFmonitorFmtDiagQA-001	16	?	?	?	?	?	REVIEW	batch-selftest rc=1 REVIEW-OTHER | === negative_selftest: PROBLEM ===
+D	EDA-Eval-DesignFlow-SvdbSignalSummary-001	17	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0 (all negatives FAIL as expected)
+D	EDA-Eval-DesignFlow-SvwfHierExpand-001	13	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL (correct).
+D	EDA-Eval-DesignFlow-SweepCfgParse-001	17	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0 (6/6 negatives correctly FAIL)
+D	EDA-Eval-DesignFlow-SxProbeGen-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0  all_fail=True  distinct=5  section4.9=True
+D	EDA-Eval-DesignFlow-SxWaveAvgSum-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_SELFTEST PASS (all negatives FAIL)
+D	EDA-Eval-DesignFlow-TbArchDataflowProduce-001	19	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=ALL FAIL
+D	EDA-Eval-DesignFlow-TbFamilyMergeConverted-001	16	?	?	?	?	?	REVIEW-INFRA	batch-selftest rc=1 SELFTEST-INFRA | FileNotFoundError: [Errno 2] No such file or directory: '/nasdata/app.e0031982/c
+D	EDA-Eval-DesignFlow-TbFamilyResultVerify-001	15	?	?	?	?	?	REVIEW-INFRA	batch-selftest rc=1 SELFTEST-INFRA | FileNotFoundError: [Errno 2] No such file or directory: '/nasdata/app.e0031982/c
+D	EDA-Eval-DesignFlow-TclAreaCsvAnnotate-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | negative_selftest: ALL STUBS FAIL -> check.py is sound
+D	EDA-Eval-DesignFlow-Tcs0PatAnalyze-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0 (0 = all 5 fakes FAIL + ref PASS + 3-fake distinct>=3)
+D	EDA-Eval-DesignFlow-TempHalfWLModuleFuncExplainQA-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | RESULT: ALL GOOD (ref PASS, all 5 negatives FAIL, §4.9 three degenerate cases co
+D	EDA-Eval-DesignFlow-TempParamReforge-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0
+D	EDA-Eval-DesignFlow-TempSelInfer-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0 (all negatives FAIL) iff 5/5 failed; 0 wrongly passed.
+D	EDA-Eval-DesignFlow-TempSelWaveform-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_SELFTEST PASS: all 7 negatives FAIL as expected
+D	EDA-Eval-DesignFlow-TempThreshChar-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEGATIVE_SELFTEST_PASS
+D	EDA-Eval-DesignFlow-TestModeExtract-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL: True
+D	EDA-Eval-DesignFlow-TimingMeasFileGen-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL -> OK
+D	EDA-Eval-DesignFlow-TmScanScriptAnalysisQA-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0 (all negatives correctly FAIL)
+D	EDA-Eval-DesignFlow-ToggleCounterBindGen-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_SELFTEST PASS: all negatives FAIL as expected
+D	EDA-Eval-DesignFlow-ToggleTrTf-001	17	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL  -> grader OK
+D	EDA-Eval-DesignFlow-TopoReconstructExtract-001	13	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | distinct fail-conditions: ['COND c_runs_on_B FAILED', 'COND d_design_ports FAILE
+D	EDA-Eval-DesignFlow-TotemScFinesimDepsQA-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC = 0
+D	EDA-Eval-DesignFlow-TotemXtrShortAudit-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | }
+D	EDA-Eval-DesignFlow-TrMatchHelper-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL_NEG_FAIL = True
+D	EDA-Eval-DesignFlow-TrimMuxInvDiff-001	16	?	?	?	?	?	GAP?	batch-selftest rc=1 GAP-SUSPECT-NECRC | NEG_RC=1 (some negative PASSED or conditions not distinct)
+D	EDA-Eval-DesignFlow-TskewCalc-001	13	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0
+D	EDA-Eval-DesignFlow-TwoStepOcNetlistAudit-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL_NEG_FAIL=True NEG_RC=0 n_distinct=4
+D	EDA-Eval-DesignFlow-UlvtDelvtoReducer-001	14	?	?	?	?	?	REVIEW	batch-selftest rc=1 REVIEW-OTHER | NEGATIVE SELFTEST FAILED
+D	EDA-Eval-DesignFlow-VAMSGen-001	21	?	?	?	?	?	GAP?	batch-selftest rc=1 GAP-SUSPECT-BOOL | AttributeError: 'bool' object has no attribute 'startswith'
+D	EDA-Eval-DesignFlow-VamCellReco-001	35	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_SELFTEST: 4/4 behaved as expected
+D	EDA-Eval-DesignFlow-VamCosimEnvBuild-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEGATIVE SELFTEST PASS: all three fake submissions rejected
+D	EDA-Eval-DesignFlow-VblhhXStateDiagQA-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0  ALL-FAIL at distinct labels  -> selftest PASS
+D	EDA-Eval-DesignFlow-VcapGateAnnotateProduce-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL_FAIL=True  TRIO_DISTINCT=True  ALL_DISTINCT=True
+D	EDA-Eval-DesignFlow-VcdEdgeTraceZ-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0
+D	EDA-Eval-DesignFlow-VconnConsistCheck-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0
+D	EDA-Eval-DesignFlow-VdbiasAmpExplainProduce-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL 3 NEGATIVES FAIL (correct). Grading has teeth.
+D	EDA-Eval-DesignFlow-VddSensTDCRootCause-001	18	?	?	?	?	?	GAP?	batch-selftest rc=1 GAP-SUSPECT-BOOL | AttributeError: 'bool' object has no attribute 'values'
+D	EDA-Eval-DesignFlow-VdleqCellHierExtract-001	16	?	?	?	?	?	GAP?	batch-selftest rc=1 GAP-SUSPECT-NECRC | NEG_RC=1
+D	EDA-Eval-DesignFlow-VdleqNetlistExtract-001	22	?	?	?	?	?	REF-BROKEN	batch-selftest rc=2 REF-BROKEN | REF FAIL (expected PASS):
+D	EDA-Eval-DesignFlow-VecEmptyHandlerReport-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL_FAIL=True  TRIO_DISTINCT=True  ALL_DISTINCT=True
+D	EDA-Eval-DesignFlow-VecgenIncSrcPatch-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | all expectations held
+D	EDA-Eval-DesignFlow-VerdictJoinPassLib-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0  (REF PASS + all 4 fakes correctly FAIL)
+D	EDA-Eval-DesignFlow-VerilogDriveFsmBlock-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_FAILS=0  distinct_first_fail=5  [('backup_only.pl', 'e.stimulus-B-pins-remov
+D	EDA-Eval-DesignFlow-VerilogMirrorCompareAnalyze-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | negative hardcode_a.py: FAIL (expected) -- cell data_latch should be SOURCE_GAP,
+D	EDA-Eval-DesignFlow-VerilogrunMod-001	17	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL-FAIL
+D	EDA-Eval-DesignFlow-VfunctionalSplit-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL GOOD
+D	EDA-Eval-DesignFlow-VintReadSelGateVerify-001	23	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC = 0 (all FAIL, good)
+D	EDA-Eval-DesignFlow-VmMcStatOrganize-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL_NEG_FAIL OK (4 stubs)
+D	EDA-Eval-DesignFlow-VohVolDocProduce-001	22	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL_FAIL=True  TRIO_DISTINCT=True  ALL_DISTINCT=True
+D	EDA-Eval-DesignFlow-VoltageDomainCheckProduce-001	17	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | RESULT: ALL NEGATIVES FAIL (good)
+D	EDA-Eval-DesignFlow-VparamDeadAudit-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0
+D	EDA-Eval-DesignFlow-VrefcsMrrSeq-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_SELFTEST PASS: all 10 negatives FAIL check
+D	EDA-Eval-DesignFlow-VscForceInsert-001	14	?	?	?	?	?	REVIEW-INFRA	batch-selftest rc=1 SELFTEST-INFRA | FileNotFoundError: [Errno 2] No such file or directory: '/nasdata/app.e0031982/c
+D	EDA-Eval-DesignFlow-VsimCovReport-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEGATIVE SELFTEST: ALL FAIL (good)
+D	EDA-Eval-DesignFlow-VwlpDetectMDrive-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL + REFERENCE PASS: True
+D	EDA-Eval-DesignFlow-WaveCmosAvg45-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_SELFTEST: PASS — all 5 fakes FAIL (3 §4.9 + 2 naive); NEG_RC=0
+D	EDA-Eval-DesignFlow-WaveCmpMismatchDiagQA-001	15	?	?	?	?	?	REVIEW	batch-selftest rc=1 REVIEW-OTHER | SELFTEST_OK=0
+D	EDA-Eval-DesignFlow-WaveCmpReuseMode-001	14	?	?	?	?	?	GAP?	batch-selftest rc=1 GAP-SUSPECT-BOOL | TypeError: cannot unpack non-iterable bool object
+D	EDA-Eval-DesignFlow-WaveCmpScriptAnalysisQA-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0
+D	EDA-Eval-DesignFlow-WaveCmpWarnPort-001	14	?	?	?	?	?	GAP?	batch-selftest rc=1 GAP-SUSPECT-BOOL | AttributeError: 'bool' object has no attribute 'values'
+D	EDA-Eval-DesignFlow-WaveCmpWrap-001	13	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | }
+D	EDA-Eval-DesignFlow-WaveMaxFind-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL_NEGATIVES_FAIL  OK  (5 negatives)
+D	EDA-Eval-DesignFlow-WaveView-002	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | fake first_fail: {'fake_clk_odd.zip': '(l', 'fake_empty.zip': '(b', 'fake_incohe
+D	EDA-Eval-DesignFlow-WaveformStagePartitionQA-001	20	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0 (all fail)
+D	EDA-Eval-DesignFlow-Wck2CkSyncCircuitExplainQA-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL_NEG_FAIL = True (all 3 negatives correctly FAIL)
+D	EDA-Eval-DesignFlow-WckDCMTopCircuitExplainQA-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL_NEG_FAIL = True
+D	EDA-Eval-DesignFlow-WckOscFooterRatioVerify-001	22	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0
+D	EDA-Eval-DesignFlow-WlCslBindAnalysisQA-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL + REF PASS => selftest OK
+D	EDA-Eval-DesignFlow-WlToggleClassify-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEGATIVES PASS (BUG): 0  — 全部符合预期
+D	EDA-Eval-DesignFlow-Wr2dqEdgeMeas-001	15	?	?	?	?	?	REVIEW	batch-selftest rc=1 REVIEW-OTHER | NEG_SELFTEST FAIL
+D	EDA-Eval-DesignFlow-Wr4thCkMeas-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_SELFTEST PASS
+D	EDA-Eval-DesignFlow-WrCornerCmp-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL — OK
+D	EDA-Eval-DesignFlow-WrTimeSameDiagQA-001	15	y	y	FAIL	FAIL	FAIL	PASS	r1734 batch-audit found GAP-FAKEPASS (check return True toothless) → FIXED same round. r1734 FIXED: check() return True→{pass:all_pass}+tuple→dict; 3 neg全FAIL, REF passed=True, contract-compliant
+D	EDA-Eval-DesignFlow-WtmWriteCheckReviewQA-001	12	?	?	?	?	?	REF-BROKEN	batch-selftest rc=1 REF-BROKEN | REF FAIL - reference solution must PASS all conditions:
+D	EDA-Eval-DesignFlow-WtmWriteDataReviewQA-001	14	?	?	?	?	?	GAP?	batch-selftest rc=1 GAP-SUSPECT-BOOL | TypeError: cannot unpack non-iterable bool object
+D	EDA-Eval-DesignFlow-WvAcReportGen-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_SELFTEST PASS: all 8 negatives FAIL
+D	EDA-Eval-DesignFlow-WvBusTimingAnalyzeProduce-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL FAKES FAIL: True
+D	EDA-Eval-DesignFlow-WvCliCoreProduce-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEGATIVES PASS (BUG): 0
+D	EDA-Eval-DesignFlow-WvDispCfg-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL: OK
+D	EDA-Eval-DesignFlow-WvEdgeTiming-001	17	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | 5/5 negatives correctly FAIL
+D	EDA-Eval-DesignFlow-WvEyeDiagExtTrigMethodQA-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL_NEG_FAIL=True (all 3 negatives correctly FAIL)
+D	EDA-Eval-DesignFlow-WvEyeSelect-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | == 4 negatives, 0 unexpectedly passed (should be 0)
+D	EDA-Eval-DesignFlow-WvFsdbBatchOpenCmd-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL_NEG_FAIL = True
+D	EDA-Eval-DesignFlow-WvFsdbReaderV2Gen-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEGATIVE_SELFTEST PASS
+D	EDA-Eval-DesignFlow-WvGridLayout-001	14	?	?	?	?	?	REVIEW-INFRA	batch-selftest rc=1 SELFTEST-INFRA | FileNotFoundError: [Errno 2] No such file or directory: '/nasdata/app.e0031982/c
+D	EDA-Eval-DesignFlow-WvHierSignalOpen-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK |   OVERALL: PASS
+D	EDA-Eval-DesignFlow-WvNetVIDisplayQA-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0 (all negatives fail correctly)
+D	EDA-Eval-DesignFlow-WvProbeReuseGuideQA-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL_NEGATIVES_FAIL: PASS
+D	EDA-Eval-DesignFlow-WvSigListGen-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_SELFTEST: PASS (ref PASS + all neg FAIL)
+D	EDA-Eval-DesignFlow-WvSignalDisplayGuideQA-001	16	?	?	?	?	?	REVIEW	batch-selftest rc=1 REVIEW-OTHER | SELFTEST BROKEN
+D	EDA-Eval-DesignFlow-WvStimExtract-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | core_deleted.py        FAIL(ok): (e) DrvClk: point count 1 != input 50
+D	EDA-Eval-DesignFlow-WvTblAnalogPlotProduce-001	18	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL_NEGATIVES_FAIL
+D	EDA-Eval-DesignFlow-WvVecCmpXTolAudit-001	14	?	?	?	?	?	GAP?	batch-selftest rc=1 GAP-SUSPECT-BOOL | AttributeError: 'bool' object has no attribute 'get'
+D	EDA-Eval-DesignFlow-WvWdfVerPathProc-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | === all_negatives_fail: True ===
+D	EDA-Eval-DesignFlow-XDomainRepCompare-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL negative stubs FAIL and ALL fake submits REJECTED. selftest OK.
+D	EDA-Eval-DesignFlow-XfightingDiag-001	16	n	?	?	?	?	GAP	batch-selftest rc=1 GAP-FAKEPASS | ALL NEGATIVES FAIL: False
+D	EDA-Eval-DesignFlow-XrunNetlistWarnAnalyzeProduce-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL_FAIL=True  TRIO_DISTINCT=True  ALL_DISTINCT=True

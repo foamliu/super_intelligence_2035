@@ -1,0 +1,34 @@
+EDA-Eval-DesignFlow-DeckParamSweepQA-001	GAP?	batch-selftest rc=1 GAP-SUSPECT-BOOL | AttributeError: 'bool' object has no attribute 'val
+EDA-Eval-DesignFlow-DecqaRwaBusCount-001	GAP?	batch-selftest rc=1 GAP-SUSPECT-BOOL | TypeError: cannot unpack non-iterable bool object
+EDA-Eval-DesignFlow-FMFreqVsT-001	GAP?	batch-selftest rc=1 GAP-SUSPECT-BOOL | AttributeError: 'bool' object has no attribute 'sta
+EDA-Eval-DesignFlow-FsdbGrpCornerNav-001	GAP?	batch-selftest rc=1 GAP-SUSPECT-BOOL | AttributeError: 'bool' object has no attribute 'sta
+EDA-Eval-DesignFlow-InvSchemBuild-001	GAP?	batch-selftest rc=1 GAP-SUSPECT-BOOL | TypeError: cannot unpack non-iterable bool object
+EDA-Eval-DesignFlow-LatchFFDiagnoseQA-001	GAP?	batch-selftest rc=1 GAP-SUSPECT-BOOL | TypeError: cannot unpack non-iterable bool object
+EDA-Eval-DesignFlow-LdoCircuitReport-001	GAP?	batch-selftest rc=1 GAP-SUSPECT-NECRC | NEG_RC=1
+EDA-Eval-DesignFlow-LvsMrcBrknetDiag-001	GAP	batch-selftest rc=1 GAP-FAKEPASS | SOME NEGATIVES DID NOT FAIL AS EXPECTED
+EDA-Eval-DesignFlow-NetlistPortClean-001	GAP	batch-selftest rc=1 GAP-FAKEPASS | NEG_RC=1  (at least one fake PASSED -- checker hole!)
+EDA-Eval-DesignFlow-NlchkNetlistAudit-001	GAP?	batch-selftest rc=1 GAP-SUSPECT-BOOL | AttributeError: 'bool' object has no attribute 'sta
+EDA-Eval-DesignFlow-OtaSimReport-001	GAP?	batch-selftest rc=1 GAP-SUSPECT-BOOL | TypeError: cannot unpack non-iterable bool object
+EDA-Eval-DesignFlow-PvtPwrWinAvg-001	GAP?	batch-selftest rc=1 GAP-SUSPECT-BOOL | TypeError: 'bool' object is not subscriptable
+EDA-Eval-DesignFlow-PwrSpVSrcBitExpand-001	GAP?	batch-selftest rc=1 GAP-SUSPECT-BOOL | TypeError: 'bool' object is not subscriptable
+EDA-Eval-DesignFlow-RcNetVizRcalc-001	GAP?	batch-selftest rc=1 GAP-SUSPECT-BOOL | AttributeError: 'bool' object has no attribute 'get
+EDA-Eval-DesignFlow-SaTransistorExtract-001	GAP?	batch-selftest rc=1 GAP-SUSPECT-BOOL | TypeError: 'bool' object is not subscriptable
+EDA-Eval-DesignFlow-ScriptCompareMergeReviewQA-001	GAP?	batch-selftest rc=1 GAP-SUSPECT-BOOL | AttributeError: 'bool' object has no attribute 'sta
+EDA-Eval-DesignFlow-ScriptParamExplainQA-001	GAP	batch-selftest rc=1 GAP-FAKEPASS | NEG_RC>0: at least one negative PASSED (LEAK!)
+EDA-Eval-DesignFlow-SenseAmpBuild-001	GAP	batch-selftest rc=1 GAP-FAKEPASS | NEG_RC=1  (at least one fake PASSED -- checker hole!)
+EDA-Eval-DesignFlow-SimAccelCellReco-001	GAP	batch-selftest rc=1 GAP-FAKEPASS | ERROR: not all negatives failed
+EDA-Eval-DesignFlow-SimFailTimeoutDiagQA-001	GAP	batch-selftest rc=1 GAP-FAKEPASS | NEG_SELFTEST: SOME UNEXPECTED PASS (bad)
+EDA-Eval-DesignFlow-SpTestbenchParamFix-001	GAP?	batch-selftest rc=1 GAP-SUSPECT-BOOL | TypeError: 'bool' object is not iterable
+EDA-Eval-DesignFlow-SpfCapResAnomaly-001	GAP?	batch-selftest rc=1 GAP-SUSPECT-BOOL | TypeError: 'bool' object is not iterable
+EDA-Eval-DesignFlow-SpfResPathTrace-001	GAP?	batch-selftest rc=1 GAP-SUSPECT-BOOL | TypeError: 'bool' object is not iterable
+EDA-Eval-DesignFlow-SpiceMeasGen-001	GAP?	batch-selftest rc=1 GAP-SUSPECT-BOOL | TypeError: 'bool' object is not iterable
+EDA-Eval-DesignFlow-SpiceMeasInject-001	GAP?	batch-selftest rc=1 GAP-SUSPECT-BOOL | TypeError: cannot unpack non-iterable bool object
+EDA-Eval-DesignFlow-TrimMuxInvDiff-001	GAP?	batch-selftest rc=1 GAP-SUSPECT-NECRC | NEG_RC=1 (some negative PASSED or conditions not d
+EDA-Eval-DesignFlow-VAMSGen-001	GAP?	batch-selftest rc=1 GAP-SUSPECT-BOOL | AttributeError: 'bool' object has no attribute 'sta
+EDA-Eval-DesignFlow-VddSensTDCRootCause-001	GAP?	batch-selftest rc=1 GAP-SUSPECT-BOOL | AttributeError: 'bool' object has no attribute 'val
+EDA-Eval-DesignFlow-VdleqCellHierExtract-001	GAP?	batch-selftest rc=1 GAP-SUSPECT-NECRC | NEG_RC=1
+EDA-Eval-DesignFlow-WaveCmpReuseMode-001	GAP?	batch-selftest rc=1 GAP-SUSPECT-BOOL | TypeError: cannot unpack non-iterable bool object
+EDA-Eval-DesignFlow-WaveCmpWarnPort-001	GAP?	batch-selftest rc=1 GAP-SUSPECT-BOOL | AttributeError: 'bool' object has no attribute 'val
+EDA-Eval-DesignFlow-WtmWriteDataReviewQA-001	GAP?	batch-selftest rc=1 GAP-SUSPECT-BOOL | TypeError: cannot unpack non-iterable bool object
+EDA-Eval-DesignFlow-WvVecCmpXTolAudit-001	GAP?	batch-selftest rc=1 GAP-SUSPECT-BOOL | AttributeError: 'bool' object has no attribute 'get
+EDA-Eval-DesignFlow-XfightingDiag-001	GAP	batch-selftest rc=1 GAP-FAKEPASS | ALL NEGATIVES FAIL: False
