@@ -1,4 +1,5 @@
 WAITING: 0
+→ r1733 详块见 daily_A_2026-11-30.md §r1733
 → r1732 详块见 daily_A_2026-11-30.md §r1732
 → r1731 详块见 daily_A_2026-11-30.md §r1731
 → r1730 详块见 daily_A_2026-11-30.md §r1730
@@ -46,6 +47,8 @@ LITE_FIX: A=116/116 green ✅ · P0 余 0(A 自身) · 本轮 0 fix+3 spot-check
 → r1726 详块见 daily_A_2026-11-30.md §r1726
 WAITING: 0（r1732: 交付 EDA-Eval-DesignFlow-XrunStubGen-001 (eda_other L1) · 承 r1731 DEBT(bhzmr 深读未合成). bhzmr=wellesc@hfeg0pkn004 mc385 eda_other, 306msg netlist→Verilog converter 重构. 深读抽 xrun_check.py build_stubs(依赖闭包 inout stub 生成: 例化但 simlib_base 里不存在的 cell → 端口取例化点命名连接并集, 全 inout 避方向误报) + _parse_errors(*E 错误行提取) + build_repair_prompt 这一最自洽可自包含子任务. 交付 xrun_preflight.py(CLI: <converted.sv> <simlib_known.txt> <xrun.log> <module_name> → stdout JSON {missing_cells, stub_text, errors, n_errors, repair_prompt}). A(可见)=aoi22_d1_conv 实例化 simlib_base[known]+trimnand2_d1[missing,2例化点端口并集{A,B,Y,ZN}]+inv_d2[missing]; B(隐藏)=mux2_d1_conv 实例化 simlib_base+simlib_inv[known 防假阳]+nor2_d2[missing]+buf_d3[missing,2例化点并集{A,Y,Z}]+B_xrun.log 10 unique *E(cap 8 验截断). check.py 14 条独立断言(subprocess 真跑候选 on B, check 用 paren-balance 扫描+list-membership dedup 独立重算全部期望字段, 与参考解 single-regex+set-dedup 不同策略防硬编码; 含无假阳/无假阴/端口并集/celldefine 包裹/errors 精确/n_errors/repair_prompt 含 module_name+错误行+修复指令/确定性). L1 by construction(.75 无 xrun, 解析 converted text+log 不调 xrun, 工具约束非难度降级, 同 r1727/r1728/r1729). 自验: ref check()→True + 3 negative(empty_shell/report_all_missing/hardcode_A)全 FAIL→NEG_SELFTEST_OK + SKIP_RUN=1 结构合法(attachments copied + workdir leak 自检通过 + build_jsonl A 570→571) + test 字段与 check.py 字节级 IDENTICAL. 台账: bhzmr mark→case, covered 571→572. .75 REACH_OK hfhds201(open_session 秒级 + run_commands 秒级 + scp 2 trace file OK + pyAether run_code 解析 306msg JSON). fullscan 用户令(#1-#3)已于 r1722 闭合(scan=ssh_eda_search_20261129_232800 仍最新, summary_stats updated_at=2026-11-29 23:36 不变, scansync 一致). scan 不变(无需 refresh) + summary_stats 不变 + scansync 一致 + judge_layers A +1(XrunStubGen L0L1) + neg-selftest +1 + nonlite 469/469 不变 + Lite 116/116 不变 + changes.tsv A 0 改(新 case 不改既有 check.py). PAPER_SKIP(no latexmk). 详 daily §r1732.）
 🎯 通过率: 最近20条 x/20 = y%（观察值 · 本轮 0 新跑, 沿用既有）
+
+→ r1733 详块见 daily_A_2026-11-30.md §r1733（r1733 心跳: 交付 ConvertRunScript-001 eda_other L1, auz76 选料收口. 详 daily §r1733）
 
 → r1727 详块见 daily_A_2026-11-30.md §r1727（r1727 心跳: 交付 UvmScuWrapperTopo-001 verification L1, v8z6j DEBT 收口, covered 568→569. 详 daily §r1727）
 
