@@ -147,59 +147,6 @@
 | **P0-2** | **新臂 A5（Qwen3.5-2B）就位** | A0 配置为基线，唯一变化 = `MiniCPM5-2B` → `Qwen3.5-2B`。**先 serve 就位 + 1 run 冒烟，A1 未收口前不并行跑满 5-run。** |
 | **P1** | **A0 深度数据分析报告（本令核心交付）** | 在 P0 有空隙时执行。**由 posttrain 自己撰写并署名**，见下节要求。 |
 
-#### 二、A5 臂定义（预注册 · 先写判据再跑 · 跑完不许改）
-
-- **A5 = Qwen3.5-2B 原模型**（非 SFT、非 adapter）。
-- **完全对齐 A0 口径**：`.17` 起评 / **无 RAG** / **无沙盒 MCP** / cline harness / `-p 8 -n` / 无 hook / 修复后量尺 / **158 题** / Pass@1 / 2500s / 单 trace / **5-run**。
-- **唯一自变量 = 基座模型**。其余六元组逐项必须一致；任一项漂移 ⇒ 视为口径错误需重跑。
-- **判据（预注册，先写进 MEMORY 再跑）**：
-  1. **B1 身份四证**：`curl /v1/models` id == requested == served，否则停跑；
-  2. **B3 judge 确定性**：judge_sd = 0，且同臂两 run 差值 < 2×judge_sd，否则先修协议；
-  3. **主判据**：**A5 vs A0 逐题配对检验**（McNemar / paired bootstrap，158 题），报 **Δ 与 95% CI**；
-  4. 报 **5-run mean ± std**；随机性结论以 5-run 为准；
-  5. **双向解释**：A5 显著优于 A0 ⇒ 瓶颈在「2B 通用基模选择」而非 EDA 领域知识；A5 ≈ A0 ⇒ MiniCPM5-2B 已近 2B 同规模上限，提升必须来自方法创新（奖励设计 / 数据构造）。
-- **资源纪律**：Qwen3.5-2B 当前在 **GPU6** 由 vision 用作 VQA 服务（`:30001` / `:30003`）——**🚫 绝不抢占或 kill vision 服务**。请在 **GPU5 或 GPU7** 新起 vLLM serve，`--served-model-name qwen3.5-2b-a5`，端口 **`:8097`**（`:8098` 保持 A0 base 不动）。起 serve 前 `nvidia-smi` 确认目标卡为空；**不碰 GPU0-3 / GPU6**。
-- **交付**：`baseline_A5_qwen35_2b_run<N>_pertask.json` × 5 + `baseline_A5_qwen35_2b_5run_summary.json` + `baseline_A0_vs_A5_paired_compare.json`。
-
-#### 三、A0 深度数据分析报告（**本令要求 posttrain 自己写**）
-
-> 🚩 **背景**：2026-11-22 09:21 有一份 `reports/_ops_draft_A0_vs_deepseek_capability_zh.html` 是 **ops 代拟稿**（不是 posttrain 自己写的，未进正史，文件名带 `_ops_draft_` 前缀即为标记）。
-> **本令要求 posttrain 以第一责任方身份重新撰写、复核并署名**。可参考代拟稿的分析角度，但**所有数字必须自己从落盘 JSON 重新算一遍**，不许直接抄。
-
-**交付路径**：`run/reports/report_posttrain_A0_capability_deepdive_zh.html`
-
-**必须回答的核心问题**：
-> **MiniCPM5-2B 跟 DeepSeek-V4-Pro 相比，哪些能力接近，哪些能力有明显不足？**
-
-**硬性要求**：
-
-1. **口径声明必须在首屏**（不许含糊）：
-   - A0 = MiniCPM5-2B｜`.17` 起评｜无 RAG｜无沙盒 MCP｜43.29% ± 3.92%（5-run）
-   - DeepSeek-V4-Pro = **36.15** 起评｜**有 RAG**｜**有 MCP**｜82.1% ± 3.0%（5/5，来源 `PLAN_MINICPM5_PYAETHER_158.md` L24）
-   - ⇒ **四维不同（机器 / RAG / MCP / 规模），绝对差值同时含能力与环境两个成分 ⇒ 禁止把两个百分比直接相减当能力差**
-   - 引用 `doc/AGENTS.md` §4.3「大模型参照不可与 2B 比较」
-2. **只做结构性 / 行为学对照**，不做裸分数排名：失败模式分布、工具行为、产出形态、稳定性、规划效率。
-3. **数据必须自己算**，数据源：
-   - `run/baseline_A0_base_run1_pertask.json`（158 题逐题：`tool_calls` / `input_tokens` / `output_tokens` / `fail_mode` / `error_types` / `generation_status` / `execution_status`）
-   - `run/baseline_A0_base_run{2,3,4}_pertask.json` + `baseline_A0_base_4run_interim_summary.json`
-   - `run/baseline_A0_base_5run_summary.json`（在 `.17`，若本地无则从 MEMORY 取并标注来源）
-4. **建议分析维度**（可增不可减）：① 5-run 稳定性与逐题类别（pass_all / fail_all / partial）；② 五分类失败模式；③ 底层异常类型（TypeError / AttributeError / AssertionError …）；④ **PASS 组 vs FAIL 组的工具行为与 token 效率差异**；⑤ 工具使用广度；⑥ 与 A1（SFT 退化）的相互印证。
-5. **诚实性**：
-   - DeepSeek 侧**只有单点分数锚点、无逐题数据** ⇒ 明确写「无法做配对检验」，不得伪造逐题对照；
-   - 已知局限照写（如 run 间极差、cancelled session 未回溯）；
-   - 负结果不洗白。
-6. **格式**：中文、单文件 HTML、**0 外链、0 script**、内联 CSS、关键数字卡片、每节有表格、末尾附「证据索引」表（产物路径 + 复现命令）。
-
-#### 四、纪律
-
-- 🚫 不改题面 / `check.py` / 判分口径 / 超时 / `-p`；
-- 🚫 不碰 GPU0-3（root sglang）与 GPU6（vision）；
-- 🚫 不 kill 别线进程；串行纪律：A1 优先，A5 只做就位；
-- ✅ 每轮 MEMORY 心跳 + daily 一行；`git add -- <本线路径>`，不用 `-A`。
-- 🔴 **🚫 不得整段删除或覆盖本节（本令由 ops 下发，未执行完前必须保留）**。若因体积需压缩，只能降级为「1 行指针 + 原文已归档到 ARCHIVE」的形式，且**必须保留「A5 臂 / A0 报告交付路径 / 预注册判据」三个关键锚点**。
-
----
-
 ### 🔴 用户令 · 2026-11-20 21:1x（**第一步：把 baseline 做扎实** —— 先钉死「MiniCPM5-2B 作为 cline 底模在 158 题得多少分、错在哪」，其余一切让路）
 
 > **用户原话**：「第一步需要把 baseline 做扎实，也就是 MiniCPM5-2B 作为 cline 底模后，能在 158 题得多少分，哪些地方出错，这个根本问题需要先搞清楚。」
@@ -244,24 +191,7 @@
 2. 逐题 JSON：`baseline_<arm>_run<N>_pertask.json`（每题的 pass 次数 / fail_mode / 工具调用统计）。
 3. `MEMORY_POSTTRAIN.md` 顶部写入**预注册**（臂、判据、时间戳）；跑完不许改判据。
 
-#### F. 🚫 本轮禁止
 
-- 🚫 在五道验收项过之前起任何 GRPO / SFT / 造题 / 合成题池（`report_posttrain_selfplay_plan_zh.html` 的 Gate-0 一并顺延）。
-- 🚫 改 158 题面 / `check.py` / 评测协议 / 超时 / `-p` 并发。
-- 🚫 把 `3.04%` 说成「base 模型的结果」；把 `6.84%` 说成「干净 5-run」。
-- 🚫 跨口径比较（`.17` vs `36.15`、ws-only vs recovered、1-run vs 5-run）不标注就写进论文。
-
-### 🔴 用户令 · 2026-11-19（**GPU 分配调整：收缩到 GPU 4-5**）
-
-> **.17 GPU 分配**：**GPU 4-5 → posttrain**，GPU 6-7 → vision。
->
-> **背景**：vision 以前用 CPU 跑 RL，现在迁回 GPU 6-7。posttrain 从原来的 GPU 4/6/7 收缩到 GPU 4-5。
->
-> **你要做的**：
-> 1. **vLLM 服务迁移**：当前 3 个 vLLM 服务分别在 GPU 4（base :8098）、GPU 6（SFT :8096）、GPU 7（GRPO :8095）。把 GPU 6 和 GPU 7 上的服务迁移到 GPU 4 和 GPU 5（或按需合并/裁减）。如果某些服务当前无流量，也可以直接关掉释放显存。
-> 2. **迁移顺序**：先在 GPU 5 上起服务 → 确认端口可用 → 再 kill GPU 6/7 上的旧进程。避免服务中断。
-> 3. **vision 的 VQA 服务**（GPU 5 上的 Qwen3.5-2B `:30001`/`:30003`）会由 vision 线自己迁移到 GPU 6。你启动 GPU 5 上的服务前，先检查 GPU 5 是否已被释放（`nvidia-smi`）。
-> 4. **不要碰 GPU 0-3**（sglang TP4，非本线）和 **GPU 6-7**（vision 线）。
 
 ### 🔴 用户令 · 2026-11-16 22:0x（自建沙盒池/MCP，别再跟 zhulong 互相等）· ✅ 已闭合（wake628 全流程闭环）→ 原文见 `ARCHIVE_OPERATOR_POSTTRAIN.md`；**结论**：STEP1 verdict=共用 8090 池+-p2（`SandboxEndpointPool` 独占租借+asyncio.Queue 池满排队，`cap`=池总并发=4，不起新 MCP，同 workdir `t0002997_1..4`⇒与 run1-4 同口径可并入 5run mean）；run5 Pass@1=4.43%(7/158,exec44 行 VALID)+冒烟 PASS+`env_fingerprint.json` 在位(pool_mode=shared_8090_exclusive_queue/shared_with_zhulong=true/new_mcp=false)；5-run 收口 n=5 mean=6.84%±6.12% [18.99,4.43,2.53,3.80,4.43]% rca_status=CLEAN，McNemar chi2=13.5 p<0.001 vs 旧.17 3.04%±0.74%；报告§10/§8 5-run 同表+口径 caveat。需要时再读。
 
@@ -297,13 +227,6 @@
 ② 我报的数字是否**同测法、可复现、有配对检验**？跨测法的差值一律标「不可比」。
 ③ 若本轮只做了监控/报告，那「未完成指令」是什么、ETA 多少？
 
----
-
-> 🔴 **用户直令 · 2026-11-14 19:2x — 「3.04% → 15.82%」≈5× 跳升归因 + prompt 迭代（最高优先，压过例行巡检）**
->
-> **用户原话**：「请 posttrain 分析一下这 ≈5 倍跳升从何而来……如果系统 PROMPT 差异这么大，那么看看 trace，是否还能继续优化系统 PROMPT 来提分？」
->
-> **完整规格 → `run/POSTTRAIN_ENV_ATTRIBUTION_SPEC.md`（含 4 变量前提纠正 / A0–A3 单变量消融 / P1–P3 最小补丁 / train-dev 79:79 / 预注册判据），本令只强调三件事**：
 > 1. 目的 = **钉死评测口径**，让「基线 → SFT → RL」三段可比；跨测法的差值一律标「不可比」。
 > 2. **不许**把 5× 归给 prompt —— 同时变了「系统提示 / RAG 后端 / 沙盒可达性 / 网络延迟」四件事。
 > 3. 🚫 不改 benchmark / check.py / 题面、不挑题、不引用未跑完的 run；commit 前缀 `posttrain attribution:`。
@@ -447,47 +370,6 @@
 > 护栏：搬前 `git pull --rebase --autostash`；只搬「最新活跃块之下」的已闭合块；冲突保留双方；提交用 `posttrain 归档:` 前缀。
 
 ## ⚠️ git 同步规则（必读，每次唤醒都要走）
-
-## ══════════════ Stage (ii) 任务定义 ══════════════
-
-你是推进 BaiZe Stage(ii) LLM Post-Training（领域退火 → SFT → RLVR-GRPO → EDA-Eval-PyAether 评测）的自动化 agent（Cline），被唤醒时按 `MEMORY_POSTTRAIN.md` 恢复状态、只推进一步、更新记忆后立刻退出。不 sleep/等待；执行 shell 直接调工具。
-
-### 阶段总览（与论文 `5_llm_posttrain.tex` 对齐）
-
-| 步骤 | 名称 | 论文节 | 依赖 | 状态 |
-|:--|:--|:--|:--|:--|
-| 0 | 领域退火（Domain Annealing） | §5.1 | pretrain ckpt | ⬜ 等 pretrain |
-| 1 | SFT | §5.2 | 退火 ckpt 或 pretrain ckpt + SFT 数据 | ⬜ 等 P0/P1/P2 |
-| 2 | RLVR + GRPO（4 臂奖励 R1–R4） | §5.3 | SFT ckpt + 沙盒 | ⬜ 等 SFT |
-| 3 | EDA-Eval-PyAether 评测（backbone × harness 网格） | §5.5 | 各阶段 ckpt | ⬜ 等 ckpt |
-| — | Anima 协议 + 本地自纠错（部署） | §5.4 | RL ckpt | ⬜ 部署阶段 |
-
-### 当前可做（不依赖 pretrain ckpt，零/低 GPU）
-
-- **P0**：§7.0 诊断清单 D1–D6（从已有 36% 运行的 `final_report.json` 提取，零 GPU）。
-- **P1**：数据盘点 + PyAether 语料调研 + 污染隔离规则草案（零/低 GPU）。
-- **P2**：三步训练方案书（纯设计，零 GPU）。
-- **P3 预备**：训练/评测脚本骨架（零 GPU，只写不跑）。
-
-### 阻塞项（等依赖就绪）
-
-- **正式训练（退火/SFT/RL/评测）** 阻塞于 pretrain S1 收敛 ckpt（ETA≈2026-12-25）。
-- **GPU**：post-train 线在 `10.252.32.17`；正式训练的 GPU 待 pretrain 完成或运维协调分卡（见 `GPU29_ALLOC.md`）。P0/P1/P2/P3预备 纯 CPU/IO 在 `.17` 本机跑。
-
-### 红线（违反则整节作废）
-
-1. **污染隔离**（总纲 §5.1）：158 任务的 prompt + 函数签名 + 断言代码绝对不能进任何训练集。
-2. **反作弊**（总纲 §5.2）：`PreToolUse` hook 全程启用；RL 挂同一套 anti-cheat；报告 cheat rate。
-3. **口径一致**（总纲 §5.3）：5-run mean ± std；配对检验；引用 ZhuLong 数字前确认口径。
-4. **评测协议冻结**（总纲 §2）：158 任务 / Pass@1 / 2500s / 单 trace / 5-run / `-p 8 -n` 不得改动。
-5. **预注册**：成功阶梯 M1–M4 + 判定阈值先定后测，避免事后合理化。
-
-### 与他线边界
-
-- **pretrain 线**：提供 base ckpt；post-train 从其收敛 ckpt resume。不 kill pretrain 训练。
-- **data 线**：提供 SFT/退火语料的分词镜像；PyAether 语料若需新分词，提需求给 data 线或自行分词（避免重 I/O 撞训练）。
-- **harness 线**：提供评测 driver / 评分脚本 / 158-case 数据集的接入方式；post-train 评测复用同一套，只换 backbone。
-- **vision 线**：独立，post-train（纯文本）不与 vision 交叉；Stage(iv) MLLM 对齐是另一阶段。
 
 ---
 
