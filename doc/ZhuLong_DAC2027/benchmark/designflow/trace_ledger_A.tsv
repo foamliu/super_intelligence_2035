@@ -957,3 +957,4 @@ k3za8					case	EDA-Eval-DesignFlow-HandoverStatsGen-001	2026-11-30 04:51
 1795687510821_wc81h	e0046913	hfeg0plg90	85	pnr_signoff	case	EDA-Eval-DesignFlow-PtReadSdcErrorParse-001	2026-11-30 05:22	
 1795403080669_xv3m3.messages.json	wellesc	hfeg0plg17	375	eda_other	case	EDA-Eval-DesignFlow-DlyCellMaxDelay-001	2026-11-30 05:47	
 1795518777122_ywyc1.messages.json	e05598	hfeg0pkn003	195	verification	case	EDA-Eval-DesignFlow-NcelabSimlogFailParse-001	2026-11-30 06:36	
+1795138106729_dkeeq.messages.json					case	EDA-Eval-DesignFlow-VerilogrunFlistGen-001	2026-11-30 07:10	cross-shard reassign: D r1653 parked as wrong-domain (LPDDR6 vsim/verdi/SV monitor+genvector flow = verification/eda_other A-domain, not D schematic_netlist). A 接续: U@262 verilogrun->Verdi filelist parser produce-task (L1). 388msgs/1.9MB scp RC0. ref PASS+4neg FAIL+SKIP_RUN structure OK.
