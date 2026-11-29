@@ -1421,3 +1421,4 @@ gu7pf					case	CalibreOverlapArea-001	2026-11-28 09:01
 1795744959561_0ttju.messages.json	shanliny	hfeg0plg107	541	physical_verify	case	EDA-Eval-DesignFlow-PexLvsVerdictHarden-001	2026-11-29 06:18	deepread完(r1554); 两bug: PEX列错位+lvs_verdict误判PASS陷阱; 后者自包含L1可造; DEBT下轮合成PexLvsVerdictHarden-001; 深读见trace_deepreads/0ttju_pex_lvs_verdict.md
 1795772241095_e1e5f	weizhao	hfeg0plg89	200	physical_verify	case	EDA-Eval-DesignFlow-QadrcExcludeRuleId-001	2026-11-29 06:50	
 1795394427246_6ttjy	xavierw	hfeg0pkn042	213	physical_verify	case	EDA-Eval-DesignFlow-LvsTilingSrcDiag-001	2026-11-29 07:31	
+1795761846646_eht4j	yinyus	hfeg0pfn134	438	layout_aether	claimed		2026-11-29 08:10	
