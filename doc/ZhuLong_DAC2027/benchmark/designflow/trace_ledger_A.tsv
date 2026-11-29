@@ -915,3 +915,4 @@ wf513					parked		2026-11-28 05:01	DUP-entry (short-id); superseded by full-id l
 1795497716917_oiu5v	hao21l	hfeg0pkn002	57	verification	parked		2026-11-29 18:11	diagnostic Q&A (d6vecgen cp sdf/* error), agent diag1-12.sh + prose diagnosis, no script/file deliverable requested, same pattern as pm7ev r1697 parked
 1795690481316_2s48m	e0047472	hfeg0pkn004	25	pnr_signoff	case	EDA-Eval-DesignFlow-SpefLayerRcParser-001	2026-11-29 18:29	
 1795404026546_oa3z1	e0045128	hfeg0pkn002	19	eda_other	case	EDA-Eval-DesignFlow-LibPgPowerBlockDelete-001	2026-11-29 18:59	
+1795589240196_t73wh	e0045128	hfeg0pkn002	34	verification	case	EDA-Eval-DesignFlow-CkUlvtClockTreeCheck-001	2026-11-29 19:33	
