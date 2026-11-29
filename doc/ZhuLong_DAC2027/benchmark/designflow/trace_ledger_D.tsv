@@ -2159,4 +2159,4 @@ c4c4w					case	EDA-Eval-DesignFlow-AgingAuditProduce-001	2026-11-29 10:05
 1795588600801_9y3nj.messages.json					parked		2026-11-29 14:43	r1715 peek: U0='/Aging' slash-command skill-invocation (Aging_Check_skill), not natural produce; tongfanl 已有 AgingAuditProduce-001(r1703) 同 aging 主题; 169msgs; false-positive
 1795156640138_cnxqz.messages.json	bowenguo	hfeg0plg05	85	schematic_netlist	case	EDA-Eval-DesignFlow-NicapCapStatsProduce-001	2026-11-29 15:08	
 1795415071626_o819f.messages.json	t0002146	hfeg0pkn004	59	schematic_netlist	parked		2026-11-29 15:23	peek: meta-work session-analysis (analyze user history sessions -> md report), pyaether/waveview/netlist kw from analyzed sessions not real EDA produce; false-positive
-1795517202787_9erb8.messages.json	yy1chen	hfeg0plg05	8	waveform	deepread		2026-11-29 15:52	eye_diagram_slice waveform, deepread done, synthesis next round
+1795517202787_9erb8.messages.json	yy1chen	hfeg0plg05	8	waveform	case	EDA-Eval-DesignFlow-EyeDiagramSliceProduce-001	2026-11-29 16:15	eye_diagram_slice waveform, deepread done, synthesis next round
