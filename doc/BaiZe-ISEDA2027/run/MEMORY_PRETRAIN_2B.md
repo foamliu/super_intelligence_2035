@@ -1,20 +1,19 @@
 WAITING: 0
 
-> 🔧 **心跳 · 2026-11-29 22:33 · #3733 · S2 长跑监控（只读）· iter=363,630/700,000 (52.0%) · step avg(last10)=7.29s ✅(<7.4s gate) · loss avg=1.486 stable · 0NaN · 0skip · 16×GPU .29=100%/.12=90-100% · S2 blend active · autoqueue idle · next 10k=370k ETA~Nov30 11:30 · next ckpt=364k ETA~Nov29 23:18 · 训练健康**
-> - **训练健康**：.29 pretrain_launcher PID 78322 活跃(uptime~26.5h) · .12 DDP 正常（训练持续推进✅）· 自 Nov28 20:00 起跑（config E: nw=2+no_mmap），已稳定运行 ~26.5h / ~13,630 步。
-> - **吞吐**：step times last10=7129-7441ms avg=7290ms=7.29s（✅**<7.4s gate**·较#3732的7.36s改善0.07s·#3732记的7855ms spike@363510已滑出窗口·新窗口无>7.5s spike✅）· 吞吐 ≈573K tok/s。无eval/CPU/memory争用。
-> - **Loss**：avg=1.486（range 1.467-1.498·无趋势性上升✅）· LR 恒定 1.0e-3 · grad norm last10=0.074-0.097 baseline avg=0.082（✅正常·本轮窗口2次transient grad_norm spike：0.190@363600次步即恢复0.097✅·0.159@363620次步即恢复0.079✅·均benign）。
-> - **NaN/skip**：0 NaN / 0 skip ✅（worker.log 最新iter363630确认全0NaN）。
-> - **GPU**：.29 8×100% ~74GB ✅（nvidia-smi确认）· .12 8×90-100% ~74GB ✅（SSH确认·DDP正常）。
-> - **内存**：.29 avail=1004G swap=7/8G(si/so=0✅·vmstat确认) · .12 avail=967G swap=1/8G(si/so=0✅·SSH vmstat确认) · RSS稳定无增长。
+> 🔧 **心跳 · 2026-11-29 22:42 · #3734 · S2 长跑监控（只读）· iter=363,680/700,000 (52.0%) · step avg(last10)=7.39s ⚠️(<7.4s gate·margin仅0.01s·7998ms spike@363670次步恢复7397ms·benign) · loss avg=1.485 stable · 0NaN · 0skip · 16×GPU .29=97-100%/.12=93-100% · S2 blend active · autoqueue idle · next 10k=370k ETA~Nov30 11:30 · next ckpt=364k ETA~Nov29 23:19 · 训练健康但step time逼近gate需持续关注**
+> - **训练健康**：.29 pretrain_launcher PID 78322 活跃(uptime~26.6h) · .12 DDP 正常（训练持续推进✅）· 自 Nov28 20:00 起跑（config E: nw=2+no_mmap），已稳定运行 ~26.6h / ~13,680 步。
+> - **吞吐**：step times last10=7129-7998ms avg=7393ms=7.39s（⚠️**<7.4s gate但margin仅0.01s**·较#3733的7.29s升高0.10s·新7998ms spike@363670次步即恢复7397ms·benign·窗口含多步7.3-7.4s·需持续关注）· 吞吐 ≈570K tok/s。无eval/CPU/memory争用。
+> - **Loss**：avg=1.485（range 1.467-1.498·无趋势性上升✅）· LR 恒定 1.0e-3 · grad norm last10=0.074-0.097 baseline avg=0.083（✅正常·本轮窗口2次transient grad_norm spike：0.190@363600次步即恢复0.097✅·0.159@363620次步即恢复0.079✅·均benign）。
+> - **NaN/skip**：0 NaN / 0 skip ✅（worker.log 最新iter363680确认全0NaN）。
+> - **GPU**：.29 8×97-100% ~74GB ✅（nvidia-smi确认）· .12 8×93-100% ~74GB ✅（SSH确认·DDP正常）。
+> - **内存**：.29 avail=1003G swap=7/7G(si/so=0✅·vmstat确认) load=24.94 · .12 avail=967G swap=1/7G(si/so=0✅·SSH确认) load=25.18 · RSS稳定无增长。
 > - **shim**：blend-hot-switch 已生效✅ · cursor offsets 未应用(已知·0.63%重叠·用户令不重启)。
-> - **L1 eval**：360k eval DONE(Avg=58.00%) · autoqueue daemon PID 1952828 alive(idle·log 22:29:57确认idle·no llama-server) · L1历史：340k=60.13% 350k=58.25% 360k=58.00%。
-> - **ckpt**：latest=iter_0362000（saved✅ Nov29 19:17）· next save=364000 ETA~Nov29 23:18（~45min后）。
-> - **autoqueue**：idle（no new ckpt to eval·no llama-server running·step gate check active·log 22:29:57确认）· next 10k eval=370k ETA~Nov30 11:30。
-> - **git**：`git fetch origin` → 无新pretrain指令（origin最新=adecbf5055 posttrain非pretrain线）·本轮仅MEMORY心跳。
-> - **research日报11-29**：18:00时窗已review(#3720)·pretrain建议=MoLT架构对照臂·非可执行。
-> - **体积**：MEMORY≈16.9KB ✅ · TASK≈30.4KB ✅（均 ≤32KB）。
-> - **结论**：S2 训练健康(26.5h+稳定)，loss/NaN/skip/GPU/内存均正常。✅step avg10=7.29s **<7.4s gate**（较#3732改善0.07s·窗口无>7.5s spike✅）。autoqueue正确idle。下轮唤醒重点：确认364k ckpt落盘+iter推进+step time持续稳定<7.4s。
+> - **L1 eval**：360k eval DONE(Avg=58.00%) · autoqueue daemon PID 1952828 alive(idle·log 22:39:58确认idle·no llama-server) · L1历史：340k=60.13% 350k=58.25% 360k=58.00%。
+> - **ckpt**：latest=iter_0362000（saved✅）· next save=364000 ETA~Nov29 23:19（~37min后）。
+> - **autoqueue**：idle（no new ckpt to eval·no llama-server running·step gate check active·log 22:39:58确认）· next 10k eval=370k ETA~Nov30 11:30。
+> - **git**：`git fetch origin` → 无新pretrain指令（origin最新=576e44269c即本线上轮#3733）·本轮仅MEMORY心跳。
+> - **体积**：MEMORY≈16.7KB ✅ · TASK≈30.4KB ✅（均 ≤32KB）。
+> - **结论**：S2 训练健康(26.6h+稳定)，loss/NaN/skip/GPU/内存均正常。⚠️step avg10=7.39s **<7.4s gate但margin仅0.01s**（较#3733升高0.10s·7998ms spike@363670为单步瞬时·次步即恢复·benign·但窗口内多步在7.3-7.4s区间·需持续关注）。autoqueue正确idle。下轮唤醒重点：确认364k ckpt落盘+iter推进+step time是否回落或持续逼近gate。
 
 > 🔴 **内存清理巡检 · 2026-11-28 23:0x · #3605 · 用户令（19:0x 查两机内存+清理）**
 >
