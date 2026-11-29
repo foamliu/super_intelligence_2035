@@ -1,0 +1,17 @@
+Sehr geehrter Herr Professor Schmidhuber,
+
+I am Yang Liu, a researcher working on LLM agents and small-model training; my page is https://foamliu.github.io/.
+
+I keep returning to your 2015 Highway Networks paper for one design: the transform gate T(x) = sigmoid(W_T x + b_T) with carry gate 1 - T, so a layer computes y = T * H(x) + (1 - T) * x. Depth here becomes trainable by learning how much to transform versus pass through, not by normalizing activations.
+
+We run small (about 2B) models and care about which gating choices actually keep very deep stacks trainable on a fixed compute budget.
+
+Three questions:
+1. When the carry gate saturates near 1 for many layers, does the stack effectively become shallow, and is there a measurable symptom (for example per-layer gradient norm)?
+2. Did the negative gate-bias initialization, so gates start near the identity path, matter more than the gate architecture itself?
+3. At depths where both are trainable, is there evidence that highway gating beats plain residual addition under a fixed parameter budget?
+
+Thank you for the paper; it changed how I think about depth.
+
+Best regards,
+Yang Liu
