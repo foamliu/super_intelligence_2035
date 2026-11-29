@@ -2139,4 +2139,4 @@ ywyc1					case	EDA-Eval-DesignFlow-HybridConnPathRepairProduce-001	2026-11-28 21
 1789522974581_i466b	wellesc	hfeg0plg17	243	waveform	case	EDA-Eval-DesignFlow-WvSxSessionGenProduce-001	2026-11-29 06:57	
 1795588246903_w1g29.messages.json	e03101	hfeg0plg96	135	schematic_netlist	case	EDA-Eval-DesignFlow-VlogIncludeRewriteProduce-001	2026-11-29 07:34	
 1787743463896_sjzm0					case	EDA-Eval-DesignFlow-PinEdgeClassifyProduce-001	2026-11-29 08:06	
-1795508433333_uz2b6.messages.json	wellesc	hfeg0plg17	359	schematic_netlist	claimed		2026-11-29 08:34	
+1795508433333_uz2b6.messages.json	wellesc	hfeg0plg17	359	schematic_netlist	case	EDA-Eval-DesignFlow-NetlistTailStripProduce-001	2026-11-29 08:58	
