@@ -5749,3 +5749,8 @@
 | 2026-11-29 | 2611.34935 | Can image generation help visual reasoning? An empirical study | cs.LG | 收录 |
 | 2026-11-29 | 2611.34852 | DRBench Pro: A Knowledge-Centric Benchmark for Professional Deep Research Agents | cs.CL | 收录 |
 | 2026-11-29 | 2611.34831 | Repairing the Trustworthiness of Distilled Language Models | cs.CL | 收录 |
+| 2026-11-30 | 2611.34928 | Diverse Alternative Reasoning Traces for Hard Math Problems | cs.CL | 收录 |
+| 2026-11-30 | 2611.34920 | $\mu$-Bench: Benchmarking Multi-User Task Completion in Shared Interaction Voice Agents | cs.CL | 收录 |
+| 2026-11-30 | 2611.34875 | How Much Do Coding Agents Over-Edit, and Why? An Empirical Study of Unneeded Edits in Repository-Level Agent Patches | cs.SE | 收录 |
+| 2026-11-30 | 2611.34756 | Collect for Coverage, Replay with Evidence: Adaptive and Efficient On-Policy Distillation for Long-Horizon Agents | cs.CL | 收录 |
+| 2026-11-30 | 2611.34703 | Maco-RL: Scaling Agent Capabilities with Mixed-Task Reinforcement Learning | cs.LG | 收录 |

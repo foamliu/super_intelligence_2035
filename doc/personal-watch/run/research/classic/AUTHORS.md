@@ -6,7 +6,8 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
-> **当前计数（2026-11-29 21:0x · r301）**：作者 **464** 人（编号最大 **464**）· X 已核验 **178**（本轮 **+1**：`@DarioAmodei` 由 X 页 `og:title`＝`Dario Amodei (@DarioAmodei) on X` + bio＝`Anthropic CEO.` 二次核对；#463 / #464 未找到 X、不猜）
+> **当前计数（2026-11-30 00:0x · r302）**：作者 **467** 人（编号最大 **467**）· X 已核验 **179**（本轮 **+1**：`@jiayq` 由 X 页 `og:title`＝`Yangqing Jia (@jiayq) / X` + bio＝`Founder & CEO at Intent Lab. Built caffe, ONNX, PyTorch 1.0. Formerly Google Brain / Meta / Alibaba / Lepton AI / NVIDIA.` 二次核对〔bio 明列 Caffe，与其 GoogLeNet 作者身份一致〕；Aviral Kumar 的 `@Aviral_kumar` 200 但 bio 无 CMU 对齐 ⇒ **不认定**；Xiangning Chen 未找到 X、不猜）· 已发信 **205**（台账 #1–#205；本窗 **+1**：#205 Aviral Kumar 英文信；今日 **1/12**）· 实质回信仍 **8 封 / 7 位作者**（≈3.9%；IMAP 只读再核 INBOX **69**，较 r301 的 71 少 2〔非本线操作〕；`SINCE 30-Nov` 0 封、无新实质回信、无新退信；退信 **9**）。本轮 **+3**：Aviral Kumar（CMU，CQL 一作；A 级 `aviralku@andrew.cmu.edu`〔本人主页 <https://aviralkumar2907.github.io/> `200` / 4,045 B `mailto:` 明文〕；X 未认定 ⇒ **已发信 #205**，英文）· Xiangning Chen（Lion 一作，论文时 Google / UCLA；B 级 `xiangning@cs.ucla.edu`〔Lion PDF 首页单源〕；X 未找到 ⇒ 仅建档）· Yangqing Jia 贾扬清（Intent Lab 创始人/CEO，GoogLeNet 作者；邮箱未公开；X `@jiayq` 双源 ⇒ 仅建档）。
+> **当前计数（上一轮 · 2026-11-29 21:0x · r301）**：作者 **464** 人（编号最大 **464**）· X 已核验 **178**（本轮 **+1**：`@DarioAmodei` 由 X 页 `og:title`＝`Dario Amodei (@DarioAmodei) on X` + bio＝`Anthropic CEO.` 二次核对；#463 / #464 未找到 X、不猜）
 > **当前计数（2026-11-29 18:0x · r299）**：作者 **461** 人（编号最大 **461**）· X 已核验 **177**（本轮 **+1**：`@parthsarthi03` 由本人主页 <https://parthsarthi.com/> `200` / 10,745 B 外链 `twitter.com/parthsarthi03` + 代理抓 `x.com/parthsarthi03` `200` / 207,496 B，`og:title` = `Parth Sarthi (@parthsarthi03) / X`、bio = `Co-Founder @chariot_in \| CS @StanfordNLP…` ⇒ 双源；Christopher Manning `@chrmanning` 仅 `og:title` + bio 单源、本人现行主页 `nlp.stanford.edu/~manning/` 代理 `000` ⇒ **待核、不计入**；Chen Qian 未找到 X，不猜）· 已发信 **203**（台账 #1–#203；本窗 **+1**：#203 Parth Sarthi 英文信；今日 **7/12**）· 实质回信仍 **8 封 / 7 位作者**（≈4.0%；IMAP 只读再核 INBOX **71**，与 15:00 持平；无新实质回信、无新退信；退信 **9**）。本轮 **+3**：Christopher D. Manning（Stanford，RAPTOR 末位资深作者；B 级 `manning@cs.stanford.edu`〔2000 年 ex homepage 明文，时效存疑 ⇒ 不发信〕；X `@chrmanning` 单源待核 ⇒ 仅建档）· Parth Sarthi（Stanford，RAPTOR 一作；A 级 `psarthi@stanford.edu`〔本人主页明文 `200` / 10,745 B〕；X `@parthsarthi03` 双源 ⇒ **已发信 #203**，英文）· Chen Qian（清华大学，ChatDev 一作；B 级 `qianc62@gmail.com`〔论文 PDF 首页单源〕；主页未定位 / X 未找到 ⇒ 仅建档）。
 > **当前计数（2026-11-29 15:0x · r298）**：作者 **458** 人（编号最大 **458**）· X 已核验 **176**（本轮 **+1**：`@yihengxu_` 由本人主页 <https://yihengxu.com/> `200` / 10,958 B 外链 `twitter.com/yihengxu_` + 代理抓 `x.com/yihengxu_` `200` / 201,445 B，`og:title` = `Yiheng Xu (@yihengxu_) on X`、bio = `agents research @openai | computer use and more` ⇒ 双源；Ahmed Masry 主页仅有通用分享链接 `twitter.com/twitter`（非本人账号）、Shafiq Joty 未定位本人主页 ⇒ 记「未找到 X」，不猜）· 已发信 **202**（台账 #1–#202；本窗 **+1**：#202 Ahmed Masry 英文信；今日 **6/12**）· 实质回信仍 **8 封 / 7 位作者**（≈4.0%；IMAP 只读再核 INBOX **71**，与 12:00 持平；无新实质回信、无新退信；退信 **9**）。本轮 **+3**：Yiheng Xu（LayoutLM v1 一作；B 级 `charlesyihengxu@gmail.com`〔论文 PDF 首页单源〕；X `@yihengxu_` 双源；B 级 ⇒ 仅建档）· Shafiq Joty（NTU / Salesforce Research，ChartQA 资深作者；B 级 `srjoty@ntu.edu.sg`〔PDF 首页单源〕；本人主页未定位 ⇒ 仅建档）· Ahmed Masry（York University 博士生，ChartQA 一作；A 级 `ahmed.elmasry24653@gmail.com`〔本人主页 `mailto:` 明文 `200` / 21,865 B〕；X 未找到 ⇒ **已发信 #202**，英文）。
 >
@@ -6513,3 +6514,43 @@
 | X 账号 | **未找到 X**（无可核来源；🚫 不猜 handle） |
 | 状态 | **仅建档**（B 级旧地址 + 无本人主页 ⇒ 守「只发 A 级」，本轮不发信） |
 | 备注 | 语言=英文(判据=英语姓名族属 + 美国机构)。RLHF 第一作者；偏好学习与奖励建模，对 posttrain 的「偏好数据量 / 奖励模型口径」直接相关。 |
+
+
+### 465. Aviral Kumar
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Aviral Kumar（印度姓名族属 ⇒ 英文正文） |
+| 机构 | **Carnegie Mellon University**（CSD + MLD 助理教授；本人主页明文 `Hello! I am an Assistant Professor ... Carnegie Mellon University`；Ph.D. UC Berkeley 2023） |
+| 代表论文 | **Conservative Q-Learning for Offline Reinforcement Learning**（2020，B 轨 **#500**，arXiv `2006.04779`，**一作**；NeurIPS 2020） |
+| 邮箱 | **A 级** `aviralku@andrew.cmu.edu`（本人主页 <https://aviralkumar2907.github.io/> `HTTP 200` / 4,045 B，页内 `mailto:aviralku@andrew.cmu.edu` 明文；2026-11-30 当场复核；与论文 PDF 首页 `aviralk@berkeley.edu`〔2020 旧地址〕不同，取现机构新地址） |
+| 主页 | <https://aviralkumar2907.github.io/>（`200`） |
+| X 账号 | **未认定**（`x.com/Aviral_kumar` `200`／`og:title`=`Aviral Kumar (@Aviral_kumar) on X`，但 bio 无 CMU / RL 对齐、仅 6 followers ⇒ 不能确认是本人；`@aviralkumar2907` 404；🚫 不猜） |
+| 状态 | **已发信**（#205，英文 172 词，2026-11-30 00:0x） |
+| 备注 | 语言=英文(判据=印度姓名族属 + 美国机构；印地语不在需母语清单 ⇒ 英文兜底)。离线 RL / 保守价值下界；对 posttrain 的「历史轨迹离线 RL 稳定性」与 zhulong 的「离线训练必须在线复核」直接相关。 |
+
+### 466. Xiangning Chen
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xiangning Chen（华人姓名族属；中文名未核 ⇒ 正文按英文兜底或中文均可，本轮仅建档不发信） |
+| 机构 | **Google**（论文 2302.06675 时；现机构未核，不臆造） |
+| 代表论文 | **Symbolic Discovery of Optimization Algorithms（Lion）**（2023，B 轨 **#499**，arXiv `2302.06675`，**一作**；NeurIPS 2023） |
+| 邮箱 | **B 级** `xiangning@cs.ucla.edu`（论文 PDF 首页作者块明文 **单源**；⚠️ 论文内 UCLA 地址，时效存疑，送达率不可验证） |
+| 主页 | **未定位**（未找到本人当前个人主页；🚫 不臆造） |
+| X 账号 | **未找到 X**（无可核来源；🚫 不猜 handle） |
+| 状态 | **仅建档**（B 级旧地址 + 无本人主页 ⇒ 守「只发 A 级」，本轮不发信） |
+| 备注 | 语言=中文/英文待定（判据=华人姓名族属 + 美国机构；无 A 级地址不发）。优化器自动发现（Lion）；对 pretrain 的「优化器选择 / 显存与收敛」直接相关。 |
+
+### 467. Yangqing Jia（贾扬清）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yangqing Jia（贾扬清；华人姓名族属 ⇒ 中文） |
+| 机构 | **Intent Lab**（创始人 & CEO；X bio 2026 当前）；论文时 **Google**（GoogLeNet 作者，亦为 Caffe / ONNX / PyTorch 1.0 作者，前 Google Brain / Meta / Alibaba / Lepton AI / NVIDIA） |
+| 代表论文 | **Going Deeper with Convolutions（GoogLeNet / Inception）**（2014，B 轨 **#498**，arXiv `1409.4842`，第 3 作者；ILSVRC 2014） |
+| 邮箱 | **未公开**（未取得 A/B 级明文地址；🚫 不臆造） |
+| 主页 | GitHub <https://github.com/jiayq>（`200`）；个人主页 `yangqing.io` / `jiayq.github.io` 均不可达（`000` / `404`） |
+| X 账号 | **`@jiayq`**（`x.com/jiayq` `HTTP 200` / 193,799 B；`og:title`=`Yangqing Jia (@jiayq) / X`；bio=`Founder & CEO at Intent Lab. Built caffe, ONNX, PyTorch 1.0. Formerly Google Brain / Meta / Alibaba / Lepton AI / NVIDIA.` ⇒ 双源核验：姓名 + Caffe 身份与 GoogLeNet 作者一致） |
+| 状态 | **仅建档**（无公开邮箱 ⇒ 不发信；X 可跟踪） |
+| 备注 | 语言=中文(判据=华人姓名族属)。Caffe / GoogLeNet 作者；对 vision 的「视觉骨干架构史」与 data 的「视觉数据工具链」有参考价值。 |
