@@ -47,3 +47,30 @@
 ## 下轮选项
 1. 精挖 trace tool_results（p5_out.txt 182KB）取 LATCH05C/latqGSx1 完整 geom_sig → 建 L1 变体（port-map completeness + geom match checker，纯 stdlib + JSON fixture）。
 2. 或选更简单 L1-able 候选（fresh_C_r1592.tsv 余项：vmitm/amn6z/7ejqh/uvw7l 等）。
+
+---
+
+## r1610 补充：完整 geom_sig 实跑提取（DEBT 闭合）
+
+经 eda_flow open_session + ssh .75→hfeg0pkn004 scp messages.json(1.7MB/310msgs) → python 解析
+tool_results，取出真实 geom_sig（坐标 round 4 位，与上面 CROP/RENAMED 声明自洽）：
+
+**target LATCH05C**（trace HIT 3，DB readback）：
+- body: [0.0, -0.125, 0.75, 0.625]
+- pins: {CK:(0,0), D:(0,0.5), Q:(0.75,0.5), Qn:(0.75,0)}
+- dev_ellipses: [[0.125,-0.0312,0.1875,0.0312](CK/LatN clock bubble), [0.6562,-0.0312,0.7188,0.0312](Qn bubble)]
+- dev_lines (7): CK-lead / D-lead / body-frame(5点折线) / Qn-inner-bubble-lead / body-corner / Qn-outer-bubble-lead / Q-lead
+
+**reference latqGSx1**（trace HIT 9，ref census + ref dev_lines after crop）：
+- body: [0.0, -0.125, 0.75, 0.625]（同 target）
+- pins (census 8): {LatN:(0,0), Lat:(0,0.25), D:(0,0.5), vss:(0.25,-0.125), vcc:(0.25,0.625), vbp:(0.3313,0.625), vbn:(0.375,-0.125), Q:(0.75,0.5)}  —— **reference 无 Qn**
+- dev_ellipses: [[0.125,-0.0312,0.1875,0.0312]]（仅 LatN bubble；reference 无 Qn → 无第二个 bubble。从 target ellipses 与 census 推断，target 的 Qn bubble 是 target-only）
+- dev_lines (6): LatN-lead / Lat-lead(crop) / D-lead / body-frame / body-corner / Q-lead
+
+**gate 语义敲定**（pure stdlib 重构，faithful to r1b7_symcheck）：
+- assert_port_ownership(sig, rail_pins)：body 存在；rail pin 必须缺失；每个信号端口有 dev_line 顶点落在身上；触达 body 竖直边(x=body[0]/body[2])的 lead 端点必须落在端口上（ghost lead-out 检出）。
+- assert_geom_match(target, ref, crop_ports, renamed_ports)：port-map 完整性（ref 每个端口位置须在 crop/renamed 声明中）；body 匹配；rename 校验（target_name 在位 / ref_name!=target_name 时旧名须消失 / required_leads 存在 / rail target_name=None 时该位置 target 无 pin）；核心导线集比对——两侧各删 "bubble lead"（任一顶点落在 dev_ellipses 内的 polyline）+ reference 侧再删通向 crop 端口的 lead，剩余集合须相等。
+
+**Qn 处理**：reference 无 Qn，RENAMED 的 (0.75,0)→(Qn,Qn,[]) 是 same-name 声明（ref_name==target_name → 跳过"旧名消失"检查），target 的 Qn bubble leads 经 bubble-lead 豁免自动从核心集移除，故 target_core==ref_core 成立（验证：target_core={D-lead,body-frame,corner,Q-lead}==ref_core）。
+
+**交付**：EDA-Eval-DesignFlow-SymbolGeomPortChecker-001（cases/C/，L1，judge_layers [L0,L1]）。ref symcheck_ref.py + _data.py(真实坐标+8 负样本) + check.py(14 断言) + negative_selftest(8/8 CAUGHT) + solve.py。自验：ref check PASS / 3 假(空壳·always-True·geom-gutted)全 FAIL / SKIP_RUN=1 部署 leak 自检过 / harness-sim 端到端 PASS。DEBT 1→0。

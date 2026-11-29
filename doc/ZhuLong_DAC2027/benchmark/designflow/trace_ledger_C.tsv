@@ -1462,18 +1462,4 @@ gu7pf					case	CalibreOverlapArea-001	2026-11-28 09:01
 1795527169921_c4x0g.messages.json	ellawu	hfeg0plg83	25	physical_verify	parked		2026-11-29 20:39	analysis Q&A: why vert width only 0.042/0.062 (PG_W_084 gate-length bins); not produce
 1795766778445_wnj5t.messages.json	junweiw	hfeg0plg91	26	physical_verify	parked		2026-11-29 20:39	flow-driving: run commands.txt line-by-line in /proj path; needs real path, not produce
 1795525472296_4ji14.messages.json	ellawu	hfeg0plg83	21	physical_verify	case	EDA-Eval-DesignFlow-DrcDeckRuleProvenanceExtract-001	2026-11-29 21:03	DEFERRED produce-candidate: ellawu 梳理flow + g4.rule Calibre DRC deck; analysis-Q&A reframable to deck-flow-organizer script (like DrcRuleClassify/PowerNetSvrfGen); deepread next round
-1789536759753_dlx3f.messages.json	e0020134	hfhds201	416	layout_aether	parked		2026-11-29 21:21	interactive Aether-bridge Fast-Channel env-config (ping/env probe); L2 interactive, not produce
-1795593213103_jekw4.messages.json	legendd	hfeg0plg78	394	layout_aether	parked		2026-11-29 21:21	interactive layout-draw behavioral instruction (readonly schematic); L2 skill-dev, not produce
-1795585875152_0tn63.messages.json	eunicef	hfeg0pkn003	390	physical_verify	parked		2026-11-29 21:21	full inverter flow lib->sch->gds->DRC->LVS->SPF->postsim; flow-driving L2/L3 needs live Virtuoso+PDK, not self-contained
-1794830783269_mj3pw.messages.json	jzeng	hfeg0pkn005	263	physical_verify	parked		2026-11-29 21:21	DUP of 2p49w ViaPadIntersectGen-001 (same jzeng V4 pad @ 0.55um M4/M5 task); already a case
-1794806027794_tl50q.messages.json	zqzhan	hfeg0pkn005	268	physical_verify	parked		2026-11-29 21:21	B-domain sim (finesim NTDis=0 testbench for RasSim_2stepOcCtrl2); drc/pe/lvs kw from netlist ctx, core=sim -> B
-1795436437558_chbtr.messages.json	willl	hfeg0pkn004	257	pg_layout	parked		2026-11-29 21:21	sparse PEX flow path-only resume (BL_routing_cap.py); L2 PEX flow-driving, not clean produce
-1795749367280_sve6l.messages.json	jiashengz	hfeg0pkn004	255	layout_aether	parked		2026-11-29 21:21	pure analysis Q&A (understand ClkGating16T_AP_2 circuit AllOneN feedback); not produce
-1795696097688_kvmr7.messages.json	yinyus	hfeg0pfn134	351	layout_aether	parked		2026-11-29 21:30	L2 skill-flow: nicapblock-create skill invocation (CSV->batch nicap block cells in Aether), needs real Aether+PDK+libs, interactive workflow
-1795056449150_uvw7l.messages.json	laryu	hfeg0pkn002	274	layout_aether	parked		2026-11-29 21:30	env-config interactive: pullPin.py pycharm env check, not produce
-1795593706150_1kbtn.messages.json	michael1l	hfeg0pkn004	258	layout_aether	parked		2026-11-29 21:30	API Q&A: how script identifies net name, interactive pyAether Q&A not single-shot produce
-1794707679075_ivy3t	kenwang	hfeg0pkn004	59	physical_verify	case	EDA-Eval-DesignFlow-DrcDeckCodeDescAudit-001	2026-11-29 22:04	
-1794821814363_z90q7.messages.json	shunlinp	hfeg0pkn002	57	physical_verify	case	EDA-Eval-DesignFlow-SvdbSinglePointNetQuery-001	2026-11-29 22:41	
-1795430404537_45efd.messages.json	ziyuny	hfeg0pnd001	60	physical_verify	case	EDA-Eval-DesignFlow-WlAdjacentTableGen-001	2026-11-29 23:05	
-1795588134935_artn9.messages.json	jiashengz	hfeg0pkn004	362	physical_verify	parked		2026-11-30 01:53	L2.live 候选：R1b7/LATCH05C symbol 几何检查器(vs stdcells_ac/latqGSx1)；库主机专属(hfeg0pkn004)，.75 沙盒无 R1b7/stdcells_ac + ssh 直跑 pyAether 失败(py3.9 vs py3.7)；L1 变体需精挖 trace fixture，本轮预算不足；deepread 见 trace_deepreads/artn9_r1b7_symbol_geom_checker.md
-1795410189347_amn6z.messages.json	e0039786	hfeg0plg54	292	layout_virtuoso	case	EDA-Eval-DesignFlow-ParaInverterD4x8CircuitGen-001	2026-11-30 02:14	
+1795588134935_artn9	jiashengz	hfeg0pkn004	362	layout_aether	case	EDA-Eval-DesignFlow-SymbolGeomPortChecker-001	2026-11-30 02:46	
