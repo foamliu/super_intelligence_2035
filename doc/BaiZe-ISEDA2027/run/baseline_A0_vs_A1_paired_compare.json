@@ -1,6 +1,6 @@
 {
  "comparison": "A0_base_ragfix vs A1_qwen35_2b",
- "direction": "delta = A1 - A0 (positive => SFT improves Pass@1)",
+ "direction": "delta = A1 - A0 (positive => A1 improves Pass@1)",
  "protocol": "158 / Pass@1 / 2500s / single-trace / 5-run / -p 8 -n (frozen, same scale both arms)",
  "arms": {
   "A0_base_ragfix": {
@@ -34,7 +34,7 @@
   "wilcoxon_signed_rank": {
    "statistic": 21.0,
    "p_two_sided": 0.0,
-   "direction": "A1 - A0 (positive => SFT helps)"
+   "direction": "A1 - A0 (positive => A1 improves Pass@1)"
   },
   "paired_t_test": {
    "t": -15.3026,

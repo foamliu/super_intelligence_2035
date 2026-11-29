@@ -2,8 +2,10 @@
 # -*- coding: utf-8 -*-
 """Paired statistical comparison of two eval arms (baseline-nailed 令 §D Stage3).
 
-Quantifies the SFT delta (A1_sft - A0_base) on the SAME 158-task set with the
+Quantifies the paired delta (A1 - A0) on the SAME 158-task set with the
 SAME frozen protocol (158 / Pass@1 / 2500s / single-trace / 5-run / -p 8 -n).
+A0 = A0_base_ragfix (MiniCPM5-2B), A1 = Qwen3.5-2B (2026-11-28 定案: A5->A1);
+the script itself is arm-agnostic (reads whatever --a0/--a1 summaries are given).
 
 Reads two `baseline_<label>_5run_summary.json` files (produced by
 baize_posttrain_a0_finalize_5run.py). Each summary carries:
@@ -137,7 +139,7 @@ def compare(a0_path, a1_path):
             w = sp_stats.wilcoxon(a1_rates, a0_rates, zero_method="wilcox", alternative="two-sided")
             per_task_tests["wilcoxon_signed_rank"] = {"statistic": float(w.statistic),
                                                       "p_two_sided": round(float(w.pvalue), 6),
-                                                      "direction": "A1 - A0 (positive => SFT helps)"}
+                                                      "direction": "A1 - A0 (positive => A1 improves Pass@1)"}
         except Exception as e:
             per_task_tests["wilcoxon_signed_rank"] = {"error": str(e)}
         try:
@@ -177,7 +179,7 @@ def compare(a0_path, a1_path):
 
     return {
         "comparison": "%s vs %s" % (a0["label"], a1["label"]),
-        "direction": "delta = A1 - A0 (positive => SFT improves Pass@1)",
+        "direction": "delta = A1 - A0 (positive => A1 improves Pass@1)",
         "protocol": "158 / Pass@1 / 2500s / single-trace / 5-run / -p 8 -n (frozen, same scale both arms)",
         "arms": {
             a0["label"]: {"n_runs": n0, "mean_pass_rate": round(mean0, 6) if mean0 is not None else None,
@@ -239,7 +241,7 @@ def selftest():
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--a0", default="baseline_A0_base_5run_summary.json", help="A0 (base) 5run summary json")
-    ap.add_argument("--a1", default="baseline_A1_sft_5run_summary.json", help="A1 (SFT) 5run summary json")
+    ap.add_argument("--a1", default="baseline_A1_sft_5run_summary.json", help="A1 (challenger arm, e.g. A1_qwen35_2b) 5run summary json")
     ap.add_argument("--out", default="baseline_A0_vs_A1_paired_compare.json")
     ap.add_argument("--selftest", action="store_true")
     args = ap.parse_args()
