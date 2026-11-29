@@ -1,22 +1,22 @@
 WAITING: 0
 
-> 🔧 **心跳 · 2026-11-29 10:02 · #3652 · S2 长跑监控（只读）· iter=357,210/700,000 (51.03%) · step avg≈6.93s ✅(≤7.4s) · loss avg≈1.510（stable）· 0NaN · 0skip · 16×GPU 97-100% · S2 blend active**：
-> - **训练健康**：.29 pretrain_launcher PID 78322 活跃(uptime~14.0h·etimes~50357s·stat=Rl) · autoqueue daemon PID 1952828 活跃(uptime~9.8h·stat=Ss·idle) · .12 SSH确认8×GPU 97-100% · DDP 同步正常。自 Nov28 20:00 起跑（config E: nw=2+no_mmap），已稳定运行 ~14.0h / ~7,210 步。日志 `/tmp/baize_s1_baize2b_worker.log`（.29 rank1）。
-> - **吞吐**：step 6889–6980ms（last20 逐条），avg≈6930ms ≈ 6.93s ✅ · 吞吐 256×16384/6.93 ≈ 606K tok/s。
-> - **Loss**：1.491–1.530（last20），avg≈1.510（stable·较 #3651 -0.002·属正常波动）· grad norm last20 0.073–0.092（全在基线区间·无 spike）· LR 恒定 1.0e-3。
-> - **NaN/skip**：全日志 0 NaN / 0 skip ✅。
-> - **GPU**：.29 8×97-100% 73.7-74.1GB ✅ · .12 8×97-100% 73.8-74.6GB ✅（SSH 确认 DDP sync 正常）。
-> - **内存**：.29 RAM avail 1005G swap 7/7G(97%·si/so=0·vmstat实测) · .12 RAM avail 968G swap 1/7G(19%·si/so=0·vmstat实测) · 无 OOM。load .29≈24.5 .12≈23.5（正常）。
-> - **grad norm spike history**：158.748@350420(warmup·one-time·recovered✅) · 250.689@356500(post-warmup·recovered immediately·next step=0.099·loss stable·已记 #3641/#3642) · 0.272@356660(micro·normal) · all benign ✅。
+> 🔧 **心跳 · 2026-11-29 10:11 · #3653 · S2 长跑监控（只读）· iter=357,280/700,000 (51.04%) · step avg≈6.93s ✅(≤7.4s) · loss avg≈1.511（stable）· 0NaN · 0skip · 16×GPU 97-100% · S2 blend active**：
+> - **训练健康**：.29 pretrain_launcher PID 78322 活跃(uptime~14.1h·etimes~50895s·stat=Sl) · autoqueue daemon PID 1952828 活跃(uptime~9.9h·stat=Ss·idle) · .12 SSH确认8×GPU 98-100% · DDP 同步正常。自 Nov28 20:00 起跑（config E: nw=2+no_mmap），已稳定运行 ~14.1h / ~7,280 步。日志 `/tmp/baize_s1_baize2b_worker.log`（.29 rank1）。
+> - **吞吐**：step 6889–6960ms（last20 逐条），avg≈6925ms ≈ 6.93s ✅ · 吞吐 256×16384/6.93 ≈ 606K tok/s。
+> - **Loss**：1.499–1.529（last20），avg≈1.511（stable·较 #3652 +0.001·属正常波动）· grad norm last20 0.075–0.148（0.148@357240 micro spike·recovered next step=0.087✅·全在基线区间）· LR 恒定 1.0e-3。
+> - **NaN/skip**：全日志 0 NaN / 0 skip ✅（grep 确认）。
+> - **GPU**：.29 8×97-100% 73.7-74.1GB 57-65°C ✅ · .12 8×98-100% 73.8-74.6GB 57-65°C ✅（SSH 确认 DDP sync 正常）。
+> - **内存**：.29 RAM avail 1003G swap 7/8G(97%·si/so=0·vmstat实测) · .12 RAM avail 968G swap 1/8G(19%·si/so=0·vmstat实测) · 无 OOM。load .29≈18 .12≈24.4（正常）。
+> - **grad norm spike history**：158.748@350420(warmup·one-time·recovered✅) · 250.689@356500(post-warmup·recovered immediately·next step=0.099·loss stable·已记 #3641/#3642) · 0.272@356660(micro·normal) · 0.148@357240(micro·recovered✅) · all benign ✅。
 > - **S2 blend**：BLEND_TSV=blend_s2_preblend.tsv ✅ · shim applied ✅。
-> - **⚠️ cursor offsets 未启用**：`BLEND_CURSOR_OFFSETS_JSON=` (空) on both nodes → 共享源从头重读，与 S1 (0–350k) 可能重叠。影响~1.03%（7,210步/700k）。观察项，不重启（用户令「绝不退回 S1」）。
-> - **L1 eval**：340k=60.13% · 350k=58.25%（S2首点·-1.88pp·待 360k 确认趋势）· 350k 逐集：arc_c↓5pp boolq↓10pp piqa↓3pp arc_e↑5pp wg↑1pp（limit=100·单集噪声大）· results.json 落盘 ✅（nemo_experiments/baize2b/lm_eval_results/gguf_iter_350000_fixed_8set/）· daemon PID 1952828 alive(idle·sleep 300s) · eval_next=360k (ETA≈15:24) · 10k cadence ✅ · 无活跃 eval。
-> - **ckpt**：latest=iter_0356000（saved 07:43✅）· next save=358000 ETA≈11:34（save-interval=2000·~790步·~1.5h）。
-> - **git**：`git fetch origin` + `git merge origin/main` → Already up to date · 无新 pretrain 运维令。
-> - **ops inbox**：RUN_ID 303(双节点内存快照·只读) + 304(relay自检·只读) · 均为 ops 级监控 · 无新 pretrain 运维令。
+> - **⚠️ cursor offsets 未启用**：`BLEND_CURSOR_OFFSETS_JSON=` (空) on both nodes → 共享源从头重读，与 S1 (0–350k) 可能重叠。影响~1.04%（7,280步/700k）。观察项，不重启（用户令「绝不退回 S1」）。
+> - **L1 eval**：340k=60.13% · 350k=58.25%（S2首点·-1.88pp·待 360k 确认趋势）· results.json 落盘 ✅ · daemon PID 1952828 alive(idle·sleep 300s) · eval_next=360k (ETA≈15:24) · 10k cadence ✅ · 无活跃 eval。
+> - **ckpt**：latest=iter_0356000（saved 07:43✅）· next save=358000 ETA≈11:34（save-interval=2000·~720步·~1.4h）。
+> - **git**：`git fetch origin` → Already up to date · 无新 pretrain 运维令。
+> - **ops inbox**：RUN_ID 303(双节点内存快照·只读) + 304(relay自检·只读) · .last_run_id=304 · 均为 ops 级监控 · 无新 pretrain 运维令。
 > - **research 日报 11-29**：MoLT 架构探索建议（参考性·非可执行）· 无新可执行项。
 > - **体积**：MEMORY≈17.0KB ✅ · TASK≈30.4KB ✅（均 ≤32KB）。
-> - **结论**：S2 训练健康，继续只读监控。距 #3651（09:57）~5min，iter+50（357160→357210）。所有指标稳定无异常。下一个里程碑：358k ckpt落盘(~11:34)→360k ckpt→L1 eval（ETA~15:24）· 关注 340k→350k→360k eval 趋势（340k=60.13%→350k=58.25%，待 360k 判定是噪声还是 S2 blend 效应）。
+> - **结论**：S2 训练健康，继续只读监控。距 #3652（10:02）~9min，iter+70（357210→357280）。所有指标稳定无异常。下一个里程碑：358k ckpt落盘(~11:34)→360k ckpt→L1 eval（ETA~15:24）· 关注 340k→350k→360k eval 趋势（340k=60.13%→350k=58.25%，待 360k 判定是噪声还是 S2 blend 效应）。
 
 > 🔴 **内存清理巡检 · 2026-11-28 23:0x · #3605 · 用户令（19:0x 查两机内存+清理）**
 >
