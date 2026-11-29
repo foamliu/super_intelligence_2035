@@ -905,3 +905,4 @@ wf513					parked		2026-11-28 05:01	DUP-entry (short-id); superseded by full-id l
 1795661216505_pm7ev	dechaoc	hfhds201	450	digital	parked		2026-11-29 14:34	deepread r1697: exploratory Q&A (SV include-chain feasibility + fs_rise_t timing-mismatch diagnosis), no user-requested deliverable artifact -> not a design_flow case
 1795488471189_f6h3o.messages.json	e0046913	hfeg0plg90	114	verification	case	EDA-Eval-DesignFlow-CxDPStaCreator-001	2026-11-29 15:11	
 1795656414254_sytbv	jackliu	hfeg0plg95	131	verification	case	EDA-Eval-DesignFlow-VsimNetlistOrderFix-001	2026-11-29 15:52	
+1795660595964_ea207	lorikx	hfeg0pkn004	57	digital	claimed		2026-11-29 16:09	
