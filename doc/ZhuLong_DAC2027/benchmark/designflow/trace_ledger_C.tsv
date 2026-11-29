@@ -1469,3 +1469,6 @@ gu7pf					case	CalibreOverlapArea-001	2026-11-28 09:01
 1794806027794_tl50q.messages.json	zqzhan	hfeg0pkn005	268	physical_verify	parked		2026-11-29 21:21	B-domain sim (finesim NTDis=0 testbench for RasSim_2stepOcCtrl2); drc/pe/lvs kw from netlist ctx, core=sim -> B
 1795436437558_chbtr.messages.json	willl	hfeg0pkn004	257	pg_layout	parked		2026-11-29 21:21	sparse PEX flow path-only resume (BL_routing_cap.py); L2 PEX flow-driving, not clean produce
 1795749367280_sve6l.messages.json	jiashengz	hfeg0pkn004	255	layout_aether	parked		2026-11-29 21:21	pure analysis Q&A (understand ClkGating16T_AP_2 circuit AllOneN feedback); not produce
+1795696097688_kvmr7.messages.json	yinyus	hfeg0pfn134	351	layout_aether	parked		2026-11-29 21:30	L2 skill-flow: nicapblock-create skill invocation (CSV->batch nicap block cells in Aether), needs real Aether+PDK+libs, interactive workflow
+1795056449150_uvw7l.messages.json	laryu	hfeg0pkn002	274	layout_aether	parked		2026-11-29 21:30	env-config interactive: pullPin.py pycharm env check, not produce
+1795593706150_1kbtn.messages.json	michael1l	hfeg0pkn004	258	layout_aether	parked		2026-11-29 21:30	API Q&A: how script identifies net name, interactive pyAether Q&A not single-shot produce
