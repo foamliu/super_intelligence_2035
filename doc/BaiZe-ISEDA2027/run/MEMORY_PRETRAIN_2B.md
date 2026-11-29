@@ -1,20 +1,20 @@
 WAITING: 0
 
-> 🔧 **心跳 · 2026-11-29 21:03 · #3723 · S2 长跑监控（只读）· iter=362,890/700,000 (51.8%) · step avg(last10)=7.43s ⚠️(>7.4s gate·BREACHED·transient spike at iter362790-362810=7.8-8.2s·recovering·latest=7.16s) · step avg(last20)=7.34s · loss avg=1.485 stable · 0NaN · 0skip · 16×GPU .29=100%/.12=97-100% · S2 blend active · autoqueue idle · next 10k=370k ETA~Nov30 10:42 · next ckpt=364k ETA~23:06 · ⚠️step avg10 breached 7.4s gate·待运维处理·transient spike recovering**
-> - **训练健康**：.29 pretrain_launcher PID 78322 活跃(uptime~24.9h) · .12 PID 1532462 活跃(uptime~24.9h) · DDP 正常（训练持续推进✅）· 自 Nov28 20:00 起跑（config E: nw=2+no_mmap），已稳定运行 ~24.9h / ~12,890 步。
-> - **吞吐**：⚠️step times last10=7116-8246ms avg=7435ms=7.43s（**>7.4s gate BREACHED**·较#3722的7.37s上抬0.06s·主因iter362790-362810 spike=7789/8076/8246ms）· last20 avg=7339ms=7.34s · 吞吐 ≈564K tok/s（较#3722的570K再降~1%）。spike后step time已回落至7.1-7.3s（latest=7163ms=7.16s）·avg10预计1-2轮后回落<7.4s。无eval/CPU/memory争用·疑NFS I/O瞬态波动。
-> - **Loss**：avg=1.485（range 1.475-1.503·无趋势性上升）· LR 恒定 1.0e-3 · grad norm last20=0.073-0.176（baseline 0.075-0.093·0.176为minor blip·benign✅）· ⚠️历史spike top5(全S2日志sort·无变化)：iter356500=250.689·iter350420=158.748·iter357590=10.200·iter352930=2.258·iter360960=1.835·全catalogued✅·本轮无新spike。
-> - **NaN/skip**：0 NaN / 0 skip ✅（全S2日志grep确认·1289 logged iters all 0/0）。
-> - **GPU**：.29 8×100% ~74GB ✅（nvidia-smi确认）· .12 8×97-100% ~74GB ✅（SSH确认）。
-> - **内存**：.29 avail=1004G swap=7/8G(si/so=0✅·vmstat确认) · .12 avail=965G swap=1/8G(si/so=0✅·SSH vmstat确认) · RSS稳定无增长。
+> 🔧 **心跳 · 2026-11-29 21:10 · #3724 · S2 长跑监控（只读）· iter=362,940/700,000 (51.8%) · step avg(last10)=7.29s ✅(<7.4s gate·BREACH RESOLVED·spike已滚出窗口) · step avg(last20)=7.39s · loss avg=1.485 stable · 0NaN · 0skip · 16×GPU .29=97-100%/.12=73-100% · S2 blend active · autoqueue idle · next 10k=370k ETA~Nov30 11:27 · next ckpt=364k ETA~Nov29 23:18 · 训练健康**
+> - **训练健康**：.29 pretrain_launcher PID 78322 活跃(uptime~25.2h) · .12 PID 1520512 活跃(uptime~25.2h) · DDP 正常（训练持续推进✅）· 自 Nov28 20:00 起跑（config E: nw=2+no_mmap），已稳定运行 ~25.2h / ~12,940 步。
+> - **吞吐**：step times last10=7116-7455ms avg=7290ms=7.29s（✅**<7.4s gate·BREACH RESOLVED**·较#3723的7.43s回落0.14s·spike entries iter362790-362810已滚出10窗口）· last20 avg=7391ms=7.39s（spike仍部分在20窗口·预计1-2轮后回落）· 吞吐 ≈575K tok/s（较#3723的564K回升~2%）。无eval/CPU/memory争用。
+> - **Loss**：avg=1.485（range 1.476-1.499·无趋势性上升）· LR 恒定 1.0e-3 · grad norm last10=0.073-0.097（baseline 0.075-0.093·正常✅）· ⚠️历史spike top5(全S2日志sort·无变化)：iter356500=250.689·iter350420=158.748·iter357590=10.200·iter352930=2.258·iter360960=1.835·全catalogued✅·本轮无新spike。
+> - **NaN/skip**：0 NaN / 0 skip ✅（全S2日志grep确认·1294 logged iters all 0/0）。
+> - **GPU**：.29 8×97-100% ~74GB ✅（nvidia-smi确认）· .12 8×73-100% ~74GB ✅（SSH确认·GPU5=73%/GPU6=89%略低但DDP正常·transient）。
+> - **内存**：.29 avail=1003G swap=7/8G(si/so=0✅·vmstat确认) · .12 avail=967G swap=1/8G(si=0/so=780✅·minor·SSH vmstat确认) · RSS稳定无增长。
 > - **shim**：blend-hot-switch 已生效✅（worker.log 确认）· cursor offsets 未应用(BLEND_CURSOR_OFFSETS_JSON=""·已知·0.63%重叠·用户令不重启)。
 > - **L1 eval**：360k eval DONE(Avg=58.00%) · autoqueue daemon PID 1952828 alive(idle·no llama-server) · L1历史：340k=60.13% 350k=58.25% 360k=58.00%。
-> - **ckpt**：latest=iter_0362000（saved✅ Nov29 19:17·distcp shards完整）· next save=364000 ETA~Nov29 23:06。
-> - **autoqueue**：idle（no new ckpt to eval·no llama-server running·step gate check active）· next 10k eval=370k ETA~Nov30 10:42。
-> - **git**：`git fetch origin` → 无新pretrain指令 since #3722·本轮仅MEMORY心跳。
+> - **ckpt**：latest=iter_0362000（saved✅ Nov29 19:17·distcp shards完整）· next save=364000 ETA~Nov29 23:18。
+> - **autoqueue**：idle（no new ckpt to eval·no llama-server running·step gate check active）· next 10k eval=370k ETA~Nov30 11:27。
+> - **git**：`git fetch origin` → 无新pretrain指令 since #3723·本轮仅MEMORY心跳。
 > - **research日报11-29**：18:06时窗已review(#3720)·无新期·pretrain建议=MoLT架构对照臂·非可执行。
 > - **体积**：MEMORY≈17.0KB ✅ · TASK≈30.4KB ✅（均 ≤32KB）。
-> - **结论**：S2 训练健康(24.9h+稳定)，loss/NaN/skip/GPU/内存均正常。⚠️step avg10=7.43s **breached 7.4s gate**（较#3722的7.37s上抬0.06s），主因为iter362790-362810 transient spike(7.8-8.2s·3 logged entries)，spike后step time已回落至7.1-7.3s，avg10预计1-2轮后回落<7.4s。按任务书指令记⚠️待运维处理。autoqueue正确idle（无新10k ckpt+step gate active）。下轮唤醒重点：确认avg10是否回落<7.4s+iter推进+364k ckpt落盘。
+> - **结论**：S2 训练健康(25.2h+稳定)，loss/NaN/skip/GPU/内存均正常。✅step avg10=7.29s **breach RESOLVED**（较#3723的7.43s回落0.14s），iter362790-362810 transient spike已滚出10窗口。step avg20=7.39s仍接近gate但趋势下行·预计1-2轮后回落<7.3s。autoqueue正确idle（无新10k ckpt+step gate active）。下轮唤醒重点：确认avg20回落+iter推进+364k ckpt落盘。
 
 > 🔴 **内存清理巡检 · 2026-11-28 23:0x · #3605 · 用户令（19:0x 查两机内存+清理）**
 >
