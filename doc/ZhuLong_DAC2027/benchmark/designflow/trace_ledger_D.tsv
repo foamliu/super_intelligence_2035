@@ -2146,3 +2146,4 @@ ywyc1					case	EDA-Eval-DesignFlow-HybridConnPathRepairProduce-001	2026-11-28 21
 1794968719744_90j7n	e0025768	hfeg0pnd001	25	schematic_netlist	parked		2026-11-29 09:31	r1701 false-positive: not a produce task (see deepread note); D-keyword counts from read/explain, not generation
 1795832692529_c4c4w.messages.json	tongfanl	hfeg0pkn005	40	schematic_netlist	claimed		2026-11-29 09:41	
 c4c4w					case	EDA-Eval-DesignFlow-AgingAuditProduce-001	2026-11-29 10:05	
+1792717553022_nf7ba	wellesc	hfeg0pkn004	33	schematic_netlist	parked		2026-11-29 10:34	dup-of-uz2b6-pipeline: wellesc verilog_lib_trans_v1 (older version of r1700 uz2b6 v3copy); same SPICE->Verilog stdcell conversion pipeline, same DUPIDN/mid declaration normalization angle; not distinct enough for standalone case
