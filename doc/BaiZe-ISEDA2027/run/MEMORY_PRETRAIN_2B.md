@@ -1,18 +1,18 @@
 WAITING: 0
 
-> 🔧 **心跳 · 2026-11-29 19:21 · #3713 · S2 长跑监控（只读）· iter=362,030/700,000 (51.7%) · step avg(last10)=6.95s ✅(≤7.4s) · loss avg=1.489 stable · 0NaN · 0skip · 16×GPU .29=97-100%/.12=100% both nodes · S2 blend active · autoqueue idle · next 10k=370k ETA~Nov30 10:45 · next ckpt=364k ETA~23:08 · 本轮无新grad norm spike**
-> - **训练健康**：.29 pretrain_launcher PID 78322 活跃(uptime~23.3h·etimes=83884s) · .12 torchrun PID 1520512 活跃(uptime~23.4h·SSH确认·master_addr=.12:29581) · DDP 正常（双节点同步✅）· 自 Nov28 20:00 起跑（config E: nw=2+no_mmap），已稳定运行 ~23.4h / ~12,030 步。
-> - **吞吐**：step times last10=6886-7036ms avg=6946ms=6.95s ✅ · 吞吐 ≈605K tok/s。
-> - **Loss**：avg=1.489（range 1.476-1.506·无趋势性上升）· LR 恒定 1.0e-3 · grad norm last10=0.076-0.351（baseline 0.08-0.10·0.234/0.351 at iter362000/362010 post-ckpt·benign✅）· ⚠️历史spike top5(全S2日志sort·无变化)：iter356500=250.689(稳态·benign)·iter350420=158.748(warmup·正常)·iter357590=10.200(稳态·benign)·iter352930=2.258(post-warmup·recovered)·iter360960=1.835(benign)·全catalogued✅·本轮无新spike。
-> - **NaN/skip**：0 NaN / 0 skip ✅（全S2日志grep确认·1203 logged iters all 0/0）。
-> - **GPU**：.29 8×97-100% ~74GB ✅ · .12 8×100% ~74GB ✅（SSH确认DDP同步✅）。
-> - **内存**：.29 avail=1003G swap=7/8G(si/so=0✅·vmstat确认) · .12 avail=966G swap=1/8G si/so=0✅。
-> - **shim**：双节点确认✅ — .29 worker.log 有 `[blend-hot-switch] Bridge compat shim applied` · cursor offsets 未应用(BLEND_CURSOR_OFFSETS_JSON=""·已知·0.63%重叠·用户令不重启)。
-> - **L1 eval**：360k eval DONE(Avg=58.00%·results.json dated Nov29 16:43) · autoqueue daemon PID 1952828 alive(idle·sleep 300s·last check 19:19:33) · L1历史：340k=60.13% 350k=58.25% 360k=58.00%（S1→S2 -2.13pp·350k→360k flat确认噪声）。
-> - **ckpt**：latest=iter_0362000（saved✅ Nov29 19:17）· next save=364000 ETA~Nov29 23:08（save-interval=2000·~1970步×6.95s）。
-> - **autoqueue**：idle（no new ckpt to eval·log确认19:19:33 still sleeping）· next 10k eval=370k ETA~Nov30 10:45（~15.4h·7,970步×6.95s）。
-> - **git**：`git fetch origin` → up to date·无新commit·无新pretrain指令·本轮仅MEMORY心跳。
-> - **research日报11-29**：18:00时窗已review·pretrain建议=MoLT架构对照臂(循环层数×KV共享)·非可执行(训练中无空闲GPU·不改主线配方)·与#3707同结论。
+> 🔧 **心跳 · 2026-11-29 19:30 · #3714 · S2 长跑监控（只读）· iter=362,090/700,000 (51.7%) · step avg(last10)=6.92s ✅(≤7.4s) · loss avg=1.491 stable · 0NaN · 0skip · 16×GPU .29=97-100% · S2 blend active · autoqueue idle · next 10k=370k ETA~Nov30 10:40 · next ckpt=364k ETA~23:08 · 本轮无新grad norm spike**
+> - **训练健康**：.29 pretrain_launcher PID 78322 活跃(uptime~23.4h·etimes=84252s) · DDP 正常（训练持续推进✅）· 自 Nov28 20:00 起跑（config E: nw=2+no_mmap），已稳定运行 ~23.4h / ~12,090 步。
+> - **吞吐**：step times last10=6885-6970ms avg=6919ms=6.92s ✅ · 吞吐 ≈607K tok/s。
+> - **Loss**：avg=1.491（range 1.481-1.500·无趋势性上升）· LR 恒定 1.0e-3 · grad norm last10=0.077-0.351（baseline 0.077-0.089·0.234/0.351 at iter362000/362010 post-ckpt·benign✅）· ⚠️历史spike top5(全S2日志sort·无变化)：iter356500=250.689(稳态·benign)·iter350420=158.748(warmup·正常)·iter357590=10.200(稳态·benign)·iter352930=2.258(post-warmup·recovered)·iter360960=1.835(benign)·全catalogued✅·本轮无新spike。
+> - **NaN/skip**：0 NaN / 0 skip ✅（全S2日志grep确认·1210 logged iters all 0/0）。
+> - **GPU**：.29 8×97-100% ~74GB ✅（nvidia-smi确认）。
+> - **内存**：.29 avail=1003G swap=7/8G(si/so=0✅·vmstat确认) · load=27.06/27.54/27.57（正常✅）。
+> - **shim**：blend-hot-switch 已生效✅（worker.log 确认）· cursor offsets 未应用(BLEND_CURSOR_OFFSETS_JSON=""·已知·0.63%重叠·用户令不重启)。
+> - **L1 eval**：360k eval DONE(Avg=58.00%·results.json dated Nov29 16:43) · autoqueue daemon PID 1952828 alive(idle·sleep 300s·last check 19:29:34) · L1历史：340k=60.13% 350k=58.25% 360k=58.00%（S1→S2 -2.13pp·350k→360k flat确认噪声）。
+> - **ckpt**：latest=iter_0362000（saved✅ Nov29 19:17·4.2G·distcp shards完整）· next save=364000 ETA~Nov29 23:08（save-interval=2000·~1910步×6.92s）。
+> - **autoqueue**：idle（no new ckpt to eval·log确认19:29:34 still sleeping）· next 10k eval=370k ETA~Nov30 10:40（~15.2h·7910步×6.92s）。
+> - **git**：`git fetch origin` → 2 new designflow commits·无新pretrain指令·本轮仅MEMORY心跳。
+> - **research日报11-29**：18:00时窗已review·pretrain建议=MoLT架构对照臂(循环层数×KV共享)·非可执行(训练中无空闲GPU·不改主线配方)·与#3713同结论。
 > - **体积**：MEMORY≈16.4KB ✅ · TASK≈29.7KB ✅（均 ≤32KB）。
 > - **结论**：S2 训练健康(23.4h+稳定)，所有指标正常。362k ckpt已落盘。本轮无新grad norm spike。autoqueue idle等待370k。下轮唤醒检查iter推进+364k ckpt落盘。
 
