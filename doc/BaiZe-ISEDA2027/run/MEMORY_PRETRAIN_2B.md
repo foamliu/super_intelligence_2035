@@ -1,19 +1,19 @@
 WAITING: 0
 
-> 🔧 **心跳 · 2026-11-29 16:08 · #3691 · S2 长跑监控（只读）· iter=360,360/700,000 (51.5%) · step avg(last12)=6.94s ✅(≤7.4s) · loss avg=1.494 stable · 0NaN · 0skip · 16×GPU 96-100% · S2 blend active · **360k L1 eval STILL RUNNING (~40min·eval不影响训练吞吐)** · eval_running=360k **：
-> - **训练健康**：.29 pretrain_launcher PID 78322 活跃(uptime~20h·stat=Sl) · DDP 正常（双节点同步✅SSH确认.12）· 自 Nov28 20:00 起跑（config E: nw=2+no_mmap），已稳定运行 ~20h / ~10,360+ 步。
-> - **吞吐**：step times last12=6907-7025ms avg=6.94s ✅ · TFLOP~1040-1051/GPU ✅ · 吞吐 ≈605K tok/s。**eval前后step对比**：eval前~6.93s → eval中~6.94s（Δ≈0·eval不影响训练✅）。
-> - **Loss**：avg=1.4940（range 1.474-1.507·无趋势性上升）· LR 恒定 1.0e-3 · grad norm 0.076-0.106（baseline 0.08-0.10·全正常✅）。
+> 🔧 **心跳 · 2026-11-29 16:15 · #3692 · S2 长跑监控（只读）· iter=360,420/700,000 (51.5%) · step avg(last12)=6.94s ✅(≤7.4s) · loss avg=1.494 stable · 0NaN · 0skip · 16×GPU 97-100% · S2 blend active · **360k L1 eval STILL RUNNING (~47min·confirmed active via netstat+IO·eval不影响训练吞吐)** · eval_running=360k **：
+> - **训练健康**：.29 pretrain_launcher PID 78322 活跃(uptime~20.2h·stat=Sl) · DDP 正常（双节点同步✅SSH确认.12 8×97-100%）· 自 Nov28 20:00 起跑（config E: nw=2+no_mmap），已稳定运行 ~20.2h / ~10,420+ 步。
+> - **吞吐**：step times last12=6906-7025ms avg=6942ms=6.94s ✅ · TFLOP~1040-1051/GPU ✅ · 吞吐 ≈605K tok/s。**eval前后step对比**：eval前~6.93s → eval中~6.94s（Δ≈0·eval不影响训练✅）。
+> - **Loss**：avg=1.4940（range 1.474-1.507·无趋势性上升）· LR 恒定 1.0e-3 · grad norm 0.075-0.106（baseline 0.08-0.10·全正常✅·360180有一次0.259突跳但立即恢复）。
 > - **NaN/skip**：0 NaN / 0 skip ✅（全日志验证）。
-> - **GPU**：.29 8×97-100% ~74GB 56-64°C ✅ · .12 8×96-100% ~74GB 57-65°C ✅（SSH确认DDP同步✅）。
-> - **内存**：.29 avail=989G swap=7.0/8G(97%·si/so=0✅) load=29.51 · .12 avail=967G swap=1.0/8G(19%✅) load=24.59。
-> - **360k L1 eval**：autoqueue daemon PID 1952828 alive · eval started 15:28:32 · llama-server(PID 2287141 -t4 nice19 port 8201) + lm_eval(PID 2305062 State=S VmRSS=995MB 8集 limit=100 并行2 bs32) 运行中~40min · results目录仍空(results.json未写入) · **eval耗时远超通常5-10min**（因llama-server nice19+4线程与16个DataLoader worker争CPU）· **但训练step不受影响✅**(6.94s vs 无eval时6.93s) · autoqueue将在eval完成后自动生成report+kill server+清GGUF。
+> - **GPU**：.29 8×97-100% ~74GB 57-65°C ✅ · .12 8×97-100% ~74GB 56-65°C ✅（SSH确认DDP同步✅）。
+> - **内存**：.29 avail=989G swap=7.0/8G(97%·si/so=0✅) load=34.5 · .12 avail=963G swap=1.0/8G(19%✅) load=22.4。
+> - **360k L1 eval**：autoqueue daemon PID 1952828 alive · eval started 15:28:32 · llama-server(PID 2287141 -t4 nice19 port 8201) + lm_eval(PID 2305062 State=S VmRSS=995MB 16线程) 运行中~47min · **确认活跃**：ss见2条ESTAB连接(127.0.0.1:8201 parallel=2)+1条CLOSE-WAIT(已完成)·llama-server IO rchar=10.5MB wchar=10.9MB syscw=292K · results目录仍空(results.json未写入) · **eval耗时远超通常5-10min**（因llama-server nice19+4线程与16个DataLoader worker争CPU·load=34.5）· **但训练step不受影响✅**(6.94s vs 无eval时6.93s) · autoqueue将在eval完成后自动生成report+kill server+清GGUF。
 > - **L1 eval 历史**：340k=60.13% · 350k=58.25%（S2首点·-1.88pp·主跌boolq-10pp+arc_c-5pp·limit=100高方差）· **360k待出**（判定350k跌是噪声还是S2 blend效应的关键点）。
 > - **ckpt**：latest=iter_0360000（saved 15:25✅）· next save=362000 ETA~19:15（save-interval=2000）。
 > - **git**：`git fetch origin` → no new pretrain directives · `git log origin/main` 最新=zhulong/designflow commits。
-> - **research日报11-29**：MoLT(Looped Transformer)架构探索参考·非可执行·不改主线配方。
-> - **体积**：MEMORY≈16.6KB ✅ · TASK≈30.4KB ✅（均 ≤32KB）。
-> - **结论**：S2 训练健康(20h+稳定)，360k L1 eval仍在运行(~40min·CPU争抢致慢但不影响训练)。autoqueue daemon将自动完成eval+report+cleanup。下轮唤醒检查360k results+report。下一个10k边界=370k（ETA~5h）。
+> - **research日报11-29**：MoLT(Looped Transformer)架构探索参考·非可执行·不改主线配方。（已在#3691确认·下次18:00更新）
+> - **体积**：MEMORY≈16.7KB ✅ · TASK≈30.4KB ✅（均 ≤32KB）。
+> - **结论**：S2 训练健康(20.2h+稳定)，360k L1 eval仍在运行(~47min·CPU争抢致慢但不影响训练·已确认活跃via netstat+IO)。autoqueue daemon将自动完成eval+report+cleanup。下轮唤醒检查360k results+report。下一个10k边界=370k（ETA~5h）。
 
 > 🔴 **内存清理巡检 · 2026-11-28 23:0x · #3605 · 用户令（19:0x 查两机内存+清理）**
 >
