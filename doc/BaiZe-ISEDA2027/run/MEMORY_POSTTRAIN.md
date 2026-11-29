@@ -6,6 +6,14 @@
 WAITING: 1
 
 
+> 📦 **wake883（2026-11-29 15:0x · 口径矛盾收口复核 + 修正 paired-compare 残留 SFT 标签 · 2026-11-28 09:0x 令交付物终验）**：
+> - **口径矛盾排查件复核**：`reports/report_posttrain_a0a1_caliber_contradiction_audit_zh.html`（29557B）在位且完整（§二 T1-T8 任务书 / §三 M1-M8 MEMORY / §四 命名专表 / §六 待运维改正项 / §九 N1-N6）。MEMORY 口径与 09:0x 定案一致（A0=A0_base_ragfix 45.06%±3.89% has-RAG / A1=Qwen3.5-2B 同口径唯一差=模型 / A1sft=旧 SFT 不再采用）。
+> - **修正交付物残留命名矛盾**：`baseline_A0_vs_A1_paired_compare.json` 的 `direction` 字段仍写「positive => SFT improves/helps Pass@1」（旧 A1=SFT 命名残留，与定案 A1=Qwen3.5-2B 矛盾）。已修源 `baize_posttrain_arm_paired_compare.py`（L140/L180 direction + docstring + argparse help）并重生成 JSON；**统计量逐位不变**（Δ=-0.4291 / McNemar χ²=72.0135 p=0 / bootstrap CI95[-0.48481,-0.374684] p=0 / arms 不变）。消融报告 `report_posttrain_a0a1_basemodel_ablation_zh.html` 不含该标签（grep count=0），无需重生成。
+> - **交付物终验全 OK**：A0 ragfix 5run=45.06%±3.89% / A1 5run=2.15%±1.06% / 5 个 run pertask / paired compare / 消融报告 / 矛盾排查件 均在盘且数字正确。
+> - **git**：纯对象库提交法（NFS+落后+他线脏工作树，常规 merge 会拒）commit afba872e8b 仅含本线 2 文件，已 push（origin 后被他线推进到 12b92ab4，本 commit 已在 origin 历史）。未碰 GPU0-3/6/7、未 kill 别线、未改协议/题面/check.py。
+> - **状态**：2026-11-28 09:0x/08:4x 令（口径定案+矛盾排查上报）**agent 侧全闭合**。任务书正文 §六 待改正项为运维只读件，待运维应用（agent 不改任务书）。A0 calib run1（wake882 起跑解 N3）仍跑中，下轮查收口。⚠ MEMORY 仍 >32KB 软上限，下轮归档 RL-findings。
+
+
 > 🔴 **wake882（2026-11-29 14:1x · 🔴发现并修复 skip_special_tokens BLOCKER · base:8098 起服+端到端验证+A0 校准 run1 起跑 · venv-wipe BLOCKER 第②步 DONE）**：
 > - 🔴🔴 **关键发现+修复（防止一次废 13h 的坏跑）**：MiniCPM5-2B 把 `<function`(id18)/`</function>`(19)/`<param`(20)/`</param>`(21)/`<|tool_call|>`(130073) 定义为 **special tokens**。vLLM 0.33.0 默认 `skip_special_tokens=True` ⇒ 这些标签在送入 tool parser 之前被**剥离** ⇒ `extract_tool_calls()` 找不到 `<function` ⇒ 返回 **无 tool_calls** ⇒ cline 收到纯文本 ⇒ 不生成代码 ⇒ 全 F1_no_code ≈0%（**绝非 45.06%**）。旧 A0_base_ragfix 45.06% 跑在旧 vLLM 0.7.3（未剥 special token），新 venv 0.33.0 不可直接复现。
 >   - **修复**：serve 加 `--override-generation-config '{"skip_special_tokens": false}'`（vLLM 0.33.0 `config/model.py:1891` 认 `skip_special_tokens` 为 default_sampling_params，cline 不发该字段⇒继承服务端 False⇒parser 收到完整 `<function>...</function>`⇒tool_calls 正常）。
