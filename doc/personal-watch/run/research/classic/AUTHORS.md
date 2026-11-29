@@ -6,6 +6,8 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-11-29 09:0x · r295）**：作者 **452** 人（编号最大 **452**）· X 已核验 **175**（本轮 **+2**：`@james_y_zou` 由 Stanford 个人档案页 <https://profiles.stanford.edu/james-zou> `200` / 153,025 B 外链 + 代理抓 `x.com/james_y_zou` `200` / 200,831 B，`og:title` = `James Zou (@james_y_zou) on X`、bio = `@Stanford professor…` ⇒ 双源；`@mertyuksekgonul` 由本人 GitHub <https://github.com/mertyg> `200` / 160,640 B 外链 + 代理抓 `x.com/mertyuksekgonul` `200` / 185,136 B，`og:title` = `Mert Yuksekgonul (@mertyuksekgonul) on X` ⇒ 双源；Darren Edge `@darrenedge` 仅 X 页 `og:title` + bio `Cambridge, UK` 单源、MSR 人员页 `404` ⇒ **待核、不计入已核验**）· 已发信 **200**（台账 #1–#200；本窗 **+1**：#200 James Zou 中文信；今日 **4/12**）· 实质回信仍 **8 封 / 7 位作者**（≈4.0%；IMAP 只读再核 INBOX **71**，与 06:00 持平；无新实质回信、无新退信；退信 **9**）。本轮 **+3**：James Zou（Stanford，TextGrad 资深作者；A 级 `jamesyzou@gmail.com`〔Zou Group 官方联系页 `200` / 7,083 B 明文 `jamesyzou at gmail dot com`〕；X `@james_y_zou` 双源 ⇒ **已发信 #200**，中文）· Mert Yuksekgonul（Stanford / Zou Group，TextGrad 一作；无 A 级明文邮箱；X `@mertyuksekgonul` 双源 ⇒ 待跟踪）· Darren Edge（Microsoft Research Cambridge，GraphRAG 一作；MSR 人员页 `404` ⇒ 在职待复核；无 A 级邮箱；X `@darrenedge` 单源待核 ⇒ 仅建档）。
+>
 > **当前计数（2026-11-29 06:0x · r294）**：作者 **449** 人（编号最大 **449**）· X 已核验 **173**（本轮 **+0 计入双源核验**：Jure Leskovec `@jure` 与 Rex Ying `@RexYing0923` 均由本人主页外链得出、均单源、未再抓 x.com `og:title` 二次确认 ⇒ 记「可跟踪」、**不计入已核验**；Brucek Khailany 未找到 X）· 已发信 **199**（台账 #1–#199；本窗 **+1**：#199 Rex Ying 中文信；今日 **3/12**）· 实质回信仍 **8 封 / 7 位作者**（≈4.1%；IMAP 只读再核 INBOX **71**，与 03:00 持平；无新实质回信、无新退信；退信 **9**）。本轮 **+3**：Jure Leskovec（Stanford 教授；GraphSAGE / GIN 资深作者；X `@jure` 本人主页外链；主页无 A 级明文邮箱 ⇒ 待跟踪）· **Rex (Zhitao) Ying**（Yale CS 助理教授，GraphSAGE 一作；A 级 `rex.ying@yale.edu`〔Yale 官方页 `200` / 67,522 B 明文〕；X `@RexYing0923` 本人主页外链 ⇒ **已发信 #199**，中文）· Brucek Khailany（NVIDIA Research，NVCell 合作者；NVIDIA 页无明文邮箱、未找到 X ⇒ 仅建档）。
 > **当前计数（上一轮 · 2026-11-29 03:0x · r292）**：作者 **446** 人（编号最大 **446**）· X 已核验 **173**（本轮 **+1**：`@barret_zoph` 由本人主页 <https://barretzoph.github.io/> `200` / 27,657 B 外链 `twitter.com/barret_zoph` + 代理抓 `x.com/barret_zoph` `200` / 183,541 B，`og:title` = `Barret Zoph (@barret_zoph) on X` ⇒ 双源；`@quocleix` 仅 X 页 `og:title` 单源、本人 2013 主页无 X 外链 ⇒ **待核、不计入已核验**；Sherief Reda 页仅有院系账号 `@brownengin` ⇒ 记「未找到 X」，不猜）· 已发信 **198**（台账 #1–#198；本窗 **+1**：#198 Sherief Reda；今日 **2/12**）· 实质回信 **8 封 / 7 位作者**（≈4.1%；本窗 IMAP 只读再核：INBOX **71** 封，与 00:00 持平；**无新实质回信、无新退信**；退信 **9**、本窗 **+0**）。本轮 **+3**：Sherief Reda（Brown University，DRiLLS 资深作者，A 级 `Sherief_Reda@brown.edu`〔Brown 官方人员页 `200` / 85,375 B 明文〕，X 未找到 ⇒ 已发信 #198）· Barret Zoph（Thinking Machines CTO；前 OpenAI VP Research / Google Brain，NAS 一作，A 级 `barretzoph@gmail.com`〔本人主页 `mailto:` 明文，页面最后更新 2023-02〕，X `@barret_zoph` 双源 ⇒ 仅建档）· Quoc V. Le（Discovery Loop 联合创始人、前 Google Fellow，NAS 末位，本人 2013 斯坦福主页明文 `quoc.leviet@gmail.com`（时效存疑 ⇒ 记 B 级、不发信），X `@quocleix` 单源待核 ⇒ 仅建档）。
 > **当前计数（2026-11-28 21:0x · r288）**：作者 **440** 人（编号最大 **440**）· X 已核验 **169**（本轮 **+1**：`@jeffdonahue` 由本人主页外链 `twitter.com/jeffdonahue` + 代理抓 `x.com/jeffdonahue` `200` / 185,727 B，`og:title` = `Jeff Donahue (@jeffdonahue) on X`、bio = `Research Scientist working on Omni (Veo) @DeepMind` ⇒ 双源；Qiang Xu / Mingxuan Yuan 无可核本人 X 外链 ⇒ 记「未找到 X」，不猜）· 已发信 **196**（台账 #1–#196；本窗 **+1**：#196 Qiang Xu；今日 **8/12**）· 实质回信 **8 封 / 7 位作者**（≈4.1%；本窗 IMAP 只读再核：INBOX **71** 封，较 18:00 +1 = ChatGPT 营销订阅；**无新实质回信、无新退信**；退信 **9**、本窗 **+0**）。本轮 **+3**：Qiang Xu（CUHK CSE，Dawn / LLM4EDA 作者，A 级 `qxu@cse.cuhk.edu.hk`〔本人主页反爬明文还原〕，X 未找到 ⇒ 已发信 #196）· Jeff Donahue（Google DeepMind，BigGAN 二作，无 A 级邮箱〔主页 JS 混淆〕，X `@jeffdonahue` 双源 ⇒ 仅建档）· Mingxuan Yuan（华为，LLM4EDA / Dawn 作者，B 级 `yuan.mingxuan@huawei.com`〔论文 contact 单源〕，X 未找到 ⇒ 仅建档）。
@@ -6310,3 +6312,42 @@
 | X 账号 | **未找到 X**（未定位到本人可核账号，不猜 handle） |
 | 状态 | **仅建档**（无 A 级明文邮箱、无 X ⇒ 待后续定位再发信） |
 | 备注 | 语言=英文(判据=英文姓名族属 + 美国机构)。NVCell 合作者，标准单元布局与 DRC 修复方向；对 designflow 布局题的「DRC + 面积」双层判分有参照价值。 |
+
+### 450. James Zou（邹）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | James Zou（中文姓氏「Zou / 邹」；机构美国 Stanford ⇒ **姓名族属优先 ⇒ 中文通信**） |
+| 机构 | **Stanford University**（Biomedical Data Science / Computer Science；Zou Group 负责人） |
+| 代表论文 | **TextGrad: Automatic "Differentiation" via Text**（2024，B 轨 **#485**，arXiv `2406.07496`，资深作者）· AI for science / health 方向（X bio 自述：`@Stanford professor… AI for science + health`） |
+| 邮箱 | **A 级** `jamesyzou@gmail.com`（Zou Group 官方联系页 <https://zou-group.github.io/contact/> `HTTP 200` / 7,083 B，页内明文 `Email: jamesyzou at gmail dot com`，2026-11-29 09:0x 当场复核） |
+| 主页 | <https://zou-group.github.io/>（`200` / 8,460 B）· 个人档案 <https://profiles.stanford.edu/james-zou>（`200` / 153,025 B） |
+| X 账号 | **`@james_y_zou`**（个人档案页外链 + 代理抓 `x.com/james_y_zou` `200` / 200,831 B，`og:title` = `James Zou (@james_y_zou) on X` ⇒ **双源已核验**） |
+| 状态 | **已发信**（#200，2026-11-29 09:06 中文信 · TextGrad 文本梯度回传与可验证执行反馈） |
+| 备注 | 语言=中文(判据=中文姓氏族属「Zou/邹」+ 华人学者；姓名族属优先于机构所在地，Stanford 美国不作英文判据)。TextGrad 资深作者；对 posttrain「冻结权重下用文本梯度优化 prompt/工具模板」与 harness「用执行反馈自调 harness」有直接借鉴价值。 |
+
+### 451. Mert Yuksekgonul
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Mert Yuksekgonul（土耳其姓名族属；机构美国 Stanford） |
+| 机构 | **Stanford University**（Zou Group；TextGrad 一作；**当前去向未核**，以论文署名机构为准） |
+| 代表论文 | **TextGrad: Automatic "Differentiation" via Text**（2024，B 轨 **#485**，arXiv `2406.07496`，**一作**） |
+| 邮箱 | **未找到 A 级明文**（个人主页未定位：`mertyuksekgonul.github.io` / `mert-yuksekgonul.github.io` 均 `404`；GitHub 页无邮箱；不猜、不编） |
+| 主页 | 未定位（GitHub <https://github.com/mertyg> `200` / 160,640 B 可作公开入口） |
+| X 账号 | **`@mertyuksekgonul`**（本人 GitHub 页外链 `twitter.com/mertyuksekgonul` + 代理抓 `x.com/mertyuksekgonul` `200` / 185,136 B，`og:title` = `Mert Yuksekgonul (@mertyuksekgonul) on X` ⇒ **双源已核验**） |
+| 状态 | **待跟踪**（有 X；无 A 级明文邮箱 ⇒ 本轮不发信） |
+| 备注 | 语言=英文(判据=土耳其姓名族属「Yuksekgonul」+ 美国机构；土耳其语不在需母语清单 ⇒ 英文兜底)。TextGrad 一作，文本梯度 / 复合 LLM 系统优化方向。 |
+
+### 452. Darren Edge
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Darren Edge（英文姓名族属；英国机构） |
+| 机构 | **Microsoft Research Cambridge**（GraphRAG 一作；⚠️ MSR 人员页 2026-11-29 实测 `404` ⇒ **在职状态待复核**，不据此改判） |
+| 代表论文 | **From Local to Global: A Graph RAG Approach to Query-Focused Summarization**（2024，B 轨 **#484**，arXiv `2404.16130`，**一作**） |
+| 邮箱 | **未找到 A 级明文**（MSR 人员页 `404`；个人站点 `darrenedge.com` 实测 `000`；不猜、不编） |
+| 主页 | 未定位（MSR 人员页已 `404`） |
+| X 账号 | **`@darrenedge`**（代理抓 `x.com/darrenedge` `200` / 127,727 B，`og:title` = `Darren Edge (@darrenedge) on X`、bio = `Cambridge, UK`；**单源、未从本人主页外链二次核 ⇒ 待核、不计入已核验**，不猜） |
+| 状态 | **仅建档**（无 A 级明文邮箱 ⇒ 不发信；机构与 X 均需后续复核） |
+| 备注 | 语言=英文(判据=英文姓名族属 + 英国机构)。GraphRAG 一作，知识图 + 社区摘要式全局检索方向；对 data 线长文档图式索引与 harness「全局题 vs 局部题」分型有参照价值。 |
