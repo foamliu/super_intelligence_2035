@@ -15,7 +15,7 @@ VERSIONS = {
     "deepseek-harness": "0.2.2rc2", "zhulong": "无policy",
 }
 DISPLAY = {
-    "cline-patched": "zhulong(cline-patched)", "codex": "codex", "opencode": "opencode",
+    "cline-patched": "cline-patched", "codex": "codex", "opencode": "opencode",
     "claude-code": "claude-code", "hermes": "hermes", "pi": "pi",
     "deepseek-harness": "deepseek-harness", "zhulong": "zhulong(无policy)",
 }
@@ -102,6 +102,26 @@ def main():
             f"<td>{tok_ps}</td></tr>\n"
         )
 
+    # ── Token efficiency analysis: per-problem metrics for 3 focus harnesses ──
+    eff_harnesses = ["cline-patched", "zhulong", "opencode"]
+    eff_rows_html = ""
+    for h in eff_harnesses:
+        s = summary[h]
+        hu = s["has_usage"]
+        inp_per = s["input_tokens"] / hu
+        out_per = s["output_tokens"] / hu
+        calls_per = s["n_api_calls"] / hu
+        in_out_ratio = s["input_tokens"] / s["output_tokens"] if s["output_tokens"] else 0
+        in_per_call = s["input_tokens"] / s["n_api_calls"] if s["n_api_calls"] else 0
+        out_per_call = s["output_tokens"] / s["n_api_calls"] if s["n_api_calls"] else 0
+        eff_rows_html += (
+            f"      <tr><td>{DISPLAY[h]}</td>"
+            f"<td>{inp_per:,.0f}</td><td>{out_per:,.0f}</td>"
+            f"<td>{in_out_ratio:.1f}</td><td>{calls_per:.1f}</td>"
+            f"<td>{in_per_call:,.0f}</td><td>{out_per_call:,.0f}</td>"
+            f"<td>{s['pass_at_1']:.1f}%</td></tr>\n"
+        )
+
     html = f"""<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -118,6 +138,12 @@ tr:nth-child(even) {{ background: #f7f7f7; }}
 tr:hover {{ background: #eef5ff; }}
 td:nth-child(2), td:nth-child(3) {{ text-align: left; }}
 .notes {{ margin-top: 1em; font-size: .82em; color: #555; line-height: 1.6; }}
+h2 {{ font-size: 1.15em; color: #4a90d9; margin-top: 2em; border-bottom: 1px solid #ddd; padding-bottom: .2em; }}
+.eff-conclusion {{ font-size: .85em; color: #444; line-height: 1.7; }}
+.eff-conclusion li {{ margin-bottom: .5em; }}
+.tag-data {{ background: #e8f5e9; padding: 1px 5px; border-radius: 3px; font-size: .82em; }}
+.tag-specul {{ background: #fff3e0; padding: 1px 5px; border-radius: 3px; font-size: .82em; }}
+.tag-blocked {{ background: #ffebee; padding: 1px 5px; border-radius: 3px; font-size: .82em; }}
 </style>
 </head>
 <body>
@@ -135,8 +161,33 @@ td:nth-child(2), td:nth-child(3) {{ text-align: left; }}
 <li>token 来源：取自 <code>predictions_doubao_pro_run1/*.json</code> 的 <code>usage</code> 字段（input_tokens / output_tokens / total_tokens / n_api_calls）。已与 11-27 发布的 <code>report_harness_doubao_pro_7way_swebench_tb_zh.html</code>（commit 44f693f090）的 token 列交叉核对——8 路 api_calls / input / output 全部精确一致，无口径差异。8 路 usage 覆盖率 = 100%（has_usage = files）。</li>
 <li>采集时间: {now} · commit: {commit} · 基准 = SWE-bench Verified 500 · 模型 = doubao-seed-2.0-pro-cloud（gw_proxy 9090/9091/9092）。</li>
 <li>BLOCKED 说明：本报告无缺失项——8 路 token 全部从 run1 prediction JSON 成功提取；🚫 未使用 run2 token 顶替、🚫 未做估算。</li>
+<li><strong>配置信息（cline-patched / zhulong(无policy) / opencode）</strong>——配置来源：<code>run/harness/run_single.py</code> L106–142 + <code>run/harness/run_harness.py</code> L192–300 + <code>launch_doubao_7way.sh</code>：
+  <table style="font-size:.82em;margin:.5em 0;">
+  <tr><th>配置项</th><th>cline-patched</th><th>zhulong(无policy)</th><th>opencode</th></tr>
+  <tr><td>thinking</td><td>low</td><td>none</td><td>N/A（无此参数；模型 config reasoning=False）</td></tr>
+  <tr><td>压缩(compaction)</td><td>basic</td><td>basic</td><td>N/A（opencode CLI 无此参数）</td></tr>
+  <tr><td>checkpoint</td><td>已关（源码关闭）</td><td>已关（默认 opt-in，fork 源码 <code>runtime/defaults.ts:13</code> 注明 disabled by default）</td><td>N/A（opencode 无 checkpoint 机制）</td></tr>
+  <tr><td>policy 补丁</td><td>有（zhulong 定制补丁）</td><td>无（原生 fork）</td><td>无</td></tr>
+  <tr><td>版本</td><td>3.0.76</td><td>3.0.29（<code>package.json</code> @cline/cli）</td><td>v1.19.6</td></tr>
+  <tr><td>启动命令</td><td><code>cline -c &lt;wd&gt; --data-dir &lt;dd&gt; -P openai -m &lt;model&gt; --auto-approve true --compaction basic --thinking low</code></td><td><code>bun run &lt;fork&gt;/index.ts -c &lt;wd&gt; --data-dir &lt;dd&gt; -P openai-compatible -m &lt;model&gt; --auto-approve true --compaction basic --thinking none</code></td><td><code>opencode run --dir &lt;wd&gt; --model gw/&lt;model&gt; --auto</code></td></tr>
+  </table>
+</li>
 </ol>
 </div>
+
+<h2>token 效率分析</h2>
+<p class="eff-conclusion">本段回答两个反直觉现象：① zhulong(无policy) 总分更高（65.0% vs 62.4%）且 total token 仅为一半（358.5M vs 684.6M）；② opencode 同样更高（64.2% vs 62.4%）且 token 更少（305.8M vs 684.6M）。</p>
+<table>
+<thead><tr><th>Harness</th><th>input/题</th><th>output/题</th><th>input:output</th><th>calls/题</th><th>in/call</th><th>out/call</th><th>Pass@1</th></tr></thead>
+<tbody>
+{eff_rows_html}</tbody>
+</table>
+<ul class="eff-conclusion">
+<li><span class="tag-data">有数据支撑</span> <strong>token 差异完全由 API 调用次数驱动，而非单次调用膨胀</strong>：三者的单次调用 input 分别为 16,350 / 17,842 / 17,704 tokens，output 分别为 311 / 324 / 319 tokens——几乎相同。但 cline-patched 的 calls/题=82.2，是 zhulong（39.5）的 <strong>2.08×</strong>、opencode（33.9）的 <strong>2.42×</strong>，与 input 比（1.91×/2.24×）和 output 比（2.00×/2.36×）高度吻合。即：每多一轮调用就多发一份等量历史上下文，总 token 随 calls 线性增长。</li>
+<li><span class="tag-data">有数据支撑</span> <strong>input:output 比一致（~52–55×）</strong>，说明膨胀在输入侧与输出侧等比例，不存在"单侧爆炸"。compaction basic 在三者中表现一致——per-call input 均在 16–18K tokens，说明压缩阈值相近，cline-patched 并非因压缩失效而上下文越长越大。</li>
+<li><span class="tag-blocked">无法判断</span> <strong>为何 cline-patched 调用次数翻倍</strong>：cline-patched 与 zhulong 的配置差异为 <code>--thinking low</code> vs <code>--thinking none</code> + policy 补丁有/无 + 版本 3.0.76 vs 3.0.29，三者均可能影响调用次数。但 prediction JSON 仅含聚合 usage（总 input/output/calls），<strong>无 per-turn trace</strong>，无法区分是 thinking 模式导致更多推理步、还是 policy 补丁导致重试/回退。<strong>BLOCKED: 需要 per-turn trace，当前 prediction JSON 只有聚合 usage。</strong></li>
+<li><span class="tag-data">有数据支撑</span> <strong>分数差异在统计噪声内</strong>——McNemar 配对检验（排除双方 infra 题后）：cline-patched vs zhulong b=24/c=40 χ²=3.52 <strong>p=0.061</strong>（不显著，α=0.05）；cline-patched vs opencode b=27/c=38 χ²=1.54 <strong>p=0.215</strong>（不显著）；zhulong vs opencode b=38/c=33 <strong>p=0.635</strong>（不显著）。三组均未达显著，"token 少反而分高"与随机波动一致，<strong>不能</strong>解读为"少调 token → 能力更强"的因果关系。</li>
+</ul>
 </body></html>"""
 
     os.makedirs(os.path.dirname(OUT_HTML), exist_ok=True)
