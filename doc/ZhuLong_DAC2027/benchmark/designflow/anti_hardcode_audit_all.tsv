@@ -397,7 +397,7 @@ D	EDA-Eval-DesignFlow-SpiceCapMatchFilter-001	14	?	?	?	?	?	REVIEW	batch-selftest
 D	EDA-Eval-DesignFlow-SpiceClosureExtract-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | all 5 negatives FAIL as expected
 D	EDA-Eval-DesignFlow-SpiceDeckGen-001	23	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL + REFERENCE PASSES -> OK
 D	EDA-Eval-DesignFlow-SpiceIbisConvMethodQA-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL_NEG_FAIL=True
-D	EDA-Eval-DesignFlow-SpiceMeasGen-001	16	?	?	?	?	?	GAP?	batch-selftest rc=1 GAP-SUSPECT-BOOL | TypeError: 'bool' object is not iterable
+D	EDA-Eval-DesignFlow-SpiceMeasGen-001	16	y	y	FAIL	FAIL	FAIL	RESOLVED-r1743	r1743 WrTimeSame HOLE fix: check() final `return True`->`return _result(...)` strict-contract dict (conds appended without raising, final True ignored all conds = fakepass hole); trio(empty/print/core) all FAIL; REF PASS; NEG_RC=0
 D	EDA-Eval-DesignFlow-SpiceMeasGroupExpand-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL: True
 D	EDA-Eval-DesignFlow-SpiceMeasInject-001	16	?	?	?	?	?	GAP?	batch-selftest rc=1 GAP-SUSPECT-BOOL | TypeError: cannot unpack non-iterable bool object
 D	EDA-Eval-DesignFlow-SpiceMeasInserter-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL_NEG_FAIL=True  NEG_RC=0  distinct_first_fail=4/5
@@ -475,9 +475,9 @@ D	EDA-Eval-DesignFlow-VsimCovReport-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftes
 D	EDA-Eval-DesignFlow-VwlpDetectMDrive-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL + REFERENCE PASS: True
 D	EDA-Eval-DesignFlow-WaveCmosAvg45-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_SELFTEST: PASS — all 5 fakes FAIL (3 §4.9 + 2 naive); NEG_RC=0
 D	EDA-Eval-DesignFlow-WaveCmpMismatchDiagQA-001	15	?	?	?	?	?	REVIEW	batch-selftest rc=1 REVIEW-OTHER | SELFTEST_OK=0
-D	EDA-Eval-DesignFlow-WaveCmpReuseMode-001	14	?	?	?	?	?	GAP?	batch-selftest rc=1 GAP-SUSPECT-BOOL | TypeError: cannot unpack non-iterable bool object
+D	EDA-Eval-DesignFlow-WaveCmpReuseMode-001	14	y	y	FAIL	FAIL	FAIL	RESOLVED-r1743	r1743 WrTimeSame HOLE fix: check() final `return True`->`return _result(...)` strict-contract dict (conds appended without raising, final True ignored all conds = fakepass hole); trio(empty/print/core) all FAIL; REF PASS; NEG_RC=0
 D	EDA-Eval-DesignFlow-WaveCmpScriptAnalysisQA-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0
-D	EDA-Eval-DesignFlow-WaveCmpWarnPort-001	14	?	?	?	?	?	GAP?	batch-selftest rc=1 GAP-SUSPECT-BOOL | AttributeError: 'bool' object has no attribute 'values'
+D	EDA-Eval-DesignFlow-WaveCmpWarnPort-001	14	y	y	FAIL	FAIL	FAIL	RESOLVED-r1743	r1743 WrTimeSame HOLE fix: check() final `return True`->`return _result(...)` strict-contract dict (conds appended without raising, final True ignored all conds = fakepass hole); trio(empty/print/core) all FAIL; REF PASS; NEG_RC=0
 D	EDA-Eval-DesignFlow-WaveCmpWrap-001	13	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | }
 D	EDA-Eval-DesignFlow-WaveMaxFind-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL_NEGATIVES_FAIL  OK  (5 negatives)
 D	EDA-Eval-DesignFlow-WaveView-002	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | fake first_fail: {'fake_clk_odd.zip': '(l', 'fake_empty.zip': '(b', 'fake_incohe
