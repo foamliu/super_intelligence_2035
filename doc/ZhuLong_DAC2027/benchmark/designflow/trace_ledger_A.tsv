@@ -901,4 +901,4 @@ wf513					parked		2026-11-28 05:01	DUP-entry (short-id); superseded by full-id l
 1795853542908_xweiw	jkxu	hfhds206	143	verification	case	EDA-Eval-DesignFlow-MonErrorAuditFix-001	2026-11-28 17:27	r1569 fullscan 164430 fresh; 3 bugs+1feat; case DEBT r1570 (script rebuild from trace + synth rpt tree)
 1795661053248_jtftn	alanji	hfeg0pkn001	95	digital	case	EDA-Eval-DesignFlow-RerunOnceMonitor-001	2026-11-29 12:44	
 1795419700379_65z6t	e0039102	hfeg0pkn005	121	verification	case	EDA-Eval-DesignFlow-VsimUvsVpsAdapt-001	2026-11-29 13:23	
-1795611466617_8squx	max7c	hfeg0plg99	137	digital	claimed		2026-11-29 13:46	
+1795611466617_8squx	max7c	hfeg0plg99	137	digital	case	EDA-Eval-DesignFlow-AsyncRiskResetWaive-001	2026-11-29 14:14	
