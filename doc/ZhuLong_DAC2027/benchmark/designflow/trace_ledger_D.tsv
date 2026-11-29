@@ -2160,3 +2160,7 @@ c4c4w					case	EDA-Eval-DesignFlow-AgingAuditProduce-001	2026-11-29 10:05
 1795156640138_cnxqz.messages.json	bowenguo	hfeg0plg05	85	schematic_netlist	case	EDA-Eval-DesignFlow-NicapCapStatsProduce-001	2026-11-29 15:08	
 1795415071626_o819f.messages.json	t0002146	hfeg0pkn004	59	schematic_netlist	parked		2026-11-29 15:23	peek: meta-work session-analysis (analyze user history sessions -> md report), pyaether/waveview/netlist kw from analyzed sessions not real EDA produce; false-positive
 1795517202787_9erb8.messages.json	yy1chen	hfeg0plg05	8	waveform	case	EDA-Eval-DesignFlow-EyeDiagramSliceProduce-001	2026-11-29 16:15	eye_diagram_slice waveform, deepread done, synthesis next round
+1792131505353_x1ldy	wellesc	hfeg0plg17	9	analog_context	deepread		2026-11-29 16:38	
+1795152883566_zbgjf	thomasz	hfeg0plg65	9	analog_context	parked		2026-11-29 16:38	gvim column-edit Q&A (how to keep middle field/after->), false-positive kw from edited file paths
+1795074701132_80s52	jinsongl	hfeg0plg97	9	schematic_netlist	parked		2026-11-29 16:38	ERC one-sentence explanation Q&A, analysis-only not produce
+1795159265825_bnvsh	t0002146	hfeg0pkn004	9	analog_context	parked		2026-11-29 16:38	CSV department-workflow analysis Q&A (zhulong usage by dept), analysis-only not produce
