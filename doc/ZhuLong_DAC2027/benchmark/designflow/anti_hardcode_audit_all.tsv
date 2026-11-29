@@ -98,7 +98,7 @@ D	EDA-Eval-DesignFlow-DLLFuncExplainQA-v2	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selft
 D	EDA-Eval-DesignFlow-DQTXStim-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL
 D	EDA-Eval-DesignFlow-DdrMarginSkillProduce-001	13	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | == datapath margin report ==
 D	EDA-Eval-DesignFlow-DeckFileExplainQA-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0 (5/5 FAILED as expected)
-D	EDA-Eval-DesignFlow-DeckParamSweepQA-001	15	?	?	?	?	?	GAP?	batch-selftest rc=1 GAP-SUSPECT-BOOL | AttributeError: 'bool' object has no attribute 'values'
+D	EDA-Eval-DesignFlow-DeckParamSweepQA-001	15	?	?	?	?	RESOLVED-r1738	GAP?-BOOL fixed r1738: return True→_result enforce; see gap_queue_D	batch-selftest rc=1 GAP-SUSPECT-BOOL | AttributeError: 'bool' object has no attribute 'values'
 D	EDA-Eval-DesignFlow-DecoderNetlistGen-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL (expected): True
 D	EDA-Eval-DesignFlow-DecqaRwaBusCount-001	14	?	?	?	?	?	GAP?	batch-selftest rc=1 GAP-SUSPECT-BOOL | TypeError: cannot unpack non-iterable bool object
 D	EDA-Eval-DesignFlow-DelApiProbePlan-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=1 (1=ALL-FAIL good, 0=some PASS bad)
@@ -186,7 +186,7 @@ D	EDA-Eval-DesignFlow-InstCdlConsist-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selfte
 D	EDA-Eval-DesignFlow-InstFuncDiagFix-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC= 0
 D	EDA-Eval-DesignFlow-InvCSOpt-001	17	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL GOOD: ref PASS, all negatives FAIL
 D	EDA-Eval-DesignFlow-InvPulseStimTb-001	14	?	?	?	?	?	REVIEW	batch-selftest rc=1 REVIEW-OTHER | === RESULT: FAIL ===
-D	EDA-Eval-DesignFlow-InvSchemBuild-001	14	?	?	?	?	?	GAP?	batch-selftest rc=1 GAP-SUSPECT-BOOL | TypeError: cannot unpack non-iterable bool object
+D	EDA-Eval-DesignFlow-InvSchemBuild-001	14	?	?	?	?	RESOLVED-r1738	GAP?-BOOL fixed r1738: return True→_result enforce + None-guard; see gap_queue_D	batch-selftest rc=1 GAP-SUSPECT-BOOL | TypeError: cannot unpack non-iterable bool object
 D	EDA-Eval-DesignFlow-IrunWarnClassify-001	17	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL  -> grader OK
 D	EDA-Eval-DesignFlow-Itf2CsvConvert-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL_FAIL: 4/4 negatives correctly failed check
 D	EDA-Eval-DesignFlow-LDOCircuitIdentQA-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0  (all 6 fakes correctly FAIL)
