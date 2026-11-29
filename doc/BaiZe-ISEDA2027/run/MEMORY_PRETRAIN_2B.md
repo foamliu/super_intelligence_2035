@@ -1,19 +1,19 @@
 WAITING: 0
 
-> 🔧 **心跳 · 2026-11-29 23:01 · #3736 · S2 长跑监控（只读）· iter=363,850/700,000 (52.0%) · step avg(last10)=7.39s ✅(<7.4s gate·较#3735的7.42s改善0.03s) · loss avg=1.484 stable · 0NaN · 0skip · 16×GPU .29=97-100%/.12=8×98-100%(全满✅) · S2 blend active · autoqueue idle · next 10k=370k ETA~Nov30 11:40 · next ckpt=364k ETA~Nov29 23:19 · 训练健康**
-> - **训练健康**：.29 pretrain_launcher PID 78322 活跃(uptime~26.9h·etimes=97084s) · .12 DDP 正常（训练持续推进✅）· 自 Nov28 20:00 起跑（config E: nw=2+no_mmap），已稳定运行 ~26.9h / ~13,850 步。
-> - **吞吐**：step times last10=7099-7949ms avg=7394ms=7.39s（✅**<7.4s gate**·较#3735的7.42s改善0.03s·7949ms spike@363830为transient单步·last5 avg=7536ms=7.54s轻微上抬⚠️但10步均值仍在gate内·无eval/CPU/memory争用）· 吞吐 ≈568K tok/s。
-> - **Loss**：avg=1.484（range 1.478-1.497·无趋势性上升✅）· LR 恒定 1.0e-3 · grad norm last10=0.075-0.120 baseline avg=0.083（✅正常·0.120@363740为minor 1.4x baseline·benign）。
-> - **NaN/skip**：0 NaN / 0 skip ✅（worker.log 最新iter363850确认全0NaN）。
-> - **GPU**：.29 8×97-100% ~73.7-74.2GB ✅（nvidia-smi确认）· .12 8×98-100% ~73.8-74.6GB ✅（SSH确认·全部8卡满载✅·较#3735的GPU2瞬59%已恢复100%）。
-> - **内存**：.29 avail=1005G swap=7/7G(si/so=0✅·vmstat确认) load=26.14 · .12 avail=968G swap=1/7G(si/so=0✅·SSH确认) load=25.24 · RSS稳定无增长。
+> 🔧 **心跳 · 2026-11-29 23:13 · #3737 · S2 长跑监控（只读）· iter=363,930/700,000 (52.0%) · step avg(last10)=7.28s ✅(<7.4s gate·较#3736的7.39s改善0.11s) · loss avg=1.483 stable · 0NaN · 0skip · 16×GPU .29=97-100%/.12=7×97-100%+GPU2瞬35%(snapshot·mem 74.2GB稳定·训练正常推进) · S2 blend active · autoqueue idle · next 10k=370k ETA~Nov30 11:30 · next ckpt=364k ETA~Nov29 23:18 · 训练健康**
+> - **训练健康**：.29 pretrain_launcher PID 78322 活跃(uptime~27.1h·etimes=97641s) · .12 torchrun PID 1520512 活跃(uptime~27.2h·etimes=97931s) · DDP 正常（训练持续推进✅）· 自 Nov28 20:00 起跑（config E: nw=2+no_mmap），已稳定运行 ~27.1h / ~13,930 步。
+> - **吞吐**：step times last10=7123-7689ms avg=7278ms=7.28s（✅**<7.4s gate**·较#3736的7.39s改善0.11s·last5 avg=7245ms=7.24s trending down✅·无eval/CPU/memory争用·max 7689ms@363850 benign）· 吞吐 ≈575K tok/s。
+> - **Loss**：avg=1.483（range 1.474-1.497·无趋势性上升✅）· LR 恒定 1.0e-3 · grad norm last10=0.073-0.088 baseline avg=0.078（✅正常·note: 1.231@363410 outside window benign single-step spike recovered 0.083 next step）。
+> - **NaN/skip**：0 NaN / 0 skip ✅（worker.log 最新iter363930确认全0NaN）。
+> - **GPU**：.29 8×97-100% ~73.7-74.2GB ✅（nvidia-smi确认）· .12 7×97-100%+GPU2=35%瞬读 ~73.8-74.6GB ✅（SSH确认·GPU2 util瞬读35%但mem=74.2GB稳定=活跃·nvidia-smi单点采样·训练正常推进）。
+> - **内存**：.29 avail=1004G swap=7/7G(si/so=0✅·vmstat确认) load=24.03 · .12 avail=970G swap=1/7G(si/so=0✅·SSH确认) load=26.18 · RSS稳定无增长。
 > - **shim**：blend-hot-switch 已生效✅ · cursor offsets 未应用(已知·0.63%重叠·用户令不重启)。
-> - **L1 eval**：360k eval DONE(Avg=58.00%) · autoqueue daemon PID 1952828 alive(idle·log 23:00:00确认idle·no llama-server) · L1历史：340k=60.13% 350k=58.25% 360k=58.00%。
-> - **ckpt**：latest=iter_0362000（saved✅ Nov29 19:17）· next save=364000 ETA~Nov29 23:19（~18min后）。
-> - **autoqueue**：idle（no new ckpt to eval·no llama-server running·step gate check active·log 23:00:00确认）· next 10k eval=370k ETA~Nov30 11:40。
-> - **git**：`git fetch origin` → 无新pretrain指令（origin HEAD=350c7f3437=local HEAD·已在最新·无pretrain新令）·修复`branch.main.rebase=true`→false(避免`git pull`报"Cannot rebase onto multiple branches")·本轮仅MEMORY心跳。
-> - **体积**：MEMORY≈17.1KB ✅ · TASK≈30.4KB ✅（均 ≤32KB）。
-> - **结论**：S2 训练健康(26.9h+稳定)，loss/NaN/skip/GPU/内存均正常。✅step avg10=7.39s **<7.4s gate**（较#3735的7.42s改善0.03s·gate不再处于边界）。last5 avg=7.54s轻微上抬（7949ms spike@363830 transient）但10步均值仍在gate内属正常波动。.12全部8卡恢复100%（#3735的GPU2瞬59%已消失）。autoqueue正确idle。下轮唤醒重点：确认364k ckpt落盘+iter推进+step avg10是否持续<7.4s（若持续>7.4s则记⚠️待运维处理）。
+> - **L1 eval**：360k eval DONE(Avg=58.00%) · autoqueue daemon PID 1952828 alive(idle·log 23:10:01确认idle·no llama-server) · L1历史：340k=60.13% 350k=58.25% 360k=58.00%。
+> - **ckpt**：latest=iter_0362000（saved✅ Nov29 19:17）· next save=364000 ETA~Nov29 23:18（~5min后）。
+> - **autoqueue**：idle（no new ckpt to eval·no llama-server running·step gate check active·log 23:10:01确认）· next 10k eval=370k ETA~Nov30 11:30。
+> - **git**：`git fetch origin` → 无新pretrain指令（origin HEAD 已 sync·无pretrain新令）·本轮仅MEMORY心跳。
+> - **体积**：MEMORY≈17.0KB ✅ · TASK≈30.4KB ✅（均 ≤32KB）。
+> - **结论**：S2 训练健康(27.1h+稳定)，loss/NaN/skip/GPU/内存均正常。✅step avg10=7.28s **<7.4s gate**（较#3736的7.39s显著改善0.11s·gate余量充裕）。last5 avg=7.24s trending down✅。.12 GPU2瞬读35%（nvidia-smi单点采样·mem稳定·训练正常·非异常）。autoqueue正确idle。下轮唤醒重点：确认364k ckpt落盘+iter推进+step avg10是否持续<7.4s。
 
 > 🔴 **内存清理巡检 · 2026-11-28 23:0x · #3605 · 用户令（19:0x 查两机内存+清理）**
 >
