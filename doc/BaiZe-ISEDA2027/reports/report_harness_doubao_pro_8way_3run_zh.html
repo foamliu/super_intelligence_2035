@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>SWE-bench Verified doubao-pro 8路 三轮汇总 (run1/run2/run3)</title>
+<style>
+body{font-family:"Noto Sans CJK SC","Microsoft YaHei",sans-serif;max-width:1200px;margin:0 auto;padding:20px;background:#f8f9fa;color:#333}
+h1{color:#1a5276;border-bottom:3px solid #2980b9;padding-bottom:10px}
+h2{color:#1a5276;margin-top:30px;border-left:5px solid #2980b9;padding-left:10px}
+table{border-collapse:collapse;width:100%;margin:15px 0;font-size:0.9em}
+th,td{border:1px solid #ddd;padding:6px 10px;text-align:center}
+th{background:#2980b9;color:white}
+tr:nth-child(even){background:#ecf0f1}
+.note{background:#fef9e7;border-left:4px solid #f39c12;padding:10px 15px;margin:15px 0}
+.info{background:#ebf5fb;border-left:4px solid #3498db;padding:10px 15px;margin:15px 0}
+</style></head><body>
+<h1>SWE-bench Verified doubao-pro 8路 三轮汇总报告</h1>
+<div class="info">
+<p><strong>报告类型</strong>: run1/run2/run3 三轮汇总(mean+/-std + 配对检验) | <strong>模型</strong>: doubao-seed-2.0-pro-cloud</p>
+<p><strong>8路</strong>: cline 3.0.76 / codex 0.172.0 / opencode v1.19.6 / claude-code 2.1.332 / pi 1.6.1 / hermes git.e0dcc39 / deepseek-harness 0.2.2rc2 / zhulong(no policy)</p>
+<p><strong>题集</strong>: SWE-bench Verified 500 | <strong>分母</strong>: 恒500 | <strong>生成时间</strong>: 2026-11-29 08:03(R3150)</p>
+<p><strong>口径</strong>: 三轮各自独立成表,不合并平均; Pass@1 = resolved/500; token 取自各轮 prediction JSON 的 usage 字段。</p>
+</div>
+<h2 style="font-size:1.4em;border-left:8px solid #e74c3c">主表 三轮 Pass@1 + token (按 mean Pass% 降序)</h2>
+<table>
+<thead><tr><th>#</th><th>Harness</th><th>版本</th>
+<th>run1<br>Resolved/Pass%</th><th>run2<br>Resolved/Pass%</th><th>run3<br>Resolved/Pass%</th>
+<th>mean+/-std<br>(Pass%, n=3)</th>
+<th>run1<br>Total tok</th><th>run2<br>Total tok</th><th>run3<br>Total tok</th>
+<th>mean<br>Total tok</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>pi</td><td>1.6.1</td><td>331/500<br>66.2%</td><td style='color:#aaa'>pending</td><td style='color:#aaa'>pending</td><td><strong>66.2%<br>+/-0.0</strong></td><td>702.2M</td><td style='color:#aaa'>-</td><td style='color:#aaa'>-</td><td>702.2M</td></tr>
+<tr><td>2</td><td>zhulong(no policy)</td><td>no policy</td><td>325/500<br>65.0%</td><td style='color:#aaa'>pending</td><td style='color:#aaa'>pending</td><td><strong>65.0%<br>+/-0.0</strong></td><td>358.5M</td><td style='color:#aaa'>-</td><td style='color:#aaa'>-</td><td>358.5M</td></tr>
+<tr><td>3</td><td>opencode</td><td>v1.19.6</td><td>321/500<br>64.2%</td><td style='color:#aaa'>pending</td><td style='color:#aaa'>pending</td><td><strong>64.2%<br>+/-0.0</strong></td><td>305.8M</td><td style='color:#aaa'>-</td><td style='color:#aaa'>-</td><td>305.8M</td></tr>
+<tr><td>4</td><td>claude-code</td><td>2.1.332</td><td>316/500<br>63.2%</td><td style='color:#aaa'>pending</td><td style='color:#aaa'>pending</td><td><strong>63.2%<br>+/-0.0</strong></td><td>724.3M</td><td style='color:#aaa'>-</td><td style='color:#aaa'>-</td><td>724.3M</td></tr>
+<tr><td>5</td><td>zhulong(cline-patched)</td><td>3.0.76</td><td>312/500<br>62.4%</td><td style='color:#aaa'>pending</td><td style='color:#aaa'>pending</td><td><strong>62.4%<br>+/-0.0</strong></td><td>684.6M</td><td style='color:#aaa'>-</td><td style='color:#aaa'>-</td><td>684.6M</td></tr>
+<tr><td>6</td><td>hermes</td><td>git.e0dcc39</td><td>300/500<br>60.0%</td><td style='color:#aaa'>pending</td><td style='color:#aaa'>pending</td><td><strong>60.0%<br>+/-0.0</strong></td><td>797.7M</td><td style='color:#aaa'>-</td><td style='color:#aaa'>-</td><td>797.7M</td></tr>
+<tr><td>7</td><td>deepseek-harness</td><td>0.2.2rc2</td><td>224/500<br>44.8%</td><td style='color:#aaa'>pending</td><td style='color:#aaa'>pending</td><td><strong>44.8%<br>+/-0.0</strong></td><td>785.8M</td><td style='color:#aaa'>-</td><td style='color:#aaa'>-</td><td>785.8M</td></tr>
+<tr><td>8</td><td>codex</td><td>0.172.0</td><td>220/500<br>44.0%</td><td style='color:#aaa'>pending</td><td style='color:#aaa'>pending</td><td><strong>44.0%<br>+/-0.0</strong></td><td>809.2M</td><td style='color:#aaa'>-</td><td style='color:#aaa'>-</td><td>809.2M</td></tr>
+
+</tbody></table>
+<div class="note"><p>std = 样本标准差(除以 n-1=2), n=3。三轮严格串行(r1->r2->r3), 同 repo_commit / 同 8 harness 版本 / 同参数。</p></div>
+<h2>2. 配对检验 McNemar 精确检验(双侧)</h2>
+<table>
+<thead><tr><th>Harness</th><th>run1 vs run2<br>(b=回退,c=新通过,p)</th><th>run2 vs run3<br>(b=回退,c=新通过,p)</th><th>run1 vs run3<br>(b=回退,c=新通过,p)</th></tr></thead>
+<tbody>
+<tr><td>pi</td><td style='color:#aaa'>pending</td><td style='color:#aaa'>pending</td><td style='color:#aaa'>pending</td></tr>
+<tr><td>zhulong(no policy)</td><td style='color:#aaa'>pending</td><td style='color:#aaa'>pending</td><td style='color:#aaa'>pending</td></tr>
+<tr><td>opencode</td><td style='color:#aaa'>pending</td><td style='color:#aaa'>pending</td><td style='color:#aaa'>pending</td></tr>
+<tr><td>claude-code</td><td style='color:#aaa'>pending</td><td style='color:#aaa'>pending</td><td style='color:#aaa'>pending</td></tr>
+<tr><td>zhulong(cline-patched)</td><td style='color:#aaa'>pending</td><td style='color:#aaa'>pending</td><td style='color:#aaa'>pending</td></tr>
+<tr><td>hermes</td><td style='color:#aaa'>pending</td><td style='color:#aaa'>pending</td><td style='color:#aaa'>pending</td></tr>
+<tr><td>deepseek-harness</td><td style='color:#aaa'>pending</td><td style='color:#aaa'>pending</td><td style='color:#aaa'>pending</td></tr>
+<tr><td>codex</td><td style='color:#aaa'>pending</td><td style='color:#aaa'>pending</td><td style='color:#aaa'>pending</td></tr>
+
+</tbody></table>
+<div class="note"><p>b = run_a 通过但 run_b 未通过; c = run_a 未通过但 run_b 通过。p>=0.05=ns(不显著,落在噪声带内); 不显著不写成趋势向好。</p></div>
+<h2>3. 结论</h2>
+<div class='note'><p>run3 尚未全部完成(0/8 路已有 eval)。待全部完成后重跑本脚本自动填充 mean+/-std 与配对检验。</p></div>
+<hr><p style="text-align:center;color:#7f8c8d;font-size:0.9em">
+BaiZe Harness R3150 2026-11-29 08:03<br>
+SWE-bench Verified 500 doubao-pro 8-way 三轮汇总 (run1/run2/run3)
+</p></body></html>

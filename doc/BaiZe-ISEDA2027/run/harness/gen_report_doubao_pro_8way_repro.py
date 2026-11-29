@@ -58,7 +58,10 @@ def load_eval(path):
 rows = []
 for h in HARNESSES:
     r1 = load_eval(os.path.join(EVAL_DIR, f"eval_doubao_pro_{h}_run1.json"))
-    r2 = load_eval(os.path.join(EVAL_DIR, f"eval_doubao_pro_{h}.json"))
+    # run2 eval may be suffixed (_run2, per 08:2x 令) or default (no suffix); try both.
+    r2 = load_eval(os.path.join(EVAL_DIR, f"eval_doubao_pro_{h}_run2.json"))
+    if r2 is None:
+        r2 = load_eval(os.path.join(EVAL_DIR, f"eval_doubao_pro_{h}.json"))
 
     r1_resolved = len(r1["resolved"]) if r1 else 0
     r2_resolved = len(r2["resolved"]) if r2 else 0

@@ -1,0 +1,383 @@
+{
+  "generated": "2026-11-29 08:03",
+  "round": "R3150",
+  "denominator": 500,
+  "harnesses": {
+    "cline-patched": {
+      "display": "zhulong(cline-patched)",
+      "version": "3.0.76",
+      "runs": {
+        "run1": {
+          "eval": true,
+          "resolved": 312,
+          "n": 499,
+          "pass_pct": 62.4,
+          "total_tokens": 684558536,
+          "input_tokens": 671769166,
+          "output_tokens": 12789370,
+          "n_api_calls": 41087,
+          "pred_files": 500
+        },
+        "run2": {
+          "eval": false,
+          "resolved": null,
+          "n": 0,
+          "pass_pct": null,
+          "total_tokens": 109128654,
+          "input_tokens": 106569639,
+          "output_tokens": 2559015,
+          "n_api_calls": 8193,
+          "pred_files": 76
+        },
+        "run3": {
+          "eval": false,
+          "resolved": null,
+          "n": 0,
+          "pass_pct": null,
+          "total_tokens": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "n_api_calls": 0,
+          "pred_files": 0
+        }
+      },
+      "mean_pass_pct": 62.4,
+      "std_pass_pct": 0.0,
+      "n_runs_for_std": 1,
+      "mcnemar": {
+        "run1_vs_run2": null,
+        "run2_vs_run3": null,
+        "run1_vs_run3": null
+      }
+    },
+    "codex": {
+      "display": "codex",
+      "version": "0.172.0",
+      "runs": {
+        "run1": {
+          "eval": true,
+          "resolved": 220,
+          "n": 497,
+          "pass_pct": 44.0,
+          "total_tokens": 809150834,
+          "input_tokens": 794638009,
+          "output_tokens": 14512825,
+          "n_api_calls": 46814,
+          "pred_files": 500
+        },
+        "run2": {
+          "eval": false,
+          "resolved": null,
+          "n": 0,
+          "pass_pct": null,
+          "total_tokens": 117281264,
+          "input_tokens": 114501994,
+          "output_tokens": 2779270,
+          "n_api_calls": 8858,
+          "pred_files": 75
+        },
+        "run3": {
+          "eval": false,
+          "resolved": null,
+          "n": 0,
+          "pass_pct": null,
+          "total_tokens": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "n_api_calls": 0,
+          "pred_files": 0
+        }
+      },
+      "mean_pass_pct": 44.0,
+      "std_pass_pct": 0.0,
+      "n_runs_for_std": 1,
+      "mcnemar": {
+        "run1_vs_run2": null,
+        "run2_vs_run3": null,
+        "run1_vs_run3": null
+      }
+    },
+    "opencode": {
+      "display": "opencode",
+      "version": "v1.19.6",
+      "runs": {
+        "run1": {
+          "eval": true,
+          "resolved": 321,
+          "n": 499,
+          "pass_pct": 64.2,
+          "total_tokens": 305795034,
+          "input_tokens": 300377198,
+          "output_tokens": 5417836,
+          "n_api_calls": 16967,
+          "pred_files": 500
+        },
+        "run2": {
+          "eval": false,
+          "resolved": null,
+          "n": 0,
+          "pass_pct": null,
+          "total_tokens": 109150130,
+          "input_tokens": 106559234,
+          "output_tokens": 2590896,
+          "n_api_calls": 8139,
+          "pred_files": 82
+        },
+        "run3": {
+          "eval": false,
+          "resolved": null,
+          "n": 0,
+          "pass_pct": null,
+          "total_tokens": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "n_api_calls": 0,
+          "pred_files": 0
+        }
+      },
+      "mean_pass_pct": 64.2,
+      "std_pass_pct": 0.0,
+      "n_runs_for_std": 1,
+      "mcnemar": {
+        "run1_vs_run2": null,
+        "run2_vs_run3": null,
+        "run1_vs_run3": null
+      }
+    },
+    "pi": {
+      "display": "pi",
+      "version": "1.6.1",
+      "runs": {
+        "run1": {
+          "eval": true,
+          "resolved": 331,
+          "n": 500,
+          "pass_pct": 66.2,
+          "total_tokens": 702170854,
+          "input_tokens": 689109846,
+          "output_tokens": 13061008,
+          "n_api_calls": 42080,
+          "pred_files": 500
+        },
+        "run2": {
+          "eval": false,
+          "resolved": null,
+          "n": 0,
+          "pass_pct": null,
+          "total_tokens": 109193977,
+          "input_tokens": 106594200,
+          "output_tokens": 2599777,
+          "n_api_calls": 8191,
+          "pred_files": 75
+        },
+        "run3": {
+          "eval": false,
+          "resolved": null,
+          "n": 0,
+          "pass_pct": null,
+          "total_tokens": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "n_api_calls": 0,
+          "pred_files": 0
+        }
+      },
+      "mean_pass_pct": 66.2,
+      "std_pass_pct": 0.0,
+      "n_runs_for_std": 1,
+      "mcnemar": {
+        "run1_vs_run2": null,
+        "run2_vs_run3": null,
+        "run1_vs_run3": null
+      }
+    },
+    "claude-code": {
+      "display": "claude-code",
+      "version": "2.1.332",
+      "runs": {
+        "run1": {
+          "eval": true,
+          "resolved": 316,
+          "n": 500,
+          "pass_pct": 63.2,
+          "total_tokens": 724315710,
+          "input_tokens": 710838191,
+          "output_tokens": 13477519,
+          "n_api_calls": 43365,
+          "pred_files": 500
+        },
+        "run2": {
+          "eval": false,
+          "resolved": null,
+          "n": 0,
+          "pass_pct": null,
+          "total_tokens": 112849450,
+          "input_tokens": 110182762,
+          "output_tokens": 2666688,
+          "n_api_calls": 8450,
+          "pred_files": 78
+        },
+        "run3": {
+          "eval": false,
+          "resolved": null,
+          "n": 0,
+          "pass_pct": null,
+          "total_tokens": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "n_api_calls": 0,
+          "pred_files": 0
+        }
+      },
+      "mean_pass_pct": 63.2,
+      "std_pass_pct": 0.0,
+      "n_runs_for_std": 1,
+      "mcnemar": {
+        "run1_vs_run2": null,
+        "run2_vs_run3": null,
+        "run1_vs_run3": null
+      }
+    },
+    "hermes": {
+      "display": "hermes",
+      "version": "git.e0dcc39",
+      "runs": {
+        "run1": {
+          "eval": true,
+          "resolved": 300,
+          "n": 497,
+          "pass_pct": 60.0,
+          "total_tokens": 797722438,
+          "input_tokens": 783133787,
+          "output_tokens": 14588651,
+          "n_api_calls": 46916,
+          "pred_files": 500
+        },
+        "run2": {
+          "eval": false,
+          "resolved": null,
+          "n": 0,
+          "pass_pct": null,
+          "total_tokens": 113735738,
+          "input_tokens": 111058394,
+          "output_tokens": 2677344,
+          "n_api_calls": 8535,
+          "pred_files": 64
+        },
+        "run3": {
+          "eval": false,
+          "resolved": null,
+          "n": 0,
+          "pass_pct": null,
+          "total_tokens": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "n_api_calls": 0,
+          "pred_files": 0
+        }
+      },
+      "mean_pass_pct": 60.0,
+      "std_pass_pct": 0.0,
+      "n_runs_for_std": 1,
+      "mcnemar": {
+        "run1_vs_run2": null,
+        "run2_vs_run3": null,
+        "run1_vs_run3": null
+      }
+    },
+    "deepseek-harness": {
+      "display": "deepseek-harness",
+      "version": "0.2.2rc2",
+      "runs": {
+        "run1": {
+          "eval": true,
+          "resolved": 224,
+          "n": 490,
+          "pass_pct": 44.800000000000004,
+          "total_tokens": 785772845,
+          "input_tokens": 771354761,
+          "output_tokens": 14418084,
+          "n_api_calls": 46102,
+          "pred_files": 500
+        },
+        "run2": {
+          "eval": false,
+          "resolved": null,
+          "n": 0,
+          "pass_pct": null,
+          "total_tokens": 112282994,
+          "input_tokens": 109634694,
+          "output_tokens": 2648300,
+          "n_api_calls": 8490,
+          "pred_files": 65
+        },
+        "run3": {
+          "eval": false,
+          "resolved": null,
+          "n": 0,
+          "pass_pct": null,
+          "total_tokens": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "n_api_calls": 0,
+          "pred_files": 0
+        }
+      },
+      "mean_pass_pct": 44.8,
+      "std_pass_pct": 0.0,
+      "n_runs_for_std": 1,
+      "mcnemar": {
+        "run1_vs_run2": null,
+        "run2_vs_run3": null,
+        "run1_vs_run3": null
+      }
+    },
+    "zhulong": {
+      "display": "zhulong(no policy)",
+      "version": "no policy",
+      "runs": {
+        "run1": {
+          "eval": true,
+          "resolved": 325,
+          "n": 494,
+          "pass_pct": 65.0,
+          "total_tokens": 358516681,
+          "input_tokens": 352113987,
+          "output_tokens": 6402694,
+          "n_api_calls": 19735,
+          "pred_files": 499
+        },
+        "run2": {
+          "eval": false,
+          "resolved": null,
+          "n": 0,
+          "pass_pct": null,
+          "total_tokens": 111299187,
+          "input_tokens": 108681400,
+          "output_tokens": 2617787,
+          "n_api_calls": 8412,
+          "pred_files": 56
+        },
+        "run3": {
+          "eval": false,
+          "resolved": null,
+          "n": 0,
+          "pass_pct": null,
+          "total_tokens": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "n_api_calls": 0,
+          "pred_files": 0
+        }
+      },
+      "mean_pass_pct": 65.0,
+      "std_pass_pct": 0.0,
+      "n_runs_for_std": 1,
+      "mcnemar": {
+        "run1_vs_run2": null,
+        "run2_vs_run3": null,
+        "run1_vs_run3": null
+      }
+    }
+  }
+}

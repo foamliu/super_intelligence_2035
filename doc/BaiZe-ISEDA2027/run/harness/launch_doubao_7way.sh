@@ -44,9 +44,12 @@ HARNESSES=("cline-patched" "codex" "opencode" "pi" "claude-code" "hermes" "deeps
 # ── Env vars for run_verified_full.py ──
 export HARNESS_MODEL="$DOUBAO_MODEL"
 export MODEL_SUFFIX="$DOUBAO_MODEL"
-export PRED_SUBDIR="predictions_doubao_pro"
-export WORKDIR_TAG="_doubao_pro"
-export EVAL_TAG="doubao_pro_"
+# Env-overridable so run2/run3 can use suffixed dirs without colliding
+# (defaults unchanged = original 11-27 behavior). 2026-11-29 08:2x 令: r3 → _run3.
+export PRED_SUBDIR="${PRED_SUBDIR:-predictions_doubao_pro}"
+export WORKDIR_TAG="${WORKDIR_TAG:-_doubao_pro}"
+export EVAL_TAG="${EVAL_TAG:-doubao_pro_}"
+export RUN_ID_PREFIX="${RUN_ID_PREFIX:-verified_full}"
 export PREDICT_WORKERS="${PREDICT_WORKERS:-1}"
 export PATH="$HOME/.bun/bin:$PATH"
 export PYTHONUNBUFFERED=1
