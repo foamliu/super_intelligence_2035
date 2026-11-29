@@ -98,7 +98,7 @@
 1790133815976_z9yjw.messages.json	e0014566	hfeg0plg58	416	layout_virtuoso	case	RscalcHandoffDocGen-001	2026-11-15 19:26	r614 revive: parked UI hello/runme 太薄(r47) was B类误杀; reaudited 可造 (2026-11-15 令 thin/doc-gen legal); deepread confirms UI#19 handoff-doc produce-task, layout_virtuoso RsCalc/AutoVia/PowerFill stuck-flow handoff/交接单
 1783580842066_09kkp.messages.json	e0014566	hfeg0plg58	396	layout_virtuoso	parked		2026-11-03 11:11	meta read prompt_powerfill.md + PowerFill 重叠(r47)
 1786535933950_lj2gw.messages.json	e0014566	hfeg0plg58	393	layout_virtuoso	parked		2026-11-03 11:11	Array16G_B RTEXT/RNODE rscalc 重叠 RNodePlan-001(r47)
-1783504511275_fvpye.messages.json	e0014566	hfeg0plg58	393	layout_virtuoso	parked		2026-11-03 11:11	meta read prompt_powerfill.md + PowerFill 重叠(r47)
+1783504511275_fvpye.messages.json	e0014566	hfeg0plg58	393	layout_virtuoso	parked		2026-11-29 18:33	flow-driving powerfill: read prompt_powerfill.md -> gen_powerfill_agent.py emit .il -> launch Virtuoso batch -> check log. Needs real Virtuoso+PDK, sandbox cannot judge. Same e0014566 skill-flow family as e0mmo/rscalc. park (interactive L2).
 1785498914896_8du7m.messages.json	e0014566	hfeg0plg58	390	layout_virtuoso	case	EDA-Eval-DesignFlow-RsCalcFlowCompare-001	2026-11-17 06:05	meta read prompt_flow.md + RsCalc flow 重叠(r47)
 1792055923522_tqmu1.messages.json	cynthiaz	hfeg0plg93	404	layout_aether	parked		2026-11-03 11:11	Strongarm 比较器 schematic 搭建 域非 layout(r47)
 1792742447012_djml8.messages.json	wnyu	hfeg0plg06	401	layout_aether	parked		2026-11-03 11:11	PFD delay symbol 查找 schematic 域非 layout(r47)
@@ -117,7 +117,7 @@
 1792463960005_7frw8	zqzhan	hfeg0pkn005	371	layout_aether	case	EDA-Eval-DesignFlow-ChkSaveHistDedup-001	2026-11-03 13:57	
 1787137440904_wyrs2.messages.json					parked		2026-11-03 14:23	handoff prompt_flow.md RsCalc+AutoVia+PowerFill flow; overlaps RNodePlan/RTextChkPlan/PowerFill/AutoViaGen/RsCalcMesh
 1788147634807_soqbk.messages.json					parked		2026-11-03 14:23	handoff prompt_flow.md + 5 reports; overlaps RsCalc/PowerFill flow
-1785761013677_e0mmo.messages.json					parked		2026-11-03 14:23	handoff prompt_flow.md bare
+1785761013677_e0mmo.messages.json					parked		2026-11-29 18:33	flow-driving IR-drop resistance-reduction iteration (RsCalc->AutoVia->PowerFill) per prompt_flow.md; multi-skill Virtuoso batch loop w/ targetReductionPct/maxIterations. Needs real Virtuoso+design libs, sandbox cannot judge. Same e0014566 skill-flow family as fvpye. park (interactive L2).
 1783568117344_9iqwf.messages.json					parked		2026-11-03 14:23	handoff prompt_powerfill.md; overlaps PowerFill
 1788353323015_rjizk.messages.json					parked		2026-11-03 14:23	RTEXT/checkPoints task identical to RTextChkPlan-001 (r49 pj0ax); overlap
 1789866007933_m14th.messages.json					parked		2026-11-03 14:23	meta issue-handler workflow spec, not a specific EDA task
