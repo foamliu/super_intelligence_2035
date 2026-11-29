@@ -128,3 +128,27 @@ DEBT:3（连续三轮无新 case）触发「转不依赖新候选产出」条款
 - **GAP?-NECRC（2 条）**：LdoCircuitReport / VdleqCellHierExtract — `NEG_RC=1`，待逐条复验（HierNetTrace 已证为 selftest 误报→PASS）。
 
 后续轮次按此队列逐批修复（D 自己的 case 直接修；A/B/C 线另行处理）。修复优先级：GAP-FAKEPASS > GAP?-BOOL > REF-BROKEN > REVIEW-INFRA。
+
+## r1735 续修 2 条 GAP-FAKEPASS · 2026-11-29
+
+### 根因复核(34 条队列全扫)
+逐条 grep 队列 case 的 check.py:全部 check() 末尾 `return True`(条件算入 conditions/results dict 但未 enforce)。按 enforce 风格分两类:
+- cond_dict>0(4 条):条件明确存 dict,`return True` 忽略 ⇒ 真 hole(NetlistPortClean k=14 / ScriptParamExplainQA k=15 / SenseAmpBuild k=12 / SimFailTimeoutDiagQA k=15)。
+- cond_dict=0(3 条):用 raise/早 return tuple 风格,需读 body(LvsMrcBrknetDiag / SimAccelCellReco / XfightingDiag)。
+
+**关键发现**:NetlistPortClean/SenseAmpBuild 的 selftest 用 `try: check(); PASS except: FAIL` 判 PASS(无 raise=PASS) ⇒ 若 check 返 dict(无 raise)selftest 仍判 LEAK ⇒ 正确修法=激活已有 `_summarize(conditions)`(raises on fail),非返 dict。这与 r1734 Aplmmx/WrTimeSame(其 selftest 用 truthy/dict)不同 —— 必须按各 case selftest 约定选修法。
+
+### 本轮修复(2 条,最清晰低风险)
+| case | k | 修法 | selftest 5neg | first-fail distinct | REF | SKIP_RUN=1 |
+|---|---|---|---|---|---|---|
+| NetlistPortClean-001 | 14 | `return True`→`_summarize(conditions); return True` | 全 FAIL NEG_RC=0 | {a,j,d,i,f} | PASS 14/14 | 框架接受 |
+| SenseAmpBuild-001 | 12 | 同上 | 全 FAIL NEG_RC=0 | {a,j,d,f,e} | PASS 12/12 | 框架接受 |
+
+修法只激活已写 enforcement 函数(_summarize 已存在但未调用),不改断言逻辑/条数/严格度。JSON test 字段 3-way sha sync。live_eval_changes.tsv 登记 2 行(jl 不变 [L0,L1],repo_commit=ce4ec021c)。
+
+### 累计进度
+GAP-FAKEPASS 修复 4/9(r1734 修 2 + r1735 修 2),剩 5 条待修:
+- cond_dict=0 三条(LvsMrcBrknetDiag/SimAccelCellReco/XfightingDiag):读 body 定 enforce 点。
+- cond_dict>0 二条(ScriptParamExplainQA/SimFailTimeoutDiagQA):有早 return tuple + __main__ unpack,同 r1734 WrTimeSame 改 dict + __main__。
+
+27 GAP?(SUSPECT-BOOL)疑同根(selftest unpack bool 崩),待修 check 返回形状后多数转 PASS 或显 hole。
