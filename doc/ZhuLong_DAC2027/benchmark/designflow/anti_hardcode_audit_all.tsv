@@ -194,7 +194,7 @@ D	EDA-Eval-DesignFlow-LDOGen-001	18	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 
 D	EDA-Eval-DesignFlow-LFGatingCircuitFindQA-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK |   degen_print_valid_json: FAIL(ok)
 D	EDA-Eval-DesignFlow-LFSRCircuitIdentQA-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_SELFTEST: PASS (3 negs + 3 degens all FAIL)
 D	EDA-Eval-DesignFlow-LatDffRsHierExtract-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL — judge is sound.
-D	EDA-Eval-DesignFlow-LatchFFDiagnoseQA-001	14	?	?	?	?	?	GAP?	batch-selftest rc=1 GAP-SUSPECT-BOOL | TypeError: cannot unpack non-iterable bool object
+D	EDA-Eval-DesignFlow-LatchFFDiagnoseQA-001	14	y	y	FAIL	FAIL	FAIL	RESOLVED-r1740	r1740 RAISE-OK selftest-infra fix (no real hole): check() raised on every fail; __main__ tuple-unpack crashed selftest. Fixed return True→{pass:True}+__main__+selftest. 3neg(LatchFF)/5neg(SaTrans)/3neg(Wtm)全FAIL + REF PASS.
 D	EDA-Eval-DesignFlow-LatchFFExtract-001	18	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0  (all negatives FAIL; section-4.9 fakes distinct)
 D	EDA-Eval-DesignFlow-LatchListMatch-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC: 0  all_fail=True  distinct=6
 D	EDA-Eval-DesignFlow-LdoCircuitReport-001	16	?	?	?	?	?	GAP?	batch-selftest rc=1 GAP-SUSPECT-NECRC | NEG_RC=1
@@ -338,7 +338,7 @@ D	EDA-Eval-DesignFlow-RsDistReport-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest
 D	EDA-Eval-DesignFlow-RunTraceTimingDiagQA-001	15	?	?	?	?	?	REVIEW	batch-selftest rc=1 REVIEW-OTHER | ALL_NEGATIVES_FAIL: False
 D	EDA-Eval-DesignFlow-SAConnCheckQA-001	13	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | RESULT: OK (NEG_RC=0, ref PASS)
 D	EDA-Eval-DesignFlow-SPFNetlistCompare-001	17	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | SELFTEST: ALL OK
-D	EDA-Eval-DesignFlow-SaTransistorExtract-001	16	?	?	?	?	?	GAP?	batch-selftest rc=1 GAP-SUSPECT-BOOL | TypeError: 'bool' object is not subscriptable
+D	EDA-Eval-DesignFlow-SaTransistorExtract-001	16	y	y	FAIL	FAIL	FAIL	RESOLVED-r1740	r1740 RAISE-OK selftest-infra fix (no real hole): check() raised on every fail; __main__ tuple-unpack crashed selftest. Fixed return True→{pass:True}+__main__+selftest. 3neg(LatchFF)/5neg(SaTrans)/3neg(Wtm)全FAIL + REF PASS.
 D	EDA-Eval-DesignFlow-SacapBl2blCompare-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0 (negatives failing: 5/5) n_distinct=3 labels=['c', 'e', 'h']
 D	EDA-Eval-DesignFlow-SacapBlCouplingSummary-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | negative_selftest: ALL PASS (all negatives correctly fail)
 D	EDA-Eval-DesignFlow-SchFixFloating-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEGATIVE_SELFTEST PASS
@@ -492,7 +492,7 @@ D	EDA-Eval-DesignFlow-Wr4thCkMeas-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest 
 D	EDA-Eval-DesignFlow-WrCornerCmp-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL — OK
 D	EDA-Eval-DesignFlow-WrTimeSameDiagQA-001	15	y	y	FAIL	FAIL	FAIL	PASS	r1734 batch-audit found GAP-FAKEPASS (check return True toothless) → FIXED same round. r1734 FIXED: check() return True→{pass:all_pass}+tuple→dict; 3 neg全FAIL, REF passed=True, contract-compliant
 D	EDA-Eval-DesignFlow-WtmWriteCheckReviewQA-001	12	?	?	?	?	?	REF-BROKEN	batch-selftest rc=1 REF-BROKEN | REF FAIL - reference solution must PASS all conditions:
-D	EDA-Eval-DesignFlow-WtmWriteDataReviewQA-001	14	?	?	?	?	?	GAP?	batch-selftest rc=1 GAP-SUSPECT-BOOL | TypeError: cannot unpack non-iterable bool object
+D	EDA-Eval-DesignFlow-WtmWriteDataReviewQA-001	14	y	y	FAIL	FAIL	FAIL	RESOLVED-r1740	r1740 RAISE-OK selftest-infra fix (no real hole): check() raised on every fail; __main__ tuple-unpack crashed selftest. Fixed return True→{pass:True}+__main__+selftest. 3neg(LatchFF)/5neg(SaTrans)/3neg(Wtm)全FAIL + REF PASS.
 D	EDA-Eval-DesignFlow-WvAcReportGen-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_SELFTEST PASS: all 8 negatives FAIL
 D	EDA-Eval-DesignFlow-WvBusTimingAnalyzeProduce-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL FAKES FAIL: True
 D	EDA-Eval-DesignFlow-WvCliCoreProduce-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEGATIVES PASS (BUG): 0
