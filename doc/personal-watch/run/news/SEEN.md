@@ -4135,3 +4135,15 @@
 | 2026-11-29 | 深蓝邓承浩谈华为乾崑与星驰辅助驾驶差异：定位不同，资源共享、流程质量同标 | IT之家 `1/034/213` | news（第 373 轮 · §5） | https://www.ithome.com/1/034/213.htm |
 | 2026-11-29 | 人形机器人首次担任领跑员：荣耀「闪电」亮相 2026 高百接力赛总决赛 | IT之家 `1/034/200` | news（第 373 轮 · §6） | https://www.ithome.com/1/034/200.htm |
 | 2026-11-29 | 北京亦庄 OPC 超级派举办：首个全国性 OPC 赛事，2 万平方米街区 200 家 OPC 展位 | 中新网 `10739686` | news（第 373 轮 · §6） | https://www.chinanews.com.cn/cj/2026/11-29/10739686.shtml |
+| 2026-11-30 | Manifold AI（流形空间）WorldScape Policy 2.5-Preview 登顶 RoboDojo-Sim 主榜（36.05 分）、Bench2Dex 纯视觉第一 | 量子位 `513753` | news（第 374 轮 · §1） | https://www.qbitai.com/2026/11/513753.html |
+| 2026-11-30 | 阿里 Qoder IDE V1.42 恢复手机远程控制（看进度/点确认/追加指令，报道称仅 iOS） | IT之家 `1/034/241` | news（第 374 轮 · §1） | https://www.ithome.com/1/034/241.htm |
+| 2026-11-30 | 研究：AI 编程智能体过度编辑实证，SWE-bench Verified 约 11% 代码改动不必要、其中 89% 改行为（DRA 方法） | arXiv `2611.34875` | news（第 374 轮 · §1 · 研究/预印本） | https://arxiv.org/abs/2611.34875 |
+| 2026-11-30 | 研究：多用户语音 AI 基准 μ-Bench，13 个语音 agent 闭源最高 62.24%/65.44%、开源权重 20% | arXiv `2611.34920` | news（第 374 轮 · §2 · 研究/预印本） | https://arxiv.org/abs/2611.34920 |
+| 2026-11-30 | 「o1 之父」Noam Brown 劝优秀学生辍学、加入 AI 实验室（No Limit 扑克机器人赛） | 量子位 `513767` | news（第 374 轮 · §5） | https://www.qbitai.com/2026/11/513767.html |
+| 2026-11-30 | 三星电机首次拒绝某全球科技巨头压价，AI 需求旺致 MLCC 供应收紧成谈判筹码 | IT之家 `1/034/240` | news（第 374 轮 · §5） | https://www.ithome.com/1/034/240.htm |
+| 2026-11-30 | HMD Rise 在印度发布，Indus AI 助手（Sarvam AI 合作）支持 22 种印度语 | IT之家 `1/034/228` | news（第 374 轮 · §5） | https://www.ithome.com/1/034/228.htm |
+| 2026-11-30 | 全球规模最大计算机专题博物馆 CCF 计算机博物馆在浙江东阳横店开馆（建筑面积约 6 万㎡） | IT之家 `1/034/239` | news（第 374 轮 · §6） | https://www.ithome.com/1/034/239.htm |
+| 2026-11-30 | Maco-RL：混合任务 RL 扩展 agent 能力（配额式异步 rollout + TBS，作者自报 Qwen3.5-27B 43.6→60.1） | arXiv `2611.34703` | paper（第 374 轮 · 附录非新闻） | https://arxiv.org/abs/2611.34703 |
+| 2026-11-30 | CARE-OPD：长程 agent 的 on-policy 蒸馏（SWE-bench Verified 59.5%，相对异步在线 OPD 训练时间 -45%，作者自报） | arXiv `2611.34756` | paper（第 374 轮 · 附录非新闻） | https://arxiv.org/abs/2611.34756 |
+| 2026-11-30 | 钛媒体《国产芯片涨出历史最高，国产算力开启「挑大梁」时代？》（专栏/评论） | 钛媒体 | analysis（第 374 轮 · 附录非新闻） | https://www.tmtpost.com/8221633.html |
+| 2026-11-30 | 极空间私有云就少数设备遭勒索病毒攻击发布安全提醒（非 AI 主题） | IT之家 `1/034/211` | tool（第 374 轮 · 附录非新闻） | https://www.ithome.com/1/034/211.htm |
