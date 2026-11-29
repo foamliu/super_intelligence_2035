@@ -1,20 +1,20 @@
 WAITING: 0
 
-> 🔧 **心跳 · 2026-11-30 03:39 · #3763 · S2 长跑监控（只读）· iter=366,100/700,000 (52.3%) · step avg10=7.32s ✅below gate（outliers rotated out·#3762=7.52s→#3763=7.32s·4 outliers@365930-365970 now out of avg10 window·in avg20 only）· step avg20=7.46s ⚠️slightly above gate（outliers still in avg20 window·will rotate out in ~6-7 iters/~8min） · loss avg=1.487（range 1.478-1.497·stable✅）· 0NaN · 0skip · 16×GPU .29=8×97-100%/.12=8×94-100% · S2 blend active · 366k ckpt saved✅(03:26) · autoqueue idle · next ckpt=368k ETA~07:30 · next 10k eval=370k ETA~11:30 · 训练健康✅（step recovered·transient spike confirmed·no action needed）**
-> - **训练健康**：.29 pretrain_launcher PID 78322 活跃(uptime~31.9h·etimes~114700s) · DDP 正常（训练持续推进✅·iter 366030→366100 in ~8.5min=70 steps）· 自 Nov28 20:46 起跑（config E: nw=2+no_mmap），已稳定运行 ~31.9h / ~16,100 步。
-> - **吞吐**：step times last10(366010-366100)=7190/7181/7315/7436/7628/7307/7219/7282/7401/7203ms avg=7316ms=7.32s ✅below gate（#3762=7.52s→#3763=7.32s·4 outliers@365930-365970(8248/7716/8261/8120ms) rotated out of avg10 window✅·now only in avg20·underlying~7.2-7.3s·nw=2降速路径·worker log=authoritative）· step avg20(365910-366100)=7462ms=7.46s ⚠️slightly above gate（4 outliers still in avg20 window at positions 3,4,6,7·will rotate out in ~6-7 iters/~8min·then avg20→~7.3s✅）· 吞吐 ≈575K tok/s(avg10)。
-> - **Loss**：avg=1.487（range 1.478-1.497·stable✅·no trend·#3762=1.486→#3763=1.487·consistent）· LR 恒定 1.0e-3 · grad norm last10 avg≈0.087（range 0.079-0.095·all normal✅·#3762 spike@365960=0.366 has rotated out of avg10 window·no new spikes）。
-> - **NaN/skip**：0 NaN / 0 skip ✅（全日志grep确认）。
-> - **GPU**：.29 8×97-100% ~73.7-74.2GB ✅（nvidia-smi确认）· .12 8×94-100% ~73.8-74.6GB ✅（SSH确认·训练正常推进）。
-> - **内存**：.29 avail=1003G swap=7.6/8G(si/so=0✅·vmstat确认) · .12 avail=966G swap=1.5/8G(si/so=0✅·SSH确认) · load .29=26.32/.12=25.47(normal✅) · /nas_train 89%(23T avail) · checkpoints=758G。
+> 🔧 **心跳 · 2026-11-30 03:48 · #3764 · S2 长跑监控（只读）· iter=366,170/700,000 (52.3%) · step avg10=7.34s ✅below gate · step avg20=7.34s ✅below gate（outliers@365930-365970 fully rotated out of both windows·#3763 avg20=7.46s→#3764=7.34s·prediction confirmed✅） · loss avg=1.490（range 1.478-1.513·stable✅）· 0NaN · 0skip · 16×GPU .29=8×100%/.12=8×97-100% · S2 blend active · 366k ckpt saved✅(03:26) · autoqueue idle · next ckpt=368k ETA~07:30 · next 10k eval=370k ETA~11:30 · 训练健康✅（all metrics green·transient spike fully resolved）**
+> - **训练健康**：.29 pretrain_launcher PID 78322 活跃(uptime~32.0h·etimes~115080s) · DDP 正常（训练持续推进✅·iter 366100→366170 in ~8.5min=70 steps）· 自 Nov28 20:46 起跑（config E: nw=2+no_mmap），已稳定运行 ~32.0h / ~16,170 步。
+> - **吞吐**：step times last10(366080-366170)=7282/7401/7203/7209/7554/7522/7353/7110/7243/7474ms avg=7335ms=7.34s ✅below gate（#3763=7.32s→#3764=7.34s·stable✅·nw=2降速路径·worker log=authoritative）· step avg20(365980-366170)=7342ms=7.34s ✅below gate（#3763 avg20=7.46s→#3764=7.34s·4 outliers@365930-365970(8248/7716/8261/8120ms) fully rotated out of avg20 window✅·#3763 prediction「avg20→~7.3s in ~8min」confirmed✅）· 吞吐 ≈575K tok/s(avg10)。
+> - **Loss**：avg=1.490（range 1.478-1.513·stable✅·no trend·#3763=1.487→#3764=1.490·consistent）· LR 恒定 1.0e-3 · grad norm last10 avg≈0.089（range 0.079-0.101·all normal✅·no spikes in last20 window）。
+> - **NaN/skip**：0 NaN / 0 skip ✅（worker log 365980-366170 全部确认）。
+> - **GPU**：.29 8×100% ~73.7-74.2GB ✅（nvidia-smi确认）· .12 8×97-100% ~73.8-74.6GB ✅（SSH确认·训练正常推进）。
+> - **内存**：.29 avail=1003G swap=7/8G(si/so=0✅·vmstat确认) · .12 avail=968G swap=1/8G(si/so=0✅·SSH确认) · load .29=26.46/.12=24.83(normal✅) · /nas_train 89%(23T avail) · checkpoints=758G。
 > - **shim**：blend-hot-switch 已生效✅ · cursor offsets 未应用(已知·0.63%重叠·用户令不重启)。
-> - **L1 eval**：360k eval DONE(Avg=58.00%) · autoqueue daemon PID 1952828 alive(uptime~27.4h·idle·no llama-server running on either node) · L1历史：340k=60.13% 350k=58.25% 360k=58.00%。
+> - **L1 eval**：360k eval DONE(Avg=58.00%) · autoqueue daemon PID 1952828 alive(uptime~27.5h·idle·no llama-server running on either node) · L1历史：340k=60.13% 350k=58.25% 360k=58.00%。
 > - **ckpt**：latest=iter_0366000（saved✅ Nov30 03:26）· next save=368000 ETA~Nov30 07:30 · checkpoints dir=758G · /nas_train avail正常。
-> - **autoqueue**：idle（no new 10k ckpt to eval·daemon polling 300s·no llama-server running·step gate check active）· next 10k eval=370k ETA~Nov30 11:30。
-> - **git**：`git fetch origin && git merge origin/main`(fast-forward·ZhuLong/designflow changes only·no pretrain changes)·本轮仅MEMORY心跳。
+> - **autoqueue**：idle（no new 10k ckpt to eval·daemon polling 300s·last poll 03:45:36·no llama-server running·step gate check active）· next 10k eval=370k ETA~Nov30 11:30。
+> - **git**：`git pull`(already up to date)·本轮仅MEMORY心跳。
 > - **research日报**：最新11-30期(published 00:15·pretrain「无本期直接建议」)·本轮无action。下期06:00。
-> - **体积**：MEMORY≈18.3KB ✅ · TASK≈30.4KB ✅（均 ≤32KB）。
-> - **结论**：✅ S2 训练健康·step avg10=7.32s ✅below 7.4s gate（#3762=7.52s→#3763=7.32s·transient spike confirmed recovered·4 outliers@365930-365970 rotated out of avg10 window✅·#3762 条件「若下轮avg10仍>7.4s⇒重记⚠️」NOT triggered）。step avg20=7.46s ⚠️slightly above gate（outliers still in avg20 window·will rotate out in ~8min·then avg20→~7.3s✅·not a concern）。loss avg=1.487 stable✅·grad_norm all normal(0.079-0.095)·NaN/skip/GPU/内存均正常。366k ckpt已落盘✅。autoqueue正确idle。pretrain只读监控（data负责S2重启），不自行重启/改config/跑eval。下轮唤醒重点：①step avg20是否回落<7.4s（outliers rotating out·预计下轮✅）②autoqueue在370k时自动触发L1评测(ETA~11:30) ③368k ckpt落盘(ETA~07:30)。
+> - **体积**：MEMORY≈18.1KB ✅ · TASK≈30.4KB ✅（均 ≤32KB）。
+> - **结论**：✅ S2 训练健康·step avg10=7.34s ✅ · step avg20=7.34s ✅（#3763 avg20=7.46s→7.34s·outliers fully rotated out·prediction confirmed✅）· loss avg=1.490 stable✅·grad_norm all normal(0.079-0.101)·NaN/skip/GPU/内存均正常。366k ckpt已落盘✅。autoqueue正确idle。pretrain只读监控（data负责S2重启），不自行重启/改config/跑eval。下轮唤醒重点：①autoqueue在370k时自动触发L1评测(ETA~11:30) ②368k ckpt落盘(ETA~07:30) ③持续监控step/loss/NaN/skip。
 
 > 🔴 **内存清理巡检 · 2026-11-28 23:0x · #3605 · 用户令（19:0x 查两机内存+清理）**
 >
