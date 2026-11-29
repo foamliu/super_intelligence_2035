@@ -19,7 +19,7 @@ Does NOT touch protocol / benchmark / check.py.
 """
 import argparse, collections, hashlib, json, os, statistics, subprocess, sys
 
-RUN_DIR_ROOT = "/tmp/posttrain_5run_eval"
+RUN_DIR_ROOT = os.environ.get("RUN_DIR_ROOT", "/tmp/posttrain_5run_eval")
 EVAL_ROOT = os.path.expanduser("~/eda_code_eval")
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 PERTASK_PY = os.path.join(SCRIPT_DIR, "baize_posttrain_baseline_pertask_profile.py")
@@ -165,7 +165,7 @@ def _emit(args, completed, run_nums, all_tasks, per_task_pass, per_task_failmode
 
     summary = {
         "arm": args.label,
-        "source": "baseline-nailed §D Stage3 5-run finalize (MiniCPM5-2B base, .17 口径, 修复量尺)",
+        "source": "baseline-nailed §D Stage3 5-run finalize (arm=%s, .17 口径, 修复量尺)" % args.label,
         "protocol": "158 / Pass@1 / 2500s / single-trace / 5-run / -p 8 -n (frozen)",
         "n_runs_completed": n_completed,
         "n_runs_requested": len(run_nums),
@@ -180,8 +180,8 @@ def _emit(args, completed, run_nums, all_tasks, per_task_pass, per_task_failmode
         "four_metric_means_over_runs": four_mean,
         "pertask_profile_present": {str(c["run"]): pertask_loaded.get(c["run"], False) for c in completed},
         "report_model_name_per_run": {str(c["run"]): c["report_model_name"] for c in completed},
-        "note_model_identity": "final_report.model_name=zhulong_deepseek_v32 is a stale config.yaml tag; "
-                               "authoritative identity = curl /v1/models id=minicpm5-2b + 158/158 sessions (B1 PASS)",
+        "note_model_identity": "final_report.model_name is a stale config.yaml tag; "
+                               "authoritative identity = curl /v1/models id + session_models_seen in pertask (B1 crosscheck; see per-run pertask identity_crosscheck)",
         "per_task_pass_count_by_run": {tid: per_task_pass[tid] for tid in all_tasks},
     }
     if args.dry_run:
