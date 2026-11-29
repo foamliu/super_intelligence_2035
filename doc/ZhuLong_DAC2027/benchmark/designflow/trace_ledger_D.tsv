@@ -2153,3 +2153,7 @@ c4c4w					case	EDA-Eval-DesignFlow-AgingAuditProduce-001	2026-11-29 10:05
 1795425125683_x5zks	guangmingz	hfeg0plg97	144	schematic_netlist	case	EDA-Eval-DesignFlow-ValidateInputsNetlistCheckProduce-001	2026-11-29 12:39	deepread: validate_inputs.py netlist校验增强(msg35), 下一轮合成
 1792980198049_jx5kr.messages.json	wellesc	hfeg0pkn004	97	schematic_netlist	case	EDA-Eval-DesignFlow-ConePruneLevelReportProduce-001	2026-11-29 13:03	
 1795518830083_uagly	meng1l	hfeg0plg95	120	schematic_netlist	case	EDA-Eval-DesignFlow-XrunNetlistWarnAnalyzeProduce-001	2026-11-29 13:40	
+1794982677229_1ldhj	jcgu	hfeg0pin003	23	analog_context	parked		2026-11-29 13:56	false-pos: jcgu nomachine auto-terminal launch meta-work (U0='auto-open terminal run cmd'), group-gen-sdl skill-invocation not D produce
+1793785757538_yga1q	jcgu	hfeg0pin003	10	analog_context	parked		2026-11-29 13:56	false-pos: jcgu group-gen-sdl skill-instructions dump (SDL Group Generator layout-matching skill-authoring), 13msgs/54KB skill-driven layout meta-work not D produce
+1795656577512_nzu4w	chuanqiz	hfeg0pnd001	6	waveform	parked		2026-11-29 13:56	false-pos: chuanqiz U0='create meeting-minutes skill' skill-authoring meta-work, not EDA produce
+1795503218017_xnazu	sinanz	hfhds209	17	schematic_netlist	parked		2026-11-29 13:56	wrong-shard: sinanz DRAM Row-Hammer (RHR/DLUT) verification sim env analysis, domain=digital-verification/sim (A or B), not D schematic_netlist/waveform/analog; schematic/lvs/netlist kw incidental from skill-reading
