@@ -1435,3 +1435,4 @@ gu7pf					case	CalibreOverlapArea-001	2026-11-28 09:01
 1795837251173_uwzyt	jingy	hfeg0pkn001	367	physical_verify	case	EDA-Eval-DesignFlow-AutoViaDeckPatch-001	2026-11-29 13:06	corrected user/host (was xxchen/plg56 by misread; summary.tsv user=jingy, hosts=pkn001/plg56/plg86/plg17)
 1791527018879_38l3h	shaoli	hfeg0pkn001	310	physical_verify	case	EDA-Eval-DesignFlow-PrcMetalFilterRefactor-001	2026-11-29 13:52	PRC pipeline trace 2.1MB partial deepread + infra fix; synthesis DEBT next round
 1795507747215_m5p5h.messages.json	panruan	hfeg0plg76	99	physical_verify	case	EDA-Eval-DesignFlow-PowerNetSvrfGen-001	2026-11-29 14:22	
+1795604645918_nmjkq	wenhanz	hfeg0plg91	119	physical_verify	case	EDA-Eval-DesignFlow-DrcRuleClassify-001	2026-11-29 14:40	
