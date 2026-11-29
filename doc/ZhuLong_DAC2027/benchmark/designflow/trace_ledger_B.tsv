@@ -1829,3 +1829,5 @@ y4kgh	zjqiao	hfeahpc505	88	spice_sim	case	EDA-Eval-DesignFlow-CrcAlertFixGen-001
 1795771317558_644fz.messages.json	e0029308	hfeg0plg57	203	spice_sim	case	EDA-Eval-DesignFlow-TTFamilyMergeBuryAuditorProduce-001	2026-11-30 02:47	
 1795744513468_3wuna	vincentz	hfeg0plg58	187	spice_sim	case	EDA-Eval-DesignFlow-NoiseIdTrendDeckGen-001	2026-11-30 03:12	
 1795570154483_nx1wj	victorq	hfeg0plg96	128	spice_sim	case	EDA-Eval-DesignFlow-BitlineCouplingHierComparatorProduce-001	2026-11-30 04:05	
+1795744516715_s3blt.messages.json	vincentz	hfeg0plg58	186	spice_sim	parked		2026-11-30 04:22	duplicate of r1527 3wuna NoiseIdTrendDeckGen (same vincentz noise/id 4-platform trend task, 1s apart)
+1795522620205_7e1ar.messages.json	weiyue	hfeg0pkn005	48	spice_sim	parked		2026-11-30 04:24	matplotlib BI-tool chart pixel-space reproduction (Vtsat_Idsat plot), weak check potential (fuzzy image cmp), continuation session; not clean B-spice
