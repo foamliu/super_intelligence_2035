@@ -1426,4 +1426,4 @@ gu7pf					case	CalibreOverlapArea-001	2026-11-28 09:01
 1792573877934_0ez32	e0020134	hfeg0plg79	40	physical_verify	case	EDA-Eval-DesignFlow-SvrfKwExtract-001	2026-11-29 09:44	
 1795776063068_fu9kt	taodu	hfeg0plg91	447	physical_verify	case	EDA-Eval-DesignFlow-CdlXtractSkillMerge-001	2026-11-29 10:19	
 1795522180913_td5sc.messages.json	wenhanz	hfeg0plg91	246	physical_verify	parked		2026-11-29 10:31	skill-creator meta-task (Context Engineering/AGENTS.md structure design), drc/calibre kw from project context not real physical_verify produce-task
-1794881626386_mmldo.messages.json	yzwang	hfeg0plg56	99	layout_aether	deepread		2026-11-29 10:36	DEBT r1564: pcell pattern overshoot OPC02_mark1 border fix (layout_aether); deepread done, case synthesis pending r1565
+1794881626386_mmldo.messages.json	yzwang	hfeg0plg56	99	layout_aether	case	EDA-Eval-DesignFlow-PcellBorderOverflowFix-001	2026-11-29 10:52	DEBT r1564: pcell pattern overshoot OPC02_mark1 border fix (layout_aether); deepread done, case synthesis pending r1565
