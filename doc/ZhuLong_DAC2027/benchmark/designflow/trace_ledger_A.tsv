@@ -951,3 +951,4 @@ jl461	ericwang	hfeg0plg53	69	cross_domain	parked		2026-11-29 22:52	r1717 fullsca
 1795743694936_lowkx.messages.json	e0048202	hfeg0pkn004	24	eda_other	parked		2026-11-30 02:59	r1731: 19msg conceptual Q&A about spare cell (addSpareInstance/dont_touch/tie0). No checkable deliverable, cannot meet §4 (>=8 independent conditions + hidden B + real-run). Unfit.
 1792650210446_bhzmr.messages.json	wellesc	hfeg0pkn004	385	eda_other	case	EDA-Eval-DesignFlow-XrunStubGen-001	2026-11-30 03:22	
 1795585301757_auz76	wellesc	hfeg0pkn004	355	eda_other	case	EDA-Eval-DesignFlow-ConvertRunScript-001	2026-11-30 03:45	
+1792662300598_f9pgi	wellesc	hfeg0plg17	297	eda_other	case	EDA-Eval-DesignFlow-RailCollapseCheck-001	2026-11-30 04:14	
