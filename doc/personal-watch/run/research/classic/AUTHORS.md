@@ -6,6 +6,8 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-11-29 12:0x · r297）**：作者 **455** 人（编号最大 **455**）· X 已核验 **175**（本轮 **+0**：Ying Wang 的 UCAS 页、Huawei Li 的 UCAS 页、Hongce Zhang 的 PDF 首页均无本人 x/twitter 外链 ⇒ 记「未找到 X」，不猜；Hervé Jégou 存在 `@HerveJegou` / `@hjegou` 两个同名候选，但均无本人主页外链二次核 ⇒ **不登记**）· 已发信 **201**（台账 #1–#201；本窗 **+1**：#201 Ying Wang 中文信；今日 **5/12**）· 实质回信仍 **8 封 / 7 位作者**（≈4.0%；IMAP 只读再核 INBOX **71**，与 09:00 持平；无新实质回信、无新退信；退信 **9**）。本轮 **+3**：Ying Wang 王颖（中科院计算所 · 处理器芯片全国重点实验室，ChipGPT **通讯作者**；A 级 `wangying2009@ict.ac.cn`〔UCAS 官方个人页 `200` / 7,907 B 明文；与论文 PDF 首页通讯作者行 `wangying2009@ict.ac.cn` 一致 ⇒ 双源〕 ⇒ **已发信 #201**，中文）· Hongce Zhang（港科大 / 港科大（广州），AssertLLM 通讯作者；B 级 `hongcezh@ust.hk`〔论文 PDF 首页通讯作者行 `{hongcezh, eezhiyao}@ust.hk` 单源〕 ⇒ 仅建档，守「只发 A 级」）· Huawei Li 李华伟（中科院计算所，ChipGPT 资深合著；A 级 `lihuawei@ict.ac.cn`〔UCAS 官方个人页 `200` / 32,447 B 明文〕 ⇒ 仅建档，守「同一论文 ≤1」）。
+>
 > **当前计数（2026-11-29 09:0x · r295）**：作者 **452** 人（编号最大 **452**）· X 已核验 **175**（本轮 **+2**：`@james_y_zou` 由 Stanford 个人档案页 <https://profiles.stanford.edu/james-zou> `200` / 153,025 B 外链 + 代理抓 `x.com/james_y_zou` `200` / 200,831 B，`og:title` = `James Zou (@james_y_zou) on X`、bio = `@Stanford professor…` ⇒ 双源；`@mertyuksekgonul` 由本人 GitHub <https://github.com/mertyg> `200` / 160,640 B 外链 + 代理抓 `x.com/mertyuksekgonul` `200` / 185,136 B，`og:title` = `Mert Yuksekgonul (@mertyuksekgonul) on X` ⇒ 双源；Darren Edge `@darrenedge` 仅 X 页 `og:title` + bio `Cambridge, UK` 单源、MSR 人员页 `404` ⇒ **待核、不计入已核验**）· 已发信 **200**（台账 #1–#200；本窗 **+1**：#200 James Zou 中文信；今日 **4/12**）· 实质回信仍 **8 封 / 7 位作者**（≈4.0%；IMAP 只读再核 INBOX **71**，与 06:00 持平；无新实质回信、无新退信；退信 **9**）。本轮 **+3**：James Zou（Stanford，TextGrad 资深作者；A 级 `jamesyzou@gmail.com`〔Zou Group 官方联系页 `200` / 7,083 B 明文 `jamesyzou at gmail dot com`〕；X `@james_y_zou` 双源 ⇒ **已发信 #200**，中文）· Mert Yuksekgonul（Stanford / Zou Group，TextGrad 一作；无 A 级明文邮箱；X `@mertyuksekgonul` 双源 ⇒ 待跟踪）· Darren Edge（Microsoft Research Cambridge，GraphRAG 一作；MSR 人员页 `404` ⇒ 在职待复核；无 A 级邮箱；X `@darrenedge` 单源待核 ⇒ 仅建档）。
 >
 > **当前计数（2026-11-29 06:0x · r294）**：作者 **449** 人（编号最大 **449**）· X 已核验 **173**（本轮 **+0 计入双源核验**：Jure Leskovec `@jure` 与 Rex Ying `@RexYing0923` 均由本人主页外链得出、均单源、未再抓 x.com `og:title` 二次确认 ⇒ 记「可跟踪」、**不计入已核验**；Brucek Khailany 未找到 X）· 已发信 **199**（台账 #1–#199；本窗 **+1**：#199 Rex Ying 中文信；今日 **3/12**）· 实质回信仍 **8 封 / 7 位作者**（≈4.1%；IMAP 只读再核 INBOX **71**，与 03:00 持平；无新实质回信、无新退信；退信 **9**）。本轮 **+3**：Jure Leskovec（Stanford 教授；GraphSAGE / GIN 资深作者；X `@jure` 本人主页外链；主页无 A 级明文邮箱 ⇒ 待跟踪）· **Rex (Zhitao) Ying**（Yale CS 助理教授，GraphSAGE 一作；A 级 `rex.ying@yale.edu`〔Yale 官方页 `200` / 67,522 B 明文〕；X `@RexYing0923` 本人主页外链 ⇒ **已发信 #199**，中文）· Brucek Khailany（NVIDIA Research，NVCell 合作者；NVIDIA 页无明文邮箱、未找到 X ⇒ 仅建档）。
@@ -6351,3 +6353,42 @@
 | X 账号 | **`@darrenedge`**（代理抓 `x.com/darrenedge` `200` / 127,727 B，`og:title` = `Darren Edge (@darrenedge) on X`、bio = `Cambridge, UK`；**单源、未从本人主页外链二次核 ⇒ 待核、不计入已核验**，不猜） |
 | 状态 | **仅建档**（无 A 级明文邮箱 ⇒ 不发信；机构与 X 均需后续复核） |
 | 备注 | 语言=英文(判据=英文姓名族属 + 英国机构)。GraphRAG 一作，知识图 + 社区摘要式全局检索方向；对 data 线长文档图式索引与 harness「全局题 vs 局部题」分型有参照价值。 |
+
+### 453. Ying Wang（王颖）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ying Wang 王颖（UCAS 个人页自署「王颖」⇒ 中文） |
+| 机构 | **中国科学院计算技术研究所**（处理器芯片全国重点实验室）；**中国科学院大学**（UCAS）博导 |
+| 代表论文 | **ChipGPT: How far are we from natural language hardware design**（2023，B 轨 **#486**，arXiv `2305.14019`，**通讯作者**） |
+| 邮箱 | **A 级** `wangying2009@ict.ac.cn`（UCAS 官方个人页 <https://people.ucas.ac.cn/~wangying2009> `HTTP 200` / 7,907 B 明文，2026-11-29 12:0x 当场复核；与论文 PDF 首页 `Corresponding Author§` 行邮箱逐字一致 ⇒ **双源**） |
+| 主页 | <https://people.ucas.ac.cn/~wangying2009>（`200` / 7,907 B） |
+| X 账号 | **未找到 X**（UCAS 页无 x.com / twitter.com 外链；🚫 不猜） |
+| 状态 | **已发信 #201**（中文 234 汉字，`SENT OK 2026-11-29 12:11:39`） |
+| 备注 | 语言=中文(判据=中文姓名族属「Ying Wang / 王颖」+ 中国 `.ac.cn` 机构；🚫 未因论文英文判英文)。UCAS 页「招生方向」逐字：**计算机体系结构、物端智能系统、集成电路设计、智能硬件**；本人页自述对「处理器芯片设计、操作系统、边缘人工智能系统搭建」感兴趣。ChipGPT 通讯作者，post-LLM search / 自然语言硬件设计方向。 |
+
+### 454. Hongce Zhang
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hongce Zhang（拼音姓名族属 ⇒ 若发信应中文；汉字名未经本人页面核实，不代拟） |
+| 机构 | **香港科技大学（Guangzhou）/ 香港科技大学**（AssertLLM PDF 第 1 页机构标注 `Hong Kong University of Science and Technology` + `Hong Kong University of Science and Technology (Guangzhou)`） |
+| 代表论文 | **AssertLLM: Generating and Evaluating Hardware Verification Assertions from Design Specifications via Multi-LLMs**（2024，B 轨 **#487**，arXiv `2402.00386`，**通讯作者**；亦为 RTLCoder `2312.08617` 合著） |
+| 邮箱 | **B 级** `hongcezh@ust.hk`（论文 PDF 第 1 页通讯作者行 `* Corresponding Author: {hongcezh, eezhiyao}@ust.hk` **单源**，2026-11-29 12:0x 取 PDF `200` / 760,563 B 并 `pdftotext` 可解析） |
+| 主页 | **未定位**（HKUST(GZ) 教职员页 `https://facultyprofiles.hkust-gz.edu.cn/faculty-personal-site/zhang-hongce` 为 JS 壳 `200` / 1,522 B，未取到明文邮箱 / 个人主页） |
+| X 账号 | **未找到 X**（PDF 与可访问页面均无 x/twitter 外链；🚫 不猜） |
+| 状态 | **仅建档**（只有 B 级地址 ⇒ 守「只发 A 级」，本轮不发信） |
+| 备注 | 语言=中文(判据=拼音姓名族属 + 香港机构；若回信为英文再切换)。验证断言生成 / RTL 生成方向；AssertLLM 的「三段式 + 三定制 LLM」对 designflow 的 verification 题分段判分有直接参照。 |
+
+### 455. Huawei Li（李华伟）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Huawei Li 李华伟（UCAS 个人页自署「李华伟」⇒ 中文） |
+| 机构 | **中国科学院计算技术研究所**（处理器芯片全国重点实验室副主任，研究员）；**中国科学院大学**（UCAS）博导 |
+| 代表论文 | **ChipGPT: How far are we from natural language hardware design**（2023，B 轨 **#486**，arXiv `2305.14019`，资深合著） |
+| 邮箱 | **A 级** `lihuawei@ict.ac.cn`（UCAS 官方个人页 <https://people.ucas.ac.cn/~lihuawei> `HTTP 200` / 32,447 B 明文，2026-11-29 12:0x 当场复核） |
+| 主页 | <https://people.ucas.ac.cn/~lihuawei>（`200` / 32,447 B） |
+| X 账号 | **未找到 X**（UCAS 页无 x.com / twitter.com 外链；🚫 不猜） |
+| 状态 | **仅建档**（A 级地址；本轮同论文已发通讯作者 Ying Wang，守「同一论文 ≤1」⇒ 本轮不发） |
+| 备注 | 语言=中文(判据=中文姓名族属 + 中国 `.ac.cn` 机构)。UCAS 页研究方向逐字：**集成电路设计自动化、智能EDA、处理器设计自动化、数字电路设计验证与测试、软硬件协同设计**；页内职务：2022/06 起处理器芯片全国重点实验室副主任、研究员；**2024-01-01–2027-12-31 中国计算机学会集成电路设计专委会主任**。 |

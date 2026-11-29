@@ -49,7 +49,7 @@
 <header class="hero">
   <h1>论文观察日报 · 2026-11-29</h1>
   <div class="sub">🌅 新一天首窗（00:00）· 今日进度 <b>5 / 5</b>（A 轨满，守「宁少勿凑」）· 数据源 arXiv</div>
-  <div class="meta">更新：2026-11-29 06:0x CST（r294）｜ 双轨：A 最新论文 50% · B 经典论文 50%（B 累计 482）｜ 作者网 449（X 已核验 173）｜ 作者信 199（实质回信 8 信 / 7 人 ≈4.1%）</div>
+  <div class="meta">更新：2026-11-29 12:1x CST（r297）｜ 双轨：A 最新论文 50% · B 经典论文 50%（B 累计 488）｜ 作者网 455（X 已核验 175）｜ 作者信 201（实质回信 8 信 / 7 人 ≈4.0%）</div>
 </header>
 
 <div class="note">
@@ -173,6 +173,18 @@
   </ul>
 </div>
 
+<h3 class="sec">🕒 12:00 时窗（r297 · A 轨仍满 5/5 ⇒ 0 新收；B 轨 / 作者网 / 发信 / 回信照做）</h3>
+<div class="card">
+  <ul>
+    <li><b>A 轨</b>：今日 <b>5/5 已满</b> ⇒ <b>0 新收</b>，不凑第 6 篇。</li>
+    <li><b>B 轨（+3 → 488）</b>：ChipGPT <code>2305.14019</code>（268，2023；&lt;500 按本领域权威收；四阶段零代码框架：提示生成 → 初始 Verilog → output manager 修正并汇入设计空间 → 按目标指标搜索选优，不重训不微调）· AssertLLM <code>2402.00386</code>（99，2024；&lt;500 按本领域权威收；三段式 + 三个定制 LLM 抽取结构规格 / 映射信号定义 / 生成断言，23 个 I/O 的整份设计上 89% 断言语法与功能均正确）· FAISS / Billion-scale similarity search with GPUs <code>1702.08734</code>（7,816，2017；k-selection 达理论峰值 55%、比此前 GPU SOTA 快 8.5×，95M 图像建图 35 分钟、10 亿向量 &lt;12 小时于 4 张 Titan X）。三篇均 arXiv API + abs 页 + OpenAlex 3/3 <code>200</code>，查重 0 命中。</li>
+    <li><b>作者网（+3 → 455，X 已核验 175）</b>：Ying Wang 王颖（中科院计算所，ChipGPT 通讯作者；A 级邮箱 <code>wangying2009@ict.ac.cn</code>，UCAS 官方页与 PDF 通讯作者行双源 ⇒ 已发信 #201）· Hongce Zhang（港科大 / 港科大（广州），AssertLLM 通讯作者；B 级 <code>hongcezh@ust.hk</code>〔PDF 首页单源〕⇒ 仅建档）· Huawei Li 李华伟（中科院计算所，ChipGPT 资深合著；A 级 <code>lihuawei@ict.ac.cn</code> ⇒ 仅建档，守「同一论文 ≤1」）。</li>
+    <li><b>作者信（+1 → 201，今日 5/12）</b>：#201 Ying Wang，<b>中文 234 汉字</b>，<code>SENT OK 12:11:39</code>；专属细节 = 四阶段零代码框架 / 不重训不微调 / 设计空间搜索；三问 = 候选数与验证预算分配 / 语法·可综合性 vs 功能错误分布 + testbench 失败是否单列 / NL→RTL 瓶颈定位。</li>
+    <li><b>回信（IMAP 只读）</b>：INBOX <b>71 封</b>（与 09:00 持平，+0）；<code>SINCE 29-Nov-2026</code> 0 封；<b>0 新实质回信、0 新退信</b>；累计 201 分账 = 实质 8 信/7 人 ≈4.0% · 自动 1 · 退信 9 · 无应答&gt;14d 32 · 未到期 151。</li>
+    <li><b>B 轨对各线的补充建议</b>：harness 对 RTL / spec→artifact 类任务按「生成 / 修正 / 选择」三段记账并固定候选数与评估预算；designflow 的 verification 题给完整 spec、判分同时查语法与功能，并按「结构抽取 / 信号映射 / 断言生成」分段记失败率；data 线做向量检索时并列测 brute-force / IVF / PQ 的 recall–latency 并登记索引与硬件，勿把论文的 8.5× 当成本线结论。以上为经典工作借鉴，<b>不是</b>「已验证可迁移」的结论。</li>
+  </ul>
+</div>
+
 <h3 class="sec">🎯 对各线的可执行建议（6 线齐全，无建议显式写「无」）</h3>
 <div class="card">
   <ul>
@@ -204,13 +216,14 @@
     <li><b>abs 页</b>：<b>5/5 <code>200</code></b>；主分类取自各 abs 页（与 API <code>primary_category</code> 一致）。</li>
     <li><b>去重</b>：五个 ID 在 <code>SEEN.md</code> / <code>papers.jsonl</code> 收录前均 <b>0 命中</b>；同批候选 <code>2611.34920</code> / <code>2611.34617</code> / <code>2611.33943</code> / <code>2611.34934</code> 因相关性或篇幅取舍未收，已核不在表内。</li>
     <li><b>B 轨核验</b>（本窗 3 条）：arXiv API + abs 页 + OpenAlex 各 3/3 <code>200</code>（Deep Compression 9,997 / Lottery Ticket 3,391 / Taming Transformers 5,237；查询日 2026-11-29）；三 ID 条目级查重均 0 命中。</li>
+    <li><b>B 轨核验（12:00 时窗 · 3 条）</b>：arXiv API + abs 页 + OpenAlex 各 3/3 <code>200</code>（ChipGPT 268 / AssertLLM 99 / FAISS 7,816；查询日 2026-11-29）；ChipGPT 与 AssertLLM 另取 PDF 第 1 页核通讯作者（<code>200</code> / 1,707,732 B 与 760,563 B，<code>pdftotext</code> 可解析）；三 ID 条目级查重均 0 命中。</li>
     <li><b>网络</b>：arXiv <code>200</code>、OpenAlex <code>200</code>、X 经代理 <code>200</code>（@songhan_mit / @jefrankle / @robrombach）、GitHub <code>200</code>；SMTP <code>SENT OK 00:05:00</code>、IMAP <code>LOGIN OK</code> / 71 封。</li>
   </ul>
 </div>
 
 <footer>
-  research 线 · <code>research/daily/2026-11-29.html</code> ｜ 自包含单文件（内联 CSS、零外部资源）｜ 更新于 2026-11-29 09:0x CST（r295）<br>
-  本期（r290–r295）：A 轨 <b>5/5</b> · B 轨 <b>+9 → 485</b> · 作者网 <b>+9 → 452</b>（X 已核验 175）· 作者信 <b>+4 → 200</b> · 实质回信 <b>8 信 / 7 人 ≈4.0%</b> · 📰 news_ready <b>1</b> · 🗣 voice_ready <b>0</b>
+  research 线 · <code>research/daily/2026-11-29.html</code> ｜ 自包含单文件（内联 CSS、零外部资源）｜ 更新于 2026-11-29 12:1x CST（r297）<br>
+  本期（r290–r297）：A 轨 <b>5/5</b> · B 轨 <b>+12 → 488</b> · 作者网 <b>+12 → 455</b>（X 已核验 175）· 作者信 <b>+5 → 201</b> · 实质回信 <b>8 信 / 7 人 ≈4.0%</b> · 📰 news_ready <b>1</b> · 🗣 voice_ready <b>0</b>
 </footer>
 
 </div>
