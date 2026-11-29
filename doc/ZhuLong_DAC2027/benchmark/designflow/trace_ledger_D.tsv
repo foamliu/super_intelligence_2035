@@ -2112,7 +2112,7 @@ sroz5	junxu	virtuoso	mc1101	schematic_netlist	case	EDA-Eval-DesignFlow-VirtuosoC
 1794117940808_gy1mi.messages.json	shaoli	hfeg0plg86	113	schematic_netlist	case	EDA-Eval-DesignFlow-SpfLineDiffProduce-001	2026-11-28 17:06	
 1795769060793_gl8mn	yinyus	hfeg0pfn134	451	schematic_netlist	case	EDA-Eval-DesignFlow-NicapCellPlanProduce-001	2026-11-28 17:48	nicap-create skill: CSV(nicapType,nc,nr)->nicap cell planner (cellname/cap/text2/symbol/placement); 0.5->5fF bug; NEW user
 1795480920609_s21dt	krisluo	hfeg0pkn002	151	schematic_netlist	case	EDA-Eval-DesignFlow-FzcpFnDeckGenProduce-001	2026-11-28 18:34	
-1795524485471_q6c1s	sijialv	hfeg0pkn004	180	schematic_netlist	claimed		2026-11-28 18:56	
+1795524485471_q6c1s	sijialv	hfeg0pkn004	180	schematic_netlist	case	EDA-Eval-DesignFlow-SdfMissingDiagProduce-001	2026-11-29 14:23	
 q6c1s					case	EDA-Eval-DesignFlow-VsimSdfFailDiagnoseProduce-001	2026-11-28 19:19	
 1795518550460_3uze0	guangmingz	hfeg0pkn004	176	schematic_netlist	case	EDA-Eval-DesignFlow-PwlTimingExtractProduce-001	2026-11-28 20:36	
 1794376149232_ywyc1.messages.json	e05598	hfeg0pkn003	195	schematic_netlist	claimed		2026-11-28 21:04	
@@ -2144,7 +2144,7 @@ ywyc1					case	EDA-Eval-DesignFlow-HybridConnPathRepairProduce-001	2026-11-28 21
 1794987555129_579yv	adaml	hfhds201	162	schematic_netlist	parked		2026-11-29 09:31	r1701 false-positive: not a produce task (see deepread note); D-keyword counts from read/explain, not generation
 1795593122716_e6pwy	adaml	hfhds201	51	schematic_netlist	parked		2026-11-29 09:31	r1701 false-positive: not a produce task (see deepread note); D-keyword counts from read/explain, not generation
 1794968719744_90j7n	e0025768	hfeg0pnd001	25	schematic_netlist	parked		2026-11-29 09:31	r1701 false-positive: not a produce task (see deepread note); D-keyword counts from read/explain, not generation
-1795832692529_c4c4w.messages.json	tongfanl	hfeg0pkn005	40	schematic_netlist	claimed		2026-11-29 09:41	
+1795832692529_c4c4w.messages.json	tongfanl	hfeg0pkn005	40	schematic_netlist	case	EDA-Eval-DesignFlow-AgingAuditProduce-001	2026-11-29 14:23	
 c4c4w					case	EDA-Eval-DesignFlow-AgingAuditProduce-001	2026-11-29 10:05	
 1792717553022_nf7ba	wellesc	hfeg0pkn004	33	schematic_netlist	parked		2026-11-29 10:34	dup-of-uz2b6-pipeline: wellesc verilog_lib_trans_v1 (older version of r1700 uz2b6 v3copy); same SPICE->Verilog stdcell conversion pipeline, same DUPIDN/mid declaration normalization angle; not distinct enough for standalone case
 1793499972483_8dvt9					case	EDA-Eval-DesignFlow-CellCalibListEnrich-001	2026-11-29 10:51	
