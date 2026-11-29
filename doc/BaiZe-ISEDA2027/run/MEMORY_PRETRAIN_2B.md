@@ -1,20 +1,21 @@
 WAITING: 0
 
-> 🔧 **心跳 · 2026-11-30 03:48 · #3764 · S2 长跑监控（只读）· iter=366,170/700,000 (52.3%) · step avg10=7.34s ✅below gate · step avg20=7.34s ✅below gate（outliers@365930-365970 fully rotated out of both windows·#3763 avg20=7.46s→#3764=7.34s·prediction confirmed✅） · loss avg=1.490（range 1.478-1.513·stable✅）· 0NaN · 0skip · 16×GPU .29=8×100%/.12=8×97-100% · S2 blend active · 366k ckpt saved✅(03:26) · autoqueue idle · next ckpt=368k ETA~07:30 · next 10k eval=370k ETA~11:30 · 训练健康✅（all metrics green·transient spike fully resolved）**
-> - **训练健康**：.29 pretrain_launcher PID 78322 活跃(uptime~32.0h·etimes~115080s) · DDP 正常（训练持续推进✅·iter 366100→366170 in ~8.5min=70 steps）· 自 Nov28 20:46 起跑（config E: nw=2+no_mmap），已稳定运行 ~32.0h / ~16,170 步。
-> - **吞吐**：step times last10(366080-366170)=7282/7401/7203/7209/7554/7522/7353/7110/7243/7474ms avg=7335ms=7.34s ✅below gate（#3763=7.32s→#3764=7.34s·stable✅·nw=2降速路径·worker log=authoritative）· step avg20(365980-366170)=7342ms=7.34s ✅below gate（#3763 avg20=7.46s→#3764=7.34s·4 outliers@365930-365970(8248/7716/8261/8120ms) fully rotated out of avg20 window✅·#3763 prediction「avg20→~7.3s in ~8min」confirmed✅）· 吞吐 ≈575K tok/s(avg10)。
-> - **Loss**：avg=1.490（range 1.478-1.513·stable✅·no trend·#3763=1.487→#3764=1.490·consistent）· LR 恒定 1.0e-3 · grad norm last10 avg≈0.089（range 0.079-0.101·all normal✅·no spikes in last20 window）。
-> - **NaN/skip**：0 NaN / 0 skip ✅（worker log 365980-366170 全部确认）。
-> - **GPU**：.29 8×100% ~73.7-74.2GB ✅（nvidia-smi确认）· .12 8×97-100% ~73.8-74.6GB ✅（SSH确认·训练正常推进）。
-> - **内存**：.29 avail=1003G swap=7/8G(si/so=0✅·vmstat确认) · .12 avail=968G swap=1/8G(si/so=0✅·SSH确认) · load .29=26.46/.12=24.83(normal✅) · /nas_train 89%(23T avail) · checkpoints=758G。
+> 🔧 **心跳 · 2026-11-30 03:58 · #3765 · S2 长跑监控（只读）· iter=366,250/700,000 (52.3%) · ⚠️ step avg10=7.60s ABOVE gate · step avg20=7.46s ABOVE gate（#3764=7.34s→#3765=7.60s·+0.26s/10min·trending up·last step=8.0s）· loss avg=1.496（stable✅）· 0NaN · 0skip · 16×GPU .29=8×100%/.12=8×93-100% · S2 blend active · 366k ckpt saved✅ · autoqueue idle · next ckpt=368k ETA~07:30 · next 10k eval=370k ETA~11:30 · ⚠️ step time above 7.4s gate（NOT eval-related·root cause=AnonPages gradual growth→page cache pressure·nw=2+no_mmap config）· 训练仍在推进（loss/NaN/skip/GPU正常）但吞吐退化⚠️**
+> - **训练健康**：.29 pretrain_launcher PID 78322 活跃(uptime~32.1h·etimes~115300s) · DDP 正常（训练持续推进✅·iter 366170→366250 in ~10min=80 steps）· 自 Nov28 20:46 起跑（config E: nw=2+no_mmap），已运行 ~32.1h / ~16,250 步。
+> - **吞吐**：step times last10(366160-366250)=7243/7474/7703/7560/7451/7938/7508/7442/7704/8008ms avg=7603ms=**7.60s ⚠️ABOVE gate**（#3764=7.34s→#3765=7.60s·+0.26s·trending up）· step avg20(366060-366250)=7460ms=**7.46s ⚠️ABOVE gate**（#3764=7.34s→#3765=7.46s·+0.12s）· last step=8008ms=8.0s（highest in window）· 吞吐≈552K tok/s(avg10)（#3764=575K→#3765=552K·-4.0%）· nw=2降速路径·worker log=authoritative。
+> - **Loss**：avg=1.496（range 1.489-1.516·stable✅·no trend·#3764=1.490→#3765=1.496·consistent）· LR 恒定 1.0e-3 · grad norm last10 avg≈0.089（range 0.079-0.112·all normal✅）。
+> - **NaN/skip**：0 NaN / 0 skip ✅（worker log 366040-366250 全部确认）。
+> - **GPU**：.29 8×100% ~73.7-74.2GB ✅ · .12 8×93-100% ~73.8-74.6GB ✅（SSH确认·训练正常推进）。
+> - **内存**：.29 avail=1004G used=865G swap=7/8G(si/so=0✅) · .12 avail=967G used=891G swap=1/8G(si/so=0✅) · **AnonPages增长**：data Nov28实验时 .29=805G/.12=806G → 现在 .29≈865G/.12≈891G（+60-85G over 30h·gradual RSS growth in DataLoader workers·nw=2+no_mmap）→ page cache减小→NFS read cache miss↑→step time↑ · load .29=25.71/.12=25.68(normal✅) · /nas_train 89%(23T avail) · checkpoints=758G。
 > - **shim**：blend-hot-switch 已生效✅ · cursor offsets 未应用(已知·0.63%重叠·用户令不重启)。
-> - **L1 eval**：360k eval DONE(Avg=58.00%) · autoqueue daemon PID 1952828 alive(uptime~27.5h·idle·no llama-server running on either node) · L1历史：340k=60.13% 350k=58.25% 360k=58.00%。
-> - **ckpt**：latest=iter_0366000（saved✅ Nov30 03:26）· next save=368000 ETA~Nov30 07:30 · checkpoints dir=758G · /nas_train avail正常。
-> - **autoqueue**：idle（no new 10k ckpt to eval·daemon polling 300s·last poll 03:45:36·no llama-server running·step gate check active）· next 10k eval=370k ETA~Nov30 11:30。
+> - **L1 eval**：360k eval DONE(Avg=58.00%) · autoqueue daemon PID 1952828 alive(uptime~27.7h·idle·no llama-server running) · L1历史：340k=60.13% 350k=58.25% 360k=58.00%。
+> - **ckpt**：latest=iter_0366000（saved✅ Nov30 03:26）· next save=368000 ETA~Nov30 07:30 · checkpoints dir=758G。
+> - **autoqueue**：idle · next 10k eval=370k ETA~Nov30 11:30。
 > - **git**：`git pull`(already up to date)·本轮仅MEMORY心跳。
-> - **research日报**：最新11-30期(published 00:15·pretrain「无本期直接建议」)·本轮无action。下期06:00。
-> - **体积**：MEMORY≈18.1KB ✅ · TASK≈30.4KB ✅（均 ≤32KB）。
-> - **结论**：✅ S2 训练健康·step avg10=7.34s ✅ · step avg20=7.34s ✅（#3763 avg20=7.46s→7.34s·outliers fully rotated out·prediction confirmed✅）· loss avg=1.490 stable✅·grad_norm all normal(0.079-0.101)·NaN/skip/GPU/内存均正常。366k ckpt已落盘✅。autoqueue正确idle。pretrain只读监控（data负责S2重启），不自行重启/改config/跑eval。下轮唤醒重点：①autoqueue在370k时自动触发L1评测(ETA~11:30) ②368k ckpt落盘(ETA~07:30) ③持续监控step/loss/NaN/skip。
+> - **research日报**：最新11-30期(00:15·pretrain无建议)·本轮无action。
+> - **体积**：MEMORY≈18.2KB ✅ · TASK≈30.4KB ✅。
+> - **⚠️ step time 退化分析**：①**现象**：avg10 从#3764(03:48)=7.34s→#3765(03:58)=7.60s（+0.26s/10min）· avg10/avg20均超7.4s gate · last step=8.0s · 从data Nov28实验7.02s→现在7.60s（30h +0.58s·~0.019s/h）。②**排除**：NOT eval（无llama-server）·NOT CPU争抢（top=训练本身140%·无竞争进程）·NOT swap（si/so=0双节点）·NOT GPU（16×93-100%）·NOT NaN/skip（0/0）。③**根因**：AnonPages gradual growth（+60-85G/30h）→page cache减小→NFS read latency↑→step time↑。nw=2(仅2 workers/rank)prefetch有限·no_mmap=1使数据载入anonymous memory加剧RSS增长。④**处置**：pretrain只读监控（per例外：S2内存实验与重启由data执行）。不重启/不改config/不跑eval。若step time持续>7.4s或出现>8.5s sustained→需data介入（重启fresh workers or调nw）。当前⚠️待data关注。
+> - **结论**：⚠️ S2 训练仍在推进（loss avg=1.496 stable✅·0NaN/0skip·GPU 16×93-100%·si/so=0）**但 step time 已超 7.4s gate**（avg10=7.60s·avg20=7.46s·trending up from #3764=7.34s）。根因=AnonPages gradual growth(+60-85G/30h)→page cache pressure→NFS read latency↑。非eval/CPU/swap/GPU相关。pretrain只读监控（data负责S2重启/config）。下轮唤醒重点：①step time趋势（继续上升 or 稳定）②若avg10>8.0s sustained→flag待data介入 ③368k ckpt落盘(ETA~07:30) ④autoqueue在370k时自动触发L1评测(ETA~11:30)。
 
 > 🔴 **内存清理巡检 · 2026-11-28 23:0x · #3605 · 用户令（19:0x 查两机内存+清理）**
 >
