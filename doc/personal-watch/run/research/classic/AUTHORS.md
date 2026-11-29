@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-11-29 18:0x · r299）**：作者 **461** 人（编号最大 **461**）· X 已核验 **177**（本轮 **+1**：`@parthsarthi03` 由本人主页 <https://parthsarthi.com/> `200` / 10,745 B 外链 `twitter.com/parthsarthi03` + 代理抓 `x.com/parthsarthi03` `200` / 207,496 B，`og:title` = `Parth Sarthi (@parthsarthi03) / X`、bio = `Co-Founder @chariot_in \| CS @StanfordNLP…` ⇒ 双源；Christopher Manning `@chrmanning` 仅 `og:title` + bio 单源、本人现行主页 `nlp.stanford.edu/~manning/` 代理 `000` ⇒ **待核、不计入**；Chen Qian 未找到 X，不猜）· 已发信 **203**（台账 #1–#203；本窗 **+1**：#203 Parth Sarthi 英文信；今日 **7/12**）· 实质回信仍 **8 封 / 7 位作者**（≈4.0%；IMAP 只读再核 INBOX **71**，与 15:00 持平；无新实质回信、无新退信；退信 **9**）。本轮 **+3**：Christopher D. Manning（Stanford，RAPTOR 末位资深作者；B 级 `manning@cs.stanford.edu`〔2000 年 ex homepage 明文，时效存疑 ⇒ 不发信〕；X `@chrmanning` 单源待核 ⇒ 仅建档）· Parth Sarthi（Stanford，RAPTOR 一作；A 级 `psarthi@stanford.edu`〔本人主页明文 `200` / 10,745 B〕；X `@parthsarthi03` 双源 ⇒ **已发信 #203**，英文）· Chen Qian（清华大学，ChatDev 一作；B 级 `qianc62@gmail.com`〔论文 PDF 首页单源〕；主页未定位 / X 未找到 ⇒ 仅建档）。
 > **当前计数（2026-11-29 15:0x · r298）**：作者 **458** 人（编号最大 **458**）· X 已核验 **176**（本轮 **+1**：`@yihengxu_` 由本人主页 <https://yihengxu.com/> `200` / 10,958 B 外链 `twitter.com/yihengxu_` + 代理抓 `x.com/yihengxu_` `200` / 201,445 B，`og:title` = `Yiheng Xu (@yihengxu_) on X`、bio = `agents research @openai | computer use and more` ⇒ 双源；Ahmed Masry 主页仅有通用分享链接 `twitter.com/twitter`（非本人账号）、Shafiq Joty 未定位本人主页 ⇒ 记「未找到 X」，不猜）· 已发信 **202**（台账 #1–#202；本窗 **+1**：#202 Ahmed Masry 英文信；今日 **6/12**）· 实质回信仍 **8 封 / 7 位作者**（≈4.0%；IMAP 只读再核 INBOX **71**，与 12:00 持平；无新实质回信、无新退信；退信 **9**）。本轮 **+3**：Yiheng Xu（LayoutLM v1 一作；B 级 `charlesyihengxu@gmail.com`〔论文 PDF 首页单源〕；X `@yihengxu_` 双源；B 级 ⇒ 仅建档）· Shafiq Joty（NTU / Salesforce Research，ChartQA 资深作者；B 级 `srjoty@ntu.edu.sg`〔PDF 首页单源〕；本人主页未定位 ⇒ 仅建档）· Ahmed Masry（York University 博士生，ChartQA 一作；A 级 `ahmed.elmasry24653@gmail.com`〔本人主页 `mailto:` 明文 `200` / 21,865 B〕；X 未找到 ⇒ **已发信 #202**，英文）。
 >
 > **当前计数（2026-11-29 12:0x · r297）**：作者 **455** 人（编号最大 **455**）· X 已核验 **175**（本轮 **+0**：Ying Wang 的 UCAS 页、Huawei Li 的 UCAS 页、Hongce Zhang 的 PDF 首页均无本人 x/twitter 外链 ⇒ 记「未找到 X」，不猜；Hervé Jégou 存在 `@HerveJegou` / `@hjegou` 两个同名候选，但均无本人主页外链二次核 ⇒ **不登记**）· 已发信 **201**（台账 #1–#201；本窗 **+1**：#201 Ying Wang 中文信；今日 **5/12**）· 实质回信仍 **8 封 / 7 位作者**（≈4.0%；IMAP 只读再核 INBOX **71**，与 09:00 持平；无新实质回信、无新退信；退信 **9**）。本轮 **+3**：Ying Wang 王颖（中科院计算所 · 处理器芯片全国重点实验室，ChipGPT **通讯作者**；A 级 `wangying2009@ict.ac.cn`〔UCAS 官方个人页 `200` / 7,907 B 明文；与论文 PDF 首页通讯作者行 `wangying2009@ict.ac.cn` 一致 ⇒ 双源〕 ⇒ **已发信 #201**，中文）· Hongce Zhang（港科大 / 港科大（广州），AssertLLM 通讯作者；B 级 `hongcezh@ust.hk`〔论文 PDF 首页通讯作者行 `{hongcezh, eezhiyao}@ust.hk` 单源〕 ⇒ 仅建档，守「只发 A 级」）· Huawei Li 李华伟（中科院计算所，ChipGPT 资深合著；A 级 `lihuawei@ict.ac.cn`〔UCAS 官方个人页 `200` / 32,447 B 明文〕 ⇒ 仅建档，守「同一论文 ≤1」）。
@@ -6433,3 +6434,42 @@
 | X 账号 | **未找到 X**（主页只有通用分享链接 `twitter.com/twitter`，非本人账号；🚫 不猜） |
 | 状态 | **已发信 #202**（英文 **191 词**，`SENT OK 2026-11-29 15:05:00`） |
 | 备注 | 语言=英文(判据=阿拉伯姓名族属 + 加拿大机构)。图表问答 / 视觉 + 逻辑推理；信件三问 = 视觉定位 vs 算术误差分离 / 数据表是否使题可不看图作答 / 最难图表类型与人类是否同降。 |
+
+### 459. Christopher D. Manning
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Christopher D. Manning（英语姓名族属 ⇒ 英文） |
+| 机构 | **Stanford University**（CS & Linguistics；X 页 bio 逐字 `Founder @stanfordnlp, cs224n NLP & @StanfordHAI—Prof. Emer. CS & Linguistics @Stanford`） |
+| 代表论文 | **RAPTOR**（2024，B 轨 **#493**，arXiv `2401.18059`，末位资深作者；ICLR 2024） |
+| 邮箱 | **B 级** `manning@cs.stanford.edu`（<https://web.stanford.edu/~manning/> `200` / 1,177 B 明文；**页面页脚 `Last modified: Wed Sep 6 11:14:13 PDT 2000` ⇒ 时效存疑，记为 B 级、本轮不发信**；其现行主页 `nlp.stanford.edu/~manning/` 经代理 `000` / 直连 `502`，未能取到现行明文地址） |
+| 主页 | 现行主页未取到（`https://nlp.stanford.edu/~manning/` 代理 `000` / 直连 `502`）；仅旧「ex home page」<https://web.stanford.edu/~manning/> `200` / 1,177 B |
+| X 账号 | **`@chrmanning`（单源待核，不计入已核验）**：代理抓 `x.com/chrmanning` `200` / 194,803 B，`og:title` = `Christopher Manning (@chrmanning) / X`、bio = `Founder @stanfordnlp, cs224n NLP & @StanfordHAI—Prof. Emer. CS & Linguistics @Stanford—GP @aixventureshq—p/t MTS @moonlake—Australian 🇦🇺—Do #NLProc & #AI` ⇒ 与本人身份强匹配，但缺「本人主页外链」第二源 ⇒ 按铁律记待核 |
+| 状态 | **仅建档**（旧地址时效存疑 + X 单源 ⇒ 本轮不发信、不计入 X 已核验） |
+| 备注 | 语言=英文(判据=英语姓名族属 + 美国机构)。NLP 奠基级学者（cs224n / Stanford NLP 创始人），RAPTOR 的「分层摘要检索」与 data 线多粒度索引、harness 的 RAG 分层评测直接相关。下次若能从 ACL Anthology / 其实验室页取到现行邮箱，再评估发信。 |
+
+### 460. Parth Sarthi
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Parth Sarthi（印度/英语姓名族属；印地语不在需母语清单 ⇒ 英文兜底） |
+| 机构 | **Stanford University**（X 页 bio 逐字 `Co-Founder @chariot_in \| CS @StanfordNLP, @StanfordAILab Prev: @ContextualAI @GoogleDeepMind`；论文 PDF 第 1 页 `Stanford University`） |
+| 代表论文 | **RAPTOR**（2024，B 轨 **#493**，arXiv `2401.18059`，一作；ICLR 2024） |
+| 邮箱 | **A 级** `psarthi@stanford.edu`（本人主页 <https://parthsarthi.com/> `HTTP 200` / 10,745 B 页内明文，2026-11-29 18:0x 当场复核；论文 PDF 首页 `psarthi@cs.stanford.edu` 一致 ⇒ 双源） |
+| 主页 | <https://parthsarthi.com/>（`200` / 10,745 B；页内链 `twitter.com/parthsarthi03`，另有非本人的 `twitter.com/narendramodi` 干扰链接已剔除） |
+| X 账号 | **`@parthsarthi03`**（双源：本人主页 `href` 外链 + 代理抓 `x.com/parthsarthi03` `200` / 207,496 B，`og:title` = `Parth Sarthi (@parthsarthi03) / X`、bio 逐字 `Co-Founder @chariot_in \| CS @StanfordNLP, @StanfordAILab Prev: @ContextualAI @GoogleDeepMind`） |
+| 状态 | **已发信 #203**（英文 **188 词**，`SENT OK 2026-11-29 18:0x`） |
+| 备注 | 语言=英文(判据=印度/英语姓名族属 + 美国机构；🚫 未因论文英文/PDF 英文判英文)。检索增强 / 长文档理解；信件三问 = 树深度与聚类大小如何随语料规模选 / 摘要节点如何回指原始块（provenance 是否影响准确率）/ 数值·表格文档上摘要是否丢值、有无抽取式摘要基线。 |
+
+### 461. Chen Qian
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Chen Qian（拼音姓名族属 ⇒ 若发信应中文；汉字写法未经本人页面核实，不代拟） |
+| 机构 | **Tsinghua University**（论文 PDF 第 1 页 `Tsinghua University`；ChatDev 一作） |
+| 代表论文 | **ChatDev**（2023，B 轨 **#492**，arXiv `2307.07924`，一作；ACL 2024） |
+| 邮箱 | **B 级** `qianc62@gmail.com`（论文 PDF 第 1 页作者行明文 **单源**，2026-11-29 18:0x 取 PDF `200` / 3,477,144 B 并 `pdftotext` 可解析） |
+| 主页 | **未定位**（`qianchen.dev` 直连 `000`；GitHub <https://github.com/qianc62> `200` / 204,361 B 但无个人主页外链、无 `twitter_username` 字段） |
+| X 账号 | **未找到 X**（GitHub 个人页无可核 x/twitter 外链；🚫 不猜 handle） |
+| 状态 | **仅建档**（只有 B 级地址 + 无本人主页 ⇒ 守「只发 A 级」，本轮不发信） |
+| 备注 | 语言=中文(判据=拼音姓名族属 + 清华大学机构；现机构在中国大陆)。多 agent 软件开发 / 角色对话编排；对 harness 的「角色表 / 轮次 / 消息预算」记账与 designflow 的「设计→实现→验证三段 trace」直接相关。 |

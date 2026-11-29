@@ -1,0 +1,16 @@
+Dear Dr. Sarthi,
+
+I am Yang Liu, working on LLM agents for chip-design verification (homepage: https://foamliu.github.io/). I read RAPTOR because our benchmark cases ship long specification and log files, and we must decide whether the model should see everything or retrieve the right evidence.
+
+What I found most useful is the recursive embed-cluster-summarize tree: retrieving across abstraction levels instead of fixed short passages, and the 20-point absolute gain on QuALITY with GPT-4, makes the case that multi-level retrieval matters.
+
+Three questions:
+
+1. How do you choose tree depth and cluster size as the corpus grows? Is there a rule of thumb, or did you sweep these per dataset?
+2. Summary nodes compress text. Do you trace an answer back to the original chunks, and does exposing that provenance change measured accuracy?
+3. On numeric or tabular documents, do abstractive summaries lose values? Did you compare against extractive summaries as a control?
+
+Thank you for releasing the code.
+
+Best regards,
+Yang Liu
