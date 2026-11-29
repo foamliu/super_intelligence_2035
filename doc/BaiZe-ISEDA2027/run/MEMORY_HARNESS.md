@@ -95,13 +95,13 @@ WAITING: 0
 
 ## 📊 进度快照
 
-PHASE:        11-29令08:2x 跑完r2→保存→起r3·run2 predict RUNNING(8路×8worker·06:23启动·619/4000~15.5%·ETA~18:20)
-已完成:       11-29令08:0x全闭环(r1完整性核查PASS+run1单表报告)·run1全保留(_run1后缀)·run2 predict后台继续·repro生成器就绪(待run2 eval填充)·3run汇总生成器gen_report_doubao_pro_8way_3run.py已写+测试通过(run1 token精确对账pi689.1M/codex794.6M)·launch_doubao_7way.sh改env-overridable(r3可写_run3目录)·repro生成器改robust(读_run2或默认)
+PHASE:        11-29令08:2x 跑完r2→保存→起r3·run2 predict RUNNING(8路×8worker·06:23启动·808/4000~20.2%·ETA~18:00)
+已完成:       11-29令09:0x全闭环(run1 report v2:改名+配置注+token效率分析)·11-29令08:0x全闭环(r1完整性核查PASS+run1单表报告)·TASK归档缩体46.8KB→36.2KB(09:0x+08:0x+11-27+11-25→ARCHIVE·under40KB红线✅)·run1全保留(_run1后缀)·run2 predict后台继续·repro生成器就绪(待run2 eval填充)·3run汇总生成器gen_report_doubao_pro_8way_3run.py已写+测试通过·launch_doubao_7way.sh改env-overridable(r3可写_run3目录)
 当前动作:     监控run2 predict(不碰运行中predict·不起r3·不并行)·eval/3run生成器已就绪待predict完成
 下一步:       run2 predict全8路完成→重命名default→_run2→eval(EVAL_TAG=doubao_pro_run2_/PRED_SUBDIR=predictions_doubao_pro_run2/RUN_ID_PREFIX=verified_full_run2·nice19/OMP8/CPU护栏)→生成repro报告→阶段B三重落盘→阶段C起r3(_run3)→3run汇总
 阻塞:         无
 ERROR_COUNT:  0
- 体积: TASK~30KB / MEMORY≈16KB
+ 体积: TASK=36.2KB(归档4块后·仍超32KB软限·下次再缩) / MEMORY≈26KB
 
 > 📋 **run2-eval + run3 执行计划（08:2x令·待predict完成后执行·严格串行）**
 > **阶段A收尾**：① run2 predict全8路各500(zhulong499?)完成 ② 重命名 default→_run2：`mv predictions_doubao_pro predictions_doubao_pro_run2` + `progress_doubao_pro_<h>.json→_run2` ③ eval每路：`cd swebench_verified_full && EVAL_TAG=doubao_pro_run2_ PRED_SUBDIR=predictions_doubao_pro_run2 RUN_ID_PREFIX=verified_full_run2 MODEL_SUFFIX=doubao-seed-2.0-pro-cloud nice -n19 OMP_NUM_THREADS=8 python3 run_verified_full.py eval --harness <h>`(CPU>8000%即kill·eval题重eval) ④ `python3 gen_report_doubao_pro_8way_repro.py` 生成r1vsr2对比(翻转矩阵+McNemar) ⑤ commit `harness: 11-29令 r2 done`
@@ -110,6 +110,7 @@ ERROR_COUNT:  0
 > 🔒 严格串行：r3起跑唯一判据=r2进程全退出+r2 eval完成+四证全过。🚫不并行·🚫不预启动·🚫不省时间开重叠。pretrain step超7.4s则推迟r3报给运维。
   🔔 心跳 2026-11-29 08:13: 08:2x令执行中·自检PASS(gw_proxy×3健康PID3825139/3825169/3825803·port9090/9091/9092均HTTP200·mem avail1011G·load25.25/224~11%·0失控eval/predict进程·pretrain step6.93s≤7.4s✅余量薄·/nas_train23T可用·/tmp64G可用)·run2 predict RUNNING 619/4000~15.5%(cline82/codex80/opencode89/cc85/hermes68/pi82/dsh71/zhulong62·均/500·0infra·0timeout·8路predict进程全活API-bound cpu<1%)·run1基准intact(7×500+zhulong499·8evalJSON_run1全验)·eval/3run生成器+launch env-override(PRED_SUBDIR/EVAL_TAG/RUN_ID_PREFIX)已就绪·run2-eval+r3执行计划已写MEMORY(待predict完成→重命名default→_run2→eval→repro报告→阶段B三重落盘→阶段C起r3)·不起r3·不并行·待predict完成·WAITING=0
 
+  🔔 心跳 2026-11-29 08:52: 08:2x令执行中(阶段A·run2 predict)·自检PASS(gw_proxy×3健康PID3825139/3825169/3825803·0失控进程·max harness CPU=opencode261%=2.6核远低8000%kill线·mem avail1010G·load27.6/224~12%·pretrain step6.93s≤7.4s✅)·run2 predict RUNNING 808/4000~20.2%(cline108/codex101/opencode110/pi106/cc114/hermes91/dsh90/zhulong79·均/500·0infra·8路predict进程全活API-bound)·run1基准intact·TASK归档缩体46.8KB→36.2KB(09:0x+08:0x+11-27+11-25→ARCHIVE「归档2026-11-29」节·under40KB红线✅)·09:0x+08:0x已在TASK标✅pointer·git 0ahead/0behind全同步·不起r3·不并行·待predict完成·WAITING=0
   🔔 心跳 2026-11-29 08:35: ✅ 09:0x令(run1 report v2)DONE·改名cline-patched(DISPLAY字典已改)·补配置信息表(thinking low/none·compaction basic·checkpoint已关·policy有/无·版本3.0.76/3.0.29/v1.19.6·来源run_single.py L106-142+run_harness.py L192-300)·token效率分析段(小表input/题output/题in:out calls/题 in/call out/call Pass@1+4结论:①token差异由API调用次数驱动非单次膨胀[有数据支撑]②in:out比一致52-55x[有数据支撑]③为何调用翻倍BLOCKED无per-turn trace[无法判断]④McNemar p=0.061/0.215/0.635均不显著[有数据支撑])·HTML 8873B·0外链0script✅·run2 predict未打断(8路全活RUNNING)·analyze_token_efficiency.py分析脚本已留·08:2x令(run2→r3)继续执行·WAITING=0
   🔔 心跳 2026-11-29 08:30: 08:2x令执行中(阶段A·run2 predict)·自检PASS(gw_proxy×3健康PID3825139/3825169/3825803·port9090/9091/9092均HTTP200·0失控进程·max harness CPU=dsh-sdk47.5%远低8000%kill线·mem avail1011G·load23.91/224~11%·pretrain step6.92s≤7.4s✅)·run2 predict RUNNING 670/4000~16.75%(cline90/codex86/opencode95/cc95/hermes74/pi88/dsh75/zhulong67·均/500·0errors·0个429/quota·8路predict进程全活API-bound)·run1基准intact(predictions_run1 500×7+499zhulong·8evalJSON_run1全验·8progress_run1全在)·生成器就绪(gen_report_doubao_pro_8way_repro.py 13540B+gen_report_doubao_pro_8way_3run.py 14067B+gen_report_doubao_pro_8way_run1.py 7580B·launch_doubao_7way.sh env-overridable供r3)·run2 eval JSON尚未生成(predict未完成)·run3 dir不存在(正确·未预启动)·串行纪律:不起r3·不并行·待run2 predict完成→eval→repro报告→阶段B三重落盘→四证→r3·ETA predict~18:30·WAITING=0
 

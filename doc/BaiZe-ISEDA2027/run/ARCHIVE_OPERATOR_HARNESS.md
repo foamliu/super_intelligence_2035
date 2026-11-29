@@ -2517,3 +2517,143 @@ sudo sh -c "echo $$ > /sys/fs/cgroup/harness/cgroup.procs"   # 或在启动 loop
 > | opencode | Doubao | 同上 | 同上 | 同上 |
 
 > **排队条件**：SWE-bench Multimodal 容器下载完成（✅ 580/580=100% · 2026-11-19 12:14 · 0 FAILED）后启动。不抢 pretrain CPU。**→ 2×3 predict 已于 R2763 14:56 启动（6 路全 RUN，nice19/ionice3）。**
+
+---
+
+## 归档 2026-11-29（harness agent 自归档：TASK 超 40KB 红线缩体）
+
+### 🆕 用户令 · 2026-11-29 09:0x（**改进 run1 报告：改名 + 补配置注 + 加 token 效率分析**）· ⬜ 待执行（**插在 run2 监控的空隙做，不打断 run2**）
+
+> **背景**：`reports/report_harness_doubao_pro_8way_run1_zh.html` 已交付，但表名有歧义、配置信息缺失，且没解释一个明显的反直觉现象。用户要求改三处。
+
+#### 一、改名（表格「Harness」列）
+- `zhulong(cline-patched)` → **`cline-patched`**
+- `zhulong(无policy)` **保持不变**（仍需与 cline-patched 区分）
+- 同步改生成器 `run/harness/gen_report_doubao_pro_8way_run1.py` 的 `DISPLAY` 字典，**别只在 HTML 里手改**（否则下次重跑又变回去）
+
+#### 二、在【口径注】补配置信息（这两个 harness 的差异必须写清）
+针对 **`cline-patched`** 与 **`zhulong(无policy)`** 各补一组配置，**逐项写实，取不到就写 `未知`**：
+| 配置项 | cline-patched | zhulong(无policy) |
+|:--|:--|:--|
+| thinking | low（据任务书 L122） | ? ← **请从实际启动脚本/配置读取** |
+| 压缩 | `--compaction basic` | ? |
+| checkpoint | 已关（源码关闭） | ? |
+| policy 补丁 | 有（zhulong 定制） | **无**（原生 fork） |
+| 版本 | 3.0.76 | ? |
+
+- **必须给出配置来源**（启动命令原文 / 配置文件路径 / 环境变量），不要凭印象填。
+- 若 opencode 有对应的 thinking/压缩配置，也一并补上（它同样进了第三个问题的比较）。
+
+#### 三、在表格下方加「token 效率分析」段（**本令的重点**）
+
+要回答两个反直觉现象：
+1. **`zhulong(无policy)` 总分更高（65.0% vs 62.4%）且 total token 只有一半（358.5M vs 684.6M）**
+2. **`opencode` 同样更高（64.2% vs 62.4%）且 token 更少（305.8M vs 684.6M）**
+
+**分析方法（按此顺序做，每步都要有数据支撑）**：
+1. **拆解 token 结构**：分别算两个 harness 的
+   - `input/题` = input_tokens / has_usage
+   - `output/题` = output_tokens / has_usage
+   - **`input/output 比`**（输入膨胀的强指标）
+   - `api_calls/题`
+   对比 cline-patched，看**差异主要在输入侧还是输出侧**。
+2. **查 input 膨胀原因**：cline-patched 的 input/题 约 1.34M vs zhulong 0.71M、opencode 0.60M——差 2 倍。请从实际数据判断主因：
+   - ☐ 是否 `compaction basic` 触发频率低 ⇒ 上下文越滚越长？
+   - ☐ 是否 checkpoint 机制（即便关了）或 policy 补丁注入额外 system prompt/policy 文本，每轮都重复？
+   - ☐ 是否 api_calls/题 更多（多轮）导致历史重复累积？
+   - ☐ 是否 policy 补丁导致重试/回退，浪费轮次？
+   **结论要能落到具体数字或 trace 证据上，不要只写"可能因为"。**
+3. **查分数差异原因**：token 少还得分高，看是不是
+   - ☐ 更少的无效轮次（拒绝/工具名错误/重试）⇒ 对比 fail 类型的分布
+   - ☐ 更早收敛（同样题用更少轮次做对）
+   - ☐ 或纯粹是随机波动（**请给配对检验：这两组差值在 500 题上是否显著**）
+4. **若数据不足以下结论**，就明写 `BLOCKED: 需要 per-turn trace，当前 prediction JSON 只有聚合 usage`，**🚫 不许猜、不许编因果**。
+
+**输出要求**：表格下方新增一段 `<h2>token 效率分析</h2>`，300–600 字，含：
+- 一张小表：`harness | input/题 | output/题 | input:output | calls/题 | Pass@1`
+- 2–4 条结论，每条标注「有数据支撑 / 推测 / 无法判断」
+
+#### 四、边界
+- **不打断 run2 predict**（当前 573/4000，ETA ~18:00）。本令与 run2 并行做，只读数据。
+- 改完重跑生成器验证 HTML 能正常产出（`python gen_report_doubao_pro_8way_run1.py`），确认 0 外链 0 script。
+- 只改这一个 HTML + 它的生成器 + 可选一个分析用的临时脚本；**不动 run1/run2 原始产物**。
+- commit 前缀 `harness: 11-29令 run1 report v2 ...`。
+
+---
+
+### 🆕 用户令 · 2026-11-29 08:0x（**run1 数据完整性核查 → 报 run1 单表（Pass@1 + token）**）· ⬜ 待执行
+
+> **运维的直接关切**：担心 r2 启动时把 r1 结果删了。请先用硬证据回答「r1 是否完好」，再出报告。**先核查、后出表，两件事分开做，核查结论先 push 一次。**
+>
+> **第一步：r1 完整性核查（只读，先做，结论立刻写 MEMORY 并 push）**
+> 逐项给出「命令 + 输出原文 + 判定」，不许只写「已核验」：
+> 1. `predictions_doubao_pro_run1/` 存在性 + 每路文件数（`ls | wc -l`，逐路列）；与 11-27 基线应有数量对账（7 路 500 + zhulong 499）。
+> 2. 8 路 run1 eval JSON（`eval_doubao_pro_{harness}_run1.json`）逐个 `ls -l` + 内容里的 `resolved` 条数，与 **11-27 基线值逐个对账**：pi331 / zhulong325 / opencode321 / cc316 / cline312 / hermes300 / dsh224 / codex220。任何一路不等即报 🔴。
+> 3. 8 路 `progress_doubao_pro_*_run1.json`、8 个 eval log dir（`logs/evaluation` 下 `*_run1`）是否在。
+> 4. **r1 的 git 侧备份**：`reports/report_harness_doubao_pro_7way_swebench_tb_zh.html`（commit `44f693f090`）仍在库内、内容含 8 路 Pass% 与 token 列 ⇒ 这是 r1 结果的**独立于 .29 的落盘证据**，请确认它未被改。
+> 5. 若发现任何一路 r1 缺失/被覆盖 ⇒ **立即停止一切后续动作**，写 `🔴 r1 DAMAGED: <哪一路 / 证据 / 能否从 git 或 report JSON 重建>`，并评估可恢复性（`predictions_doubao_pro_run1` 是否还有快照、eval JSON 是否能从 `logs/evaluation` 重解析）。
+>
+> **第二步：run1 单表报告（核查通过后再做）**
+> 6. **token 来源**：11-27 发布的 `report_harness_doubao_pro_7way_swebench_tb_zh.html` 内已含 token 列（api calls / input / output 量级），**先用它 + run1 prediction JSON 的 `usage` 字段交叉核对**；两者口径若不一致，以能追到 `predictions_doubao_pro_run1/*.json` 的 `usage` 为准，并说明差异。凡取不到的格子写 `BLOCKED: 原因`，**🚫 不许估算、🚫 不许用 run2 的 token 顶替**。
+> 7. 产出 `reports/report_harness_doubao_pro_8way_run1_zh.html`（中文/自包含/0 script/0 外链），**只要一张主表**：
+>    `# | Harness | 版本 | Resolved/500 | Pass@1 | Input tok | Output tok | Total tok | API calls | tok/解题`
+>    按 Pass@1 降序 + 4 行口径注（分母固定 500 / token 来源与覆盖范围 / 采集时间与 commit / BLOCKED 说明）。**不加第二张表、不加图。**
+> 8. 同批落 `run1_usage_summary.json`（8 路原始计数）便于复核；`git add -- <仅上列路径>`，commit 前缀 `harness: 11-29令 r1 intact + run1 report ...`。
+>
+> **纪律**：r1 与 r2 的任何原始产物一律只读，不得再改名/删除；核查与出表都**以证据为准**，有疑点直接报 🔴 并停手，不要自行修补。
+
+---
+
+### 🆕 用户令 · 2026-11-27（**重启后执行：opencode v1.19.6 + 8-way doubao-pro 评测**）· ✅ 已闭环（02:13 Nov29 全8路 eval + 报告生成 + commit 完成）
+
+> ✅ **闭环结果（2026-11-29 02:13）**：全 8 路 predict + eval DONE。SWE-bench Verified Pass%（resolved/500，doubao-pro，opencode v1.19.6）：
+> pi 331=66.2% · zhulong(no policy) 325=65.0% · opencode 321=64.2% · cc 316=63.2% · zhulong(cline-patched) 312=62.4% · hermes 300=60.0% · dsh 224=44.8% · codex 220=44.0%。
+> 最终 8 路 HTML 报告：`reports/report_harness_doubao_pro_7way_swebench_tb_zh.html`（含版本号列，cline=zhulong(cline-patched)，commit `44f693f090`）。途中修复：opencode 0-patch 根因（加回 `--dir`，commit `f154c8ba50`）· parse_eval 路径 bug（`EVAL_LOG_ROOT` 改 `logs/evaluation`）· gen_report 7→8 路标签（commit `4ab377953b`）。详见 `MEMORY_HARNESS.md` 顶部。
+
+> **背景**：harness agent 在执行令 F 期间失控——花大量时间 debug opencode v2.4 bug 而不降级。运维已 kill loop + cline，stash opencode 改动，opencode 回到 v1.19.6。**令 F/G/H 已被本令取代。**
+>
+> **补充指令（2026-11-27 11:00）**：
+> 1. opencode前432题由v1.18.27跑出，版本不一致，已清空旧预测/进度/日志文件，**全量500题用v1.19.6重跑**
+> 2. harness相关脚本（launch_doubao_7way.sh/gen_report_doubao_pro_7way.py/run_single.py/run_verified_full.py）已提交到 `baize-llm/scripts/harness/` 目录归档
+> 3. 重跑任务已启动，其他6路已完成任务不会重复执行，仅opencode从零开始跑
+> 4. **2026-11-27 11:40 补充**：已将并行度从默认1提升到`PREDICT_WORKERS=4`，预计完成时间从5天缩短至约30小时
+> 5. **2026-11-27 11:55 紧急调整**：并行度提升至`PREDICT_WORKERS=8`，预计完成时间约15小时（28日凌晨3点左右），确保明早8点前完成
+> 6. **2026-11-27 14:15 新增**：在7-way基础上新增第8路`zhulong(无policy)`评测，基于Cline原生fork，和现有基准使用完全相同的模型、参数、评测协议，4worker并行，预计18小时完成
+> 7. **2026-11-27 14:30 调度指令**：**明早凌晨opencode v1.19.6评测完成后，自动将zhulong的PREDICT_WORKERS从4提升到12**，复用opencode释放的算力资源，加速zhulong评测，预计zhulong整体完成时间可缩短至12小时
+
+> **7-harness 版本**（已由运维固定，不要改）：
+> | Harness | 版本 | 说明 |
+> |:--|:--|:--|
+> | cline | 3.0.76 | checkpoint 已在源码关闭；`--compaction basic --thinking low` |
+> | codex | 0.172.0 | Responses API，config.toml 已设 `wire_api="responses"` |
+> | opencode | v1.19.6 | **不要升到 v2.4**——有 `tools.edit()` 不写磁盘 bug |
+> | claude-code | 2.1.332 | |
+> | hermes | git.e0dcc39 | |
+> | pi | 1.6.1 | |
+> | deepseek-harness | 0.2.2rc2 | SDK 持久化在 /nas_train/app.e0031982/harness_work/dsh_sdk |
+
+> **执行步骤**：
+> 1. 确认 gw_proxy 3 进程运行（9090/9091/9092）；不在则用 `launch_doubao_7way.sh` 重启
+> 2. 删除所有旧 `predictions_doubao_pro/` 文件 + `progress_doubao_pro_*.json`
+> 3. `bash harness/launch_doubao_7way.sh` 启动 7-way predict
+> 4. predict 完成后 eval + 报告（`gen_report_doubao_pro_7way.py`）
+> 5. 报告含版本号列，cline 显示为 zhulong(cline-patched)
+
+> **纪律**：
+> - **不要修 opencode 的 bug**——已降级 v1.19.6
+> - **不要 debug 版本问题**——版本已固定
+> - 一次只做一个任务
+> - 不碰 MM、不碰其他线
+
+### 🆕 用户令 · 2026-11-25（A/B/C/D · doubao-pro 7way + agent-arena + dsh SDK + MM 停止）· ✅ 全部闭环
+
+> **A**：停止 glm53 评测，改用 doubao-pro 重测全量 500×7 + 记录 token → **✅ 7/7 predict + eval COMPLETE**·Pass%(denominator=500): opencode64.6%·cline64.2%·hermes60.4%·cc59.4%·pi54.0%·codex43.6%·dsh26.0%·token sidecar ~53k lines
+> **B**：评测脚本签入 agent-arena 仓库 → **✅ 33 scripts committed** (commit a431e3c)·以后脚本权威源=agent-arena
+> **C**：deepseek-harness SDK 恢复 + 重新 predict → **✅ SDK 持久化到 /nas_train/app.e0031982/harness_work/dsh_sdk**·dsh 130/500=26.0%
+> **D**：停止 SWE-bench MM，专心 SWE-bench Verified → **✅ MM 已停**·MM数据保留不删
+> **详见 MEMORY_HARNESS.md 顶部**
+
+> 📦 §用户令·2026-11-24（cline 重跑 PREDICT 并行化：8 workers + 429 退回 4/2）**✅ 已闭环（被11-25令A取代）** → ARCHIVE_OPERATOR_HARNESS.md「归档 2026-11-26」节；**结论**：--workers 8 + AdaptiveConcurrency 429退回已实现(commit e4d0718d70)·被11-25令(A)取代(glm53→doubao-pro重测)·护栏定义沿用。需要时再读。
+
+> 📦 §用户令·2026-11-23（全量 infra 排查 + 夜间重跑 21:00–09:00）**✅ 已闭环（被11-25令A取代）** → ARCHIVE_OPERATOR_HARNESS.md「归档 2026-11-26」节；**结论**：被11-25令(A)取代(glm53→doubao-pro重测)·硬护栏定义(docker mem128g/cpu16·predict ulimit+nice19+OMP≤8·guard PID931671常开·pretrain step≤7.4s)沿用。需要时再读。
+
