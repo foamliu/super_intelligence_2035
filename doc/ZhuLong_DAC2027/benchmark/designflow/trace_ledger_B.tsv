@@ -1808,3 +1808,5 @@ y4kgh	zjqiao	hfeahpc505	88	spice_sim	case	EDA-Eval-DesignFlow-CrcAlertFixGen-001
 1795573933836_h09n6.messages.json	ryanren	hfeg0plg95	201	spice_sim	case	EDA-Eval-DesignFlow-V0d9ZeroDegraderProduce-001	2026-11-29 17:52	
 1795750875074_731a7.messages.json	e0029308	hfeg0plg57	133	spice_sim	case	EDA-Eval-DesignFlow-StdcellTtComparatorProduce-001	2026-11-29 18:22	
 1795517006936_awbt7.messages.json	e0047547	hfeg0plg76	53	spice_sim	case	EDA-Eval-DesignFlow-PexTechfileAuditorProduce-001	2026-11-29 19:01	
+1795572426228_4dl53.messages.json	carlhe	hfhds201	34	spice_sim	parked		2026-11-29 19:18	off-domain: cluster health analysis not spice_sim
+1795687714746_ovwbf.messages.json	yh1yang	hfeg0pkn005	48	spice_sim	case	EDA-Eval-DesignFlow-SigmaShiftRatioAudit-001	2026-11-29 19:29	
