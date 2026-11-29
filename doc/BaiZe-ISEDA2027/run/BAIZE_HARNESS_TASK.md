@@ -1,5 +1,65 @@
 # BAIZE_HARNESS_TASK.md
 
+### 🆕 用户令 · 2026-11-29 09:0x（**改进 run1 报告：改名 + 补配置注 + 加 token 效率分析**）· ⬜ 待执行（**插在 run2 监控的空隙做，不打断 run2**）
+
+> **背景**：`reports/report_harness_doubao_pro_8way_run1_zh.html` 已交付，但表名有歧义、配置信息缺失，且没解释一个明显的反直觉现象。用户要求改三处。
+
+#### 一、改名（表格「Harness」列）
+- `zhulong(cline-patched)` → **`cline-patched`**
+- `zhulong(无policy)` **保持不变**（仍需与 cline-patched 区分）
+- 同步改生成器 `run/harness/gen_report_doubao_pro_8way_run1.py` 的 `DISPLAY` 字典，**别只在 HTML 里手改**（否则下次重跑又变回去）
+
+#### 二、在【口径注】补配置信息（这两个 harness 的差异必须写清）
+针对 **`cline-patched`** 与 **`zhulong(无policy)`** 各补一组配置，**逐项写实，取不到就写 `未知`**：
+| 配置项 | cline-patched | zhulong(无policy) |
+|:--|:--|:--|
+| thinking | low（据任务书 L122） | ? ← **请从实际启动脚本/配置读取** |
+| 压缩 | `--compaction basic` | ? |
+| checkpoint | 已关（源码关闭） | ? |
+| policy 补丁 | 有（zhulong 定制） | **无**（原生 fork） |
+| 版本 | 3.0.76 | ? |
+
+- **必须给出配置来源**（启动命令原文 / 配置文件路径 / 环境变量），不要凭印象填。
+- 若 opencode 有对应的 thinking/压缩配置，也一并补上（它同样进了第三个问题的比较）。
+
+#### 三、在表格下方加「token 效率分析」段（**本令的重点**）
+
+要回答两个反直觉现象：
+1. **`zhulong(无policy)` 总分更高（65.0% vs 62.4%）且 total token 只有一半（358.5M vs 684.6M）**
+2. **`opencode` 同样更高（64.2% vs 62.4%）且 token 更少（305.8M vs 684.6M）**
+
+**分析方法（按此顺序做，每步都要有数据支撑）**：
+1. **拆解 token 结构**：分别算两个 harness 的
+   - `input/题` = input_tokens / has_usage
+   - `output/题` = output_tokens / has_usage
+   - **`input/output 比`**（输入膨胀的强指标）
+   - `api_calls/题`
+   对比 cline-patched，看**差异主要在输入侧还是输出侧**。
+2. **查 input 膨胀原因**：cline-patched 的 input/题 约 1.34M vs zhulong 0.71M、opencode 0.60M——差 2 倍。请从实际数据判断主因：
+   - ☐ 是否 `compaction basic` 触发频率低 ⇒ 上下文越滚越长？
+   - ☐ 是否 checkpoint 机制（即便关了）或 policy 补丁注入额外 system prompt/policy 文本，每轮都重复？
+   - ☐ 是否 api_calls/题 更多（多轮）导致历史重复累积？
+   - ☐ 是否 policy 补丁导致重试/回退，浪费轮次？
+   **结论要能落到具体数字或 trace 证据上，不要只写"可能因为"。**
+3. **查分数差异原因**：token 少还得分高，看是不是
+   - ☐ 更少的无效轮次（拒绝/工具名错误/重试）⇒ 对比 fail 类型的分布
+   - ☐ 更早收敛（同样题用更少轮次做对）
+   - ☐ 或纯粹是随机波动（**请给配对检验：这两组差值在 500 题上是否显著**）
+4. **若数据不足以下结论**，就明写 `BLOCKED: 需要 per-turn trace，当前 prediction JSON 只有聚合 usage`，**🚫 不许猜、不许编因果**。
+
+**输出要求**：表格下方新增一段 `<h2>token 效率分析</h2>`，300–600 字，含：
+- 一张小表：`harness | input/题 | output/题 | input:output | calls/题 | Pass@1`
+- 2–4 条结论，每条标注「有数据支撑 / 推测 / 无法判断」
+
+#### 四、边界
+- **不打断 run2 predict**（当前 573/4000，ETA ~18:00）。本令与 run2 并行做，只读数据。
+- 改完重跑生成器验证 HTML 能正常产出（`python gen_report_doubao_pro_8way_run1.py`），确认 0 外链 0 script。
+- 只改这一个 HTML + 它的生成器 + 可选一个分析用的临时脚本；**不动 run1/run2 原始产物**。
+- commit 前缀 `harness: 11-29令 run1 report v2 ...`。
+
+---
+
+
 ### 🔴 用户令 · 2026-11-29 08:2x（**跑完 r2 → 妥善保存 → 启动 r3**）· ⬜ 待执行 · 最高优先（连续执行，不停在中间的等待态）
 
 > **一句话**：把 run2 跑完并存好，然后**直接起 run3**。目标是拿到 **run1/run2/run3 三轮**，满足论文口径「≥3 轮报 mean±std + 配对检验」。**不要跑完 r2 就停下等我**，按本节条件自检通过即自动接 r3。
