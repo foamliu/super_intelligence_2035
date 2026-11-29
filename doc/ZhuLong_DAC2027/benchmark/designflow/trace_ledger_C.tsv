@@ -1422,3 +1422,4 @@ gu7pf					case	CalibreOverlapArea-001	2026-11-28 09:01
 1795772241095_e1e5f	weizhao	hfeg0plg89	200	physical_verify	case	EDA-Eval-DesignFlow-QadrcExcludeRuleId-001	2026-11-29 06:50	
 1795394427246_6ttjy	xavierw	hfeg0pkn042	213	physical_verify	case	EDA-Eval-DesignFlow-LvsTilingSrcDiag-001	2026-11-29 07:31	
 1795761846646_eht4j	yinyus	hfeg0pfn134	438	layout_aether	case	EDA-Eval-DesignFlow-NicapCreatePlan-001	2026-11-29 08:24	r1559; layout_aether; LIVE-NA dry-run planner (CSV->JSON); 17 assertions; 4 negs b/b/l/o; ref PASS; judge-sim PASS
+1795855151320_w2a9x	cuij	hfeg0plg15	610	physical_verify	claimed		2026-11-29 08:59	
