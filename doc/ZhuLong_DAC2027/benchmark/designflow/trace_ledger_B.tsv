@@ -1834,4 +1834,4 @@ y4kgh	zjqiao	hfeahpc505	88	spice_sim	case	EDA-Eval-DesignFlow-CrcAlertFixGen-001
 1795403526226_zc8r5.messages.json	vincentz	hfeg0plg58	61	spice_sim	parked		2026-11-30 04:41	overlaps existing VtargetBisecAggregate(szlie/vincentz RBL)+BisecMt0SmCalc+BisectionOptConfigValidator(11yo5); vtarget bisection family already 5+ cases
 1795507234478_1thog.messages.json					parked		2026-11-30 04:43	vincentz noise_Sid_f/id folder task = r1527 3wuna NoiseIdTrendDeckGen same task
 1795489345169_n5cq7.messages.json	kaixuanx	hfeg0plg57	7	spice_sim	case	EDA-Eval-DesignFlow-FineSimStmtNodeMeasAuditorProduce-001	2026-11-30 04:55	
-1795769243923_5xuop	vincentz	hfeg0plg58	9	spice_sim	claimed		2026-11-30 05:07	
+1795769243923_5xuop	vincentz	hfeg0plg58	9	spice_sim	case	EDA-Eval-DesignFlow-HspiceLisIdSidExtractProduce-001	2026-11-30 05:53	
