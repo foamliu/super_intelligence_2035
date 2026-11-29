@@ -4090,3 +4090,11 @@
 | 2026-11-29 | 小鹏 X-Energy 兆瓦闪充在香港投运，计划三个月内建欧洲、澳洲首座兆瓦闪充 | IT之家 `1/034/028` | news（第 368 轮 · §6） | https://www.ithome.com/1/034/028.htm |
 | 2026-11-29 | Guardian：专家警告 AI 实验室「捂着炸弹级发现」 | Hacker News / The Guardian | analysis（第 368 轮 · 附录，仅留档防重评） | https://www.theguardian.com/technology/2026/nov/28/ai-artificial-intelligence-encryption-global-chaos |
 | 2026-11-29 | The Conversation：AI 监管可以从最危险的行业学到什么 | Hacker News / The Conversation | analysis（第 368 轮 · 附录，仅留档防重评） | https://theconversation.com/what-ai-regulation-could-learn-from-the-most-hazardous-industries-in-the-world-295475 |
+| 2026-11-29 | 黑客利用 AI 工具入侵美国大学理事会系统，部分用户账号信息泄露 | IT之家 `1/034/039` | news（第 369 轮 · §2） | https://www.ithome.com/1/034/039.htm |
+| 2026-11-29 | 美国 AI 巨头争抢熟练建筑工，有电气公司一天被挖走 42 人 | IT之家 `1/034/038` | news（第 369 轮 · §4） | https://www.ithome.com/1/034/038.htm |
+| 2026-11-29 | 特斯拉拟收购德国机床制造商 Emag，加强 Optimus 人形机器人供应链掌控 | IT之家 `1/034/034` | news（第 369 轮 · §5） | https://www.ithome.com/1/034/034.htm |
+| 2026-11-29 | 戴尔高管：早年 AI PC 或操之过急，现在比以往更真实 | IT之家 `1/034/031` | news（第 369 轮 · §5） | https://www.ithome.com/1/034/031.htm |
+| 2026-11-29 | 华为乾崑智驾生活圈官宣将支持全国 40 万个停车场便捷缴费，预计今年年底实现 | IT之家 `1/034/055` | news（第 369 轮 · §5） | https://www.ithome.com/1/034/055.htm |
+| 2026-11-29 | 特斯拉 Cybercab 得州注册量突破 1000 辆，感恩节单日注册 285 辆创纪录 | IT之家 `1/034/037` | news（第 369 轮 · §6） | https://www.ithome.com/1/034/037.htm |
+| 2026-11-29 | 马斯克确认特斯拉 FSD v15 新功能一两周内到来：屏幕上点一下，车自己开过去 | IT之家 `1/034/032` | news（第 369 轮 · §6） | https://www.ithome.com/1/034/032.htm |
+| 2026-11-29 | 联想来酷外骨骼机器人行者 ONE 开售：穿戴式助行设备、1.8kg 镁合金机身，6999 元 | IT之家 `1/034/015` | news（第 369 轮 · §6） | https://www.ithome.com/1/034/015.htm |
