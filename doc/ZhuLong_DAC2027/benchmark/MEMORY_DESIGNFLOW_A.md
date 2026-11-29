@@ -62,5 +62,5 @@ WAITING: 0（r1692: fullscan 常驻令·**case DEBT 收口轮**: 交付 EDA-Eval
 → r1028 及更早详块见 ARCHIVE_OPERATOR_DESIGNFLOW_A.md（2026-11-23 及更早, Lite 修复主体 + casemaking era）
 
 
-> ⚠️ 同步事故自报合集（均 additive/无丢失/无 force-push, A 文件正确, 事后两仓 0/0 sync 工作树 clean）: r1045/r1137/r1310/r1334/r1420/r1428/r1430/r1434/r1444/r1510/r1511/r1558/r1589/r1617. **统一教训**: 共享工作树下别线 broad `git add` 会扫入本人 in-flight 改动 ⇒ `git add` 与 `git commit` 均须带 pathspec(否则共享 index 别线 staged 文件被一并提交), fetch 后立即 add+commit+push 缩短窗口. 详见 daily + ARCHIVE「r1517 瘦身 A2」(早期原文).
+> ⚠️ 同步事故自报合集（均 additive/无丢失/无 force-push, A 文件正确, 事后两仓 0/0 sync 工作树 clean）: r1045/r1137/r1310/r1334/r1420/r1428/r1430/r1434/r1444/r1510/r1511/r1558/r1589/r1617/r1692. **统一教训**: 共享工作树下别线 broad `git add` 会扫入本人 in-flight 改动 ⇒ `git add` 与 `git commit` 均须带 pathspec(否则共享 index 别线 staged 文件被一并提交), fetch 后立即 add+commit+push 缩短窗口. 详见 daily + ARCHIVE「r1517 瘦身 A2」(早期原文).
 → r1028 及更早详块见 ARCHIVE_OPERATOR_DESIGNFLOW_A.md（2026-11-23 r1059 瘦身归档：r1028 heartbeat + r1027-r8xx 旧轮次指针，原文照搬）
