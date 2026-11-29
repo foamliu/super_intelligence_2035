@@ -1463,3 +1463,4 @@ gu7pf					case	CalibreOverlapArea-001	2026-11-28 09:01
 1795766778445_wnj5t.messages.json	junweiw	hfeg0plg91	26	physical_verify	parked		2026-11-29 20:39	flow-driving: run commands.txt line-by-line in /proj path; needs real path, not produce
 1795525472296_4ji14.messages.json	ellawu	hfeg0plg83	21	physical_verify	case	EDA-Eval-DesignFlow-DrcDeckRuleProvenanceExtract-001	2026-11-29 21:03	DEFERRED produce-candidate: ellawu 梳理flow + g4.rule Calibre DRC deck; analysis-Q&A reframable to deck-flow-organizer script (like DrcRuleClassify/PowerNetSvrfGen); deepread next round
 1795588134935_artn9	jiashengz	hfeg0pkn004	362	layout_aether	case	EDA-Eval-DesignFlow-SymbolGeomPortChecker-001	2026-11-30 02:46	
+1795762774139_vmitm.messages.json	legendd	hfeg0plg78	315	physical_verify	case	EDA-Eval-DesignFlow-BufCSx24LayoutPlan-001	2026-11-30 03:13	
