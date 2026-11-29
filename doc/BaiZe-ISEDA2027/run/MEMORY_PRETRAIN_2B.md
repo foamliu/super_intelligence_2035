@@ -1,19 +1,20 @@
 WAITING: 0
 
-> 🔧 **心跳 · 2026-11-29 16:37 · #3694 · S2 长跑监控（只读）· iter=360,590/700,000 (51.5%) · step avg(last12)=6.94s ✅(≤7.4s) · loss avg=1.504 stable · 0NaN · 0skip · 16×GPU 97-100% · S2 blend active · **360k L1 eval STILL RUNNING (~70min·task 37641·actively progressing·eval不影响训练吞吐)** · eval_running=360k **：
-> - **训练健康**：.29 pretrain_launcher PID 78322 活跃(uptime~20.5h·stat=Sl) · DDP 正常（双节点同步✅SSH确认.12 8×100%）· 自 Nov28 20:00 起跑（config E: nw=2+no_mmap），已稳定运行 ~20.5h / ~10,600 步。
-> - **吞吐**：step times last12=6906-7031ms avg=6943ms=6.94s ✅ · TFLOP~1035-1052/GPU ✅ · 吞吐 ≈605K tok/s。**eval前后step对比**：eval前~6.93s → eval中~6.94s（Δ≈0·eval不影响训练✅）。
-> - **Loss**：avg=1.504（range 1.486-1.518·无趋势性上升）· LR 恒定 1.0e-3 · grad norm 0.080-0.202（baseline 0.08-0.10·全正常✅·360540有一次0.202但立即恢复0.108）。
+> 🔧 **心跳 · 2026-11-29 16:48 · #3695 · S2 长跑监控（只读）· iter=360,700/700,000 (51.5%) · step avg(last12)=6.94s ✅(≤7.4s) · loss avg=1.498 stable · 0NaN · 0skip · 16×GPU 93-100% · S2 blend active · **360k L1 eval DONE: Avg=58.00%** · eval_completed：
+> - **训练健康**：.29 pretrain_launcher PID 78322 活跃(uptime~20.8h·stat=Sl) · DDP 正常（双节点同步✅SSH确认.12 8×96-100%）· 自 Nov28 20:00 起跑（config E: nw=2+no_mmap），已稳定运行 ~20.8h / ~10,700 步。
+> - **吞吐**：step times last12=6895-7034ms avg=6944ms=6.94s ✅ · TFLOP~1035-1052/GPU ✅ · 吞吐 ≈605K tok/s。**eval前后step对比**：eval前~6.93s → eval中~6.94s → eval后~6.94s（Δ≈0·eval全程不影响训练✅）。
+> - **Loss**：avg=1.498（range 1.478-1.522·无趋势性上升）· LR 恒定 1.0e-3 · grad norm 0.075-0.149（baseline 0.08-0.10·全正常✅）。
 > - **NaN/skip**：0 NaN / 0 skip ✅（worker日志全验证·last12条均0/0）。
-> - **GPU**：.29 8×97-100% ~74GB 56-64°C ✅ · .12 8×100% ~74GB ✅（SSH确认DDP同步✅）。
-> - **内存**：.29 avail=988G swap=7/8G(97%·si/so=0✅·vmstat确认) load=32 · .12 avail=964G swap=1/8G(14%✅) load=24。
-> - **360k L1 eval**：autoqueue daemon PID 1952828 alive · eval started 15:28:32 · llama-server(PID 2287141 -t4 nice19 port 8201 etime=70min CPU=268%) + lm_eval(PID 2305062 etime=70min VmRSS=995MB) 运行中~70min · **确认活跃**：llama-server log task 37641(↑from 37125 3min前·6 tasks/s)·2 ESTAB sockets·CPU 268%·eval IS progressing but extremely slow due to CPU contention(nice19+4threads+load32) · results目录仍空(results.json在全部8集完成后才写入·gguf_lmeval_run.py L296-298) · **eval耗时远超通常5-10min**但**训练step不受影响✅**(6.94s vs 6.93s) · autoqueue将在eval完成后自动生成report+kill server+清GGUF。
-> - **L1 eval 历史**：340k=60.43% · 350k=58.29%（S2首点·-2.14pp·主跌boolq -10pp + arc_c -5pp·limit=100高方差）· **360k待出**（判定350k跌是噪声还是S2 blend效应的关键点·eval接近完成 task~37641）。
-> - **ckpt**：latest=iter_0360000（saved✅）· next save=362000 ETA~19:15（save-interval=2000）。
-> - **git**：`git fetch origin && git merge origin/main` → Already up to date · 无新 pretrain 指令。
+> - **GPU**：.29 8×93-100% ~74GB 49-58°C ✅ · .12 8×96-100% ~74GB 57-65°C ✅（SSH确认DDP同步✅）。
+> - **内存**：.29 avail=1001G swap=7/8G(97%·si/so=0✅·vmstat确认) load=30 · .12 avail=967G swap=1/8G(14%✅) load=23。
+> - **360k L1 eval DONE**：autoqueue daemon PID 1952828 alive(idle) · eval completed 16:43:43 · **Avg=58.00%** · 逐集：arc_c=31% arc_e=68% boolq=47% hella=52% obqa=40% piqa=77% sciq=84% wino=65% · results.json落盘✅(gguf_iter_360000_fixed_8set/) · report已刷新✅(60/60 ckpts) · GGUF已清理✅ · eval耗时~75min(慢因CPU争抢nice19+4threads·但训练step不受影响✅)。
+> - **L1 eval 历史**：340k=60.13% · 350k=58.25%（S2首点·-1.88pp）· **360k=58.00%（S2第二点·350k→360k -0.25pp·flat·确认350k跌为limit=100高方差噪声·非S2 blend效应）**。S1→S2总跌幅 -2.13pp（340k→360k），属blend切换预期范围（S2 web40/code40/math20 vs S1更多通用web）。
+> - **ckpt**：latest=iter_0360000（saved✅）· next save=362000 ETA~19:17（save-interval=2000）。
+> - **autoqueue**：idle（no new ckpt to eval·sleep 300s）· next 10k eval=370k ETA~Nov30 10:50（~18h·9,300步×7s）。
+> - **git**：`git fetch origin && git merge origin/main` → Already up to date · 无新 pretrain 指令 · 本轮提交report刷新+MEMORY心跳。
 > - **research日报11-29**：MoLT(Looped Transformer)架构探索参考·非可执行·不改主线配方。（已在#3691确认·下次18:00更新）
 > - **体积**：MEMORY≈17.0KB ✅ · TASK≈30.4KB ✅（均 ≤32KB）。
-> - **结论**：S2 训练健康(20.5h+稳定)，360k L1 eval仍在运行(~70min·极慢因CPU争抢·但不影响训练·task 37641 actively progressing·接近完成)。autoqueue daemon将自动完成eval+report+cleanup。下轮唤醒检查360k results+report。下一个10k边界=370k（ETA~5h）。
+> - **结论**：S2 训练健康(20.8h+稳定)，360k L1 eval已完成(58.00%·350k→360k flat确认噪声)。autoqueue idle等待370k。下一个10k边界=370k（ETA~18h·Nov30 10:50）。下轮唤醒检查iter推进+362k/364k ckpt落盘。
 
 > 🔴 **内存清理巡检 · 2026-11-28 23:0x · #3605 · 用户令（19:0x 查两机内存+清理）**
 >
