@@ -91,8 +91,8 @@ def _strip_thinking(text: str) -> str:
 @ToolParserManager.register_module("minicpm5")
 class MiniCPM5ToolParser(ToolParser):
 
-    def __init__(self, tokenizer):
-        super().__init__(tokenizer)
+    def __init__(self, tokenizer, tools=None):
+        super().__init__(tokenizer, tools)
         self.current_tool_id: int = -1
 
     def extract_tool_calls(
