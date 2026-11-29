@@ -2157,4 +2157,4 @@ c4c4w					case	EDA-Eval-DesignFlow-AgingAuditProduce-001	2026-11-29 10:05
 1795656577512_nzu4w	chuanqiz	hfeg0pnd001	6	waveform	parked		2026-11-29 13:56	false-pos: chuanqiz U0='create meeting-minutes skill' skill-authoring meta-work, not EDA produce
 1795503218017_xnazu	sinanz	hfhds209	17	schematic_netlist	parked		2026-11-29 13:56	wrong-shard: sinanz DRAM Row-Hammer (RHR/DLUT) verification sim env analysis, domain=digital-verification/sim (A or B), not D schematic_netlist/waveform/analog; schematic/lvs/netlist kw incidental from skill-reading
 1795588600801_9y3nj.messages.json					parked		2026-11-29 14:43	r1715 peek: U0='/Aging' slash-command skill-invocation (Aging_Check_skill), not natural produce; tongfanl 已有 AgingAuditProduce-001(r1703) 同 aging 主题; 169msgs; false-positive
-1795156640138_cnxqz.messages.json	bowenguo	hfeg0plg05	85	schematic_netlist	claimed		2026-11-29 14:43	
+1795156640138_cnxqz.messages.json	bowenguo	hfeg0plg05	85	schematic_netlist	case	EDA-Eval-DesignFlow-NicapCapStatsProduce-001	2026-11-29 15:08	
