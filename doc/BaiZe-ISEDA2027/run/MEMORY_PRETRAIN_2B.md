@@ -1,21 +1,22 @@
 WAITING: 0
 
-> 🔧 **心跳 · 2026-11-29 09:57 · #3651 · S2 长跑监控（只读）· iter=357,160/700,000 (51.02%) · step avg≈6.93s ✅(≤7.4s) · loss avg≈1.512（stable）· 0NaN · 0skip · 16×GPU 97-100% · S2 blend active**：
-> - **训练健康**：.29 pretrain_launcher PID 78322 活跃(uptime~13.9h·etimes~50064s·stat=Rl) · autoqueue daemon PID 1952828 活跃(uptime~9.7h·stat=Ss·idle) · .12 torchrun SSH确认8×GPU 97-100% · DDP 同步正常。自 Nov28 20:00 起跑（config E: nw=2+no_mmap），已稳定运行 ~13.9h / ~7,160 步。日志 `/tmp/baize_s1_baize2b_worker.log`（.29 rank1）。
-> - **吞吐**：step 6896–6980ms（last20 逐条），avg≈6930ms ≈ 6.93s ✅ · 吞吐 256×16384/6.93 ≈ 606K tok/s。
-> - **Loss**：1.492–1.530（last20），avg≈1.512（stable·较 #3650 -0.003·属正常波动）· grad norm last20 0.073–0.121（全在基线区间·无 spike）· LR 恒定 1.0e-3。
-> - **NaN/skip**：last20 全 0 NaN / 0 skip ✅。
-> - **GPU**：.29 8×97-100% 73.7-74.2GB ✅ · .12 8×97-100% 73.8-74.6GB ✅（SSH 确认 DDP sync 正常）。
-> - **内存**：.29 RAM avail 1004G swap 7.8/8G(97%·si/so=0·vmstat实测) · .12 RAM avail 969G swap 1/8G(19%·si/so=0·vmstat实测) · 无 OOM。load .29≈21 .12≈16（正常）。
+> 🔧 **心跳 · 2026-11-29 10:02 · #3652 · S2 长跑监控（只读）· iter=357,210/700,000 (51.03%) · step avg≈6.93s ✅(≤7.4s) · loss avg≈1.510（stable）· 0NaN · 0skip · 16×GPU 97-100% · S2 blend active**：
+> - **训练健康**：.29 pretrain_launcher PID 78322 活跃(uptime~14.0h·etimes~50357s·stat=Rl) · autoqueue daemon PID 1952828 活跃(uptime~9.8h·stat=Ss·idle) · .12 SSH确认8×GPU 97-100% · DDP 同步正常。自 Nov28 20:00 起跑（config E: nw=2+no_mmap），已稳定运行 ~14.0h / ~7,210 步。日志 `/tmp/baize_s1_baize2b_worker.log`（.29 rank1）。
+> - **吞吐**：step 6889–6980ms（last20 逐条），avg≈6930ms ≈ 6.93s ✅ · 吞吐 256×16384/6.93 ≈ 606K tok/s。
+> - **Loss**：1.491–1.530（last20），avg≈1.510（stable·较 #3651 -0.002·属正常波动）· grad norm last20 0.073–0.092（全在基线区间·无 spike）· LR 恒定 1.0e-3。
+> - **NaN/skip**：全日志 0 NaN / 0 skip ✅。
+> - **GPU**：.29 8×97-100% 73.7-74.1GB ✅ · .12 8×97-100% 73.8-74.6GB ✅（SSH 确认 DDP sync 正常）。
+> - **内存**：.29 RAM avail 1005G swap 7/7G(97%·si/so=0·vmstat实测) · .12 RAM avail 968G swap 1/7G(19%·si/so=0·vmstat实测) · 无 OOM。load .29≈24.5 .12≈23.5（正常）。
+> - **grad norm spike history**：158.748@350420(warmup·one-time·recovered✅) · 250.689@356500(post-warmup·recovered immediately·next step=0.099·loss stable·已记 #3641/#3642) · 0.272@356660(micro·normal) · all benign ✅。
 > - **S2 blend**：BLEND_TSV=blend_s2_preblend.tsv ✅ · shim applied ✅。
-> - **⚠️ cursor offsets 未启用**：`BLEND_CURSOR_OFFSETS_JSON=` (空) on both nodes → 共享源从头重读，与 S1 (0–350k) 可能重叠。影响~1.0%（7,160步/700k）。观察项，不重启（用户令「绝不退回 S1」）。
-> - **L1 eval**：340k=60.13% · 350k=58.25%（S2首点·-1.88pp·待 360k 确认趋势）· results.json 落盘 ✅（lm_eval_results/gguf_iter_350000_fixed_8set/）· daemon PID 1952828 alive(idle·sleep 300s 循环) · eval_next=360k (ETA≈15:24 Nov29) · 10k cadence ✅ · 无活跃 eval（无 llama-server）。
-> - **ckpt**：latest=iter_0356000（saved 07:43✅）· next save=358000 ETA≈11:34（save-interval=2000·~840步·~1.5h）。
+> - **⚠️ cursor offsets 未启用**：`BLEND_CURSOR_OFFSETS_JSON=` (空) on both nodes → 共享源从头重读，与 S1 (0–350k) 可能重叠。影响~1.03%（7,210步/700k）。观察项，不重启（用户令「绝不退回 S1」）。
+> - **L1 eval**：340k=60.13% · 350k=58.25%（S2首点·-1.88pp·待 360k 确认趋势）· 350k 逐集：arc_c↓5pp boolq↓10pp piqa↓3pp arc_e↑5pp wg↑1pp（limit=100·单集噪声大）· results.json 落盘 ✅（nemo_experiments/baize2b/lm_eval_results/gguf_iter_350000_fixed_8set/）· daemon PID 1952828 alive(idle·sleep 300s) · eval_next=360k (ETA≈15:24) · 10k cadence ✅ · 无活跃 eval。
+> - **ckpt**：latest=iter_0356000（saved 07:43✅）· next save=358000 ETA≈11:34（save-interval=2000·~790步·~1.5h）。
 > - **git**：`git fetch origin` + `git merge origin/main` → Already up to date · 无新 pretrain 运维令。
 > - **ops inbox**：RUN_ID 303(双节点内存快照·只读) + 304(relay自检·只读) · 均为 ops 级监控 · 无新 pretrain 运维令。
 > - **research 日报 11-29**：MoLT 架构探索建议（参考性·非可执行）· 无新可执行项。
 > - **体积**：MEMORY≈17.0KB ✅ · TASK≈30.4KB ✅（均 ≤32KB）。
-> - **结论**：S2 训练健康，继续只读监控。距 #3650（09:52）~5min，iter+60（357100→357160）。所有指标稳定无异常。下一个里程碑：358k ckpt落盘(~11:34)→360k ckpt→L1 eval（ETA~15:24）· 关注 340k→350k→360k eval 趋势（340k=60.13%→350k=58.25%，待 360k 判定是噪声还是 S2 blend 效应）。
+> - **结论**：S2 训练健康，继续只读监控。距 #3651（09:57）~5min，iter+50（357160→357210）。所有指标稳定无异常。下一个里程碑：358k ckpt落盘(~11:34)→360k ckpt→L1 eval（ETA~15:24）· 关注 340k→350k→360k eval 趋势（340k=60.13%→350k=58.25%，待 360k 判定是噪声还是 S2 blend 效应）。
 
 > 🔴 **内存清理巡检 · 2026-11-28 23:0x · #3605 · 用户令（19:0x 查两机内存+清理）**
 >
