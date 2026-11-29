@@ -194,11 +194,16 @@ def commits_touching_lite(repo, start, end, lite_fulls, lite_bares):
                         touched_checkpy = True
                     break
             # cases/<shard>/<case>.json
+            # 注意：仓里 case JSON 文件名带前缀（EDA-Eval-DesignFlow-<bare>.json），
+            # 而 lite_case_names 是 bare 名集合，必须先去前缀再匹配，否则会漏判。
             if fpath.startswith(CASES_SUBDIR + "/"):
                 fname = os.path.basename(fpath)
                 # 去掉 .json 后缀
                 fname_noext = fname[:-5] if fname.endswith(".json") else fname
-                if fname_noext in lite_case_names or fname in lite_case_names:
+                # 再去 EDA-Eval-DesignFlow- 前缀（仓里文件名带前缀）
+                if fname_noext.startswith(PREFIX):
+                    fname_noext = fname_noext[len(PREFIX):]
+                if fname_noext in lite_case_names:
                     touched_lite = True
         if touched_lite:
             lite_touch_commits += 1
