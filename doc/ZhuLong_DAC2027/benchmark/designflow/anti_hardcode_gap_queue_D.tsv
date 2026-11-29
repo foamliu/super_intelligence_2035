@@ -14,10 +14,10 @@ EDA-Eval-DesignFlow-PwrSpVSrcBitExpand-001	GAP?	batch-selftest rc=1 GAP-SUSPECT-
 EDA-Eval-DesignFlow-RcNetVizRcalc-001	GAP?	batch-selftest rc=1 GAP-SUSPECT-BOOL | AttributeError: 'bool' object has no attribute 'get
 EDA-Eval-DesignFlow-SaTransistorExtract-001	GAP?	batch-selftest rc=1 GAP-SUSPECT-BOOL | TypeError: 'bool' object is not subscriptable
 EDA-Eval-DesignFlow-ScriptCompareMergeReviewQA-001	GAP?	batch-selftest rc=1 GAP-SUSPECT-BOOL | AttributeError: 'bool' object has no attribute 'sta
-EDA-Eval-DesignFlow-ScriptParamExplainQA-001	GAP	batch-selftest rc=1 GAP-FAKEPASS | NEG_RC>0: at least one negative PASSED (LEAK!)
+EDA-Eval-DesignFlow-ScriptParamExplainQA-001	RESOLVED-r1736	r1736 fixed: check() 6 early `return False,details`(tuple)+final `return True`→`{**details,"pass":passed}` dict (WrTimeSame pattern). __main__ `ok,det=check()`→`res=check();ok=res.get("pass")`. selftest 4neg(neg1/neg2/neg3/empty)全FAIL distinct{e,d,c,a} NEG_RC=0 + REF PASS 15/15. run_one assets-dir quirk(短名,非本改引入). repo_commit=43ba5126f
 EDA-Eval-DesignFlow-SenseAmpBuild-001	RESOLVED-r1735	r1735 fixed: check() return True→_summarize(conditions) enforce 12 conds a-l (raises on fail). selftest 5neg全FAIL distinct{a,j,d,f,e} NEG_RC=0 + REF PASS 12/12 + SKIP_RUN=1 framework accept. repo_commit=ce4ec021c
 EDA-Eval-DesignFlow-SimAccelCellReco-001	GAP	batch-selftest rc=1 GAP-FAKEPASS | ERROR: not all negatives failed
-EDA-Eval-DesignFlow-SimFailTimeoutDiagQA-001	GAP	batch-selftest rc=1 GAP-FAKEPASS | NEG_SELFTEST: SOME UNEXPECTED PASS (bad)
+EDA-Eval-DesignFlow-SimFailTimeoutDiagQA-001	RESOLVED-r1736	r1736 fixed: check() 2 early `return False,{...}`(tuple)+final `return True`→`{"pass":passed,"conditions":results,"failed":failed}` dict (WrTimeSame pattern). __main__ `ok,detail=check()`→`res=check();ok=res.get("pass")`. selftest 6neg(3 neg+degen a/b/c trio)全FAIL NEG_RC=0 + REF PASS 15/15 + SKIP_RUN=1 framework accept(infra_fail=0 hook_blocks=0). repo_commit=43ba5126f
 EDA-Eval-DesignFlow-SpTestbenchParamFix-001	GAP?	batch-selftest rc=1 GAP-SUSPECT-BOOL | TypeError: 'bool' object is not iterable
 EDA-Eval-DesignFlow-SpfCapResAnomaly-001	GAP?	batch-selftest rc=1 GAP-SUSPECT-BOOL | TypeError: 'bool' object is not iterable
 EDA-Eval-DesignFlow-SpfResPathTrace-001	GAP?	batch-selftest rc=1 GAP-SUSPECT-BOOL | TypeError: 'bool' object is not iterable
