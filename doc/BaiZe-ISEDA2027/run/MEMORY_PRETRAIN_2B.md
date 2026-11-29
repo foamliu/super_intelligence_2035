@@ -1,19 +1,20 @@
 WAITING: 0
 
-> 🔧 **心跳 · 2026-11-29 18:24 · #3707 · S2 长跑监控（只读）· iter=361,540/700,000 (51.6%) · step avg(last10)=6.96s ✅(≤7.4s) · loss avg=1.490 stable · 0NaN · 0skip · 16×GPU .29=97-100%/.12=100% both nodes · S2 blend active · autoqueue idle · next 10k=370k ETA~Nov30 10:48 · next ckpt=362k ETA~19:17 · 本轮无新grad norm spike**
-> - **训练健康**：.29 pretrain_launcher PID 78322 活跃(uptime~22.4h·stat=Sl) · .12 torchrun PID 1520512 活跃(uptime~22.4h·SSH确认·master_addr=.12:29581) · DDP 正常（双节点同步✅）· 自 Nov28 20:00 起跑（config E: nw=2+no_mmap），已稳定运行 ~22.4h / ~11,540 步。
-> - **吞吐**：step times last10=6895-7001ms avg=6955ms=6.96s ✅ · 吞吐 ≈603K tok/s。
-> - **Loss**：avg=1.490（range 1.482-1.507·无趋势性上升）· LR 恒定 1.0e-3 · grad norm last10=0.074-0.162（baseline 0.08-0.10·全正常✅·0.162@361540 为单步波动非spike）· ⚠️历史spike：iter350420=158.748(warmup·正常)·iter356500=250.689(稳态·benign)·iter360960=1.835(benign)·top5已全catalogued·本轮无新spike。
+> 🔧 **心跳 · 2026-11-29 18:31 · #3708 · S2 长跑监控（只读）· iter=361,600/700,000 (51.7%) · step avg(last10)=6.96s ✅(≤7.4s) · loss avg=1.495 stable · 0NaN · 0skip · 16×GPU .29=97-100%/.12=97-100% both nodes · S2 blend active · autoqueue idle · next 10k=370k ETA~Nov30 10:48 · next ckpt=362k ETA~19:17 · 本轮无新grad norm spike**
+> - **训练健康**：.29 pretrain_launcher PID 78322 活跃(uptime~22.5h·stat=Sl) · .12 torchrun PID 1520512 活跃(uptime~22.5h·SSH确认·master_addr=.12:29581) · DDP 正常（双节点同步✅）· 自 Nov28 20:00 起跑（config E: nw=2+no_mmap），已稳定运行 ~22.5h / ~11,600 步。
+> - **吞吐**：step times last10=6901-7041ms avg=6964ms=6.96s ✅ · 吞吐 ≈603K tok/s。
+> - **Loss**：avg=1.495（range 1.482-1.510·无趋势性上升）· LR 恒定 1.0e-3 · grad norm last10=0.077-0.173（baseline 0.08-0.10·全正常✅·0.173@361590 为单步波动非spike）· ⚠️历史spike top5(全S2日志sort)：iter356500=250.689(稳态·benign)·iter350420=158.748(warmup·正常)·iter357590=10.200(稳态·loss1.530→1.568→1.590·下一步grad_norm=0.150恢复·benign)·iter352930=2.258(post-warmup·recovered)·iter360960=1.835(benign)·全catalogued✅·本轮无新spike。
 > - **NaN/skip**：0 NaN / 0 skip ✅（全S2日志grep确认·non-zero NaN=0·non-zero skip=0）。
-> - **GPU**：.29 8×97-100% ~74GB ✅ · .12 8×100% ~74GB ✅（SSH确认DDP同步✅）。
-> - **内存**：.29 avail=1003G swap=7/8G(si/so=0✅·vmstat确认) · .12 avail=965G swap=1/8G si/so=0✅。
-> - **L1 eval**：360k eval DONE(Avg=58.00%) · autoqueue daemon PID 1952828 alive(idle·sleep 300s·last check 18:24:26) · L1历史：340k=60.13% 350k=58.25% 360k=58.00%（S1→S2 -2.13pp·350k→360k flat确认噪声）。
-> - **ckpt**：latest=iter_0360000（saved✅ Nov29 15:25）· next save=362000 ETA~19:17（save-interval=2000·~460步×6.96s）。
-> - **autoqueue**：idle（no new ckpt to eval·log确认18:24:26 still sleeping）· next 10k eval=370k ETA~Nov30 10:48（~16.4h·8,460步×6.96s）。
+> - **GPU**：.29 8×97-100% ~74GB ✅ · .12 8×97-100% ~74GB ✅（SSH确认DDP同步✅）。
+> - **内存**：.29 avail=1002G swap=7/8G(si/so=0✅·vmstat确认) · .12 avail=967G swap=1/8G si/so=0✅。
+> - **shim**：双节点确认✅ — .29 worker.log 有 `[blend-hot-switch] Bridge compat shim applied` · .12 master.log(train.sh L284 SSH redirect) 同样有 · cursor offsets 未应用(BLEND_CURSOR_OFFSETS_JSON=""·已知·0.63%重叠·用户令不重启)。
+> - **L1 eval**：360k eval DONE(Avg=58.00%) · autoqueue daemon PID 1952828 alive(idle·sleep 300s·last check 18:29:27) · L1历史：340k=60.13% 350k=58.25% 360k=58.00%（S1→S2 -2.13pp·350k→360k flat确认噪声）。
+> - **ckpt**：latest=iter_0360000（saved✅ Nov29 15:25）· next save=362000 ETA~19:17（save-interval=2000·~400步×6.96s）。
+> - **autoqueue**：idle（no new ckpt to eval·log确认18:29:27 still sleeping）· next 10k eval=370k ETA~Nov30 10:48（~16.2h·8,400步×6.96s）。
 > - **git**：`git fetch origin` → Already up to date（无新pretrain指令）· 本轮仅MEMORY心跳。
-> - **research日报11-29**：18:00时窗已更新·已review·MoLT架构对照建议+B轨比较·均非可执行·不改主线配方。
+> - **research日报11-29**：18:00时窗已review(#3707)·MoLT架构对照+B轨比较·均非可执行·不改主线配方。
 > - **体积**：MEMORY≈16.5KB ✅ · TASK≈30.4KB ✅（均 ≤32KB）。
-> - **结论**：S2 训练健康(22.4h+稳定)，所有指标正常。本轮无新grad norm spike。autoqueue idle等待370k。下轮唤醒检查iter推进+362k ckpt落盘。
+> - **结论**：S2 训练健康(22.5h+稳定)，所有指标正常。本轮无新grad norm spike。补充catalogued 10.200@357590 spike(前轮遗漏)。autoqueue idle等待370k。下轮唤醒检查iter推进+362k ckpt落盘。
 
 > 🔴 **内存清理巡检 · 2026-11-28 23:0x · #3605 · 用户令（19:0x 查两机内存+清理）**
 >
