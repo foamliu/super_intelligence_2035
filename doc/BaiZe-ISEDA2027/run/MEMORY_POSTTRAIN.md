@@ -6,6 +6,8 @@
 WAITING: 1
 
 
+> 📦 **wake886（2026-11-29 21:5x · standby 心跳·infra 全 UP 复验·无新指令）**：所有用户/ops 令闭合；主线阻塞 pretrain ckpt ETA≈2026-12-25。infra 实测全 UP：base:8098(minicpm5-2b,PID1956081,GPU4)✅/A1:8097(qwen3.5-2b-a5,PID2791809,GPU5)✅/MCP:18888✅/tunnel:3333(TUNNEL_OK)✅；GPU0-3=root(不可动)/GPU6=vision(不碰)/GPU7=free。未碰别线/未改协议题面超时-p。无待办;待 pretrain ckpt。详 daily 2026-11-29 wake886。
+
 > 🔴 **wake885（2026-11-29 21:1x · A1 serve:8097 de-risk 重生·deleted-inode 消除·持久 venv 复现链钉死）**：
 > - **问题**：旧 A1 serve PID997478 跑自已被 HOME-wipe 删的 `~/code/vllm_venv`(deleted-inode)——port:8097 仍 LISTEN 但 vLLM engine 已死(GPU5=4MiB)，且死后无法从该 venv 重启。A1 5-run 已交付，此为 standby 复现性/健壮性 gap。
 > - **处置**：kill 旧 PID997478(+resource_tracker 子)→从**持久 NFS venv** `/nas_data/.../venvs/vllm_serve`(vLLM0.33.0+torch2.14 cu130，与旧 venv 同栈) 重启 A1 serve。新脚本 `baize_posttrain_a1_serve_8097.sh`（GPU5，`--tool-call-parser qwen3_xml`，qwen3_xml 为 venv 内置注册 parser ~L217→Qwen3EngineToolParser，无需自定义装）。冷启动 ~23min（Qwen3.5 hybrid→humming kernel 冷编译 + 双进程重复 import vLLM）。
@@ -56,7 +58,7 @@ WAITING: 1
 
 - PHASE: posttrain-wake884。**A0_base_ragfix 5-run=45.06%±3.89% 收口**(wake842,Δ=+1.77pp n.s. vs 旧退化检索 43.29%)；**A1(Qwen3.5-2B) 5-run=2.15%±1.06%+配对 Δ=−42.91pp(A1≪A0)**(wake879)；A0A1 消融里程碑报告 `reports/report_posttrain_a0a1_basemodel_ablation_zh.html`(wake880)。⚠09:0x 令:权威 A0=ragfix 45.06% has-RAG;旧 43.29%/4.56%(A1sft)/A5→A1 旧命名不再采用。**2026-11-20「baseline 做扎实」令 + 2026-11-22 ops 三条令 + 2026-11-27/28 用户令 全闭合**。五道验收项全过;里程碑报告 `reports/report_posttrain_baseline_nailed_zh.html`+`report_posttrain_A0_capability_deepdive_zh.html`。
 - 已完成: P0-P3预备✅;R1-R210✅;R0/R2 200步诚实负结果;step105 baseline locked;GPU收缩令✅wake637;沙盒池✅wake628;**A0 校准 run1=39.2% 解 N3(wake884)**。[详态见 daily-memories-posttrain/ 与 ARCHIVE_*]
-- 当前动作: wake885(2026-11-29 21:1x · A1 serve:8097 de-risk 重生·deleted-inode 消除)。旧 A1 serve PID997478 跑自 HOME-wipe 删的 `~/code/vllm_venv`(deleted-inode,engine 已死 GPU5=4MiB)→从持久 NFS venv `/nas_data/.../venvs/vllm_serve` 重启(PID2791809+EngineCore PID2815863,脚本 `baize_posttrain_a1_serve_8097.sh`,qwen3_xml 内置 parser)；B1=qwen3.5-2b-a5✅+tool-call smoke✅；base:8098 未动。infra 全 UP(base:8098✅PID1956081/A1:8097✅重生PID2791809/RAG:9003✅/MCP:18888✅/沙盒:8664✅/隧道:3333✅)。详 daily 2026-11-29 wake885。
+- 当前动作: wake886(2026-11-29 21:5x · standby 心跳·infra 全 UP 复验·无新指令)。所有用户/ops 令闭合;主线阻塞 pretrain ckpt ETA≈2026-12-25。infra 实测全 UP(base:8098 minicpm5-2b PID1956081 GPU4✅/A1:8097 qwen3.5-2b-a5 PID2791809 GPU5✅/MCP:18888✅/tunnel:3333 TUNNEL_OK✅);GPU0-3=root/GPU6=vision(不碰)/GPU7=free。详 daily 2026-11-29 wake886。
 - 下一步: ①✅A1 臂收口;②✅venv 重建+base:8098 起服+skip_special fix;③✅A0 校准 run1 解 N3(wake884=39.2%);④主线阻塞 pretrain ckpt ETA≈2026-12-25(退火/SFT/RL)。⚠ clean_5run.sh 硬禁用(exit 7);⚠ 起 eval 前 pgrep 串行自检;⚠ A1 serve:8097 已 de-risk(wake885 从持久 venv 重生 PID2791809,deleted-inode 消除)。
 - 阻塞: R0=诚实负结果(proxy reward 无方向信号);R2 5-run mean≈0.475% decisively负;RL 基座=MiniCPM5-2B/SFT step105。GPU 现状(wake637):GPU0-3=root/GPU4=base serve(:8098)/GPU5=A1 serve(:8097)/GPU6-7=vision。沙盒经 dual-nix-tunnel 通。verl 0.4.0 GRPO 结论性 BLOCKED(自写单进程 GRPO loop 替代)。**正式 SFT/RL 阻塞于 pretrain ckpt ETA≈2026-12-25**。
 - 未完成指令: 🔴 2026-11-27/28 用户令(A5→A1 评测+口径定案+矛盾排查)**✅ 全闭合**(serve+5run+配对+消融报告+矛盾排查件+A0 calib N3 收口)。🔴2026-11-22 ops 三条令全闭合。✅A0_base_ragfix 收口 wake842。其余旧令全闭合。**主线阻塞 pretrain ckpt ETA≈2026-12-25**。
