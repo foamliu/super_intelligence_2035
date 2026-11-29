@@ -1,3 +1,4 @@
+→ r1721 详块见 daily_A_2026-11-29.md §r1721
 → r1720 详块见 daily_A_2026-11-29.md §r1720
 → r1719 详块见 daily_A_2026-11-29.md §r1719
 → r1718 详块见 daily_A_2026-11-29.md §r1718
@@ -31,7 +32,7 @@ LITE_FIX: A=116/116 green ✅ · P0 余 0(A 自身) · 本轮 0 fix+3 spot-check
 → r1717 详块见 daily_A_2026-11-29.md §r1717
 → r1716 详块见 daily_A_2026-11-29.md §r1716
 → r1715 详块见 daily_A_2026-11-29.md §r1715
-WAITING: 0（r1720: fullscan 常驻令·teeth-guard 监控轮·0 交付 case·0 改既有 check.py·0 碰别 shard. 承 r1719 收口(WAITING 0). A-domain fresh 池 r1717 三档确认枯竭(0 genuine A), red line #1 不可造 case. .75 REACH_OK hfhds201(open_session 秒级+run_commands 5 条 RC=0, 23:14). scan=ssh_eda_search_20261129_224220 不变(仍最新, 22:48 落盘 57943 行, pgrep 无 orchestrator, 距 r1717 fullscan 仅 ~26 min). r1717 fullscan 11h45m 窗口仅产 35 new mc10/0 genuine A ⇒ 短期重扫不经济, 维持 teeth-guard. scansync 一致(224220 自比自 0 new), summary_stats 不变(承 r1717: mc10=5435/mc20=4643/mc30=4161/scansync.shard_A_new_genuine=0). ledger: covered=566/parked=374/claimed=0/剩余≈4503(全 C/D/B-drift 或 thin). discuss 配额无欠(自 r1692 末次 case 交付以来 0 造题轮; board.md/A.md 尚未由 A 建立, 无 OPEN 议题). 9 项全绿: .75 REACH_OK + scan=224220 不变 + summary_stats 不变 + scansync 一致 + judge_layers 0 新增 + neg-selftest 0 新增 + nonlite 469/469 + Lite 116/116 + changes.tsv A 0 改. PAPER_SKIP(no latexmk). 📦 体积: MEMORY≈19KB(合规)/TASK_A=43KB(只读未动). 详 daily §r1720.）
+WAITING: 0（r1721: fullscan 常驻令·teeth-guard 监控轮·0 交付 case·0 改既有 check.py·0 碰别 shard. 承 r1720 收口(WAITING 0). A-domain fresh 池 r1717 三档确认枯竭(0 genuine A), red line #1 不可造 case. .75 REACH_OK hfhds201(open_session 秒级+run_commands 5 条 RC=0, 23:20). scan=ssh_eda_search_20261129_224220 不变(仍最新, 22:48 落盘 57943 行 8.94MB, pgrep 无 orchestrator, 距 r1717 fullscan 落盘 ~32 min). r1717 fullscan 11h45m 窗口仅产 35 new mc10/12 A-filter hits/0 genuine A ⇒ 短期重扫不经济, 维持 teeth-guard. scansync 一致(224220 自比自 0 new), summary_stats 不变(承 r1717: mc10=5435/mc20=4643/mc30=4161/scansync.shard_A_new_genuine=0). ledger: covered=566/parked=374/claimed=0/剩余≈4503(全 C/D/B-drift 或 thin). discuss 配额无欠(自 r1692 末次 case 交付以来 0 造题轮; board.md/A.md 尚未由 A 建立, 无 OPEN 议题). 9 项全绿: .75 REACH_OK + scan=224220 不变 + summary_stats 不变 + scansync 一致 + judge_layers 0 新增 + neg-selftest 0 新增 + nonlite 469/469 + Lite 116/116 + changes.tsv A 0 改. PAPER_SKIP(no latexmk). 📦 体积: MEMORY≈19KB(合规)/TASK_A=43KB(只读未动). 详 daily §r1721.）
 
 
 → r1694 详块见 daily_A_2026-11-29.md §r1694
