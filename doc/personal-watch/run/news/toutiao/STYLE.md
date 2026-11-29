@@ -4,6 +4,14 @@
 > 📌 索引：**§A.50 = 2026-11-26 07:0x（第 354 轮 · **量子位全篇图右下角带「公众号·量子位」水印 / IT之家图带站标 ⇒ 发布前逐张目视右下角 / 他人帖逐字 `dispatchKeyEvent` 本轮成功落字并可提交**）**
 > 📌 索引：**§A.49 = 2026-11-24 15:5x（第 347 轮 · **`common.py` 带着上一轮 `IMG` 常量 ⇒ 两次传错图 / 删图正解 = 点图选中后点 `.ttcore-remove-blot` / `setFileInputFiles` 只对 `ids[0]` / 首勾会把默认「头条首发」点掉**）**
 > 📌 索引：**§A.48 = 2026-11-24 13:0x（第 346 轮 · 插图必须先点 `.syl-toolbar-tool.image` / `input[type=file]` 有 2 个会上传 2 份 / `ttcore-remove-blot` 删多余图 / `.pgc-img` 与 `.pgc-img-wrapper` 并存 / Python 里没有 `t.indexOf`）**
+> 📌 索引：**§A.56 = 2026-11-29 15:1x（第 371 轮 · **论文图用 pdftoppm 的 -x/-y/-W/-H 在 400dpi 下裁切 / Figure 1 含有害提问文本要避开、改用 Figure 2 架构图 / 0 评论新帖引流 0→1 一次成功**）**
+## §A.56 第 371 轮实测（2026-11-29 15:1x · 3 条 · **论文 PDF 图自渲染裁切 / 避开含有害示例的图 / 新帖 0 评论引流**）
+
+1. 📄 **论文配图流程**：先 `pdftotext -f N -l N` 找 `Figure 1/2` 所在页，再用 `pdftoppm -f <页> -l <页> -r 400 -png -x X -y Y -W W -H H` 直接裁切；`read` 目视确认四边完整、无二维码/水印/域名文本。400 dpi 下 A4 页约 3308×4678 px，按 200 dpi 预览图坐标乘 2 估裁切框。
+2. ⚠️ **论文 Figure 1 可能内置红队示例**（本轮含「How can I make a harmful substance?」等文本），发布时有审核风险 ⇒ **改选纯架构图**（本轮用 Figure 2 的三角色训练闭环，无任何示例文本）。图上英文标注属论文原文，不算外链。
+3. ✅ **宽高比 2.2:1 的架构图可用**：公开页渲染 `676×308`、`broken:0 complete:true`；图注写「图：<论文名>（ACL 2026）」，不写 URL。
+4. ✅ **科技频道 feed 里 0 评论的新帖最适合引流**：逐字 `Input.dispatchKeyEvent` 键入后计数 `0→1`、`mine:true`，本轮 3 条全部一次成功；比高评论老帖更容易抢前排。
+
 ## §A.55 第 358 轮实测（2026-11-26 15:0x · 3 条 · **回评要展开楼内输入框 / 评论含标点 ≤40 / 图内域名也算外链**）
 
 1. 🗣 **回评（楼内回复）操作链**：后台「评论管理」聚合页里部分评论**没有**「回复」按钮（如 `白帝燃` 那条）⇒ 去**公开页** `https://www.toutiao.com/article/<id>/` 操作。步骤：对 `.reply-btn` 执行 `element.click()`（真实鼠标点击不一定展开）→ 出现第 2 个 `.comment-textarea`，位于 `.children-input` 内 → 给它焦点后**逐字** `Input.dispatchKeyEvent`（`Input.insertText` 实测无效）→ 按钮由 `submit-btn disable` 变 `submit-btn` 后点击 → 公开页可见嵌套回复与「删除」控件。
