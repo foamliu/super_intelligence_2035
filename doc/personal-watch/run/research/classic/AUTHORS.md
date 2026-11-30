@@ -6,7 +6,8 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
-> **当前计数（2026-12-01 03:0x · r312）**：作者 **494** 人（编号最大 **494**）· X 已核验 **188**（本轮 **+2**：`@RandomlyWalking` 由 Charles Sutton 本人主页 <https://charlessutton.org/> `200` / 20,570 B 外链 `twitter.com/RandomlyWalking` + 代理抓 `x.com/RandomlyWalking` `200` / `og:title`=`Charles Sutton (@RandomlyWalking) / X` 双源；`@HaohanWang` 由 Haohan Wang 本人主页 <https://haohanwang.ischool.illinois.edu/> `200` / 43,536 B 外链 `x.com/HaohanWang` + 代理抓 `x.com/HaohanWang` `200` / `og:title`=`Haohan Wang (@HaohanWang) / X` 双源；Andy Zhou X 未寻 ⇒ 不计入）· 已发信 **216**（台账 #1–#216；本窗 **+2**：#215 Charles Sutton 英文、#216 Haohan Wang 中文；今日 **3/12**）· 实质回信 **9 封 / 8 位作者**（≈4.3%；IMAP 只读再核 INBOX **73**，与 r311 持平；`SINCE 29/30-Nov/01-Dec`=4/4/0 逐封核对均已知〔#92 Kushagra / 腾讯云 / Clico / Facebook〕；无新实质回信、无新退信；退信 **9**）。本轮 **+3**：Charles Sutton（MBPP `2108.07732` 末位；A 级 `charles44944@gmail.com`〔本人主页 `charlessutton.org` `mailto:` 明文〕；X `@RandomlyWalking` 双源 ⇒ **已发信 #215**）· Haohan Wang（LATS `2310.04406` 四作，UIUC iSchool 助理教授；A 级 `haohanw@illinois.edu`〔本人主页 `mailto:` 明文 `200`/43,536 B〕；X `@HaohanWang` 双源 ⇒ **已发信 #216**，中文）· Andy Zhou（LATS 一作，UIUC；A 级 `andyz3@illinois.edu`〔LATS PDF 首页明文单源〕；X 未寻 ⇒ 仅建档）。
+> **当前计数（2026-12-01 06:0x · r313）**：作者 **497** 人（编号最大 **497**）· X 已核验 **189**（本轮 **+1**：`@sg1753` 由 NYU 官方人员页 <https://engineering.nyu.edu/faculty/siddharth-garg> `200` / 145,852 B 外链 `twitter.com/sg1753` + 代理抓 `x.com/sg1753` `200`，`og:title`=`Siddharth Garg 🌈 (@sg1753) on X`、`og:description`=`@NYU assoc. professor; #ML, #cybersecurity, and computer hardware researcher…` 双源；Zehua Pei / Shehzaad Dhuliawala 未找到 X，不猜） · 已发信 **216**（台账 #1–#216；本窗 **+0**：三篇经典均无可发的新论文 A 级邮箱——硬件评测论文已向一作 Blocklove 发 #195〔同论文≤1〕、BetterV 仅通讯 Bei Yu 已发 #116〔同作者≤1〕、CoVe 作者无公开邮箱；守「发得对 > 发得多」；今日 **3/12**） · 实质回信 **9 封 / 8 位作者**（≈4.3%；IMAP 只读再核 INBOX **73**，与 r312 持平；`SINCE 27/28/29/30-Nov/01-Dec`=7/5/4/4/0 逐封核对均已知〔#187 Petar / Ultralytics / ChatGPT / #92 Kushagra / 腾讯云 / Clico / Facebook〕；无新实质回信、无新退信；退信 **9**）。本轮 **+3**：Zehua Pei（BetterV `2402.03375` 一作，港中文；无公开邮箱〔PDF 仅通讯 Bei Yu〕、主页 3 候选均 404、X 未找 ⇒ 仅建档）· Shehzaad Dhuliawala（CoVe `2309.11495` 一作，Meta AI / ETH Zürich；Google Sites `200` 无明文 mailto、ETH 旧页 404、`twitter.com/shehzaad_d` 404 ⇒ 仅建档）· Siddharth Garg（Hardware Eval `2405.02326` 二作，NYU Tandon ECE 副教授；A 级 `sg175@nyu.edu`〔NYU 官方页 `200`/145,852 B 明文〕、X `@sg1753` 双源 ⇒ 仅建档，同论文已发 #195 守「同一论文 ≤1」）。并更新既有 #116 Bei Yu（+BetterV 通讯作者）。
+> **当前计数（前一 · 2026-12-01 03:0x · r312）**：作者 **494** 人（编号最大 **494**）· X 已核验 **188**（本轮 **+2**：`@RandomlyWalking` 由 Charles Sutton 本人主页 <https://charlessutton.org/> `200` / 20,570 B 外链 `twitter.com/RandomlyWalking` + 代理抓 `x.com/RandomlyWalking` `200` / `og:title`=`Charles Sutton (@RandomlyWalking) / X` 双源；`@HaohanWang` 由 Haohan Wang 本人主页 <https://haohanwang.ischool.illinois.edu/> `200` / 43,536 B 外链 `x.com/HaohanWang` + 代理抓 `x.com/HaohanWang` `200` / `og:title`=`Haohan Wang (@HaohanWang) / X` 双源；Andy Zhou X 未寻 ⇒ 不计入）· 已发信 **216**（台账 #1–#216；本窗 **+2**：#215 Charles Sutton 英文、#216 Haohan Wang 中文；今日 **3/12**）· 实质回信 **9 封 / 8 位作者**（≈4.3%；IMAP 只读再核 INBOX **73**，与 r311 持平；`SINCE 29/30-Nov/01-Dec`=4/4/0 逐封核对均已知〔#92 Kushagra / 腾讯云 / Clico / Facebook〕；无新实质回信、无新退信；退信 **9**）。本轮 **+3**：Charles Sutton（MBPP `2108.07732` 末位；A 级 `charles44944@gmail.com`〔本人主页 `charlessutton.org` `mailto:` 明文〕；X `@RandomlyWalking` 双源 ⇒ **已发信 #215**）· Haohan Wang（LATS `2310.04406` 四作，UIUC iSchool 助理教授；A 级 `haohanw@illinois.edu`〔本人主页 `mailto:` 明文 `200`/43,536 B〕；X `@HaohanWang` 双源 ⇒ **已发信 #216**，中文）· Andy Zhou（LATS 一作，UIUC；A 级 `andyz3@illinois.edu`〔LATS PDF 首页明文单源〕；X 未寻 ⇒ 仅建档）。
 > **当前计数（前一 · 2026-12-01 00:0x · r311）**：作者 **491** 人（编号最大 **491**）· X 已核验 **186**（本轮 **+2**：`@clattner_llvm` 由本人主页 <https://www.nondot.org/sabre/> `200` / 12,634 B 外链 `twitter.com/clattner_llvm` + 代理抓 `x.com/clattner_llvm` `200` / `og:title`=`Chris Lattner (@clattner_llvm) / X` 双源；`@ShaoqingRen` 由代理抓 `x.com/ShaoqingRen` `200` / `og:title`=`Shaoqing Ren (@ShaoqingRen) / X` + 本人主页 `shaoqingren.github.io` `200` 佐证；Uday Bondhugula 候选 `@bondhugula` 经 `og:title` 实为他人「dheeraj vivek」⇒ 不记；`@tmoreau` 实为他人 ⇒ 本窗未收 Thierry Moreau）· 已发信 **214**（台账 #1–#214；本窗 **+1**：#214 Uday Bondhugula 英文〔正文 167 词，MLIR〕；今日 **1/12**）· 实质回信 **9 封 / 8 位作者**（≈4.3%；IMAP 只读再核 INBOX **73**，与 r310 持平；`SINCE 29/30-Nov/01-Dec`=4/4/0 逐封核对均已知〔#92 Kushagra / 腾讯云 / Clico / Facebook〕；无新实质回信、无新退信；退信 **9**）。本轮 **+3**：Chris Lattner（MLIR 一作，LLVM/Clang/Swift 主要作者；本人主页 `nondot.org/sabre/` 无当前明文邮箱〔`Contact.html` `404`〕；X `@clattner_llvm` 双源 ⇒ 已核验、仅建档）· Uday Bondhugula（IISc 教授，MLIR 三作；A 级 `udayb@iisc.ac.in`〔本人 IISc 主页 `200` / 67,136 B 明文〕；X 未找到 ⇒ **已发信 #214**）· Shaoqing Ren（Identity Mappings 三作 / Faster R-CNN 一作；本人主页 `shaoqingren.github.io` `200` 无明文邮箱；X `@ShaoqingRen` 双源 ⇒ 已核验、仅建档）。
 > **当前计数（前一 · 2026-11-30 21:0x · r310）**：作者 **488** 人（编号最大 **488**）· X 已核验 **184**（本轮 **+0**：Samy Bengio 候选 `@samybengio` `404`、Weinan Zhang 本人主页 `wnzhang.net` 无 X 外链、Irwan Bello 未定位本人主页 ⇒ 三者均记「未找到 X」，不猜、不计入）· 已发信 **213**（台账 #1–#213；本窗 **+1**：#213 Weinan Zhang 中文〔正文 243 汉字〕；今日 **9/12**）· 实质回信 **9 封 / 8 位作者**（≈4.3%；IMAP 只读再核 INBOX **73**，与 r309 持平；`SINCE 30-Nov` 4 封均已知〔#92 Kushagra / 腾讯云 / Clico / Facebook〕；无新实质回信、无新退信；退信 **9**）。本轮 **+3**：Samy Bengio（Scheduled Sampling 一作；论文时 Google Research，现职未逐字核〔不臆造〕；B 级旧 `bengio@google.com`〔不发〕；X 未找到 ⇒ 仅建档）· Weinan Zhang 张伟楠（SJTU Full Professor，SeqGAN 二作 / 通讯作者之一；A 级 `wnzhang@sjtu.edu.cn`〔本人主页 `wnzhang.net` 明文 `wnzhang [AT] sjtu.edu.cn`〕；X 未找到 ⇒ **已发信 #213**）· Irwan Bello（Google Brain〔NCO PDF 邮箱域 `google.com`〕，NCO 一作；B 级旧 `ibello@google.com`〔单源旧地址、不发〕；X 未找到 ⇒ 仅建档）。
 > **当前计数（前一 · 2026-11-30 18:0x · r309）**：作者 **485** 人（编号最大 **485**）· X 已核验 **184**（本轮 **+1**：`@geoffreyirving` 由 `og:title`=`Geoffrey Irving (@geoffreyirving) on X` + `og:description`=`Cofounder and Chief Scientist at Resolution ... Previously AISI, DeepMind, OpenAI, Google Brain` 双源核对〔bio 的 DeepMind 经历与 Sparrow 作者身份一致〕；Nan Du / Li Dong 未找到 X，不猜）· 已发信 **212**（台账 #1–#212；本窗 **+1**：#212 Li Dong 中文〔正文 254 汉字〕；今日 **8/12**）· 实质回信 **9 封 / 8 位作者**（≈4.3%；IMAP 只读再核 INBOX **73**，与 r308 持平；`SINCE 30-Nov` 4 封均已知〔#92 Kushagra / 腾讯云 / Clico / Facebook〕；无新实质回信、无新退信；退信 **9**）。本轮 **+3**：Nan Du（Google Research，GLaM 一作；B 级 `dunan@google.com`〔PDF 单源旧地址、不发〕；无主页/X ⇒ 仅建档）· Geoffrey Irving（DeepMind→Resolution，Sparrow 资深作者；B 级旧址 `geoffreyi@deepmind.com`〔不发〕；X `@geoffreyirving` 双源 ⇒ 已核验）· Li Dong 李东（Microsoft Research，BEiT 二作；A 级 `lidong1@microsoft.com`〔MSR 官方页 + PDF 双源〕；X 未找到 ⇒ **已发信 #212**）。同时更新既有 #139 Furu Wei（+BEiT 末位作者）。
@@ -1758,7 +1759,7 @@
 |:--|:--|
 | 姓名 | Bei Yu（拼音名；中文名汉字写法本线**未从一手页面取到** ⇒ 🚫 不写汉字） |
 | 机构 | **香港中文大学**（CSE；ML-for-EDA 综述 16 位作者之一，末位） |
-| 代表论文 | Machine Learning for Electronic Design Automation: A Survey（`2102.03357`，TODAES 26(5):1–46，B 轨 #114） |
+| 代表论文 | Machine Learning for Electronic Design Automation: A Survey（`2102.03357`，TODAES 26(5):1–46，B 轨 #114）· BetterV: Controlled Verilog Generation with Discriminative Guidance（`2402.03375`，ICML 2024，B 轨 **#528**，**通讯作者**） |
 | 邮箱 | **byu@cse.cuhk.edu.hk**（来源：本人主页 `https://www.cse.cuhk.edu.hk/~byu/` 的 `byu[at]cse.cuhk.edu.hk` 反爬写法，2026-11-14 15:0x 实测 `HTTP 200` / 21,338 B；按页面规则还原；**未用论文 PDF 旧地址**） |
 | 主页 | <https://www.cse.cuhk.edu.hk/~byu/>（`HTTP 200`） |
 | X 账号 | **未找到 X**（该页未挂 X / Twitter 外链） |
@@ -6914,3 +6915,42 @@
 | X 账号 | **未找到**（不猜 handle） |
 | 状态 | **待跟踪**（有 PDF 邮箱；同论文本窗已发四作 Haohan Wang #216 ⇒ 按「同论文 ≤1 / 不群发」本轮不发） |
 | 备注 | 语言=**英文**(判据=英文名 `Andy`；若日后发信按英文)。LATS 一作，MCTS + 反思式 agent 轨迹搜索对 harness 直接相关。 |
+
+### 495. Zehua Pei
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zehua Pei（拼音名；汉字写法本线未从一手页面取到 ⇒ 🚫 不臆造） |
+| 机构 | **The Chinese University of Hong Kong**（BetterV `2402.03375` 一作；CSE，Bei Yu 组） |
+| 代表论文 | BetterV: Controlled Verilog Generation with Discriminative Guidance（arXiv `2402.03375`，B 轨 **#528**，**一作**，ICML 2024） |
+| 邮箱 | **未找到**（BetterV PDF 首页仅给出通讯作者 Bei Yu 的 `byu@cse.cuhk.edu.hk`；Zehua Pei 本人无公开邮箱；🚫 不猜拼写） |
+| 主页 | **未定位**（`zehuapei.github.io` / `zehua-pei.github.io` / `peizehua.github.io` / `cse.cuhk.edu.hk/~zpei/` 均 `404`；不臆造） |
+| X 账号 | **未找到 X**（不猜 handle） |
+| 状态 | **仅建档**（无公开邮箱，暂不发信） |
+| 备注 | 语言=**中文**(判据=拼音姓名 + 港中文中文语境；若日后写信可中文)。BetterV 的「Verilog 生成 + 生成式判别器引导」对 designflow（设计/测试判分）与 posttrain（下游指标可验证奖励）直接相关。 |
+
+### 496. Shehzaad Dhuliawala
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Shehzaad Dhuliawala（英语 / 南亚姓名族属 ⇒ 英文信） |
+| 机构 | **Meta AI**；论文时另 **ETH Zürich**（CoVe `2309.11495` 一作） |
+| 代表论文 | Chain-of-Verification Reduces Hallucination in Large Language Models（arXiv `2309.11495`，B 轨 **#529**，**一作**） |
+| 邮箱 | **未找到**（CoVe PDF 无作者邮箱；本人 Google Sites 页无明文 `mailto:`；ETH 旧页 `people.ee.ethz.ch/~shdhulia/` `404`；🚫 不猜 `@meta.com` 之类） |
+| 主页 | <https://sites.google.com/view/shehzaaddhuliawala>（`HTTP 200` / 971,024 B；Google Sites JS 渲染，静态 HTML 未见明文邮箱） |
+| X 账号 | **未找到 X**（`twitter.com/shehzaad_d` `404`；不猜） |
+| 状态 | **仅建档**（无公开邮箱，暂不发信） |
+| 备注 | 语言=**英文**(判据=英语 / 南亚姓名 + 美国 Meta 机构)。CoVe「独立核查降幻觉」对 harness（agent 提交前自核查回路）与 posttrain（自验证数据/奖励）直接相关。 |
+
+### 497. Siddharth Garg
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Siddharth Garg（印度姓名族属 ⇒ 英文信） |
+| 机构 | **New York University**（Tandon School of Engineering, Electrical and Computer Engineering，副教授；Hardware Eval `2405.02326` 二作） |
+| 代表论文 | Evaluating LLMs for Hardware Design and Test（arXiv `2405.02326`，B 轨 **#530**，**二作**）· 研究方向 = ML / 硬件安全 / 计算机硬件 |
+| 邮箱 | **A 级** `sg175@nyu.edu`（NYU 官方人员页 <https://engineering.nyu.edu/faculty/siddharth-garg> `HTTP 200` / 145,852 B，页内明文；2026-12-01 06:0x 复核） |
+| 主页 | <https://engineering.nyu.edu/faculty/siddharth-garg>（`HTTP 200`） |
+| X 账号 | **`@sg1753`**（NYU 页外链 `twitter.com/sg1753` + 代理抓 `x.com/sg1753` `200` / `og:title`=`Siddharth Garg 🌈 (@sg1753) on X`、`og:description`=`@NYU assoc. professor; #ML, #cybersecurity, and computer hardware researcher…` 双源核验） |
+| 状态 | **仅建档**（有 A 级邮箱；但同论文已向一作 Jason Blocklove 发信 **#195** ⇒ 守「同一论文 ≤1」，本论文不再发信） |
+| 备注 | 语言=**英文**(判据=印度姓名 + 美国机构)。硬件「设计 + 测试」双产物与「testbench 过 ≠ 设计 compliant」对 designflow 直接相关；X 可 follow（需登录态）。 |

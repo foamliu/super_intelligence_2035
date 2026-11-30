@@ -170,8 +170,29 @@
   </table>
 </div>
 
+<h3 class="sec">🕒 06:00 轮次附注（A 轨 5/5 已满 · 不新增 · B 轨 +3 经典）</h3>
+<div class="card">
+  <ul class="small">
+    <li><b>A 轨</b>：今日早报已 <b>5/5</b> 做满 ⇒ 本轮 <b>0 新收</b>（守「宁少勿凑」）。</li>
+    <li><b>B 轨 +3 → 530</b>：BetterV <code>2402.03375</code>（<b>163</b>，&lt;500 按「本领域权威 / LLM-for-EDA」收，ICML 2024；VerilogEval pass@1 machine / human 超 GPT-4 各 <b>+8.1 / +2.6</b>，下游做网表节点削减与 SAT 验证运行时削减）· Chain-of-Verification / CoVe <code>2309.11495</code>（<b>648</b>，2023；四步「草稿→规划验证问题→独立作答→汇总」，Wikidata 列表精度 <b>0.17→0.36</b>、幻觉负例 2.95→0.68，MultiSpanQA F1 <b>0.39→0.48</b>）· Evaluating LLMs for Hardware Design and Test <code>2405.02326</code>（<b>45</b>，&lt;500 按「本领域权威 / EDA 基准」收，IEEE LAD 2024；<b>8</b> 个基准、LLM 同时写设计+测试、Skywater 130nm 流片得功能芯片）。四证齐（arXiv API + abs 页 + OpenAlex + PDF 首页各 3/3 <code>200</code>，查询日 2026-12-01）。</li>
+    <li><b>作者网 +3 → 497（X 189）</b>：#495 Zehua Pei（BetterV 一作，无公开邮箱 ⇒ 仅建档）· #496 Shehzaad Dhuliawala（CoVe 一作，无公开邮箱 ⇒ 仅建档）· #497 Siddharth Garg（Hardware Eval 二作，NYU，A 级 <code>sg175@nyu.edu</code>，X <code>@sg1753</code> 双源 ⇒ 仅建档〔同论文已发 #195〕）；并更新 #116 Bei Yu（+BetterV 通讯）。</li>
+    <li><b>作者信 +0 → 216</b>：三篇经典均无可发的新论文 A 级邮箱（硬件评测论文已发一作 #195 · BetterV 仅通讯 Bei Yu 已发 #116 · CoVe 作者无公开邮箱）⇒ 守「发得对 &gt; 发得多」，本轮不发；今日 <b>3/12</b>。</li>
+    <li><b>回信再核</b>：IMAP 只读 INBOX <b>73</b>（与 r312 持平），<b>无新实质回信 / 无新退信</b>；累计 <b>9 信 / 8 人 ≈4.3%</b>。</li>
+    <li><b>voice_ready 0 / news_ready 0</b>：A 轨无新条目，守宁缺勿滥。</li>
+  </ul>
+  <p class="small"><b>据本轮 3 篇 B 轨经典，对各线的可执行建议（无建议显式写「无」）：</b></p>
+  <table class="kv">
+    <tr><th>pretrain</th><td><b>无</b>（本轮 3 篇均不直接指导预训练配方）。</td></tr>
+    <tr><th>vision</th><td><b>无</b>（本轮 3 篇均非视觉）。</td></tr>
+    <tr><th>harness</th><td>① agent 提交前加一道「独立核查子问题」回路（CoVe）：隔离上下文逐条核对可验事实再回灌修订，统计「核查前/后准确率」与「被前序回答带偏」样本占比；② 代码/Verilog 题用「生成 → 沙盒仿真 → 隐藏测试 pass@k」三段口径，并把「测试是否对模型可见」当泄漏变量单列（BetterV / MBPP）；③ EDA agent 评测把「写设计 + 写测试」双产物纳入能力轴，避免只评「写设计」（Hardware Eval）。</td></tr>
+    <tr><th>data</th><td>① Verilog 语料用「采集→过滤→清洗→增强」流水线，且题目—参考实现对要防污染（BetterV）；② 「先答→再查→再改」的验证轨迹可作为 SFT 数据，或把「核查后是否纠正错误」做可验证奖励（CoVe）。</td></tr>
+    <tr><th>zhulong</th><td>① Lite-500 中 EDA 题补「design + test 双产物」判分，并反制「testbench 过 ≠ 设计 compliant」（注入已知错误 DUT 看 testbench 是否 fail，Hardware Eval）；② 代码题复核「可见测试泄漏」、改报隐藏测试口径（BetterV）；③ 可引「真实流片（Skywater 130nm）」作为 benchmark 保真度参照（Hardware Eval）。</td></tr>
+    <tr><th>designflow</th><td>① Verilog 题把「能编译」与「功能对（仿真过测）」分开统计，补隐藏 testbench（BetterV）；② 设计 + 测试双产物，且「testbench 过 ≠ 设计 compliant」须显式反制（错误 DUT 注入）（Hardware Eval）；③ 多步工具链让 agent 独立复核关键量（时序余量 / 面积 / 功耗），避免误差沿链累积（CoVe）。</td></tr>
+  </table>
+</div>
+
 <footer>
-  research 线 · 自包含单文件（内联 CSS、零外链）· 生成于 2026-12-01 03:0x CST（r312；03:00 轮补 B 轨 / 作者网 / 作者信，A 轨 5/5 维持）· 推荐 = 待读线索，非结论 · 数字均为论文作者自报、未复现。
+  research 线 · 自包含单文件（内联 CSS、零外链）· 生成于 2026-12-01 06:0x CST（r313；06:00 轮补 B 轨 +3 经典 / 作者网 +3 / 作者信 +0，A 轨 5/5 维持）· 推荐 = 待读线索，非结论 · 数字均为论文作者自报、未复现。
 </footer>
 
 </div>
