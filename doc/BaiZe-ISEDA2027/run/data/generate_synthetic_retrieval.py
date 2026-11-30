@@ -78,7 +78,7 @@ def gen_passkey(target_tokens, rng, tok=None):
     suffix = f"\n\nQuestion: What is the passkey?\nAnswer: {pk}"
     hay_target = target_tokens - _est_tokens(prefix, tok) - _est_tokens(suffix, tok) - _est_tokens(needle, tok) - 10
     if hay_target < 100: hay_target = 100
-    hay = _pad_to(_filler_text(max(hay_target // 10, 20), rng), hay_target, tok, rng)
+    hay = _pad_to(_filler_text(max(hay_target // 20, 20), rng), hay_target, tok, rng)
     pos = rng.uniform(0.1, 0.9)
     return prefix + _insert_at(hay, needle, pos, rng) + suffix
 
@@ -98,10 +98,10 @@ def gen_vartrack(target_tokens, rng, tok=None, num_vars=5):
     seg = hay_target // (num_vars + 1)
     parts = []
     for i in range(num_vars):
-        parts.append(_pad_to(_filler_text(max(seg // 10, 5), rng), seg, tok, rng))
+        parts.append(_pad_to(_filler_text(max(seg // 20, 5), rng), seg, tok, rng))
         name, expr = chain[i]
         parts.append(f"var {name} = {expr}" if i > 0 else f"var {name} = {expr}")
-    parts.append(_pad_to(_filler_text(max(seg // 10, 5), rng), seg, tok, rng))
+    parts.append(_pad_to(_filler_text(max(seg // 20, 5), rng), seg, tok, rng))
     return prefix + "\n\n".join(parts) + suffix
 
 # ── Aggregation ──
@@ -125,9 +125,9 @@ def gen_aggregate(target_tokens, rng, tok=None):
     seg = hay_target // (count + 1)
     parts = []
     for i in range(count):
-        parts.append(_pad_to(_filler_text(max(seg // 10, 5), rng), seg, tok, rng))
+        parts.append(_pad_to(_filler_text(max(seg // 20, 5), rng), seg, tok, rng))
         parts.append(item_sents[i])
-    parts.append(_pad_to(_filler_text(max(seg // 10, 5), rng), seg, tok, rng))
+    parts.append(_pad_to(_filler_text(max(seg // 20, 5), rng), seg, tok, rng))
     return prefix + "\n\n".join(parts) + suffix
 
 # ── Stubs for LLM-based tasks ──
