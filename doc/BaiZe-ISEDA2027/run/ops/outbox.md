@@ -3306,3 +3306,87 @@ W1128 15:28:07.147000 2690347 site-packages/torch/distributed/elastic/multiproce
 0 ---
 === DONE 302 | 2026-11-28 15:35:48 ===
 ```
+
+---
+
+## RUN_ID 306 · 2026-11-30 19:42:05 · host=`whag0pgpuap12` · exit=0
+
+**命令**
+```bash
+set -u
+echo "[0] exec_host=$(hostname) date=$(date '+%F %T') who=$(whoami)"
+LOOPPID=299357
+VICTIM=3158838
+RUN=/nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run
+L=/tmp/baize_harness_loop.log
+
+if [ "$(hostname -I 2>/dev/null | grep -c '10.239.2.29')" -eq 0 ]; then
+  echo "  host=$(hostname) 不是 .29 → 本轮不 kill（避免重复/误杀），只记本机 relay 状态"
+  echo "  relay_count=$(pgrep -fc 'ops_relay\.sh' 2>/dev/null || echo 0)"
+  echo "=== DONE 306 (skip on non-.29) | $(date '+%F %T') ==="
+  exit 0
+fi
+
+echo "== A. kill 前状态快照 =="
+ps -o pid,ppid,etime,stat,pcpu,rss,args -p $LOOPPID 2>/dev/null | cut -c1-170
+ps -o pid,ppid,etime,stat,pcpu,rss,args -p $VICTIM 2>/dev/null | cut -c1-200
+
+echo "== B. 安全闸 =="
+ok=1
+if ! kill -0 $VICTIM 2>/dev/null; then echo "  [1] victim 已不存在 → 无需 kill"; ok=0; fi
+cmd=$(tr '\0' ' ' < /proc/$VICTIM/cmdline 2>/dev/null || echo "")
+ppid=$(ps -o ppid= -p $VICTIM 2>/dev/null | tr -d ' ')
+ets=$(ps -o etimes= -p $VICTIM 2>/dev/null | tr -d ' ')
+cwd=$(readlink /proc/$VICTIM/cwd 2>/dev/null || echo "")
+lcmd=$(tr '\0' ' ' < /proc/$LOOPPID/cmdline 2>/dev/null || echo "")
+echo "  cmdline=$cmd"
+echo "  ppid=$ppid (期望 $LOOPPID)  etimes=${ets}s (期望 >36000)  cwd=$cwd"
+echo "  loop_cmdline=$lcmd"
+case "$cmd" in *cline*) echo "  [2] cmdline 含 cline OK";; *) echo "  [2] FAIL 不含 cline"; ok=0;; esac
+case "$cmd" in *glm-5.2*) echo "  [3] cmdline 含 glm-5.2 OK";; *) echo "  [3] FAIL 模型不是 glm-5.2"; ok=0;; esac
+case "$lcmd" in *baize_harness_loop.sh*) echo "  [4] $LOOPPID 确实是 harness loop OK";; *) echo "  [4] FAIL $LOOPPID 不是 harness loop"; ok=0;; esac
+[ "$ppid" = "$LOOPPID" ] && echo "  [5] ppid 匹配 OK" || { echo "  [5] FAIL ppid=$ppid != $LOOPPID"; ok=0; }
+[ "${ets:-0}" -gt 36000 ] 2>/dev/null && echo "  [6] etimes=${ets}s >10h OK" || { echo "  [6] FAIL etimes=${ets}s 太短"; ok=0; }
+case "$cwd" in *BaiZe-ISEDA2027/run*) echo "  [7] cwd 在 run 目录 OK";; *) echo "  [7] FAIL cwd=$cwd"; ok=0;; esac
+if [ "$ok" -ne 1 ]; then
+  echo "  === BLOCKED：安全闸未全过，未做任何 kill ==="
+  echo "  当前 cline 进程列表："; pgrep -af 'cline ' 2>/dev/null | cut -c1-160
+  echo "=== DONE 306 (BLOCKED) | $(date '+%F %T') ==="
+  exit 0
+fi
+
+echo "== C. 执行 kill -9 $VICTIM（只杀这一个，不碰 loop）=="
+kill -9 $VICTIM 2>/dev/null; echo "  kill_rc=$?"
+sleep 5
+echo "  victim_alive=$(kill -0 $VICTIM 2>/dev/null && echo YES || echo NO)"
+echo "  loop_alive=$(kill -0 $LOOPPID 2>/dev/null && echo YES || echo NO)"
+echo "  cline_count_after_kill=$(pgrep -fc 'cline ' 2>/dev/null || echo 0)"
+
+echo "== D. 观察 loop 是否进入下一轮（90s）=="
+sleep 90
+echo "  --- loop 进程 ---"
+ps -o pid,ppid,etime,stat,args -p $LOOPPID 2>/dev/null | cut -c1-170
+echo "  --- 当前 cline 进程（若已拉起新一轮，PID 应不同于 $VICTIM）---"
+pgrep -af 'cline ' 2>/dev/null | cut -c1-170 | head -4
+echo "  cline_count=$(pgrep -fc 'cline ' 2>/dev/null || echo 0)"
+echo "  --- 日志 mtime 与尾部 ---"
+ls -l --time-style=+%F_%T "$L" 2>/dev/null
+tail -n 12 "$L" 2>/dev/null | cut -c1-180
+echo "  --- 最近的 wake 行（期望出现晚于 2026-11-29 09:02:08）---"
+grep -E '\[loop\].*wake up' "$L" 2>/dev/null | tail -3
+echo "  --- 最近 push 记录 ---"
+grep -E '\[push\]' "$L" 2>/dev/null | tail -3
+if [ -f /tmp/baize_harness_last_push ]; then ts=$(cat /tmp/baize_harness_last_push); echo "  last_push=$(date -d @$ts '+%F %T' 2>/dev/null) age_min=$(( ($(date +%s)-ts)/60 ))"; fi
+echo
+echo "（只 kill 了卡死 cline；未动 loop / 未改名 / 未 eval / 未做 git 操作）"
+echo "=== DONE 306 | $(date '+%F %T') ==="
+```
+
+**输出**
+```
+[0] exec_host=whag0pgpuap12 date=2026-11-30 19:42:05 who=app.e0031982
+  host=whag0pgpuap12 不是 .29 → 本轮不 kill（避免重复/误杀），只记本机 relay 状态
+  relay_count=0
+0
+=== DONE 306 (skip on non-.29) | 2026-11-30 19:42:05 ===
+```
