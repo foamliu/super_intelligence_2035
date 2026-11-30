@@ -983,3 +983,4 @@ lsl0c	meng1l	hfeg0pkn005	88	digital	parked		2026-11-30 22:42	r1800 pivot: pure-a
 1795685819165_8pm1b	jingjiew	hfeg0plg97	164	digital	parked		2026-12-01 01:27	DDR6 TB debugging/consultation session (162 msgs, 93 user); assistant mostly read_files(38)+search_codebase(17), only 1 editor call; no clean produce-deliverable sub-task; MRR MA decode / tCK2DQO FSM are protocol-conditional codegen hard to check objectively
 1795676685251_dyvfl	lein	hfeg0plg73	116	digital	parked		2026-12-01 01:28	lineage dup with v71ad (r1804 RunScenarioExtract-001): same user lein/decqa proj, prac_abo_delay.run analysis = same .run scenario extraction task type; would be CROSS_TRACE_DUP/V2_PAIR
 1795436437558_chbtr	willl	hfeg0plg99	257	pnr_signoff	case	EDA-Eval-DesignFlow-BlRoutingCap-001	2026-12-01 01:39	
+1795583568748_l0p7x.messages.json	gracew	hfeg0pkn004	114	verification	case	EDA-Eval-DesignFlow-CompWrmskcpAdd-001	2026-12-01 02:09	
