@@ -1,4 +1,2 @@
-[verified-full 06:23:19] predict pi: workers=8 pending=500 (parallel)
-[verified-full 06:24:36]   -> patch-produced (patch=4980B wall=76.9s)
-[verified-full 06:25:33]   -> patch-produced (patch=3385B wall=57.3s)
-[verified-full 06:26:58]   -> patch-produced (patch=2600B wall=84.4s)
+[verified-full 21:01:22] predict pi: workers=1 pending=500 (serial)
+[verified-full 21:03:49]   -> patch-produced (patch=500B wall=142.9s)

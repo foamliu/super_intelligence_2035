@@ -15,6 +15,12 @@ swebench_verified_full/logs/rerun_eval_*.log
 **/baseline_rewards*.json
 *.nfs*
 
+# ── 归档 tarball（>100MB 超 GitHub 限制，不入库；sha256 校验文件同）────────
+swebench_verified_full/predictions_doubao_pro_run*.tar
+swebench_verified_full/predictions_doubao_pro_run*.tar.sha256
+swebench_verified_full/*.tar
+swebench_verified_full/*.tar.sha256
+
 # ── adaptive_concurrency 运行时状态（非配置，不应入库）─────────────────
 manifests/adaptive_concurrency_state.json
 manifests/adaptive_concurrency_events.jsonl

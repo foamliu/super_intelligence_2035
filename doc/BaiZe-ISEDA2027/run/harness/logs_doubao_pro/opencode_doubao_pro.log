@@ -1,4 +1,4 @@
-[verified-full 06:23:17] predict opencode: workers=8 pending=500 (parallel)
-[verified-full 06:24:17]   -> patch-produced (patch=502B wall=60.4s)
-[verified-full 06:25:40]   -> patch-produced (patch=1798B wall=82.8s)
-[verified-full 06:26:27]   -> patch-produced (patch=858B wall=46.7s)
+[verified-full 21:01:20] predict opencode: workers=1 pending=500 (serial)
+[verified-full 21:02:25]   -> patch-produced (patch=500B wall=58.7s)
+[verified-full 21:03:25]   -> patch-produced (patch=1585B wall=54.4s)
+[verified-full 21:04:34]   -> patch-produced (patch=995B wall=66.0s)

@@ -1,4 +1,3 @@
-[verified-full 06:23:15] predict codex: workers=8 pending=500 (parallel)
-[verified-full 06:25:06]   -> patch-produced (patch=1847B wall=111.1s)
-[verified-full 06:26:38]   -> patch-produced (patch=1281B wall=92.3s)
-[verified-full 06:27:44]   -> patch-produced (patch=879B wall=65.8s)
+[verified-full 21:01:18] predict codex: workers=1 pending=500 (serial)
+[verified-full 21:02:42]   -> patch-produced (patch=500B wall=76.6s)
+[verified-full 21:04:06]   -> no-patch (patch=0B wall=77.5s)
