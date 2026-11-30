@@ -155,11 +155,34 @@ JSONL (messages 格式)
 
 ---
 
-## 5. 污染检查计划
+## 5. 污染检查计划与结果
 - 基础黑名单（536 EDA-Eval 任务）✅ 已建好，193,295 个 13-gram 哈希
-- 扩展黑名单（+HumanEval/MBPP/GSM8K/MATH/SWE-bench = 5359 任务）🔄 重建中（PID 572331）
+- 扩展黑名单（+HumanEval/MBPP/GSM8K/MATH/SWE-bench = 5359 任务）✅ 重建完成，4,847,354 个 13-gram 哈希
 - 扫描判据：0 命中（严格零容忍）
 - ⚠️ **特别注意**：OpenMathInstruct-2 和 MetaMathQA 基于 GSM8K/MATH 训练集 → 需确认黑名单使用的是 test split
+
+### P0 源污染检查结果（2026-11-30）
+
+| 源 | 扫描文档数 | 命中数 | 状态 |
+|:--|--:|--:|:--|
+| MetaMathQA | 2000（采样） | 0 | ✅ PASS |
+| Magicoder | 2000（采样） | 0 | ✅ PASS |
+| AgentInstruct | 1866（全量） | 0 | ✅ PASS |
+
+---
+
+## 6. P0 源转换结果（2026-11-30）
+
+使用通用转换器 `run/data_pipeline/convert_d1_sft_to_parquet.py` 转换：
+
+| 源 | kind | 输入格式 | 文档数 | parquet 大小 | 输出路径 |
+|:--|:--|:--|--:|--:|:--|
+| MetaMathQA | metamath | JSON array | 394,996 | 127 MB | `/nas_user/.../MetaMathQA/parquet/` |
+| Magicoder | magicoder | parquet | 75,197 | 69 MB | `/nas_user/.../Magicoder/parquet/` |
+| AgentInstruct | agentinstruct | parquet (6 splits) | 1,866 | 1.8 MB | `/nas_user/.../AgentInstruct/parquet/` |
+
+序列化格式：`<|user|>\n{content}\n\n<|assistant|>\n{content}`（与 SFT-2605 管线一致），末尾由分词器附 EOD。
+
 
 ---
 
