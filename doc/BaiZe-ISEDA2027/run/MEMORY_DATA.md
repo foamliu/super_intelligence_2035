@@ -128,47 +128,37 @@ WAITING: 0
 
 ---
 
-> 🔧 **心跳 · 2026-11-30 (R1185) — P2转换+污染检查✅ · CodeContests下载+转换✅ · 8源全完成**：
-> - **P2-OpenCodeReasoning**：✅ 全流程完成
->   - 下载：✅ `nvidia/OpenCodeReasoning`, 42 files, CC-BY-4.0
->   - 转换：✅ `--kind opencode` → 40 parquet, **735,255 docs**, 9.32 GB（`/nas_user/.../OpenCodeReasoning/parquet/`）
->   - 污染检查：✅ 2000 docs scanned, **0 hits**
-> - **P2-AgentTrove**：✅ 全流程完成
->   - 下载：✅ `open-thoughts/AgentTrove`, 6 shards
->   - 转换：✅ `--kind agenttrove` → 38 parquet, **1,568,412 docs**, 18.66 GB（`/nas_user/.../AgentTrove/parquet/`）
->   - 污染检查：✅ 2000 docs scanned, **0 hits**
->   - ⚠️ 修复：`conversations` 字段（非 `messages`），每轮 `{content, role}` 序 → 转换器已修
-> - **P3-CodeContests**：✅ 下载+转换完成
->   - 下载：✅ `deepmind/code_contests`, 44 files, 7.2 GB
->   - 转换：✅ `--kind codecontests` → 41 parquet, **13,416 docs**, 20 MB（`/nas_user/.../CodeContests/parquet/`）
->   - 污染检查：✅ 2000 docs scanned, **0 hits**
->   - ⚠️ 修复：`solutions` struct{language: list[int], solution: list[str]} → 优先取 `solution` 键
-> - **D1 全源汇总**（P0+P1+P2+P3 共 8 源，全转换+污染检查完成）：
->   | 源 | kind | docs | parquet 大小 | 污染检查 |
->   |:--|:--|--:|--:|:--|
->   | MetaMathQA | metamath | 394,996 | 127 MB | 0/2000 ✅ |
->   | Magicoder | magicoder | 75,197 | 69 MB | 0/2000 ✅ |
->   | AgentInstruct | agentinstruct | 1,866 | 1.8 MB | 0/1866 ✅ |
->   | NuminaMath-CoT | sft2605 | 859,494 | 588 MB | 0/2000 ✅ |
->   | OpenMathInstruct-2 | openmath | 21,258,507 | 11.19 GB | 0/2000 ✅ |
->   | OpenCodeReasoning | opencode | 735,255 | 9.32 GB | 0/2000 ✅ |
->   | AgentTrove | agenttrove | 1,568,412 | 18.66 GB | 0/2000 ✅ |
->   | CodeContests | codecontests | 13,416 | 20 MB | 0/2000 ✅ |
->   - **合计**：~24.9M docs, ~40.0 GB parquet
-> - **转换器修复（本轮 3 处）**：① `agenttrove` conversations 字段兼容 ② `rglob` 递归子目录 ③ `codecontests` solutions struct 取 solution 键
-> - **S2 训练**：pretrain 只读监控 · iter≈371K+ · step avg10=7.40s ⚠️AT GATE · 0 OOM · 0 NaN
->   - 分词待 S2 完成或 step time 稳定后再启动（限并发 8-16）
-> - **磁盘**：/nas_train 89% / /nas_user 67% (39T avail) / /nas_env 84%
-> - **待确认**：① Magpie-Agent 正确 repo 名（HF 上无 `Magpie-Align/Magpie-Agent-150K`） ② NuminaMath-CoT CC-BY-NC-4.0 许可证是否可接受
+> 🔧 **心跳 · 2026-11-30 (R1186) — 待确认项已解决 · S2 step ABOVE GATE → 持 I/O · 分词待命**：
+> - **待确认项解决**：
+>   - ✅ **NuminaMath-CoT 许可证 = Apache 2.0**（非 CC-BY-NC，之前自审有误）。README.md 实测 `license: apache-2.0`，完全可接受。
+>   - ❌ **Magpie-Agent (`Magpie-Align/Magpie-Agent-150K`) 不存在于 HF**。Web 搜索确认 Magpie-Align 组织有多个 SFT 数据集（MagpieLM-SFT-Data / Magpie-Qwen2-Pro / Magpie-Reasoning 等）但**无 agentic/tool-use 专用集**。D1 agentic SFT 已有 2 源（AgentInstruct + AgentTrove），建议**跳过第 9 源**或替换为其他 agentic SFT 源（待用户裁定）。
+> - **S2 训练状态**（TB 实测）：iter=372,194 · loss=1.5557 · 0 NaN · step avg10=7.57s **ABOVE GATE** ⚠️（pretrain #3812）
+>   - 🔴 **I/O 暂停**：step avg10 > 7.4s，按任务书 I/O 竞争管控规程，**分词/下载一律暂停**，待 step time 回落 ≤7.4s 稳定后再启动。
+>   - .12 上两个 `opencode` 进程（PID 2957103 elapsed~6h read 167GB / PID 4028072 elapsed~7.8h read 2GB），pretrain 已标记 ⚠️待运维处理。可能贡献 I/O 竞争。
+>   - .12 内存：AnonPages=888GB · MemAvailable=947GB · si/so=0 ✅
+> - **D1 源盘点确认**（`/nas_user/.../d1_sources/` 实测）：
+>   | 源 | parquet 数 | 大小 |
+>   |:--|--:|--:|
+>   | MetaMathQA | 1 | 122 MB |
+>   | Magicoder | 1 | 67 MB |
+>   | AgentInstruct | 6 | 1.8 MB |
+>   | NuminaMath-CoT | 5 | 561 MB |
+>   | OpenMathInstruct-2 | 53 | 11 GB |
+>   | OpenCodeReasoning | 40 | 8.7 GB |
+>   | AgentTrove | 37 | 18 GB |
+>   | CodeContests | 41 | 23 MB |
+>   - **合计**：184 parquet / ~40 GB（与 R1185 一致）
+> - **分词准备**（CPU-only，无 I/O 影响）：`preprocess_data_cm.py --mode content` 支持 SFT parquet → `.bin/.idx/.json`。已有 `UltraData-SFT-2605` 分词先例（`/nas_train/.../tokenized/UltraData-SFT-2605/`）。分词脚本已就绪，待 step time 允许后启动。
+> - **磁盘**：/nas_train 89% / /nas_user 67% (39T avail)
 > - **WAITING=0** · data 自行安排优先级
 
 ```
 PHASE:        D1+D2 数据准备实施
-已完成:       S2 blend切换✅ / S2 OOM方案E✅ / 计划书自审✅ / 黑名单基础+扩展重建✅ / D1源调研9/9✅ / P0源下载3/3✅ / 通用转换器✅ / P0转换+污染检查3/3✅ / P1-NuminaMath下载+转换+污染检查✅ / P1-OpenMath下载+转换+污染检查✅ / P2-OpenCodeReasoning下载+转换+污染检查✅ / P2-AgentTrove下载+转换+污染检查✅ / P3-CodeContests下载+转换+污染检查✅
-当前动作:     D1 共8源全转换+污染检查完成 · P0+P1+P2+P3待分词
-下一步:       ①8源分词(preprocess_data_cm.py, nice/ionice, 限并发8-16) ②确认Magpie-Agent repo名 ③NuminaMath-CoT NC许可确认
-阻塞:         无
+已完成:       S2 blend切换✅ / S2 OOM方案E✅ / 计划书自审✅ / 黑名单基础+扩展重建✅ / D1源调研9/9✅ / P0源下载3/3✅ / 通用转换器✅ / P0转换+污染检查3/3✅ / P1-NuminaMath下载+转换+污染检查✅ / P1-OpenMath下载+转换+污染检查✅ / P2-OpenCodeReasoning下载+转换+污染检查✅ / P2-AgentTrove下载+转换+污染检查✅ / P3-CodeContests下载+转换+污染检查✅ / 待确认项解决✅
+当前动作:     待确认项已解决(NuminaMath=Apache2.0✅ / Magpie-Agent不存在❌) · S2 step>7.4s 持I/O · 分词待命
+下一步:       ①待S2 step≤7.4s稳定后启动8源分词(nice/ionice,限并发8-16) ②Magpie-Agent替代源待裁定 ③DECAY_D1D2_PLAN.md更新(去掉Magpie-Agent/修正NuminaMath许可)
+阻塞:         S2 step avg10=7.57s > 7.4s gate → I/O暂停（非阻塞，S2 pretrain负责，data等待回落）
 ERROR_COUNT:  0
 ```
 
-> 📦 R1183 心跳 + R1180 心跳 + 旧心跳指针 + 运维问答 + 看板 + 待确认 已归档 → `daily-memories-data/2026-11-30.md`
+> 📦 R1185 心跳 + R1183 心跳 + R1180 心跳 + 旧心跳指针 + 运维问答 + 看板 + 待确认 已归档 → `daily-memories-data/2026-11-30.md`
