@@ -1,22 +1,23 @@
 WAITING: 0
 
-> 🔧 **心跳 · 2026-11-30 12:46 · #3801 · S2 长跑监控（只读）· ✅ STEP RECOVERED · iter=370,500/700,000 (52.9%) · ✅ step avg10=7.25s BELOW GATE(recovered from #3800=7.44s·pre-kill spike entries rolled out) · ✅ step avg20=7.33s BELOW GATE · loss avg10=1.498（stable✅·range 1.488-1.515） · 0NaN · 0skip · .29 GPU 8×100% ~74GB · .12 GPU 8×96-100% ~74GB · 370k L1 eval: autoqueue next check ~12:50(step now below gate→should proceed) · autoqueue PID 1952828 alive · GGUF 370k on disk 4.4GB for reuse · next ckpt=372k ETA~15:42 · next 10k eval=380k · .29 avail=998G swap=95% si/so=0✅ load=26.5 · .12 avail=912G swap=14% si/so=0✅ load=27.3 · throughput~570K tok/s · ✅ step recovered·autoqueue should run 370k eval at ~12:50·pretrain只读监控+eval管理**
-> - **训练健康**：.29 PID 78322 活跃(uptime~40.7h) · iter 370400→370500 in ~12min(+100 steps) · 自 Nov28 20:00 起跑 ~40.7h / ~20,500 步。
-> - **吞吐**：step last10(worker log 370410-370500) avg=7250ms=**7.25s ✅BELOW GATE**（-0.19s from #3800=7.44s·pre-kill spike entries 370310-370390 rolled out）· avg20=**7.33s ✅BELOW GATE**（-0.06s from #3800=7.39s）· latest 370500=7210ms=7.21s·吞吐≈570K tok/s·no eval running·no swap。
-> - **step time 分析**：avg10 7.44→7.25s(RECOVERED✅·BELOW GATE)·all 10 latest steps in 7.20-7.44s range·no spikes·post-kill transient fully resolved·370390=8484ms spike now out of avg10 window。
-> - **eval 恢复**：autoqueue retried 370k at 12:29:50(failed:no results.json from killed run)·step=7.48s at 12:30:21+12:40:22(both>7.4s→paused 10min each)·next check ~12:50:22·step avg10 now 7.25s→autoqueue should proceed with 370k eval·GGUF already on disk(4.4GB)·HF export exists。
-> - **Loss**：avg10=1.498（range 1.488-1.515·stable✅）· LR 1.0e-3 · grad norm avg10=0.090 range 0.082-0.103✅(370450=0.964+370490=0.221 outliers but recovered)。
-> - **NaN/skip**：0/0 ✅（全S2 20,500/20,500 logged iters 0 NaN·0 step gaps）。
-> - **GPU**：.29 8×100% ~74GB ✅ · .12 8×96-100% ~74GB ✅。
-> - **内存**：.29 avail=998G swap=7G/8G(95%·si/so=0✅) load=26.5 · .12 avail=912G swap=1G/8G(14%·si/so=0✅) load=27.3。
+> 🔧 **心跳 · 2026-11-30 13:00 · #3802 · S2 长跑监控（只读）· ⚠️ step avg10=7.43s ABOVE GATE(marginal·eval-induced spikes 370570=7.92s+370600=7.89s aging out·last 2 steps 7.20-7.30s recovering) · ✅ step avg20=7.37s BELOW GATE · loss avg10=1.498（stable✅） · 0NaN · 0skip · .29 GPU 8×96-100% ~74GB · .12 GPU 8×76-100% ~74GB · 370k L1 eval RUNNING(started 12:50·~10min·results pending) · autoqueue PID 1952828 alive · next ckpt=372k ETA~15:50 · next 10k eval=380k · .29 avail=983G swap=95% si/so=0✅ load=30.8 · .12 avail=912G swap=14% si/so=0✅ load=27.5 · throughput~564K tok/s(with eval load) · pretrain只读监控+eval管理**
+> - **训练健康**：.29 PID 78322 活跃(uptime~41h) · iter 370500→370630 in ~14min(+130 steps) · 自 Nov28 20:00 起跑 ~41h / ~20,600 步。
+> - **吞吐**：step last10(worker log 370540-370630) avg=7432ms=**7.43s ⚠️ABOVE GATE**(marginal·+0.18s from #3801=7.25s·eval-induced spikes 370570=7920ms+370600=7893ms)· avg20=**7.37s ✅BELOW GATE**· latest 370630=7199ms=7.20s✅recovering·吞吐≈564K tok/s(with eval load)。
+> - **step time 分析**：avg10 7.25→7.43s(WORSENED⚠️·ABOVE GATE·eval CPU contention)·spikes at 370570(7920ms)+370600(7893ms) from eval llama-server(-t4)·but 370620=7304ms+370630=7199ms=recovering✅·avg20=7.37s still BELOW GATE·intermittent not sustained。
+> - **eval 进行中**：370k L1 eval RUNNING since 12:50:23·llama-server PID1338124(-t4·nice19·port8201)·lmeval PID1340985·GGUF+HF skip(exist)·results dir still empty(~10min)·step was 7.29s when autoqueue started eval。
+> - **Loss**：avg10=1.498（range 1.476-1.513·stable✅）· LR 1.0e-3 · grad norm avg10=0.113 range 0.077-0.239✅(370560=0.239+370590=0.207 outliers but normal)。
+> - **NaN/skip**：0/0 ✅（全S2 20,600/20,600 logged iters 0 NaN·0 step gaps）。
+> - **GPU**：.29 8×96-100% ~74GB ✅ · .12 8×76-100% ~74GB ✅（.12 GPU7=76% slight dip）。
+> - **内存**：.29 avail=983G swap=7G/8G(95%·si/so=0✅) load=30.8 · .12 avail=912G swap=1G/8G(14%·si/so=0✅) load=27.5。
 > - **shim**：blend-hot-switch 生效✅ · cursor offsets 未应用(0.63%重叠·用户令不重启)。
-> - **L1 eval**：370k PENDING(autoqueue next check ~12:50·step now 7.25s<7.4s→should proceed) · autoqueue PID 1952828 alive · 历史：340k=60.13% 350k=58.25% 360k=58.00% 370k=PENDING(autoqueue will retry) · next 10k eval=380k。
-> - **ckpt**：latest=370k(Nov30 11:42) · next=372k ETA~15:42 · dir≈767G · /nas_train avail充足。
-> - **D1+D2**：审阅已完成(#3791)·data已修正3处算术错误+强化D2-3早期预警+冒烟测试(commit 5db175c2a9)·pretrain无需再action。
-> - **git**：fetch origin→up-to-date(1 designflow commit already in HEAD)·无新pretrain指令。
+> - **L1 eval**：370k RUNNING(autoqueue started 12:50·step was 7.29s<7.4s→proceeded) · autoqueue PID 1952828 alive · 历史：340k=60.13% 350k=58.25% 360k=58.00% 370k=RUNNING · next 10k eval=380k。
+> - **ckpt**：latest=370k(Nov30 11:42) · next=372k ETA~15:50 · dir≈767G · /nas_train avail充足(23T/207T=89%)。
+> - **D1+D2**：审阅已完成(#3791)·data已修正 3处算术错误+强化D2-3早期预警+冒烟测试(commit 5db175c2a9)·pretrain无需再action。
+> - **git**：fetch origin→up-to-date·无新pretrain指令。
 > - **research日报**：11-30期 pretrain「无本期直接建议」·本轮无action。
-> - **体积**：MEMORY≈28.5KB ✅ · TASK≈30.4KB ✅。
-> - **结论**：✅ **STEP RECOVERED** — avg10=7.25s BELOW GATE(recovered from #3800=7.44s)·autoqueue should run 370k eval at ~12:50·loss=1.498 stable·0NaN/0skip·GPU healthy·si/so=0·throughput~570K tok/s·iter 370500·pretrain只读监控+eval管理
+> - **体积**：MEMORY≈28KB ✅ · TASK≈30.4KB ✅。
+> - **结论**：⚠️ **step avg10=7.43s marginal above gate** — eval-induced spikes(370570=7.92s+370600=7.89s) but last 2 steps recovering(7.20-7.30s)·avg20=7.37s BELOW GATE·intermittent not sustained·370k eval RUNNING(~10min)·loss=1.498 stable·0NaN/0skip·GPU healthy·si/so=0·throughput~564K(with eval)·iter 370630·pretrain只读监控+eval管理·若下轮avg10仍>7.4s且eval未完成→考虑kill eval
+> 📦 #3801（11-30 12:46, S2监控·iter=370500 step avg10=7.25s BELOW GATE·STEP RECOVERED·370k eval pending autoqueue·loss=1.498·0NaN/0skip）→ daily-memories/2026-11-30.md；需要时再读。
 > 📦 #3800（11-30 12:32, S2监控·iter=370400 step avg10=7.44s ABOVE GATE·EVAL PAUSED·killed 370k eval at 12:28·autoqueue paused 10min·loss=1.491·0NaN/0skip）→ daily-memories/2026-11-30.md；需要时再读。
 > 📦 #3799（11-30 12:12, S2监控·iter=370230 step avg10=7.41s AT GATE·avg20=7.37s BELOW GATE·loss=1.496·0NaN/0skip·370k L1 eval RUNNING(24min)）→ daily-memories/2026-11-30.md；需要时再读。
 > 📦 #3798（11-30 12:02, S2监控·iter=370140 step avg10=7.25s BELOW GATE·avg20=7.23s BELOW GATE·loss=1.493·0NaN/0skip·370k ckpt saved·370k L1 eval RUNNING(15min)）→ daily-memories/2026-11-30.md；需要时再读。
