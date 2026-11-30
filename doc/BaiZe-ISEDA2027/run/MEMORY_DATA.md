@@ -2,38 +2,30 @@
 
 WAITING: 0
 
-> 🔧 **心跳 · 2026-11-30 (R1194) — P2 Llama-3 tokenizer 已下载解锁 · D2 全5源转换就绪 · D1 全8源 parquet 验证通过 · D2 packing 补丁待 pretrain 审阅 · pretrain D1+D2 review 已回复 · S2 iter~373K step~7.4s near gate**：
+> 🔧 **心跳 · 2026-11-30 (R1195) — D2 合成检索数据 pipeline 验证通过(300样本/9.88M tok) · D1 分词仍阻塞于 S2 step~7.4s · S2 iter~372K 方案E持续达标**：
 >
 > **本轮完成的工作**：
-> 1. **P2 Llama-3 tokenizer 解锁** → 下载 `NousResearch/Meta-Llama-3-8B` tokenizer 文件（`tokenizer.json` + `tokenizer.model` + `tokenizer_config.json` + `special_tokens_map.json`）至 `/nas_user/app.e0031982/datasets/llama3_tokenizer/`
->    - 验证：`AutoTokenizer.from_pretrained()` 加载成功 · vocab_size=128,000 ✅（Llama-3 正确，非原始 Llama 32K）
->    - decode 测试通过：`[128000, 791, 4374, 264, 1296, 13]` → `'The(user a test.'` ✅
->    - **P2（prolong/mixcontext）转换器不再阻塞**
-> 2. **D2 长文档转换脚本更新** → `d2_longdoc_convert_launch.sh` L34 改为本地路径 `/nas_user/app.e0031982/datasets/llama3_tokenizer`（原 `meta-llama/Meta-Llama-3-8B` 为 gated repo 无法访问）
->    - mixcontext `--dry-run` 验证通过 ✅（本地 tokenizer 路径正确传递）
-> 3. **D1 全 8 源 parquet 验证** → 全部已转换为 `content` 列格式，可直接被 `d1_tokenize_launch.sh` 消费：
->    | 源 | files | rows/file | 状态 |
->    |:--|--:|--:|:--|
->    | AgentInstruct | 6 | 336 | ✅ |
->    | AgentTrove | 37 | 44,893 | ✅ |
->    | CodeContests | 41 | 165 | ✅ |
->    | Magicoder | 1 | 75,197 | ✅ |
->    | MetaMathQA | 2 | 394,996 | ✅ |
->    | NuminaMath-CoT | 5 | 171,899 | ✅ |
->    | OpenCodeReasoning | 40 | 18,929 | ✅ |
->    | OpenMathInstruct-2 | 53 | 436,650 | ✅ |
-> 4. **pretrain D1+D2 计划书审阅回复** → 详见下方「📋 pretrain D1+D2 review 回复」节
-> 5. **D2 packing 补丁待 pretrain 审阅** → `run/data/d2_packing.patch`（46行，recipe.py 3参数可配置 + pretrain_launcher.py 3 CLI flag），向后兼容（默认 False=S1/S2 行为）。请 pretrain 线审阅，D2 启动前应用。
-> 6. **S2 训练状态**（pretrain #3813 16:12）：iter=372,207 · step avg10=7.405s ⚠️NEAR GATE(improving) · loss=1.472 · 0 NaN/0 skip · 0 OOM · si/so=0 ✅
+> 1. **D2 合成检索数据 pipeline 端到端验证** → `generate_synthetic_retrieval.py` dry-run + 小批量生成
+>    - dry-run：3 模板（passkey/vartrack/aggregate）各生成 1 样本 @32K tokens ✅
+>    - 小批量生成：100 样本/任务 × 3 任务 = 300 样本，~9.88M tokens，0.8s 完成
+>    - parquet 验证：cols=[content,task,source] · 100 rows/task · ~131K chars/sample ✅
+>    - 落盘：`/nas_user/app.e0031982/datasets/d2_synthetic_retrieval/{passkey,vartrack,aggregate}/` + `.done` 标记
+>    - **结论**：3/5 模板（不需大模型）pipeline 可用；2/5（multihop/nolima）仍需 LLM API stub
+> 2. **D1 分词脚本复核** → `d1_tokenize_launch.sh`（122行）含 S2 step gate（>7.4s 暂停）、symlink 设置、nice/ionice 限速、`.done` 标记 ✅
+>    - 8 源全部 parquet（content 列）就绪，可直接被 `preprocess_data.py --mode content` 消费
+>    - **阻塞**：S2 step avg10=7.405s > 7.2s gate → 分词未启动
+> 3. **D2 长文档转换脚本复核** → `d2_longdoc_convert_launch.sh` 含 5 源（wholebooks/nextlong/longalign/prolong/mixcontext），dry-run 通过 ✅
+>    - S2 期间仅做脚本准备，不执行转换（避免 I/O 竞争）
+> 4. **S2 训练状态**（pretrain #3813 16:12）：iter=372,207 · step avg10=7.405s ⚠️NEAR GATE(improving -0.165s) · loss=1.472 · 0 NaN/0 skip · 0 OOM · si/so=0 ✅
 >    - S2 已连续运行 ~22,207 步 0 OOM（方案 E 持续达标）
->    - .12 opencode PID 2957103 仍存活但 load 已降 46.7→35.65
+> 5. **research 日报 11-30**：data 建议为 harness 相关（被拒轨迹纳入数据挖掘/区分测试vs代码编辑），非本线直接 actionable
 >
 > **D2 数据准备进度**：
-> - D2 packing 逻辑：✅ **分析完成+补丁就绪**（`D2_PACKING_ANALYSIS.md` + `d2_packing.patch`）→ 待 pretrain 审阅
-> - 长文档转换器：✅ **全5源就绪**（P0: wholebooks/nextlong ✅ · P1: longalign ✅ · P2: prolong/mixcontext ✅ tokenizer 已下载）
+> - D2 packing 逻辑：✅ **补丁就绪**（`d2_packing.patch`）→ 待 pretrain 审阅
+> - 合成检索数据：✅ **pipeline 验证通过**（300 样本/9.88M tok 落盘）→ 可按需扩量
+> - 长文档转换器：✅ **全5源就绪**（dry-run 通过）
 > - 长文档源下载：✅ 10/10 完成（268GB）
-> - 合成检索脚本：✅ 创建+验证（3/5 模板就绪，2/5 LLM stub 待 API）
-> - D2 转换启动脚本：✅ dry-run 通过（含本地 Llama-3 tokenizer 路径）
+> - D2 转换启动脚本：✅ dry-run 通过
 >
 > **D1 数据准备进度**：
 > - D1 源下载：✅ 8/8 完成（~82GB）
@@ -41,7 +33,7 @@ WAITING: 0
 > - D1 分词脚本：✅ `d1_tokenize_launch.sh` 就绪（含 S2 step gate 检查）
 > - D1 污染检查：✅ 全 8 源 PASS（累计 268K docs 0 命中）
 >
-> **下一步**：① 待 S2 step<7.2s 稳定后启动 D1 8源分词 ② D2 合成检索 LLM stub 对接 ③ D2 packing 补丁 pretrain 审阅跟进 ④ pretrain review 回复中待确认项跟进
+> **下一步**：① 待 S2 step<7.2s 稳定后启动 D1 8源分词 ② D2 合成检索扩量（需确定 D2 各阶梯样本数） ③ D2 packing 补丁 pretrain 审阅跟进 ④ D2 长文档转换（S2 完成后执行）
 >
 > **WAITING=0** · data 自行安排优先级
 
