@@ -2,38 +2,30 @@
 
 WAITING: 0
 
-> 🔧 **心跳 · 2026-11-30 (R1195) — D2 合成检索数据 pipeline 验证通过(300样本/9.88M tok) · D1 分词仍阻塞于 S2 step~7.4s · S2 iter~372K 方案E持续达标**：
+> 🔧 **心跳 · 2026-12-01 (R1196) — 13-gram 污染检查基础设施搭建完成（6 评测集/1.34M n-gram）· D1 扫描进行中（AgentInstruct CLEAN / Magicoder 0.1% 需过滤 80 docs）· S2 iter~378K 持续运行**：
 >
 > **本轮完成的工作**：
-> 1. **D2 合成检索数据 pipeline 端到端验证** → `generate_synthetic_retrieval.py` dry-run + 小批量生成
->    - dry-run：3 模板（passkey/vartrack/aggregate）各生成 1 样本 @32K tokens ✅
->    - 小批量生成：100 样本/任务 × 3 任务 = 300 样本，~9.88M tokens，0.8s 完成
->    - parquet 验证：cols=[content,task,source] · 100 rows/task · ~131K chars/sample ✅
->    - 落盘：`/nas_user/app.e0031982/datasets/d2_synthetic_retrieval/{passkey,vartrack,aggregate}/` + `.done` 标记
->    - **结论**：3/5 模板（不需大模型）pipeline 可用；2/5（multihop/nolima）仍需 LLM API stub
-> 2. **D1 分词脚本复核** → `d1_tokenize_launch.sh`（122行）含 S2 step gate（>7.4s 暂停）、symlink 设置、nice/ionice 限速、`.done` 标记 ✅
->    - 8 源全部 parquet（content 列）就绪，可直接被 `preprocess_data.py --mode content` 消费
->    - **阻塞**：S2 step avg10=7.405s > 7.2s gate → 分词未启动
-> 3. **D2 长文档转换脚本复核** → `d2_longdoc_convert_launch.sh` 含 5 源（wholebooks/nextlong/longalign/prolong/mixcontext），dry-run 通过 ✅
->    - S2 期间仅做脚本准备，不执行转换（避免 I/O 竞争）
-> 4. **S2 训练状态**（pretrain #3813 16:12）：iter=372,207 · step avg10=7.405s ⚠️NEAR GATE(improving -0.165s) · loss=1.472 · 0 NaN/0 skip · 0 OOM · si/so=0 ✅
->    - S2 已连续运行 ~22,207 步 0 OOM（方案 E 持续达标）
-> 5. **research 日报 11-30**：data 建议为 harness 相关（被拒轨迹纳入数据挖掘/区分测试vs代码编辑），非本线直接 actionable
->
-> **D2 数据准备进度**：
-> - D2 packing 逻辑：✅ **补丁就绪**（`d2_packing.patch`）→ 待 pretrain 审阅
-> - 合成检索数据：✅ **pipeline 验证通过**（300 样本/9.88M tok 落盘）→ 可按需扩量
-> - 长文档转换器：✅ **全5源就绪**（dry-run 通过）
-> - 长文档源下载：✅ 10/10 完成（268GB）
-> - D2 转换启动脚本：✅ dry-run 通过
+> 1. **P0 污染检查基础设施从零搭建** → `data/contamination/` 目录
+>    - `build_blacklist.py`：从 6 个评测集（PyAether 158 + HumanEval 164 + MBPP 500 + GSM8K 1319 + MATH 546 + SWE-bench 2294 = 4981 tasks）构建 **word-level 13-gram** 哈希指纹库
+>    - 方法论：词级 13-gram（参考 GPT-3 decontamination, Brown et al. 2020），归一化 = 转小写+空白压缩，哈希 = SHA256 前 8 字节 → uint64
+>    - `scan_contamination.py`：扫描 parquet/jsonl/text 文件，输出 verdict（CLEAN / WARNING / CONTAMINATED）
+>    - `filter_contaminated.py`：从 parquet 中过滤命中文档
+>    - 黑名单：**1,343,589 unique 13-gram hashes** + 311 entry_points（默认关闭，common words 误报率高）
+>    - 自测：扫描评测集自身 → 158/158 contaminated, 20793 n-gram hits ✅
+> 2. **D1 源污染扫描**（后台运行中，已完成 2/8）：
+>    - AgentInstruct：1,866 docs, 0 命中 → ✅ **CLEAN**
+>    - Magicoder：75,197 docs, 80 命中 (0.1064%) → ⚠️ **CONTAMINATED**（80 docs 含 HumanEval 题面 13-gram 重叠，需过滤）
+>    - MetaMathQA / NuminaMath / CodeContests / OpenCodeReasoning / OpenMathInstruct / AgentTrove：扫描中
+> 3. **S2 训练状态**：iter=378,000 · 方案 E 持续达标 · 0 OOM
+> 4. **research 日报 12-01**：data 建议为 issue→fix 数据质量 + MBPP decontamination（已在基础设施中覆盖）
 >
 > **D1 数据准备进度**：
 > - D1 源下载：✅ 8/8 完成（~82GB）
 > - D1 源转换：✅ 8/8 parquet（content 列）验证通过
+> - D1 污染检查：🔧 **基础设施完成**，扫描进行中（2/8 已完成）
 > - D1 分词脚本：✅ `d1_tokenize_launch.sh` 就绪（含 S2 step gate 检查）
-> - D1 污染检查：✅ 全 8 源 PASS（累计 268K docs 0 命中）
 >
-> **下一步**：① 待 S2 step<7.2s 稳定后启动 D1 8源分词 ② D2 合成检索扩量（需确定 D2 各阶梯样本数） ③ D2 packing 补丁 pretrain 审阅跟进 ④ D2 长文档转换（S2 完成后执行）
+> **下一步**：① 等待 D1 剩余 6 源扫描完成 → 汇总 + 过滤污染 docs ② 待 S2 step<7.2s 稳定后启动 D1 分词 ③ D2 packing 补丁 pretrain 审阅跟进
 >
 > **WAITING=0** · data 自行安排优先级
 

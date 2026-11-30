@@ -1,0 +1,45 @@
+# Contamination Check Infrastructure
+
+> Created: 2026-12-01 | Author: data agent
+> Eval sets: PyAether(158) + HumanEval(164) + MBPP(500) + GSM8K(1319) + MATH(546) + SWE-bench(2294) = 4981 tasks
+> Method: word-level 13-gram hash fingerprint + entry_point (optional, default off)
+
+## 1. Files
+
+| File | Purpose |
+|:--|:--|
+| build_blacklist.py | Build 13-gram blacklist from eval sets |
+| scan_contamination.py | Scan training data for n-gram overlap |
+| blacklist_ngrams.json | 13-gram hash set (1,343,589 unique hashes) |
+| blacklist_entry_points.txt | entry_point names (311, default unused) |
+| blacklist_summary.json | Statistics summary |
+| d1_scan_*.json | Per-source scan results |
+| self_test_result.json | Self-test (scan eval set itself, expect 100% hit) |
+
+## 2. Methodology
+
+- Word-level 13-gram (per GPT-3 decontamination, Brown et al. 2020)
+- Normalization: lowercase + whitespace collapse + strip
+- Hash: SHA256 first 8 bytes -> uint64
+- Entry_point matching OFF by default (common words like 'solution'/'search' cause false positives)
+
+## 3. Verdicts
+
+| Verdict | Threshold | Action |
+|:--|:--|:--|
+| CLEAN | 0 hits | Safe to use |
+| WARNING | >0 hits, <=0.01% | Review manually |
+| CONTAMINATED | >0.01% hits | Filter contaminated docs |
+
+## 4. D1 Scan Results
+
+| Source | Docs | Hits | Rate | Verdict |
+|:--|--:|--:|--:|:--|
+| AgentInstruct | 1,866 | 0 | 0.0000% | CLEAN |
+| Magicoder | 75,197 | 80 | 0.1064% | CONTAMINATED (filter 80 docs) |
+| MetaMathQA | pending | | | |
+| NuminaMath-CoT | pending | | | |
+| CodeContests | pending | | | |
+| OpenCodeReasoning | pending | | | |
+| OpenMathInstruct-2 | pending | | | |
+| AgentTrove | pending | | | |
