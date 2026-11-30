@@ -134,15 +134,17 @@ WSD Schedule:
 
 | 类别 | 数据源 | HF Repo | 预估规模 | 状态 |
 |:--|:--|:--|:--|:--|
-| Agentic SFT | AgentTrove | openthoughts/AgentTrove | ~数十 GB | 待下载 |
-| Agentic SFT | Magpie-Agent | Magpie-Align/Magpie-Agent-150K | ~1 GB | 待下载 |
-| Agentic SFT | AgentInstruct | microsoft/AgentInstruct | ~数 GB | 待下载 |
-| Code SFT | OpenCodeReasoning | open-r1/OpenCodeReasoning | ~数十 GB | 待下载 |
-| Code SFT | Magicoder-OSS-Instruct | ise-uiuc/magicoder | ~0.5 GB | 待下载 |
-| Code SFT | CodeContests | deepmind/code_contests | ~数 GB (TFRecord) | 待下载 |
-| Math SFT | OpenMathInstruct-2 | nvidia/OpenMathInstruct-2 | ~14B tok | 待下载 |
-| Math SFT | NuminaMath-CoT | AI-MO/NuminaMath-CoT | ~1B tok | 待下载 |
-| Math SFT | MetaMathQA | meta-math/MetaMathQA | ~0.4B tok | 待下载 |
+| Agentic SFT | AgentTrove | openthoughts/AgentTrove | 18.66 GB / 1.57M docs | ✅ 下载+转换+污染检查 |
+| Agentic SFT | ~~Magpie-Agent~~ | ~~Magpie-Align/Magpie-Agent-150K~~ | — | ❌ 不存在于 HF（2026-11-30 实测，建议跳过或替换） |
+| Agentic SFT | AgentInstruct | microsoft/AgentInstruct | 1.8 MB / 1,866 docs | ✅ 下载+转换+污染检查 |
+| Code SFT | OpenCodeReasoning | nvidia/OpenCodeReasoning | 9.32 GB / 735K docs | ✅ 下载+转换+污染检查 |
+| Code SFT | Magicoder-OSS-Instruct | ise-uiuc/magicoder | 67 MB / 75K docs | ✅ 下载+转换+污染检查 |
+| Code SFT | CodeContests | deepmind/code_contests | 23 MB / 13K docs | ✅ 下载+转换+污染检查 |
+| Math SFT | OpenMathInstruct-2 | nvidia/OpenMathInstruct-2 | 11 GB / 21.3M docs | ✅ 下载+转换+污染检查 |
+| Math SFT | NuminaMath-CoT | AI-MO/NuminaMath-CoT | 561 MB / 859K docs · **Apache 2.0** | ✅ 下载+转换+污染检查 |
+| Math SFT | MetaMathQA | meta-math/MetaMathQA | 122 MB / 395K docs | ✅ 下载+转换+污染检查 |
+
+> **注（2026-11-30 data 更新）**：NuminaMath-CoT 实测许可证为 **Apache 2.0**（非 CC-BY-NC，之前自审有误）。Magpie-Agent 在 HF 上不存在（Magpie-Align 组织无 agentic 专用数据集），D1 agentic SFT 以 AgentInstruct + AgentTrove 两源覆盖。8/8 源全量污染检查 0 命中 ✅。合计 ~24.9M docs / ~40 GB parquet，待分词。
 
 > **下载原则**：按需下载，分词后入 blend；下载与 S2 训练并行（避让 I/O 峰值，`nice -n 19` + `ionice -c 3` + 限并发 8-16）；落地后过 13-gram 污染黑名单。
 
