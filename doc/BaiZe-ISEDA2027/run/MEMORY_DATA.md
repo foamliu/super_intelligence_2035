@@ -100,6 +100,8 @@ WAITING: 0
 > **结论**：计划书方向正确、文献支撑充分、LR/调度已与代码对齐。**阻塞项 5 个**：① 污染检查基础设施不存在(P0) ② SFT 分词脚本需定位/复用 ③ SFT→flat text 转换器需逐源编写 ④ blend TSV 格式需从概念稿转为实际 4 列格式 ⑤ S2→D1 过渡 blend 需确定实现方案(建议 2 步阶梯过渡)。**中风险项**：I/O 竞争(建议 nice/ionice+限并发)、数据量 vs 权重 epoch 估算缺失、D2 packing 代码改动。以上均可在 S2 剩余 ~25 天窗口内并行推进，不阻塞 D1 在 12-25 后启动。
 
 ---
+
+> 🔧 **心跳 · 2026-11-28 (R1179) — S2 内存实验 v15（data 主导）· iter=351,670 / step 1670/2000（83.5%）· step=7.02s last20（日志法） · 吞吐 ~598K（S1 同级 delta -0.4%）· AnonPages .12=806GB/.29=805GB · si/so=0 · dmesg 无 OOM · ETA step 2000 ~23:59（~39 min）**：
 > - **用户令**（20:0x）：data 主导 S2 内存实验与重启；驳回方案 D（不接受吞吐减半）；step ≤7.4s 硬指标
 > - **S2 config E（nw=2+no_mmap）live 实测**（iter=351,670 / step 1670 · .29 worker log 167 条 10-step entries）：
 >   - step=7.02s last20（.29 worker log elapsed_time_per_iteration）✅（≤7.4s）· 逐条范围 6903-7217ms（σ≈91ms，极稳定）· 吞吐 256×16384/7022 = ~598K tok/s ✅（与 S1 ~600K **同级** delta -0.4%）· 0 OOM ✅ · 0 NaN ✅ · 0 skip ✅ · dmesg 无 OOM 记录 ✅
