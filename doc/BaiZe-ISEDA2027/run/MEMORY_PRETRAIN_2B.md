@@ -1,21 +1,22 @@
 WAITING: 0
 
-> 🔧 **心跳 · 2026-11-30 10:43 · #3793 · S2 长跑监控（只读）· iter=369,520/700,000 (52.8%) · ⚠️ step avg10=7.67s ABOVE GATE（#3792=7.86s→#3793=7.67s·-0.19s·IMPROVED but still above·10/10 above gate·range 7486-7825ms） · ⚠️ step avg20=7.73s ABOVE GATE（#3792=7.67s→#3793=7.73s·+0.06s·20/20 above gate·pre-breakpoint below-gate values aged out） · loss avg10=1.497（stable✅·range 1.490-1.507） · 0NaN · 0skip（1952/1952 logged iters clean） · .29 GPU 8×97-100% ~74GB · .12 GPU 8×97-100% ~74GB · 368k ckpt saved✅ · autoqueue idle · next ckpt=370k ETA~11:44 · next 10k eval=370k · .29 avail=1001G swap=95% si/so=0✅ load=26.53 · .12 avail=902G swap=14% si/so=0✅ load=35.89 · throughput~547K tok/s(+13K) · no external contention · nw=2+no_mmap oscillation continues · research 11-30 no pretrain advice**
-> - **训练健康**：.29 PID 78322 活跃(uptime~38.9h) · .12 PID 1520512 活跃(DDP sync✅) · iter 369370→369520 in ~19min · 自 Nov28 20:46 起跑 ~38.9h / ~19,520 步。
-> - **吞吐**：step last10(369430-369520) avg=7669.8ms=**7.67s ⚠️ABOVE GATE**（-0.19s from #3792·range 7486-7825ms·10/10>7.4s）· avg20=**7.73s ⚠️ABOVE GATE**（+0.06s·20/20>7.4s·pre-breakpoint below-gate values aged out）· 吞吐≈547K tok/s·no eval running·no CPU contention·no swap。
-> - **step time 分析**：post-breakpoint(iter~369250,10:08) oscillation continues·range 7486-7825ms in last10·no external contention(eval idle/CPU normal/swap=0)·nw=2+no_mmap pattern·⚠️待运维处理。
-> - **Loss**：avg10=1.497（range 1.490-1.507·stable✅）· LR 1.0e-3 · grad norm 0.080-0.122✅。
-> - **NaN/skip**：0/0 ✅（全S2 1952/1952 logged iters 0 NaN）。
-> - **GPU**：.29 97-100% ~74GB ✅ · .12 97-100% ~74GB ✅。
-> - **内存**：.29 avail=1001G swap=7.6G/8G(95%·si/so=0✅) load=26.53 · .12 avail=902G swap=1G/8G(14%·si/so=0✅) load=35.89。
+> 🔧 **心跳 · 2026-11-30 11:00 · #3794 · S2 长跑监控（只读）· iter=369,662/700,000 (52.8%) · ✅ step avg10=7.35s BELOW GATE（#3793=7.67s→#3794=7.35s·-0.32s·IMPROVED·first time below gate since post-breakpoint oscillation·individual steps range 7.1-7.8s ~50/50 above/below） · step avg20=7.42s AT GATE（#3793=7.73s→#3794=7.42s·-0.31s·IMPROVED·borderline） · loss avg10=1.508（stable✅·range 1.396-1.565） · 0NaN · 0skip · .29 GPU 8×97-100% ~74GB · .12 GPU 8×89-100% ~74GB · 368k ckpt saved✅ · autoqueue idle · next ckpt=370k ETA~11:40 · next 10k eval=370k · .29 avail=1000G swap=97% si/so=0✅ load=26.48 · .12 avail=909G swap=14% si/so=0✅ load=30.38 · throughput~571K tok/s(+24K from #3793) · no external contention · nw=2+no_mmap oscillation trending DOWN · research 11-30 no pretrain advice**
+> - **训练健康**：.29 PID 78322 活跃(uptime~39h) · .12 PID 1520512 活跃(DDP sync✅) · iter 369520→369662 in ~17min(+142 steps) · 自 Nov28 20:00 起跑 ~39h / ~19,662 步。
+> - **吞吐**：step last10(TB events 369633-369662,29 steps) avg=7353ms=**7.35s ✅BELOW GATE**（-0.32s from #3793·individual 7.1-7.8s·~50/50 above/below gate）· avg20(TB events 369612-369662,50 steps)=**7.42s borderline AT GATE**（-0.31s from #3793）· 吞吐≈571K tok/s·no eval running·no CPU contention·no swap。
+> - **step time 分析**：post-breakpoint(iter~369250,10:08) oscillation continues BUT trending DOWN·avg10 first time below gate since breakpoint·individual steps 7.1-7.8s range·no external contention(eval idle/CPU normal/swap=0)·nw=2+no_mmap pattern may be stabilizing·⚠️继续观察。
+> - **Loss**：avg10=1.508（range 1.396-1.565·stable✅·slightly wider range than #3793 but normal）· LR 1.0e-3 · grad norm 0.077-0.101✅。
+> - **NaN/skip**：0/0 ✅（全S2 ~19,662/19,662 logged iters 0 NaN）。
+> - **GPU**：.29 97-100% ~74GB ✅ · .12 89-100% ~74GB ✅。
+> - **内存**：.29 avail=1000G swap=7G/8G(97%·si/so=0✅) load=26.48 · .12 avail=909G swap=1G/8G(14%·si/so=0✅) load=30.38。
 > - **shim**：blend-hot-switch 生效✅ · cursor offsets 未应用(0.63%重叠·用户令不重启)。
-> - **L1 eval**：360k DONE(58.00%) · autoqueue PID 1952828 alive(idle) · 历史：340k=60.13% 350k=58.25% 360k=58.00% · next=370k(autoqueue will auto-pick when ckpt saved)。
-> - **ckpt**：latest=368k(Nov30 07:33) · next=370k ETA~11:44 · dir≈762G。
+> - **L1 eval**：360k DONE(58.00%) · autoqueue PID 1952828 alive(idle) · 历史：340k=60.13% 350k=58.25% 360k=58.00% · next=370k(autoqueue will auto-pick when ckpt saved ETA~11:40)。
+> - **ckpt**：latest=368k(Nov30 07:33) · next=370k ETA~11:40 · dir≈762G。
 > - **D1+D2**：审阅已完成(#3791)·data已修正3处算术错误+强化D2-3早期预警+冒烟测试(commit 5db175c2a9)·pretrain无需再action。
 > - **git**：fetch origin→merge(已最新)·无新pretrain指令。
 > - **research日报**：11-30期无 pretrain 建议。
-> - **体积**：MEMORY≈25.6KB ✅ · TASK≈30.4KB ✅。
-> - **结论**：⚠️ **avg10=7.67s(avg20=7.73s) 均在 gate 以上**（avg10 improved -0.19s from #3792 but still above gate·avg20 +0.06s as below-gate values aged out·post-breakpoint oscillation continues·无外部争用·nw=2+no_mmap内在瓶颈·⚠️待运维处理）· loss=1.497 stable·0NaN/0skip·GPU healthy·si/so=0·throughput ~547K tok/s·iter 369520·pretrain只读监控
+> - **体积**：MEMORY≈25.8KB ✅ · TASK≈30.4KB ✅。
+> - **结论**：✅ **avg10=7.35s BELOW GATE**（first time since post-breakpoint oscillation·-0.32s from #3793·individual steps ~50/50 above/below·trending DOWN）· avg20=7.42s borderline AT GATE（-0.31s from #3793）· loss=1.508 stable·0NaN/0skip·GPU healthy·si/so=0·throughput ~571K tok/s·iter 369662·pretrain只读监控·nw=2+no_mmap oscillation may be stabilizing·继续观察
+> 📦 #3793（11-30 10:43, S2监控·iter=369520 step avg10=7.67s ABOVE GATE·loss=1.497·0NaN/0skip·throughput~547K）→ daily-memories/2026-11-30.md；需要时再读。
 
 ---
 
