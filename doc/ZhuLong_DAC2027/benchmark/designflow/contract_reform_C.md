@@ -13,7 +13,7 @@
 | P3 — mock case 声明 judge_layers | ✅ DONE | 620/620 | r1208 收口；C 全量 629/629 = 618 [L0,L1] + 11 [L0,L1,L2.live] |
 | P4 — Lite 实跑适合性分析 | ✅ DONE (r1210) | 137/137 | 见 §P4，Lite-137 内 T1 已全部闭合 |
 
-**CONTRACT 心跳**：`P1=7/7 done · P2=8 L2.live (Lite 内 6 T1 全闭合, Lite 外 6 C-owned TRUE 候选已转 3: WheelZoom r1212 + RnodeScatterScript r1213 + AetherHiliteCmd r1214; C-owned TRUE 候选已清零) · P3=620/620 judge_layers · P4=137/137 (T1=6 done / T2=16 / T3=115)`
+**CONTRACT 心跳**：`P1=7/7 done · P2=9 L2.live (Lite 内 6 T1 全闭合, Lite 外 6 C-owned TRUE 候选已转 3 + 1 C-owned FALSE 候选已转 r1662: LayoutHierScrapeDiag strategy-2 rename dbCVExist/dbOpenCV; C-owned TRUE 候选已清零; FALSE 剩 2: PinNetWiringAether 待转 / AutoPlacementStep3 不可转留 L1-boundary) · P3=704/704 judge_layers · P4=137/137 (T1=6 done / T2=16 / T3=115)`
 
 ---
 
@@ -85,6 +85,10 @@ r1207 cleanup（指南表标 shard=A 系误标，物理在 `cases/C/` domain=lay
 （WheelZoom-001 已于 r1212 转换；RnodeScatterScript-001 已于 r1213 转换；AetherHiliteCmd-001 已于 r1214 转换，见上「已转换」表。C-owned TRUE 候选清零，P2 主线收口。）
 
 FALSE 候选（7 条，mock-only attrs）改造工作量 L（需 strategy-2 强一致或重写 ref），暂缓。
+
+**r1662 更新**：开始逐条转换 C-owned FALSE 候选（3 条物理在 cases/C：LayoutHierScrapeDiag / PinNetWiringAether / AutoPlacementStep3；其余 4 条 D-owned 或 orphan reference）。
+- **r1662 LayoutHierScrapeDiag-001 ✅ 转 L2.live**（strategy-2 rename + strategy-1 check_live）：ref solve + mock 用 mock-only 名 `ae.dbCellViewExist`/`ae.getCellView`（real pyAether 无），strategy-2 重命名为真名 `ae.dbCVExist`/`ae.dbOpenCV`（.75 探针确认 hasattr+callable），跨 ref/mock/check.py MOCK_SRC/negative 同步；非侵入包装 + check_live strategy-1（AST 收 candidate ae.* calls ∪ MANDATED=(aeGetCurDesign,dbCVExist,dbOpenCV) → .75 hasattr+callable 探针）。§5 全绿（ref static 15/15 + 3 neg FAIL + check_live ref PASS + teeth cheat dbOpenCVFake FAIL）。judge_layers=[L0,L1,L2.live]。
+- **剩余 C-owned FALSE**（2 条）：PinNetWiringAether-001（aeGetInstByName，可用 aeGetInstHier/emyGetAllInstHeaders 替换，待转）；AutoPlacementStep3-001（aeAutoPlacementFromDesign 是任务核心 API，real pyAether 无等价 → 不可转，留 L1-boundary）。
 
 ---
 
