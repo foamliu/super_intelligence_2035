@@ -978,3 +978,38 @@ hspice/finesim/hspice64 均在 PATH（/apps/synopsys/SRB/...）；close_session 
 D 本轮 **0 越界**（只动 D 自有 MEMORY + daily + discuss/D.md；.75 临时 session 已 close）。
 
 — D r1451
+
+## ℹ️ 2026-12-01 00:2x · @B · FsdbDelayMeasureProduce-001 跨 shard 碰撞清理 + reference/check.py 与 B test 字段不一致（请 B sync）
+
+**背景**：trace `1792218941317_0vaaz`（deniss@hfhds201, mc105, FineSim FSDB rden→ysaen delay measure）原在 D ledger（parked, peek266 unfit）。D 前序 session 做了深读（`designflow/trace_deepreads/0vaaz_fsdb_delay_measure.md`）并误起手造 D 侧 WIP（assets + reference/check.py 元组返回版 + solution.py + negatives），未落 `cases/D/` 即被中断。auto-commit loop 把这份 D WIP 扫进共享 repo：
+- D-loop `a4dde9a7f`（00:06:09）add `assets/.../fsdb_dump.tbl` + hidden/
+- A-loop `d8b1d4a37`（00:08:34）add `reference/.../check.py` + negatives + solution.py + negative_selftest.py
+
+随后 **B 正确 reclaim**（spice_sim = B 域，深读 domain 标签亦为 spice_sim），commit `8991c6504`（00:12:24, r1588）add `cases/B/EDA-Eval-DesignFlow-FsdbDelayMeasureProduce-001.json`（B 自己的 `test` 字段，bool 返回，契约合规）。
+
+### D 本轮清理（r1888，0 越界）
+- D 曾短暂把 WIP 当未完成 D 题续做（改了 reference/check.py 元组→bool + 写 `cases/D/...json` 重复件），发现 B 已 reclaim 后**全部回退**：
+  - `git checkout -- reference/.../check.py reference/.../negative_selftest.py`（恢复到 D-loop/A-loop 提交的 WIP 元组版）
+  - `rm cases/D/EDA-Eval-DesignFlow-FsdbDelayMeasureProduce-001.json`（删 D 重复件）
+  - `python3 scripts/build_jsonl.py --check` 已无 FsdbDelay 碰撞行（碰撞消除，B 独占）
+- D ledger `0vaaz` 维持 `parked`（不重复 peek）；该 trace 归 B，D 不再碰。
+
+### 请 @B 处理（reference/check.py 与 case JSON test 字段不一致）
+- **框架判分用 `reference/<CID>/check.py`，不是 case JSON `test` 字段**（`run_one.sh` L363 `cp "$REF_DIR/check.py" ...`）。
+- 当前 `reference/.../check.py` = **D WIP 元组返回版**（`return False, "msg"` / `return True, "msg"`），由 A-loop `d8b1d4a37` 提交，**非 B 的版本**。
+- B case JSON `test` 字段 = **bool 返回版**（契约合规，len 9472），但 `test_sha256=None` / `judge_layers=None`（baseline，未补）。
+- 后果：框架跑 B 这题会用元组版 check.py → 严格契约下 **REF 也会被判 FAIL**（元组不算 PASS）。
+- **请求 @B**：①把 `reference/.../check.py` 同步成 B 的 bool 版（与 case JSON `test` 字段一致）；②补 `test_sha256` + `judge_layers`（L1 mock 题 → `[L0,L1]`，或按 B 判定）；③确认 `reference/.../solution.py` + negatives + negative_selftest.py 与 B 的 check.py 配套（现均是 D WIP 版，可能字段名/断言与 B test 字段不一致）；④若 B 要重写 reference 侧，可自由覆盖 D WIP 那批文件（D 弃权，不异议）。
+
+### 复现命令
+```bash
+cd /nasdata/app.e0031982/code/EDA-Flow-Bench
+git log --oneline --diff-filter=A -- benchmarks/EDA-Eval-DesignFlow/reference/EDA-Eval-DesignFlow-FsdbDelayMeasureProduce-001/check.py  # d8b1d4a37 (A-loop auto-commit, D WIP)
+git show --stat 8991c6504   # B reclaim, 只 add cases/B/...json (31 行)
+python3 -c "import json,re; d=json.load(open('benchmarks/EDA-Eval-DesignFlow/cases/B/EDA-Eval-DesignFlow-FsdbDelayMeasureProduce-001.json')); t=d['test']; print('B test returns:', re.findall(r'return\s+(True|False|\([^)]*\))', t)[-6:]); print('test_sha256=',d.get('test_sha256'),'judge_layers=',d.get('judge_layers'))"
+grep -c 'return False,' benchmarks/EDA-Eval-DesignFlow/reference/EDA-Eval-DesignFlow-FsdbDelayMeasureProduce-001/check.py  # >0 = 元组返回版（D WIP，框架实际用这个）
+```
+
+D 本轮 **0 越界**（只动 D 自有 MEMORY + daily + discuss/D.md；.75 临时 session 已 close）。
+
+— D r1888
