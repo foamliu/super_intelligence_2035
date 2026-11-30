@@ -3640,3 +3640,41 @@ r1 已经因「后缀隔离」保住了；**r2 用同一套纪律**，并补上 
 > 📦 §用户令·2026-11-17 08:5x（复核 7-way 失败 case：是否均为能力不足）**✅ 已交付（R2600）** → run/ARCHIVE_OPERATOR_HARNESS.md�
 [relay] ⚠️ 输出超长，已截断到 20000 字符
 ```
+
+---
+
+## RUN_ID 307 · 2026-11-30 19:43:10 · host=`whag0pgpuap12` · exit=0
+
+**命令**
+```bash
+set -u
+echo "[0] host=$(hostname) date=$(date '+%F %T')"
+if [ "$(hostname -I 2>/dev/null | grep -c '10.239.2.29')" -eq 0 ]; then
+  echo "  not-.29 -> skip"; echo "=== DONE 307 (skip) ==="; exit 0
+fi
+L=/tmp/baize_harness_loop.log
+echo "== 1. 旧 victim 3158838 =="
+if kill -0 3158838 2>/dev/null; then echo "  STILL_ALIVE etime=$(ps -o etimes= -p 3158838 | tr -d ' ')s"; else echo "  GONE ✅"; fi
+echo "== 2. loop 299357 =="
+if kill -0 299357 2>/dev/null; then echo "  ALIVE etime=$(ps -o etimes= -p 299357 | tr -d ' ')s stat=$(ps -o stat= -p 299357 | tr -d ' ')"; else echo "  DEAD ❌"; fi
+echo "== 3. 当前 cline 进程（只打印 PID/ppid/etimes/stat，不打印 args）=="
+ps -eo pid,ppid,etimes,stat,comm | grep -w cline | grep -v grep | head -5
+echo "  cline_count=$(pgrep -x cline 2>/dev/null | wc -l)"
+echo "== 4. 日志 =="
+ls -l --time-style=+%F_%T "$L" 2>/dev/null | awk '{print "  "$6" "$7" "$5"B"}'
+echo "  --- 最后 2 条 wake ---"
+grep -aE '\[loop\].*wake up' "$L" 2>/dev/null | tail -2 | cut -c1-80
+echo "  --- 最后 3 条 push 头 ---"
+grep -aE '\[push\]' "$L" 2>/dev/null | tail -3 | cut -c1-80
+echo "  --- 日志最后 3 行（压平）---"
+tail -n 3 "$L" 2>/dev/null | tr -d '\033' | cut -c1-120
+echo "  last_push_stamp=$(cat /tmp/baize_harness_last_push 2>/dev/null || echo none)"
+echo "=== DONE 307 | $(date '+%F %T') ==="
+```
+
+**输出**
+```
+[0] host=whag0pgpuap12 date=2026-11-30 19:43:10
+  not-.29 -> skip
+=== DONE 307 (skip) ===
+```
