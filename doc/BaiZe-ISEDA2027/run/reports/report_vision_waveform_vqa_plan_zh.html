@@ -66,6 +66,15 @@ tr:nth-child(even){background:#f8f8fc}
 <div class="card"><div class="lab">最强 SFT 结果</div><div class="val">81.25%</div><div class="sub">合成 held-out · +18.75pp · p=0.0118</div></div>
 <div class="card"><div class="lab">真实题基线</div><div class="val">11.0→17.6%</div><div class="sub">V0→V2 · McNemar p=0.008</div></div>
 </div>
+<table>
+<tr><th>术语</th><th>定义（本计划书语境）</th><th>典型来源/示例</th></tr>
+<tr><td>波形图（waveform image）</td><td>数字/模拟信号的时序可视化 PNG，需从像素读数而非文本解析</td><td>GTKWave/VCD2image 渲染、示波器截图、PIL 合成</td></tr>
+<tr><td>波形 VQA</td><td>给定波形 PNG + 文本问题，输出定量/分类答案，GT 由仿真 oracle 计算</td><td>本线 WaveView / P5 合成 QA</td></tr>
+<tr><td>合成→真实 gap</td><td>模型在合成 held-out 上高分、在真实 EDA 波形上骤降的分布偏移现象</td><td>P5.3：合成 81.25% vs 真题 case 0/10</td></tr>
+<tr><td>reward 饱和</td><td>GRPO group 内 rollout 奖励全同→advantage=0→无有效梯度</td><td>本线 GRPO v1/v2/P5 三次</td></tr>
+<tr><td>cheat_rate</td><td>评测集与训练集的样本重叠率；&gt;0 则结果不当主结果</td><td>本线所有实验均验证 cheat=0</td></tr>
+</table>
+<div class="note"><b>目标量化</b>：① 评测集建成 ≥500 题 held-out、覆盖 L1/L2/L3 三层；② Qwen3.5-2B 在该评测集上 Pass@1 较原生 VL 基线显著提升（预注册 p&lt;0.05、cheat=0），并以 WaveView 182 真题为真实分布验证臂。</div>
 
 <h2>2. 第 1 部分：波形图 VQA 评测集构建</h2>
 <h3>2.1 现有 benchmark 调研</h3>
