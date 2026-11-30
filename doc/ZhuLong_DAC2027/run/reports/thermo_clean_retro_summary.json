@@ -1,6 +1,6 @@
 {
-  "audit_time": "2026-11-30T13:10:00+08:00 (r14 收口后更新)",
-  "head": "2134456e34d32780cfa21bb807868bc45e2c1b2d",
+  "audit_time": "2026-11-30T19:54:11+08:00",
+  "head": "190fc462de894147b5ce1aaf1fa7df745ebec152",
   "rounds": [
     {
       "round": 1,
@@ -10,7 +10,7 @@
       "end_ts": "2026-11-27T09:33:00+08:00",
       "total_commits": 38,
       "lite_touch_commits": 33,
-      "le_lite_count": 23,
+      "le_lite_count": 0,
       "old_status": "MIXED",
       "new_status": "MIXED",
       "note": "meta.started UTC; end=r2 start"
@@ -23,7 +23,7 @@
       "end_ts": "2026-11-27T14:32:01+08:00",
       "total_commits": 20,
       "lite_touch_commits": 17,
-      "le_lite_count": 8,
+      "le_lite_count": 0,
       "old_status": "VOID",
       "new_status": "VOID",
       "note": "meta.ended_early UTC; VOID FUSE/quota"
@@ -88,7 +88,7 @@
       "end_ts": "2026-11-29T05:28:00+08:00",
       "total_commits": 76,
       "lite_touch_commits": 3,
-      "le_lite_count": 1,
+      "le_lite_count": 0,
       "old_status": "MIXED",
       "new_status": "MIXED",
       "note": "state.start_ts; state.end_ts"
@@ -174,20 +174,15 @@
     {
       "round": 14,
       "start_commit": "495b72f9eedd86c9dd4200ff20a4bbccee0eb4e4",
-      "end_commit": "0abe1bc9defcd6bb22905f28dbdc5f415014fa53",
+      "end_commit": "190fc462de894147b5ce1aaf1fa7df745ebec152",
       "start_ts": "2026-11-30T03:32:00+08:00",
-      "end_ts": "2026-11-30T12:41:00+08:00",
-      "total_commits": 101,
-      "lite_touch_commits": 27,
-      "le_lite_count": 1,
+      "end_ts": "2026-11-30T19:54:11+08:00",
+      "total_commits": 172,
+      "lite_touch_commits": 55,
+      "le_lite_count": 0,
       "old_status": "MIXED",
       "new_status": "MIXED",
-      "note": "收口 11-30 12:41; 0 FUSE; 27 Lite-500 touch (远高于中段估算1); 1 check.py (SkillToAether-001); 48 cases touched; 34 spurious FAIL 数据缺陷延续",
-      "lite_checkpy_touch_commits": 1,
-      "lite_cases_touched_count": 48,
-      "Pass@1": "13.79%",
-      "judged": 500,
-      "decided": 486
+      "note": "running; end=HEAD at audit time"
     }
   ],
   "clean_count": 2,
