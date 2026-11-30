@@ -128,51 +128,52 @@ WAITING: 0
 
 ---
 
-> 🔧 **心跳 · 2026-11-30 (R1191) — D2 合成检索 token 估算 bug 修复+100条/32K&128K 验证通过 · D2 长文档源格式调研完成 · S2 step~7.46s ABOVE GATE · 分词仍暂停**：
+> 🔧 **心跳 · 2026-11-30 (R1192) — D2 长文档转换器创建+3源smoke验证通过 · D2转换启动脚本就绪 · S2 step avg10=7.57s ABOVE GATE · 分词仍暂停**：
 >
 > **本轮完成的工作**：
-> 1. **D2 合成检索 token 估算 bug 修复**：`generate_synthetic_retrieval.py` 中 `_filler_text(target // 10, ...)` 生成句子数过多（每句 ~20 token → 实际 ~2x target），已修正为 `// 20`
->    - 修复前：32K target 实际产出 ~62.8K tokens（ratio 1.92 ❌）
->    - 修复后：32K target 实际产出 ~32.8K tokens（ratio 1.00 ✅）
-> 2. **D2 合成检索 100 条/32K 验证通过**：
->    - passkey: 100 samples · avg 32,809 tokens · ratio 1.00 ✅ · passkey 匹配✅
->    - vartrack: 100 samples · avg 32,881 tokens · ratio 1.00 ✅ · 变量链正确✅
->    - aggregate: 100 samples · avg 33,158 tokens · ratio 1.01 ✅ · 计数正确✅
->    - Schema: content/task/source 3 列 · parquet snappy · 生成 <1s/100条
-> 3. **D2 合成检索 10 条/128K 验证通过**：
->    - passkey: ratio 1.00 ✅ · vartrack: ratio 1.00 ✅ · aggregate: ratio 1.00 ✅
-> 4. **D2 长文档源格式调研完成** → `run/data/D2_LONGDOC_FORMAT_SURVEY.md`
->    - 5 个源 · 总计 ~199G · 3 种格式
->    - 🟢 易（纯文本）：Whole-Books 26G(parquet `text`列) / NExtLong 24G(jsonl `text`)
->    - 🟡 中（Chat 格式）：LongAlign 768M(jsonl `messages`)
->    - 🔴 难（预分词 Llama-3）：ProLong 115G(MDS `input_ids`) / mix-context 33G(parquet `input_ids`)
->    - 关键发现：ProLong + mix-context 使用 Llama-3 tokenizer（vocab 128K），与 BaiZe tokenizer_eod（vocab 129,281）不兼容，需 decode→re-tokenize
-> 5. **S2 训练状态**（.29 worker 日志 17:46）：iter=372,920 · step avg10≈**7.46s ❌ ABOVE GATE**
->    - last 10 steps: 7566/7378/7366/7331/7446/7888/7492/7317/7391/7444 ms
->    - loss=1.4746 · 0 NaN/0 skip · 0 OOM
->    - .12 AnonPages=871G · MemAvailable=965G · si/so=0✅
+> 1. **D2 长文档转换器创建** → `run/data_pipeline/convert_d2_longdoc_to_parquet.py`
+>    - 支持 5 种 kind：wholebooks / nextlong / longalign / prolong / mixcontext
+>    - 支持 `--min-chars` 文档长度筛选（D2 各阶梯按 seq len 过滤）
+>    - 支持 `--max-docs` 冒烟测试
+>    - P2（prolong/mixcontext）支持 `--llama-tokenizer-path` 解码 Llama-3 token IDs
+>    - 输出 parquet（content 列）+ `_manifest.json`，与 D1 转换器格式一致
+> 2. **3 源 smoke 验证通过**（每种 3-5 条）：
+>    - wholebooks: 5 docs · 471K-1.65M chars/doc · 书籍纯文本 ✅
+>    - nextlong: 3 docs · 937K-940K chars/doc · Cosmopedia 长文 ✅
+>    - longalign: 3 docs · 14K-257K chars/doc · Chat 展平 `role: content` ✅
+> 3. **D2 转换启动脚本创建** → `run/data/d2_longdoc_convert_launch.sh`
+>    - 5 源按 P0→P1→P2 优先级排序
+>    - `--dry-run` 验证通过（路径/参数正确）
+>    - `nice -n 19 ionice -c 3` 限速 + `.done`/`_manifest.json` 幂等
+> 4. **S2 训练状态**（.29 日志 18:02）：iter=373,050 · step avg10≈**7.57s ❌ ABOVE GATE**
+>    - last 10: 7704/7381/8210/7751/7212/7199/7293/7305/8079/7576 ms
+>    - loss=1.472 · 0 NaN/0 skip · 0 OOM
+>    - .12 AnonPages=871G · MemAvailable=964G · si/so=0✅
+>    - .12 opencode PID 4028072 仍存活（~9.8h · 35.7% CPU · 1.6GB RSS）→ I/O 争用主因
+>    - .12 load=28.91 · 86% idle · 0% iowait · si/so=0
 >
-> **分词状态**：⏸️ 仍暂停。S2 step avg10≈7.46s **ABOVE GATE** ❌。分词脚本就绪，待 S2 step<7.2s 稳定后启动。
+> **分词状态**：⏸️ 仍暂停。S2 step avg10≈7.57s **ABOVE GATE** ❌。分词脚本就绪，待 S2 step<7.2s 稳定后启动。
 >
 > **D2 数据准备进度**：
 > - 长文档源下载：✅ 10/10 完成（268GB）
 > - 合成检索脚本：✅ 创建+bug修复+100条/32K+10条/128K 验证通过（3/5 模板就绪，2/5 LLM stub 待 API）
 > - 长文档格式调研：✅ 完成（D2_LONGDOC_FORMAT_SURVEY.md）
-> - 长文档转换器：⏳ 待编写（P0: Whole-Books+NExtLong 纯文本 · P1: LongAlign Chat · P2: ProLong+mix-context 预分词）
+> - 长文档转换器：✅ **创建+3源smoke验证通过**（P0: wholebooks/nextlong ✅ · P1: longalign ✅ · P2: prolong/mixcontext 待 Llama-3 tokenizer 确认）
+> - D2 转换启动脚本：✅ **创建+dry-run验证通过**
 > - D2 packing 逻辑：⏳ 待实现（EOD 分隔 + attention mask 隔离）
 >
-> **下一步**：① 持续监控 S2 step time ② 待 step<7.2s 后启动 D1 8源分词 ③ D1 分词后 pre-blend+TSV+gen_blend--verify ④ D2 长文档 P0 转换器编写(Whole-Books+NExtLong) ⑤ D2 合成检索 multihop/nolima LLM stub 对接
+> **下一步**：① 持续监控 S2 step time ② 待 step<7.2s 后启动 D1 8源分词 ③ D1 分词后 pre-blend+TSV+gen_blend--verify ④ D2 packing 逻辑实现 ⑤ D2 合成检索 multihop/nolima LLM stub 对接 ⑥ P2 转换器 Llama-3 tokenizer 可用性确认
 >
 > **WAITING=0** · data 自行安排优先级
 
-> 📦 R1187~R1190 心跳已归档 → `daily-memories-data/2026-11-30.md`
+> 📦 R1187~R1191 心跳已归档 → `daily-memories-data/2026-11-30.md`
 
 ```
 PHASE:        D1+D2 数据准备实施
-已完成:       S2 blend切换✅ / S2 OOM方案E✅ / 计划书自审✅ / 黑名单基础+扩展重建✅ / D1源下载8/8✅ / 通用转换器✅ / 8源转换✅ / 8源污染检查全PASS✅ / D1 token估算✅ / SFT分词脚本定位✅ / DECAY_D1D2_PLAN.md更新✅ / D1分词脚本创建+smoke测试通过✅ / D2长文档源下载10/10(268GB)✅ / D2合成检索脚本创建+验证✅ / D2合成检索token估算bug修复+100条验证✅ / D2长文档格式调研✅
-当前动作:     D2合成检索验证通过(100条/32K+10条/128K·ratio 1.00) · D2长文档格式调研完成(5源3格式) · S2 step~7.46s ABOVE GATE · D1分词仍暂停
-下一步:       ①待S2 step<7.2s稳定后启动D1 8源分词 ②分词后pre-blend+TSV+gen_blend--verify ③D2长文档P0转换器(Whole-Books+NExtLong) ④D2合成检索LLM stub对接
-阻塞:         S2 step avg10≈7.46s ABOVE GATE → 重I/O暂停（非阻塞，S2 pretrain负责）
+已完成:       S2 blend切换✅ / S2 OOM方案E✅ / 计划书自审✅ / 黑名单基础+扩展重建✅ / D1源下载8/8✅ / 通用转换器✅ / 8源转换✅ / 8源污染检查全PASS✅ / D1 token估算✅ / SFT分词脚本定位✅ / DECAY_D1D2_PLAN.md更新✅ / D1分词脚本创建+smoke测试通过✅ / D2长文档源下载10/10(268GB)✅ / D2合成检索脚本创建+验证✅ / D2合成检索token估算bug修复+100条验证✅ / D2长文档格式调研✅ / D2长文档转换器创建+3源smoke验证✅ / D2转换启动脚本创建+dry-run✅
+当前动作:     D2长文档转换器smoke验证通过(wholebooks/nextlong/longalign 3源) · D2转换启动脚本就绪 · S2 step avg10=7.57s ABOVE GATE · D1分词仍暂停
+下一步:       ①待S2 step<7.2s稳定后启动D1 8源分词 ②分词后pre-blend+TSV+gen_blend--verify ③D2 packing逻辑实现 ④D2合成检索LLM stub对接 ⑤P2转换器Llama-3 tokenizer确认
+阻塞:         S2 step avg10≈7.57s ABOVE GATE → 重I/O暂停（非阻塞，S2 pretrain负责，.12 opencode仍存活）
 ERROR_COUNT:  0
 ```
 
