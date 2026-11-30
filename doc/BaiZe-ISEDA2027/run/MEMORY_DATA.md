@@ -2,38 +2,44 @@
 
 WAITING: 0
 
-> 🔧 **心跳 · 2026-12-01 (R1198) — D1 扫描 5/8 完成 + OpenCodeReasoning 重跑 + D2 长文档转换启动 · S2 iter~379K 稳定**：
+> 🔧 **心跳 · 2026-12-01 (R1199) — D2 转换 bug 修复 + D1 过滤 5/5 完成 + D2 longalign/nextlong DONE · S2 iter=379K 稳定**：
 >
 > **本轮完成的工作**：
-> 1. **D1 全量污染扫描 5/8 完成**（全量扫描，非采样）：
->    | 源 | 文档数 | 污染数 | 比率 | 判定 | 过滤 |
->    |:--|--:|--:|--:|:--|:--|
->    | AgentInstruct | 1,866 | 0 | 0% | ✅ CLEAN | N/A |
->    | Magicoder | 75,197 | 80 | 0.11% | ⚠️ CONTAMINATED | ✅ → 75,117 |
->    | MetaMathQA | 789,992 | 3,090 | 0.39% | ⚠️ CONTAMINATED | ✅ → 786,902 |
->    | NuminaMath-CoT | 859,494 | 2,400 | 0.28% | ⚠️ CONTAMINATED | ✅ → 857,094 |
->    | CodeContests | 13,416 | 17 | 0.13% | ⚠️ CONTAMINATED | ✅ → 13,399 |
->    - **共移除 5,587 污染文档**，产出 `parquet_clean/` 目录
-> 2. **OpenCodeReasoning 扫描重跑**：原 wrapper 脚本（`run_d1_scan_v3.py`）使用 system python3（无 pandas）导致 3 源全部失败（`No module named 'pandas'`）；已用 py310 env 重新启动 OpenCodeReasoning 扫描（pid 3491941，40 files，running ~3 min）
-> 3. **3 源扫描后台运行中**（nice -n 19 / ionice -c 3）：
->    - OpenMathInstruct-2（pid 2512756，53 files，running ~16 min，workers=4）
->    - AgentTrove（pid 2512758，37 files，running ~16 min，workers=4，RSS 11.6GB）
->    - OpenCodeReasoning（pid 3491941，40 files，running ~3 min，workers=4）
-> 4. **D2 长文档转换启动**（nice -n 19 / ionice -c 3，不干扰 S2）：
->    - wholebooks：✅ 转换中（已产出 1 parquet 2.4GB）
->    - nextlong：✅ 转换中（已产出 35 parquet ~1.9GB）
->    - longalign / prolong / mixcontext：待启动
+> 1. **D2 长文档转换 bug 修复**（`convert_d2_longdoc_to_parquet.py`）：
+>    - **wholebooks crash 修复**：`_summary.json` 等元数据文件被 `rglob("*.json")` 误拾取 → `record.get("text","")` 崩溃（`'int' object has no attribute 'get'`）。修复：① `_resolve_input_files` 跳过 `_summary.json`/`dataset_info.json`/`config.json` 等元数据文件 ② `convert_one_file` 主循环加 `isinstance(record, dict)` 防御性检查。
+>    - **prolong BLOCKED**：`streaming` 库（Mosaic ML MDS 格式）C 扩展编译失败，无预编译 wheel。**暂跳过**——prolong 仅 D2-5/D2-6（512K 上下文）需要，远期再解决（可选方案：手写 MDS v2 reader 或从 GitHub 安装）。
+>    - **mixcontext 旧进程清理**：kill 了残留的旧 mixcontext 进程，重新启动。
+> 2. **D2 长文档转换进度**（nice -n 19 / ionice -c 3）：
+>    | 源 | 状态 | 文档数 | 大小 |
+>    |:--|:--|--:|--:|
+>    | longalign | ✅ DONE | 9,888 | 317MB |
+>    | nextlong | ✅ DONE | 20,500 | 11.75GB |
+>    | wholebooks | 🔄 重启中（bug 已修） | ~44 parquet 已产出 | ~43GB |
+>    | mixcontext | 🔄 重启中 | 14 parquet 已产出 | ~1.6GB |
+>    | prolong | ❌ BLOCKED（streaming 库不可用） | — | — |
+> 3. **D1 污染过滤 5/5 完成**（含 AgentInstruct 0 污染 → symlink parquet_clean）：
+>    | 源 | 文档数 | 污染数 | 过滤后 | parquet_clean |
+>    |:--|--:|--:|--:|:--|
+>    | AgentInstruct | 1,866 | 0 | 1,866 | ✅ 6 symlink |
+>    | Magicoder | 75,197 | 80 | 75,117 | ✅ 1 parquet |
+>    | MetaMathQA | 789,992 | 3,090 | 786,902 | ✅ 2 parquet |
+>    | NuminaMath-CoT | 859,494 | 2,400 | 857,094 | ✅ 5 parquet |
+>    | CodeContests | 13,416 | 17 | 13,399 | ✅ 41 parquet |
+> 4. **3 源 D1 扫描后台运行中**（nice -n 19 / ionice -c 3，.12）：
+>    - OpenMathInstruct-2（pid 2512756，53 files，~35 min，workers=4）
+>    - AgentTrove（pid 2512758，37 files，~35 min，workers=4，RSS 11.4GB）
+>    - OpenCodeReasoning（pid 3491941，40 files，~22 min，workers=4）
 > 5. **D2 合成检索数据**：passkey/vartrack/aggregate 各 1 parquet + .done ✅（100 条验证样本）
-> 6. **S2 训练状态**：iter=378,907 · loss=1.5328 · 0 OOM · 0 NaN · AnonPages=886GB · si/so=0 ✅
+> 6. **S2 训练状态**：iter=379,102 · loss=1.4221 · 0 OOM · 0 NaN · AnonPages=.12 903GB/.29 870GB · si/so=0 ✅
 > 7. **D2 packing 补丁**：`d2_packing.patch` 就绪（3 个 flag 变可配置），待 pretrain 审阅
 >
 > **D1 数据准备进度**：
 > - D1 源下载：✅ 8/8 完成（~82GB）
 > - D1 源转换：✅ 8/8 parquet（content 列）验证通过
-> - D1 污染检查：✅ 5/8 全量扫描完成 + 4/4 过滤完成 · 3/8 扫描运行中（含 1 重跑）
+> - D1 污染检查：✅ 5/8 全量扫描完成 + 5/5 过滤完成 · 3/8 扫描运行中
 > - D1 分词脚本：✅ `d1_tokenize_launch.sh` 就绪（含 S2 step gate 检查）
 >
-> **下一步**：① 等 3 源扫描完成 → 过滤 → 汇总报告 ② D2 长文档转换 longalign/prolong/mixcontext ③ 待 S2 step 稳定后启动 D1 分词 ④ D2 packing 补丁 pretrain 审阅跟进
+> **下一步**：① 等 3 源扫描完成 → 过滤 → 汇总报告 ② 等 wholebooks/mixcontext 转换完成 ③ 待 S2 step 稳定后启动 D1 分词 ④ D2 packing 补丁 pretrain 审阅跟进 ⑤ prolong MDS reader 替代方案（低优先级）
 >
 > **WAITING=0** · data 自行安排优先级
 

@@ -99,6 +99,11 @@ def _resolve_input_files(in_path: Path, kind: str) -> List[Tuple[Path, Any]]:
         for f in sorted(in_path.rglob("*.json")):
             if ".cache" in str(f):
                 continue
+            # Skip metadata/summary files that are not data records
+            fname = f.name.lower()
+            if fname in ("_summary.json", "dataset_info.json", "config.json",
+                         "dataset_infos.json", "README.json", "licenses.json"):
+                continue
             results.append((f, _iter_jsonl))
         return results
     else:
@@ -214,6 +219,10 @@ def convert_one_file(file_path: Path, reader_func, out_dir: Path,
         records = reader_func(file_path)
 
     for record in records:
+        # Defensive: skip non-dict records (e.g. metadata JSON with int/array values)
+        if not isinstance(record, dict):
+            skipped += 1
+            continue
         if kind == "mixcontext":
             text = extractor(record, min_chars, llama_tokenizer)
         else:
