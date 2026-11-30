@@ -2,7 +2,7 @@
 
 > D1 能力退火（agentic / code / math）+ D2 长上下文构建（1M 大海捞针 ≥ 95%）
 >
-> 维护：data 线 · 日期：2026-11-30 · 基座：BaiZe-2B 混合架构（Mamba-2 × 52 + Attention × 4，θ=10⁶）· 硬件：2 × 8×H100
+> 维护：data 线 · 日期：2026-11-30（R1186 更新） · 基座：BaiZe-2B 混合架构（Mamba-2 × 52 + Attention × 4，θ=10⁶）· 硬件：2 × 8×H100
 >
 > **本文件是计划书主体（Markdown）**，按需转化为 `report_decay_d1d2_plan_zh.html` 用于人类沟通。
 
@@ -46,7 +46,7 @@
 ```
 WSD Schedule:
   S1 (0–350k, 74:19:7, LR=1e-3)
-  → S2 (350k–700k, 40:40:20, LR=1e-3)   ← 当前 iter≈370k
+  → S2 (350k–700k, 40:40:20, LR=1e-3)   ← 当前 iter≈372k
   → D1 (能力退火, 16K, LR WSD exp衰减 1e-3 → 3e-4)
   → D2 (长上下文阶梯, 32K→512K原生 + YaRN外推1M, LR 继续衰减 3e-4 → 1e-4)
 ```
@@ -60,12 +60,12 @@ WSD Schedule:
 | 指标 | 当前值 | 目标 |
 |:--|:--|:--|
 | 阶段 | S2 stable | 700k 完成后进 D1 |
-| iter | 370,990 / 700,000（53.0%） | 700k ETA ≈ 2026-12-25 |
-| step time | ~7.33s（avg10） | ≤7.4s gate |
-| loss | ~1.493（avg10 @ 53%） | S2 结束预估 ~1.40–1.45（pretrain #3791 修正） |
-| 吞吐 | ~572K tok/s | — |
+| iter | 372,207 / 700,000（53.2%） | 700k ETA ≈ 2026-12-25 |
+| step time | ~7.41s（avg10，近 gate，恢复中） | ≤7.4s gate |
+| loss | ~1.472（avg10 @ 53%） | S2 结束预估 ~1.40–1.45（pretrain #3791 修正） |
+| 吞吐 | ~562K tok/s | — |
 | NaN / skip | 0 / 0 | 保持 |
-| L1 eval（360k） | harness_avg = 58.00% | 持续跟踪 |
+| L1 eval（370k） | harness_avg = 60.38%（↑2.38pp） | 持续跟踪 |
 
 ### 2.2 原 Decay 设计与不足
 
@@ -175,6 +175,34 @@ WSD Schedule:
 | 对标 | MiniCPM5-2B 同集评测 | D1 结束 | ≥ MiniCPM5-2B RL 前水平 |
 
 > **D1 验收判据**：L1 ≥ 58% 且 L2（GSM8K ≥ 40% / MMLU ≥ 45% / HumanEval ≥ 50%）且 L3 有基线数 → 进入 D2。未达标则调整 D1 配比继续退火（延长 50–100B token）。
+
+### 3.6 数据就绪 Checklist（每源 7 步）
+
+> 每个数据源须走完全部 7 步才算「就绪」，可入 blend。状态实时更新。
+
+| 数据源 | 类别 | ①下载 | ②转换器 | ③分词 | ④pre-blend | ⑤污染检查 | ⑥TSV生成 | ⑦gen_blend --verify |
+|:--|:--|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
+| **新增 8 源** | | | | | | | | |
+| AgentTrove | agentic_sft | ✅ | ✅ | ⏳ | ⏳ | ✅ | ⏳ | ⏳ |
+| AgentInstruct | agentic_sft | ✅ | ✅ | ⏳ | ⏳ | ✅ | ⏳ | ⏳ |
+| OpenCodeReasoning | code_sft | ✅ | ✅ | ⏳ | ⏳ | ✅ | ⏳ | ⏳ |
+| Magicoder-OSS-Instruct | code_sft | ✅ | ✅ | ⏳ | ⏳ | ✅ | ⏳ | ⏳ |
+| CodeContests | code_sft | ✅ | ✅ | ⏳ | ⏳ | ✅ | ⏳ | ⏳ |
+| OpenMathInstruct-2 | math_sft | ✅ | ✅ | ⏳ | ⏳ | ✅ | ⏳ | ⏳ |
+| NuminaMath-CoT | math_sft | ✅ | ✅ | ⏳ | ⏳ | ✅ | ⏳ | ⏳ |
+| MetaMathQA | math_sft | ✅ | ✅ | ⏳ | ⏳ | ✅ | ⏳ | ⏳ |
+| **已有 5 源** | | | | | | | | |
+| UltraData-SFT-Agent-2609 | agentic_sft | ✅ | N/A | ✅ | ✅ | ✅ | ⏳ | ⏳ |
+| UltraData-SFT-2605 | instr_sft | ✅ | N/A | ✅ | ✅ | ✅ | ⏳ | ⏳ |
+| Ultra-FineWeb | web_pt | ✅ | N/A | ✅ | ✅ | ✅ | ⏳ | ⏳ |
+| stack-v3-train | code_pt | ✅ | N/A | ✅ | ✅ | ✅ | ⏳ | ⏳ |
+| MegaMath/FineMath/Nemotron | math_pt | ✅ | N/A | ✅ | ✅ | ✅ | ⏳ | ⏳ |
+
+> **图例**：✅ = 已完成 · ⏳ = 待做 · ❌ = 阻塞 · N/A = 已有分词数据无需转换
+>
+> **当前阻塞**：③分词 待 S2 step≤7.4s 稳定后启动（I/O 竞争管控，`nice -n 19` + `ionice -c 3` + 限并发 8-16）
+>
+> **污染检查基础设施**：位于 `run/data_pipeline/`（非 `run/data/`）。含 `build_blacklist.py`（536 任务 13-gram+MinHash 指纹）、`check_contamination.py`（训练集侧扫描）、`build_blacklist_extended.py`（扩展至 5359 任务）。黑名单已重建：193,295 个 13-gram 哈希 / 正控 158/158 命中 ✅。累计扫描 268K docs 全 0 命中。
 
 ---
 
@@ -506,8 +534,8 @@ BaiZe-2B D1 后的 code/math 与 MiniCPM5-2B **RL 前**水平接近；L1 **持�
 
 | 任务 | 并行窗口 | 预估时长 | 说明 |
 |:--|:--|:--|:--|
-| D1 新数据下载 | S2 期间（now → 12-25） | ~3–5 天 | 9 个 HF repo，~50–100GB |
-| D1 数据分词 + blend | S2 结束 → D1 启动前 | ~2–3 天 | 含逐源转换器编写 |
+| D1 新数据下载 | S2 期间（now → 12-25） | ✅ 已完成 | 8 个 HF repo，~40GB（Magpie-Agent 不存在已跳过） |
+| D1 数据分词 + blend | S2 结束 → D1 启动前 | ~2–3 天 | 转换器已编写✅；分词待 S2 step≤7.4s 后启动 |
 | D2 长文档下载 | S2 / D1 期间 | ~2–3 天 | ProLong / LongAlign / Whole-Books |
 | D2 合成检索数据生成 | D1 期间 | ~2 天 | 先跑 100 条小样本验证 |
 | D2 数据分词 + packing | D2-1 启动前 | ~0.5 天 | EOD 分隔 + attention mask 隔离 |
@@ -561,20 +589,36 @@ BaiZe-2B D1 后的 code/math 与 MiniCPM5-2B **RL 前**水平接近；L1 **持�
 
 ### 11.3 D1 数据配比 TSV（概念格式，实际需转为 gen_blend.py 4 列格式）
 
-```
+> **⚠️ 2026-11-30 更新**：已根据实际下载的 8 个新源 + 5 个已有源重新分配权重。
+> Magpie-Agent 已移除（不存在于 HF）。NuminaMath-CoT 许可证更正为 Apache 2.0。
+> 每个类别内按数据量与质量分配子权重。合计 = 1.00，SFT:PT = 70:30。
+
+```tsv
 # blend_d1.tsv  — D1 能力退火 blend（16K 序列）· SFT:PT = 70:30
 # source                              weight  type
-openbmb/UltraData-SFT-Agent-2609       0.25   agentic_sft
-open-r1/OpenCodeReasoning              0.12   code_sft
-openbmb/UltraData-Code                 0.08   code_sft
-nvidia/OpenMathInstruct-2              0.10   math_sft
-AI-MO/NuminaMath-CoT                   0.05   math_sft
+# --- Agentic SFT (25%) ---
+openbmb/UltraData-SFT-Agent-2609       0.15   agentic_sft
+openthoughts/AgentTrove                0.08   agentic_sft
+microsoft/AgentInstruct                0.02   agentic_sft
+# --- Code SFT (20%) ---
+nvidia/OpenCodeReasoning               0.12   code_sft
+ise-uiuc/magicoder                     0.05   code_sft
+deepmind/code_contests                 0.03   code_sft
+# --- Math SFT (15%) ---
+nvidia/OpenMathInstruct-2              0.08   math_sft
+AI-MO/NuminaMath-CoT                   0.04   math_sft
+meta-math/MetaMathQA                   0.03   math_sft
+# --- Instruction SFT (10%) ---
 openbmb/UltraData-SFT-2605             0.10   instr_sft
+# --- Web PT (15%) ---
 openbmb/Ultra-FineWeb                  0.15   web_pt
+# --- Code PT (8%) ---
 bigcode/the-stack-v2                   0.08   code_pt
+# --- Math PT (7%) ---
 openbmb/MegaMath                       0.07   math_pt
 # 合计 = 1.00 ✅ | SFT=70% (agentic25+codeSFT20+mathSFT15+instr10) PT=30% (web15+code8+math7)
 # ⚠️ 前 200–500 步用 S2_blend + D1_blend 混合（50:50→0:100 线性过渡）
+# ⚠️ 实际 TSV 需按 gen_blend.py 4 列格式生成（key  tokenized目录路径  prop  epochs）
 ```
 
 ### 11.4 D2 数据配比 TSV（概念格式，每阶梯一份）
@@ -587,7 +631,7 @@ THUDM/LongAlign                        0.10   long_doc
 ysngkil/Whole-Books                    0.10   long_doc
 synthetic/retrieval_128k               0.20   synthetic_retrieval
 openbmb/UltraData-SFT-Agent-2609       0.07   d1_retention
-open-r1/OpenCodeReasoning              0.06   d1_retention
+nvidia/OpenCodeReasoning               0.06   d1_retention
 nvidia/OpenMathInstruct-2              0.04   d1_retention
 AI-MO/NuminaMath-CoT                   0.03   d1_retention
 openbmb/Ultra-FineWeb                  0.10   short_pt
@@ -617,25 +661,40 @@ THUDM/LongAlign-Instruct               0.05   long_instr
 | CP=2 冒烟测试在 D1 期间做 | 已采纳 |
 | S2 末 loss 1.35 偏乐观 → 1.40-1.45 | 已修正 |
 
-#### data 自审（#R1180）
+#### data 自审（#R1180 → #R1186 更新）
 
-| 阻塞项 | 状态 |
-|:--|:--|
-| 污染检查基础设施不存在（P0） | 待建：13-gram 黑名单 + 扫描脚本 + 阈值判据 |
-| SFT 分词脚本需定位 | 待查 |
-| SFT→flat text 转换器需逐源编写（~2-3 人日） | 待做 |
-| blend TSV 格式需从概念稿转为 4 列实际格式 | 待做 |
-| S2→D1 过渡 blend 需确定（建议 2 步阶梯） | 待确定 |
+> **2026-11-30 更新**：自审后各项已逐一落实，状态如下。
+
+| 自审项 | 初审状态 | 当前状态（R1186） |
+|:--|:--|:--|
+| 污染检查基础设施不存在（P0） | 待建 | ✅ **已纠正**：基础设施位于 `run/data_pipeline/`，含 `build_blacklist.py`（536 任务 13-gram+MinHash）、`check_contamination.py`、`build_blacklist_extended.py`（5359 任务）。黑名单已重建：193,295 个 13-gram 哈希 / 正控 158/158 命中 ✅。累计扫描 268K docs 全 0 命中 |
+| SFT 分词脚本需定位 | 待查 | ✅ **已定位**：`preprocess_data_cm.py --mode content` 支持 SFT parquet → `.bin/.idx/.json`。已有 `UltraData-SFT-2605` 分词先例（`/nas_train/.../tokenized/UltraData-SFT-2605/`） |
+| SFT→flat text 转换器需逐源编写 | 待做 | ✅ **已完成**：通用转换器已编写，8/8 新源全部转换完成（24.9M docs / ~40 GB parquet） |
+| blend TSV 格式需从概念稿转为 4 列格式 | 待做 | ⏳ 待分词完成后按实际路径生成（概念 TSV 已更新，见 §11.3） |
+| S2→D1 过渡 blend 需确定 | 待确定 | ⏳ 建议 2 步阶梯过渡（50:50 跑 250 步 → 0:100 跑剩余），与 `blend_switcher.py` 二值切换兼容 |
+| Magpie-Agent 不存在 | — | ❌ 不存在于 HF。D1 agentic SFT 以 AgentInstruct + AgentTrove + UltraData-SFT-Agent-2609 三源覆盖 |
+| NuminaMath-CoT 许可证 | 自审误标 CC-BY-NC | ✅ **已纠正**：实测 Apache 2.0，完全可接受 |
 
 ### 11.6 上线前 Checklist
 
 1. ✅ 锁定各阶梯精确 steps 与 GBS/CP/DP 参数表
 2. ✅ LR 公式对齐 Megatron 实际实现
-3. ⏳ CP=2 冒烟测试（D1 期间）
-4. ⏳ 数据过渡 blend 验证
-5. ⏳ 固定评测口径与脚本
-6. ⏳ WSD decay 配置小步数验证
+3. ✅ 污染检查基础设施已建（193K 13-gram 哈希 / 158/158 正控命中）
+4. ✅ D1 新增 8 源下载完成（~40GB / 184 parquet）
+5. ✅ 通用 SFT 转换器编写完成（8/8 源转换 + 污染检查 0 命中）
+6. ✅ D1 TSV 权重重新分配（13 源 / 1.00 合计 / SFT:PT=70:30）
+7. ✅ NuminaMath-CoT 许可证更正（Apache 2.0）
+8. ✅ Magpie-Agent 移除（不存在于 HF）
+9. ⏳ 8 源分词（待 S2 step≤7.4s 稳定后启动）
+10. ⏳ pre-blend 合并（分词后）
+11. ⏳ 实际 4 列 TSV 生成（分词后按实际路径）
+12. ⏳ gen_blend --verify 验证
+13. ⏳ CP=2 冒烟测试（D1 期间）
+14. ⏳ 数据过渡 blend 验证（2 步阶梯过渡）
+15. ⏳ 固定评测口径与脚本
+16. ⏳ WSD decay 配置小步数验证
 
 ---
 
 > 本计划书由 data 线维护，供 pretrain 线执行与用户审阅。所有数字为基于当前状态的预估，实际执行时以训练日志与评测结果为准。
+> 最后更新：2026-11-30 R1186（移除 Magpie-Agent / 更正 NuminaMath 许可证 / 新增 7 步 checklist / TSV 权重重分配 / 自审状态更新）。

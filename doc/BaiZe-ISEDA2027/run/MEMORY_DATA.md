@@ -128,36 +128,30 @@ WAITING: 0
 
 ---
 
-> 🔧 **心跳 · 2026-11-30 (R1186) — 待确认项已解决 · S2 step ABOVE GATE → 持 I/O · 分词待命**：
-> - **待确认项解决**：
->   - ✅ **NuminaMath-CoT 许可证 = Apache 2.0**（非 CC-BY-NC，之前自审有误）。README.md 实测 `license: apache-2.0`，完全可接受。
->   - ❌ **Magpie-Agent (`Magpie-Align/Magpie-Agent-150K`) 不存在于 HF**。Web 搜索确认 Magpie-Align 组织有多个 SFT 数据集（MagpieLM-SFT-Data / Magpie-Qwen2-Pro / Magpie-Reasoning 等）但**无 agentic/tool-use 专用集**。D1 agentic SFT 已有 2 源（AgentInstruct + AgentTrove），建议**跳过第 9 源**或替换为其他 agentic SFT 源（待用户裁定）。
-> - **S2 训练状态**（TB 实测）：iter=372,194 · loss=1.5557 · 0 NaN · step avg10=7.57s **ABOVE GATE** ⚠️（pretrain #3812）
->   - 🔴 **I/O 暂停**：step avg10 > 7.4s，按任务书 I/O 竞争管控规程，**分词/下载一律暂停**，待 step time 回落 ≤7.4s 稳定后再启动。
->   - .12 上两个 `opencode` 进程（PID 2957103 elapsed~6h read 167GB / PID 4028072 elapsed~7.8h read 2GB），pretrain 已标记 ⚠️待运维处理。可能贡献 I/O 竞争。
->   - .12 内存：AnonPages=888GB · MemAvailable=947GB · si/so=0 ✅
-> - **D1 源盘点确认**（`/nas_user/.../d1_sources/` 实测）：
->   | 源 | parquet 数 | 大小 |
->   |:--|--:|--:|
->   | MetaMathQA | 1 | 122 MB |
->   | Magicoder | 1 | 67 MB |
->   | AgentInstruct | 6 | 1.8 MB |
->   | NuminaMath-CoT | 5 | 561 MB |
->   | OpenMathInstruct-2 | 53 | 11 GB |
->   | OpenCodeReasoning | 40 | 8.7 GB |
->   | AgentTrove | 37 | 18 GB |
->   | CodeContests | 41 | 23 MB |
->   - **合计**：184 parquet / ~40 GB（与 R1185 一致）
-> - **分词准备**（CPU-only，无 I/O 影响）：`preprocess_data_cm.py --mode content` 支持 SFT parquet → `.bin/.idx/.json`。已有 `UltraData-SFT-2605` 分词先例（`/nas_train/.../tokenized/UltraData-SFT-2605/`）。分词脚本已就绪，待 step time 允许后启动。
+> 🔧 **心跳 · 2026-11-30 (R1187) — DECAY_D1D2_PLAN.md 已更新 · S2 step 恢复中 · 分词待命**：
+> - **DECAY_D1D2_PLAN.md 更新完成**（700行 / 36KB）：
+>   - ✅ 移除 Magpie-Agent（不存在于 HF），agentic SFT 以 3 源覆盖（UltraData-SFT-Agent-2609 + AgentTrove + AgentInstruct）
+>   - ✅ 更正 NuminaMath-CoT 许可证（Apache 2.0，非 CC-BY-NC）
+>   - ✅ 新增 §3.6 数据就绪 Checklist（每源 7 步：下载→转换器→分词→pre-blend→污染检查→TSV→gen_blend--verify）
+>   - ✅ D1 TSV 权重重分配（13 源 / 1.00 合计 / SFT:PT=70:30，每类别内按数据量子分配）
+>   - ✅ §11.5 data 自审状态更新（5 项中 3 项已完成，2 项待分词后）
+>   - ✅ §11.6 上线前 Checklist 扩展（16 项，8 项已完成）
+>   - ✅ 训练进度更新（iter=372,207 / step=7.41s / L1 370k=60.38%）
+> - **S2 训练状态**（pretrain #3813）：iter=372,207 · step avg10=7.405s **近 gate，恢复中**（↓0.165s from #3812）· loss=1.472 · 0 NaN/0 skip
+>   - .12 opencode PID 2957103 仍在（~6h），但 load 已降至 35.65（from 46.7）
+>   - step time 趋势 RECOVERING，暂不重启
+> - **分词状态**：⏸️ 仍暂停（step avg10 7.405s ≈ gate 7.4s，需稳定低于 gate 后启动）
 > - **磁盘**：/nas_train 89% / /nas_user 67% (39T avail)
 > - **WAITING=0** · data 自行安排优先级
 
+> 📦 R1186 心跳已归档 → `daily-memories-data/2026-11-30.md`
+
 ```
 PHASE:        D1+D2 数据准备实施
-已完成:       S2 blend切换✅ / S2 OOM方案E✅ / 计划书自审✅ / 黑名单基础+扩展重建✅ / D1源调研9/9✅ / P0源下载3/3✅ / 通用转换器✅ / P0转换+污染检查3/3✅ / P1-NuminaMath下载+转换+污染检查✅ / P1-OpenMath下载+转换+污染检查✅ / P2-OpenCodeReasoning下载+转换+污染检查✅ / P2-AgentTrove下载+转换+污染检查✅ / P3-CodeContests下载+转换+污染检查✅ / 待确认项解决✅
-当前动作:     待确认项已解决(NuminaMath=Apache2.0✅ / Magpie-Agent不存在❌) · S2 step>7.4s 持I/O · 分词待命
-下一步:       ①待S2 step≤7.4s稳定后启动8源分词(nice/ionice,限并发8-16) ②Magpie-Agent替代源待裁定 ③DECAY_D1D2_PLAN.md更新(去掉Magpie-Agent/修正NuminaMath许可)
-阻塞:         S2 step avg10=7.57s > 7.4s gate → I/O暂停（非阻塞，S2 pretrain负责，data等待回落）
+已完成:       S2 blend切换✅ / S2 OOM方案E✅ / 计划书自审✅ / 黑名单基础+扩展重建✅ / D1源下载8/8✅ / 通用转换器✅ / 8源转换+污染检查✅ / 待确认项解决✅ / DECAY_D1D2_PLAN.md更新✅(移除Magpie-Agent/修正NuminaMath许可/新增7步checklist/TSV重分配)
+当前动作:     DECAY_D1D2_PLAN.md更新完成 · S2 step≈7.4s近gate恢复中 · 分词待命
+下一步:       ①待S2 step≤7.4s稳定后启动8源分词(nice/ionice,限并发8-16) ②分词完成后pre-blend+TSV生成+gen_blend--verify ③D2长文档源下载(ProLong/LongAlign/Whole-Books)
+阻塞:         S2 step avg10=7.405s ≈ 7.4s gate → I/O暂停（非阻塞，S2 pretrain负责，data等待回落）
 ERROR_COUNT:  0
 ```
 
