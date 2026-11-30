@@ -1,4 +1,36 @@
 # OPS INBOX — 运维下发命令（外部运维编辑，中继只读）
+<!-- RUN_ID: 307 -->
+## RUN_ID 307 — **复核 RUN 306 的 kill 是否生效（只读 · 极简输出 · 2026-11-30 19:4x）**
+
+> **只读，不做任何写操作**。背景：306 的 `echo cmdline=$cmd` 把 cline 的整份 prompt（BAIZE_HARNESS_TASK.md）打进了 stdout，触发 relay「输出超长截断到 20000 字符」，导致 kill 段（C/D）看不见。
+> **本 RUN 只要四个事实**：① 旧 cline PID 3158838 是否还在；② loop 299357 是否还活；③ 当前 cline 子进程 PID/etime（应为新 PID）；④ 日志里最后 2 条 wake 行 + 日志 mtime。**不打印任何命令行长文本。**
+
+```bash
+set -u
+echo "[0] host=$(hostname) date=$(date '+%F %T')"
+if [ "$(hostname -I 2>/dev/null | grep -c '10.239.2.29')" -eq 0 ]; then
+  echo "  not-.29 -> skip"; echo "=== DONE 307 (skip) ==="; exit 0
+fi
+L=/tmp/baize_harness_loop.log
+echo "== 1. 旧 victim 3158838 =="
+if kill -0 3158838 2>/dev/null; then echo "  STILL_ALIVE etime=$(ps -o etimes= -p 3158838 | tr -d ' ')s"; else echo "  GONE ✅"; fi
+echo "== 2. loop 299357 =="
+if kill -0 299357 2>/dev/null; then echo "  ALIVE etime=$(ps -o etimes= -p 299357 | tr -d ' ')s stat=$(ps -o stat= -p 299357 | tr -d ' ')"; else echo "  DEAD ❌"; fi
+echo "== 3. 当前 cline 进程（只打印 PID/ppid/etimes/stat，不打印 args）=="
+ps -eo pid,ppid,etimes,stat,comm | grep -w cline | grep -v grep | head -5
+echo "  cline_count=$(pgrep -x cline 2>/dev/null | wc -l)"
+echo "== 4. 日志 =="
+ls -l --time-style=+%F_%T "$L" 2>/dev/null | awk '{print "  "$6" "$7" "$5"B"}'
+echo "  --- 最后 2 条 wake ---"
+grep -aE '\[loop\].*wake up' "$L" 2>/dev/null | tail -2 | cut -c1-80
+echo "  --- 最后 3 条 push 头 ---"
+grep -aE '\[push\]' "$L" 2>/dev/null | tail -3 | cut -c1-80
+echo "  --- 日志最后 3 行（压平）---"
+tail -n 3 "$L" 2>/dev/null | tr -d '\033' | cut -c1-120
+echo "  last_push_stamp=$(cat /tmp/baize_harness_last_push 2>/dev/null || echo none)"
+echo "=== DONE 307 | $(date '+%F %T') ==="
+```
+
 <!-- RUN_ID: 306 -->
 ## RUN_ID 306 — **harness loop 解卡（A 方案：只 kill 卡死的 cline 子进程 3158838）· 2026-11-30 19:4x · 用户令「选 A」**
 
