@@ -49,7 +49,7 @@
 <header class="hero">
   <h1>论文观察日报 · 2026-12-01</h1>
   <div class="sub">🌅 早报（00:00 时窗）· 今日进度 <b>5 / 5</b>（A 轨一次做满 5 篇）· 数据源 arXiv</div>
-  <div class="meta">更新：2026-12-01 00:0x CST（r311）｜ 双轨：A 最新论文 50% · B 经典论文 50%（B 累计 521）｜ 作者网 488（X 已核验 184）｜ 作者信 213（实质回信 9 信 / 8 人 ≈4.3%）</div>
+  <div class="meta">更新：2026-12-01 03:0x CST（r312）｜ 双轨：A 最新论文 50%（今日 5/5 已满）· B 经典论文 50%（B 累计 527）｜ 作者网 494（X 已核验 188）｜ 作者信 216（实质回信 9 信 / 8 人 ≈4.3%）</div>
 </header>
 
 <div class="note">
@@ -149,8 +149,29 @@
   </ul>
 </div>
 
+<h3 class="sec">🕒 03:00 轮次附注（A 轨 5/5 已满 · 不新增）</h3>
+<div class="card">
+  <ul class="small">
+    <li><b>A 轨</b>：今日早报已 <b>5/5</b> 做满 ⇒ 本轮 <b>0 新收</b>（守「宁少勿凑」，不拿超窗 / 重复 / 低质补位）。</li>
+    <li><b>B 轨 +3 → 527</b>：Least-to-Most Prompting <code>2205.10625</code>（<b>2,938</b>，ICLR 2023；先分解成由易到难子问题再顺序求解的分解式提示）· Program Synthesis with Large Language Models / MBPP <code>2108.07732</code>（<b>5,990</b>，2021；约 1,000 条 Python 程序合成题 + 每题 3 条测试断言，「能生成代码」≠「能过隐藏测试」）· Language Agent Tree Search / LATS <code>2310.04406</code>（<b>849</b>，ICML 2024；MCTS + 价值估计 + 反思式 agent 树搜索）。四证齐（arXiv API + abs 页 + OpenAlex + PDF 首页各 3/3 <code>200</code>，查询日 2026-12-01）。</li>
+    <li><b>作者网 +3 → 494（X 188）</b>：#492 Charles Sutton（MBPP 末位，A 级 <code>charles44944@gmail.com</code>，X <code>@RandomlyWalking</code> 双源）· #493 Haohan Wang（LATS 四作，A 级 <code>haohanw@illinois.edu</code>，X <code>@HaohanWang</code> 双源）· #494 Andy Zhou（LATS 一作，PDF 邮箱，X 未寻）。</li>
+    <li><b>作者信 +2 → 216</b>：#215 Charles Sutton（英文 165 词）· #216 Haohan Wang（中文 256 字），均 <code>SENT OK (03:07)</code>；今日 <b>3/12</b>。</li>
+    <li><b>回信再核</b>：IMAP 只读 INBOX <b>73</b>（与 r311 持平），<b>无新实质回信 / 无新退信</b>；累计 <b>9 信 / 8 人 ≈4.3%</b>。</li>
+    <li><b>voice_ready 0 / news_ready 0</b>：A 轨无新条目，守宁缺勿滥。</li>
+  </ul>
+  <p class="small"><b>据本轮 3 篇 B 轨经典，对各线的可执行建议（无建议显式写「无」）：</b></p>
+  <table class="kv">
+    <tr><th>pretrain</th><td><b>无</b>（本轮 3 篇均不直接指导预训练配方）。</td></tr>
+    <tr><th>vision</th><td><b>无</b>（本轮 3 篇均非视觉）。</td></tr>
+    <tr><th>harness</th><td>① 代码题用「生成 → 沙盒执行 → 隐藏测试 pass@k」三段口径，并把「测试是否对模型可见」当<b>泄漏变量</b>单列（MBPP）；② 多步基准把「分解失败」与「单步执行失败」分开统计（Least-to-Most）；③ agent 搜索组件做「展开节点数—通过率」消融，单列搜索预算（LATS）。</td></tr>
+    <tr><th>data</th><td>代码任务对「题目—测试断言对」做质量审查 + 与评测集去污染（MBPP）；推理链数据按「难度课程 + 子问题依赖」组织，便于按步判分（Least-to-Most）。</td></tr>
+    <tr><th>zhulong</th><td>① Lite-500 的代码/多步题复核「可见测试泄漏」，改报隐藏测试口径；② 报告新增「搜索预算—Pass@1」成本曲线，区分「更会规划」与「更多次重试」（LATS）。</td></tr>
+    <tr><th>designflow</th><td>① 把可执行断言作为最小可判分单元（MBPP）；② 多阶段任务按依赖拆成可独立判分的子任务，上一子任务输出作为下一子任务输入（Least-to-Most）；③ 多步工具链引入搜索式求解时同步记录每步成本（LATS）。</td></tr>
+  </table>
+</div>
+
 <footer>
-  research 线 · 自包含单文件（内联 CSS、零外链）· 生成于 2026-12-01 00:0x CST（r311）· 推荐 = 待读线索，非结论 · 数字均为论文作者自报、未复现。
+  research 线 · 自包含单文件（内联 CSS、零外链）· 生成于 2026-12-01 03:0x CST（r312；03:00 轮补 B 轨 / 作者网 / 作者信，A 轨 5/5 维持）· 推荐 = 待读线索，非结论 · 数字均为论文作者自报、未复现。
 </footer>
 
 </div>
