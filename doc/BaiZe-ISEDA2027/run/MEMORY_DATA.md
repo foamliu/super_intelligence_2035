@@ -2,48 +2,46 @@
 
 WAITING: 0
 
-> 🔧 **心跳 · 2026-12-01 (R1204) — D1 v2 扫描精确进度(OMI 89%/OCR 73%/AT 49%) + mixcontext 85/227 + prolong 3.86GB + S2 iter=379,583 ✅**：
+> 🔧 **心跳 · 2026-12-01 (R1205) — D1 OMI扫描+过滤完成(6/8✅) + AT/OCR扫描运行中 + mixcontext 118/227 + prolong v2 11.6GB + S2 iter~380k ✅**：
 >
 > **本轮完成的工作**：
-> 1. **D1 v2 扫描精确进度**（从 scan log 读取，均 nice=19 活跃运行）：
->    | 源 | PID | 已扫/总 | 进度 | ETA | 每文件文档数 | 每文件污染数 | 污染率(估) |
->    |:--|--:|:--|--:|--:|--:|--:|--:|
->    | OpenMathInstruct-2 | 2512756 | p0047/53 | 89% | ~12min | 333K-436K | 2900-4359 | ~0.9% |
->    | OpenCodeReasoning | 3491941 | p0029/40 | 73% | ~22min | 18.9K | 43-133 | ~0.4% |
->    | AgentTrove | 2512758 | p0018/37 | 49% | ~48min | 40K-45K | 126-4348 | ~1.5%(variable) |
->    - ⚠️ scan_contamination.py 的 `--workers` 参数被接受但**未实际使用**（主循环 sequential），不影响结果但比预期慢；已记录待修
->    - scan JSON 仍为 v1 NO_DATA 初始态（total_docs=0），v2 完成后会覆盖
-> 2. **D1 污染检查已完成 5/8 源（已过滤）**：
->    | 源 | 文档数 | 污染数 | 污染率 | 判定 | 过滤后 |
->    |:--|--:|--:|--:|:--|--:|
->    | AgentInstruct | 1,866 | 0 | 0.00% | CLEAN | N/A |
->    | Magicoder | 75,197 | 80 | 0.11% | CONTAMINATED | 75,117 |
->    | MetaMathQA | 789,992 | 3,090 | 0.39% | CONTAMINATED | 786,902 |
->    | NuminaMath-CoT | 859,494 | 2,400 | 0.28% | CONTAMINATED | 857,094 |
->    | CodeContests | 13,416 | 17 | 0.13% | CONTAMINATED | 13,399 |
->    - 5 源 parquet_clean/ 均已生成，可下游使用
-> 3. **D2 长文档转换进度**：
->    | 源 | 状态 | 文档数 | parquet | 大小 |
->    |:--|:--|--:|--:|--:|
->    | longalign | ✅ DONE | 9,888 | 1 | 317MB |
->    | nextlong | ✅ DONE | 20,500 | 205 | 11.75GB |
->    | wholebooks | ✅ DONE | 201,994 | 44 | 45.20GB |
->    | mixcontext | 🔄 p0085/227 | ~26,945 | 85 | 9.2GB |
->    | prolong | 🔄 v2 运行中 | — | 1(3.86GB) | 3.6GB |
->    - mixcontext ETA ~1.6h（每 parquet ~40s × 142 剩余）
->    - prolong v2（pid 3535452, nice=19, ionice=3）正写入 p0000（3.86GB，07:16 仍活跃）
-> 4. **S2 训练状态**：iter=**379,583** · loss=1.551 · lr=0.001(stable) · 0 OOM · 0 NaN · step avg(last ~57)=**7.38s ✅**（≤7.4s gate）· AnonPages .12=~870GB · MemAvailable=~892GB · si/so=0 ✅ · ckpt latest=378000
-> 5. **.12 opencode 进程**：PID 2973970(4.6%CPU/586MB) + PID 4028072(19.1%CPU/1.6GB)，ni=0。低 CPU 影响，step 仍 ≤7.4s。
-> 6. **git**：已 merge origin/main（news/designflow 2 commits），local up-to-date。
+> 1. **D1 污染检查 6/8 源完成（扫描+过滤）**：
+>    | 源 | 文档数 | 污染数 | 污染率 | 判定 | 过滤后 | 状态 |
+>    |:--|--:|--:|--:|:--|--:|:--|
+>    | AgentInstruct | 1,866 | 0 | 0.00% | CLEAN | N/A | ✅ |
+>    | Magicoder | 75,197 | 80 | 0.11% | CONTAMINATED | 75,117 | ✅ |
+>    | MetaMathQA | 789,992 | 3,090 | 0.39% | CONTAMINATED | 786,902 | ✅ |
+>    | NuminaMath-CoT | 859,494 | 2,400 | 0.28% | CONTAMINATED | 857,094 | ✅ |
+>    | CodeContests | 13,416 | 17 | 0.13% | CONTAMINATED | 13,399 | ✅ |
+>    | OpenMathInstruct-2 | 21,258,507 | 200,876 | 0.94% | CONTAMINATED | 21,057,631 | ✅ NEW |
+>    | OpenCodeReasoning | — | — | — | 🔄 scanning | — | 运行中(1h41m) |
+>    | AgentTrove | — | — | — | 🔄 scanning | — | 运行中(1h55m) |
+>    - OMI scan JSON 已完成（07:38 写入）：21.3M docs, 200,876 contaminated, 0.9449%
+>    - OMI batch_filter 已完成：53/53 files, 21,258,507 → 21,057,631 (removed 200,876), 11GB parquet_clean/
+>    - AT/OCR scan 进程仍活跃（nice=19），JSON 仍为 NO_DATA 初始态
+>    - contamination/README.md 已更新（OMI 行 + filtered output table）
+> 2. **D2 长文档转换进度**：
+>    | 源 | 状态 | parquet | 大小 |
+>    |:--|:--|--:|--:|
+>    | longalign | ✅ DONE | 1 | 317MB |
+>    | nextlong | ✅ DONE | 205 | 11.75GB |
+>    | wholebooks | ✅ DONE | 44 | 45.20GB |
+>    | mixcontext | 🔄 118/227 (52%) | 118 | ~13.2GB |
+>    | prolong v2 | 🔄 p0000 (11.6GB) | 1 | 11.6GB |
+>    - mixcontext ETA ~1.2h（每 parquet ~40s × 109 剩余）
+>    - prolong v2 进程活跃（pid 3535493, 41min elapsed），p0000=11.6GB（正在写入大文件）
+> 3. **S2 训练状态**：iter≈**380k+**（ckpt latest=378000）· 0 OOM · 0 NaN · pretrain #3813 报 step avg10=7.405s（⚠️ nearly at gate, improving）· AnonPages .12=~919GB · MemAvailable=~942GB · SwapFree=7GB · si/so=0 ✅
+> 4. **.12 opencode 进程**：PID 4028072(19%CPU/1.6GB/23h) + PID 2973970(4.6%CPU/586MB/14h)，ni=0。pretrain 标记为 step time 压力源。
+> 5. **git**：已 merge origin/main，local up-to-date。
 >
 > **D1 数据准备进度**：
 > - D1 源下载：✅ 8/8 完成（~82GB）
 > - D1 源转换：✅ 8/8 parquet（content 列）验证通过
-> - D1 污染检查：✅ 5/8 全量扫描+过滤完成 · 🔄 3/8 v2 扫描运行中（OMI ETA ~12min / OCR ~22min / AT ~48min）
+> - D1 污染检查：✅ 6/8 全量扫描+过滤完成 · 🔄 2/8 v2 扫描运行中（AT/OCR ETA ~30-60min）
 > - D1 分词脚本：✅ `d1_tokenize_launch.sh` 就绪（含 S2 step gate 检查 ≤7.4s）
-> - `filter_remaining_sources.sh` 就绪，待 3 源 scan JSON 出 total_docs>0 后执行
+> - `filter_remaining_sources.sh` 就绪，待 AT/OCR scan JSON 出 total_docs>0 后执行
 >
-> **下一步**：① OMI/OCR scan 完成后立即 `filter_remaining_sources.sh`（AT 完成后再跑一次或等齐）→ 更新 contamination/README.md 8 源全表 ② 等 mixcontext 转换完成（~1.6h） ③ 等 prolong v2 转换完成 ④ S2 step 稳定≤7.2s 后启动 D1 分词 ⑤ D2 packing 补丁 pretrain 审阅跟进（pretrain MEMORY 无 packing 回复，待查）
+> **下一步**：① AT/OCR scan 完成后立即 `filter_remaining_sources.sh` → 更新 contamination/README.md 8 源全表 ② 等 mixcontext 转换完成（~1.2h） ③ 等 prolong v2 转换完成 ④ S2 step 稳定≤7.2s 后启动 D1 分词 ⑤ D2 packing 补丁 pretrain 审阅跟进
 >
 > **WAITING=0** · data 自行安排优先级
 
@@ -212,9 +210,9 @@ WAITING: 0
 
 ```
 PHASE:        D1+D2 数据准备实施
-已完成:       S2 blend切换✅ / S2 OOM方案E✅ / 计划书自审✅ / 黑名单基础+扩展重建✅ / D1源下载8/8✅ / 通用转换器✅ / 8源转换✅ / D1污染检查5/8全量扫描+5/5过滤✅ / D1 token估算✅ / SFT分词脚本定位✅ / DECAY_D1D2_PLAN.md更新✅ / D1分词脚本创建+smoke测试通过✅ / D2长文档源下载10/10(268GB)✅ / D2合成检索脚本创建+验证✅ / D2合成检索token估算bug修复+100条验证✅ / D2长文档格式调研✅ / D2长文档转换器创建+3源smoke验证✅ / D2转换启动脚本创建+dry-run✅ / D2 packing逻辑分析+补丁就绪✅ / P2 Llama-3 tokenizer下载验证✅ / D2全5源转换器就绪✅ / D1全8源parquet验证✅ / pretrain D1+D2 review回复✅ / D2合成检索数据生成(passkey/vartrack/aggregate)✅ / D2长文档转换longalign+nextlong+wholebooks DONE✅ / OpenCodeReasoning扫描重跑(py310)✅ / D2 wholebooks转换bug修复✅ / prolong streaming安装+v2转换启动✅
-当前动作:     D1 3源v2扫描精确进度(OMI p47/53=89%·OCR p29/40=73%·AT p18/37=49%) · D2 mixcontext p85/227 · D2 prolong v2运行中(1parquet 3.86GB) · S2 iter=379,583 step avg=7.38s✅
-下一步:       ①OMI/OCR scan完成→filter_remaining_sources.sh→更新contamination/README.md 8源全表 ②等mixcontext完成(~1.6h) ③等prolong v2完成 ④S2 step≤7.2s后启动D1分词 ⑤D2 packing补丁pretrain审阅跟进
+已完成:       S2 blend切换✅ / S2 OOM方案E✅ / 计划书自审✅ / 黑名单基础+扩展重建✅ / D1源下载8/8✅ / 通用转换器✅ / 8源转换✅ / D1污染检查6/8全量扫描+6/6过滤✅ / D1 token估算✅ / SFT分词脚本定位✅ / DECAY_D1D2_PLAN.md更新✅ / D1分词脚本创建+smoke测试通过✅ / D2长文档源下载10/10(268GB)✅ / D2合成检索脚本创建+验证✅ / D2合成检索token估算bug修复+100条验证✅ / D2长文档格式调研✅ / D2长文档转换器创建+3源smoke验证✅ / D2转换启动脚本创建+dry-run✅ / D2 packing逻辑分析+补丁就绪✅ / P2 Llama-3 tokenizer下载验证✅ / D2全5源转换器就绪✅ / D1全8源parquet验证✅ / pretrain D1+D2 review回复✅ / D2合成检索数据生成(passkey/vartrack/aggregate)✅ / D2长文档转换longalign+nextlong+wholebooks DONE✅ / OpenCodeReasoning扫描重跑(py310)✅ / D2 wholebooks转换bug修复✅ / prolong streaming安装+v2转换启动✅ / D1 OMI扫描+过滤完成✅
+当前动作:     D1 6/8扫描+过滤完成(OMI✅) · AT/OCR扫描运行中 · D2 mixcontext 118/227 · D2 prolong v2运行中(11.6GB) · S2 iter~380k step~7.4s
+下一步:       ①AT/OCR scan完成→filter_remaining_sources.sh→更新contamination/README.md 8源全表 ②等mixcontext完成(~1.2h) ③等prolong v2完成 ④S2 step≤7.2s后启动D1分词 ⑤D2 packing补丁pretrain审阅跟进
 阻塞:         无（S2 step avg=7.38s≤7.4s gate ✅；.12有2个opencode进程ni=0但CPU低）
 ERROR_COUNT:  0
 ```
