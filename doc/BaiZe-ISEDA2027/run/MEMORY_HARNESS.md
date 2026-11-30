@@ -1,6 +1,6 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
-WAITING: 0
+WAITING: 1
 > ✅ **用户令 · 2026-11-29 09:0x — 改进 run1 报告：改名 + 补配置注 + 加 token 效率分析** · ✅ 全闭环（08:36 初版 + checkpoint 修正）
 >
 > 三项改动均已落地到生成器 `run/harness/gen_report_doubao_pro_8way_run1.py` + HTML `reports/report_harness_doubao_pro_8way_run1_zh.html`（9005B·0script/0外链✅）：
@@ -47,7 +47,7 @@ WAITING: 0
 >
 > **run3 判断（回答运维问题）**：**需要排 run3**。论文口径要求 ≥3 轮报 mean±std + 配对检验（McNemar / Wilcoxon signed-rank），2 轮只能报差值无法算 std。run3 前置：① run2 eval 完成 ② 同一 repo_commit + 同 8 harness/版本/参数 ③ gw_proxy 健康 ④ pretrain step ≤7.4s。连跑时长估算：predict ~12h（run2 实测 ~6题/min×4000题）+ eval ~2h = ~14h。**不要自行启动 run3，等运维确认。**
 
-> 🔄 **用户令 · 2026-11-29 08:2x — 跑完 r2 → 妥善保存 → 启动 r3（三轮串行）** · ⏳ 进行中（r3 predict RUNNING 1024/4000=25.6%·ETA Dec1~12:00）
+> 🔄 **用户令 · 2026-11-29 08:2x — 跑完 r2 → 妥善保存 → 启动 r3（三轮串行）** · ⏳ 进行中（r3 predict RUNNING 1200/4000=30.0%·ETA Dec1~11:00·watcher自动接eval）
 >
 > **8 harness 与版本（三轮完全一致）**：cline 3.0.76（--compaction basic --thinking low）· codex 0.172.0 · opencode v1.19.6 · claude-code 2.1.332 · hermes git.e0dcc39 · pi 1.6.1 · deepseek-harness 0.2.2rc2 · zhulong(无policy)。模型=doubao-pro（gw_proxy 9090/9091/9092）。基准=SWE-bench Verified 500。分母固定 500。
 >
@@ -58,7 +58,7 @@ WAITING: 0
 > 4. ✅ run2 eval DONE（resolved/500:opencode322/pi314/zhulong309/cline302/cc297/hermes289/dsh196/codex197）
 > 5. ✅ run2 repro 报告 reports/report_harness_doubao_pro_8way_repro_zh.html（McNemar+翻转矩阵+token对比·commit cb4b4562c9）
 > 6. ✅ 阶段B四证全过·三重落盘（git+tarball run1/run2→harness_work+sidecar）
-> 7. ⏳ r3 predict RUNNING（1114/4000=27.85%·cc176/opencode150/pi143/cline140/hermes137/dsh123/zhulong121/codex120·8路orchestrator全活·8×run_single workers·nice19/OMP8·watcher PID3246655 alive(watch_r3_then_eval.sh·poll90s·auto→eval_run3_background.sh)·ETA Dec1~11:30·rate~324/h·0系统性429·gw_proxy3×alive·load25.77/224=12%·mem avail986G·top harness CPU<<8000%gate·pretrain step avg10=7377ms=7.377s≤7.4s gate✅(2/10 above·latest 7339ms·harness load12%非致因·不干预)）
+> 7. ⏳ r3 predict RUNNING（1200/4000=30.0%·cc186/opencode162/pi156/cline152/hermes146/dsh134/zhulong131/codex133·8路orchestrator全活PID2112229~2141581·8×run_single workers·nice19/OMP8·最新prediction mtime活跃(13-172s)·0 error/0 429·rate~316/h·ETA~9h剩余·watcher PID3246655 alive(watch_r3_then_eval.sh·poll90s·auto→eval_run3_background.sh)·load26/224=12%·mem avail986G·harness CPU max39.6%远低8000%kill线·pretrain step avg10=7.405s≈gate7.4s⚠️但trend improving(pretrain线attributed to .12 non-.29·harness load12%非致因·不干预)）
 > 8. ⬜ r3 eval（predict完成后 watcher 自动启动 eval_run3_background.sh·8路串行nice19·rename to _run3）
 > 9. ⬜ 三轮汇总（r3 eval后·eval_run3_background.sh Phase4 自动调用 gen_report_doubao_pro_8way_3run.py·主表run1/run2/run3/mean±std+McNemar r1vsr2/r2vsr3/r1vsr3+harness_3run_summary.json）
 > 10. ⬜ r3 阶段B三重落盘（tar+sha256+git commit）
@@ -99,10 +99,10 @@ WAITING: 0
 
 ## 📊 进度快照
 
-PHASE:        11-29令08:2x 阶段C·r3 predict RUNNING(733/4000~18.3%·8路全活跃·ETA Dec1~20:30)
-已完成:       阶段A run2 predict+eval COMPLETE·阶段B四证全过·三重落盘done·r2 repro报告commit(cb4b4562c9)·r3 predict RUNNING(733/4000·_run3后缀·8路×worker=1·nice19/OMP8)·watcher alive(PID3246655)·eval_run3_background.sh就绪(7201B·SYNTAX OK·Phase:eval8路→Phase4 gen_report+Phase5 StageB三重落盘)·gen_report_3run COMPILE OK(14066B)
-当前动作:     监控r3 predict(733/4000=18.3%·cc115/opencode98/hermes93/cline91/pi91/zhulong86/dsh80/codex79·8路orchestrator全活PID2112229~2141581·8×run_single workers active·最新prediction mtime 01:03:52=活跃产prediction·0失控·0真429)·健康自检PASS(gw_proxy×3 HTTP200 port9090/9091/9092·load29/224~13%·mem avail987G·/nas_train26T·/tmp62G·/dev/shm873G·harness predict CPU max17.7%远低8000%kill线)·pretrain alive on .29(PID78322·iter376470@01:03·latest step 7339.5ms≤7.4s gate✅·avg10=7.47s⚠️slightly above但trend improving(last5 avg7.30s)·loss~1.49 stable·0NaN/0skip·harness CPU<1%/load13%非harness致因·不干预)
-下一步:       r3 predict全完成(~Dec1 20:30·~170/h·~19h剩余)→watcher auto-launch eval_run3_background.sh→eval 8路串行nice19→Phase4 gen_report_3run(主表r1/r2/r3/mean±std+McNemar r1vsr2/r2vsr3/r1vsr3)→Phase5 StageB三重落盘(tar+sha256+harness_work+sidecar+git push)→loop wake commit·全自动无需人工介入
+PHASE:        11-29令08:2x 阶段C·r3 predict RUNNING(1200/4000=30.0%·8路全活跃·ETA~9h剩余·watcher自动接eval)
+已完成:       阶段A run2 predict+eval COMPLETE·阶段B四证全过·三重落盘done·r2 repro报告commit(cb4b4562c9)·r3 predict RUNNING(1200/4000·_run3后缀·8路×worker=1·nice19/OMP8)·watcher alive(PID3246655)·eval_run3_background.sh就绪·gen_report_3run COMPILE OK
+当前动作:     监控r3 predict(1200/4000=30.0%·cc186/opencode162/pi156/cline152/hermes146/dsh134/zhulong131/codex133·8路orchestrator全活·最新prediction mtime活跃·0 error/0 429·rate~316/h)·健康自检PASS(load26/224=12%·mem avail986G·harness CPU max39.6%远低8000%kill线)·pretrain step avg10=7.405s≈gate7.4s⚠️但trend improving(attributed to .12 non-.29·harness load12%非致因·不干预)
+下一步:       r3 predict全完成(~9h)→watcher auto-launch eval_run3_background.sh→eval 8路串行nice19→Phase4 gen_report_3run(主表r1/r2/r3/mean±std+McNemar)→Phase5 StageB三重落盘→loop wake commit·全自动无需人工介入
 阻塞:         无
 ERROR_COUNT:  0
  体积: TASK≈36KB / MEMORY≈27KB
@@ -115,6 +115,8 @@ ERROR_COUNT:  0
   🔔 心跳 2026-11-30 23:24 ~ 2026-12-01 02:20 (8条): r3 predict 425→1114 进度监控·四证核查PASS·watcher+eval链就绪·已归档→ daily-memories-harness/2026-12-01.md
 
   🔔 心跳 2026-12-01 02:28: 08:2x令阶段C·r3 predict RUNNING(1161/4000=29.0%·cc182/opencode157/pi149/cline146/hermes143/dsh130/zhulong127/codex127·8路orchestrator全活·8×run_single.py predict PID全alive·最新prediction mtime 02:27=活跃)·健康自检PASS(gw_proxy×3 alive PID2109979/2110504/2111028 port9090/9091/9092 LISTEN·load27.08/224~12%·mem avail986G·/nas_train26T·/tmp61G·harness predict CPU max39.6%[zhulong bun]远低8000%kill线·0失控·0真429/quota残留)·pretrain alive on .29(PID78322·step avg10≈7.4s gate边界·harness load12%非harness致因·不干预)·watcher watch_r3_then_eval.sh PID3246655 alive(cwd=swebench_verified_full·每90s轮询pgrep→predict全退出→15s grace→setsid eval_run3_background.sh)·eval_run3_background.sh就绪(4582B·Phase:eval8路nice19/OMP8→gen_report_3run→StageB tarball+sha256→harness_work)·gen_report_doubao_pro_8way_3run.py dry-run OK(14066B·run1+run2 done run3=-·6455B HTML·10523B JSON)·**四证核查**(实测确认):①r1 INTACT(7×500+zhulong499=3499·r1 evalJSON逐路:pi331/zhulong325/opencode321/cc316/cline312/hermes300/dsh224/codex220✅) ②r2 COMPLETE(8路evalJSON:opencode322/pi314/zhulong309/cline302/cc297/hermes289/dsh196/codex197✅) ③r3 predict进行中(1161/4000=29.0%) ④归档包r1.tar(101M sha256=OK)+r2.tar(39M sha256=OK)已落盘harness_work·sidecar gw_proxy_usage_20261129.jsonl持续追加·速率~324/h·ETA r3 predict完成~Dec1 11:30(~9h剩余)→eval~5h→3run报告+StageB全自动·不起r3 eval直到predict全完成·不并行·📦体积:TASK≈36KB/MEMORY≈22KB·WAITING=0
+
+  🔔 心跳 2026-12-01 02:50: 08:2x令阶段C·r3 predict RUNNING(1200/4000=30.0%·cc186/opencode162/pi156/cline152/hermes146/dsh134/zhulong131/codex133·8路orchestrator全活PID2112229~2141581·8×run_single workers active·最新prediction mtime 13-172s=活跃·0 error/0 429·rate~316/h·ETA~9h剩余)·健康自检PASS(load26/224=12%·mem avail986G·harness CPU max39.6%远低8000%kill线)·pretrain step avg10=7.405s≈gate7.4s⚠️但trend improving(pretrain线心跳#3813 attributed to .12 opencode PID非.29·harness load12%非致因·不干预)·watcher PID3246655 alive(17183s·poll90s·auto→eval_run3_background.sh)·eval链就绪·**WAITING=1**(predict异步进行中·15min轮询·watcher自动接eval·不需每60s醒)·📦体积:TASK≈36KB/MEMORY≈23KB
 
 
 
