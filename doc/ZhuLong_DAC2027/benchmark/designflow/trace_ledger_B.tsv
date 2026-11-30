@@ -168,7 +168,7 @@ vbxlf.messages.json	jason17w	hfeg0pnd002	262	spice_sim	parked		2026-11-05 12:30	
 1793669867866_iby9j.messages.json	lvyy	hfeg0pkn004	576	spice_sim	parked		2026-11-06 13:31	dup_of_3123n_diag
 1793353212592_38quf.messages.json	gurmanli	hfeg0pkn005	597	spice_sim	parked		2026-11-06 13:31	aether_load_howto
 1793524556149_f86ll.messages.json	sinanz	hfeg0pkn005	655	spice_sim	parked		2026-11-06 13:31	analyze_circuit_func
-1793001881089_dek1i.messages.json	easont	hfeg0pkn004	592	spice_sim	case	EDA-Eval-DesignFlow-NetlistCmp-001	2026-11-11 03:47	read_fsdb
+1793001881089_dek1i.messages.json	easont	hfeg0pkn004	592	spice_sim	parked	EDA-Eval-DesignFlow-NetlistCmp-001	2026-11-30 10:30	case-dedup r1549: B NetlistCmp-001 retired (SAME_TRACE_SUBTASK csha=1 dup of D NetlistCmp-001, B spice_sim misfiled vs D schematic_netlist correct); trace still covered by D
 1793585625884_wohc2.messages.json	dsgao	hfeg0pkn001	104	spice_sim	parked		2026-11-06 13:31	verdi_diag
 1791447139857_poxvz.messages.json	johnl	hfeg0pkn001	87	spice_sim	parked		2026-11-06 13:31	run_dc_fail_diag
 1793856196029_7at4j.messages.json	lvyy	hfeg0pkn004	69	spice_sim	parked		2026-11-06 13:31	why_no_folder_diag
@@ -706,7 +706,7 @@ qnm9e					parked		2026-11-08 01:58	Finesim DC convergence Q&A prose dup of uky6c
 1793264956869_hxfhy	jasminej	hfeg0plg52	14	spice_sim	case	EDA-Eval-DesignFlow-VthOverrideHowtoGuide-001	2026-11-17 00:22	r694 how-to Q&A VTH override guide; k=21
 1793350875865_f1u4t	chentong	hfeg0plg76	13	spice_sim	case	EDA-Eval-DesignFlow-DffSeqTestPipelineExplain-001	2026-11-16 22:21	consultation/diagnostic non-produce-task (rescan_1110_0735 peek)
 1794200811873_k36er	e0041392	hfeg0plg75	12	spice_sim	case	EDA-Eval-DesignFlow-HspicePanelCurProjReport-001	2026-11-16 13:00	consultation/diagnostic non-produce-task (rescan_1110_0735 peek)
-1794221449278_bqqtk	e0046686	hfhds201	530	characterization	case	EDA-Eval-DesignFlow-Coord3DProj-001	2026-11-10 08:45	
+1794221449278_bqqtk	e0046686	hfhds201	530	characterization	parked	EDA-Eval-DesignFlow-Coord3DProj-001	2026-11-30 10:31	case-dedup r1549: B Coord3DProj-001 retired (SAME_TRACE_SUBTASK dup of RevCali3DCoord-001 same trace bqqtk, reframe 14 conds vs verbatim 15 conds); trace still covered by RevCali3DCoord-001 (ledger line 1629)
 1794202571966_v87lq	e0030760	hfhds201	941	characterization	parked		2026-11-10 08:26	fresh-window 11-10 consultation-dominant (HSV/aether 怎么/解释/操作步骤), U#5 doc-only
 m8ma9	e0045128	hfeg0plg49	604	non_spice	parked		2026-11-10 09:06	consultation-dominant, wrong domain
 enroe	mwxi	hfeg0plg49	1678	non_spice	parked		2026-11-10 09:06	ops/diagnostic, wrong domain
@@ -1528,7 +1528,7 @@ sessions.index					parked		2026-11-13 06:49	peek: non-B-dominant (netlist/drc/ae
 1795082002866_zynq7	keviny	hfeahpc504	57	spice_sim	parked		2026-11-20 13:42	C-domain GDS analysis (R_RowRed768.gds, 1msg thin), near-dup cluster of amgmv
 1795082080072_1ajdv	keviny	hfeahpc504	57	spice_sim	parked		2026-11-20 13:42	C-domain GDS analysis (R_RowRed768.gds, 1msg thin), near-dup cluster of amgmv
 1795085216076_c68lg	keviny	hfeahpc504	57	spice_sim	parked		2026-11-20 13:42	C-domain GDS analysis (R_RowRed768.gds, 1msg thin), near-dup cluster of amgmv
-y4kgh	zjqiao	hfeahpc505	88	spice_sim	case	EDA-Eval-DesignFlow-CrcAlertFixGen-001	2026-11-20 14:27	
+y4kgh	zjqiao	hfeahpc505	88	spice_sim	parked	EDA-Eval-DesignFlow-CrcAlertFixGen-001	2026-11-30 10:32	case-dedup r1549: B CrcAlertFixGen-001 retired (SAME_TRACE_SUBTASK dup of CrcAlertPulseCheck-001 same trace y4kgh, 14 conds vs 15 conds+richer PVT); trace still covered by CrcAlertPulseCheck-001 (ledger line 1515)
 1795081151863_s7c8i	dsgao	hfeahpc505	22	spice_sim	parked		2026-11-20 14:45	PEX SPF extraction task: user wants .spf from CDL+GDS@TT/RCC/95C. 237msg/842KB exploratory trace (50+ probe scripts). Deliverable was run-config+run_pex.sh, .spf NEVER produced (Calibre won't run on headless node, glibc/platform mismatch). 95C invalid->98C, path typo R_XdecGapp->R_XdecGap. Park reason: user intent=produce .spf; ref deliverable never produced + SUT sandbox lacks Calibre/StarRC PEX toolchain, so no real .spf can be generated/checked. Reframing to 'generate config' changes task form (violates 任务初衷 rule1). Genuine toolchain block, not time pressure.
 1795084821167_95x9v	shanliny	hfeg0pkn003	10	spice_sim	case	EDA-Eval-DesignFlow-MosComparaExtractGen-001	2026-11-20 15:34	
 1795135390796_c08s4					parked		2026-11-20 15:47	near-dup of 95x9v(r926 MosComparaDspfExtract-001): SAME user shanliny + SAME mos_compara project + SAME DSPF CXN4HC1PS64X8M4B2C1R1W1BW1RE1_FS. c08s4 deliverable=mos_compara.py(one-click pre/post sim + xlsx parasitic contribution report) overlaps 95x9v DSPF parsing AND full loop needs FineSim+bsub not in SUT sandbox. xlsx needs real mt0 (user used make_fake_results.py msg205). Reframe to generate-only violates rule1. near-dup+toolchain block.
