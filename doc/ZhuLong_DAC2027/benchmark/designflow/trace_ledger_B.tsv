@@ -1851,3 +1851,4 @@ y4kgh	zjqiao	hfeahpc505	88	spice_sim	parked	EDA-Eval-DesignFlow-CrcAlertFixGen-0
 1795485667814_15381	ethan1y	hfeg0plg16	131	eda_other	parked		2026-11-30 21:49	r1584 peek: SPF parasitic cap-load doc-Q&A (aether-tool-qa/cimi-kb/RAG skills only), not B-spice/char sim
 1795423914985_9zgu9	han1liu	hfeg0plg11	152	eda_other	parked		2026-11-30 21:49	r1584 peek: HFSS EM modeling Q&A + .s30p S-param, EM not circuit spice
 1795664260536_86lsz	caozhang	hfhds208	44	spice_sim	parked		2026-11-30 21:49	r1584 peek: finesim workdir sim-perf debug Q&A (2 paths+'慢的'), 22msgs/1usermsg thin + /rundata EACCES risk, not GOLD, parked
+1795673332231_qzsj9					case	EDA-Eval-DesignFlow-IddScopeMismatchDiagnoseProduce-001	2026-11-30 22:14	r1585 spice_sim [L0,L1]; stanleyl finesim IDD iddBigBlk.py NaN diagnosis; clean fresh (no prior ledger); produce spec-driven scope-mismatch diagnostician
