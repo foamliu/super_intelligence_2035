@@ -231,11 +231,11 @@ Lite-500 **不是**「早就改完了」（最近 32h 内仍有 1 个 check.py �
 | r11 | `35ae7e7fac3a` | `6407687a325b` | 5 | 0 | 0 | VOID | **VOID**（infra） | — (FUSE, 10/500 partial) |
 | r12 | `1d0a3e910061` | `01da9358796d` | 20 | 0 | 0 | VOID | **VOID**（infra） | — (FUSE, 11/500 partial) |
 | r13 | `01da9358796d` | `5293da75797d` | 98 | 3 | 0 | MIXED | **MIXED** | 15.64% (76/486) ⚠️ |
-| r14 | `495b72f9eedd` | `2134456e34d3`（audit 时 HEAD） | 54 | 1 | 1 | MIXED | **MIXED**（running） | 13.93% (45/323, partial) ⚠️ |
+| r14 | `495b72f9eedd` | `0abe1bc9defc`（收口 HEAD） | 101 | 27 | 1 | MIXED | **MIXED** | 13.79% (67/486) ⚠️ |
 
 > **注**：
 > - r13 ⚠️：已知数据缺陷（24 case task_id 丢 `EDA-Eval-DesignFlow-` 前缀 + 10 case 缺失 jsonl = 34 spurious FAIL 候选），Pass@1 被压低，剔除后口径会变；该缺陷非本判据回溯范围。
-> - r14 ⚠️：回溯时仍 running（323/500 judged），end_commit 用 audit 时 HEAD `2134456e34d3`；r14 收口后状态可能变化（若窗口内新增 Lite-500 改动则确认 MIXED，否则待 r15 起按新判据标）。
+> - r14 ⚠️：**已于 2026-11-30 12:41 收口**（500/500 judged，Pass@1=13.79% 67/486，0 FUSE）。收口后用实际 end_commit `0abe1bc9defc` 重算：窗口 101 commit，**27 commit 触及 Lite-500 判分文件**（远高于 audit 中段 04:47 估算的 1，因 r14 跑到 12:41 而 audit 取的中段 HEAD `2134456e34d3`），其中 1 个 check.py 实质改动（SkillToAether-001 @04:30），48 个 unique Lite-500 case 被触及（多为 case JSON / negative / reference helper，非 check.py）。Lite-only 口径确认 **MIXED**。34 spurious FAIL 数据缺陷延续（同 r13）。r15 起按新判据标轮级状态。
 > - r5 的 3 个 Lite-500 触及 commit 均非 check.py 本身（RoutingTrackFinder-001 outputs/submit.zip 参考输出 + AlterDeckSplit-001 case JSON ×2），未动 check.py；但按新判据「触及 Lite-500 case 目录的 commit」计，仍判 MIXED。
 > - r13 的 3 个 Lite-500 触及 commit 均非 check.py（SelFigReport-001 probe.b64/probe_b64.txt/selrpt_submit.b64 + MillerOpampTopoAudit-001 chk_* negative + PortMismatchDiag-001 negative/*.zip + SiOutDiag-001 negative/*/out.json），未动 check.py；但按新判据仍判 MIXED。
 > - r7 的 3 个 Lite-500 触及 commit 含 1 个 check.py 实质改动（DbusMetalFlowReport-001 @11-29 03:58）+ 1 个 LE-Lite 行（同 case @04:05），MIXED 属实。
@@ -275,7 +275,7 @@ Lite-500 **不是**「早就改完了」（最近 32h 内仍有 1 个 check.py �
 - ✅ CLEAN 轮不足 3 个（仅 r3、r4）⇒ 未出 3-run mean±std，继续体温计循环。
 - ✅ 回溯脚本 `run/_audit_clean_retro.py` 已落盘，可复跑，结果可复现。
 - ✅ JSON 汇总 `run/reports/thermo_clean_retro_summary.json` 已落盘。
-- ✅ 体温计循环不停（r14 跑中，让它跑完，r15 起用新判据）。
+- ✅ 体温计循环不停（r14 已于 11-30 12:41 收口 MIXED，r15 已起跑 start_commit `2f838fa2`，r15 起用新判据）。
 - ✅ 未改题/图/check.py/判分口径；未 `--skip-done`；未复用上轮 status。
 - ✅ 未动 r1~r14 的 status 文件（保留）。
 - ✅ 未改论文宏与已回填的 §6 数字。

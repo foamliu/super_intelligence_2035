@@ -1,5 +1,5 @@
 {
-  "audit_time": "2026-11-30T09:34:00+08:00",
+  "audit_time": "2026-11-30T13:10:00+08:00 (r14 收口后更新)",
   "head": "2134456e34d32780cfa21bb807868bc45e2c1b2d",
   "rounds": [
     {
@@ -174,15 +174,20 @@
     {
       "round": 14,
       "start_commit": "495b72f9eedd86c9dd4200ff20a4bbccee0eb4e4",
-      "end_commit": "2134456e34d32780cfa21bb807868bc45e2c1b2d",
+      "end_commit": "0abe1bc9defcd6bb22905f28dbdc5f415014fa53",
       "start_ts": "2026-11-30T03:32:00+08:00",
-      "end_ts": "2026-11-30T09:34:00+08:00",
-      "total_commits": 54,
-      "lite_touch_commits": 1,
+      "end_ts": "2026-11-30T12:41:00+08:00",
+      "total_commits": 101,
+      "lite_touch_commits": 27,
       "le_lite_count": 1,
       "old_status": "MIXED",
       "new_status": "MIXED",
-      "note": "running; end=HEAD at audit time"
+      "note": "收口 11-30 12:41; 0 FUSE; 27 Lite-500 touch (远高于中段估算1); 1 check.py (SkillToAether-001); 48 cases touched; 34 spurious FAIL 数据缺陷延续",
+      "lite_checkpy_touch_commits": 1,
+      "lite_cases_touched_count": 48,
+      "Pass@1": "13.79%",
+      "judged": 500,
+      "decided": 486
     }
   ],
   "clean_count": 2,
