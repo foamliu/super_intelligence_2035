@@ -991,3 +991,5 @@ lsl0c	meng1l	hfeg0pkn005	88	digital	parked		2026-11-30 22:42	r1800 pivot: pure-a
 1795571861518_y39xx.messages.json	zhukais	hfeg0pkn004	59	pnr_signoff	case	EDA-Eval-DesignFlow-FloorplanSnapAnalyze-001	2026-12-01 04:57	
 1795574528838_34qpo.messages.json	max7c	hfeg0pkn004	97	digital	case	EDA-Eval-DesignFlow-VlogTaskCallerLocateProduce-001	2026-12-01 05:27	
 1795695075922_sjvgb.messages.json					case	EDA-Eval-DesignFlow-XrunCompileDiagProduce-001	2026-12-01 06:59	
+1793090851164_0qdzh	wellesc	hfeg0pkn004	169	verification	case	EDA-Eval-DesignFlow-FmLecReportParse-001	2026-12-01 07:52	
+9bjmc	wellesc	hfeg0pkn004	485	digital	claimed		2026-12-01 07:54	
