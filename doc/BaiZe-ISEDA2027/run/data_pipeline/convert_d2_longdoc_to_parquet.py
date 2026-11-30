@@ -56,29 +56,48 @@ def _iter_jsonl(path: Path) -> Iterator[dict]:
 
 
 def _iter_mds(path: Path, llama_tokenizer=None) -> Iterator[dict]:
-    """读取 Mosaic ML Streaming (MDS) 格式文件。需要 streaming 库。"""
+    """读取 Mosaic ML Streaming (MDS) 格式文件。需要 streaming 库（v0.13+ API）。
+
+    prolong-data-512K 结构：
+      <root>/arxiv/index.json + proc00-64/...
+      <root>/book-524288/index.json + proc00-64/...
+      ...
+
+    每个子目录是一个独立的 StreamingDataset，含 {domain, indices, input_ids}。
+    input_ids 是 Llama-3 token IDs，需 decode 为文本。
+    """
     if llama_tokenizer is None:
         raise ValueError("prolong kind 需要 --llama-tokenizer-path 参数")
     try:
-        from streaming.base.format.mds.reader import MDSShardReader
+        from streaming import StreamingDataset
     except ImportError:
-        raise ImportError("prolong kind 需要 streaming 库")
-    shard_dirs = sorted(path.rglob("proc*"))
-    if not shard_dirs:
-        shard_dirs = sorted(path.rglob("*.mds"))
-    for shard_dir in shard_dirs:
+        raise ImportError("prolong kind 需要 streaming 库（pip install mosaicml-streaming）")
+
+    # 找所有含 index.json 的子目录（每个是一个 MDS split）
+    mds_dirs = sorted([d for d in path.iterdir() if d.is_dir() and (d / "index.json").exists()])
+    if not mds_dirs:
+        # 也许 path 本身就是 MDS 目录
+        if (path / "index.json").exists():
+            mds_dirs = [path]
+        else:
+            raise FileNotFoundError(f"在 {path} 下未找到任何含 index.json 的 MDS 子目录")
+
+    for mds_dir in mds_dirs:
         try:
-            if not shard_dir.is_dir():
-                continue
-            reader = MDSShardReader(str(shard_dir))
-            for raw in reader:
-                input_ids = raw.get("input_ids", [])
+            ds = StreamingDataset(local=str(mds_dir), split=None, shuffle=False)
+            n = len(ds)
+            for i in range(n):
+                sample = ds[i]
+                input_ids = sample.get("input_ids", [])
+                if hasattr(input_ids, "tolist"):
+                    input_ids = input_ids.tolist()
                 if not input_ids:
                     continue
                 text = llama_tokenizer.decode(input_ids, skip_special_tokens=True)
-                yield {"text": text}
+                if text and text.strip():
+                    yield {"text": text}
         except Exception as e:
-            print(f"  [warn] MDS shard {shard_dir} read error: {e}")
+            print(f"  [warn] MDS dir {mds_dir.name} read error: {e}")
             continue
 
 
