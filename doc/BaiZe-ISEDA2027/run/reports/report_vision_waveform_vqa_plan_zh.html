@@ -74,9 +74,9 @@ tr:nth-child(even){background:#f8f8fc}
 <tr><th>Benchmark</th><th>领域</th><th>规模</th><th>题型</th><th>与波形图相关性</th><th>来源</th></tr>
 <tr><td>TD-Interpreter benchmark</td><td>数字时序图（VCD/WaveDrom）</td><td>310 题</td><td>时序关系/FSM/协议推理</td><td><span class="b ok">直接对标</span></td><td>arXiv:2507.16844, 2025 (TU Wien)</td></tr>
 <tr><td>VCDiag</td><td>VCD 波形 bug 定位</td><td>合成 RTL+bug</td><td>分类（bug 位置）</td><td><span class="b ok">直接对标</span></td><td>arXiv:2506.03590, 2025</td></tr>
-<tr><td>ChartQA</td><td>通用图表（柱/线/饼）</td><td>9.6K+8.8K</td><td>QA（提取值/推理）</td><td><span class="b warn">间接（图表≠波形）</span></td><td>Masry et al., ACL 2022</td></tr>
-<tr><td>PlotQA</td><td>函数图/散点图</td><td>224K</td><td>QA（值/趋势）</td><td><span class="b warn">间接</span></td><td>Methani et al., WACV 2020</td></tr>
-<tr><td>FigureQA</td><td>统计图</td><td>1M+</td><td>二元 QA</td><td><span class="b fail">弱相关</span></td><td>Kahou et al., NeurIPS 2018</td></tr>
+<tr><td>ChartQA</td><td>通用图表（柱/线/饼）</td><td>9.6K 图 + 20.9K QA</td><td>QA（提取值/推理）</td><td><span class="b warn">间接（图表≠波形）</span></td><td>Masry et al., EACL 2022 Findings · arXiv:2203.10244</td></tr>
+<tr><td>PlotQA</td><td>函数图/散点图</td><td>224K 图</td><td>QA（值/趋势）</td><td><span class="b warn">间接</span></td><td>Methani et al., WACV 2022 · arXiv:2104.09910</td></tr>
+<tr><td>FigureQA</td><td>统计图</td><td>1M+ QA</td><td>二元 QA</td><td><span class="b fail">弱相关</span></td><td>Kahou et al., ICLR 2018 · arXiv:1710.07300</td></tr>
 <tr><td>WaveView（本线）</td><td>真实 EDA 波形</td><td>182 case</td><td>多条件定量 QA</td><td><span class="b ok">自有真实题</span></td><td>本线 wake#1663, 2026-11-19</td></tr>
 </table>
 <div class="note"><b>关键发现</b>：截至 2025 年，<strong>唯一直接对标的波形 VQA benchmark 是 TD-Interpreter 的 310 题</strong>（数字时序图）。真实 EDA 波形（FSDB/示波器截图）的公开 VQA benchmark <strong>不存在</strong>——本线的 WaveView 182 case 是该领域最大的真实题集之一。这意味着评测集构建本身具有原创贡献价值。</div>
@@ -153,7 +153,7 @@ tr:nth-child(even){background:#f8f8fc}
 <table>
 <tr><th>方法</th><th>核心思路</th><th>代表工作</th><th>与波形图的适配性</th></tr>
 <tr><td>Visual Instruction Tuning</td><td>GPT-4 生成图文指令数据→SFT VLM</td><td>LLaVA (Liu et al., NeurIPS 2023) · InstructBLIP (Dai et al., NeurIPS 2023)</td><td><span class="b ok">高</span>—合成波形+QA 天然适配</td></tr>
-<tr><td>Chart-specific 预训练/SFT</td><td>图表数据大规模预训练+指令微调</td><td>ChartLlama (Han et al., arXiv:2311.16400, 2023) · UniChart (Masry et al., EMNLP 2023) · MatCha (Liu et al., ACL 2023)</td><td><span class="b ok">高</span>—波形图是图表的子类</td></tr>
+<tr><td>Chart-specific 预训练/SFT</td><td>图表数据大规模预训练+指令微调</td><td>ChartLlama (Han et al., arXiv:2311.16483, 2023) · UniChart (Masry et al., EMNLP 2023 · arXiv:2305.14761) · MatCha (Liu et al., ACL 2023)</td><td><span class="b ok">高</span>—波形图是图表的子类</td></tr>
 <tr><td>LoRA / Adapter 高效微调</td><td>冻结主干、训练少量参数</td><td>LoRA (Hu et al., ICLR 2022)</td><td><span class="b ok">已验证</span>—本线全程使用 LoRA r=8</td></tr>
 <tr><td>RFT / Rejection Sampling FT</td><td>模型自采样→筛选正确→SFT</td><td>RFT (Yuan et al., NeurIPS 2023) · 本线 RFT2</td><td><span class="b ok">已验证</span>—Stage-1W RFT2 贡献 +15.6pp</td></tr>
 <tr><td>GRPO（可验证奖励 RL）</td><td>group 内相对优势→策略优化</td><td>DeepSeek-Math GRPO (Shao et al., arXiv:2402.03300, 2024)</td><td><span class="b warn">中</span>—本线 3 次均负，需破饱和</td></tr>
@@ -220,11 +220,11 @@ tr:nth-child(even){background:#f8f8fc}
 <tr><td>4</td><td>WaveDrom（JSON→SVG 时序图）</td><td>wavedrom.com — 经 cimi_search 检索确认</td><td>工具（已核）</td></tr>
 <tr><td>5</td><td>LLaVA: Visual Instruction Tuning</td><td>Liu et al., NeurIPS 2023</td><td>文献（已核）</td></tr>
 <tr><td>6</td><td>InstructBLIP</td><td>Dai et al., NeurIPS 2023</td><td>文献（已核）</td></tr>
-<tr><td>7</td><td>ChartQA</td><td>Masry et al., ACL 2022</td><td>文献（已核）</td></tr>
-<tr><td>8</td><td>PlotQA</td><td>Methani et al., WACV 2020</td><td>文献（已核）</td></tr>
-<tr><td>9</td><td>FigureQA</td><td>Kahou et al., NeurIPS 2018</td><td>文献（已核）</td></tr>
-<tr><td>10</td><td>ChartLlama</td><td>Han et al., arXiv:2311.16400, 2023</td><td>文献（已核）</td></tr>
-<tr><td>11</td><td>UniChart</td><td>Masry et al., EMNLP 2023</td><td>文献（已核）</td></tr>
+<tr><td>7</td><td>ChartQA</td><td>Masry et al., EACL 2022 Findings · arXiv:2203.10244</td><td>文献（已核）</td></tr>
+<tr><td>8</td><td>PlotQA</td><td>Methani et al., WACV 2022 · arXiv:2104.09910</td><td>文献（已核）</td></tr>
+<tr><td>9</td><td>FigureQA</td><td>Kahou et al., ICLR 2018 · arXiv:1710.07300</td><td>文献（已核）</td></tr>
+<tr><td>10</td><td>ChartLlama</td><td>Han et al., arXiv:2311.16483, 2023</td><td>文献（已核）</td></tr>
+<tr><td>11</td><td>UniChart</td><td>Masry et al., EMNLP 2023 · arXiv:2305.14761</td><td>文献（已核）</td></tr>
 <tr><td>12</td><td>MatCha</td><td>Liu et al., ACL 2023</td><td>文献（已核）</td></tr>
 <tr><td>13</td><td>LoRA</td><td>Hu et al., ICLR 2022</td><td>文献（已核）</td></tr>
 <tr><td>14</td><td>GRPO (DeepSeek-Math)</td><td>Shao et al., arXiv:2402.03300, 2024</td><td>文献（已核）</td></tr>
