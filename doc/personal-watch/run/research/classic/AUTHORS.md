@@ -6,7 +6,8 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
-> **当前计数（2026-11-30 06:0x · r305）**：作者 **473** 人（编号最大 **473**）· X 已核验 **181**（本轮 **+0**：三位新作者 Tomer Koren / Krzysztof Choromanski / Adrian Weller 的候选同名 X 均经 `og:title` / bio 核为**他人**〔`@tomerkoren` bio 为希伯来语句无机构、`@KChoromanski`=`Kmac`、`@kchoro`=`Daniel Villalobos`、`@adrianweller`=`24 followers · Adelaide`〕⇒ 记「未找到 X」，不猜、不计入）· 已发信 **207**（台账 #1–#207；本窗 **+1**：#207 Adrian Weller 英文〔正文 187 词〕；今日 **3/12**）· 实质回信 **9 封 / 8 位作者**（≈4.4%；IMAP 只读再核 INBOX **70**，较 r304 持平；无新实质回信、无新退信；退信 **9**）。本轮 **+3**：Tomer Koren（TAU，Shampoo 共同作者；无 A 级明文邮箱、候选 X 非本人 ⇒ 待跟踪）· Krzysztof Choromanski（Google DeepMind，Performers 一作；无 A 级明文邮箱、候选 X 非本人 ⇒ 待跟踪）· Adrian Weller（Cambridge，Performers 末位资深作者；A 级 `aw665@cam.ac.uk`〔工程系官方页明文〕；X 候选人非本人 ⇒ **已发信 #207**，英文）。
+> **当前计数（2026-11-30 09:0x · r306）**：作者 **476** 人（编号最大 **476**）· X 已核验 **181**（本轮 **+0** 计入双源核验：`@LiamFedus`〔`og:title`=`Liam Fedus (@LiamFedus) on X`、bio=`Building industrial-scale science at @periodiclabs`〕与 `@RobertoDessi`〔`og:title`=`Roberto Dessì (@RobertoDessi) on X`〕均**单源**、无本人主页外链二次核 ⇒ 记「可跟踪 / 待核」、**不计入已核验**；Jane Dwivedi-Yu 未找到 X，不猜）· 已发信 **208**（台账 #1–#208；本窗 **+1**：#208 Roberto Dessì 意英混排〔意语称谓一句 + 英文正文 194 词〕；今日 **4/12**）· 实质回信 **9 封 / 8 位作者**（≈4.3%；IMAP 只读再核 INBOX **70**，与 r305 持平；无新实质回信、无新退信；退信 **9**）。本轮 **+3**：William Fedus（Periodic Labs〔X bio〕，Switch Transformer 共同一作；B 级旧地址 `liamfedus@google.com`〔2022 PDF 单源、时效存疑 ⇒ 不发信〕；X `@LiamFedus` 单源待核 ⇒ 仅建档）· Jane Dwivedi-Yu（Meta AI Research，Toolformer 二作；无 A/B 级公开邮箱、主页未定位；X 未找到 ⇒ 仅建档）· Roberto Dessì（Not Diamond / 论文时 Meta AI + UPF，Toolformer 三作；A 级 `roberto.dessi11@gmail.com`〔本人主页 `200` / 17,441 B 明文〕；X `@RobertoDessi` 单源待核 ⇒ **已发信 #208**，意英混排）。
+> **当前计数（前一 · 2026-11-30 06:0x · r305）**：作者 **473** 人（编号最大 **473**）· X 已核验 **181**（本轮 **+0**：三位新作者 Tomer Koren / Krzysztof Choromanski / Adrian Weller 的候选同名 X 均经 `og:title` / bio 核为**他人**〔`@tomerkoren` bio 为希伯来语句无机构、`@KChoromanski`=`Kmac`、`@kchoro`=`Daniel Villalobos`、`@adrianweller`=`24 followers · Adelaide`〕⇒ 记「未找到 X」，不猜、不计入）· 已发信 **207**（台账 #1–#207；本窗 **+1**：#207 Adrian Weller 英文〔正文 187 词〕；今日 **3/12**）· 实质回信 **9 封 / 8 位作者**（≈4.4%；IMAP 只读再核 INBOX **70**，较 r304 持平；无新实质回信、无新退信；退信 **9**）。本轮 **+3**：Tomer Koren（TAU，Shampoo 共同作者；无 A 级明文邮箱、候选 X 非本人 ⇒ 待跟踪）· Krzysztof Choromanski（Google DeepMind，Performers 一作；无 A 级明文邮箱、候选 X 非本人 ⇒ 待跟踪）· Adrian Weller（Cambridge，Performers 末位资深作者；A 级 `aw665@cam.ac.uk`〔工程系官方页明文〕；X 候选人非本人 ⇒ **已发信 #207**，英文）。
 > **当前计数（上一轮 · 2026-11-30 03:0x · r304）**：作者 **470** 人（编号最大 **470**）· X 已核验 **181**（本轮 **+2**：`@SchmidhuberAI` 由 X 页 `og:title`＝`Jürgen Schmidhuber (@SchmidhuberAI) on X` + bio 含 `deepest learning` 二次核对；`@gizacard` 由 `og:title`＝`Gautier Izacard (@gizacard) on X` + bio `@MicrosoftAI` 二次核对；Oriol Vinyals `@OriolVinyalsML` 仅 `og:title` 单源、无 bio/主页二次核 ⇒ **待核、不计入**；Edouard Grave 未找到 X、不猜）· 已发信 **206**（台账 #1–#206；本窗 **+1**：#206 Jürgen Schmidhuber 德英混排〔英文正文 192 词〕；今日 **2/12**）· 实质回信 **9 封 / 8 位作者**（≈4.4%；IMAP 只读再核 INBOX **70**，较 r302 的 69 **+1** = 新实质回信 **#92 Kushagra Bainsla**〔`2611.23035`，`replies/2611.23035.md`；对方称我方邮件落垃圾箱 ⇒ 延迟约 10 天〕；退信 **9**）。本轮 **+3**：Oriol Vinyals（Google DeepMind，Pointer Networks 一作；邮箱未公开；X `@OriolVinyalsML` 单源待核 ⇒ 待跟踪）· Jürgen Schmidhuber（IDSIA，Highway Networks 资深作者；A 级 `juergen@idsia.ch`〔官方页明文〕；X `@SchmidhuberAI` 双源 ⇒ **已发信 #206**，德英混排）· Gautier Izacard（Microsoft AI，FiD 一作；无 A 级邮箱〔仅 2020 旧 fb.com〕；X `@gizacard` 双源 ⇒ 待跟踪）。
 > **当前计数（上一轮 · 2026-11-30 00:0x · r302）**：作者 **467** 人（编号最大 **467**）· X 已核验 **179**（本轮 **+1**：`@jiayq` 由 X 页 `og:title`＝`Yangqing Jia (@jiayq) / X` + bio＝`Founder & CEO at Intent Lab. Built caffe, ONNX, PyTorch 1.0. Formerly Google Brain / Meta / Alibaba / Lepton AI / NVIDIA.` 二次核对〔bio 明列 Caffe，与其 GoogLeNet 作者身份一致〕；Aviral Kumar 的 `@Aviral_kumar` 200 但 bio 无 CMU 对齐 ⇒ **不认定**；Xiangning Chen 未找到 X、不猜）· 已发信 **205**（台账 #1–#205；本窗 **+1**：#205 Aviral Kumar 英文信；今日 **1/12**）· 实质回信仍 **8 封 / 7 位作者**（≈3.9%；IMAP 只读再核 INBOX **69**，较 r301 的 71 少 2〔非本线操作〕；`SINCE 30-Nov` 0 封、无新实质回信、无新退信；退信 **9**）。本轮 **+3**：Aviral Kumar（CMU，CQL 一作；A 级 `aviralku@andrew.cmu.edu`〔本人主页 <https://aviralkumar2907.github.io/> `200` / 4,045 B `mailto:` 明文〕；X 未认定 ⇒ **已发信 #205**，英文）· Xiangning Chen（Lion 一作，论文时 Google / UCLA；B 级 `xiangning@cs.ucla.edu`〔Lion PDF 首页单源〕；X 未找到 ⇒ 仅建档）· Yangqing Jia 贾扬清（Intent Lab 创始人/CEO，GoogLeNet 作者；邮箱未公开；X `@jiayq` 双源 ⇒ 仅建档）。
 > **当前计数（上一轮 · 2026-11-29 21:0x · r301）**：作者 **464** 人（编号最大 **464**）· X 已核验 **178**（本轮 **+1**：`@DarioAmodei` 由 X 页 `og:title`＝`Dario Amodei (@DarioAmodei) on X` + bio＝`Anthropic CEO.` 二次核对；#463 / #464 未找到 X、不猜）
@@ -6634,3 +6635,42 @@
 | X 账号 | **未找到 X**（`x.com/adrianweller` 的 `og:title` 姓名一致但 bio = `24 followers · Adelaide, South Australia`，与剑桥教授不符 ⇒ 判他人、不登记、不猜） |
 | 状态 | **已发信**（#207，英文正文 **187 词**，2026-11-30 06:03:57；主题 = FAVOR+ 方差标度与低精度数值稳定性） |
 | 备注 | 语言=英文(判据=英国姓名 + 剑桥机构)。Performers / FAVOR+；对 pretrain 长上下文线性注意力与 harness 解码误差口径直接相关。 |
+
+### 474. William (Liam) Fedus
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | William (Liam) Fedus（英文姓名族属 ⇒ 英文信） |
+| 机构 | **Periodic Labs**（X bio 逐字 `Building industrial-scale science at @periodiclabs`，2026 当前；未臆造具体头衔）；论文时 **Google Brain / Google Research** |
+| 代表论文 | **Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity**（2021，B 轨 **#508**，arXiv `2101.03961`，**共同一作**；JMLR 2022） |
+| 邮箱 | **B 级旧地址** `liamfedus@google.com`（2022 PDF 首页单源；机构已变 ⇒ **时效存疑、不发信**；未取得 A 级现行明文，🚫 不臆造） |
+| 主页 | **未定位**（`williamfedus.github.io` → `404`；`williamfedus.com` / `fedus.ai` → `000`；🚫 不臆造） |
+| X 账号 | **`@LiamFedus`**（`x.com/liamfedus` `HTTP 200` / 191,925 B；`og:title`=`Liam Fedus (@LiamFedus) on X`，bio=`Building industrial-scale science at @periodiclabs`；⚠️ 无本人主页外链二次核 ⇒ **单源、待核**，不计入已核验） |
+| 状态 | **待跟踪**（B 级旧地址 + X 单源 ⇒ 仅建档，不发信） |
+| 备注 | 语言=英文(判据=英文姓名族属 + 美/英机构)。Switch Transformer 的 MoE 稀疏路由与万亿参数训练；对 pretrain 的「稠密 vs 稀疏」对照与 zhulong/harness 的成本口径直接相关。 |
+
+### 475. Jane Dwivedi-Yu
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jane Dwivedi-Yu（Dwivedi 南亚 + Yu 东亚，族属不单一 + 美国 Meta 机构 ⇒ 英文兜底） |
+| 机构 | **Meta AI Research**（论文时；未臆造当前头衔） |
+| 代表论文 | **Toolformer: Language Models Can Teach Themselves to Use Tools**（2023，B 轨 **#509**，arXiv `2302.04761`，**二作**；NeurIPS 2023） |
+| 邮箱 | **未公开**（未取得 A/B 级明文地址；🚫 不臆造） |
+| 主页 | **未定位**（候选 `janedwivedi.github.io` / `jane-dwivedi-yu.github.io` / CMU 页均 `404`；🚫 不臆造） |
+| X 账号 | **未找到 X**（候选 `@janedwivedi` / `@JaneDwivediYu` / `@janedwivediyu` / `@jdwivediyu` 均 `404`；不猜） |
+| 状态 | **待跟踪**（无公开 A 级邮箱、无确认 X ⇒ 仅建档） |
+| 备注 | 语言=英文(判据=姓名族属不单一〔Dwivedi / Yu〕+ 美国机构)。Toolformer 自监督工具调用与 API 调用过滤；对 harness 的「工具选择 / 参数 / 时机」判分与 posttrain 的调用数据构造直接相关。 |
+
+### 476. Roberto Dessì
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Roberto Dessì（意大利姓名族属〔重音符号 ì〕⇒ 意大利语称谓问候 + 英文正文） |
+| 机构 | **Not Diamond**（Research Scientist，Sep 2025–present，本人主页自述）；论文时 **Meta AI Research** / **Universitat Pompeu Fabra**（联合工业博士） |
+| 代表论文 | **Toolformer: Language Models Can Teach Themselves to Use Tools**（2023，B 轨 **#509**，arXiv `2302.04761`，**三作**；NeurIPS 2023） |
+| 邮箱 | **A 级** `roberto.dessi11@gmail.com`（本人主页 <https://robertodessi.github.io/> `HTTP 200` / 17,441 B，页内明文 `roberto.dessi11 [at] gmail [dot] com`；2026-11-30 09:0x 当场复核） |
+| 主页 | <https://robertodessi.github.io/>（`200` / 17,441 B；2026-11-30 09:0x） |
+| X 账号 | **`@RobertoDessi`**（`x.com/robertodessi` `HTTP 200` / 135,153 B；`og:title`=`Roberto Dessì (@RobertoDessi) on X`，姓名逐字；⚠️ 本人主页无 X 外链二次核 ⇒ **单源、待核**，不计入已核验） |
+| 状态 | **已发信**（#208，意大利语称谓一句 + 英文正文 **194 词**，2026-11-30 09:04:24；主题 = loss-reduction 保留准则、漏调/误调、调用组合） |
+| 备注 | 语言=意大利语(判据=意大利姓名族属 Dessì + 意大利 La Sapienza / Pompeu Fabra 经历；意大利语属「母语称谓 + 英文正文」清单，🚫 未因论文英文 / 现公司英文环境判纯英文)。Toolformer 自监督工具调用；对 posttrain 冷启动数据过滤与 harness 调用判分直接相关。 |
