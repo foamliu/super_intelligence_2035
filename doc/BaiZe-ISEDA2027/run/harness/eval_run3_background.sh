@@ -59,11 +59,53 @@ echo "=== eval_run3_background ALL DONE $(date '+%F %T') ===" | tee -a "$LOG"
 
 # Verify all 8 eval JSONs exist
 echo "=== Final verification ===" | tee -a "$LOG"
+ALL_OK=1
 for h in "${HARNESSES[@]}"; do
     EVAL_JSON="$HERE/reports/eval_doubao_pro_${h}_run3.json"
     if [ -f "$EVAL_JSON" ]; then
         echo "  $h: OK" | tee -a "$LOG"
     else
         echo "  $h: MISSING!" | tee -a "$LOG"
+        ALL_OK=0
     fi
 done
+
+# ── Generate 3-run summary report (Stage C #10) ──
+echo "" | tee -a "$LOG"
+echo "[$(date '+%T')] === Generating 3-run summary report ===" | tee -a "$LOG"
+HARNESS_DIR="$HERE/.."
+cd "$HARNESS_DIR"
+nice -n19 python3 gen_report_doubao_pro_8way_3run.py >> "$LOG" 2>&1
+RC=$?
+echo "[$(date '+%T')] gen_report_doubao_pro_8way_3run.py rc=$RC" | tee -a "$LOG"
+
+# ── Phase B persistence for r3: tarball predictions + sha256 ──
+echo "" | tee -a "$LOG"
+echo "[$(date '+%T')] === Phase B persistence: tarball r3 predictions ===" | tee -a "$LOG"
+PERSIST_DIR="/nas_train/app.e0031982/harness_work"
+mkdir -p "$PERSIST_DIR"
+PRED_DIR="$HERE/${PRED_SUBDIR}"
+TARBALL="$PERSIST_DIR/predictions_doubao_pro_run3.tar.gz"
+if [ -d "$PRED_DIR" ]; then
+    FILE_COUNT=$(ls "$PRED_DIR"/*.json 2>/dev/null | wc -l)
+    echo "[$(date '+%T')] r3 predictions: $FILE_COUNT files" | tee -a "$LOG"
+    cd "$HERE"
+    tar czf "$TARBALL" "$PRED_SUBDIR/" 2>>"$LOG"
+    RC=$?
+    if [ $RC -eq 0 ]; then
+        SHA=$(sha256sum "$TARBALL" | awk '{print $1}')
+        SIZE=$(du -h "$TARBALL" | cut -f1)
+        echo "[$(date '+%T')] tarball OK: $TARBALL ($SIZE, sha256=$SHA, $FILE_COUNT files)" | tee -a "$LOG"
+        # Record sha256 manifest
+        echo "$(date '+%F %T')  $TARBALL  sha256=$SHA  files=$FILE_COUNT  size=$SIZE" >> "$PERSIST_DIR/r3_persistence_manifest.txt"
+    else
+        echo "[$(date '+%T')] WARNING: tarball failed rc=$RC" | tee -a "$LOG"
+    fi
+else
+    echo "[$(date '+%T')] WARNING: PRED_DIR not found: $PRED_DIR" | tee -a "$LOG"
+fi
+
+# ── Record eval completion marker ──
+echo "" | tee -a "$LOG"
+echo "[$(date '+%T')] === eval_run3_background COMPLETE (all_eval_ok=$ALL_OK) ===" | tee -a "$LOG"
+echo "[$(date '+%T')] Next: loop wake will commit report+generator to git + verify four-checks" | tee -a "$LOG"
