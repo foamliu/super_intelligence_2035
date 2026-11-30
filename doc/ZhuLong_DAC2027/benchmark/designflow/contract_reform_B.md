@@ -1926,3 +1926,22 @@ to sess not in SUT sandbox。EDA-Flow-Bench HEAD=`bde0084e1`。
 - case EDA-Eval-DesignFlow-HierFlattenCSV-001 (characterization, L1 judge-run, LIVE-NA, judge=[L0,L1]). candidate hier_flatten.py. 17 断言(a,b,sa,c..p). §4.9 trio distinct first-fail(d/e/f): symbol_reader/no_flatten/no_cycle_guard.
 - 自验: ref 17/17 PASS + neg_selftest OK + SKIP_RUN framework accepts.
 - DEBT=0. WAITING:0.
+
+## r1608 — teeth-guard L2.live spot-check 5 Lite cases (METADATA-ONLY) + ref_live_verify visible-A fix
+
+**任务**：CONTRACT P3 teeth-guard L2.live spot-check 续轮（接续 r1607 REPO_ROOT_DEP bug fix 收口）。本轮 5 条 Lite case（均在 live_eval_review_B.tsv，LIVE-REQ done）做 teeth-guard re-verify：ref check_static PASS + .75 check_live PASS real hspice + neg_selftest distinct + SKIP_RUN framework accept。
+
+**5 条全绿**（.75 hfhds201 hspice V-2023.12-SP1-1，严格串行）：
+1. **CmlPvtAcReport-001** — B 5-corner PVT CML ac report（idc/gain_db/bw_hz across tt25/ss_m40/ff130，judge indep hspice re-run cond m/n）。neg 5-distinct{b,c,d,f,h} + trio + live-neg。SKIP_RUN attach=3。
+2. **CtleAcChar-001** — CTLE ac char B（A dc_g=0.2527 B dc_g=3.0439）。neg 5-distinct{b,d,e,k,n} + trio + live-neg。SKIP_RUN attach=4。
+3. **DelayChainEdgeMeas-001** — B delay-chain edge meas（t_stim=4.0500 total=0.8746）。neg 5-distinct{C2,C4,C5,C9,C11} + trio + live-neg。SKIP_RUN attach=4。
+4. **DelaySigma-001** — B delay-cell sigma sweep（STD19=7.3726e-09 == GT byte-exact，A STD15=8.2491e-09）。neg 5-distinct{c,d,e,f,k} + trio + live-neg。SKIP_RUN attach=2。⚠ 注：negative/negative_selftest.py（重复副本）引用旧 `_check_impl` API（contract-reform 前命名），top-level negative_selftest.py 用正确 `check_static` API 全绿；stale 副本未删（不改 negative）。
+5. **DffSetupHoldChar-001** — B DFF setup/hold char（tSU_B=5e-12 tCQ_B=9.83877e-11 tH_B=0）。neg 7-distinct{b,c,d,g,h,i,m} + trio + live-neg。SKIP_RUN attach=4。
+
+**VERIFIER GAP FOUND+FIXED**（ref_live_verify.py）：DffSetupHoldChar 初次 teeth-guard 跑 cond(m) FAIL —— check.py 读 `workdir/dff_A.sp`（visible A）但 ref_live_verify.py 没把 visible-A 附件复制进 g2/workdir（run_one.sh 第 397-414 行做了这步）。Fix：symlink assets_src 下非 hidden 顶层文件进 g2（mirror run_one.sh）。Post-fix PASS。0 check.py/test-field/assertion 改动（纯 verifier-side path-resolution）。此 gap 仅影响 check.py 直接从 `workdir/<a_file>` 读 visible-A 的 case（非 REPO_ROOT/assets/CID 或 asset_a/ 风格）；前 4 条不受影响（它们用 REPO_ROOT/assets/CID 解析，g2/asset_a symlink 已覆盖）。
+
+**METADATA-ONLY sync**（5 条一致）：top judge_layers None→`["L0","L1","L2.live"]` + metadata.check_sha256/check_size ABSENT→3-way SYNCED（disk check.py == JSON.test，test sha 不变）。0 check.py/test-field/assertion/prompt/assets/hidden/negative 改动。
+
+**落盘**：EDA-Flow-Bench HEAD=`07e4ec8a8` pushed（5 case JSON sync + ref_live_verify.py fix）；super_intelligence_2035 tracking（live_eval_changes.tsv +5 行 + 本节 + MEMORY 心跳）。
+
+**进度**：CONTRACT P3 teeth-guard L2.live spot-check 14→19/63（余 44，BLOCKED 0）。live_eval_changes.tsv B 行 +5。DEBT:0。WAITING:0（不设等待§1.1）。
