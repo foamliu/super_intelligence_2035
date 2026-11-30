@@ -3737,3 +3737,66 @@ Let[0m[2m me trim the oldest[0m[2m heartbeats.[0m[2m I should keep the[0m[2m mos
   last_push_stamp=1795914068
 === DONE 307 | 2026-11-30 19:43:11 ===
 ```
+
+---
+
+## RUN_ID 308 · 2026-11-30 19:44:15 · host=`whag0pgpuap12` · exit=0
+
+**命令**
+```bash
+set -u
+echo "[0] host=$(hostname) date=$(date '+%F %T')"
+[ "$(hostname -I 2>/dev/null | grep -c '10.239.2.29')" -eq 0 ] && { echo "not-.29 skip"; echo "=== DONE 308 (skip) ==="; exit 0; }
+LOOPPID=299357
+V=3158838
+L=/tmp/baize_harness_loop.log
+ok=1
+echo "== A. 闸门（只打布尔）=="
+kill -0 $V 2>/dev/null && echo "  alive=1" || { echo "  alive=0"; ok=0; }
+[ -r /proc/$V/cmdline ] && echo "  cmdline_readable=1" || { echo "  cmdline_readable=0"; ok=0; }
+clen=$(tr '\0' '\n' < /proc/$V/cmdline 2>/dev/null | wc -c)
+has_cline=$(tr '\0' ' ' < /proc/$V/cmdline 2>/dev/null | grep -c '^cline\| cline')
+has_model=$(tr '\0' '\n' < /proc/$V/cmdline 2>/dev/null | grep -cx -- 'glm-5.2')
+pp=$(ps -o ppid= -p $V 2>/dev/null | tr -d ' ')
+ets=$(ps -o etimes= -p $V 2>/dev/null | tr -d ' ')
+cw=$(readlink /proc/$V/cwd 2>/dev/null | grep -c 'BaiZe-ISEDA2027/run')
+lc=$(tr '\0' ' ' < /proc/$LOOPPID/cmdline 2>/dev/null | grep -c 'baize_harness_loop.sh')
+echo "  cmd_bytes=$clen has_cline=$has_cline has_model_flag=$has_model ppid_ok=$([ "$pp" = "$LOOPPID" ] && echo 1 || echo 0) etimes=${ets}s etimes_ok=$([ "${ets:-0}" -gt 36000 ] && echo 1 || echo 0) cwd_ok=$cw loop_is_harness=$lc"
+[ "$has_cline" -ge 1 ] || ok=0
+[ "$has_model" -ge 1 ] || ok=0
+[ "$pp" = "$LOOPPID" ] || ok=0
+[ "${ets:-0}" -gt 36000 ] 2>/dev/null || ok=0
+[ "$cw" -ge 1 ] || ok=0
+[ "$lc" -ge 1 ] || ok=0
+echo "  gate_all_pass=$ok"
+if [ "$ok" -ne 1 ]; then
+  echo "  === BLOCKED: gate 未全过，未 kill ==="
+  ps -eo pid,ppid,etimes,stat,comm | grep -w cline | grep -v grep
+  echo "=== DONE 308 (BLOCKED) ==="
+  exit 0
+fi
+echo "== B. kill -9 $V =="
+kill -9 $V; echo "  kill_rc=$?"
+sleep 6
+kill -0 $V 2>/dev/null && echo "  victim_alive=1 ❌" || echo "  victim_alive=0 ✅"
+kill -0 $LOOPPID 2>/dev/null && echo "  loop_alive=1 ✅" || echo "  loop_alive=0 ❌"
+echo "== C. 等 75s 看 loop 是否起新一轮 =="
+sleep 75
+kill -0 $LOOPPID 2>/dev/null && echo "  loop_alive_after=1" || echo "  loop_alive_after=0"
+echo "  --- 当前 cline 进程（pid/ppid/etimes/stat）---"
+ps -eo pid,ppid,etimes,stat,comm | grep -w cline | grep -v grep | head -4
+echo "  --- 日志 ---"
+ls -l --time-style=+%F_%T "$L" 2>/dev/null | awk '{print "  mtime="$6" "$7" size="$5"}'
+echo "  --- 最后 2 条 wake（应出现晚于 09:02:08 的新行）---"
+grep -aE '\[loop\].*wake up' "$L" 2>/dev/null | tail -2 | cut -c1-70
+echo "  --- 最后 2 条 push 头 ---"
+grep -aE '\[push\]' "$L" 2>/dev/null | tail -2 | cut -c1-70
+echo "=== DONE 308 | $(date '+%F %T') ==="
+```
+
+**输出**
+```
+[0] host=whag0pgpuap12 date=2026-11-30 19:44:15
+not-.29 skip
+=== DONE 308 (skip) ===
+```
