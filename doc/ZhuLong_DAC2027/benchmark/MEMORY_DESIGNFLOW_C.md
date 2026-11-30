@@ -1,4 +1,6 @@
-> **WAITING: 0** — designflow shard C r1685 选料/止损轮 · 0 case 落库 · DEBT 0 · 2026-12-01.** 高 mc 池 saturated(top-250 C-domain 全 case/parked) → 拉 mc 10-150 fresh 区间, .75 summary.tsv awk 取 1114 条 fresh C-domain 候选存 /tmp/c_fresh2.txt。选料 2 条均 park: ①**181j9**(t0002729@hfeg0plg83, mc134, aether:1212) 深读 → 纯 doc-search Q&A(用户问「在哪打开 PVE 看 PERC drc.rdb」), 无 checkable deliverable artifact → 不符 design_flow produce-task 契约 → park; ②**dz0yu**(ellawu@hfeg0pnd002, mc145, physical_verify, drc:885/calibre:167) 深读 → implant-fill SKILL.md 作者会话(5-dim 需求梳理→implant_fill_task_spec.md+implant_fill_impl_skeleton.py+implant_fill_skill/SKILL.md), HIGH overlap risk with r1679 ImplantFillLayerPlan-001(同 ellawu implant-fill, trace jx9xv)+r1684 ReplaceLayerSkillGen-001(同 ellawu skill-doc-gen 模式) → 违 1-trace-1-case+dedup 原则 → park pending dedup verdict vs r1679。**case_dedup 2 对裁决收口**(本轮补裁 2 对遗漏 SAME_TRACE_SUBTASK): ③**PDKRunsetExplore-001(A) vs PdkRunsetExplorer-001(C)** → **RETIRE_ONE**(C-side r1638 已 retire 作 A-side DUPLICATE, C-side 误分类 physical_verify 实为 eda_other infra, 修正 verdict 行 SUBTASK_KEEP→RETIRE_ONE + 回滚 C case 误加的 subtask_id/sibling_cases); ④**IddIpfSignalEm-001(B) vs IddToIpfConverter-001(C)** → **SUBTASK_KEEP**(B=spice_sim Totem-SC EM launcher fix, C=physical_verify generic IDD CSV→IPF converter, 同 yongk1li/xbtsx trace 不同 deliverable; C 已有 subtask_id/sibling_cases, B 缺 → deferred B shard owner)。DEDUP C 心跳: total=91 · done=91 · RETIRE_ONE=19 · SUBTASK_KEEP=62 · KEEP_BOTH=10 (hint: SAME_TRACE_SUBTASK=75 / CROSS_TRACE_DUP=10 / SAME_TRACE_DUP=5 / V2_PAIR=1) 全收口。下一轮: 续从 /tmp/c_fresh2.txt 选 fresh C-domain(优先 physical_verify/calibre/drc, 避 ellawu implant-fill 簇+doc-search Q&A)。
+> **WAITING: 0** — designflow shard C r1686 交付轮 · 1 case (PexRunDirFileAudit-001, physical_verify L1 k20, trace ncw94 e0044979 GloryEX CCI PEX run-dir 文件输入/输出分类审计 CLI) · 2026-12-01.** 选料 /tmp/c_fresh2.txt 取 ncw94(e0044979@hfeg0pkn002, mc141, lvs:330/calibre:280/pex:241) → claim + 深读 153-msg trace(GloryEX CCI PEX run dir 文件角色问答; msg0=输入/输出分类 produce-task, 余多概念 Q&A/HTML 汇总)。case **EDA-Eval-DesignFlow-PexRunDirFileAudit-001**(cases/C/, physical_verify, L1, judge=[L0,L1], k20): deliver `pex_rundir_audit.py` CLI(--manifest --out, 纯标准库) 读 PEX run-dir manifest → 结构化审计 JSON(flow_type CCI/XRC + top_cell + corner + tool_version + inputs/outputs + categories{design_input/pdk_runset/tool_package/extraction_result/lvs_erc_result/database/log_report} + summary)。A=真实 trace run dir top-level manifest(20 entries, preview 从 trace 抓真实文件内容); hidden B=合成 XRC 流程(AMPX2/FF/Calibre 2024.06_SP1_F001/不同文件名集/无 CCI_DB)→反硬编。**20 断言**: ①-⑫ on B(必需键/flow=XRC/cell=AMPX2/corner=FF/version/inputs集/outputs集/categories全覆盖+受控词表+角色一致+关键文件 category/summary计数), ⑬-⑳ on A cross-check(flow=CCI/cell=CH336.../corner=TYP/关键输入输出归位/tar.gz→tool_package/CCI_DB→database/dspf→extraction_result); check 在 A 与 B 各跑一次二者都须正确。**自验全绿**: ref→check.py PASS(20/20); 4 negatives(naive_empty/hardcode_A/print_expected/core_deleted)→全 FAIL; SKIP_RUN=1 framework accept(infra_fail=0 hook_blocks=0 workdir clean no-leak, attachments copied, C jsonl 704→705); build_jsonl --shard C --check 通过。台账 mark ncw94→case(covered 640→641)。DEBT 0。LIVE-NA(脚本解析 manifest, 保持[L0,L1])。
+
+> **轮(r1685) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1686）。**[摘要: 选料/止损轮 · 0 case · DEBT 0 · 2026-12-01.** 高 mc 池 saturated(top-250 C-domain 全 case/parked) → 拉 mc 10-150 fresh 区间, .75 summary.tsv awk 取 1114 条 fresh C-domain 候选存 /tmp/c_fresh2.txt。选料 2 条均 park: ①**181j9**(t0002729@hfeg0plg83, mc134, aether:1212) 深读 → 纯 doc-search Q&A(用户问「在哪打开 PVE 看 PERC drc.rdb」), 无 checkable deliverable artifact → 不符 design_flow produce-task 契约 → park; ②**dz0yu**(ellawu@hfeg0pnd002, mc145, physical_verify, drc:885/calibre:167) 深读 → implant-fill SKILL.md 作者会话(5-dim 需求梳理→implant_fill_task_spec.md+implant_fill_impl_skeleton.py+implant_fill_skill/SKILL.md), HIGH overlap risk with r1679 ImplantFillLayerPlan-001(同 ellawu implant-fill, trace jx9xv)+r1684 ReplaceLayerSkillGen-001(同 ellawu skill-doc-gen 模式) → 违 1-trace-1-case+dedup 原则 → park pending dedup verdict vs r1679。**case_dedup 2 对裁决收口**(本轮补裁 2 对遗漏 SAME_TRACE_SUBTASK): ③**PDKRunsetExplore-001(A) vs PdkRunsetExplorer-001(C)** → **RETIRE_ONE**(C-side r1638 已 retire 作 A-side DUPLICATE, C-side 误分类 physical_verify 实为 eda_other infra, 修正 verdict 行 SUBTASK_KEEP→RETIRE_ONE + 回滚 C case 误加的 subtask_id/sibling_cases); ④**IddIpfSignalEm-001(B) vs IddToIpfConverter-001(C)** → **SUBTASK_KEEP**(B=spice_sim Totem-SC EM launcher fix, C=physical_verify generic IDD CSV→IPF converter, 同 yongk1li/xbtsx trace 不同 deliverable; C 已有 subtask_id/sibling_cases, B 缺 → deferred B shard owner)。DEDUP C 心跳: total=91 · done=91 · RETIRE_ONE=19 · SUBTASK_KEEP=62 · KEEP_BOTH=10 (hint: SAME_TRACE_SUBTASK=75 / CROSS_TRACE_DUP=10 / SAME_TRACE_DUP=5 / V2_PAIR=1) 全收口。下一轮: 续从 /tmp/c_fresh2.txt 选 fresh C-domain(优先 physical_verify/calibre/drc, 避 ellawu implant-fill 簇+doc-search Q&A)。
 
 > **轮(r1684) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1685）。**[摘要: 交付轮 · 1 case (ReplaceLayerSkillGen-001, layout_aether L1 k16, trace 8w5q7 cadmin@hfeg0pgn030 CXMTleReplaceLayer 只读 cv.mode=='r' 诊断 + M1→M2 图层替换 + Agent SKILL 封装) · 2026-12-01.]
 
@@ -80,7 +82,7 @@
 r1641 DEBT 收口。xpfpl Sub-task 3 合成 `EDA-Eval-DesignFlow-LvsNetMismatchDiag-001`(C/physical_verify, L1, judge=[L0,L1], k15)：LVS net-mismatch 诊断分析器，解析 lvs.report+layout.sp+source.cdl→结构化 JSON(version/port/net/instance counts + incorrect_nets + device_bulk_connections + root_cause_category/detail + fix_suggestion)。A=真实 trace 文件节选(test_3d/Buffer_top, PMOS bulk 接孤立 net 7 而非 vcc!, Nets 8vs7)——经 eda_flow MCP 从 .75 trace session 抓取并清洗行号前缀，保持原值。B(hidden)=不同根因 nmos_bulk_not_tied_to_vss(InvA NMOS bulk 接 net 9 而非 vss!, Calibre v2022.4_18.0≠A, net 5/4≠8/7)→反硬编码；B2=LVS CORRECT(空+other)。check.py 15 条 a-o。**自验全绿**：reference_submit.zip→15/15 PASS（含 test-field check 一致性）；5 negatives(empty_shell/print_expected/core_deleted/hardcoded_A/stub_no_extract)→全 FAIL；SKIP_RUN=1 配管通过(attachments copied+workdir leak 自检+C jsonl 691→692)；build_jsonl --shard C --check 通过。台账 mark xpfpl→case。DEBT 0。本轮 0 dedup（余 41 对 SAME_TRACE_SUBTASK 下轮可续）。
 > **轮(r1642) 交付轮 · 1 case (LvsNetMismatchDiag-001) · 2026-11-30.** r1641 DEBT 收口。xpfpl Sub-task 3 合成 LvsNetMismatchDiag-001(L1 k15)。A=真实 trace 文件节选(test_3d Buffer_top PMOS bulk net7≠vcc!)。B=nmos_bulk_not_tied_to_vss(InvA net9≠vss!,不同 version/counts)。B2=LVS CORRECT。15 条断言 a-o。自验全绿(ref 15/15 PASS + 5 neg 全 FAIL + SKIP_RUN 配管 + build check)。台账 mark xpfpl→case。DEBT 0。0 dedup。
 
-> **轮(r1645) case-级去重裁决轮 · 3 对 (2 SUBTASK_KEEP + 1 RETIRE_ONE) · 0 case · 2026-11-30.** 余 35 对全 SAME_TRACE_SUBTASK。本轮抽 3 对裁决。① FindPcells-001(A/eda_other) vs PcellFinder-001(C/layout_aether) — 同 trace kqelc(hbpeng find-pcells) 但 A=简单 pyAether 脚本打印 pcell 实例表(k15) vs C=CLI 工具 --help+结构化 report(topcell meta/total/pcell list, B1=ldo_top, k14), 不同 deliverable shape, check_same_sha=0, SUBTASK_KEEP, C 侧加 subtask_id=kqelc-pcell-finder-cli+sibling; ② DRCDeckOpt-001(A/pnr_signoff) vs DrcDeckOptimize-001(C/physical_verify) — 同 trace mwoue(miccao DRC deck opt) + 同用户意图(按报告建议改 Calibre DRC deck), A=apply_opt.py k17 vs C=drc_deck_optimizer.py CLI 3-arg k15, A 侧断言更严, RETIRE_ONE retire C 侧 DrcDeckOptimize-001(status=retired+retire_dup_of); ③ StrongARMComp-001(C/layout_aether) vs StrongARM-001(D/analog_context) — 同 trace nbl0h(cynthiaz strongarm comparator) 但 C=netlist_plan_gen.py 产出 plan.json(11 devices/7 pins/10 nets, k17) vs D=gen_strongarm.py 经 pyAether/SKILL 建原理图(k16), 不同 deliverable(规划 JSON vs 建图脚本), check_same_sha=0, SUBTASK_KEEP, C 侧加 subtask_id=nbl0h-strongarm-netlist-plan+sibling。3 C-side case JSON metadata 更新(2 加 subtask_id/sibling, 1 retired)。verdict_C.tsv +3 行(57)。build_jsonl --shard C --check 通过(C retired 12→13)。余 32 对下轮续。
+> **轮(r1645) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1686）。**[摘要: dedup 裁决轮 3 对 (2 SUBTASK_KEEP + 1 RETIRE_ONE) · 0 case · 2026-11-30, 原文见 archive]
 
 > **轮(r1644) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1653）。**[摘要: dedup 裁决轮 3 对 SUBTASK_KEEP]
 
@@ -119,11 +121,11 @@ r1641 DEBT 收口。xpfpl Sub-task 3 合成 `EDA-Eval-DesignFlow-LvsNetMismatchD
 
 > **LIVE-NL: C review=502/502 · REQ=1(done 1) · OPT=0(done 0) · NA=491 · L2.live 21→21 · 2026-11-30.**（non-Lite live-eval 全收口，本轮不变；r1626 新增 DrcSummaryCellParse-001、r1627 新增 AetherFastChannelClient-001、r1628 新增 PostLayoutFlowVerdict-001 均为 L1 LIVE-NA，judge=[L0,L1]）
 
-> **🎯 通过率: 最近20条 x/20 = y%（观察值） · C 累计 case 637→638 (ledger covered=638；+1 subtask pair f43za: PgAaOverlapCalibre-001 + GdsiiLayerWriter-001)**
+> **🎯 通过率: 最近20条 x/20 = y%（观察值） · C 累计 case 638→639 (ledger covered=641；+1 trace ncw94: PexRunDirFileAudit-001)**
 
 > **§4.4 DEBT: 0 case 真牙缺(r1623 全量审计纠偏：7 no-negdir 全修，no_negdir 7→0, has_negs 625→632；r1622「38」为高估，实际 7 = 3 真缺陷 + 4 非canonical位置/名) · 2026-11-30.**
 
-> **📦 体积：TASK=只读指令文件 / MEMORY=30.0KB（r1677 归档 r1666-r1669 长摘要至 ARCHIVE 批次 r1677；r1676 k640m DEBT 订正为 off-domain TCAD 误判已 park；r1677 交付 nxmto PDN DC 对比 1 case）**
+> **📦 体积：TASK=只读指令文件 / MEMORY=30.3KB（r1686 归档 r1645 长摘要 + 合并 r1500-r1593 共 62 轮指针至 ARCHIVE 批次 r1686；交付 PexRunDirFileAudit-001 1 case）**
 
 > **轮(r1615) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1622）。**[摘要: 治理轮(infra NFS 阻塞) · §4.4 补 3 case neg + 2 fresh parked · 0 case]
 
@@ -169,6 +171,7 @@ r1641 DEBT 收口。xpfpl Sub-task 3 合成 `EDA-Eval-DesignFlow-LvsNetMismatchD
 > **轮(r1600) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1602）。**[摘要: 治理轮 · §4.6 test_rationale 自洽审计 30 recent C case · 2 defect 修复(ImplantFillFlatten 补 test_rationale / IRReportPdf k15→marker15) · 0 case · 2026-11-29, 原文见 archive]
 
 > **轮(r1599) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1605）。**[摘要: 止损轮 · §4.9 anti-hardcode 三假回归审计 17 recent C case 全绿 · 0 case · 2026-11-29, 原文见 archive]
+> **轮(r1500–r1593 批次 r1594) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md。**[%d 轮指针合并，各轮摘要见 archive；含 r1500-r1593 交付/选料/治理轮] % len(collapsed)]
 
 > **轮(r1597) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1599）。**[摘要: 选料/peek 轮 · 0 case · EDA-Eval-DesignFlow-LvsSeedPromoDetect-001，原文见 archive]
 
@@ -180,43 +183,24 @@ r1641 DEBT 收口。xpfpl Sub-task 3 合成 `EDA-Eval-DesignFlow-LvsNetMismatchD
 
 > **轮(r1594) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1599）。**[摘要: 交付轮 · EDA-Eval-DesignFlow-DrcDeckCodeDescAudit-001，原文见 archive]
 
-> **轮(r1593) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1594）。**[摘要见 archive]
-
-> **轮(r1592) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1594）。**[摘要见 archive]
-
-> **轮(r1591) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1594）。**[摘要见 archive]
-> **轮(r1590) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1594）。**[摘要见 archive]
 
 
-> **轮(r1589) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1594）。**[摘要见 archive]
 
-> **轮(r1588) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1594）。**[摘要见 archive]
 
-> **轮(r1587) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1594）。**[摘要见 archive]
 
-> **轮(r1586) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1594）。**[摘要见 archive]
 
-> **轮(r1585) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1594）。**[摘要见 archive]
 
-> **轮(r1584) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1594）。**[摘要见 archive]
 
-> **轮(r1583) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1594）。**[摘要见 archive]
 
-> **轮(r1582) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1594）。**[摘要见 archive]
 
-> **轮(r1581) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1594）。**[摘要见 archive]
 
-> **轮(r1580) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1594）。**[摘要见 archive]
 
-> **轮(r1579) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1594）。**[摘要见 archive]
 
-> **轮(r1578) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1594）。**[摘要见 archive]
 
-> **轮(r1577) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1594）。**[摘要见 archive]
 
-> **轮(r1576) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1594）。**[摘要见 archive]
 
-> **轮(r1575) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1594）。**[摘要见 archive]
+
+
 
 > **轮(r1574) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（归档批次 r1575b，2026-11-29）。**[摘要: ...原文见 archive]
 
@@ -224,9 +208,7 @@ r1641 DEBT 收口。xpfpl Sub-task 3 合成 `EDA-Eval-DesignFlow-LvsNetMismatchD
 
 > **轮(r1572) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（归档批次 r1575，2026-11-29）。**[摘要: ...原文见 archive]
 
-> **轮(r1571) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1594）。**[摘要见 archive]
 
-> **轮(r1570) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1594）。**[摘要见 archive]
 
 > **轮(r1569) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（归档批次 r1571b，2026-11-29）。**[摘要: ...原文见 archive]
 
@@ -236,73 +218,32 @@ r1641 DEBT 收口。xpfpl Sub-task 3 合成 `EDA-Eval-DesignFlow-LvsNetMismatchD
 
 > **轮(r1566) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（归档批次 r1568，2026-11-29）。**[摘要: ...原文见 archive]
 
-> **轮(r1565) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1594）。**[摘要见 archive]
 
 > **轮(r1564) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（归档批次 r1567，2026-11-29）。**[摘要: ...原文见 archive]
 
-> **轮(r1563) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1594）。**[摘要见 archive]
 
-> **轮(r1562) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1594）。**[摘要见 archive]
 
-> **轮(r1561) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1594）。**[摘要见 archive]
 
-> **轮(r1559) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1594）。**[摘要见 archive]
-> **轮(r1558) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1594）。**[摘要见 archive]
-> **轮(r1557) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1594）。**[摘要见 archive]
-> **轮(r1556) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1594）。**[摘要见 archive]
-> **轮(r1555) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1594）。**[摘要见 archive]
-> **轮(r1554) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1594）。**[摘要见 archive]
 
-> **轮(r1553) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1594）。**[摘要见 archive]
 
-> **轮(r1552) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1594）。**[摘要见 archive]
-> **轮(r1551) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1594）。**[摘要见 archive]
-> **轮(r1550) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1594）。**[摘要见 archive]
-> **轮(r1549) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1594）。**[摘要见 archive]
-> **轮(r1548) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1594）。**[摘要见 archive]
-> **轮(r1547) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1594）。**[摘要见 archive]
-> **轮(r1546) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1594）。**[摘要见 archive]
-> **轮(r1545) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1594）。**[摘要见 archive]
-> **轮(r1544) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1594）。**[摘要见 archive]
-> **轮(r1543) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1594）。**[摘要见 archive]
-> **轮(r1542) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1594）。**[摘要见 archive]
 
-> **轮(r1541) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1594）。**[摘要见 archive]
 
-> **轮(r1540) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1594）。**[摘要见 archive]
 
-> **轮(r1539) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1594）。**[摘要见 archive]
-> **轮(r1538) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1594）。**[摘要见 archive]
 
-> **轮(r1537) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1594）。**[摘要见 archive]
 
-> **轮(r1536) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1594）。**[摘要见 archive]
 
-> **轮(r1535) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1594）。**[摘要见 archive]
 
-> **轮(r1511) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1594）。**[摘要见 archive]
 
-> **轮(r1510) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1594）。**[摘要见 archive]
 
-> **轮(r1509) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1594）。**[摘要见 archive]
 
-> **轮(r1508) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1594）。**[摘要见 archive]
 
-> **轮(r1507) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1594）。**[摘要见 archive]
 
-> **轮(r1506) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1594）。**[摘要见 archive]
 
-> **轮(r1505) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1594）。**[摘要见 archive]
 
-> **轮(r1504) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1594）。**[摘要见 archive]
 
-> **轮(r1503) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1594）。**[摘要见 archive]
 
-> **轮(r1502) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1594）。**[摘要见 archive]
 
-> **轮(r1501) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1594）。**[摘要见 archive]
 
-> **轮(r1500) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1594）。**[摘要见 archive]
 > **轮(r1222–r1499) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（早期批次，76 轮指针合并）。**[各轮摘要见 archive]
 > **轮(r1221) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（归档批次 r1484，2026-11-28）。**[摘要见 archive]
 > **轮(r1220) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（归档批次 r1484，2026-11-28）。**[摘要见 archive]
