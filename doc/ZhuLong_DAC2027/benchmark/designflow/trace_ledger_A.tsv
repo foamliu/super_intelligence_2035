@@ -986,3 +986,4 @@ lsl0c	meng1l	hfeg0pkn005	88	digital	parked		2026-11-30 22:42	r1800 pivot: pure-a
 1795583568748_l0p7x.messages.json	gracew	hfeg0pkn004	114	verification	case	EDA-Eval-DesignFlow-CompWrmskcpAdd-001	2026-12-01 02:09	
 1795496333773_aigaa.messages.json	e0043890	hfeg0plg76	49	digital	case	EDA-Eval-DesignFlow-GenDesignListFeatAdd-001	2026-12-01 02:37	
 1795585674865_ve6o0.messages.json	e03101	hfeg0plg96	84	verification	case	EDA-Eval-DesignFlow-WowHybridBindFix-001	2026-12-01 03:01	
+1795510463895_kpi05	eva1li	hfeg0pkn003	43	digital	parked		2026-12-01 03:54	DEBT r1811: 194-msg multi-topic consulting (ODECC table + nACU). ODECC-table subtask深读完成 (deepread kpi05_odecc_table.md). 合成需从 .75 KG mode_registers.yaml 抽 ECS/ODECC MR 子集作 A/B + check(8断言)+negative. 让位 time budget, 下轮交付.
