@@ -3870,3 +3870,47 @@ echo "=== DONE 308 | $(date '+%F %T') ==="
 3449130       1  511269 Ssl  cline-checkpoin
 === DONE 308 (BLOCKED) ===
 ```
+
+---
+
+## RUN_ID 309 · 2026-11-30 19:45:21 · host=`whag0pgpuap12` · exit=0
+
+**命令**
+```bash
+set -u
+echo "[0] host=$(hostname) date=$(date '+%F %T')"
+[ "$(hostname -I 2>/dev/null | grep -c '10.239.2.29')" -eq 0 ] && { echo "not-.29 skip"; exit 0; }
+LOOPPID=299357; V=3158838; L=/tmp/baize_harness_loop.log; ok=1
+kill -0 $V 2>/dev/null || { echo "victim 已不存在，无需 kill"; exit 0; }
+pp=$(ps -o ppid= -p $V | tr -d ' '); ets=$(ps -o etimes= -p $V | tr -d ' ')
+cw=$(readlink /proc/$V/cwd | grep -c 'super_intelligence_2035')
+hm=$(tr '\0' '\n' < /proc/$V/cmdline | grep -cx 'glm-5.2')
+hc=$(tr '\0' ' ' < /proc/$V/cmdline | grep -c '^cline')
+lc=$(tr '\0' ' ' < /proc/$LOOPPID/cmdline | grep -c 'baize_harness_loop.sh')
+echo "gate: ppid=$pp etimes=${ets}s cwd_ok=$cw model_flag=$hm cmd_is_cline=$hc loop_is_harness=$lc"
+[ "$pp" = "$LOOPPID" ] || ok=0
+[ "${ets:-0}" -gt 36000 ] 2>/dev/null || ok=0
+[ "$cw" -ge 1 ] || ok=0
+[ "$hm" -ge 1 ] || ok=0
+[ "$hc" -ge 1 ] || ok=0
+[ "$lc" -ge 1 ] || ok=0
+echo "gate_all_pass=$ok"
+[ "$ok" -eq 1 ] || { echo "BLOCKED: 闸门未过，未 kill"; exit 0; }
+kill -9 $V; echo "kill_rc=$?"
+sleep 6
+kill -0 $V 2>/dev/null && echo "victim_alive=1 FAIL" || echo "victim_alive=0 OK"
+kill -0 $LOOPPID 2>/dev/null && echo "loop_alive=1 OK" || echo "loop_alive=0 FAIL"
+echo "== 等 75s 看是否起新一轮 =="
+sleep 75
+ps -eo pid,ppid,etimes,stat,comm | grep -w cline | grep -v grep | head -4
+ls -l --time-style=+%F_%T "$L" 2>/dev/null | awk '{print "log_mtime="$6" "$7" size="$5}'
+echo "-- 最后 2 条 wake --"; grep -aE '\[loop\].*wake up' "$L" 2>/dev/null | tail -2 | cut -c1-70
+echo "-- 最后 2 条 push --"; grep -aE '\[push\]' "$L" 2>/dev/null | tail -2 | cut -c1-70
+echo "=== DONE 309 | $(date '+%F %T') ==="
+```
+
+**输出**
+```
+[0] host=whag0pgpuap12 date=2026-11-30 19:45:21
+not-.29 skip
+```
