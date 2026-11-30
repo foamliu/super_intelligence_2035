@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-11-30 15:0x · r308）**：作者 **482** 人（编号最大 **482**）· X 已核验 **183**（本轮 **+1**：`@NandoDF` 由本人牛津官方页 <https://www.cs.ox.ac.uk/people/nando.defreitas/> `200` / 35,586 B 外链 `twitter.com/NandoDF` + 代理抓 `x.com/NandoDF` `200` / 205,566 B，`og:title`=`Nando de Freitas (@NandoDF) on X`、bio 含 `I seek to understand intelligence & agency...` ⇒ 双源；Ziyu Wang 的 `@ziyuwang` 仅 `og:title` + 泛化 bio `ML before it's called AI.`、无本人主页外链二次核 ⇒ **单源、不认定**；Xueguang Ma 未找到 X，不猜）· 已发信 **211**（台账 #1–#211；本窗 **+2**：#210 Chelsea Finn 英文〔正文 184 词〕· #211 Wenhu Chen 中文〔正文 262 汉字；⚠️ 同作者此前 #79 已发 MMMU，按最严「同一作者 ≤1」口径属重复触顶，自查如实登记，后续同作者停发〕；今日 **7/12**）· 实质回信 **9 封 / 8 位作者**（≈4.3%；IMAP 只读再核 INBOX **73**，较 r307 的 71 **+2** = Clico 推广 / Facebook 动态〔均非学术回信〕；`SINCE 30-Nov` 4 封逐封核对均已知；无新实质回信、无新退信；退信 **9**）。本轮 **+3**：Nando de Freitas（Oxford / Google DeepMind，Dueling DQN 末位；邮箱未公开〔牛津页仅院系通用邮箱〕；X `@NandoDF` 双源 ⇒ 仅建档）· Ziyu Wang（Google DeepMind，Dueling DQN 一作；主页未定位、无 A 级邮箱；X `@ziyuwang` 单源不认定 ⇒ 仅建档）· Xueguang Ma（University of Waterloo，PoT 共同一作；B 级 `x93ma@waterloo.ca`〔PDF 首页单源〕；主页/X 未找到 ⇒ 仅建档）。同时更新既有 #38 Chelsea Finn（新增 MAML 一作 + 发信 #210）、#184 Wenhu Chen（新增 PoT 一作 + 发信 #211）。
 > **当前计数（2026-11-30 12:0x · r307）**：作者 **479** 人（编号最大 **479**）· X 已核验 **182**（本轮 **+1**：`@SamuelAlbanie` 由本人主页 <https://samuelalbanie.com/> `200` / 11,546 B 外链 `twitter.com/SamuelAlbanie` + 代理抓 `x.com/SamuelAlbanie` `200` / 176,090 B，`og:title`=`Samuel Albanie 🇬🇧 (@SamuelAlbanie) on X`、bio=`mid training @GoogleDeepMind` ⇒ 双源；Hado `@hadovanhasselt` 仅 `og:title` 单源、本人主页 `hadovanhasselt.com` 无 X 外链二次核 ⇒ 待核、不计入；Jie Hu 未找到 X，不猜）· 已发信 **209**（台账 #1–#209；本窗 **+1**：#209 Samuel Albanie 英文〔正文 190 词〕；今日 **5/12**）· 实质回信 **9 封 / 8 位作者**（≈4.3%；IMAP 只读再核 INBOX **71**，较 r306 的 70 **+1** = 腾讯云备案通知〔非学术回信〕；`SINCE 30-Nov` 无新实质回信、无新退信；退信 **9**）。本轮 **+3**：Hado van Hasselt（Google DeepMind，Double DQN 一作；本人主页 `hadovanhasselt.com` `200` / 91,679 B 无明文邮箱；X `@hadovanhasselt` 单源待核 ⇒ 仅建档）· Jie Hu 胡杰（SE-Net 一作；GitHub `hujie-frank` `200` / 156,561 B 无邮箱与 X、个人主页未定位 ⇒ 仅建档）· Samuel Albanie（Cambridge / 现 Google DeepMind，SE-Net 三作；A 级 `samuel.albanie.academic@gmail.com`〔本人主页 `mailto:` 明文 `200` / 11,546 B〕；X `@SamuelAlbanie` 双源 ⇒ **已发信 #209**，英文）。
 > **当前计数（前一 · 2026-11-30 09:0x · r306）**：作者 **476** 人（编号最大 **476**）· X 已核验 **181**（本轮 **+0** 计入双源核验：`@LiamFedus`〔`og:title`=`Liam Fedus (@LiamFedus) on X`、bio=`Building industrial-scale science at @periodiclabs`〕与 `@RobertoDessi`〔`og:title`=`Roberto Dessì (@RobertoDessi) on X`〕均**单源**、无本人主页外链二次核 ⇒ 记「可跟踪 / 待核」、**不计入已核验**；Jane Dwivedi-Yu 未找到 X，不猜）· 已发信 **208**（台账 #1–#208；本窗 **+1**：#208 Roberto Dessì 意英混排〔意语称谓一句 + 英文正文 194 词〕；今日 **4/12**）· 实质回信 **9 封 / 8 位作者**（≈4.3%；IMAP 只读再核 INBOX **70**，与 r305 持平；无新实质回信、无新退信；退信 **9**）。本轮 **+3**：William Fedus（Periodic Labs〔X bio〕，Switch Transformer 共同一作；B 级旧地址 `liamfedus@google.com`〔2022 PDF 单源、时效存疑 ⇒ 不发信〕；X `@LiamFedus` 单源待核 ⇒ 仅建档）· Jane Dwivedi-Yu（Meta AI Research，Toolformer 二作；无 A/B 级公开邮箱、主页未定位；X 未找到 ⇒ 仅建档）· Roberto Dessì（Not Diamond / 论文时 Meta AI + UPF，Toolformer 三作；A 级 `roberto.dessi11@gmail.com`〔本人主页 `200` / 17,441 B 明文〕；X `@RobertoDessi` 单源待核 ⇒ **已发信 #208**，意英混排）。
 > **当前计数（前一 · 2026-11-30 06:0x · r305）**：作者 **473** 人（编号最大 **473**）· X 已核验 **181**（本轮 **+0**：三位新作者 Tomer Koren / Krzysztof Choromanski / Adrian Weller 的候选同名 X 均经 `og:title` / bio 核为**他人**〔`@tomerkoren` bio 为希伯来语句无机构、`@KChoromanski`=`Kmac`、`@kchoro`=`Daniel Villalobos`、`@adrianweller`=`24 followers · Adelaide`〕⇒ 记「未找到 X」，不猜、不计入）· 已发信 **207**（台账 #1–#207；本窗 **+1**：#207 Adrian Weller 英文〔正文 187 词〕；今日 **3/12**）· 实质回信 **9 封 / 8 位作者**（≈4.4%；IMAP 只读再核 INBOX **70**，较 r304 持平；无新实质回信、无新退信；退信 **9**）。本轮 **+3**：Tomer Koren（TAU，Shampoo 共同作者；无 A 级明文邮箱、候选 X 非本人 ⇒ 待跟踪）· Krzysztof Choromanski（Google DeepMind，Performers 一作；无 A 级明文邮箱、候选 X 非本人 ⇒ 待跟踪）· Adrian Weller（Cambridge，Performers 末位资深作者；A 级 `aw665@cam.ac.uk`〔工程系官方页明文〕；X 候选人非本人 ⇒ **已发信 #207**，英文）。
@@ -696,12 +697,12 @@
 |:--|:--|
 | 姓名 | Chelsea Finn |
 | 机构 | **Stanford University**（CS & EE 助理教授）· **Physical Intelligence** 联合创始人 |
-| 代表论文 | OpenVLA（arXiv `2406.09246`，作者列表第 18 位）· 元学习 / 机器人学习系列 |
-| 邮箱 | **未找到**（`https://cbfinn.github.io/` 实测 `200` / 31,521 B，仅有课程助教邮箱 `cs330-staff-aut2324@cs.stanford.edu`，**非本人**；`profiles.stanford.edu/chelsea-finn` 无公开邮箱 ⇒ 不猜） |
-| 主页 | <https://cbfinn.github.io/>（实测 `200`） |
-| X 账号 | **@chelseabfinn**（`200`；bio = `Asst Prof of CS & EE @Stanford / Co-founder of Physical Intelligence @physical_int / PhD from @Berkeley_EECS…`） |
-| 状态 | 待跟踪 · X 待 follow（无邮箱 ⇒ 不发信） |
-| 备注 | 言论密度高且偏方法论（VLA、long-context agent、value classifier）；已核验 V6（2026-10-24，generative value classifiers）⇒ **下期 `voice_ready` 候选**。 |
+| 代表论文 | **MAML**（arXiv `1703.03400`，B 轨 **#514**，**一作**；ICML 2017）· OpenVLA（arXiv `2406.09246`，作者列表第 18 位）· 元学习 / 机器人学习系列 |
+| 邮箱 | **`cbfinn@cs.stanford.edu`**（来源：本人主页 <https://cs.stanford.edu/~cbfinn/> `HTTP 200` / 65,376 B，页内防爬写法 `cbfinn at cs dot stanford dot edu`，按原样还原；A 级） |
+| 主页 | <https://cs.stanford.edu/~cbfinn/>（`200` / 65,376 B）· <https://cbfinn.github.io/>（课程页 `200` / 31,521 B） |
+| X 账号 | **@chelseabfinn**（本人主页外链 `twitter.com/chelseabfinn` + 代理抓 `x.com/chelseabfinn` `200` / 210,021 B，`og:title`=`Chelsea Finn (@chelseabfinn) on X`、bio=`Asst Prof of CS & EE @Stanford...` ⇒ **双源、已核验**） |
+| 状态 | **已发信**（#210，英文正文 **184 词**，2026-11-30 15:07:11；主题 = 异构任务下 FOMAML 退化 / 任务分布构造 / 预训练基座下是否仍有增益） |
+| 备注 | 言论密度高且偏方法论（VLA、long-context agent、value classifier）；已核验 V6（2026-10-24，generative value classifiers）⇒ **`voice_ready` 候选**。MAML 对 posttrain 冷启动与 harness 任务采样直接相关。 |
 
 ### 39. Moo Jin Kim
 
@@ -2914,12 +2915,12 @@
 |:--|:--|
 | 姓名 | Wenhu Chen（华人姓名族属 ⇒ 中文信；**名字汉字未核 ⇒ 信中只写「陈老师」，不猜汉字**） |
 | 机构 | **University of Waterloo**（Cheriton School of CS 助理教授；论文时为 UCSB）；X bio 自述现兼 **Meta-MSL**（`Exploring the Pareto frontier of LLMs @ Meta-MSL`） |
-| 代表论文 | **MMMU**（arXiv `2311.16502`，B 轨 #204；**通讯作者**）· X bio 自述另主导 PoT / MMLU-Pro / MAmmoTH / General-Reasoner（**其自述，本线未逐条核论文**） |
+| 代表论文 | **Program of Thoughts**（arXiv `2211.12588`，B 轨 **#515**，**一作**；TMLR 2023）· **MMMU**（arXiv `2311.16502`，B 轨 #204；**通讯作者**）· MMLU-Pro / MAmmoTH 等（X bio 自述，未逐条核） |
 | 邮箱 | **`hustchenwenhu@gmail.com`**（本人主页 `wenhuchen.github.io` 正文 `Email: hustchenwenhu [at] gmail [dot] com / wenhuchen [at] meta [dot] com`，`HTTP 200` / 8,842 B，按页面 `[at]/[dot]` 规则还原）；旁证 PDF 首页通讯标注 `wenhuchen@uwaterloo.ca`（同人） |
 | 主页 | <https://wenhuchen.github.io/>（`200` / 8,842 B） |
 | X 账号 | **`@WenhuChen`**（本人主页 `href="twitter.com/WenhuChen"`；`x.com/WenhuChen` `200`，`og:title`=`Wenhu Chen (@WenhuChen) on X`，`og:description` 含 `MMMU` ⇒ 双源可核） |
-| 状态 | **已发信**（第 79 封，2026-11-17 18:03；中文 CJK 248 字） |
-| 备注 | `语言=中文(判据=华人姓名族属 + 拼音主页；机构在加拿大不改判据)`。信问：① 答案抽取失败（无效应答「选择题随机选 / 开放题判错」）在 test 上占比多少，决定 harness 是否加人工复核；② val ≈900 题上做 prompt 选型是否有 val/test 排名一致性数据；③ 图表类 vs 文本类差距是否同质、中文 + EDA 波形/版图子集该优先补哪类图。回填 harness 判分口径 / vision 分辨率预算 / zhulong 读图分层。 |
+| 状态 | **已发信 ×2**（第 79 封 MMMU，2026-11-17 18:03，中文 248 字；**#211 PoT**，2026-11-30 15:07:13，中文 262 汉字）⚠️ **同一作者重复触顶**：按最严「同一作者 ≤1」口径 #211 本不应发，自查如实登记，**后续同作者停发、等回信** |
+| 备注 | `语言=中文(判据=华人姓名族属 + 拼音主页；机构在加拿大不改判据)`。信问：① 答案抽取失败（无效应答「选择题随机选 / 开放题判错」）在 test 上占比多少，决定 harness 是否加人工复核；② val ≈900 题上做 prompt 选型是否有 val/test 排名一致性数据；③ 图表类 vs 文本类差距是否同质、中文 + EDA 波形/版图子集该优先补哪类图。回填 harness 判分口径 / vision 分辨率预算 / zhulong 读图分层。**追加**：PoT 的程序化推理（计算交解释器、中间结果 print）对 harness 工具编排与 posttrain 轨迹构造直接相关。 |
 
 ### 185. Xiang Yue
 
@@ -6714,3 +6715,42 @@
 | X 账号 | **`@SamuelAlbanie`**（本人主页外链 `twitter.com/SamuelAlbanie` + 代理抓 `x.com/SamuelAlbanie` `HTTP 200` / 176,090 B，`og:title`=`Samuel Albanie 🇬🇧 (@SamuelAlbanie) on X`、bio=`mid training @GoogleDeepMind` ⇒ **双源、已核验**） |
 | 状态 | **已发信**（#209，英文正文 **190 词**，2026-11-30 12:1x；主题 = SE 的 reduction ratio、增益来源与小编码器 / 域偏移下的表现） |
 | 备注 | 语言=英文(判据=英国姓名族属 + 英/美机构)。SE 通道注意力重校准；对 vision 小编码器、pretrain 架构对照与 zhulong 成本口径直接相关。 |
+
+### 480. Nando de Freitas
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Nando de Freitas（葡萄牙/巴西姓名族属 + 英国机构 ⇒ 英文信；本轮仅建档、不发） |
+| 机构 | **University of Oxford**（Department of Computer Science 教授）· Google DeepMind（论文时；未逐字核当前头衔） |
+| 代表论文 | **Dueling Network Architectures for Deep Reinforcement Learning**（2016，B 轨 **#513**，arXiv `1511.06581`，**末位作者**；ICML 2016）· 深度 RL / 概率模型系列 |
+| 邮箱 | **未公开**（牛津官方页 <https://www.cs.ox.ac.uk/people/nando.defreitas/> `HTTP 200` / 35,586 B，仅院系通用邮箱 `enquiries@cs.ox.ac.uk`，**非本人**；🚫 不臆造） |
+| 主页 | <https://www.cs.ox.ac.uk/people/nando.defreitas/>（`200` / 35,586 B；2026-11-30 15:0x） |
+| X 账号 | **`@NandoDF`**（本人牛津页外链 `twitter.com/NandoDF` + 代理抓 `x.com/NandoDF` `200` / 205,566 B，`og:title`=`Nando de Freitas (@NandoDF) on X`、bio=`I seek to understand intelligence & agency and build AI aligned with compassion...` ⇒ **双源、已核验**） |
+| 状态 | **待跟踪**（无 A 级明文邮箱 ⇒ 不发信；X 双源已核验，待 follow） |
+| 备注 | 语言=英文(判据=葡萄牙/巴西姓名族属 + 英国牛津机构；英语为其主要工作语言)。Dueling 的价值-优势分解；对 posttrain 的 RL 值估计与 harness 奖励口径直接相关。言论密度高，可作 `voice_ready` 候选。 |
+
+### 481. Ziyu Wang
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ziyu Wang（拼音姓名可还原中文名，但**汉字未核** ⇒ 若发信按中文；本轮仅建档、不发） |
+| 机构 | **Google DeepMind**（论文时，PDF 首页 `Google DeepMind, London, UK`；未逐字核当前头衔） |
+| 代表论文 | **Dueling Network Architectures for Deep Reinforcement Learning**（2016，B 轨 **#513**，arXiv `1511.06581`，**一作**；ICML 2016） |
+| 邮箱 | **未公开**（未定位本人主页，PDF 仅机构行无邮箱；🚫 不臆造） |
+| 主页 | **未定位**（候选 `ziyuwang.github.io` `404`、`cs.toronto.edu/~ziyu/` `404`；🚫 不臆造） |
+| X 账号 | **`@ziyuwang` 单源、不认定**（`x.com/ziyuwang` `200`，`og:title`=`Ziyu Wang (@ziyuwang) on X`、bio=`ML before it's called AI.`；但同名常见、无本人主页外链二次核 ⇒ 按「不猜 handle」不计入已核验） |
+| 状态 | **待跟踪**（无 A 级邮箱、X 单源不认定 ⇒ 仅建档） |
+| 备注 | 语言=中文(判据=拼音姓名可还原中文名 + 华人学者；🚫 不因论文英文 / 机构在英判英文)。Dueling 一作；价值-优势分解对 posttrain RL 值估计直接相关。 |
+
+### 482. Xueguang Ma
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xueguang Ma（拼音姓名可还原中文名，但**汉字未核** ⇒ 若发信按中文；本轮仅建档、不发） |
+| 机构 | **University of Waterloo**（论文作者块 `University of Waterloo`；PoT 共同一作） |
+| 代表论文 | **Program of Thoughts Prompting**（2023 TMLR，B 轨 **#515**，arXiv `2211.12588`，**共同一作**〔作者块标 `*` 等贡献〕）· 检索 / 数值推理 |
+| 邮箱 | **B 级** `x93ma@waterloo.ca`（PoT PDF 首页作者邮箱行逐字 `{wenhuchen,x93ma}@waterloo.ca`，单源；未定位本人主页复核 ⇒ 不发信） |
+| 主页 | **未定位**（候选 `xueguangma.github.io` `404`；🚫 不臆造） |
+| X 账号 | **未找到 X**（候选 `@xueguangma` `404`；不猜） |
+| 状态 | **待跟踪**（B 级 PDF 单源邮箱、无主页与 X ⇒ 仅建档；同论文已发 #211 Wenhu Chen，守「同一论文 ≤1」） |
+| 备注 | 语言=中文(判据=拼音姓名可还原中文名 + 华人学者；🚫 不因论文英文 / 机构在加拿大判英文)。PoT 的程序化推理；对 harness 工具编排与 posttrain 轨迹构造直接相关。 |
