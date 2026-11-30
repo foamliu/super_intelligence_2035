@@ -6,7 +6,8 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
-> **当前计数（2026-11-30 15:0x · r308）**：作者 **482** 人（编号最大 **482**）· X 已核验 **183**（本轮 **+1**：`@NandoDF` 由本人牛津官方页 <https://www.cs.ox.ac.uk/people/nando.defreitas/> `200` / 35,586 B 外链 `twitter.com/NandoDF` + 代理抓 `x.com/NandoDF` `200` / 205,566 B，`og:title`=`Nando de Freitas (@NandoDF) on X`、bio 含 `I seek to understand intelligence & agency...` ⇒ 双源；Ziyu Wang 的 `@ziyuwang` 仅 `og:title` + 泛化 bio `ML before it's called AI.`、无本人主页外链二次核 ⇒ **单源、不认定**；Xueguang Ma 未找到 X，不猜）· 已发信 **211**（台账 #1–#211；本窗 **+2**：#210 Chelsea Finn 英文〔正文 184 词〕· #211 Wenhu Chen 中文〔正文 262 汉字；⚠️ 同作者此前 #79 已发 MMMU，按最严「同一作者 ≤1」口径属重复触顶，自查如实登记，后续同作者停发〕；今日 **7/12**）· 实质回信 **9 封 / 8 位作者**（≈4.3%；IMAP 只读再核 INBOX **73**，较 r307 的 71 **+2** = Clico 推广 / Facebook 动态〔均非学术回信〕；`SINCE 30-Nov` 4 封逐封核对均已知；无新实质回信、无新退信；退信 **9**）。本轮 **+3**：Nando de Freitas（Oxford / Google DeepMind，Dueling DQN 末位；邮箱未公开〔牛津页仅院系通用邮箱〕；X `@NandoDF` 双源 ⇒ 仅建档）· Ziyu Wang（Google DeepMind，Dueling DQN 一作；主页未定位、无 A 级邮箱；X `@ziyuwang` 单源不认定 ⇒ 仅建档）· Xueguang Ma（University of Waterloo，PoT 共同一作；B 级 `x93ma@waterloo.ca`〔PDF 首页单源〕；主页/X 未找到 ⇒ 仅建档）。同时更新既有 #38 Chelsea Finn（新增 MAML 一作 + 发信 #210）、#184 Wenhu Chen（新增 PoT 一作 + 发信 #211）。
+> **当前计数（2026-11-30 18:0x · r309）**：作者 **485** 人（编号最大 **485**）· X 已核验 **184**（本轮 **+1**：`@geoffreyirving` 由 `og:title`=`Geoffrey Irving (@geoffreyirving) on X` + `og:description`=`Cofounder and Chief Scientist at Resolution ... Previously AISI, DeepMind, OpenAI, Google Brain` 双源核对〔bio 的 DeepMind 经历与 Sparrow 作者身份一致〕；Nan Du / Li Dong 未找到 X，不猜）· 已发信 **212**（台账 #1–#212；本窗 **+1**：#212 Li Dong 中文〔正文 254 汉字〕；今日 **8/12**）· 实质回信 **9 封 / 8 位作者**（≈4.3%；IMAP 只读再核 INBOX **73**，与 r308 持平；`SINCE 30-Nov` 4 封均已知〔#92 Kushagra / 腾讯云 / Clico / Facebook〕；无新实质回信、无新退信；退信 **9**）。本轮 **+3**：Nan Du（Google Research，GLaM 一作；B 级 `dunan@google.com`〔PDF 单源旧地址、不发〕；无主页/X ⇒ 仅建档）· Geoffrey Irving（DeepMind→Resolution，Sparrow 资深作者；B 级旧址 `geoffreyi@deepmind.com`〔不发〕；X `@geoffreyirving` 双源 ⇒ 已核验）· Li Dong 李东（Microsoft Research，BEiT 二作；A 级 `lidong1@microsoft.com`〔MSR 官方页 + PDF 双源〕；X 未找到 ⇒ **已发信 #212**）。同时更新既有 #139 Furu Wei（+BEiT 末位作者）。
+> **当前计数（前一 · 2026-11-30 15:0x · r308）**：作者 **482** 人（编号最大 **482**）· X 已核验 **183**（本轮 **+1**：`@NandoDF` 由本人牛津官方页 <https://www.cs.ox.ac.uk/people/nando.defreitas/> `200` / 35,586 B 外链 `twitter.com/NandoDF` + 代理抓 `x.com/NandoDF` `200` / 205,566 B，`og:title`=`Nando de Freitas (@NandoDF) on X`、bio 含 `I seek to understand intelligence & agency...` ⇒ 双源；Ziyu Wang 的 `@ziyuwang` 仅 `og:title` + 泛化 bio `ML before it's called AI.`、无本人主页外链二次核 ⇒ **单源、不认定**；Xueguang Ma 未找到 X，不猜）· 已发信 **211**（台账 #1–#211；本窗 **+2**：#210 Chelsea Finn 英文〔正文 184 词〕· #211 Wenhu Chen 中文〔正文 262 汉字；⚠️ 同作者此前 #79 已发 MMMU，按最严「同一作者 ≤1」口径属重复触顶，自查如实登记，后续同作者停发〕；今日 **7/12**）· 实质回信 **9 封 / 8 位作者**（≈4.3%；IMAP 只读再核 INBOX **73**，较 r307 的 71 **+2** = Clico 推广 / Facebook 动态〔均非学术回信〕；`SINCE 30-Nov` 4 封逐封核对均已知；无新实质回信、无新退信；退信 **9**）。本轮 **+3**：Nando de Freitas（Oxford / Google DeepMind，Dueling DQN 末位；邮箱未公开〔牛津页仅院系通用邮箱〕；X `@NandoDF` 双源 ⇒ 仅建档）· Ziyu Wang（Google DeepMind，Dueling DQN 一作；主页未定位、无 A 级邮箱；X `@ziyuwang` 单源不认定 ⇒ 仅建档）· Xueguang Ma（University of Waterloo，PoT 共同一作；B 级 `x93ma@waterloo.ca`〔PDF 首页单源〕；主页/X 未找到 ⇒ 仅建档）。同时更新既有 #38 Chelsea Finn（新增 MAML 一作 + 发信 #210）、#184 Wenhu Chen（新增 PoT 一作 + 发信 #211）。
 > **当前计数（2026-11-30 12:0x · r307）**：作者 **479** 人（编号最大 **479**）· X 已核验 **182**（本轮 **+1**：`@SamuelAlbanie` 由本人主页 <https://samuelalbanie.com/> `200` / 11,546 B 外链 `twitter.com/SamuelAlbanie` + 代理抓 `x.com/SamuelAlbanie` `200` / 176,090 B，`og:title`=`Samuel Albanie 🇬🇧 (@SamuelAlbanie) on X`、bio=`mid training @GoogleDeepMind` ⇒ 双源；Hado `@hadovanhasselt` 仅 `og:title` 单源、本人主页 `hadovanhasselt.com` 无 X 外链二次核 ⇒ 待核、不计入；Jie Hu 未找到 X，不猜）· 已发信 **209**（台账 #1–#209；本窗 **+1**：#209 Samuel Albanie 英文〔正文 190 词〕；今日 **5/12**）· 实质回信 **9 封 / 8 位作者**（≈4.3%；IMAP 只读再核 INBOX **71**，较 r306 的 70 **+1** = 腾讯云备案通知〔非学术回信〕；`SINCE 30-Nov` 无新实质回信、无新退信；退信 **9**）。本轮 **+3**：Hado van Hasselt（Google DeepMind，Double DQN 一作；本人主页 `hadovanhasselt.com` `200` / 91,679 B 无明文邮箱；X `@hadovanhasselt` 单源待核 ⇒ 仅建档）· Jie Hu 胡杰（SE-Net 一作；GitHub `hujie-frank` `200` / 156,561 B 无邮箱与 X、个人主页未定位 ⇒ 仅建档）· Samuel Albanie（Cambridge / 现 Google DeepMind，SE-Net 三作；A 级 `samuel.albanie.academic@gmail.com`〔本人主页 `mailto:` 明文 `200` / 11,546 B〕；X `@SamuelAlbanie` 双源 ⇒ **已发信 #209**，英文）。
 > **当前计数（前一 · 2026-11-30 09:0x · r306）**：作者 **476** 人（编号最大 **476**）· X 已核验 **181**（本轮 **+0** 计入双源核验：`@LiamFedus`〔`og:title`=`Liam Fedus (@LiamFedus) on X`、bio=`Building industrial-scale science at @periodiclabs`〕与 `@RobertoDessi`〔`og:title`=`Roberto Dessì (@RobertoDessi) on X`〕均**单源**、无本人主页外链二次核 ⇒ 记「可跟踪 / 待核」、**不计入已核验**；Jane Dwivedi-Yu 未找到 X，不猜）· 已发信 **208**（台账 #1–#208；本窗 **+1**：#208 Roberto Dessì 意英混排〔意语称谓一句 + 英文正文 194 词〕；今日 **4/12**）· 实质回信 **9 封 / 8 位作者**（≈4.3%；IMAP 只读再核 INBOX **70**，与 r305 持平；无新实质回信、无新退信；退信 **9**）。本轮 **+3**：William Fedus（Periodic Labs〔X bio〕，Switch Transformer 共同一作；B 级旧地址 `liamfedus@google.com`〔2022 PDF 单源、时效存疑 ⇒ 不发信〕；X `@LiamFedus` 单源待核 ⇒ 仅建档）· Jane Dwivedi-Yu（Meta AI Research，Toolformer 二作；无 A/B 级公开邮箱、主页未定位；X 未找到 ⇒ 仅建档）· Roberto Dessì（Not Diamond / 论文时 Meta AI + UPF，Toolformer 三作；A 级 `roberto.dessi11@gmail.com`〔本人主页 `200` / 17,441 B 明文〕；X `@RobertoDessi` 单源待核 ⇒ **已发信 #208**，意英混排）。
 > **当前计数（前一 · 2026-11-30 06:0x · r305）**：作者 **473** 人（编号最大 **473**）· X 已核验 **181**（本轮 **+0**：三位新作者 Tomer Koren / Krzysztof Choromanski / Adrian Weller 的候选同名 X 均经 `og:title` / bio 核为**他人**〔`@tomerkoren` bio 为希伯来语句无机构、`@KChoromanski`=`Kmac`、`@kchoro`=`Daniel Villalobos`、`@adrianweller`=`24 followers · Adelaide`〕⇒ 记「未找到 X」，不猜、不计入）· 已发信 **207**（台账 #1–#207；本窗 **+1**：#207 Adrian Weller 英文〔正文 187 词〕；今日 **3/12**）· 实质回信 **9 封 / 8 位作者**（≈4.4%；IMAP 只读再核 INBOX **70**，较 r304 持平；无新实质回信、无新退信；退信 **9**）。本轮 **+3**：Tomer Koren（TAU，Shampoo 共同作者；无 A 级明文邮箱、候选 X 非本人 ⇒ 待跟踪）· Krzysztof Choromanski（Google DeepMind，Performers 一作；无 A 级明文邮箱、候选 X 非本人 ⇒ 待跟踪）· Adrian Weller（Cambridge，Performers 末位资深作者；A 级 `aw665@cam.ac.uk`〔工程系官方页明文〕；X 候选人非本人 ⇒ **已发信 #207**，英文）。
@@ -2323,7 +2324,7 @@
 |:--|:--|
 | 姓名 | Furu Wei（韦福如；中文姓名族属 ⇒ 中文） |
 | 机构 | **Microsoft Research**（论文 `⋄` 通讯作者；论文脚注：F. Wei 等 with Microsoft Research） |
-| 代表论文 | The Era of 1-bit LLMs（BitNet b1.58，arXiv `2402.17764`，**通讯作者**，B 轨 #144）· 长期负责 Microsoft Research 的 NLP / 大模型研究线 |
+| 代表论文 | The Era of 1-bit LLMs（BitNet b1.58，arXiv `2402.17764`，**通讯作者**，B 轨 #144）· **BEiT: BERT Pre-Training of Image Transformers**（arXiv `2106.08254`，**末位作者**，B 轨 **#518**，2026-11-30 补录）· 长期负责 Microsoft Research 的 NLP / 大模型研究线 |
 | 邮箱 | **fuwei@microsoft.com**（来源：本人主页 `https://thegenerality.com/`，实测 `HTTP 200` / 10,937 B，`<title>Furu Wei's Homepage</title>`，明文出现 **4 次**） |
 | 主页 | <https://thegenerality.com/>（`200` / 10,937 B） |
 | X 账号 | **未找到 X**（`x.com/furuwei` 实测 **`404`**；不尝试其它拼写猜测） |
@@ -6754,3 +6755,42 @@
 | X 账号 | **未找到 X**（候选 `@xueguangma` `404`；不猜） |
 | 状态 | **待跟踪**（B 级 PDF 单源邮箱、无主页与 X ⇒ 仅建档；同论文已发 #211 Wenhu Chen，守「同一论文 ≤1」） |
 | 备注 | 语言=中文(判据=拼音姓名可还原中文名 + 华人学者；🚫 不因论文英文 / 机构在加拿大判英文)。PoT 的程序化推理；对 harness 工具编排与 posttrain 轨迹构造直接相关。 |
+
+### 483. Nan Du（杜楠）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Nan Du（拼音姓名可还原中文名「杜楠」，**汉字未核** ⇒ 若发信按中文；本轮仅建档、不发） |
+| 机构 | **Google Research**（GLaM PDF 首页作者块 / 邮箱域 `google.com`；GLaM 一作） |
+| 代表论文 | **GLaM: Efficient Scaling of Language Models with Mixture-of-Experts**（ICML 2022，B 轨 **#516**，arXiv `2112.06905`，**一作**）· 稀疏 MoE 大模型缩放 |
+| 邮箱 | **B 级** `dunan@google.com`（GLaM PDF 首页作者邮箱行逐字；单源、2021 旧地址、时效存疑 ⇒ 不发信） |
+| 主页 | **未定位**（`dunan.github.io` `HTTP 200` 但页内无明文邮箱与 X 外链；🚫 不臆造） |
+| X 账号 | **未找到 X**（不猜） |
+| 状态 | **待跟踪**（B 级 PDF 单源旧邮箱、无主页与 X ⇒ 仅建档） |
+| 备注 | 语言=中文(判据=拼音姓名可还原中文名 + 华人研究者；🚫 不因论文英文 / 机构在美判英文)。GLaM 的稀疏激活 MoE 性价比缩放；对 pretrain 架构对比与 zhulong 成本口径直接相关。 |
+
+### 484. Geoffrey Irving
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Geoffrey Irving |
+| 机构 | **DeepMind（论文时）→ 现 Resolution / 前 AISI、OpenAI、Google Brain**（X bio 自述 + Sparrow PDF 首页邮箱域 `deepmind.com`；Sparrow 资深作者） |
+| 代表论文 | **Improving alignment of dialogue agents via targeted human judgements（Sparrow）**（2022 预印本，B 轨 **#517**，arXiv `2209.14375`，资深合著）；对齐 / RLHF |
+| 邮箱 | **B 级** `geoffreyi@deepmind.com`（Sparrow PDF 首页通讯邮箱行逐字；单源、2022 旧域名、其已离开 DeepMind ⇒ 时效存疑，不发信） |
+| 主页 | **未定位**（`geoffreyirving.com` `HTTP 000`；🚫 不臆造） |
+| X 账号 | **`@geoffreyirving`**（`x.com/geoffreyirving` `HTTP 200` / 173,676 B，`og:title`=`Geoffrey Irving (@geoffreyirving) on X` + `og:description`=`Cofounder and Chief Scientist at Resolution. Alignment will be solved ... Previously AISI, DeepMind, OpenAI, Google Brain` ⇒ **双源已核**，bio 明确 DeepMind 经历与 Sparrow 作者身份一致） |
+| 状态 | **待跟踪 / 已核 X**（邮箱为旧址不发信；X 已核验可跟踪言论） |
+| 备注 | 语言=英文(判据=英语姓名族属 + 美/英机构)。Sparrow 的规则条件化奖励与对抗探测；对 posttrain 对齐与 harness 评测口径直接相关。 |
+
+### 485. Li Dong（李东）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Li Dong（拼音姓名可还原中文名「李东」，**汉字未核**；MSR 页与 PDF 均用 Li Dong） |
+| 机构 | **Microsoft Research（Redmond / MSRA）**（MSR 官方 people 页 + BEiT PDF 首页邮箱域 `microsoft.com`；BEiT 二作 / 共同核心作者） |
+| 代表论文 | **BEiT: BERT Pre-Training of Image Transformers**（ICLR 2022，B 轨 **#518**，arXiv `2106.08254`，**二作**）· 掩码图像建模 / 视觉预训练 |
+| 邮箱 | **A 级** `lidong1@microsoft.com`（MSR 官方 people 页 `https://www.microsoft.com/en-us/research/people/lidong1/` 的 `mailto:` HTML 实体解码 + BEiT PDF 首页逐字，**双源一致**，2026-11-30 18:0x 复核 / 页面 173,781 B） |
+| 主页 | **MSR 官方 people 页** <https://www.microsoft.com/en-us/research/people/lidong1/>（`HTTP 200`；个人 `donglixp.github.io` 已 `404`） |
+| X 账号 | **未找到 X**（不猜） |
+| 状态 | **已发信 #212**（2026-11-30 18:04:00，中文正文 254 汉字；`SENT OK`） |
+| 备注 | 语言=中文(判据=拼音姓名可还原中文名 + 微软亚洲研究院华人团队；🚫 不因论文英文 / 邮箱 microsoft.com 判英文)。BEiT 的 dVAE 离散 token 掩码建模；对 vision 视觉塔初始化与 pretrain 预训练目标直接相关。同论文其余作者不发（守「同一论文 ≤1」）。 |
