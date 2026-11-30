@@ -16,6 +16,16 @@
 > **心跳**：MEMORY 顶部一行 `LIVE-NL: D review=<n>/485 · REQ=<a>(done <b>) · OPT=<c>(done <d>) · NA=<e> · L2.live 7→<g>`。
 > **主辅关系**：designflow 主线、zhulong 辅线，不设等待（同 Lite-500 §7.6）。
 
+> ## 🧹 2026-11-30 用户令 · case 级去重裁决（数据卫生）· 兼顾造题
+>
+> **背景**：case 级去重扫描工具 `designflow/case_dedup_scan.py` 全仓扫出 258 对疑似重复（同 trace 多 case / 跨 trace 任务相同 / -v2 修订版）。`trace_ledger.py` 只做 trace 级去重，case 级重复此前无系统工具覆盖。
+> **清单**：`designflow/case_dedup_pairs.tsv`（全仓 258 对，本 shard 涉及 **27 对**：SAME_TRACE_DUP 1 / CROSS_TRACE_DUP 5 / V2_PAIR 0 / SAME_TRACE_SUBTASK 21）。
+> **裁决动作**（逐对裁决，在 `designflow/case_dedup_verdict_D.tsv` 记结论）：`RETIRE_ONE`（真重复→retire 较弱的一个）/ `SUBTASK_KEEP`（同 trace 不同子任务→保留但 case JSON `metadata` 加 `subtask_id` + `sibling_cases`）/ `KEEP_BOTH`（扫描误判→写理由）。
+> **优先级**：SAME_TRACE_DUP > CROSS_TRACE_DUP > V2_PAIR > SAME_TRACE_SUBTASK。每轮抽 **2-3 对**裁决，不中断造题主线。check_same_sha=1 的对几乎必是 RETIRE_ONE（判分复制粘贴）。
+> **Lite-500 内的 64 对优先**（影响评测多样性）。
+> **心跳**：MEMORY 顶部一行 `DEDUP: D total=27 · done=<d> · RETIRE_ONE=<r> · SUBTASK_KEEP=<s> · KEEP_BOTH=<k>`。
+> **1-trace-1-case 互斥强化**（同步生效）：此后新造 case，若同 trace 已有 case，**必须**先在 case JSON `metadata` 声明 `subtask_id` + `sibling_cases`，否则视为违规。
+
 > ## ✅ [已完成 2026-11-27 r1434] 🔬 2026-11-26 18:5x 用户令 · Lite-500 逐条「实跑评估」审视 · 最高优先（造题/扩池让位）
 >
 > **用户原话**：「安排 designflow 4 agent 对 lite-500 中自己的 Case 进行审视，按需进行『实跑评估』改造」。
