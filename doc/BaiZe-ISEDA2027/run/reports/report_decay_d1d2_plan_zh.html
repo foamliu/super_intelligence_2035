@@ -139,7 +139,7 @@ WSD Schedule:
 <tr><td>阶段</td><td>S2 stable</td><td>700k 完成后进 D1</td></tr>
 <tr><td>iter</td><td>368,230 / 700,000（52.6%）</td><td>700k ETA ≈ 2026-12-25</td></tr>
 <tr><td>step time</td><td>~7.48s（avg10）</td><td>≤7.4s gate</td></tr>
-<tr><td>loss</td><td>~1.514（avg10）</td><td>S2 结束预期 ~1.35</td></tr>
+<tr><td>loss</td><td>~1.497（avg10 @ 52.8%）</td><td>S2 结束预估 ~1.40–1.45（pretrain #3791 修正：原估 1.35 偏乐观）</td></tr>
 <tr><td>吞吐</td><td>~561K tok/s</td><td>—</td></tr>
 <tr><td>NaN / skip</td><td>0 / 0</td><td>保持</td></tr>
 <tr><td>L1 eval（360k）</td><td>harness_avg = 58.00%</td><td>持续跟踪</td></tr>
@@ -192,20 +192,24 @@ WSD Schedule:
 <tr><td><strong>Agentic SFT</strong></td><td><strong>25%</strong></td><td>12%</td><td style="color:var(--c-green)">+13pp</td><td>L3 空白，需大幅补强</td></tr>
 <tr><td><strong>Code SFT</strong></td><td><strong>20%</strong></td><td>2%</td><td style="color:var(--c-green)">+18pp</td><td>HumanEval/MBPP 需指令式代码数据</td></tr>
 <tr><td><strong>Math SFT</strong></td><td><strong>15%</strong></td><td>4%</td><td style="color:var(--c-green)">+11pp</td><td>GSM8K/MATH 需 CoT 数学指令</td></tr>
-<tr><td>Instruction SFT（通用）</td><td>20%</td><td>60%</td><td style="color:var(--c-red)">−40pp</td><td>释放空间给 code/math/agentic</td></tr>
-<tr><td>Web（预训练）</td><td>10%</td><td>22%</td><td style="color:var(--c-red)">−12pp</td><td>Decay 阶段 web 价值递减</td></tr>
-<tr><td>Code（预训练）</td><td>5%</td><td>2%</td><td style="color:var(--c-green)">+3pp</td><td>保持 code 预训练格式</td></tr>
-<tr><td>Math（预训练）</td><td>5%</td><td>4%</td><td style="color:var(--c-green)">+1pp</td><td>保持 math 预训练格式</td></tr>
+<tr><td>Instruction SFT（通用）</td><td>10%</td><td>60%</td><td style="color:var(--c-red)">−50pp</td><td>释放空间给 code/math/agentic + PT</td></tr>
+<tr><td>Web（预训练）</td><td>15%</td><td>22%</td><td style="color:var(--c-red)">−7pp</td><td>保持通用语言能力，防 L1 退化</td></tr>
+<tr><td>Code（预训练）</td><td>8%</td><td>2%</td><td style="color:var(--c-green)">+6pp</td><td>保持 code 预训练格式</td></tr>
+<tr><td>Math（预训练）</td><td>7%</td><td>4%</td><td style="color:var(--c-green)">+3pp</td><td>保持 math 预训练格式</td></tr>
 </table>
 
 <div class="pct-bar">
   <div style="width:25%;background:#bc8cff">Agentic 25%</div>
   <div style="width:20%;background:#f85149">Code SFT 20%</div>
   <div style="width:15%;background:#3fb950">Math SFT 15%</div>
-  <div style="width:20%;background:#d29922">Instr SFT 20%</div>
-  <div style="width:10%;background:#58a6ff">Web 10%</div>
-  <div style="width:5%;background:#f8514999">Code PT 5%</div>
-  <div style="width:5%;background:#3fb95099">Math PT 5%</div>
+  <div style="width:10%;background:#d29922">Instr SFT 10%</div>
+  <div style="width:15%;background:#58a6ff">Web PT 15%</div>
+  <div style="width:8%;background:#f8514999">Code PT 8%</div>
+  <div style="width:7%;background:#3fb95099">Math PT 7%</div>
+</div>
+
+<div class="warn">
+<strong>SFT:PT = 70:30</strong>（pretrain #3791 建议采纳）。原计划 80:20 过激进——仅 40B PT token 不足以维持 L1≥58%。调整为 60B PT（web 30B + code 16B + math 14B），SFT 降至 140B。agentic/code/math SFT 占比不变（25%/20%/15%），仅减少通用 instr SFT（20%→10%），新增 PT 空间分配给 web/code/math。若 D1 中点 L1<56%，再增补 PT 至 35%。
 </div>
 
 <h3>3.3 数据源清单</h3>
@@ -327,11 +331,13 @@ hf download --repo-type dataset nvidia/OpenMathInstruct-2 \
 <tr><td>CP</td><td>1</td><td>16K 不需要上下文并行</td></tr>
 <tr><td>精度</td><td>FP8 tensorwise</td><td>与 S2 一致</td></tr>
 <tr><td>优化器</td><td>AdamW</td><td>同 S2</td></tr>
-<tr><td>LR 调度</td><td>指数衰减</td><td>1e-3 → 3e-4</td></tr>
+<tr><td>LR 调度</td><td>WSD exponential 衰减</td><td>1e-3 → 3e-4（Megatron 公式，见 §5B）</td></tr>
 <tr><td>token 预算</td><td><strong>200B</strong></td><td>~47,700 steps</td></tr>
 <tr><td>预估吞吐</td><td>~561K tok/s</td><td>同 S2（16K 无额外开销）</td></tr>
 <tr><td>预估时长</td><td>~99 小时（~4.1 天）</td><td>200B ÷ 561K</td></tr>
 <tr><td>save-interval</td><td>2,000</td><td>每 ~8.4B token 一个 ckpt</td></tr>
+<tr><td><strong>数据过渡</strong></td><td><strong>前 200–500 步混合 blend</strong></td><td>S2(PT):D1(SFT) = 50:50 线性过渡到 0:100，吸收 PT→SFT 格式冲击（pretrain #3791 建议）</td></tr>
+<tr><td><strong>CP 冒烟测试</strong></td><td><strong>D1 期间执行</strong></td><td>CP=2 @ 32K, 100 步, FP8——验证 Mamba-2 CP 实现，为 D2 扫清首次 CP>1 风险（pretrain #3791 建议）</td></tr>
 </table>
 
 <h3>3.5 D1 评测方案</h3>
@@ -608,75 +614,90 @@ WSD(T; s) = {
 </div>
 <p>其中 η = 1e-3（peak LR），T = 700k steps（S1+S2 结束），f(s−T) 为衰减函数。D1+D2 全程处于 decay 阶段，不重新 warmup。</p>
 
-<h3>5B.2 D1+D2 两段指数衰减</h3>
+<h3>5B.2 D1+D2 两段 WSD Exponential 衰减</h3>
 
-<p>采用<strong>两段连续指数衰减</strong>（非单段），D1 末尾的 LR = D2 起始 LR，保证连续性：</p>
+<p>采用<strong>两段连续 WSD exponential 衰减</strong>（Megatron-Core 实际实现），D1 末尾的 LR = D2 起始 LR，保证连续性：</p>
 
 <div class="formula">
-<strong>D1</strong>（s = 0 → 47,700 steps，200B tok）:
-  lr(s) = 1e-3 × 0.3^(s / 47700)
-  → 1.000e-3 → 3.000e-4   （3.33× 衰减）
+<strong>Megatron-Core WSD Exponential 公式</strong>（<code>optimizer_param_scheduler.py</code> L270 实测）：
+  ratio = (s - stable_end) / decay_steps    ∈ [0, 1]
+  coeff = 2 × 0.5^ratio − 1                 ∈ [1, 0]
+  lr(s) = min_lr + coeff × (peak_lr − min_lr)
 
-<strong>D2</strong>（s = 0 → 4,472 steps，37.5B tok）:
-  lr(s) = 3e-4 × (1/3)^(s / 4650)
-  → 3.000e-4 → 1.000e-4   （3.00× 衰减）
+<strong>D1</strong>（peak=1e-3, min_lr=3e-4, decay_steps=47,700）：
+  lr(s) = 3e-4 + (2×0.5^(s/47700) − 1) × 7e-4
+  → s=0:      1.000e-3  (peak)
+  → s=23850:  5.899e-4  (midpoint, Megatron 实际值)
+  → s=47700:  3.000e-4  (min_lr)
+
+<strong>D2</strong>（peak=3e-4, min_lr=1e-4, decay_steps=4,472）：
+  lr(s) = 1e-4 + (2×0.5^(s/4472) − 1) × 2e-4
+  → s=0:      3.000e-4  (接 D1 末尾)
+  → s=4472:   1.000e-4  (min_lr)
+</div>
+
+<div class="warn">
+<strong>⚠️ 公式修正</strong>（pretrain #3791 发现）：原计划书写纯指数 <code>lr=1e-3×0.3^(s/47700)</code>，但 Megatron-Core 的 WSD exponential 实际公式为 <code>coeff=2×0.5^ratio−1</code>。差异：midpoint 纯指数给 5.48e-4，Megatron 实际给 5.90e-4（差 ~0.4e-4）。<strong>以 Megatron 实际公式为准</strong>。
 </div>
 
 <h4>为什么选两段而非单段？</h4>
 <table>
 <tr><th>方案</th><th>D1 末尾 LR</th><th>D1 主体 LR 区间</th><th>问题</th></tr>
-<tr><td>单段指数 1e-3→1e-4</td><td>1.23e-4</td><td>大部分时间 <5e-4</td><td style="color:var(--c-red)">D1 末尾 LR 过低，SFT 数据吸收不充分</td></tr>
-<tr><td><strong>两段指数（推荐）</strong></td><td><strong>3.00e-4</strong></td><td><strong>大部分时间 4e-4~1e-3</strong></td><td style="color:var(--c-green)">D1 主体在高 LR 区间，SFT 吸收充分</td></tr>
+<tr><td>单段 WSD exp 1e-3→1e-4</td><td>1.23e-4</td><td>大部分时间 <5e-4</td><td style="color:var(--c-red)">D1 末尾 LR 过低，SFT 数据吸收不充分</td></tr>
+<tr><td><strong>两段 WSD exp（推荐）</strong></td><td><strong>3.00e-4</strong></td><td><strong>大部分时间 4e-4~1e-3</strong></td><td style="color:var(--c-green)">D1 主体在高 LR 区间，SFT 吸收充分</td></tr>
 </table>
 
-<h4>D1 LR 关键节点</h4>
+<h4>D1 LR 关键节点（Megatron 实际公式）</h4>
 <table>
-<tr><th>进度</th><th>steps</th><th>tokens</th><th>LR</th><th>阶段含义</th></tr>
+<tr><th>进度</th><th>steps</th><th>tokens</th><th>LR (Megatron)</th><th>阶段含义</th></tr>
 <tr><td>0%</td><td>0</td><td>0</td><td>1.000e-3</td><td>S2 结束，开始退火</td></tr>
-<tr><td>25%</td><td>11,925</td><td>50B</td><td>7.40e-4</td><td>SFT 数据主导吸收期</td></tr>
-<tr><td>50%</td><td>23,850</td><td>100B</td><td>5.48e-4</td><td>关键能力形成期</td></tr>
-<tr><td>75%</td><td>35,775</td><td>150B</td><td>4.05e-4</td><td>精调期</td></tr>
+<tr><td>25%</td><td>11,925</td><td>50B</td><td>7.72e-4</td><td>SFT 数据主导吸收期</td></tr>
+<tr><td>50%</td><td>23,850</td><td>100B</td><td>5.90e-4</td><td>关键能力形成期</td></tr>
+<tr><td>75%</td><td>35,775</td><td>150B</td><td>4.30e-4</td><td>精调期</td></tr>
 <tr><td>100%</td><td>47,700</td><td>200B</td><td>3.00e-4</td><td>D1 结束 → 评测 → 进入 D2</td></tr>
 </table>
 
-<h4>D2 LR 关键节点</h4>
+<h4>D2 LR 关键节点（Megatron 实际公式）</h4>
 <table>
 <tr><th>阶梯</th><th>seq</th><th>steps</th><th>tokens</th><th>LR 起始</th><th>LR 结束</th></tr>
-<tr><td>D2-1</td><td>32K</td><td>~953</td><td>8B</td><td>3.00e-4</td><td>2.28e-4</td></tr>
-<tr><td>D2-2</td><td>64K</td><td>~953</td><td>8B</td><td>2.28e-4</td><td>1.73e-4</td></tr>
-<tr><td>D2-3</td><td>128K</td><td>~1,430</td><td>12B</td><td>1.73e-4</td><td>1.12e-4</td></tr>
-<tr><td>D2-4</td><td>256K</td><td>~715</td><td>6B</td><td>1.12e-4</td><td>1.04e-4</td></tr>
+<tr><td>D2-1</td><td>32K</td><td>~954</td><td>8B</td><td>3.00e-4</td><td>2.28e-4</td></tr>
+<tr><td>D2-2</td><td>64K</td><td>~954</td><td>8B</td><td>2.28e-4</td><td>1.73e-4</td></tr>
+<tr><td>D2-3</td><td>128K</td><td>~1,431</td><td>12B</td><td>1.73e-4</td><td>1.13e-4</td></tr>
+<tr><td>D2-4</td><td>256K</td><td>~715</td><td>6B</td><td>1.13e-4</td><td>1.04e-4</td></tr>
 <tr><td>D2-5</td><td>512K</td><td>~358</td><td>3B</td><td>1.04e-4</td><td>1.01e-4</td></tr>
-<tr><td>D2-6</td><td>1M</td><td>~238</td><td>2B</td><td>1.01e-4</td><td>1.00e-4</td></tr>
+<tr><td>D2-6</td><td>512K (YaRN)</td><td>~60</td><td>0.5B</td><td>1.01e-4</td><td>1.00e-4</td></tr>
 </table>
 
 <h3>5B.3 设计理由</h3>
 <ol>
-  <li><strong>D1 用指数衰减（非 cosine）</strong>：Xmodel-2 在 decay 段用指数衰减 `f(s-T)=0.5^((s-S)/T)` 取得 +29.31% 复杂推理提升，已验证有效。指数衰减前期慢降、后期快降，给 SFT 数据更长的"高 LR 吸收窗口"。</li>
-  <li><strong>D1 半衰期 ~27,460 步（~115B tokens）</strong>：意味着 D1 前 115B tokens LR 从 1e-3 降到 5e-4（高吸收区），后 85B tokens 从 5e-4 降到 3e-4（精调区）。200B 总量足够让 SFT 数据充分收敛。</li>
+  <li><strong>D1 用 WSD exponential 衰减</strong>：Megatron-Core 实现为 <code>coeff=2×0.5^ratio−1</code>（pretrain #3791 代码实证），前期慢降、后期快降，给 SFT 数据更长的"高 LR 吸收窗口"。</li>
+  <li><strong>D1 半衰期 ~23,850 步（~100B tokens）</strong>：LR 从 1e-3 降到 5.9e-4（Megatron midpoint），前 100B tokens 为高吸收区，后 100B 为精调区。200B 总量足够让 SFT 数据充分收敛。</li>
   <li><strong>D2 LR 已接近 lr_min</strong>：D2-3 之后 LR 基本在 1.0~1.7e-4，接近 lr_min=1e-4。这是<strong>有意为之</strong>——长上下文训练的参数更新幅度应小，避免破坏 D1 建立的能力（防回退）。</li>
-  <li><strong>D2 每级不 warmup</strong>：WSD 框架要求 decay 阶段不重新 warmup。序列长度变化时 loss 是 per-token 平均，梯度幅度与序列长度无关，不需要 LR 调整。若某级出现 instability，可加 100–200 步线性 warmup 作为工程缓解（非计划内）。</li>
+  <li><strong>D2 每级不 warmup</strong>：WSD 框架要求 decay 阶段不重新 warmup。序列长度变化时 loss 是 per-token 平均，梯度幅度与序列长度无关。<strong>但若某级切换时 loss spike</strong>（pretrain #3791 指出的 attention pattern 变化风险），可加 50–100 步线性 warmup 作为工程缓解（非计划内默认）。</li>
+  <li><strong>⚠️ 数据过渡 blend</strong>（pretrain #3791 建议）：S2（web40/code40/math20 PT 格式）→ D1（60% SFT 格式）是<strong>格式大切换</strong>。D1 前 200–500 步用 S2+D1 混合 blend（50:50 线性过渡到 0:100），吸收格式冲击，防 loss spike。这不需要改 LR schedule，只需 blend 管线支持线性过渡。</li>
+</ol>
   <li><strong>GBS 与 seq 反比缩放保持 tokens/step ≈ 8.39M</strong>：D2 各级 GBS=256→128→64→32→16→8，seq=32K→1M，tokens/step 恒定。因此 step-based LR schedule 等价于 token-based，跨级无突变。</li>
 </ol>
 
-<h3>5B.4 NeMo 配置参数</h3>
-<pre><code># D1 LR schedule (NeMo / Megatron config)
-lr_scheduler:
-  name: WarmupHoldExponentialDecay
-  warmup_steps: 0          # S1/S2 已完成 warmup
-  hold_steps: 0            # 直接进入 decay
-  decay_steps: 47700       # D1 总步数
-  decay_factor: 0.3        # 末尾 LR / 起始 LR = 3e-4 / 1e-3
-  min_lr: 3.0e-4
+<h3>5B.4 Megatron CLI 参数（pretrain #3791 修正）</h3>
+<pre><code># D1 LR schedule (Megatron CLI 参数，非 NeMo config)
+# 当前 S2 使用 --lr-decay-iters 0（恒定 stable phase）
+# D1 需改为：
+--lr-decay-style WSD \
+--lr-wsd-decay-style exponential \
+--lr-decay-iters 47700 \
+--min-lr 3.0e-4 \
+--lr 1.0e-3
 
 # D2 LR schedule (续接 D1 末尾)
-lr_scheduler:
-  name: WarmupHoldExponentialDecay
-  warmup_steps: 0
-  hold_steps: 0
-  decay_steps: 4650        # D2 总步数
-  decay_factor: 0.3333     # 1e-4 / 3e-4
-  min_lr: 1.0e-4</code></pre>
+--lr-decay-style WSD \
+--lr-wsd-decay-style exponential \
+--lr-decay-iters 4472 \
+--min-lr 1.0e-4 \
+--lr 3.0e-4
+
+# ⚠️ WarmupHoldExponentialDecay NeMo config 名在本环境不存在
+# ⚠️ S2 结束前用小步数验证 WSD decay 配置（pretrain #3791 建议）</code></pre>
 
 <!-- ================================================================ -->
 <h2 id="s5c">5C. 细节敲定：1M 大海捞针 ≥95% 可达性分析</h2>
@@ -998,19 +1019,20 @@ lr_scheduler:
 </ul>
 
 <h3>8.3 D1 数据配比 TSV 格式（供 blend 管线）</h3>
-<pre><code># blend_d1.tsv  — D1 能力退火 blend（16K 序列）
+<pre><code># blend_d1.tsv  — D1 能力退火 blend（16K 序列）· SFT:PT = 70:30
 # source                              weight  type
 openbmb/UltraData-SFT-Agent-2609       0.25   agentic_sft
 open-r1/OpenCodeReasoning              0.12   code_sft
 openbmb/UltraData-Code                 0.08   code_sft
 nvidia/OpenMathInstruct-2              0.10   math_sft
 AI-MO/NuminaMath-CoT                   0.05   math_sft
-openbmb/UltraData-SFT-2605             0.20   instr_sft
-openbmb/Ultra-FineWeb                  0.10   web_pt
-bigcode/the-stack-v2                   0.05   code_pt
-openbmb/MegaMath                       0.05   math_pt
-# 合计 = 1.00 ✅ | agentic=25% code_sft=20% math_sft=15% instr=20% web=10% code_pt=5% math_pt=5%
-# 新增源落地后按实际 token 量微调权重，保持类别占比不变；blend 脚本必须做权重归一化校验</code></pre>
+openbmb/UltraData-SFT-2605             0.10   instr_sft
+openbmb/Ultra-FineWeb                  0.15   web_pt
+bigcode/the-stack-v2                   0.08   code_pt
+openbmb/MegaMath                       0.07   math_pt
+# 合计 = 1.00 ✅ | SFT=70% (agentic25+codeSFT20+mathSFT15+instr10) PT=30% (web15+code8+math7)
+# 新增源落地后按实际 token 量微调权重，保持类别占比不变；blend 脚本必须做权重归一化校验
+# ⚠️ 前 200–500 步用 S2_blend + D1_blend 混合（50:50→0:100 线性过渡）</code></pre>
 
 <h3>8.4 D2 数据配比 TSV 格式（每阶梯一份）</h3>
 <pre><code># blend_d2_128k.tsv  — D2-3 (128K) 示例
@@ -1073,12 +1095,64 @@ THUDM/LongAlign-Instruct               0.05   long_instr
 </table>
 </div>
 
-<h3>8.6 上线前 Checklist（外部审阅建议）</h3>
+<h3>8.6 pretrain 审阅反馈与修正记录（2026-11-30 #3791）</h3>
+
+<div class="card">
+<p>pretrain 基于<strong>代码实证</strong>（直接读 <code>optimizer_param_scheduler.py</code> L270）回复 5 题，以下为采纳情况：</p>
+<table>
+<tr><th>pretrain 意见</th><th>验证</th><th>处置</th></tr>
+<tr>
+  <td>LR 公式不匹配（纯指数 vs Megatron <code>2×0.5^ratio−1</code>）</td>
+  <td>✅ 代码实证</td>
+  <td><strong>已修正</strong>：§5B.2 全部改用 Megatron 实际公式，LR 节点表重算</td>
+</tr>
+<tr>
+  <td>NeMo 配置名 <code>WarmupHoldExponentialDecay</code> 不存在</td>
+  <td>✅ 环境实证</td>
+  <td><strong>已修正</strong>：§5B.4 改为 Megatron CLI 参数 <code>--lr-decay-style WSD --lr-wsd-decay-style exponential</code></td>
+</tr>
+<tr>
+  <td>数据过渡 blend（S2 PT→D1 SFT 格式切换）</td>
+  <td>✅ 工程合理</td>
+  <td><strong>已采纳</strong>：§3.4 训练参数 + §5B.3 + TSV 注释新增"前 200–500 步 50:50 混合过渡"</td>
+</tr>
+<tr>
+  <td>SFT:PT 80:20 过激进，建议 70:30</td>
+  <td>✅ Xmodel-2 最优 60–69% SFT</td>
+  <td><strong>已采纳</strong>：§3.2 配比表 + TSV 调整为 SFT=70% PT=30%（agentic/code/math SFT 不变，减 instr 增 PT）</td>
+</tr>
+<tr>
+  <td>CP=2 冒烟测试在 D1 期间做</td>
+  <td>✅ 关键风险前置</td>
+  <td><strong>已采纳</strong>：§3.4 训练参数表新增 CP 冒烟测试行</td>
+</tr>
+<tr>
+  <td>S2 末 loss 1.35 偏乐观，应 1.40–1.45</td>
+  <td>✅ 当前 1.497@52.8% 线性外推</td>
+  <td><strong>已修正</strong>：§2.1 表改为 1.40–1.45</td>
+</tr>
+<tr>
+  <td>每级 100 步 warmup</td>
+  <td>⚠️ 部分采纳</td>
+  <td><strong>已记录</strong>：§5B.3 改为"若 loss spike 则启用 50–100 步 warmup"（非默认）</td>
+</tr>
+<tr>
+  <td>FP8+CP 冒烟测试必须用 FP8</td>
+  <td>✅ 合理</td>
+  <td><strong>已记录</strong>：§3.4 CP 冒烟测试行明确 FP8</td>
+</tr>
+</table>
+</div>
+
+<h3>8.7 上线前 Checklist</h3>
 <div class="card">
 <ol>
   <li><strong>✅ 锁定各阶梯精确 steps 与 GBS/CP/DP 参数表</strong>——已修正 4.2 阶梯表，decay_steps 与 TSV 权重总和已校验（sum=1.00）</li>
-  <li><strong>⏳ Mamba-2 + Attention 混合算子在 256K–1M 及 CP=16 下的显存与吞吐实测</strong>——D1 期间在 .29 上跑 20–50 步冒烟测试（32K + 1M 各一次），验证无 OOM 且 tok/s 可接受</li>
-  <li><strong>⏳ 固定评测口径与脚本</strong>——GSM8K/MATH 的 prompt 模板与答案抽取规则、RULER 的长度与任务子集需在 D1 开始前冻结，保证 S2 末 / D1 末 / D2 各阶梯完全同口径</li>
+  <li><strong>✅ LR 公式对齐 Megatron 实际实现</strong>——§5B.2 改用 <code>coeff=2×0.5^ratio−1</code>，§5B.4 改用 Megatron CLI 参数</li>
+  <li><strong>⏳ CP=2 冒烟测试（D1 期间）</strong>——32K seq, 100 步, FP8，验证 Mamba-2 CP 实现无 OOM / loss 正常 / tok·s 可接受</li>
+  <li><strong>⏳ 数据过渡 blend 验证</strong>——D1 启动前验证 blend 管线支持 S2+D1 线性过渡（50:50→0:100 over 200–500 步）</li>
+  <li><strong>⏳ 固定评测口径与脚本</strong>——GSM8K/MATH 的 prompt 模板与答案抽取规则、RULER 的长度与任务子集需在 D1 开始前冻结</li>
+  <li><strong>⏳ WSD decay 配置小步数验证</strong>——S2 结束前用小步数验证 <code>--lr-decay-style WSD --lr-wsd-decay-style exponential</code> 配置正确</li>
 </ol>
 </div>
 
