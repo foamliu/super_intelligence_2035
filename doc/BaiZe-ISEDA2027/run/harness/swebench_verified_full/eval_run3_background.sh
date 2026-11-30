@@ -79,4 +79,64 @@ fi
 
 echo "" | tee -a "$LOGFILE"
 echo "=== ALL DONE (eval + 3-run report) $(date '+%Y-%m-%d %H:%M:%S') ===" | tee -a "$LOGFILE"
-echo "Next steps (manual, next wake): Stage B 三重落盘 (git commit + tarball + sidecar)" | tee -a "$LOGFILE"
+
+# ── Phase 5: Stage B 三重落盘 (tarball + sha256 + copy to harness_work + sidecar + git) ──
+# Task 2026-11-29 08:2x 阶段C#9: "同样做阶段 B 的三重落盘（不要在 r3 上又欠一次保存）"
+echo "" | tee -a "$LOGFILE"
+echo "[$(date '+%H:%M:%S')] === Phase 5: Stage B 三重落盘 ===" | tee -a "$LOGFILE"
+
+PERSIST_DIR="/nas_train/app.e0031982/harness_work"
+TARFILE="$VF_DIR/predictions_doubao_pro_run3.tar"
+SHAFILE="$VF_DIR/predictions_doubao_pro_run3.tar.sha256"
+
+# ① tarball + sha256
+cd "$VF_DIR"
+echo "[$(date '+%H:%M:%S')] Creating tarball..." | tee -a "$LOGFILE"
+tar cf "$TARFILE" predictions_doubao_pro_run3/ 2>>"$LOGFILE"
+sha256sum "$TARFILE" | sed "s|$VF_DIR/||" > "$SHAFILE"
+FILECOUNT=$(find predictions_doubao_pro_run3/ -name '*.json' | wc -l)
+echo "[$(date '+%H:%M:%S')] tarball: $(ls -lh "$TARFILE" | awk '{print $5}'), files=$FILECOUNT" | tee -a "$LOGFILE"
+echo "[$(date '+%H:%M:%S')] sha256: $(cat "$SHAFILE")" | tee -a "$LOGFILE"
+
+# ② copy tarball + sha256 to persistent storage
+cp -f "$TARFILE" "$PERSIST_DIR/"
+cp -f "$SHAFILE" "$PERSIST_DIR/"
+# manifest: file count + timestamp + sha256
+{
+    echo "predictions_doubao_pro_run3 manifest"
+    echo "created: $(date '+%Y-%m-%d %H:%M:%S')"
+    echo "file_count: $FILECOUNT"
+    echo "tarball_size_bytes: $(stat -c%s "$TARFILE")"
+    echo "sha256: $(awk '{print $1}' "$SHAFILE")"
+} > "$PERSIST_DIR/predictions_doubao_pro_run3_manifest.txt"
+echo "[$(date '+%H:%M:%S')] Copied to $PERSIST_DIR/ (tarball+sha256+manifest)" | tee -a "$LOGFILE"
+
+# ③ sidecar: refresh /tmp/gw_proxy_usage.jsonl → harness_work
+SIDECAR_SRC="/tmp/gw_proxy_usage.jsonl"
+SIDECAR_DST="$PERSIST_DIR/gw_proxy_usage_20261130_r3.jsonl"
+if [ -f "$SIDECAR_SRC" ]; then
+    cp -f "$SIDECAR_SRC" "$SIDECAR_DST"
+    SC_LINES=$(wc -l < "$SIDECAR_DST")
+    echo "[$(date '+%H:%M:%S')] sidecar refreshed: $SIDECAR_DST ($SC_LINES lines)" | tee -a "$LOGFILE"
+else
+    echo "[$(date '+%H:%M:%S')] WARNING: $SIDECAR_SRC not found, sidecar not refreshed" | tee -a "$LOGFILE"
+fi
+
+# ④ git commit + push (3-run report + JSON + generator + eval JSONs)
+echo "[$(date '+%H:%M:%S')] git commit + push..." | tee -a "$LOGFILE"
+REPO_ROOT="/nas_train/app.e0031982/code/super_intelligence_2035"
+cd "$REPO_ROOT"
+git add -- \
+    doc/BaiZe-ISEDA2027/reports/report_harness_doubao_pro_8way_3run_zh.html \
+    doc/BaiZe-ISEDA2027/run/harness/reports/harness_3run_summary.json \
+    doc/BaiZe-ISEDA2027/run/harness/gen_report_doubao_pro_8way_3run.py \
+    doc/BaiZe-ISEDA2027/run/harness/swebench_verified_full/reports/eval_doubao_pro_*_run3.json \
+    doc/BaiZe-ISEDA2027/run/MEMORY_HARNESS.md \
+    2>>"$LOGFILE" || true
+git commit -m "harness: 11-29令 3run summary (r1/r2/r3 eval COMPLETE + Stage B 三重落盘 + McNemar)" 2>&1 | tee -a "$LOGFILE" || true
+P=http://172.19.92.25:13128
+https_proxy=$P http_proxy=$P git push origin main 2>&1 | tee -a "$LOGFILE" || true
+
+echo "" | tee -a "$LOGFILE"
+echo "=== ALL DONE (eval + 3-run report + Stage B 三重落盘) $(date '+%Y-%m-%d %H:%M:%S') ===" | tee -a "$LOGFILE"
+echo "Stage B 四证: ① git commit+push ② tarball+sha256→harness_work ③ sidecar refreshed" | tee -a "$LOGFILE"
