@@ -1,2 +1,3 @@
 [verified-full 21:01:22] predict pi: workers=1 pending=500 (serial)
 [verified-full 21:03:49]   -> patch-produced (patch=500B wall=142.9s)
+[verified-full 21:05:06]   -> patch-produced (patch=1724B wall=73.5s)
