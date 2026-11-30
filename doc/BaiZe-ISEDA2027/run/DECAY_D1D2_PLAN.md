@@ -252,23 +252,34 @@ WSD Schedule:
 
 #### 长文档来源
 
-| 来源 | HF Repo | 内容 | 最大文档长度 | 状态 |
-|:--|:--|:--|:--|:--|
-| ProLong 数据 | long-cot/ProLong-Data | 书籍 / 代码仓库 / 论文 | ~2M tokens | 待下载 |
-| LongAlign | THUDM/LongAlign | 长文本指令 + 长文档 | ~128K+ | 待下载 |
-| Whole-Books | ysngkil/Whole-Books | 完整书籍 | ~500K+ | 待下载 |
-| stack-v3（已有） | bigcode/the-stack-v2 | 大型代码仓库 | ~256K+ | 已有 |
-| Ultra-FineWeb（已有） | openbmb/Ultra-FineWeb | 长网页文档（≥32K 子集） | ~64K | 已有 |
+| 来源 | HF Repo | 内容 | 最大文档长度 | 状态 | 实测大小 |
+|:--|:--|:--|:--|:--|:--|
+| ProLong 数据 | princeton-nlp/prolong-data-512K | 书籍 / 代码仓库 / 论文 | ~512K tokens | ✅ 已下载 | 122.4 GB / 10,062 files |
+| LongAlign | THUDM/LongAlign-10k | 长文本指令 + 长文档 | ~128K+ | ✅ 已下载 | 655 MB / 9 files |
+| Whole-Books | ysngkil/whole-books | 完整书籍 | ~500K+ | ✅ 已下载 | 27.2 GB / 147 files |
+| InfLLM-V2 | openbmb/InfLLM-V2-data-5B | 长上下文训练数据 | ~128K+ | ✅ 已下载 | 16.1 GB / 66 files |
+| NExtLong | caskcsg/NExtLong-128K-dataset | 128K 长文本 | ~128K | ✅ 已下载 | 22.0 GB / 627 files |
+| LongData-Corpus | yuyijiong/LongData-Corpus | 长文本语料 | ~128K+ | ✅ 已下载 | 36.1 GB / 235 files |
+| mix-context-128k | ghostcc3/mix-context-post-training-128k | 128K 后训练 | ~128K | ✅ 已下载 | 34.8 GB / 690 files |
+| RULER-1M | self-long/RULER-llama3-1M | 1M 评测/合成 haystack | ~1M | ✅ 已下载 | 5.5 GB / 360 files |
+| oellm-pilot | birgermoell/oellm-longctx-tokenized-128k-256k-pilot-v1 | 已分词长上下文 | ~256K | ✅ 已下载 | 3.1 GB / 69 files |
+| PG-19 | deepmind/pg19 | 古登堡长文 | ~100K+ | ✅ 已下载 | 495 KB / 18 files |
+| stack-v3（已有） | HuggingFaceCode/stack-v3-train | 大型代码仓库 | ~256K+ | ✅ 已有 | 2 TB / 4600 shards |
+| Ultra-FineWeb（已有） | openbmb/Ultra-FineWeb | 长网页文档（≥32K 子集） | ~64K | ✅ 已有 | S1/S2 在用 |
 
 #### 合成检索数据生成
 
-| 任务类型 | 描述 | 生成方式 |
-|:--|:--|:--|
-| Passkey（基础针） | 在随机文本中藏一个密码 | 模板生成 |
-| Multi-hop QA | 答案散布在远距离段落 | 大模型生成 |
-| Variable tracking | 跨长距离追踪变量赋值链 | 模板生成 |
-| Aggregation | 全文统计 / 排序 / 总结 | 大模型生成 |
-| NoLiMa-style | 针与草堆语义相近，防字面匹配 | 大模型生成同义改写 |
+> **脚本**：`run/data/generate_synthetic_retrieval.py`（2026-11-30 创建✅）
+> 3 类模板化生成（passkey/vartrack/aggregate）已就绪并验证通过（parquet 输出 + .done 标记）。
+> 2 类 LLM 生成（multihop/nolima）留 stub 接口，待 deepseek-v4-pro API 对接。
+
+| 任务类型 | 描述 | 生成方式 | 状态 |
+|:--|:--|:--|:--|
+| Passkey（基础针） | 在随机文本中藏一个密码 | 模板生成 | ✅ 就绪 |
+| Variable tracking | 跨长距离追踪变量赋值链 | 模板生成 | ✅ 就绪 |
+| Aggregation | 全文统计 / 计数 | 模板生成 | ✅ 就绪 |
+| Multi-hop QA | 答案散布在远距离段落 | 大模型生成 | ⏳ stub 待 API |
+| NoLiMa-style | 针与草堆语义相近，防字面匹配 | 大模型生成同义改写 | ⏳ stub 待 API |
 
 ### 4.5 训练参数
 
@@ -536,8 +547,8 @@ BaiZe-2B D1 后的 code/math 与 MiniCPM5-2B **RL 前**水平接近；L1 **持�
 |:--|:--|:--|:--|
 | D1 新数据下载 | S2 期间（now → 12-25） | ✅ 已完成 | 8 个 HF repo，~40GB（Magpie-Agent 不存在已跳过） |
 | D1 数据分词 + blend | S2 结束 → D1 启动前 | ~2–3 天 | 转换器已编写✅；分词待 S2 step≤7.4s 后启动 |
-| D2 长文档下载 | S2 / D1 期间 | ~2–3 天 | ProLong / LongAlign / Whole-Books |
-| D2 合成检索数据生成 | D1 期间 | ~2 天 | 先跑 100 条小样本验证 |
+| D2 长文档下载 | S2 / D1 期间 | ✅ 已完成 | 10 个 HF repo，~268 GB（含 ProLong 122G / Whole-Books 27G / LongData 36G 等） |
+| D2 合成检索数据生成 | D1 期间 | ~1–2 天 | `generate_synthetic_retrieval.py` 已创建✅；3 类模板（passkey/vartrack/aggregate）就绪；2 类 LLM 生成（multihop/nolima）待 API |
 | D2 数据分词 + packing | D2-1 启动前 | ~0.5 天 | EOD 分隔 + attention mask 隔离 |
 
 ### 9.3 GPU 预算

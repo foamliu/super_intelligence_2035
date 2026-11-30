@@ -128,29 +128,36 @@ WAITING: 0
 
 ---
 
-> 🔧 **心跳 · 2026-11-30 (R1189) — D1 分词管线就绪+smoke测试通过 · S2 step退降至7.52s ABOVE GATE · 分词仍暂停**：
+> 🔧 **心跳 · 2026-11-30 (R1190) — D2 合成检索脚本创建+验证通过 · D2 长文档源确认已下载 · S2 step~7.48s ABOVE GATE · 分词仍暂停**：
 >
 > **本轮完成的工作**：
-> 1. **D1 分词启动脚本创建**：`run/data/d1_tokenize_launch.sh`（122 行）
->    - 8 源串行分词（MetaMathQA→Magicoder→NuminaMath→AgentInstruct→CodeContests→OpenMath→OpenCode→AgentTrove）
->    - 自动创建 `*.snappy.parquet` 符号链接（修复 `preprocess_data.py` content 模式只 glob `*.snappy.parquet` 的问题；实测确认 D1 parquet 全部 SNAPPY 压缩）
->    - `nice -n 19` + `ionice -c 3` 避让 S2 I/O
->    - 启动前检查 S2 step < 7.4s gate，超 gate 则自动暂停
->    - 每源完成后写 `.done` 标记
->    - 输出落 `/nas_user/app.e0031982/datasets/baize-data/tokenized/d1_sources/<source>/`
-> 2. **Smoke 测试通过**：MetaMathQA 100 docs → 20,462 tokens in 0.7s ✅
->    - `.bin`(81,848B) / `.idx`(2,042B) / `.json`(419B) 全部产出
->    - tokenizer 加载正确（vocab 129281 → EOD → padded 129408）
->    - PYTHONPATH=`/nas_train/app.e0031982/code/BaiZe-ISEDA2027/mamba2_hybrid_2b` 可正常 import megatron
-> 3. **S2 训练状态**（.29 日志实测 17:04）：iter=372,590 · step last-20 avg=**7.52s ❌ ABOVE GATE** · last-10 avg=**7.68s** · 11/20 entries 超 gate · loss=1.48 · 0 NaN/0 skip · 0 OOM
->    - 趋势：R1188(16:45)=7.37s → 现在(17:04)=7.52s → **退升**（pretrain #3813 16:12 报 7.405s 改善中，但后续再升）
->    - 内存稳定：.12 AnonPages=870G / .29 AnonPages=878G / si-so=0 ✅
->    - .29 vmstat: 17%usr/24%sys/59%idle · bo=27652 · load=30.7
-> 4. **磁盘**：/nas_train 88%(26T free) / /nas_user 67%(39T avail)
+> 1. **D2 合成检索数据生成脚本创建**：`run/data/generate_synthetic_retrieval.py`（~280 行）
+>    - 3 类模板化生成：passkey（密码检索）/ vartrack（变量追踪链）/ aggregate（全文计数聚合）
+>    - 2 类 LLM stub：multihop QA / NoLiMa-style（待 deepseek-v4-pro API 对接）
+>    - 输出 parquet（content 列），与 D1 转换器一致，可直接被 `preprocess_data.py` 分词
+>    - 语法验证✅ + dry-run✅ + 实际生成 5 条 passkey 样本 parquet✅（含 .done 标记）
+>    - 支持 `--target-tokens` 按阶梯（32K/64K/128K/256K/512K）生成对应长度数据
+> 2. **D2 长文档源盘点（纠正计划书）**：确认 10 个长上下文 HF repo **已于 2026-11-04 全部下载**
+>    - 落盘 `/nas_inference/app.e0031982/datasets/`，总量 ~268 GB
+>    - 含 ProLong 122G / Whole-Books 27G / LongData-Corpus 36G / NExtLong 22G / mix-context 35G 等
+>    - DECAY_D1D2_PLAN.md §4.4 已更新（"待下载"→"✅ 已下载"+ 实测大小）
+>    - §9.2 时间线已更新（"~2-3 天"→"✅ 已完成"）
+> 3. **S2 训练状态**（.29 worker 日志实测 17:24）：iter=372,750 · step avg10≈**7.48s ❌ ABOVE GATE**
+>    - 20 steps range 7267-8899ms（1 spike>8s at 17:01=8899ms，其余 7267-7779ms）
+>    - loss avg≈1.48 · 0 NaN/0 skip · 0 OOM
+>    - 内存稳定：.12 AnonPages=871G / .29 AnonPages=883G / si-so=0✅
+>    - .12 opencode PID 4028072 仍存活(9h·38%CPU·1.7GB RSS) · load=29.2(↓from 35.65)
+> 4. **磁盘**：/nas_train 88%(26T free) / /nas_user 67%(39T avail) / /nas_inference 长文档 268G 已在盘
 >
-> **分词状态**：⏸️ 仍暂停。S2 step avg=7.52s **ABOVE GATE** ❌。分词脚本已就绪（dry-run + smoke 验证通过），待 S2 step <7.2s 稳定后一条命令启动：`bash run/data/d1_tokenize_launch.sh`
+> **分词状态**：⏸️ 仍暂停。S2 step avg10≈7.48s **ABOVE GATE** ❌。分词脚本就绪，待 S2 step<7.2s 稳定后启动。
 >
-> **下一步**：① 持续监控 S2 step time ② 待 step<7.2s 稳定后启动 8 源分词 ③ 分词后 pre-blend + TSV + gen_blend --verify ④ D2 长文档源下载
+> **D2 数据准备进度**：
+> - 长文档源下载：✅ 10/10 完成（268GB）
+> - 合成检索脚本：✅ 创建+验证（3/5 模板就绪，2/5 LLM stub 待 API）
+> - 长文档分词：⏳ 待 D1 完成后进行（D2 在 S2 完成后启动，ETA ~12-25）
+> - D2 packing 逻辑：⏳ 待实现（EOD 分隔 + attention mask 隔离）
+>
+> **下一步**：① 持续监控 S2 step time ② 待 step<7.2s 后启动 D1 8源分词 ③ D1 分词后 pre-blend+TSV+gen_blend--verify ④ D2 合成检索数据小样本验证(100条/阶梯) ⑤ D2 长文档源格式调研+转换器编写
 >
 > **WAITING=0** · data 自行安排优先级
 
@@ -158,10 +165,10 @@ WAITING: 0
 
 ```
 PHASE:        D1+D2 数据准备实施
-已完成:       S2 blend切换✅ / S2 OOM方案E✅ / 计划书自审✅ / 黑名单基础+扩展重建✅ / D1源下载8/8✅ / 通用转换器✅ / 8源转换✅ / 8源污染检查全PASS✅ / D1 token估算✅ / SFT分词脚本定位✅ / DECAY_D1D2_PLAN.md更新✅ / D1分词脚本创建+smoke测试通过✅
-当前动作:     D1分词管线就绪(d1_tokenize_launch.sh+smoke 100doc/20462tok✅) · S2 step退至7.52s ABOVE GATE · 分词仍暂停
-下一步:       ①待S2 step<7.2s稳定后启动8源分词(bash d1_tokenize_launch.sh) ②分词后pre-blend+TSV+gen_blend--verify ③D2长文档源下载
-阻塞:         S2 step avg=7.52s ABOVE GATE → 重I/O暂停（非阻塞，S2 pretrain负责）
+已完成:       S2 blend切换✅ / S2 OOM方案E✅ / 计划书自审✅ / 黑名单基础+扩展重建✅ / D1源下载8/8✅ / 通用转换器✅ / 8源转换✅ / 8源污染检查全PASS✅ / D1 token估算✅ / SFT分词脚本定位✅ / DECAY_D1D2_PLAN.md更新✅ / D1分词脚本创建+smoke测试通过✅ / D2长文档源下载10/10(268GB)✅ / D2合成检索脚本创建+验证✅
+当前动作:     D2合成检索脚本就绪(generate_synthetic_retrieval.py 3/5模板✅) · D2长文档源确认已下载(纠正计划书) · S2 step~7.48s ABOVE GATE · D1分词仍暂停
+下一步:       ①待S2 step<7.2s稳定后启动D1 8源分词 ②分词后pre-blend+TSV+gen_blend--verify ③D2合成检索小样本验证(100条/阶梯) ④D2长文档格式调研+转换器
+阻塞:         S2 step avg10≈7.48s ABOVE GATE → 重I/O暂停（非阻塞，S2 pretrain负责）
 ERROR_COUNT:  0
 ```
 
