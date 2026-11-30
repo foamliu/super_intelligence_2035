@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Generate report_edafb_lite500_thermometer_zh.html — rolling thermo curve.
 Reads eval/status_thermo_r*.jsonl + status_thermo_r*.repo_commit + live_eval_changes.tsv.
+CLEAN/MIXED/VOID status uses the NEW Lite-only criteria (2026-11-30 user order),
+loaded from reports/thermo_clean_retro_summary.json (produced by _audit_clean_retro.py).
 Self-contained: inline CSS, inline SVG (no external links, no <script>).
 """
 import json, glob, os, datetime, statistics
@@ -9,6 +11,13 @@ BENCH = '/nasdata/app.e0031982/code/EDA-Flow-Bench'
 EVAL = BENCH + '/eval'
 LEC = '/nasdata/app.e0031982/code/super_intelligence_2035/doc/ZhuLong_DAC2027/benchmark/designflow/live_eval_changes.tsv'
 OUT = '/nasdata/app.e0031982/code/super_intelligence_2035/doc/ZhuLong_DAC2027/run/reports/report_edafb_lite500_thermometer_zh.html'
+RETRO_JSON = '/nasdata/app.e0031982/code/super_intelligence_2035/doc/ZhuLong_DAC2027/run/reports/thermo_clean_retro_summary.json'
+
+# Load new Lite-only statuses from retroactive recalculation
+retro = {}
+if os.path.exists(RETRO_JSON):
+    for r in json.load(open(RETRO_JSON)).get('rounds', []):
+        retro[r['round']] = r.get('new_status', '?')
 
 def load_round(n):
     f = f'{EVAL}/status_thermo_r{n}.jsonl'
@@ -29,6 +38,9 @@ def load_round(n):
             rcf=f'{EVAL}/status_thermo_r{n}.repo_commit'
             if os.path.exists(rcf): rc=open(rcf).read().strip()[:12]
             mtime=datetime.datetime.fromtimestamp(os.path.getmtime(state_path)).strftime('%m-%d %H:%M')
+            # Apply retro override (VOID stays VOID per Lite-only criteria)
+            if n in retro:
+                state = retro[n] if retro[n] == 'VOID' else state
             return dict(n=n, total=0, PASS=0, FAIL=0, ERROR=0, decided=0, p1=0, rc=rc, mtime=mtime, fuse=0, state=state)
         return None
     rows=[json.loads(l) for l in open(f) if l.strip()]
@@ -57,6 +69,21 @@ def load_round(n):
             age=(datetime.datetime.now().timestamp()-os.path.getmtime(logf))/60
             if age<10: state='running'
         except Exception: pass
+    # Override with new Lite-only status from retroactive recalculation (2026-11-30 user order)
+    # VOID rounds keep VOID (VOID priority). Running rounds keep 'running' if not in retro.
+    if n in retro:
+        new_st = retro[n]
+        if new_st == 'VOID':
+            state = 'VOID'
+        elif new_st == 'CLEAN':
+            state = 'CLEAN'
+        elif new_st == 'MIXED':
+            # Don't override a still-running round's 'running' label, but for closed rounds use MIXED
+            if state != 'running':
+                state = 'MIXED'
+            else:
+                state = 'MIXED'  # running but already MIXED (Lite-500 touched during run)
+        # else keep detected state
     return dict(n=n, total=len(rows), PASS=c['PASS'], FAIL=c['FAIL'], ERROR=c['ERROR'],
                 decided=decided, p1=p1, rc=rc, mtime=mtime, fuse=fuse, state=state)
 
@@ -105,15 +132,21 @@ svg=f'<svg width="{W}" height="{H}" viewBox="0 0 {W} {H}" font-family="sans-seri
     + f'<text x="{pad-6}" y="{pad+4}" text-anchor="end" font-size="10" fill="#888">{maxp:.0f}%</text>' \
     + ''.join(bars) + '</svg>'
 
-# clean rounds stats
+# clean rounds stats (NEW Lite-only criteria: CLEAN = 0 Lite-500 judge-file touches during round)
 cleans=[r for r in rounds if r['state']=='CLEAN']
 clean_stat=''
-if cleans:
+if len(cleans)>=3:
     ps=[r['p1'] for r in cleans[-3:]]
+    m=statistics.mean(ps); s=statistics.stdev(ps)
+    clean_stat=f'<p><b>最近 3 个 CLEAN 轮 mean±std</b>：{m:.2f}% ± {s:.2f}%（基于 r{", r".join(str(r["n"]) for r in cleans[-3:])}）· Lite-only 口径（2026-11-30 用户令）</p>'
+elif cleans:
+    ps=[r['p1'] for r in cleans]
     m=statistics.mean(ps); s=statistics.stdev(ps) if len(ps)>1 else 0
-    clean_stat=f'<p><b>最近 3 个 CLEAN 轮 mean±std</b>：{m:.2f}% ± {s:.2f}%（基于 {len(cleans[-3:])} 轮）</p>'
+    clean_stat=(f'<p><b>CLEAN 轮（Lite-only 口径）</b>：仅 {len(cleans)} 个（r{", r".join(str(r["n"]) for r in cleans)}）· '
+                f'{m:.2f}% ± {s:.2f}%（<b>不足 3 轮，不入论文 3-run mean±std</b>）· 继续体温计循环等凑齐第 3 个 CLEAN 轮。</p>'
+                f'<p class="note">新判据（2026-11-30 用户令）：CLEAN = 0 FUSE 且本轮期间 Lite-500 判分文件无实质变化（git log 触及 Lite-500 case 目录的 commit = 0 且 live_eval_changes 中 Lite-500 行 = 0）。non-Lite 池活动不计入。</p>')
 else:
-    clean_stat='<p><b>最近 3 个 CLEAN 轮 mean±std</b>：暂无 CLEAN 轮（designflow 持续提交，CLEAN 轮待积累）。论文 3-run 数字将取「同一 repo_commit 下 3 个 CLEAN 轮」。</p>'
+    clean_stat='<p><b>CLEAN 轮（Lite-only 口径）</b>：暂无。论文 3-run 数字将取「3 个 CLEAN 轮」mean±std。</p>'
 
 # rounds table
 trows=''
@@ -164,7 +197,7 @@ code{{font-size:11px;color:#555}}
 <tr><th>轮</th><th>收口时间</th><th>状态</th><th>PASS</th><th>FAIL</th><th>ERROR</th><th>decided</th><th>Pass@1</th><th>FUSE/额度/熔断</th><th>repo_commit</th></tr>
 {trows if trows else '<tr><td colspan="10">暂无数据</td></tr>'}
 </table>
-<p class="note">状态判定：CLEAN=0 FUSE 且窗口内 repo_commit 未变 + live_eval_changes 无新增；MIXED=窗口内 designflow 改判；VOID=FUSE/额度耗尽/熔断。</p>
+<p class="note">状态判定（<b>Lite-only 口径 · 2026-11-30 用户令</b>）：CLEAN=0 FUSE 且本轮期间 Lite-500 判分文件无实质变化（git log 触及 Lite-500 case 目录 commit=0 且 live_eval_changes 中 Lite-500 行=0）；MIXED=本轮期间 Lite-500 判分文件有实质变化；VOID=FUSE/额度耗尽/熔断/harness bug（VOID 优先）。non-Lite 池活动不计入。回溯详见 <code>reports/thermo_clean_criteria_audit.md</code> §5。</p>
 
 <h2>3-run 收敛</h2>
 {clean_stat}

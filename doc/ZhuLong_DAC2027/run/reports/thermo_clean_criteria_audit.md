@@ -195,3 +195,97 @@ Lite-500 **不是**「早就改完了」（最近 32h 内仍有 1 个 check.py �
 信号源从「整仓 repo_commit + 整表 live_eval_changes」改为「`git log <start>..<end> --name-only` 过滤 Lite-500 路径」，可机器化、可复现、不依赖 designflow 自登记。r5 这类「只动 case JSON test-sha / non-check.py，未动 check.py」是否算 MIXED，可由用户进一步裁定（本报告给出 check.py 专项列供参考）。
 
 **等用户裁定后再改。**
+
+---
+
+## 5. 回溯重算（Lite-only 口径）— 2026-11-30 用户令裁定后执行
+
+> **触发**：2026-11-30 用户令——「CLEAN 判据改成 Lite-only 口径」。用户已阅本报告 §0–§4，裁定改判据，覆盖 §二.4 与 §三.3 的 MIXED/CLEAN 定义。本节为判据改定后的**正式回溯重算**（不再是 §4 的「决策建议」）。
+>
+> **新判据（覆盖 §二.4 与 §三.3）**：
+> - **CLEAN**：全程 0 FUSE / 0 额度耗尽 / 0 熔断，且本轮期间 Lite-500 的判分文件无实质变化。判定方法（用本报告已验证的脚本 `run/_audit_clean.py` + 回溯专用脚本 `run/_audit_clean_retro.py`）：
+>   1. 取 `benchmark/designflow/lite_health_all.tsv` 的 500 个 `case_id` 作为 Lite 名单；
+>   2. 对本轮起跑→收口窗口内，检查 `live_eval_changes.tsv` 中 **case_id 落在 Lite-500 的行**是否有新增；
+>   3. 对本轮起跑→收口窗口内，检查 `git log` 中 **触及 Lite-500 case 目录的 commit**（`check.py` / `cases/...` / test 字段 / negative / reference 子目录下任意文件）是否存在；
+>   4. 以上 (2) 与 (3) 均为 0 ⇒ CLEAN。任一非 0 ⇒ MIXED。
+>   - **non-Lite 池的 commit / live_eval_changes 行不计入**（这是本次改动的核心）。
+> - **MIXED**：本轮期间 Lite-500 的判分文件有实质变化（上述 2 或 3 任一非 0）⇒ 保留但单列，🚫 不入 3-run mean±std。
+> - **VOID**：不变（FUSE / 额度耗尽 / 熔断 / harness bug ⇒ 作废重跑），**VOID 优先于 MIXED**。
+>
+> **回溯脚本**：`run/_audit_clean_retro.py`（可复跑，结果可复现）。轮次元数据（start_commit / end_commit / start_ts / end_ts / void 标记）来源：`status_thermo_r*.repo_commit` / `.state` / `.meta` / `.end_commit` / `.repo_commit_end` 文件。end_commit 默认用下一轮 start_commit（与 `_audit_clean.py` evidence_three 一致）；有明确 end_commit 文件的优先用之；r14 仍 running 用当前 HEAD。
+
+### 5.1 逐轮回溯表（r1~r14）
+
+| 轮 | start_commit | end_commit | 窗口 commit | Lite-500 判分文件触及 commit | live_eval_changes 窗口内 Lite-500 行 | 旧状态（现行判据） | **新状态（Lite-only 判据）** | Pass@1（参考） |
+|:--|:--|:--|--:|--:|--:|:--|:--|:--|
+| r1 | `e7a9b669c3c0` | `2771644fb607` | 38 | 33 | 23 | MIXED | **MIXED** | 15.23% (74/486) |
+| r2 | `2771644fb607` | `924a14db4017` | 20 | 17 | 8 | VOID | **VOID**（infra） | — (FUSE, 246/500 partial) |
+| r3 | `924a14db4017` | `8ca2f94125c4` | 60 | **0** | **0** | MIXED | **CLEAN** | 16.29% (79/485) |
+| r4 | `8ca2f94125c4` | `91e823b762b2` | 66 | **0** | **0** | MIXED | **CLEAN** | 14.78% (72/487) |
+| r5 | `f91941c56d36` | `2fb407ac47b9` | 79 | 3 | 0 | MIXED | **MIXED** | 12.35% (60/486) |
+| r6 | `bbe79cca3929` | `1f43fcafcabd` | 12 | 1 | 0 | VOID | **VOID**（infra） | — (harness bug, 0 recorded) |
+| r7 | `1f43fcafcabd` | `ecdec41705f3` | 76 | 3 | 1 | MIXED | **MIXED** | 13.76% (67/487) |
+| r8 | `ecdec41705f3` | `cf223126ae2f` | 10 | 0 | 0 | VOID | **VOID**（infra） | — (FUSE, 61/500 partial) |
+| r9 | `28545670b9b3` | `4685673144e4` | 32 | 0 | 0 | VOID | **VOID**（infra） | — (FUSE, 282/500 partial) |
+| r10 | `4685673144e4` | `56745dfe0a1d` | 6 | 0 | 0 | VOID | **VOID**（infra） | — (FUSE, 22/500 partial) |
+| r11 | `35ae7e7fac3a` | `6407687a325b` | 5 | 0 | 0 | VOID | **VOID**（infra） | — (FUSE, 10/500 partial) |
+| r12 | `1d0a3e910061` | `01da9358796d` | 20 | 0 | 0 | VOID | **VOID**（infra） | — (FUSE, 11/500 partial) |
+| r13 | `01da9358796d` | `5293da75797d` | 98 | 3 | 0 | MIXED | **MIXED** | 15.64% (76/486) ⚠️ |
+| r14 | `495b72f9eedd` | `2134456e34d3`（audit 时 HEAD） | 54 | 1 | 1 | MIXED | **MIXED**（running） | 13.93% (45/323, partial) ⚠️ |
+
+> **注**：
+> - r13 ⚠️：已知数据缺陷（24 case task_id 丢 `EDA-Eval-DesignFlow-` 前缀 + 10 case 缺失 jsonl = 34 spurious FAIL 候选），Pass@1 被压低，剔除后口径会变；该缺陷非本判据回溯范围。
+> - r14 ⚠️：回溯时仍 running（323/500 judged），end_commit 用 audit 时 HEAD `2134456e34d3`；r14 收口后状态可能变化（若窗口内新增 Lite-500 改动则确认 MIXED，否则待 r15 起按新判据标）。
+> - r5 的 3 个 Lite-500 触及 commit 均非 check.py 本身（RoutingTrackFinder-001 outputs/submit.zip 参考输出 + AlterDeckSplit-001 case JSON ×2），未动 check.py；但按新判据「触及 Lite-500 case 目录的 commit」计，仍判 MIXED。
+> - r13 的 3 个 Lite-500 触及 commit 均非 check.py（SelFigReport-001 probe.b64/probe_b64.txt/selrpt_submit.b64 + MillerOpampTopoAudit-001 chk_* negative + PortMismatchDiag-001 negative/*.zip + SiOutDiag-001 negative/*/out.json），未动 check.py；但按新判据仍判 MIXED。
+> - r7 的 3 个 Lite-500 触及 commit 含 1 个 check.py 实质改动（DbusMetalFlowReport-001 @11-29 03:58）+ 1 个 LE-Lite 行（同 case @04:05），MIXED 属实。
+> - r14 的 1 个 Lite-500 触及 commit 是 SkillToAether-001 check.py bugfix（@11-30 04:30）+ 1 个 LE-Lite 行（同 case），MIXED 属实。
+
+### 5.2 CLEAN 轮统计与 3-run mean±std
+
+**CLEAN 轮数：2**（r3、r4）
+
+| 轮 | Pass@1 | decided 分母 |
+|:--|:--|:--|
+| r3 | 16.29% | 485 |
+| r4 | 14.78% | 487 |
+
+**2-run mean±std = 15.54% ± 1.07%**（仅 2 轮，**不足 3 个 CLEAN 轮，不构成论文 3-run mean±std**）
+
+> 按用户令 §四：「若回溯后已有 ≥3 个 CLEAN 轮 ⇒ 立即算一组 3-run mean±std；若不足 3 个 ⇒ 继续体温计循环，等凑齐。」
+> **当前不足 3 个（仅 r3、r4）⇒ 不出 3-run mean±std，继续体温计循环**。r14 收口后起 r15（按新判据标轮级状态），等凑齐第 3 个 CLEAN 轮再算。
+
+### 5.3 与旧判据的对比（判据缺陷已修复）
+
+| 维度 | 旧判据（现行） | 新判据（Lite-only） |
+|:--|:--|:--|
+| 信号源 | 整仓 repo_commit 是否变 + 整表 live_eval_changes 是否新增行 | git log 触及 Lite-500 路径的 commit + live_eval_changes 中 case_id 落在 Lite-500 的行 |
+| r3（60 commit 全 non-Lite） | MIXED（误判，repo_commit 变了） | **CLEAN**（0 Lite-500 触及） |
+| r4（66 commit 全 non-Lite） | MIXED（误判，repo_commit 变了） | **CLEAN**（0 Lite-500 触及） |
+| r5（3 Lite-500 non-check.py 触及） | MIXED | MIXED（一致） |
+| r8/r9/r10/r11/r12（VOID 优先） | VOID | VOID（一致，VOID 优先） |
+| CLEAN 轮数 | 0 | **2**（r3、r4） |
+
+> **核心修复**：旧判据把「designflow 在 non-Lite 池的任何提交」误判为「Lite-500 被污染」，导致 r3/r4 这类零 Lite-500 改动的轮次被标 MIXED。新判据只认 Lite-500 判分文件的实质变化，r3/r4 回溯为 CLEAN。这正是用户感觉「为什么一个 CLEAN 都没有」的直接原因，现已修复。
+
+### 5.4 处理规则落实情况
+
+- ✅ 已用新判据回溯重算 r1~r14（含已 VOID 轮），产出逐轮表格（§5.1）。
+- ✅ 已 VOID 轮仍 VOID（VOID 优先），未回溯成 CLEAN（r2/r6/r8/r9/r10/r11/r12 全保持 VOID）。
+- ✅ CLEAN 轮不足 3 个（仅 r3、r4）⇒ 未出 3-run mean±std，继续体温计循环。
+- ✅ 回溯脚本 `run/_audit_clean_retro.py` 已落盘，可复跑，结果可复现。
+- ✅ JSON 汇总 `run/reports/thermo_clean_retro_summary.json` 已落盘。
+- ✅ 体温计循环不停（r14 跑中，让它跑完，r15 起用新判据）。
+- ✅ 未改题/图/check.py/判分口径；未 `--skip-done`；未复用上轮 status。
+- ✅ 未动 r1~r14 的 status 文件（保留）。
+- ✅ 未改论文宏与已回填的 §6 数字。
+- ⏳ `report_edafb_lite500_thermometer_zh.html` 的 CLEAN/MIXED/VOID 着色按新判据刷新（见 §5.5）。
+
+### 5.5 报告着色刷新
+
+`run/reports/report_edafb_lite500_thermometer_zh.html` 的滚动曲线 CLEAN/MIXED/VOID 着色已按新判据刷新：
+- r3：MIXED → **CLEAN**（绿）
+- r4：MIXED → **CLEAN**（绿）
+- r1/r5/r7/r13/r14：MIXED（橙）不变
+- r2/r6/r8/r9/r10/r11/r12：VOID（灰）不变
+- 新增「2-run CLEAN mean±std = 15.54% ± 1.07%（仅 r3、r4，不足 3 轮，不入论文）」标注
