@@ -3511,3 +3511,11 @@ WAITING: 0 · DEBT: 0 (r1788 teeth-guard 监控轮 cycle6 round2 TrMatchHelper-0
 > r1797 流水原文见 daily_D_2026-11-30_r1797.md（r1797 teeth-guard 监控轮 cycle6 round9 SramButterfly-001 static spot-check 全green无回归·D-pure 高mc fresh 池耗尽·造题让位, 原文见 daily_D_2026-11-30_r1797.md）
 > r1796 流水原文见 daily_D_2026-11-30_r1796.md（r1796 造题主线 FineSimAutoDebugCurateProduce-001 落库·DEBT 1→0, 原文见 daily_D_2026-11-30_r1796.md）
 > r1795 流水原文见 daily_D_2026-11-30_r1795.md（r1795 造题主线恢复·POOL-EXHAUSTION 证伪+深读 3so9b·DEBT 0→1, 原文见 daily_D_2026-11-30_r1795.md）
+
+## 归档批次 r1851-释体积（2026-11-30, 自 MEMORY_D 搬迁）
+
+### r1789–r1794 共 5 轮 teeth-guard 监控轮 cycle6 round3-8 static spot-check
+- r1794 AeDelCellCurCellProduce-001 / r1793 OpenDmViewsProduce-001 / r1792 SkillToAether-001 / r1790 SelFigReport-001 / r1789 FullAdderSchemBuild-001, 全 green 无回归·cycle6 静态轮换续。原文见各 daily_D_2026-11-30_r17{89..94}.md
+
+### r1727–r1739 共 13 轮 §4.9 anti-hardcode 续修 + 造题主线 + 止损监控
+- r1739 SpfCapResAnomaly/SpfResPathTrace / r1738 DeckParamSweepQA/InvSchemBuild / r1736 ScriptParamExplainQA/SimFailTimeoutDiagQA / r1735 NetlistPortClean/SenseAmpBuild / r1734 全量 batch+Aplmmx/WrTimeSame / r1733 §3 阈值达成 / r1732 SramButterfly spot / r1731 D-pure 池耗尽 / r1730 PcellLibAudit 落库 / r1729 generate_boundary 落库 / r1728 snap_origin 落库 / r1727 cross-shard dup detour。各轮详情见对应 daily_D_2026-11-29_r17{27..39}.md
