@@ -2,10 +2,10 @@
 
 WAITING: 0
 
-> 🔧 **心跳 · 2026-12-01 (R1205) — D1 OMI扫描+过滤完成(6/8✅) + AT/OCR扫描运行中 + mixcontext 118/227 + prolong v2 11.6GB + S2 iter~380k ✅**：
+> 🔧 **心跳 · 2026-12-01 (R1206) — D1 污染7/8✅ + AT scan 运行中(2h+, --workers bug) + mixcontext 138/227 + prolong v2 17GB写入中 + S2 iter=379,790 step=7.380s ✅**：
 >
 > **本轮完成的工作**：
-> 1. **D1 污染检查 6/8 源完成（扫描+过滤）**：
+> 1. **D1 污染检查 7/8 源完成（扫描+过滤），AgentTrove 最后一个运行中**：
 >    | 源 | 文档数 | 污染数 | 污染率 | 判定 | 过滤后 | 状态 |
 >    |:--|--:|--:|--:|:--|--:|:--|
 >    | AgentInstruct | 1,866 | 0 | 0.00% | CLEAN | N/A | ✅ |
@@ -13,37 +13,33 @@ WAITING: 0
 >    | MetaMathQA | 789,992 | 3,090 | 0.39% | CONTAMINATED | 786,902 | ✅ |
 >    | NuminaMath-CoT | 859,494 | 2,400 | 0.28% | CONTAMINATED | 857,094 | ✅ |
 >    | CodeContests | 13,416 | 17 | 0.13% | CONTAMINATED | 13,399 | ✅ |
->    | OpenMathInstruct-2 | 21,258,507 | 200,876 | 0.94% | CONTAMINATED | 21,057,631 | ✅ NEW |
->    | OpenCodeReasoning | 735,255 | 3,646 | 0.50% | CONTAMINATED | 731,609 | ✅ NEW |
->    | AgentTrove | — | — | — | 🔄 scanning | — | 运行中(1h58m) |
->    - OMI scan JSON 已完成（07:38 写入）：21.3M docs, 200,876 contaminated, 0.9449%
->    - OMI batch_filter 已完成：53/53 files, 21,258,507 → 21,057,631 (removed 200,876), 11GB parquet_clean/
->    - OCR scan JSON 已完成（07:44 写入）：735,255 docs, 3,646 contaminated, 0.4959%
->    - OCR batch_filter 已完成：40/40 files, 735,255 → 731,609 (removed 3,646)
->    - AT scan 进程仍活跃（nice=19, ~2h），JSON 仍为 NO_DATA 初始态
->    - contamination/README.md 已更新（OMI+OCR 行 + filtered output table）
+>    | OpenMathInstruct-2 | 21,258,507 | 200,876 | 0.94% | CONTAMINATED | 21,057,631 | ✅ |
+>    | OpenCodeReasoning | 735,255 | 3,646 | 0.50% | CONTAMINATED | 731,609 | ✅ |
+>    | AgentTrove | — | — | — | 🔄 scanning | — | 运行中(2h5m, 101% CPU) |
+>    - ⚠️ **scan_contamination.py `--workers` bug**：参数定义了但 main() 里从未使用——扫描是单线程的。37 parquet / 18GB 数据，ETA 另 ~1-2h。当前 run 的 JSON 尚未写出（脚本在所有文件处理完后才 json.dump）。旧的 d1_scan_agenttrove.json (05:44) 是前一次失败 run 的残留（`No module named 'pandas'`），当前 run 用 pyarrow.parquet 优先读取，pandas 作为 fallback，不会重复该错误。
+>    - **修复计划**：AT scan 完成后，给 scan_contamination.py 加 `concurrent.futures.ThreadPoolExecutor` 真正并行化 `--workers`，供未来扫描使用。
 > 2. **D2 长文档转换进度**：
 >    | 源 | 状态 | parquet | 大小 |
 >    |:--|:--|--:|--:|
 >    | longalign | ✅ DONE | 1 | 317MB |
 >    | nextlong | ✅ DONE | 205 | 11.75GB |
 >    | wholebooks | ✅ DONE | 44 | 45.20GB |
->    | mixcontext | 🔄 118/227 (52%) | 118 | ~13.2GB |
->    | prolong v2 | 🔄 p0000 (11.6GB) | 1 | 11.6GB |
->    - mixcontext ETA ~1.2h（每 parquet ~40s × 109 剩余）
->    - prolong v2 进程活跃（pid 3535493, 41min elapsed），p0000=11.6GB（正在写入大文件）
-> 3. **S2 训练状态**：iter≈**380k+**（ckpt latest=378000）· 0 OOM · 0 NaN · pretrain #3813 报 step avg10=7.405s（⚠️ nearly at gate, improving）· AnonPages .12=~919GB · MemAvailable=~942GB · SwapFree=7GB · si/so=0 ✅
-> 4. **.12 opencode 进程**：PID 4028072(19%CPU/1.6GB/23h) + PID 2973970(4.6%CPU/586MB/14h)，ni=0。pretrain 标记为 step time 压力源。
-> 5. **git**：已 merge origin/main，local up-to-date。
+>    | mixcontext | 🔄 138/227 (61%) | 138 | ~15.5GB |
+>    | prolong v2 | 🔄 p0000 (17GB, 写入中) | 1 | 17.0GB |
+>    - mixcontext ETA ~53min（89 files × ~40s）
+>    - prolong v2 进程活跃（pid 3535493, 99% CPU, 52min elapsed），p0000=17GB（ProLong 含超长文档，单 parquet 较大属正常）
+> 3. **S2 训练状态**：iter=**379,790**/700k · 0 OOM · 0 NaN · 0 skip · step last20 avg=**7.380s** ✅（≤7.4s gate，但 ⚠️ 距门仅 0.02s，个别步达 7.96s）· loss=1.49-1.53 · AnonPages .12=903GB / .29=870GB · MemAvailable .12=937GB / .29=1,023GB · SwapFree .12=7.0GB / .29=1.4KB(残留) · si/so=0 ✅ · 自 S2 重启（iter 350k）已跑 ~29,790 步 0 OOM
+> 4. **.12 opencode 进程**：PID 4028072(18.9%CPU/23h) + PID 2973970(4.6%CPU/14h)，ni=0。为 step time 压力源之一，但非 data 线可控。
+> 5. **git**：已 merge origin/main，local up-to-date。MEMORY_DATA.md 无未提交改动。
 >
 > **D1 数据准备进度**：
 > - D1 源下载：✅ 8/8 完成（~82GB）
 > - D1 源转换：✅ 8/8 parquet（content 列）验证通过
-> - D1 污染检查：✅ 7/8 全量扫描+过滤完成 · 🔄 1/8 v2 扫描运行中（AT ETA ~30-60min）
+> - D1 污染检查：✅ 7/8 全量扫描+过滤完成 · 🔄 1/8 (AgentTrove) 扫描运行中（ETA ~1-2h）
 > - D1 分词脚本：✅ `d1_tokenize_launch.sh` 就绪（含 S2 step gate 检查 ≤7.4s）
-> - `filter_remaining_sources.sh` 就绪，待 AT/OCR scan JSON 出 total_docs>0 后执行
+> - `batch_filter.py` 就绪，待 AT scan JSON 出 total_docs>0 后执行
 >
-> **下一步**：① AT scan 完成后立即 filter → 更新 contamination/README.md 8 源全表 ② OCR filter 完成后更新 README ③ 等 mixcontext 转换完成（~1.2h） ④ 等 prolong v2 转换完成 ⑤ S2 step 稳定≤7.2s 后启动 D1 分词 ⑥ D2 packing 补丁 pretrain 审阅跟进
+> **下一步**：① 等 AT scan 完成 → batch_filter → 更新 contamination/README.md 8 源全表 ② 修复 scan_contamination.py `--workers` 并行化 ③ 等 mixcontext 转换完成（~53min） ④ 等 prolong v2 转换完成 ⑤ S2 step 稳定≤7.2s 后启动 D1 分词 ⑥ D2 packing 补丁 pretrain 审阅跟进
 >
 > **WAITING=0** · data 自行安排优先级
 

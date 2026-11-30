@@ -233,12 +233,13 @@ def main():
                        'contaminated_docs': 0, 'verdict': 'NO_DATA'}, f, indent=2)
         return
 
-    all_results = []
+    all_results = [None] * len(files)
     start_time = time.time()
 
-    for file_path in files:
+    def _scan_one(idx_file):
+        """Scan a single file. Returns (idx, result_dict)."""
+        idx, file_path = idx_file
         ext = Path(file_path).suffix.lower()
-        print(f"[scan] {file_path} ...", end=' ', flush=True)
         try:
             if ext == '.parquet':
                 result = scan_parquet_file(file_path, args.text_column,
@@ -248,14 +249,30 @@ def main():
                                          ngram_hashes, ep_patterns, n, args.use_ep)
             else:
                 result = scan_text_file(file_path, ngram_hashes, ep_patterns, n, args.use_ep)
-            print(f"{result['total_docs']} docs, {result['contaminated_docs']} contaminated")
-            all_results.append(result)
+            print(f"[scan] {file_path}: {result['total_docs']} docs, {result['contaminated_docs']} contaminated", flush=True)
+            return idx, result
         except Exception as e:
-            print(f"ERROR: {e}")
-            all_results.append({'file': str(file_path), 'error': str(e),
-                                'total_docs': 0, 'contaminated_docs': 0,
-                                'total_ngram_hits': 0, 'total_ep_hits': 0,
-                                'doc_results': []})
+            print(f"[scan] {file_path}: ERROR: {e}", flush=True)
+            return idx, {'file': str(file_path), 'error': str(e),
+                         'total_docs': 0, 'contaminated_docs': 0,
+                         'total_ngram_hits': 0, 'total_ep_hits': 0,
+                         'doc_results': []}
+
+    num_workers = max(1, args.workers)
+    if num_workers == 1 or len(files) <= 1:
+        # Sequential mode (backward compatible)
+        for idx, file_path in enumerate(files):
+            _, result = _scan_one((idx, file_path))
+            all_results[idx] = result
+    else:
+        # Parallel mode using ThreadPoolExecutor
+        from concurrent.futures import ThreadPoolExecutor, as_completed
+        with ThreadPoolExecutor(max_workers=num_workers) as executor:
+            futures = {executor.submit(_scan_one, (idx, fp)): idx
+                       for idx, fp in enumerate(files)}
+            for future in as_completed(futures):
+                idx, result = future.result()
+                all_results[idx] = result
 
     elapsed = time.time() - start_time
     total_docs = sum(r.get('total_docs', 0) for r in all_results)
