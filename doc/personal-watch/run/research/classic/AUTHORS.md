@@ -6,7 +6,8 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
-> **当前计数（2026-11-30 21:0x · r310）**：作者 **488** 人（编号最大 **488**）· X 已核验 **184**（本轮 **+0**：Samy Bengio 候选 `@samybengio` `404`、Weinan Zhang 本人主页 `wnzhang.net` 无 X 外链、Irwan Bello 未定位本人主页 ⇒ 三者均记「未找到 X」，不猜、不计入）· 已发信 **213**（台账 #1–#213；本窗 **+1**：#213 Weinan Zhang 中文〔正文 243 汉字〕；今日 **9/12**）· 实质回信 **9 封 / 8 位作者**（≈4.3%；IMAP 只读再核 INBOX **73**，与 r309 持平；`SINCE 30-Nov` 4 封均已知〔#92 Kushagra / 腾讯云 / Clico / Facebook〕；无新实质回信、无新退信；退信 **9**）。本轮 **+3**：Samy Bengio（Scheduled Sampling 一作；论文时 Google Research，现职未逐字核〔不臆造〕；B 级旧 `bengio@google.com`〔不发〕；X 未找到 ⇒ 仅建档）· Weinan Zhang 张伟楠（SJTU Full Professor，SeqGAN 二作 / 通讯作者之一；A 级 `wnzhang@sjtu.edu.cn`〔本人主页 `wnzhang.net` 明文 `wnzhang [AT] sjtu.edu.cn`〕；X 未找到 ⇒ **已发信 #213**）· Irwan Bello（Google Brain〔NCO PDF 邮箱域 `google.com`〕，NCO 一作；B 级旧 `ibello@google.com`〔单源旧地址、不发〕；X 未找到 ⇒ 仅建档）。
+> **当前计数（2026-12-01 00:0x · r311）**：作者 **491** 人（编号最大 **491**）· X 已核验 **186**（本轮 **+2**：`@clattner_llvm` 由本人主页 <https://www.nondot.org/sabre/> `200` / 12,634 B 外链 `twitter.com/clattner_llvm` + 代理抓 `x.com/clattner_llvm` `200` / `og:title`=`Chris Lattner (@clattner_llvm) / X` 双源；`@ShaoqingRen` 由代理抓 `x.com/ShaoqingRen` `200` / `og:title`=`Shaoqing Ren (@ShaoqingRen) / X` + 本人主页 `shaoqingren.github.io` `200` 佐证；Uday Bondhugula 候选 `@bondhugula` 经 `og:title` 实为他人「dheeraj vivek」⇒ 不记；`@tmoreau` 实为他人 ⇒ 本窗未收 Thierry Moreau）· 已发信 **214**（台账 #1–#214；本窗 **+1**：#214 Uday Bondhugula 英文〔正文 167 词，MLIR〕；今日 **1/12**）· 实质回信 **9 封 / 8 位作者**（≈4.3%；IMAP 只读再核 INBOX **73**，与 r310 持平；`SINCE 29/30-Nov/01-Dec`=4/4/0 逐封核对均已知〔#92 Kushagra / 腾讯云 / Clico / Facebook〕；无新实质回信、无新退信；退信 **9**）。本轮 **+3**：Chris Lattner（MLIR 一作，LLVM/Clang/Swift 主要作者；本人主页 `nondot.org/sabre/` 无当前明文邮箱〔`Contact.html` `404`〕；X `@clattner_llvm` 双源 ⇒ 已核验、仅建档）· Uday Bondhugula（IISc 教授，MLIR 三作；A 级 `udayb@iisc.ac.in`〔本人 IISc 主页 `200` / 67,136 B 明文〕；X 未找到 ⇒ **已发信 #214**）· Shaoqing Ren（Identity Mappings 三作 / Faster R-CNN 一作；本人主页 `shaoqingren.github.io` `200` 无明文邮箱；X `@ShaoqingRen` 双源 ⇒ 已核验、仅建档）。
+> **当前计数（前一 · 2026-11-30 21:0x · r310）**：作者 **488** 人（编号最大 **488**）· X 已核验 **184**（本轮 **+0**：Samy Bengio 候选 `@samybengio` `404`、Weinan Zhang 本人主页 `wnzhang.net` 无 X 外链、Irwan Bello 未定位本人主页 ⇒ 三者均记「未找到 X」，不猜、不计入）· 已发信 **213**（台账 #1–#213；本窗 **+1**：#213 Weinan Zhang 中文〔正文 243 汉字〕；今日 **9/12**）· 实质回信 **9 封 / 8 位作者**（≈4.3%；IMAP 只读再核 INBOX **73**，与 r309 持平；`SINCE 30-Nov` 4 封均已知〔#92 Kushagra / 腾讯云 / Clico / Facebook〕；无新实质回信、无新退信；退信 **9**）。本轮 **+3**：Samy Bengio（Scheduled Sampling 一作；论文时 Google Research，现职未逐字核〔不臆造〕；B 级旧 `bengio@google.com`〔不发〕；X 未找到 ⇒ 仅建档）· Weinan Zhang 张伟楠（SJTU Full Professor，SeqGAN 二作 / 通讯作者之一；A 级 `wnzhang@sjtu.edu.cn`〔本人主页 `wnzhang.net` 明文 `wnzhang [AT] sjtu.edu.cn`〕；X 未找到 ⇒ **已发信 #213**）· Irwan Bello（Google Brain〔NCO PDF 邮箱域 `google.com`〕，NCO 一作；B 级旧 `ibello@google.com`〔单源旧地址、不发〕；X 未找到 ⇒ 仅建档）。
 > **当前计数（前一 · 2026-11-30 18:0x · r309）**：作者 **485** 人（编号最大 **485**）· X 已核验 **184**（本轮 **+1**：`@geoffreyirving` 由 `og:title`=`Geoffrey Irving (@geoffreyirving) on X` + `og:description`=`Cofounder and Chief Scientist at Resolution ... Previously AISI, DeepMind, OpenAI, Google Brain` 双源核对〔bio 的 DeepMind 经历与 Sparrow 作者身份一致〕；Nan Du / Li Dong 未找到 X，不猜）· 已发信 **212**（台账 #1–#212；本窗 **+1**：#212 Li Dong 中文〔正文 254 汉字〕；今日 **8/12**）· 实质回信 **9 封 / 8 位作者**（≈4.3%；IMAP 只读再核 INBOX **73**，与 r308 持平；`SINCE 30-Nov` 4 封均已知〔#92 Kushagra / 腾讯云 / Clico / Facebook〕；无新实质回信、无新退信；退信 **9**）。本轮 **+3**：Nan Du（Google Research，GLaM 一作；B 级 `dunan@google.com`〔PDF 单源旧地址、不发〕；无主页/X ⇒ 仅建档）· Geoffrey Irving（DeepMind→Resolution，Sparrow 资深作者；B 级旧址 `geoffreyi@deepmind.com`〔不发〕；X `@geoffreyirving` 双源 ⇒ 已核验）· Li Dong 李东（Microsoft Research，BEiT 二作；A 级 `lidong1@microsoft.com`〔MSR 官方页 + PDF 双源〕；X 未找到 ⇒ **已发信 #212**）。同时更新既有 #139 Furu Wei（+BEiT 末位作者）。
 > **当前计数（前一 · 2026-11-30 15:0x · r308）**：作者 **482** 人（编号最大 **482**）· X 已核验 **183**（本轮 **+1**：`@NandoDF` 由本人牛津官方页 <https://www.cs.ox.ac.uk/people/nando.defreitas/> `200` / 35,586 B 外链 `twitter.com/NandoDF` + 代理抓 `x.com/NandoDF` `200` / 205,566 B，`og:title`=`Nando de Freitas (@NandoDF) on X`、bio 含 `I seek to understand intelligence & agency...` ⇒ 双源；Ziyu Wang 的 `@ziyuwang` 仅 `og:title` + 泛化 bio `ML before it's called AI.`、无本人主页外链二次核 ⇒ **单源、不认定**；Xueguang Ma 未找到 X，不猜）· 已发信 **211**（台账 #1–#211；本窗 **+2**：#210 Chelsea Finn 英文〔正文 184 词〕· #211 Wenhu Chen 中文〔正文 262 汉字；⚠️ 同作者此前 #79 已发 MMMU，按最严「同一作者 ≤1」口径属重复触顶，自查如实登记，后续同作者停发〕；今日 **7/12**）· 实质回信 **9 封 / 8 位作者**（≈4.3%；IMAP 只读再核 INBOX **73**，较 r307 的 71 **+2** = Clico 推广 / Facebook 动态〔均非学术回信〕；`SINCE 30-Nov` 4 封逐封核对均已知；无新实质回信、无新退信；退信 **9**）。本轮 **+3**：Nando de Freitas（Oxford / Google DeepMind，Dueling DQN 末位；邮箱未公开〔牛津页仅院系通用邮箱〕；X `@NandoDF` 双源 ⇒ 仅建档）· Ziyu Wang（Google DeepMind，Dueling DQN 一作；主页未定位、无 A 级邮箱；X `@ziyuwang` 单源不认定 ⇒ 仅建档）· Xueguang Ma（University of Waterloo，PoT 共同一作；B 级 `x93ma@waterloo.ca`〔PDF 首页单源〕；主页/X 未找到 ⇒ 仅建档）。同时更新既有 #38 Chelsea Finn（新增 MAML 一作 + 发信 #210）、#184 Wenhu Chen（新增 PoT 一作 + 发信 #211）。
 > **当前计数（2026-11-30 12:0x · r307）**：作者 **479** 人（编号最大 **479**）· X 已核验 **182**（本轮 **+1**：`@SamuelAlbanie` 由本人主页 <https://samuelalbanie.com/> `200` / 11,546 B 外链 `twitter.com/SamuelAlbanie` + 代理抓 `x.com/SamuelAlbanie` `200` / 176,090 B，`og:title`=`Samuel Albanie 🇬🇧 (@SamuelAlbanie) on X`、bio=`mid training @GoogleDeepMind` ⇒ 双源；Hado `@hadovanhasselt` 仅 `og:title` 单源、本人主页 `hadovanhasselt.com` 无 X 外链二次核 ⇒ 待核、不计入；Jie Hu 未找到 X，不猜）· 已发信 **209**（台账 #1–#209；本窗 **+1**：#209 Samuel Albanie 英文〔正文 190 词〕；今日 **5/12**）· 实质回信 **9 封 / 8 位作者**（≈4.3%；IMAP 只读再核 INBOX **71**，较 r306 的 70 **+1** = 腾讯云备案通知〔非学术回信〕；`SINCE 30-Nov` 无新实质回信、无新退信；退信 **9**）。本轮 **+3**：Hado van Hasselt（Google DeepMind，Double DQN 一作；本人主页 `hadovanhasselt.com` `200` / 91,679 B 无明文邮箱；X `@hadovanhasselt` 单源待核 ⇒ 仅建档）· Jie Hu 胡杰（SE-Net 一作；GitHub `hujie-frank` `200` / 156,561 B 无邮箱与 X、个人主页未定位 ⇒ 仅建档）· Samuel Albanie（Cambridge / 现 Google DeepMind，SE-Net 三作；A 级 `samuel.albanie.academic@gmail.com`〔本人主页 `mailto:` 明文 `200` / 11,546 B〕；X `@SamuelAlbanie` 双源 ⇒ **已发信 #209**，英文）。
@@ -6834,3 +6835,42 @@
 | X 账号 | **未找到 X**（不猜） |
 | 状态 | **待跟踪**（B 级 PDF 单源旧邮箱、无主页与 X ⇒ 仅建档） |
 | 备注 | 语言=英文(判据=英语姓名族属 + 美/加机构)。NCO 的「输出排列分布 + 负目标函数奖励 + 策略梯度」；对 designflow 组合优化任务判分、posttrain 序列策略奖励直接相关。同论文其余作者：Quoc V. Le / Samy Bengio 已在表内或已建档，守「同一论文 ≤1」。 |
+
+### 489. Chris Lattner
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Chris Lattner |
+| 机构 | **MLIR 论文一作**（机构见论文 PDF；现职未逐字核 ⇒ 不臆造，按本人主页 <https://www.nondot.org/sabre/> 记录） |
+| 代表论文 | **MLIR: A Compiler Infrastructure for the End of Moore's Law**（arXiv `2002.11054`，B 轨 **#522**，**一作**）· LLVM / Clang / Swift 的主要作者 |
+| 邮箱 | **未找到当前明文邮箱**（本人主页 `HTTP 200` / 12,634 B 无明文邮箱；`Contact.html` `404`）⇒ 不发信、不猜地址 |
+| 主页 | <https://www.nondot.org/sabre/>（`HTTP 200`；TITLE 逐字 `Chris Lattner's Homepage`） |
+| X 账号 | **`@clattner_llvm`**（本人主页外链 `twitter.com/clattner_llvm` + 代理抓 `x.com/clattner_llvm` `HTTP 200`，`og:title`=`Chris Lattner (@clattner_llvm) / X` ⇒ **双源核验**） |
+| 状态 | **待跟踪**（X 已核验；无 A 级当前邮箱 ⇒ 仅建档） |
+| 备注 | 语言=英文(判据=英语姓名族属 + 美国机构)。MLIR 的「方言 + 渐进 lowering + pass 边界」对 designflow 判分分层、zhulong 编译成本口径直接相关。 |
+
+### 490. Uday Bondhugula
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Uday Bondhugula |
+| 机构 | **Indian Institute of Science（IISc）**（本人主页 <https://www.csa.iisc.ac.in/~uday/> `HTTP 200` / 67,136 B；多面体编译 / MLIR 三作） |
+| 代表论文 | **MLIR: A Compiler Infrastructure for the End of Moore's Law**（arXiv `2002.11054`，B 轨 **#522**，**三作**；abs 作者序逐字）· 多面体编译（Polyhedral / Pluto） |
+| 邮箱 | **A 级** `udayb@iisc.ac.in`（本人 IISc 主页 `HTTP 200` / 67,136 B 页内明文，2026-12-01 00:0x 当场复核） |
+| 主页 | <https://www.csa.iisc.ac.in/~uday/>（`HTTP 200`） |
+| X 账号 | **未找到 X**（候选 `@bondhugula` 经 `x.com` `og:title` 实为他人 `dheeraj vivek (@bondhugula)` ⇒ **不记**） |
+| 状态 | **已发信 #214**（2026-12-01 00:09:24 英文正文 167 词；`SENT OK`） |
+| 备注 | 语言=英文(判据=英语/印度姓名族属 + 印度 IISc 机构)。MLIR 的「方言粒度 / pass 边界」「多面体 lowering 的仿射约束层级与跨阶段等价检查」对 designflow 判分分层、zhulong 编译成本口径直接相关。 |
+
+### 491. Shaoqing Ren
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Shaoqing Ren（拼音姓名可还原中文名；不臆造汉字写法） |
+| 机构 | **论文时 Microsoft Research**（Identity Mappings 三作 / Faster R-CNN 一作；现职未逐字核 ⇒ 不臆造） |
+| 代表论文 | **Identity Mappings in Deep Residual Networks**（arXiv `1603.05027`，B 轨 **#524**，**三作**）· **Faster R-CNN**（一作） |
+| 邮箱 | **未找到当前明文邮箱**（本人主页 <https://shaoqingren.github.io/> `HTTP 200` / 21,379 B 无明文 / 无 `mailto:`）⇒ 不发信、不猜地址 |
+| 主页 | <https://shaoqingren.github.io/>（`HTTP 200`；TITLE 逐字 `Shaoqing Ren`） |
+| X 账号 | **`@ShaoqingRen`**（代理抓 `x.com/ShaoqingRen` `HTTP 200`，`og:title`=`Shaoqing Ren (@ShaoqingRen) / X` ⇒ 核验；本人主页佐证） |
+| 状态 | **待跟踪**（X 已核验；无 A 级当前邮箱 ⇒ 仅建档） |
+| 备注 | 语言=**中文**(判据=拼音姓名可还原中文名；若日后发信按中文写，🚫 不因英文主页 / 美国机构经历判英文)。残差恒等映射 / pre-activation 对 pretrain 训练稳定性与深度扩展、vision 编码器加深直接相关。 |

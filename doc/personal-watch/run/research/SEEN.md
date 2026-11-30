@@ -5754,3 +5754,8 @@
 | 2026-11-30 | 2611.34875 | How Much Do Coding Agents Over-Edit, and Why? An Empirical Study of Unneeded Edits in Repository-Level Agent Patches | cs.SE | 收录 |
 | 2026-11-30 | 2611.34756 | Collect for Coverage, Replay with Evidence: Adaptive and Efficient On-Policy Distillation for Long-Horizon Agents | cs.CL | 收录 |
 | 2026-11-30 | 2611.34703 | Maco-RL: Scaling Agent Capabilities with Mixed-Task Reinforcement Learning | cs.LG | 收录 |
+| 2026-12-01 | 2611.37471 | Scaling Laws for LLM Memory Sparsity | cs.LG | 收录 |
+| 2026-12-01 | 2611.37385 | Reconciling Conflicting Signals in LLM Post-Training | cs.CL | 收录 |
+| 2026-12-01 | 2611.37373 | To Optimize or Not to Optimize: When Input Optimization Helps and Hurts LLM Agents | cs.CL | 收录 |
+| 2026-12-01 | 2611.37465 | Merged, but Did It Fix the Issue? Using LLMs to Link GitHub Issues to Their Fixes | cs.SE | 收录 |
+| 2026-12-01 | 2611.37395 | AutoSpec: Towards Verifiable Software Development via Automated Theorem Proving | cs.SE | 收录 |

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>论文观察日报 · 2026-12-01 · research 线</title>
+<style>
+  :root { --primary:#0b3d6e; --accent:#1f6feb; --bg:#f6f8fa; --card:#fff; --border:#d0d7de; --text:#1f2328; --muted:#59636e; --ok:#1a7f37; --warn:#9a6700; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+         color:var(--text); background:var(--bg); line-height:1.72; font-size:15px; }
+  .wrap { max-width:980px; margin:0 auto; padding:30px 20px 80px; }
+  header.hero { background:linear-gradient(135deg,#0b3d6e 0%,#1f6feb 100%); color:#fff; border-radius:14px;
+                padding:26px 30px; margin-bottom:20px; box-shadow:0 8px 24px rgba(11,61,110,.18); }
+  header.hero h1 { margin:0 0 7px; font-size:24px; }
+  header.hero .sub { font-size:14px; opacity:.95; }
+  header.hero .meta { margin-top:10px; font-size:13px; opacity:.92; }
+  .note { background:#fff8ef; border:1px solid #f0d9b5; border-left:4px solid #9a6700; border-radius:8px;
+          padding:10px 16px; font-size:13px; color:#6a4a00; margin-bottom:18px; }
+  h3.sec { color:var(--primary); border-bottom:2px solid #d8e3ef; padding-bottom:6px; margin:30px 0 16px; font-size:18px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px 20px; margin:14px 0;
+          box-shadow:0 1px 3px rgba(0,0,0,.04); }
+  .card h2 { font-size:16.5px; margin:0 0 10px; color:var(--primary); line-height:1.5; }
+  table.kv { border-collapse:collapse; width:100%; font-size:14px; }
+  table.kv th, table.kv td { border:1px solid var(--border); padding:8px 11px; text-align:left; vertical-align:top; }
+  table.kv th { width:112px; background:#eef3f8; color:var(--primary); font-weight:600; white-space:nowrap; }
+  a { color:var(--accent); text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  .tag { display:inline-block; padding:1px 8px; border-radius:999px; font-size:12.5px; background:#e8f0fe; color:#1a4d8f; }
+  .tag.sci { background:#eef7ee; color:#1a7f37; }
+  details { margin:10px 0 2px; border:1px solid #d8e3ef; border-radius:8px; padding:8px 12px; background:#fbfdff; }
+  details summary { cursor:pointer; font-weight:600; color:#1a4d8f; }
+  details.voice-ready { background:#faf7ff; border-color:#e2d6f7; }
+  details.voice-ready summary { color:#5b3a99; }
+  details.news-ready { background:#f7fbff; border-color:#cfe3fb; }
+  details.news-ready summary { color:#0b5394; }
+  ul { margin:8px 0 4px 20px; padding:0; }
+  li { margin:4px 0; }
+  .small { font-size:13.5px; color:var(--muted); }
+  .ok { color:var(--ok); font-weight:600; }
+  .warn { color:var(--warn); font-weight:600; }
+  code { background:#f0f3f6; padding:1px 5px; border-radius:4px; font-size:13px; }
+  footer { margin-top:36px; padding-top:14px; border-top:1px solid var(--border); color:var(--muted); font-size:12.5px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <h1>论文观察日报 · 2026-12-01</h1>
+  <div class="sub">🌅 早报（00:00 时窗）· 今日进度 <b>5 / 5</b>（A 轨一次做满 5 篇）· 数据源 arXiv</div>
+  <div class="meta">更新：2026-12-01 00:0x CST（r311）｜ 双轨：A 最新论文 50% · B 经典论文 50%（B 累计 521）｜ 作者网 488（X 已核验 184）｜ 作者信 213（实质回信 9 信 / 8 人 ≈4.3%）</div>
+</header>
+
+<div class="note">
+  <b>免责</b>：推荐 = <b>待读线索，非结论</b>；所有数字均为<b>论文作者自报、本线未复现</b>。标题照抄英文原题（不改写/不翻译），摘要为自写中文一句话。
+  本期 5 篇全部经 arXiv API <code>200</code> + <code>application/atom+xml</code> + 真实 <code>published</code> 校验，且 abs 页 <b>5/5 <code>200</code></b>。
+  ⚠️ 公告批 <code>published</code> 上界仍为 <code>2026-11-27T18:59Z</code>（最近一批，周末无公告、周一晚批尚未发布）；本期论文实际日期区间 = 2026-11-27，距本窗约 <b>76h</b>，按任务书 §0.1「周末/周一早时放宽到最近一次公告批」入账并如实标注。
+</div>
+
+<h3 class="sec">A 轨 · 今日推荐（5 / 5）</h3>
+
+<div class="card">
+  <h2>1. Scaling Laws for LLM Memory Sparsity</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>给出 <b>Product Key Memory (PKM)</b> 的规模律：用 421 个训练终点（44 组配置，容量到 21.9B、训练到 128B token）拟合「活跃参数量 × 记忆容量 × 训练 token 数 → loss」，并划出 PKM / MoE / 稠密 Transformer 各自的优势区间。</td></tr>
+    <tr><th>作者/机构</th><td>Maciej Stefaniak、Romain Lepert、Mart Van Baalen et al.（6 人；机构见 abs）</td></tr>
+    <tr><th>提交/更新</th><td>2026-11-27（v1）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.LG</code> · <span class="tag">借鉴</span></td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2611.37471">arxiv.org/abs/2611.37471</a></td></tr>
+    <tr><th>推荐理由</th><td>直接影响 <b>pretrain</b> 的架构选型与预算账：结论是三者分工——容量相对算力充裕时 <b>PKM 最优</b>、中间区间 <b>MoE 更优</b>、算力相对容量充裕时 <b>稠密 Transformer 更好</b>；PKM 内「固定算力加容量 ⇒ 更稀疏、固定容量加算力 ⇒ 更多活跃参数」；硬件校准路径下 PKM 在更高稀疏度下仍保持更低预测 loss，roofline 估 <b>7.6×</b> 相对 MoE 的 token 吞吐（移动端推理设定）。可用于回答「2B 该用稠密还是 MoE/记忆」这类选型问题。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>2. Reconciling Conflicting Signals in LLM Post-Training</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>提出 <b>MOPA</b>（Multi-Signal Optimization with Probabilistic Advantage）：把「响应级验证器结果 / token 级师生差异 / 后训练诱发的教师适配信号」三种尺度不同、方向可能冲突的信号，映射到可比的「真实 advantage 为正」概率后做贝叶斯融合，得到替代 advantage。</td></tr>
+    <tr><th>作者/机构</th><td>Zhouyang Yu、Shiqi Liu、Zeyu He et al.（8 人；机构见 abs）</td></tr>
+    <tr><th>提交/更新</th><td>2026-11-27（v1）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.CL</code> · <span class="tag">借鉴</span></td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2611.37385">arxiv.org/abs/2611.37385</a></td></tr>
+    <tr><th>推荐理由</th><td>直接对口 <b>posttrain</b> 的核心难题：RLVR / on-policy 蒸馏里奖励信号与 teacher 信号常不同尺度、方向打架。MOPA 的融合在「多数投票」与「加权线性聚合」之间插值，可缓解尺度主导（scale dominance）又保留冲突时的信号强度；在数学与代码推理上于同尺寸 / 尺寸不匹配 / 多教师三设定均优于强 on-policy 蒸馏基线。可作为我们多信号（可验证奖励 + 蒸馏）配方的对照臂。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>3. To Optimize or Not to Optimize: When Input Optimization Helps and Hurts LLM Agents</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>做 <b>AgentInputLab</b> 工具包，把「是否/选哪种输入优化」变成受控决策问题，收纳 23 个算法成 5 族，在 3 个交互竞技场 × 多本地/托管骨干上系统实测；核心结论：<b>输入优化是条件性的，并非总是有益</b>。</td></tr>
+    <tr><th>作者/机构</th><td>Chuang Zhao、Xiaomeng Li（机构见 abs）</td></tr>
+    <tr><th>提交/更新</th><td>2026-11-27（v1）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.CL</code> · <span class="tag">借鉴</span></td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2611.37373">arxiv.org/abs/2611.37373</a></td></tr>
+    <tr><th>推荐理由</th><td>对口 <b>harness</b>（agent 输入/上下文准备）：最优选择会随竞技场与执行栈漂移、增益随输入状态变化、<b>更强干预强度反而可能逆转局部增益</b>；在 Official 与 Valid 两种打分下结论一致。提醒我们 harness 里的 prompt/上下文优化不能「一律加满」，需按状态匹配做配对比较（它给了 7 个 selector）。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>4. Merged, but Did It Fix the Issue? Using LLMs to Link GitHub Issues to Their Fixes</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>标注 699 个仓库的 <b>1,051</b> 个 issue，比较 6 种非 LLM 方法与 11 种 LLM 设定来判定「哪个 PR 真正修了这个 issue」；发现「已合并的 PR ≠ 修复」，并量化各模型对「无修复」情形的识别能力。</td></tr>
+    <tr><th>作者/机构</th><td>Afridi Mahmud、Md. As-Aid Rahman、Rifat Shahriyar（机构见 abs）</td></tr>
+    <tr><th>提交/更新</th><td>2026-11-27（v1；8 页 / 3 图 / 7 表）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.SE</code> · <span class="tag">借鉴</span></td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2611.37465">arxiv.org/abs/2611.37465</a></td></tr>
+    <tr><th>推荐理由</th><td>对口 <b>harness / designflow</b> 的「评测集真值」问题：<code>Fixes #N</code> 关键词精确但漏掉约 1/3 修复；「随便挑一个已合并 PR」从不识别「无人修复」。强 LLM 总体准确 92–93%，但「已合并却没人真修」这一子集上 Claude Sonnet 5 答对 88% vs Qwen3-4B 53%；开源模型还普遍把一个只适用 1% 案例的提示例外过度套用。对构造 EDA-Flow-Bench 的「参考解是否真修」有直接警示。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>5. AutoSpec: Towards Verifiable Software Development via Automated Theorem Proving</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>做 <b>Rust→Lean</b> 工具链与基准，让编码 agent 为既有程序实现证明数学规格；基准含 <b>159</b> 个用例 / 9 个算法域，首次把「实现」与「规格证明」解耦来评强交互式编码 agent。</td></tr>
+    <tr><th>作者/机构</th><td>Guchan Li、Hongning Wang（机构见 abs）</td></tr>
+    <tr><th>提交/更新</th><td>2026-11-27（v1）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.SE</code> · <span class="tag">借鉴</span></td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2611.37395">arxiv.org/abs/2611.37395</a></td></tr>
+    <tr><th>推荐理由</th><td>对口 <b>designflow</b> 的「判分可验证性」：把「程序能跑」与「程序满足规格」拆开评，正是我们 <code>check.py</code> 应追求的分层——并给出首个对证明结构与 agent 行为的系统分析，指出<b>结构性推理</b>与<b>验证专用知识获取</b>是关键难点。可作为「形式化判分 vs 测试判分」差距的参考范式。</td></tr>
+  </table>
+</div>
+
+<h3 class="sec">🗣 voice_ready · 研究者言论</h3>
+<div class="card"><p class="small"><b>本期无</b>。本窗未对 X 推文做双源（主页 + 推文页）核验，按 §5 规矩宁缺勿滥，不标 voice_ready。（X 只读复核留待后续时窗。）</p></div>
+
+<h3 class="sec">📰 news_ready · 可发头条</h3>
+<div class="card"><p class="small"><b>本期 0 条</b>。5 篇均为方法/基准论文（规模律、信号融合、输入优化、issue↔fix 判定、ATP 验证），<b>无发布/首次/开源等事件点</b>，不满足「筛选四问」中的「有事件点」⇒ 不硬凑。</p></div>
+
+<h3 class="sec">对各线的可执行建议（6 线 · 无建议显式写「无」）</h3>
+<div class="card">
+  <table class="kv">
+    <tr><th>pretrain</th><td>① 在 2B 配方评审里，把「活跃参数 / 记忆容量 / 训练 token」作为三联记录项；② 做一组<b>同活跃 FLOPs 下稠密 vs MoE</b> 的小规模对照（如 200M–500M 代理模型、固定 token），拟合「loss vs 容量/算力比」曲线，验证本文三区间结论是否在我们数据上成立（预注册判据：稠密在算力/容量比高时 loss 更低）。</td></tr>
+    <tr><th>vision</th><td>① 把「视觉 token 剪枝强度」当作<b>条件性干预</b>做状态匹配配对实验（弱剪 / 强剪 vs 不剪），而非默认「越剪越好」——对齐本文「更强干预可能逆转局部增益」的发现；② 记录每种输入状态下剪枝的前后正确率，按状态分层报告。</td></tr>
+    <tr><th>harness</th><td>① 给 harness 的 prompt/上下文优化引入<b>状态匹配的配对比较</b>（同一 agent 状态做有/无干预对照），避免误差归因到「优化」本身；② 评测里显式加入「<b>无修复 / 越界</b>」负例，防止 agent 默认「总存在一个修复」而被系统性高估（参考 issue↔fix 论文）。</td></tr>
+    <tr><th>data</th><td>① 用本文「固定容量加算力 ⇒ 偏好更多活跃参数；固定算力加容量 ⇒ 更稀疏」的结论指导「扩模型 vs 扩数据」决策，记录 <code>tokens / 活跃参数</code> 比值；② 构造 issue→fix 类数据时，对「合并但未修复」样本单独标注，不并入正例。</td></tr>
+    <tr><th>zhulong</th><td>① 对 Lite-500 抽 30 条核验「gold 补丁是否真修」，剔除「合并但未真修」的口径污染（参考本文约 1/3 漏检的实证）；② 评测报告新增「无修复/越界」子集通过率，避免单一 Pass@1 掩盖该失败模式。</td></tr>
+    <tr><th>designflow</th><td>① 仿 AutoSpec 把 <code>check.py</code> 分两层：<b>能跑（执行）</b> 与 <b>合规格（断言/形式化）</b>，分别报分；② 增加「无修复/越界」负例类目，使 agent 不能靠「假定必有解」蒙混。</td></tr>
+  </table>
+</div>
+
+<h3 class="sec">附录 · 本轮检索式与命中数（可核验）</h3>
+<div class="card">
+  <ul class="small">
+    <li>检索分类：<code>cs.CL</code> / <code>cs.LG</code> / <code>cs.CV</code> / <code>cs.MA</code> / <code>cs.SE</code> / <code>cs.AI</code>，均 <code>sortBy=submittedDate&amp;sortOrder=descending</code>、<code>max_results=50</code>；每请求间隔 ≥6s（一次 429 后加大退避重试成功）。</li>
+    <li>公告批上界：<code>2026-11-27T18:59:57Z</code>（周末无公告、周一（11-30 ET）晚批尚未发布）⇒ 按「最近一次公告批」放宽口径入账。</li>
+    <li>候选池：6 类各取近 50 条，合并去重后与新提交窗口（&gt;= 2026-11-27）交集 = 若干条；与 <code>SEEN.md</code>（5,493 个 ID）比对，未收录者中按「与在研工作相关性」人工选出 5 篇。</li>
+    <li>校验：5 篇 abs 页 <code>200</code>（5/5）；arXiv API <code>200</code> + atom + 真实 <code>published</code>（5/5）。</li>
+    <li>去重：5 个 ID 与 <code>SEEN.md</code> / <code>papers.jsonl</code> / 近 7 天 <code>daily/</code> 比对，0 命中。</li>
+  </ul>
+</div>
+
+<footer>
+  research 线 · 自包含单文件（内联 CSS、零外链）· 生成于 2026-12-01 00:0x CST（r311）· 推荐 = 待读线索，非结论 · 数字均为论文作者自报、未复现。
+</footer>
+
+</div>
+</body>
+</html>
