@@ -1,25 +1,25 @@
 WAITING: 0
 
-> 🔧 **心跳 · 2026-11-30 12:02 · #3798 · S2 长跑监控（只读）· iter=370,140/700,000 (52.9%) · ✅ step avg10=7.25s BELOW GATE(-0.08s from #3797=7.33s·stable·GGUF conv spike@370040=7.91s recovered immediately) · ✅ step avg20=7.23s BELOW GATE(-0.09s from #3797=7.32s·stable) · loss avg10=1.493（stable✅·range 1.478-1.505） · 0NaN · 0skip · .29 GPU 8×100% ~74GB · .12 GPU 8×57-97% ~74GB · 370k ckpt saved✅(11:42) · 370k L1 eval RUNNING(15min elapsed·lm_eval PID 3215797 alive·results not ready·llama-server PID 3201568 -t4 nice19) · autoqueue PID 1952828 alive · next ckpt=372k ETA~16:00(~4h) · next 10k eval=380k · .29 avail=985G swap=full si/so=0✅ load=31.6 · .12 avail=909G swap=14% si/so=0✅ load=28.0 · throughput~565K tok/s · nw=2+no_mmap: step time consistently below gate·GGUF conv I/O spike at iter370040(7.91s) transient·recovered immediately·no intervention needed**
-> - **训练健康**：.29 PID 78322 活跃(uptime~40h) · iter 370065→370140 in ~12min(+75 steps) · 自 Nov28 20:00 起跑 ~40h / ~20,140 步。
-> - **吞吐**：step last10(worker log 370050-370140) avg=7247ms=**7.25s ✅BELOW GATE**（-0.08s from #3797·individual 7.13-7.91s·GGUF conv spike 7.91s@370040 recovered next interval）· avg20(avg of last 2 log lines 370130+370140)=**7.23s ✅BELOW GATE**（-0.09s from #3797·stable）· 吞吐≈565K tok/s·eval running(nice19 -t4·minimal CPU impact)·no swap。
-> - **step time 分析**：avg10 7.33→7.25s(improved below gate✅)·avg20 7.32→7.23s(improved below gate✅)·GGUF conversion at 11:46-11:47 caused I/O contention(step 370040=7908ms spike)but recovered immediately(next interval 370050=7220ms)·pattern confirmed=nw=2+no_mmap stable below gate·no CPU contention·no swap·loss=1.493 stable✅。
-> - **Loss**：avg10=1.493（range 1.478-1.505·stable✅）· LR 1.0e-3 · grad norm avg10=0.087 range 0.071-0.119✅(normal)。
-> - **NaN/skip**：0/0 ✅（全S2 20,140/20,140 logged iters 0 NaN·0 step gaps）。
-> - **GPU**：.29 8×100% ~74GB ✅ · .12 8×57-97% ~74GB ✅(GPU6=66% GPU7=57% minor variance·healthy)。
-> - **内存**：.29 avail=985G swap=7G/7G(full·si/so=0✅) load=31.6 · .12 avail=909G swap=1G/7G(14%·si/so=0✅) load=28.0。
+> 🔧 **心跳 · 2026-11-30 12:12 · #3799 · S2 长跑监控（只读）· iter=370,230/700,000 (52.9%) · ⚠️ step avg10=7.41s AT GATE(+0.16s from #3798=7.25s·eval I/O spike@370170=8.51s pulling up·recovering:last5=7.24s) · ✅ step avg20=7.37s BELOW GATE(+0.14s from #3798=7.23s) · loss avg10=1.496（stable✅·range 1.484-1.507） · 0NaN · 0skip · .29 GPU 8×87-100% ~74GB · .12 GPU 8×96-100% ~74GB · 370k L1 eval RUNNING(24min·llama-server task15187·results not ready) · autoqueue PID 1952828 alive · next ckpt=372k ETA~16:00 · next 10k eval=380k · .29 avail=986G swap=95% si/so=0✅ load=31.2 · .12 avail=910G swap=14% si/so=0✅ load=28.7 · throughput~565K tok/s · ⚠️ avg10 at gate from eval I/O spike·monitoring closely·if avg10 stays ≥7.4s next heartbeat→pause eval**
+> - **训练健康**：.29 PID 78322 活跃(uptime~40h) · iter 370140→370230 in ~10min(+90 steps) · 自 Nov28 20:00 起跑 ~40h / ~20,230 步。
+> - **吞吐**：step last10(worker log 370140-370230) avg=7411ms=**7.41s ⚠️AT GATE**（+0.16s from #3798·spike 8506ms@370170 from eval I/O·recovering: last5 avg=7240ms=7.24s）· avg20(370040-370230)=**7.37s ✅BELOW GATE**（+0.14s from #3798·stable）· 吞吐≈565K tok/s·eval running(nice19 -t4·CPU impact causing transient spikes)·no swap。
+> - **step time 分析**：avg10 7.25→7.41s(worsened to gate⚠️·eval I/O spike@370170=8506ms)·avg20 7.23→7.37s(slightly up but below gate✅)·spike pattern: 370040=7909ms(GGUF conv)→recovered·370170=8506ms(eval active queries)→recovering(last5=7240ms)·if spike recurs or avg10 stays≥7.4s→pause eval per task book。
+> - **Loss**：avg10=1.496（range 1.484-1.507·stable✅）· LR 1.0e-3 · grad norm avg10=0.089 range 0.076-0.113✅(normal)。
+> - **NaN/skip**：0/0 ✅（全S2 20,230/20,230 logged iters 0 NaN·0 step gaps）。
+> - **GPU**：.29 8×87-100% ~74GB ✅ · .12 8×96-100% ~74GB ✅(GPU4=97% GPU6=96% minor variance·healthy)。
+> - **内存**：.29 avail=986G swap=7.96G/8G(95%·si/so=0✅) load=31.2 · .12 avail=910G swap=1G/7G(14%·si/so=0✅) load=28.7。
 > - **shim**：blend-hot-switch 生效✅ · cursor offsets 未应用(0.63%重叠·用户令不重启)。
-> - **L1 eval**：370k RUNNING(15min elapsed·lm_eval PID 3215797 alive·results not ready) · autoqueue PID 1952828 alive · 历史：340k=60.13% 350k=58.25% 360k=58.00% 370k=RUNNING · next 10k eval=380k。eval_pre/eval_post step time: pre=7.25s·eval load minimal(-t4 nice19)。
+> - **L1 eval**：370k RUNNING(24min·llama-server task15187 processing·results not ready) · autoqueue PID 1952828 alive · 历史：340k=60.13% 350k=58.25% 360k=58.00% 370k=RUNNING · next 10k eval=380k。eval_pre/eval_post step time: pre=7.25s·eval spike@370170=8.51s·recovering。
 > - **ckpt**：latest=370k(Nov30 11:42) · next=372k ETA~16:00 · dir≈767G · /nas_train 23T avail(89%)。
 > - **D1+D2**：审阅已完成(#3791)·data已修正3处算术错误+强化D2-3早期预警+冒烟测试(commit 5db175c2a9)·pretrain无需再action。
 > - **git**：fetch origin→already up-to-date·无新pretrain指令。
 > - **research日报**：11-30期 pretrain「无本期直接建议」·本轮无action。
 > - **体积**：MEMORY≈27.2KB ✅ · TASK≈30.4KB ✅。
-> - **结论**：✅ **avg10=7.25s BELOW GATE**（-0.08s from #3797·improved·stable）· ✅ **avg20=7.23s BELOW GATE**（-0.09s·stable）· loss=1.493 stable·0NaN/0skip·GPU healthy·si/so=0·throughput ~565K tok/s·iter 370140·pretrain只读监控·nw=2+no_mmap stable below gate(GGUF conv spike transient·recovered)·370k L1 eval RUNNING(15min)·372k ckpt ETA~16:00
+> - **结论**：⚠️ **avg10=7.41s AT GATE**（+0.16s from #3798·eval I/O spike@370170=8.51s·recovering last5=7.24s）· ✅ **avg20=7.37s BELOW GATE**（+0.14s·stable）· loss=1.496 stable·0NaN/0skip·GPU healthy·si/so=0·throughput ~565K tok/s·iter 370230·pretrain只读监控·⚠️monitoring eval impact:if avg10 stays≥7.4s next heartbeat→pause eval per task book·370k L1 eval RUNNING(24min)·372k ckpt ETA~16:00
+> 📦 #3798（11-30 12:02, S2监控·iter=370140 step avg10=7.25s BELOW GATE·avg20=7.23s BELOW GATE·loss=1.493·0NaN/0skip·throughput~565K·370k ckpt saved·370k L1 eval RUNNING(15min)）→ daily-memories/2026-11-30.md；需要时再读。
 > 📦 #3797（11-30 11:50, S2监控·iter=370065 step avg10=7.33s BELOW GATE·avg20=7.32s BELOW GATE·loss=1.489·0NaN/0skip·throughput~565K·370k ckpt saved·370k L1 eval RUNNING）→ daily-memories/2026-11-30.md；需要时再读。
 > 📦 #3796（11-30 11:38, S2监控·iter=369972 step avg10=7.43s ABOVE GATE·avg20=7.34s BELOW GATE·loss=1.483·0NaN/0skip·throughput~565K·370k ckpt imminent）→ daily-memories/2026-11-30.md；需要时再读。
 > 📦 #3795（11-30 11:12, S2监控·iter=369756 step avg10=7.19s BELOW GATE·avg20=7.28s BELOW GATE·loss=1.498·0NaN/0skip·throughput~583K·oscillation RESOLVING premature）→ daily-memories/2026-11-30.md；需要时再读。
-> 📦 #3794（11-30 11:00, S2监控·iter=369662 step avg10=7.35s BELOW GATE·avg20=7.42s AT GATE·loss=1.508·0NaN/0skip·throughput~571K）→ daily-memories/2026-11-30.md；需要时再读。
 
 ---
 
