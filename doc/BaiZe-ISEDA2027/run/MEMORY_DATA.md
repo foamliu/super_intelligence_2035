@@ -2,35 +2,33 @@
 
 WAITING: 0
 
-> 🔧 **心跳 · 2026-12-01 (R1201) — wholebooks 转换 DONE + 3 源 D1 扫描进行中(25/53·10/37·16/40) + mixcontext 29 parquet · S2 iter=379K 稳定**：
+> 🔧 **心跳 · 2026-12-01 (R1202) — D1 v2 扫描进行中(32/53·13/37·21/40) + mixcontext 48/227 + streaming 安装中 + S2 iter=379,340 step~7.5s**：
 >
 > **本轮完成的工作**：
-> 1. **D2 长文档转换进度**（nice -n 19 / ionice -c 3）：
+> 1. **D1 扫描 v2 修复**：发现首轮扫描（05:44 JSON）全部 file 报 `No module named 'pandas'`——首轮用了系统 `/usr/bin/python3`（无 pyarrow/pandas）。v2 改用 py310 conda env（`/nas_train/app.e0031982/miniforge3/envs/py310/bin/python3`，有 pyarrow ✅），3 源重跑中：
+>    - OpenMathInstruct-2（pid 2512756）：file 32/53，每 file ~436K docs，~4,200-4,400 contaminated/file（~1%）
+>    - AgentTrove（pid 2512758）：file 13/37，每 file ~40-45K docs，~200-4,300 contaminated/file（0.5-10%）
+>    - OpenCodeReasoning（pid 3491941）：file 21/40，每 file ~18.9K docs，~50-90 contaminated/file（~0.3-0.5%）
+>    - ETA ~20-40 min 完成全部 3 源
+> 2. **D2 长文档转换进度**：
 >    | 源 | 状态 | 文档数 | parquet | 大小 |
 >    |:--|:--|--:|--:|--:|
 >    | longalign | ✅ DONE | 9,888 | 1 | 317MB |
 >    | nextlong | ✅ DONE | 20,500 | 205 | 11.75GB |
 >    | wholebooks | ✅ DONE | 201,994 | 44 | 45.20GB |
->    | mixcontext | 🔄 运行中 | ~29 parquet 已产出 | 29 | ~3GB+ |
->    | prolong | ❌ BLOCKED（streaming 库不可用） | — | — | — |
-> 2. **D1 污染扫描进度**（8/8 总源）：
->    - ✅ 5/8 全量扫描完成 + 5/5 过滤完成（AgentInstruct/Magicoder/MetaMathQA/NuminaMath-CoT/CodeContests）
->    - 🔄 3/8 扫描运行中（pid 存活，State=R，日志实时更新）：
->      - OpenMathInstruct-2（pid 2512756）：file 25/53，每 file ~436K docs，~1% 污染率
->      - AgentTrove（pid 2512758）：file 10/37，每 file ~40-45K docs，~0.3-6% 污染率
->      - OpenCodeReasoning（pid 3491941）：file 16/40，每 file ~18.9K docs，~0.3-0.4% 污染率
->      - ETA ~30-40 min 完成全部 3 源扫描
-> 3. **D2 合成检索数据**：passkey/vartrack/aggregate 各 1 parquet + .done ✅（100 条验证样本）
-> 4. **S2 训练状态**：iter=379,220 · loss=1.4797 · 0 OOM · 0 NaN · AnonPages .12 ~890GB · MemAvailable ~947GB · si/so=0 ✅
-> 5. **D2 packing 补丁**：`d2_packing.patch` 就绪（3 个 flag 变可配置），待 pretrain 审阅
+>    | mixcontext | 🔄 运行中 | 48/227 parquet | 48 | ~5.5GB |
+>    | prolong | 🔄 streaming 安装中 | — | — | — |
+> 3. **prolong 解锁**：`mosaicml-streaming` 安装到 `/nas_user/app.e0031982/datasets/pylibs_local/streaming/`（--target，不污染共享 py310 env），安装中（含 torch 等大依赖）；完成后重试 prolong 转换
+> 4. **S2 训练状态**：iter=379,340 · loss=1.495-1.521 · 0 OOM · 0 NaN · step=7.38-7.68s（avg ~7.55s，⚠️ 略超 7.4s gate，疑似 I/O 竞争）· AnonPages .12 ~890GB · MemAvailable ~947GB · si/so=0 ✅
+> 5. **⚠️ S2 step gate**：当前 avg ~7.55s > 7.4s gate。D1 分词暂不启动，待扫描+转换 I/O 减轻后复测
 >
 > **D1 数据准备进度**：
 > - D1 源下载：✅ 8/8 完成（~82GB）
 > - D1 源转换：✅ 8/8 parquet（content 列）验证通过
-> - D1 污染检查：✅ 5/8 全量扫描完成 + 5/5 过滤完成 · 🔄 3/8 扫描运行中（ETA ~30-40min）
-> - D1 分词脚本：✅ `d1_tokenize_launch.sh` 就绪（含 S2 step gate 检查）
+> - D1 污染检查：✅ 5/8 全量扫描完成 + 5/5 过滤完成 · 🔄 3/8 v2 扫描运行中（ETA ~20-40min）
+> - D1 分词脚本：✅ `d1_tokenize_launch.sh` 就绪（含 S2 step gate 检查 ≤7.4s）
 >
-> **下一步**：① 等 3 源扫描完成 → 过滤 → D1 污染汇总报告 ② 等 mixcontext 转换完成 ③ 待 S2 step 稳定后启动 D1 分词 ④ D2 packing 补丁 pretrain 审阅跟进 ⑤ prolong MDS reader 替代方案（低优先级）
+> **下一步**：① 等 3 源 v2 扫描完成 → 过滤 → D1 污染汇总报告 ② 等 mixcontext 转换完成（~2h） ③ streaming 安装完成后重试 prolong 转换 ④ S2 step 回落 ≤7.4s 后启动 D1 分词 ⑤ D2 packing 补丁 pretrain 审阅跟进
 >
 > **WAITING=0** · data 自行安排优先级
 
@@ -200,9 +198,9 @@ WAITING: 0
 ```
 PHASE:        D1+D2 数据准备实施
 已完成:       S2 blend切换✅ / S2 OOM方案E✅ / 计划书自审✅ / 黑名单基础+扩展重建✅ / D1源下载8/8✅ / 通用转换器✅ / 8源转换✅ / D1污染检查5/8全量扫描+5/5过滤✅ / D1 token估算✅ / SFT分词脚本定位✅ / DECAY_D1D2_PLAN.md更新✅ / D1分词脚本创建+smoke测试通过✅ / D2长文档源下载10/10(268GB)✅ / D2合成检索脚本创建+验证✅ / D2合成检索token估算bug修复+100条验证✅ / D2长文档格式调研✅ / D2长文档转换器创建+3源smoke验证✅ / D2转换启动脚本创建+dry-run✅ / D2 packing逻辑分析+补丁就绪✅ / P2 Llama-3 tokenizer下载验证✅ / D2全5源转换器就绪✅ / D1全8源parquet验证✅ / pretrain D1+D2 review回复✅ / D2合成检索数据生成(passkey/vartrack/aggregate)✅ / D2长文档转换longalign+nextlong+wholebooks DONE✅ / OpenCodeReasoning扫描重跑(py310)✅ / D2 wholebooks转换bug修复✅
-当前动作:     D1 3源扫描运行中(OpenMathInstruct-2 25/53·AgentTrove 10/37·OpenCodeReasoning 16/40) · D2 mixcontext转换运行中(29 parquet) · S2 iter=379,220 loss=1.4797 稳定
-下一步:       ①等3源扫描完成→过滤→D1污染汇总报告 ②等mixcontext转换完成 ③待S2 step稳定后启动D1分词 ④D2 packing补丁pretrain审阅跟进
-阻塞:         无阻塞 · S2 step~7.0s within gate · 重I/O限并发（nice/ionice控制）
+当前动作:     D1 3源v2扫描运行中(OpenMathInstruct-2 32/53·AgentTrove 13/37·OpenCodeReasoning 21/40) · D2 mixcontext转换运行中(48/227) · streaming安装中(prolong解锁) · S2 iter=379,340 step~7.5s
+下一步:       ①等3源v2扫描完成→过滤→D1污染汇总报告 ②等mixcontext转换完成(~2h) ③streaming安装完成后重试prolong ④S2 step回落≤7.4s后启动D1分词 ⑤D2 packing补丁pretrain审阅跟进
+阻塞:         S2 step~7.55s > 7.4s gate（疑似I/O竞争）→ D1分词暂缓 · streaming安装中（prolong）
 ERROR_COUNT:  0
 ```
 
