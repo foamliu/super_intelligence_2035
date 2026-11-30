@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BaiZe-2B Decay 阶段计划书 — D1 能力退火 + D2 长上下文构建</title>
+<style>
+:root {
+  --c-bg: #0d1117;
+  --c-card: #161b22;
+  --c-border: #30363d;
+  --c-text: #c9d1d9;
+  --c-text-bright: #f0f6fc;
+  --c-accent: #58a6ff;
+  --c-accent-dim: #1f6feb;
+  --c-green: #3fb950;
+  --c-orange: #d29922;
+  --c-red: #f85149;
+  --c-purple: #bc8cff;
+  --c-d1: #d29922;
+  --c-d2: #58a6ff;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  background: var(--c-bg); color: var(--c-text);
+  line-height: 1.7; font-size: 15px; padding: 24px;
+  max-width: 1100px; margin: 0 auto;
+}
+h1 { color: var(--c-text-bright); font-size: 1.7em; margin-bottom: 8px; }
+h2 { color: var(--c-text-bright); font-size: 1.35em; margin: 32px 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--c-border); }
+h3 { color: var(--c-accent); font-size: 1.1em; margin: 20px 0 8px; }
+h4 { color: var(--c-text-bright); font-size: 1em; margin: 16px 0 6px; }
+p { margin: 6px 0; }
+ul, ol { margin: 6px 0 6px 24px; }
+li { margin: 3px 0; }
+code { background: #1c2331; padding: 2px 6px; border-radius: 4px; font-size: 0.88em; color: var(--c-orange); font-family: "SFMono-Regular", Consolas, monospace; }
+pre { background: #1c2331; padding: 12px 16px; border-radius: 8px; overflow-x: auto; margin: 10px 0; border: 1px solid var(--c-border); }
+pre code { background: none; padding: 0; color: var(--c-text); }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 0.92em; }
+th, td { border: 1px solid var(--c-border); padding: 7px 10px; text-align: left; }
+th { background: #1c2331; color: var(--c-text-bright); font-weight: 600; }
+tr:nth-child(even) { background: rgba(255,255,255,0.02); }
+.card { background: var(--c-card); border: 1px solid var(--c-border); border-radius: 12px; padding: 20px; margin: 16px 0; }
+.card-d1 { border-left: 4px solid var(--c-d1); }
+.card-d2 { border-left: 4px solid var(--c-d2); }
+.tag { display: inline-block; padding: 2px 10px; border-radius: 12px; font-size: 0.82em; font-weight: 600; }
+.tag-d1 { background: rgba(210,153,34,0.15); color: var(--c-d1); border: 1px solid var(--c-d1); }
+.tag-d2 { background: rgba(88,166,255,0.15); color: var(--c-d2); border: 1px solid var(--c-d2); }
+.tag-have { background: rgba(63,185,80,0.12); color: var(--c-green); border: 1px solid var(--c-green); }
+.tag-new { background: rgba(248,81,73,0.12); color: var(--c-red); border: 1px solid var(--c-red); }
+.tag-eval { background: rgba(188,140,255,0.12); color: var(--c-purple); border: 1px solid var(--c-purple); }
+.warn { background: rgba(210,153,34,0.08); border: 1px solid var(--c-orange); border-radius: 8px; padding: 12px 16px; margin: 12px 0; }
+.danger { background: rgba(248,81,73,0.08); border: 1px solid var(--c-red); border-radius: 8px; padding: 12px 16px; margin: 12px 0; }
+.ok { background: rgba(63,185,80,0.08); border: 1px solid var(--c-green); border-radius: 8px; padding: 12px 16px; margin: 12px 0; }
+.formula { background: #1a1f2e; border: 1px solid var(--c-border); border-radius: 8px; padding: 14px 18px; margin: 10px 0; font-family: "SFMono-Regular", Consolas, monospace; color: var(--c-text-bright); }
+.subtitle { color: var(--c-text); font-size: 0.95em; margin-bottom: 20px; }
+.meta { color: var(--c-text); font-size: 0.85em; opacity: 0.7; }
+.pct-bar { display: flex; height: 24px; border-radius: 4px; overflow: hidden; margin: 8px 0; }
+.pct-bar div { display: flex; align-items: center; justify-content: center; font-size: 0.75em; font-weight: 700; color: #fff; }
+.toc { background: var(--c-card); border: 1px solid var(--c-border); border-radius: 12px; padding: 16px 24px; margin: 16px 0; }
+.toc ol { margin: 6px 0 6px 20px; }
+.toc li { margin: 4px 0; }
+.toc a { color: var(--c-accent); text-decoration: none; }
+.toc a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+
+<h1>BaiZe-2B Decay 阶段计划书</h1>
+<p class="subtitle">D1 能力退火（agentic / code / math）+ D2 长上下文构建（1M 大海捞针 ≥ 95%）</p>
+<p class="meta">编写：data 线 · 日期：2026-11-30 · 基座：BaiZe-2B 混合架构（Mamba-2 × 52 + Attention × 4，θ=10⁶）· 硬件：2 × 8×H100</p>
+
+<div class="toc">
+<strong>目录</strong>
+<ol>
+  <li><a href="#s1">概述与目标</a></li>
+  <li><a href="#s2">当前状态与对标分析</a></li>
+  <li><a href="#s3">D1：能力退火阶段</a></li>
+  <li><a href="#s4">D2：长上下文构建阶段</a></li>
+  <li><a href="#s5">防回退机制</a></li>
+  <li><a href="#s5b">细节敲定：学习率 Schedule</a></li>
+  <li><a href="#s5c">细节敲定：1M 大海捞针可达性</a></li>
+  <li><a href="#s5d">细节敲定：对标 MiniCPM5-2B 预估</a></li>
+  <li><a href="#s6">时间线与资源预算</a></li>
+  <li><a href="#s7">风险评估与缓解</a></li>
+  <li><a href="#s8">附录：数据源详情</a></li>
+</ol>
+</div>
+
+<!-- ================================================================ -->
+<h2 id="s1">1. 概述与目标</h2>
+
+<p>本计划书覆盖 BaiZe-2B 预训练 WSD 调度的 <strong>Decay（退火）阶段</strong>，分为两步：</p>
+
+<table>
+<tr><th>阶段</th><th>名称</th><th>序列长度</th><th>核心目标</th><th>对标</th></tr>
+<tr>
+  <td><span class="tag tag-d1">D1</span></td>
+  <td>能力退火</td>
+  <td>16K</td>
+  <td>大幅提升 agentic / code / math 能力</td>
+  <td>MiniCPM5-2B</td>
+</tr>
+<tr>
+  <td><span class="tag tag-d2">D2</span></td>
+  <td>长上下文构建</td>
+  <td>32K → 1M 阶梯</td>
+  <td>1M 大海捞针 ≥ 95%；D1 能力不下降</td>
+  <td>UltraLong / ProLong</td>
+</tr>
+</table>
+
+<h3>1.1 设计原则</h3>
+<ol>
+  <li><strong>Decay = 带 SFT 的退火</strong>：SFT 数据直接混入预训练 blend，不是训完再做独立 SFT（遵循 Xmodel-2 / MiniCPM5 路线）。</li>
+  <li><strong>数据无上限</strong>：用户令解除所有参数限制，可按需从 HuggingFace 下载更多 agentic / code / math SFT 数据。</li>
+  <li><strong>混合架构优势</strong>：仅 4/56 层携带 RoPE 注意力，52 层 Mamba-2 为 O(1) 状态 → 长上下文训练成本远低于稠密 Transformer。</li>
+  <li><strong>渐进阶梯</strong>：D2 沿 32K→64K→128K→256K→512K→1M 阶梯推进，每级匹配长文档 + 合成检索数据 + D1 保留数据。</li>
+  <li><strong>防回退</strong>：D2 每一级混入 20% D1 保留数据（agentic / code / math SFT），评测检查点拦截退化。</li>
+</ol>
+
+<h3>1.2 总体架构</h3>
+
+<div class="formula">
+WSD Schedule:
+  S1 (0–350k, 74:19:7, LR=1e-3)
+  → S2 (350k–700k, 40:40:20, LR=1e-3)   ← 当前 iter≈368k
+  → <span style="color:var(--c-d1)">D1 (能力退火, 16K, LR 指数衰减 1e-3 → 3e-4)</span>
+  → <span style="color:var(--c-d2)">D2 (长上下文阶梯, 32K→1M, LR 继续衰减 3e-4 → 1e-4)</span>
+</div>
+
+<!-- ================================================================ -->
+<h2 id="s2">2. 当前状态与对标分析</h2>
+
+<h3>2.1 训练进度（2026-11-30）</h3>
+<table>
+<tr><th>指标</th><th>当前值</th><th>目标</th></tr>
+<tr><td>阶段</td><td>S2 stable</td><td>700k 完成后进 D1</td></tr>
+<tr><td>iter</td><td>368,230 / 700,000（52.6%）</td><td>700k ETA ≈ 2026-12-25</td></tr>
+<tr><td>step time</td><td>~7.48s（avg10）</td><td>≤7.4s gate</td></tr>
+<tr><td>loss</td><td>~1.514（avg10）</td><td>S2 结束预期 ~1.35</td></tr>
+<tr><td>吞吐</td><td>~561K tok/s</td><td>—</td></tr>
+<tr><td>NaN / skip</td><td>0 / 0</td><td>保持</td></tr>
+<tr><td>L1 eval（360k）</td><td>harness_avg = 58.00%</td><td>持续跟踪</td></tr>
+</table>
+
+<h3>2.2 原 Decay 设计与不足</h3>
+<p>论文中 Decay 阶段原设计（<code>4_llm_pretrain.tex</code>）：</p>
+<table>
+<tr><th>类别</th><th>原占比</th><th>问题</th></tr>
+<tr><td>Instruction SFT</td><td>60%</td><td>占比过高，挤压 code/math 空间</td></tr>
+<tr><td>Agentic SFT</td><td>12%</td><td>不足以建立 agentic 能力（L3 当前空白）</td></tr>
+<tr><td>Web</td><td>22%</td><td>Decay 阶段 web 价值递减</td></tr>
+<tr><td>Math</td><td>4%</td><td>远不足以提升 GSM8K/MATH 分数</td></tr>
+<tr><td>Code</td><td>2%</td><td>远不足以提升 HumanEval/MBPP 分数</td></tr>
+</table>
+<p><strong>核心问题</strong>：原配比对 code（2%）和 math（4%）严重低配，无法在 2B 规模上对标 MiniCPM5-2B 的 code/math 能力。</p>
+
+<h3>2.3 对标 MiniCPM5-2B</h3>
+<table>
+<tr><th>维度</th><th>BaiZe-2B（混合）</th><th>MiniCPM5-2B（稠密 Llama）</th></tr>
+<tr><td>架构</td><td>Mamba-2 ×52 + Attn ×4</td><td>Llama dense ×42</td></tr>
+<tr><td>参数量</td><td>~2.2B</td><td>~2.0B</td></tr>
+<tr><td>RoPE θ</td><td>10⁶（4 层）</td><td>5×10⁶（42 层）</td></tr>
+<tr><td>原生上下文</td><td>128K 训练 → 1M 外推</td><td>128K（max_position=131072）</td></tr>
+<tr><td>推理长上下文成本</td><td>低（52/56 层 O(1) 状态）</td><td>高（42 层 KV cache 线性增长）</td></tr>
+<tr><td>训练数据</td><td>~3T tokens（S1+S2）</td><td>同类量级（UltraData 家族）</td></tr>
+</table>
+<p><strong>BaiZe 的架构优势</strong>：长上下文推理成本低（4 层 attention vs 42 层），适合做 1M 上下文。但 code/math 能力需要在 Decay 阶段通过数据配比大幅补足。</p>
+
+<!-- ================================================================ -->
+<h2 id="s2">3. D1：能力退火阶段</h2>
+
+<div class="card card-d1">
+<h3>3.1 目标</h3>
+<ul>
+  <li><strong>Code</strong>：HumanEval / MBPP 对标 MiniCPM5-2B（目标 pass@1 ≥ 50%）</li>
+  <li><strong>Math</strong>：GSM8K ≥ 40%、MATH ≥ 25%（当前基线极低，需大幅补强）</li>
+  <li><strong>Agentic</strong>：建立 agentic 基线（Terminal-bench / τ-bench 可跑）</li>
+  <li><strong>L1 常识</strong>：不退化（≥ 58%）</li>
+  <li><strong>MMLU / BBH</strong>：MMLU ≥ 45%、BBH ≥ 30%</li>
+</ul>
+</div>
+
+<h3>3.2 数据配方</h3>
+
+<p>D1 在 16K 序列长度上继续 WSD 指数衰减，将 SFT 数据混入预训练 blend。</p>
+
+<table>
+<tr><th>类别</th><th>D1 占比</th><th>原 Decay 占比</th><th>变化</th><th>理由</th></tr>
+<tr><td><strong>Agentic SFT</strong></td><td><strong>25%</strong></td><td>12%</td><td style="color:var(--c-green)">+13pp</td><td>L3 空白，需大幅补强</td></tr>
+<tr><td><strong>Code SFT</strong></td><td><strong>20%</strong></td><td>2%</td><td style="color:var(--c-green)">+18pp</td><td>HumanEval/MBPP 需指令式代码数据</td></tr>
+<tr><td><strong>Math SFT</strong></td><td><strong>15%</strong></td><td>4%</td><td style="color:var(--c-green)">+11pp</td><td>GSM8K/MATH 需 CoT 数学指令</td></tr>
+<tr><td>Instruction SFT（通用）</td><td>20%</td><td>60%</td><td style="color:var(--c-red)">−40pp</td><td>释放空间给 code/math/agentic</td></tr>
+<tr><td>Web（预训练）</td><td>10%</td><td>22%</td><td style="color:var(--c-red)">−12pp</td><td>Decay 阶段 web 价值递减</td></tr>
+<tr><td>Code（预训练）</td><td>5%</td><td>2%</td><td style="color:var(--c-green)">+3pp</td><td>保持 code 预训练格式</td></tr>
+<tr><td>Math（预训练）</td><td>5%</td><td>4%</td><td style="color:var(--c-green)">+1pp</td><td>保持 math 预训练格式</td></tr>
+</table>
+
+<div class="pct-bar">
+  <div style="width:25%;background:#bc8cff">Agentic 25%</div>
+  <div style="width:20%;background:#f85149">Code SFT 20%</div>
+  <div style="width:15%;background:#3fb950">Math SFT 15%</div>
+  <div style="width:20%;background:#d29922">Instr SFT 20%</div>
+  <div style="width:10%;background:#58a6ff">Web 10%</div>
+  <div style="width:5%;background:#f8514999">Code PT 5%</div>
+  <div style="width:5%;background:#3fb95099">Math PT 5%</div>
+</div>
+
+<h3>3.3 数据源清单</h3>
+
+<h4>3.3.1 已有数据（无需下载）</h4>
+<table>
+<tr><th>类别</th><th>数据源</th><th>HF Repo</th><th>规模</th><th>状态</th></tr>
+<tr><td>Agentic SFT</td><td>UltraData-SFT-Agent-2609</td><td>openbmb/UltraData-SFT-Agent-2609</td><td>51 GiB</td><td><span class="tag tag-have">已有</span></td></tr>
+<tr><td>Instr SFT</td><td>UltraData-SFT-2605</td><td>openbmb/UltraData-SFT-2605</td><td>319 GB</td><td><span class="tag tag-have">已有</span></td></tr>
+<tr><td>Web</td><td>Ultra-FineWeb (en/zh/l1_hq)</td><td>openbmb/Ultra-FineWeb</td><td>~3 TB</td><td><span class="tag tag-have">已有</span></td></tr>
+<tr><td>Code (PT)</td><td>stack-v3-train (L4-filtered)</td><td>bigcode/the-stack-v2</td><td>430.7B tok</td><td><span class="tag tag-have">已有</span></td></tr>
+<tr><td>Math (PT)</td><td>MegaMath</td><td>—</td><td>~371B tok</td><td><span class="tag tag-have">已有</span></td></tr>
+<tr><td>Math (PT)</td><td>FineMath</td><td>—</td><td>—</td><td><span class="tag tag-have">已有</span></td></tr>
+<tr><td>Math (PT)</td><td>Nemotron-CC-Math</td><td>—</td><td>133B tok</td><td><span class="tag tag-have">已有</span></td></tr>
+</table>
+
+<h4>3.3.2 新增下载计划</h4>
+
+<div class="warn">
+<strong>下载原则</strong>：按需下载，分词后入 blend；下载与 S2 训练并行（避让 I/O 峰值）；落地后过 13-gram 污染黑名单。
+</div>
+
+<table>
+<tr><th>类别</th><th>数据源</th><th>HF Repo</th><th>预估规模</th><th>用途</th><th>状态</th></tr>
+<tr>
+  <td>Agentic SFT</td>
+  <td>AgentTrove</td>
+  <td>openthoughts/AgentTrove</td>
+  <td>~数十 GB</td>
+  <td>智能体轨迹（工具调用、规划）</td>
+  <td><span class="tag tag-new">待下载</span></td>
+</tr>
+<tr>
+  <td>Agentic SFT</td>
+  <td>Magpie-Agent</td>
+  <td>Magpie-Align/Magpie-Agent-150K</td>
+  <td>~1 GB</td>
+  <td>轻量 agentic 指令补充</td>
+  <td><span class="tag tag-new">待下载</span></td>
+</tr>
+<tr>
+  <td>Agentic SFT</td>
+  <td>AgentInstruct</td>
+  <td>microsoft/AgentInstruct</td>
+  <td>~数 GB</td>
+  <td>多场景 agentic 对话</td>
+  <td><span class="tag tag-new">待下载</span></td>
+</tr>
+<tr>
+  <td>Code SFT</td>
+  <td>OpenCodeReasoning</td>
+  <td>open-r1/OpenCodeReasoning</td>
+  <td>~数十 GB</td>
+  <td>代码推理（CoT + 代码执行）</td>
+  <td><span class="tag tag-new">待下载</span></td>
+</tr>
+<tr>
+  <td>Code SFT</td>
+  <td>Magicoder-OSS-Instruct</td>
+  <td>ise-uiuc/magicoder</td>
+  <td>~0.5 GB</td>
+  <td>开源代码指令数据</td>
+  <td><span class="tag tag-new">待下载</span></td>
+</tr>
+<tr>
+  <td>Code SFT</td>
+  <td>CodeContests</td>
+  <td>deepmind/code_contests</td>
+  <td>~数 GB</td>
+  <td>竞赛级代码（HumanEval+ 对标）</td>
+  <td><span class="tag tag-new">待下载</span></td>
+</tr>
+<tr>
+  <td>Math SFT</td>
+  <td>OpenMathInstruct-2</td>
+  <td>nvidia/OpenMathInstruct-2</td>
+  <td>~14B tok</td>
+  <td>数学指令（GSM8K/MATH 对标）</td>
+  <td><span class="tag tag-new">待下载</span></td>
+</tr>
+<tr>
+  <td>Math SFT</td>
+  <td>NuminaMath-CoT</td>
+  <td>AI-MO/NuminaMath-CoT</td>
+  <td>~1B tok</td>
+  <td>数学 CoT 推理</td>
+  <td><span class="tag tag-new">待下载</span></td>
+</tr>
+<tr>
+  <td>Math SFT</td>
+  <td>MetaMathQA</td>
+  <td>meta-math/MetaMathQA</td>
+  <td>~0.4B tok</td>
+  <td>数学问答增强</td>
+  <td><span class="tag tag-new">待下载</span></td>
+</tr>
+</table>
+
+<h4>3.3.3 下载命令模板</h4>
+<pre><code># Agentic
+hf download --repo-type dataset openthoughts/AgentTrove \
+  --local-dir /nas_train/app.e0031982/datasets/openthoughts/AgentTrove
+
+# Code SFT
+hf download --repo-type dataset open-r1/OpenCodeReasoning \
+  --local-dir /nas_train/app.e0031982/datasets/open-r1/OpenCodeReasoning
+
+# Math SFT
+hf download --repo-type dataset nvidia/OpenMathInstruct-2 \
+  --local-dir /nas_train/app.e0031982/datasets/nvidia/OpenMathInstruct-2</code></pre>
+
+<h3>3.4 训练参数</h3>
+
+<table>
+<tr><th>参数</th><th>D1 值</th><th>说明</th></tr>
+<tr><td>序列长度</td><td>16,384</td><td>与 S1/S2 一致，不增加</td></tr>
+<tr><td>GBS</td><td>256</td><td>与 S2 一致（4,194,304 tok/step）</td></tr>
+<tr><td>DP</td><td>16</td><td>2 节点 × 8 GPU</td></tr>
+<tr><td>CP</td><td>1</td><td>16K 不需要上下文并行</td></tr>
+<tr><td>精度</td><td>FP8 tensorwise</td><td>与 S2 一致</td></tr>
+<tr><td>优化器</td><td>AdamW</td><td>同 S2</td></tr>
+<tr><td>LR 调度</td><td>指数衰减</td><td>1e-3 → 3e-4</td></tr>
+<tr><td>token 预算</td><td><strong>200B</strong></td><td>~47,700 steps</td></tr>
+<tr><td>预估吞吐</td><td>~561K tok/s</td><td>同 S2（16K 无额外开销）</td></tr>
+<tr><td>预估时长</td><td>~99 小时（~4.1 天）</td><td>200B ÷ 561K</td></tr>
+<tr><td>save-interval</td><td>2,000</td><td>每 ~8.4B token 一个 ckpt</td></tr>
+</table>
+
+<h3>3.5 D1 评测方案</h3>
+
+<table>
+<tr><th>层</th><th>评测集</th><th>频率</th><th>目标</th></tr>
+<tr><td>L1 常识（8集）</td><td>ARC-e/c, BoolQ, HellaSwag, OBQA, PiQA, SciQ, Winogrande</td><td>每 10k step</td><td>≥ 58%（不退化）</td></tr>
+<tr><td>L2 复杂推理</td><td>GSM8K(5-shot), MATH(4-shot), MMLU(0-shot), BBH(3-shot)</td><td>D1 结束 + 每 20k step</td><td>GSM8K≥40%, MMLU≥45%, BBH≥30%</td></tr>
+<tr><td>L2 代码</td><td>HumanEval(pass@1), MBPP(pass@1)</td><td>D1 结束</td><td>pass@1 ≥ 50%</td></tr>
+<tr><td>L3 Agentic</td><td>Terminal-bench, τ-bench</td><td>D1 结束</td><td>建立基线</td></tr>
+<tr><td>对标</td><td>MiniCPM5-2B 同集评测</td><td>D1 结束</td><td>≥ MiniCPM5-2B</td></tr>
+</table>
+
+<div class="ok">
+<strong>D1 验收判据</strong>：L1 ≥ 58% 且 L2（GSM8K ≥ 40% / MMLU ≥ 45% / HumanEval ≥ 50%）且 L3 有基线数 → 进入 D2。未达标则调整 D1 配比继续退火（延长 50–100B token）。
+</div>
+
+<!-- ================================================================ -->
+<h2 id="s4">4. D2：长上下文构建阶段</h2>
+
+<div class="card card-d2">
+<h3>4.1 目标</h3>
+<ul>
+  <li><strong>1M 大海捞针 ≥ 95%</strong>（passkey + RULER needle-in-haystack）</li>
+  <li><strong>困惑度外推 ≤ 1.10×</strong>（4K → 1M perplexity 比值）</li>
+  <li><strong>RULER 综合分数</strong>：1M 长度上多跳检索 / 聚合 / 变量追踪可用</li>
+  <li><strong>D1 能力不退化</strong>：L1/L2/L3 回测不降 2pp 以上</li>
+</ul>
+</div>
+
+<h3>4.2 渐进阶梯设计</h3>
+
+<p>沿用 WSD 衰减尾部，LR 从 D1 末尾的 3e-4 继续衰减到 1e-4。序列长度沿 6 级阶梯递增。</p>
+
+<table>
+<tr><th>阶梯</th><th>序列长度</th><th>CP</th><th>DP</th><th>tok/GPU</th><th>token 预算</th><th>预估 tok/s</th><th>预估时长</th></tr>
+<tr><td>D2-1</td><td>32K</td><td>2</td><td>8</td><td>16K</td><td>8B</td><td>~350K</td><td>~6.3h</td></tr>
+<tr><td>D2-2</td><td>64K</td><td>4</td><td>4</td><td>16K</td><td>8B</td><td>~180K</td><td>~12.3h</td></tr>
+<tr><td>D2-3</td><td>128K</td><td>8</td><td>2</td><td>16K</td><td>12B</td><td>~90K</td><td>~37.0h</td></tr>
+<tr><td>D2-4</td><td>256K</td><td>16</td><td>1</td><td>16K</td><td>6B</td><td>~45K</td><td>~37.0h</td></tr>
+<tr><td>D2-5</td><td>512K</td><td>16</td><td>1</td><td>32K</td><td>3B</td><td>~25K</td><td>~33.3h</td></tr>
+<tr><td>D2-6</td><td>1M</td><td>16</td><td>1</td><td>64K</td><td>2B</td><td>~15K</td><td>~37.0h</td></tr>
+<tr style="font-weight:700"><td colspan="5">D2 合计</td><td>39B</td><td>—</td><td>~162.9h（~6.8 天）</td></tr>
+</table>
+
+<div class="warn">
+<strong>吞吐估算依据</strong>：16K→32K→64K→128K 实测数据来自论文 Table（614K→352K→180K→90K tok/s），每翻倍约减半。256K–1M 为外推。混合架构优势：仅 4 层 attention 承受 O(n²) 计算，52 层 Mamba 为 O(n)，因此长序列减速比稠密 Transformer 更平缓。256K 以上需增加 tok/GPU（32K/64K），attention KV cache 仅 256MB（4层 × 2 heads × 128 dim × 64K × 2B），远低于 80GB H100 上限。
+</div>
+
+<h3>4.3 D2 数据配方</h3>
+
+<p><strong>每个阶梯</strong>的数据配方统一如下（占比以该阶梯 token 预算为基数）：</p>
+
+<table>
+<tr><th>类别</th><th>占比</th><th>内容</th><th>作用</th></tr>
+<tr><td>长文档（天然）</td><td>45%</td><td>书籍、代码仓库、学术论文（≥ 该阶梯序列长度）</td><td>位置泛化、长程依赖</td></tr>
+<tr><td>合成检索数据</td><td>20%</td><td>needle-in-haystack + 多跳 QA + 变量追踪 + 聚合</td><td>显式检索能力训练</td></tr>
+<tr><td>D1 保留数据</td><td>20%</td><td>agentic / code / math SFT（短序列，packing）</td><td>防回退</td></tr>
+<tr><td>短文档（预训练）</td><td>10%</td><td>Ultra-FineWeb / stack-v3 / MegaMath 短文档</td><td>通用能力保持</td></tr>
+<tr><td>长指令数据</td><td>5%</td><td>LongAlign / LongAlpaca 长指令</td><td>长上下文指令遵循</td></tr>
+</table>
+
+<div class="pct-bar">
+  <div style="width:45%;background:#58a6ff">长文档 45%</div>
+  <div style="width:20%;background:#bc8cff">合成检索 20%</div>
+  <div style="width:20%;background:#d29922">D1 保留 20%</div>
+  <div style="width:10%;background:#3fb95099">短文档 10%</div>
+  <div style="width:5%;background:#f8514999">长指令 5%</div>
+</div>
+
+<h4>4.3.1 关键设计决策</h4>
+
+<ol>
+  <li><strong>训练长度 > 评估长度</strong>：ProLong 研究表明，训练序列长度超过评估长度时效果显著提升。D2-6 在 1M 上训练，评估也在 1M，但 D2-5（512K）的数据包含 >512K 的文档，为 1M 做铺垫。</li>
+  <li><strong>合成检索数据不只是 needle</strong>：NoLiMa / RULER 研究表明，纯 needle 测试靠字面匹配即可通过。合成数据必须包含：
+    <ul>
+      <li><strong>多跳检索</strong>：答案散布在远距离段落，需关联推理</li>
+      <li><strong>变量追踪</strong>：跨长距离追踪变量赋值 / 状态变化</li>
+      <li><strong>聚合任务</strong>：全文统计 / 总结，需读完全文才能回答</li>
+      <li><strong>干扰项语义相近</strong>：针与草堆语义重叠，不能靠生词认出</li>
+    </ul>
+  </li>
+  <li><strong>长短混合防遗忘</strong>：LongLoRA 证明纯长数据微调会导致短文本能力断崖式下跌。D2 每级保留 20% D1 数据 + 10% 短预训练数据 = 30% 短数据，确保梯度覆盖。</li>
+  <li><strong>文档边界隔离</strong>：packing 时使用 EOD 分隔符，attention mask 隔离不同文档，防止跨文档注意力泄漏（LongAlign 的教训）。</li>
+</ol>
+
+<h3>4.4 D2 数据源清单</h3>
+
+<h4>4.4.1 长文档来源</h4>
+<table>
+<tr><th>来源</th><th>HF Repo</th><th>内容</th><th>最大文档长度</th><th>状态</th></tr>
+<tr><td>ProLong 数据</td><td>long-cot/ProLong-Data</td><td>书籍 / 代码仓库 / 论文</td><td>~2M tokens</td><td><span class="tag tag-new">待下载</span></td></tr>
+<tr><td>LongAlign</td><td>THUDM/LongAlign</td><td>长文本指令 + 长文档</td><td>~128K+</td><td><span class="tag tag-new">待下载</span></td></tr>
+<tr><td>Whole-Books</td><td>ysngkil/Whole-Books</td><td>完整书籍</td><td>~500K+</td><td><span class="tag tag-new">待下载</span></td></tr>
+<tr><td>stack-v3（已有）</td><td>bigcode/the-stack-v2</td><td>大型代码仓库（跨文件依赖）</td><td>~256K+</td><td><span class="tag tag-have">已有</span></td></tr>
+<tr><td>Ultra-FineWeb（已有）</td><td>openbmb/Ultra-FineWeb</td><td>长网页文档（≥32K 子集）</td><td>~64K</td><td><span class="tag tag-have">已有</span></td></tr>
+</table>
+
+<div class="warn">
+<strong>ProLong 研究结论</strong>（ACL 2025）：代码仓库是长上下文训练最有效的数据源（天然跨文件引用），其次是书籍。纯长数据反而有害，必须与短数据混合。
+</div>
+
+<h4>4.4.2 合成检索数据生成</h4>
+<p>每个阶梯生成对应长度的合成检索数据，格式与 RULER 评测对齐但扩充难度：</p>
+
+<table>
+<tr><th>任务类型</th><th>描述</th><th>生成方式</th></tr>
+<tr><td>Passkey（基础针）</td><td>在随机文本中藏一个密码，要求检索</td><td>模板生成，位置均匀分布</td></tr>
+<tr><td>Multi-hop QA</td><td>答案散布在远距离段落，需关联推理</td><td>大模型生成（deepseek-v4-pro）</td></tr>
+<tr><td>Variable tracking</td><td>跨长距离追踪变量赋值链</td><td>模板生成 + 随机扰动</td></tr>
+<tr><td>Aggregation</td><td>全文统计 / 排序 / 总结</td><td>大模型生成</td></tr>
+<tr><td>NoLiMa-style</td><td>针与草堆语义相近，防止字面匹配</td><td>大模型生成同义改写</td></tr>
+</table>
+
+<pre><code># 合成数据生成（每个阶梯）
+# 例：D2-3 (128K) 生成 12B × 20% = 2.4B tokens 合成检索数据
+python generate_synthetic_retrieval.py \
+  --target-length 131072 \
+  --num-samples 18000 \
+  --task-types passkey,multihop,vartrack,aggregate,nolima \
+  --background-source ultrafineweb \
+  --output /nas_train/app.e0031982/datasets/synthetic/128k/</code></pre>
+
+<h4>4.4.3 下载计划</h4>
+<pre><code># ProLong 数据
+hf download --repo-type dataset long-cot/ProLong-Data \
+  --local-dir /nas_train/app.e0031982/datasets/long-cot/ProLong-Data
+
+# LongAlign
+hf download --repo-type dataset THUDM/LongAlign \
+  --local-dir /nas_train/app.e0031982/datasets/THUDM/LongAlign
+
+# Whole-Books
+hf download --repo-type dataset ysngkil/Whole-Books \
+  --local-dir /nas_train/app.e0031982/datasets/ysngkil/Whole-Books
+
+# RULER（评测用）
+hf download --repo-type dataset hsiehjackson/RULER \
+  --local-dir /nas_train/app.e0031982/datasets/hsiehjackson/RULER</code></pre>
+
+<h3>4.5 训练参数（每阶梯）</h3>
+
+<table>
+<tr><th>参数</th><th>D2-1~D2-3</th><th>D2-4~D2-6</th><th>说明</th></tr>
+<tr><td>LR 调度</td><td colspan="2">指数衰减（D1 末尾 3e-4 → D2 末尾 1e-4）</td><td>WSD 尾部，不重新 warmup</td></tr>
+<tr><td>GBS</td><td>256 → 128 → 64</td><td>32 → 16 → 8</td><td>序列越长 GBS 越小（显存约束）</td></tr>
+<tr><td>精度</td><td>FP8</td><td>BF16</td><td>256K+ 注意力数值稳定性</td></tr>
+<tr><td>save-interval</td><td>500</td><td>200</td><td>长序列 ckpt 更贵，但需密集保存</td></tr>
+<tr><td>document packing</td><td colspan="2">EOD 分隔 + attention mask 隔离</td><td>防止跨文档注意力泄漏</td></tr>
+<tr><td>RoPE θ</td><td colspan="2">10⁶（固定不变）</td><td>原生支持 1M，无需 YaRN</td></tr>
+</table>
+
+<div class="warn">
+<strong>GBS 递减说明</strong>：序列长度翻倍时，单步 token 数翻倍，为保持单步时间可控需减 GBS。D2-6（1M）时 GBS=8、每步 8×1M=8M tokens，在 16 GPU 上每 GPU 处理 512K tokens（CP=16 × 32K/GPU 或更细切分）。如显存紧张可进一步减 GBS 至 4。
+</div>
+
+<h3>4.6 1M 大海捞针实现路径</h3>
+
+<div class="card card-d2">
+<h4>4.6.1 架构优势</h4>
+<p>BaiZe-2B 的混合架构使 1M 训练成本可控：</p>
+<ul>
+  <li><strong>52/56 层 Mamba-2</strong>：O(1) 状态，无论序列多长每层状态固定 → 长序列计算量线性增长</li>
+  <li><strong>4/56 层 Attention</strong>：仅这 4 层有 O(n²) 注意力计算 + O(n) KV cache</li>
+  <li><strong>1M 时 KV cache</strong>：4 层 × 2 KV heads × 128 head_dim × 1M × 2B = 2GB（全模型），CP=16 后每 GPU 仅 128MB</li>
+  <li><strong>对比 MiniCPM5-2B</strong>：42 层全 attention，1M KV cache = 42 × 16 × 128 × 1M × 2B ≈ 172GB（需多 GPU KV offload）</li>
+</ul>
+</div>
+
+<h4>4.6.2 训练策略</h4>
+<ol>
+  <li><strong>D2-1~D2-3（32K→128K）</strong>：建立长距离注意力基础。用天然长文档（书籍、代码仓库）+ 合成检索数据。每级跑完后做 RULER 评测，确认检索能力阶梯式提升。</li>
+  <li><strong>D2-4（256K）</strong>：CP=16 / DP=1，首次全节点上下文并行。混入 >256K 文档（ProLong 数据中的长书籍）。开始验证跨 256K 的 needle 检索。</li>
+  <li><strong>D2-5（512K）</strong>：增加 tok/GPU 至 32K。此级为 1M 的预热：混入 >512K 的文档 + 高密度合成检索数据。验证 512K needle ≥ 95%。</li>
+  <li><strong>D2-6（1M）</strong>：增加 tok/GPU 至 64K。2B token 精炼训练。重点：
+    <ul>
+      <li>高密度合成检索数据（30%，提升至该级预算的 30%）</li>
+      <li>UltraLong 研究表明 1B token 足以建立 1M 能力（在 256×H100 上仅 5 小时）</li>
+      <li>我们的混合架构 + 16×H100 → 2B token 约 37 小时，预算充足</li>
+    </ul>
+  </li>
+</ol>
+
+<h4>4.6.3 备选方案（若 1M 训练不稳定）</h4>
+<div class="danger">
+若 D2-6（1M 原生训练）出现 OOM / 数值不稳定 / 吞吐过低（<10K tok/s）：
+<ol>
+  <li><strong>方案 B</strong>：训练至 512K + YaRN 外推至 1M（UltraLong 路线）</li>
+  <li><strong>方案 C</strong>：训练至 256K + YaRN 外推至 1M（4× 外推，ProLong 路线）</li>
+  <li><strong>方案 D</strong>：D2-6 仅用合成检索数据微调（~0.5B token / 200 步，YaRN 400 步路线）</li>
+</ol>
+所有方案都需在 1M 上评测 RULER，以 ≥95% needle 为验收线。
+</div>
+
+<h3>4.7 D2 评测方案</h3>
+
+<table>
+<tr><th>评测</th><th>工具</th><th>测试长度</th><th>频率</th><th>目标</th></tr>
+<tr><td>大海捞针（passkey）</td><td>自定义脚本</td><td>4K → 1M（10 级深度）</td><td>每阶梯结束</td><td>1M ≥ 95%</td></tr>
+<tr><td>RULER 综合</td><td>RULER benchmark</td><td>4K → 1M</td><td>D2-3 / D2-6 结束</td><td>1M 综合可用</td></tr>
+<tr><td>困惑度外推</td><td>PG-19 / ProofPile</td><td>4K → 1M</td><td>D2 结束</td><td>≤ 1.10×（4K→1M 比值）</td></tr>
+<tr><td>L1 回测</td><td>8 集 llama.cpp</td><td>—</td><td>D2-3 / D2 结束</td><td>≥ 56%（≤2pp 退化）</td></tr>
+<tr><td>L2 回测</td><td>GSM8K / MMLU / HumanEval</td><td>—</td><td>D2 结束</td><td>≥ D1 值 −2pp</td></tr>
+<tr><td>SGLang 服务测试</td><td>SGLang 1M 推理</td><td>1M</td><td>D2 结束</td><td>172s / 34.7GB（与论文一致）</td></tr>
+</table>
+
+<!-- ================================================================ -->
+<h2 id="s5">5. 防回退机制</h2>
+
+<h3>5.1 D1 → D2 能力保持策略</h3>
+
+<table>
+<tr><th>机制</th><th>描述</th><th>位置</th></tr>
+<tr><td>数据保留</td><td>D2 每级 20% 为 D1 保留数据（agentic/code/math SFT）</td><td>blend 配比</td></tr>
+<tr><td>LR 递减</td><td>D2 的 LR（3e-4→1e-4）低于 D1（1e-3→3e-4），参数更新幅度小</td><td>调度器</td></tr>
+<tr><td>评测拦截</td><td>D2-3 / D2 结束做 L1+L2 回测，退化 >2pp 则回退一级</td><td>评测管线</td></tr>
+<tr><td>短文档 packing</td><td>D1 保留数据以短序列 packing 方式混入长序列 batch</td><td>数据管线</td></tr>
+</table>
+
+<h3>5.2 评测检查点</h3>
+
+<div class="formula">
+S2 结束 → D1 评测（L1+L2+L3 全量）
+         → D1 每 20k step（L1 抽检）
+         → D1 结束 → D1 评测（L1+L2+L3 全量）→ ✅ 验收 → 进入 D2
+         → D2-3 结束 → RULER(128K) + L1 回测
+         → D2-5 结束 → Needle(512K) + L2 回测
+         → D2-6 结束 → RULER(1M) + Needle(1M) + L1+L2+L3 全量回测
+</div>
+
+<div class="danger">
+<strong>回退判据</strong>：任一检查点 L1 退化 >2pp 或 L2 退化 >3pp → 暂停 D2，增补 D1 保留数据占比至 30%，重跑当前阶梯。若仍退化 → 回退一级阶梯。
+</div>
+
+<!-- ================================================================ -->
+<h2 id="s5b">5B. 细节敲定：学习率 Schedule</h2>
+
+<h3>5B.1 WSD 框架</h3>
+<p>BaiZe-2B 采用 MiniCPM 提出的 WSD（Warmup-Stable-Decay）调度器：</p>
+<div class="formula">
+WSD(T; s) = {
+  (s/W)·η,        s < W          (warmup — S1/S2 已完成)
+  η,              W < s < T      (stable — S1/S2 已完成)
+  f(s−T)·η,       T < s          (decay — D1+D2 在此阶段)
+}
+</div>
+<p>其中 η = 1e-3（peak LR），T = 700k steps（S1+S2 结束），f(s−T) 为衰减函数。D1+D2 全程处于 decay 阶段，不重新 warmup。</p>
+
+<h3>5B.2 D1+D2 两段指数衰减</h3>
+
+<p>采用<strong>两段连续指数衰减</strong>（非单段），D1 末尾的 LR = D2 起始 LR，保证连续性：</p>
+
+<div class="formula">
+<strong>D1</strong>（s = 0 → 47,700 steps，200B tok）:
+  lr(s) = 1e-3 × 0.3^(s / 47700)
+  → 1.000e-3 → 3.000e-4   （3.33× 衰减）
+
+<strong>D2</strong>（s = 0 → 4,650 steps，39B tok）:
+  lr(s) = 3e-4 × (1/3)^(s / 4650)
+  → 3.000e-4 → 1.000e-4   （3.00× 衰减）
+</div>
+
+<h4>为什么选两段而非单段？</h4>
+<table>
+<tr><th>方案</th><th>D1 末尾 LR</th><th>D1 主体 LR 区间</th><th>问题</th></tr>
+<tr><td>单段指数 1e-3→1e-4</td><td>1.23e-4</td><td>大部分时间 <5e-4</td><td style="color:var(--c-red)">D1 末尾 LR 过低，SFT 数据吸收不充分</td></tr>
+<tr><td><strong>两段指数（推荐）</strong></td><td><strong>3.00e-4</strong></td><td><strong>大部分时间 4e-4~1e-3</strong></td><td style="color:var(--c-green)">D1 主体在高 LR 区间，SFT 吸收充分</td></tr>
+</table>
+
+<h4>D1 LR 关键节点</h4>
+<table>
+<tr><th>进度</th><th>steps</th><th>tokens</th><th>LR</th><th>阶段含义</th></tr>
+<tr><td>0%</td><td>0</td><td>0</td><td>1.000e-3</td><td>S2 结束，开始退火</td></tr>
+<tr><td>25%</td><td>11,925</td><td>50B</td><td>7.40e-4</td><td>SFT 数据主导吸收期</td></tr>
+<tr><td>50%</td><td>23,850</td><td>100B</td><td>5.48e-4</td><td>关键能力形成期</td></tr>
+<tr><td>75%</td><td>35,775</td><td>150B</td><td>4.05e-4</td><td>精调期</td></tr>
+<tr><td>100%</td><td>47,700</td><td>200B</td><td>3.00e-4</td><td>D1 结束 → 评测 → 进入 D2</td></tr>
+</table>
+
+<h4>D2 LR 关键节点</h4>
+<table>
+<tr><th>阶梯</th><th>seq</th><th>steps</th><th>tokens</th><th>LR 起始</th><th>LR 结束</th></tr>
+<tr><td>D2-1</td><td>32K</td><td>~953</td><td>8B</td><td>3.00e-4</td><td>2.28e-4</td></tr>
+<tr><td>D2-2</td><td>64K</td><td>~953</td><td>8B</td><td>2.28e-4</td><td>1.73e-4</td></tr>
+<tr><td>D2-3</td><td>128K</td><td>~1,430</td><td>12B</td><td>1.73e-4</td><td>1.12e-4</td></tr>
+<tr><td>D2-4</td><td>256K</td><td>~715</td><td>6B</td><td>1.12e-4</td><td>1.04e-4</td></tr>
+<tr><td>D2-5</td><td>512K</td><td>~358</td><td>3B</td><td>1.04e-4</td><td>1.01e-4</td></tr>
+<tr><td>D2-6</td><td>1M</td><td>~238</td><td>2B</td><td>1.01e-4</td><td>1.00e-4</td></tr>
+</table>
+
+<h3>5B.3 设计理由</h3>
+<ol>
+  <li><strong>D1 用指数衰减（非 cosine）</strong>：Xmodel-2 在 decay 段用指数衰减 `f(s-T)=0.5^((s-S)/T)` 取得 +29.31% 复杂推理提升，已验证有效。指数衰减前期慢降、后期快降，给 SFT 数据更长的"高 LR 吸收窗口"。</li>
+  <li><strong>D1 半衰期 ~27,460 步（~115B tokens）</strong>：意味着 D1 前 115B tokens LR 从 1e-3 降到 5e-4（高吸收区），后 85B tokens 从 5e-4 降到 3e-4（精调区）。200B 总量足够让 SFT 数据充分收敛。</li>
+  <li><strong>D2 LR 已接近 lr_min</strong>：D2-3 之后 LR 基本在 1.0~1.7e-4，接近 lr_min=1e-4。这是<strong>有意为之</strong>——长上下文训练的参数更新幅度应小，避免破坏 D1 建立的能力（防回退）。</li>
+  <li><strong>D2 每级不 warmup</strong>：WSD 框架要求 decay 阶段不重新 warmup。序列长度变化时 loss 是 per-token 平均，梯度幅度与序列长度无关，不需要 LR 调整。若某级出现 instability，可加 100–200 步线性 warmup 作为工程缓解（非计划内）。</li>
+  <li><strong>GBS 与 seq 反比缩放保持 tokens/step ≈ 8.39M</strong>：D2 各级 GBS=256→128→64→32→16→8，seq=32K→1M，tokens/step 恒定。因此 step-based LR schedule 等价于 token-based，跨级无突变。</li>
+</ol>
+
+<h3>5B.4 NeMo 配置参数</h3>
+<pre><code># D1 LR schedule (NeMo / Megatron config)
+lr_scheduler:
+  name: WarmupHoldExponentialDecay
+  warmup_steps: 0          # S1/S2 已完成 warmup
+  hold_steps: 0            # 直接进入 decay
+  decay_steps: 47700       # D1 总步数
+  decay_factor: 0.3        # 末尾 LR / 起始 LR = 3e-4 / 1e-3
+  min_lr: 3.0e-4
+
+# D2 LR schedule (续接 D1 末尾)
+lr_scheduler:
+  name: WarmupHoldExponentialDecay
+  warmup_steps: 0
+  hold_steps: 0
+  decay_steps: 4650        # D2 总步数
+  decay_factor: 0.3333     # 1e-4 / 3e-4
+  min_lr: 1.0e-4</code></pre>
+
+<!-- ================================================================ -->
+<h2 id="s5c">5C. 细节敲定：1M 大海捞针 ≥95% 可达性分析</h2>
+
+<h3>5C.1 结论：可达，置信度 70–80%</h3>
+
+<div class="ok">
+<strong>判定</strong>：在当前计划下（D2-6 在 1M 序列上训练 2B token + 合成检索数据），1M passkey 大海捞针 ≥95% 的概率为 <strong>70–80%</strong>。主不确定性在于 4 层 attention 的检索能力上限。若未达标，备选方案（512K 训练 + YaRN 外推）可补足。
+</div>
+
+<h3>5C.2 支撑证据</h3>
+
+<table>
+<tr><th>证据</th><th>来源</th><th>含义</th></tr>
+<tr><td>UltraLong-8B：1B token @ 1M → 100% NIAH</td><td>NVIDIA+UIUC 2025</td><td>1B token 足够建立 1M needle 能力；我们用 2B（2×）</td></tr>
+<tr><td>YaRN：400 步微调 → 窗口翻数十倍</td><td>Peng et al. 2023</td><td>位置外推不需要大量数据；我们原生 θ=10⁶ 已支持 1M</td></tr>
+<tr><td>BaiZe 困惑度 4K→1M：83→52→53→53→56→55（flat >64K）</td><td>论文实测</td><td>模型已能建模 1M 序列；perplexity flat 说明位置编码无障碍</td></tr>
+<tr><td>混合架构 1M KV cache = 2GB（全模型）</td><td>架构计算</td><td>1M 推理可行（SGLang 172s/34.7GB 已验证）</td></tr>
+<tr><td>D2 合成检索数据含 5 种任务类型</td><td>本计划</td><td>覆盖 passkey + 多跳 + 变量追踪 + 聚合 + NoLiMa 语义干扰</td></tr>
+</table>
+
+<h3>5C.3 风险分析</h3>
+
+<table>
+<tr><th>风险</th><th>概率</th><th>影响</th><th>分析</th></tr>
+<tr>
+  <td>4 层 attention 检索能力不足</td>
+  <td>中</td>
+  <td>高</td>
+  <td>仅 4/56 层做 true attention。Mamba 层虽能通过 hidden state 传递信息，但 needle 检索本质上需要 attention。然而：① θ=10⁶ 使这 4 层原生支持 1M 位置；② D2 训练会显式教模型"将检索路由到 attention 层"；③ 困惑度 flat 说明 4 层已足够建模 1M 依赖</td>
+</tr>
+<tr>
+  <td>2B 模型容量不足</td>
+  <td>低</td>
+  <td>中</td>
+  <td>UltraLong 是 8B，但 YaRN 在 7B 上也成功。2B 模型做 needle 检索（不是长推理）应足够——needle 是"找到并返回"而非"长链推理"</td>
+</tr>
+<tr>
+  <td>合成数据与 RULER 分布不匹配</td>
+  <td>低</td>
+  <td>中</td>
+  <td>我们包含 5 种任务类型，覆盖 RULER 的 4 大类（retrieval/multi-hop/aggregation/tracking）</td>
+</tr>
+<tr>
+  <td>D2-6 仅 238 步（2B token）太少</td>
+  <td>低</td>
+  <td>低</td>
+  <td>UltraLong 仅用 ~125 步（1B/8M）就达到 100% NIAH；YaRN 仅 400 步。238 步 @ 8M tok/step = 1.9B token，足够</td>
+</tr>
+</table>
+
+<h3>5C.4 为什么 D2-4~D2-6 的 LR 几乎不变（~1e-4）</h3>
+<p>D2-3 之后 LR 基本在 1.0~1.1e-4，看起来"没在学"。但这正是设计意图：</p>
+<ul>
+  <li><strong>长上下文训练 = 位置泛化</strong>，不是知识学习。位置编码的微调只需要很小的参数更新（YaRN 仅 400 步 × 5e-6 LR 就够）</li>
+  <li><strong>LR 低 = 防回退</strong>。D2 的目标不是"学新能力"而是"教模型在更远的位置上做 attention"。低 LR 确保不破坏 D1 建立的 code/math/agentic 能力</li>
+  <li><strong>效果验证</strong>：D2-3（128K）后做 RULER 评测，如果 128K needle 已 ≥95%，说明位置泛化路径正确，D2-4~6 只是"延伸到更远"</li>
+</ul>
+
+<h3>5C.5 备选方案（若 D2-6 原生训练不达标）</h3>
+<table>
+<tr><th>方案</th><th>训练终点</th><th>外推方式</th><th>额外成本</th><th>置信度</th></tr>
+<tr><td>主方案（D2-6 原生 1M）</td><td>1M</td><td>无（原生训练）</td><td>37h</td><td>70–80%</td></tr>
+<tr><td>方案 B：训练至 512K + YaRN</td><td>512K</td><td>YaRN 2× 外推</td><td>+5h（400 步微调）</td><td>85–90%</td></tr>
+<tr><td>方案 C：训练至 256K + YaRN</td><td>256K</td><td>YaRN 4× 外推</td><td>+3h</td><td>75–85%</td></tr>
+<tr><td>方案 D：D2-6 仅合成检索微调</td><td>512K + 200 步合成</td><td>YaRN + 检索微调</td><td>+2h</td><td>80–85%</td></tr>
+</table>
+<p>所有方案都以 RULER 1M needle ≥95% 为验收线。方案 B 是最佳备选：512K 原生训练 + YaRN 2× 外推，UltraLong 和 LongRoPE 均验证此路径可行。</p>
+
+<!-- ================================================================ -->
+<h2 id="s5d">5D. 细节敲定：D1 后能力对标 MiniCPM5-2B 预估</h2>
+
+<h3>5D.1 关键前提：对标口径</h3>
+
+<div class="danger">
+<strong>口径区分（必须理解）</strong>：
+<ul>
+  <li>MiniCPM5-2B <strong>公开评测数字</strong>（AIME 86.5% / MATH-500 94.6% / LiveCodeBench 69.1% 等）是 <strong>thinking 模式 + RL OPD（16 个专家蒸馏）+ 400B 深度思考 SFT</strong> 后的结果</li>
+  <li>BaiZe-2B D1 仅是<strong>预训练 decay 阶段</strong>（无 thinking 模式、无 RL、无 OPD）</li>
+  <li>因此 D1 对标的不是 MiniCPM5-2B 公开数字，而是 <strong>MiniCPM5-2B 预训练刚结束时（RL 之前）的隐性水平</strong>——该数字 MiniCPM 未公开</li>
+  <li>MiniCPM 自述 RL OPD 平均提升 <strong>+10.96 分</strong>（推理/通用）、<strong>+6.96 分</strong>（Agent）。反推 RL 前平均分 ≈ 53.9 − ~10 ≈ <strong>~44 分</strong></li>
+</ul>
+</div>
+
+<h3>5D.2 MiniCPM5-2B 公开评测数字（thinking 模式）</h3>
+
+<table>
+<tr><th>类别</th><th>评测集</th><th>MiniCPM5-2B</th><th>备注</th></tr>
+<tr><td rowspan="3">数学</td><td>AIME 2025/2026</td><td>86.5%</td><td>thinking 模式</td></tr>
+<tr><td>MATH-500</td><td>94.6%</td><td>thinking 模式</td></tr>
+<tr><td>HMMT Feb 2026</td><td>63.8%</td><td>thinking 模式</td></tr>
+<tr><td rowspan="2">代码</td><td>LiveCodeBench v6</td><td>69.1%</td><td>thinking 模式</td></tr>
+<tr><td>SWE-bench Verified</td><td>46.4%</td><td>thinking 模式</td></tr>
+<tr><td rowspan="2">知识</td><td>MMLU-Pro</td><td>70.8%</td><td>thinking 模式</td></tr>
+<tr><td>MMLU-Redux</td><td>84.7%</td><td>thinking 模式</td></tr>
+<tr><td rowspan="3">Agent</td><td>τ²-Bench Telecom</td><td>97.1%</td><td>thinking + RL OPD</td></tr>
+<tr><td>BFCL v4</td><td>66.6%</td><td>tool calling</td></tr>
+<tr><td>Terminal-Bench 4.0</td><td>40.0%</td><td>agentic coding</td></tr>
+<tr><td rowspan="2">长上下文</td><td>LongBench v2</td><td>43.7%</td><td>—</td></tr>
+<tr><td>NoLiMa</td><td>68.1%</td><td>语义干扰 needle</td></tr>
+<tr><td>综合平均</td><td>34 集均分</td><td>53.9</td><td>2B 级 SOTA</td></tr>
+</table>
+
+<h3>5D.3 BaiZe-2B D1 后预估（无 thinking、无 RL）</h3>
+
+<table>
+<tr><th>评测集</th><th>BaiZe-2B D1 预估</th><th>MiniCPM5-2B thinking+RL</th><th>差距</th><th>预估依据</th></tr>
+<tr>
+  <td>GSM8K (5-shot)</td>
+  <td><strong>35–45%</strong></td>
+  <td>~50–60%（反推）</td>
+  <td style="color:var(--c-orange)">~10–15pp</td>
+  <td>D1 分配 15% math SFT（30B tok），含 OpenMathInstruct-2 + NuminaMath-CoT；2B 模型 GSM8K 基线通常 30–45%</td>
+</tr>
+<tr>
+  <td>MATH (4-shot)</td>
+  <td><strong>15–25%</strong></td>
+  <td>~30–40%（反推）</td>
+  <td style="color:var(--c-orange)">~10–15pp</td>
+  <td>MATH 比 MATH-500 难（5000 题 vs 500 题）；D1 math SFT 含竞赛级数据但 2B 模型 MATH 天花板有限</td>
+</tr>
+<tr>
+  <td>HumanEval (pass@1)</td>
+  <td><strong>45–55%</strong></td>
+  <td>~60–70%（反推）</td>
+  <td style="color:var(--c-orange)">~10–15pp</td>
+  <td>S2 已有 40% code 预训练（强基础）；D1 补 20% code SFT（40B tok）含 OpenCodeReasoning + Magicoder</td>
+</tr>
+<tr>
+  <td>MBPP (pass@1)</td>
+  <td><strong>45–55%</strong></td>
+  <td>~60–70%（反推）</td>
+  <td style="color:var(--c-orange)">~10–15pp</td>
+  <td>同 HumanEval，MBPP 与 HumanEval 通常同档</td>
+</tr>
+<tr>
+  <td>MMLU (0-shot)</td>
+  <td><strong>40–48%</strong></td>
+  <td>~75–80%（MMLU-Redux 反推）</td>
+  <td style="color:var(--c-red)">~25–30pp</td>
+  <td>MMLU 是知识密集型，MiniCPM5 的 UltraData 知识覆盖更强；BaiZe S2 仅 40:40:20 web:code:math，知识面较窄</td>
+</tr>
+<tr>
+  <td>BBH (3-shot)</td>
+  <td><strong>25–35%</strong></td>
+  <td>~35–45%（反推）</td>
+  <td style="color:var(--c-orange)">~10pp</td>
+  <td>BBH 需要推理能力，D1 的 math/code SFT 间接帮助</td>
+</tr>
+<tr>
+  <td>L1 常识 8 集</td>
+  <td><strong>58–60%</strong></td>
+  <td>~60–62%（反推）</td>
+  <td style="color:var(--c-green)">~0–2pp</td>
+  <td>BaiZe S2 当前已 58%；D1 保留 10% web + 20% instr SFT，不会退化</td>
+</tr>
+<tr>
+  <td>Terminal-Bench</td>
+  <td><strong>5–12%</strong></td>
+  <td>40.0%</td>
+  <td style="color:var(--c-red)">~28–35pp</td>
+  <td>Terminal-Bench 需要 RL 训练的 agentic 能力；D1 的 25% agentic SFT 仅建基线</td>
+</tr>
+</table>
+
+<h3>5D.4 差距归因与缩小路径</h3>
+
+<table>
+<tr><th>差距来源</th><th>贡献</th><th>缩小手段</th><th>归属</th></tr>
+<tr>
+  <td>thinking 模式（测试时计算）</td>
+  <td>~5–15pp</td>
+  <td>posttrain 线做 thinking SFT + RL；或在评测时启用 thinking</td>
+  <td>posttrain</td>
+</tr>
+<tr>
+  <td>RL OPD（16 专家蒸馏）</td>
+  <td>~7–11pp</td>
+  <td>posttrain 线做 GRPO + 领域 RL 教师</td>
+  <td>posttrain</td>
+</tr>
+<tr>
+  <td>400B 深度思考 SFT</td>
+  <td>~3–5pp</td>
+  <td>posttrain 线的 SFT 阶段补充</td>
+  <td>posttrain</td>
+</tr>
+<tr>
+  <td>预训练数据/配方差异</td>
+  <td>~0–3pp</td>
+  <td>BaiZe S1+S2 预训练 loss 已低于 MiniCPM5-2B（论文已证）</td>
+  <td>—</td>
+</tr>
+</table>
+
+<h3>5D.5 结论</h3>
+
+<div class="card card-d1">
+<p><strong>BaiZe-2B D1 后（预训练 decay 完成）的 math/code 能力预计与 MiniCPM5-2B 的 RL 前水平相当</strong>，但与 MiniCPM5-2B 公开数字（thinking + RL OPD）存在 10–30pp 差距，主要原因不是预训练配方劣势，而是<strong>缺少 thinking 模式和 RL 后训练</strong>。</p>
+
+<p><strong>分项预估</strong>：</p>
+<ul>
+  <li><strong>Code（HumanEval/MBPP 45–55%）</strong>：与 MiniCPM5-2B RL 前水平接近。BaiZe S2 的 40% code 预训练是优势。差距主要来自 MiniCPM5 的 L0–L3 分级 code 管理 + RL。</li>
+  <li><strong>Math（GSM8K 35–45% / MATH 15–25%）</strong>：略低于 MiniCPM5-2B RL 前。MiniCPM5 有 400B 深度思考 SFT 数据（含大量数学 CoT），BaiZe D1 的 30B math SFT 量级较小。如果 D1 后 math 明显偏低，可延长 D1 50–100B token 补 math。</li>
+  <li><strong>Agentic（Terminal-Bench 5–12%）</strong>：远低于 MiniCPM5-2B（40%）。这是预期的——agentic 能力主要靠 RL 建立，不是预训练 decay 能给的。D1 的 25% agentic SFT 作用是<strong>建立基线</strong>（从 0 到有），为 posttrain 线的 RL 提供起点。</li>
+  <li><strong>L1 常识（58–60%）</strong>：与 MiniCPM5-2B 持平。两个模型用同一族预训练数据（Ultra-FineWeb）。</li>
+  <li><strong>MMLU（40–48%）</strong>：明显低于 MiniCPM5-2B。MiniCPM5 的 UltraX + 分层管理在知识覆盖上更强。这是 BaiZe 预训练配方的已知弱项（web 占比从 S1 的 74% 降到 S2 的 40%），但知识密集任务不是 BaiZe 的主攻方向（EDA 脚本才是）。</li>
+</ul>
+
+<p><strong>核心判断</strong>：D1 的目标是"<strong>对标 MiniCPM5-2B 的预训练水平</strong>"（RL 前），而非公开数字。D1 后的 BaiZe-2B 应是一个<strong>预训练质量合格、code/math 有基础、agentic 有起点</strong>的模型，交给 posttrain 线做 SFT + RL 来缩小与 MiniCPM5-2B 公开数字的差距。这条路径与 MiniCPM5 自身的三阶段训练（基础→中期→后训练）一致。</p>
+</div>
+
+<!-- ================================================================ -->
+<h2 id="s6">6. 时间线与资源预算</h2>
+
+<h3>6.1 总览</h3>
+
+<table>
+<tr><th>阶段</th><th>token</th><th>预估时长</th><th>硬件</th><th>ETA</th></tr>
+<tr><td>S2（当前）</td><td>—</td><td>—</td><td>2×8×H100</td><td>2026-12-25 完成</td></tr>
+<tr><td><span class="tag tag-d1">D1</span></td><td>200B</td><td>~99h（4.1d）</td><td>2×8×H100</td><td>2026-12-30 完成</td></tr>
+<tr><td><span class="tag tag-d2">D2-1~3</span></td><td>28B</td><td>~55h（2.3d）</td><td>2×8×H100</td><td>2027-01-02 完成</td></tr>
+<tr><td><span class="tag tag-d2">D2-4~6</span></td><td>11B</td><td>~107h（4.5d）</td><td>2×8×H100</td><td>2027-01-07 完成</td></tr>
+<tr style="font-weight:700"><td>Decay 合计</td><td>239B</td><td>~262h（10.9d）</td><td>—</td><td>2027-01-07 完成</td></tr>
+</table>
+
+<h3>6.2 数据下载与预处理时间线</h3>
+<table>
+<tr><th>任务</th><th>并行窗口</th><th>预估时长</th><th>说明</th></tr>
+<tr><td>D1 新数据下载</td><td>S2 期间（now → 12-25）</td><td>~3–5 天</td><td>9 个 HF repo，总计 ~50–100GB</td></tr>
+<tr><td>D1 数据分词 + blend</td><td>S2 结束 → D1 启动前</td><td>~1 天</td><td>复用 phase2 分词管线</td></tr>
+<tr><td>D2 长文档下载</td><td>S2 / D1 期间</td><td>~2–3 天</td><td>ProLong / LongAlign / Whole-Books</td></tr>
+<tr><td>D2 合成检索数据生成</td><td>D1 期间</td><td>~2 天</td><td>deepseek-v4-pro 生成多跳/聚合任务</td></tr>
+<tr><td>D2 数据分词 + packing</td><td>D2-1 启动前</td><td>~0.5 天</td><td>EOD 分隔 + attention mask 隔离</td></tr>
+</table>
+
+<h3>6.3 GPU 预算</h3>
+<table>
+<tr><th>阶段</th><th>GPU-hours</th><th>说明</th></tr>
+<tr><td>D1</td><td>~1,584</td><td>99h × 16 GPU</td></tr>
+<tr><td>D2-1~3</td><td>~880</td><td>55h × 16 GPU</td></tr>
+<tr><td>D2-4~6</td><td>~1,712</td><td>107h × 16 GPU</td></tr>
+<tr style="font-weight:700"><td>合计</td><td>~4,176</td><td>约 174 个 GPU·天</td></tr>
+</table>
+
+<!-- ================================================================ -->
+<h2 id="s7">7. 风险评估与缓解</h2>
+
+<table>
+<tr><th>风险</th><th>概率</th><th>影响</th><th>缓解</th></tr>
+<tr>
+  <td>D1 后 L2 仍远低于 MiniCPM5-2B</td>
+  <td>中</td>
+  <td>高</td>
+  <td>延长 D1 50–100B token；检查评测配置（0-shot/5-shot 提取方式）；考虑 D1 内部子阶段（先 code/math 后 agentic）</td>
+</tr>
+<tr>
+  <td>D2 长序列 OOM / 数值不稳定</td>
+  <td>低（混合架构优势）</td>
+  <td>高</td>
+  <td>降 GBS 至 4；BF16 替代 FP8；启用 gradient checkpointing；备选方案 B/C/D（YaRN 外推）</td>
+</tr>
+<tr>
+  <td>D2 吞吐远低于预估（<10K tok/s @1M）</td>
+  <td>中</td>
+  <td>中</td>
+  <td>减少 D2-6 token 预算至 1B（UltraLong 先例）；或停于 512K + YaRN</td>
+</tr>
+<tr>
+  <td>1M needle < 95%</td>
+  <td>中</td>
+  <td>高</td>
+  <td>增加合成检索数据至 30%；延长 D2-6 至 5B token；排查 NoLiMa 式语义干扰</td>
+</tr>
+<tr>
+  <td>D1 能力在 D2 中退化 >2pp</td>
+  <td>中</td>
+  <td>高</td>
+  <td>增 D1 保留数据至 30%；降 D2 LR；回退一级阶梯</td>
+</tr>
+<tr>
+  <td>数据下载 / 分词被 S2 I/O 拖慢</td>
+  <td>高</td>
+  <td>低</td>
+  <td>D1 下载在 S2 I/O 低谷期进行；分词在 .12 上跑（与训练 I/O 分离）</td>
+</tr>
+<tr>
+  <td>13-gram 污染检查拦截过多数据</td>
+  <td>低</td>
+  <td>中</td>
+  <td>按源逐批过闸；被拦数据按文档级跳过，不阻塞整源</td>
+</tr>
+</table>
+
+<!-- ================================================================ -->
+<h2 id="s8">8. 附录</h2>
+
+<h3>8.1 论文 Decay 章节回填对照</h3>
+<p>本计划落实后，<code>4_llm_pretrain.tex</code> 中 Decay 相关内容需更新：</p>
+<table>
+<tr><th>位置</th><th>原内容</th><th>更新为</th></tr>
+<tr><td>§4.3 Data（Decay 段）</td><td>60% instr-SFT / 12% agentic / 22% web / 4% math / 2% code</td><td>D1: 25% agentic / 20% code SFT / 15% math SFT / 20% instr / 20% PT</td></tr>
+<tr><td>§4.3 Data（Decay token）</td><td>83.9B / 20k steps</td><td>D1: 200B + D2: 39B = 239B / 总 ~57k steps</td></tr>
+<tr><td>Table: prod-budget</td><td>Decay A 58.7B/14k + Decay B 25.2B/6k</td><td>D1 200B/47.7k + D2 39B/~9.4k</td></tr>
+<tr><td>§4.6 Long-Context</td><td>32K→128K, 1M 8× 外推</td><td>32K→1M 实训阶梯, 1M needle ≥95%</td></tr>
+<tr><td>Fig-2 Decay 饼图</td><td>5 类（60/12/22/4/2）</td><td>7 类（25/20/15/20/10/5/5）+ D2 阶梯表</td></tr>
+</table>
+
+<h3>8.2 关键文献参考</h3>
+<ul>
+  <li><strong>Xmodel-2</strong>：Decay 段 SFT 占比 60–69% 最优，5 类 SFT 混合，+29.31% 复杂推理</li>
+  <li><strong>ProLong</strong>（ACL 2025）：代码仓库 > 书籍 > 论文 > 网页；训练长度应 > 评估长度；纯长数据有害</li>
+  <li><strong>UltraLong-8B</strong>（NVIDIA+UIUC 2025）：128K→1M→2M→4M 渐进扩展；1B token/stage 足够；YaRN 位置外推</li>
+  <li><strong>LongAlign</strong>：1 万条长指令足够；长短混合防遗忘；packing 需文档边界隔离</li>
+  <li><strong>YaRN</strong>：400 步微调即可外推 RoPE 窗口数十倍</li>
+  <li><strong>RULER</strong>：标准 needle 满分 ≠ 真实长上下文能力；需多跳 / 聚合 / 变量追踪</li>
+  <li><strong>NoLiMa</strong>：针与草堆语义相近时 10/12 模型 32K 性能掉半 → 训练数据需语义干扰项</li>
+</ul>
+
+<h3>8.3 D1 数据配比 TSV 格式（供 blend 管线）</h3>
+<pre><code># blend_d1.tsv  — D1 能力退火 blend（16K 序列）
+# source                              weight  type
+openbmb/UltraData-SFT-Agent-2609       0.25   agentic_sft
+open-r1/OpenCodeReasoning              0.12   code_sft
+openbmb/UltraData-Code                 0.08   code_sft
+nvidia/OpenMathInstruct-2              0.08   math_sft
+AI-MO/NuminaMath-CoT                   0.04   math_sft
+openbmb/UltraData-SFT-2605             0.20   instr_sft
+openbmb/Ultra-FineWeb                  0.10   web_pt
+bigcode/the-stack-v2                   0.05   code_pt
+openbmb/MegaMath                       0.05   math_pt
+# 新增源落地后按实际 token 量微调权重，保持类别占比不变</code></pre>
+
+<h3>8.4 D2 数据配比 TSV 格式（每阶梯一份）</h3>
+<pre><code># blend_d2_128k.tsv  — D2-3 (128K) 示例
+# source                              weight  type
+long-cot/ProLong-Data                  0.25   long_doc
+THUDM/LongAlign                        0.10   long_doc
+ysngkil/Whole-Books                    0.10   long_doc
+synthetic/retrieval_128k               0.20   synthetic_retrieval
+openbmb/UltraData-SFT-Agent-2609       0.07   d1_retention
+open-r1/OpenCodeReasoning              0.06   d1_retention
+nvidia/OpenMathInstruct-2              0.04   d1_retention
+AI-MO/NuminaMath-CoT                   0.03   d1_retention
+openbmb/Ultra-FineWeb                  0.10   short_pt
+THUDM/LongAlign-Instruct               0.05   long_instr</code></pre>
+
+<hr style="border:0; border-top:1px solid var(--c-border); margin: 32px 0 16px;">
+<p class="meta">— 本计划书由 data 线编写，供 pretrain 线执行与用户审阅。所有数字为基于当前状态的预估，实际执行时以训练日志与评测结果为准 —</p>
+
+</body>
+</html>

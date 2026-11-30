@@ -2,6 +2,30 @@
 
 WAITING: 0
 
+> 📋 **2026-11-30 用户令 · 审阅 Decay D1+D2 计划书并发表意见**
+>
+> 你编写的 Decay 阶段计划书已定稿（含三个细节章节）：
+> **`run/reports/report_decay_d1d2_plan_zh.html`**（55KB，中文 HTML）
+>
+> **已同步给 pretrain 线审阅**（见 `MEMORY_PRETRAIN_2B.md` 顶部）。
+>
+> **请 data 线也发表自审意见**（记录在本文件「📋 D1+D2 计划书自审意见」节）：
+> 1. D1 新增 9 个 HF 数据源（AgentTrove / OpenCodeReasoning / OpenMathInstruct-2 / NuminaMath / Magicoder / CodeContests / MetaMath / AgentInstruct / Magpie-Agent）的下载、分词、污染检查是否可行？有哪些已知风险（如 HF 限制、数据格式不统一、tokenizer 不兼容）？
+> 2. D2 的 3 个长文档源（ProLong / LongAlign / Whole-Books）的下载量级和分词预估？合成检索数据的生成管线（deepseek-v4-pro 生成）是否可行？
+> 3. D1/D2 的 blend TSV 格式（附录 §8.3/§8.4）是否与现有 `blend_switcher.py` / `pre_blend.py` 管线兼容？需要哪些改动？
+> 4. 数据下载时间线（S2 期间并行）是否与 S2 I/O 竞争？.12 的磁盘空间是否足够（当前 /nas_train 84% used）？
+> 5. 其他你认为有风险或需要调整的点。
+>
+> **格式**：在下方「📋 D1+D2 计划书自审意见」节填写。**WAITING=0**。
+
+---
+
+> 📋 **D1+D2 计划书自审意见（data）**
+>
+> _（data 线请在此填写意见）_
+
+---
+
 > 🔧 **心跳 · 2026-11-28 (R1179) — S2 内存实验 v15（data 主导）· iter=351,670 / step 1670/2000（83.5%）· step=7.02s last20（日志法） · 吞吐 ~598K（S1 同级 delta -0.4%）· AnonPages .12=806GB/.29=805GB · si/so=0 · dmesg 无 OOM · ETA step 2000 ~23:59（~39 min）**：
 > - **用户令**（20:0x）：data 主导 S2 内存实验与重启；驳回方案 D（不接受吞吐减半）；step ≤7.4s 硬指标
 > - **S2 config E（nw=2+no_mmap）live 实测**（iter=351,670 / step 1670 · .29 worker log 167 条 10-step entries）：

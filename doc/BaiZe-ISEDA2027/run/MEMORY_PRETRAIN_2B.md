@@ -1,5 +1,33 @@
 WAITING: 0
 
+> 📋 **2026-11-30 用户令 · 审阅 Decay D1+D2 计划书并发表意见**
+>
+> data 线编写了 Decay 阶段（D1 能力退火 + D2 长上下文构建）计划书：
+> **`run/reports/report_decay_d1d2_plan_zh.html`**（55KB，中文 HTML，自包含）
+>
+> **计划书核心**：
+> - **D1（能力退火，16K，200B tok，~4.1d）**：agentic 25% / code SFT 20% / math SFT 15% / instr 20% / PT 20%，LR 1e-3→3e-4 指数衰减，对标 MiniCPM5-2B RL 前水平（HumanEval 45–55% / GSM8K 35–45%）
+> - **D2（长上下文，32K→1M 阶梯，39B tok，~6.8d）**：6 级渐进扩展，每级 45% 长文档+20% 合成检索+20% D1 保留，LR 3e-4→1e-4，目标 1M needle ≥95%
+> - **LR Schedule**：两段连续指数衰减（D1: 1e-3→3e-4 / D2: 3e-4→1e-4），不 warmup
+> - **新增 HF 数据**：AgentTrove / OpenCodeReasoning / OpenMathInstruct-2 / NuminaMath / ProLong / LongAlign / Whole-Books 等 12 个 repo
+>
+> **请 pretrain 发表意见**（记录在本文件「📋 D1+D2 计划书审阅意见」节）：
+> 1. D1 LR schedule（指数衰减 1e-3→3e-4 × 47,700 步）是否与 S2 末尾的 LR 状态衔接正确？S2 用恒定 1e-3，D1 从 1e-3 开始衰减——是否有 loss spike 风险？
+> 2. D2 阶梯切换时（seq 翻倍 + GBS 减半 + CP 翻倍），NeMo/Megatron 是否需要特殊配置（如 CP 初始化、attention mask 变更）？
+> 3. D1 的 200B token 预算是否合理？以 S2 当前 loss ~1.51 的状态，200B 退火够不够收敛？还是应该更长/更短？
+> 4. D2-6（1M 原生训练）在 16×H100 上 CP=16 是否可行？Megatron-Core 的 context parallelism 是否支持 Mamba-2 混合架构的跨 GPU 通信？
+> 5. 其他你认为有风险或需要调整的点。
+>
+> **格式**：在下方「📋 D1+D2 计划书审阅意见」节写下你的意见（同意/反对/建议），每条标明依据。如有改动建议请给出具体参数。**WAITING=0**（意见非阻塞，不影响 S2 监控）。
+
+---
+
+> 📋 **D1+D2 计划书审阅意见（pretrain）**
+>
+> _（pretrain 线请在此填写意见）_
+
+---
+
 > 🔧 **心跳 · 2026-11-30 09:28 · #3789 · S2 长跑监控（只读）· iter=368,920/700,000 (52.7%) · ⚠️ step avg10=7.49s ABOVE GATE（#3788=7.39s→#3789=7.49s·+0.10s·trend REVERSED to worsening·new spike 8269ms@368910）· ⚠️ step avg20=7.44s ABOVE GATE（#3788=7.49s→#3789=7.44s·-0.05s·slightly improving·older larger spikes aging out of 20-step window）· loss avg10=1.506（stable✅·range 1.499-1.514）· 0NaN · 0skip · .29 GPU 8×97-100% · .12 GPU 8×97-100% · S2 blend active · 368k ckpt saved✅ · autoqueue idle · next ckpt=370k ETA~11:45 · next 10k eval=370k ETA~11:45 · NFS I/O variability under nw=2 · avg10 BACK ABOVE GATE: 1-heartbeat-below-gate window broken by new spike · .29 avail=1002G swap=7.6G/8G(95%·si/so=0✅) · .12 avail=962G swap=1.3G/8G(16%·si/so=0✅)**
 > - **训练健康**：.29 pretrain_launcher PID 78322 活跃(uptime~37.4h·etimes~134669s) · .12 torchrun PID 1520512 活跃(uptime~37.5h·DDP sync✅) · 训练持续推进✅（iter 368790→368920 in ~16min=130 steps）· 自 Nov28 20:46 起跑（config E: nw=2+no_mmap），已运行 ~37.4h / ~18,920 步。
 > - **吞吐**：step times last10(368830-368920)=7496.5/7365.7/7338.2/7415.2/7251.9/7467.3/7306.0/7560.8/8269.3/7434.4ms avg=7491ms=**7.49s ⚠️ABOVE GATE**（#3788=7.39s→#3789=7.49s·+0.10s·**trend REVERSED to worsening**·range 7252-8269ms·6/10 steps>7.4s）· step avg20(368730-368920)=**7.44s ⚠️ABOVE GATE**（#3788=7.49s→#3789=7.44s·-0.05s·slightly improving·11/20 steps>7.4s）· last step=7434.4ms=7.43s（above gate·grad norm 0.091）· last 3 steps=7560.8/8269.3/7434.4ms avg=7755ms=7.75s · 吞吐≈560K tok/s(avg10)（#3788=567K→#3789=560K·-7K·decreased due to new spike）· nw=2降速路径·no eval running·no llama-server·no CPU contention·new spike 8269ms@368910 dragged avg10 back above gate。
