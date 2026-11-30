@@ -974,3 +974,5 @@ k3za8					case	EDA-Eval-DesignFlow-HandoverStatsGen-001	2026-11-30 04:51
 1795567676865_t3lgr.messages.json	e0014036	hfhds207	125	digital	case	EDA-Eval-DesignFlow-IrunCuvunfBindDiagnose-001	2026-11-30 21:21	
 1789372082015_qgsno.messages.json	e0020134	hfhds201	91	verification	parked		2026-11-30 21:39	scenario-boot trace, thin (no concrete task/deliverable, only 'launch RTL design scenario' + agent explores). unfit for casemaking
 1795694567956_slbgb.messages.json	devonma	hfhds201	819	verification	case	EDA-Eval-DesignFlow-ShmooPvtGen-001	2026-11-30 21:54	
+lsl0c	meng1l	hfeg0pkn005	88	digital	parked		2026-11-30 22:42	r1800 pivot: pure-analysis trace no deliverable, released
+8bjir	jason17w	hfeg0pbn16	58	digital	claimed		2026-11-30 22:42	r1800 perl-to-python regression parser script-gen
