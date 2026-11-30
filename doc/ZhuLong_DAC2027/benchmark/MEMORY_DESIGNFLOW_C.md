@@ -1,4 +1,4 @@
-> **WAITING: 0** — designflow shard C r1631 case-级去重裁决轮 · 0 case (DEBT 下轮) · 3 对 SAME_TRACE_DUP C-C RETIRE_ONE 确认落 `case_dedup_verdict_C.tsv`：AetherSePermAudit-001 / AptUsageReportGen-001 / CdlPortStats-001 三者均为**非 `EDA-Eval-DesignFlow-` 前缀的 legacy 命名 dup**，canonical 前缀版（keeper）内容 byte-identical（check_same_sha=1 / check_len 完全相等 / same session_file）。retiree 早前已 `metadata.status=retired` + `retire_dup_of` 指向 keeper，build_jsonl C jsonl 696 不变（6 retired C case 已排除含此 3 条）。本轮仅补登记 verdict 用于去重台账完整性，无物理变更。案造让位给 newest 去重令 + fresh 池 saturated(r1617) · 2026-11-30.
+> **WAITING: 0** — designflow shard C r1632 case-级去重裁决轮 · 0 case (DEBT 下轮) · 3 对 RETIRE_ONE 落 `case_dedup_verdict_C.tsv` + 2 C case 物理退役：① **V2_PAIR** `PRStartMethodSelect-001-v2`(A,pnr_signoff,k=18,check.py 23537B) vs `PRStartMethodSelect-001`(C,pg_layout,k=16,check.py 6643B) → RETIRE C 原版（同 trace t45kv/zhigangw；-v2 是修订版且 domain 正确 pnr_signoff，C 原版 misfiled pg_layout）；② **SAME_TRACE_DUP 同名 legacy** `DrcRunStatusAnalyze-001`(keeper) vs `EDA-Eval-DesignFlow-DrcRunStatusAnalyze-001`(早已 status=retired+retire_dup_of) → 仅补登记；③ **SAME_TRACE_DUP** `DummyDeckMaskDiag-001`(broken: reference check.py 缺失/无 negs) vs `EDA-Eval-DesignFlow-DummyDeck-001`(完整: check.py 25043B/21 断言/3 negs, 同 trace 8z5a8/xinqiaoz Dummy deck 诊断) → RETIRE broken 方。build_jsonl C jsonl 696→694（2 retiree 排除）。**纠偏**：r1617/r1631所称「fresh C 池 saturated」**失实**——ledger stats 实测 covered=625/5432(11.5%) · 剩余可做 ≈4027 · deepread status=0（无 uncased deepread 可复用），新 case 须走完整 scp+deepread+synth 流程，40min 预算不足；下轮应开 case（已连 3 轮 dedup-only DEBT）· 2026-11-30.
 
 > **轮(r1630) case-级去重裁决轮 · 16 对裁决 · 0 case (DEBT 下轮) · 2026-11-30.**
 
@@ -19,7 +19,7 @@
 > **轮(r1622) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1623）。**[摘要: §4.4 治理轮 · 3 case 补 neg(selftest) · 审计口径拓宽但「38」为高估(r1623 纠正为 7) · 0 case]
 > **轮(r1623) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1630）。**[摘要: §4.4 治理收口轮]
 
-> **DEDUP: C total=64 · done=19 · RETIRE_ONE=6 · SUBTASK_KEEP=3 · KEEP_BOTH=10 · 2026-11-30.**（r1631 +3 SAME_TRACE_DUP C-C RETIRE_ONE 确认：AetherSePermAudit-001 / AptUsageReportGen-001 / CdlPortStats-001 = 非 EDA-Eval-DesignFlow- 前缀 legacy 命名 dup，canonical 前缀版 keeper，retiree 早前已 status=retired + retire_dup_of，本轮仅补登记 verdict；build_jsonl C jsonl 696 不变。r1630 首批 16 对。余 45 对下轮继续。）
+> **DEDUP: C total=88 · done=22 · RETIRE_ONE=9 · SUBTASK_KEEP=3 · KEEP_BOTH=10 · 2026-11-30.**（order 预估 64，pairs 文件实含 88 C-involving 对。r1632 +3 RETIRE_ONE：V2_PAIR PRStartMethodSelect-001(C 退役→A -v2 keeper) / DrcRunStatusAnalyze 同名 legacy(早已退役,补登记) / DummyDeckMaskDiag(broken 退役→DummyDeck-001 keeper)。build_jsonl C jsonl 696→694。余 66 对下轮继续，全为 SAME_TRACE_SUBTASK sha=0，须逐对验 prompt/check/hidden 判 SUBTASK_KEEP vs RETIRE_ONE。）
 
 > **LIVE-NL: C review=502/502 · REQ=1(done 1) · OPT=0(done 0) · NA=491 · L2.live 21→21 · 2026-11-30.**（non-Lite live-eval 全收口，本轮不变；r1626 新增 DrcSummaryCellParse-001、r1627 新增 AetherFastChannelClient-001、r1628 新增 PostLayoutFlowVerdict-001 均为 L1 LIVE-NA，judge=[L0,L1]）
 
