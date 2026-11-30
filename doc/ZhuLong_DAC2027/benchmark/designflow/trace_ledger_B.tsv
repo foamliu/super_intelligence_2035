@@ -465,7 +465,7 @@ qnm9e					parked		2026-11-08 01:58	Finesim DC convergence Q&A prose dup of uky6c
 1793952138224_b2l64	t0003117	hfeg0pkn005	405	spice_sim	parked		2026-11-09 01:19	eval-user+premise-missing fault-inject
 1791522635010_ikvky	clarawu	hfeg0pkn004	277	spice_sim	parked		2026-11-09 01:19	wrong-shard gvim vimrc config
 1792375467654_hs5zf	mwxi	hfhds228	35	spice_sim	parked		2026-11-09 01:19	unreachable SSH no-file
-1794143556321_ejp6w	yuchens	hfeg0pkn004	549	characterization	case	EDA-Eval-DesignFlow-NetlistStructDiff-001	2026-11-23 01:11	r1046 orphan recovery (force: cross-shard stale parked/erroneous; case is B-domain spice_sim/char, ref in B repo, orig produced by B r149/r195/r178). ref PASS + negs FAIL §4.9, migrated schema, B.jsonl 530->535
+1794143556321_ejp6w	yuchens	hfeg0pkn004	549	characterization	parked	EDA-Eval-DesignFlow-NetlistStructDiff-001	2026-11-30 10:21	r1548 SAME_TRACE_SUBTASK dedup retire: B NetlistStructDiff-001 retired (characterization misfiled, check_same_sha=1 vs D); trace covered by D schematic_netlist
 1793756085396_bam0b	jiangbaol	hfeg0pkn001	182	spice_sim	parked		2026-11-09 02:25	dup DupSubcktDefDiag-001+ProbeFailDiag-001 / U#3 measure no gold std
 1793849491055_xnnyg	jiangbaol	hfeg0pkn001	182	spice_sim	parked		2026-11-09 02:25	same as bam0b dup of DupSubcktDefDiag+ProbeFailDiag
 1791813446865_vw7dp	colinxu	hfeg0pkn002	201	characterization	parked		2026-11-09 02:25	vague topcell-add-pin premise-missing + pyAether layout wrong-shard
@@ -1345,7 +1345,7 @@ sessions.index					parked		2026-11-13 06:49	peek: non-B-dominant (netlist/drc/ae
 1794547075294_ad825	joeyl	hfeg0pkn004	367	spice_sim	parked		2026-11-14 01:01	P-004 joeyl WCK cluster sibling
 1794550148719_diznh	jiangbaol	hfeg0pkn004	838	spice_sim	parked		2026-11-14 01:01	jiangbaol P-004 cluster sibling (0xbsc)
 1794557484096_ngrdc	joeyl	hfeg0pkn004	369	spice_sim	parked		2026-11-14 01:01	P-004 joeyl WCK bias variation sizing, same cluster as CmlDividerSweepTbGen-001; interactive tuning + /rundata perm risk
-1794461037123_hxrml.messages.json	e0030760	hfeg0pkn004	28	spice_sim	parked		2026-11-14 02:14	r511 peek: Q&A code-comprehension (user asks explain mc_snm_analyzer.py HSNM/RSNM logic; read_files x4 + analysis text, no produce-task, no deliverable). 96% spice-ratio but task=Q&A not produce. Confirms fresh pool quality saturation.
+1794461037123_hxrml.messages.json	e0030760	hfeg0pkn004	28	spice_sim	parked	EDA-Eval-DesignFlow-SnmAnalyzerExplain-001	2026-11-30 10:17	r1548 V2_PAIR dedup retire: 001(retired) vs 001-v2(canonical faithful A档 explain-Q&A); trace still covered by v2 row
 1794470412317_0wqbh	tongni	hfeg0pkn004	38	spice_sim	case	EDA-Eval-DesignFlow-VtscRefR5Logic-001	2026-11-14 03:14	
 1794445370497_0ox36	alexli	10.129.2.13	111	spice_sim	case	EDA-Eval-DesignFlow-NetlistLibdefsTrap-001	2026-11-14 03:46	
 1794483960840_mhqy7.messages.json	joeyl	hfeg0pkn004	163	spice_sim	case	EDA-Eval-DesignFlow-ULVTDelvtoNetlistMod-001	2026-11-14 04:30	
@@ -1355,7 +1355,7 @@ sessions.index					parked		2026-11-13 06:49	peek: non-B-dominant (netlist/drc/ae
 1794382869159_h23wf					parked		2026-11-14 05:20	joeyl:dup of ULVTDelvtoNetlistMod-001 (same delvto task)
 1794453725522_twknv					parked		2026-11-14 05:20	alexli:Q&A code-comprehension (r502 已判, csv/sp 作用解释)
 1794382119688_xhb7v					parked		2026-11-14 05:20	zhililu:Q&A diagnosis (比较器2mV误差原因, r514 已判)
-1794461037123_hxrml					case	EDA-Eval-DesignFlow-SnmAnalyzerExplain-001	2026-11-16 08:49	e0030760:Q&A code-comprehension (mc_snm_analyzer.py 逻辑, r511 已判)
+1794461037123_hxrml					parked	EDA-Eval-DesignFlow-SnmAnalyzerExplain-001	2026-11-30 10:17	r1548 V2_PAIR dedup: 001 retired (v2 canonical), trace covered by v2 row 1631
 1794479681958_s1ogl					parked		2026-11-14 05:20	joeyl:Q&A+P004 (CML divider swing opinion + overlap DutySkewAvg/CML cases)
 1794532519466_3qout					parked		2026-11-14 05:20	joeyl:file gone (r516 已判)
 1794538116856_7s3gj					parked		2026-11-14 05:20	joeyl:file not found on .75
