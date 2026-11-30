@@ -2,7 +2,7 @@
 
 WAITING: 0
 
-> 🔧 **心跳 · 2026-12-01 (R1197) — D1 污染扫描 5/8 完成 + 4 源过滤完成（5,587 docs removed）· 3 源扫描后台运行中 · S2 iter~378K 持续运行**：
+> 🔧 **心跳 · 2026-12-01 (R1198) — D1 扫描 5/8 完成 + OpenCodeReasoning 重跑 + D2 长文档转换启动 · S2 iter~379K 稳定**：
 >
 > **本轮完成的工作**：
 > 1. **D1 全量污染扫描 5/8 完成**（全量扫描，非采样）：
@@ -14,20 +14,26 @@ WAITING: 0
 >    | NuminaMath-CoT | 859,494 | 2,400 | 0.28% | ⚠️ CONTAMINATED | ✅ → 857,094 |
 >    | CodeContests | 13,416 | 17 | 0.13% | ⚠️ CONTAMINATED | ✅ → 13,399 |
 >    - **共移除 5,587 污染文档**，产出 `parquet_clean/` 目录
->    - 新增 `batch_filter.py`：批量过滤脚本
->    - ⚠️ **重要发现**：之前 2000 采样扫描全部 0 命中，全量扫描才检出污染 → 采样扫描不可靠
-> 2. **3 源扫描后台运行中**（nice -n 19 / ionice -c 3，不干扰 S2）：
->    - OpenCodeReasoning（40 files）、OpenMathInstruct-2（53 files，file 1 已检出 4,251 hits）、AgentTrove（37 files）
-> 3. **S2 训练状态**：iter~378K · step avg10~7.4s（near gate but improving）· 0 OOM · 0 NaN
-> 4. **D2 packing 补丁**：`d2_packing.patch` 就绪（3 个 flag 变可配置），待 pretrain 审阅
+> 2. **OpenCodeReasoning 扫描重跑**：原 wrapper 脚本（`run_d1_scan_v3.py`）使用 system python3（无 pandas）导致 3 源全部失败（`No module named 'pandas'`）；已用 py310 env 重新启动 OpenCodeReasoning 扫描（pid 3491941，40 files，running ~3 min）
+> 3. **3 源扫描后台运行中**（nice -n 19 / ionice -c 3）：
+>    - OpenMathInstruct-2（pid 2512756，53 files，running ~16 min，workers=4）
+>    - AgentTrove（pid 2512758，37 files，running ~16 min，workers=4，RSS 11.6GB）
+>    - OpenCodeReasoning（pid 3491941，40 files，running ~3 min，workers=4）
+> 4. **D2 长文档转换启动**（nice -n 19 / ionice -c 3，不干扰 S2）：
+>    - wholebooks：✅ 转换中（已产出 1 parquet 2.4GB）
+>    - nextlong：✅ 转换中（已产出 35 parquet ~1.9GB）
+>    - longalign / prolong / mixcontext：待启动
+> 5. **D2 合成检索数据**：passkey/vartrack/aggregate 各 1 parquet + .done ✅（100 条验证样本）
+> 6. **S2 训练状态**：iter=378,907 · loss=1.5328 · 0 OOM · 0 NaN · AnonPages=886GB · si/so=0 ✅
+> 7. **D2 packing 补丁**：`d2_packing.patch` 就绪（3 个 flag 变可配置），待 pretrain 审阅
 >
 > **D1 数据准备进度**：
 > - D1 源下载：✅ 8/8 完成（~82GB）
 > - D1 源转换：✅ 8/8 parquet（content 列）验证通过
-> - D1 污染检查：✅ 5/8 全量扫描完成 + 4/4 过滤完成 · 3/8 扫描运行中
+> - D1 污染检查：✅ 5/8 全量扫描完成 + 4/4 过滤完成 · 3/8 扫描运行中（含 1 重跑）
 > - D1 分词脚本：✅ `d1_tokenize_launch.sh` 就绪（含 S2 step gate 检查）
 >
-> **下一步**：① 等 3 源扫描完成 → 过滤 → 汇总报告 ② 待 S2 step 稳定后启动 D1 分词 ③ D2 packing 补丁 pretrain 审阅跟进
+> **下一步**：① 等 3 源扫描完成 → 过滤 → 汇总报告 ② D2 长文档转换 longalign/prolong/mixcontext ③ 待 S2 step 稳定后启动 D1 分词 ④ D2 packing 补丁 pretrain 审阅跟进
 >
 > **WAITING=0** · data 自行安排优先级
 
@@ -196,10 +202,10 @@ WAITING: 0
 
 ```
 PHASE:        D1+D2 数据准备实施
-已完成:       S2 blend切换✅ / S2 OOM方案E✅ / 计划书自审✅ / 黑名单基础+扩展重建✅ / D1源下载8/8✅ / 通用转换器✅ / 8源转换✅ / 8源污染检查全PASS✅ / D1 token估算✅ / SFT分词脚本定位✅ / DECAY_D1D2_PLAN.md更新✅ / D1分词脚本创建+smoke测试通过✅ / D2长文档源下载10/10(268GB)✅ / D2合成检索脚本创建+验证✅ / D2合成检索token估算bug修复+100条验证✅ / D2长文档格式调研✅ / D2长文档转换器创建+3源smoke验证✅ / D2转换启动脚本创建+dry-run✅ / D2 packing逻辑分析+补丁就绪✅ / P2 Llama-3 tokenizer下载验证✅ / D2全5源转换器就绪✅ / D1全8源parquet验证✅ / pretrain D1+D2 review回复✅
-当前动作:     P2 Llama-3 tokenizer解锁(vocab=128K✅) · D2脚本更新为本地tokenizer · D1 8源parquet验证通过 · pretrain review已回复 · S2 iter~372K step~7.4s near gate · D1分词仍暂停
-下一步:       ①待S2 step<7.2s稳定后启动D1 8源分词 ②分词后pre-blend+TSV+gen_blend--verify ③D2合成检索LLM stub对接 ④D2 packing补丁pretrain审阅跟进 ⑤D2长文档P2源实际转换(prolong/mixcontext)
-阻塞:         S2 step~7.4s near gate → 重I/O暂停（非阻塞，S2 pretrain负责监控） · 无其他阻塞
+已完成:       S2 blend切换✅ / S2 OOM方案E✅ / 计划书自审✅ / 黑名单基础+扩展重建✅ / D1源下载8/8✅ / 通用转换器✅ / 8源转换✅ / D1污染检查5/8全量扫描+4/4过滤✅ / D1 token估算✅ / SFT分词脚本定位✅ / DECAY_D1D2_PLAN.md更新✅ / D1分词脚本创建+smoke测试通过✅ / D2长文档源下载10/10(268GB)✅ / D2合成检索脚本创建+验证✅ / D2合成检索token估算bug修复+100条验证✅ / D2长文档格式调研✅ / D2长文档转换器创建+3源smoke验证✅ / D2转换启动脚本创建+dry-run✅ / D2 packing逻辑分析+补丁就绪✅ / P2 Llama-3 tokenizer下载验证✅ / D2全5源转换器就绪✅ / D1全8源parquet验证✅ / pretrain D1+D2 review回复✅ / D2合成检索数据生成(passkey/vartrack/aggregate)✅ / D2长文档转换启动(wholebooks+nextlong)✅ / OpenCodeReasoning扫描重跑(py310)✅
+当前动作:     D1 3源扫描运行中(OpenMathInstruct-2/AgentTrove/OpenCodeReasoning) · D2长文档转换运行中(wholebooks/nextlong) · S2 iter=378,907 loss=1.53 稳定
+下一步:       ①等3源扫描完成→过滤→汇总报告 ②D2长文档转换longalign/prolong/mixcontext ③待S2 step稳定后启动D1分词 ④D2 packing补丁pretrain审阅跟进
+阻塞:         S2 step~7.4s near gate → 重I/O限并发（非阻塞，nice/ionice控制） · 无其他阻塞
 ERROR_COUNT:  0
 ```
 
