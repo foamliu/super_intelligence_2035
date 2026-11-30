@@ -40,7 +40,7 @@
 | MetaMathQA | 789,992 | 3,090 | 0.3911% | CONTAMINATED | ✅ parquet_clean/ (786,902) |
 | NuminaMath-CoT | 859,494 | 2,400 | 0.2792% | CONTAMINATED | ✅ parquet_clean/ (857,094) |
 | CodeContests | 13,416 | 17 | 0.1267% | CONTAMINATED | ✅ parquet_clean/ (13,399) |
-| OpenCodeReasoning | 735,255 | 3,646 | 0.4959% | CONTAMINATED | ✅ parquet_clean/ (filtering...) |
+| OpenCodeReasoning | 735,255 | 3,646 | 0.4959% | CONTAMINATED | ✅ parquet_clean/ (731,609) |
 | OpenMathInstruct-2 | 21,258,507 | 200,876 | 0.9449% | CONTAMINATED | ✅ parquet_clean/ (21,057,631) |
 | AgentTrove | — | — | — | 🔄 scanning | — |
 
@@ -57,8 +57,8 @@
 | NuminaMath-CoT | `/nas_user/.../NuminaMath-CoT/parquet_clean/` | 859,494 → 857,094 | 2,400 |
 | CodeContests | `/nas_user/.../CodeContests/parquet_clean/` | 13,416 → 13,399 | 17 |
 | OpenMathInstruct-2 | `/nas_user/.../OpenMathInstruct-2/parquet_clean/` | 21,258,507 → 21,057,631 | 200,876 |
-| OpenCodeReasoning | `/nas_user/.../OpenCodeReasoning/parquet_clean/` | 735,255 → (filtering) | 3,646 |
+| OpenCodeReasoning | `/nas_user/.../OpenCodeReasoning/parquet_clean/` | 735,255 → 731,609 | 3,646 |
 
 > Filtered parquet files use the same filenames as originals. Use `parquet_clean/` for all downstream
 > tokenization and blend generation. Sources with CLEAN verdict (AgentInstruct) use original `parquet/`.
-> **Progress**: 7/8 sources fully scanned (6 filtered + 1 filtering). AgentTrove scan still running (ETA ~30-60 min).
+> **Progress**: 7/8 sources fully scanned + filtered. AgentTrove scan still running (ETA ~30-60 min).

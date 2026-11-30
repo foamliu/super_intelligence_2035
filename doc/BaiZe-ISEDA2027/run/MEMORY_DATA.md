@@ -19,7 +19,7 @@ WAITING: 0
 >    - OMI scan JSON 已完成（07:38 写入）：21.3M docs, 200,876 contaminated, 0.9449%
 >    - OMI batch_filter 已完成：53/53 files, 21,258,507 → 21,057,631 (removed 200,876), 11GB parquet_clean/
 >    - OCR scan JSON 已完成（07:44 写入）：735,255 docs, 3,646 contaminated, 0.4959%
->    - OCR batch_filter 运行中（22/40 files done, nice=19）
+>    - OCR batch_filter 已完成：40/40 files, 735,255 → 731,609 (removed 3,646)
 >    - AT scan 进程仍活跃（nice=19, ~2h），JSON 仍为 NO_DATA 初始态
 >    - contamination/README.md 已更新（OMI+OCR 行 + filtered output table）
 > 2. **D2 长文档转换进度**：
@@ -39,7 +39,7 @@ WAITING: 0
 > **D1 数据准备进度**：
 > - D1 源下载：✅ 8/8 完成（~82GB）
 > - D1 源转换：✅ 8/8 parquet（content 列）验证通过
-> - D1 污染检查：✅ 7/8 全量扫描完成(6/8过滤完成) · 🔄 1/8 v2 扫描运行中（AT ETA ~30-60min）· OCR过滤运行中
+> - D1 污染检查：✅ 7/8 全量扫描+过滤完成 · 🔄 1/8 v2 扫描运行中（AT ETA ~30-60min）
 > - D1 分词脚本：✅ `d1_tokenize_launch.sh` 就绪（含 S2 step gate 检查 ≤7.4s）
 > - `filter_remaining_sources.sh` 就绪，待 AT/OCR scan JSON 出 total_docs>0 后执行
 >
@@ -213,8 +213,8 @@ WAITING: 0
 ```
 PHASE:        D1+D2 数据准备实施
 已完成:       S2 blend切换✅ / S2 OOM方案E✅ / 计划书自审✅ / 黑名单基础+扩展重建✅ / D1源下载8/8✅ / 通用转换器✅ / 8源转换✅ / D1污染检查6/8全量扫描+6/6过滤✅ / D1 token估算✅ / SFT分词脚本定位✅ / DECAY_D1D2_PLAN.md更新✅ / D1分词脚本创建+smoke测试通过✅ / D2长文档源下载10/10(268GB)✅ / D2合成检索脚本创建+验证✅ / D2合成检索token估算bug修复+100条验证✅ / D2长文档格式调研✅ / D2长文档转换器创建+3源smoke验证✅ / D2转换启动脚本创建+dry-run✅ / D2 packing逻辑分析+补丁就绪✅ / P2 Llama-3 tokenizer下载验证✅ / D2全5源转换器就绪✅ / D1全8源parquet验证✅ / pretrain D1+D2 review回复✅ / D2合成检索数据生成(passkey/vartrack/aggregate)✅ / D2长文档转换longalign+nextlong+wholebooks DONE✅ / OpenCodeReasoning扫描重跑(py310)✅ / D2 wholebooks转换bug修复✅ / prolong streaming安装+v2转换启动✅ / D1 OMI扫描+过滤完成✅
-当前动作:     D1 7/8扫描完成(6/8过滤✅+OCR过滤中) · AT扫描运行中 · D2 mixcontext 118/227 · D2 prolong v2运行中(11.6GB) · S2 iter~380k step~7.4s
-下一步:       ①AT scan完成→filter→更新contamination/README.md 8源全表 ②OCR filter完成→更新README ③等mixcontext完成(~1.2h) ④等prolong v2完成 ⑤S2 step≤7.2s后启动D1分词 ⑥D2 packing补丁pretrain审阅跟进
+当前动作:     D1 7/8扫描+过滤完成 ✅ · AT扫描运行中 · D2 mixcontext 118/227 · D2 prolong v2运行中(11.6GB) · S2 iter~380k step~7.4s
+下一步:       ①AT scan完成→filter→更新contamination/README.md 8源全表 ②等mixcontext完成(~1.2h) ③等prolong v2完成 ④S2 step≤7.2s后启动D1分词 ⑤D2 packing补丁pretrain审阅跟进
 阻塞:         无（S2 step avg=7.38s≤7.4s gate ✅；.12有2个opencode进程ni=0但CPU低）
 ERROR_COUNT:  0
 ```
