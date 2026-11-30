@@ -715,7 +715,6 @@ widtp	jingjiew	hfeg0pkn012	0	non_spice	parked		2026-11-10 09:06	translation cons
 1c67w	e0014036	hfeg0pkn014	0	non_spice	parked		2026-11-10 09:06	digital verification diagnostic, wrong shard A
 u65cq	e0047472	hfeg0plg3569	257	non_spice	parked		2026-11-10 09:06	physical/PnR consultation, wrong shard A/C
 0k1mk	chapinc	hfeg0plg8124	34	non_spice	parked		2026-11-10 09:06	structural search, wrong shard A
-kakcd	kenwang	hfeg017216808192	5	non_spice	parked		2026-11-10 09:06	DRC rule dev, wrong shard C
 1794272818268_ckhfh	haoliu	hfeg0pkn004	0	characterization	case	EDA-Eval-DesignFlow-DspfCapExtractValidate-001	2026-11-10 10:11	
 1794207224914_u5zf8	zhengc	hfeg0plg66	0	off_domain	parked		2026-11-10 09:44	fresh-window 1110 peek reject (digital/verif/ops/consult/wrong-shard)
 1794274134828_p55ig	e13zhang	hfeg0pkn002	0	off_domain	parked		2026-11-10 09:44	fresh-window 1110 peek reject (digital/verif/ops/consult/wrong-shard)
@@ -736,7 +735,6 @@ kakcd	kenwang	hfeg017216808192	5	non_spice	parked		2026-11-10 09:06	DRC rule dev
 1794188385974_1c67w	e0014036	hfeg0pkn005	0	off_domain	parked		2026-11-10 09:44	fresh-window 1110 peek reject (digital/verif/ops/consult/wrong-shard)
 1793843123624_u65cq	e0047472	hfeg0plg53	0	off_domain	parked		2026-11-10 09:44	fresh-window 1110 peek reject (digital/verif/ops/consult/wrong-shard)
 1794223025353_0k1mk	chapinc	hfeg0pkn004	0	off_domain	parked		2026-11-10 09:44	fresh-window 1110 peek reject (digital/verif/ops/consult/wrong-shard)
-1794225905156_kakcd	kenwang	hfeg0plg16	0	off_domain	parked		2026-11-10 09:44	fresh-window 1110 peek reject (digital/verif/ops/consult/wrong-shard)
 1793843475842_f5coc	renfengc	hfeg0plg53	107	spice_sim	case	EDA-Eval-DesignFlow-CaSkewEdgeStat-001	2026-11-10 11:52	
 1793586031652_f2xzx	ryanren	hfeg0plg53	186	analog_context	parked		2026-11-10 11:52	wrong-shard: actual domain analog_context (circuit report from .fsdb+netlist) -> shard D, not spice_sim
 1794206448451_z4swx	xuelianf	hfeg0pkn002	214	spice_sim	case	EDA-Eval-DesignFlow-BisecMt0SmCalc-001	2026-11-10 12:23	
@@ -1847,3 +1845,4 @@ y4kgh	zjqiao	hfeahpc505	88	spice_sim	parked	EDA-Eval-DesignFlow-CrcAlertFixGen-0
 1795675104238_0vqhs.messages.json	vincentz	hfeg0plg58	210	spice_sim	parked		2026-11-30 18:43	CROSS_TRACE_DUP of 3yr6a (r1577 HspiceLisNoiseIdExtractProduce-001): same vincentz G5CIP noise/id trend char task, 56 .sp/.ac 9e9-2e10/.noise/.dc/bsub/extract onoise+id->csv. Avoid vincentz plg58 cluster (all same task).
 1795663425779_3gvjh.messages.json	lvyy	hfeg0plg99	131	spice_sim	case	EDA-Eval-DesignFlow-CtlePoleZeroAnalyzerProduce-001	2026-11-30 19:11	
 1795415653266_ilgqv.messages.json	clarawu	hfhds201	119	spice_sim	case	EDA-Eval-DesignFlow-NlvtNrvtConvManifestProduce-001	2026-11-30 19:47	
+1795518108218_snjhv.messages.json	weiyue	hfeg0plg78	39	spice_sim	parked		2026-11-30 20:17	r1581 pool-exhaustion check: weiyue G5CIP Vtsat/Idsat two-version comparison plot. MEDIUM dup risk vs o4dqv (VtsatIdsatFitExtract r1576, same weiyue G5CIP Vtsat/Idsat domain). 74msgs/2.5MB. Flag for next-round deepread if pool still exhausted; deliverable (comparison plot) differs from o4dqv (fit extraction) but same data domain.
