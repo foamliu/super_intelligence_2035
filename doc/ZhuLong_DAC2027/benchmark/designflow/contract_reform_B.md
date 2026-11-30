@@ -1992,3 +1992,20 @@ metadata.judge_layers 已先于本轮声明（framework reads meta not top），
 **落盘**：EDA-Flow-Bench HEAD=`22b8af625` pushed（5 case JSON sync）；super_intelligence_2035 tracking（live_eval_changes.tsv B 行 +5 + 本节 + MEMORY 心跳）。build_jsonl --shard B 5 case IN jsonl judge_layers=[L0,L1,L2.live] + meta sha/size。
 
 **进度**：CONTRACT P3 teeth-guard L2.live spot-check 23→28/63（余 35，BLOCKED 0）。live_eval_changes.tsv B 行 +5。DEBT:0。WAITING:0（不设等待§1.1）。
+
+## r1612 — teeth-guard L2.live spot-check 5 cases (METADATA-ONLY, full re-verify)
+
+**任务**：CONTRACT P3 teeth-guard L2.live spot-check 续轮（接续 r1611）。本轮 5 条 L2.live case 做 teeth-guard re-verify + METADATA-ONLY sync。造题主线仍被 B-spice fresh 池枯竭阻塞（r1598 第三次独立确认归零），teeth-guard 为 active 最高优先线程。
+
+**5 条全绿**（.75 hfhds201 hspice V-2023.12-SP1-1 / finesim，严格串行，每条 ref_live_verify ~30-60s，no latent bug）：
+1. **FineSimWorkflowRunner-001** — finesim workflow runner（judge-直调 pattern, R2 done r1434）。REF check_static PASS + .75 check_live PASS real finesim@hfhds201（B nb_gain=-43.625 nb_tpd=1.2879e-10 nb_vtrip=0.51; A na_gain=-58.634 na_tphl=6.0576e-11）。SKIP_RUN attach=3(netlist_A.sp+spec_A.json+task_brief.md) infra_fail=0/hook_blocks=0/no-leak。meta sha 3146aa96f0de/31352 3-way SYNCED (disk==JSON.test). top jl None→[L0,L1,L2.live]. test sha 3146aa96f0 UNCHANGED.
+2. **GrDecPwrVerifTb-001** — gr dec/pwr verif TB（judge-直调）。REF check_static PASS (k v_act=2.6 vs vwlp=2.6 / l v_pre=0.855 v_act=2.6 / m A_v_act=3.4 B_v_act=2.6) + .75 check_live PASS real hspice@hfhds201（B v_act=2.6 v_init=0.8075 v_pre=0.8546; A v_act=3.4; cross-input ok）。SKIP_RUN attach infra_fail=0/hook_blocks=0/no-leak。meta sha 5606b2607278/22380 3-way SYNCED. top jl None→[L0,L1,L2.live]. test sha 5606b26072 UNCHANGED.
+3. **InvPVTchar-001** — inv PVT char（judge-直调）。REF check_static PASS + .75 check_live PASS real hspice@hfhds201（B worst=('ss',1.0,'1p') tpd=2.6087）。SKIP_RUN attach=2(pvt_model_B.sp+spec_B.json hidden; visible A attach) infra_fail=0/hook_blocks=0/no-leak。meta sha 6c5c5f0018d8/34462 3-way SYNCED. top jl None→[L0,L1,L2.live]. test sha 6c5c5f0018 UNCHANGED.
+4. **PVTalterChar-001** — PVT alter char（judge-直调）。REF check_static PASS + .75 check_live PASS real hspice@hfhds201（B base tpdr=1.4916 worst=tt_0_800f overall=False; A base tpdr=1.7823）。SKIP_RUN attach infra_fail=0/hook_blocks=0/no-leak。meta sha 3b2645391e14/37254 3-way SYNCED. top jl None→[L0,L1,L2.live]. test sha 3b2645391e UNCHANGED.
+5. **PorCapSweep-001** — POR cap sweep（judge-直调, R2 done r1434）。REF check_static PASS + .75 check_live PASS real hspice@hfhds201（B mean t_trip=9.11693e-08）。SKIP_RUN attach infra_fail=0/hook_blocks=0/no-leak。meta sha 687de05ae896/29136 3-way SYNCED. top jl None→[L0,L1,L2.live]. test sha 687de05ae8 UNCHANGED.
+
+**全 5 条**：METADATA-ONLY（0 check.py/test-field/check_static/check_live/assertion/prompt/assets/hidden/negative 改动）。本轮 5 条均 full re-verify（meta.check_sha256/check_size 此前 ABSENT，本轮首次 teeth-guard re-verify + 3-way SYNCED：disk check.py == JSON.test == metadata.check_sha256/size，test sha 全部 UNCHANGED）。metadata.judge_layers 此前已声明（framework reads meta not top），top-level None→sync 为 cosmetic gap fix。无 latent bug（与 r1766/r1767/r1535 upload-bug 类不同：本轮 5 条 check_live 上传/解压通路均正确）。
+
+**落盘**：EDA-Flow-Bench HEAD=`f1070198d` pushed（5 case JSON sync）；super_intelligence_2035 tracking（live_eval_changes.tsv B 行 99→104 +5 + 本节 + MEMORY 心跳）。build_jsonl --shard B 659 cases，5 case IN jsonl judge_layers=[L0,L1,L2.live] + meta sha/size。
+
+**进度**：CONTRACT P3 teeth-guard L2.live spot-check 28→33/63（余 30，BLOCKED 0）。live_eval_changes.tsv B 行 +5。DEBT:0。WAITING:0（不设等待§1.1）。
