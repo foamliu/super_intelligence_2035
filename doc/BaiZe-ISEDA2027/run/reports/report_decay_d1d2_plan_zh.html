@@ -367,18 +367,19 @@ hf download --repo-type dataset nvidia/OpenMathInstruct-2 \
 <p>沿用 WSD 衰减尾部，LR 从 D1 末尾的 3e-4 继续衰减到 1e-4。序列长度沿 6 级阶梯递增。</p>
 
 <table>
-<tr><th>阶梯</th><th>序列长度</th><th>CP</th><th>DP</th><th>tok/GPU</th><th>token 预算</th><th>预估 tok/s</th><th>预估时长</th></tr>
-<tr><td>D2-1</td><td>32K</td><td>2</td><td>8</td><td>16K</td><td>8B</td><td>~350K</td><td>~6.3h</td></tr>
-<tr><td>D2-2</td><td>64K</td><td>4</td><td>4</td><td>16K</td><td>8B</td><td>~180K</td><td>~12.3h</td></tr>
-<tr><td>D2-3</td><td>128K</td><td>8</td><td>2</td><td>16K</td><td>12B</td><td>~90K</td><td>~37.0h</td></tr>
-<tr><td>D2-4</td><td>256K</td><td>16</td><td>1</td><td>16K</td><td>6B</td><td>~45K</td><td>~37.0h</td></tr>
-<tr><td>D2-5</td><td>512K</td><td>16</td><td>1</td><td>32K</td><td>3B</td><td>~25K</td><td>~33.3h</td></tr>
-<tr><td>D2-6</td><td>1M</td><td>16</td><td>1</td><td>64K</td><td>2B</td><td>~15K</td><td>~37.0h</td></tr>
-<tr style="font-weight:700"><td colspan="5">D2 合计</td><td>39B</td><td>—</td><td>~162.9h（~6.8 天）</td></tr>
+<tr><th>阶梯</th><th>序列长度</th><th>CP</th><th>DP</th><th>GBS</th><th>tok/step</th><th>token 预算</th><th>steps</th><th>预估 tok/s</th><th>预估时长</th></tr>
+<tr><td>D2-1</td><td>32K</td><td>2</td><td>8</td><td>256</td><td>8.39M</td><td>8B</td><td>~954</td><td>~350K</td><td>~6.3h</td></tr>
+<tr><td>D2-2</td><td>64K</td><td>4</td><td>4</td><td>128</td><td>8.39M</td><td>8B</td><td>~954</td><td>~180K</td><td>~12.3h</td></tr>
+<tr><td>D2-3</td><td>128K</td><td>8</td><td>2</td><td>64</td><td>8.39M</td><td>12B</td><td>~1,431</td><td>~90K</td><td>~37.0h</td></tr>
+<tr><td>D2-4</td><td>256K</td><td>16</td><td>1</td><td>32</td><td>8.39M</td><td>6B</td><td>~715</td><td>~45K</td><td>~37.0h</td></tr>
+<tr><td>D2-5</td><td>512K</td><td>16</td><td>1</td><td>16</td><td>8.39M</td><td>3B</td><td>~358</td><td>~25K</td><td>~33.3h</td></tr>
+<tr><td>D2-6</td><td>1M</td><td>16</td><td>1</td><td>8</td><td>8.39M</td><td>2B</td><td>~238</td><td>~15K</td><td>~37.0h</td></tr>
+<tr style="font-weight:700"><td colspan="6">D2 合计</td><td>39B</td><td>~4,650</td><td>—</td><td>~162.9h（~6.8 天）</td></tr>
 </table>
 
 <div class="warn">
-<strong>吞吐估算依据</strong>：16K→32K→64K→128K 实测数据来自论文 Table（614K→352K→180K→90K tok/s），每翻倍约减半。256K–1M 为外推。混合架构优势：仅 4 层 attention 承受 O(n²) 计算，52 层 Mamba 为 O(n)，因此长序列减速比稠密 Transformer 更平缓。256K 以上需增加 tok/GPU（32K/64K），attention KV cache 仅 256MB（4层 × 2 heads × 128 dim × 64K × 2B），远低于 80GB H100 上限。
+<strong>步数计算口径</strong>（1K=1024，1B=10⁹）：每级 tok/step = GBS × seq_len 恒定 ≈ 8.39M（256×32768 = 128×65536 = … = 8×1048576）。steps = token预算 ÷ tok/step。各级 GBS 与 seq 反比缩放保证 tok/step 恒定，使 step-based LR schedule 等价于 token-based，跨级无突变。<br>
+<strong>⚠️ 冒烟测试（上线前必做）</strong>：D2-4~D2-6 的 CP=16 / DP=1 下，需确认 Megatron-Core 的 context parallelism 对 Mamba-2 算子的支持——部分 SSM/Mamba 内核默认按整条序列扫描，跨 CP 切分需确认是序列并行还是数据并行维度对齐。建议每级正式开跑前先做 20–50 步冒烟测试，验证无 OOM、tok/s 在可接受范围、loss 无异常突跳。
 </div>
 
 <h3>4.3 D2 数据配方</h3>
@@ -678,7 +679,7 @@ lr_scheduler:
   <td>4 层 attention 检索能力不足</td>
   <td>中</td>
   <td>高</td>
-  <td>仅 4/56 层做 true attention。Mamba 层虽能通过 hidden state 传递信息，但 needle 检索本质上需要 attention。然而：① θ=10⁶ 使这 4 层原生支持 1M 位置；② D2 训练会显式教模型"将检索路由到 attention 层"；③ 困惑度 flat 说明 4 层已足够建模 1M 依赖</td>
+  <td>仅 4/56 层做 true attention。Mamba 层虽能通过 hidden state 传递信息，但 needle 检索本质上需要 attention。然而：① θ=10⁶ 使这 4 层原生支持 1M 位置；② D2 训练会显式教模型"将检索路由到 attention 层"；③ <strong>注意：PPL flat 反映局部语言建模能力，不等于长距离精确检索能力</strong>——D2-3（128K）的 RULER 是关键早期预警：若 128K RULER 检索已快速下降，说明是架构检索上限问题而非步数不够，应早切方案 B（512K + YaRN）而非硬顶 1M</td>
 </tr>
 <tr>
   <td>2B 模型容量不足</td>
@@ -705,7 +706,13 @@ lr_scheduler:
 <ul>
   <li><strong>长上下文训练 = 位置泛化</strong>，不是知识学习。位置编码的微调只需要很小的参数更新（YaRN 仅 400 步 × 5e-6 LR 就够）</li>
   <li><strong>LR 低 = 防回退</strong>。D2 的目标不是"学新能力"而是"教模型在更远的位置上做 attention"。低 LR 确保不破坏 D1 建立的 code/math/agentic 能力</li>
-  <li><strong>效果验证</strong>：D2-3（128K）后做 RULER 评测，如果 128K needle 已 ≥95%，说明位置泛化路径正确，D2-4~6 只是"延伸到更远"</li>
+  <li><strong>效果验证</strong>：D2-3（128K）后做 RULER 评测——<strong>这是关键决策点</strong>：
+    <ul>
+      <li>若 128K needle ≥95% 且 RULER 综合可用 → 位置泛化路径正确，D2-4~6 继续延伸到更远</li>
+      <li>若 128K needle <80% 或 RULER 多跳/聚合快速下降 → <strong>架构检索上限问题</strong>，立即切方案 B（停于 512K + YaRN 外推），不硬顶 1M 原生训练</li>
+      <li>若 128K needle 80–95% → 边界情况，增加 D2-3 合成检索数据比例至 30% 再评估</li>
+    </ul>
+  </li>
 </ul>
 
 <h3>5C.5 备选方案（若 D2-6 原生训练不达标）</h3>
@@ -952,7 +959,7 @@ lr_scheduler:
 <tr><th>位置</th><th>原内容</th><th>更新为</th></tr>
 <tr><td>§4.3 Data（Decay 段）</td><td>60% instr-SFT / 12% agentic / 22% web / 4% math / 2% code</td><td>D1: 25% agentic / 20% code SFT / 15% math SFT / 20% instr / 20% PT</td></tr>
 <tr><td>§4.3 Data（Decay token）</td><td>83.9B / 20k steps</td><td>D1: 200B + D2: 39B = 239B / 总 ~57k steps</td></tr>
-<tr><td>Table: prod-budget</td><td>Decay A 58.7B/14k + Decay B 25.2B/6k</td><td>D1 200B/47.7k + D2 39B/~9.4k</td></tr>
+<tr><td>Table: prod-budget</td><td>Decay A 58.7B/14k + Decay B 25.2B/6k</td><td>D1 200B/47.7k + D2 39B/~4.7k</td></tr>
 <tr><td>§4.6 Long-Context</td><td>32K→128K, 1M 8× 外推</td><td>32K→1M 实训阶梯, 1M needle ≥95%</td></tr>
 <tr><td>Fig-2 Decay 饼图</td><td>5 类（60/12/22/4/2）</td><td>7 类（25/20/15/20/10/5/5）+ D2 阶梯表</td></tr>
 </table>
@@ -974,13 +981,14 @@ lr_scheduler:
 openbmb/UltraData-SFT-Agent-2609       0.25   agentic_sft
 open-r1/OpenCodeReasoning              0.12   code_sft
 openbmb/UltraData-Code                 0.08   code_sft
-nvidia/OpenMathInstruct-2              0.08   math_sft
-AI-MO/NuminaMath-CoT                   0.04   math_sft
+nvidia/OpenMathInstruct-2              0.10   math_sft
+AI-MO/NuminaMath-CoT                   0.05   math_sft
 openbmb/UltraData-SFT-2605             0.20   instr_sft
 openbmb/Ultra-FineWeb                  0.10   web_pt
 bigcode/the-stack-v2                   0.05   code_pt
 openbmb/MegaMath                       0.05   math_pt
-# 新增源落地后按实际 token 量微调权重，保持类别占比不变</code></pre>
+# 合计 = 1.00 ✅ | agentic=25% code_sft=20% math_sft=15% instr=20% web=10% code_pt=5% math_pt=5%
+# 新增源落地后按实际 token 量微调权重，保持类别占比不变；blend 脚本必须做权重归一化校验</code></pre>
 
 <h3>8.4 D2 数据配比 TSV 格式（每阶梯一份）</h3>
 <pre><code># blend_d2_128k.tsv  — D2-3 (128K) 示例
@@ -994,7 +1002,63 @@ open-r1/OpenCodeReasoning              0.06   d1_retention
 nvidia/OpenMathInstruct-2              0.04   d1_retention
 AI-MO/NuminaMath-CoT                   0.03   d1_retention
 openbmb/Ultra-FineWeb                  0.10   short_pt
-THUDM/LongAlign-Instruct               0.05   long_instr</code></pre>
+THUDM/LongAlign-Instruct               0.05   long_instr
+# 合计 = 1.00 ✅</code></pre>
+
+<h3>8.5 外部审阅反馈与修正记录（2026-11-30）</h3>
+
+<div class="card">
+<h4>审阅者：Gemini</h4>
+<p>审阅意见摘要与处置：</p>
+<table>
+<tr><th>问题</th><th>Gemini 指出</th><th>验证</th><th>处置</th></tr>
+<tr>
+  <td>D2 步数/GBS/CP 账目不一致</td>
+  <td>5B.2 写 4650 steps / 8.1 写 ~9.4k / 4.2 各级反算不等</td>
+  <td>✅ 确认：8.1 的 ~9.4k 是笔误</td>
+  <td><strong>已修正</strong>：8.1 改为 ~4.7k；4.2 阶梯表新增 GBS/tok/step/steps 列；口径统一 1K=1024, 1B=10⁹</td>
+</tr>
+<tr>
+  <td>D1 TSV 权重不归一</td>
+  <td>8.3 权重总和=0.97，math_sft 少 3%</td>
+  <td>✅ 确认：0.25+0.12+0.08+0.08+0.04+0.20+0.10+0.05+0.05=0.97</td>
+  <td><strong>已修正</strong>：OpenMathInstruct-2 0.08→0.10，NuminaMath 0.04→0.05，总和=1.00</td>
+</tr>
+<tr>
+  <td>PPL flat ≠ 检索能力</td>
+  <td>困惑度反映局部语言建模，不等于长距离精确检索</td>
+  <td>✅ 合理</td>
+  <td><strong>已强化</strong>：5C.3 风险表 + 5C.4 D2-3 早期预警判据（128K RULER <80% → 切方案 B）</td>
+</tr>
+<tr>
+  <td>CP=16 下 Mamba-2 算子支持</td>
+  <td>部分 SSM/Mamba 内核默认整条序列扫描，跨 CP 切分需确认</td>
+  <td>✅ 关键工程隐患</td>
+  <td><strong>已加入</strong>：4.2 阶梯表 warn 块新增冒烟测试要求（20–50 步验 OOM/tok·s/loss）</td>
+</tr>
+<tr>
+  <td>合成数据时间预算偏紧</td>
+  <td>~2 天生成合成检索数据，建议提前跑小样本验证</td>
+  <td>✅ 合理</td>
+  <td><strong>已记录</strong>：D1 期间先跑 100 条小样本验证生成速度与格式合规率</td>
+</tr>
+<tr>
+  <td>论文正文不写外部模型名</td>
+  <td>deepseek-v4-pro 等属工程执行记录，论文应用通用描述</td>
+  <td>✅ 合理</td>
+  <td><strong>已记录</strong>：回填 4_llm_pretrain.tex 时统一为"a frontier LLM"或已确认引用</td>
+</tr>
+</table>
+</div>
+
+<h3>8.6 上线前 Checklist（外部审阅建议）</h3>
+<div class="card">
+<ol>
+  <li><strong>✅ 锁定各阶梯精确 steps 与 GBS/CP/DP 参数表</strong>——已修正 4.2 阶梯表，decay_steps 与 TSV 权重总和已校验（sum=1.00）</li>
+  <li><strong>⏳ Mamba-2 + Attention 混合算子在 256K–1M 及 CP=16 下的显存与吞吐实测</strong>——D1 期间在 .29 上跑 20–50 步冒烟测试（32K + 1M 各一次），验证无 OOM 且 tok/s 可接受</li>
+  <li><strong>⏳ 固定评测口径与脚本</strong>——GSM8K/MATH 的 prompt 模板与答案抽取规则、RULER 的长度与任务子集需在 D1 开始前冻结，保证 S2 末 / D1 末 / D2 各阶梯完全同口径</li>
+</ol>
+</div>
 
 <hr style="border:0; border-top:1px solid var(--c-border); margin: 32px 0 16px;">
 <p class="meta">— 本计划书由 data 线编写，供 pretrain 线执行与用户审阅。所有数字为基于当前状态的预估，实际执行时以训练日志与评测结果为准 —</p>
