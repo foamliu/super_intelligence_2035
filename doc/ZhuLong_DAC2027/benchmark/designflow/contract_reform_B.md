@@ -1945,3 +1945,31 @@ to sess not in SUT sandbox。EDA-Flow-Bench HEAD=`bde0084e1`。
 **落盘**：EDA-Flow-Bench HEAD=`07e4ec8a8` pushed（5 case JSON sync + ref_live_verify.py fix）；super_intelligence_2035 tracking（live_eval_changes.tsv +5 行 + 本节 + MEMORY 心跳）。
 
 **进度**：CONTRACT P3 teeth-guard L2.live spot-check 14→19/63（余 44，BLOCKED 0）。live_eval_changes.tsv B 行 +5。DEBT:0。WAITING:0（不设等待§1.1）。
+
+## r1609 — teeth-guard L2.live spot-check 5 cases (METADATA-ONLY)
+
+**任务**：CONTRACT P3 teeth-guard L2.live spot-check 续轮（接续 r1608）。本轮 5 条 L2.live case（均在 live_eval_review_B.tsv，LIVE-REQ done，R2 改造早完成）做 teeth-guard re-verify：REF check_static PASS + .75 check_live PASS real hspice + neg_selftest distinct + SKIP_RUN framework accept。造题主线仍被 B-spice fresh 池枯竭阻塞（r1598 第三次独立确认归零），teeth-guard 为 active 最高优先线程。
+
+**5 条全绿**（.75 hfhds201 hspice V-2023.12-SP1-1，严格串行，每条 ref_live_verify ~30-115s）：
+1. **InvTripDelay-001** — inv trip-delay char（tpd within 15pct, vtrip within 0.15V B1+B2）。neg 4-distinct{b,c,e,f} + trio distinct{empty:b,print:c,core:f} + live-neg cheat_dcstim static-pass/live-fail。SKIP_RUN attach=2(netlist.sp+task_brief.md)。
+2. **GmidLut-001** — GM-id LUT（A rows=24 B rows=35 Q1 fidelity lut_A_live==shipped GT byte-exact）。neg 6-distinct + trio + live-neg。SKIP_RUN attach=3。
+3. **OpampACSpec-001** — opamp AC spec char（B gain=24.1997 gbw=3641900.0）。neg 5-distinct{c,d,e,k,m} + trio{c,d,m} + live-neg cheat_dead_wl static-pass/live-fail(e/f/g/h/i/j/k/m/n)。SKIP_RUN attach=3(opamp_a.sp+spec_a.json+task_brief.md)。
+4. **VcoKvcoChar-001** — VCO kvco char（B fosc=[13.36741163,17.42982735,...] kvco=51.6746580742848 A fosc=[8.9585092,11.33040257] kvco=31.278）。neg 6-distinct + trio + live-neg。SKIP_RUN attach=3(params_A.json+model.lib+task_brief.md)。
+5. **PFDdeadZone-001** — PFD dead-zone char（B worst dead_zone=1618.680）。neg 3-distinct{a,c,j} + trio{a,j,c} + live-neg cheat_dead_wl static-pass/live-fail(e/f/g/h/m/k/l)。SKIP_RUN attach=3(pfd_netlist.sp+sweep_a.json+task_brief.md)。
+
+**全 5 条**：REF check_static PASS + .75 check_live PASS real hspice（no latent bug）+ neg_selftest distinct + trio distinct + live-neg static-pass/live-fail + SKIP_RUN framework accept（infra_fail=0/hook_blocks=0/no-leak/attachments 2-3 copied）。InvTripDelay neg_selftest 在 reference/<id>/negative/ 子目录（非 top-level），其余 4 条 top-level。
+
+**METADATA-ONLY sync**（5 条一致，3-way SYNCED：disk check.py == JSON.test，test sha 不变）：
+| case_id | test sha (UNCHANGED) | check_size | jl_before→after |
+|---|---|---|---|
+| InvTripDelay-001 | 646ce56711a1 | 23554 | None→[L0,L1,L2.live] |
+| GmidLut-001 | a946b900c910 | 40078 | None→[L0,L1,L2.live] |
+| OpampACSpec-001 | b2d8e4052ce8 | 28157 | None→[L0,L1,L2.live] |
+| VcoKvcoChar-001 | 0212619da6bb | 25351 | None→[L0,L1,L2.live] |
+| PFDdeadZone-001 | 8a4f84690be5 | 33624 | None→[L0,L1,L2.live] |
+
+metadata.judge_layers 已先于本轮声明（framework reads meta not top），top-level None→sync 为 cosmetic gap fix。0 check.py/test-field/check_static/check_live/assertion/prompt/assets/hidden/negative 改动。
+
+**落盘**：EDA-Flow-Bench HEAD=`efa2afad4` pushed（5 case JSON sync）；super_intelligence_2035 tracking（live_eval_changes.tsv B 行 86→91 +5 + 本节 + MEMORY 心跳）。build_jsonl --shard B 5 case IN jsonl judge_layers=[L0,L1,L2.live] + meta sha/size。
+
+**进度**：CONTRACT P3 teeth-guard L2.live spot-check 19→24/63（余 39，BLOCKED 0）。live_eval_changes.tsv B 行 +5。DEBT:0。WAITING:0（不设等待§1.1）。
