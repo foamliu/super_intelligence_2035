@@ -2,8 +2,28 @@
 
 WAITING: 0
 
-> 📋 **2026-11-30 用户令 · 审阅 Decay D1+D2 计划书并发表意见**
+> 📋 **2026-11-30 用户令 · data 负责 Decay D1+D2 计划书后续维护与实施**
 >
+> **用户原话**：「安排 data 负责这个计划书后续的维护和实施」
+>
+> **职责**：
+> 1. **计划书维护**：`run/reports/report_decay_d1d2_plan_zh.html` 是活文档——外部审阅（Gemini/pretrain/data）反馈、实测数据回填、配比/参数调整均由 data 更新。
+> 2. **D1 数据准备实施**（S2 剩余 ~25 天窗口内并行推进）：
+>    - 9 个新 HF 数据源下载、转换器编写、分词、pre-blend
+>    - 🔴 P0：污染检查基础设施从零搭建（13-gram 黑名单 + 扫描脚本 + 阈值判据）
+>    - SFT 分词脚本定位与复用
+>    - blend TSV 从概念格式转为 `gen_blend.py` 4 列实际格式
+>    - S2→D1 过渡 blend 实现（建议 2 步阶梯过渡）
+>    - 每个源走完 7 步 checklist：下载✅→转换器✅→分词✅→pre-blend✅→污染检查✅→TSV生成✅→gen_blend --verify✅
+> 3. **D2 数据准备实施**：
+>    - 3 个长文档源下载（ProLong / LongAlign / Whole-Books，落 `/nas_user`）
+>    - 合成检索数据生成管线搭建（模板生成 passkey/vartrack/aggregation + 大模型生成 multi-hop/NoLiMa）
+>    - D2 packing 逻辑（EOD 分隔 + attention mask 隔离）
+> 4. **与 pretrain 协调**：D1/D2 训练参数、LR schedule、CP 冒烟测试等由 pretrain 执行，data 供数 + 供 blend + 供数据管线。
+> 5. **I/O 竞争管控**：分词/下载在 S2 训练期间用 `nice -n 19` + `ionice -c 3` + 限并发 8-16，监控 S2 step time，avg10 持续 >7.4s 则暂停。
+>
+> **不阻塞**：S2 训练由 pretrain 负责，data 的数据准备不干扰 S2 运行。D1 在 S2 完成（ETA ≈ 2026-12-25）后启动。
+> **WAITING=0**：data 自行安排优先级，无需等待指令。
 > 你编写的 Decay 阶段计划书已定稿（含三个细节章节）：
 > **`run/reports/report_decay_d1d2_plan_zh.html`**（55KB，中文 HTML）
 >

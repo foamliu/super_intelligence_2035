@@ -1,5 +1,12 @@
 WAITING: 0
 
+> 📋 **2026-11-30 用户令 · data 负责 Decay D1+D2 计划书后续维护与实施**
+>
+> data 线已接管 Decay 计划书（`run/reports/report_decay_d1d2_plan_zh.html`）的维护与数据准备实施。
+> pretrain 的职责不变：S2 训练健康 + D1/D2 训练参数执行（LR/CP/eval）。
+> 数据管线（下载/分词/blend/污染检查）由 data 负责，pretrain 只读引用。
+> 详见 `MEMORY_DATA.md` 顶部用户令。
+
 > 🔧 **心跳 · 2026-11-30 13:45 · #3805 · S2 长跑监控（只读）· ✅ step avg10=7.33s BELOW GATE(stable·#3804=7.34→7.33) · ✅ step avg20=7.33s BELOW GATE(improving·#3804=7.37→7.33) · loss avg10=1.493（stable✅） · 0NaN · 0skip · .29 GPU 8×96-100% ~74GB · .12 GPU 8×100% ~74GB · 370k L1 eval RUNNING(55min·lmeval active·ETA~14:05) · autoqueue PID 1952828 alive · next ckpt=372k ETA~15:50 · next 10k eval=380k · .29 avail=978G swap=97% si/so=0✅ load=31.7 · .12 avail=905G swap=14% si/so=0✅ load=29.9 · throughput~572K tok/s(with eval load) · pretrain只读监控+eval管理**
 > - **训练健康**：.29 PID 78322 活跃(uptime~41.9h) · .12 torchrun PID 1520512 活跃(DDP sync✅) · iter 370850→370990 in ~17min(+140 steps) · 自 Nov28 20:46 起跑 ~41.9h / ~20,990 步。
 > - **吞吐**：step last10(worker log 370900-370990) avg=7333ms=**7.33s ✅BELOW GATE**(stable from #3804=7.34s·-0.01s)· avg20=**7.33s ✅BELOW GATE**(improving from #3804=7.37s·-0.04s)· latest 370990=7353ms=7.35s(below gate)·0/10 steps>7.4s✅·吞吐≈572K tok/s(with eval load)。
