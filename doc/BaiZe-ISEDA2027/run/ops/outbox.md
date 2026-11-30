@@ -1,6 +1,195 @@
 
 ---
 
+## RUN_ID 310 · 2026-11-30 19:50:44 · host=`s0pgpuap12` · exit=0
+
+**命令**
+```bash
+set -u
+echo "[0] exec_host=$(hostname) date=$(date '+%F %T')"
+B=/tmp/ops310_kill.sh
+cat > "$B" <<'EOS'
+set -u
+LOOPPID=299357; V=3158838; L=/tmp/baize_harness_loop.log; ok=1
+echo "  on_host=$(hostname) date=$(date '+%F %T')"
+echo "  relay_procs=$(pgrep -fc 'ops_relay\.sh' 2>/dev/null || echo 0)"
+kill -0 $V 2>/dev/null || { echo "  victim 已不存在（可能已被前一轮 kill）"; exit 0; }
+pp=$(ps -o ppid= -p $V | tr -d ' '); ets=$(ps -o etimes= -p $V | tr -d ' ')
+cw=$(readlink /proc/$V/cwd | grep -c 'super_intelligence_2035')
+hm=$(tr '\0' '\n' < /proc/$V/cmdline | grep -cx 'glm-5.2')
+hc=$(tr '\0' ' ' < /proc/$V/cmdline | grep -c '^cline')
+lc=$(tr '\0' ' ' < /proc/$LOOPPID/cmdline 2>/dev/null | grep -c 'baize_harness_loop.sh')
+echo "  gate: ppid=$pp etimes=${ets}s cwd_ok=$cw model=$hm is_cline=$hc loop_ok=$lc"
+[ "$pp" = "$LOOPPID" ] || ok=0
+[ "${ets:-0}" -gt 36000 ] 2>/dev/null || ok=0
+[ "$cw" -ge 1 ] || ok=0
+[ "$hm" -ge 1 ] || ok=0
+[ "$hc" -ge 1 ] || ok=0
+[ "$lc" -ge 1 ] || ok=0
+echo "  gate_all_pass=$ok"
+[ "$ok" -eq 1 ] || { echo "  BLOCKED: 闸门未过，未 kill"; exit 0; }
+kill -9 $V; echo "  kill_rc=$?"
+sleep 6
+kill -0 $V 2>/dev/null && echo "  victim_alive=1 FAIL" || echo "  victim_alive=0 OK"
+kill -0 $LOOPPID 2>/dev/null && echo "  loop_alive=1 OK" || echo "  loop_alive=0 FAIL"
+sleep 70
+echo "  --- cline 进程 ---"
+ps -eo pid,ppid,etimes,stat,comm | grep -w cline | grep -v grep | head -4
+ls -l --time-style=+%F_%T "$L" 2>/dev/null | awk '{print "  log_mtime="$6" "$7" size="$5}'
+echo "  --- 最后 2 条 wake ---"; grep -aE '\[loop\].*wake up' "$L" 2>/dev/null | tail -2 | cut -c1-70
+echo "  --- 最后 2 条 push ---"; grep -aE '\[push\]' "$L" 2>/dev/null | tail -2 | cut -c1-70
+EOS
+if [ "$(hostname -I 2>/dev/null | grep -c '10.239.2.29')" -gt 0 ]; then
+  echo "  (local .29)"; bash "$B" 2>&1 | cut -c1-180
+else
+  echo "  (remote -> .29 via ssh)"
+  timeout 200 ssh -o BatchMode=yes -o ConnectTimeout=15 -o StrictHostKeyChecking=no app.e0031982@10.239.2.29 'bash -s' < "$B" 2>&1 | sed 's/^/  .29| /' | cut -c1-190
+  echo "  ssh_rc=$?"
+fi
+echo "=== DONE 310 | $(date '+%F %T') ==="
+```
+
+**输出**
+```
+[0] exec_host=s0pgpuap12 date=2026-11-30 19:50:45
+  (remote -> .29 via ssh)
+  .29| ssh: connect to host 10.239.2.29 port 22: Connection timed out
+  ssh_rc=0
+=== DONE 310 | 2026-11-30 19:51:01 ===
+```
+
+
+---
+
+## RUN_ID 309 · 2026-11-30 19:46:10 · host=`s0pgpuap12` · exit=0
+
+**命令**
+```bash
+set -u
+echo "[0] host=$(hostname) date=$(date '+%F %T')"
+[ "$(hostname -I 2>/dev/null | grep -c '10.239.2.29')" -eq 0 ] && { echo "not-.29 skip"; exit 0; }
+LOOPPID=299357; V=3158838; L=/tmp/baize_harness_loop.log; ok=1
+kill -0 $V 2>/dev/null || { echo "victim 已不存在，无需 kill"; exit 0; }
+pp=$(ps -o ppid= -p $V | tr -d ' '); ets=$(ps -o etimes= -p $V | tr -d ' ')
+cw=$(readlink /proc/$V/cwd | grep -c 'super_intelligence_2035')
+hm=$(tr '\0' '\n' < /proc/$V/cmdline | grep -cx 'glm-5.2')
+hc=$(tr '\0' ' ' < /proc/$V/cmdline | grep -c '^cline')
+lc=$(tr '\0' ' ' < /proc/$LOOPPID/cmdline | grep -c 'baize_harness_loop.sh')
+echo "gate: ppid=$pp etimes=${ets}s cwd_ok=$cw model_flag=$hm cmd_is_cline=$hc loop_is_harness=$lc"
+[ "$pp" = "$LOOPPID" ] || ok=0
+[ "${ets:-0}" -gt 36000 ] 2>/dev/null || ok=0
+[ "$cw" -ge 1 ] || ok=0
+[ "$hm" -ge 1 ] || ok=0
+[ "$hc" -ge 1 ] || ok=0
+[ "$lc" -ge 1 ] || ok=0
+echo "gate_all_pass=$ok"
+[ "$ok" -eq 1 ] || { echo "BLOCKED: 闸门未过，未 kill"; exit 0; }
+kill -9 $V; echo "kill_rc=$?"
+sleep 6
+kill -0 $V 2>/dev/null && echo "victim_alive=1 FAIL" || echo "victim_alive=0 OK"
+kill -0 $LOOPPID 2>/dev/null && echo "loop_alive=1 OK" || echo "loop_alive=0 FAIL"
+echo "== 等 75s 看是否起新一轮 =="
+sleep 75
+ps -eo pid,ppid,etimes,stat,comm | grep -w cline | grep -v grep | head -4
+ls -l --time-style=+%F_%T "$L" 2>/dev/null | awk '{print "log_mtime="$6" "$7" size="$5}'
+echo "-- 最后 2 条 wake --"; grep -aE '\[loop\].*wake up' "$L" 2>/dev/null | tail -2 | cut -c1-70
+echo "-- 最后 2 条 push --"; grep -aE '\[push\]' "$L" 2>/dev/null | tail -2 | cut -c1-70
+echo "=== DONE 309 | $(date '+%F %T') ==="
+```
+
+**输出**
+```
+[0] host=s0pgpuap12 date=2026-11-30 19:46:10
+not-.29 skip
+```
+
+
+---
+
+## RUN_ID 306 · 2026-11-30 19:42:49 · host=`s0pgpuap12` · exit=0
+
+**命令**
+```bash
+set -u
+echo "[0] exec_host=$(hostname) date=$(date '+%F %T') who=$(whoami)"
+LOOPPID=299357
+VICTIM=3158838
+RUN=/nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run
+L=/tmp/baize_harness_loop.log
+
+if [ "$(hostname -I 2>/dev/null | grep -c '10.239.2.29')" -eq 0 ]; then
+  echo "  host=$(hostname) 不是 .29 → 本轮不 kill（避免重复/误杀），只记本机 relay 状态"
+  echo "  relay_count=$(pgrep -fc 'ops_relay\.sh' 2>/dev/null || echo 0)"
+  echo "=== DONE 306 (skip on non-.29) | $(date '+%F %T') ==="
+  exit 0
+fi
+
+echo "== A. kill 前状态快照 =="
+ps -o pid,ppid,etime,stat,pcpu,rss,args -p $LOOPPID 2>/dev/null | cut -c1-170
+ps -o pid,ppid,etime,stat,pcpu,rss,args -p $VICTIM 2>/dev/null | cut -c1-200
+
+echo "== B. 安全闸 =="
+ok=1
+if ! kill -0 $VICTIM 2>/dev/null; then echo "  [1] victim 已不存在 → 无需 kill"; ok=0; fi
+cmd=$(tr '\0' ' ' < /proc/$VICTIM/cmdline 2>/dev/null || echo "")
+ppid=$(ps -o ppid= -p $VICTIM 2>/dev/null | tr -d ' ')
+ets=$(ps -o etimes= -p $VICTIM 2>/dev/null | tr -d ' ')
+cwd=$(readlink /proc/$VICTIM/cwd 2>/dev/null || echo "")
+lcmd=$(tr '\0' ' ' < /proc/$LOOPPID/cmdline 2>/dev/null || echo "")
+echo "  cmdline=$cmd"
+echo "  ppid=$ppid (期望 $LOOPPID)  etimes=${ets}s (期望 >36000)  cwd=$cwd"
+echo "  loop_cmdline=$lcmd"
+case "$cmd" in *cline*) echo "  [2] cmdline 含 cline OK";; *) echo "  [2] FAIL 不含 cline"; ok=0;; esac
+case "$cmd" in *glm-5.2*) echo "  [3] cmdline 含 glm-5.2 OK";; *) echo "  [3] FAIL 模型不是 glm-5.2"; ok=0;; esac
+case "$lcmd" in *baize_harness_loop.sh*) echo "  [4] $LOOPPID 确实是 harness loop OK";; *) echo "  [4] FAIL $LOOPPID 不是 harness loop"; ok=0;; esac
+[ "$ppid" = "$LOOPPID" ] && echo "  [5] ppid 匹配 OK" || { echo "  [5] FAIL ppid=$ppid != $LOOPPID"; ok=0; }
+[ "${ets:-0}" -gt 36000 ] 2>/dev/null && echo "  [6] etimes=${ets}s >10h OK" || { echo "  [6] FAIL etimes=${ets}s 太短"; ok=0; }
+case "$cwd" in *BaiZe-ISEDA2027/run*) echo "  [7] cwd 在 run 目录 OK";; *) echo "  [7] FAIL cwd=$cwd"; ok=0;; esac
+if [ "$ok" -ne 1 ]; then
+  echo "  === BLOCKED：安全闸未全过，未做任何 kill ==="
+  echo "  当前 cline 进程列表："; pgrep -af 'cline ' 2>/dev/null | cut -c1-160
+  echo "=== DONE 306 (BLOCKED) | $(date '+%F %T') ==="
+  exit 0
+fi
+
+echo "== C. 执行 kill -9 $VICTIM（只杀这一个，不碰 loop）=="
+kill -9 $VICTIM 2>/dev/null; echo "  kill_rc=$?"
+sleep 5
+echo "  victim_alive=$(kill -0 $VICTIM 2>/dev/null && echo YES || echo NO)"
+echo "  loop_alive=$(kill -0 $LOOPPID 2>/dev/null && echo YES || echo NO)"
+echo "  cline_count_after_kill=$(pgrep -fc 'cline ' 2>/dev/null || echo 0)"
+
+echo "== D. 观察 loop 是否进入下一轮（90s）=="
+sleep 90
+echo "  --- loop 进程 ---"
+ps -o pid,ppid,etime,stat,args -p $LOOPPID 2>/dev/null | cut -c1-170
+echo "  --- 当前 cline 进程（若已拉起新一轮，PID 应不同于 $VICTIM）---"
+pgrep -af 'cline ' 2>/dev/null | cut -c1-170 | head -4
+echo "  cline_count=$(pgrep -fc 'cline ' 2>/dev/null || echo 0)"
+echo "  --- 日志 mtime 与尾部 ---"
+ls -l --time-style=+%F_%T "$L" 2>/dev/null
+tail -n 12 "$L" 2>/dev/null | cut -c1-180
+echo "  --- 最近的 wake 行（期望出现晚于 2026-11-29 09:02:08）---"
+grep -E '\[loop\].*wake up' "$L" 2>/dev/null | tail -3
+echo "  --- 最近 push 记录 ---"
+grep -E '\[push\]' "$L" 2>/dev/null | tail -3
+if [ -f /tmp/baize_harness_last_push ]; then ts=$(cat /tmp/baize_harness_last_push); echo "  last_push=$(date -d @$ts '+%F %T' 2>/dev/null) age_min=$(( ($(date +%s)-ts)/60 ))"; fi
+echo
+echo "（只 kill 了卡死 cline；未动 loop / 未改名 / 未 eval / 未做 git 操作）"
+echo "=== DONE 306 | $(date '+%F %T') ==="
+```
+
+**输出**
+```
+[0] exec_host=s0pgpuap12 date=2026-11-30 19:42:49 who=app.e0031982
+  host=s0pgpuap12 不是 .29 → 本轮不 kill（避免重复/误杀），只记本机 relay 状态
+  relay_count=2
+=== DONE 306 (skip on non-.29) | 2026-11-30 19:42:50 ===
+```
+
+
+---
+
 ## RUN_ID 305 · 2026-11-30 19:21:52 · host=`s0pgpuap12` · exit=0
 
 **命令**
@@ -3306,6 +3495,7 @@ W1128 15:28:07.147000 2690347 site-packages/torch/distributed/elastic/multiproce
 0 ---
 === DONE 302 | 2026-11-28 15:35:48 ===
 ```
+<<<<<<< HEAD
 
 ---
 
@@ -3972,4 +4162,66 @@ log_mtime=2026-11-30_19:46:42 /tmp/baize_harness_loop.log size=5934979
 [push] committed.
 [push] push OK.
 === DONE 309 | 2026-11-30 19:46:43 ===
+```
+=======
+>>>>>>> origin/main
+
+---
+
+## RUN_ID 310 · 2026-11-30 20:03:00 · host=`whag0pgpuap29` · exit=0
+
+**命令**
+```bash
+set -u
+echo "[0] exec_host=$(hostname) date=$(date '+%F %T')"
+B=/tmp/ops310_kill.sh
+cat > "$B" <<'EOS'
+set -u
+LOOPPID=299357; V=3158838; L=/tmp/baize_harness_loop.log; ok=1
+echo "  on_host=$(hostname) date=$(date '+%F %T')"
+echo "  relay_procs=$(pgrep -fc 'ops_relay\.sh' 2>/dev/null || echo 0)"
+kill -0 $V 2>/dev/null || { echo "  victim 已不存在（可能已被前一轮 kill）"; exit 0; }
+pp=$(ps -o ppid= -p $V | tr -d ' '); ets=$(ps -o etimes= -p $V | tr -d ' ')
+cw=$(readlink /proc/$V/cwd | grep -c 'super_intelligence_2035')
+hm=$(tr '\0' '\n' < /proc/$V/cmdline | grep -cx 'glm-5.2')
+hc=$(tr '\0' ' ' < /proc/$V/cmdline | grep -c '^cline')
+lc=$(tr '\0' ' ' < /proc/$LOOPPID/cmdline 2>/dev/null | grep -c 'baize_harness_loop.sh')
+echo "  gate: ppid=$pp etimes=${ets}s cwd_ok=$cw model=$hm is_cline=$hc loop_ok=$lc"
+[ "$pp" = "$LOOPPID" ] || ok=0
+[ "${ets:-0}" -gt 36000 ] 2>/dev/null || ok=0
+[ "$cw" -ge 1 ] || ok=0
+[ "$hm" -ge 1 ] || ok=0
+[ "$hc" -ge 1 ] || ok=0
+[ "$lc" -ge 1 ] || ok=0
+echo "  gate_all_pass=$ok"
+[ "$ok" -eq 1 ] || { echo "  BLOCKED: 闸门未过，未 kill"; exit 0; }
+kill -9 $V; echo "  kill_rc=$?"
+sleep 6
+kill -0 $V 2>/dev/null && echo "  victim_alive=1 FAIL" || echo "  victim_alive=0 OK"
+kill -0 $LOOPPID 2>/dev/null && echo "  loop_alive=1 OK" || echo "  loop_alive=0 FAIL"
+sleep 70
+echo "  --- cline 进程 ---"
+ps -eo pid,ppid,etimes,stat,comm | grep -w cline | grep -v grep | head -4
+ls -l --time-style=+%F_%T "$L" 2>/dev/null | awk '{print "  log_mtime="$6" "$7" size="$5}'
+echo "  --- 最后 2 条 wake ---"; grep -aE '\[loop\].*wake up' "$L" 2>/dev/null | tail -2 | cut -c1-70
+echo "  --- 最后 2 条 push ---"; grep -aE '\[push\]' "$L" 2>/dev/null | tail -2 | cut -c1-70
+EOS
+if [ "$(hostname -I 2>/dev/null | grep -c '10.239.2.29')" -gt 0 ]; then
+  echo "  (local .29)"; bash "$B" 2>&1 | cut -c1-180
+else
+  echo "  (remote -> .29 via ssh)"
+  timeout 200 ssh -o BatchMode=yes -o ConnectTimeout=15 -o StrictHostKeyChecking=no app.e0031982@10.239.2.29 'bash -s' < "$B" 2>&1 | sed 's/^/  .29| /' | cut -c1-190
+  echo "  ssh_rc=$?"
+fi
+echo "=== DONE 310 | $(date '+%F %T') ==="
+```
+
+**输出**
+```
+[0] exec_host=whag0pgpuap29 date=2026-11-30 20:03:00
+  (local .29)
+  on_host=whag0pgpuap29 date=2026-11-30 20:03:01
+  relay_procs=2
+  victim 已不存在（可能已被前一轮 kill）
+=== DONE 310 | 2026-11-30 20:03:01 ===
 ```
