@@ -74,7 +74,7 @@ tr:nth-child(even){background:#f8f8fc}
 <tr><th>Benchmark</th><th>领域</th><th>规模</th><th>题型</th><th>与波形图相关性</th><th>来源</th></tr>
 <tr><td>TD-Interpreter benchmark</td><td>数字时序图（VCD/WaveDrom）</td><td>310 题</td><td>时序关系/FSM/协议推理</td><td><span class="b ok">直接对标</span></td><td>arXiv:2507.16844, 2025 (TU Wien)</td></tr>
 <tr><td>VCDiag</td><td>VCD 波形 bug 定位</td><td>合成 RTL+bug</td><td>分类（bug 位置）</td><td><span class="b ok">直接对标</span></td><td>arXiv:2506.03590, 2025</td></tr>
-<tr><td>BTTF（Back to the Future）</td><td>VCD→关系化 SQLite + Agent NL 查询</td><td>150 题（4.2GB VCD / 18,450 net）</td><td>自然语言验证查询</td><td><span class="b ok">直接对标</span></td><td>arXiv 2025（TrendToKnow 收录）·Gemini-2.5-Pro · 95.33%</td></tr>
+<tr><td>BTTF（Back to the Future）</td><td>VCD→关系化 SQLite + Agent NL 查询</td><td>150 题（4.2GB VCD / 18,450 net）</td><td>自然语言验证查询</td><td><span class="b ok">直接对标</span></td><td>NeurIPS 2026 AI for Chip Design workshop（Columbia/Google DeepMind）·Gemini-2.5-Pro · 95.33%</td></tr>
 <tr><td>HWE-Bench（北大梁云团队）</td><td>仓库级 RTL bug 修复</td><td>417 题（6 开源 SoC）</td><td>补丁通过回归测试</td><td><span class="b ok">直接对标</span></td><td>arXiv 2026-04（HWE-Bench）·TraceWeave 工具臂 240 case +10.42pp</td></tr>
 <tr><td>ChartQA</td><td>通用图表（柱/线/饼）</td><td>9.6K 图 + 20.9K QA</td><td>QA（提取值/推理）</td><td><span class="b warn">间接（图表≠波形）</span></td><td>Masry et al., EACL 2022 Findings · arXiv:2203.10244</td></tr>
 <tr><td>PlotQA</td><td>函数图/散点图</td><td>224K 图</td><td>QA（值/趋势）</td><td><span class="b warn">间接</span></td><td>Methani et al., WACV 2022 · arXiv:2104.09910</td></tr>
@@ -244,7 +244,7 @@ tr:nth-child(even){background:#f8f8fc}
 <tr><td>25</td><td>P4 合成波形调研报告（含 demo 产物）</td><td>reports/report_synthetic_waveform_research_zh.html + vision/wave_rl/synth_vcd_demo.py</td><td>本线调研（已核）</td></tr>
 <tr><td>26</td><td>GRPOv2 改进实验</td><td>vision/vqa_tool/grpo_mllm_runs_v2/</td><td>本线实验（已核）</td></tr>
 <tr><td>27</td><td>WaveView 真题集</td><td>vision/EDA-Eval-DesignFlow-WaveView.jsonl (225 行)</td><td>本线数据（已核）</td></tr>
-<tr><td>28</td><td>BTTF: Back to the Future — VCD→关系化 SQLite + Agent 自然语言验证查询</td><td>arXiv 2025（TrendToKnow/emergentmind 收录）·Gemini-2.5-Pro · 150 题 / 4.2GB VCD / 18,450 net · 95.33% — 经 cimi_search 检索确认</td><td>文献（已核）</td></tr>
+<tr><td>28</td><td>BTTF: Back to the Future — VCD→关系化 SQLite + Agent 自然语言验证查询</td><td>NeurIPS 2026 AI for Chip Design workshop（Columbia/Google DeepMind, Je Yang/Ivan Lobov/Thomas Karpati）·Gemini-2.5-Pro · 150 题 / 10GB 波形转 SQLite · 95.33% — 经 cimi_search 检索确认（DAIR.AI Academy/aitop.news）</td><td>文献（已核）</td></tr>
 <tr><td>29</td><td>HWE-Bench（北大梁云团队）+ TraceWeave 工具臂评测</td><td>arXiv 2026-04（HWE-Bench, 417 题）·TraceWeave (GitHub gokeshenzhen/TraceWeave) 240 case +10.42pp — 经 cimi_search 检索确认（eet-china）</td><td>文献+工具（已核）</td></tr>
 <tr><td>30</td><td>ChartVLM（InternViT+Qwen2.5, 2025）+ MMC/MMCA（600k 图表指令, ACL 2024）</td><td>经 cimi_search 检索确认（ai-bot.cn / Tomesphere）— 新一代图表理解 SOTA</td><td>文献（已核）</td></tr>
 </table>
