@@ -2170,4 +2170,4 @@ c4c4w					case	EDA-Eval-DesignFlow-AgingAuditProduce-001	2026-11-29 10:05
 q7yb7	taodu	hfeg0pkn002	341	schematic	case	EDA-Eval-DesignFlow-SnapOriginSkill-001	2026-11-29 20:10	
 1795788351526_iuba1	taodu	hfeg0plg91	226	schematic_netlist	case	EDA-Eval-DesignFlow-GenBoundarySkill-001	2026-11-29 20:40	
 1795236890519_jylo7	hktklin	hfeg0pkn002	230	cellview	case	EDA-Eval-DesignFlow-PcellLibAudit-001	2026-11-29 21:04	
-1787658006418_3so9b.messages.json	wellesc	hfeg0pkn004	329	schematic_netlist	deepread		2026-11-30 08:28	AutoDebug dataprep: DRAM FineSim pass/fail pair curation; DEBT synthesis next round
+1787658006418_3so9b.messages.json	wellesc	hfeg0pkn004	329	schematic_netlist	case	EDA-Eval-DesignFlow-FineSimAutoDebugCurateProduce-001	2026-11-30 08:58	AutoDebug dataprep: DRAM FineSim pass/fail pair curation; DEBT synthesis next round
