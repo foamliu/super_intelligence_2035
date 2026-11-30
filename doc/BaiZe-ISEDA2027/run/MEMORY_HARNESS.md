@@ -58,7 +58,7 @@ WAITING: 0
 > 4. ✅ run2 eval DONE（resolved/500:opencode322/pi314/zhulong309/cline302/cc297/hermes289/dsh196/codex197）
 > 5. ✅ run2 repro 报告 reports/report_harness_doubao_pro_8way_repro_zh.html（McNemar+翻转矩阵+token对比·commit cb4b4562c9）
 > 6. ✅ 阶段B四证全过·三重落盘（git+tarball run1/run2→harness_work+sidecar）
-> 7. ⏳ r3 predict RUNNING（1024/4000=25.6%·cc163/opencode138/pi131/cline131/hermes126/zhulong112/dsh112/codex111·8路orchestrator全活·nice19/OMP8·watcher PID3246655 alive·ETA Dec1~12:00·rate~300/h·0系统性429·load27/224=12%·mem avail986G·GPU 8×100%·pretrain step 7313ms<=7.4s gate✅·harness load12%非harness致因·不干预）
+> 7. ⏳ r3 predict RUNNING（1074/4000=26.85%·cc172/opencode144/pi138/cline135/hermes133/dsh119/zhulong117/codex116·8路orchestrator全活(ppid=1·~5.2h)·nice19/OMP8·watcher PID3246655 alive(watch_r3_then_eval.sh·poll90s·auto→eval_run3_background.sh)·ETA Dec1~14:00·rate~250/h·0系统性429·gw_proxy3×200·load26/224=12%·mem avail986G·top harness CPU18.9%<<8000%gate·pretrain step latest-known avg10=7.405s borderline(11-30 16:12·10h stale·trend recovering·harness load12%非致因·不干预)）
 > 8. ⬜ r3 eval（predict完成后 watcher 自动启动 eval_run3_background.sh·8路串行nice19·rename to _run3）
 > 9. ⬜ 三轮汇总（r3 eval后·eval_run3_background.sh Phase4 自动调用 gen_report_doubao_pro_8way_3run.py·主表run1/run2/run3/mean±std+McNemar r1vsr2/r2vsr3/r1vsr3+harness_3run_summary.json）
 > 10. ⬜ r3 阶段B三重落盘（tar+sha256+git commit）
