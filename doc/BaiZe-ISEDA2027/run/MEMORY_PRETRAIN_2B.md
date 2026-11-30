@@ -7,24 +7,24 @@ WAITING: 0
 > 数据管线（下载/分词/blend/污染检查）由 data 负责，pretrain 只读引用。
 > 详见 `MEMORY_DATA.md` 顶部用户令。
 
-> 🔧 **心跳 · 2026-11-30 14:07 · #3806 · S2 长跑监控（只读）· ⚠️ step avg10=7.49s ABOVE GATE(2 eval spikes:8.69s@371020+8.27s@371160) · ✅ w/o spikes avg18=7.38s BELOW GATE · ✅ post-eval 371170=7.33s(eval DONE) · loss avg10=1.491（stable✅） · 0NaN · 0skip · .29 GPU 8×97-100% · .12 GPU 8×80-100% · 🎉 370k L1 eval DONE=60.38%(↑2.38pp) · autoqueue idle · next ckpt=372k ETA~16:10 · next 10k eval=380k · .29 avail=978G swap=97% si/so=0✅ load=33.5 · .12 avail=907G swap=14% si/so=0✅ load=32.2 · throughput~560K(with eval spikes) · pretrain只读监控+eval管理**
-> - **训练健康**：.29 PID 78322 活跃(uptime~42.3h) · .12 torchrun PID 1520512 活跃(DDP sync✅) · iter 371170(14:06:56) · 自 Nov28 20:46 起跑 ~42.3h / ~21,170 步。
-> - **吞吐**：step last10(371080-371170) avg=7492ms=**7.49s ⚠️ABOVE GATE**(2 eval spikes·#3805=7.33→7.49)· avg20(370980-371170)=**7.49s ⚠️ABOVE GATE**(same)· **w/o spikes avg18=7.38s ✅BELOW GATE**· latest 371170=7331ms=**7.33s ✅BELOW GATE**(post-eval)· 2 spikes: 371020=8688ms(eval I/O) + 371160=8275ms(eval server shutdown)·吞吐≈560K(with spikes)/~572K(post-eval)。
-> - **SPIKE分析**：2 one-off eval-related spikes·surrounding 7.2-7.6s·NOT sustained·eval DONE 14:04→post-eval 371170=7.33s✅·expecting avg10 recovery next 5-10 iters。
-> - **step time 趋势**：avg10 #3804=7.34→#3805=7.33→#3806=**7.49**(ABOVE⚠️·2 spikes)·avg20 #3804=7.37→#3805=7.33→#3806=**7.49**(ABOVE⚠️·same)·w/o spikes=7.38(BELOW✅)·trend: eval-driven temp elevation, NOT sustained。
-> - **370k L1 eval DONE**：harness_avg=**60.38%**(↑2.38pp from 360k=58.00%)·耗时~74min·8集: arc_c=33% arc_e=63% boolq=70% hella=50% obqa=40% piqa=79% sciq=84% wino=64%·results.json=.../gguf_iter_370000_fixed_8set/results.json·GGUF cleaned。
-> - **L1 trend**：340k=60.13% → 350k=58.25% → 360k=58.00% → **370k=60.38%**(recovered↑) · next=380k。
-> - **Loss**：avg10=1.491（range 1.470-1.506·stable✅·#3805=1.493→1.491）· LR 1.0e-3 · grad norm last10 avg=0.082 range 0.073-0.098✅。
+> 🔧 **心跳 · 2026-11-30 14:25 · #3807 · S2 长跑监控（只读）· ✅ step avg10=7.32s BELOW GATE(RECOVERED from #3806=7.49s) · ⚠️ avg20=7.44s MARGINAL(above gate by 0.04s·2 residual eval spikes 371160=8.27s+371190=8.00s still in 20-window) · ✅ w/o spikes avg18=7.36s BELOW GATE · loss avg10=1.484（stable✅） · 0NaN · 0skip · .29 GPU 8×97-100% · .12 GPU 8×97-100% · autoqueue idle · next ckpt=372k ETA~15:50 · next 10k eval=380k · .29 avail=989G swap=97% si/so≈0✅ load=26.0 · .12 avail=907G swap=14% si/so=0✅ load=29.2 · throughput~570K(post-eval) · pretrain只读监控+eval管理**
+> - **训练健康**：.29 PID 78322 活跃(uptime~42.6h) · .12 torchrun PID 1520512 活跃(DDP sync✅) · iter 371300(14:22:57) · 自 Nov28 20:46 起跑 ~42.6h / ~21,300 步。
+> - **吞吐**：step last10(371210-371300) avg=7321ms=**7.32s ✅BELOW GATE**(RECOVERED·#3806=7.49→7.32)· avg20(371110-371300)=**7.44s ⚠️MARGINAL**(above gate by 0.04s·2 residual eval spikes still in 20-window)· **w/o spikes avg18=7.36s ✅BELOW GATE**· latest 371300=7509ms=7.51s(single step slightly elevated·within variance)· 2 residual spikes in avg20 window: 371160=8275ms(eval server shutdown)+371190=7998ms(post-eval residual)·吞吐≈570K(post-eval)。
+> - **SPIKE分析**：avg10 fully recovered(7.49→7.32✅)·avg20 still marginal(7.44s) due to 371160+371190 eval spikes still in 20-window·will exit window by ~14:45·NOT sustained·eval DONE 14:04。
+> - **step time 趋势**：avg10 #3805=7.33→#3806=7.49(ABOVE⚠️·2 spikes)→#3807=**7.32(RECOVERED✅)**·avg20 #3805=7.33→#3806=7.49(ABOVE⚠️)→#3807=**7.44(MARGINAL⚠️·improving)**·w/o spikes=7.36(BELOW✅)·trend: post-eval recovery confirmed。
+> - **L1 trend**：340k=60.13% → 350k=58.25% → 360k=58.00% → 370k=60.38%(recovered↑) · next=380k。
+> - **Loss**：avg10=1.484（range 1.468-1.512·stable✅·#3806=1.491→1.484）· LR 1.0e-3 · grad norm last10 avg=0.084 range 0.073-0.095✅。
 > - **NaN/skip**：0/0 ✅。
-> - **GPU**：.29 8×97-100% ~74GB ✅ · .12 8×80-100% ~74GB ✅。
-> - **内存**：.29 avail=978G swap=7G/8G(97%·si/so=0✅) load=33.5 · .12 avail=907G swap=1G/8G(14%·si/so=0✅) load=32.2。
+> - **GPU**：.29 8×97-100% ~74GB ✅ · .12 8×97-100% ~74GB ✅。
+> - **内存**：.29 avail=989G swap=7G/8G(97%·si/so≈0✅·vmstat so=72B/s negligible) load=26.0 · .12 avail=907G swap=1G/8G(14%·si/so=0✅) load=29.2。
 > - **shim**：blend-hot-switch 生效✅ · cursor offsets 未应用(0.63%重叠)。
 > - **autoqueue**：PID 1952828 alive · idle(sleep 300s) · 370k DONE 14:04 · next eval=380k。
-> - **ckpt**：latest=370k · next=372k ETA~16:10 · /nas_train 89%(23T free)。
-> - **git**：fetch+merge origin/main→up-to-date(HEAD=19c2bb2757·designflow·无新pretrain指令)。
+> - **ckpt**：latest=370k · next=372k ETA~15:50 · /nas_train 89%(23T free)。
+> - **git**：fetch+merge origin/main→up-to-date(HEAD=e62152dfaa·data+designflow·无新pretrain指令)。
 > - **research日报**：11-30期(00:15) pretrain「无建议」·下次18:00。
-> - **体积**：MEMORY≈28.4KB ✅ · TASK≈29.7KB ✅。
-> - **结论**：⚠️ **avg10=7.49s ABOVE GATE but 2 one-off eval spikes(8.69s+8.27s)·w/o spikes=7.38s BELOW GATE·post-eval=7.33s✅→NOT sustained** · 🎉 **370k L1 DONE=60.38%(↑2.38pp recovered)** · loss=1.491 · 0NaN/0skip · GPU healthy · si/so=0 · iter 371170 · pretrain只读监控+eval管理
+> - **体积**：MEMORY≈28.9KB ✅ · TASK≈30.4KB ✅。
+> - **结论**：✅ **avg10=7.32s BELOW GATE(RECOVERED from #3806=7.49s)** · ⚠️ avg20=7.44s MARGINAL(2 residual eval spikes in window·will clear by ~14:45) · w/o spikes=7.36s✅ · loss=1.484 · 0NaN/0skip · GPU healthy · si/so≈0 · iter 371300 · pretrain只读监控+eval管理
+> 📦 #3806（11-30 14:07, S2监控·iter=371170 step avg10=7.49s ABOVE GATE(2 eval spikes)·w/o spikes avg18=7.38s BELOW GATE·370k L1 eval DONE=60.38%(↑2.38pp)·loss=1.491·0NaN/0skip）→ daily-memories/2026-11-30.md；需要时再读。
 > 📦 #3805（11-30 13:45, S2监控·iter=370990 step avg10=7.33s BELOW GATE·avg20=7.33s BELOW GATE·370k eval RUNNING(55min)·loss=1.493·0NaN/0skip）→ daily-memories/2026-11-30.md；需要时再读。
 > 📦 #3804（11-30 13:27, S2监控·iter=370850 step avg10=7.34s BELOW GATE(improving)·avg20=7.37s BELOW GATE(recovered·BOTH below gate)·370k eval RUNNING(37min·ETA~14:05)·loss=1.490·0NaN/0skip）→ daily-memories/2026-11-30.md；需要时再读。
 > 📦 #3803（11-30 13:16, S2监控·iter=370760 step avg10=7.39s BELOW GATE(recovered)·avg20=7.42s ABOVE GATE(marginal)·370k eval RUNNING(27min)·loss=1.493·0NaN/0skip）→ daily-memories/2026-11-30.md；需要时再读。
