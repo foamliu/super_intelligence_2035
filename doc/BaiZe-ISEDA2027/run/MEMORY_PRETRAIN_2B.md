@@ -1,23 +1,21 @@
 WAITING: 0
 
-> 🔧 **心跳 · 2026-11-30 10:10 · #3791 · S2 长跑监控（只读）+ D1+D2 审阅 · iter=369,230/700,000 (52.7%) · ✅ step avg10=7.26s BELOW GATE（#3790=7.30s→#3791=7.26s·stable below gate 2nd consecutive）· ✅ step avg20=7.29s BELOW GATE（stable below gate 2nd consecutive）· loss avg10=1.513（stable✅）· 0NaN · 0skip · .29 GPU 8×83-91% · .12 GPU 8×95-100% · 368k ckpt saved✅ · autoqueue idle · next ckpt=370k ETA~11:38 · next 10k eval=370k · .29 avail≈1002G swap=95% si/so=0✅ · .12 avail=963G swap=16% si/so=0✅ · D1+D2 review completed (5Q answered with code evidence)**
-> - **训练健康**：.29 PID 78322 活跃(uptime~38.4h) · .12 PID 1520512 活跃(DDP sync✅) · iter 369140→369230 in ~15min · 自 Nov28 20:46 起跑 ~38.4h / ~19,230 步。
-> - **吞吐**：step last10(369140-369230) avg=7258ms=**7.26s ✅BELOW GATE**（-0.04s from #3790·range 7125-7463ms·1/10>7.4s）· avg20=**7.29s ✅BELOW GATE**（-0.01s·3/20>7.4s）· 吞吐≈578K tok/s·no eval running·no CPU contention。
-> - **Loss**：avg10=1.513（range 1.499-1.532·stable✅）· LR 1.0e-3 · grad norm 0.086-0.316✅。
-> - **NaN/skip**：0/0 ✅（全S2 1923/1923 logged iters 0 NaN）。
-> - **GPU**：.29 83-91% ~74GB ✅ · .12 95-100% ~74GB ✅（DDP sync✅）。
-> - **内存**：.29 avail≈1002G swap=95% si/so=0✅ load=26.60 · .12 avail=963G swap=16% si/so=0✅ load=23.29。
-> - **shim**：blend-hot-switch 生效✅（8 occurrences）· cursor offsets 未应用(0.63%重叠·用户令不重启)。
-> - **L1 eval**：360k DONE(58.00%) · autoqueue PID 1952828 alive(idle) · 历史：340k=60.13% 350k=58.25% 360k=58.00%。
-> - **ckpt**：latest=368k(Nov30 07:33) · next=370k ETA~11:38 · dir≈762G。
-> - **D1+D2 审阅**：✅ 5 题全部回复（见上方审阅意见节）· 关键发现：①Megatron-Core 有 mamba_context_parallel.py(CP✅)但从未测试 CP>1🔴 ②WSD exponential 公式与计划书不匹配⚠️ ③建议 SFT:PT 从 80:20→70:30 ④建议 D2-1(CP=2) 强制验证关卡 ⑤建议每级加 100 步 warmup。
-> - **git**：up-to-date·本轮心跳+D1+D2审阅。
+> 🔧 **心跳 · 2026-11-30 10:24 · #3792 · S2 长跑监控（只读）· iter=369,370/700,000 (52.8%) · ⚠️ step avg10=7.86s ABOVE GATE（#3791=7.26s→#3792=7.86s·+0.60s·oscillation resumes after 2 below-gate rounds·10/10 above gate）· ⚠️ step avg20=7.67s ABOVE GATE（#3791=7.29s→#3792=7.67s·+0.38s·15/20 above gate）· loss avg10=1.504（stable✅）· 0NaN · 0skip · .29 GPU 8×96-100% · .12 GPU 8×96-100% · 368k ckpt saved✅ · autoqueue idle · next ckpt=370k ETA~11:45 · next 10k eval=370k · .29 avail=1002G swap=95% si/so=0✅ · .12 avail=914G swap=14% si/so=0✅ · data corrected D1+D2 plan (commit 5db175c2a9) · research 11-30 no pretrain advice**
+> - **训练健康**：.29 PID 78322 活跃(uptime~38.6h) · .12 PID 1520512 活跃(DDP sync✅) · iter 369230→369370 in ~14min · 自 Nov28 20:46 起跑 ~38.6h / ~19,370 步。
+> - **吞吐**：step last10(369280-369370) avg=7858ms=**7.86s ⚠️ABOVE GATE**（+0.60s from #3791·range 7729-8091ms·10/10>7.4s）· avg20=**7.67s ⚠️ABOVE GATE**（+0.38s·15/20>7.4s）· 吞吐≈534K tok/s·no eval running·no CPU contention·no swap。
+> - **step time 分析**：breakpoint at iter~369250(10:08)·jumped from ~7.2-7.4s to ~7.7-8.1s(+0.4s)·无外部争用(eval idle/CPU normal/swap=0)·nw=2+no_mmap 振荡模式·⚠️待运维处理。
+> - **Loss**：avg10=1.504（range 1.491-1.514·stable✅）· LR 1.0e-3 · grad norm 0.079-1.103✅。
+> - **NaN/skip**：0/0 ✅（全S2 1937/1937 logged iters 0 NaN）。
+> - **GPU**：.29 96-100% ~74GB ✅ · .12 96-100% ~74GB ✅。
+> - **内存**：.29 avail=1002G swap=95% si/so=0✅ load=25.36 · .12 avail=914G swap=14% si/so=0✅ load=40.20。
+> - **shim**：blend-hot-switch 生效✅ · cursor offsets 未应用(0.63%重叠·用户令不重启)。
+> - **L1 eval**：360k DONE(58.00%) · autoqueue PID 1952828 alive(idle) · 历史：340k=60.13% 350k=58.25% 360k=58.00% · next=370k(autoqueue will auto-pick when ckpt saved·check_train_health gate may pause if step>7.4s)。
+> - **ckpt**：latest=368k(Nov30 07:33) · next=370k ETA~11:45 · dir≈762G。
+> - **D1+D2**：审阅已完成(#3791)·data已修正3处算术错误+强化D2-3早期预警+冒烟测试(commit 5db175c2a9)·pretrain无需再action。
+> - **git**：fetch origin→merge(已最新)·无新pretrain指令。
 > - **research日报**：11-30期无 pretrain 建议。
-> - **体积**：MEMORY≈24KB ✅ · TASK≈30.4KB ✅。
-> - **结论**：✅ **avg10=7.26s avg20=7.29s 均稳定在 gate 以下（连续 2 轮）** · loss=1.513 stable·0NaN/0skip·GPU healthy·si/so=0·throughput ~578K tok/s·iter 369230·D1+D2 review delivered·pretrain只读监控
-> 5. 其他你认为有风险或需要调整的点。
->
-> **格式**：在下方「📋 D1+D2 计划书审阅意见」节写下你的意见（同意/反对/建议），每条标明依据。如有改动建议请给出具体参数。**WAITING=0**（意见非阻塞，不影响 S2 监控）。
+> - **体积**：MEMORY≈25.6KB ✅ · TASK≈30.4KB ✅。
+> - **结论**：⚠️ **avg10=7.86s avg20=7.67s 均回到 gate 以上**（连续2轮below-gate后oscillation回升·无外部争用·nw=2+no_mmap内在瓶颈·⚠️待运维处理）· loss=1.504 stable·0NaN/0skip·GPU healthy·si/so=0·throughput ~534K tok/s·iter 369370·pretrain只读监控
 
 ---
 
