@@ -1,5 +1,40 @@
 # ZHULONG_TASK.md — ZhuLong（DAC2027）EDA 消融评测 · 合并任务书
 
+> ## 🔴 2026-11-30 用户令（最新）— **CLEAN 判据改为 Lite-only 口径 · 覆盖前令的判据定义** · 最高优先
+
+> **用户原话**：「CLEAN 判据改成 Lite-only 口径」
+
+> **一、背景**：agent 自查报告 `reports/thermo_clean_criteria_audit.md` 证实现行 CLEAN 判据有结构性缺陷——用 `repo_commit + 整表 live_eval_changes.tsv` 判断 MIXED，但 live_eval_changes.tsv 里 65/110 行是 non-Lite 池改动，与 Lite-500 无关。这导致 r3/r4 这种零 Lite-500 改动的轮次被误判 MIXED。用户已阅报告，裁定改判据。
+
+> **二、新判据（覆盖 §二.4 与 §三.3 的 MIXED/CLEAN 定义）**
+> - **CLEAN**：全程 0 FUSE / 0 额度耗尽 / 0 熔断，且本轮期间 **Lite-500 的判分文件无实质变化**。判定方法（用 agent 自查报告中已验证的脚本 `run/_audit_clean.py`）：
+>   1. 取 `benchmark/designflow/lite_health_all.tsv` 的 500 个 `case_id` 作为 Lite 名单；
+>   2. 对本轮起跑→收口窗口内，检查 `live_eval_changes.tsv` 中 **case_id 落在 Lite-500 的行**是否有新增；
+>   3. 对本轮起跑→收口窗口内，检查 `git log` 中 **触及 Lite-500 case 目录的 commit**（`check.py` / `cases/...` / test 字段）是否存在；
+>   4. 以上两项均为 0 ⇒ CLEAN。任一非 0 ⇒ MIXED。
+>   - **non-Lite 池的 commit / live_eval_changes 行不计入**（这是本次改动的核心）。
+> - **MIXED**：本轮期间 Lite-500 的判分文件有实质变化（上述 2 或 3 任一非 0）⇒ 保留但单列，🚫 不入 3-run mean±std。
+> - **VOID**：不变（FUSE / 额度耗尽 / 熔断 ⇒ 作废重跑）。
+
+> **三、回溯重算历史轮次**
+> 用新判据回溯 r1~r14（含已 VOID 轮），产出逐轮表格（轮次 / 起跑 repo_commit / 收口 repo_commit / Lite-500 触及数 / 新轮级状态），更新到 `reports/thermo_clean_criteria_audit.md` 末尾「回溯重算（Lite-only 口径）」节。已 VOID 轮仍 VOID（VOID 优先），不回溯成 CLEAN。
+
+> **四、3-run 统计**
+> - 新判据下的 CLEAN 轮方可入 3-run mean±std。
+> - 若回溯后已有 ≥3 个 CLEAN 轮 ⇒ 立即算一组 3-run mean±std，写进 MEMORY 首行 + 报告。
+> - 若不足 3 个 ⇒ 继续体温计循环，等凑齐。
+
+> **五、其余不变**
+> - 体温计循环不停（r14 跑中，让它跑完，r15 起用新判据）。
+> - 🚫 不改题/图/check.py/判分口径；🚫 --skip-done；🚫 复用上轮 status。
+> - 🚫 不动 r1~r14 的 status 文件（保留）。
+> - 🚫 不改论文宏与已回填的 §6 数字。
+> - `report_edafb_lite500_thermometer_zh.html` 的 CLEAN/MIXED/VOID 着色按新判据刷新。
+
+---
+
+> ## ✅ 2026-11-29 08:4x 用户令（已闭合）— 用户质疑 CLEAN 判据 · agent 已自查并产出 `thermo_clean_criteria_audit.md` · 用户已阅并裁定改判据（见上方 2026-11-30 令）
+
 > ## 🔴 2026-11-29 08:4x 用户令 · **用户质疑 CLEAN 判据：designflow 提交 ≠ Lite-500 被改 · 请用证据自查并回答** · ⬜ 待执行（优先于体温计常规轮次的心跳记录，**但不停止循环**）
 
 > **用户原话（质疑）**：「zhulong 为什么说没有 CLEAN？designflow 提交就没有 CLEAN？zhulong 跑的是 Lite-500，designflow 这边 Lite-500 早就改完了。」
