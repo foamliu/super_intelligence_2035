@@ -1,5 +1,35 @@
 # BAIZE_POSTTRAIN_TASK.md
 
+
+> ## 🔴🔴🔴 用户令 · 2026-11-30 08:4x（**最高优先 · 覆盖下列全部旧令的排期**）
+>
+> **用户原话**：「重新用新框架测 A0」
+>
+> **背景**：A0 权威基线 45.06%±3.89% 测于**旧框架**（vLLM 0.7.3 + cu124 + transformers 4.49），A1 的 2.15%±1.06% 测于**新框架**（vLLM 0.33.0 + cu130 + transformers 5.20.2 + skip_special_tokens=false）。A0 在新框架下校准单 run = 39.2%（wake884），比旧框架 5-run mean 低 ~5.8pp（N3 caveat）。为消除框架差异对 A0-vs-A1 配对检验的影响，**需用新框架重测 A0 完整 5-run**。
+>
+> **本令任务**：
+>
+> 1. **用新框架跑 A0（MiniCPM5-2B）完整 5-run**：
+>    - serve = base:8098（已在新框架 vLLM 0.33.0 + `--override-generation-config '{"skip_special_tokens":false}'` + minicpm5 parser，PID1956081）
+>    - 口径 = A0_base_ragfix 同口径（has-RAG :9003 + 沙盒可达 + no_sandbox prompt + cline harness + PreToolUse hook + `-p 8 -n` + 158 题 + Pass@1 + 2500s + 单 trace）
+>    - 评测框架 = 新框架（`EVAL_FW_DIR=/nas_data/app.e0031982/code/EDA-Eval-Framework` + `5run_eval.sh --benchmark pyAether-158`）
+>    - **5-run**，报 mean ± std
+>
+> 2. **交付物**：
+>    - `baseline_A0_newframework_run<N>_pertask.json` × 5
+>    - `baseline_A0_newframework_5run_summary.json`
+>    - `baseline_A0_newframework_vs_A1_paired_compare.json`（新框架下 A0 vs A1 逐题配对检验，McNemar / paired bootstrap）
+>
+> 3. **新框架 A0 成为权威 A0**：跑完后，新框架 A0 5-run 结果**替代**旧框架 45.06%±3.89% 成为权威 A0 基线，N3 caveat 消除。A0-vs-A1 配对检验用新框架同框架数字。
+>
+> 4. **纪律**：
+>    - 🚫 不碰 GPU0-3 / GPU6-7
+>    - 🚫 不 kill 别线进程
+>    - ✅ 每轮 MEMORY 心跳 + daily 一行
+>    - ✅ 串行纪律：起 eval 前 `pgrep -af '5run_eval|run_cline'` 确认无在跑
+>    - 🔴 预注册判据不变（B1 身份四证 / B3 judge_sd=0 / 配对检验 / 5-run mean±std）
+
+---
 > ## 🔴 2026-11-28 09:0x 用户令（最高优先 · 澄清定案 · 覆盖此前所有 A0/A5 口径表述）
 >
 > **用户澄清（逐字）**：
