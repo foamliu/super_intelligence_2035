@@ -1472,4 +1472,4 @@ gu7pf					case	CalibreOverlapArea-001	2026-11-28 09:01
 1795691464172_4a3z2					case	EDA-Eval-DesignFlow-ImplantLayerBoundCheck-001	2026-11-30 07:35	wrong-domain reassign from A(eda_other claimed no-case) -> C(layout_aether); deepread in C dir; task=implant layer boundary check
 1795663208665_rzl68.messages.json	zqzhan	hfeg0pkn005	268	physical_verify	parked		2026-11-30 08:22	dup-task of tl50q/SpfRccIncludeGen-001 (same zqzhan gen_spf_include.sh task, mc268); r1626 reuse-attempt
 1795410189347_amn6z.messages.json	e0039786	hfeg0plg54	292	physical_verify	case	EDA-Eval-DesignFlow-DrcSummaryCellParse-001	2026-11-30 08:33	
-1789536759753_dlx3f.messages.json	e0020134	hfhds201	416	layout_aether	claimed		2026-11-30 08:34	
+1789536759753_dlx3f.messages.json	e0020134	hfhds201	416	layout_aether	case	EDA-Eval-DesignFlow-AetherFastChannelClient-001	2026-11-30 08:50	
