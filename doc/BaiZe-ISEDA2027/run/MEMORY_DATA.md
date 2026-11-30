@@ -7,7 +7,7 @@ WAITING: 0
 > **用户原话**：「安排 data 负责这个计划书后续的维护和实施」
 >
 > **职责**：
-> 1. **计划书维护**：`run/reports/report_decay_d1d2_plan_zh.html` 是活文档——外部审阅（Gemini/pretrain/data）反馈、实测数据回填、配比/参数调整均由 data 更新。
+> 1. **计划书维护**：**`run/DECAY_D1D2_PLAN.md`** 是计划书主体（Markdown，活文档）——外部审阅反馈、实测数据回填、配比/参数调整均在此更新。按需转化为 `run/reports/report_decay_d1d2_plan_zh.html` 用于与人类沟通。HTML 是快照，Markdown 是 source of truth。
 > 2. **D1 数据准备实施**（S2 剩余 ~25 天窗口内并行推进）：
 >    - 9 个新 HF 数据源下载、转换器编写、分词、pre-blend
 >    - 🔴 P0：污染检查基础设施从零搭建（13-gram 黑名单 + 扫描脚本 + 阈值判据）
@@ -117,7 +117,13 @@ WAITING: 0
 >
 > ---
 >
-> **结论**：计划书方向正确、文献支撑充分、LR/调度已与代码对齐。**阻塞项 5 个**：① 污染检查基础设施不存在(P0) ② SFT 分词脚本需定位/复用 ③ SFT→flat text 转换器需逐源编写 ④ blend TSV 格式需从概念稿转为实际 4 列格式 ⑤ S2→D1 过渡 blend 需确定实现方案(建议 2 步阶梯过渡)。**中风险项**：I/O 竞争(建议 nice/ionice+限并发)、数据量 vs 权重 epoch 估算缺失、D2 packing 代码改动。以上均可在 S2 剩余 ~25 天窗口内并行推进，不阻塞 D1 在 12-25 后启动。
+> **结论**：计划书方向正确、文献支撑充分、LR/调度已与代码对齐。**原列 5 个阻塞项，经 R1181 核查后更正为 4 个**：
+> - ① ~~污染检查基础设施不存在(P0)~~ → ✅ **已纠正（R1181）**：基础设施**已存在并功能正常**，位于 `run/data_pipeline/`（非 `run/data/`）。含 `build_blacklist.py`（536 任务 13-gram+MinHash 指纹）、`check_contamination.py`（训练集侧扫描）、`build_blacklist_extended.py`（扩展至 5359 任务含 HumanEval/MBPP/GSM8K/MATH/SWE-bench）、`baize_posttrain_contamination_gate.sh`（闸门脚本）。黑名单已重建：193,295 个 13-gram 哈希 / 正控 158/158 命中 ✅。累计扫描 268K docs 全 0 命中。**原自审搜索范围仅限 `run/data/`，遗漏了 `run/data_pipeline/` 目录**。
+> - ② SFT 分词脚本需定位/复用
+> - ③ SFT→flat text 转换器需逐源编写
+> - ④ blend TSV 格式需从概念稿转为实际 4 列格式
+> - ⑤ S2→D1 过渡 blend 需确定实现方案(建议 2 步阶梯过渡)
+> **中风险项**：I/O 竞争(建议 nice/ionice+限并发)、数据量 vs 权重 epoch 估算缺失、D2 packing 代码改动。以上均可在 S2 剩余 ~25 天窗口内并行推进，不阻塞 D1 在 12-25 后启动。
 
 ---
 

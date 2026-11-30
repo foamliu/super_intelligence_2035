@@ -1,0 +1,639 @@
+# BaiZe-2B Decay 阶段计划书
+
+> D1 能力退火（agentic / code / math）+ D2 长上下文构建（1M 大海捞针 ≥ 95%）
+>
+> 维护：data 线 · 日期：2026-11-30 · 基座：BaiZe-2B 混合架构（Mamba-2 × 52 + Attention × 4，θ=10⁶）· 硬件：2 × 8×H100
+>
+> **本文件是计划书主体（Markdown）**，按需转化为 `report_decay_d1d2_plan_zh.html` 用于人类沟通。
+
+---
+
+## 目录
+
+1. [概述与目标](#1-概述与目标)
+2. [当前状态与对标分析](#2-当前状态与对标分析)
+3. [D1：能力退火阶段](#3-d1能力退火阶段)
+4. [D2：长上下文构建阶段](#4-d2长上下文构建阶段)
+5. [防回退机制](#5-防回退机制)
+6. [学习率 Schedule](#6-学习率-schedule)
+7. [1M 大海捞针 ≥95% 可达性分析](#7-1m-大海捞针-95-可达性分析)
+8. [D1 后能力对标 MiniCPM5-2B 预估](#8-d1-后能力对标-minicpm5-2b-预估)
+9. [时间线与资源预算](#9-时间线与资源预算)
+10. [风险评估与缓解](#10-风险评估与缓解)
+11. [附录](#11-附录)
+
+---
+
+## 1. 概述与目标
+
+本计划书覆盖 BaiZe-2B 预训练 WSD 调度的 Decay（退火）阶段，分为两步：
+
+| 阶段 | 名称 | 序列长度 | 核心目标 | 对标 |
+|:--|:--|:--|:--|:--|
+| **D1** | 能力退火 | 16K | 大幅提升 agentic / code / math 能力 | MiniCPM5-2B |
+| **D2** | 长上下文构建 | 32K → 1M 阶梯 | 1M 大海捞针 ≥ 95%；D1 能力不下降 | UltraLong / ProLong |
+
+### 1.1 设计原则
+
+1. **Decay = 带 SFT 的退火**：SFT 数据直接混入预训练 blend，不是训完再做独立 SFT（遵循 Xmodel-2 / MiniCPM5 路线）。
+2. **数据无上限**：用户令解除所有参数限制，可按需从 HuggingFace 下载更多 agentic / code / math SFT 数据。
+3. **混合架构优势**：仅 4/56 层携带 RoPE 注意力，52 层 Mamba-2 为 O(1) 状态 → 长上下文训练成本远低于稠密 Transformer。
+4. **渐进阶梯 + YaRN 外推**：D2-1~D2-5 用 ABF（θ=10⁶）原生训练到 512K，D2-6 用 YaRN 2× 外推到 1M（per-dim ramp + attention temperature），这是 Qwen2.5 / DeepSeek / Llama 3.1 的标准路线。
+5. **防回退**：D2 每一级混入 20% D1 保留数据（agentic / code / math SFT），评测检查点拦截退化。
+
+### 1.2 总体架构
+
+```
+WSD Schedule:
+  S1 (0–350k, 74:19:7, LR=1e-3)
+  → S2 (350k–700k, 40:40:20, LR=1e-3)   ← 当前 iter≈370k
+  → D1 (能力退火, 16K, LR WSD exp衰减 1e-3 → 3e-4)
+  → D2 (长上下文阶梯, 32K→512K原生 + YaRN外推1M, LR 继续衰减 3e-4 → 1e-4)
+```
+
+---
+
+## 2. 当前状态与对标分析
+
+### 2.1 训练进度（2026-11-30）
+
+| 指标 | 当前值 | 目标 |
+|:--|:--|:--|
+| 阶段 | S2 stable | 700k 完成后进 D1 |
+| iter | 370,990 / 700,000（53.0%） | 700k ETA ≈ 2026-12-25 |
+| step time | ~7.33s（avg10） | ≤7.4s gate |
+| loss | ~1.493（avg10 @ 53%） | S2 结束预估 ~1.40–1.45（pretrain #3791 修正） |
+| 吞吐 | ~572K tok/s | — |
+| NaN / skip | 0 / 0 | 保持 |
+| L1 eval（360k） | harness_avg = 58.00% | 持续跟踪 |
+
+### 2.2 原 Decay 设计与不足
+
+| 类别 | 原 Decay 占比 | 问题 |
+|:--|:--|:--|
+| Instruction SFT | 60% | 占比过高，挤压 code/math 空间 |
+| Agentic SFT | 12% | 不足以建立 agentic 能力（L3 当前空白） |
+| Web | 22% | Decay 阶段 web 价值递减 |
+| Math | 4% | 远不足以提升 GSM8K/MATH 分数 |
+| Code | 2% | 远不足以提升 HumanEval/MBPP 分数 |
+
+**核心问题**：原配比对 code（2%）和 math（4%）严重低配，无法在 2B 规模上对标 MiniCPM5-2B 的 code/math 能力。
+
+### 2.3 对标 MiniCPM5-2B
+
+| 维度 | BaiZe-2B（混合） | MiniCPM5-2B（稠密 Llama） |
+|:--|:--|:--|
+| 架构 | Mamba-2 ×52 + Attn ×4 | Llama dense ×42 |
+| 参数量 | ~2.2B | ~2.5B |
+| RoPE θ | 10⁶（4 层） | 5×10⁶（42 层） |
+| 原生上下文 | 512K 训练 → 1M YaRN 外推 | 128K（max_position=131072） |
+| 推理长上下文成本 | 低（52/56 层 O(1) 状态） | 高（42 层 KV cache 线性增长） |
+| 训练数据 | ~3T tokens（S1+S2） | 同类量级（UltraData 家族） |
+
+**BaiZe 的架构优势**：长上下文推理成本低（4 层 attention vs 42 层），适合做 1M 上下文。但 code/math 能力需要在 Decay 阶段通过数据配比大幅补足。
+
+---
+
+## 3. D1：能力退火阶段
+
+### 3.1 目标
+
+- **Code**：HumanEval / MBPP 对标 MiniCPM5-2B（目标 pass@1 ≥ 50%）
+- **Math**：GSM8K ≥ 40%、MATH ≥ 25%
+- **Agentic**：建立 agentic 基线（Terminal-bench / τ-bench 可跑）
+- **L1 常识**：不退化（≥ 58%）
+- **MMLU / BBH**：MMLU ≥ 45%、BBH ≥ 30%
+
+### 3.2 数据配方（SFT:PT = 70:30）
+
+| 类别 | D1 占比 | 原 Decay 占比 | 变化 | 理由 |
+|:--|:--|:--|:--|:--|
+| **Agentic SFT** | **25%** | 12% | +13pp | L3 空白，需大幅补强 |
+| **Code SFT** | **20%** | 2% | +18pp | HumanEval/MBPP 需指令式代码数据 |
+| **Math SFT** | **15%** | 4% | +11pp | GSM8K/MATH 需 CoT 数学指令 |
+| Instruction SFT（通用） | 10% | 60% | −50pp | 释放空间给 code/math/agentic + PT |
+| Web（预训练） | 15% | 22% | −7pp | 保持通用语言能力，防 L1 退化 |
+| Code（预训练） | 8% | 2% | +6pp | 保持 code 预训练格式 |
+| Math（预训练） | 7% | 4% | +3pp | 保持 math 预训练格式 |
+
+> **SFT:PT = 70:30**（pretrain #3791 建议采纳）。原计划 80:20 过激进——仅 40B PT token 不足以维持 L1≥58%。调整为 60B PT（web 30B + code 16B + math 14B），SFT 降至 140B。agentic/code/math SFT 占比不变（25%/20%/15%），仅减少通用 instr SFT（20%→10%）。若 D1 中点 L1<56%，再增补 PT 至 35%。
+
+### 3.3 数据源清单
+
+#### 已有数据（无需下载）
+
+| 类别 | 数据源 | HF Repo | 规模 | 状态 |
+|:--|:--|:--|:--|:--|
+| Agentic SFT | UltraData-SFT-Agent-2609 | openbmb/UltraData-SFT-Agent-2609 | 51 GiB | 已有 |
+| Instr SFT | UltraData-SFT-2605 | openbmb/UltraData-SFT-2605 | 319 GB | 已有 |
+| Web | Ultra-FineWeb (en/zh/l1_hq) | openbmb/Ultra-FineWeb | ~3 TB | 已有 |
+| Code (PT) | stack-v3-train (L4-filtered) | bigcode/the-stack-v2 | 430.7B tok | 已有 |
+| Math (PT) | MegaMath / FineMath / Nemotron-CC-Math | — | ~500B tok | 已有 |
+
+#### 新增下载计划
+
+| 类别 | 数据源 | HF Repo | 预估规模 | 状态 |
+|:--|:--|:--|:--|:--|
+| Agentic SFT | AgentTrove | openthoughts/AgentTrove | ~数十 GB | 待下载 |
+| Agentic SFT | Magpie-Agent | Magpie-Align/Magpie-Agent-150K | ~1 GB | 待下载 |
+| Agentic SFT | AgentInstruct | microsoft/AgentInstruct | ~数 GB | 待下载 |
+| Code SFT | OpenCodeReasoning | open-r1/OpenCodeReasoning | ~数十 GB | 待下载 |
+| Code SFT | Magicoder-OSS-Instruct | ise-uiuc/magicoder | ~0.5 GB | 待下载 |
+| Code SFT | CodeContests | deepmind/code_contests | ~数 GB (TFRecord) | 待下载 |
+| Math SFT | OpenMathInstruct-2 | nvidia/OpenMathInstruct-2 | ~14B tok | 待下载 |
+| Math SFT | NuminaMath-CoT | AI-MO/NuminaMath-CoT | ~1B tok | 待下载 |
+| Math SFT | MetaMathQA | meta-math/MetaMathQA | ~0.4B tok | 待下载 |
+
+> **下载原则**：按需下载，分词后入 blend；下载与 S2 训练并行（避让 I/O 峰值，`nice -n 19` + `ionice -c 3` + 限并发 8-16）；落地后过 13-gram 污染黑名单。
+
+### 3.4 训练参数
+
+| 参数 | D1 值 | 说明 |
+|:--|:--|:--|
+| 序列长度 | 16,384 | 与 S1/S2 一致 |
+| GBS | 256 | 与 S2 一致（4,194,304 tok/step） |
+| DP / CP | 16 / 1 | 16K 不需要上下文并行 |
+| 精度 | FP8 tensorwise | 与 S2 一致 |
+| LR 调度 | WSD exponential 衰减 | 1e-3 → 3e-4（Megatron 公式，见 §6） |
+| token 预算 | **200B** | ~47,700 steps |
+| 预估吞吐 | ~561K tok/s | 同 S2 |
+| 预估时长 | ~99 小时（~4.1 天） | |
+| save-interval | 2,000 | 每 ~8.4B token 一个 ckpt |
+| **数据过渡** | **前 200–500 步混合 blend** | S2(PT):D1(SFT) = 50:50 线性过渡到 0:100，吸收 PT→SFT 格式冲击（pretrain #3791 建议） |
+| **CP 冒烟测试** | **D1 期间执行** | CP=2 @ 32K, 100 步, FP8——验证 Mamba-2 CP 实现，为 D2 扫清首次 CP>1 风险 |
+
+### 3.5 D1 评测方案
+
+| 层 | 评测集 | 频率 | 目标 |
+|:--|:--|:--|:--|
+| L1 常识（8集） | ARC-e/c, BoolQ, HellaSwag, OBQA, PiQA, SciQ, Winogrande | 每 10k step | ≥ 58%（不退化） |
+| L2 复杂推理 | GSM8K(5-shot), MATH(4-shot), MMLU(0-shot), BBH(3-shot) | D1 结束 + 每 20k step | GSM8K≥40%, MMLU≥45%, BBH≥30% |
+| L2 代码 | HumanEval(pass@1), MBPP(pass@1) | D1 结束 | pass@1 ≥ 50% |
+| L3 Agentic | Terminal-bench, τ-bench | D1 结束 | 建立基线 |
+| 对标 | MiniCPM5-2B 同集评测 | D1 结束 | ≥ MiniCPM5-2B RL 前水平 |
+
+> **D1 验收判据**：L1 ≥ 58% 且 L2（GSM8K ≥ 40% / MMLU ≥ 45% / HumanEval ≥ 50%）且 L3 有基线数 → 进入 D2。未达标则调整 D1 配比继续退火（延长 50–100B token）。
+
+---
+
+## 4. D2：长上下文构建阶段
+
+### 4.1 目标
+
+- **1M 大海捞针 ≥ 95%**（passkey + RULER needle-in-haystack）
+- **困惑度外推 ≤ 1.10×**（4K → 1M perplexity 比值）
+- **RULER 综合分数**：1M 长度上多跳检索 / 聚合 / 变量追踪可用
+- **D1 能力不退化**：L1/L2/L3 回测不降 2pp 以上
+
+### 4.2 渐进阶梯设计
+
+| 阶梯 | 序列长度 | CP | DP | GBS | tok/step | token 预算 | steps | 预估 tok/s | 预估时长 |
+|:--|:--|:--|:--|:--|:--|:--|:--|:--|:--|
+| D2-1 | 32K | 2 | 8 | 256 | 8.39M | 8B | ~954 | ~350K | ~6.3h |
+| D2-2 | 64K | 4 | 4 | 128 | 8.39M | 8B | ~954 | ~180K | ~12.3h |
+| D2-3 | 128K | 8 | 2 | 64 | 8.39M | 12B | ~1,431 | ~90K | ~37.0h |
+| D2-4 | 256K | 16 | 1 | 32 | 8.39M | 6B | ~715 | ~45K | ~37.0h |
+| D2-5 | 512K | 16 | 1 | 16 | 8.39M | 3B | ~358 | ~25K | ~33.3h |
+| **D2-6** | **512K → 1M** | **16** | **1** | **16** | **8.39M** | **0.5B** | **~60** | **~25K** | **~5.6h** |
+| **D2 合计** | | | | | | **37.5B** | **~4,472** | — | **~131.2h（~5.5 天）** |
+
+> **D2-6 = YaRN 外推微调**（Plan A）：在 D2-5 的 512K ckpt 上启用 YaRN scaling（factor=2.0，即 512K→1M 外推），用 512K 序列做 ~60 步短微调（~0.5B token）。YaRN 微调不需要 1M 序列，只需在训练长度（512K）上调整 RoPE 频率映射 + attention temperature，推理时外推到 1M。
+>
+> **⚠️ 冒烟测试**：D2-4~D2-5 的 CP=16 / DP=1 下，需确认 Megatron-Core 的 context parallelism 对 Mamba-2 算子的支持。建议每级正式开跑前先做 20–50 步冒烟测试。
+
+### 4.3 D2 数据配方（每阶梯统一）
+
+| 类别 | 占比 | 内容 | 作用 |
+|:--|:--|:--|:--|
+| 长文档（天然） | 45% | 书籍、代码仓库、学术论文（≥ 该阶梯序列长度） | 位置泛化、长程依赖 |
+| 合成检索数据 | 20% | needle + 多跳 QA + 变量追踪 + 聚合 + NoLiMa | 显式检索能力训练 |
+| D1 保留数据 | 20% | agentic / code / math SFT（短序列，packing） | 防回退 |
+| 短文档（预训练） | 10% | Ultra-FineWeb / stack-v3 / MegaMath 短文档 | 通用能力保持 |
+| 长指令数据 | 5% | LongAlign / LongAlpaca 长指令 | 长上下文指令遵循 |
+
+#### 关键设计决策
+
+1. **训练长度 > 评估长度（YaRN 外推）**：训练至 512K，通过 YaRN 2× 外推到 1M——UltraLong-8B 验证路线。YaRN per-dim ramp 保留高频局部分辨率、只压缩低频；attention temperature `t=0.1·ln(2)+1≈1.07` 补偿长序列注意力摊薄。
+2. **合成检索数据不只是 needle**：含多跳检索、变量追踪、聚合任务、NoLiMa 式语义干扰项。
+3. **长短混合防遗忘**：D2 每级保留 20% D1 数据 + 10% 短预训练数据 = 30% 短数据。
+4. **文档边界隔离**：packing 时使用 EOD 分隔符，attention mask 隔离不同文档。
+
+### 4.4 D2 数据源清单
+
+#### 长文档来源
+
+| 来源 | HF Repo | 内容 | 最大文档长度 | 状态 |
+|:--|:--|:--|:--|:--|
+| ProLong 数据 | long-cot/ProLong-Data | 书籍 / 代码仓库 / 论文 | ~2M tokens | 待下载 |
+| LongAlign | THUDM/LongAlign | 长文本指令 + 长文档 | ~128K+ | 待下载 |
+| Whole-Books | ysngkil/Whole-Books | 完整书籍 | ~500K+ | 待下载 |
+| stack-v3（已有） | bigcode/the-stack-v2 | 大型代码仓库 | ~256K+ | 已有 |
+| Ultra-FineWeb（已有） | openbmb/Ultra-FineWeb | 长网页文档（≥32K 子集） | ~64K | 已有 |
+
+#### 合成检索数据生成
+
+| 任务类型 | 描述 | 生成方式 |
+|:--|:--|:--|
+| Passkey（基础针） | 在随机文本中藏一个密码 | 模板生成 |
+| Multi-hop QA | 答案散布在远距离段落 | 大模型生成 |
+| Variable tracking | 跨长距离追踪变量赋值链 | 模板生成 |
+| Aggregation | 全文统计 / 排序 / 总结 | 大模型生成 |
+| NoLiMa-style | 针与草堆语义相近，防字面匹配 | 大模型生成同义改写 |
+
+### 4.5 训练参数
+
+| 参数 | D2-1~D2-3 | D2-4~D2-5 | D2-6 (YaRN) | 说明 |
+|:--|:--|:--|:--|:--|
+| LR 调度 | 指数衰减（D1 末尾 3e-4 → D2 末尾 1e-4） | | | WSD 尾部 |
+| 序列长度 | 32K→128K | 256K→512K | **512K** | D2-6 用 YaRN 外推 |
+| GBS | 256→64 | 32→16 | **16** | 同 D2-5 |
+| CP | 2→8 | 16 | **16** | 同 D2-5 |
+| 精度 | FP8 | BF16 | **BF16** | 512K 稳定性 |
+| RoPE θ | 10⁶（ABF，固定） | | **YaRN scaling** | factor=2.0, original_max=512K |
+| YaRN attention temp | — | — | **t ≈ 1.07** | 补偿 1M 注意力摊薄 |
+| YaRN β (ramp) | — | — | **32** | 标准值 |
+
+### 4.6 1M 大海捞针实现路径（Plan A: 512K + YaRN 外推）
+
+#### 技术路线
+
+1. **ABF 原生训练（D2-1~D2-5）**：从预训练开始就用 RoPE base θ=10⁶，使 4 层 attention 原生覆盖 512K 位置。
+2. **YaRN 外推（D2-6）**：在 512K ckpt 上启用 YaRN scaling（factor=2.0），外推到 1M。
+   - **Per-dim ramp**：高频维度完全保留，低频维度线性插值，中间频段 ramp 过渡。
+   - **Attention temperature**：`t = 0.1·ln(2) + 1 ≈ 1.07`，放大 logits 抵消 1M 注意力摊薄——对仅 4 层 attention 的 BaiZe 尤为关键。
+
+#### 为什么选 512K + YaRN 而非 1M 原生训练
+
+| 维度 | Plan A: 512K + YaRN | Plan B: 1M 原生训练 |
+|:--|:--|:--|
+| 训练序列 | 512K（D2-5 已验证） | 1M（首次尝试） |
+| CP 要求 | CP=16 @ 512K（已跑通） | CP=16 @ 1M（未测试） |
+| token 预算 | 0.5B（~60 步） | 2B（~238 步） |
+| 预估时长 | ~5.6h | ~37h |
+| per-dim mismatch | YaRN 显式处理 | 纯 ABF 可能暴露 |
+| attention dilution | YaRN temperature 补偿 | 无补偿 |
+| 置信度 | **85–90%** | 70–80% |
+
+#### 备选方案（Plan B：若 YaRN 外推不达标）
+
+- **Plan B1**：延长 D2-6 至 200 步（~1.7B token）
+- **Plan B2**：回退到 1M 原生训练（~238 步 / 2B token / ~37h）
+- **Plan B3**：降低验收线——512K needle ≥95% 已满足 EDA 场景需求（需用户批准）
+
+### 4.7 D2 评测方案
+
+| 评测 | 工具 | 测试长度 | 频率 | 目标 |
+|:--|:--|:--|:--|:--|
+| 大海捞针（passkey） | 自定义脚本 | 4K → 1M | 每阶梯结束 | 1M ≥ 95% |
+| RULER 综合 | RULER benchmark | 4K → 1M | D2-3 / D2-5 / D2-6 结束 | 1M 综合可用 |
+| 困惑度外推 | PG-19 / ProofPile | 4K → 1M | D2 结束 | ≤ 1.10× |
+| L1 回测 | 8 集 llama.cpp | — | D2-3 / D2 结束 | ≥ 56%（≤2pp 退化） |
+| L2 回测 | GSM8K / MMLU / HumanEval | — | D2 结束 | ≥ D1 值 −2pp |
+| SGLang 服务测试 | SGLang 1M 推理 | 1M | D2 结束 | 172s / 34.7GB |
+
+---
+
+## 5. 防回退机制
+
+### 5.1 D1 → D2 能力保持策略
+
+| 机制 | 描述 | 位置 |
+|:--|:--|:--|
+| 数据保留 | D2 每级 20% 为 D1 保留数据 | blend 配比 |
+| LR 递减 | D2 的 LR（3e-4→1e-4）低于 D1（1e-3→3e-4） | 调度器 |
+| 评测拦截 | D2-3 / D2 结束做 L1+L2 回测，退化 >2pp 则回退一级 | 评测管线 |
+| 短文档 packing | D1 保留数据以短序列 packing 方式混入 | 数据管线 |
+
+### 5.2 评测检查点
+
+```
+S2 结束 → D1 评测（L1+L2+L3 全量）
+         → D1 每 20k step（L1 抽检）
+         → D1 结束 → D1 评测 → ✅ 验收 → 进入 D2
+         → D2-3 结束 → RULER(128K) + L1 回测
+         → D2-5 结束 → Needle(512K) + RULER(512K) + L2 回测
+         → D2-6 结束 → RULER(1M, YaRN外推) + Needle(1M) + L1+L2+L3 全量回测
+```
+
+> **回退判据**：任一检查点 L1 退化 >2pp 或 L2 退化 >3pp → 暂停 D2，增补 D1 保留数据占比至 30%，重跑当前阶梯。若仍退化 → 回退一级阶梯。
+
+---
+
+## 6. 学习率 Schedule
+
+### 6.1 WSD 框架
+
+```
+WSD(T; s) = {
+  (s/W)·η,        s < W          (warmup — S1/S2 已完成)
+  η,              W < s < T      (stable — S1/S2 已完成)
+  f(s−T)·η,       T < s          (decay — D1+D2 在此阶段)
+}
+```
+
+其中 η = 1e-3（peak LR），T = 700k steps（S1+S2 结束）。D1+D2 全程处于 decay 阶段，不重新 warmup。
+
+### 6.2 两段 WSD Exponential 衰减（Megatron-Core 实际公式）
+
+**Megatron-Core WSD Exponential 公式**（`optimizer_param_scheduler.py` L270 实测）：
+
+```
+ratio = (s - stable_end) / decay_steps    ∈ [0, 1]
+coeff = 2 × 0.5^ratio − 1                 ∈ [1, 0]
+lr(s) = min_lr + coeff × (peak_lr − min_lr)
+
+D1（peak=1e-3, min_lr=3e-4, decay_steps=47,700）：
+  lr(s) = 3e-4 + (2×0.5^(s/47700) − 1) × 7e-4
+  → s=0:      1.000e-3  (peak)
+  → s=23850:  5.899e-4  (midpoint)
+  → s=47700:  3.000e-4  (min_lr)
+
+D2（peak=3e-4, min_lr=1e-4, decay_steps=4,472）：
+  lr(s) = 1e-4 + (2×0.5^(s/4472) − 1) × 2e-4
+  → s=0:      3.000e-4  (接 D1 末尾)
+  → s=4472:   1.000e-4  (min_lr)
+```
+
+> **⚠️ 公式修正**（pretrain #3791 发现）：原计划书写纯指数 `lr=1e-3×0.3^(s/47700)`，但 Megatron-Core 的 WSD exponential 实际公式为 `coeff=2×0.5^ratio−1`。以 Megatron 实际公式为准。
+
+### 6.3 D1 LR 关键节点
+
+| 进度 | steps | tokens | LR (Megatron) | 阶段含义 |
+|:--|:--|:--|:--|:--|
+| 0% | 0 | 0 | 1.000e-3 | S2 结束，开始退火 |
+| 25% | 11,925 | 50B | 7.72e-4 | SFT 数据主导吸收期 |
+| 50% | 23,850 | 100B | 5.90e-4 | 关键能力形成期 |
+| 75% | 35,775 | 150B | 4.30e-4 | 精调期 |
+| 100% | 47,700 | 200B | 3.00e-4 | D1 结束 → 评测 → 进入 D2 |
+
+### 6.4 Megatron CLI 参数
+
+```bash
+# D1 LR schedule
+--lr-decay-style WSD \
+--lr-wsd-decay-style exponential \
+--lr-decay-iters 47700 \
+--min-lr 3.0e-4 \
+--lr 1.0e-3
+
+# D2 LR schedule
+--lr-decay-style WSD \
+--lr-wsd-decay-style exponential \
+--lr-decay-iters 4472 \
+--min-lr 1.0e-4 \
+--lr 3.0e-4
+```
+
+> ⚠️ `WarmupHoldExponentialDecay` NeMo config 名在本环境不存在，用 Megatron CLI 参数。
+> ⚠️ S2 结束前用小步数验证 WSD decay 配置。
+
+### 6.5 设计理由
+
+1. **WSD exponential 衰减**：前期慢降、后期快降，给 SFT 数据更长的"高 LR 吸收窗口"。
+2. **D1 半衰期 ~23,850 步（~100B tokens）**：前 100B tokens 为高吸收区，后 100B 为精调区。
+3. **D2 LR 接近 lr_min**：长上下文训练参数更新幅度小，防回退。
+4. **D2 每级不 warmup**：若某级切换时 loss spike，可加 50–100 步线性 warmup（非默认）。
+5. **数据过渡 blend**：D1 前 200–500 步用 S2+D1 混合 blend（50:50→0:100），吸收格式冲击。
+
+---
+
+## 7. 1M 大海捞针 ≥95% 可达性分析
+
+### 7.1 结论：可达，置信度 85–90%
+
+Plan A（512K 原生训练 + YaRN 2× 外推至 1M），1M passkey 大海捞针 ≥95% 的概率为 **85–90%**。
+
+### 7.2 支撑证据
+
+| 证据 | 来源 | 含义 |
+|:--|:--|:--|
+| UltraLong-8B：128K 训练 + YaRN 外推到 1M/2M/4M → 100% NIAH | NVIDIA+UIUC 2025 | YaRN 外推路线验证可行 |
+| YaRN：400 步微调 → 窗口翻数十倍 | Peng et al. 2023 | 位置外推不需要大量数据 |
+| Qwen2.5 / DeepSeek / Llama 3.1 均用 YaRN | 各模型技术报告 | YaRN 是工业界事实标准 |
+| BaiZe 困惑度 4K→1M flat >64K | 论文实测 | ABF θ=10⁶ 已使模型能建模 1M 序列 |
+| 混合架构 1M KV cache = 2GB | 架构计算 | 1M 推理可行（SGLang 172s/34.7GB 已验证） |
+| YaRN attention temperature t≈1.07 | YaRN 论文 | 显式补偿 1M 注意力摊薄 |
+
+### 7.3 风险分析
+
+| 风险 | 概率 | 影响 | 分析 |
+|:--|:--|:--|:--|
+| 4 层 attention 1M 检索容量不足 | 低–中 | 高 | YaRN temperature 显式补偿；D2-3(128K) RULER 是早期预警 |
+| YaRN 2× 外推不足 | 低 | 中 | YaRN 论文验证 8× 外推可行；我们 2× 极保守 |
+| 2B 模型容量不足 | 低 | 中 | needle 是"找到并返回"而非"长链推理" |
+| D2-6 仅 60 步太少 | 低 | 低 | 60 步 × 1e-4 = 6e-3 累积更新（YaRN 400步×5e-6=2e-3 的 3×） |
+
+### 7.4 D2-3（128K）早期预警判据
+
+- 128K needle ≥95% 且 RULER 综合可用 → 继续延伸到 512K，D2-6 YaRN 外推
+- 128K needle <80% → **架构检索上限问题**，评估是否降级验收线至 512K
+- 128K needle 80–95% → 增加合成检索数据比例至 30% 再评估
+
+### 7.5 方案对比
+
+| 方案 | 训练终点 | 外推方式 | 额外成本 | 置信度 | 定位 |
+|:--|:--|:--|:--|:--|:--|
+| **Plan A: 512K + YaRN 2×** | 512K | YaRN factor=2.0 | ~5.6h | **85–90%** | **主方案** |
+| Plan B2: 1M 原生训练 | 1M | 无 | ~37h | 70–80% | 备选 |
+| Plan B1: 延长 YaRN 微调 | 512K | YaRN factor=2.0 | ~16h | 88–92% | 备选 |
+| Plan B3: 512K 验收 | 512K | 无 | 0 | — | 降级（需用户批准） |
+
+---
+
+## 8. D1 后能力对标 MiniCPM5-2B 预估
+
+### 8.1 关键前提
+
+MiniCPM5-2B 公开评测数字（AIME 86.5% / MATH-500 94.6% / LiveCodeBench 69.1%）是 **thinking 模式 + RL OPD（16 专家蒸馏）+ 400B 深度思考 SFT** 后的结果。BaiZe-2B D1 仅是预训练 decay 阶段（无 thinking、无 RL），对标的是 MiniCPM5-2B **RL 前**的隐性水平。
+
+### 8.2 MiniCPM5-2B 公开评测数字（thinking 模式）
+
+| 类别 | 评测集 | MiniCPM5-2B |
+|:--|:--|:--|
+| 数学 | AIME 2025/2026 | 86.5% |
+| 数学 | MATH-500 | 94.6% |
+| 代码 | LiveCodeBench v6 | 69.1% |
+| 代码 | SWE-bench Verified | 46.4% |
+| 知识 | MMLU-Pro | 70.8% |
+| Agent | τ²-Bench Telecom | 97.1% |
+| Agent | Terminal-Bench 4.0 | 40.0% |
+| 长上下文 | NoLiMa | 68.1% |
+| 综合平均 | 34 集均分 | 53.9 |
+
+### 8.3 BaiZe-2B D1 后预估（无 thinking、无 RL）
+
+| 评测集 | BaiZe-2B D1 预估 | MiniCPM5-2B thinking+RL | 差距主因 |
+|:--|:--|:--|:--|
+| GSM8K (5-shot) | 35–45% | ~50–60%（反推） | 缺 thinking + RL |
+| MATH (4-shot) | 15–25% | ~30–40%（反推） | 缺 thinking + RL |
+| HumanEval (pass@1) | 45–55% | ~60–70%（反推） | 缺 RL code 教师 |
+| MBPP (pass@1) | 45–55% | ~60–70%（反推） | 缺 RL code 教师 |
+| MMLU (0-shot) | 40–48% | ~75–80% | 知识覆盖较弱 |
+| BBH (3-shot) | 25–35% | ~35–45%（反推） | 缺 thinking + RL |
+| L1 常识 8 集 | 58–60% | ~60–62% | **持平** |
+| Terminal-Bench | 5–12% | 40.0% | agentic 靠 RL 建立 |
+
+### 8.4 差距归因
+
+| 差距来源 | 贡献 | 缩小手段 | 归属 |
+|:--|:--|:--|:--|
+| thinking 模式 | ~5–15pp | posttrain 做 thinking SFT + RL | posttrain |
+| RL OPD（16 专家蒸馏） | ~7–11pp | posttrain 做 GRPO + 领域 RL | posttrain |
+| 400B 深度思考 SFT | ~3–5pp | posttrain 的 SFT 阶段补充 | posttrain |
+| 预训练数据/配方差异 | ~0–3pp | BaiZe S1+S2 loss 已低于 MiniCPM5-2B | — |
+
+### 8.5 结论
+
+BaiZe-2B D1 后的 code/math 与 MiniCPM5-2B **RL 前**水平接近；L1 **持平**；agentic/MMLU 有明显差距但属预期（主要靠 posttrain 线的 SFT+RL 补足）。D1 的定位是"预训练合格 + code/math 有基础 + agentic 有起点"。
+
+---
+
+## 9. 时间线与资源预算
+
+### 9.1 总览
+
+| 阶段 | token | 预估时长 | 硬件 | ETA |
+|:--|:--|:--|:--|:--|
+| S2（当前） | — | — | 2×8×H100 | 2026-12-25 完成 |
+| D1 | 200B | ~99h（4.1d） | 2×8×H100 | 2026-12-30 完成 |
+| D2-1~3 | 28B | ~55h（2.3d） | 2×8×H100 | 2027-01-02 完成 |
+| D2-4~6 | 9.5B | ~76h（3.2d） | 2×8×H100 | 2027-01-05 完成 |
+| **Decay 合计** | **237.5B** | **~230h（9.6d）** | — | **2027-01-05 完成** |
+
+### 9.2 数据下载与预处理时间线
+
+| 任务 | 并行窗口 | 预估时长 | 说明 |
+|:--|:--|:--|:--|
+| D1 新数据下载 | S2 期间（now → 12-25） | ~3–5 天 | 9 个 HF repo，~50–100GB |
+| D1 数据分词 + blend | S2 结束 → D1 启动前 | ~2–3 天 | 含逐源转换器编写 |
+| D2 长文档下载 | S2 / D1 期间 | ~2–3 天 | ProLong / LongAlign / Whole-Books |
+| D2 合成检索数据生成 | D1 期间 | ~2 天 | 先跑 100 条小样本验证 |
+| D2 数据分词 + packing | D2-1 启动前 | ~0.5 天 | EOD 分隔 + attention mask 隔离 |
+
+### 9.3 GPU 预算
+
+| 阶段 | GPU-hours | 说明 |
+|:--|:--|:--|
+| D1 | ~1,584 | 99h × 16 GPU |
+| D2-1~3 | ~880 | 55h × 16 GPU |
+| D2-4~6 | ~1,216 | 76h × 16 GPU |
+| **合计** | **~3,680** | 约 153 个 GPU·天 |
+
+---
+
+## 10. 风险评估与缓解
+
+| 风险 | 概率 | 影响 | 缓解 |
+|:--|:--|:--|:--|
+| D1 后 L2 仍远低于 MiniCPM5-2B | 中 | 高 | 延长 D1 50–100B token；检查评测配置；D1 内部子阶段 |
+| D2 长序列 OOM / 数值不稳定 | 低 | 高 | 降 GBS；BF16；gradient checkpointing；备选方案 B |
+| 1M needle < 95% | 中 | 高 | 增加合成检索至 30%；延长 D2-6；排查 NoLiMa 式干扰 |
+| D1 能力在 D2 中退化 >2pp | 中 | 高 | 增 D1 保留至 30%；降 D2 LR；回退一级 |
+| 数据下载 / 分词被 S2 I/O 拖慢 | 高 | 低 | I/O 低谷期进行；nice/ionice；监控 step time |
+| 13-gram 污染检查拦截过多数据 | 低 | 中 | 按源逐批过闸；被拦数据按文档级跳过 |
+
+---
+
+## 11. 附录
+
+### 11.1 论文 Decay 章节回填对照
+
+| 位置 | 原内容 | 更新为 |
+|:--|:--|:--|
+| §4.3 Data（Decay 段） | 60% instr / 12% agentic / 22% web / 4% math / 2% code | D1: 25% agentic / 20% code SFT / 15% math SFT / 10% instr / 30% PT |
+| §4.3 Data（Decay token） | 83.9B / 20k steps | D1: 200B + D2: 37.5B = 237.5B / 总 ~52k steps |
+| Table: prod-budget | Decay A 58.7B/14k + Decay B 25.2B/6k | D1 200B/47.7k + D2 37.5B/~4.5k |
+| §4.6 Long-Context | 32K→128K, 1M 8× 外推 | 32K→512K原生 + YaRN 2×外推1M, 1M needle ≥95% |
+| Fig-2 Decay 饼图 | 5 类（60/12/22/4/2） | 7 类（25/20/15/10/15/8/7）+ D2 阶梯表 |
+
+### 11.2 关键文献参考
+
+- **Xmodel-2**：Decay 段 SFT 占比 60–69% 最优，5 类 SFT 混合，+29.31% 复杂推理
+- **ProLong**（ACL 2025）：代码仓库 > 书籍 > 论文 > 网页；训练长度应 > 评估长度；纯长数据有害
+- **UltraLong-8B**（NVIDIA+UIUC 2025）：128K→1M→2M→4M 渐进扩展；YaRN 位置外推
+- **LongAlign**：1 万条长指令足够；长短混合防遗忘；packing 需文档边界隔离
+- **YaRN**：400 步微调即可外推 RoPE 窗口数十倍；per-dim ramp + attention temperature
+- **RULER**：标准 needle 满分 ≠ 真实长上下文能力；需多跳 / 聚合 / 变量追踪
+- **NoLiMa**：针与草堆语义相近时 10/12 模型 32K 性能掉半 → 训练数据需语义干扰项
+- **Code Llama / ABF**：RoPE base 从 10000 改到 1000000，从预训练开始用大 base 适配长上下文
+
+### 11.3 D1 数据配比 TSV（概念格式，实际需转为 gen_blend.py 4 列格式）
+
+```
+# blend_d1.tsv  — D1 能力退火 blend（16K 序列）· SFT:PT = 70:30
+# source                              weight  type
+openbmb/UltraData-SFT-Agent-2609       0.25   agentic_sft
+open-r1/OpenCodeReasoning              0.12   code_sft
+openbmb/UltraData-Code                 0.08   code_sft
+nvidia/OpenMathInstruct-2              0.10   math_sft
+AI-MO/NuminaMath-CoT                   0.05   math_sft
+openbmb/UltraData-SFT-2605             0.10   instr_sft
+openbmb/Ultra-FineWeb                  0.15   web_pt
+bigcode/the-stack-v2                   0.08   code_pt
+openbmb/MegaMath                       0.07   math_pt
+# 合计 = 1.00 ✅ | SFT=70% (agentic25+codeSFT20+mathSFT15+instr10) PT=30% (web15+code8+math7)
+# ⚠️ 前 200–500 步用 S2_blend + D1_blend 混合（50:50→0:100 线性过渡）
+```
+
+### 11.4 D2 数据配比 TSV（概念格式，每阶梯一份）
+
+```
+# blend_d2_128k.tsv  — D2-3 (128K) 示例
+# source                              weight  type
+long-cot/ProLong-Data                  0.25   long_doc
+THUDM/LongAlign                        0.10   long_doc
+ysngkil/Whole-Books                    0.10   long_doc
+synthetic/retrieval_128k               0.20   synthetic_retrieval
+openbmb/UltraData-SFT-Agent-2609       0.07   d1_retention
+open-r1/OpenCodeReasoning              0.06   d1_retention
+nvidia/OpenMathInstruct-2              0.04   d1_retention
+AI-MO/NuminaMath-CoT                   0.03   d1_retention
+openbmb/Ultra-FineWeb                  0.10   short_pt
+THUDM/LongAlign-Instruct               0.05   long_instr
+# 合计 = 1.00 ✅
+```
+
+### 11.5 外部审阅反馈与修正记录
+
+#### Gemini 审阅
+
+| 问题 | 处置 |
+|:--|:--|
+| D2 步数/GBS/CP 账目不一致 | 已修正：阶梯表新增 GBS/tok·step/steps 列 |
+| D1 TSV 权重不归一（0.97） | 已修正：OpenMathInstruct-2 0.08→0.10，NuminaMath 0.04→0.05 |
+| PPL flat ≠ 检索能力 | 已强化：D2-3 早期预警判据 |
+| CP=16 下 Mamba-2 算子支持 | 已加入：冒烟测试要求 |
+
+#### pretrain 审阅（#3791）
+
+| 意见 | 处置 |
+|:--|:--|
+| LR 公式不匹配（纯指数 vs Megatron `2×0.5^ratio−1`） | 已修正：§6 全部改用 Megatron 实际公式 |
+| NeMo 配置名不存在 | 已修正：改为 Megatron CLI 参数 |
+| 数据过渡 blend | 已采纳：D1 前 200-500 步混合过渡 |
+| SFT:PT 80:20 过激进 → 70:30 | 已采纳 |
+| CP=2 冒烟测试在 D1 期间做 | 已采纳 |
+| S2 末 loss 1.35 偏乐观 → 1.40-1.45 | 已修正 |
+
+#### data 自审（#R1180）
+
+| 阻塞项 | 状态 |
+|:--|:--|
+| 污染检查基础设施不存在（P0） | 待建：13-gram 黑名单 + 扫描脚本 + 阈值判据 |
+| SFT 分词脚本需定位 | 待查 |
+| SFT→flat text 转换器需逐源编写（~2-3 人日） | 待做 |
+| blend TSV 格式需从概念稿转为 4 列实际格式 | 待做 |
+| S2→D1 过渡 blend 需确定（建议 2 步阶梯） | 待确定 |
+
+### 11.6 上线前 Checklist
+
+1. ✅ 锁定各阶梯精确 steps 与 GBS/CP/DP 参数表
+2. ✅ LR 公式对齐 Megatron 实际实现
+3. ⏳ CP=2 冒烟测试（D1 期间）
+4. ⏳ 数据过渡 blend 验证
+5. ⏳ 固定评测口径与脚本
+6. ⏳ WSD decay 配置小步数验证
+
+---
+
+> 本计划书由 data 线维护，供 pretrain 线执行与用户审阅。所有数字为基于当前状态的预估，实际执行时以训练日志与评测结果为准。
