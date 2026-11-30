@@ -3523,3 +3523,41 @@ WAITING: 0 · DEBT: 0 (r1788 teeth-guard 监控轮 cycle6 round2 TrMatchHelper-0
 ### r1807 / r1808 DEDUP 轮7/轮6 verbose 流水（自 MEMORY 释体积搬迁, 2026-11-30 r1862）
 - r1808 DEDUP case级去重裁决轮7 裁决3对D-D SAME_TRACE_SUBTASK全SUBTASK_KEEP: Pair98 CellFamilyMatch/NetTypoScanReport 同session focjw e0039602 verilog_lib_trans_v2.2族类匹配算法family_map+pair_report vs undeclared-net静态扫描三分类net_typo_report·Pair124 2StepOCChainAnalyze/TwoStepOcNetlistAudit 同session 5i5bo zqzhan链路stage结构还原+stimulus/measure统计11键 vs delay-cell binary-weighted cap+HT/LT码审计6键组·Pair125 SdfMissingDiagProduce/VsimSdfFailDiagnoseProduce 同session q6c1s sijialv 2-run root-cause证据提取14键unbound pin/symbol/instance/scope vs 3+run outcome分类+manual_override+runtime_suspect verdict; 3对check_jaccard 0.093/0.126/0.133+check_same_sha=0+hidden B各异B-only token不相交; 6 case加subtask_id+sibling_cases metadata-only·test/prompt sha全UNCHANGED·build_jsonl D 663case 6case仍IN active·剩6对SAME_TRACE_SUBTASK); DEDUP: D total=27 · done=21 · RETIRE_ONE=6 · SUBTASK_KEEP=15 · KEEP_BOTH=0; LIVE-NL: D review=568/568 · REQ=2(done2) · OPT=0 · NA=562 · PREEXISTING=4 · L2.live 9 不变. 原文见 daily_D_2026-11-30_r1808.md
 - r1807 DEDUP case级去重裁决轮6 裁决vf998 session三角3对D-D SAME_TRACE_SUBTASK全SUBTASK_KEEP——Pair224(line225) CrackMonAnadigSwitchVerify-001/VintReadSelGateVerify-001, Pair250(line251) VintReadSelGateVerify-001/WckOscFooterRatioVerify-001, Pair258(line259) CrackMonAnadigSwitchVerify-001/WckOscFooterRatioVerify-001; 3 case同trace(daiweilu@hfeg0pgn145 session vf998, LPDDR5 DDGOA V0_WOWTOP网表多testmode验证)不同sister-turn子任务:CrackMon=U#48验证cm0_ts_CrackMonEn(SealRingDetIP 1-bit互补dual-enable analog/digital path switch,交付verify_crackmon_anadig_switch.py+10键report,19断言验互补inv使能链+analog/digital mux+mx2Lx1 variant);VintRead=U#81验证cm0_ts_VintReadSel(CoreParamSel_DLDO AND-gate选通fuse组到MRR122回读,交付.py+7键report,23断言验AND-gate+MRR122 readout+MRW122 group select);WckOsc=U#149验证cm1_id_SCmosDataWCKOSCFooter(SCmosAllWckOsc控制链+SCmosWCKOSC footer管子A/B分组width-weighted ratio 100%/50%,交付verify_footer_ratio_decode.py+6键report,22断言验inv/nand2/inv控制链+ntn_m管子分组+//W=N累加+MN27排除); 3对check_jaccard 0.218/0.155/0.115(共享zip/py_compile/JSON/anti-hardcode/3-seed通用脚手架但域断言不相交)+check_same_sha=0+hidden B各异(B-only token Tmon*/SealRing vs MdCP*/MRR122 vs Vblt*/DivFooter完全不相交)+prompt_jaccard 0.020/0.007/0.000; 3 case metadata.sister_turn已记载structural_orthogonality+non_reusable_assertions互证非复用; 3对均SUBTASK_KEEP, 3 case metadata加subtask_id+sibling_cases(三角互列), test/prompt sha edit前后3 case全UNCHANGED(sha16比对MATCH), build_jsonl D 663case 3case全IN status=active, 追加case_dedup_verdict_D.tsv 3行(pair_idx224/250/258), 剩9对SAME_TRACE_SUBTASK, 纯静态未用.75未触发live_eval_changes.tsv. 原文见 daily_D_2026-11-30_r1807.md
+
+## 归档批次 r1870-释体积（2026-11-30 r1870 轮搬迁）
+
+以下 r1833-r1868 共 ~33 轮 teeth-guard 监控轮 static spot-check 流水原文指针自 MEMORY 搬迁至此（cycle6 round35-round70，9-case 轮换 SramButterfly/IOBufTune/SelFigReport/CosWaveWdf/FullAdderSchemBuild/TrMatchHelper/OpenDmViewsProduce/AeDelCellCurCellProduce/SkillToAether，全 green 无回归·D-pure 池耗尽造题让位），各轮详情见对应 daily_D_2026-11-30_r18{33..68}.md：
+
+> r1868 流水原文见 daily_D_2026-11-30_r1868.md（r1868 teeth-guard static spot-check cycle6 round70 SkillToAether-001 全green无回归·D-pure池耗尽造题让位）
+> r1867 流水原文见 daily_D_2026-11-30_r1867.md（r1867 round69 SelFigReport-001 全green无回归）
+> r1866 流水原文见 daily_D_2026-11-30_r1866.md（r1866 round68 OpenDmViewsProduce-001 全green无回归）
+> r1865 流水原文见 daily_D_2026-11-30_r1865.md（r1865 round67 AeDelCellCurCellProduce-001 全green无回归）
+> r1863 流水原文见 daily_D_2026-11-30_r1863.md（r1863 round65 SramButterfly-001 全green无回归, verbose 详见 daily）
+> r1862 流水原文见 daily_D_2026-11-30_r1862.md（r1862 round64 IOBufTune-001 全green无回归）
+> r1860 流水原文见 daily_D_2026-11-30_r1860.md（r1860 round62 CosWaveWdf-001 全green无回归）
+> r1859 流水原文见 daily_D_2026-11-30_r1859.md（r1859 round61 FullAdderSchemBuild-001 全green无回归）
+> r1858 流水原文见 daily_D_2026-11-30_r1858.md（r1858 round60 TrMatchHelper-001 全green无回归）
+> r1857 流水原文见 daily_D_2026-11-30_r1857.md（r1857 round59 OpenDmViewsProduce-001 全green无回归）
+> r1856 流水原文见 daily_D_2026-11-30_r1856.md（r1856 round58 AeDelCellCurCellProduce-001 全green无回归）
+> r1855 流水原文见 daily_D_2026-11-30_r1855.md（r1855 round57 SkillToAether-001 全green无回归）
+> r1854 流水原文见 daily_D_2026-11-30_r1854.md（r1854 round56 SramButterfly-001 全green无回归）
+> r1853 流水原文见 daily_D_2026-11-30_r1853.md（r1853 round55 IOBufTune-001 全green无回归）
+> r1852 流水原文见 daily_D_2026-11-30_r1852.md（r1852 round54 SelFigReport-001 全green无回归）
+> r1851 流水原文见 daily_D_2026-11-30_r1851.md（r1851 round53 CosWaveWdf-001 全green无回归）
+> r1850 流水原文见 daily_D_2026-11-30_r1850.md（r1850 round52 FullAdderSchemBuild-001 全green无回归）
+> r1849 流水原文见 daily_D_2026-11-30_r1849.md（r1849 round51 TrMatchHelper-001 全green无回归）
+> r1848 流水原文见 daily_D_2026-11-30_r1848.md（r1848 round50 OpenDmViewsProduce-001 全green无回归）
+> r1847 流水原文见 daily_D_2026-11-30_r1847.md（r1847 round49 AeDelCellCurCellProduce-001 全green无回归）
+> r1846 流水原文见 daily_D_2026-11-30_r1846.md（r1846 round48 SkillToAether-001 全green无回归）
+> r1845 流水原文见 daily_D_2026-11-30_r1845.md（r1845 round47 SramButterfly-001 全green无回归）
+> r1844 流水原文见 daily_D_2026-11-30_r1844.md（r1844 round46 IOBufTune-001 全green无回归）
+> r1843 流水原文见 daily_D_2026-11-30_r1843.md（r1843 round45 SelFigReport-001 全green无回归）
+> r1842 流水原文见 daily_D_2026-11-30_r1842.md（r1842 round44 CosWaveWdf-001 全green无回归）
+> r1841 流水原文见 daily_D_2026-11-30_r1841.md（r1841 round43 FullAdderSchemBuild-001 全green无回归）
+> r1840 流水原文见 daily_D_2026-11-30_r1840.md（r1840 round42 TrMatchHelper-001 全green无回归）
+> r1839 流水原文见 daily_D_2026-11-30_r1839.md（r1839 round41 OpenDmViewsProduce-001 全green无回归）
+> r1838 流水原文见 daily_D_2026-11-30_r1838.md（r1838 round40 AeDelCellCurCellProduce-001 全green无回归）
+> r1837 流水原文见 daily_D_2026-11-30_r1837.md（r1837 round39 SkillToAether-001 全green无回归）
+> r1835-r1836 流水原文（r1835 round37 IOBufTune-001 + r1836 round38 SramButterfly-001, 全green无回归）
+> r1834 流水原文见 daily_D_2026-11-30_r1834.md（r1834 round36 SelFigReport-001 全green无回归）
+> r1833 流水原文见 daily_D_2026-11-30_r1833.md（r1833 round36 CosWaveWdf-001 coverage-gap补 全green无回归·9/9 L2.live case本周期内均已spot-check）
