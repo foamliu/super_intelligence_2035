@@ -53,7 +53,8 @@ setup_symlinks() {
 
 tokenize_source() {
     local src_name="$1" prefix="$2"
-    local parquet_dir="$D1_BASE/$src_name/parquet"
+    local parquet_dir="$D1_BASE/$src_name/parquet_clean"
+    [[ -d "$parquet_dir" ]] || parquet_dir="$D1_BASE/$src_name/parquet"
     local out_dir="$OUT_BASE/$src_name"
     local out_prefix="$out_dir/${prefix}_text_document"
     echo "============================================================"
