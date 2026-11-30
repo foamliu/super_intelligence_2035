@@ -1,4 +1,109 @@
 # OPS INBOX — 运维下发命令（外部运维编辑，中继只读）
+<!-- RUN_ID: 305 -->
+## RUN_ID 305 — **harness agent loop 静默诊断（只读 · 2026-11-30 19:2x · 用户令「请 .29 的 ops 中继看看 harness agent loop 怎么了」）**
+
+> **只读**：不 kill / 不重启 / 不改配置 / 不删文件 / 不动别线进程（仅写一个 /tmp 临时脚本）。
+> **背景**：harness 线最后一次提交 `cb1f10f001` @ **2026-11-29 08:58:50**，此后 ~34h 无提交、无心跳；`MEMORY_HARNESS.md` 顶部停在「run2 predict 808/4000 (20.2%) @ 08:52」；run2 eval / run3 / 3-run 汇总仍为占位（`harness_3run_summary.json` 的 `n_runs_for_std=1`）。
+> **本 RUN 回答四问**：① `.29` 上 `baize_harness_loop.sh` 还活着吗（PID/ppid/etime/cwd）？② 若死/空转，死因是什么（命令缺失 / 负载门 / push 失败 / index.lock / NFS D-state / OOM）？③ run2 predict 还在跑吗（8 路 run2 predictions 计数、predict 进程、gw_proxy 9090-9092）？④ 共享仓库是否卡住导致 harness push 失效（HEAD / dirty / ahead-behind / index.lock）？
+> **另**：每台机顺带自证 relay 存活与游标，用于判断是否只有 `.17` 的 relay 在干活。
+
+```bash
+set -u
+echo "[0] exec_host=$(hostname) ip=$(hostname -I 2>/dev/null | tr ' ' '/') date=$(date '+%F %T') who=$(whoami)"
+RUN=/nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run
+R=$RUN/ops
+echo
+echo "== A. 本机 relay 自证 + 游标 =="
+ps -eo pid,ppid,etime,stat,args | grep -E '[o]ps_relay\.sh' | cut -c1-160
+echo "  relay_count=$(pgrep -fc 'ops_relay\.sh' 2>/dev/null || echo 0)"
+for f in /tmp/baize_ops_relay*.log; do [ -f "$f" ] && { echo "  --- $f [$(stat -c '%y %sB' "$f")]"; tail -n 5 "$f" | cut -c1-180; }; done
+for f in .last_run_id .last_run_id.12 .last_run_id.17; do [ -f "$R/$f" ] && echo "  $f=$(cat "$R/$f") mtime=$(stat -c %y "$R/$f" | cut -c1-19)"; done
+grep -o 'RUN_ID: [0-9]*' "$R/inbox.md" 2>/dev/null | head -2
+grep -E '^## RUN_ID ' "$R/outbox.md" 2>/dev/null | head -3
+test -w "$R/outbox.md" && echo "  outbox WRITABLE" || echo "  outbox NOT_WRITABLE"
+echo
+echo "== B. 共享树 harness 证据（三机同 NFS，任意机可跑）=="
+echo "  --- loop 脚本 mtime / 语法 / 关键配置 ---"
+ls -l --time-style=+%F_%T "$RUN/baize_harness_loop.sh" 2>/dev/null
+bash -n "$RUN/baize_harness_loop.sh" 2>/dev/null && echo "  bash -n OK" || echo "  bash -n FAIL"
+grep -n 'HARNESS_LOAD_MAX\|MODEL=\|cline ' "$RUN/baize_harness_loop.sh" 2>/dev/null | head -8 | cut -c1-170
+echo "  --- MEMORY/TASK mtime + WAITING ---"
+ls -l --time-style=+%F_%T "$RUN/MEMORY_HARNESS.md" "$RUN/BAIZE_HARNESS_TASK.md" 2>/dev/null
+grep -n '^WAITING' "$RUN/MEMORY_HARNESS.md" 2>/dev/null | head -2
+echo "  --- run1/run2/run3 predictions 计数（run1 期望 8x500 / run2 看断点）---"
+S=$RUN/harness/swebench_verified_full
+for d in predictions_doubao_pro_run1 predictions_doubao_pro_run2 predictions_doubao_pro_run3 predictions_doubao_pro; do
+  if [ -d "$S/$d" ]; then
+    echo "  [$d] total=$(ls -1 "$S/$d" 2>/dev/null | wc -l)"
+    for h in cline-patched codex opencode claude-code hermes pi deepseek-harness zhulong; do
+      echo "    $h=$(ls -1 "$S/$d" 2>/dev/null | grep -c -- "$h")"
+    done
+  else
+    echo "  [$d] MISSING"
+  fi
+done
+echo "  --- predict progress / 日志 / eval JSON ---"
+ls -l --time-style=+%F_%T "$RUN"/harness/reports/progress_doubao_pro_*.json 2>/dev/null | head -12
+for f in "$RUN"/harness/logs_doubao_pro/*_doubao_pro.log; do [ -f "$f" ] && echo "  $(stat -c '%y %sB' "$f") $(basename "$f")"; done
+ls -l --time-style=+%F_%T "$S"/reports/eval_doubao_pro_*.json 2>/dev/null | head -12
+ls -l --time-style=+%F_%T "$S"/eval_doubao_pro_*.json 2>/dev/null | head -12
+echo "  --- 本线 48h 内改动 TOP10 ---"
+find "$RUN" -maxdepth 2 -type f -mmin -2880 -printf '%TY-%Tm-%Td_%TH:%TM %p\n' 2>/dev/null | sort -r | head -10
+echo
+echo "== C. 共享仓库状态（判断 harness push 是否被卡）=="
+cd /nas_train/app.e0031982/code/super_intelligence_2035 2>/dev/null && {
+  git log -1 --format='  HEAD %h %ad %s' --date=iso
+  echo "  dirty=$(git status --porcelain | wc -l) ahead_behind=$(git rev-list --left-right --count HEAD...origin/main 2>/dev/null)"
+  ls -l --time-style=+%F_%T .git/index.lock .git/gc.log 2>/dev/null || echo "  no index.lock / gc.log"
+  echo "  DSTATE_procs=$(ps -eo stat= | cut -c1 | grep -c D)"
+}
+echo
+echo "== D. .29 专属探测（loop 进程 / 日志 / 资源 / run2 predict 活口）=="
+BODY=/tmp/ops305_29body.sh
+cat > "$BODY" <<'EOS'
+set -u
+R=/nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run
+L=/tmp/baize_harness_loop.log
+echo "  host=$(hostname) date=$(date '+%F %T')"
+pids=$(pgrep -f 'baize_harness_loop.sh' 2>/dev/null | tr '\n' ' ')
+echo "  loop_pids=[$pids] count=$(pgrep -fc 'baize_harness_loop.sh' 2>/dev/null || echo 0)"
+for p in $pids; do echo "    pid=$p ppid=$(ps -o ppid= -p $p 2>/dev/null | tr -d ' ') etime=$(ps -o etime= -p $p 2>/dev/null) stat=$(ps -o stat= -p $p 2>/dev/null) cwd=$(readlink /proc/$p/cwd 2>/dev/null)"; done
+echo "  cline_procs=$(pgrep -fc 'cline ' 2>/dev/null || echo 0)"
+pgrep -af 'cline ' 2>/dev/null | cut -c1-160 | head -5
+ls -l --time-style=+%F_%T /tmp/baize_harness_loop.log* 2>/dev/null
+echo "  --- loop log tail 30 ---"
+tail -n 30 "$L" 2>/dev/null | cut -c1-190
+echo "  --- 关键计数 ---"
+for pat in 'wake up' 'invoking cline' 'cline returned' '无可用 LLM 候选' 'command not found' 'SKIP cline' 'push OK' 'push FAILED' 'rejected' 'load'; do echo "   [$pat]=$(grep -c -- "$pat" "$L" 2>/dev/null || echo 0)"; done
+echo "  --- 最近 5 wake ---"; grep -E 'wake up' "$L" 2>/dev/null | tail -5 | cut -c1-150
+echo "  --- 最近 6 push ---"; grep -E '\[push\]' "$L" 2>/dev/null | tail -6 | cut -c1-150
+if [ -f /tmp/baize_harness_last_push ]; then ts=$(cat /tmp/baize_harness_last_push); echo "  last_push=$(date -d @$ts '+%F %T' 2>/dev/null) age_min=$(( ($(date +%s)-ts)/60 ))"; else echo "  no last_push stamp"; fi
+echo "  --- 报错抽样（末 10 条）---"
+grep -iE 'error|fail|fatal|not found|killed|oom|no space|permission' "$L" 2>/dev/null | tail -10 | cut -c1-180
+echo "  --- 资源 ---"; cat /proc/loadavg; echo "  nproc=$(nproc)"; free -g | awk '/Mem:/{print "  mem_used="$3"G/"$2"G avail="$7"G"}'
+df -h / /nas_train 2>/dev/null | tail -3
+echo "  --- run2 predict 活口 ---"
+pgrep -af 'run_verified_full|launch_doubao_7way|run_single' 2>/dev/null | cut -c1-160 | head -10
+echo "  predict_proc_count=$(pgrep -fc 'run_verified_full|launch_doubao_7way' 2>/dev/null || echo 0)"
+pgrep -af 'gw_proxy' 2>/dev/null | cut -c1-140 | head -5
+for p in 9090 9091 9092; do timeout 5 bash -c "cat < /dev/null > /dev/tcp/127.0.0.1/$p" 2>/dev/null && echo "  gw_proxy:$p OPEN" || echo "  gw_proxy:$p CLOSED"; done
+echo "  --- loop 自动拉起机制 ---"
+crontab -l 2>/dev/null | grep -iE 'harness|ops_relay' | head -6
+systemctl --user list-units --type=service 2>/dev/null | grep -i harness | head -4
+echo "  === 29BODY DONE ==="
+EOS
+IP29=$(hostname -I 2>/dev/null | grep -c '10.239.2.29')
+if [ "$IP29" -gt 0 ]; then
+  echo "  (local on .29)"; bash "$BODY" 2>&1 | cut -c1-200
+else
+  timeout 150 ssh -o BatchMode=yes -o ConnectTimeout=15 -o StrictHostKeyChecking=no app.e0031982@10.239.2.29 'bash -s' < "$BODY" 2>&1 | sed 's/^/  .29| /' | cut -c1-210
+  echo "  .29_ssh_rc=$?"
+fi
+echo
+echo "（只读：未 kill / 未重启 / 未改配置；仅写 /tmp/ops305_29body.sh）"
+echo "=== DONE 305 | $(date '+%F %T') ==="
+```
+
 <!-- RUN_ID: 304 -->
 ## RUN_ID 304 — **中继自检：relay 是否活着 / 303 是否被吃掉（只读 · 1 秒 · 2026-11-29 07:2x）**
 
