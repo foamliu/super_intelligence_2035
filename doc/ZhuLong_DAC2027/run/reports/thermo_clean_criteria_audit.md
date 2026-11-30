@@ -279,7 +279,7 @@ Lite-500 **不是**「早就改完了」（最近 32h 内仍有 1 个 check.py �
 - ✅ 未改题/图/check.py/判分口径；未 `--skip-done`；未复用上轮 status。
 - ✅ 未动 r1~r14 的 status 文件（保留）。
 - ✅ 未改论文宏与已回填的 §6 数字。
-- ⏳ `report_edafb_lite500_thermometer_zh.html` 的 CLEAN/MIXED/VOID 着色按新判据刷新（见 §5.5）。
+- ✅ `report_edafb_lite500_thermometer_zh.html` 的 CLEAN/MIXED/VOID 着色已按新判据刷新（见 §5.5）。
 
 ### 5.5 报告着色刷新
 
