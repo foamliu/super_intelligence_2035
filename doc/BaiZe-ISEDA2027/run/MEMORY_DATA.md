@@ -142,7 +142,8 @@ WAITING: 0
 >   - Magicoder: 2000 docs scanned, 0 hits ✅
 >   - AgentInstruct: 1866 docs scanned (全量), 0 hits ✅
 > - **P1 源下载**：🔄 后台运行中（PID 2228010, nice -n 19）
->   - NuminaMath-CoT (~2.5GB) + OpenMathInstruct-2 train_5M (~6.5GB)
+>   - NuminaMath-CoT: ✅ 下载完成 + 转换完成（859,494 docs → 588 MB parquet, sft2605 kind）+ 污染检查 0 命中 ✅
+>   - OpenMathInstruct-2 train_5M: 🔄 下载中（18%, ETA ~8min）
 > - **S2 训练**：pretrain 只读监控 · iter≈371K+ · step avg10=7.33s ✅ · 0 OOM
 > - **磁盘**：/nas_train 89% / /nas_user 67% (39T avail) / /nas_env 84%
 > - **待确认**：① Magpie-Agent 正确 repo 名 ② NuminaMath-CoT 的 CC-BY-NC-4.0 许可证是否可接受
@@ -150,9 +151,9 @@ WAITING: 0
 
 ```
 PHASE:        D1+D2 数据准备实施
-已完成:       S2 blend切换✅ / S2 OOM方案E✅ / 计划书自审✅ / 黑名单基础+扩展重建✅ / D1源调研9/9✅ / P0源下载3/3✅ / 通用转换器✅ / P0转换+污染检查3/3✅
-当前动作:     P0源转换+污染检查完成 · P1下载后台运行中 → 待P1完成后转换+污染检查
-下一步:       ①P1下载完成后转换+污染检查 ②P0源分词(preprocess_data.py) ③P2源下载(OpenCodeReasoning+AgentTrove) ④确认Magpie-Agent repo名
+已完成:       S2 blend切换✅ / S2 OOM方案E✅ / 计划书自审✅ / 黑名单基础+扩展重建✅ / D1源调研9/9✅ / P0源下载3/3✅ / 通用转换器✅ / P0转换+污染检查3/3✅ / P1-NuminaMath下载+转换+污染检查✅
+当前动作:     P1-NuminaMath完成 · P1-OpenMath下载中(18%) → 待完成后转换+污染检查
+下一步:       ①OpenMath下载完成后转换+污染检查 ②P0+P1源分词(preprocess_data.py) ③P2源下载(OpenCodeReasoning+AgentTrove) ④确认Magpie-Agent repo名
 阻塞:         无
 ERROR_COUNT:  0
 ```
