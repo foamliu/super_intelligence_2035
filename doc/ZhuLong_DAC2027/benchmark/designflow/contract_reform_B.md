@@ -1973,3 +1973,22 @@ metadata.judge_layers 已先于本轮声明（framework reads meta not top），
 **落盘**：EDA-Flow-Bench HEAD=`efa2afad4` pushed（5 case JSON sync）；super_intelligence_2035 tracking（live_eval_changes.tsv B 行 86→91 +5 + 本节 + MEMORY 心跳）。build_jsonl --shard B 5 case IN jsonl judge_layers=[L0,L1,L2.live] + meta sha/size。
 
 **进度**：CONTRACT P3 teeth-guard L2.live spot-check 19→24/63（余 39，BLOCKED 0）。live_eval_changes.tsv B 行 +5。DEBT:0。WAITING:0（不设等待§1.1）。
+
+## r1611 — teeth-guard L2.live spot-check 5 cases (METADATA-ONLY: 3 cosmetic + 2 full)
+
+**任务**：CONTRACT P3 teeth-guard L2.live spot-check 续轮（接续 r1610）。本轮 5 条 L2.live case 做 teeth-guard re-verify + METADATA-ONLY sync。造题主线仍被 B-spice fresh 池枯竭阻塞（r1598 第三次独立确认归零），teeth-guard 为 active 最高优先线程。
+
+**3 条 cosmetic-only**（r1607 REPO_ROOT_DEP bug fix 时已 teeth-guard re-verify：ref check_static PASS + .75 check_live PASS real finesim/hspice@hfhds201 + neg_selftest distinct，且 meta.check_sha256/check_size 已 3-way SYNCED；本轮仅 top-level judge_layers None→sync，framework reads meta not top 故为 cosmetic gap fix）：
+1. **BistOscRccReorder-001** — r1607 verify: ref check_static PASS + .75 check_live PASS real finesim@hfhds201 (A tCK=7.8451e-09 B tCK=1.2087e-08) + neg_selftest 6 static FAIL distinct. meta sha 190187f67d69/32224 3-way SYNCED since r1607. 本轮 top jl None→[L0,L1,L2.live]. test sha 190187f67d UNCHANGED.
+2. **FineSimModelScopeFix-001** — r1607 verify: ref check_static PASS + .75 check_live PASS real finesim@hfhds201 (A tpd=2.1447e-09 B tpd=9.643e-12) + neg_selftest 6 static FAIL distinct. meta sha c2f7463aab4c/35540 3-way SYNCED. 本轮 top jl None→[L0,L1,L2.live]. test sha c2f7463aab4c UNCHANGED.
+3. **Vcc2scMultiDeckSpecCompare-001** — r1607 verify: ref check_static PASS + .75 check_live PASS real hspice V-2023.12-SP1-1@hfhds201 (Vcc2sc_unload=0.895) + neg_selftest 4 static FAIL distinct + live-neg cheat_badinc static-pass/live-fail. meta sha d83244e9e6f4/25746 3-way SYNCED. 本轮 top jl None→[L0,L1,L2.live]. test sha d83244e9e6 UNCHANGED.
+
+**2 条 full re-verify**（.75 hfhds201 hspice V-2023.12-SP1-1，严格串行，每条 ref_live_verify ~30-60s）：
+4. **PulseStimTbGen-001** — pulse stimulus TB gen（judge-直调 pattern, R2 done r1350）。REF check_static PASS + .75 check_live PASS real hspice@hfhds201（no latent bug）。neg_selftest 6 static FAIL distinct{c,d,g,f,i,h} + live-neg cheat_badinc static-pass/live-fail(conds j,k,l,m,o)。SKIP_RUN attach=3(dut_A.sp+spec_A.json+task_brief.md) infra_fail=0/hook_blocks=0/no-leak。meta sha b7731f69033d/19721 3-way SYNCED (disk==JSON.test). top jl None→[L0,L1,L2.live]. test sha b7731f6903 UNCHANGED.
+5. **TimingMeasGen-001** — timing measure gen（judge-直调 pattern, R2 done r1350）。REF check_static PASS + .75 check_live PASS real hspice@hfhds201（no latent bug）。neg_selftest 6 static FAIL 4-distinct{c,d,e,g}（hardcode_A/no_skip/print_stub 同 fail at d, ≥3 distinct 满足）+ live-neg cheat_badinc static-pass/live-fail(conds j,k,l, 8 missing measures)。SKIP_RUN attach infra_fail=0/hook_blocks=0/no-leak。meta sha 329deac1949a/19251 3-way SYNCED (disk==JSON.test). top jl None→[L0,L1,L2.live]. test sha 329deac194 UNCHANGED.
+
+**全 5 条**：METADATA-ONLY（0 check.py/test-field/check_static/check_live/assertion/prompt/assets/hidden/negative 改动）。3 cosmetic 因 r1607 已 re-verify 无需重跑 .75；2 full 本轮 ref_live_verify re-verify PASS。3-way SYNCED: disk check.py == JSON.test == metadata.check_sha256/size，test sha 全部 UNCHANGED。
+
+**落盘**：EDA-Flow-Bench HEAD=`22b8af625` pushed（5 case JSON sync）；super_intelligence_2035 tracking（live_eval_changes.tsv B 行 +5 + 本节 + MEMORY 心跳）。build_jsonl --shard B 5 case IN jsonl judge_layers=[L0,L1,L2.live] + meta sha/size。
+
+**进度**：CONTRACT P3 teeth-guard L2.live spot-check 23→28/63（余 35，BLOCKED 0）。live_eval_changes.tsv B 行 +5。DEBT:0。WAITING:0（不设等待§1.1）。
