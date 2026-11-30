@@ -183,7 +183,7 @@ tr:nth-child(even){background:#f8f8fc}
 <tr><td><b>C. RFT2 加强管线</b>（SFT→自采样筛选→SFT）</td><td>合成 SFT 模型自采样</td><td>中（多轮推理+SFT）</td><td>+5–15pp</td><td><span class="b ok">强</span>（Stage-1W RFT2 已证 +15.6pp）</td><td><span class="b ok">P1 高</span></td></tr>
 <tr><td><b>D. GRPO（破饱和版）</b></td><td>难题集（L3 推理题）</td><td>高（500 步~40min）</td><td>+3–8pp（需破饱和）</td><td><span class="b fail">弱</span>（3 次负/持平）</td><td><span class="b warn">P2 中</span></td></tr>
 <tr><td><b>E. DPO 偏好优化</b></td><td>SFT 模型 rollout 对</td><td>中</td><td>+3–10pp（推测）</td><td><span class="b warn">弱</span>（未在本线验证）</td><td><span class="b warn">P2 中</span></td></tr>
-<tr><td><b>F. 增大 LoRA rank / 多 adapter</b></td><td>同 SFT 数据</td><td>低</td><td>修复技能干扰（duty_cycle 退步）</td><td><span class="b warn">中</span>（P5 duty_cycle 0→0 退步佐证）</td><td><span class="b warn">P2 中</span></td></tr>
+<tr><td><b>F. 增大 LoRA rank / 多 adapter</b></td><td>同 SFT 数据</td><td>低</td><td>修复技能干扰（duty_cycle 退步）</td><td><span class="b warn">中</span>（P5 duty_cycle 0.25→0 退步佐证）</td><td><span class="b warn">P2 中</span></td></tr>
 <tr><td><b>G. Prompt Engineering / CoT</b></td><td>无需训练</td><td>极低</td><td>+2–5pp（推测）</td><td><span class="b warn">弱</span>（通用经验，未在本线测）</td><td><span class="b info">P0 并行</span></td></tr>
 <tr><td><b>H. 多分辨率/渲染多样化</b></td><td>重渲染现有数据</td><td>低</td><td>提升泛化（合成→真实）</td><td><span class="b warn">中</span>（P4 已列风险）</td><td><span class="b warn">P2 中</span></td></tr>
 <tr><td><b>I. Tool-augmented VQA</b></td><td>工具 API 集成</td><td>中–高</td><td>定量题精度提升</td><td><span class="b fail">弱</span>（需开发，二·未核）</td><td><span class="b warn">P3 低</span></td></tr>
@@ -204,7 +204,7 @@ tr:nth-child(even){background:#f8f8fc}
 <li><b>先 SFT 后 RL</b>：SFT 是已验证的增益主来源，RL 需在 SFT 基础上且冷启动留头空间（从 base/SFT 而非已 90% 的 RFT2 冷启动）</li>
 <li><b>破 GRPO 饱和</b>：① 冷启动从 base/SFT（非 RFT2）；② reward 分解 exact/in-bounds/out-of-bounds（β&gt;α）；③ L3 推理难题提高 group 内方差；④ 增大 group_size/temperature</li>
 <li><b>缩小合成→真实 gap</b>：混合真实波形 PNG + 渲染多样化（噪声/网格/配色/通道数）+ 多分辨率</li>
-<li><b>技能平衡</b>：duty_cycle 在 P5 退步（0→0）→ 增大 LoRA rank 或按技能分组训练</li>
+<li><b>技能平衡</b>：duty_cycle 在 P5 退步（0.25→0，pre 2/8→post 0/8）→ 增大 LoRA rank 或按技能分组训练</li>
 <li><b>全程预注册判据 + cheat_rate + 配对检验</b>，负结果照写</li>
 </ul>
 </div>
