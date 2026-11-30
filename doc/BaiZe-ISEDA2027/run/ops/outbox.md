@@ -3390,3 +3390,253 @@ echo "=== DONE 306 | $(date '+%F %T') ==="
 0
 === DONE 306 (skip on non-.29) | 2026-11-30 19:42:05 ===
 ```
+
+---
+
+## RUN_ID 306 · 2026-11-30 19:42:06 · host=`whag0pgpuap29` · exit=0
+
+**命令**
+```bash
+set -u
+echo "[0] exec_host=$(hostname) date=$(date '+%F %T') who=$(whoami)"
+LOOPPID=299357
+VICTIM=3158838
+RUN=/nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run
+L=/tmp/baize_harness_loop.log
+
+if [ "$(hostname -I 2>/dev/null | grep -c '10.239.2.29')" -eq 0 ]; then
+  echo "  host=$(hostname) 不是 .29 → 本轮不 kill（避免重复/误杀），只记本机 relay 状态"
+  echo "  relay_count=$(pgrep -fc 'ops_relay\.sh' 2>/dev/null || echo 0)"
+  echo "=== DONE 306 (skip on non-.29) | $(date '+%F %T') ==="
+  exit 0
+fi
+
+echo "== A. kill 前状态快照 =="
+ps -o pid,ppid,etime,stat,pcpu,rss,args -p $LOOPPID 2>/dev/null | cut -c1-170
+ps -o pid,ppid,etime,stat,pcpu,rss,args -p $VICTIM 2>/dev/null | cut -c1-200
+
+echo "== B. 安全闸 =="
+ok=1
+if ! kill -0 $VICTIM 2>/dev/null; then echo "  [1] victim 已不存在 → 无需 kill"; ok=0; fi
+cmd=$(tr '\0' ' ' < /proc/$VICTIM/cmdline 2>/dev/null || echo "")
+ppid=$(ps -o ppid= -p $VICTIM 2>/dev/null | tr -d ' ')
+ets=$(ps -o etimes= -p $VICTIM 2>/dev/null | tr -d ' ')
+cwd=$(readlink /proc/$VICTIM/cwd 2>/dev/null || echo "")
+lcmd=$(tr '\0' ' ' < /proc/$LOOPPID/cmdline 2>/dev/null || echo "")
+echo "  cmdline=$cmd"
+echo "  ppid=$ppid (期望 $LOOPPID)  etimes=${ets}s (期望 >36000)  cwd=$cwd"
+echo "  loop_cmdline=$lcmd"
+case "$cmd" in *cline*) echo "  [2] cmdline 含 cline OK";; *) echo "  [2] FAIL 不含 cline"; ok=0;; esac
+case "$cmd" in *glm-5.2*) echo "  [3] cmdline 含 glm-5.2 OK";; *) echo "  [3] FAIL 模型不是 glm-5.2"; ok=0;; esac
+case "$lcmd" in *baize_harness_loop.sh*) echo "  [4] $LOOPPID 确实是 harness loop OK";; *) echo "  [4] FAIL $LOOPPID 不是 harness loop"; ok=0;; esac
+[ "$ppid" = "$LOOPPID" ] && echo "  [5] ppid 匹配 OK" || { echo "  [5] FAIL ppid=$ppid != $LOOPPID"; ok=0; }
+[ "${ets:-0}" -gt 36000 ] 2>/dev/null && echo "  [6] etimes=${ets}s >10h OK" || { echo "  [6] FAIL etimes=${ets}s 太短"; ok=0; }
+case "$cwd" in *BaiZe-ISEDA2027/run*) echo "  [7] cwd 在 run 目录 OK";; *) echo "  [7] FAIL cwd=$cwd"; ok=0;; esac
+if [ "$ok" -ne 1 ]; then
+  echo "  === BLOCKED：安全闸未全过，未做任何 kill ==="
+  echo "  当前 cline 进程列表："; pgrep -af 'cline ' 2>/dev/null | cut -c1-160
+  echo "=== DONE 306 (BLOCKED) | $(date '+%F %T') ==="
+  exit 0
+fi
+
+echo "== C. 执行 kill -9 $VICTIM（只杀这一个，不碰 loop）=="
+kill -9 $VICTIM 2>/dev/null; echo "  kill_rc=$?"
+sleep 5
+echo "  victim_alive=$(kill -0 $VICTIM 2>/dev/null && echo YES || echo NO)"
+echo "  loop_alive=$(kill -0 $LOOPPID 2>/dev/null && echo YES || echo NO)"
+echo "  cline_count_after_kill=$(pgrep -fc 'cline ' 2>/dev/null || echo 0)"
+
+echo "== D. 观察 loop 是否进入下一轮（90s）=="
+sleep 90
+echo "  --- loop 进程 ---"
+ps -o pid,ppid,etime,stat,args -p $LOOPPID 2>/dev/null | cut -c1-170
+echo "  --- 当前 cline 进程（若已拉起新一轮，PID 应不同于 $VICTIM）---"
+pgrep -af 'cline ' 2>/dev/null | cut -c1-170 | head -4
+echo "  cline_count=$(pgrep -fc 'cline ' 2>/dev/null || echo 0)"
+echo "  --- 日志 mtime 与尾部 ---"
+ls -l --time-style=+%F_%T "$L" 2>/dev/null
+tail -n 12 "$L" 2>/dev/null | cut -c1-180
+echo "  --- 最近的 wake 行（期望出现晚于 2026-11-29 09:02:08）---"
+grep -E '\[loop\].*wake up' "$L" 2>/dev/null | tail -3
+echo "  --- 最近 push 记录 ---"
+grep -E '\[push\]' "$L" 2>/dev/null | tail -3
+if [ -f /tmp/baize_harness_last_push ]; then ts=$(cat /tmp/baize_harness_last_push); echo "  last_push=$(date -d @$ts '+%F %T' 2>/dev/null) age_min=$(( ($(date +%s)-ts)/60 ))"; fi
+echo
+echo "（只 kill 了卡死 cline；未动 loop / 未改名 / 未 eval / 未做 git 操作）"
+echo "=== DONE 306 | $(date '+%F %T') ==="
+```
+
+**输出**
+```
+[0] exec_host=whag0pgpuap29 date=2026-11-30 19:42:06 who=app.e0031982
+== A. kill 前状态快照 ==
+    PID    PPID     ELAPSED STAT %CPU   RSS COMMAND
+ 299357       1  2-09:41:06 Ss    0.0  3508 bash /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/baize_harness_loop.sh
+    PID    PPID     ELAPSED STAT %CPU   RSS COMMAND
+3158838  299357  1-10:39:58 RNl  99.9 468804 cline -c /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run --auto-approve true -m glm-5.2 -k 02_088EE9051AAE4BF0ABFC7130331BF697
+== B. 安全闸 ==
+  cmdline=cline -c /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run --auto-approve true -m glm-5.2 -k 02_088EE9051AAE4BF0ABFC7130331BF697_c2759d74-49f1-410a-89ea-2cf188ea2f23 -P openai-compatible -t 3600 # BAIZE_HARNESS_TASK.md
+
+### 🆕 用户令 · 2026-11-29 09:0x（改进 run1 报告：改名+配置注+token效率分析）· ✅ 已闭环（08:36）
+
+> 📦 **✅ 已闭环（08:36 初版 + checkpoint 修正）** → ARCHIVE_OPERATOR_HARNESS.md「归档 2026-11-29」节；**结论**：① DISPLAY 改 `cline-patched`（zhulong(无policy)不变）② 配置表3组(cline-patched/zhulong/opencode)·来源=run_single.py+launch_doubao_7way.sh+zhulong fork源码·**修正**zhulong checkpoint=CLI默认启用(非已关) ③ token效率分析:per-problem表+4结论(有数据支撑×2/无法判断×1/有数据支撑×1)·McNemar三组p>0.05均不显著·BLOCKED:无per-turn trace。生成器+HTML已push(commits b52b2b7456+093b695b28)·run2未中断·run1/run2原始产物未动。需要时再读。
+
+---
+
+
+
+### 🔴 用户令 · 2026-11-29 08:2x（**跑完 r2 → 妥善保存 → 启动 r3**）· ⬜ 待执行 · 最高优先（连续执行，不停在中间的等待态）
+
+> **一句话**：把 run2 跑完并存好，然后**直接起 run3**。目标是拿到 **run1/run2/run3 三轮**，满足论文口径「≥3 轮报 mean±std + 配对检验」。**不要跑完 r2 就停下等我**，按本节条件自检通过即自动接 r3。
+>
+> 🔒 **三轮严格串行（用户 2026-11-29 08:2x 明确重申）**：r1 → r2 → r3 **一次只跑一轮**。
+> - r3 **必须等 r2 的 predict + eval 全部结束、且阶段 B 落盘四证全过**才允许起跑；**🚫 严禁 r2 与 r3 并行**、🚫 严禁提前预启动 r3 的 predict、🚫 严禁两轮共用同一输出目录或共用 worker。
+> - r3 起跑前必须实测确认：**r2 的 8 路 predict 进程已全部退出、r2 eval 已完成**（给出 `pgrep` 无输出 + eval 产物时间戳作为证据）。
+> - 同理 r2 起跑时 r1 已闭环（已发生）。**串行是硬约束，任何"省时间"的理由都不成立。**
+
+---
+
+#### 阶段 A：run2 跑完（predict + eval，闭环）
+1. **predict 跑到底**：8 路各 500，全部落 `predictions_doubao_pro_run2/`。中途任何 infra 失败（429/quota/timeout/进程死）**如实记录**，不得用 run1 数据顶替；单路重试次数与原因要写进 MEMORY。
+2. **run2 eval**：predict 8 路全完成后，按与 run1 **完全相同口径**跑 eval（resolved/500，分母固定 500）。
+3. **产出 run1 vs run2 对比**（原已计划）：
+   - `reports/report_harness_doubao_pro_8way_repro_zh.html`（逐路 Pass% 对比 + 逐题翻转矩阵 + 复现性结论）
+   - 逐路报 **翻转数**（run1 pass→run2 fail / run1 fail→run2 pass），并给 **McNemar** 或等价配对检验
+   - token 同样从 run2 prediction JSON 的 `usage` 字段聚合，**与 run1 表同列同格式**，便于横向对比
+4. **口径纪律**：run1/run2 **各自独立成表**，不得合并平均；跨轮变化若落在噪声带内，直说「不显著/在噪声带内」，🚫 不许写成「趋势向好」。
+
+#### 阶段 B：妥善保存（r2 完成后立刻做，一步都不能省）
+r1 已经因「后缀隔离」保住了；**r2 用同一套纪律**，并补上 r1 缺的持久化：
+5. **后缀隔离**：run2 的 predictions / progress / eval JSON / eval log dir 全部用 `_run2` 后缀，**禁止覆盖或删除 `_run1` 任何文件**（沿用 r1 已验证的做法）。
+6. **三重落盘**（这是「妥善保存」的硬要求，缺一不算完成）：
+   - ① **结果 JSON + 报告 + 生成器** 入 git（`reports/` + `run/harness/reports/` + `run/harness/gen_report_*.py`），**`git add -- <明确路径>` 后 push**；
+   - ② **原始 predictions 目录**（run1 与 run2 **都要**）打包到**持久存储**（NFS 如 `/nas_train/app.e0031982/harness_work/`），附 `sha256sum` 清单 + 文件数 + 打包时间，**不要只留在 `/tmp` 或 `.29` 本地**（venv-HOME-wipe 已证明本地会丢）；
+   - ③ **usage sidecar** 继续追加持久化（`gw_proxy_usage_20261129.jsonl`），并记 mtime / 行数。
+7. **保存自检（写成可复核的四证）**：run1 `7×500+zhulong499` / run2 同样对账 / 8 路 eval JSON resolved 与各自 report 一致 / 归档包 sha256 可校验。四证全过才允许进入阶段 C。
+
+#### 阶段 C：启动 r3（阶段 B 四证全过后，自动执行，不等我）
+8. **起跑前置（逐条打勾，缺一条就不起、并写 BLOCKED 等我）**：
+   - ☐ **【串行】r2 的 8 路 predict 进程已全部退出**（`pgrep -f 'doubao_pro_run2'` 无输出）+ **r2 eval 已完成**（8 个 eval JSON 齐全、时间戳晚于 predict 结束）+ **阶段 B 四证全过**；
+   - ☐ **【串行】未提前启动任何 r3 进程**；r3 输出目录 `predictions_doubao_pro_run3/` 起跑前为空/不存在；
+   - ☐ **同 repo_commit / 同 8 harness 版本 / 同参数**（cline 3.0.76 · codex 0.172.0 · opencode v1.19.6 · claude-code 2.1.332 · hermes git.e0dcc39 · pi 1.6.1 · deepseek-harness 0.2.2rc2 · zhulong 无policy）及 `nice19 / OMP=8 / PREDICT_WORKERS=8`；
+   - ☐ gw_proxy ×3 健康、**0 个 429/quota 残留**、模型 = `doubao-seed-2.0-pro-cloud`；
+   - ☐ **pretrain step ≤ 7.4s**（当前 6.97s，余量薄；若超阈则推迟 r3 并报给我，🚫 不许为了跑 r3 影响 pretrain）；
+   - ☐ 内存 avail 充裕、无失控进程、`/nas_train` 与 `/tmp` 空间够（r2+r3 两轮产物）。
+9. **r3 执行**：`predictions_doubao_pro_run3/` + `_run3` 后缀隔离；predict → eval 同口径；**同样做阶段 B 的三重落盘**（不要在 r3 上又欠一次保存）。
+10. **三轮汇总（r3 eval 完成后交付）**：
+    - `reports/report_harness_doubao_pro_8way_3run_zh.html`：**主表一列一组 = run1 / run2 / run3 / mean±std**，Pass@1 与 token 都进表；
+    - 8 路逐路 mean±std（std 用样本标准差，注明 n=3）；
+    - **配对检验**：r1 vs r2、r2 vs r3、r1 vs r3 各做 McNemar（或 Wilcoxon signed-rank），报 p 值；不显著就写不显著；
+    - 落 `harness_3run_summary.json`（8 路 × 3 轮原始计数 + mean/std + 检验结果），便于复核。
+
+#### 纪律（贯穿 A/B/C）
+- 🔒 **严格串行**：r1 → r2 → r3，**同一时刻只允许一轮在跑**。r3 起跑的唯一判据 = r2 进程全退出 + r2 eval 完成 + 四证全过。🚫 不并行、🚫 不预启动、🚫 不为省时间开重叠窗口。若为赶时间想并行，**先报给我**，不得自行决定。
+- **r1 是基准，任何情况下不得覆盖/删除**；r2、r3 同理。三轮并列，不合并。
+- **一次只推进一个阶段**，每完成 A、B、C 各 push 一次（commit 前缀 `harness: 11-29令 r2 done / r2 saved / r3 start / 3run summary ...`），便于我随时看到进度。
+- **infra ≠ 能力**：429/quota/timeout/进程死一律记 `infra`，不计入能力结论，也不得静默重跑覆盖。
+- **拿不到就 BLOCKED**：任何一格取不到写 `BLOCKED: 原因`，🚫 不许估算、🚫 不许跨轮顶替。
+- **不越界**：只动 harness 自己的产物与报告，不碰 pretrain / posttrain / vision / zhulong 的进程与文件。
+
+---
+
+
+### 🆕 用户令 · 2026-11-29 08:0x（run1 数据完整性核查 → 报 run1 单表）· ✅ 已闭环（07:46）
+
+> 📦 **✅ 已闭环（07:46）** → ARCHIVE_OPERATOR_HARNESS.md「归档 2026-11-29」节；**结论**：r1 INTACT（7×500+zhulong499·8路eval JSON resolved与11-27基线逐路精确相等·git侧备份commit44f693f090未改）·run1单表HTML(report_harness_doubao_pro_8way_run1_zh.html)+run1_usage_summary.json已交付·token取自prediction JSON usage字段·8路100%覆盖·0 BLOCKED。需要时再读。
+
+---
+
+
+### 🆕 用户令 · 2026-11-29（**doubao-pro 8-way 复现重跑 · SWE-bench Verified 500**）· ⬜ 待执行
+
+> **目标**：对 11-27 已闭环的 8-way doubao-pro 结果做**可复现性核查**——用**完全相同的** 8 harness / 版本 / 参数 / gw_proxy / 评测协议重跑一遍，产出 run1 vs run2 逐路 Pass% 对比，量化 run-to-run 方差。
+>
+> **8 harness 与版本（与 11-27 令完全一致，不要改）**：cline 3.0.76（`--compaction basic --thinking low`，checkpoint 已关）· codex 0.172.0（Responses API）· opencode v1.19.6（🚫 不升 v2.4）· claude-code 2.1.332 · hermes git.e0dcc39 · pi 1.6.1 · deepseek-harness 0.2.2rc2（SDK 在 `/nas_train/app.e0031982/harness_work/dsh_sdk`）· zhulong(无policy)。模型 = doubao-pro（gw_proxy 9090/9091/9092）。基准 = SWE-bench Verified 500。
+>
+> **执行步骤**：
+> 1. **先自检**（运维令 2026-10-30 + 11-02）：gw_proxy×3 健康（不在则 `launch_doubao_7way.sh` 重启）；0 失控 eval/predict 进程；mem avail 充足。pretrain step 当前 ~6.93s、gate=7.4s，**头寸薄**——predict 阶段务必 nice19+ulimit+OMP≤8，eval 阶段单进程 %cpu>8000% 立即 kill（容器内 `sudo kill -9`/`docker kill`）。
+> 2. **保留 run1 结果（不删！）**：把现有 `harness/swebench_verified_full/predictions_doubao_pro` 重命名为 `predictions_doubao_pro_run1`；现有 `progress_doubao_pro_*.json` 同步加 `_run1` 后缀；run1 的 eval 日志（`logs/evaluation` 下 doubao_pro 相关）一并归档保留。这是复现对比的基准，删了就无法对比。
+> 3. **run2 全量重跑**：`bash harness/launch_doubao_7way.sh` 启动 8-way predict（写入默认 `predictions_doubao_pro`，即 run2）。复用 11-27 令的并行度调度（opencode 跑完后把 zhulong workers 提到 12 复用算力）。8 路全部从零跑，**不要 resume run1 的进度**。
+> 4. **eval run2**：predict 全 8 路完成后 eval（与 run1 同口径：resolved/500）。
+> 5. **对比报告**：在 `gen_report_doubao_pro_7way.py` 基础上产出一份**run1 vs run2 对比 HTML**（落 `reports/report_harness_doubao_pro_8way_repro_zh.html`），含：① 逐路 run1 Pass% / run2 Pass% / Δ（绝对值与百分点）② 逐题 resolved 翻转矩阵（run1✗→run2✓、run1✓→run2✗、两轮均✓、两轮均✗ 计数）③ 复现性结论（哪些路方差大、是否在合理噪声范围内）。报告含版本号列，cline 显示为 zhulong(cline-patched)。
+>
+> **纪律**：
+> - 一次只做一个任务；不碰 MM、不碰其他线。
+> - 🚫 不要修 opencode v2.4 bug、不要 debug 版本问题——版本已固定。
+> - run1 结果是基准，**任何情况下不得覆盖/删除** run1；run2 写入独立的默认 dir，对比报告同时读 run1+run2。
+> - 重跑期间每轮心跳写 `repro run2 进度：<路> <done/total>`；predict 全部完成后心跳写 `repro run2 predict DONE`，eval+报告完成后标 ✅ 闭环。
+> - 护栏沿用运维令 2026-10-30 / 11-02（mem/CPU 自检 + pretrain step≤7.4s 监控）。
+
+
+### 🆕 用户令 · 2026-11-27（重启后执行：opencode v1.19.6 + 8-way doubao-pro 评测）· ✅ 已闭环（02:13 Nov29）
+
+> 📦 **✅ 已闭环（02:13 Nov29）** → ARCHIVE_OPERATOR_HARNESS.md「归档 2026-11-29」节；**结论**：全8路predict+eval DONE·Pass%(resolved/500):pi331=66.2%·zhulong325=65.0%·opencode321=64.2%·cc316=63.2%·cline312=62.4%·hermes300=60.0%·dsh224=44.8%·codex220=44.0%·HTML报告report_harness_doubao_pro_7way_swebench_tb_zh.html(commit44f693f090)·修复:opencode 0-patch(加回--dir)+parse_eval路径bug+gen_report 7→8路标签。需要时再读。
+
+
+
+### 🆕 用户令 · 2026-11-25（A/B/C/D · doubao-pro 7way + agent-arena + dsh SDK + MM 停止）· ✅ 全部闭环
+
+> 📦 **✅ 全部闭环** → ARCHIVE_OPERATOR_HARNESS.md「归档 2026-11-29」节；**结论**：A doubao-pro 7/7 predict+eval COMPLETE·B 33 scripts→agent-arena(commit a431e3c)·C dsh SDK持久化+130/500=26.0%·D MM已停数据保留。需要时再读。
+
+
+
+### 🔴 用户令 · 2026-11-20 16:3x（**harness 解冻 · 恢复评测 · 覆盖 14:5x 冻结令**）· ✅ 已闭环 → ARCHIVE_OPERATOR_HARNESS.md「归档 2026-11-20」节；**结论**：Step 1 硬护栏已落地（docker eval mem128g/cpu16 · predict ulimit+nice19+OMP≤8 · guard PID931671 常开）· Step 2 分批恢复已执行。护栏定义已由 11-23 令纪律节沿用。需要时再读。
+
+### 🔴 用户令 · 2026-11-20 14:5x（**OOM 事故后带护栏分批灰度重启**）· ✅ 已闭环（Phase 0 完成·16:3x 解冻令覆盖）→ ARCHIVE_OPERATOR_HARNESS.md「归档 2026-11-20」节；护栏定义已由 16:3x 令 Step 1 落地。需要时再读。
+
+### 🔴 用户令 · 2026-11-20 08:2x（**限制 CPU 占用·.29+.12 均摊**）· ✅ 已闭环（CPU 节流 LIVE·Phase 0 验收通过）→ ARCHIVE_OPERATOR_HARNESS.md「归档 2026-11-20」节；结论：loop 受控(nice19/ionice3/OMP8/load闸120)·pretrain step 7.28s≤7.4s✅。需要时再读。
+
+> 📦 §用户令·2026-11-19（SWE-bench Verified 报告重写）**✅ 已交付（R2758）** → ARCHIVE_OPERATOR_HARNESS.md「归档 2026-11-24」节；**结论**：报告重写4840B·主表7路置顶·生成器162行·0script/0外链✅。需要时再读。
+
+> 📦 §用户令·2026-11-19（SWE-bench Multimodal 2×3 评测）**✅ 已停（令D 2026-11-25）** → ARCHIVE_OPERATOR_HARNESS.md「归档 2026-11-26」节；**结论**：MM已停·专心SWE-bench Verified·MM数据保留不删。需要时再读。
+
+> 📦 §用户令·2026-11-18（下载 SWE-bench Multimodal 评测容器）**✅ 已交付（R2763）** → ARCHIVE_OPERATOR_HARNESS.md「归档 2026-11-24」节；**结论**：MM容器580/580 COMPLETE·nice19/ionice=idle不抢.29 CPU✅。需要时再读。
+
+> 🧹 **2026-11-15 用户令 · 本任务书已做「去禁令化」清理**：删除限制探索与创造力的禁令，保留全部**防伪底线**（不编造数字、infra≠能力、判据不放宽）。判断标准只有一条：**这条约束是为了「防止说谎」还是「防止尝试」？** 前者保留，后者删除。**默认立场：你有权自主决定排查路径、复现手段与修复方案。**
+
+### 🧭 工作约定（常驻 · 中性表述，替代旧「收尾铁律／体积规程／归档纪律／报告纪律」四段）
+
+1. **每轮收尾**：体积自检 → `MEMORY` 写一行心跳 → 当日日报一行 →
+   `git add <本线文件>`（**不用 `-A`**，共享副本上别把别线在途改动卷进提交）→ `commit + push` →
+   `git status -sb` 应干净、`git log -1` 时间戳 = 本轮。
+2. **体积**：本任务书与 `MEMORY` 各自 **≤32KB**（40KB 为硬上限）；超了就把**已闭合**的段落原文搬进本线
+   `ARCHIVE_*.md`、留 1 行指针。**尚未交付的运维令留在正文**，搬完当轮继续把它做完。
+3. **报告**：默认不新开文件——维护本线既定的固定报告（原地覆盖）（本线现有：`reports/report_harness_glm53_7way_swebench_tb_zh.html`、`reports/report_harness_cline_special_zh.html`、`run/harness/gen_report_glm53_7way.py`、`run/harness/gen_cline_special.py`）；
+   只有**用户点名**或**里程碑**才新增，文件名写里程碑；产物一律落 `reports/`。
+   **🔴 `reports/` 只放人读 HTML（2026-11-14 用户令）**：机器逐轮中间产物（`*_<YYYYMMDD>_<HHMM>.json/.log/.txt` 快照、逐题证据、harbor 原始日志）**一律写 `run/harness/terminalbench/manifests/` 与 `traces/`，两处均已 .gitignore**。
+   事故复盘：`tb21_cline_quota_rerun_<tag>.json` 曾逐轮写进 `reports/`，随自动提交累积 **27 个 × 1.3k 行**（首犯 `c63912b22` R2391 2026-11-13 19:13），2026-11-14 已 `git rm` 全清。
+   提交前自查：`git status --porcelain` 里**不许出现** `reports/` 下的 .json/.log/.txt；`git check-ignore -v <file>` 应命中。
+4. **边界**：只写本线文件与目录；跨线需要改动时先在自己的 MEMORY 里记一行，再交给对应线。
+5. **数字与证据**：结论要能追到落盘文件（路径/行号/命令输出）；取不到就标 `TODO/BLOCKED`，不要估。
+
+### 📌 常驻 · 论文观察日报（research 线产出 · 2026-11-07 用户令）
+
+> 索引：`doc/personal-watch/run/research/daily/index.html`｜最新一期：`doc/personal-watch/run/research/daily/<日期>.html`
+> 更新：每日 06:00 / 18:00（本地时区）。每期含「对各线的可执行建议」节，覆盖 pretrain / vision / harness / data / zhulong / designflow。
+> 用法：每次唤醒 `git pull` 后先看索引最新一期；若「本线建议」有相关条目 -> 纳入本轮计划，并在心跳注明「来自 research 日报 <日期>」；无相关条目则忽略，不影响既有排期。
+> 定位：仅作输入参考、不构成新指令；与本任务书冲突时以本任务书为准。
+
+> 📦 §运维令·2026-11-07 15:2x（TB4 换 TB-2.1 的时限与路径）**✅ 已交付（R1770）** → run/ARCHIVE_OPERATOR_HARNESS.md；**结论**：TB4 截止 2026-11-07 未达成「≥1题×≥1路reward非0」(661结果全reward=0=能力·R1743)→16:04 **切换 TB-2.1**→oracle 5/5 PASS✅(break-filter/bn-fit/log-summary/cancel-async/fix-git全reward=1)+7路全量启动(89题×7·/tmp·口径=TB-2.1/89题/7way不可比TB4)+报告 `reports/report_harness_tb21_7way_zh.html` 已交付(含oracle证据/7路矩阵/空patch归因/不可比性说明)。需要时再读。
+
+
+
+> 📦 §运维令·2026-10-30 22:2x（把恒为 0 分的 harness 调试跑通）**✅ R988** → `run/ARCHIVE_OPERATOR_HARNESS.md`；hermes 根因=PYTHONPATH 中毒、deepseek 根因=网关 SSE 非标字段+超时 patch 丢弃，均已修复（verify5b 4/5、3/5）。
+
+### 🧷 📛 命名与归档纪律（常驻）
+## 🔧 运维指令区（OPERATOR NOTES）— 每次唤醒必须先读本区，自上而下找第一条「未完成」的指令执行
+
+> 📦 §用户令·2026-11-19 08:2x（重新输出两份7way报告主表置顶）**✅ 已交付（R2751）** → run/ARCHIVE_OPERATOR_HARNESS.md「归档 2026-11-19」节；**结论**：两份中文HTML主表置顶✅·TB-2.1 7路opencode50.6/cline47.2/hermes46.1/pi39.3/cc33.7/codex28.1/deepseek12.4·SWE-bench Verified hermes88.8/opencode83.0/cc59.0/cline58.4/pi46.6/deepseek33.2/codex21.6。需要时再读。
+
+> 📦 §用户令·2026-11-18 10:3x（ability桶拆两层）**✅ 已交付（R2664）** → run/ARCHIVE_OPERATOR_HARNESS.md「归档 2026-11-19」节；**结论**：layer-A真能力/layer-B infra嫌疑(6子桶)·93题layer-B: 66题infra+9题ability_lean+18题ambiguous·deepseek12.4%上界52.8%·hermes46.1%上界69.7%。需要时再读。
+
+> 📦 §用户令·2026-11-17 14:5x（修复 codex 适配器假低分 + 重跑）**✅ 已交付（R2661）** → ARCHIVE_OPERATOR_HARNESS.md「归档 2026-11-24」节；**结论**：codex.py fix①②③✅·89题重跑COMPLETE·codex 25/89=28.1%（从1.1%回升）。需要时再读。
+
+---
+
+> 📦 §用户令·2026-11-17 10:2x（纠正归因口径：未真跑题必须重跑）**✅ 已交付（R2661）** → ARCHIVE_OPERATOR_HARNESS.md「归档 2026-11-24」节；**结论**：撤回修正后Pass%·7路infra全重跑COMPLETE·真实Pass%=passed/89最终值·两报告改为「重跑完成」口径。需要时再读。
+
+---
+
+> 📦 §用户令·2026-11-17 08:5x（复核 7-way 失败 case：是否均为能力不足）**✅ 已交付（R2600）** → run/ARCHIVE_OPERATOR_HARNESS.md�
+[relay] ⚠️ 输出超长，已截断到 20000 字符
+```
