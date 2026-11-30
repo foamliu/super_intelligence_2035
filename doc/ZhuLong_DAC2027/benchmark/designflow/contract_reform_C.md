@@ -9,11 +9,11 @@
 | 优先级 | 状态 | 数量 | 说明 |
 |:--|:--|:--|:--|
 | P1 — pilot 12 case | ✅ DONE | 5/5 pilot + 2 cleanup = 7/7 | r1204 修 5 pilot + r1207 修 PowerFillMergeGen/RsCalcChkPtGen |
-| P2 — 真-EDA L2.live 扩展 | 🔄 进行中 | 7 L2.live done（Lite 内 0 余 / Lite 外 1 C-owned 候选待转） | 见 §P2 |
+| P2 — 真-EDA L2.live 扩展 | 🔄 进行中 | 8 L2.live done（Lite 内 0 余 / Lite 外 0 C-owned 候选待转，FALSE 剩 1 不可转） | 见 §P2 |
 | P3 — mock case 声明 judge_layers | ✅ DONE | 620/620 | r1208 收口；C 全量 629/629 = 618 [L0,L1] + 11 [L0,L1,L2.live] |
 | P4 — Lite 实跑适合性分析 | ✅ DONE (r1210) | 137/137 | 见 §P4，Lite-137 内 T1 已全部闭合 |
 
-**CONTRACT 心跳**：`P1=7/7 done · P2=9 L2.live (Lite 内 6 T1 全闭合, Lite 外 6 C-owned TRUE 候选已转 3 + 1 C-owned FALSE 候选已转 r1662: LayoutHierScrapeDiag strategy-2 rename dbCVExist/dbOpenCV; C-owned TRUE 候选已清零; FALSE 剩 2: PinNetWiringAether 待转 / AutoPlacementStep3 不可转留 L1-boundary) · P3=704/704 judge_layers · P4=137/137 (T1=6 done / T2=16 / T3=115)`
+**CONTRACT 心跳**：`P1=7/7 done · P2=10 L2.live (Lite 内 6 T1 全闭合, Lite 外 6 C-owned TRUE 候选已转 3 + 2 C-owned FALSE 候选已转 r1662/r1663: LayoutHierScrapeDiag strategy-2 rename dbCVExist/dbOpenCV; PinNetWiringAether r1663 strategy-2 rename aeGetInstByName→dbFindInst; C-owned TRUE 候选已清零; FALSE 剩 1: AutoPlacementStep3 不可转留 L1-boundary) · P3=704/704 judge_layers · P4=137/137 (T1=6 done / T2=16 / T3=115)`
 
 ---
 
@@ -88,7 +88,8 @@ FALSE 候选（7 条，mock-only attrs）改造工作量 L（需 strategy-2 强�
 
 **r1662 更新**：开始逐条转换 C-owned FALSE 候选（3 条物理在 cases/C：LayoutHierScrapeDiag / PinNetWiringAether / AutoPlacementStep3；其余 4 条 D-owned 或 orphan reference）。
 - **r1662 LayoutHierScrapeDiag-001 ✅ 转 L2.live**（strategy-2 rename + strategy-1 check_live）：ref solve + mock 用 mock-only 名 `ae.dbCellViewExist`/`ae.getCellView`（real pyAether 无），strategy-2 重命名为真名 `ae.dbCVExist`/`ae.dbOpenCV`（.75 探针确认 hasattr+callable），跨 ref/mock/check.py MOCK_SRC/negative 同步；非侵入包装 + check_live strategy-1（AST 收 candidate ae.* calls ∪ MANDATED=(aeGetCurDesign,dbCVExist,dbOpenCV) → .75 hasattr+callable 探针）。§5 全绿（ref static 15/15 + 3 neg FAIL + check_live ref PASS + teeth cheat dbOpenCVFake FAIL）。judge_layers=[L0,L1,L2.live]。
-- **剩余 C-owned FALSE**（2 条）：PinNetWiringAether-001（aeGetInstByName，可用 aeGetInstHier/emyGetAllInstHeaders 替换，待转）；AutoPlacementStep3-001（aeAutoPlacementFromDesign 是任务核心 API，real pyAether 无等价 → 不可转，留 L1-boundary）。
+- **r1663 PinNetWiringAether-001 ✅ 转 L2.live**（strategy-2 rename + strategy-1 check_live）：ref solve + mock 用 mock-only 名 `ae.aeGetInstByName`（real pyAether 无，.75 探针确认 absent），strategy-2 重命名为真名 `ae.dbFindInst`（.75 探针 hasattr+callable，签名 `(cv,name,bVectorInst=False)` 与 mock 语义一致 = 按 name 在 cv 中查 instance），跨 ref solve(connect_net0_ref.py 2 call sites) + mock(oa_fixture.py def，签名对齐 bVectorInst=False kwarg) + 3 negatives(6 call sites) 同步；prompt/assets 结构不动(prompt 从未点名 API)。非侵入包装 + check_live strategy-1（AST 收 candidate ae.* calls ∪ MANDATED=(aeOpenDesign,aeGetCurDesign,aeSaveDesign,aeCloseDesign,dbFindInst) → .75 hasattr+callable 探针）。negative_selftest leak fix：legacy check() 改返 bool（无 raise）→ negative_selftest 改调 `_check_static_impl` 直接（raise on FAIL，mirrors r1662 fix pattern）。§5 全绿：ref check_static 14/14 PASS + 5 neg ALL-FAIL distinct{d/d/f/i/g} + check_live ref PASS(.75 探针 10 真 attrs aeOpenDesign/aeGetCurDesign/aeSaveDesign/aeCloseDesign/dbFindInst/dbCrtSchWire/dbCrtSchWireName/emyInstTermAddToNet/emyPointF/emyScalarNet_create 全 hasattr+callable → LIVE_CHECK_OK) + teeth-verified(cheat candidate 调 ae.dbFindInstFake → check_live FAIL missing=[dbFindInstFake])。judge_layers=[L0,L1,L2.live]; case JSON test 字段同步 check.py 源 sha f78bb4c229bc6ee3。
+- **剩余 C-owned FALSE**（1 条）：AutoPlacementStep3-001（aeAutoPlacementFromDesign 是任务核心 API，real pyAether 无等价 → 不可转，留 L1-boundary）。
 
 ---
 
