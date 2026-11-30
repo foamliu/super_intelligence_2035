@@ -31,7 +31,7 @@ SOURCES=(
     "mixcontext:ghostcc3/mix-context-post-training-128k:mixcontext:1"
 )
 
-LLAMA_TOKENIZER="${LLAMA_TOKENIZER:-meta-llama/Meta-Llama-3-8B}"
+LLAMA_TOKENIZER="${LLAMA_TOKENIZER:-/nas_user/app.e0031982/datasets/llama3_tokenizer}"
 
 convert_source() {
     local name="$1" src_path="$2" kind="$3" needs_llama="$4"

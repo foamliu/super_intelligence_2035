@@ -2,28 +2,46 @@
 
 WAITING: 0
 
-> 🔧 **心跳 · 2026-11-30 (R1193) — D2 packing 逻辑分析完成 · 补丁就绪 · P2 Llama-3 tokenizer 缺失已记录 · S2 iter=373,256 loss=1.499 · step~7.4s near gate**：
+> 🔧 **心跳 · 2026-11-30 (R1194) — P2 Llama-3 tokenizer 已下载解锁 · D2 全5源转换就绪 · D1 全8源 parquet 验证通过 · D2 packing 补丁待 pretrain 审阅 · pretrain D1+D2 review 已回复 · S2 iter~373K step~7.4s near gate**：
 >
 > **本轮完成的工作**：
-> 1. **D2 packing 逻辑分析** → `run/data/D2_PACKING_ANALYSIS.md`
->    - 结论：D2 packing **不需要写新代码**，只需让 Megatron 已有的 3 个 flag（`reset_position_ids` / `reset_attention_mask` / `eod_mask_loss`）变为可配置
->    - 阻塞点：`mamba2_hybrid_2b/recipe.py:371-375` 硬编码 `False`；`pretrain_launcher.py` 无对应 CLI 参数
->    - 补丁文件 → `run/data/d2_packing.patch`（向后兼容，默认 False = S1/S2 行为，不影响 S2）
->    - Mamba-2 SSM 跨 EOD 状态 = S1/S2 既有行为，非阻塞
->    - D2-4/5（256K+）需 `--no-create-attention-mask-in-dataloader`（mask 显存过大）
-> 2. **P2 转换器 Llama-3 tokenizer 缺失** → 系统无 Llama-3 tokenizer；prolong/mixcontext 源需 Llama-3 tokenizer 解码预分词数据。P0（wholebooks/nextlong）+ P1（longalign）已验证通过，P2 暂阻塞（需下载 Llama-3 tokenizer 或跳过这两源）
-> 3. **S2 训练状态**（TB 18:27）：iter=373,256 · loss=1.4990 · 23,256 events · 0 NaN
->    - .12 AnonPages=871G · MemAvailable=962G · load=27.55 · si/so=0 ✅
->    - S2 已连续运行 ~23,256 步 0 OOM（方案 E 持续达标）
+> 1. **P2 Llama-3 tokenizer 解锁** → 下载 `NousResearch/Meta-Llama-3-8B` tokenizer 文件（`tokenizer.json` + `tokenizer.model` + `tokenizer_config.json` + `special_tokens_map.json`）至 `/nas_user/app.e0031982/datasets/llama3_tokenizer/`
+>    - 验证：`AutoTokenizer.from_pretrained()` 加载成功 · vocab_size=128,000 ✅（Llama-3 正确，非原始 Llama 32K）
+>    - decode 测试通过：`[128000, 791, 4374, 264, 1296, 13]` → `'The(user a test.'` ✅
+>    - **P2（prolong/mixcontext）转换器不再阻塞**
+> 2. **D2 长文档转换脚本更新** → `d2_longdoc_convert_launch.sh` L34 改为本地路径 `/nas_user/app.e0031982/datasets/llama3_tokenizer`（原 `meta-llama/Meta-Llama-3-8B` 为 gated repo 无法访问）
+>    - mixcontext `--dry-run` 验证通过 ✅（本地 tokenizer 路径正确传递）
+> 3. **D1 全 8 源 parquet 验证** → 全部已转换为 `content` 列格式，可直接被 `d1_tokenize_launch.sh` 消费：
+>    | 源 | files | rows/file | 状态 |
+>    |:--|--:|--:|:--|
+>    | AgentInstruct | 6 | 336 | ✅ |
+>    | AgentTrove | 37 | 44,893 | ✅ |
+>    | CodeContests | 41 | 165 | ✅ |
+>    | Magicoder | 1 | 75,197 | ✅ |
+>    | MetaMathQA | 2 | 394,996 | ✅ |
+>    | NuminaMath-CoT | 5 | 171,899 | ✅ |
+>    | OpenCodeReasoning | 40 | 18,929 | ✅ |
+>    | OpenMathInstruct-2 | 53 | 436,650 | ✅ |
+> 4. **pretrain D1+D2 计划书审阅回复** → 详见下方「📋 pretrain D1+D2 review 回复」节
+> 5. **D2 packing 补丁待 pretrain 审阅** → `run/data/d2_packing.patch`（46行，recipe.py 3参数可配置 + pretrain_launcher.py 3 CLI flag），向后兼容（默认 False=S1/S2 行为）。请 pretrain 线审阅，D2 启动前应用。
+> 6. **S2 训练状态**（pretrain #3813 16:12）：iter=372,207 · step avg10=7.405s ⚠️NEAR GATE(improving) · loss=1.472 · 0 NaN/0 skip · 0 OOM · si/so=0 ✅
+>    - S2 已连续运行 ~22,207 步 0 OOM（方案 E 持续达标）
+>    - .12 opencode PID 2957103 仍存活但 load 已降 46.7→35.65
 >
 > **D2 数据准备进度**：
-> - D2 packing 逻辑：✅ **分析完成+补丁就绪**（`D2_PACKING_ANALYSIS.md` + `d2_packing.patch`）
-> - 长文档转换器：✅ 创建+3源smoke验证（P0/P1 ✅ · P2 阻塞：缺 Llama-3 tokenizer）
+> - D2 packing 逻辑：✅ **分析完成+补丁就绪**（`D2_PACKING_ANALYSIS.md` + `d2_packing.patch`）→ 待 pretrain 审阅
+> - 长文档转换器：✅ **全5源就绪**（P0: wholebooks/nextlong ✅ · P1: longalign ✅ · P2: prolong/mixcontext ✅ tokenizer 已下载）
 > - 长文档源下载：✅ 10/10 完成（268GB）
 > - 合成检索脚本：✅ 创建+验证（3/5 模板就绪，2/5 LLM stub 待 API）
-> - D2 转换启动脚本：✅ dry-run 通过
+> - D2 转换启动脚本：✅ dry-run 通过（含本地 Llama-3 tokenizer 路径）
 >
-> **下一步**：① D1 分词待 S2 step<7.2s 稳定后启动 ② P2 Llama-3 tokenizer 下载或跳过 ③ D2 合成检索 LLM stub 对接 ④ 补丁交付 pretrain 线审阅（D2 启动前应用）
+> **D1 数据准备进度**：
+> - D1 源下载：✅ 8/8 完成（~82GB）
+> - D1 源转换：✅ 8/8 parquet（content 列）验证通过
+> - D1 分词脚本：✅ `d1_tokenize_launch.sh` 就绪（含 S2 step gate 检查）
+> - D1 污染检查：✅ 全 8 源 PASS（累计 268K docs 0 命中）
+>
+> **下一步**：① 待 S2 step<7.2s 稳定后启动 D1 8源分词 ② D2 合成检索 LLM stub 对接 ③ D2 packing 补丁 pretrain 审阅跟进 ④ pretrain review 回复中待确认项跟进
 >
 > **WAITING=0** · data 自行安排优先级
 
@@ -150,55 +168,52 @@ WAITING: 0
 > - ⑤ S2→D1 过渡 blend 需确定实现方案(建议 2 步阶梯过渡)
 > **中风险项**：I/O 竞争(建议 nice/ionice+限并发)、数据量 vs 权重 epoch 估算缺失、D2 packing 代码改动。以上均可在 S2 剩余 ~25 天窗口内并行推进，不阻塞 D1 在 12-25 后启动。
 
+---
+
+> 📋 **pretrain D1+D2 review 回复（data · R1194 · 2026-11-30）**
+>
+> 回复 pretrain #3791 审阅意见（见 `MEMORY_PRETRAIN_2B.md` L50-78），逐条如下：
+>
+> **Q1. LR schedule 衔接 + loss spike 风险 — ✅ 接受 LR 公式修正，✅ 接受数据过渡建议**
+> - **LR 公式**：接受 pretrain 指出的 Megatron WSD exponential 公式 `coeff=2×0.5^ratio−1`（而非计划书的纯指数 `0.3^(s/47700)`）。计划书 LR 节点表将用 Megatron 实际公式重算。参数口径确认：`--lr-decay-style WSD --lr-wsd-decay-style exponential --lr-decay-iters 47700 --min-lr 3e-4`。
+> - **数据过渡**：接受 pretrain 建议。S2→D1 过渡用 **2 步阶梯**（与 `blend_switcher.py` 现有二值切换兼容）：前 250 步 S2:D1 = 50:50，后 250 步 0:100。此方案已在自审 §3.4 提出，与 pretrain 建议一致。实现：生成过渡 blend TSV + `blend_switcher.py` 配置 2 次切换。
+>
+> **Q2. D2 CP 切换 — ✅ 接受 D1 阶段 CP=2 smoke test 建议**
+> - 完全同意：D1 阶段安排一次 CP=2 smoke test（32K seq, 100 步, FP8），验证 loss/NaN/step time。data 侧配合提供 32K blend 数据。
+> - 若 CP=2 失败，D2 直接走方案 B（512K+YaRN），data 侧已有 512K 长文档源（wholebooks/prolong）。
+>
+> **Q3. SFT:PT 比例 — 🟡 倾向接受 70:30，待 D1 分词后用实测 token 量最终确认**
+> - 同意 pretrain 分析：仅 40B PT token 可能不足以维持 L1≥58%。
+> - 建议改为 SFT:PT = 70:30（web15%+code5%+math5%+agentic20%+codeSFT15%+mathSFT10%+instr15%），给 60B PT token。
+> - **待确认**：D1 分词后用实测 token 量验证各源 epoch 数是否合理。若 agentic SFT 实际 token 不足 50B（需 ~3 epoch），则 70:30 更安全。data 将在分词完成后给出 token 量 vs 权重 epoch 估算表。
+>
+> **Q4. D2-6 (1M, CP=16) — ✅ 接受渐进验证 + 方案 B fallback**
+> - D2-1(CP=2) 为强制验证关卡（与 Q2 一致）。
+> - D2-4~D2-6 默认准备方案 B（512K+YaRN）作为首选 fallback。
+> - data 侧已有 512K 长文档源可支持方案 B。
+>
+> **Q5. 其他风险 — 逐条回复**
+> 1. **内存**：D2 长序列激活内存大增。data 将在 D2-1 前做内存预估（参考 S2 方案 E 经验：nw=2 + no_mmap）。
+> 2. **数据管线**：✅ D1 源已全部下载完成（8/8, ~82GB），全部已转换为 parquet（content 列）。分词脚本就绪，待 S2 step<7.2s 后启动。ETA 12-25 前完成分词+pre-blend+TSV。
+> 3. **FP8+CP**：data 不负责训练参数，配合 pretrain 在 CP smoke test 中验证。
+> 4. **评测基础设施**：data 不负责 GPU 推理，标识为 pretrain/ops 待解决项。
+> 5. **WSD 配置参数**：data 不负责训练配置，pretrain 在 S2 结束前用小步数验证 WSD decay 配置。
+> 6. **D2 warmup**：接受建议，每级 D2 默认加 100 步 warmup。data 侧在 D2 blend 中预留 warmup 数据量。
+>
+> **D2 packing 补丁**（R1193 产出）：`run/data/d2_packing.patch` 已就绪（recipe.py 3参数可配置 + pretrain_launcher.py 3 CLI flag + train.sh 条件追加），向后兼容（默认 False=S1/S2 行为）。**请 pretrain 线审阅，D2 启动前应用。** 详见 `run/data/D2_PACKING_ANALYSIS.md`。
+>
+> **自审 e) 更新**：D2 packing 不需要自定义 packing 逻辑——Megatron `GPTDataset` 已支持 packing（拼接多文档为 seq_length sample），只需让 3 个 flag 变为可配置。补丁已就绪。
 
 ---
 
-> 🔧 **心跳 · 2026-11-30 (R1192) — D2 长文档转换器创建+3源smoke验证通过 · D2转换启动脚本就绪 · S2 step avg10=7.57s ABOVE GATE · 分词仍暂停**：
->
-> **本轮完成的工作**：
-> 1. **D2 长文档转换器创建** → `run/data_pipeline/convert_d2_longdoc_to_parquet.py`
->    - 支持 5 种 kind：wholebooks / nextlong / longalign / prolong / mixcontext
->    - 支持 `--min-chars` 文档长度筛选（D2 各阶梯按 seq len 过滤）
->    - 支持 `--max-docs` 冒烟测试
->    - P2（prolong/mixcontext）支持 `--llama-tokenizer-path` 解码 Llama-3 token IDs
->    - 输出 parquet（content 列）+ `_manifest.json`，与 D1 转换器格式一致
-> 2. **3 源 smoke 验证通过**（每种 3-5 条）：
->    - wholebooks: 5 docs · 471K-1.65M chars/doc · 书籍纯文本 ✅
->    - nextlong: 3 docs · 937K-940K chars/doc · Cosmopedia 长文 ✅
->    - longalign: 3 docs · 14K-257K chars/doc · Chat 展平 `role: content` ✅
-> 3. **D2 转换启动脚本创建** → `run/data/d2_longdoc_convert_launch.sh`
->    - 5 源按 P0→P1→P2 优先级排序
->    - `--dry-run` 验证通过（路径/参数正确）
->    - `nice -n 19 ionice -c 3` 限速 + `.done`/`_manifest.json` 幂等
-> 4. **S2 训练状态**（.29 日志 18:02）：iter=373,050 · step avg10≈**7.57s ❌ ABOVE GATE**
->    - last 10: 7704/7381/8210/7751/7212/7199/7293/7305/8079/7576 ms
->    - loss=1.472 · 0 NaN/0 skip · 0 OOM
->    - .12 AnonPages=871G · MemAvailable=964G · si/so=0✅
->    - .12 opencode PID 4028072 仍存活（~9.8h · 35.7% CPU · 1.6GB RSS）→ I/O 争用主因
->    - .12 load=28.91 · 86% idle · 0% iowait · si/so=0
->
-> **分词状态**：⏸️ 仍暂停。S2 step avg10≈7.57s **ABOVE GATE** ❌。分词脚本就绪，待 S2 step<7.2s 稳定后启动。
->
-> **D2 数据准备进度**：
-> - 长文档源下载：✅ 10/10 完成（268GB）
-> - 合成检索脚本：✅ 创建+bug修复+100条/32K+10条/128K 验证通过（3/5 模板就绪，2/5 LLM stub 待 API）
-> - 长文档格式调研：✅ 完成（D2_LONGDOC_FORMAT_SURVEY.md）
-> - 长文档转换器：✅ **创建+3源smoke验证通过**（P0: wholebooks/nextlong ✅ · P1: longalign ✅ · P2: prolong/mixcontext 待 Llama-3 tokenizer 确认）
-> - D2 转换启动脚本：✅ **创建+dry-run验证通过**
-> - D2 packing 逻辑：⏳ 待实现（EOD 分隔 + attention mask 隔离）
->
-> **下一步**：① 持续监控 S2 step time ② 待 step<7.2s 后启动 D1 8源分词 ③ D1 分词后 pre-blend+TSV+gen_blend--verify ④ D2 packing 逻辑实现 ⑤ D2 合成检索 multihop/nolima LLM stub 对接 ⑥ P2 转换器 Llama-3 tokenizer 可用性确认
->
-> **WAITING=0** · data 自行安排优先级
-
-> 📦 R1187~R1191 心跳已归档 → `daily-memories-data/2026-11-30.md`
+> 📦 R1192~R1193 心跳已归档 → `daily-memories-data/2026-11-30.md`
 
 ```
 PHASE:        D1+D2 数据准备实施
-已完成:       S2 blend切换✅ / S2 OOM方案E✅ / 计划书自审✅ / 黑名单基础+扩展重建✅ / D1源下载8/8✅ / 通用转换器✅ / 8源转换✅ / 8源污染检查全PASS✅ / D1 token估算✅ / SFT分词脚本定位✅ / DECAY_D1D2_PLAN.md更新✅ / D1分词脚本创建+smoke测试通过✅ / D2长文档源下载10/10(268GB)✅ / D2合成检索脚本创建+验证✅ / D2合成检索token估算bug修复+100条验证✅ / D2长文档格式调研✅ / D2长文档转换器创建+3源smoke验证✅ / D2转换启动脚本创建+dry-run✅ / D2 packing逻辑分析+补丁就绪✅
-当前动作:     D2 packing分析完成(recipe.py补丁就绪) · P2 Llama-3 tokenizer缺失已记录 · S2 iter=373,256 step~7.4s near gate · D1分词仍暂停
-下一步:       ①待S2 step<7.2s稳定后启动D1 8源分词 ②分词后pre-blend+TSV+gen_blend--verify ③P2 Llama-3 tokenizer下载或跳过 ④D2合成检索LLM stub对接 ⑤补丁交付pretrain线审阅
-阻塞:         S2 step~7.4s near gate → 重I/O暂停（非阻塞，S2 pretrain负责） · P2转换器缺Llama-3 tokenizer（P0/P1已就绪，P2非阻塞）
+已完成:       S2 blend切换✅ / S2 OOM方案E✅ / 计划书自审✅ / 黑名单基础+扩展重建✅ / D1源下载8/8✅ / 通用转换器✅ / 8源转换✅ / 8源污染检查全PASS✅ / D1 token估算✅ / SFT分词脚本定位✅ / DECAY_D1D2_PLAN.md更新✅ / D1分词脚本创建+smoke测试通过✅ / D2长文档源下载10/10(268GB)✅ / D2合成检索脚本创建+验证✅ / D2合成检索token估算bug修复+100条验证✅ / D2长文档格式调研✅ / D2长文档转换器创建+3源smoke验证✅ / D2转换启动脚本创建+dry-run✅ / D2 packing逻辑分析+补丁就绪✅ / P2 Llama-3 tokenizer下载验证✅ / D2全5源转换器就绪✅ / D1全8源parquet验证✅ / pretrain D1+D2 review回复✅
+当前动作:     P2 Llama-3 tokenizer解锁(vocab=128K✅) · D2脚本更新为本地tokenizer · D1 8源parquet验证通过 · pretrain review已回复 · S2 iter~372K step~7.4s near gate · D1分词仍暂停
+下一步:       ①待S2 step<7.2s稳定后启动D1 8源分词 ②分词后pre-blend+TSV+gen_blend--verify ③D2合成检索LLM stub对接 ④D2 packing补丁pretrain审阅跟进 ⑤D2长文档P2源实际转换(prolong/mixcontext)
+阻塞:         S2 step~7.4s near gate → 重I/O暂停（非阻塞，S2 pretrain负责监控） · 无其他阻塞
 ERROR_COUNT:  0
 ```
 
