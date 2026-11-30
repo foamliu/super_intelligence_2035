@@ -2,6 +2,31 @@
 
 WAITING: 0
 
+> 🔧 **心跳 · 2026-11-30 (R1193) — D2 packing 逻辑分析完成 · 补丁就绪 · P2 Llama-3 tokenizer 缺失已记录 · S2 iter=373,256 loss=1.499 · step~7.4s near gate**：
+>
+> **本轮完成的工作**：
+> 1. **D2 packing 逻辑分析** → `run/data/D2_PACKING_ANALYSIS.md`
+>    - 结论：D2 packing **不需要写新代码**，只需让 Megatron 已有的 3 个 flag（`reset_position_ids` / `reset_attention_mask` / `eod_mask_loss`）变为可配置
+>    - 阻塞点：`mamba2_hybrid_2b/recipe.py:371-375` 硬编码 `False`；`pretrain_launcher.py` 无对应 CLI 参数
+>    - 补丁文件 → `run/data/d2_packing.patch`（向后兼容，默认 False = S1/S2 行为，不影响 S2）
+>    - Mamba-2 SSM 跨 EOD 状态 = S1/S2 既有行为，非阻塞
+>    - D2-4/5（256K+）需 `--no-create-attention-mask-in-dataloader`（mask 显存过大）
+> 2. **P2 转换器 Llama-3 tokenizer 缺失** → 系统无 Llama-3 tokenizer；prolong/mixcontext 源需 Llama-3 tokenizer 解码预分词数据。P0（wholebooks/nextlong）+ P1（longalign）已验证通过，P2 暂阻塞（需下载 Llama-3 tokenizer 或跳过这两源）
+> 3. **S2 训练状态**（TB 18:27）：iter=373,256 · loss=1.4990 · 23,256 events · 0 NaN
+>    - .12 AnonPages=871G · MemAvailable=962G · load=27.55 · si/so=0 ✅
+>    - S2 已连续运行 ~23,256 步 0 OOM（方案 E 持续达标）
+>
+> **D2 数据准备进度**：
+> - D2 packing 逻辑：✅ **分析完成+补丁就绪**（`D2_PACKING_ANALYSIS.md` + `d2_packing.patch`）
+> - 长文档转换器：✅ 创建+3源smoke验证（P0/P1 ✅ · P2 阻塞：缺 Llama-3 tokenizer）
+> - 长文档源下载：✅ 10/10 完成（268GB）
+> - 合成检索脚本：✅ 创建+验证（3/5 模板就绪，2/5 LLM stub 待 API）
+> - D2 转换启动脚本：✅ dry-run 通过
+>
+> **下一步**：① D1 分词待 S2 step<7.2s 稳定后启动 ② P2 Llama-3 tokenizer 下载或跳过 ③ D2 合成检索 LLM stub 对接 ④ 补丁交付 pretrain 线审阅（D2 启动前应用）
+>
+> **WAITING=0** · data 自行安排优先级
+
 > 📋 **2026-11-30 用户令 · data 负责 Decay D1+D2 计划书后续维护与实施**
 >
 > **用户原话**：「安排 data 负责这个计划书后续的维护和实施」
@@ -170,10 +195,10 @@ WAITING: 0
 
 ```
 PHASE:        D1+D2 数据准备实施
-已完成:       S2 blend切换✅ / S2 OOM方案E✅ / 计划书自审✅ / 黑名单基础+扩展重建✅ / D1源下载8/8✅ / 通用转换器✅ / 8源转换✅ / 8源污染检查全PASS✅ / D1 token估算✅ / SFT分词脚本定位✅ / DECAY_D1D2_PLAN.md更新✅ / D1分词脚本创建+smoke测试通过✅ / D2长文档源下载10/10(268GB)✅ / D2合成检索脚本创建+验证✅ / D2合成检索token估算bug修复+100条验证✅ / D2长文档格式调研✅ / D2长文档转换器创建+3源smoke验证✅ / D2转换启动脚本创建+dry-run✅
-当前动作:     D2长文档转换器smoke验证通过(wholebooks/nextlong/longalign 3源) · D2转换启动脚本就绪 · S2 step avg10=7.57s ABOVE GATE · D1分词仍暂停
-下一步:       ①待S2 step<7.2s稳定后启动D1 8源分词 ②分词后pre-blend+TSV+gen_blend--verify ③D2 packing逻辑实现 ④D2合成检索LLM stub对接 ⑤P2转换器Llama-3 tokenizer确认
-阻塞:         S2 step avg10≈7.57s ABOVE GATE → 重I/O暂停（非阻塞，S2 pretrain负责，.12 opencode仍存活）
+已完成:       S2 blend切换✅ / S2 OOM方案E✅ / 计划书自审✅ / 黑名单基础+扩展重建✅ / D1源下载8/8✅ / 通用转换器✅ / 8源转换✅ / 8源污染检查全PASS✅ / D1 token估算✅ / SFT分词脚本定位✅ / DECAY_D1D2_PLAN.md更新✅ / D1分词脚本创建+smoke测试通过✅ / D2长文档源下载10/10(268GB)✅ / D2合成检索脚本创建+验证✅ / D2合成检索token估算bug修复+100条验证✅ / D2长文档格式调研✅ / D2长文档转换器创建+3源smoke验证✅ / D2转换启动脚本创建+dry-run✅ / D2 packing逻辑分析+补丁就绪✅
+当前动作:     D2 packing分析完成(recipe.py补丁就绪) · P2 Llama-3 tokenizer缺失已记录 · S2 iter=373,256 step~7.4s near gate · D1分词仍暂停
+下一步:       ①待S2 step<7.2s稳定后启动D1 8源分词 ②分词后pre-blend+TSV+gen_blend--verify ③P2 Llama-3 tokenizer下载或跳过 ④D2合成检索LLM stub对接 ⑤补丁交付pretrain线审阅
+阻塞:         S2 step~7.4s near gate → 重I/O暂停（非阻塞，S2 pretrain负责） · P2转换器缺Llama-3 tokenizer（P0/P1已就绪，P2非阻塞）
 ERROR_COUNT:  0
 ```
 
