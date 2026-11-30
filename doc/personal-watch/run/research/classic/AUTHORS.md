@@ -6,7 +6,8 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
-> **当前计数（2026-11-30 09:0x · r306）**：作者 **476** 人（编号最大 **476**）· X 已核验 **181**（本轮 **+0** 计入双源核验：`@LiamFedus`〔`og:title`=`Liam Fedus (@LiamFedus) on X`、bio=`Building industrial-scale science at @periodiclabs`〕与 `@RobertoDessi`〔`og:title`=`Roberto Dessì (@RobertoDessi) on X`〕均**单源**、无本人主页外链二次核 ⇒ 记「可跟踪 / 待核」、**不计入已核验**；Jane Dwivedi-Yu 未找到 X，不猜）· 已发信 **208**（台账 #1–#208；本窗 **+1**：#208 Roberto Dessì 意英混排〔意语称谓一句 + 英文正文 194 词〕；今日 **4/12**）· 实质回信 **9 封 / 8 位作者**（≈4.3%；IMAP 只读再核 INBOX **70**，与 r305 持平；无新实质回信、无新退信；退信 **9**）。本轮 **+3**：William Fedus（Periodic Labs〔X bio〕，Switch Transformer 共同一作；B 级旧地址 `liamfedus@google.com`〔2022 PDF 单源、时效存疑 ⇒ 不发信〕；X `@LiamFedus` 单源待核 ⇒ 仅建档）· Jane Dwivedi-Yu（Meta AI Research，Toolformer 二作；无 A/B 级公开邮箱、主页未定位；X 未找到 ⇒ 仅建档）· Roberto Dessì（Not Diamond / 论文时 Meta AI + UPF，Toolformer 三作；A 级 `roberto.dessi11@gmail.com`〔本人主页 `200` / 17,441 B 明文〕；X `@RobertoDessi` 单源待核 ⇒ **已发信 #208**，意英混排）。
+> **当前计数（2026-11-30 12:0x · r307）**：作者 **479** 人（编号最大 **479**）· X 已核验 **182**（本轮 **+1**：`@SamuelAlbanie` 由本人主页 <https://samuelalbanie.com/> `200` / 11,546 B 外链 `twitter.com/SamuelAlbanie` + 代理抓 `x.com/SamuelAlbanie` `200` / 176,090 B，`og:title`=`Samuel Albanie 🇬🇧 (@SamuelAlbanie) on X`、bio=`mid training @GoogleDeepMind` ⇒ 双源；Hado `@hadovanhasselt` 仅 `og:title` 单源、本人主页 `hadovanhasselt.com` 无 X 外链二次核 ⇒ 待核、不计入；Jie Hu 未找到 X，不猜）· 已发信 **209**（台账 #1–#209；本窗 **+1**：#209 Samuel Albanie 英文〔正文 190 词〕；今日 **5/12**）· 实质回信 **9 封 / 8 位作者**（≈4.3%；IMAP 只读再核 INBOX **71**，较 r306 的 70 **+1** = 腾讯云备案通知〔非学术回信〕；`SINCE 30-Nov` 无新实质回信、无新退信；退信 **9**）。本轮 **+3**：Hado van Hasselt（Google DeepMind，Double DQN 一作；本人主页 `hadovanhasselt.com` `200` / 91,679 B 无明文邮箱；X `@hadovanhasselt` 单源待核 ⇒ 仅建档）· Jie Hu 胡杰（SE-Net 一作；GitHub `hujie-frank` `200` / 156,561 B 无邮箱与 X、个人主页未定位 ⇒ 仅建档）· Samuel Albanie（Cambridge / 现 Google DeepMind，SE-Net 三作；A 级 `samuel.albanie.academic@gmail.com`〔本人主页 `mailto:` 明文 `200` / 11,546 B〕；X `@SamuelAlbanie` 双源 ⇒ **已发信 #209**，英文）。
+> **当前计数（前一 · 2026-11-30 09:0x · r306）**：作者 **476** 人（编号最大 **476**）· X 已核验 **181**（本轮 **+0** 计入双源核验：`@LiamFedus`〔`og:title`=`Liam Fedus (@LiamFedus) on X`、bio=`Building industrial-scale science at @periodiclabs`〕与 `@RobertoDessi`〔`og:title`=`Roberto Dessì (@RobertoDessi) on X`〕均**单源**、无本人主页外链二次核 ⇒ 记「可跟踪 / 待核」、**不计入已核验**；Jane Dwivedi-Yu 未找到 X，不猜）· 已发信 **208**（台账 #1–#208；本窗 **+1**：#208 Roberto Dessì 意英混排〔意语称谓一句 + 英文正文 194 词〕；今日 **4/12**）· 实质回信 **9 封 / 8 位作者**（≈4.3%；IMAP 只读再核 INBOX **70**，与 r305 持平；无新实质回信、无新退信；退信 **9**）。本轮 **+3**：William Fedus（Periodic Labs〔X bio〕，Switch Transformer 共同一作；B 级旧地址 `liamfedus@google.com`〔2022 PDF 单源、时效存疑 ⇒ 不发信〕；X `@LiamFedus` 单源待核 ⇒ 仅建档）· Jane Dwivedi-Yu（Meta AI Research，Toolformer 二作；无 A/B 级公开邮箱、主页未定位；X 未找到 ⇒ 仅建档）· Roberto Dessì（Not Diamond / 论文时 Meta AI + UPF，Toolformer 三作；A 级 `roberto.dessi11@gmail.com`〔本人主页 `200` / 17,441 B 明文〕；X `@RobertoDessi` 单源待核 ⇒ **已发信 #208**，意英混排）。
 > **当前计数（前一 · 2026-11-30 06:0x · r305）**：作者 **473** 人（编号最大 **473**）· X 已核验 **181**（本轮 **+0**：三位新作者 Tomer Koren / Krzysztof Choromanski / Adrian Weller 的候选同名 X 均经 `og:title` / bio 核为**他人**〔`@tomerkoren` bio 为希伯来语句无机构、`@KChoromanski`=`Kmac`、`@kchoro`=`Daniel Villalobos`、`@adrianweller`=`24 followers · Adelaide`〕⇒ 记「未找到 X」，不猜、不计入）· 已发信 **207**（台账 #1–#207；本窗 **+1**：#207 Adrian Weller 英文〔正文 187 词〕；今日 **3/12**）· 实质回信 **9 封 / 8 位作者**（≈4.4%；IMAP 只读再核 INBOX **70**，较 r304 持平；无新实质回信、无新退信；退信 **9**）。本轮 **+3**：Tomer Koren（TAU，Shampoo 共同作者；无 A 级明文邮箱、候选 X 非本人 ⇒ 待跟踪）· Krzysztof Choromanski（Google DeepMind，Performers 一作；无 A 级明文邮箱、候选 X 非本人 ⇒ 待跟踪）· Adrian Weller（Cambridge，Performers 末位资深作者；A 级 `aw665@cam.ac.uk`〔工程系官方页明文〕；X 候选人非本人 ⇒ **已发信 #207**，英文）。
 > **当前计数（上一轮 · 2026-11-30 03:0x · r304）**：作者 **470** 人（编号最大 **470**）· X 已核验 **181**（本轮 **+2**：`@SchmidhuberAI` 由 X 页 `og:title`＝`Jürgen Schmidhuber (@SchmidhuberAI) on X` + bio 含 `deepest learning` 二次核对；`@gizacard` 由 `og:title`＝`Gautier Izacard (@gizacard) on X` + bio `@MicrosoftAI` 二次核对；Oriol Vinyals `@OriolVinyalsML` 仅 `og:title` 单源、无 bio/主页二次核 ⇒ **待核、不计入**；Edouard Grave 未找到 X、不猜）· 已发信 **206**（台账 #1–#206；本窗 **+1**：#206 Jürgen Schmidhuber 德英混排〔英文正文 192 词〕；今日 **2/12**）· 实质回信 **9 封 / 8 位作者**（≈4.4%；IMAP 只读再核 INBOX **70**，较 r302 的 69 **+1** = 新实质回信 **#92 Kushagra Bainsla**〔`2611.23035`，`replies/2611.23035.md`；对方称我方邮件落垃圾箱 ⇒ 延迟约 10 天〕；退信 **9**）。本轮 **+3**：Oriol Vinyals（Google DeepMind，Pointer Networks 一作；邮箱未公开；X `@OriolVinyalsML` 单源待核 ⇒ 待跟踪）· Jürgen Schmidhuber（IDSIA，Highway Networks 资深作者；A 级 `juergen@idsia.ch`〔官方页明文〕；X `@SchmidhuberAI` 双源 ⇒ **已发信 #206**，德英混排）· Gautier Izacard（Microsoft AI，FiD 一作；无 A 级邮箱〔仅 2020 旧 fb.com〕；X `@gizacard` 双源 ⇒ 待跟踪）。
 > **当前计数（上一轮 · 2026-11-30 00:0x · r302）**：作者 **467** 人（编号最大 **467**）· X 已核验 **179**（本轮 **+1**：`@jiayq` 由 X 页 `og:title`＝`Yangqing Jia (@jiayq) / X` + bio＝`Founder & CEO at Intent Lab. Built caffe, ONNX, PyTorch 1.0. Formerly Google Brain / Meta / Alibaba / Lepton AI / NVIDIA.` 二次核对〔bio 明列 Caffe，与其 GoogLeNet 作者身份一致〕；Aviral Kumar 的 `@Aviral_kumar` 200 但 bio 无 CMU 对齐 ⇒ **不认定**；Xiangning Chen 未找到 X、不猜）· 已发信 **205**（台账 #1–#205；本窗 **+1**：#205 Aviral Kumar 英文信；今日 **1/12**）· 实质回信仍 **8 封 / 7 位作者**（≈3.9%；IMAP 只读再核 INBOX **69**，较 r301 的 71 少 2〔非本线操作〕；`SINCE 30-Nov` 0 封、无新实质回信、无新退信；退信 **9**）。本轮 **+3**：Aviral Kumar（CMU，CQL 一作；A 级 `aviralku@andrew.cmu.edu`〔本人主页 <https://aviralkumar2907.github.io/> `200` / 4,045 B `mailto:` 明文〕；X 未认定 ⇒ **已发信 #205**，英文）· Xiangning Chen（Lion 一作，论文时 Google / UCLA；B 级 `xiangning@cs.ucla.edu`〔Lion PDF 首页单源〕；X 未找到 ⇒ 仅建档）· Yangqing Jia 贾扬清（Intent Lab 创始人/CEO，GoogLeNet 作者；邮箱未公开；X `@jiayq` 双源 ⇒ 仅建档）。
@@ -6674,3 +6675,42 @@
 | X 账号 | **`@RobertoDessi`**（`x.com/robertodessi` `HTTP 200` / 135,153 B；`og:title`=`Roberto Dessì (@RobertoDessi) on X`，姓名逐字；⚠️ 本人主页无 X 外链二次核 ⇒ **单源、待核**，不计入已核验） |
 | 状态 | **已发信**（#208，意大利语称谓一句 + 英文正文 **194 词**，2026-11-30 09:04:24；主题 = loss-reduction 保留准则、漏调/误调、调用组合） |
 | 备注 | 语言=意大利语(判据=意大利姓名族属 Dessì + 意大利 La Sapienza / Pompeu Fabra 经历；意大利语属「母语称谓 + 英文正文」清单，🚫 未因论文英文 / 现公司英文环境判纯英文)。Toolformer 自监督工具调用；对 posttrain 冷启动数据过滤与 harness 调用判分直接相关。 |
+
+### 477. Hado van Hasselt
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hado van Hasselt（荷兰姓名族属〔van〕⇒ 荷兰语称谓问候 + 英文正文） |
+| 机构 | **Google DeepMind**（论文时；本人主页标题 `Hado van Hasselt – Researching AI`，未逐字核当前头衔） |
+| 代表论文 | **Deep Reinforcement Learning with Double Q-learning**（2015，B 轨 **#510**，arXiv `1509.06461`，**一作**；AAAI 2016） |
+| 邮箱 | **未公开**（本人主页 <https://hadovanhasselt.com/> `HTTP 200` / 91,679 B，页内无 `mailto:` / 明文邮箱；🚫 不臆造） |
+| 主页 | <https://hadovanhasselt.com/>（`200` / 91,679 B；2026-11-30 12:0x） |
+| X 账号 | **`@hadovanhasselt`**（`x.com/hadovanhasselt` 经代理 `HTTP 200` / 72,178 B；`og:title`=`Hado van Hasselt (@hadovanhasselt) on X`；⚠️ 本人主页无 X 外链二次核 ⇒ **单源、待核**，不计入已核验；另 bio 仅 `3 followers · 2 following`，活跃度低、不据此判身份） |
+| 状态 | **待跟踪**（无 A 级明文邮箱、X 单源 ⇒ 仅建档，不发信） |
+| 备注 | 语言=荷兰语(判据=荷兰姓名族属 van Hasselt + DeepMind 国际机构；荷兰语属「母语称谓 + 英文正文」清单)。Double Q-learning 对 Q 值过估计的抑制；对 posttrain 的 RLVR 优势估计与 harness 奖励口径直接相关。 |
+
+### 478. Jie Hu（胡杰）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jie Hu（胡杰；拼音姓名可还原中文名 + 华人学者 ⇒ 若发信按**中文**写） |
+| 机构 | **未核**（TPAMI 版 PDF 首页作者块仅列姓名，未给机构；🚫 不据记忆臆造） |
+| 代表论文 | **Squeeze-and-Excitation Networks**（2018 CVPR / 2019 TPAMI，B 轨 **#512**，arXiv `1709.01507`，**一作**） |
+| 邮箱 | **未公开**（GitHub `hujie-frank` `HTTP 200` / 156,561 B 页内无邮箱；未定位个人主页；🚫 不臆造） |
+| 主页 | **未定位**（🚫 不臆造） |
+| X 账号 | **未找到 X**（GitHub 无 x/twitter 外链；不猜） |
+| 状态 | **待跟踪**（无公开 A/B 级邮箱、无确认主页与 X ⇒ 仅建档） |
+| 备注 | 语言=中文(判据=拼音姓名可还原中文名「胡杰」+ 华人学者；🚫 不因论文英文 / GitHub 英文界面判英文)。SE 块的通道 squeeze-excitation 重校准；对 vision 小编码器与 zhulong 每层成本口径直接相关。 |
+
+### 479. Samuel Albanie
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Samuel Albanie（英国姓名族属〔X bio 标 🇬🇧〕⇒ 英文信） |
+| 机构 | **Google DeepMind**（X bio 逐字 `mid training @GoogleDeepMind`，2026 当前；论文时 **University of Cambridge**） |
+| 代表论文 | **Squeeze-and-Excitation Networks**（2018 CVPR / 2019 TPAMI，B 轨 **#512**，arXiv `1709.01507`，**三作**） |
+| 邮箱 | **A 级** `samuel.albanie.academic@gmail.com`（本人主页 <https://samuelalbanie.com/> `HTTP 200` / 11,546 B，页内 `mailto:` 明文；2026-11-30 12:0x 当场复核） |
+| 主页 | <https://samuelalbanie.com/>（`200` / 11,546 B；2026-11-30 12:0x） |
+| X 账号 | **`@SamuelAlbanie`**（本人主页外链 `twitter.com/SamuelAlbanie` + 代理抓 `x.com/SamuelAlbanie` `HTTP 200` / 176,090 B，`og:title`=`Samuel Albanie 🇬🇧 (@SamuelAlbanie) on X`、bio=`mid training @GoogleDeepMind` ⇒ **双源、已核验**） |
+| 状态 | **已发信**（#209，英文正文 **190 词**，2026-11-30 12:1x；主题 = SE 的 reduction ratio、增益来源与小编码器 / 域偏移下的表现） |
+| 备注 | 语言=英文(判据=英国姓名族属 + 英/美机构)。SE 通道注意力重校准；对 vision 小编码器、pretrain 架构对照与 zhulong 成本口径直接相关。 |
