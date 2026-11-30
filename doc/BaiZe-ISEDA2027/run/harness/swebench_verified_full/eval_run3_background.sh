@@ -64,3 +64,19 @@ echo "" | tee -a "$LOGFILE"
 echo "=== eval_run3_background DONE $(date '+%Y-%m-%d %H:%M:%S') ===" | tee -a "$LOGFILE"
 echo "=== All 8 eval JSONs (run3): ===" | tee -a "$LOGFILE"
 ls -la reports/eval_doubao_pro_*_run3.json 2>/dev/null | tee -a "$LOGFILE"
+
+# ── Phase 4: Auto-generate 3-run summary report + JSON ──
+echo "" | tee -a "$LOGFILE"
+echo "[$(date '+%H:%M:%S')] === Generating 3-run summary report ===" | tee -a "$LOGFILE"
+GEN_SCRIPT="$VF_DIR/../gen_report_doubao_pro_8way_3run.py"
+if [ -f "$GEN_SCRIPT" ]; then
+    python3 "$GEN_SCRIPT" 2>&1 | tee -a "$LOGFILE"
+    echo "[$(date '+%H:%M:%S')] 3-run report generated." | tee -a "$LOGFILE"
+else
+    echo "[$(date '+%H:%M:%S')] WARNING: gen_report_doubao_pro_8way_3run.py not found at $GEN_SCRIPT" | tee -a "$LOGFILE"
+    echo "  Run manually: python3 $VF_DIR/../gen_report_doubao_pro_8way_3run.py" | tee -a "$LOGFILE"
+fi
+
+echo "" | tee -a "$LOGFILE"
+echo "=== ALL DONE (eval + 3-run report) $(date '+%Y-%m-%d %H:%M:%S') ===" | tee -a "$LOGFILE"
+echo "Next steps (manual, next wake): Stage B 三重落盘 (git commit + tarball + sidecar)" | tee -a "$LOGFILE"
