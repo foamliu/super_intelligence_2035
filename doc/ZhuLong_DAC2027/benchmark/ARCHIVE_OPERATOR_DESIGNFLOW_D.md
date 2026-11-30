@@ -3561,3 +3561,43 @@ WAITING: 0 · DEBT: 0 (r1788 teeth-guard 监控轮 cycle6 round2 TrMatchHelper-0
 > r1835-r1836 流水原文（r1835 round37 IOBufTune-001 + r1836 round38 SramButterfly-001, 全green无回归）
 > r1834 流水原文见 daily_D_2026-11-30_r1834.md（r1834 round36 SelFigReport-001 全green无回归）
 > r1833 流水原文见 daily_D_2026-11-30_r1833.md（r1833 round36 CosWaveWdf-001 coverage-gap补 全green无回归·9/9 L2.live case本周期内均已spot-check）
+
+
+## 归档批次 r1909-释体积（r1811-r1832 static spot-check 流水原文，2026-12-01 r1909）
+
+> r1832 流水原文见 daily_D_2026-11-30_r1832.md（r1832 teeth-guard static spot-check cycle6 round35 FullAdderSchemBuild-001 全green无回归·D-pure池耗尽造题让位, 详见 daily_D_2026-11-30_r1832.md）
+> r1831 流水原文见 daily_D_2026-11-30_r1831.md（r1831 teeth-guard static spot-check cycle6 round34 TrMatchHelper-001 全green无回归·D-pure池耗尽造题让位·释压归档r1795-r1801, 详见 daily_D_2026-11-30_r1831.md）
+> r1828 流水原文见 daily_D_2026-11-30_r1828.md（r1828 teeth-guard static spot-check cycle6 round31 OpenDmViewsProduce-001 全green无回归·D-pure池耗尽造题让位, 详见 daily_D_2026-11-30_r1828.md）
+> r1827 流水原文见 daily_D_2026-11-30_r1827.md（r1827 teeth-guard static spot-check cycle6 round30 SkillToAether-001 全green无回归·D-pure池耗尽造题让位, 详见 daily_D_2026-11-30_r1827.md）
+> r1824 流水原文见 daily_D_2026-11-30_r1824.md（r1824 teeth-guard 监控轮 cycle6 round27 FullAdderSchemBuild-001 static spot-check 全green无回归·D-pure池耗尽造题让位, 详见 daily_D_2026-11-30_r1824.md）
+> r1823 流水原文见 daily_D_2026-11-30_r1823.md（r1823 teeth-guard 监控轮 cycle6 round26 TrMatchHelper-001 static spot-check 全green无回归·D-pure池耗尽造题让位, 详见 daily_D_2026-11-30_r1823.md）
+> r1822 流水原文见 daily_D_2026-11-30_r1822.md（r1822 teeth-guard 监控轮 cycle6 round25 SramButterfly-001 static spot-check 全green无回归·D-pure池耗尽造题让位, 详见 daily_D_2026-11-30_r1822.md）
+> r1821 流水原文见 daily_D_2026-11-30_r1821.md（r1821 teeth-guard 监控轮 cycle6 round24 AeDelCellCurCellProduce-001 static spot-check 全green无回归·D-pure池耗尽造题让位, 详见 daily_D_2026-11-30_r1821.md）
+> r1820 流水原文见 daily_D_2026-11-30_r1820.md（r1820 teeth-guard 监控轮 cycle6 round23 OpenDmViewsProduce-001 static spot-check 全green无回归·D-pure池耗尽造题让位, 详见 daily_D_2026-11-30_r1820.md）
+> r1819 流水原文见 daily_D_2026-11-30_r1819.md（r1819 teeth-guard 监控轮 cycle6 round22 SkillToAether-001 static spot-check 全green无回归·D-pure池耗尽造题让位, 详见 daily_D_2026-11-30_r1819.md）
+> r1818 流水原文见 daily_D_2026-11-30_r1818.md（r1818 teeth-guard 监控轮 cycle6 round21 IOBufTune-001 static spot-check 全green无回归·D-pure池耗尽造题让位, 详见 daily_D_2026-11-30_r1818.md）
+> r1817 流水原文见 daily_D_2026-11-30_r1817.md（r1817 teeth-guard 监控轮 cycle6 round20 SelFigReport-001 static spot-check 全green无回归·D-pure池耗尽造题让位, 详见 daily_D_2026-11-30_r1817.md）
+> r1816 流水原文见 daily_D_2026-11-30_r1816.md（r1816 teeth-guard 监控轮 cycle6 round19 FullAdderSchemBuild-001 static spot-check 全green无回归·D-pure池耗尽造题让位, 详见 daily_D_2026-11-30_r1816.md）
+> r1814 流水原文见 daily_D_2026-11-30_r1814.md（r1814 teeth-guard 监控轮 cycle6 round17 SramButterfly-001 static spot-check 全green无回归·D-pure池耗尽造题让位, 详见 daily_D_2026-11-30_r1814.md）
+> r1811 流水原文见 daily_D_2026-11-30_r1811.md（r1811 teeth-guard 监控轮 cycle6 round14 SkillToAether-001 static spot-check 全green无回归·D-pure池耗尽造题让位, 详见 daily_D_2026-11-30_r1811.md）
+
+
+## 归档批次 r1909-释体积-续（r1869-r1886 static spot-check 流水原文，2026-12-01 r1909）
+
+> r1886 流水原文见 daily_D_2026-11-30_r1886.md（r1886 teeth-guard static spot-check cycle6 round88 TrMatchHelper-001 全green无回归无drift·D-pure池耗尽造题让位, 详见 daily_D_2026-11-30_r1886.md）
+> r1885 流水原文见 daily_D_2026-11-30_r1885.md（r1885 teeth-guard static spot-check cycle6 round87 SramButterfly-001 全green无回归无drift·D-pure池耗尽造题让位, 详见 daily_D_2026-11-30_r1885.md）
+> r1884 流水原文见 daily_D_2026-11-30_r1884.md（r1884 teeth-guard static spot-check cycle6 round86 AeDelCellCurCellProduce-001 全green+meta sha-sync fix(meta.check_sha256/check_size ABSENT→补齐3-way sync 40d0c4f5/22244)·D-pure池耗尽造题让位, 详见 daily_D_2026-11-30_r1884.md）
+> r1883 流水原文见 daily_D_2026-11-30_r1883.md（r1883 teeth-guard static spot-check cycle6 round85 IOBufTune-001 全green无回归·D-pure池耗尽造题让位, 详见 daily_D_2026-11-30_r1883.md）
+> r1882 流水原文见 daily_D_2026-11-30_r1882.md（r1882 teeth-guard static spot-check cycle6 round84 SelFigReport-001 全green无回归·D-pure池耗尽造题让位, 详见 daily_D_2026-11-30_r1882.md）
+> r1881 流水原文见 daily_D_2026-11-30_r1881.md（r1881 teeth-guard static spot-check cycle6 round83 FullAdderSchemBuild-001 全green无回归·D-pure池耗尽造题让位, 详见 daily_D_2026-11-30_r1881.md）
+> r1880 流水原文见 daily_D_2026-11-30_r1880.md（r1880 teeth-guard static spot-check cycle6 round82 OpenDmViewsProduce-001 全green无回归·D-pure池耗尽造题让位, 详见 daily_D_2026-11-30_r1880.md）
+> r1878 流水原文见 daily_D_2026-11-30_r1878.md（r1878 teeth-guard static spot-check cycle6 round80 SelFigReport-001 全green无回归·D-pure池耗尽造题让位, 详见 daily_D_2026-11-30_r1878.md）
+> r1877 流水原文见 daily_D_2026-11-30_r1877.md（r1877 teeth-guard static spot-check cycle6 round79 FullAdderSchemBuild-001 全green无回归·D-pure池耗尽造题让位, 详见 daily_D_2026-11-30_r1877.md）
+> r1875 流水原文见 daily_D_2026-11-30_r1875.md（r1875 teeth-guard static spot-check cycle6 round77 IOBufTune-001 全green+meta sha-sync fix(meta.check_sha256/check_size缺失→补齐3-way sync a71bc59f/24941)·D-pure池耗尽造题让位, 详见 daily_D_2026-11-30_r1875.md）
+> r1876 流水原文见 daily_D_2026-11-30_r1876.md（r1876 teeth-guard static spot-check cycle6 round78 OpenDmViewsProduce-001 全green+meta sha-sync fix(3f586f1b/20545 stale→0b214ecc/20381 3-way SYNCED)·D-pure池耗尽造题让位, 详见 daily_D_2026-11-30_r1876.md）
+> r1874 流水原文见 daily_D_2026-11-30_r1874.md（r1874 teeth-guard static spot-check cycle6 round76 SelFigReport-001 全green+meta sha-sync fix(d33fd210→251621bc latent drift from r1825)·D-pure池耗尽造题让位, 详见 daily_D_2026-11-30_r1874.md）
+> r1873 流水原文见 daily_D_2026-11-30_r1873.md（r1873 teeth-guard static spot-check cycle6 round75 FullAdderSchemBuild-001 全green无回归·D-pure池耗尽造题让位, 详见 daily_D_2026-11-30_r1873.md）
+> r1872 流水原文见 daily_D_2026-11-30_r1872.md（r1872 teeth-guard static spot-check cycle6 round74 SramButterfly-001 全green无回归·D-pure池耗尽造题让位, 详见 daily_D_2026-11-30_r1872.md）
+> r1871 流水原文见 daily_D_2026-11-30_r1871.md（r1871 teeth-guard static spot-check cycle6 round73 SkillToAether-001 全green无回归·D-pure池耗尽造题让位, 详见 daily_D_2026-11-30_r1871.md）
+> r1870 流水原文见 daily_D_2026-11-30_r1870.md（r1870 teeth-guard static spot-check cycle6 round72 TrMatchHelper-001 全green无回归·D-pure池耗尽造题让位, 详见 daily_D_2026-11-30_r1870.md）
+> r1869 流水原文见 daily_D_2026-11-30_r1869.md（r1869 teeth-guard static spot-check cycle6 round71 AeDelCellCurCellProduce-001 全green无回归·D-pure池耗尽造题让位, 详见 daily_D_2026-11-30_r1869.md）
