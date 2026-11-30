@@ -1476,3 +1476,4 @@ gu7pf					case	CalibreOverlapArea-001	2026-11-28 09:01
 messages_jekw4.json	legendd	hfeg0plg78	394	layout_aether	parked		2026-11-30 09:44	r1628: host hfeg0plg78 ssh timed out from .75, could not scp trace; released
 1795585875152_0tn63.messages.json	eunicef	hfeg0pkn003	390	layout_virtuoso	case	EDA-Eval-DesignFlow-PostLayoutFlowVerdict-001	2026-11-30 09:44	r1628 delivered L1 layout_virtuoso/postlayout_flow; 19 断言; ref PASS+4neg FAIL+leak-free+SKIP_RUN OK
 1795743367882_cgltl.messages.json	weihanwu	hfeg0plg74	249	physical_verify	case	EDA-Eval-DesignFlow-LvsNonFloatPinExtract-001	2026-11-30 10:24	
+1795593213103_jekw4.messages.json	legendd	hfeg0plg78	394	layout_aether	parked		2026-11-30 11:18	r1633 scout: legendd 346-msg interactive GUI layout (draw bufCSx4 layout via pyAether+aeStartSdl+dbCrtInst). Live Aether GUI + real PDK pcells(ntn/ptn) + user step-by-step guidance + private methodology doc. NOT self-contained deliverable. Park.
