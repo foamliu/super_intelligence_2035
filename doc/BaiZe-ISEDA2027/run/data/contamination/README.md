@@ -31,15 +31,31 @@
 | WARNING | >0 hits, <=0.01% | Review manually |
 | CONTAMINATED | >0.01% hits | Filter contaminated docs |
 
-## 4. D1 Scan Results
+## 4. D1 Scan Results (Full Scan, 2026-12-01)
 
-| Source | Docs | Hits | Rate | Verdict |
-|:--|--:|--:|--:|:--|
-| AgentInstruct | 1,866 | 0 | 0.0000% | CLEAN |
-| Magicoder | 75,197 | 80 | 0.1064% | CONTAMINATED (filter 80 docs) |
-| MetaMathQA | pending | | | |
-| NuminaMath-CoT | pending | | | |
-| CodeContests | pending | | | |
-| OpenCodeReasoning | pending | | | |
-| OpenMathInstruct-2 | pending | | | |
-| AgentTrove | pending | | | |
+| Source | Docs | Contaminated | Rate | Verdict | Filtered? |
+|:--|--:|--:|--:|:--|:--|
+| AgentInstruct | 1,866 | 0 | 0.0000% | CLEAN | N/A |
+| Magicoder | 75,197 | 80 | 0.1064% | CONTAMINATED | ✅ parquet_clean/ (75,117) |
+| MetaMathQA | 789,992 | 3,090 | 0.3911% | CONTAMINATED | ✅ parquet_clean/ (786,902) |
+| NuminaMath-CoT | 859,494 | 2,400 | 0.2792% | CONTAMINATED | ✅ parquet_clean/ (857,094) |
+| CodeContests | 13,416 | 17 | 0.1267% | CONTAMINATED | ✅ parquet_clean/ (13,399) |
+| OpenCodeReasoning | — | — | — | 🔄 scanning | — |
+| OpenMathInstruct-2 | — | — | — | 🔄 scanning (4,251 hits in file 1) | — |
+| AgentTrove | — | — | — | 🔄 scanning | — |
+
+> **Note**: Earlier sample scans (2000 docs) showed 0 hits for all sources, but full scans reveal
+> real contamination. This demonstrates that small samples miss contamination — full scans are required.
+> MetaMathQA (based on GSM8K/MATH) has the highest rate (0.39%), consistent with its training data origin.
+
+### 5. Filtered Output Locations
+
+| Source | Clean Dir | Original → Filtered | Removed |
+|:--|:--|:--|:--|
+| Magicoder | `/nas_user/.../Magicoder/parquet_clean/` | 75,197 → 75,117 | 80 |
+| MetaMathQA | `/nas_user/.../MetaMathQA/parquet_clean/` | 789,992 → 786,902 | 3,090 |
+| NuminaMath-CoT | `/nas_user/.../NuminaMath-CoT/parquet_clean/` | 859,494 → 857,094 | 2,400 |
+| CodeContests | `/nas_user/.../CodeContests/parquet_clean/` | 13,416 → 13,399 | 17 |
+
+> Filtered parquet files use the same filenames as originals. Use `parquet_clean/` for all downstream
+> tokenization and blend generation. Sources with CLEAN verdict (AgentInstruct) use original `parquet/`.

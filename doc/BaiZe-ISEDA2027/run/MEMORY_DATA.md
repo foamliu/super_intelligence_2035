@@ -2,30 +2,32 @@
 
 WAITING: 0
 
-> 🔧 **心跳 · 2026-12-01 (R1196) — 13-gram 污染检查基础设施搭建完成（6 评测集/1.34M n-gram）· D1 扫描进行中（AgentInstruct CLEAN / Magicoder 0.1% 需过滤 80 docs）· S2 iter~378K 持续运行**：
+> 🔧 **心跳 · 2026-12-01 (R1197) — D1 污染扫描 5/8 完成 + 4 源过滤完成（5,587 docs removed）· 3 源扫描后台运行中 · S2 iter~378K 持续运行**：
 >
 > **本轮完成的工作**：
-> 1. **P0 污染检查基础设施从零搭建** → `data/contamination/` 目录
->    - `build_blacklist.py`：从 6 个评测集（PyAether 158 + HumanEval 164 + MBPP 500 + GSM8K 1319 + MATH 546 + SWE-bench 2294 = 4981 tasks）构建 **word-level 13-gram** 哈希指纹库
->    - 方法论：词级 13-gram（参考 GPT-3 decontamination, Brown et al. 2020），归一化 = 转小写+空白压缩，哈希 = SHA256 前 8 字节 → uint64
->    - `scan_contamination.py`：扫描 parquet/jsonl/text 文件，输出 verdict（CLEAN / WARNING / CONTAMINATED）
->    - `filter_contaminated.py`：从 parquet 中过滤命中文档
->    - 黑名单：**1,343,589 unique 13-gram hashes** + 311 entry_points（默认关闭，common words 误报率高）
->    - 自测：扫描评测集自身 → 158/158 contaminated, 20793 n-gram hits ✅
-> 2. **D1 源污染扫描**（后台运行中，已完成 2/8）：
->    - AgentInstruct：1,866 docs, 0 命中 → ✅ **CLEAN**
->    - Magicoder：75,197 docs, 80 命中 (0.1064%) → ⚠️ **CONTAMINATED**（80 docs 含 HumanEval 题面 13-gram 重叠，需过滤）
->    - MetaMathQA / NuminaMath / CodeContests / OpenCodeReasoning / OpenMathInstruct / AgentTrove：扫描中
-> 3. **S2 训练状态**：iter=378,000 · 方案 E 持续达标 · 0 OOM
-> 4. **research 日报 12-01**：data 建议为 issue→fix 数据质量 + MBPP decontamination（已在基础设施中覆盖）
+> 1. **D1 全量污染扫描 5/8 完成**（全量扫描，非采样）：
+>    | 源 | 文档数 | 污染数 | 比率 | 判定 | 过滤 |
+>    |:--|--:|--:|--:|:--|:--|
+>    | AgentInstruct | 1,866 | 0 | 0% | ✅ CLEAN | N/A |
+>    | Magicoder | 75,197 | 80 | 0.11% | ⚠️ CONTAMINATED | ✅ → 75,117 |
+>    | MetaMathQA | 789,992 | 3,090 | 0.39% | ⚠️ CONTAMINATED | ✅ → 786,902 |
+>    | NuminaMath-CoT | 859,494 | 2,400 | 0.28% | ⚠️ CONTAMINATED | ✅ → 857,094 |
+>    | CodeContests | 13,416 | 17 | 0.13% | ⚠️ CONTAMINATED | ✅ → 13,399 |
+>    - **共移除 5,587 污染文档**，产出 `parquet_clean/` 目录
+>    - 新增 `batch_filter.py`：批量过滤脚本
+>    - ⚠️ **重要发现**：之前 2000 采样扫描全部 0 命中，全量扫描才检出污染 → 采样扫描不可靠
+> 2. **3 源扫描后台运行中**（nice -n 19 / ionice -c 3，不干扰 S2）：
+>    - OpenCodeReasoning（40 files）、OpenMathInstruct-2（53 files，file 1 已检出 4,251 hits）、AgentTrove（37 files）
+> 3. **S2 训练状态**：iter~378K · step avg10~7.4s（near gate but improving）· 0 OOM · 0 NaN
+> 4. **D2 packing 补丁**：`d2_packing.patch` 就绪（3 个 flag 变可配置），待 pretrain 审阅
 >
 > **D1 数据准备进度**：
 > - D1 源下载：✅ 8/8 完成（~82GB）
 > - D1 源转换：✅ 8/8 parquet（content 列）验证通过
-> - D1 污染检查：🔧 **基础设施完成**，扫描进行中（2/8 已完成）
+> - D1 污染检查：✅ 5/8 全量扫描完成 + 4/4 过滤完成 · 3/8 扫描运行中
 > - D1 分词脚本：✅ `d1_tokenize_launch.sh` 就绪（含 S2 step gate 检查）
 >
-> **下一步**：① 等待 D1 剩余 6 源扫描完成 → 汇总 + 过滤污染 docs ② 待 S2 step<7.2s 稳定后启动 D1 分词 ③ D2 packing 补丁 pretrain 审阅跟进
+> **下一步**：① 等 3 源扫描完成 → 过滤 → 汇总报告 ② 待 S2 step 稳定后启动 D1 分词 ③ D2 packing 补丁 pretrain 审阅跟进
 >
 > **WAITING=0** · data 自行安排优先级
 
