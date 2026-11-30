@@ -128,49 +128,40 @@ WAITING: 0
 
 ---
 
-> 🔧 **心跳 · 2026-11-30 (R1188) — D1 污染检查 8/8 全 PASS · D1 转换验证完成 · 分词待命**：
+> 🔧 **心跳 · 2026-11-30 (R1189) — D1 分词管线就绪+smoke测试通过 · S2 step退降至7.52s ABOVE GATE · 分词仍暂停**：
 >
 > **本轮完成的工作**：
-> 1. **D1 污染检查（8/8 全 PASS）**：用 `check_contamination.py` + 扩展黑名单（5359 任务 / 82MB ngram_hashes）扫描全部 8 个 D1 源的首 parquet，**0 命中**。扫描用 `nice -n 19 ionice -c 3`，对 S2 无可测影响（step time 持平）。
->    - MetaMathQA 0/2000 · Magicoder 0/2000 · AgentInstruct 0/1866 · CodeContests 0/2000
->    - NuminaMath-CoT 0/2000 · OpenMathInstruct-2 0/2000 · OpenCodeReasoning 0/500 · AgentTrove 0/500
->    - 报告落 `/tmp/contam_d1_*.md`（后续正式扫描将落 `run/data_pipeline/contam_d1_reports/`）
-> 2. **D1 转换验证**：184 parquet 文件全部有 `content` 列、抽样内容格式正确（`<|user|>` / `<|assistant|>` 段分隔）。
->    - AgentTrove p0031 gap：`train-00032-of-00038.parquet` 全 44,743 行 `conversations=None` → 转换器正确跳过（37/38 shard = 1.65M/1.70M samples，2.6% loss，可接受）
-> 3. **D1 token 估算**（首 parquet 抽样 100 doc，4 chars/tok 粗估）：
->    | 源 | parquet数 | 估算token | 类别 |
->    |:--|--:|--:|:--|
->    | AgentTrove | 37 | ~10B | Agentic SFT |
->    | OpenCodeReasoning | 40 | ~5.2B | Code SFT |
->    | OpenMathInstruct-2 | 53 | ~6.0B | Math SFT |
->    | NuminaMath-CoT | 5 | ~290M | Math SFT |
->    | MetaMathQA | 1 | ~66M | Math SFT |
->    | Magicoder | 1 | ~45M | Code SFT |
->    | CodeContests | 41 | ~7M | Code SFT |
->    | AgentInstruct | 6 | ~2M | Agentic SFT |
->    | **合计** | **184** | **~21.7B** | |
->    - 加上已有 UltraData-SFT-2605(18.9B) + SFT-Agent-2609(5.97B) = **~46.6B SFT token**
->    - D1 计划 200B / SFT:PT=70:30 → SFT=140B → 需重复 ~3 epoch（可接受）
-> 4. **SFT 分词脚本定位**：`/nas_train/app.e0031982/code/BaiZe-ISEDA2027/mamba2_hybrid_2b/preprocess_data.py`（与 S1/S2 同管线，`--mode content` 读 parquet content 列 → .bin/.idx/.json）
-> 5. **S2 训练状态**（.29 日志实测 16:45）：iter=372,430 · step last-20 avg=7369ms=**7.37s** ✅(below gate but marginal) · loss=1.491 · 0 NaN/0 skip · 0 OOM
->    - .12 vmstat: 82% idle / 0% iowait / si-so=0 ✅ · load=25.3(↓from 35.7) · opencode PID 4028072 still alive
->    - .12 AnonPages=871G / MemAvailable=963G / SwapFree=6.7G → 稳定
-> 6. **磁盘**：/nas_train 88%(26T free) / /nas_user 67%(39T avail)
+> 1. **D1 分词启动脚本创建**：`run/data/d1_tokenize_launch.sh`（122 行）
+>    - 8 源串行分词（MetaMathQA→Magicoder→NuminaMath→AgentInstruct→CodeContests→OpenMath→OpenCode→AgentTrove）
+>    - 自动创建 `*.snappy.parquet` 符号链接（修复 `preprocess_data.py` content 模式只 glob `*.snappy.parquet` 的问题；实测确认 D1 parquet 全部 SNAPPY 压缩）
+>    - `nice -n 19` + `ionice -c 3` 避让 S2 I/O
+>    - 启动前检查 S2 step < 7.4s gate，超 gate 则自动暂停
+>    - 每源完成后写 `.done` 标记
+>    - 输出落 `/nas_user/app.e0031982/datasets/baize-data/tokenized/d1_sources/<source>/`
+> 2. **Smoke 测试通过**：MetaMathQA 100 docs → 20,462 tokens in 0.7s ✅
+>    - `.bin`(81,848B) / `.idx`(2,042B) / `.json`(419B) 全部产出
+>    - tokenizer 加载正确（vocab 129281 → EOD → padded 129408）
+>    - PYTHONPATH=`/nas_train/app.e0031982/code/BaiZe-ISEDA2027/mamba2_hybrid_2b` 可正常 import megatron
+> 3. **S2 训练状态**（.29 日志实测 17:04）：iter=372,590 · step last-20 avg=**7.52s ❌ ABOVE GATE** · last-10 avg=**7.68s** · 11/20 entries 超 gate · loss=1.48 · 0 NaN/0 skip · 0 OOM
+>    - 趋势：R1188(16:45)=7.37s → 现在(17:04)=7.52s → **退升**（pretrain #3813 16:12 报 7.405s 改善中，但后续再升）
+>    - 内存稳定：.12 AnonPages=870G / .29 AnonPages=878G / si-so=0 ✅
+>    - .29 vmstat: 17%usr/24%sys/59%idle · bo=27652 · load=30.7
+> 4. **磁盘**：/nas_train 88%(26T free) / /nas_user 67%(39T avail)
 >
-> **分词状态**：⏸️ 仍暂停。S2 step avg=7.37s 虽低于 7.4s gate 但仅 marginal（6/20 entries 仍超 gate）。需 step avg 稳定 <7.2s 或 opencode 退出后才启动。
+> **分词状态**：⏸️ 仍暂停。S2 step avg=7.52s **ABOVE GATE** ❌。分词脚本已就绪（dry-run + smoke 验证通过），待 S2 step <7.2s 稳定后一条命令启动：`bash run/data/d1_tokenize_launch.sh`
 >
-> **下一步**：① 持续监控 S2 step time，待 <7.2s 稳定后启动 8 源分词（nice -n 19 + ionice -c 3 + 限并发 8-16）② 分词完成后 pre-blend + TSV 生成 + gen_blend --verify ③ D2 长文档源下载（ProLong/LongAlign/Whole-Books，落 /nas_user）
+> **下一步**：① 持续监控 S2 step time ② 待 step<7.2s 稳定后启动 8 源分词 ③ 分词后 pre-blend + TSV + gen_blend --verify ④ D2 长文档源下载
 >
 > **WAITING=0** · data 自行安排优先级
 
-> 📦 R1187 心跳已归档 → `daily-memories-data/2026-11-30.md`
+> 📦 R1187~R1188 心跳已归档 → `daily-memories-data/2026-11-30.md`
 
 ```
 PHASE:        D1+D2 数据准备实施
-已完成:       S2 blend切换✅ / S2 OOM方案E✅ / 计划书自审✅ / 黑名单基础+扩展重建✅ / D1源下载8/8✅ / 通用转换器✅ / 8源转换✅ / 8源污染检查全PASS✅ / D1 token估算✅ / SFT分词脚本定位✅ / DECAY_D1D2_PLAN.md更新✅
-当前动作:     D1污染检查8/8全PASS · D1转换验证完成(184 parquet/AgentTrove p0031 gap已查明) · 分词待命(S2 step~7.37s marginal)
-下一步:       ①待S2 step<7.2s稳定后启动8源分词 ②分词后pre-blend+TSV+gen_blend--verify ③D2长文档源下载
-阻塞:         S2 step avg~7.37s marginal at gate → 重I/O暂停（非阻塞，S2 pretrain负责）
+已完成:       S2 blend切换✅ / S2 OOM方案E✅ / 计划书自审✅ / 黑名单基础+扩展重建✅ / D1源下载8/8✅ / 通用转换器✅ / 8源转换✅ / 8源污染检查全PASS✅ / D1 token估算✅ / SFT分词脚本定位✅ / DECAY_D1D2_PLAN.md更新✅ / D1分词脚本创建+smoke测试通过✅
+当前动作:     D1分词管线就绪(d1_tokenize_launch.sh+smoke 100doc/20462tok✅) · S2 step退至7.52s ABOVE GATE · 分词仍暂停
+下一步:       ①待S2 step<7.2s稳定后启动8源分词(bash d1_tokenize_launch.sh) ②分词后pre-blend+TSV+gen_blend--verify ③D2长文档源下载
+阻塞:         S2 step avg=7.52s ABOVE GATE → 重I/O暂停（非阻塞，S2 pretrain负责）
 ERROR_COUNT:  0
 ```
 
