@@ -3678,3 +3678,62 @@ echo "=== DONE 307 | $(date '+%F %T') ==="
   not-.29 -> skip
 === DONE 307 (skip) ===
 ```
+
+---
+
+## RUN_ID 307 · 2026-11-30 19:43:10 · host=`whag0pgpuap29` · exit=0
+
+**命令**
+```bash
+set -u
+echo "[0] host=$(hostname) date=$(date '+%F %T')"
+if [ "$(hostname -I 2>/dev/null | grep -c '10.239.2.29')" -eq 0 ]; then
+  echo "  not-.29 -> skip"; echo "=== DONE 307 (skip) ==="; exit 0
+fi
+L=/tmp/baize_harness_loop.log
+echo "== 1. 旧 victim 3158838 =="
+if kill -0 3158838 2>/dev/null; then echo "  STILL_ALIVE etime=$(ps -o etimes= -p 3158838 | tr -d ' ')s"; else echo "  GONE ✅"; fi
+echo "== 2. loop 299357 =="
+if kill -0 299357 2>/dev/null; then echo "  ALIVE etime=$(ps -o etimes= -p 299357 | tr -d ' ')s stat=$(ps -o stat= -p 299357 | tr -d ' ')"; else echo "  DEAD ❌"; fi
+echo "== 3. 当前 cline 进程（只打印 PID/ppid/etimes/stat，不打印 args）=="
+ps -eo pid,ppid,etimes,stat,comm | grep -w cline | grep -v grep | head -5
+echo "  cline_count=$(pgrep -x cline 2>/dev/null | wc -l)"
+echo "== 4. 日志 =="
+ls -l --time-style=+%F_%T "$L" 2>/dev/null | awk '{print "  "$6" "$7" "$5"B"}'
+echo "  --- 最后 2 条 wake ---"
+grep -aE '\[loop\].*wake up' "$L" 2>/dev/null | tail -2 | cut -c1-80
+echo "  --- 最后 3 条 push 头 ---"
+grep -aE '\[push\]' "$L" 2>/dev/null | tail -3 | cut -c1-80
+echo "  --- 日志最后 3 行（压平）---"
+tail -n 3 "$L" 2>/dev/null | tr -d '\033' | cut -c1-120
+echo "  last_push_stamp=$(cat /tmp/baize_harness_last_push 2>/dev/null || echo none)"
+echo "=== DONE 307 | $(date '+%F %T') ==="
+```
+
+**输出**
+```
+[0] host=whag0pgpuap29 date=2026-11-30 19:43:10
+== 1. 旧 victim 3158838 ==
+  STILL_ALIVE etime=124862s
+== 2. loop 299357 ==
+  ALIVE etime=207730s stat=Ss
+== 3. 当前 cline 进程（只打印 PID/ppid/etimes/stat，不打印 args）==
+3158838  299357  124863 RNl  cline
+3449130       1  511204 Ssl  cline-checkpoin
+  cline_count=1
+== 4. 日志 ==
+  2026-11-30_06:15:26 /tmp/baize_harness_loop.log 5932094B
+  --- 最后 2 条 wake ---
+[loop] 2026-11-29 08:48:20 wake up, invoking cline ...
+[loop] 2026-11-29 09:02:08 wake up, invoking cline ...
+  --- 最后 3 条 push 头 ---
+[push] pull --rebase OK.
+[push] nothing of ours to commit.
+[push] push OK.
+  --- 日志最后 3 行（压平）---
+[2m[thinking] [0m[2mI[0m[2m see the[0m[2m old[0m[2m heartbeats.[0m[2m The[0m[2m oldest ones are[0m[2m at[0m[2m lines[0m[
+
+Let[0m[2m me trim the oldest[0m[2m heartbeats.[0m[2m I should keep the[0m[2m most recent ~[0m[2m20.[0m[2m Currently[0m[2
+  last_push_stamp=1795914068
+=== DONE 307 | 2026-11-30 19:43:11 ===
+```
