@@ -232,6 +232,7 @@ Lite-500 **不是**「早就改完了」（最近 32h 内仍有 1 个 check.py �
 | r12 | `1d0a3e910061` | `01da9358796d` | 20 | 0 | 0 | VOID | **VOID**（infra） | — (FUSE, 11/500 partial) |
 | r13 | `01da9358796d` | `5293da75797d` | 98 | 3 | 0 | MIXED | **MIXED** | 15.64% (76/486) ⚠️ |
 | r14 | `495b72f9eedd` | `0abe1bc9defc`（收口 HEAD） | 101 | 27 | 1 | MIXED | **MIXED** | 13.79% (67/486) ⚠️ |
+| r15 | `2f838fa2fc29` | `715f663163b2`（收口 HEAD） | 101 | 30 | 0 | MIXED | **MIXED** | 14.20% (69/486) ⚠️ |
 
 > **注**：
 > - r13 ⚠️：已知数据缺陷（24 case task_id 丢 `EDA-Eval-DesignFlow-` 前缀 + 10 case 缺失 jsonl = 34 spurious FAIL 候选），Pass@1 被压低，剔除后口径会变；该缺陷非本判据回溯范围。
@@ -253,7 +254,7 @@ Lite-500 **不是**「早就改完了」（最近 32h 内仍有 1 个 check.py �
 **2-run mean±std = 15.54% ± 1.07%**（仅 2 轮，**不足 3 个 CLEAN 轮，不构成论文 3-run mean±std**）
 
 > 按用户令 §四：「若回溯后已有 ≥3 个 CLEAN 轮 ⇒ 立即算一组 3-run mean±std；若不足 3 个 ⇒ 继续体温计循环，等凑齐。」
-> **当前不足 3 个（仅 r3、r4）⇒ 不出 3-run mean±std，继续体温计循环**。r14 收口后起 r15（按新判据标轮级状态），等凑齐第 3 个 CLEAN 轮再算。
+> **当前不足 3 个（仅 r3、r4）⇒ 不出 3-run mean±std，继续体温计循环**。r14 收口后起 r15（按新判据标轮级状态），r15 已于 11-30 23:06 收口 **MIXED**（Pass@1=14.20% 69/486，0 FUSE，30 Lite-500 触及 commit，0 LE-Lite 行），r16 已起跑 start_commit `6a5e0f0762e1`，等凑齐第 3 个 CLEAN 轮再算。
 
 ### 5.3 与旧判据的对比（判据缺陷已修复）
 
@@ -275,7 +276,7 @@ Lite-500 **不是**「早就改完了」（最近 32h 内仍有 1 个 check.py �
 - ✅ CLEAN 轮不足 3 个（仅 r3、r4）⇒ 未出 3-run mean±std，继续体温计循环。
 - ✅ 回溯脚本 `run/_audit_clean_retro.py` 已落盘，可复跑，结果可复现。
 - ✅ JSON 汇总 `run/reports/thermo_clean_retro_summary.json` 已落盘。
-- ✅ 体温计循环不停（r14 已于 11-30 12:41 收口 MIXED，r15 已起跑 start_commit `2f838fa2`，r15 起用新判据）。
+- ✅ 体温计循环不停（r14 已于 11-30 12:41 收口 MIXED；r15 已于 11-30 23:06 收口 MIXED 14.20%，r16 已起跑 start_commit `6a5e0f0762e1`，r15+ 全部按新判据标轮级状态）。
 - ✅ 未改题/图/check.py/判分口径；未 `--skip-done`；未复用上轮 status。
 - ✅ 未动 r1~r14 的 status 文件（保留）。
 - ✅ 未改论文宏与已回填的 §6 数字。
@@ -286,6 +287,6 @@ Lite-500 **不是**「早就改完了」（最近 32h 内仍有 1 个 check.py �
 `run/reports/report_edafb_lite500_thermometer_zh.html` 的滚动曲线 CLEAN/MIXED/VOID 着色已按新判据刷新：
 - r3：MIXED → **CLEAN**（绿）
 - r4：MIXED → **CLEAN**（绿）
-- r1/r5/r7/r13/r14：MIXED（橙）不变
+- r1/r5/r7/r13/r14/r15：MIXED（橙）不变
 - r2/r6/r8/r9/r10/r11/r12：VOID（灰）不变
 - 新增「2-run CLEAN mean±std = 15.54% ± 1.07%（仅 r3、r4，不足 3 轮，不入论文）」标注
