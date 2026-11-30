@@ -169,11 +169,25 @@ JSONL (messages 格式)
 | Magicoder | 2000（采样） | 0 | ✅ PASS |
 | AgentInstruct | 1866（全量） | 0 | ✅ PASS |
 
+### P1 源污染检查结果（2026-11-30）
+
+| 源 | 扫描文档数 | 命中数 | 状态 |
+|:--|--:|--:|:--|
+| NuminaMath-CoT | 2000（采样） | 0 | ✅ PASS |
+| OpenMathInstruct-2 | 2000（采样） | 0 | ✅ PASS |
+
+### P2 源污染检查结果（2026-11-30）
+
+| 源 | 扫描文档数 | 命中数 | 状态 |
+|:--|--:|--:|:--|
+| OpenCodeReasoning | 2000（采样） | 0 | ✅ PASS |
+| AgentTrove | 2000（采样） | 0 | ✅ PASS |
+
 ---
 
-## 6. P0 源转换结果（2026-11-30）
+## 6. 转换结果（2026-11-30）
 
-使用通用转换器 `run/data_pipeline/convert_d1_sft_to_parquet.py` 转换：
+### P0 源
 
 | 源 | kind | 输入格式 | 文档数 | parquet 大小 | 输出路径 |
 |:--|:--|:--|--:|--:|:--|
@@ -181,14 +195,37 @@ JSONL (messages 格式)
 | Magicoder | magicoder | parquet | 75,197 | 69 MB | `/nas_user/.../Magicoder/parquet/` |
 | AgentInstruct | agentinstruct | parquet (6 splits) | 1,866 | 1.8 MB | `/nas_user/.../AgentInstruct/parquet/` |
 
+### P1 源
+
+| 源 | kind | 输入格式 | 文档数 | parquet 大小 | 输出路径 |
+|:--|:--|:--|--:|--:|:--|
+| NuminaMath-CoT | sft2605 | parquet (messages) | 859,494 | 588 MB | `/nas_user/.../NuminaMath-CoT/parquet/` |
+| OpenMathInstruct-2 | openmath | parquet (problem/solution) | 21,258,507 | 11.19 GB | `/nas_user/.../OpenMathInstruct-2/parquet/` |
+
+### P2 源
+
+| 源 | kind | 输入格式 | 文档数 | parquet 大小 | 输出路径 |
+|:--|:--|:--|--:|--:|:--|
+| OpenCodeReasoning | opencode | parquet (input/output) | 735,255 | 9.32 GB | `/nas_user/.../OpenCodeReasoning/parquet/` |
+| AgentTrove | agenttrove | parquet (conversations) | 1,568,412 | 18.66 GB | `/nas_user/.../AgentTrove/parquet/` |
+
+> **转换器修复（本轮）**：
+> 1. `_extract_agenttrove`：AgentTrove 使用 `conversations` 字段（非 `messages`），每轮为 `{content, role}` → 修复为兼容两种字段名 + 字段序。
+> 2. `_resolve_input_files`：`glob` → `rglob`（递归），支持 `split_0/`/`split_1/` 子目录结构。
+> 3. `_extract_codecontests`：CodeContests `solutions` 是 struct{language: list[int], solution: list[str]} → 修复为优先取 `solution` 键。
+
 序列化格式：`<|user|>\n{content}\n\n<|assistant|>\n{content}`（与 SFT-2605 管线一致），末尾由分词器附 EOD。
 
 
 ---
 
-## 6. 下一步行动
+## 7. 下一步行动
 1. ✅ 9 源调研完成
-2. 🔄 扩展黑名单重建中
-3. ⏳ 启动 P0 源下载（MetaMathQA + Magicoder + AgentInstruct）
-4. ⏳ 编写通用 SFT 转换器
-5. ⏳ 确认 Magpie-Agent repo 名 + NuminaMath-CoT NC 许可
+2. ✅ 扩展黑名单重建完成（5359 任务，4,847,354 个 13-gram 哈希）
+3. ✅ P0 源下载+转换+污染检查（3/3）
+4. ✅ P1 源下载+转换+污染检查（2/2）
+5. ✅ P2 源下载+转换+污染检查（2/2 OpenCodeReasoning + AgentTrove）
+6. 🔄 P3 源 CodeContests 下载完成，转换中
+7. ⚠️ Magpie-Agent repo 名待用户确认（HF 上无 `Magpie-Align/Magpie-Agent-150K`）
+8. ⏳ P0+P1+P2 共 7 源待分词（preprocess_data_cm.py，nice/ionice，限并发 8-16）
+9. ⏳ NuminaMath-CoT CC-BY-NC-4.0 许可证待用户确认

@@ -138,23 +138,44 @@ def _extract_codecontests(record: dict) -> Optional[str]:
     if not desc or not sols:
         return None
     first_sol = ""
+    # CodeContests schema: solutions = struct{language: list[int], solution: list[str]}
     if isinstance(sols, dict):
-        for lang_sols in sols.values():
-            if isinstance(lang_sols, list) and lang_sols:
-                first_sol = lang_sols[0]
-                break
+        # Preferred: extract from 'solution' key (list of code strings)
+        sol_list = sols.get("solution")
+        if isinstance(sol_list, list) and sol_list:
+            first_sol = sol_list[0]
+        else:
+            # Fallback: iterate values looking for a list of strings
+            for v in sols.values():
+                if isinstance(v, list) and v and isinstance(v[0], str):
+                    first_sol = v[0]
+                    break
     elif isinstance(sols, list) and sols:
         first_sol = sols[0]
-    if not first_sol:
+    if not first_sol or not isinstance(first_sol, str):
         return None
     return "\n\n".join(filter(None, [_make_segment("user", desc), _make_segment("assistant", first_sol)]))
 
 
 def _extract_agenttrove(record: dict) -> Optional[str]:
-    messages = record.get("messages")
+    # AgentTrove uses `conversations` field with {content, role} per turn
+    # (not `messages` as in the research doc).  Fall back to `messages` for
+    # any future variant that uses that key.
+    messages = record.get("conversations") or record.get("messages")
     if not messages or not isinstance(messages, list):
         return None
-    return _serialize_messages(messages, include_tool_fields=True, tools=record.get("tools"))
+    # Normalise {content, role} → {role, content} so _serialize_messages works
+    norm = []
+    for msg in messages:
+        if not isinstance(msg, dict):
+            continue
+        role = msg.get("role") or msg.get("from") or ""
+        content = msg.get("content") or msg.get("value") or ""
+        if role or content:
+            norm.append({"role": role, "content": content})
+    if not norm:
+        return None
+    return _serialize_messages(norm, include_tool_fields=True, tools=record.get("tools"))
 
 
 def _extract_sft2605(record: dict) -> Optional[str]:
@@ -213,11 +234,12 @@ def _iter_parquet(path: Path) -> Iterator[dict]:
 def _resolve_input_files(input_path: Path) -> List[tuple]:
     if input_path.is_dir():
         results = []
-        for f in sorted(input_path.glob("*.parquet")):
+        # Use rglob (recursive) so subdirectories like split_0/ are covered
+        for f in sorted(input_path.rglob("*.parquet")):
             results.append((f, _iter_parquet))
-        for f in sorted(input_path.glob("*.jsonl")):
+        for f in sorted(input_path.rglob("*.jsonl")):
             results.append((f, _iter_jsonl))
-        for f in sorted(input_path.glob("*.json")):
+        for f in sorted(input_path.rglob("*.json")):
             if f.name in ("README.md", ".gitattributes"):
                 continue
             results.append((f, _iter_json_array))

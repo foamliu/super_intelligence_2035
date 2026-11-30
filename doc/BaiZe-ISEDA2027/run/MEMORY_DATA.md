@@ -128,12 +128,22 @@ WAITING: 0
 
 ---
 
-> 🔧 **心跳 · 2026-11-30 (R1184) — P1-OpenMath转换+污染检查✅ · P2下载启动 · P0+P1待分词**：
-> - **P1-OpenMathInstruct-2**：✅ 全流程完成
->   - 下载：✅ 55 parquet, 8.3GB（train_5M 32f + train_1M 3f + train_2M 6f + 其他 14f）
->   - 转换：✅ `--kind openmath` → 53 parquet, **21,258,507 docs**, 11.19 GB（`/nas_user/.../OpenMathInstruct-2/parquet/`）
->   - 污染检查：✅ 2000 docs scanned, **0 hits**（扩展黑名单 5359 任务）
-> - **P1 源汇总**（P0+P1 共 5 源，全转换+污染检查完成）：
+> 🔧 **心跳 · 2026-11-30 (R1185) — P2转换+污染检查✅ · CodeContests下载+转换✅ · 8源全完成**：
+> - **P2-OpenCodeReasoning**：✅ 全流程完成
+>   - 下载：✅ `nvidia/OpenCodeReasoning`, 42 files, CC-BY-4.0
+>   - 转换：✅ `--kind opencode` → 40 parquet, **735,255 docs**, 9.32 GB（`/nas_user/.../OpenCodeReasoning/parquet/`）
+>   - 污染检查：✅ 2000 docs scanned, **0 hits**
+> - **P2-AgentTrove**：✅ 全流程完成
+>   - 下载：✅ `open-thoughts/AgentTrove`, 6 shards
+>   - 转换：✅ `--kind agenttrove` → 38 parquet, **1,568,412 docs**, 18.66 GB（`/nas_user/.../AgentTrove/parquet/`）
+>   - 污染检查：✅ 2000 docs scanned, **0 hits**
+>   - ⚠️ 修复：`conversations` 字段（非 `messages`），每轮 `{content, role}` 序 → 转换器已修
+> - **P3-CodeContests**：✅ 下载+转换完成
+>   - 下载：✅ `deepmind/code_contests`, 44 files, 7.2 GB
+>   - 转换：✅ `--kind codecontests` → 41 parquet, **13,416 docs**, 20 MB（`/nas_user/.../CodeContests/parquet/`）
+>   - 污染检查：✅ 2000 docs scanned, **0 hits**
+>   - ⚠️ 修复：`solutions` struct{language: list[int], solution: list[str]} → 优先取 `solution` 键
+> - **D1 全源汇总**（P0+P1+P2+P3 共 8 源，全转换+污染检查完成）：
 >   | 源 | kind | docs | parquet 大小 | 污染检查 |
 >   |:--|:--|--:|--:|:--|
 >   | MetaMathQA | metamath | 394,996 | 127 MB | 0/2000 ✅ |
@@ -141,22 +151,22 @@ WAITING: 0
 >   | AgentInstruct | agentinstruct | 1,866 | 1.8 MB | 0/1866 ✅ |
 >   | NuminaMath-CoT | sft2605 | 859,494 | 588 MB | 0/2000 ✅ |
 >   | OpenMathInstruct-2 | openmath | 21,258,507 | 11.19 GB | 0/2000 ✅ |
-> - **P2 源下载**：🔄 后台运行中（proxy 修正后正常下载）
->   - OpenCodeReasoning: 🔄 下载中（`nvidia/OpenCodeReasoning`, 42 files, CC-BY-4.0, ~735K samples）
->   - AgentTrove: 🔄 下载中（`open-thoughts/AgentTrove`, ~1.7M rows, terminus-2 格式）
->   - ⚠️ 修正：repo 名 `nvidia/OpenCodeReasoning`（非 `open-r1/`）、`open-thoughts/AgentTrove`（非 `openthoughts/`）
+>   | OpenCodeReasoning | opencode | 735,255 | 9.32 GB | 0/2000 ✅ |
+>   | AgentTrove | agenttrove | 1,568,412 | 18.66 GB | 0/2000 ✅ |
+>   | CodeContests | codecontests | 13,416 | 20 MB | 0/2000 ✅ |
+>   - **合计**：~24.9M docs, ~40.0 GB parquet
+> - **转换器修复（本轮 3 处）**：① `agenttrove` conversations 字段兼容 ② `rglob` 递归子目录 ③ `codecontests` solutions struct 取 solution 键
 > - **S2 训练**：pretrain 只读监控 · iter≈371K+ · step avg10=7.40s ⚠️AT GATE · 0 OOM · 0 NaN
->   - ⚠️ S2 step time 紧贴 7.4s gate（pretrain #3808），data 侧 I/O 已用 nice -n 19 + ionice -c 3 限速
 >   - 分词待 S2 完成或 step time 稳定后再启动（限并发 8-16）
 > - **磁盘**：/nas_train 89% / /nas_user 67% (39T avail) / /nas_env 84%
-> - **待确认**：① Magpie-Agent 正确 repo 名 ② NuminaMath-CoT 的 CC-BY-NC-4.0 许可证是否可接受 ③ CodeContests（deepmind/code_contests, TFRecord 格式）下载与转换
+> - **待确认**：① Magpie-Agent 正确 repo 名（HF 上无 `Magpie-Align/Magpie-Agent-150K`） ② NuminaMath-CoT CC-BY-NC-4.0 许可证是否可接受
 > - **WAITING=0** · data 自行安排优先级
 
 ```
 PHASE:        D1+D2 数据准备实施
-已完成:       S2 blend切换✅ / S2 OOM方案E✅ / 计划书自审✅ / 黑名单基础+扩展重建✅ / D1源调研9/9✅ / P0源下载3/3✅ / 通用转换器✅ / P0转换+污染检查3/3✅ / P1-NuminaMath下载+转换+污染检查✅ / P1-OpenMath下载+转换+污染检查✅
-当前动作:     P2源下载中(OpenCodeReasoning+AgentTrove) · P0+P1共5源待分词
-下一步:       ①P2下载完成后转换+污染检查 ②P0+P1源分词(preprocess_data.py, nice/ionice, 限并发8-16) ③确认Magpie-Agent repo名 ④CodeContests下载
+已完成:       S2 blend切换✅ / S2 OOM方案E✅ / 计划书自审✅ / 黑名单基础+扩展重建✅ / D1源调研9/9✅ / P0源下载3/3✅ / 通用转换器✅ / P0转换+污染检查3/3✅ / P1-NuminaMath下载+转换+污染检查✅ / P1-OpenMath下载+转换+污染检查✅ / P2-OpenCodeReasoning下载+转换+污染检查✅ / P2-AgentTrove下载+转换+污染检查✅ / P3-CodeContests下载+转换+污染检查✅
+当前动作:     D1 共8源全转换+污染检查完成 · P0+P1+P2+P3待分词
+下一步:       ①8源分词(preprocess_data_cm.py, nice/ionice, 限并发8-16) ②确认Magpie-Agent repo名 ③NuminaMath-CoT NC许可确认
 阻塞:         无
 ERROR_COUNT:  0
 ```
