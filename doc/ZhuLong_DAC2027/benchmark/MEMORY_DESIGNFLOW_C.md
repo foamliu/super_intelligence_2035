@@ -1,6 +1,6 @@
-> **WAITING: 0** — designflow shard C r1641 选料+深读轮 · 0 case (DEBT: xpfpl 合成留 r1642) · 2026-11-30.**
-task card 求 1 case。**池饱和纠正**：复验 mc≥5/10 池非 saturated——mc≥150 全 claimed/parked 属实，但 **mc 30-140 仍有 21 条 fresh C-domain 候选**（4776 deduped C cands @ mc≥10，top-30 mc≥827 全 touched，mc 30-140 抽样 60 条得 21 fresh）。选最佳 fresh：**xpfpl (eunicef@hfeg0plg94, mc=130, lvs:553/calibre:141/pdk:128/.gds:60/aether:34/.cdl:27, physical_verify)** → ledger `claim` → scp `/home/eunicef/.cline/data/sessions/1792637530853_xpfpl/` (709KB/99msgs dict) → 深读完成（hard gate 通过）。trace 含 3 个独立 sub-task（ITF brace error / LVS port-missing[Buffer_cap GDS 无 TEXT] / LVS net-mismatch[test_3d PMOS bulk 未接 vcc!, 8vs7]），**选定 Sub-task 3 合成 `LvsNetMismatchDiag-001`**（LVS net-mismatch 诊断分析器，解析 lvs.report+layout.sp+source.cdl→结构化 JSON diagnosis，judge=[L0,L1]，k9，hidden B 用不同 root cause 防 hardcode）。深读笔记落 `designflow/trace_deepreads/xpfpl_lvs_net_mismatch.md`（含 3 sub-task 全证据 + case 设计 + 真实文件 .75 路径）。**剩余预算不足合成+自验**（hard gate=深读已完成，合成需 assets/hidden/reference/check/negatives+自验 ~22min），按「质量>数量」标 DEBT，r1642 续做合成（台账留 `claimed` 未 mark case）。本轮 0 dedup 裁决（余 41 对 SAME_TRACE_SUBTASK 下轮可续）。r1640 已结(3 SUBTASK_KEEP)。
-> **轮(r1641) 选料+深读轮 · 0 case (DEBT xpfpl→r1642) · 2026-11-30.** task card 求 1 case。复验池非 saturated（mc 30-140 有 21 fresh C 候选，纠正 r1617 起「池 saturated」说法——仅 mc≥150 saturated）。选 fresh xpfpl(eunicef mc=130 physical_verify)→claim→scp→深读完成。trace 3 sub-task：① ITF grdgenxo brace error ② LVS port-missing(Buffer_cap GDS 无 TEXT) ③ LVS net-mismatch(test_3d PMOS bulk 未接 vcc! 8vs7)。选 ③ 合成 LvsNetMismatchDiag-001(L1 分析器 k9)。深读笔记落 trace_deepreads/。预算不足合成，标 DEBT r1642 续做（台账 claimed 未 mark case）。0 dedup（余 41 对下轮续）。
+> **WAITING: 0** — designflow shard C r1642 交付轮 · 1 case (LvsNetMismatchDiag-001 落盘+自验全绿) · 2026-11-30.**
+r1641 DEBT 收口。xpfpl Sub-task 3 合成 `EDA-Eval-DesignFlow-LvsNetMismatchDiag-001`(C/physical_verify, L1, judge=[L0,L1], k15)：LVS net-mismatch 诊断分析器，解析 lvs.report+layout.sp+source.cdl→结构化 JSON(version/port/net/instance counts + incorrect_nets + device_bulk_connections + root_cause_category/detail + fix_suggestion)。A=真实 trace 文件节选(test_3d/Buffer_top, PMOS bulk 接孤立 net 7 而非 vcc!, Nets 8vs7)——经 eda_flow MCP 从 .75 trace session 抓取并清洗行号前缀，保持原值。B(hidden)=不同根因 nmos_bulk_not_tied_to_vss(InvA NMOS bulk 接 net 9 而非 vss!, Calibre v2022.4_18.0≠A, net 5/4≠8/7)→反硬编码；B2=LVS CORRECT(空+other)。check.py 15 条 a-o。**自验全绿**：reference_submit.zip→15/15 PASS（含 test-field check 一致性）；5 negatives(empty_shell/print_expected/core_deleted/hardcoded_A/stub_no_extract)→全 FAIL；SKIP_RUN=1 配管通过(attachments copied+workdir leak 自检+C jsonl 691→692)；build_jsonl --shard C --check 通过。台账 mark xpfpl→case。DEBT 0。本轮 0 dedup（余 41 对 SAME_TRACE_SUBTASK 下轮可续）。
+> **轮(r1642) 交付轮 · 1 case (LvsNetMismatchDiag-001) · 2026-11-30.** r1641 DEBT 收口。xpfpl Sub-task 3 合成 LvsNetMismatchDiag-001(L1 k15)。A=真实 trace 文件节选(test_3d Buffer_top PMOS bulk net7≠vcc!)。B=nmos_bulk_not_tied_to_vss(InvA net9≠vss!,不同 version/counts)。B2=LVS CORRECT。15 条断言 a-o。自验全绿(ref 15/15 PASS + 5 neg 全 FAIL + SKIP_RUN 配管 + build check)。台账 mark xpfpl→case。DEBT 0。0 dedup。
 
 > **轮(r1640) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1641）。**[摘要见 archive]
 
@@ -35,7 +35,7 @@ task card 求 1 case。**池饱和纠正**：复验 mc≥5/10 池非 saturated�
 
 > **LIVE-NL: C review=502/502 · REQ=1(done 1) · OPT=0(done 0) · NA=491 · L2.live 21→21 · 2026-11-30.**（non-Lite live-eval 全收口，本轮不变；r1626 新增 DrcSummaryCellParse-001、r1627 新增 AetherFastChannelClient-001、r1628 新增 PostLayoutFlowVerdict-001 均为 L1 LIVE-NA，judge=[L0,L1]）
 
-> **🎯 通过率: 最近20条 x/20 = y%（观察值） · C 累计 case 623→625**
+> **🎯 通过率: 最近20条 x/20 = y%（观察值） · C 累计 case 625→626**
 
 > **§4.4 DEBT: 0 case 真牙缺(r1623 全量审计纠偏：7 no-negdir 全修，no_negdir 7→0, has_negs 625→632；r1622「38」为高估，实际 7 = 3 真缺陷 + 4 非canonical位置/名) · 2026-11-30.**
 
