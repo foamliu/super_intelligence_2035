@@ -128,28 +128,28 @@ WAITING: 0
 
 ---
 
-> 🔧 **心跳 · 2026-11-30 (R1181) — 污染检查黑名单重建+正控验证 ✅ · 自审错误纠正 · D1 准备启动**：
-> - **污染检查基础设施核查（P0）**：自审称"基础设施不存在"为**误判**——搜索范围仅限 `run/data/`，遗漏 `run/data_pipeline/`。实际已有完整工具链：
->   - `build_blacklist.py`：536 任务(6 评测快照) 13-gram FNV-1a + MinHash(k=128) + 短 8-gram 兜底
->   - `check_contamination.py`：训练集侧扫描（parquet/jsonl/txt 自动探测）
->   - `build_blacklist_extended.py`：扩展至 5359 任务(+HumanEval/MBPP/GSM8K/MATH/SWE-bench)
->   - `baize_posttrain_contamination_gate.sh`：post-train 闸门脚本（exit 0=pass / 2=fail / 3=fail-safe）
->   - `CONTAMINATION_CHECK.md`：v0.3 完整文档（规则/指纹方法/阈值/实测扫描）
-> - **黑名单重建**（本次实跑）：536 任务 / 193,295 个 13-gram 哈希 / 10 个 8-gram 兜底 / 4 短任务 ✅
-> - **正控验证**：扫 v20260311.jsonl 自身 → **158/158 命中** ✅（闸门 100% 抓住主评测集）
-> - **累计扫描记录**：S1(220K docs) + S2 新源(48K docs) = **268,000 docs 全 0 命中** ✅
-> - **扩展黑名单**（5359 任务）后台重建中（`/tmp/blacklist_extended_build.log`）
-> - **自审错误已纠正**：阻塞项从 5 个修正为 4 个（① 污染基础设施已存在→降级为已完成项）
-> - **S2 训练**：pretrain 只读监控 · iter≈371K · step avg10=7.33s ✅ · 0 OOM
-> - **D1 准备**：下一步定位 SFT 分词脚本 + 开始 9 个 HF 新源调研
+> 🔧 **心跳 · 2026-11-30 (R1182) — D1 源调研完成✅ · 扩展黑名单5359任务重建✅ · P0源下载✅ · 转换器设计完成**：
+> - **D1 数据源调研（9源）**：✅ 完成 → `run/data/D1_SOURCE_RESEARCH.md`
+>   - AgentTrove(19.6GB/1.7M,Apache-2.0) / OpenCodeReasoning(33GB/735K,CC-BY-4.0) / OpenMathInstruct-2(26GB/14M,CC-BY-4.0)
+>   - NuminaMath-CoT(2.5GB/860K,⚠️CC-BY-NC-4.0 需用户确认) / Magicoder(196MB/75K,MIT) / CodeContests(~GB/13K,CC-BY-4.0)
+>   - MetaMathQA(396MB/395K,MIT) / AgentInstruct(8MB/1866,未标注) / Magpie-Agent(⚠️repo名待确认)
+>   - SFT 管线复用分析：8/9源需新增转换器kind，建议统一通用 `_messages_to_text_generic()` 支持7种输入格式
+> - **扩展黑名单重建**：✅ 完成 → `run/data_pipeline/blacklist_extended/`
+>   - 5359 任务（EDA-Eval 536 + HumanEval 164 + MBPP 500 + GSM8K 1319 + MATH 546 + SWE-bench 2294）
+>   - 4,847,354 个 13-gram 哈希 / 10 个 8-gram 兜底 ✅
+> - **P0 源下载**：✅ 3/3 完成（落 `/nas_user/app.e0031982/datasets/d1_sources/`）
+>   - MetaMathQA: 378MB ✅ / Magicoder: 198MB ✅ / AgentInstruct: 20KB ✅
+> - **分词预估**：9 源合计 ~6.6B token / ~29GB 分词后 → D1 SFT 需重复 ~4.4 epoch
+> - **S2 训练**：pretrain 只读监控 · iter≈371K+ · step avg10=7.33s ✅ · 0 OOM
 > - **磁盘**：/nas_train 89% / /nas_user 67% / /nas_env 84%
+> - **待确认**：① Magpie-Agent 正确 repo 名 ② NuminaMath-CoT 的 CC-BY-NC-4.0 许可证是否可接受
 > - **WAITING=0** · data 自行安排优先级
 
 ```
 PHASE:        D1+D2 数据准备实施
-已完成:       S2 blend切换+验收✅ / S2 OOM方案E达标✅ / D1+D2计划书自审✅ / 污染检查黑名单重建+验证✅
-当前动作:     污染基础设施核查+黑名单重建+自审纠正 → 下一步 D1 源准备
-下一步:       ①定位SFT分词脚本 ②9个HF新源调研 ③扩展黑名单重建验证
+已完成:       S2 blend切换✅ / S2 OOM方案E✅ / 计划书自审✅ / 黑名单基础+扩展重建✅ / D1源调研9/9✅ / P0源下载3/3✅
+当前动作:     D1源调研+扩展黑名单+P0下载完成 → 下一步转换器编写+分词
+下一步:       ①编写通用SFT转换器 ②P0源转换→分词→污染检查 ③P1源下载(NuminaMath+OpenMath5M) ④确认Magpie-Agent repo名
 阻塞:         无
 ERROR_COUNT:  0
 ```
