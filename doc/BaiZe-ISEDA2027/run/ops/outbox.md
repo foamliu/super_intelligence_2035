@@ -3466,3 +3466,304 @@ RUN_ID:
 （只读：未 kill / 未重启 / 未改配置；仅写 /tmp/ops305_29body.sh）
 === DONE 305 | 2026-11-30 19:20:30 ===
 ```
+
+---
+
+## RUN_ID 305 · 2026-11-30 19:20:44 · host=`whag0pgpuap29` · exit=0
+
+**命令**
+```bash
+set -u
+echo "[0] exec_host=$(hostname) ip=$(hostname -I 2>/dev/null | tr ' ' '/') date=$(date '+%F %T') who=$(whoami)"
+RUN=/nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run
+R=$RUN/ops
+echo
+echo "== A. 本机 relay 自证 + 游标 =="
+ps -eo pid,ppid,etime,stat,args | grep -E '[o]ps_relay\.sh' | cut -c1-160
+echo "  relay_count=$(pgrep -fc 'ops_relay\.sh' 2>/dev/null || echo 0)"
+for f in /tmp/baize_ops_relay*.log; do [ -f "$f" ] && { echo "  --- $f [$(stat -c '%y %sB' "$f")]"; tail -n 5 "$f" | cut -c1-180; }; done
+for f in .last_run_id .last_run_id.12 .last_run_id.17; do [ -f "$R/$f" ] && echo "  $f=$(cat "$R/$f") mtime=$(stat -c %y "$R/$f" | cut -c1-19)"; done
+grep -o 'RUN_ID: [0-9]*' "$R/inbox.md" 2>/dev/null | head -2
+grep -E '^## RUN_ID ' "$R/outbox.md" 2>/dev/null | head -3
+test -w "$R/outbox.md" && echo "  outbox WRITABLE" || echo "  outbox NOT_WRITABLE"
+echo
+echo "== B. 共享树 harness 证据（三机同 NFS，任意机可跑）=="
+echo "  --- loop 脚本 mtime / 语法 / 关键配置 ---"
+ls -l --time-style=+%F_%T "$RUN/baize_harness_loop.sh" 2>/dev/null
+bash -n "$RUN/baize_harness_loop.sh" 2>/dev/null && echo "  bash -n OK" || echo "  bash -n FAIL"
+grep -n 'HARNESS_LOAD_MAX\|MODEL=\|cline ' "$RUN/baize_harness_loop.sh" 2>/dev/null | head -8 | cut -c1-170
+echo "  --- MEMORY/TASK mtime + WAITING ---"
+ls -l --time-style=+%F_%T "$RUN/MEMORY_HARNESS.md" "$RUN/BAIZE_HARNESS_TASK.md" 2>/dev/null
+grep -n '^WAITING' "$RUN/MEMORY_HARNESS.md" 2>/dev/null | head -2
+echo "  --- run1/run2/run3 predictions 计数（run1 期望 8x500 / run2 看断点）---"
+S=$RUN/harness/swebench_verified_full
+for d in predictions_doubao_pro_run1 predictions_doubao_pro_run2 predictions_doubao_pro_run3 predictions_doubao_pro; do
+  if [ -d "$S/$d" ]; then
+    echo "  [$d] total=$(ls -1 "$S/$d" 2>/dev/null | wc -l)"
+    for h in cline-patched codex opencode claude-code hermes pi deepseek-harness zhulong; do
+      echo "    $h=$(ls -1 "$S/$d" 2>/dev/null | grep -c -- "$h")"
+    done
+  else
+    echo "  [$d] MISSING"
+  fi
+done
+echo "  --- predict progress / 日志 / eval JSON ---"
+ls -l --time-style=+%F_%T "$RUN"/harness/reports/progress_doubao_pro_*.json 2>/dev/null | head -12
+for f in "$RUN"/harness/logs_doubao_pro/*_doubao_pro.log; do [ -f "$f" ] && echo "  $(stat -c '%y %sB' "$f") $(basename "$f")"; done
+ls -l --time-style=+%F_%T "$S"/reports/eval_doubao_pro_*.json 2>/dev/null | head -12
+ls -l --time-style=+%F_%T "$S"/eval_doubao_pro_*.json 2>/dev/null | head -12
+echo "  --- 本线 48h 内改动 TOP10 ---"
+find "$RUN" -maxdepth 2 -type f -mmin -2880 -printf '%TY-%Tm-%Td_%TH:%TM %p\n' 2>/dev/null | sort -r | head -10
+echo
+echo "== C. 共享仓库状态（判断 harness push 是否被卡）=="
+cd /nas_train/app.e0031982/code/super_intelligence_2035 2>/dev/null && {
+  git log -1 --format='  HEAD %h %ad %s' --date=iso
+  echo "  dirty=$(git status --porcelain | wc -l) ahead_behind=$(git rev-list --left-right --count HEAD...origin/main 2>/dev/null)"
+  ls -l --time-style=+%F_%T .git/index.lock .git/gc.log 2>/dev/null || echo "  no index.lock / gc.log"
+  echo "  DSTATE_procs=$(ps -eo stat= | cut -c1 | grep -c D)"
+}
+echo
+echo "== D. .29 专属探测（loop 进程 / 日志 / 资源 / run2 predict 活口）=="
+BODY=/tmp/ops305_29body.sh
+cat > "$BODY" <<'EOS'
+set -u
+R=/nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run
+L=/tmp/baize_harness_loop.log
+echo "  host=$(hostname) date=$(date '+%F %T')"
+pids=$(pgrep -f 'baize_harness_loop.sh' 2>/dev/null | tr '\n' ' ')
+echo "  loop_pids=[$pids] count=$(pgrep -fc 'baize_harness_loop.sh' 2>/dev/null || echo 0)"
+for p in $pids; do echo "    pid=$p ppid=$(ps -o ppid= -p $p 2>/dev/null | tr -d ' ') etime=$(ps -o etime= -p $p 2>/dev/null) stat=$(ps -o stat= -p $p 2>/dev/null) cwd=$(readlink /proc/$p/cwd 2>/dev/null)"; done
+echo "  cline_procs=$(pgrep -fc 'cline ' 2>/dev/null || echo 0)"
+pgrep -af 'cline ' 2>/dev/null | cut -c1-160 | head -5
+ls -l --time-style=+%F_%T /tmp/baize_harness_loop.log* 2>/dev/null
+echo "  --- loop log tail 30 ---"
+tail -n 30 "$L" 2>/dev/null | cut -c1-190
+echo "  --- 关键计数 ---"
+for pat in 'wake up' 'invoking cline' 'cline returned' '无可用 LLM 候选' 'command not found' 'SKIP cline' 'push OK' 'push FAILED' 'rejected' 'load'; do echo "   [$pat]=$(grep -c -- "$pat" "$L" 2>/dev/null || echo 0)"; done
+echo "  --- 最近 5 wake ---"; grep -E 'wake up' "$L" 2>/dev/null | tail -5 | cut -c1-150
+echo "  --- 最近 6 push ---"; grep -E '\[push\]' "$L" 2>/dev/null | tail -6 | cut -c1-150
+if [ -f /tmp/baize_harness_last_push ]; then ts=$(cat /tmp/baize_harness_last_push); echo "  last_push=$(date -d @$ts '+%F %T' 2>/dev/null) age_min=$(( ($(date +%s)-ts)/60 ))"; else echo "  no last_push stamp"; fi
+echo "  --- 报错抽样（末 10 条）---"
+grep -iE 'error|fail|fatal|not found|killed|oom|no space|permission' "$L" 2>/dev/null | tail -10 | cut -c1-180
+echo "  --- 资源 ---"; cat /proc/loadavg; echo "  nproc=$(nproc)"; free -g | awk '/Mem:/{print "  mem_used="$3"G/"$2"G avail="$7"G"}'
+df -h / /nas_train 2>/dev/null | tail -3
+echo "  --- run2 predict 活口 ---"
+pgrep -af 'run_verified_full|launch_doubao_7way|run_single' 2>/dev/null | cut -c1-160 | head -10
+echo "  predict_proc_count=$(pgrep -fc 'run_verified_full|launch_doubao_7way' 2>/dev/null || echo 0)"
+pgrep -af 'gw_proxy' 2>/dev/null | cut -c1-140 | head -5
+for p in 9090 9091 9092; do timeout 5 bash -c "cat < /dev/null > /dev/tcp/127.0.0.1/$p" 2>/dev/null && echo "  gw_proxy:$p OPEN" || echo "  gw_proxy:$p CLOSED"; done
+echo "  --- loop 自动拉起机制 ---"
+crontab -l 2>/dev/null | grep -iE 'harness|ops_relay' | head -6
+systemctl --user list-units --type=service 2>/dev/null | grep -i harness | head -4
+echo "  === 29BODY DONE ==="
+EOS
+IP29=$(hostname -I 2>/dev/null | grep -c '10.239.2.29')
+if [ "$IP29" -gt 0 ]; then
+  echo "  (local on .29)"; bash "$BODY" 2>&1 | cut -c1-200
+else
+  timeout 150 ssh -o BatchMode=yes -o ConnectTimeout=15 -o StrictHostKeyChecking=no app.e0031982@10.239.2.29 'bash -s' < "$BODY" 2>&1 | sed 's/^/  .29| /' | cut -c1-210
+  echo "  .29_ssh_rc=$?"
+fi
+echo
+echo "（只读：未 kill / 未重启 / 未改配置；仅写 /tmp/ops305_29body.sh）"
+echo "=== DONE 305 | $(date '+%F %T') ==="
+```
+
+**输出**
+```
+[0] exec_host=whag0pgpuap29 ip=10.239.8.29/10.239.9.29/10.239.10.29/10.239.11.29/10.239.22.29/10.239.12.29/10.239.13.29/10.239.14.29/10.239.15.29/10.239.23.29/10.239.2.29/10.247.36.1/10.247.35.1/10.247.34.1/ date=2026-11-30 19:20:44 who=app.e0031982
+
+== A. 本机 relay 自证 + 游标 ==
+1479210       1 10-04:54:07 Ss   bash /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/ops_relay.sh
+4045322 1479210       00:00 S    bash /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/ops_relay.sh
+  relay_count=2
+  --- /tmp/baize_ops_relay.log [2026-11-30 09:34:32.562642335 +0800 7413B]
+[relay] RUN_ID=301 executed, exit=0, appended to outbox.
+[relay] RUN_ID=302 executed, exit=0, appended to outbox.
+/nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/ops_relay.sh: line 76: 3074913 Bus error               timeout 60 git fetch origin > /dev/null 2>&1
+[relay] RUN_ID=304 executed, exit=0, appended to outbox.
+/nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/ops_relay.sh: line 76: 1945639 Bus error               (core dumped) git pull --rebase --autostash orig
+  .last_run_id=304 mtime=2026-11-29 07:23:16
+  .last_run_id.12=305 mtime=2026-11-30 19:20:30
+  .last_run_id.17=304 mtime=2026-11-29 11:53:37
+RUN_ID: 305
+RUN_ID: 
+## RUN_ID 304 · 2026-11-29 11:52:59 · host=`s0pgpuap12` · exit=0
+## RUN_ID 302 · 2026-11-28 22:15:30 · host=`s0pgpuap12` · exit=0
+## RUN_ID 291 · 2026-11-25 08:37:11 · host=`whag0pgpuap12` · exit=0
+  outbox WRITABLE
+
+== B. 共享树 harness 证据（三机同 NFS，任意机可跑）==
+  --- loop 脚本 mtime / 语法 / 关键配置 ---
+-rwxr-xr-x 1 app.e0031982 app.adm 7771 2026-11-28_09:16:29 /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/baize_harness_loop.sh
+  bash -n OK
+3:# 让 cline 读任务书连续推进，并每约 PUSH_INTERVAL 秒兜底做一次 git 同步 + commit + push。
+25:MODEL="glm-5.2"                     # 编排模型（deepseek-v4-pro-fp4 额度已耗尽）
+30:CLINE_TIMEOUT=3600              # 单次 cline 最多 60 分钟（原 1500=25min 因 glm-5.2 慢+62KB上下文反复超时；2026-10-23 运维调大）
+42:HARNESS_LOAD_MAX="${HARNESS_LOAD_MAX:-120}"  # .29 1min load 阈值（224 核 ~54%），超则本轮跳过 cline
+108:    echo "[loop] $(date '+%F %T') wake up, invoking cline ..."
+111:        # 🚫 2026-10-04 运维修复：给 cline 剥掉代理环境变量。
+113:        #   否则网关返回 `error: Forbidden`，而 cline 仍 exit 0 → loop 静默空转（.29 曾因此瞎跑 ~9h，
+119:            if [ "${L1:-0}" -gt "$HARNESS_LOAD_MAX" ]; then
+  --- MEMORY/TASK mtime + WAITING ---
+-rw-r--r-- 1 app.e0031982 app.adm 37120 2026-11-29_09:00:10 /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/BAIZE_HARNESS_TASK.md
+-rw-r--r-- 1 app.e0031982 app.adm 27332 2026-11-30_19:05:04 /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/MEMORY_HARNESS.md
+3:WAITING: 0
+  --- run1/run2/run3 predictions 计数（run1 期望 8x500 / run2 看断点）---
+  [predictions_doubao_pro_run1] total=4007
+    cline-patched=501
+    codex=501
+    opencode=501
+    claude-code=501
+    hermes=501
+    pi=501
+    deepseek-harness=501
+    zhulong=500
+  [predictions_doubao_pro_run2] MISSING
+  [predictions_doubao_pro_run3] MISSING
+  [predictions_doubao_pro] total=3988
+    cline-patched=499
+    codex=498
+    opencode=501
+    claude-code=500
+    hermes=500
+    pi=494
+    deepseek-harness=497
+    zhulong=499
+  --- predict progress / 日志 / eval JSON ---
+  2026-11-29 06:27:53.556985500 +0800 358B claude-code_doubao_pro.log
+  2026-11-29 06:27:53.559153460 +0800 290B cline-patched_doubao_pro.log
+  2026-11-29 06:27:53.606006250 +0800 283B codex_doubao_pro.log
+  2026-11-29 06:27:53.563184820 +0800 223B deepseek-harness_doubao_pro.log
+  2026-11-29 06:27:53.609903380 +0800 283B hermes_doubao_pro.log
+  2026-11-29 06:27:53.567103420 +0800 284B opencode_doubao_pro.log
+  2026-11-29 06:27:53.613866740 +0800 280B pi_doubao_pro.log
+  2026-11-29 21:58:46.925262080 +0800 38148B zhulong_doubao_pro.log
+-rw-r----- 1 app.e0031982 app.adm 14914 2026-11-29_06:22:27 /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/harness/swebench_verified_full/reports/eval_doubao_pro_claude-code_run1.json
+-rw-r----- 1 app.e0031982 app.adm 14886 2026-11-29_06:22:27 /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/harness/swebench_verified_full/reports/eval_doubao_pro_cline-patched_run1.json
+-rw-r----- 1 app.e0031982 app.adm 14803 2026-11-29_06:22:27 /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/harness/swebench_verified_full/reports/eval_doubao_pro_codex_run1.json
+-rw-r----- 1 app.e0031982 app.adm 14648 2026-11-29_06:22:27 /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/harness/swebench_verified_full/reports/eval_doubao_pro_deepseek-harness_run1.json
+-rw-r----- 1 app.e0031982 app.adm 14816 2026-11-29_06:22:27 /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/harness/swebench_verified_full/reports/eval_doubao_pro_hermes_run1.json
+-rw-r----- 1 app.e0031982 app.adm 14877 2026-11-29_06:22:27 /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/harness/swebench_verified_full/reports/eval_doubao_pro_opencode_run1.json
+-rw-r----- 1 app.e0031982 app.adm 14887 2026-11-29_06:22:27 /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/harness/swebench_verified_full/reports/eval_doubao_pro_pi_run1.json
+-rw-r----- 1 app.e0031982 app.adm 14732 2026-11-29_06:22:27 /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/harness/swebench_verified_full/reports/eval_doubao_pro_zhulong_run1.json
+  --- 本线 48h 内改动 TOP10 ---
+2026-11-30_19:20 /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/ops/outbox.md
+2026-11-30_19:20 /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/ops/.last_run_id.12
+2026-11-30_19:20 /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/ops/inbox.md
+2026-11-30_19:05 /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/MEMORY_HARNESS.md
+2026-11-30_18:55 /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/.nfs0000000b1e81958000fd7d0d
+2026-11-30_18:53 /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/MEMORY_DATA.md
+2026-11-30_18:52 /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/data/d2_longdoc_convert_launch.sh
+2026-11-30_18:33 /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/data/d2_packing.patch
+2026-11-30_18:33 /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/data/D2_PACKING_ANALYSIS.md
+2026-11-30_18:15 /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/daily-memories-data/2026-11-30.md
+
+== C. 共享仓库状态（判断 harness push 是否被卡）==
+  HEAD da4a355a93 2026-11-30 19:20:30 +0800 ops-relay[12]: result @ 2026-11-30 19:20:30
+  dirty=227 ahead_behind=0	0
+  no index.lock / gc.log
+  DSTATE_procs=9
+
+== D. .29 专属探测（loop 进程 / 日志 / 资源 / run2 predict 活口）==
+  (local on .29)
+  host=whag0pgpuap29 date=2026-11-30 19:20:47
+  loop_pids=[299357 3158838 ] count=2
+    pid=299357 ppid=1 etime= 2-09:19:47 stat=Ss cwd=/nas_train/app.e0031982/code/super_intelligence_2035
+    pid=3158838 ppid=299357 etime= 1-10:18:39 stat=RNl cwd=/nas_train/app.e0031982/code/super_intelligence_2035
+  cline_procs=1
+3158838 cline -c /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run --auto-approve true -m glm-5.2 -k 02_088EE9051AAE4BF0ABFC7130331BF
+-rw-r----- 1 app.e0031982 app.adm 5932094 2026-11-30_06:15:26 /tmp/baize_harness_loop.log
+-rw-r----- 1 app.e0031982 app.adm    8969 2026-11-28_09:56:51 /tmp/baize_harness_loop.log.old.100100
+  --- loop log tail 30 ---
+Let[0m[2m me check[0m[2m the current state[0m[2m of the file to[0m[2m find the oldest[0m[2m heartbeats.[0m
+Now let me trim the two oldest heartbeats (07:20 and 07:26) to keep MEMORY lean. Let me find them.
+[36m[read_files][0m {"files":[{"end_line":165,"path":"/nas_train/app.e0031982...
+DeprecationWarning: AI SDK Warning (openai-compatible.chat / glm-5.2): Deprecated: "providerOptions key 'openai-compatible'". Use 'openaiCompatible' instead.
+      at emitWarning (/$bunfs/root/cline-checkpoint-off:168902:24)
+      at logWarnings (/$bunfs/root/cline-checkpoint-off:179200:16)
+      at transform (/$bunfs/root/cline-checkpoint-off:179957:22)
+
+DeprecationWarning: AI SDK Warning (openai-compatible.chat / glm-5.2): Deprecated: "providerOptions key 'openai-compatible'". Use 'openaiCompatible' instead.
+      at emitWarning (/$bunfs/root/cline-checkpoint-off:168902:24)
+      at logWarnings (/$bunfs/root/cline-checkpoint-off:179200:16)
+      at transform (/$bunfs/root/cline-checkpoint-off:179957:22)
+
+   [90m⎿ [0m[2m148 | 3. ⚠️ **不许猜**；**每条结论贴 `路径:行号` 原文**。 149 |  150 | ## 关键路径速查 151 |  152 |...[0m
+[2m[thinking] [0m[2mLet[0m[2m me find the oldest[0m[2m heartbeats ([0m[2m07:20 and[0m[2m 07:26[0m[2m)[0m[2m which[0m[2m should be near[0m[2m the end[0m[2m of the heartbe
+[36m[read_files][0m {"files":[{"end_line":140,"path":"/nas_train/app.e0031982...
+DeprecationWarning: AI SDK Warning (openai-compatible.chat / glm-5.2): Deprecated: "providerOptions key 'openai-compatible'". Use 'openaiCompatible' instead.
+      at emitWarning (/$bunfs/root/cline-checkpoint-off:168902:24)
+      at logWarnings (/$bunfs/root/cline-checkpoint-off:179200:16)
+      at transform (/$bunfs/root/cline-checkpoint-off:179957:22)
+
+DeprecationWarning: AI SDK Warning (openai-compatible.chat / glm-5.2): Deprecated: "providerOptions key 'openai-compatible'". Use 'openaiCompatible' instead.
+      at emitWarning (/$bunfs/root/cline-checkpoint-off:168902:24)
+      at logWarnings (/$bunfs/root/cline-checkpoint-off:179200:16)
+      at transform (/$bunfs/root/cline-checkpoint-off:179957:22)
+
+   [90m⎿ [0m[2m118 |   🔔 心跳 2026-11-29 07:30: 唤醒核查PASS·run2 predict RUNNING 403/4000~10.1%(...[0m
+[2m[thinking] [0m[2mI[0m[2m see the[0m[2m old[0m[2m heartbeats.[0m[2m The[0m[2m oldest ones are[0m[2m at[0m[2m lines[0m[2m 127-133[0m[2m (from[0m[2m 02:33[0m[2m to 0
+
+Let[0m[2m me trim the oldest[0m[2m heartbeats.[0m[2m I should keep the[0m[2m most recent ~[0m[2m20.[0m[2m Currently[0m[2m I[0m[2m have heart[0m
+  --- 关键计数 ---
+   [wake up]=78
+   [invoking cline]=74
+   [cline returned]=72
+   [无可用 LLM 候选]=0
+0
+   [command not found]=1
+   [SKIP cline]=0
+0
+   [push OK]=59
+   [push FAILED]=2
+   [rejected]=71
+   [load]=410
+  --- 最近 5 wake ---
+[loop] 2026-11-29 08:19:58 wake up, invoking cline ...
+[loop] 2026-11-29 08:25:59 wake up, invoking cline ...
+[loop] 2026-11-29 08:40:20 wake up, invoking cline ...
+[loop] 2026-11-29 08:48:20 wake up, invoking cline ...
+[loop] 2026-11-29 09:02:08 wake up, invoking cline ...
+  --- 最近 6 push ---
+[push] pull --rebase FAILED (conflict?) - aborting rebase, skip this cycle.
+[push] 2026-11-29 09:01:03 push interval reached, syncing ...
+[push] ahead=0 behind=1
+[push] pull --rebase OK.
+[push] nothing of ours to commit.
+[push] push OK.
+  last_push=2026-11-29 09:01:08 age_min=2059
+  --- 报错抽样（末 10 条）---
+-[0m[2m The loop killed[0m[2m them[0m[2m
+Actually wait, looking[0m[2m more[0m[2m carefully at the error[0m[2m, it seems the[0m[2m commands[0m[2m array is being treated[0m[2m as a single command[0m[2m. The fo
+Actually, looking[0m[2m at the tool description[0m[2m, it says "[0m[2mArray of complete[0m[2m shell command strings to[0m[2m execute."[0m[2m So each[0m[2m element sho
+1. Verify[0m[2m the current[0m[2m state is[0m[2m healthy ([0m[2mgw[0m[2m_proxy, no[0m[2m infra[0m[2m failures[0m[2m, pretrain[0m[2m step OK[0m[2m)
+- BUT[0m[2m: eval[0m[2m_doubao_pro[0m[2m_*_run1[0m[2m.json files[0m[2m NOT FOUND[0m[2m ([0m[2mthe ls returned[0m[2m empty). And[0m[2m progress_doubao[0m[2m_pro_
+   [90m⎿ [0m[2m[Command exited with code 2]  [stderr] bash: -c: line 1: syntax error near un...[0m
+   [90m⎿ [0m[2mcline-patched: read error codex: read error opencode: read error pi: read err...[0m
+[2m[thinking] [0m[2mThe[0m[2m progress[0m[2m JSON read[0m[2m is[0m[2m failing due to quoting[0m[2m issues. Let me[0m[2m write a small[0m[2m Python script to read[
+- **infra=[0m[2m0** for[0m[2m ALL[0m[2m 8 harnesses[0m[2m ✅ (no[0m[2m infrastructure[0m[2m failures)
+3. Trim[0m[2m some[0m[2m old heartbeats[0m[2m if needed (but[0m[2m at[0m[2m 156[0m[2m lines /[0m[2m 27KB,[0m[2m we have[0m[2m room)[0m[2m
+  --- 资源 ---
+27.23 26.79 27.65 21/4969 4058714
+  nproc=224
+  mem_used=879G/2015G avail=991G
+Filesystem                     Size  Used Avail Use% Mounted on
+/dev/mapper/vgroot-lv_root     384G   13G  352G   4% /
+10.239.23.31:/vol_CTE0_data01  207T  182T   26T  88% /nas_train
+  --- run2 predict 活口 ---
+3158838 cline -c /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run --auto-approve true -m glm-5.2 -k 02_088EE9051AAE4BF0ABFC7130331BF
+  predict_proc_count=1
+3158838 cline -c /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run --auto-approve true -m glm-5.2 -k 02_088EE9051
+3825139 python3 /nas_train/app.e0031982/harness_work/gw_proxy.py
+3825169 python3 /nas_train/app.e0031982/harness_work/gw_proxy.py
+3825803 python3 /nas_train/app.e0031982/harness_work/gw_proxy_dsh.py
+  gw_proxy:9090 OPEN
+  gw_proxy:9091 OPEN
+  gw_proxy:9092 OPEN
+  --- loop 自动拉起机制 ---
+  === 29BODY DONE ===
+
+（只读：未 kill / 未重启 / 未改配置；仅写 /tmp/ops305_29body.sh）
+=== DONE 305 | 2026-11-30 19:20:48 ===
+```
