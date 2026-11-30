@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-30 23:48",
+  "generated": "2026-12-01 00:58",
   "round": "R3150",
   "denominator": 500,
   "harnesses": {
@@ -34,11 +34,11 @@
           "resolved": null,
           "n": 0,
           "pass_pct": null,
-          "total_tokens": 65233955,
-          "input_tokens": 63792820,
-          "output_tokens": 1441135,
-          "n_api_calls": 4559,
-          "pred_files": 66
+          "total_tokens": 91302883,
+          "input_tokens": 89321465,
+          "output_tokens": 1981418,
+          "n_api_calls": 6278,
+          "pred_files": 88
         }
       },
       "mean_pass_pct": 61.4,
@@ -86,11 +86,11 @@
           "resolved": null,
           "n": 0,
           "pass_pct": null,
-          "total_tokens": 65240457,
-          "input_tokens": 63781086,
-          "output_tokens": 1459371,
-          "n_api_calls": 4447,
-          "pred_files": 55
+          "total_tokens": 92739444,
+          "input_tokens": 90689608,
+          "output_tokens": 2049836,
+          "n_api_calls": 6304,
+          "pred_files": 76
         }
       },
       "mean_pass_pct": 41.7,
@@ -138,11 +138,11 @@
           "resolved": null,
           "n": 0,
           "pass_pct": null,
-          "total_tokens": 62743557,
-          "input_tokens": 61324323,
-          "output_tokens": 1419234,
-          "n_api_calls": 4327,
-          "pred_files": 62
+          "total_tokens": 100984849,
+          "input_tokens": 98795542,
+          "output_tokens": 2189307,
+          "n_api_calls": 6724,
+          "pred_files": 95
         }
       },
       "mean_pass_pct": 64.3,
@@ -190,11 +190,11 @@
           "resolved": null,
           "n": 0,
           "pass_pct": null,
-          "total_tokens": 63909248,
-          "input_tokens": 62456589,
-          "output_tokens": 1452659,
-          "n_api_calls": 4361,
-          "pred_files": 62
+          "total_tokens": 94664730,
+          "input_tokens": 92566380,
+          "output_tokens": 2098350,
+          "n_api_calls": 6376,
+          "pred_files": 88
         }
       },
       "mean_pass_pct": 64.5,
@@ -242,11 +242,11 @@
           "resolved": null,
           "n": 0,
           "pass_pct": null,
-          "total_tokens": 65692081,
-          "input_tokens": 64146980,
-          "output_tokens": 1545101,
-          "n_api_calls": 4638,
-          "pred_files": 78
+          "total_tokens": 105302877,
+          "input_tokens": 102935993,
+          "output_tokens": 2366884,
+          "n_api_calls": 7196,
+          "pred_files": 111
         }
       },
       "mean_pass_pct": 61.3,
@@ -294,11 +294,11 @@
           "resolved": null,
           "n": 0,
           "pass_pct": null,
-          "total_tokens": 62980545,
-          "input_tokens": 61564770,
-          "output_tokens": 1415775,
-          "n_api_calls": 4278,
-          "pred_files": 51
+          "total_tokens": 111313888,
+          "input_tokens": 108897779,
+          "output_tokens": 2416109,
+          "n_api_calls": 7353,
+          "pred_files": 91
         }
       },
       "mean_pass_pct": 58.9,
@@ -346,11 +346,11 @@
           "resolved": null,
           "n": 0,
           "pass_pct": null,
-          "total_tokens": 62378668,
-          "input_tokens": 60963556,
-          "output_tokens": 1415112,
-          "n_api_calls": 4409,
-          "pred_files": 54
+          "total_tokens": 99097325,
+          "input_tokens": 96902185,
+          "output_tokens": 2195140,
+          "n_api_calls": 6869,
+          "pred_files": 77
         }
       },
       "mean_pass_pct": 42.0,
@@ -398,11 +398,11 @@
           "resolved": null,
           "n": 0,
           "pass_pct": null,
-          "total_tokens": 76247184,
-          "input_tokens": 74513689,
-          "output_tokens": 1733495,
-          "n_api_calls": 5297,
-          "pred_files": 56
+          "total_tokens": 120277241,
+          "input_tokens": 117622495,
+          "output_tokens": 2654746,
+          "n_api_calls": 8113,
+          "pred_files": 84
         }
       },
       "mean_pass_pct": 63.4,
