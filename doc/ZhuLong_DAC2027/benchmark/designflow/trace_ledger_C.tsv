@@ -1489,4 +1489,5 @@ messages_jekw4.json	legendd	hfeg0plg78	394	layout_aether	parked		2026-11-30 09:4
 1794817910139_czqps	mwxi	hfhds228	51	physical_verify	parked		2026-12-01 00:13	off-domain IT ops (rsync sync/disk-usage/NFS D-state cleanup), keywords from file paths not real DRC/LVS work
 1795003452646_oa2tl					case	EDA-Eval-DesignFlow-PinLocUnitXform-001	2026-12-01 00:37	
 1790231997741_343bs					case	EDA-Eval-DesignFlow-DummyScriptConcat-001	2026-12-01 01:06	
-1795670485767_k640m	e02141	hfeg0plg20	197	physical_verify	claimed		2026-12-01 01:39	
+1795670485767_k640m	e02141	hfeg0plg20	197	physical_verify	parked		2026-12-01 02:03	off-domain: Sentaurus TCAD NBTI sim (sdevice/sprocess 779 hits), NOT Calibre LVS; lvs:1281=false-positive path substring /ver/lvs/; hand to B/A
+1795054205299_nxmto	pdsong	hfeg0pkn004	196	pg_layout	case	EDA-Eval-DesignFlow-PdnDcRailCompare-001	2026-12-01 02:03	

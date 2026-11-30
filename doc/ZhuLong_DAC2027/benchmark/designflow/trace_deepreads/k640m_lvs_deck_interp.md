@@ -44,3 +44,13 @@
 
 - 本轮只深读，未合成 case。下一轮交付 case。
 - DEBT: 1 deepread 未合成 (k640m)。
+
+## 订正（r1677）
+
+**k640m 是 off-domain 误判，已 park。** 复核 trace 内容发现：deck 实为 **Sentaurus TCAD**
+仿真 deck（sprocess/sdevice NBTI FinFET），非 Calibre LVS。`lvs:1281` 全部来自路径子串
+`/ver/lvs/`（mc=197 的关键词统计把目录路径里的 "lvs" 算成了 LVS 关键词），实际
+sdevice/sprocess/sentaurus 命中 779 次、calibre/svrf 0 次。该 trace 属 device-simulation
+（最接近 B shard spice_sim/characterization 或 A eda_other），**非 C physical_verify**。
+r1677 已在 C 台账标 `parked`（off-domain TCAD，交 B/A）。真正的 r1677 交付改用
+nxmto（pdsong PDN DC 对比，pg_layout，见 nxmto_pdn_dc_rail_compare.md）。
