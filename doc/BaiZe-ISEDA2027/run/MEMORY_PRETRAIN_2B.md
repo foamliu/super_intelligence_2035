@@ -1,30 +1,55 @@
 WAITING: 0
 
-> 🔧 **心跳 · 2026-11-30 09:55 · #3790 · S2 长跑监控（只读）· iter=369,140/700,000 (52.7%) · ✅ step avg10=7.30s BELOW GATE（#3789=7.49s→#3790=7.30s·-0.19s·trend IMPROVED·spike 7892ms@369060 absorbed）· ✅ step avg20=7.30s BELOW GATE（#3789=7.44s→#3790=7.30s·-0.14s·trend IMPROVED·both averages now below gate）· loss avg10=1.511（stable✅·range 1.486-1.529）· 0NaN · 0skip · .29 GPU 8×97-100% · .12 GPU 8×97-100% · S2 blend active · 368k ckpt saved✅ · autoqueue idle · next ckpt=370k ETA~11:38 · next 10k eval=370k ETA~11:38 · NFS I/O variability under nw=2 · ✅ BOTH avg10 AND avg20 BACK BELOW GATE · .29 avail≈1004G swap=7.6G/8G(95%·si/so=0✅) · .12 avail=963G swap=1.3G/8G(16%·si/so=0✅)**
-> - **训练健康**：.29 pretrain_launcher PID 78322 活跃(uptime~37.8h·etimes~136093s) · .12 torchrun PID 1520512 活跃(uptime~37.9h·DDP sync✅) · 训练持续推进✅（iter 368920→369140 in ~27min=220 steps）· 自 Nov28 20:46 起跑（config E: nw=2+no_mmap），已运行 ~37.8h / ~19,140 步。
-> - **吞吐**：step times last10(369050-369140)=7386.0/7892.3/7235.0/7143.4/7185.7/7210.5/7304.1/7327.0/7351.7/7136.4ms avg=7297ms=**7.30s ✅BELOW GATE**（#3789=7.49s→#3790=7.30s·-0.19s·**trend IMPROVED**·range 7136-7892ms·1/10 steps>7.4s）· step avg20(368950-369140)=**7.30s ✅BELOW GATE**（#3789=7.44s→#3790=7.30s·-0.14s·IMPROVED·2/20 steps>7.4s）· last step=7136.4ms=7.14s（below gate✅·grad norm 0.094）· last 3 steps=7327.0/7351.7/7136.4ms avg=7272ms=7.27s · 吞吐≈575K tok/s(avg10)（#3789=560K→#3790=575K·+15K·increased due to step time improvement）· nw=2降速路径·no eval running·no llama-server·no CPU contention·spike 7892ms@369060 absorbed。
-> - **Loss**：avg10=1.511（range 1.486-1.529·stable✅·#3789=1.506→#3790=1.511·+0.005·flat·within normal oscillation）· LR 恒定 1.0e-3 · grad norm last10: 0.079/0.081/0.079/0.087/0.090/0.113/0.102/0.090/0.093/0.094——all normal(0.079-0.113✅)。
-> - **NaN/skip**：0 NaN / 0 skip ✅（worker log 369050-369140 全部确认·10/10 nan=0 skip=0·全S2 1914/1914 logged iters 0 NaN）。
-> - **GPU**：.29 GPU0-7=97-100% ~74GB ✅ · .12 GPU0-7=97-100% ~74GB ✅（SSH确认 DDP sync✅）。
-> - **内存**：.29 avail≈1004G swap=7955232KB/8388604KB(95%·si/so=0✅) · load .29=24.69/26.01/26.17(normal✅) · .12 avail=963G swap=1364128KB/8388604KB(16%·si/so=0✅) · load .12=26.67/26.00/25.91(normal✅)。
-> - **shim**：blend-hot-switch 已生效✅（worker log 3 occurrences）· cursor offsets 未应用(已知·0.63%重叠·用户令不重启)。
-> - **L1 eval**：360k eval DONE(harness_avg=58.00%) · autoqueue daemon PID 1952828 alive(uptime~33.6h·idle) · L1历史：340k=60.13% 350k=58.25% 360k=58.00%。
-> - **ckpt**：latest=iter_0368000（saved✅ Nov30 07:33）· next save=370000 ETA~Nov30 11:38（~1.7h）· checkpoints dir≈762G。
-> - **autoqueue**：idle · next 10k eval=370k ETA~Nov30 11:38（autoqueue将自动触发）。
-> - **git**：`git fetch origin`后确认up-to-date·本轮MEMORY心跳。
-> - **research日报**：最新11-30期(00:15·pretrain「无本期直接建议」)·本轮无action。
-> - **体积**：MEMORY≈18.8KB ✅ · TASK≈30.4KB ✅。
-> - **step time 趋势**：①**avg10**：#3787=7.58(ABOVE⚠️)→#3788=7.39(BELOW✅)→#3789=7.49(ABOVE⚠️)→#3790=**7.30**(BELOW✅·-0.19s·IMPROVED·spike 7892ms@369060 absorbed)②**avg20**：#3787=7.49(ABOVE⚠️)→#3788=7.49(ABOVE⚠️)→#3789=7.44(ABOVE⚠️)→#3790=**7.30**(BELOW✅·-0.14s·IMPROVED·both averages now below gate)③**root cause**：NFS DataLoader I/O variability under nw=2·NO CPU contention·no eval running·intermittent spikes(7892ms@369060) continue but frequency/severity lower than #3789④**assessment**：✅**BOTH avg10 AND avg20 BACK BELOW GATE** — significant improvement from #3789(avg10 -0.19s·avg20 -0.14s)·spike at 369060 absorbed·loss=1.511 stable✅·0NaN/0skip✅·GPU/mem healthy✅·pretrain read-only⑤**next**：continue monitoring·370k L1 eval ETA~11:38·.29 swap 95% monitor(si/so=0)
-> - **结论**：✅ **avg10 和 avg20 均回到 gate 以下** — S2 training healthy: avg10=7.30s(BELOW gate✅·improved from 7.49s·-0.19s·trend IMPROVED)·avg20=7.30s(BELOW gate✅·improved from 7.44s·-0.14s)·loss avg=1.511 stable✅·0NaN/0skip✅·GPU 8×97-100%·si/so=0·no CPU contention·throughput ~575K tok/s(+15K from #3789)·368k ckpt saved✅·training at iter 369140·pretrain只读监控
+> 🔧 **心跳 · 2026-11-30 10:10 · #3791 · S2 长跑监控（只读）+ D1+D2 审阅 · iter=369,230/700,000 (52.7%) · ✅ step avg10=7.26s BELOW GATE（#3790=7.30s→#3791=7.26s·stable below gate 2nd consecutive）· ✅ step avg20=7.29s BELOW GATE（stable below gate 2nd consecutive）· loss avg10=1.513（stable✅）· 0NaN · 0skip · .29 GPU 8×83-91% · .12 GPU 8×95-100% · 368k ckpt saved✅ · autoqueue idle · next ckpt=370k ETA~11:38 · next 10k eval=370k · .29 avail≈1002G swap=95% si/so=0✅ · .12 avail=963G swap=16% si/so=0✅ · D1+D2 review completed (5Q answered with code evidence)**
+> - **训练健康**：.29 PID 78322 活跃(uptime~38.4h) · .12 PID 1520512 活跃(DDP sync✅) · iter 369140→369230 in ~15min · 自 Nov28 20:46 起跑 ~38.4h / ~19,230 步。
+> - **吞吐**：step last10(369140-369230) avg=7258ms=**7.26s ✅BELOW GATE**（-0.04s from #3790·range 7125-7463ms·1/10>7.4s）· avg20=**7.29s ✅BELOW GATE**（-0.01s·3/20>7.4s）· 吞吐≈578K tok/s·no eval running·no CPU contention。
+> - **Loss**：avg10=1.513（range 1.499-1.532·stable✅）· LR 1.0e-3 · grad norm 0.086-0.316✅。
+> - **NaN/skip**：0/0 ✅（全S2 1923/1923 logged iters 0 NaN）。
+> - **GPU**：.29 83-91% ~74GB ✅ · .12 95-100% ~74GB ✅（DDP sync✅）。
+> - **内存**：.29 avail≈1002G swap=95% si/so=0✅ load=26.60 · .12 avail=963G swap=16% si/so=0✅ load=23.29。
+> - **shim**：blend-hot-switch 生效✅（8 occurrences）· cursor offsets 未应用(0.63%重叠·用户令不重启)。
+> - **L1 eval**：360k DONE(58.00%) · autoqueue PID 1952828 alive(idle) · 历史：340k=60.13% 350k=58.25% 360k=58.00%。
+> - **ckpt**：latest=368k(Nov30 07:33) · next=370k ETA~11:38 · dir≈762G。
+> - **D1+D2 审阅**：✅ 5 题全部回复（见上方审阅意见节）· 关键发现：①Megatron-Core 有 mamba_context_parallel.py(CP✅)但从未测试 CP>1🔴 ②WSD exponential 公式与计划书不匹配⚠️ ③建议 SFT:PT 从 80:20→70:30 ④建议 D2-1(CP=2) 强制验证关卡 ⑤建议每级加 100 步 warmup。
+> - **git**：up-to-date·本轮心跳+D1+D2审阅。
+> - **research日报**：11-30期无 pretrain 建议。
+> - **体积**：MEMORY≈24KB ✅ · TASK≈30.4KB ✅。
+> - **结论**：✅ **avg10=7.26s avg20=7.29s 均稳定在 gate 以下（连续 2 轮）** · loss=1.513 stable·0NaN/0skip·GPU healthy·si/so=0·throughput ~578K tok/s·iter 369230·D1+D2 review delivered·pretrain只读监控
 > 5. 其他你认为有风险或需要调整的点。
 >
 > **格式**：在下方「📋 D1+D2 计划书审阅意见」节写下你的意见（同意/反对/建议），每条标明依据。如有改动建议请给出具体参数。**WAITING=0**（意见非阻塞，不影响 S2 监控）。
 
 ---
 
-> 📋 **D1+D2 计划书审阅意见（pretrain）**
+> 📋 **D1+D2 计划书审阅意见（pretrain · #3791 · 2026-11-30 10:10）**
 >
-> _（pretrain 线请在此填写意见）_
+> **总评**：计划书整体方向正确（WSD decay + 能力退火 + 长上下文阶梯），对标 MiniCPM5-2B RL 前水平合理。以下逐条回复 5 个问题，均基于代码实证。
+>
+> **Q1. D1 LR schedule 衔接 + loss spike 风险 — ✅ 同意 LR 设计，⚠️ 建议加数据过渡**
+> - **LR 衔接正确**：S2 当前用 `--lr-decay-style WSD --lr-decay-iters 0`（恒定 1e-3 stable phase）。D1 从 1e-3 开始衰减，WSD 框架 stable→decay 边界 LR 连续（=peak_lr=1e-3），**LR schedule 本身无 spike 风险**。
+> - **⚠️ LR 公式不匹配**：计划书写 `lr(s)=1e-3×0.3^(s/47700)`（纯指数），但 Megatron-Core `optimizer_param_scheduler.py` L270 的 WSD exponential 实际公式为 `coeff=2×0.5^ratio−1`，即 `lr=min_lr+(2×0.5^ratio−1)×(peak−min_lr)`。设 min_lr=3e-4, peak=1e-3：midpoint Megatron 给 5.90e-4，计划书纯指数给 5.48e-4。差异 ~0.4e-4，**LR 节点表需用 Megatron 实际公式重算**。`WarmupHoldExponentialDecay` NeMo 配置名在本环境不存在，应直接用 Megatron 参数：`--lr-decay-style WSD --lr-wsd-decay-style exponential --lr-decay-iters 47700 --min-lr 3e-4`。
+> - **⚠️ 真正 spike 风险来自数据**：S2(web40/code40/math20 PT)→D1(agentic25/codeSFT20/mathSFT15/instr20/PT20)是 PT→SFT 格式大切换。**建议**：前 200-500 步用 S2+D1 混合 blend（50:50 线性过渡到 0:100），吸收格式冲击。
+>
+> **Q2. D2 阶梯 CP 切换配置 — ✅ 框架支持，🔴 未测试需先验证**
+> - **Megatron-Core 已有 Mamba2 CP 实现**：`megatron/core/ssm/mamba_context_parallel.py` 实现了 SSM 层的 CP（all-to-all 传递 SSM state），`mamba_mixer.py` L387 引用 `cp_group`。框架层面 CP 对 Mamba2 混合架构**是支持的**。
+> - **🔴 关键风险——从未测试 CP>1**：当前 S2 配置 `--context-parallel 1`，codebase 从未跑过 CP>1。D2-1(CP=2) 将是**首次 CP 运行**。**建议**：D1 阶段跑一次 **CP=2 smoke test**（32K seq, 100 步, FP8），验证 loss/NaN/step time。若失败则直接用方案 B（512K+YaRN）。
+>
+> **Q3. D1 200B token 预算 — ✅ 总量合理，⚠️ SFT:PT 比例过激进**
+> - **200B 总量合理**：47,700 步对 2B 模型 decay 足够。
+> - **⚠️ SFT:PT = 80:20 过激进**：仅 40B PT token 可能不足以维持 L1≥58%。**建议**：改为 **SFT:PT = 70:30**（web15%+code5%+math5%+agentic20%+codeSFT15%+mathSFT10%+instr15%），给 60B PT token。若 D1 中点 L1<56%，再增补 PT 至 35%。
+> - **S2 结束 loss 预估修正**：当前 loss=1.51@52.7%，线性外推 700k 约 1.40-1.45（计划书假设 1.35 偏乐观）。
+>
+> **Q4. D2-6 (1M, CP=16) 可行性 — ✅ 框架可行，🔴 高风险需渐进验证+fallback**
+> - **CP=16 技术上可行**：16 GPU 全在一个 CP group(DP=1)，每 GPU 处理 64K tokens。attention KV cache(4层)~1GB。
+> - **🔴 高风险**：CP 从未测试 + CP=16 是极限(无 DP 冗余) + 238 步(2B tok)是否足够存疑。**建议**：D2-1(CP=2) 为强制验证关卡；D2-4~D2-6 应**默认准备方案 B 作为首选 fallback**。
+>
+> **Q5. 其他风险**
+> 1. **内存**：.29 swap 95% 在 16K 下已紧张，D2 长序列激活内存大增。D2 前需做内存评估。
+> 2. **数据管线**：12 个新 HF repo 下载+分词，S2 ETA≈12-25 仅剩 ~3.5 周。建议 data 线**立即启动下载**。
+> 3. **FP8+CP**：当前 FP8 tensorwise + CP>1 未验证。CP smoke test 必须用 FP8 跑。
+> 4. **评测基础设施**：L3(Terminal-bench/τ-bench)需 GPU 推理，当前无可用 GPU。D1 结束前需解决。
+> 5. **WSD 配置参数**：当前 S2 `--lr-decay-iters 0`。D1 需改为 `--lr-decay-iters 47700`+设置 `wsd_decay_steps`。建议 S2 结束前用小步数验证 WSD decay 配置。
+> 6. **D2 不 warmup 的风险**：seq 翻倍时 attention pattern 变化可能导致前几步梯度异常。**建议每级默认加 100 步 warmup**。
 
 ---
 
