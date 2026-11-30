@@ -1,21 +1,22 @@
 WAITING: 0
 
-> 🔧 **心跳 · 2026-11-30 11:12 · #3795 · S2 长跑监控（只读）· iter=369,756/700,000 (52.8%) · ✅ step avg10=7.19s BELOW GATE（#3794=7.35s→#3795=7.19s·-0.16s·IMPROVED·2nd consecutive below gate·trending DOWN steadily） · ✅ step avg20=7.28s BELOW GATE（#3794=7.42s→#3795=7.28s·-0.14s·IMPROVED·first time avg20 below gate since post-breakpoint oscillation） · loss avg10=1.498（stable✅·range 1.418-1.567） · 0NaN · 0skip · .29 GPU 8×91-100% ~74GB · .12 GPU 8×66-100% ~74GB · 368k ckpt saved✅ · autoqueue idle · next ckpt=370k ETA~11:41 · next 10k eval=370k · .29 avail=1001G swap=95% si/so=0✅ load=27.09 · .12 avail=908G swap=16% si/so=0✅ load=28.66 · throughput~583K tok/s(+12K from #3794) · no external contention · nw=2+no_mmap oscillation RESOLVING (avg10+avg20 both below gate)**
-> - **训练健康**：.29 PID 78322 活跃(uptime~39h) · iter 369662→369756 in ~12min(+94 steps) · 自 Nov28 20:00 起跑 ~39h / ~19,756 步。
-> - **吞吐**：step last10(TB events 369747-369756) avg=7189ms=**7.19s ✅BELOW GATE**（-0.16s from #3794·individual 6.95-7.40s·mostly below gate）· avg20(TB events 369737-369756)=**7.28s ✅BELOW GATE**（-0.14s from #3794·first time avg20 below gate since post-breakpoint oscillation）· 吞吐≈583K tok/s·no eval running·no CPU contention·no swap。
-> - **step time 分析**：post-breakpoint(iter~369250,10:08) oscillation RESOLVING·avg10 7.35→7.19s(2 consecutive below gate)·avg20 7.42→7.28s(first below gate)·individual steps 6.95-7.40s mostly below gate·no external contention(eval idle/CPU normal/swap=0)·nw=2+no_mmap pattern stabilizing✅。
-> - **Loss**：avg10=1.498（range 1.418-1.567·stable✅·slightly tighter than #3794）· LR 1.0e-3 · grad norm 0.075-0.097✅(one transient 0.207 at step 369745·normal)。
-> - **NaN/skip**：0/0 ✅（全S2 19,756/19,756 logged iters 0 NaN）。
-> - **GPU**：.29 91-100% ~74GB ✅ · .12 66-100%(GPU6瞬时66%) ~74GB ✅。
-> - **内存**：.29 avail=1001G swap=7.95G/8G(95%·si/so=0✅) load=27.09 · .12 avail=908G swap=1.35G/8G(16%·si/so=0✅) load=28.66。
+> 🔧 **心跳 · 2026-11-30 11:38 · #3796 · S2 长跑监控（只读）· iter=369,972/700,000 (52.9%) · ⚠️ step avg10=7.43s ABOVE GATE(+0.24s from #3795=7.19s·regressed·8.63s NFS spike pulling avg up·#3795「RESOLVING」premature) · ✅ step avg20=7.34s BELOW GATE(+0.06s from #3795=7.28s·slightly worse but still below gate) · loss avg10=1.483（stable✅·range 1.405-1.648） · 0NaN · 0skip · .29 GPU 8×96-100% ~74GB · .12 GPU 8×90-97% ~74GB · 368k ckpt saved✅ · autoqueue idle · next ckpt=370k ETA~11:41(~3.5min·28 steps) · next 10k eval=370k · .29 avail=999G swap=95% si/so=0✅ load=27.56 · .12 avail=909G swap=16% si/so=0✅ load=26.43 · throughput~565K tok/s(-18K from #3795) · no external contention · nw=2+no_mmap oscillation CONTINUES (avg10 bounced back above gate·avg20 still below·intermittent NFS I/O spikes·no intervention needed)**
+> - **训练健康**：.29 PID 78322 活跃(uptime~39.5h) · iter 369756→369972 in ~26min(+216 steps) · 自 Nov28 20:00 起跑 ~39.5h / ~19,972 步。
+> - **吞吐**：step last10(TB events 369963-369972) avg=7429ms=**7.43s ⚠️ABOVE GATE**（+0.24s from #3795·individual 7.02-8.63s·8.63s+7.65s+7.57s spikes pulling avg up）· avg20(TB events 369953-369972)=**7.34s ✅BELOW GATE**（+0.06s from #3795·longer window smoother）· 吞吐≈565K tok/s·no eval running·no CPU contention·no swap。
+> - **step time 分析**：#3795「oscillation RESOLVING」premature·avg10 bounced 7.19→7.43s(back above gate)·avg20 7.28→7.34s(still below gate but +0.06s)·root cause=NFS DataLoader I/O variability under nw=2·spikes 8.63s@369966+7.65s@369964+7.57s@369968·NO CPU contention·no eval·no swap·pattern=intermittent·loss=1.483 stable✅。
+> - **Loss**：avg10=1.483（range 1.405-1.648·stable✅）· LR 1.0e-3 · grad norm avg10=0.083 range 0.073-0.091✅(normal)。
+> - **NaN/skip**：0/0 ✅（全S2 19,972/19,972 logged iters 0 NaN）。
+> - **GPU**：.29 96-100% ~74GB ✅ · .12 90-97% ~74GB ✅。
+> - **内存**：.29 avail=999G swap=7.6G/8G(95%·si/so=0✅) load=27.56 · .12 avail=909G swap=1G/8G(16%·si/so=0✅) load=26.43。
 > - **shim**：blend-hot-switch 生效✅ · cursor offsets 未应用(0.63%重叠·用户令不重启)。
-> - **L1 eval**：360k DONE(58.00%) · autoqueue PID 1952828 alive(idle) · 历史：340k=60.13% 350k=58.25% 360k=58.00% · next=370k(autoqueue will auto-pick when ckpt saved ETA~11:41)。
+> - **L1 eval**：360k DONE(58.00%) · autoqueue PID 1952828 alive(idle·last check 11:36) · 历史：340k=60.13% 350k=58.25% 360k=58.00% · next=370k(ckpt ETA~11:41·autoqueue will auto-pick on next 300s poll)。
 > - **ckpt**：latest=368k(Nov30 07:33) · next=370k ETA~11:41 · dir≈762G · /nas_train 23T avail(89%)。
 > - **D1+D2**：审阅已完成(#3791)·data已修正3处算术错误+强化D2-3早期预警+冒烟测试(commit 5db175c2a9)·pretrain无需再action。
-> - **git**：fetch origin→merge(已最新)·无新pretrain指令。
-> - **research日报**：11-30期 pretrain 提及（长度外推「坐标vs巧合」归因+Avg7异常报告口径）·非直接可执行·本轮无action。
-> - **体积**：MEMORY≈25.8KB ✅ · TASK≈30.4KB ✅。
-> - **结论**：✅ **avg10=7.19s BELOW GATE**（2nd consecutive·-0.16s from #3794·trending DOWN steadily）· ✅ **avg20=7.28s BELOW GATE**（first time since post-breakpoint oscillation·-0.14s）· loss=1.498 stable·0NaN/0skip·GPU healthy·si/so=0·throughput ~583K tok/s·iter 369756·pretrain只读监控·nw=2+no_mmap oscillation RESOLVING (both avg10+avg20 below gate)·继续观察
+> - **git**：fetch origin→already up-to-date·无新pretrain指令。
+> - **research日报**：11-30期 pretrain「无本期直接建议」·本轮无action。
+> - **体积**：MEMORY≈25.9KB ✅ · TASK≈29.7KB ✅。
+> - **结论**：⚠️ **avg10=7.43s ABOVE GATE**（+0.24s from #3795·regressed·#3795「RESOLVING」premature·8.63s NFS spike pulling avg up）· ✅ **avg20=7.34s BELOW GATE**（+0.06s·still below gate·longer window stable）· loss=1.483 stable·0NaN/0skip·GPU healthy·si/so=0·throughput ~565K tok/s·iter 369972·pretrain只读监控·nw=2+no_mmap oscillation CONTINUES (avg10 bounces around gate·avg20 stable below gate·intermittent NFS I/O spikes·no intervention needed)·370k ckpt imminent ETA~11:41
+> 📦 #3795（11-30 11:12, S2监控·iter=369756 step avg10=7.19s BELOW GATE·avg20=7.28s BELOW GATE·loss=1.498·0NaN/0skip·throughput~583K·oscillation RESOLVING premature）→ daily-memories/2026-11-30.md；需要时再读。
 > 📦 #3794（11-30 11:00, S2监控·iter=369662 step avg10=7.35s BELOW GATE·avg20=7.42s AT GATE·loss=1.508·0NaN/0skip·throughput~571K）→ daily-memories/2026-11-30.md；需要时再读。
 > 📦 #3793（11-30 10:43, S2监控·iter=369520 step avg10=7.67s ABOVE GATE·loss=1.497·0NaN/0skip·throughput~547K）→ daily-memories/2026-11-30.md；需要时再读。
 
