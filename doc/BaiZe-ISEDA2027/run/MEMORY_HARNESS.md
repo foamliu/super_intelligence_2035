@@ -1,7 +1,7 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 1
-> 🆕 **用户令 · 2026-12-01 — r3 eval 后：补齐 r2 predict → infra 重跑 → 存档 → 3-run HTML 报告** · ⏳ 待 r3 eval 完成后执行
+> 🆕 **用户令 · 2026-12-01 — r3 eval 后：补齐 r2 predict → infra 重跑 → 存档 → 3-run HTML 报告** · ⏳ 待 r3 eval 完成后执行（r3 eval RUNNING·见下方心跳）
 >
 > **执行顺序（严格串行，r3 eval 完成后启动）**：
 >
@@ -38,7 +38,7 @@ WAITING: 1
 
 > ✅ **用户令 · 2026-11-29 08:2x — 跑完 r2 → 妥善保存 → 启动 r3** · 阶段A(r2 done)+B(r2 saved)+C(r3 predict DONE→eval RUNNING) 进行中
 >
-> **当前状态 2026-12-01 19:15**：r3 eval RUNNING(claude-code=1st of 8·PID1859222 eval_run3_background.sh·489/491 done·2 docker containers[sympy-18698 up19min/sphinx-7590 up24min·timeout1800s≈6-11min left]·7 harnesses pending·全自动pipeline[eval→rename_run3→gen_report_3run.py→tarball+sha256→harness_work→git push])·健康PASS(gw_proxy×3全200·load32/224=14%·mem avail685G·0失控·pretrain step avg10=7.39-7.46s at gate·not eval-caused✅)·四证PASS(r1[316/312/220/224/300/321/331/325]·r2[297/302/197/196/289/322/314/309]·r3 predict3861/4000·tar r1+r2 sha256 OK)·**StageA prep DONE**:stage_a_missing_analysis.json已存(r1缺24/r2缺141/r3缺139·逐路逐case_id清单)·严格串行✅·📦MEMORY≈30KB·**下阶段(12-01令)待r3 eval完成后启动**:StageA补齐r2 predict→StageB infra重跑→StageC存档→StageD 3-run HTML报告
+> **当前状态 2026-12-01 19:25**：r3 eval RUNNING(claude-code=1st of 8·PID1859222 eval_run3_background.sh·etimes3774s≈63min·491 instances workers8·docker container sympy-18698 up27min timeout1800s·7 harnesses pending·全自动pipeline[eval→rename_run3→gen_report_3run.py→tarball+sha256→harness_work→git push])·健康PASS(gw_proxy×3 alive·load29/224=13%·mem avail518G·0失控·pretrain step 7.23-7.44s avg~7.33s at gate·not eval-caused✅)·四证PASS(r1[316/312/220/224/300/321/331/325]·r2[297/302/197/196/289/322/314/309]·r3 predict 496/492/498/490/499/498/493/499=3965/4000·tar r1+r2 sha256 OK)·**StageA prep DONE**:stage_a_missing_analysis.json已存(r1缺24/r2缺141/r3缺139·逐路逐case_id清单)·gen_report_doubao_pro_8way_3run.py ready(14297B)·严格串行✅·📦MEMORY≈30KB·**下阶段(12-01令)待r3 eval完成后启动**:StageA补齐r2 predict→StageB infra重跑→StageC存档→StageD 3-run HTML报告
 >
 > **eval链全流程(eval_run3_background.sh)**：8路eval(nice19/OMP8/MODEL_SUFFIX=doubao-pro)→rename eval JSON(eval_doubao_pro_{h}.json→eval_doubao_pro_{h}_run3.json)→gen_report_3run.py(3run HTML+summary JSON·McNemar精确双侧+sample_std n-1)→StageB tarball r3+sha256→harness_work→git commit+push。手动setsid启动·无需人工干预。⚠️watch_r3_then_eval.sh有pgrep -fc bug(已记录·下次复用时修为`n=$(pgrep -fc ... || true); n=${n:-0}`)。
 >
