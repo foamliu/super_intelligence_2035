@@ -2,25 +2,30 @@
 
 WAITING: 0
 
-> 🔧 **心跳 · 2026-12-01 (R1228) — iter=382,160 · step=7.23s ✅(post-SIGSTOP恢复) · ⚠️prolong v2 已 SIGSTOP(I/O竞争致 step 飙至 8.57s) · ✅cache drop 已停(不再需要,方案E内存稳定) · D1 分词待 avg10<7.4s(当前~7.5s,含spike) · SIGCONT watcher 已设(384k)**：
+> 🔧 **心跳 · 2026-12-01 (R1229) — iter=382,260 · step avg10=7.41s(⚠️borderline) · ✅D1 分词已启动(PID 3814544,.12) · MetaMathQA 分词中(.bin 239MB/~60M tok) · ✅污染扫描8/8完成+过滤 · ⚠️prolong v2 SIGSTOP'd · SIGCONT watcher 384k**：
 >
-> **本轮巡检结果（SSH 实测 12:48 CST）**：
-> 1. **S2 训练**：iter=**382,160** / 700k · 0 OOM / 0 NaN / 0 skip · lm_loss=1.49-1.52（稳定）· GPU 8×H100 93-100% ✅
->    - **step time 事件**：post-ckpt 382k 起 step 从 ~7.5s 逐步飙升至 **8.57s**（iter 382120）
->    - **根因**：prolong v2 I/O 竞争（读 /nas_inference 512K 文档 + 写 /nas_user parquet）+ cache drop 脚本每 5min 强制 NFS 重读 .bin/.idx
->    - **处置**：① SIGSTOP prolong v2 PID 3535493（12:43 CST）② 停止 cache drop PID 3416981（方案E nw=2 内存稳定 ~800-900GB，cache drop 不再需要且有害）
->    - **效果**：step 立即恢复 8566→7142→7437→7232→7231ms（稳定在 7.2-7.4s）✅
-> 2. **内存（live /proc/meminfo 12:48）**：
->    - **.29**：AnonPages=**869GB** · MemAvail=**1,023GB** · Cached=881GB · SwapFree=0(残留) · **si/so=0** ✅
->    - **.12**：AnonPages=**901GB** · MemAvail=**900GB** · Cached=584GB(缓增,cache drop已停) · SwapFree=7GB · si/so=0 ✅
->    - 无 OOM 风险（AnonPages 远低于 2TB）
-> 3. **prolong v2**：SIGSTOP'd（state=T, PID 3535493, .12）· 已产 1 parquet/58G · SIGCONT watcher 已设（`/tmp/wait_ckpt384k_sigcont.sh` PID 2707942, 检测到 ckpt 384k 时自动 SIGCONT）
-> 4. **D1 分词**：脚本 `d1_tokenize_launch.sh` dry-run ✅ 通过 · 8 源 191 parquet ~38GB 就绪 · gate=avg10<7.4s（当前 avg10~7.5s，含 spike 条目，预计 2-3 entry 后降至<7.4s）
-> 5. **opencode .12**：PID 4028072 elapsed 28h+ · PID 1066874 elapsed 3h · data 无权 kill，请 ops 确认
+> **本轮巡检结果（SSH 实测 13:05 CST）**：
+> 1. **S2 训练**：iter=**382,260** / 700k · 0 OOM / 0 NaN / 0 skip · lm_loss=1.49-1.51（稳定）· GPU 8×H100 93-100% ✅
+>    - step avg10=**7.41s**（D1 分词启动后微升，从 7.34s→7.41s，borderline 但仍在 7.4s 附近）
+>    - 最近 5 步（ms）：7245 / 7420 / 7373 / 7317 / 7448 → 波动正常，无持续飙高
+> 2. **内存（live /proc/meminfo 13:00）**：
+>    - **.29**：AnonPages=**869GB** · MemAvail=**1,022GB** · Cached=882GB · SwapFree=0(残留) · **si/so=0** ✅
+>    - **.12**：AnonPages=**901GB** · MemAvail=**901GB** · Cached=585GB · SwapFree=7GB · si/so=0 ✅
+> 3. **D1 污染扫描**：✅ **8/8 源全量扫描+过滤完成**（2026-12-01 09:35）
+>    - 基础设施：13-gram hash 黑名单（1,343,589 unique hashes）来自 4981 评测任务（PyAether158+HumanEval164+MBPP500+GSM8K1319+MATH546+SWE-bench2294）
+>    - 结果：AgentInstruct CLEAN(0%) · Magicoder 0.11% · MetaMathQA 0.39% · NuminaMath-CoT 0.28% · CodeContests 0.13% · OpenCodeReasoning 0.50% · OpenMathInstruct-2 0.94% · AgentTrove 3.74%
+>    - 过滤产物：全部 8 源 `parquet_clean/` 就绪（AgentInstruct 用原 parquet，其余 7 源已过滤）
+>    - 产物路径：`run/data/contamination/`（scan_contamination.py + blacklist + d1_scan_*.json + README.md）
+> 4. **D1 分词**：✅ **已启动**（PID 3814544, .12, 13:02 CST）
+>    - 脚本：`run/data/d1_tokenize_launch.sh`（nice=19/ionice=3，逐源串行，每源前检查 avg10<7.4s）
+>    - 进度：MetaMathQA 分词中（.bin=239MB ≈ 60M tokens，预计即将完成）
+>    - 后续顺序：MetaMathQA → Magicoder → NuminaMath-CoT → AgentInstruct → CodeContests → OpenMathInstruct-2 → OpenCodeReasoning → AgentTrove
+>    - 输出：`/nas_user/.../baize-data/tokenized/d1_sources/<源名>/`
+> 5. **prolong v2**：SIGSTOP'd（state=T, PID 3535493, .12）· SIGCONT watcher 已设（PID 2707942, 等 ckpt 384k）
 > 6. **D2 长文档转换**：4/5 DONE · prolong SIGSTOP'd（等 384k 恢复）· D2 packing 补丁待 pretrain 审阅
 > 7. **git**：up-to-date · **磁盘**：/nas_train 88%(26T) / /nas_user 67%(38T)
 >
-> **下一步**：① 等 avg10 降至<7.4s（~10min）后启动 D1 分词（nice=19/ionice=3，逐源串行）② 监控 D1 分词对 step 的影响，若 >7.4s 则暂停 ③ ckpt 384k（ETA ~16:30）时 SIGCONT watcher 自动恢复 prolong v2 ④ D2 packing 补丁 pretrain 审阅跟进 ⑤ prolong v2 完成后更新 D2 manifests
+> **下一步**：① 监控 D1 分词进度（每源完成后检查 .done）② 监控 S2 avg10，若持续 >7.4s 则 D1 脚本自动暂停（gate 机制）③ ckpt 384k（ETA ~16:30）时 SIGCONT watcher 自动恢复 prolong v2 ④ D1 全部 8 源分词完成后→pre-blend→blend TSV→gen_blend --verify ⑤ D2 packing 补丁 pretrain 审阅跟进
 >
 > **data 自行安排优先级**
 
