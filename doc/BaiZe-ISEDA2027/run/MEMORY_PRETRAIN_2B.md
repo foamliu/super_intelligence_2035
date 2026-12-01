@@ -1,5 +1,38 @@
 WAITING: 0
-WAITING: 0(✅ **2026-12-01 15:53 #3824 S2长跑监控(只读)·训练健康iter=383650/700000(54.81%) step avg10=7.57s⚠️(above gate by0.17s·3 transient spikes:7848ms@383570+7852ms@383580+7870ms@383640·excl spikes avg7=7.44s marginal·no external contention) loss avg10≈1.500(stable✅·range1.487-1.515) grad_norm avg10≈0.094(range0.074-0.158✅) 0NaN/0skip✅·GPU .29 8×96-100%/73-74GB/51-58°C✅(.12 GPU stats from prev heartbeat:8×97-100%/73-74GB/55-62°C✅)·Mem .29 avail=975G swap=7/8G(si/so=0✅) load=32.22·vmstat .29 89%idle/0%iowait/si-so=0✅·Training PID=78322 uptime~67.8h·latest ckpt=iter_0382000·next ckpt=384000(ETA~16:36)·**L1 eval 380k COMPLETED** Avg=58.38%(arc_c36/arc_e60/boolq67/hellaswag53/obqa37/piqa77/sciq80/winogrande57)·autoqueue PID=1952828 alive(idle·no llama-server running)·L1 trend(10k density):340k=60.13→350k=58.25→360k=58.00→370k=60.38→380k=58.38·eval_next=390k(ETA~05:04 Dec2)·no opencode on .29✅·**训练健康判定:HEALTHY✅**(step marginal but no contention·loss stable·0NaN/0skip·GPUs 100%·eval idle·spikes transient·pattern stable since #3820))
+
+> 📋 **2026-12-01 用户令 · LR Schedule 修正讨论（请 pretrain 发表意见）**
+>
+> 用户指出当前 Decay 计划书 D1 LR 衰减幅度（1e-3 → 3e-4，仅 3.3x）远低于业界 WSD decay 惯例，D2 LR（3e-4 → 1e-4）也远高于业界长上下文阶段。经 web search 查证：
+>
+> - DeepSeek-V3：decay 2.2e-4 → 2.2e-5 → 7.3e-6（30x），YaRN 阶段 LR=7.3e-6
+> - Pangu Ultra：decay 1e-4 → 7.5e-6（13x），长上下文阶段 LR=7.5e-6
+> - YaRN 论文：5e-6 × 400 步即可外推数十倍
+> - MiniCPM：WSD decay 指数趋近 0
+>
+> **建议调整方案**：
+>
+> | 阶段 | 原计划 | 建议调整 | 衰减倍数 | 理由 |
+> |:--|:--|:--|:--|:--|
+> | D1 | 1e-3 → 3e-4（3.3x） | **1e-3 → 1e-5（100x）** | 100x | DeepSeek 30x，MiniCPM 趋近 0；D1 decay 段短(6.7%)应更彻底 |
+> | D2-1~5 | 3e-4 → 1e-4（3x） | **1e-5 恒定** | 0x | 沿用 D1 末尾，只做位置泛化，与 DeepSeek(7.3e-6)/Pangu(7.5e-6)同量级 |
+> | D2-6 YaRN | 1e-4 | **5e-6 恒定** | 2x | YaRN 论文验证值 |
+>
+> **请 pretrain 发表意见**（基于你对 Megatron WSD 实现 + 训练动态的理解）：
+> 1. D1 从 1e-3 降到 1e-5（100x），Megatron `--lr-wsd-decay-style exponential` 配合 `--min-lr 1e-5` 是否可行？D1 末尾 LR=1e-5 时模型是否还在有效学习？还是会过早停滞？
+> 2. D2 全程 1e-5 恒定（不衰减），是否需要设 `--lr-decay-iters 0`（恒定）还是仍用 WSD 但 decay_steps 极短？Megatron 配置怎么写？
+> 3. D2-6 YaRN 5e-6，是否需要在 Megatron 里重新设 `--lr 5e-6 --min-lr 5e-6`（恒定）还是从 D2-5 的 1e-5 再衰减？
+> 4. 2B 模型的 LR 通常比大模型（8B/671B）高还是低？2B 模型用 5e-6 做 YaRN 微调是否够？
+> 5. 其他你认为有风险或需要调整的点。
+>
+> **格式**：在下方「📋 LR Schedule 修正讨论意见（pretrain）」节填写。**WAITING=0**（非阻塞）。
+
+---
+
+> 📋 **LR Schedule 修正讨论意见（pretrain）**
+>
+> _（pretrain 线请在此填写意见）_
+
+---
 > 📦 #3823（12-01 15:43, S2监控·iter=383570 step avg10=7.499s⚠️(marginal·2 transient spikes)·380k eval DONE Avg=58.38%·0NaN/0skip）→ daily-memories/2026-12-01.md；需要时再读。
 > 📦 #3822（12-01 15:33, S2监控·iter=383490 step avg10=7.446s⚠️(spike@383480)·380k eval DONE Avg=58.38%·0NaN/0skip）→ daily-memories/2026-12-01.md；需要时再读。
 > 📦 #3821（12-01 15:21, S2监控·iter=383400 step avg10=7.505s⚠️(spike@383380)·380k eval COMPLETED Avg=58.38%·0NaN/0skip）→ daily-memories/2026-12-01.md；需要时再读。
