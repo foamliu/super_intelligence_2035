@@ -1923,3 +1923,4 @@ y4kgh	zjqiao	hfeahpc505	88	spice_sim	parked	EDA-Eval-DesignFlow-CrcAlertFixGen-0
 1795661593128_wgir6	steveny	hfeg0pnd001	103	characterization	parked		2026-12-01 21:54	non-B: eda_agent skill 结构重构, 非 spice/char (r1648 deepread, r1649 park)
 1795397877310_vd66h.messages.json	tongni	hfeg0plg65	77	spice_sim	case	EDA-Eval-DesignFlow-NetlistR1234CheckProduce-001	2026-12-01 23:11	
 1795499927457_mcoka.messages.json	t0002607	hfeg0plg94	83	spice_sim	case	EDA-Eval-DesignFlow-SramVecRtScanProduce-001	2026-12-02 00:31	
+1795232431411_8n35n	zoeyr	hfeg0plg73	66	spice_sim	case	EDA-Eval-DesignFlow-CsLossMt0CollectProduce-001	2026-12-02 01:01	
