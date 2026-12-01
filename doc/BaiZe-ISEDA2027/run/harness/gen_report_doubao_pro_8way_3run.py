@@ -60,6 +60,9 @@ def find_eval(h, run):
     cands = [os.path.join(EVAL_DIR, f"eval_doubao_pro_{h}_{run}.json")]
     if run == "run2":
         cands.append(os.path.join(EVAL_DIR, f"eval_doubao_pro_{h}.json"))
+    # Safety net: run_verified_full.py writes eval_{EVAL_TAG}{harness}.json
+    # = eval_doubao_pro_{run}_{h}.json (EVAL_TAG-first order); try as fallback
+    cands.append(os.path.join(EVAL_DIR, f"eval_doubao_pro_{run}_{h}.json"))
     for c in cands:
         ev = load_eval(c)
         if ev is not None and ev["n"] > 0:

@@ -10,6 +10,7 @@ mkdir -p "$(dirname "$LOG")"
 export EVAL_TAG="doubao_pro_run3_"
 export PRED_SUBDIR="predictions_doubao_pro_run3"
 export RUN_ID_PREFIX="verified_full_run3"
+export MODEL_SUFFIX="doubao-seed-2.0-pro-cloud"
 export EVAL_MAX_WORKERS="8"
 export OMP_NUM_THREADS="8"
 export PATH="$HOME/.bun/bin:$PATH"
@@ -38,7 +39,18 @@ for h in "${HARNESSES[@]}"; do
     nice -n19 python3 run_verified_full.py eval --harness "$h" >> "$LOG" 2>&1
     RC=$?
     echo "[$(date '+%T')] EVAL $h rc=$RC" | tee -a "$LOG"
-    
+
+    # Rename eval JSON: run_verified_full.py writes eval_{EVAL_TAG}{harness}.json
+    # = eval_doubao_pro_run3_{h}.json, but gen_report expects eval_doubao_pro_{h}_run3.json
+    RAW_EVAL="$HERE/reports/eval_doubao_pro_run3_${h}.json"
+    if [ -f "$RAW_EVAL" ] && [ ! -f "$EVAL_JSON" ]; then
+        mv "$RAW_EVAL" "$EVAL_JSON"
+        echo "[$(date '+%T')] renamed eval JSON: eval_doubao_pro_run3_${h}.json -> eval_doubao_pro_${h}_run3.json" | tee -a "$LOG"
+    elif [ -f "$RAW_EVAL" ] && [ -f "$EVAL_JSON" ]; then
+        rm -f "$RAW_EVAL"
+        echo "[$(date '+%T')] cleaned up raw eval JSON (already renamed)" | tee -a "$LOG"
+    fi
+
     # Verify eval JSON was created
     if [ -f "$EVAL_JSON" ]; then
         RESOLVED=$(python3 -c "import json; d=json.load(open('$EVAL_JSON')); print(len(d.get('resolved',[])))" 2>/dev/null || echo "?")
