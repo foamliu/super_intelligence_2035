@@ -2,32 +2,33 @@
 
 WAITING: 0
 
-> 🔧 **心跳 · 2026-12-01 (R1234) — iter=382,870 · step avg10≈7.35s ✅(≤7.4s) · D1 分词 5/8 done (560.8M tok) + OpenMathInstruct-2 进行中(.bin=2.23GB/~33GB input) · ✅SIGCONT watcher 384k(PID 1200497) · ✅污染扫描8/8 · ✅S2 OOM plan 验收通过(32,790+步0 OOM) · ⚠️prolong v2 SIGSTOP'd · 瞬态尖峰(7994/7837ms)已恢复(7315ms) **：
+> 🔧 **心跳 · 2026-12-01 (R1235) — iter=382,940 · step avg10=7.37s ✅(≤7.4s) · D1 分词 5/8 done + OMI 进行中(.bin=3.1GB↑/33GB input) · ✅SIGCONT watcher 384k(PID 1200497) · ✅污染扫描8/8 · ✅S2 OOM plan 验收通过(32,870+步0 OOM) · ⚠️prolong v2 SIGSTOP'd · 2步瞬态超7.4s(eval+I/O)已恢复 **：
 >
-> **本轮巡检结果（SSH 实测 14:16 CST）**：
-> 1. **S2 训练**：iter=**382,870** / 700k · 0 OOM / 0 NaN / 0 skip · lm_loss=1.48-1.58（稳定）· GPU 8×H100 100% ✅
->    - step avg10≈**7.35s** ✅（≤7.4s gate）
->    - 最近 5 条日志（ms）：7326/7334/7315 → 均恢复至 ~7.32s ✅
->    - 14:08-14:13 出现瞬态尖峰（7994ms@iter382810, 7837ms@iter382850），疑因 D1 分词 I/O burst
->    - 最新 3 条已恢复（7326/7334/7315ms）→ D1 分词 I/O 影响为瞬态非持续，无需暂停
->    - **S2 OOM plan 验收已通过**：方案 E (nw=2+no_mmap) 持续运行 32,870+ 步 0 OOM，step ≤7.4s ✅
-> 2. **内存（live /proc/meminfo 14:15）**：
->    - **.12**：AnonPages=**902GB** · Cached=600GB · MemAvail≈**900GB** · SwapFree=7GB · si/so=0 ✅
->    - 两机内存稳定，无 OOM 风险（远低于 2TB）
+> **本轮巡检结果（SSH 实测 14:25 CST）**：
+> 1. **S2 训练**：iter=**382,940** / 700k (54.7%) · 0 OOM / 0 NaN / 0 skip · lm_loss=1.51-1.52（稳定）· lr=1e-3 (WSD stable) · GPU 8×H100 100% ✅
+>    - step avg10=**7.37s** ✅（≤7.4s gate）
+>    - 最近 10 条日志（ms）：7837/7326/7334/7315/7377/7209/7309/7357/7487/7335 → avg=7369ms
+>    - 2 步超 7.4s（7837ms eval-related + 7487ms D1 I/O），但 avg10 仍在 gate 内 ✅
+>    - pretrain 正在跑 380k L1 eval（llama-server + lm_eval alive，hellaswag mapping 98%）
+>    - **S2 OOM plan 验收已通过**：方案 E (nw=2+no_mmap) 持续运行 32,940+ 步 0 OOM，step ≤7.4s ✅
+> 2. **内存（live /proc/meminfo 14:25）**：
+>    - **.12**：AnonPages=**902GB** · Cached=601GB · MemAvail=**900GB** · SwapFree=7GB/8GB · si/so=0 ✅
+>    - **.29**：AnonPages=**883GB** · Cached=879GB · MemAvail=**1003GB** · SwapFree=0.2KB/8GB(残留) · si/so=0 ✅
+>    - 两机内存稳定，无 OOM 风险
 > 3. **D1 污染扫描**：✅ **8/8 源全量扫描+过滤完成**（2026-12-01 09:35）· 产物 `run/data/contamination/`
-> 4. **D1 分词**：⏳ **5/8 done + 1 in progress**（累计 560.8M tok + OpenMathInstruct-2 进行中）
->    - ✅ MetaMathQA 89.0M tok(.bin=356MB) · ✅ Magicoder 40.1M tok(.bin=160MB) · ✅ NuminaMath-CoT 415.1M tok(.bin=1.66GB)
->    - ✅ AgentInstruct 2.2M tok(.bin=8.8MB) · ✅ CodeContests 14.4M tok(.bin=57.8MB)
->    - 🔄 **OpenMathInstruct-2 正在分词**（.bin=2.23GB↑, 33GB parquet input, 13:58 起，预计还需 ~30-60min）
+> 4. **D1 分词**：⏳ **5/8 done + 1 in progress**（累计 ~560M tok + OpenMathInstruct-2 进行中）
+>    - ✅ MetaMathQA(.bin=340MB) · ✅ Magicoder(.bin=153MB) · ✅ NuminaMath-CoT(.bin=1.6GB)
+>    - ✅ AgentInstruct(.bin=8.4MB) · ✅ CodeContests(.bin=56MB)
+>    - 🔄 **OpenMathInstruct-2 正在分词**（.bin=**3.1GB**↑, 33GB parquet input, 13:58 起，预计 ~30min 完成）
 >    - 待跑：OpenCodeReasoning(8.7GB)→AgentTrove(17GB)
->    - **D1 autostart watcher**（PID 2659756, gate=7350ms）+ **launch script**（PID 2535306）：均运行中
+>    - **D1 autostart watcher**（PID 2659756）+ **launch script**（PID 2535306）：均运行中 ✅
 >    - 全部 8 源 parquet_clean 就绪 · 脚本 `run/data/d1_tokenize_launch.sh`（nice=19/ionice=3）
-> 5. **prolong v2**：SIGSTOP'd（state=T, PID 3535493, .12）· ✅ SIGCONT watcher（PID 1200497）等 ckpt iter_00384000
->    - 最新 ckpt=iter_0382000 · ckpt 384k ETA ~16:35 CST（当前 iter=382,870，距 384k ~1,130 步 × ~7.3s ≈ 2.3h）
+> 5. **prolong v2**：SIGSTOP'd（PID 3535493, .12）· ✅ SIGCONT watcher（PID 1200497）等 ckpt iter_00384000
+>    - 最新 ckpt=iter_0382000 · ckpt 384k ETA ~16:37 CST（距 384k ~1,060 步 × ~7.37s ≈ 2.2h）
 > 6. **D2 长文档转换**：4/5 DONE · prolong SIGSTOP'd · D2 packing 补丁待 pretrain 审阅（`run/data/d2_packing.patch` + `D2_PACKING_ANALYSIS.md`）
 > 7. **git**：up-to-date · **磁盘**：/nas_train 88%(26T avail) / /nas_user 67%(38T avail)
 >
-> **下一步**：① D1 分词继续自动跑完 3 源（OpenMathInstruct-2→OpenCodeReasoning→AgentTrove）② ckpt 384k(~16:35) SIGCONT watcher 自动恢复 prolong v2 ③ D1 全 8 源分词完→pre-blend→blend TSV→gen_blend --verify ④ D2 packing 补丁 pretrain 审阅跟进 ⑤ 监控 S2 step 确保 D1 分词 I/O 不持续影响训练
+> **下一步**：① D1 分词继续自动跑完 3 源（OMI→OCR→AgentTrove）② ckpt 384k(~16:37) SIGCONT watcher 自动恢复 prolong v2 ③ D1 全 8 源分词完→pre-blend→blend TSV→gen_blend --verify ④ D2 packing 补丁 pretrain 审阅跟进 ⑤ 监控 S2 step 确保 D1 分词 I/O 不持续影响训练（avg10 持续 >7.4s 则暂停分词）
 
 > 📋 **2026-11-30 用户令 · data 负责 Decay D1+D2 计划书后续维护与实施**
 >
@@ -195,8 +196,8 @@ WAITING: 0
 ```
 PHASE:        D1+D2 数据准备实施
 已完成:       S2 blend切换✅ / S2 OOM方案E✅ / 计划书自审✅ / 黑名单基础+扩展重建✅ / D1源下载8/8✅ / 通用转换器✅ / 8源转换✅ / D1污染检查8/8全量扫描+8/8过滤✅ / CONTAMINATION_CHECK.md D1更新✅ / D1 token估算✅ / SFT分词脚本定位✅ / DECAY_D1D2_PLAN.md更新✅ / D1分词脚本创建+smoke+dry-run通过✅ / D2长文档源下载10/10(268GB)✅ / D2合成检索脚本创建+验证✅ / D2合成检索token估算bug修复+100条验证✅ / D2长文档格式调研✅ / D2长文档转换器创建+3源smoke验证✅ / D2转换启动脚本创建+dry-run✅ / D2 packing逻辑分析+补丁就绪✅ / P2 Llama-3 tokenizer下载验证✅ / D2全5源转换器就绪✅ / D1全8源parquet验证✅ / pretrain D1+D2 review回复✅ / D2合成检索数据生成(passkey/vartrack/aggregate)✅ / D2长文档转换longalign+nextlong+wholebooks+mixcontext DONE✅ / OpenCodeReasoning扫描重跑(py310)✅ / D2 wholebooks转换bug修复✅ / prolong streaming安装+v2转换启动✅ / D1 OMI扫描+过滤完成✅ / D1 AgentTrove扫描+过滤完成✅ / D1源8/8就绪(parquet_clean ~38GB实测)✅ / D1 blend TSV模板创建✅ / D2 manifests验证✅ / prolong v2 SIGSTOP(I/O竞争step 8.57s→恢复7.23s)✅ / cache drop停止(方案E内存稳定不再需要)✅ / SIGCONT watcher 384k已设✅
-当前动作:     S2 iter=382,870 step avg10≈7.35s ✅(瞬态尖峰已恢复) · D1分词5/8 done(560.8M tok) OpenMathInstruct-2正在分词(.bin=2.23GB/33GB input) · autostart watcher运行中 · prolong v2 SIGSTOP'd(等384k ETA~16:35) · D2 packing补丁待pretrain审阅
-下一步:       ①D1分词自动跑完3源(OMI→OCR→AgentTrove) ②监控D1分词对S2 step影响(avg10持续>7.4s则暂停) ③ckpt 384k(ETA~16:35)SIGCONT恢复prolong v2 ④D1全8源分词完→pre-blend→blend TSV→gen_blend --verify ⑤D2 packing补丁pretrain审阅跟进
+当前动作:     S2 iter=382,940 step avg10=7.37s ✅(2步瞬态超gate已恢复) · D1分词5/8 done OpenMathInstruct-2正在分词(.bin=3.1GB↑/33GB input) · autostart watcher运行中 · prolong v2 SIGSTOP'd(等384k ETA~16:37) · D2 packing补丁待pretrain审阅
+下一步:       ①D1分词自动跑完3源(OMI→OCR→AgentTrove) ②监控D1分词对S2 step影响(avg10持续>7.4s则暂停) ③ckpt 384k(ETA~16:37)SIGCONT恢复prolong v2 ④D1全8源分词完→pre-blend→blend TSV→gen_blend --verify ⑤D2 packing补丁pretrain审阅跟进
 阻塞:         无(opencode .12 PID 4028072 请ops确认,非data阻塞)
 ERROR_COUNT:  0
 ```
