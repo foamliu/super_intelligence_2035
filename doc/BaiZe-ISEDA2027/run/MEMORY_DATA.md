@@ -2,30 +2,32 @@
 
 WAITING: 0
 
-> 🔧 **心跳 · 2026-12-01 (R1229) — iter=382,260 · step avg10=7.41s(⚠️borderline) · ✅D1 分词已启动(PID 3814544,.12) · MetaMathQA 分词中(.bin 239MB/~60M tok) · ✅污染扫描8/8完成+过滤 · ⚠️prolong v2 SIGSTOP'd · SIGCONT watcher 384k**：
+> 🔧 **心跳 · 2026-12-01 (R1230) — iter=382,480 · step avg10=7.48s(⚠️>7.4s) · D1 分词 2/8 done(MetaMathQA+Magicoder) · NuminaMath-CoT 需重跑(.bin 误删) · D1 autostart watcher 等 S2 step<7.3s · ✅SIGCONT watcher 384k(PID 1200497) · ✅污染扫描8/8 · ⚠️prolong v2 SIGSTOP'd**：
 >
-> **本轮巡检结果（SSH 实测 13:05 CST）**：
-> 1. **S2 训练**：iter=**382,260** / 700k · 0 OOM / 0 NaN / 0 skip · lm_loss=1.49-1.51（稳定）· GPU 8×H100 93-100% ✅
->    - step avg10=**7.41s**（D1 分词启动后微升，从 7.34s→7.41s，borderline 但仍在 7.4s 附近）
->    - 最近 5 步（ms）：7245 / 7420 / 7373 / 7317 / 7448 → 波动正常，无持续飙高
-> 2. **内存（live /proc/meminfo 13:00）**：
->    - **.29**：AnonPages=**869GB** · MemAvail=**1,022GB** · Cached=882GB · SwapFree=0(残留) · **si/so=0** ✅
->    - **.12**：AnonPages=**901GB** · MemAvail=**901GB** · Cached=585GB · SwapFree=7GB · si/so=0 ✅
+> **本轮巡检结果（SSH 实测 13:28 CST）**：
+> 1. **S2 训练**：iter=**382,480** / 700k · 0 OOM / 0 NaN / 0 skip · lm_loss=1.49-1.52（稳定）· GPU 8×H100 93-100% ✅
+>    - step avg10=**7.48s**（⚠️ 超过 7.4s gate；D1 分词未运行，I/O 非分词所致）
+>    - 最近 10 步 avg=7454ms，范围 7321-7844ms → 有偶发尖峰但无持续飙高
+> 2. **内存（live /proc/meminfo 13:22）**：
+>    - **.12**：AnonPages=**902GB** · MemAvail=**898GB** · Cached=591GB · SwapFree=7GB · si/so=0 ✅
+>    - .29（SSH 探针 13:00）：AnonPages=869GB · MemAvail=1,022GB · Cached=882GB · SwapFree=0(残留) · si/so=0 ✅
 > 3. **D1 污染扫描**：✅ **8/8 源全量扫描+过滤完成**（2026-12-01 09:35）
 >    - 基础设施：13-gram hash 黑名单（1,343,589 unique hashes）来自 4981 评测任务（PyAether158+HumanEval164+MBPP500+GSM8K1319+MATH546+SWE-bench2294）
 >    - 结果：AgentInstruct CLEAN(0%) · Magicoder 0.11% · MetaMathQA 0.39% · NuminaMath-CoT 0.28% · CodeContests 0.13% · OpenCodeReasoning 0.50% · OpenMathInstruct-2 0.94% · AgentTrove 3.74%
 >    - 过滤产物：全部 8 源 `parquet_clean/` 就绪（AgentInstruct 用原 parquet，其余 7 源已过滤）
 >    - 产物路径：`run/data/contamination/`（scan_contamination.py + blacklist + d1_scan_*.json + README.md）
-> 4. **D1 分词**：✅ **已启动**（PID 3814544, .12, 13:02 CST）
+> 4. **D1 分词**：⏳ **2/8 done**（MetaMathQA 89M tok ✅ · Magicoder 40M tok ✅）· NuminaMath-CoT 需重跑（.bin 在 NFS 清理时误删，.idx 已清）· 5 源待跑
+>    - 原始 PID 3814544 已退出；loop 重启的 PID 139657 也已退出（NuminaMath-CoT 分词完成但 .bin 丢失→脚本标记失败后退出）
+>    - **D1 autostart watcher 已启动**（PID 1468643, /tmp/d1_tokenize_autostart.sh）：每 5 min 检查 S2 step avg10 <7.3s 则自动启动分词；当前 S2 step=7.48s → 等待中
 >    - 脚本：`run/data/d1_tokenize_launch.sh`（nice=19/ionice=3，逐源串行，每源前检查 avg10<7.4s）
->    - 进度：MetaMathQA 分词中（.bin=239MB ≈ 60M tokens，预计即将完成）
->    - 后续顺序：MetaMathQA → Magicoder → NuminaMath-CoT → AgentInstruct → CodeContests → OpenMathInstruct-2 → OpenCodeReasoning → AgentTrove
 >    - 输出：`/nas_user/.../baize-data/tokenized/d1_sources/<源名>/`
-> 5. **prolong v2**：SIGSTOP'd（state=T, PID 3535493, .12）· SIGCONT watcher 已设（PID 2707942, 等 ckpt 384k）
+> 5. **prolong v2**：SIGSTOP'd（state=T, PID 3535493, .12）· ✅ **新 SIGCONT watcher 已启动**（PID 1200497, /tmp/prolong_sigcont_watcher.sh, 等 ckpt iter_00384000）
+>    - 原 watcher PID 2707942 已退出（原因未知），已替换为新 watcher
+>    - ckpt 384k ETA ~16:30 CST（当前 iter=382,480，距 384k ~1,520 步 × ~7.5s ≈ 3.2h）
 > 6. **D2 长文档转换**：4/5 DONE · prolong SIGSTOP'd（等 384k 恢复）· D2 packing 补丁待 pretrain 审阅
 > 7. **git**：up-to-date · **磁盘**：/nas_train 88%(26T) / /nas_user 67%(38T)
 >
-> **下一步**：① 监控 D1 分词进度（每源完成后检查 .done）② 监控 S2 avg10，若持续 >7.4s 则 D1 脚本自动暂停（gate 机制）③ ckpt 384k（ETA ~16:30）时 SIGCONT watcher 自动恢复 prolong v2 ④ D1 全部 8 源分词完成后→pre-blend→blend TSV→gen_blend --verify ⑤ D2 packing 补丁 pretrain 审阅跟进
+> **下一步**：① D1 autostart watcher 自动等 S2 step<7.3s 后重启分词（NuminaMath-CoT→AgentInstruct→CodeContests→OpenMathInstruct-2→OpenCodeReasoning→AgentTrove）② ckpt 384k 时 SIGCONT watcher 自动恢复 prolong v2 ③ D1 全部 8 源分词完成后→pre-blend→blend TSV→gen_blend --verify ④ D2 packing 补丁 pretrain 审阅跟进 ⑤ 监控 S2 step，若持续 >7.5s 则上报 pretrain 排查
 >
 > **data 自行安排优先级**
 
