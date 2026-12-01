@@ -1,56 +1,25 @@
-# eqhgz — RepoUploadAuditProduce-001 deepread
+# trace_deepread: eqhgz — RepoUploadAuditProduce-001
 
-- trace: `1795660888567_eqhgz.messages.json` (wellesc@hfeg0plg17, mc=206, 93% A-domain: verilog:554/netlist:106/lvs:41)
-- 路径坑: 该 session 文件在子目录 `/home/wellesc/.cline/data/sessions/1795660888567_eqhgz/1795660888567_eqhgz.messages.json`，不是扁平放在 sessions/ 下。fetch: `ssh hfeg0plg17 'cat /home/wellesc/.cline/data/sessions/1795660888567_eqhgz/1795660888567_eqhgz.messages.json'`。344KB / 177 msgs。
-- shard A · domain verification · L1 · B档 synthesized · case_id `RepoUploadAuditProduce-001`。
+- **session**: `1795660888567_eqhgz.messages.json`
+- **user/host**: wellesc @ hfeg0plg17
+- **match_count**: 206 (verification domain, kw verilog-heavy)
+- **trace_source**: 本地 `/home/wellesc/VerilogLibVerifiy/c_VeriligLibVerifier_Script_1.0` 脚本仓库上传到内网 GitLab `http://10.129.8.11/verilogverification/veriloglibverifiy`
 
-## 真实任务脉络
-wellesc 让 agent 把本地脚本仓库 `/home/wellesc/VerilogLibVerifiy/c_VeriligLibVerifier_Script_1.0` 上传到内网 GitLab `http://10.129.8.11/verilogverification/veriloglibverifiy`。
+## 用户真实意图（trace-faithful）
+wellesc 之前想把本地 VerilogLibVerifier 脚本仓库 push 到 GitLab，`git push origin main` 直接被 protected-branch 的禁止 force-push 规则挡了（remote `main` 受保护、`allow_force_push=false`），最后走 MR 才合进去。事后想要一个**纯标准库**审计脚本：给「本地 manifest」+「远程 GitLab 快照」两份 JSON，判断一次 `git push origin <default_branch>` 的结果（fast-forward / force-blocked / non-fast-forward / up-to-date），算 commit DAG 公共祖先与各自领先数、protected-branch force-push 闸门、本地 HEAD 与远程 default-branch HEAD 的文件级 diff、上传完整性。
 
-agent 流水线:
-1. `git init` + add 14 个脚本文件并提交（commit）。
-2. `git push origin main` → 被 **protected-branch + 禁止 force-push** 规则拦截（remote `main` 受保护、`allow_force_push=false`，本地与远程分叉、非快进，需要 force 但被禁）。
-3. 改用 GitLab API 查远程分支 / 保护标志 / commit DAG，走 MR 把本地 14 文件合入 main。
-4. 再用 GitLab API 审计本地与远程的 commit DAG 关系（公共祖先 / 领先数）、14/14 文件完整性校验、写权限验证。
+## 可复用内核（造题子任务）
+"git push 结果审计 + commit DAG 关系 + protected-branch force-push 闸门 + 文件级 diff + 完整性检查" — 纯 stdlib、完全自洽、不需真实 git/GitLab。这是数字验证工程师上传脚本仓库的真实运维痛点（protected-branch 拦截是高频踩坑），属 verification 域 eda_other/运维交叉。
 
-## 可复用内核（合成任务）
-给定「本地仓库 manifest」+「远程 GitLab 快照」两份 JSON，结构化审计一次 `git push origin <default_branch>` 的结果：
-- commit DAG 公共祖先、local_ahead / remote_ahead；
-- push verdict: `up-to-date` / `fast-forward` / `force-blocked` / `non-fast-forward`；
-- protected-branch force-push 闸门: `force_push_blocked = protected AND not allow_force_push`；
-- 本地 HEAD 与远程 default-branch HEAD 的文件级 diff（added/removed/modified/identical）；
-- 上传完整性（本地文件是否都已在远程、内容是否一致）。
+## A/B 设计
+- **A (可见, force-blocked 场景)**: 本地 3 commit (a001→a002→a003)，远程 main 受保护禁 force-push head=a004（a001 的子），dev 分支 head=a005。本地 HEAD a003 与远程 main head a004 分叉（公共祖先 a001），protected=true & allow_force_push=false → force-blocked。file_diff: added=[Makefile, docs/README.md], removed=[legacy/old.py], modified=[scripts/verify.py], identical=[scripts/run.sh]。
+- **隐藏 B (fast-forward 场景)**: 本地 5 commit (b001→...→b005)，远程 master 不受保护 head=b001（本地的根）。公共祖先 b001，local_ahead=[b002,b003,b004,b005], remote_ahead=[]，is_ff=true → fast-forward。file_diff: added=[config/app.cfg, README.md, tests/test_main.py], removed=[], modified=[], identical=[src/main.py, src/util.py]。A≠B 全维度（DAG 形状/分支保护/push 场景/文件集）。
 
-纯标准库、完全自洽、不需真实 git/GitLab。
+## 判分（14 断言）
+①zip+compile+>100B ②B exit0+out ③B JSON+5顶层键 ④B summary.verdict==fast-forward ⑤B summary 10字段精确 ⑥B common_ancestor==b001 ⑦B local_ahead 4精确 ⑧B remote_ahead [] ⑨B push_verdict+force_push_blocked==False ⑩B file_diff 4 list 精确 ⑪B completeness ⑫anti-hardcode-B: A verdict==force-blocked ⑬determinism 2 runs 字节一致 ⑭A force_push_blocked==True (protected AND not allow)。
 
-## 双输入设计（A 可见 / B 隐藏，全维度不同）
-| 维度 | A (force-blocked) | B (fast-forward) |
-|---|---|---|
-| default_branch | main | master |
-| protected | true | false |
-| allow_force_push | false | true |
-| push_verdict | force-blocked | fast-forward |
-| local commit_count | 3 | 5 |
-| local_ahead_count | 2 | 4 |
-| remote_ahead_count | 1 | 0 |
-| added / removed / modified / identical | 2/1/1/1 | 3/0/0/2 |
-| local file_count | 4 | 5 |
-| remote_branches | 2 (main+dev) | 1 (master) |
-| head_branch | main | master |
-| common_ancestor | a1...001 (= c0，分叉点) | b2...001 (= remote head，ff 基点) |
+## 自验
+ref PASS (14/14) + 3 negative (empty/print_only/core_deleted) 全 FAIL + negative_selftest 过 + SKIP_RUN 框架部署干净无泄漏 (workdir 仅 assets A 输入+task.md+prompt, 无 check.py/reference/hidden_B)。
 
-A/B 在所有维度均不同 → 反硬编码 B：候选脚本在 A 上必须出 force-blocked（≠ B 的 fast-forward），证明真读输入。
-
-## 判分（check.py，14 条断言 a–n）
-独立重算 audit（与 reference repo_audit.py 风格不同）作 ground truth，逐字段比对 B 输出；额外：
-- (l) 反硬编码 B：A 上 verdict 必须是 force-blocked；
-- (m) 确定性：两次 B 跑字节一致；
-- (n) protected 闸门在 A 成立：A 的 force_push_blocked == true。
-5 个 negative（empty_zip / print_only / hardcode_b / core_deleted / wrong_verdict）全部 FAIL。
-
-## 交付
-- case: `cases/A/RepoUploadAuditProduce-001.json`
-- assets: `assets/EDA-Eval-DesignFlow-RepoUploadAuditProduce-001/{local_manifest_A,remote_snapshot_A}.json + task.md + prompt.txt`，hidden: `{local_manifest_B,remote_snapshot_B}.json`
-- reference: `reference/EDA-Eval-DesignFlow-RepoUploadAuditProduce-001/{repo_audit.py,check.py,gen.py,oracle_A,oracle_B,negative_selftest,reference_submit.zip}`
-
-covered A: 631 → 632。
+## 1-trace-1-case 互斥
+eqhgz 此前无 case，本轮首造，无 sibling 冲突。
