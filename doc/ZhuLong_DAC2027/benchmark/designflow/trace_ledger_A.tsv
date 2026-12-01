@@ -1021,3 +1021,4 @@ gfd5i	max7c	hfeg0pkn004	10	verification	case	SimReportDiff-001	2026-12-01 16:59
 1795078390807_pq2am.messages.json					parked		2026-12-01 18:02	cross-trace-dup of t9ma0: identical first user message, same compare_wave_new.pl build_grid question
 1795684946863_z7yke	alexli	hfeg0pkn004	18	verification	case	WaveviewLabelExtract-001	2026-12-01 18:59	
 1795505617121_lsl0c	meng1l	hfeg0pkn005	2917	verification	case	XrunNetlistPortConnDiagnose-001	2026-12-01 19:34	
+1795425838892_1cyre.messages.json	wellesc	hfeg0plg17	225	eda_other	case	VlgLibStructAuditProduce-001	2026-12-01 20:11	
