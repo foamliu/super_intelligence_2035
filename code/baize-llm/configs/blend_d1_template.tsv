@@ -1,0 +1,67 @@
+# D1 配比模板（2026-12-01 data 预研 · ⚠️ 待分词后回填实际值）
+# 列：key <TAB> tokenized 子目录（绝对路径） <TAB> prop <TAB> 预估 epoch
+# prop 之和 = 1.000；类别校验：agentic_sft=0.25, code_sft=0.20, math_sft=0.15, instr_sft=0.10, web_pt=0.15, code_pt=0.08, math_pt=0.07
+#
+# ⚠️ 状态：TEMPLATE — 新 8 源分词完成后需回填：
+#   ① 实际 tokenized 路径（pre-blend 后的 shard 目录）
+#   ② 实际 token 数 → 重算 epoch
+#   ③ 按实际 token 量微调 per-source prop（保证每源 epoch 合理）
+#
+# 数据配方（DECAY_D1D2_PLAN.md §3.2 · SFT:PT = 70:30）：
+#   Agentic SFT 25% | Code SFT 20% | Math SFT 15% | Instr SFT 10% | Web PT 15% | Code PT 8% | Math PT 7%
+#
+# S2→D1 过渡：前 250 步 S2:D1 = 50:50，后 250 步 0:100（blend_switcher.py 二值切换）
+#
+# ═══════════════════════════════════════════════════════════
+# Agentic SFT (0.25)
+# ═══════════════════════════════════════════════════════════
+# AgentTrove: 17GB parquet / 1.7M docs → 预估 ~8B tok → prop 0.15
+agenttrove_sft	/nas_user/app.e0031982/datasets/baize-data/tokenized/d1_sources/AgentTrove	0.15	TODO
+# AgentInstruct: 196KB / 1,866 docs → 极小种子 → prop 0.01
+agentinst_sft	/nas_user/app.e0031982/datasets/baize-data/tokenized/d1_sources/AgentInstruct	0.01	TODO
+# UltraData-SFT-Agent-2609: 51 GiB / 已分词 → prop 0.09
+agent2609_sft	/nas_user/app.e0031982/datasets/pre-blend/agent2609	0.09	TODO
+# ═══════════════════════════════════════════════════════════
+# Code SFT (0.20)
+# ═══════════════════════════════════════════════════════════
+# OpenCodeReasoning: 8.7GB / 735K docs → 预估 ~4B tok → prop 0.15
+opencode_sft	/nas_user/app.e0031982/datasets/baize-data/tokenized/d1_sources/OpenCodeReasoning	0.15	TODO
+# Magicoder: 66MB / 75K docs → prop 0.03
+magicoder_sft	/nas_user/app.e0031982/datasets/baize-data/tokenized/d1_sources/Magicoder	0.03	TODO
+# CodeContests: 23MB / 13K docs → prop 0.02
+codecontests_sft	/nas_user/app.e0031982/datasets/baize-data/tokenized/d1_sources/CodeContests	0.02	TODO
+# ═══════════════════════════════════════════════════════════
+# Math SFT (0.15)
+# ═══════════════════════════════════════════════════════════
+# OpenMathInstruct-2: 11GB / 21.3M docs → 预估 ~5B tok → prop 0.08
+openmath_sft	/nas_user/app.e0031982/datasets/baize-data/tokenized/d1_sources/OpenMathInstruct-2	0.08	TODO
+# NuminaMath-CoT: 559MB / 859K docs → prop 0.04
+numinamath_sft	/nas_user/app.e0031982/datasets/baize-data/tokenized/d1_sources/NuminaMath-CoT	0.04	TODO
+# MetaMathQA: 240MB / 395K docs → prop 0.03
+metamath_sft	/nas_user/app.e0031982/datasets/baize-data/tokenized/d1_sources/MetaMathQA	0.03	TODO
+# ═══════════════════════════════════════════════════════════
+# Instruction SFT (0.10)
+# ═══════════════════════════════════════════════════════════
+# UltraData-SFT-2605: 319 GB / 已分词 → prop 0.10
+sft2605_instr	/nas_user/app.e0031982/datasets/pre-blend/sft2605	0.10	TODO
+# ═══════════════════════════════════════════════════════════
+# Web PT (0.15) — 复用 S1/S2 已分词 pre-blend
+# ═══════════════════════════════════════════════════════════
+en_v1_4	/nas_user/app.e0031982/datasets/pre-blend/en_v1_4	0.12	TODO
+ufw_l1_en_hq	/nas_user/app.e0031982/datasets/pre-blend/ufw_l1_en_hq	0.02	TODO
+ufw_zh	/nas_train/app.e0031982/datasets/baize-data/tokenized/Ultra-FineWeb/ultrafineweb_zh	0.01	TODO
+# ═══════════════════════════════════════════════════════════
+# Code PT (0.08) — 复用 S1/S2 已分词 pre-blend
+# ═══════════════════════════════════════════════════════════
+code_l2	/nas_user/app.e0031982/datasets/pre-blend/code_l2	0.05	TODO
+code_l3	/nas_user/app.e0031982/datasets/pre-blend/code_l3	0.02	TODO
+stackv3_filt	/nas_user/app.e0031982/datasets/pre-blend/stackv3_filt	0.01	TODO
+# ═══════════════════════════════════════════════════════════
+# Math PT (0.07) — 复用 S1/S2 已分词 pre-blend
+# ═══════════════════════════════════════════════════════════
+math_l1	/nas_user/app.e0031982/datasets/pre-blend/math_l1	0.02	TODO
+math_l3	/nas_user/app.e0031982/datasets/pre-blend/math_l3	0.01	TODO
+megamath_pb	/nas_user/app.e0031982/datasets/pre-blend/megamath_pb	0.015	TODO
+finemath	/nas_user/app.e0031982/datasets/pre-blend/finemath	0.005	TODO
+nemotron	/nas_user/app.e0031982/datasets/pre-blend/nemotron	0.01	TODO
+megamath_web	/nas_user/app.e0031982/datasets/pre-blend/megamath_web	0.01	TODO
