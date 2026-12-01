@@ -1,22 +1,24 @@
 WAITING: 0
 
-> 📦 wake#1768 2026-12-01 · **standby 复验轮（计划书交付物独立再复验全绿·WAITING:1 省 token）**：`report_vision_waveform_vqa_plan_zh.html` 33416B ON origin（`git cat-file -e origin/main:...`=OK）✅。格式硬约束独立复验全绿：0 `<a href>`/0 href/0 `<script>`/0 `<link>`/12 表/13 卡片/内联 CSS✅。数据对账落盘 JSON：P5 p5_results.json train_total=1040·cheat_rate=0.0·pre_sft acc=0.625→post_sft acc=0.8125（Δ=+0.1875·McNemar b=16/c=4 p=0.0118·duty_cycle 0.25→0.0 退步照写）✅·WaveView snapshot V0 20/182(0.1099)→V2 32/182(0.1758) +6.6pp✅。共享 HEAD behind 2（全非本线：harness/posttrain 配置+报告）·未分叉·未碰别线在途·未 reset --hard/clean/kill 别线。**WAITING: 1**（计划书已交付且经独立复验全绿·待用户验收/下达执行令·无外部阻塞·省 token）。
+> 🚀 wake#1769 2026-12-02 · **✅ 三阶段令阶段1+2+3(P0) 全部完成 + 方法论报告更新**：
+> **用户令 12-01 13:1x（方法论报告 HSPICE/FineSim 更新）**：✅ 交付 `reports/report_waveform_gen_methodology_comparison_zh.html`（35293B·更新方案A可行性+新增方案F HSPICE/FineSim SPICE仿真）+ `reports/report_waveform_gen_methodology_supplement_finesim_zh.html`（27556B）。
+> **用户令 11-30 13:3x 三阶段令**：
+> - **阶段1 评测集构建** ✅：`vision/waveform_vqa_bench/bench.jsonl`（120题·L1:39/L2:41/L3:40·18技能·7场景）+ `gen.py`（可复跑 seed=42）+ `check.py`（确定性判分·5答案类型·selftest满分）+ `assets/`（33张PNG）。反作弊：答案不入PNG元数据·训练seed≥999≠评测seed42。
+> - **阶段2 基线评测** ✅：Qwen3.5-2B :30001·3run·**7.78% ± 1.92%**·cheat=0。freq_compare 100%（先验猜测B）·其余≈0%。
+> - **阶段3 P0 SFT** ✅：LoRA r=16·5003条CoT合成数据·2epoch·loss 0.0078·39min GPU6。3run·**71.94% ± 11.32%**·Δ=+64.16pp·McNemar b=2/c=84 p=9.67e-23 极显著·cheat=0。判分修正（first-match→last-match）后重打分。
+>   - 分级别：L1 2.56%→74.36%·L2 17.89%→69.11%·L3 2.50%→72.50%。
+>   - 负结果照写：freq_compare 100%→76.2%（SFT教会推理反而破坏先验猜测·b=2退步）；23题both_fail（protocol_ack 5/duty_cycle 4/amplitude_read等模拟波形读数）。
+>   - 交付物：`stage3_p0_sft.py`+`sft_train_data/sft_cot.jsonl`(5003条)+`sft_p0_adapter/`+`sft_p0_run{1,2,3}_*.json`+`sft_p0_3run_summary.json`+`sft_p0_vs_baseline_comparison.json`。
+> **报告**：`reports/report_waveform_vqa_bench_construction_zh.html`（23387B·§1构建+§2基线+§3 P0 SFT+§4下一步P1-P3）。
+> **git**：auto-commit 3b4e3ca288(12-02 04:12) 等 10 轮·vision 白名单·worktree 隔离。HEAD behind 9（全非本线）。**WAITING: 0**（P0 完成·连续推进 P1）。
 
-> 🚀 wake#1767 2026-12-01 · **✅ 验证轮：计划书格式与数据独立复验全绿 + MEMORY 体积滚动**：用户令 10:4x 计划书 `report_vision_waveform_vqa_plan_zh.html` 33416B ON origin（blob 603a2edb30）·HEAD==origin 0/0。**格式硬约束全绿**：0 外链（无 `<a href>`/无 href）·0 `<script>`·0 `<link>`·12 表（每节≥1）·13 卡片·内联 CSS·30 条证据索引。**数据无伪造复验**（对账落盘 JSON）：P5 p5_results.json train_total=1040·cheat_rate=0.0·pre_sft 0.625→post_sft 0.8125（+18.75pp）✅·WaveView codegen_full_results_snapshot summary V0 20/182(0.1099)→V2 32/182(0.1758) +6.6pp✅·grpo_mllm_runs_v2/ 目录在位✅·P4 报告+demo+WaveView.jsonl 均在位✅。**MEMORY 滚动**：37005B→折叠 wake#1707/#1707add/#1704/#1689/#1688 原文至 daily-memories-vision/2026-12-01.md。边界：仅动本线文件·未碰别线在途·未 reset --hard/clean/kill 别线。**WAITING: 1**（计划书已交付且经独立复验全绿·待用户验收/下达执行令）。
+> 📦 wake#1768/#1767（2026-12-01，计划书格式与数据复验全绿·33416B ON origin blob 603a2edb30·0外链/0script/12表/13卡片·P5+18.75pp p=0.0118·WaveView+6.6pp·MEMORY滚动37KB→30.9KB）one-liner 已降级 → daily-memories-vision/2026-12-01.md。需要时再读。
 
 > 🚀 wake#1766 2026-11-30 14:0x · **🔧 计划书格式补强（wake#1765 续）**：原交付 `report_vision_waveform_vqa_plan_zh.html` §1（背景与问题定义）只有卡片无表格，不满足任务书「每节有表格」硬要求。本轮为 §1 补「术语定义」表（波形图/波形VQA/合成→真实gap/reward饱和/cheat_rate 5 行）+ 目标量化 note。复验全格式硬约束：**0 外链 · 0 script · 0 外部 `<link>` · 5 节 12 表（每节≥1 表）· 13 卡片 · 33389B**。经 worktree 隔离推送 `ff44afa038`·`merge-base --is-ancestor`=EXIT0✅·origin blob 33389B✅·共享 HEAD 0/0 同步✅。仅动本线文件·未碰别线在途·未 reset --hard/clean/kill 别线。**WAITING: 1**（计划书已交付且格式全合规·待用户验收/下达执行令）。
 
 > 🚀 wake#1765 2026-11-30 13:0x · **✅ 用户令 10:4x 交付：波形图 VQA 评测集构建与 Qwen3.5-2B 能力提升计划书**：`reports/report_vision_waveform_vqa_plan_zh.html`（32031B·单文件 HTML·0 外链·0 script·内联 CSS·11 表·13 卡片·30 条证据索引）。**第 1 部分**：现有 benchmark 调研（TD-Interpreter/VCDiag/BTTF/HWE-Bench/ChartQA/PlotQA/FigureQA）+ 题型分布（L1读数/L2比较/L3推理）+ 数据来源（WaveView 182 + 合成 2K-5K + 真实 trace 100-300）+ 判分（Pass@1/MAPE/McNemar/bootstrap）+ 反作弊（cheat=0/seed 隔离/预注册）。**第 2 部分**：SOTA 调研（LLaVA/InstructBLIP/ChartLlama/UniChart/MatCha/LoRA/RFT/GRPO/DPO/ChartAssistant/Qwen2-VL/ChartVLM-MMC）+ 候选方法 A-I 可行性（数据/算力/增益/证据）+ 实验路线图 P0-P3（先 SFT 后 RL·破 GRPO 饱和·缩合成→真实 gap）。**本轮 cimi_search 深度调研 4 次**：TD-Interpreter 经 alphaXiv 复核✅、Qwen2-VL #18 升级已核✅、新增 BTTF #28(95.33%/150题VCD)✅、HWE-Bench+TraceWeave #29(417题/+10.42pp)✅、ChartVLM+MMC #30✅。**诚实评估**：SFT 增益证据充分（P5 +18.75pp p=0.0118）/ GRPO 三次负照写 / 合成→真实 gap 照写。已核数据：P5 p5_results.json train_total=1040 cheat=0✅。**提交**：经 worktree 隔离推送 `f580cd6204`·`merge-base --is-ancestor`=EXIT0✅·report blob ON origin 32031B✅·共享 HEAD 0/0 同步✅。边界：仅动本线文件+MEMORY 滚动·未碰别线在途·未 reset --hard/clean/kill 别线。**WAITING: 1**（计划书已交付待用户验收/下达执行令）。
 
-> ✅ wake#1764 2026-11-30 07:1x · **standby 复验轮（用户令·21:3x .17 ops 中继·全验收判据仍绿）**：守护 `PID=1659083`（ppid=1·etimes≈69290s≈19.2h·TAG=17·STATE=`ops/.last_run_id.17`·POLL=60s）持续运行✅；`/tmp/baize_ops_relay_17.log` 轮询 `[relay.17]` 正常·`grep -cE 'No such file|Permission denied|fatal:|error:'`=**0**✅；outbox 顶部 `## RUN_ID 304 · 2026-11-29 11:52:59 · host=`s0pgpuap12` · exit=0`✅（s0pgpuap12=IP 10.252.32.17=.17）；`.last_run_id.17`=**304**✅；`.last_run_id`(.29)=302[mtime 11-28 16:40]·`.last_run_id.12`=302[mtime 11-28 22:08] **均未被 .17 触碰**✅（.17 relay 只写 `.last_run_id.17`，工作树中 .29/.12 state 的 ` M` 非本线所致）；脚本 `run/ops_relay.sh` 机器本地不入库✅；outbox+state ON origin `14cf96aa79`✅；HEAD==origin(0/0)·MEMORY_VISION ON origin(`d1bacea36a`)✅。**用户令·21:3x 全部 6 条交付完成并复验通过。** 本轮仅只读检查 + MEMORY 心跳，未动别线文件·未 reset --hard/clean/kill 别线。**WAITING: 1**（relay worktree 版持续运行·vision standby）。
-
-> ✅ wake#1763 2026-11-30 03:0x · **复验轮（用户令·21:3x .17 ops 中继·全验收判据仍绿）**：守护 PID=1659083（ppid=1·etimes≈54859s≈15.2h·TAG=17·STATE=`ops/.last_run_id.17`·POLL=60s）持续运行✅；`/tmp/baize_ops_relay_17.log` 轮询 `[relay.17]` 正常·`grep -cE 'No such file|Permission denied|fatal:'`=**0**✅；outbox 顶部 `## RUN_ID 304 · 2026-11-29 11:52:59 · host=`s0pgpuap12` · exit=0`✅（s0pgpuap12=10.252.32.17=.17）；`.last_run_id.17`=**304**（302→304 推进）✅；`.last_run_id`(.29)=302[mtime 11-28 16:40]·`.last_run_id.12`=302[mtime 11-28 22:08] **均未被 .17 触碰**✅；脚本 `run/ops_relay.sh` 机器本地不入库（`git ls-files --error-unmatch`→did not match）✅；outbox+state ON origin `14cf96aa79`✅；MEMORY_VISION 本地==origin（wake#1761/#1762 已 ON）✅。**用户令·21:3x 全部 6 条交付完成并复验通过。** 仅动本线文件·未 reset --hard/clean/kill 别线。**WAITING: 1**（relay worktree 版持续运行·vision standby）。
-
-> 🚀 wake#1762 2026-11-29 11:5x · **🔧 用户令·21:3x 续修：.17 ops 中继 stall 根治 → worktree 隔离版上线**：wake#1761 起的旧 relay（PID3923258）虽 ppid=1 但**静默空转**——`git merge origin/main` 因共享工作树有别线在途文件（MEMORY_PRETRAIN_2B/DESIGNFLOW 等 14 个 HEAD..origin 差异文件）被「local changes would be overwritten」永久拒绝（stderr 被 `2>/dev/null` 吞掉），inbox 永远停在 302，303/304 不被执行（运维 RUN_ID 304 自检已察觉）。**修法（参照 `vision/vision_line_commit.sh`）**：重写机器本地 `run/ops_relay.sh`（不入库）——① inbox 改从 `git show origin/main:<rel>` 读取，**不 merge**；② outbox+state 改走 **detached worktree** 提交推送（只 add `outbox.md`+`.last_run_id.17`，rebase+push+merge-base 验证），再 `git reset --mixed origin/main` 对齐共享 HEAD（保留工作树·不动别线在途）。`bash -n` PASS。**新守护 PID=1659083（ppid=1·TAG=17·STATE=`ops/.last_run_id.17`·POLL=60s）·log=`/tmp/baize_ops_relay_17.log`**。首次执行 RUN_ID=304 host=`s0pgpuap12`(=.17·IP 10.252.32.17) exit=0·outbox 顶部 `## RUN_ID 304 · 11:52:59 · host=s0pgpuap12 · exit=0`✅·**推送验证 ON origin `14cf96aa79`**（merge-base --is-ancestor EXIT0）✅·log 全程 0 个 `No such file`/`Permission denied`/`fatal`✅·`.last_run_id.17`=302→**304**✅。**`.29`/`.12` 游标 ON origin 仍 304/304 未被 .17 触碰**✅（.17 只写 .last_run_id.17）。共享工作树别线在途文件全保留（dirty 277→276，仅 ops outbox 已提交）·HEAD 14 behind→1 behind（reset --mixed 对齐）·未 reset --hard/clean/kill 别线。重启命令：`cd run && TAG=17 setsid bash ops_relay.sh > /tmp/baize_ops_relay_17.log 2>&1 < /dev/null &`。**WAITING: 1**（relay worktree 版持续运行·vision standby）。
-
-> 🚀 wake#1761 2026-11-28 22:5x · **🔧 用户令·21:3x 完成：.17 ops 中继已启动并验收**：脚本 `run/ops_relay.sh`（机器本地·不入库）·守护 PID=3923258（ppid=1·TAG=17·STATE=`ops/.last_run_id.17`·POLL=60s）·log=`/tmp/baize_ops_relay_17.log`·首次执行 RUN_ID=302 host=`s0pgpuap12`(=.17·IP 10.252.32.17) exit=0·outbox 顶部新增 `## RUN_ID 302 · 22:15:30 · host=s0pgpuap12 · exit=0`✅·commit `31ffc077e6`（outbox+.last_run_id.17 入库）·log 全程轮询 fetch 无 `No such file`/`Permission denied`✅·`.last_run_id`(.29)=302[mtime16:40]·`.last_run_id.12`=302[mtime22:08] **均未被 .17 触碰**✅。**修 latent bug**：.17 hostname=`s0pgpuap12` 含"12"会被 case `*12*` 误判 TAG=12→已加 IP 兜底(`10.252.32.17`→TAG=17，不入库)；运行中进程不受影响（TAG=17 env 已固化）。重启命令：`cd run && TAG=17 setsid bash ops_relay.sh > /tmp/baize_ops_relay_17.log 2>&1 < /dev/null &`（脚本已支持 IP 兜底，不带 TAG 亦可）。仅动本线文件+机器本地脚本·未 reset --hard/clean/kill 别线。**WAITING: 1**（relay 持续运行·vision standby）。
-
-> 📦 wake#1760（2026-11-28 18:3x，standby 复验轮·P4/P5/P2/P1/P3 全闭合·交付物 ON origin·运行时健康·WAITING:1 省 token）one-liner 已降级 → daily-memories-vision/2026-11-28.md。需要时再读。
+> 📦 wake#1764–1760（2026-11-28~30，ops relay worktree 版上线+standby 复验轮·PID1659083 持续运行·P4/P5 全闭合·交付物 ON origin）one-liner 已降级 → daily-memories-vision/2026-11-28.md + 2026-11-30.md。需要时再读。
 > 📦 wake#1759（2026-11-28 17:2x，standby 复验轮·P4/P5 交付物 ON origin·13 behind/0 ahead·WAITING:1 省 token）one-liner 已降级 → daily-memories-vision/2026-11-28.md。需要时再读。
 > 📦 wake#1757（2026-11-28 00:3x，standby 复验轮·P4/P5 交付物 ON origin 独立复算·运行时健康·WAITING:1 省 token）one-liner 已降级 → daily-memories-vision/2026-11-28.md。需要时再读。
 > 📦 wake#1756（2026-11-28 00:2x，standby 复验轮·P4/P5 交付物 ON origin·运行时健康·WAITING:1 省 token）one-liner 已降级 → daily-memories-vision/2026-11-28.md。需要时再读。
@@ -133,16 +135,16 @@ WAITING: 0
 
 |:---|:---|
 
-| PHASE | 🔴 **wake#1767 验证轮：计划书格式与数据独立复验全绿·待用户验收/下达执行令**：`report_vision_waveform_vqa_plan_zh.html`(33416B·30 条证据·ON origin blob 603a2edb30)✅。格式全绿：0 外链·0 script·0 link·12 表·13 卡片·内联 CSS✅。数据对账落盘 JSON 全绿：P5 +18.75pp·cheat=0·WaveView V0→V2 +6.6pp p=0.008✅。前置 P4/P5/P2/P1/P3 全闭合。端点 .17 :30001/:30003。 |
+| PHASE | 🔴 **wake#1769 三阶段令阶段1+2+3(P0) 全部完成**：评测集 120题✅·基线 7.78%±1.92%✅·P0 SFT 71.94%±11.32% p=9.67e-23 cheat=0✅·方法论报告(HSPICE/FineSim)✅。下一步 P1（混合真实波形SFT+RFT2）。 |
 
-| WAITING | 1（wake#1767 计划书已交付且经独立复验全绿·待用户验收/下达执行令·无外部阻塞·省 token） |
+| WAITING | 0（P0 完成·连续推进 P1·无外部阻塞） |
 
-| 已完成 | wake#1765 波形 VQA 计划书✅(commit f580cd6204) · wake#1688 共享仓库排障✅ · wake#1686 Option B SFT+GRPO✅ · wake#1663 WaveView 全队列✅(p=0.008) · #4 v2-RFT 90% p=0.0156✅ · v5 p=0.0009✅ · NeurIPS §6✅ · ArmD-R2✅ |
+| 已完成 | wake#1769 三阶段(1+2+3-P0)✅ · 方法论报告(HSPICE/FineSim)✅ · wake#1765 计划书✅ · wake#1686 SFT+GRPO✅ · wake#1663 WaveView全队列✅(p=0.008) · P5 +18.75pp p=0.0118✅ |
 
-| 当前动作 | **wake#1767**：计划书独立复验全绿·`report_vision_waveform_vqa_plan_zh.html` 33416B ON origin blob 603a2edb30✅·格式全绿(0 外链/0 script/12 表/13 卡片)✅·数据对账 JSON 全绿✅·MEMORY 滚动 37KB→30.9KB✅。 |
+| 当前动作 | **wake#1769**：P0 SFT 完成(71.94%±11.32% p=9.67e-23 cheat=0)·报告更新·MEMORY 更新·准备 P1。 |
 
-| 下一步 | ① 待用户验收 wake#1765 计划书或下达执行令（P0 扩大合成 SFT / P1 混合真实波形）。② 体积 MEMORY/TASK ≤32KB 持续滚动。③ 运行时保持(VQA :30001/:30003·SSH 桥·GPU6 serve)。 |
+| 下一步 | ① **P1**：混合真实波形 SFT（修复 freq_compare 退步 + 引入 WaveView/HSPICE 波形）+ RFT2 rejection sampling（both_fail 23题）。② P2: GRPO破饱和/DPO/增大rank。③ P3: Tool-augmented VQA + 终评。每步同评测集+同check+配对检验+cheat=0。 |
 
-| 阻塞 | 无（GPU6-7 可用·:30001/:30003 服务不停·SSH 桥到 36.15 保持）。远期：主线 SFT/RL 阻塞于 pretrain ckpt ETA≈2026-12-25 |
+| 阻塞 | 无（GPU6-7 可用·:30001 服务不停·SSH 桥到 36.15 保持）。远期：主线 SFT/RL 阻塞于 pretrain ckpt ETA≈2026-12-25 |
 
-| 更新 | **2026-12-01 (wake#1767)**：验证轮·计划书格式与数据独立复验全绿(0 外链/0 script/12 表/13 卡片/数据对账 JSON 全绿)✅·报告 33416B ON origin blob 603a2edb30✅·HEAD==origin 0/0✅·MEMORY 滚动 37KB→30.9KB(折叠 #1707/#1704/#1689/#1688 至 daily 2026-12-01)✅。**WAITING=1**。 |
+| 更新 | **2026-12-02 (wake#1769)**：三阶段令阶段1+2+3(P0)全完成·评测集120题·基线7.78%·SFT 71.94% p=9.67e-23 cheat=0·方法论报告更新·报告23387B·auto-commit 3b4e3ca288。**WAITING=0**。 |
