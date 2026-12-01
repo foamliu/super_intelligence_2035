@@ -1,19 +1,19 @@
 WAITING: 0
 
-## 进度快照（#3850 · 2026-12-01 20:25）
+## 进度快照（#3851 · 2026-12-01 20:36）
 
-**S2 训练健康**：✅ HEALTHY — step avg10=7.368s ✅ **BELOW gate** (恢复完成！#3849 的 7.455s→7.368s，7913ms spike 已滚出窗口)
-- iter=385840/700000 (55.1%) | latest ckpt=iter_0384000 (saved 16:35) | next=386k (ETA~20:44, ~160 steps × ~7.4s ≈ 20min)
-- step avg10=7.368s ✅ below gate (last 10: 7229/7198/7408/7615/7408/7363/7346/7302/7434/7374ms; 8/10 below 7400ms; only 7615@385780 + 7434@385830 slightly above; NOT eval-caused (autoqueue idle), NOT CPU contention (vmstat 87% idle, si/so=0); root cause data D2 prolong SIGSTOP'd @19:55) | loss avg10≈1.49 (stable 1.482-1.503) | 0NaN/0skip ✅ (35840+ clean since S2 start)
-- GPU 8/8 @96-100% ~74GB/81GB 53-61°C | LR=1e-3 (S2 stable) | grad norm 0.077-0.098 (stable; 0.248@385790 1-step spike no trend; 0.270@385130 same; loss-scale=1.0) | TFLOP ~980/GPU
-- 系统内存 .29: 877G used/970G avail | swap 7/7G full but si/so=0 (vmstat: 0 si/0 so, 87% idle CPU) | load 27.66 (↓ from 31.99) | CPU 87% idle
-- .12: data-loading node; data 线 D1/D2 both paused (CONT_GATE not met: step~7309ms approaching prolong 7300ms gate), watchers alive
-- **Step time 评估**：avg10=7.368s ✅ below gate. #3849 预测的"下 1-2 步滚出即 below gate"已确认。data D2 prolong SIGSTOP 效果持续。Grad norm 稳定。训练健康，无需干预。
+**S2 训练健康**：⚠️ HEALTHY but step above gate — step avg10=7.635s ⚠️ **ABOVE 7.4s gate** (was 7.368s@#3850; two NFS jitter spikes 8524ms@385850 + 8177ms@385870 in window; baseline excl spikes ~7350ms; spikes rolling out in ~5min as window advances)
+- iter=385930/700000 (55.1%) | latest ckpt=iter_0384000 (saved 16:35) | next=386k (ETA~20:45, ~70 steps × ~7.4s ≈ 9min)
+- step avg10=7.635s ⚠️ above gate (last 10: 7302/7434/7374/8524/7616/8177/7638/7300/7572/7397ms; 2 spikes>7800ms@385850+385870; 6/10 below 7400ms; NOT eval-caused (autoqueue idle), NOT CPU contention (vmstat 87% idle, si/so=0); root cause = transient NFS/training-internal jitter — ALL data processes SIGSTOP'd since ~14:00, nothing to pause) | loss avg10≈1.492 (stable 1.482-1.506) | 0NaN/0skip ✅ (35930+ clean since S2 start)
+- GPU 8/8 @100% ~74GB/81GB 53-63°C | LR=1e-3 (S2 stable) | grad norm 0.073-0.092 (stable; loss-scale=1.0) | TFLOP ~980/GPU
+- 系统内存 .29: 877G used/970G avail | swap 7/7G full but si/so=0 (vmstat: 0 si/0 so, 87% idle CPU) | load 68.55 (high but 87% idle CPU → I/O wait/sleeping procs, not contention) | CPU 87% idle
+- .12: data-loading node; data 线 D1 OMI + D2 prolong ALL SIGSTOP'd (SIGCONT gate=7300ms, step still above → waiting); watchers alive
+- **Step time 评估**：avg10=7.635s ⚠️ above gate, 但两 spike 滚出后预计回落至 ~7.40-7.45s。baseline excl spikes ~7350ms ≈ at gate 边界。所有 data 进程已 SIGSTOP，无可暂停项。pretrain 只读监控（11-28 例外令：不重启、不启停）。若 avg10 持续 >7.4s 多轮 → 记 ⚠️ 待运维处理。
 
 **L1 评测**：380k DONE ✅ harness_avg=58.38% (arc_c=36/arc_e=60/boolq=67/hellaswag=53/obqa=37/piqa=77/sciq=80/wgr=57)
 - 报告 report_pretrain_llamacpp_scaling_zh.html 已刷新 (Dec 1 15:24, 62/62 ckpts)
 - autoqueue PID=1952828 alive, idle (no llama-server running; polling every 300s)
-- **eval_next=390k** (ETA ~05:00 Dec 2, ~4160 steps × ~7.4s ≈ 8.6h from now)
+- **eval_next=390k** (ETA ~05:00 Dec 2, ~4070 steps × ~7.4s ≈ 8.4h from now)
 
 **待决策（非阻塞）**：
 - LR Schedule 修正讨论：pretrain 已答复 (#3825)，等用户拍板
@@ -22,8 +22,8 @@ WAITING: 0
 
 **Research 日报 12-01**：已审阅（#3837），pretrain 建议均非当前 S2 阶段可执行项，记录备查。
 
-**当前动作**：只读监控巡检（S2 训练推进正常 iter=385840；step avg10=7.368s ✅ below gate（恢复完成）；0NaN/0skip；GPU 96-100%×8；内存 970G avail si/so=0；load 27.66↓；data D1/D2 paused；无需干预，持续监控）
-**下一步**：386k ckpt 落盘(~20:44)→继续监控；390k ckpt 落盘(~05:00 Dec 2)→autoqueue 自动评 L1；持续监控 step time（维持 below gate）；关注 data prolong CONT_GATE 7300ms（step avg10 接近，prolong 可能自动恢复）
+**当前动作**：只读监控巡检（S2 训练推进正常 iter=385930；step avg10=7.635s ⚠️ above gate（两 NFS spike 拉高，baseline~7350ms，spike 滚出后将回落）；0NaN/0skip；GPU 100%×8；内存 970G avail si/so=0；load 68.55 但 87% idle；data ALL SIGSTOP'd；pretrain 不干预，持续监控）
+**下一步**：386k ckpt 落盘(~20:45)→继续监控；390k ckpt 落盘(~05:00 Dec 2)→autoqueue 自动评 L1；持续监控 step time（观察 spike 滚出后 avg10 是否回落 below gate）；若 avg10 持续 >7.4s 多轮记 ⚠️
 
 ---
 >
