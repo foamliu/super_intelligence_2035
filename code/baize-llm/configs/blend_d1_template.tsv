@@ -24,8 +24,10 @@ agenttrove_sft	/nas_user/app.e0031982/datasets/baize-data/tokenized/d1_sources/A
 # → 备选方案 B：保留但降 prop 至 0.0005（epoch≈45，仍偏高）
 # → 备选方案 C：保留 prop 0.001（epoch≈91，仍偏高）
 # agentinst_sft	/nas_user/app.e0031982/datasets/baize-data/tokenized/d1_sources/AgentInstruct	0.01	910
-# UltraData-SFT-Agent-2609: 51 GiB / 已分词 → prop 0.09
-agent2609_sft	/nas_user/app.e0031982/datasets/pre-blend/agent2609	0.09	TODO
+# UltraData-SFT-Agent-2609: ✅ 已分词 · 13 shards / 5.969B tok / 23.886GB (on /nas_env) · prop 0.09 → epoch = 200B×0.09/5.969B = 3.01 ✅
+# ⚠️ 待 pre-blend（13 shards → ~13 pb_shards，轻量 I/O，step<7.4s 后执行）
+# 源路径: /nas_train/.../tokenized/UltraData-SFT-Agent-2609/UltraData-SFT-Agent-2609/ (symlinks → /nas_env/.../full_sft_agent_2609/)
+agent2609_sft	/nas_user/app.e0031982/datasets/pre-blend/agent2609	0.09	3.01
 # ═══════════════════════════════════════════════════════════
 # Code SFT (0.20)
 # ═══════════════════════════════════════════════════════════
@@ -47,8 +49,10 @@ metamath_sft	/nas_user/app.e0031982/datasets/baize-data/tokenized/d1_sources/Met
 # ═══════════════════════════════════════════════════════════
 # Instruction SFT (0.10)
 # ═══════════════════════════════════════════════════════════
-# UltraData-SFT-2605: 319 GB / 已分词 → prop 0.10
-sft2605_instr	/nas_user/app.e0031982/datasets/pre-blend/sft2605	0.10	TODO
+# UltraData-SFT-2605: ✅ 已分词 · 94 shards / 18.892B tok / 75.867GB (on /nas_env) · prop 0.10 → epoch = 200B×0.10/18.892B = 1.06 ✅
+# ⚠️ 待 pre-blend（94 shards → ~16 pb_shards，重 I/O ~30min，step<7.4s 后执行）
+# 源路径: /nas_train/.../tokenized/UltraData-SFT-2605/UltraData-SFT-2605/ (symlinks → /nas_env/.../full_sft_2605/)
+sft2605_instr	/nas_user/app.e0031982/datasets/pre-blend/sft2605	0.10	1.06
 # ═══════════════════════════════════════════════════════════
 # Web PT (0.15) — 复用 S1/S2 已分词 pre-blend
 # ═══════════════════════════════════════════════════════════
