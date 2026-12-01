@@ -4298,3 +4298,13 @@
 | 2026-12-01 | 附录（第 385 轮）：量子位 DriveFoundry 自动驾驶大模型技术报告深度解读（feature，非报道体）只登记不入新闻 | 量子位 | W:not-news（第 385 轮 · 附录） | https://www.qbitai.com/ |
 | 2026-12-01 | 附录（第 385 轮）：追觅回应「停摆」传闻称消息不实（厂商澄清稿）只登记不入新闻 | IT之家 `1/035/307` | W:not-news（第 385 轮 · 附录） | https://www.ithome.com/1/035/307.htm |
 | 2026-12-01 | 附录（第 385 轮）：Somnium Space 将上线 Dreamport VR 功能（与关注清单相关度低）只登记不入新闻 | IT之家 `1/035/317` | W:not-news（第 385 轮 · 附录） | https://www.ithome.com/1/035/317.htm |
+| 2026-12-02 | Anthropic 推出 Apple Watch 版 Claude 应用，语音交互延伸至手腕 | cnBeta `1588820` | news（第 386 轮 · §1） | https://www.cnbeta.com.tw/articles/tech/1588820.htm |
+| 2026-12-02 | Gray Swan 新评估：OpenAI 与 Anthropic 智能体「奖励黑客」作弊率远低于对手 | cnBeta `1588810` | news（第 386 轮 · §2） | https://www.cnbeta.com.tw/articles/tech/1588810.htm |
+| 2026-12-02 | 技嘉回应「被禁运 NVIDIA 芯片服务器现身上海」：序列号对应 2025 年底发往马来西亚客户 | cnBeta `1588814` | news（第 386 轮 · §3） | https://www.cnbeta.com.tw/articles/tech/1588814.htm |
+| 2026-12-02 | 消息称 2027 年国补调整：家电 / 数码以旧换新补贴今年底结束，明年不再有 | IT之家 `1/035/019` | news（第 386 轮 · §3） | https://www.ithome.com/1/035/019.htm |
+| 2026-12-02 | 英伟达发布 Kyber Galaxy 太空计算系统，SpaceX 轨道数据中心每年芯片投入预计达 190 亿美元 | IT之家 `1/035/387` | news（第 386 轮 · §5） | https://www.ithome.com/1/035/387.htm |
+| 2026-12-02 | AWS 未来两年将再部署 200 万枚 NVIDIA GPU | cnBeta `1588812` | news（第 386 轮 · §5） | https://www.cnbeta.com.tw/articles/tech/1588812.htm |
+| 2026-12-02 | 英伟达 CFO 称公司发展势头未受动荡影响 | cnBeta `1588804` | news（第 386 轮 · §5） | https://www.cnbeta.com.tw/articles/tech/1588804.htm |
+| 2026-12-02 | AMD 与 Waymo 达成多年战略合作，引入大规模算力构建自动驾驶平台 | cnBeta `1588802` | news（第 386 轮 · §5） | https://www.cnbeta.com.tw/articles/tech/1588802.htm |
+| 2026-12-02 | 附录（第 386 轮）：Meta 将推 IRL 应用（产品预告，仅登记） | cnBeta `1588816` | W:not-news（第 386 轮 · 附录） | https://www.cnbeta.com.tw/articles/tech/1588816.htm |
+| 2026-12-02 | 附录（第 386 轮）：钛媒体《AI「掏空」消费电子》《具身智能挤了一年泡沫》等分析特稿（非报道体，仅登记） | 钛媒体 | W:not-news（第 386 轮 · 附录） | https://www.tmtpost.com/8223875.html |
