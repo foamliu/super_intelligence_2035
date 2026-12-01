@@ -1,0 +1,38 @@
+# r2 Missing Cases Analysis (2026-12-01 17:10)
+# All 20 missing cases are sphinx-doc (likely docker 404 / repo setup infra issue)
+# Total r2: 3980/4000 (20 missing)
+#
+# Per-harness missing count:
+# claude-code: 1 | cline-patched: 2 | codex: 3 | deepseek-harness: 4
+# hermes: 1 | opencode: 0 | pi: 7 | zhulong: 2
+#
+# Missing case_ids per harness:
+[claude-code]
+sphinx-doc__sphinx-11445
+[cline-patched]
+sphinx-doc__sphinx-10323
+sphinx-doc__sphinx-8551
+[codex]
+sphinx-doc__sphinx-8548
+sphinx-doc__sphinx-8551
+sphinx-doc__sphinx-8595
+[deepseek-harness]
+sphinx-doc__sphinx-7454
+sphinx-doc__sphinx-7462
+sphinx-doc__sphinx-8459
+sphinx-doc__sphinx-8551
+[hermes]
+sphinx-doc__sphinx-8056
+[opencode]
+(none)
+[pi]
+sphinx-doc__sphinx-11445
+sphinx-doc__sphinx-7590
+sphinx-doc__sphinx-7748
+sphinx-doc__sphinx-7757
+sphinx-doc__sphinx-8035
+sphinx-doc__sphinx-8593
+sphinx-doc__sphinx-9673
+[zhulong]
+sphinx-doc__sphinx-8595
+sphinx-doc__sphinx-9698
