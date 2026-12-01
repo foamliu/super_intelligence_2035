@@ -2,37 +2,38 @@
 
 WAITING: 0
 
-> 🔧 **心跳 · 2026-12-01 (R1214) — ⚠️ S2 step time 超过 7.4s gate (avg20=7.57s) · D1 污染检查 8/8 ✅ + CONTAMINATION_CHECK.md 已更新 · prolong v2 43%(50G/115G) · D1 分词暂缓（step gate 未达标）**：
+> 🔧 **心跳 · 2026-12-01 (R1215) — ✅ prolong v2 SIGSTOP'd → S2 step time 恢复 7.19-7.29s (<7.4s gate) · D2 4/5 源转换 DONE · D1 分词待启动 · D2 packing patch 待 pretrain 审阅**：
 >
 > **本轮巡检结果**：
-> 1. **S2 训练**：iter=380,590/700,000 · 0 OOM / 0 NaN / 0 skip · lm_loss=1.50-1.53（稳定）
->    - ⚠️ **step time 超过 7.4s gate**：.29 日志 last 20 entries (iter 380400-380590) avg = **7,574ms = 7.57s**（min 7162 / max 8452 / σ~370ms）。近期多步超 8s（8256/8020/8056/8452ms）。
->    - **原因分析**：① AnonPages 从 step 2000 时 ~810GB 增至 .12=906GB / .29=870GB，COW 破页率随内存增长渐增；② prolong v2 转换写 /nas_user（与 S2 读同 NFS 卷），虽有 nice=19+ionice=3 但 NFS 服务端 I/O 竞争仍可能影响
->    - **当前不阻塞**：训练稳定运行中，0 OOM。但 **D1 分词暂缓**（按用户令"avg10 持续 >7.4s 则暂停"）。prolong 转换已 43%，kill 会丢失 50GB 进度，暂不中断；若 step 持续 >7.6s 再考虑暂停。
->    - AnonPages .12=906GB / MemAvailable=891GB / SwapFree=7.0G / si=0/so=0 · .29 AnonPages=870GB / MemAvailable=1,020GB / SwapFree≈0（崩溃残留，si/so≈0）
-> 2. **✅ D1 污染检查 8/8 全部完成 + 报告更新**：
->    - 全部 8 源 `parquet_clean/` 目录已生成（`/nas_user/.../d1_sources/<源>/parquet_clean/`）
->    - **`CONTAMINATION_CHECK.md` 已更新**：新增 D1 8 源扫描结果表（25.3M docs / 269,822 contaminated / 1.07% / 全部过滤完成）
->    - 扫描报告 JSON：`run/data/contamination/d1_scan_*.json`（8 份）
+> 1. **S2 训练**：iter=380,730/700,000 · 0 OOM / 0 NaN / 0 skip · lm_loss=1.50-1.52（稳定）
+>    - **step time 已恢复**：09:45 SIGSTOP prolong 后，step=7189ms→7290ms=**7.19-7.29s** ✅（≤7.4s gate）
+>    - **根因确认**：prolong v2 转换写 /nas_user（与 S2 读同 NFS 卷）→ NFS 服务端 I/O 竞争 → step time 从 ~7.2s 升至 7.8-8.5s
+>    - AnonPages .12=904GB / MemAvailable=894GB / SwapFree=7.0G / si=0/so=0 · .29 AnonPages=870GB / MemAvailable=1,019GB / SwapFree≈0（崩溃残留，si/so≈0）
+> 2. **prolong v2 已暂停**（SIGSTOP）：
+>    - PID 3535493 state=T（stopped）· 58GB/115GB ≈ 50% · 32.5GB RSS frozen · nice=19 ionice=3
+>    - 09:45 执行 SIGSTOP → S2 step time 3 分钟内从 7.81s avg20 降至 7.19-7.29s
+>    - **恢复策略**：① 等 S2 下次 ckpt save 窗口（iter 382,000 ≈ ~3h）恢复 prolong ② 或 S2 step <7.2s 稳定 10+ min 后谨慎恢复 ③ prolong 进程冻结期间 NFS 连接可能超时，若 SIGCONT 后进程崩溃则 kill 重来
 > 3. **D2 长文档转换进度**：
 >    | 源 | 状态 | parquet | 大小 |
 >    |:--|:--|--:|--:|
->    | longalign | ✅ DONE | 1 | 332MB |
->    | nextlong | ✅ DONE | 205 | ~11.75GB |
->    | wholebooks | ✅ DONE | 44 | ~45GB |
->    | mixcontext | ✅ DONE | 227 | ~20GB |
->    | prolong v2 | 🔄 43% (50G/115G) | 1 | 50GB |
->    - prolong pid 3535493 活跃（ni=19, 33GB RSS），已跑 2h29m，ETA ~3h
-> 4. **S2 OOM 任务**：✅ 已完成（方案 E = nw=2 + no_mmap=1 验收通过）
-> 5. **git**：local up-to-date with origin/main
+>    | longalign | ✅ DONE | 1 | 317MB |
+>    | nextlong | ✅ DONE | 205 | 11.7GB |
+>    | wholebooks | ✅ DONE | 44 | 43GB |
+>    | mixcontext | ✅ DONE | 227 | 20GB |
+>    | prolong v2 | ⏸ SIGSTOP'd (50%) | 1 (growing) | 58GB/115GB |
+> 4. **D1 污染检查**：✅ 8/8 全量扫描+过滤完成（25.3M docs → 25.0M clean）+ CONTAMINATION_CHECK.md 更新
+> 5. **D2 packing 补丁**：`run/data/d2_packing.patch` + `D2_PACKING_ANALYSIS.md` 就绪，**待 pretrain 审阅**（pretrain 心跳 #3813 未提及，需跟进）
+> 6. **S2 OOM 任务**：✅ 已完成（方案 E = nw=2 + no_mmap=1 验收通过，21K+ 步 0 OOM）
+> 7. **git**：fetch+merge origin/main → up-to-date
+> 8. **磁盘**：/nas_train 88%(26T free) / /nas_user 67%(38T free) / /nas_env 84%(1.7T free)
 >
 > **D1 数据准备进度**：
 > - D1 源下载：✅ 8/8 完成（~82GB）
 > - D1 源转换：✅ 8/8 parquet（content 列）验证通过
-> - D1 污染检查：✅ **8/8 全量扫描+过滤完成 + CONTAMINATION_CHECK.md 更新**（25.3M docs → 25.0M clean）
+> - D1 污染检查：✅ 8/8 全量扫描+过滤完成 + CONTAMINATION_CHECK.md 更新（25.3M docs → 25.0M clean）
 > - D1 分词脚本：✅ `d1_tokenize_launch.sh` 就绪（含 S2 step gate ≤7.4s）
 >
-> **下一步**：① 等 prolong v2 完成（~3h）→ D2 全 5 源转换 DONE ② 持续监控 S2 step time，若恢复 <7.4s 则启动 D1 分词 ③ D2 packing 补丁 pretrain 审阅跟进 ④ SFT 分词脚本定位与复用 ⑤ 磁盘空间监控（/nas_train 88%、/nas_user 67%）
+> **下一步**：① S2 step 恢复 <7.2s 稳定后启动 D1 分词 ② S2 ckpt save 窗口恢复 prolong v2 ③ D2 packing 补丁 pretrain 审阅跟进 ④ SFT 分词脚本定位与复用 ⑤ 磁盘空间监控
 >
 > **WAITING=0** · data 自行安排优先级
 
@@ -201,10 +202,10 @@ WAITING: 0
 
 ```
 PHASE:        D1+D2 数据准备实施
-已完成:       S2 blend切换✅ / S2 OOM方案E✅ / 计划书自审✅ / 黑名单基础+扩展重建✅ / D1源下载8/8✅ / 通用转换器✅ / 8源转换✅ / D1污染检查8/8全量扫描+8/8过滤✅ / CONTAMINATION_CHECK.md D1更新✅ / D1 token估算✅ / SFT分词脚本定位✅ / DECAY_D1D2_PLAN.md更新✅ / D1分词脚本创建+smoke测试通过✅ / D2长文档源下载10/10(268GB)✅ / D2合成检索脚本创建+验证✅ / D2合成检索token估算bug修复+100条验证✅ / D2长文档格式调研✅ / D2长文档转换器创建+3源smoke验证✅ / D2转换启动脚本创建+dry-run✅ / D2 packing逻辑分析+补丁就绪✅ / P2 Llama-3 tokenizer下载验证✅ / D2全5源转换器就绪✅ / D1全8源parquet验证✅ / pretrain D1+D2 review回复✅ / D2合成检索数据生成(passkey/vartrack/aggregate)✅ / D2长文档转换longalign+nextlong+wholebooks+mixcontext DONE✅ / OpenCodeReasoning扫描重跑(py310)✅ / D2 wholebooks转换bug修复✅ / prolong streaming安装+v2转换启动✅ / D1 OMI扫描+过滤完成✅ / D1 AgentTrove扫描+过滤完成✅
-当前动作:     prolong v2 转换 43%(50G/115G, pid 3535493) · S2 iter~381k 0 OOM · ⚠️ step avg20=7.57s 超 7.4s gate · CONTAMINATION_CHECK.md D1 8源已更新
-下一步:       ①等prolong v2完成(~3h)→D2全5源DONE ②监控S2 step time<7.4s→启动D1分词 ③D2 packing补丁pretrain审阅 ④SFT分词脚本定位 ⑤磁盘监控
-阻塞:         无（S2 step 7.57s>7.4s gate 致 D1分词暂缓；prolong 转换正常进行中）
+已完成:       S2 blend切换✅ / S2 OOM方案E✅ / 计划书自审✅ / 黑名单基础+扩展重建✅ / D1源下载8/8✅ / 通用转换器✅ / 8源转换✅ / D1污染检查8/8全量扫描+8/8过滤✅ / CONTAMINATION_CHECK.md D1更新✅ / D1 token估算✅ / SFT分词脚本定位✅ / DECAY_D1D2_PLAN.md更新✅ / D1分词脚本创建+smoke测试通过✅ / D2长文档源下载10/10(268GB)✅ / D2合成检索脚本创建+验证✅ / D2合成检索token估算bug修复+100条验证✅ / D2长文档格式调研✅ / D2长文档转换器创建+3源smoke验证✅ / D2转换启动脚本创建+dry-run✅ / D2 packing逻辑分析+补丁就绪✅ / P2 Llama-3 tokenizer下载验证✅ / D2全5源转换器就绪✅ / D1全8源parquet验证✅ / pretrain D1+D2 review回复✅ / D2合成检索数据生成(passkey/vartrack/aggregate)✅ / D2长文档转换longalign+nextlong+wholebooks+mixcontext DONE✅ / OpenCodeReasoning扫描重跑(py310)✅ / D2 wholebooks转换bug修复✅ / prolong streaming安装+v2转换启动✅ / D1 OMI扫描+过滤完成✅ / D1 AgentTrove扫描+过滤完成✅ / prolong v2 SIGSTOP(step gate恢复)✅
+当前动作:     prolong v2 SIGSTOP'd(50%,58G/115G) · S2 iter~381k step=7.19-7.29s ✅(恢复) · D1分词待启动(step<7.2s) · D2 packing补丁待pretrain审阅
+下一步:       ①S2 step<7.2s稳定后启动D1分词 ②S2 ckpt save窗口(iter382k)恢复prolong ③D2 packing补丁pretrain审阅跟进 ④SFT分词脚本定位 ⑤磁盘监控
+阻塞:         无（prolong v2 已 SIGSTOP 暂停；S2 step 已恢复 <7.4s gate；D1 分词待 step 稳定 <7.2s）
 ERROR_COUNT:  0
 ```
 

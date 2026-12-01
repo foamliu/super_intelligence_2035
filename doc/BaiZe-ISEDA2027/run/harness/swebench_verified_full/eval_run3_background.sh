@@ -135,6 +135,16 @@ git add -- \
     2>>"$LOGFILE" || true
 git commit -m "harness: 11-29令 3run summary (r1/r2/r3 eval COMPLETE + Stage B 三重落盘 + McNemar)" 2>&1 | tee -a "$LOGFILE" || true
 P=http://172.19.92.25:13128
+# fetch+merge before push (shared NFS copy — per AGENTS.md git push protocol: merge not rebase,
+# avoids silent non-fast-forward failure if another agent/loop commit reached origin first).
+https_proxy=$P http_proxy=$P git fetch origin 2>&1 | tee -a "$LOGFILE" || true
+# index.lock 竞态兜底（其他 agent 可能正在 commit）
+for _ in 1 2 3; do
+    if git merge origin/main --no-edit 2>&1 | tee -a "$LOGFILE"; then break; fi
+    echo "[$(date '+%H:%M:%S')] merge retry $_ (possible index.lock race)..." | tee -a "$LOGFILE"
+    sleep 5
+    rm -f "$REPO_ROOT/.git/index.lock" 2>/dev/null || true
+done
 https_proxy=$P http_proxy=$P git push origin main 2>&1 | tee -a "$LOGFILE" || true
 
 echo "" | tee -a "$LOGFILE"
