@@ -2,28 +2,29 @@
 
 WAITING: 0
 
-> 🔧 **心跳 · 2026-12-01 (R1225) — iter=381,770 · ckpt=380k · step avg10=7.39s ✅BELOW GATE(7.4s) · ✅posix_fadvise 用户态 cache drop 生效（.29 Cached 914→838GB · .12 821→540GB）· 周期脚本 5min 运行中 · D1 分词待 step<7.2s · prolong v2 SIGSTOP'd 待 ckpt 窗口**：
+> 🔧 **心跳 · 2026-12-01 (R1226) — iter=381,860 · ckpt=380k · step avg10=7.33s ✅BELOW GATE(7.4s) · ✅posix_fadvise cache drop 持续生效 · D1 污染复查进行中(AgentInstruct 0 hits ✅) · SIGCONT watcher 已部署待 ckpt 382k 自动恢复 prolong v2 · D1 分词待 step<7.2s**：
 >
-> **本轮巡检结果（SSH 实测 12:00 CST）**：
-> 1. **S2 训练**：latest ckpt=**iter_0380000**（08:18 存）· iter=**381,770** · 0 OOM / 0 NaN / 0 skip · lm_loss=1.50-1.53（稳定）
->    - **step time（worker 日志法 last 10 × 10-step entries）**：avg=**7,388ms=7.39s ✅ BELOW 7.4s GATE**
->    - 近 10 条（ms）：7318 7948 7201 7387 7207 7250 7462 7413 7266 7426 → 多数 <7.4s，偶有 7948ms spike
+> **本轮巡检结果（SSH 实测 12:10 CST）**：
+> 1. **S2 训练**：latest ckpt=**iter_0380000**（08:18 存）· iter=**381,860** · 0 OOM / 0 NaN / 0 skip · lm_loss=1.50-1.53（稳定）
+>    - **step time（worker 日志法 last 10 × 10-step entries）**：avg=**7,328ms=7.33s ✅ BELOW 7.4s GATE**
+>    - 近 10 条（ms）：7462 7413 7266 7426 7285 7225 7325 7211 7277 7414 → 多数 7.2-7.4s，无 >7.5s spike
 >    - GPU：.29 8×H100 全部 96-100% util ✅ · vmstat si/so=0 ✅
-> 2. **内存（live /proc/meminfo 12:00）**：
->    - **.29**：AnonPages=**870GB** · MemAvail=**970GB** · **Cached=838GB ↓（从 914GB 降 76GB）** · SwapFree=0(满) · **si/so=0** · Shmem=162GB
->    - **.12**：AnonPages=**~890GB** · MemAvail=**853GB** · **Cached=540GB ↓↓（从 821GB 降 281GB！）** · SwapFree=7GB · si/so=0
->    - ✅ **posix_fadvise cache drop 生效**：用户态 `os.posix_fadvise(fd,0,0,POSIX_FADV_DONTNEED)` 无需 root 即可清除 .bin/.idx page cache
->    - 周期脚本运行中：.29 PID=4026398 · .12 PID=3416981 · 每 5min 清一次 · 日志 `/tmp/periodic_drop_cache.log`
-> 3. **opencode 进程仍在 .12**：PID 4028072(etimes~28h) + PID 1066874(etimes~2.3h) · data 无权 kill，请 ops 确认
-> 4. **✅ D1 污染检查全完成（8/8）** · **D1 源 8/8 就绪**（191 parquet_clean, ~122GB）· 分词脚本 `d1_tokenize_launch.sh` 就绪 dry-run ✅
->    - **分词待启动**：gate = S2 step avg10 <7.2s（当前 **7.39s ❌ 未达 gate**）· 持续 cache drop 后可能达标
-> 5. **prolong v2 SIGSTOP'd**（.12 PID 3535493 state=T · ~4.7h）· 待 ckpt 窗口 SIGCONT 恢复
-> 6. **D2 长文档转换**：4/5 DONE（longalign✅ nextlong✅ wholebooks✅ mixcontext✅）· prolong ⏳ 50%
+> 2. **内存（live /proc/meminfo 12:10）**：
+>    - **.29**：AnonPages=**874GB** · MemAvail=**1,017GB** · **Cached=879GB** · SwapFree=0(满) · **si/so=0** · Shmem=163GB
+>    - **.12**：AnonPages=**905GB** · MemAvail=**900GB** · **Cached=565GB** · SwapFree=7GB · si/so=0
+>    - ✅ **posix_fadvise cache drop 持续生效**：周期脚本 PID=3416981(.12) 运行中，每 5min 清一次
+>    - 日志：第 1 轮 Cached 821→540GB（freed 281GB），第 2 轮 540→540GB（cache 已低位）
+> 3. **opencode 进程仍在 .12**：PID 4028072 · data 无权 kill，请 ops 确认
+> 4. **✅ D1 污染检查全完成（8/8，上一轮）** · **D1 源 8/8 就绪**（191 parquet_clean, ~122GB）· 分词脚本 `d1_tokenize_launch.sh` 就绪
+>    - **本轮 D1 污染复查（smoke 2000 docs/source）**：AgentInstruct ✅ 0 hits · 其余 7 源后台扫描中 → `/tmp/d1_contam_smoke/`
+>    - **分词待启动**：gate = S2 step avg10 <7.2s（当前 **7.33s ❌ 未达 gate**，但持续下降中）
+> 5. **prolong v2 SIGSTOP'd**（.12 PID 3535493 state=T · ~5.1h）· **✅ SIGCONT watcher 已部署**（`/tmp/wait_ckpt_sigcont.sh` PID=181026）：检测到 iter_0382000 ckpt 即自动 SIGCONT
+> 6. **D2 长文档转换**：4/5 DONE（longalign✅ nextlong✅ wholebooks✅ mixcontext✅）· prolong ⏳ 1 parquet/55G（SIGSTOP'd，待 ckpt 窗口恢复）
 > 7. **D2 packing 补丁**待 pretrain 审阅 · **D1 blend TSV 模板** ✅ · **S2 OOM** ✅ 完成（方案E nw=2+no_mmap=1, 31K+步 0 OOM）
 > 8. **仍需 ops 协助**：a. drop_caches(root) 可在 ckpt 窗口做更彻底清理 b. opencode .12 PID 4028072 确认可否终止
 > 9. **git**：up-to-date · **磁盘**：/nas_train 88%(26T) / /nas_user 67%(38T) / /nas_env 84%(1.7T)
 >
-> **下一步**：① 等 ckpt save 窗口(iter 382k≈12:28)：SIGCONT prolong v2 + ops 可做 drop_caches 更彻底清理 ② step 回落 <7.2s 后启动 D1 分词 ③ D2 packing 补丁 pretrain 审阅跟进 ④ 监控周期 cache drop 效果（step 趋势是否持续改善）⑤ D1 blend TSV 模板待分词后回填
+> **下一步**：① ckpt iter_382000(≈12:28)：SIGCONT watcher 自动恢复 prolong v2 + ops 可做 drop_caches ② step 回落 <7.2s 后启动 D1 分词 ③ D1 污染复查完成后汇总 ④ D2 packing 补丁 pretrain 审阅跟进 ⑤ D1 blend TSV 模板待分词后回填
 >
 > **data 自行安排优先级**
 
