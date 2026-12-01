@@ -36,7 +36,7 @@ CLINE_KEY="02_088EE9051AAE4BF0ABFC7130331BF697_c2759d74-49f1-410a-89ea-2cf188ea2
 CLINE_TIMEOUT=1500              # 单次 cline 最多 25 分钟
 PUSH_INTERVAL=900               # 每 15 分钟兜底同步一次（=SLEEP_WAIT；2026-10-28 由 30min 再缩：用户令 1800→900）
 SLEEP_BUSY=60                   # 无阻塞时的唤醒间隔
-SLEEP_WAIT=900                  # 有异步阻塞时的唤醒间隔（省 token；2026-10-28 用户令 1800→900）
+SLEEP_WAIT=120                  # 有异步阻塞时的唤醒间隔：2 分钟（2026-12-01 由 900s 缩短，防止异步任务静默崩溃后空转太久）
 MEMORY="$SCRIPT_DIR/MEMORY_DATA.md"
 LAST_PUSH="/tmp/baize_data_last_push"
 
@@ -121,14 +121,29 @@ while true; do
     echo "[loop] $(date '+%F %T') wake up, invoking cline ..."
     if [[ -f "$TASK_MD" ]]; then
         prompt="$(< "$TASK_MD")"
+        # 2026-12-01：注入任务卡（仿 designflow loop），明确本轮约束
+        budget_min=$(( CLINE_TIMEOUT / 60 - 5 ))
+        card="$(cat <<CARD
+
+---
+
+## 本轮任务卡（loop 自动生成 · $(date '+%F %T')）
+- 硬预算：${budget_min} 分钟（进程超时后由 timeout -k 15 强杀，不会静默 exit 0）。
+- 每轮结束必须更新 MEMORY_DATA.md 心跳（进度快照 + 当前动作 + 下一步）。
+- 如果发现异步任务已停止或异常，立即将 MEMORY 首行改为 WAITING: 0。
+- 不要在同一轮花全部时间 debug 单个问题；如果 >10 分钟无进展，记录状态并退出。
+CARD
+)"
+        prompt="${prompt}${card}"
         # 🚫 剥掉代理环境变量（内网网关 agi-gateway.cxmt.com 不该走外网代理，否则 `error: Forbidden`）。
         #    ⚠️ 只作用于本行 cline；loop 自身 / git push 仍保留 proxy（外网仍需代理）。
           # 🔑 额度/鉴权体检 + 自动轮换（候选 = doc/keys.txt 的 8 个 chat LLM；200 可用 / 429 额度耗尽 / 403 base 不匹配）
           #    全挂 → 跳过本轮（不静默空转）；选中项的 base 会自动写进 cline 的 openAiBaseUrl
           if llm_pick "$LLM_STATE" "$KEYS_TXT"; then
+        # 2026-12-01：用 timeout -k 15 包裹 cline（仿 designflow loop），防止 cline 静默卡死不退出
         env -u http_proxy -u https_proxy -u HTTP_PROXY -u HTTPS_PROXY -u all_proxy -u ALL_PROXY -u ftp_proxy -u FTP_PROXY \
             -u OPENAI_API_KEY -u OPENAI_API_URL -u API_TYPE \
-          cline --data-dir "$DATA_DIR" -c "$CWD" --auto-approve true -m "$LLM_MODEL" -k "$LLM_KEY" -P openai-compatible -t "$CLINE_TIMEOUT" "$prompt" < /dev/null
+          timeout -k 15 "$CLINE_TIMEOUT" cline --data-dir "$DATA_DIR" -c "$CWD" --auto-approve true -m "$LLM_MODEL" -k "$LLM_KEY" -P openai-compatible "$prompt" < /dev/null
           else
             echo "[loop] $(date '+%F %T') !!! 无可用 LLM 候选 → 跳过本轮 cline"
           fi

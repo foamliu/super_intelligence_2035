@@ -30,7 +30,7 @@ CLINE_KEY="02_088EE9051AAE4BF0ABFC7130331BF697_c2759d74-49f1-410a-89ea-2cf188ea2
 CLINE_TIMEOUT=3600              # 单次 cline 最多 60 分钟（原 1500=25min 因 glm-5.2 慢+62KB上下文反复超时；2026-10-23 运维调大）
 PUSH_INTERVAL=900               # 每 15 分钟兜底同步一次（=SLEEP_WAIT；2026-10-28 运维由 30min 缩短：更快发现失控内存）
 SLEEP_BUSY=60                   # 无阻塞时的唤醒间隔（源码分析是连续任务，用短睡尽快续跑）
-SLEEP_WAIT=900                  # 有异步阻塞时的唤醒间隔（2026-10-28 30→15min，唤醒后先自检评测内存）
+SLEEP_WAIT=120                  # 有异步阻塞时的唤醒间隔：2 分钟（2026-12-01 由 900s 缩短，防止异步任务静默崩溃后空转太久）
 MEMORY="$SCRIPT_DIR/MEMORY_HARNESS.md"
 LAST_PUSH="/tmp/baize_harness_last_push"
 
@@ -108,6 +108,20 @@ while true; do
     echo "[loop] $(date '+%F %T') wake up, invoking cline ..."
     if [[ -f "$TASK_MD" ]]; then
         prompt="$(< "$TASK_MD")"
+        # 2026-12-01：注入任务卡（仿 designflow loop），明确本轮约束
+        budget_min=$(( CLINE_TIMEOUT / 60 - 5 ))
+        card="$(cat <<CARD
+
+---
+
+## 本轮任务卡（loop 自动生成 · $(date '+%F %T')）
+- 硬预算：${budget_min} 分钟（进程超时后由 timeout -k 15 强杀，不会静默 exit 0）。
+- 每轮结束必须更新 MEMORY_HARNESS.md 心跳（进度快照 + 当前动作 + 下一步）。
+- 如果发现异步任务（predict/eval）已停止或异常，立即将 MEMORY 首行改为 WAITING: 0。
+- 不要在同一轮花全部时间 debug 单个问题；如果 >10 分钟无进展，记录状态并退出。
+CARD
+)"
+        prompt="${prompt}${card}"
         # 🚫 2026-10-04 运维修复：给 cline 剥掉代理环境变量。
         #   内网网关 (OPENAI_API_URL=http://agi-gateway.cxmt.com/v1) 不该走外网代理，
         #   否则网关返回 `error: Forbidden`，而 cline 仍 exit 0 → loop 静默空转（.29 曾因此瞎跑 ~9h，
@@ -125,11 +139,12 @@ while true; do
         # 2026-11-20 用户令：受控启动（nice/ionice/OMP 节流；可选 taskset 绑核）
         taskline=(nice -n "$HARNESS_NICE" ionice -c "$HARNESS_IONICE")
         [ -n "$HARNESS_CPUS" ] && taskline=(taskset -c "$HARNESS_CPUS" "${taskline[@]}")
+        # 2026-12-01：用 timeout -k 15 包裹 cline（仿 designflow loop），防止 cline 静默卡死不退出
         env -u http_proxy -u https_proxy -u HTTP_PROXY -u HTTPS_PROXY -u all_proxy -u ALL_PROXY -u ftp_proxy -u FTP_PROXY \
             -u OPENAI_API_KEY -u OPENAI_API_URL -u API_TYPE \
             OMP_NUM_THREADS="$HARNESS_OMP" MKL_NUM_THREADS="$HARNESS_OMP" \
             OPENBLAS_NUM_THREADS="$HARNESS_OMP" NUMEXPR_NUM_THREADS="$HARNESS_OMP" \
-          "${taskline[@]}" cline -c "$CWD" --auto-approve true -m "$MODEL" -k "$CLINE_KEY" -P openai-compatible -t "$CLINE_TIMEOUT" "$prompt" < /dev/null
+          timeout -k 15 "$CLINE_TIMEOUT" "${taskline[@]}" cline -c "$CWD" --auto-approve true -m "$MODEL" -k "$CLINE_KEY" -P openai-compatible "$prompt" < /dev/null
         echo "[loop] $(date '+%F %T') cline returned (exit $?), checking git sync ..."
     else
         echo "[loop] $(date '+%F %T') TASK_MD missing at $TASK_MD"

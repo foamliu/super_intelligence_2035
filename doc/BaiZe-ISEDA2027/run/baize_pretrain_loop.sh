@@ -37,7 +37,7 @@ CLINE_KEY="$(sed -n 's/.*"openAiApiKey"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1
 CLINE_TIMEOUT=1500              # 单次 cline 最多 25 分钟
 PUSH_INTERVAL=900               # 每 15 分钟兜底同步一次（=SLEEP_WAIT；2026-10-28 由 30min 再缩：用户令 1800→900）
 SLEEP_BUSY=60                   # 无阻塞任务时的唤醒间隔：约 1 分钟（连续推进，不空耗）
-SLEEP_WAIT=900                  # 有异步阻塞任务(训练 running)时的唤醒间隔：15 分钟（省 token；2026-10-28 用户令 1800→900）
+SLEEP_WAIT=120                  # 有异步阻塞任务时的唤醒间隔：2 分钟（2026-12-01 由 900s 缩短，防止异步任务静默崩溃后空转太久）
 MEMORY="$SCRIPT_DIR/MEMORY_PRETRAIN_2B.md"
 LAST_PUSH="/tmp/baize_pretrain_last_push"
 
@@ -97,14 +97,29 @@ while true; do
     echo "[loop] $(date '+%F %T') wake up, invoking cline ..."
     if [[ -f "$TASK_MD" ]]; then
         prompt="$(< "$TASK_MD")"
+        # 2026-12-01：注入任务卡（仿 designflow loop），明确本轮约束
+        budget_min=$(( CLINE_TIMEOUT / 60 - 5 ))
+        card="$(cat <<CARD
+
+---
+
+## 本轮任务卡（loop 自动生成 · $(date '+%F %T')）
+- 硬预算：${budget_min} 分钟（进程超时后由 timeout -k 15 强杀，不会静默 exit 0）。
+- 每轮结束必须更新 MEMORY_PRETRAIN_2B.md 心跳（进度快照 + 当前动作 + 下一步）。
+- 如果发现异步任务（训练/eval）已停止或异常，立即将 MEMORY 首行改为 WAITING: 0。
+- 不要在同一轮花全部时间 debug 单个问题；如果 >10 分钟无进展，记录状态并退出。
+CARD
+)"
+        prompt="${prompt}${card}"
         # 🚫 2026-10-04 运维修复：给 cline 剥掉代理环境变量。
         #   内网网关 (OPENAI_API_URL=http://agi-gateway.cxmt.com/v1) 不该走外网代理，
         #   否则网关返回 `error: Forbidden`，而 cline 仍 exit 0 → loop 静默空转（.29 曾因此瞎跑 ~9h，
         #   10-04 07:15 ops 探查定位；.12 于 2026-09-29 遇过同样问题，unset http_proxy 即解决）。
         #   ⚠️ 只作用于本行：loop 自身/`git push` 仍保留 proxy（外网仍需代理）。
+        # 2026-12-01：用 timeout -k 15 包裹 cline（仿 designflow loop），防止 cline 静默卡死不退出
         env -u http_proxy -u https_proxy -u HTTP_PROXY -u HTTPS_PROXY -u all_proxy -u ALL_PROXY -u ftp_proxy -u FTP_PROXY \
             -u OPENAI_API_KEY -u OPENAI_API_URL -u API_TYPE \
-          cline --data-dir "$DATA_DIR" -c "$CWD" --auto-approve true -m "$MODEL" -k "$CLINE_KEY" -P openai-compatible -t "$CLINE_TIMEOUT" "$prompt" < /dev/null
+          timeout -k 15 "$CLINE_TIMEOUT" cline --data-dir "$DATA_DIR" -c "$CWD" --auto-approve true -m "$MODEL" -k "$CLINE_KEY" -P openai-compatible "$prompt" < /dev/null
         echo "[loop] $(date '+%F %T') cline returned (exit $?), checking git push ..."
     else
         echo "[loop] $(date '+%F %T') TASK_MD missing at $TASK_MD"
