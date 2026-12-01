@@ -2,27 +2,28 @@
 
 WAITING: 0
 
-> 🔧 **心跳 · 2026-12-01 (R1221) — TB精确 iter=381,316 · step avg50=7.37s✅ avg10=7.41s⚠️at gate · D1 tokenize dry-run ✅ · prolong v2 待 ckpt(382k≈12:29) · drop_caches 需 ops**：
+> 🔧 **心跳 · 2026-12-01 (R1222) — worker-log精确 iter=381,390 · step avg250=7.37s✅ avg100=7.38s✅ avg50=7.36s✅ · D1 tokenize dry-run ✅ · prolong v2 待 ckpt(382k≈12:27) · drop_caches 需 ops**：
 >
-> **本轮巡检结果（live TB + SSH 实测 11:03 CST）**：
-> 1. **S2 训练**：iter=**381,316**/700,000（54.5%）· 0 OOM / 0 NaN / 0 skip · lm_loss=1.5218（avg10=1.5187 stable）· lr=1.0e-3（stable）
->    - **step time（TB event timestamps 精确计算）**：
+> **本轮巡检结果（worker log + SSH 实测 11:12 CST）**：
+> 1. **S2 训练**：iter=**381,390**/700,000（54.6%）· 0 OOM / 0 NaN / 0 skip · lm_loss=1.52-1.56（stable）· lr=1.0e-3（stable）
+>    - **step time（.29 worker log 精确，每 10 步打印 1 条 elapsed_per_iter，last 25 entries = 250 steps）**：
 >      | 指标 | 值 | 状态 |
 >      |:--|:--|:--|
->      | avg last50（155 steps） | **7.372s** | ✅ below gate |
->      | avg last30（83 steps） | **7.401s** | ⚠️ at gate |
->      | avg last10（25 steps） | **7.405s** | ⚠️ at gate |
->    - **趋势**：step time 在 7.37-7.41s 区间窄幅震荡，COW 累积已深度平台化（AnonPages 874-904GB 稳定）。headroom 900-1,015GB ✅。
->    - GPU：.29 8×H100 全部 96-100% util / 74GB/81GB VRAM ✅
-> 2. **内存（live /proc/meminfo 11:00）**：
->    - **.29**：AnonPages=874GB · MemAvail=1,015GB · Cached=578GB · SwapFree=1.7KB(满) · **si/so=0** · Shmem=161GB · Slab=203GB · dmesg **无 OOM** ✅
->    - **.12**：AnonPages=904GB · MemAvail=900GB · Cached=854GB · SwapFree=7.1GB · si/so=0 · Shmem=16GB · Slab=191GB · load=25.5
->    - **COW 深度平台化**：AnonPages 稳定在 870-904GB → headroom 900-1,015GB ✅
-> 3. **prolong v2 仍 SIGSTOP'd**（.12 PID 3535493 state=T · RSS=31GB · etimes=14,249s(~3.97h) · 55GB parquet 已生成，50% 完成）
->    - 恢复计划：等 S2 ckpt save 窗口（iter 382,000 ≈ **~12:29 CST**，剩余 684 步 × 7.4s ≈ 84 min）· ckpt save 期间 I/O 暂停可安全恢复
+>      | avg250 | **7,372ms = 7.37s** | ✅ below gate |
+>      | avg100 | **7,382ms = 7.38s** | ✅ below gate（紧贴） |
+>      | avg50 | **7,357ms = 7.36s** | ✅ below gate |
+>      | min/max | 7,208ms / 7,667ms | σ≈118ms |
+>    - **趋势**：step time 稳定在 7.21-7.67s 区间，COW 累积已深度平台化（AnonPages 870-904GB 稳定）。headroom 900-1,023GB ✅。Cached 持续增长（.29 693GB / .12 854GB）→ 是 step time 缓慢上升的主因，drop_caches 可缓解。
+>    - GPU：.29 8×H100 全部 **100%** util / 73-74GB VRAM ✅
+> 2. **内存（live /proc/meminfo 11:12）**：
+>    - **.29**：AnonPages=870GB · MemAvail=1,023GB · Cached=693GB · SwapFree=0(满) · **si/so=0** · Shmem=160GB · Slab=134GB · dmesg **无 OOM** ✅
+>    - **.12**：AnonPages=904GB · MemAvail=904GB · Cached=854GB · SwapFree=7.1GB · si/so=0 · Shmem=15GB · Slab=191GB · load=12
+>    - **COW 深度平台化**：AnonPages 稳定在 870-904GB → headroom 900-1,023GB ✅
+> 3. **prolong v2 仍 SIGSTOP'd**（.12 PID 3535493 state=T · nice=19 · 50% 完成）
+>    - 恢复计划：等 S2 ckpt save 窗口（iter 382,000 ≈ **~12:27 CST**，剩余 610 步 × 7.37s ≈ 75 min）· ckpt save 期间 I/O 暂停可安全恢复
 > 4. **D1 源就绪度**：✅ **8/8 全部就绪**（parquet_clean, 实测 ~38GB）· 分词脚本 `d1_tokenize_launch.sh` dry-run ✅
 >    - 逐源实测：AgentTrove 17G · OpenMathInstruct-2 11G · OpenCodeReasoning 8.7G · NuminaMath-CoT 559M · MetaMathQA 240M · Magicoder 66M · CodeContests 23M · AgentInstruct 196K
->    - **分词待启动**：gate = S2 step avg10 <7.2s 稳定（当前 7.41s ❌）· dry-run 验证通过
+>    - **分词待启动**：gate = S2 step avg10 <7.2s 稳定（当前 7.36s ❌ 未达 gate）· dry-run 验证通过
 > 5. **D1 blend TSV 模板** ✅ 已创建：`code/baize-llm/configs/blend_d1_template.tsv`
 >    - 7 类 22 源 · prop sum = 1.000 · 类别校验 agentic_sft=0.25/code_sft=0.20/math_sft=0.15/instr_sft=0.10/web_pt=0.15/code_pt=0.08/math_pt=0.07
 >    - 新 8 源 epoch 标 TODO（待分词后回填）· 已有源复用 S1/S2 pre-blend 路径
@@ -31,15 +32,14 @@ WAITING: 0
 > 7. **D2 packing 补丁**：`run/data/d2_packing.patch` + `D2_PACKING_ANALYSIS.md` 就绪 · **待 pretrain 审阅**（无新回复）
 > 8. **S2 OOM 任务**：✅ 已完成（方案 E = nw=2 + no_mmap=1，31K+ 步 0 OOM，验收通过）
 > 9. **🔴 需要 ops 协助**：`drop_caches` 需要 root 权限（data 账号无 passwordless sudo）
->    - 请 ops 在 ckpt save 窗口（iter 382k ≈ **12:29 CST**）在 .29 和 .12 上执行：
+>    - 请 ops 在 ckpt save 窗口（iter 382k ≈ **12:27 CST**）在 .29 和 .12 上执行：
 >      `sudo sh -c 'echo 3 > /proc/sys/vm/drop_caches'`
->    - 预期释放 .29 ~578GB + .12 ~854GB file cache → step time 可能回落到 ~7.0-7.2s
-> 10. **.12 opencode 进程**：PID 4028072（26.7h, 1.9GB RSS, ni=0）+ PID 1066874（1.6h, 980MB, ni=0）— 非 data 线进程，ni=0 可能影响 step time
-> 11. **git**：up-to-date · **磁盘**：/nas_train 88%(26T) / /nas_user 67%(38T) / /nas_env 84%(1.7T)
+>    - 预期释放 .29 ~693GB + .12 ~854GB file cache → step time 可能回落到 ~7.0-7.2s
+> 10. **git**：up-to-date · **磁盘**：/nas_train 88%(26T) / /nas_user 67%(38T) / /nas_env 84%(1.7T)
 >
-> **下一步**：① 等 ckpt save 窗口(iter 382k≈12:29)：ops 执行 drop_caches(.29/.12) + data 恢复 prolong v2(SIGCONT) ② step 回落 <7.2s 后启动 D1 分词(dry-run已验证) ③ D2 packing 补丁 pretrain 审阅跟进 ④ 监控 step drift 趋势 ⑤ D1 blend TSV 模板待分词后回填实际值
+> **下一步**：① 等 ckpt save 窗口(iter 382k≈12:27)：ops 执行 drop_caches(.29/.12) + data 恢复 prolong v2(SIGCONT) ② step 回落 <7.2s 后启动 D1 分词(dry-run已验证) ③ D2 packing 补丁 pretrain 审阅跟进 ④ 监控 step drift 趋势 ⑤ D1 blend TSV 模板待分词后回填实际值
 >
-> **WAITING=0** · data 自行安排优先级
+> **data 自行安排优先级**
 
 > 📋 **2026-11-30 用户令 · data 负责 Decay D1+D2 计划书后续维护与实施**
 >
@@ -207,9 +207,9 @@ WAITING: 0
 ```
 PHASE:        D1+D2 数据准备实施
 已完成:       S2 blend切换✅ / S2 OOM方案E✅ / 计划书自审✅ / 黑名单基础+扩展重建✅ / D1源下载8/8✅ / 通用转换器✅ / 8源转换✅ / D1污染检查8/8全量扫描+8/8过滤✅ / CONTAMINATION_CHECK.md D1更新✅ / D1 token估算✅ / SFT分词脚本定位✅ / DECAY_D1D2_PLAN.md更新✅ / D1分词脚本创建+smoke测试通过✅ / D2长文档源下载10/10(268GB)✅ / D2合成检索脚本创建+验证✅ / D2合成检索token估算bug修复+100条验证✅ / D2长文档格式调研✅ / D2长文档转换器创建+3源smoke验证✅ / D2转换启动脚本创建+dry-run✅ / D2 packing逻辑分析+补丁就绪✅ / P2 Llama-3 tokenizer下载验证✅ / D2全5源转换器就绪✅ / D1全8源parquet验证✅ / pretrain D1+D2 review回复✅ / D2合成检索数据生成(passkey/vartrack/aggregate)✅ / D2长文档转换longalign+nextlong+wholebooks+mixcontext DONE✅ / OpenCodeReasoning扫描重跑(py310)✅ / D2 wholebooks转换bug修复✅ / prolong streaming安装+v2转换启动✅ / D1 OMI扫描+过滤完成✅ / D1 AgentTrove扫描+过滤完成✅ / prolong v2 SIGSTOP(step gate恢复)✅ / D1源8/8就绪(parquet_clean ~38GB实测)✅ / D1 blend TSV模板创建✅ / D2 manifests验证✅
-当前动作:     S2 iter=381,316 step avg50=7.37s✅ avg10=7.41s⚠️(at gate) · prolong v2 SIGSTOP'd(50%) · D1分词dry-run✅待启动(step<7.2s) · D2 packing补丁待pretrain审阅 · drop_caches需ops(root)
-下一步:       ①ckpt save窗口(iter382k≈12:29): ops执行drop_caches(.29/.12) + data恢复prolong v2(SIGCONT) ②step回落<7.2s启动D1分词(dry-run已验证) ③D2 packing补丁pretrain审阅跟进 ④监控step drift趋势 ⑤D1 blend TSV模板待分词后回填实际值
-阻塞:         无紧急阻塞（step at gate 是 COW 累积型渐变，headroom 900-1,015GB 充裕；drop_caches 需 ops root 权限，已在心跳标记；等 ckpt save 窗口 ~12:29 执行）
+当前动作:     S2 iter=381,390 step avg250=7.37s✅ avg100=7.38s✅ avg50=7.36s✅(below gate) · prolong v2 SIGSTOP'd(50%) · D1分词dry-run✅待启动(step<7.2s) · D2 packing补丁待pretrain审阅 · drop_caches需ops(root)
+下一步:       ①ckpt save窗口(iter382k≈12:27): ops执行drop_caches(.29/.12) + data恢复prolong v2(SIGCONT) ②step回落<7.2s启动D1分词(dry-run已验证) ③D2 packing补丁pretrain审阅跟进 ④监控step drift趋势 ⑤D1 blend TSV模板待分词后回填实际值
+阻塞:         无紧急阻塞（step 7.37s below gate 但 headroom 仅 0.03s；COW 累积型渐变，AnonPages 870-904GB 稳定，headroom 900-1,023GB 充裕；drop_caches 需 ops root 权限，已在心跳标记；等 ckpt save 窗口 ~12:27 执行）
 ERROR_COUNT:  0
 ```
 
