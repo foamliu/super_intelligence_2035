@@ -2,31 +2,30 @@
 
 WAITING: 0
 
-> 🔧 **心跳 · 2026-12-01 (R1238) — iter≈383,100+ · latest ckpt=iter_0382000(12:28) · GPU 97-100% ✅ · D1 分词 5/8 + OMI 进行中(.bin=5.7GB↑/106 parquet) · ✅SIGCONT watcher 384k(PID 1200497) · ✅污染扫描8/8 · ✅S2 OOM plan 验收通过(33,000+步0 OOM) · ⚠️prolong v2 SIGSTOP'd · ⚠️step avg10=7.55s(eval-related·recovering) · 0%iowait·D1 I/O无影响 · 内存双节点稳定 **：
+> 🔧 **心跳 · 2026-12-01 (R1239) — iter≈383,500+ · latest ckpt=iter_0382000(12:28) · GPU 97-100% ✅ · D1 分词 5/8 + OMI 进行中(.bin=7.2GB↑/input 11GB) · ✅SIGCONT watcher 384k(PID 1200497) · ✅污染扫描8/8 · ✅S2 OOM plan 验收通过(33,000+步0 OOM) · ⚠️prolong v2 SIGSTOP'd · step avg10=7.33s ✅(eval spike已恢复) · 0%iowait·D1 I/O无影响 · 内存双节点稳定 **：
 >
-> **本轮巡检结果（SSH 实测 14:50 CST）**：
-> 1. **S2 训练**：iter≈**383,100+** / 700k (54.7%) · latest ckpt=iter_0382000(12:28 saved) · 0 OOM / 0 NaN / 0 skip · GPU 8×H100 86-100% ✅
->    - step avg10=**7.55s** ⚠️（above gate·eval-related·380k L1 eval running inference phase·3-step spike 8.4/7.8/7.8s@383030-383050·latest 2 steps 7.27/7.42s·trend RECOVERING·pretrain #3817）
->    - step avg20=**7.45s** ⚠️（marginal·recovering）
->    - vmstat: .12 92%idle/**0%iowait** ✅ · .29 89%idle/**0%iowait** ✅ → **D1 分词 I/O 无影响** ✅
+> **本轮巡检结果（SSH 实测 15:00 CST）**：
+> 1. **S2 训练**：iter≈**383,500+** / 700k (54.8%) · latest ckpt=iter_0382000(12:28 saved) · 0 OOM / 0 NaN / 0 skip · GPU 8×H100 86-100% ✅
+>    - step avg10=**7.33s** ✅（eval spike 已恢复，≤7.4s gate · autostart log 14:00 实测）
+>    - vmstat: .12 90%idle/**0%iowait** ✅ → **D1 分词 I/O 无影响** ✅
 >    - **S2 OOM plan 验收已通过**：方案 E (nw=2+no_mmap) 持续运行 33,000+ 步 0 OOM ✅
-> 2. **内存（live /proc/meminfo 14:50）**：
->    - **.12**：AnonPages=**902GB** · Cached=607GB · MemAvail=**900GB** · SwapFree=7GB/8GB · si/so=0 ✅
->    - **.29**：AnonPages=**884GB** · Cached=883GB · MemAvail=**1003GB** · SwapFree=0.2KB/8GB(残留) · si/so=0 ✅
+> 2. **内存（live /proc/meminfo 15:00）**：
+>    - **.12**：AnonPages=**902GB** · Cached=611GB · MemAvail=**898GB** · SwapFree=7.1GB/8GB · si/so=0 ✅
+>    - **.29**：AnonPages=**882GB** · Cached=884GB · MemAvail=**1004GB** · SwapFree=240B/8GB(残留) · si/so=0 ✅
 >    - 两机内存稳定，无 OOM 风险
 > 3. **D1 污染扫描**：✅ **8/8 源全量扫描+过滤完成**（2026-12-01 09:35）· 产物 `run/data/contamination/`
-> 4. **D1 分词**：⏳ **5/8 done + 1 in progress**（累计 ~560M tok + OpenMathInstruct-2 进行中）
+> 4. **D1 分词**：⏳ **5/8 done + 1 in progress**（累计 .bin≈8.8GB + OMI 进行中）
 >    - ✅ MetaMathQA(.bin=340MB) · ✅ Magicoder(.bin=153MB) · ✅ NuminaMath-CoT(.bin=1.6GB)
 >    - ✅ AgentInstruct(.bin=8.4MB) · ✅ CodeContests(.bin=56MB)
->    - 🔄 **OpenMathInstruct-2 正在分词**（.bin=**5.7GB**↑, 106 parquet_clean input, PID 3571014 运行 ~49min，预计 ~15:10 完成）
->    - 待跑：OpenCodeReasoning(80 parquet_ready✅, 8.7GB)→AgentTrove(17GB)
+>    - 🔄 **OpenMathInstruct-2 正在分词**（.bin=**7.2GB**↑, input=11GB/106 parquet, PID 2535306 运行 ~72min，预计 ~15:15 完成）
+>    - 待跑：OpenCodeReasoning(80 parquet✅, 8.7GB)→AgentTrove(74 parquet✅, 17GB)
 >    - **D1 autostart watcher**（PID 2659756）+ **launch script**（PID 2535306）：均运行中 ✅
-> 5. **prolong v2**：SIGSTOP'd（PID 3535493, .12, state=T, RSS=28.7GB）· ✅ SIGCONT watcher（PID 1200497）等 ckpt iter_00384000
->    - 当前 iter≈383,100 · ckpt 384k ETA ~16:35 CST（距 384k ~900 步 × ~7.4s ≈ 1.8h）
+> 5. **prolong v2**：SIGSTOP'd（PID 3535493, .12, state=T, RSS=28.8GB）· ✅ SIGCONT watcher（PID 1200497）等 ckpt iter_00384000
+>    - 当前 iter≈383,500 · ckpt 384k ETA ~16:35 CST（距 384k ~500 步 × ~7.3s ≈ 1h）
 > 6. **D2 长文档转换**：4/5 DONE · prolong SIGSTOP'd（prolong_p0000.parquet=59GB done）· D2 packing 补丁待 pretrain 审阅（`run/data/d2_packing.patch` + `D2_PACKING_ANALYSIS.md`，pretrain MEMORY 暂无回应）
 > 7. **git**：up-to-date · **磁盘**：/nas_train 88%(26T avail) / /nas_user 67%(38T avail)
 >
-> **下一步**：① D1 分词继续自动跑完 3 源（OMI→OCR→AgentTrove）② ckpt 384k(~16:35) SIGCONT watcher 自动恢复 prolong v2 ③ D1 全 8 源分词完→pre-blend→blend TSV→gen_blend --verify ④ D2 packing 补丁 pretrain 审阅跟进 ⑤ step ⚠️ eval-related·持续监控·若 eval 结束后 avg10 仍 >7.4s 则排查 D1 I/O 影响
+> **下一步**：① D1 分词继续自动跑完 3 源（OMI→OCR→AgentTrove）② ckpt 384k(~16:35) SIGCONT watcher 自动恢复 prolong v2 ③ D1 全 8 源分词完→pre-blend→blend TSV→gen_blend --verify ④ D2 packing 补丁 pretrain 审阅跟进 ⑤ step ✅ 已恢复 ≤7.4s，持续监控
 
 > 📋 **2026-11-30 用户令 · data 负责 Decay D1+D2 计划书后续维护与实施**
 >
