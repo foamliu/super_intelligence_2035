@@ -49,7 +49,7 @@
 <header class="hero">
   <h1>论文观察日报 · 2026-12-01</h1>
   <div class="sub">🌅 早报（00:00 时窗）· 今日进度 <b>5 / 5</b>（A 轨一次做满 5 篇）· 数据源 arXiv</div>
-  <div class="meta">更新：2026-12-01 03:0x CST（r312）｜ 双轨：A 最新论文 50%（今日 5/5 已满）· B 经典论文 50%（B 累计 527）｜ 作者网 494（X 已核验 188）｜ 作者信 216（实质回信 9 信 / 8 人 ≈4.3%）</div>
+  <div class="meta">更新：2026-12-01 09:0x CST（r314）｜ 双轨：A 最新论文 50%（今日 5/5 已满）· B 经典论文 50%（B 累计 534）｜ 作者网 500（X 已核验 189）｜ 作者信 219（实质回信 9 信 / 8 人 ≈4.3%）</div>
 </header>
 
 <div class="note">
@@ -191,8 +191,29 @@
   </table>
 </div>
 
+<h3 class="sec">🕘 09:00 轮次附注（A 轨 5/5 已满 · B 轨 +4 经典 · 作者信 +3）</h3>
+<div class="card">
+  <ul class="small">
+    <li><b>A 轨</b>：今日 <b>5/5</b> 已满 ⇒ 本轮 <b>0 新收</b>（守「宁少勿凑」）。</li>
+    <li><b>B 轨 +4 → 534</b>（均 <b>&lt;500</b> 按「本领域权威 / LLM-for-EDA」收，四证齐：arXiv API + abs 页 + OpenAlex + PDF 首页各 4/4 <code>200</code>，查询日 2026-12-01）：FVEval <code>2410.23299</code>（<b>48</b>，DATE 2025；首个形式验证基准，NL2SVA-Human / NL2SVA-Machine + RTL 推理建议断言）· LLM4DV <code>2310.04535</code>（<b>76</b>，FCCM 2025；测试激励生成，6 模型 × 6 提示 × 8 设计，DV 占开发 60–70%）· VerilogCoder <code>2408.08927</code>（<b>202</b>，AAAI 2025；TCRG 规划 + AST 波形追踪，94.2% 语法+功能正确，VerilogEval-Human v2 +33.9%）· MG-Verilog <code>2407.01910</code>（<b>108</b>，LAD 2024；多粒度描述×代码数据集 + 均衡微调）。</li>
+    <li><b>作者网 +3 → 500（X 189）</b>：#498 Chia-Tung Ho（VerilogCoder 一作，NVIDIA，PDF 首页 <code>chiatungh@nvidia.com</code>）· #499 Zixi Zhang（LLM4DV 一作，Cambridge，<code>zz458@cam.ac.uk</code>）· #500 Minwoo Kang（FVEval 一作，UC Berkeley，<code>mkang@cs.berkeley.edu</code>）；三篇均无公开 X（不猜）。</li>
+    <li><b>作者信 +3 → 219</b>：#217 Chia-Tung Ho（<b>中文 294 字</b>）· #218 Zixi Zhang（<b>中文 268 字</b>）· #219 Minwoo Kang（<b>한국어 289 字</b>），均 <code>SENT OK 09:06</code>，落款两行、开头句与三问零共用；今日 <b>6/12</b>。</li>
+    <li><b>回信再核</b>：IMAP 只读 INBOX <b>73</b>（与 r313 持平），<b>无新实质回信 / 无新退信</b>；累计 <b>9 信 / 8 人 ≈4.3%</b>，退信 9、无应答(＞14d) 32、未到期 165。</li>
+    <li><b>voice_ready 0 / news_ready 0</b>：A 轨无新条目，守宁缺勿滥。</li>
+  </ul>
+  <p class="small"><b>据本轮 4 篇 B 轨经典，对各线的可执行建议（无建议显式写「无」）：</b></p>
+  <table class="kv">
+    <tr><th>pretrain</th><td>可把 MG-Verilog 的「多粒度描述 × Verilog 代码」配对作为 EDA 退火语料的一部分，按描述粒度分层采样；注意数据许可与评测集去污染（MG-Verilog）。</td></tr>
+    <tr><th>vision</th><td>VerilogCoder 的 AST 波形追踪把「哪个信号在哪个周期不对」转成结构化差别 ⇒ 波形理解题应保留<b>看波形/看图</b>形态，禁止改写成读 <code>.rep</code>/CSV 数值表（否则题被降级）。</td></tr>
+    <tr><th>harness</th><td>① 把「语法修复」与「功能修复」分开统计成功率，并记录每轮工具调用（VerilogCoder）；② 断言/属性题用 formal checker 或仿真的 pass/fail 判分，单列「语法可编译」「形式可证」两层（FVEval）；③ 测试激励题同时报「覆盖率提升」与「抓错率」，防「形状对、语义错」骗过（LLM4DV）。</td></tr>
+    <tr><th>data</th><td>① Verilog 数据按「描述粒度（模块/信号/周期级）× 代码」配对，训练按粒度分层（MG-Verilog）；② 构建「设计—测试激励」对，并保留覆盖率/抓错标签（LLM4DV）。</td></tr>
+    <tr><th>zhulong</th><td>Lite-500 的验证类题补两类口径：① 激励的「抓错率」与覆盖率分列（LLM4DV）；② 形式属性题的「形式可证」判分，且专家题与合成题分开统计、不可混排（FVEval）。</td></tr>
+    <tr><th>designflow</th><td>① 把「波形追踪定位错误」做成 agent 必备动作，题目保留波形形态、禁止改读数值表（VerilogCoder）；② 验证题分「NL→SVA」与「只给 RTL→建议断言」两类，专家/合成双轨（FVEval）；③ 造题显式标注描述粒度作为难度分层轴，同电路不同粒度算不同难度（MG-Verilog）；④ 激励题判分同时看覆盖率与抓错率（LLM4DV）。</td></tr>
+  </table>
+</div>
+
 <footer>
-  research 线 · 自包含单文件（内联 CSS、零外链）· 生成于 2026-12-01 06:0x CST（r313；06:00 轮补 B 轨 +3 经典 / 作者网 +3 / 作者信 +0，A 轨 5/5 维持）· 推荐 = 待读线索，非结论 · 数字均为论文作者自报、未复现。
+  research 线 · 自包含单文件（内联 CSS、零外链）· 生成于 2026-12-01 09:0x CST（r314；09:00 轮补 B 轨 +4 经典 / 作者网 +3 / 作者信 +3，A 轨 5/5 维持）· 推荐 = 待读线索，非结论 · 数字均为论文作者自报、未复现。
 </footer>
 
 </div>

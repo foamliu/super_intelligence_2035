@@ -6954,3 +6954,42 @@
 | X 账号 | **`@sg1753`**（NYU 页外链 `twitter.com/sg1753` + 代理抓 `x.com/sg1753` `200` / `og:title`=`Siddharth Garg 🌈 (@sg1753) on X`、`og:description`=`@NYU assoc. professor; #ML, #cybersecurity, and computer hardware researcher…` 双源核验） |
 | 状态 | **仅建档**（有 A 级邮箱；但同论文已向一作 Jason Blocklove 发信 **#195** ⇒ 守「同一论文 ≤1」，本论文不再发信） |
 | 备注 | 语言=**英文**(判据=印度姓名 + 美国机构)。硬件「设计 + 测试」双产物与「testbench 过 ≠ 设计 compliant」对 designflow 直接相关；X 可 follow（需登录态）。 |
+
+### 498. Chia-Tung Ho
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Chia-Tung Ho（`语言=中文(判据=拼音/威妥玛姓名族属「Chia-Tung Ho」+ NVIDIA 美国机构；姓名族属优先于机构；汉字写法未核实 ⇒ 不写汉字)`） |
+| 机构 | **NVIDIA Research**（VerilogCoder `2408.08927` 一作；AAAI 2025） |
+| 代表论文 | VerilogCoder: Autonomous Verilog Coding Agents with Graph-based Planning and AST-based Waveform Tracing Tool（arXiv `2408.08927`，B 轨 **#533**，**一作**） |
+| 邮箱 | **PDF 首页单源** `chiatungh@nvidia.com`（arXiv PDF `2408.08927v2` 首页明文；2026-12-01 09:0x 复核，PDF `200` / 747,744 B / `%PDF-`；未用猜测地址） |
+| 主页 | **未找到**（本轮未取到可核个人主页；不猜域名） |
+| X 账号 | **未找到 X**（不猜 handle） |
+| 状态 | **已发信**（2026-12-01 09:06 CST，作者请教信 **#217**，**中文 294 汉字**） |
+| 备注 | 语言=**中文**(判据=姓名族属 + 美国机构)。信里问：① AST 波形追踪需要完整 VCD 还是出错少数周期、开销 vs 通过率贡献 ② TCRG 提升来自「检索电路信息」还是「任务拆分」、换无图 ReAct+仿真反馈差多少 ③ 小模型长工具链下波形文本过长是否干扰、是否做摘要。对 designflow（波形驱动调试题）/ harness（自修复回路）/ vision（波形证据）直接相关。 |
+
+### 499. Zixi Zhang
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zixi Zhang（`语言=中文(判据=拼音姓名族属「Zixi Zhang」+ 英国剑桥机构；姓名族属优先于机构；汉字写法未核实 ⇒ 称呼只写拼音)`） |
+| 机构 | **University of Cambridge**（LLM4DV `2310.04535` 一作；FCCM 2025） |
+| 代表论文 | LLM4DV: Using Large Language Models for Hardware Test Stimuli Generation（arXiv `2310.04535`，B 轨 **#532**，**一作**；共同一作与 Balint Szekely） |
+| 邮箱 | **PDF 首页单源** `zz458@cam.ac.uk`（arXiv PDF `2310.04535v2` 首页明文；2026-12-01 09:0x 复核，PDF `200` / 270,778 B / `%PDF-`；未用猜测地址） |
+| 主页 | **未找到**（本轮未取到可核个人主页；不猜域名） |
+| X 账号 | **未找到 X**（不猜 handle） |
+| 状态 | **已发信**（2026-12-01 09:06 CST，作者请教信 **#218**，**中文 268 汉字**） |
+| 备注 | 语言=**中文**(判据=姓名族属 + 英国机构)。信里问：① 覆盖率口径（行/分支/翻转/功能）与 constrained random 对比 ② 六种提示改进中贡献最大者、覆盖率回灌闭环 vs 一次性提示 ③ 小模型瓶颈是提示工程还是硬件先验数据、少量高质量设计-激励能否补上。对 designflow（激励题判分）/ harness（覆盖率驱动回路）/ posttrain（验证奖励）相关。 |
+
+### 500. Minwoo Kang
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Minwoo Kang（`语言=한국어(判据=韩文姓名族属「Minwoo Kang」+ UC Berkeley 美国机构；姓名族属优先于机构)`） |
+| 机构 | **UC Berkeley**（FVEval `2410.23299` 一作；论文工作含 NVIDIA 实习；DATE 2025） |
+| 代表论文 | FVEval: Understanding Language Model Capabilities in Formal Verification of Digital Hardware（arXiv `2410.23299`，B 轨 **#531**，**一作**；共 5 位作者含 Mingjie Liu / Haoxing Ren） |
+| 邮箱 | **PDF 首页单源** `mkang@cs.berkeley.edu`（arXiv PDF `2410.23299v1` 首页明文；2026-12-01 09:0x 复核，PDF `200` / 1,255,330 B / `%PDF-`；未用猜测地址） |
+| 主页 | **未找到**（本轮未取到可核个人主页；不猜域名） |
+| X 账号 | **未找到 X**（不猜 handle） |
+| 状态 | **已发信**（2026-12-01 09:06 CST，作者请教信 **#219**，**한국어 289 字**） |
+| 备注 | 语言=**한국어**(判据=韩文姓名族属 + 美国机构)。信里问：① NL2SVA-Machine 合成实例 vs NL2SVA-Human 专家实例的失败差异、仅用合成评能否保持排序 ② RTL 推理给全 RTL 还是只给模块接口、context 长度影响 ③ 小模型下合成数据微调 vs formal checker pass/fail 反馈。对 designflow（验证题）/ harness（形式可验证判分）/ posttrain（可验证奖励）相关。 |

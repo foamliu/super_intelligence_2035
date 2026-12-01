@@ -9046,3 +9046,63 @@
 | 与我们工作的关系 | **designflow（主 · 设计+测试题形态与判分）**：<b>动作</b>：把「**设计**」与「**测试**」当作**两个都要交**的产物，判分单列「testbench 能编译 + 仿真过」与「**testbench 是否真能抓出错误设计**」；论文点明「**testbench 过 ≠ 设计 compliant**」——同款"假通过"要在我们的 check 里显式反制（注入已知错误 DUT 看 testbench 是否 fail）。<br>**harness（次 · 双产物评测）**：<b>动作</b>：EDA agent 评测把"写测试"纳入能力轴，避免只评"写设计"。<br>**zhulong（次 · EDA 基准口径）**：<b>动作</b>：可引用其"设计 + 验证 + 真实流片"三层证据作为 benchmark 保真度参照。<br>**posttrain（次）**：<b>动作</b>：设计/测试双产物的正确性可作为可验证奖励。<br>**pretrain / vision / data**：无直接建议（显式写「无」）。<br>**「本领域权威」理由**：为数不多把 LLM EDA 基准**真的流片验证**的工作（Chip-Chat 团队的后续评测研究）。 |
 | 首次收录 | **2026-12-01**（第一百五十四轮 · 06:0x） |
 | 核验状态 | arXiv API **`200`** + `application/atom+xml`（`published` 逐字 `2024-04-23T18:55:49Z`；updated `2024-12-02T01:59:30Z`；primary `cs.AR`；`comments` 空）+ abs 页 **`200`**（41,946 B）+ OpenAlex **`200`**（45 / 2024-06-28 / `conference-paper`，查询日 2026-12-01；source IEEE LAD）+ PDF 第 1 页 **`200`**（11,748,099 B，>5MB 仅存 `/tmp`、不入 git；`%PDF-` 头 + `pdftotext` 可解析，页内 "8 representative benchmarks" / "Skywater 130nm" 已核）。条目级查重：`2405.02326` 与标题 `Evaluating LLMs for Hardware Design and Test` 在 `PAPERS.md` **0 命中**（作者已在 `AUTHORS.md` 经 Chip-Chat 建档）。 |
+
+## 531. FVEval: Understanding Language Model Capabilities in Formal Verification of Digital Hardware
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | FVEval: Understanding Language Model Capabilities in Formal Verification of Digital Hardware |
+| 作者（前 3） | Minwoo Kang · Mingjie Liu · Ghaith Bany Hamad（abs `citation_author` 逐字核；共 **5** 位，另 Syed Suhaib / Haoxing Ren；机构 = UC Berkeley / NVIDIA） |
+| 年份 | **2024**（arXiv API `published` 逐字 `2024-10-15T21:48:57Z`；updated 同；arXiv 预印本） |
+| 会议 / 期刊 | **DATE 2025**（arXiv `comments` 空；OpenAlex `type=conference-paper` / source Design, Automation, and Test in Europe / publication_date 2025-03-31） |
+| 被引数 | **48**（OpenAlex `10.48550/arxiv.2410.23299`，查询日 **2026-12-01**，`type=conference-paper`；`<500` 按「本领域权威 / LLM-for-EDA（形式验证基准）」收） |
+| arXiv / DOI | <https://arxiv.org/abs/2410.23299> ｜ `10.48550/arXiv.2410.23299` |
+| 一句话贡献 | 提出**首个面向数字硬件形式验证（FV）的综合基准与评测框架 FVEval**：三个子任务覆盖不同能力层级——由自然语言描述生成 **SystemVerilog 断言（SVA）**（NL2SVA-Human）、可扩展的**合成** SVA 实例（NL2SVA-Machine）、以及**直接读 RTL 推理并建议断言**；同时给出**专家撰写**与**可扩展合成**两类测试实例，并横评闭源/开源 LLM 在 FV 任务上的位置与短板（摘要口径，作者自报；代码 `github.com/NVlabs/FVEval`）。 |
+| 与我们工作的关系 | **designflow（主 · 验证题形态与判分）**：<b>动作</b>：把「**自然语言→SVA**」与「**只给 RTL→建议断言**」做成两类独立题型，并用**专家实例 + 合成实例双轨**扩充题量；<b>判据</b>：合成题必须与专家题分开统计，若模型在合成题上排名与专家题不一致，说明合成分布不能单独当能力证据。<br>**harness（次 · 形式属性可验证判分）**：<b>动作</b>：断言题用 **formal checker / 仿真**给 pass/fail，而不是文本相似度；单列「语法可编译」「形式可证」两层。<br>**posttrain（次 · 可验证奖励）**：<b>动作</b>：把「生成断言→形式工具验证→失败重试」的轨迹做 SFT / RLVR 数据，奖励 = 断言是否被形式工具接受。<br>**vision / pretrain / data / zhulong**：无直接建议（显式写「无」）。<br>**「本领域权威」理由**：FVEval 是「LLM × 形式验证」少见的系统化基准，把 SVA 生成与 RTL 推理纳入统一评测。 |
+| 首次收录 | **2026-12-01**（第一百五十五轮 · 09:0x） |
+| 核验状态 | arXiv API **`200`** + `application/atom+xml`（`published` 逐字 `2024-10-15T21:48:57Z`；updated 同；primary `cs.AR`；`comments` 空）+ abs 页 **`200`**（43,502 B）+ OpenAlex **`200`**（48 / 2025-03-31 / `conference-paper`，查询日 2026-12-01；source DATE）+ PDF 首页 **`200`**（1,255,330 B，`%PDF-` 头 + `pdftotext` 可解析，首页 `NL2SVA-Human` / `NL2SVA-Machine` / `ExpertWritten` 已核）。条目级查重：`2410.23299` 与标题 `FVEval` 在 `PAPERS.md` **0 命中**。 |
+
+## 532. LLM4DV: Using Large Language Models for Hardware Test Stimuli Generation
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | LLM4DV: Using Large Language Models for Hardware Test Stimuli Generation |
+| 作者（前 3） | Zixi Zhang · Balint Szekely · Pedro Gimenes（abs `citation_author` 逐字核；共 **8** 位，另 Greg Chadwick / Hugo McNally / Jianyi Cheng / Robert Mullins / Yiren Zhao；机构 = University of Cambridge / Imperial College London / lowRISC / University of Edinburgh） |
+| 年份 | **2023**（arXiv API `published` 逐字 `2023-10-06T19:02:04Z`；updated `2025-03-25T16:32:46Z`；arXiv 预印本） |
+| 会议 / 期刊 | **FCCM 2025**（arXiv `comments` 空；OpenAlex `type=conference-paper` / source IEEE International Symposium on Field-Programmable Custom Computing Machines (FCCM) / publication_date 2025-05-04） |
+| 被引数 | **76**（OpenAlex `10.48550/arxiv.2310.04535`，查询日 **2026-12-01**，`type=conference-paper`；`<500` 按「本领域权威 / LLM-for-EDA（验证激励生成）」收） |
+| arXiv / DOI | <https://arxiv.org/abs/2310.04535> ｜ `10.48550/arXiv.2310.04535` |
+| 一句话贡献 | 提出开源评测框架 **LLM4DV**，把 LLM 用于**硬件验证中最耗人力的测试激励（test stimuli）生成**：在 **8 个硬件设计**上横评 **6 个 LLM × 6 种提示改进**，并据摘要指出硬件 DV 通常占开发时间 **60%–70%**，而 LLM 在 DV（相对设计生成）上仍被低估/少研究（摘要口径，作者自报）。 |
+| 与我们工作的关系 | **designflow（主 · 验证题的激励与判分）**：<b>动作</b>：把「**生成测试激励**」做成与「写设计」并列的题型，判分看激励能否触发目标覆盖/暴露注入错误，而非文本相似；<b>判据</b>：激励题必须同时报「覆盖率提升」与「抓错率」，只报其中一项都可能被"形状对、语义错"的激励骗过。<br>**harness（次 · 覆盖率驱动的 agent 回路）**：<b>动作</b>：把仿真覆盖率作为**可观测反馈**回灌给 agent，形成"生成激励→仿真→看覆盖缺口→再生成"的闭环；<b>判据</b>：对比一次性提示与闭环回灌的覆盖增量。<br>**posttrain（次 · 验证奖励）**：<b>动作</b>：把「激励是否提高覆盖/抓到错误」做可验证奖励。<br>**vision / pretrain / data / zhulong**：无直接建议（显式写「无」）。<br>**「本领域权威」理由**：较早系统研究「LLM 做硬件验证激励生成」的工作，覆盖多模型多提示的系统横评。 |
+| 首次收录 | **2026-12-01**（第一百五十五轮 · 09:0x） |
+| 核验状态 | arXiv API **`200`** + `application/atom+xml`（`published` 逐字 `2023-10-06T19:02:04Z`；updated `2025-03-25T16:32:46Z`；primary `cs.LG`；`comments` 空）+ abs 页 **`200`**（43,196 B）+ OpenAlex **`200`**（76 / 2025-05-04 / `conference-paper`，查询日 2026-12-01；source FCCM）+ PDF 首页 **`200`**（270,778 B，`%PDF-` 头 + `pdftotext` 可解析，首页 `six different LLMs` / `eight hardware designs` / `60%-70%` 已核）。条目级查重：`2310.04535` 与标题 `LLM4DV` 在 `PAPERS.md` **0 命中**。 |
+
+## 533. VerilogCoder: Autonomous Verilog Coding Agents with Graph-based Planning and Abstract Syntax Tree (AST)-based Waveform Tracing Tool
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | VerilogCoder: Autonomous Verilog Coding Agents with Graph-based Planning and Abstract Syntax Tree (AST)-based Waveform Tracing Tool |
+| 作者（前 3） | Chia-Tung Ho · Haoxing Ren · Brucek Khailany（abs `citation_author` 逐字核；共 **3** 位；机构 = NVIDIA Research） |
+| 年份 | **2024**（arXiv API `published` 逐字 `2024-08-15T20:06:06Z`；updated `2025-03-05T06:23:52Z`；AAAI 2025） |
+| 会议 / 期刊 | **AAAI 2025**（abs `comments` 逐字 `main paper 7 pages, reference 1 page, it is the version that accepted by AAAI 2025`；OpenAlex `type=conference-paper` / source Proceedings of the AAAI Conference on Artificial Intelligence / publication_date 2025-04-11） |
+| 被引数 | **202**（OpenAlex `10.48550/arxiv.2408.08927`，查询日 **2026-12-01**，`type=conference-paper`；`<500` 按「本领域权威 / LLM-for-EDA（Verilog agent）」收） |
+| arXiv / DOI | <https://arxiv.org/abs/2408.08927> ｜ `10.48550/arXiv.2408.08927` |
+| 一句话贡献 | 提出多智能体 **VerilogCoder**：用 **Task and Circuit Relation Graph（TCRG）** 任务规划器构造分步计划，并集成**基于抽象语法树（AST）的波形追踪工具**，配合语法检查器与仿真器自主写 Verilog、修语法与功能错误；据摘要，生成 **94.2%** 语法与功能均正确的 Verilog，在 **VerilogEval-Human v2** 上超 SOTA **33.9%**（摘要口径，作者自报；代码 `github.com/NVlabs/VerilogCoder`）。 |
+| 与我们工作的关系 | **designflow（主 · 波形驱动的调试题与判分）**：<b>动作</b>：把「**波形追踪定位错误**」做成 agent 必备动作——不是直接读期望输出，而是从仿真波形里找「哪个信号在哪个周期与期望不符」；<b>判据</b>：这类题必须保留**看图/看波形**形态，禁止改成读 `.rep`/CSV 数值表（否则题被降级）。<br>**harness（次 · 工具链与自修复回路）**：<b>动作</b>：评测单列「**语法修复**」与「**功能修复**」两阶段成功率，并记录每轮工具调用；<b>判据</b>：功能修复提升若主要来自重写而非波形定位，说明 agent 没真正用上追踪工具。<br>**vision（次 · 波形/图的多模态证据）**：<b>动作</b>：AST 波形追踪→把失配信号转成结构化差别，可作为「看图找错」任务的中间证据格式。<br>**posttrain（次 · agentic 轨迹）**：<b>动作</b>：「写码→仿真→波形追踪→修」的轨迹可做 agentic SFT。<br>**pretrain / data / zhulong**：无直接建议（显式写「无」）。<br>**「本领域权威」理由**：把「AST + 波形追踪」真正接进 Verilog agent 的闭环，并在 VerilogEval-Human v2 上给出大幅提升，是 LLM-for-EDA agent 的代表工作。 |
+| 首次收录 | **2026-12-01**（第一百五十五轮 · 09:0x） |
+| 核验状态 | arXiv API **`200`** + `application/atom+xml`（`published` 逐字 `2024-08-15T20:06:06Z`；updated `2025-03-05T06:23:52Z`；primary `cs.AI`；`comments` 逐字 `main paper 7 pages, reference 1 page, it is the version that accepted by AAAI 2025`）+ abs 页 **`200`**（41,765 B）+ OpenAlex **`200`**（202 / 2025-04-11 / `conference-paper`，查询日 2026-12-01；source AAAI）+ PDF 首页 **`200`**（747,744 B，`%PDF-` 头 + `pdftotext` 可解析，首页 `94.2%` / `33.9%` / `AST` 已核）。条目级查重：`2408.08927` 与标题 `VerilogCoder` 在 `PAPERS.md` **0 命中**。 |
+
+## 534. MG-Verilog: Multi-grained Dataset Towards Enhanced LLM-assisted Verilog Generation
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | MG-Verilog: Multi-grained Dataset Towards Enhanced LLM-assisted Verilog Generation |
+| 作者（前 3） | Yongan Zhang · Zhongzhi Yu · Yonggan Fu（abs `citation_author` 逐字核；共 **5** 位，另 Cheng Wan / Yingyan Celine Lin；机构 = Georgia Institute of Technology） |
+| 年份 | **2024**（arXiv API `published` 逐字 `2024-07-02T03:21:24Z`；updated `2024-07-03T15:15:20Z`） |
+| 会议 / 期刊 | **IEEE LLM Aided Design Workshop（LAD）2024**（abs `comments` 逐字 `Accepted in ISLAD 2024`；OpenAlex `type=conference-paper` / source IEEE LLM Aided Design Workshop (LAD) / publication_date 2024-06-28） |
+| 被引数 | **108**（OpenAlex `10.48550/arxiv.2407.01910`，查询日 **2026-12-01**，`type=conference-paper`；`<500` 按「本领域权威 / LLM-for-EDA（数据集）」收） |
+| arXiv / DOI | <https://arxiv.org/abs/2407.01910> ｜ `10.48550/arXiv.2407.01910` |
+| 一句话贡献 | 先提出**高质量硬件数据集的判据**，再据此构建 **Multi-Grained-Verilog（MG-Verilog）**：同一设计配**多种详细程度**的自然语言描述与对应代码，并提供开源数据基础设施；进一步给出**均衡微调（balanced fine-tuning）**方案，利用不同粒度的描述提升 LLM 的 Verilog 生成能力（摘要口径，作者自报）。 |
+| 与我们工作的关系 | **data（主 · 领域语料构建）**：<b>动作</b>：Verilog 数据按「描述粒度（模块/信号/周期级）× 代码」配对，构造不同难度的指令数据；<b>判据</b>：训练时按粒度分层，评估时分别看易/难粒度上的通过率，避免只在简单描述上刷分。<br>**posttrain（次 · 领域 SFT）**：<b>动作</b>：均衡采样不同粒度描述做 SFT，比较「只给粗描述」与「混合粒度」的泛化差。<br>**designflow（次 · 题面粒度）**：<b>动作</b>：造题时显式标注描述粒度，作为难度分层轴；<b>判据</b>：同一电路不同粒度算不同难度，不可混入同一通过率。<br>**pretrain（次 · 领域继续预训练语料）**：<b>动作</b>：可作为 EDA 退火语料的一部分（注意许可与去污染）。<br>**vision / harness / zhulong**：无直接建议（显式写「无」）。<br>**「本领域权威」理由**：MG-Verilog 是「多粒度描述 + 代码」的 Verilog 数据集代表，强调数据粒度对 LLM 生成的影响。 |
+| 首次收录 | **2026-12-01**（第一百五十五轮 · 09:0x） |
+| 核验状态 | arXiv API **`200`** + `application/atom+xml`（`published` 逐字 `2024-07-02T03:21:24Z`；updated `2024-07-03T15:15:20Z`；primary `cs.LG`；`comments` 逐字 `Accepted in ISLAD 2024`）+ abs 页 **`200`**（44,067 B）+ OpenAlex **`200`**（108 / 2024-06-28 / `conference-paper`，查询日 2026-12-01；source IEEE LAD）+ PDF 首页 **`200`**（272,912 B，`%PDF-` 头 + `pdftotext` 可解析，首页 `Multi-Grained-Verilog` / `balanced fine-tuning` 已核）。条目级查重：`2407.01910` 与标题 `MG-Verilog` 在 `PAPERS.md` **0 命中**。 |
