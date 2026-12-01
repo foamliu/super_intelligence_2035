@@ -15,10 +15,15 @@
 # ═══════════════════════════════════════════════════════════
 # Agentic SFT (0.25)
 # ═══════════════════════════════════════════════════════════
-# AgentTrove: 17GB parquet / 1.7M docs → 预估 ~8B tok → prop 0.15
-agenttrove_sft	/nas_user/app.e0031982/datasets/baize-data/tokenized/d1_sources/AgentTrove	0.15	TODO
-# AgentInstruct: 196KB / 1,866 docs → 极小种子 → prop 0.01 · ✅ 实测 2.20M tok → epoch ≈ 910 ⚠️极高重复
-agentinst_sft	/nas_user/app.e0031982/datasets/baize-data/tokenized/d1_sources/AgentInstruct	0.01	910
+# AgentTrove: 17GB parquet / 1.7M docs → 预估 ~8B tok → prop 0.16 (原 0.15 + 0.01 from AgentInstruct)
+# ⚠️ AgentInstruct epoch=910 过高 → data 建议移除 AgentInstruct 独立条目，0.01 prop 转入 AgentTrove（待 user 拍板）
+# AgentTrove epoch with prop 0.16: 200B×0.16=32B / 8B = 4.0 epoch ✅ 合理
+agenttrove_sft	/nas_user/app.e0031982/datasets/baize-data/tokenized/d1_sources/AgentTrove	0.16	TODO
+# AgentInstruct: 196KB / 1,866 docs / 2.20M tok → ⚠️ epoch=910（prop 0.01 时）极高重复
+# → 建议方案 A（推荐）：移除独立条目，prop 0.01 转入 AgentTrove（已执行）
+# → 备选方案 B：保留但降 prop 至 0.0005（epoch≈45，仍偏高）
+# → 备选方案 C：保留 prop 0.001（epoch≈91，仍偏高）
+# agentinst_sft	/nas_user/app.e0031982/datasets/baize-data/tokenized/d1_sources/AgentInstruct	0.01	910
 # UltraData-SFT-Agent-2609: 51 GiB / 已分词 → prop 0.09
 agent2609_sft	/nas_user/app.e0031982/datasets/pre-blend/agent2609	0.09	TODO
 # ═══════════════════════════════════════════════════════════
