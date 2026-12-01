@@ -1,18 +1,18 @@
 WAITING: 0
 
-## 进度快照（#3865 · 2026-12-01 23:31）
+## 进度快照（#3866 · 2026-12-01 23:38）
 
-**S2 训练健康**：✅ MONITORING (⚠️ step avg10=7.448s ABOVE 7.4s gate but IMPROVING (-286ms from #3864 7.734s) — cause: 8 harness docker containers on .29 (pytest SWE-bench eval, switched from matplotlib), NOT pretrain eval; autoqueue IDLE; 0NaN/0skip; loss~1.499 stable; training NOT crashed, iter advancing normally; pretrain read-only per 11-28 exception)
-- iter=387340/700000 (55.3%) | latest ckpt=iter_0386000 (saved 20:44) | next=388k (ETA ~01:00 Dec 2, ~660 steps × ~7.4s ≈ 1.4h)
-- step avg10=7448ms (last 10: 7401/7720/7719/7161/7325/7329/7666/7342/7442/7377ms; range 7161-7720ms; 0 spikes>7.8s; last-5 avg=7430ms=7.430s marginally above gate) | loss avg10≈1.499 (stable 1.488-1.515) | 0NaN/0skip ✅ (37340+ clean since S2 start)
-- GPU .29: 8/8 94-100% util ~74GB/81GB 55-62°C ✅ | LR=1e-3 (S2 stable) | grad norm 0.075-0.098 (last 10; one spike 0.363@387320; loss-scale=1.0)
-- 系统内存 .29: 879G used/968G avail | swap 7/7G full si/so=0 (vmstat confirmed) | load 36.16/37.73/36.24 | docker: **8 containers** (sweb.eval.pytest-dev__pytest-* harness SWE-bench eval)
-- **⚠️ Step time 趋势**：avg10=7.448s 从 #3864 的 7.734s 下降 -286ms，接近 gate。docker 容器从 matplotlib 切换为 pytest（仍 harness SWE-bench eval，仍 8 个）。autoqueue IDLE。pretrain 只读监控（11-28 例外令）。若持续 >7.4s 记 `⚠️ 待运维处理`。
+**S2 训练健康**：✅ MONITORING (⚠️ step avg10=7.494s ABOVE 7.4s gate, +46ms from #3865 7.448s — fluctuating in 7.4-7.5s band, NOT worsening; cause: 8 harness docker containers on .29 (sympy+sphinx SWE-bench eval run3 opencode, new containers spinning up), NOT pretrain eval; autoqueue IDLE; 0NaN/0skip; loss~1.502 stable; training NOT crashed, iter advancing normally; pretrain read-only per 11-28 exception)
+- iter=387390/700000 (55.3%) | latest ckpt=iter_0386000 (saved 20:44) | next=388k (ETA ~01:00 Dec 2, ~610 steps × ~7.5s ≈ 1.3h)
+- step avg10=7494ms (last 10: 7329/7666/7342/7442/7377/7237/7229/7623/7944/7748ms; range 7229-7944ms; 1 spike>7.8s (7944@387380); last-5 avg=7556ms=7.556s slightly above avg10) | loss avg10≈1.502 (stable 1.488-1.515) | 0NaN/0skip ✅ (37390+ clean since S2 start)
+- GPU .29: 8/8 97-100% util ~74GB/81GB 50-61°C ✅ | LR=1e-3 (S2 stable) | grad norm 0.075-0.089 (last 10; spikes 0.363@387320/0.201@387350; loss-scale=1.0)
+- 系统内存 .29: 879G used/968G avail | swap 8/8G full si/so=0 (vmstat confirmed) | load 31.45/47.17/46.55 (1/5/15min, 1-min dropping) | docker: **8 containers** (sweb.eval.sympy__sympy-* + sphinx SWE-bench eval run3 opencode, new ones spinning up continuously)
+- **⚠️ Step time 趋势**：avg10=7.494s 在 7.4-7.5s 波段震荡（#3864=7.734→#3865=7.448→#3866=7.494）。harness docker 容器持续运行（sympy/sphinx SWE-bench eval，新容器不断 spin up）。autoqueue IDLE。pretrain 只读监控（11-28 例外令）。若持续 >7.4s 记 `⚠️ 待运维处理`。
 
 **L1 评测**：380k DONE ✅ harness_avg=58.38% (arc_c=36/arc_e=60/boolq=67/hellaswag=53/obqa=37/piqa=77/sciq=80/wgr=57)
 - 报告 report_pretrain_llamacpp_scaling_zh.html 已刷新 (Dec 1 15:24, 62/62 ckpts)
-- autoqueue PID=1952828 alive (uptime 256570s≈2.97d), idle (no llama-server running; polling every 300s)
-- **eval_next=390k** (ETA ~05:00 Dec 2, ~2660 steps × ~7.4s ≈ 5.5h from now)
+- autoqueue PID=1952828 alive (uptime 257050s≈2.98d), idle (no llama-server running; polling every 300s)
+- **eval_next=390k** (ETA ~05:00 Dec 2, ~2610 steps × ~7.5s ≈ 5.4h from now)
 
 **待决策（非阻塞）**：
 - LR Schedule 修正讨论：pretrain 已答复 (#3825)，等用户拍板
@@ -21,7 +21,7 @@ WAITING: 0
 
 **Research 日报 12-01**：已审阅更新版(21:11, #3837)，pretrain 建议均非当前 S2 阶段可执行项（架构选型 PKM/MoE 已固定、MG-Verilog 属 post-train、词表 n-gram 不可改），记录备查。
 
-**当前动作**：只读监控巡检（S2 训练推进正常 iter=387340；⚠️ step avg10=7.448s 超 gate 但改善中(-286ms) — 根因=8 harness docker 容器 pytest SWE-bench eval 持续致 NFS I/O 争用（非 pretrain eval，autoqueue idle）；0NaN/0skip；loss~1.499 稳定；.29 GPU 8×94-100% 55-62°C；.29 内存 968G avail si/so=0；autoqueue idle eval_next=390k；pretrain 不干预，持续监控）
+**当前动作**：只读监控巡检（S2 训练推进正常 iter=387390；⚠️ step avg10=7.494s 超 gate 在 7.4-7.5s 波段震荡 — 根因=8 harness docker 容器 sympy/sphinx SWE-bench eval run3 持续致 NFS I/O 争用（非 pretrain eval，autoqueue idle）；0NaN/0skip；loss~1.502 稳定；.29 GPU 8×97-100% 50-61°C；.29 内存 968G avail si/so=0；autoqueue idle eval_next=390k；pretrain 不干预，持续监控）
 **下一步**：388k ckpt 落盘(~01:00 Dec 2)→继续监控；390k ckpt 落盘(~05:00 Dec 2)→autoqueue 自动评 L1；观察 harness docker 容器退出后 step time 是否回落至 <7.4s
 ---
 >
