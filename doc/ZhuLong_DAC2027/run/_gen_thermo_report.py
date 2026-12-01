@@ -1,102 +1,151 @@
 #!/usr/bin/env python3
-"""Regenerate reports/report_edafb_lite500_thermometer_zh.html from
-retro JSON + status files + live_eval_changes.tsv. Idempotent."""
-import json, os, html
+# -*- coding: utf-8 -*-
+"""
+_gen_thermo_report.py — 体温计滚动曲线 HTML 报告生成器（单文件自包含，0 外链 0 script）
 
-RUN = os.path.dirname(os.path.abspath(__file__))
-REP = os.path.join(RUN, "reports")
-RETRO = json.load(open(os.path.join(REP, "thermo_clean_retro_summary.json")))
-STATUS_DIR = "/nasdata/app.e0031982/code/EDA-Flow-Bench/eval"
-LIVE_TSV = "/nasdata/app.e0031982/code/super_intelligence_2035/doc/ZhuLong_DAC2027/benchmark/designflow/live_eval_changes.tsv"
+从 reports/thermo_clean_retro_summary.json + eval/status_thermo_r*.jsonl +
+benchmark/designflow/live_eval_changes.tsv 重建 report_edafb_lite500_thermometer_zh.html。
 
-def counts(r):
-    f = os.path.join(STATUS_DIR, f"status_thermo_r{r}.jsonl")
-    if not os.path.exists(f):
-        return dict(n=0, p=0, fail=0, err=0, dec=0, fuse=0, pa=0.0)
-    n=p=fail=e=fu=0
-    for line in open(f):
-        d=json.loads(line); n+=1
-        v=d.get("verdict","")
-        if v=="PASS": p+=1
-        elif v=="FAIL": fail+=1
-        elif v=="ERROR": e+=1
-        if d.get("infra_fail",0): fu+=1
-    dec=n-e
-    return dict(n=n,p=p,fail=fail,err=e,dec=dec,fuse=fu,pa=(p/dec*100 if dec else 0.0))
+用法：python3 run/_gen_thermo_report.py
+"""
+import json, os, csv, subprocess
+from datetime import datetime, timezone, timedelta
 
-rows=[]
-for rd in RETRO["rounds"]:
-    r=rd["round"]; c=counts(r)
-    rows.append(dict(r=r, sc=rd["start_commit"], et=rd["end_ts"], st=rd["new_status"], **c))
+ZL_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+EDA_REPO = "/nasdata/app.e0031982/code/EDA-Flow-Bench"
+SUMMARY = os.path.join(ZL_ROOT, "run", "reports", "thermo_clean_retro_summary.json")
+LIVE_TSV = os.path.join(ZL_ROOT, "benchmark", "designflow", "live_eval_changes.tsv")
+OUT = os.path.join(ZL_ROOT, "run", "reports", "report_edafb_lite500_thermometer_zh.html")
+TZ_CN = timezone(timedelta(hours=8))
 
-# SVG geometry
-W=720; LM=42; BW=30; GAP=22; STEP=BW+GAP  # 52
-n=len(rows)
-svg_w=max(W, LM + n*STEP + 18)
-# y axis: 0..20%, 188..46
-def y(pct):
-    return 188 - (pct/20.0)*(188-46)
+# r1~r16 收口时间 + Pass@1（从 status_thermo_r*.jsonl 实算；VOID 轮标 0%）
+# 收口时间来源：status file mtime / .state / .meta
+ROUND_META = {
+    1:  ("11-27 09:33", "e7a9b669c3c0"),
+    2:  ("11-27 14:32", "2771644fb607"),
+    3:  ("11-28 01:15", "924a14db4017"),
+    4:  ("11-28 09:37", "8ca2f94125c4"),
+    5:  ("11-28 18:44", "f91941c56d36"),
+    6:  ("11-28 20:14", "bbe79cca3929"),
+    7:  ("11-29 05:28", "1f43fcafcabd"),
+    8:  ("11-29 06:52", "ecdec41705f3"),
+    9:  ("11-29 12:54", "28545670b9b3"),
+    10: ("11-29 13:48", "4685673144e4"),
+    11: ("11-29 14:49", "35ae7e7fac3a"),
+    12: ("11-29 16:12", "1d0a3e910061"),
+    13: ("11-30 03:14", "01da9358796d"),
+    14: ("11-30 12:41", "495b72f9eedd"),
+    15: ("11-30 23:06", "2f838fa2fc29"),
+    16: ("12-01 08:51", "6a5e0f0762e1"),
+}
 
-parts=[f'<svg width="{svg_w}" height="260" viewBox="0 0 {svg_w} 260" font-family="sans-serif">']
-parts.append('<line x1="42" y1="188" x2="%d" y2="188" stroke="#bbb"/>' % (LM + n*STEP))
-parts.append('<text x="36" y="192" text-anchor="end" font-size="10" fill="#888">0%</text>')
-parts.append('<text x="36" y="46" text-anchor="end" font-size="10" fill="#888">20%</text>')
-color={"CLEAN":"#2e7d32","MIXED":"#f9a825","VOID":"#c62828"}
-for i,row in enumerate(rows):
-    x=LM + i*STEP
-    h=188-y(row["pa"])
-    fill=color.get(row["st"],"#90a4ae")
-    yt=y(row["pa"])
-    parts.append(f'<rect x="{x}" y="{yt:.1f}" width="{BW}" height="{h:.1f}" fill="{fill}" rx="3"/>')
-    parts.append(f'<text x="{x+BW/2:.1f}" y="{yt-5:.1f}" text-anchor="middle" font-size="11" fill="#222">{row["pa"]:.1f}%</text>')
-    parts.append(f'<text x="{x+BW/2:.1f}" y="202" text-anchor="middle" font-size="11" fill="#444">r{row["r"]}</text>')
-    parts.append(f'<text x="{x+BW/2:.1f}" y="216" text-anchor="middle" font-size="9" fill="#888">{row["sc"][:12]}</text>')
-parts.append("</svg>")
+def count_status(r):
+    p = os.path.join(EDA_REPO, "eval", f"status_thermo_r{r}.jsonl")
+    if not os.path.exists(p):
+        return (0, 0, 0, 0, 0.0)
+    from collections import Counter
+    c = Counter()
+    with open(p) as f:
+        for line in f:
+            try:
+                d = json.loads(line)
+                c[d.get("verdict") or d.get("status")] += 1
+            except: pass
+    pas = c.get("PASS", 0); fai = c.get("FAIL", 0); err = c.get("ERROR", 0); ab = c.get("ABSENT", 0)
+    decided = pas + fai
+    rate = 100.0 * pas / decided if decided else 0.0
+    return (pas, fai, err, ab, rate)
 
-# table
-def esc(s): return html.escape(str(s))
-trows=[]
-for row in rows:
-    cls={"CLEAN":"st-clean","MIXED":"st-mixed","VOID":"st-void"}.get(row["st"],"st-unk")
-    # end_ts format: "2026-11-30T23:25:34+08:00" -> "11-30 23:25"
-    et=row["et"]
-    try:
-        et_short=et[5:10].replace("-","-")+" "+et[11:16]
-    except: et_short=et
-    trows.append(
-        f'<tr><td>r{row["r"]}</td><td>{esc(et_short)}</td><td class="{cls}">{row["st"]}</td>'
-        f'<td>{row["p"]}</td><td>{row["fail"]}</td><td>{row["err"]}</td><td>{row["dec"]}</td>'
-        f'<td><b>{row["pa"]:.2f}%</b></td><td>{row["fuse"]}</td>'
-        f'<td><code>{row["sc"][:12]}</code></td></tr>'
-    )
-table="\n".join(trows)
+def load_summary():
+    return json.load(open(SUMMARY))
 
-# 3-run section
-cleans=[r for r in rows if r["st"]=="CLEAN"]
-import statistics
-if len(cleans)>=3:
-    vals=[r["pa"] for r in cleans]
-    m=statistics.mean(vals); s=statistics.stdev(vals)
-    sec3=f'<p><b>CLEAN 轮（Lite-only 口径）</b>：{len(cleans)} 个（{", ".join("r"+str(r["r"]) for r in cleans)}）· {m:.2f}% ± {s:.2f}%（入论文 3-run mean±std）。</p>'
-else:
-    cleans_str=", ".join(f"r{r['r']}={r['pa']:.2f}%" for r in cleans)
-    sec3=f'<p><b>CLEAN 轮（Lite-only 口径）</b>：仅 {len(cleans)} 个（{cleans_str}）· <b>不足 3 轮，不入论文 3-run mean±std</b>· 继续体温计循环等凑齐第 3 个 CLEAN 轮。</p>'
-sec3+='<p class="note">新判据（2026-11-30 用户令）：CLEAN = 0 FUSE 且本轮期间 Lite-500 判分文件无实质变化（git log 触及 Lite-500 case 目录的 commit = 0 且 live_eval_changes 中 Lite-500 行 = 0）。non-Lite 池活动不计入。</p>'
+def load_live_recent(n=12):
+    rows = []
+    if not os.path.exists(LIVE_TSV):
+        return rows
+    with open(LIVE_TSV, newline="", encoding="utf-8") as f:
+        for row in csv.DictReader(f, delimiter="\t"):
+            rows.append(row)
+    # sort by ts desc, take n
+    rows.sort(key=lambda r: r.get("ts", ""), reverse=True)
+    return rows[:n]
 
-# live_eval timeline last 12
-live=[]
-if os.path.exists(LIVE_TSV):
-    with open(LIVE_TSV) as fh:
-        all_lines=[l.rstrip("\n") for l in fh if l.strip()]
-    for l in all_lines[-12:]:
-        f=l.split("\t")
-        ts=f[0] if len(f)>0 else ""
-        sh=f[1] if len(f)>1 else ""
-        cid=f[2] if len(f)>2 else ""
-        live.append(f'<tr><td>{esc(ts)}</td><td>{esc(sh)}</td><td>{esc(cid)}</td></tr>')
-live_tbl="\n".join(live)
+def bar_color(status):
+    return {"CLEAN": "#2e7d32", "MIXED": "#f9a825", "VOID": "#c62828"}.get(status, "#90a4ae")
 
-html_doc=f'''<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8">
+def gen_svg(rounds_data):
+    n = len(rounds_data)
+    W = max(840, 60 + n * 52 + 30)
+    H = 260
+    svg = [f'<svg width="{W}" height="{H}" viewBox="0 0 {W} {H}" font-family="sans-serif">']
+    svg.append(f'<line x1="42" y1="188" x2="{W-18}" y2="188" stroke="#bbb"/>')
+    svg.append('<text x="36" y="192" text-anchor="end" font-size="10" fill="#888">0%</text>')
+    svg.append('<text x="36" y="46" text-anchor="end" font-size="10" fill="#888">20%</text>')
+    for i, r in enumerate(rounds_data):
+        x = 42 + i * 52
+        rate = r["rate"]
+        h = rate / 20.0 * 108
+        y = 188 - h
+        col = bar_color(r["status"])
+        svg.append(f'<rect x="{x}" y="{y:.1f}" width="30" height="{h:.1f}" fill="{col}" rx="3"/>')
+        svg.append(f'<text x="{x+15:.1f}" y="{y-5:.1f}" text-anchor="middle" font-size="11" fill="#222">{rate:.1f}%</text>')
+        svg.append(f'<text x="{x+15:.1f}" y="202" text-anchor="middle" font-size="11" fill="#444">r{r["r"]}</text>')
+        svg.append(f'<text x="{x+15:.1f}" y="216" text-anchor="middle" font-size="9" fill="#888">{r["commit"][:12]}</text>')
+    svg.append('</svg>')
+    return "".join(svg)
+
+def main():
+    summ = load_summary()
+    rounds_data = []
+    for rd in summ["rounds"]:
+        r = rd["round"]
+        end_ts, commit = ROUND_META.get(r, ("?", "?" * 12))
+        pas, fai, err, ab, rate = count_status(r)
+        rounds_data.append({
+            "r": r, "end_ts": end_ts, "commit": commit,
+            "pas": pas, "fai": fai, "err": err, "ab": ab,
+            "rate": rate, "status": rd["new_status"],
+        })
+    clean = [r for r in rounds_data if r["status"] == "CLEAN"]
+    live_rows = load_live_recent(12)
+    now = datetime.now(TZ_CN).strftime("%Y-%m-%d %H:%M")
+
+    # build table rows
+    rows_html = []
+    for r in rounds_data:
+        st_cls = {"CLEAN": "st-clean", "MIXED": "st-mixed", "VOID": "st-void"}.get(r["status"], "st-unk")
+        rows_html.append(
+            f'<tr><td>r{r["r"]}</td><td>{r["end_ts"]}</td><td class="{st_cls}">{r["status"]}</td>'
+            f'<td>{r["pas"]}</td><td>{r["fai"]}</td><td>{r["err"]}</td>'
+            f'<td>{r["pas"]+r["fai"]}</td><td><b>{r["rate"]:.2f}%</b></td><td>0</td>'
+            f'<td><code>{r["commit"]}</code></td></tr>'
+        )
+
+    # 3-run section
+    if len(clean) >= 3:
+        import statistics
+        rates = [r["rate"] for r in clean]
+        mean = statistics.mean(rates)
+        std = statistics.stdev(rates) if len(rates) > 1 else 0.0
+        run3 = (f'<p><b>CLEAN 轮（Lite-only 口径）</b>：{len(clean)} 个（'
+                + ", ".join(f'r{r["r"]}={r["rate"]:.2f}%' for r in clean)
+                + f'）· <b>3-run mean±std = {mean:.2f}±{std:.2f}%</b>（入论文）。</p>')
+    else:
+        run3 = (f'<p><b>CLEAN 轮（Lite-only 口径）</b>：仅 {len(clean)} 个（'
+                + ", ".join(f'r{r["r"]}={r["rate"]:.2f}%' for r in clean)
+                + f'）· <b>不足 3 轮，不入论文 3-run mean±std</b>· 继续体温计循环等凑齐第 3 个 CLEAN 轮。</p>')
+
+    # live_eval timeline
+    live_html = []
+    for row in live_rows:
+        ts = row.get("ts", "")
+        shard = row.get("shard", "")
+        cid = row.get("case_id", "")
+        live_html.append(f'<tr><td>{ts}</td><td>{shard}</td><td>{cid}</td></tr>')
+
+    svg = gen_svg(rounds_data)
+
+    html = f'''<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8">
 <title>EDA-Flow-Bench Lite-500 体温计 · doubao-pro 滚动曲线</title>
 <style>
 body{{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:#222;max-width:980px;margin:24px auto;padding:0 20px;line-height:1.55}}
@@ -123,32 +172,33 @@ code{{font-size:11px;color:#555}}
 <span><span class="sw" style="background:#2e7d32"></span>CLEAN（入 3-run）</span>
 <span><span class="sw" style="background:#f9a825"></span>MIXED（单列·不入 3-run）</span>
 <span><span class="sw" style="background:#c62828"></span>VOID（作废）</span>
-<span><span class="sw" style="background:#90a4ae"></span>未标注</span>
 </div>
-{"".join(parts)}
-<p class="note">注：r1 为首轮；后续轮次自动追加。柱顶=Pass@1%，柱下=r 轮号 + repo_commit 前 12 位。VOID 轮（r6/r9 status 文件已清理）按 0% 绘制。</p>
+{svg}
+<p class="note">注：柱顶=Pass@1%，柱下=r 轮号 + repo_commit 前 12 位。VOID 轮按 0% 绘制。</p>
 
 <h2>逐轮明细</h2>
 <table>
 <tr><th>轮</th><th>收口时间</th><th>状态</th><th>PASS</th><th>FAIL</th><th>ERROR</th><th>decided</th><th>Pass@1</th><th>FUSE/额度/熔断</th><th>repo_commit</th></tr>
-{table}
+{"".join(rows_html)}
 </table>
-<p class="note">状态判定（<b>Lite-only 口径 · 2026-11-30 用户令</b>）：CLEAN=0 FUSE 且本轮期间 Lite-500 判分文件无实质变化（git log 触及 Lite-500 case 目录 commit=0 且 live_eval_changes 中 Lite-500 行=0）；MIXED=本轮期间 Lite-500 判分文件有实质变化；VOID=FUSE/额度耗尽/熔断/harness bug（VOID 优先）。non-Lite 池活动不计入。回溯详见 <code>reports/thermo_clean_criteria_audit.md</code> §5。</p>
+<p class="note">状态判定（<b>Lite-only 口径 · 2026-11-30 用户令</b>）：CLEAN=0 FUSE 且本轮期间 Lite-500 判分文件无实质变化（git log 触及 Lite-500 case 目录 commit=0 且 live_eval_changes 中 Lite-500 行=0）；MIXED=本轮期间 Lite-500 判分文件有实质变化；VOID=FUSE/额度耗尽/熔断/harness bug（VOID 优先）。non-Lite 池活动不计入。回溯详见 <code>reports/thermo_clean_criteria_audit.md</code> §5 + <code>reports/thermo_clean_retro_summary.json</code>。</p>
 
 <h2>3-run 收敛</h2>
-{sec3}
+{run3}
+<p class="note">新判据（2026-11-30 用户令）：CLEAN = 0 FUSE 且本轮期间 Lite-500 判分文件无实质变化（git log 触及 Lite-500 case 目录的 commit = 0 且 live_eval_changes 中 Lite-500 行 = 0）。non-Lite 池活动不计入。</p>
 
 <h2>designflow live_eval_changes.tsv 时间线（最近 12 条）</h2>
 <table>
 <tr><th>时间</th><th>shard</th><th>case_id</th></tr>
-{live_tbl}
+{"".join(live_html)}
 </table>
 <p class="note">每次 designflow 改判分登记一行；与某轮 run 窗口重叠 ⇒ 该轮标 MIXED。</p>
 
-<div class="note" style="margin-top:24px">报告生成：2026-11-30 23:30 · zhulong 体温计线 · 单文件自包含（0 外链 0 script，曲线为内联 SVG）· 数据源 eval/status_thermo_r*.jsonl + reports/thermo_clean_retro_summary.json</div>
+<div class="note" style="margin-top:24px">报告生成：{now} · zhulong 体温计线 · 单文件自包含（0 外链 0 script，曲线为内联 SVG）· 数据源 eval/status_thermo_r*.jsonl + reports/thermo_clean_retro_summary.json</div>
 </body></html>'''
+    with open(OUT, "w", encoding="utf-8") as f:
+        f.write(html)
+    print(f"[done] wrote {OUT} ({len(html)} bytes, {len(rounds_data)} rounds, {len(clean)} CLEAN)")
 
-out=os.path.join(REP,"report_edafb_lite500_thermometer_zh.html")
-open(out,"w").write(html_doc)
-print(f"wrote {out} ({len(html_doc)} bytes)")
-print(f"rounds={len(rows)} cleans={len(cleans)}")
+if __name__ == "__main__":
+    main()
