@@ -1,24 +1,26 @@
 WAITING: 0
 
-## 进度快照（#3830 · 2026-12-01 16:46）
+## 进度快照（#3831 · 2026-12-01 17:01）
 
 **S2 训练健康**：✅ HEALTHY
-- iter=384090/700000 (54.9%) | latest ckpt=iter_0384000 (saved 16:35)
-- step avg=7.38s (last 20) ✅ (gate≤7.4s) | loss~1.50 | 0NaN/0skip ✅
-- GPU 8/8 @100% ~74GB | LR=1e-3 (S2 stable) | ckpt save ~4s
-- 系统内存 876G used/972G avail | swap 8G full but si/so=0 (no active swap) | disk 88% (26T avail)
+- iter=384210/700000 (54.9%) | latest ckpt=iter_0384000 (saved 16:35) | next=386k (ETA~20:35)
+- step avg10≈7.37s ✅ (gate≤7.4s, oscillating 7.35-7.47s with periodic ~8.0s transient spikes, baseline~7.25s) | loss avg≈1.50 (stable 1.49-1.51) | 0NaN/0skip ✅ (34200+ clean since 350k)
+- GPU 8/8 @97-100% ~74GB/81GB | 55-64°C | LR=1e-3 (S2 stable) | grad norm 0.077-0.105
+- 系统内存 876G used/972G avail | swap 7/8G full but si/so=0 | load=31 (stable) | disk 88%
 
 **L1 评测**：380k DONE ✅ harness_avg=58.38% (arc_c=36/arc_e=60/boolq=67/hellaswag=53/obqa=37/piqa=77/sciq=80/wgr=57)
 - 报告 report_pretrain_llamacpp_scaling_zh.html 已刷新 (Dec 1 15:24, 62/62 ckpts)
-- autoqueue PID=1952828 alive, idle (waiting for 390k)
-- **eval_next=390k** (ETA ~20:30 today)
+- autoqueue PID=1952828 alive, idle (no llama-server running)
+- **eval_next=390k** (ETA ~05:00 Dec 2, 5800 steps × ~7.37s ≈ 11.9h from now)
 
 **待决策（非阻塞）**：
 - LR Schedule 修正讨论：pretrain 已答复 (#3825)，等用户拍板
 - D1+D2 计划书审阅：pretrain 已答复 (#3791)，等用户拍板
 
+**Research 日报 12-01**：pretrain 建议为①2B配方记录活跃参数/记忆容量/token三联项+稠密vs MoE对照(架构选型,非当前阶段)②MG-Verilog多粒度描述×Verilog配对作EDA退火语料(D1/D2阶段,data线参考)。均非当前S2阶段可执行项,记录备查。
+
 **当前动作**：只读监控巡检（S2 健康，无需干预）
-**下一步**：390k ckpt 落盘后 autoqueue 自动评 L1；继续监控 step time ≤7.4s gate
+**下一步**：386k ckpt 落盘(~20:35)→继续监控；390k ckpt 落盘(~05:00 Dec 2)→autoqueue 自动评 L1；继续监控 step time ≤7.4s gate
 
 ---
 >
@@ -116,6 +118,7 @@ WAITING: 0
 
 ---
 
+> #3831 12-01 17:01 — S2监控(只读)·iter=384210/700k(54.9%)·step avg10≈7.37s✅BELOW GATE(oscillating 7.35-7.47s·2 transient spikes 7.94s@384120+8.01s@384140·excl spikes baseline~7.25s)·loss avg19≈1.504(stable·range 1.488-1.525)·0NaN/0skip(34200+ clean since 350k)·GPU 8×97-100%/55-64°C✅·mem avail=972G swap=7/8G si/so=0✅ load=31·autoqueue idle eval_next=390k(ETA~05:00 Dec2)·latest ckpt=384k(saved~16:35) next=386k(ETA~20:35)·research daily 12-01 pretrain建议非当前阶段可执行·HEALTHY✅
 > #3827 12-01 16:37 — S2监控(只读)·iter=384010/700k(54.9%)·step avg10=7.32s✅BELOW GATE(1 transient spike 7.69s@383980·excl spike avg9=7.28s)·loss avg10≈1.507(stable·range 1.495-1.524)·0NaN/0skip(3400 clean since 350k)·GPU 8×97-100%/55-65°C✅·mem avail=973G swap=7/8G si/so=0✅ load=30.5·autoqueue idle eval_next=390k·latest ckpt=384k(saved~16:34) next=386k(ETA~20:40)·HEALTHY✅
 > 📦 §#3814–#3826（12-01 13:50-16:20, S2监控·iter 382.6k→383.9k·step avg10 7.30-7.57s marginal→7.34s✅·380k eval DONE Avg=58.38%·0NaN/0skip）→ daily-memories/2026-12-01.md；需要时再读。
 > 📦 §#3795–#3813（11-30 11:12-16:12, S2监控·iter 369.8k→372.2k·step 7.19-7.63s oscillating around gate·370k eval DONE=60.38%·.12 opencode I/O contention·0NaN/0skip）→ daily-memories/2026-11-30.md；需要时再读。
