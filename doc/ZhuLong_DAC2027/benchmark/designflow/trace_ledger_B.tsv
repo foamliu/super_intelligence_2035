@@ -1914,7 +1914,7 @@ y4kgh	zjqiao	hfeahpc505	88	spice_sim	parked	EDA-Eval-DesignFlow-CrcAlertFixGen-0
 1789005686486_og1bl.messages.json	wellesc	hfeg0plg17	220	spice_sim	parked		2026-12-01 20:36	r1646 deepread: AutoDebug project packaging+608-fanin shared-bus trace-loop debug on /proj/dbcoa non-portable tree (1472KB trace). user asks: package autodebug code+docs+sim dir, debug 608-fanin abus0_b trace loop, fix parasiticRC2 trace side-net exclusion. Deliverable=run debug flow+code fix, depends on full project+sim dirs+netlists. Sibling of wellesc AutoDebug cluster. Non-portable -> parked
 1795956381917_fw708.messages.json	thomasz	hfeg0pkn005	98	spice_sim	case	EDA-Eval-DesignFlow-FinesimIgnoreRuleProduce-001	2026-12-01 21:06	
 1795685132565_1kxta.messages.json	alexli	hfeg0plg101	105	spice_sim	case	EDA-Eval-DesignFlow-P2sMeasSigmapProduce-001	2026-12-01 21:38	
-1795763462613_h8uz4	guangmingz	hfeg0pkn004	116	characterization	claimed		2026-12-01 21:54	
+1795763462613_h8uz4	guangmingz	hfeg0pkn004	116	characterization	case	EDA-Eval-DesignFlow-VamVerilogaModelProduce-001	2026-12-01 22:19	
 1795505927605_meam7	jiashengz	hfeg0plg92	120	characterization	parked		2026-12-01 21:54	non-portable: TECHLIB/R1b5 symbol bbox Q&A, answer depends on project Aether libs not shippable to SUT sandbox (r1649 deepread)
 1795694295959_4y6lm	alexli	hfeg0pkn004	95	characterization	parked		2026-12-01 21:54	sibling of 1kxta (r1648 P2sMeasSigmapProduce-001): same DDGOA P2S project + 20-signal list, .meas methodology讲解非便携子任务 (r1649 deepread)
 1795422854231_1ic1t	shanliny	hfeg0pkn005	112	spice_sim	parked		2026-12-01 21:54	non-portable: 备份丢失恢复任务, 依赖 compara/result 文件夹内容不可携 (r1649 deepread)
