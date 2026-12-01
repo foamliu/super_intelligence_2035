@@ -2,44 +2,48 @@
 
 WAITING: 0
 
-> 🔧 **心跳 · 2026-12-02 (R1321) — iter≈390,144/700k(55.7%) · ✅ latest ckpt=iter_390000(saved 05:04) · next ckpt=iter_392000(ETA~09:14) · 10k边界(390k)→L1 eval auto-queued · GPU 8/8 @100%(.29) ✅ · step avg10=**7.50s**（omi_watcher@05:22 avg10=7498ms, low_count=0 → OMI 维持SIGSTOP）· **🟢🟢 vmstat si/so=0 zero swap I/O** · D1 分词 5/8 done + OMI SIGSTOP'd ~15.4h(29%, .bin=18GB frozen since Dec1 22:20) · ✅ALL watchers alive(s2_mem/omi_step/d1_autostart/done_markers×3) · ✅S2 OOM 方案E完全验证(40,000+步0 OOM) · ✅D2 longdoc+synthetic retrieval on disk · AnonPages .12=875G/.29=885G stable · MemAvail .12=957G/.29=999G · Cached .12=787G/.29=918G · ✅D1 blend TSV 17/20 epoch回填 · /nas_train 88%(26T) / /nas_user 67%(38T) / /nas_env 84%(1.7T)
+> 🔧 **心跳 · 2026-12-02 (R1322) — iter≈390,210/700k(55.7%) · ✅ latest ckpt=iter_390000(saved 05:04) · next ckpt=iter_392000(ETA~10:00) · 10k边界(390k)→L1 eval auto-queued · GPU 8/8 @100%(.29) ✅ · ⚠️ step avg10=**7.63s**（omi_watcher@05:30 avg10=7629ms, raw log last10 avg=7696ms, recent spikes 7.8-8.2s — **高于7.4s吞吐目标**，需持续监控）· **🟢🟢 vmstat si/so=0 zero swap I/O** · D1 分词 5/8 done + OMI SIGSTOP'd ~15.5h(29%, .bin=18GB frozen since Dec1 22:20) · ✅ALL watchers alive(s2_mem/omi_step/d1_autostart/done_markers×3) · ✅S2 OOM 方案E完全验证(40,000+步0 OOM) · ✅D2 longdoc+synthetic retrieval on disk · AnonPages .12=875G/.29=884G stable · MemAvail .12=960G/.29=1000G · Cached .12=699G/.29=889G · ✅D1 blend TSV 17/20 epoch回填 · /nas_train 88%(26T) / /nas_user 67%(38T) / /nas_env 84%(1.7T)
 >
-> **本轮巡检结果（SSH 实测 05:23 CST）**：
-> 1. **S2 训练**：iter≈**390,144** / 700k (55.7%) · latest ckpt=**iter_390000**(saved 05:04, save-interval=2000) · next=iter_392000(ETA~09:14, ~1856步×7.5s≈3.9h) · 0 OOM / 0 NaN / 0 skip · **40,144 steps since 350k restart**（TB events=40,144, loss=1.3763）
->    - GPU 8/8 @100% (.29) · lr=1.0e-3 (stable WSD phase) · loss=1.3763 stable
->    - **S2 OOM plan 方案E完全验证**：nw=2+no_mmap 持续运行 40,144 步 0 OOM ✅ · v8最终更新已写入S2_OOM_MEMORY_PLAN.md
+> **本轮巡检结果（SSH 实测 05:31 CST）**：
+> 1. **S2 训练**：iter≈**390,210** / 700k (55.7%) · latest ckpt=**iter_390000**(saved 05:04, save-interval=2000) · next=iter_392000(ETA~10:00, ~1790步×~7.7s≈3.8h) · 0 OOM / 0 NaN / 0 skip · **40,210 steps since 350k restart**（loss=1.50 stable）
+>    - GPU 8/8 @100% (.29) · lr=1.0e-3 (stable WSD phase) · loss=1.49-1.52 (stable)
+>    - **S2 OOM plan 方案E完全验证**：nw=2+no_mmap 持续运行 40,210 步 0 OOM ✅ · v8最终更新已写入S2_OOM_MEMORY_PLAN.md
 >    - **390k = 10k 边界** → L1 eval auto-queued
-> 2. **step time（omi_step_watcher log, 05:22 latest）**：
->    - **avg10=7498ms**（omi_watcher@05:22, 近20min波动区间7376-7502ms）· 近期趋势：7.41→7.43→7.39→7.42→7.45→7.46→7.50s（轻微上行）
->    - avg10维持高于7300ms CONT gate → OMI 维持 SIGSTOP ✅ · low_count=0（需连续2次<7300ms才CONT）
+> 2. **step time（omi_step_watcher log + .29 worker log, 05:30 latest）**：
+>    - **⚠️ avg10=7629ms=7.63s**（omi_watcher@05:30, 持续上行趋势：7.38→7.50→7.58→7.63s 近30min）
+>    - **.29 raw log last 10 per-10-step entries**（ms）：7285, 7534, 8007, 7287, 7245, 7846, 7777, 7952, 8214, 7813 → avg=**7696ms=7.70s**
+>    - **⚠️ 高于 7.4s 吞吐目标**：近期 raw 步骤频繁突破 7.8-8.2s · 可能原因：no_mmap 增加 I/O 压力 / page cache 不足 / 外部 I/O 竞争
+>    - avg10维持高于7300ms CONT gate → OMI 维持 SIGSTOP ✅ · low_count=0
 >    - **🟢🟢 vmstat si/so=0**：zero swap I/O ✅ · .12 load avg=30.1
-> 3. **内存（live /proc/meminfo 05:23）**：
->    - **.12**：AnonPages=**875GB**（875,310,792kB stable）· MemAvail=**957GB** · Cached=**787GB**（↓from 956G, page cache reclaimed）· SwapFree=7.0GB/8GB · si/so=**0** ✅
->    - **.29**：AnonPages=**885GB**（885,198,496kB）· MemAvail=**999GB** · Cached=**918GB** · SwapFree=0/8GB（crash residual）· si/so=**0** ✅
->    - **结论**：训练内存稳定无OOM风险 ✅（headroom >950GB per node）
+> 3. **内存（live /proc/meminfo 05:31）**：
+>    - **.12**：AnonPages=**875GB**（875,334kB stable）· MemAvail=**960GB** · Cached=**699GB**（↓from 787G last check, page cache 持续被回收）· SwapFree=7.0GB/8GB · si/so=**0** ✅
+>    - **.29**：AnonPages=**884GB**（884,230kB）· MemAvail=**1000GB** · Cached=**889GB** · SwapFree=0/8GB（crash residual）· si/so=**0** ✅
+>    - **结论**：训练内存稳定无OOM风险 ✅（headroom >950GB per node）· 但 .12 Cached 持续下降（956G→787G→699G），no_mmap 模式下 page cache 被挤压
 > 4. **D1 污染扫描**：✅ **8/8 源全量扫描+过滤完成**（2026-12-01 09:35）— 结果不变
-> 5. **D1 分词**：⏳ **5/8 done + OMI SIGSTOP'd ~15.4h**（OMI 29% done: .bin=18GB frozen since Dec1 22:20, last log 12.2M docs/4.43B tok, etime~15.4h）
+> 5. **D1 分词**：⏳ **5/8 done + OMI SIGSTOP'd ~15.5h**（OMI 29% done: .bin=18GB frozen since Dec1 22:20, last log 12.2M docs/4.43B tok, etime~27810s≈7.7h active）
 >    - 完成源(5/8)：AgentInstruct✅(8.4M .bin) · CodeContests✅(56M) · Magicoder✅(153M) · MetaMathQA✅(340M) · NuminaMath-CoT✅(1.6G)
->    - 进行中(1/8)：OpenMathInstruct-2 ⏸️ **SIGSTOP'd**(PID 3571014 state=T, nice=19, etime=15:24:24≈15.4h, RSS=2.1GB, 32 compile workers paused)
+>    - 进行中(1/8)：OpenMathInstruct-2 ⏸️ **SIGSTOP'd**(PID 3571014 state=T, nice=19, etime=15:31:35≈15.5h, RSS=2.1GB, 32 compile workers paused)
 >    - 未开始(2/8)：OpenCodeReasoning(80 parquet ready, empty dir) · AgentTrove(74 parquet ready, empty dir)
->    - **OMI step watcher**(PID 3311737, .12, etime=07:33:08≈7.6h ✅)：CONT=7300ms/STOP=7400ms · 05:22 avg10=7498ms → 维持 SIGSTOP ✅ (low_count=0)
->    - **D1 autostart watcher**(PID 1357868, .12, etime=06:02:04≈6.0h ✅)
->    - **done_marker watchers**：PID 3128485/3128488/3128493 ✅ alive（etime~01:39:36≈1.7h each）
+>    - **OMI step watcher**(PID 3311737, .12, etime=07:41:07≈7.7h ✅)：CONT=7300ms/STOP=7400ms · 05:30 avg10=7629ms → 维持 SIGSTOP ✅ (low_count=0)
+>    - **D1 autostart watcher**(PID 1357868, .12, etime=06:10:02≈6.2h ✅)：STEP_GATE=7400ms，当前 step=7629ms > gate → 不启动 OCR/AT
+>    - **done_marker watchers**：PID 3128485/3128488/3128493 ✅ alive（etime~01:47:35≈1.8h each）
 > 6. **D1 blend TSV**：✅ `code/baize-llm/configs/blend_d1_template.tsv` 已回填 **17/20 源** epoch（89 行）
 >    - 待回填：OMI(分词中29%) · OCR(未开始) · AT(未开始) — 需分词完才能回填
 >    - ⚠️ **sft2605/agent2609 待 pre-blend**：需 step<7.4s 后执行
 >    - ⚠️ **AgentInstruct epoch=910** → 方案 A（移入 AgentTrove 0.15→0.16）**待 user 拍板**
 > 7. **Watchers 存活** ✅ **ALL confirmed alive**：
->    - s2_mem_monitor: .12 PID 2529386(3-09:07:53≈81.1h ✅, CSV logging)
->    - omi_step_watcher: PID 3311737(.12, ~7.6h ✅, avg10=7498ms@05:22 → SIGSTOP)
->    - d1_autostart_watcher: PID 1357868(.12, ~6.0h ✅)
->    - done_markers: PID 3128485/3128488/3128493 ✅（~1.7h each）
+>    - s2_mem_monitor: .12 PID 2529386(3-09:15:51≈81.3h ✅, CSV logging)
+>    - omi_step_watcher: PID 3311737(.12, ~7.7h ✅, avg10=7629ms@05:30 → SIGSTOP)
+>    - d1_autostart_watcher: PID 1357868(.12, ~6.2h ✅)
+>    - done_markers: PID 3128485/3128488/3128493 ✅（~1.8h each）
 > 8. **✅ D2 longdoc ALL 5 SOURCES on disk**（137GB）· **✅ D2 synthetic retrieval ALL 5 TASK TYPES × 5 SIZES**（932MB）
 > 9. **LR Schedule**：✅ 已采纳 · D1: 1e-3→1e-5(100x) · D2: 1e-5 恒定 · D2-6 YaRN: 5e-6(200步)
 > 10. **D2 packing 补丁**：run/data/d2_packing.patch 就绪，**待 user 拍板**
 > 11. **磁盘**：/nas_train 88%(26T avail) / /nas_user 67%(38T avail) / /nas_env 84%(1.7T avail)
 >
-> **下一步**：① iter_390000 ckpt 已落盘(05:04)，390k=10k边界→L1 eval auto-queued ② step avg10=7498ms 高于7300ms CONT gate → OMI 继续SIGSTOP；近期趋势轻微上行(7.38→7.50s)，可能因 harness I/O 竞争 ③ OMI 完成后 → autostart OCR→AT ④ D1 全 8 源分词完→pre-blend→blend TSV 最终回填→gen_blend --verify ⑤ D2 packing 补丁待 user 拍板 ⑥ AgentInstruct 方案A 待 user 拍板 ⑦ sft2605/agent2609 pre-blend 待 step<7.4s ⑧ 不启动新重 I/O 任务
+> **⚠️ step time 升至 7.63s（高于 7.4s 吞吐目标）**：S2 OOM 已解决（40k+ 步 0 OOM），但 step time 从早期 6.8-7.1s 逐渐升至 7.6-8.2s。可能原因：① no_mmap 模式下 .bin 经 read() 而非 mmap，I/O 压力增大；② .12 page cache 从 956G 降至 699G（cached 被挤压）；③ 外部 I/O 竞争。当前不采取行动（训练稳定、内存安全），持续监控。若 step time 持续 >8s 则需评估是否调整 no_mmap 或 nw。
+>
+> **下一步**：① iter_390000 ckpt 已落盘(05:04)，390k=10k边界→L1 eval auto-queued ② ⚠️ step avg10=7629ms 高于 7300ms CONT gate 且高于 7.4s 吞吐目标 → OMI 继续 SIGSTOP；持续监控 step time 趋势 ③ OMI 完成后 → autostart OCR→AT（需 step<7400ms） ④ D1 全 8 源分词完→pre-blend→blend TSV 最终回填→gen_blend --verify ⑤ D2 packing 补丁待 user 拍板 ⑥ AgentInstruct 方案A 待 user 拍板 ⑦ sft2605/agent2609 pre-blend 待 step<7.4s ⑧ 不启动新重 I/O 任务
 
 > 📋 **2026-11-30 用户令 · data 负责 Decay D1+D2 计划书后续维护与实施**
 >
@@ -244,9 +248,9 @@ WAITING: 0
 ```
 PHASE:        D1+D2 数据准备实施
 已完成:       S2 blend切换✅ / S2 OOM方案E✅(40,000+步0 OOM, v8最终验证) / 计划书自审✅ / 黑名单基础+扩展重建✅ / D1源下载8/8✅ / 通用转换器✅ / 8源转换✅ / D1污染检查8/8✅ / D1 token估算✅ / SFT分词脚本定位✅ / DECAY_D1D2_PLAN.md更新✅ / D1分词脚本✅ / D2长文档源下载10/10(268GB)✅ / D2合成检索脚本✅ / D2长文档格式调研✅ / D2长文档转换器✅ / D2 packing补丁就绪✅ / D2全5源转换器就绪✅ / D1全8源parquet验证✅ / pretrain D1+D2 review回复✅ / D2合成检索数据生成✅(5 task types×5 sizes=28 parquets) / D2长文档转换ALL 5源DONE✅ / D1 blend TSV模板创建+AgentInstruct评估✅ / LR schedule修正已采纳✅ / D2全5源manifests验证✅ / D2 multihop+nolima生成器实现+数据生成✅
-当前动作:     S2 iter≈390,100(55.7%) · ✅ckpt=iter_390000(saved 05:04, 10k边界→L1 eval auto-queued) · step avg10=7414ms@05:12(高于7300ms CONT gate, low_count=0) · OMI SIGSTOP'd(29%, PID 3571014 state=T, etime~15.3h, .bin=18GB frozen) · D1分词5/8 done · ✅ALL watchers alive(.12: s2_mem 80.9h / omi_step 7.4h / d1_autostart 5.9h / done_markers 1.5h) · .12 AnonPages=875G MemAvail=957G Cached=956G · si/so=0 ✅ · next ckpt=iter_392000(ETA~09:10) · OCR(8.7GB)+AT(17GB) ready waiting for OMI done+step<7.3s · AgentInstruct方案A待user拍板 · D2 packing补丁待user拍板
-下一步:       ①step avg10<7300ms×2→OMI SIGCONT→完成后autostart OCR→AT ②D1全8源分词完→pre-blend→blend TSV→gen_blend --verify ③D2 packing补丁待user拍板 ④AgentInstruct方案A待user拍板 ⑤D2数据全部就绪，等pretrain ckpt(ETA~12-25)后启动D2
-阻塞:         无（step time ~7.4s 因外部 I/O 竞争，watchers 自动管理 OMI 暂停/恢复）
+当前动作:     S2 iter≈390,210(55.7%) · ✅ckpt=iter_390000(saved 05:04, 10k边界→L1 eval auto-queued) · ⚠️step avg10=7629ms@05:30(高于7300ms CONT gate AND高于7.4s吞吐目标, raw last10 avg=7696ms, 持续上行趋势) · OMI SIGSTOP'd(29%, PID 3571014 state=T, etime~15.5h, .bin=18GB frozen) · D1分词5/8 done · ✅ALL watchers alive(.12: s2_mem 81.3h / omi_step 7.7h / d1_autostart 6.2h / done_markers 1.8h) · .12 AnonPages=875G MemAvail=960G Cached=699G(↓trend) · .29 AnonPages=884G MemAvail=1000G · si/so=0 ✅ · next ckpt=iter_392000(ETA~10:00) · OCR+AT ready waiting for OMI done+step<7400ms · ⚠️step time>7.4s持续监控中
+下一步:       ①⚠️持续监控step time趋势(当前7.63s>7.4s目标)，若持续>8s需评估调整no_mmap/nw ②step avg10<7300ms×2→OMI SIGCONT→完成后autostart OCR→AT ③D1全8源分词完→pre-blend→blend TSV→gen_blend --verify ④D2 packing补丁待user拍板 ⑤AgentInstruct方案A待user拍板 ⑥D2数据全部就绪，等pretrain ckpt(ETA~12-25)后启动D2
+阻塞:         无（step time ~7.6s 高于7.4s目标但训练稳定0 OOM，watchers自动管理OMI暂停/恢复；step time升高可能因no_mmap I/O压力+page cache挤压，持续监控中）
 ERROR_COUNT:  0
 ```
 
