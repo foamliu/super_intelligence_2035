@@ -233,8 +233,29 @@
   </table>
 </div>
 
+<h3 class="sec">🕒 15:00 轮次附注（A 轨 5/5 已满 · B 轨 +3 经典 · 作者网 +3 · 作者信 +1）</h3>
+<div class="card">
+  <ul class="small">
+    <li><b>A 轨</b>：今日 <b>5/5</b> 已满 ⇒ 本轮 <b>0 新收</b>（守「宁少勿凑」）。</li>
+    <li><b>B 轨 +3 → 541</b>（均被引 ≥500；四证齐：arXiv API + abs 页 + OpenAlex + PDF 首页各 3/3 <code>200</code>，查询日 2026-12-01）：Enriching Word Vectors with Subword Information（fastText）<code>1607.04606</code>（<b>13,748</b>，TACL 2017；字符 n-gram 词袋 + skip-gram，未见词可算向量，9 语言词相似度/类比 SOTA）· Universal and Transferable Adversarial Attacks / GCG <code>2307.15043</code>（<b>5,031</b>，2023 预印本；贪心+梯度搜通用对抗后缀，Vicuna 88/100、迁移 GPT-3.5/4 最高 84% / PaLM-2 66% / Claude 2.1%）· Feature Pyramid Networks（FPN）<code>1612.03144</code>（<b>1,285</b>，2016 预印本〔公开记录 CVPR 2017，未取到逐字会议证据〕；自顶向下 + 横向连接的多尺度特征金字塔，Faster R-CNN 上 COCO 单模型 SOTA、6 FPS）。</li>
+    <li><b>作者网 +3 → 506（X +2 → 192）</b>：#504 Andy Zou（GCG 一作，CMU + CAIS，A 级 <code>andyzou@cmu.edu</code>，X <code>@andyzou_jiaming</code> 双源）· #505 J. Zico Kolter（GCG 第 5 作者，CMU，A 级 <code>zkolter@cs.cmu.edu</code>，X <code>@zicokolter</code> 双源）· #506 Bharath Hariharan（FPN 第 5 作者，Cornell→Michigan，主页无明文邮箱、X 未寻）。</li>
+    <li><b>作者信 +1 → 223</b>：#223 Andy Zou（<b>中文 270 字</b>，GCG 一作），<code>SENT OK 15:04</code>，落款两行、开头句与三问零共用；今日 <b>10/12</b>。同论文 Zico Kolter 虽有 A 级邮箱，守「同论文 ≤1」不发。</li>
+    <li><b>回信再核</b>：IMAP 只读 INBOX <b>75</b>（较 r315 的 74 <b>+1</b> = 阿里云备案信息核查通知，非学术回信），<b>无新实质回信 / 无新退信</b>；累计 <b>9 信 / 8 人 ≈4.0%</b>，退信 9、无应答(＞14d) 32、未到期 172。</li>
+    <li><b>voice_ready 0 / news_ready 0</b>：A 轨无新条目；B 轨 3 篇均方法/经典，无事件点，守宁缺勿滥。</li>
+  </ul>
+  <p class="small"><b>据本轮 3 篇 B 轨经典，对各线的可执行建议（无建议显式写「无」）：</b></p>
+  <table class="kv">
+    <tr><th>pretrain</th><td>① 词表/分词层面可对照 fastText 的字符 n-gram 分解来压缩词表并覆盖 rare token（尤其 EDA 缩写、型号、信号名）；② 视觉塔可把 FPN 式多尺度融合作为可选结构对照（非主推）。</td></tr>
+    <tr><th>vision</th><td>① 波形/版图/显微图等多尺度视觉题须保留多尺度特征（FPN 自顶向下 + 横向连接），并按<b>目标尺度分层</b>报通过率，单列「小目标漏判」，禁止把看图题降级成读数值表；② 多尺度融合作为视觉塔消融轴之一。</td></tr>
+    <tr><th>harness</th><td>① 评测补「输入扰动/对抗后缀」负例类目，报 <b>ASR</b> 而非只报 pass 率（GCG）；② 把「模型侧能力」与「接口层过滤」分开记账，避免把过滤挡住的攻击算成模型鲁棒（GCG）。</td></tr>
+    <tr><th>data</th><td>① 选 tokenizer 时显式统计 OOV 率与稀有 token 覆盖，对照 BPE vs subword-n-gram（fastText），不只看词表大小；② 对抗样本可作鲁棒性数据，但须用「留出未见后缀 / 换目标有害串」检验是真学到拒绝还是记住后缀（GCG）。</td></tr>
+    <tr><th>zhulong</th><td>① Lite-500 评测报告补「输入扰动/后缀下是否仍判对」的稳健性口径，并单列 ASR（GCG，作为一般评测原则，不改冻结宏、不降级题面）；② 可视题按目标尺度分层统计，突出小目标漏判（FPN）。</td></tr>
+    <tr><th>designflow</th><td>① 视觉题的难度分层增加「多尺度 / 小目标」维度，并保证保留看图形态（FPN）；② 可验证题增加「输入扰动下判分是否稳定」的稳健性负例类目，但不得为「好跑」放宽阈值或改读数值表（GCG 原则）。</td></tr>
+  </table>
+</div>
+
 <footer>
-  research 线 · 自包含单文件（内联 CSS、零外链）· 生成于 2026-12-01 12:0x CST（r315；12:00 轮补 B 轨 +4 经典 / 作者网 +3 / 作者信 +3，A 轨 5/5 维持）· 推荐 = 待读线索，非结论 · 数字均为论文作者自报、未复现。
+  research 线 · 自包含单文件（内联 CSS、零外链）· 生成于 2026-12-01 15:0x CST（r316；15:00 轮补 B 轨 +3 经典 / 作者网 +3 / 作者信 +1，A 轨 5/5 维持）· 推荐 = 待读线索，非结论 · 数字均为论文作者自报、未复现。
 </footer>
 
 </div>
