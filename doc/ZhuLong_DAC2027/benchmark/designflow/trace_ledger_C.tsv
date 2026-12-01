@@ -1522,4 +1522,4 @@ messages_jekw4.json	legendd	hfeg0plg78	394	layout_aether	parked		2026-11-30 09:4
 1794878796288_fmdbz	yzwang	hfeg0pkn001	87	physical_verify	case	EDA-Eval-DesignFlow-DrcwMarkGapInsert-001	2026-12-01 12:41	r1702 deepread DRCW mark1 gap pcell; r1703 case DrcwMarkGapInsert-001
 1794821814363_z90q7.messages.json	shunlinp	hfeg0pkn002	57	physical_verify	case	EDA-Eval-DesignFlow-SvdbSinglePointNetQuery-001	2026-11-29 22:49	r1705 backfill: case delivered r1595 (commit 30bcaf716) but ledger claim+mark was missed; ref PASS 11/11 + 3neg FAIL + neg_selftest PASS re-verified r1705
 1795244789633_tdbkn.messages.json	hktklin	hfeg0pkn002	205	layout_virtuoso	case	EDA-Eval-DesignFlow-SkillPcellTapRename-001	2026-12-01 14:21	
-1795163202575_jr9iw.messages.json	wellesc	hfeg0pkn004	300	physical_verify	claimed		2026-12-01 14:34	
+1795163202575_jr9iw.messages.json	wellesc	hfeg0pkn004	300	physical_verify	case	StdcellVerilogBatchExtract-001	2026-12-01 14:58	
