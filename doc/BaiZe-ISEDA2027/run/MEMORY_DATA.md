@@ -2,40 +2,41 @@
 
 WAITING: 0
 
-> 🔧 **心跳 · 2026-12-02 (R1328) — iter≈390,600/700k(55.8%) · ✅ latest ckpt=iter_390000(saved 05:04) · next ckpt=iter_392000(ETA~09:15) · 390k L1 eval STILL RUNNING(~70min, llama-server 269% CPU + lm_eval alive, results dir still empty) · GPU 8/8 @100%(.29) ✅ · 🔴⚠️ step avg10=**7.51s**（omi_watcher@06:16 avg10=7514ms — **REVERSED upward, now ABOVE 7.4s throughput gate!**；trend: 7321→7326→7334→7357→7444→7514）· **🟢🟢 vmstat si/so=0 zero swap I/O** · D1 分词 5/8 done + OMI SIGSTOP'd ~16.3h · ✅ALL watchers alive · ✅S2 OOM 方案E完全验证(40,500+步0 OOM) · ✅D2 longdoc+synthetic retrieval on disk · AnonPages .12=876G/.29=885G stable · MemAvail .12=958G/.29=1000G · Cached .12=656G / .29=892G · ✅D1 blend TSV 17/20 epoch回填 · /nas_train 88%(26T) / /nas_user 67%(38T) / /nas_env 84%(1.7T)
+> 🔧 **心跳 · 2026-12-02 (R1329) — iter≈390,600/700k(55.8%) · ✅ latest ckpt=iter_390000(saved 05:04) · next ckpt=iter_392000(ETA~09:15) · 390k L1 eval STILL RUNNING(~77min, results dir empty — ⚠️ abnormally long) · GPU 8/8 @100%(.29) ✅ · 🔴⚠️ step avg10=**7.55s**（omi_watcher@06:26 avg10=7546ms — RISING, ABOVE 7.4s gate；trend: 7321→7444→7514→7564→7607→7546）· **🟢🟢 vmstat si/so=0** · D1 分词 5/8 done + OMI SIGSTOP'd ~16.5h · ✅ALL watchers alive · ✅S2 OOM 方案E完全验证(40,600+步0 OOM) · ✅D2 longdoc 5源137GB + synth retrieval 5型932MB on disk · AnonPages .12=877G/.29=884G stable · MemAvail .12=955G/.29=1001G · /nas_train 88%(26T) / /nas_user 67%(38T) / /nas_env 84%(1.7T)
 >
-> **本轮巡检结果（SSH 实测 06:18 CST）**：
+> **本轮巡检结果（SSH 实测 06:27 CST）**：
 > 1. **S2 训练**：iter≈**390,600** / 700k (55.8%) · latest ckpt=**iter_390000**(saved 05:04, save-interval=2000) · next=iter_392000(ETA~09:15) · 0 OOM / 0 NaN / 0 skip · **40,600+ steps since 350k restart**（loss stable）
 >    - GPU 8/8 @100% (.29) · lr=1.0e-3 (stable WSD phase) · loss=1.487-1.508 (stable)
 >    - **S2 OOM plan 方案E完全验证**：nw=2+no_mmap 持续运行 40,600+ 步 0 OOM ✅ · v8最终更新已写入S2_OOM_MEMORY_PLAN.md
->    - **390k = 10k 边界** → L1 eval STILL RUNNING（llama-server PID1294242 elapsed ~70m @269% CPU + lm_eval PID1307076 elapsed ~70m alive on .29, results dir still empty=generating, 8 tasks limit=100）
-> 2. **step time（omi_step_watcher log, 06:16 latest）**：
->    - **🔴⚠️ avg10=7514ms=7.51s**（omi_watcher@06:16, 趋势：7321→7326→7334→7357→7444→7514 — **REVERSED upward, now ABOVE 7.4s throughput gate!**）
->    - **🔑 根因**：step time 上升是**L1 eval 持续运行影响**（llama-server @269% CPU on .29, eval running 70min — 比预期长）· eval完成后step应回落至baseline~7.35s
->    - avg10=7514ms >7300ms CONT gate AND >7400ms STOP gate → OMI 维持 SIGSTOP ✅ · low_count=0
+>    - **390k = 10k 边界** → L1 eval STILL RUNNING（llama-server PID1294242 elapsed ~77m + lm_eval PID1307076 elapsed ~77m alive on .29, results dir `gguf_iter_390000_fixed_8set/` still EMPTY — ⚠️ abnormally long, previous evals ~30-40min）
+> 2. **step time（omi_step_watcher log, 06:26 latest）**：
+>    - **🔴⚠️ avg10=7546ms=7.55s**（omi_watcher@06:26, 趋势：7321→7444→7514→7532→7564→7607→7546 — RISING, ABOVE 7.4s gate）
+>    - **🔑 根因**：step time 上升是**L1 eval 持续运行影响**（llama-server @269% CPU on .29, eval running 77min — abnormally long）· eval完成后step应回落至baseline~7.35s
+>    - avg10=7546ms >7300ms CONT gate AND >7400ms STOP gate → OMI 维持 SIGSTOP ✅ · low_count=0
 >    - **🟢🟢 vmstat si/so=0**：zero swap I/O ✅ · both nodes
-> 3. **内存（live /proc/meminfo 06:18）**：
->    - **.12**：AnonPages=**876GB**（876,426kB）· MemAvail=**958GB** · Cached=**656GB** · SwapFree=7.1GB/8GB · si/so=**0** ✅
->    - **.29**：AnonPages=**885GB**（884,851kB）· MemAvail=**1000GB** · Cached=**892GB** · SwapFree=0/8GB（crash residual）· si/so=**0** ✅
+> 3. **内存（live /proc/meminfo 06:27）**：
+>    - **.12**：AnonPages=**877GB**（876,750kB）· MemAvail=**955GB** · Cached=**761GB** · SwapFree=7.1GB/8GB · si/so=**0** ✅
+>    - **.29**：AnonPages=**884GB**（884,291kB）· MemAvail=**1001GB** · Cached=**892GB** · SwapFree=0/8GB（crash residual）· si/so=**0** ✅
 >    - **结论**：训练内存稳定无OOM风险 ✅（headroom >950GB per node）
 > 4. **D1 污染扫描**：✅ **8/8 源全量扫描+过滤完成**（2026-12-01 09:35）— 结果不变
-> 5. **D1 分词**：⏳ **5/8 done + OMI SIGSTOP'd ~16.3h**（OMI 29% done: .bin=18GB frozen since Dec1 22:20, last log 12.2M docs/4.43B tok）
->    - 完成源(5/8)：AgentInstruct✅ · CodeContests✅ · Magicoder✅ · MetaMathQA✅ · NuminaMath-CoT✅
->    - 进行中(1/8)：OpenMathInstruct-2 ⏸️ **SIGSTOP'd**(PID 3571014 state=T, nice=19, etime≈16.3h, RSS=2.1GB) · .bin=18GB frozen
+> 5. **D1 分词**：⏳ **5/8 done + OMI SIGSTOP'd ~16.5h**（OMI .bin=18GB frozen since Dec1 22:20, last log 12.2M docs/4.43B tok）
+>    - 完成源(5/8)：AgentInstruct✅(19M) · CodeContests✅(66M) · Magicoder✅(165M) · MetaMathQA✅(357M) · NuminaMath-CoT✅(1.6G)
+>    - 进行中(1/8)：OpenMathInstruct-2 ⏸️ **SIGSTOP'd**(PID 3571014 state=T, nice=19, etime≈16.5h, RSS=2.1GB) · .bin=18GB frozen
 >    - 未开始(2/8)：OpenCodeReasoning(80 parquet ready) · AgentTrove(74 parquet ready)
->    - **OMI step watcher**(PID 3311737, .12, etime≈8.4h ✅)：CONT=7300ms/STOP=7400ms · 06:16 avg10=7514ms → 维持 SIGSTOP ✅
->    - **D1 autostart watcher**(PID 1357868, .12, etime≈6.9h ✅)：STEP_GATE=7400ms，当前 step=7514ms > gate → OCR/AT will NOT autostart
->    - **done_marker watchers**：PID 3128485/3128488/3128493 ✅ alive（~2.6h each）
-> 6. **D1 blend TSV**：✅ 17/20 源 epoch 回填 · 待回填：OMI/OCR/AT · ⚠️ sft2605/agent2609 待 pre-blend（需 step<7.4s）
-> 7. **Watchers 存活** ✅ ALL alive：s2_mem(.12) / omi_step(.12,8.4h) / d1_autostart(.12,6.9h) / done_markers(.12,2.6h×3)
-> 8. **✅ D2 longdoc ALL 5 SOURCES on disk**（137GB）· **✅ D2 synthetic retrieval ALL 5 TASK TYPES × 5 SIZES**（932MB）
-> 9. **LR Schedule**：✅ 已采纳 · D1: 1e-3→1e-5(100x) · D2: 1e-5 恒定 · D2-6 YaRN: 5e-6(200步)
-> 10. **D2 packing 补丁**：run/data/d2_packing.patch 就绪，**待 user 拍板**
-> 11. **磁盘**：/nas_train 88%(26T avail) / /nas_user 67%(38T avail) / /nas_env 84%(1.7T avail)
+>    - **OMI step watcher**(PID 3311737, .12, etime≈8.6h ✅)：CONT=7300ms/STOP=7400ms · 06:26 avg10=7546ms → 维持 SIGSTOP ✅
+>    - **D1 autostart watcher**(PID 1357868, .12, etime≈7.1h ✅)：STEP_GATE=7400ms，当前 step=7546ms > gate → OCR/AT will NOT autostart
+>    - **done_marker watchers**：PID 3128485/3128488/3128493 ✅ alive（~2.7h each）
+> 6. **D1 blend TSV**：`blend_d1_template.tsv` 73行/20源 · 6源已有epoch值(AgentInstruct=910/Magicoder=150/CodeContests=277/OMI=3/NuminaMath=19/MetaMath=67) · 14源TODO(待分词完成或pre-blend) · ⚠️ sft2605/agent2609 待 pre-blend（需 step<7.4s）
+> 7. **Watchers 存活** ✅ ALL alive：s2_mem(.12,82h) / omi_step(.12,8.6h) / d1_autostart(.12,7.1h) / done_markers(.12,2.7h×3)
+> 8. **✅ D2 longdoc ALL 5 SOURCES on disk**（137GB）：prolong(64G/1parquet) · wholebooks(43G/44parquet) · mixcontext(20G/227parquet) · nextlong(11G/205parquet) · longalign(317M/1parquet)
+> 9. **✅ D2 synthetic retrieval ALL 5 TASK TYPES × 5 SIZES**（932MB）：passkey/vartrack/aggregate + 32K/64K/128K/256K/512K
+> 10. **LR Schedule**：✅ 已采纳 · D1: 1e-3→1e-5(100x) · D2: 1e-5 恒定 · D2-6 YaRN: 5e-6(200步)
+> 11. **D2 packing 补丁**：run/data/d2_packing.patch 就绪，**待 user 拍板**
+> 12. **磁盘**：/nas_train 88%(26T avail) / /nas_user 67%(38T avail) / /nas_env 84%(1.7T avail)
 >
-> **🔴 step time 7.51s ABOVE 7.4s throughput gate**：R1327 预测 step 将在 eval 后跌破 7300ms，但 eval 运行 70min 仍未完成（比预期长），step 反弹至 7.51s。**根因=L1 eval CPU 竞争**（llama-server 269% CPU on .29）。**当前不采取行动**：训练本身稳定（0NaN/0skip, GPU 100%, loss stable, si/so=0），step 上升纯粹由临时 eval 负载导致。预计 eval 完成后 step 将回落至 ~7.35s baseline。
+> **🔴 step time 7.55s ABOVE 7.4s throughput gate**：L1 eval running 77min (abnormally long, previous ~30-40min), results dir still empty. 根因=L1 eval CPU 竞争（llama-server 269% CPU on .29）。**当前不采取行动**：训练本身稳定（0NaN/0skip, GPU 100%, loss stable, si/so=0），step 上升纯粹由临时 eval 负载导致。⚠️ eval 77min 无结果可能需要 pretrain 侧检查（是否 stuck/进度异常）。预计 eval 完成后 step 将回落至 ~7.35s baseline。
 >
-> **下一步**：① 等 390k L1 eval 完成（8 tasks limit=100，应即将完成）→ 观察 step 是否回落 <7.4s ② step 回落后 OMI 自动 CONT（需 avg10<7300ms）→ OMI 完成后 autostart OCR→AT ③ D1 全 8 源分词完→pre-blend→blend TSV 最终回填→gen_blend --verify ④ D2 packing 补丁待 user 拍板 ⑤ sft2605/agent2609 pre-blend 待 step<7.4s ⑥ 不启动新重 I/O 任务
+> **下一步**：① 等 390k L1 eval 完成 → 观察 step 是否回落 <7.3s ② step 回落后 OMI 自动 CONT → OMI 完成后 autostart OCR→AT ③ D1 全 8 源分词完→pre-blend→blend TSV 最终回填→gen_blend --verify ④ D2 packing 补丁待 user 拍板 ⑤ sft2605/agent2609 pre-blend 待 step<7.4s ⑥ 不启动新重 I/O 任务
 
 > 📋 **2026-11-30 用户令 · data 负责 Decay D1+D2 计划书后续维护与实施**
 >
