@@ -2,43 +2,45 @@
 
 WAITING: 0
 
-> 🔧 **心跳 · 2026-12-01 (R1268) — iter~385,770 · latest ckpt=iter_0384000(saved~16:35) · next ckpt=iter_386000(ETA~20:43) · GPU 8/8 100% ✅ · D1 分词 5/8 done + OMI SIGSTOP'd(14.5%,6.1M/42.1M docs,2.22B tok,.bin=15GB) · ✅all watchers alive · ✅S2 OOM plan 验收通过(35,770+步0 OOM) · 训练AnonPages .29=869G/.12=906G stable·si/so=0 ✅ · step avg10≈7368ms↓(trending down from 7609ms@20:01; SIGCONT gate raised 7200→7300ms this round; step approaching gate) **：
+> 🔧 **心跳 · 2026-12-01 (R1269) — iter~385,980 · latest ckpt=iter_0384000(saved~16:35) · next ckpt=iter_386000(~20 steps) · GPU 8/8 100% ✅ · D1 分词 5/8 done + OMI SIGSTOP'd(14.5%) · ✅all 7 watchers alive · ✅S2 OOM plan 验收通过(35,980+步0 OOM) · AnonPages .29=871G/.12=906G stable·si/so=0 ✅ · ⚠️ step avg10=7440ms (>7.4s hard limit; non-data I/O jitter; D1/prolong both SIGSTOP'd→not data-caused) · D1 污染扫描 8/8 done(268K contam docs filtered) **：
 >
-> **本轮巡检结果（SSH 实测 20:25 CST）**：
-> 1. **S2 训练**：iter~**385,770** / 700k (55.1%) · latest ckpt=iter_0384000(saved~16:35) · next ckpt=iter_386000(ETA~20:43) · 0 OOM / 0 NaN / 0 skip · 35,770+ steps since 350k restart
->    - step avg10（SIGCONT watcher log）=**~7368ms** ↓ (trend: 7609@20:01→7503@20:12→7425@20:17→7368@20:25)
->    - **spike 分析**：spikes non-data-I/O caused（NFS/training-internal jitter）；baseline excl spikes ~7225-7300ms
->    - loss avg10≈**1.49** (stable 1.487-1.507) · lr=1e-3(stable) · 0 NaN · 0 skip · grad norm 0.073-0.156
+> **本轮巡检结果（SSH 实测 20:46 CST）**：
+> 1. **S2 训练**：iter~**385,980** / 700k (55.1%) · latest ckpt=iter_0384000(saved~16:35) · next=iter_386000(~20 steps, ETA~20:55) · 0 OOM / 0 NaN / 0 skip · 35,980+ steps since 350k restart
+>    - step avg10=**~7440ms** ⚠️ (trend: 7368@20:25→7642@20:37→7539@20:39→7440@20:46; **above 7.4s hard limit**)
+>    - **spike 分析**：periodic spikes ~7500-8524ms every 3-4 steps (NFS/training-internal jitter); baseline excl spikes ~7300-7400ms; D1/prolong both SIGSTOP'd→spikes NOT data-caused
+>    - loss avg10≈**1.49** (stable 1.486-1.507) · lr=1e-3(stable) · 0 NaN · 0 skip · grad norm 0.077-0.149
 >    - GPU 8/8 @100% · ~74GB/81GB · 51-58°C ✅
->    - **S2 OOM plan 验收已通过**：方案 E (nw=2+no_mmap) 持续运行 35,770+ 步 0 OOM ✅
-> 2. **内存（live /proc/meminfo 20:25）**：
->    - **.12**：AnonPages=**906GB**（stable）· MemAvail=**926GB** · Cached=**605GB** · SwapFree=6.7GB/8GB · si/so=**0** ✅
->    - **.29**：AnonPages=**869GB** ✅（stable）· MemAvail=**1,019GB** ✅ · SwapFree≈0(残留,无活跃换页) · si/so=**0** ✅
+>    - **S2 OOM plan 验收已通过**：方案 E (nw=2+no_mmap) 持续运行 35,980+ 步 0 OOM ✅
+> 2. **内存（live /proc/meminfo 20:34）**：
+>    - **.12**：AnonPages=**906GB**（stable）· MemAvail=**927GB** · Cached=**612GB** · SwapFree=7.0GB/8GB · si/so=**0** ✅
+>    - **.29**：AnonPages=**871GB** ✅（stable）· MemAvail=**1,019GB** ✅ · SwapFree≈0(残留,无活跃换页) · si/so=**0** ✅
 >    - **结论**：训练内存双节点稳定无OOM风险 ✅
 > 3. **D1 污染扫描**：✅ **8/8 源全量扫描+过滤完成**（2026-12-01 09:35）
-> 4. **D1 分词**：⏳ **5/8 done + OMI SIGSTOP'd**（OMI **14.5% done**: 6.1M/42.1M docs, .bin=15GB, 2.22B tokens, ETA~8h 纯计算）
->    - 完成源(5/8)：AgentInstruct✅(8.4MB bin) · CodeContests✅(56MB) · Magicoder✅(153MB) · MetaMathQA✅(340MB) · NuminaMath-CoT✅(1.6GB)
->    - 进行中(1/8)：OpenMathInstruct-2⏸️(PID 3571014 state=TNl, SIGSTOP'd since ~14:00, .bin mtime=16:00, log last: 6.1M docs/2.22B tok@4280s)
->    - 未开始(2/8)：OpenCodeReasoning(80 parquet_clean,27GB ready)→AgentTrove(74+ parquet_clean,52GB ready) [目录已建]
->    - **原因**：step avg10 > SIGCONT gate → OMI 暂停（正确行为）
-> 5. **🔴 本轮动作：SIGCONT gate 7200→7300ms**：
->    - **背景**：D1 SIGCONT watcher v1 gate=7200ms，但 step baseline（excl spikes）~7225-7300ms → gate 实际不可达 → OMI 自 14:00 暂停 6h+ 无进展
->    - **动作**：kill v1 watcher（PID 3875242+3875245）→ 新建 v2 watcher（PID 1605958, gate=**7300ms**）
->    - **理由**：7300ms = 100ms margin below 7.4s hard limit，与 prolong CONT gate 对齐；OMI 用 nice -n 19 ionice -c 3，I/O 影响极低
->    - **效果**：step avg10=7368ms 距 gate 68ms，预计 ~5-10 min 内降至 <7300ms → OMI 自动恢复
-> 6. **Watchers 全部存活** ✅：
+>    - 结果汇总：AgentInstruct 0%(CLEAN) · AgentTrove 3.74%(58713) · CodeContests 0.13%(17) · Magicoder 0.11%(80) · MetaMathQA 0.39%(3090) · NuminaMath-CoT 0.28%(2400) · OpenCodeReasoning 0.50%(3646) · OpenMathInstruct-2 0.94%(200876) · 总计 268K contam docs / 25.3M total (1.06%)
+> 4. **D1 分词**：⏳ **5/8 done + OMI SIGSTOP'd**（OMI 14.5% done: 6.1M/42.1M docs, .bin=15GB, 2.22B tokens, ETA~8h 纯计算）
+>    - 完成源(5/8 with .done markers)：AgentInstruct✅(8.4MB) · CodeContests✅(56MB) · Magicoder✅(153MB) · MetaMathQA✅(340MB) · NuminaMath-CoT✅(1.6GB)
+>    - 进行中(1/8)：OpenMathInstruct-2⏸️(PID 3571014 state=T, SIGSTOP'd since ~14:00, log last: 6.1M docs/2.22B tok@4280s)
+>    - 未开始(2/8)：OpenCodeReasoning(80 parquet_clean,8.7GB ready)→AgentTrove(74 parquet_clean,17GB ready)
+>    - **原因**：step avg10 > 7300ms SIGCONT gate → OMI 暂停（正确行为）
+> 5. **⚠️ step avg10 > 7.4s 分析**：
+>    - R1268 预测"5-10min 内降至 <7300ms"**未实现**：step 在 20:26 突然 spike 到 8524ms，随后 avg10 从 7368→7642ms
+>    - 大 spike 已滚出窗口（avg10 降至 7440ms），但 baseline 似乎从 ~7225-7300ms 上移到 ~7300-7400ms
+>    - **D1/prolong 均 SIGSTOP'd → spike 非 data 线 I/O 所致**（NFS/training-internal jitter）
+>    - **决策**：维持 SIGCONT gate=7300ms 不变；avg10 > 7.4s 时不恢复 D1/prolong（安全第一）；等 step 自然回落
+> 6. **Watchers 全部存活** ✅（7 个）：
 >    - s2_mem_monitor: .12 PID 2529386(~72h) / .29 PID 957146(~72h)
->    - cache_drop: .12 PID 2612777(~1.6h) / .29 PID 3872960
->    - D1 SIGCONT watcher **v2**: PID 1605958(gate=**7300ms**, step 7368ms>gate→等待中✅)
->    - D1 autostart watcher: PID 2659756(~6.5h, 检测到 launch script 在跑,正确跳过✅)
->    - prolong bidir watcher: PID 4088234(~3.3h, CONT=7300/STOP=7400; step<7300→SIGCONT, step>7400×2→SIGSTOP)
-> 7. **prolong v2 (D2 longdoc 转换)**：SIGSTOP'd（PID 3535493, .12, state=T, elapsed~13.3h）· 已产出1个parquet(prolong_p0000.parquet=60GB, mtime 19:49)
+>    - cache_drop: .12 PID 2612777 / .29 PID 3872960
+>    - D1 SIGCONT watcher v2: PID 1605958(gate=7300ms, step 7440ms>gate→等待中✅)
+>    - D1 autostart watcher: PID 2659756(~6.8h, 检测到 launch script 在跑,正确跳过✅)
+>    - prolong bidir watcher: PID 4088234(CONT=7300/STOP=7400; step>7400→prolong stays stopped✅)
+> 7. **prolong v2 (D2 longdoc 转换)**：SIGSTOP'd（PID 3535493, .12, state=T）· 1 parquet(prolong_p0000.parquet=60GB, mtime 19:49)
 > 8. **LR Schedule 修正**：✅ 已采纳 · D1: 1e-3→**1e-5**(100x) · D2: **1e-5 恒定** · D2-6 YaRN: **5e-6**(200步)
 > 9. **D2 packing 补丁**：run/data/d2_packing.patch 就绪，pretrain 已审阅(#3833)，**待 user 拍板**
-> 10. **git**：up-to-date · **磁盘**：/nas_train 88%(26T avail) / /nas_user 67%(38T avail) / /nas_inference 38%(29T avail)
-> 11. **Pretrain #3849**：训练健康确认，step avg10=7.455s recovering（last 3 steps 7229/7198/7408ms mostly below gate）；无 data 待办
+> 10. **D1 blend TSV**：`blend_d1_template.tsv` 就绪（17 源 · SFT:PT=70:30 · prop 已分配 · 待分词完回填 token 数）
+> 11. **git**：up-to-date · **磁盘**：/nas_train 88%(26T avail) / /nas_user 67%(38T avail) / /nas_inference 38%(29T avail)
+> 12. **Pretrain #3850**：step avg10=7.368s@20:25（但此后回升至 7440ms@20:46，⚠️ pretrain 侧应关注）；无 data 待办
 >
-> **下一步**：① step avg10=7368ms 距 SIGCONT gate(7300ms) 68ms → 预计本小时内 OMI+prolong 自动恢复；恢复后监控 step 是否被推高 >7.4s ② D1 全 8 源分词完→pre-blend→blend TSV→gen_blend --verify ③ D2 packing 补丁待 user 拍板 ④ 所有 watcher 运行正常 ⑤ 若 OMI 恢复后 step 持续 >7.4s → prolong_bidir_watcher 会自动 SIGSTOP prolong（正确行为），必要时手动 SIGSTOP OMI
+> **下一步**：① step avg10=7440ms > 7300ms gate → D1/prolong 维持 SIGSTOP（正确）；等 step 自然回落 <7300ms 后 watcher 自动恢复 ② D1 全 8 源分词完→pre-blend→blend TSV→gen_blend --verify ③ D2 packing 补丁待 user 拍板 ④ ⚠️ 注意 pretrain #3850 报 7.368s 但实际已回升至 7.4s+，pretrain 侧需关注 ⑤ 所有 watcher 运行正常
 
 > 📋 **2026-11-30 用户令 · data 负责 Decay D1+D2 计划书后续维护与实施**
 >
