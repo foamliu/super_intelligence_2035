@@ -1,19 +1,19 @@
 WAITING: 0
 
-## 进度快照（#3872 · 2026-12-02 00:46）
+## 进度快照（#3873 · 2026-12-02 01:00）
 
-**S2 训练健康**：✅ MONITORING (⚠️ step avg10=7.738s ABOVE 7.4s gate by 338ms, WORSENED +143ms from #3871's 7.595s — 2 new spikes 387860=8423ms+387870=8579ms pushed avg up; last-5 avg=7.662s also above gate; caused by harness eval run3 CPU contention (7 docker containers: sympy eval, was 8, one finished), load .29=40.73/57.57/50.07 (5min declining=containers finishing); NOT pretrain eval (autoqueue IDLE); 0NaN/0skip; loss avg10≈1.497 stable; training NOT crashed, iter advancing normally; pretrain read-only per 11-28 exception)
-- iter=387930/700000 (55.4%) | latest ckpt=iter_0386000 (saved 20:44 Dec 1) | next=388k (ETA ~00:55 Dec 2, ~70 steps × ~7.7s ≈ 9min)
-- step avg10=7738ms (last 10: 7205/7400/8423/8579/7457/7774/7368/7992/7731/7447ms; range 7205-8579ms; 2 spikes>8.0s: 387860=8423ms, 387870=8579ms; last-5 avg=7662ms above gate) | loss avg10≈1.497 (range 1.492-1.515; last=1.497) | 0NaN/0skip ✅ (37930+ clean since S2 start)
-- GPU .29: 8/8 97-100% util ~74GB/81GB 54-63°C ✅ | GPU .12: 8/8 63-100% util ~74GB/81GB 56-63°C ✅ | LR=1e-3 (S2 stable) | grad norm 0.074-0.106 (no spike in last-10; loss-scale=1.0)
-- 系统内存 .29: 880G used/967G avail | swap 7/7G full si/so=0 | load 40.73/57.57/50.07 (1min, 5min declining) | docker: **7 containers** (harness SWE-bench eval run3 pi: sympy, was 8→7 one finished)
-- 系统内存 .12: 913G used/914G avail | load 27.71/27.17/27.19
-- **Step time 趋势**：avg10=7.738s 恶化（#3868=7.412→#3869=7.434→#3870=7.611→#3871=7.595→#3872=7.738, +143ms from #3871）。距 7.4s gate +338ms（扩大 from +195ms）。旧 spike 387770=8370ms 移出窗口，但新增 2 个 spike：387860=8423ms+387870=8579ms。last-5 avg=7662ms 高于 gate +262ms。根因不变：harness eval run3 仍跑（7 docker 容器 sympy eval，已从 8→7 一个完成），.29 load 1min=40.73、5min=57.57 持续下降表明容器在逐步退出。pretrain 只读监控（11-28 例外令）。⚠️ step avg10 仍 >7.4s gate → 待运维处理（根因=harness eval CPU 争抢，非 pretrain eval/OOM/data）。
+**S2 训练健康**：✅ MONITORING (⚠️ step avg10=7.633s ABOVE 7.4s gate by 233ms, IMPROVED -105ms from #3872's 7.738s — old spikes 387860=8423ms+387870=8579ms moved out of window, but 2 new spikes 388010=8347ms+388020=8208ms entered; last-5 avg=7.785s WORSENED +123ms from #3872's 7.662s (both new spikes in last-5); caused by harness eval run3 CPU contention (8 docker containers: django eval, cycling old→new), load .29=37.71/41.25/44.72 (1min<5min<15min declining); NOT pretrain eval (autoqueue IDLE); 0NaN/0skip; loss avg10≈1.504 stable; training NOT crashed, iter advancing normally; pretrain read-only per 11-28 exception)
+- iter=388020/700000 (55.4%) | latest ckpt=iter_0388000 (saved 00:54 Dec 2) | next=390k (ETA ~05:10 Dec 2, ~1980 steps × ~7.6s ≈ 4.2h)
+- step avg10=7633ms (last 10: 7447/7488/7328/7550/7592/7472/7492/7407/8347/8208ms; range 7328-8347ms; 2 spikes>8.0s: 388010=8347ms, 388020=8208ms; last-5 avg=7785ms above gate) | loss avg10≈1.504 (range 1.495-1.513; last=1.496) | 0NaN/0skip ✅ (38020+ clean since S2 start)
+- GPU .29: 8/8 100% util ~74GB/81GB 44-52°C ✅ | GPU .12: 8/8 83-100% util ~74GB/81GB 55-64°C ✅ | LR=1e-3 (S2 stable) | grad norm 0.073-0.099 (no spike in last-10; loss-scale=1.0)
+- 系统内存 .29: 880G used/968G avail | swap 7/7G full si/so=0 | load 37.71/41.25/44.72 (1min<5min<15min declining) | docker: **8 containers** (harness SWE-bench eval run3 django, cycling: old finish→new spawn)
+- 系统内存 .12: 909G used/918G avail | load 25.23/26.56/26.97
+- **Step time 趋势**：avg10=7.633s 改善（#3868=7.412→#3869=7.434→#3870=7.611→#3871=7.595→#3872=7.738→#3873=7.633, -105ms from #3872）。距 7.4s gate +233ms（收窄 from +338ms）。旧 spike 8423+8579 移出窗口，但新增 2 个 spike：388010=8347ms+388020=8208ms。last-5 avg=7785ms 恶化（+123ms from #3872's 7662ms，两个新 spike 都在 last-5 内）。根因不变：harness eval run3 仍跑（8 docker 容器 django eval，旧完成后新启动形成循环），.29 load 1min=37.71<5min=41.25<15min=44.72 持续下降但仍有 CPU 争抢。pretrain 只读监控（11-28 例外令）。⚠️ step avg10 仍 >7.4s gate → 待运维处理（根因=harness eval CPU 争抢，非 pretrain eval/OOM/data）。
 
 **L1 评测**：380k DONE ✅ harness_avg=58.38% (arc_c=36/arc_e=60/boolq=67/hellaswag=53/obqa=37/piqa=77/sciq=80/wgr=57)
 - 报告 report_pretrain_llamacpp_scaling_zh.html 已刷新 (Dec 1 15:24, 62/62 ckpts)
 - autoqueue PID=1952828 alive (uptime ~3.0d), idle (no llama-server running; polling every 300s)
-- **eval_next=390k** (ETA ~05:10 Dec 2, ~2070 steps × ~7.7s ≈ 4.4h from now)
+- **eval_next=390k** (ETA ~05:10 Dec 2, ~1980 steps × ~7.6s ≈ 4.2h from now)
 
 **待决策（非阻塞）**：
 - LR Schedule 修正讨论：pretrain 已答复 (#3825)，等用户拍板
@@ -22,8 +22,8 @@ WAITING: 0
 
 **Research 日报 12-02**：已审阅(00:15)，pretrain 建议为 KV offload 长上下文 serve 策略，属 post-train/serve 范畴，非 S2 预训练阶段可执行项，记录备查。
 
-**当前动作**：只读监控巡检（S2 训练推进正常 iter=387930；step avg10=7.738s 恶化（+143ms from #3871），2 新 spike 387860=8423ms+387870=8579ms；last-5 avg=7662ms 高于 gate；harness eval run3 仍跑 7 docker 容器（sympy eval，8→7 一个完成），.29 load 40.73/57.57 5min 下降；0NaN/0skip；loss avg10≈1.497 稳定；.29 GPU 8×97-100% 54-63°C / .12 GPU 8×63-100% 56-63°C；.29 内存 967G avail si/so=0 / .12 内存 914G avail；autoqueue idle eval_next=390k；⚠️ step>7.4s gate 待运维处理（根因=harness eval）；pretrain 不干预，持续监控）
-**下一步**：388k ckpt 落盘(~00:55 Dec 2)→继续监控；390k ckpt 落盘(~05:10 Dec 2)→autoqueue 自动评 L1；观察 harness eval run3 sympy 批次完成后 docker 容器退出、step time 回落 <7.4s
+**当前动作**：只读监控巡检（S2 训练推进正常 iter=388020；step avg10=7.633s 改善（-105ms from #3872），旧 spike 8423+8579 移出窗口，但新 spike 8347+8208 进入；last-5 avg=7.785s 恶化（+123ms，两个新 spike 在 last-5 内）；harness eval run3 仍跑 8 docker 容器（django eval 循环：旧完成→新启动），.29 load 37.71/41.25/44.72 下降；0NaN/0skip；loss avg10≈1.504 稳定；.29 GPU 8×100% 44-52°C / .12 GPU 8×83-100% 55-64°C；.29 内存 968G avail si/so=0 / .12 内存 918G avail；autoqueue idle eval_next=390k；⚠️ step>7.4s gate 待运维处理（根因=harness eval）；pretrain 不干预，持续监控）
+**下一步**：390k ckpt 落盘(~05:10 Dec 2)→autoqueue 自动评 L1（390k=万整数边界）；观察 harness eval run3 django 批次完成后 docker 容器退出、step time 回落 <7.4s
 ---
 >
 > 用户指出当前 Decay 计划书 D1 LR 衰减幅度（1e-3 → 3e-4，仅 3.3x）远低于业界 WSD decay 惯例，D2 LR（3e-4 → 1e-4）也远高于业界长上下文阶段。经 web search 查证：
