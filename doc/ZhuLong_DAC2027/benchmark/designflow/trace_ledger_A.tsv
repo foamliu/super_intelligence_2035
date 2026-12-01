@@ -1035,6 +1035,6 @@ gfd5i	max7c	hfeg0pkn004	10	verification	case	SimReportDiff-001	2026-12-01 16:59
 1793252247756_6o7in.messages.json	wellesc	hfeg0pkn004	197	verification	case	EDA-Eval-DesignFlow-SimlibMinimalSubset-001	2026-12-02 03:04	
 1793172939885_tgnrl.messages.json	wellesc	hfeg0pkn004	166	verification	parked		2026-12-02 03:19	doc/HTML task: draw converter pipeline as HTML, free-form doc deliverable, no clean executable artifact/hidden-B; same class as t1l4w/x9mbc parked r1853
 1794312893994_icgfj.messages.json	wellesc	hfeg0pkn004	129	verification	case	EDA-Eval-DesignFlow-XrunRegrLogAudit-001	2026-12-02 03:33	
-1795671353419_tofo3.messages.json	chentong	hfeg0pkn003	113	eda_other	claimed		2026-12-02 03:59	
+1795671353419_tofo3.messages.json	chentong	hfeg0pkn003	113	eda_other	case	EDA-Eval-DesignFlow-ZaocuoWin2LinuxPortProduce-001	2026-12-02 04:26	
 1792993384197_x9mbc.messages.json	wellesc	hfeg0pkn004	217	verification	parked		2026-12-02 03:59	doc/report task: free-form analysis report of verilog_lib_trans_v1; same class as t1l4w/tgnrl parked r1854; no clean executable artifact/hidden-B
 1793503280319_qko7b.messages.json	wellesc	hfeg0pkn004	116	verification	parked		2026-12-02 03:59	doc/analysis task: analyze how verilog sim runs/where netlist/what libs; same verilog_lib_trans project doc class; no clean executable artifact/hidden-B
