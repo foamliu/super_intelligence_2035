@@ -1590,3 +1590,13 @@ WAITING: 0 (r1202 Lite-500-fix 第130轮: stalest-latest-ts defensive re-verify 
 > **轮(r1748) 摘要：** r1748 §4.9 spot-check 轮 · 0 case · 池饱和 fresh=0。BufCSx24LayoutPlan-001 anti-hardcode 全 PASS(k13, 3 neg CAUGHT, 3 假 first_fail distinct)。下一轮 r1749。
 
 --- r16xx batch (0 entries) ---
+
+## 批次 r1763 归档（2026-12-02）
+
+> **轮(r1754-r1759) 归档。**[原文从 MEMORY 移入]
+> - r1759 §4.9 spot-check 轮 · 0 case · DrcDeckQaScan-001 anti-hardcode 全 PASS(k17, 4 neg first_fail b/q/j/i distinct, ref SELFTEST PASS 17/17, determinism 内建 cond(p_deterministic)+3x PASS, A/B deck disjoint SAQP_M1_A vs ST22, anti-hardcode cond o + _neg_hardcode_a CAUGHT, judge_layers [L0,L1])。并行工作流收口：live-eval nonlite 502/502 全判(491 NA+1 REQ-done+10 PREEXISTING) · case_dedup C 88 对全裁决(0 pending)。
+> - r1758 §4.9 spot-check · CornerSpacePatternGen-001 anti-hardcode 全 PASS(k16, 3 neg first_fail b/m/f distinct, ref SELFTEST PASS True 16/16, determinism 内建 cond(o), A/B/B2 cell+value 全异)。
+> - r1757 §4.9 spot-check · DrcSvrfRuleWaiveExtract-001 anti-hardcode 全 PASS(k17, 3 neg first_fail 6/9/8 distinct, ref SELFTEST PASS True 17/17, determinism byte-identical, A-only layers absent in B)。
+> - r1756 §4.9 spot-check · DrcResultCountCompare-001 anti-hardcode 全 PASS(k15, 4 neg first_fail a/o/f/j distinct, determinism OK, A-vs-B disjoint)。
+> - r1755 交付轮 · LpeCapTrendQa-001 同族 physical_verify L1 k12 produce-task, trace whsfu mc195, qa_pex_min.py 4 项检查 + mock A/B + 12 断言 + 4 negatives distinct first-fail, ref PASS 12/12 + NEG_RC=0。
+> - r1754 §4.9 spot-check · ArgusDeckEquivAudit-001 anti-hardcode 全 PASS(k16, 6 neg CAUGHT NEG_RC=0, first_fail 四档 c/o/f/e distinct, determinism byte-identical)。
