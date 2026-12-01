@@ -2190,3 +2190,5 @@ q7yb7	taodu	hfeg0pkn002	341	schematic	case	EDA-Eval-DesignFlow-SnapOriginSkill-0
 1787821402941_1qva5					case	EDA-Eval-DesignFlow-ConclusionParseTrailStripProduce-001	2026-12-01 22:45	
 1789612178017_1rz8r.messages.json	wellesc	hfeg0plg17	60	schematic_netlist	case	EDA-Eval-DesignFlow-NetlistHierTreeExtractProduce-001	2026-12-01 23:20	
 1794292979905_rlbv2.messages.json	wellesc	hfeg0plg17	264	schematic_netlist	case	EDA-Eval-DesignFlow-MissingCellDefFindProduce-001	2026-12-01 23:56	
+1788936952305_yfaqu.messages.json	wellesc	hfeg0plg17	272	schematic_netlist	parked		2026-12-02 00:11	thin Q&A: AutoDebug running-state explain, 399msgs but single Q; s74hf richer waveform-comparator produce chosen instead
+1789896559371_s74hf.messages.json	wellesc	hfeg0plg17	269	waveform	case	EDA-Eval-DesignFlow-WaveCompDivergenceExtractProduce-001	2026-12-02 00:27	
