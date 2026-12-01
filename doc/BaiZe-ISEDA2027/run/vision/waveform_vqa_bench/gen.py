@@ -101,10 +101,12 @@ def scenario_single_clock(rng):
 
 
 def scenario_two_clock(rng):
-    na = rng.randint(2, 5)
+    na = rng.randint(2, 4)
     nb = na * rng.choice([2, 3])
-    while nb > 9:
+    if nb > 9:
         nb = na * 2
+    if nb > 9:
+        nb = na
     xa, ya, _ = square_wave(na)
     xb, yb, _ = square_wave(nb)
     img = os.path.join("assets", "two_clock_%02d_%02d.png" % (na, nb))
