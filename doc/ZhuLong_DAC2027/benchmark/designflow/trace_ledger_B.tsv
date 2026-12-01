@@ -1836,7 +1836,7 @@ y4kgh	zjqiao	hfeahpc505	88	spice_sim	parked	EDA-Eval-DesignFlow-CrcAlertFixGen-0
 1789094746768_aehkg.messages.json	wellesc	hfeg0plg17	198	spice_sim	case	EDA-Eval-DesignFlow-SpiceFaninEscapeResolverProduce-001	2026-11-30 06:33	r1534 fanin escape resolver produce
 1795771352976_dn2ij.messages.json	joeyl	hfeg0plg53	184	spice_sim	case	EDA-Eval-DesignFlow-WckC2cSubcktNormalizerProduce-001	2026-11-30 07:19	
 1795606362897_erb23.messages.json	weiyue	hfeg0pkn005	47	spice_sim	case	EDA-Eval-DesignFlow-G5CipCfgVersionDiffProduce-001	2026-11-30 08:28	
-1795423592036_8tr1d.messages.json	botaoj	hfeg0plg99	180	spice_sim	parked		2026-11-30 08:49	r1541 peek: Q&A troubleshooting (.sp Permission denied -> aether-tool-qa knowledge base search), check难有牙, same pattern r1539 parked
+1795423592036_8tr1d.messages.json	botaoj	hfeg0plg99	180	spice_sim	parked		2026-12-01 22:38	Q&A troubleshooting (perm-denied/bsub/file-size/Aether net highlight/SDL mode/view png), 65msgs short Q&A, no portable subtask, weak check
 1789874858149_85zm3	wellesc	hfeg0pkn004	315	spice_sim	case	EDA-Eval-DesignFlow-WvDiffManifestProduce-001	2026-11-30 13:29	
 1789551745055_nvkrf.messages.json	e0020134	hfhds201	250	characterization	case	EDA-Eval-DesignFlow-AetherAutoDrawDeckProduce-001	2026-11-30 14:05	
 1795519420022_o4dqv.messages.json	weiyue	hfeg0pkn005	38	spice_sim	case	EDA-Eval-DesignFlow-VtsatIdsatFitExtractProduce-001	2026-11-30 17:16	
