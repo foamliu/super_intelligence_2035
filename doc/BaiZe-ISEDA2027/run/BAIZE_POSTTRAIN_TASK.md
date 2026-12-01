@@ -1,7 +1,60 @@
 # BAIZE_POSTTRAIN_TASK.md
 
 
-> ## 🔴🔴🔴 用户令 · 2026-11-30 08:4x（**最高优先 · 覆盖下列全部旧令的排期**）
+> ## 🔴🔴🔴 用户令 · 2026-12-01 11:0x（**新令 · A0 链跑完后接续执行**）
+>
+> **用户原话**：「除了 MiniCPM5-2B 和 Qwen3.5-2B，还有哪些 agentic 强悍的 1-4B 模型」→ 调研后用户令：「选 3-5 个下载，排队评测（1-run 就够了）」。
+>
+> **背景**：当前 A0（MiniCPM5-2B）和 A1（Qwen3.5-2B）已在 EDA-Eval-PyAether 158 题上评测。用户想 survey 其他 agentic 强势的 1-4B 模型，看哪些在 EDA 脚本任务上有竞争力。1-run 快速 survey，不做 5-run。
+>
+> **本令任务**：
+>
+> **选定的 4 个模型（按评测优先序）**：
+>
+> | # | 模型 | HuggingFace ID | 参数 | License | 选它的理由 |
+> |:--|:--|:--|:--|:--|:--|
+> | 1 | Phi-4-mini-instruct | `microsoft/Phi-4-mini-instruct` | 3.8B | MIT | 推理链最强；工具调用失败会自动分析错误重试（小模型罕见）；BFCL v4 低-中 80s；Local Agent Bench #1 |
+> | 2 | Qwen3-4B-Instruct | `Qwen/Qwen3-4B-Instruct` | 4B | Apache 2.0 | BFCL v4 sub-7B 榜首，并行函数调用最强；与 A1(Qwen3.5-2B) 同家族可对比 |
+> | 3 | granite-4.1-3b-instruct | `ibm-granite/granite-4.1-3b-instruct` | 3.4B | Apache 2.0 | IBM 企业级 tool calling，schema 遵循好；RunMyLLM agents shortlist |
+> | 4 | LFM2-1.2B | `LiquidAI/LFM2-1.2B` | 1.2B | 待确认 | 状态空间混合架构；Local Agent Bench #1（与 Phi-4-mini 并列），延迟最低 |
+>
+> **执行步骤**：
+>
+> 1. **下载模型**（现在就可以开始，不占 GPU）：
+>    - 下载到 `/nas_data/app.e0031982/models/` 下
+>    - 用 `huggingface-cli download` 或 `git lfs clone`
+>    - 下载完验证文件完整性
+>
+> 2. **排队评测**（A0 5-run 链跑完后开始，或 GPU5 空闲时开始）：
+>    - **逐个模型** serve → eval → 记录 → 下一个（串行，不并行）
+>    - 每个模型：用新框架（vLLM 0.33.0 + cu130）起 serve → 1-run eval（158 题，Pass@1，2500s，`-p 8 -n`）
+>    - **口径与 A0_base_ragfix 一致**：has-RAG :9003 + 沙盒可达 + no_sandbox prompt + cline harness + PreToolUse hook
+>    - 如果某模型 vLLM 不支持（如 LFM2 非 transformer 架构），跳过并在报告中标注 `SKIP(vLLM不支持)`
+>    - 如果某模型需要特殊 parser（如 MiniCPM5 的 skip_special_tokens=false），自行处理
+>
+> 3. **交付物**（每个模型）：
+>    - `baseline_<model_name>_run1_pertask.json`
+>    - `baseline_<model_name>_run1_summary.json`（含 pass_rate、模型路径、serve 参数、口径）
+>    - 所有模型完成后出一份汇总：`reports/report_small_model_survey_zh.html`
+>      - 表格：模型 / 参数 / Pass@1 / 通过题数 / 与 A0(39.24%) / A1(2.15%) 对比
+>      - 逐题画像：哪些题多个模型都 pass / 都 fail
+>
+> 4. **调度纪律**：
+>    - 🚫 不碰 GPU0-3 / GPU6-7
+>    - 🚫 不 kill A0 5-run 链（等它跑完）
+>    - ✅ 可用 GPU4（A0 链跑完后）或 GPU5（A1 serve 可停，A1 5-run 已完成）
+>    - ✅ 下载模型不占 GPU，可与 A0 链并行
+>    - 🔴 串行纪律：起 eval 前 `pgrep -af '5run_eval|run_cline'` 确认无在跑
+>    - 🔴 B1 身份四证（每个模型 serve 后验证 model name + 路径）
+>
+> 5. **注意**：
+>    - 这 4 个模型的 tool calling 格式可能各不相同（special tokens / parser），需逐个适配
+>    - LFM2 是非 Transformer 架构（状态空间混合），vLLM 可能不支持 → 如果不支持就跳过，不折腾
+>    - Phi-4-mini 和 Qwen3-4B 是重点（agentic benchmark 最强），优先评测
+>    - 1-run 只做 survey，发现好的模型后续可补 5-run
+
+---
+> ## 🔴🔴🔴 用户令 · 2026-11-30 08:4x（**A0 新框架 5-run · 跑完后接续上面的模型 survey 令**）
 >
 > **用户原话**：「重新用新框架测 A0」
 >
