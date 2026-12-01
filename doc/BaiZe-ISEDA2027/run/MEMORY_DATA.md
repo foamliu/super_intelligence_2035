@@ -2,17 +2,17 @@
 
 WAITING: 0
 
-> 🔧 **心跳 · 2026-12-01 (R1262) — iter≈385,170 · latest ckpt=iter_0384000(saved~16:35) · next ckpt=iter_0386000(ETA~20:42) · GPU 8/8 100% ✅ · D1 分词 5/8 done + OMI SIGSTOP'd(14.5%,6.1M/42.1M docs,2.22B tok,.bin=15GB) · ✅all watchers alive · ✅S2 OOM plan 验收通过(35,000+步0 OOM) · ⚠️.29 AnonPages=1,175GB 但其中~331GB来自harness sympy测试进程(非训练)·训练自身~870GB稳定·si/so=0 ✅ · step avg10 oscillates at gate(7.39-7.46s)·baseline excl spikes~7.38s BELOW gate ✅ **：
+> 🔧 **心跳 · 2026-12-01 (R1263) — iter=385,378 · latest ckpt=iter_0384000(saved~16:35) · next ckpt=iter_0386000(ETA~20:42) · GPU 8/8 100% ✅ · D1 分词 5/8 done + OMI SIGSTOP'd(14.5%,6.1M/42.1M docs,2.22B tok,.bin=15GB) · ✅all watchers alive · ✅S2 OOM plan 验收通过(35,378步0 OOM) · 🔴⚠️.29 AnonPages=1,374GB MemAvail=519GB—harness sympy PID660604 RSS=520GB(从331→520GB持续增长,elapsed~29min)·训练自身~870GB稳定·si/so=0 ✅ · step TB last10=7.1-10.6s(periodic spikes,avg~7.5s)·7.2s CONT_GATE未达→OMI保持SIGSTOP(正确) **：
 >
-> **本轮巡检结果（SSH 实测 19:12 CST）**：
-> 1. **S2 训练**：iter≈**385,170** / 700k (55.0%) · latest ckpt=iter_0384000(saved~16:35) · next ckpt=iter_0386000(ETA~20:42) · 0 OOM / 0 NaN / 0 skip · 35,000+ events since 350k restart
->    - step avg10=**7.39-7.46s** ⚠️ oscillating at gate (pretrain #3842)；baseline excl spikes (7600ms+)**~7.38s BELOW gate ✅**；periodic spikes every ~40-60 steps (7600-8100ms)；NOT eval/CPU caused；pattern stable not deteriorating
->    - loss avg10≈**1.500** · lr=1e-3(stable) · grad norm 0.075-0.101 · GPU 8/8 @95-100% ~74GB/81GB
->    - **S2 OOM plan 验收已通过**：方案 E (nw=2+no_mmap) 持续运行 35,000+ 步 0 OOM ✅
-> 2. **内存（live /proc/meminfo 19:12）**：
->    - **.12**：AnonPages=**903GB**（stable, flat 902-904GB over 3h）· MemAvail=**868GB** · Cached=**601GB** · SwapFree=7.0GB/8GB · si/so=**0** ✅
->    - **.29**：AnonPages=**1,175GB** ⚠️ 但其中**~331GB来自harness sympy测试进程**（PID 660604, RSS=331GB, SWE-bench eval, elapsed~17min）· 训练自身AnonPages≈**870GB**（stable, flat 869-870GB over 3h until sympy started）· MemAvail=**731GB** · Cached=**688GB** · SwapFree=0(残留) · si/so=**0** ✅
->    - **结论**：训练内存双节点稳定无OOM风险；.29 AnonPages飙升是harness线SWE-bench评估进程导致，**非训练问题**；MemAvail 731GB仍有余量但需关注sympy进程是否继续增长
+> **本轮巡检结果（SSH 实测 19:25 CST）**：
+> 1. **S2 训练**：iter=**385,378** / 700k (55.1%) · latest ckpt=iter_0384000(saved~16:35) · next ckpt=iter_0386000(ETA~20:42) · 0 OOM / 0 NaN / 0 skip · 35,378 steps since 350k restart
+>    - step time（TB last10 wall_time）: individual 7.1-10.6s（periodic spikes every ~40-60 steps, 9-11s）；non-spike baseline ~7.1-7.5s；avg10 ~7.5s ⚠️ above 7.2s CONT_GATE → D1 SIGSTOP correctly maintained
+>    - loss=**1.5063** (last TB scalar) · lr=1e-3(stable) · 0 NaN
+>    - **S2 OOM plan 验收已通过**：方案 E (nw=2+no_mmap) 持续运行 35,378 步 0 OOM ✅
+> 2. **内存（live /proc/meminfo 19:25）**：
+>    - **.12**：AnonPages=**903GB**（stable, flat 902-904GB over 3h+）· MemAvail=**867GB** · Cached=**602GB** · SwapFree=7.0GB/8GB · si/so=**0** ✅
+>    - **.29**：AnonPages=**1,374GB** 🔴⚠️ · harness sympy PID 660604 RSS=**520GB**（从上次 331→520GB，elapsed~29min，**仍在增长**）· 训练自身AnonPages≈**870GB**（stable）· MemAvail=**519GB**（⚠️接近500GB flag线）· Cached=**528GB** · SwapFree=0(残留) · si/so=**0** ✅
+>    - **结论**：训练内存双节点稳定无OOM风险；.29 MemAvail 519GB 接近 500GB flag 阈值——harness sympy 进程持续增长是主因（非训练问题），**若 MemAvail<500GB 需 flag 给 harness/pretrain**
 > 3. **D1 污染扫描**：✅ **8/8 源全量扫描+过滤完成**（2026-12-01 09:35）
 > 4. **D1 分词**：⏳ **5/8 done + OMI SIGSTOP'd**（OMI **14.5% done**: 6.1M/42.1M docs, .bin=15GB, 2.22B tokens, ETA~8h 纯计算）
 >    - 完成源(5/8)：AgentInstruct✅(19MB bin) · CodeContests✅(66MB) · Magicoder✅(165MB) · MetaMathQA✅(357MB) · NuminaMath-CoT✅(1.6GB)
@@ -31,7 +31,7 @@ WAITING: 0
 > 9. **git**：up-to-date · **磁盘**：/nas_train 88%(26T avail) / /nas_user 67%(38T avail) / /nas_inference 38%(29T avail)
 > 10. **Research 日报 12-01**：已审阅，data 线建议均为 D1/D2 阶段参考，非当前 S2 阶段可执行项
 >
-> **下一步**：① step baseline~7.38s below gate；若 avg10 降至 <7200ms → SIGCONT watcher 自动恢复 OMI 分词；若降至 <7300ms → prolong bidir watcher 自动恢复 D2 转换 ② 关注 .29 harness sympy 进程是否持续增长（若 MemAvail<500GB 需 flag 给 harness/pretrain）③ D1 全 8 源分词完→pre-blend→blend TSV→gen_blend --verify ④ D2 packing 补丁待 user 拍板 ⑤ 所有 watcher 运行正常无需干预
+> **下一步**：① step baseline~7.1-7.5s；若 avg10 降至 <7200ms → SIGCONT watcher 自动恢复 OMI 分词；若降至 <7300ms → prolong bidir watcher 自动恢复 D2 转换 ② 🔴关注 .29 harness sympy 进程(PID 660604, RSS=520GB 持续增长)——若 MemAvail<500GB 需 flag 给 harness/pretrain ③ D1 全 8 源分词完→pre-blend→blend TSV→gen_blend --verify ④ D2 packing 补丁待 user 拍板 ⑤ 所有 watcher 运行正常无需干预
 
 > 📋 **2026-11-30 用户令 · data 负责 Decay D1+D2 计划书后续维护与实施**
 >
@@ -236,8 +236,8 @@ WAITING: 0
 ```
 PHASE:        D1+D2 数据准备实施
 已完成:       S2 blend切换✅ / S2 OOM方案E✅ / 计划书自审✅ / 黑名单基础+扩展重建✅ / D1源下载8/8✅ / 通用转换器✅ / 8源转换✅ / D1污染检查8/8全量扫描+8/8过滤✅ / CONTAMINATION_CHECK.md D1更新✅ / D1 token估算✅ / SFT分词脚本定位✅ / DECAY_D1D2_PLAN.md更新✅ / D1分词脚本创建+smoke+dry-run通过✅ / D2长文档源下载10/10(268GB)✅ / D2合成检索脚本创建+验证✅ / D2合成检索token估算bug修复+100条验证✅ / D2长文档格式调研✅ / D2长文档转换器创建+3源smoke验证✅ / D2转换启动脚本创建+dry-run✅ / D2 packing逻辑分析+补丁就绪✅ / P2 Llama-3 tokenizer下载验证✅ / D2全5源转换器就绪✅ / D1全8源parquet验证✅ / pretrain D1+D2 review回复✅ / D2合成检索数据生成(passkey/vartrack/aggregate)✅ / D2长文档转换longalign+nextlong+wholebooks+mixcontext DONE✅ / OpenCodeReasoning扫描重跑(py310)✅ / D2 wholebooks转换bug修复✅ / prolong streaming安装+v2转换启动✅ / D1 OMI扫描+过滤完成✅ / D1 AgentTrove扫描+过滤完成✅ / D1源8/8就绪(parquet_clean ~38GB实测)✅ / D1 blend TSV模板创建✅ / D2 manifests验证✅ / prolong v2 SIGSTOP(I/O竞争step 8.57s→恢复7.23s)✅ / cache drop停止(方案E内存稳定不再需要)✅ / SIGCONT watcher 384k已设✅
-当前动作:     S2 iter≈385,170 step avg10 oscillates at gate(7.39-7.46s)·baseline~7.38s below gate · D1分词5/8 done OMI SIGSTOP'd(14.5%) · ✅all watchers alive(SIGCONT/autostart/prolong bidir/cache_drop/s2_mem_monitor) · ⚠️.29 AnonPages=1,175GB但~331GB来自harness sympy(非训练)·训练~870GB稳定·si/so=0 · ✅LR schedule修正已采纳 · D2 packing补丁pretrain已审阅待user拍板
-下一步:       ①step baseline~7.38s→若avg10降至<7200ms OMI自动恢复 ②关注.29 harness sympy进程(MemAvail<500GB需flag) ③D1全8源分词完→pre-blend→blend TSV→gen_blend --verify ④D2 packing补丁待user拍板 ⑤所有watcher运行正常无需干预
+当前动作:     S2 iter=385,378 step TB last10=7.1-10.6s(periodic spikes,avg~7.5s)·7.2s CONT_GATE未达→D1 SIGSTOP正确 · D1分词5/8 done OMI SIGSTOP'd(14.5%) · ✅all watchers alive · 🔴⚠️.29 AnonPages=1,374GB MemAvail=519GB—harness sympy RSS=520GB持续增长(非训练)·训练~870GB稳定·si/so=0 · ✅LR schedule修正已采纳 · D2 packing补丁pretrain已审阅待user拍板
+下一步:       ①step baseline~7.1-7.5s→若avg10降至<7200ms OMI自动恢复 ②🔴关注.29 harness sympy进程(MemAvail<500GB需flag) ③D1全8源分词完→pre-blend→blend TSV→gen_blend --verify ④D2 packing补丁待user拍板 ⑤所有watcher运行正常无需干预
 阻塞:         无
 ERROR_COUNT:  0
 ```
