@@ -1533,3 +1533,4 @@ messages_jekw4.json	legendd	hfeg0plg78	394	layout_aether	parked		2026-11-30 09:4
 1795586812540_a4bc5.messages.json	yzwang	hfeg0plg56	224	physical_verify	case	EDA-Eval-DesignFlow-SpacePlugPatternGen-001	2026-12-01 18:16	space_PLUG DRC pattern function; deepread note a4bc5_space_plug_drcpv.md; DEBT synthesis next round
 1795696472962_eniu7.messages.json	ellawu	hfeg0pnd002	214	physical_verify	case	EDA-Eval-DesignFlow-ImplantFillHeadlessRunner-001	2026-12-01 19:20	
 1794797613896_l9na3	jzeng	hfeg0plg87	160	layout_aether	case	EDA-Eval-DesignFlow-AutoViaMaxFillGen-001	2026-12-01 19:50	
+1794795130936_ll03q	e0047722	hfeg0plg94	48	physical_verify	case	EDA-Eval-DesignFlow-DrcWaiverScanGen-001	2026-12-01 21:57	
