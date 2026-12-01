@@ -1,4 +1,5 @@
-WAITING: 0（r1857: 交付 Dbc2FsAnchorPort-001 eda_other L1, 8zbfs(mc108 chentong@hfeg0pkn003) 单轮闭环, 13 断言, A 档 trace-faithful, covered 641→642(642/5432=11.8%). 详 daily_A_2026-12-02.md §r1857）
+WAITING: 0（r1858: 池审计轮, 无 case 交付. 发现 ledger drift(权威 covered=2507 from case JSONs vs ledger 642 A-cases; 多个已交付 case 无 ledger 行, 如 DCSynth-001=2xcr9) + A 域 adom_unique 池(110 会话) 枯竭(全 110 已 cased/parked 跨 4 shard, truly-untouched=0). 最新 scan=ssh_eda_search_20261130_041358(2 天前), 无更新 scan. DEBT:1 下轮须先 trigger fresh scan(daily_eda_scan.sh) 或复活 parked A 会话. 详 daily_A_2026-12-02.md §r1858）
+→ r1858 详块见 daily_A_2026-12-02.md §r1858（r1858: 池审计轮, 无 case. ledger drift + adom_unique A 池枯竭(truly-untouched=0). DEBT:1 下轮 fresh scan 或 parked 复活. 详 daily §r1858）
 → r1857 详块见 daily_A_2026-12-02.md §r1857（r1857: 交付 Dbc2FsAnchorPort-001 eda_other L1, 8zbfs(mc108 chentong@hfeg0pkn003) 单轮闭环, 13 断言, A 档 trace-faithful, covered 641->642. 详 daily §r1857）
 → r1856 详块见 daily_A_2026-12-02.md §r1856（r1856: 交付 ZaocuoWin2LinuxPortProduce-001 eda_other L1, tofo3(mc113 chentong@hfeg0pkn003) 承 r1855 DEBT 收口单轮闭环, 13 断言, A 档 trace-faithful, covered 640->641. 详 daily §r1856）
 → r1855 详块见 daily_A_2026-12-02.md §r1855（r1855: DEBT 1 deepread 未合成, tofo3 深读+case 设计就绪, x9mbc/qko7b parked(doc 类), covered 640 不变. 详 daily §r1855）
