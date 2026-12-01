@@ -2,7 +2,7 @@
 
 WAITING: 0
 
-> 🔧 **心跳 · 2026-12-01 (R1207) — AT scan 24/37(65% ETA~1h) + mixcontext 155/227(68%) + prolong v2 19GB写入中 + S2 iter=379,870 step avg50=7.413s ⚠️(marginally above gate) · scan_contamination.py --workers fix ✅ committed**：
+> 🔧 **心跳 · 2026-12-01 (R1208) — S2 step time 深度排查完成：avg50=7.393s ✅(恢复低于gate) · 根因=NFS I/O 竞争(prolong写入25GB→/nas_user) · AT scan 26/37 + mixcontext 173/227(76%) + prolong 25GB · 2/3 竞争源将在~1h内自然消失 · scan_contamination.py --workers fix ✅ committed**：
 >
 > **本轮完成的工作**：
 > 1. **scan_contamination.py `--workers` 并行化修复 ✅ 已提交**（commit 84ef61e879）：加 `ThreadPoolExecutor`，`--workers N` 现在真正并行扫描多文件。当前运行的 AT scan 使用旧代码（单线程），下次扫描将自动使用并行版。
@@ -16,8 +16,8 @@ WAITING: 0
 >    | CodeContests | 13,416 | 17 | 0.13% | CONTAMINATED | 13,399 | ✅ |
 >    | OpenMathInstruct-2 | 21,258,507 | 200,876 | 0.94% | CONTAMINATED | 21,057,631 | ✅ |
 >    | OpenCodeReasoning | 735,255 | 3,646 | 0.50% | CONTAMINATED | 731,609 | ✅ |
->    | AgentTrove | ~1.06M(24/37 files) | ~15K+(累计) | ~1.4%(估) | 🔄 scanning | — | 24/37 files done, ETA ~1h |
->    - AT scan 日志 `/tmp/scan_agenttrove_v2.log`：p0000-p0023 完成，p0024 进行中。污染率范围 0.3%-11.3%（p0018 最高 11.28%），AgentTrove 是 D1 中污染最重的源。37 parquet / ~18GB，单线程（旧代码），~5.5min/file。
+>    | AgentTrove | ~1.06M(26/37 files) | ~15K+(累计) | ~1.4%(估) | 🔄 scanning | — | 26/37 files done, ETA ~1h |
+>    - AT scan 日志 `/tmp/scan_agenttrove_v2.log`：p0000-p0025 完成，p0026 进行中。污染率范围 0.3%-11.3%（p0018 最高 11.28%），AgentTrove 是 D1 中污染最重的源。37 parquet / ~18GB，单线程（旧代码），~5.5min/file。
 >    - `batch_filter.py` 就绪，待 AT scan JSON 输出后执行过滤。
 > 3. **D2 长文档转换进度**：
 >    | 源 | 状态 | parquet | 大小 |
@@ -25,18 +25,24 @@ WAITING: 0
 >    | longalign | ✅ DONE | 1 | 317MB |
 >    | nextlong | ✅ DONE | 205 | 11.75GB |
 >    | wholebooks | ✅ DONE | 44 | 45.20GB |
->    | mixcontext | 🔄 155/227 (68%) | 155 | ~14GB |
->    | prolong v2 | 🔄 p0000 (19GB, 写入中) | 1 | 19.0GB |
->    - mixcontext ETA ~40min（72 files × ~40s）
->    - prolong v2 进程活跃（pid 3535493, ni=19, 99% CPU, ~1h elapsed），p0000=19GB（ProLong 含 512K 超长文档，单 parquet 较大属正常）
-> 4. **S2 训练状态**：iter=**379,870**/700k · 0 OOM · 0 NaN · 0 skip · step avg50=**7.413s** ⚠️（marginally above 7.4s gate，个别步达 7.96s/8.03s）· loss=1.49-1.53 · AnonPages .12=906GB / .29=870GB · MemAvailable .12=936GB / .29=1,023GB · SwapFree .12=7.0GB / .29=~0(残留) · si/so=0 ✅ · 自 S2 重启（iter 350k）已跑 ~29,870 步 0 OOM
->    - ⚠️ **step time 压力分析**：.12 load avg=29.4，3 个 D1/D2 转换进程（ni=19, 各~100% CPU）+ 2 个 opencode（ni=0, 23% CPU）贡献 I/O + CPU 争用。转换进程已 nice=19，但 NFS I/O 仍竞争。pretrain #3813（11-30 16:12）已记录此问题，trend recovering。当前 7.413s vs gate 7.4s，差 0.013s，在波动范围内。
+>    | mixcontext | 🔄 173/227 (76%) | 173 | ~19GB |
+>    | prolong v2 | 🔄 p0000 (25GB, 写入中) | 1 | 25.0GB |
+>    - mixcontext ETA ~30min（54 files × ~40s）
+>    - prolong v2 进程活跃（pid 3535493, ni=19, 99% CPU, 35GB RSS, ~2h elapsed），p0000=25GB（ProLong 含 512K 超长文档，单 parquet 较大属正常）
+> 4. **S2 训练状态**：iter=**379,963**/700k · 0 OOM · 0 NaN · 0 skip · step avg50=**7.393s** ✅（低于 7.4s gate）· avg200=7.383s ✅ · loss=1.44-1.52 · AnonPages .12=906GB / .29=870GB · MemAvailable .12=936GB / .29=1,024GB · SwapFree .12=7.0GB / .29=~0(残留) · si/so=0 ✅ · 自 S2 重启（iter 350k）已跑 ~29,963 步 0 OOM
+>    - ✅ **step time 深度排查完成（R1208）**：R1207 记的 avg50=7.413s 是瞬时读数，已恢复至 7.393s。根因 = **NFS I/O 竞争**（非 CPU 竞争）：
+>      - **.12**：224 核 / load avg=29.86（13%）/ vmstat wa=**0**（无 I/O wait）→ CPU 不是瓶颈
+>      - **.29**：224 核 / load avg=27.61（12%）/ vmstat wa=**0** / GPU 96-100% / harness 148% CPU（1.5/224 核，可忽略）→ GPU compute 饱和但 CPU/I/O 不是瓶颈
+>      - **竞争路径**：训练 DataLoader 从 `/nas_user/pre-blend/*` 读（NFS server 10.239.22.32:vol_CTE0_data02）；prolong 转换向同一 NFS volume 写 25GB（+增长中）；mixcontext 写 ~19GB（173 files）；AgentTrove scan 从 `/nas_user/d1_sources/` 读 → 共享 NFS server 导致间歇性 read latency spike → GPU 短暂等数据 → step time 偶发 7.8-8.0s
+>      - **GPU 利用率反相关**：step=7.21s→1006 TFLOP/s，step=7.95s→912 TFLOP/s（确认 DataLoader starvation）
+>      - **ionice -c 3 对 NFS 无效**（NFS I/O 调度在 server 侧），nice=19 已限 CPU 但不限 I/O
+>      - **缓解**：① AgentTrove scan ~1h 内完成（自然消除 1/3 竞争源）② mixcontext ~30min 完成（再消除 1/3）③ prolong 是最重 I/O writer 但最不紧急（D2 数据 ETA Feb 2027），若 avg50 持续 >7.4s 可 SIGSTOP 暂停 ④ 当前无需行动，趋势稳定
 > 5. **git**：已 fetch origin，local up-to-date。
 >
 > **D1 数据准备进度**：
 > - D1 源下载：✅ 8/8 完成（~82GB）
 > - D1 源转换：✅ 8/8 parquet（content 列）验证通过
-> - D1 污染检查：✅ 7/8 全量扫描+过滤完成 · 🔄 1/8 (AgentTrove) 扫描 24/37 files done（ETA ~1h）
+> - D1 污染检查：✅ 7/8 全量扫描+过滤完成 · 🔄 1/8 (AgentTrove) 扫描 26/37 files done（ETA ~1h）
 > - D1 分词脚本：✅ `d1_tokenize_launch.sh` 就绪（含 S2 step gate 检查 ≤7.4s）
 > - `batch_filter.py` 就绪，待 AT scan JSON 出 total_docs>0 后执行
 >
