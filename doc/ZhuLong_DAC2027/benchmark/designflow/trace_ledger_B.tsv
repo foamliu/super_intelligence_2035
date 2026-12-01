@@ -1928,3 +1928,4 @@ y4kgh	zjqiao	hfeahpc505	88	spice_sim	parked	EDA-Eval-DesignFlow-CrcAlertFixGen-0
 1795743174087_eg8al.messages.json	lorikx	hfeg0plg52	28	spice_sim	parked		2026-12-02 01:09	single-turn explain-project Q&A, no portable checkable deliverable, not B-GOLD r1656
 1795778412862_nb3hf.messages.json	adaml	hfhds201	59	characterization	case	EDA-Eval-DesignFlow-TspcPvtCollectProduce-001	2026-12-02 01:30	TSPC_RVT PVT characterization via Spice_Agent, make_deck+collect_pvt portable kernel, r1656
 1795498712849_oj0wq.messages.json	gallopc	hfeg0plg86	74	spice_sim	case	EDA-Eval-DesignFlow-FineSimPlatformNetlistAdaptProduce-001	2026-12-02 02:01	
+1795588310897_2bera.messages.json	t0002607	hfeg0plg94	76	spice_sim	case	EDA-Eval-DesignFlow-WaveDumpReadFailRtGroupProduce-001	2026-12-02 02:26	
