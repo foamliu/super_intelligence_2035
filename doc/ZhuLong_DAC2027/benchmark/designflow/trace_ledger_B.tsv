@@ -1924,3 +1924,6 @@ y4kgh	zjqiao	hfeahpc505	88	spice_sim	parked	EDA-Eval-DesignFlow-CrcAlertFixGen-0
 1795397877310_vd66h.messages.json	tongni	hfeg0plg65	77	spice_sim	case	EDA-Eval-DesignFlow-NetlistR1234CheckProduce-001	2026-12-01 23:11	
 1795499927457_mcoka.messages.json	t0002607	hfeg0plg94	83	spice_sim	case	EDA-Eval-DesignFlow-SramVecRtScanProduce-001	2026-12-02 00:31	
 1795232431411_8n35n	zoeyr	hfeg0plg73	66	spice_sim	case	EDA-Eval-DesignFlow-CsLossMt0CollectProduce-001	2026-12-02 01:01	
+1789XXXXX_eg8al.messages.json	lorikx	hfeg0plg52	28	spice_sim	parked		2026-12-02 01:07	placeholder typo claim, cleaned r1656
+1795743174087_eg8al.messages.json	lorikx	hfeg0plg52	28	spice_sim	parked		2026-12-02 01:09	single-turn explain-project Q&A, no portable checkable deliverable, not B-GOLD r1656
+1795778412862_nb3hf.messages.json	adaml	hfhds201	59	characterization	case	EDA-Eval-DesignFlow-TspcPvtCollectProduce-001	2026-12-02 01:30	TSPC_RVT PVT characterization via Spice_Agent, make_deck+collect_pvt portable kernel, r1656
