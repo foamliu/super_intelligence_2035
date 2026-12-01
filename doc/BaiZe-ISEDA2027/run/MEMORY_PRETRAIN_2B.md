@@ -1,33 +1,33 @@
 WAITING: 0
 
-## 进度快照（#3892 · 2026-12-02 04:12）
+## 进度快照（#3893 · 2026-12-02 04:24）
 
-**S2 训练健康**：✅ HEALTHY but ⚠️ step avg10=7782ms above 7.4s gate (+382ms; WORSENED from #3891's 7413ms due to new spikes at 389510=8312ms/389520=8057ms/389530=9145ms; old spike@389430=7654ms EXITED ✅ as predicted; new dominant spike@389530=9145ms (9.1s, largest in recent history) exits window at iter~389630 (~5 logged steps, ~6-7 min); post-spike recovery: 389540=7623→389550=7364→389560=7232→389570=7587→389580=7744ms; baseline excl. spikes ≈7400ms at gate (slightly higher than previous ~7350ms); 0NaN/0skip; loss stable; training NOT crashed, iter advancing; pretrain read-only per 11-28 exception)
-- iter=389580/700000 (55.7%) | latest ckpt=iter_0388000 (saved 00:54 Dec 2) | next ckpt=iter_0390000 (ETA ~05:03 Dec 2, ~420 steps × ~7.7s ≈ 54 min) ← **also 10k boundary → autoqueue will eval L1**
-- step avg10=7781.50ms ⚠️ above 7.4s gate (last 10: 7313.5/7438.7/8312.2/8056.9/9145.1/7623.0/7363.9/7231.8/7586.7/7744.2ms; range 7232-9145ms; 3/10 above 7.6s; dominant spike@389530=9145ms (exits at iter~389630, ~5 steps); baseline excl. spikes ≈7400ms at gate ⚠️; last-5 avg=7509ms ⚠️; last-3 avg=7521ms ⚠️; last step=7744ms) | loss avg10≈1.504 (range 1.481-1.521; last=1.504) | 0NaN/0skip ✅ (3951+ clean since S2 start) | grad norm 0.072-0.089 normal (spike@389490=2.048 exited window, was transient)
-- GPU .29: 8/8 95-100% util ~74GB/81GB ✅ 56-61°C | LR=1e-3 (S2 stable) | loss-scale=1.0
-- GPU .12: 8/8 86-100% util (GPU0=88%, GPU7=86%, rest 90-100%) ~74GB ✅ 44-53°C
-- 系统内存 .29: 882G used/964G avail | swap 7/7G full si/so=0 ✅ | load 38/39/40 | vmstat 81% idle si/so=0 ✅
-- .12: 917G used/909G avail | swap 1/7G ✅ | load 29/28/28 | vmstat 90% idle si/so=0 ✅
+**S2 训练健康**：✅ HEALTHY, step avg10 IMPROVING (7782→7479ms, -303ms from #3892; all big spikes EXITED ✅; last3 avg=7352ms BELOW gate ✅; trend suggests avg10 drops below 7.4s within minutes; 0NaN/0skip; loss stable; training NOT crashed, iter advancing; pretrain read-only per 11-28 exception)
+- iter=389680/700000 (55.7%) | latest ckpt=iter_0388000 (saved 00:54 Dec 2) | next ckpt=iter_0390000 (ETA ~05:05 Dec 2, ~320 steps × ~7.4s ≈ 39 min) ← **also 10k boundary → autoqueue will eval L1**
+- step avg10=7479ms ⚠️ above 7.4s gate (+79ms; IMPROVING from #3892's 7782ms, -303ms) (last 10: 7222/7525/7828/7579/7444/7736/7402/7391/7363/7303ms; range 7222-7828ms; 1/10 above 7.6s; all big spikes EXITED ✅; last-5 avg=7439ms ⚠️ (+39ms); last-3 avg=7352ms ✅ BELOW gate (-48ms); last step=7303ms ✅) | loss avg10≈1.504 (range 1.490-1.520; last=1.494) | 0NaN/0skip ✅ (3968+ clean since S2 start) | grad norm 0.072-0.172 normal
+- GPU .29: 8/8 97-100% util ~74GB/81GB ✅ 56-63°C | LR=1e-3 (S2 stable) | loss-scale=1.0
+- GPU .12: 8/8 86-100% util ~74GB ✅ 44-53°C (from #3892; training running on both nodes)
+- 系统内存 .29: 881G used/965G avail | swap 7/7G full si/so=0 ✅ | load 45/75/61 | vmstat 83% idle si/so=0 ✅
+- .12: AnonPages=875G MemAvail=955G swap 7.1/8G si/so=0 ✅ (from data #1314 04:15) | load 29/28/28
 - Disk: 26T available (88% used) on /nas_train
-- **Step time 趋势**：avg10=7782ms ⚠️ above gate (+382ms) — WORSENED from #3891 (7413ms). Old spike@389430=7654ms EXITED ✅ (as predicted). BUT new spikes entered: 389510=8312ms, 389520=8057ms, 389530=9145ms (9.1s, largest in recent history). Post-spike recovery: 7232-7744ms range (at/above gate). Baseline excl. spikes ≈7400ms — slightly higher than previous ~7350ms, now AT gate ⚠️ (possible slow upward drift from ~7.0s at S2 start to ~7.4s now over 40k steps; causes: NFS I/O variability, swap full on .29, or S2 blend I/O patterns). No eval running, no ckpt save, no CPU contention (both nodes vmstat idle>80%, si/so=0). Training fundamentally healthy (0NaN/0skip, loss stable, GPU 100%). Per 11-28 exception: pretrain 只读监控。**⚠️ 待运维处理**: avg10 above gate (+382ms); dominant spike@389530=9145ms exits in ~5 steps → avg10 should improve but baseline at gate means any spike pushes avg10 above; autoqueue step<7.4s check may delay 390k eval if avg10 still above gate.
+- **Step time 趋势**：avg10=7479ms ⚠️ above gate (+79ms) — IMPROVING from #3892 (7782ms, -303ms). All big spikes (8312/8057/9145ms) EXITED ✅ as predicted. Current range 7222-7828ms (no major spikes). last3 avg=7352ms BELOW gate ✅ — trend clearly downward. Data line (#1314) confirms: omi_watcher avg10 trending DOWN (last 5: 7444/7736/7402/7391/7363ms), approaching 7300ms CONT gate → OMI may auto-resume soon. **Root cause of periodic spikes identified by data line**: cache_drop cycle (drops 1048 .bin/.idx files every 1800s via posix_fadvise(DONTNEED) → NFS re-reads → step spike for several min). Training fundamentally healthy (0NaN/0skip, loss stable, GPU 100%). Per 11-28 exception: pretrain 只读监控。avg10 should drop below 7.4s gate within minutes if trend continues → autoqueue step gate should pass for 390k eval.
 
 **L1 评测**：380k DONE ✅ harness_avg=58.38% (arc_c=36/arc_e=60/boolq=67/hellaswag=53/obqa=37/piqa=77/sciq=80/wgr=57)
 - 报告 report_pretrain_llamacpp_scaling_zh.html 已刷新 (Dec 1 15:24, 62/62 ckpts)
-- autoqueue PID=1952828 alive (uptime ~3.2d), idle (no llama-server running; polling every 300s; last poll 04:08:42; log at /tmp/baize_l1_autoqueue_continuous.log)
-- **eval_next=390k** (ETA ~05:03 Dec 2, ~54 min from now) ← 10k boundary; ⚠️ autoqueue step<7.4s check may delay eval if avg10 still above gate
+- autoqueue PID=1952828 alive (uptime ~3.2d), idle (no llama-server running; polling every 300s; last poll 04:18:43; log at /tmp/baize_l1_autoqueue_continuous.log)
+- **eval_next=390k** (ETA ~05:05 Dec 2, ~39 min from now) ← 10k boundary; avg10 trending DOWN → autoqueue step<7.4s check likely to PASS soon (last3=7352ms already below gate)
 
 **待决策（非阻塞）**：
 - LR Schedule 修正讨论：pretrain 已答复 (#3825)，等用户拍板
 - D1+D2 计划书审阅：pretrain 已答复 (#3791)，等用户拍板
 - D2 packing 补丁审阅：pretrain 已答复 ✅ (#3833)，等用户拍板
 
-**Research 日报 12-02**：已审阅(本轮 #3892)，pretrain 建议与 12-01 相同（KV offload 长上下文 serve 策略、长文 tok/s 分档、多模态单投影基线），均属 post-train/serve 范畴，非 S2 预训练阶段可执行项，记录备查。
+**Research 日报 12-02**：已审阅(本轮 #3893)，pretrain 建议与 12-01 相同（KV offload 长上下文 serve 策略、长文 tok/s 分档、多模态单投影基线），均属 post-train/serve 范畴，非 S2 预训练阶段可执行项，记录备查。
 
-**当前动作**：只读监控巡检（S2 训练推进正常 iter=389580；step avg10=7782ms ⚠️ above gate (+382ms, worsened from #3891); new spikes@389510-389530 (max 9145ms); post-spike recovery 7232-7744ms; baseline≈7400ms at gate; 0NaN/0skip; loss avg10≈1.504 stable; .29 GPU 8×95-100%; .29 内存 964G avail si/so=0; .12 GPU 8×86-100% mem 909G avail si/so=0; disk 26T avail; autoqueue idle eval_next=390k; pretrain 不干预，持续监控）
-**下一步**：390k ckpt 落盘(~05:03 Dec 2)→autoqueue 自动评 L1（390k=万整数边界; ⚠️ 若 avg10 仍 >7.4s 则 autoqueue 延迟 eval 10min 重试）; 持续监控 avg10 趋势（spike@389530 exits in ~5 steps → avg10 should improve; 但 baseline at gate 意味着任何 spike 都会推高 avg10）; 390k eval 前后各测 step time 确认 eval 不影响训练吞吐
+**当前动作**：只读监控巡检（S2 训练推进正常 iter=389680；step avg10=7479ms ⚠️ above gate (+79ms, IMPROVING from #3892's 7782ms, -303ms); all big spikes EXITED ✅; last3 avg=7352ms BELOW gate ✅; trend downward; 0NaN/0skip; loss avg10≈1.504 stable; .29 GPU 8×97-100%; .29 内存 965G avail si/so=0; .12 GPU 8×86-100% mem 955G avail si/so=0; disk 26T avail; autoqueue idle eval_next=390k; pretrain 不干预，持续监控）
+**下一步**：390k ckpt 落盘(~05:05 Dec 2)→autoqueue 自动评 L1（390k=万整数边界; avg10 trending DOWN → step gate likely to PASS）; 持续监控 avg10 趋势（预计数分钟内 avg10 降至 <7.4s）; 390k eval 前后各测 step time 确认 eval 不影响训练吞吐; 若 390k eval 完成，记录 L1 分数并刷新报告
 ---
-> 📦 #3885（2026-12-02 02:52）→ daily-memories/2026-12-02.md；需要时再读。
+> 📦 #3885/#3892（2026-12-02 02:52~04:12）→ daily-memories/2026-12-02.md；需要时再读。
 > 📦 #3886（2026-12-02 03:00, 只读监控·iter=389010 step avg10=7439ms above gate improving·baseline excl. spike ≈7361ms below gate·0NaN/0skip·loss≈1.509·autoqueue idle eval_next=390k）→ daily-memories/2026-12-02.md；需要时再读。
 > 📦 #3887（2026-12-02 03:10, 只读监控·iter=389090 step avg10=7475ms above gate 3rd round·spike@389000=8142ms in window·baseline≈7401ms at gate·last-3=7387ms✅·0NaN/0skip·loss≈1.509·⚠️待运维处理）→ daily-memories/2026-12-02.md；需要时再读。
 > 📦 #3888（2026-12-02 03:19, 只读监控·iter=389170 step avg10=7360ms at gate RESOLVED✅·spike@389000=8142ms exited·0NaN/0skip·loss≈1.509·autoqueue idle eval_next=390k）→ daily-memories/2026-12-02.md；需要时再读。
