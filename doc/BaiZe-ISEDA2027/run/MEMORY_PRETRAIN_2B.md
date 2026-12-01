@@ -1,19 +1,19 @@
 WAITING: 0
 
-## 进度快照（#3845 · 2026-12-01 19:36）
+## 进度快照（#3846 · 2026-12-01 19:48）
 
-**S2 训练健康**：✅ HEALTHY（训练推进正常；step avg10 因 1 次 transient spike(8459ms@385380) 略高于 gate，但 excl-spike baseline 7.357s 稳定低于 gate，最近 3 步回落趋势明显）
-- iter=385450/700000 (55.1%) | latest ckpt=iter_0384000 (saved 16:35) | next=386k (ETA~20:45, ~550 steps × ~7.4s ≈ 1.1h)
-- step avg10=7.467s ⚠️ marginally above gate (8459ms spike@385380 occurred post-#3844, inflating avg; excl spike avg9=7.357s ✅ BELOW GATE; most recent 3 logged steps 7346/7283/7306ms improving; 1 spike >7800ms (8459ms@385380); 1 spike >7500ms from TB (7810ms@385434); baseline ~7.30s stable below gate; range excl spike 7283-7465ms; NOT eval-caused (autoqueue idle), NOT CPU contention (vmstat 89% idle, si/so=0); pattern: transient spike inflating avg, baseline NOT deteriorating | loss avg10≈1.50 (stable 1.48-1.52) | 0NaN/0skip ✅ (35450+ clean since S2 start)
-- GPU 8/8 @94-100% ~74GB/81GB 54-61°C | LR=1e-3 (S2 stable) | grad norm 0.075-0.118 baseline (3 transient spikes: 1.479@385426, 0.198@385410, 0.300@385428; loss stable at those steps, transient; loss-scale=1.0 no FP8 overflow) | TFLOP ~980/GPU
-- 系统内存 .29: 875G used/973G avail (improved from #3844's 479G avail — temporary spike resolved) | swap 7/7G full but si/so=0 (vmstat: 0 si/0 so, 89% idle CPU) | load 41/38/35 | CPU 89% idle (load from GPU wait, not CPU contention)
+**S2 训练健康**：✅ HEALTHY（训练推进正常；step avg10=7.300s ✅ BELOW GATE — 8459ms spike 已滚出 avg10，baseline 稳定回落至健康区间；无新 spike 出现）
+- iter=385540/700000 (55.1%) | latest ckpt=iter_0384000 (saved 16:35) | next=386k (ETA~20:43, ~460 steps × ~7.3s ≈ 56min)
+- step avg10=7.300s ✅ BELOW GATE (range 7185-7426ms; #3845 的 8459ms spike@385380 已滚出 avg10；最近 10 步全部 <7.5s；baseline ~7.29s 稳定低于 gate；NOT eval-caused (autoqueue idle), NOT CPU contention (vmstat 88-90% idle, si/so=0) | loss avg10≈1.50 (stable 1.491-1.513) | 0NaN/0skip ✅ (35540+ clean since S2 start)
+- GPU 8/8 @95-100% ~74GB/81GB 57-63°C | LR=1e-3 (S2 stable) | grad norm 0.073-0.118 (stable baseline; #3845 的 transient spikes 0.198/0.300/1.479 已滚出; 无新 spike; loss-scale=1.0 no FP8 overflow) | TFLOP ~980/GPU
+- 系统内存 .29: 876G used/972G avail | swap 7/7G full but si/so=0 (vmstat: 0 si/0 so, 88-90% idle CPU) | load 15-32 | CPU 88-90% idle (load from GPU wait, not CPU contention)
 - .12: data-loading node (no contention); data 线 watchers 正常运行
-- **Step time 评估**：avg10=7.467s marginally above gate due to single 8459ms spike@385380 (one-off, post-#3844). Excl spike avg9=7.357s stable below gate. Most recent 3 logged steps (7346/7283/7306ms) trending down. 8459ms spike amplitude higher than #3844's max (7444ms) but is a single event, not a pattern. Baseline ~7.30s unchanged from #3844. NOT flagging ⚠️ (transient, not sustained; baseline healthy).
+- **Step time 评估**：avg10=7.300s ✅ BELOW GATE. #3845 的 8459ms spike@385380 已滚出 rolling avg10，当前最近 10 步全部 <7.5s（range 7185-7426ms）。Baseline ~7.29s 与 #3844 一致，确认 8459ms spike 为一次性事件。Grad norm 也回到 0.073-0.118 稳定区间，#3845 的 transient spikes 已滚出。训练健康，无需干预。
 
 **L1 评测**：380k DONE ✅ harness_avg=58.38% (arc_c=36/arc_e=60/boolq=67/hellaswag=53/obqa=37/piqa=77/sciq=80/wgr=57)
 - 报告 report_pretrain_llamacpp_scaling_zh.html 已刷新 (Dec 1 15:24, 62/62 ckpts)
 - autoqueue PID=1952828 alive, idle (no llama-server running; polling every 300s)
-- **eval_next=390k** (ETA ~04:50 Dec 2, ~4550 steps × ~7.4s ≈ 9.3h from now)
+- **eval_next=390k** (ETA ~04:50 Dec 2, ~4460 steps × ~7.3s ≈ 9.1h from now)
 
 **待决策（非阻塞）**：
 - LR Schedule 修正讨论：pretrain 已答复 (#3825)，等用户拍板
@@ -22,8 +22,8 @@ WAITING: 0
 
 **Research 日报 12-01**：已审阅（#3837），pretrain 建议均非当前 S2 阶段可执行项，记录备查。
 
-**当前动作**：只读监控巡检（S2 训练推进正常；step avg10 因 1 次 8459ms transient spike 略高于 gate，excl-spike baseline 7.357s 稳定低于 gate；grad norm 3 次 transient spike 但 loss 稳定；系统内存改善至 973G avail；无需干预，持续监控）
-**下一步**：386k ckpt 落盘(~20:45)→继续监控；390k ckpt 落盘(~04:50 Dec 2)→autoqueue 自动评 L1；持续监控 step time（关注 8459ms spike 是否为个例、grad norm spike 频率是否变化、baseline 是否保持低于 gate）
+**当前动作**：只读监控巡检（S2 训练推进正常；step avg10=7.300s ✅ 已回落至 gate 以下；8459ms spike 确认为一次性事件已滚出 avg10；grad norm 回归稳定 0.073-0.118；系统内存 972G avail 健康稳定；无需干预，持续监控）
+**下一步**：386k ckpt 落盘(~20:43)→继续监控；390k ckpt 落盘(~04:50 Dec 2)→autoqueue 自动评 L1；持续监控 step time（确认 baseline 稳定低于 gate）
 
 ---
 >
@@ -156,6 +156,8 @@ WAITING: 0
 > #3843 12-01 19:13 — S2监控(只读)·iter=385270/700k(55.0%)·step avg10=7.396s✅BELOW GATE(improved from #3842's 7.455s·8091ms spike@385170 rolled out of window·2 moderate spikes>7500ms(7526ms@385230,7562ms@385240)·no spikes>7800ms·excl spikes avg8=7.360s·baseline stable below gate)·loss avg10≈1.497(stable·range 1.483-1.512)·0NaN/0skip(35270+ clean since 350k)·GPU 8×100%/74GB/52-62°C✅·TFLOP~980/GPU·grad norm 2 transient spikes(0.334@385240,0.501@385250) loss stable·mem avail=666G swap=7/7G si/so=0✅ load=31-37·autoqueue idle polling 300s eval_next=390k(ETA~05:00 Dec2)·latest ckpt=384k(saved~16:35) next=386k(ETA~20:43)·HEALTHY✅
 
 > #3841 12-01 18:48 — S2监控(只读)·iter=385070/700k(55.0%)·step avg10=7.44s⚠️marginally above gate but IMPROVING trend(7.52→7.50→7.44)·0 spikes>7800ms in last 10·1 moderate spike 7777ms@385050·excl spike avg9=7.40s at gate·loss avg10≈1.497(stable·range 1.484-1.511)·0NaN/0skip(3506+ clean since 350k)·GPU 8×95-100%/74GB✅·mem avail=942G swap=7/7G si/so=0✅ load=20-45·autoqueue idle polling 300s eval_next=390k(ETA~05:00 Dec2)·latest ckpt=384k(saved~16:35) next=386k(ETA~20:42)·HEALTHY✅
+
+> #3846 12-01 19:48 — S2监控(只读)·iter=385540/700k(55.1%)·step avg10=7.300s✅BELOW GATE(#3845 的 8459ms spike@385380 已滚出 avg10·最近 10 步全部<7.5s range 7185-7426ms·baseline~7.29s 稳定·grad norm 回归 0.073-0.118 稳定区间·#3845 transient spikes 已滚出)·loss avg10≈1.500(stable·range 1.491-1.513)·0NaN/0skip(35540+ clean since 350k)·GPU 8×95-100%/57-63°C✅·mem avail=972G swap=7/7G si/so=0✅ load=15-32·autoqueue idle polling 300s eval_next=390k(ETA~04:50 Dec2)·latest ckpt=384k(saved~16:35) next=386k(ETA~20:43)·HEALTHY✅(step time confirmed healthy below gate, spike was one-off)
 
 > #3840 12-01 18:38 — S2监控(只读)·iter=384980/700k(55.0%)·step avg10=7.39s✅BELOW GATE(improved from #3839's 7.50s·1 spike>7800ms in 20 steps 8232ms@384800·baseline excl spikes=7.39s FLAT no drift·spike freq reduced 1/20 vs prev 17/200·NOT eval/CPU caused·vmstat 82-89% idle si/so=0)·loss avg10≈1.505(stable·range 1.493-1.524)·0NaN/0skip(34980+ clean since 350k)·GPU 8×71-92%/46-54°C✅·mem avail=972G swap=7/7G si/so=0✅ load=31-38·autoqueue idle polling 300s eval_next=390k(ETA~05:05 Dec2)·latest ckpt=384k(saved~16:35) next=386k(ETA~20:50)·HEALTHY✅(step time returned below gate, monitoring)
 
