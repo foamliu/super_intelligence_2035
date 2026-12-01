@@ -2,40 +2,46 @@
 
 WAITING: 0
 
-> 🔧 **心跳 · 2026-12-01 (R1272) — iter=386,359 · latest ckpt=iter_0386000 · next ckpt=iter_388000(~1,641 steps, ETA~3.2h) · GPU 8/8 95-100% ✅ · D1 分词 5/8 done + OMI RUNNING(6.1M/42.1M docs,14.5%,2.22B tok,.bin=16GB) · ✅6 watchers alive(.12=4+.29=2) · ✅S2 OOM plan 验收通过(36,359+步0 OOM) · AnonPages .29=871G/.12=904G stable·si/so=0 ✅ · ⚠️ SIGCONT watcher(1605958)已退出;OMI已被恢复运行(prol STAYS stopped) · D1 污染扫描 8/8 done(268K filtered) · D1 blend TSV 回填5源实测token数 ✅ **：
+> 🔧 **心跳 · 2026-12-01 (R1273) — iter=386,520 · latest ckpt=iter_0386000 · next ckpt=iter_388000(~1,480 steps, ETA~3.0h) · GPU 8/8 92-100% ✅ · D1 分词 5/8 done + OMI SIGSTOP'd(29% done,12.2M/42.1M docs,4.43B tok,.bin=17.3GB) · ⛔ OMI 已 SIGSTOP(step avg10=7.54s>7.4s gate) · ✅7 watchers alive(.12=5+.29=2) · ✅S2 OOM plan 验收通过(36,520+步0 OOM) · AnonPages .29=871G/.12=904G stable·si/so=0 ✅ · D1 污染扫描 8/8 done(268K filtered) · D1 blend TSV 回填5源实测token数 ✅ · **：**
 >
-> **本轮巡检结果（SSH 实测 21:29 CST）**：
-> 1. **S2 训练**：iter=**386,359** / 700k (55.2%) · latest ckpt=iter_0386000 · next=iter_388000(~1,641 steps, ETA~3.2h) · 0 OOM / 0 NaN / 0 skip · 36,359 steps since 350k restart
->    - loss=**1.5175** (TB精确读取) · lr=1e-3(stable) · 0 NaN
->    - GPU 8/8 @95-100% · ~74GB/81GB ✅
->    - **S2 OOM plan 验收已通过**：方案 E (nw=2+no_mmap) 持续运行 36,359+ 步 0 OOM ✅
-> 2. **内存（live /proc/meminfo 21:28）**：
->    - **.12**：AnonPages=**904GB**（stable）· MemAvail=**928GB** · Cached=**623GB** · SwapFree=7.0GB/8GB · si/so=**0** ✅
->    - **.29**：AnonPages=**871GB** ✅（stable）· MemAvail=**1,019GB** ✅ · SwapFree≈0(残留,无活跃换页) · si/so=**0** ✅
+> **本轮巡检结果（SSH 实测 21:49 CST）**：
+> 1. **S2 训练**：iter=**386,520** / 700k (55.2%) · latest ckpt=iter_0386000(saved 20:44) · next=iter_388000(~1,480 steps, ETA~3.0h) · 0 OOM / 0 NaN / 0 skip · 36,520 steps since 350k restart
+>    - loss avg10≈**1.49** (stable 1.47-1.52) · lr=1e-3(stable) · 0 NaN
+>    - GPU 8/8 @92-100% · ~74GB/81GB ✅
+>    - **S2 OOM plan 验收已通过**：方案 E (nw=2+no_mmap) 持续运行 36,520+ 步 0 OOM ✅
+> 2. **⚠️ step time（worker log 精确读取 21:49）**：
+>    - latest 10 steps: 7353/7488/7294/7278/7904/7824/**8320**/7369/7388/7614 ms
+>    - avg10 = **7.48s** ⚠️ (above 7.4s gate; excl-spike baseline=7.36s healthy)
+>    - 3 spikes >7.6s (7904@386470, 7824@386480, 8320@386490) — NFS transient
+>    - **action taken**：SIGSTOP OMI at 21:46 to reduce NFS I/O contention
+>    - post-SIGSTOP steps: 7369/7388/7614 ms → first 2 below 7.4s ✅, 3rd slightly above
+>    - OMI step watcher (PID 3311737) will auto-SIGCONT when avg10<7.3s for 2 readings
+> 3. **内存（live /proc/meminfo 21:40）**：
+>    - **.12**：AnonPages=**904GB**（stable）· MemAvail=**934GB** · Cached=**623GB** · SwapFree=7.0GB/8GB · si/so=**0** ✅
+>    - **.29**：AnonPages=**871GB** ✅（stable）· MemAvail=**1,017GB** ✅ · SwapFree≈0(残留,无活跃换页) · si/so=**0** ✅
 >    - **结论**：训练内存双节点稳定无OOM风险 ✅
-> 3. **D1 污染扫描**：✅ **8/8 源全量扫描+过滤完成**（2026-12-01 09:35）
+> 4. **D1 污染扫描**：✅ **8/8 源全量扫描+过滤完成**（2026-12-01 09:35）
 >    - 结果汇总：AgentInstruct 0%(CLEAN) · AgentTrove 3.74%(58713) · CodeContests 0.13%(17) · Magicoder 0.11%(80) · MetaMathQA 0.39%(3090) · NuminaMath-CoT 0.28%(2400) · OpenCodeReasoning 0.50%(3646) · OpenMathInstruct-2 0.94%(200876) · 总计 268K contam docs / 25.3M total (1.06%)
-> 4. **D1 分词**：⏳ **5/8 done + OMI RUNNING**（OMI 14.5% done: 6.1M/42.1M docs, .bin=16GB, 2.22B tokens, ETA~8h 纯计算）
->    - 完成源(5/8 with .done markers)：AgentInstruct✅(2.2M tok/8.4MB) · CodeContests✅(14.4M tok/56MB) · Magicoder✅(40.1M tok/153MB) · MetaMathQA✅(89.0M tok/340MB) · NuminaMath-CoT✅(415.1M tok/1.6GB)
->    - 进行中(1/8)：OpenMathInstruct-2▶️(PID 3571014 state=R, log last: 6.1M docs/2.22B tok@4281s, .bin=16GB)
+> 5. **D1 分词**：⏳ **5/8 done + OMI SIGSTOP'd**（OMI 29.0% done: 12.2M/42.1M docs, 4.43B tokens, .bin=17.3GB, ETA~19h remaining）
+>    - 完成源(5/8 with .done markers)：AgentInstruct✅(2.2M tok) · CodeContests✅(14.4M) · Magicoder✅(40.1M) · MetaMathQA✅(89.0M) · NuminaMath-CoT✅(415.1M)
+>    - 进行中(1/8)：OpenMathInstruct-2 ⛔ SIGSTOP'd(PID 3571014 state=T, 12.2M docs/4.43B tok@27810s, .bin=17.3GB, ionice=idle)
 >    - 未开始(2/8)：OpenCodeReasoning(80 parquet_clean,8.7GB ready)→AgentTrove(74 parquet_clean,17GB ready)
->    - **SIGCONT watcher(1605958)已退出**：OMI 已恢复运行(state=R)；prolong 仍 SIGSTOP'd(state=T) ✅
-> 5. **D1 blend TSV 回填**：✅ `blend_d1_template.tsv` 已回填 5 源实测 token 数 + epoch 估值
->    - AgentInstruct 2.2M tok(epoch 0.001) · CodeContests 14.4M(0.004) · Magicoder 40.1M(0.007) · MetaMathQA 89.0M(0.015) · NuminaMath-CoT 415.1M(0.052)
+>    - **OMI step watcher**(PID 3311737, .12)：CONT gate=7300ms/STOP gate=7400ms，自动管理 OMI SIGSTOP/SIGCONT
+> 6. **D1 blend TSV 回填**：✅ `blend_d1_template.tsv` 已回填 5 源实测 token 数 + epoch 估值
+>    - AgentInstruct 2.2M tok · CodeContests 14.4M · Magicoder 40.1M · MetaMathQA 89.0M · NuminaMath-CoT 415.1M
 >    - 待回填：OMI(分词中) · OpenCodeReasoning(未开始) · AgentTrove(未开始) · agent2609/sft2605(pre-blend 未建)
-> 6. **⚠️ step time 观察**：上轮 avg10=7454ms(>7.4s 但 trend↓)；OMI 已恢复运行，需关注 I/O 对 step time 影响
-> 7. **Watchers 存活** ✅（6 个，SIGCONT watcher 已退出）：
+> 7. **Watchers 存活** ✅（7 个）：
 >    - s2_mem_monitor: .12 PID 2529386(~73h) / .29 PID 957146(~73h)
->    - cache_drop: .12 PID 2612777(~2.8h) / .29 PID 3872960(~2.8h)
->    - D1 autostart watcher: PID 2659756(~7.7h, 检测到 launch script 在跑,正确跳过✅)
->    - prolong bidir watcher: PID 4088234(~4.4h, CONT=7300/STOP=7400; prolong stays stopped✅)
-> 8. **prolong v2 (D2 longdoc 转换)**：SIGSTOP'd（PID 3535493, .12, state=T）· 1 parquet(prolong_p0000.parquet=60GB, mtime 19:49)
+>    - cache_drop: .12 PID 2612777(~2.9h) / .29 PID 3872960(~2.9h)
+>    - D1 autostart watcher: PID 2659756(~7.9h, gate=7350ms, 正确跳过因 OMI 在跑✅)
+>    - prolong bidir watcher: PID 4088234(~4.6h, CONT=7300/STOP=7400; prolong stays stopped✅)
+>    - **OMI step watcher**: PID 3311737(.12, 新建, CONT=7300/STOP=7400)
+> 8. **prolong v2 (D2 longdoc 转换)**：SIGSTOP'd（PID 3535493, .12, state=T, etime~14.7h）· 1 parquet(prolong_p0000.parquet=60GB)
 > 9. **LR Schedule 修正**：✅ 已采纳 · D1: 1e-3→**1e-5**(100x) · D2: **1e-5 恒定** · D2-6 YaRN: **5e-6**(200步)
 > 10. **D2 packing 补丁**：run/data/d2_packing.patch 就绪，pretrain 已审阅(#3833)，**待 user 拍板**
-> 11. **D1 blend TSV**：`blend_d1_template.tsv` 已回填5源实测token数（17 源 · SFT:PT=70:30 · prop 已分配）
-> 12. **git**：up-to-date · **磁盘**：/nas_train 88%(26T avail) / /nas_user 67%(38T avail)
+> 11. **git**：up-to-date · **磁盘**：/nas_train 88%(26T avail) / /nas_user 67%(38T avail)
 >
-> **下一步**：① OMI 正在运行(14.5% done) → 完成后 autostart watcher 自动启动 OpenCodeReasoning → AgentTrove ② 监控 OMI 运行期间 step time 是否因 I/O 上涨 ③ D1 全 8 源分词完→pre-blend→blend TSV→gen_blend --verify ④ D2 packing 补丁待 user 拍板 ⑤ prolong bidir watcher 管理 prolong SIGSTOP/SIGCONT
+> **下一步**：① OMI SIGSTOP'd → 等 step time 恢复<7.3s 后 watcher 自动 SIGCONT → 完成后 autostart OpenCodeReasoning → AgentTrove ② 监控 step time 恢复趋势 ③ D1 全 8 源分词完→pre-blend→blend TSV→gen_blend --verify ④ D2 packing 补丁待 user 拍板 ⑤ prolong bidir watcher 管理 prolong SIGSTOP/SIGCONT
 
 > 📋 **2026-11-30 用户令 · data 负责 Decay D1+D2 计划书后续维护与实施**
 >
