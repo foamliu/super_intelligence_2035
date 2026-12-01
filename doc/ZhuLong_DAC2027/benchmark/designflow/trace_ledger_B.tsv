@@ -1885,3 +1885,4 @@ y4kgh	zjqiao	hfeahpc505	88	spice_sim	parked	EDA-Eval-DesignFlow-CrcAlertFixGen-0
 1790063869978_wotp5					case	EDA-Eval-DesignFlow-ErcSetupTclProduce-001	2026-12-01 10:06	r1621: ercSetup.tcl produce case (volt.csv+netlist->forceVoltDict), 12 cond, ref PASS+3neg FAIL, SKIP_RUN ok
 1795778602778_nsyiz.messages.json	adaml	hfhds201	168	spice_sim	case	EDA-Eval-DesignFlow-TspcCdlParaAuditProduce-001	2026-12-01 11:04	
 1795413826472_r891w	kaixuanx	hfeg0plg57	155	spice_sim	case	EDA-Eval-DesignFlow-QuadClkMeasDeckProduce-001	2026-12-01 11:50	
+1795661593128_96ffc	qijingx	hfeg0plg92	79	spice_sim	case	EDA-Eval-DesignFlow-PdnResMeasAuditProduce-001	2026-12-01 12:16	
