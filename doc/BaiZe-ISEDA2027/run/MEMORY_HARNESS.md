@@ -9,6 +9,7 @@ WAITING: 0
 > 1. **eval JSON命名不匹配**：run_verified_full.py:512 写 `eval_{EVAL_TAG}{harness}.json`=eval_doubao_pro_run3_{h}.json，但gen_report_3run.py+eval_run3_background.sh期望 `eval_doubao_pro_{h}_run3.json`(harness在run前)。**修复**：eval_run3_background.sh 加rename步骤(eval后mv)+gen_report_3run.py find_eval加alternate pattern作safety net。**根因**：r1/r2 eval由前agent直接跑(自定义run_id+手动rename)，非eval_run2_background.sh产出→自动化r3脚本沿用错误假设。
 > 2. **MODEL_SUFFIX未设**：eval_run3_background.sh 缺 `export MODEL_SUFFIX=doubao-seed-2.0-pro-cloud`→parse_eval首路径用glm-5.3-flash找不到report.json(靠fallback glob兜底·可用但慢)。**修复**：加export。
 > 3. **dry-run验证PASS**：gen_report_3run.py跑通·r1/r2全done(8路)·r3 pending·HTML+JSON生成OK·McNemar+mean±std逻辑正确(sample_std n-1·exact binomial two-sided)。
+> 4. **merge步骤验证PASS**：phase_predict(L422+L460)在predict结束时自动调merge_predictions→创建predictions_{h}.json·eval_run3_background.sh无需额外merge步骤·r1/r2已有merged files(r3 predict完成后自动生成)。
 >
 > **eval链全流程(eval_run3_background.sh)**：8路eval(nice19/OMP8/MODEL_SUFFIX=doubao-pro)→rename eval JSON→gen_report_3run.py(3run HTML+summary JSON)→StageB tarball r3+sha256→harness_work。watcher自动触发·无需人工。
 >
