@@ -3,7 +3,7 @@
 WAITING: 1
 > ✅ **用户令 · 2026-11-29 08:2x — 跑完 r2 → 妥善保存 → 启动 r3** · 阶段A(r2 done)+B(r2 saved)+C(r3 running) 进行中
 >
-> **当前状态 2026-12-01 15:09**：r3 predict RUNNING 3936/4000=98.4%(7路DONE已退出:hermes499/opencode498/codex498/claude-code496/pi493/cline-patched492/deepseek-harness490·1路活跃:zhulong463[剩37]·watcher log@15:09:25 reports 3936/4000 procs=1·rate~1-2/min·ETA predict~15:30-15:50→watcher自动触发eval~2-5h→3run报告+StageB全自动)·watcher PID3246655 alive(etimes~62132s·poll90s→predict procs=0→15s grace→setsid eval_run3_background.sh)·健康PASS(gw_proxy×3 alive[HTTP200]·load34.75/224=15.5%·mem avail962G·/nas_train26T·/tmp60G·harness predict CPU max6.5%远低8000%kill线·0失控·0 eval进程[严格串行✅]·0 r3 eval JSON[predict未完✅])·pretrain step avg10=7.39s✅below gate(eval-related·RECOVERING·latest avg20≈7.44s⚠️marginal·r3已启动不干预·killing浪费14h)·0真429/quota·token仍可从prediction JSON usage字段提取(非阻塞·r1已验证100%覆盖)·四证复验PASS(r1/r2各8路evalJSON齐全@harness/swebench_verified_full/reports/·r1.tar101M+r2.tar38M sha256=OK已落harness_work)
+> **当前状态 2026-12-01 15:15**：r3 predict RUNNING 3937/4000=98.4%(7路DONE已退出:hermes499/opencode498/codex498/claude-code496/pi493/cline-patched492/deepseek-harness490·1路活跃:zhulong464[剩35·当前sympy-19040 etimes38s]·watcher log@15:15:28 reports 3937/4000 procs=1·rate~1/7min(单worker·sympy题慢)·ETA predict~19:30-20:00→watcher自动触发eval~2-5h→3run报告+StageB全自动)·watcher PID3246655 alive(etimes~62600s·poll90s→predict procs=0→15s grace→setsid eval_run3_background.sh)·健康PASS(gw_proxy×3 alive[HTTP200]·load29.46/224=13.2%·mem avail976G·/nas_train26T·/tmp60G·0失控·0 eval进程[严格串行✅]·0 r3 eval JSON[predict未完✅])·pretrain step avg10=7.39s✅below gate·0真429/quota(1条在proxy日志·已被重试吸收)·四证复验PASS(r1/r2各8路evalJSON齐全@reports/·r1.tar101M+r2.tar38M sha256=OK已落harness_work)
 >
 > **✅ 本轮(11:48-11:50)预检+流水线验证PASS（r3 predict未中断）**：①四证复验PASS:r1.tar 4007files sha256=c8a122e4...(与manifest一致)·r2.tar 3988files sha256=3a6bdd16...(一致)·8路r1/r2 evalJSON齐全 ②gen_report_doubao_pro_8way_3run.py dry-run PASS(r1/r2读取8路·r3 pending·HTML6455B+JSON10531B生成OK·McNemar精确双侧+sample_std n-1逻辑正确) ③eval_run3_background.sh全链就绪(8路eval nice19/OMP8→rename evalJSON→gen_report→tarball+sha256落harness_work) ④watch_r3_then_eval.sh逻辑正确(poll 90s→0 predict proc→15s grace→setsid eval) ⑤流水线全自动·predict完成后无需人工·loop下次唤醒验eval产物+commit报告
 >
@@ -15,7 +15,7 @@ WAITING: 1
 >
 > **eval链全流程(eval_run3_background.sh)**：8路eval(nice19/OMP8/MODEL_SUFFIX=doubao-pro)→rename eval JSON→gen_report_3run.py(3run HTML+summary JSON)→StageB tarball r3+sha256→harness_work。watcher自动触发·无需人工。
 >
-> **四证实测**：①r1 INTACT(4007pred·8路evalJSON in reports/:pi331/zhulong325/opencode321/cc316/cline312/hermes300/dsh224/codex220✅) ②r2 COMPLETE(3988pred·8路evalJSON:opencode322/pi314/zhulong309/cline302/cc297/hermes289/dsh196/codex197✅) ③r3 predict 98.4%进行中(3936/4000·7路DONE[hermes499/opencode498/codex498/cc496/pi493/cline-patched492/dsh490]·1路活跃[zhulong463·剩37]·0 errors) ④归档包r1.tar(101M)+r2.tar(39M) sha256=OK已落盘harness_work·严格串行(仅r3 predict在跑·r1/r2未动)·📦体积:TASK≈37KB/MEMORY≈25KB
+> **四证实测**：①r1 INTACT(4007pred·8路evalJSON in reports/:pi331/zhulong325/opencode321/cc316/cline312/hermes300/dsh224/codex220✅) ②r2 COMPLETE(3988pred·8路evalJSON:opencode322/pi314/zhulong309/cline302/cc297/hermes289/dsh196/codex197✅) ③r3 predict 98.4%进行中(3937/4000·7路DONE[hermes499/opencode498/codex498/cc496/pi493/cline-patched492/dsh490]·1路活跃[zhulong464·剩35]·0 errors) ④归档包r1.tar(101M)+r2.tar(39M) sha256=OK已落盘harness_work·严格串行(仅r3 predict在跑·r1/r2未动)·📦体积:TASK≈37KB/MEMORY≈25KB
 >
 > ---
 
