@@ -46,7 +46,7 @@
 ```
 WSD Schedule:
   S1 (0–350k, 74:19:7, LR=1e-3)
-  → S2 (350k–700k, 40:40:20, LR=1e-3)   ← 当前 iter≈372k
+  → S2 (350k–700k, 40:40:20, LR=1e-3)   ← 当前 iter≈391k
   → D1 (能力退火, 16K, LR WSD exp衰减 1e-3 → 1e-5)
   → D2 (长上下文阶梯, 32K→512K原生 + YaRN外推1M, LR 恒定 1e-5, D2-6 YaRN 5e-6)
 ```
@@ -60,12 +60,12 @@ WSD Schedule:
 | 指标 | 当前值 | 目标 |
 |:--|:--|:--|
 | 阶段 | S2 stable | 700k 完成后进 D1 |
-| iter | 372,207 / 700,000（53.2%） | 700k ETA ≈ 2026-12-25 |
-| step time | ~7.41s（avg10，近 gate，恢复中） | ≤7.4s gate |
+| iter | 391,000 / 700,000（55.9%） | 700k ETA ≈ 2026-12-25 |
+| step time | ~7.49s（avg10，harness docker I/O 竞争） | ≤7.4s gate |
 | loss | ~1.472（avg10 @ 53%） | S2 结束预估 ~1.40–1.45（pretrain #3791 修正） |
 | 吞吐 | ~562K tok/s | — |
 | NaN / skip | 0 / 0 | 保持 |
-| L1 eval（370k） | harness_avg = 60.38%（↑2.38pp） | 持续跟踪 |
+| L1 eval（390k） | harness_avg = 60.62%（↑2.62pp） | 持续跟踪 |
 
 ### 2.2 原 Decay 设计与不足
 
@@ -183,20 +183,25 @@ WSD Schedule:
 | 数据源 | 类别 | ①下载 | ②转换器 | ③分词 | ④pre-blend | ⑤污染检查 | ⑥TSV生成 | ⑦gen_blend --verify |
 |:--|:--|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
 | **新增 8 源** | | | | | | | | |
-| AgentTrove | agentic_sft | ✅ | ✅ | ⏳ | ⏳ | ✅ | ⏳ | ⏳ |
-| AgentInstruct | agentic_sft | ✅ | ✅ | ⏳ | ⏳ | ✅ | ⏳ | ⏳ |
-| OpenCodeReasoning | code_sft | ✅ | ✅ | ⏳ | ⏳ | ✅ | ⏳ | ⏳ |
-| Magicoder-OSS-Instruct | code_sft | ✅ | ✅ | ⏳ | ⏳ | ✅ | ⏳ | ⏳ |
-| CodeContests | code_sft | ✅ | ✅ | ⏳ | ⏳ | ✅ | ⏳ | ⏳ |
-| OpenMathInstruct-2 | math_sft | ✅ | ✅ | ⏳ | ⏳ | ✅ | ⏳ | ⏳ |
-| NuminaMath-CoT | math_sft | ✅ | ✅ | ⏳ | ⏳ | ✅ | ⏳ | ⏳ |
-| MetaMathQA | math_sft | ✅ | ✅ | ⏳ | ⏳ | ✅ | ⏳ | ⏳ |
+| AgentTrove | agentic_sft | ✅ | ✅ | ⏳ | ⏳ | ✅ | ✅ | ⏳ |
+| AgentInstruct | agentic_sft | ✅ | ✅ | ✅ | ⏳ | ✅ | ✅ | ⏳ |
+| OpenCodeReasoning | code_sft | ✅ | ✅ | ⏳ | ⏳ | ✅ | ✅ | ⏳ |
+| Magicoder-OSS-Instruct | code_sft | ✅ | ✅ | ✅ | ⏳ | ✅ | ✅ | ⏳ |
+| CodeContests | code_sft | ✅ | ✅ | ✅ | ⏳ | ✅ | ✅ | ⏳ |
+| OpenMathInstruct-2 | math_sft | ✅ | ✅ | ⏳(29%) | ⏳ | ✅ | ✅ | ⏳ |
+| NuminaMath-CoT | math_sft | ✅ | ✅ | ✅ | ⏳ | ✅ | ✅ | ⏳ |
+| MetaMathQA | math_sft | ✅ | ✅ | ✅ | ⏳ | ✅ | ✅ | ⏳ |
 | **已有 5 源** | | | | | | | | |
-| UltraData-SFT-Agent-2609 | agentic_sft | ✅ | N/A | ✅ | ✅ | ✅ | ⏳ | ⏳ |
-| UltraData-SFT-2605 | instr_sft | ✅ | N/A | ✅ | ✅ | ✅ | ⏳ | ⏳ |
-| Ultra-FineWeb | web_pt | ✅ | N/A | ✅ | ✅ | ✅ | ⏳ | ⏳ |
-| stack-v3-train | code_pt | ✅ | N/A | ✅ | ✅ | ✅ | ⏳ | ⏳ |
-| MegaMath/FineMath/Nemotron | math_pt | ✅ | N/A | ✅ | ✅ | ✅ | ⏳ | ⏳ |
+| UltraData-SFT-Agent-2609 | agentic_sft | ✅ | N/A | ✅ | ✅ | ✅ | ✅ | ⏳ |
+| UltraData-SFT-2605 | instr_sft | ✅ | N/A | ✅ | ✅ | ✅ | ✅ | ⏳ |
+| Ultra-FineWeb | web_pt | ✅ | N/A | ✅ | ✅ | ✅ | ✅ | ⏳ |
+| stack-v3-train | code_pt | ✅ | N/A | ✅ | ✅ | ✅ | ✅ | ⏳ |
+| MegaMath/FineMath/Nemotron | math_pt | ✅ | N/A | ✅ | ✅ | ✅ | ✅ | ⏳ |
+
+> **2026-12-02 更新**：D1 blend TSV 模板已创建（`code/baize-llm/configs/blend_d1_template.tsv`），prop=1.0000。
+> 分词进度：5/8 新源完成（AgentInstruct 2.2M tok / CodeContests 14.4M / Magicoder 40.1M / MetaMathQA 89.0M / NuminaMath-CoT 415.1M），
+> OMI 29%（4.43B tok，SIGSTOP'd 等 S2 step time），OCR+AT 待启动。
+> UltraData SFT 源已确认在 `/nas_env`（sft_2605: 94 shards/71G, sft_agent_2609: 13 shards/23G）。
 
 > **图例**：✅ = 已完成 · ⏳ = 待做 · ❌ = 阻塞 · N/A = 已有分词数据无需转换
 >

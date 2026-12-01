@@ -2,7 +2,7 @@
 
 WAITING: 0
 
-> 🔧 **心跳 · 2026-12-02 (R1334) — iter≈391,000/700k(55.9%) · ✅ latest ckpt=iter_390000(saved 05:04) · next ckpt=iter_392000(ETA~09:15) · GPU 8/8 @100%(.29) ✅ · 🟡 step avg10=**7.45s**（omi_watcher@07:06 avg10=7449ms — bounced back from 7322ms@07:00; baseline 7235-7250ms but harness docker spikes 7430-7690ms pull avg up; harness eval: 1 docker container still running 28min）· **🟢🟢 vmstat si/so=0** · D1 分词 5/8 done + OMI SIGSTOP'd ~17.2h · **OMI 29% done (12.2M/42.1M docs)** · ✅ALL watchers alive · ✅S2 OOM 方案E完全验证(41,000+步0 OOM) · ✅D2 longdoc 5源137GB + synth retrieval 5型932MB on disk · AnonPages .12=876G/.29=870G stable · MemAvail .12=958G/.29=1015G · /nas_train 88% / /nas_user 67%
+> 🔧 **心跳 · 2026-12-02 (R1335) — iter≈391,000/700k(55.9%) · ✅ latest ckpt=iter_390000(saved 05:04) · next ckpt=iter_392000(ETA~09:15) · GPU 8/8 @100%(.29) ✅ · 🟡 step avg10=**7.49s**（omi_watcher@07:14 avg10=7494ms — harness docker 多个 django 容器持续 I/O 竞争；baseline 7235-7250ms but spikes 7430-7690ms）· **🟢🟢 vmstat si/so=0** · D1 分词 5/8 done + OMI SIGSTOP'd ~18h · **OMI 29% done (12.2M/42.1M docs)** · ✅D1 blend TSV 模板已创建(prop=1.0000) · ✅DECAY plan 更新(iter 391k/L1 60.62%/checklist) · ✅ALL watchers alive · ✅S2 OOM 方案E完全验证(41,000+步0 OOM) · ✅D2 longdoc 5源137GB + synth retrieval 5型932MB on disk · AnonPages .12=875G/.29=871G stable · MemAvail .12=954G/.29=1013G · /nas_train 88% / /nas_user 67% / /nas_env 84%
 >
 > **本轮巡检结果（SSH 实测 07:10 CST）**：
 > 1. **S2 训练**：iter=**391,000** / 700k (55.9%) · latest ckpt=**iter_390000**(saved 05:04, save-interval=2000) · next=iter_392000(ETA~09:15) · 0 OOM / 0 NaN / 0 skip · **41,000+ steps since 350k restart**（loss stable ~1.49）
@@ -28,7 +28,7 @@ WAITING: 0
 >    - **OMI step watcher**(PID 3311737, .12, etime≈9.3h ✅)：CONT=7300ms/STOP=7400ms · 07:06 avg10=7449ms → 仍 SIGSTOP（>7300ms）· low_count=0
 >    - **D1 autostart watcher**(PID 1357868, .12, etime≈7.8h ✅)：STEP_GATE=7400ms，当前 avg10=7449ms > gate → OCR/AT 暂不启动
 >    - **done_marker watchers**：PID 3128485/3128488/3128493 ✅ alive（~3.4h each）— watching for .idx files
-> 6. **D1 blend TSV**：⚠️ `blend_d1_template.tsv` 在 run/data/ 下未找到 · 待 D1 分词完成后重建
+> 6. **D1 blend TSV**：✅ **模板已创建** `code/baize-llm/configs/blend_d1_template.tsv`（22 源 · prop=1.0000 · SFT:PT=70:30）· 待 8 源分词完→pre-blend→gen_blend --verify 定稿
 > 7. **Watchers 存活** ✅ ALL alive：s2_mem(.12,3d11h) / omi_step(.12,9.3h) / d1_autostart(.12,7.8h) / done_markers(.12,3.4h×3)
 > 8. **✅ D2 longdoc ALL 5 SOURCES on disk**（137GB）：prolong(64G) · wholebooks(43G) · mixcontext(20G) · nextlong(11G) · longalign(317M)
 > 9. **✅ D2 synthetic retrieval ALL 5 TASK TYPES × 5 SIZES**（932MB）：passkey/vartrack/aggregate + 32K/64K/128K/256K/512K
@@ -38,7 +38,7 @@ WAITING: 0
 >
 > **🟡 step time 波动 — baseline 已达标但 spike 拖高 avg10**：worker log 显示 baseline step time = 7235-7296ms（✅ <7300ms CONT gate），但 harness docker（sphinx-doc, up 28min）造成周期性 spike 7430-7690ms，拉高 avg10 至 7449ms。**harness docker 完成后 spike 应消退 → avg10 <7300ms → OMI 自动 CONT**。OMI 剩余 ~6h（42.1M 总 docs，已处理 12.2M）。
 >
-> **下一步**：① 等 harness docker 完成 → step avg10 <7300ms → OMI 自动 CONT → ~6h 完成 ② OMI 完成后 autostart OCR(8.7GB)→AT(17GB) ③ D1 全 8 源分词完→pre-blend→blend TSV 重建→gen_blend --verify ④ D2 packing 补丁待 user 拍板 ⑤ 不启动新重 I/O 任务
+> **下一步**：① 等 harness docker 完成 → step avg10 <7300ms → OMI 自动 CONT → ~6h 完成 ② OMI 完成后 autostart OCR(8.7GB)→AT(17GB) ③ D1 全 8 源分词完→pre-blend→blend TSV 定稿→gen_blend --verify ④ D2 packing 补丁待 user 拍板 ⑤ D1 blend TSV 模板已有，待分词完后填实际 token 数并 verify ⑥ 不启动新重 I/O 任务
 
 > 📋 **2026-11-30 用户令 · data 负责 Decay D1+D2 计划书后续维护与实施**
 >

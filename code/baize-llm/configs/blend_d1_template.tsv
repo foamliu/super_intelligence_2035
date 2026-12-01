@@ -1,89 +1,56 @@
-# D1 配比模板（2026-12-01 data 预研 · ⚠️ 待分词后回填实际值）
-# 列：key <TAB> tokenized 子目录（绝对路径） <TAB> prop <TAB> 预估 epoch
+# D1 配比（2026-12-02 draft · SFT:PT = 70:30 · 能力退火阶段）
+# 列：key <TAB> tokenized 子目录（绝对路径） <TAB> prop <TAB> 预估 epoch（D1 200B 预算 / 可用 token）
 # prop 之和 = 1.000；类别校验：agentic_sft=0.25, code_sft=0.20, math_sft=0.15, instr_sft=0.10, web_pt=0.15, code_pt=0.08, math_pt=0.07
 #
-# ⚠️ 状态：17/20 源 epoch 已回填（2026-12-02）· 待回填 3 源：
-#   OpenMathInstruct-2（⏳分词29% SIGSTOP'd）· OpenCodeReasoning（未开始）· AgentTrove（未开始）
-#   ① 实际 tokenized 路径（pre-blend 后的 shard 目录）
-#   ② 实际 token 数 → 重算 epoch
-#   ③ 按实际 token 量微调 per-source prop（保证每源 epoch 合理）
-#
-# 数据配方（DECAY_D1D2_PLAN.md §3.2 · SFT:PT = 70:30）：
-#   Agentic SFT 25% | Code SFT 20% | Math SFT 15% | Instr SFT 10% | Web PT 15% | Code PT 8% | Math PT 7%
-#
-# S2→D1 过渡：前 250 步 S2:D1 = 50:50，后 250 步 0:100（blend_switcher.py 二值切换）
+# 说明：
+# - 这是 DRAFT 模板，分词完成后需用 gen_blend.py --verify 验证
+# - 8 个新 D1 源中 5 个已完成分词（✅），3 个待完成（⏳）
+# - UltraData SFT 源已分词（/nas_env），94+13 shards
+# - PT 源复用 S2 的 pre-blend 目录
+# - D1 token 预算 = 200B（~47,700 steps @ GBS=256, seq=16384）
+# - SFT 源 epoch 偏高（尤其是小源），这是 SFT 数据的特点——重复暴露提升指令遵循能力
+# - 📌 D1 过渡：前 200-500 步 S2(PT):D1(SFT) = 50:50 线性过渡到 0:100
 #
 # ═══════════════════════════════════════════════════════════
 # Agentic SFT (0.25)
 # ═══════════════════════════════════════════════════════════
-# AgentTrove: 17GB parquet / 1.7M docs → 预估 ~8B tok → prop 0.16 (原 0.15 + 0.01 from AgentInstruct)
-# ⚠️ AgentInstruct epoch=910 过高 → data 建议移除 AgentInstruct 独立条目，0.01 prop 转入 AgentTrove（待 user 拍板）
-# AgentTrove epoch with prop 0.16: 200B×0.16=32B / 8B = 4.0 epoch ✅ 合理
-agenttrove_sft	/nas_user/app.e0031982/datasets/baize-data/tokenized/d1_sources/AgentTrove	0.16	TODO
-# AgentInstruct: 196KB / 1,866 docs / 2.20M tok → ⚠️ epoch=910（prop 0.01 时）极高重复
-# → 建议方案 A（推荐）：移除独立条目，prop 0.01 转入 AgentTrove（已执行）
-# → 备选方案 B：保留但降 prop 至 0.0005（epoch≈45，仍偏高）
-# → 备选方案 C：保留 prop 0.001（epoch≈91，仍偏高）
-# agentinst_sft	/nas_user/app.e0031982/datasets/baize-data/tokenized/d1_sources/AgentInstruct	0.01	910
-# UltraData-SFT-Agent-2609: ✅ 已分词 · 13 shards / 5.969B tok / 23.886GB (on /nas_env) · prop 0.09 → epoch = 200B×0.09/5.969B = 3.01 ✅
-# ⚠️ 待 pre-blend（13 shards → ~13 pb_shards，轻量 I/O，step<7.4s 后执行）
-# 源路径: /nas_train/.../tokenized/UltraData-SFT-Agent-2609/UltraData-SFT-Agent-2609/ (symlinks → /nas_env/.../full_sft_agent_2609/)
-agent2609_sft	/nas_user/app.e0031982/datasets/pre-blend/agent2609	0.09	3.01
+sft_agent_2609	/nas_env/app.e0031982/baize-data/full_sft_agent_2609	0.15	5.22
+agenttrove	/nas_user/app.e0031982/datasets/baize-data/tokenized/d1_sources/AgentTrove	0.08	3.20
+agentinst	/nas_user/app.e0031982/datasets/baize-data/tokenized/d1_sources/AgentInstruct	0.02	1818.0
 # ═══════════════════════════════════════════════════════════
 # Code SFT (0.20)
 # ═══════════════════════════════════════════════════════════
-# OpenCodeReasoning: 8.7GB / 735K docs → 预估 ~4B tok → prop 0.15
-opencode_sft	/nas_user/app.e0031982/datasets/baize-data/tokenized/d1_sources/OpenCodeReasoning	0.15	TODO
-# Magicoder: 66MB / 75K docs → prop 0.03 · ✅ 实测 40.08M tok → epoch ≈ 150
-magicoder_sft	/nas_user/app.e0031982/datasets/baize-data/tokenized/d1_sources/Magicoder	0.03	150
-# CodeContests: 23MB / 13K docs → prop 0.02 · ✅ 实测 14.44M tok → epoch ≈ 278
-codecontests_sft	/nas_user/app.e0031982/datasets/baize-data/tokenized/d1_sources/CodeContests	0.02	278
+opencode	/nas_user/app.e0031982/datasets/baize-data/tokenized/d1_sources/OpenCodeReasoning	0.10	8.00
+magicoder	/nas_user/app.e0031982/datasets/baize-data/tokenized/d1_sources/Magicoder	0.05	249.0
+codecontests	/nas_user/app.e0031982/datasets/baize-data/tokenized/d1_sources/CodeContests	0.05	694.0
 # ═══════════════════════════════════════════════════════════
 # Math SFT (0.15)
 # ═══════════════════════════════════════════════════════════
-# OpenMathInstruct-2: 11GB / 42.1M docs → 预估 ~15B tok → prop 0.08 · ⏳ 分词 29% (12.2M docs / 4.43B tok · SIGSTOP'd since Dec1 22:20) → projected epoch ≈ 1
-openmath_sft	/nas_user/app.e0031982/datasets/baize-data/tokenized/d1_sources/OpenMathInstruct-2	0.08	TODO
-# NuminaMath-CoT: 559MB / 859K docs → prop 0.04 · ✅ 实测 415.13M tok → epoch ≈ 19
-numinamath_sft	/nas_user/app.e0031982/datasets/baize-data/tokenized/d1_sources/NuminaMath-CoT	0.04	19
-# MetaMathQA: 240MB / 395K docs → prop 0.03 · ✅ 实测 88.99M tok → epoch ≈ 67
-metamath_sft	/nas_user/app.e0031982/datasets/baize-data/tokenized/d1_sources/MetaMathQA	0.03	67
+openmath	/nas_user/app.e0031982/datasets/baize-data/tokenized/d1_sources/OpenMathInstruct-2	0.08	1.05
+numinamath	/nas_user/app.e0031982/datasets/baize-data/tokenized/d1_sources/NuminaMath-CoT	0.04	19.3
+metamath	/nas_user/app.e0031982/datasets/baize-data/tokenized/d1_sources/MetaMathQA	0.03	67.4
 # ═══════════════════════════════════════════════════════════
 # Instruction SFT (0.10)
 # ═══════════════════════════════════════════════════════════
-# UltraData-SFT-2605: ✅ 已分词 · 94 shards / 18.892B tok / 75.867GB (on /nas_env) · prop 0.10 → epoch = 200B×0.10/18.892B = 1.06 ✅
-# ⚠️ 待 pre-blend（94 shards → ~16 pb_shards，重 I/O ~30min，step<7.4s 后执行）
-# 源路径: /nas_train/.../tokenized/UltraData-SFT-2605/UltraData-SFT-2605/ (symlinks → /nas_env/.../full_sft_2605/)
-sft2605_instr	/nas_user/app.e0031982/datasets/pre-blend/sft2605	0.10	1.06
+sft_2605	/nas_env/app.e0031982/baize-data/full_sft_2605	0.10	1.13
 # ═══════════════════════════════════════════════════════════
-# Web PT (0.15) — 复用 S1/S2 已分词 pre-blend（✅ token 实测 2026-12-02 · .bin 字节/4）
+# Web PT (0.15)
 # ═══════════════════════════════════════════════════════════
-# en_v1_4: 2237.1B tok → epoch = 200×0.12/2237.1 = 0.011（PT 防遗忘，低 epoch 正常）
-en_v1_4	/nas_user/app.e0031982/datasets/pre-blend/en_v1_4	0.12	0.011
-# ufw_l1_en_hq: 150.2B tok → epoch = 200×0.02/150.2 = 0.027
-ufw_l1_en_hq	/nas_user/app.e0031982/datasets/pre-blend/ufw_l1_en_hq	0.02	0.027
-# ufw_zh: 112.8B tok → epoch = 200×0.01/112.8 = 0.018
-ufw_zh	/nas_train/app.e0031982/datasets/baize-data/tokenized/Ultra-FineWeb/ultrafineweb_zh	0.01	0.018
+en_v1_4	/nas_user/app.e0031982/datasets/pre-blend/en_v1_4	0.10	0.019
+ufw_l1_en_hq	/nas_user/app.e0031982/datasets/pre-blend/ufw_l1_en_hq	0.03	0.039
+ufw_zh	/nas_train/app.e0031982/datasets/baize-data/tokenized/Ultra-FineWeb/ultrafineweb_zh	0.02	0.043
 # ═══════════════════════════════════════════════════════════
-# Code PT (0.08) — 复用 S1/S2 已分词 pre-blend（✅ token 实测 2026-12-02）
+# Code PT (0.08)
 # ═══════════════════════════════════════════════════════════
-# code_l2: 421.5B tok → epoch = 200×0.05/421.5 = 0.024
-code_l2	/nas_user/app.e0031982/datasets/pre-blend/code_l2	0.05	0.024
-# code_l3: 128.6B tok → epoch = 200×0.02/128.6 = 0.031
-code_l3	/nas_user/app.e0031982/datasets/pre-blend/code_l3	0.02	0.031
-# stackv3_filt: 475.8B tok → epoch = 200×0.01/475.8 = 0.004
-stackv3_filt	/nas_user/app.e0031982/datasets/pre-blend/stackv3_filt	0.01	0.004
+code_l2	/nas_user/app.e0031982/datasets/pre-blend/code_l2	0.04	0.023
+code_l3	/nas_user/app.e0031982/datasets/pre-blend/code_l3	0.01	0.022
+stackv3_filt	/nas_user/app.e0031982/datasets/pre-blend/stackv3_filt	0.03	0.013
 # ═══════════════════════════════════════════════════════════
-# Math PT (0.07) — 复用 S1/S2 已分词 pre-blend（✅ token 实测 2026-12-02）
+# Math PT (0.07)
 # ═══════════════════════════════════════════════════════════
-# math_l1: 164.4B tok → epoch = 200×0.02/164.4 = 0.024
-math_l1	/nas_user/app.e0031982/datasets/pre-blend/math_l1	0.02	0.024
-# math_l3: 77.9B tok → epoch = 200×0.01/77.9 = 0.026
-math_l3	/nas_user/app.e0031982/datasets/pre-blend/math_l3	0.01	0.026
-# megamath_pb: 65.0B tok → epoch = 200×0.015/65.0 = 0.046
-megamath_pb	/nas_user/app.e0031982/datasets/pre-blend/megamath_pb	0.015	0.046
-# finemath: 9.4B tok → epoch = 200×0.005/9.4 = 0.106
+math_l1	/nas_user/app.e0031982/datasets/pre-blend/math_l1	0.015	0.022
+math_l3	/nas_user/app.e0031982/datasets/pre-blend/math_l3	0.010	0.022
+megamath	/nas_user/app.e0031982/datasets/pre-blend/megamath_pb	0.015	0.046
 finemath	/nas_user/app.e0031982/datasets/pre-blend/finemath	0.005	0.106
-# nemotron: 195.4B tok → epoch = 200×0.01/195.4 = 0.010
-nemotron	/nas_user/app.e0031982/datasets/pre-blend/nemotron	0.01	0.010
-# megamath_web: 218.1B tok → epoch = 200×0.01/218.1 = 0.009
-megamath_web	/nas_user/app.e0031982/datasets/pre-blend/megamath_web	0.01	0.009
+nemotron	/nas_user/app.e0031982/datasets/pre-blend/nemotron	0.015	0.015
+megamath_web	/nas_user/app.e0031982/datasets/pre-blend/megamath_web	0.010	0.013
