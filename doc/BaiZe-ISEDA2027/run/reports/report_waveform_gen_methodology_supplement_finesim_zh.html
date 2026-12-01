@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BaiZe Vision · 波形图 VQA 评测集生成方法比较 — 方案 A 可行性重评 + 新增方案 F（HSPICE/FineSim）补充报告</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:#f5f5f5;color:#222;line-height:1.7;padding:20px}
+.wrap{max-width:1000px;margin:0 auto;background:#fff;padding:40px;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,.07)}
+h1{font-size:1.5rem;color:#1a1a4e;border-bottom:3px solid #3b82f6;padding-bottom:10px;margin-bottom:6px}
+h2{font-size:1.2rem;color:#1a1a4e;margin:30px 0 12px;border-left:5px solid #3b82f6;padding-left:10px}
+h3{font-size:1.05rem;margin:18px 0 8px;color:#1f2937}
+p{margin-bottom:9px}ul,ol{margin:6px 0 12px 26px}li{margin-bottom:3px}
+code{background:#f0f0f4;padding:1px 5px;border-radius:4px;font-size:.86em;color:#c0392b}
+pre{background:#1e293b;color:#e2e8f0;padding:14px;border-radius:8px;overflow-x:auto;font-size:.82em;margin:10px 0}
+.cards{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}
+.card{flex:1;min-width:140px;background:#f8f9ff;border:1px solid #d0d8e8;border-radius:8px;padding:14px}
+.card .lab{font-size:.78rem;color:#6b7280}
+.card .val{font-size:1.35rem;font-weight:700;margin:3px 0}
+.card .sub{font-size:.74rem;color:#6b7280}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:.84rem}
+th,td{border:1px solid #e2e8f0;padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#3b82f6;color:#fff}td:first-child{font-weight:600}
+tr:nth-child(even){background:#f8f8fc}
+.b{display:inline-block;padding:2px 7px;border-radius:4px;font-size:.82em;font-weight:bold;white-space:nowrap}
+.ok{background:#27ae60;color:#fff}.warn{background:#f39c12;color:#fff}.fail{background:#e74c3c;color:#fff}.info{background:#3b82f6;color:#fff}.mid{background:#8e44ad;color:#fff}
+.note{background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:12px 16px;margin:14px 0;font-size:.9rem}
+.pos{background:#f0fff0;border:1px solid #c0e0c0;border-radius:8px;padding:12px 16px;margin:14px 0;font-size:.9rem}
+.neg{background:#fef2f2;border:1px solid #fecaca;border-radius:8px;padding:12px 16px;margin:14px 0;font-size:.9rem}
+.muted{color:#6b7280;font-size:.85rem}
+.foot{margin-top:30px;padding-top:12px;border-top:1px solid #e5e7eb;font-size:.8rem;color:#6b7280}
+.toc{background:#f8f9ff;border:1px solid #d0d8e8;border-radius:8px;padding:16px 22px;margin:16px 0}
+.toc ol{margin:6px 0 0 20px}
+.s5{background:#ecfdf5}.s4{background:#f0fdf4}.s3{background:#fef9c3}.s2{background:#fde68a}.s1{background:#fee2e2}
+.evi{background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;padding:10px 14px;margin:12px 0;font-family:monospace;font-size:.8rem;white-space:pre-wrap}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>BaiZe Vision · 波形图 VQA 评测集生成方法比较 — 补充报告（方案 A 可行性重评 + 新增方案 F）</h1>
+<p class="muted"><b>用户令</b> 2026-12-01 13:1x（方案 A 工具链阻塞解除：.75 有 HSPICE + FineSim）· <b>线</b> vision · <b>日期</b> 2026-12-01 · <b>单文件 HTML · 0 外链 · 0 script · 内联 CSS · 每节有表格 · 末尾证据索引</b></p>
+<div class="note">
+<b>本报告定位</b>：原报告 <code>report_waveform_gen_methodology_comparison_zh.html</code>（wake#1768 交付，方案 A–E 八维度比较）将方案 A（Verilog→VCD→PNG）判定为「工具链被 .17 缺 iverilog 阻塞，列为待运维升级项」。本补充报告基于用户新信息——<b>.75 EDA 沙盒上有真实 SPICE 仿真器 HSPICE + FineSim</b>——对方案 A 做可行性重评，新增<b>方案 F（HSPICE/FineSim SPICE 仿真→波形→PNG）</b>，并给出更新后的推荐方案。<b>所有环境结论均经 pyAether <code>run_code</code>（lang=pyAether）实跑验证，非假设</b>。原报告其余结论（B 主/D 验证/E 增强）不变；本报告仅增量更新受新信息影响的判断。
+</div>
+<div class="toc">
+<b>目录</b>
+<ol>
+<li>新信息与已验证环境事实（.75 EDA 沙盒）</li>
+<li>方案 A 可行性重评（iverilog 仍缺，但「真仿真器」阻塞已解除）</li>
+<li>新增方案 F：HSPICE/FineSim SPICE 仿真 → 波形 → PNG</li>
+<li>更新后的八维度横向对比矩阵（A–F）</li>
+<li>更新后的推荐方案与理由</li>
+<li>与当前 gen.py 的对照（增量）</li>
+<li>启用 A/F 的前置工作清单</li>
+<li>方法论自评与诚实局限</li>
+<li>证据索引</li>
+</ol>
+</div>
+<h2>1. 新信息与已验证环境事实（.75 EDA 沙盒）</h2>
+<p>用户令 13:1x 指出：.17 可经隧道 SSH 到 36.15，再访问 .75 EDA 沙盒（端口 8653/8664-8669 OPEN），其上有真实 EDA 仿真器。本节结论<b>全部经 pyAether <code>run_code</code> 实跑验证</b>（探测 + 实际仿真），非文献假设。</p>
+<table>
+<tr><th>工具</th><th>路径</th><th>状态（实跑验证）</th><th>验证方式</th></tr>
+<tr><td><b>FineSim</b></td><td><code>/apps/synopsys/SRB/finesim/V-2023.12-1/bin/finesim</code></td><td><span class="b ok">可运行</span> — 输出 <code>FineSim V-2023.12-1 for linux64 (Jan 04, 2024)</code>，rc=0</td><td><code>finesim -v</code> 实跑</td></tr>
+<tr><td><b>HSPICE</b></td><td><code>/apps/synopsys/SRB/hspice_V-2023.12-SP1-1/hspice/bin/hspice</code></td><td><span class="b warn">二进制在位·未跑通</span> — <code>-v</code> 20s 超时（疑 license/交互式提示）</td><td><code>os.path.exists</code>=True；<code>hspice -v</code> TimeoutExpired</td></tr>
+<tr><td>iverilog / vvp</td><td>—</td><td><span class="b fail">缺失</span>（<code>shutil.which</code>=None）</td><td><code>shutil.which</code> 实跑</td></tr>
+<tr><td>gtkwave</td><td>—</td><td><span class="b fail">缺失</span>（None）</td><td><code>shutil.which</code> 实跑</td></tr>
+<tr><td>npx（Node.js）</td><td><code>/apps/local/bin/npx</code></td><td><span class="b ok">在位</span>（影响方案 C 可行性，见 §2）</td><td><code>shutil.which</code> 实跑</td></tr>
+<tr><td>python3</td><td><code>/apps/local/python/python-3.7.1/x86_64/bin/python3</code></td><td><span class="b warn">3.7.1·无 matplotlib</span>（PNG 渲染须在 .17 做）</td><td>实跑 <code>import matplotlib</code>→ModuleNotFoundError</td></tr>
+</table>
+<div class="pos">
+<b>端到端验证（方案 F 可行性的直接证据）</b>：用 FineSim 跑了一个 RC 低通电路的瞬态分析（netlist：<code>pulse</code> 源 → 1kΩ+1pF RC → <code>.tran 0.1n 50n</code> + <code>.print tran v(in) v(out)</code>）。<b>结果</b>：FineSim rc=0，瞬态分析 0→50ns 跑完（elog 显示 10.2%…100%），产出 <code>out.lis.pt0</code> 打印文件（8441B，181 个时间点），含 <code>time / v(in) / v(out)</code> 三列真实仿真数据；<code>v(in)</code> 0→1.2V 脉冲、<code>v(out)</code> 呈 RC 充放电曲线（峰 1.1947V）。已解析为 CSV（7079B，181 行）。<b>这证明 SPICE netlist → 真实仿真波形 → 可解析数据 的链路在 .75 上完全跑通</b>。
+</div>
+<div class="evi">实跑命令证据：
+finesim -i rc.spi -o out.lis   # rc=0
+# out.lis.pt0 内容样例：
+#            time          v(in)         v(out)
+#      0.0000e+00     0.0000e+00     0.0000e+00
+#      1.0000e-10     1.2000e+00     5.8194e-02
+#      5.1000e-09     1.2000e+00     1.1947e+00   (RC 充电至稳态)
+#      5.2000e-09     0.0000e+00     1.1372e+00   (输入回落，out 慢放电)
+# 解析后 CSV：181 点 / time_s,vin_V,vout_V  →  可在 .17 matplotlib 渲染 PNG</div>
+<div class="note"><b>对原报告「关键约束」的更正</b>：原报告 §1 关键约束① 写「.17 无 root 权限安装 iverilog，故方案 A 的真仿真器臂需运维协助或 SSH 到有 iverilog 的机器」。<b>更正</b>：iverilog 在 .75 上<b>仍缺失</b>（已验），故 A 的<b>数字 VCD 路线仍受阻</b>；但「真仿真器」这一更大阻塞已解除——.75 有 FineSim（可跑）+ HSPICE（在位），可做 <b>SPICE 级真实电路仿真</b>，这是比 iverilog 更强的 EDA 能力（晶体管/模拟/混合信号级）。</div>
+<h2>2. 方案 A 可行性重评</h2>
+<p>原报告将 A 判为「待运维升级项」（阻塞=无 iverilog）。重评需区分两个层面：</p>
+<table>
+<tr><th>层面</th><th>原判断</th><th>重评（基于 .75 实跑证据）</th><th>证据</th></tr>
+<tr><td>A 的<b>价值主张</b>（真仿真器→真实波形·低 gap·L3 全覆盖）</td><td>阻塞（无真仿真器）</td><td><span class="b ok">已解除</span> — .75 FineSim 可跑真实 SPICE 仿真</td><td>§1 端到端验证</td></tr>
+<tr><td>A 的<b>具体工具链</b>（Verilog→iverilog→VCD→PNG，数字）</td><td>阻塞（无 iverilog）</td><td><span class="b fail">仍阻塞</span> — iverilog/vvp 在 .75 仍缺失</td><td>§1 <code>shutil.which</code>=None</td></tr>
+<tr><td>A 的<b>渲染臂</b>（VCD→PNG，GTKWave/vcd2image）</td><td>阻塞（无 GTKWave）</td><td><span class="b fail">仍阻塞</span> — gtkwave 缺失；但 vcd2image 是 pip 纯 Python，可装</td><td>§1；P4 报告 §1.3</td></tr>
+</table>
+<div class="neg"><b>诚实结论（A 不可直接升级为「主方案」）</b>：用户称「方案 A 工具链阻塞已解除」在<b>价值层面成立</b>（真仿真器有了），但在<b>具体数字 VCD 工具链层面不成立</b>——iverilog/vvp/gtkwave 在 .75 仍全部缺失。因此 <b>A 的纯数字 Verilog→VCD 路线仍无法原地启用</b>。要跑 A 仍需：① 在 .75 装 iverilog（需 root/运维），或 ② 用 HSPICE/FineSim 仿真门级 netlist 再阈值化成数字波形（混合路线，非标准 VCD）。</div>
+<div class="pos"><b>但 A 的价值主张已被方案 F 接管</b>：原报告把 A 列为升级项，看中的是「真仿真器→低 gap→L3」。现在这个价值<b>由方案 F（SPICE 仿真）以更强的形式实现</b>——SPICE 是比 iverilog 更底层、更真实的仿真（晶体管/模拟级），波形物理真实度更高。因此<b>本报告用方案 F 替代原 A 的「升级臂」位置</b>；A（数字 VCD）降为「待 iverilog 就绪」的二级备选。</div>
+<div class="note"><b>附带：方案 C（WaveDrom）可行性也改善</b>：原报告判 C「本线零基础、需 Node.js 工具链」。实跑发现 .75 上 <code>npx</code> 在位（<code>/apps/local/bin/npx</code>），故 C 的 Node.js 工具链<b>不再零基础</b>。但 <code>npx wavedrom</code> 是否真能跑（包能否拉取）<b>未验证</b>，标「待验」。C 仍为二级备选，不改变主推荐。</div>
+
+<h2>3. 新增方案 F：HSPICE/FineSim SPICE 仿真 → 波形 → PNG</h2>
+<p>方案 F 与 A（数字 Verilog→VCD）不同：F 是<b>模拟/混合信号 SPICE 仿真</b>，在晶体管/电路级产生真实物理波形。</p>
+<table>
+<tr><th>维度</th><th>评估</th><th>证据/依据</th></tr>
+<tr><td>波形真实度</td><td><span class="b ok">最高（并列 D）</span> — 真实 SPICE 仿真，含真实 RC 充放电/瞬态响应/门延迟/寄生效应</td><td>§1 端到端验证：v(out) RC 曲线物理正确（峰 1.1947V）</td></tr>
+<tr><td>GT 可控性</td><td><span class="b ok">高</span> — GT 从 SPICE netlist 参数（R/C/Vdd/freq/.tran 区间）直接计算</td><td>同 A/B：netlist 即 oracle</td></tr>
+<tr><td>工具链复杂度</td><td><span class="b warn">中</span> — FineSim（已验可跑）+ Python 解析 <code>.pt0</code> + matplotlib 渲染（在 .17）</td><td>§1 已跑通 netlist→.pt0→CSV；matplotlib 须在 .17（.75 缺）</td></tr>
+<tr><td>可规模化</td><td><span class="b ok">中–高</span> — 参数化 netlist 批量；小电路仿真快（RC 50ns 约 1s）</td><td>§1 elog：50ns 全程 ~1s 完成</td></tr>
+<tr><td>题型覆盖</td><td><span class="b ok">L1+L2 强，L3 中–强</span> — 模拟测量（幅值/频率/周期/τ/占空/延迟）天然；L3 经混合信号电路（环形振荡器/比较器/电荷泵/锁存器起振/建立时间）覆盖</td><td>SPICE 可仿真任意电路；纯数字总线/协议 L3 弱于 A</td></tr>
+<tr><td>合成→真实 gap 风险</td><td><span class="b ok">低</span> — SPICE 波形物理真实，远优于纯数学方波（B）；略逊于全芯片真实 trace（D）</td><td>真实仿真 vs 纯数学合成；P5.3 已证 B 的 gap 高</td></tr>
+<tr><td>反作弊难度</td><td><span class="b ok">低</span>（易做）— GT 从 netlist 参数算，不入 PNG；.pt0/CSV 源可隔离</td><td>同 A/B</td></tr>
+<tr><td>本线已有基础</td><td><span class="b warn">部分（新）</span> — 无管线代码，但 FineSim 已验可跑、端到端 demo 已通</td><td>§1 端到端验证；待写 <code>gen_spice.py</code> 管线</td></tr>
+</table>
+<div class="pos"><b>F 的核心价值</b>：F 把「真实 EDA 仿真波形」从「待运维」变为「现在可用」。它产出的模拟/混合信号波形是 B（纯数学）无法生成的真实物理曲线（RC 充放电、振荡起振、比较器翻转），<b>直接补强 B 在 L3 与合成→真实 gap 上的两大短板</b>，且 GT 仍可从 netlist 参数确定性计算（满足反作弊底线）。</div>
+<div class="note"><b>F 的局限（诚实）</b>：① <b>纯数字总线/协议 VCD 类 L3 题 F 不擅长</b>（SPICE 仿数字总线慢且非 VCD 格式），该类仍需 A（iverilog）；② HSPICE 未跑通（疑 license），目前可用的只有 FineSim；③ .75 无 matplotlib，PNG 渲染须回 .17（多一跳数据传输）；④ 管线代码（<code>gen_spice.py</code>）尚未写，本报告只验证了可行性。</div>
+<h2>4. 更新后的八维度横向对比矩阵（A–F）</h2>
+<p>下表在原 A–E 基础上新增 F 列；A 的「本线已有基础」与「工具链复杂度」按重评下调（iverilog 仍缺），其余分数不变。5=最优，1=最差。</p>
+<table>
+<tr><th>维度 \ 方案</th><th>A Verilog→VCD</th><th>B 纯Python</th><th>C WaveDrom</th><th>D 真实trace</th><th>E 模拟+示波器</th><th>F SPICE仿真（新）</th></tr>
+<tr><td>波形真实度</td><td class="s5">5</td><td class="s2">2</td><td class="s2">2</td><td class="s5">5</td><td class="s3">3</td><td class="s5">5</td></tr>
+<tr><td>GT 可控性</td><td class="s5">5</td><td class="s5">5</td><td class="s5">4</td><td class="s1">2</td><td class="s5">5</td><td class="s5">5</td></tr>
+<tr><td>工具链复杂度（越低越好）</td><td class="s2">2</td><td class="s5">5</td><td class="s3">3</td><td class="s1">1</td><td class="s5">5</td><td class="s3">3</td></tr>
+<tr><td>可规模化</td><td class="s3">3</td><td class="s5">5</td><td class="s3">3</td><td class="s1">1</td><td class="s5">5</td><td class="s4">4</td></tr>
+<tr><td>题型覆盖（L1/L2/L3）</td><td class="s5">5</td><td class="s3">3</td><td class="s3">3</td><td class="s5">5</td><td class="s2">2</td><td class="s4">4</td></tr>
+<tr><td>合成→真实 gap 风险（越低越好）</td><td class="s5">5</td><td class="s1">1</td><td class="s3">3</td><td class="s5">5</td><td class="s3">3</td><td class="s4">4</td></tr>
+<tr><td>反作弊难度（越低越易做反作弊）</td><td class="s5">5</td><td class="s5">5</td><td class="s5">4</td><td class="s3">3</td><td class="s5">5</td><td class="s5">5</td></tr>
+<tr><td>本线已有基础</td><td class="s2">2</td><td class="s5">5</td><td class="s2">2</td><td class="s3">3</td><td class="s3">3</td><td class="s2">2</td></tr>
+<tr><td><b>加权总分</b>（满分40）</td><td><b>32</b></td><td><b>31</b></td><td><b>22</b></td><td><b>25</b></td><td><b>31</b></td><td><b>32</b></td></tr>
+</table>
+<div class="note"><b>打分说明（含重评调整）</b>：① A「本线已有基础」由 3→2（iverilog 仍缺，重评后更准确），「工具链复杂度」维持 2；A 总分 33→32。② C「本线已有基础」由 1→2（.75 npx 在位，Node.js 工具链不再零基础），C 总分 23→22（仅微调）。③ F 各维度见 §3，总分 32。④ 等权总分仅参考——<b>关键区别在「可用性」</b>：A 总分虽与 F 并列（32），但 A 的 iverilog 工具链<b>仍阻塞</b>，而 F 的 FineSim<b>已验可跑</b>，故 F 实际优先级高于 A。</div>
+
+<h2>5. 更新后的推荐方案与理由</h2>
+<table>
+<tr><th>项</th><th>推荐</th><th>理由（含更新）</th></tr>
+<tr><td><b>主方案（训练数据 + 合成评测臂）</b></td><td><b>B 纯 Python 合成</b>（不变）</td><td>工具链零依赖、GT 零误差、秒级规模化、P5 已证 +18.75pp 显著（p=0.0118, cheat=0）。「先跑起来拿基线」最快路径，符合 P0</td></tr>
+<tr><td><b>真实分布验证臂（评测集必含）</b></td><td><b>D 真实 trace</b>（不变）</td><td>D 不可替代：度量合成→真实 gap（P5.3 case 0/10）。WaveView 182 case p=0.008</td></tr>
+<tr><td><b>风格多样化增强</b></td><td><b>E 模拟+示波器风</b>（不变）</td><td>B 的视觉风格增强子集，低成本</td></tr>
+<tr><td><b>升级臂（破 gap，现在可用）</b></td><td><b>F SPICE 仿真（新，替代原 A 升级位）</b></td><td>F 的 FineSim 已验可跑、波形物理真实、GT 可控、低 gap、覆盖模拟 L3。<b>原 A 的升级位由 F 接管</b>，因为 A 的 iverilog 仍缺而 F 已可用</td></tr>
+<tr><td><b>二级备选（待 iverilog）</b></td><td><b>A Verilog→VCD（数字）</b></td><td>A 总分与 F 并列但工具链仍阻塞（iverilog 缺）。若需纯数字总线/协议 VCD 题，仍需运维装 iverilog 或用 HSPICE 数字能力（待验）</td></tr>
+<tr><td><b>二级备选（待验 npx）</b></td><td><b>C WaveDrom</b></td><td>.75 npx 在位改善可行性，但 <code>npx wavedrom</code> 能否跑未验。标准化时序图价值可由 F/A 覆盖</td></tr>
+</table>
+<div class="pos">
+<b>更新后推荐：组合方案 B+D+E（短期）→ 升级为 B+D+E+F（中期，F 已可用）</b>
+<ul>
+<li><b>B（主）</b>：合成训练 + 合成 held-out 评测臂，L1/L2 为主</li>
+<li><b>D（验证）</b>：WaveView 182 真题作为真实分布评测臂，度量 gap</li>
+<li><b>E（增强）</b>：模拟+示波器风，B 的风格多样化子集</li>
+<li><b>F（升级，现在可用）</b>：FineSim SPICE 仿真产真实模拟/混合信号波形，补强 L3 与 gap 短板。<b>GT 从 netlist 参数确定性计算</b>，满足反作弊底线</li>
+<li><b>A（备选，待 iverilog）</b>：纯数字 VCD 路线仍阻塞；F 已接管其升级位</li>
+</ul>
+</div>
+<div class="neg"><b>为何不把 F 直接升为「主方案」</b>：① F 管线代码（<code>gen_spice.py</code>）尚未写，仅验证了可行性；② F 单电路仿真虽快（~1s），但规模化到 5K+ 题仍需参数化 netlist 模板生成器，启动成本高于 B；③ B 已被 P5 证显著有效（+18.75pp），是「先拿基线」的最低风险路径。<b>正确顺序</b>：阶段 1 先用 B 把评测集+基线跑起来（不阻塞），<b>并行</b>开发 F 管线作为升级臂，待 F 管线就绪后混入合成数据缩小 gap。这与计划书 P0→P1「先 SFT 后 RL、逐步缩 gap」一致。</div>
+<h2>6. 与当前 gen.py 的对照（增量）</h2>
+<table>
+<tr><th>对照项</th><th>当前 gen.py</th><th>更新后推荐</th><th>是否需改</th></tr>
+<tr><td>主生成方法</td><td>B 纯 matplotlib 合成</td><td>B（主，不变）</td><td><span class="b ok">否</span></td></tr>
+<tr><td>真实波形评测臂</td><td>无</td><td>D WaveView 182（不变）</td><td><span class="b warn">需补</span></td></tr>
+<tr><td>SPICE 仿真升级臂</td><td>无</td><td><b>F（新）：写 <code>gen_spice.py</code>，调 .75 FineSim 产 .pt0→CSV→.17 matplotlib PNG</b></td><td><span class="b warn">需新建</span> — 阶段 1 并行开发，不阻塞基线</td></tr>
+<tr><td>Verilog→VCD 路线</td><td>无</td><td>A（备选，待 iverilog）</td><td><span class="b fail">仍阻塞</span> — iverilog 在 .75 仍缺</td></tr>
+<tr><td>GT 来源</td><td>params 直接计算</td><td>合成=params / SPICE=netlist params / 真题=oracle</td><td><span class="b ok">否</span></td></tr>
+<tr><td>反作弊</td><td>答案不入 PNG，seed 隔离</td><td>同 + SPICE netlist 参数隔离</td><td><span class="b ok">否</span></td></tr>
+</table>
+
+<h2>7. 启用 A/F 的前置工作清单</h2>
+<table>
+<tr><th>步骤</th><th>动作</th><th>状态/归属</th><th>阻塞</th></tr>
+<tr><td>1</td><td>确认 .17→36.15→.75 SSH 隧道 + pyAether <code>run_code</code>（lang=pyAether）可达 .75</td><td><span class="b ok">已验</span>（本报告 §1 实跑）</td><td>无</td></tr>
+<tr><td>2</td><td>写 <code>vision/waveform_vqa_bench/gen_spice.py</code>：参数化 SPICE netlist 模板（RC/振荡器/比较器/电荷泵）→ 调 FineSim → 解析 .pt0→CSV</td><td><span class="b warn">待开发</span>（vision 线）</td><td>无（FineSim 已可跑）</td></tr>
+<tr><td>3</td><td>.17 侧写渲染器：读 CSV → matplotlib PNG（复用 gen.py 渲染风格）</td><td><span class="b warn">待开发</span>（vision 线）</td><td>无</td></tr>
+<tr><td>4</td><td>GT 计算：从 netlist 参数（R/C/Vdd/freq/.tran）算答案，写入 bench.jsonl</td><td><span class="b warn">待开发</span></td><td>无</td></tr>
+<tr><td>5</td><td>（A 路线）在 .75 装 iverilog 或验 HSPICE 数字能力</td><td><span class="b fail">阻塞</span></td><td>需运维/待验</td></tr>
+<tr><td>6</td><td>（C 路线）验 <code>npx wavedrom</code> 能否在 .75 跑</td><td><span class="b warn">待验</span></td><td>包拉取</td></tr>
+</table>
+<div class="note"><b>不阻塞阶段 1</b>：步骤 2-4（F 管线）可与阶段 1 的 B 评测集构建<b>并行</b>推进。F 管线就绪前，阶段 1/2 的基线评测完全用 B+D 即可（不依赖 F）。F 的产出作为<b>阶段 1 的合成数据升级臂</b>或<b>阶段 3 的 gap 缩小手段</b>接入。</div>
+
+<h2>8. 方法论自评与诚实局限</h2>
+<table>
+<tr><th>决策要素</th><th>本报告是否做到</th><th>说明</th></tr>
+<tr><td>基于新信息重评 A</td><td><span class="b ok">是</span></td><td>区分「价值主张」与「具体工具链」两层面，给出诚实结论</td></tr>
+<tr><td>新增方案并多维度评估</td><td><span class="b ok">是</span></td><td>新增 F，8 维度逐项表 + 横向矩阵</td></tr>
+<tr><td>环境结论经实跑验证</td><td><span class="b ok">是</span></td><td>FineSim/HSPICE/iverilog/npx/matplotlib 均经 <code>run_code</code> 实跑；F 端到端跑通 RC 仿真</td></tr>
+<tr><td>更新推荐+理由</td><td><span class="b ok">是</span></td><td>F 接管 A 升级位；解释为何不升 F 为主</td></tr>
+<tr><td>负结果/局限照写</td><td><span class="b ok">是</span></td><td>A iverilog 仍缺照写；HSPICE 未跑通照写；F 管线未写照写</td></tr>
+<tr><td>不编造</td><td><span class="b ok">是</span></td><td>未引入新文献；所有结论可追到实跑命令输出</td></tr>
+</table>
+<div class="neg"><b>诚实局限</b>：① HSPICE 仅验证二进制在位，<code>-v</code> 超时未跑通（疑 license），本报告 F 的可行性结论基于 <b>FineSim 单工具</b>，HSPICE 路线待 license 确认；② F 管线代码（<code>gen_spice.py</code>）尚未编写，本报告只验证了「SPICE→波形→CSV」可行性，<b>未验证规模化批量生成与 PNG 最终渲染</b>；③ 横向打分含主观成分，F 的「可规模化」4 分基于单电路 ~1s 的外推，大批量（5K+）实际吞吐未测；④ A/C 的进一步可行性（iverilog 安装、npx wavedrom 实跑）均标「待验/待运维」，未在本轮验证。</div>
+<h2>9. 证据索引</h2>
+<table>
+<tr><th>#</th><th>引用/数据</th><th>来源</th><th>类型</th></tr>
+<tr><td>1</td><td>原方法论比较报告（方案 A–E 八维度比较，A 判为待运维升级）</td><td><code>reports/report_waveform_gen_methodology_comparison_zh.html</code>（wake#1768）</td><td>本线报告（已核）</td></tr>
+<tr><td>2</td><td>FineSim 可运行：路径 <code>/apps/synopsys/SRB/finesim/V-2023.12-1/bin/finesim</code>，输出 <code>FineSim V-2023.12-1 for linux64 (Jan 04, 2024)</code> rc=0</td><td>pyAether <code>run_code</code>（lang=pyAether）实跑 <code>finesim -v</code></td><td>实跑验证（已核）</td></tr>
+<tr><td>3</td><td>HSPICE 二进制在位但 <code>-v</code> 20s 超时：路径 <code>/apps/synopsys/SRB/hspice_V-2023.12-SP1-1/hspice/bin/hspice</code></td><td>pyAether <code>run_code</code>：os.path.exists=True；subprocess TimeoutExpired</td><td>实跑验证（已核）</td></tr>
+<tr><td>4</td><td>iverilog/vvp/gtkwave 在 .75 缺失（None）</td><td>pyAether <code>run_code</code>：<code>shutil.which</code>=None</td><td>实跑验证（已核）</td></tr>
+<tr><td>5</td><td>npx 在位 <code>/apps/local/bin/npx</code>（C 可行性改善）</td><td>pyAether <code>run_code</code>：<code>shutil.which</code></td><td>实跑验证（已核）</td></tr>
+<tr><td>6</td><td>.75 python3=3.7.1 无 matplotlib（PNG 渲染须在 .17）</td><td>pyAether <code>run_code</code>：<code>import matplotlib</code>→ModuleNotFoundError</td><td>实跑验证（已核）</td></tr>
+<tr><td>7</td><td>F 端到端验证：FineSim RC 瞬态仿真 rc=0，50ns/181 点，<code>out.lis.pt0</code> 8441B，v(out) RC 曲线峰 1.1947V，解析为 CSV 7079B</td><td>pyAether <code>run_code</code>：<code>finesim -i rc.spi</code> + .pt0 解析</td><td>实跑验证（已核）</td></tr>
+<tr><td>8</td><td>FineSim 仿真日志（版本/瞬态进度 10.2%…100%）</td><td><code>out.lis.elog</code> / <code>out.lis.log</code>（实跑产物）</td><td>实跑产物（已核）</td></tr>
+<tr><td>9</td><td>P5 SFT/GRPO 数据（1040 样本 +18.75pp p=0.0118 cheat=0）— B 主方案依据</td><td><code>vision/vqa_tool/p5_runs/p5_results.json</code></td><td>本线实验（已核）</td></tr>
+<tr><td>10</td><td>P5.3 合成→真实 gap（合成 81.25% vs 真题 0/10）— D 验证臂依据</td><td><code>vision/vqa_tool/p5_runs/p5_real_waveview_transfer_eval.json</code></td><td>本线实验（已核）</td></tr>
+<tr><td>11</td><td>WaveView 全队列（182 case，11.0%→17.6%，p=0.008）</td><td><code>vision/waveview_mining/codegen_full_results_snapshot.json</code></td><td>本线实验（已核）</td></tr>
+<tr><td>12</td><td>P4 synth_vcd_demo.py（.17 无 iverilog 注释，纯 Python VCD demo）— A 原阻塞依据</td><td><code>vision/wave_rl/synth_vcd_demo.py</code></td><td>本线代码（已核）</td></tr>
+<tr><td>13</td><td>波形 VQA 评测集构建计划书（P0-P3 路线图）</td><td><code>reports/report_vision_waveform_vqa_plan_zh.html</code></td><td>本线计划书（已核）</td></tr>
+</table>
+<div class="foot">
+<b>报告元信息</b>：单文件 HTML · 0 外链（无 &lt;a href&gt;）· 0 &lt;script&gt;· 0 外部 &lt;link&gt; · 内联 CSS · 9 节每节 ≥1 表格 · 末尾证据索引 13 条 · 所有环境结论经 pyAether <code>run_code</code>（lang=pyAether）实跑验证，非假设；未新增未核文献引用。<br>
+<b>生成说明</b>：本报告为用户令 2026-12-01 13:1x 的补充交付，落盘 <code>run/reports/report_waveform_gen_methodology_supplement_finesim_zh.html</code>。原报告 <code>report_waveform_gen_methodology_comparison_zh.html</code> 结论（B 主/D 验证/E 增强）不变，本报告仅增量更新受 .75 HSPICE/FineSim 新信息影响的判断（A 重评 + 新增 F）。
+</div>
+</div>
+</body>
+</html>

@@ -6,48 +6,43 @@
 
 ### 🔴 当前活跃令（最高优先 · 连续推进 · WAITING=0）
 
-> **2026-12-01 10:5x · 结构化方案调研：波形图 VQA 评测集生成方法比较（插队最高优先，阶段 1 暂停等此报告）**
+> **2026-12-01 10:5x · 结构化方案调研：波形图 VQA 评测集生成方法比较（✅ 已交付）**
 
-> **用户原话**：「vision 在阶段 1 是否参考了前沿论文的做法。有没有提出几个不同方案，列出优劣，进行比较。也就是对于技术决策，有没有采用结构化的决策方法？——给 vision 下达用户令，进行结构化的方案调研，列表比较各种方案的优劣，提出建议和理由。生成中文 HTML 报告。」
+> **2026-12-01 13:1x · 🔴 用户补充令：方案 A 的工具链阻塞已解除——.75 上有 HSPICE + FineSim**
 
-> **背景**：计划书（`report_vision_waveform_vqa_plan_zh.html`）做了文献调研和方法对比表，但实际 gen.py 直接选了纯 matplotlib 合成方案，没有解释为什么放弃 TD-Interpreter 的 Verilog→VCD→PNG 路线，也没有比较其他渲染方案。本令要求补上这个结构化技术决策环节。
+> **用户原话**：「.17 可以通过隧道 SSH 到 36.15，使用 eda_flow MCP 访问 .75，这台机器有 EDA 工具」
+
+> **新信息（用户提供的环境事实）**：
+> - .17 → `ssh -p 3333`（隧道）→ 36.15 → 10.129.32.75（EDA 沙盒，端口 8653/8664-8669 全 OPEN）
+> - **.75 上有真实 EDA 仿真器**（已验证）：
+>   - `hspice`：`/apps/synopsys/SRB/hspice_V-2023.12-SP1-1/hspice/bin/hspice`
+>   - `finesim`：`/apps/synopsys/SRB/finesim/V-2023.12-1/bin/finesim`
+>   - 无 iverilog/xrun/irun（但 HSPICE/FineSim 可跑 SPICE 仿真生成真实模拟波形）
+> - pyAether API 在 .75 上可用（`run_code` with `lang=pyAether, host=aether`）
+> - eda_flow MCP 在 .17 上可用（`:18888` SSE，`search_apis`/`get_api_details`/`run_code`）
+> - **这意味着方案 A（Verilog→VCD→PNG）的工具链阻塞已解除**——虽然不是 iverilog，但 HSPICE/FineSim 可以跑真实电路仿真生成波形，这是比 iverilog 更强的 EDA 工具
 
 > **本令任务**：
 >
-> 交付一份**中文 HTML 报告**（`reports/report_waveform_gen_methodology_comparison_zh.html`），对**波形图 VQA 评测集的生成方法**做结构化方案比较。
+> 基于新信息**更新方法论比较报告**（`reports/report_waveform_gen_methodology_comparison_zh.html`），或在新报告中补充：
 >
-> **要求**：
+> 1. **方案 A 的可行性重评**：
+>    - .75 有 HSPICE/FineSim（不是 iverilog，但更强——可跑 SPICE 级模拟仿真）
+>    - 通过 eda_flow MCP `run_code`（`lang=pyAether, host=aether`）可以在 .75 上执行仿真
+>    - 路径：.17 → MCP :18888 → `run_code` → .75 HSPICE/FineSim → 仿真波形（.tr0/.fsdb）→ 波形渲染 → PNG
+>    - 重新评估方案 A 的「工具链复杂度」「可规模化」「题型覆盖」「合成→真实 gap」
 >
-> 1. **列出至少 4 种波形图生成方案**（包括但不限于）：
->    - 方案 A：Verilog → iverilog 仿真 → VCD → GTKWave/vcd2image → PNG（TD-Interpreter 路线）
->    - 方案 B：纯 Python 合成（matplotlib/PIL 直接画方波/信号，GT 从参数计算）
->    - 方案 C：WaveDrom JSON → SVG → PNG（标准时序图描述语言）
->    - 方案 D：真实 EDA trace（FSDB/VCD 从 36.15 采样）→ GTKWave → PNG
->    - 如有其他可行方案（如 analog 波形合成、示波器截图模拟等），也可列出
+> 2. **新增方案 F（如适用）**：HSPICE/FineSim SPICE 仿真 → 波形 → PNG
+>    - 与方案 A（Verilog→VCD，数字逻辑）不同，这是模拟/混合信号仿真
+>    - 可生成真实的模拟波形（正弦/瞬态响应/DC 扫描等），覆盖 L1/L2/L3
+>    - GT 从 SPICE netlist + 仿真参数计算
 >
-> 2. **每个方案列出以下维度**（用表格）：
->    - 波形真实度（与真实 EDA 波形的接近程度）
->    - GT 可控性（标准答案是否可直接从生成参数计算）
->    - 工具链复杂度（依赖什么工具/环境）
->    - 可规模化（能生成多少题、多快）
->    - 题型覆盖（能覆盖 L1 读数 / L2 测量 / L3 推理 的哪些层次）
->    - 合成→真实 gap 风险
->    - 反作弊难度
->    - 本线已有基础（P4/P5/WaveView 是否已有相关管线）
+> 3. **更新推荐方案**：
+>    - 方案 A/F 是否现在可以升级为「主方案」或「并行方案」？
+>    - 还是仍然推荐 B 为主、A/F 为升级？理由是什么？
+>    - 如果要启用 A/F，需要什么前置工作（SSH 隧道、MCP 配置、仿真脚本）？
 >
-> 3. **给出推荐方案 + 理由**：
->    - 推荐单一方案还是组合方案？
->    - 为什么？基于什么证据/权衡？
->    - 如果推荐组合，各方案分别覆盖什么部分？
->
-> 4. **与当前 gen.py 的对照**：
->    - 当前 gen.py 用的是哪个方案？
->    - 如果与推荐方案不同，是否需要修改 gen.py？
->
-> **格式要求**：
-> - 中文、单文件 HTML、0 外链、0 script、内联 CSS、每节有表格、末尾附证据索引
-> - ✅ 善用 `cimi_search`（research MCP :8092）做 web search，引用真实文献/工具
-> - ✅ 落盘路径：`run/reports/report_waveform_gen_methodology_comparison_zh.html`
+> **格式要求**：中文 HTML，可更新原报告或新建补充报告。落盘 `reports/`。
 >
 > **纪律**：🚫 不碰 GPU0-3 / 不 kill 别线 / 🔴 预注册判据不变
 
