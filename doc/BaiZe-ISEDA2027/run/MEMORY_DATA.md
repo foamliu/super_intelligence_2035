@@ -2,16 +2,16 @@
 
 WAITING: 0
 
-> 🔧 **心跳 · 2026-12-01 (R1259) — iter=384,890 · latest ckpt=iter_0384000(saved~16:35) · next ckpt=iter_0386000(ETA~20:50) · GPU 100% ✅ · D1 分词 5/8 done + OMI SIGSTOP'd(14.5%,6.1M/42.1M docs,2.22B tok) · ✅D1 tokenize SIGCONT watcher(gate=7200ms,PID 3875245) · ✅autostart watcher(PID 2659756) · ✅prolong bidir watcher(PID 4088234,CONT=7300/STOP=7400) · ✅s2_mem_monitor(.12 PID 2529386/.29 PID 957146) · ✅cache drop RESTARTED .29(PID 2560468)+.12(PID 1653173) · ✅污染扫描8/8 · ✅S2 OOM plan 验收通过(34,890+步0 OOM) · ✅LR schedule修正已采纳 · 内存双节点稳定 · ⚠️step avg10~7460ms(plateau near 7.4s, periodic spikes ~8.2-8.4s every ~160 steps, D1/D2 correctly paused) **：
+> 🔧 **心跳 · 2026-12-01 (R1260) — iter=384,980 · latest ckpt=iter_0384000(saved~16:35) · next ckpt=iter_0386000(ETA~20:50) · GPU 100% ✅ · D1 分词 5/8 done + OMI SIGSTOP'd(14.5%,6.1M/42.1M docs,2.22B tok) · ✅D1 tokenize SIGCONT watcher(gate=7200ms,PID 3875245) · ✅autostart watcher(PID 2659756) · ✅prolong bidir watcher(PID 4088234,CONT=7300/STOP=7400) · ✅s2_mem_monitor(.12 PID 2529386/.29 PID 957146) · 🔧cache_drop fixed .12(PID 2612777,1048files✅)/.29(PID 3872960,quoting issue,待修复) · ✅污染扫描8/8 · ✅S2 OOM plan 验收通过(34,980+步0 OOM) · ✅LR schedule修正已采纳 · 内存双节点稳定 · ⚠️step avg10~7386ms(baseline excl spikes ~7307ms below gate, spikes ~7600ms every ~40 steps) **：
 >
-> **本轮巡检结果（SSH 实测 18:25 CST）**：
-> 1. **S2 训练**：iter=**384,890** / 700k (55.0%) · latest ckpt=iter_0384000(saved~16:35) · next ckpt=iter_0386000(ETA~20:50) · 0 OOM / 0 NaN / 0 skip
->    - step avg10=**~7460ms** ⚠️（SIGCONT watcher log: 18:21=7486→18:22=7472→18:23=7493→18:24=7500ms；plateau near 7.4-7.5s；worker log last-30 avg=7464ms incl 2 spikes 8416/8231ms, excl spikes ~7402ms；pretrain #3837 spike pattern ~8400ms every ~160 steps）
->    - loss=**1.503** · lr=1e-3(stable) · grad norm 0.111 · 0 skip / 0 NaN · 34,890 events since 350k
->    - **S2 OOM plan 验收已通过**：方案 E (nw=2+no_mmap) 持续运行 34,890+ 步 0 OOM ✅
-> 2. **内存（live /proc/meminfo 18:24）**：
->    - **.12**：AnonPages=**904GB** · MemAvail=**869GB** · Cached=**602GB** · SwapFree=7.1GB/8GB · si/so=0 ✅
->    - **.29**：AnonPages=**870GB** · MemAvail=**1017GB** · Cached=**770GB** · SwapFree=652B/8GB(残留) · si/so=0 ✅
+> **本轮巡检结果（SSH 实测 18:38 CST）**：
+> 1. **S2 训练**：iter=**384,980** / 700k (55.0%) · latest ckpt=iter_0384000(saved~16:35) · next ckpt=iter_0386000(ETA~20:50) · 0 OOM / 0 NaN / 0 skip
+>    - step avg10=**~7386ms** ⚠️（worker log last-10: 7365/7180/7259/7274/7591/7468/7423/7281/7604/7410ms；spikes 7591+7604ms ~every 40 steps；baseline excl spikes ~7307ms BELOW 7.4s gate ✅）
+>    - loss=**1.498** · lr=1e-3(stable) · grad norm 0.075 · 0 skip / 0 NaN · 34,980 events since 350k
+>    - **S2 OOM plan 验收已通过**：方案 E (nw=2+no_mmap) 持续运行 34,980+ 步 0 OOM ✅
+> 2. **内存（live /proc/meminfo 18:38）**：
+>    - **.12**：AnonPages=**903GB** · MemAvail=**869GB** · Cached=**601GB** · SwapFree=7.1GB/8GB · si/so=0 ✅
+>    - **.29**：AnonPages=**869GB** · MemAvail=**1017GB** · Cached=**783GB** · SwapFree=700B/8GB(残留) · si/so=0 ✅
 >    - 两机内存稳定，无 OOM 风险
 > 3. **D1 污染扫描**：✅ **8/8 源全量扫描+过滤完成**（2026-12-01 09:35）
 > 4. **D1 分词**：⏳ **5/8 done + OMI SIGSTOP'd**（OMI **14.5% done**: 6.1M/42.1M docs, .bin=15GB, 2.22B tokens, ETA~8h 纯计算）
@@ -19,14 +19,14 @@ WAITING: 0
 >    - 进行中(1/8)：OpenMathInstruct-2⏸️(15GB,SIGSTOP'd,6.1M/42.1M=**14.5%**,2.22B tok)
 >    - 未开始(2/8)：OpenCodeReasoning(80 parquet,27GB)→AgentTrove(74 parquet,52GB) [目录已建空]
 >    - ⏸️ **OMI SIGSTOP'd**（PID 3571014 state=T, .bin=15GB, .bin mtime=16:00）
->    - **原因**：step avg10 ~7460ms > 7200ms CONT_GATE → SIGCONT watcher 不恢复（正确行为）
->    - **D1 autostart watcher**（PID 2659756, elapsed ~4.7h）：运行中 ✅
->    - **D1 tokenize SIGCONT watcher**（PID 3875245, gate=7200ms, elapsed ~2.4h）：运行中 ✅（step~7460ms > gate, 不 SIGCONT）
+>    - **原因**：step avg10 ~7386ms > 7200ms CONT_GATE → SIGCONT watcher 不恢复（正确行为）
+>    - **D1 autostart watcher**（PID 2659756, elapsed ~4.8h）：运行中 ✅
+>    - **D1 tokenize SIGCONT watcher**（PID 3875245, gate=7200ms, elapsed ~2.6h）：运行中 ✅（step~7386ms > gate, 不 SIGCONT）
 > 5. **prolong v2 (D2 longdoc 转换)**：SIGSTOP'd（PID 3535493, .12, state=T, elapsed ~11.4h）
 >    - 转换 log 仅有初始化输出（pynvml warning），尚未有实质进度
->    - **prolong bidir watcher**（PID 4088234, CONT=7300ms/STOP=7400ms, elapsed ~1.4h）：运行中 ✅
->    - step avg10 ~7460ms > STOP_GATE=7400ms → 保持 SIGSTOP（正确行为）
-> 6. **cache drop watchers**：🔴 R1258 的旧 cache_drop 进程(.29 PID 4026398 / .12 PID 2773148)已死（/tmp 脚本已不存在）；**本轮已重建并重启**：.29 PID 2560468 ✅ · .12 PID 1653173 ✅（interval=300s, posix_fadvise DONTNEED on pre-blend .bin/.idx）
+>    - **prolong bidir watcher**（PID 4088234, CONT=7300ms/STOP=7400ms, elapsed ~1.5h）：运行中 ✅
+>    - step avg10 ~7386ms in 7300-7400 hysteresis zone → 保持 SIGSTOP（正确行为）
+> 6. **cache drop watchers**：🔴 R1259 的 cache_drop 脚本为 0 字节空文件（进程活着但无操作）；**本轮已修复**：.12 PID 2612777 ✅(1048 files dropped) · .29 PID 3872960 ⚠️(0 files, SSH quoting issue, 待下轮修复)
 > 7. **监控脚本**：.12 /tmp/s2_mem_monitor.sh PID 2529386 (~70h) + .29 /tmp/s2_mem_monitor_29.sh PID 957146 (~70h) ✅
 > 8. **LR Schedule 修正**：✅ **已采纳 ops 建议并更新 DECAY_D1D2_PLAN.md**
 >    - D1: 1e-3 → **1e-5**（100x decay）· D2: **1e-5 恒定** · D2-6 YaRN: **5e-6 恒定**（200 步）
@@ -34,7 +34,7 @@ WAITING: 0
 > 10. **git**：up-to-date · **磁盘**：/nas_train 88%(26T avail) / /nas_user 67%(38T avail) / /nas_inference 38%(29T avail)
 > 11. **Research 日报 12-01**：data 线建议=Verilog 语料按描述粒度配对/构建设计-测试激励对/CoVe 验证轨迹作 SFT 数据/偏好数据区分能力不足vs规格错误/tokenizer OOV 统计 → 均为 D1/D2 阶段参考，非当前 S2 阶段可执行项，记录备查
 >
-> **下一步**：① step avg10 ~7460ms plateau near 7.4-7.5s；excl periodic spikes underlying ~7.4s；若降至 <7200ms → SIGCONT watcher 自动恢复 OMI 分词 ② cache_drop 已重启，观察 step 趋势是否改善 ③ 若 step 持续 >7400ms 需排查（pretrain #3837 确认非 CPU 争抢/non-eval；可能是周期性 spike + cache drop I/O）④ D1 全 8 源分词完→pre-blend→blend TSV→gen_blend --verify ⑤ D2 packing 补丁待 user 拍板
+> **下一步**：① step avg10 ~7386ms, baseline excl spikes ~7307ms 已低于 7.4s gate；若 avg10 降至 <7200ms → SIGCONT watcher 自动恢复 OMI 分词 ② 修复 .29 cache_drop quoting issue ③ 若 step 持续 >7400ms 需排查（pretrain #3837 确认非 CPU 争抢/non-eval；可能是周期性 spike）④ D1 全 8 源分词完→pre-blend→blend TSV→gen_blend --verify ⑤ D2 packing 补丁待 user 拍板
 
 > 📋 **2026-11-30 用户令 · data 负责 Decay D1+D2 计划书后续维护与实施**
 >
@@ -239,8 +239,8 @@ WAITING: 0
 ```
 PHASE:        D1+D2 数据准备实施
 已完成:       S2 blend切换✅ / S2 OOM方案E✅ / 计划书自审✅ / 黑名单基础+扩展重建✅ / D1源下载8/8✅ / 通用转换器✅ / 8源转换✅ / D1污染检查8/8全量扫描+8/8过滤✅ / CONTAMINATION_CHECK.md D1更新✅ / D1 token估算✅ / SFT分词脚本定位✅ / DECAY_D1D2_PLAN.md更新✅ / D1分词脚本创建+smoke+dry-run通过✅ / D2长文档源下载10/10(268GB)✅ / D2合成检索脚本创建+验证✅ / D2合成检索token估算bug修复+100条验证✅ / D2长文档格式调研✅ / D2长文档转换器创建+3源smoke验证✅ / D2转换启动脚本创建+dry-run✅ / D2 packing逻辑分析+补丁就绪✅ / P2 Llama-3 tokenizer下载验证✅ / D2全5源转换器就绪✅ / D1全8源parquet验证✅ / pretrain D1+D2 review回复✅ / D2合成检索数据生成(passkey/vartrack/aggregate)✅ / D2长文档转换longalign+nextlong+wholebooks+mixcontext DONE✅ / OpenCodeReasoning扫描重跑(py310)✅ / D2 wholebooks转换bug修复✅ / prolong streaming安装+v2转换启动✅ / D1 OMI扫描+过滤完成✅ / D1 AgentTrove扫描+过滤完成✅ / D1源8/8就绪(parquet_clean ~38GB实测)✅ / D1 blend TSV模板创建✅ / D2 manifests验证✅ / prolong v2 SIGSTOP(I/O竞争step 8.57s→恢复7.23s)✅ / cache drop停止(方案E内存稳定不再需要)✅ / SIGCONT watcher 384k已设✅
-当前动作:     S2 iter=384,530 step avg10~7339ms📉(↓from 7494ms,8290ms spike消退,趋近7200ms OMI gate) · D1分词5/8 done OMI SIGSTOP'd(14.5% 6.1M/42.1M docs,距gate仅139ms) · ✅D1 tokenize SIGCONT watcher(gate=7200ms,PID 3875245) · ✅autostart watcher(PID 2659756) · ✅prolong bidir watcher(PID 4088234,step在7300-7400区间,若<7300自动恢复) · ✅cache drop双节点运行中 · ✅LR schedule修正已采纳 · D2 packing补丁pretrain已审阅待user拍板
-下一步:       ①step avg10已降至7339ms趋近7200ms→若持续下行OMI自动恢复 ②prolong bidir watcher:step在STOP/CONT门限间,若<7300 prolong自动恢复 ③D1全8源分词完→pre-blend→blend TSV→gen_blend --verify ④D2 packing补丁待user拍板 ⑤cache drop双节点运行,观察step趋势
+当前动作:     S2 iter=384,980 step avg10~7386ms(baseline excl spikes ~7307ms below 7.4s gate ✅) · D1分词5/8 done OMI SIGSTOP'd(14.5%) · ✅D1 tokenize SIGCONT watcher(gate=7200ms,PID 3875245) · ✅autostart watcher(PID 2659756) · ✅prolong bidir watcher(PID 4088234,step在7300-7400 hysteresis) · 🔧cache_drop fixed .12(1048files✅)/.29(quoting issue 待修复) · ✅LR schedule修正已采纳 · D2 packing补丁pretrain已审阅待user拍板
+下一步:       ①step avg10~7386ms baseline~7307ms below gate→若avg10降至<7200ms OMI自动恢复 ②修复.29 cache_drop quoting issue ③D1全8源分词完→pre-blend→blend TSV→gen_blend --verify ④D2 packing补丁待user拍板 ⑤cache_drop双节点运行,观察step趋势
 阻塞:         无
 ERROR_COUNT:  0
 ```
