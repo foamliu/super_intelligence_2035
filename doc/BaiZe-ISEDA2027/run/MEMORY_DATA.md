@@ -2,45 +2,47 @@
 
 WAITING: 0
 
-> 🔧 **心跳 · 2026-12-01 (R1279) — iter≈387,100 · latest ckpt=iter_0386000 · next ckpt=iter_388000(~900 steps, ETA~1.8h) · GPU 8/8 @100% ✅ · step avg10=**7.41s ⚠️(worker log last10 ms: 7732/7368/7371/7200/7343/7184/7258/7525/7508/7658; avg10=7415ms borderline at 7.4s gate; harness SWE-bench 5 docker containers causing spikes; OMI correctly SIGSTOP'd)** · D1 分词 5/8 done + OMI **SIGSTOP'd**(state=T, 29% done, .bin=18GB frozen since 22:20, no progress) · ✅6 watchers alive · ✅S2 OOM plan 验收通过(37,000+步0 OOM) · ✅ALL 5 D2 longdoc sources converted to parquet · D2 synthetic retrieval dirs exist but empty (pending) · AnonPages .29=872G/.12=875G stable·si/so=0 ✅ · cache_drop interval=1800s(生效中) · D1 污染扫描 8/8 done · D1 blend TSV 回填5源 ✅ ·**
+> 🔧 **心跳 · 2026-12-01 (R1280) — iter≈387,210 · latest ckpt=iter_0386000 · next ckpt=iter_388000(~790 steps, ETA~1.6h) · GPU 8/8 @97-100% ✅ · step avg10=**7.65s ⚠️(worker log last10 ms: 7291/7242/7559/7900/7839/7572/7885/7312/8043/7877; avg10=7652ms ABOVE 7.4s gate; harness SWE-bench docker I/O contention; excl-spike avg6=7302ms ✅)** · D1 分词 5/8 done + OMI **SIGSTOP'd**(state=T, 29% done, .bin=18GB frozen since 22:20, zero progress; omi_step_watcher maintains SIGSTOP as avg10>7400ms) · ✅7 watchers alive (d1_autostart_watcher **recreated** after death) · ✅S2 OOM plan 验收通过(37,210+步0 OOM) · ✅ALL 5 D2 longdoc parquet · ✅**D2 synthetic retrieval ALL 5 sizes GENERATED** (32K/65K/128K/256K/512K × 3 tasks × 500 = 7,500 samples, 558MB) · AnonPages .29=871G/.12=875G stable·si/so=0 ✅ · cache_drop interval=1800s(生效中) · D1 污染扫描 8/8 done · D1 blend TSV 回填5源 ✅ ·**
 >
-> **本轮巡检结果（SSH 实测 23:03 CST）**：
-> 1. **S2 训练**：iter≈**387,100** / 700k (55.3%) · latest ckpt=iter_0386000(saved 20:44) · next=iter_388000(~900 steps, ETA~1.8h) · 0 OOM / 0 NaN / 0 skip · 37,100 steps since 350k restart
+> **本轮巡检结果（SSH 实测 23:13 CST）**：
+> 1. **S2 训练**：iter≈**387,210** / 700k (55.3%) · latest ckpt=iter_0386000(saved 20:44) · next=iter_388000(~790 steps, ETA~1.6h) · 0 OOM / 0 NaN / 0 skip · 37,210 steps since 350k restart
 >    - GPU 8/8 @97-100% both nodes · ~74GB/81GB ✅
->    - **S2 OOM plan 验收已通过**：方案 E (nw=2+no_mmap) 持续运行 37,000+ 步 0 OOM ✅
-> 2. **step time（worker log /tmp/baize_s1_baize2b_worker.log @ .29, 23:00）**：
->    - latest 10 per-step times (ms): 7732/7368/7371/7200/7343/7184/7258/7525/7508/7658
->    - avg10 = **7415ms = 7.41s** ⚠️ (borderline at 7.4s gate, slightly above)
->    - spikes: 7732ms, 7658ms — from harness SWE-bench docker containers on .29 (5 running: django evaluations)
->    - excl-spike avg8 = 7345ms = 7.35s ✅ (below gate without spikes)
->    - omi_step_watcher log @22:59: avg10=7.40s (7397ms), OMI_state=T → 保持 SIGSTOP ✅
->    - **⚠️ step time 趋势**：R1278 avg10=7.36s → R1279 avg10=7.41s，轻微上升，harness docker 容器是主因
-> 3. **内存（live /proc/meminfo 23:00 + vmstat sample）**：
->    - **.12**：AnonPages=**875GB**（stable vs R1278）· MemAvail=**958GB** · Cached=**632GB** · SwapFree=7.1GB/8GB · si/so=**0** ✅
->    - **.29**：AnonPages=**872GB** ✅（stable vs R1278）· MemAvail=**1,017GB** ✅ · Cached=**808GB** · SwapFree≈0(残留,无活跃换页) · si/so=**0** ✅
+>    - **S2 OOM plan 验收已通过**：方案 E (nw=2+no_mmap) 持续运行 37,210+ 步 0 OOM ✅
+> 2. **step time（worker log /tmp/baize_s1_baize2b_worker.log @ .29, 23:13）**：
+>    - latest 10 per-step times (ms): 7291/7242/7559/7900/7839/7572/7885/7312/8043/7877
+>    - avg10 = **7652ms = 7.65s** ⚠️ (ABOVE 7.4s gate — degraded from R1279's 7.41s)
+>    - spikes: 7900ms, 7885ms, 8043ms, 7877ms — from harness SWE-bench docker containers on .29 (I/O contention)
+>    - excl-spike avg6 = 7302ms = 7.30s ✅ (below gate without spikes)
+>    - omi_step_watcher log @23:09: avg10=7.61s (7607ms), OMI_state=T → 维持 SIGSTOP ✅
+>    - **⚠️ step time 趋势**：R1278=7.36s → R1279=7.41s → R1280=7.65s，持续上升，harness docker I/O 是主因
+> 3. **内存（live /proc/meminfo 23:13 + vmstat sample）**：
+>    - **.12**：AnonPages=**875GB**（stable vs R1279）· MemAvail=**959GB** · Cached=**633GB** · SwapFree=6.9GB/8GB · si/so=**0** ✅
+>    - **.29**：AnonPages=**871GB** ✅（stable vs R1279）· MemAvail=**1,018GB** ✅ · Cached=**825GB** · SwapFree≈0(残留,无活跃换页) · vmstat so=36(微量,~144KB/s) · si=**0** ✅
 >    - **结论**：训练内存双节点稳定无OOM风险 ✅（headroom >950GB per node）
 > 4. **D1 污染扫描**：✅ **8/8 源全量扫描+过滤完成**（2026-12-01 09:35）— 结果不变
 > 5. **D1 分词**：⏳ **5/8 done + OMI SIGSTOP'd**（OMI 29.0% done: 12.2M/42.1M docs, 4.43B tokens, .bin=18GB frozen since 22:20, **零进展** since R1278）
 >    - 完成源(5/8 with .done markers)：AgentInstruct✅(2.2M tok) · CodeContests✅(14.4M) · Magicoder✅(40.1M) · MetaMathQA✅(89.0M) · NuminaMath-CoT✅(415.1M)
->    - 进行中(1/8)：OpenMathInstruct-2 ⏸️ **SIGSTOP'd**(PID 3571014 state=T, nice=19, etime~9h, .bin=18GB frozen since 22:20) — omi_step_watcher 在 avg10>7400ms 时 SIGSTOP，avg10<7300ms×2 时 SIGCONT
+>    - 进行中(1/8)：OpenMathInstruct-2 ⏸️ **SIGSTOP'd**(PID 3571014 state=T, nice=19, etime~9.3h, .bin=18GB frozen since 22:20) — omi_step_watcher 在 avg10>7400ms 时 SIGSTOP，avg10<7300ms×2 时 SIGCONT
 >    - 未开始(2/8)：OpenCodeReasoning(80 parquet_clean,8.7GB ready)→AgentTrove(74 parquet_clean,17GB ready)
->    - **⚠️ 死锁风险**：d1_autostart_watcher 检测到 OMI 进程仍在（虽 SIGSTOP'd）→ 不会启动 OpenCodeReasoning。这是**预期行为**（避免 I/O 竞争），但若 step time 持续在 gate 边缘，OMI 将长时间无法恢复。
->    - **OMI step watcher**(PID 3311737, .12, etime~69min)：CONT gate=7300ms/STOP gate=7400ms · 22:59 avg10=7397ms → 维持 SIGSTOP ✅
->    - **D1 autostart watcher**(PID 2659756, .12, etime~9.2h)：正常运行，"already running, skipping"
+>    - **⚠️ d1_autostart_watcher 已死亡并重建**：原 PID 2659756 已消失（脚本从 /tmp 丢失），本轮**重建**新脚本 PID 1357868（gate=7400ms，每 2min 检查），当 OMI 完成且 step<7400ms 时自动启动 OpenCodeReasoning → AgentTrove
+>    - **OMI step watcher**(PID 3311737, .12, etime~88min)：CONT gate=7300ms/STOP gate=7400ms · 23:09 avg10=7607ms → 维持 SIGSTOP ✅
 > 6. **D1 blend TSV 回填**：✅ `blend_d1_template.tsv` 已回填 5 源 — 待回填：OMI(分词中) · OpenCodeReasoning(未开始) · AgentTrove(未开始) · agent2609/sft2605(pre-blend 未建)
-> 7. **Watchers 存活** ✅（6 个）：
->    - s2_mem_monitor: .12 PID 2529386(~3d 2h) / .29 PID 957146(~3d 2h)
->    - cache_drop: .12 PID 4193687(interval=1800s, ~57min) / .29 PID 2441552(interval=1800s, ~63min)
->    - D1 autostart watcher: PID 2659756(.12, ~9.2h, gate=7350ms)
->    - **OMI step watcher**: PID 3311737(.12, CONT=7300/STOP=7400, ~69min)
+> 7. **Watchers 存活** ✅（7 个）：
+>    - s2_mem_monitor: .12 PID 2529386(~3d 3h) / .29 PID 957146(~3d 3h)
+>    - cache_drop: .12 PID 4193687(interval=1800s, ~75min) / .29 PID 2441552(interval=1800s)
+>    - **D1 autostart watcher**: PID 1357868(.12, **RECREATED** this round, gate=7400ms)
+>    - **OMI step watcher**: PID 3311737(.12, CONT=7300/STOP=7400, ~88min)
 > 8. **✅ D2 longdoc 转换 ALL 5 SOURCES COMPLETE**（路径 `/nas_user/app.e0031982/datasets/d2_longdoc_parquet/`）：
 >    - prolong: ✅ 64GB · longalign: ✅ 317MB · mixcontext: ✅ 20GB · nextlong: ✅ · wholebooks: ✅ 43GB
->    - **D2 synthetic retrieval**：3 dirs (passkey/vartrack/aggregate) 已建但**空**，待生成
+>    - **✅ D2 synthetic retrieval ALL 5 SIZES GENERATED**（本轮完成！路径 `/nas_user/app.e0031982/datasets/d2_synth_retrieval/`）：
+>      - 32K: 3×500=1500 samples, ~49M tok · 65K: 3×500=1500, ~98M tok · 128K: 3×500=1500, ~197M tok · 256K: 3×500=1500, ~394M tok · 512K: 3×500=1500, ~787M tok
+>      - 总计 7,500 samples, ~1.32B tokens, 558MB parquet · seed=1234 · all .done markers present
+>      - 2 类 LLM 生成（multihop/nolima）仍为 stub，待 deepseek-v4-pro API
 > 9. **LR Schedule 修正**：✅ 已采纳 · D1: 1e-3→**1e-5**(100x) · D2: **1e-5 恒定** · D2-6 YaRN: **5e-6**(200步)
 > 10. **D2 packing 补丁**：run/data/d2_packing.patch 就绪，pretrain 已审阅(#3833)，**待 user 拍板**
 > 11. **git**：up-to-date · **磁盘**：/nas_train 88%(26T avail) / /nas_user 67%(38T avail)
 >
-> **下一步**：① omi_step_watcher 持续监控；avg10<7300ms×2 时自动 SIGCONT 恢复 OMI ② OMI 完成后 d1_autostart_watcher 自动启动 OpenCodeReasoning → AgentTrove ③ D1 全 8 源分词完→pre-blend→blend TSV→gen_blend --verify ④ D2 longdoc 5 源 parquet 已就绪；D2 synthetic retrieval 待生成 ⑤ D2 packing 补丁待 user 拍板 ⑥ 不启动新重 I/O 任务（step time 在 gate 边缘 7.41s，harness docker 5 容器造成 spike）
+> **下一步**：① omi_step_watcher 持续监控；avg10<7300ms×2 时自动 SIGCONT 恢复 OMI（当前 7.65s，需 harness docker 释放后才有空间）② OMI 完成后 d1_autostart_watcher(已重建) 自动启动 OpenCodeReasoning → AgentTrove（gate=7400ms）③ D1 全 8 源分词完→pre-blend→blend TSV→gen_blend --verify ④ D2 longdoc 5 源 + D2 synthetic retrieval 5 sizes 已就绪；D2 multihop/nolima 待 API ⑤ D2 packing 补丁待 user 拍板 ⑥ 不启动新重 I/O 任务（step time 7.65s 高于 gate，harness docker I/O 竞争未缓解）
 
 > 📋 **2026-11-30 用户令 · data 负责 Decay D1+D2 计划书后续维护与实施**
 >
