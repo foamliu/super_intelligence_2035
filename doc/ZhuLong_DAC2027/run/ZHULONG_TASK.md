@@ -1,6 +1,31 @@
 # ZHULONG_TASK.md — ZhuLong（DAC2027）EDA 消融评测 · 合并任务书
 
-> ## 🔴 2026-11-30 用户令（最新）— **CLEAN 判据改为 Lite-only 口径 · 覆盖前令的判据定义** · 最高优先
+> ## 🔴 2026-12-01 用户令（最新）— **每次新 run 起跑前必须重跑 build_lite.py 刷新 roster** · 覆盖体温计常规流程
+
+> **用户原话**：「安排 zhulong 每次新 run 启动前，别忘了重跑 build_lite.py」
+
+> **一、背景**：designflow 在持续做 dedup / roster 调整，`eval/cases_lite.txt` 会变（如 11-30 的 rebuild 换了 202 题）。r15 用了旧 roster、r16 才用新 roster——如果起跑前不刷新，可能跑的是过期 roster。用户令：**每次新 run 起跑前，重跑 `build_lite.py` 确保 roster 最新。**
+
+> **二、动作（嵌入体温计每轮起跑流程）**
+> 在现有「起跑前 restart_hub + strict canary 两证 + 身份四证」之后、`run_batch.sh` 之前，**新增一步**：
+> 1. `cd /nasdata/app.e0031982/code/EDA-Flow-Bench && python3 scripts/build_lite.py`
+> 2. 检查输出：`eval/cases_lite.txt` 是否有变化（行数必须 = 500，0 retired，0 duplicate case_id）
+> 3. 记录起跑时的 `cases_lite.txt` 哈希（sha256）到 `status_thermo_r<N>.roster_sha`，与 `repo_commit` 一起写进 meta
+> 4. 若 build_lite.py 失败或 roster 异常（行数≠500 / 有 retired / 有 duplicate）⇒ **不起跑**，记 infra + standby 等用户裁定
+
+> **三、约束**
+> - 🚫 不改 build_lite.py 本身（那是 designflow 的脚本）。
+> - 🚫 不手动编辑 cases_lite.txt（只通过 build_lite.py 生成）。
+> - roster 变化不影响轮级判据（CLEAN/MIXED 仍按 Lite-only 口径判：看 run 期间 Lite-500 判分文件是否实质变化）。
+> - 当前 r16 跑中（不中断），**r17 起执行新流程**。
+
+> **四、其余不变**
+> - 体温计循环不停（只有用户令才停）。
+> - 500 cases / workers=4 / doubao-seed-2.0-pro-cloud / thinking low / 不拼接 / 不 --skip-done / 不改题与判分。
+
+---
+
+> ## ✅ 2026-11-30 用户令（已落实）— CLEAN 判据改为 Lite-only 口径 · 回溯 r1~r14 完成
 
 > **用户原话**：「CLEAN 判据改成 Lite-only 口径」
 
