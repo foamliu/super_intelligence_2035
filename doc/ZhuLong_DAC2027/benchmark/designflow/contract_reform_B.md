@@ -2030,3 +2030,32 @@ metadata.judge_layers 已先于本轮声明（framework reads meta not top），
 **落盘**：EDA-Flow-Bench HEAD=`e654b3a26` pushed（4 case JSON + InvOptSpec check.py）。super_intelligence_2035 tracking: live_eval_changes.tsv B +4(总213 B行) + 本节 + MEMORY 心跳。
 
 **进度**：CONTRACT P3 teeth-guard L2.live spot-check 33→37/63（余 26，其中 1 found-bug-pending-fix JitterTieRerun-001 + 1 known-BLOCKED SlicerSizeOpt-001 fabricated GT；BLOCKED 0 本轮新增）。live_eval_changes.tsv B 行 +4。DEBT:1（JitterTieRerun-001 restructure fix，下轮兑现）。WAITING:0（不设等待§1.1）。
+
+## r1615 — teeth-guard L2.live spot-check 8 cases (2 BUGFIX + 6 METADATA-ONLY)
+
+**任务**：CONTRACT P3 teeth-guard L2.live spot-check 续轮（接续 r1614，synced 37/63）。造题主线仍被 B-spice fresh 池枯竭阻塞（r1598 第三次独立确认归零），teeth-guard 为 active 最高优先线程。本轮抽 8 条 L2.live case 做 teeth-guard re-verify（.75 hfhds201 hspice V-2023.12-SP1-1 严格串行，每条 ref_live_verify ~30-60s）。
+
+**2 BUGFIX（FULL live spot-check caught latent L2.live eval-time bug）**：
+
+- **NetlistTranDeck-001** — teeth-guard caught BROKEN check_live: "hidden B netlist nand3.sp missing locally". Root cause: `CID = "NetlistTranDeck-001"` (short, missing `EDA-Eval-DesignFlow-` prefix) ⇒ `ASSET_DIR = REPO_ROOT/assets/NetlistTranDeck-001` does NOT exist (real dir is `assets/EDA-Eval-DesignFlow-NetlistTranDeck-001`) ⇒ `NET_B = ASSET_DIR/hidden/nand3.sp` unresolved ⇒ check_live FAIL in BOTH teeth-guard verifier AND real eval (run_one.sh judge dir). SAME path-resolution bug class as InvOptSpec-001 r1613 (CID prefix). Fix (non-invasive, `_check_static_impl`/`check_static`/assertion logic+count UNCHANGED 20 cond, 阈值 10% 不变): `CID = "NetlistTranDeck-001"` → `"EDA-Eval-DesignFlow-NetlistTranDeck-001"` matching ALL working peers. judge_layers UNCHANGED [L0,L1,L2.live]. Verified: REF check_static PASS + .75 check_live PASS real hspice V-2023.12-SP1-1@hfhds201 (cand B nand3 tpd_sec=3.74911e-11 EXACT==GOLDEN_B; cand A nand2 tpd_sec=4.77812e-11; cond q repB==repB2 exact determinism) + neg_selftest ALL OK (static-neg distinct{a,sa} + §4.9 trio) + SKIP_RUN accept (infra_fail=0/hook_blocks=0/no-leak/attach 3 copied nand2.sp+prompt.txt+task_brief.md) + test field synced (STALE short-CID → disk full-prefix, sha f7482e75→ab1cf8b6) + meta.check_sha256/check_size 3-way SYNCED (ab1cf8b61d9b/18766). NOTE: check.py fix landed via concurrent shard A bench-sync commit 8d362372c (cross-session 碰撞, byte-identical; 同 r1379 先例). physics REAL (NAND3 3-series-NMOS tpd 37.5ps @ VDD=5V level-1 MOS; contrast SlicerSizeOpt-001 r1352 BLOCKED 1000× fabricated).
+
+- **SAoptPwrDly-001** — teeth-guard caught BROKEN check_live: "asset missing locally: params_B.json". Root cause: hidden B `params_B.json` stored at non-canonical top-level `hidden/CID/params_B.json`, but `run_one.sh` judge-dir hidden sourcing ONLY reads `ASSETS_SRC/hidden/` (assets/CID/hidden/) or `REF_DIR/hidden*` (reference/CID/hidden*/) — NOT top-level `hidden/CID/`. check.py `HIDDEN_DIR = REPO_ROOT/hidden/CID` resolves in-place at real repo (REPO_ROOT=benchmarks/EDA-Eval-DesignFlow, hidden/CID exists) but NOT in eval judge temp dir (REPO_ROOT=g1, g1/hidden/CID absent). SAME "passes in-place / fails eval-faithful" class as JitterTieRerun r1613 (r1544 cycle1 had claim PASS via in-place verify; eval-faithful ref_live_verify.py since r1608 exposes latent bug). Fix (non-invasive, assertion logic+count UNCHANGED): move `hidden/CID/params_B.json` → canonical `assets/CID/hidden/params_B.json` + check.py `HIDDEN_DIR = REPO_ROOT/hidden/CID` → `ASSET_DIR/hidden` (standard peer pattern, matches all working cases). judge_layers UNCHANGED [L0,L1,L2.live]. Verified: REF check_static PASS + .75 check_live PASS real hspice@hfhds201 (StrongARM SA opt, repA EXACT GT_A dly31.65ps cur76.51uA, repB EXACT GT_B dly19.75ps cur215.0uA; judge indep Pareto==cand best) + neg_selftest ALL OK (distinct 5{a,b,sa,sb,sc}) + SKIP_RUN accept (infra_fail=0/no-leak/attach 3 copied params_A.json+corner.lib+task_brief.md) + test field synced (sha 306f9659→877d0171) + meta 3-way SYNCED (877d01710179/29724). NOTE: check.py fix + new assets/CID/hidden/params_B.json landed via concurrent shard A bench-sync 8d362372c; stale old top-level hidden/CID/params_B.json deleted this commit (b129328ca). physics REAL (B higher vdd/power⇒faster 19.75 vs 31.65ps, NOT fabricated, contrast SlicerSizeOpt-001 r1352 BLOCKED 1000×).
+
+**6 METADATA-ONLY**（top jl None→sync + meta.check_sha256/check_size ABSENT→3-way SYNCED, test sha UNCHANGED, 0 check.py/test-field/assertion change；ref_live_verify re-verify PASS no latent bug）：
+
+| case_id | test sha (UNCHANGED) | check_size | 备注 |
+|---|---|---|---|
+| MeasExtractCornerTrace-001 | f1feb4d4007c | 25388 | .75 check_live PASS real hspice (fineSim .meas corner trace) |
+| NmosAgeChar-001 | 907eed68ccea | 20075 | .75 check_live PASS real hspice (NMOS aging char) |
+| OtaAutoTune-001 | 07337918c5e7 | 26834 | .75 check_live PASS real hspice (OTA auto-tune) |
+| PVTvarSpecJudge-001 | 65dfe645bf69 | 22227 | .75 check_live PASS real hspice; CID short 但 ASSET_DIR prepend "EDA-Eval-DesignFlow-"+CID → CORRECT (非 bug) |
+| PlatSweepGen-001 | 0ed515340f6f | 24125 | .75 check_live PASS real hspice (platform sweep gen) |
+| SlicerFbTimeOpt-001 | bb9192f2ee59 | 41335 | .75 check_live PASS real hspice (B-best t0=4.421e-11p t1=4.400e-11p i=1.573e-06; Q1 refB==GT; det ok) |
+
+全 6 条：REF check_static PASS + .75 check_live PASS real hspice@hfhds201（no latent bug）+ SKIP_RUN framework accept (infra_fail=0/hook_blocks=0/no-leak/attachments copied)。metadata.judge_layers 已先于本轮声明（framework reads meta not top），top-level None→sync 为 cosmetic gap fix。
+
+**全 8 落盘 cases**：METADATA-ONLY 6 条（0 check.py/test-field/assertion change）+ 2 BUGFIX（path-resolution fix, assertion logic/count UNCHANGED）。3-way SYNCED: disk check.py == JSON.test == metadata.check_sha256/size。NetlistTranDeck + SAoptPwrDly test sha CHANGED (STALE→aligned); 其余 6 条 test sha UNCHANGED。
+
+**落盘**：EDA-Flow-Bench HEAD=`b129328ca` pushed（8 case JSON sync + SAoptPwrDly stale top-level hidden/CID/params_B.json 删除; 2 check.py fix + SAoptPwrDly new assets/hidden/params_B.json 已由 concurrent shard A bench-sync 8d362372c 落盘 byte-identical）。super_intelligence_2035 tracking: live_eval_changes.tsv B +8 + 本节 + MEMORY 心跳。
+
+**进度**：CONTRACT P3 teeth-guard L2.live spot-check 37→45/63（余 18，其中 1 known-BLOCKED SlicerSizeOpt-001 fabricated GT；BLOCKED 0 本轮新增）。live_eval_changes.tsv B 行 +8。DEBT:0。WAITING:0（不设等待§1.1）。
