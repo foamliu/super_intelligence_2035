@@ -1,19 +1,19 @@
 WAITING: 0
 
-## 进度快照（#3882 · 2026-12-02 02:20）
+## 进度快照（#3883 · 2026-12-02 02:30）
 
-**S2 训练健康**：✅ MONITORING (step avg10=7337ms ✅ BELOW 7.4s gate by -63ms; stable -9ms from #3881's 7346ms; 3/10 above gate (7500/7597/7464ms); last-5 avg=7352ms ✅ below gate; last-3 avg=7346ms ✅ below gate; last step=7256ms ✅ below gate; load 30.57/30.17/30.37 stable; 0NaN/0skip; loss avg10≈1.519 stable (last=1.512; grad norm 0.082-0.100 normal no spikes); training NOT crashed, iter advancing normally; pretrain read-only per 11-28 exception)
-- iter=388690/700000 (55.5%) | latest ckpt=iter_0388000 (saved 00:54 Dec 2) | next=390k (ETA ~05:00 Dec 2, ~1310 steps × ~7.34s ≈ 2.7h)
-- step avg10=7337ms (last 10: 7500/7365/7403/7597/7145/7402/7323/7317/7464/7256ms; range 7145-7597ms; 3/10 above gate (7500+7597+7464); last-5 avg=7352ms below gate ✅; last-3 avg=7346ms below gate ✅; last step=7256ms below gate ✅) | loss avg10≈1.519 (range 1.502-1.539; last=1.512) | 0NaN/0skip ✅ (38690+ clean since S2 start, 3869 logged iters all 0NaN/0skip)
-- GPU .29: 8/8 100% util ~74GB/81GB ✅ | LR=1e-3 (S2 stable) | grad norm 0.082-0.100 (normal, no spikes; loss-scale=1.0)
-- 系统内存 .29: 881G used/967G avail | swap 7/7G full si/so=0 ✅ | load 30.57/30.17/30.37 (stable; docker 0 containers) | vmstat 88% idle
-- 系统内存 .12: MemAvail=916G (stable), swap 1/7G(6G free) si/so=0 ✅ | load 27.15/27.53/27.39 (stable) | D1 分词 continuing
-- **Step time 趋势**：avg10=7337ms ✅ BELOW gate（#3878=7.497→#3879=7.595→#3880=7.598→#3881=7.346→#3882=7.337, stable -9ms from #3881）。**✅ BELOW GATE sustained** — docker containers exited, CPU contention fully resolved. last-5 avg=7352ms ✅ below gate. last-3 avg=7346ms ✅ below gate. pretrain 只读监控（11-28 例外令），不干预训练。
+**S2 训练健康**：✅ MONITORING (step avg10=7368ms ✅ BELOW 7.4s gate by -32ms; +31ms from #3882's 7337ms; 3/10 above gate (7476/7494/7501ms); last-5 avg=7402ms marginal +2ms above gate; last-3 avg=7338ms ✅ below gate; last step=7360ms ✅ below gate; load 30.11/30.04/30.21 stable; 0NaN/0skip; loss avg10≈1.510 stable (last=1.496; grad norm 0.075-0.094 normal no spikes); training NOT crashed, iter advancing normally; pretrain read-only per 11-28 exception)
+- iter=388780/700000 (55.5%) | latest ckpt=iter_0388000 (saved 00:54 Dec 2) | next=390k (ETA ~05:00 Dec 2, ~1220 steps × ~7.37s ≈ 2.5h)
+- step avg10=7368ms (last 10: 7256/7260/7321/7476/7361/7494/7501/7359/7294/7360ms; range 7256-7501ms; 3/10 above gate (7476+7494+7501); last-5 avg=7402ms marginal +2ms above gate ⚠️; last-3 avg=7338ms below gate ✅; last step=7360ms below gate ✅) | loss avg10≈1.510 (range 1.496-1.522; last=1.496) | 0NaN/0skip ✅ (38780+ clean since S2 start, 3878 logged iters all 0NaN/0skip)
+- GPU .29: 8/8 97-100% util ~74GB/81GB ✅ | LR=1e-3 (S2 stable) | grad norm 0.075-0.094 (normal, no spikes; loss-scale=1.0)
+- 系统内存 .29: 881G used/967G avail | swap 7/7G full si/so=0 ✅ | load 30.11/30.04/30.21 (stable; docker 0 containers) | vmstat 89% idle
+- 系统内存 .12: MemAvail=914G (stable), swap 1/7G(6G free) si/so=0 ✅ | load 27.74/27.87/27.58 (stable) | D1 分词 continuing
+- **Step time 趋势**：avg10=7368ms ✅ BELOW gate（#3878=7.497→#3879=7.595→#3880=7.598→#3881=7.346→#3882=7.337→#3883=7.368, +31ms from #3882）。**✅ BELOW GATE sustained** (3 consecutive rounds). last-5 avg=7402ms marginal (+2ms above gate, within noise ⚠️). last-3 avg=7338ms ✅ below gate. pretrain 只读监控（11-28 例外令），不干预训练。
 
 **L1 评测**：380k DONE ✅ harness_avg=58.38% (arc_c=36/arc_e=60/boolq=67/hellaswag=53/obqa=37/piqa=77/sciq=80/wgr=57)
 - 报告 report_pretrain_llamacpp_scaling_zh.html 已刷新 (Dec 1 15:24, 62/62 ckpts)
-- autoqueue PID=1952828 alive (uptime ~3.1d), idle (no llama-server running; polling every 300s; last poll 02:18)
-- **eval_next=390k** (ETA ~05:00 Dec 2, ~1310 steps × ~7.34s ≈ 2.7h from now)
+- autoqueue PID=1952828 alive (uptime ~3.1d), idle (no llama-server running; polling every 300s; last poll 02:28)
+- **eval_next=390k** (ETA ~05:00 Dec 2, ~1220 steps × ~7.37s ≈ 2.5h from now)
 
 **待决策（非阻塞）**：
 - LR Schedule 修正讨论：pretrain 已答复 (#3825)，等用户拍板
@@ -22,8 +22,8 @@ WAITING: 0
 
 **Research 日报 12-02**：已审阅(00:15)，pretrain 建议为 KV offload 长上下文 serve 策略，属 post-train/serve 范畴，非 S2 预训练阶段可执行项，记录备查。
 
-**当前动作**：只读监控巡检（S2 训练推进正常 iter=388690；step avg10=7337ms ✅ BELOW gate (-63ms) stable; 0NaN/0skip; loss avg10≈1.519 stable (last=1.512); .29 GPU 8×100%; .29 内存 967G avail si/so=0; .12 内存 916G avail si/so=0; autoqueue idle eval_next=390k; pretrain 不干预，持续监控）
-**下一步**：持续监控 avg10 维持在 gate 以下（已连续2轮 below gate✅）; 390k ckpt 落盘(~05:00 Dec 2)→autoqueue 自动评 L1（390k=万整数边界）; 观察 step time 持续稳定性
+**当前动作**：只读监控巡检（S2 训练推进正常 iter=388780；step avg10=7368ms ✅ BELOW gate (-32ms); 0NaN/0skip; loss avg10≈1.510 stable (last=1.496); .29 GPU 8×97-100%; .29 内存 967G avail si/so=0; .12 内存 914G avail si/so=0; autoqueue idle eval_next=390k; pretrain 不干预，持续监控）
+**下一步**：持续监控 avg10 维持在 gate 以下（已连续3轮 below gate✅）; 390k ckpt 落盘(~05:00 Dec 2)→autoqueue 自动评 L1（390k=万整数边界）; 注意 last-5 avg 已 marginal above gate (+2ms)，若持续上抬需关注
 ---
 >
 > 用户指出当前 Decay 计划书 D1 LR 衰减幅度（1e-3 → 3e-4，仅 3.3x）远低于业界 WSD decay 惯例，D2 LR（3e-4 → 1e-4）也远高于业界长上下文阶段。经 web search 查证：
