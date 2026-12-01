@@ -1897,7 +1897,7 @@ y4kgh	zjqiao	hfeahpc505	88	spice_sim	parked	EDA-Eval-DesignFlow-CrcAlertFixGen-0
 1795402135308_xcc4v	tongni	hfeg0plg65	125	spice_sim	case	EDA-Eval-DesignFlow-TtGateColOrderProduce-001	2026-12-01 17:17	
 1795490353947_3sghm.messages.json	zjqiao	hfeg0plg82	122	spice_sim	case	EDA-Eval-DesignFlow-CrcAlertPulseJudgeProduce-001	2026-12-01 18:00	
 1795512210756_8xy04	binwenh	hfeg0plg17	118	spice_sim	case	EDA-Eval-DesignFlow-SpDeckCrossTreeAdaptProduce-001	2026-12-01 18:37	
-1795435608447_pvfn9	rongjiez	hfeg0plg58	18	characterization	claimed		2026-12-01 19:01	DEBT r1643 synthesize: matrixrun Perl aging step1/step2 netlist dir split (-nr2), portable produce
+1795435608447_pvfn9	rongjiez	hfeg0plg58	18	characterization	case	EDA-Eval-DesignFlow-MatrixrunAgingNr2SplitProduce-001	2026-12-01 19:36	DEBT r1643 synthesize: matrixrun Perl aging step1/step2 netlist dir split (-nr2), portable produce
 1795658278963_mh2zx	weiyue	hfeg0plg78	49	spice_sim	parked		2026-12-01 19:01	image-saving flow-driving, not portable
 1795604106515_9a5x9	e0048306	hfeg0plg88	149	spice_sim	parked		2026-12-01 19:01	virtuoso skill read Q&A, not portable
 1795656800767_ay4hy	weiyue	hfeg0plg78	37	spice_sim	parked		2026-12-01 19:01	drawing/plotting continuation, flow-driving
