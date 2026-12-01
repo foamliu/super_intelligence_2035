@@ -1,4 +1,6 @@
-> **WAITING: 0** — designflow shard C r1736 · 0 case · DEBT 0 · 2026-12-02.** r1736 stop-loss round 17 + harness-bug-fix 轮。池饱和第 12 次确认（fresh 池 0，无 12 月新扫描）。本轮 candidate-independent，发现并修两个 eval-blocking bug：① run_one.sh assets 路径不剥前缀 → 152 case exit-2（A:17/B:43/C:72/D:20，全 non-Lite），非侵入加 `${TASK_ID#EDA-Eval-DesignFlow-}` 剥前缀 fallback 修复，SKIP_RUN 验证通过；② disk check.py `check()` return list → 永远 FAIL（judge _pass 只认 bool/pass-dict），AST 精确 scope=155 case eval-broken（A:58/B:31/C:37/D:29，contract P3 未完成），pilot 修 AptUsageReportGen-001（加 check_static 包装，judge-path REF PASS 15/15 + 3 neg FAIL distinct c/d/i，test sha 同步 94a5ef42eb1a66ee）。§4.9 spot-check 同 case PASS。附带发现 4 重复 case 文件（待定 canonical）。r1735 原文已搬 ARCHIVE。DEDUP/LIVE-NL 沿用 r1703；CONTRACT 行本轮更新（+155 P3 余量）。下一轮：池仍饱和，优先批量给 155 eval-broken case 加 check_static 包装。
+> **WAITING: 0** — designflow shard C r1737 · 0 case · DEBT 0 · 2026-12-02.** r1737 CONTRACT P3 批量收口轮（candidate-independent，池仍饱和 fresh=0）。执行 r1736 遗令「批量给 eval-broken case 加 check_static 包装」：写 `/tmp/batch_check_static_C.py`，对 C shard 120 条 eval-broken case（reference check.py 无 check_static 且 check() return 非 bool：list/tuple/dict-bad/str/None/call-to-helper）非侵入追加通用 `check_static(deliverable, workdir)` 包装（调原 check() → 归一化为 (ok,errors,fail_stage) 三元组，check() 一字不动，selftest/negative_selftest 不受影响），case JSON test 字段同步 + judge_layers=[L0,L1] 确保。验证：120/120 py_compile clean；3 样本 selftest PASS（SvrfSkillDistill/LvsCellRenamePredict/DrcRunStatusAnalyze）；check_static 对 bogus deliverable 返回正确 (False,...,L1.semantic) 三元组；样本 test_has_check_static=True。r1736 pilot AptUsageReportGen-001 模式泛化。EDA-Flow-Bench commit a912edc0f（240 files: 120 cases/C/*.json + 120 reference/*/check.py）。下一轮：C shard CONTRACT P3 本轮全清（37→157 wrapped，eval-broken 120→0）；可转 A/B/D shard 同款批量，或待新扫描/造题。
+
+> **轮(r1736) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1737）。**[摘要: stop-loss round 17 + harness-bug-fix 轮 · 0 case · 修 run_one.sh assets 剥前缀 + pilot AptUsageReportGen-001 check_static · 发现 155 eval-broken case · 2026-12-02, 原文见 archive]
 
 > **轮(r1734) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1735）。**[摘要: stop-loss round 15 + §4.9 spot-check 轮 · 0 case · DrcWaiverScanGen-001 anti-hardcode 全 PASS(15 条断言, 3 标准 neg first_fail distinct) · 2026-12-02, 原文见 archive]
 
@@ -51,7 +53,7 @@
 
 > LIVE-NL: C review=502/502 · REQ=11(done 11) · OPT=0(done 0) · NA=491 · L2.live 19→23 · (r1703 复核: 502 条 non-Lite 三分类+桩体检全部完成, 10 PREEXISTING 保留 + 1 REQ-done 改造, 491 NA 纯 Python oracle 无需真 EDA; L2.live 现 23 case)
 
-> CONTRACT: P2=23 L2.live · P3=739/739 judge_layers(727 meta-only + 12 both, 0 gap) · P1=12/12 · **r1736 新发现: 155 case disk check.py 无 check_static 且 check() return 非 bool → 永远 FAIL(A:58/B:31/C:37/D:29, AST 上界, contract P3 未完成)** · r1736 pilot 修 1 条(AptUsageReportGen-001 加 check_static 包装) + run_one.sh assets 剥前缀 fallback 修 152 case exit-2
+> CONTRACT: P2=23 L2.live · P3=739/739 judge_layers(727 meta-only + 12 both, 0 gap) · P1=12/12 · **r1737 C-shard CONTRACT P3 收口: 120 eval-broken C case 全部加 check_static 包装(37→157 wrapped, eval-broken 120→0), commit a912edc0f; A/B/D 余 35(A:58-非C+B:31+D:29-非C) 待同款批量**
 
 > **轮(r1702) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1703）。**[摘要: 选料+深读轮 · 0 case · DEBT 1 deepread(fmdbz, r1703 已合成 EDA-Eval-DesignFlow-DrcwMarkGapInsert-001) · 2026-12-01.]
 
