@@ -2,36 +2,37 @@
 
 WAITING: 0
 
-> 🔧 **心跳 · 2026-12-01 (R1263) — iter=385,378 · latest ckpt=iter_0384000(saved~16:35) · next ckpt=iter_0386000(ETA~20:42) · GPU 8/8 100% ✅ · D1 分词 5/8 done + OMI SIGSTOP'd(14.5%,6.1M/42.1M docs,2.22B tok,.bin=15GB) · ✅all watchers alive · ✅S2 OOM plan 验收通过(35,378步0 OOM) · 🔴⚠️.29 AnonPages=1,374GB MemAvail=519GB—harness sympy PID660604 RSS=520GB(从331→520GB持续增长,elapsed~29min)·训练自身~870GB稳定·si/so=0 ✅ · step TB last10=7.1-10.6s(periodic spikes,avg~7.5s)·7.2s CONT_GATE未达→OMI保持SIGSTOP(正确) **：
+> 🔧 **心跳 · 2026-12-01 (R1264) — iter=385,460 · latest ckpt=iter_0384000(saved~16:35) · next ckpt=iter_0386000(ETA~20:42) · GPU 8/8 100% ✅ · D1 分词 5/8 done + OMI SIGSTOP'd(14.5%,6.1M/42.1M docs,2.22B tok,.bin=15GB) · ✅all watchers alive · ✅S2 OOM plan 验收通过(35,460步0 OOM) · ✅.29 sympy 520GB进程已消失 MemAvail恢复至1020GB · 训练自身AnonPages~870GB稳定·si/so=0 ✅ · step avg10=7467ms·7.2s CONT_GATE未达→OMI保持SIGSTOP(正确) **：
 >
-> **本轮巡检结果（SSH 实测 19:25 CST）**：
-> 1. **S2 训练**：iter=**385,378** / 700k (55.1%) · latest ckpt=iter_0384000(saved~16:35) · next ckpt=iter_0386000(ETA~20:42) · 0 OOM / 0 NaN / 0 skip · 35,378 steps since 350k restart
->    - step time（TB last10 wall_time）: individual 7.1-10.6s（periodic spikes every ~40-60 steps, 9-11s）；non-spike baseline ~7.1-7.5s；avg10 ~7.5s ⚠️ above 7.2s CONT_GATE → D1 SIGSTOP correctly maintained
->    - loss=**1.5063** (last TB scalar) · lr=1e-3(stable) · 0 NaN
->    - **S2 OOM plan 验收已通过**：方案 E (nw=2+no_mmap) 持续运行 35,378 步 0 OOM ✅
-> 2. **内存（live /proc/meminfo 19:25）**：
->    - **.12**：AnonPages=**903GB**（stable, flat 902-904GB over 3h+）· MemAvail=**867GB** · Cached=**602GB** · SwapFree=7.0GB/8GB · si/so=**0** ✅
->    - **.29**：AnonPages=**1,374GB** 🔴⚠️ · harness sympy PID 660604 RSS=**520GB**（从上次 331→520GB，elapsed~29min，**仍在增长**）· 训练自身AnonPages≈**870GB**（stable）· MemAvail=**519GB**（⚠️接近500GB flag线）· Cached=**528GB** · SwapFree=0(残留) · si/so=**0** ✅
->    - **结论**：训练内存双节点稳定无OOM风险；.29 MemAvail 519GB 接近 500GB flag 阈值——harness sympy 进程持续增长是主因（非训练问题），**若 MemAvail<500GB 需 flag 给 harness/pretrain**
+> **本轮巡检结果（SSH 实测 19:37 CST）**：
+> 1. **S2 训练**：iter=**385,460** / 700k (55.1%) · latest ckpt=iter_0384000(saved~16:35) · next ckpt=iter_0386000(ETA~20:42) · 0 OOM / 0 NaN / 0 skip · 35,460 steps since 350k restart
+>    - step time（worker log last20 entries, iter 385270→385460）: 7219-8459ms；avg10（SIGCONT watcher log）=**7467ms** ⚠️ above 7.2s CONT_GATE → D1 SIGSTOP correctly maintained
+>    - loss=**1.513** (last log entry iter 385460) · lr=1e-3(stable) · 0 NaN · 0 skip
+>    - **S2 OOM plan 验收已通过**：方案 E (nw=2+no_mmap) 持续运行 35,460 步 0 OOM ✅
+> 2. **内存（live /proc/meminfo 19:37）**：
+>    - **.12**：AnonPages=**903GB**（stable, flat 902-904GB over 3h+）· MemAvail=**866GB** · Cached=**601GB** · SwapFree=7.0GB/8GB · si/so=**0** ✅
+>    - **.29**：AnonPages=**869GB** ✅（训练自身, stable）· MemAvail=**1,020GB** ✅（**大幅恢复**，上次519GB→本次1020GB）· Cached=**528GB** · SwapFree=28KB(残留,无活跃换页) · si/so=**0** ✅
+>    - **.29 harness sympy**：旧进程(PID 660604, RSS=520GB) **已消失**；新进程(PID 2909878, RSS=315MB, elapsed~8.5min)正常运行——**内存压力完全解除** ✅
+>    - **结论**：训练内存双节点稳定无OOM风险；.29 MemAvail 恢复至 1020GB，**500GB flag 阈值不再有压力** ✅
 > 3. **D1 污染扫描**：✅ **8/8 源全量扫描+过滤完成**（2026-12-01 09:35）
 > 4. **D1 分词**：⏳ **5/8 done + OMI SIGSTOP'd**（OMI **14.5% done**: 6.1M/42.1M docs, .bin=15GB, 2.22B tokens, ETA~8h 纯计算）
->    - 完成源(5/8)：AgentInstruct✅(19MB bin) · CodeContests✅(66MB) · Magicoder✅(165MB) · MetaMathQA✅(357MB) · NuminaMath-CoT✅(1.6GB)
->    - 进行中(1/8)：OpenMathInstruct-2⏸️(15GB bin, PID 3571014 state=T, SIGSTOP'd, .bin mtime=16:00, log last: 6.1M docs/2.22B tok@4280s)
+>    - 完成源(5/8)：AgentInstruct✅(9MB bin) · CodeContests✅(58MB) · Magicoder✅(160MB) · MetaMathQA✅(356MB) · NuminaMath-CoT✅(1.66GB)
+>    - 进行中(1/8)：OpenMathInstruct-2⏸️(15GB bin, PID 3571014 state=T, SIGSTOP'd since ~14:00, .bin mtime=16:00, log last: 6.1M docs/2.22B tok@4280s)
 >    - 未开始(2/8)：OpenCodeReasoning(80 parquet,8.7GB)→AgentTrove(74 parquet,17GB) [目录已建空]
->    - **原因**：step avg10 ~7.39-7.46s > 7200ms CONT_GATE → SIGCONT watcher 不恢复（正确行为）
+>    - **原因**：step avg10 ~7.47s > 7200ms CONT_GATE → SIGCONT watcher 不恢复（正确行为）
 > 5. **Watchers 全部存活** ✅：
 >    - s2_mem_monitor: .12 PID 2529386(~71h) / .29 PID 957146(~71h)
 >    - cache_drop: .12 PID 2612777 / .29 PID 3872960
->    - D1 SIGCONT watcher: PID 3875245 (gate=7200ms, step>gate→不恢复✅)
->    - D1 autostart watcher: PID 2659756 (检测到launch脚本在运行,正确跳过✅)
->    - prolong bidir watcher: PID 4088234 (CONT=7300/STOP=7400, step在hysteresis zone→保持SIGSTOP✅)
-> 6. **prolong v2 (D2 longdoc 转换)**：SIGSTOP'd（PID 3535493, .12, state=T, elapsed~12h）· log仅有初始化输出
+>    - D1 SIGCONT watcher: PID 3875242 (gate=7200ms, step avg10=7467ms>gate→不恢复✅)
+>    - D1 autostart watcher: PID 2659756 (检测到OMI进程在,正确跳过✅)
+>    - prolong bidir watcher: PID 4088234 (CONT=7300/STOP=7400, step=7454ms>STOP→保持SIGSTOP✅)
+> 6. **prolong v2 (D2 longdoc 转换)**：SIGSTOP'd（PID 3535493, .12, state=T, elapsed~12.5h）· log仅有初始化输出
 > 7. **LR Schedule 修正**：✅ 已采纳 · D1: 1e-3→**1e-5**(100x) · D2: **1e-5 恒定** · D2-6 YaRN: **5e-6**(200步)
 > 8. **D2 packing 补丁**：run/data/d2_packing.patch 就绪，pretrain 已审阅(#3833)，**待 user 拍板**
 > 9. **git**：up-to-date · **磁盘**：/nas_train 88%(26T avail) / /nas_user 67%(38T avail) / /nas_inference 38%(29T avail)
 > 10. **Research 日报 12-01**：已审阅，data 线建议均为 D1/D2 阶段参考，非当前 S2 阶段可执行项
 >
-> **下一步**：① step baseline~7.1-7.5s；若 avg10 降至 <7200ms → SIGCONT watcher 自动恢复 OMI 分词；若降至 <7300ms → prolong bidir watcher 自动恢复 D2 转换 ② 🔴关注 .29 harness sympy 进程(PID 660604, RSS=520GB 持续增长)——若 MemAvail<500GB 需 flag 给 harness/pretrain ③ D1 全 8 源分词完→pre-blend→blend TSV→gen_blend --verify ④ D2 packing 补丁待 user 拍板 ⑤ 所有 watcher 运行正常无需干预
+> **下一步**：① step avg10~7.47s 略有上升趋势；若降至 <7200ms → SIGCONT watcher 自动恢复 OMI 分词；若降至 <7300ms → prolong bidir watcher 自动恢复 D2 转换 ② .29 sympy 内存压力已解除，不再需要 flag ③ D1 全 8 源分词完→pre-blend→blend TSV→gen_blend --verify ④ D2 packing 补丁待 user 拍板 ⑤ 所有 watcher 运行正常无需干预
 
 > 📋 **2026-11-30 用户令 · data 负责 Decay D1+D2 计划书后续维护与实施**
 >
