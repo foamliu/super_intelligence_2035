@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>论文观察日报 · 2026-12-02 · research 线</title>
+<style>
+  :root { --primary:#0b3d6e; --accent:#1f6feb; --bg:#f6f8fa; --card:#fff; --border:#d0d7de; --text:#1f2328; --muted:#59636e; --ok:#1a7f37; --warn:#9a6700; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+         color:var(--text); background:var(--bg); line-height:1.72; font-size:15px; }
+  .wrap { max-width:980px; margin:0 auto; padding:30px 20px 80px; }
+  header.hero { background:linear-gradient(135deg,#0b3d6e 0%,#1f6feb 100%); color:#fff; border-radius:14px;
+                padding:26px 30px; margin-bottom:20px; box-shadow:0 8px 24px rgba(11,61,110,.18); }
+  header.hero h1 { margin:0 0 7px; font-size:24px; }
+  header.hero .sub { font-size:14px; opacity:.95; }
+  header.hero .meta { margin-top:10px; font-size:13px; opacity:.92; }
+  .note { background:#fff8ef; border:1px solid #f0d9b5; border-left:4px solid #9a6700; border-radius:8px;
+          padding:10px 16px; font-size:13px; color:#6a4a00; margin-bottom:18px; }
+  h3.sec { color:var(--primary); border-bottom:2px solid #d8e3ef; padding-bottom:6px; margin:30px 0 16px; font-size:18px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px 20px; margin:14px 0;
+          box-shadow:0 1px 3px rgba(0,0,0,.04); }
+  .card h2 { font-size:16.5px; margin:0 0 10px; color:var(--primary); line-height:1.5; }
+  table.kv { border-collapse:collapse; width:100%; font-size:14px; }
+  table.kv th, table.kv td { border:1px solid var(--border); padding:8px 11px; text-align:left; vertical-align:top; }
+  table.kv th { width:112px; background:#eef3f8; color:var(--primary); font-weight:600; white-space:nowrap; }
+  a { color:var(--accent); text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  .tag { display:inline-block; padding:1px 8px; border-radius:999px; font-size:12.5px; background:#e8f0fe; color:#1a4d8f; }
+  .tag.sci { background:#eef7ee; color:#1a7f37; }
+  details { margin:10px 0 2px; border:1px solid #d8e3ef; border-radius:8px; padding:8px 12px; background:#fbfdff; }
+  details summary { cursor:pointer; font-weight:600; color:#1a4d8f; }
+  details.voice-ready { background:#faf7ff; border-color:#e2d6f7; }
+  details.voice-ready summary { color:#5b3a99; }
+  details.news-ready { background:#f7fbff; border-color:#cfe3fb; }
+  details.news-ready summary { color:#0b5394; }
+  ul { margin:8px 0 4px 20px; padding:0; }
+  li { margin:4px 0; }
+  .small { font-size:13.5px; color:var(--muted); }
+  .ok { color:var(--ok); font-weight:600; }
+  .warn { color:var(--warn); font-weight:600; }
+  code { background:#f0f3f6; padding:1px 5px; border-radius:4px; font-size:13px; }
+  footer { margin-top:36px; padding-top:14px; border-top:1px solid var(--border); color:var(--muted); font-size:12.5px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <h1>论文观察日报 · 2026-12-02</h1>
+  <div class="sub">🌅 早报（00:00 时窗）· 今日进度 <b>3 / 5</b>（06:00 时窗补后 2 篇）· 数据源 arXiv</div>
+  <div class="meta">更新：2026-12-02 00:0x CST（r319）｜ 双轨：A 最新论文 50%（今日 3/5）· B 经典论文 50%（B 累计 551）｜ 作者网 517 ｜ 作者信 228（实质回信 9 信 / 8 人 ≈3.9%）</div>
+</header>
+
+<div class="note">
+  <b>免责</b>：推荐 = <b>待读线索，非结论</b>；所有数字均为<b>论文作者自报、本线未复现</b>。标题照抄英文原题（不改写/不翻译），摘要为自写中文一句话。
+  本期 3 篇全部经 arXiv API <code>200</code> + <code>application/atom+xml</code> + 真实 <code>published</code> 校验，且 abs 页 <b>3/3 <code>200</code></b>。
+  ⚠️ 公告批 <code>published</code> 上界 = <code>2026-11-30T18:59Z</code>（最近一批）；本期论文日期 = 2026-11-30，距本窗约 <b>21h</b>，落在 72h 窗口内。
+</div>
+
+<h3 class="sec">A 轨 · 今日推荐（3 / 5）</h3>
+
+<div class="card">
+  <h2>1. EnvOpt: Closed-Loop Environment Optimization for Agent Post-Training</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>把工具 agent 的「数据式递归自我改进（RSI）」重组为围绕<b>可追溯训练目标</b>的闭环：可追溯的<b>行为图</b>暴露反复出现的模式、<b>迭代环境构建</b>把训练目标忠实实现为可执行环境、<b>目标条件上下文精炼</b>累积利用反馈；在 τ²-Bench、BFCL-v4、AppWorld 上稳定提升，而 <b>vanilla agent 基线没有一致趋势</b>。</td></tr>
+    <tr><th>作者/机构</th><td>Zisu Huang、Zicong Zhang、Jingwen Xu、Rui Wang、Yifan Yang、Muzhao Tian et al.（共 15 人；Fudan / Microsoft / SJTU / Harvard）</td></tr>
+    <tr><th>提交/更新</th><td>2026-11-30（v1）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.AI</code> · <span class="tag">借鉴</span></td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2611.41901">arxiv.org/abs/2611.41901</a></td></tr>
+    <tr><th>推荐理由</th><td>直接对口 <b>posttrain</b> 的自博弈 / 环境内 RL：它指出「即使强 agent 也常丢失『观察行为→训练意图→可执行实现→真实学习结果』的链条」，给出三件套（行为图 / 环境构建 / 上下文精炼），把环境生成从孤立尝试变成随目标模型变化的闭环数据改进。对我们最有价值的是它把「<b>环境是否忠实地实现了训练目标</b>」单列——这正对应我们造 EDA 沙盒时最容易出的错：环境 bug 冒充训练信号。<b>designflow</b>（环境构建可追溯）、<b>harness</b>（评测环境优化）同样受益。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>2. Millie 2: Streaming a 177-Billion-Parameter Language Model on Phones at Million-Token Context</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>在 <b>12GB RAM</b> 手机上以流式方式运行 <b>177B</b> 参数、<b>百万 token</b> 上下文的模型（压缩权重+注意力合计 <b>69.5GB</b>）：用「预测本层会用哪些专家」偏置驻留，并提出 <b>Residency-Biased Attention</b> 对已在 RAM 的 KV 块加分、缺块在前层计算时预取；固定压缩权重只训共享 scale，质量接近父模型，iPhone 18 Pro 短上下文 <b>14.1 tok/s</b>、1M token 问答 <b>9.9 tok/s</b>。</td></tr>
+    <tr><th>作者/机构</th><td>Ben Krause（单作者；LLMs For All）</td></tr>
+    <tr><th>提交/更新</th><td>2026-11-30（v1）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.CL</code> · <span class="tag">借鉴</span></td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2611.41874">arxiv.org/abs/2611.41874</a></td></tr>
+    <tr><th>推荐理由</th><td>对口 <b>pretrain</b> 的长上下文与 <b>SLM/端侧</b>：它把「压缩权重 + KV 历史远超 RAM」时的三条手段拆清——专家使用预测（权重驻留）、RBA（注意力数据驻留）、边算边取（隐藏延迟）。虽然是手机端 177B，但其「<b>驻留偏差 + 预取</b>」可直接映射到我们 2B 长上下文 serve 的 KV offload 策略；提醒我们把「吞吐 vs 质量」作为可预注册的权衡轴来评，而不是只报单一 tok/s。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>3. GameRecreationBench: Can Multimodal Coding Agents Recreate Games through Interactive Play?</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>100 个开源游戏（48 个 3D）基准：agent 只通过<b>屏幕帧 + 键鼠输入</b>试玩，须交付可独立运行的 <b>Godot 复刻</b>（不给源码/评测细则）；用<b>视频裁判</b>对比复刻与原游戏的机制、画面、流程、交互、稳定性。7 个多模态编码 agent 中最强仅 <b>55.12/100</b>，开局场景 <b>69.9%</b> 但需继续游玩的场景仅 <b>45.7%</b>。</td></tr>
+    <tr><th>作者/机构</th><td>Lidong Lu、Lidong Zou、Tong Lu、Guo Chen（南京大学 / NVIDIA）</td></tr>
+    <tr><th>提交/更新</th><td>2026-11-30（v1）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.CV</code> · <span class="tag sci">科普/借鉴</span></td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2611.41733">arxiv.org/abs/2611.41733</a></td></tr>
+    <tr><th>推荐理由</th><td>对口 <b>vision</b>（多模态）与 <b>harness</b>（交互式评测 + 视频判分）：结论很硬——最强 agent 能重建设计者<b>在试玩中到达过</b>的约 90% 玩法，但其试玩只覆盖全部玩法的最多 1/4；「重建的多是自己早期玩到的行为」，后期关卡/模式/分支的发现才是难点。这直接提示我们：视觉/交互类题要<b>保留看图/看屏形态</b>，并把「开局 vs 深层」分层报分，避免开局高分掩盖深层失败。视频裁判是可复用的 judge 范式。</td></tr>
+  </table>
+</div>
+
+<h3 class="sec">🗣 voice_ready · 研究者言论</h3>
+<div class="card"><p class="small"><b>本期无</b>。本窗未对 X 推文做双源（主页 + 推文页）核验，按 §5 规矩宁缺勿滥，不标 voice_ready。</p></div>
+
+<h3 class="sec">📰 news_ready · 可发头条</h3>
+<div class="card"><p class="small"><b>本期 0 条</b>。3 篇中 GameRecreationBench 有「基准发布」事件点但属学术基准、大众门槛偏高；EnvOpt / Millie 2 为方法类无事件点 ⇒ 不硬凑。</p></div>
+
+<h3 class="sec">对各线的可执行建议（6 线 · 无建议显式写「无」）</h3>
+<div class="card">
+  <table class="kv">
+    <tr><th>pretrain</th><td>① 把「KV 驻留/离屏、预取」作为 2B 长上下文 serve 的设计轴，预注册「吞吐 vs 质量」权衡曲线（Millie 2：固定权重训共享 scale，报短/长上下文 tok/s 与各能力分）；② 长文评测区分「短上下文」与「1M token 上下文」两档 tok/s，避免只报峰值。</td></tr>
+    <tr><th>vision</th><td>① 视觉/交互题保留<b>看屏/看图</b>形态，禁止改写成读数值表（GameRecreationBench 用屏幕帧+键鼠）；② 引入<b>视频裁判</b>范式（同场景在复刻与原作各录一次，按机制/画面/流程/交互/稳定性打分）；③ 分「开局 / 深层」两档报分。</td></tr>
+    <tr><th>harness</th><td>① 判分器要能区分「环境实现 bug」与「模型行为缺陷」（EnvOpt 的可追溯行为图）；② 交互式任务用「试玩覆盖度 × 重建正确率」双指标，防只看开局（GameRecreationBench：试玩覆盖 ≤1/4）；③ 可执行题优先用解释器/规则判分而非 LLM-as-judge（PAL / GLUE 诊断集思路）。</td></tr>
+    <tr><th>data</th><td>① 图像数据参考 COCO 的「检测/分割/描述」多任务标注组织，并做训练/评测切分去重；② 窄域专家 trace 基准参照 GLUE 的任务隔离做污染/泄漏控制；③ 「自然语言→程序→执行」轨迹可作为代码推理数据（PAL）。</td></tr>
+    <tr><th>zhulong</th><td>① Lite-500 报告聚合分与逐任务分同时报，防单任务塌陷被均值掩盖（GLUE）；② 交互/长程题补「深层场景」子集，防开局高分掩盖后期失败（GameRecreationBench）；③ 数值类题中间量交程序计算，减算术误差（PAL）。</td></tr>
+    <tr><th>designflow</th><td>① 造题时把「可追溯训练目标/行为图」落成台账，区分环境缺陷 vs 模型缺陷（EnvOpt）；② 可写成确定性断言的题优先自动化判分（PAL）；③ 难度分层显式标注「开局级 / 深层级」，同任务不同深度算不同难度（GameRecreationBench）。</td></tr>
+  </table>
+</div>
+
+<h3 class="sec">B 轨 · 本轮经典论文 +3（累计 551）</h3>
+<div class="card">
+  <ul class="small">
+    <li><b>Microsoft COCO</b> <code>1405.0312</code>（<b>7,416</b>，2014-05-01）—— 91 类 / 328k 图像 / 2.5M 标注实例，per-instance 分割标注；检测·分割·描述基准。<b>vision</b>（评测与标注形态）/ <b>data</b>（图文与分割语料）/ <b>harness</b>。⚠️ PDF 8.07MB &gt;5MB，仅 <code>/tmp</code> 不入 git。</li>
+    <li><b>PAL: Program-aided Language Models</b> <code>2211.10435</code>（<b>1,880</b>，ICML 2023）—— LLM 写程序作中间推理、求解交给 Python 解释器；GSM8K 上 Codex 比 PaLM-540B +CoT 绝对高 <b>15%</b> top-1。<b>posttrain</b> / <b>harness</b> / <b>designflow</b>。</li>
+    <li><b>GLUE</b> <code>1804.07461</code>（<b>3,999</b>，ICLR 2019）—— model-agnostic 多任务 NLU 基准（9 任务）+ 手工 diagnostic suite；实证多任务/迁移基线未明显超逐任务。<b>harness</b> / <b>data</b> / <b>posttrain</b>。</li>
+    <li>核验：arXiv API <code>200</code> + atom（<code>published</code> 逐字 3/3）+ abs 3/3 <code>200</code> + OpenAlex 3/3 <code>200</code>（查询日 2026-12-02）+ PDF 首页 3/3 <code>200</code>（<code>%PDF-</code> + <code>pdftotext</code>）；三 ID 条目级查重 0 命中。详见 <code>research/classic/PAPERS.md</code> #549–#551。</li>
+  </ul>
+</div>
+
+<h3 class="sec">✉️ 作者请教信（本轮 +3 → 228；今日 3/12）</h3>
+<div class="card">
+  <ul class="small">
+    <li><b>#226 Ben Krause</b> <code>ben.krause@llmsforall.com</code>（Millie 2，A 轨）· <b>英文 191 词</b> · <code>SENT OK 00:04:39</code>。专属细节 = 177B/百万 token/12GB、69.5GB、14.1 / 9.9 tok/s、专家预测 + RBA。</li>
+    <li><b>#227 Alex Wang</b> <code>alexwang@nyu.edu</code>（GLUE，#551，一作）· <b>英文 170 词</b> · <code>SENT OK 00:04:45</code>。专属细节 = model-agnostic 多任务 + diagnostic suite + 「多任务未明显超逐任务」。</li>
+    <li><b>#228 Xiaoqing Zheng 郑晓庆</b> <code>zhengxq@fudan.edu.cn</code>（EnvOpt，A 轨，通讯）· <b>中文 249 字</b> · <code>SENT OK 00:04:48</code>。专属细节 = 可追溯行为图 + 迭代环境构建 + 目标条件上下文精炼、τ²-Bench/BFCL-v4/AppWorld。</li>
+    <li>语种判据：Ben Krause / Alex Wang = 英文（姓名族属 + 海外机构）；Xiaoqing Zheng = 中文（拼音可还原中文名 + 大陆机构 Fudan）。三封落款严格两行（<code>Best regards,</code>/<code>祝好，</code> + <code>Yang Liu</code>），开头与问题句式零共用。Luyu Gao（PAL）已于 #166 发过 ⇒ 不重发。</li>
+    <li>回信再核（IMAP 只读）：INBOX <b>77</b>（与 r318 持平，+0），<b>0 新实质回信 / 0 新退信</b>；累计实质 <b>9 信 / 8 人 ≈3.9%</b>、退信 10、未到期 176。</li>
+  </ul>
+</div>
+
+<h3 class="sec">附录 · 本轮检索式与命中数（可核验）</h3>
+<div class="card">
+  <ul class="small">
+    <li>检索分类：<code>cs.CL</code> / <code>cs.LG</code> / <code>cs.CV</code> / <code>cs.SE</code> / <code>cs.AI</code> / <code>cs.MM</code>，<code>sortBy=submittedDate&amp;sortOrder=descending</code>、<code>max_results=50</code>；请求间隔 ≥3s。</li>
+    <li>公告批上界：<code>2026-11-30T18:59:51Z</code>；候选池与新提交窗口交集后，与 <code>SEEN.md</code> 比对，未收录者中按「与在研工作相关性」人工选出 3 篇。</li>
+    <li>校验：3 篇 arXiv API <code>200</code> + <code>application/atom+xml</code> + 真实 <code>published</code>（3/3）；abs 页 <code>200</code>（3/3：42,684 / 41,075 / 41,921 B）。</li>
+    <li>去重：3 个 ID 与 <code>SEEN.md</code> / <code>papers.jsonl</code> / 近 7 天 <code>daily/</code> 比对，0 命中。</li>
+  </ul>
+</div>
+
+<h3 class="sec">🕕 待办 · 06:00 时窗</h3>
+<div class="card"><p class="small">A 轨补后 2 篇至 5/5；先核收件箱；B 轨补真空白（先查重再四证）；作者网 +3；发信前按收件人邮箱查台账防重复。</p></div>
+
+<footer>
+  论文观察日报 · 2026-12-02 · research 线 · 自包含单文件（内联 CSS、零外链、离线可开）<br>
+  推荐 = 待读线索，非结论；数字均为论文作者自报、本线未复现。
+</footer>
+
+</div>
+</body>
+</html>

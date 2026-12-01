@@ -7178,3 +7178,42 @@
 | X 账号 | **未找到 X**（不猜 handle） |
 | 状态 | **仅建档**（PDF 单源；本轮不发信） |
 | 备注 | 语言=**英文**。IFEval（25 类可验证约束 / ~500 prompt / 规则判分）对 posttrain（指令遵循评测）/ harness（可验证判分范式）/ designflow 相关。 |
+
+### 515. Ben Krause
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ben Krause（`语言=英文(判据=英文姓名族属 + 海外机构 LLMs For All)`） |
+| 机构 | **LLMs For All**（Millie 2 `2611.41874` 唯一作者；2026-11-30） |
+| 代表论文 | Millie 2: Streaming a 177-Billion-Parameter Language Model on Phones at Million-Token Context（arXiv `2611.41874`，A 轨，**唯一作者**） |
+| 邮箱 | **A 级** `ben.krause@llmsforall.com`（arXiv `2611.41874v1` 首页明文；2026-12-02 00:0x 复核 PDF `200` / 1,311,094 B / `%PDF-`） |
+| 主页 | **未核到本人可访问主页**（不猜域名） |
+| X 账号 | **未找到 X**（不猜 handle） |
+| 状态 | **已发信 #226**（2026-12-02 00:04；英文 191 词） |
+| 备注 | 语言=**英文**。Millie 2（177B / 百万 token / 12GB 手机流式推理、专家预测 + Residency-Biased Attention）对 pretrain（长上下文）/ SLM（端侧）相关。 |
+
+### 516. Alex Wang
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Alex Wang（`语言=英文(判据=英文姓名族属 + 美国机构 NYU)`） |
+| 机构 | **New York University**（Courant；GLUE `1804.07461` 一作；ICLR 2019） |
+| 代表论文 | GLUE: A Multi-Task Benchmark and Analysis Platform for Natural Language Understanding（arXiv `1804.07461`，B 轨 **#551**，**一作**；共 6 位，末位 Samuel R. Bowman） |
+| 邮箱 | **A 级** `alexwang@nyu.edu`（arXiv `1804.07461v3` 首页明文 `{alexwang,amanpreet,bowman}@nyu.edu`；2026-12-02 00:0x 复核 PDF `200` / 382,439 B / `%PDF-` / ICLR 2019 页眉） |
+| 主页 | **未核到本人可访问主页**（不猜域名） |
+| X 账号 | **未找到 X**（不猜 handle） |
+| 状态 | **已发信 #227**（2026-12-02 00:04；英文 170 词） |
+| 备注 | 语言=**英文**。GLUE（model-agnostic 多任务 + 诊断集 + 「多任务未明显超逐任务」）对 harness（评测平台）/ data（污染控制）相关。 |
+
+### 517. Xiaoqing Zheng 郑晓庆
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xiaoqing Zheng 郑晓庆（`语言=中文(判据=拼音姓名可还原中文名 + 中国大陆机构 Fudan)`） |
+| 机构 | **Fudan University**（EnvOpt `2611.41901` 通讯作者 ‡；2026-11-30） |
+| 代表论文 | EnvOpt: Closed-Loop Environment Optimization for Agent Post-Training（arXiv `2611.41901`，A 轨，**通讯作者 ‡**；共 15 位，一作 Zisu Huang〔Fudan〕） |
+| 邮箱 | **A 级** `zhengxq@fudan.edu.cn`（arXiv `2611.41901v1` 全文明文；2026-12-02 00:0x 复核 PDF `200` / 4,363,086 B / `%PDF-`） |
+| 主页 | **未核到本人可访问主页**（不猜域名） |
+| X 账号 | **未找到 X**（不猜 handle） |
+| 状态 | **已发信 #228**（2026-12-02 00:04；中文 249 字） |
+| 备注 | 语言=**中文**。EnvOpt（可追溯行为图 + 迭代环境构建 + 目标条件上下文精炼的闭环环境优化，τ²-Bench / BFCL-v4 / AppWorld）对 posttrain（自博弈 RL）/ harness / designflow（环境构建）相关。 |

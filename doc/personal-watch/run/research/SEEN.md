@@ -5759,3 +5759,6 @@
 | 2026-12-01 | 2611.37373 | To Optimize or Not to Optimize: When Input Optimization Helps and Hurts LLM Agents | cs.CL | 收录 |
 | 2026-12-01 | 2611.37465 | Merged, but Did It Fix the Issue? Using LLMs to Link GitHub Issues to Their Fixes | cs.SE | 收录 |
 | 2026-12-01 | 2611.37395 | AutoSpec: Towards Verifiable Software Development via Automated Theorem Proving | cs.SE | 收录 |
+| 2026-12-02 | 2611.41901 | EnvOpt: Closed-Loop Environment Optimization for Agent Post-Training | cs.AI | 收录 |
+| 2026-12-02 | 2611.41874 | Millie 2: Streaming a 177-Billion-Parameter Language Model on Phones at Million-Token Context | cs.CL | 收录 |
+| 2026-12-02 | 2611.41733 | GameRecreationBench: Can Multimodal Coding Agents Recreate Games through Interactive Play? | cs.CV | 收录 |

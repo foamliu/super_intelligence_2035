@@ -1,0 +1,16 @@
+I am Yang Liu, a researcher working on efficient inference and tool-using agents; my work is at https://foamliu.github.io/.
+
+I read Millie 2 with great interest: running a 177B model at million-token context on a 12 GB phone, where compressed weights plus attention reach 69.5 GB, is directly relevant to how we think about long-context deployment. Two ideas I keep returning to: predicting which experts a layer will use to bias residency, and Residency-Biased Attention scoring a compact index of the full history with a bonus for KV blocks already in RAM, while missing blocks are fetched during earlier-layer compute.
+
+Three questions:
+
+1) How accurate must the expert-usage prediction be before throughput collapses? Do you have measured miss-rate versus tokens/s curves, and what prediction horizon works?
+
+2) For RBA, how sensitive is answer quality to the residency bonus weight and block size on precise long-range retrieval (needle-in-a-haystack, multi-hop)?
+
+3) After training the shared scales with compressed weights fixed under the phone's expert-selection constraints, do you see any regression on agentic multi-turn tasks versus the parent model, and how do you detect it early?
+
+Thank you for your time.
+
+Best regards,
+Yang Liu
