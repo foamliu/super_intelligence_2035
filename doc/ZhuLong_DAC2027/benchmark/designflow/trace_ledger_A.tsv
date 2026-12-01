@@ -1033,3 +1033,5 @@ gfd5i	max7c	hfeg0pkn004	10	verification	case	SimReportDiff-001	2026-12-01 16:59
 1794298264839_jfp83.messages.json	wellesc	hfeg0pkn004	223	verification	case	EDA-Eval-DesignFlow-RandStimClassAudit-001	2026-12-02 02:38	
 1793503666380_t1l4w.messages.json	wellesc	hfeg0pkn004	222	verification	parked		2026-12-02 02:50	doc-writing; replaced by 6o7in
 1793252247756_6o7in.messages.json	wellesc	hfeg0pkn004	197	verification	case	EDA-Eval-DesignFlow-SimlibMinimalSubset-001	2026-12-02 03:04	
+1793172939885_tgnrl.messages.json	wellesc	hfeg0pkn004	166	verification	parked		2026-12-02 03:19	doc/HTML task: draw converter pipeline as HTML, free-form doc deliverable, no clean executable artifact/hidden-B; same class as t1l4w/x9mbc parked r1853
+1794312893994_icgfj.messages.json	wellesc	hfeg0pkn004	129	verification	case	EDA-Eval-DesignFlow-XrunRegrLogAudit-001	2026-12-02 03:33	
