@@ -7256,3 +7256,42 @@
 | X 账号 | **`@lupantech`**（双源：本人主页外链 + <https://x.com/lupantech> 只读 `<title>Pan Lu (@lupantech) / X</title>`，2026-12-02；代理 `200`） |
 | 状态 | **已发信 #231**（2026-12-02 03:06；中文 227 字） |
 | 备注 | 语言=**中文**。MathVista（6,141 题 / 28+3 数据集 / GPT-4V 49.9% 仍低于人类 10.4% / 自验证与自一致性增益有限）对 vision（视觉推理评测）/ harness（分层子集）/ posttrain（多模态 RL）相关。 |
+
+### 521. Zechun Liu
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zechun Liu（`语言=中文(判据=拼音姓名可还原中文名 + 华人学者；🚫 未因机构 Meta / 论文英文 / 邮箱 @meta.com 判英文)`） |
+| 机构 | **Meta**（MobileLLM `2402.14905` 一作/通讯；ICML 2024） |
+| 代表论文 | MobileLLM: Optimizing Sub-billion Parameter Language Models for On-Device Use Cases（arXiv `2402.14905`，B 轨 **#555**，**一作/通讯**，ICML 2024；共 12 位，末位 Vikas Chandra） |
+| 邮箱 | **A 级** `liu@meta.com`（arXiv `2402.14905` PDF 首页明文 `Correspondence to: liu@meta.com`；2026-12-02 06:0x 复核 PDF `200` / 1,287,643 B / `%PDF-` / `pdftotext` 可解析） |
+| 主页 | <https://zechunliu.com/>（`200`，本人页；未见 X 外链） |
+| X 账号 | **未找到 X**（不猜 handle；候选 `@ZechunLiu` 只返回通用 `<title>Profile / X</title>`，无法核名 ⇒ 不采用） |
+| 状态 | **已发信 #232**（2026-12-02 06:08；中文 184 字） |
+| 备注 | 语言=**中文**。MobileLLM（deep-thin + embedding sharing + GQA；125M/350M 较 SOTA **+2.7%/+4.3%**；block-wise 权重共享 LS 再 **+0.7%/+0.8%**；API 调用接近 LLaMA-v2 7B）对 pretrain（SLM 架构消融）/ data（端侧数据配方）/ harness（工具调用探针）相关。 |
+
+### 522. Andrew Jaegle
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Andrew Jaegle（`语言=英文(判据=姓名族属无中文/日韩信号 + DeepMind London 机构；英文兜底)`） |
+| 机构 | **DeepMind, London, UK**（Perceiver `2103.03206` 一作；ICML 2021） |
+| 代表论文 | Perceiver: General Perception with Iterative Attention（arXiv `2103.03206`，B 轨 **#556**，**一作**，ICML 2021；共 6 位，末位 Joao Carreira） |
+| 邮箱 | **A 级** `drewjaegle@deepmind.com`（arXiv `2103.03206` PDF 首页明文 `Correspondence to: Andrew Jaegle <drewjaegle@deepmind.com>`；2026-12-02 06:0x 复核 PDF `200` / 36,326,964 B **>5MB 仅 `/tmp`** / `%PDF-` / `pdftotext`）。⚠️ 2021 年地址，存在人员流动失效风险 |
+| 主页 | <https://www.drewjaegle.com/>（`200`，本人页；含 `x.com/drew_jaegle` 外链） |
+| X 账号 | **`@drew_jaegle`**（双源：本人主页外链 + <https://x.com/drew_jaegle> 只读 `<title>Drew Jaegle (@drew_jaegle) / X</title>`，2026-12-02；代理 `200`） |
+| 状态 | **已发信 #233**（2026-12-02 06:08；英文 192 词） |
+| 备注 | 语言=**英文**。Perceiver（非对称交叉注意力把任意模态输入迭代蒸馏进固定 latent bottleneck；无 2D 卷积直接 attend **50,000** 像素、ImageNet 与 ResNet-50/ViT 相当）对 vision（模态无关编码器）/ pretrain（输入规模扩展）相关。 |
+
+### 523. Stefano Ermon
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Stefano Ermon（`语言=英文(判据=意大利姓名但机构为美国 Stanford ⇒ 英语国家/判据冲突，英文兜底)`） |
+| 机构 | **Stanford University**（GAIL `1606.03476` 末位/通讯；NeurIPS 2016） |
+| 代表论文 | Generative Adversarial Imitation Learning（arXiv `1606.03476`，B 轨 **#557**，**末位/通讯**，NeurIPS 2016；共 2 位，一作 Jonathan Ho） |
+| 邮箱 | **A 级** `ermon@cs.stanford.edu`（arXiv `1606.03476` PDF 首页明文；2026-12-02 06:0x 复核 PDF `200` / 512,956 B / `%PDF-` / `pdftotext`；本人主页 `200` 佐证身份） |
+| 主页 | <https://cs.stanford.edu/~ermon/>（`200`，本人页；含 `twitter.com/StefanoErmon` 外链） |
+| X 账号 | **`@StefanoErmon`**（双源：本人主页外链 + <https://x.com/StefanoErmon> 只读 `<title>Stefano Ermon (@StefanoErmon) / X</title>`，2026-12-02；代理 `200`） |
+| 状态 | **已发信 #234**（2026-12-02 06:08；英文 170 词） |
+| 备注 | 语言=**英文**。GAIL（绕过「IRL→RL」两步直接从专家示范提策略；某实例与 GAN 同构、导出 model-free 算法）对 posttrain（RL / 自博弈奖励）/ harness（专家轨迹基线）相关。 |

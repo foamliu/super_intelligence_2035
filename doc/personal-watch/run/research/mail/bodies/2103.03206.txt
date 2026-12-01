@@ -1,0 +1,15 @@
+Dear Dr. Jaegle,
+
+I am Yang Liu, a researcher building LLM agents and multimodal models for chip design; my work is at https://foamliu.github.io/.
+
+Your Perceiver paper is the reason I am writing. The asymmetric cross-attention that distills arbitrarily large inputs into a fixed-size latent bottleneck, and the result that attending to 50,000 pixels without 2D convolutions is competitive with ResNet-50 and ViT on ImageNet, is directly relevant to how we feed waveform plots, layouts and tables into a small multimodal backbone.
+
+Three questions:
+1. How do you choose the number and width of latents? We care about fine-grained visual details (small text, thin lines, counts); did you measure how much of that survives the bottleneck at a fixed latent budget?
+2. When attending to 50k pixels without convolutions, how is 2D structure encoded? How much does removing the position encoding cost on ImageNet and AudioSet?
+3. For heterogeneous inputs (plots, layouts, text tables), can one modality dominate the bottleneck? Do you have a diagnostic to detect or rebalance that?
+
+Any guidance would help us set the encoder budget for a small model. Thank you.
+
+Best regards,
+Yang Liu
