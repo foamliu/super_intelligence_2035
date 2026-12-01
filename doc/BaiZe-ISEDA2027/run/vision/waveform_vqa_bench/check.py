@@ -74,9 +74,20 @@ def extract_pred(pred_text, answer_type):
             return (int(m.group(1)), int(m.group(2)))
         return None
     if answer_type == "choice":
-        for word in re.findall(r"[A-Za-z]+", t):
-            if word.lower() in ("a", "b", "yes", "no"):
-                return word.lower()
+        # 1) Try explicit answer patterns first (most reliable for CoT output)
+        for pat in [
+            r"(?:the\s+answer\s+is|answer\s*[:：]\s*)\s*\**\s*([A-Za-z]+)",
+            r"\banswer\s*[:：]?\s*\(?\s*([A-Za-z]+)",
+        ]:
+            m = re.search(pat, t, re.IGNORECASE)
+            if m and m.group(1).lower() in ("a", "b", "yes", "no", "y", "n"):
+                w = m.group(1).lower()
+                return "yes" if w == "y" else ("no" if w == "n" else w)
+        # 2) Fallback: use LAST occurrence of a/b/yes/no (CoT mentions letters early)
+        matches = [w for w in re.findall(r"[A-Za-z]+", t)
+                   if w.lower() in ("a", "b", "yes", "no")]
+        if matches:
+            return matches[-1].lower()
         return None
 
 

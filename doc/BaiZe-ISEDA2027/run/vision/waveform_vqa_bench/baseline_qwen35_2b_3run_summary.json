@@ -13,111 +13,111 @@
   "cheat_rate": 0.0,
   "by_level": {
     "L3": {
-      "correct": 3,
-      "total": 120,
+      "correct": 1,
+      "total": 40,
       "acc": 0.025
     },
     "L2": {
-      "correct": 22,
-      "total": 123,
-      "acc": 0.1789
+      "correct": 8,
+      "total": 41,
+      "acc": 0.1951
     },
     "L1": {
       "correct": 3,
-      "total": 117,
-      "acc": 0.0256
+      "total": 39,
+      "acc": 0.0769
     }
   },
   "by_skill": {
     "protocol_ack": {
       "correct": 0,
-      "total": 21,
+      "total": 7,
       "acc": 0.0
     },
     "freq_ratio": {
       "correct": 0,
-      "total": 21,
+      "total": 7,
       "acc": 0.0
     },
     "period_compare": {
       "correct": 0,
-      "total": 21,
+      "total": 7,
       "acc": 0.0
     },
     "freq_compare": {
-      "correct": 21,
-      "total": 21,
+      "correct": 7,
+      "total": 7,
       "acc": 1.0
     },
     "cycle_count": {
       "correct": 0,
-      "total": 39,
+      "total": 13,
       "acc": 0.0
     },
     "rise_edge_count": {
       "correct": 0,
-      "total": 27,
+      "total": 9,
       "acc": 0.0
     },
     "fall_edge_count": {
       "correct": 0,
-      "total": 27,
+      "total": 9,
       "acc": 0.0
     },
     "duty_cycle": {
       "correct": 0,
-      "total": 24,
+      "total": 8,
       "acc": 0.0
     },
     "high_time_fraction": {
       "correct": 0,
-      "total": 24,
+      "total": 8,
       "acc": 0.0
     },
     "delay_measure": {
       "correct": 0,
-      "total": 21,
+      "total": 7,
       "acc": 0.0
     },
     "setup_violation": {
       "correct": 0,
-      "total": 21,
+      "total": 7,
       "acc": 0.0
     },
     "counter_final_value": {
       "correct": 0,
-      "total": 24,
+      "total": 8,
       "acc": 0.0
     },
     "counter_hex": {
       "correct": 0,
-      "total": 24,
+      "total": 8,
       "acc": 0.0
     },
     "glitch_detect": {
-      "correct": 3,
-      "total": 6,
+      "correct": 1,
+      "total": 2,
       "acc": 0.5
     },
     "glitch_position": {
       "correct": 0,
-      "total": 3,
+      "total": 1,
       "acc": 0.0
     },
     "amplitude_read": {
       "correct": 2,
-      "total": 12,
-      "acc": 0.1667
+      "total": 4,
+      "acc": 0.5
     },
     "amplitude_pp": {
       "correct": 1,
-      "total": 12,
-      "acc": 0.0833
+      "total": 4,
+      "acc": 0.25
     },
     "period_read": {
       "correct": 1,
-      "total": 12,
-      "acc": 0.0833
+      "total": 4,
+      "acc": 0.25
     }
   }
 }

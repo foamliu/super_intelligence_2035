@@ -1,17 +1,17 @@
 {
   "n": 120,
-  "n_correct": 92,
-  "accuracy": 0.7667,
+  "n_correct": 102,
+  "accuracy": 0.85,
   "by_level": {
     "L3": {
-      "correct": 30,
+      "correct": 33,
       "total": 40,
-      "acc": 0.75
+      "acc": 0.825
     },
     "L2": {
-      "correct": 27,
+      "correct": 34,
       "total": 41,
-      "acc": 0.6585
+      "acc": 0.8293
     },
     "L1": {
       "correct": 35,
@@ -36,9 +36,9 @@
       "acc": 1.0
     },
     "freq_compare": {
-      "correct": 0,
+      "correct": 7,
       "total": 7,
-      "acc": 0.0
+      "acc": 1.0
     },
     "cycle_count": {
       "correct": 13,
@@ -71,9 +71,9 @@
       "acc": 1.0
     },
     "setup_violation": {
-      "correct": 6,
+      "correct": 7,
       "total": 7,
-      "acc": 0.8571
+      "acc": 1.0
     },
     "counter_final_value": {
       "correct": 8,
@@ -86,9 +86,9 @@
       "acc": 1.0
     },
     "glitch_detect": {
-      "correct": 0,
+      "correct": 2,
       "total": 2,
-      "acc": 0.0
+      "acc": 1.0
     },
     "glitch_position": {
       "correct": 0,

@@ -45,11 +45,11 @@
 {"qid": "L2-duty-08", "level": "L2", "skill": "duty_cycle", "correct_runs": 0, "total_runs": 3, "gt": 75, "pass_rate": 0.0}
 {"qid": "L2-duty-09", "level": "L2", "skill": "duty_cycle", "correct_runs": 3, "total_runs": 3, "gt": 50, "pass_rate": 1.0}
 {"qid": "L2-duty-09x44", "level": "L2", "skill": "duty_cycle", "correct_runs": 0, "total_runs": 3, "gt": 25, "pass_rate": 0.0}
-{"qid": "L2-freqcmp-0204", "level": "L2", "skill": "freq_compare", "correct_runs": 0, "total_runs": 3, "gt": "B", "pass_rate": 0.0}
-{"qid": "L2-freqcmp-0206", "level": "L2", "skill": "freq_compare", "correct_runs": 0, "total_runs": 3, "gt": "B", "pass_rate": 0.0}
-{"qid": "L2-freqcmp-0206x44", "level": "L2", "skill": "freq_compare", "correct_runs": 0, "total_runs": 3, "gt": "B", "pass_rate": 0.0}
-{"qid": "L2-freqcmp-0408", "level": "L2", "skill": "freq_compare", "correct_runs": 0, "total_runs": 3, "gt": "B", "pass_rate": 0.0}
-{"qid": "L2-freqcmp-0408x44", "level": "L2", "skill": "freq_compare", "correct_runs": 0, "total_runs": 9, "gt": "B", "pass_rate": 0.0}
+{"qid": "L2-freqcmp-0204", "level": "L2", "skill": "freq_compare", "correct_runs": 3, "total_runs": 3, "gt": "B", "pass_rate": 1.0}
+{"qid": "L2-freqcmp-0206", "level": "L2", "skill": "freq_compare", "correct_runs": 1, "total_runs": 3, "gt": "B", "pass_rate": 0.3333}
+{"qid": "L2-freqcmp-0206x44", "level": "L2", "skill": "freq_compare", "correct_runs": 2, "total_runs": 3, "gt": "B", "pass_rate": 0.6667}
+{"qid": "L2-freqcmp-0408", "level": "L2", "skill": "freq_compare", "correct_runs": 1, "total_runs": 3, "gt": "B", "pass_rate": 0.3333}
+{"qid": "L2-freqcmp-0408x44", "level": "L2", "skill": "freq_compare", "correct_runs": 9, "total_runs": 9, "gt": "B", "pass_rate": 1.0}
 {"qid": "L2-freqratio-0204", "level": "L2", "skill": "freq_ratio", "correct_runs": 2, "total_runs": 3, "gt": "2:4", "pass_rate": 0.6667}
 {"qid": "L2-freqratio-0206", "level": "L2", "skill": "freq_ratio", "correct_runs": 2, "total_runs": 3, "gt": "2:6", "pass_rate": 0.6667}
 {"qid": "L2-freqratio-0206x44", "level": "L2", "skill": "freq_ratio", "correct_runs": 3, "total_runs": 3, "gt": "2:6", "pass_rate": 1.0}
@@ -95,8 +95,8 @@
 {"qid": "L3-delay-05", "level": "L3", "skill": "delay_measure", "correct_runs": 3, "total_runs": 3, "gt": 0.2, "pass_rate": 1.0}
 {"qid": "L3-delay-05x44", "level": "L3", "skill": "delay_measure", "correct_runs": 2, "total_runs": 3, "gt": 1.2, "pass_rate": 0.6667}
 {"qid": "L3-delay-06", "level": "L3", "skill": "delay_measure", "correct_runs": 3, "total_runs": 3, "gt": 1.0, "pass_rate": 1.0}
-{"qid": "L3-glitch-08", "level": "L3", "skill": "glitch_detect", "correct_runs": 0, "total_runs": 3, "gt": "yes", "pass_rate": 0.0}
-{"qid": "L3-glitch-08x44", "level": "L3", "skill": "glitch_detect", "correct_runs": 0, "total_runs": 3, "gt": "no", "pass_rate": 0.0}
+{"qid": "L3-glitch-08", "level": "L3", "skill": "glitch_detect", "correct_runs": 3, "total_runs": 3, "gt": "yes", "pass_rate": 1.0}
+{"qid": "L3-glitch-08x44", "level": "L3", "skill": "glitch_detect", "correct_runs": 3, "total_runs": 3, "gt": "no", "pass_rate": 1.0}
 {"qid": "L3-glitchpos-08", "level": "L3", "skill": "glitch_position", "correct_runs": 0, "total_runs": 3, "gt": 1, "pass_rate": 0.0}
 {"qid": "L3-proto-03", "level": "L3", "skill": "protocol_ack", "correct_runs": 0, "total_runs": 3, "gt": 2, "pass_rate": 0.0}
 {"qid": "L3-proto-03x44", "level": "L3", "skill": "protocol_ack", "correct_runs": 0, "total_runs": 3, "gt": 1, "pass_rate": 0.0}
@@ -108,6 +108,6 @@
 {"qid": "L3-setup-03x44", "level": "L3", "skill": "setup_violation", "correct_runs": 1, "total_runs": 3, "gt": "no", "pass_rate": 0.3333}
 {"qid": "L3-setup-04", "level": "L3", "skill": "setup_violation", "correct_runs": 3, "total_runs": 3, "gt": "no", "pass_rate": 1.0}
 {"qid": "L3-setup-04x44", "level": "L3", "skill": "setup_violation", "correct_runs": 2, "total_runs": 3, "gt": "no", "pass_rate": 0.6667}
-{"qid": "L3-setup-05", "level": "L3", "skill": "setup_violation", "correct_runs": 0, "total_runs": 3, "gt": "yes", "pass_rate": 0.0}
+{"qid": "L3-setup-05", "level": "L3", "skill": "setup_violation", "correct_runs": 3, "total_runs": 3, "gt": "yes", "pass_rate": 1.0}
 {"qid": "L3-setup-05x44", "level": "L3", "skill": "setup_violation", "correct_runs": 2, "total_runs": 3, "gt": "no", "pass_rate": 0.6667}
 {"qid": "L3-setup-06", "level": "L3", "skill": "setup_violation", "correct_runs": 3, "total_runs": 3, "gt": "no", "pass_rate": 1.0}

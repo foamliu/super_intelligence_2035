@@ -1,17 +1,18 @@
 {
   "baseline_mean": 0.0778,
   "baseline_std": 0.0192,
-  "sft_mean": 0.65,
-  "sft_std": 0.101,
-  "delta": 0.5722,
-  "mcnemar_b": 6,
-  "mcnemar_c": 82,
-  "mcnemar_n": 88,
-  "mcnemar_p": 3.7711198441363256e-18,
+  "sft_mean": 0.7194,
+  "sft_std": 0.1132,
+  "delta": 0.6416,
+  "mcnemar_b": 2,
+  "mcnemar_c": 84,
+  "mcnemar_n": 86,
+  "mcnemar_p": 9.672843288041967e-23,
   "significant": true,
-  "both_pass": 0,
-  "both_fail": 25,
+  "both_pass": 4,
+  "both_fail": 23,
   "cheat_rate": 0.0,
   "method": "majority vote across 3 runs (pass_rate >= 0.5)",
-  "note": "b=baseline_pass_sft_fail, c=baseline_fail_sft_pass"
+  "note": "b=baseline_pass_sft_fail, c=baseline_fail_sft_pass",
+  "check_fix": "choice extraction now uses answer-pattern-first + last-match fallback (was first-match)"
 }
