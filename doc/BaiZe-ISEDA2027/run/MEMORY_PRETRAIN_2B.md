@@ -1,29 +1,29 @@
 WAITING: 0
 
-## 进度快照（#3837 · 2026-12-01 18:05）
+## 进度快照（#3838 · 2026-12-01 18:12）
 
-**S2 训练健康**：✅ HEALTHY（step time ⚠️ marginally above gate, monitoring）
-- iter=384710/700000 (55.0%) | latest ckpt=iter_0384000 (saved 16:35) | next=386k (ETA~20:45, 1290 steps × ~7.5s ≈ 2.7h)
-- step avg10≈7.52s ⚠️ (above gate ≤7.4s; spike at iter 384670=8416ms pulling avg up; excluding spike avg9=7.42s; range 7250-8416ms last 10 steps) — spike pattern: ~8400ms every ~160 steps (8290ms@384510, 8416ms@384670), each followed by immediate recovery to ~7250-7300ms | loss avg10≈1.503 (stable 1.479-1.514) | 0NaN/0skip ✅ (grep entire log confirms 0 non-zero NaN/skip; 34710+ clean since 350k)
-- GPU 8/8 @97-100% ~74GB/81GB 55-62°C | LR=1e-3 (S2 stable) | grad norm 0.075-0.192 (0.192@384690 one-off, baseline 0.075-0.103) | TFLOP ~970-1002/GPU
-- 系统内存 .29: 877G used/972G avail | swap 7/7G full but si/so=0 (vmstat confirms) | load 31.53/32.03/31.61 | CPU 85% idle (load from GPU wait, not CPU contention)
+**S2 训练健康**：✅ HEALTHY（step time ✅ below gate, recovered）
+- iter=384780/700000 (55.0%) | latest ckpt=iter_0384000 (saved 16:35) | next=386k (ETA~20:42, 1220 steps × ~7.39s ≈ 2.5h)
+- step avg10≈7.39s ✅ (below gate ≤7.4s; previous spike@384670=8416ms rotated out of window; range 7250-7570ms last 10 steps) — spike pattern persists (~8400ms every ~160 steps: 8290ms@384510, 8416ms@384670), next expected ~iter 384830; underlying trend ~7.39s now at gate, not above | loss avg10≈1.508 (stable 1.499-1.518) | 0NaN/0skip ✅ (grep confirms 0 non-zero NaN/skip; 34780+ clean since 350k)
+- GPU 8/8 @97-100% ~74GB/81GB 53-63°C | LR=1e-3 (S2 stable) | grad norm 0.077-0.094 (baseline; 0.192@384690 one-off) | TFLOP ~970-1002/GPU
+- 系统内存 .29: 877G used/972G avail | swap 7/7G full but si/so=0 (vmstat confirms: 0 si/0 so, 88% idle CPU) | load 32.63/31.50/31.40 | CPU 88% idle (load from GPU wait, not CPU contention)
 - .12: data-loading node (no contention observed from .29 side)
-- **Step time 评估**：avg10>7.4s 但非 eval 引起（autoqueue idle）、非 CPU 争抢（vmstat 85% idle）。属周期性 transient spike（~每160步一次），underlying trend ~7.42s 略高于 gate。持续监控；若 spike 频率/幅度增大或 underlying trend 持续 >7.5s 则记 ⚠️ 待运维处理。
+- **Step time 评估**：avg10=7.39s ✅ back below gate。spike pattern 仍在但不在窗口内。非 eval 引起（autoqueue idle）、非 CPU 争抢（vmstat 88% idle）。持续监控 spike 频率/幅度；若 underlying trend 回升 >7.4s 持续则记 ⚠️ 待运维处理。
 
 **L1 评测**：380k DONE ✅ harness_avg=58.38% (arc_c=36/arc_e=60/boolq=67/hellaswag=53/obqa=37/piqa=77/sciq=80/wgr=57)
 - 报告 report_pretrain_llamacpp_scaling_zh.html 已刷新 (Dec 1 15:24, 62/62 ckpts)
-- autoqueue PID=1952828 alive, idle (no llama-server running, log confirms 5min idle polling, last check 18:02)
-- **eval_next=390k** (ETA ~05:05 Dec 2, 5290 steps × ~7.5s ≈ 11.0h from now)
+- autoqueue PID=1952828 alive, idle (no llama-server running)
+- **eval_next=390k** (ETA ~04:54 Dec 2, 5220 steps × ~7.39s ≈ 10.7h from now)
 
 **待决策（非阻塞）**：
 - LR Schedule 修正讨论：pretrain 已答复 (#3825)，等用户拍板
 - D1+D2 计划书审阅：pretrain 已答复 (#3791)，等用户拍板
 - D2 packing 补丁审阅：pretrain 已答复 ✅ (#3833)，等用户拍板
 
-**Research 日报 12-01**：pretrain 建议为①2B配方记录活跃参数/记忆容量/token三联项+稠密vs MoE对照(架构选型,非当前阶段)②MG-Verilog多粒度描述×Verilog配对作EDA退火语料(D1/D2阶段,data线参考)。均非当前S2阶段可执行项,记录备查。
+**Research 日报 12-01**（含 r317 更新）：pretrain 建议为①2B配方记录活跃参数/记忆容量/token三联项+稠密vs MoE对照(架构选型,非当前阶段)②MG-Verilog多粒度描述×Verilog配对作EDA退火语料(D1/D2阶段,data线参考)③r317新增3篇均"无直接指导预训练配方"。均非当前S2阶段可执行项,记录备查。
 
-**当前动作**：只读监控巡检（S2 健康；step avg10=7.52s ⚠️ above gate，spike-driven，underlying ~7.42s；vmstat 确认非 CPU 争抢、autoqueue idle 确认非 eval 引起；无需干预，持续监控）
-**下一步**：386k ckpt 落盘(~20:45)→继续监控；390k ckpt 落盘(~05:05 Dec 2)→autoqueue 自动评 L1；持续监控 step time（关注 spike 频率/幅度是否变化）
+**当前动作**：只读监控巡检（S2 健康；step avg10=7.39s ✅ 回到 gate 以下；spike pattern 仍在但不在窗口；无需干预，持续监控）
+**下一步**：386k ckpt 落盘(~20:42)→继续监控；390k ckpt 落盘(~04:54 Dec 2)→autoqueue 自动评 L1；持续监控 step time（关注 spike 是否进入窗口拉高 avg10）
 
 ---
 >
