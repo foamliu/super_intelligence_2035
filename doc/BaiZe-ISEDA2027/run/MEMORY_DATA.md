@@ -2,7 +2,7 @@
 
 WAITING: 0
 
-> 🔧 **心跳 · 2026-12-01 (R1243) — iter=383,412(TB) · latest ckpt=iter_0382000(12:28) · GPU 88-100% ✅ · D1 分词 5/8 done + OMI 进行中(.bin=9.7GB↑ 6.1M docs/2.22B tok PID 3571014 elapsed 1h11m) · ✅SIGCONT watcher 384k(PID 1200497) · ✅autostart watcher(PID 2659756) · ✅污染扫描8/8 · ✅S2 OOM plan 验收通过(33,000+步0 OOM) · ⚠️prolong v2 SIGSTOP'd(PID 3535493 state=T) · step avg10=7.45s ⚠️(边际超7.4s gate, 0%iowait, 监控中) · 内存双节点稳定 **：
+> 🔧 **心跳 · 2026-12-01 (R1244) — iter=383,490(log) · latest ckpt=iter_0382000(12:28) · GPU 88-100% ✅ · D1 分词 5/8 done + OMI 进行中(.bin=11GB↑ PID 3571014 elapsed 1h33m) · ✅SIGCONT watcher 384k(PID 1200497) · ✅autostart watcher(PID 2659756) · ✅污染扫描8/8 · ✅S2 OOM plan 验收通过(33,000+步0 OOM) · ⚠️prolong v2 SIGSTOP'd(PID 3535493 state=T) · step avg10=7.45s ⚠️(边际超7.4s gate, 0%iowait, 监控中) · 内存双节点稳定 **：
 >
 > **本轮巡检结果（SSH 实测 15:33 CST）**：
 > 1. **S2 训练**：iter=**383,490** / 700k (54.8%) · latest ckpt=iter_0382000(12:28 saved) · 0 OOM / 0 NaN / 0 skip
