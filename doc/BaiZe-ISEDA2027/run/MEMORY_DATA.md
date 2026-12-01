@@ -195,8 +195,8 @@ WAITING: 0
 ```
 PHASE:        D1+D2 数据准备实施
 已完成:       S2 blend切换✅ / S2 OOM方案E✅ / 计划书自审✅ / 黑名单基础+扩展重建✅ / D1源下载8/8✅ / 通用转换器✅ / 8源转换✅ / D1污染检查8/8全量扫描+8/8过滤✅ / CONTAMINATION_CHECK.md D1更新✅ / D1 token估算✅ / SFT分词脚本定位✅ / DECAY_D1D2_PLAN.md更新✅ / D1分词脚本创建+smoke+dry-run通过✅ / D2长文档源下载10/10(268GB)✅ / D2合成检索脚本创建+验证✅ / D2合成检索token估算bug修复+100条验证✅ / D2长文档格式调研✅ / D2长文档转换器创建+3源smoke验证✅ / D2转换启动脚本创建+dry-run✅ / D2 packing逻辑分析+补丁就绪✅ / P2 Llama-3 tokenizer下载验证✅ / D2全5源转换器就绪✅ / D1全8源parquet验证✅ / pretrain D1+D2 review回复✅ / D2合成检索数据生成(passkey/vartrack/aggregate)✅ / D2长文档转换longalign+nextlong+wholebooks+mixcontext DONE✅ / OpenCodeReasoning扫描重跑(py310)✅ / D2 wholebooks转换bug修复✅ / prolong streaming安装+v2转换启动✅ / D1 OMI扫描+过滤完成✅ / D1 AgentTrove扫描+过滤完成✅ / D1源8/8就绪(parquet_clean ~38GB实测)✅ / D1 blend TSV模板创建✅ / D2 manifests验证✅ / prolong v2 SIGSTOP(I/O竞争step 8.57s→恢复7.23s)✅ / cache drop停止(方案E内存稳定不再需要)✅ / SIGCONT watcher 384k已设✅
-当前动作:     S2 iter=382,640 step=7.30s ✅ · D1分词已启动(NuminaMath-CoT正在分词.bin=787MB↑,PID 2535306) · autostart gate降至7350ms已触发 · prolong v2 SIGSTOP'd(等384k) · D2 packing补丁待pretrain审阅
-下一步:       ①D1分词自动跑完6源 ②监控D1分词对S2 step影响 ③ckpt 384k(ETA~16:30)SIGCONT恢复prolong v2 ④D1全8源分词完→pre-blend→blend TSV→gen_blend --verify ⑤D2 packing补丁pretrain审阅跟进
+当前动作:     S2 iter=382,730 step=7.33s ✅ · D1分词5/8 done(560.8M tok) OpenMathInstruct-2正在分词 · autostart watcher运行中 · prolong v2 SIGSTOP d(等384k) · D2 packing补丁待pretrain审阅
+下一步:       ①D1分词自动跑完3源(OMI→OCR→AgentTrove) ②监控D1分词对S2 step影响 ③ckpt 384k(ETA~16:30)SIGCONT恢复prolong v2 ④D1全8源分词完→pre-blend→blend TSV→gen_blend --verify ⑤D2 packing补丁pretrain审阅跟进
 阻塞:         无(opencode .12 PID 4028072 请ops确认,非data阻塞)
 ERROR_COUNT:  0
 ```
