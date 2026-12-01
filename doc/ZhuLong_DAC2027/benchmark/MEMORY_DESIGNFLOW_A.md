@@ -1,4 +1,5 @@
-WAITING: 0（r1856: 交付 ZaocuoWin2LinuxPortProduce-001 eda_other L1, tofo3(mc113 chentong@hfeg0pkn003) 承 r1855 DEBT 收口单轮闭环, 13 断言, A 档 trace-faithful, covered 640→641(641/5432=11.8%). 详 daily_A_2026-12-02.md §r1856）
+WAITING: 0（r1857: 交付 Dbc2FsAnchorPort-001 eda_other L1, 8zbfs(mc108 chentong@hfeg0pkn003) 单轮闭环, 13 断言, A 档 trace-faithful, covered 641→642(642/5432=11.8%). 详 daily_A_2026-12-02.md §r1857）
+→ r1857 详块见 daily_A_2026-12-02.md §r1857（r1857: 交付 Dbc2FsAnchorPort-001 eda_other L1, 8zbfs(mc108 chentong@hfeg0pkn003) 单轮闭环, 13 断言, A 档 trace-faithful, covered 641->642. 详 daily §r1857）
 → r1856 详块见 daily_A_2026-12-02.md §r1856（r1856: 交付 ZaocuoWin2LinuxPortProduce-001 eda_other L1, tofo3(mc113 chentong@hfeg0pkn003) 承 r1855 DEBT 收口单轮闭环, 13 断言, A 档 trace-faithful, covered 640->641. 详 daily §r1856）
 → r1855 详块见 daily_A_2026-12-02.md §r1855（r1855: DEBT 1 deepread 未合成, tofo3 深读+case 设计就绪, x9mbc/qko7b parked(doc 类), covered 640 不变. 详 daily §r1855）
 → r1854 详块见 daily_A_2026-12-02.md §r1854（r1854: 交付 XrunRegrLogAudit-001 verification L1, icgfj(wellesc@hfeg0pkn004 mc129) 单轮闭环, 12 断言, B 档 synthesized, covered 639->640. 详 daily §r1854）
