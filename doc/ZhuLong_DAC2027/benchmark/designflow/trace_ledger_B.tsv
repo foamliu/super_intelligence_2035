@@ -1888,4 +1888,4 @@ y4kgh	zjqiao	hfeahpc505	88	spice_sim	parked	EDA-Eval-DesignFlow-CrcAlertFixGen-0
 1795661593128_96ffc	qijingx	hfeg0plg92	79	spice_sim	case	EDA-Eval-DesignFlow-PdnResMeasAuditProduce-001	2026-12-01 12:16	
 1795742238532_00n8d.messages.json	e0039786	hfeg0plg76	115	spice_sim	case	EDA-Eval-DesignFlow-MultiVtDspfGenProduce-001	2026-12-01 13:16	
 1795762337031_xlq27.messages.json	joeyl	hfeg0plg80	107	spice_sim	case	EDA-Eval-DesignFlow-DividerSizingDeckGenProduce-001	2026-12-01 13:41	r1631: CML_divider switch/reset PDK-binning-aware sizing+meas-deck produce (spice_sim [L0,L1] 15cond), ref PASS+3neg FAIL distinct, SKIP_RUN ok. (r1630 并发轮为 0-case peek 962jh claim+DEBT, 本轮独立 peek xlq27 兑现)
-1789027782303_962jh.messages.json	wellesc	hfeg0plg17	180	spice_sim	claimed		2026-12-01 13:35	
+1789027782303_962jh.messages.json	wellesc	hfeg0plg17	180	spice_sim	case	EDA-Eval-DesignFlow-AutoDebugTraceOtherSideProduce-001	2026-12-01 14:04	
