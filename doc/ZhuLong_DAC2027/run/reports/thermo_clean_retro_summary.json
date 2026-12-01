@@ -1,6 +1,6 @@
 {
-  "audit_time": "2026-11-30T23:25:34+08:00",
-  "head": "715f663163b20dff556bf074b878c83028440521",
+  "audit_time": "2026-12-01T09:02:32+08:00",
+  "head": "f3df17e9f8b7d3c84d19099971c367884e29b784",
   "rounds": [
     {
       "round": 1,
@@ -187,15 +187,28 @@
     {
       "round": 15,
       "start_commit": "2f838fa2fc29f3bdcf85535b3af316da2eef4267",
-      "end_commit": "715f663163b20dff556bf074b878c83028440521",
+      "end_commit": "6a5e0f0762e1eb1120b8aa80469e98e366bf5876",
       "start_ts": "2026-11-30T13:11:00+08:00",
-      "end_ts": "2026-11-30T23:25:34+08:00",
-      "total_commits": 101,
+      "end_ts": "2026-11-30T23:06:00+08:00",
+      "total_commits": 103,
       "lite_touch_commits": 30,
       "le_lite_count": 0,
       "old_status": "MIXED",
       "new_status": "MIXED",
-      "note": "收口 23:06·500/500·Pass@1=14.20%·0 FUSE·end=HEAD at audit time"
+      "note": "收口 23:06·500/500·Pass@1=14.20%·0 FUSE·end=r16 start"
+    },
+    {
+      "round": 16,
+      "start_commit": "6a5e0f0762e1eb1120b8aa80469e98e366bf5876",
+      "end_commit": "f3df17e9f8b7d3c84d19099971c367884e29b784",
+      "start_ts": "2026-11-30T23:28:00+08:00",
+      "end_ts": "2026-12-01T09:02:32+08:00",
+      "total_commits": 103,
+      "lite_touch_commits": 16,
+      "le_lite_count": 0,
+      "old_status": "MIXED",
+      "new_status": "MIXED",
+      "note": "收口 2026-12-01 08:51·500/500·Pass@1=19.71%·0 FUSE·end=HEAD at audit time"
     }
   ],
   "clean_count": 2,

@@ -55,7 +55,8 @@ ROUNDS = [
     (12, "1d0a3e910061a233cd3f68e0ad60b8dd2d338626", "01da9358796df683eb2d35ac61a88932b5f86c0b", "2026-11-29T16:01:00+08:00", "2026-11-29T16:12:00+08:00", True,  "state; end=r13 start (next round); VOID FUSE (5th)"),
     (13, "01da9358796df683eb2d35ac61a88932b5f86c0b", "5293da75797d5c5b6c6fea9fa452e2311f612423", "2026-11-29T18:06:00+08:00", "2026-11-30T03:14:00+08:00", False, "state; MIXED 现行口径"),
     (14, "495b72f9eedd86c9dd4200ff20a4bbccee0eb4e4", "0abe1bc9defc", "2026-11-30T03:32:00+08:00", "2026-11-30T12:41:00+08:00", False, "收口 12:41·500/500·Pass@1=13.79%·MIXED(27 Lite-500 触及 commit·1 check.py SkillToAether)"),
-    (15, "2f838fa2fc29f3bdcf85535b3af316da2eef4267", None, "2026-11-30T13:11:00+08:00", None, False, "收口 23:06·500/500·Pass@1=14.20%·0 FUSE·end=HEAD at audit time"),
+    (15, "2f838fa2fc29f3bdcf85535b3af316da2eef4267", "6a5e0f0762e1eb1120b8aa80469e98e366bf5876", "2026-11-30T13:11:00+08:00", "2026-11-30T23:06:00+08:00", False, "收口 23:06·500/500·Pass@1=14.20%·0 FUSE·end=r16 start"),
+    (16, "6a5e0f0762e1eb1120b8aa80469e98e366bf5876", None, "2026-11-30T23:28:00+08:00", None, False, "收口 2026-12-01 08:51·500/500·Pass@1=19.71%·0 FUSE·end=HEAD at audit time"),
 ]
 
 
