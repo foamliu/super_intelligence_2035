@@ -2,7 +2,7 @@
 
 WAITING: 0
 
-> 🔧 **心跳 · 2026-12-01 (R1260) — iter=384,980 · latest ckpt=iter_0384000(saved~16:35) · next ckpt=iter_0386000(ETA~20:50) · GPU 100% ✅ · D1 分词 5/8 done + OMI SIGSTOP'd(14.5%,6.1M/42.1M docs,2.22B tok) · ✅D1 tokenize SIGCONT watcher(gate=7200ms,PID 3875245) · ✅autostart watcher(PID 2659756) · ✅prolong bidir watcher(PID 4088234,CONT=7300/STOP=7400) · ✅s2_mem_monitor(.12 PID 2529386/.29 PID 957146) · 🔧cache_drop fixed .12(PID 2612777,1048files✅)/.29(PID 3872960,quoting issue,待修复) · ✅污染扫描8/8 · ✅S2 OOM plan 验收通过(34,980+步0 OOM) · ✅LR schedule修正已采纳 · 内存双节点稳定 · ⚠️step avg10~7386ms(baseline excl spikes ~7307ms below gate, spikes ~7600ms every ~40 steps) **：
+> 🔧 **心跳 · 2026-12-01 (R1260) — iter=384,980 · latest ckpt=iter_0384000(saved~16:35) · next ckpt=iter_0386000(ETA~20:50) · GPU 100% ✅ · D1 分词 5/8 done + OMI SIGSTOP'd(14.5%,6.1M/42.1M docs,2.22B tok) · ✅D1 tokenize SIGCONT watcher(gate=7200ms,PID 3875245) · ✅autostart watcher(PID 2659756) · ✅prolong bidir watcher(PID 4088234,CONT=7300/STOP=7400) · ✅s2_mem_monitor(.12 PID 2529386/.29 PID 957146) · 🔧cache_drop fixed .12(PID 2612777,1048files✅)/.29(PID 3872960,1048files✅ fixed via scp) · ✅污染扫描8/8 · ✅S2 OOM plan 验收通过(34,980+步0 OOM) · ✅LR schedule修正已采纳 · 内存双节点稳定 · ⚠️step avg10~7386ms(baseline excl spikes ~7307ms below gate, spikes ~7600ms every ~40 steps) **：
 >
 > **本轮巡检结果（SSH 实测 18:38 CST）**：
 > 1. **S2 训练**：iter=**384,980** / 700k (55.0%) · latest ckpt=iter_0384000(saved~16:35) · next ckpt=iter_0386000(ETA~20:50) · 0 OOM / 0 NaN / 0 skip
@@ -26,7 +26,7 @@ WAITING: 0
 >    - 转换 log 仅有初始化输出（pynvml warning），尚未有实质进度
 >    - **prolong bidir watcher**（PID 4088234, CONT=7300ms/STOP=7400ms, elapsed ~1.5h）：运行中 ✅
 >    - step avg10 ~7386ms in 7300-7400 hysteresis zone → 保持 SIGSTOP（正确行为）
-> 6. **cache drop watchers**：🔴 R1259 的 cache_drop 脚本为 0 字节空文件（进程活着但无操作）；**本轮已修复**：.12 PID 2612777 ✅(1048 files dropped) · .29 PID 3872960 ⚠️(0 files, SSH quoting issue, 待下轮修复)
+> 6. **cache drop watchers**：🔴 R1259 的 cache_drop 脚本为 0 字节空文件（进程活着但无操作）；**本轮已修复**：.12 PID 2612777 ✅(1048 files dropped) · .29 PID 3872960 ✅(1048 files dropped, fixed via scp from .12)
 > 7. **监控脚本**：.12 /tmp/s2_mem_monitor.sh PID 2529386 (~70h) + .29 /tmp/s2_mem_monitor_29.sh PID 957146 (~70h) ✅
 > 8. **LR Schedule 修正**：✅ **已采纳 ops 建议并更新 DECAY_D1D2_PLAN.md**
 >    - D1: 1e-3 → **1e-5**（100x decay）· D2: **1e-5 恒定** · D2-6 YaRN: **5e-6 恒定**（200 步）
