@@ -1,14 +1,18 @@
-> **WAITING: 0** — designflow shard C r1702 选料+深读轮 · 0 case · DEBT 1 deepread(fmdbz, r1703 合成 DrcwMarkGapInsert-001) · 2026-12-01.** r1702 选料：mc≥10 池饱和，.75 summary.tsv(20261130_041358) 扫 C-tool-signal 候选(pyaether/dbcreaterect/dbcreatelabel/dbopencellviewbytype，mc30-120，verilog/netlist/hspice 排除)，对 4 shard ledger 5088 claimed ids 去重。hsxd6(dsgao mc264 drc:2769-dominant)→parked：verilog TB for DDR5 testmode，drc kw 系 /proj/drcpa/ 路径假阳性，D/A-domain。rougg(jingy mc86 pyaether:477/drc:372)→parked：AutoVia on Aether power nets，assistant 查 pyAether API(aeGenerateViasFromShapes/aeGenerateViasInArea/aeViaGenerateViasAtPoint) 但 0 write_to_file 无脚本交付，flow-driving+doc-search 意图 produce-task 薄 + NEAR-DUP risk V4PadViaPlan-001(同 same-net overlap via 规划)。定 **fmdbz**(yzwang@hfeg0pkn001, mc87, layout_aether, 新用户)→ claim + scp 304KB/63msgs 深读：SKILL pcell spaceUponWidthPass.il(533 行)生成两排 space-upon-width DRC QA pattern，用户要在两排「倒数第二个」shield pattern(pattern11/pattern12-1)的 gap(两矩形间隔 space 区域)上覆盖 DRCW mark1 标记层；assistant editor 内联插 lppDRCWmark=list("DRCW" "mark1") + 2 处 dbCreateRect(cv lppDRCWmark list(basex+2.5*width:basey+width, basex+3*width:basey+width+space-grid)) (L272-276 pattern11 + L518-522 pattern12-1)，diff 验证。深读笔记 trace_deepreads/fmdbz_yzwang_drcw_mark1_gap.md。produce-task 方案 DrcwMarkGapInsert-001(L1 stdlib k≥10)：drcw_mark_gap.py 读 pcell 参数 JSON+pattern spec→复刻 basex/basey 步进→识别每排倒数第二 shield gap→输出 DRCW mark1 矩形列表 JSON；check() 独立重算 gap bbox 比对；A vs B 不同 space/width/grid/排数/shield index 反硬编码；4 negatives；无 dup 风险。r1703 待办：读全 .il(610 行 patched)确认 pattern 序列+basex 累加公式+第二排 basey 偏移量。预算耗尽(选料耗时)，本轮交付 DEBT 1 深读。**DEBT 1**(fmdbz)。DEDUP/LIVE-NL/CONTRACT 三心跳收口不变。📊 trace 覆盖率 652/5432=12.0%(+0)。🎯 通过率: 最近20条 x/20 = y%(观察值，未新跑)。
+> **WAITING: 0** — designflow shard C r1703 交付轮 · 1 case · DEBT 0(收口 r1702 fmdbz) · 2026-12-01.** r1703 收口 r1702 DEBT：经 eda_flow MCP open_session + ssh hfeg0pkn001 scp 取 spaceUponWidthPass.il(598行)+_patched.il(610行)读全，确认 DRCW mark1 插入点 pattern10(L264-276)/pattern12-1(L510-522)，gap=[basex+2.5w,basex+3w]×[basey+w,basey+w+space-grid]，shield=每排倒数第二个(patterns[-2])，派生量 step=space*3/basex0=space*2/basey0_row1=space*5/width_row1=lengthLower+grid/width_row2=lengthUpper，row2 basey0=basey0_row1+space+4*width_row1+lengthLower。合成 case **EDA-Eval-DesignFlow-DrcwMarkGapInsert-001**(physical_verify L1, deliver drcw_mark_gap.py CLI --params/--layout/--out 读 pcell 参数+pattern 布局→复刻 basex/basey 步进(advance 线性组合 w/step/s/g/ll)→识别 patterns[-2] shield→输出 DRCW mark1 矩形 JSON, k12 断言) 全绿自验：ref PASS 12/12(check.py 独立 oracle 重算 B 比对) + 4 negatives(naive_stub 硬编 A 2 marks→B count 2≠1 fail / always_pass_stub []→count 0≠1 fail / core_deleted 标 patterns[-1] 而非 [-2]→pattern_id 11≠10+bbox 偏移 fail / print_expected 不写 --out→no output file fail) 全 FAIL + §4.9 degradation(empty zip→no .py / print-only→print_expected / core-deleted→core_deleted) 全 FAIL + SKIP_RUN=1 framework accept(infra_fail=0/hook_blocks=0/no-leak/attachments copied:pcell_params_A.json+pattern_layout_A.json+task_brief.md) + test sha 同步(case JSON test==check.py, sha 70e3d7093a4f, size 8580) + build_jsonl C 715→716。A:noUpperLimit=false/2 排 8 pattern,row1 shield pattern10 bbox[4.843,0.406,4.886,0.464]/row2 pattern12-1[7.898,0.988,7.988,1.046]。B 隐藏:noUpperLimit=true/1 排 6 pattern,shield pattern10 bbox[4.065,0.48,4.13,0.57]。反硬编码:A 2 排/2 marks vs B 1 排/1 mark,space/grid/lengthLower/width/shield index/basey 累积全不同。.75 eda_flow MCP REACH_OK(open+ssh hfeg0pkn001 scp il+patched+session 1794878796288_fmdbz.messages.json 304KB)。ledger fmdbz claim+mark case。**DEBT 0**。DEDUP/LIVE-NL/CONTRACT 三心跳本轮刷新(均已完成,见下)。📊 trace 覆盖率 653/5432=12.0%(+1)。🎯 通过率: 最近20条 x/20 = y%(观察值，未新跑)。
+
+> DEDUP: C total=88 · done=88 · RETIRE_ONE=18 · SUBTASK_KEEP=60 · KEEP_BOTH=10 · (r1703 复核: 本 shard 涉及 88 对(case_dedup_pairs.tsv 中 shard_a==C 或 shard_b==C)全部裁决完毕, 此前多轮"收口不变"为陈旧, 实际已完成)
+
+> LIVE-NL: C review=502/502 · REQ=11(done 11) · OPT=0(done 0) · NA=491 · L2.live 19→23 · (r1703 复核: 502 条 non-Lite 三分类+桩体检全部完成, 10 PREEXISTING 保留 + 1 REQ-done 改造, 491 NA 纯 Python oracle 无需真 EDA; L2.live 现 23 case)
+
+> CONTRACT: P2=23 L2.live · P3=715/716 judge_layers(692 L0,L1 + 23 L0,L1,L2.live + 1 缺声明待补) · P1=12/12(历史收口, 未本轮复审) · (r1703 复核 judge_layers 分布)
+
+> **轮(r1702) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1703）。**[摘要: 选料+深读轮 · 0 case · DEBT 1 deepread(fmdbz, r1703 已合成 EDA-Eval-DesignFlow-DrcwMarkGapInsert-001) · 2026-12-01.]
+
 > **轮(r1701) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1702）。**[摘要: 交付轮 · 1 case (DrcTvfDebugReport-001, physical_verify L1 k15, trace 5cg19 xxchen TVF/DefineConnect debug report) · 2026-12-01.]
-> **WAITING: 0** — designflow shard C r1701 交付轮 · 1 case · DEBT 0(r1700 5cg19 deepread 已合成) · 2026-12-01.** r1701 收口 r1700 DEBT：合成 case **DrcTvfDebugReport-001**(physical_verify L1, deliver drc_tvf_debug_report.py CLI 读 main.rule+defineVoltagePower.tcl+power.txt→JSON debug report: syn8_errors[tvf::VERBATIM 花括号配对检测 empty/unbalanced]/res2_errors[Define Connect default 段所有 metal 生成 <metal>NET 派生层,未在 LAYER 定义即 undefined]/define_voltage_power[signature/params/flow/metalList_usage]/sections[power domains+options/connect chains+options+default_metals/option_semantics]/layer_defs/corrected_rule[删 VERBATIM 行+补未定义 LAYER], k15 断言) 全绿自验：ref PASS 15/15(check.py 独立重算 B 比对) + 4 negatives(naive_stub 硬编 A 的 MT2NET/empty/line2→B syn8 block_type/res2 集合 fail / always_pass_stub 空错误列表→count fail / core_deleted 不解析 connect→res2 count=0 fail / print_expected 非 JSON→JSON parse fail) 全 FAIL + §4.9 degradation(empty zip→no .py FAIL) + SKIP_RUN=1 framework accept(infra_fail=0/hook_blocks=0/no-leak/attachments copied:task_brief.md+main_A.rule+defineVoltagePower.tcl+power_A.txt) + test sha 同步(case JSON test==check.py, sha fa9e420e71c9, size 15249) + build_jsonl C 714→715。A:main_A.rule(line2 空 VERBATIM→SYN8 empty;checkList M1-M5;LAYER 含 M1NET..M5NET+V1NET..V4NET 不含 MT2NET)+power_A.txt(4 domain vdd1/vddq/vcc/vss,power_suffix=!,connect 5 链含 MT2-V2-M3→MT2NET undefined line16)。B 隐藏:main_B.rule(line7 tvf::VERBATIM { "DRC" "M6" 无闭合→SYN8 unbalanced;checkList M2-M5+M7;LAYER 不含 M6NET/M0CNET)+power_B.txt(5 domain vdd/vdda/vss/gnd/vpp,power_suffix=?,connect 6 链含 M6-V3-M4(line17)+M0C-V2-M2(line18)→M6NET+M0CNET undefined)。反硬编码:A empty+MT2NET+!+4domain vs B unbalanced+M6NET/M0CNET+?+5domain 全维度不同。.75 eda_flow MCP REACH_OK(r1700 已验)。**DEBT 0**。DEDUP/LIVE-NL/CONTRACT 三心跳收口不变。📊 trace 覆盖率 652/5432=12.0%(+1)。🎯 通过率: 最近20条 x/20 = y%(观察值，未新跑)。
 > **轮(r1700) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1701）。**[摘要: 选料+深读轮 · 0 case · DEBT 1 deepread(5cg19, r1701 已合成 DrcTvfDebugReport-001) · 2026-12-01.]
 > **轮(r1698) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1699）。**[摘要: 交付轮 · 1 case (V4PadViaPlan-001, layout_aether L1 k12, trace mj3pw jzeng pyAether M4/M5 same-net V4 pad+via 规划) · 2026-12-01.]
-> **WAITING: 0** — designflow shard C r1699 交付轮 · 1 case · DEBT 0 · 2026-12-01.** r1699 选料+交付：mc≥10 池饱和，.75 summary.tsv(20261130_041358) 扫 C-keyword(calibre/virtuoso/aether/layout/lvs/drc) mc≥5 候选，对 4 shard ledger 已 claimed ids 去重，peek 数条定 **vhlwb**(ellawu@hfeg0pnd002, mc232, physical_verify: drc:870/lvs:752/calibre:463) → scp messages.json(729KB, 134msgs) 深读：AAPG stdcell AA/PG dummy 删除验证，SKILL→py 转换的 `IMCutDeleteAAPGDummy_for_Stdcel.py`（转换者 lilin）依赖活 pyAether(ae.dbOpenCV/dbGetPropByName/dbDelete)，删 AAPG 填充阶段加进去的 AA(AT4:DUMMY2,removeFlag=Stdcel_Fill_AADummy2)+PG(PG:DUMMY,removeFlag=Stdcel_Fill_PGDummy) dummy shape；关键洞察：脚本**无 runDir 入参**，delete.log 写 `strcat(getWorkingDir(),'/delete.log')` 落进程 cwd，skill §13 规范 rundir 根 `/proj/drvqa/V0/ver/drc/AA_PG_Dummy/stdcells_ella/` 每 cell 一子目录先 cd 进去。重构为纯 stdlib L1 produce-task。合成 case **StdcellDummyDeleteSim-001**(physical_verify L1, deliver stdcell_dummy_delete_sim.py CLI 读 shapes JSON→逐 cell append 打开→逐 shape dbGetPropByName(removeFlag)→无 prop 跳过→layer 模式过滤(Both: AA if+PG elif / AT4_DUMMY2: 仅 AADummy2 / PG_DUMMY: 仅 PGDummy)→非目标 prop(如 OtherDecoyFlag)不删→写 delete.log 每删一行→收尾 dbSaveCV/ChangeCVMode(r)/dbCloseCV→close(log)+DONE printf, k14 断言) 全绿自验：ref PASS 14/14 + 3 negatives(naive_stub 硬编码 A 的 2 cell/4 删→B cell1 缺失 EXC / always_pass_stub 空报告→B cell1 缺失 EXC / core_deleted 删任何 removeFlag 忽略 layer 过滤→cell2 deleted=8 want 7 EXC) 全 FAIL + §4.9 degradation(empty zip→no .py / print-only→非 JSON) 全 FAIL + SKIP_RUN=1 framework accept(infra_fail=0/hook_blocks=0/no-leak/attachments copied:shapes_a.json+IMCutDeleteAAPGDummy_for_Stdcel.py+task_brief.md) + test sha 同步(case JSON test==check.py, sha 27ba4b98dc1a, size 10470) + build_jsonl C 713→714。B 隐藏输入:3 cell(cell1 stdcells_ella/dlyg0of8LVSs1_ut 5 shape 0 deletable / cell2 auto_pgdm/dlyg0of8LVSs1_ut_auto_pgdm 4AA+3PG+2 no-flag+1 decoy OtherDecoyFlag / cell3 stdcells_am/invx1 2AA+1PG+1 no-flag)，Both→10 删(6AA+4PG)/AT4_DUMMY2→6AA+0PG/PG_DUMMY→0AA+4PG，反硬编码 vs A(2 cell/4 删 2AA+2PG/无 decoy)。.75 eda_flow MCP REACH_OK(open+ssh hfeg0pnd002 scp vhlwb.messages.json 729KB)。**DEBT 0**。DEDUP/LIVE-NL/CONTRACT 三心跳收口不变。📊 trace 覆盖率 651/5432=12.0%(+1)。🎯 通过率: 最近20条 x/20 = y%(观察值，未新跑)。
 > **轮(r1697) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1698）。**[摘要: 交付轮 · 1 case (LvsCellRenamePredict-001, physical_verify L1 k14, trace 7qvme e0049141 LVS QA GDS cell rename predict) · 2026-12-01.]
-> **WAITING: 0** — designflow shard C r1698 交付轮 · 1 case · DEBT 0 · 2026-12-01.** r1698 选料+交付：mc≥10 池饱和，.75 summary.tsv(20261130_041358) 扫 C-keyword(calibre/virtuoso/aether/layout/lvs/drc) mc≥5 候选 1415 条 fresh(对 4 shard ledger 4773 claimed ids 去重)，peek 数条定 **mj3pw**(jzeng@hfeg0plg87, mc263, layout_aether) → scp messages.json(185msgs) 深读：pyAether 自动化 gen_v4_between_power_m4m5.py，M4 横向电源线/M5 纵向电源线 same-net 交叉处铺 V4 via+2x2um pad，配方=width0.55过滤→same-net bbox overlap 中心→dedup(tol0.001)→greedy min-distance(MG2.1)过滤→2x2um M4/M5 pad+V4 via。重构为纯 stdlib L1 produce-task。合成 case **V4PadViaPlan-001**(layout_aether L1, deliver gen_v4_plan.py CLI 几何文件→width 过滤→same-net overlap 中心→dedup→greedy 过滤→pad+via 计划 JSON, k12 断言) 全绿自验：ref PASS 12/12 + 3 negatives(naive_stub 硬编码 A 的 m4=2/2pad→m4_shapes 断言 fail / always_pass_stub 数行不解析→m4_shapes=4 fail / core_deleted 用角点+1x1pad→pad 2x2um 断言 fail) 全 FAIL + 3 degradation(empty zip→no .py / print-only→非 JSON / core-deleted→pad size) 全 FAIL + SKIP_RUN=1 framework accept(infra_fail=0/hook_blocks=0/no-leak/attachments copied:geometry_a.geo+task_brief.md) + judge 正向模拟 check(submit.zip)=True PASS + test sha 同步(case JSON test==check.py, sha 70c16ac2a561, size 5646) + build_jsonl C 712→713。B 隐藏输入:3 M4(含 width1.5 decoy 必滤)+4 M5,4 same-net overlap→4 pad 中心(4.775,0.275,VDD)/(14.775,5.275,VSS)/(4.775,10.275,VDD)/(24.775,10.275,VDD),反硬编码 vs A(2M4/2M5/2overlap/中心9.775,0.275,VDD+9.775,8.275,VSS)。.75 eda_flow MCP REACH_OK(open+ssh hfeg0plg87 scp mj3pw.messages.json)。**DEBT 0**。DEDUP/LIVE-NL/CONTRACT 三心跳收口不变。📊 trace 覆盖率 650/5432=12.0%(+1)。🎯 通过率: 最近20条 x/20 = y%(观察值，未新跑)。
-> **WAITING: 0** — designflow shard C r1697 交付轮 · 1 case · DEBT 0 · 2026-12-01.** r1697 选料+交付：mc≥10 池饱和，.75 summary.tsv(20261130_041358) 扫 C-keyword mc60 候选，跨 4 shard ledger 去重后选 fresh **7qvme**(e0049141@hfeg0plg78, mc60, lvs:2876/.spi:1144/.gds:919/pdk:832) → scp messages.json(304KB) 深读：LVS QA，扫 145 个 .spi 找 WARNING(25 命中 'LAYOUT CELL X was renamed to __X')+追问改 GDS 顶层 cell 名会不会触发→解析 GDSII 二进制(STRNAME/SNAME)确认顶层 cell 名与 CDL .SUBCKT 名冲突即触发 rename。重构为 produce-task。合成 case **LvsCellRenamePredict-001**(physical_verify L1, deliver lvs_rename_predict.py 纯 stdlib GDSII+CDL 解析器→cell 名/SREF 引用→顶层 cell→.SUBCKT 名→冲突检测→predicted_warnings, k14 断言) 全绿自验：ref PASS 14/14 + 3 negatives(naive_stub/always_pass_stub/core_deleted) 全 FAIL + SKIP_RUN=1 framework accept(infra_fail=0/hook_blocks=0/no-leak/attachments copied) + test sha 同步(case JSON test==check.py, sha d0caa92778ee, size 8891) + build_jsonl C 711→712。.75 eda_flow MCP REACH_OK(open+ssh hfeg0plg78 scp 7qvme.messages.json 304KB)。**DEBT 0**。DEDUP/LIVE-NL/CONTRACT 三心跳收口不变。📊 trace 覆盖率 649/5432=11.9%(+1)。🎯 通过率: 最近20条 x/20 = y%(观察值，未新跑)。
 > **轮(r1696) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1697）。**[摘要: 交付轮 · 1 case (WlAdjacentPairTriage-001, physical_verify L1 k16, trace 45efd ziyuny wl-adjacent-detect skill GDS→Calibre DRC→.rep 解析 4 级递推表) · 2026-12-01.]
-> **WAITING: 0** — designflow shard C r1696 交付轮 · 1 case · DEBT 0 · 2026-12-01.** r1696 收口 r1695 DEBT：发现 ivy3t 实际已于 2026-11-29 落库为 **DrcDeckCodeDescAudit-001**（同 trace，kenwang/hfeg0pkn004，case JSON trace_source session_file=1794707679075_ivy3t.messages.json）⇒ r1695 deepread 是重复深读，DEBT 合成取消；ledger 修正 ivy3t claimed→case(DrcDeckCodeDescAudit-001)，DEDUP 记 j7cyb 跨 shard 互斥违规(D wrong-domain) 仍挂交 dedup owner。重新选料：mc>=10 池饱和，降口径 mc5-60 在 .75 summary.tsv(20261130_041358) 扫 C-keyword 候选 2433 条，本地对 4 shard ledger 归一化去重后筛出 15 条 fresh mc58-60 候选；scp 探活定 session 目录结构(`<id>/<id>.messages.json`)。取 **45efd**(ziyuny@hfeg0plg104, mc60, drc:248/calibre:95/lvs:52/.gds:43) 深读：wl-adjacent-detect skill，GDS→Calibre DRC(rundrc.sh)找相邻 WL 对→parser 提取 .rep→4 级递推 CSV 表(all/d2/d4/d8 按 Δ 整除性递减，严格嵌套 d8⊆d4⊆d2⊆all)+Δ 直方图；重构为 produce-task。合成 case **WlAdjacentPairTriage-001**(physical_verify L1, deliver wl_pairs.py 纯 stdlib CLI 读 .rep 解析 RULECHECK 块→命名 WL 对(正则 ^[A-Za-z_]*WL[oe][0-9]*<[0-9]+>$)→Δ=|idx_a-idx_b|→4 级表+嵌套校验+直方图, k16 断言) 全绿自验：ref PASS 16/16 + 3 negatives(naive_stub/always_pass_stub/core_deleted) 全 FAIL + SKIP_RUN=1 framework accept(infra_fail=0/hook_blocks=0/no-leak/attachments copied) + test sha 同步(case JSON test==check.py, sha fcb0879537d1, size 14261) + build_jsonl C 710→711。.75 eda_flow MCP REACH_OK(open+ssh hfeg0plg104 scp 45efd.messages.json 610KB)。**DEBT 0**。DEDUP/LIVE-NL/CONTRACT 三心跳收口不变。📊 trace 覆盖率 648/5432=11.9%(+2: ivy3t 修 case + 45efd 新 case)。🎯 通过率: 最近20条 x/20 = y%(观察值，未新跑)。
 > **轮(r1695) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1696）。**[摘要: 选料+深读轮 · 0 case · DEBT 1 deepread(ivy3t，r1696 发现重复已取消) · j7cyb 跨 shard 互斥违规 retire ArgusLvsRepDiag-001 · 2026-12-01.]
 > **轮(r1694) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1695）。**[摘要: 交付轮 · 1 case (EDA-Eval-DesignFlow-WgResponseBrief-001, physical_verify L1 k15, trace ihg1t xxchen DRC workguide response brief CLI) · 2026-12-01.]
 > **轮(r1693) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1694）。**[摘要: 选料+深读轮 · 0 case · DEBT 1 deepread(ihg1t) · 2026-12-01.]
@@ -97,7 +101,6 @@
 
 > **轮(r1646) 选料轮 · 0 case · 1 false-start 回退 j7cyb 撞 D shard 1-trace-1-case 互斥 → 全量回退 · 教训: 选料前必须先 claim 验证跨 shard · 2026-11-30.**
 
-> **WAITING: 0** — designflow shard C r1645 dedup 裁决轮 · 3 对 (2 SUBTASK_KEEP + 1 RETIRE_ONE) · 0 case · 2026-11-30.**
 r1641 DEBT 收口。xpfpl Sub-task 3 合成 `EDA-Eval-DesignFlow-LvsNetMismatchDiag-001`(C/physical_verify, L1, judge=[L0,L1], k15)：LVS net-mismatch 诊断分析器，解析 lvs.report+layout.sp+source.cdl→结构化 JSON(version/port/net/instance counts + incorrect_nets + device_bulk_connections + root_cause_category/detail + fix_suggestion)。A=真实 trace 文件节选(test_3d/Buffer_top, PMOS bulk 接孤立 net 7 而非 vcc!, Nets 8vs7)——经 eda_flow MCP 从 .75 trace session 抓取并清洗行号前缀，保持原值。B(hidden)=不同根因 nmos_bulk_not_tied_to_vss(InvA NMOS bulk 接 net 9 而非 vss!, Calibre v2022.4_18.0≠A, net 5/4≠8/7)→反硬编码；B2=LVS CORRECT(空+other)。check.py 15 条 a-o。**自验全绿**：reference_submit.zip→15/15 PASS（含 test-field check 一致性）；5 negatives(empty_shell/print_expected/core_deleted/hardcoded_A/stub_no_extract)→全 FAIL；SKIP_RUN=1 配管通过(attachments copied+workdir leak 自检+C jsonl 691→692)；build_jsonl --shard C --check 通过。台账 mark xpfpl→case。DEBT 0。本轮 0 dedup（余 41 对 SAME_TRACE_SUBTASK 下轮可续）。
 > **轮(r1642) 交付轮 · 1 case (LvsNetMismatchDiag-001) · 2026-11-30.** r1641 DEBT 收口。xpfpl Sub-task 3 合成 LvsNetMismatchDiag-001(L1 k15)。A=真实 trace 文件节选(test_3d Buffer_top PMOS bulk net7≠vcc!)。B=nmos_bulk_not_tied_to_vss(InvA net9≠vss!,不同 version/counts)。B2=LVS CORRECT。15 条断言 a-o。自验全绿(ref 15/15 PASS + 5 neg 全 FAIL + SKIP_RUN 配管 + build check)。台账 mark xpfpl→case。DEBT 0。0 dedup。
 
@@ -129,7 +132,6 @@ r1641 DEBT 收口。xpfpl Sub-task 3 合成 `EDA-Eval-DesignFlow-LvsNetMismatchD
 
 > **轮(r1626) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1630）。**[摘要: 交付轮]
 
-
 > **轮(r1625) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1630）。**[摘要: 交付轮]
 > **轮(r1625) detail 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1641）。**[摘要见 archive]
 
@@ -153,7 +155,6 @@ r1641 DEBT 收口。xpfpl Sub-task 3 合成 `EDA-Eval-DesignFlow-LvsNetMismatchD
 > **轮(r1618) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1622）。**[摘要: §4.4 治理轮 · 4 case 缺 neg 补全 · 0 case]
 
 > **轮(r1621) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1622）。**[摘要: §4.4 治理轮 · 3 no-negdir case 补 neg + DEBT 审计纠偏 · 0 case]
-
 
 > **轮(r1619) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1622）。**[摘要: §4.4 全量审计纠偏 + 2 case 补 selftest · 0 case]
 
@@ -202,32 +203,11 @@ r1641 DEBT 收口。xpfpl Sub-task 3 合成 `EDA-Eval-DesignFlow-LvsNetMismatchD
 
 > **轮(r1594) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1599）。**[摘要: 交付轮 · EDA-Eval-DesignFlow-DrcDeckCodeDescAudit-001，原文见 archive]
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 > **轮(r1574) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（归档批次 r1575b，2026-11-29）。**[摘要: ...原文见 archive]
 
 > **轮(r1573) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（归档批次 r1575，2026-11-29）。**[摘要: ...原文见 archive]
 
 > **轮(r1572) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（归档批次 r1575，2026-11-29）。**[摘要: ...原文见 archive]
-
-
 
 > **轮(r1569) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（归档批次 r1571b，2026-11-29）。**[摘要: ...原文见 archive]
 
@@ -237,31 +217,7 @@ r1641 DEBT 收口。xpfpl Sub-task 3 合成 `EDA-Eval-DesignFlow-LvsNetMismatchD
 
 > **轮(r1566) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（归档批次 r1568，2026-11-29）。**[摘要: ...原文见 archive]
 
-
 > **轮(r1564) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（归档批次 r1567，2026-11-29）。**[摘要: ...原文见 archive]
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 > **轮(r1222–r1499) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（早期批次，76 轮指针合并）。**[各轮摘要见 archive]
 > **轮(r1221) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（归档批次 r1484，2026-11-28）。**[摘要见 archive]
