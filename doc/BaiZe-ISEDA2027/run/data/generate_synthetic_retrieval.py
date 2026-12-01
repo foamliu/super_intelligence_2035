@@ -2,9 +2,13 @@
 # -*- coding: utf-8 -*-
 """generate_synthetic_retrieval.py — D2 长上下文合成检索数据生成器。
 
-生成 3 类模板化合成检索数据（无需大模型），用于 D2 阶段的 needle-in-haystack
-训练：passkey / vartrack / aggregate。另外 2 类（multihop / nolima）需要大模型
-生成，本脚本留 stub 接口。
+生成 5 类模板化合成检索数据（无需大模型），用于 D2 阶段的 needle-in-haystack
+训练：passkey / vartrack / aggregate / multihop / nolima。
+- passkey: 在长文本中隐藏 passkey 并要求检索。
+- vartrack: 变量赋值链，需追踪多步计算。
+- aggregate: 统计长文本中某词出现次数。
+- multihop: 2-3 跳事实链，需连接散落的多条记录推理。
+- nolima: 语义检索（needle 与 question 词汇不同，测试非词面匹配）。
 
 输出格式：parquet（content 列），与 convert_d1_sft_to_parquet.py 一致。
 """
@@ -130,17 +134,79 @@ def gen_aggregate(target_tokens, rng, tok=None):
     parts.append(_pad_to(_filler_text(max(seg // 20, 5), rng), seg, tok, rng))
     return prefix + "\n\n".join(parts) + suffix
 
-# ── Stubs for LLM-based tasks ──
-def gen_multihop_stub(target_tokens, rng, tok=None):
-    prefix = "Multi-hop QA requires LLM generation. This is a placeholder.\n\n"
-    return prefix + _filler_text(target_tokens // 10, rng)
+# ── Multi-hop QA (template-based, no LLM needed) ──
+_MH_PROJECTS = ["Project Atlas","Project Phoenix","Project Helios","Project Orion",
+                "Project Quantum","Project Nebula","Project Vortex","Project Prism"]
+_MH_TEAMS = ["Team Alpha","Team Beta","Team Gamma","Team Delta","Team Epsilon",
+             "Team Zeta","Team Eta","Team Theta"]
+_MH_PEOPLE = ["Dr. Chen","Dr. Park","Dr. Singh","Dr. Rivera","Dr. Volkov",
+              "Dr. Tanaka","Dr. Muller","Dr. Costa"]
+_MH_LOCATIONS = ["Building 7","Building 12","Building 3","Tower A","Tower B",
+                 "Annex C","Wing D","Floor 9"]
 
-def gen_nolima_stub(target_tokens, rng, tok=None):
-    prefix = "NoLiMa-style retrieval requires LLM-generated semantic distractors. This is a placeholder.\n\n"
-    return prefix + _filler_text(target_tokens // 10, rng)
+def gen_multihop(target_tokens, rng, tok=None):
+    """2-3 hop chain: project->team->person->location, scattered in haystack."""
+    num_hops = rng.choice([2, 3])
+    project = rng.choice(_MH_PROJECTS)
+    team = rng.choice(_MH_TEAMS)
+    person = rng.choice(_MH_PEOPLE)
+    location = rng.choice(_MH_LOCATIONS)
+    facts = [f"{project} was assigned to {team}."]
+    if num_hops >= 2:
+        facts.append(f"{team} is led by {person}.")
+    if num_hops >= 3:
+        facts.append(f"{person}'s office is in {location}.")
+    prefix = ("You are given a long text containing several factual records. "
+              "Read carefully and answer the question that requires connecting multiple facts.\n\n")
+    if num_hops == 2:
+        suffix = f"\n\nQuestion: Who leads the team assigned to {project}?\nAnswer: {person}"
+    else:
+        suffix = f"\n\nQuestion: In which location is the office of the leader of the team assigned to {project}?\nAnswer: {location}"
+    hay_target = target_tokens - _est_tokens(prefix, tok) - _est_tokens(suffix, tok)
+    hay_target -= sum(_est_tokens(f, tok) for f in facts) + 200
+    if hay_target < 300: hay_target = 300
+    seg = hay_target // (len(facts) + 1)
+    parts = []
+    for f in facts:
+        parts.append(_pad_to(_filler_text(max(seg // 20, 5), rng), seg, tok, rng))
+        parts.append(f)
+    parts.append(_pad_to(_filler_text(max(seg // 20, 5), rng), seg, tok, rng))
+    return prefix + "\n\n".join(parts) + suffix
+
+# ── NoLiMa-style retrieval (semantic mismatch, no LLM needed) ──
+_NL_NEEDLES = [
+    ("The thermal regulation system operates at 47.3 degrees Celsius.",
+     "At what temperature does the heat management mechanism function?", "47.3 degrees Celsius"),
+    ("The data persistence layer was migrated to a distributed storage architecture on March 15th.",
+     "When was the information retention subsystem transitioned to a decentralized file framework?", "March 15th"),
+    ("The authentication gateway rejects approximately 12 percent of incoming requests due to expired credentials.",
+     "What proportion of access attempts are denied by the identity verification portal because of outdated login information?", "approximately 12 percent"),
+    ("The cargo vessel Auriga departed from Port Meridian at 06:42 local time.",
+     "At what local time did the freight ship Auriga leave the harbor known as Meridian?", "06:42"),
+    ("The quarterly revenue exceeded 8.4 million dollars, driven by enterprise subscription growth.",
+     "How much did the three-month income surpass, spurred by corporate recurring-plan expansion?", "8.4 million dollars"),
+    ("The atmospheric carbon concentration reached 421 parts per million in the latest measurement cycle.",
+     "What level did the airborne carbon dioxide density attain in the most recent assessment period?", "421 parts per million"),
+    ("The neural network achieved 94.2 percent accuracy on the held-out evaluation set after 50 epochs.",
+     "What precision did the deep learning model attain on the reserved test partition following 50 training rounds?", "94.2 percent"),
+    ("The irrigation pipeline sustained a flow rate of 320 liters per minute during peak demand.",
+     "How much liquid per minute did the watering conduit deliver at maximum utilization?", "320 liters per minute"),
+]
+
+def gen_nolima(target_tokens, rng, tok=None):
+    """Needle and question use different vocabulary — tests semantic retrieval."""
+    needle_text, question_text, answer = rng.choice(_NL_NEEDLES)
+    prefix = ("You are given a long document. Read it carefully and answer the question. "
+              "The answer may use different wording than what appears in the text.\n\n")
+    suffix = f"\n\nQuestion: {question_text}\nAnswer: {answer}"
+    hay_target = target_tokens - _est_tokens(prefix, tok) - _est_tokens(suffix, tok) - _est_tokens(needle_text, tok) - 20
+    if hay_target < 200: hay_target = 200
+    hay = _pad_to(_filler_text(max(hay_target // 20, 20), rng), hay_target, tok, rng)
+    pos = rng.uniform(0.1, 0.9)
+    return prefix + _insert_at(hay, needle_text, pos, rng) + suffix
 
 TASK_GEN = {"passkey": gen_passkey, "vartrack": gen_vartrack, "aggregate": gen_aggregate,
-            "multihop": gen_multihop_stub, "nolima": gen_nolima_stub}
+            "multihop": gen_multihop, "nolima": gen_nolima}
 
 def generate_batch(task, num_samples, target_tokens, seed, tok=None, batch_size=256):
     rng = random.Random(seed)
@@ -188,7 +254,7 @@ def main():
         except Exception as e:
             print(f"Tokenizer load failed: {e}, using char/4 estimate")
 
-    tasks = ["passkey","vartrack","aggregate"] if args.task == "all" else [args.task]
+    tasks = ["passkey","vartrack","aggregate","multihop","nolima"] if args.task == "all" else [args.task]
     print(f"Tasks: {tasks} | samples/task: {args.num_samples_per_task} | target_tokens: {args.target_tokens}")
 
     if args.dry_run:

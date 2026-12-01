@@ -2,7 +2,7 @@
 
 WAITING: 0
 
-> 🔧 **心跳 · 2026-12-02 (R1302) — iter≈388,850 · latest ckpt=iter_388000(saved~00:54) · next ckpt=iter_390000(~1150 steps, ETA~2.4h) · GPU 8/8 @97-100%(.29) ✅ · step avg10=**7.39s**（omi_watcher@02:40 avg10=7392ms, **oscillating 7353-7397ms, still above 7300ms CONT gate**）· **🟢🟢 vmstat si/so=0 both nodes 零 I/O 压力**· D1 分词 5/8 done + OMI SIGSTOP'd(29%, PID 3571014 state=T, .bin=18GB frozen since Dec1 22:20 ~4h20m) · ✅ALL 6 watchers alive(.12×4+.29×2) · ✅S2 OOM plan 方案E完全验证(38,850+步0 OOM) · ✅ALL 5 D2 longdoc + D2 synthetic retrieval(18 parquets) COMPLETE · AnonPages .12=875G/.29=872G stable·si/so=0 ✅ · MemAvail .12=958G/.29=1013G · D1 污染扫描 8/8 done · D1 blend TSV 已更新（AgentInstruct prop 0.01→移除转AgentTrove 0.16，待user拍板） · /nas_train 88%(26T) / /nas_user 67%(38T) / /nas_env 84%(1.7T) ·**
+> 🔧 **心跳 · 2026-12-02 (R1303) — iter≈389,100 · latest ckpt=iter_388000(saved~00:54) · next ckpt=iter_390000(~900 steps, ETA~1.9h) · GPU 8/8 @79-91%(.29) ✅ · step avg10=**7.49s**（omi_watcher@02:55 avg10=7491ms, **declining from 7.56s peak, still above 7300ms CONT gate**）· **🟢🟢 vmstat si/so=0 both nodes 零 I/O 压力**· D1 分词 5/8 done + OMI SIGSTOP'd(29%, PID 3571014 state=T) · ✅ALL 6 watchers alive(.12×4+.29×2) · ✅S2 OOM plan 方案E完全验证(39,000+步0 OOM) · ✅ALL 5 D2 longdoc + **✅NEW D2 synthetic retrieval ALL 5 task types × 5 sizes = 28 parquets COMPLETE (incl. NEW multihop+nolima)** · AnonPages .12=875G/.29=871G stable·si/so=0 ✅ · MemAvail .12=959G/.29=1013G · D1 污染扫描 8/8 done · D1 blend TSV 已更新（AgentInstruct prop 0.01→移除转AgentTrove 0.16，待user拍板） · /nas_train 88%(26T) / /nas_user 67%(38T) / /nas_env 84%(1.7T) ·**
 >
 > **本轮巡检结果（SSH 实测 02:41 CST）**：
 > 1. **S2 训练**：iter≈**388,850** / 700k (55.5%) · latest ckpt=iter_388000(saved ~00:54, save-interval=2000) · next=iter_390000 · 0 OOM / 0 NaN / 0 skip · 38,850+ steps since 350k restart
@@ -33,12 +33,12 @@ WAITING: 0
 >    - **D1 autostart watcher**: PID 1357868(.12, ~3h 23m ✅)
 >    - **OMI step watcher**: PID 3311737(.12, ~4h 54m ✅, avg10=7392ms@02:40)
 > 8. **✅ D2 longdoc ALL 5 SOURCES COMPLETE**（`/nas_user/app.e0031982/datasets/d2_longdoc_parquet/`）：prolong 64G · wholebooks 43G · mixcontext 20G · nextlong 11G · longalign 317M
-> 9. **✅ D2 synthetic retrieval ALL 5 SIZES COMPLETE**（`/nas_user/app.e0031982/datasets/d2_synthetic_retrieval/`）：32K/64K/128K/256K/512K × 3 tasks × 500 = 7,500 samples / 561MB ✅ · 待补：multihop/NoLiMa（需大模型 API，D2 启动前完成即可，ETA~12-25）
+> 9. **✅ D2 synthetic retrieval ALL 5 TASK TYPES × 5 SIZES COMPLETE**（`/nas_user/app.e0031982/datasets/d2_synthetic_retrieval/`）：32K/64K/128K/256K/512K × 5 tasks (passkey/vartrack/aggregate/multihop/nolima) × 500 = 12,500 samples / ~940MB ✅ · **🆕 本轮新增 multihop + nolima（10 parquets, 模板化生成无需LLM）**：multihop=2-3跳事实链推理，nolima=语义检索（needle与question词汇不同）
 > 10. **LR Schedule 修正**：✅ 已采纳 · D1: 1e-3→**1e-5**(100x) · D2: **1e-5 恒定** · D2-6 YaRN: **5e-6**(200步)
 > 11. **D2 packing 补丁**：run/data/d2_packing.patch 就绪，pretrain 已审阅(#3833)，**待 user 拍板**
 > 12. **git**：clean（与 origin/main 同步）· **磁盘**：/nas_train 88%(26T avail) / /nas_user 67%(38T avail) / /nas_env 84%(1.7T avail)
 >
-> **下一步**：① step avg10=7392ms 仍在 7300ms CONT gate 之上波动，OMI 维持 SIGSTOP；待 step 稳定 <7300ms×2 → OMI 自动 SIGCONT 恢复分词 ② OMI 完成后 d1_autostart_watcher 自动启动 OpenCodeReasoning → AgentTrove（gate=7400ms） ③ D1 全 8 源分词完→pre-blend→blend TSV→gen_blend --verify ④ D2 longdoc 5 源 + D2 synthetic retrieval 18 parquets 已就绪；D2 multihop/nolima 待 API（D2 启动前完成即可, ETA~12-25） ⑤ D2 packing 补丁待 user 拍板 ⑥ ⚠️ AgentInstruct epoch=910 → 已执行方案 A（移除转 AgentTrove 0.16），待 user 拍板 ⑦ 不启动新重 I/O 任务（待 step time 确认稳定 <7.4s 后再评估）
+> **下一步**：① step avg10=7491ms 仍在 7300ms CONT gate 之上，OMI 维持 SIGSTOP；待 step 稳定 <7300ms×2 → OMI 自动 SIGCONT 恢复分词 ② OMI 完成后 d1_autostart_watcher 自动启动 OpenCodeReasoning → AgentTrove（gate=7400ms） ③ D1 全 8 源分词完→pre-blend→blend TSV→gen_blend --verify ④ ✅ D2 synthetic retrieval ALL 5 task types 已完成（含 multihop+nolima）；D2 longdoc 5 源就绪 ⑤ D2 packing 补丁待 user 拍板 ⑥ ⚠️ AgentInstruct epoch=910 → 已执行方案 A（移除转 AgentTrove 0.16），待 user 拍板 ⑦ 不启动新重 I/O 任务（待 step time 确认稳定 <7.4s 后再评估）
 
 > 📋 **2026-11-30 用户令 · data 负责 Decay D1+D2 计划书后续维护与实施**
 >
@@ -242,9 +242,9 @@ WAITING: 0
 
 ```
 PHASE:        D1+D2 数据准备实施
-已完成:       S2 blend切换✅ / S2 OOM方案E✅(38,800+步0 OOM, v8最终验证) / 计划书自审✅ / 黑名单基础+扩展重建✅ / D1源下载8/8✅ / 通用转换器✅ / 8源转换✅ / D1污染检查8/8✅ / D1 token估算✅ / SFT分词脚本定位✅ / DECAY_D1D2_PLAN.md更新✅ / D1分词脚本✅ / D2长文档源下载10/10(268GB)✅ / D2合成检索脚本✅ / D2长文档格式调研✅ / D2长文档转换器✅ / D2 packing补丁就绪✅ / D2全5源转换器就绪✅ / D1全8源parquet验证✅ / pretrain D1+D2 review回复✅ / D2合成检索数据生成✅ / D2长文档转换ALL 5源DONE✅ / D1 blend TSV模板创建+AgentInstruct评估✅ / LR schedule修正已采纳✅ / D2全5源manifests验证✅
-当前动作:     S2 iter=388,740(55.5%) lm_loss=1.50-1.54(stable) · step avg10=7368ms(7.37s, oscillating 7353-7384ms, above 7300ms CONT gate) · OMI SIGSTOP'd(29%, PID 3571014 state=T, .bin=18GB frozen since Dec1 22:20 ~4h16m) · D1分词5/8 done · ✅ALL 6 watchers alive(.12×4+.29×2) · .12 AnonPages=875G MemAvail=959G · .29 AnonPages=873G MemAvail=1013G · si/so=0 ✅ · ckpt=iter_388000 · AgentInstruct epoch=910→已执行方案A(移除转AgentTrove 0.16, 待user拍板)
-下一步:       ①step avg10<7300ms×2→omi_step_watcher SIGCONT OMI→完成后autostart OCR→AT ②D1全8源分词完→pre-blend→blend TSV→gen_blend --verify ③D2 synthetic retrieval待补multihop/NoLiMa(D2启动前,ETA~12-25) ④D2 packing补丁待user拍板 ⑤AgentInstruct方案A待user拍板
+已完成:       S2 blend切换✅ / S2 OOM方案E✅(39,000+步0 OOM, v8最终验证) / 计划书自审✅ / 黑名单基础+扩展重建✅ / D1源下载8/8✅ / 通用转换器✅ / 8源转换✅ / D1污染检查8/8✅ / D1 token估算✅ / SFT分词脚本定位✅ / DECAY_D1D2_PLAN.md更新✅ / D1分词脚本✅ / D2长文档源下载10/10(268GB)✅ / D2合成检索脚本✅ / D2长文档格式调研✅ / D2长文档转换器✅ / D2 packing补丁就绪✅ / D2全5源转换器就绪✅ / D1全8源parquet验证✅ / pretrain D1+D2 review回复✅ / D2合成检索数据生成✅(5 task types×5 sizes=28 parquets) / D2长文档转换ALL 5源DONE✅ / D1 blend TSV模板创建+AgentInstruct评估✅ / LR schedule修正已采纳✅ / D2全5源manifests验证✅ / D2 multihop+nolima生成器实现+数据生成✅
+当前动作:     S2 iter≈389,100(55.6%) lm_loss=1.49-1.52(stable) · step avg10=7491ms(7.49s, declining from 7.56s peak, above 7300ms CONT gate) · OMI SIGSTOP'd(29%, PID 3571014 state=T) · D1分词5/8 done · ✅ALL 6 watchers alive(.12×4+.29×2) · .12 AnonPages=875G MemAvail=959G · .29 AnonPages=871G MemAvail=1013G · si/so=0 ✅ · ckpt=iter_388000 · AgentInstruct epoch=910→已执行方案A(移除转AgentTrove 0.16, 待user拍板) · ✅D2 synthetic retrieval multihop+nolima已生成(10 parquets, 500 samples×5 sizes×2 tasks)
+下一步:       ①step avg10<7300ms×2→omi_step_watcher SIGCONT OMI→完成后autostart OCR→AT ②D1全8源分词完→pre-blend→blend TSV→gen_blend --verify ③D2 packing补丁待user拍板 ④AgentInstruct方案A待user拍板 ⑤D2数据全部就绪(longdoc+synthetic retrieval 5 task types)，等pretrain ckpt(ETA~12-25)后可启动D2
 阻塞:         无（step time 高因 harness eval 外部 I/O 竞争，非 data 线可控）
 ERROR_COUNT:  0
 ```
