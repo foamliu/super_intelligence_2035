@@ -2,20 +2,21 @@
 
 WAITING: 0
 
-> 🔧 **心跳 · 2026-12-02 (R1284) — iter≈387,570 · latest ckpt=iter_0386000 · next ckpt=iter_388000(~430 steps, ETA~55min) · GPU 8/8 @79-93% ✅ · step avg10=**7.41s ⚠️**(omi_watcher: 7425→7407→7439→7428→7405ms; docker **反弹至 8 个 astropy eval 容器**(harness SWE-bench); 仍>7300ms CONT gate 故 OMI 维持 SIGSTOP) · D1 分词 5/8 done + OMI SIGSTOP'd(29%, 12.2M docs/4.43B tok, .bin=19GB frozen since 22:20) · ✅6 watchers alive · ✅S2 OOM plan 验收通过(37,600+步0 OOM) · ✅ALL 5 D2 longdoc parquet + D2 synthetic retrieval 7500 samples COMPLETE · AnonPages .29=871G/.12=875G stable·si/so=0 ✅ · cache_drop interval=1800s(生效中) · D1 污染扫描 8/8 done · D1 blend TSV 回填5源 ✅ ·**
+> 🔧 **心跳 · 2026-12-02 (R1285) — iter=387,705 · latest ckpt=iter_0386000 · next ckpt=iter_388000(~295 steps, ETA~36min) · GPU 8/8 @97-100% ✅ · step avg10=**7.43s ⚠️**(omi_watcher: 7434ms@00:15; .29 log last3: 7335/7365/7593ms; docker I/O竞争持续; >7300ms CONT gate 故 OMI 维持 SIGSTOP) · D1 分词 5/8 done + OMI SIGSTOP'd(29%, frozen since 22:20) · ✅6 watchers alive · ✅S2 OOM plan 验收通过(37,700+步0 OOM) · ✅ALL 5 D2 longdoc + D2 synthetic retrieval COMPLETE · AnonPages .29=872G/.12=876G stable·si/so=0 ✅ · cache_drop interval=1800s(生效中) · D1 污染扫描 8/8 done · D1 blend TSV 回填5源 ✅ ·**
 >
-> **本轮巡检结果（SSH 实测 00:09 CST）**：
-> 1. **S2 训练**：iter≈**387,570** / 700k (55.4%) · latest ckpt=iter_0386000(saved 20:44) · next=iter_388000(~430 steps, ETA~55min) · 0 OOM / 0 NaN / 0 skip · 37,570 steps since 350k restart
->    - GPU 8/8 @79-93% (.29) · ~74GB/81GB ✅
->    - **S2 OOM plan 验收已通过**：方案 E (nw=2+no_mmap) 持续运行 37,600+ 步 0 OOM ✅
-> 2. **step time（omi_step_watcher @ .12, 00:05）**：
->    - avg10 trend (ms): 7425→7407→7439→7428→7405 — **窄幅振荡**（7405-7439ms 区间）
->    - avg10 = **7405ms = 7.41s** ⚠️ (仍 >7300ms CONT gate)
->    - omi_step_watcher log @00:05: avg10=7405ms, OMI_state=T, low_count=0 → 维持 SIGSTOP ✅
->    - **docker 容器反弹至 8 个**（astropy eval ×8, harness SWE-bench 评测启动新批次）— I/O 竞争回升。上一轮仅 2 个(sympy/sphinx)时 step 也未降到 7300ms 以下，现 8 个容器更难突破 CONT gate。
-> 3. **内存（live /proc/meminfo 00:09）**：
->    - **.12**：AnonPages=**875GB**（stable）· MemAvail=**956GB** · Cached=**633GB** · SwapFree=6.7GB/8GB · si/so=**0** ✅
->    - **.29**：AnonPages=**871GB** ✅（stable）· MemAvail=**1015GB** ✅ · SwapFree≈508B(残留,无活跃换页) · si=**0** ✅
+> **本轮巡检结果（SSH 实测 00:17 CST）**：
+> 1. **S2 训练**：iter=**387,705** / 700k (55.4%) · latest ckpt=iter_0386000(saved Dec1 20:44) · next=iter_388000(~295 steps, ETA~36min) · 0 OOM / 0 NaN / 0 skip · 37,705 steps since 350k restart
+>    - GPU 8/8 @97-100% (.12) · ~74GB/81GB ✅
+>    - **S2 OOM plan 验收已通过**：方案 E (nw=2+no_mmap) 持续运行 37,700+ 步 0 OOM ✅
+> 2. **step time（omi_step_watcher @ .12, 00:15）**：
+>    - avg10 trend (ms): 7425→7407→7439→7428→7405→7442→7451→7471→7435→7434 — **窄幅振荡**（7405-7471ms 区间）
+>    - avg10 = **7434ms = 7.43s** ⚠️ (仍 >7300ms CONT gate)
+>    - omi_step_watcher log @00:15: avg10=7434ms, OMI_state=T, low_count=0 → 维持 SIGSTOP ✅
+>    - .29 worker log last3 step times: 7335ms / 7365ms / 7593ms (last spike likely docker I/O)
+>    - **docker I/O 竞争持续**：harness SWE-bench eval 批次仍在运行，step time 窄幅振荡 7.40-7.47s 难突破 7300ms CONT gate。
+> 3. **内存（live /proc/meminfo 00:17）**：
+>    - **.12**：AnonPages=**876GB**（stable）· MemAvail=**957GB** · Cached=**634GB** · SwapFree=6.7GB/8GB · si/so=**0** ✅
+>    - **.29**：AnonPages=**872GB** ✅（stable）· MemAvail=**1015GB** ✅ · SwapFree≈508B(残留,无活跃换页) · si=**0** ✅
 >    - **结论**：训练内存双节点稳定无OOM风险 ✅（headroom >950GB per node）
 > 4. **D1 污染扫描**：✅ **8/8 源全量扫描+过滤完成**（2026-12-01 09:35）— 结果不变
 > 5. **D1 分词**：⏳ **5/8 done + OMI SIGSTOP'd**（OMI 29.0% done: 12.2M/42.1M docs, 4.43B tokens, .bin=19GB frozen since 22:20）
@@ -26,17 +27,17 @@ WAITING: 0
 >    - **D1 autostart watcher**(PID 1357868, .12, gate=7400ms)：当 OMI done 且 step<7400ms 时自动启动 OpenCodeReasoning → AgentTrove
 > 6. **D1 blend TSV 回填**：✅ `blend_d1_template.tsv` 已回填 5 源 — 待回填：OMI(分词中) · OpenCodeReasoning(未开始) · AgentTrove(未开始) · agent2609/sft2605(pre-blend 未建)
 > 7. **Watchers 存活** ✅（6 个）：
->    - s2_mem_monitor: .12 PID 2529386(~3d 3h) / .29 PID 957146(~3d 3h)
->    - cache_drop: .12 PID 4193687(interval=1800s, last drop 00:05) / .29 PID 2441552(interval=1800s)
+>    - s2_mem_monitor: .12 PID 2529386(~3d 4h) / .29 PID 957146(~3d 4h)
+>    - cache_drop: .12 PID 4193687(interval=1800s, last drop ~00:05) / .29 PID 2441552(interval=1800s)
 >    - **D1 autostart watcher**: PID 1357868(.12, gate=7400ms)
->    - **OMI step watcher**: PID 3311737(.12, CONT=7300/STOP=7400, ~2.3h)
+>    - **OMI step watcher**: PID 3311737(.12, CONT=7300/STOP=7400, ~2.5h)
 > 8. **✅ D2 longdoc ALL 5 SOURCES COMPLETE**（`/nas_user/app.e0031982/datasets/d2_longdoc_parquet/`）：prolong 64G · wholebooks 43G · mixcontext 20G · nextlong 11G · longalign 317M
 > 9. **✅ D2 synthetic retrieval ALL 5 SIZES COMPLETE**（`/nas_user/app.e0031982/datasets/d2_synthetic_retrieval/`）：32K/64K/128K/256K/512K × 3 tasks × 500 = 7,500 samples / 561MB ✅ · 待补：multihop/NoLiMa（需大模型 API，D2 启动前完成即可，ETA~12-25）
 > 10. **LR Schedule 修正**：✅ 已采纳 · D1: 1e-3→**1e-5**(100x) · D2: **1e-5 恒定** · D2-6 YaRN: **5e-6**(200步)
 > 11. **D2 packing 补丁**：run/data/d2_packing.patch 就绪，pretrain 已审阅(#3833)，**待 user 拍板**
 > 12. **git**：up-to-date · **磁盘**：/nas_train 88%(26T avail) / /nas_user 67%(38T avail)
 >
-> **下一步**：① omi_step_watcher 持续监控；docker 反弹至 8 个 astropy 容器(harness eval)，step time 窄幅振荡 7.40-7.44s 难突破 7300ms CONT gate；待 harness eval 批次结束后 I/O 减弱可能解锁 ② OMI 完成后 d1_autostart_watcher 自动启动 OpenCodeReasoning → AgentTrove（gate=7400ms）③ D1 全 8 源分词完→pre-blend→blend TSV→gen_blend --verify ④ D2 longdoc 5 源 + D2 synthetic retrieval 7,500 samples 已就绪；D2 multihop/nolima 待 API ⑤ D2 packing 补丁待 user 拍板 ⑥ 不启动新重 I/O 任务（step time avg10 仍 7.41s + docker 8 容器竞争）
+> **下一步**：① omi_step_watcher 持续监控；step time 窄幅振荡 7.40-7.47s 难突破 7300ms CONT gate；待 harness eval 批次结束后 I/O 减弱可能解锁 ② OMI 完成后 d1_autostart_watcher 自动启动 OpenCodeReasoning → AgentTrove（gate=7400ms）③ D1 全 8 源分词完→pre-blend→blend TSV→gen_blend --verify ④ D2 longdoc 5 源 + D2 synthetic retrieval 7,500 samples 已就绪；D2 multihop/nolima 待 API ⑤ D2 packing 补丁待 user 拍板 ⑥ 不启动新重 I/O 任务（step time avg10 仍 7.43s + docker I/O 竞争）
 
 > 📋 **2026-11-30 用户令 · data 负责 Decay D1+D2 计划书后续维护与实施**
 >
