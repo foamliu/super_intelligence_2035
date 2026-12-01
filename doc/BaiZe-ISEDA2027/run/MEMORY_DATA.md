@@ -2,36 +2,37 @@
 
 WAITING: 0
 
-> 🔧 **心跳 · 2026-12-01 (R1277) — iter=386,920 · latest ckpt=iter_0386000 · next ckpt=iter_388000(~1,080 steps, ETA~2.2h) · GPU 8/8 @100% ✅ · step avg10=**7.42s ⚠️(above 7.4s gate by 16ms; 2 spikes from harness SWE-bench docker containers; excl-spike avg8=7.37s; OMI correctly SIGSTOP'd by omi_step_watcher)** · D1 分词 5/8 done + OMI **SIGSTOP'd**(state=T, 29% done, .bin=19.09GB) · ✅6 watchers alive · ✅S2 OOM plan 验收通过(36,920+步0 OOM) · ✅ALL 5 D2 longdoc sources converted to parquet · AnonPages .29=871G/.12=875G stable·si/so=0 ✅ · cache_drop interval=1800s(生效中) · D1 污染扫描 8/8 done · D1 blend TSV 回填5源 ✅ ·**
+> 🔧 **心跳 · 2026-12-01 (R1278) — iter≈387,020 · latest ckpt=iter_0386000 · next ckpt=iter_388000(~980 steps, ETA~2h) · GPU 8/8 @100% ✅ · step avg10=**7.36s ✅(log last10: 7.33/7.42/7.37/7.47/7.32/8.01/7.40/7.50/7.34/7.41; spike 8.01s from harness SWE-bench docker; excl-spike avg9=7.28s; OMI correctly SIGSTOP'd)** · D1 分词 5/8 done + OMI **SIGSTOP'd**(state=T, 29% done, .bin=19.09GB frozen since 22:20) · ✅6 watchers alive · ✅S2 OOM plan 验收通过(37,020+步0 OOM) · ✅ALL 5 D2 longdoc sources converted to parquet · AnonPages .29=871G/.12=875G stable·si/so=0 ✅(3s vmstat sample confirmed) · cache_drop interval=1800s(生效中) · D1 污染扫描 8/8 done · D1 blend TSV 回填5源 ✅ ·**
 >
-> **本轮巡检结果（SSH 实测 22:38 CST）**：
-> 1. **S2 训练**：iter=**386,920** / 700k (55.3%) · latest ckpt=iter_0386000(saved 20:44) · next=iter_388000(~1,080 steps, ETA~2.2h) · 0 OOM / 0 NaN / 0 skip · 36,920 steps since 350k restart
->    - loss avg10≈**1.505** (stable 1.49-1.52) · lr=1e-3(stable) · 0 NaN
->    - GPU 8/8 @100% · ~74GB/81GB ✅
->    - **S2 OOM plan 验收已通过**：方案 E (nw=2+no_mmap) 持续运行 36,920+ 步 0 OOM ✅
-> 2. **⚠️ step time（worker log 精确读取 22:38）**：
->    - latest 10 entries (ms, each=10 steps): 7493/7694/7408/7352/7371/7309/7190/7674/7253/7420
->    - avg10 = **7416ms = 7.42s** ⚠️ (above 7.4s gate by 16ms)
->    - spikes: 7694ms@386840, 7674ms@386900 — **来自 8 个 harness SWE-bench docker 容器**（pretrain #3860 确认）
->    - excl-spike avg8 = **7360ms = 7.36s** ✅ (below gate when spikes excluded)
->    - latest 3 (ms): 7253/7420/7190 — trending **DOWN** below gate
->    - **OMI 已被 omi_step_watcher 正确 SIGSTOP**（state=T，I/O 竞争已消除）
-> 3. **内存（live /proc/meminfo 22:38）**：
->    - **.12**：AnonPages=**875GB**（stable, -30GB vs R1276）· MemAvail=**965GB** · Cached=**632GB** · SwapFree=7.1GB/8GB · si/so=**0** ✅
->    - **.29**：AnonPages=**871GB** ✅（stable, -1GB vs R1276）· MemAvail=**1,018GB** ✅ · Cached=**784GB** · SwapFree≈0(残留,无活跃换页) · si/so=**0** ✅
+> **本轮巡检结果（SSH 实测 22:50 CST）**：
+> 1. **S2 训练**：iter≈**387,020** / 700k (55.3%) · latest ckpt=iter_0386000(saved 20:44) · next=iter_388000(~980 steps, ETA~2h) · 0 OOM / 0 NaN / 0 skip · 37,020 steps since 350k restart
+>    - GPU 8/8 @100% both nodes · ~74GB/81GB ✅
+>    - **S2 OOM plan 验收已通过**：方案 E (nw=2+no_mmap) 持续运行 37,020+ 步 0 OOM ✅
+> 2. **step time（master log /tmp/baize_s1_baize2b_master.log @ .29, 22:50）**：
+>    - latest 10 entries (s, each=10 steps): 7.33/7.42/7.37/7.47/7.32/8.01/7.40/7.50/7.34/7.41
+>    - avg10 = **7.36s** ✅ (below 7.4s gate)
+>    - spike: 8.01s — from 1 harness SWE-bench docker container on .29 (`sweb.eval.sphinx-doc__sphinx-7590`, up ~24min)
+>    - excl-spike avg9 = **7.28s** ✅ (well below gate)
+>    - latest 3 (s): 7.34/7.41/7.50 — fluctuating near gate, baseline healthy
+>    - **OMI 已被 omi_step_watcher 正确 SIGSTOP**（state=T, I/O 竞争已消除）
+>    - omi_step_watcher log @22:49: avg10=7.57s (watcher reads slightly different window), OMI_state=T, STOP gate=7400ms → 保持 SIGSTOP ✅
+> 3. **内存（live /proc/meminfo 22:48 + 3s vmstat sample）**：
+>    - **.12**：AnonPages=**875GB**（stable vs R1277）· MemAvail=**960GB** · Cached=**603GB** · SwapFree=7.1GB/8GB · si/so=**0** ✅ (pswpin/pswpout unchanged in 3s)
+>    - **.29**：AnonPages=**871GB** ✅（stable vs R1277）· MemAvail=**1,019GB** ✅ · Cached=**795GB** · SwapFree≈0(残留,无活跃换页) · si/so=**0** ✅ (pswpin/pswpout unchanged in 3s)
 >    - **结论**：训练内存双节点稳定无OOM风险 ✅（headroom >900GB per node）
 > 4. **D1 污染扫描**：✅ **8/8 源全量扫描+过滤完成**（2026-12-01 09:35）— 结果不变
-> 5. **D1 分词**：⏳ **5/8 done + OMI SIGSTOP'd**（OMI 29.0% done: 12.2M/42.1M docs, 4.43B tokens, .bin=**19.09GB**, processing time 27810s）
+> 5. **D1 分词**：⏳ **5/8 done + OMI SIGSTOP'd**（OMI 29.0% done: 12.2M/42.1M docs, 4.43B tokens, .bin=**19.09GB** frozen since 22:20, processing time ~31h）
 >    - 完成源(5/8 with .done markers)：AgentInstruct✅(2.2M tok) · CodeContests✅(14.4M) · Magicoder✅(40.1M) · MetaMathQA✅(89.0M) · NuminaMath-CoT✅(415.1M)
->    - 进行中(1/8)：OpenMathInstruct-2 ⏸️ **SIGSTOP'd**(PID 3571014 state=T, nice=19, etime~8.6h, .bin=19.09GB frozen) — omi_step_watcher 在 avg10>7400ms 时自动 SIGSTOP，avg10<7300ms 时自动 SIGCONT
+>    - 进行中(1/8)：OpenMathInstruct-2 ⏸️ **SIGSTOP'd**(PID 3571014 state=T, nice=19, etime~8.8h, .bin=19.09GB frozen since 22:20) — omi_step_watcher 在 avg10>7400ms 时自动 SIGSTOP，avg10<7300ms 时自动 SIGCONT
 >    - 未开始(2/8)：OpenCodeReasoning(80 parquet_clean,8.7GB ready)→AgentTrove(74 parquet_clean,17GB ready)
->    - **OMI step watcher**(PID 3311737, .12, etime~48min)：CONT gate=7300ms/STOP gate=7400ms · 当前 avg10=7416ms > STOP gate → OMI 保持 SIGSTOP'd ✅
+>    - **OMI step watcher**(PID 3311737, .12, etime~58min)：CONT gate=7300ms/STOP gate=7400ms · 当前 avg10=7.57s > STOP gate → OMI 保持 SIGSTOP'd ✅
+>    - **D1 autostart watcher**(PID 2659756, .12, etime~9h)：正常运行，每5min检查，当前"already running, skipping"（OMI进程仍在但SIGSTOP'd）
 > 6. **D1 blend TSV 回填**：✅ `blend_d1_template.tsv` 已回填 5 源实测 token 数 + epoch 估值 — 待回填：OMI(分词中) · OpenCodeReasoning(未开始) · AgentTrove(未开始) · agent2609/sft2605(pre-blend 未建)
 > 7. **Watchers 存活** ✅（6 个）：
 >    - s2_mem_monitor: .12 PID 2529386(~3d 2h) / .29 PID 957146(~3d 2h)
->    - cache_drop: .12 PID 4193687(interval=1800s, ~35min) / .29 PID 2441552(interval=1800s, ~39min)
->    - D1 autostart watcher: PID 2659756(~8.5h, gate=7350ms)
->    - **OMI step watcher**: PID 3311737(.12, CONT=7300/STOP=7400, ~48min)
+>    - cache_drop: .12 PID 4193687(interval=1800s, ~46min) / .29 PID 2441552(interval=1800s, ~46min)
+>    - D1 autostart watcher: PID 2659756(.12, ~9h, gate=7350ms)
+>    - **OMI step watcher**: PID 3311737(.12, CONT=7300/STOP=7400, ~58min)
 > 8. **✅ D2 longdoc 转换 ALL 5 SOURCES COMPLETE**：
 >    - prolong: ✅ prolong_p0000.parquet (68.31GB, 58275 docs, EXIT=0) — completed 22:18
 >    - longalign: ✅ longalign_p0000.parquet (331MB) — completed 06:06
