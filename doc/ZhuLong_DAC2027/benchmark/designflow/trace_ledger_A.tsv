@@ -1028,4 +1028,4 @@ gfd5i	max7c	hfeg0pkn004	10	verification	case	SimReportDiff-001	2026-12-01 16:59
 1795508907764_1z9z3.messages.json	jason17w	hfeg0pbn09	11	eda_other	case	EDA-Eval-DesignFlow-UvdInstallDiscoverAudit-001	2026-12-01 23:41	
 1795052037676_iv1b2.messages.json	wellesc	hfeg0plg17	260	verification	case	EDA-Eval-DesignFlow-TbDelayExprAudit-001	2026-12-02 00:13	
 1795574014371_v56yt	leib	hfeg0pkn002	108	verification	case	EDA-Eval-DesignFlow-XrunLogDiagAudit-001	2026-12-02 01:14	
-1793182437777_5jjlv.messages.json	wellesc	hfeg0pkn004	259	verification	claimed		2026-12-02 01:15	
+1793182437777_5jjlv.messages.json	wellesc	hfeg0pkn004	259	verification	case	EDA-Eval-DesignFlow-VlgPrimNamedPortAudit-001	2026-12-02 01:29	
