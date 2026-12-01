@@ -14,8 +14,8 @@
 > | # | 模型 | HuggingFace ID | 参数 | License | 选它的理由 |
 > |:--|:--|:--|:--|:--|:--|
 > | 1 | Phi-4-mini-instruct | `microsoft/Phi-4-mini-instruct` | 3.8B | MIT | 推理链最强；工具调用失败会自动分析错误重试（小模型罕见）；BFCL v4 低-中 80s；Local Agent Bench #1 |
-> | 2 | Qwen3-4B-Instruct | `Qwen/Qwen3-4B-Instruct` | 4B | Apache 2.0 | BFCL v4 sub-7B 榜首，并行函数调用最强；与 A1(Qwen3.5-2B) 同家族可对比 |
-> | 3 | granite-4.1-3b-instruct | `ibm-granite/granite-4.1-3b-instruct` | 3.4B | Apache 2.0 | IBM 企业级 tool calling，schema 遵循好；RunMyLLM agents shortlist |
+> | 2 | Qwen3-4B-Instruct-2507 | `Qwen/Qwen3-4B-Instruct-2507` | 4B | Apache 2.0 | BFCL v3 sub-7B 榜首，并行函数调用最强；与 A1(Qwen3.5-2B) 同家族可对比 |
+> | 3 | granite-4.1-3b | `ibm-granite/granite-4.1-3b` | 3.4B | Apache 2.0 | IBM 企业级 tool calling，schema 遵循好；RunMyLLM agents shortlist |
 > | 4 | LFM2-1.2B | `LiquidAI/LFM2-1.2B` | 1.2B | 待确认 | 状态空间混合架构；Local Agent Bench #1（与 Phi-4-mini 并列），延迟最低 |
 >
 > **执行步骤**：
