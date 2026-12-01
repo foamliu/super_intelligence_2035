@@ -1908,3 +1908,4 @@ y4kgh	zjqiao	hfeahpc505	88	spice_sim	parked	EDA-Eval-DesignFlow-CrcAlertFixGen-0
 1795671194215_gx0jr	jinhaoli	hfeg0plg17	53	spice_sim	parked		2026-12-01 19:01	bashrc source hang env-config debug
 1795426138627_0iby5	tongni	hfeg0plg65	20	spice_sim	parked		2026-12-01 19:01	sim-sp-gen R1-R6 run+copy report, cluster saturated+flow-driving
 1795777329182_nplry	alan17z	hfhds201	7	spice_sim	parked		2026-12-01 19:01	ibis-extract ZQ corner only 8msgs too short, 8zxe6 already covers alan17z ibis
+1795506549912_ggc02	shanliny	hfeg0plg107	149	characterization	case	EDA-Eval-DesignFlow-SramNameParamsCalcProduce-001	2026-12-01 20:05	
