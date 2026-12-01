@@ -228,10 +228,134 @@ GT: 2 (int, tol=0)
 <tr><td><code>vision/waveform_vqa_bench/baseline_qwen35_2b_3run_pertask.json</code></td><td>逐题通过率</td></tr>
 </table>
 
-<h2>§3 下一步（阶段 3）</h2>
+<h2>§3 SFT P0：大规模合成数据 + CoT 推理（阶段 3 · P0）</h2>
+
+<h3>3.1 训练配置</h3>
+<table>
+<tr><th>项</th><th>值</th></tr>
+<tr><td>基模</td><td>Qwen3.5-2B（同基线）</td></tr>
+<tr><td>微调方式</td><td>LoRA（rank=16, alpha=32）</td></tr>
+<tr><td>训练数据</td><td><strong>5003 条</strong>合成 CoT 样本（seeds 999-1003，与评测集 seed=42 隔离）</td></tr>
+<tr><td>CoT 模板</td><td>18 技能各有推理模板（如 cycle_count: "数完整周期 = 上升沿+下降沿回到起点"）</td></tr>
+<tr><td>Epochs</td><td>2</td></tr>
+<tr><td>学习率</td><td>1e-4</td></tr>
+<tr><td>总步数</td><td>10006</td></tr>
+<tr><td>最终 loss（avg10）</td><td>0.0078</td></tr>
+<tr><td>训练时间</td><td>2335s（≈39 min，GPU 6）</td></tr>
+<tr><td>训练脚本</td><td><code>vision/waveform_vqa_bench/stage3_p0_sft.py</code></td></tr>
+</table>
+
+<h3>3.2 评测配置</h3>
+<table>
+<tr><th>项</th><th>值</th></tr>
+<tr><td>评测集</td><td>同一 120 题（seed=42）</td></tr>
+<tr><td>判分</td><td>同一 <code>check.py</code>（确定性规则判分）</td></tr>
+<tr><td>运行次数</td><td>3 run（seed=43/44/45，顺序随机化，贪婪解码 temperature=0.0）</td></tr>
+<tr><td>cheat_rate</td><td><strong>0.0</strong>（训练 seeds 999-1003 ≠ 评测 seed 42）</td></tr>
+</table>
+
+<h3>3.3 总体结果</h3>
+<table>
+<tr><th>指标</th><th>基线（Qwen3.5-2B）</th><th>SFT P0（+LoRA）</th><th>变化</th></tr>
+<tr><td>Run 1</td><td>10.00%（12/120）</td><td>59.17%（71/120）</td><td>+49.17pp</td></tr>
+<tr><td>Run 2</td><td>6.67%（8/120）</td><td>76.67%（92/120）</td><td>+70.00pp</td></tr>
+<tr><td>Run 3</td><td>6.67%（8/120）</td><td>59.17%（71/120）</td><td>+52.50pp</td></tr>
+<tr><td><strong>Mean ± Std</strong></td><td><strong>7.78% ± 1.92%</strong></td><td><strong>65.00% ± 10.10%</strong></td><td class="pass"><strong>+57.22pp</strong></td></tr>
+<tr><td>cheat_rate</td><td class="pass">0.0%</td><td class="pass">0.0%</td><td>—</td></tr>
+</table>
+
+<h3>3.4 配对检验（McNemar）</h3>
+<table>
+<tr><th>指标</th><th>值</th><th>说明</th></tr>
+<tr><td>b（基线✓ → SFT✗）</td><td>6</td><td>退步题数</td></tr>
+<tr><td>c（基线✗ → SFT✓）</td><td>82</td><td>进步题数</td></tr>
+<tr><td>both_pass</td><td>0</td><td>两阶段均对</td></tr>
+<tr><td>both_fail</td><td>25</td><td>两阶段均错（最难题）</td></tr>
+<tr><td><strong>McNemar p</strong></td><td class="pass"><strong>3.77×10⁻¹⁸</strong></td><td>极显著（p ≪ 0.001）</td></tr>
+<tr><td>判据</td><td class="pass"><strong>显著提升</strong></td><td>p < 0.05 ✓</td></tr>
+</table>
+<p>方法：3 run 多数投票（pass_rate ≥ 0.5 视为通过），精确二项检验。</p>
+
+<h3>3.5 分级别结果对比</h3>
+<table>
+<tr><th>级别</th><th>基线 acc</th><th>SFT P0 acc</th><th>变化</th></tr>
+<tr><td>L1 识别</td><td>2.56%</td><td>64.10%</td><td class="pass">+61.54pp</td></tr>
+<tr><td>L2 测量</td><td>17.89%</td><td>51.22%</td><td class="pass">+33.33pp</td></tr>
+<tr><td>L3 推理</td><td>2.50%</td><td>62.50%</td><td class="pass">+60.00pp</td></tr>
+</table>
+
+<h3>3.6 分技能结果对比</h3>
+<table>
+<tr><th>技能</th><th>级别</th><th>基线 acc</th><th>SFT acc</th><th>变化</th></tr>
+<tr><td>counter_final_value</td><td>L3</td><td>0.0%</td><td>100.0%</td><td class="pass">+100.0pp</td></tr>
+<tr><td>fall_edge_count</td><td>L1</td><td>0.0%</td><td>100.0%</td><td class="pass">+100.0pp</td></tr>
+<tr><td>counter_hex</td><td>L3</td><td>0.0%</td><td>87.5%</td><td class="pass">+87.5pp</td></tr>
+<tr><td>freq_ratio</td><td>L2</td><td>0.0%</td><td>85.7%</td><td class="pass">+85.7pp</td></tr>
+<tr><td>cycle_count</td><td>L1</td><td>0.0%</td><td>69.2%</td><td class="pass">+69.2pp</td></tr>
+<tr><td>period_compare</td><td>L2</td><td>0.0%</td><td>71.4%</td><td class="pass">+71.4pp</td></tr>
+<tr><td>delay_measure</td><td>L3</td><td>0.0%</td><td>71.4%</td><td class="pass">+71.4pp</td></tr>
+<tr><td>setup_violation</td><td>L3</td><td>0.0%</td><td>57.1%</td><td class="pass">+57.1pp</td></tr>
+<tr><td>duty_cycle</td><td>L2</td><td>0.0%</td><td>50.0%</td><td class="pass">+50.0pp</td></tr>
+<tr><td>high_time_fraction</td><td>L2</td><td>0.0%</td><td>50.0%</td><td class="pass">+50.0pp</td></tr>
+<tr><td>amplitude_pp</td><td>L1</td><td>8.3%</td><td>50.0%</td><td class="pass">+41.7pp</td></tr>
+<tr><td>period_read</td><td>L2</td><td>8.3%</td><td>50.0%</td><td class="pass">+41.7pp</td></tr>
+<tr><td>rise_edge_count</td><td>L1</td><td>0.0%</td><td>44.4%</td><td class="pass">+44.4pp</td></tr>
+<tr><td>amplitude_read</td><td>L1</td><td>16.7%</td><td>25.0%</td><td>+8.3pp</td></tr>
+<tr><td>protocol_ack</td><td>L3</td><td>0.0%</td><td>14.3%</td><td>+14.3pp</td></tr>
+<tr><td>glitch_detect</td><td>L3</td><td>50.0%</td><td>0.0%</td><td class="fail">−50.0pp</td></tr>
+<tr><td>glitch_position</td><td>L3</td><td>0.0%</td><td>0.0%</td><td>0.0pp</td></tr>
+<tr><td>freq_compare</td><td>L2</td><td>100.0%</td><td>0.0%</td><td class="fail">−100.0pp</td></tr>
+</table>
+
+<h3>3.7 退步分析（负结果照写）</h3>
+<div class="neg">
+<p><strong>freq_compare：100% → 0%（5 题全部退步）</strong></p>
+<p>基线时模型靠先验猜测"B"（答案恒为 B）全部答对。SFT 后模型学会了推理但产生错误判断——CoT 模板教模型"more cycles = higher frequency"，但模型在读图后可能误判周期数导致反向推理。这是 SFT 导致的<strong>能力退化</strong>，需在 P1 中通过更多 freq_compare 训练样本修复。</p>
+</div>
+<div class="neg">
+<p><strong>glitch_detect：50% → 0%（1 题退步）</strong></p>
+<p>基线随机猜测 50% 正确。SFT 后模型倾向于回答"yes"（有毛刺），但该题答案为"no"。退步可能因训练集中 yes/no 不均衡。</p>
+</div>
+
+<h3>3.8 仍未解决的最难题（both_fail，25 题）</h3>
+<table>
+<tr><th>技能</th><th>both_fail 数</th><th>分析</th></tr>
+<tr><td>protocol_ack</td><td>5</td><td>valid/ready 握手分析过于复杂，CoT 模板未充分覆盖</td></tr>
+<tr><td>duty_cycle</td><td>4</td><td>占空比百分比计算，模型读图精度不足</td></tr>
+<tr><td>amplitude_read / amplitude_pp</td><td>4</td><td>模拟正弦波幅度读数，网格分辨率限制</td></tr>
+<tr><td>high_time_fraction</td><td>3</td><td>与 duty_cycle 同源问题</td></tr>
+<tr><td>period_read</td><td>2</td><td>正弦波周期读数</td></tr>
+<tr><td>setup_violation</td><td>2</td><td>建立时间违例判断</td></tr>
+<tr><td>其他</td><td>5</td><td>cycle_count(sine)/rise_edge/period_compare/glitch 各 1</td></tr>
+</table>
+
+<h3>3.9 P0 结论</h3>
+<div class="pos">
+<p><strong>SFT P0 大幅提升波形图 VQA 能力</strong>：7.78% → 65.00%（+57.22pp），McNemar p=3.77×10⁻¹⁸ 极显著，cheat_rate=0。</p>
+<p>CoT 推理模板有效教会模型计数器、边沿计数、频率比等技能（多从 0% 提升到 50-100%）。</p>
+<p>但存在两类问题：① freq_compare 退步（SFT 教会推理反而破坏了先验猜测）；② 模拟波形读数与复杂协议分析仍有 25 题无法解决。</p>
+</div>
+
+<h3>3.10 P0 交付物</h3>
+<table>
+<tr><th>文件</th><th>说明</th></tr>
+<tr><td><code>vision/waveform_vqa_bench/stage3_p0_sft.py</code></td><td>P0 训练+评测脚本（data/sft/eval/all）</td></tr>
+<tr><td><code>vision/waveform_vqa_bench/sft_train_data/sft_cot.jsonl</code></td><td>5003 条 CoT 训练数据</td></tr>
+<tr><td><code>vision/waveform_vqa_bench/sft_p0_adapter/</code></td><td>LoRA adapter + training_log.json</td></tr>
+<tr><td><code>vision/waveform_vqa_bench/sft_p0_run{1,2,3}_*.json</code></td><td>3 轮逐题结果 + 打分</td></tr>
+<tr><td><code>vision/waveform_vqa_bench/sft_p0_3run_summary.json</code></td><td>3 轮汇总统计</td></tr>
+<tr><td><code>vision/waveform_vqa_bench/sft_p0_3run_pertask.json</code></td><td>逐题通过率</td></tr>
+<tr><td><code>vision/waveform_vqa_bench/sft_p0_vs_baseline_comparison.json</code></td><td>McNemar 配对检验结果</td></tr>
+</table>
+
+<h2>§4 下一步（阶段 3 · P1-P3）</h2>
 <div class="card">
-<p><strong>P0</strong>：扩大合成 SFT（5K+）+ Prompt CoT 基线</p>
-<p><strong>P1</strong>：混合真实波形 SFT + RFT2 加强</p>
+<p><strong>P1</strong>（下一步）：混合真实波形 SFT + RFT2 加强</p>
+<ul>
+<li>修复 freq_compare 退步（增加 freq_compare 训练样本占比）</li>
+<li>引入真实 EDA 波形（WaveView 225 行 + .75 HSPICE/FineSim 仿真波形）</li>
+<li>RFT2 冷启动加强（对 both_fail 的 25 题做 rejection sampling）</li>
+</ul>
 <p><strong>P2</strong>：GRPO 破饱和 / DPO / 增大 rank / 渲染多样化</p>
 <p><strong>P3</strong>：Tool-augmented VQA + 全评测集终评</p>
 <p>每步用同一评测集 + 同一 check.py + 同参数重测，配对检验（McNemar / paired bootstrap），cheat_rate=0 才能当主结果，负结果照写。</p>
