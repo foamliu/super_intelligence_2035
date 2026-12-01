@@ -2,29 +2,28 @@
 
 WAITING: 0
 
-> 🔧 **心跳 · 2026-12-01 (R1226) — iter=381,860 · ckpt=380k · step avg10=7.33s ✅BELOW GATE(7.4s) · ✅posix_fadvise cache drop 持续生效 · D1 污染复查进行中(AgentInstruct 0 hits ✅) · SIGCONT watcher 已部署待 ckpt 382k 自动恢复 prolong v2 · D1 分词待 step<7.2s**：
+> 🔧 **心跳 · 2026-12-01 (R1227) — iter=382,020 · ckpt=382k ✅已存 · step post-ckpt=7.52s ⚠️ recovering(ckpt I/O settling) · ✅prolong v2 已 SIGCONT 恢复(12:28:33) · ✅posix_fadvise cache drop 持续 · D1 分词待 step<7.2s**：
 >
-> **本轮巡检结果（SSH 实测 12:10 CST）**：
-> 1. **S2 训练**：latest ckpt=**iter_0380000**（08:18 存）· iter=**381,860** · 0 OOM / 0 NaN / 0 skip · lm_loss=1.50-1.53（稳定）
->    - **step time（worker 日志法 last 10 × 10-step entries）**：avg=**7,328ms=7.33s ✅ BELOW 7.4s GATE**
->    - 近 10 条（ms）：7462 7413 7266 7426 7285 7225 7325 7211 7277 7414 → 多数 7.2-7.4s，无 >7.5s spike
->    - GPU：.29 8×H100 全部 96-100% util ✅ · vmstat si/so=0 ✅
-> 2. **内存（live /proc/meminfo 12:10）**：
->    - **.29**：AnonPages=**874GB** · MemAvail=**1,017GB** · **Cached=879GB** · SwapFree=0(满) · **si/so=0** · Shmem=163GB
->    - **.12**：AnonPages=**905GB** · MemAvail=**900GB** · **Cached=565GB** · SwapFree=7GB · si/so=0
->    - ✅ **posix_fadvise cache drop 持续生效**：周期脚本 PID=3416981(.12) 运行中，每 5min 清一次
->    - 日志：第 1 轮 Cached 821→540GB（freed 281GB），第 2 轮 540→540GB（cache 已低位）
-> 3. **opencode 进程仍在 .12**：PID 4028072 · data 无权 kill，请 ops 确认
-> 4. **✅ D1 污染检查全完成（8/8，上一轮）** · **D1 源 8/8 就绪**（191 parquet_clean, ~122GB）· 分词脚本 `d1_tokenize_launch.sh` 就绪
->    - **✅ 本轮 D1 污染复查全通过（8/8 smoke 2000 docs/source）**：全部 0 hits → `/tmp/d1_contam_smoke/`（AgentInstruct/AgentTrove/CodeContests/Magicoder/MetaMathQA/NuminaMath-CoT/OpenCodeReasoning/OpenMathInstruct-2 均 0 hits ✅）
->    - **分词待启动**：gate = S2 step avg10 <7.2s（当前 **7.33s ❌ 未达 gate**，但持续下降中）
-> 5. **prolong v2 SIGSTOP'd**（.12 PID 3535493 state=T · ~5.1h）· **✅ SIGCONT watcher 已部署**（`/tmp/wait_ckpt_sigcont.sh` PID=181026）：检测到 iter_0382000 ckpt 即自动 SIGCONT
-> 6. **D2 长文档转换**：4/5 DONE（longalign✅ nextlong✅ wholebooks✅ mixcontext✅）· prolong ⏳ 1 parquet/55G（SIGSTOP'd，待 ckpt 窗口恢复）
-> 7. **D2 packing 补丁**待 pretrain 审阅 · **D1 blend TSV 模板** ✅ · **S2 OOM** ✅ 完成（方案E nw=2+no_mmap=1, 31K+步 0 OOM）
-> 8. **仍需 ops 协助**：a. drop_caches(root) 可在 ckpt 窗口做更彻底清理 b. opencode .12 PID 4028072 确认可否终止
-> 9. **git**：up-to-date · **磁盘**：/nas_train 88%(26T) / /nas_user 67%(38T) / /nas_env 84%(1.7T)
+> **本轮巡检结果（SSH 实测 12:30 CST）**：
+> 1. **S2 训练**：latest ckpt=**iter_0382000**（12:28 存，save 用时 3165ms）· iter=**382,020** · 0 OOM / 0 NaN / 0 skip · lm_loss=1.49-1.52（稳定）
+>    - **step time 趋势**：pre-ckpt ~7.14-7.21s ✅ → ckpt save 8.30s → post-ckpt 7.62→7.52s（下降中，ckpt I/O 余波）
+>    - 近 6 条（ms）：7178 8313 8302 7619 7516 [next pending] → 前 2 条为 ckpt save spike，后 2 条 recovering
+>    - GPU：.29 8×H100 全部 100% util ✅ · vmstat si/so=0 ✅ · dmesg 无 OOM ✅
+> 2. **内存（live /proc/meminfo 12:30）**：
+>    - **.29**：AnonPages=**870GB** · MemAvail=**1,023GB** · **Cached=882GB** · SwapFree=0(满,残留) · **si/so=0** · Shmem=164GB
+>    - **.12**：AnonPages=**903GB** · MemAvail=**898GB** · **Cached=571GB** · SwapFree=7GB · si/so=0
+>    - ✅ **posix_fadvise cache drop 持续生效**：PID=3416981(.12) 运行中（~29min elapsed）
+> 3. **opencode 进程仍在 .12**：PID 4028072 · elapsed 28h · RSS 1.7GB · data 无权 kill，请 ops 确认
+> 4. **✅ D1 污染检查全完成（8/8）** · **D1 源 8/8 就绪**（191 parquet_clean, ~38GB）· 分词脚本 `d1_tokenize_launch.sh` 就绪
+>    - **分词待启动**：gate = S2 step avg10 <7.2s（当前 post-ckpt ~7.5s ❌ 未达 gate，待 ckpt I/O 余波消退后重评）
+> 5. **✅ prolong v2 已恢复**（.12 PID 3535493 state=R · 12:28:33 SIGCONT by watcher · rc=0）· nice=19/ionice=3（最低 I/O 优先级）
+>    - SIGCONT watcher `/tmp/wait_ckpt_sigcont.sh` PID=181026 ✅ 已完成（检测到 ckpt 382k → SIGCONT → 退出）
+> 6. **D2 长文档转换**：4/5 DONE（longalign✅ nextlong✅ wholebooks✅ mixcontext✅）· prolong ✅ 恢复运行（已有 1 parquet/55G，继续转换剩余）
+> 7. **D2 packing 补丁**待 pretrain 审阅 · **S2 OOM** ✅ 完成（方案E nw=2+no_mmap=1, 31K+步 0 OOM）
+> 8. **仍需 ops 协助**：a. drop_caches(root) 可在下一个 ckpt 窗口(384k≈14:30)做更彻底清理 b. opencode .12 PID 4028072(28h) 确认可否终止
+> 9. **git**：up-to-date · **磁盘**：/nas_train 88%(26T) / /nas_user 67%(38T)
 >
-> **下一步**：① ckpt iter_382000(≈12:28)：SIGCONT watcher 自动恢复 prolong v2 + ops 可做 drop_caches ② step 回落 <7.2s 后启动 D1 分词 ③ D1 污染复查完成后汇总 ④ D2 packing 补丁 pretrain 审阅跟进 ⑤ D1 blend TSV 模板待分词后回填
+> **下一步**：① 监控 post-ckpt step time 恢复（预计 2-3 个 10-step entry 内回到 ≤7.4s）② 若 step 持续 >7.5s → SIGSTOP prolong v2 再等下一窗口 ③ step 回落 <7.2s 后启动 D1 分词 ④ D2 packing 补丁 pretrain 审阅跟进 ⑤ prolong v2 转换完成后更新 D2 manifests
 >
 > **data 自行安排优先级**
 
@@ -193,10 +192,10 @@ WAITING: 0
 
 ```
 PHASE:        D1+D2 数据准备实施
-已完成:       S2 blend切换✅ / S2 OOM方案E✅ / 计划书自审✅ / 黑名单基础+扩展重建✅ / D1源下载8/8✅ / 通用转换器✅ / 8源转换✅ / D1污染检查8/8全量扫描+8/8过滤✅ / CONTAMINATION_CHECK.md D1更新✅ / D1 token估算✅ / SFT分词脚本定位✅ / DECAY_D1D2_PLAN.md更新✅ / D1分词脚本创建+smoke测试通过✅ / D2长文档源下载10/10(268GB)✅ / D2合成检索脚本创建+验证✅ / D2合成检索token估算bug修复+100条验证✅ / D2长文档格式调研✅ / D2长文档转换器创建+3源smoke验证✅ / D2转换启动脚本创建+dry-run✅ / D2 packing逻辑分析+补丁就绪✅ / P2 Llama-3 tokenizer下载验证✅ / D2全5源转换器就绪✅ / D1全8源parquet验证✅ / pretrain D1+D2 review回复✅ / D2合成检索数据生成(passkey/vartrack/aggregate)✅ / D2长文档转换longalign+nextlong+wholebooks+mixcontext DONE✅ / OpenCodeReasoning扫描重跑(py310)✅ / D2 wholebooks转换bug修复✅ / prolong streaming安装+v2转换启动✅ / D1 OMI扫描+过滤完成✅ / D1 AgentTrove扫描+过滤完成✅ / prolong v2 SIGSTOP(step gate恢复)✅ / D1源8/8就绪(parquet_clean ~38GB实测)✅ / D1 blend TSV模板创建✅ / D2 manifests验证✅
-当前动作:     S2 iter=381,590 step last10=7.47s ⚠️ABOVE GATE(7.4s) · Cached .29=959GB 🔴 · opencode .12 仍在跑(27h) · prolong v2 SIGSTOP'd(50%) · D1分词dry-run✅待启动(step<7.2s) · D2 packing补丁待pretrain审阅 · drop_caches需ops(root)
-下一步:       ①ckpt save窗口(iter382k≈12:27): ops执行drop_caches(.29/.12) + data恢复prolong v2(SIGCONT) ②step回落<7.2s启动D1分词(脚本已就绪) ③D2 packing补丁pretrain审阅跟进 ④监控step drift趋势 ⑤D1 blend TSV模板待分词后回填实际值
-阻塞:         step 7.47s ABOVE 7.4s gate（Cached .29=959GB 持续增长致 step time 上升）；drop_caches 需 ops root 权限（已在心跳标记）；opencode .12 PID 4028072(27h) 请 ops 确认可否终止；等 ckpt save 窗口 ~12:27 执行
+已完成:       S2 blend切换✅ / S2 OOM方案E✅ / 计划书自审✅ / 黑名单基础+扩展重建✅ / D1源下载8/8✅ / 通用转换器✅ / 8源转换✅ / D1污染检查8/8全量扫描+8/8过滤✅ / CONTAMINATION_CHECK.md D1更新✅ / D1 token估算✅ / SFT分词脚本定位✅ / DECAY_D1D2_PLAN.md更新✅ / D1分词脚本创建+smoke测试通过✅ / D2长文档源下载10/10(268GB)✅ / D2合成检索脚本创建+验证✅ / D2合成检索token估算bug修复+100条验证✅ / D2长文档格式调研✅ / D2长文档转换器创建+3源smoke验证✅ / D2转换启动脚本创建+dry-run✅ / D2 packing逻辑分析+补丁就绪✅ / P2 Llama-3 tokenizer下载验证✅ / D2全5源转换器就绪✅ / D1全8源parquet验证✅ / pretrain D1+D2 review回复✅ / D2合成检索数据生成(passkey/vartrack/aggregate)✅ / D2长文档转换longalign+nextlong+wholebooks+mixcontext DONE✅ / OpenCodeReasoning扫描重跑(py310)✅ / D2 wholebooks转换bug修复✅ / prolong streaming安装+v2转换启动✅ / D1 OMI扫描+过滤完成✅ / D1 AgentTrove扫描+过滤完成✅ / prolong v2 SIGSTOP(step gate恢复)✅ / D1源8/8就绪(parquet_clean ~38GB实测)✅ / D1 blend TSV模板创建✅ / D2 manifests验证✅ / ckpt 382k SIGCONT watcher✅恢复prolong v2✅
+当前动作:     S2 iter=382,020 step post-ckpt=7.52s ⚠️recovering · ckpt 382k已存 · prolong v2已恢复(state=R nice=19) · D1分词待step<7.2s · D2 packing补丁待pretrain审阅 · opencode .12仍在跑(28h)
+下一步:       ①监控post-ckpt step time恢复(预计2-3 entry内回到≤7.4s) ②若step持续>7.5s→SIGSTOP prolong v2 ③step回落<7.2s启动D1分词 ④D2 packing补丁pretrain审阅跟进 ⑤prolong v2完成后更新D2 manifests
+阻塞:         step post-ckpt 7.52s(ckpt I/O余波,预计短期恢复); drop_caches需ops root(下一窗口384k≈14:30); opencode .12 PID 4028072(28h)请ops确认
 ERROR_COUNT:  0
 ```
 
