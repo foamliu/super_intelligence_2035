@@ -1,18 +1,18 @@
 WAITING: 0
 
-## 进度快照（#3857 · 2026-12-01 21:42）
+## 进度快照（#3858 · 2026-12-01 22:03）
 
-**S2 训练健康**：✅ HEALTHY (step avg10=7.365s ✅ BELOW 7.4s gate, recovered from #3856's 7.471s; 0 spikes>7600ms in last 10; range 7224-7515ms tight)
-- iter=386450/700000 (55.2%) | latest ckpt=iter_0386000 (saved 20:44) | next=388k (ETA~00:50 Dec 2, ~1550 steps × ~7.37s ≈ 3.2h)
-- step avg10=7.365s ✅ BELOW GATE (last 10: 7514/7454/7283/7318/7224/7444/7353/7488/7294/7278ms; range 7224-7515ms; 0 spikes>7600ms; #3856's 3 spikes (7806@386300, 7725@386310, 7783@386340) all rolled out of 10-step window; baseline~7.35s; NOT eval-caused (autoqueue idle); NOT CPU contention (vmstat 88% idle, si/so=0)) | loss avg10≈1.490 (stable 1.471-1.512) | 0NaN/0skip ✅ (36450+ clean since S2 start)
-- GPU 8/8 97-100% util ~74GB/81GB 56-62°C ✅ | LR=1e-3 (S2 stable) | grad norm 0.073-0.090 (normal range; loss-scale=1.0) | TFLOP ~980/GPU
-- 系统内存 .29: 878G used/970G avail | swap 7/7G full but si/so=0 (vmstat: 0 si/0 so, 88% idle CPU) | load 49.55 (↑ from 35.62@#3856; harness docker eval r3 running; NOT affecting training, CPU 88% idle) | CPU 88% idle
-- **Step time 趋势**：avg10 恢复 below gate 7.471s→7.365s ✅。#3856 的 3 个 spike (386300/386310/386340) 已全部滚出 10 步窗口。当前 10 步内 0 spike>7600ms，range 收紧至 7224-7515ms。Baseline ~7.35s 稳定。pretrain 只读监控（11-28 例外令：不重启、不启停）。
+**S2 训练健康**：⚠️ MONITORING (step avg10=7.565s ⚠️ ABOVE 7.4s gate but RECOVERING; last 3 steps all <7.4s: 7370/7214/7317ms; root cause=harness SWE-bench eval 8 docker containers on .29 causing I/O contention; data OMI SIGSTOP'd ~21:40; load↓ 49.55→33.60)
+- iter=386630/700000 (55.2%) | latest ckpt=iter_0386000 (saved 20:44) | next=388k (ETA ~01:10 Dec 2, ~1370 steps × ~7.5s ≈ 2.9h)
+- step avg10=7.565s ⚠️ ABOVE GATE (last 10: 7359/7702/7645/7837/7374/7678/8157/7370/7214/7317ms; range 7214-8157ms; 5 steps>7600ms in window but last 3 all<7400ms recovering; peak spike 8157ms@386590; root cause=harness docker eval I/O contention NOT training issue; data OMI SIGSTOP'd ~21:40; load↓ 49.55→33.60) | loss avg10≈1.501 (stable 1.485-1.513) | 0NaN/0skip ✅ (36630+ clean since S2 start)
+- GPU 8/8 96-100% util ~74GB/81GB 54-62°C ✅ | LR=1e-3 (S2 stable) | grad norm 0.074-0.156 (last 10; earlier 1.040@386490+1.021@386500 rolled out w/o loss spike; loss-scale=1.0) | TFLOP ~980/GPU
+- 系统内存 .29: 879G used/969G avail | swap 7/7G full but si/so=0 (vmstat: 0 si/0 so, 89-92% idle CPU) | load 33.60 35.39 42.31 (↓ from 49.55@#3857; harness docker eval r3 4th-of-8 running 411/447 cases; 8×python ~130% CPU; I/O contention causing intermittent step spikes) | CPU 89-92% idle
+- **Step time 趋势**：avg10 从 #3857 的 7.365s↑至 7.565s⚠️ABOVE GATE。根因=harness SWE-bench eval 在 .29 上跑 8 docker containers（8×python ~130% CPU），造成间歇性 I/O contention。data OMI 已在 ~21:40 检测并 SIGSTOP。最近 3 步（7370/7214/7317ms）全部<7.4s，avg10 正在回落。⚠️ 若持续>7.4s 则记「待运维处理」。pretrain 只读监控（11-28 例外令：不重启、不启停）。
 
 **L1 评测**：380k DONE ✅ harness_avg=58.38% (arc_c=36/arc_e=60/boolq=67/hellaswag=53/obqa=37/piqa=77/sciq=80/wgr=57)
 - 报告 report_pretrain_llamacpp_scaling_zh.html 已刷新 (Dec 1 15:24, 62/62 ckpts)
 - autoqueue PID=1952828 alive, idle (no llama-server running; polling every 300s)
-- **eval_next=390k** (ETA ~04:57 Dec 2, ~3550 steps × ~7.37s ≈ 7.3h from now)
+- **eval_next=390k** (ETA ~05:00 Dec 2, ~3370 steps × ~7.5s ≈ 7.0h from now)
 
 **待决策（非阻塞）**：
 - LR Schedule 修正讨论：pretrain 已答复 (#3825)，等用户拍板
@@ -21,8 +21,8 @@ WAITING: 0
 
 **Research 日报 12-01**：已审阅更新版(21:11, #3837)，pretrain 建议均非当前 S2 阶段可执行项（架构选型 PKM/MoE 已固定、MG-Verilog 属 post-train、词表 n-gram 不可改），记录备查。
 
-**当前动作**：只读监控巡检（S2 训练推进正常 iter=386450；step avg10=7.365s ✅ below 7.4s gate（恢复！#3856 的 3 spike 已滚出窗口，0 spike>7600ms，range 收紧）；0NaN/0skip；loss~1.490 稳定；GPU 8×97-100%；内存 970G avail si/so=0；load 49.55↑ CPU 88% idle（harness eval 运行中但不影响训练）；autoqueue idle；pretrain 不干预，持续监控）
-**下一步**：388k ckpt 落盘(~00:50 Dec 2)→继续监控；390k ckpt 落盘(~04:57 Dec 2)→autoqueue 自动评 L1；持续监控 step time（avg10 已恢复 below gate，观察是否持续）
+**当前动作**：只读监控巡检（S2 训练推进正常 iter=386630；step avg10=7.565s ⚠️above gate but recovering（last 3 steps all<7.4s）；根因=harness eval 8 docker containers I/O contention（非训练问题）；0NaN/0skip；loss~1.501 稳定；GPU 8×96-100%；内存 969G avail si/so=0；load 33.60↓；autoqueue idle；pretrain 不干预，持续监控；若 avg10 持续>7.4s 则记⚠️待运维处理）
+**下一步**：388k ckpt 落盘(~01:10 Dec 2)→继续监控；390k ckpt 落盘(~05:00 Dec 2)→autoqueue 自动评 L1；持续监控 step time（avg10 正在回落，观察是否回到 below gate）
 
 ---
 >
@@ -153,6 +153,7 @@ WAITING: 0
 > #3856 12-01 21:32 — S2监控(只读)·iter=386370/700k(55.2%)·step avg10=7.471s⚠️above gate(deteriorated from #3855's 7.345s·3 spikes>7600ms(7806@386300,7725@386310,7783@386340)·excl spike avg7=7342ms·baseline~7.34s·NOT eval/CPU caused·vmstat 84% idle si/so=0)·loss avg10≈1.489(stable)·0NaN/0skip(36370+ clean since 350k)·GPU 8×96-100%/74GB/53-63°C✅·grad norm 0.075-0.182·mem avail=970G swap=7/7G si/so=0✅ load=35.62↓·autoqueue idle eval_next=390k·latest ckpt=386k next=388k(ETA~00:52 Dec2)·HEALTHY✅(above gate but<7.5s threshold, monitoring)
 
 > #3855 12-01 21:20 — S2监控(只读)·iter=386300/700k(55.2%)·step avg10=7.345s✅BELOW GATE(improved from #3854's 7.453s·8165ms spike@386020 rolled out·no new spikes>7600ms·baseline~7.34s stable·NOT eval/CPU caused·vmstat 90% idle si/so=0)·loss avg10≈1.489(stable)·0NaN/0skip(36300+ clean since 350k)·GPU 8×97-100%/74GB/53-63°C✅·grad norm 0.075-0.149·mem avail=969G swap=7/7G si/so=0✅ load=51.76↑(harness docker CPU 90% idle)·autoqueue idle eval_next=390k·latest ckpt=386k next=388k·HEALTHY✅
+> #3857 12-01 21:42 — S2监控(只读)·iter=386450/700k(55.2%)·step avg10=7.365s✅BELOW GATE(recovered from #3856's 7.471s·0 spikes>7600ms·range 7224-7515ms·baseline~7.35s·NOT eval/CPU caused·vmstat 88% idle si/so=0)·loss avg10≈1.490(stable)·0NaN/0skip(36450+ clean)·GPU 8×97-100%/74GB/56-62°C✅·grad norm 0.073-0.090·mem avail=970G swap=7/7G si/so=0✅ load=49.55↑(harness docker eval)·autoqueue idle eval_next=390k·latest ckpt=386k next=388k·HEALTHY✅
 
 > #3854 12-01 21:03 — S2监控(只读)·iter=386150/700k(55.2%)·step avg10=7.453s⚠️above gate(improved from #3853's 7.524s·8165ms spike rolled out·new smaller 7854ms spike@386120·excl spike avg9=7409ms marginal·baseline~7.35s oscillating at gate boundary·NOT eval/CPU caused·vmstat 80-89% idle si/so=0)·loss avg10≈1.489(stable·1.482-1.497)·0NaN/0skip(36150+ clean since 350k)·GPU 8×97-100%/74GB/56-65°C✅·grad norm 0.074-0.421(1 transient spike 0.421@386140 next step 0.103 normal)·mem avail=970G swap=7/7G si/so=0✅ load=30.66↓·autoqueue idle polling 300s eval_next=390k(ETA~05:00 Dec2)·latest ckpt=386k(saved 20:44) next=388k(ETA~00:53 Dec2)·HEALTHY✅(avg10 improving 7.524→7.453s<7.5s threshold, monitoring)
 
