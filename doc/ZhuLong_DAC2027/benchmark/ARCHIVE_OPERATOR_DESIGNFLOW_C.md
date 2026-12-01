@@ -1562,3 +1562,9 @@ WAITING: 0 (r1202 Lite-500-fix 第130轮: stalest-latest-ts defensive re-verify 
 
 > **轮(r1738) 摘要：** 数据卫生轮 · 0 case · 池饱和 fresh=0。逐对复验 C-involved dedup 88 对全裁决；执行 4 条 RETIRE_ONE（AetherSePermAudit/AptUsageReportGen/CdlPortStats/DummyDeckMaskDiag-001 legacy non-prefixed dup，canonical prefixed 保留）；DrcRunStatusAnalyze 复验撤销（non-prefixed keeper 保留，prefixed 仍 retired）。build_jsonl 729→725 C case。下一轮 r1739 已修复 AptUsageReportGen negative_selftest DEBT。
 
+
+## 批次 r1750 归档（2026-12-02）— 4 条已闭合轮摘要搬出 MEMORY
+> **轮(r1746) 摘要：** r1746 non-Lite live-eval §2.1 复验轮 · 0 case · 池饱和 fresh=0。5 gdspy/gdstk 案桩体检全 NA 确认（3 nonlite + 2 lite）。下一轮 r1747。
+> **轮(r1745) 摘要：** r1745 non-Lite live-eval §2.1 复验轮 · 0 case · 池饱和 fresh=0。7 条最高风险 mock/subprocess 桩体检全 NA 确认（FreezeMaker/DrcPipelineRunner/ScanCopyVerify/AutoPlacementStep3/NicapBlockCreatePlanner/PexGxrcDiag/VirtuosoPollWait）。下一轮 r1746。
+> **轮(r1744) 摘要：** r1744 §4.9 spot-check 轮 · 0 case · 池饱和 fresh=0。§4.9 spot-check ArgusDrcCompareSort-001 anti-hardcode 全 PASS(k15, 5 neg distinct, hardcode_a B 反硬编码有牙证明)。下一轮 r1745。
+> **轮(r1743) 摘要：** r1743 池复核 + §4.9 spot-check 轮 · 0 case · 池饱和 fresh=0。池复核：mc≥10 fresh=0 准确；mc5-9 fresh 13 条全 Q&A/debug-review(7doul/chnfl parked)。§4.9 spot-check DrcDensityParseJudge-001 anti-hardcode 全 PASS(k14, 3 neg distinct)。下一轮 r1744。
