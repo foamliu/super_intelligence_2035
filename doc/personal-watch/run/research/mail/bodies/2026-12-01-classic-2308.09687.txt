@@ -1,0 +1,13 @@
+My name is Yang Liu, and I work on LLM-agent reasoning and evaluation; more at https://foamliu.github.io/.
+
+I have been reading "Graph of Thoughts," and modeling a model's intermediate "thoughts" as an arbitrary graph—instead of a chain or a tree—maps onto a problem I keep hitting: when an EDA agent decomposes a task, some sub-results genuinely depend on two or more earlier results, and a flat chain throws that structure away.
+
+Three questions:
+1. You report roughly +62% quality on sorting over Tree of Thoughts while cutting cost by over 31%. How much of that comes from the aggregation/merging step versus the feedback loops, and which component is most sensitive to the graph's branching factor?
+2. When several thoughts are merged into one vertex, how do you keep provenance—can you still tell which sub-thoughts contributed, so a bad merge can be traced or rolled back? Do you store that explicitly or rely on the prompt?
+3. For a small model with a tight token budget, does GoT degrade gracefully next to ToT, or is there a minimum scale or thinking length below which the graph stops paying off?
+
+Thank you for any pointers.
+
+Best regards,
+Yang Liu

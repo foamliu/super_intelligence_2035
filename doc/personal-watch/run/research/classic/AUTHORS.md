@@ -6,7 +6,8 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
-> **当前计数（2026-12-01 06:0x · r313）**：作者 **497** 人（编号最大 **497**）· X 已核验 **189**（本轮 **+1**：`@sg1753` 由 NYU 官方人员页 <https://engineering.nyu.edu/faculty/siddharth-garg> `200` / 145,852 B 外链 `twitter.com/sg1753` + 代理抓 `x.com/sg1753` `200`，`og:title`=`Siddharth Garg 🌈 (@sg1753) on X`、`og:description`=`@NYU assoc. professor; #ML, #cybersecurity, and computer hardware researcher…` 双源；Zehua Pei / Shehzaad Dhuliawala 未找到 X，不猜） · 已发信 **216**（台账 #1–#216；本窗 **+0**：三篇经典均无可发的新论文 A 级邮箱——硬件评测论文已向一作 Blocklove 发 #195〔同论文≤1〕、BetterV 仅通讯 Bei Yu 已发 #116〔同作者≤1〕、CoVe 作者无公开邮箱；守「发得对 > 发得多」；今日 **3/12**） · 实质回信 **9 封 / 8 位作者**（≈4.3%；IMAP 只读再核 INBOX **73**，与 r312 持平；`SINCE 27/28/29/30-Nov/01-Dec`=7/5/4/4/0 逐封核对均已知〔#187 Petar / Ultralytics / ChatGPT / #92 Kushagra / 腾讯云 / Clico / Facebook〕；无新实质回信、无新退信；退信 **9**）。本轮 **+3**：Zehua Pei（BetterV `2402.03375` 一作，港中文；无公开邮箱〔PDF 仅通讯 Bei Yu〕、主页 3 候选均 404、X 未找 ⇒ 仅建档）· Shehzaad Dhuliawala（CoVe `2309.11495` 一作，Meta AI / ETH Zürich；Google Sites `200` 无明文 mailto、ETH 旧页 404、`twitter.com/shehzaad_d` 404 ⇒ 仅建档）· Siddharth Garg（Hardware Eval `2405.02326` 二作，NYU Tandon ECE 副教授；A 级 `sg175@nyu.edu`〔NYU 官方页 `200`/145,852 B 明文〕、X `@sg1753` 双源 ⇒ 仅建档，同论文已发 #195 守「同一论文 ≤1」）。并更新既有 #116 Bei Yu（+BetterV 通讯作者）。
+> **当前计数（2026-12-01 12:0x · r315）**：作者 **503** 人（编号最大 **503**）· X 已核验 **190**（本轮 **+1**：`@StephenLCasper` 由 Stephen Casper 本人主页 <https://stephencasper.com/> `200` 外链 `x.com/StephenLCasper` + 代理抓 `x.com/StephenLCasper` `200`，`og:title`=`Cas (Stephen Casper) (@StephenLCasper) on X` 双源；Maciej Besta / Yujiu Yang 未找到 X，不猜） · 已发信 **222**（台账 #1–#222；本窗 **+3**：#220 Maciej Besta 英文〔GoT `2308.09687`，B 轨 #535〕· #221 Stephen Casper 英文〔RLHF 开放问题 `2307.15217`，B 轨 #537〕· #222 Yujiu Yang 中文〔CRITIC `2305.11738` 通讯作者，B 轨 #536〕；今日 **9/12**） · 实质回信 **9 封 / 8 位作者**（≈4.1%；IMAP 只读再核 INBOX **74**，较 r314 的 73 **+1** = 腾讯云备案通知〔非学术回信〕；`SINCE 27/28/29/30-Nov/01-Dec`=8/6/5/5/1 逐封核对均已知〔#187 Petar / Ultralytics / ChatGPT / #92 Kushagra / 腾讯云 ×2 / Clico / Facebook〕；无新实质回信、无新退信；退信 **9**；送达 9/213 ≈4.2%）。本轮 **+3**：Maciej Besta（GoT 一作，ETH Zurich；A 级 `bestam@inf.ethz.ch`〔PDF 首页单源〕；X 未找到 ⇒ **已发信 #220**，英文）· Stephen Casper（Open Problems RLHF 一作，MIT CSAIL；A 级 `scasper@mit.edu`〔PDF 首页单源〕；X `@StephenLCasper` 双源 ⇒ **已发信 #221**，英文）· Yujiu Yang 杨余久（CRITIC 通讯作者，清华深圳；A 级 `yang.yujiu@sz.tsinghua.edu.cn`〔PDF 首页单源〕；X 未找到 ⇒ **已发信 #222**，中文；一作 Zhibin Gou 无可核邮箱，守同论文 ≤1 只发通讯）。
+> **当前计数（前一 · 2026-12-01 06:0x · r313）**：作者 **497** 人（编号最大 **497**）· X 已核验 **189**（本轮 **+1**：`@sg1753` 由 NYU 官方人员页 <https://engineering.nyu.edu/faculty/siddharth-garg> `200` / 145,852 B 外链 `twitter.com/sg1753` + 代理抓 `x.com/sg1753` `200`，`og:title`=`Siddharth Garg 🌈 (@sg1753) on X`、`og:description`=`@NYU assoc. professor; #ML, #cybersecurity, and computer hardware researcher…` 双源；Zehua Pei / Shehzaad Dhuliawala 未找到 X，不猜） · 已发信 **216**（台账 #1–#216；本窗 **+0**：三篇经典均无可发的新论文 A 级邮箱——硬件评测论文已向一作 Blocklove 发 #195〔同论文≤1〕、BetterV 仅通讯 Bei Yu 已发 #116〔同作者≤1〕、CoVe 作者无公开邮箱；守「发得对 > 发得多」；今日 **3/12**） · 实质回信 **9 封 / 8 位作者**（≈4.3%；IMAP 只读再核 INBOX **73**，与 r312 持平；`SINCE 27/28/29/30-Nov/01-Dec`=7/5/4/4/0 逐封核对均已知〔#187 Petar / Ultralytics / ChatGPT / #92 Kushagra / 腾讯云 / Clico / Facebook〕；无新实质回信、无新退信；退信 **9**）。本轮 **+3**：Zehua Pei（BetterV `2402.03375` 一作，港中文；无公开邮箱〔PDF 仅通讯 Bei Yu〕、主页 3 候选均 404、X 未找 ⇒ 仅建档）· Shehzaad Dhuliawala（CoVe `2309.11495` 一作，Meta AI / ETH Zürich；Google Sites `200` 无明文 mailto、ETH 旧页 404、`twitter.com/shehzaad_d` 404 ⇒ 仅建档）· Siddharth Garg（Hardware Eval `2405.02326` 二作，NYU Tandon ECE 副教授；A 级 `sg175@nyu.edu`〔NYU 官方页 `200`/145,852 B 明文〕、X `@sg1753` 双源 ⇒ 仅建档，同论文已发 #195 守「同一论文 ≤1」）。并更新既有 #116 Bei Yu（+BetterV 通讯作者）。
 > **当前计数（前一 · 2026-12-01 03:0x · r312）**：作者 **494** 人（编号最大 **494**）· X 已核验 **188**（本轮 **+2**：`@RandomlyWalking` 由 Charles Sutton 本人主页 <https://charlessutton.org/> `200` / 20,570 B 外链 `twitter.com/RandomlyWalking` + 代理抓 `x.com/RandomlyWalking` `200` / `og:title`=`Charles Sutton (@RandomlyWalking) / X` 双源；`@HaohanWang` 由 Haohan Wang 本人主页 <https://haohanwang.ischool.illinois.edu/> `200` / 43,536 B 外链 `x.com/HaohanWang` + 代理抓 `x.com/HaohanWang` `200` / `og:title`=`Haohan Wang (@HaohanWang) / X` 双源；Andy Zhou X 未寻 ⇒ 不计入）· 已发信 **216**（台账 #1–#216；本窗 **+2**：#215 Charles Sutton 英文、#216 Haohan Wang 中文；今日 **3/12**）· 实质回信 **9 封 / 8 位作者**（≈4.3%；IMAP 只读再核 INBOX **73**，与 r311 持平；`SINCE 29/30-Nov/01-Dec`=4/4/0 逐封核对均已知〔#92 Kushagra / 腾讯云 / Clico / Facebook〕；无新实质回信、无新退信；退信 **9**）。本轮 **+3**：Charles Sutton（MBPP `2108.07732` 末位；A 级 `charles44944@gmail.com`〔本人主页 `charlessutton.org` `mailto:` 明文〕；X `@RandomlyWalking` 双源 ⇒ **已发信 #215**）· Haohan Wang（LATS `2310.04406` 四作，UIUC iSchool 助理教授；A 级 `haohanw@illinois.edu`〔本人主页 `mailto:` 明文 `200`/43,536 B〕；X `@HaohanWang` 双源 ⇒ **已发信 #216**，中文）· Andy Zhou（LATS 一作，UIUC；A 级 `andyz3@illinois.edu`〔LATS PDF 首页明文单源〕；X 未寻 ⇒ 仅建档）。
 > **当前计数（前一 · 2026-12-01 00:0x · r311）**：作者 **491** 人（编号最大 **491**）· X 已核验 **186**（本轮 **+2**：`@clattner_llvm` 由本人主页 <https://www.nondot.org/sabre/> `200` / 12,634 B 外链 `twitter.com/clattner_llvm` + 代理抓 `x.com/clattner_llvm` `200` / `og:title`=`Chris Lattner (@clattner_llvm) / X` 双源；`@ShaoqingRen` 由代理抓 `x.com/ShaoqingRen` `200` / `og:title`=`Shaoqing Ren (@ShaoqingRen) / X` + 本人主页 `shaoqingren.github.io` `200` 佐证；Uday Bondhugula 候选 `@bondhugula` 经 `og:title` 实为他人「dheeraj vivek」⇒ 不记；`@tmoreau` 实为他人 ⇒ 本窗未收 Thierry Moreau）· 已发信 **214**（台账 #1–#214；本窗 **+1**：#214 Uday Bondhugula 英文〔正文 167 词，MLIR〕；今日 **1/12**）· 实质回信 **9 封 / 8 位作者**（≈4.3%；IMAP 只读再核 INBOX **73**，与 r310 持平；`SINCE 29/30-Nov/01-Dec`=4/4/0 逐封核对均已知〔#92 Kushagra / 腾讯云 / Clico / Facebook〕；无新实质回信、无新退信；退信 **9**）。本轮 **+3**：Chris Lattner（MLIR 一作，LLVM/Clang/Swift 主要作者；本人主页 `nondot.org/sabre/` 无当前明文邮箱〔`Contact.html` `404`〕；X `@clattner_llvm` 双源 ⇒ 已核验、仅建档）· Uday Bondhugula（IISc 教授，MLIR 三作；A 级 `udayb@iisc.ac.in`〔本人 IISc 主页 `200` / 67,136 B 明文〕；X 未找到 ⇒ **已发信 #214**）· Shaoqing Ren（Identity Mappings 三作 / Faster R-CNN 一作；本人主页 `shaoqingren.github.io` `200` 无明文邮箱；X `@ShaoqingRen` 双源 ⇒ 已核验、仅建档）。
 > **当前计数（前一 · 2026-11-30 21:0x · r310）**：作者 **488** 人（编号最大 **488**）· X 已核验 **184**（本轮 **+0**：Samy Bengio 候选 `@samybengio` `404`、Weinan Zhang 本人主页 `wnzhang.net` 无 X 外链、Irwan Bello 未定位本人主页 ⇒ 三者均记「未找到 X」，不猜、不计入）· 已发信 **213**（台账 #1–#213；本窗 **+1**：#213 Weinan Zhang 中文〔正文 243 汉字〕；今日 **9/12**）· 实质回信 **9 封 / 8 位作者**（≈4.3%；IMAP 只读再核 INBOX **73**，与 r309 持平；`SINCE 30-Nov` 4 封均已知〔#92 Kushagra / 腾讯云 / Clico / Facebook〕；无新实质回信、无新退信；退信 **9**）。本轮 **+3**：Samy Bengio（Scheduled Sampling 一作；论文时 Google Research，现职未逐字核〔不臆造〕；B 级旧 `bengio@google.com`〔不发〕；X 未找到 ⇒ 仅建档）· Weinan Zhang 张伟楠（SJTU Full Professor，SeqGAN 二作 / 通讯作者之一；A 级 `wnzhang@sjtu.edu.cn`〔本人主页 `wnzhang.net` 明文 `wnzhang [AT] sjtu.edu.cn`〕；X 未找到 ⇒ **已发信 #213**）· Irwan Bello（Google Brain〔NCO PDF 邮箱域 `google.com`〕，NCO 一作；B 级旧 `ibello@google.com`〔单源旧地址、不发〕；X 未找到 ⇒ 仅建档）。
@@ -6993,3 +6994,42 @@
 | X 账号 | **未找到 X**（不猜 handle） |
 | 状态 | **已发信**（2026-12-01 09:06 CST，作者请教信 **#219**，**한국어 289 字**） |
 | 备注 | 语言=**한국어**(判据=韩文姓名族属 + 美国机构)。信里问：① NL2SVA-Machine 合成实例 vs NL2SVA-Human 专家实例的失败差异、仅用合成评能否保持排序 ② RTL 推理给全 RTL 还是只给模块接口、context 长度影响 ③ 小模型下合成数据微调 vs formal checker pass/fail 反馈。对 designflow（验证题）/ harness（形式可验证判分）/ posttrain（可验证奖励）相关。 |
+
+### 501. Maciej Besta
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Maciej Besta（`语言=英文(判据=波兰姓名族属「Maciej Besta」+ ETH Zurich 瑞士机构；波兰语不在「母语称谓+英文正文」表内 ⇒ 英文兜底)`） |
+| 机构 | **ETH Zurich**（SPCL / Systems Group；Graph of Thoughts `2308.09687` 一作；AAAI 2024） |
+| 代表论文 | Graph of Thoughts: Solving Elaborate Problems with Large Language Models（arXiv `2308.09687`，B 轨 **#535**，**一作**；共 11 位，末位 Torsten Hoefler） |
+| 邮箱 | **PDF 首页单源** `bestam@inf.ethz.ch`（arXiv PDF `2308.09687v4` 首页明文；2026-12-01 12:0x 复核，PDF `200` / 3,128,193 B / `%PDF-`；未用猜测地址） |
+| 主页 | **未核到可核个人主页**（不猜域名） |
+| X 账号 | **未找到 X**（不猜 handle） |
+| 状态 | **已发信**（2026-12-01 12:03 CST，作者请教信 **#220**，**英文 196 词**） |
+| 备注 | 语言=**英文**。信里问：① 质量 +62% / 成本 −31% 的增益在「聚合合并」与「反馈环」间如何归属、对分支因子的敏感性；② 多 thought 合并时的 provenance 保留与坏合并回溯；③ 小模型 token 预算下 GoT 相对 ToT 的退化与最小规模。对 harness（推理流水线/评测）/ posttrain（图式轨迹）/ designflow（多步汇聚式判分）相关。 |
+
+### 502. Stephen Casper
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Stephen Casper（`语言=英文(判据=英文姓名族属 + MIT 美国机构)`） |
+| 机构 | **MIT CSAIL**（PhD；Open Problems and Fundamental Limitations of RLHF `2307.15217` 一作；TMLR 2023） |
+| 代表论文 | Open Problems and Fundamental Limitations of Reinforcement Learning from Human Feedback（arXiv `2307.15217`，B 轨 **#537**，**一作**；共 32 位） |
+| 邮箱 | **PDF 首页单源** `scasper@mit.edu`（arXiv PDF `2307.15217v2` 首页明文；2026-12-01 12:0x 复核，PDF `200` / 1,581,276 B / `%PDF-`；未用猜测地址） |
+| 主页 | <https://stephencasper.com/>（`200`，页内外链 `x.com/StephenLCasper`） |
+| X 账号 | **`@StephenLCasper`**（本人主页外链 + 代理抓 `x.com/StephenLCasper` `200`，`og:title`=`Cas (Stephen Casper) (@StephenLCasper) on X` ⇒ 双源可核） |
+| 状态 | **已发信**（2026-12-01 12:03 CST，作者请教信 **#221**，**英文 194 词**） |
+| 备注 | 语言=**英文**。信里问：① 可验证奖励叠加学习奖励后最先出现的失效、checker 是消除还是转移 reward hacking；② 最小审计日志信号；③ 能力失败→规格投机的迁移与早期预警指标。对 posttrain（奖励设计/对齐风险）/ pretrain（对齐声明）/ harness（负例评测）相关。 |
+
+### 503. Yujiu Yang（杨余久）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yujiu Yang（杨余久；`语言=中文(判据=拼音姓名可还原中文名 + 清华大学深圳机构)`） |
+| 机构 | **Tsinghua University, Shenzhen International Graduate School**（CRITIC `2305.11738` 通讯作者 / 第 5 作者；ICLR 2024；一作 = Zhibin Gou） |
+| 代表论文 | CRITIC: Large Language Models Can Self-Correct with Tool-Interactive Critiquing（arXiv `2305.11738`，B 轨 **#536**，**通讯作者**；共 7 位） |
+| 邮箱 | **PDF 首页单源** `yang.yujiu@sz.tsinghua.edu.cn`（arXiv PDF `2305.11738v4` 首页明文；2026-12-01 12:0x 复核，PDF `200` / 1,581,312 B / `%PDF-`；未用猜测地址） |
+| 主页 | **未核到可核个人主页**（不猜域名） |
+| X 账号 | **未找到 X**（不猜 handle） |
+| 状态 | **已发信**（2026-12-01 12:03 CST，作者请教信 **#222**，**中文 261 汉字**） |
+| 备注 | 语言=**中文**。一作 Zhibin Gou 未在 PDF 首页/abs 给出可核邮箱（不猜）⇒ 发通讯作者、守「同论文 ≤1」，仅此 1 封。信里问：① 修订触发判据（逐条核 vs 仅不确定项）与调用成本；② 「判分器出错」vs「模型无视反馈」两类失败如何分账；③ 2B 小模型下反馈格式依赖与最小可复用反馈格式。对 harness（自修正回路）/ posttrain（可验证奖励轨迹）/ designflow（结构化判分反馈）相关。 |

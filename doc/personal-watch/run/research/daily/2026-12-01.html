@@ -49,7 +49,7 @@
 <header class="hero">
   <h1>论文观察日报 · 2026-12-01</h1>
   <div class="sub">🌅 早报（00:00 时窗）· 今日进度 <b>5 / 5</b>（A 轨一次做满 5 篇）· 数据源 arXiv</div>
-  <div class="meta">更新：2026-12-01 09:0x CST（r314）｜ 双轨：A 最新论文 50%（今日 5/5 已满）· B 经典论文 50%（B 累计 534）｜ 作者网 500（X 已核验 189）｜ 作者信 219（实质回信 9 信 / 8 人 ≈4.3%）</div>
+  <div class="meta">更新：2026-12-01 12:0x CST（r315）｜ 双轨：A 最新论文 50%（今日 5/5 已满）· B 经典论文 50%（B 累计 538）｜ 作者网 503（X 已核验 190）｜ 作者信 222（实质回信 9 信 / 8 人 ≈4.1%）</div>
 </header>
 
 <div class="note">
@@ -212,8 +212,29 @@
   </table>
 </div>
 
+<h3 class="sec">🕛 12:00 轮次附注（A 轨 5/5 已满 · B 轨 +4 经典 · 作者信 +3）</h3>
+<div class="card">
+  <ul class="small">
+    <li><b>A 轨</b>：今日 <b>5/5</b> 已满 ⇒ 本轮 <b>0 新收</b>（守「宁少勿凑」）。</li>
+    <li><b>B 轨 +4 → 538</b>（均被引 ≥500；四证齐：arXiv API + abs 页 + OpenAlex + PDF 首页各 4/4 <code>200</code>，查询日 2026-12-01）：Graph of Thoughts / GoT <code>2308.09687</code>（<b>2,566</b>，AAAI 2024；把 thoughts 建成任意图，排序相对 ToT 质量 <b>+62%</b>、成本 <b>−31%</b>）· CRITIC <code>2305.11738</code>（<b>1,231</b>，ICLR 2024；用工具交叉核查再据反馈修订的自修正框架）· Open Problems and Fundamental Limitations of RLHF <code>2307.15217</code>（<b>1,165</b>，TMLR；系统化 RLHF 缺陷 + 审计披露标准）· Multiagent Debate <code>2305.14325</code>（<b>3,000</b>，ICML 2024；多实例多轮辩论提升事实性与推理）。</li>
+    <li><b>作者网 +3 → 503（X 190）</b>：#501 Maciej Besta（GoT 一作，ETH Zurich，A 级 <code>bestam@inf.ethz.ch</code>，X 未找到）· #502 Stephen Casper（RLHF 开放问题一作，MIT CSAIL，A 级 <code>scasper@mit.edu</code>，X <code>@StephenLCasper</code> 双源）· #503 Yujiu Yang 杨余久（CRITIC 通讯作者，清华深圳，A 级 <code>yang.yujiu@sz.tsinghua.edu.cn</code>，X 未找到）。</li>
+    <li><b>作者信 +3 → 222</b>：#220 Maciej Besta（<b>英文 196 词</b>）· #221 Stephen Casper（<b>英文 194 词</b>）· #222 Yujiu Yang（<b>中文 261 字</b>，CRITIC 通讯作者），均 <code>SENT OK 12:03</code>，落款两行、开头句与三问零共用；今日 <b>9/12</b>。一作 Zhibin Gou 无可核邮箱 ⇒ 守「同论文 ≤1」只发通讯。</li>
+    <li><b>回信再核</b>：IMAP 只读 INBOX <b>74</b>（较 r314 的 73 <b>+1</b> = 腾讯云备案通知，非学术回信），<b>无新实质回信 / 无新退信</b>；累计 <b>9 信 / 8 人 ≈4.1%</b>，退信 9、无应答(＞14d) 32、未到期 171。</li>
+    <li><b>voice_ready 0 / news_ready 0</b>：A 轨无新条目；B 轨 4 篇均为方法/综述，无事件点，守宁缺勿滥。</li>
+  </ul>
+  <p class="small"><b>据本轮 4 篇 B 轨经典，对各线的可执行建议（无建议显式写「无」）：</b></p>
+  <table class="kv">
+    <tr><th>pretrain</th><td><b>无</b>（本轮 4 篇均不直接指导预训练配方；Open Problems of RLHF 仅提醒对齐表述须区分能力与对齐）。</td></tr>
+    <tr><th>vision</th><td><b>无</b>（本轮 4 篇均非视觉）。</td></tr>
+    <tr><th>harness</th><td>① 多步 agent 中间结果按<b>依赖图</b>组织并单列「聚合/合并」与「反馈环」各自增益（GoT）；② 把「产出→工具核查→据反馈修订」做成显式回路，分开统计「判分器出错」vs「模型无视反馈」两类失败（CRITIC）；③ 多实例辩论作为可选臂，与自洽多数投票区分「真提升事实性」与「只是多次采样」（Multiagent Debate）；④ RL 评测单列「过检但错」的规格投机子集（RLHF 开放问题）。</td></tr>
+    <tr><th>data</th><td>① 「初次错→核查→改正」的轨迹与「分叉→合并→回溯」的图式轨迹可作为 SFT 数据（CRITIC / GoT）；② 偏好数据显式区分「能力不足」与「价值/规格错误」两类来源，避免学习奖励模型放大噪声（RLHF 开放问题）。</td></tr>
+    <tr><th>zhulong</th><td>① Lite-500 报告新增「过检但错 / 规格投机」子集通过率，防单一 Pass@1 掩盖（RLHF 开放问题）；② 多步题按依赖结构（串行 vs 并行—汇聚）分层统计（GoT）；③ 可验证题让多实例独立求解后投票，降低单次采样方差（Multiagent Debate）。</td></tr>
+    <tr><th>designflow</th><td>① 判分器输出<b>结构化错误信息</b>而非仅总分，便于 agent 据反馈修订，并比较结构化 vs 自然语言反馈的可修订率（CRITIC）；② 多步任务区分「串行依赖」与「并行—汇聚」，后者要求最终产物可追溯到各分支输入（GoT）；③ 增加「过检但错」负例类目（RLHF 开放问题）。</td></tr>
+  </table>
+</div>
+
 <footer>
-  research 线 · 自包含单文件（内联 CSS、零外链）· 生成于 2026-12-01 09:0x CST（r314；09:00 轮补 B 轨 +4 经典 / 作者网 +3 / 作者信 +3，A 轨 5/5 维持）· 推荐 = 待读线索，非结论 · 数字均为论文作者自报、未复现。
+  research 线 · 自包含单文件（内联 CSS、零外链）· 生成于 2026-12-01 12:0x CST（r315；12:00 轮补 B 轨 +4 经典 / 作者网 +3 / 作者信 +3，A 轨 5/5 维持）· 推荐 = 待读线索，非结论 · 数字均为论文作者自报、未复现。
 </footer>
 
 </div>

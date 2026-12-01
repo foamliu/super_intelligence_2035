@@ -9106,3 +9106,63 @@
 | 与我们工作的关系 | **data（主 · 领域语料构建）**：<b>动作</b>：Verilog 数据按「描述粒度（模块/信号/周期级）× 代码」配对，构造不同难度的指令数据；<b>判据</b>：训练时按粒度分层，评估时分别看易/难粒度上的通过率，避免只在简单描述上刷分。<br>**posttrain（次 · 领域 SFT）**：<b>动作</b>：均衡采样不同粒度描述做 SFT，比较「只给粗描述」与「混合粒度」的泛化差。<br>**designflow（次 · 题面粒度）**：<b>动作</b>：造题时显式标注描述粒度，作为难度分层轴；<b>判据</b>：同一电路不同粒度算不同难度，不可混入同一通过率。<br>**pretrain（次 · 领域继续预训练语料）**：<b>动作</b>：可作为 EDA 退火语料的一部分（注意许可与去污染）。<br>**vision / harness / zhulong**：无直接建议（显式写「无」）。<br>**「本领域权威」理由**：MG-Verilog 是「多粒度描述 + 代码」的 Verilog 数据集代表，强调数据粒度对 LLM 生成的影响。 |
 | 首次收录 | **2026-12-01**（第一百五十五轮 · 09:0x） |
 | 核验状态 | arXiv API **`200`** + `application/atom+xml`（`published` 逐字 `2024-07-02T03:21:24Z`；updated `2024-07-03T15:15:20Z`；primary `cs.LG`；`comments` 逐字 `Accepted in ISLAD 2024`）+ abs 页 **`200`**（44,067 B）+ OpenAlex **`200`**（108 / 2024-06-28 / `conference-paper`，查询日 2026-12-01；source IEEE LAD）+ PDF 首页 **`200`**（272,912 B，`%PDF-` 头 + `pdftotext` 可解析，首页 `Multi-Grained-Verilog` / `balanced fine-tuning` 已核）。条目级查重：`2407.01910` 与标题 `MG-Verilog` 在 `PAPERS.md` **0 命中**。 |
+
+## 535. Graph of Thoughts: Solving Elaborate Problems with Large Language Models
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Graph of Thoughts: Solving Elaborate Problems with Large Language Models |
+| 作者（前 3） | Maciej Besta · Nils Blach · Ales Kubicek（共 **11** 位，末位 Torsten Hoefler；机构 = ETH Zurich） |
+| 年份 | **2023**（arXiv API `published` 逐字 `2023-08-18T17:29:23Z`；updated `2024-02-06T18:00:18Z`） |
+| 会议 / 期刊 | **AAAI 2024**（OpenAlex `type=conference-paper` / source = Proceedings of the AAAI Conference on Artificial Intelligence / publication_date 2024-03-24；arXiv `comments` 空） |
+| 被引数 | **2,566**（OpenAlex `10.48550/arxiv.2308.09687`，查询日 **2026-12-01**，`type=conference-paper`） |
+| arXiv / DOI | <https://arxiv.org/abs/2308.09687> ｜ `10.48550/arXiv.2308.09687` |
+| 一句话贡献 | 提出 **Graph of Thoughts（GoT）**：把 LLM 生成的信息单元（thoughts）建成 **任意图**（顶点=thought、边=依赖），从而能**把多个 thought 合并成协同结果、蒸馏整张 thought 网络的要点、用反馈环增强 thought**；作者自报在排序任务上相对 **Tree of Thoughts 质量 +62%、同时成本降 >31%**（摘要口径，作者自报）。 |
+| 与我们工作的关系 | **harness（主 · agent 推理流水线与评测）**：<b>动作</b>：把多步 agent 的中间结果按**依赖图**组织（一个子结果可依赖多个前驱），而非强制成链/树；<b>判据</b>：评测单列「聚合/合并」与「反馈环」两组件各自的增益，别把整体提升只归给「更强的提示」。<br>**posttrain（次 · 推理轨迹）**：<b>动作</b>：把「分叉→合并→回溯」的图式轨迹作为 SFT/RL 的轨迹结构，注意保留 provenance。<br>**designflow（次 · 多步任务判分）**：<b>动作</b>：多步 EDA 任务里区分「串行依赖」与「并行—汇聚」两类结构，后者要求最终产物能追溯到各分支输入。<br>**pretrain / vision / data / zhulong**：无直接建议（显式写「无」）。 |
+| 首次收录 | **2026-12-01**（r315 · 12:0x） |
+| 核验状态 | arXiv API **`200`** + `application/atom+xml`（`published` 逐字 `2023-08-18T17:29:23Z`；updated `2024-02-06T18:00:18Z`；primary `cs.CL`；`comments` 逐字空）+ abs 页 **`200`**（44,532 B）+ OpenAlex **`200`**（2,566 / 2024-03-24 / `conference-paper`，查询日 2026-12-01；source AAAI）+ PDF 首页 **`200`**（3,128,193 B，`%PDF-` 头 + `pdftotext` 可解析）。条目级查重：`2308.09687` 与标题 `Graph of Thoughts` 在 `PAPERS.md` **0 命中**。 |
+
+## 536. CRITIC: Large Language Models Can Self-Correct with Tool-Interactive Critiquing
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | CRITIC: Large Language Models Can Self-Correct with Tool-Interactive Critiquing |
+| 作者（前 3） | Zhibin Gou · Zhihong Shao · Yeyun Gong（共 **7** 位，另 Yelong Shen / Yujiu Yang / Nan Duan / Weizhu Chen；机构 = Tsinghua University + Microsoft） |
+| 年份 | **2023**（arXiv API `published` 逐字 `2023-05-19T15:19:44Z`；updated `2024-02-21T12:59:21Z`） |
+| 会议 / 期刊 | **ICLR 2024**（arXiv `comments` 逐字 `ICLR 2024`；OpenAlex `type=conference-paper` / source = International Conference on Learning Representations / publication_date 2024-05-31） |
+| 被引数 | **1,231**（OpenAlex `10.48550/arxiv.2305.11738`，查询日 **2026-12-01**，`type=conference-paper`） |
+| arXiv / DOI | <https://arxiv.org/abs/2305.11738> ｜ `10.48550/arXiv.2305.11738` |
+| 一句话贡献 | 提出 **CRITIC**：让 LLM 像人一样**用外部工具交叉核查**（搜索引擎查事实、代码解释器调 bug）自己的初稿，再**据工具反馈逐步修订**；在自由问答、数学程序合成、毒性消减三类任务上一致提升，并强调**外部反馈**才是自我改进的关键（摘要口径，作者自报）。 |
+| 与我们工作的关系 | **harness（主 · 自修正回路与工具反馈）**：<b>动作</b>：把「产出 → 工具核查 → 据反馈修订」做成显式回路，记录**触发修订的判据**与每次工具调用；<b>判据</b>：分开统计「判分器出错」与「模型无视反馈」两类失败。<br>**posttrain（次 · 可验证奖励）**：<b>动作</b>：用 checker 的 pass/fail 或错误信息作反馈信号，构造「初次错→核查→改正」的 SFT/RL 轨迹。<br>**designflow（次 · 题面判分）**：<b>动作</b>：判分器应输出**结构化错误信息**而非仅总分，便于 agent 据此修订；<b>判据</b>：比较自然语言批评 vs 结构化反馈对可修订率的影响。<br>**pretrain / vision / data / zhulong**：无直接建议（显式写「无」）。 |
+| 首次收录 | **2026-12-01**（r315 · 12:0x） |
+| 核验状态 | arXiv API **`200`** + `application/atom+xml`（`published` 逐字 `2023-05-19T15:19:44Z`；updated `2024-02-21T12:59:21Z`；primary `cs.CL`；`comments` 逐字 `ICLR 2024`）+ abs 页 **`200`**（41,868 B）+ OpenAlex **`200`**（1,231 / 2024-05-31 / `conference-paper`，查询日 2026-12-01；source ICLR）+ PDF 首页 **`200`**（1,581,312 B，`%PDF-` 头 + `pdftotext` 可解析，首页 `Published as a conference paper at ICLR 2024` 已核）。条目级查重：`2305.11738` 与标题 `CRITIC` 在 `PAPERS.md` **0 命中**。 |
+
+## 537. Open Problems and Fundamental Limitations of Reinforcement Learning from Human Feedback
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Open Problems and Fundamental Limitations of Reinforcement Learning from Human Feedback |
+| 作者（前 3） | Stephen Casper · Xander Davies · Claudia Shi（共 **32** 位，末位 Dylan Hadfield-Menell；机构 = MIT CSAIL / Harvard 等） |
+| 年份 | **2023**（arXiv API `published` 逐字 `2023-07-27T22:29:25Z`；updated `2023-09-11T17:25:24Z`） |
+| 会议 / 期刊 | **TMLR（Transactions on Machine Learning Research）**（OpenAlex `type=article` / source = Transactions on machine learning research / publication_date 2023-12-01；arXiv `comments` 空） |
+| 被引数 | **1,165**（OpenAlex `10.48550/arxiv.2307.15217`，查询日 **2026-12-01**，`type=article`） |
+| arXiv / DOI | <https://arxiv.org/abs/2307.15217> ｜ `10.48550/arXiv.2307.15217` |
+| 一句话贡献 | **系统化梳理 RLHF 的开放问题与根本局限**：① 综述 RLHF 及其相关方法的缺陷；② 概览理解 / 改进 / 补充 RLHF 的技术；③ 提出**审计与披露标准**以加强社会监督；强调 RLHF 的局限性与「多管齐下」开发更安全 AI 的必要（摘要口径）。 |
+| 与我们工作的关系 | **posttrain（主 · 奖励设计与对齐风险）**：<b>动作</b>：在「可验证奖励（checker pass/fail）+ 学习奖励模型」的 RL 里，显式列 **reward hacking / 偏好数据偏差 / 能力失败 vs 对齐失败** 三类风险，并为每轮 run 记最小审计日志；<b>判据</b>：把「规格投机（做对错的但能过）」单列，不计入能力提升。<br>**pretrain（次 · 对齐声明）**：<b>动作</b>：论文/报告里对「对齐」的表述须区分能力与对齐，承认 RLHF 局限。<br>**harness（次 · 评测）**：<b>动作</b>：评测加入「过检但错」的负例子集，防单一 pass 率掩盖规格投机。<br>**vision / data / zhulong / designflow**：无直接建议（显式写「无」）。 |
+| 首次收录 | **2026-12-01**（r315 · 12:0x） |
+| 核验状态 | arXiv API **`200`** + `application/atom+xml`（`published` 逐字 `2023-07-27T22:29:25Z`；updated `2023-09-11T17:25:24Z`；primary `cs.AI`；`comments` 空）+ abs 页 **`200`**（44,688 B）+ OpenAlex **`200`**（1,165 / 2023-12-01 / `article`，查询日 2026-12-01；source TMLR）+ PDF 首页 **`200`**（1,581,276 B，`%PDF-` 头 + `pdftotext` 可解析，首页 `Open Problems and Fundamental Limitations of RLHF` 已核）。条目级查重：`2307.15217` 与标题关键词在 `PAPERS.md` **0 命中**。 |
+
+## 538. Improving Factuality and Reasoning in Language Models through Multiagent Debate
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Improving Factuality and Reasoning in Language Models through Multiagent Debate |
+| 作者（前 3） | Yilun Du · Shuang Li · Antonio Torralba（共 **5** 位，另 Joshua B. Tenenbaum / Igor Mordatch；机构 = MIT CSAIL） |
+| 年份 | **2023**（arXiv API `published` 逐字 `2023-05-23T17:55:11Z`；updated `2023-05-23T17:55:11Z`） |
+| 会议 / 期刊 | **ICML 2024**（OpenAlex `type=conference-paper` / source = International Conference on Machine Learning / publication_date 2024-07-08；arXiv `comments` 逐字 `Project Webpage and Code: https://composable-models.github.io/llm_debate/`） |
+| 被引数 | **3,000**（OpenAlex `10.48550/arxiv.2305.14325`，查询日 **2026-12-01**，`type=conference-paper`） |
+| arXiv / DOI | <https://arxiv.org/abs/2305.14325> ｜ `10.48550/arXiv.2305.14325` |
+| 一句话贡献 | 让**多个 LLM 实例在多轮中各自提出并辩论**其回答与推理过程，最终收敛到共同答案；作者自报在数学与策略推理上显著提升，并提高事实正确性、减少幻觉；可直接用于黑盒模型、对所有任务用同一流程与提示（「society of minds」，摘要口径）。 |
+| 与我们工作的关系 | **harness（主 · 多 agent 评测）**：<b>动作</b>：把「多实例辩论」作为可选臂，与单模型/自洽投票对比；<b>判据</b>：区分「辩论真提升事实性」与「只是多次采样多数投票」，记录轮数与实例数的成本。<br>**posttrain（次 · 多智能体训练）**：<b>动作</b>：辩论轨迹可做多 agent SFT；<b>判据</b>：把「收敛到正确答案」与「收敛到一致但错误」分开统计。<br>**designflow（次 · 多解核验）**：<b>动作</b>：对可验证任务，让多实例独立求解后投票/辩论，可降低单次采样噪声。<br>**pretrain / vision / data / zhulong**：无直接建议（显式写「无」）。 |
+| 首次收录 | **2026-12-01**（r315 · 12:0x） |
+| 核验状态 | arXiv API **`200`** + `application/atom+xml`（`published` 逐字 `2023-05-23T17:55:11Z`；updated `2023-05-23T17:55:11Z`；primary `cs.CL`；`comments` 逐字含项目页链接）+ abs 页 **`200`**（43,298 B）+ OpenAlex **`200`**（3,000 / 2024-07-08 / `conference-paper`，查询日 2026-12-01；source ICML）+ PDF 首页 **`200`**（1,779,875 B，`%PDF-` 头 + `pdftotext` 可解析）。条目级查重：`2305.14325` 与标题 `Improving Factuality and Reasoning` 在 `PAPERS.md` **0 命中**。 |
