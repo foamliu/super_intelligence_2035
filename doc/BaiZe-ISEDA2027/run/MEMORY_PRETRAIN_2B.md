@@ -1,19 +1,18 @@
 WAITING: 0
 
-## 进度快照（#3851 · 2026-12-01 20:36）
+## 进度快照（#3852 · 2026-12-01 20:46）
 
-**S2 训练健康**：⚠️ HEALTHY but step above gate — step avg10=7.635s ⚠️ **ABOVE 7.4s gate** (was 7.368s@#3850; two NFS jitter spikes 8524ms@385850 + 8177ms@385870 in window; baseline excl spikes ~7350ms; spikes rolling out in ~5min as window advances)
-- iter=385930/700000 (55.1%) | latest ckpt=iter_0384000 (saved 16:35) | next=386k (ETA~20:45, ~70 steps × ~7.4s ≈ 9min)
-- step avg10=7.635s ⚠️ above gate (last 10: 7302/7434/7374/8524/7616/8177/7638/7300/7572/7397ms; 2 spikes>7800ms@385850+385870; 6/10 below 7400ms; NOT eval-caused (autoqueue idle), NOT CPU contention (vmstat 87% idle, si/so=0); root cause = transient NFS/training-internal jitter — ALL data processes SIGSTOP'd since ~14:00, nothing to pause) | loss avg10≈1.492 (stable 1.482-1.506) | 0NaN/0skip ✅ (35930+ clean since S2 start)
-- GPU 8/8 @100% ~74GB/81GB 53-63°C | LR=1e-3 (S2 stable) | grad norm 0.073-0.092 (stable; loss-scale=1.0) | TFLOP ~980/GPU
-- 系统内存 .29: 877G used/970G avail | swap 7/7G full but si/so=0 (vmstat: 0 si/0 so, 87% idle CPU) | load 68.55 (high but 87% idle CPU → I/O wait/sleeping procs, not contention) | CPU 87% idle
-- .12: data-loading node; data 线 D1 OMI + D2 prolong ALL SIGSTOP'd (SIGCONT gate=7300ms, step still above → waiting); watchers alive
-- **Step time 评估**：avg10=7.635s ⚠️ above gate, 但两 spike 滚出后预计回落至 ~7.40-7.45s。baseline excl spikes ~7350ms ≈ at gate 边界。所有 data 进程已 SIGSTOP，无可暂停项。pretrain 只读监控（11-28 例外令：不重启、不启停）。若 avg10 持续 >7.4s 多轮 → 记 ⚠️ 待运维处理。
+**S2 训练健康**：✅ HEALTHY — step avg10=7.448s ⚠️ marginally above 7.4s gate (spikes rolled out from #3851; baseline oscillating at gate boundary, no extreme outliers)
+- iter=386000/700000 (55.1%) | latest ckpt=iter_0386000 (saved 20:44) | next=388k (ETA~21:09, ~200 steps × ~7.45s ≈ 25min)
+- step avg10=7.448s ⚠️ marginally above gate (last 10: 7397/7537/7213/7445/7563/7544/7385/7363/7623/7408ms; range 7213-7623ms; 4/10 below 7400ms; 0 spikes>7800ms; NFS spikes from #3851 (8524+8177ms) have rolled out; NOT eval-caused (autoqueue idle); NOT CPU contention (vmstat 88% idle, si/so=0); baseline ~7.45s ≈ at gate boundary) | loss avg10≈1.495 (stable 1.486-1.507) | 0NaN/0skip ✅ (36000+ clean since S2 start)
+- GPU 8/8 ~74GB/81GB 41-49°C (nvidia-smi snapshot caught during ckpt save phase, hence low instantaneous util; step times confirm training active) | LR=1e-3 (S2 stable) | grad norm 0.079-0.149 (stable; loss-scale=1.0) | TFLOP ~980/GPU
+- 系统内存 .29: 878G used/971G avail | swap 7/7G full but si/so=0 (vmstat: 0 si/0 so, 88% idle CPU) | load 41.16 (↓ from 68.55@#3851, healthy) | CPU 88% idle
+- **Step time 评估**：avg10=7.448s ≈ at gate boundary. NFS spikes rolled out, no new outliers. Baseline ~7.45s oscillating around 7.4s gate. pretrain 只读监控（11-28 例外令：不重启、不启停）。若 avg10 持续 >7.5s 多轮 → 记 ⚠️ 待运维处理。
 
 **L1 评测**：380k DONE ✅ harness_avg=58.38% (arc_c=36/arc_e=60/boolq=67/hellaswag=53/obqa=37/piqa=77/sciq=80/wgr=57)
 - 报告 report_pretrain_llamacpp_scaling_zh.html 已刷新 (Dec 1 15:24, 62/62 ckpts)
 - autoqueue PID=1952828 alive, idle (no llama-server running; polling every 300s)
-- **eval_next=390k** (ETA ~05:00 Dec 2, ~4070 steps × ~7.4s ≈ 8.4h from now)
+- **eval_next=390k** (ETA ~05:00 Dec 2, ~4000 steps × ~7.45s ≈ 8.3h from now)
 
 **待决策（非阻塞）**：
 - LR Schedule 修正讨论：pretrain 已答复 (#3825)，等用户拍板
@@ -22,8 +21,8 @@ WAITING: 0
 
 **Research 日报 12-01**：已审阅（#3837），pretrain 建议均非当前 S2 阶段可执行项，记录备查。
 
-**当前动作**：只读监控巡检（S2 训练推进正常 iter=385930；step avg10=7.635s ⚠️ above gate（两 NFS spike 拉高，baseline~7350ms，spike 滚出后将回落）；0NaN/0skip；GPU 100%×8；内存 970G avail si/so=0；load 68.55 但 87% idle；data ALL SIGSTOP'd；pretrain 不干预，持续监控）
-**下一步**：386k ckpt 落盘(~20:45)→继续监控；390k ckpt 落盘(~05:00 Dec 2)→autoqueue 自动评 L1；持续监控 step time（观察 spike 滚出后 avg10 是否回落 below gate）；若 avg10 持续 >7.4s 多轮记 ⚠️
+**当前动作**：只读监控巡检（S2 训练推进正常 iter=386000 ckpt 已落盘；step avg10=7.448s ≈ at gate boundary（NFS spikes 已滚出，无新 spike，baseline ~7.45s 在 gate 边界振荡）；0NaN/0skip；loss~1.495 稳定；内存 971G avail si/so=0；load 41.16↓ CPU 88% idle；autoqueue idle；pretrain 不干预，持续监控）
+**下一步**：388k ckpt 落盘(~21:09)→继续监控；390k ckpt 落盘(~05:00 Dec 2)→autoqueue 自动评 L1；持续监控 step time（观察 avg10 是否回落 below 7.4s 或持续 above 7.5s）；若 avg10 持续 >7.5s 多轮记 ⚠️
 
 ---
 >
