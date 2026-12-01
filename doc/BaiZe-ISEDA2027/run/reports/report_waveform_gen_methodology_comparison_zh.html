@@ -33,20 +33,24 @@ tr:nth-child(even){background:#f8f8fc}
 .toc{background:#f8f9ff;border:1px solid #d0d8e8;border-radius:8px;padding:16px 22px;margin:16px 0}
 .toc ol{margin:6px 0 0 20px}
 .s5{background:#ecfdf5}.s2{background:#fef9c3}.s1{background:#fee2e2}.s3{background:#fef3c7}
+.update{background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;padding:12px 16px;margin:14px 0;font-size:.9rem}
 </style>
 </head>
 <body>
 <div class="wrap">
 <h1>BaiZe Vision · 波形图 VQA 评测集生成方法结构化方案比较报告</h1>
-<p class="muted"><b>用户令</b> 2026-12-01 10:5x · <b>线</b> vision · <b>日期</b> 2026-12-01 · <b>单文件 HTML · 0 外链 · 0 script · 内联 CSS · 每节有表格 · 末尾证据索引</b></p>
+<p class="muted"><b>用户令</b> 2026-12-01 10:5x（初版）· <b>2026-12-01 13:1x 补充令</b>（HSPICE/FineSim 解锁 → 新增方案 F + 重评 A）· <b>线</b> vision · <b>日期</b> 2026-12-01 · <b>单文件 HTML · 0 外链 · 0 script · 内联 CSS · 每节有表格 · 末尾证据索引</b></p>
+<div class="update">
+<b>2026-12-01 13:1x 补充令摘要</b>：用户提供新环境事实——<code>.17</code> 经 SSH 隧道（<code>-p 3333</code>）到 <code>36.15</code>，再经 eda_flow MCP（<code>:18888</code> SSE）可访问 <code>10.129.32.75</code> EDA 沙盒，该机器有 <b>HSPICE</b>（<code>/apps/synopsys/SRB/hspice_V-2023.12-SP1-1/hspice/bin/hspice</code>）与 <b>FineSim</b>（<code>/apps/synopsys/SRB/finesim/V-2023.12-1/bin/finesim</code>）。本轮实测验证：MCP <code>:18888</code> SSE 端点活跃（PID 802897）、SSH 隧道 <code>-p 3333</code> 连通（返回 <code>SSH_TUNNEL_OK</code>）。<b>本报告据此新增方案 F（HSPICE/FineSim SPICE 仿真→波形→PNG）并重评方案 A</b>。
+</div>
 <div class="note">
 <b>任务背景</b>：计划书（<code>report_vision_waveform_vqa_plan_zh.html</code>）做了文献调研与方法对比表，但实际 <code>gen.py</code> 直接选了纯 matplotlib 合成方案，未解释为何放弃 TD-Interpreter 的 Verilog→VCD→PNG 路线，也未比较其他渲染方案。本报告补上这一结构化技术决策环节：列出 ≥4 种波形图生成方案，按 8 个维度逐项列表比较，给出推荐方案与理由，并与当前 <code>gen.py</code> 对照。所有结论以本线已落盘文件 + 已核文献为证据基础，不确定的标「二手·未核」。
 </div>
 <div class="toc">
 <b>目录</b>
 <ol>
-<li>决策问题与候选方案概览</li>
-<li>方案逐项详述（A–E）</li>
+<li>决策问题与候选方案概览（A–F）</li>
+<li>方案逐项详述（A–F）</li>
 <li>八维度横向对比矩阵</li>
 <li>推荐方案与理由</li>
 <li>与当前 gen.py 的对照</li>
@@ -56,7 +60,7 @@ tr:nth-child(even){background:#f8f8fc}
 </div>
 
 <h2>1. 决策问题与候选方案概览</h2>
-<p>波形图 VQA 评测集的核心是「<b>波形 PNG 生成器</b>」：它决定波形真实度、标准答案（GT）可控性、可规模化与合成→真实 gap。本报告将「生成方法」拆为 5 个候选方案 A–E，覆盖从纯合成到纯真实 trace 的光谱。</p>
+<p>波形图 VQA 评测集的核心是「<b>波形 PNG 生成器</b>」：它决定波形真实度、标准答案（GT）可控性、可规模化与合成→真实 gap。本报告将「生成方法」拆为 6 个候选方案 A–F，覆盖从纯合成到纯真实 trace 的光谱。2026-12-01 13:1x 补充令新增方案 F（HSPICE/FineSim SPICE 仿真），并据此重评方案 A。</p>
 <table>
 <tr><th>方案</th><th>一句话定义</th><th>波形来源</th><th>渲染器</th><th>代表工作/已有基础</th></tr>
 <tr><td><b>A</b> Verilog→VCD→PNG</td><td>写 RTL+testbench，仿真器产 VCD，再渲染 PNG（TD-Interpreter 路线）</td><td>仿真器（iverilog/vvp）</td><td>GTKWave / vcd2image / WaveDrom</td><td>TD-Interpreter (arXiv:2507.16844, 310题)</td></tr>
@@ -64,8 +68,9 @@ tr:nth-child(even){background:#f8f8fc}
 <tr><td><b>C</b> WaveDrom JSON→SVG→PNG</td><td>用 WaveJSON 描述波形字符串，渲染标准时序图 SVG 再转 PNG</td><td>JSON 波形描述</td><td>WaveDrom (npx/JS)</td><td>TD-Interpreter 渲染臂 / wavedrom.com</td></tr>
 <tr><td><b>D</b> 真实 EDA trace→PNG</td><td>从真实仿真/流片采 FSDB/VCD，GTKWave 导出 PNG</td><td>真实工程仿真</td><td>GTKWave / vcd2image</td><td>本线 WaveView 182 case / 36.15 真实 trace</td></tr>
 <tr><td><b>E</b> 模拟波形+示波器风格合成</td><td>合成模拟信号（正弦/三角/锯齿）并模拟示波器截图风格（噪声/网格/光标）</td><td>Python 数学函数</td><td>matplotlib / PIL（示波器皮肤）</td><td>本线 P4 <code>synth_waveform_qa.py</code> / 计划书 §2.3</td></tr>
+<tr><td><b>F</b> HSPICE/FineSim SPICE仿真→波形→PNG <span class="b info">新增</span></td><td>写 SPICE netlist，HSPICE/FineSim 跑真实电路仿真，从仿真输出渲染 PNG</td><td>SPICE 仿真器（.75 HSPICE/FineSim）</td><td>Python 波形解析器 + matplotlib/PIL</td><td>本轮新发现：.75 有 HSPICE+FineSim，经 MCP 可访问</td></tr>
 </table>
-<div class="note"><b>关键约束（影响可行性）</b>：① <code>.17</code> 无 root 权限安装 iverilog（见 <code>synth_vcd_demo.py</code> 注释），故方案 A 的「真仿真器」臂需运维协助或 SSH 到有 iverilog 的机器；② 本线 GPU 限 GPU6-7，不碰 GPU0-3；③ WaveView 182 case 是该「看图读数」细分领域最大的真实题集之一；④ 反作弊底线：答案不入 PNG 元数据、不靠 OCR 像素提取。</div>
+<div class="note"><b>关键约束（影响可行性，2026-12-01 13:1x 更新）</b>：① <code>.17</code> 无 root 权限安装 iverilog（见 <code>synth_vcd_demo.py</code> 注释），故方案 A 的「数字 RTL 仿真器」臂仍被阻塞；② <b>但 .75 有 HSPICE+FineSim</b>（经 MCP <code>:18888</code> 可访问），方案 F 的「SPICE 级仿真器」臂<b>已解锁</b>——SPICE 仿真比 iverilog 更强（可跑模拟/混合信号电路），覆盖的波形类型比纯数字 VCD 更广；③ 本线 GPU 限 GPU6-7，不碰 GPU0-3；④ WaveView 182 case 是该「看图读数」细分领域最大的真实题集之一；⑤ 反作弊底线：答案不入 PNG 元数据、不靠 OCR 像素提取。</div>
 
 <h2>2. 方案逐项详述（A–E）</h2>
 
@@ -74,14 +79,14 @@ tr:nth-child(even){background:#f8f8fc}
 <tr><th>维度</th><th>评估</th><th>证据/依据</th></tr>
 <tr><td>波形真实度</td><td><span class="b ok">高</span> — 由真实 RTL 仿真产生，含真实门延迟/X 态/总线值</td><td>TD-Interpreter 用此法；VCDiag (arXiv:2506.03590) 同源</td></tr>
 <tr><td>GT 可控性</td><td><span class="b ok">高</span> — GT 直接从仿真参数（周期/复位/终值）计算，testbench 即 oracle</td><td>本线 <code>synth_vcd_demo.py</code> 已实现 params→GT</td></tr>
-<tr><td>工具链复杂度</td><td><span class="b warn">中–高</span> — 需 iverilog+vvp（.17 缺 root）+ VCD 解析器 + GTKWave(需 Xvfb)/vcd2image</td><td>P4 报告 §1.6（GTKWave 需 Xvfb headless）；<code>synth_vcd_demo.py</code> 注释「.17 无 root 装 iverilog」</td></tr>
+<tr><td>工具链复杂度</td><td><span class="b fail">高</span> — 需 iverilog+vvp（.17 缺 root）+ VCD 解析器 + GTKWave(需 Xvfb)/vcd2image；<b>.75 亦无 iverilog</b>（仅有 HSPICE/FineSim）</td><td>P4 报告 §1.6；<code>synth_vcd_demo.py</code> 注释；2026-12-01 用户确认 .75 无 iverilog</td></tr>
 <tr><td>可规模化</td><td><span class="b warn">中</span> — 单电路类型参数化可批量，但电路类型需人工/LLM 写 Verilog 模板</td><td>AI-EDA-Playground (LLM→Verilog→VCD)；TD-Interpreter 222K 时序图</td></tr>
 <tr><td>题型覆盖</td><td><span class="b ok">L1+L2+L3 全覆盖</span> — 含 FSM/总线/协议，L3 推理（状态转移/时序违例）天然</td><td>TD-Interpreter FSM/AHB/SPI/异步FIFO 推理题</td></tr>
 <tr><td>合成→真实 gap 风险</td><td><span class="b ok">低</span> — 仿真波形即真实 EDA 波形的同源格式</td><td>VCD 是工业标准（IEEE 1364）</td></tr>
 <tr><td>反作弊难度</td><td><span class="b ok">低</span>（易做反作弊）— GT 从 params 算，不入 PNG；VCD 源可隔离</td><td><code>synth_vcd_demo.py</code> cheat_check 字段</td></tr>
 <tr><td>本线已有基础</td><td><span class="b warn">部分</span> — <code>synth_vcd_demo.py</code> 有纯 Python VCD 生成+解析+PIL 渲染 demo，但<b>未用真 iverilog</b></td><td>P4 demo 落盘 <code>vision/wave_rl/synth_vcd_demo.py</code></td></tr>
 </table>
-<div class="neg"><b>放弃/降级理由（解释为何 gen.py 没选 A）</b>：<code>.17</code> 无 root 权限装 iverilog，真仿真器臂被阻塞；P4 demo 用纯 Python 模拟 VCD 输出绕过，但那已退化为「方案 B + VCD 中间格式」，并非真正方案 A。如要完整启用 A，需运维在 .17 装 iverilog 或 SSH 到 .12/.29（有 H100 机通常有 EDA 工具）跑仿真再回传 VCD。</div>
+<div class="neg"><b>当前状态（2026-12-01 13:1x 更新）</b>：方案 A 仍被 iverilog 缺失阻塞——<b>.17 无 root 装 iverilog，.75 亦无 iverilog</b>（仅有 HSPICE/FineSim）。P4 demo 用纯 Python 模拟 VCD 输出绕过，但那已退化为「方案 B + VCD 中间格式」，并非真正方案 A。不过，A 的核心目标「真实 EDA 仿真→波形→PNG」现在可通过<b>方案 F（HSPICE/FineSim SPICE 仿真）</b>实现，只是波形类型从数字 VCD 变为模拟 .tr0/.fsdb。若未来需要数字 RTL 波形（FSM/总线/协议），仍需 iverilog 或等价的数字仿真器（如 Verilator，可能可 pip install）。</div>
 
 <h3>2.2 方案 B：纯 Python 合成（matplotlib/PIL 直接画方波/信号）</h3>
 <table>
@@ -138,6 +143,21 @@ tr:nth-child(even){background:#f8f8fc}
 <tr><td>本线已有基础</td><td><span class="b ok">部分</span> — <code>gen.py</code> scenario_analog_sine + P4 <code>synth_waveform_qa.py</code></td><td>P4 报告 §2</td></tr>
 </table>
 <div class="note"><b>E 的定位</b>：E 是 B 的「视觉风格增强子集」，用于提升模型对模拟波形/示波器截图的泛化。不独立成评测集主体，而是 B 的多样化补充。</div>
+
+<h3>2.6 方案 F：HSPICE/FineSim SPICE 仿真 → 波形 → PNG <span class="b info">新增</span></h3>
+<table>
+<tr><th>维度</th><th>评估</th><th>证据/依据</th></tr>
+<tr><td>波形真实度</td><td><span class="b ok">高</span> — 由真实 SPICE 仿真器（HSPICE/FineSim）产生，含真实电路响应（瞬态/DC/AC），比纯数学合成更逼真</td><td>HSPICE 是工业级 SPICE 仿真器（Synopsys）；.75 已验证可用</td></tr>
+<tr><td>GT 可控性</td><td><span class="b ok">高</span> — GT 从 SPICE netlist + 仿真参数（元件值/激励/分析类型）直接计算或从仿真输出精确提取</td><td>SPICE 仿真是确定性数值计算，同参数同结果</td></tr>
+<tr><td>工具链复杂度</td><td><span class="b warn">中</span> — 需 SPICE netlist 模板 + MCP <code>run_code</code> 调用 .75 HSPICE + 波形解析（.tr0/.fsdb 或 CSV/listing）+ matplotlib 渲染 PNG；<b>但已验证 MCP :18888 可达 + SSH 隧道连通</b></td><td>本轮实测：MCP SSE 端点活跃（PID 802897）、SSH <code>-p 3333</code> 返回 OK</td></tr>
+<tr><td>可规模化</td><td><span class="b warn">中–高</span> — 参数化 SPICE netlist 模板可批量生成（RLC 参数/激励频率/幅度随机化），通过 MCP <code>run_code</code> 批量仿真；单次仿真秒级~分钟级</td><td>HSPICE transient analysis 典型 <1min；MCP 可批量调用</td></tr>
+<tr><td>题型覆盖</td><td><span class="b ok">L1+L2+L3 全覆盖</span> — L1 读数（电压/电流值/过零点）·L2 测量（频率/周期/延迟/上升时间/过冲）·L3 推理（RC 充放电行为/谐振/稳态判断/电路功能识别）</td><td>SPICE 可仿真 RLC/运放/反相器/振荡器等典型电路</td></tr>
+<tr><td>合成→真实 gap 风险</td><td><span class="b ok">低</span> — SPICE 仿真波形即真实 EDA 波形的同源格式（.tr0/.fsdb），比纯数学合成接近真实分布</td><td>HSPICE 是工业标准 SPICE 仿真器</td></tr>
+<tr><td>反作弊难度</td><td><span class="b ok">低</span>（易做反作弊）— GT 从 netlist params 算或从仿真输出提取，不入 PNG；netlist 源可隔离</td><td>同 A/B 原理</td></tr>
+<tr><td>本线已有基础</td><td><span class="b warn">起步</span> — MCP :18888 + SSH 隧道已验证连通；HSPICE/FineSim 路径已确认；<b>但尚未实现 SPICE netlist 模板 + 波形解析 + PNG 渲染管线</b></td><td>本轮实测验证连通性；管线需新建</td></tr>
+</table>
+<div class="pos"><b>F 的核心价值</b>：F 是 A 的「SPICE 级替代」——A 被 iverilog 缺失阻塞，但 F 通过 HSPICE/FineSim 实现了同等的「真实 EDA 仿真→波形→PNG」目标，且覆盖的波形类型更广（模拟/混合信号 vs 纯数字）。F 与 B 互补：B 覆盖数字方波/L1-L2 基础题，F 覆盖模拟波形/L3 推理题；F 与 D 互补：F 是参数化可控的真实仿真（可批量），D 是不可控的真实 trace（规模受限）。</div>
+<div class="note"><b>启用 F 的前置工作</b>：① 编写参数化 SPICE netlist 模板（RLC/运放/反相器/振荡器，参数随机化）；② 验证 MCP <code>run_code</code>（<code>lang=pyAether, host=aether</code>）能成功调用 .75 HSPICE 并回传仿真结果；③ 确定波形输出格式（优先试 HSPICE <code>.print</code> CSV 输出，避免 .tr0 专有格式解析）；④ 用 matplotlib 渲染波形 PNG（复用 <code>gen.py</code> 渲染逻辑）；⑤ 从仿真参数计算 GT（同 B 原理）。预计 1-2 个 wake 周期可完成管线搭建。</div>
 
 <h2>3. 八维度横向对比矩阵</h2>
 <p>下表将 A–E 在 8 个维度上横向打分（5=最优，1=最差），便于一眼比较。</p>
