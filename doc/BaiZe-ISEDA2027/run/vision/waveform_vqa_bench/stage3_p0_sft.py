@@ -170,7 +170,7 @@ def stage_data(n_target=5000, seed_start=999, n_seeds=5):
                     item = dict(item, qid=qid)
                 seen_qids.add(qid)
                 cot = make_cot(item)
-                img_path = os.path.join(TRAIN_DIR, item["image"])
+                img_path = os.path.join(BENCH_DIR, item["image"])
                 record = {
                     "id": qid,
                     "image": img_path,
