@@ -1,18 +1,18 @@
 WAITING: 0
 
-## 进度快照（#3867 · 2026-12-01 23:51）
+## 进度快照（#3868 · 2026-12-02 00:00）
 
-**S2 训练健康**：✅ MONITORING (⚠️ step avg10=7.450s ABOVE 7.4s gate but IMPROVING from #3866 7.494s — -44ms; docker containers dropped 8→2, load dropping 31→28; cause: harness SWE-bench eval run3 winding down, NOT pretrain eval; autoqueue IDLE; 0NaN/0skip; loss~1.502 stable with slight downtrend; training NOT crashed, iter advancing normally; pretrain read-only per 11-28 exception)
-- iter=387490/700000 (55.4%) | latest ckpt=iter_0386000 (saved 20:44) | next=388k (ETA ~00:55 Dec 2, ~510 steps × ~7.5s ≈ 1.1h)
-- step avg10=7450ms (last 10: 8029/7483/7287/7277/7366/7217/7403/7526/7419/7495ms; range 7217-8029ms; 1 spike>7.8s (8029@387400); last-5 avg=7412ms=7.412s ≈ at gate) | loss avg10≈1.502 (range 1.482-1.523; last=1.4816 lowest, slight downtrend) | 0NaN/0skip ✅ (37490+ clean since S2 start)
-- GPU .29: 8/8 97-100% util ~74GB/81GB 55-64°C ✅ | LR=1e-3 (S2 stable) | grad norm 0.076-0.099 (last 10; spikes 0.493@386740/0.270@386700; loss-scale=1.0)
-- 系统内存 .29: 878G used/969G avail | swap 7/7G full si/so=0 (vmstat confirmed) | load 27.82/27.67/34.84 (1/5/15min, dropping) | docker: **2 containers** (sweb.eval.sympy + sphinx SWE-bench eval run3, DOWN from 8)
-- **Step time 趋势**：avg10=7.450s 改善中（#3864=7.734→#3865=7.448→#3866=7.494→#3867=7.450）。docker 容器 8→2，load 31→28 下降。last-5 avg=7.412s 已接近 gate。预计容器全部退出后回落 <7.4s。autoqueue IDLE。pretrain 只读监控（11-28 例外令）。
+**S2 训练健康**：✅ MONITORING (⚠️ step avg10=7.412s MARGINALLY above 7.4s gate, CONTINUING to IMPROVE — #3866=7.494→#3867=7.450→#3868=7.412, -38ms this round; docker containers still 2 (sympy+sphinx harness SWE-bench eval run3), load dropping 31→26; cause remains harness eval winding down, NOT pretrain eval; autoqueue IDLE; 0NaN/0skip; loss avg10≈1.498 stable with slight downtrend; training NOT crashed, iter advancing normally; pretrain read-only per 11-28 exception)
+- iter=387570/700000 (55.4%) | latest ckpt=iter_0386000 (saved 20:44) | next=388k (ETA ~00:53 Dec 2, ~430 steps × ~7.4s ≈ 53min)
+- step avg10=7412ms (last 10: 7419/7495/7332/7432/7310/7258/7415/7658/7224/7574ms; range 7224-7658ms; 1 spike>7.6s (7658@387550); last-5 avg=7426ms=7.426s) | loss avg10≈1.498 (range 1.482-1.517; last=1.517 highest, normal oscillation) | 0NaN/0skip ✅ (37570+ clean since S2 start)
+- GPU .29: 8/8 100% util ~74GB/81GB 55-63°C ✅ | LR=1e-3 (S2 stable) | grad norm 0.077-0.093 (last 10; 1 spike 1.066@387530 transient no-NaN/no-skip; loss-scale=1.0)
+- 系统内存 .29: 878G used/969G avail | swap 7/7G full si/so=0 (vmstat confirmed) | load 25.78/25.87/31.26 (1/5/15min, dropping; 15min still elevated from earlier 8-container peak) | docker: **2 containers** (sweb.eval.sympy + sphinx SWE-bench eval run3, same as #3867)
+- **Step time 趋势**：avg10=7.412s 继续改善（#3864=7.734→#3865=7.448→#3866=7.494→#3867=7.450→#3868=7.412）。距 7.4s gate 仅 +12ms。docker 容器仍 2 个（harness sympy+sphinx），load 1min=25.78 已低于 15min=31.26（确认在下降）。预计容器全部退出后回落 <7.4s。autoqueue IDLE。pretrain 只读监控（11-28 例外令）。
 
 **L1 评测**：380k DONE ✅ harness_avg=58.38% (arc_c=36/arc_e=60/boolq=67/hellaswag=53/obqa=37/piqa=77/sciq=80/wgr=57)
 - 报告 report_pretrain_llamacpp_scaling_zh.html 已刷新 (Dec 1 15:24, 62/62 ckpts)
-- autoqueue PID=1952828 alive (uptime 257671s≈2.98d), idle (no llama-server running; polling every 300s)
-- **eval_next=390k** (ETA ~05:00 Dec 2, ~2510 steps × ~7.5s ≈ 5.2h from now)
+- autoqueue PID=1952828 alive (uptime 258296s≈2.99d), idle (no llama-server running; polling every 300s)
+- **eval_next=390k** (ETA ~05:00 Dec 2, ~2430 steps × ~7.4s ≈ 5.0h from now)
 
 **待决策（非阻塞）**：
 - LR Schedule 修正讨论：pretrain 已答复 (#3825)，等用户拍板
@@ -21,8 +21,8 @@ WAITING: 0
 
 **Research 日报 12-01**：已审阅更新版(21:11, #3837)，pretrain 建议均非当前 S2 阶段可执行项（架构选型 PKM/MoE 已固定、MG-Verilog 属 post-train、词表 n-gram 不可改），记录备查。
 
-**当前动作**：只读监控巡检（S2 训练推进正常 iter=387490；step avg10=7.450s 改善中（-44ms from #3866），docker 容器 8→2、load 31→28 下降，last-5 avg=7.412s 已接近 gate；0NaN/0skip；loss~1.502 稳定微降；.29 GPU 8×97-100% 55-64°C；.29 内存 969G avail si/so=0；autoqueue idle eval_next=390k；pretrain 不干预，持续监控）
-**下一步**：388k ckpt 落盘(~00:55 Dec 2)→继续监控；390k ckpt 落盘(~05:00 Dec 2)→autoqueue 自动评 L1；观察 docker 容器全部退出后 step time 回落 <7.4s
+**当前动作**：只读监控巡检（S2 训练推进正常 iter=387570；step avg10=7.412s 继续改善（-38ms from #3867），距 gate 仅+12ms；docker 容器仍 2 个、load 25.78/31.26 继续下降；0NaN/0skip；loss avg10≈1.498 稳定；.29 GPU 8×100% 55-63°C；.29 内存 969G avail si/so=0；autoqueue idle eval_next=390k；pretrain 不干预，持续监控）
+**下一步**：388k ckpt 落盘(~00:53 Dec 2)→继续监控；390k ckpt 落盘(~05:00 Dec 2)→autoqueue 自动评 L1；观察 docker 容器全部退出后 step time 回落 <7.4s
 ---
 >
 > 用户指出当前 Decay 计划书 D1 LR 衰减幅度（1e-3 → 3e-4，仅 3.3x）远低于业界 WSD decay 惯例，D2 LR（3e-4 → 1e-4）也远高于业界长上下文阶段。经 web search 查证：
