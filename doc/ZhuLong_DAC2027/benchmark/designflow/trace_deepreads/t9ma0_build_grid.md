@@ -1,0 +1,21 @@
+# trace_deepread: t9ma0 — build_grid boundary / %E re-canonicalization
+
+- **trace**: `1795054812409_t9ma0.messages.json` (rongjiez @ hfeg0pjn200, mc17, cline v3 agent=lead, 259 msgs). scan kw: synopsys:12;waveview:10;netlist:8;analog:4 (waveview/analog kw 来自 agent list_allowed_files 列桌面文件;真实任务是 verification 波形比对脚本调试).
+- **真实意图**: rongjiez 维护 `compare_wave_new.pl`(compare_wave.pl 重构升级版,FSDB 波形 a2d/exp 对齐比对),问 `build_grid` 函数对一段 a2d 跳变序列边界如何处理(grid_step=5p): `1.248459000E-06 0 / 1.248487000E-06 X / 1.248555000E-06 1 / 1.248583000E-06 X / 1.248651000E-06 0`.
+- **agent 诊断**: 在 .75 用 python 模拟 build_grid,发现 `1.248555000E-06`(值 1)恰好落在网格点上但因浮点漂移晚一帧(1.248560000E-06)才翻成 1。根因: `grid_start=int(first/step)*step` 锚定 + 网格靠 `+= grid_step` 累加,累加点 `points[20]=1.2485549999999985e-06`(delta -1.48e-21 相对事件字面量 1.248555e-06),`event<=grid_point` 在该网格点为 FALSE → 推迟一帧。
+- **修复**: 旧版 `compare_wave.pl` 的 `divideTimeRange` 在循环里做 `$i=sprintf("%E",$i)` 再规范化消除 ULP 漂移;build_grid 原本缺这一步。rongjiez 让 agent 改 build_grid 与 divideTimeRange 对齐(在哪加 sprintf("%E")),agent 在循环体开头加 `$grid_point=sprintf("%E",$grid_point);`,验证修复后 1.248555E-06→1(与 divideTimeRange 一致)。
+- **session 后段**: rongjiez 继续问 compare_wave_new.pl 的 record_result 生成 shift_debug_EXP_signals.wdf 与旧版 mergeShiftedExpSig 不一致怎么改(给修改代码不要直接改文件)。
+- **造题子任务**: 取"忠实 Python 复刻 build_grid 网格重采样算法(含 %E 再规范化修复)"子任务造题,A 档 trace-faithful(rongjiez 真实原话 + 真实 build_grid Perl 源码 + 真实 signal_A 边界数据为可见 A;隐藏 B 合成不同跳变/grid_step)。
+- **算法核心(build_grid whole-wave mode)**:
+  - `grid_start = int(first_event/grid_step)*grid_step`(锚定 grid_step 整数倍,int() 向零截断)
+  - `grid_end = end_time`; `epsilon=1e-15`
+  - 循环 `grid_point` 从 grid_start 步长 grid_step,条件 `<= grid_end+epsilon`:
+    - **`grid_point = sprintf("%E", grid_point)` 再规范化(修复关键)**
+    - 推进 `event_idx` 只要 `next_event_time <= grid_point`
+    - `next if current_event_time > grid_point`(网格点早于首事件→跳过)
+    - `grid_output[sprintf("%E",grid_point)] = value`(sample-and-hold 含等号)
+    - `grid_point += grid_step`
+  - key 格式: `%E`(6 位小数、大写 E、2 位带符号指数,如 1.248460E-06;Perl sprintf("%E",x) == Python "%E"%x)
+- **判分判据**: 12 断言。核心区分点 = %E 再规范化: A 的 1.248555E-06 必须为 1(无修复会晚一帧翻成 1.248560E-06→1,该点判 X) + B 的恰好落在网格点事件(3.000010E-06/3.000040E-06)在该点即翻转(反 strict-< 推迟)。负样本 nofix.py(无 %E 修复的完整实现)必 FAIL,验证判分有牙。
+- **交付**: EDA-Eval-DesignFlow-BuildGridResample-001, domain=verification, layer=L1, grade=A, 12 断言。grid_resample_ref.py(纯 stdlib)。covered 624→625.
+- **dedup**: 同 trace 仅此一 case。pq2am(同 rongjiez 同首条 user msg)已 parked(cross-trace-dup)。

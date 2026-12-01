@@ -1,4 +1,5 @@
-WAITING: 0（r1838: 交付 CdlLibCoverageAudit-001 eda_other L1, yv34j(sierraw@hfeg0plg08 mc11) 单轮闭环, 12 断言, B 档 synthesized, covered 623→624. 承 r1837 池 /tmp/a_truly_free_all.tsv(20 候选). 首取 5hfzg(e0041392@hfeg0plg49 mc22 .lef:118) 深读=用户要"生成二叉搜索树算法 python 实现"纯 CS 非 EDA, scan kw 来自 workspace 文件列表 → PARKED(wrong-domain). 批量探 6 候选首 msg 选 yv34j: sierraw 以 .lib(452MB CCS)为 ref 核对 CDL 目录缺 cell, agent `grep '^cell ('` 行首锚定+缩进漏全部 cell(0 命中)且察觉 LVT/ULVT 命名不一致, 26msgs 截断未产出报告. 取"可复用 CDL-vs-LIB 覆盖巡检脚本"子任务造题. 交付 cdl_lib_coverage.py(纯 stdlib, python3 cdl_lib_coverage.py <cdl_dir> <lib> <out_json>, 输出 {lib_file,cdl_dir,lib_cells,cdl_cells,missing_in_cdl,extra_in_cdl,common,summary}). LIB cell regex 兼容带/不带引号+缩进(反 ^cell 锚定坑); CDL cell 取每 .cdl 首条 .subckt 名. A=cdl_dir_A(32:30+2 orphan)+lib_A(40 cell, 1 不带引号 idx5); 隐藏 B=cdl_dir_B(29:28+1 orphan)+lib_B(38 cell, 1 不带引号 idx10). check 12断言: ①zip+compile+>200B ②B exit0+JSON+8顶层键 ③B lib_cells==oracle(含不带引号 cell) ④B cdl_cells==oracle(.subckt 全集) ⑤B missing_in_cdl==oracle(LIB有CDL无) ⑥B extra_in_cdl==oracle(CDL有LIB无) ⑦B common==oracle(交集) ⑧B summary 5计数 ⑨交叉A守卫(A 全≠B 反 hardcode_b) ⑩确定性 ⑪LIB 提取鲁棒性(不带引号+缩进 cell 仍提取 反 ^cell 锚定) ⑫退化守卫. 自验: ref PASS(12/12)+4 negative(empty/print_only/hardcode_b/core_deleted)全FAIL+negative_selftest过+SKIP_RUN框架部署干净无泄漏(613 A cases, cdl_dir_A 目录型 attachment copytree 部署 32 文件). 台账 mark yv34j→case + 5hfzg→parked. DEDUP/LIVE-NL/LITE_FIX 全清. 📊 trace 覆盖率 624/5432=11.5% (parked 387) · 📦 MEMORY≈31KB · paper: PAPER_SKIP(no latexmk). 详 daily_A_2026-12-01.md §r1838）
+WAITING: 0（r1839: 交付 BuildGridResample-001 verification L1, t9ma0(rongjiez@hfeg0pjn200 mc17) 单轮闭环, 12 断言, A 档 trace-faithful, covered 624→625. 承 r1838 池 /tmp/a_truly_free_all.tsv(20 候选). 批量探 4 候选首 msg: c8pj3(纯 mkdir 非 EDA)→PARKED(trivial); 2ek13(max7c LPDDR6 report waive, 与 gfd5i/SimReportDiff-001 同 user 同 report_11xx 家族)→PARKED(dedup-risk); pq2am(与 t9ma0 同首条 user msg)→PARKED(cross-trace-dup). 选 t9ma0(rongjiez, kw 误命中, 真实=verification 波形比对脚本 build_grid 边界调试). trace: rongjiez 问 build_grid 对 a2d 跳变序列(grid_step=5p)边界如何处理; agent 诊断 1.248555E-06(值1)落网格点但因 += grid_step 累加漂移 ~1e-16 晚一帧才翻; 根因=build_grid 缺旧版 divideTimeRange 的 $i=sprintf("%E",$i) 再规范化; 修复=循环体开头加 $grid_point=sprintf("%E",$grid_point). 取"忠实 Python 复刻 build_grid(含 %E 修复)"子任务造题. 交付 grid_resample_ref.py(纯 stdlib). A=signal_A(rongjiez 真实边界数据); 隐藏 B=signal_B(合成 4 跳变 grid_step=2p, 2 个恰好落网格点事件). check 12断言(①zip+compile ②B JSON+6键 ③grid_start 锚定 ④n_points ⑤键集 ⑥整 dict sample-hold ⑦value_changes ⑧交叉A守卫含 1.248555E-06->1 浮点漂移修复判据+反hardcode_b ⑨B 边界定点抽查反 strict-< ⑩确定性 ⑪空信号 ⑫单事件含等号翻转). 自验: ref PASS(12/12)+4 negative(empty/print_only/hardcode_b/nofix)全FAIL+negative_selftest过+SKIP_RUN框架部署干净无泄漏(614 A cases). 判分有牙验证: nofix.py(无%E修复)在 A 上 1.248555E-06->X 必FAIL. 台账 mark t9ma0→case + c8pj3/2ek13/pq2am→parked. DEDUP/LIVE-NL/LITE_FIX 全清. 📊 trace 覆盖率 625/5432=11.5% (parked 390) · 📦 MEMORY≈31KB · paper: PAPER_SKIP(no latexmk). 详 daily_A_2026-12-01.md §r1839）
+→ r1838 详块见 daily_A_2026-12-01.md §r1838（r1838: 交付 CdlLibCoverageAudit-001 eda_other L1, yv34j(sierraw@hfeg0plg08 mc11) 单轮闭环, 12 断言, B 档 synthesized, covered 623→624. 承 r1837 池 /tmp/a_truly_free_all.tsv(20 候选). 首取 5hfzg(e0041392@hfeg0plg49 mc22 .lef:118) 深读=用户要"生成二叉搜索树算法 python 实现"纯 CS 非 EDA, scan kw 来自 workspace 文件列表 → PARKED(wrong-domain). 批量探 6 候选首 msg 选 yv34j: sierraw 以 .lib(452MB CCS)为 ref 核对 CDL 目录缺 cell, agent `grep '^cell ('` 行首锚定+缩进漏全部 cell(0 命中)且察觉 LVT/ULVT 命名不一致, 26msgs 截断未产出报告. 取"可复用 CDL-vs-LIB 覆盖巡检脚本"子任务造题. 交付 cdl_lib_coverage.py(纯 stdlib, python3 cdl_lib_coverage.py <cdl_dir> <lib> <out_json>, 输出 {lib_file,cdl_dir,lib_cells,cdl_cells,missing_in_cdl,extra_in_cdl,common,summary}). LIB cell regex 兼容带/不带引号+缩进(反 ^cell 锚定坑); CDL cell 取每 .cdl 首条 .subckt 名. A=cdl_dir_A(32:30+2 orphan)+lib_A(40 cell, 1 不带引号 idx5); 隐藏 B=cdl_dir_B(29:28+1 orphan)+lib_B(38 cell, 1 不带引号 idx10). check 12断言: ①zip+compile+>200B ②B exit0+JSON+8顶层键 ③B lib_cells==oracle(含不带引号 cell) ④B cdl_cells==oracle(.subckt 全集) ⑤B missing_in_cdl==oracle(LIB有CDL无) ⑥B extra_in_cdl==oracle(CDL有LIB无) ⑦B common==oracle(交集) ⑧B summary 5计数 ⑨交叉A守卫(A 全≠B 反 hardcode_b) ⑩确定性 ⑪LIB 提取鲁棒性(不带引号+缩进 cell 仍提取 反 ^cell 锚定) ⑫退化守卫. 自验: ref PASS(12/12)+4 negative(empty/print_only/hardcode_b/core_deleted)全FAIL+negative_selftest过+SKIP_RUN框架部署干净无泄漏(613 A cases, cdl_dir_A 目录型 attachment copytree 部署 32 文件). 台账 mark yv34j→case + 5hfzg→parked. DEDUP/LIVE-NL/LITE_FIX 全清. 📊 trace 覆盖率 624/5432=11.5% (parked 387) · 📦 MEMORY≈31KB · paper: PAPER_SKIP(no latexmk). 详 daily_A_2026-12-01.md §r1838）
 → r1837 详块见 daily_A_2026-12-01.md §r1837（r1837: 交付 SimReportDiff-001 verification L1, gfd5i(max7c@hfeg0pkn004 mc10) 单轮闭环, 13 断言, B 档 synthesized, covered 622→623. 承 r1836 池 /tmp/a_truly_free_all.tsv(20 候选, r1836 取 2tujj 后余 19). 首取 vyspz(t0003060@hfeg0plg11 mc21 .def:21;pex:20;rtl:6) 深读=计量经济学/社科研究设计(多期DID+fsQCA 政府公共数据), 非 EDA → scan kw 误命中 → PARKED(wrong-domain). 改取 gfd5i(max7c verilog:72): msg0 即真实 EDA(对比两份 LPDDR5 sim final_report.csv: Nov17 report_1123 vs 20260410 report_0413_1). .75 REACH_OK(open_session秒级 + ssh hfeg0pkn004 scp gfd5i 18KB RC0; /rundata 权限拒属预期). trace 10msgs 在 agent 产出前截断, 取"可复用结构化对比脚本"子任务造题. 交付 report_diff.py(纯stdlib csv.DictReader, python3 report_diff.py <a.csv> <b.csv> <out_json>, 输出 {report_a/b.stats, common, added, removed, changed, unchanged, summary}). final_report.csv 列 case,category,async,timing_risk,coverage,waived,note(note 含逗号须 csv 解析). A=report_old(14)+report_new(16); 隐藏 B=report_old_B(13)+report_new_B(15) 同格式不同 case/取值. check 13断言: ①zip+compile+>200B ②B exit0+JSON+8顶层键 ③B report_a stats 全13字段==oracle(B_old 13 反A14) ④B report_b stats==oracle(B_new 15) ⑤B common==11字典序 ⑥B added==4 ⑦B removed==2(PowerDown/Write_BL16) ⑧B changed==3 case 逐case fields精确(Refresh_X16/Refresh_X8/ZQCal_long) ⑨B unchanged==8 ⑩B summary{11/4/2/3/8} ⑪交叉A守卫(A 14/16+removed[MPC_read,PowerDown]+changed{Write_BL16,ZQCal_long}+async_risk3 全≠B 反hardcode_b) ⑫确定性2runs字节一致 ⑬note含逗号保真(Refresh_X8 只 async 变化 反朴素split). 自验: ref PASS(13/13)+3 negative全FAIL+negative_selftest过+SKIP_RUN框架部署干净无泄漏(612 A cases). 台账 mark gfd5i→case + vyspz→parked. DEDUP/LIVE-NL/LITE_FIX 全清. 📊 trace 覆盖率 623/5432=11.5% (parked 386) · 📦 MEMORY≈31KB · paper: PAPER_SKIP(no latexmk). 详 daily_A_2026-12-01.md §r1837）
 → r1836 详块见 daily_A_2026-12-01.md §r1836（r1836: 交付 RtlModuleHierarchyProbe-001 digital L1, 2tujj(e0024597@hfeg0plg54 mc21), 13 断言, covered 621→622. 详 daily §r1836）
 → r1835 详块见 daily_A_2026-12-01.md §r1835（r1835: 交付 NetlistDiscoverAuditProduce-001 eda_other L1, uwdwt(max7c@hfeg0pkn004 mc17), 12 断言, covered 620→621. 详 daily §r1835）
@@ -61,28 +62,7 @@ WAITING: 0（r1838: 交付 CdlLibCoverageAudit-001 eda_other L1, yv34j(sierraw@h
 → r1742 详块见 daily (archived r1742 详块到 ARCHIVE)
 → r1742 详块见 daily_A_2026-11-30.md §r1742
 → r1741 详块见 daily (archived r1741 详块到 ARCHIVE)
-→ r1741 详块见 daily_A_2026-11-30.md §r1741
-→ r1740 详块见 daily_A_2026-11-30.md §r1740
-→ r1739 详块见 daily_A_2026-11-30.md §r1739
-→ r1738 详块见 daily_A_2026-11-30.md §r1738
-→ r1737 详块见 daily_A_2026-11-30.md §r1737
-→ r1736 详块见 daily_A_2026-11-30.md §r1736
-→ r1735 详块见 daily_A_2026-11-30.md §r1735
-→ r1734 详块见 daily_A_2026-11-30.md §r1734
-→ r1733 详块见 daily_A_2026-11-30.md §r1733
-→ r1732 详块见 daily_A_2026-11-30.md §r1732
-→ r1731 详块见 daily_A_2026-11-30.md §r1731
-→ r1730 详块见 daily_A_2026-11-30.md §r1730
-→ r1729 详块见 daily_A_2026-11-30.md §r1729
-→ r1728 详块见 daily_A_2026-11-30.md §r1728
-→ r1727 详块见 daily_A_2026-11-30.md §r1727
-→ r1725 详块见 daily_A_2026-11-30.md §r1725
-→ r1724 详块见 daily_A_2026-11-30.md §r1724
-→ r1723 详块见 daily_A_2026-11-29.md §r1723
-→ r1722 详块见 daily_A_2026-11-29.md §r1722
-→ r1721 详块见 daily_A_2026-11-29.md §r1721
-→ r1720 详块见 daily_A_2026-11-29.md §r1720
-→ r1719 详块见 daily_A_2026-11-29.md §r1719
+→ r1719–r1741 详块见 daily_A_2026-11-30.md §r1724–§r1741 + daily_A_2026-11-29.md §r1719–§r1723（22 轮 bare 指针合并, 逐轮详块见 daily）
 
 → r1709 详块见 daily_A_2026-11-29.md §r1709
 LIVE-NL: A review=469/469 ✅r1454 全清(REQ 8 done+3 preexisting+5 R2 / OPT 0 / NA 461 / L2.live 15). non-Lite 三分类收口, 0 改 check.py. 详 daily §r1454.
@@ -101,53 +81,12 @@ LITE_FIX: A=116/116 green ✅ · P0 余 0 · buckets 344/30/124/2. 详 daily §r
 
 → r1694 详块见 daily_A_2026-11-29.md §r1694
 → r1693 详块见 daily_A_2026-11-29.md §r1693
-→ r1692 详块见 daily_A_2026-11-29.md §r1692（fullscan 常驻令·case DEBT 收口轮: 交付 EDA-Eval-DesignFlow-EmyNetlistPostproc-001 · 0 改既有 check.py · 0 碰别 shard. 承 r1691 wf513 deepread DEBT. 11:50 开工. scan=105751(r1687 真重跑产物)本轮未重扫(r1691 已确认池新鲜 29min<85min, fullscan 用户令 #1-#3 已闭合 r1571-r1640). .75 REACH_OK hfhds201(open_session 秒级, 本轮 L1 case 无需 .75). **本轮交付**: case=EDA-Eval-DesignFlow-EmyNetlistPostproc-001(digital L1 judge_layers=[L0,L1]), A 档 trace-faithful(wellesc emy2verilog 网表后处理转换器). 附件 A=2 cell emy2verilog 原始 .v+.nl(AF_nor3Yx1 单行头 + bufIOLVx8_DLL 跨行头, 从 trace _tmp/gen/R_*.v 静态捕获格式, SUT 无需 Aether), 隐藏 B=2 cell(aoi21IOLVx3_Rd_pc60 strength 4,2 escaped vdd/vss 3inst decl-only port inh_vpc / trimnand2_WrDat2Csl strength 1,3 escaped vbkp/vss 3inst 跨行头, cell名/端口/strength 值均与 A 不同 防背题). 转换规则: inht_->inh_ 全局 + \NAME! 头端口->.NAME(inh_NAME) 命名连接(inht_ plain 丢) + body \NAME!->inh_NAME + module globals 块删 + strength0,1 从 .nl 注入 + ;;折叠. reference convert_ref.py(逻辑承 trace jj3_final.py convert(), 本地 4 cell 全验证产出干净 A 形态). check.py 14 条独立断言(subprocess 真跑候选 on B1+B2 解析输出 Verilog 结构: exit0/无\NAME!/无inht_/.NAME(inh_NAME) 命名连接/bare plain 丢/module globals 删/无globals./strength 值正确(防hardcode)/单 module/instance 数保持/无;;/plain 端口保留/decl-only port 保留/确定性). 自验: ref check()→True + 3 negative(空壳/hardcode_print B1 only/drop_fix_header)全 FAIL→NEG_SELFTEST_OK + SKIP_RUN=1 结构合法(A 550→551, workdir leak 自检通过). 台账 wf513 mark→case, covered 550→551. prior parking(wf513 「Aether-dependent/weak trace-faithful」)被 r1691+r1692 证伪: emy2verilog 原始 .v 作静态附件捕获后 SUT 无需 Aether, /proj A ref 不可读改用规则检查仍 trace-faithful. **结论: A-pure 池非枯竭, 4524 untouched 应系统复核 verilog/rtl 主导项**. 0 改既有 check.py/0 改 case/0 碰别 shard. 9 项全绿: .75 REACH_OK + scan=105751 不变(本轮无需 refresh) + summary_stats 不变 + scansync 一致(r1691 diff 0) + judge_layers 齐(A 593[+1 本轮新增]) + neg-selftest 本轮新增 EmyNetlistPostproc 全 FAIL + nonlite 469/469 + Lite 116/116 + changes.tsv A 本轮 0 改(新 case 不改既有 check.py). 详 daily §r1692.）
-→ r1692 详块见 daily_A_2026-11-29.md §r1692
-→ r1691 详块见 daily_A_2026-11-29.md §r1691
-→ r1689 详块见 daily_A_2026-11-29.md §r1689
-→ r1688 详块见 daily_A_2026-11-29.md §r1688
-→ r1687 详块见 daily_A_2026-11-29.md §r1687
-→ r1686 详块见 daily_A_2026-11-29.md §r1686
-→ r1685 详块见 daily_A_2026-11-29.md §r1685
-→ r1684 详块见 daily_A_2026-11-29.md §r1684
-→ r1683 详块见 daily_A_2026-11-29.md §r1683
-→ r1682 详块见 daily_A_2026-11-29.md §r1682
-→ r1681 详块见 daily_A_2026-11-29.md §r1681
-→ r1680 详块见 daily_A_2026-11-29.md §r1680
-→ r1679 详块见 daily_A_2026-11-29.md §r1679
-→ r1678 详块见 daily_A_2026-11-29.md §r1678
-→ r1677 详块见 daily_A_2026-11-29.md §r1677
-→ r1676 详块见 daily_A_2026-11-29.md §r1676
-→ r1675 详块见 daily_A_2026-11-29.md §r1675
-→ r1672 详块见 daily_A_2026-11-29.md §r1672
-→ r1673 详块见 daily_A_2026-11-29.md §r1673
-→ r1674 详块见 daily_A_2026-11-29.md §r1674
-→ r1671 详块见 daily_A_2026-11-29.md §r1671
-→ r1670 详块见 daily_A_2026-11-29.md §r1670
-→ r1669 详块见 daily_A_2026-11-29.md §r1669
-→ r1668 详块见 daily_A_2026-11-29.md §r1668
-→ r1667 详块见 daily_A_2026-11-29.md §r1667
-→ r1666 详块见 daily_A_2026-11-29.md §r1666
-→ r1665 详块见 daily_A_2026-11-29.md §r1665
-→ r1664 详块见 daily_A_2026-11-29.md §r1664
-→ r1663 详块见 daily_A_2026-11-29.md §r1663
-→ r1662 详块见 daily_A_2026-11-29.md §r1662
-→ r1661 详块见 daily_A_2026-11-29.md §r1661
-→ r1660 详块见 daily_A_2026-11-29.md §r1660
-→ r1659 详块见 daily_A_2026-11-29.md §r1659
-→ r1658 详块见 daily_A_2026-11-29.md §r1658
-→ r1657 详块见 daily_A_2026-11-29.md §r1657
-→ r1656 详块见 daily_A_2026-11-29.md §r1656
-→ r1655 详块见 daily_A_2026-11-29.md §r1655
-→ r1654 详块见 daily_A_2026-11-29.md §r1654
-→ r1653 详块见 daily_A_2026-11-29.md §r1653
-→ r1652 详块见 daily_A_2026-11-29.md §r1652
-→ r1651 详块见 daily_A_2026-11-29.md §r1651
-→ r1650 详块见 daily_A_2026-11-29.md §r1650
+→ r1692 详块见 daily_A_2026-11-29.md §r1692（fullscan 常驻令·case DEBT 收口轮: 交付 EmyNetlistPostproc-001 digital L1 A档 trace-faithful(wellesc emy2verilog 网表后处理), 14 断言, covered 550→551. 证伪 wf513"Aether-dependent"parking: emy2verilog .v 作静态附件后 SUT 无需 Aether. 结论 A-pure 池非枯竭. 9 项全绿）
+→ r1650–r1692 详块见 daily_A_2026-11-29.md §r1650–§r1692（42 轮 bare 指针合并, 逐轮详块见 daily）
 → r1642–r1648（7 轮 fullscan-常驻令 teeth-guard 监控轮·只读·0 改判分·0 改 case, 9 项全绿, scan=043656(r1641)不变, A-pure 池枯竭第 101–107 次确认. neg_selftest 轮换 OK(FmRtl2RtlDemo/FindPcells/NetCellMap/TotemSC/AsyncFifoSim/DFTTestmaxFlow). A 三线收口不变）全文见 daily_A_2026-11-29.md §r1642–§r1648
 → r1641 详块见 daily_A_2026-11-29.md §r1641（fullscan 真重跑 043656, A fresh=0, 池枯竭第 100 次. 原文详块已归档 ARCHIVE r1647 瘦身 A1）
 → r1571–r1640（~70 轮 fullscan-常驻令 teeth-guard 监控/重扫轮·只读·0 改判分·0 改 case, 9 项全绿, scan 175430→192356→203745→211841→223314(r1600 用户令重跑)→000259→013643→030437→043656→061345 不变区间, A-pure 池枯竭第 30–112 次确认(每轮 0 genuine NEW A, 命中均已在台账或 C/D-drift). neg_selftest 轮换 OK(FindPcells/NetCellMap/MonErrorAuditFix/VCSMakefile/SimMakefileVCS/ViewCopyInstCount/TotemSC/VpsRegrErrorEngineer/DFTTestmaxFlow/DrvqaGateNetlist/AsyncFifoSim/FmRtl2RtlDemo/SvIntegrateGen). 用户令「A 既然没活，就让重新 fullscan」#1-#3 闭合(#1 多次真重跑✓/#2 summary_stats+scansync✓/#3 A fresh 0 genuine 数据源无新料非未扫描✓; #4 不触发). A 三线收口不变）全文见 daily_A_2026-11-28.md §r1571–§r1640 + daily_A_2026-11-29.md §r1571–§r1640
-→ r1570 详块见 daily_A_2026-11-28.md §r1570（**fullscan 常驻令·case DEBT 收口轮·交付 EDA-Eval-DesignFlow-MonErrorAuditFix-001·0 改判分 0 碰别 shard**. 承 r1569 fullscan 164430 genuine A 候选 1795853542908_xweiw(jkxu@hfhds206 mc143 DDR5 verilog sim monitor-error debug)的 case DEBT. 脚本重建(scp trace.messages.json 726KB/163msgs from hfeg0pkn005, msg[5] tool_result 含原版 analyze_monitor_errors.py 284 行, /proj/drcpa Permission denied). 2 bug 确认: Bug1 B1 全 clean 8 sims→ValueError max() empty@L145 / Bug2 B2→Sims found=10 漏 3 RAN_ALL symlinked(实 13). case=EDA-Eval-DesignFlow-MonErrorAuditFix-001(verification L1 judge_layers=[L0,L1]), 附件 A=buggy 脚本+sample_simdir(3 rpt)+task.md, 隐藏 B=2 组 rpt 树(B1 全 clean 8 sims/0 err 触发 Bug1 / B2 混合 10 直+3 RAN_ALL symlink 指向目录外兄弟 sim=13 sims/5 err PUMP_MON·WL_MON·CS_MON 触发 Bug2). check.py 11 断言(subprocess 真跑候选 on B1+B2). reference fix=原脚本 2 处最小改动(L142 `if all_error_types and len(sim_names)<=300:` + L28 `find -L`). 自验 ref PASS+3 neg(空壳/只 print 期望/try-except 吞+删核心)全 FAIL→NEG_SELFTEST_OK. SKIP_RUN=1 合法(A 548→549, 全仓 2429→2430, workdir leak 自检通过). 台账 xweiw mark→case, covered 549→550. 9 项全绿. A 三线收口不变）
+→ r1570 详块见 daily_A_2026-11-28.md §r1570（fullscan 常驻令·case DEBT 收口轮·交付 MonErrorAuditFix-001 verification L1·0 改判分 0 碰别 shard. 承 r1569 fullscan 164430 genuine A 候选 xweiw(jkxu@hfhds206 mc143 DDR5 verilog sim monitor-error debug). 2 bug 确认(Bug1 B1 全clean 8sims→ValueError max() empty / Bug2 B2→Sims found=10 漏 3 RAN_ALL symlinked 实13). reference fix=原脚本 2 处最小改动(L142 + L28 find -L). 11 断言 subprocess 真跑 on B1+B2. 自验 ref PASS+3 neg 全 FAIL. SKIP_RUN 合法 A 548→549. covered 549→550. 9 项全绿）
 → r1569 详块见 daily_A_2026-11-28.md §r1569 + ARCHIVE「归档块 · 2026-11-28 r1574 瘦身 · A1」（fullscan 常驻令·真重跑 164430 + 1 genuine A deepread[xweiw DDR5 verilog sim regression, 3 bugs+1feat] + case DEBT r1570·0 改判分·0 改 case·用户令 4 项全闭合·9 项全绿）
 → r1408–r1568（~120 轮监控/重扫/验证, scan 014416→160229, 交付 VsimDeletionAudit-001/AgingWindowAudit-001 covered 547→549, r1489-r1495 池解冻 4 新 case covered 543→547, r1448/r1450/r1451/r1453 R2 落 4 条 L2.live 11→15, r1452/r1454 non-Lite R1 收口, r1486 thermo r3 Pass@1=16.29%, 池枯竭 5–25 次）原文搬 ARCHIVE「r1642 瘦身 A1」+ daily §r1408–§r1568
 → r1434 详块见 daily_A_2026-11-27.md §r1434（teeth-guard 监控 + live_eval_summary.md r1395→r1434 刷新轮, 0 改判分. **里程碑: 全 benchmark live-eval 收口 REQ 48/48 done / OPT 34/34 有结论 / NA 416 / L2.live 31→66**. 9 项全绿, A 三线收口不变）
