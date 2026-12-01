@@ -107,13 +107,13 @@ WAITING: 1
 
 ## 📊 进度快照
 
-PHASE:        11-29令08:2x 阶段C·r3 predict RUNNING(3944/4000=98.60%·7路DONE已退出[cc496/cline-patched492/hermes499/opencode498/codex498/pi493/dsh490]+1路活跃[zhulong471剩29·当前sympy-20154=partitions()慢题]·ETA predict~16:30-17:30·watcher PID3246655自动接eval)
-已完成:       阶段A run2 predict+eval COMPLETE·阶段B四证全过·三重落盘done·r2 repro报告commit(cb4b4562c9)·r3 predict RUNNING(3938/4000·_run3后缀·nice19/OMP8)·watcher alive(PID3246655·poll90s)·eval_run3_background.sh就绪(含Phase4 gen_report_3run+Phase5 StageB三重落盘[tar+sha256+manifest+sidecar+git fetch/merge/push])·gen_report_3run dry-run PASS·16路evalJSON逐路对账run1(cc316/cline312/codex220/dsh224/hermes300/opencode321/pi331/zhulong325)+run2(cc297/cline302/codex197/dsh196/hermes289/opencode322/pi314/zhulong309)全匹配✅
-当前动作:     监控r3 predict(3944/4000=98.60%·7路DONE[cc496/cline-patched492/hermes499/opencode498/codex498/pi493/dsh490]·zhulong471活跃[当前sympy-20154=partitions()慢题/timeout1800s·剩29·count自15:41未增=慢题正常非卡死]·0 error)·健康自检PASS(gw_proxy×3 alive·load30.20/224=13.5%·mem avail974G·/nas_train26T·/tmp60G·predict CPU 0.0-0.7%·0失控·0 eval进程[严格串行✅])·pretrain step avg10~7.49s⚠️marginal but recovering·harness not cause·四证①r1 INTACT ②r2 COMPLETE ③r3 predict 98.60%进行中 ④归档包sha256=OK
-下一步:       r3 predict全完成(~35题剩·ETA~19:30-20:00)→watcher auto-launch eval_run3_background.sh→eval 8路串行nice19→rename _run3→Phase4 gen_report_3run(主表r1/r2/r3/mean±std+McNemar)→Phase5 StageB三重落盘→git commit+push·全自动无需人工介入
+PHASE:        11-29令08:2x 阶段C·r3 predict RUNNING(3950/4000=98.75%·7路DONE已退出[cc496/cline-patched492/hermes499/opencode498/codex498/pi493/dsh490]+1路活跃[zhulong477剩23·当前matplotlib-26208=twinx/stackplot dataLims题]·watcher PID2696904 alive[setsid/ppid=1]自动接eval)
+已完成:       阶段A run2 predict+eval COMPLETE·阶段B四证全过·三重落盘done·r2 repro报告commit(cb4b4562c9)·r3 predict RUNNING(3950/4000·_run3后缀·nice19/OMP8)·watcher alive(PID2696904·setsid·poll90s)·eval_run3_background.sh就绪(含Phase4 gen_report_3run+Phase5 StageB三重落盘[tar+sha256+manifest+sidecar+git fetch/merge/push])·gen_report_3run dry-run PASS·16路evalJSON逐路对账run1(cc316/cline312/codex220/dsh224/hermes300/opencode321/pi331/zhulong325)+run2(cc297/cline302/codex197/dsh196/hermes289/opencode322/pi314/zhulong309)全匹配✅
+当前动作:     监控r3 predict(3950/4000=98.75%·7路DONE[cc496/cline-patched492/hermes499/opencode498/codex498/pi493/dsh490]·zhulong477活跃[当前matplotlib-26208=twinx/stackplot dataLims题·剩23·newest file 16:31正常推进]·0 error)·健康自检PASS(gw_proxy×3 alive·load30.90/224=13.8%·mem avail973G·/nas_train26T·/tmp60G·predict CPU 0.0-9.8%·0失控·0 eval进程[严格串行✅]·0 r3 eval JSON[predict未完✅])·pretrain S2训练PID78322正常·harness not cause·四证①r1 INTACT ②r2 COMPLETE ③r3 predict 98.75%进行中 ④归档包sha256=OK
+下一步:       r3 predict全完成(~23题剩·ETA~17:30-18:30)→watcher auto-launch eval_run3_background.sh→eval 8路串行nice19→rename _run3→Phase4 gen_report_3run(主表r1/r2/r3/mean±std+McNemar)→Phase5 StageB三重落盘→git commit+push·全自动无需人工介入
 阻塞:         无
 ERROR_COUNT:  0
- 体积: TASK≈37KB / MEMORY≈25KB
+ 体积: TASK≈37KB / MEMORY≈26KB
 
 > 📋 **run2-eval + run3 执行计划（08:2x令·待predict完成后执行·严格串行）**
 > **阶段A收尾**：① run2 predict全8路各500(zhulong499?)完成 ② 重命名 default→_run2：`mv predictions_doubao_pro predictions_doubao_pro_run2` + `progress_doubao_pro_<h>.json→_run2` ③ eval每路：`cd swebench_verified_full && EVAL_TAG=doubao_pro_run2_ PRED_SUBDIR=predictions_doubao_pro_run2 RUN_ID_PREFIX=verified_full_run2 MODEL_SUFFIX=doubao-seed-2.0-pro-cloud nice -n19 OMP_NUM_THREADS=8 python3 run_verified_full.py eval --harness <h>`(CPU>8000%即kill·eval题重eval) ④ `python3 gen_report_doubao_pro_8way_repro.py` 生成r1vsr2对比(翻转矩阵+McNemar) ⑤ commit `harness: 11-29令 r2 done`
@@ -125,6 +125,8 @@ ERROR_COUNT:  0
 
 
   🔔 心跳 2026-12-01 16:26: 08:2x令阶段C·r3 predict STALL→RECOVERED — zhulong predict died@480/500(16:14:22·root cause=前轮agent timeout SIGTERM杀nohup进程·nohup不防SIGTERM)·watcher PID3246655 also died(while predict running)·**已修复**:zhulong predict重启用setsid(PID2696896·ppid=1·SNs·survives session kill)·resume确认SKIP470-480·pending=34(20 remaining+14 quota_blocked)·watcher重启用setsid(PID2696904·ppid=1)·7路DONE已退出(hermes499/opencode498/codex498/cc496/pi493/cline-patched492/dsh490)·ETA predict~17:30-18:30→watcher自动触发eval~2-5h→3run报告+StageB全自动·健康PASS(gw_proxy×3 alive·200 OK·load30/224=13%·mem avail974G·pretrain step~7.0s≤7.4s✅)·四证PASS(r1 INTACT 4007pred 8路evalJSON·r2 COMPLETE 3988pred 8路evalJSON·归档包sha256=OK)·严格串行(仅r3 zhulong predict在跑)·**WAITING=1**(predict异步·watcher自动接eval·15min轮询)·📦体积:TASK≈37KB/MEMORY≈26KB
+
+  🔔 心跳 2026-12-01 16:35: 08:2x令阶段C·r3 predict RUNNING(3950/4000=98.75%·7路DONE已退出[cc496/cline-patched492/hermes499/opencode498/codex498/pi493/dsh490]·zhulong477[1路活跃·剩23·当前matplotlib-26208=twinx/stackplot dataLims题·newest pred file 16:31正常推进·PID3712170 run_single+PID3712509 bun 9.8%CPU]·ETA predict~17:30-18:30)·watcher PID2696904 alive(setsid/ppid=1/etimes544s·poll90s·watch_log确认1 proc活跃·predict全退出→15s grace→setsid eval_run3_background.sh)·健康PASS(gw_proxy×3 alive·load30.90/224=13.8%·mem avail973G·/nas_train26T·/tmp60G·0失控[max CPU 9.8%bun远低8000%阈]·0 eval进程[严格串行✅]·0 r3 eval JSON[predict未完✅])·0真429/quota·pretrain S2训练PID78322正常(mamba2/700k iters)·harness not cause·四证PASS(①r1 INTACT 8路evalJSON ②r2 COMPLETE 8路evalJSON ③r3 predict 98.75%进行中 ④归档包r1.tar101M+r2.tar38M sha256=OK已落harness_work)·严格串行(仅r3 zhulong predict在跑·r1/r2未动)·**WAITING=1**(predict异步·watcher自动接eval·15min轮询)·📦体积:TASK≈37KB/MEMORY≈26KB
 
 
   🔔 心跳 2026-12-01 15:09: 08:2x令阶段C·r3 predict RUNNING(3936/4000=98.4%
