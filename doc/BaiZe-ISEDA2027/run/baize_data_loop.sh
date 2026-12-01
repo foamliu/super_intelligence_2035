@@ -33,7 +33,7 @@ LLM_DATA_DIR="$DATA_DIR"            # 让 llm_rotate.sh 把 openAiBaseUrl 写进
 # 🔑 glm-5.2 key（编排模型；deepseek-v4-pro-fp4 额度已耗尽，改用 glm-5.2）
 CLINE_KEY="02_088EE9051AAE4BF0ABFC7130331BF697_c2759d74-49f1-410a-89ea-2cf188ea2f23"
 
-CLINE_TIMEOUT=1500              # 单次 cline 最多 25 分钟
+CLINE_TIMEOUT=2400              # 单次 cline 最多 40 分钟（2026-12-01 统一为 2400s，同 designflow / SWE-bench 默认值）
 PUSH_INTERVAL=900               # 每 15 分钟兜底同步一次（=SLEEP_WAIT；2026-10-28 由 30min 再缩：用户令 1800→900）
 SLEEP_BUSY=60                   # 无阻塞时的唤醒间隔
 SLEEP_WAIT=120                  # 有异步阻塞时的唤醒间隔：2 分钟（2026-12-01 由 900s 缩短，防止异步任务静默崩溃后空转太久）
