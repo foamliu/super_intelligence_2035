@@ -1947,3 +1947,4 @@ y4kgh	zjqiao	hfeahpc505	88	spice_sim	parked	EDA-Eval-DesignFlow-CrcAlertFixGen-0
 1795605666433_f0567.messages.json	e0048306	hfeg0plg88	66	spice_sim	parked		2026-12-02 05:51	non-portable: virtuoso-bridge env/connection debugging (agent installs deps, dotenv/pydantic missing, daemon not running), no checkable produce kernel; same pattern as x0ykg (e0048306/hfeg0plg88 broken-bridge sessions, spectre/maestro kw from skill docs not real sim)
 1795511042492_urjli.messages.json	tongni	hfeg0plg65	19	spice_sim	case	EDA-Eval-DesignFlow-NetlistStaticCheckProduce-001	2026-12-02 06:11	
 1795747479623_z2g66.messages.json	e0046686	hfeg0plg49	73	spice_sim	case	EDA-Eval-DesignFlow-TimingStressWaveformAnalyzerProduce-001	2026-12-02 06:39	
+1795591483372_ewa1j	xavierw	hfeg0plg92	22	spice_sim	case	EDA-Eval-DesignFlow-SramInstanceInputAuditProduce-001	2026-12-02 06:58	
