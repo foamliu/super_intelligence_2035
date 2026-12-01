@@ -1539,3 +1539,6 @@ messages_jekw4.json	legendd	hfeg0plg78	394	layout_aether	parked		2026-11-30 09:4
 1792570738481_9pc24	e0020134	hfhds201	207	physical_verify	parked		2026-12-02 04:52	dup of SvrfSkillDistill-001 (5h4m9), same SVRF-skill-distill task
 1795770881411_whsfu	sierraw	hfeg0plg76	195	physical_verify	parked		2026-12-02 05:01	wrong sid typo; real session 1795771614865_whsfu
 1795771614865_whsfu	sierraw	hfeg0plg76	195	physical_verify	case	EDA-Eval-DesignFlow-LpeCapTrendQa-001	2026-12-02 05:23	PEX/LPE cap-trend QA tool produce-task; 12 assertions, 4 negatives; ref+selftest PASS
+1795417533360_b1ov9	yuezhong	hfeg0plg102	118	physical_verify	parked		2026-12-02 07:41	env-navigation 'enter drcoa project' session; keywords high but task is project-entry/config-report, no concrete produce-deliverable with anti-hardcode teeth; weak for L1 produce
+1795434359791_bwe6c					parked		2026-12-02 07:42	off-domain: verilog timing debug (drc keyword=false-match on project name drcpa/drvsa); belongs to shard D
+1795658883411_j3emw	e0048306	hfeg0plg88	117	layout_virtuoso	parked		2026-12-02 07:44	incomplete session (ends mid-API-search, no delivered script); SKILL sandbox init flaky (project skill_work missing, lowerCase error) blocks L2.live verify of shape-iteration case
