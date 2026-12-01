@@ -2,27 +2,27 @@
 
 WAITING: 0
 
-> 🔧 **心跳 · 2026-12-01 (R1241) — iter=383,300 · latest ckpt=iter_0382000(12:28) · GPU 96-100% ✅ · D1 分词 5/8 done + OMI 进行中(.bin=8.85GB↑) · ✅SIGCONT watcher 384k(PID 1200497) · ✅污染扫描8/8 · ✅S2 OOM plan 验收通过(33,000+步0 OOM) · ⚠️prolong v2 SIGSTOP'd · step avg10=7.36s ✅ · 0%iowait·D1 I/O无影响 · 内存双节点稳定 **：
+> 🔧 **心跳 · 2026-12-01 (R1242) — iter=383,350 · latest ckpt=iter_0382000(12:28) · GPU 96-100% ✅ · D1 分词 5/8 done + OMI 进行中(.bin=9.6GB↑ 6.1M docs/2.22B tok) · ✅SIGCONT watcher 384k(PID 1200497) · ✅污染扫描8/8 · ✅S2 OOM plan 验收通过(33,000+步0 OOM) · ⚠️prolong v2 SIGSTOP'd · step avg10=7.37s ✅ · 0%iowait·D1 I/O无影响 · 内存双节点稳定 **：
 >
-> **本轮巡检结果（SSH 实测 15:09 CST）**：
-> 1. **S2 训练**：iter=**383,300** / 700k (54.7%) · latest ckpt=iter_0382000(12:28 saved) · 0 OOM / 0 NaN / 0 skip · GPU 8×H100 96-100% ✅
->    - step avg10=**7.36s** ✅（≤7.4s gate · .29 worker log last 10 steps: 7900/7572/7338/7290/7539/7394/7274/7462/7413/7205 ms）
+> **本轮巡检结果（SSH 实测 15:16 CST）**：
+> 1. **S2 训练**：iter=**383,350** / 700k (54.8%) · latest ckpt=iter_0382000(12:28 saved) · 0 OOM / 0 NaN / 0 skip · GPU 8×H100 96-100% ✅
+>    - step avg10=**7.37s** ✅（≤7.4s gate · .29 worker log last 10 steps: 7394/7274/7462/7413/7205/7444/7501/7505/7374/7167 ms）
 >    - loss=1.48–1.53 稳定 · lr=1e-3(stable) · grad-norm=0.08–0.13
->    - vmstat: .12 90%idle/**0%iowait** / .29 88%idle/**0%iowait** ✅ → **D1 分词 I/O 无影响** ✅
+>    - vmstat: .12 93%idle/**0%iowait** ✅ → **D1 分词 I/O 无影响** ✅
 >    - **S2 OOM plan 验收已通过**：方案 E (nw=2+no_mmap) 持续运行 33,000+ 步 0 OOM ✅
-> 2. **内存（live /proc/meminfo 15:09）**：
->    - **.12**：AnonPages=**902GB** · Cached=614GB · MemAvail=**896GB** · SwapFree=7GB/8GB · si/so=0 ✅
->    - **.29**：AnonPages=**882GB** · Cached=868GB · MemAvail=**1008GB** · SwapFree=244B/8GB(残留) · si/so=0 ✅
+> 2. **内存（live /proc/meminfo 15:16）**：
+>    - **.12**：AnonPages=**902GB** · Cached=615GB · MemAvail=**895GB** · SwapFree=7GB/8GB · si/so=0 ✅
+>    - **.29**：AnonPages=**869GB** · Cached=860GB · MemAvail=**1022GB** · SwapFree=244B/8GB(残留) · si/so=0 ✅
 >    - 两机内存稳定，无 OOM 风险
 > 3. **D1 污染扫描**：✅ **8/8 源全量扫描+过滤完成**（2026-12-01 09:35）· 产物 `run/data/contamination/`
-> 4. **D1 分词**：⏳ **5/8 done + 1 in progress**（累计 .bin≈10.3GB + OMI 进行中）
->    - ✅ MetaMathQA(.bin=340MB) · ✅ Magicoder(.bin=153MB) · ✅ NuminaMath-CoT(.bin=1.6GB)
->    - ✅ AgentInstruct(.bin=8.4MB) · ✅ CodeContests(.bin=56MB)
->    - 🔄 **OpenMathInstruct-2 正在分词**（.bin=**8.85GB**↑ growing ~2MB/s, input=11GB/106 parquet, PID 3571014 运行 ~72min，预计 ~15:20 完成）
+> 4. **D1 分词**：⏳ **5/8 done + 1 in progress**（累计 .bin≈11.7GB + OMI 进行中）
+>    - ✅ MetaMathQA(.bin=356MB) · ✅ Magicoder(.bin=160MB) · ✅ NuminaMath-CoT(.bin=1.66GB)
+>    - ✅ AgentInstruct(.bin=8.8MB) · ✅ CodeContests(.bin=57.7MB)
+>    - 🔄 **OpenMathInstruct-2 正在分词**（.bin=**9.6GB**↑ PID 3571014 elapsed 1h17m, 6.1M docs / 2.22B tokens processed, ETA ~16:40 CST）
 >    - 待跑：OpenCodeReasoning(80 parquet✅, 8.7GB)→AgentTrove(74 parquet✅, 17GB)
 >    - **D1 autostart watcher**（PID 2659756）+ **launch script**（PID 2535306）：均运行中 ✅
 > 5. **prolong v2**：SIGSTOP'd（PID 3535493, .12, state=T, RSS=28.8GB）· ✅ SIGCONT watcher（PID 1200497）等 ckpt iter_00384000
->    - 当前 iter=383,300 · ckpt 384k ETA ~16:35 CST（距 384k ~700 步 × ~7.4s ≈ 86min）
+>    - 当前 iter=383,350 · ckpt 384k ETA ~16:35 CST（距 384k ~650 步 × ~7.37s ≈ 80min）
 > 6. **D2 长文档转换**：4/5 DONE · prolong SIGSTOP'd（prolong_p0000.parquet=59GB done）· D2 packing 补丁待 pretrain 审阅（`run/data/d2_packing.patch` + `D2_PACKING_ANALYSIS.md`，pretrain MEMORY 暂无回应）
 > 7. **git**：up-to-date · **磁盘**：/nas_train 88%(26T avail) / /nas_user 67%(38T avail)
 >
