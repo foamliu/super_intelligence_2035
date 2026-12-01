@@ -2,7 +2,7 @@
 
 WAITING: 0
 
-> 🔧 **心跳 · 2026-12-01 (R1269) — iter~385,980 · latest ckpt=iter_0384000(saved~16:35) · next ckpt=iter_386000(~20 steps) · GPU 8/8 100% ✅ · D1 分词 5/8 done + OMI SIGSTOP'd(14.5%) · ✅all 7 watchers alive · ✅S2 OOM plan 验收通过(35,980+步0 OOM) · AnonPages .29=871G/.12=906G stable·si/so=0 ✅ · ⚠️ step avg10=7440ms (>7.4s hard limit; non-data I/O jitter; D1/prolong both SIGSTOP'd→not data-caused) · D1 污染扫描 8/8 done(268K contam docs filtered) **：
+> 🔧 **心跳 · 2026-12-01 (R1270) — iter~386,129 · latest ckpt=iter_0386000(saved~20:44) · next ckpt=iter_388000(~1,871 steps, ETA~3.9h) · GPU 8/8 100% ✅ · D1 分词 5/8 done + OMI SIGSTOP'd(14.5%) · ✅all watchers alive(.12=5+.29=2=7) · ✅S2 OOM plan 验收通过(36,129+步0 OOM) · AnonPages .29=871G/.12=909G stable·si/so=0 ✅ · ⚠️ step avg10=7460ms (>7.4s hard limit; trend↓ 7567→7460 over 15min; non-data I/O jitter; D1/prolong both SIGSTOP'd→not data-caused) · D1 污染扫描 8/8 done(268K contam docs filtered) **：
 >
 > **本轮巡检结果（SSH 实测 20:46 CST）**：
 > 1. **S2 训练**：iter~**385,980** / 700k (55.1%) · latest ckpt=iter_0384000(saved~16:35) · next=iter_386000(~20 steps, ETA~20:55) · 0 OOM / 0 NaN / 0 skip · 35,980+ steps since 350k restart
@@ -245,8 +245,8 @@ WAITING: 0
 ```
 PHASE:        D1+D2 数据准备实施
 已完成:       S2 blend切换✅ / S2 OOM方案E✅ / 计划书自审✅ / 黑名单基础+扩展重建✅ / D1源下载8/8✅ / 通用转换器✅ / 8源转换✅ / D1污染检查8/8全量扫描+8/8过滤✅ / CONTAMINATION_CHECK.md D1更新✅ / D1 token估算✅ / SFT分词脚本定位✅ / DECAY_D1D2_PLAN.md更新✅ / D1分词脚本创建+smoke+dry-run通过✅ / D2长文档源下载10/10(268GB)✅ / D2合成检索脚本创建+验证✅ / D2合成检索token估算bug修复+100条验证✅ / D2长文档格式调研✅ / D2长文档转换器创建+3源smoke验证✅ / D2转换启动脚本创建+dry-run✅ / D2 packing逻辑分析+补丁就绪✅ / P2 Llama-3 tokenizer下载验证✅ / D2全5源转换器就绪✅ / D1全8源parquet验证✅ / pretrain D1+D2 review回复✅ / D2合成检索数据生成(passkey/vartrack/aggregate)✅ / D2长文档转换longalign+nextlong+wholebooks+mixcontext DONE✅ / OpenCodeReasoning扫描重跑(py310)✅ / D2 wholebooks转换bug修复✅ / prolong streaming安装+v2转换启动✅ / D1 OMI扫描+过滤完成✅ / D1 AgentTrove扫描+过滤完成✅ / D1源8/8就绪(parquet_clean ~38GB实测)✅ / D1 blend TSV模板创建✅ / D2 manifests验证✅ / prolong v2 SIGSTOP(I/O竞争step 8.57s→恢复7.23s)✅ / cache drop停止(方案E内存稳定不再需要)✅ / SIGCONT watcher 384k已设✅
-当前动作:     S2 iter~385,520 step avg10=7309ms↓(from 7468ms)·approaching prolong CONT_GATE 7300ms(9ms gap)·D1 CONT_GATE 7200ms(109ms gap)→D1/D2 SIGSTOP正确 · D1分词5/8 done OMI SIGSTOP'd(14.5%) · ✅all watchers alive · .29 AnonPages=870GB MemAvail=1020GB✅·.12 AnonPages=903GB MemAvail=866GB✅·si/so=0 · ✅LR schedule修正已采纳 · D2 packing补丁pretrain已审阅待user拍板
-下一步:       ①step avg10↓趋势持续→若<7300ms prolong自动恢复→若<7200ms OMI自动恢复 ②D1全8源分词完→pre-blend→blend TSV→gen_blend --verify ③D2 packing补丁待user拍板 ④所有watcher运行正常无需干预
+当前动作:     S2 iter~386,129 step avg10=7460ms(>7.4s; trend↓ 7567→7460 over 15min; D1/prolong both SIGSTOP'd→not data-caused) · D1 CONT_GATE=7300ms(160ms gap)·prolong CONT_GATE=7300ms(160ms gap)→D1/D2 SIGSTOP正确 · D1分词5/8 done OMI SIGSTOP'd(14.5%, 6.1M/42.1M docs, 15GB .bin, 2.22B tok) · ✅all watchers alive · .29 AnonPages=871GB MemAvail=1017GB✅·.12 AnonPages=909GB MemAvail=926GB✅·si/so=0 · ✅LR schedule修正已采纳 · D2 packing补丁pretrain已审阅待user拍板
+下一步:       ①step avg10↓趋势持续→若<7300ms prolong+OMI自动恢复(SIGCONT watcher v2 gate=7300ms) ②D1全8源分词完→pre-blend→blend TSV→gen_blend --verify ③D2 packing补丁待user拍板 ④所有watcher运行正常无需干预
 阻塞:         无
 ERROR_COUNT:  0
 ```
