@@ -1,21 +1,24 @@
 WAITING: 0
 
-## 进度快照（#3896 · 2026-12-02 04:57）
+## 进度快照（#3897 · 2026-12-02 05:19）
 
-**S2 训练健康**：✅ HEALTHY — iter advancing, 0NaN/0skip (39940+ clean), loss stable, GPU 100%; step avg10=7358ms ✅ BELOW gate (-42ms) — improved -111ms from #3895; old spikes 389810/389820 EXITED ✅; **grad norm 0.539@389930 transient spike recovered→0.091@389940 (loss unaffected, 0NaN/0skip)**; pretrain read-only per 11-28 exception
-- iter=389940/700000 (55.7%) | latest ckpt=iter_0388000 (saved 00:54 Dec 2) | next ckpt=iter_0390000 (ETA ~05:04 Dec 2, ~60 steps × ~7.4s ≈ 7 min) ← **10k boundary → autoqueue will eval L1**
-- step avg10=7358ms ✅ BELOW 7.4s gate (-42ms; IMPROVED -111ms from #3895's 7469ms — spikes 389810=7802/389820=7850 EXITED ✅, new window mostly 7200-7800ms with 2 minor spikes 7795@389910/7768@389940) (last 10: 7639/7360/7399/7216/7234/7388/7795/7358/7427/7768ms; range 7216-7795ms; last-5 avg=7427ms; last-3 avg=7518ms; last step=7768ms) | loss avg10≈1.505 (range 1.484-1.528; last=1.528) | 0NaN/0skip ✅ (39940+ clean since S2 start) | grad norm 0.075-0.539 (**0.539@389930 transient, recovered→0.091@389940, loss=1.528 unaffected, 0NaN/0skip**; previous 3.819@389830 also fully recovered; normal 0.074-0.118)
-- GPU .29: 8/8 96-100% util ~74GB/81GB ✅ 54-62°C | LR=1e-3 (S2 stable) | loss-scale=1.0
+**S2 训练健康**：✅ HEALTHY — iter=390120 advancing, 0NaN/0skip (40010+ clean), loss stable ~1.51, GPU 100%; step avg10=7435ms ⚠️ BORDERLINE (+35ms over 7.4s gate) during 390k L1 eval; pre-eval avg8=7350ms → during-eval avg10=7435ms (+85ms impact, NOT sustained >7.4s — 4/10 steps below gate); pretrain read-only per 11-28 exception
+- iter=390120/700000 (55.7%) | **390k ckpt SAVED 05:04** ✅ | next ckpt=iter_0392000 (ETA ~05:20) | **390k L1 eval RUNNING** (started 05:09:50; llama-server PID=1294242 -t4 254%CPU; lm_eval PID=1307076; ETA ~30-60+min based on 380k precedent)
+- step avg10=7435ms ⚠️ BORDERLINE (+35ms over gate; during-eval +85ms from pre-eval 7350ms) (last 10: 7375/7452/7485/7274/7397/7724/7680/7147/7285/7534ms; range 7147-7724ms; NOT sustained >7.4s — 4/10 below gate) | loss avg10≈1.506 (range 1.487-1.528; last=1.528) | 0NaN/0skip ✅ (40010+ clean since S2 start) | grad norm 0.074-0.143 (normal; 0.539@389930 & 3.819@389830 both fully recovered)
+- GPU .29: 8/8 97-100% util ~74GB/81GB ✅ 55-63°C | LR=1e-3 (S2 stable) | loss-scale=1.0
 - GPU .12: 8/8 97-100% util ~74GB ✅ (from data R1317 04:42)
-- 系统内存 .29: 881G used/966G avail | swap 7/7G full si/so=0 ✅ | load 31/30/34 | vmstat 89% idle si/so=0 ✅
+- 系统内存 .29: 881G used/967G avail | swap 7/7G full si/so=0 ✅ | load 43/45/39 (elevated due to llama-server eval; pre-eval ~29) | vmstat 89% idle si/so=0 ✅
 - .12: AnonPages=875G MemAvail=960G swap 7.0/8G si/so=0 ✅ (from data R1317 04:42) | load 29/28/28
 - Disk: 26T available (88% used) on /nas_train
-- **Step time 趋势**：avg10=7358ms ✅ BELOW gate (-42ms). Improved -111ms from #3895's 7469ms — spikes 389810/389820 (7802/7850ms) EXITED ✅. New window shows mostly 7200-7800ms; 2 minor spikes (7795@389910, 7768@389940) but avg comfortably below gate. Baseline ≈7350ms. Training fundamentally healthy (0NaN/0skip, loss stable, GPU 100%). Per 11-28 exception: pretrain 只读监控。390k ckpt ETA ~7 min → autoqueue checks step gate then; avg10=7358ms < 7400ms → gate PASS ✅ → eval will proceed.
+- **Step time 趋势**：avg10=7435ms ⚠️ BORDERLINE (+35ms over gate) during 390k eval. Pre-eval avg8=7350ms → during-eval avg10=7435ms (+85ms). NOT sustained >7.4s: 4/10 below (7274/7147/7285/7375ms), 6/10 above. Bouncing normally around gate — eval impact minor (~85ms), consistent with nice19 -t4 isolation. Training healthy (0NaN/0skip, loss stable, GPU 100%). 390k eval running in background; next loop checks results.
 
-**L1 评测**：380k DONE ✅ harness_avg=58.38% (arc_c=36/arc_e=60/boolq=67/hellaswag=53/obqa=37/piqa=77/sciq=80/wgr=57)
-- 报告 report_pretrain_llamacpp_scaling_zh.html 已刷新 (Dec 1 15:24, 62/62 ckpts)
-- autoqueue PID=1952828 alive (uptime ~76h), idle (no llama-server; polling every 300s; last poll 04:53:49; log at /tmp/baize_l1_autoqueue_continuous.log)
-- **eval_next=390k** (ETA ~05:04 Dec 2, ~7 min from now) ← 10k boundary; autoqueue step gate = avg10 of last 10 steps; current avg10=7358ms ✅ BELOW gate (-42ms) → gate PASS → eval will proceed when 390k lands
+**L1 评测**：390k EVAL RUNNING 🔄 (started 05:09:50; llama-server PID=1294242; lm_eval PID=1307076; ETA ~30-60+min)
+- **Pre-eval step avg8=7350ms** (measured 05:07:49) ✅ BELOW gate → autoqueue gate PASS → eval started
+- **During-eval step avg10=7435ms** (measured 05:19:30, +85ms impact, NOT sustained >7.4s)
+- 380k DONE ✅ harness_avg=58.38% (arc_c=36/arc_e=60/boolq=67/hellaswag=53/obqa=37/piqa=77/sciq=80/wgr=57)
+- 报告 report_pretrain_llamacpp_scaling_zh.html 已刷新 (Dec 1 15:24, 62/62 ckpts) — auto-refresh to 63/63 when 390k completes
+- autoqueue PID=1952828 alive (uptime ~79h), **eval_running=390k** (log at /tmp/baize_l1_autoqueue_continuous.log)
+- **eval_next=400k** (next 10k boundary; ETA ~02:00 Dec 3)
 
 **待决策（非阻塞）**：
 - LR Schedule 修正讨论：pretrain 已答复 (#3825)，等用户拍板
@@ -24,10 +27,10 @@ WAITING: 0
 
 **Research 日报 12-02**：已审阅(#3895, mtime 03:10 无更新)，pretrain 建议与 12-01 相同（KV offload 长上下文 serve 策略、长文 tok/s 分档、多模态单投影基线），均属 post-train/serve 范畴，非 S2 预训练阶段可执行项，记录备查。
 
-**当前动作**：只读监控巡检（S2 训练推进正常 iter=389940；step avg10=7358ms ✅ BELOW gate (-42ms, improved -111ms from #3895, spikes exited); **grad norm 0.539@389930 transient recovered→0.091 (loss unaffected, 0NaN/0skip)**; .29 GPU 8×96-100%; .29 内存 966G avail si/so=0; .12 GPU 8×97-100% mem 960G avail si/so=0; disk 26T avail; autoqueue idle eval_next=390k (ETA ~7 min, step gate PASS); pretrain 不干预，持续监控）
-**下一步**：390k ckpt 落盘(~05:04 Dec 2, ~7 min)→autoqueue 自动评 L1（390k=万整数边界; avg10=7358ms < 7400ms → step gate PASS ✅）; 390k eval 前后各测 step time 确认 eval 不影响训练吞吐; 若 390k eval 完成，记录 L1 分数并刷新报告; 持续监控 grad norm（0.539/3.819 spikes 均为 transient，若连续出现需关注）
+**当前动作**：只读监控 + 390k L1 eval 进行中（S2 训练正常 iter=390120; step avg10=7435ms ⚠️ BORDERLINE +35ms over gate during eval, NOT sustained >7.4s (4/10 below); pre-eval 7350ms→during-eval 7435ms +85ms; 0NaN/0skip; loss~1.51; .29 GPU 8×97-100%; .29 内存 967G avail si/so=0 load 43; disk 26T avail; 390k eval RUNNING llama-server PID=1294242 lm_eval PID=1307076 started 05:09:50; autoqueue auto-refreshes report when done; pretrain 不干预）
+**下一步**：390k eval 完成后(下轮检查)→记录 L1 分数→autoqueue 自动刷新报告(63/63); eval 期间持续监控 step time（若持续 >7.4s 需记 ⚠️ 待运维处理，当前 NOT sustained）; eval 完成后测 post-eval step time; eval_next=400k (ETA ~02:00 Dec 3)
 ---
-> 📦 #3885–#3895（2026-12-02 02:52~04:44, 只读监控·S2 iter 388470→389840·step avg10 在 7.3–7.8s 间震荡（cache_drop spikes 周期性 ~1800s）·baseline≈7350–7400ms·0NaN/0skip·loss≈1.499–1.519·grad norm transient spikes 3.819@389830→0.118·autoqueue idle eval_next=390k）→ daily-memories/2026-12-02.md；需要时再读。
+> 📦 #3885–#3896（2026-12-02 02:52~04:57, 只读监控·S2 iter 388470→389940·step avg10 7.3–7.8s 间震荡（cache_drop spikes 周期性 ~1800s）·baseline≈7350–7400ms·0NaN/0skip·loss≈1.499–1.528·grad norm transient spikes 3.819@389830/0.539@389930 均恢复·autoqueue idle eval_next=390k）→ daily-memories/2026-12-02.md；需要时再读。
 >
 > 用户指出当前 Decay 计划书 D1 LR 衰减幅度（1e-3 → 3e-4，仅 3.3x）远低于业界 WSD decay 惯例，D2 LR（3e-4 → 1e-4）也远高于业界长上下文阶段。经 web search 查证：
 >
