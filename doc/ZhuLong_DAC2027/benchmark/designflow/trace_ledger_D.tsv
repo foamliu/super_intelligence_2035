@@ -778,7 +778,7 @@
 1789979923847_aq5lg.messages.json					parked		2026-11-05 22:00	peeked #282 unfit
 1790063869978_wotp5.messages.json					parked		2026-11-05 22:00	peeked #282 unfit
 1792394413650_b86q7.messages.json					parked		2026-11-05 22:00	peeked #282 unfit
-1793165088136_0suhi.messages.json					parked		2026-11-05 22:00	peeked #282 unfit
+1793165088136_0suhi.messages.json					case	EDA-Eval-DesignFlow-AutoSimProjStructProduce-001	2026-12-01 19:45	D-force-reclaim from C-park(r43 wrong-shard D: AUTOSIM netlist/vector gen tool, 1266 netlist vs 101 calibre incidental). 真实任务=代码梳理+README+设计文档(prose), reframe为L1-offline analyze_project.py读project_tree.json产出结构化analysis_report.json. hidden B=DrcAutoFlow不同项目树反硬编码. 313msgs/2MB.
 1790235335073_qrmvt.messages.json					parked		2026-11-05 22:00	peeked #282 unfit
 1789984748372_xx7by.messages.json					parked		2026-11-05 22:00	peeked #282 unfit
 1789549776610_z0xkh.messages.json					parked		2026-11-05 22:00	peeked #282 unfit
