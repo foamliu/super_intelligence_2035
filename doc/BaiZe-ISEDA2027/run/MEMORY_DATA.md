@@ -2,15 +2,15 @@
 
 WAITING: 0
 
-> 🔧 **心跳 · 2026-12-01 (R1253) — iter=384,380 · latest ckpt=iter_0384000(saved~16:35) · next ckpt=iter_0386000(ETA~20:40) · GPU 100% ✅ · D1 分词 5/8 done + OMI SIGSTOP'd(14.5%,6.1M/42.1M docs,2.22B tok) · ✅D1 tokenize SIGCONT watcher(gate=7200ms,PID 3875245) · ✅autostart watcher(PID 2659756) · ✅prolong bidir watcher(PID 4088234,CONT=7300/STOP=7400) · ✅s2_mem_monitor(.12 PID 2529386/.29 PID 957146) · ✅污染扫描8/8 · ✅S2 OOM plan 验收通过(34,380+步0 OOM) · ✅LR schedule修正已采纳 · 内存双节点稳定 · ⚠️step avg10~7470ms(略超7.4s gate,NFS波动,spikes aging out) **：
+> 🔧 **心跳 · 2026-12-01 (R1254) — iter=384,440 · latest ckpt=iter_0384000(saved~16:35) · next ckpt=iter_0386000(ETA~20:40) · GPU 100% ✅ · D1 分词 5/8 done + OMI SIGSTOP'd(14.5%,6.1M/42.1M docs,2.22B tok) · ✅D1 tokenize SIGCONT watcher(gate=7200ms,PID 3875245) · ✅autostart watcher(PID 2659756) · ✅prolong bidir watcher(PID 4088234,CONT=7300/STOP=7400) · ✅s2_mem_monitor(.12 PID 2529386/.29 PID 957146) · ✅污染扫描8/8 · ✅S2 OOM plan 验收通过(34,440+步0 OOM) · ✅LR schedule修正已采纳 · 内存双节点稳定 · ⚠️step avg10~7460ms(略超7.4s gate,NFS波动,7838ms spike aging out) **：
 >
-> **本轮巡检结果（SSH 实测 17:23 CST）**：
-> 1. **S2 训练**：iter=**384,380** / 700k (54.91%) · latest ckpt=iter_0384000(saved~16:35) · next ckpt=iter_0386000(ETA~20:40) · 0 OOM / 0 NaN / 0 skip
->    - step avg10=**~7470ms** ⚠️（last10 worker log: 7144/7275/7509/7478/8079/7644/7324/7434/7377/7404ms；baseline~7.4s with NFS spikes 8079ms@384330 aging out）
+> **本轮巡检结果（SSH 实测 17:31 CST）**：
+> 1. **S2 训练**：iter=**384,440** / 700k (54.92%) · latest ckpt=iter_0384000(saved~16:35) · next ckpt=iter_0386000(ETA~20:40) · 0 OOM / 0 NaN / 0 skip
+>    - step avg10=**~7460ms** ⚠️（last10 worker log: 7324/7434/7377/7404/7838/7642/7261/7382/7468/7469ms；baseline~7.4s with NFS spikes 7838ms@384390 aging out, trend slightly down）
 >    - loss=**1.49-1.52** · lr=1e-3(stable) · grad norm 0.078-0.651 · 0 skip / 0 NaN
->    - **S2 OOM plan 验收已通过**：方案 E (nw=2+no_mmap) 持续运行 34,380+ 步 0 OOM ✅
-> 2. **内存（live /proc/meminfo 17:19）**：
->    - **.12**：AnonPages=**903GB** · MemAvail=**874GB** · Cached=636GB · SwapFree=7.0GB/8GB · si/so=0 ✅
+>    - **S2 OOM plan 验收已通过**：方案 E (nw=2+no_mmap) 持续运行 34,440+ 步 0 OOM ✅
+> 2. **内存（live /proc/meminfo 17:30）**：
+>    - **.12**：AnonPages=**903GB** · MemAvail=**872GB** · Cached=636GB · SwapFree=7.1GB/8GB · si/so=0 ✅
 >    - **.29**：AnonPages=**870GB** · MemAvail=**1018GB** · Cached=792GB · SwapFree=392B/8GB(残留) · si/so=0 ✅
 >    - 两机内存稳定，无 OOM 风险
 > 3. **D1 污染扫描**：✅ **8/8 源全量扫描+过滤完成**（2026-12-01 09:35）
@@ -19,13 +19,13 @@ WAITING: 0
 >    - 进行中(1/8)：OpenMathInstruct-2⏸️(15GB,SIGSTOP'd,6.1M/42.1M=**14.5%**,2.22B tok)
 >    - 未开始(2/8)：OpenCodeReasoning(80 parquet,27GB)→AgentTrove(74 parquet,52GB)
 >    - ⏸️ **OMI SIGSTOP'd**（PID 3571014 state=T, .bin=15GB）
->    - **原因**：step avg10 ~7556ms > 7200ms gate → SIGCONT watcher 不恢复（正确行为）
+>    - **原因**：step avg10 ~7460ms > 7200ms gate → SIGCONT watcher 不恢复（正确行为）
 >    - **D1 autostart watcher**（PID 2659756）：运行中 ✅
->    - **D1 tokenize SIGCONT watcher**（PID 3875245, gate=7200ms）：运行中 ✅（step~7556ms, 距 gate 356ms）
+>    - **D1 tokenize SIGCONT watcher**（PID 3875245, gate=7200ms）：运行中 ✅（step~7460ms, 距 gate 260ms）
 > 5. **prolong v2 (D2 longdoc 转换)**：SIGSTOP'd（PID 3535493, .12, state=T）
 >    - 转换 log 仅有初始化输出（pynvml warning），尚未有实质进度
 >    - **prolong bidir watcher**（PID 4088234, CONT=7300ms/STOP=7400ms）：运行中 ✅
->    - step avg10 ~7556ms > STOP_GATE → prolong 保持 SIGSTOP（正确行为）
+>    - step avg10 ~7460ms > STOP_GATE → prolong 保持 SIGSTOP（正确行为）
 >    - **结论**：prolong v2 I/O 与训练竞争太强，需等 step 持续<7300ms 才能恢复
 > 6. **监控脚本**：.12 /tmp/s2_mem_monitor.sh PID 2529386 (~69h) + .29 /tmp/s2_mem_monitor_29.sh PID 957146 (~69h) ✅
 > 7. **LR Schedule 修正**：✅ **已采纳 ops 建议并更新 DECAY_D1D2_PLAN.md**
@@ -34,7 +34,7 @@ WAITING: 0
 > 9. **git**：up-to-date · **磁盘**：/nas_train 88%(26T avail) / /nas_user 67%(38T avail)
 > 10. **Research 日报 12-01**：data 线建议=Verilog 语料按描述粒度配对/构建设计-测试激励对/CoVe 验证轨迹作 SFT 数据 → 均为 D1/D2 阶段参考，非当前 S2 阶段可执行项，记录备查
 >
-> **下一步**：① D1 tokenize SIGCONT watcher 监控 step<7200ms 自动恢复 OMI（当前~7556ms，spikes aging out，趋势下降中） ② prolong bidir watcher 监控 step<7300ms 自动恢复 prolong v2 ③ D1 全 8 源分词完→pre-blend→blend TSV→gen_blend --verify ④ D2 packing 补丁 pretrain 审阅跟进 ⑤ ⚠️ step avg10~7470ms 略超 7.4s 吞吐线，但 OMI+prolong 均 SIGSTOP'd（非 data I/O 竞争），属 NFS 波动；baseline~7.4s with intermittent spikes，若持续>7.5s 需排查 NFS 压力
+> **下一步**：① D1 tokenize SIGCONT watcher 监控 step<7200ms 自动恢复 OMI（当前~7460ms，spikes aging out，趋势下降中） ② prolong bidir watcher 监控 step<7300ms 自动恢复 prolong v2 ③ D1 全 8 源分词完→pre-blend→blend TSV→gen_blend --verify ④ D2 packing 补丁 pretrain 审阅跟进 ⑤ ⚠️ step avg10~7460ms 略超 7.4s 吞吐线，但 OMI+prolong 均 SIGSTOP'd（非 data I/O 竞争），属 NFS 波动；baseline~7.4s with intermittent spikes，若持续>7.5s 需排查 NFS 压力
 
 > 📋 **2026-11-30 用户令 · data 负责 Decay D1+D2 计划书后续维护与实施**
 >
