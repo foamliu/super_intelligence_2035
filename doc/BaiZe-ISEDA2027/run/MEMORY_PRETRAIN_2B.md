@@ -1,27 +1,27 @@
 WAITING: 0
 
-## 进度快照（#3832 · 2026-12-01 17:09）
+## 进度快照（#3833 · 2026-12-01 17:20）
 
 **S2 训练健康**：✅ HEALTHY
-- iter=384270/700000 (54.9%) | latest ckpt=iter_0384000 (saved 16:35) | next=386k (ETA~20:35)
-- step avg10≈7.41s ⚠️ (marginal at gate≤7.4s, oscillating 7.28-7.59s, 1 transient spike 8.19s@383380, excl spike baseline~7.34s) | loss avg10≈1.512 (stable 1.488-1.530) | 0NaN/0skip ✅ (34270+ clean since 350k)
-- GPU 8/8 @96-100% ~74GB/81GB | 52-59°C | LR=1e-3 (S2 stable) | grad norm 0.079-0.272 (1 spike@384240, baseline 0.08-0.12)
-- 系统内存 876G used/972G avail | swap 7/8G full but si/so=0 | load=28 (stable) | disk 88%
+- iter=384340/700000 (54.9%) | latest ckpt=iter_0384000 (saved 16:35) | next=386k (ETA~20:48)
+- step avg10≈7.54s ⚠️ (marginally above gate≤7.4s, 2 spikes 8.26s@384280+8.08s@384330, excl spikes baseline~7.39s) | loss avg10≈1.514 (stable 1.500-1.524) | 0NaN/0skip ✅ (34340+ clean since 350k)
+- GPU 8/8 @100% ~74GB/81GB | 55-63°C | LR=1e-3 (S2 stable) | grad norm 0.079-0.122 baseline (2 spikes 0.651@384320+0.355@384330)
+- 系统内存 876G used/972G avail | swap 7/7G full but si/so=0 | load=30 (stable)
 
 **L1 评测**：380k DONE ✅ harness_avg=58.38% (arc_c=36/arc_e=60/boolq=67/hellaswag=53/obqa=37/piqa=77/sciq=80/wgr=57)
 - 报告 report_pretrain_llamacpp_scaling_zh.html 已刷新 (Dec 1 15:24, 62/62 ckpts)
 - autoqueue PID=1952828 alive, idle (no llama-server running)
-- **eval_next=390k** (ETA ~05:00 Dec 2, 5730 steps × ~7.41s ≈ 11.8h from now)
+- **eval_next=390k** (ETA ~05:05 Dec 2, 5660 steps × ~7.5s ≈ 11.8h from now)
 
 **待决策（非阻塞）**：
 - LR Schedule 修正讨论：pretrain 已答复 (#3825)，等用户拍板
 - D1+D2 计划书审阅：pretrain 已答复 (#3791)，等用户拍板
-- D2 packing 补丁审阅：pretrain 已答复 (#3825)，等用户拍板
+- D2 packing 补丁审阅：pretrain 已答复 ✅ (#3833)，等用户拍板
 
 **Research 日报 12-01**：pretrain 建议为①2B配方记录活跃参数/记忆容量/token三联项+稠密vs MoE对照(架构选型,非当前阶段)②MG-Verilog多粒度描述×Verilog配对作EDA退火语料(D1/D2阶段,data线参考)。均非当前S2阶段可执行项,记录备查。
 
-**当前动作**：只读监控巡检（S2 健康，step time marginal at gate 持续观察中，无需干预）
-**下一步**：386k ckpt 落盘(~20:35)→继续监控；390k ckpt 落盘(~05:00 Dec 2)→autoqueue 自动评 L1；持续监控 step time 是否持续 >7.4s
+**当前动作**：D2 packing 补丁审阅完成(#3833) + 只读监控巡检（S2 健康，step time marginal above gate 持续观察中，无需干预）
+**下一步**：386k ckpt 落盘(~20:48)→继续监控；390k ckpt 落盘(~05:05 Dec 2)→autoqueue 自动评 L1；持续监控 step time 是否持续 >7.4s
 
 ---
 >
@@ -81,9 +81,39 @@ WAITING: 0
 
 ---
 
-> 📋 **D2 packing 补丁审阅意见（pretrain）**
+> 📋 **D2 packing 补丁审阅意见（pretrain · #3833 · 2026-12-01 17:20）**
 >
-> _（pretrain 线请在此填写意见）_
+> **总评**：✅ 补丁正确、向后兼容、可直接应用。1 个关键修正（`--no-create-attention-mask-in-dataloader` 不存在）+ 1 个补充（train.sh 改动不在 patch 内）。
+>
+> **Q1. 补丁是否与当前训练代码兼容？recipe.py L371-375 硬编码是否如 data 所述？** — ✅ **完全兼容，已逐行验证**
+> - `recipe.py:371-375` 确认硬编码 `reset_attention_mask=False` / `reset_position_ids=False` / `eod_mask_loss=False` ✅
+> - `pretrain_config()` 签名（L250-264）确认不接受这 3 个参数 ✅
+> - `pretrain_launcher.py` 确认无对应 CLI 参数 ✅
+> - patch 的 4 处 hunk context 与实际代码逐行匹配（recipe.py L263 `load_dir` / L371-375 GPTDatasetConfig；launcher L192 `call_kwargs` dict / L268-270 `--load-dir`）✅
+> - `GPTDatasetConfig` 字段已确认存在于 Megatron-Core `gpt_dataset.py:28,31,34`（`reset_position_ids` / `reset_attention_mask` / `eod_mask_loss`）✅
+> - **向后兼容**：3 个参数默认 `False` = 当前 S1/S2 行为，对正在运行的训练零影响 ✅
+>
+> **Q2. `--no-create-attention-mask-in-dataloader` 在 D2-4/5 是否可行？** — 🔴 **此 flag 在当前 Megatron-Core 中不存在**
+> - 搜索 `megatron/core/` 和 `megatron/training/arguments.py`：`create_attention_mask_in_dataloader` **未找到**。这是 Megatron-LM（原版 NVIDIA/Megatron-LM repo）的参数，不是 Megatron-Core（NeMo recipe 使用的）。
+> - **影响**：D2-4(256K)/D2-5(512K) 无法用此 flag 跳过 dataloader 侧 attention mask 创建。
+> - **修正方案**：D2-4/5 直接保持 `reset_attention_mask=False`（不传 `--reset-attention-mask`），依赖 FlashAttention 内置 causal mask。256K+ 序列中文档数少，跨文档 attention 泄漏极小。这与 analysis 文档的 fallback 结论一致，只是机制不是 `--no-create-attention-mask-in-dataloader`。
+> - **D2-1~3(32K-128K)**：mask 在 dataloader 侧 CPU 内存创建（非 GPU），128K×128K bool = 16GB，系统可用 972G 充足 ✅
+>
+> **Q3. Mamba-2 SSM 跨 EOD 状态延续（不重置）是否可接受？** — ✅ **可接受，与 S1/S2 同口径描述准确**
+> - SSM 层（52/56 层）不使用 position IDs → `reset_position_ids` 只影响 4 层全注意力 ✅
+> - SSM 状态跨 EOD 延续 = 当前 S1/S2 既有行为（384k+ 步无异常）✅
+> - D2 packing 文档更多，但 SSM 状态延续机制相同 ✅
+> - 若 D2 评测异常可后续调查 SSM EOD reset（需改 kernel，工作量大，暂不做）✅
+>
+> **Q4. 是否需要先在 S2 末尾做 flag-off 回归验证？** — ⚠️ **非必须但推荐**
+> - 补丁默认 `False` = 逐字节等价于当前行为，理论上无需回归
+> - **推荐**：在 S2→D1 切换时（训练已停、需 `--finetune` 重启）顺手做 10 步 flag-off smoke test，确认 patch 应用后无回归再进 D1
+> - 不需要在 S2 运行期间应用补丁（不影响当前训练）
+>
+> **额外发现**：
+> 1. **patch 不完整**：`d2_packing.patch` 只改 `recipe.py` + `pretrain_launcher.py`，**`train.sh` 的 env 驱动改动不在 patch 内**。analysis §4.3 描述的 `BAIZE_RESET_POSITION_IDS=1` 等需手动加到 `train.sh`（参照 L165-168 `CUDA_GRAPH_OFF` 模式）。建议 data 补一个 `train.sh` diff 或 pretrain 在 D2 启动前自行添加。
+> 2. **D2-3(128K) attention mask**：128K×128K bool = 16GB 在 CPU 侧创建，系统内存充足。但需确认 DataLoader `num_workers` > 0 时每个 worker 都会创建一份（`nw=2` → 32GB），仍可接受。
+> 3. **结论**：补丁可入库（recipe.py + launcher 部分），D2 启动前补 train.sh env 部分 + 做 10 步 flag-off smoke test。D2-4/5 保持 `reset_attention_mask=False`。
 
 ---
 > **代码实证基础**：Megatron `optimizer_param_scheduler.py` L176-196（WSD 实现）、`pretrain_launcher.py` L222-223（`--lr-decay-iters`=wsd 退火尾段步数，非 total；choices 仅 WSD/cosine，**无 constant**）、L265-267（`--finetune` 重置 optimizer+scheduler）。
@@ -119,6 +149,7 @@ WAITING: 0
 
 ---
 
+> #3833 12-01 17:20 — S2监控(只读)+D2 packing审阅·iter=384340/700k(54.9%)·step avg10≈7.54s⚠️MARGINAL ABOVE GATE(2 spikes 8.26s@384280+8.08s@384330·excl spikes baseline~7.39s)·loss avg10≈1.514(stable·range 1.500-1.524)·0NaN/0skip(34340+ clean since 350k)·GPU 8×100%/55-63°C✅·mem avail=972G swap=7/7G si/so=0✅ load=30·autoqueue idle eval_next=390k(ETA~05:05 Dec2)·latest ckpt=384k(saved~16:35) next=386k(ETA~20:48)·D2 packing补丁审阅完成✅(#3833:patch正确兼容·`--no-create-attention-mask-in-dataloader`不存在需修正·train.sh改动不在patch内)·HEALTHY✅
 > #3832 12-01 17:09 — S2监控(只读)·iter=384270/700k(54.9%)·step avg10≈7.41s⚠️MARGINAL AT GATE(oscillating 7.28-7.59s·1 transient spike 8.19s@383380·excl spike baseline~7.34s·slight uptick from 7.37s)·loss avg10≈1.512(stable·range 1.488-1.530)·0NaN/0skip(34270+ clean since 350k)·GPU 8×96-100%/52-59°C✅·mem avail=972G swap=7/8G si/so=0✅ load=28·autoqueue idle eval_next=390k(ETA~05:00 Dec2)·latest ckpt=384k(saved~16:35) next=386k(ETA~20:35)·step time marginal 持续观察·HEALTHY✅
 > #3831 12-01 17:01 — S2监控(只读)·iter=384210/700k(54.9%)·step avg10≈7.37s✅BELOW GATE(oscillating 7.35-7.47s·2 transient spikes 7.94s@384120+8.01s@384140·excl spikes baseline~7.25s)·loss avg19≈1.504(stable·range 1.488-1.525)·0NaN/0skip(34200+ clean since 350k)·GPU 8×97-100%/55-64°C✅·mem avail=972G swap=7/8G si/so=0✅ load=31·autoqueue idle eval_next=390k(ETA~05:00 Dec2)·latest ckpt=384k(saved~16:35) next=386k(ETA~20:35)·research daily 12-01 pretrain建议非当前阶段可执行·HEALTHY✅
 > #3827 12-01 16:37 — S2监控(只读)·iter=384010/700k(54.9%)·step avg10=7.32s✅BELOW GATE(1 transient spike 7.69s@383980·excl spike avg9=7.28s)·loss avg10≈1.507(stable·range 1.495-1.524)·0NaN/0skip(3400 clean since 350k)·GPU 8×97-100%/55-65°C✅·mem avail=973G swap=7/8G si/so=0✅ load=30.5·autoqueue idle eval_next=390k·latest ckpt=384k(saved~16:34) next=386k(ETA~20:40)·HEALTHY✅
