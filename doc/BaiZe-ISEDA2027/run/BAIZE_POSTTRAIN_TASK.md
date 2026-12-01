@@ -25,8 +25,11 @@
 >    - 用 `huggingface-cli download` 或 `git lfs clone`
 >    - 下载完验证文件完整性
 >
-> 2. **排队评测**（A0 5-run 链跑完后开始，或 GPU5 空闲时开始）：
->    - **逐个模型** serve → eval → 记录 → 下一个（串行，不并行）
+> 2. **排队评测**（A0 5-run 链跑完后开始，或 GPU 有空闲时开始）：
+>    - **🆕 2026-12-01 15:xx 更新：vision 已释放 GPU7，A1 5-run 已完成 GPU5 可释放 → GPU5 + GPU7 均可用，允许并行评测**
+>    - **并行方案**：GPU5 和 GPU7 各 serve 一个 survey 模型，两个 eval 同时跑。用 `CLINE_DATA_DIR` 环境变量隔离 providers.json（每个 eval 用独立 DATA_DIR），避免共享单例冲突。示例：`mkdir -p /tmp/cline_survey_phi4 && CLINE_DATA_DIR=/tmp/cline_survey_phi4 cline ...`
+>    - 如果 `CLINE_DATA_DIR` 不生效，改用「serve 两个模型到不同端口 → 两个 eval 脚本分别指向各自端口 → 各自管理 providers.json 备份/恢复」方案
+>    - **不并行 A0 链**：A0 run4/run5 用 GPU4 :8098 + 默认 providers.json，survey eval 用 GPU5/GPU7 + 隔离 DATA_DIR，互不干扰
 >    - 每个模型：用新框架（vLLM 0.33.0 + cu130）起 serve → 1-run eval（158 题，Pass@1，2500s，`-p 8 -n`）
 >    - **口径与 A0_base_ragfix 一致**：has-RAG :9003 + 沙盒可达 + no_sandbox prompt + cline harness + PreToolUse hook
 >    - 如果某模型 vLLM 不支持（如 LFM2 非 transformer 架构），跳过并在报告中标注 `SKIP(vLLM不支持)`
@@ -40,11 +43,11 @@
 >      - 逐题画像：哪些题多个模型都 pass / 都 fail
 >
 > 4. **调度纪律**：
->    - 🚫 不碰 GPU0-3 / GPU6-7
+>    - 🚫 不碰 GPU0-3 / GPU6
+>    - ✅ **GPU5 + GPU7 可用**（A1 5-run 已完成，vision 已释放 GPU7）
 >    - 🚫 不 kill A0 5-run 链（等它跑完）
->    - ✅ 可用 GPU4（A0 链跑完后）或 GPU5（A1 serve 可停，A1 5-run 已完成）
 >    - ✅ 下载模型不占 GPU，可与 A0 链并行
->    - 🔴 串行纪律：起 eval 前 `pgrep -af '5run_eval|run_cline'` 确认无在跑
+>    - 🔴 **并行 eval 时必须隔离 providers.json**（用 `CLINE_DATA_DIR` 或各自备份/恢复），否则两个 eval 互相踩端口配置
 >    - 🔴 B1 身份四证（每个模型 serve 后验证 model name + 路径）
 >
 > 5. **注意**：
