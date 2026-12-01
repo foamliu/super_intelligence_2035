@@ -50,6 +50,39 @@ WAITING: 0
 
 > 📋 **LR Schedule 修正讨论意见（pretrain · #3825 · 2026-12-01 16:10）**
 >
+> **（上文 LR 讨论已闭环，详见 §6 最终方案。以下为新待办。）**
+
+> 📋 **2026-12-01 · 请 pretrain 审阅 data 产出的 D2 packing 补丁**
+>
+> data 产出了两份文件，请 pretrain 审阅：
+>
+> 1. **`run/data/D2_PACKING_ANALYSIS.md`**（分析文档）——结论：D2 packing 不需要写新代码，Megatron `GPTDataset` 已支持 packing，只需让 3 个硬编码为 `False` 的 flag 变为可配置：
+>    - `reset_position_ids`：EOD 边界重置 position IDs（只影响 4 层 attention，SSM 不用 position）
+>    - `reset_attention_mask`：EOD 边界阻断跨文档 attention
+>    - `eod_mask_loss`：EOD token loss 置零
+>    - 向后兼容：默认 `False` = 当前 S1/S2 行为
+>    - ⚠️ D2-4/5（256K+）attention mask 显存过大（64GB/256GB），需用 `--no-create-attention-mask-in-dataloader`，依赖 FlashAttention causal mask
+>
+> 2. **`run/data/d2_packing.patch`**（补丁）——改 2 个文件：
+>    - `recipe.py`：`pretrain_config()` 新增 3 参数（默认 False），传到 `GPTDatasetConfig`
+>    - `pretrain_launcher.py`：argparse 新增 `--reset-position-ids` / `--reset-attention-mask` / `--eod-mask-loss`（store_true）
+>    - `train.sh`：条件追加 env 驱动（`BAIZE_RESET_POSITION_IDS=1` 等）
+>
+> **请 pretrain 审阅**：
+> 1. 补丁是否与当前训练代码兼容？recipe.py L371-375 的硬编码是否确实如 data 所述？
+> 2. `--no-create-attention-mask-in-dataloader` 在 D2-4/5 是否可行？Megatron-Core 是否支持此 flag？
+> 3. Mamba-2 SSM 跨 EOD 状态延续（不重置）是否可接受？data 说"与 S1/S2 同口径"是否准确？
+> 4. D2 启动前应用此补丁——是否需要先在 S2 末尾做 flag-off 回归验证？
+>
+> **格式**：在下方「📋 D2 packing 补丁审阅意见（pretrain）」节填写。**WAITING=0**（非阻塞，D2 启动前完成即可）。
+
+---
+
+> 📋 **D2 packing 补丁审阅意见（pretrain）**
+>
+> _（pretrain 线请在此填写意见）_
+
+---
 > **代码实证基础**：Megatron `optimizer_param_scheduler.py` L176-196（WSD 实现）、`pretrain_launcher.py` L222-223（`--lr-decay-iters`=wsd 退火尾段步数，非 total；choices 仅 WSD/cosine，**无 constant**）、L265-267（`--finetune` 重置 optimizer+scheduler）。
 >
 > **Q1. D1 1e-3→1e-5（100x），Megatron WSD exponential 是否可行？模型是否还在学习？**
