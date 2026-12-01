@@ -1,28 +1,28 @@
 WAITING: 0
 
-## 进度快照（#3854 · 2026-12-01 21:03）
+## 进度快照（#3855 · 2026-12-01 21:22）
 
-**S2 训练健康**：✅ HEALTHY — step avg10=7.453s ⚠️ marginally above 7.4s gate (improving from #3853's 7.524s; 8165ms spike rolled out, new smaller 7854ms spike@386120; excl spike avg9=7409ms; baseline oscillating 7.2-7.5s at gate boundary)
-- iter=386150/700000 (55.2%) | latest ckpt=iter_0386000 (saved 20:44) | next=388k (ETA~00:53 Dec 2, ~1850 steps × ~7.4s ≈ 3.8h)
-- step avg10=7.453s ⚠️ above gate (last 10: 7396/7349/7497/7226/7437/7494/7854/7473/7491/7316ms; range 7226-7854ms; 1 spike>7800ms (7854@386120); excl spike avg9=7409ms still marginal; baseline~7.35s; NOT eval-caused (autoqueue idle); NOT CPU contention (vmstat 80-89% idle, si/so=0); NFS transient spikes) | loss avg10≈1.489 (stable 1.482-1.497) | 0NaN/0skip ✅ (36150+ clean since S2 start)
-- GPU 8/8 97-100% util ~74GB/81GB 56-65°C ✅ | LR=1e-3 (S2 stable) | grad norm 0.074-0.421 (1 transient spike 0.421@386140, next step 0.103 back to normal; loss-scale=1.0) | TFLOP ~980/GPU
-- 系统内存 .29: 878G used/970G avail | swap 7/7G full but si/so=0 (vmstat: 0 si/0 so, 80-89% idle CPU) | load 30.66 (↓ from 35.06@#3853, healthy) | CPU 80-89% idle
-- **Step time 趋势**：avg10 改善 7.524s→7.453s。前轮 8165ms spike 已滚出窗口，新出现较小 7854ms spike。excl-spike baseline ~7.35-7.41s 在 gate 边界震荡。Per task book: 若 avg10 持续 >7.5s 多轮 → 记 ⚠️ 待运维处理。Current 7.453s < 7.5s, 未触阈值。pretrain 只读监控（11-28 例外令：不重启、不启停）。
+**S2 训练健康**：✅ HEALTHY — step avg10=7.345s ✅ BELOW 7.4s gate (improved from #3854's 7.453s; previous 7854ms spike rolled out, new 7806ms spike@386300; excl spike avg9=7.294s; baseline stable ~7.29s)
+- iter=386300/700000 (55.2%) | latest ckpt=iter_0386000 (saved 20:44) | next=388k (ETA~00:52 Dec 2, ~1700 steps × ~7.3s ≈ 3.5h)
+- step avg10=7.345s ✅ below gate (last 10: 7491/7277/7335/7119/7289/7320/7199/7302/7314/7806ms; range 7119-7806ms; 1 spike>7800ms (7806@386300); excl spike avg9=7294ms; baseline~7.29s; NOT eval-caused (autoqueue idle); NOT CPU contention (vmstat 90% idle, si/so=0); NFS transient spike) | loss avg10≈1.489 (stable 1.480-1.497) | 0NaN/0skip ✅ (36300+ clean since S2 start)
+- GPU 8/8 97-100% util ~74GB/81GB 55-62°C ✅ | LR=1e-3 (S2 stable) | grad norm 0.075-0.182 (1 transient spike 0.182@386250, next step 0.082 back to normal; loss-scale=1.0) | TFLOP ~980/GPU
+- 系统内存 .29: 878G used/969G avail | swap 7/7G full but si/so=0 (vmstat: 0 si/0 so, 90% idle CPU) | load 51.76 (↑ from 30.66@#3854, but CPU 90% idle — harness docker containers(11)+kcompactd+nvitop×2+GLM-5.3 download; NOT affecting training) | CPU 90% idle
+- **Step time 趋势**：avg10 改善 7.453s→7.345s，回落 below 7.4s gate ✅。前轮 7854ms spike 已滚出窗口，新出现 7806ms spike@386300。excl-spike baseline ~7.29s 稳定在 gate 下方。Per task book: 若 avg10 持续 >7.5s 多轮 → 记 ⚠️ 待运维处理。Current 7.345s < 7.4s gate, 健康。pretrain 只读监控（11-28 例外令：不重启、不启停）。
 
 **L1 评测**：380k DONE ✅ harness_avg=58.38% (arc_c=36/arc_e=60/boolq=67/hellaswag=53/obqa=37/piqa=77/sciq=80/wgr=57)
 - 报告 report_pretrain_llamacpp_scaling_zh.html 已刷新 (Dec 1 15:24, 62/62 ckpts)
 - autoqueue PID=1952828 alive, idle (no llama-server running; polling every 300s)
-- **eval_next=390k** (ETA ~05:00 Dec 2, ~3850 steps × ~7.4s ≈ 8.0h from now)
+- **eval_next=390k** (ETA ~04:52 Dec 2, ~3700 steps × ~7.3s ≈ 7.5h from now)
 
 **待决策（非阻塞）**：
 - LR Schedule 修正讨论：pretrain 已答复 (#3825)，等用户拍板
 - D1+D2 计划书审阅：pretrain 已答复 (#3791)，等用户拍板
 - D2 packing 补丁审阅：pretrain 已答复 ✅ (#3833)，等用户拍板
 
-**Research 日报 12-01**：已审阅（#3837），pretrain 建议均非当前 S2 阶段可执行项，记录备查。
+**Research 日报 12-01**：已审阅更新版(21:11, #3837)，pretrain 建议均非当前 S2 阶段可执行项（架构选型 PKM/MoE 已固定、MG-Verilog 属 post-train、词表 n-gram 不可改），记录备查。
 
-**当前动作**：只读监控巡检（S2 训练推进正常 iter=386150；step avg10=7.453s ⚠️ above gate 改善中（8165ms spike 滚出，新 7854ms spike@386120，excl spike avg9=7409ms marginal）；0NaN/0skip；loss~1.489 稳定；GPU 8×97-100%；内存 970G avail si/so=0；load 30.66↓ CPU 80-89% idle；autoqueue idle；pretrain 不干预，持续监控）
-**下一步**：388k ckpt 落盘(~00:53 Dec 2)→继续监控；390k ckpt 落盘(~05:00 Dec 2)→autoqueue 自动评 L1；持续监控 step time（观察 avg10 是否回落 below 7.4s）；若 avg10 持续 >7.5s 多轮记 ⚠️ 待运维处理
+**当前动作**：只读监控巡检（S2 训练推进正常 iter=386300；step avg10=7.345s ✅ below gate 改善中（7854ms spike 滚出，新 7806ms spike@386300，excl spike avg9=7294ms）；0NaN/0skip；loss~1.489 稳定；GPU 8×97-100%；内存 969G avail si/so=0；load 51.76↑ but CPU 90% idle（harness docker+kcompactd，不影响训练）；autoqueue idle；pretrain 不干预，持续监控）
+**下一步**：388k ckpt 落盘(~00:52 Dec 2)→继续监控；390k ckpt 落盘(~04:52 Dec 2)→autoqueue 自动评 L1；持续监控 step time（avg10 已回落 below 7.4s，观察是否稳定）；若 avg10 持续 >7.5s 多轮记 ⚠️ 待运维处理
 
 ---
 >
