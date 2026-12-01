@@ -2,7 +2,7 @@
 
 WAITING: 0
 
-> 🔧 **心跳 · 2026-12-02 (R1331) — iter≈390,600/700k(55.8%) · ✅ latest ckpt=iter_390000(saved 05:04) · next ckpt=iter_392000(ETA~09:15) · GPU 8/8 @100%(.29) ✅ · 🔴⚠️ step avg10=**7.51s**（omi_watcher@06:42 avg10=7514ms — ABOVE 7.4s gate, slight downtrend 7.56→7.49→7.51；root cause: harness SWE-bench 8 docker containers on .29, pytest 98-109% CPU）· **🟢🟢 vmstat si/so=0** · D1 分词 5/8 done + OMI SIGSTOP'd ~16.7h(~87% done, 12.2M docs/4.43B tok) · ✅ALL watchers alive · ✅S2 OOM 方案E完全验证(40,600+步0 OOM) · ✅D2 longdoc 5源137GB + synth retrieval 5型932MB on disk · AnonPages .12=875G/.29=869G stable · MemAvail .12=957G/.29=1014G · /nas_train 88% / /nas_user 67%
+> 🔧 **心跳 · 2026-12-02 (R1332) — iter≈390,700/700k(55.8%) · ✅ latest ckpt=iter_390000(saved 05:04) · next ckpt=iter_392000(ETA~09:15) · GPU 8/8 @100%(.29) ✅ · 🟡 step avg10=**7.43s**（omi_watcher@06:50 avg10=7427ms — trending down 7.51→7.47→7.43, approaching 7.4s gate; harness SWE-bench eval winding down: 8→1 docker container remaining, pytest 100% CPU）· **🟢🟢 vmstat si/so=0** · D1 分词 5/8 done + OMI SIGSTOP'd ~16.8h(~87% done, 12.2M docs/4.43B tok) · ✅ALL watchers alive · ✅S2 OOM 方案E完全验证(40,600+步0 OOM) · ✅D2 longdoc 5源137GB + synth retrieval 5型932MB on disk · AnonPages .12=875G/.29=870G stable · MemAvail .12=957G/.29=1014G · /nas_train 88% / /nas_user 67%
 >
 > **本轮巡检结果（SSH 实测 06:43 CST）**：
 > 1. **S2 训练**：iter≈**390,600** / 700k (55.8%) · latest ckpt=**iter_390000**(saved 05:04, save-interval=2000) · next=iter_392000(ETA~09:15) · 0 OOM / 0 NaN / 0 skip · **40,600+ steps since 350k restart**（loss stable）
