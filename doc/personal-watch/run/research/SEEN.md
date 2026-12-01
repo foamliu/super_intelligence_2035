@@ -5762,3 +5762,5 @@
 | 2026-12-02 | 2611.41901 | EnvOpt: Closed-Loop Environment Optimization for Agent Post-Training | cs.AI | 收录 |
 | 2026-12-02 | 2611.41874 | Millie 2: Streaming a 177-Billion-Parameter Language Model on Phones at Million-Token Context | cs.CL | 收录 |
 | 2026-12-02 | 2611.41733 | GameRecreationBench: Can Multimodal Coding Agents Recreate Games through Interactive Play? | cs.CV | 收录 |
+| 2026-12-02 | 2611.41490 | RTLuminate: Illuminating RTL Code Generation with Assertion Feedback | cs.AR |
+| 2026-12-02 | 2611.41862 | Sampler Replay: Train The Sampler Not The Trainer in Reinforcement Learning with Verifiable Rewards | cs.LG |

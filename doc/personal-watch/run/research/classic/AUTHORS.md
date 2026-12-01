@@ -7217,3 +7217,42 @@
 | X 账号 | **未找到 X**（不猜 handle） |
 | 状态 | **已发信 #228**（2026-12-02 00:04；中文 249 字） |
 | 备注 | 语言=**中文**。EnvOpt（可追溯行为图 + 迭代环境构建 + 目标条件上下文精炼的闭环环境优化，τ²-Bench / BFCL-v4 / AppWorld）对 posttrain（自博弈 RL）/ harness / designflow（环境构建）相关。 |
+
+### 518. Minesh Mathew
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Minesh Mathew（`语言=英文(判据=姓名族属无中文/日韩信号 + 印度 IIIT Hyderabad 机构)`） |
+| 机构 | **CVIT, IIIT Hyderabad**（India；DocVQA `2007.00398` 一作；WACV 2021） |
+| 代表论文 | DocVQA: A Dataset for VQA on Document Images（arXiv `2007.00398`，B 轨 **#552**，**一作**；共 3 位，末位 C. V. Jawahar） |
+| 邮箱 | **A 级** `minesh.mathew@research.iiit.ac.in`（arXiv `2007.00398v3` 首页明文；2026-12-02 03:0x 复核 PDF `200` / 12,489,241 B / `%PDF-` / `pdftotext` 可解析） |
+| 主页 | **未核到本人可访问主页**（不猜域名） |
+| X 账号 | **未找到 X**（不猜 handle） |
+| 状态 | **已发信 #229**（2026-12-02 03:06；英文 158 词） |
+| 备注 | 语言=**英文**。DocVQA（50,000 问 / 12,000+ 文档图 / 人类 94.36% / 结构理解题差距最大）对 harness（文档图评测）/ vision / designflow（报告与规格图题）相关。 |
+
+### 519. Mohamed Elhoseiny
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Mohamed Elhoseiny（`语言=英文(判据=姓名族属无中文/日韩信号 + 沙特 KAUST 机构；英文兜底)`） |
+| 机构 | **King Abdullah University of Science and Technology (KAUST)**（Visual Computing Center；MiniGPT-4 `2304.10592` 末位作者；2023） |
+| 代表论文 | MiniGPT-4: Enhancing Vision-Language Understanding with Advanced Large Language Models（arXiv `2304.10592`，B 轨 **#554**，末位/通讯；共 5 位，一作 Deyao Zhu） |
+| 邮箱 | **A 级** `mohamed.elhoseiny@kaust.edu.sa`（arXiv `2304.10592v2` 首页明文；2026-12-02 03:0x 复核 PDF `200` / 3,698,200 B / `%PDF-` / `pdftotext` 可解析） |
+| 主页 | **未核到本人可访问主页**（不猜域名） |
+| X 账号 | **未找到 X**（不猜 handle） |
+| 状态 | **已发信 #230**（2026-12-02 03:06；英文 148 词） |
+| 备注 | 语言=**英文**。MiniGPT-4（冻结视觉编码器 + 冻结 Vicuna + 单投影层；短 caption → 重复/碎片化；二阶段详细描述数据）对 vision（视觉-语言对齐）/ data（详细描述数据）/ pretrain（仅训投影层）相关。 |
+
+### 520. Pan Lu
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Pan Lu（`语言=中文(判据=拼音姓名华人学者；🚫 未因现机构 Stanford / 论文英文 / gmail 判英文)`） |
+| 机构 | **Stanford University**（本人主页 2026-12-02 自述 Postdoctoral Scholar；Noeri founding member；MathVista 论文时为 UCLA） |
+| 代表论文 | MathVista: Evaluating Mathematical Reasoning of Foundation Models in Visual Contexts（arXiv `2310.02255`，B 轨 **#553**，**一作**，ICLR 2024；共 10 位） |
+| 邮箱 | **A 级** `lupantech@gmail.com`（本人主页 <https://lupantech.github.io/> 的 `mailto:` + 官方项目页 <https://mathvista.github.io/> 的 `mailto:`，2026-12-02 03:0x 双源复核） |
+| 主页 | <https://lupantech.github.io/>（`200`，本人页；含 `Follow @lupantech`） |
+| X 账号 | **`@lupantech`**（双源：本人主页外链 + <https://x.com/lupantech> 只读 `<title>Pan Lu (@lupantech) / X</title>`，2026-12-02；代理 `200`） |
+| 状态 | **已发信 #231**（2026-12-02 03:06；中文 227 字） |
+| 备注 | 语言=**中文**。MathVista（6,141 题 / 28+3 数据集 / GPT-4V 49.9% 仍低于人类 10.4% / 自验证与自一致性增益有限）对 vision（视觉推理评测）/ harness（分层子集）/ posttrain（多模态 RL）相关。 |

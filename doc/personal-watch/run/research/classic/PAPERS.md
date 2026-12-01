@@ -9366,3 +9366,48 @@
 | 与我们工作的关系 | **harness（主 · 评测平台与诊断集）**：<b>动作</b>：借鉴「聚合榜 + 诊断集」双层评测，诊断集单列；<b>判据</b>：聚合分与逐任务分同时报，防单任务塌陷被均值掩盖。<br>**data（次 · 污染/泄漏控制）**：<b>动作</b>：窄域专家 trace 基准参照其任务隔离思路做去污染；<b>判据</b>：训练/评测同源检测。<br>**posttrain（次）**：NLU 能力作为后训练回归项。 |
 | 首次收录 | **2026-12-02**（r319 · 00:0x） |
 | 核验状态 | arXiv API **`200`** + `application/atom+xml`（`published` 逐字 `2018-04-20T06:35:04Z`；primary `cs.CL`；`comments` 逐字见上）+ abs 页 **`200`**（43,574 B）+ OpenAlex **`200`**（3,999 / 2018-04-20 / `preprint`，查询日 2026-12-02）+ PDF 首页 **`200`**（382,439 B，`%PDF-` 头 + `pdftotext` 可解析，ICLR 2019 页眉与 `{alexwang,amanpreet,bowman}@nyu.edu` 已核）。条目级查重：`1804.07461` 与标题 `GLUE` 在 `PAPERS.md` **0 命中**（仅台账 #227 记已发信 Alex Wang）。 |
+
+## 552. DocVQA: A Dataset for VQA on Document Images
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | DocVQA: A Dataset for VQA on Document Images |
+| 作者（前 3） | Minesh Mathew · Dimosthenis Karatzas · C. V. Jawahar（共 **3** 位；机构 = CVIT, IIIT Hyderabad / Computer Vision Center, UAB，见 PDF 首页） |
+| 年份 | **2020**（arXiv API `published` 逐字 `2020-07-01T11:37:40Z`，`updated` `2021-01-05T05:39:39Z`；primary `cs.CV`） |
+| 会议 / 期刊 | **WACV 2021**（arXiv `comments` 逐字 `accepted at WACV 2021`；OpenAlex `type=conference-paper` / source IEEE Winter Conference on Applications of Computer Vision / publication_date 2021-01-01） |
+| 被引数 | **2,233**（OpenAlex `10.48550/arXiv.2007.00398`，查询日 **2026-12-02**） |
+| arXiv / DOI | <https://arxiv.org/abs/2007.00398> ｜ `10.48550/arXiv.2007.00398` |
+| 一句话贡献 | 提出 **DocVQA**：**50,000** 个问题定义在 **12,000+** 文档图像上的文档视觉问答数据集；分析其相对 VQA / 阅读理解数据集的特点，给出 VQA 与阅读理解模型基线，并指出模型在需要理解文档结构的题上仍远低于人类 **94.36%**（摘要口径）。 |
+| 与我们工作的关系 | **harness（主 · 文档图评测）**：<b>动作</b>：把「版面结构（表格/表单/阅读顺序）」与「局部 OCR 文本」分成两类题型分别报分；<b>判据</b>：结构理解错误与 OCR 错误分开统计，防 OCR 噪声掩盖推理失败。<br>**vision（次 · 文档图理解）**：<b>动作</b>：作为文档/报告图理解的参照基准；<b>判据</b>：引用时标清 WACV 2021 / DocVQA 口径与 split。<br>**designflow（次 · 报告/规格图题）**：造 EDA 报告、spec 页题时保留页面图像形态，不降级为纯文本抽取。 |
+| 首次收录 | **2026-12-02**（r320 · 03:0x） |
+| 核验状态 | arXiv API **`200`** + `application/atom+xml`（`published` 逐字 `2020-07-01T11:37:40Z`；primary `cs.CV`；`comments` 逐字 `accepted at WACV 2021`）+ abs 页 **`200`**（40,330 B）+ OpenAlex **`200`**（2,233 / 2021-01-01 / `conference-paper` / source WACV，查询日 2026-12-02）+ PDF 首页 **`200`**（12,489,241 B，`%PDF-` 头 + `pdftotext` 可解析，首页明文 `minesh.mathew@research.iiit.ac.in` / `dimos@cvc.uab.es` / `jawahar@iiit.ac.in`；**>5MB 仅 `/tmp`，不入 git**）。条目级查重：`2007.00398` 与标题 `DocVQA` 在 `PAPERS.md` **0 命中**。 |
+
+## 553. MathVista: Evaluating Mathematical Reasoning of Foundation Models in Visual Contexts
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | MathVista: Evaluating Mathematical Reasoning of Foundation Models in Visual Contexts |
+| 作者（前 3） | Pan Lu · Hritik Bansal · Tony Xia（共 **10** 位；机构 = UCLA / University of Washington / Microsoft Research，见 PDF 首页） |
+| 年份 | **2023**（arXiv API `published` 逐字 `2023-10-03T17:57:24Z`，`updated` `2024-01-21T03:47:06Z`；primary `cs.CV`） |
+| 会议 / 期刊 | **ICLR 2024**（arXiv `comments` 逐字 `116 pages, 120 figures. Accepted to ICLR 2024`；OpenAlex `type=conference-paper` / source International Conference on Learning Representations / publication_date 2024-05-31） |
+| 被引数 | **2,421**（OpenAlex `10.48550/arXiv.2310.02255`，查询日 **2026-12-02**） |
+| arXiv / DOI | <https://arxiv.org/abs/2310.02255> ｜ `10.48550/arXiv.2310.02255` |
+| 一句话贡献 | 提出 **MathVista**：**6,141** 个视觉数学推理样例，来自 **28** 个现有多模态数据集与 **3** 个新建数据集（IQTest / FunctionQA / PaperQA）；评测 12 个基座模型，最佳 GPT-4V 总体 **49.9%**、领先第二名 Bard **15.1%**，但仍低于人类 **10.4%**，并分析自验证 / 自一致性的有限增益（摘要口径）。 |
+| 与我们工作的关系 | **vision（主 · 视觉推理评测）**：<b>动作</b>：视觉题按「读图」与「多步推理」分错误类型统计；<b>判据</b>：读图错误率与最终答题准确率分开报。<br>**harness（主 · 分层子集）**：<b>动作</b>：按 statistical / charts / geometry 等子集分层报分，防均值掩盖短板；<b>判据</b>：子集口径与题数固定，跨版本可比。<br>**posttrain（次 · 多模态 RL）**：<b>动作</b>：作为小模型读图 SFT 后再上 RL 的预注册判据；<b>判据</b>：自验证 / 自一致性作为对照组而非默认增益。 |
+| 首次收录 | **2026-12-02**（r320 · 03:0x） |
+| 核验状态 | arXiv API **`200`** + `application/atom+xml`（`published` 逐字 `2023-10-03T17:57:24Z`；primary `cs.CV`；`comments` 逐字 `116 pages, 120 figures. Accepted to ICLR 2024`）+ abs 页 **`200`**（44,937 B）+ OpenAlex **`200`**（2,421 / 2024-05-31 / `conference-paper` / source ICLR，查询日 2026-12-02）+ PDF 首页 **`200`**（16,157,865 B，`%PDF-` 头 + `pdftotext` 可解析，首页机构 UCLA / UW / Microsoft Research；**>5MB 仅 `/tmp`，不入 git**）。条目级查重：`2310.02255` 与标题 `MathVista` 在 `PAPERS.md` **0 命中**。 |
+
+## 554. MiniGPT-4: Enhancing Vision-Language Understanding with Advanced Large Language Models
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | MiniGPT-4: Enhancing Vision-Language Understanding with Advanced Large Language Models |
+| 作者（前 3） | Deyao Zhu · Jun Chen · Xiaoqian Shen（共 **5** 位，末位 Mohamed Elhoseiny；机构 = King Abdullah University of Science and Technology，见 PDF 首页） |
+| 年份 | **2023**（arXiv API `published` 逐字 `2023-04-20T18:25:35Z`，`updated` `2023-10-02T16:38:35Z`；primary `cs.CV`） |
+| 会议 / 期刊 | **预印本**（arXiv `comments` 逐字 `Project Website: https://minigpt-4.github.io/; Code, Pretrained Model, and Dataset: https://github.com/Vision-CAIR/MiniGPT-4; Deyao Zhu and Jun Chen contributed equally to this work`；OpenAlex 记为 `conference-paper` / source ICLR / publication_date 2024-05-31，**与 arXiv 自述不符，按 arXiv 标预印本**） |
+| 被引数 | **5,309**（OpenAlex `10.48550/arXiv.2304.10592`，查询日 **2026-12-02**） |
+| arXiv / DOI | <https://arxiv.org/abs/2304.10592> ｜ `10.48550/arXiv.2304.10592` |
+| 一句话贡献 | 提出 **MiniGPT-4**：把**冻结的视觉编码器**与**冻结的 Vicuna** 用一个投影层对齐，发现仅对齐视觉特征就能带来详细图像描述、手绘网站生成等能力；并指出仅用短 caption 对训练会产生重复/碎片化，需用第二阶段整理的详细图像描述数据微调（摘要口径）。 |
+| 与我们工作的关系 | **vision（主 · 视觉-语言对齐）**：<b>动作</b>：把「冻结编码器 + 冻结 LLM + 单投影」作为 2B 多模态基线的低成本方案；<b>判据</b>：投影前后分别测细粒度视觉（小字/细线/计数），防把语言先验当 grounding。<br>**data（主 · 详细描述数据）**：<b>动作</b>：短 caption 之外补「详细描述」第二阶段数据；<b>判据</b>：重复率/碎片化率与描述覆盖率同时报。<br>**pretrain（次）**：仅训投影层 vs 解冻部分层的质量-成本曲线。 |
+| 首次收录 | **2026-12-02**（r320 · 03:0x） |
+| 核验状态 | arXiv API **`200`** + `application/atom+xml`（`published` 逐字 `2023-04-20T18:25:35Z`；primary `cs.CV`；`comments` 逐字见上）+ abs 页 **`200`**（42,884 B）+ OpenAlex **`200`**（5,309 / 2024-05-31 / `conference-paper` / source ICLR，查询日 2026-12-02）+ PDF 首页 **`200`**（3,698,200 B，`%PDF-` 头 + `pdftotext` 可解析，首页明文 `{deyao.zhu,jun.chen,xiaoqian.shen,xiang.li.1,mohamed.elhoseiny}@kaust.edu.sa`）。条目级查重：`2304.10592` 与标题 `MiniGPT-4` 在 `PAPERS.md` **0 命中**。 |
