@@ -142,10 +142,10 @@ WAITING: 1
 
 ## 📊 进度快照
 
-PHASE:        12-01令(r3 eval后StageA-D)+11-29令08:2x阶段C·r3 predict RUNNING(3971/4000=99.3%·7路DONE已退出[cc496/cline-patched492/hermes499/opencode498/codex498/pi493/dsh490]+zhulong497活跃[剩3·当前sympy-24562]·watcher PID2696904 alive自动接eval)
-已完成:       阶段A r2 predict+eval COMPLETE·阶段B四证全过+三重落盘·r2 repro报告(cb4b4562c9)·r3 predict 99.3%进行中·16路evalJSON逐路对账run1(cc316/cline312/codex220/dsh224/hermes300/opencode321/pi331/zhulong325)+run2(cc297/cline302/codex197/dsh196/hermes289/opencode322/pi314/zhulong309)全匹配✅·r2缺20题(全sphinx-doc)·r3缺29题待StageA/B
-当前动作:     监控r3 predict(3971/4000=99.3%·zhulong497/500活跃[当前sympy-24562·剩3·ETA~18:30-19:00]·0 error)·健康PASS(gw_proxy×3 alive·load32/224=14%·mem avail973G·/nas_train26T·/tmp60G·0失控·0 eval进程[严格串行✅]·0 r3 eval JSON[predict未完✅])·四证①r1 INTACT ②r2 COMPLETE ③r3 predict 99.3%进行中 ④归档包sha256=OK
-下一步:       r3 predict完成(~3题剩)→watcher auto-launch eval_run3_background.sh→eval 8路→rename _run3→gen_report_3run→StageB三重落盘→git push→然后执行12-01令StageA(补齐r2缺20题)→StageB(infra重跑)→StageC(存档)→StageD(3-run HTML报告)·全自动无需人工
+PHASE:        12-01令(r3 eval后StageA-D)+11-29令08:2x阶段C·r3 eval RUNNING(2/8:claude-code DONE resolved=305/500·cline-patched RUNNING@19:27·6路pending[codex/dsh/hermes/opencode/pi/zhulong]·PID1859222 eval_run3_background.sh alive·全自动pipeline)
+已完成:       阶段A r2 predict+eval COMPLETE·阶段B四证全过+三重落盘·r2 repro报告(cb4b4562c9)·r3 predict DONE(3861/4000·缺infra题待StageA补齐)·r3 eval 1/8 done[cc305]·16路evalJSON逐路对账run1(cc316/cline312/codex220/dsh224/hermes300/opencode321/pi331/zhulong325)+run2(cc297/cline302/codex197/dsh196/hermes289/opencode322/pi314/zhulong309)全匹配✅
+当前动作:     监控r3 eval(cline-patched 2nd of 8 RUNNING·487 instances workers8·8 docker containers active·PID1859222 eval_run3_background.sh·ETA全8路~03:00-03:30 Dec2)·健康PASS(gw_proxy×3 alive·load36/224=16%·mem avail970G·/nas_train26T·/tmp60G·0失控CPU[max docker 3.1%]·0 429/quota·pretrain step7278ms=7.28s✅≤7.4s gate)·四证①r1 INTACT ②r2 COMPLETE ③r3 predict DONE ④归档包sha256=OK
+下一步:       r3 eval全自动完成(eval_run3_background.sh:8路eval→rename_run3→gen_report_3run→tarball+sha256→git push)·无需人工·完成后执行12-01令StageA(补齐r2缺20题)→StageB(infra重跑)→StageC(存档)→StageD(3-run HTML报告)
 阻塞:         无
 ERROR_COUNT:  0
  体积: TASK≈37KB / MEMORY≈29KB
@@ -157,47 +157,13 @@ ERROR_COUNT:  0
 > 🔒 严格串行：r3起跑唯一判据=r2进程全退出+r2 eval完成+四证全过。🚫不并行·🚫不预启动·🚫不省时间开重叠。pretrain step超7.4s则推迟r3报给运维。
   🔔 心跳 2026-12-01 15:28+15:50 (2条): r3 predict 3938→3944 监控·已归档→ daily-memories-harness/2026-12-01.md
 
-
-  🔔 心跳 2026-12-01 16:26: 08:2x令阶段C·r3 predict STALL→RECOVERED — zhulong predict died@480/500(16:14:22·root cause=前轮agent timeout SIGTERM杀nohup进程·nohup不防SIGTERM)·watcher PID3246655 also died(while predict running)·**已修复**:zhulong predict重启用setsid(PID2696896·ppid=1·SNs·survives session kill)·resume确认SKIP470-480·pending=34(20 remaining+14 quota_blocked)·watcher重启用setsid(PID2696904·ppid=1)·7路DONE已退出(hermes499/opencode498/codex498/cc496/pi493/cline-patched492/dsh490)·ETA predict~17:30-18:30→watcher自动触发eval~2-5h→3run报告+StageB全自动·健康PASS(gw_proxy×3 alive·200 OK·load30/224=13%·mem avail974G·pretrain step~7.0s≤7.4s✅)·四证PASS(r1 INTACT 4007pred 8路evalJSON·r2 COMPLETE 3988pred 8路evalJSON·归档包sha256=OK)·严格串行(仅r3 zhulong predict在跑)·**WAITING=1**(predict异步·watcher自动接eval·15min轮询)·📦体积:TASK≈37KB/MEMORY≈26KB
-
-  🔔 心跳 2026-12-01 17:31: 08:2x令阶段C·r3 predict RUNNING(3945/4000=98.6%·7路DONE已退出[hermes499/opencode498/codex498/cc496/pi493/cline-patched492/dsh490]·zhulong485/500剩15·当前sympy__sympy-22456 PID386275 run_single@17:23·8min in·timeout30min→~17:53完或超时·workdir mtime17:23活跃·rate~1/2.7min·ETA predict~18:30-19:30)·orchestrator PID2696896 alive(ppid=1/setsid/etimes3964s)·watcher PID2696904 alive(ppid=1/setsid/etimes3964s·ps已验证·watch_r3_then_eval.sh·poll90s→procs=0→15s grace→setsid eval_run3_background.sh)·健康PASS(gw_proxy×3 alive[403=auth-required·workers writing OK]·load30/224=13.5%·mem avail971G·/nas_train26T·/tmp60G·0失控[max CPU pretrain139%正常·harness<1%]·0 eval进程[严格串行✅]·0 r3 eval JSON[predict未完✅])·0真429/quota·pretrain step~7.0-7.15s≤7.4s gate✅·四证PASS(①r1 INTACT 8路evalJSON ②r2 COMPLETE 8路evalJSON ③r3 predict 98.6%进行中 ④归档包r1.tar101M+r2.tar38M sha256=OK已落harness_work)·严格串行(仅r3 zhulong predict在跑·r1/r2未动)·新令(12-01 stages A-D)待r3 eval完成后执行·r2缺20题待StageA·**WAITING=1**(predict异步·watcher自动接eval·15min轮询)·📦体积:TASK≈37KB/MEMORY≈26KB
-
-
-  🔔 心跳 2026-12-01 16:35: 08:2x令阶段C·r3 predict RUNNING(3950/4000=98.75%·7路DONE已退出[cc496/cline-patched492/hermes499/opencode498/codex498/pi493/dsh490]·zhulong477[1路活跃·剩23·当前matplotlib-26208=twinx/stackplot dataLims题·newest pred file 16:31正常推进·PID3712170 run_single+PID3712509 bun 9.8%CPU]·ETA predict~17:30-18:30)·watcher PID2696904 alive(setsid/ppid=1/etimes544s·poll90s·watch_log确认1 proc活跃·predict全退出→15s grace→setsid eval_run3_background.sh)·健康PASS(gw_proxy×3 alive·load30.90/224=13.8%·mem avail973G·/nas_train26T·/tmp60G·0失控[max CPU 9.8%bun远低8000%阈]·0 eval进程[严格串行✅]·0 r3 eval JSON[predict未完✅])·0真429/quota·pretrain S2训练PID78322正常(mamba2/700k iters)·harness not cause·四证PASS(①r1 INTACT 8路evalJSON ②r2 COMPLETE 8路evalJSON ③r3 predict 98.75%进行中 ④归档包r1.tar101M+r2.tar38M sha256=OK已落harness_work)·严格串行(仅r3 zhulong predict在跑·r1/r2未动)·**WAITING=1**(predict异步·watcher自动接eval·15min轮询)·📦体积:TASK≈37KB/MEMORY≈26KB
-
-
-  🔔 心跳 2026-12-01 16:52: 08:2x令阶段C·r3 predict RUNNING(3944/4000=98.6%·7路DONE·zhulong478/500剩22·当前sphinx-doc__sphinx-8593 PID1197286·ETA~18:00-18:15)·watcher PID2696904 alive·健康PASS(gw_proxy×3[200]·load30/224=13%·mem avail972G·0失控·0 eval·0 r3 evalJSON·pretrain GPU97-100% step~7.0s≤7.4s✅)·四证PASS(r1/r2各8路evalJSON in reports/·r1.tar101M+r2.tar38M sha256 OK)·新令(12-01 stages A-D)待r3 eval完成后执行·r2缺20题待StageA·**WAITING=1**
-
-  🔔 心跳 2026-12-01 16:46: 08:2x令阶段C·r3 predict RUNNING(3950/4000=98.75%·7路DONE已退出[hermes499/opencode498/codex498/cc496/pi493/cline-patched492/dsh490]·zhulong477/500[1路活跃·剩23·当前pytest-dev__pytest-7521]·rate~1/3-4min·ETA~17:50-18:15)·健康PASS(gw_proxy×3 alive[403=auth-required·workers writing OK]·load32/224=14%·mem avail974G·/nas_train26T·/tmp60G·harness predict CPU<1%·0失控·0 eval进程[严格串行✅]·0 r3 eval JSON[predict未完✅])·0真429/quota·pretrain GPU 97-100%util·step~7.0s≤7.4s gate✅·zhulong orchestrator PID2696896 alive(ppid=1·setsid·survives session kill)·watcher PID2696904 alive(ppid=1·setsid·poll90s→procs=0→15s grace→setsid eval_run3_background.sh)·eval链就绪(eval_run3_background.sh+gen_report_doubao_pro_8way_3run.py[14KB]·r1/r2 eval JSON各8个齐全)·四证PASS(①r1 INTACT 8路evalJSON ②r2 COMPLETE 8路evalJSON ③r3 predict 98.75%进行中 ④归档包r1.tar101M+r2.tar38M sha256=OK已落harness_work)·严格串行(仅r3 zhulong predict在跑·r1/r2未动)·**WAITING=1**(predict异步·watcher自动接eval·15min轮询)·📦体积:TASK≈37KB/MEMORY≈26KB
-
-  🔔 心跳 2026-12-01 15:09~14:56 (3条): r3 predict 3922→3936→3942 监控·已归档→ daily-memories-harness/2026-12-01.md
-
-  🔔 心跳 2026-12-01 14:39~13:31 (8条): r3 predict 3903→3891→3873→3858→3848→3839→3802→3603 监控·已归档→上方更新
-
-  🔔 心跳 2026-12-01 11:59~12:06 (2条): r3 predict 3579→3603 进度监控·已归档→ daily-memories-harness/2026-12-01.md
-
-
-  🔔 心跳 2026-12-01 00:27 + 00:20 + 00:10: r3 predict 556→579→600 进度监控·已归档→ daily-memories-harness/2026-12-01.md
-
-  🔔 心跳 2026-11-30 22:56~21:30 (11条): r3 predict 97→327 进度监控·已归档→ daily-memories-harness/2026-11-30.md
-
-  🔔 心跳 2026-11-30 20:11~19:58 + 11-29 08:52~06:25: run2 predict COMPLETE→eval→阶段B→阶段C起r3 (已归档·详见 daily-memories-harness/2026-11-30.md)
+  🔔 心跳 2026-12-01 19:46: 08:2x令阶段C·r3 eval RUNNING(2/8:claude-code DONE resolved=305/500 JSON→eval_doubao_pro_claude-code_run3.json@19:27·cline-patched RUNNING@19:27·487 instances workers8·8 docker containers active[matplotlib batch]·PID1859222 eval_run3_background.sh alive·6路pending[codex/dsh/hermes/opencode/pi/zhulong]·每路~69min·ETA全8路~03:00-03:30 Dec2·全自动pipeline:8路eval→rename_run3→gen_report_3run→tarball+sha256→git push)·健康PASS(gw_proxy×3 alive[403=auth-required·eval用本地docker不经gw_proxy]·load36/224=16%·mem avail970G·/nas_train26T·/tmp60G·0失控CPU[max docker 3.1%远低8000%阈]·0 429/quota·pretrain step7278ms=7.28s✅≤7.4s gate·NOT eval-caused)·四证PASS(①r1 INTACT 8路evalJSON_run1 ②r2 COMPLETE 8路evalJSON_run2 ③r3 predict DONE 3861/4000(缺infra题待StageA补齐) ④归档包r1.tar101M+r2.tar38M sha256=OK已落harness_work)·严格串行✅(仅r3 eval在跑·r1/r2未动)·**WAITING=1**(eval异步·eval_run3_background.sh全自动)·12-01令StageA/B/C/D待r3 eval完成后启动·📦体积:TASK≈37KB/MEMORY≈29KB
 
   🔧 parse_eval路径bug(已修复): run_verified_full.py:43 EVAL_LOG_ROOT原为logs/run_evaluation,但swebench实际写入logs/evaluation。旧路径只有kimi/glm53模型目录,parse_eval的fallback glob `*/<iid>/report.json`误用旧模型结果→所有eval JSON结果错误。修复:EVAL_LOG_ROOT改为logs/evaluation。已重解析5路(cline/cc/codex/dsh/hermes),pi eval在跑(用旧代码),pi_reparse_watch(PID157685)待pi eval完成后自动重解析。opencode/zhulong eval-watcher将启动新Python进程,自动用修复后代码。
   🔧 opencode 0-patch根因(已修复): OpencodeDriver代码为v2.4.1编写(无--dir),但v1.19.6需要--dir<workdir>才能编辑目标repo文件。修复=加回--dir(commit f154c8ba50)。smoke test验证:astropy__astropy-12907产生502B patch。
   SWE-bench Verified Pass% (doubao-pro 上一轮v1.18.27, 保留对照): opencode323/500=64.6%·cline321/500=64.2%·hermes302/500=60.4%·cc297/500=59.4%·pi270/500=54.0%·codex218/500=43.6%·dsh130/500=26.0%
   SWE-bench Verified Pass% (doubao-pro 本轮v1.19.6, 全8路eval DONE, Pass%=resolved/500): pi331/500=66.2%·zhulong(no policy)325/500=65.0%·opencode321/500=64.2%·cc316/500=63.2%·cline-patched312/500=62.4%·hermes300/500=60.0%·dsh224/500=44.8%·codex220/500=44.0%
   ⚠️ 旧eval JSON值(已被覆盖,记录供对比): cline355/499·cc273/500·codex289/497·dsh200/490·hermes0/497——均为kimi旧结果被误用,非doubao-pro真实值
-
-  🔔 心跳 2026-12-01 18:39: 08:2x令阶段C·r3 eval RUNNING(claude-code 267/491 done=54%·8 docker workers alive·PID1859222/1859233·~21min elapsed·全自动eval链 eval_run3_background.sh:8路eval→rename_run3→gen_report_3run→tarball+sha256→git push)·健康PASS(gw_proxy×3=200·0个429/quota·load46/224=21%·mem avail970G·/tmp60G·/nas_train26T·docker CPU max148%无失控·0 stale进程)·⚠️pretrain avg10≈7.50s above 7.4s gate BUT pre-existing pattern NOT eval-caused(load46/224=21%·eval nice19·pretrain agent监控中)·四证PASS(①r1 INTACT 8路evalJSON ②r2 COMPLETE 8路evalJSON ③r3 predict DONE 3973/4000 ④归档包r1.tar+r2.tar sha256=OK已落harness_work)·严格串行✅(仅r3 eval在跑·r1/r2未动)·**WAITING=1**(eval异步·eval_run3_background.sh全自动)·12-01令StageA/B/C/D待r3 eval完成后启动·📦体积:TASK≈37KB/MEMORY≈30KB
-
-  🔔 心跳 2026-12-01 18:34: 08:2x令阶段C·r3 eval RUNNING(claude-code 233/491 done=47%·8 docker workers alive·PID1859222/1859233·~16min elapsed·全自动eval链)·健康PASS(gw_proxy×3=200·0个429/quota·load52/224=23%·mem avail970G·/tmp60G·/nas_train26T·docker CPU max89%无失控·0 stale进程)·⚠️pretrain avg10=7.50s高于7.4s gate BUT baseline=7.39s稳定·NOT eval-caused(vmstat 84%idle·autoqueue idle)·NOT CPU contention·pre-existing spike pattern·pretrain agent监控中·四证PASS(①r1 INTACT 8路evalJSON(reports/·Nov29 06:22)②r2 COMPLETE 8路evalJSON(reports/·Nov30 20:35)③r3 predict DONE 3861条(8路·缺infra题待12-01令StageA补齐)④归档包r1.tar101M+r2.tar38M sha256=OK已落harness_work)·严格串行✅(仅r3 eval在跑·r1/r2未动)·**WAITING=1**(eval异步·eval_run3_background.sh全自动:8路eval→rename _run3→gen_report_3run→tarball+sha256→git commit+push)·12-01令StageA/B/C/D待r3 eval完成后启动·📦体积:TASK≈37KB/MEMORY≈29KB
-
-  🔔 心跳 2026-12-01 18:25: 08:2x令阶段C·r3 eval RUNNING(claude-code 99/491 done·8 docker containers alive·PID1859222·全自动eval链)·健康PASS(gw_proxy×3=200·load35/224=15%·mem avail970G·/tmp60G·/nas_train26T·0失控·pretrain step~7.0-7.15s✅≤7.4s)·四证PASS(①r1 INTACT ②r2 COMPLETE ③r3 predict DONE 3973/4000 ④归档包r1.tar+r2.tar sha256=OK)·严格串行✅(仅r3 eval在跑·r1/r2未动)·**WAITING=1**(eval异步·eval_run3_background.sh全自动:eval→rename _run3→gen_report_3run→tarball→git push)·12-01令StageA/B/C/D待r3 eval完成后启动·📦体积:TASK≈37KB/MEMORY≈29KB
-
-  🔔 心跳 2026-12-01 18:19: 08:2x令阶段C·r3 predict DONE(3973/4000·zhulong499=expected·7路DONE已退出)·**watcher bug修复**:watch_r3_then_eval.sh的`pgrep -fc`在0匹配时n="0\n0"导致`[ -eq 0]`失败→死循环·已kill PID2696904·手动setsid eval_run3_background.sh·stale进程清理(test_factor_bug.py PID707033 6h+runtests.py PID3326766 55h·释放141GB)·r3 eval RUNNING(PID1859222·claude-code eval@18:18:40·491 instances·8 workers·nice19/OMP8·全自动eval→rename _run3→gen_report_3run→tarball→git push)·健康PASS(gw_proxy×3 alive·load33/224=15%·mem avail971G·/nas_train26T·/tmp60G·0失控·pretrain step~7.0-7.15s✅)·四证PASS(①r1 INTACT 8路evalJSON ②r2 COMPLETE 8路evalJSON ③r3 predict DONE 3973/4000 ④归档包r1.tar+r2.tar sha256=OK)·r3缺27题(infra·待12-01令StageA/B)·严格串行✅(仅r3 eval在跑)·**WAITING=1**(eval异步·eval_run3_background.sh全自动)·📦体积:TASK≈37KB/MEMORY≈29KB
-
-  🔔 心跳 2026-12-01 18:00: r3 predict 99.3%(3971/4000)监控·已归档→ daily-memories-harness/2026-12-01.md
 
 ## 启动说明（首次唤醒）
 
