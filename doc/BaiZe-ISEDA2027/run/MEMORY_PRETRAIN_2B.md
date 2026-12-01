@@ -1,15 +1,16 @@
 WAITING: 0
 
-## 进度快照（#3908 · 2026-12-02 07:07）
+## 进度快照（#3909 · 2026-12-02 07:19）
 
-**S2 训练健康**：✅ HEALTHY — iter=390990 advancing (+70 from #3907), 0NaN/0skip (40990+ clean), loss stable ~1.495, GPU 100%; **step avg10=7449ms MARGINALLY ABOVE 7.4s GATE (+49ms)** — oscillation around gate boundary (window 390900-390990: 7235-7689ms, range 454ms); non-spike baseline (top-2 excluded) = 7401ms (right at gate); load 26.49 (stable, same as #3907's 26.52), CPU 93% idle; grad norm 0.077-0.102 normal (2.291@390730 now 260+ steps ago, NOT recurred); eval NOT running; step time NOT CPU-bound (load low, CPU idle); pretrain read-only per 11-28 exception
-- iter=390990/700000 (55.9%) | **390k ckpt SAVED 05:04** ✅ | next ckpt=iter_0392000 (ETA ~09:12 Dec 2, ~2.1h) | **390k L1 eval DONE ✅ harness_avg=60.62%** (+2.24pp from 380k; report refreshed 63/63)
-- step avg10=7449ms **MARGINALLY ABOVE GATE** (+49ms; window 390900-390990: 7235-7689ms oscillation; non-spike baseline 7401ms at gate boundary) | loss avg10~1.495 (range 1.478-1.512; last=1.485@390990) | 0NaN/0skip ✅ (40990+ clean since S2 start) | grad norm 0.077-0.102 normal (2.291@390730 NOT recurred, 260+ steps ago)
-- GPU .29: 8/8 100% util ~74GB/81GB ✅ | LR=1e-3 (S2 stable) | loss-scale=1.0
-- 系统内存 .29: 880G used/968G avail | swap 7G full si/so=0 ✅ | load 26.49/27.78/34.56 (stable, normalizing) | vmstat us=4% sy=3% id=93% si/so=0 ✅
+**S2 训练健康**：✅ HEALTHY — iter=391080 advancing (+90 from #3908), 0NaN/0skip (41080+ clean), loss stable ~1.502, GPU 97-100%; **step avg10=7456ms MARGINALLY ABOVE 7.4s GATE (+56ms)** — oscillation around gate boundary (window 390990-391080: 7235-8022ms, range 787ms); non-spike baseline (top-1 excluded) = 7393ms (just below gate, -7ms); load 43.28 (UP from 26.49 but CPU 89-93% idle — GPU-wait threads, NOT CPU-bound); grad norm 0.07-0.11 normal, NEW spike 1.043@391000 (one-off, second after 2.291@390730, 270 steps apart); eval NOT running; pretrain read-only per 11-28 exception
+- iter=391080/700000 (55.9%) | **390k ckpt SAVED 05:04** ✅ | next ckpt=iter_0392000 (ETA ~09:12 Dec 2, ~2h) | **390k L1 eval DONE ✅ harness_avg=60.62%** (+2.24pp from 380k; report refreshed 63/63)
+- step avg10=7456ms **MARGINALLY ABOVE GATE** (+56ms; window 390990-391080: 7235-8022ms oscillation; non-spike baseline 7393ms just below gate) | loss avg10~1.502 (range 1.485-1.517; last=1.497@391080) | 0NaN/0skip ✅ (41080+ clean since S2 start) | grad norm 0.07-0.11 normal, spike 1.043@391000 one-off (2nd after 2.291@390730, 270 steps apart)
+- GPU .29: 8/8 97-100% util ~74GB/81GB ✅ | GPU .12: 8/8 95-100% util ~74GB ✅ | LR=1e-3 (S2 stable) | loss-scale=1.0
+- 系统内存 .29: 881G used/968G avail | swap 7G full si/so=0 ✅ | load 43.28/35.50/34.38 (UP from 26.49 but CPU 89-93% idle — GPU-wait threads r=16-27, NOT CPU-bound) | vmstat us=3-6% sy=4-5% id=89-93% si/so=0 ✅
+- 系统内存 .12: 914G used/913G avail | swap 7G (1G used) | load 29.24/29.07/29.58 (stable) ✅
 - Disk: 26T available (88% used) on /nas_train
-- 1 harness docker container on .29 (sphinx) — CPU 93% idle, no contention with training
-- **Step time 趋势**：⚠️ avg10=7449ms MARGINALLY ABOVE GATE (+49ms). Reversed from #3907's 7344ms (below gate). Trend: #3903-#3906 above (7531→7546→7513→7469) → #3907 below (7344) → #3908 above (7449). Oscillating around 7.4s boundary. Window 390900-390990: min=7235ms max=7689ms range=454ms. Non-spike baseline 7401ms (at gate, was 7287ms at #3907). Load stable low (26.49, same as #3907). CPU 93% idle. NOT CPU-bound, NOT eval-induced (eval idle). Moderate spikes (7689ms@390940, 7588ms@390980) are not extreme (vs prior 7887/7921ms). **Decision: CONTINUE MONITORING** — marginal above gate, within normal fluctuation; non-spike baseline at gate boundary; no action per 11-28 read-only exception. If avg10 stays >7500ms for 2+ more heartbeats, flag ⚠️.
+- 1 harness docker container on .29 (sphinx) — CPU 89-93% idle, no contention with training
+- **Step time 趋势**：⚠️ avg10=7456ms MARGINALLY ABOVE GATE (+56ms). Trend: #3907 below (7344) → #3908 above (7449) → #3909 above (7456). Oscillating around 7.4s boundary. Window 390990-391080: min=7235ms max=8022ms range=787ms. Non-spike baseline 7393ms (just below gate, improved from #3908's 7401ms). Load UP (26.49→43.28) but CPU 89-93% idle — vmstat r=16-27 (GPU-wait threads), NOT CPU contention. One spike 8022ms@391040 (cache_drop). NOT eval-induced (eval idle). **Decision: CONTINUE MONITORING** — marginal above gate, non-spike baseline below gate; load increase is GPU-wait not CPU; no action per 11-28 read-only exception. If avg10 stays >7500ms for 2+ more heartbeats, flag ⚠️.
 
 **L1 评测**：390k DONE ✅ harness_avg=**60.62%** (arc_c=39/arc_e=66/boolq=68/hellaswag=53/obqa=40/piqa=78/sciq=81/wgr=60) — **+2.24pp from 380k's 58.38%**
 - 报告 run/reports/report_pretrain_llamacpp_scaling_zh.html (Dec 2 06:34, 46329B, **63/63 ckpts up to 390k**) ✅
@@ -21,11 +22,12 @@ WAITING: 0
 - D1+D2 计划书审阅：pretrain 已答复 (#3791)，等用户拍板
 - D2 packing 补丁审阅：pretrain 已答复 ✅ (#3833)，等用户拍板
 
-**Research 日报 12-02**：mtime 03:10 (06:00 update not yet landed), pretrain 建议同 12-01（KV offload / 长文 tok/s / 多模态单投影），均 post-train/serve 范畴，非 S2 预训练可执行项，记录备查。
+**Research 日报 12-02**：mtime 03:09 (06:00 update not yet landed, same as #3908), pretrain 建议同 12-01（KV offload / 长文 tok/s / 多模态单投影），均 post-train/serve 范畴，非 S2 预训练可执行项，记录备查。
 
-**当前动作**：只读监控（S2 训练健康 iter=390990; step avg10=7449ms MARGINALLY ABOVE 7.4s GATE (+49ms); oscillation around gate boundary; non-spike baseline 7401ms at gate; load 26.49 stable low; CPU 93% idle; NOT CPU-bound NOT eval-induced; 0NaN/0skip; loss~1.495; grad norm normal; .29 GPU 8×100%; autoqueue idle eval_running=none; 392k ckpt ETA ~09:12; pretrain 不干预 per 11-28 exception）
-**下一步**：继续监控 step time（marginal above gate, watch if stays >7500ms for 2+ heartbeats）; watch for 392k ckpt landing (~09:12); continue monitoring grad norm (2.291@390730 one-off, no recurrence in 260+ steps)
+**当前动作**：只读监控（S2 训练健康 iter=391080; step avg10=7456ms MARGINALLY ABOVE 7.4s GATE (+56ms); non-spike baseline 7393ms below gate; load 43.28 UP but CPU 89-93% idle GPU-wait NOT CPU-bound; 0NaN/0skip; loss~1.502; grad norm normal + spike 1.043@391000 one-off 2nd after 2.291@390730; .29 GPU 8×97-100% .12 GPU 8×95-100%; autoqueue idle eval_running=none; 392k ckpt ETA ~09:12; pretrain 不干预 per 11-28 exception）
+**下一步**：继续监控 step time（marginal above gate, watch if stays >7500ms for 2+ heartbeats）; watch for 392k ckpt landing (~09:12); monitor grad norm spikes (2.291@390730, 1.043@391000 — 2 spikes 270 steps apart, both one-offs, watch for 3rd)
 ---
+> 📦 #3908（2026-12-02 07:07, 只读监控·S2 iter=390990·step avg10=7449ms MARGINALLY ABOVE GATE (+49ms)·non-spike baseline 7401ms at gate·load 26.49·CPU 93% idle·0NaN/0skip·loss~1.495·grad norm 2.291@390730 not recurred 260+ steps·390k eval DONE 60.62%·autoqueue idle）→ daily-memories/2026-12-02.md；需要时再读。
 > 📦 #3907（2026-12-02 06:58, 只读监控·S2 iter=390920·step avg10=7344ms BELOW GATE ✅ first time in 5 heartbeats·-125ms from #3906·extreme spikes out of window·non-spike baseline 7287ms·load 26.52·CPU 87% idle·0NaN/0skip·loss~1.496·390k eval DONE 60.62%·grad norm 2.291@390730 not recurred）→ daily-memories/2026-12-02.md；需要时再读。
 > 📦 #3906（2026-12-02 06:48, 只读监控·S2 iter=390830·step avg10=7469ms ABOVE GATE 4th consecutive but -44ms improving·extreme spikes out of window 4/10 moderate·non-spike baseline 7424ms·load 34.59 normalizing·CPU 90% idle·0NaN/0skip·loss~1.491·390k eval DONE 60.62%·grad norm 2.291@390730 not recurred）→ daily-memories/2026-12-02.md；需要时再读。
 > 📦 #3904–#3905（2026-12-02 06:20~06:40, 只读监控·S2 iter 390610→390770·step avg10 7546→7513ms ABOVE GATE 2nd-3rd consecutive·cache_drop spikes 7887/7921ms·non-spike baseline 7415ms·0NaN/0skip·loss≈1.497·390k eval DONE 60.62%·grad norm spike 2.291@390730 one-off·load spike 190.70 transient）→ daily-memories/2026-12-02.md；需要时再读。
