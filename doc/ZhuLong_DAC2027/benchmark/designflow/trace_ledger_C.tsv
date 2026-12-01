@@ -1510,4 +1510,5 @@ messages_jekw4.json	legendd	hfeg0plg78	394	layout_aether	parked		2026-11-30 09:4
 1795570397400_id944	wenhanz	hfeg0plg91	135	layout_aether	parked		2026-12-01 06:57	skill-doc-gen: author stdcell-drc-predictor SKILL.md + references; deliverable is a markdown skill file, weak for design_flow check
 1794999105032_qrkzg.messages.json	e0025768	hfeg0pkn004	21	physical_verify	case	EDA-Eval-DesignFlow-SessionTraceReporter-001	2026-12-01 07:26	
 1796023656749_ihg1t	xxchen	hfeg0plg09	0	physical_verify	case	EDA-Eval-DesignFlow-WgResponseBrief-001	2026-12-01 08:36	
-1794707679075_ivy3t	kenwang	hfeg0plg54	59	physical_verify	claimed		2026-12-01 09:19	
+1794707679075_ivy3t	kenwang	hfeg0plg54	59	physical_verify	case	EDA-Eval-DesignFlow-DrcDeckCodeDescAudit-001	2026-12-01 09:32	
+1795430404537_45efd	ziyuny	hfeg0plg104	60	physical_verify	case	EDA-Eval-DesignFlow-WlAdjacentPairTriage-001	2026-12-01 09:52	
