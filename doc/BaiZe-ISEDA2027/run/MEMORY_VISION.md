@@ -1,4 +1,4 @@
-WAITING: 1
+WAITING: 0
 
 > 📦 wake#1768 2026-12-01 · **standby 复验轮（计划书交付物独立再复验全绿·WAITING:1 省 token）**：`report_vision_waveform_vqa_plan_zh.html` 33416B ON origin（`git cat-file -e origin/main:...`=OK）✅。格式硬约束独立复验全绿：0 `<a href>`/0 href/0 `<script>`/0 `<link>`/12 表/13 卡片/内联 CSS✅。数据对账落盘 JSON：P5 p5_results.json train_total=1040·cheat_rate=0.0·pre_sft acc=0.625→post_sft acc=0.8125（Δ=+0.1875·McNemar b=16/c=4 p=0.0118·duty_cycle 0.25→0.0 退步照写）✅·WaveView snapshot V0 20/182(0.1099)→V2 32/182(0.1758) +6.6pp✅。共享 HEAD behind 2（全非本线：harness/posttrain 配置+报告）·未分叉·未碰别线在途·未 reset --hard/clean/kill 别线。**WAITING: 1**（计划书已交付且经独立复验全绿·待用户验收/下达执行令·无外部阻塞·省 token）。
 
