@@ -1882,3 +1882,4 @@ y4kgh	zjqiao	hfeahpc505	88	spice_sim	parked	EDA-Eval-DesignFlow-CrcAlertFixGen-0
 1795073152818_mcjdj.messages.json	zongjiuh	hfeg0pkn003	41	spice_sim	parked		2026-12-01 03:25	sibling of sy1ie (tAA platform cluster); zongjiuh snapshot, dup-risk
 1795507568183_nycld.messages.json	joeyl	hfeg0plg53	269	spice_sim	parked		2026-12-01 09:18	joeyl delvto cluster saturated: 10+ sibling cases in cases/B (DelvtoPatchProduce/DelvtoInjector/etc same user joeyl same host hfeg0plg53 same reduce_vth.py DELVTO-inject task); near-duplicate risk, parked per 1-trace-1-case+dedup spirit
 1795759586301_b3zii.messages.json	zheng3w	hfeg0plg99	136	spice_sim	case	EDA-Eval-DesignFlow-IddConfigTreeResolveProduce-001	2026-12-01 09:34	
+1790063869978_wotp5					case	EDA-Eval-DesignFlow-ErcSetupTclProduce-001	2026-12-01 10:06	r1621: ercSetup.tcl produce case (volt.csv+netlist->forceVoltDict), 12 cond, ref PASS+3neg FAIL, SKIP_RUN ok
