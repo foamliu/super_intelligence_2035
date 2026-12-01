@@ -1,0 +1,123 @@
+{
+  "model": "Qwen3.5-2B",
+  "server": "http://127.0.0.1:30001",
+  "n_runs": 3,
+  "n_questions": 120,
+  "run_accuracies": [
+    0.1,
+    0.0667,
+    0.0667
+  ],
+  "mean_accuracy": 0.0778,
+  "std_accuracy": 0.0192,
+  "cheat_rate": 0.0,
+  "by_level": {
+    "L3": {
+      "correct": 3,
+      "total": 120,
+      "acc": 0.025
+    },
+    "L2": {
+      "correct": 22,
+      "total": 123,
+      "acc": 0.1789
+    },
+    "L1": {
+      "correct": 3,
+      "total": 117,
+      "acc": 0.0256
+    }
+  },
+  "by_skill": {
+    "protocol_ack": {
+      "correct": 0,
+      "total": 21,
+      "acc": 0.0
+    },
+    "freq_ratio": {
+      "correct": 0,
+      "total": 21,
+      "acc": 0.0
+    },
+    "period_compare": {
+      "correct": 0,
+      "total": 21,
+      "acc": 0.0
+    },
+    "freq_compare": {
+      "correct": 21,
+      "total": 21,
+      "acc": 1.0
+    },
+    "cycle_count": {
+      "correct": 0,
+      "total": 39,
+      "acc": 0.0
+    },
+    "rise_edge_count": {
+      "correct": 0,
+      "total": 27,
+      "acc": 0.0
+    },
+    "fall_edge_count": {
+      "correct": 0,
+      "total": 27,
+      "acc": 0.0
+    },
+    "duty_cycle": {
+      "correct": 0,
+      "total": 24,
+      "acc": 0.0
+    },
+    "high_time_fraction": {
+      "correct": 0,
+      "total": 24,
+      "acc": 0.0
+    },
+    "delay_measure": {
+      "correct": 0,
+      "total": 21,
+      "acc": 0.0
+    },
+    "setup_violation": {
+      "correct": 0,
+      "total": 21,
+      "acc": 0.0
+    },
+    "counter_final_value": {
+      "correct": 0,
+      "total": 24,
+      "acc": 0.0
+    },
+    "counter_hex": {
+      "correct": 0,
+      "total": 24,
+      "acc": 0.0
+    },
+    "glitch_detect": {
+      "correct": 3,
+      "total": 6,
+      "acc": 0.5
+    },
+    "glitch_position": {
+      "correct": 0,
+      "total": 3,
+      "acc": 0.0
+    },
+    "amplitude_read": {
+      "correct": 2,
+      "total": 12,
+      "acc": 0.1667
+    },
+    "amplitude_pp": {
+      "correct": 1,
+      "total": 12,
+      "acc": 0.0833
+    },
+    "period_read": {
+      "correct": 1,
+      "total": 12,
+      "acc": 0.0833
+    }
+  }
+}
