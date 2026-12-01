@@ -135,4 +135,24 @@
   - **MegaMath-web-pro**（`/nas_user/.../IFM/MegaMath/megamath-web-pro/`，顶层 `text` 列，12/100 parquet）→ 12,000 docs / **0 命中** ✅
   - **pyarrow 环境**：`uv venv /tmp/contam_venv`（Python 3.10 + pyarrow 25.0.1，经代理 `https_proxy=http://172.19.92.25:13128` 安装）；采样脚本 `data_pipeline/sample_s2_new_sources.py`（每源 12 parquet 均匀采样 × ~1000 docs/file）；扫描报告落 `data_pipeline/contam_s2_reports/`（4 份 + SUMMARY.md）
   - **结论：S2 新源数据清洁，与全部评测集（EDA-Eval + HumanEval + MBPP + GSM8K + MATH + SWE-bench）不同源，可正式投料。**
+
+- [x] **D1 SFT 数据源全量污染扫描（2026-12-01 · 8/8 完成）**：对 D1 Decay 阶段全部 8 个 SFT 数据源使用扩展黑名单（`blacklist_extended/`，5359 任务 / 4,847,354 13-gram）跑 `check_contamination.py` 全量扫描，命中文档经 `batch_filter.py` 剔除，输出 `parquet_clean/` 目录。结果汇总：
+
+  | 源 | 文档数 | 污染数 | 污染率 | 判定 | 过滤后 | 状态 |
+  |:--|--:|--:|--:|:--|--:|:--|
+  | AgentInstruct | 1,866 | 0 | 0.00% | CLEAN | 1,866 | ✅ |
+  | Magicoder | 75,197 | 80 | 0.11% | CONTAMINATED | 75,117 | ✅ |
+  | MetaMathQA | 789,992 | 3,090 | 0.39% | CONTAMINATED | 786,902 | ✅ |
+  | NuminaMath-CoT | 859,494 | 2,400 | 0.28% | CONTAMINATED | 857,094 | ✅ |
+  | CodeContests | 13,416 | 17 | 0.13% | CONTAMINATED | 13,399 | ✅ |
+  | OpenMathInstruct-2 | 21,258,507 | 200,876 | 0.94% | CONTAMINATED | 21,057,631 | ✅ |
+  | OpenCodeReasoning | 735,255 | 3,646 | 0.50% | CONTAMINATED | 731,609 | ✅ |
+  | AgentTrove | 1,568,412 | 58,713 | 3.74% | CONTAMINATED | 1,509,699 | ✅ |
+  | **合计** | **25,301,829** | **269,822** | **1.07%** | — | **25,032,007** | ✅ |
+
+  - 扫描报告 JSON：`run/data/contamination/d1_scan_*.json`（8 份，每源一份，含逐文件结果 + 污染文档 text_preview）
+  - 过滤后数据：`/nas_user/app.e0031982/datasets/d1_sources/<源名>/parquet_clean/`（8 目录，含 `batch_filter.py` 输出）
+  - `batch_filter.py` 已修复 pyarrow `large_string` overflow bug（AgentTrove 大文本导致 string 列溢出）
+  - **污染特征**：AgentTrove 污染率最高（3.74%），因含 SWE-bench 类命令行任务 prompt；OpenMathInstruct-2 次之（0.94%），因含 GSM8K/MATH 类数学题；AgentInstruct 0 命中（规模小且内容偏 instruction-following）
+  - **结论：D1 全部 8 个 SFT 源已完成污染扫描+过滤，污染文档已剔除，clean 数据可进入后续分词+pre-blend 流程。**
   - **累计扫描总计**：S1（220K docs）+ S2 新源（48K docs）= **268,000 docs 全 0 命中**。
