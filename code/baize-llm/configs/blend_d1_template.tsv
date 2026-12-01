@@ -2,7 +2,8 @@
 # 列：key <TAB> tokenized 子目录（绝对路径） <TAB> prop <TAB> 预估 epoch
 # prop 之和 = 1.000；类别校验：agentic_sft=0.25, code_sft=0.20, math_sft=0.15, instr_sft=0.10, web_pt=0.15, code_pt=0.08, math_pt=0.07
 #
-# ⚠️ 状态：TEMPLATE — 新 8 源分词完成后需回填：
+# ⚠️ 状态：17/20 源 epoch 已回填（2026-12-02）· 待回填 3 源：
+#   OpenMathInstruct-2（⏳分词29% SIGSTOP'd）· OpenCodeReasoning（未开始）· AgentTrove（未开始）
 #   ① 实际 tokenized 路径（pre-blend 后的 shard 目录）
 #   ② 实际 token 数 → 重算 epoch
 #   ③ 按实际 token 量微调 per-source prop（保证每源 epoch 合理）
@@ -54,23 +55,35 @@ metamath_sft	/nas_user/app.e0031982/datasets/baize-data/tokenized/d1_sources/Met
 # 源路径: /nas_train/.../tokenized/UltraData-SFT-2605/UltraData-SFT-2605/ (symlinks → /nas_env/.../full_sft_2605/)
 sft2605_instr	/nas_user/app.e0031982/datasets/pre-blend/sft2605	0.10	1.06
 # ═══════════════════════════════════════════════════════════
-# Web PT (0.15) — 复用 S1/S2 已分词 pre-blend
+# Web PT (0.15) — 复用 S1/S2 已分词 pre-blend（✅ token 实测 2026-12-02 · .bin 字节/4）
 # ═══════════════════════════════════════════════════════════
-en_v1_4	/nas_user/app.e0031982/datasets/pre-blend/en_v1_4	0.12	TODO
-ufw_l1_en_hq	/nas_user/app.e0031982/datasets/pre-blend/ufw_l1_en_hq	0.02	TODO
-ufw_zh	/nas_train/app.e0031982/datasets/baize-data/tokenized/Ultra-FineWeb/ultrafineweb_zh	0.01	TODO
+# en_v1_4: 2237.1B tok → epoch = 200×0.12/2237.1 = 0.011（PT 防遗忘，低 epoch 正常）
+en_v1_4	/nas_user/app.e0031982/datasets/pre-blend/en_v1_4	0.12	0.011
+# ufw_l1_en_hq: 150.2B tok → epoch = 200×0.02/150.2 = 0.027
+ufw_l1_en_hq	/nas_user/app.e0031982/datasets/pre-blend/ufw_l1_en_hq	0.02	0.027
+# ufw_zh: 112.8B tok → epoch = 200×0.01/112.8 = 0.018
+ufw_zh	/nas_train/app.e0031982/datasets/baize-data/tokenized/Ultra-FineWeb/ultrafineweb_zh	0.01	0.018
 # ═══════════════════════════════════════════════════════════
-# Code PT (0.08) — 复用 S1/S2 已分词 pre-blend
+# Code PT (0.08) — 复用 S1/S2 已分词 pre-blend（✅ token 实测 2026-12-02）
 # ═══════════════════════════════════════════════════════════
-code_l2	/nas_user/app.e0031982/datasets/pre-blend/code_l2	0.05	TODO
-code_l3	/nas_user/app.e0031982/datasets/pre-blend/code_l3	0.02	TODO
-stackv3_filt	/nas_user/app.e0031982/datasets/pre-blend/stackv3_filt	0.01	TODO
+# code_l2: 421.5B tok → epoch = 200×0.05/421.5 = 0.024
+code_l2	/nas_user/app.e0031982/datasets/pre-blend/code_l2	0.05	0.024
+# code_l3: 128.6B tok → epoch = 200×0.02/128.6 = 0.031
+code_l3	/nas_user/app.e0031982/datasets/pre-blend/code_l3	0.02	0.031
+# stackv3_filt: 475.8B tok → epoch = 200×0.01/475.8 = 0.004
+stackv3_filt	/nas_user/app.e0031982/datasets/pre-blend/stackv3_filt	0.01	0.004
 # ═══════════════════════════════════════════════════════════
-# Math PT (0.07) — 复用 S1/S2 已分词 pre-blend
+# Math PT (0.07) — 复用 S1/S2 已分词 pre-blend（✅ token 实测 2026-12-02）
 # ═══════════════════════════════════════════════════════════
-math_l1	/nas_user/app.e0031982/datasets/pre-blend/math_l1	0.02	TODO
-math_l3	/nas_user/app.e0031982/datasets/pre-blend/math_l3	0.01	TODO
-megamath_pb	/nas_user/app.e0031982/datasets/pre-blend/megamath_pb	0.015	TODO
-finemath	/nas_user/app.e0031982/datasets/pre-blend/finemath	0.005	TODO
-nemotron	/nas_user/app.e0031982/datasets/pre-blend/nemotron	0.01	TODO
-megamath_web	/nas_user/app.e0031982/datasets/pre-blend/megamath_web	0.01	TODO
+# math_l1: 164.4B tok → epoch = 200×0.02/164.4 = 0.024
+math_l1	/nas_user/app.e0031982/datasets/pre-blend/math_l1	0.02	0.024
+# math_l3: 77.9B tok → epoch = 200×0.01/77.9 = 0.026
+math_l3	/nas_user/app.e0031982/datasets/pre-blend/math_l3	0.01	0.026
+# megamath_pb: 65.0B tok → epoch = 200×0.015/65.0 = 0.046
+megamath_pb	/nas_user/app.e0031982/datasets/pre-blend/megamath_pb	0.015	0.046
+# finemath: 9.4B tok → epoch = 200×0.005/9.4 = 0.106
+finemath	/nas_user/app.e0031982/datasets/pre-blend/finemath	0.005	0.106
+# nemotron: 195.4B tok → epoch = 200×0.01/195.4 = 0.010
+nemotron	/nas_user/app.e0031982/datasets/pre-blend/nemotron	0.01	0.010
+# megamath_web: 218.1B tok → epoch = 200×0.01/218.1 = 0.009
+megamath_web	/nas_user/app.e0031982/datasets/pre-blend/megamath_web	0.01	0.009
