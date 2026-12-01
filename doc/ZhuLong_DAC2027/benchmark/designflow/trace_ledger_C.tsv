@@ -1509,4 +1509,4 @@ messages_jekw4.json	legendd	hfeg0plg78	394	layout_aether	parked		2026-11-30 09:4
 1789716543273_xo49l	e0020134	hfhds201	129	physical_verify	parked		2026-12-01 06:57	read-only inspection Q&A (list techfile LSW layer names, no edit); no checkable produce-task deliverable
 1795570397400_id944	wenhanz	hfeg0plg91	135	layout_aether	parked		2026-12-01 06:57	skill-doc-gen: author stdcell-drc-predictor SKILL.md + references; deliverable is a markdown skill file, weak for design_flow check
 1794999105032_qrkzg.messages.json	e0025768	hfeg0pkn004	21	physical_verify	case	EDA-Eval-DesignFlow-SessionTraceReporter-001	2026-12-01 07:26	
-1796023656749_ihg1t	xxchen	hfeg0plg09	0	physical_verify	claimed		2026-12-01 08:12	
+1796023656749_ihg1t	xxchen	hfeg0plg09	0	physical_verify	case	EDA-Eval-DesignFlow-WgResponseBrief-001	2026-12-01 08:36	
