@@ -1,20 +1,20 @@
 WAITING: 0
 
-## 进度快照（#3902 · 2026-12-02 06:08）
+## 进度快照（#3903 · 2026-12-02 06:20）
 
-**S2 训练健康**：✅ HEALTHY — iter=390510 advancing, 0NaN/0skip (40510+ clean), loss stable ~1.498, GPU 97-100%; step avg10=7326ms ✅ BELOW 7.4s GATE (improved -56ms from #3901; all sub-averages below gate; eval impact now NEGATIVE = during-eval BELOW pre-eval baseline — ckpt-save spike fully out of window); training NOT harmed; pretrain read-only per 11-28 exception
-- iter=390510/700000 (55.8%) | **390k ckpt SAVED 05:04** ✅ | next ckpt=iter_0392000 (ETA ~09:15 Dec 2, ~3.1h) | **390k L1 eval RUNNING** (started 05:09:50; ~58min elapsed; llama-server PID=1294242 -t4 271%CPU healthy /health=ok; lm_eval PID=1307076 alive 1.7%CPU 3 sockets open; output dir still empty = lm_eval writes at end; 380k took ~40min — 390k is 18min overdue but both procs alive & healthy)
-- step avg10=7326ms ✅ BELOW GATE (-56ms from #3901's 7382ms; avg5=7315 avg3=7381 last=7372ms✅all below gate; 7/10 below gate) | loss avg10≈1.498 (range 1.486-1.508; last=1.502) | 0NaN/0skip ✅ (40510+ clean since S2 start) | grad norm 0.075-0.142 (normal)
-- GPU .29: 8/8 97-100% util ~74GB/81GB ✅ | LR=1e-3 (S2 stable) | loss-scale=1.0
-- GPU .12: 8/8 100% util ~74GB ✅ (from data R1321 05:22, last known)
-- 系统内存 .29: 893G used/955G avail | swap 7/7G full si/so=0 ✅ | load 30.82/31.09/33.58 (1min<5min<15min, 15min decreasing 35.58→33.58) | vmstat 89% idle si/so=0 ✅
-- .12: AnonPages=875G MemAvail=957G Cached=956G swap 7.0/8G si/so=0 ✅ (from data R1321 05:22) | load 29/28/28
+**S2 训练健康**：✅ HEALTHY — iter=390610 advancing, 0NaN/0skip (40610+ clean), loss stable ~1.50, GPU 100%; step avg10=7531ms ⚠️ ABOVE 7.4s GATE (+205ms from #3902) BUT driven by 3 periodic cache_drop spikes (7788/7748/7840ms) — non-spike baseline ~7.36s ✅ BELOW gate; eval NOT the cause (eval impact measured negative at #3902); training fundamentally healthy; pretrain read-only per 11-28 exception
+- iter=390610/700000 (55.8%) | **390k ckpt SAVED 05:04** ✅ | next ckpt=iter_0392000 (ETA ~09:15 Dec 2, ~3h) | **390k L1 eval STILL RUNNING** (started 05:09:50; ~70min elapsed; llama-server PID=1294242 -t4 269%CPU healthy /health=ok; lm_eval PID=1307076 alive 1.6%CPU; output dir still empty = writes at end; 380k took ~40min → 390k 30min overdue but both procs alive & healthy)
+- step avg10=7531ms ⚠️ ABOVE GATE (+205ms from #3902's 7326ms; avg5=7491 avg3=7439 last=7629ms ⚠️above gate; BUT 3/10 steps are cache_drop spikes 7788/7748/7840ms; 7/10 non-spike avg=7356ms ✅below gate) | loss avg10≈1.498 (range 1.482-1.509; last=1.508) | 0NaN/0skip ✅ (40610+ clean since S2 start) | grad norm 0.075-0.142 (normal)
+- GPU .29: 8/8 100% util ~74GB/81GB ✅ | LR=1e-3 (S2 stable) | loss-scale=1.0
+- GPU .12: 8/8 100% util ~74GB ✅ (from data R1327 06:14)
+- 系统内存 .29: 893G used/955G avail | swap 7/7G full si/so=0 ✅ | load 51.42/43.41/38.13 (1min>5min>15min = spike period; will recede) | vmstat 89% idle si/so=0 ✅
+- .12: AnonPages=875G MemAvail=957G Cached=956G swap 7.0/8G si/so=0 ✅ (from data R1327 06:14) | load 29/28/28
 - Disk: 26T available (88% used) on /nas_train
-- **Step time 趋势**：avg10=7326ms ✅ BELOW GATE, improved -56ms from #3901's 7382ms. avg5=7315ms, avg3=7381ms, last=7372ms — all below gate. During-eval avg10 (7326ms) is now BELOW pre-eval baseline (7350ms) = eval impact is negative (ckpt-save 8.21s spike fully out of window, baseline recovered). Training fundamentally healthy (0NaN/0skip, loss stable, GPU ~100%). **Decision: LET EVAL CONTINUE** — mandatory 10k checkpoint, ~58min elapsed (overdue vs 380k ~40min but both procs alive & healthy, /health=ok), training NOT harmed, step below gate.
+- **Step time 趋势**：avg10=7531ms ⚠️ ABOVE GATE temporarily (+205ms from #3902's 7326ms). The increase is from 3 cache_drop spikes (7788/7748/7840ms) in the last 10-step window — same periodic ~1800s cache_drop pattern documented since #3885. Non-spike baseline (7/10 steps) = 7356ms ✅ BELOW gate. Eval impact was measured NEGATIVE at #3902 (during-eval 7326ms < pre-eval 7350ms). Training fundamentally healthy (0NaN/0skip, loss stable, GPU 100%). **Decision: LET EVAL CONTINUE** — spikes are cache_drop not eval-related; eval is mandatory 10k checkpoint; both procs alive & healthy. If avg10 stays >7.4s for 2+ more heartbeats (truly sustained, not spike-driven), will note ⚠️ 待运维处理.
 
-**L1 评测**：390k EVAL RUNNING 🔄 (started 05:09:50; ~58min elapsed; llama-server PID=1294242 healthy /health=ok 271%CPU; lm_eval PID=1307076 alive 1.7%CPU; output dir empty = writes at end; 380k took ~40min — 390k 18min overdue but healthy)
+**L1 评测**：390k EVAL STILL RUNNING 🔄 (started 05:09:50; ~70min elapsed; llama-server PID=1294242 healthy /health=ok 269%CPU; lm_eval PID=1307076 alive 1.6%CPU; output dir empty = writes at end; 380k took ~40min → 390k 30min overdue but healthy)
 - **Pre-eval step avg8=7350ms** (measured 05:07:49 by #3901) ✅ BELOW gate → autoqueue gate PASS → eval started
-- **During-eval step avg10=7326ms** ✅ BELOW GATE (measured 06:08, -24ms BELOW pre-eval baseline = eval impact negative; minimal)
+- **During-eval step avg10=7531ms** ⚠️ ABOVE GATE (measured 06:20, +181ms ABOVE pre-eval baseline — BUT driven by cache_drop spikes, not eval; non-spike baseline 7356ms ≈ pre-eval 7350ms = eval impact ~0)
 - 380k DONE ✅ harness_avg=58.38% (arc_c=36/arc_e=60/boolq=67/hellaswag=53/obqa=37/piqa=77/sciq=80/wgr=57)
 - 报告 run/reports/report_pretrain_llamacpp_scaling_zh.html (Dec 1 15:24, 45860B, 62/62 ckpts up to 380k) — auto-refresh to 63/63 when 390k completes (autoqueue step 6)
 - autoqueue PID=1952828 alive (uptime ~78h), **eval_running=390k** (log at /tmp/baize_l1_autoqueue_continuous.log)
@@ -27,8 +27,8 @@ WAITING: 0
 
 **Research 日报 12-02**：已审阅(#3899, mtime 03:10 无更新; 06:00 scheduled update not yet landed — file mtime still 03:10), pretrain 建议与 12-01 相同（KV offload 长上下文 serve 策略、长文 tok/s 分档、多模态单投影基线），均属 post-train/serve 范畴，非 S2 预训练阶段可执行项，记录备查。
 
-**当前动作**：只读监控 + 390k L1 eval 进行中（S2 训练健康 iter=390510; step avg10=7326ms ✅ BELOW GATE (all sub-averages below gate; eval impact negative); 0NaN/0skip; loss~1.498; .29 GPU 8×97-100%; .29 内存 955G avail si/so=0 load 30.82; disk 26T avail; 390k eval RUNNING ~58min llama-server PID=1294242 healthy /health=ok lm_eval PID=1307076 alive; autoqueue auto-refreshes report when done; pretrain 不干预 per 11-28 exception）
-**下一步**：390k eval 完成后(下轮检查)→记录 L1 分数→autoqueue 自动刷新报告(63/63); eval 完成后测 post-eval step time; next ckpt=392k (ETA ~09:15 Dec 2); eval_next=400k (ETA ~02:00 Dec 3)
+**当前动作**：只读监控 + 390k L1 eval 仍在进行（S2 训练健康 iter=390610; step avg10=7531ms ⚠️ ABOVE GATE but cache_drop spike-driven (non-spike baseline 7356ms ✅below gate); 0NaN/0skip; loss~1.508; .29 GPU 8×100%; .29 内存 955G avail si/so=0 load 51.42 (spike period); disk 26T avail; 390k eval RUNNING ~70min llama-server PID=1294242 healthy /health=ok lm_eval PID=1307076 alive; autoqueue auto-refreshes report when done; pretrain 不干预 per 11-28 exception）
+**下一步**：390k eval 完成后(下轮检查)→记录 L1 分数→autoqueue 自动刷新报告(63/63); 监控 step time 是否回落至 baseline (spike 退出后 avg10 应回 ~7.35s); next ckpt=392k (ETA ~09:15 Dec 2); eval_next=400k (ETA ~02:00 Dec 3)
 ---
 > 📦 #3885–#3897（2026-12-02 02:52~05:19, 只读监控·S2 iter 388470→390120·step avg10 7.3–7.7s 间震荡（cache_drop spikes 周期性 ~1800s）·baseline≈7350ms·0NaN/0skip·loss≈1.499–1.528·390k ckpt saved 05:04·390k eval started 05:09:50·step BORDERLINE during eval (avg10 7435ms, NOT sustained)）→ daily-memories/2026-12-02.md；需要时再读。
 >
