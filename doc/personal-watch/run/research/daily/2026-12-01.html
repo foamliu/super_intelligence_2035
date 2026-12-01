@@ -49,7 +49,7 @@
 <header class="hero">
   <h1>论文观察日报 · 2026-12-01</h1>
   <div class="sub">🌅 早报（00:00 时窗）· 今日进度 <b>5 / 5</b>（A 轨一次做满 5 篇）· 数据源 arXiv</div>
-  <div class="meta">更新：2026-12-01 12:0x CST（r315）｜ 双轨：A 最新论文 50%（今日 5/5 已满）· B 经典论文 50%（B 累计 538）｜ 作者网 503（X 已核验 190）｜ 作者信 222（实质回信 9 信 / 8 人 ≈4.1%）</div>
+  <div class="meta">更新：2026-12-01 18:0x CST（r317）｜ 双轨：A 最新论文 50%（今日 5/5 已满）· B 经典论文 50%（B 累计 544）｜ 作者网 509（X 已核验 192）｜ 作者信 225（实质回信 9 信 / 8 人 ≈4.0%）</div>
 </header>
 
 <div class="note">
@@ -254,8 +254,29 @@
   </table>
 </div>
 
+<h3 class="sec">🕒 18:00 轮次附注（A 轨 5/5 已满 · B 轨 +3 经典 · 作者网 +3 · 作者信 +2）</h3>
+<div class="card">
+  <ul class="small">
+    <li><b>A 轨</b>：今日 <b>5/5</b> 已满 ⇒ 本轮 <b>0 新收</b>（守「宁少勿凑」）。</li>
+    <li><b>B 轨 +3 → 544</b>（均四证齐：arXiv API + abs 页 + OpenAlex + PDF 首页各 3/3 <code>200</code>，查询日 2026-12-01）：Neural Message Passing for Quantum Chemistry（MPNN）<code>1704.01212</code>（<b>11,636</b>，ICML 2017；消息函数 + 邻域聚合 + 图级读出的统一图学习框架，含边网络变体）· Teaching Large Language Models to Self-Debug <code>2304.05128</code>（<b>1,508</b>，ICLR 2024；few-shot 执行 + 自然语言解释的 rubber duck debugging，Spider 最难级 +9% / TransCoder·MBPP 最高 +12%）· Fully Convolutional Networks for Semantic Segmentation（FCN）<code>1411.4038</code>（<b>12,460</b>，CVPR 2015 / TPAMI 2016；像素到像素全卷积 + 深粗浅细跳跃，VOC 2012 62.2% mIoU 相对 +20%）。</li>
+    <li><b>作者网 +3 → 509（X 已核验 192，本轮 +0；均未读到本人 X 外链，不猜）</b>：#507 Xinyun Chen（Self-Debug 一作，Google DeepMind，PDF 首页单源 <code>xinyunchen@google.com</code>）· #508 Trevor Darrell（FCN 末位，UC Berkeley，PDF 首页单源 <code>trevor@cs.berkeley.edu</code>）· #509 Justin Gilmer（MPNN 一作，Google Brain，无 A 级明文邮箱 ⇒ 仅建档）；并更新既有 #17 Denny Zhou（Self-Debug 末位，补 PDF 单源 <code>dennyzhou@google.com</code>）。</li>
+    <li><b>作者信 +2 → 225</b>：#224 Xinyun Chen（<b>中文 298 字</b>，Self-Debug 一作）、#225 Trevor Darrell（<b>英文 171 词</b>，FCN 末位），<code>SENT OK 18:07:04 / 18:07:07</code>，落款两行、开头句与三问零共用；今日 <b>12/12</b>（已达每日硬上限）。</li>
+    <li><b>回信再核</b>：IMAP 只读 INBOX <b>76</b>（较 r316 的 75 <b>+1</b> = Dawson Wu 招聘推销，非学术回信），<b>无新实质回信 / 无新退信</b>；累计 <b>9 信 / 8 人 ≈4.0%</b>，退信 9、无应答(＞14d) 32、未到期 174。</li>
+    <li><b>voice_ready 0 / news_ready 0</b>：A 轨无新条目；B 轨 3 篇均方法/经典，无事件点，守宁缺勿滥。</li>
+  </ul>
+  <p class="small"><b>据本轮 3 篇 B 轨经典，对各线的可执行建议（无建议显式写「无」）：</b></p>
+  <table class="kv">
+    <tr><th>pretrain</th><td>① 若预训练语料含网表 / 电路图等结构化图，按 MPNN「节点 + 边 + 全局读出」建图后建模，而非展平成序列（<code>1704.01212</code>）；② 视觉塔可选 FCN 式全卷积稠密头作对照（非主推，<code>1411.4038</code>）。</td></tr>
+    <tr><th>vision</th><td>① 波形 / 版图 / 显微图等稠密预测题用全卷积 + 「深粗 + 浅细」跳跃保留细结构，按细线宽度 / 目标尺度分层报通过率，单列细结构漏判（<code>1411.4038</code>）；② 布局图 / 连接图等结构化视觉题用 MPNN 图表示（节点 / 边 / 全局）补充（<code>1704.01212</code>）。</td></tr>
+    <tr><th>harness</th><td>① 代码 agent 增「执行 → 自然语言解释 → 修订」自修正臂，单列修对率 / 错误传播率，区分「一次过」与「自修后」（<code>2304.05128</code>）；② 图结构任务按图类型（串行 / 树 / 一般图）分层判分，打乱节点顺序后判分应一致（<code>1704.01212</code>）。</td></tr>
+    <tr><th>data</th><td>① 「初次错 → 执行反馈 → 自修对」轨迹可作 SFT / RLVR 数据，只保留最终真修对、且无错误执行被复用的轨迹（<code>2304.05128</code>）；② 图结构样本保留边特征与图级标签，避免只存节点文本（<code>1704.01212</code>）。</td></tr>
+    <tr><th>zhulong</th><td>① Lite-500 报告增「一次过 vs 自修后」两口径，单列自修增益，但不改冻结宏、不降题面（<code>2304.05128</code>）；② 图结构题按图类型分层统计通过率（<code>1704.01212</code>）。</td></tr>
+    <tr><th>designflow</th><td>① 判分器给结构化 / 可执行反馈，比较 agent 据此自修的可修订率（<code>2304.05128</code>）；② 视觉题保留像素级稠密判分与细结构漏判统计，禁止降级成读数值表（<code>1411.4038</code>）；③ 图结构题保证「节点打乱后判分一致」（<code>1704.01212</code>）。</td></tr>
+  </table>
+</div>
+
 <footer>
-  research 线 · 自包含单文件（内联 CSS、零外链）· 生成于 2026-12-01 15:0x CST（r316；15:00 轮补 B 轨 +3 经典 / 作者网 +3 / 作者信 +1，A 轨 5/5 维持）· 推荐 = 待读线索，非结论 · 数字均为论文作者自报、未复现。
+  research 线 · 自包含单文件（内联 CSS、零外链）· 生成于 2026-12-01 18:0x CST（r317；18:00 轮补 B 轨 +3 经典 / 作者网 +3 / 作者信 +2，A 轨 5/5 维持）· 推荐 = 待读线索，非结论 · 数字均为论文作者自报、未复现。
 </footer>
 
 </div>

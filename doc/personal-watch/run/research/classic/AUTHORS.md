@@ -6,7 +6,8 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
-> **当前计数（2026-12-01 15:0x · r316）**：作者 **506** 人（编号最大 **506**）· X 已核验 **192**（本轮 **+2**：`@andyzou_jiaming` 由 Andy Zou 本人主页 <https://andyzoujm.github.io/> `200` 外链 `twitter.com/andyzou_jiaming` + 代理抓 `x.com/andyzou_jiaming` `200`，`og:title`=`Andy Zou (@andyzou_jiaming) on X`、`og:description`=`PhD student at CMU, working on AI Safety and Security` ⇒ 双源；`@zicokolter` 由 Zico Kolter 本人主页 <https://zicokolter.com> `200` 外链 `twitter.com/zicokolter` + 代理抓 `x.com/zicokolter` `200`，`og:title`=`Zico Kolter (@zicokolter) on X`、`og:description`=`Professor and Head of Machine Learning Department at @CarnegieMellon. Board member @OpenAI and @Qualcomm. Chief Scientist @GraySwanAI.` ⇒ 双源；Bharath Hariharan 未找到 X，不猜） · 已发信 **223**（台账 #1–#223；本窗 **+1**：#223 Andy Zou 中文〔GCG `2307.15043`，B 轨 #540，一作〕；今日 **10/12**） · 实质回信 **9 封 / 8 位作者**（≈4.0%；IMAP 只读再核 INBOX **75**，较 r315 的 74 **+1** = 阿里云备案信息核查通知〔非学术回信〕；`SINCE 27/28/29/30-Nov/01-Dec`=9/7/6/6/2 逐封核对均已知〔#187 Petar / Ultralytics / ChatGPT / #92 Kushagra / 腾讯云 ×2 / 阿里云 / Clico / Facebook〕；无新实质回信、无新退信；退信 **9**；送达 9/214 ≈4.2%）。本轮 **+3**：Andy Zou（GCG 一作，CMU + CAIS；A 级 `andyzou@cmu.edu`〔本人主页明文〕；X `@andyzou_jiaming` 双源 ⇒ **已发信 #223**，中文）· J. Zico Kolter（GCG 第 5 作者，CMU；A 级 `zkolter@cs.cmu.edu`〔本人主页明文〕；X `@zicokolter` 双源 ⇒ 仅建档，同论文已发 #223、守「同论文 ≤1」）· Bharath Hariharan（FPN 第 5 作者，Cornell→Michigan；主页无明文邮箱、X 未寻 ⇒ 仅建档）。
+> **当前计数（2026-12-01 18:0x · r317）**：作者 **509** 人（编号最大 **509**）· X 已核验 **192**（本轮 **+0**：Xinyun Chen / Trevor Darrell / Justin Gilmer 均未在可访问页读到本人 X 外链或 `og:title` 二次核，记「未找到 X」，不猜；`xinyunchen.github.io` / `xinyun-chen.github.io` 均 `404`，`justingilmer.com` 本机 `000`）· 已发信 **225**（台账 #1–#225；本窗 **+2**：#224 Xinyun Chen 中文〔Self-Debug `2304.05128`，B 轨 #543，一作〕· #225 Trevor Darrell 英文〔FCN `1411.4038`，B 轨 #544，末位〕；今日 **12/12**，已达每日硬上限）· 实质回信 **9 封 / 8 位作者**（≈4.0%；IMAP 只读再核 INBOX **76**，较 r316 的 75 **+1** = Dawson Wu 招聘推销〔`d.wu@gravitasgroup.com`，非学术、非退信〕；`SINCE 27/28/29/30-Nov/01-Dec`=10/8/7/7/3 逐封核对均已知〔#187 Petar / Ultralytics / ChatGPT / #92 Kushagra / 腾讯云 ×2 / 阿里云 / Clico / Facebook / 招聘推销〕；无新实质回信、无新退信；退信 **9**；送达 9/216 ≈4.2%）。本轮 **+3**：Xinyun Chen（Self-Debug 一作，Google DeepMind；PDF 首页单源 `xinyunchen@google.com`；X 未找到 ⇒ **已发信 #224**，中文）· Trevor Darrell（FCN 末位，UC Berkeley；PDF 首页单源 `trevor@cs.berkeley.edu`；本人主页 `200` 无 X 外链 ⇒ **已发信 #225**，英文）· Justin Gilmer（MPNN 一作，Google Brain；该版 PDF 首页无明文邮箱、主页不可达 ⇒ 仅建档）。并更新既有 #17 Denny Zhou（Self-Debug 末位，补 PDF 单源 `dennyzhou@google.com` + 机构 Google DeepMind）。
+> **当前计数（前一 · 2026-12-01 15:0x · r316）**：作者 **506** 人（编号最大 **506**）· X 已核验 **192**（本轮 **+2**：`@andyzou_jiaming` 由 Andy Zou 本人主页 <https://andyzoujm.github.io/> `200` 外链 `twitter.com/andyzou_jiaming` + 代理抓 `x.com/andyzou_jiaming` `200`，`og:title`=`Andy Zou (@andyzou_jiaming) on X`、`og:description`=`PhD student at CMU, working on AI Safety and Security` ⇒ 双源；`@zicokolter` 由 Zico Kolter 本人主页 <https://zicokolter.com> `200` 外链 `twitter.com/zicokolter` + 代理抓 `x.com/zicokolter` `200`，`og:title`=`Zico Kolter (@zicokolter) on X`、`og:description`=`Professor and Head of Machine Learning Department at @CarnegieMellon. Board member @OpenAI and @Qualcomm. Chief Scientist @GraySwanAI.` ⇒ 双源；Bharath Hariharan 未找到 X，不猜） · 已发信 **223**（台账 #1–#223；本窗 **+1**：#223 Andy Zou 中文〔GCG `2307.15043`，B 轨 #540，一作〕；今日 **10/12**） · 实质回信 **9 封 / 8 位作者**（≈4.0%；IMAP 只读再核 INBOX **75**，较 r315 的 74 **+1** = 阿里云备案信息核查通知〔非学术回信〕；`SINCE 27/28/29/30-Nov/01-Dec`=9/7/6/6/2 逐封核对均已知〔#187 Petar / Ultralytics / ChatGPT / #92 Kushagra / 腾讯云 ×2 / 阿里云 / Clico / Facebook〕；无新实质回信、无新退信；退信 **9**；送达 9/214 ≈4.2%）。本轮 **+3**：Andy Zou（GCG 一作，CMU + CAIS；A 级 `andyzou@cmu.edu`〔本人主页明文〕；X `@andyzou_jiaming` 双源 ⇒ **已发信 #223**，中文）· J. Zico Kolter（GCG 第 5 作者，CMU；A 级 `zkolter@cs.cmu.edu`〔本人主页明文〕；X `@zicokolter` 双源 ⇒ 仅建档，同论文已发 #223、守「同论文 ≤1」）· Bharath Hariharan（FPN 第 5 作者，Cornell→Michigan；主页无明文邮箱、X 未寻 ⇒ 仅建档）。
 > **当前计数（前一 · 2026-12-01 12:0x · r315）**：作者 **503** 人（编号最大 **503**）· X 已核验 **190**（本轮 **+1**：`@StephenLCasper` 由 Stephen Casper 本人主页 <https://stephencasper.com/> `200` 外链 `x.com/StephenLCasper` + 代理抓 `x.com/StephenLCasper` `200`，`og:title`=`Cas (Stephen Casper) (@StephenLCasper) on X` 双源；Maciej Besta / Yujiu Yang 未找到 X，不猜） · 已发信 **222**（台账 #1–#222；本窗 **+3**：#220 Maciej Besta 英文〔GoT `2308.09687`，B 轨 #535〕· #221 Stephen Casper 英文〔RLHF 开放问题 `2307.15217`，B 轨 #537〕· #222 Yujiu Yang 中文〔CRITIC `2305.11738` 通讯作者，B 轨 #536〕；今日 **9/12**） · 实质回信 **9 封 / 8 位作者**（≈4.1%；IMAP 只读再核 INBOX **74**，较 r314 的 73 **+1** = 腾讯云备案通知〔非学术回信〕；`SINCE 27/28/29/30-Nov/01-Dec`=8/6/5/5/1 逐封核对均已知〔#187 Petar / Ultralytics / ChatGPT / #92 Kushagra / 腾讯云 ×2 / Clico / Facebook〕；无新实质回信、无新退信；退信 **9**；送达 9/213 ≈4.2%）。本轮 **+3**：Maciej Besta（GoT 一作，ETH Zurich；A 级 `bestam@inf.ethz.ch`〔PDF 首页单源〕；X 未找到 ⇒ **已发信 #220**，英文）· Stephen Casper（Open Problems RLHF 一作，MIT CSAIL；A 级 `scasper@mit.edu`〔PDF 首页单源〕；X `@StephenLCasper` 双源 ⇒ **已发信 #221**，英文）· Yujiu Yang 杨余久（CRITIC 通讯作者，清华深圳；A 级 `yang.yujiu@sz.tsinghua.edu.cn`〔PDF 首页单源〕；X 未找到 ⇒ **已发信 #222**，中文；一作 Zhibin Gou 无可核邮箱，守同论文 ≤1 只发通讯）。
 > **当前计数（前一 · 2026-12-01 06:0x · r313）**：作者 **497** 人（编号最大 **497**）· X 已核验 **189**（本轮 **+1**：`@sg1753` 由 NYU 官方人员页 <https://engineering.nyu.edu/faculty/siddharth-garg> `200` / 145,852 B 外链 `twitter.com/sg1753` + 代理抓 `x.com/sg1753` `200`，`og:title`=`Siddharth Garg 🌈 (@sg1753) on X`、`og:description`=`@NYU assoc. professor; #ML, #cybersecurity, and computer hardware researcher…` 双源；Zehua Pei / Shehzaad Dhuliawala 未找到 X，不猜） · 已发信 **216**（台账 #1–#216；本窗 **+0**：三篇经典均无可发的新论文 A 级邮箱——硬件评测论文已向一作 Blocklove 发 #195〔同论文≤1〕、BetterV 仅通讯 Bei Yu 已发 #116〔同作者≤1〕、CoVe 作者无公开邮箱；守「发得对 > 发得多」；今日 **3/12**） · 实质回信 **9 封 / 8 位作者**（≈4.3%；IMAP 只读再核 INBOX **73**，与 r312 持平；`SINCE 27/28/29/30-Nov/01-Dec`=7/5/4/4/0 逐封核对均已知〔#187 Petar / Ultralytics / ChatGPT / #92 Kushagra / 腾讯云 / Clico / Facebook〕；无新实质回信、无新退信；退信 **9**）。本轮 **+3**：Zehua Pei（BetterV `2402.03375` 一作，港中文；无公开邮箱〔PDF 仅通讯 Bei Yu〕、主页 3 候选均 404、X 未找 ⇒ 仅建档）· Shehzaad Dhuliawala（CoVe `2309.11495` 一作，Meta AI / ETH Zürich；Google Sites `200` 无明文 mailto、ETH 旧页 404、`twitter.com/shehzaad_d` 404 ⇒ 仅建档）· Siddharth Garg（Hardware Eval `2405.02326` 二作，NYU Tandon ECE 副教授；A 级 `sg175@nyu.edu`〔NYU 官方页 `200`/145,852 B 明文〕、X `@sg1753` 双源 ⇒ 仅建档，同论文已发 #195 守「同一论文 ≤1」）。并更新既有 #116 Bei Yu（+BetterV 通讯作者）。
 > **当前计数（前一 · 2026-12-01 03:0x · r312）**：作者 **494** 人（编号最大 **494**）· X 已核验 **188**（本轮 **+2**：`@RandomlyWalking` 由 Charles Sutton 本人主页 <https://charlessutton.org/> `200` / 20,570 B 外链 `twitter.com/RandomlyWalking` + 代理抓 `x.com/RandomlyWalking` `200` / `og:title`=`Charles Sutton (@RandomlyWalking) / X` 双源；`@HaohanWang` 由 Haohan Wang 本人主页 <https://haohanwang.ischool.illinois.edu/> `200` / 43,536 B 外链 `x.com/HaohanWang` + 代理抓 `x.com/HaohanWang` `200` / `og:title`=`Haohan Wang (@HaohanWang) / X` 双源；Andy Zhou X 未寻 ⇒ 不计入）· 已发信 **216**（台账 #1–#216；本窗 **+2**：#215 Charles Sutton 英文、#216 Haohan Wang 中文；今日 **3/12**）· 实质回信 **9 封 / 8 位作者**（≈4.3%；IMAP 只读再核 INBOX **73**，与 r311 持平；`SINCE 29/30-Nov/01-Dec`=4/4/0 逐封核对均已知〔#92 Kushagra / 腾讯云 / Clico / Facebook〕；无新实质回信、无新退信；退信 **9**）。本轮 **+3**：Charles Sutton（MBPP `2108.07732` 末位；A 级 `charles44944@gmail.com`〔本人主页 `charlessutton.org` `mailto:` 明文〕；X `@RandomlyWalking` 双源 ⇒ **已发信 #215**）· Haohan Wang（LATS `2310.04406` 四作，UIUC iSchool 助理教授；A 级 `haohanw@illinois.edu`〔本人主页 `mailto:` 明文 `200`/43,536 B〕；X `@HaohanWang` 双源 ⇒ **已发信 #216**，中文）· Andy Zhou（LATS 一作，UIUC；A 级 `andyz3@illinois.edu`〔LATS PDF 首页明文单源〕；X 未寻 ⇒ 仅建档）。
@@ -426,13 +427,13 @@
 | 字段 | 内容 |
 |:--|:--|
 | 姓名 | Denny Zhou |
-| 机构 | **未核实**（CoT 发表时在 Google；本轮未核到机构字段） |
-| 代表论文 | Chain-of-Thought（`2201.11903`，末位作者）· 推理 / 思维链系列 |
-| 邮箱 | **未找到**（`dennyzhou.github.io` 实测 `HTTP 200` / 50,918 B，但页面为多年前的论文列表，**无 `mailto:` / 社交链接**） |
-| 主页 | <https://dennyzhou.github.io>（无联系方式） |
+| 机构 | **Google DeepMind**（Self-Debug `2304.05128` 末位；CoT `2201.11903` 末位；Google 系推理 / 思维链方向长期主导者） |
+| 代表论文 | Chain-of-Thought（`2201.11903`，末位作者）· Teaching Large Language Models to Self-Debug（`2304.05128`，B 轨 **#543**，末位作者）· 推理 / 思维链系列 |
+| 邮箱 | **PDF 首页单源** `dennyzhou@google.com`（2026-12-01 18:0x 由 Self-Debug arXiv PDF `2304.05128v2` 首页明文 `{xinyunchen,schaerli,dennyzhou}@google.com` 补记；未用猜测地址） |
+| 主页 | <https://dennyzhou.github.io>（`200` / 50,918 B；页面为论文列表，无 `mailto:` / 社交链接） |
 | X 账号 | **未找到 X** |
-| 状态 | 待跟踪 |
-| 备注 | 末位作者、CoT 方向长期主导者；拿到可访问的新主页后再补。 |
+| 状态 | **仅建档**（同论文 Self-Debug 已向一作 Xinyun Chen 发 **#224**，守「同论文 ≤1」不下发第二封） |
+| 备注 | 语言=**中文**（判据=拼音姓名族属 + 华人学者）。CoT 方向长期主导者；Self-Debug 末位（Google DeepMind）。 |
 
 ### 18. Carlos E. Jimenez
 
@@ -7073,3 +7074,42 @@
 | X 账号 | **未找到 X**（不猜 handle） |
 | 状态 | **仅建档**（无可发 A 级邮箱） |
 | 备注 | 语言=**英文**。FPN 多尺度特征金字塔对 vision 多尺度视觉题相关。 |
+
+### 507. Xinyun Chen
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xinyun Chen（`语言=中文(判据=拼音姓名族属 Xinyun Chen 可还原中文名 + 华人学者；🚫 未因 Google DeepMind / 英文论文 / 英文名判英文)`） |
+| 机构 | **Google DeepMind**（Self-Debug `2304.05128` 一作；ICLR 2024） |
+| 代表论文 | Teaching Large Language Models to Self-Debug（arXiv `2304.05128`，B 轨 **#543**，**一作**；共 4 位，末位 Denny Zhou） |
+| 邮箱 | **PDF 首页单源** `xinyunchen@google.com`（arXiv PDF `2304.05128v2` 首页明文 `{xinyunchen,schaerli,dennyzhou}@google.com`；2026-12-01 18:0x 复核，PDF `200` / 1,419,448 B / `%PDF-`；未用猜测地址） |
+| 主页 | **未核到**（`xinyunchen.github.io` / `xinyun-chen.github.io` 均 `404`，不猜域名） |
+| X 账号 | **未找到 X**（不猜 handle） |
+| 状态 | **已发信**（2026-12-01 18:xx CST，作者请教信 **#224**，中文 ≤300 字） |
+| 备注 | 语言=**中文**。信里问：① 无单元测试、只有执行结果/日志的 EDA 脚本场景，「执行 + 自然语言解释」回路对 2B 小模型是否有效；② 反馈消息复用失败预测时如何防「一次错误执行被固化进上下文」的错误传播、有无筛选/回滚判据；③ 最难 Spider 题 +9% 来自多轮调试还是解释本身，若用「规则可验证检查器」代替单元测试，调试轮数与收益如何权衡。对 harness（自修正回路）/ posttrain（轨迹数据）/ designflow（结构化反馈）相关。 |
+
+### 508. Trevor Darrell
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Trevor Darrell（`语言=英文(判据=英文姓名族属 + UC Berkeley 美国机构)`） |
+| 机构 | **UC Berkeley**（EECS 教授；FCN `1411.4038` 末位/资深作者；CVPR 2015 / TPAMI 2016） |
+| 代表论文 | Fully Convolutional Networks for Semantic Segmentation（arXiv `1411.4038`，B 轨 **#544**，**末位**；共 3 位，一作 Jonathan Long / 二作 Evan Shelhamer） |
+| 邮箱 | **PDF 首页单源** `trevor@cs.berkeley.edu`（arXiv PDF `1411.4038v2` 首页明文 `{jonlong,shelhamer,trevor}@cs.berkeley.edu`；2026-12-01 18:0x 复核，PDF `200` / 2,852,099 B / `%PDF-`；未用猜测地址） |
+| 主页 | <https://people.eecs.berkeley.edu/~trevor/>（`200`；`www.eecs.berkeley.edu/~trevor/` `403`；页面无明文邮箱与 X 外链） |
+| X 账号 | **未找到 X**（不猜 handle） |
+| 状态 | **已发信**（2026-12-01 18:xx CST，作者请教信 **#225**，英文 ≤200 词） |
+| 备注 | 语言=**英文**。信里问：① 科学 / EDA 细结构视觉图上，「深粗 + 浅细」跳跃是否仍优于学习式解码器（dilated / ASPP）；② 稀有 / 细线像素类别不平衡如何加权，避免被粗分支吞掉；③ 2B 小多模态骨干下迁移分割头是否可行、FCN 式上采样是否依赖更大预训练分类网。对 vision（稠密预测 / 细结构）/ designflow（视觉题保真）相关。 |
+
+### 509. Justin Gilmer
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Justin Gilmer（`语言=英文(判据=英文姓名族属 + 美国机构)`） |
+| 机构 | **Google Brain**（MPNN `1704.01212` 一作；ICML 2017） |
+| 代表论文 | Neural Message Passing for Quantum Chemistry（arXiv `1704.01212`，B 轨 **#542**，**一作**；共 5 位，末位 George E. Dahl） |
+| 邮箱 | **未找到 A 级明文**（MPNN 该版 PDF 首页无明文邮箱；`justingilmer.com` 本机不可达 ⇒ 不猜地址、不发信） |
+| 主页 | **未核到可访问主页**（`justingilmer.com` 本机 `000`，不猜域名） |
+| X 账号 | **未找到 X**（不猜 handle） |
+| 状态 | **仅建档**（无可发 A 级邮箱） |
+| 备注 | 语言=**英文**。MPNN 图消息传递统一框架对 harness（图结构判分）/ designflow（图题保真）/ vision（布局图表示）相关。 |

@@ -1,0 +1,16 @@
+I am Yang Liu, a researcher working on LLM agents for EDA; you can find my work at https://foamliu.github.io/.
+
+I am revisiting your FCN paper (arXiv 1411.4038) while designing dense-prediction evaluation for scientific and EDA imagery such as waveforms, layouts and micrographs. The "deep coarse + shallow fine" skip architecture, and the 62.2% mIoU on PASCAL VOC 2012 (a 20% relative gain), are directly relevant: our tasks also mix global context with very thin, high-frequency structures.
+
+Three questions:
+
+1) For scientific/EDA imagery where thin lines and large-scale context both matter, does the deep-coarse + shallow-fine skip still dominate, or would a learned decoder (dilated conv / ASPP) be preferable?
+
+2) With severe class imbalance on rare defect pixels and thin structures, how should the loss be weighted so the coarse branch does not swallow fine structures?
+
+3) With a small (2B) multimodal backbone, is transferring a segmentation head feasible, or does FCN-style upsampling rely on a large pretrained classifier?
+
+Thank you for your time.
+
+Best regards,
+Yang Liu
