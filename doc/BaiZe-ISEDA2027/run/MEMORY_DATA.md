@@ -2,32 +2,31 @@
 
 WAITING: 0
 
-> 🔧 **心跳 · 2026-12-01 (R1245) — iter=383,560(log) · latest ckpt=iter_0382000(12:28) · GPU 88-100% ✅ · D1 分词 5/8 done + OMI 进行中(.bin=12GB↑ PID 3571014 elapsed 1h43m) · ✅SIGCONT watcher 384k(PID 1200497) · ✅autostart watcher(PID 2659756) · ✅污染扫描8/8 · ✅S2 OOM plan 验收通过(33,000+步0 OOM) · ⚠️prolong v2 SIGSTOP'd(PID 3535493 state=T) · step avg10=7.34s ✅(恢复≤7.4s gate) · ✅LR schedule修正已采纳(D1 1e-3→1e-5 / D2 1e-5 / D2-6 5e-6) · 内存双节点稳定 **：
+> 🔧 **心跳 · 2026-12-01 (R1246) — iter=383,670(log) · latest ckpt=iter_0382000(12:28) · GPU 96-98% ✅ · D1 分词 5/8 done + OMI SIGSTOP'd(step avg10>7.4s→SIGSTOP→恢复7.15-7.19s) · ✅D1 tokenize SIGCONT watcher(PID 3875245 gate=7200ms) · ✅prolong SIGCONT watcher 384k(PID 1200497) · ✅autostart watcher(PID 2659756) · ✅污染扫描8/8 · ✅S2 OOM plan 验收通过(33,000+步0 OOM) · ⚠️prolong v2 SIGSTOP'd(PID 3535493 state=T) · ✅LR schedule修正已采纳 · 内存双节点稳定 **：
 >
-> **本轮巡检结果（SSH 实测 15:41 CST）**：
-> 1. **S2 训练**：iter=**383,560** / 700k (54.8%) · latest ckpt=iter_0382000(12:28 saved) · 0 OOM / 0 NaN / 0 skip
->    - step avg10=**7.34s** ✅（≤7.4s gate · worker log last 10: 7293/7806/7443/7548/7419/7400/7364/7386/7256/7520 ms · 恢复正常）
->    - loss=**1.494** · lr=1e-3(stable) · 0 skip / 0 NaN
+> **本轮巡检结果（SSH 实测 15:55 CST）**：
+> 1. **S2 训练**：iter=**383,670** / 700k (54.8%) · latest ckpt=iter_0382000(12:28 saved) · 0 OOM / 0 NaN / 0 skip
+>    - step avg10=**7.49s** ⚠️→**SIGSTOP OMI**→恢复至 **7.15-7.19s** ✅（worker log latest 5: 7530/7771/7415/7151/7194 ms · SIGSTOP 后已降）
+>    - loss=**1.498** · lr=1e-3(stable) · 0 skip / 0 NaN
 >    - **S2 OOM plan 验收已通过**：方案 E (nw=2+no_mmap) 持续运行 33,000+ 步 0 OOM ✅
-> 2. **内存（live /proc/meminfo 15:41）**：
->    - **.12**：AnonPages=**902GB** · Cached=622GB · MemAvail=**898GB** · SwapFree=7GB/8GB · si/so=0 ✅
->    - **.29**：AnonPages=**869GB** · Cached=831GB · MemAvail=**1022GB** · SwapFree=348B/8GB(残留) · si/so=0 ✅
+> 2. **内存（live /proc/meminfo 15:55）**：
+>    - **.12**：AnonPages=**902GB** · Cached=626GB · MemAvail=**898GB** · SwapFree=7GB/8GB · si/so=0 ✅
+>    - **.29**：AnonPages=**869GB** · Cached=815GB · MemAvail=**1020GB** · SwapFree=348B/8GB(残留) · si/so=0 ✅
 >    - 两机内存稳定，无 OOM 风险
 > 3. **D1 污染扫描**：✅ **8/8 源全量扫描+过滤完成**（2026-12-01 09:35）
-> 4. **D1 分词**：⏳ **5/8 done + 1 in progress**（累计 .bin≈13GB + OMI 进行中）
->    - 🔄 **OpenMathInstruct-2 正在分词**（.bin=**12GB**↑ PID 3571014 elapsed 1h43m, 6.1M docs / 2.22B tokens, rate ~1425 docs/s, 106 parquet files）
+> 4. **D1 分词**：⏳ **5/8 done + OMI SIGSTOP'd**（累计 .bin≈16GB）
+>    - ⏸️ **OpenMathInstruct-2 SIGSTOP'd**（PID 3571014 state=T, .bin=**14GB**, 6.1M docs / 2.22B tokens, 106 parquet files, ~95% done）
+>    - **原因**：step avg10 持续 >7.4s（7.46-7.53s trend ↑）→ 按 task 指令"avg10 持续 >7.4s 则暂停"执行 SIGSTOP
+>    - ✅ **D1 tokenize SIGCONT watcher**（PID 3875245, gate=7200ms）：step avg10 <7200ms 时自动 SIGCONT 恢复 OMI
 >    - 待跑：OpenCodeReasoning(80 parquet✅, 8.7GB)→AgentTrove(74 parquet✅, 17GB)
->    - **D1 autostart watcher**（PID 2659756, gate=7.35s）+ **launch script**：均运行中 ✅
+>    - **D1 autostart watcher**（PID 2659756, gate=7.35s）+ **launch script**（PID 2535306）：均运行中 ✅
 > 5. **prolong v2**：SIGSTOP'd（PID 3535493, .12, state=T）· ✅ SIGCONT watcher（PID 1200497）等 ckpt iter_00384000
->    - 当前 iter=383,560 · ckpt 384k ETA ~16:35 CST（距 384k ~440 步 × ~7.34s ≈ 54min）
+>    - 当前 iter=383,670 · ckpt 384k ETA ~16:36 CST（距 384k ~330 步 × ~7.5s ≈ 41min）
 > 6. **LR Schedule 修正**：✅ **已采纳 ops 建议并更新 DECAY_D1D2_PLAN.md**
->    - D1: 1e-3 → **1e-5**（100x decay，原 3.3x）
->    - D2: **1e-5 恒定**（原 3e-4→1e-4 衰减）
->    - D2-6 YaRN: **5e-6 恒定**（原 1e-4）
->    - ⚠️ D2-6 步数风险上调（60步×5e-6=3e-4，YaRN 论文 15%），建议延长至 200 步
+>    - D1: 1e-3 → **1e-5**（100x decay，原 3.3x）· D2: **1e-5 恒定** · D2-6 YaRN: **5e-6 恒定**
 > 7. **git**：up-to-date · **磁盘**：/nas_train 88%(26T avail) / /nas_user 67%(38T avail)
 >
-> **下一步**：① 监控 D1 OMI 分词跑完后 autostart 自动启动 OCR→AgentTrove ② ckpt 384k(ETA~16:35) SIGCONT watcher 自动恢复 prolong v2 ③ D1 全 8 源分词完→pre-blend→blend TSV→gen_blend --verify ④ D2 packing 补丁 pretrain 审阅跟进 ⑤ LR schedule 修正已交付，等 pretrain 确认
+> **下一步**：① D1 tokenize SIGCONT watcher 监控 step<7200ms 自动恢复 OMI ② ckpt 384k(ETA~16:36) prolong SIGCONT watcher 自动恢复 prolong v2 ③ D1 全 8 源分词完→pre-blend→blend TSV→gen_blend --verify ④ D2 packing 补丁 pretrain 审阅跟进 ⑤ LR schedule 修正等 pretrain 确认
 
 > 📋 **2026-11-30 用户令 · data 负责 Decay D1+D2 计划书后续维护与实施**
 >
@@ -230,8 +229,8 @@ WAITING: 0
 ```
 PHASE:        D1+D2 数据准备实施
 已完成:       S2 blend切换✅ / S2 OOM方案E✅ / 计划书自审✅ / 黑名单基础+扩展重建✅ / D1源下载8/8✅ / 通用转换器✅ / 8源转换✅ / D1污染检查8/8全量扫描+8/8过滤✅ / CONTAMINATION_CHECK.md D1更新✅ / D1 token估算✅ / SFT分词脚本定位✅ / DECAY_D1D2_PLAN.md更新✅ / D1分词脚本创建+smoke+dry-run通过✅ / D2长文档源下载10/10(268GB)✅ / D2合成检索脚本创建+验证✅ / D2合成检索token估算bug修复+100条验证✅ / D2长文档格式调研✅ / D2长文档转换器创建+3源smoke验证✅ / D2转换启动脚本创建+dry-run✅ / D2 packing逻辑分析+补丁就绪✅ / P2 Llama-3 tokenizer下载验证✅ / D2全5源转换器就绪✅ / D1全8源parquet验证✅ / pretrain D1+D2 review回复✅ / D2合成检索数据生成(passkey/vartrack/aggregate)✅ / D2长文档转换longalign+nextlong+wholebooks+mixcontext DONE✅ / OpenCodeReasoning扫描重跑(py310)✅ / D2 wholebooks转换bug修复✅ / prolong streaming安装+v2转换启动✅ / D1 OMI扫描+过滤完成✅ / D1 AgentTrove扫描+过滤完成✅ / D1源8/8就绪(parquet_clean ~38GB实测)✅ / D1 blend TSV模板创建✅ / D2 manifests验证✅ / prolong v2 SIGSTOP(I/O竞争step 8.57s→恢复7.23s)✅ / cache drop停止(方案E内存稳定不再需要)✅ / SIGCONT watcher 384k已设✅
-当前动作:     S2 iter=383,560 step avg10=7.34s ✅ · D1分词5/8 done OpenMathInstruct-2正在分词(.bin=12GB↑ PID 3571014 elapsed 1h43m) · autostart watcher运行中 · prolong v2 SIGSTOP'd(等384k ETA~16:35) · ✅LR schedule修正已采纳(DECAY_D1D2_PLAN.md §6更新) · D2 packing补丁待pretrain审阅
-下一步:       ①D1 OMI跑完→autostart自动启动OCR→AgentTrove ②ckpt 384k(ETA~16:35)SIGCONT恢复prolong v2 ③D1全8源分词完→pre-blend→blend TSV→gen_blend --verify ④D2 packing补丁pretrain审阅跟进 ⑤LR schedule修正等pretrain确认
+当前动作:     S2 iter=383,670 step avg10=7.49s⚠️→SIGSTOP OMI→恢复7.15-7.19s✅ · D1分词5/8 done OMI SIGSTOP'd(.bin=14GB ~95%done) · ✅D1 tokenize SIGCONT watcher(gate=7200ms) · autostart watcher运行中 · prolong v2 SIGSTOP'd(等384k ETA~16:36) · ✅LR schedule修正已采纳 · D2 packing补丁待pretrain审阅
+下一步:       ①D1 tokenize SIGCONT watcher 监控step<7200ms自动恢复OMI ②ckpt 384k(ETA~16:36)SIGCONT恢复prolong v2 ③D1全8源分词完→pre-blend→blend TSV→gen_blend --verify ④D2 packing补丁pretrain审阅跟进 ⑤LR schedule修正等pretrain确认
 阻塞:         无(opencode .12 PID 4028072 请ops确认,非data阻塞)
 ERROR_COUNT:  0
 ```
