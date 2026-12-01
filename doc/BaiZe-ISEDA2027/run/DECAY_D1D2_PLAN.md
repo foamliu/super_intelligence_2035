@@ -47,8 +47,8 @@
 WSD Schedule:
   S1 (0–350k, 74:19:7, LR=1e-3)
   → S2 (350k–700k, 40:40:20, LR=1e-3)   ← 当前 iter≈372k
-  → D1 (能力退火, 16K, LR WSD exp衰减 1e-3 → 3e-4)
-  → D2 (长上下文阶梯, 32K→512K原生 + YaRN外推1M, LR 继续衰减 3e-4 → 1e-4)
+  → D1 (能力退火, 16K, LR WSD exp衰减 1e-3 → 1e-5)
+  → D2 (长上下文阶梯, 32K→512K原生 + YaRN外推1M, LR 恒定 1e-5, D2-6 YaRN 5e-6)
 ```
 
 ---
@@ -156,7 +156,7 @@ WSD Schedule:
 | GBS | 256 | 与 S2 一致（4,194,304 tok/step） |
 | DP / CP | 16 / 1 | 16K 不需要上下文并行 |
 | 精度 | FP8 tensorwise | 与 S2 一致 |
-| LR 调度 | WSD exponential 衰减 | 1e-3 → 3e-4（Megatron 公式，见 §6） |
+| LR 调度 | WSD exponential 衰减 | 1e-3 → 1e-5（100x decay，Megatron 公式，见 §6） |
 | token 预算 | **200B** | ~47,700 steps |
 | 预估吞吐 | ~561K tok/s | 同 S2 |
 | 预估时长 | ~99 小时（~4.1 天） | |
@@ -285,7 +285,7 @@ WSD Schedule:
 
 | 参数 | D2-1~D2-3 | D2-4~D2-5 | D2-6 (YaRN) | 说明 |
 |:--|:--|:--|:--|:--|
-| LR 调度 | 指数衰减（D1 末尾 3e-4 → D2 末尾 1e-4） | | | WSD 尾部 |
+| LR 调度 | 恒定 1e-5（D1 末尾 1e-5，D2 全程不衰减） | | | D2-6 YaRN 降至 5e-6 |
 | 序列长度 | 32K→128K | 256K→512K | **512K** | D2-6 用 YaRN 外推 |
 | GBS | 256→64 | 32→16 | **16** | 同 D2-5 |
 | CP | 2→8 | 16 | **16** | 同 D2-5 |
@@ -341,7 +341,7 @@ WSD Schedule:
 | 机制 | 描述 | 位置 |
 |:--|:--|:--|
 | 数据保留 | D2 每级 20% 为 D1 保留数据 | blend 配比 |
-| LR 递减 | D2 的 LR（3e-4→1e-4）低于 D1（1e-3→3e-4） | 调度器 |
+| LR 递减 | D2 的 LR（1e-5 恒定）远低于 D1 peak（1e-3），D2-6 YaRN 更低（5e-6） | 调度器 |
 | 评测拦截 | D2-3 / D2 结束做 L1+L2 回测，退化 >2pp 则回退一级 | 评测管线 |
 | 短文档 packing | D1 保留数据以短序列 packing 方式混入 | 数据管线 |
 
@@ -383,16 +383,19 @@ ratio = (s - stable_end) / decay_steps    ∈ [0, 1]
 coeff = 2 × 0.5^ratio − 1                 ∈ [1, 0]
 lr(s) = min_lr + coeff × (peak_lr − min_lr)
 
-D1（peak=1e-3, min_lr=3e-4, decay_steps=47,700）：
-  lr(s) = 3e-4 + (2×0.5^(s/47700) − 1) × 7e-4
+D1（peak=1e-3, min_lr=1e-5, decay_steps=47,700）：
+  lr(s) = 1e-5 + (2×0.5^(s/47700) − 1) × 9.9e-4
   → s=0:      1.000e-3  (peak)
-  → s=23850:  5.899e-4  (midpoint)
-  → s=47700:  3.000e-4  (min_lr)
+  → s=23850:  4.201e-4  (midpoint)
+  → s=47700:  1.000e-5  (min_lr)
 
-D2（peak=3e-4, min_lr=1e-4, decay_steps=4,472）：
-  lr(s) = 1e-4 + (2×0.5^(s/4472) − 1) × 2e-4
-  → s=0:      3.000e-4  (接 D1 末尾)
-  → s=4472:   1.000e-4  (min_lr)
+D2（constant LR=1e-5, steps=4,472）：
+  lr(s) = 1e-5  for all s
+  （D2 是位置泛化不是知识学习，恒定低 LR 防回退，与 DeepSeek 7.3e-6 / Pangu 7.5e-6 同量级）
+
+D2-6 YaRN（constant LR=5e-6, steps=~60）：
+  lr(s) = 5e-6  for all s
+  （YaRN 论文验证值；2B 模型仅 4 层 attention，RoPE 参数少）
 ```
 
 > **⚠️ 公式修正**（pretrain #3791 发现）：原计划书写纯指数 `lr=1e-3×0.3^(s/47700)`，但 Megatron-Core 的 WSD exponential 实际公式为 `coeff=2×0.5^ratio−1`。以 Megatron 实际公式为准。
@@ -402,27 +405,28 @@ D2（peak=3e-4, min_lr=1e-4, decay_steps=4,472）：
 | 进度 | steps | tokens | LR (Megatron) | 阶段含义 |
 |:--|:--|:--|:--|:--|
 | 0% | 0 | 0 | 1.000e-3 | S2 结束，开始退火 |
-| 25% | 11,925 | 50B | 7.72e-4 | SFT 数据主导吸收期 |
-| 50% | 23,850 | 100B | 5.90e-4 | 关键能力形成期 |
-| 75% | 35,775 | 150B | 4.30e-4 | 精调期 |
-| 100% | 47,700 | 200B | 3.00e-4 | D1 结束 → 评测 → 进入 D2 |
+| 25% | 11,925 | 50B | 6.85e-4 | SFT 数据主导吸收期 |
+| 50% | 23,850 | 100B | 4.20e-4 | 关键能力形成期 |
+| 75% | 35,775 | 150B | 1.97e-4 | 精调期 |
+| 100% | 47,700 | 200B | 1.00e-5 | D1 结束 → 评测 → 进入 D2（LR=1e-5 恒定） |
 
 ### 6.4 Megatron CLI 参数
 
 ```bash
-# D1 LR schedule
+# D1 LR schedule (WSD exponential: 1e-3 → 1e-5, 100x decay)
 --lr-decay-style WSD \
 --lr-wsd-decay-style exponential \
 --lr-decay-iters 47700 \
---min-lr 3.0e-4 \
+--min-lr 1.0e-5 \
 --lr 1.0e-3
 
-# D2 LR schedule
---lr-decay-style WSD \
---lr-wsd-decay-style exponential \
---lr-decay-iters 4472 \
---min-lr 1.0e-4 \
---lr 3.0e-4
+# D2 LR schedule (constant: 1e-5, no decay)
+--lr-decay-style constant \
+--lr 1.0e-5
+
+# D2-6 YaRN LR schedule (constant: 5e-6)
+--lr-decay-style constant \
+--lr 5.0e-6
 ```
 
 > ⚠️ `WarmupHoldExponentialDecay` NeMo config 名在本环境不存在，用 Megatron CLI 参数。
@@ -430,11 +434,12 @@ D2（peak=3e-4, min_lr=1e-4, decay_steps=4,472）：
 
 ### 6.5 设计理由
 
-1. **WSD exponential 衰减**：前期慢降、后期快降，给 SFT 数据更长的"高 LR 吸收窗口"。
-2. **D1 半衰期 ~23,850 步（~100B tokens）**：前 100B tokens 为高吸收区，后 100B 为精调区。
-3. **D2 LR 接近 lr_min**：长上下文训练参数更新幅度小，防回退。
-4. **D2 每级不 warmup**：若某级切换时 loss spike，可加 50–100 步线性 warmup（非默认）。
-5. **数据过渡 blend**：D1 前 200–500 步用 S2+D1 混合 blend（50:50→0:100），吸收格式冲击。
+1. **WSD exponential 衰减（100x）**：D1 decay 段仅占总量 6.7%（vs DeepSeek 29%），需更彻底衰减。1e-3→1e-5 给 SFT 数据前期高吸收窗口，后期深度收敛。对标 DeepSeek-V3（30x）/ MiniCPM（趋近 0）/ Pangu Ultra（13x）。
+2. **D1 半衰期 ~23,850 步（~100B tokens）**：前 100B tokens 为高吸收区（LR ≥ 4.2e-4），后 100B 为精调区（LR < 4.2e-4 趋近 1e-5）。
+3. **D2 恒定低 LR（1e-5）**：长上下文是位置泛化不是知识学习，恒定低 LR 防回退。与 DeepSeek 7.3e-6 / Pangu 7.5e-6 同量级（2B 模型略高合理）。
+4. **D2-6 YaRN 5e-6**：YaRN 论文验证值。2B 模型仅 4 层 attention（RoPE 参数少），60 步 × 5e-6 = 3e-4 累积更新（YaRN 论文 2e-3 的 15%）。建议 D2-6 延长至 200 步（1e-3 累积）或 Plan B1 兜底。
+5. **D2 每级不 warmup**：若某级切换时 loss spike，可加 50–100 步线性 warmup（非默认）。
+6. **数据过渡 blend**：D1 前 200–500 步用 S2+D1 混合 blend（50:50→0:100），吸收格式冲击。
 
 ---
 
@@ -462,7 +467,7 @@ Plan A（512K 原生训练 + YaRN 2× 外推至 1M），1M passkey 大海捞针 
 | 4 层 attention 1M 检索容量不足 | 低–中 | 高 | YaRN temperature 显式补偿；D2-3(128K) RULER 是早期预警 |
 | YaRN 2× 外推不足 | 低 | 中 | YaRN 论文验证 8× 外推可行；我们 2× 极保守 |
 | 2B 模型容量不足 | 低 | 中 | needle 是"找到并返回"而非"长链推理" |
-| D2-6 仅 60 步太少 | 低 | 低 | 60 步 × 1e-4 = 6e-3 累积更新（YaRN 400步×5e-6=2e-3 的 3×） |
+| D2-6 仅 60 步太少 | **中** | 低 | 60 步 × 5e-6 = 3e-4 累积更新（YaRN 400步×5e-6=2e-3 的 15%）；建议延长至 200 步或 Plan B1 兜底 |
 
 ### 7.4 D2-3（128K）早期预警判据
 
@@ -672,6 +677,17 @@ THUDM/LongAlign-Instruct               0.05   long_instr
 | CP=2 冒烟测试在 D1 期间做 | 已采纳 |
 | S2 末 loss 1.35 偏乐观 → 1.40-1.45 | 已修正 |
 
+#### ops LR schedule 修正（2026-12-01）
+
+> **背景**：ops 指出原 D1 LR 衰减仅 3.3x（1e-3→3e-4）远低于业界 WSD decay 惯例（DeepSeek 30x / Pangu 13x / MiniCPM 趋近 0），D2 LR 也偏高。
+
+| 意见 | 处置 |
+|:--|:--|
+| D1 LR 衰减幅度太小（3.3x → 100x） | ✅ 已采纳：min_lr 3e-4 → 1e-5，decay 100x |
+| D2 LR 应恒定而非衰减 | ✅ 已采纳：D2 全程 1e-5 恒定（`--lr-decay-style constant`） |
+| D2-6 YaRN LR 用 5e-6 | ✅ 已采纳：5e-6 恒定 |
+| D2-6 步数风险 | ⚠️ 60步×5e-6=3e-4（YaRN 论文 15%），建议延长至 200 步或 Plan B1 兜底；风险等级上调 低→中 |
+
 #### data 自审（#R1180 → #R1186 更新）
 
 > **2026-11-30 更新**：自审后各项已逐一落实，状态如下。
@@ -708,4 +724,4 @@ THUDM/LongAlign-Instruct               0.05   long_instr
 ---
 
 > 本计划书由 data 线维护，供 pretrain 线执行与用户审阅。所有数字为基于当前状态的预估，实际执行时以训练日志与评测结果为准。
-> 最后更新：2026-11-30 R1186（移除 Magpie-Agent / 更正 NuminaMath 许可证 / 新增 7 步 checklist / TSV 权重重分配 / 自审状态更新）。
+> 最后更新：2026-12-01 R1245（LR schedule 修正：D1 1e-3→1e-5 / D2 恒定 1e-5 / D2-6 YaRN 5e-6，采纳 ops 建议）。
