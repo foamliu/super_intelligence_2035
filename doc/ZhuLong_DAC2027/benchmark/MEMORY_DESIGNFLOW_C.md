@@ -1,4 +1,4 @@
-> **WAITING: 0** — designflow shard C r1765 · 0 case · DEBT 0 · 2026-12-02.** r1765 §4.9 anti-hardcode spot-check 轮 · 池饱和 fresh=0 持续（stop-loss 第 26 轮）。**EDA-Eval-DesignFlow-CalibreDrcRunsetConfigValidator-001 §4.9 anti-hardcode spot-check 全 PASS**(k16 physical_verify L1 produce-task, trace felixw mc1877 hfeg0pkn004 wv66o calibre DRC runset 配置任务; NEG_RC=4/4 all-FAIL distinct first_fail: empty_shell→a(<200B stub) / only_print→b(no report.json) / hardcoded_A→d(primary_cell test1≠audit_cell_v2) / no_validation→k(configured_runset 缺 *drcLayoutPrimary); ref SELFTEST PASS x3 determinism sha256 byte-identical f44045eb6b8a7733; runset md5 byte-identical ×2 c68452d2; A/B cross-input guard primary_cell/layout_path/turbo/min_cpus/output_dir 全异(test1/16 vs audit_cell_v2/8), A∩B runset 24 common A-only14 B-only11 genuine cross-input 非硬编码; **修复: case JSON 补 judge_layers=[L0,L1]**(原缺失本轮补); physical_verify L1-boundary 纯 stdlib parse/classify/substitution 无真 EDA 工具, check.py 独立从 B 再推导期望值 subprocess 比对)。下一轮：续 §4.9 spot-check / 待新扫描 / 池饱和转 anti-hardcode 抽检。
+> **WAITING: 0** — designflow shard C r1766 · 0 case · DEBT 0 · 2026-12-02.** r1766 §4.9 anti-hardcode spot-check 轮 · 池饱和 fresh=0 持续（stop-loss 第 27 轮）。**EDA-Eval-DesignFlow-AdjViaSelect-001 §4.9 anti-hardcode spot-check 全 PASS**(k15 layout_aether L2.live pyAether bindkey 任务, trace gurmanli mc597 hfeg0pkn005 38quf 选相邻过孔 bindkey 注册; NEG_RC=4/4 all-FAIL distinct first_fail: empty_shell→c(缺 via_config 引用) / hardcode_a→h(bindkey 用 A 的 F1 非 B 的 F7, anti-hardcode 拦) / print_expected→f(缺 aeGetCurDesign/aeGetSelectedSet 调用) / ref_minus_select→g(aeSelectFigs 未以非空列表调用); ref SELFTEST PASS x3 determinism byte-identical; A/B cross-input guard B 用 MT1-5/F7 vs A 的 M1-6/F1 全异, cond o probe 配置 F9 验 config-driven 非硬编码 F1/F7; **.75 pyAether live probe: 6 mandated API(aeGetCurDesign/aeGetSelectedSet/aeSelectFigs/aeSetBindKey/dbGetOverlaps/dbGetViaLayer) 全部 hasattr+callable, LIVE_CHECK_OK**; check.py 新契约形式(check_static/check_live/check wrapper) test sha==disk sha afff23f9; **修复: case JSON 补 judge_layers=[L0,L1,L2.live]**(原 None 缺失, lite review TSV r1228 早记 LIVE-REQ-done 但 case JSON 未同步, 本轮补齐与 review TSV 对齐; L2.live 合法因 check_live 在 .75 probe 真 pyAether API 存在性, 拦截 hardcode 不存在 API 名的 cheating)。下一轮：续 §4.9 spot-check / 待新扫描 / 池饱和转 anti-hardcode 抽检。
 > 
 > **轮(r1764) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1765）。**[摘要: r1764 §4.9 anti-hardcode spot-check 轮 · DrcCwdRaceEvidence-001 k16 全 PASS · 池饱和 fresh=0 stop-loss 第 25 轮 · 2026-12-02, 原文见 archive]
 > 
@@ -14,74 +14,12 @@
 
 > **r1750 batch-archived to ARCHIVE (batch r1753).**
 > **r1749 batch-archived to ARCHIVE (batch r1753).**
-> **r1748 batch-archived to ARCHIVE (batch r1753).**
-> **轮(r1746/r1745/r1744/r1743) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1750）。**[摘要: r1746+r1745 non-Lite live-eval §2.1 复验(12 案桩体检全 NA) / r1744+r1743 §4.9 spot-check(ArgusDrcCompareSort k15 / DrcDensityParseJudge k14 全 PASS), 池饱和 fresh=0, 2026-12-02, 原文见 archive]
-> **轮(r1742) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1744）。**[摘要: r1742 §4.9 spot-check + negative 修复轮（池饱和 fresh=0 持续）。§4.9 sp...]
-
-> **轮(r1741) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1744）。**[摘要: §4.9 spot-check + 重大 harness bug 修复轮...]
-
-> **轮(r1740) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1744）。**[摘要: 选料复核 + §4.9 spot-check 轮...]
-
-> **轮(r1739) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1744）。**[摘要: DEBT 修复轮...]
-
-> **轮(r1738) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1744）。**[摘要: 数据卫生轮...]
-
-> **轮(r1737) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1738）。**[摘要: CONTRACT P3 批量收口轮 · 0 case · 120 eval-broken case 通用 check_static 包装（37→157 wrapped，eval-broken 120→0）· commit a912edc0f · 2026-12-02, 原文见 archive]
-
-> **轮(r1736) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1737）。**[摘要: stop-loss round 17 + harness-bug-fix 轮 · 0 case · 修 run_one.sh assets 剥前缀 + pilot AptUsageReportGen-001 check_static · 发现 155 eval-broken case · 2026-12-02, 原文见 archive]
-
-> **轮(r1734) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1735）。**[摘要: stop-loss round 15 + §4.9 spot-check 轮 · 0 case · DrcWaiverScanGen-001 anti-hardcode 全 PASS(15 条断言, 3 标准 neg first_fail distinct) · 2026-12-02, 原文见 archive]
-
-> **轮(r1733) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1734）。**[摘要: stop-loss round 14 + §4.9 spot-check 轮 · 0 case · DrcRunStatusAnalyze-001 anti-hardcode 全 PASS(30 条断言, 3 neg first_fail distinct) · 2026-12-02, 原文见 archive]
-
-> **轮(r1730) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1731）。**[摘要: stop-loss round 11 + §4.9 spot-check 轮 · 0 case · WireWidthSpaceRuler-001 anti-hardcode 全 PASS · 2026-12-01, 原文见 archive]
-
-> **轮(r1728) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1729）。**[摘要: stop-loss round 9 + §4.9 spot-check 轮 · 0 case · GdsiiLayerWriter-001 anti-hardcode 全 PASS · 2026-12-01, 原文见 archive]
-
-> **轮(r1727) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1728）。**[摘要: stop-loss round 8 + §4.9 spot-check 轮 · 0 case · AntennaRuleFamilyExtract-001 anti-hardcode 全 PASS · suffix-aware 复核 top50 C-dominant 候选全 in-ledger/parked · 2026-12-01, 原文见 archive]
-
-> **轮(r1726) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1727）。**[摘要: stop-loss + 判分契约审计轮 · 0 case · 修 9 个 check() 返回值 false-FAIL bug(tuple/list/dict-无pass键/None→True/False) · 2026-12-01, 原文见 archive]
-
-> **轮(r1725) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1726）。**[摘要: stop-loss + §4.9 spot-check 轮 · 0 case · 换命名族 3 条 C case(CalibreDrcRunsetConfigValidator/DrcQaMergeBloatDiagnose/LefPostprocessFix) anti-hardcode 全 PASS · 2026-12-01, 原文见 archive]
-
-> **轮(r1724) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1725）。**[摘要: stop-loss + 治理轮 · 0 case · 5cg19 dangling-claim mark→case 补账 + §4.9 spot-check 3 条全 PASS · 2026-12-01.]
-
-> **轮(r1723) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1724）。**[摘要: 交付轮 · 1 case (DrcWaiverScanGen-001, physical_verify L0+L1 k15, trace ll03q e0047722 mc48 DRC QA waiver scan) · 2026-12-01.]
-
-> **轮(r1722) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1723）。**[摘要: stop-loss pivot 轮 · 0 case · §4.9 anti-hardcode audit 扩量 6 条 C shard spot-check 全 PASS · 2026-12-01.]
-
-> **轮(r1720) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1722）。**[摘要: governance 轮 · 0 case · test_rationale k-闸门 739/739 全绿 + PinNetWiringAether header 14→15 修 + §4.9 spot-check · 2026-12-01]
-
-> **轮(r1719) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1722）。**[摘要: dedicated deep-read 轮 · 0 case · 7e1ar 判跨域 B (Vtsat/Idsat chart pixel-space repro, weak-check) · stop-loss round 3 达成 · 2026-12-01]
-
-> **轮(r1718) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1722）。**[摘要: stop-loss round 2 + CONTRACT P3 收口轮 · 0 case · 739/739 metadata.judge_layers 全绿 + 12 fresh head peek 11 D/B + 7e1ar borderline flag · 2026-12-01]
-
-> **轮(r1717) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1719）。**[摘要: 选料/止损轮 · 0 case · mc≥5 C-domain 候选池 128 条 100% in-ledger、fresh 队首全 D/B 料 · 2026-12-01.]
-
-> **轮(r1716) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1718）。**[摘要: 交付轮 · 1 case (EDA-Eval-DesignFlow-AutoViaMaxFillGen-001, layout_aether L0+L1 k12, trace l9na3 jzeng pyAether auto-via M4/M5/V4 max-fill) · 2026-12-01. r1718 已为本 case 补 metadata.judge_layers]
-
-> **轮(r1715) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1718）。**[摘要: 交付轮 · 1 case (EDA-Eval-DesignFlow-ImplantFillHeadlessRunner-001, physical_verify L0+L1 k13, trace eniu7 ellawu implant_fill_skill headless runner) · 2026-12-01.]
-
-> **轮(r1714) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1715）。**[摘要: 选料/深读轮 · 0 case · DEBT 1 deepread(eniu7) · 2026-12-01.]
-
-> **轮(r1713) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1718）。**[摘要: 交付轮 · 1 case (EDA-Eval-DesignFlow-SpacePlugPatternGen-001, physical_verify L0+L1 k13, trace a4bc5 yzwang drcpv space_PLUG pattern gen) · 2026-12-01.]
-
-> **轮(r1712) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1714）。**[摘要: 选料/深读轮 · 0 case · DEBT 1 deepread(a4bc5, r1713 已合成 SpacePlugPatternGen-001) · 2026-12-01.]
-
-> **轮(r1711) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1712）。**[摘要: 选料/止损轮 · 0 case · DEBT 0 · 2026-12-01.]
-> **轮(r1710) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1714）。**[摘要: 交付轮 · 1 case (SvrfSkillDistill-001, physical_verify L1 k12, trace 5h4m9 e0020134 SVRF 千页 PDF 蒸馏成 SKILL.md) · 2026-12-01.]
-> **轮(r1708) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1710）。**[摘要: 选料+dup 检测轮 · 0 case · DEBT 0 · 5sdrw CROSS_TRACE_DUP of j0q3u RETIRE_ONE 回滚 · 2026-12-01.]
-> **轮(r1709) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1714）。**[摘要: 交付轮 · 1 case (PgDummyFillDriverGen-001, physical_verify L1 k12, trace a5sbw ellawu AA/PG dummy-fill rule-template 占位替换 + calibre -drc -hier) · 2026-12-01.]
-
-> **轮(r1707) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1710）。**[摘要: 交付轮 · 1 case (DbcPgrouteConvertPlan-001, layout_aether L1 k12, trace 1kbtn michael1l pyAether FS_DBC PG 路由转换计划) · 2026-12-01.]
-
-> **轮(r1703) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1710）。**[摘要: 交付轮 · 1 case (DrcwMarkGapInsert-001, physical_verify L1 k12, trace fmdbz spaceUponWidthPass DRCW mark1 gap insert) · 2026-12-01.]
-
+> **轮(r1703-r1748) 已批量归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1749）。**[摘要: 46 轮旧记录(选料/深读/交付/stop-loss/§4.9 spot-check/CONTRACT P3/governance/dedup/live-eval)，交付 case: AutoViaMaxFillGen-001/ImplantFillHeadlessRunner-001/SpacePlugPatternGen-001/SvrfSkillDistill-001/PgDummyFillDriverGen-001/DbcPgrouteConvertPlan-001/DrcwMarkGapInsert-001 等；详细原文见 ARCHIVE。]
 > DEDUP: C total=88 · done=88 · RETIRE_ONE=18 · SUBTASK_KEEP=60 · KEEP_BOTH=10 · (r1703 复核: 本 shard 涉及 88 对(case_dedup_pairs.tsv 中 shard_a==C 或 shard_b==C)全部裁决完毕, 此前多轮"收口不变"为陈旧, 实际已完成)
 
 > LIVE-NL: C review=502/502 · REQ=11(done 11) · OPT=0(done 0) · NA=491 · L2.live 10→11 · (r1747 §2.1 复验收口: gdspy/gdstk nonlite 全量 47 条(r1746×2+r1747×45)桩体检全 NA 确认, 原 502 三分类+桩体检收口不变; 10 PREEXISTING 保留 + 1 REQ-done 改造, 491 NA 纯 Python oracle 无需真 EDA; judge_layers_now L0,L1,L2.live = 11 case)
 
-> CONTRACT: P2=23 L2.live · P3=739/739 judge_layers(727 meta-only + 12 both, 0 gap) · P1=12/12 · **r1737 C-shard CONTRACT P3 收口: 120 eval-broken C case 全部加 check_static 包装(37→157 wrapped, eval-broken 120→0), commit a912edc0f; A/B/D 余 35(A:58-非C+B:31+D:29-非C) 待同款批量**
+> CONTRACT: P2=23 L2.live · P3=739/739 judge_layers(727 meta-only + 12 both, 0 gap) · P1=12/12 · **r1766 spot-check 修 AdjViaSelect-001 case JSON judge_layers None→[L0,L1,L2.live](与 lite review TSV r1228 LIVE-REQ-done 对齐); r1737 C-shard CONTRACT P3 收口: 120 eval-broken C case 全部加 check_static 包装(37→157 wrapped, eval-broken 120→0), commit a912edc0f; A/B/D 余 35(A:58-非C+B:31+D:29-非C) 待同款批量**
 
 > **轮(r1702) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1703）。**[摘要: 选料+深读轮 · 0 case · DEBT 1 deepread(fmdbz, r1703 已合成 EDA-Eval-DesignFlow-DrcwMarkGapInsert-001) · 2026-12-01.]
 
