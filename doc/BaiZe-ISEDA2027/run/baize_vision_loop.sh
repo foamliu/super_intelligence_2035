@@ -26,7 +26,7 @@ LLM_DATA_DIR="$DATA_DIR"            # 让 llm_rotate.sh 把 openAiBaseUrl 写进
 # 🔑 glm-5.2 key
 CLINE_KEY="02_088EE9051AAE4BF0ABFC7130331BF697_c2759d74-49f1-410a-89ea-2cf188ea2f23"
 
-CLINE_TIMEOUT=1500              # 单次 cline 最多 25 分钟
+CLINE_TIMEOUT=2400              # 单次 opencode 最多 40 分钟（与 designflow/SWE-bench 一致，外部 timeout -k 15 硬杀）
 PUSH_INTERVAL=1800              # 每 30 分钟兜底同步一次（=SLEEP_WAIT；2026-10-06 由 5h 缩短：心跳 >30min 即按卡死处理）
 SLEEP_BUSY=60                   # 无阻塞任务时的唤醒间隔：约 1 分钟（连续推进，不空耗假期）
 SLEEP_WAIT=1800                 # 有异步阻塞任务(训练 running)时的唤醒间隔：30 分钟（省 token）
