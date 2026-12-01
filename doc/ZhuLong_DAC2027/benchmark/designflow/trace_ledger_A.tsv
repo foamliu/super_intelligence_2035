@@ -1013,3 +1013,5 @@ lsl0c	meng1l	hfeg0pkn005	88	digital	parked		2026-11-30 22:42	r1800 pivot: pure-a
 1795599025548_2tujj.messages.json	e0024597	hfeg0plg54	21	digital	case	RtlModuleHierarchyProbe-001	2026-12-01 16:25	
 vyspz	t0003060	hfeg0plg11	21	eda_other	parked		2026-12-01 16:45	false-positive: econometrics/social-science research design (DID+fsQCA on govt open data), NOT EDA. scan kw .def/pex/rtl from agent listing desktop files, not user intent.
 gfd5i	max7c	hfeg0pkn004	10	verification	case	SimReportDiff-001	2026-12-01 16:59	
+1795059024402_5hfzg.messages.json	e0041392	hfeg0plg49	22	pnr_signoff	parked		2026-12-01 17:18	wrong-domain: BST python algorithm impl, .lef/.def kw from workspace listing not user task
+1793085606916_yv34j.messages.json	sierraw	hfeg0plg08	11	eda_other	case	CdlLibCoverageAudit-001	2026-12-01 17:46	
