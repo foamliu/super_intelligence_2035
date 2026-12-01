@@ -1000,3 +1000,5 @@ lsl0c	meng1l	hfeg0pkn005	88	digital	parked		2026-11-30 22:42	r1800 pivot: pure-a
 1795771133793_znvyj	eva1li	hfeg0pkn003	31	verification	case	EDA-Eval-DesignFlow-SvSymbolLocateProduce-001	2026-12-01 10:02	
 1795490442230_l94a0	alanji	hfhds201	90	digital	case	SimProbeTclOptProduce-001	2026-12-01 10:41	
 1795166150741_w9umx.messages.json	wellesc	hfeg0plg17	294	eda_other	case	VlgNetlistByLibProduce-001	2026-12-01 11:24	
+1789377023572_juu1r.messages.json	wellesc	hfeg0pkn004	146	digital	parked		2026-12-01 11:42	agent=lead config-devops (AutoDebug Agent LLM URL replace), not user-EDA design task; netlist/synthesis keywords from agent reading files, not user intent
+1795159830962_4rqqz.messages.json	szcao	hfeg0plg54	53	verification	case	SvStructFieldInferProduce-001	2026-12-01 11:56	
