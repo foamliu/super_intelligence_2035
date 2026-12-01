@@ -2,38 +2,41 @@
 
 WAITING: 0
 
-> 🔧 **心跳 · 2026-12-01 (R1215) — ✅ prolong v2 SIGSTOP'd → S2 step time 恢复 7.19-7.29s (<7.4s gate) · D2 4/5 源转换 DONE · D1 分词待启动 · D2 packing patch 待 pretrain 审阅**：
+> 🔧 **心跳 · 2026-12-01 (R1216) — ⚠️ S2 step avg10=7.48s ABOVE 7.4s gate (gradual drift, no rogue proc) · prolong v2 仍 SIGSTOP'd · D1 源 8/8 ready 待 step 恢复 · D2 packing patch 待 pretrain 审阅**：
 >
 > **本轮巡检结果**：
-> 1. **S2 训练**：iter=380,730/700,000 · 0 OOM / 0 NaN / 0 skip · lm_loss=1.50-1.52（稳定）
->    - **step time 已恢复**：09:45 SIGSTOP prolong 后，step=7189ms→7290ms=**7.19-7.29s** ✅（≤7.4s gate）
->    - **根因确认**：prolong v2 转换写 /nas_user（与 S2 读同 NFS 卷）→ NFS 服务端 I/O 竞争 → step time 从 ~7.2s 升至 7.8-8.5s
->    - AnonPages .12=904GB / MemAvailable=894GB / SwapFree=7.0G / si=0/so=0 · .29 AnonPages=870GB / MemAvailable=1,019GB / SwapFree≈0（崩溃残留，si/so≈0）
-> 2. **prolong v2 已暂停**（SIGSTOP）：
->    - PID 3535493 state=T（stopped）· 58GB/115GB ≈ 50% · 32.5GB RSS frozen · nice=19 ionice=3
->    - 09:45 执行 SIGSTOP → S2 step time 3 分钟内从 7.81s avg20 降至 7.19-7.29s
->    - **恢复策略**：① 等 S2 下次 ckpt save 窗口（iter 382,000 ≈ ~3h）恢复 prolong ② 或 S2 step <7.2s 稳定 10+ min 后谨慎恢复 ③ prolong 进程冻结期间 NFS 连接可能超时，若 SIGCONT 后进程崩溃则 kill 重来
-> 3. **D2 长文档转换进度**：
->    | 源 | 状态 | parquet | 大小 |
->    |:--|:--|--:|--:|
->    | longalign | ✅ DONE | 1 | 317MB |
->    | nextlong | ✅ DONE | 205 | 11.7GB |
->    | wholebooks | ✅ DONE | 44 | 43GB |
->    | mixcontext | ✅ DONE | 227 | 20GB |
->    | prolong v2 | ⏸ SIGSTOP'd (50%) | 1 (growing) | 58GB/115GB |
-> 4. **D1 污染检查**：✅ 8/8 全量扫描+过滤完成（25.3M docs → 25.0M clean）+ CONTAMINATION_CHECK.md 更新
-> 5. **D2 packing 补丁**：`run/data/d2_packing.patch` + `D2_PACKING_ANALYSIS.md` 就绪，**待 pretrain 审阅**（pretrain 心跳 #3813 未提及，需跟进）
-> 6. **S2 OOM 任务**：✅ 已完成（方案 E = nw=2 + no_mmap=1 验收通过，21K+ 步 0 OOM）
-> 7. **git**：fetch+merge origin/main → up-to-date
-> 8. **磁盘**：/nas_train 88%(26T free) / /nas_user 67%(38T free) / /nas_env 84%(1.7T free)
+> 1. **S2 训练**：iter=380,860/700,000 · 0 OOM / 0 NaN / 0 skip · lm_loss=1.51-1.52（稳定）· lr=1.0e-3（stable）
+>    - **step time ⚠️**：avg10=**7,476ms=7.48s** ❌（above 7.4s gate）· avg20=7,566ms=7.57s ❌
+>    - 逐条 last10（ms）：7330/7409/7352/7482/7123/8156/7386/7620/7337/7561
+>    - **根因分析**：非 prolong（已停）非 rogue proc（.12/.29 仅训练进程）—— **渐变型内存压力**：
+>      · .29 AnonPages=870GB + SwapFree=0/8GB（满）→ 偶发 COW fault spike（8156ms@iter380820）
+>      · 去 spike 后 avg10=7.40s（恰在 gate）→ 实质是 baseline 逐步从 ~7.0s（11-28）漂移至 ~7.5s（12-01）
+>      · .12 vmstat 93%idle/0%iowait/si-so=0 → 本地无 I/O 瓶颈，NFS 读延迟方差为主因
+>    - .12 AnonPages=906GB / MemAvail=893GB / SwapFree=7.0G / si-so=0 · .29 AnonPages=870GB / MemAvail=1,020GB / SwapFree=0 / si-so=0
+> 2. **prolong v2 仍 SIGSTOP'd**：PID 3535493 state=T · 55GB/115GB≈50% · 09:45 SIGSTOP · **不恢复**（step 已 above gate，恢复会加剧）
+>    - **恢复计划**：等 S2 ckpt save 窗口（iter 382,000 ≈ ~2h, ETA ~12:20）· ckpt save 期间 I/O 暂停可安全恢复
+>    - 若 SIGCONT 后 NFS 超时崩溃 → kill 重来（prolong_p0000.parquet 55GB 已保存，可续转）
+> 3. **D1 源就绪度**：✅ **8/8 全部就绪**（parquet_clean, ~123GB）
+>    | 源 | 大小 | parquet_clean | 状态 |
+>    |:--|--:|:--|:--|
+>    | AgentInstruct | 3.4M | 6 files | ✅ |
+>    | AgentTrove | 52G | 5 files | ✅ |
+>    | CodeContests | 7.2G | ✅ | ✅ |
+>    | Magicoder | 415M | ✅ | ✅ |
+>    | MetaMathQA | 739M | ✅ | ✅ |
+>    | NuminaMath-CoT | 2.3G | ✅ | ✅ |
+>    | OpenCodeReasoning | 27G | ✅ | ✅ |
+>    | OpenMathInstruct-2 | 33G | ✅ | ✅ |
+>    - **分词待启动**：gate = S2 step avg10 <7.2s 稳定（当前 7.48s ❌）
+> 4. **D2 长文档转换**：4/5 DONE · prolong v2 SIGSTOP'd at 50%
+> 5. **D2 packing 补丁**：`run/data/d2_packing.patch` + `D2_PACKING_ANALYSIS.md` 就绪 · **待 pretrain 审阅**（pretrain 最后心跳 #3813 = 11-30 16:12，已 ~18h 未更新，pretrain loop 可能未运行）
+> 6. **380k eval**：HF export done 08:42 · eval results 目录空（autoqueue PID 1952828 running on .29 但无活跃 eval 进程）· L1 score 待出
+> 7. **S2 OOM 任务**：✅ 已完成（方案 E = nw=2 + no_mmap=1，30K+ 步 0 OOM）
+> 8. **git**：up-to-date · **磁盘**：/nas_train 88%(26T) / /nas_user 67%(38T) / /nas_env 84%(1.7T)
 >
-> **D1 数据准备进度**：
-> - D1 源下载：✅ 8/8 完成（~82GB）
-> - D1 源转换：✅ 8/8 parquet（content 列）验证通过
-> - D1 污染检查：✅ 8/8 全量扫描+过滤完成 + CONTAMINATION_CHECK.md 更新（25.3M docs → 25.0M clean）
-> - D1 分词脚本：✅ `d1_tokenize_launch.sh` 就绪（含 S2 step gate ≤7.4s）
+> **⚠️ step time 漂移趋势**：11-28 ~7.0s → 11-30 ~7.3s → 12-01 ~7.5s · 若持续 drift >7.6s 需考虑干预（drop caches / 调 nw / 内存分析）
 >
-> **下一步**：① S2 step 恢复 <7.2s 稳定后启动 D1 分词 ② S2 ckpt save 窗口恢复 prolong v2 ③ D2 packing 补丁 pretrain 审阅跟进 ④ SFT 分词脚本定位与复用 ⑤ 磁盘空间监控
+> **下一步**：① 等 ckpt save 窗口(iter 382k≈12:20)恢复 prolong v2 ② 等 step 回落 <7.2s 启动 D1 分词 ③ D2 packing patch pretrain 审阅跟进 ④ SFT 分词脚本定位 ⑤ 监控 step drift 趋势
 >
 > **WAITING=0** · data 自行安排优先级
 
@@ -202,10 +205,10 @@ WAITING: 0
 
 ```
 PHASE:        D1+D2 数据准备实施
-已完成:       S2 blend切换✅ / S2 OOM方案E✅ / 计划书自审✅ / 黑名单基础+扩展重建✅ / D1源下载8/8✅ / 通用转换器✅ / 8源转换✅ / D1污染检查8/8全量扫描+8/8过滤✅ / CONTAMINATION_CHECK.md D1更新✅ / D1 token估算✅ / SFT分词脚本定位✅ / DECAY_D1D2_PLAN.md更新✅ / D1分词脚本创建+smoke测试通过✅ / D2长文档源下载10/10(268GB)✅ / D2合成检索脚本创建+验证✅ / D2合成检索token估算bug修复+100条验证✅ / D2长文档格式调研✅ / D2长文档转换器创建+3源smoke验证✅ / D2转换启动脚本创建+dry-run✅ / D2 packing逻辑分析+补丁就绪✅ / P2 Llama-3 tokenizer下载验证✅ / D2全5源转换器就绪✅ / D1全8源parquet验证✅ / pretrain D1+D2 review回复✅ / D2合成检索数据生成(passkey/vartrack/aggregate)✅ / D2长文档转换longalign+nextlong+wholebooks+mixcontext DONE✅ / OpenCodeReasoning扫描重跑(py310)✅ / D2 wholebooks转换bug修复✅ / prolong streaming安装+v2转换启动✅ / D1 OMI扫描+过滤完成✅ / D1 AgentTrove扫描+过滤完成✅ / prolong v2 SIGSTOP(step gate恢复)✅
-当前动作:     prolong v2 SIGSTOP'd(50%,58G/115G) · S2 iter~381k step=7.19-7.29s ✅(恢复) · D1分词待启动(step<7.2s) · D2 packing补丁待pretrain审阅
-下一步:       ①S2 step<7.2s稳定后启动D1分词 ②S2 ckpt save窗口(iter382k)恢复prolong ③D2 packing补丁pretrain审阅跟进 ④SFT分词脚本定位 ⑤磁盘监控
-阻塞:         无（prolong v2 已 SIGSTOP 暂停；S2 step 已恢复 <7.4s gate；D1 分词待 step 稳定 <7.2s）
+已完成:       S2 blend切换✅ / S2 OOM方案E✅ / 计划书自审✅ / 黑名单基础+扩展重建✅ / D1源下载8/8✅ / 通用转换器✅ / 8源转换✅ / D1污染检查8/8全量扫描+8/8过滤✅ / CONTAMINATION_CHECK.md D1更新✅ / D1 token估算✅ / SFT分词脚本定位✅ / DECAY_D1D2_PLAN.md更新✅ / D1分词脚本创建+smoke测试通过✅ / D2长文档源下载10/10(268GB)✅ / D2合成检索脚本创建+验证✅ / D2合成检索token估算bug修复+100条验证✅ / D2长文档格式调研✅ / D2长文档转换器创建+3源smoke验证✅ / D2转换启动脚本创建+dry-run✅ / D2 packing逻辑分析+补丁就绪✅ / P2 Llama-3 tokenizer下载验证✅ / D2全5源转换器就绪✅ / D1全8源parquet验证✅ / pretrain D1+D2 review回复✅ / D2合成检索数据生成(passkey/vartrack/aggregate)✅ / D2长文档转换longalign+nextlong+wholebooks+mixcontext DONE✅ / OpenCodeReasoning扫描重跑(py310)✅ / D2 wholebooks转换bug修复✅ / prolong streaming安装+v2转换启动✅ / D1 OMI扫描+过滤完成✅ / D1 AgentTrove扫描+过滤完成✅ / prolong v2 SIGSTOP(step gate恢复)✅ / D1源8/8就绪(parquet_clean 123GB)✅
+当前动作:     S2 iter=380,860 step avg10=7.48s ⚠️(above 7.4s gate, gradual drift) · prolong v2 SIGSTOP'd(50%) · D1分词待启动(step<7.2s) · D2 packing补丁待pretrain审阅
+下一步:       ①ckpt save窗口(iter382k≈12:20)恢复prolong v2 ②step回落<7.2s启动D1分词 ③D2 packing补丁pretrain审阅跟进 ④SFT分词脚本定位 ⑤监控step drift趋势
+阻塞:         无（step above gate 是渐变型内存压力，非 data 线可干预；等自然回落或 ckpt save 窗口）
 ERROR_COUNT:  0
 ```
 
