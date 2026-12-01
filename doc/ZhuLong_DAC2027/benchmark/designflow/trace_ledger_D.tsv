@@ -2187,3 +2187,4 @@ q7yb7	taodu	hfeg0pkn002	341	schematic	case	EDA-Eval-DesignFlow-SnapOriginSkill-0
 1794549309183_d8s4u					case	EDA-Eval-DesignFlow-SchemPwrModStackProduce-001	2026-12-01 20:52	D-force-reclaim from C: C-park r568 out-of-domain schematic construction = D; pyAether dbNewCellView/dbCrtSchPin/dbCrtInst/dbCrtSchWire power-module-power stack
 1795611039794_yv8sx	hairuizh	hfeg0plg52	48	waveform	case	EDA-Eval-DesignFlow-PwlRailNormProduce-001	2026-12-01 21:33	
 1789545562794_3j2vd	wellesc	hfeg0plg17	156	schematic_netlist	case	EDA-Eval-DesignFlow-TraceNetInstPathToleranceProduce-001	2026-12-01 22:05	
+1787821402941_1qva5					case	EDA-Eval-DesignFlow-ConclusionParseTrailStripProduce-001	2026-12-01 22:45	
