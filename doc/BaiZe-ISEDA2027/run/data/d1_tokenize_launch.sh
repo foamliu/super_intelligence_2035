@@ -104,7 +104,12 @@ total_success=0; total_fail=0
 for entry in "${SOURCES[@]}"; do
     src_name="${entry%%:*}"; prefix="${entry##*:}"
     [[ -n "$SOURCE_FILTER" && "$src_name" != "$SOURCE_FILTER" ]] && continue
-    tokenize_source "$src_name" "$prefix" && ((total_success++)) || { ((total_fail++)); echo "⚠️ $src_name 失败/暂停"; }
+    if tokenize_source "$src_name" "$prefix"; then
+        total_success=$((total_success + 1))
+    else
+        total_fail=$((total_fail + 1))
+        echo "⚠️ $src_name 失败/暂停"
+    fi
 done
 
 echo "========================================"
