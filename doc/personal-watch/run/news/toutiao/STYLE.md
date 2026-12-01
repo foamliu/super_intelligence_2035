@@ -6,6 +6,13 @@
 > 📌 索引：**§A.48 = 2026-11-24 13:0x（第 346 轮 · 插图必须先点 `.syl-toolbar-tool.image` / `input[type=file]` 有 2 个会上传 2 份 / `ttcore-remove-blot` 删多余图 / `.pgc-img` 与 `.pgc-img-wrapper` 并存 / Python 里没有 `t.indexOf`）**
 > 📌 索引：**§A.57 = 2026-12-01 15:0x（第 383 轮 · **`like2.py` 的 `PUBTID` 须传公开页标签 id（`pubtab.txt`）、不是文章 id，否则 `no target` / 官方信息图（价格对比条形图）无水印可直接作配图、比例 1.78 适配单图封面**）**
 > 📌 索引：**§A.56 = 2026-11-29 15:1x（第 371 轮 · **论文图用 pdftoppm 的 -x/-y/-W/-H 在 400dpi 下裁切 / Figure 1 含有害提问文本要避开、改用 Figure 2 架构图 / 0 评论新帖引流 0→1 一次成功**）**
+> 📌 索引：**§A.58 = 2026-12-01 18:0x（第 384 轮 · **量子位正文图多 640px 宽、优先官方信息图 / 「无封面」须真实鼠标点击 / IT之家 RSS 下午不更新改取 qbitai 首页**）**
+
+## §A.58 第 384 轮实测（2026-12-01 18:0x · 3 条 · **量子位图 640px + 无封面真实点击 + RSS 下午不更新**）
+
+1. 🖼 **量子位正文图普遍 640px 宽**：优先选官方信息图/对比图（本轮 ERNIE Unlimited-SVG 的「原图 → SVG 重绘 → 代码」官方演示图，`read` 目视无水印/二维码/域名文本）。640×302 低于单图封面高度阈值 462 ⇒ 先切「无封面」，内文图照常展示（渲染 676×319、`broken:0 complete:true`）。
+2. 🖱 **切「无封面」必须真实鼠标点击**：`element.click()` / `dispatchEvent(MouseEvent)` 不改变 React 状态（`.article-cover` 仍显示「编辑替换」）。正解 = 对含「无封面」文本的 `span` 先 `scrollIntoView({block:'center'})`，取最新 `getBoundingClientRect()`，再用 `Input.dispatchMouseEvent` 做 mouseMoved/Pressed/Released；成功判据 = `.article-cover` 内不再出现「编辑替换」。
+3. 🔍 **IT之家 RSS 下午可能停在上午**（本轮公开 feed 顶到 09:51）⇒ 下午新增改从 `https://www.qbitai.com/` 首页取 `<a href=".../2026/12/<id>.html">`（正文页可直接解析标题/时间/正文/图），别把「RSS 没更新」当成「下午无新闻」。
 ## §A.57 第 383 轮实测（2026-12-01 15:0x · 2 条 · **自赞传参是标签 id / 官方信息图可作配图**）
 
 1. ✅ **`like2.py` 的 `PUBTID` 要传「公开页标签 id」而不是文章 id**：`like2.py` 里 `TID=os.environ['PUBTID']` 直接当 CDP 标签用。传文章 id（如 `7714227592987017747`）会报 `no target <id>`；正确传法 = `PUBTID=$(cat /tmp/r383/pubtab.txt)`（`verify.py` 末尾已把公开页标签 id 写入 `pubtab.txt`）。
