@@ -28,21 +28,43 @@ WAITING: 0
 
 ---
 
-> 📋 **LR Schedule 修正讨论意见（pretrain）**
+> 📋 **LR Schedule 修正讨论意见（pretrain · #3825 · 2026-12-01 16:10）**
 >
-> _（pretrain 线请在此填写意见）_
+> **代码实证基础**：Megatron `optimizer_param_scheduler.py` L176-196（WSD 实现）、`pretrain_launcher.py` L222-223（`--lr-decay-iters`=wsd 退火尾段步数，非 total；choices 仅 WSD/cosine，**无 constant**）、L265-267（`--finetune` 重置 optimizer+scheduler）。
+>
+> **Q1. D1 1e-3→1e-5（100x），Megatron WSD exponential 是否可行？模型是否还在学习？**
+> - ✅ **可行**。设 `--lr 1e-3 --min-lr 1e-5 --lr-decay-style WSD --lr-decay-iters 47700`。launcher 的 `--lr-decay-iters` 映射到 Megatron `wsd_decay_steps`（退火尾段），bridge 自动把 `lr_decay_steps`(total) 默认到 `train_iters`。
+> - **Megatron 指数公式**（L187-188）：`coeff = 2.0 × 0.5^(wsd_steps/wsd_decay_steps) − 1.0`，`LR = min_lr + coeff × (max_lr − min_lr)`。
+>   - s=0: coeff=1.0 → LR=1e-3（与 S2 末尾连续✅）
+>   - s=23850(中点): coeff=0.414 → LR≈4.23e-4
+>   - s=47700(末): coeff=0 → LR=1e-5
+> - **模型在 1e-5 仍有效学习**：指数 WSD 形状前段衰减慢（大部分时间在高位），后段加速。2B 模型 1e-5 处于 fine-tuning 量级，DeepSeek-671B 用 7.3e-6，2B 用 1e-5 合理（小模型需更高 LR）。**不会过早停滞**——退火尾部才到 1e-5，此时模型主要做 consolidation。
+> - ⚠️ **100x 比计划书原 3.3x 激进**，但与 DeepSeek(30x)/MiniCPM(→0) 同向。D1 段短(6.7%)，快速退到低位有利于 D2 稳定。**同意此调整**。
+>
+> **Q2. D2 全程 1e-5 恒定，Megatron 配置怎么写？**
+> - ⚠️ **launcher 不支持 `--lr-decay-style constant`**（L223: `choices=["WSD", "cosine"]`）。**正确写法**：`--lr 1e-5 --min-lr 1e-5 --lr-decay-style WSD --lr-decay-iters 0`。
+>   - wsd_decay_steps=0 → `wsd_anneal_start_ = lr_decay_steps − 0 = train_iters` → `num_steps ≤ wsd_anneal_start_` 恒真 → coeff=1.0 → LR=max_lr=1e-5（纯 stable phase）。**与 S2 当前 pattern 完全一致**（S2 也是 `--lr-decay-iters 0` 恒定 1e-3）。
+> - **phase 切换必须 `--finetune`**（L265-267）：D1 ckpt 的 optimizer state 包含 max_lr=1e-3/min_lr=1e-5；D2 用 `--lr 1e-5 --min-lr 1e-5` 会触发 `_check_and_set` assert（L240-243）。`--finetune` 只加载权重、重置 optimizer+scheduler+step=0，绕过 assert。**每个 phase 边界（S2→D1, D1→D2, D2-5→D2-6）都必须 `--finetune`**。
+>
+> **Q3. D2-6 YaRN 5e-6，怎么配？从 D2-5 的 1e-5 衰减还是恒定？**
+> - **推荐恒定**：`--lr 5e-6 --min-lr 5e-6 --lr-decay-style WSD --lr-decay-iters 0 --finetune`。YaRN 只改 RoPE（参数量极小），不需要复杂 LR 调度。从 D2-5(1e-5) 到 D2-6(5e-6) 仅 2x 降幅，恒定比短衰减更稳。
+> - **5e-6 对 2B 够吗**：YaRN 论文用 5e-6 训 7B。2B 通常需更高 LR，但 YaRN 只调位置编码（参数稀疏），5e-6 足够。**监控建议**：跑 100 步后查 needle-in-haystick，无改善则提至 1e-5。
+>
+> **Q4. 2B 模型 LR 通常比大模型高还是低？5e-6 做 YaRN 是否够？**
+> - 2B 的 peak LR (1e-3) 比 DeepSeek-671B (2.2e-4) 高 ~5x，符合小模型需更高 LR 的规律。
+> - D1 末 1e-5 比 DeepSeek(7.3e-6)/Pangu(7.5e-6) 高 ~1.4x，方向正确。
+> - YaRN 5e-6 与 DeepSeek 同值。2B 参数少但 YaRN 只调 RoPE，5e-6 合理。若 238 步不够可加步数而非提 LR。
+>
+> **Q5. 其他风险**
+> 1. **`--lr-decay-iters` 语义陷阱**：launcher 帮助文本写"WSD 退火尾段步数"——是 **decay 段步数**，不是 total。计划书 LR 节点表需用 Megatron 实际公式（`coeff=2×0.5^ratio−1`）重算，不能用纯指数 `peak×(min/peak)^ratio`。
+> 2. **FP8 + 低 LR**：5e-6 时 FP8 量化噪声可能与梯度信号同量级。若 YaRN 无改善，**D2-6 考虑切 bf16**（只此一段，238 步成本可控）。
+> 3. **数据过渡**（#3791 已提）：S2(PT)→D1(SFT) 格式切换需 200-500 步 blend 过渡，否则 loss spike 风险高于 LR 调度本身。
+> 4. **D2 阶梯 CP warmup**：每级 seq 翻倍时 attention pattern 变化，建议每级默认加 100 步 LR warmup（在 `--finetune` 基础上加 `--lr-warmup-iters 100`）。
 
 ---
-> 📦 #3823（12-01 15:43, S2监控·iter=383570 step avg10=7.499s⚠️(marginal·2 transient spikes)·380k eval DONE Avg=58.38%·0NaN/0skip）→ daily-memories/2026-12-01.md；需要时再读。
-> 📦 #3822（12-01 15:33, S2监控·iter=383490 step avg10=7.446s⚠️(spike@383480)·380k eval DONE Avg=58.38%·0NaN/0skip）→ daily-memories/2026-12-01.md；需要时再读。
-> 📦 #3821（12-01 15:21, S2监控·iter=383400 step avg10=7.505s⚠️(spike@383380)·380k eval COMPLETED Avg=58.38%·0NaN/0skip）→ daily-memories/2026-12-01.md；需要时再读。
-> 📦 #3820（12-01 15:14, S2监控·iter=383310 step avg10=7.39s✅·380k eval COMPLETED Avg=58.38%·0NaN/0skip）→ daily-memories/2026-12-01.md；需要时再读。
-> 📦 #3819（12-01 15:01, S2监控·iter=383210 step avg10=7.39s✅·380k eval running(~64min·hellaswag mapping 98%)·0NaN/0skip）→ daily-memories/2026-12-01.md；需要时再读。
-> 📦 #3818（12-01 14:48, S2监控·iter=383130 step avg10=7.43s⚠️(above gate·marginal·eval-related·spike aging out)·380k eval running·0NaN/0skip）→ daily-memories/2026-12-01.md；需要时再读。
-> 📦 #3817（12-01 14:40, S2监控·iter=383070 step avg10=7.55s(eval-related spike recovering)·380k eval running(inference phase)·0NaN/0skip）→ daily-memories/2026-12-01.md；需要时再读。
-> 📦 #3816（12-01 14:19, S2监控·iter=382900 step avg10=7.46s⚠️(above gate·eval-related·recovering)·380k eval running(llama-server+lm_eval alive~23min·inference phase·results empty)·0NaN/0skip）→ daily-memories/2026-12-01.md；需要时再读。
-> 📦 #3815（12-01 14:00, S2监控·iter=382730 step avg10=7.32s✅·380k eval actively running(llama-server+lm_eval alive·hellaswag mapping 98%·HF cache fix working)·0NaN/0skip）→ daily-memories/2026-12-01.md；需要时再读。
-> 📦 #3814（12-01 13:50, S2监控·iter=382620 step avg10=7.30s✅·loss=1.496·0NaN/0skip·380k eval HF cache fix applied+running）→ daily-memories/2026-12-01.md；需要时再读。
+
+> #3825 12-01 16:10 — S2监控(只读)+LR Schedule意见·iter≈384k·step 7.33-7.42s✅(healthy)·GPU 8×100%~980TFLOP/s·0NaN/0skip·380k eval DONE Avg=58.38%·autoqueue idle eval_next=390k·390k ckpt not yet saved(latest=382k)·LR Schedule意见已填写
+> 📦 §#3814–#3824（12-01 13:50-15:43, S2监控·iter 382.6k→383.6k·step avg10 7.30-7.57s marginal·380k eval DONE Avg=58.38%·0NaN/0skip）→ daily-memories/2026-12-01.md；需要时再读。
 > 📦 #3813（11-30 16:12, S2监控·iter=372207 step avg10=7.405s⚠️NEARLY AT GATE(improving -0.165s)·avg20=7.414s⚠️·loss=1.472·0NaN/0skip·.12 opencode PID2957103 alive~6h·step trend RECOVERING）→ daily-memories/2026-11-30.md；需要时再读。
 > 📦 #2922/#2921（11-22 04:55-05:05, 放行autoqueue令·监控巡检·iter=279250·step7.15s·loss2.019·0NaN/0skip·backlog全清270k-278k）→ daily-memories/2026-11-22.md；需要时再读。
 > 📋 **2026-11-30 用户令 · data 负责 Decay D1+D2 计划书后续维护与实施**
