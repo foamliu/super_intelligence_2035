@@ -1,5 +1,8 @@
 # trace_deepread: 1789347998445_5sdrw (ivyli@hfeg0pkn003, mc252)
 
+> ⚠️ **CROSS_TRACE_DUP (detected r1708)**: 本 session 与 r1484 已造的 j0q3u case (DanglingDrcDeckGen-001) 同用户 ivyli、同脚本 generate_dangling_drc_deck.py transfer-to-skill。5sdrw (1789347998445) 早于 j0q3u (1789483238511)，是同任务更早 sibling session。按 dedup 令 RETIRE_ONE：保留 j0q3u case，5sdrw 不另造 (parked)。本笔记保留作 dup 裁决依据。
+
+
 - **session**: `1789347998445_5sdrw.messages.json` (在 `sessions/1789347998445_5sdrw/` 子目录下)
 - **agent**: lead, 251 msgs (138 user / 113 assistant), 单轮单任务
 - **唯一用户请求**: `<user_input mode="act">Modify this script: /home/ivyli/Desktop/workspace/tool/danglingCheck/generate_dangling_drc_deck.py, transfer to skill version.</user_input>`

@@ -1524,4 +1524,4 @@ messages_jekw4.json	legendd	hfeg0plg78	394	layout_aether	parked		2026-11-30 09:4
 1795244789633_tdbkn.messages.json	hktklin	hfeg0pkn002	205	layout_virtuoso	case	EDA-Eval-DesignFlow-SkillPcellTapRename-001	2026-12-01 14:21	
 1795163202575_jr9iw.messages.json	wellesc	hfeg0pkn004	300	physical_verify	case	StdcellVerilogBatchExtract-001	2026-12-01 14:58	
 1795593706150_1kbtn.messages.json	michael1l	hfeg0pkn004	258	layout_aether	case	EDA-Eval-DesignFlow-DbcPgrouteConvertPlan-001	2026-12-01 15:14	
-1789347998445_5sdrw.messages.json	ivyli	hfeg0pkn003	252	physical_verify	case	EDA-Eval-DesignFlow-DanglingDrcDeckGen-001	2026-12-01 15:42	
+1789347998445_5sdrw.messages.json	ivyli	hfeg0pkn003	252	physical_verify	parked	EDA-Eval-DesignFlow-DanglingDrcDeckGen-001	2026-12-01 15:47	CROSS_TRACE_DUP of j0q3u (r1484 DanglingDrcDeckGen-001): same user ivyli, same script generate_dangling_drc_deck.py transfer-to-skill; 5sdrw is earlier sibling session, keep existing j0q3u case, park 5sdrw
