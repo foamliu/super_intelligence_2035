@@ -1,19 +1,19 @@
 WAITING: 0
 
-## 进度快照（#3862 · 2026-12-01 22:55）
+## 进度快照（#3863 · 2026-12-01 23:08）
 
-**S2 训练健康**：✅ MONITORING (step avg10=7.417s marginally above gate BUT improving; last-5-steps avg=7.293s WELL BELOW GATE; harness docker 8→1 container; excl-1-spike avg9=7.394s ≈ at gate; 5/10 below gate; load 27.26↓; 0NaN/0skip; loss~1.505 stable)
-- iter=387050/700000 (55.3%) | latest ckpt=iter_0386000 (saved 20:44) | next=388k (ETA ~00:50 Dec 2, ~950 steps × ~7.3s ≈ 1.9h)
-- step avg10=7417ms (last 10: 7544/7468/7479/7484/7732/7368/7371/7200/7343/7184ms; range 7184-7732ms; 1 spike>7600ms (7732ms@387000 residual harness docker I/O); **last-5-steps avg=7293ms=7.293s WELL BELOW GATE**; excl-1-spike avg9=7394ms≈7.394s; 5/10 below gate; trend: CLEARLY IMPROVING — last 5 steps all <7.4s) | loss avg10≈1.505 (stable 1.494-1.518) | 0NaN/0skip ✅ (37050+ clean since S2 start)
-- GPU .29: 8/8 94-100% util ~74GB/81GB 55-62°C ✅ | GPU .12: 8/8 97-100% util ~74GB/81GB 50-65°C ✅ | LR=1e-3 (S2 stable) | grad norm 0.076-0.261 (last 10; 0.261@386930 single-step spike w/o loss spike; loss-scale=1.0)
-- 系统内存 .29: 876G used/971G avail | swap 7/7G full but si/so=0 | load 27.26 26.36 32.53 (1-min≈5-min < 15-min↓) | CPU 89-92% idle | docker: 1 container (sweb.eval.sphinx-doc__sphinx-7590, up 28min)
-- 系统内存 .12: 914G used/913G avail | swap 1/7G used (6G free) | load 29.05 28.34 27.19
-- **Step time 趋势**：avg10=7.417s 从 #3861 的 7.400s 微升 +17ms（因 386950 的 8722ms spike 在上轮心跳后才出现），但**最近 5 步全部 <7.4s（avg=7.293s）**，趋势明确改善。harness docker 从 8→1 容器，I/O 争用基本消除。pretrain 只读监控（11-28 例外令：不重启、不启停）。last-5 avg=7.293s 表明 gate 以下运行已恢复。
+**S2 训练健庽**：✅ MONITORING (⚠️ step avg10=7.544s ABOVE 7.4s gate — cause: 7 harness docker containers back on .29 (SWE-bench eval just started), NOT pretrain eval; autoqueue IDLE; 0NaN/0skip; loss~1.500 stable; training NOT crashed, iter advancing normally; pretrain read-only per 11-28 exception)
+- iter=387150/700000 (55.3%) | latest ckpt=iter_0386000 (saved 20:44) | next=388k (ETA ~00:55 Dec 2, ~850 steps × ~7.5s ≈ 1.8h)
+- step avg10=7544ms (last 10: 7258/7525/7508/7658/8060/7442/7291/7243/7560/7901ms; range 7243-8060ms; 2 spikes>7.6s (8060ms@387100, 7901ms@387150); last-5 avg=7487ms=7.487s ALSO above gate) | loss avg10≈1.500 (stable 1.489-1.516) | 0NaN/0skip ✅ (37150+ clean since S2 start)
+- GPU .29: 8/8 100% util ~74GB/81GB 56-64°C ✅ | GPU .12: 8/8 mixed(52-100%) util ~74GB/81GB 54-64°C ✅ | LR=1e-3 (S2 stable) | grad norm 0.075-0.098 (last 10; loss-scale=1.0)
+- 系统内存 .29: 879G used/968G avail | swap 7/7G full si/so=0 | load 34.77/32.65/32.95 | docker: **7 containers** (sweb.eval.django__django-* harness SWE-bench eval, all Up <1min — JUST STARTED, same pattern as #3860-3861)
+- 系统内存 .12: 916G used/910G avail | swap 1/7G used (6G free) | load 27.51/28.03/27.51
+- **⚠️ Step time 趋势**：avg10=7.544s 从 #3862 的 7.417s 上升 +127ms。**根因明确**：harness docker 容器从 1→7（SWE-bench eval 刚启动），NFS I/O 争用重现。autoqueue IDLE（无 pretrain eval 运行），非 pretrain 侧原因。pretrain 只读监控（11-28 例外令：不重启、不启停）。harness 容器为短生命周期（单实例评测），预期容器退出后 step time 回落。若持续 >7.4s 记 `⚠️ 待运维处理`。
 
 **L1 评测**：380k DONE ✅ harness_avg=58.38% (arc_c=36/arc_e=60/boolq=67/hellaswag=53/obqa=37/piqa=77/sciq=80/wgr=57)
 - 报告 report_pretrain_llamacpp_scaling_zh.html 已刷新 (Dec 1 15:24, 62/62 ckpts)
-- autoqueue PID=1952828 alive, idle (no llama-server running; polling every 300s)
-- **eval_next=390k** (ETA ~05:00 Dec 2, ~2950 steps × ~7.3s ≈ 6h from now)
+- autoqueue PID=1952828 alive, idle (no llama-server running; polling every 300s; last poll 23:08:00)
+- **eval_next=390k** (ETA ~05:05 Dec 2, ~2850 steps × ~7.5s ≈ 5.9h from now)
 
 **待决策（非阻塞）**：
 - LR Schedule 修正讨论：pretrain 已答复 (#3825)，等用户拍板
@@ -22,9 +22,8 @@ WAITING: 0
 
 **Research 日报 12-01**：已审阅更新版(21:11, #3837)，pretrain 建议均非当前 S2 阶段可执行项（架构选型 PKM/MoE 已固定、MG-Verilog 属 post-train、词表 n-gram 不可改），记录备查。
 
-**当前动作**：只读监控巡检（S2 训练推进正常 iter=387050；step avg10=7.417s 微超 gate 但 last-5-steps avg=7.293s 明确 below gate（harness docker 8→1 I/O 基本消除）；0NaN/0skip；loss~1.505 稳定；双机 GPU 8×94-100%；.29 内存 971G avail si/so=0 · .12 内存 913G avail swap 1/7G；autoqueue idle eval_next=390k；pretrain 不干预，持续监控）
-**下一步**：388k ckpt 落盘(~00:50 Dec 2)→继续监控；390k ckpt 落盘(~05:00 Dec 2)→autoqueue 自动评 L1；预期 avg10 持续 below gate（last-5 已 7.293s）
-
+**当前动作**：只读监控巡检（S2 训练推进正常 iter=387150；⚠️ step avg10=7.544s 超 gate — 根因=7 harness docker 容器 SWE-bench eval 刚启动致 NFS I/O 争用（非 pretrain eval，autoqueue idle）；0NaN/0skip；loss~1.500 稳定；双机 GPU 8×100%/mixed；.29 内存 968G avail si/so=0 · .12 内存 910G avail swap 1/7G；autoqueue idle eval_next=390k；pretrain 不干预，持续监控）
+**下一步**：388k ckpt 落盘(~00:55 Dec 2)→继续监控；390k ckpt 落盘(~05:05 Dec 2)→autoqueue 自动评 L1；观察 harness docker 容器退出后 step time 是否回落至 <7.4s
 ---
 >
 > 用户指出当前 Decay 计划书 D1 LR 衰减幅度（1e-3 → 3e-4，仅 3.3x）远低于业界 WSD decay 惯例，D2 LR（3e-4 → 1e-4）也远高于业界长上下文阶段。经 web search 查证：
