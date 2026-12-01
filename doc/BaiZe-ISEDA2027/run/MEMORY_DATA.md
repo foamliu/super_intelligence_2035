@@ -2,30 +2,29 @@
 
 WAITING: 0
 
-> 🔧 **心跳 · 2026-12-02 (R1314) — iter=389,670/700k(55.7%) · latest ckpt=iter_388000(saved~00:54) · next ckpt=iter_390000(ETA~05:03) · GPU 8/8 @96-100%(.29) ✅ · step avg10=**7.53s**↓（omi_watcher@04:21 avg10=7530ms, trending DOWN from peak 7781ms@04:15; last 5 entries: 7444/7736/7402/7391/7363ms, approaching 7300ms CONT gate → OMI may auto-resume soon）· **🟢🟢 vmstat si/so=0 zero swap I/O both nodes** · D1 分词 5/8 done + OMI SIGSTOP'd ~14.4h(29%, .bin=18GB frozen since Dec1 22:20, last log 12.2M docs/4.43B tok) · ✅ALL watchers alive(s2_mem/cache_drop_12/omi_step/d1_autostart/done_markers×3) · ✅S2 OOM 方案E完全验证(39.6K+步0 OOM) · ✅D2 longdoc+synthetic retrieval on disk · AnonPages .29=873G/.12=875G stable · MemAvail .29=1012G/.12=956G · Cached .29=914G/.12=637G · ✅D1 blend TSV 7/9 回填 · ⚠️harness sglang servers running on .12(MiniCPM5-1B/2B, etime 63d) · /nas_train 88%(26T) / /nas_user 67%(38T) / /nas_env 84%(1.7T)
+> 🔧 **心跳 · 2026-12-02 (R1315) — iter≈389,700/700k(55.7%) · latest ckpt=iter_388000(saved~00:54) · next ckpt=iter_390000(ETA~05:03) · GPU 8/8 @100%(.29) ✅ · step avg10=**7.48s**↓（omi_watcher@04:27 avg10=7484ms, declining from peak 7781ms@04:15; last 5: 7523/7491/7484/7478/7426ms, still above 7300ms CONT gate → OMI stays SIGSTOP'd）· **🟢🟢 vmstat si/so=0 zero swap I/O both nodes** · D1 分词 5/8 done + OMI SIGSTOP'd ~14.5h(29%, .bin=19.1GB frozen since Dec1 22:20, last log 12.2M docs/4.43B tok) · ✅ALL watchers alive(s2_mem/cache_drop_12/omi_step/d1_autostart/done_markers×3) · ✅S2 OOM 方案E完全验证(39.7K+步0 OOM) · ✅D2 longdoc+synthetic retrieval on disk · AnonPages .29=872G/.12=876G stable · MemAvail .29=1012G/.12=957G · Cached .29=923G/.12=637G · ✅D1 blend TSV 7/9 回填 · /nas_train 88%(26T) / /nas_user 67%(38T) / /nas_env 84%(1.7T)
 >
-> **本轮巡检结果（SSH 实测 04:25 CST）**：
-> 1. **S2 训练**：iter=**389,670** / 700k (55.7%) · latest ckpt=iter_388000(saved ~00:54, save-interval=2000) · next=iter_390000(ETA~05:03) · 0 OOM / 0 NaN / 0 skip · 39,670+ steps since 350k restart
->    - GPU 8/8 @96-100% (.29) · lr=1e-3 (stable WSD phase) · lm_loss≈1.502-1.520 (stable, normal variance)
->    - **S2 OOM plan 方案E完全验证**：nw=2+no_mmap 持续运行 39,670+ 步 0 OOM ✅ · v8最终更新已写入S2_OOM_MEMORY_PLAN.md
-> 2. **step time（worker log last 5 entries, iter 389630-389670）**：
->    - **trending DOWN**: 7444→7736→7402→7391→7363ms (7.44→7.36s, **declining** from peak)
->    - omi_watcher avg10 04:21=7530ms (was 7781ms@04:15 peak → now declining; still above 7300ms CONT gate → OMI stays SIGSTOP'd, low_count=0)
->    - ⚠️ 7736ms spike at iter 389640 correlates with cache_drop@04:11 (.12); recovered to 7363ms by iter 389670
->    - **if trend continues, avg10 may drop below 7300ms within ~2-3 readings → OMI auto-SIGCONT**
+> **本轮巡检结果（SSH 实测 04:30 CST）**：
+> 1. **S2 训练**：iter≈**389,700** / 700k (55.7%) · latest ckpt=iter_388000(saved ~00:54, save-interval=2000) · next=iter_390000(ETA~05:03) · 0 OOM / 0 NaN / 0 skip · 39,700+ steps since 350k restart
+>    - GPU 8/8 @100% (.29) · lr=1e-3 (stable WSD phase) · lm_loss≈1.502-1.520 (stable, normal variance)
+>    - **S2 OOM plan 方案E完全验证**：nw=2+no_mmap 持续运行 39,700+ 步 0 OOM ✅ · v8最终更新已写入S2_OOM_MEMORY_PLAN.md
+> 2. **step time（omi_step_watcher log, 04:27 latest）**：
+>    - **declining from peak**: avg10 peaked 7781ms@04:15 → 7484ms@04:27 (last 5: 7523/7491/7484/7478/7426ms)
+>    - Still above 7300ms CONT gate → OMI stays SIGSTOP'd, low_count=0
+>    - Trend suggests avg10 may reach 7300ms within ~15-30 min if decline continues
 >    - **🟢🟢 vmstat si/so=0 both nodes**：zero swap I/O ✅
-> 3. **内存（live /proc/meminfo 04:25）**：
->    - **.29**：AnonPages=**873GB**（stable）· MemAvail=**1012GB** · Cached=**914GB** · SwapFree=0(残留,si/so=0) · si=**0** ✅
->    - **.12**：AnonPages=**875GB**（stable）· MemAvail=**956GB** · Cached=**637GB** · SwapFree=7.0GB/8GB · si/so=**0** ✅
+> 3. **内存（live /proc/meminfo 04:30）**：
+>    - **.29**：AnonPages=**872GB**（stable）· MemAvail=**1012GB** · Cached=**923GB** · SwapFree=0(残留,si/so=0) · si=**0** ✅
+>    - **.12**：AnonPages=**876GB**（stable）· MemAvail=**957GB** · Cached=**637GB** · SwapFree=7.0GB/8GB · si/so=**0** ✅
 >    - **结论**：训练内存双节点稳定无OOM风险 ✅（headroom >950GB per node）
 > 4. **D1 污染扫描**：✅ **8/8 源全量扫描+过滤完成**（2026-12-01 09:35）— 结果不变
-> 5. **D1 分词**：⏳ **5/8 done + OMI SIGSTOP'd ~14.4h**（OMI 29% done: .bin=18GB frozen since Dec1 22:20, last log 12.2M docs/4.43B tok, etime~14.4h）
+> 5. **D1 分词**：⏳ **5/8 done + OMI SIGSTOP'd ~14.5h**（OMI 29% done: .bin=19.1GB frozen since Dec1 22:20, last log 12.2M docs/4.43B tok, etime~14.5h）
 >    - 完成源(5/8)：AgentInstruct✅(2,866 docs/2.2M tok) · CodeContests✅(13,399 docs/14.4M tok) · Magicoder✅(75,117 docs/40.1M tok) · MetaMathQA✅(393,451 docs/89.0M tok) · NuminaMath-CoT✅(857,094 docs/415.1M tok)
->    - 进行中(1/8)：OpenMathInstruct-2 ⏸️ **SIGSTOP'd**(PID 3571014 state=T, nice=19, etime~14.4h) — omi_step_watcher 在 avg10>7400ms 时 SIGSTOP，<7300ms×2 时 SIGCONT · OMI .bin=18GB (last log: 12.2M docs / 4.43B tok)
+>    - 进行中(1/8)：OpenMathInstruct-2 ⏸️ **SIGSTOP'd**(PID 3571014 state=T, nice=19, etime~14.5h) — omi_step_watcher 在 avg10>7400ms 时 SIGSTOP，<7300ms×2 时 SIGCONT · OMI .bin=19.1GB (last log: 12.2M docs / 4.43B tok)
 >    - 未开始(2/8)：OpenCodeReasoning(80 parquet/8.7GB ready)→AgentTrove(74 parquet/17GB ready) — 输出目录已建但为空
->    - **OMI step watcher**(PID 3311737, .12, etime~6.5h ✅)：CONT=7300ms/STOP=7400ms · 04:21 avg10=7530ms → 维持 SIGSTOP ✅ (low_count=0)
->    - **D1 autostart watcher**(PID 1357868, .12, etime~5.0h ✅)：当 OMI done 且 step<7400ms 时自动启动 OCR→AT
->    - **done_marker watchers**：PID 3128485(OMI) / 3128488(OCR) / 3128493(AT) ✅ alive（etime~39min each）
+>    - **OMI step watcher**(PID 3311737, .12, etime~6.7h ✅)：CONT=7300ms/STOP=7400ms · 04:27 avg10=7484ms → 维持 SIGSTOP ✅ (low_count=0)
+>    - **D1 autostart watcher**(PID 1357868, .12, etime~5.1h ✅)：当 OMI done 且 step<7400ms 时自动启动 OCR→AT
+>    - **done_marker watchers**：PID 3128485(OMI) / 3128488(OCR) / 3128493(AT) ✅ alive（etime~47min each）
 > 6. **D1 blend TSV**：✅ `code/baize-llm/configs/blend_d1_template.tsv` 已回填 7/9 源 actual token counts
 >    - 待回填：OMI(分词中29%) · OCR(未开始) · AT(未开始) — 需分词完才能回填
 >    - ⚠️ **sft2605/agent2609 待 pre-blend**：sft2605(94→16 shards, 重I/O ~30min) / agent2609(13 shards, 轻量) — 需 step<7.4s 后执行
@@ -42,7 +41,7 @@ WAITING: 0
 > 11. **D2 packing 补丁**：run/data/d2_packing.patch 就绪(2405B)，pretrain 已审阅(#3833)，**待 user 拍板**
 > 12. **git**：clean（与 origin/main 同步）· **磁盘**：/nas_train 88%(26T avail) / /nas_user 67%(38T avail) / /nas_env 84%(1.7T avail)
 >
-> **下一步**：① step avg10 trending DOWN 7781→7530ms, approaching 7300ms CONT gate → OMI 可能在下 1-2 次 watcher 检查（~4min/次）自动 SIGCONT 恢复分词 ② OMI 完成后 done_marker → d1_autostart_watcher 自动启动 OCR→AT ③ D1 全 8 源分词完→pre-blend→blend TSV 最终回填→gen_blend --verify ④ D2 packing 补丁待 user 拍板 ⑤ ⚠️ AgentInstruct epoch=910 方案 A 待 user 拍板 ⑥ 不启动新重 I/O 任务 ⑦ 390k ckpt 落盘后 autoqueue 自动评 L1（~05:03）⑧ ⚠️ 观察 cache_drop 是否可拉长间隔或停用（内存已稳定 COW 平台化，cache_drop 可能不必要）
+> **下一步**：① step avg10 declining 7781→7484ms, still above 7300ms CONT gate → OMI 可能在 ~15-30min 后 avg10 降到 7300ms 时自动 SIGCONT 恢复分词 ② OMI 完成后 done_marker → d1_autostart_watcher 自动启动 OCR→AT ③ D1 全 8 源分词完→pre-blend→blend TSV 最终回填→gen_blend --verify ④ D2 packing 补丁待 user 拍板 ⑤ ⚠️ AgentInstruct epoch=910 方案 A 待 user 拍板 ⑥ 不启动新重 I/O 任务 ⑦ 390k ckpt 落盘后 autoqueue 自动评 L1（~05:03）⑧ ⚠️ 观察 cache_drop 是否可拉长间隔或停用（内存已稳定 COW 平台化，cache_drop 可能不必要）
 
 > 📋 **2026-11-30 用户令 · data 负责 Decay D1+D2 计划书后续维护与实施**
 >
