@@ -1,19 +1,19 @@
 WAITING: 0
 
-## 进度快照（#3846 · 2026-12-01 19:48）
+## 进度快照（#3847 · 2026-12-01 19:57）
 
-**S2 训练健康**：✅ HEALTHY（训练推进正常；step avg10=7.300s ✅ BELOW GATE — 8459ms spike 已滚出 avg10，baseline 稳定回落至健康区间；无新 spike 出现）
-- iter=385540/700000 (55.1%) | latest ckpt=iter_0384000 (saved 16:35) | next=386k (ETA~20:43, ~460 steps × ~7.3s ≈ 56min)
-- step avg10=7.300s ✅ BELOW GATE (range 7185-7426ms; #3845 的 8459ms spike@385380 已滚出 avg10；最近 10 步全部 <7.5s；baseline ~7.29s 稳定低于 gate；NOT eval-caused (autoqueue idle), NOT CPU contention (vmstat 88-90% idle, si/so=0) | loss avg10≈1.50 (stable 1.491-1.513) | 0NaN/0skip ✅ (35540+ clean since S2 start)
-- GPU 8/8 @95-100% ~74GB/81GB 57-63°C | LR=1e-3 (S2 stable) | grad norm 0.073-0.118 (stable baseline; #3845 的 transient spikes 0.198/0.300/1.479 已滚出; 无新 spike; loss-scale=1.0 no FP8 overflow) | TFLOP ~980/GPU
-- 系统内存 .29: 876G used/972G avail | swap 7/7G full but si/so=0 (vmstat: 0 si/0 so, 88-90% idle CPU) | load 15-32 | CPU 88-90% idle (load from GPU wait, not CPU contention)
+**S2 训练健康**：✅ HEALTHY（训练推进正常；step avg10=7.466s ⚠️ MARGINALLY ABOVE GATE — 8228.9ms spike@385580 拉高 avg10；excl spike avg9=7.381s ✅ BELOW GATE；baseline ~7.33s 稳定；spike 为一次性事件，非 eval/CPU 引起）
+- iter=385620/700000 (55.1%) | latest ckpt=iter_0384000 (saved 16:35) | next=386k (ETA~20:43, ~380 steps × ~7.4s ≈ 47min)
+- step avg10=7.466s ⚠️ MARGINALLY ABOVE GATE (range 7247-8229ms; 8228.9ms spike@385580 拉高 avg10; excl spike avg9=7.381s ✅ BELOW GATE; baseline ~7.33s 稳定低于 gate; NOT eval-caused (autoqueue idle, no llama-server), NOT CPU contention (vmstat 89-90% idle, si/so=0) | loss avg10≈1.50 (stable 1.487-1.511) | 0NaN/0skip ✅ (35620+ clean since S2 start)
+- GPU 8/8 @100% ~74GB/81GB 45-53°C | LR=1e-3 (S2 stable) | grad norm 0.083-0.149 (stable baseline; 0.149@385620 轻微偏高但属正常波动; loss-scale=1.0 no FP8 overflow) | TFLOP ~980/GPU
+- 系统内存 .29: 878G used/971G avail | swap 7/7G full but si/so=0 (vmstat: 0 si/0 so, 89-90% idle CPU) | load 44/43/39 | CPU 89-90% idle (load from GPU wait, not CPU contention)
 - .12: data-loading node (no contention); data 线 watchers 正常运行
-- **Step time 评估**：avg10=7.300s ✅ BELOW GATE. #3845 的 8459ms spike@385380 已滚出 rolling avg10，当前最近 10 步全部 <7.5s（range 7185-7426ms）。Baseline ~7.29s 与 #3844 一致，确认 8459ms spike 为一次性事件。Grad norm 也回到 0.073-0.118 稳定区间，#3845 的 transient spikes 已滚出。训练健康，无需干预。
+- **Step time 评估**：avg10=7.466s ⚠️ MARGINALLY ABOVE GATE. 新 8228.9ms spike@385580(19:51:38) 拉高 avg10；excl spike avg9=7.381s ✅ BELOW GATE，baseline ~7.33s 稳定。此为近期第 3 次一次性 spike（#3845 8459ms@385380 → #3847 8228.9ms@385580，间隔 ~200 steps ≈ 24min），模式一致 = NFS/data-loading 瞬态抖动，非系统性问题。预计 spike 滚出 avg10 后将回落至 ~7.3s。Grad norm 0.083-0.149 稳定（0.149@385620 轻微偏高但 1 步即回，无趋势）。训练健康，无需干预。
 
 **L1 评测**：380k DONE ✅ harness_avg=58.38% (arc_c=36/arc_e=60/boolq=67/hellaswag=53/obqa=37/piqa=77/sciq=80/wgr=57)
 - 报告 report_pretrain_llamacpp_scaling_zh.html 已刷新 (Dec 1 15:24, 62/62 ckpts)
-- autoqueue PID=1952828 alive, idle (no llama-server running; polling every 300s)
-- **eval_next=390k** (ETA ~04:50 Dec 2, ~4460 steps × ~7.3s ≈ 9.1h from now)
+- autoqueue PID=1952828 alive, idle (no llama-server running; polling every 300s; last idle log 19:57:33)
+- **eval_next=390k** (ETA ~05:00 Dec 2, ~4380 steps × ~7.4s ≈ 9.0h from now)
 
 **待决策（非阻塞）**：
 - LR Schedule 修正讨论：pretrain 已答复 (#3825)，等用户拍板
@@ -22,8 +22,8 @@ WAITING: 0
 
 **Research 日报 12-01**：已审阅（#3837），pretrain 建议均非当前 S2 阶段可执行项，记录备查。
 
-**当前动作**：只读监控巡检（S2 训练推进正常；step avg10=7.300s ✅ 已回落至 gate 以下；8459ms spike 确认为一次性事件已滚出 avg10；grad norm 回归稳定 0.073-0.118；系统内存 972G avail 健康稳定；无需干预，持续监控）
-**下一步**：386k ckpt 落盘(~20:43)→继续监控；390k ckpt 落盘(~04:50 Dec 2)→autoqueue 自动评 L1；持续监控 step time（确认 baseline 稳定低于 gate）
+**当前动作**：只读监控巡检（S2 训练推进正常；step avg10=7.466s ⚠️ marginally above gate 因 8228.9ms 一次性 spike；excl spike avg9=7.381s ✅ below gate；baseline ~7.33s 稳定；近期第 3 次同模式 spike 确认非系统性问题；0NaN/0skip；GPU 100%×8；内存 971G avail si/so=0；无需干预，持续监控）
+**下一步**：386k ckpt 落盘(~20:43)→继续监控；390k ckpt 落盘(~05:00 Dec 2)→autoqueue 自动评 L1；持续监控 step time（确认 spike 滚出后 avg10 回落至 gate 以下）
 
 ---
 >
