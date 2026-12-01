@@ -2,38 +2,39 @@
 
 WAITING: 0
 
-> 🔧 **心跳 · 2026-12-01 (R1250) — iter≈384,040 · latest ckpt=iter_0384000(saved~16:36) · next ckpt=iter_0386000(ETA~20:40) · GPU 100% ✅ · D1 分词 5/8 done + OMI SIGSTOP'd(step avg10~7.42s>7200ms gate) · ✅D1 tokenize SIGCONT watcher(gate=7200ms,PID 3875245) · ✅prolong SIGCONT watcher 384k(PID 1200497,ckpt 384k saved) · ✅autostart watcher(PID 2659756) · ✅s2_mem_monitor(PID 2529386,~68h) · ✅污染扫描8/8 · ✅S2 OOM plan 验收通过(34,040+步0 OOM) · ⚠️prolong v2 SIGSTOP'd(PID 3535493 state=T) · ✅LR schedule修正已采纳 · 内存双节点稳定 · ⚠️step avg10~7.42s(从上轮7.33s小幅上升,NFS波动) **：
+> 🔧 **心跳 · 2026-12-01 (R1251) — iter≈384,190 · latest ckpt=iter_0384000(saved~16:36) · next ckpt=iter_0386000(ETA~20:40) · GPU 100% ✅ · D1 分词 5/8 done + OMI SIGSTOP'd(14.5% done,6.1M/42.1M docs) · ✅D1 tokenize SIGCONT watcher(gate=7200ms,PID 3875245) · ✅autostart watcher(PID 2659756) · ✅s2_mem_monitor(PID 2529386,~69h) · ✅污染扫描8/8 · ✅S2 OOM plan 验收通过(34,190+步0 OOM) · 🔧prolong watcher bug修复(ckpt名iter_00384000→iter_0384000) · SIGCONT'd后立即被SIGSTOP watcher停住(step>7400ms) · ⚠️prolong v2 SIGSTOP'd(PID 3535493 state=T) · ✅LR schedule修正已采纳 · 内存双节点稳定 · ⚠️step avg30~7.40s(在7.4s吞吐线上,NFS波动) **：
 >
-> **本轮巡检结果（SSH 实测 16:41 CST）**：
-> 1. **S2 训练**：iter=**384,040** / 700k (54.9%) · latest ckpt=iter_0384000(saved~16:36) · next ckpt=iter_0386000(ETA~20:40) · 0 OOM / 0 NaN / 0 skip
->    - step avg10=**~7.42s** ⚠️（从上轮 7.33s 小幅上升；SIGCONT watcher 日志 16:40=7418ms，仍 >7200ms gate）
->    - last5 master log Step Time=7.33/7.42/7.37/7.47/7.32s
+> **本轮巡检结果（SSH 实测 17:00 CST）**：
+> 1. **S2 训练**：iter=**384,190** / 700k (54.9%) · latest ckpt=iter_0384000(saved~16:36) · next ckpt=iter_0386000(ETA~20:40) · 0 OOM / 0 NaN / 0 skip
+>    - step avg30=**~7.40s** ⚠️（avg10 在 7338-7471ms 间波动；OMI+prolong 均 SIGSTOP'd，非 data I/O 竞争）
+>    - last5 worker log: 7253/7423/7383/7379/7943ms（偶有 7943ms spike，疑 ckpt save 或 NFS 延迟）
 >    - loss=**1.49-1.52** · lr=1e-3(stable) · grad norm 0.07-0.10 · 0 skip / 0 NaN
->    - **S2 OOM plan 验收已通过**：方案 E (nw=2+no_mmap) 持续运行 34,040+ 步 0 OOM ✅
->    - ⚠️ step avg10 从 7.33s 升至 7.42s（OMI+prolong 均 SIGSTOP'd，非 data I/O 竞争，NFS/训练波动）
-> 2. **内存（live /proc/meminfo 16:41）**：
->    - **.12**：AnonPages=**902GB** · MemAvail=**896GB** · SwapFree=7.0GB/8GB · si/so=0 ✅
->    - **.29**：AnonPages=**869GB** · MemAvail=**1019GB** · SwapFree=384B/8GB(残留) · si/so=0 ✅
+>    - **S2 OOM plan 验收已通过**：方案 E (nw=2+no_mmap) 持续运行 34,190+ 步 0 OOM ✅
+> 2. **内存（live /proc/meminfo 17:00）**：
+>    - **.12**：AnonPages=**902GB** · MemAvail=**891GB** · Cached=634GB · SwapFree=7.0GB/8GB · si/so=0 ✅
+>    - **.29**：AnonPages=**869GB** · MemAvail=**1019GB** · Cached=794GB · SwapFree=384B/8GB(残留) · si/so=0 ✅
 >    - 两机内存稳定，无 OOM 风险
 > 3. **D1 污染扫描**：✅ **8/8 源全量扫描+过滤完成**（2026-12-01 09:35）
-> 4. **D1 分词**：⏳ **5/8 done + OMI SIGSTOP'd**（.bin=**15GB**, unchanged since 16:00）
->    - 完成源(6/8有.bin)：AgentInstruct✅ · CodeContests✅ · Magicoder✅ · MetaMathQA✅ · NuminaMath-CoT✅ · OpenMathInstruct-2⏸️(15GB,SIGSTOP'd)
+> 4. **D1 分词**：⏳ **5/8 done + OMI SIGSTOP'd**（OMI **14.5% done**: 6.1M/42.1M docs, .bin=15GB, ETA~8h 纯计算）
+>    - 完成源(5/8)：AgentInstruct✅ · CodeContests✅ · Magicoder✅ · MetaMathQA✅ · NuminaMath-CoT✅
+>    - 进行中(1/8)：OpenMathInstruct-2⏸️(15GB,SIGSTOP'd,6.1M/42.1M=**14.5%**,非上轮误报的95%)
 >    - 未开始(2/8)：OpenCodeReasoning(80 parquet)→AgentTrove(74 parquet)
->    - ⏸️ **OpenMathInstruct-2 SIGSTOP'd**（PID 3571014 state=T, .bin=15GB, RSS~2GB）
->    - **原因**：step avg10 ~7.42s > 7200ms gate → SIGCONT watcher 不恢复（正确行为）
+>    - ⏸️ **OMI SIGSTOP'd**（PID 3571014 state=T, .bin=15GB, RSS~2GB）
+>    - **原因**：step avg10 ~7460ms > 7200ms gate → SIGCONT watcher 不恢复（正确行为）
 >    - **D1 autostart watcher**（PID 2659756, gate=7350ms）：运行中 ✅（每5min检查，报D1 tokenize already running）
->    - **D1 tokenize SIGCONT watcher**（PID 3875245, gate=7200ms）：运行中 ✅（step=7418ms, 距 gate 218ms）
-> 5. **prolong v2**：SIGSTOP'd（PID 3535493, .12, state=T）· ✅ SIGCONT watcher（PID 1200497）等 ckpt iter_00384000
->    - **ckpt 384k 已保存**（ls 确认 iter_0384000 存在）→ watcher 应在下次轮询时检测到并 SIGCONT
->    - watcher 日志仅显示启动行(13:24:49)，可能轮询间隔较长
-> 6. **监控脚本**：/tmp/s2_mem_monitor.sh PID 2529386 持续运行（elapsed ~68h）✅
+>    - **D1 tokenize SIGCONT watcher**（PID 3875245, gate=7200ms）：运行中 ✅（step~7460ms, 距 gate 260ms）
+> 5. **prolong v2**：SIGSTOP'd（PID 3535493, .12, state=T）
+>    - **🔧 本轮修复 watcher bug**：旧 watcher 查找 `iter_00384000`（多一个0），实际 ckpt 目录名是 `iter_0384000` → watcher 永远找不到 → 手动 SIGCONT
+>    - SIGCONT 后 prolong v2 恢复运行(R)，但 step avg10 立即升至 7471ms > 7400ms gate → **prolong SIGSTOP watcher**(PID 3578038) 2 次连续超标后自动 SIGSTOP → prolong v2 回到 T 状态
+>    - **结论**：prolong v2 I/O 与训练竞争太强，即使 `nice -n 19 ionice -c 3` 仍导致 step 超 7.4s；需等 step 持续低于 7.4s 的窗口才能恢复
+> 6. **监控脚本**：/tmp/s2_mem_monitor.sh PID 2529386 持续运行（elapsed ~69h）✅
 > 7. **LR Schedule 修正**：✅ **已采纳 ops 建议并更新 DECAY_D1D2_PLAN.md**
 >    - D1: 1e-3 → **1e-5**（100x decay）· D2: **1e-5 恒定** · D2-6 YaRN: **5e-6 恒定**
 >    - pretrain MEMORY 已有 review（同意 LR 设计），data 已回复接受
 > 8. **D2 packing 补丁**：run/data/d2_packing.patch 就绪，**待 pretrain 审阅**（pretrain MEMORY 暂无回应）
 > 9. **git**：up-to-date · **磁盘**：/nas_train 88%(26T avail) / /nas_user 67%(38T avail)
 >
-> **下一步**：① prolong SIGCONT watcher 检测 ckpt 384k → 自动恢复 prolong v2（下次巡检确认是否已恢复） ② D1 tokenize SIGCONT watcher 监控 step<7200ms 自动恢复 OMI（当前7418ms,跚gate 218ms，趋势需关注） ③ D1 全 8 源分词完→pre-blend→blend TSV→gen_blend --verify ④ D2 packing 补丁 pretrain 审阅跟进 ⑤ 关注 step avg10 趋势（从7.33s升至7.42s，若持续>7.4s需关注是否NFS压力增大）
+> **下一步**：① D1 tokenize SIGCONT watcher 监控 step<7200ms 自动恢复 OMI（当前~7460ms，需 NFS 波动下降） ② prolong v2 需等 step 持续<7.4s 才能恢复（可考虑设新 watcher 监控 step<7300ms 自动 SIGCONT+自动 SIGSTOP>7400ms） ③ D1 全 8 源分词完→pre-blend→blend TSV→gen_blend --verify ④ D2 packing 补丁 pretrain 审阅跟进 ⑤ ⚠️ step avg30=7.40s 正好在吞吐线上，若持续>7.4s 需排查 NFS 压力（非 data I/O 竞争，因 OMI+prolong 均 SIGSTOP'd）
 
 > 📋 **2026-11-30 用户令 · data 负责 Decay D1+D2 计划书后续维护与实施**
 >
@@ -238,8 +239,8 @@ WAITING: 0
 ```
 PHASE:        D1+D2 数据准备实施
 已完成:       S2 blend切换✅ / S2 OOM方案E✅ / 计划书自审✅ / 黑名单基础+扩展重建✅ / D1源下载8/8✅ / 通用转换器✅ / 8源转换✅ / D1污染检查8/8全量扫描+8/8过滤✅ / CONTAMINATION_CHECK.md D1更新✅ / D1 token估算✅ / SFT分词脚本定位✅ / DECAY_D1D2_PLAN.md更新✅ / D1分词脚本创建+smoke+dry-run通过✅ / D2长文档源下载10/10(268GB)✅ / D2合成检索脚本创建+验证✅ / D2合成检索token估算bug修复+100条验证✅ / D2长文档格式调研✅ / D2长文档转换器创建+3源smoke验证✅ / D2转换启动脚本创建+dry-run✅ / D2 packing逻辑分析+补丁就绪✅ / P2 Llama-3 tokenizer下载验证✅ / D2全5源转换器就绪✅ / D1全8源parquet验证✅ / pretrain D1+D2 review回复✅ / D2合成检索数据生成(passkey/vartrack/aggregate)✅ / D2长文档转换longalign+nextlong+wholebooks+mixcontext DONE✅ / OpenCodeReasoning扫描重跑(py310)✅ / D2 wholebooks转换bug修复✅ / prolong streaming安装+v2转换启动✅ / D1 OMI扫描+过滤完成✅ / D1 AgentTrove扫描+过滤完成✅ / D1源8/8就绪(parquet_clean ~38GB实测)✅ / D1 blend TSV模板创建✅ / D2 manifests验证✅ / prolong v2 SIGSTOP(I/O竞争step 8.57s→恢复7.23s)✅ / cache drop停止(方案E内存稳定不再需要)✅ / SIGCONT watcher 384k已设✅
-当前动作:     S2 iter=383,840 step avg10~7.45s⚠️(borderline,OMI+prolong均SIGSTOP'd非I/O竞争) · D1分词5/8 done OMI SIGSTOP'd(.bin=15.07GB 6.1M docs/2.2B tok ~95%done) · ✅D1 tokenize SIGCONT watcher(gate=7200ms,PID 3875245) · ✅autostart watcher(PID 2659756) · prolong v2 SIGSTOP'd(等384k ETA~16:36,~20min) · ✅LR schedule修正已采纳 · D2 packing补丁待pretrain审阅
-下一步:       ①ckpt 384k(ETA~16:36)SIGCONT恢复prolong v2 ②D1 tokenize SIGCONT watcher 监控step<7200ms自动恢复OMI ③D1全8源分词完→pre-blend→blend TSV→gen_blend --verify ④D2 packing补丁pretrain审阅跟进 ⑤LR schedule修正等pretrain确认 ⑥关注step avg10趋势(若持续>7.4s需排查NFS/其他进程)
+当前动作:     S2 iter=384,190 step avg30~7.40s⚠️(在7.4s吞吐线上,OMI+prolong均SIGSTOP'd非I/O竞争) · D1分词5/8 done OMI SIGSTOP'd(14.5%done 6.1M/42.1M docs,非上轮误报95%) · ✅D1 tokenize SIGCONT watcher(gate=7200ms,PID 3875245) · ✅autostart watcher(PID 2659756) · 🔧prolong watcher bug修复(ckpt名错)→SIGCONT→立即被SIGSTOP watcher停住(step>7400ms) · ✅LR schedule修正已采纳 · D2 packing补丁待pretrain审阅
+下一步:       ①D1 tokenize SIGCONT watcher 监控step<7200ms自动恢复OMI(当前~7460ms) ②prolong v2 需step持续<7.4s才能恢复(考虑设双向watcher) ③D1全8源分词完→pre-blend→blend TSV→gen_blend --verify ④D2 packing补丁pretrain审阅跟进 ⑤⚠️step avg30=7.40s在吞吐线上,持续>7.4s需排查NFS压力
 阻塞:         无
 ERROR_COUNT:  0
 ```
