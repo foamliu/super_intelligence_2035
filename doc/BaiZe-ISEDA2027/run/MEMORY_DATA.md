@@ -2,41 +2,50 @@
 
 WAITING: 0
 
-> 🔧 **心跳 · 2026-12-01 (R1218) — ⚠️ S2 step avg30=7.42s at gate · COW 已平台化 · .29 SwapFree≈0(si/so=0 无活跃换页) · D1 分词待 step<7.2s · prolong v2 待 ckpt 窗口恢复**：
+> 🔧 **心跳 · 2026-12-01 (R1219) — step time 漂移分析完成 · 6.95→7.4s 渐进型(COW 累积) · 无 root 无法 drop_caches 需 ops · prolong v2 待 ckpt 窗口 · D1 分词待 step<7.2s**：
 >
-> **本轮巡检结果（live SSH 实测）**：
-> 1. **S2 训练**：iter≈381,000/700,000 · 0 OOM / 0 NaN / 0 skip · lm_loss=1.50-1.53（稳定）· lr=1.0e-3（stable）
->    - **step time ⚠️**：master 日志 last30 avg=**7.42s**（恰在 7.4s gate）
->    - last10 step time（s）：7.27/7.46/7.29/7.96/7.51/7.81/7.21/7.36/7.80/7.09
->    - baseline ~7.3s + 偶发 spike 7.8-8.0s（COW fault / NFS 方差）→ 去 spike 后 avg≈7.35s
->    - **drift 趋势**：11-28 ~7.0s → 11-30 ~7.3s → 12-01 ~7.4s（渐变型，非骤升）
->    - GPU：.29 8×H100 全部 94-100% util / 73-74GB/81GB VRAM ✅
-> 2. **内存（live /proc/meminfo）**：
->    - **.29**：AnonPages=869GB · MemAvail=1,020GB · Cached=572GB · SwapFree≈0(满) · **si/so=0**（无活跃换页）· Shmem=160GB · swappiness=60 · dmesg **无 OOM** ✅
->    - **.12**：AnonPages=904GB · MemAvail=897GB · Cached=849GB · SwapFree=7GB · si/so=0 · Shmem=15.8GB
->    - vmstat(.29)：89-91% idle / 0% iowait / si-so=0 → **无 I/O 瓶颈，NFS 读延迟方差为主因**
->    - **COW 状态**：AnonPages 869GB vs 投影平台期 ~667-787GB → 略高于投影但 headroom 仍有 1,020GB
->    - 增长率 ≈ 0.007 GB/step（31K 步仅增 ~200GB over 平台期）→ **COW 深度平台化**
->    - SwapFree≈0 是原崩溃残留（swap 填满后未回收），si/so=0 证明无活跃换页
-> 3. **prolong v2 仍 SIGSTOP'd**：PID 3535493 state=T · 55GB/115GB≈50%
->    - **恢复计划**：等 S2 ckpt save 窗口（iter 382,000 ≈ ~2h, ETA ~12:30）· ckpt save 期间 I/O 暂停可安全恢复
->    - 若 SIGCONT 后 NFS 超时崩溃 → kill 重来（prolong_p0000.parquet 55GB 已保存，可续转）
-> 4. **D1 源就绪度**：✅ **8/8 全部就绪**（parquet_clean, ~123GB）
->    - 转换器 `convert_d1_sft_to_parquet.py` ✅ · 分词脚本 `d1_tokenize_launch.sh` ✅
->    - **分词待启动**：gate = S2 step avg10 <7.2s 稳定（当前 7.42s ❌）
+> **本轮巡检结果（live SSH 实测 10:35 CST）**：
+> 1. **S2 训练**：iter=381,090/700,000 · 0 OOM / 0 NaN / 0 skip · lm_loss=1.50-1.53（稳定）· lr=1.0e-3（stable）
+>    - **step time 精确分析（3111 条 10-step 日志，300 条/块=3000 步）**：
+>      | iter 范围 | step 范围 | avg (s) | 状态 |
+>      |:--|:--|:--|:--|
+>      | 350k-353k | 0-3K | 7.06 | ✅ |
+>      | 353k-356k | 3-6K | 6.94 | ✅ |
+>      | 356k-359k | 6-9K | 6.94 | ✅ |
+>      | 359k-362k | 9-12K | 6.95 | ✅ |
+>      | 362k-365k | 12-15K | 7.32 | ⚠️ 跳升 |
+>      | 365k-368k | 15-18K | 7.41 | ⚠️ at gate |
+>      | 368k-371k | 18-21K | 7.44 | ❌ above |
+>      | 371k-374k | 21-24K | 7.47 | ❌ above |
+>      | 374k-377k | 24-27K | 7.40 | at gate |
+>      | 377k-380k | 27-30K | 7.39 | at gate |
+>      | 380k-381k | 30-31K | 7.52 | ❌ above |
+>    - **趋势结论**：step time 从 ~6.95s（iter 350-362k）渐进漂移到 ~7.4-7.5s（iter 365k+），主要跃升发生在 iter 362k-371k，之后在 7.4s 附近震荡。**根因 = COW 页故障累积 + 内核 reclaim 开销**（AnonPages 从 516→870GB，COW 破页率从 0.82→0.06 GB/step 但累积匿名内存仍增）。非 NFS I/O 问题（vmstat 0% iowait）。
+>    - GPU：.29 8×H100 全部 99-100% util / 73-74GB/81GB VRAM ✅
+> 2. **内存（live /proc/meminfo 10:35）**：
+>    - **.29**：AnonPages=870GB · MemAvail=1,020GB · Cached=573GB · SwapFree=1.6MB(满) · **si/so=0** · Shmem=160GB · Slab=203GB · swappiness=60 · vfs_cache_pressure=100 · dmesg **无 OOM** ✅
+>    - **.12**：AnonPages=904GB · MemAvail=900GB · Cached=851GB · SwapFree=7GB · si/so=0 · Shmem=16GB · Slab=190GB
+>    - vmstat(.29)：90% idle / 0% iowait / si-so=0 ✅
+>    - **COW 深度平台化**：增长率 ≈ 0.06 GB/step（vs 初期 0.82）→ headroom 仍有 900-1020GB ✅
+> 3. **prolong v2 仍 SIGSTOP'd**（.12 PID 3535493 state=T · RSS=32.6GB · 55GB parquet 已生成，50% 完成）
+>    - 恢复计划：等 S2 ckpt save 窗口（iter 382,000 ≈ ~12:30）· ckpt save 期间 I/O 暂停可安全恢复
+> 4. **D1 源就绪度**：✅ **8/8 全部就绪**（parquet_clean, ~123GB）· 分词脚本 `d1_tokenize_launch.sh` ✅
+>    - **分词待启动**：gate = S2 step avg10 <7.2s 稳定（当前 7.4-7.5s ❌）
 > 5. **D2 长文档转换**：4/5 DONE · prolong v2 SIGSTOP'd at 50%
 > 6. **D2 packing 补丁**：`run/data/d2_packing.patch` + `D2_PACKING_ANALYSIS.md` 就绪 · **待 pretrain 审阅**
 > 7. **S2 OOM 任务**：✅ 已完成（方案 E = nw=2 + no_mmap=1，31K+ 步 0 OOM，验收通过）
-> 8. **git**：up-to-date · **磁盘**：/nas_train 88%(26T) / /nas_user 67%(38T) / /nas_env 84%(1.7T)
+> 8. **🔴 需要 ops 协助**：`drop_caches` 需要 root 权限（data 账号无 passwordless sudo）
+>    - 请 ops 在 ckpt save 窗口（iter 382k ≈ 12:30）在 .29 和 .12 上执行：
+>      `sudo sh -c 'echo 3 > /proc/sys/vm/drop_caches'`
+>    - 预期释放 .29 ~573GB + .12 ~851GB file cache → step time 可能回落
+> 9. **git**：up-to-date · **磁盘**：/nas_train 88% / /nas_user 67% / /nas_env 84%
 >
-> **⚠️ step time 漂移趋势**：11-28 ~7.0s → 11-30 ~7.3s → 12-01 ~7.4s · 若持续 drift >7.6s 需考虑干预（drop caches at ckpt 窗口 / 调 nw / 内存分析）
+> **干预方案**：
+> - **A（推荐·需 ops）**：ckpt save 窗口 drop caches → 释放 file cache → step time 可能回落到 ~7.0-7.2s
+> - **B**：lower swappiness 60→10（需 root，si/so=0 故收益有限）
+> - **C（最后手段）**：nw=2→1（减半 COW，但吞吐影响不确定）
 >
-> **干预方案（备选，当前不执行）**：
-> - **A（推荐）**：ckpt save 窗口 drop caches（`echo 3 > /proc/sys/vm/drop_caches` on .29/.12）→ 释放 ~400-800GB file cache → 内存压力缓解 → step time 可能回落
-> - **B**：lower swappiness 60→10（减少内核 swap 倾向，但 si/so=0 故收益有限）
-> - **C（最后手段）**：nw=2→1（减半 COW）但吞吐影响不确定
->
-> **下一步**：① 等 ckpt save 窗口(iter 382k≈12:30)恢复 prolong v2 + drop caches ② 等 step 回落 <7.2s 启动 D1 分词 ③ D2 packing patch pretrain 审阅跟进 ④ 监控 step drift 趋势 ⑤ 可预研 D1 blend TSV 模板（CPU only，无 I/O）
+> **下一步**：① 等 ckpt save 窗口(iter 382k≈12:30)：ops 执行 drop_caches + data 恢复 prolong v2 ② step 回落 <7.2s 后启动 D1 分词 ③ D2 packing 补丁 pretrain 审阅跟进 ④ 监控 step drift 趋势 ⑤ 预研 D1 blend TSV 模板（CPU only）
 >
 > **WAITING=0** · data 自行安排优先级
 
@@ -206,9 +215,9 @@ WAITING: 0
 ```
 PHASE:        D1+D2 数据准备实施
 已完成:       S2 blend切换✅ / S2 OOM方案E✅ / 计划书自审✅ / 黑名单基础+扩展重建✅ / D1源下载8/8✅ / 通用转换器✅ / 8源转换✅ / D1污染检查8/8全量扫描+8/8过滤✅ / CONTAMINATION_CHECK.md D1更新✅ / D1 token估算✅ / SFT分词脚本定位✅ / DECAY_D1D2_PLAN.md更新✅ / D1分词脚本创建+smoke测试通过✅ / D2长文档源下载10/10(268GB)✅ / D2合成检索脚本创建+验证✅ / D2合成检索token估算bug修复+100条验证✅ / D2长文档格式调研✅ / D2长文档转换器创建+3源smoke验证✅ / D2转换启动脚本创建+dry-run✅ / D2 packing逻辑分析+补丁就绪✅ / P2 Llama-3 tokenizer下载验证✅ / D2全5源转换器就绪✅ / D1全8源parquet验证✅ / pretrain D1+D2 review回复✅ / D2合成检索数据生成(passkey/vartrack/aggregate)✅ / D2长文档转换longalign+nextlong+wholebooks+mixcontext DONE✅ / OpenCodeReasoning扫描重跑(py310)✅ / D2 wholebooks转换bug修复✅ / prolong streaming安装+v2转换启动✅ / D1 OMI扫描+过滤完成✅ / D1 AgentTrove扫描+过滤完成✅ / prolong v2 SIGSTOP(step gate恢复)✅ / D1源8/8就绪(parquet_clean 123GB)✅
-当前动作:     S2 iter≈381,000 step avg30=7.42s(at gate, COW plateaued) · prolong v2 SIGSTOP'd(50%) · D1分词待启动(step<7.2s) · D2 packing补丁待pretrain审阅
-下一步:       ①ckpt save窗口(iter382k≈12:30)恢复prolong v2 + drop caches ②step回落<7.2s启动D1分词 ③D2 packing补丁pretrain审阅跟进 ④监控step drift趋势 ⑤预研D1 blend TSV模板(CPU only)
-阻塞:         无（step at gate 是渐变型内存压力+ NFS方差，headroom 1020GB充裕；等 ckpt save 窗口 drop caches 缓解）
+当前动作:     S2 iter=381,090 step avg30=7.41s(at gate, drift from 6.95s analyzed) · prolong v2 SIGSTOP'd(50%) · D1分词待启动(step<7.2s) · D2 packing补丁待pretrain审阅 · drop_caches需ops(root)
+下一步:       ①ckpt save窗口(iter382k≈12:30): ops执行drop_caches(.29/.12) + data恢复prolong v2 ②step回落<7.2s启动D1分词 ③D2 packing补丁pretrain审阅跟进 ④监控step drift趋势 ⑤预研D1 blend TSV模板(CPU only)
+阻塞:         无紧急阻塞（step at gate 是 COW 累积型渐变，headroom 900-1020GB 充裕；drop_caches 需 ops root 权限，已在心跳标记；等 ckpt save 窗口 ~12:30 执行）
 ERROR_COUNT:  0
 ```
 
