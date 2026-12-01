@@ -17,8 +17,8 @@
 # ═══════════════════════════════════════════════════════════
 # AgentTrove: 17GB parquet / 1.7M docs → 预估 ~8B tok → prop 0.15
 agenttrove_sft	/nas_user/app.e0031982/datasets/baize-data/tokenized/d1_sources/AgentTrove	0.15	TODO
-# AgentInstruct: 196KB / 1,866 docs → 极小种子 → prop 0.01 · ✅ 实测 2.20M tok
-agentinst_sft	/nas_user/app.e0031982/datasets/baize-data/tokenized/d1_sources/AgentInstruct	0.01	0.001
+# AgentInstruct: 196KB / 1,866 docs → 极小种子 → prop 0.01 · ✅ 实测 2.20M tok → epoch ≈ 910 ⚠️极高重复
+agentinst_sft	/nas_user/app.e0031982/datasets/baize-data/tokenized/d1_sources/AgentInstruct	0.01	910
 # UltraData-SFT-Agent-2609: 51 GiB / 已分词 → prop 0.09
 agent2609_sft	/nas_user/app.e0031982/datasets/pre-blend/agent2609	0.09	TODO
 # ═══════════════════════════════════════════════════════════
@@ -26,19 +26,19 @@ agent2609_sft	/nas_user/app.e0031982/datasets/pre-blend/agent2609	0.09	TODO
 # ═══════════════════════════════════════════════════════════
 # OpenCodeReasoning: 8.7GB / 735K docs → 预估 ~4B tok → prop 0.15
 opencode_sft	/nas_user/app.e0031982/datasets/baize-data/tokenized/d1_sources/OpenCodeReasoning	0.15	TODO
-# Magicoder: 66MB / 75K docs → prop 0.03 · ✅ 实测 40.08M tok
-magicoder_sft	/nas_user/app.e0031982/datasets/baize-data/tokenized/d1_sources/Magicoder	0.03	0.007
-# CodeContests: 23MB / 13K docs → prop 0.02 · ✅ 实测 14.44M tok
-codecontests_sft	/nas_user/app.e0031982/datasets/baize-data/tokenized/d1_sources/CodeContests	0.02	0.004
+# Magicoder: 66MB / 75K docs → prop 0.03 · ✅ 实测 40.08M tok → epoch ≈ 150
+magicoder_sft	/nas_user/app.e0031982/datasets/baize-data/tokenized/d1_sources/Magicoder	0.03	150
+# CodeContests: 23MB / 13K docs → prop 0.02 · ✅ 实测 14.44M tok → epoch ≈ 278
+codecontests_sft	/nas_user/app.e0031982/datasets/baize-data/tokenized/d1_sources/CodeContests	0.02	278
 # ═══════════════════════════════════════════════════════════
 # Math SFT (0.15)
 # ═══════════════════════════════════════════════════════════
-# OpenMathInstruct-2: 11GB / 42.1M docs → 预估 ~15B tok → prop 0.08 · ⏳ 分词 14.5% (6.1M docs / 2.22B tok · SIGSTOP'd)
+# OpenMathInstruct-2: 11GB / 42.1M docs → 预估 ~15B tok → prop 0.08 · ⏳ 分词 29% (12.2M docs / 4.43B tok · SIGSTOP'd since Dec1 22:20) → projected epoch ≈ 1
 openmath_sft	/nas_user/app.e0031982/datasets/baize-data/tokenized/d1_sources/OpenMathInstruct-2	0.08	TODO
-# NuminaMath-CoT: 559MB / 859K docs → prop 0.04 · ✅ 实测 415.13M tok
-numinamath_sft	/nas_user/app.e0031982/datasets/baize-data/tokenized/d1_sources/NuminaMath-CoT	0.04	0.052
-# MetaMathQA: 240MB / 395K docs → prop 0.03 · ✅ 实测 88.99M tok
-metamath_sft	/nas_user/app.e0031982/datasets/baize-data/tokenized/d1_sources/MetaMathQA	0.03	0.015
+# NuminaMath-CoT: 559MB / 859K docs → prop 0.04 · ✅ 实测 415.13M tok → epoch ≈ 19
+numinamath_sft	/nas_user/app.e0031982/datasets/baize-data/tokenized/d1_sources/NuminaMath-CoT	0.04	19
+# MetaMathQA: 240MB / 395K docs → prop 0.03 · ✅ 实测 88.99M tok → epoch ≈ 67
+metamath_sft	/nas_user/app.e0031982/datasets/baize-data/tokenized/d1_sources/MetaMathQA	0.03	67
 # ═══════════════════════════════════════════════════════════
 # Instruction SFT (0.10)
 # ═══════════════════════════════════════════════════════════
