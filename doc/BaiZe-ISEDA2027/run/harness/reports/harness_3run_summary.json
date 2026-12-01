@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-01 03:18",
-  "round": "R0000",
+  "generated": "2026-12-01 11:16",
+  "round": "R3150",
   "denominator": 500,
   "harnesses": {
     "cline-patched": {
@@ -34,11 +34,11 @@
           "resolved": null,
           "n": 0,
           "pass_pct": null,
-          "total_tokens": 215905554,
-          "input_tokens": 211231468,
-          "output_tokens": 4674086,
-          "n_api_calls": 15035,
-          "pred_files": 183
+          "total_tokens": 622338274,
+          "input_tokens": 609467345,
+          "output_tokens": 12870929,
+          "n_api_calls": 41739,
+          "pred_files": 467
         }
       },
       "mean_pass_pct": 61.4,
@@ -86,11 +86,11 @@
           "resolved": null,
           "n": 0,
           "pass_pct": null,
-          "total_tokens": 216869445,
-          "input_tokens": 212131155,
-          "output_tokens": 4738290,
-          "n_api_calls": 15083,
-          "pred_files": 156
+          "total_tokens": 626028748,
+          "input_tokens": 613080283,
+          "output_tokens": 12948465,
+          "n_api_calls": 42003,
+          "pred_files": 408
         }
       },
       "mean_pass_pct": 41.7,
@@ -138,11 +138,11 @@
           "resolved": null,
           "n": 0,
           "pass_pct": null,
-          "total_tokens": 222983012,
-          "input_tokens": 218135289,
-          "output_tokens": 4847723,
-          "n_api_calls": 15357,
-          "pred_files": 192
+          "total_tokens": 628839268,
+          "input_tokens": 615816278,
+          "output_tokens": 13022990,
+          "n_api_calls": 41980,
+          "pred_files": 433
         }
       },
       "mean_pass_pct": 64.3,
@@ -190,11 +190,11 @@
           "resolved": null,
           "n": 0,
           "pass_pct": null,
-          "total_tokens": 217781886,
-          "input_tokens": 213018621,
-          "output_tokens": 4763265,
-          "n_api_calls": 15115,
-          "pred_files": 189
+          "total_tokens": 614249753,
+          "input_tokens": 601535224,
+          "output_tokens": 12714529,
+          "n_api_calls": 41101,
+          "pred_files": 436
         }
       },
       "mean_pass_pct": 64.5,
@@ -242,11 +242,11 @@
           "resolved": null,
           "n": 0,
           "pass_pct": null,
-          "total_tokens": 227133971,
-          "input_tokens": 222146976,
-          "output_tokens": 4986995,
-          "n_api_calls": 15780,
-          "pred_files": 213
+          "total_tokens": 639345630,
+          "input_tokens": 626089771,
+          "output_tokens": 13255859,
+          "n_api_calls": 42786,
+          "pred_files": 491
         }
       },
       "mean_pass_pct": 61.3,
@@ -294,11 +294,11 @@
           "resolved": null,
           "n": 0,
           "pass_pct": null,
-          "total_tokens": 240367420,
-          "input_tokens": 235169534,
-          "output_tokens": 5197886,
-          "n_api_calls": 16447,
-          "pred_files": 173
+          "total_tokens": 664028726,
+          "input_tokens": 650352755,
+          "output_tokens": 13675971,
+          "n_api_calls": 44178,
+          "pred_files": 424
         }
       },
       "mean_pass_pct": 58.9,
@@ -346,11 +346,11 @@
           "resolved": null,
           "n": 0,
           "pass_pct": null,
-          "total_tokens": 223556612,
-          "input_tokens": 218665380,
-          "output_tokens": 4891232,
-          "n_api_calls": 15691,
-          "pred_files": 157
+          "total_tokens": 631977746,
+          "input_tokens": 618829634,
+          "output_tokens": 13148112,
+          "n_api_calls": 42567,
+          "pred_files": 398
         }
       },
       "mean_pass_pct": 42.0,
@@ -398,11 +398,11 @@
           "resolved": null,
           "n": 0,
           "pass_pct": null,
-          "total_tokens": 245117828,
-          "input_tokens": 239770470,
-          "output_tokens": 5347358,
-          "n_api_calls": 16906,
-          "pred_files": 158
+          "total_tokens": 664716645,
+          "input_tokens": 650944787,
+          "output_tokens": 13771858,
+          "n_api_calls": 44423,
+          "pred_files": 382
         }
       },
       "mean_pass_pct": 63.4,
