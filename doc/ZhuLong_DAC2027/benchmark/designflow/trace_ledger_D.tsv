@@ -2184,3 +2184,4 @@ q7yb7	taodu	hfeg0pkn002	341	schematic	case	EDA-Eval-DesignFlow-SnapOriginSkill-0
 1788921250887_04qh0	junxu	hfeg0pjn200	222	schematic_netlist	case	EDA-Eval-DesignFlow-FifoShiftRegBuild-001	2026-12-01 18:18	
 1794487768228_9bjmc	wellesc	hfeg0plg17	335	schematic_netlist	parked		2026-12-01 18:46	wrong-domain: verilog lib verifier golden-vs-DUT sim debug/LVS (verilog:979 lvs:434), A-domain verification not D-pure. r1982 triage.
 1787196205133_yr9k2.messages.json					case	EDA-Eval-DesignFlow-BufferTbPlaceWireProduce-001	2026-12-01 20:23	B-park wrong-domain D-force-reclaim: virtuoso buffer TB schematic place+wire+ERC, schematic_netlist not spice_sim
+1794549309183_d8s4u					case	EDA-Eval-DesignFlow-SchemPwrModStackProduce-001	2026-12-01 20:52	D-force-reclaim from C: C-park r568 out-of-domain schematic construction = D; pyAether dbNewCellView/dbCrtSchPin/dbCrtInst/dbCrtSchWire power-module-power stack
