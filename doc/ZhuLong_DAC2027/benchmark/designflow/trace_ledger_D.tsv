@@ -2204,3 +2204,5 @@ xiqxa	junxu	hfeg0pjn200	430	waveform	parked	skip:design-doc-only	2026-12-02 00:5
 1795852472759_vzsph.messages.json	taodu	hfeg0pkn002	98	schematic_netlist	case	EDA-Eval-DesignFlow-RevNoteTextProduce-001	2026-12-02 05:26	
 1795844390410_52sue.messages.json	taodu	hfeg0pkn002	9	schematic_netlist	case	EDA-Eval-DesignFlow-SkillInvProduce-001	2026-12-02 05:52	
 1795760192471_co9yc	tongfanl	hfeg0plg99	10	schematic_netlist	case	EDA-Eval-DesignFlow-AgingChk15Produce-001	2026-12-02 06:17	
+1795680279114_hg0rh	laryu	hfeg0plg92	10	analog_context	parked		2026-12-02 06:32	aborted: user pasted skill-not-found error then cancelled ask_question, no real task/deliverable
+1795745695840_yimuu					case	EDA-Eval-DesignFlow-TotemGuiTriggerFindProduce-001	2026-12-02 06:47	
