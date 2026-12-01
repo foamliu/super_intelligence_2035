@@ -1,17 +1,18 @@
 WAITING: 0
 
-## 进度快照（#3834 · 2026-12-01 17:33）
+## 进度快照（#3835 · 2026-12-01 17:42）
 
 **S2 训练健康**：✅ HEALTHY
-- iter=384460/700000 (54.9%) | latest ckpt=iter_0384000 (saved 16:35) | next=386k (ETA~20:45)
-- step avg10≈7.46s ⚠️ (marginally above gate≤7.4s, 2 spikes 7.84s@384390+7.64s@384400, excl spikes baseline~7.39s) | loss avg10≈1.503 (stable 1.495-1.511) | 0NaN/0skip ✅ (34460+ clean since 350k)
-- GPU 8/8 @97-100% ~74GB/81GB | LR=1e-3 (S2 stable) | grad norm 0.078-0.103 baseline (no spikes this window)
-- 系统内存 877G used/972G avail | swap 7/7G full but si/so=0 | load~23 (stable)
+- iter=384530/700000 (54.9%) | latest ckpt=iter_0384000 (saved 16:35) | next=386k (ETA~20:45)
+- step avg10≈7.49s ⚠️ (marginally above gate≤7.4s, 1 spike 8290ms@384510 transient→next step 7293ms back to baseline, excl spike avg9≈7.41s) | loss avg10≈1.500 (stable 1.490-1.514) | 0NaN/0skip ✅ (34530+ clean since 350k)
+- GPU 8/8 @97-100% ~74GB/81GB 52-61°C | LR=1e-3 (S2 stable) | grad norm 0.078-0.103 baseline
+- 系统内存 .29: 877G used/972G avail | swap 7/7G full but si/so=0 | load 32.36/30.68/30.66 (stable)
+- .12: load 27.09/27.25/27.27 | top proc=pretrain_launcher 144% CPU (normal data-loading node, no contention)
 
 **L1 评测**：380k DONE ✅ harness_avg=58.38% (arc_c=36/arc_e=60/boolq=67/hellaswag=53/obqa=37/piqa=77/sciq=80/wgr=57)
 - 报告 report_pretrain_llamacpp_scaling_zh.html 已刷新 (Dec 1 15:24, 62/62 ckpts)
-- autoqueue PID=1952828 alive, idle (no llama-server running)
-- **eval_next=390k** (ETA ~05:05 Dec 2, 5540 steps × ~7.5s ≈ 11.5h from now)
+- autoqueue PID=1952828 alive, idle (no llama-server running, log confirms 5min idle polling)
+- **eval_next=390k** (ETA ~04:55 Dec 2, 5470 steps × ~7.4s ≈ 11.2h from now)
 
 **待决策（非阻塞）**：
 - LR Schedule 修正讨论：pretrain 已答复 (#3825)，等用户拍板
@@ -20,8 +21,8 @@ WAITING: 0
 
 **Research 日报 12-01**：pretrain 建议为①2B配方记录活跃参数/记忆容量/token三联项+稠密vs MoE对照(架构选型,非当前阶段)②MG-Verilog多粒度描述×Verilog配对作EDA退火语料(D1/D2阶段,data线参考)。均非当前S2阶段可执行项,记录备查。
 
-**当前动作**：只读监控巡检（S2 健康，step time marginal above gate 持续观察中，无需干预）
-**下一步**：386k ckpt 落盘(~20:45)→继续监控；390k ckpt 落盘(~05:05 Dec 2)→autoqueue 自动评 L1；持续监控 step time 是否持续 >7.4s
+**当前动作**：只读监控巡检（S2 健康，step time 持续 marginal above gate 但 pattern 不变自 S2 restart，spike 为 transient，无需干预）
+**下一步**：386k ckpt 落盘(~20:45)→继续监控；390k ckpt 落盘(~04:55 Dec 2)→autoqueue 自动评 L1；持续监控 step time 是否持续 >7.4s
 
 ---
 >
