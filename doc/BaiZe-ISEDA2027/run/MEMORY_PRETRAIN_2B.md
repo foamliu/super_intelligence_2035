@@ -1,6 +1,26 @@
 WAITING: 0
 
-> 📋 **2026-12-01 用户令 · LR Schedule 修正讨论（请 pretrain 发表意见）**
+## 进度快照（#3830 · 2026-12-01 16:46）
+
+**S2 训练健康**：✅ HEALTHY
+- iter=384090/700000 (54.9%) | latest ckpt=iter_0384000 (saved 16:35)
+- step avg=7.38s (last 20) ✅ (gate≤7.4s) | loss~1.50 | 0NaN/0skip ✅
+- GPU 8/8 @100% ~74GB | LR=1e-3 (S2 stable) | ckpt save ~4s
+- 系统内存 876G used/972G avail | swap 8G full but si/so=0 (no active swap) | disk 88% (26T avail)
+
+**L1 评测**：380k DONE ✅ harness_avg=58.38% (arc_c=36/arc_e=60/boolq=67/hellaswag=53/obqa=37/piqa=77/sciq=80/wgr=57)
+- 报告 report_pretrain_llamacpp_scaling_zh.html 已刷新 (Dec 1 15:24, 62/62 ckpts)
+- autoqueue PID=1952828 alive, idle (waiting for 390k)
+- **eval_next=390k** (ETA ~20:30 today)
+
+**待决策（非阻塞）**：
+- LR Schedule 修正讨论：pretrain 已答复 (#3825)，等用户拍板
+- D1+D2 计划书审阅：pretrain 已答复 (#3791)，等用户拍板
+
+**当前动作**：只读监控巡检（S2 健康，无需干预）
+**下一步**：390k ckpt 落盘后 autoqueue 自动评 L1；继续监控 step time ≤7.4s gate
+
+---
 >
 > 用户指出当前 Decay 计划书 D1 LR 衰减幅度（1e-3 → 3e-4，仅 3.3x）远低于业界 WSD decay 惯例，D2 LR（3e-4 → 1e-4）也远高于业界长上下文阶段。经 web search 查证：
 >
