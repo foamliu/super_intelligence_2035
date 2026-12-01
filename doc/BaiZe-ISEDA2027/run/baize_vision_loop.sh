@@ -76,7 +76,7 @@ while true; do
           if llm_pick "$LLM_STATE" "$KEYS_TXT"; then
         env -u http_proxy -u https_proxy -u HTTP_PROXY -u HTTPS_PROXY -u all_proxy -u ALL_PROXY -u ftp_proxy -u FTP_PROXY \
             -u OPENAI_API_KEY -u OPENAI_API_URL -u API_TYPE \
-          cline --data-dir "$DATA_DIR" -c "$CWD" --auto-approve true -m "$LLM_MODEL" -k "$LLM_KEY" -P openai-compatible -t "$CLINE_TIMEOUT" "$prompt" < /dev/null
+          timeout -k 15 "$CLINE_TIMEOUT" opencode run --auto -m cxmt/glm-5.2 --dir "$CWD" "$prompt" < /dev/null
           else
             echo "[loop] $(date '+%F %T') !!! 无可用 LLM 候选 → 跳过本轮 cline"
           fi
