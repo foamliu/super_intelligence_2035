@@ -1,19 +1,19 @@
 WAITING: 0
 
-## 进度快照（#3878 · 2026-12-02 01:39）
+## 进度快照（#3879 · 2026-12-02 01:49）
 
-**S2 训练健康**：✅ MONITORING (step avg10=7.497s ⚠️ ABOVE 7.4s gate by +97ms, deteriorated +92ms from #3877's 7.405s; last-5 avg=7.595s above gate by +195ms ⚠️; 2 spikes >7.8s: 7844ms@388330+7843ms@388340; load 27.17/35.33/43.24 decreasing 1min<5min<15min → transient peak resolving; docker 1 sympy eval container remaining (was 7 in #3877); NOT pretrain eval (autoqueue IDLE); 0NaN/0skip; loss avg10≈1.511 stable (last=1.505; grad norm 0.075-0.430 single-step spike@388320 no loss impact); training NOT crashed, iter advancing normally; pretrain read-only per 11-28 exception)
-- iter=388350/700000 (55.5%) | latest ckpt=iter_0388000 (saved 00:54 Dec 2) | next=390k (ETA ~05:00 Dec 2, ~1650 steps × ~7.5s ≈ 3.4h)
-- step avg10=7497ms (last 10: 7481/7468/7281/7430/7337/7527/7242/7844/7843/7522ms; range 7242-7844ms; 2 spikes>7.8s ⚠️ 7844@388330+7843@388340; last-5 avg=7595ms ABOVE gate by +195ms ⚠️) | loss avg10≈1.511 (range 1.486-1.524; last=1.505) | 0NaN/0skip ✅ (38350+ clean since S2 start, 3835 logged iters all 0NaN/0skip)
-- GPU .29: 8/8 94-100% util ~74GB/81GB 54-61°C ✅ | LR=1e-3 (S2 stable) | grad norm 0.075-0.430 (388320=0.430 single-step spike, prev=0.096 next=0.083, no loss impact; normal range 0.075-0.127; loss-scale=1.0)
-- 系统内存 .29: 880G used/967G avail | swap 7/7G full si/so=0 | load 27.17/35.33/43.24 (1min<5min<15min → transient peak resolving; docker 1 sympy eval container) | docker: **1 container** (harness SWE-bench eval run3 sympy, down from 7 in #3877)
-- 系统内存 .12: AnonPages=875G stable, MemAvail=960G, swap 7G(7.07G free) si/so=0 ✅ | load 28.30/27.27/27.52 (stable) | D1 分词 5/8 done + OMI SIGSTOP'd
-- **Step time 趋势**：avg10=7.497s ⚠️ ABOVE gate（#3875=7.518→#3876=7.583→#3877=7.405→#3878=7.497, +92ms from #3877）。**原因**：docker sympy eval container 仍在运行(harness line)，CPU I/O 争抢导致 2 个 >7.8s spike (7844ms@388330+7843ms@388340)。docker 容器从 #3877 的 7 个降至 1 个 → 负载正在回落（load 1min 42.12→27.17）。**last-5 avg=7.595s 已高于 gate** ⚠️（+195ms）。pretrain 只读监控（11-28 例外令），不干预训练。预期 docker 容器退出后 step time 回落至 gate 以下；若持续 >7.4s → 记 `⚠️ 待运维处理`。
+**S2 训练健康**：✅ MONITORING (step avg10=7.595s ⚠️ ABOVE 7.4s gate by +195ms, deteriorated +98ms from #3878's 7.497s; last-5 avg=7.575s above gate by +175ms ⚠️; 2 spikes >7.8s: 7843ms@388340+7991ms@388420; load 27.27/28.23/34.33 decreasing 1min≈5min<15min → transient peak still resolving; docker 1 sympy eval container remaining (sympy-20801, 19min uptime); NOT pretrain eval (autoqueue IDLE); 0NaN/0skip; loss avg10≈1.509 stable (last=1.505; grad norm 0.077-0.127 normal, no spikes in this window); training NOT crashed, iter advancing normally; pretrain read-only per 11-28 exception)
+- iter=388430/700000 (55.5%) | latest ckpt=iter_0388000 (saved 00:54 Dec 2) | next=390k (ETA ~05:09 Dec 2, ~1570 steps × ~7.6s ≈ 3.3h)
+- step avg10=7595ms (last 10: 7843/7522/7598/7672/7446/7544/7432/7505/7991/7403ms; range 7403-7991ms; 2 spikes>7.8s ⚠️ 7843@388340+7991@388420; last-5 avg=7575ms ABOVE gate by +175ms ⚠️) | loss avg10≈1.509 (range 1.501-1.524; last=1.505) | 0NaN/0skip ✅ (38430+ clean since S2 start, 3843 logged iters all 0NaN/0skip)
+- GPU .29: 8/8 100% util ~74GB/81GB 45-54°C ✅ | LR=1e-3 (S2 stable) | grad norm 0.077-0.127 (normal range, no spikes; loss-scale=1.0)
+- 系统内存 .29: 880G used/968G avail | swap 7/7G full si/so=0 | load 27.27/28.23/34.33 (1min≈5min<15min → peak still resolving but 5min dropped 35→28, 15min dropped 43→34; docker 1 sympy eval container) | docker: **1 container** (harness SWE-bench eval run3 sympy-20801, 19min uptime)
+- 系统内存 .12: AnonPages=875G stable, MemAvail=959G, swap 7G(6.7G free) si/so=0 ✅ | load 24.26/26.29/27.01 (stable, slight decrease) | D1 分词 5/8 done + OMI SIGSTOP'd
+- **Step time 趋势**：avg10=7.595s ⚠️ ABOVE gate（#3875=7.518→#3876=7.583→#3877=7.405→#3878=7.497→#3879=7.595, +98ms from #3878）。**4 of last 5 heartbeats above gate** ⚠️ 待运维处理。**原因**：docker sympy eval container 仍在运行(harness line)，CPU I/O 争抢导致 2 个 >7.8s spike (7843ms@388340+7991ms@388420)。load 正在回落（5min 35→28, 15min 43→34），但 avg10 仍 above gate。**last-5 avg=7.575s** ⚠️（+175ms）。pretrain 只读监控（11-28 例外令），不干预训练。预期 docker 容器退出后 step time 回落至 gate 以下。
 
 **L1 评测**：380k DONE ✅ harness_avg=58.38% (arc_c=36/arc_e=60/boolq=67/hellaswag=53/obqa=37/piqa=77/sciq=80/wgr=57)
 - 报告 report_pretrain_llamacpp_scaling_zh.html 已刷新 (Dec 1 15:24, 62/62 ckpts)
-- autoqueue PID=1952828 alive (uptime ~3.05d), idle (no llama-server running; polling every 300s)
-- **eval_next=390k** (ETA ~05:00 Dec 2, ~1650 steps × ~7.5s ≈ 3.4h from now)
+- autoqueue PID=1952828 alive (uptime ~3.1d), idle (no llama-server running; polling every 300s)
+- **eval_next=390k** (ETA ~05:09 Dec 2, ~1570 steps × ~7.6s ≈ 3.3h from now)
 
 **待决策（非阻塞）**：
 - LR Schedule 修正讨论：pretrain 已答复 (#3825)，等用户拍板
@@ -22,8 +22,8 @@ WAITING: 0
 
 **Research 日报 12-02**：已审阅(00:15)，pretrain 建议为 KV offload 长上下文 serve 策略，属 post-train/serve 范畴，非 S2 预训练阶段可执行项，记录备查。
 
-**当前动作**：只读监控巡检（S2 训练推进正常 iter=388350；step avg10=7.497s ⚠️ above gate（+97ms from gate, +92ms from #3877），2 spikes>7.8s docker sympy eval contention；load 27.17 下降中（1min<5min<15min，docker 7→1）；0NaN/0skip；loss avg10≈1.511 稳定（last=1.505）；.29 GPU 8×94-100% 54-61°C；.29 内存 967G avail si/so=0；.12 内存 960G avail si/so=0；autoqueue idle eval_next=390k；pretrain 不干预，持续监控）
-**下一步**：持续监控 avg10 回落至 gate 以下（docker 容器退出后预期回落）；390k ckpt 落盘(~05:00 Dec 2)→autoqueue 自动评 L1（390k=万整数边界）；观察 harness eval run3 完成后 docker 容器退出、load 进一步回落
+**当前动作**：只读监控巡检（S2 训练推进正常 iter=388430；step avg10=7.595s ⚠️ above gate（+195ms from gate, +98ms from #3878），4/5 recent heartbeats above gate ⚠️ 待运维处理；2 spikes>7.8s docker sympy eval contention；load 27.27 下降中（5min 35→28, 15min 43→34）；0NaN/0skip；loss avg10≈1.509 稳定（last=1.505）；.29 GPU 8×100% 45-54°C；.29 内存 968G avail si/so=0；.12 内存 959G avail si/so=0；autoqueue idle eval_next=390k；pretrain 不干预，持续监控）
+**下一步**：持续监控 avg10 回落至 gate 以下（docker 容器退出后预期回落）；390k ckpt 落盘(~05:09 Dec 2)→autoqueue 自动评 L1（390k=万整数边界）；观察 harness eval run3 完成后 docker 容器退出、load 进一步回落
 ---
 >
 > 用户指出当前 Decay 计划书 D1 LR 衰减幅度（1e-3 → 3e-4，仅 3.3x）远低于业界 WSD decay 惯例，D2 LR（3e-4 → 1e-4）也远高于业界长上下文阶段。经 web search 查证：
