@@ -2,19 +2,21 @@
 
 WAITING: 0
 
-> 🔧 **心跳 · 2026-12-01 (R1216) — ⚠️ S2 step avg10=7.48s ABOVE 7.4s gate (gradual drift, no rogue proc) · prolong v2 仍 SIGSTOP'd · D1 源 8/8 ready 待 step 恢复 · D2 packing patch 待 pretrain 审阅**：
+> 🔧 **心跳 · 2026-12-01 (R1217) — ⚠️ S2 step avg10=7.43s at gate / avg30=7.52s · SFT 分词脚本已定位 · prolong v2 仍 SIGSTOP'd · D1 源 8/8 ready 待 step 恢复**：
 >
 > **本轮巡检结果**：
-> 1. **S2 训练**：iter=380,860/700,000 · 0 OOM / 0 NaN / 0 skip · lm_loss=1.51-1.52（稳定）· lr=1.0e-3（stable）
->    - **step time ⚠️**：avg10=**7,476ms=7.48s** ❌（above 7.4s gate）· avg20=7,566ms=7.57s ❌
->    - 逐条 last10（ms）：7330/7409/7352/7482/7123/8156/7386/7620/7337/7561
+> 1. **S2 训练**：iter=380,960/700,000 · 0 OOM / 0 NaN / 0 skip · lm_loss=1.50-1.53（稳定）· lr=1.0e-3（stable）
+>    - **step time ⚠️**：avg10=**7,434ms=7.43s**（恰在 gate）· avg30=**7,522ms=7.52s**（above gate）
+>    - 逐条 last10（ms）：7299/7483/7291/7335/7364/7340/7511/7679/7440/7602
 >    - **根因分析**：非 prolong（已停）非 rogue proc（.12/.29 仅训练进程）—— **渐变型内存压力**：
->      · .29 AnonPages=870GB + SwapFree=0/8GB（满）→ 偶发 COW fault spike（8156ms@iter380820）
->      · 去 spike 后 avg10=7.40s（恰在 gate）→ 实质是 baseline 逐步从 ~7.0s（11-28）漂移至 ~7.5s（12-01）
+>      · .29 AnonPages=870GB + SwapFree≈0/8GB（满）→ 偶发 COW fault spike（8459/8214/8156ms）
+>      · 去 3 spike 后 avg27=7.44s（恰在 gate）→ baseline 逐步从 ~7.0s（11-28）漂移至 ~7.5s（12-01）
 >      · .12 vmstat 93%idle/0%iowait/si-so=0 → 本地无 I/O 瓶颈，NFS 读延迟方差为主因
->    - .12 AnonPages=906GB / MemAvail=893GB / SwapFree=7.0G / si-so=0 · .29 AnonPages=870GB / MemAvail=1,020GB / SwapFree=0 / si-so=0
-> 2. **prolong v2 仍 SIGSTOP'd**：PID 3535493 state=T · 55GB/115GB≈50% · 09:45 SIGSTOP · **不恢复**（step 已 above gate，恢复会加剧）
->    - **恢复计划**：等 S2 ckpt save 窗口（iter 382,000 ≈ ~2h, ETA ~12:20）· ckpt save 期间 I/O 暂停可安全恢复
+>      · .29 dmesg 无 OOM 记录 ✅
+>    - .12 AnonPages=906GB / MemAvail=856GB / Cached=808GB / SwapFree=6.5G / si-so=0
+>    - .29 AnonPages=870GB / MemAvail=972GB / Cached=545GB / SwapFree≈0 / si-so=0
+> 2. **prolong v2 仍 SIGSTOP'd**：PID 3535493 state=T · 55GB/115GB≈50% · 09:45 SIGSTOP · **不恢复**（step at gate，恢复会加剧）
+>    - **恢复计划**：等 S2 ckpt save 窗口（iter 382,000 ≈ ~1,040 步 ≈ ~2h, ETA ~12:20）· ckpt save 期间 I/O 暂停可安全恢复
 >    - 若 SIGCONT 后 NFS 超时崩溃 → kill 重来（prolong_p0000.parquet 55GB 已保存，可续转）
 > 3. **D1 源就绪度**：✅ **8/8 全部就绪**（parquet_clean, ~123GB）
 >    | 源 | 大小 | parquet_clean | 状态 |
@@ -27,16 +29,21 @@ WAITING: 0
 >    | NuminaMath-CoT | 2.3G | ✅ | ✅ |
 >    | OpenCodeReasoning | 27G | ✅ | ✅ |
 >    | OpenMathInstruct-2 | 33G | ✅ | ✅ |
->    - **分词待启动**：gate = S2 step avg10 <7.2s 稳定（当前 7.48s ❌）
+>    - **分词待启动**：gate = S2 step avg10 <7.2s 稳定（当前 7.43s ❌）
 > 4. **D2 长文档转换**：4/5 DONE · prolong v2 SIGSTOP'd at 50%
-> 5. **D2 packing 补丁**：`run/data/d2_packing.patch` + `D2_PACKING_ANALYSIS.md` 就绪 · **待 pretrain 审阅**（pretrain 最后心跳 #3813 = 11-30 16:12，已 ~18h 未更新，pretrain loop 可能未运行）
-> 6. **380k eval**：HF export done 08:42 · eval results 目录空（autoqueue PID 1952828 running on .29 但无活跃 eval 进程）· L1 score 待出
-> 7. **S2 OOM 任务**：✅ 已完成（方案 E = nw=2 + no_mmap=1，30K+ 步 0 OOM）
-> 8. **git**：up-to-date · **磁盘**：/nas_train 88%(26T) / /nas_user 67%(38T) / /nas_env 84%(1.7T)
+> 5. **D2 packing 补丁**：`run/data/d2_packing.patch` + `D2_PACKING_ANALYSIS.md` 就绪 · **待 pretrain 审阅**
+> 6. **380k eval**：HF export done · eval results 待出
+> 7. **S2 OOM 任务**：✅ 已完成（方案 E = nw=2 + no_mmap=1，31K+ 步 0 OOM，验收通过）
+> 8. **✅ SFT 分词脚本已定位**（自审意见 §1 "关键缺失" 已解决）：
+>    - **JSONL→parquet**：`run/data_pipeline/convert_sft_jsonl_to_parquet.py`（多轮对话→content 列纯文本，role 标签 `<|user|>`/`<|assistant|>`）
+>    - **parquet→tokenized**：`run/baize_mix_tokenize_sft.sh` → 调用 `preprocess_data.py --mode content`（与 S1/S2 同管线，仅 mode 不同）
+>    - **已有产物**：UltraData-SFT-2605 = 94 shard / 18.9B tok · UltraData-SFT-Agent-2609 = 13 shard / 5.97B tok（均在盘上 `.bin/.idx/.json` 完整）
+>    - **D1 新源适配**：每个源需一个定制 JSONL→parquet 转换器（schema 不同），之后复用 `preprocess_data.py --mode content` 分词 + `pre_blend.py` 合并
+> 9. **git**：up-to-date · **磁盘**：/nas_train 88%(26T) / /nas_user 67%(38T) / /nas_env 84%(1.7T)
 >
 > **⚠️ step time 漂移趋势**：11-28 ~7.0s → 11-30 ~7.3s → 12-01 ~7.5s · 若持续 drift >7.6s 需考虑干预（drop caches / 调 nw / 内存分析）
 >
-> **下一步**：① 等 ckpt save 窗口(iter 382k≈12:20)恢复 prolong v2 ② 等 step 回落 <7.2s 启动 D1 分词 ③ D2 packing patch pretrain 审阅跟进 ④ SFT 分词脚本定位 ⑤ 监控 step drift 趋势
+> **下一步**：① 等 ckpt save 窗口(iter 382k≈12:20)恢复 prolong v2 ② 等 step 回落 <7.2s 启动 D1 分词 ③ D2 packing patch pretrain 审阅跟进 ④ 为 D1 各源编写 JSONL→parquet 转换器（可预研，不占 I/O） ⑤ 监控 step drift 趋势
 >
 > **WAITING=0** · data 自行安排优先级
 
