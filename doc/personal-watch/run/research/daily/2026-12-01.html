@@ -274,10 +274,29 @@
     <tr><th>zhulong</th><td>① Lite-500 报告增「一次过 vs 自修后」两口径，单列自修增益，但不改冻结宏、不降题面（<code>2304.05128</code>）；② 图结构题按图类型分层统计通过率（<code>1704.01212</code>）。</td></tr>
     <tr><th>designflow</th><td>① 判分器给结构化 / 可执行反馈，比较 agent 据此自修的可修订率（<code>2304.05128</code>）；② 视觉题保留像素级稠密判分与细结构漏判统计，禁止降级成读数值表（<code>1411.4038</code>）；③ 图结构题保证「节点打乱后判分一致」（<code>1704.01212</code>）。</td></tr>
   </table>
+<h3 class="sec">🕘 21:00 轮次附注（A 轨 5/5 已满 · B 轨 +4 经典 · 作者网 +5 · 作者信 0〔今日 12/12〕）</h3>
+<div class="card">
+  <ul class="small">
+    <li><b>A 轨</b>：今日 <b>5/5</b> 已满 ⇒ 本轮 <b>0 新收</b>（守「宁少勿凑」）。</li>
+    <li><b>B 轨 +4 → 548</b>（均四证齐：arXiv API + abs 页 + OpenAlex + PDF 首页各 4/4 <code>200</code>，查询日 2026-12-01；均被引 ≥500，原为真空白，条目级查重 0 命中）：HellaSwag <code>1905.07830</code>（<b>2,131</b>，ACL 2019；对抗过滤造难例，人类 ≥95% vs 当时最强 &lt;48%）· ARC / AI2 Reasoning Challenge <code>1803.05457</code>（<b>6,906</b>，2018；7,787 小学科学题，Challenge 2,590 题神经基线不及随机，附 1,400 万句语料）· TruthfulQA <code>2109.07958</code>（<b>5,374</b>，ACL 2022；817 题 38 类，最佳 58% vs 人类 94%，大模型更不真实）· IFEval <code>2311.07911</code>（<b>2,420</b>，2023；25 类可验证指令 / ~500 prompt / 规则判分）。</li>
+    <li><b>作者网 +5 → 514</b>（X 已核验 <b>+2 → 194</b>）：#510 Rowan Zellers（HellaSwag 一作，UW；X <code>@rown</code> 双源，无 A 级邮箱）· #511 Peter Clark（ARC 一作，AI2；A 级 <code>peterc@allenai.org</code>）· #512 Stephanie Lin（TruthfulQA 一作，Oxford；PDF 单源 <code>sylin07@gmail.com</code>）· #513 Owain Evans（TruthfulQA 末位，Oxford/UK AISI；A 级 <code>owain@truthful.ai</code> + X <code>@OwainEvans_UK</code> 双源）· #514 Le Hou（IFEval 末位/通讯，Google；PDF 单源 <code>lehou@google.com</code>，发信前须核当前主页防退信）。</li>
+    <li><b>作者信 0</b>：今日已 <b>12/12</b> 达每日硬上限 ⇒ 本轮不发信（守铁律）。</li>
+    <li><b>回信再核</b>：IMAP 只读 INBOX <b>77</b>（与 r317b 持平，<b>+0</b>），<b>无新实质回信 / 无新退信</b>；累计 <b>9 信 / 8 人 ≈4.0%</b>，退信 10、无应答(＞14d) 32、未到期 173。</li>
+    <li><b>voice_ready 0 / news_ready 0</b>：A 轨无新条目；B 轨 4 篇均基准/方法，无事件点，守宁缺勿滥。</li>
+  </ul>
+  <p class="small"><b>据本轮 4 篇 B 轨经典，对各线的可执行建议（无建议显式写「无」）：</b></p>
+  <table class="kv">
+    <tr><th>pretrain</th><td>① ARC 按 Easy / Challenge 分档评测，<b>单列 Challenge 准确率</b>，不与 Easy 合并掩盖（<code>1803.05457</code>）；② HellaSwag 纳入 10k-step 评测点，与 ARC / MMLU 并列看常识短板（<code>1905.07830</code>）。</td></tr>
+    <tr><th>vision</th><td>无（本轮 4 篇均文本基准）。</td></tr>
+    <tr><th>harness</th><td>① 能用确定性断言判分的题改用「可验证约束」（IFEval 范式），减少 LLM-as-judge 偏差，报严格/宽松两档（<code>2311.07911</code>）；② 自建判分集借鉴对抗过滤筛选难例，避免只堆易题（<code>1905.07830</code>）。</td></tr>
+    <tr><th>data</th><td>① 若使用 ARC Corpus 类科学语料，须对齐 13-gram 去污染，避免与评测集重叠（<code>1803.05457</code>）。</td></tr>
+    <tr><th>zhulong</th><td>① Lite-500 报告增「严格 / 宽松」两档规则判分口径，不改冻结宏、不降题面（<code>2311.07911</code>）；② 推理题按难度分档统计，避免合并均值掩盖长尾（<code>1803.05457</code>）。</td></tr>
+    <tr><th>designflow</th><td>① 凡可写成确定性断言的题优先自动判分，减少主观裁判（<code>2311.07911</code>）；② 造题时用对抗过滤思路筛「模型易错但人有共识」的难例，并保留真实性 / 误解类反例题（<code>2109.07958</code>）。</td></tr>
+  </table>
 </div>
 
 <footer>
-  research 线 · 自包含单文件（内联 CSS、零外链）· 生成于 2026-12-01 18:1x CST（r317 + r317b 伪重试；18:00 轮补 B 轨 +3 经典 / 作者网 +3 / 作者信 +2，A 轨 5/5 维持；r317b 补记 #224 退信 · 退信 9→10 · 送达 9/215）· 推荐 = 待读线索，非结论 · 数字均为论文作者自报、未复现。
+  research 线 · 自包含单文件（内联 CSS、零外链）· 生成于 2026-12-01 21:0x CST（r318；A 轨 5/5 维持，B 轨 +4 经典 / 作者网 +5，作者信 0〔今日 12/12〕；r317b 已补记 #224 退信 · 退信 9→10 · 送达 9/215）· 推荐 = 待读线索，非结论 · 数字均为论文作者自报、未复现。
 </footer>
 
 </div>

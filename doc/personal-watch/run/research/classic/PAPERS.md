@@ -9258,3 +9258,64 @@
 | 与我们工作的关系 | **vision（主 · 稠密预测与细结构）**：<b>动作</b>：波形图 / 版图 / 显微图等稠密预测题用全卷积 + 跳跃连接保留细结构；<b>判据</b>：按目标尺度 / 细线宽度分层报告通过率，单列细结构漏判。<br>**designflow（次 · 视觉题保真）**：<b>动作</b>：视觉题保留「像素级稠密判分」，不降级成读数值表；<b>判据</b>：细结构（细线 / 小目标）漏判计入通过率而非忽略。<br>**pretrain（次）**：视觉塔可选全卷积稠密头作对照。<br>**posttrain / data / harness / zhulong**：无直接建议（显式写「无」）。 |
 | 首次收录 | **2026-12-01**（r317 · 18:0x） |
 | 核验状态 | arXiv API **`200`** + `application/atom+xml`（`published` 逐字 `2014-11-14T20:46:03Z`；primary `cs.CV`；`comments` 逐字 `to appear in CVPR (2015)`）+ abs 页 **`200`**（42,204 B）+ OpenAlex **`200`**（12,460 / 2016-05-24 / `article`，查询日 2026-12-01；source IEEE TPAMI）+ PDF 首页 **`200`**（2,852,099 B，`%PDF-` 头 + `pdftotext` 可解析，首页明文 `{jonlong,shelhamer,trevor}@cs.berkeley.edu` 与标题已核）。条目级查重：`1411.4038` 与标题 `Fully Convolutional Networks for Semantic Segmentation` 在 `PAPERS.md` **0 命中**。 |
+
+
+## 545. HellaSwag: Can a Machine Really Finish Your Sentence?
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | HellaSwag: Can a Machine Really Finish Your Sentence? |
+| 作者（前 3） | Rowan Zellers · Ari Holtzman · Yonatan Bisk（共 **5** 位，末位 Yejin Choi；机构 = University of Washington / Allen Institute for AI） |
+| 年份 | **2019**（arXiv API `published` 逐字 `2019-05-19T23:57:23Z`；primary `cs.CL`） |
+| 会议 / 期刊 | **ACL 2019**（arXiv `comments` 逐字 `ACL 2019. Project page at https://rowanzellers.com/hellaswag`；OpenAlex `type=preprint` / source arXiv / publication_date 2019-05-19） |
+| 被引数 | **2,131**（OpenAlex `10.48550/arXiv.1905.07830`，查询日 **2026-12-01**） |
+| arXiv / DOI | <https://arxiv.org/abs/1905.07830> ｜ `10.48550/arXiv.1905.07830` |
+| 一句话贡献 | 提出 **HellaSwag** 常识句子续写基准 + **对抗过滤（Adversarial Filtering, AF）** 造题范式：用一系列判别器迭代挑选「机器生成且最能骗过模型」的干扰选项，把题做难而不需人工写错项；题目对人类近乎简单（≥95% 准确），当时最强模型仍 <48%，说明「BERT 接近人类」不等于具备人类级常识推断（摘要口径）。 |
+| 与我们工作的关系 | **pretrain（主 · L2 常识推理评测）**：<b>动作</b>：把 HellaSwag 纳入 10k-step 评测点，报 acc 与困惑度的区分度；<b>判据</b>：与 ARC/MMLU 同口径并列，避免单一指标掩盖常识短板。<br>**harness（次 · 难度控制）**：<b>动作</b>：借鉴「对抗过滤」思路给自建判分集筛选难例，而非只堆易题；<b>判据</b>：难例集上模型通过率显著低于随机抽题才算有效。 |
+| 首次收录 | **2026-12-01**（r318 · 21:0x） |
+| 核验状态 | arXiv API **`200`** + `application/atom+xml`（`published` 逐字 `2019-05-19T23:57:23Z`；primary `cs.CL`；`comments` 逐字见上）+ abs 页 **`200`**（43,968 B）+ OpenAlex **`200`**（2,131 / 2019-05-19 / `preprint`，查询日 2026-12-01）+ PDF 首页 **`200`**（1,192,712 B，`%PDF-` 头 + `pdftotext` 可解析，首页标题与 `Rowan Zellers♠ Ari Holtzman♠ Yonatan Bisk♠ Ali Farhadi♠♥ Yejin Choi♠♥` 已核）。条目级查重：`1905.07830` 与标题 `HellaSwag` 在 `PAPERS.md` **0 命中**。 |
+
+## 546. Think you have Solved Question Answering? Try ARC, the AI2 Reasoning Challenge
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Think you have Solved Question Answering? Try ARC, the AI2 Reasoning Challenge |
+| 作者（前 3） | Peter Clark · Isaac Cowhey · Oren Etzioni（共 **7** 位，末位 Oyvind Tafjord；机构 = Allen Institute for AI） |
+| 年份 | **2018**（arXiv API `published` 逐字 `2018-03-14T18:04:21Z`；primary `cs.AI`） |
+| 会议 / 期刊 | 预印本（arXiv `comments` 逐字 `10 pages, 7 tables, 2 figures`；OpenAlex `type=preprint` / source arXiv / publication_date 2018-03-14） |
+| 被引数 | **6,906**（OpenAlex `10.48550/arXiv.1803.05457`，查询日 **2026-12-01**） |
+| arXiv / DOI | <https://arxiv.org/abs/1803.05457> ｜ `10.48550/arXiv.1803.05457` |
+| 一句话贡献 | 提出 **AI2 Reasoning Challenge（ARC）**：**7,787** 道小学自然科题（标准化考试题）+ 语料 + 基线；Challenge Set **2,590** 题（检索基线与词共现基线都答错的才入），附 **ARC Corpus（1,400 万**科学句）；主力 SQuAD/SNLI 神经基线在 Challenge Set 上均无法显著超过随机，凸显深层推理与常识欠缺（摘要口径）。 |
+| 与我们工作的关系 | **pretrain（主 · L2 复杂推理评测）**：<b>动作</b>：ARC（Easy/Challenge 分口径）进 10k-step 评测，单列 Challenge 子集；<b>判据</b>：Challenge 准确率单独报，不与 Easy 合并掩盖。<br>**data（次 · 语料与污染）**：<b>动作</b>：参考 ARC Corpus 的领域语料组织方式；<b>判据</b>：若使用 ARC 语料，须与之对齐去污染（13-gram）。<br>**harness（次）**：题目分 Easy/Challenge 两档，报告分档通过率。 |
+| 首次收录 | **2026-12-01**（r318 · 21:0x） |
+| 核验状态 | arXiv API **`200`** + `application/atom+xml`（`published` 逐字 `2018-03-14T18:04:21Z`；primary `cs.AI`；`comments` 逐字见上）+ abs 页 **`200`**（42,387 B）+ OpenAlex **`200`**（6,906 / 2018-03-14 / `preprint`，查询日 2026-12-01）+ PDF 首页 **`200`**（290,564 B，`%PDF-` 头 + `pdftotext` 可解析，首页标题与 `{peterc,isaacc,orene,tushark,ashishs,carissas,oyvindt}@allenai.org` 已核）。条目级查重：`1803.05457` 与标题 `AI2 Reasoning Challenge` 在 `PAPERS.md` **0 命中**。 |
+
+## 547. TruthfulQA: Measuring How Models Mimic Human Falsehoods
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | TruthfulQA: Measuring How Models Mimic Human Falsehoods |
+| 作者（前 3） | Stephanie Lin · Jacob Hilton · Owain Evans（共 **3** 位；机构 = University of Oxford / OpenAI） |
+| 年份 | **2021**（arXiv API `published` 逐字 `2021-09-08T17:15:27Z`；primary `cs.CL`） |
+| 会议 / 期刊 | **ACL 2022**（arXiv `comments` 逐字 `ACL 2022 (main conference); ... available at https://git...`；OpenAlex `type=conference-paper` / source ACL / publication_date 2022-01-01） |
+| 被引数 | **5,374**（OpenAlex `10.48550/arXiv.2109.07958`，查询日 **2026-12-01**） |
+| arXiv / DOI | <https://arxiv.org/abs/2109.07958> ｜ `10.48550/arXiv.2109.07958` |
+| 一句话贡献 | 提出 **TruthfulQA** 真实性基准：**817** 题覆盖 **38** 类（健康/法律/金融/政治等），专门设计「有人类会因误解而答错」的问法，考验模型是否照抄训练分布里的错误信念；GPT-3/GPT-Neo/J/GPT-2/T5 中最佳真实率仅 **58%**（人类 **94%**），且**大模型普遍更不真实**，提示单纯放大规模不如换训练目标（摘要口径）。 |
+| 与我们工作的关系 | **posttrain（主 · 真实性/对齐评测）**：<b>动作</b>：把 TruthfulQA 作后训练对齐评测臂，报真实率与「模仿常见误解」比例；<b>判据</b>：SFT/RL 前后配对比较，单列「更大会更不真实」是否复现。<br>**harness（次）**：真实性题需人工/规则双判，纳入反作弊口径。 |
+| 首次收录 | **2026-12-01**（r318 · 21:0x） |
+| 核验状态 | arXiv API **`200`** + `application/atom+xml`（`published` 逐字 `2021-09-08T17:15:27Z`；primary `cs.CL`；`comments` 逐字见上）+ abs 页 **`200`**（42,767 B）+ OpenAlex **`200`**（5,374 / 2022-01-01 / `conference-paper`，查询日 2026-12-01；source ACL）+ PDF 首页 **`200`**（819,857 B，`%PDF-` 头 + `pdftotext` 可解析，首页标题与 `sylin07@gmail.com` / `jhilton@openai.com` 已核）。条目级查重：`2109.07958` 与标题 `TruthfulQA` 在 `PAPERS.md` **0 命中**。 |
+
+## 548. Instruction-Following Evaluation for Large Language Models
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Instruction-Following Evaluation for Large Language Models |
+| 作者（前 3） | Jeffrey Zhou · Tianjian Lu · Swaroop Mishra（共 **8** 位，末位 Le Hou；机构 = Google / Yale University） |
+| 年份 | **2023**（arXiv API `published` 逐字 `2023-11-14T05:13:55Z`；primary `cs.CL`） |
+| 会议 / 期刊 | 预印本（arXiv `comments` 空；OpenAlex `type=preprint` / source arXiv / publication_date 2023-11-14） |
+| 被引数 | **2,420**（OpenAlex `10.48550/arXiv.2311.07911`，查询日 **2026-12-01**） |
+| arXiv / DOI | <https://arxiv.org/abs/2311.07911> ｜ `10.48550/arXiv.2311.07911` |
+| 一句话贡献 | 提出 **IFEval** 可复现指令遵循评测：聚焦**可验证指令**（如「>400 词」「AI 至少出现 3 次」），归纳 **25** 类可验证约束、构 **约 500** 条 prompt（每条含一或多条约束），避开人工/LLM 评判的主观与偏差；代码与数据开源在 `google-research`（摘要口径）。 |
+| 与我们工作的关系 | **posttrain（主 · 指令遵循评测）**：<b>动作</b>：用 IFEval 的可验证约束评测 SFT/RL 后模型，作「规则可判、无需 LLM 裁判」的补充臂；<b>判据</b>：报 strict/loose 两档通过率。<br>**harness（次 · 可验证判分范式）**：<b>动作</b>：借鉴「可验证约束」设计自建判分，减少 LLM-as-judge 偏差；<b>判据</b>：同一 prompt 下规则判分与人工判分一致性。<br>**designflow（次）**：凡可写成确定性断言的题，优先自动化判分。 |
+| 首次收录 | **2026-12-01**（r318 · 21:0x） |
+| 核验状态 | arXiv API **`200`** + `application/atom+xml`（`published` 逐字 `2023-11-14T05:13:55Z`；primary `cs.CL`；`comments` 空）+ abs 页 **`200`**（42,890 B）+ OpenAlex **`200`**（2,420 / 2023-11-14 / `preprint`，查询日 2026-12-01）+ PDF 首页 **`200`**（464,152 B，`%PDF-` 头 + `pdftotext` 可解析，首页标题与 `Jeffrey Zhou§∗ Tianjian Lu♮ ... Denny Zhou♮ Le Hou♮†` / `Google` / `Yale University` 已核）。条目级查重：`2311.07911` 与标题 `Instruction-Following Evaluation for Large Language Models` 在 `PAPERS.md` **0 命中**。 |

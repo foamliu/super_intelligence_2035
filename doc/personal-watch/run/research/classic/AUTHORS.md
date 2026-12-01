@@ -7083,9 +7083,9 @@
 | 机构 | **Google DeepMind**（Self-Debug `2304.05128` 一作；ICLR 2024） |
 | 代表论文 | Teaching Large Language Models to Self-Debug（arXiv `2304.05128`，B 轨 **#543**，**一作**；共 4 位，末位 Denny Zhou） |
 | 邮箱 | ~~**PDF 首页单源** `xinyunchen@google.com`~~ → **❌ 已失效（退信）**（arXiv PDF `2304.05128v2` 首页明文；2026-12-01 18:07 发送后即收 Google DSN `Address not found`/`NoSuchUser`，INBOX #77 ⇒ 该地址不可达，待查本人当前主页） |
-| 主页 | **未核到**（`xinyunchen.github.io` / `xinyun-chen.github.io` 均 `404`，不猜域名） |
-| X 账号 | **未找到 X**（不猜 handle） |
-| 状态 | **已发信→退信**（2026-12-01 18:07 CST，作者请教信 **#224**，中文 ≤300 字；DSN 2026-12-01 02:07 PST = 退信，待改投现机构） |
+| 主页 | **未核到**（`xinyunchen.github.io` / `xinyun-chen.github.io` 均 `404`，不猜域名；2026-12-01 21:0x 复核：`xinyun-chen.github.io` 仍 `404`，Google Scholar 页在但未取到机构邮箱） |
+| X 账号 | **未找到 X**（不猜 handle；21:0x 未读到本人 X 外链） |
+| 状态 | **已发信→退信**（2026-12-01 18:07 CST，作者请教信 **#224**，中文 ≤300 字；DSN 2026-12-01 02:07 PST = 退信；21:0x 复核仍未寻到 A 级改投地址，**待下轮经 X / 合著者 / 机构页继续查**） |
 | 备注 | 语言=**中文**。信里问：① 无单元测试、只有执行结果/日志的 EDA 脚本场景，「执行 + 自然语言解释」回路对 2B 小模型是否有效；② 反馈消息复用失败预测时如何防「一次错误执行被固化进上下文」的错误传播、有无筛选/回滚判据；③ 最难 Spider 题 +9% 来自多轮调试还是解释本身，若用「规则可验证检查器」代替单元测试，调试轮数与收益如何权衡。对 harness（自修正回路）/ posttrain（轨迹数据）/ designflow（结构化反馈）相关。 |
 
 ### 508. Trevor Darrell
@@ -7113,3 +7113,68 @@
 | X 账号 | **未找到 X**（不猜 handle） |
 | 状态 | **仅建档**（无可发 A 级邮箱） |
 | 备注 | 语言=**英文**。MPNN 图消息传递统一框架对 harness（图结构判分）/ designflow（图题保真）/ vision（布局图表示）相关。 |
+
+### 510. Rowan Zellers
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Rowan Zellers（`语言=英文(判据=英文姓名族属 + 美国机构)`） |
+| 机构 | **University of Washington**（Paul G. Allen School；HellaSwag `1905.07830` 一作；ACL 2019） |
+| 代表论文 | HellaSwag: Can a Machine Really Finish Your Sentence?（arXiv `1905.07830`，B 轨 **#545**，**一作**；共 5 位，末位 Yejin Choi） |
+| 邮箱 | **未找到 A 级明文**（本人主页 `rowanzellers.com` `200` 但页内无明文邮箱 ⇒ 不猜地址、暂不发信） |
+| 主页 | <https://rowanzellers.com/>（`200`，41,521 B） |
+| X 账号 | **`@rown`**（双源：本人主页内链 `twitter.com/rown` + 页内 handle 文本 `@rown` + `x.com/rown` 只读 `200`，`<title>`=`Rowan Zellers (@rown) / X` 已核） |
+| 状态 | **仅建档**（X 已核验；无 A 级邮箱） |
+| 备注 | 语言=**英文**。HellaSwag 的对抗过滤造题范式对 harness（难例筛选）/ pretrain（L2 常识评测）相关。 |
+
+### 511. Peter Clark
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Peter Clark（`语言=英文(判据=英文姓名族属 + 美国机构)`） |
+| 机构 | **Allen Institute for AI（AI2）**（ARC `1803.05457` 一作；2018） |
+| 代表论文 | Think you have Solved Question Answering? Try ARC, the AI2 Reasoning Challenge（arXiv `1803.05457`，B 轨 **#546**，**一作**；共 7 位，末位 Oyvind Tafjord） |
+| 邮箱 | **A 级** `peterc@allenai.org`（AI2 官方个人页 <https://allenai.org/team/peterc> `200` 明文；且 arXiv PDF 首页 `{peterc,...}@allenai.org` 佐证，2026-12-01 21:0x 复核） |
+| 主页 | <https://allenai.org/team/peterc>（`200`，17,611 B） |
+| X 账号 | **未找到 X**（官方页无本人 X 外链，不猜 handle） |
+| 状态 | **仅建档**（A 级邮箱；本轮 21:00 今日 12/12 不发信，留待后续时窗） |
+| 备注 | 语言=**英文**。ARC（Easy/Challenge 分档 + 1,400 万句语料）对 pretrain（L2 复杂推理评测）/ data（语料与去污染）/ harness 相关。 |
+
+### 512. Stephanie Lin
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Stephanie Lin（`语言=英文(判据=英文姓名族属 + 英国机构)`） |
+| 机构 | **University of Oxford**（TruthfulQA `2109.07958` 一作；ACL 2022） |
+| 代表论文 | TruthfulQA: Measuring How Models Mimic Human Falsehoods（arXiv `2109.07958`，B 轨 **#547**，**一作**；共 3 位，末位 Owain Evans） |
+| 邮箱 | **PDF 首页单源** `sylin07@gmail.com`（arXiv `2109.07958v2` 首页明文 `Stephanie Lin / University of Oxford / sylin07@gmail.com`；`stephanietlin.github.io` 本机 `404` ⇒ 仅 PDF 单源） |
+| 主页 | **未核到可访问主页**（`stephanietlin.github.io` `404`，不猜域名） |
+| X 账号 | **未找到 X**（不猜 handle） |
+| 状态 | **仅建档**（PDF 单源 Gmail；本轮不发信） |
+| 备注 | 语言=**英文**。TruthfulQA（真实性 / 模仿人类误解）对 posttrain（对齐 / 真实性评测）/ harness 相关。 |
+
+### 513. Owain Evans
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Owain Evans（`语言=英文(判据=英文姓名族属 + 英国机构)`） |
+| 机构 | **University of Oxford / UK AI Safety Institute**（TruthfulQA `2109.07958` 末位/资深；ACL 2022） |
+| 代表论文 | TruthfulQA: Measuring How Models Mimic Human Falsehoods（arXiv `2109.07958`，B 轨 **#547**，**末位**；共 3 位，一作 Stephanie Lin） |
+| 邮箱 | **A 级** `owain@truthful.ai`（本人主页 <https://owainevans.github.io/> `200` 明文，2026-12-01 21:0x 复核） |
+| 主页 | <https://owainevans.github.io/>（`200`，51,390 B） |
+| X 账号 | **`@OwainEvans_UK`**（双源：本人主页同时含 `twitter.com/OwainEvans_UK` 与 `x.com/OwainEvans_UK` 外链 + `x.com/OwainEvans_UK` 只读 `200`，`<title>`=`Owain Evans (@OwainEvans_UK) / X` 已核） |
+| 状态 | **仅建档**（A 级邮箱 + X 已核；本轮 21:00 今日 12/12 不发信） |
+| 备注 | 语言=**英文**。TruthfulQA 对 posttrain（真实性 / 反事实模仿）/ harness 相关。 |
+
+### 514. Le Hou
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Le Hou（`语言=英文(判据=姓名族属未定 + 美国 Google 机构，按英文兜底；不臆断中文名)`） |
+| 机构 | **Google**（IFEval `2311.07911` 末位/通讯；2023） |
+| 代表论文 | Instruction-Following Evaluation for Large Language Models（arXiv `2311.07911`，B 轨 **#548**，**末位/通讯**；共 8 位，一作 Jeffrey Zhou〔Yale〕） |
+| 邮箱 | **PDF 首页单源** `lehou@google.com`（arXiv `2311.07911v1` 首页明文 `Correspondence to: lehou@google.com`；⚠️ Big Tech 地址随离职可能失效，参照 #224 退信教训，发信前优先核本人当前主页） |
+| 主页 | **未核到本人可访问主页**（不猜域名） |
+| X 账号 | **未找到 X**（不猜 handle） |
+| 状态 | **仅建档**（PDF 单源；本轮不发信） |
+| 备注 | 语言=**英文**。IFEval（25 类可验证约束 / ~500 prompt / 规则判分）对 posttrain（指令遵循评测）/ harness（可验证判分范式）/ designflow 相关。 |
