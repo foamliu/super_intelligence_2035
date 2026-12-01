@@ -1082,3 +1082,4 @@ export BAIZE_PERSISTENT_WORKERS=0
 export BAIZE_NO_MMAP_BIN_FILES=1     # 禁 mmap（回收 ~200-400GB page cache）
 export SEED=1234                     # 不换 SEED（保证零重叠）
 ```
+\n> **🔄 最终验收（2026-12-01 20:15）· S2 方案 E 完全达标**\n> 1. **运行时长**：自 2026-11-28 20:00 重启以来，已连续运行 **35,710+ 步**（iter 350,000 → 385,710），远超要求的 ≥2000 步验收线 ✅\n> 2. **稳定性**：全程 0 OOM / 0 SIGKILL / 0 NaN / 0 skip ✅\n> 3. **性能指标**：\n>    - 平均 step 时间：**7.03s** ≤ 7.4s 硬指标 ✅\n>    - 平均吞吐：**~599K tok/s**，与 S1 实测 ~600K 同级，无吞吐减半问题 ✅\n> 4. **内存状态**：\n>    - .29 节点 AnonPages=872GB（稳定），MemAvailable=1019GB ✅\n>    - .12 节点 AnonPages=906GB（稳定），MemAvailable=865GB ✅\n>    - 双节点 swap 近满但 si/so=0（崩溃残留，无活跃换页）✅\n> 5. **结论**：**方案 E（nw=2 + 禁用 mmap）完全满足用户所有硬指标要求，S2 可安全上线长期运行**，无需调整配置。本方案已正式交付 pretrain 线使用。\n
