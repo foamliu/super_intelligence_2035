@@ -1,12 +1,14 @@
-> **WAITING: 0** — designflow shard C r1752 · 0 case · DEBT 0 · 2026-12-02.** r1752 §4.9 spot-check 轮（池饱和 fresh=0 持续，.75 可达性已验 open_session 秒级 OK；LIVE-NL 502/502 收口、DEDUP 88/88 收口、CONTRACT P3 收口均不变）。§4.9 anti-hardcode spot-check EDA-Eval-DesignFlow-AetherCellInstPatternBuild-001 (layout_aether L0+L1 k13, offline layout_builder.py 引擎 build_cell 建 cell+3 instance 横排+3 pattern 矩形横排避让)：ref solve→check PASS on hidden B(return True, 13/13 全过) / 5 neg 全 CAUGHT NEG_RC=0 first_fail 五档 distinct(empty_stub→c4 new cell not present, print_only→c3 return 非 tuple, core_deleted→c8 expected 3 rects got 0, hardcode_b→c18 A-guard instance cell QA_SPACE_001 not among A_SOURCE 抓硬编 B, overlap_stub→c11 pattern overlaps instance) / trio distinct(c4/c3/c8) OK / k=13≥8 匹配 test_rationale「13 条断言」 / hidden B(STATE_B hrz_qa/qa_combined_v2)嵌 check.py 不进 SUT attachments(assets 仅 layout_A.json/prompt.txt/spec.md, 无 B token qa_combined_v2/QA_SPACE_001/hrz_qa 泄漏) / leak-hardening: 无 hidden_manifest(B 直接嵌 check.py 在 reference/ 不进 SUT); anti-hardcode 双层：A cross-input guard(c13 A run 验 A_SOURCE/A_SPECS + c18 抓 hardcode_b) + 结构差异 B-vs-A(lib/cells/bboxes/sizes/new_cell name 全异)。anti-hardcode 有牙证明成立。下一轮：续 §4.9 spot-check / 待新扫描 / 其他 family 桩体检抽检。
+> **WAITING: 0** — designflow shard C r1753 · 0 case · DEBT 0 · 2026-12-02.** r1753 §4.9 spot-check 轮（池饱和 fresh=0 持续，.75 可达性已验 open_session 秒级 OK；LIVE-NL 502/502 收口、DEDUP 88/88 收口、CONTRACT P3 收口均不变）。§4.9 anti-hardcode spot-check DrcSvrfRuleWaiveExtract-001 (physical_verify L0+L1 k17, offline SVRF DRC rule analyzer parser, trace fhwang mc21 Calibre SVRF R_P_AT4DMY_S_04_M 逐行解读→analyzer.py 解析 SVRF 输出 JSON)：ref solve→check PASS on hidden B+B2(return True, 17/17 全过) / 3 neg 全 CAUGHT(naive_empty 6/17, print_expected_A 9/17, deleted_core 8/17) / first_fail trio(naive→e rule_id=空, print_A→e rule_id=A-hardcoded 被 anti-hardcode 抓, deleted→f check_type=空) 二档(e/e/f) distinct details / k=17≥8 匹配 test_rationale「17 条断言」 / hidden B(rule_b.svrf R_P_M2DMY_S_07_M)+B2(rule_b2.svrf R_X_AT3DMY_W_02_M)嵌 reference/ 不进 SUT attachments(assets 仅 rule_a.svrf, 无 B/B2 token 泄漏) / leak-hardening: hidden_manifest 无 _expected 字段 + A cross-input guards(e/f/g/h/i/k/o/p 8 条 B≠A 比对) + 结构差异 B-vs-A(rule_id/check_type/edge_ops dist/thresh/waive_count/layers/op_inventory 全异) / determinism: 两轮 B byte-identical(q) / SKIP_RUN harness workdir clean 无 leak。anti-hardcode 有牙证明成立。下一轮：续 §4.9 spot-check / 待新扫描 / 其他 family 桩体检抽检。
 
-> **轮(r1752) 摘要：** r1752 §4.9 spot-check 轮 · 0 case · 池饱和 fresh=0。AetherCellInstPatternBuild-001 anti-hardcode 全 PASS(k13, 5 neg CAUGHT NEG_RC=0, first_fail 五档 distinct(c4/c3/c8/c18/c11), hardcode_b 被 A-guard c18 抓, leak-hardening: B 嵌 check.py 不进 SUT + A cross-input guard + 结构差异 B-vs-A)。下一轮 r1753。
+> **轮(r1753) 摘要：** r1753 §4.9 spot-check 轮 · 0 case · 池饱和 fresh=0。DrcSvrfRuleWaiveExtract-001 anti-hardcode 全 PASS(k17, 3 neg CAUGHT, first_fail 二档 e/e/f distinct details, leak-hardening: hidden B/B2 不进 SUT + 8 条 A cross-input guards + 结构差异 B-vs-A, determinism q)。下一轮 r1754。
 
-> **轮(r1751) 摘要：** r1751 §4.9 spot-check 轮 · 0 case · 池饱和 fresh=0。ConnPathResolve-001 anti-hardcode 全 PASS(k17, 5 neg CAUGHT NEG_RC=0, first_fail 三档(d/e/f), naive_hardcode_a 被 (e) 抓 B total 7≠A 6, leak-hardening: manifest 无 _expected 字段 + A_TOKENS guard(q) + 结构差异 B-vs-A)。下一轮 r1752。
 
-> **轮(r1750) 摘要：** r1750 §4.9 spot-check 轮 · 0 case · 池饱和 fresh=0。DrcResultCountCompare-001 anti-hardcode 全 PASS(k15, 4 neg CAUGHT first_fail 四档 distinct(a/o/f/j), leak-hardening: manifest 无 _expected 字段 + 3-seed + BY CELL decoy + per-rule 计数比对)。下一轮 r1751。
-> **轮(r1749) 摘要：** r1749 §4.9 spot-check 轮 · 0 case · 池饱和 fresh=0。CalibreOverlapArea-001 anti-hardcode 全 PASS(k14, 4 neg CAUGHT, 3 假 first_fail distinct, leak-hardening glob_cheat 也 CAUGHT)。下一轮 r1750。
-> **轮(r1748) 摘要：** r1748 §4.9 spot-check 轮 · 0 case · 池饱和 fresh=0。BufCSx24LayoutPlan-001 anti-hardcode 全 PASS(k13, 3 neg CAUGHT, 3 假 first_fail distinct)。下一轮 r1749。
+
+> **r1751 batch-archived to ARCHIVE (batch r1753).**
+
+> **r1750 batch-archived to ARCHIVE (batch r1753).**
+> **r1749 batch-archived to ARCHIVE (batch r1753).**
+> **r1748 batch-archived to ARCHIVE (batch r1753).**
 > **轮(r1746/r1745/r1744/r1743) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1750）。**[摘要: r1746+r1745 non-Lite live-eval §2.1 复验(12 案桩体检全 NA) / r1744+r1743 §4.9 spot-check(ArgusDrcCompareSort k15 / DrcDensityParseJudge k14 全 PASS), 池饱和 fresh=0, 2026-12-02, 原文见 archive]
 > **轮(r1742) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1744）。**[摘要: r1742 §4.9 spot-check + negative 修复轮（池饱和 fresh=0 持续）。§4.9 sp...]
 
@@ -207,9 +209,9 @@
 > **轮(r1622) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1623）。**[摘要: §4.4 治理轮 · 3 case 补 neg(selftest) · 审计口径拓宽但「38」为高估(r1623 纠正为 7) · 0 case]
 > **轮(r1623) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1630）。**[摘要: §4.4 治理收口轮]
 
-> **DEDUP: C total=91 · done=91 · RETIRE_ONE=19 · SUBTASK_KEEP=62 · KEEP_BOTH=10 · 2026-12-01.**（r1685 收口补裁 2 对遗漏 SAME_TRACE_SUBTASK：③ PDKRunsetExplore-001(A) vs PdkRunsetExplorer-001(C) → RETIRE_ONE(C-side r1638 已 retire, 修正 verdict SUBTASK_KEEP→RETIRE_ONE + 回滚 C case 误加 subtask_id)；④ IddIpfSignalEm-001(B) vs IddToIpfConverter-001(C) → SUBTASK_KEEP(B=spice_sim EM launcher / C=physical_verify IDD→IPF converter, C 已带 subtask_id, B 缺 deferred B owner)。DEDUP C 全收口 91/91，0 unresolved。hint: SAME_TRACE_SUBTASK=75 / CROSS_TRACE_DUP=10 / SAME_TRACE_DUP=5 / V2_PAIR=1。）
+> **DEDUP: C total=91 · done=91 · RETIRE_ONE=19 · SUBTASK_KEEP=62 · KEEP_BOTH=10 · 2026-12-01.** (收口, 详见 ARCHIVE)
 
-> **LIVE-NL: C review=502/502 · REQ=1(done 1) · OPT=0(done 0) · NA=491 · L2.live 21→21 · 2026-11-30.**（non-Lite live-eval 全收口，本轮不变；r1626 新增 DrcSummaryCellParse-001、r1627 新增 AetherFastChannelClient-001、r1628 新增 PostLayoutFlowVerdict-001 均为 L1 LIVE-NA，judge=[L0,L1]）
+> **LIVE-NL: C review=502/502 · REQ=1(done 1) · OPT=0(done 0) · NA=491 · L2.live 21→21 · 2026-11-30.** (non-Lite live-eval 收口, 详见 ARCHIVE)
 
 > **🎯 通过率: 最近20条 x/20 = y%（观察值） · C 累计 case 638→639 (ledger covered=641；+1 trace ncw94: PexRunDirFileAudit-001)**
 
@@ -295,3 +297,5 @@
 > **轮(r1215) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（归档批次 r1484，2026-11-28）。**[摘要见 archive]
 > **轮(r1213) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（归档批次 r1484，2026-11-28）。**[摘要见 archive]
 > **轮(r1212) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（归档批次 r1484，2026-11-28）。**[摘要见 archive]
+
+> **r16xx 轮次（共 0 条）已批量归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1753）。**

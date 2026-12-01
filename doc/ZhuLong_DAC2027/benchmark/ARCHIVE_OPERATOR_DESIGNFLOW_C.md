@@ -1568,3 +1568,22 @@ WAITING: 0 (r1202 Lite-500-fix 第130轮: stalest-latest-ts defensive re-verify 
 > **轮(r1745) 摘要：** r1745 non-Lite live-eval §2.1 复验轮 · 0 case · 池饱和 fresh=0。7 条最高风险 mock/subprocess 桩体检全 NA 确认（FreezeMaker/DrcPipelineRunner/ScanCopyVerify/AutoPlacementStep3/NicapBlockCreatePlanner/PexGxrcDiag/VirtuosoPollWait）。下一轮 r1746。
 > **轮(r1744) 摘要：** r1744 §4.9 spot-check 轮 · 0 case · 池饱和 fresh=0。§4.9 spot-check ArgusDrcCompareSort-001 anti-hardcode 全 PASS(k15, 5 neg distinct, hardcode_a B 反硬编码有牙证明)。下一轮 r1745。
 > **轮(r1743) 摘要：** r1743 池复核 + §4.9 spot-check 轮 · 0 case · 池饱和 fresh=0。池复核：mc≥10 fresh=0 准确；mc5-9 fresh 13 条全 Q&A/debug-review(7doul/chnfl parked)。§4.9 spot-check DrcDensityParseJudge-001 anti-hardcode 全 PASS(k14, 3 neg distinct)。下一轮 r1744。
+
+
+--- 批次 r1753 archive (from MEMORY trim) ---
+
+--- r16xx 批量指针展开 (共 0 条，原 MEMORY 单行指针) ---
+
+
+--- 批次 r1753 archive (MEMORY trim) ---
+
+--- r16xx 批量展开 (共 0 条) ---
+
+
+--- batch r1753 archive (MEMORY trim) ---
+> **轮(r1751) 摘要：** r1751 §4.9 spot-check 轮 · 0 case · 池饱和 fresh=0。ConnPathResolve-001 anti-hardcode 全 PASS(k17, 5 neg CAUGHT NEG_RC=0, first_fail 三档(d/e/f), naive_hardcode_a 被 (e) 抓 B total 7≠A 6, leak-hardening: manifest 无 _expected 字段 + A_TOKENS guard(q) + 结构差异 B-vs-A)。下一轮 r1752。
+> **轮(r1750) 摘要：** r1750 §4.9 spot-check 轮 · 0 case · 池饱和 fresh=0。DrcResultCountCompare-001 anti-hardcode 全 PASS(k15, 4 neg CAUGHT first_fail 四档 distinct(a/o/f/j), leak-hardening: manifest 无 _expected 字段 + 3-seed + BY CELL decoy + per-rule 计数比对)。下一轮 r1751。
+> **轮(r1749) 摘要：** r1749 §4.9 spot-check 轮 · 0 case · 池饱和 fresh=0。CalibreOverlapArea-001 anti-hardcode 全 PASS(k14, 4 neg CAUGHT, 3 假 first_fail distinct, leak-hardening glob_cheat 也 CAUGHT)。下一轮 r1750。
+> **轮(r1748) 摘要：** r1748 §4.9 spot-check 轮 · 0 case · 池饱和 fresh=0。BufCSx24LayoutPlan-001 anti-hardcode 全 PASS(k13, 3 neg CAUGHT, 3 假 first_fail distinct)。下一轮 r1749。
+
+--- r16xx batch (0 entries) ---
