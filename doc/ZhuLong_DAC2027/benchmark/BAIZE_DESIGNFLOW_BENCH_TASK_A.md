@@ -248,6 +248,7 @@
 4. **只读纪律**：对 698 机只 `find`/`ls`/`cat`/`head -c`/`awk`/`python3` 只读；🚫 写目标机、🚫 `rm`/`tee`/`>`；🚫 本机自扫；🚫 lineage 自审计 / §X 递归。
 5. **git 双仓**：workspace → `super_intelligence_2035` **main**；用例产物 → `EDA-Flow-Bench` **master**；🚫 `git add -A`。
 6. **体积**：本 TASK ≤32KB（红线 40KB）、MEMORY ≤32KB；超限按 §8 归档（原文搬 ARCHIVE，留 1 行指针）。
+7. **prompt 与附件路径一致**（2026-12-01 软约束，新题强制，旧题不追溯）：prompt 若提生产路径（`/rundata/<产品线>/...` / `/proj/<产品线>/...`）作为场景背景，**必须**在同一 prompt 里明确告知附件位置（如「附件 `dc.log` 是该日志的精简版」「你拿到 `assets/<file>`」）。被测 agent 在沙箱里访问不了生产路径，靠附件包作业——不告知附件位置会让 agent 困惑该读什么。trace-faithful 保留用户原话（含真实路径）作为场景叙述是正确设计，但**原话之后要补一句指引附件**。
 
 ## 2. 环境速查
 
