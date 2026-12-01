@@ -1921,3 +1921,4 @@ y4kgh	zjqiao	hfeahpc505	88	spice_sim	parked	EDA-Eval-DesignFlow-CrcAlertFixGen-0
 1795435608447_3rxoy	e0048306	hfeg0plg88	111	characterization	parked		2026-12-01 21:54	non-portable: virtuoso 你好闲聊 + 项目库依赖 (r1648 deepread, r1649 park)
 1795604106515_tuh6e	devonma	hfhds201	104	characterization	parked		2026-12-01 21:54	non-portable: MatrixRun 进度报告, 依赖 /rundata live sim dirs (r1648 deepread, r1649 park)
 1795661593128_wgir6	steveny	hfeg0pnd001	103	characterization	parked		2026-12-01 21:54	non-B: eda_agent skill 结构重构, 非 spice/char (r1648 deepread, r1649 park)
+1795397877310_vd66h.messages.json	tongni	hfeg0plg65	77	spice_sim	case	EDA-Eval-DesignFlow-NetlistR1234CheckProduce-001	2026-12-01 23:11	
