@@ -1,6 +1,41 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 1
+> 🆕 **用户令 · 2026-12-01 — r3 eval 后：补齐 r2 predict → infra 重跑 → 存档 → 3-run HTML 报告** · ⏳ 待 r3 eval 完成后执行
+>
+> **执行顺序（严格串行，r3 eval 完成后启动）**：
+>
+> **阶段A：补齐 r2 predict**
+> 1. r2 之前有 12 题 quota_blocked/infra 失败未跑完（各路 1-7 题不等）。统计 `predictions_doubao_pro_run2/` 各 harness 缺失的 case_id。
+> 2. 用 `launch_doubao_7way.sh` 同参数（doubao-pro / nice19 / OMP8）对缺失 case 逐路补跑 predict。
+> 3. 补跑完成后重新 merge + eval r2，更新 `eval_doubao_pro_*_run2.json`。
+> 4. 存档：将更新后的 r2 eval JSON 妥善保存，**切勿覆盖或遗失** r2 原始 eval 结果（如有更新，旧值记入 commit message 供追溯）。
+>
+> **阶段B：infra 失败 case 排查与重跑（r1+r2+r3 全三轮）**
+> 1. 逐路逐轮检查 eval 结果中 rc≠0 的 case（之前 r2 有 4 路 docker 404 失败）。
+> 2. 区分 `infra` 失败（docker/gw_proxy/quota/timeout）vs `能力` 失败（patch 不对/未解决）。
+> 3. 仅对 infra 失败的 case 重跑 eval（不重跑 predict，除非 predict 也因 infra 缺失）。
+> 4. 重跑后更新对应 eval JSON，旧值记入 commit message。
+>
+> **阶段C：存档**
+> 1. 三轮 eval JSON 统一命名为 `eval_doubao_pro_{harness}_run{N}.json`（已有命名保持不变）。
+> 2. predictions 目录命名为 `predictions_doubao_pro_run{N}/`（已有命名保持不变）。
+> 3. 确认 r1/r2/r3 三轮的 predictions + eval JSON + progress JSON + eval log dirs 全部齐全且未被覆盖。
+> 4. tarball 落盘到 `/nas_train/app.e0031982/harness_work/`（附 sha256 + 文件数清单）。
+>
+> **阶段D：生成 8-way 横评 3-run 中文 HTML 报告**
+> 1. 用 `gen_report_doubao_pro_8way_3run.py` 生成最终报告，输出到 `doc/BaiZe-ISEDA2027/reports/`。
+> 2. 报告内容：8 路 × 3 轮主表（run1/run2/run3 Pass@1 + mean±std）、McNemar 配对检验（r1vsr2 / r2vsr3 / r1vsr3）、token 汇总。
+> 3. 报告为中文、自包含 HTML（0 外链 0 script）。
+> 4. 生成 `harness_3run_summary.json` 供复核。
+> 5. commit + push：`harness: 3-run 8-way 横评完成（r2 补齐 + infra 重跑 + 存档 + HTML 报告）`
+>
+> **纪律**：
+> - 严格串行：阶段A→B→C→D，不并行。
+> - r1/r2/r3 原始产物任何时候不得删除/覆盖；更新 eval JSON 时旧值记 commit message。
+> - nice19 + OMP≤8 + pretrain step≤7.4s 监控。
+> - 报告中各 harness 显示版本号（cline-patched 3.0.76 / opencode v1.19.6 / cc 2.1.332 / pi 1.6.1 / hermes git.e0dcc39 / codex 0.172.0 / dsh 0.2.2rc2 / zhulong 无policy）。
+
 > ✅ **用户令 · 2026-11-29 08:2x — 跑完 r2 → 妥善保存 → 启动 r3** · 阶段A(r2 done)+B(r2 saved)+C(r3 predict resumed) 进行中
 >
 > **当前状态 2026-12-01 16:46**：r3 predict RUNNING — 3950/4000=98.75%·7路DONE已退出(hermes499/opencode498/codex498/cc496/pi493/cline-patched492/dsh490)·zhulong477/500(23 remaining·当前pytest-dev__pytest-7521进行中·rate~1/3-4min·ETA predict~17:50-18:15)→watcher(PID2696904·ppid=1·setsid·alive)poll90s→procs=0→15s grace→setsid eval_run3_background.sh(8路eval nice19/OMP8→rename _run3 JSON→gen_report_doubao_pro_8way_3run.py→StageB tarball+sha256+harness_work+git push)全自动·无需人工。健康PASS(gw_proxy×3 alive[403=auth-required·workers writing OK]·load32/224=14%·mem avail974G·/nas_train26T·/tmp60G·0失控·0 eval进程[严格串行✅]·0 r3 eval JSON[predict未完✅])·pretrain GPU 97-100%util·step~7.0s≤7.4s gate✅·0真429/quota·四证PASS(r1 INTACT 4007pred 8路evalJSON·r2 COMPLETE 3988pred 8路evalJSON·r1.tar101M+r2.tar38M sha256=OK已落harness_work)·严格串行(仅r3 zhulong predict在跑·r1/r2未动)·📦体积:TASK≈37KB/MEMORY≈26KB
