@@ -1,19 +1,18 @@
 WAITING: 0
 
-## 进度快照（#3887 · 2026-12-02 03:10）
+## 进度快照（#3888 · 2026-12-02 03:19）
 
-**S2 训练健康**：✅ MONITORING (step avg10=7475ms ⚠️ ABOVE 7.4s gate for 3rd consecutive round (#3885=7552→#3886=7439→#3887=7475); spike@389000=8142ms still in window; baseline excl. spike ≈7401ms AT gate; last-3 avg=7387ms ✅ below gate; last step=7312ms ✅ below gate; load 31.07/30.42/30.11 stable; 0NaN/0skip; loss avg10≈1.509 stable; training NOT crashed, iter advancing normally; pretrain read-only per 11-28 exception; ⚠️ 待运维处理 — avg10 >7.4s 持续 3 轮，但 baseline 在 gate 线、训练无异常)
-- iter=389090/700000 (55.6%) | latest ckpt=iter_0388000 (saved 00:54 Dec 2) | next=390k (ETA ~04:59 Dec 2, ~910 steps × ~7.4s ≈ 1.9h)
-- step avg10=7475ms (last 10: 8142/7357/7350/7310/7442/7460/7530/7451/7399/7312ms; range 7310-8142ms; 1/10 above 7.8s (8142@389000); last-5 avg=7430ms above gate ⚠️; last-3 avg=7387ms below gate ✅; last step=7312ms below gate ✅; baseline excl. spike ≈7401ms at gate) | loss avg10≈1.509 (range 1.494-1.540; last=1.504) | 0NaN/0skip ✅ (38909+ clean since S2 start)
-- GPU .29: 8/8 100% util ~74GB/81GB ✅ | GPU .12: 8/8 95-100% util ~74GB/81GB ✅ | LR=1e-3 (S2 stable) | grad norm 0.079-0.423 (normal; loss-scale=1.0)
-- 系统内存 .29: 880G used/968G avail | swap 7/7G full si/so=0 ✅ | load 31.07/30.42/30.11 (stable) | vmstat 90% idle
-- 系统内存 .12: 913G used/913G avail | swap 1/7G(6G free) si/so=0 ✅ | load ~26 stable | D1 分词 5/8 done, OMI SIGSTOP'd
-- **Step time 趋势**：avg10=7475ms ⚠️ ABOVE gate 3 consecutive rounds（#3885=7552→#3886=7439→#3887=7475）。Spike@389000=8142ms (slightly higher than rolled-out spike@388910=8089ms) keeps avg10 above gate. Baseline excl. spikes ≈7401ms (right at gate). last-3 avg=7387ms ✅ below gate; last step=7312ms ✅. Spikes appear periodic (~10-20 iter apart, ~800ms above baseline), likely NFS I/O or data watcher OMI SIGSTOP/SIGCONT cycle. No eval running, no ckpt save, no CPU contention. Training fundamentally healthy (0NaN/0skip, loss stable, GPU 100%). Per 11-28 exception: pretrain 只读监控，不干预训练。**⚠️ 待运维处理**：avg10 >7.4s 已持续 3 轮，但非训练退化（baseline at gate, spikes transient）；若运维认为需干预（如调整 nw/OMI），pretrain 可执行。
+**S2 训练健康**：✅ HEALTHY (step avg10=7360ms ✅ BELOW 7.4s gate — RESOLVED from 3-round above-gate streak #3885-#3887; spike@389910=8089ms rolled out of avg10 window as predicted; last-3 avg=7317ms ✅; last-5 avg=7341ms ✅; last step=7365ms ✅; 0/10 above 7.5s; range 7232-7451ms tight; load 30.38/29.81/29.87 stable; 0NaN/0skip; loss avg10≈1.508 stable; training NOT crashed, iter advancing normally; pretrain read-only per 11-28 exception)
+- iter=389160/700000 (55.6%) | latest ckpt=iter_0388000 (saved 00:54 Dec 2) | next=390k (ETA ~05:02 Dec 2, ~840 steps × ~7.36s ≈ 1.7h) ← **10k boundary, autoqueue will eval L1**
+- step avg10=7360ms (last 10: 7451/7399/7312/7362/7375/7449/7304/7355/7232/7365ms; range 7232-7451ms; 0/10 above 7.5s; 2/10 above 7.4s (7451+7449, both <7.5s); last-5 avg=7341ms ✅ below gate; last-3 avg=7317ms ✅ below gate; last step=7365ms ✅ below gate) | loss avg10≈1.508 (range 1.498-1.523; last=1.504) | 0NaN/0skip ✅ (38916+ clean since S2 start)
+- GPU .29: 8/8 95-100% util ~74GB/81GB ✅ 53-62°C | LR=1e-3 (S2 stable) | grad norm 0.077-0.180 (normal; 1 transient spike 1.293@389030 recovered immediately; loss-scale=1.0)
+- 系统内存 .29: 881G used/968G avail | swap 7/7G full si/so=0 ✅ | load 30.38/29.81/29.87 (stable) | vmstat 88% idle
+- **Step time 趋势**：avg10=7360ms ✅ BELOW gate — **RESOLVED**. 3-round above-gate streak (#3885=7552→#3886=7439→#3887=7475) ended as spike@389910=8089ms rolled out of avg10 window (predicted in #3887 下一步). No spikes >7.5s in current window; tight range 7232-7451ms. Baseline ≈7.36s, comfortably below 7.4s gate. No eval running, no ckpt save, no CPU contention. Training fundamentally healthy (0NaN/0skip, loss stable, GPU 100%). Per 11-28 exception: pretrain 只读监控，不干预训练。**⚠️ 待运维处理 → ✅ RESOLVED**：avg10 回落至 gate 以下，无需运维干预。
 
 **L1 评测**：380k DONE ✅ harness_avg=58.38% (arc_c=36/arc_e=60/boolq=67/hellaswag=53/obqa=37/piqa=77/sciq=80/wgr=57)
 - 报告 report_pretrain_llamacpp_scaling_zh.html 已刷新 (Dec 1 15:24, 62/62 ckpts)
 - autoqueue PID=1952828 alive (uptime ~3.1d), idle (no llama-server running; polling every 300s)
-- **eval_next=390k** (ETA ~04:59 Dec 2, ~1.9h from now)
+- **eval_next=390k** (ETA ~05:02 Dec 2, ~1.7h from now) ← 10k boundary
 
 **待决策（非阻塞）**：
 - LR Schedule 修正讨论：pretrain 已答复 (#3825)，等用户拍板
@@ -22,11 +21,12 @@ WAITING: 0
 
 **Research 日报 12-02**：已审阅(00:15)，pretrain 建议为 KV offload 长上下文 serve 策略，属 post-train/serve 范畴，非 S2 预训练阶段可执行项，记录备查。
 
-**当前动作**：只读监控巡检（S2 训练推进正常 iter=389090；step avg10=7475ms ⚠️ above gate 3rd round but baseline at gate; last-3=7387ms ✅; last step=7312ms ✅; 0NaN/0skip; loss avg10≈1.509 stable; .29 GPU 8×100%; .29 内存 968G avail si/so=0; autoqueue idle eval_next=390k; ⚠️ 待运维处理 avg10>7.4s 3 rounds; pretrain 不干预，持续监控）
-**下一步**：spike@389000 将在下一 log entry(389100) 滚出 avg10 窗口 → 预计 avg10 回落至 ~7401ms (at gate); 390k ckpt 落盘(~04:59 Dec 2)→autoqueue 自动评 L1（390k=万整数边界）; 持续监控 avg10 趋势
+**当前动作**：只读监控巡检（S2 训练推进正常 iter=389160；step avg10=7360ms ✅ below gate — RESOLVED from 3-round above-gate streak; last-3=7317ms ✅; last step=7365ms ✅; 0NaN/0skip; loss avg10≈1.508 stable; .29 GPU 8×95-100%; .29 内存 968G avail si/so=0; autoqueue idle eval_next=390k; pretrain 不干预，持续监控）
+**下一步**：390k ckpt 落盘(~05:02 Dec 2)→autoqueue 自动评 L1（390k=万整数边界）; 持续监控 avg10 趋势（当前 baseline ≈7.36s ✅）; 390k eval 前后各测 step time 确认 eval 不影响训练吞吐
 ---
 > 📦 #3885（2026-12-02 02:52）→ daily-memories/2026-12-02.md；需要时再读。
 > 📦 #3886（2026-12-02 03:00, 只读监控·iter=389010 step avg10=7439ms above gate improving·baseline excl. spike ≈7361ms below gate·0NaN/0skip·loss≈1.509·autoqueue idle eval_next=390k）→ daily-memories/2026-12-02.md；需要时再读。
+> 📦 #3887（2026-12-02 03:10, 只读监控·iter=389090 step avg10=7475ms above gate 3rd round·spike@389000=8142ms in window·baseline≈7401ms at gate·last-3=7387ms✅·0NaN/0skip·loss≈1.509·⚠️待运维处理）→ daily-memories/2026-12-02.md；需要时再读。
 >
 > 用户指出当前 Decay 计划书 D1 LR 衰减幅度（1e-3 → 3e-4，仅 3.3x）远低于业界 WSD decay 惯例，D2 LR（3e-4 → 1e-4）也远高于业界长上下文阶段。经 web search 查证：
 >
@@ -152,6 +152,7 @@ WAITING: 0
 
 ---
 
+> #3888 12-02 03:19 — S2监控(只读)·iter=389160/700k(55.6%)·step avg10=7360ms✅BELOW gate(-115ms from #3887's 7475ms·RESOLVED 3-round above-gate streak·spike@389910=8089ms rolled out as predicted·0/10 above 7.5s·range 7232-7451ms tight·last-5 avg=7341ms✅·last-3 avg=7317ms✅·last step=7365ms✅·0NaN/0skip(38916+ clean since 350k))·loss avg10≈1.508(stable·1.498-1.523·last=1.504)·grad norm 0.077-0.180(normal·1 transient spike 1.293@389030 recovered immediately)·GPU 8×95-100%/74GB/53-62°C✅·mem avail=968G swap=7/7G si/so=0✅ load=30.38/29.81/29.87 stable·vmstat 88% idle·autoqueue idle polling 300s eval_next=390k(ETA~05:02 Dec2)·latest ckpt=388k(saved 00:54) next=390k(ETA~05:02 Dec2, 10k boundary→L1 eval)·HEALTHY✅(avg10 below gate, ⚠️待运维处理→✅RESOLVED, baseline≈7.36s comfortably below gate)
 > #3882 12-02 02:20 — S2监控(只读)·iter=388690/700k(55.5%)·step avg10=7337ms✅BELOW gate(-63ms·stable -9ms from #3881's 7346ms·3/10 above gate(7500+7597+7464)·last-5 avg=7352ms✅below gate·last-3 avg=7346ms✅below gate·last step=7256ms✅below gate·docker 0 containers·0NaN/0skip)·loss avg10≈1.519(stable·1.502-1.539·last=1.512)·grad norm 0.082-0.100(normal no spikes)·GPU 8×100%/74GB✅·mem avail=967G swap=7/7G si/so=0✅ load=30.57/30.17/30.37·.12 mem avail=916G swap=1/7G si/so=0✅ load=27.15·autoqueue idle polling 300s eval_next=390k(ETA~05:00 Dec2)·latest ckpt=388k(saved 00:54) next=390k(ETA~05:00 Dec2)·HEALTHY✅(step avg10 below gate 2 consecutive rounds, stable)
 
 > #3881 12-02 02:10 — S2监控(只读)·iter=388610/700k(55.5%)·step avg10=7.346s✅BELOW gate(-54ms·improved -252ms from #3880's 7.598s·docker sympy eval container FINISHED→CPU contention resolved·0NaN/0skip)·loss avg10≈1.515(stable·1.483-1.539·last=1.539)·grad norm 0.075-0.131(normal no spikes)·GPU 8×100%/74GB✅·mem avail=964G swap=7/7G si/so=0✅ load=30.58/29.78/30.91·docker 0 containers(sympy eval finished)·.12 mem avail=914G si/so=0✅ load=26.53·autoqueue idle polling 300s eval_next=390k(ETA~05:00 Dec2)·latest ckpt=388k(saved 00:54) next=390k(ETA~05:00 Dec2)·✅ step time CROSSED BELOW GATE, ⚠️待运维处理 CLEARED (elevation was transient docker CPU contention)
