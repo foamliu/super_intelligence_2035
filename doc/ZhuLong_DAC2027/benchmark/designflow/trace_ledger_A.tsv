@@ -1039,3 +1039,5 @@ gfd5i	max7c	hfeg0pkn004	10	verification	case	SimReportDiff-001	2026-12-01 16:59
 1792993384197_x9mbc.messages.json	wellesc	hfeg0pkn004	217	verification	parked		2026-12-02 03:59	doc/report task: free-form analysis report of verilog_lib_trans_v1; same class as t1l4w/tgnrl parked r1854; no clean executable artifact/hidden-B
 1793503280319_qko7b.messages.json	wellesc	hfeg0pkn004	116	verification	parked		2026-12-02 03:59	doc/analysis task: analyze how verilog sim runs/where netlist/what libs; same verilog_lib_trans project doc class; no clean executable artifact/hidden-B
 1795767094604_8zbfs	chentong	hfeg0pkn003	108	eda_other	case	EDA-Eval-DesignFlow-Dbc2FsAnchorPort-001	2026-12-02 04:58	
+1796015649283_v9tjy.messages.json	chentong	hfeg0pkn003	187	eda_other	case	EDA-Eval-DesignFlow-FaultInjectExamProduce-001	2026-12-02 06:17	
+1796021287846_itb9v.messages.json	chentong	hfeg0pkn003	5	eda_other	parked		2026-12-02 05:57	Q&A/teaching about Auto_Check.py, no code modified, no deliverable — unfit for task case
