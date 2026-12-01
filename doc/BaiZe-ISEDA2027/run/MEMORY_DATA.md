@@ -16,7 +16,7 @@ WAITING: 0
 >    - 日志：第 1 轮 Cached 821→540GB（freed 281GB），第 2 轮 540→540GB（cache 已低位）
 > 3. **opencode 进程仍在 .12**：PID 4028072 · data 无权 kill，请 ops 确认
 > 4. **✅ D1 污染检查全完成（8/8，上一轮）** · **D1 源 8/8 就绪**（191 parquet_clean, ~122GB）· 分词脚本 `d1_tokenize_launch.sh` 就绪
->    - **本轮 D1 污染复查（smoke 2000 docs/source）**：AgentInstruct ✅ 0 hits · 其余 7 源后台扫描中 → `/tmp/d1_contam_smoke/`
+>    - **✅ 本轮 D1 污染复查全通过（8/8 smoke 2000 docs/source）**：全部 0 hits → `/tmp/d1_contam_smoke/`（AgentInstruct/AgentTrove/CodeContests/Magicoder/MetaMathQA/NuminaMath-CoT/OpenCodeReasoning/OpenMathInstruct-2 均 0 hits ✅）
 >    - **分词待启动**：gate = S2 step avg10 <7.2s（当前 **7.33s ❌ 未达 gate**，但持续下降中）
 > 5. **prolong v2 SIGSTOP'd**（.12 PID 3535493 state=T · ~5.1h）· **✅ SIGCONT watcher 已部署**（`/tmp/wait_ckpt_sigcont.sh` PID=181026）：检测到 iter_0382000 ckpt 即自动 SIGCONT
 > 6. **D2 长文档转换**：4/5 DONE（longalign✅ nextlong✅ wholebooks✅ mixcontext✅）· prolong ⏳ 1 parquet/55G（SIGSTOP'd，待 ckpt 窗口恢复）
