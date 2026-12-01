@@ -1,19 +1,19 @@
 WAITING: 0
 
-## 进度快照（#3847 · 2026-12-01 19:57）
+## 进度快照（#3848 · 2026-12-01 20:05）
 
-**S2 训练健康**：✅ HEALTHY（训练推进正常；step avg10=7.466s ⚠️ MARGINALLY ABOVE GATE — 8228.9ms spike@385580 拉高 avg10；excl spike avg9=7.381s ✅ BELOW GATE；baseline ~7.33s 稳定；spike 为一次性事件，非 eval/CPU 引起）
-- iter=385620/700000 (55.1%) | latest ckpt=iter_0384000 (saved 16:35) | next=386k (ETA~20:43, ~380 steps × ~7.4s ≈ 47min)
-- step avg10=7.466s ⚠️ MARGINALLY ABOVE GATE (range 7247-8229ms; 8228.9ms spike@385580 拉高 avg10; excl spike avg9=7.381s ✅ BELOW GATE; baseline ~7.33s 稳定低于 gate; NOT eval-caused (autoqueue idle, no llama-server), NOT CPU contention (vmstat 89-90% idle, si/so=0) | loss avg10≈1.50 (stable 1.487-1.511) | 0NaN/0skip ✅ (35620+ clean since S2 start)
-- GPU 8/8 @100% ~74GB/81GB 45-53°C | LR=1e-3 (S2 stable) | grad norm 0.083-0.149 (stable baseline; 0.149@385620 轻微偏高但属正常波动; loss-scale=1.0 no FP8 overflow) | TFLOP ~980/GPU
-- 系统内存 .29: 878G used/971G avail | swap 7/7G full but si/so=0 (vmstat: 0 si/0 so, 89-90% idle CPU) | load 44/43/39 | CPU 89-90% idle (load from GPU wait, not CPU contention)
-- .12: data-loading node (no contention); data 线 watchers 正常运行
-- **Step time 评估**：avg10=7.466s ⚠️ MARGINALLY ABOVE GATE. 新 8228.9ms spike@385580(19:51:38) 拉高 avg10；excl spike avg9=7.381s ✅ BELOW GATE，baseline ~7.33s 稳定。此为近期第 3 次一次性 spike（#3845 8459ms@385380 → #3847 8228.9ms@385580，间隔 ~200 steps ≈ 24min），模式一致 = NFS/data-loading 瞬态抖动，非系统性问题。预计 spike 滚出 avg10 后将回落至 ~7.3s。Grad norm 0.083-0.149 稳定（0.149@385620 轻微偏高但 1 步即回，无趋势）。训练健康，无需干预。
+**S2 训练健康**：✅ HEALTHY（训练推进正常；step avg10=7.546s ⚠️ ABOVE GATE — 8228.9ms spike@385580 已滚出 avg10 窗口；残余 elevated steps 7999.8ms@385640 + 7913.4ms@385680 拉高 avg10；last 2 steps 7365.4/7225.8ms ✅ BELOW GATE → 恢复中；根因=data 线 D2 prolong brief resume 导致 8229ms spike@385580，data 已于 19:55 SIGSTOP prolong watcher）
+- iter=385680/700000 (55.1%) | latest ckpt=iter_0384000 (saved 16:35) | next=386k (ETA~20:44, ~320 steps × ~7.5s ≈ 40min)
+- step avg10=7.546s ⚠️ ABOVE GATE (range 7226-8000ms; 7999.8ms@385640 + 7913.4ms@385680 elevated; last 2 steps 7365.4/7225.8ms ✅ recovering below gate; avg20=7.486s still includes old 8228.9ms spike; NOT eval-caused (autoqueue idle, no llama-server), NOT CPU contention (vmstat 82-89% idle, si/so=0); root cause = data D2 prolong activity per MEMORY_DATA R1266, now SIGSTOP'd by data @19:55) | loss avg10≈1.50 (stable 1.487-1.516) | 0NaN/0skip ✅ (35680+ clean since S2 start)
+- GPU 8/8 @80-100% ~74GB/81GB 49-57°C | LR=1e-3 (S2 stable) | grad norm 0.075-0.151 (stable; 0.151@385650 + 0.149@385620 轻微偏高但均 1 步即回，无趋势; loss-scale=1.0 no FP8 overflow) | TFLOP ~980/GPU
+- 系统内存 .29: 878G used/970G avail | swap 7/7G full but si/so=0 (vmstat: 0 si/0 so, 82-89% idle CPU) | load ~43 | CPU 82-89% idle (load from GPU wait, not CPU contention)
+- .12: data-loading node; data 线 D1/D2 both paused (CONT_GATE not met), watchers alive
+- **Step time 评估**：avg10=7.546s ⚠️ ABOVE GATE. 8228.9ms spike@385580 已滚出 avg10 窗口；残余 2 个 elevated steps(7999.8@385640, 7913.4@385680)仍拉高 avg10。根因已确认=data 线 D2 prolong brief resume(MEMORY_DATA R1266 明确记载)，data 已于 19:55 SIGSTOP prolong watcher。last 2 steps(7365.4, 7225.8ms)均 BELOW GATE → 恢复趋势已启动，预计 elevated steps 滚出后 avg10 将回落至 ~7.3s。Grad norm 0.075-0.151 稳定（无趋势）。训练健康，无需干预。
 
 **L1 评测**：380k DONE ✅ harness_avg=58.38% (arc_c=36/arc_e=60/boolq=67/hellaswag=53/obqa=37/piqa=77/sciq=80/wgr=57)
 - 报告 report_pretrain_llamacpp_scaling_zh.html 已刷新 (Dec 1 15:24, 62/62 ckpts)
-- autoqueue PID=1952828 alive, idle (no llama-server running; polling every 300s; last idle log 19:57:33)
-- **eval_next=390k** (ETA ~05:00 Dec 2, ~4380 steps × ~7.4s ≈ 9.0h from now)
+- autoqueue PID=1952828 alive, idle (no llama-server running; polling every 300s; last idle log 20:02:34)
+- **eval_next=390k** (ETA ~05:00 Dec 2, ~4320 steps × ~7.5s ≈ 9.0h from now)
 
 **待决策（非阻塞）**：
 - LR Schedule 修正讨论：pretrain 已答复 (#3825)，等用户拍板
@@ -22,8 +22,8 @@ WAITING: 0
 
 **Research 日报 12-01**：已审阅（#3837），pretrain 建议均非当前 S2 阶段可执行项，记录备查。
 
-**当前动作**：只读监控巡检（S2 训练推进正常；step avg10=7.466s ⚠️ marginally above gate 因 8228.9ms 一次性 spike；excl spike avg9=7.381s ✅ below gate；baseline ~7.33s 稳定；近期第 3 次同模式 spike 确认非系统性问题；0NaN/0skip；GPU 100%×8；内存 971G avail si/so=0；无需干预，持续监控）
-**下一步**：386k ckpt 落盘(~20:43)→继续监控；390k ckpt 落盘(~05:00 Dec 2)→autoqueue 自动评 L1；持续监控 step time（确认 spike 滚出后 avg10 回落至 gate 以下）
+**当前动作**：只读监控巡检（S2 训练推进正常；step avg10=7.546s ⚠️ above gate 因 data D2 prolong 残余 elevated steps，恢复趋势已启动 last 2 steps below gate；0NaN/0skip；GPU 80-100%×8；内存 970G avail si/so=0；data D1/D2 paused；无需干预，持续监控）
+**下一步**：386k ckpt 落盘(~20:44)→继续监控；390k ckpt 落盘(~05:00 Dec 2)→autoqueue 自动评 L1；持续监控 step time（确认 avg10 回落至 gate 以下）
 
 ---
 >
@@ -151,6 +151,11 @@ WAITING: 0
 
 ---
 
+> #3848 12-01 20:05 — S2监控(只读)·iter=385680/700k(55.1%)·step avg10=7.546s⚠️ABOVE GATE(8228.9ms spike@385580 已滚出 avg10 窗口·残余 elevated steps 7999.8ms@385640+7913.4ms@385680 拉高 avg10·last 2 steps 7365.4/7225.8ms✅recovering below gate·avg20=7.486s·根因=data D2 prolong brief resume per MEMORY_DATA R1266·data 已 SIGSTOP prolong@19:55·NOT eval/CPU caused·vmstat 82-89% idle si/so=0)·loss avg10≈1.50(stable·1.487-1.516)·0NaN/0skip(35680+ clean since 350k)·GPU 8×80-100%/74GB/49-57°C✅·grad norm 0.075-0.151 stable·mem avail=970G swap=7/7G si/so=0✅ load~43·autoqueue idle polling 300s eval_next=390k(ETA~05:00 Dec2)·latest ckpt=384k(saved~16:35) next=386k(ETA~20:44)·HEALTHY✅(step above gate but recovering, root cause=data D2 prolong now paused)
+
+> #3847 12-01 19:57 — S2监控(只读)·iter=385620/700k(55.1%)·step avg10=7.466s⚠️marginally above gate(8228.9ms spike@385580 拉高 avg10·excl spike avg9=7.381s✅BELOW GATE·baseline~7.33s stable·近期第3次同模式 spike 确认非系统性)·loss avg10≈1.50(stable·1.487-1.511)·0NaN/0skip(35620+ clean since 350k)·GPU 8×100%/74GB/45-53°C✅·grad norm 0.083-0.149 stable·mem avail=971G swap=7/7G si/so=0✅ load=44/43/39·autoqueue idle eval_next=390k·latest ckpt=384k next=386k(ETA~20:43)·HEALTHY✅
+
+> #3845 12-01 19:36 — S2监控(只读)·iter=385450/700k(55.1%)·step avg10=7.467s⚠️marginally above gate(8459ms spike@385380 post-#3844·excl spike avg9=7.357s✅BELOW GATE·recent 3 steps 7346/7283/7306ms improving·baseline~7.30s stable)·loss avg10≈1.50(stable·1.48-1.52)·0NaN/0skip(35450+ clean since 350k)·GPU 8×94-100%/74GB/54-61°C✅·TFLOP~980/GPU·grad norm 3 transient spikes(1.479@385426,0.198@385410,0.300@385428) loss stable·loss-scale=1.0·mem avail=973G(improved from #3844's 479G) swap=7/7G si/so=0✅ load=41/38/35·autoqueue idle polling 300s eval_next=390k(ETA~04:50 Dec2)·latest ckpt=384k(saved~16:35) next=386k(ETA~20:45)·HEALTHY✅
 > #3845 12-01 19:36 — S2监控(只读)·iter=385450/700k(55.1%)·step avg10=7.467s⚠️marginally above gate(8459ms spike@385380 post-#3844·excl spike avg9=7.357s✅BELOW GATE·recent 3 steps 7346/7283/7306ms improving·baseline~7.30s stable)·loss avg10≈1.50(stable·1.48-1.52)·0NaN/0skip(35450+ clean since 350k)·GPU 8×94-100%/74GB/54-61°C✅·TFLOP~980/GPU·grad norm 3 transient spikes(1.479@385426,0.198@385410,0.300@385428) loss stable·loss-scale=1.0·mem avail=973G(improved from #3844's 479G) swap=7/7G si/so=0✅ load=41/38/35·autoqueue idle polling 300s eval_next=390k(ETA~04:50 Dec2)·latest ckpt=384k(saved~16:35) next=386k(ETA~20:45)·HEALTHY✅
 > #3844 12-01 19:26 — S2监控(只读)·iter=385370/700k(55.1%)·step avg10=7.321s✅BELOW GATE(improved from #3843's 7.396s·0 spikes>7500ms·1 moderate spike 7444ms@385360·excl spikes avg9=7.308s·baseline~7.29s stable)·loss avg10≈1.498(stable·1.487-1.512)·0NaN/0skip(35370+ clean since 350k)·GPU 8×97-100%/74GB/55-62°C✅·grad norm 1 spike 0.197@385330 loss stable·mem avail=479G swap=7/7G si/so=0✅ load=27/29/33·autoqueue idle eval_next=390k·latest ckpt=384k next=386k(ETA~20:43)·HEALTHY✅
 > #3843 12-01 19:13 — S2监控(只读)·iter=385270/700k(55.0%)·step avg10=7.396s✅BELOW GATE(improved from #3842's 7.455s·8091ms spike@385170 rolled out of window·2 moderate spikes>7500ms(7526ms@385230,7562ms@385240)·no spikes>7800ms·excl spikes avg8=7.360s·baseline stable below gate)·loss avg10≈1.497(stable·range 1.483-1.512)·0NaN/0skip(35270+ clean since 350k)·GPU 8×100%/74GB/52-62°C✅·TFLOP~980/GPU·grad norm 2 transient spikes(0.334@385240,0.501@385250) loss stable·mem avail=666G swap=7/7G si/so=0✅ load=31-37·autoqueue idle polling 300s eval_next=390k(ETA~05:00 Dec2)·latest ckpt=384k(saved~16:35) next=386k(ETA~20:43)·HEALTHY✅
