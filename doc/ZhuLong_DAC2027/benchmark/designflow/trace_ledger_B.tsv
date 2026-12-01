@@ -1934,3 +1934,4 @@ y4kgh	zjqiao	hfeahpc505	88	spice_sim	parked	EDA-Eval-DesignFlow-CrcAlertFixGen-0
 1795003391110_mkazt.messages.json	yinyus	hfeg0plg58	129	spice_sim	case	EDA-Eval-DesignFlow-NicapBlockPlacementPlanProduce-001	2026-12-02 03:43	
 1795588046907_636kp.messages.json	e0017841	hfeg0plg99	215	spice_sim	parked		2026-12-02 03:43	r1655 deepread: DDR5TOP RX datapath 分析, /ai_sandbox 项目树依赖 non-portable, 弃
 1795518354171_86l2g.messages.json	tongfanl	hfeg0plg99	133	spice_sim	parked		2026-12-02 03:43	r1647 deepread: Aging_sim_Progress MatrixRun job 状态, bmatirx_tf 工具依赖+pvfn9 同族 non-portable, 弃
+1795420589694_vdzk4.messages.json					case	EDA-Eval-DesignFlow-FineSimMt0DelayAnalyzeProduce-001	2026-12-02 04:07	
