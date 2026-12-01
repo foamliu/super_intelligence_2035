@@ -1531,3 +1531,4 @@ messages_jekw4.json	legendd	hfeg0plg78	394	layout_aether	parked		2026-11-30 09:4
 1792649470548_5h4m9.messages.json	test	hfhds201	100	physical_verify	case	EDA-Eval-DesignFlow-SvrfSkillDistill-001	2026-12-01 17:07	
 1789538539210_8gmve.messages.json	test	hfhds201	100	physical_verify	parked		2026-12-01 17:07	claimed fresh this round as backup; not used (5h4m9 chosen); releasing for re-pick later - actually FRESH, re-claimable
 1795586812540_a4bc5.messages.json	yzwang	hfeg0plg56	224	physical_verify	case	EDA-Eval-DesignFlow-SpacePlugPatternGen-001	2026-12-01 18:16	space_PLUG DRC pattern function; deepread note a4bc5_space_plug_drcpv.md; DEBT synthesis next round
+1795696472962_eniu7.messages.json	ellawu	hfeg0pnd002	214	physical_verify	claimed		2026-12-01 19:01	
