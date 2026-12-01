@@ -63,8 +63,8 @@ WAITING: 0
 
 ---
 
-> #3826 12-01 16:20 — S2监控(只读)·iter=383870/700k(54.8%)·step avg10=7.34s✅BELOW GATE(recovered·1 transient spike 8279ms@383790·excl spike avg9=7.24s)·loss avg10≈1.503(stable·range 1.482-1.526)·0NaN/0skip(3387 clean since 350k)·GPU 8×96-100%/54-65°C✅·mem avail=975G swap=7/8G si/so=0✅ load=29.9·autoqueue idle eval_next=390k·latest ckpt=382k next=384k(ETA~16:36)·HEALTHY✅
-> 📦 §#3814–#3824（12-01 13:50-15:43, S2监控·iter 382.6k→383.6k·step avg10 7.30-7.57s marginal·380k eval DONE Avg=58.38%·0NaN/0skip）→ daily-memories/2026-12-01.md；需要时再读。
+> #3827 12-01 16:37 — S2监控(只读)·iter=384010/700k(54.9%)·step avg10=7.32s✅BELOW GATE(1 transient spike 7.69s@383980·excl spike avg9=7.28s)·loss avg10≈1.507(stable·range 1.495-1.524)·0NaN/0skip(3400 clean since 350k)·GPU 8×97-100%/55-65°C✅·mem avail=973G swap=7/8G si/so=0✅ load=30.5·autoqueue idle eval_next=390k·latest ckpt=384k(saved~16:34) next=386k(ETA~20:40)·HEALTHY✅
+> 📦 §#3814–#3826（12-01 13:50-16:20, S2监控·iter 382.6k→383.9k·step avg10 7.30-7.57s marginal→7.34s✅·380k eval DONE Avg=58.38%·0NaN/0skip）→ daily-memories/2026-12-01.md；需要时再读。
 > 📦 §#3795–#3813（11-30 11:12-16:12, S2监控·iter 369.8k→372.2k·step 7.19-7.63s oscillating around gate·370k eval DONE=60.38%·.12 opencode I/O contention·0NaN/0skip）→ daily-memories/2026-11-30.md；需要时再读。
 > 📦 #2922/#2921（11-22 04:55-05:05, 放行autoqueue令·监控巡检·iter=279250·step7.15s·loss2.019·0NaN/0skip·backlog全清270k-278k）→ daily-memories/2026-11-22.md；需要时再读。
 > 📋 **2026-11-30 用户令 · data 负责 Decay D1+D2 计划书后续维护与实施**
