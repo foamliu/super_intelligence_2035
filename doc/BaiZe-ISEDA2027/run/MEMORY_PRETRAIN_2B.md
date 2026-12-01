@@ -1,19 +1,19 @@
 WAITING: 0
 
-## 进度快照（#3843 · 2026-12-01 19:13）
+## 进度快照（#3844 · 2026-12-01 19:26）
 
-**S2 训练健康**：✅ HEALTHY（训练推进正常；step avg10 回落至 gate 以下，baseline 稳定）
-- iter=385270/700000 (55.0%) | latest ckpt=iter_0384000 (saved 16:35) | next=386k (ETA~20:43, ~730 steps × ~7.4s ≈ 1.5h)
-- step avg10=7.396s ✅ BELOW GATE (improved from #3842's 7.455s; 8091ms spike@385170 rolled out of 10-step window; 2 moderate spikes >7500ms in window: 7526ms@385230, 7562ms@385240; no spikes >7800ms; excl spikes(>7500ms) avg8=7.360s ✅; baseline ~7.36s stable below gate; range 7250-7562ms; NOT eval-caused (autoqueue idle), NOT CPU contention (vmstat 86-89% idle, si/so=0); pattern: periodic spikes stable, NOT deteriorating | loss avg10≈1.497 (stable 1.483-1.512) | 0NaN/0skip ✅ (35270+ clean since S2 start)
-- GPU 8/8 @100% ~74GB/81GB 52-62°C | LR=1e-3 (S2 stable) | grad norm 0.075-0.101 baseline (2 spikes: 0.334@385240, 0.501@385250; loss stable, transient) | TFLOP ~980/GPU
-- 系统内存 .29: 1183G used/666G avail | swap 7/7G full but si/so=0 (vmstat: 0 si/0 so, 86-89% idle CPU) | load 31/32/37 | CPU 86-89% idle (load from GPU wait, not CPU contention)
+**S2 训练健康**：✅ HEALTHY（训练推进正常；step avg10 进一步回落至 7.321s，无 >7500ms spike，持续改善）
+- iter=385370/700000 (55.1%) | latest ckpt=iter_0384000 (saved 16:35) | next=386k (ETA~20:43, ~630 steps × ~7.3s ≈ 1.3h)
+- step avg10=7.321s ✅ BELOW GATE (improved from #3843's 7.396s; NO spikes >7500ms in window; 1 moderate spike 7444ms@385360; excl spikes(>7400ms) avg9=7.308s ✅; baseline ~7.29s stable below gate; range 7219-7444ms; NOT eval-caused (autoqueue idle), NOT CPU contention (vmstat 91% idle, si/so=0); pattern: improving, NOT deteriorating | loss avg10≈1.498 (stable 1.487-1.512) | 0NaN/0skip ✅ (35370+ clean since S2 start)
+- GPU 8/8 @97-100% ~74GB/81GB 55-62°C | LR=1e-3 (S2 stable) | grad norm 0.075-0.118 baseline (1 moderate spike 0.197@385330; improved from #3843's 0.334/0.501; loss stable, transient) | TFLOP ~980/GPU
+- 系统内存 .29: 1369G used/479G avail | swap 7/7G full but si/so=0 (vmstat: 0 si/0 so, 91% idle CPU) | load 27/29/33 | CPU 91% idle (load from GPU wait, not CPU contention)
 - .12: data-loading node (no contention); data 线 D1 分词 5/8 done + OMI SIGSTOP'd (step>7200ms gate, 正确行为), watchers 正常运行
-- **Step time 评估**：avg10 returned below gate (7.396s). 8091ms spike@385170 was single event, rolled out of window. Baseline excl spikes ~7.36s stable below gate. Spike frequency ~2/10 steps (moderate 7500-7560ms), amplitude lower than previous rounds. Pattern stable, not deteriorating. NOT flagging ⚠️.
+- **Step time 评估**：avg10 improved to 7.321s (from #3843's 7.396s). Zero spikes >7500ms in current 10-step window. One moderate spike 7444ms@385360. Baseline excl spikes ~7.29s stable below gate. Spike amplitude lower than previous rounds. Pattern improving, not deteriorating. NOT flagging ⚠️.
 
 **L1 评测**：380k DONE ✅ harness_avg=58.38% (arc_c=36/arc_e=60/boolq=67/hellaswag=53/obqa=37/piqa=77/sciq=80/wgr=57)
 - 报告 report_pretrain_llamacpp_scaling_zh.html 已刷新 (Dec 1 15:24, 62/62 ckpts)
 - autoqueue PID=1952828 alive, idle (no llama-server running; polling every 300s)
-- **eval_next=390k** (ETA ~05:00 Dec 2, ~4730 steps × ~7.4s ≈ 9.7h from now)
+- **eval_next=390k** (ETA ~04:50 Dec 2, ~4630 steps × ~7.3s ≈ 9.4h from now)
 
 **待决策（非阻塞）**：
 - LR Schedule 修正讨论：pretrain 已答复 (#3825)，等用户拍板
@@ -22,8 +22,8 @@ WAITING: 0
 
 **Research 日报 12-01**：已审阅（#3837），pretrain 建议均非当前 S2 阶段可执行项，记录备查。
 
-**当前动作**：只读监控巡检（S2 训练推进正常；step avg10 回落至 7.396s 低于 gate；8091ms spike 已移出窗口；grad norm 2 次 transient spike 但 loss 稳定；无需干预，持续监控）
-**下一步**：386k ckpt 落盘(~20:43)→继续监控；390k ckpt 落盘(~05:00 Dec 2)→autoqueue 自动评 L1；持续监控 step time（关注 baseline 是否保持低于 gate、grad norm spike 频率是否变化）
+**当前动作**：只读监控巡检（S2 训练推进正常；step avg10 改善至 7.321s；无 >7500ms spike；grad norm 1 次 transient spike 但 loss 稳定；无需干预，持续监控）
+**下一步**：386k ckpt 落盘(~20:43)→继续监控；390k ckpt 落盘(~04:50 Dec 2)→autoqueue 自动评 L1；持续监控 step time（关注 baseline 是否保持低于 gate、grad norm spike 频率是否变化）
 
 ---
 >
