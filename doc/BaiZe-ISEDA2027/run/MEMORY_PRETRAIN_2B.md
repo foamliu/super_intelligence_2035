@@ -1,19 +1,19 @@
 WAITING: 0
 
-## 进度快照（#3885 · 2026-12-02 02:52）
+## 进度快照（#3886 · 2026-12-02 03:00）
 
-**S2 训练健康**：✅ MONITORING (step avg10=7552ms ⚠️ ABOVE 7.4s gate by +152ms — spike-driven (7779/8089ms ~15min ago); last-3 avg=7339ms ✅ BELOW gate by -61ms RECOVERING; last step=7325ms ✅ below gate by -75ms; load 31.33/29.72/30.06 stable; 0NaN/0skip; loss avg10≈1.506 stable (last=1.524; grad norm 0.073-0.111 normal, one transient spike 1.293@388930 recovered to 0.100@388940); training NOT crashed, iter advancing normally; pretrain read-only per 11-28 exception)
-- iter=388940/700000 (55.6%) | latest ckpt=iter_0388000 (saved 00:54 Dec 2) | next=390k (ETA ~05:02 Dec 2, ~1060 steps × ~7.5s ≈ 2.2h)
-- step avg10=7552ms (last 10: 7551/7779/7553/7424/7447/7657/8089/7355/7335/7325ms; range 7325-8089ms; 2/10 above 7.8s (7779+8089); last-5 avg=7577ms above gate ⚠️; last-3 avg=7339ms below gate ✅ RECOVERING; last step=7325ms below gate ✅) | loss avg10≈1.506 (range 1.493-1.524; last=1.524) | 0NaN/0skip ✅ (38940+ clean since S2 start)
-- GPU .29: 8/8 96-100% util ~74GB/81GB ✅ | LR=1e-3 (S2 stable) | grad norm 0.073-0.111 (normal; one transient spike 1.293@388930 → 0.100@388940, no NaN; loss-scale=1.0)
-- 系统内存 .29: 883G used/965G avail | swap 7/7G full si/so=0 ✅ | load 31.33/29.72/30.06 (stable) | vmstat 91% idle
-- 系统内存 .12: 912G used/915G avail | swap 1/7G(6G free) si/so=0 ✅ | load 28.38/28.18/27.99 (stable) | D1 分词 5/8 done, OMI SIGSTOP'd
-- **Step time 趋势**：avg10=7552ms ⚠️ ABOVE gate（#3883=7368→#3884=7387(below)→#3885=7552(above), +165ms from #3884）。⚠️ avg10 above gate this round — spike-driven by 2 high steps (7779/8089ms at iter 388860/388910); last-3 avg=7339ms ✅ recovering below gate; no eval running, no ckpt save; likely transient NFS I/O or data watcher activity. Per 11-28 exception: pretrain 只读监控，不干预训练。若 avg10 持续 >7.4s 下轮仍不回落 → 记 ⚠️ 待运维处理。
+**S2 训练健康**：✅ MONITORING (step avg10=7439ms ⚠️ ABOVE 7.4s gate by +39ms but IMPROVING (-113ms from #3885's 7552ms); old spike 8089ms@388910 rolled out, new spike 8142ms@389000 in window; baseline excl. spikes ≈7361ms BELOW gate; last step=7357ms ✅ below gate; load 27.41/29.48/29.96 stable; 0NaN/0skip; loss avg10≈1.509 stable (last=1.508; grad norm 0.073-0.423 normal range); training NOT crashed, iter advancing normally; pretrain read-only per 11-28 exception)
+- iter=389010/700000 (55.6%) | latest ckpt=iter_0388000 (saved 00:54 Dec 2) | next=390k (ETA ~05:02 Dec 2, ~990 steps × ~7.4s ≈ 2.0h)
+- step avg10=7439ms (last 10: 7355/7335/7325/7272/7453/7369/7343/7435/8142/7357ms; range 7272-8142ms; 1/10 above 7.8s (8142@389000); last-5 avg=7529ms above gate ⚠️; last-3 avg=7645ms above gate ⚠️ (driven by 8142 spike); last step=7357ms below gate ✅; baseline excl. spike ≈7361ms) | loss avg10≈1.509 (range 1.495-1.526; last=1.508) | 0NaN/0skip ✅ (38900+ clean since S2 start)
+- GPU .29: 8/8 96-100% util ~74GB/81GB ✅ | GPU .12: 8/8 95-100% util ~74GB/81GB ✅ (GPU2 recovered from transient 57% dip) | LR=1e-3 (S2 stable) | grad norm 0.073-0.423 (normal; one transient spike 1.293@388930 recovered; loss-scale=1.0)
+- 系统内存 .29: 881G used/966G avail | swap 7/7G full si/so=0 ✅ | load 27.41/29.48/29.96 (stable) | vmstat 83% idle
+- 系统内存 .12: 913G used/913G avail | swap 1/7G(6G free) si/so=0 ✅ | load 26.29/28.91/28.74 (stable) | D1 分词 5/8 done, OMI SIGSTOP'd
+- **Step time 趋势**：avg10=7439ms ⚠️ ABOVE gate but IMPROVING（#3883=7368→#3884=7387(below)→#3885=7552(above)→#3886=7439(above, -113ms from #3885)）。Old spike 8089ms@388910 rolled out; new spike 8142ms@389000 entered window. Baseline excl. spikes ≈7361ms (below gate). last step=7357ms below gate ✅. No eval running, no ckpt save. Spikes appear periodic (~10-20 iter apart), likely NFS I/O or data watcher OMI SIGSTOP/SIGCONT cycle. Per 11-28 exception: pretrain 只读监控，不干预训练。avg10 已连续 2 轮 >7.4s 但持续回落中；若下轮仍 >7.4s → 记 ⚠️ 待运维处理。
 
 **L1 评测**：380k DONE ✅ harness_avg=58.38% (arc_c=36/arc_e=60/boolq=67/hellaswag=53/obqa=37/piqa=77/sciq=80/wgr=57)
 - 报告 report_pretrain_llamacpp_scaling_zh.html 已刷新 (Dec 1 15:24, 62/62 ckpts)
-- autoqueue PID=1952828 alive (uptime ~3.1d), idle (no llama-server running; polling every 300s; last poll 02:38)
-- **eval_next=390k** (ETA ~05:02 Dec 2, ~1060 steps × ~7.5s ≈ 2.2h from now)
+- autoqueue PID=1952828 alive (uptime ~3.1d), idle (no llama-server running; polling every 300s; last poll 02:58)
+- **eval_next=390k** (ETA ~05:02 Dec 2, ~990 steps × ~7.4s ≈ 2.0h from now)
 
 **待决策（非阻塞）**：
 - LR Schedule 修正讨论：pretrain 已答复 (#3825)，等用户拍板
@@ -22,10 +22,10 @@ WAITING: 0
 
 **Research 日报 12-02**：已审阅(00:15)，pretrain 建议为 KV offload 长上下文 serve 策略，属 post-train/serve 范畴，非 S2 预训练阶段可执行项，记录备查。
 
-**当前动作**：只读监控巡检（S2 训练推进正常 iter=388940；step avg10=7552ms ⚠️ above gate (spike-driven, last-3 recovering to 7339ms below gate); 0NaN/0skip; loss avg10≈1.506 stable (last=1.524, one transient grad norm spike 1.293@388930 recovered); .29 GPU 8×96-100%; .29 内存 965G avail si/so=0; .12 内存 915G avail si/so=0; autoqueue idle eval_next=390k; pretrain 不干预，持续监控）
-**下一步**：监控 avg10 是否回落至 gate 以下（last-3 已 recovering 7339ms ✅，预计下轮 avg10 随 spike 滚出窗口而回落）; 390k ckpt 落盘(~05:02 Dec 2)→autoqueue 自动评 L1（390k=万整数边界）; 若下轮 avg10 仍 >7.4s → 记 ⚠️ 待运维处理
+**当前动作**：只读监控巡检（S2 训练推进正常 iter=389010；step avg10=7439ms ⚠️ above gate but improving (-113ms from #3885); baseline excl. spikes ≈7361ms below gate; last step=7357ms below gate ✅; 0NaN/0skip; loss avg10≈1.509 stable; .29 GPU 8×96-100%; .12 GPU 8×95-100%; .29 内存 966G avail si/so=0; .12 内存 913G avail si/so=0; autoqueue idle eval_next=390k; pretrain 不干预，持续监控）
+**下一步**：监控 avg10 是否回落至 gate 以下（baseline 已 below gate，预计 spike@389000 滚出窗口后 avg10 将回落至 ~7361ms）; 390k ckpt 落盘(~05:02 Dec 2)→autoqueue 自动评 L1（390k=万整数边界）; 若下轮 avg10 仍 >7.4s → 记 ⚠️ 待运维处理
 ---
-> 📦 #3884（2026-12-02 02:39, 只读监控·iter=388840 step avg10=7387ms below gate·0NaN/0skip·loss≈1.502·autoqueue idle eval_next=390k）→ daily-memories/2026-12-02.md；需要时再读。
+> 📦 #3885（2026-12-02 02:52, 只读监控·iter=388940 step avg10=7552ms above gate (spike-driven)·last-3=7339ms recovering·0NaN/0skip·loss≈1.506·autoqueue idle eval_next=390k）→ daily-memories/2026-12-02.md；需要时再读。
 >
 > 用户指出当前 Decay 计划书 D1 LR 衰减幅度（1e-3 → 3e-4，仅 3.3x）远低于业界 WSD decay 惯例，D2 LR（3e-4 → 1e-4）也远高于业界长上下文阶段。经 web search 查证：
 >
