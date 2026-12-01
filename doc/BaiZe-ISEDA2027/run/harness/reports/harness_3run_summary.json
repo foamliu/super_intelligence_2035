@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-02 00:46",
-  "round": "R3150_test",
+  "generated": "2026-12-02 02:00",
+  "round": "R3150",
   "denominator": 500,
   "harnesses": {
     "cline-patched": {
@@ -216,10 +216,10 @@
           "pred_files": 493
         },
         "run3": {
-          "eval": false,
-          "resolved": null,
-          "n": 0,
-          "pass_pct": null,
+          "eval": true,
+          "resolved": 319,
+          "n": 490,
+          "pass_pct": 63.800000000000004,
           "total_tokens": 710647658,
           "input_tokens": 696187153,
           "output_tokens": 14460505,
@@ -227,9 +227,9 @@
           "pred_files": 493
         }
       },
-      "mean_pass_pct": 64.5,
-      "std_pass_pct": 2.4,
-      "n_runs_for_std": 2,
+      "mean_pass_pct": 64.27,
+      "std_pass_pct": 1.75,
+      "n_runs_for_std": 3,
       "mcnemar": {
         "run1_vs_run2": {
           "b": 41,
@@ -237,8 +237,18 @@
           "n_discordant": 65,
           "p": 0.0464
         },
-        "run2_vs_run3": null,
-        "run1_vs_run3": null
+        "run2_vs_run3": {
+          "b": 26,
+          "c": 31,
+          "n_discordant": 57,
+          "p": 0.5966
+        },
+        "run1_vs_run3": {
+          "b": 38,
+          "c": 26,
+          "n_discordant": 64,
+          "p": 0.1686
+        }
       }
     },
     "claude-code": {
@@ -454,10 +464,10 @@
           "pred_files": 498
         },
         "run3": {
-          "eval": false,
-          "resolved": null,
-          "n": 0,
-          "pass_pct": null,
+          "eval": true,
+          "resolved": 326,
+          "n": 495,
+          "pass_pct": 65.2,
           "total_tokens": 787453762,
           "input_tokens": 771433854,
           "output_tokens": 16019908,
@@ -465,9 +475,9 @@
           "pred_files": 499
         }
       },
-      "mean_pass_pct": 63.4,
-      "std_pass_pct": 2.26,
-      "n_runs_for_std": 2,
+      "mean_pass_pct": 64.0,
+      "std_pass_pct": 1.91,
+      "n_runs_for_std": 3,
       "mcnemar": {
         "run1_vs_run2": {
           "b": 41,
@@ -475,8 +485,18 @@
           "n_discordant": 66,
           "p": 0.064
         },
-        "run2_vs_run3": null,
-        "run1_vs_run3": null
+        "run2_vs_run3": {
+          "b": 27,
+          "c": 44,
+          "n_discordant": 71,
+          "p": 0.0568
+        },
+        "run1_vs_run3": {
+          "b": 33,
+          "c": 34,
+          "n_discordant": 67,
+          "p": 1.0
+        }
       }
     }
   }
