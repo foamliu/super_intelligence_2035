@@ -1,19 +1,19 @@
 WAITING: 0
 
-## 进度快照（#3877 · 2026-12-02 01:28）
+## 进度快照（#3878 · 2026-12-02 01:39）
 
-**S2 训练健康**：✅ MONITORING (step avg10=7.405s AT 7.4s gate (+5ms only), IMPROVED -178ms from #3876's 7.583s — spike 388120=8802ms EXITED avg10 window as predicted ✅ at iter 388220; last-5 avg=7.363s BELOW gate ✅ (-109ms from #3876's 7.472s); NO spikes >8.0s in last-10 (range 7198-7531ms); load 42.12/62.72/52.70 (1min<5min → transient peak, decreasing; was 32.84/34.49/37.50); docker 7 containers (sympy SWE-bench eval run3); NOT pretrain eval (autoqueue IDLE); 0NaN/0skip; loss avg10≈1.523 stable (last=1.509; grad norm 0.075-0.235 normal); training NOT crashed, iter advancing normally; pretrain read-only per 11-28 exception)
-- iter=388270/700000 (55.5%) | latest ckpt=iter_0388000 (saved 00:54 Dec 2) | next=390k (ETA ~05:00 Dec 2, ~1730 steps × ~7.4s ≈ 3.6h)
-- step avg10=7405ms (last 10: 7380/7417/7531/7388/7513/7337/7333/7198/7481/7468ms; range 7198-7531ms; 0 spikes>8.0s ✅; last-5 avg=7363ms BELOW gate by 37ms ✅) | loss avg10≈1.523 (range 1.500-1.572; last=1.509) | 0NaN/0skip ✅ (38270+ clean since S2 start, 3828 logged iters all 0NaN/0skip)
-- GPU .29: 8/8 96-100% util ~74GB/81GB 55-62°C ✅ | LR=1e-3 (S2 stable) | grad norm 0.075-0.235 (388270=0.079; normal; loss-scale=1.0)
-- 系统内存 .29: 882G used/965G avail | swap 7/7G full si/so=0 | load 42.12/62.72/52.70 (1min<5min → transient peak decreasing; docker 7 sympy eval containers) | docker: **7 containers** (harness SWE-bench eval run3 sympy repos)
-- 系统内存 .12: AnonPages=875G stable, MemAvail=959G, si/so=0 ✅ (per data R1291) | D1 分词 5/8 done + OMI SIGSTOP'd (29% frozen ~12h since Dec1 22:20)
-- **Step time 趋势**：avg10=7.405s 骤降（#3868=7.412→#3869=7.434→#3870=7.611→#3871=7.595→#3872=7.738→#3873=7.633→#3874=7.554→#3875=7.518→#3876=7.583→#3877=7.405, -178ms from #3876）。距 7.4s gate 仅 +5ms（骤降 from +183ms）。**原因如预测**：spike 388120=8802ms 在 iter 388220 退出 avg10 窗口 ✅，avg10 从 7.583s 骤降至 7.405s。**last-5 avg=7.363s 已低于 gate** ✅（-109ms from #3876's 7.472s）。无新 spike >8.0s（last-10 range 7198-7531ms）。load 1min=42.12（up from 32.84）但 5min=62.72 更高 → 瞬时峰值正在回落（docker 7 sympy eval 容器）。pretrain 只读监控（11-28 例外令）。✅ avg10 已回落至 gate 附近，last-5 已低于 gate → step time 恢复健康区间。
+**S2 训练健康**：✅ MONITORING (step avg10=7.497s ⚠️ ABOVE 7.4s gate by +97ms, deteriorated +92ms from #3877's 7.405s; last-5 avg=7.595s above gate by +195ms ⚠️; 2 spikes >7.8s: 7844ms@388330+7843ms@388340; load 27.17/35.33/43.24 decreasing 1min<5min<15min → transient peak resolving; docker 1 sympy eval container remaining (was 7 in #3877); NOT pretrain eval (autoqueue IDLE); 0NaN/0skip; loss avg10≈1.511 stable (last=1.505; grad norm 0.075-0.430 single-step spike@388320 no loss impact); training NOT crashed, iter advancing normally; pretrain read-only per 11-28 exception)
+- iter=388350/700000 (55.5%) | latest ckpt=iter_0388000 (saved 00:54 Dec 2) | next=390k (ETA ~05:00 Dec 2, ~1650 steps × ~7.5s ≈ 3.4h)
+- step avg10=7497ms (last 10: 7481/7468/7281/7430/7337/7527/7242/7844/7843/7522ms; range 7242-7844ms; 2 spikes>7.8s ⚠️ 7844@388330+7843@388340; last-5 avg=7595ms ABOVE gate by +195ms ⚠️) | loss avg10≈1.511 (range 1.486-1.524; last=1.505) | 0NaN/0skip ✅ (38350+ clean since S2 start, 3835 logged iters all 0NaN/0skip)
+- GPU .29: 8/8 94-100% util ~74GB/81GB 54-61°C ✅ | LR=1e-3 (S2 stable) | grad norm 0.075-0.430 (388320=0.430 single-step spike, prev=0.096 next=0.083, no loss impact; normal range 0.075-0.127; loss-scale=1.0)
+- 系统内存 .29: 880G used/967G avail | swap 7/7G full si/so=0 | load 27.17/35.33/43.24 (1min<5min<15min → transient peak resolving; docker 1 sympy eval container) | docker: **1 container** (harness SWE-bench eval run3 sympy, down from 7 in #3877)
+- 系统内存 .12: AnonPages=875G stable, MemAvail=960G, swap 7G(7.07G free) si/so=0 ✅ | load 28.30/27.27/27.52 (stable) | D1 分词 5/8 done + OMI SIGSTOP'd
+- **Step time 趋势**：avg10=7.497s ⚠️ ABOVE gate（#3875=7.518→#3876=7.583→#3877=7.405→#3878=7.497, +92ms from #3877）。**原因**：docker sympy eval container 仍在运行(harness line)，CPU I/O 争抢导致 2 个 >7.8s spike (7844ms@388330+7843ms@388340)。docker 容器从 #3877 的 7 个降至 1 个 → 负载正在回落（load 1min 42.12→27.17）。**last-5 avg=7.595s 已高于 gate** ⚠️（+195ms）。pretrain 只读监控（11-28 例外令），不干预训练。预期 docker 容器退出后 step time 回落至 gate 以下；若持续 >7.4s → 记 `⚠️ 待运维处理`。
 
 **L1 评测**：380k DONE ✅ harness_avg=58.38% (arc_c=36/arc_e=60/boolq=67/hellaswag=53/obqa=37/piqa=77/sciq=80/wgr=57)
 - 报告 report_pretrain_llamacpp_scaling_zh.html 已刷新 (Dec 1 15:24, 62/62 ckpts)
 - autoqueue PID=1952828 alive (uptime ~3.05d), idle (no llama-server running; polling every 300s)
-- **eval_next=390k** (ETA ~05:00 Dec 2, ~1730 steps × ~7.4s ≈ 3.6h from now)
+- **eval_next=390k** (ETA ~05:00 Dec 2, ~1650 steps × ~7.5s ≈ 3.4h from now)
 
 **待决策（非阻塞）**：
 - LR Schedule 修正讨论：pretrain 已答复 (#3825)，等用户拍板
@@ -22,8 +22,8 @@ WAITING: 0
 
 **Research 日报 12-02**：已审阅(00:15)，pretrain 建议为 KV offload 长上下文 serve 策略，属 post-train/serve 范畴，非 S2 预训练阶段可执行项，记录备查。
 
-**当前动作**：只读监控巡检（S2 训练推进正常 iter=388270；step avg10=7.405s 骤降（-178ms），spike 388120 已退出 avg10 ✅ 如预测；last-5 avg=7.363s 已低于 gate ✅；无新 spike；load 42.12（1min<5min 峰值回落中）；docker 7 sympy eval 容器；0NaN/0skip；loss avg10≈1.523 稳定（last=1.509）；.29 GPU 8×96-100% 55-62°C；.29 内存 965G avail si/so=0；.12 内存 959G avail si/so=0；autoqueue idle eval_next=390k；pretrain 不干预，持续监控）
-**下一步**：持续监控 avg10 维持在 gate 附近或以下；390k ckpt 落盘(~05:00 Dec 2)→autoqueue 自动评 L1（390k=万整数边界）；观察 harness eval run3 完成后 docker 容器退出、load 进一步回落
+**当前动作**：只读监控巡检（S2 训练推进正常 iter=388350；step avg10=7.497s ⚠️ above gate（+97ms from gate, +92ms from #3877），2 spikes>7.8s docker sympy eval contention；load 27.17 下降中（1min<5min<15min，docker 7→1）；0NaN/0skip；loss avg10≈1.511 稳定（last=1.505）；.29 GPU 8×94-100% 54-61°C；.29 内存 967G avail si/so=0；.12 内存 960G avail si/so=0；autoqueue idle eval_next=390k；pretrain 不干预，持续监控）
+**下一步**：持续监控 avg10 回落至 gate 以下（docker 容器退出后预期回落）；390k ckpt 落盘(~05:00 Dec 2)→autoqueue 自动评 L1（390k=万整数边界）；观察 harness eval run3 完成后 docker 容器退出、load 进一步回落
 ---
 >
 > 用户指出当前 Decay 计划书 D1 LR 衰减幅度（1e-3 → 3e-4，仅 3.3x）远低于业界 WSD decay 惯例，D2 LR（3e-4 → 1e-4）也远高于业界长上下文阶段。经 web search 查证：
@@ -149,6 +149,9 @@ WAITING: 0
 > 4. **D2 阶梯 CP warmup**：每级 seq 翻倍时 attention pattern 变化，建议每级默认加 100 步 LR warmup（在 `--finetune` 基础上加 `--lr-warmup-iters 100`）。
 
 ---
+
+> #3878 12-02 01:39 — S2监控(只读)·iter=388350/700k(55.5%)·step avg10=7.497s⚠️above gate(+97ms·deteriorated +92ms from #3877's 7.405s·2 spikes>7.8s: 7844ms@388330+7843ms@388340·docker sympy eval container CPU contention·last-5 avg=7.595s⚠️above gate by +195ms·load 27.17/35.33/43.24↓ 1min<5min<15min peak resolving·docker 7→1 containers·vmstat 89% idle si/so=0)·loss avg10≈1.511(stable·1.486-1.524·last=1.505)·0NaN/0skip(38350+ clean since 350k)·GPU 8×94-100%/74GB/54-61°C✅·grad norm 0.075-0.430(0.430@388320 single-step spike no loss impact·normal 0.075-0.127)·mem avail=967G swap=7/7G si/so=0✅ load=27/35/43↓·.12 mem avail=960G si/so=0✅·1 harness docker container(sympy eval run3)·autoqueue idle polling 300s eval_next=390k(ETA~05:00 Dec2)·latest ckpt=388k(saved 00:54) next=390k(ETA~05:00 Dec2)·⚠️ step time above gate but transient(docker contention resolving, containers 7→1), monitoring
+
 
 > #3861 12-01 22:40 — S2监控(只读)·iter=386930/700k(55.3%)·step avg10=7.400s AT GATE(improved from #3860's 7.462s -62ms·harness docker 8→1 I/O contention winding down·excl-2-spike avg8=7.330s✅BELOW GATE·6/10 steps below gate·2 spikes 7694ms@386840+7674ms@386900 residual docker I/O·load 26.41↓from 42.46·vmstat 91% idle si/so=0)·loss avg10≈1.505(stable·1.492-1.528)·0NaN/0skip(36930+ clean since 350k)·GPU 8×96-100%/74GB/54-62°C✅·grad norm 0.076-0.493(0.493@386740+0.317@386820 single-step spikes w/o loss impact)·mem avail=971G swap=7/7G si/so=0✅ load=26/31/42↓·1 harness docker container remaining·autoqueue idle polling 300s eval_next=390k(ETA~05:30 Dec2)·latest ckpt=386k(saved 20:44) next=388k(ETA~01:00 Dec2)·HEALTHY✅(step at gate but improving, harness I/O winding down)
 
