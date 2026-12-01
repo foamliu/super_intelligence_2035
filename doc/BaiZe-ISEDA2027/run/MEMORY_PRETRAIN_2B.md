@@ -1,19 +1,19 @@
 WAITING: 0
 
-## 进度快照（#3848 · 2026-12-01 20:05）
+## 进度快照（#3849 · 2026-12-01 20:15）
 
-**S2 训练健康**：✅ HEALTHY（训练推进正常；step avg10=7.546s ⚠️ ABOVE GATE — 8228.9ms spike@385580 已滚出 avg10 窗口；残余 elevated steps 7999.8ms@385640 + 7913.4ms@385680 拉高 avg10；last 2 steps 7365.4/7225.8ms ✅ BELOW GATE → 恢复中；根因=data 线 D2 prolong brief resume 导致 8229ms spike@385580，data 已于 19:55 SIGSTOP prolong watcher）
-- iter=385680/700000 (55.1%) | latest ckpt=iter_0384000 (saved 16:35) | next=386k (ETA~20:44, ~320 steps × ~7.5s ≈ 40min)
-- step avg10=7.546s ⚠️ ABOVE GATE (range 7226-8000ms; 7999.8ms@385640 + 7913.4ms@385680 elevated; last 2 steps 7365.4/7225.8ms ✅ recovering below gate; avg20=7.486s still includes old 8228.9ms spike; NOT eval-caused (autoqueue idle, no llama-server), NOT CPU contention (vmstat 82-89% idle, si/so=0); root cause = data D2 prolong activity per MEMORY_DATA R1266, now SIGSTOP'd by data @19:55) | loss avg10≈1.50 (stable 1.487-1.516) | 0NaN/0skip ✅ (35680+ clean since S2 start)
-- GPU 8/8 @80-100% ~74GB/81GB 49-57°C | LR=1e-3 (S2 stable) | grad norm 0.075-0.151 (stable; 0.151@385650 + 0.149@385620 轻微偏高但均 1 步即回，无趋势; loss-scale=1.0 no FP8 overflow) | TFLOP ~980/GPU
-- 系统内存 .29: 878G used/970G avail | swap 7/7G full but si/so=0 (vmstat: 0 si/0 so, 82-89% idle CPU) | load ~43 | CPU 82-89% idle (load from GPU wait, not CPU contention)
+**S2 训练健康**：✅ HEALTHY（训练推进正常；step avg10=7.455s ⚠️ 仍略 above gate 但持续恢复 — 8228.9ms spike@385580 + 7999.8ms@385640 均已滚出 avg10 窗口；仅剩 7913.4ms@385680 仍在窗口内（下 1-2 步滚出即 below gate）；last 3 steps 7229/7198/7408ms ✅ 多数 below gate → 恢复趋势确认；根因=data 线 D2 prolong，已于 19:55 SIGSTOP'd）
+- iter=385770/700000 (55.1%) | latest ckpt=iter_0384000 (saved 16:35) | next=386k (ETA~20:43, ~230 steps × ~7.4s ≈ 28min)
+- step avg10=7.455s ⚠️ recovering (range 7198-7913ms; only 7913.4ms@385680 elevated remaining in window; last 3 steps 7229.2/7197.5/7408.1ms ✅ mostly below gate; expected to drop below 7.4s within 1-2 steps when 7913.4 exits; NOT eval-caused (autoqueue idle), NOT CPU contention (vmstat 87-89% idle, si/so=0); root cause = data D2 prolong, SIGSTOP'd @19:55) | loss avg10≈1.49 (stable 1.487-1.507) | 0NaN/0skip ✅ (35770+ clean since S2 start)
+- GPU 8/8 @100% ~74GB/81GB 51-58°C | LR=1e-3 (S2 stable) | grad norm 0.073-0.156 (stable; 0.156@385750 1-step spike no trend; loss-scale=1.0 no FP8 overflow) | TFLOP ~980/GPU
+- 系统内存 .29: 877G used/971G avail | swap 7/7G full but si/so=0 (vmstat: 0 si/0 so, 87-89% idle CPU) | load 31.99 (↓ from 42) | CPU 87-89% idle (load from GPU wait, not CPU contention)
 - .12: data-loading node; data 线 D1/D2 both paused (CONT_GATE not met), watchers alive
-- **Step time 评估**：avg10=7.546s ⚠️ ABOVE GATE. 8228.9ms spike@385580 已滚出 avg10 窗口；残余 2 个 elevated steps(7999.8@385640, 7913.4@385680)仍拉高 avg10。根因已确认=data 线 D2 prolong brief resume(MEMORY_DATA R1266 明确记载)，data 已于 19:55 SIGSTOP prolong watcher。last 2 steps(7365.4, 7225.8ms)均 BELOW GATE → 恢复趋势已启动，预计 elevated steps 滚出后 avg10 将回落至 ~7.3s。Grad norm 0.075-0.151 稳定（无趋势）。训练健康，无需干预。
+- **Step time 评估**：avg10=7.455s ⚠️ recovering. 8228.9ms spike + 7999.8ms@385640 均已滚出 avg10；仅 7913.4ms@385680 仍在窗口。last 3 steps(7229, 7198, 7408ms)多数 below gate。预计下 1-2 步 7913.4 滚出后 avg10 → ~7.35s below gate。Grad norm 0.073-0.156 稳定。训练健康，无需干预。
 
 **L1 评测**：380k DONE ✅ harness_avg=58.38% (arc_c=36/arc_e=60/boolq=67/hellaswag=53/obqa=37/piqa=77/sciq=80/wgr=57)
 - 报告 report_pretrain_llamacpp_scaling_zh.html 已刷新 (Dec 1 15:24, 62/62 ckpts)
-- autoqueue PID=1952828 alive, idle (no llama-server running; polling every 300s; last idle log 20:02:34)
-- **eval_next=390k** (ETA ~05:00 Dec 2, ~4320 steps × ~7.5s ≈ 9.0h from now)
+- autoqueue PID=1952828 alive, idle (no llama-server running; polling every 300s; last idle log 20:12:35)
+- **eval_next=390k** (ETA ~05:00 Dec 2, ~4230 steps × ~7.4s ≈ 8.7h from now)
 
 **待决策（非阻塞）**：
 - LR Schedule 修正讨论：pretrain 已答复 (#3825)，等用户拍板
@@ -22,8 +22,8 @@ WAITING: 0
 
 **Research 日报 12-01**：已审阅（#3837），pretrain 建议均非当前 S2 阶段可执行项，记录备查。
 
-**当前动作**：只读监控巡检（S2 训练推进正常；step avg10=7.546s ⚠️ above gate 因 data D2 prolong 残余 elevated steps，恢复趋势已启动 last 2 steps below gate；0NaN/0skip；GPU 80-100%×8；内存 970G avail si/so=0；data D1/D2 paused；无需干预，持续监控）
-**下一步**：386k ckpt 落盘(~20:44)→继续监控；390k ckpt 落盘(~05:00 Dec 2)→autoqueue 自动评 L1；持续监控 step time（确认 avg10 回落至 gate 以下）
+**当前动作**：只读监控巡检（S2 训练推进正常 iter=385770；step avg10=7.455s ⚠️ recovering（仅 7913ms@385680 残留，下 1-2 步滚出即 below gate）；0NaN/0skip；GPU 100%×8；内存 971G avail si/so=0；load 32↓；data D1/D2 paused；无需干预，持续监控）
+**下一步**：386k ckpt 落盘(~20:43)→继续监控；390k ckpt 落盘(~05:00 Dec 2)→autoqueue 自动评 L1；持续监控 step time（确认 avg10 回落至 gate 以下）
 
 ---
 >
