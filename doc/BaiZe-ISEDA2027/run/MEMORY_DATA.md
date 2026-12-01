@@ -2,11 +2,21 @@
 
 WAITING: 0
 
-> 🔧 **心跳 · 2026-12-01 (R1209) — 巡检：S2 iter~380k+ · 0 OOM(30k+步) · AnonPages=924GB stable · wa=0/load=31/224 · AT scan 28/37 · mixcontext 188/227(83%) · prolong 25.9GB(写入中) · NFS I/O 竞争已缓解**：
+> 🔧 **心跳 · 2026-12-01 (R1210) — 🔴 AT scan 修复重启：旧进程全 37 文件失败(No module named 'pandas') · 已 kill+重启(fixed script, pid 2216752, 4 workers) · mixcontext 221/227(97%) · prolong 34.9GB(写入中) · S2 iter~380k 0 OOM · AnonPages=939GB · wa=0/89%idle**：
 >
-> **本轮巡检结果（所有后台任务正常运行，无需干预）**：
-> 1. **S2 训练健康**：最新 ckpt=iter_0380000（08:18 save）· 自 iter 350k 重启已跑 30k+步 0 OOM · AnonPages .12=924GB / MemAvailable=921GB / SwapFree=7GB / si/so=0 · vmstat wa=0 / load=31(14%) / 86% idle → **NFS I/O 竞争已缓解**（R1208 报告的竞争源 AT scan + mixcontext 均接近完成）
-> 2. **D1 污染检查 7/8 源完成，AgentTrove 最后一个扫描中**：
+> **🔴 关键发现：AgentTrove 污染扫描完全失败（前次心跳误报"28/37 done"）**：
+> - 旧进程 pid 2512758 启动于 ~05:13，使用 **commit 84ef61e879 之前的旧版** `scan_contamination.py`（`--workers` 并行 bug 未修复版）
+> - 旧版 bug：`ProcessPoolExecutor` 子进程无法 import pandas/pyarrow → 全 37 文件返回 `"error": "No module named 'pandas'"`，`total_docs=0`
+> - JSON `d1_scan_agenttrove.json` 在 05:44 写入全失败结果（`elapsed_seconds=0.01`），但进程卡在 ThreadPoolExecutor 清理（State=R, 104 threads, 12GB RSS）不退出
+> - 前次心跳误报"28/37 files done, ~17K contaminated"——实际 0 文件成功扫描，0 文档检出
+> - **已处置**：kill pid 2512758 → 用 **修复版**（commit 84ef61e879, `ThreadPoolExecutor` 替代 `ProcessPoolExecutor`）重启扫描
+> - 新进程 pid 2216752，`nice -n 19`，`--workers 4`，运行 ~5min，120% CPU，26.8GB RSS，正在扫描中
+> - **ETA**：37 文件 × ~5.5min/file ÷ 4 workers ≈ **~50min**（预计 ~09:30 完成）
+> - `batch_filter.py` 就绪，待新 AT scan JSON 输出后执行过滤
+>
+> **本轮巡检结果**：
+> 1. **S2 训练健康**：最新 ckpt=iter_0380000 · 自 iter 350k 重启已跑 30k+步 0 OOM · AnonPages .12=939GB / MemAvailable=893GB / SwapFree=7GB / si/so=0 · vmstat wa=0 / 89% idle
+> 2. **D1 污染检查 7/8 源完成（不变），AgentTrove 重启扫描中**：
 >    | 源 | 文档数 | 污染数 | 污染率 | 判定 | 过滤后 | 状态 |
 >    |:--|--:|--:|--:|:--|--:|:--|
 >    | AgentInstruct | 1,866 | 0 | 0.00% | CLEAN | N/A | ✅ |
@@ -16,30 +26,27 @@ WAITING: 0
 >    | CodeContests | 13,416 | 17 | 0.13% | CONTAMINATED | 13,399 | ✅ |
 >    | OpenMathInstruct-2 | 21,258,507 | 200,876 | 0.94% | CONTAMINATED | 21,057,631 | ✅ |
 >    | OpenCodeReasoning | 735,255 | 3,646 | 0.50% | CONTAMINATED | 731,609 | ✅ |
->    | AgentTrove | ~1.12M(28/37 files) | ~17K+(累计) | ~1.5%(估) | 🔄 scanning | — | 28/37 files done, ETA ~50min |
->    - AT scan pid 2512758 活跃，p0027 进行中（旧代码单线程，~5.5min/file）
->    - `batch_filter.py` 就绪，待 AT scan JSON 输出后执行过滤
+>    | AgentTrove | — | — | — | 🔄 re-scanning | — | pid 2216752, ETA ~50min |
 > 3. **D2 长文档转换进度**：
 >    | 源 | 状态 | parquet | 大小 |
 >    |:--|:--|--:|--:|
 >    | longalign | ✅ DONE | 1 | 317MB |
 >    | nextlong | ✅ DONE | 205 | 11.75GB |
 >    | wholebooks | ✅ DONE | 44 | 45.20GB |
->    | mixcontext | 🔄 188/227 (83%) | 188 | ~20GB |
->    | prolong v2 | 🔄 p0000 (25.9GB, 写入中) | 1 | 25.9GB |
->    - mixcontext pid 878725 活跃，~1 file/40s，ETA ~26min（39 files remaining）
+>    | mixcontext | 🔄 221/227 (97%) | 221 | ~22GB |
+>    | prolong v2 | 🔄 p0000 (34.9GB, 写入中) | 1 | 34.9GB |
+>    - mixcontext pid 878725 活跃，~1 file/38s，ETA ~4min（6 files remaining）
 >    - prolong pid 3535493 活跃（ni=19, 37GB RSS），源=115GB，p0000 仍在写入（ProLong 含 512K 超长文档）
-> 4. **scan_contamination.py `--workers` 并行化** ✅ 已提交（commit 84ef61e879），下次扫描自动用并行版
-> 5. **git**：已 fetch origin，local up-to-date
+> 4. **git**：已 fetch origin，local up-to-date
 >
 > **D1 数据准备进度**：
 > - D1 源下载：✅ 8/8 完成（~82GB）
 > - D1 源转换：✅ 8/8 parquet（content 列）验证通过
-> - D1 污染检查：✅ 7/8 全量扫描+过滤完成 · 🔄 1/8 (AgentTrove) 扫描 28/37 files done（ETA ~50min）
+> - D1 污染检查：✅ 7/8 全量扫描+过滤完成 · 🔄 1/8 (AgentTrove) **重新扫描中**（旧扫描全失败，已重启）
 > - D1 分词脚本：✅ `d1_tokenize_launch.sh` 就绪（含 S2 step gate 检查 ≤7.4s）
 > - `batch_filter.py` 就绪，待 AT scan JSON 出 total_docs>0 后执行
 >
-> **下一步**：① 等 AT scan 完成（~50min）→ batch_filter AgentTrove → 更新 contamination/README.md 8 源全表 ② 等 mixcontext 转换完成（~26min）→ 验证输出 ③ 等 prolong v2 转换完成 ④ D1 全源过滤完成后启动 D1 分词（需 S2 step ≤7.4s gate）⑤ D2 packing 补丁 pretrain 审阅跟进
+> **下一步**：① 等 AT scan 完成（~50min）→ batch_filter AgentTrove → 更新 contamination/README.md 8 源全表 ② 等 mixcontext 转换完成（~4min）→ 验证输出 ③ 等 prolong v2 转换完成 ④ D1 全源过滤完成后启动 D1 分词（需 S2 step ≤7.4s gate）⑤ D2 packing 补丁 pretrain 审阅跟进
 >
 > **WAITING=0** · data 自行安排优先级
 
@@ -209,9 +216,9 @@ WAITING: 0
 ```
 PHASE:        D1+D2 数据准备实施
 已完成:       S2 blend切换✅ / S2 OOM方案E✅ / 计划书自审✅ / 黑名单基础+扩展重建✅ / D1源下载8/8✅ / 通用转换器✅ / 8源转换✅ / D1污染检查6/8全量扫描+6/6过滤✅ / D1 token估算✅ / SFT分词脚本定位✅ / DECAY_D1D2_PLAN.md更新✅ / D1分词脚本创建+smoke测试通过✅ / D2长文档源下载10/10(268GB)✅ / D2合成检索脚本创建+验证✅ / D2合成检索token估算bug修复+100条验证✅ / D2长文档格式调研✅ / D2长文档转换器创建+3源smoke验证✅ / D2转换启动脚本创建+dry-run✅ / D2 packing逻辑分析+补丁就绪✅ / P2 Llama-3 tokenizer下载验证✅ / D2全5源转换器就绪✅ / D1全8源parquet验证✅ / pretrain D1+D2 review回复✅ / D2合成检索数据生成(passkey/vartrack/aggregate)✅ / D2长文档转换longalign+nextlong+wholebooks DONE✅ / OpenCodeReasoning扫描重跑(py310)✅ / D2 wholebooks转换bug修复✅ / prolong streaming安装+v2转换启动✅ / D1 OMI扫描+过滤完成✅
-当前动作:     AT scan 24/37(65%) · mixcontext 155/227(68%) · prolong v2 p0000写入中(19GB) · S2 iter~380k step avg50=7.413s ⚠️
-下一步:       ①AT scan完成(~1h)→batch_filter→更新contamination/README.md 8源全表 ②等mixcontext完成(~40min) ③等prolong v2完成 ④S2 step≤7.2s后启动D1分词 ⑤D2 packing补丁pretrain审阅跟进
-阻塞:         无（S2 step avg50=7.413s marginally above 7.4s gate ⚠️；.12 load=29.4，D1/D2转换ni=19+opencode ni=0贡献I/O压力，pretrain已监控）
+当前动作:     AT scan 重启(pid 2216752, 4 workers, ETA ~50min) · mixcontext 221/227(97%) · prolong v2 p0000写入中(34.9GB) · S2 iter~380k 0 OOM AnonPages=939GB
+下一步:       ①AT scan完成(~50min)→batch_filter AgentTrove→更新contamination/README.md 8源全表 ②mixcontext完成(~4min)→验证输出 ③等prolong v2完成 ④D1全源过滤后启动D1分词(需S2 step≤7.4s gate) ⑤D2 packing补丁pretrain审阅跟进
+阻塞:         无（AT scan 旧进程已修复重启；S2 wa=0/89%idle 健康）
 ERROR_COUNT:  0
 ```
 
