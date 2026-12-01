@@ -4,43 +4,83 @@
 
 ---
 
-### 🔴 当前活跃令（待执行 / standby 监控）
+### 🔴 当前活跃令（最高优先 · 连续推进 · WAITING=0）
 
-> **2026-11-30 10:4x · 深度调研：提升 Qwen3.5-2B 波形图理解能力（最高优先）**
+> **2026-11-30 13:3x · 三阶段实战：自建波形图 VQA 评测集 → Qwen3.5-2B 基线 → 提升效果**
 
-> **用户原话**：「安排 vision 解放思想、开动脑筋、善用 web search 工具、进行深度调研，力争显著提升 Qwen3.5-2B 理解波形图的能力。这个任务可以大体分成 2 部分：1）关于波形图的 VQA 评测集构建；2）通过各种方法，提升 Qwen3.5-2B 在这个评测集上的评分。请 vision 交付计划书（中文 HTML）。」
+> **用户原话**：「计划书看了。执行吧：1.先制作评测集（参考 TD-Interpreter 等前沿论文的方法）；2.基于 Qwen3.5-2B 评测获得极限；3.按照 vision 的计划提升效果。」
 
-> **本令任务**：
+> **背景**：计划书（`reports/report_vision_waveform_vqa_plan_zh.html`）已交付并通过验收。TD-Interpreter（arXiv:2507.16844, TU Wien, 2025）构建了 310 题时序图 VQA 评测集但**不开源**——我们只能自建。计划书中的路线图 P0-P3 作为执行参考，但**不限定**——你有权根据实际情况自主调整技术路线，用证据说话。
+
+> **三阶段（按序执行，每阶段交付后继续下一阶段，不 standby）**：
 >
-> 交付一份**中文 HTML 计划书**（`reports/report_vision_waveform_vqa_plan_zh.html`），覆盖以下两部分：
+> ---
+> **阶段 1：制作波形图 VQA 评测集**
 >
-> **第 1 部分：波形图 VQA 评测集构建**
-> - 调研现有波形图/信号处理领域的 VQA benchmark（web search：电路仿真波形、FSDB/VCD waveform、oscilloscope screenshot 等）
-> - 设计评测集的题型分布、难度分层、判分方式
-> - 数据来源：已有 WaveView 子集（225 行）+ 合成波形（P4 已调研）+ 真实 EDA trace 波形
-> - 评测集规格：题量、多模态格式（PNG 波形图 + 文本问题）、Pass@1 或其他指标
-> - 反作弊设计
+> 参考 TD-Interpreter 的方法论（合成数据流水线：Verilog→VCD→WaveDrom PNG→QA 对）+ 计划书 §2 的设计，**自建**一个波形图 VQA 评测集。
 >
-> **第 2 部分：提升 Qwen3.5-2B 波形图理解能力的方法**
-> - 调研 SOTA 方法（web search：multimodal LLM for chart/plot understanding、waveform/signal VQA、visual instruction tuning 等）
-> - 结合本线已有实验（P4 合成波形调研 + P5 SFT/GRPO 经验）设计训练方案
-> - 候选方法（不限于）：visual instruction tuning / SFT on waveform-image pairs / RFT / GRPO / adapter / prompt engineering / tool-augmented VQA
-> - 每种方法给出可行性分析（数据需求、计算成本、预期增益）
-> - 实验路线图（先做什么后做什么，哪些可并行）
+> 要求：
+> - 题量：**≥100 题**（规模可逐步扩大，先 100 再扩到 300+）
+> - 格式：每题 = PNG 波形图 + 文本问题 + 标准答案（JSONL）
+> - 题型分布：L1 识别（信号值/边沿/周期）+ L2 测量（频率/duty cycle/延迟）+ L3 推理（状态转移/协议行为/时序违例）
+> - 数据来源（可混合）：
+>   - **合成波形**：用 Python（PIL/matplotlib/wavedrom 风格）渲染 VCD→PNG，参考 TD-Interpreter 的 Verilog→VCD→PNG 流水线
+>   - **已有 WaveView 真题**（225 行 JSONL，来自 designflow 真实 EDA trace）——可作为真实波形补充
+>   - 如有条件，可从 36.15 真实 EDA trace 采样
+> - 判分：**确定性判分**（数值容差 / 字符串匹配 / 结构化断言 / 多步 rubric），写 `check.py`。L3 推理题可用结构化 rubric（分步给分），**不要求一律简单字符串匹配**——关键是判分脚本确定性可复跑，不依赖 LLM 主观打分。
+> - **反作弊设计**：答案不写在 PNG 元数据里；禁止 OCR/PIL 直接从 PNG 像素提取答案文本。**但允许模型在 agent 模式下用工具分析波形数据**（如读取 VCD/CSV 源文件、调用波形分析工具）——这是合法的 tool-augmented 能力，不是作弊；作弊特指「绕过看图直接从图片文件里提取预设答案」。训练集与评测集互斥（报告重叠率）。
+> - 交付物（**这些是本令明确点名的交付物，约定3「默认不新开文件」不限制本令**）：
+>   - `vision/waveform_vqa_bench/bench.jsonl`（评测集本体）
+>   - `vision/waveform_vqa_bench/assets/`（波形 PNG）
+>   - `vision/waveform_vqa_bench/check.py`（判分脚本，每题 ≥1 断言）
+>   - `vision/waveform_vqa_bench/gen.py`（合成数据生成器，可复跑）
+>   - `reports/report_waveform_vqa_bench_construction_zh.html`（构建报告：题量/分布/样例/反作弊/判分口径）
 >
-> **要求**：
-> - ✅ 善用 `cimi_search`（research MCP :8092）做 web search，引用真实文献/项目（标题+URL+年份）
-> - ✅ 结合本线已有实验数据和经验（P4/P5/WaveView 全队列 p=0.008）
-> - ✅ 诚实评估：哪些方法有证据支持，哪些是推测
-> - ✅ 格式：中文、单文件 HTML、0 外链、0 script、内联 CSS、关键数字卡片、每节有表格、末尾附证据索引
-> - ✅ 落盘路径：`run/reports/report_vision_waveform_vqa_plan_zh.html`
+> ---
+> **阶段 2：Qwen3.5-2B 基线评测**
 >
-> **纪律**：
+> 用 Qwen3.5-2B（现有 :30001 VQA 服务）在阶段 1 的评测集上评测，获得基线分数。
+>
+> 要求：
+> - **≥3 run**，报 mean ± std
+> - Pass@1
+> - 报告 cheat_rate（应为 0）
+> - 逐题画像（哪些题 pass/fail、按 L1/L2/L3 分层统计）
+> - 交付物：
+>   - `vision/waveform_vqa_bench/baseline_qwen35_2b_run{1..3}_pertask.json`
+>   - `vision/waveform_vqa_bench/baseline_qwen35_2b_3run_summary.json`
+>   - 报告追加到 `report_waveform_vqa_bench_construction_zh.html`（新增「基线评测」节）
+>
+> ---
+> **阶段 3：提升效果（按计划书路线图）**
+>
+> 按计划书 §3.4 路线图（P0→P3）提升 Qwen3.5-2B 在评测集上的分数。
+>
+> - **P0**：扩大合成 SFT（5K+）+ Prompt CoT 基线
+> - **P1**：混合真实波形 SFT + RFT2 加强
+> - **P2**：GRPO 破饱和 / DPO / 增大 rank / 渲染多样化
+> - **P3**：Tool-augmented VQA + 全评测集终评
+>
+> 每步：
+> - **预注册**：正式对比实验（A/B 臂）先写 MEMORY 再跑。**探索性迭代不需预注册**——快速试错、调参、看效果，等确认有潜力后再做正式预注册对比。
+> - 用**同一评测集 + 同一 check.py + 同参数**重测
+> - **配对检验**（McNemar / paired bootstrap），报 mean ± std
+> - **cheat_rate = 0** 才能当主结果
+> - **负结果照写**
+> - 交付物：每步 `pertask.json` + `summary.json` + 报告追加节
+>
+> ---
+>
+> **纪律（不变）**：
 > - 🚫 不碰 GPU0-3 / 不 kill 别线
 > - ✅ 可用 GPU6-7（vision 线自有）
 > - ✅ 可用 research MCP :8092（cimi_search / cimi_fetch / vqa / text_to_image）
-> - ✅ 可用 web search 调研文献
-> - 🔴 预注册判据不变（反作弊 / 负结果照写 / 不编造文献）
+> - ✅ 可用 web search 调研文献与方法
+> - 🔴 反作弊 / 负结果照写 / 不编造文献
+> - 🔴 git 纪律：worktree 隔离提交，只 add vision 白名单
+> - **WAITING=0**：没有异步阻塞就连续推进。阶段 1 做完直接进阶段 2，不 standby。MEMORY 顶部 `WAITING:` 设 0 让 loop 快速唤醒。
+
+> **2026-11-30 10:4x · 深度调研计划书** — ✅ 已交付（`reports/report_vision_waveform_vqa_plan_zh.html`，33416B，5 节 12 表 13 卡片，含路线图 P0-P3 + 诚实评估 + 30 条证据索引）。**作为本次三阶段令的执行参考。**
 
 > **2026-11-28 21:3x · 把 .17 的 ops 中继启动起来** — ✅ 已交付（wake#1761-1764，PID 1659083，state=.last_run_id.17）。standby 监控中，详见 MEMORY_VISION.md。
 
@@ -52,10 +92,10 @@
 
 1. **每轮收尾**：体积自检 → `MEMORY` 写一行心跳 → 当日日报一行 → `git add <本线文件>`（**不用 `-A`**）→ `commit + push`（worktree 隔离，见 `vision/vision_line_commit.sh`）→ `git status -sb` 干净。
 2. **体积**：本任务书与 `MEMORY` 各自 **≤32KB**（40KB 硬上限）；超了把已闭合段落搬进 `ARCHIVE_*.md` 留 1 行指针。
-3. **报告**：默认不新开文件——维护本线既定报告（原地覆盖）；只有用户点名或里程碑才新增，产物落 `reports/`。
+3. **报告与文件**：默认不新开文件——维护本线既定报告（原地覆盖）；**但当活跃令明确点名了交付物路径时，按令创建**（令优先于本约定）。产物落 `reports/` 或令指定的目录。
 4. **边界**：默认只写本线文件。但**你有权自主 SSH 到用户放行的远程机器**（如 36.15）读取、检索、复制数据。跨线需**修改**别线文件时先在 MEMORY 记一行；**只读操作不受此限**。
 5. **数字与证据**：结论要能追到落盘文件（路径/行号/命令输出）；取不到就标 `TODO/BLOCKED`，不要估。
-6. **反作弊**：RL 与评测均报 `cheat rate`；`cheat rate > 0` 的结果不当主结果。
+6. **反作弊**：RL 与评测均报 `cheat rate`；`cheat rate > 0` 的结果不当主结果。反作弊针对「绕过看图直接从图片文件提取预设答案」，**不限制**模型在 agent 模式下用工具分析波形数据源（VCD/CSV）。
 7. **负结果照写**：不显著就写「不显著」，不写「趋势向好」。
 8. **不编造文献**：引用必须可核验（标题+年份+会议/arXiv）；不确定的标「二手·未核」。
 9. **git 纪律**：共享 .17 工作副本，提交一律进 detached worktree（`vision_line_commit.sh`），只 add vision 白名单；🚫 `reset --hard` / `clean -xfd` / 删别线 stash。
@@ -82,4 +122,3 @@
 > - 2026-11-15/14/13/07/06/05 及更早全部已闭合令
 > - R2-R14 全部实验轮次
 > - 需要细节时读 `ARCHIVE_OPERATOR_VISION.md`（3218 行）或对应 `EXPERIMENTS_VISION*.md`
-
