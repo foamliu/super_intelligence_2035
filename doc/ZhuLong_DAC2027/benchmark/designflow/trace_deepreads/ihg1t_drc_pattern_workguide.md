@@ -19,7 +19,8 @@
 - **可铸造子任务 (待下轮合成)**:
   1. DRC workguide HTML 模板参数化 CLI (读模板 HTML + 变量映射 → 生成实例化 workflow.html) — L1 纯标准库
   2. workguide 表单 JSON 加载/回填工具 (读 JSON data → 注入 HTML 占位 → 输出带数据的 HTML) — L1
-  - 需下轮进一步深读 agent 产出的具体 HTML/Python 文件结构, 提取真实输入/输出格式
-- **桩体检 / live 判定**: L1 (offline Python 处理 HTML/JSON). 不依赖真实 EDA 工具产物 → LIVE-NA (保持 [L0,L1])
-- **case**: 待下轮合成 (DEBT)
+- **r1694 深读补充（agent 产出文件结构）**: 真实 workspace `/home/xxchen/workspace/DRC_pattern_tool/0.7/drcpv_develop`。workguide 系统核心文件：`workguide/template/new_create_function/workflow.html`（占位符 `__RUN_ID__`/`__FUNCTION__`/`__RULE_ID__`/`__CREATE_TIME__`/`__UPDATE_TIME__`/`__DOWNLOAD_DIR__`）、`workguide/template/_base.js`（表单渲染/收集/buildJson/save/copyForAgent，产出 `kind=workguide/response` schema_version=1 的 JSON：route{skill,workflow,stages,gates,authority}+task_input+open_questions[{q,a,answered}]+unanswered_count+guide_html+user_note）、`workguide/gen_guide.py`（模板实例化：内联 _base.js + 替换 __DOWNLOAD_DIR__ + 注入 guide_html）、`workguide/read_guide.py`（读 JSON → ROUTE/INPUT/OPEN/NEXT 简报 + schema 校验 + unanswered_count 一致性核对）。实例：`workguide_runs/NCH_W_001_00/`（manifest.json + data/guide.json + 多阶段 HTML）。
+- **合成 case（r1694 已交付）**: `EDA-Eval-DesignFlow-WgResponseBrief-001` — 取 MSG 852 定稿的 agent 侧回填方案（Agent 看保存的 JSON）。SUT 写 `wg_brief.py` CLI 读 workguide/response JSON 打印 ROUTE/INPUT/OPEN QUESTIONS/NEXT 四段简报 + schema 校验(0/2/3 退出码) + unanswered_count 一致性警告。check 15 条断言（含 3 种非法/缺失 B、--stdin、反硬编 debug≠create 提示、随机子集逐题标记核对）。L1 LIVE-NA judge=[L0,L1]。参考解=faithful 重实现 read_guide.py。
+- **桩体检 / live 判定**: L1 (offline Python 处理 JSON). 不依赖真实 EDA 工具产物 → LIVE-NA (保持 [L0,L1])
+- **case**: EDA-Eval-DesignFlow-WgResponseBrief-001 (已交付, r1694)
 - **trace_source**: {user: "xxchen", host: "hfeg0plg09", session_file: "1796023656749_ihg1t.messages.json", match_count: 0, real_task_summary: "DRC pattern tool workguide 新建function模板系统开发(HTML模板参数化+表单JSON加载/回填+相似function检测)"}
