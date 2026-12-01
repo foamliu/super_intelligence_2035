@@ -2,33 +2,32 @@
 
 WAITING: 0
 
-> 🔧 **心跳 · 2026-12-01 (R1231) — iter=382,640 · step avg10=7.30s ✅(≤7.4s) · D1 分词已启动！NuminaMath-CoT 正在分词(.bin 472MB↑) · autostart gate 降至 7350ms 已触发 · ✅SIGCONT watcher 384k(PID 1200497) · ✅污染扫描8/8 · ⚠️prolong v2 SIGSTOP'd · S2 step 不受 D1 I/O 影响 **：
+> 🔧 **心跳 · 2026-12-01 (R1232) — iter=382,730 · step avg10=7.33s ✅(≤7.4s) · D1 分词 5/8 done! (560.8M tok) · OpenMathInstruct-2 正在分词(.bin=44MB↑) · ✅SIGCONT watcher 384k(PID 1200497) · ✅污染扫描8/8 · ⚠️prolong v2 SIGSTOP'd · S2 step 偶发尖峰(7.59s/7.49s)已恢复(7.21s) **：
 >
-> **本轮巡检结果（SSH 实测 13:47 CST）**：
-> 1. **S2 训练**：iter=**382,640** / 700k · 0 OOM / 0 NaN / 0 skip · lm_loss=1.49-1.52（稳定）· GPU 8×H100 97-100% ✅
->    - step avg10=**7.30s** ✅（⬇️ 从 R1230 的 7.48s 降至 7.30s，低于 7.4s gate）
->    - 最近 10 步（ms）：7264 / 7246 / 7327 / 7300 / 7315 / 7377 / 7169 / 7301 / 7336 / 7354 → avg=7299ms=7.30s
->    - D1 分词 I/O 启动后 step 无恶化 → nice=19+ionice=3 有效隔离
-> 2. **内存（live /proc/meminfo 13:42）**：
->    - **.12**：AnonPages=**901GB** · MemAvail=**898GB** · SwapFree=7GB · si/so=0 ✅
->    - **.29**：AnonPages=**870GB** · MemAvail=**1,022GB** · SwapFree=0(残留) · si/so=0 ✅
+> **本轮巡检结果（SSH 实测 14:00 CST）**：
+> 1. **S2 训练**：iter=**382,730** / 700k · 0 OOM / 0 NaN / 0 skip · lm_loss=1.49-1.52（稳定）· GPU 8×H100 97-100% ✅
+>    - step avg10=**7.33s** ✅（≤7.4s gate）
+>    - 最近 10 步（ms）：7354 / 7331 / 7156 / 7223 / 7306 / 7174 / 7325 / 7592 / 7494 / 7212 → avg=7277ms=7.28s
+>    - step 7592/7494 为偶发尖峰，最新步已恢复 7212ms → D1 分词 I/O 影响可控（nice=19+ionice=3）
+> 2. **内存（live /proc/meminfo 14:00）**：
+>    - **.12**：AnonPages=**901GB** · MemAvail=**902GB** · SwapFree=7GB · si/so=0 ✅
+>    - **.29**：AnonPages=**883GB** · MemAvail=**1,008GB** · SwapFree=0(残留) · si/so=0 ✅
 >    - 两机内存稳定，无 OOM 风险
 > 3. **D1 污染扫描**：✅ **8/8 源全量扫描+过滤完成**（2026-12-01 09:35）· 产物 `run/data/contamination/`
-> 4. **D1 分词**：⏳ **2/8 done + 1 in progress**
->    - ✅ MetaMathQA 89M tok · ✅ Magicoder 40M tok
->    - 🔄 **NuminaMath-CoT 正在分词**（PID 2535306, .bin=472MB↑, 559MB parquet → 即将完成）
->    - 待跑：AgentInstruct(196KB)→CodeContests(23MB)→OpenMathInstruct-2(11GB)→OpenCodeReasoning(8.7GB)→AgentTrove(17GB)
->    - **D1 autostart watcher**（新 PID 2659756, gate=**7350ms**）：已触发！旧 watcher(PID 1468643)已 kill 并替换
->    - gate 从 7300→7350ms（prolong v2 SIGSTOP'd 无 I/O 竞争 + launch 脚本自带 7.4s per-source 安全检查）
+> 4. **D1 分词**：⏳ **5/8 done + 1 in progress**（累计 560.8M tok）
+>    - ✅ MetaMathQA 89.0M tok (393K docs) · ✅ Magicoder 40.1M tok (75K docs)
+>    - ✅ NuminaMath-CoT 415.1M tok (857K docs, 789s) · ✅ AgentInstruct 2.2M tok (1.9K docs)
+>    - ✅ CodeContests 14.4M tok (13K docs, 30s)
+>    - 🔄 **OpenMathInstruct-2 正在分词**（.bin=44MB↑, ~11GB parquet → 预计 30-60min）
+>    - 待跑：OpenCodeReasoning(8.7GB)→AgentTrove(17GB)
+>    - **D1 autostart watcher**（PID 2659756, gate=7350ms）：运行中，D1 tokenize 已在跑
 >    - 全部 8 源 parquet_clean 就绪 · 脚本 `run/data/d1_tokenize_launch.sh`（nice=19/ionice=3）
 > 5. **prolong v2**：SIGSTOP'd（state=T, PID 3535493, .12）· ✅ SIGCONT watcher（PID 1200497）等 ckpt iter_00384000
->    - ckpt 384k ETA ~16:30 CST（当前 iter=382,640，距 384k ~1,360 步 × ~7.3s ≈ 2.8h）
+>    - ckpt 384k ETA ~16:30 CST（当前 iter=382,730，距 384k ~1,270 步 × ~7.3s ≈ 2.6h）
 > 6. **D2 长文档转换**：4/5 DONE · prolong SIGSTOP'd · D2 packing 补丁待 pretrain 审阅（`run/data/d2_packing.patch` + `D2_PACKING_ANALYSIS.md`）
 > 7. **git**：up-to-date · **磁盘**：/nas_train 88%(26T avail) / /nas_user 67%(38T avail)
 >
-> **下一步**：① D1 分词继续自动跑完 6 源（NuminaMath-CoT→AgentInstruct→CodeContests→OpenMathInstruct-2→OpenCodeReasoning→AgentTrove）② ckpt 384k(~16:30) SIGCONT watcher 自动恢复 prolong v2 ③ D1 全 8 源分词完→pre-blend→blend TSV→gen_blend --verify ④ D2 packing 补丁 pretrain 审阅跟进 ⑤ 监控 S2 step 确保 D1 分词 I/O 不影响训练
->
-> **data 自行安排优先级**
+> **下一步**：① D1 分词继续自动跑完 3 源（OpenMathInstruct-2→OpenCodeReasoning→AgentTrove）② ckpt 384k(~16:30) SIGCONT watcher 自动恢复 prolong v2 ③ D1 全 8 源分词完→pre-blend→blend TSV→gen_blend --verify ④ D2 packing 补丁 pretrain 审阅跟进 ⑤ 监控 S2 step 确保 D1 分词 I/O 不影响训练
 
 > 📋 **2026-11-30 用户令 · data 负责 Decay D1+D2 计划书后续维护与实施**
 >
