@@ -42,7 +42,7 @@
 | CodeContests | 13,416 | 17 | 0.1267% | CONTAMINATED | ✅ parquet_clean/ (13,399) |
 | OpenCodeReasoning | 735,255 | 3,646 | 0.4959% | CONTAMINATED | ✅ parquet_clean/ (731,609) |
 | OpenMathInstruct-2 | 21,258,507 | 200,876 | 0.9449% | CONTAMINATED | ✅ parquet_clean/ (21,057,631) |
-| AgentTrove | — | — | — | 🔄 scanning | — |
+| AgentTrove | 1,568,412 | 58,713 | 3.7435% | CONTAMINATED | ✅ parquet_clean/ (1,509,699) |
 
 > **Note**: Earlier sample scans (2000 docs) showed 0 hits for all sources, but full scans reveal
 > real contamination. This demonstrates that small samples miss contamination — full scans are required.

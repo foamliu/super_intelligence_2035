@@ -49,6 +49,7 @@ def main():
 
     os.makedirs(args.output_dir, exist_ok=True)
 
+    import pyarrow as pa
     import pyarrow.parquet as pq
 
     total_original = 0
@@ -72,6 +73,17 @@ def main():
 
         if indices_to_remove:
             keep_indices = [i for i in range(total_rows) if i not in indices_to_remove]
+            # Cast string columns to large_string to avoid offset overflow on big files
+            cast_schema = []
+            needs_cast = False
+            for field in table.schema:
+                if field.type == pa.string():
+                    cast_schema.append((field.name, pa.large_string()))
+                    needs_cast = True
+                else:
+                    cast_schema.append((field.name, field.type))
+            if needs_cast:
+                table = table.cast(pa.schema(cast_schema))
             filtered_table = table.take(keep_indices)
             pq.write_table(filtered_table, str(out_path))
             total_filtered += len(keep_indices)

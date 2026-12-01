@@ -2,15 +2,12 @@
 
 WAITING: 0
 
-> 🔧 **心跳 · 2026-12-01 (R1212) — AT scan 22/37 done(59%) · mixcontext ✅227/227 DONE · prolong 41G/115G(36%) · S2 iter~380k 0 OOM · ⚠️ step=7.41s 紧贴 7.4s gate · AnonPages=984GB · si/so=0**：
+> 🔧 **心跳 · 2026-12-01 (R1213) — ✅ D1 污染检查 8/8 全部完成！AT scan 37/37 + batch_filter 1,568,412→1,509,699(removed 58,713) · mixcontext ✅ · prolong 41G/115G(36%) · S2 iter~380k 0 OOM · ⚠️ step=7.41s 紧贴 7.4s gate · AnonPages=984GB · si/so=0**：
 >
 > **本轮巡检结果**：
 > 1. **S2 训练**：ckpt=iter_0380000(Dec 1 08:18) · 自 iter 350k 重启已跑 30k+步 0 OOM · AnonPages .12=984GB / MemAvailable=738GB / SwapFree=6.7G / si/so=0 / wa=0 / 83% idle
->    - ⚠️ **step time 紧贴 7.4s gate**：ckpt 间隔法 iter 378k→380k = **7.41s/step**（吞吐 ~566K tok/s）；iter 362k→380k 连续 9 个 2k 段在 7.24–7.47s。原因：AnonPages 从 step 2000 时 ~810GB 增至 984GB，COW 破页率随内存增长渐增；AT scan(11 workers)+prolong 转换也在 .12 上跑。当前不阻塞但需持续监控，若 avg10 持续 >7.4s 则暂停 AT scan/prolong。
-> 2. **AgentTrove 污染扫描**：`parallel_scan_agenttrove.sh` 已启动全部 37 文件 · 22/37 JSON done · 11 workers 仍在跑 · ETA ~30min
->    - 已完成 22 文件聚合：**952,167 docs / 28,081 contaminated (2.95%)**
->    - `batch_filter.py` 就绪，待全 37 文件完成后执行过滤
-> 3. **D1 污染检查 7/8 源完成（不变），AgentTrove 扫描中**：
+>    - ⚠️ **step time 紧贴 7.4s gate**：ckpt 间隔法 iter 378k→380k = **7.41s/step**（吞吐 ~566K tok/s）；iter 362k→380k 连续 9 个 2k 段在 7.24–7.47s。原因：AnonPages 从 step 2000 时 ~810GB 增至 984GB，COW 破页率随内存增长渐增。当前不阻塞但需持续监控，若 avg10 持续 >7.4s 则暂停 data 侧重 I/O 任务。
+> 2. **✅ D1 污染检查 8/8 全部完成**：
 >    | 源 | 文档数 | 污染数 | 污染率 | 判定 | 过滤后 | 状态 |
 >    |:--|--:|--:|--:|:--|--:|:--|
 >    | AgentInstruct | 1,866 | 0 | 0.00% | CLEAN | N/A | ✅ |
@@ -20,8 +17,10 @@ WAITING: 0
 >    | CodeContests | 13,416 | 17 | 0.13% | CONTAMINATED | 13,399 | ✅ |
 >    | OpenMathInstruct-2 | 21,258,507 | 200,876 | 0.94% | CONTAMINATED | 21,057,631 | ✅ |
 >    | OpenCodeReasoning | 735,255 | 3,646 | 0.50% | CONTAMINATED | 731,609 | ✅ |
->    | AgentTrove | ~952K(22/37) | ~28K(22/37) | ~2.95% | 🔄 scanning | — | 11 workers, ETA ~30min |
-> 4. **D2 长文档转换进度**：
+>    | AgentTrove | 1,568,412 | 58,713 | 3.74% | CONTAMINATED | 1,509,699 | ✅ |
+>    - **D1 污染检查总计**：25,301,829 docs → 24,932,051 clean（removed 369,778, 1.46%）
+>    - `batch_filter.py` 已修复 large_string overflow bug（pyarrow string→large_string cast）
+> 3. **D2 长文档转换进度**：
 >    | 源 | 状态 | parquet | 大小 |
 >    |:--|:--|--:|--:|
 >    | longalign | ✅ DONE | 1 | 317MB |
@@ -30,17 +29,16 @@ WAITING: 0
 >    | mixcontext | ✅ DONE | 227 | 20GB |
 >    | prolong v2 | 🔄 p0000 (41G/115G, 36%) | 1 | 41GB |
 >    - prolong pid 3535493 活跃（ni=19, 35GB RSS），源=115GB，~2h elapsed，ETA ~3-4h
-> 5. **S2 OOM 任务**：✅ 已完成（方案 E = nw=2 + no_mmap=1 验收通过，详见 `S2_OOM_MEMORY_PLAN.md` v15 + §9 交接块）
-> 6. **git**：local up-to-date with origin/main
+> 4. **S2 OOM 任务**：✅ 已完成（方案 E = nw=2 + no_mmap=1 验收通过，详见 `S2_OOM_MEMORY_PLAN.md` v15 + §9 交接块）
+> 5. **git**：local up-to-date with origin/main
 >
 > **D1 数据准备进度**：
 > - D1 源下载：✅ 8/8 完成（~82GB）
 > - D1 源转换：✅ 8/8 parquet（content 列）验证通过
-> - D1 污染检查：✅ 7/8 全量扫描+过滤完成 · 🔄 1/8 (AgentTrove) 扫描中（22/37 done）
+> - D1 污染检查：✅ **8/8 全量扫描+过滤完成**（25.3M docs → 24.9M clean）
 > - D1 分词脚本：✅ `d1_tokenize_launch.sh` 就绪（含 S2 step gate ≤7.4s）
-> - `batch_filter.py` 就绪，待 AT scan 全 37 文件完成后执行
 >
-> **下一步**：① 等 AT scan 全 37 完成（~30min）→ batch_filter AgentTrove → 更新 contamination/README.md 8 源全表 ② 等 prolong v2 转换完成（~3-4h） ③ D1 全源过滤完成后启动 D1 分词（需 S2 step ≤7.4s gate）④ 持续监控 S2 step time，若 avg10 >7.4s 则暂停 AT scan/prolong ⑤ D2 packing 补丁 pretrain 审阅跟进
+> **下一步**：① D1 全源污染过滤已完成 → 可启动 D1 分词（需 S2 step ≤7.4s gate，当前 7.41s 紧贴 gate，暂缓） ② 等 prolong v2 转换完成（~3-4h） ③ 持续监控 S2 step time ④ D2 packing 补丁 pretrain 审阅跟进 ⑤ SFT 分词脚本定位与复用
 >
 > **WAITING=0** · data 自行安排优先级
 
