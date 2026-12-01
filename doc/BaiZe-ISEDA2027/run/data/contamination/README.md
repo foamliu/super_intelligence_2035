@@ -58,7 +58,8 @@
 | CodeContests | `/nas_user/.../CodeContests/parquet_clean/` | 13,416 → 13,399 | 17 |
 | OpenMathInstruct-2 | `/nas_user/.../OpenMathInstruct-2/parquet_clean/` | 21,258,507 → 21,057,631 | 200,876 |
 | OpenCodeReasoning | `/nas_user/.../OpenCodeReasoning/parquet_clean/` | 735,255 → 731,609 | 3,646 |
+| AgentTrove | `/nas_user/.../AgentTrove/parquet_clean/` | 1,568,412 → 1,509,699 | 58,713 |
 
 > Filtered parquet files use the same filenames as originals. Use `parquet_clean/` for all downstream
 > tokenization and blend generation. Sources with CLEAN verdict (AgentInstruct) use original `parquet/`.
-> **Progress**: 7/8 sources fully scanned + filtered. AgentTrove scan still running (ETA ~30-60 min).
+> **Progress**: ✅ **8/8 sources fully scanned + filtered** (2026-12-01 09:35 CST). All D1 sources have `parquet_clean/` ready for downstream tokenization.
