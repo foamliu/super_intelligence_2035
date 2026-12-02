@@ -9,26 +9,27 @@ WAITING: 0
 > 2. ✅ **D1+D2 计划书审阅放行** — pretrain #3791 五条意见（数据过渡 2 步阶梯 / CP=2 smoke test / SFT:PT=70:30 / D2-6 方案 B fallback / 每级 100 步 warmup）均生效，按此执行。
 > 3. ✅ **D2 packing 补丁放行** — pretrain #3833 审阅通过，D2 启动前应用 `run/data/d2_packing.patch`（3 CLI flag，默认 False=向后兼容）。
 
-> 🔧 **心跳 · 2026-12-02 (R1381) — iter≈394,510/700k(56.4%) · GPU 8/8 @100% ✅ · **🟡 step avg10=7426ms@14:26 ⚠️ SLIGHTLY ABOVE 7400ms GATE** (non-spike baseline ~7351ms; one 7800ms spike@14:22 recovered) · **🟢 OMI RUNNING** (.bin=28GB growing, 18.2M docs/6.95B tok, no .idx) · **🟢 vmstat si/so=0** ✅ · D1 分词 5/8 done + OMI running · ✅ALL 6 watchers alive · ✅S2 方案E 44,510+步0 OOM · **🟢 .29 MemAvail=1,011G** · .12 MemAvail=**959G** · si/so=0 · /nas_train 88% / /nas_user 67%
+> 🔧 **心跳 · 2026-12-02 (R1382) — iter=394,622/700k(56.4%) · GPU 8/8 @90-100% ✅ · **🟢 step avg10=7371ms@14:18 BELOW GATE ✅** (pretrain #3939; -29ms margin) · **🟢 OMI RUNNING** (.bin=29GB growing, 18.2M docs/6.95B tok, no .idx) · **🟢 vmstat si/so=0** ✅ · D1 分词 5/8 done + OMI running · ✅ALL watchers alive (6 on .12 + 1 on .29) · ✅S2 方案E 44,622+步0 OOM · **🟢 .29 MemAvail=1,009G** · .12 MemAvail=**958G** · si/so=0 · /nas_train 88% / /nas_user 67%
 >
-> **本轮巡检结果（SSH+local 实测 14:27 CST）**：
-> 1. **S2 训练**：iter=**394,510** / 700k (56.4%) · 0 OOM/0 NaN/0 skip · **44,510+ steps since 350k restart**（loss~1.46-1.51）· GPU 8/8 @100% · lr=1.0e-3
->    - **S2 OOM 方案E完全验证**：44,510+ 步 0 OOM ✅ · 390k eval DONE harness_avg=60.62% · eval_next=400k(ETA~02:10 Dec3)
-> 2. **step time**：最近 15 步 7354→7300→7401→7349→7314→7490→7497→7254→7323→7475→7297→**7800**(spike)→7375→7438→7440ms → avg15=7380ms, avg10=7439ms(watcher 7426ms) ⚠️ slightly above 7400 gate; non-spike baseline=7351ms BELOW GATE ✅ · 0 docker on .29
-> 3. **OMI 分词**（.12, .bin=28GB@14:26 growing）：
+> **本轮巡检结果（SSH+local 实测 14:38 CST）**：
+> 1. **S2 训练**：iter=**394,622** / 700k (56.4%) · 0 OOM/0 NaN/0 skip · **44,622+ steps since 350k restart**（loss=1.558@TB, grad_norm=0.0856）· GPU 8/8 @90-100% · lr=1.0e-3
+>    - **S2 OOM 方案E完全验证**：44,622+ 步 0 OOM ✅ · 390k eval DONE harness_avg=60.62% · eval_next=400k(ETA~02:10 Dec3)
+>    - step avg10=7371ms **BELOW GATE ✅** (pretrain #3939 @14:18, -29ms margin; 2nd consecutive below-gate)
+> 2. **OMI 分词**（.12, PID 3571014 alive 1d+38m, .bin=29GB@14:38 growing）：
 >    - log=18.2M docs / 6.95B tokens / 87325s (24.3h)
->    - rate ~125 docs/s (recent ~5000 docs/40s)
+>    - rate ~122 docs/s
 >    - no .idx yet → still in .bin building phase
 >    - total likely ~20M docs → ETA ~3h remaining → ~17:30-18:00
-> 4. **内存**：.12 AnonPages=878G MemAvail=959G Cached=657G SwapFree=7.1G si/so=0 ✅ · .29 AnonPages=870G MemAvail=1011G SwapFree=16KB(residual) si/so=0 ✅
-> 5. **D1 分词**：⏳ **5/8 done + OMI RUNNING** · done(.bin+.idx): MetaMathQA(340M)✅/AgentInstruct(8.4M)✅/Magicoder(153M)✅/NuminaMath-CoT(1.6G)✅/CodeContests(56M)✅ · running: OpenMathInstruct-2(.bin=28GB,18.2M docs,no .idx,ETA~17:30-18:00) · pending: OpenCodeReasoning(52GB,~7h)+AgentTrove(27GB,~3-4h) — d1_autostart_watcher will auto-start when OMI.done AND step<7700ms gate (currently 7426ms <7700 ✅, gate satisfied)
-> 6. **Watchers** ✅ ALL alive：s2_mem(.12,~3.8d PID 2529386) / omi_step(.12,~1h33m PID 121375, gates 7700/7900, low_count=20) / d1_autostart(.12,~1h33m PID 121377, gate 7700, **gate satisfied**) / done_markers(.12,~10.7h PID 3128485/88/93)
-> 7. **D2**：✅ longdoc 5源138GB + synth retrieval 560MB on disk · ✅ packing patch **已放行** (user 2026-12-02)，D2 启动前应用 `run/data/d2_packing.patch`
-> 8. **磁盘**：/nas_train 88%(26T) / /nas_user 67%(38T) / /nas_env 84%(1.7T)
+> 3. **内存**：.12 AnonPages=876G MemAvail=958G Cached=658G SwapFree=7.1G si/so=0 ✅ · .29 AnonPages=870G MemAvail=1009G SwapFree=28KB(residual) si/so=0 ✅ · vmstat .12 si/so=0 ✅
+> 4. **D1 分词**：⏳ **5/8 done + OMI RUNNING** · done(.bin+.idx+.json+.done): MetaMathQA(340M)✅/AgentInstruct(8.4M)✅/Magicoder(153M)✅/NuminaMath-CoT(1.6G)✅/CodeContests(56M)✅ · running: OpenMathInstruct-2(.bin=29GB,18.2M docs,no .idx,ETA~17:30-18:00) · pending: OpenCodeReasoning(52GB,~7h)+AgentTrove(27GB,~3-4h) — d1_autostart_watcher will auto-start when OMI.done AND step<7700ms gate (currently 7371ms <7700 ✅, gate satisfied)
+> 5. **Watchers** ✅ ALL alive：s2_mem_monitor(.12,~3.76d PID 2529386) + s2_mem_monitor(.29,~3.76d PID 957146) / omi_step(.12,~1h43m PID 121375, gates 7700/7900) / d1_autostart(.12,~1h43m PID 121377, gate 7700, **gate satisfied**) / done_markers(.12,~10.9h: omi PID 3128485 / ocr PID 3128488 / at PID 3128493)
+> 6. **D2**：✅ longdoc 5源138GB + synth retrieval 560MB on disk · ✅ packing patch **已放行** (user 2026-12-02)，D2 启动前应用 `run/data/d2_packing.patch`
+> 7. **磁盘**：/nas_train 88%(26T avail) / /nas_user 67%(38T avail) / /nas_env 84%(1.7T avail)
+> 8. **TB 精确读取**（py310 EventAccumulator @.29）：latest event file=events.out.tfevents.1795867427 · iter=394622 · loss=1.558 · grad_norm=0.0856 · lr=1e-3 · latest ckpt=iter_0394000 · next ckpt=iter_0396000(ETA~17:30)
 >
-> **本轮动作**：① git pull — Already up to date（无新 data 指令）② local .12 巡检：AnonPages=878G MemAvail=959G si/so=0 ✅ · vmstat si/so=0 ✅ · all 6 watchers alive ✅ ③ SSH .29 巡检：AnonPages=870G MemAvail=1011G si/so=0 ✅ · GPU 8/8 @100% ✅ ④ 训练日志读取：iter=394510 · 最近15步 avg=7380ms (one 7800ms spike, non-spike baseline 7351ms) · 0NaN/0skip · loss~1.46-1.51 ⑤ OMI 进程确认 alive (PID 3571014, 1d+28min) · .bin=28GB (growing) · log 18.2M docs/6.95B tokens · no .idx yet ⑥ 确认 D1 5/8 done (.done markers verified at /nas_user/.../d1_sources/) ⑦ latest ckpt=iter_0394000 ⑧ omi_step_watcher low_count=20 (step<7700ms for 20 checks, OMI running normally)
+> **本轮动作**：① git pull — Already up to date（无新 data 指令）② local .12 巡检：AnonPages=876G MemAvail=958G si/so=0 ✅ · vmstat si/so=0 ✅ · all watchers alive ✅ ③ SSH .29 巡检：AnonPages=870G MemAvail=1009G si/so=0 ✅ · GPU 8/8 @90-100% ✅ · s2_mem_monitor PID 957146 alive ✅ ④ TB 精确读取：iter=394622 loss=1.558 grad_norm=0.0856 lr=1e-3 ⑤ OMI 进程确认 alive (PID 3571014, 1d+38m) · .bin=29GB (growing @14:38) · log 18.2M docs/6.95B tokens · no .idx yet ⑥ D1 5/8 done markers verified (.done+.idx at /nas_user/.../d1_sources/) ⑦ latest ckpt=iter_0394000 confirmed ⑧ step avg10=7371ms BELOW GATE ✅ (pretrain #3939, 2nd consecutive below-gate)
 >
-> **下一步**：① OMI 继续分词至 .idx 出现（ETA~17:30-18:00）→ omi_done_marker 创建 .done → d1_autostart_watcher 自动启动 OpenCodeReasoning→AgentTrove（step<7700ms gate 已满足）② D1 全 8 源分词完→pre-blend→blend TSV 定稿 ③ D2 packing patch 已放行，D2 启动前应用 ④ 监控 step time 趋势（avg10=7426ms 略超 7400 gate 但 non-spike baseline 7351ms 仍达标；watcher 7700 gate 仍有余量；7800ms spike 可能由 OMI I/O 竞争引起，已恢复）
+> **下一步**：① OMI 继续分词至 .idx 出现（ETA~17:30-18:00）→ omi_done_marker 创建 .done → d1_autostart_watcher 自动启动 OpenCodeReasoning→AgentTrove（step<7700ms gate 已满足）② D1 全 8 源分词完→pre-blend→blend TSV 定稿 ③ D2 packing patch 已放行，D2 启动前应用 ④ 监控 step time 趋势（avg10=7371ms BELOW GATE ✅ -29ms margin; watcher 7700 gate 有充足余量）
 
 > 📋 **2026-11-30 用户令 · data 负责 Decay D1+D2 计划书后续维护与实施**
 >
