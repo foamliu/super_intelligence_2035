@@ -2,6 +2,13 @@
 
 WAITING: 0
 
+> 📋 **2026-12-02 用户令 · 三项待决策全部放行**
+>
+> 用户令：「三项全部放行」。以下立即生效：
+> 1. ✅ **LR Schedule 修正放行** — D1: 1e-3→1e-5(100x decay)；D2: 1e-5 恒定；D2-6 YaRN: 5e-6(200步)。data 已更新 DECAY_D1D2_PLAN.md，维持不变。
+> 2. ✅ **D1+D2 计划书审阅放行** — pretrain #3791 五条意见（数据过渡 2 步阶梯 / CP=2 smoke test / SFT:PT=70:30 / D2-6 方案 B fallback / 每级 100 步 warmup）均生效，按此执行。
+> 3. ✅ **D2 packing 补丁放行** — pretrain #3833 审阅通过，D2 启动前应用 `run/data/d2_packing.patch`（3 CLI flag，默认 False=向后兼容）。
+
 > 🔧 **心跳 · 2026-12-02 (R1376) — iter≈394,060/700k(56.3%) · ✅ ckpt=iter_394000 · GPU 8/8 @100% ✅ · **🟡 step avg10=7.69s@13:42 · non-spike baseline=7.35s ✅ BELOW GATE** · **🟡 OMI SIGSTOP'd** (PID 3571014 state=T, avg10 dropped to 7690ms <7700ms CONT gate → watcher will SIGCONT within 1-2 cycles) · **🟢 vmstat si/so=0** ✅ · D1 分词 5/8 done + OMI paused(resuming soon) · ✅ALL 6 watchers alive · ✅S2 方案E 44,060+步0 OOM · **🟢 .29 MemAvail=1,011G** · .12 MemAvail=**955G** · si/so=0 · /nas_train 88% / /nas_user 67%
 >
 > **本轮巡检结果（SSH+local 实测 13:42 CST）**：

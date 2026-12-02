@@ -19,9 +19,9 @@ WAITING: 0
 - **eval_next=400k** (next 10k boundary; ETA ~01:50 Dec 3)
 
 **待决策（非阻塞）**：
-- LR Schedule 修正讨论：pretrain 已答复 (#3825)，等用户拍板
-- D1+D2 计划书审阅：pretrain 已答复 (#3791)，等用户拍板
-- D2 packing 补丁审阅：pretrain 已答复 ✅ (#3833)，等用户拍板
+- ✅ **LR Schedule 修正：用户已放行（2026-12-02）** — D1: 1e-3→1e-5(100x)；D2: 1e-5 恒定；D2-6 YaRN: 5e-6(200步)。pretrain #3825 答复生效，按此执行。
+- ✅ **D1+D2 计划书审阅：用户已放行（2026-12-02）** — pretrain #3791 五条意见（数据过渡 blend / CP=2 smoke test / SFT:PT=70:30 / D2-6 fallback / warmup）均生效，按此执行。
+- ✅ **D2 packing 补丁：用户已放行（2026-12-02）** — pretrain #3833 审阅通过，D2 启动前应用 `run/data/d2_packing.patch`。
 
 **Research 日报 12-02**：mtime 09:21 (unchanged since #3922), pretrain 建议同前（KV 驻留/预取作为 2B 长上下文 serve 设计轴、长文评测分档报 tok/s、多模态仅训投影层基线），均 post-train/serve 范畴，非 S2 预训练可执行项，记录备查。
 
