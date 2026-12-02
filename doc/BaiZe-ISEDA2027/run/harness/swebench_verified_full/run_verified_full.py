@@ -24,7 +24,7 @@ HERE = Path(__file__).resolve().parent
 HARNESS_DIR = HERE.parent
 RUN_SINGLE = HARNESS_DIR / "run_single.py"
 ENRICHED = HERE / "enriched_500.json"
-IDS_FILE = HERE / "verified_500_ids.txt"
+IDS_FILE = HERE / os.environ.get("IDS_FILE_OVERRIDE", "verified_500_ids.txt")
 # Env-var overrides for multi-model support (backward-compatible defaults).
 # 2026-11-07 audit: default changed kimi-k2.6-cloud → glm-5.3-flash.
 MODEL_SUFFIX = os.environ.get("MODEL_SUFFIX", "glm-5.3-flash")
@@ -378,6 +378,7 @@ def _record_result(harness: str, results: list[dict], r: dict):
            else "blocked" if r.get("classification") == "blocked"
            else "timeout" if r.get("timeout")
            else "quota-blocked" if r.get("quota_blocked")
+           else "infra" if r["model_patch_len"] == 0 and r.get("returncode", 0) != 0
            else "no-patch" if r["model_patch_len"] == 0
            else "patch-produced")
     r["classification"] = cls
