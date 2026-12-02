@@ -254,8 +254,7 @@ def main():
         test_rows += f"<tr>{cells}</tr>\n"
 
     n_done = sum(1 for r in rows if r["per_run"]["run3"]["eval"])
-    concl = ("<div class='note'><p><strong>3. 归档信息</strong><br>"
-             "本次8路三轮全量评测数据已完整归档：<br>"
+    concl = ("<div class='note'><p>本次8路三轮全量评测数据已完整归档：<br>"
              "• <strong>归档路径</strong>：<code>/nas_train/app.e0031982/harness_work/swebench_verified_doubao_pro_8way_3run_20261202_full.tar.gz</code>（94M）<br>"
              "• <strong>归档内容</strong>：三轮全量预测轨迹（含完整工具调用/思考过程）、24份eval结果JSON（8路×3轮）、最终报告、统计汇总JSON、生成脚本<br>"
              "• <strong>校验信息</strong>：同目录下<code>swebench_verified_doubao_pro_8way_3run_20261202.tar.gz.sha256</code><br>"
@@ -311,7 +310,7 @@ tr:nth-child(even){{background:#ecf0f1}}
 {test_rows}
 </tbody></table>
 <div class="note"><p>b = run_a 通过但 run_b 未通过; c = run_a 未通过但 run_b 通过。p>=0.05=ns(不显著,落在噪声带内); 不显著不写成趋势向好。</p></div>
-<h2>3. 结论</h2>
+<h2>3. 归档信息</h2>
 {concl}
 <hr><p style="text-align:center;color:#7f8c8d;font-size:0.9em">
 BaiZe Harness {R_ID} {NOW}<br>
