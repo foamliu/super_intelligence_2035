@@ -1,7 +1,7 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 1
-> 🆕 **用户令 · 2026-12-01 — r3 eval 后：补齐 r2 predict → infra 重跑 → 存档 → 3-run HTML 报告** · ▶ StageB🔄RUNNING（PID451982·re-eval 82 infra cases·on case 1/82·ETA~1.5-2h·见下方心跳）
+> 🆕 **用户令 · 2026-12-01 — r3 eval 后：补齐 r2 predict → infra 重跑 → 存档 → 3-run HTML 报告** · ▶ StageB🔄RUNNING（PID3066941·re-eval 82 infra cases·**BUG FIXED parse_reports→results.json v2**·batch 2/24 claude-code run1·ETA~3-6h·见下方心跳）
 >
 > **执行顺序（严格串行，r3 eval 完成后启动）**：
 >
@@ -38,7 +38,7 @@ WAITING: 1
 
 > ✅ **用户令 · 2026-11-29 08:2x — 跑完 r2 → 妥善保存 → 启动 r3** · ✅ 全闭环（r3 eval 8/8 DONE + 3run HTML + r3 tarball + git push 2 commits 00ff819a7f+402b23a1d4）
 >
-> **当前状态 2026-12-02 10:00**：**StageA ✅DONE→StageB🔄RUNNING(PID451982·~27min in·still on case 1/82: sphinx-doc__sphinx-7590 cline-patched run1·docker Up 22min·approaching 1800s timeout·0 eval JSONs updated yet·ETA total~1.5-2h)→StageC tarballs✅PARTIAL(run2 tarball refreshed 09:44·all 3 tarballs current with sha256+manifest in harness_work)→StageD final 3run HTML(pending StageB)** — 3-run summary(mean±std n=3): pi 64.8±1.2·zhulong 64.7±0.8·opencode 64.5±0.3·cline-patched 61.5±1.3·cc 61.3±1.7·hermes 59.9±0.1·codex 43.2±0.8·dsh 41.0±3.3 — StageB infra分布: run1=18·run2=39·run3=25 total=82 — health PASS(load26/224=12%·mem avail966G·/tmp37%·/nas_train88%26T·0失控CPU·0 runaway·gw_proxy×3 alive·0 429✅)·pretrain step=7.42s ABOVE GATE(+20ms) borderline·harness eval nice19+w4 CPU0.2% not the cause·**WAITING=1**(StageB async·ETA~11:00-11:30)·**下轮wake**:①verify stageB_reeval.log(/tmp/stageB_reeval.log)尾出"Stage B COMPLETE" ②git add -- updated eval JSONs+3run HTML+summary→commit(旧值记commit msg)→push ③StageC verify tarballs still match post-StageB eval JSONs(predictions unchanged by StageB) ④StageD final 3run HTML(auto-regen by stageB script)·📦MEMORY≈22KB/TASK≈37KB
+> **当前状态 2026-12-02 10:09**：**StageA ✅DONE→StageB🔄RUNNING(PID3066941·**BUG FIXED**: parse_reports was looking for per-instance report.json but swebench v2 writes results.json at run_id root→all 82 re-evals would record no results; FIXED to read results.json(resolved_ids→resolved/unresolved_ids→failed/else→infra)+added skip-if-results.json-exists optimization·cline-patched run1 SKIPPED(re-parsed correctly: sphinx-7590 tests_timed_out→stays infra)·now batch 2/24: claude-code run1 1 case·docker Up·ETA total~3-6h)→StageC tarballs✅PARTIAL(all 3 tarballs current with sha256+manifest in harness_work)→StageD final 3run HTML(pending StageB)** — 3-run summary(mean±std n=3): pi 64.8±1.2·zhulong 64.7±0.8·opencode 64.5±0.3·cline-patched 61.5±1.3·cc 61.3±1.7·hermes 59.9±0.1·codex 43.2±0.8·dsh 41.0±3.3 — StageB infra分布: run1=18·run2=39·run3=25 total=82 — health PASS(load26/224=12%·mem avail965G·/tmp37%·/nas_train88%26T·0失控CPU·0 runaway·gw_proxy×3 alive·0 429✅)·pretrain step~7.4s borderline·harness eval nice19+w4·**WAITING=1**(StageB async·ETA~13:00-16:00)·**下轮wake**:①verify stageB_reeval.log(/tmp/stageB_reeval.log)尾出"Stage B COMPLETE" ②检查各eval JSON的.pre_stageB备份是否齐全(旧值追溯)③git add -- updated eval JSONs+3run HTML+summary→commit(旧值记commit msg)→push ④StageC verify tarballs still match post-StageB eval JSONs(predictions unchanged by StageB) ⑤StageD final 3run HTML(auto-regen by stageB script)·📦MEMORY≈22KB/TASK≈37KB
 >
 > ---
 
