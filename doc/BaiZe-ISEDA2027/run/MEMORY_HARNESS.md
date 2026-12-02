@@ -56,9 +56,9 @@ WAITING: 1
 
 > ✅ **用户令 · 2026-11-29 08:2x — 跑完 r2 → 妥善保存 → 启动 r3** · ✅ 全闭环（r3 eval 8/8 DONE + 3run HTML + r3 tarball + git push 2 commits 00ff819a7f+402b23a1d4）
 >
-> **当前状态 2026-12-03 03:33（wake验证）**：**消融full run RUNNING·5臂495/2500(19.8%)·0-1空patch✅** — 5臂predict进程全活(none104/low140/medium107/high39/xhigh105 of 500·high臂最慢39/500 ETA~31h瓶颈·其余ETA~9-14h)·495全检空patch: none0/low1(0.7%·ability)/medium0/high0/xhigh0✅(JSON=list[dict]逐项检model_patch)·5臂隔离确认(5个独立/dev/shm workdir+predictions_run1+per-arm gw_proxy端口9090-9097全LISTEN✅+per-arm usage log全增长 none310K/low330K/medium317K/high233K/xhigh326K bytes)·thinking效应确认(high臂mean_out=16212 vs none=5349/low=3870/medium=5232/xhigh=5301→high 3×其余✅·xhigh与lower相似待观察API级capping)·health PASS(load31.82/224=14%✅·mem avail941G✅·guard931671 alive etimes1081044s✅·harness CPU<1核/RSS<0.2GB远低阈值✅)·pretrain step avg10=7553ms>7400 gate但<7600·pretrain自eval(llama-server)非harness·无需暂停·origin/main新commit=designflow shard D(非harness) — 下轮wake: ①继续监控5臂predict(high瓶颈39/500·ETA~31h) ②某臂完成500→触发eval(per-arm独立run_id) ③pretrain avg10>7600连续2轮则暂停 ④git fetch查新令 ⑤全量后thinking单调性对比·**WAITING=1**(5臂运行中·长睡监控)·📦MEMORY≈30.0KB/TASK≈28.0KB(均≤32KB✅)
+> **当前状态 2026-12-03 03:43（wake验证）**：**消融full run RUNNING·5臂515/2500(20.6%)·0空patch✅** — 5臂predict进程全活(none108/low146/medium112/high40/xhigh109 of 500·high臂最慢40/500 ~9/hr ETA~52h瓶颈·其余ETA~11-16h)·空patch抽样10/臂=0/50全非空✅(bug fix生效·旧none臂38%空patch已消除)·5臂隔离确认(5个独立/dev/shm workdir+predictions_run1+per-arm gw_proxy端口9090-9097全LISTEN✅+per-arm usage log全增长 none324K/low346K/medium330K/high243K/xhigh338K bytes)·health PASS(load26.4/224=12%✅·mem avail940G✅·guard931671 alive etimes1081624s✅·harness CPU<1核/RSS<0.2GB✅)·pretrain step avg10≈7550ms>7400 gate但<7600·原因=pretrain自eval(llama-server 400k)非harness·无需暂停·git fetch无新令(origin/main=594c756c19我上轮心跳) — 下轮wake: ①继续监控5臂predict(high瓶颈40/500 ETA~52h) ②某臂完成500→触发eval(per-arm独立run_id) ③pretrain avg10>7600连续2轮则暂停 ④git fetch查新令 ⑤全量后thinking单调性对比·**WAITING=1**(5臂运行中·长睡监控)·📦MEMORY≈30.0KB/TASK≈28.0KB(均≤32KB✅)
 
-> 📦 03:15/03:00/02:34/02:25/02:20/03:07/02:02/00:13 心跳已归档 → daily-memories-harness/2026-12-03.md
+> 📦 03:33/03:15/03:00/02:34/02:25/02:20/03:07/02:02/00:13 心跳已归档 → daily-memories-harness/2026-12-03.md
 >
 > 📦 2026-12-02 23:11 canary全PASS→full run启动（详情见 ARCHIVE）
 >
