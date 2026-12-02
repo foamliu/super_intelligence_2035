@@ -1,4 +1,6 @@
-> **WAITING: 0** — designflow shard C r1811 · 1 case (NetVoltHierPathDecomp-001 k12) · DEBT 0 · 2026-12-02..**
+> **WAITING: 0** — designflow shard C r1812 · 1 case (RpointMeanFill-001 k12) · DEBT 0 · 2026-12-02..**
+
+> **r1812 流水** — 交付轮 · 1 case (EDA-Eval-DesignFlow-RpointMeanFill-001, pg_layout L1 k12, trace 1787890826200_h4v4t e0014566@hfhds201 mc27 — Report 5 五个 `--` 缺失阻值统计格由 SUT 写 fill_report.py 读 4 CSV (flow_16/baseline+iter1, flow_17/optimized+original_input) 按 MEAN 填回 markdown template; analysis-QA→script-deliverable reframe, LIVE-NA judge_layers=[L0,L1]) · 自验: ref 12/12 PASS + 3 neg (hardcode_A/printonly/sum_not_mean) 全 FAIL + §4.9 trio (empty/print/core_deleted) 全 FAIL + SKIP_RUN C.jsonl 735→736 infra_fail=0 leak-clean · covered 672→673 · 池饱和 (top-mc 全 claimed cross-shard; low-mc 5–29 挖 fresh 30, 选 h4v4t) · 2026-12-02.
 
 > **r1811 流水** — 交付轮 · 1 case (EDA-Eval-DesignFlow-NetVoltHierPathDecomp-001, physical_verify L1 k12, trace 1795592462620_dz16t panruan@hfeg0plg52 mc135 lvs:648/calibre:170/.cdl:31 — VDMS/CCK net_volt.list 层次化路径 vs CDL 网表 segment→subckt 分解，analysis-QA→script-deliverable reframe, LIVE-NA judge_layers=[L0,L1]) · 自验: ref 12/12 PASS + 3 neg 全 FAIL + §4.9 trio FAIL + SKIP_RUN C.jsonl 734→735 infra_fail=0 leak-clean · covered 671→672 · 池饱和 (top-mc 全 claimed cross-shard; low-mc fresh 1088) · 2026-12-02.
 
