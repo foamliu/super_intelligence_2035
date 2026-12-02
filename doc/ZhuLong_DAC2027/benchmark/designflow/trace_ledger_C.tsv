@@ -1556,3 +1556,5 @@ messages_jekw4.json	legendd	hfeg0plg78	394	layout_aether	parked		2026-11-30 09:4
 1795770881411_twk05	ellawu	hfeg0pnd002	237	physical_verify	case	EDA-Eval-DesignFlow-AapgDummyFillVerify-001	2026-12-02 19:56	
 1792567305891_hij47	e0020134	hfhds201	93	physical_verify	parked	EDA-Eval-DesignFlow-SvrfSkillDistill-001	2026-12-02 21:16	dup-of-5h4m9-case: same user e0020134 same SVRF-manual-distill task, different session (hij47 mc93 vs 5h4m9 mc116); original case EDA-Eval-DesignFlow-SvrfSkillDistill-001 already exists from 5h4m9; r1818 revert
 1790068406090_jlxmh	e0020134	hfhds201	73	layout_virtuoso	case	EDA-Eval-DesignFlow-PwrFlowConfigAudit-001	2026-12-02 21:40	
+1792572617383_es7yj.messages.json	e0020134	hfhds201	71	physical_verify	parked		2026-12-02 21:46	dup-of-5h4m9 SvrfSkillDistill-001 (e0020134 ran same SVRF-distill task in 5h4m9/hij47/es7yj; lvs/pex kw from manual content not real runs)
+1795162761153_i4xn6.messages.json	cuij	hfhds201	64	physical_verify	case	EDA-Eval-DesignFlow-LvsPwrRailDiag-001	2026-12-02 22:02	
