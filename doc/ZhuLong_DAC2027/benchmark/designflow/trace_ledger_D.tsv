@@ -2234,3 +2234,6 @@ xiqxa	junxu	hfeg0pjn200	430	waveform	parked	skip:design-doc-only	2026-12-02 00:5
 1795397018269_lu0jp.messages.json	tongfanl	hfeg0plg99	28	schematic_netlist	case	AgingMatrixJobStatusProduce-001	2026-12-02 18:34	
 1788941297292_dzsxl.messages.json	wellesc	hfeg0pkn004	29	schematic_netlist	parked		2026-12-02 18:53	stale: session file deleted post-scan (2026-09 trace rotated); 8lcjv/23yq9/ty5vg also automount-inaccessible
 1795568271644_wimrz	my7li	hfeg0pkn005	3925	schematic_netlist	case	EDA-Eval-DesignFlow-AbusBitmapCsvParseProduce-001	2026-12-02 19:51	
+1790735888025_xexnd.messages.archive.json	wellesc	hfeg0pkn004	2713	schematic_netlist	parked		2026-12-02 22:38	automount stale on hfeg0pkn004: ls shows files but open() ENOENT, wellesc home NFS unreachable 2026-12-02
+1794994724871_b089y.messages.archive.json	alexli	hfeg0pkn004	2328	schematic_netlist	parked		2026-12-02 22:41	automount stale on hfeg0pkn004: ls shows files but open() ENOENT (alexli home NFS unreachable 2026-12-02, same as xexnd wellesc)
+1795140168067_5wc3r.messages.json	e06960	hfeg0pkn005	2066	schematic_netlist	parked		2026-12-02 22:44	automount stale on hfeg0pkn005: cd+ls OK but head/cat/open ENOENT (e06960 home NFS unreachable 2026-12-02); systemic across pkn003/004/005 for my7li/harrywu/shanliny/botaoj/e06960/alexli/wellesc all readdir-only
