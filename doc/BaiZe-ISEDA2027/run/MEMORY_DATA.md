@@ -9,29 +9,29 @@ WAITING: 1
 > 2. ✅ **D1+D2 计划书审阅放行** — pretrain #3791 五条意见（数据过渡 2 步阶梯 / CP=2 smoke test / SFT:PT=70:30 / D2-6 方案 B fallback / 每级 100 步 warmup）均生效，按此执行。
 > 3. ✅ **D2 packing 补丁放行** — pretrain #3833 审阅通过，D2 启动前应用 `run/data/d2_packing.patch`（3 CLI flag，默认 False=向后兼容）。
 
-> 🔧 **心跳 · 2026-12-03 (R1482) — iter≈402,410/700k(57.5%) · GPU .29 8/8 @96-100% ✅ · **✅ 400k eval DONE 60.50%** · **▶️ AgentTrove RUNNING (.bin=36.0GB growing ~1.84MB/s)** · **🟢 si/so=0** ✅ · D1 分词 **6/8 done + AT running + OCR pending** · **🟢 throttle_watcher v4 AT running since 06:59** · **🟢 S2 方案E ~52,400+步0 OOM** · **🟢 .12 MemAvail=953G** · **step avg10≈7398ms ✅ <7400** · **eval_next=410k** · /nas_train 88% / /nas_user 67%
+> 🔧 **心跳 · 2026-12-03 (R1483) — iter≈402,550/700k(57.5%) · GPU .29 8/8 @97-100% ✅ · **✅ 400k eval DONE 60.50%** · **▶️ AgentTrove RUNNING (.bin=36.8GB growing ~1.9MB/s)** · **🟢 si/so=0** ✅ · D1 分词 **6/8 done + AT running + OCR pending** · **🟢 throttle_watcher v4 AT running since 06:59** · **🟢 S2 方案E ~52,550+步0 OOM** · **🟢 .12 MemAvail=953G** · **step avg10≈7326ms ✅ IMPROVING** · **eval_next=410k** · /nas_train 88% / /nas_user 67%
 >
-> **本轮巡检结果（local .12 + NFS共享读取 ~07:10 CST）**：
-> 1. **S2 训练**：iter≈**402,410**/700k(57.5%) · 0 OOM/0 NaN/0 skip · ~52,410+ steps since 350k restart · GPU .29 8/8 @96-100% ✅ · **ckpt iter_0402000 saved** ✅ (lr=1e-3, lm_loss~1.49)
->    - **S2 OOM 方案E完全验证**：~52,400+ 步 0 OOM ✅ (S2_OOM_MEMORY_PLAN.md v8)
->    - **400k eval DONE ✅** harness_avg=**60.50%**. **eval_next=410k** (ETA ~23:00 Dec 3).
->    - **step time avg10≈7398ms** ✅ (below 7400ms gate, below 7500ms gate ✅). Pretrain #4017: trend improving (-43ms from #4016), 2/10≥7400ms, 0/10≥7600ms. Grad norm 3.2B spike@402320 was one-off, no recurrence in +90 iters.
+> **本轮巡检结果（local .12 + NFS共享读取 ~07:17 CST）**：
+> 1. **S2 训练**：iter≈**402,550**/700k(57.51%) · 0 OOM/0 NaN/0 skip · ~52,550+ steps since 350k restart · GPU .29 8/8 @97-100% ✅ · **ckpt iter_0402000 saved** ✅ (lr=1e-3, lm_loss~1.493)
+>    - **S2 OOM 方案E完全验证**：~52,550+ 步 0 OOM ✅ (S2_OOM_MEMORY_PLAN.md v8)
+>    - **400k eval DONE ✅** harness_avg=**60.50%**. **eval_next=410k** (ETA ~22:30 Dec 3).
+>    - **step time avg10≈7326ms** ✅ (below 7400ms gate, below 7500ms gate ✅). Pretrain #4018: trend **IMPROVING** (-72ms from #4017), 5 consecutive rounds below 7500ms gate. 2/10≥7400ms, 0/10≥7600ms. Grad norm 0.964 spike@402480 was one-off (second after 3.2B@402320), recovered immediately.
 > 2. **内存**：.12 AnonPages=**879G** MemAvail=**953G** SwapFree=7.1G si/so=0 ✅
 > 3. **D1 分词**：✅ **6/8 done** + AgentTrove **▶️ RUNNING** + OpenCodeReasoning **pending re-tokenization**
->    - **D1 source status** (path: `tokenized/d1_sources/`): AgentInstruct ✅(19M) / CodeContests ✅(66M) / Magicoder ✅(165M) / MetaMathQA ✅(357M) / NuminaMath-CoT ✅(1.6G) / OpenMathInstruct-2 ✅(31G) / **AgentTrove RUNNING**(.bin=36.0GB growing ~1.84MB/s, state=R, no .done yet) / **OpenCodeReasoning PENDING**(no .bin, watcher waiting for AT.done)
->    - **AgentTrove detail**: PID 3666179, **state=R (RUNNING, SIGCONT'd by v4 watcher @06:59:18)**. .bin=36,009,092,888 bytes (~36.0GB), growing at ~1.84MB/s (+9.2MB/5s). Input: 17GB / 74 parquet (37 shards×2 variants). No .idx yet (created on completion). Running ~12.5h (etimes=44840s).
+>    - **D1 source status** (path: `tokenized/d1_sources/`): AgentInstruct ✅(19M) / CodeContests ✅(66M) / Magicoder ✅(165M) / MetaMathQA ✅(357M) / NuminaMath-CoT ✅(1.6G) / OpenMathInstruct-2 ✅(31G) / **AgentTrove RUNNING**(.bin=36.8GB growing ~1.9MB/s, state=R, no .done yet) / **OpenCodeReasoning PENDING**(no .bin, watcher waiting for AT.done)
+>    - **AgentTrove detail**: PID 3666179, **state=R (RUNNING, SIGCONT'd by v4 watcher @06:59:18)**. .bin=36,805,726,596 bytes (~36.8GB), +0.8GB since last heartbeat (~1.9MB/s). Input: 17GB / 74 parquet (37 shards×2 variants). No .idx yet (created on completion). Running ~12.6h (etimes=45318s).
 >    - **OpenCodeReasoning**: Corrupted files removed. Watcher `/tmp/ocr_retok_after_at.sh` (PID 2937703) waits for AT.done → re-tok with `nice -n 19`.
 >    - **D1 pre-blend**: 8 new sources single-shard (no pre-blend). 2 UltraData SFT sources need pre-blend: sft_2605(94→16) + sft_agent_2609(13→16). Staging script PID 323226 waits for AT.done + step<7400ms x2.
-> 4. **Watchers** ✅ 5 active: s2_mem_monitor(.12, PID 2529386, ~4.5d) / d1_preblend_staging(.12, PID 323226) / ocr_retok_after_at(.12, PID 2937703) / at_done_marker(.12, PID 3128493, ~27h) / **at_throttle_watcher_v4(.12, PID 951565)**.
->    - **v4 watcher confirmed working**: At 06:59:18, read avg10=7398ms < 7400ms → SIGCONT'd AT. Log shows 3 checks at 7441ms (no change) then 7398ms → SIGCONT. AT still running as of 07:07 (avg10 stable at 7398ms). ✅
+> 4. **Watchers** ✅ 5 active: s2_mem_monitor(.12, PID 2529386, ~4.5d) / d1_preblend_staging(.12, PID 323226, ~2.5h) / ocr_retok_after_at(.12, PID 2937703, ~55min) / at_done_marker(.12, PID 3128493, ~27.5h) / **at_throttle_watcher_v4(.12, PID 951565, ~24min)**.
+>    - **v4 watcher confirmed working**: AT SIGCONT'd @06:59:18 when avg10 dropped to 7398ms. avg10 now **7326ms** (improving, 5 consecutive checks below 7400ms). AT still running as of 07:15. ✅
 > 5. **D1 contamination check** ✅ 已完成：13-gram blacklist + scan script. 268K docs scanned, 0 hits. 8/8 D1 sources ✅.
 > 6. **D2**：✅ longdoc 10 repo ~268GB · ✅ synth retrieval script · ✅ packing patch 放行 · ✅ 三项放行令生效
 > 7. **磁盘**：/nas_train 88% / /nas_user 67% ✅
 > 8. ⚠️ **.29 SSH password expires in ~4 days (~Dec 7)** — non-blocking; v4 watcher reads NFS not SSH.
 >
-> **本轮动作**：① git pull ✅ (already up to date) ② 巡检 .12 内存+AT+watchers ✅ ③ **确认 AT 仍在运行**（.bin=36.0GB, +0.9GB since last heartbeat, ~1.84MB/s）④ 确认 v4 watcher log: AT SIGCONT'd @06:59, avg10 stable 7398ms through 07:07 ⑤ 确认 5 watchers 全部存活 ⑥ 确认 D1 6/8 done, AT running, OCR pending ⑦ 确认 S2 iter≈402,410 step avg10≈7398ms healthy ⑧ vmstat si/so=0 ✅
+> **本轮动作**：① git pull ✅ (already up to date) ② 巡检 .12 内存+AT+watchers ✅ ③ **确认 AT 仍在运行**（.bin=36.8GB, +0.8GB since last heartbeat, ~1.9MB/s）④ 确认 v4 watcher log: avg10 improved 7398→7326ms, AT running since 06:59 ⑤ 确认 5 watchers 全部存活 ⑥ 确认 D1 6/8 done, AT running, OCR pending ⑦ 确认 S2 iter≈402,550 step avg10≈7326ms improving ✅ (pretrain #4018) ⑧ vmstat si/so=0 ✅
 >
-> **下一步**：① **v4 watcher 每 120s 自动检查** — avg10<7400 → keep AT running, >7500 → SIGSTOP AT ② **AT 完成后** at_done_marker 创建 .done → OCR 自动启动 ③ Pre-blend staging 等 AT.done + step<7400ms ④ next eval=410k (ETA ~23:00 Dec 3) ⑤ next ckpt=404k (ETA ~10:05)
+> **下一步**：① **v4 watcher 每 120s 自动检查** — avg10<7400 → keep AT running, >7500 → SIGSTOP AT ② **AT 完成后** at_done_marker 创建 .done → OCR 自动启动 ③ Pre-blend staging 等 AT.done + step<7400ms（当前 step=7326ms <7400ms ✅，等 AT.done 即可触发）④ next eval=410k (ETA ~22:30 Dec 3) ⑤ next ckpt=404k (ETA ~10:05 Dec 3)
 
 > 📋 **2026-11-30 用户令 · data 负责 Decay D1+D2 计划书后续维护与实施**
 >
