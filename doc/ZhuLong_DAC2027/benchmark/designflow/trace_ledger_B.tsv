@@ -1953,3 +1953,4 @@ y4kgh	zjqiao	hfeahpc505	88	spice_sim	parked	EDA-Eval-DesignFlow-CrcAlertFixGen-0
 1795228912016_tuh6e	devonma	hfhds201	104	spice_sim	case	EDA-Eval-DesignFlow-AgingSimMatrixProgressProduce-001	2026-12-02 08:34	
 1795741969079_2y79g	chengk	hfhds201	70	spice_sim	case	EDA-Eval-DesignFlow-CfgBatchMeasProduce-001	2026-12-02 09:04	
 1795487343827_ym1k5.messages.json	e0025730	hfeg0plg49	41	spice_sim	case	EDA-Eval-DesignFlow-SmIncludeRewriteProduce-001	2026-12-02 09:30	
+1795675555842_pr2u9	hxjiang	hfeg0plg92	24	spice_sim	case	EDA-Eval-DesignFlow-MismatchIncTreeInsertProduce-001	2026-12-02 10:10	r1674 GOLD 兑现 MismatchIncTreeInsertProduce-001 (spice_sim [L0,L1] 13cond). hxjiang fresh-user, mc24 netlist:50/pyaether:24/hspice:10. 内核: group/BL 树遍历 + BL首数字//divisor→idx + 第N行INSERT .inc + mixb无后缀 + 幂等 + 过短跳过 + 非目标忽略. 13断言独立重算B+A round-trip. selftest ref PASS + 4 negatives全FAIL. SKIP_RUN=1框架自验3附件部署+workdir clean.
