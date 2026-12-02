@@ -6,7 +6,8 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
-> **当前计数（2026-12-02 16:5x · r323）**：作者 **529** 人（编号最大 **529**）· X 已核验 **201**（本轮 **+2**：`@brian_ichter` / `@OfirPress` 由 `x.com` 只读 `<title>` 姓名精确匹配〔单源〕；Harrison Lee 多个同名账号无法与 RLAIF 作者强绑定 ⇒ 不采用、不计入）· 已发信 **237**（台账 #1–#237；本窗 **+1**：#237 Harrison Lee 英文〔RLAIF `2309.00267`，B 轨 #561，一作〕；今日 **12/12**，达每日硬上限）· 实质回信 **9 封 / 8 位作者**（≈3.80%；IMAP 只读再核 INBOX **80**，较 r322 的 78 **+2** = `Mail Delivery Subsystem` DSN（#236 `lcchen@google.com` Address not found，2026-12-01 17:06 PST）+ 腾讯云备案通知；无新实质回信；退信 **11→12**；送达 9/225 ≈4.00%；累计 实质9+自动1+退信12+无应答32+未到期183=237 ✔）· 本轮新增 3 人（Harrison Lee / Brian Ichter / Ofir Press）
+> **当前计数（2026-12-02 18:4x · r324）**：作者 **532** 人（编号最大 **532**）· X 已核验 **202**（本轮 **+1**：`@jw2yang4ai` 由 Jianwei Yang 本人主页 <https://jwyang.github.io/> `200` 外链 `twitter.com/jw2yang4ai` + 代理抓 `x.com/jw2yang4ai` `200`，`og:title`=`Jianwei Yang (@jw2yang4ai) / X`、bio 含 `SEEM, SoM, DeepStack … Magma` ⇒ 双源；Hung Le / Ziyang Luo 未找到可信本人 X，不猜）· 已发信 **237**（台账 #1–#237，本窗 **+0**：今日 **12/12** 已达硬上限 ⇒ 只备 1 份草稿 `drafts/2306.08568.md`（Ziyang Luo，中文），不下发）· 实质回信 **9 封 / 8 位作者**（≈3.80%；IMAP 只读再核 INBOX **81**，较 r323 的 80 **+1** = `Mail Delivery Subsystem` DSN〔#237 `harrisonlee@google.com` Address not found，2026-12-02 00:57 PST〕；无新实质回信；退信 **12→13**；送达 9/224 ≈4.02%；累计 实质9+自动1+退信13+无应答32+未到期182=237 ✔）· 本轮新增 3 人（Hung Le / Jianwei Yang / Ziyang Luo）
+> **当前计数（前一 · 2026-12-02 16:5x · r323）**：作者 **529** 人（编号最大 **529**）· X 已核验 **201**（本轮 **+2**：`@brian_ichter` / `@OfirPress` 由 `x.com` 只读 `<title>` 姓名精确匹配〔单源〕；Harrison Lee 多个同名账号无法与 RLAIF 作者强绑定 ⇒ 不采用、不计入）· 已发信 **237**（台账 #1–#237；本窗 **+1**：#237 Harrison Lee 英文〔RLAIF `2309.00267`，B 轨 #561，一作〕；今日 **12/12**，达每日硬上限）· 实质回信 **9 封 / 8 位作者**（≈3.80%；IMAP 只读再核 INBOX **80**，较 r322 的 78 **+2** = `Mail Delivery Subsystem` DSN（#236 `lcchen@google.com` Address not found，2026-12-01 17:06 PST）+ 腾讯云备案通知；无新实质回信；退信 **11→12**；送达 9/225 ≈4.00%；累计 实质9+自动1+退信12+无应答32+未到期183=237 ✔）· 本轮新增 3 人（Harrison Lee / Brian Ichter / Ofir Press）
 > **当前计数（前一 · 2026-12-02 09:0x · r322）**：作者 **526** 人（编号最大 **526**）· X 已核验 **199**（本轮 **+2**：`@percyliang` / `@sinongwang` 由 `x.com` 只读 `<title>` 姓名精确匹配〔单源〕；`@Lcchen2` 显示名缩写待核、不计入）· 本轮新增 3 人（Percy Liang / Sinong Wang / Liang-Chieh Chen）
 > **当前计数（前一 · 2026-12-02 06:0x · r321）**：作者 **523** 人（编号最大 **523**）· X 已核验 **197**（本轮 **+2**：`@drew_jaegle` / `@StefanoErmon` 双源）
 > **当前计数（2026-12-01 18:1x · r317b 伪重试，仅处理新退信）**：作者 **509** 人（编号最大 **509**）· X 已核验 **192**（本轮 **+0**：Xinyun Chen / Trevor Darrell / Justin Gilmer 均未在可访问页读到本人 X 外链或 `og:title` 二次核，记「未找到 X」，不猜；`xinyunchen.github.io` / `xinyun-chen.github.io` 均 `404`，`justingilmer.com` 本机 `000`）· 已发信 **225**（台账 #1–#225；本窗 **+2**：#224 Xinyun Chen 中文〔Self-Debug `2304.05128`，B 轨 #543，一作〕· #225 Trevor Darrell 英文〔FCN `1411.4038`，B 轨 #544，末位〕；今日 **12/12**，已达每日硬上限）· 实质回信 **9 封 / 8 位作者**（≈4.0%；IMAP 只读再核 INBOX **77**，较 r317 的 76 **+1** = `Mail Delivery Subsystem` DSN〔INBOX #77，2026-12-01 02:07 PST〕⇒ **#224 `xinyunchen@google.com` 退信（Address not found / NoSuchUser）**；无新实质回信；退信 **9→10**；送达 9/215 ≈4.19%；累计 实质9+自动1+退信10+无应答32+未到期173=225 ✔）。本轮 **+3**：Xinyun Chen（Self-Debug 一作，Google DeepMind；PDF 首页单源 `xinyunchen@google.com`；X 未找到 ⇒ **已发信 #224**，中文）· Trevor Darrell（FCN 末位，UC Berkeley；PDF 首页单源 `trevor@cs.berkeley.edu`；本人主页 `200` 无 X 外链 ⇒ **已发信 #225**，英文）· Justin Gilmer（MPNN 一作，Google Brain；该版 PDF 首页无明文邮箱、主页不可达 ⇒ 仅建档）。并更新既有 #17 Denny Zhou（Self-Debug 末位，补 PDF 单源 `dennyzhou@google.com` + 机构 Google DeepMind）。
@@ -7345,10 +7346,10 @@
 | 姓名 | Harrison Lee（`语言=英文(判据=英语名「Harrison」+ 韩姓「Lee」歧义属判据冲突 + 机构 Google 美国 ⇒ 英文兜底)`） |
 | 机构 | **Google DeepMind / Google**（RLAIF `2309.00267` 一作；ICML 2024） |
 | 代表论文 | RLAIF vs. RLHF: Scaling Reinforcement Learning from Human Feedback with AI Feedback（arXiv `2309.00267`，B 轨 **#561**，**一作**，ICML 2024；共 11 位，末位 Sushant Prakash） |
-| 邮箱 | **A 级** `harrisonlee@google.com`（arXiv `2309.00267` PDF 首页 `Correspondence to: Harrison Lee <harrisonlee@google.com>`；2026-12-02 16:5x 复核 PDF `200` / 2,531,894 B / `%PDF-` / `pdftotext`）。⚠️ 2023 年地址，存在人员流动失效风险 |
+| 邮箱 | **已失效** `harrisonlee@google.com`（arXiv `2309.00267` PDF 首页 `Correspondence to: Harrison Lee <harrisonlee@google.com>`；⚠️ **2026-12-02 00:57 PST DSN：Address not found / NoSuchUser ⇒ #237 退信**；后续需查其当前主页/现机构邮箱再改投） |
 | 主页 | 未找到可信公开主页（本轮未核验到与 RLAIF 作者强绑定的主页） |
 | X 账号 | **未找到可信 X**（`harrisonlee` / `Harrison_Lee` / `HarrisonBlee` 等多个「Harrison Lee」同名账号，均无法与 RLAIF 作者强绑定 ⇒ **不采用、不计入已核验**） |
-| 状态 | **已发信 #237**（2026-12-02 16:57；英文，见 `发送记录` §78） |
+| 状态 | **已发信 #237 → 退信**（2026-12-02 16:57；英文；DSN 2026-12-02 00:57 PST Address not found，见 `发送记录` §79） |
 | 备注 | 语言=**英文**（判据=姓名「Harrison Lee」英语名 + 韩姓歧义属判据冲突；机构 Google 美国）。RLAIF vs RLHF（AI 反馈替代人工偏好、d-RLAIF 直接由 LLM 给奖励、同 checkpoint 自我提升）对 posttrain（奖励来源 / self-play RL）/ harness（反作弊）/ zhulong（成本）相关。 |
 
 ### 528. Brian Ichter
@@ -7376,3 +7377,42 @@
 | X 账号 | **`@OfirPress`**（**X 单源**：<https://x.com/OfirPress> 只读 `<title>Ofir Press (@OfirPress) / X</title>`，姓名精确匹配，2026-12-02） |
 | 状态 | **待跟踪**（已核 X；未发信；邮箱待验证现行有效性） |
 | 备注 | 语言=**英文**。Self-Ask（先自问并回答子问题再做组合、显式度量「组合性差距」）对 harness（多跳推理 / 任务分解）/ posttrain（可验证中间步骤轨迹）/ zhulong（单跳 vs 组合题评测口径）相关。 |
+
+### 530. Hung Le
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hung Le（`语言=英文(判据=越南姓名「Hung Le」+ 美国机构 Salesforce Research ⇒ 英文兜底；未强断越南语)`） |
+| 机构 | **Salesforce Research**（CodeRL 一作；论文时，见 PDF 首页署名；现职未逐字核，不臆造） |
+| 代表论文 | CodeRL: Mastering Code Generation through Pretrained Models and Deep Reinforcement Learning（arXiv `2207.01780`，B 轨 **#564**，**一作**，NeurIPS 2022；共 5 位，末位 Steven C.H. Hoi） |
+| 邮箱 | **未找到明文**（CodeRL PDF 全文 grep 无 `@` 邮箱；Salesforce 个人页本轮未定位） ⇒ 待核 |
+| 主页 | 未找到可信公开主页（`hungle.github.io` / `lehung.github.io` 均 `404`） |
+| X 账号 | **未找到可信 X**（`@HungLe` 实为 `le quoc hung`，显示名不符 ⇒ 不采用、不猜） |
+| 状态 | 待跟踪（未发信；无 A 级邮箱） |
+| 备注 | 语言=**英文**。CodeRL（以单元测试执行为奖励 + 学到的 critic 做程序级打分）对 posttrain（RLVR / 执行反馈）/ harness（软硬判分组合）/ designflow（EDA 脚本可执行性奖励）相关。 |
+
+### 531. Jianwei Yang
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jianwei Yang（`语言=中文(判据=拼音姓名「Jianwei Yang」可还原中文名 + 华裔族属；机构美国 ⇒ 姓名族属优先)`） |
+| 机构 | **xAI**（现，本人主页明文 `Member of Technical Staff`）；论文时 **Microsoft Research**（Set-of-Mark PDF 首页 `1 Microsoft Research`） |
+| 代表论文 | Set-of-Mark Prompting Unleashes Extraordinary Visual Grounding in GPT-4V（arXiv `2310.11441`，B 轨 **#565**，**一作 / 项目负责人**，2023 预印本；共 6 位，末位 Jianfeng Gao） |
+| 邮箱 | **未找到明文**（本人主页无明文邮箱，仅有 GitHub / X / Scholar 外链） ⇒ 待核 |
+| 主页 | <https://jwyang.github.io/>（`200`；明文现职 xAI，列 Set-of-Mark / Florence / Phi-3-Vision 等） |
+| X 账号 | **`@jw2yang4ai`**（**双源**：本人主页 `200` 外链 `twitter.com/jw2yang4ai` + 代理抓 `x.com/jw2yang4ai` `200`，`og:title`=`Jianwei Yang (@jw2yang4ai) / X`、bio 含 `Florence, Phi-3V, Omniparser; SEEM, SoM …`，2026-12-02） |
+| 状态 | 待跟踪（已核 X；未发信；无明文邮箱） |
+| 备注 | 语言=**中文**。SoM（分割区域 + 编号标记解锁视觉 grounding）对 vision（波形 / 眼图 / 版图读图）/ harness（读图题可定位判分）/ designflow（保持看图形态不降级）相关。 |
+
+### 532. Ziyang Luo
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ziyang Luo（`语言=中文(判据=拼音姓名「Ziyang Luo」可还原中文名 + 华裔族属；机构香港浸会大学 ⇒ 中文)`） |
+| 机构 | **Hong Kong Baptist University**（WizardCoder 一作；PDF 首页 `2 Hong Kong Baptist University`，邮箱 `cszyluo@comp.hkbu.edu.hk`） |
+| 代表论文 | WizardCoder: Empowering Code Large Language Models with Evol-Instruct（arXiv `2306.08568`，B 轨 **#566**，**一作**，ICLR 2024；共 10 位，末位 Daxin Jiang） |
+| 邮箱 | **A 级** `cszyluo@comp.hkbu.edu.hk`（arXiv `2306.08568` PDF 首页明文 `{cszyluo, majing}@comp.hkbu.edu.hk`；2026-12-02 复核 PDF `200` / 1,273,887 B / `%PDF-` / `pdftotext`） |
+| 主页 | 未找到可信公开主页（本轮未定位到与作者强绑定主页） |
+| X 账号 | **未找到可信 X**（本轮未定位到本人主页外链或强绑定账号 ⇒ 不猜） |
+| 状态 | **待发信（草稿已备）**（`research/mail/drafts/2306.08568.md`，中文；今日 12/12 硬上限 ⇒ 下一时窗再发） |
+| 备注 | 语言=**中文**。WizardCoder（Evol-Instruct 代码指令进化）对 posttrain（指令数据进化）/ data（合成数据质量）/ harness（多基准并报）相关。 |
