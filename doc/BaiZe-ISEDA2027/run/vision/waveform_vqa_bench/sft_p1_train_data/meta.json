@@ -1,0 +1,39 @@
+{
+  "n_records": 6005,
+  "n_images": 1455,
+  "seeds": [
+    2001,
+    2002,
+    2003,
+    2004,
+    2005
+  ],
+  "eval_seed": 42,
+  "by_level": {
+    "L3": 1515,
+    "L1": 2135,
+    "L2": 2355
+  },
+  "by_skill": {
+    "delay_measure": 200,
+    "setup_violation": 200,
+    "cycle_count": 483,
+    "rise_edge_count": 556,
+    "fall_edge_count": 278,
+    "duty_cycle": 556,
+    "high_time_fraction": 556,
+    "protocol_ack": 349,
+    "counter_final_value": 173,
+    "counter_hex": 173,
+    "glitch_detect": 204,
+    "glitch_position": 216,
+    "freq_ratio": 278,
+    "period_compare": 278,
+    "freq_compare": 278,
+    "amplitude_read": 409,
+    "amplitude_pp": 409,
+    "period_read": 409
+  },
+  "leakage_check": "train seeds 2001-2005 != eval seed 42 -> cheat_rate=0 by construction",
+  "enhancements": "diversified rendering (6 palettes, 4 grid styles, 6 line widths, 5 DPIs) + skill-targeted augmentation + enhanced CoT"
+}
