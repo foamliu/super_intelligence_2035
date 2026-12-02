@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-02 11:04",
+  "generated": "2026-12-02 11:26",
   "round": "R3150",
   "denominator": 500,
   "harnesses": {
@@ -133,9 +133,9 @@
       "runs": {
         "run1": {
           "eval": true,
-          "resolved": 321,
+          "resolved": 322,
           "n": 499,
-          "pass_pct": 64.2,
+          "pass_pct": 64.4,
           "total_tokens": 305795034,
           "input_tokens": 300377198,
           "output_tokens": 5417836,
@@ -165,14 +165,14 @@
           "pred_files": 498
         }
       },
-      "mean_pass_pct": 64.47,
-      "std_pass_pct": 0.31,
+      "mean_pass_pct": 64.53,
+      "std_pass_pct": 0.23,
       "n_runs_for_std": 3,
       "mcnemar": {
         "run1_vs_run2": {
           "b": 30,
-          "c": 31,
-          "n_discordant": 61,
+          "c": 30,
+          "n_discordant": 60,
           "p": 1.0
         },
         "run2_vs_run3": {
@@ -182,10 +182,10 @@
           "p": 0.9007
         },
         "run1_vs_run3": {
-          "b": 30,
+          "b": 31,
           "c": 33,
-          "n_discordant": 63,
-          "p": 0.8013
+          "n_discordant": 64,
+          "p": 0.9007
         }
       }
     },
