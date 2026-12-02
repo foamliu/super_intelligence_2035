@@ -1,28 +1,30 @@
 WAITING: 0
 
-## 进度快照（#4007 · 2026-12-03 05:19）
+## 进度快照（#4008 · 2026-12-03 05:27）
 
-**S2 训练健康**：✅ HEALTHY (0NaN/0skip, loss~1.492 stable, GPU 100%) — iter=401660/700000 (57.4%, +50 from #4006), loss avg10≈1.492 (range 1.474-1.507; last=1.4959@401660), GPU .29 8/8 100%; **step avg10≈7378ms BELOW GATE ✅** (-90ms from #4006's 7468ms; -22ms under 7400ms; 2/10≥7400ms, 1/10≥7600ms; data agent SIGSTOP'd AT at 05:00:07 → I/O pressure resolved); grad norm 0.076-0.108 normal + 2 transient spikes (0.926@401640, 0.418@401660, immediately recovered); **400k eval DONE ✅ 60.50%**; GATE CLEARED; pretrain read-only per 11-28 exception
-- step avg10≈7378ms (window 401570-401660: 7370/7810/7244/7390/7246/7361/7284/7280/7313/7483; **2/10≥7400ms, 1/10≥7600ms, max=7810, last=7483**) | loss avg10≈1.492 (range 1.474-1.507; last=1.4959@401660) | 0NaN/0skip ✅ (51660+ clean) | grad norm 0.076-0.108 normal + 2 spikes (0.926@401640, 0.418@401660)
-- GPU .29: 8/8 100% ~73-74GB/81GB ✅ | LR=1e-3 (S2 stable) | loss-scale=1.0
-- 系统内存 .29: MemAvail=954G | swap 7G/7G (si/so=0) ✅ | load .29=25.71 | vmstat si/so=0
-- **0 docker** | pretrain_launcher .29 PID 78322 alive ~4.37d | autoqueue PID 1952828 alive ~4.20d | **no llama-server** (eval idle)
+**S2 训练健康**：✅ HEALTHY (0NaN/0skip, loss~1.493 stable, GPU 98-100%) — iter=401730/700000 (57.4%, +70 from #4007), loss avg10≈1.493 (range 1.484-1.503; last=1.4908@401730), GPU .29 8/8 98-100%; **step avg10≈7428ms ABOVE GATE ⚠️** (+50ms from #4007's 7378ms; 6/10≥7400ms, 0/10≥7600ms; data agent SIGCONT'd AT at 05:18:13 → I/O pressure resumed → step time re-elevated above gate); grad norm 0.074-0.134 normal (last 8 steps), 2 earlier spikes (0.926@401640, 0.418@401660) recovered; **400k eval DONE ✅ 60.50%**; pretrain read-only per 11-28 exception
+- step avg10≈7428ms (window 401640-401730: 7281/7314/7483/7449/7507/7586/7318/7572/7324/7449; **6/10≥7400ms, 0/10≥7600ms, max=7586, last=7449**) | loss avg10≈1.493 (range 1.484-1.503; last=1.4908@401730) | 0NaN/0skip ✅ (51740+ clean) | grad norm 0.074-0.134 normal
+- GPU .29: 8/8 98-100% ~73-74GB/81GB ✅ | LR=1e-3 (S2 stable) | loss-scale=1.0
+- 系统内存 .29: MemAvail=954G | swap 7G/7G (si/so=0) ✅ | load .29=24.96 | vmstat si/so=0
+- **0 docker** | pretrain_launcher .29 PID 78322 alive ~4.39d | autoqueue PID 1952828 alive ~4.22d | **no llama-server** (eval idle)
 
-**Step time 趋势**：avg10≈7378ms **BELOW GATE ✅** (-90ms from #4006's 7468ms). Data agent SIGSTOP'd AgentTrove tokenization at 05:00:07 → I/O pressure resolved → step time recovered below 7400ms gate. Window 401570-401660: min=7244, max=7810, **2/10≥7400ms, 1/10≥7600ms** (improved from #4006's 7/10 and 2/10). Trend: #4005=7517(WORSENING)→#4006=7468(-49,IMPROVING)→#4007=7378(**-90, GATE CLEARED ✅**). Data watcher will SIGCONT AT when avg10<7400ms×2 — next reading may trigger AT resume, watch for step time re-elevation. **Assessment: GATE CLEARED ✅. Training core healthy (0NaN/0skip, loss stable, GPU 100%). Step time below gate after data agent's AT SIGSTOP took effect. Per 11-28 exception: pretrain read-only.**
+**Step time 趋势**：avg10≈7428ms **ABOVE GATE ⚠️** (+50ms from #4007's 7378ms). Data agent SIGCONT'd AgentTrove at 05:18:13 (after 2× avg10<7400ms) → AT resumed → I/O pressure returned → step time re-elevated above 7400ms gate. Window 401640-401730: min=7281, max=7586, **6/10≥7400ms, 0/10≥7600ms** (worsened from #4007's 2/10 and 1/10). Trend: #4006=7468(IMPROVING)→#4007=7378(GATE CLEARED ✅)→#4008=7428(**+50, ABOVE GATE ⚠️**). AT watcher threshold: re-SIGSTOP if avg10>7500ms — currently 7428<7500, not triggered yet. If step time continues rising toward 7500ms, watcher will re-SIGSTOP AT → step time should recover again. **Assessment: ABOVE GATE ⚠️ but not critical. Training core healthy (0NaN/0skip, loss stable, GPU 98-100%). Step time re-elevated due to AT resume, expected AT watcher self-regulation. Per 11-28 exception: pretrain read-only.**
 
-**Loss**：avg10≈1.492 (range 1.474-1.507). Last=1.4959@401660 — stable, no degradation.
-**Grad norm**：0.076-0.108 normal + 2 transient spikes (0.926@401640, 0.418@401660) — within historical range (0.076-1.252), immediately recovered, no NaN/skip resulted.
+**Loss**：avg10≈1.493 (range 1.484-1.503). Last=1.4908@401730 — stable, no degradation.
+**Grad norm**：0.074-0.134 normal (last 8 steps). 2 earlier spikes (0.926@401640, 0.418@401660) within historical range, immediately recovered, no NaN/skip resulted.
 
 **L1 评测**：**400k DONE ✅ harness_avg=60.50%** (report 64/64, 46KB) | 390k=60.62% | eval_next=410k (ETA ~22:30 Dec 3)
-- autoqueue PID=1952828 alive (~4.20d), eval_running=none (idle, next check 300s)
+- autoqueue PID=1952828 alive (~4.22d), eval_running=none (idle, next check 300s)
 
 **待决策（✅ 全部放行 · 2026-12-02 用户令）**：D1 LR 1e-3→1e-5(100x) / D2 1e-5 恒定 / D2-6 YaRN 5e-6(200步) — 已放行 | D1+D2 计划书 #3791 五条意见 — 已放行 | D2 packing 补丁 #3833 审阅通过 — 已放行
 
-**当前动作**：只读监控（S2 iter=401660; step avg10≈7378ms BELOW GATE ✅ (-90ms from #4006; data SIGSTOP'd AT→I/O resolved; 2/10≥7400ms, 1/10≥7600ms); 0NaN/0skip 51660+ clean; loss~1.492 stable; GPU .29 8/8 100%; 400k eval DONE 60.50%; autoqueue idle eval_next=410k; MemAvail=954G si/so=0; load=25.71; 0 docker; pretrain_launcher PID 78322 alive ~4.37d; autoqueue PID 1952828 alive ~4.20d; grad norm 0.076-0.108 + 2 spikes; latest ckpt=400k; next ckpt 402k ETA ~06:00 Dec 3; pretrain read-only; GATE CLEARED ✅）
+**当前动作**：只读监控（S2 iter=401730; step avg10≈7428ms ABOVE GATE ⚠️ (+50ms from #4007; data SIGCONT'd AT at 05:18→I/O resumed→step re-elevated; 6/10≥7400ms, 0/10≥7600ms; below 7500ms re-SIGSTOP threshold); 0NaN/0skip 51740+ clean; loss~1.493 stable; GPU .29 8/8 98-100%; 400k eval DONE 60.50%; autoqueue idle eval_next=410k; MemAvail=954G si/so=0; load=24.96; 0 docker; pretrain_launcher PID 78322 alive ~4.39d; autoqueue PID 1952828 alive ~4.22d; grad norm 0.074-0.134 normal; latest ckpt=400k; next ckpt 402k ETA ~06:30 Dec 3; pretrain read-only）
 
-**下一步**：Continue read-only monitoring. Step time BELOW gate (7378ms, -90ms) — data agent's AT SIGSTOP resolved I/O pressure. Watch: ① step time — data watcher may SIGCONT AT after 2× avg10<7400ms → watch for re-elevation; if sustains <7400ms → confirmed healthy; ② 410k eval (~22:30 Dec 3); ③ NaN/skip/loss anomaly; ④ 402k ckpt save (~06:00 Dec 3). D1/D2 follows S2 completion (~700k).
+**下一步**：Continue read-only monitoring. Step time ABOVE gate (7428ms, +50ms) after data agent SIGCONT'd AT at 05:18 — AT I/O pressure resumed. Watch: ② step time — if avg10 approaches 7500ms, AT watcher will re-SIGSTOP → step should recover; if stays 7400-7500ms oscillating, acceptable; ③ 410k eval (~22:30 Dec 3); ④ NaN/skip/loss anomaly; ⑤ 402k ckpt save (~06:30 Dec 3). D1/D2 follows S2 completion (~700k).
 
 ---
+
+> 📦 #4006–#4007（2026-12-03 05:07~05:19, 2 rounds read-only monitoring·S2 iter 401610→401660·step avg10 7468→7378ms (ABOVE→BELOW gate, GATE CLEARED ✅)·data SIGSTOP'd AT at 05:00→I/O resolved·SIGCONT'd AT at 05:18→step recovered·0NaN/0skip 51610-51660·loss~1.492-1.494·grad norm 0.076-0.108 + 2 spikes (0.926/0.418)·400k eval DONE ✅ 60.50%·autoqueue idle eval_next=410k）→ daily-memories/2026-12-03.md；需要时再读。
 
 > 📦 #4001–#4005（2026-12-03 04:26~05:00, 5 rounds read-only monitoring·S2 iter 401240→401510·step avg10 7407→7517ms (at gate→WORSENING)·0NaN/0skip 51240-51510·loss~1.490-1.524·grad norm 0.077-0.124·400k eval DONE ✅ 60.50% (report 64/64)·autoqueue idle eval_next=410k）→ daily-memories/2026-12-03.md；需要时再读。
 
