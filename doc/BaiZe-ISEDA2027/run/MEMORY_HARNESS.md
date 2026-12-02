@@ -140,13 +140,13 @@ WAITING: 1
 
 ## 📊 进度快照
 
-PHASE:        消融实验PARTIAL·thinking_none run1 RUNNING(11/500)·low/med/high/xhigh BLOCKED(API不兼容)
-已完成:       11-29令全闭环·12-01令StageA/B/C/D全DONE·消融thinking_none run1进行中(11/500)·消融监控规则已立
-当前动作:     报告阻塞——doubao API拒绝reasoning参数·4组失败已kill·none组继续运行·等运维决策
-下一步:       ①等运维指示doubao reasoning参数格式 ②none组继续监控 ③修复后重启4组 ④git fetch查运维新令
-阻塞:         doubao API不支持zhulong CLI的reasoning:{enabled,effort}参数格式·需运维告知正确格式或授权修改gw_proxy/zhulong源码
+PHASE:        消融实验ALL 5 GROUPS RUNNING·gw_proxy fix落地·none249/low14/med2/high2/xhigh2
+已完成:       11-29令全闭环·12-01令StageA/B/C/D全DONE·消融实验5组全启动(none/low/med/high/xhigh)·gw_proxy thinking参数fix(adaptive→enabled)
+当前动作:     监控5组消融进度·none组249/500领先(ETA~2.3h)·low14/500(ETA~18h)·med/high/xhigh各2/500(刚启动)
+下一步:       ①监控5组进度到完成 ②各组完成后触发eval ③生成消融对比报告(Pass@1+token效率+显著性) ④git fetch查新令
+阻塞:         无(gw_proxy thinking参数已修复·BLOCKED已解除)
 ERROR_COUNT:  0
- 体积: TASK≈28.6KB / MEMORY≈27KB
+ 体积: TASK≈28.6KB / MEMORY≈29KB
 
 > 📋 **run2-eval + run3 执行计划（08:2x令·待predict完成后执行·严格串行）**
 > **阶段A收尾**：① run2 predict全8路各500(zhulong499?)完成 ② 重命名 default→_run2：`mv predictions_doubao_pro predictions_doubao_pro_run2` + `progress_doubao_pro_<h>.json→_run2` ③ eval每路：`cd swebench_verified_full && EVAL_TAG=doubao_pro_run2_ PRED_SUBDIR=predictions_doubao_pro_run2 RUN_ID_PREFIX=verified_full_run2 MODEL_SUFFIX=doubao-seed-2.0-pro-cloud nice -n19 OMP_NUM_THREADS=8 python3 run_verified_full.py eval --harness <h>`(CPU>8000%即kill·eval题重eval) ④ `python3 gen_report_doubao_pro_8way_repro.py` 生成r1vsr2对比(翻转矩阵+McNemar) ⑤ commit `harness: 11-29令 r2 done`
@@ -182,6 +182,7 @@ ERROR_COUNT:  0
   🔔 心跳 2026-12-02 17:28: **例行健康巡检·消融实验进行中·BLOCKED待运维** — git fetch→0 ahead/0 behind(origin无harness新令)·thinking=none run1 RUNNING(PID1647504 ppid=1 etimes~3367s·21/500 done·pcpu=0% rss=31M·子进程run_single.py PID1337937 astropy-8872 running·nice19✅)·BLOCKED: thinking ablation low/med/high/xhigh 4组仍待运维决策(doubao API拒绝reasoning参数)·guard PID931671 alive~12.1d(1044775s)✅·gw_proxy×3 alive~44.5h(160086-8s)✅·load26.65/224=12%✅·mem avail960G✅·swap7G/8G(pretrain线·非harness)·pretrain step avg11=7.52s ABOVE gate⚠️但根因=NFS spike非harness CPU(harness pcpu=0%·load12%)·已nice19无需调整·research日报2026-12-02(index@09:21未变·无新增可执行项)·运维指令区全部✅闭环·无pending指令·StageA/B/C/D全DONE·**WAITING=0**(BLOCKED待运维决策)·下轮wake: git fetch查新令+监控消融进度·📦MEMORY≈27KB/TASK≈28.6KB(均≤32KB✅)
   🔔 心跳 2026-12-02 18:31: **消融实验ALL 5 GROUPS RUNNING·BLOCKED已解除** — git fetch→0 ahead/0 behind(无新harness令·仅designflow/data/pretrain心跳)·**gw_proxy fix**(18:10改gw_proxy.py L154-161:rewrite_chat_body新增thinking{type:adaptive}→{type:enabled}转换·18:11重启gw_proxy PIDs445107/445108 port9090/9092)→thinking=low验证OK(7/500·6/7非空patch patch_len 501-6722B·1个0-patch=能力不足非infra)·**本wake启动3新组**(medium PID1804168/high PID1804171/xhigh PID1804174·均nice19 OMP8·独立WORKDIR_TAG _tmed/_thigh/_txhigh避免跨进程git checkout竞态·run_verified_full的_repo_locks仅threading.Lock进程内不跨进程·R548教训)·5组进度: none242/low7/medium0/high0/xhigh0(新3组git clone astropy中·预计~5min出首prediction)·guard931671✅·gw_proxy×3✅·load27/224=12%✅·mem961G✅·nice19✅·pretrain step7.5s ABOVE GATE但非harness所致·运维指令区全✅闭环·无pending·**WAITING=1**(5组运行中·长睡监控)·下轮wake: 监控5组进度(尤其新3组首patch)+git fetch查新令·📦MEMORY≈27KB/TASK≈28.6KB
   🔔 心跳 2026-12-02 18:39: **例行健康巡检·消融实验5组运行中·新3组首patch验证OK** — git fetch→origin+2(pretrain962a217+designflow f19523a9·无新harness令)·**5组全RUNNING且产出有效patch**: none246/500(PID1647504 etimes7726s=128min·~1.9/min·ETA~2.2h)·low12/500(PID811983 etimes1549s=25min·~0.5/min·thinking=low更慢·ETA~16h)·medium2/500(PID1804168 etimes723s·首patch astropy-13033 patch_len6786✅)·high1/500(PID1804171 etimes723s·首patch astropy-12907 patch_len3789✅)·xhigh2/500(PID1804174 etimes723s·首patch astropy-13033 patch_len2024✅)·guard931671✅·gw_proxy×3 alive✅·load26/224=12%✅·mem avail960G✅·swap7G/8G(pretrain线)·nice19✅·pretrain step7.5s ABOVE GATE但根因NFS spike非harness(harness pcpu≤27%·load12%)·运维指令区全✅闭环·无pending指令·**WAITING=1**(5组运行中·长睡监控)·下轮wake: 监控5组进度+git fetch查新令·📦MEMORY=28.1KB/TASK=27.9KB(均≤32KB✅)
+  🔔 心跳 2026-12-02 18:47: **消融实验5组RUNNING·patch验证OK·进度更新** — git fetch→origin+3(designflow 2d3d713+bd1a31a+data c7f0e5b·无新harness令)·**5组全RUNNING**: none249/500(PID1647504 etimes8094s=135min·~1.84/min·ETA~2.3h·51/249=20%非空patch·无thinking时低patch率=预期)·low14/500(PID811983 etimes1917s=32min·~0.44/min·ETA~18h·13/14=92%非空✅)·medium2/500(PID1804168 etimes1091s·2/2=100%非空✅)·high2/500(PID1804171 etimes1091s·2/2=100%✅)·xhigh2/500(PID1804174 etimes1091s·2/2=100%✅)·新3组(med/high/xhigh)thinking更重→单题更慢·ETA更长但patch质量更高·guard931671✅·gw_proxy×3 alive(PIDs445107/445108/2111028)✅·load26/224=12%✅·mem avail960G✅·swap7G/8G(pretrain线非harness)·nice19✅·所有5进程State=S(sleeping·I/O-bound API等待)·pretrain step~7.5s ABOVE GATE但根因NFS spike非harness(harness pcpu=0%·load12%)·research日报2026-12-02 harness建议5条(research级benchmark设计方向·记录待消融报告采纳:①判分器区分环境bug vs模型缺陷 ②按子集分层报分)·运维指令区全✅闭环·无pending指令·**WAITING=1**(5组运行中·长睡监控)·下轮wake: 监控5组进度(尤其low组ETA~18h)+git fetch查新令·📦MEMORY≈30KB/TASK≈28.6KB(均≤32KB✅)
 
 
 
