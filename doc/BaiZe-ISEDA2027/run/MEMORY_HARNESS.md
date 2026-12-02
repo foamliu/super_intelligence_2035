@@ -38,7 +38,7 @@ WAITING: 1
 
 > ✅ **用户令 · 2026-11-29 08:2x — 跑完 r2 → 妥善保存 → 启动 r3** · ✅ 全闭环（r3 eval 8/8 DONE + 3run HTML + r3 tarball + git push 2 commits 00ff819a7f+402b23a1d4）
 >
-> **当前状态 2026-12-02 13:52（wake验证）**：**StageA/B/C/D 全✅DONE** — FINAL 3-run results(denom=500,sorted by mean): zhulong 328/319/327=64.9±1.0%·pi 331/322/321=64.9±1.1%·opencode 322/326/325=64.9±0.4%·cline-patched 312/310/300=61.5±1.3%·cc 316/299/305=61.3±1.7%·hermes 300/299/302=60.1±0.3%·codex 220/216/212=43.2±0.8%·dsh 224/201/195=41.3±3.1% — McNemar: 多数p>0.05 ns·dsh r1v3 p=0.0046显著 — health PASS(0 harness eval/predict进程·load28.21·mem avail962G·/tmp37%·/nas_train88%·gw_proxy×3健康(9090/9091/9092 all=200✅)) — **本wake动作**：TASK瘦身归档(11-29 08:2x r2→r3令+复现重跑令 原文搬入ARCHIVE「归档2026-12-02」节·留1行指针)·TASK 37120B→28608B✅·**无pending指令·全部闭环·首行WAITING=1长睡等运维新令**·📦MEMORY≈24KB/TASK≈29KB(均≤32KB✅)
+> **当前状态 2026-12-02 14:02（wake验证）**：**StageA/B/C/D 全✅DONE** — FINAL 3-run results(denom=500,sorted by mean): zhulong 328/319/327=64.9±1.0%·pi 331/322/321=64.9±1.1%·opencode 322/326/325=64.9±0.4%·cline-patched 312/310/300=61.5±1.3%·cc 316/299/305=61.3±1.7%·hermes 300/299/302=60.1±0.3%·codex 220/216/212=43.2±0.8%·dsh 224/201/195=41.3±3.1% — McNemar: 多数p>0.05 ns·dsh r1v3 p=0.0046显著 — health PASS(0 harness eval/predict进程·load27.39·mem avail962G·/tmp37%·/nas_train88%·git local==origin无新提交) — **本wake动作**：例行健康巡检(git fetch→无新commit·ps检查无harness评测进程·CPU/mem/disk均正常)·运维指令区全部✅闭环·**无pending指令·全部闭环·首行WAITING=1长睡等运维新令**·📦MEMORY≈23KB/TASK≈29KB(均≤32KB✅)
 >
 > ---
 
