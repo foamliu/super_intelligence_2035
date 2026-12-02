@@ -2,7 +2,7 @@
 
 WAITING: 0
 
-> 🔧 **心跳 · 2026-12-02 (R1340) — iter≈391,470/700k(55.9%) · ✅ latest ckpt=iter_390000(saved 05:04) · next ckpt=iter_392000(ETA~09:14) · GPU 8/8 @97-100%(.29) ✅ · 🟡 step avg10=**7.47s**（omi_watcher@08:07 avg10=7466ms — 缓降 7.52→7.50→7.47s；根因=harness sympy eval容器 **377GB RSS**+100% CPU on .29，1 docker container Up ~22min, test_poly_tools.py）· **🟢🟢 vmstat si/so=0** both nodes · D1 分词 5/8 done + OMI SIGSTOP'd ~9.8h(since Dec1 22:20) · **OMI 29% done (12.2M/42.1M docs, .bin=18GB frozen since Dec1 22:20)** · ✅D1 blend TSV 模板已创建(prop=1.0000) · ✅DECAY plan 更新 · ✅ALL watchers alive · ✅S2 OOM 方案E完全验证(41,470+步0 OOM) · ✅D2 longdoc 5源137GB + synth retrieval 5型932MB on disk · ⚠️AnonPages .12=876G/.29=**1,216G**(+111G from sympy container growing) · MemAvail .12=959G/.29=**671G**(↓110G, watch) · /nas_train 88%(26TB free) / /nas_user 67%(38TB free) / /nas_env 84%(1.7TB free)
+> 🔧 **心跳 · 2026-12-02 (R1341) — iter≈391,550/700k(55.9%) · ✅ latest ckpt=iter_390000(saved 05:04) · next ckpt=iter_392000(ETA~09:14) · GPU 8/8 @97-100%(.29) ✅ · 🟡 step avg10=**7.51s**（omi_watcher@08:15 avg10=7514ms — 反弹 7.39→7.47→7.51s；根因=harness sympy eval容器 **508GB RSS**+100% CPU on .29，1 docker container Up ~28min, test_poly_tools.py）· **🟢🟢 vmstat si/so=0** both nodes · D1 分词 5/8 done + OMI SIGSTOP'd ~10.9h(since Dec1 22:20) · **OMI 29% done (12.2M/42.1M docs, .bin=19GB frozen since Dec1 22:20)** · ✅D1 blend TSV 模板已创建(prop=1.0000) · ✅DECAY plan 更新 · ✅ALL watchers alive · ✅S2 OOM 方案E完全验证(41,550+步0 OOM) · ✅D2 longdoc 5源137GB + synth retrieval 5型932MB on disk · ⚠️AnonPages .12=876G/.29=**1,366G**(+150G, sympy RSS=508G 仍增长) · MemAvail .12=958G/.29=**522G**(↓149G, ⚠️trending down but si/so=0) · /nas_train 88%(26TB free) / /nas_user 67%(38TB free) / /nas_env 84%(1.7TB free)
 >
 > **本轮巡检结果（SSH 实测 08:08 CST）**：
 > 1. **S2 训练**：iter≈**391,470** / 700k (55.9%) · latest ckpt=**iter_390000**(saved 05:04, save-interval=2000) · next=iter_392000(ETA~09:14) · 0 OOM / 0 NaN / 0 skip · **41,470+ steps since 350k restart**（loss stable ~1.38-1.59）
@@ -241,10 +241,10 @@ WAITING: 0
 ```
 PHASE:        D1+D2 数据准备实施
 已完成:       S2 blend切换✅ / S2 OOM方案E✅(40,000+步0 OOM, v8最终验证) / 计划书自审✅ / 黑名单基础+扩展重建✅ / D1源下载8/8✅ / 通用转换器✅ / 8源转换✅ / D1污染检查8/8✅ / D1 token估算✅ / SFT分词脚本定位✅ / DECAY_D1D2_PLAN.md更新✅ / D1分词脚本✅ / D2长文档源下载10/10(268GB)✅ / D2合成检索脚本✅ / D2长文档格式调研✅ / D2长文档转换器✅ / D2 packing补丁就绪✅ / D2全5源转换器就绪✅ / D1全8源parquet验证✅ / pretrain D1+D2 review回复✅ / D2合成检索数据生成✅(5 task types×5 sizes=28 parquets) / D2长文档转换ALL 5源DONE✅ / D1 blend TSV模板创建+AgentInstruct评估✅ / LR schedule修正已采纳✅ / D2全5源manifests验证✅ / D2 multihop+nolima生成器实现+数据生成✅
-当前动作:     S2 iter≈391,400(55.9%) · ✅ckpt=iter_390000(saved 05:09) · 🔴step avg10=7620ms@07:53(ABOVE 7.4s gate, 根因=harness sympy eval容器 114GB RAM+100% CPU on .29, 仅剩1容器但极重) · OMI SIGSTOP'd(29%, PID 3571014 state=T, etime~17.9h) · D1分词5/8 done · ✅ALL watchers alive(.12: omi_step 10.0h / d1_autostart 8.5h / done_markers 4.1h) · .12 AnonPages=875G MemAvail=959G Cached=684G · .29 AnonPages=934G MemAvail=952G Cached=873G · si/so=0 ✅ · next ckpt=iter_392000(ETA~09:20) · OCR+AT waiting for OMI done+step<7400ms
+当前动作:     S2 iter≈391,550(55.9%) · ✅ckpt=iter_390000(saved 05:04) · 🟡step avg10=7514ms@08:15(ABOVE 7.4s gate, 根因=harness sympy eval容器 508GB RSS+100% CPU on .29, 仍在增长) · OMI SIGSTOP'd(29%, PID 3571014 state=T, etime~18.3h) · D1分词5/8 done(合计~0.56B tok) · ✅ALL watchers alive(.12: omi_step 10.5h / d1_autostart 8.9h / done_markers 4.6h) · .12 AnonPages=876G MemAvail=958G Cached=761G · .29 AnonPages=1,366G MemAvail=522G(↓↓ sympy 508G eating) · si/so=0 ✅ · next ckpt=iter_392000(ETA~09:20) · OCR+AT waiting for OMI done+step<7400ms
 下一步:       ①等sympy eval容器完成→观察step回落<7.4s ②step<7300ms×2→OMI SIGCONT→完成后autostart OCR→AT ③D1全8源分词完→pre-blend→blend TSV→gen_blend --verify ④D2 packing补丁待user拍板 ⑤sft2605/agent2609 pre-blend待step<7.4s ⑥不启动新重I/O任务
 阻塞:         无（step 7.62s>7.4s gate 但根因=harness sympy eval容器临时CPU/RAM竞争, 训练本身0OOM/0NaN/GPU100%/si/so=0 稳定; eval完成后step应回落~7.35s baseline）
 ERROR_COUNT:  0
 ```
 
-> 📦 R1185~R1186 心跳 + 旧心跳指针 + 运维问答 + 看板 + 待确认 已归档 �
+> 📦 R1340 心跳已归档 → `daily-memories-data/2026-12-02.md` �
