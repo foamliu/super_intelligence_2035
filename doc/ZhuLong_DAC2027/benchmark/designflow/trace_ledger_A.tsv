@@ -1069,3 +1069,4 @@ gfd5i	max7c	hfeg0pkn004	10	verification	case	SimReportDiff-001	2026-12-01 16:59
 1796101298346_5ndlp	e0016195	hfeg0plg54	0	eda_other	case	EDA-Eval-DesignFlow-CalibreDrcConnAuditProduce-001	2026-12-02 23:31	post-scan fresh probe leftover (r1885), Calibre DRC connectivity extraction Q&A, 26msgs/265KB
 1796190335433_runfw.messages.json	e0039503	hfeg0pkn004	10	verification	case	EDA-Eval-DesignFlow-FmtTsSelectAuditProduce-001	2026-12-03 00:06	post-scan fresh r1888 probe; run_FMT_pattern bash ts_name threshold-select audit produce
 1796197962412_b2ng4	e0049233	hfeg0pkn004	65	pnr_signoff	case	EDA-Eval-DesignFlow-StaSessionCfgParseProduce-001	2026-12-03 00:31	
+1796038185992_vyy72	jackjia	hfeg0pkn003	34	eda_other	case	EDA-Eval-DesignFlow-FinesimRawFadbAuditProduce-001	2026-12-03 00:57	
