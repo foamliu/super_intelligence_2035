@@ -1,6 +1,6 @@
-# Deepread DEBT — 9lwis (krisluo / hfhds201) — spice_sim delay recompute
+# Deepread — 9lwis (krisluo / hfhds201) — spice_sim delay recompute
 
-> r1679 0-case peek+claim+DEBT 轮. 合成留 r1680. 本笔记为中间产物, 非交付.
+> r1679 peek+claim, r1680 完整深读 + 合成 GOLD 兑现 EDA-Eval-DesignFlow-FuseHitDelayRecomputeProduce-001 (cases/B +1). 本笔记为中间产物, 非交付.
 
 ## 来源
 - session: `1796103095317_9lwis` (krisluo @ hfhds201 = .75 本机, 免 ssh 直读)
