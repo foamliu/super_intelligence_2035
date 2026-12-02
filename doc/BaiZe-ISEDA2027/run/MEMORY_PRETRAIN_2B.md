@@ -1,17 +1,17 @@
 WAITING: 0
 
-## 进度快照（#3927 · 2026-12-02 10:43）
+## 进度快照（#3928 · 2026-12-02 11:00）
 
-**S2 训练健康**：✅ HEALTHY — iter=392720 advancing (+150 from #3926), 0NaN/0skip (4270+ clean), loss stable ~1.513, GPU 8/8 96-100%; **step avg10=7575.2ms ABOVE GATE ⚠️ (+17.7ms from #3926)**; non-spike baseline 7403.6ms **AT GATE** (+3.6ms, improved 100ms from #3926's 7503.7ms); 4/10 spikes >7600ms (8241.0@392700 from harness sympy eval container startup ~10:39); grad norm 0.078-0.114 all normal (confirms #3926's 0.453 was one-off); CPU id=93% si/so=0; 392k ckpt saved ✅; pretrain read-only per 11-28 exception
-- iter=392720/700000 (56.1%) | next ckpt=iter_0394000 (ETA ~13:20 Dec 2, ~2.7h) | **390k L1 eval DONE ✅ harness_avg=60.62%** (report 63/63) | eval_next=400k (ETA ~01:35 Dec 3)
-- step avg10=7575.2ms **ABOVE GATE ⚠️** (+17.7ms; window 392630-392720: 7359.8/7332.3/7746.5/7346.1/7653.0/7460.4/7690.2/8241.0/7533.5/7389.4ms; 4/10 >7600ms; non-spike baseline 7403.6ms **AT GATE** +3.6ms, **improved 100ms** from #3926) | loss avg10~1.513 (range 1.497-1.527; last=1.509@392720) | 0NaN/0skip ✅ (4270+ clean) | grad norm 0.078-0.114 all normal (avg~0.094, confirms 0.453@392570 was one-off)
-- GPU .29: 8/8 96-100% util ~73-74GB/81GB ✅ | LR=1e-3 (S2 stable) | loss-scale=1.0
-- 系统内存 .29: 877G used/971G avail (2015G total) | swap 7G full si/so=0 ✅ | load 27.83/26.61/26.77 (1 harness container) | vmstat us=4% sy=3% id=93% si/so=0 wa=0 ✅
-- **1 docker container on .29** (harness SWE-bench sympy eval started ~10:39, not pretrain's — root cause of 8241ms spike@392700)
+**S2 训练健康**：✅ HEALTHY — iter=392860 advancing (+140 from #3927), 0NaN/0skip (4286+ clean), loss stable ~1.500, GPU 8/8 100%; **step avg10=7559.6ms ABOVE GATE ⚠️ (-15.6ms from #3927)**; non-spike baseline 7473.9ms **ABOVE GATE** (+73.9ms, **worsened +70.3ms** from #3927); 2/10 spikes >7600ms (7621.4@392770, 8182.8@392810 from harness sympy eval container); grad norm 0.075-0.105 all normal; CPU id=90% si/so=0; 392k ckpt saved ✅; pretrain read-only per 11-28 exception
+- iter=392860/700000 (56.1%) | next ckpt=iter_0394000 (ETA ~13:25 Dec 2, ~2.4h) | **390k L1 eval DONE ✅ harness_avg=60.62%** (report 63/63) | eval_next=400k (ETA ~01:35 Dec 3)
+- step avg10=7559.6ms **ABOVE GATE ⚠️** (-15.6ms; window 392770-392860: 7621.4/7393.0/7362.9/7533.4/8182.8/7592.8/7349.6/7596.2/7379.4/7584.1ms; 2/10 >7600ms; non-spike baseline 7473.9ms **ABOVE GATE** +73.9ms, **worsened +70.3ms** from #3927) | loss avg10~1.500 (range 1.480-1.511; last=1.505@392860) | 0NaN/0skip ✅ (4286+ clean) | grad norm 0.075-0.105 all normal (avg~0.088)
+- GPU .29: 8/8 100% util ~73-74GB/81GB ✅ | LR=1e-3 (S2 stable) | loss-scale=1.0
+- 系统内存 .29: 878G used/968G avail (2015G total) | swap 7G full si/so=0 ✅ | load 27.46/27.05/26.99 (1 harness container) | vmstat us=5% sy=5% id=90% si/so=0 wa=0 ✅
+- **1 docker container on .29** (harness SWE-bench sympy eval sympy__sympy-24443, up 20+ min — root cause of 8182.8ms spike@392810 + sustained I/O pressure elevating non-spike baseline)
 
-**Step time 趋势**：avg10=7575.2ms **ABOVE GATE ⚠️** (+17.7ms) — small increase from #3926. Oscillation: #3922 +58ms → #3923 +36ms → #3924 +50ms → #3925 -87ms → #3926 +194ms → #3927 +17.7ms. **Key improvement**: non-spike baseline dropped from 7503.7ms (#3926) to 7403.6ms (-100.1ms), now **essentially AT GATE** (+3.6ms). 4/10 spikes >7600ms (vs 2/10 in #3926) due to harness sympy eval container startup at ~10:39 causing 8241ms spike@392700. CPU id=93% (improved from 89%), si/so=0, wa=0. **Assessment: ⚠️ 待运维处理** — non-spike baseline at gate and improving; root cause = harness eval I/O contention (not pretrain); second trigger (avg10 >7600ms for 2+ rounds) NOT met (avg10=7575.2ms <7600ms); pretrain read-only per 11-28 exception.
+**Step time 趋势**：avg10=7559.6ms **ABOVE GATE ⚠️** (-15.6ms) — slight improvement from #3927. Oscillation: #3924 +50ms → #3925 -87ms → #3926 +194ms → #3927 +17.7ms → #3928 -15.6ms. **⚠️ Concern**: non-spike baseline **worsened** from 7403.6ms (#3927) to 7473.9ms (+70.3ms, now +73.9ms over gate) — harness sympy eval container (up 20+ min) causing sustained I/O pressure beyond spikes. 2/10 spikes >7600ms (7621.4@392770, 8182.8@392810). CPU id=90%, si/so=0, wa=0. **Assessment: ⚠️ 待运维处理** — non-spike baseline worsening; root cause = harness eval I/O contention (not pretrain); second trigger (avg10 >7600ms for 2+ rounds) NOT met (avg10=7559.6ms <7600ms); pretrain read-only per 11-28 exception.
 
-**Grad norm 观察**：Range 0.078-0.114 (avg~0.094) — all normal, well below 0.5 threshold. **Confirms #3926's 0.453@392570 was one-off** (130+ subsequent steps all <0.12). No new spikes since #3926. **Assessment: normal, no action needed**.
+**Grad norm 观察**：Range 0.075-0.105 (avg~0.088) — all normal, well below 0.5 threshold. **Confirms #3926's 0.453@392570 was one-off** (290+ subsequent steps all <0.12). No new spikes since #3926. **Assessment: normal, no action needed**.
 
 **L1 评测**：390k DONE ✅ harness_avg=**60.62%** (report 63/63 ckpts up to 390k, 46KB)
 - autoqueue PID=1952828 alive, **eval_running=none** (idle polling 300s)
@@ -24,10 +24,12 @@ WAITING: 0
 
 **Research 日报 12-02**：mtime 09:21 (unchanged since #3922), pretrain 建议同前（KV offload / 长文 tok/s / 多模态单投影），均 post-train/serve 范畴，非 S2 预训练可执行项，记录备查。
 
-**当前动作**：只读监控（S2 训练健康 iter=392720; step avg10=7575.2ms ABOVE GATE ⚠️ +17.7ms; non-spike baseline 7403.6ms AT GATE improved 100ms from #3926; 4/10 spikes from harness sympy eval container startup ~10:39; 8241ms spike@392700; 392k ckpt saved ✅; load 27.83; CPU id=93% si/so=0; grad norm 0.078-0.114 normal confirms 0.453 was one-off; 0NaN/0skip; loss~1.513; GPU 8/8 96-100%; 390k eval DONE 60.62%; autoqueue idle; next ckpt 394k ~13:20; next eval 400k ~01:35 Dec 3; ⚠️ 待运维处理 — harness eval I/O contention, pretrain read-only）
+**当前动作**：只读监控（S2 训练健康 iter=392860; step avg10=7559.6ms ABOVE GATE ⚠️ -15.6ms; non-spike baseline 7473.9ms ABOVE GATE +73.9ms **worsened** +70.3ms from #3927; 2/10 spikes from harness sympy eval container up 20+ min; 8182.8ms spike@392810; 392k ckpt saved ✅; load 27.46; CPU id=90% si/so=0; grad norm 0.075-0.105 normal; 0NaN/0skip; loss~1.500; GPU 8/8 100%; 390k eval DONE 60.62%; autoqueue idle; next ckpt 394k ~13:25; next eval 400k ~01:35 Dec 3; ⚠️ 待运维处理 — harness eval I/O contention, pretrain read-only）
 
-**下一步**：step avg10 ABOVE GATE ⚠️ (+17.7ms) but non-spike baseline improved 100ms to AT GATE (7403.6ms); root cause=harness sympy eval I/O contention (not pretrain); second trigger (avg10 >7600ms for 2+ rounds) NOT met (7575.2ms <7600ms); ⚠️ 待运维处理; 394k ckpt ETA ~13:20; 400k eval ETA ~01:35 Dec 3; 继续只读监控; if avg10 stays >7600ms for 2+ rounds → escalate further
+**下一步**：step avg10 ABOVE GATE ⚠️ (-15.6ms improving) but non-spike baseline **worsened** to 7473.9ms (+73.9ms over gate, +70.3ms from #3927); root cause=harness sympy eval I/O contention (container still running); second trigger (avg10 >7600ms for 2+ rounds) NOT met (7559.6ms <7600ms); ⚠️ 待运维处理; 394k ckpt ETA ~13:25; 400k eval ETA ~01:35 Dec 3; 继续只读监控; if avg10 stays >7600ms for 2+ rounds → escalate further
 ---
+
+> 📦 #3927（2026-12-02 10:43, 只读监控·S2 iter=392720·step avg10=7575.2ms ABOVE GATE ⚠️ +17.7ms·non-spike baseline 7403.6ms AT GATE +3.6ms improved 100ms from #3926·4/10 spikes >7600ms from harness sympy eval container startup·8241ms spike@392700·grad norm 0.078-0.114 normal confirms 0.453 was one-off·0NaN/0skip·loss~1.513·390k eval DONE 60.62%·autoqueue idle）→ daily-memories/2026-12-02.md；需要时再读。
 
 > 📦 #3926（2026-12-02 10:25, 只读监控·S2 iter=392570·step avg10=7557.5ms ABOVE GATE ⚠️ +194ms non-spike baseline 7503.7ms ABOVE gate ESCALATION TRIGGER MET root cause harness eval I/O contention 0NaN/0skip grad norm 0.453@392570 approaching 0.5 likely one-off 390k eval DONE 60.62% autoqueue idle）→ daily-memories/2026-12-02.md；需要时再读。
 
@@ -46,11 +48,8 @@ WAITING: 0
 > 📦 #3915（2026-12-02 08:18, 只读监控·S2 iter=391560·step avg10=7541ms ABOVE GATE ⚠️ (+141ms 2nd consecutive) → ESCALATED ⚠️ 待运维处理·7980ms cache_drop spike·non-spike baseline ~7.40s at gate·harness container FINISHED 0 containers load 26.91·grad norm normal 0.078-0.394 190+ steps clean·0NaN/0skip·loss~1.50·390k eval DONE 60.62%·autoqueue idle）→ daily-memories/2026-12-02.md；需要时再读。
 > 📦 #3914（2026-12-02 08:05, 只读监控·S2 iter=391440·step avg10=7533ms ABOVE GATE (+133ms 1st consecutive)·7922ms cache_drop spike·non-spike baseline 7430ms at gate·harness load resolving 1 container load 26.62·new grad norm spike 1.413@391370 4th one-off <10·0NaN/0skip·loss~1.496·390k eval DONE 60.62%·autoqueue idle）→ daily-memories/2026-12-02.md；需要时再读。
 > 📦 #3913（2026-12-02 07:53, 只读监控·S2 iter=391360·step avg10=7438ms ≈ AT GATE (+38ms)·harness load resolving 8→1 containers load 60→28.68·grad norm normal 0.074-0.136 60 steps clean since 5.181@391300·0NaN/0skip·loss~1.495·390k eval DONE 60.62%·autoqueue idle）→ daily-memories/2026-12-02.md；需要时再读。
-> 📦 #3912（2026-12-02 07:43, 只读监控·S2 iter=391330·step avg10=7556ms ABOVE GATE ⚠️ (+156ms)·2 I/O spikes 8280@391260+7973@391270 from 8 harness containers·load 60.41 UP·grad norm spike 5.181@391300 3rd largest one-off·0NaN/0skip·loss~1.490·390k eval DONE 60.62%·autoqueue idle）→ daily-memories/2026-12-02.md；需要时再读。
-> 📦 #3911（2026-12-02 07:33, 只读监控·S2 iter=391200·step avg10=7339ms BELOW GATE ✅ (-91ms improving)·non-spike baseline 7313ms below gate·load 34.39 DOWN CPU 87% idle·0NaN/0skip·loss~1.490·grad norm 0.077-0.090 normal 200 steps clean·390k eval DONE 60.62%·autoqueue idle）→ daily-memories/2026-12-02.md；需要时再读。
-> 📦 #3910（2026-12-02 07:25, 只读监控·S2 iter=391130·step avg10=7430ms BELOW GATE ✅ (-30ms)·non-spike baseline 7364ms below gate·load 37.01 DOWN CPU 89% idle·0NaN/0skip·loss~1.498·grad norm 0.077-0.090 normal 130+ steps clean since 1.043@391000·390k eval DONE 60.62%·autoqueue idle）→ daily-memories/2026-12-02.md；需要时再读。
-> 📦 #3909（2026-12-02 07:19, 只读监控·S2 iter=391080·step avg10=7456ms MARGINALLY ABOVE GATE (+56ms)·non-spike baseline 7393ms below gate·load 43.28 UP CPU 89-93% idle GPU-wait·0NaN/0skip·loss~1.502·grad norm spike 1.043@391000 one-off 2nd after 2.291@390730·390k eval DONE 60.62%·autoqueue idle）→ daily-memories/2026-12-02.md；需要时再读。
-> 📦 #3904–#3908（2026-12-02 06:20~07:07, 5 rounds read-only monitoring·S2 iter 390610→390990·step avg10 7546→7449ms oscillating above gate·cache_drop spikes 7887/7921ms·grad norm 2.291@390730 one-off·0NaN/0skip·390k eval DONE 60.62%·autoqueue idle）→ daily-memories/2026-12-02.md；需要时再读。
+> 📦 #3904–#3912（2026-12-02 06:20~07:43, 9 rounds read-only monitoring·S2 iter 390610→391330·step avg10 7339→7556ms oscillating above/below gate·harness I/O contention from 8 containers at peak·grad norm spikes 1.043@391000/2.291@390730/5.181@391300 all one-offs·0NaN/0skip·390k eval DONE 60.62%·autoqueue idle）→ daily-memories/2026-12-02.md；需要时再读。
+
 
 >
 > 用户指出当前 Decay 计划书 D1 LR 衰减幅度（1e-3 → 3e-4，仅 3.3x）远低于业界 WSD decay 惯例，D2 LR（3e-4 → 1e-4）也远高于业界长上下文阶段。经 web search 查证：
