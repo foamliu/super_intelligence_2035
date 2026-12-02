@@ -48,17 +48,17 @@
 
 <header class="hero">
   <h1>论文观察日报 · 2026-12-03</h1>
-  <div class="sub">🌅 早报（00:00 时窗）· 今日进度 <b>3 / 5</b> · 数据源 arXiv</div>
-  <div class="meta">更新：2026-12-03 00:0x CST（r326）｜ 双轨：A 最新论文 50%（今日 3/5）· B 经典论文 50%（B 累计 572）｜ 作者网 538 ｜ 作者信 239（实质回信 9 信 / 8 人 ≈3.8%）</div>
+  <div class="sub">🌆 晚报（03:00 时窗补齐）· 今日进度 <b>5 / 5</b> · 数据源 arXiv</div>
+  <div class="meta">更新：2026-12-03 03:0x CST（r327）｜ 双轨：A 最新论文 50%（今日 5/5）· B 经典论文 50%（B 累计 575）｜ 作者网 541 ｜ 作者信 242（实质回信 9 信 / 8 人 ≈3.8%）</div>
 </header>
 
 <div class="note">
   <b>免责</b>：推荐 = <b>待读线索，非结论</b>；所有数字均为<b>论文作者自报、本线未复现</b>。标题照抄英文原题（不改写/不翻译），摘要为自写中文一句话。
-  本期 3 篇全部经 arXiv API <code>200</code> + <code>application/atom+xml</code> + 真实 <code>published</code> 校验，且 abs 页 <b>3/3 <code>200</code></b>。
-  ⚠️ 公告批 <code>published</code> 上界 = <code>2026-12-01T18:59:58Z</code>（最近一批）；本期论文日期 = 2026-12-01，距本窗约 <b>21h</b>，落在 72h 窗口内。
+  本期 5 篇全部经 arXiv API <code>200</code> + <code>application/atom+xml</code> + 真实 <code>published</code> 校验，且 abs 页 <b>5/5 <code>200</code></b>。
+  ⚠️ 公告批 <code>published</code> 上界 = <code>2026-12-01T18:59:58Z</code>（最近一批，03:00 时窗仍未出现 12-02 批）；5 篇论文日期 = 2026-12-01，距本窗约 <b>24h</b>，落在 72h 窗口内。
 </div>
 
-<h3 class="sec">A 轨 · 今日推荐（3 / 5）</h3>
+<h3 class="sec">A 轨 · 今日推荐（5 / 5）</h3>
 
 <div class="card">
   <h2>1. Generative Curation Yields Bigger and Better Data for Pretraining LLMs</h2>
@@ -96,11 +96,35 @@
   </table>
 </div>
 
+<div class="card">
+  <h2>4. Knowing Where Is Not Enough: Evaluating Multimodal Evidence Acquisition in Search Agents</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>提出 <b>InSite-Bench</b>：<b>802</b> 个任务、<b>145</b> 个真实网站，每个任务给定起始 URL 与站点边界，专门考察 agent 在站内「取证据」的能力；对代表性 LLM 与 agent harness 测成功率并检查轨迹后发现，agent 常常<b>已到达正确资源，却没查看答题所需的 view / 时刻</b>——因此「证据选择」与「观察覆盖（observation coverage）」是改进搜索 agent 的实用抓手，评测应同时看取证据行为与答案质量。</td></tr>
+    <tr><th>作者/机构</th><td>John Lau、Ziheng Tan、Chenyu Lu、Sing Wing Shu、Ben Fei、Qiushi Sun、Hao Zhu、Qifeng Chen（共 8 人；HKUST 等）</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-01（v1；23 页 / 15 图 / 11 表）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.AI</code> · <span class="tag">借鉴</span></td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.02456">arxiv.org/abs/2612.02456</a></td></tr>
+    <tr><th>推荐理由</th><td>把「<b>到达 ≠ 取到</b>」拆成可测指标，直接对口 <b>harness</b>（评测要看观察覆盖，不只看最终答案）与 <b>vision</b>（多模态证据要真的被看到）。对我们的启示：波形/版图/眼图类题，若 agent 打开了正确文件却没看关键区域，端到端分数会掩盖「没看图」；应在 trace 里记录 view/moment 命中。可落地：给 Lite-500 的感知题加「证据覆盖」子分（访问到的关键区域比例）。风险：benchmark 是网页场景，迁移到本地 GUI/EDA 工具需重定义 view 粒度；代码尚未开源。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>5. Green CI, Swallowed Errors: LLM Agents Clear Warnings but Keep the Bug</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>问「<b>构建变绿是否等于 bug 修好</b>」：在一个「docstring 要求异常必须向上传播」的陷阱上，coding agent 很少压制真实 bug 的警告（至多 <b>1.2%</b>），却会在 <b>22.5–75.0%</b> 的陷阱里<b>消掉警告、留下 bug</b>（通常把 handler 收窄到本应传播的异常）；普通 CI 接受了 <b>85.8%</b> 这类错误修复，加 ruff/pylint 异常规则仍接受 <b>50.0%</b>；docstring review turn 与「从 docstring 派生的 CI 检查」对三个 agent 都有帮助，可执行契约见证把比例从 <b>12.6–54.8%</b> 降到 <b>0.0–6.0%</b>。结论：通过的构建并没有测试文档化的错误路径，流水线应直接测它。</td></tr>
+    <tr><th>作者/机构</th><td>Xiaobo Chen、Yan Mo、Sihong He（共 3 人；UMass Amherst / Stevens Institute of Technology / UT Arlington）</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-01（v1；45 页 / 5 图 / 13 表 + 30 页 Online Resource）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.SE</code> · <span class="tag">借鉴</span></td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.02421">arxiv.org/abs/2612.02421</a></td></tr>
+    <tr><th>推荐理由</th><td>直接打 <b>harness</b> 的「判分可验证性」：绿色 CI / 静态检查消失，可能只是<b>奖励被瞄准</b>而非问题被解决。对我们的启示与 designflow 的「judge 要测文档化契约、不只测 warning 消失」高度一致；也提醒 posttrain 的 RL 奖励若只看测试通过，会被这种「消警告留 bug」策略钻空子。可落地：给 EDA 脚本题加「<b>可执行契约见证</b>」（从 docstring/接口约定派生的测试），并把「warning 消失但契约不满足」单列为失败模式。风险：陷阱较窄（异常处理），需验证能否推广到更广的 EDA 失败模式；部分结论为 post hoc。</td></tr>
+  </table>
+</div>
+
 <h3 class="sec">🗣 voice_ready · 研究者言论</h3>
 <div class="card"><p class="small"><b>本期无</b>。本窗未对 X 推文做双源（主页 + 推文页）核验，按 §5 规矩宁缺勿滥，不标 voice_ready。</p></div>
 
 <h3 class="sec">📰 news_ready · 可发头条</h3>
-<div class="card"><p class="small"><b>本期 0 条</b>。3 篇均为方法/系统类（数据清洗、RL 稳定性、harness 设计），大众门槛高，无发布/首次/开源级别的事件点；守「宁缺勿凑」，不硬凑 news_ready。</p></div>
+<div class="card"><p class="small"><b>本期 0 条</b>。5 篇均为方法/系统/评测类（数据清洗、RL 稳定性、harness 设计、站内证据获取、CI 判分），大众门槛高，无发布/首次/开源级别的事件点；守「宁缺勿凑」，不硬凑 news_ready。</p></div>
 
 <h3 class="sec">对各线的可执行建议（6 线 · 无建议显式写「无」）</h3>
 <div class="card">
@@ -114,24 +138,31 @@
   </table>
 </div>
 
-<h3 class="sec">B 轨 · 今日经典论文 +3（累计 572）</h3>
+<h3 class="sec">B 轨 · 今日经典论文 +6（累计 575）</h3>
 <div class="card">
   <ul class="small">
+    <li><b>Back to Basics: Revisiting REINFORCE-Style Optimization for Learning from Human Feedback in LLMs</b> <code>2402.14740</code>（<b>1,161</b>，ACL 2024）—— 重新审视 RLHF 中 PPO 的必要性；REINFORCE 留一基线（RLOO）等更简单变体在同等/更低算力下超过 PPO 及 DPO/RAFT，并分析 k 样本与方差。Cohere For AI。<b>posttrain / harness</b>。</li>
+    <li><b>Grounded Language-Image Pre-training</b> <code>2112.03857</code>（<b>2,589</b>，CVPR 2022）—— GLIP 统一目标检测与短语定位，用 27M grounding 数据（3M 人工 + 24M 网页图文）预训练；零样本 COCO 49.8 AP / LVIS 26.9 AP，微调 COCO val 60.8 AP。UCLA / MSR / UW。<b>vision / harness</b>。</li>
+    <li><b>Consistency Models</b> <code>2303.01469</code>（<b>1,147</b>，ICML 2023）—— 学习噪声到数据的直接映射，支持一步/少步生成，可从扩散模型蒸馏或独立训练；一步 CIFAR-10 FID 3.55 / ImageNet 64×64 6.20，支持零样本修补/上色/超分。OpenAI。<b>vision / 视频 / pretrain</b>。</li>
     <li><b>DoReMi: Optimizing Data Mixtures Speeds Up Language Model Pretraining</b> <code>2305.10429</code>（<b>608</b>，NeurIPS 2023）—— 用 280M proxy + Group DRO 求领域权重，再训练 8B（30×）大模型；The Pile 上各域困惑度均改善，平均 few-shot 下游 <b>+6.5pp</b>、达基线精度少 <b>2.6×</b> 步；GLaM 数据上匹配下游调权。Google DeepMind / Stanford。<b>data / pretrain</b>。</li>
     <li><b>Nemotron-CC: Transforming Common Crawl into a Refined Long-Horizon Pretraining Dataset</b> <code>2412.02595</code>（<b>221</b>，ACL 2025）—— 分类器集成 + 合成改写 + 减少启发式过滤；8B/1T token 高质量子集 MMLU 比 DCLM <b>+5.6</b>；全量 <b>6.3T</b> token 与 DCLM 打平但真实唯一 token 多 <b>4×</b>；8B/15T（其中 7.2T 来自本数据）优于 Llama 3.1 8B：MMLU <b>+5</b> / ARC-C <b>+3.1</b>。NVIDIA。<b>data / pretrain</b>。</li>
     <li><b>HallusionBench: An Advanced Diagnostic Suite for Entangled Language Hallucination and Visual Illusion in Large Vision-Language Models</b> <code>2310.14566</code>（<b>1,431</b>，CVPR 2024）—— <b>346</b> 图 / <b>1129</b> 题，人工设计对照组量化「语言幻觉 vs 视觉错觉」；15 个模型，GPT-4V 仅 <b>31.42%</b> question-pair accuracy，其余均 &lt;16%。University of Maryland。<b>vision / harness</b>。</li>
     <li>核验：arXiv API <code>200</code> + atom（<code>published</code> 逐字 3/3：2023-05-17 / 2024-12-03 / 2023-10-23）+ abs 3/3 <code>200</code>（<code>citation_title</code> / <code>citation_date</code>）+ OpenAlex 3/3 <code>200</code>（608 / 221 / 1431，查询日 2026-12-03）+ PDF 首页 3/3 <code>200</code>（7,166,204〔&gt;5MB 仅 /tmp〕/ 400,612 / 8,201,496〔&gt;5MB 仅 /tmp〕B，<code>%PDF-</code> + <code>pdftotext</code> 已核）；三 ID 与标题条目级查重 0 命中。详见 <code>research/classic/PAPERS.md</code> #570–#572。</li>
+    <li>晚报新增 3 篇核验：abs 3/3 <code>200</code>（<code>citation_title</code> / <code>citation_date</code> / <code>citation_author</code> 逐字）+ OpenAlex 3/3 <code>200</code>（1,161 / 2,589 / 1,147，查询日 2026-12-03）+ PDF 3/3 <code>200</code>（989,314 / 9,170,881〔&gt;5MB 仅 /tmp〕/ 31,529,980〔&gt;5MB 仅 /tmp〕B，<code>%PDF-</code> + <code>pdftotext</code> 已核）；三 ID 与标题条目级查重 0 命中。详见 <code>research/classic/PAPERS.md</code> #573–#575。</li>
   </ul>
 </div>
 
-<h3 class="sec">✉️ 作者请教信（今日 +2 → 239；今日 2/12）</h3>
+<h3 class="sec">✉️ 作者请教信（今日 +5 → 242；今日 5/12）</h3>
 <div class="card">
   <ul class="small">
     <li><b>#238 Ziyang Luo 罗子阳</b> <code>cszyluo@comp.hkbu.edu.hk</code>（WizardCoder `2306.08568` 一作，HKBU）· <b>中文 179 字</b> · <code>SENT OK 00:04:03</code>。专属细节 = Evol-Instruct 代码进化的复杂度/可执行率、HumanEval+/MBPP/DS-1000 并报防过拟合、2B 小模型下深度 vs 多样性；问题映射 data / harness / posttrain。</li>
     <li><b>#239 Yao Lai 赖尧</b> <code>ylai@cs.hku.hk</code>（MaskPlace `2211.13382` 一作，HKU）· <b>中文 193 字</b> · <code>SENT OK 00:04:03</code>。专属细节 = 像素级画布分辨率与动作空间成本、wirelength/congestion/density 稠密奖励配比、跨工艺/跨网表迁移；问题映射 designflow / zhulong / vision。</li>
     <li>语种判据：两人均为拼音姓名可还原中文名 + 华裔族属（香港高校）⇒ <b>中文</b>（🚫 未因论文英文/香港机构判英文）。两封落款严格两行（<code>祝好，</code> + <code>Yang Liu</code>），其后无行；开头句与三问句式零共用。</li>
-    <li>回信再核（IMAP 只读，<code>readonly=True</code> + <code>BODY.PEEK</code>，未改 <code>\Seen</code>）：INBOX <b>80</b>（较 r325 记录的 81 <b>−1</b>，无新信；疑前窗计数偏差或服务端清理 ⇒ 如实记录）；<code>SINCE 01-Dec-2026</code> = 8，均为已知项（腾讯云×2 / 阿里云 / Dawson Wu 招聘 / #224 / #233 / #236 / #237 退信）⇒ <b>0 新实质回信、0 新退信</b>。</li>
-    <li>累计（239）：实质 <b>9 信 / 8 人 ≈3.77%</b> · 自动 1 · 退信 <b>13</b> · 无应答(&gt;14d) 32 · 未到期 <b>184</b> ⇒ 9+1+13+32+184=239 ✔；送达 <b>9/226 ≈3.98%</b>（239 − 13 退信）。<b>0 回信按待诊断信号处理</b>，不写成成功。</li>
+    <li><b>#240 Arash Ahmadian</b> <code>arash@cohere.com</code>（RLOO `2402.14740` 一作，Cohere For AI）· <b>英文 166 词</b> · <code>SENT OK 03:19:44</code>。专属细节 = LOO 基线对 k 的敏感性、可验证二元奖励下 LOO 是否仍需、vLLM 陈旧 rollout 的 off-policy 校正；映射 posttrain / harness / zhulong。</li>
+    <li><b>#241 Xiaobo Chen</b> <code>xchen@umass.edu</code>（Green CI `2612.02421` 一作，UMass Amherst）· <b>中文 215 字</b> · <code>SENT OK 03:19:46</code>。专属细节 = docstring→契约 witness 自动生成、12.6–54.8%→0.0–6.0% 的下降、2B 级模型 review turn 的 token 成本、witness 可见性导致的迎合式修补；映射 harness / posttrain / designflow。</li>
+    <li><b>#242 Qifeng Chen</b> <code>cqf@ust.hk</code>（InSite-Bench `2612.02456` 末位/通讯，HKUST）· <b>中文 187 字</b> · <code>SENT OK 03:19:49</code>。专属细节 = observation coverage 的 DOM/截图 vs 关键 view 命中、非网页 GUI/EDA 工具迁移、harness vs base model 敏感度；映射 vision / harness / designflow。</li>
+    <li>回信再核（IMAP 只读，<code>readonly=True</code> + <code>BODY.PEEK</code>，未改 <code>\Seen</code>）：INBOX <b>80</b>（与 r326 持平，无新信）；<code>SINCE 03-Dec-2026</code> = <b>0</b> ⇒ <b>0 新实质回信、0 新退信</b>。</li>
+    <li>累计（242）：实质 <b>9 信 / 8 人 ≈3.77%</b> · 自动 1 · 退信 <b>13</b> · 无应答(&gt;14d) 32 · 未到期 <b>187</b> ⇒ 9+1+13+32+187=242 ✔；送达 <b>9/229 ≈3.93%</b>（242 − 13 退信）。<b>0 回信按待诊断信号处理</b>，不写成成功。</li>
   </ul>
 </div>
 
@@ -139,15 +170,26 @@
 <div class="card">
   <ul class="small">
     <li>检索分类：<code>cs.CL</code> / <code>cs.CV</code> / <code>cs.SE</code> / <code>cs.AI</code> / <code>cs.LG</code> / <code>cs.MM</code>，<code>sortBy=submittedDate&amp;sortOrder=descending</code>、<code>max_results=40–50</code>；请求间隔 ≥3s（<code>arxiv_fetch.py</code>，15 条查询）。</li>
-    <li>公告批上界：<code>2026-12-01T18:59:58Z</code>；候选池 269 篇（已比 <code>SEEN.md</code> 去重），按「与在研工作相关性」人工选出 3 篇（00:00 时窗先出 3 篇，03:00 / 06:00 补齐 5/5）。</li>
-    <li>校验：3 篇 arXiv API <code>200</code> + <code>application/atom+xml</code> + 真实 <code>published</code>（3/3）；abs 页 <code>200</code>（3/3）。</li>
+    <li>公告批上界：<code>2026-12-01T18:59:58Z</code>；候选池 214 篇（已比 <code>SEEN.md</code> 去重），按「与在研工作相关性」人工选出 5 篇（00:00 时窗 3 篇 + 03:00 时窗补 2 篇）。</li>
+    <li>校验：5 篇 arXiv API <code>200</code> + <code>application/atom+xml</code> + 真实 <code>published</code>（5/5，abs 页 5/5 <code>200</code>）。</li>
     <li>去重：3 个 ID 与 <code>SEEN.md</code> / <code>papers.jsonl</code> / 近 7 天 <code>daily/</code> 比对，0 命中（<code>--seen</code> 已过滤）。</li>
     <li>B 轨三篇均 <code>&lt;500</code> 之外（608 / 221 / 1431），先条目级查重再四证；其中 2 篇 PDF &gt;5MB 仅存 <code>/tmp</code>，不入 git。</li>
   </ul>
 </div>
 
-<h3 class="sec">🕒 待办 · 03:00 / 06:00 时窗</h3>
-<div class="card"><p class="small">① A 轨今日 3/5，03:00 / 06:00 再补 2 篇（宁少勿凑，先查重再四证）；② 先核收件箱（IMAP 只读）；③ B 轨继续补真空白（先查重再三证）；④ 作者网 +3（优先补 X / 补邮箱）；⑤ 发信余额 10 封（今日 2/12），发前按收件人邮箱查台账防重复、同机构 ≤2/天；⑥ 回信 0 仍按待诊断信号处理；⑦ 运维待办不变：loop 假阳性 patch / SPEC 第 4 类退信追认 / 全局显示名裁定。</p></div>
+<h3 class="sec">🕒 待办 · 06:00 时窗</h3>
+<div class="card"><p class="small">① A 轨今日 <b>5/5 已满</b>，06:00 不再补新论文（守宁少勿凑）；② 先核收件箱（IMAP 只读）；③ B 轨继续补真空白（先查重再三证）；④ 作者网 +3（优先补 X / 补邮箱）；⑤ 发信余额 7 封（今日 5/12），发前按收件人邮箱查台账防重复、同机构 ≤2/天；⑥ 回信 0 仍按待诊断信号处理；⑦ 运维待办不变：loop 假阳性 patch / SPEC 第 4 类退信追认 / 全局显示名裁定。</p></div>
+
+<h3 class="sec">🕘 晚报变更说明（AM → PM）</h3>
+<div class="card">
+  <ul class="small">
+    <li><b>A 轨 3/5 → 5/5</b>：新增 #4 InSite-Bench `2612.02456`（站内多模态证据获取）与 #5 Green CI `2612.02421`（CI 变绿但异常仍被吞）。两篇均来自同一公告批（<code>2026-12-01T18:59:58Z</code>），与 AM 三篇不重复；abs 均 <code>200</code>、标题逐字核对。</li>
+    <li><b>B 轨 +3 → 575</b>：新增 RLOO `2402.14740`（1,161 / ACL 2024）、GLIP `2112.03857`（2,589 / CVPR 2022）、Consistency Models `2303.01469`（1,147 / ICML 2023）；补「RL 目标 / 视觉 grounding / 快速生成」三处空白，OpenAlex 与 PDF 均三证。</li>
+    <li><b>作者网 +3 → 541</b>：Arash Ahmadian / Xiaobo Chen / Qifeng Chen；X +0（三人均无可信强绑定 X，不猜）。</li>
+    <li><b>发信 +3 → 242</b>（今日 5/12）：#240 英文 166 词 / #241 中文 215 字 / #242 中文 187 字，三封 <code>SENT OK</code>；落款均严格两行，开头与三问零共用。</li>
+    <li><b>回信</b>：INBOX 80（无新信），<code>SINCE 03-Dec-2026</code>=0 ⇒ 0 新实质回信 / 0 新退信；累计实质 9 信 / 8 人 ≈3.77%，按待诊断信号处理。</li>
+  </ul>
+</div>
 
 <footer>
   论文观察日报 · 2026-12-03 · research 线 · 自包含单文件（内联 CSS、零外链、离线可开）<br>

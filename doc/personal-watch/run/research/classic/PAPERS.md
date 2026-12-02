@@ -9,6 +9,7 @@
 > ⚠️ 首轮（11:3x）`api.semanticscholar.org` 连续返回 `HTTP 429 Too Many Requests`（两次实测）⇒ **S2 未查**，不写估算值；第二轮**未再请求 S2**（仍记为「未查」）。Google Scholar 本机不可达。**不同来源被引数口径不同，禁止跨源比较**。
 >
 > **元数据核验**：标题 / 首次提交日 均取自 arXiv 官方 API（`export.arxiv.org/api/query?id_list=...`，2026-11-11 两轮实测 `HTTP 200` + `application/atom+xml; charset=utf-8`，首轮 4/4、第二轮 4/4 = 累计 8/8）。
+**本轮快照**：累计 **575** 条（**第一百六十七轮 2026-12-03 03:0x +3 → 575**（承接 r326b 的 572；B 轨补「REINFORCE 式对齐优化 / grounded 语言-图像预训练 / 一致性模型快速生成」三处真空白）：RLOO `2402.14740`（**1,161**，ACL 2024；留一基线 REINFORCE、k 样本方差、超 PPO/DPO/RAFT） / GLIP `2112.03857`（**2,589**，CVPR 2022；27M grounding 数据统一检测与短语定位，零样本 COCO 49.8 AP） / Consistency Models `2303.01469`（**1,147**，ICML 2023；噪声直接映射到数据，一步/少步生成，CIFAR-10 一步 FID 3.55）；核验：abs 3/3 `200` + OpenAlex 3/3 `200`（1,161 / 2,589 / 1,147，查询日 2026-12-03）+ PDF 3/3 `200`（989,314 / 9,170,881〔>5MB 仅 /tmp〕/ 31,529,980〔>5MB 仅 /tmp〕B，`%PDF-` + `pdftotext` 已核）；三 ID 与标题条目级查重 0 命中；本轮归属：posttrain +1 · vision +2 · data +0 · pretrain +0 · harness +0 · zhulong +0 · designflow +0）
 **本轮快照**：累计 **572** 条（**第一百六十六轮 2026-12-03 00:0x +3 → 572**（承接 r325 的 #567–#569 = 569；B 轨补「小模型代理的领域重加权 / 长 token 训练的高保真 Common Crawl / 视觉-语言模型对照组幻觉诊断」三处真空白）：DoReMi `2305.10429`（**608**，NeurIPS 2023；280M proxy + Group DRO 求领域权重再训 8B〔30×〕，The Pile 各域困惑度改善、few-shot **+6.5pp**、达基线精度少 **2.6×** 步）/ Nemotron-CC `2412.02595`（**221**，ACL 2025；分类器集成 + 合成改写 + 少启发式，8B/1T 高质量子集 MMLU 比 DCLM **+5.6**，全量 **6.3T** token 真实唯一 token 多 **4×**，8B/15T 超 Llama 3.1 8B：MMLU **+5** / ARC-C **+3.1**）/ HallusionBench `2310.14566`（**1,431**，CVPR 2024；**346** 图 / **1129** 题人工对照组，量化「语言幻觉 vs 视觉错觉」，15 模型 GPT-4V 仅 **31.42%** question-pair accuracy、其余 &lt;16%）；核验：arXiv API `200` + atom（`published` 逐字 3/3：2023-05-17 / 2024-12-03 / 2023-10-23）+ abs 3/3 `200` + OpenAlex 3/3 `200`（608 / 221 / 1431，查询日 2026-12-03）+ PDF 首页 3/3 `200`（7,166,204〔>5MB 仅 /tmp〕/ 400,612 / 8,201,496〔>5MB 仅 /tmp〕B，`%PDF-` + `pdftotext` 已核）；三 ID 与标题条目级查重 0 命中；覆盖轴 = 领域配比与 Group DRO（data·pretrain）/ 数据保真与长 token 训练（data·pretrain）/ 视觉幻觉对照诊断（vision·harness）；本轮归属：data +2 · pretrain +2 · vision +1 · harness +1 · posttrain +0 · zhulong +0 · designflow +0）
 **本轮快照**：累计 **569** 条（**第一百六十五轮 2026-12-02 21:0x +3 → 569**（承接 r324 的 #564–#566 = 566；B 轨补「布局条件约束的可控文生图 / 模态无关的 query 式通用架构 / 把芯片布局当像素视觉表征的稠密奖励 RL」三处真空白）：GLIGEN `2301.07093`（**1,460**，CVPR 2023；冻结文生图扩散权重 + 门控自注意力注入 caption/框 grounding，零样本 COCO/LVIS 大幅超有监督 layout-to-image 基线）/ Perceiver IO `2107.14795`（**1,106**，ICLR 2022；Perceiver latent bottleneck 上加 output query 交叉注意力，输入输出线性扩展，GLUE 去分词仍超 BERT 基线、Sintel 光流 SOTA）/ MaskPlace `2211.13382`（**144**，`<500` 按「本领域权威 / EDA placement 标志性工作」收，NeurIPS 2022；把版图当像素图 + 全卷积策略 + 稠密奖励 RL，几小时产出合法布局、超超图表示法）；核验：**arXiv API 本窗仍 `403`（Fastly/Varnish，infra，按铁律 2 不计能力）**，改用 abs 页 `200`（`citation_title` / `citation_date` / `citation_author` 逐字）+ OpenAlex `200`（1,460 / 1,106 / 144，查询日 2026-12-02）+ PDF `200`（15,786,537〔>5MB 仅 /tmp〕/ 2,878,410 / 3,258,761 B，`%PDF-` + `pdftotext` 已核）；三 ID 与标题条目级查重 0 命中；⚠️ 纠错：本轮候选按记忆写的 `2211.13365` 实测为 *Finite element modeling of slow water filtering*、`2103.14202` 实测为 *A Hybrid Queuing Model for Coordinated Vehicle Platooning*、`2301.07093` 实测为 **GLIGEN**〔原以为 Muse〕，DINO 真 ID `2104.14294` **已在表内 #153 / #379** ⇒ 弃/改收；覆盖轴 = 可控 grounded 生成（vision·data·harness）/ 模态无关通用架构（vision·pretrain·harness）/ EDA 布局视觉表征与稠密奖励（designflow·vision·zhulong）；本轮归属：vision +3 · designflow +1 · harness +2 · data +1 · pretrain +1 · zhulong +1 · posttrain +0）
 **本轮快照（前一）**：累计 **566** 条（**第一百六十四轮 2026-12-02 18:4x +3 → 566**（承接 r323 的 **#561–#563 = 563**；此前顶部快照停在 560 为历史遗留，以条目实数为准；B 轨补「执行反馈驱动的代码 RL / 视觉 prompting 的 grounding / 代码指令进化」三处真空白）：CodeRL `2207.01780`（**954**，NeurIPS 2022；以**单元测试执行结果**为奖励、训练 **critic** 预测程序通过测试的概率并提供细粒度反馈，APPS 等程序合成基准超当时 SOTA）/ Set-of-Mark `2310.11441`（**1,002**，2023 预印本；用 SEEM/SAM 把图像切成不同粒度区域并叠加编号标记，解锁 GPT-4V 的视觉 grounding）/ WizardCoder `2306.08568`（**1,242**，ICLR 2024；把 **Evol-Instruct** 迁到代码领域做复杂指令微调，HumanEval / HumanEval+ / MBPP / DS-1000 大幅超其他开源 Code LLM）；核验：**arXiv API 本窗仍 `403`（Fastly/Varnish，infra，按铁律 2 不计能力）**，改用 abs 页 `200`（`citation_title` / `citation_date` / `citation_author` 逐字）+ OpenAlex `200`（954 / 1,002 / 1,242，查询日 2026-12-02）+ PDF 首页 `200`（3,779,063 / 39,379,332〔>5MB 仅 /tmp〕/ 1,273,887 B，`%PDF-` + `pdftotext` 已核）；三 ID 与标题条目级查重 0 命中；⚠️ 纠错：本轮候选 `2309.12443` 实测为 *Active Learning for Multilingual Fingerspelling Corpora*（cs.CL，无关）⇒ 弃；`2308.05341` 实测为 *Classification of Human- and AI-Generated Texts*（无关）⇒ 弃；`2304.14317` 实测为 *ICE-Score*（无关）⇒ 弃；VerilogEval 真 ID `2309.07544` 经复核**已在表内 #7 / #169** ⇒ 不收。覆盖轴 = 执行反馈 RL（posttrain·harness·designflow）/ 视觉 prompting grounding（vision·harness·designflow）/ 指令进化合成（posttrain·data·harness）；本轮归属：posttrain +2 · harness +3 · designflow +2 · vision +1 · data +1 · pretrain +0 · zhulong +0）
@@ -9687,3 +9688,48 @@
 | 首次收录 | **2026-12-03**（r326 · 00:0x） |
 | 核验状态 | arXiv API **`200` + `application/atom+xml`**（`published` 逐字 `2023-10-23T04:49:09Z`；`comments` = `Accepted to CVPR 2024`）+ abs 页 **`200`**（`citation_title` / `citation_date` 逐字）+ OpenAlex **`200`**（1,431 / `conference-paper` / venue CVPR，查询日 2026-12-03）+ PDF 首页 **`200`**（8,201,496 B **>5MB，仅存 `/tmp`、不入 git**，`%PDF-` 头 + `pdftotext` 可解析，首页明文 University of Maryland 与 12 位作者）。条目级查重：`2310.14566`、标题 `HallusionBench` 在 `PAPERS.md` **0 命中**。 |
 
+
+## 573. Back to Basics: Revisiting REINFORCE-Style Optimization for Learning from Human Feedback in LLMs
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Back to Basics: Revisiting REINFORCE-Style Optimization for Learning from Human Feedback in LLMs |
+| 作者（前 3） | Arash Ahmadian · Chris Cremer · Matthias Gallé（共 **8** 位，末位 Sara Hooker；机构 = **Cohere / Cohere For AI**，PDF 首页明文 `{arash,olivier,ahmet,sarahooker}@cohere.com`） |
+| 年份 | **2024**（abs `citation_date` = 2024/02/22；v2 2024-02-26） |
+| 会议 / 期刊 | **ACL 2024**（OpenAlex `type=conference-paper` / venue ACL；DOI `10.18653/v1/2024.acl-long.662`） |
+| 被引数 | **1,161**（OpenAlex `10.18653/v1/2024.acl-long.662`，查询日 **2026-12-03**） |
+| arXiv / DOI | <https://arxiv.org/abs/2402.14740> ｜ `10.18653/v1/2024.acl-long.662`（arXiv DOI `10.48550/arXiv.2402.14740`） |
+| 一句话贡献 | 重新审视 RLHF 中 PPO 的必要性：在 LLM 对齐场景下 PPO 的多数动机（如信赖域约束）并不关键；采用 **REINFORCE 式留一基线（RLOO）** 等更简单变体，在同等或更低算力下**超过 PPO 及 DPO / RAFT 等「免 RL」方法**，并给出方差与样本数 k 的经验分析（摘要口径，具体数字见原文表格）。 |
+| 与我们工作的关系 | **posttrain（主 · RL 目标与成本）**：<b>动作</b>：在可验证奖励 / RLVR 上优先试 REINFORCE-style + LOO 基线，而非一上来就 PPO；<b>判据</b>：同算力下 pass@1 与训练稳定性、k 与方差。<br>**harness（次 · 成本口径）**：<b>动作</b>：报 RL 结果时同时报 rollout 样本数与算力，避免「多采样换分」被当成算法增益。<br>**zhulong（次）**：<b>动作</b>：消融中把优化器（PPO vs RLOO）作为单独轴。 |
+| 首次收录 | **2026-12-03**（r327 · 03:0x） |
+| 核验状态 | abs 页 **`200`**（`citation_title` / `citation_date` / `citation_author` 逐字）+ OpenAlex **`200`**（1,161 / `conference-paper` / venue ACL，查询日 2026-12-03）+ PDF 首页 **`200`**（989,314 B <5MB，`%PDF-` 头 + `pdftotext` 可解析，首页明文 Cohere 与 8 位作者）。条目级查重：`2402.14740`、标题 `Back to Basics` 在 `PAPERS.md` **0 命中**。 |
+
+## 574. Grounded Language-Image Pre-training
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Grounded Language-Image Pre-training |
+| 作者（前 3） | Liunian Harold Li · Pengchuan Zhang · Haotian Zhang（共 **12** 位，末位 Jianfeng Gao；机构 = **UCLA / Microsoft Research / University of Washington** 等，见 PDF 首页） |
+| 年份 | **2021**（abs `citation_date` = 2021/12/07；v2 2022-06-17） |
+| 会议 / 期刊 | **CVPR 2022**（arXiv `comments` = `CVPR 2022`；OpenAlex `type=conference-paper` / venue CVPR；DOI `10.1109/cvpr52688.2022.01069`） |
+| 被引数 | **2,589**（OpenAlex `10.1109/cvpr52688.2022.01069`，查询日 **2026-12-03**） |
+| arXiv / DOI | <https://arxiv.org/abs/2112.03857> ｜ `10.1109/cvpr52688.2022.01069`（arXiv DOI `10.48550/arXiv.2112.03857`） |
+| 一句话贡献 | **GLIP** 把**目标检测与短语定位统一**为一个预训练目标，从而同时利用检测标注与图文对（自训练生成 grounding box）：在 **27M** grounding 数据（3M 人工 + 24M 网页图文）上预训练，零样本 COCO **49.8 AP** / LVIS **26.9 AP**，微调 COCO val **60.8 AP**，并展示强零样本/少样本迁移（摘要口径）。 |
+| 与我们工作的关系 | **vision（主 · 语言-视觉 grounding）**：<b>动作</b>：波形/版图/眼图的理解可借鉴「区域-短语对齐」预训练，而非只做整图分类；<b>判据</b>：零样本定位 AP、区域-文本对齐一致性。<br>**harness（次 · 细粒度判分）**：<b>动作</b>：把「看图答题」拆成区域命中与文本对齐两项，防整图蒙对。<br>**designflow（次 · 感知题设计）**：<b>动作</b>：出题要求指出图中具体区域 / 边沿，而非只给整图结论。 |
+| 首次收录 | **2026-12-03**（r327 · 03:0x） |
+| 核验状态 | abs 页 **`200`**（`citation_title` / `citation_date` / `citation_author` 逐字）+ OpenAlex **`200`**（2,589 / `conference-paper` / venue CVPR，查询日 2026-12-03）+ PDF 首页 **`200`**（9,170,881 B **>5MB，仅存 `/tmp`、不入 git**，`%PDF-` 头 + `pdftotext` 可解析，首页明文 UCLA/MSR/UW 与 12 位作者）。条目级查重：`2112.03857`、标题 `Grounded Language-Image Pre-training` 在 `PAPERS.md` **0 命中**。 |
+
+## 575. Consistency Models
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Consistency Models |
+| 作者（前 3） | Yang Song · Prafulla Dhariwal · Mark Chen（共 **4** 位，末位 Ilya Sutskever；机构 = **OpenAI**，见 PDF 首页） |
+| 年份 | **2023**（abs `citation_date` = 2023/03/02） |
+| 会议 / 期刊 | **ICML 2023**（arXiv `comments` = `ICML 2023`；OpenAlex `type=conference-paper` / venue ICML） |
+| 被引数 | **1,147**（OpenAlex `10.48550/arxiv.2303.01469`，查询日 **2026-12-03**） |
+| arXiv / DOI | <https://arxiv.org/abs/2303.01469> ｜ `10.48550/arXiv.2303.01469` |
+| 一句话贡献 | 提出 **一致性模型（consistency models）**：学习把噪声**直接映射到数据**，天然支持**一步生成**，也支持多步在算力与质量间折中；可从预训练扩散模型**蒸馏**，也可**独立训练**；一步生成 CIFAR-10 **FID 3.55** / ImageNet 64×64 **6.20**，并支持零样本修补 / 上色 / 超分（摘要口径）。 |
+| 与我们工作的关系 | **vision / 视频（主 · 快速生成）**：<b>动作</b>：视频线做 I2V / 帧生成时，把「一步/少步一致性采样」列为降延迟候选，而非只做多步扩散；<b>判据</b>：一步 FID / 主观质量 vs 采样步数与延迟。<br>**pretrain（次 · 蒸馏范式）**：<b>动作</b>：作为「教师→学生一步模型」的通用蒸馏参考。<br>**designflow（无直接关系，显式写无）**。 |
+| 首次收录 | **2026-12-03**（r327 · 03:0x） |
+| 核验状态 | abs 页 **`200`**（`citation_title` / `citation_date` / `citation_author` 逐字）+ OpenAlex **`200`**（1,147 / `conference-paper` / venue ICML，查询日 2026-12-03）+ PDF 首页 **`200`**（31,529,980 B **>5MB，仅存 `/tmp`、不入 git**，`%PDF-` 头 + `pdftotext` 可解析，首页明文 OpenAI 与 4 位作者）。条目级查重：`2303.01469`、标题 `Consistency Models` 在 `PAPERS.md` **0 命中**。 |

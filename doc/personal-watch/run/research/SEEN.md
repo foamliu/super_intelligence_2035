@@ -5767,3 +5767,5 @@
 | 2026-12-03 | 2612.02061 | Generative Curation Yields Bigger and Better Data for Pretraining LLMs | cs.CL | 收录 |
 | 2026-12-03 | 2612.02448 | Sequence-Level Score Centering Stabilizes Off-Policy LLM Reinforcement Learning | cs.LG | 收录 |
 | 2026-12-03 | 2612.02442 | Freehand: The Bitter Lesson Comes to Agent Harnesses | cs.AI | 收录 |
+| 2026-12-03 | 2612.02456 | Knowing Where Is Not Enough: Evaluating Multimodal Evidence Acquisition in Search Agents | cs.AI | 收录 |
+| 2026-12-03 | 2612.02421 | Green CI, Swallowed Errors: LLM Agents Clear Warnings but Keep the Bug | cs.SE | 收录 |

@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-03 03:0x · r327）**：作者 **541** 人（编号最大 **541**）· X 已核验 **202**（本轮 **+0**：Arash Ahmadian / Xiaobo Chen / Qifeng Chen 均未在可访问页读到强绑定本人 X 外链 ⇒ 记「未找到 X」，不猜）· 已发信 **242**（台账 #1–#242，本轮 **+3**：#240 Arash Ahmadian 英文〔RLOO `2402.14740`，B 轨 #573，一作〕· #241 Xiaobo Chen 中文〔Green CI `2612.02421`，A 轨，一作〕· #242 Qifeng Chen 中文〔InSite-Bench `2612.02456`，A 轨，末位/通讯〕；今日 **5/12**）· 实质回信 **9 封 / 8 位作者**（≈3.77%；IMAP 只读再核 INBOX **80**，与 r326 持平；`SINCE 03-Dec-2026` = **0** ⇒ **0 新实质回信、0 新退信**；退信 **13**；送达 9/226 ≈3.98%；累计 实质9+自动1+退信13+无应答32+未到期187=242 ✔）· 本轮新增 3 人（Arash Ahmadian / Xiaobo Chen / Qifeng Chen）
 > **当前计数（2026-12-02 18:4x · r324）**：作者 **532** 人（编号最大 **532**）· X 已核验 **202**（本轮 **+1**：`@jw2yang4ai` 由 Jianwei Yang 本人主页 <https://jwyang.github.io/> `200` 外链 `twitter.com/jw2yang4ai` + 代理抓 `x.com/jw2yang4ai` `200`，`og:title`=`Jianwei Yang (@jw2yang4ai) / X`、bio 含 `SEEM, SoM, DeepStack … Magma` ⇒ 双源；Hung Le / Ziyang Luo 未找到可信本人 X，不猜）· 已发信 **237**（台账 #1–#237，本窗 **+0**：今日 **12/12** 已达硬上限 ⇒ 只备 1 份草稿 `drafts/2306.08568.md`（Ziyang Luo，中文），不下发）· 实质回信 **9 封 / 8 位作者**（≈3.80%；IMAP 只读再核 INBOX **81**，较 r323 的 80 **+1** = `Mail Delivery Subsystem` DSN〔#237 `harrisonlee@google.com` Address not found，2026-12-02 00:57 PST〕；无新实质回信；退信 **12→13**；送达 9/224 ≈4.02%；累计 实质9+自动1+退信13+无应答32+未到期182=237 ✔）· 本轮新增 3 人（Hung Le / Jianwei Yang / Ziyang Luo）
 > **当前计数（前一 · 2026-12-02 16:5x · r323）**：作者 **529** 人（编号最大 **529**）· X 已核验 **201**（本轮 **+2**：`@brian_ichter` / `@OfirPress` 由 `x.com` 只读 `<title>` 姓名精确匹配〔单源〕；Harrison Lee 多个同名账号无法与 RLAIF 作者强绑定 ⇒ 不采用、不计入）· 已发信 **237**（台账 #1–#237；本窗 **+1**：#237 Harrison Lee 英文〔RLAIF `2309.00267`，B 轨 #561，一作〕；今日 **12/12**，达每日硬上限）· 实质回信 **9 封 / 8 位作者**（≈3.80%；IMAP 只读再核 INBOX **80**，较 r322 的 78 **+2** = `Mail Delivery Subsystem` DSN（#236 `lcchen@google.com` Address not found，2026-12-01 17:06 PST）+ 腾讯云备案通知；无新实质回信；退信 **11→12**；送达 9/225 ≈4.00%；累计 实质9+自动1+退信12+无应答32+未到期183=237 ✔）· 本轮新增 3 人（Harrison Lee / Brian Ichter / Ofir Press）
 > **当前计数（前一 · 2026-12-02 09:0x · r322）**：作者 **526** 人（编号最大 **526**）· X 已核验 **199**（本轮 **+2**：`@percyliang` / `@sinongwang` 由 `x.com` 只读 `<title>` 姓名精确匹配〔单源〕；`@Lcchen2` 显示名缩写待核、不计入）· 本轮新增 3 人（Percy Liang / Sinong Wang / Liang-Chieh Chen）
@@ -7495,3 +7496,42 @@
 | 状态 | 待跟踪（已建档，未发信） |
 | 备注 | 语言=**中文**。HallusionBench（同图对照组分离语言幻觉 vs 视觉错觉）对 **vision**（波形真读图 vs 语言先验）/ **harness**（配对一致性判分）/ **designflow**（感知题设计）相关。 |
 
+
+### 539. Arash Ahmadian
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Arash Ahmadian（`语言=英文(判据=姓名族属非中/日/韩 + 机构 Cohere 加拿大/英国)`） |
+| 机构 | **Cohere / Cohere For AI**（RLOO 一作；PDF 首页明文） |
+| 代表论文 | Back to Basics: Revisiting REINFORCE-Style Optimization for Learning from Human Feedback in LLMs（arXiv `2402.14740`，B 轨 **#573**，**一作**，ACL 2024；共 8 位，末位 Sara Hooker） |
+| 邮箱 | **A 级** `arash@cohere.com`（arXiv `2402.14740` PDF 首页明文 `{arash,olivier,ahmet,sarahooker}@cohere.com`；2026-12-03 复核 PDF `200` / 989,314 B / `%PDF-` / `pdftotext`） |
+| 主页 | 未找到可信公开主页（本轮未定位到与作者强绑定主页） |
+| X 账号 | **未找到可信 X**（本轮未定位到强绑定账号 ⇒ 不猜） |
+| 状态 | **已发信**（#240，英文正文 166 词，`SENT OK 2026-12-03 03:19:44`；待回信） |
+| 备注 | 语言=**英文**。RLOO（REINFORCE-style 留一基线、k 样本方差、超 PPO/DPO/RAFT）对 **posttrain**（RL 目标与成本）/ **harness**（算力口径）/ **zhulong**（优化器消融轴）相关。 |
+
+### 540. Xiaobo Chen
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xiaobo Chen（`语言=中文(判据=拼音姓名「Xiaobo Chen」可还原中文名 + 华裔族属；机构 UMass Amherst 仅辅)`） |
+| 机构 | **University of Massachusetts Amherst**（Green CI 一作；PDF 首页明文） |
+| 代表论文 | Green CI, Swallowed Errors: LLM Agents Clear Warnings but Keep the Bug（arXiv `2612.02421`，A 轨·agent harness，**一作**；共 3 位，末位 Sihong He / UT Arlington） |
+| 邮箱 | **A 级** `xchen@umass.edu`（arXiv `2612.02421` PDF 首页明文 `Correspondence to: Xiaobo Chen, xchen@umass.edu`；2026-12-03 复核 PDF `200` / 818,109 B / `%PDF-` / `pdftotext`） |
+| 主页 | 未找到可信公开主页（论文代码仓 `github.com/xiaobo-coder/green-ci-swallowed-errors`，本机直连 `000`，未据此断言） |
+| X 账号 | **未找到可信 X**（本轮未定位到强绑定账号 ⇒ 不猜） |
+| 状态 | **已发信**（#241，中文正文 215 字，`SENT OK 2026-12-03 03:19:46`；待回信） |
+| 备注 | 语言=**中文**。Green CI（CI 变绿但异常仍被吞、docstring 契约见证、review turn）对 **harness**（判分可验证性）/ **posttrain**（弱模型成本收益）/ **designflow**（遗留代码契约）相关。 |
+
+### 541. Qifeng Chen
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Qifeng Chen（`语言=中文(判据=拼音姓名「Qifeng Chen」可还原中文名 + 华裔族属；机构 HKUST)`） |
+| 机构 | **The Hong Kong University of Science and Technology (HKUST)**（InSite-Bench 末位/通讯；PDF 首页明文） |
+| 代表论文 | Knowing Where Is Not Enough: Evaluating Multimodal Evidence Acquisition in Search Agents（arXiv `2612.02456`，A 轨·agent harness/vision，**末位/通讯**；共 8 位，一作 John Lau） |
+| 邮箱 | **A 级** `cqf@ust.hk`（arXiv `2612.02456` PDF 全文明文 `cqf@ust.hk`；2026-12-03 复核 PDF `200` / 2,173,904 B / `%PDF-` / `pdftotext`） |
+| 主页 | <https://cqf.io/>（2026-12-03 实测 `200`；页面无本人 X 外链） |
+| X 账号 | **未找到可信 X**（主页无 X 外链、未定位强绑定账号 ⇒ 不猜） |
+| 状态 | **已发信**（#242，中文正文 187 字，`SENT OK 2026-12-03 03:19:49`；待回信） |
+| 备注 | 语言=**中文**。InSite-Bench（802 任务 / 145 站点；到达资源≠取得证据；observation coverage）对 **vision**（看图取证据）/ **harness**（覆盖度量）/ **designflow**（GUI/EDA 工具迁移）相关。 |
