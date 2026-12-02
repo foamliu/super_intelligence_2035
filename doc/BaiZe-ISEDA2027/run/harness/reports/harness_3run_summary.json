@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-02 04:53",
+  "generated": "2026-12-02 09:22",
   "round": "R3150",
   "denominator": 500,
   "harnesses": {
@@ -82,9 +82,9 @@
         },
         "run2": {
           "eval": true,
-          "resolved": 197,
-          "n": 459,
-          "pass_pct": 39.4,
+          "resolved": 216,
+          "n": 497,
+          "pass_pct": 43.2,
           "total_tokens": 899054766,
           "input_tokens": 880392455,
           "output_tokens": 18662311,
@@ -103,21 +103,21 @@
           "pred_files": 498
         }
       },
-      "mean_pass_pct": 41.93,
-      "std_pass_pct": 2.34,
+      "mean_pass_pct": 43.2,
+      "std_pass_pct": 0.8,
       "n_runs_for_std": 3,
       "mcnemar": {
         "run1_vs_run2": {
-          "b": 72,
-          "c": 49,
-          "n_discordant": 121,
-          "p": 0.0451
+          "b": 58,
+          "c": 54,
+          "n_discordant": 112,
+          "p": 0.777
         },
         "run2_vs_run3": {
-          "b": 53,
-          "c": 68,
-          "n_discordant": 121,
-          "p": 0.2029
+          "b": 56,
+          "c": 52,
+          "n_discordant": 108,
+          "p": 0.773
         },
         "run1_vs_run3": {
           "b": 67,
@@ -206,9 +206,9 @@
         },
         "run2": {
           "eval": true,
-          "resolved": 314,
-          "n": 488,
-          "pass_pct": 62.8,
+          "resolved": 322,
+          "n": 497,
+          "pass_pct": 64.4,
           "total_tokens": 896524667,
           "input_tokens": 877831986,
           "output_tokens": 18692681,
@@ -227,21 +227,21 @@
           "pred_files": 493
         }
       },
-      "mean_pass_pct": 64.27,
-      "std_pass_pct": 1.75,
+      "mean_pass_pct": 64.8,
+      "std_pass_pct": 1.25,
       "n_runs_for_std": 3,
       "mcnemar": {
         "run1_vs_run2": {
-          "b": 41,
-          "c": 24,
-          "n_discordant": 65,
-          "p": 0.0464
+          "b": 34,
+          "c": 25,
+          "n_discordant": 59,
+          "p": 0.2976
         },
         "run2_vs_run3": {
-          "b": 26,
-          "c": 31,
-          "n_discordant": 57,
-          "p": 0.5966
+          "b": 27,
+          "c": 24,
+          "n_discordant": 51,
+          "p": 0.7798
         },
         "run1_vs_run3": {
           "b": 38,
@@ -330,9 +330,9 @@
         },
         "run2": {
           "eval": true,
-          "resolved": 289,
-          "n": 483,
-          "pass_pct": 57.8,
+          "resolved": 299,
+          "n": 496,
+          "pass_pct": 59.8,
           "total_tokens": 970834771,
           "input_tokens": 950947846,
           "output_tokens": 19886925,
@@ -351,21 +351,21 @@
           "pred_files": 499
         }
       },
-      "mean_pass_pct": 59.27,
-      "std_pass_pct": 1.27,
+      "mean_pass_pct": 59.93,
+      "std_pass_pct": 0.12,
       "n_runs_for_std": 3,
       "mcnemar": {
         "run1_vs_run2": {
-          "b": 40,
-          "c": 29,
-          "n_discordant": 69,
-          "p": 0.2284
+          "b": 32,
+          "c": 31,
+          "n_discordant": 63,
+          "p": 1.0
         },
         "run2_vs_run3": {
-          "b": 31,
-          "c": 42,
-          "n_discordant": 73,
-          "p": 0.2416
+          "b": 32,
+          "c": 33,
+          "n_discordant": 65,
+          "p": 1.0
         },
         "run1_vs_run3": {
           "b": 34,
@@ -454,9 +454,9 @@
         },
         "run2": {
           "eval": true,
-          "resolved": 309,
-          "n": 489,
-          "pass_pct": 61.8,
+          "resolved": 319,
+          "n": 497,
+          "pass_pct": 63.800000000000004,
           "total_tokens": 972060022,
           "input_tokens": 951987675,
           "output_tokens": 20072347,
@@ -475,21 +475,21 @@
           "pred_files": 499
         }
       },
-      "mean_pass_pct": 64.0,
-      "std_pass_pct": 1.91,
+      "mean_pass_pct": 64.67,
+      "std_pass_pct": 0.76,
       "n_runs_for_std": 3,
       "mcnemar": {
         "run1_vs_run2": {
-          "b": 41,
-          "c": 25,
-          "n_discordant": 66,
-          "p": 0.064
+          "b": 32,
+          "c": 26,
+          "n_discordant": 58,
+          "p": 0.5118
         },
         "run2_vs_run3": {
           "b": 27,
-          "c": 44,
-          "n_discordant": 71,
-          "p": 0.0568
+          "c": 34,
+          "n_discordant": 61,
+          "p": 0.4426
         },
         "run1_vs_run3": {
           "b": 33,
