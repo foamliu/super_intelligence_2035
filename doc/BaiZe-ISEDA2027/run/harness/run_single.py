@@ -134,12 +134,11 @@ def run_zhulong(instance, workdir, timeout):
     _bun = shutil.which("bun") or os.path.expanduser("~/.bun/bin/bun")
     ZHULONG_BIN = [_bun, "run", "/nas_train/app.e0031982/harness/eda_platform/apps/cli/src/index.ts"]
     def run_zhulong_impl(self, instance, workdir, timeout=3600):
-        thinking_level = os.environ.get("ZHULONG_THINKING", "none")
         cmd = ZHULONG_BIN + ["-c", str(workdir), "--data-dir", data_dir,
                "-P", "openai-compatible", "-m", UNIFIED_MODEL, "-k", DUMMY_KEY,
                "--auto-approve", "true",
                "--compaction", "basic",
-               "--thinking", thinking_level,
+               "--thinking", "none",
                "--json", instance["problem_statement"]]
         r = _run(cmd, workdir, timeout, env={
             "OPENAI_API_KEY": DUMMY_KEY,

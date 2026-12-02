@@ -2,25 +2,25 @@
 
 WAITING: 0
 
-> 🔧 **心跳 · 2026-12-02 (R1374) — iter≈394,000/700k(56.3%) · ✅ ckpt=iter_394000 · GPU 8/8 @100% ✅ · **🟡 step avg10=7.51s@12:48 · non-spike baseline=7.35s ✅ BELOW GATE** · **🟢 OMI RUNNING** (PID 3571014 state=R nice=19 ionice=3, .bin=22.8GB@13:24, log=12.2M docs/4.43B tok) · **🟢 vmstat si/so=0** ✅ · D1 分词 5/8 done + OMI running · ✅ALL 6 watchers alive · ✅S2 方案E 44,000+步0 OOM · **🟢 .29 MemAvail=1,004G** · .12 MemAvail=**956G** · si/so=0 · /nas_train 88% / /nas_user 67%
+> 🔧 **心跳 · 2026-12-02 (R1375) — iter≈394,060/700k(56.3%) · ✅ ckpt=iter_394000 · GPU 8/8 @96-100% ✅ · **🔴 step avg10=7.94s@13:33 · non-spike baseline=7.35s ✅ BELOW GATE** · **🟡 OMI SIGSTOP'd** (PID 3571014 state=T, watcher auto-stop at 13:33:51, avg10=7943ms > 7900ms STOP gate) · **🟢 vmstat si/so=0** ✅ · D1 分词 5/8 done + OMI paused · ✅ALL 6 watchers alive · ✅S2 方案E 44,060+步0 OOM · **🟢 .29 MemAvail=1,009G** · .12 MemAvail=**961G** · si/so=0 · /nas_train 88% / /nas_user 67%
 >
-> **本轮巡检结果（SSH+local 实测 13:25 CST）**：
-> 1. **S2 训练**：iter≈**394,000** / 700k (56.3%) · ckpt=iter_394000 · 0 OOM/0 NaN/0 skip · **44,000+ steps since 350k restart**（loss~1.50）· GPU 8/8 @100% · lr=1.0e-3
->    - **S2 OOM 方案E完全验证**：44,000+ 步 0 OOM ✅ · 390k eval DONE harness_avg=60.62% · eval_next=400k(ETA~02:00 Dec3)
-> 2. **step time**：avg10=**7510ms**@12:48(pretrain#3936) · non-spike baseline=**7346ms** BELOW GATE ✅ · harness SWE-bench matplotlib I/O spikes causing 4/10 outliers · improving (-28ms from #3935) · watcher gates 7700/7900ms not triggered
-> 3. **OMI 分词**（PID 3571014, etime=23h24m, resumed 12:53 Dec2, nice=19, ionice=3）：
->    - .bin=**22.8GB**@13:24 (5.70B tokens) · log=12.2M docs / 4.43B tokens / 27,810s processing · rate ~2.1MB/s (growing, confirmed 5s delta)
+> **本轮巡检结果（SSH+local 实测 13:34 CST）**：
+> 1. **S2 训练**：iter≈**394,060** / 700k (56.3%) · ckpt=iter_394000(13:22) · 0 OOM/0 NaN/0 skip · **44,060+ steps since 350k restart**（loss~1.47-1.51）· GPU 8/8 @96-100% · lr=1.0e-3
+>    - **S2 OOM 方案E完全验证**：44,060+ 步 0 OOM ✅ · 390k eval DONE harness_avg=60.62% · eval_next=400k(ETA~02:00 Dec3)
+> 2. **step time**：avg10=**7943ms**@13:33 ⚠️ **ABOVE 7900ms STOP GATE** → watcher SIGSTOP'd OMI at 13:33:51 · non-spike baseline=**7346ms** BELOW GATE ✅ · root cause=harness SWE-bench matplotlib I/O contention (4 containers on .29) · latest 5 steps: 7810/8744/8015/7524/7932ms · watcher will SIGCONT OMI when avg10 <7700ms for 2 readings
+> 3. **OMI 分词**（PID 3571014, etime=23h34m, **state=T SIGSTOP'd** since 13:33:51, nice=19, ionice=3）：
+>    - .bin=**23GB**@13:33 (5.75B tokens) · log=12.2M docs / 4.43B tokens / 27,810s processing · rate ~2.1MB/s before stop
 >    - input 106 parquet files, 11GB · OpenMathInstruct-2 total ~14M docs → ~87% done
->    - ETA: **~14:00-14:30 Dec2**
-> 4. **内存**：.12 AnonPages=876G MemAvail=956G Cached=621G SwapFree=7.1G si/so=0 ✅ · .29 AnonPages=870G MemAvail=1004G SwapFree=0(residual) si/so=0 ✅
-> 5. **D1 分词**：⏳ **5/8 done + OMI RUNNING** · done: MetaMathQA(89M tok)✅/AgentInstruct(2.2M)✅/Magicoder(40M)✅/NuminaMath-CoT(415M)✅/CodeContests(14.4M)✅ · running: OpenMathInstruct-2(ETA~14:00-14:30) · pending: AgentTrove(27GB,~3-4h)+OpenCodeReasoning(52GB,~7h) auto-start via d1_autostart_watcher
-> 6. **Watchers** ✅ ALL alive：s2_mem(.12,~3.7d PID 2529386) / omi_step(.12,~29m PID 121375, gates 7700/7900) / d1_autostart(.12,~29m PID 121377, gate 7700) / done_markers(.12,~9.7h×3 PID 3128485/88/93)
+>    - ETA: **paused** — will resume when S2 step avg10 <7700ms (harness containers finish) · remaining ~1.8M docs (~68min processing once resumed)
+> 4. **内存**：.12 AnonPages=876G MemAvail=961G Cached=651G SwapFree=7.1G si/so=0 ✅ · .29 AnonPages=871G MemAvail=1009G SwapFree=8KB(residual) si/so=0 ✅
+> 5. **D1 分词**：⏳ **5/8 done + OMI PAUSED (SIGSTOP'd)** · done: MetaMathQA(89M tok)✅/AgentInstruct(2.2M)✅/Magicoder(40M)✅/NuminaMath-CoT(415M)✅/CodeContests(14.4M)✅ · paused: OpenMathInstruct-2(watcher SIGSTOP, auto-resume when step<7700ms) · pending: AgentTrove(27GB,~3-4h)+OpenCodeReasoning(52GB,~7h) auto-start deferred while step >7700ms gate
+> 6. **Watchers** ✅ ALL alive：s2_mem(.12,~3.7d PID 2529386) / omi_step(.12,~37m PID 121375, gates 7700/7900, **SIGSTOP triggered**) / d1_autostart(.12,~37m PID 121377, gate 7700, deferred) / done_markers(.12,~9.8h×3 PID 3128485/88/93)
 > 7. **D2**：✅ longdoc 5源138GB + synth retrieval 560MB on disk · packing patch 待 user 拍板
 > 8. **磁盘**：/nas_train 88%(26T) / /nas_user 67%(38T) / /nas_env 84%(1.7T)
 >
-> **本轮动作**：① git pull — Already up to date（无新指令）② local .12 巡检：OMI PID 3571014 state=R nice=19 ✅ .bin=22.8GB growing ~2.1MB/s ✅ · AnonPages=876G si/so=0 ✅ · vmstat si/so=0 ✅ · all 6 watchers alive ✅ ③ SSH .29 巡检：AnonPages=870G MemAvail=1004G si/so=0 ✅ · GPU 8/8 @100% ✅ · ckpt=iter_394000 ④ 读 pretrain MEMORY #3936(12:48)：iter=393,720 step avg10=7510ms non-spike=7346ms below gate ⑤ 确认 D1 5/8 .done markers + token counts
+> **本轮动作**：① git pull — Already up to date（无新指令）② local .12 巡检：AnonPages=876G MemAvail=961G si/so=0 ✅ · vmstat si/so=0 ✅ · all 6 watchers alive ✅ ③ SSH .29 巡检：AnonPages=871G MemAvail=1009G si/so=0 ✅ · GPU 8/8 @96-100% ✅ · ckpt=iter_394000 · latest step=7932ms ④ 发现 omi_step_watcher 在 13:33:51 触发 SIGSTOP（avg10=7943ms > 7900ms gate）→ OMI state=T confirmed ✅ · root cause = harness SWE-bench matplotlib I/O contention（非 OMI 自身）⑤ 读 pretrain MEMORY #3936(12:48)：iter=393,720 non-spike baseline=7346ms below gate · 4 matplotlib containers on .29 ⑥ 确认 D1 5/8 done markers
 >
-> **下一步**：① OMI ETA ~14:00-14:30 → .done marker 触发 ② autostart_watcher 自动启动 AgentTrove(27GB,~3-4h)→OpenCodeReasoning(52GB,~7h) ③ D1 全 8 源分词完→pre-blend→blend TSV 定稿 ④ D2 packing 补丁待 user 拍板 ⑤ DECAY_D1D2_PLAN.md 35.5KB 下次归档 ⑥ 监控：若 OMI 导致 avg10 >7900ms watcher 自动 SIGSTOP
+> **下一步**：① OMI 被 SIGSTOP → watcher 将在 avg10 <7700ms 持续 2 次读取后自动 SIGCONT（需 harness 容器完成）② OMI resume 后继续分词至 .done → autostart_watcher 自动启动 OpenCodeReasoning→AgentTrove ③ D1 全 8 源分词完→pre-blend→blend TSV 定稿 ④ D2 packing 补丁待 user 拍板 ⑤ DECAY_D1D2_PLAN.md 下次归档 ⑥ 监控：watcher 自动管理 OMI start/stop，无需人工干预
 
 > 📋 **2026-11-30 用户令 · data 负责 Decay D1+D2 计划书后续维护与实施**
 >
