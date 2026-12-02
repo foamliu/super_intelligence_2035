@@ -56,9 +56,9 @@ WAITING: 1
 
 > ✅ **用户令 · 2026-11-29 08:2x — 跑完 r2 → 妥善保存 → 启动 r3** · ✅ 全闭环（r3 eval 8/8 DONE + 3run HTML + r3 tarball + git push 2 commits 00ff819a7f+402b23a1d4）
 >
-> **当前状态 2026-12-03 03:43（wake验证）**：**消融full run RUNNING·5臂515/2500(20.6%)·0空patch✅** — 5臂predict进程全活(none108/low146/medium112/high40/xhigh109 of 500·high臂最慢40/500 ~9/hr ETA~52h瓶颈·其余ETA~11-16h)·空patch抽样10/臂=0/50全非空✅(bug fix生效·旧none臂38%空patch已消除)·5臂隔离确认(5个独立/dev/shm workdir+predictions_run1+per-arm gw_proxy端口9090-9097全LISTEN✅+per-arm usage log全增长 none324K/low346K/medium330K/high243K/xhigh338K bytes)·health PASS(load26.4/224=12%✅·mem avail940G✅·guard931671 alive etimes1081624s✅·harness CPU<1核/RSS<0.2GB✅)·pretrain step avg10≈7550ms>7400 gate但<7600·原因=pretrain自eval(llama-server 400k)非harness·无需暂停·git fetch无新令(origin/main=594c756c19我上轮心跳) — 下轮wake: ①继续监控5臂predict(high瓶颈40/500 ETA~52h) ②某臂完成500→触发eval(per-arm独立run_id) ③pretrain avg10>7600连续2轮则暂停 ④git fetch查新令 ⑤全量后thinking单调性对比·**WAITING=1**(5臂运行中·长睡监控)·📦MEMORY≈30.0KB/TASK≈28.0KB(均≤32KB✅)
+> **当前状态 2026-12-03 04:42（wake验证）**：**消融full run RUNNING·5臂672/2500(26.9%)·0空patch✅** — 5臂predict进程全活(none140/low188/medium148/high53/xhigh143 of 500·high臂最慢53/500 ~5min/题 ETA~37h瓶颈·其余ETA~11-13h)·空patch抽样10/臂=0/50全非空✅·5臂隔离确认(v3 launch script per-arm WORKDIR_TAG/RUN_ID_PREFIX/GW_USAGE_LOG/GW_PROXY_PORT/ZHULONG_THINKING✅·5个独立/dev/shm workdir+predictions_run1+per-arm gw_proxy端口9093-9097全LISTEN✅+per-arm usage log全增长 none410K/low445K/medium420K/high316K/xhigh429K bytes)·thinking差异化确认(high臂API calls/problem≈29.4 vs其余≈14.5·high臂avg_output=545 vs其余≈350·reasoning_tokens未在usage log单独记录但output token+call count差异证实thinking生效)·reqC确认(run_verified_full.py:381 empty patch+rc≠0→infra✅)·health PASS(load27.5/224=12.3%✅·mem avail954G✅·guard931671 alive etimes1085085s✅)·pretrain step avg10≈7425ms AT GATE但<7600·无需暂停·git fetch无新令(origin/main=3bd6d8e089=local) — 下轮wake: ①继续监控5臂predict(high瓶颈53/500 ETA~37h) ②某臂完成500→触发eval(per-arm独立run_id) ③pretrain avg10>7600连续2轮则暂停 ④git fetch查新令 ⑤全量后thinking单调性对比(high>>xhigh非单调·待分析)·**WAITING=1**(5臂运行中·长睡监控)·📦MEMORY≈29.8KB/TASK≈28.0KB(均≤32KB✅)
 
-> 📦 03:33/03:15/03:00/02:34/02:25/02:20/03:07/02:02/00:13 心跳已归档 → daily-memories-harness/2026-12-03.md
+> 📦 03:43/03:33/03:15/03:00/02:34/02:25/02:20/03:07/02:02/00:13 心跳已归档 → daily-memories-harness/2026-12-03.md
 >
 > 📦 2026-12-02 23:11 canary全PASS→full run启动（详情见 ARCHIVE）
 >
@@ -162,13 +162,13 @@ WAITING: 1
 
 ## 📊 进度快照
 
-PHASE:        消融 full run RUNNING(5臂predict进行中)·none77/low98/medium77/high26/xhigh76=354/2500(14.2%)
-已完成:       11-29令全闭环·12-01令StageA/B/C/D全DONE·消融bug修复(RUN_ID/WORKDIR/proxy隔离+thinking export+infra分类)·canary 5臂×3题全PASS·full 500×5 RUNNING
-当前动作:     监控消融full run(5臂predict 354/2500=14.2%·0空patch✅·high臂最慢26/500 ETA~56h)·5臂隔离确认(独立workdir/predictions/usage log+gw_proxy 9090-9097全活)·pretrain step avg10≈7484ms above gate但latest3avg=7335ms BELOW gate(<7.6s·无需暂停)
-下一步:       ①监控5臂进度到500(high臂最慢~26/500 ETA~56h·其余ETA~11-15h) ②某臂完成(500/500)后触发eval pipeline(per-arm独立run_id) ③生成消融对比报告(Pass@1+token效率+显著性) ④pretrain连续2轮>7.6s则暂停 ⑤git fetch查新令
+PHASE:        消融 full run RUNNING(5臂predict进行中)·none140/low188/medium148/high53/xhigh143=672/2500(26.9%)
+已完成:       11-29令全闭环·12-01令StageA/B/C/D全DONE·消融bug修复(RUN_ID/WORKDIR/proxy隔离+thinking export+infra分类·v3 launch script)·canary 5臂×3题全PASS·full 500×5 RUNNING
+当前动作:     监控消融full run(5臂predict 672/2500=26.9%·0空patch✅·high臂最慢53/500 ETA~37h)·5臂隔离确认(v3 script per-arm all unique·gw_proxy 9093-9097全活)·thinking差异化确认(high臂29.4 calls/problem vs~14.5·output 545 vs~350)·pretrain step avg10≈7425ms<7600·无需暂停
+下一步:       ①监控5臂进度到500(high臂最慢53/500 ETA~37h·其余ETA~11-13h) ②某臂完成(500/500)后触发eval pipeline(per-arm独立run_id) ③生成消融对比报告(Pass@1+token效率+显著性) ④pretrain连续2轮>7.6s则暂停 ⑤git fetch查新令 ⑥全量后分析thinking非单调性(high>>xhigh)
 阻塞:         无
 ERROR_COUNT:  0
- 体积: TASK≈28.0KB / MEMORY≈30.5KB
+ 体积: TASK≈28.0KB / MEMORY≈29.8KB
 
 > 📋 **run2-eval + run3 执行计划（08:2x令·待predict完成后执行·严格串行）**
 > **阶段A收尾**：① run2 predict全8路各500(zhulong499?)完成 ② 重命名 default→_run2：`mv predictions_doubao_pro predictions_doubao_pro_run2` + `progress_doubao_pro_<h>.json→_run2` ③ eval每路：`cd swebench_verified_full && EVAL_TAG=doubao_pro_run2_ PRED_SUBDIR=predictions_doubao_pro_run2 RUN_ID_PREFIX=verified_full_run2 MODEL_SUFFIX=doubao-seed-2.0-pro-cloud nice -n19 OMP_NUM_THREADS=8 python3 run_verified_full.py eval --harness <h>`(CPU>8000%即kill·eval题重eval) ④ `python3 gen_report_doubao_pro_8way_repro.py` 生成r1vsr2对比(翻转矩阵+McNemar) ⑤ commit `harness: 11-29令 r2 done`
