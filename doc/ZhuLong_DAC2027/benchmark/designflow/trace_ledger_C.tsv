@@ -11,7 +11,7 @@
 1786504317615_fkprl.messages.json	e0014566	hfeg0plg58	633	layout_virtuoso	parked		2026-10-31 05:44	RTEXT/RNODE 打齐同 LayoutVirtuoso-001 主题，避免重复
 1792563683776_pwep8.messages.json	jianhaiq	hfeg0plg88	517	skipper	case	EDA-Eval-DesignFlow-PgPlacementPlan-001	2026-11-17 07:57	
 1792679003281_z44lk.messages.json	xinqiaoz	hfeg0pkn004	610	physical_verify	parked		2026-10-31 12:18	near-dup of DummyDeck-001 (BORD NOT empty-derived-layer->fill collapse, same xinqiaoz PDK QA dummy-flow); pivoted to vaiob for user/topic diversity
-1789370647360_ukkn7.messages.json	e0031668	hfeg0plg91	1478	physical_verify	case	EDA-Eval-DesignFlow-ErcWesignReportGen-001	2026-12-01 02:29	
+1789370647360_ukkn7.messages.json	e0031668	hfeg0plg91	1478	physical_verify	case	EDA-Eval-DesignFlow-Verification-001	2026-12-02 15:24	
 1792488619552_mt7ua.messages.json	johnl	hfeg0pfn119	679	pg_layout	case	EDA-Eval-DesignFlow-PRBoundary-001	2026-11-02 12:32	
 1789561002781_mqop7.messages.json	ziyuny	hfeg0plg91	466	physical_verify	case	EDA-Eval-DesignFlow-LVSLogFilter-001	2026-11-02 13:04	
 1791611498731_wg5u2.messages.json	zjqiao	hfhds211	728	physical_verify	case	EDA-Eval-DesignFlow-LibCellList-001	2026-11-02 13:42	
@@ -1365,7 +1365,7 @@ qzgr0	xinqiaoz	10.129.2.11	642	physical_verify	case	EDA-Eval-DesignFlow-DrcRuleC
 1795400459450_dp66k	legendd	hfeg0pkn002	470	layout_aether	parked		2026-11-27 02:48	r1254 peek: legendd stdcell layout from schematic in Aether(aeGuiSdlGenAll/spacer/prBoundary/track). SAME techlib-dep family as ibmuc r788. reframe需ship techlib进SUT. parked
 1787743463896_sjzm0	junxu	hfeg0pjn200	2287	layout_aether	parked		2026-11-27 02:48	r1254 peek: junxu virtuoso-cli skill dev(API power-mapping/session/doc). skill-dev非design_flow deliverable. parked
 1787913075773_fbz0w	junxu	hfeg0pjn200	1200	layout_aether	parked		2026-11-27 02:48	r1254 peek-batch: junxu skill-dev family(sjzm0同族). parked w/o full peek(sjzm0已代表)
-1794964207896_jx42b	sierraw	hfeg0pkn001	654	pg_layout	parked		2026-11-27 02:48	r1254 peek: sierraw lpe_trend.py PEX DSPF trend+QA分析工具. scripting/B-domain borderline. parked
+1794964207896_jx42b	sierraw	hfeg0pkn001	654	pg_layout	case	EDA-Eval-DesignFlow-DspfRcTrendAnalyze-001	2026-12-02 15:24	r1254 peek: sierraw lpe_trend.py PEX DSPF trend+QA分析工具. scripting/B-domain borderline. parked
 1787880772534_qqw9t	junxu	hfeg0pjn200	639	layout_aether	parked		2026-11-27 02:48	r1254 peek-batch: junxu skill-dev family. parked w/o full peek
 1787723830259_xxuxq	junxu	hfeg0pjn200	498	layout_aether	parked		2026-11-27 02:48	r1254 peek-batch: junxu skill-dev family. parked w/o full peek
 1795401987055_os60p	yinyus	hfeg0pkn004	323	physical_verify	parked		2026-11-27 02:48	r1254 peek: yinyus hspice stimulus PWL生成. D-domain spice scripting. parked
