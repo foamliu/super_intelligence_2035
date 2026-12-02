@@ -1,0 +1,7 @@
+{
+  "baseline": {
+    "ref": "baseline",
+    "mcnemar_b": 0,
+    "mcnemar_c": 10,
+    "mcnemar_p": 0.001953,
+    "significant": 
