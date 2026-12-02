@@ -1980,7 +1980,7 @@ rsipm	yansonw	hfeg0plg54	162	spice_sim	parked		2026-12-02 21:47	r1696: MQAP2 MCP
 1789025987324_1hqrd.messages.json	wellesc	hfeg0pkn004	186	spice_sim	parked		2026-12-02 23:54	r1702 peek: AutoDebug V0p1 parasiticRC2 trace-other-side debug session. Same kernel as EDA-Eval-DesignFlow-AutoDebugTraceOtherSideProduce-001 (trace 962jh, r1683). Dup/sibling, no distinct produce kernel. Park.
 1795588370496_3bx2q.messages.json	joeyl	hfeg0plg53	64	spice_sim	parked		2026-12-02 23:54	r1702 peek: joeyl CML 3-stage active-inductor debug-Q&A ('第二级有源电感不起作用'). Analysis-only (read netlist+explain why), no portable produce deliverable, same CML/opamp family as 3123n/37j9u cases. Weak (analysis-only, no 有牙 deliverable). Park.
 1795596103457_3pg4u	thomas1w	hfeg0pjn100	106	eda_other	parked		2026-12-03 00:11	r1703 peek: /rundata/ddgoa/V0/simdir/verilog/thomaswu/libs_check script error analyze+fix+retest = verilog script debug-Q&A, off-B (verilog/libs not spice produce); hspice=5 minor kw
-1796037165690_36u9m	irene1li	hfeg0pkn002	363	spice_sim	claimed		2026-12-03 00:26	
+1796037165690_36u9m	irene1li	hfeg0pkn002	363	spice_sim	case	EDA-Eval-DesignFlow-FinesimIncSyntaxCheckProduce-001	2026-12-03 01:08	
 36u9m					case	EDA-Eval-DesignFlow-FinesimIncSyntaxCheckProduce-001	2026-12-03 00:41	
 1795692732941_im5xb.messages.json	zqzhan	hfeg0pkn005	609	spice_sim	parked		2026-12-03 00:54	off-B: virtuoso/pyAether/cellview dominant (schematic163 pyAether141 cellview31), hspice27 minor kw, NOT B-spice produce
 1796175031712_v28s9.messages.json	kaixuanx	hfeg0pkn003	794	spice_sim	parked		2026-12-03 00:54	off-B: schematic118/netlist34 dominant, hspice16 minor kw, schematic capture not B-spice produce
