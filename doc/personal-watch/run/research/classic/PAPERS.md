@@ -9503,3 +9503,48 @@
 | 与我们工作的关系 | **vision（主 · 稠密分割与边界细化）**：<b>动作</b>：把 DeepLabv3+ 作为「波形图 / 版图 / 晶圆图」细结构分割基线；<b>判据</b>：边界类指标（mIoU / Boundary IoU）与细线尺寸恢复率，对照标准 FCN / U-Net。<br>**designflow（次 · 分割式判分）**：<b>动作</b>：把「图上目标区域几何吻合」作为可判分项；<b>判据</b>：几何 IoU 阈值 + 误检/漏检分开报。<br>**data（次 · 标注口径）**：<b>动作</b>：对齐语义分割标注与后处理策略；<b>判据</b>：无后处理 vs 有后处理的差距显式记录。 |
 | 首次收录 | **2026-12-02**（r322 · 09:0x） |
 | 核验状态 | **arXiv API 本窗 `403`（Fastly/Varnish，infra，按铁律 2 记）**；改用 abs 页 **`200`**（43,536 B，`citation_title` / `citation_date` `2018/02/07` / 5 位作者与 `comments` 逐字）+ OpenAlex **`200`**（24,648 / 2018-10-06 / `conference-paper` / source LNCS / ECCV DOI，查询日 2026-12-02）+ PDF 首页 **`200`**（4,192,282 B <5MB，`%PDF-` 头 + `pdftotext` 可解析，首页明文 Google 与 `@google.com` 邮箱）。条目级查重：`1802.02611` 与标题 `DeepLabv3+` / `Encoder-Decoder with Atrous Separable Convolution` 在 `PAPERS.md` **0 命中**。 |
+
+## 561. RLAIF vs. RLHF: Scaling Reinforcement Learning from Human Feedback with AI Feedback
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | RLAIF vs. RLHF: Scaling Reinforcement Learning from Human Feedback with AI Feedback |
+| 作者（前 3） | Harrison Lee · Samrat Phatale · Hassan Mansoor（共 **11** 位，末位 Sushant Prakash；机构 = **Google DeepMind / Google**，见 PDF 首页 `Correspondence to: Harrison Lee <harrisonlee@google.com>` 与 11 位署名） |
+| 年份 | **2023**（abs `citation_date` `2023/09/01`；PDF 首页 `arXiv:2309.00267v3 [cs.CL] 3 Sep 2024`；primary `cs.CL`；subjects 含 cs.CL / cs.AI / cs.LG） |
+| 会议 / 期刊 | **ICML 2024**（abs `comments` 逐字 `Presented at ICML 2024`；OpenAlex `type=conference-paper` / source International Conference on Machine Learning） |
+| 被引数 | **1,609**（OpenAlex `10.48550/arXiv.2309.00267`，查询日 **2026-12-02**） |
+| arXiv / DOI | <https://arxiv.org/abs/2309.00267> ｜ `10.48550/arXiv.2309.00267` |
+| 一句话贡献 | 系统比较 **RLAIF vs RLHF**：用现成 LLM 按提示生成偏好标签训练奖励模型（RLAIF），在**摘要 / 有用对话 / 无害对话**三类任务上与人类反馈（RLHF）表现相当；并证明当 AI 标注者与策略同规模甚至**同 checkpoint** 时 RLAIF 仍可超越 SFT 基线（自我提升）；进一步提出 **d-RLAIF**（direct-RLAIF）——RL 时**跳过奖励模型训练**、直接由现成 LLM 给奖励，性能优于经典 RLAIF（摘要口径）。 |
+| 与我们工作的关系 | **posttrain（主 · 奖励来源与 self-play RL）**：<b>动作</b>：同预算下对照「训练 RM vs 直接 LLM-as-judge」两条奖励路径，并按 d-RLAIF 形态做 rollout 奖励；<b>判据</b>：同 token/RL step 下的任务通过率、reward hacking / cheat rate、KL 与熵曲线。<br>**harness（次 · 反作弊）**：<b>动作</b>：把「AI 标注者位置偏置 / 提示措辞敏感性」纳入奖励审计；<b>判据</b>：交换选项前后标签翻转率。<br>**zhulong（次 · 成本口径）**：<b>动作</b>：记录「RM 训练 vs 直接 LLM 判分」的额外推理开销；<b>判据</b>：单位有效样本的 GPU-hour。 |
+| 首次收录 | **2026-12-02**（r323 · 16:5x） |
+| 核验状态 | **arXiv API `403`（Fastly/Varnish，infra，按铁律 2 记）**；改用 abs 页 **`200`**（`citation_title` / `citation_date` `2023/09/01` / 11 位作者逐字 / `comments` 逐字）+ OpenAlex **`200`**（1,609 / `conference-paper` / source ICML，查询日 2026-12-02）+ PDF 首页 **`200`**（2,531,894 B <5MB，`%PDF-` 头 + `pdftotext` 可解析，首页明文 `harrisonlee@google.com`）。条目级查重：`2309.00267` 与标题 `RLAIF vs. RLHF` 在 `PAPERS.md` **0 命中**（`RLAIF` 仅作为 Constitutional AI 条目的引用出现）。 |
+
+## 562. Do As I Can, Not As I Say: Grounding Language in Robotic Affordances (SayCan)
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Do As I Can, Not As I Say: Grounding Language in Robotic Affordances |
+| 作者（前 3） | Michael Ahn · Anthony Brohan · Noah Brown（共 **45** 位，末位 Andy Zeng；机构 = **Robotics at Google / Everyday Robots**，见 PDF 首页；通讯邮箱 `{ichter,xiafei,karolhausman}@google.com`） |
+| 年份 | **2022**（abs `citation_date` `2022/04/04`；primary `cs.RO`；subjects 含 cs.RO / cs.CL / cs.LG） |
+| 会议 / 期刊 | **arXiv 预印本**（OpenAlex `type=preprint` / source arXiv；abs `comments` 为版本更新说明，未见正式会议标注） |
+| 被引数 | **4,133**（OpenAlex `10.48550/arXiv.2204.01691`，查询日 **2026-12-02**） |
+| arXiv / DOI | <https://arxiv.org/abs/2204.01691> ｜ `10.48550/arXiv.2204.01691` |
+| 一句话贡献 | 提出 **SayCan**：把 LLM 的**语言规划**与机器人的**可负担性（affordance，即当前环境真能完成的技能）**相乘打分，用「语言模型说得出 × 技能库真做得到」来给每一步候选技能排序，从而把高层指令落地为可执行的长程机器人动作序列；在真实移动机械臂上完成 101 条长程指令（摘要口径）。 |
+| 与我们工作的关系 | **vision（主 · VLA / 具身 grounding）**：<b>动作</b>：把「语言解码概率 × 可执行性打分」作为多模态 agent 选择工具/动作的骨架，对照纯语言 prompt；<b>判据</b>：长程任务成功率与无效动作率。<br>**designflow（次 · 可执行性判分）**：<b>动作</b>：借「affordance 打分」思路把「环境能不能执行」显式纳入判分，而非只看文本对不对；<b>判据</b>：文本正确但实际不可执行的样本占比。<br>**harness（次 · 规划分解）**：<b>动作</b>：把长任务拆成「候选步骤 × 可执行性」再选；<b>判据</b>：步数上限内的完成率。 |
+| 首次收录 | **2026-12-02**（r323 · 16:5x） |
+| 核验状态 | **arXiv API `403`（infra，按铁律 2 记）**；abs 页 **`200`**（`citation_title` / `citation_date` `2022/04/04` / 45 位作者逐字）+ OpenAlex **`200`**（4,133 / `preprint` / source arXiv，查询日 2026-12-02）+ PDF 首页 **`200`**（12,827,088 B **>5MB，仅存 `/tmp`、不入 git**，`%PDF-` 头 + `pdftotext` 可解析，首页明文 Robotics at Google / Everyday Robots 与通讯邮箱）。条目级查重：`2204.01691`、标题 `Do As I Can` / `Grounding Language in Robotic Affordances` 在 `PAPERS.md` **0 命中**。 |
+
+## 563. Measuring and Narrowing the Compositionality Gap in Language Models (Self-Ask)
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Measuring and Narrowing the Compositionality Gap in Language Models |
+| 作者（前 3） | Ofir Press · Muru Zhang · Sewon Min（共 **6** 位，末位 Mike Lewis；机构 = **University of Washington / MosaicML / Meta AI Research / Allen Institute for AI**，见 PDF 首页与 `ofirp@cs.washington.edu`） |
+| 年份 | **2022**（abs `citation_date` `2022/10/07`；primary `cs.CL`） |
+| 会议 / 期刊 | **Findings of EMNLP 2023**（abs `comments` 逐字 `To appear at Findings of EMNLP 2023`；OpenAlex `type=conference-paper` / source Findings of EMNLP） |
+| 被引数 | **1,826**（OpenAlex `10.48550/arXiv.2210.03350`，查询日 **2026-12-02**） |
+| arXiv / DOI | <https://arxiv.org/abs/2210.03350> ｜ `10.48550/arXiv.2210.03350` |
+| 一句话贡献 | 定义并度量**组合性差距（compositionality gap）**：模型能单独答对子问题，却答不对把子问题组合起来的问题；提出 **Self-Ask** 提示法——先让模型显式生成并回答后续子问题，再综合回答原问题，从而显著缩小该差距、提升多跳问答（摘要口径）。 |
+| 与我们工作的关系 | **harness（主 · 多跳推理与任务分解）**：<b>动作</b>：把「先自问子问题再答」作为 harness 的显式分解策略，对照直接作答；<b>判据</b>：多跳任务通过率、子问题准确率与组合后准确率之差。<br>**posttrain（次 · 轨迹数据）**：<b>动作</b>：把 Self-Ask 产生的「子问题-子答案」轨迹作为 SFT/RL 的可验证中间步骤；<b>判据</b>：仅监督最终答案 vs 监督中间步骤的泛化差。<br>**zhulong（次 · 评测口径）**：<b>动作</b>：在评测中同时报「单跳子问题」与「组合题」两组分，显式暴露组合性差距；<b>判据</b>：两组的准确率落差。 |
+| 首次收录 | **2026-12-02**（r323 · 16:5x） |
+| 核验状态 | **arXiv API `403`（infra，按铁律 2 记）**；abs 页 **`200`**（`citation_title` / `citation_date` `2022/10/07` / 6 位作者逐字 / `comments` 逐字）+ OpenAlex **`200`**（1,826 / `conference-paper` / source Findings of EMNLP，查询日 2026-12-02）+ PDF 首页 **`200`**（1,073,843 B <5MB，`%PDF-` 头 + `pdftotext` 可解析，首页明文 UW 与 `ofirp@cs.washington.edu`）。条目级查重：`2210.03350`、标题 `Compositionality Gap` / `Self-Ask` 在 `PAPERS.md` **0 命中**。 |
