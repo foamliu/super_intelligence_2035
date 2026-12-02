@@ -38,7 +38,7 @@ WAITING: 1
 
 > ✅ **用户令 · 2026-11-29 08:2x — 跑完 r2 → 妥善保存 → 启动 r3** · ✅ 全闭环（r3 eval 8/8 DONE + 3run HTML + r3 tarball + git push 2 commits 00ff819a7f+402b23a1d4）
 >
-> **当前状态 2026-12-02 16:45（wake验证）**：**StageA/B/C/D 全✅DONE** — FINAL 3-run results(denom=500,sorted by mean): zhulong 328/319/327=64.9±1.0%·pi 331/322/321=64.9±1.1%·opencode 322/326/325=64.9±0.4%·cline-patched 312/310/300=61.5±1.3%·cc 316/299/305=61.3±1.7%·hermes 300/299/302=60.1±0.3%·codex 220/216/212=43.2±0.8%·dsh 224/201/195=41.3±3.1% — McNemar: 多数p>0.05 ns·dsh r1v3 p=0.0046显著 — health PASS(0 harness eval/predict进程·cline-checkpoint-off PID3449130属pretrain线非本线·opencode PID744387/769492/1384955非本线评测·load25.83/224=12%·mem avail961G·/tmp37%·/nas_train88%·git fetch后ahead1=pretrain commit f675bbf81c(非本线)·gw_proxy×3 alive·guard PID931671 alive~12d) — **本wake动作**：例行健康巡检(git fetch→ahead1=pretrain commit非本线·ps检查无harness评测进程·CPU/mem/disk均正常·3run HTML(8336B)+run1 HTML(9005B)齐·5 tarball齐·summary JSON齐·research日报2026-12-02.html已核查(harness建议5条均为前瞻性研究建议非即时动作项·下次18:00更新)·运维指令区全部✅闭环·**无pending指令·全部闭环·首行WAITING=1长睡等运维新令**·📦MEMORY=26.2KB/TASK=28.6KB(均≤32KB✅)
+> **当前状态 2026-12-02 17:00（wake验证）**：**StageA/B/C/D 全✅DONE** — FINAL 3-run results(denom=500,sorted by mean): zhulong 328/319/327=64.9±1.0%·pi 331/322/321=64.9±1.1%·opencode 322/326/325=64.9±0.4%·cline-patched 312/310/300=61.5±1.3%·cc 316/299/305=61.3±1.7%·hermes 300/299/302=60.1±0.3%·codex 220/216/212=43.2±0.8%·dsh 224/201/195=41.3±3.1% — **消融实验 RUNNING**：zhulong thinking=none run1·PID1647504·11/500 done·全patch_produced·0 infra·~2.5min/题·ETA~20h/组·nice19 — pretrain step avg10=7553ms超7.4s gate但低于7.6s暂停阈值·消融已nice19无需降·监控规则#2未触发暂停 — health PASS(load30/224=13%·mem avail962G·/tmp37%·/nas_train88%·gw_proxy×3 alive PID2109979/2110504/2111028·guard PID931671 alive~12d) — **本wake动作**：例行健康巡检+消融监控(git fetch→origin无新harness commit·ps确认消融predict PID1647504+子进程3556032/3556035健康运行·progress JSON=11/500全patch·log确认0 error·pretrain step监控按规则#2执行(nice19已满足·未到7.6s暂停线)·research日报2026-12-02.html无harness即时动作项·运维指令区全部✅闭环·**无pending指令·全部闭环·首行WAITING=1长睡等运维新令**·📦MEMORY=26.9KB/TASK=28.6KB(均≤32KB✅)
 >
 > ---
 
@@ -140,13 +140,13 @@ WAITING: 1
 
 ## 📊 进度快照
 
-PHASE:        全闭环待命·消融实验(zhulong thinking_none run1) RUNNING(PID1647504·4/500 done·~4.5min/题·ETA~37h·1worker串行)
-已完成:       11-29令08:2x全闭环(r1/r2/r3+3run HTML+tarball)·12-01令StageA/B/C/D全DONE(infra reeval+tarball+3run HTML+summary)·消融监控规则已立(commit 4beaf03047)
-当前动作:     例行健康巡检·监控消融predict(zhulong thinking_none)·修正前4轮心跳漏报(0→1 predict进程)
-下一步:       ①持续监控消融predict进度(现4/500) ②消融完成后触发eval ③git fetch查运维新令
+PHASE:        全闭环待命·消融实验(zhulong thinking_none run1) RUNNING(PID1647504·11/500 done·~2.5min/题·ETA~20h/组·1worker串行·nice19)
+已完成:       11-29令08:2x全闭环(r1/r2/r3+3run HTML+tarball)·12-01令StageA/B/C/D全DONE(infra reeval+tarball+3run HTML+summary)·消融监控规则已立(commit 4beaf03047)·消融thinking_none run1进行中(11/500)
+当前动作:     例行健康巡检·监控消融predict(zhulong thinking_none run1)·11/500全patch无error·pretrain step 7553ms超gate但<7.6s暂停线·nice19已满足
+下一步:       ①持续监控消融predict进度(现11/500·ETA~20h) ②run1完成→eval→启动thinking_none run2 ③15组全完成→生成消融对比报告 ④git fetch查运维新令
 阻塞:         无
 ERROR_COUNT:  0
- 体积: TASK≈28.6KB / MEMORY≈26KB
+ 体积: TASK≈28.6KB / MEMORY≈27KB
 
 > 📋 **run2-eval + run3 执行计划（08:2x令·待predict完成后执行·严格串行）**
 > **阶段A收尾**：① run2 predict全8路各500(zhulong499?)完成 ② 重命名 default→_run2：`mv predictions_doubao_pro predictions_doubao_pro_run2` + `progress_doubao_pro_<h>.json→_run2` ③ eval每路：`cd swebench_verified_full && EVAL_TAG=doubao_pro_run2_ PRED_SUBDIR=predictions_doubao_pro_run2 RUN_ID_PREFIX=verified_full_run2 MODEL_SUFFIX=doubao-seed-2.0-pro-cloud nice -n19 OMP_NUM_THREADS=8 python3 run_verified_full.py eval --harness <h>`(CPU>8000%即kill·eval题重eval) ④ `python3 gen_report_doubao_pro_8way_repro.py` 生成r1vsr2对比(翻转矩阵+McNemar) ⑤ commit `harness: 11-29令 r2 done`
