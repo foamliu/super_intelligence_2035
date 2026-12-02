@@ -2226,3 +2226,4 @@ xiqxa	junxu	hfeg0pjn200	430	waveform	parked	skip:design-doc-only	2026-12-02 00:5
 1795684729407_9mqvh.messages.json	hairuizh	hfeg0plg53	48	schematic_netlist	case	EDA-Eval-DesignFlow-MosParamMapReportProduce-001	2026-12-02 13:22	
 1795779523893_tfu4c	taodu	hfeg0pkn002	151	schematic_netlist	case	CdlExportPostCheckProduce-001	2026-12-02 14:04	r2019 D-pure mc151 taodu schematic_netlist: cdl-extract skill emy2netlist CDL export + post-pin-add + inh_ check -> reframe CdlExportPostCheckProduce-001 candidate.py 14断言 全green
 1794877815851_91zh8.messages.json	alexli	hfeg0plg101	118	schematic_netlist	case	Mt0SpecCheckProduce-001	2026-12-02 14:40	
+1795762889730_m38vt.messages.json	krisluo	hfeg0pkn002	116	schematic_netlist	case	EDA-Eval-DesignFlow-MinOfWinMaxMt0ParseProduce-001	2026-12-02 15:13	
