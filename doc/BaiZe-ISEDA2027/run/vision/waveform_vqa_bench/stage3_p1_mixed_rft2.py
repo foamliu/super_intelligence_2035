@@ -9,7 +9,7 @@ Since real WaveView waveform images are not on disk, P1 adapts the plan:
 
 Stages:
   --stage data    : Generate enhanced SFT training data (6K+ diversified)
-  --stage sft     : Train LoRA SFT (rank=32, 3 epochs, GPU 6)
+  --stage sft     : Train LoRA SFT (rank=16, 3 epochs, GPU 6)
   --stage rft2    : Rejection sampling + retrain on filtered correct samples
   --stage eval    : Evaluate on 120-question benchmark (3 runs)
   --stage all     : data -> sft -> rft2 -> eval
