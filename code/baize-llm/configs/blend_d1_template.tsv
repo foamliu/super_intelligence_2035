@@ -4,7 +4,7 @@
 #
 # 说明：
 # - 这是 DRAFT 模板，分词完成后需用 gen_blend.py --verify 验证
-# - 8 个新 D1 源中 5 个已完成分词（✅），3 个待完成（⏳）
+# - 8 个新 D1 源中 7 个已完成分词（✅），1 个待完成（⏳ AgentTrove — SIGSTOP'd 等 S2 step time 恢复）
 # - UltraData SFT 源已分词（/nas_env），94+13 shards
 # - PT 源复用 S2 的 pre-blend 目录
 # - D1 token 预算 = 200B（~47,700 steps @ GBS=256, seq=16384）
