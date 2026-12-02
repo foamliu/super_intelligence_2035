@@ -1,22 +1,22 @@
 WAITING: 0
 
-## 进度快照（#3985 · 2026-12-03 01:17）
+## 进度快照（#3986 · 2026-12-03 01:31）
 
-**S2 训练健康**：✅ HEALTHY (0NaN/0skip, loss stable, GPU 100%) — iter=399720/700000 (57.1%) advancing (+100 from #3984), 0NaN/0skip (49720+ clean), loss stable ~1.476 (1.459-1.489), GPU .29 8/8 95-100% / .12 8/8 97-100%; **step avg10≈7437ms MARGINALLY ABOVE GATE ⚠️** (+37ms above 7400 gate; was 7410ms/+10ms in #3984 — regressed +27ms, normal oscillation); **0/10 spikes ≥7800ms** (highest 7643@399720); **4/10 below gate**; **latest 3 readings 7316/7343/7643ms — avg=7434ms above gate**; grad norm 0.075-0.093 (all normal); 398k ckpt saved ✅; pretrain read-only per 11-28 exception
-- next ckpt=iter_0400000 (ETA ~01:51 Dec 3, ~280 iters away at ~7.4s/step) | **390k L1 eval DONE ✅ harness_avg=60.62%** (report 63/63, 46KB) | eval_next=400k (autoqueue gate step≤7.4s — **⚠️ MARGINALLY BLOCKED: avg10≈7437ms > 7400 gate by 37ms — if still above when 400k saves, autoqueue will pause 10min and retry**)
-- step avg11≈7431ms (window 399620-399720: 7375/7328/7424/7335/7476/7403/7472/7629/7316/7343/7643ms; **0/11 ≥7800ms, 5/11 below gate**) | avg10≈7437ms (above 7400 gate by 37ms, was 7410ms/+10ms in #3984 — regressed +27ms, normal oscillation) | loss avg11≈1.476 (range 1.459-1.489; last=1.4793@399720) | 0NaN/0skip ✅ (49720+ clean) | grad norm 0.075-0.093 (all normal)
-- GPU .29: 8/8 95-100% util ~74GB/81GB ✅ (56-64°C) | GPU .12: 8/8 97-100% ~74GB/81GB ✅ (57-64°C) | LR=1e-3 (S2 stable) | loss-scale=1.0
-- 系统内存 .29: MemAvail=956G | swap 7G/7G (full but si/so=0) ✅ | load 26.37 | vmstat si/so=0 | .12: MemAvail=913G swap 1G/7G load ~20 si/so=0
-- **0 docker containers** (both .29 and .12) | **pretrain_launcher .29 PID 78322 alive 4.2d** (etimes≈364413s) | **torchrun .12 PID 1520512 alive 4.2d**
+**S2 训练健康**：✅ HEALTHY (0NaN/0skip, loss stable, GPU 100%) — iter=399830/700000 (57.1%) advancing (+110 from #3985), 0NaN/0skip (49830+ clean), loss stable ~1.477 (1.462-1.494), GPU .29 8/8 97-100% / .12 8/8 94-100%; **step avg10≈7504ms ABOVE GATE ⚠️** (+104ms above 7400 gate; was 7437ms/+37ms in #3985 — regressed +67ms, normal oscillation); **1/10 spikes ≥7800ms** (highest 7847@399740); **3/10 below gate**; **latest 3 readings 7358/7393/7510ms — avg=7420ms above gate**; grad norm 0.076-0.100 (all normal); 398k ckpt saved ✅; pretrain read-only per 11-28 exception
+- next ckpt=iter_0400000 (ETA ~01:52 Dec 3, ~170 iters away at ~7.5s/step) | **390k L1 eval DONE ✅ harness_avg=60.62%** (report 63/63, 46KB) | eval_next=400k (autoqueue gate step≤7.4s — **⚠️ MARGINALLY BLOCKED: avg10≈7504ms > 7400 gate by 104ms — if still above when 400k saves, autoqueue will pause 10min and retry**)
+- step avg11≈7512ms (window 399730-399830: 7591/7847/7545/7504/7471/7474/7637/7298/7358/7393/7510ms; **1/11 ≥7800ms, 4/11 below gate**) | avg10≈7504ms (above 7400 gate by 104ms, was 7437ms/+37ms in #3985 — regressed +67ms, normal oscillation) | loss avg11≈1.477 (range 1.462-1.494; last=1.4833@399830) | 0NaN/0skip ✅ (49830+ clean) | grad norm 0.076-0.100 (all normal)
+- GPU .29: 8/8 97-100% util ~74GB/81GB ✅ (55-60°C) | GPU .12: 8/8 94-100% ~74GB/81GB ✅ (54-63°C) | LR=1e-3 (S2 stable) | loss-scale=1.0
+- 系统内存 .29: MemAvail=956G | swap 7G/7G (full but si/so=0) ✅ | load 28.62 | vmstat si/so=0 | .12: MemAvail=913G swap 1G/7G load 26.73 si/so=0
+- **0 docker containers** (both .29 and .12) | **pretrain_launcher .29 PID 78322 alive 4.2d** (etimes≈365202s) | **torchrun .12 PID 1520512 alive 4.2d**
 
-**Step time 趋势**：avg10≈7437ms **MARGINALLY ABOVE GATE ⚠️** (was 7410ms/+10ms in #3984, was 7347ms/-53ms in #3983, was 7435ms/+35ms in #3982, was 7467ms/+67ms in #3981 — regressed +27ms this round but within normal oscillation; has been oscillating around 7400 gate for 60+ rounds). 0 spikes ≥7800ms. **Assessment: ✅ Training HEALTHY (0NaN/0skip, loss stable, GPU 100%). Step time marginally above gate (+37ms) — within normal oscillation. 400k eval gate marginally blocked; autoqueue will retry if needed. Pretrain read-only per 11-28 exception.**
+**Step time 趋势**：avg10≈7504ms **ABOVE GATE ⚠️** (was 7437ms/+37ms in #3985, was 7410ms/+10ms in #3984, was 7347ms/-53ms in #3983, was 7435ms/+35ms in #3982 — regressed +67ms this round but within normal oscillation; has been oscillating around 7400 gate for 60+ rounds). 1 spike ≥7800ms (7847@399740). **Assessment: ✅ Training HEALTHY (0NaN/0skip, loss stable, GPU 100%). Step time above gate (+104ms) — within normal oscillation. 400k eval gate marginally blocked; autoqueue will retry if needed. Pretrain read-only per 11-28 exception.**
 
-**Grad norm 观察**：Range 0.075-0.093 in avg11 window (all normal, no one-off spikes). **Assessment: normal, no training degradation**.
+**Grad norm 观察**：Range 0.076-0.100 in avg11 window (all normal, no one-off spikes). **Assessment: normal, no training degradation**.
 
 **L1 评测**：390k DONE ✅ harness_avg=**60.62%** (report 63/63 ckpts up to 390k, 46KB)
-- autoqueue PID=1952828 alive (~4.0d uptime), **eval_running=none** (idle polling 300s, last idle log 01:16:12)
-- **eval_next=400k** (next 10k boundary; NOT YET saved; ETA ~01:51 Dec 3)
-- ⚠️ **autoqueue step gate MARGINALLY BLOCKED**: avg10≈7437ms > 7400 gate by 37ms (autoqueue computes avg of last 10 log lines). If still above when 400k saves (~01:51), autoqueue will pause 10min and retry — normal behavior, no intervention needed.
+- autoqueue PID=1952828 alive (~4.0d uptime), **eval_running=none** (idle polling 300s, last idle log 01:26:14)
+- **eval_next=400k** (next 10k boundary; NOT YET saved; ETA ~01:52 Dec 3)
+- ⚠️ **autoqueue step gate MARGINALLY BLOCKED**: avg10≈7504ms > 7400 gate by 104ms (autoqueue computes avg of last 10 log lines). If still above when 400k saves (~01:52), autoqueue will pause 10min and retry — normal behavior, no intervention needed.
 
 **待决策（✅ 全部放行 · 2026-12-02 用户令）**：
 - ✅ **LR Schedule 修正**：D1 1e-3→1e-5(100x decay) / D2 1e-5 恒定 / D2-6 YaRN 5e-6(200步) — 已放行
@@ -25,10 +25,12 @@ WAITING: 0
 
 **Research 日报 12-03**：mtime 00:17 Dec 3. Pretrain advice: generative curation (LLM spec-based data cleaning) vs rule+classifier A/B — data strategy consideration for future data pipeline, not immediately actionable for S2 monitoring.
 
-**当前动作**：只读监控（S2 iter=399720; step avg10≈7437ms MARGINALLY ABOVE GATE ⚠️ (+37ms; was +10ms in #3984; 0 spikes ≥7800ms; 4/10 below gate; normal oscillation); 0NaN/0skip 49720+ clean; loss~1.476; GPU .29 8/8 95-100% / .12 8/8 97-100%; 398k ckpt saved ✅; MemAvail .29=956G .12=913G; si/so=0 both; load .29=26.37 .12=~20; 0 docker; pretrain_launcher .29 PID 78322 alive 4.2d / torchrun .12 PID 1520512 alive 4.2d; grad norm 0.075-0.093 normal; 390k eval DONE 60.62%; autoqueue idle (400k eval gate marginally blocked — will retry if needed); next ckpt 400k ~01:51 Dec 3; pretrain read-only per 11-28 exception）
+**当前动作**：只读监控（S2 iter=399830; step avg10≈7504ms ABOVE GATE ⚠️ (+104ms; was +37ms in #3985; 1 spike ≥7800ms 7847@399740; 3/10 below gate; normal oscillation); 0NaN/0skip 49830+ clean; loss~1.477; GPU .29 8/8 97-100% / .12 8/8 94-100%; 398k ckpt saved ✅; MemAvail .29=956G .12=913G; si/so=0 both; load .29=28.62 .12=26.73; 0 docker; pretrain_launcher .29 PID 78322 alive 4.2d / torchrun .12 PID 1520512 alive 4.2d; grad norm 0.076-0.100 normal; 390k eval DONE 60.62%; autoqueue idle (400k eval gate marginally blocked — will retry if needed); next ckpt 400k ~01:52 Dec 3; pretrain read-only per 11-28 exception）
 
-**下一步**：Continue read-only monitoring. avg10≈7437ms marginally above 7400 gate (+37ms) — within normal oscillation (60+ rounds oscillating around gate). Watch for: ① 400k ckpt save (~01:51 Dec 3) — autoqueue will attempt eval; if step still >7.4s it will pause 10min and retry (normal); ② verify 400k eval completes without pushing step time further; ③ any NaN/skip/loss anomaly. D1/D2 launch follows S2 completion (~700k). ⚠️ If step time persistently >7.4s, record as 待运维处理 per task book red line.
+**下一步**：Continue read-only monitoring. avg10≈7504ms above 7400 gate (+104ms) — within normal oscillation (60+ rounds oscillating around gate). Watch for: ① 400k ckpt save (~01:52 Dec 3) — autoqueue will attempt eval; if step still >7.4s it will pause 10min and retry (normal); ② verify 400k eval completes without pushing step time further; ③ any NaN/skip/loss anomaly. D1/D2 launch follows S2 completion (~700k). ⚠️ If step time persistently >7.4s, record as 待运维处理 per task book red line.
 ---
+
+> 📦 #3986（2026-12-03 01:31, 只读监控·S2 iter=399830·step avg10≈7504ms ABOVE GATE ⚠️ (+67ms from #3985; 1 spike ≥7800ms 7847@399740; 3/10 below gate; normal oscillation)·0NaN/0skip 49830+ clean·loss~1.477·grad norm 0.076-0.100 normal·398k ckpt saved ✅·390k eval DONE 60.62%·autoqueue idle (400k eval gate marginally blocked — will retry)·next ckpt 400k ETA ~01:52）→ daily-memories/2026-12-03.md；需要时再读。
 
 > 📦 #3985（2026-12-03 01:17, 只读监控·S2 iter=399720·step avg10≈7437ms MARGINALLY ABOVE GATE ⚠️ (+27ms from #3984; 0 spikes ≥7800ms; 4/10 below gate; normal oscillation)·0NaN/0skip 49720+ clean·loss~1.476·grad norm 0.075-0.093 normal·398k ckpt saved ✅·390k eval DONE 60.62%·autoqueue idle (400k eval gate marginally blocked — will retry)·next ckpt 400k ETA ~01:51）→ daily-memories/2026-12-03.md；需要时再读。
 
