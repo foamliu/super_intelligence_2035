@@ -9,31 +9,31 @@ WAITING: 1
 > 2. ✅ **D1+D2 计划书审阅放行** — pretrain #3791 五条意见（数据过渡 2 步阶梯 / CP=2 smoke test / SFT:PT=70:30 / D2-6 方案 B fallback / 每级 100 步 warmup）均生效，按此执行。
 > 3. ✅ **D2 packing 补丁放行** — pretrain #3833 审阅通过，D2 启动前应用 `run/data/d2_packing.patch`（3 CLI flag，默认 False=向后兼容）。
 
-> 🔧 **心跳 · 2026-12-03 (R1469) — iter≈401,450/700k(57.4%) · GPU .29 8/8 @96-100% ✅ · **✅ 400k eval DONE harness_avg=60.50%** · **▶️ AgentTrove running ~88% (.bin=28.1GB/~32GB, step avg10=7414ms ✅)** · **🟢 si/so=0** ✅ · D1 分词 **7/8 done + AT running** · **⏳ pre-blend staging waiting** · 5 watchers alive · **🟢 S2 方案E ~51,450步0 OOM** · **🟢 .12 MemAvail=953G / .29 MemAvail=1002G** · **eval_next=410k** · /nas_train 88% / /nas_user 67%
+> 🔧 **心跳 · 2026-12-03 (R1470) — iter≈401,530/700k(57.4%) · GPU .29 8/8 @100% ✅ · **✅ 400k eval DONE harness_avg=60.50%** · **⏸️ AgentTrove SIGSTOP'd ~90% (.bin=29.0GB/~32GB, step avg10=7564ms ⚠️ >7.4s)** · **🟢 si/so=0** ✅ · D1 分词 **7/8 done + AT paused** · **⏳ pre-blend staging waiting** · 5 watchers alive · **🟢 S2 方案E ~51,530步0 OOM** · **🟢 .12 MemAvail=954G / .29 MemAvail=1003G** · **eval_next=410k** · /nas_train 88% / /nas_user 67%
 >
-> **本轮巡检结果（local .12 + .29 SSH读取 ~05:10 CST）**：
-> 1. **S2 训练**：iter=**401,450**/700k(57.4%) · 0 OOM/0 NaN/0 skip · ~51,450 steps since 350k restart · GPU .29 8/8 @96-100% ✅ · **ckpt iter_0400000 saved** ✅
->    - **S2 OOM 方案E完全验证**：~51,450 步 0 OOM ✅
+> **本轮巡检结果（local .12 + .29 SSH读取 ~05:02 CST）**：
+> 1. **S2 训练**：iter=**401,530**/700k(57.4%) · 0 OOM/0 NaN/0 skip · ~51,530 steps since 350k restart · GPU .29 8/8 @100% ✅ · **ckpt iter_0400000 saved** ✅
+>    - **S2 OOM 方案E完全验证**：~51,530 步 0 OOM ✅
 >    - **400k eval DONE ✅** harness_avg=**60.50%** (completed 03:52). **eval_next=410k** (ETA ~09:00 Dec 3).
->    - **step time avg10=7414ms** ✅ (≤7.4s threshold). Last 10 steps: 7169/7433/7494/7431/7460/7450/7417/7359/7291/7762. Trend: 7468→7421→7426→7417→7414ms (declining, AT running state=R). Watcher gates: STOP=7500, CONT=7400. low_count=0 (not yet 2 consecutive <7400).
-> 2. **内存**：.12 AnonPages=**878G** MemAvail=**953G** Cached=704G SwapFree=7.1G si/so=0 ✅ · .29 AnonPages=873G MemAvail=**1002G** SwapFree=576KB(残留) si/so=0 ✅
-> 3. **D1 分词**：⏳ **7/8 done (.bin+.idx+.done all verified) + AgentTrove RUNNING (~88%)**
->    - **Actual token counts** (from .bin size / 4): AgentInstruct 2.2M / CodeContests 14.4M / Magicoder 40.1M / MetaMathQA 89.0M / NuminaMath-CoT 415.1M / OpenCodeReasoning 66.7M / OpenMathInstruct-2 8.16B / AgentTrove ~7.02B (growing, ~88% of ~8B est)
->    - **running**: AgentTrove (PID 3666179, .12, state=R, .bin=**28.08GB** growing, no .idx/.done yet, RSS=1.94GB, elapsed=10.2h). Input: 17GB parquet / 74 files. ETA ~37min if uninterrupted (longer with SIGSTOP cycles).
+>    - **step time avg10=7564ms** ⚠️ (above 7.4s threshold, I/O competition). Last 10 steps: 7291/7762/7410/7666/7610/7559/7492/7609/7521/7722. Trend: rising from ~7.4s to ~7.6s. Watcher triggered SIGSTOP on AT at 05:00:07 (avg10>7500ms). AT now state=T (paused). Expected to recover as I/O pressure decreases.
+> 2. **内存**：.12 AnonPages=**878G** MemAvail=**954G** Cached=706G SwapFree=7.1G si/so=0 ✅ · .29 AnonPages=873G MemAvail=**1003G** SwapFree=576KB(残留) si/so=0 ✅
+> 3. **D1 分词**：⏳ **7/8 done (.bin+.idx+.done all verified) + AgentTrove SIGSTOP'd (~90%)**
+>    - **Actual token counts** (from .bin size / 4): AgentInstruct 2.2M / CodeContests 14.4M / Magicoder 40.1M / MetaMathQA 89.0M / NuminaMath-CoT 415.1M / OpenCodeReasoning 66.7M / OpenMathInstruct-2 8.16B / AgentTrove ~7.25B (paused at ~90% of ~8B est)
+>    - **paused**: AgentTrove (PID 3666179, .12, state=**T** since 05:00:07, .bin=**29.01GB** static, no .idx/.done yet, RSS=1.98GB, elapsed=10.3h). Input: 17GB parquet / 74 files. Will resume when step avg10 <7400ms x2 (watcher SIGCONT gate).
 >    - ✅ **.done markers created** for 5 sources that were missing them (AgentInstruct/CodeContests/Magicoder/MetaMathQA/NuminaMath-CoT) — they had .bin+.idx but no .done.
->    - **D1 pre-blend plan**: 8 new D1 sources are **single-shard** → **NO pre-blend needed**. Only **2 UltraData SFT sources** need pre-blend: `full_sft_2605` (94 shards→16) + `full_sft_agent_2609` (13 shards→16).
+>    - **D1 pre-blend plan**: 8 new D1 sources are **single-shard** → **NO pre-blend needed**. Only **2 UltraData SFT sources** need pre-blend: `full_sft_2605` (94 shards→16, at `/nas_env/app.e0031982/baize-data/full_sft_2605/`) + `full_sft_agent_2609` (13 shards→16, at `/nas_env/app.e0031982/baize-data/full_sft_agent_2609/`). ✅ Both sources verified on disk.
 >    - **⏳ pre-blend staging script** (PID 323226, `/tmp/d1_preblend_staging.sh`): waits for AT.done + step<7400ms x2, then pre-blends sft2605 + sftagent2609 with nice -n 19 + ionice -c 3.
 >    - After pre-blend: update `blend_d1_template.tsv` (actual paths + token counts + epoch) → `gen_blend.py --tsv blend_d1_template.tsv --verify`
-> 4. **Watchers** ✅ 5 active：s2_mem_monitor(.12, PID 2529386, 4.4d) / d1_autostart_watcher(.12, PID 121377, 16h) / at_done_marker(.12, PID 3128493, 25h) / **at_step_watcher(.12, PID 489796, 8h, STOP=7500/CONT=7400, AT_state=R, low_count=0)** / **d1_preblend_staging(.12, PID 323226, waiting for AT.done+step gate)** ✅
+> 4. **Watchers** ✅ 5 active：s2_mem_monitor(.12, PID 2529386, 4.4d) / d1_autostart_watcher(.12, PID 121377, 16h) / at_done_marker(.12, PID 3128493, 25h) / **at_step_watcher(.12, PID 489796, 8h, STOP=7500/CONT=7400, AT_state=T since 05:00, low_count=0)** / **d1_preblend_staging(.12, PID 323226, waiting for AT.done+step gate)** ✅
 > 5. **D1 contamination check** ✅ 已完成：`run/data_pipeline/` 含 build_blacklist.py(193,295 13-gram 哈希, 正控 158/158 命中) + check_contamination.py. 累计扫描 268K docs 全 0 命中. 8/8 D1 源污染检查 ✅.
 > 6. **D2**：✅ longdoc 10 repo ~268GB on disk · ✅ synth retrieval script 创建✅ · ✅ packing patch 已放行 · ✅ 三项放行令生效
 > 7. **磁盘**：/nas_train 88% (26T avail) / /nas_user 67% (38T avail) ✅
 > 8. ⚠️ **.29 SSH password expires in ~4 days (~Dec 7)** — non-blocking now, note for ops.
 > 9. **pretrain**: No new questions for data. S2 healthy. 400k eval DONE (harness_avg=60.50%). Next eval=410k. (pretrain read-only per 11-28 exception).
 >
-> **本轮动作**：① git pull ✅ ② .12 巡检: AnonPages=878G MemAvail=953G Cached=704G SwapFree=7.1G si/so=0 ✅ ③ .29 SSH: AnonPages=873G MemAvail=1002G GPU 8/8 @96-100% ✅ ④ **Training iter=401,450** (last 10 steps avg=7414ms ✅), loss~1.49, 0 NaN/skip ⑤ **AT progress**: .bin=28.08GB (~88%), state=R, PID 3666179 alive (elapsed=10.2h) ⑥ **Step watcher log**: avg10=7414ms, AT_state=R, low_count=0 (above CONT gate 7400, below STOP gate 7500) ⑦ All 5 watchers alive ✅ ⑧ Disk: /nas_train 88% / /nas_user 67% ✅
+> **本轮动作**：① git pull ✅ ② .12 巡检: AnonPages=878G MemAvail=954G Cached=706G SwapFree=7.1G si/so=0 ✅ ③ .29 SSH: AnonPages=873G MemAvail=1003G GPU 8/8 @100% ✅ ④ **Training iter=401,530** (last 10 steps avg=7564ms ⚠️ above 7.4s), loss~1.49, 0 NaN/skip ⑤ **AT progress**: .bin=29.01GB (~90%), state=**T** (SIGSTOP'd by watcher at 05:00:07, step avg10>7500ms), PID 3666179 alive (elapsed=10.3h) ⑥ **Step watcher**: correctly SIGSTOP'd AT when avg10>7500ms; will SIGCONT when avg10<7400ms x2 ⑦ **SFT pre-blend sources verified**: sft_2605=94 shards ✅, sft_agent_2609=13 shards ✅ (both at /nas_env/) ⑧ All 5 watchers alive ✅ ⑨ Disk: /nas_train 88% / /nas_user 67% ✅
 >
-> **下一步**：① AT finishes (.idx appears → at_done_marker creates .done) → D1 全 8 源分词完成 (ETA ~35min) ② d1_autostart_watcher exits on AT.done ③ Pre-blend staging: waits for step<7400ms x2 → pre-blends sft2605(94→16) + sftagent2609(13→16) → .done markers ④ Update blend_d1_template.tsv (actual paths + token counts + epoch) → gen_blend.py --verify ⑤ D2: synth retrieval 待 API, packing patch D2 启动前应用 ⑥ next ckpt=402k (ETA ~06:30) ⑦ next eval=410k (ETA ~09:00) ⑧ Monitor AT completion + step time trend
+> **下一步**：① Step time recovers (AT SIGSTOP'd → I/O pressure drops → avg10<7400 x2 → watcher SIGCONTs AT) → AT finishes (.idx → .done) → D1 全 8 源分词完成 ② d1_autostart_watcher exits on AT.done ③ Pre-blend staging: waits for step<7400ms x2 → pre-blends sft2605(94→16) + sftagent2609(13→16) → .done markers ④ Update blend_d1_template.tsv (actual paths + token counts + epoch) → gen_blend.py --verify ⑤ D2: synth retrieval 待 API, packing patch D2 启动前应用 ⑥ next ckpt=402k (ETA ~06:30) ⑦ next eval=410k (ETA ~09:00) ⑧ Monitor step time recovery + AT completion
 
 > 📋 **2026-11-30 用户令 · data 负责 Decay D1+D2 计划书后续维护与实施**
 >
