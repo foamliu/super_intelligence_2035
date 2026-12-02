@@ -2252,3 +2252,4 @@ xiqxa	junxu	hfeg0pjn200	430	waveform	parked	skip:design-doc-only	2026-12-02 00:5
 1795591655094_hr0j6.messages.json	hao21l	hfeg0pkn002	147	analog_context	case	SvTaskInventoryProduce-001	2026-12-03 04:14	
 1795777493609_9283q.messages.json	botaoj	hfeg0plg100	169	waveform	case	HcrossJitterPerclassProduce-001	2026-12-03 05:01	
 1795833308380_wcvrm.messages.json	lynn1y	hfeg0plg86	173	schematic_netlist	case	HierShieldedEmptyFindProduce-001	2026-12-03 06:04	r2051 D-pure case; schematic_netlist; pyAether hierarchy walk + shielded-param emptiness audit; mock-pyAether L0/L1 grading; gold PASS + 3 neg FAIL + selftest OK
+1791963766014_jnkjo.messages.json	shaoli	hfeg0pkn001	149	schematic_netlist	case	EDA-Eval-DesignFlow-MosSeriesStackFindProduce-001	2026-12-03 06:29	
