@@ -1044,3 +1044,4 @@ gfd5i	max7c	hfeg0pkn004	10	verification	case	SimReportDiff-001	2026-12-01 16:59
 1796015994799_hw1f3.messages.json	chentong	hfeg0pkn003	113	eda_other	case	EDA-Eval-DesignFlow-VlogMode1SwapProduce-001	2026-12-02 06:55	
 1795829417524_cv51s.messages.json	chentong	hfeg0pkn003	18	eda_other	case	EDA-Eval-DesignFlow-ClipBridgeTransferVerifyProduce-001	2026-12-02 07:18	Win↔Linux file-transfer daemon (poll daifasong→daijieshou, UTF-8, receipts, single-instance lock, ghost-process fix, desktop shortcut); heavily sibling to ZaocuoWin2LinuxPortProduce-001(tofo3 r1856), deliverable is interactive polling daemon with fragile OS-behavior checks (single-instance/ghost) in sandbox — parked for r1860 diversity; 4 连 chentong 轮软债已记录
 1796132531808_nygut	jkxu	hfeg0pkn003	2776	verification	case	EDA-Eval-DesignFlow-ImcCovHtmlExportProduce-001	2026-12-02 07:50	
+1796025946094_q9fen	qingxinw	hfeg0pkn005	3632	digital	case	EDA-Eval-DesignFlow-DftStructExtract-001	2026-12-02 08:23	
