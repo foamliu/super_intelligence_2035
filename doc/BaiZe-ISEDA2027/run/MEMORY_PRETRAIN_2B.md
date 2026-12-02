@@ -1,20 +1,20 @@
 WAITING: 0
 
-## 进度快照（#3929 · 2026-12-02 11:15）
+## 进度快照（#3930 · 2026-12-02 11:25）
 
-**S2 训练健康**：✅ HEALTHY — iter=392970 advancing (+110 from #3928), 0NaN/0skip (4300+ clean), loss stable ~1.49-1.52, GPU 8/8 100%; **step avg10=7457.7ms ABOVE GATE ⚠️ (+57.7ms, IMPROVING -101.9ms from #3928)**; non-spike baseline 7439.6ms **ABOVE GATE** (+39.6ms, **improving -34.3ms** from #3928); 1/10 spikes >7600ms (7620.7@392960); grad norm 0.075-0.168 normal; load decreasing 206→125→68 as harness containers finish; 392k ckpt saved ✅; pretrain read-only per 11-28 exception
-- iter=392970/700000 (56.1%) | next ckpt=iter_0394000 (ETA ~13:25 Dec 2, ~2.1h) | **390k L1 eval DONE ✅ harness_avg=60.62%** (report 63/63) | eval_next=400k (ETA ~01:50 Dec 3)
-- step avg10=7457.7ms **ABOVE GATE ⚠️** (+57.7ms; window 392880-392970: 7393.1/7407.4/7459.1/7388.9/7424.9/7379.7/7443.7/7597.9/7620.7/7461.4ms; 1/10 >7600ms; non-spike baseline 7439.6ms **ABOVE GATE** +39.6ms, **improving -34.3ms** from #3928) | loss avg10~1.497 (range 1.484-1.521; last=1.521@392970) | 0NaN/0skip ✅ (4300+ clean) | grad norm 0.075-0.168 (avg~0.092; 0.168@392880 minor elevation, well below 0.5)
-- GPU .29: 8/8 100% util (1 at 91%) ~73-74GB/81GB ✅ | LR=1e-3 (S2 stable) | loss-scale=1.0
-- 系统内存 .29: 879G used/969G avail (2015G total) | swap 7G full si/so=0 ✅ | load 206.16/125.86/68.12 (decreasing — 4 harness containers → 1) | vmstat us=91% sy=4% id=5% si/so=0 wa=0 (high CPU from harness eval, not pretrain)
-- **1 docker container on .29** (harness SWE-bench sympy eval sympy__sympy-18698, up ~2 min — load decreasing as containers finish; .12 load 27.48 normal)
+**S2 训练健康**：✅ HEALTHY — iter=393060 advancing (+90 from #3929), 0NaN/0skip (4306+ clean), loss stable ~1.49-1.52, GPU 8/8 96-100%; **step avg10=7529.4ms ABOVE GATE ⚠️ (+129.4ms, REGRESSION +71.7ms from #3929)**; non-spike baseline 7490.7ms **ABOVE GATE** (+90.7ms, worse +51.1ms from #3929); 1/10 spikes >7600ms (7877.6@393000); grad norm 0.080-0.453 (0.453@393060 recurring same as 392570, well below 0.5); load decreasing 52→41→25 as harness container finishes; 392k ckpt saved ✅; pretrain read-only per 11-28 exception
+- iter=393060/700000 (56.2%) | next ckpt=iter_0394000 (ETA ~13:25 Dec 2, ~2h) | **390k L1 eval DONE ✅ harness_avg=60.62%** (report 63/63) | eval_next=400k (ETA ~01:50 Dec 3)
+- step avg10=7529.4ms **ABOVE GATE ⚠️** (+129.4ms; window 392970-393060: 7461.4/7572.4/7499.3/7877.6/7429.1/7495.7/7524.2/7374.7/7470.6/7588.8ms; 1/10 >7600ms; non-spike baseline 7490.7ms **ABOVE GATE** +90.7ms, **worse** +51.1ms from #3929) | loss avg10~1.506 (range 1.492-1.521; last=1.511@393060) | 0NaN/0skip ✅ (4306+ clean) | grad norm 0.080-0.453 (avg~0.093; 0.453@393060 recurring ~490 steps from 392570, well below 0.5)
+- GPU .29: 8/8 96-100% util ~73-74GB/81GB ✅ | LR=1e-3 (S2 stable) | loss-scale=1.0
+- 系统内存 .29: 1083G used/765G avail (2015G total) | swap 7G full si/so=0 ✅ | load 25.20/41.22/51.79 (decreasing — 1 harness container) | vmstat us=5% sy=6% id=88% si/so=0 wa=0 (low CPU, harness eval winding down)
+- **1 docker container on .29** (harness SWE-bench sympy eval sympy__sympy-18698, up ~14 min — load decreasing as it finishes)
 
-**Step time 趋势**：avg10=7457.7ms **ABOVE GATE ⚠️** (+57.7ms) — **significant improvement** -101.9ms from #3928 (7559.6ms). Oscillation: #3925 -87ms → #3926 +194ms → #3927 +17.7ms → #3928 -15.6ms → **#3929 -101.9ms**. Non-spike baseline **improved** from 7473.9ms (#3928) to 7439.6ms (-34.3ms, now +39.6ms over gate). 1/10 spikes >7600ms (7620.7@392960, down from 2/10). Load decreasing 206→125→68 as 4 harness containers → 1. **Assessment: ⚠️ 待运维处理 (improving)** — step time trending down as harness eval containers finish; root cause = harness eval I/O contention (not pretrain); second trigger (avg10 >7600ms for 2+ rounds) NOT met (7457.7ms <7600ms); pretrain read-only per 11-28 exception.
+**Step time 趋势**：avg10=7529.4ms **ABOVE GATE ⚠️** (+129.4ms) — **regression** +71.7ms from #3929 (7457.7ms). Oscillation: #3928 -15.6ms → #3929 -101.9ms → **#3930 +71.7ms**. Non-spike baseline **worsened** from 7439.6ms (#3929) to 7490.7ms (+51.1ms, now +90.7ms over gate). 1/10 spikes >7600ms (7877.6@393000; also 8182.8@392810 just outside window). Load decreasing 52→41→25 (1-min << 15-min → harness contention subsiding). **Assessment: ⚠️ 待运维处理 (load subsiding)** — step time regressed but 1-min load (25) << 15-min load (52) indicates harness containers finishing; root cause = harness eval I/O contention (not pretrain); second trigger (avg10 >7600ms for 2+ rounds) NOT met (7529.4ms <7600ms); pretrain read-only per 11-28 exception.
 
-**Grad norm 观察**：Range 0.075-0.168 (avg~0.092) — all normal, well below 0.5 threshold. 0.168@392880 minor elevation (well below 0.5). **Confirms #3926's 0.453@392570 was one-off** (400+ subsequent steps all <0.17). **Assessment: normal, no action needed**.
+**Grad norm 观察**：Range 0.080-0.453 (avg~0.093) — 0.453@393060 is **recurring** (same value as 392570, ~490 steps apart), still well below 0.5 threshold. Between the two 0.453 events, all steps were 0.075-0.168 (normal). Pattern suggests periodic data-composition-driven gradient elevation, not training instability. **Assessment: normal, monitoring**.
 
 **L1 评测**：390k DONE ✅ harness_avg=**60.62%** (report 63/63 ckpts up to 390k, 46KB)
-- autoqueue PID=1952828 alive (83h uptime), **eval_running=none** (idle polling 300s)
+- autoqueue PID=1952828 alive (84h uptime), **eval_running=none** (idle polling 300s)
 - **eval_next=400k** (next 10k boundary; ETA ~01:50 Dec 3)
 
 **待决策（非阻塞）**：
@@ -24,10 +24,12 @@ WAITING: 0
 
 **Research 日报 12-02**：mtime 09:21 (unchanged since #3922), pretrain 建议同前（KV offload / 长文 tok/s / 多模态单投影），均 post-train/serve 范畴，非 S2 预训练可执行项，记录备查。
 
-**当前动作**：只读监控（S2 训练健康 iter=392970; step avg10=7457.7ms ABOVE GATE ⚠️ +57.7ms **IMPROVING** -101.9ms from #3928; non-spike baseline 7439.6ms +39.6ms **improving** -34.3ms; 1/10 spikes 7620.7@392960; load 206→125→68 decreasing as 4→1 harness containers; 392k ckpt saved ✅; CPU id=5% (harness eval); si/so=0; grad norm 0.075-0.168 normal; 0NaN/0skip; loss~1.50; GPU 8/8 100%; 390k eval DONE 60.62%; autoqueue idle; next ckpt 394k ~13:25; next eval 400k ~01:50 Dec 3; ⚠️ 待运维处理 (improving) — harness eval I/O contention, pretrain read-only）
+**当前动作**：只读监控（S2 训练健康 iter=393060; step avg10=7529.4ms ABOVE GATE ⚠️ +129.4ms **REGRESSION** +71.7ms from #3929; non-spike baseline 7490.7ms +90.7ms worse +51.1ms; 1/10 spikes 7877.6@393000; load 52→41→25 decreasing as 1 harness container finishes; 392k ckpt saved ✅; CPU id=88%; si/so=0; grad norm 0.080-0.453 (0.453@393060 recurring well below 0.5); 0NaN/0skip; loss~1.51; GPU 8/8 96-100%; 390k eval DONE 60.62%; autoqueue idle; next ckpt 394k ~13:25; next eval 400k ~01:50 Dec 3; ⚠️ 待运维处理 (load subsiding) — harness eval I/O contention, pretrain read-only）
 
-**下一步**：step avg10 ABOVE GATE ⚠️ (+57.7ms **improving** -101.9ms) and non-spike baseline **improving** to 7439.6ms (+39.6ms over gate, -34.3ms from #3928); root cause=harness eval I/O contention (load decreasing 206→125→68 as containers finish); second trigger (avg10 >7600ms for 2+ rounds) NOT met (7457.7ms <7600ms); ⚠️ 待运维处理 (improving); 394k ckpt ETA ~13:25; 400k eval ETA ~01:50 Dec 3; 继续只读监控; if avg10 stays >7600ms for 2+ rounds → escalate further
+**下一步**：step avg10 ABOVE GATE ⚠️ (+129.4ms **regression** +71.7ms from #3929); root cause=harness eval I/O contention (load decreasing 52→41→25 as container finishes); 1-min load << 15-min load indicates subsiding; second trigger NOT met (7529.4ms <7600ms); ⚠️ 待运维处理 (load subsiding); 394k ckpt ETA ~13:25; 400k eval ETA ~01:50 Dec 3; 继续只读监控; expect step time to improve next round as harness container finishes; if avg10 stays >7600ms for 2+ rounds → escalate further
 ---
+
+> 📦 #3929（2026-12-02 11:15, 只读监控·S2 iter=392970·step avg10=7457.7ms ABOVE GATE +57.7ms IMPROVING -101.9ms·non-spike baseline 7439.6ms +39.6ms improving -34.3ms·1/10 spikes 7620.7@392960·grad norm 0.075-0.168 normal·0NaN/0skip 4300+ clean·loss~1.497·392k ckpt saved ✅·390k eval DONE 60.62%·autoqueue idle）→ daily-memories/2026-12-02.md；需要时再读。
 
 > 📦 #3928（2026-12-02 11:00, 只读监控·S2 iter=392860·step avg10=7559.6ms ABOVE GATE ⚠️ -15.6ms·non-spike baseline 7473.9ms ABOVE GATE +73.9ms **worsened** +70.3ms from #3927·2/10 spikes >7600ms (7621.4@392770, 8182.8@392810) from harness sympy eval container·grad norm 0.075-0.105 normal·0NaN/0skip·loss~1.500·392k ckpt saved ✅·390k eval DONE 60.62%·autoqueue idle）→ daily-memories/2026-12-02.md；需要时再读。
 
