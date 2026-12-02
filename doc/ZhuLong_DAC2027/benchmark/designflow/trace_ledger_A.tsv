@@ -1066,3 +1066,4 @@ gfd5i	max7c	hfeg0pkn004	10	verification	case	SimReportDiff-001	2026-12-01 16:59
 1796211052065_0khi6	xrxiong	hfeg0pkn004	60	verification	case	EDA-Eval-DesignFlow-RhrHammerCountAuditProduce-001	2026-12-02 21:15	fresh post-scan probe r1884, sim hammer-count anomaly diagnosis
 1796193745141_steby	e0049233	hfeg0pkn004	6	pnr_signoff	case	EDA-Eval-DesignFlow-PtRegDclockAuditProduce-001	2026-12-02 21:46	
 1796008694129_nfhwz	zhenglu	hfeg0pkn004	8	eda_other	case	EDA-Eval-DesignFlow-CmpRunsetAuditProduce-001	2026-12-02 23:05	r1886 CMP runset config auditor
+1796101298346_5ndlp	e0016195	hfeg0plg54	0	eda_other	case	EDA-Eval-DesignFlow-CalibreDrcConnAuditProduce-001	2026-12-02 23:31	post-scan fresh probe leftover (r1885), Calibre DRC connectivity extraction Q&A, 26msgs/265KB
