@@ -1,6 +1,6 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
-WAITING: 1
+WAITING: 0
 > 🆕 **用户令 · 2026-12-01 — r3 eval 后：补齐 r2 predict → infra 重跑 → 存档 → 3-run HTML 报告** · ✅ 全闭环（StageA/B/C/D 全完成·StageB 82 infra cases re-evaled @13:06·3run HTML+summary regenerated @13:08·本wake commit summary JSON+push）
 >
 > **执行顺序（严格串行，r3 eval 完成后启动）**：
@@ -38,7 +38,7 @@ WAITING: 1
 
 > ✅ **用户令 · 2026-11-29 08:2x — 跑完 r2 → 妥善保存 → 启动 r3** · ✅ 全闭环（r3 eval 8/8 DONE + 3run HTML + r3 tarball + git push 2 commits 00ff819a7f+402b23a1d4）
 >
-> **当前状态 2026-12-02 17:00（wake验证）**：**StageA/B/C/D 全✅DONE** — FINAL 3-run results(denom=500,sorted by mean): zhulong 328/319/327=64.9±1.0%·pi 331/322/321=64.9±1.1%·opencode 322/326/325=64.9±0.4%·cline-patched 312/310/300=61.5±1.3%·cc 316/299/305=61.3±1.7%·hermes 300/299/302=60.1±0.3%·codex 220/216/212=43.2±0.8%·dsh 224/201/195=41.3±3.1% — **消融实验 RUNNING**：zhulong thinking=none run1·PID1647504·11/500 done·全patch_produced·0 infra·~2.5min/题·ETA~20h/组·nice19 — pretrain step avg10=7553ms超7.4s gate但低于7.6s暂停阈值·消融已nice19无需降·监控规则#2未触发暂停 — health PASS(load30/224=13%·mem avail962G·/tmp37%·/nas_train88%·gw_proxy×3 alive PID2109979/2110504/2111028·guard PID931671 alive~12d) — **本wake动作**：例行健康巡检+消融监控(git fetch→origin无新harness commit·ps确认消融predict PID1647504+子进程3556032/3556035健康运行·progress JSON=11/500全patch·log确认0 error·pretrain step监控按规则#2执行(nice19已满足·未到7.6s暂停线)·research日报2026-12-02.html无harness即时动作项·运维指令区全部✅闭环·**无pending指令·全部闭环·首行WAITING=1长睡等运维新令**·📦MEMORY=26.9KB/TASK=28.6KB(均≤32KB✅)
+> **当前状态 2026-12-02 17:20（wake验证）**：**消融实验 PARTIAL** — thinking=none run1 RUNNING(PID1647504·11/500·全patch·0infra·nice19) — 🔴 **BLOCKED: low/medium/high/xhigh 4组启动后全部失败**·根因=doubao API拒绝zhulong CLI发送的reasoning参数·错误"specified in the request are not valid: invalid value adaptive"·zhulong CLI将--thinking low映射为reasoningEffort="low"→API请求body含reasoning:{enabled:true,effort:"low"}·doubao API不支持此格式·gw_proxy的rewrite_chat_body仅处理role重写不转换reasoning参数·none组正常因reasoningEffort=undefined不发reasoning参数 — **已处置**:4个失败进程已kill(PID387218/393793/399258/400638)·清理了0-patch产物·none组未受影响继续运行 — **需运维决策**:①doubao API正确reasoning参数格式是什么(Volcengine Ark thinking:{type:"enabled"}?)②是否需修改gw_proxy转换reasoning参数(但禁止重启)③或修改zhulong CLI源码run-interactive.ts:643发送doubao兼容格式 — health PASS(load30/224=13%·mem avail962G·gw_proxy×3 alive) — **本wake动作**:例行巡检→发现新运维令(启动4组并发)→启动4组→诊断API不兼容→kill失败进程→报告阻塞·📦MEMORY=27KB/TASK=28.6KB
 >
 > ---
 
@@ -140,11 +140,11 @@ WAITING: 1
 
 ## 📊 进度快照
 
-PHASE:        全闭环待命·消融实验(zhulong thinking_none run1) RUNNING(PID1647504·11/500 done·~2.5min/题·ETA~20h/组·1worker串行·nice19)
-已完成:       11-29令08:2x全闭环(r1/r2/r3+3run HTML+tarball)·12-01令StageA/B/C/D全DONE(infra reeval+tarball+3run HTML+summary)·消融监控规则已立(commit 4beaf03047)·消融thinking_none run1进行中(11/500)
-当前动作:     例行健康巡检·监控消融predict(zhulong thinking_none run1)·11/500全patch无error·pretrain step 7553ms超gate但<7.6s暂停线·nice19已满足
-下一步:       ①持续监控消融predict进度(现11/500·ETA~20h) ②run1完成→eval→启动thinking_none run2 ③15组全完成→生成消融对比报告 ④git fetch查运维新令
-阻塞:         无
+PHASE:        消融实验PARTIAL·thinking_none run1 RUNNING(11/500)·low/med/high/xhigh BLOCKED(API不兼容)
+已完成:       11-29令全闭环·12-01令StageA/B/C/D全DONE·消融thinking_none run1进行中(11/500)·消融监控规则已立
+当前动作:     报告阻塞——doubao API拒绝reasoning参数·4组失败已kill·none组继续运行·等运维决策
+下一步:       ①等运维指示doubao reasoning参数格式 ②none组继续监控 ③修复后重启4组 ④git fetch查运维新令
+阻塞:         doubao API不支持zhulong CLI的reasoning:{enabled,effort}参数格式·需运维告知正确格式或授权修改gw_proxy/zhulong源码
 ERROR_COUNT:  0
  体积: TASK≈28.6KB / MEMORY≈27KB
 
