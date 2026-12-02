@@ -9,26 +9,26 @@ WAITING: 0
 > 2. ✅ **D1+D2 计划书审阅放行** — pretrain #3791 五条意见（数据过渡 2 步阶梯 / CP=2 smoke test / SFT:PT=70:30 / D2-6 方案 B fallback / 每级 100 步 warmup）均生效，按此执行。
 > 3. ✅ **D2 packing 补丁放行** — pretrain #3833 审阅通过，D2 启动前应用 `run/data/d2_packing.patch`（3 CLI flag，默认 False=向后兼容）。
 
-> 🔧 **心跳 · 2026-12-02 (R1435) — iter=398,760/700k(56.96%) · GPU 8/8 @96-100% ✅ · **step avg15≈7600ms (elevated, AT SIGSTOP'd since 22:51, watcher managing)** · **⏸ AgentTrove state=T (.bin=13GB, SIGSTOP'd since 22:51:33)** · **🟢 si/so=0** ✅ · D1 分词 **7/8 done + AT cycling** · 4 watchers alive · **🟢 S2 方案E 48,760+步0 OOM** · **🟢 .12 MemAvail=956G / .29 MemAvail=1004G** · /nas_train 88% / /nas_user 67%
+> 🔧 **心跳 · 2026-12-02 (R1436) — iter=398,828/700k(56.98%) · GPU 8/8 @96-100% ✅ · **step avg10≈7552ms (elevated, AT SIGSTOP'd since 22:51, watcher managing)** · **⏸ AgentTrove state=T (.bin=13.7GB, SIGSTOP'd since 22:51:33)** · **🟢 si/so=0** ✅ · D1 分词 **7/8 done + AT paused** · 4 watchers alive · **🟢 S2 方案E 48,828+步0 OOM** · **🟢 .12 MemAvail=956G / .29 MemAvail=1005G** · /nas_train 88% / /nas_user 67%
 >
-> **本轮巡检结果（local .12 + .29 SSH读取 ~23:17 CST）**：
-> 1. **S2 训练**：iter=**398,760**/700k(56.96%) · 0 OOM/0 NaN/0 skip · **48,760 steps since 350k restart** · GPU 8/8 @96-100% · latest ckpt=398,000
->    - **S2 OOM 方案E完全验证**：48,760+ 步 0 OOM ✅ · loss=1.477 lr=1e-3(stable) · next ckpt=400k ETA~02:00 Dec3 · eval_next=400k ETA~02:10 Dec3 · 390k eval DONE harness_avg=60.62%
->    - step time: last 15 steps (iter 398620→398760) range 7267-8486ms. avg15≈7600ms. One 8486ms spike at iter 398660 (NFS hiccup, one-off). Even excluding spike, avg≈7500ms — slightly above 7.4s baseline. AT SIGSTOP'd since 22:51:33 but step time remains ~7.5-7.6s, likely residual NFS variability + harness I/O on .29. Training healthy (0 NaN/0 skip, GPU 100%, loss stable). Watcher correctly holding AT paused.
-> 2. **内存**：.12 AnonPages=**877G** MemAvail=**956G** Cached=687G SwapFree=7.1G si/so=0 ✅ · .29 AnonPages=**873G** MemAvail=**1004G** Cached=516G SwapFree=168K(残留) si/so=0 ✅ · vmstat 双节点 si/so=0 ✅ · .12 bo≈0-36 (low I/O) · .12 CPU idle=92-96%
-> 3. **D1 分词**：⏳ **7/8 done + AgentTrove CYCLED (state=T, SIGSTOP'd)**
+> **本轮巡检结果（local .12 + .29 SSH读取 ~23:24 CST）**：
+> 1. **S2 训练**：iter=**398,828**/700k(56.98%) · 0 OOM/0 NaN/0 skip · **48,828 steps since 350k restart** · GPU 8/8 @96-100% · latest ckpt=398,000(next=400k ETA~02:00 Dec3)
+>    - **S2 OOM 方案E完全验证**：48,828+ 步 0 OOM ✅ · TB: lm_loss=1.5395 lr=1e-3(stable) grad-norm=0.1549 loss-scale=1.0 · 390k eval DONE harness_avg=60.62%
+>    - step time: at_step_watcher avg10=7552ms (23:21:45 reading). AT SIGSTOP'd since 22:51:33, step time remains ~7.5-7.6s — likely residual NFS variability + harness I/O on .29. Training healthy (0 NaN, GPU 100%, loss stable). Watcher correctly holding AT paused.
+> 2. **内存**：.12 AnonPages=**877G** MemAvail=**956G** Cached=687G SwapFree=6.5G si/so=0 ✅ · .29 AnonPages=**873G** MemAvail=**1005G** Cached=513G SwapFree=172K(残留) si/so=0 ✅ · vmstat .12 si/so=0 bo≈0-20 ✅ CPU idle=90-93%
+> 3. **D1 分词**：⏳ **7/8 done + AgentTrove PAUSED (state=T, SIGSTOP'd)**
 >    - done (.bin+.idx+.done verified): AgentInstruct✅(8.4M) / CodeContests✅(56M) / Magicoder✅(153M) / MetaMathQA✅(340M) / NuminaMath-CoT✅(1.6G) / OpenCodeReasoning✅(255M+.done) / OpenMathInstruct-2✅(31G+.done)
->    - **running (paused)**: AgentTrove (PID 3666179, .12, **state=T** (SIGSTOP'd 22:51:33), .bin=**13GB** frozen, no .idx yet, input=17GB parquet, elapsed ~4.5h, 32 compile workers sleeping)
->    - at_step_watcher: CONT_GATE=7400ms / STOP_GATE=7500ms. Last reading 23:15:42 avg10=7641ms (AT_state=T, low_count=0). Step time not yet below 7400×2 to SIGCONT. **Auto-cycling working correctly.**
->    - AT completion ETA: ~4GB .bin remaining → ~3-6h active (ETA ~Dec 3 06:00-10:00). D1 starts after S2 (ETA ~Dec 25), non-blocking.
-> 4. **Watchers** ✅ 4 active：s2_mem_monitor(.12, PID 2529386, elapsed ~4.1d) / d1_autostart_watcher(.12, PID 121377, elapsed ~10.3h) / at_done_marker(.12, PID 3128493, elapsed ~19.5h) / **at_step_watcher(.12, PID 489796, elapsed ~2.4h, STOP=7500/CONT=7400, AT_state=T)** ✅
+>    - **running (paused)**: AgentTrove (PID 3666179, .12, **state=T** (SIGSTOP'd 22:51:33), .bin=**13.7GB** frozen, no .idx yet, input=17GB parquet, elapsed ~4.7h, 32 compile workers sleeping)
+>    - at_step_watcher: CONT_GATE=7400ms / STOP_GATE=7500ms. Last reading 23:21:45 avg10=7552ms (AT_state=T, low_count=0). Step time not yet below 7400×2 to SIGCONT. **Auto-cycling working correctly.**
+>    - AT completion ETA: ~3-4GB .bin remaining → ~3-6h active (ETA ~Dec 3 06:00-10:00). D1 starts after S2 (ETA ~Dec 25), non-blocking.
+> 4. **Watchers** ✅ 4 active：s2_mem_monitor(.12, PID 2529386, elapsed ~4.1d) / d1_autostart_watcher(.12, PID 121377, elapsed ~10.5h) / at_done_marker(.12, PID 3128493, elapsed ~19.7h) / **at_step_watcher(.12, PID 489796, elapsed ~2.5h, STOP=7500/CONT=7400, AT_state=T)** ✅
 > 5. **D2**：✅ longdoc 5源138GB + synth retrieval 560MB on disk · ✅ packing patch (2405B) 已放行 (user 2026-12-02) · ✅ 三项放行令生效(LR/D1D2计划/D2 packing)
 > 6. **磁盘**：/nas_train 88%(26T avail) / /nas_user 67%(38T avail)
 > 7. **Harness on .29**: gw_proxy + resource_guard alive. Low I/O impact.
 >
-> **本轮动作**：① git pull ✅ (already up to date) ② local .12 巡检: AnonPages=877G MemAvail=956G Cached=687G SwapFree=7.1G si/so=0 ✅ vmstat si/so=0 bo≈0-36 ✅ ③ .29 SSH巡检: AnonPages=873G MemAvail=1004G Cached=516G SwapFree=168K si/so=0 ✅ GPU 8/8 @96-100% ✅ ④ .29 training log: iter=398760, loss=1.477, 0 NaN/0 skip, step=7535ms (last entry) ⑤ at_step_watcher: avg10=7641ms at 23:15, AT_state=T (correctly paused) ⑥ AT: PID 3666179 alive, state=T, .bin=13GB (frozen), 32 compile workers sleeping ⑦ D1 7/8 verified (OpenCodeReasoning .done confirmed at opencode_text_document.done) ⑧ 4 watchers alive ✅ ⑨ disk: /nas_train 88% / /nas_user 67% ⑩ D2: packing patch ✅ + longdoc 5源 ✅ + synth retrieval ✅
+> **本轮动作**：① git pull ✅ (already up to date) ② local .12 巡检: AnonPages=877G MemAvail=956G Cached=687G SwapFree=6.5G si/so=0 ✅ vmstat si/so=0 bo≈0-20 CPU idle=90-93% ✅ ③ .29 SSH巡检: AnonPages=873G MemAvail=1005G Cached=513G SwapFree=172K si/so=0 ✅ GPU 8/8 @96-100% ✅ ④ TB精确读取: iter=398828, lm_loss=1.5395, lr=1e-3, grad-norm=0.1549, loss-scale=1.0, 0 NaN ✅ ⑤ at_step_watcher: avg10=7552ms at 23:21, AT_state=T (correctly paused) ⑥ AT: PID 3666179 alive, state=T, .bin=13.7GB (frozen), 32 compile workers sleeping ⑦ D1 7/8 verified ⑧ ckpt=398000, next=400k ETA~02:00 Dec3 ⑨ 磁盘检查 /nas_train 88% / /nas_user 67%
 >
-> **下一步**：① **AT auto-cycling continues** — step avg10 needs to drop below 7400ms for 2 consecutive readings (~2min) to SIGCONT; currently 7641ms, may take 10-20 min to recover as NFS variability settles ② AT .bin 13GB→~17GB, ETA ~3-6h active once resumed ③ AT 完成后 → at_done_marker 写 .done → D1 全 8 源分词完成 ④ D1 全部 done → pre-blend → gen_blend --verify ⑤ eval_next=400k ETA~02:10 Dec3 ⑥ D2 packing 补丁已放行, D2 启动前应用 ⑦ next ckpt=400k ETA~02:00 Dec3
+> **下一步**：① **AT auto-cycling continues** — step avg10 needs to drop below 7400ms for 2 consecutive readings (~2min) to SIGCONT; currently 7552ms, may take 10-20 min to recover as NFS variability settles ② AT .bin 13.7GB→~17GB, ETA ~3-6h active once resumed ③ AT 完成后 → at_done_marker 写 .done → D1 全 8 源分词完成 ④ D1 全部 done → pre-blend → gen_blend --verify ⑤ next ckpt=400k ETA~02:00 Dec3 ⑥ D2 packing 补丁已放行, D2 启动前应用 ⑦ eval_next=400k
 
 > 📋 **2026-11-30 用户令 · data 负责 Decay D1+D2 计划书后续维护与实施**
 >
@@ -233,9 +233,9 @@ WAITING: 0
 ```
 PHASE:        D1+D2 数据准备实施
 已完成:       S2 blend切换✅ / S2 OOM方案E✅(48,000+步0 OOM, v8最终验证) / 计划书自审✅ / 黑名单基础+扩展重建✅ / D1源下载8/8✅ / 通用转换器✅ / 8源转换✅ / D1污染检查8/8✅ / D1 token估算✅ / SFT分词脚本定位✅ / DECAY_D1D2_PLAN.md更新✅ / D1分词脚本✅ / D2长文档源下载10/10(268GB)✅ / D2合成检索脚本✅ / D2长文档格式调研✅ / D2长文档转换器✅ / D2 packing补丁就绪✅ / D2全5源转换器就绪✅ / D1全8源parquet验证✅ / pretrain D1+D2 review回复✅ / D2合成检索数据生成✅ / D2长文档转换ALL 5源DONE✅ / D1 blend TSV模板创建✅ / LR schedule修正已采纳✅ / D2全5源manifests验证✅ / D2 multihop+nolima生成器实现+数据生成✅ / 三项放行令生效✅(LR/D1D2计划/D2 packing) / D1分词7/8 DONE✅(AgentInstruct/CodeContests/Magicoder/MetaMathQA/NuminaMath-CoT/OpenCodeReasoning/OpenMathInstruct-2 全.idx+.done验证通过)
-当前动作:     S2 iter≈398,450+(56.9%) · ⚠️step avg10=7497ms(above 7.4s gate, AT CPU contention, watcher cycling STOP=7500 imminent) · ▶️AgentTrove state=R(.bin=13.2GB growing ~1.8MB/s) · ✅ALL 4 watchers alive · .12 MemAvail=954G · .29 MemAvail=1004G · si/so=0 ✅ · harness run_verified 1 worker on .29
-下一步:       ①AT auto-cycling(watcher SIGSTOP/SIGCONT, .bin 13.2GB→~48GB, ETA~Dec3 04:00-08:00) ②D1全done→pre-blend→blend TSV→gen_blend --verify ③eval_next=400k ETA~02:00 Dec3 ④D2 packing补丁已放行,D2启动前应用 ⑤next ckpt=400k ETA~01:50 Dec3
-阻塞:         无（S2训练0OOM/0NaN/GPU8/8@100%/si/so=0稳定; 内存充足>954G; AT running with auto-cycling; AT完成后非阻塞,D1 starts ~Dec 25）
+当前动作:     S2 iter=398,828/700k(56.98%) · step avg10≈7552ms(slightly elevated, AT SIGSTOP'd since 22:51, watcher managing) · ⏸AgentTrove state=T(.bin=13.7GB frozen) · ✅ALL 4 watchers alive · .12 MemAvail=956G · .29 MemAvail=1005G · si/so=0 ✅ · 48,828 steps 0 OOM
+下一步:       ①AT auto-cycling(watcher SIGSTOP/SIGCONT, .bin 13.7GB→~17GB, ETA~Dec3 06:00-10:00) ②D1全done→pre-blend→blend TSV→gen_blend --verify ③next ckpt=400k ETA~02:00 Dec3 ④D2 packing补丁已放行,D2启动前应用 ⑤eval_next=400k
+阻塞:         无（S2训练0OOM/0NaN/GPU8/8@100%/si/so=0稳定; 内存充足>956G; AT paused with auto-cycling; AT完成后非阻塞,D1 starts ~Dec 25）
 ERROR_COUNT:  0
 ```
 
