@@ -56,6 +56,8 @@ WAITING: 1
 
 > ✅ **用户令 · 2026-11-29 08:2x — 跑完 r2 → 妥善保存 → 启动 r3** · ✅ 全闭环（r3 eval 8/8 DONE + 3run HTML + r3 tarball + git push 2 commits 00ff819a7f+402b23a1d4）
 >
+> **当前状态 2026-12-03 01:57（wake验证）**：**消融full run RUNNING·5臂261/2500(10.4%)·0空patch✅** — 5臂predict进程全活(none57/low72/medium56/high20/xhigh56 of 500·high臂最慢~10/h ETA~48h·其余~28-36/h ETA~12-16h)·100%非空patch✅·5臂隔离确认(独立workdir/predictions/per-arm gw_proxy usage log全在)·health PASS(load27.34/224·mem avail954G·guard931671✅·harness CPU~16.5%/RSS正常)·pretrain step avg10=7419ms marginally above gate但trending DOWN·latest3avg=7368ms BELOW gate✅·0个429/quota失败(9个grep匹配均为patch中文字·非infra失败) — 下轮wake: 继续监控5臂predict进度·某臂500完成→eval pipeline·pretrain连续2轮>7.6s则暂停·📦MEMORY≈29.1KB/TASK≈27.9KB(均≤32KB✅)
+
 > **当前状态 2026-12-03 00:13（wake验证）**：**消融v2 full run RUNNING·5臂30/2500·canary15/15全resolved** — 5臂predict进程全活(none7/low7/med5/high3/xhigh8 of 500·high臂最慢avg_wall442s)·100%非空patch✅·canary eval 15/15 resolved 0 infra(django-11066/11099/11179×5臂)·per-arm gw_proxy usage log已写入(修复canary期bug·5个/tmp/gw_proxy_usage_{arm}_run1.jsonl)·5臂隔离确认(独立workdir/predictions/eval目录/thinking flag)·health PASS(load27.77/224·mem avail956G·guard931671✅·harness CPU28.3%/RSS1.2GB)·pretrain step avg10=7492ms(>7.4s gate但<7.5s阈值·趋势改善·无需降速) — 下轮wake: 继续监控5臂predict进度·pretrain连续2轮>7.6s则暂停·完成后eval·📦MEMORY≈28KB/TASK≈29KB(均≤32KB✅)
 >
 > **当前状态 2026-12-02 23:11（wake验证）**：**消融v2 canary全PASS(5臂×3题predict+eval DONE)·启动500题full run** — **canary三_criteria全PASS**: ①thinking改变上游行为✅(直连API:disabled=0/1.2s→enabled=108/3.7s→enabled+effort_high=139/15.3s单调递增·per-arm proxy:effort=high→149 reasoning·patch差异:django-11099 4/5不同) ②patch非空✅(15/15) ③五臂eval JSON独立目录✅(5个unique logs/evaluation/verified_full_zhulong_thinking_{arm}_run1_zhulong/·各3 report.json·全resolved=3/failed=0/infra=0) — **已知bug**: per-arm gw_proxy usage log未写入(GW_USAGE_LOG env正确但文件不存在·非阻塞·shared log仍工作) — **full run启动**: `bash launch_ablation_v2.sh full`·5臂并行·PREDICT_WORKERS=1·nice19·canary 3题resume skip·余497题predict — health PASS(load27/224·mem avail957G·guard931671✅) — 下轮wake: 检查full run进度(predict完成率·pretrain step≤7.4s)→完成后eval·📦MEMORY≈30KB/TASK≈29KB(均≤32KB✅)
@@ -160,13 +162,13 @@ WAITING: 1
 
 ## 📊 进度快照
 
-PHASE:        消融v2 FULL RUN RUNNING(旧voided·bug已修·canary全PASS)·none6/low7/med6/high4/xhigh6
-已完成:       11-29令全闭环·12-01令StageA/B/C/D全DONE·消融v1旧3bug修复(RUN_ID/WORKDIR/proxy隔离+thinking export+infra分类)·canary v2 5臂×3题全PASS·full 500×5 RUNNING
-当前动作:     监控消融v2 full run(5臂各4-7/500·刚启动~4min)·none臂6/6全非空patch(bug修复确认)·pretrain step avg11=7667ms ABOVE GATE(1st round·2nd连续则暂停)
-下一步:       ①监控5臂进度到500 ②某臂完成(500/500)后触发eval pipeline(per-arm独立run_id) ③生成消融对比报告(Pass@1+token效率+显著性) ④pretrain连续2轮>7.6s则暂停 ⑤git fetch查新令
+PHASE:        消融 full run RUNNING(5臂predict进行中)·none57/low72/medium56/high20/xhigh56=261/2500(10.4%)
+已完成:       11-29令全闭环·12-01令StageA/B/C/D全DONE·消融bug修复(RUN_ID/WORKDIR/proxy隔离+thinking export+infra分类)·canary 5臂×3题全PASS·full 500×5 RUNNING
+当前动作:     监控消融full run(5臂predict 261/2500=10.4%·0空patch✅·high臂最慢20/500)·5臂隔离确认(独立workdir/predictions/usage log)·pretrain step avg10=7419ms marginally above gate但trending DOWN·latest3avg=7368ms BELOW gate✅
+下一步:       ①监控5臂进度到500(high臂最慢~10/h ETA~48h·其余~28-36/h ETA~12-16h) ②某臂完成(500/500)后触发eval pipeline(per-arm独立run_id) ③生成消融对比报告(Pass@1+token效率+显著性) ④pretrain连续2轮>7.6s则暂停 ⑤git fetch查新令
 阻塞:         无
 ERROR_COUNT:  0
- 体积: TASK≈28.6KB / MEMORY≈29KB
+ 体积: TASK≈27.9KB / MEMORY≈29.1KB
 
 > 📋 **run2-eval + run3 执行计划（08:2x令·待predict完成后执行·严格串行）**
 > **阶段A收尾**：① run2 predict全8路各500(zhulong499?)完成 ② 重命名 default→_run2：`mv predictions_doubao_pro predictions_doubao_pro_run2` + `progress_doubao_pro_<h>.json→_run2` ③ eval每路：`cd swebench_verified_full && EVAL_TAG=doubao_pro_run2_ PRED_SUBDIR=predictions_doubao_pro_run2 RUN_ID_PREFIX=verified_full_run2 MODEL_SUFFIX=doubao-seed-2.0-pro-cloud nice -n19 OMP_NUM_THREADS=8 python3 run_verified_full.py eval --harness <h>`(CPU>8000%即kill·eval题重eval) ④ `python3 gen_report_doubao_pro_8way_repro.py` 生成r1vsr2对比(翻转矩阵+McNemar) ⑤ commit `harness: 11-29令 r2 done`
