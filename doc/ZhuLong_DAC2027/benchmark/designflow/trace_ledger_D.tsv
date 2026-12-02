@@ -2233,3 +2233,4 @@ xiqxa	junxu	hfeg0pjn200	430	waveform	parked	skip:design-doc-only	2026-12-02 00:5
 1794796391826_8pb89.messages.json	robin1l	hfeg0plg85	99	schematic_netlist	parked		2026-12-02 18:10	doc-search Q&A (how to replace shape with via in Aether); deliverable=knowledge not computed artifact; L1-offline reframe contrived (API-sequence-planner weak teeth, fake-print-API-names passes); L2.live pyAether grading needs Aether cellview+via-def fixture setup too heavy for budget; park for L2.live track later
 1795397018269_lu0jp.messages.json	tongfanl	hfeg0plg99	28	schematic_netlist	case	AgingMatrixJobStatusProduce-001	2026-12-02 18:34	
 1788941297292_dzsxl.messages.json	wellesc	hfeg0pkn004	29	schematic_netlist	parked		2026-12-02 18:53	stale: session file deleted post-scan (2026-09 trace rotated); 8lcjv/23yq9/ty5vg also automount-inaccessible
+1795568271644_wimrz	my7li	hfeg0pkn005	3925	schematic_netlist	case	EDA-Eval-DesignFlow-AbusBitmapCsvParseProduce-001	2026-12-02 19:51	
