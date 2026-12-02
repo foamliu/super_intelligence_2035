@@ -1029,3 +1029,38 @@ WAITING: 0（r1732: 交付 EDA-Eval-DesignFlow-XrunStubGen-001 (eda_other L1) ·
 → r1813 详块见 daily_A_2026-12-01.md §r1813（r1813: 交付 NetlistActiveNProbeGen-001 digital L1, dzvj2 单轮闭环, 12 断言, covered 600→601. 详 daily §r1813）
 → r1812 详块见 daily_A_2026-12-01.md §r1812（r1812: 交付 OdeccEcsTable-001 digital L1, kpi05 DEBT 收口, 12 断言, covered 600. 详 daily §r1812）
 
+
+
+## 归档块 · 2026-12-02 r1866 瘦身 · A1（r1816–r1847 详块指针，verbatim 搬自 MEMORY）
+
+→ r1847 详块见 daily_A_2026-12-01.md §r1847（r1847: 交付 UvdInstallDiscoverAudit-001 eda_other L1, 1z9z3(jason17w) 单轮闭环, 12 断言, covered 632→633. 详 daily §r1847）
+→ r1846 详块见 daily_A_2026-12-01.md §r1846（r1846: 交付 RepoUploadAuditProduce-001 verification L1, eqhgz(wellesc mc206) 单轮闭环, 14 断言, covered 631→632. 详 daily §r1846）
+→ r1845 详块见 daily_A_2026-12-01.md §r1845（r1845: 交付 WavepathNonwaiveExtract-001 verification L1, 2ek13(max7c@hfeg0pkn004 mc17) 单轮闭环, 13 断言, B 档 synthesized, covered 630→631. 详 daily §r1845）
+→ r1844 详块见 daily_A_2026-12-01.md §r1844（r1844: 交付 RandTbCoverageAuditProduce-001 eda_other L1, 7bjmu(wellesc@hfeg0pkn004 mc42) 单轮闭环, 13 断言, A 档 trace-faithful, covered 629→630. 详 daily §r1844）
+→ r1841 详块见 daily_A_2026-12-01.md §r1841（r1841: 交付 XrunNetlistPortConnDiagnose-001 verification L1, lsl0c(meng1l@hfeg0pkn005 mc2917) 单轮闭环, 13 断言, B 档 synthesized, covered 626→627. 详 daily §r1841）
+→ r1840 详块见 daily_A_2026-12-01.md §r1840（r1840: 交付 WaveviewLabelExtract-001 verification L1, z7yke(alexli@hfeg0pkn004 mc18) 单轮闭环, 12 断言, A 档 trace-faithful, covered 625→626. 详 daily §r1840）
+→ r1839 详块见 daily_A_2026-12-01.md §r1839（r1839: 交付 BuildGridResample-001 verification L1, t9ma0(rongjiez mc17) 单轮闭环, 12 断言, A 档 trace-faithful, covered 624→625. 详 daily §r1839）
+→ r1838 详块见 daily_A_2026-12-01.md §r1838（r1838: 交付 CdlLibCoverageAudit-001 eda_other L1, yv34j(sierraw mc11), 12 断言, covered 623→624. 详 daily §r1838）
+→ r1837 详块见 daily_A_2026-12-01.md §r1837（r1837: 交付 SimReportDiff-001 verification L1, gfd5i(max7c mc10), 13 断言, covered 622→623. 详 daily §r1837）
+→ r1836 详块见 daily_A_2026-12-01.md §r1836（r1836: 交付 RtlModuleHierarchyProbe-001 digital L1, 2tujj(e0024597@hfeg0plg54 mc21), 13 断言, covered 621→622. 详 daily §r1836）
+→ r1835 详块见 daily_A_2026-12-01.md §r1835（r1835: 交付 NetlistDiscoverAuditProduce-001 eda_other L1, uwdwt(max7c@hfeg0pkn004 mc17), 12 断言, covered 620→621. 详 daily §r1835）
+→ r1834 详块见 daily_A_2026-12-01.md §r1834（r1834: 交付 VsimBgWaitTransformProduce-001 verification L1, h5t4d(max7c mc21), 12 断言, covered 619→620. 详 daily §r1834）
+→ r1833 详块见 daily_A_2026-12-01.md §r1833（r1833: 交付 SimMatrixJobAuditProduce-001 eda_other L1, vjetl, 13 断言, covered 618→619. 详 daily §r1833）
+→ r1832 详块见 daily_A_2026-12-01.md §r1832（r1832: 交付 Lpddr6PatternIntent-001 verification L1, 65zhe 单轮闭环, 13 断言, covered 617→618. 详 daily §r1832）
+→ r1831 详块见 daily_A_2026-12-01.md §r1831（r1831: 交付 FmRtl2RtlDiagnoseProduce-001 verification L1, 8v6w7, 12 断言, covered 616→617. 详 daily §r1831）
+→ r1830 详块见 daily_A_2026-12-01.md §r1830（r1830: 交付 SimFailDiagnoseProduce-001 verification L1, pu7oi(sfeng mc60), 12 断言, covered 615→616. 详 daily §r1830）
+→ r1829 详块见 daily_A_2026-12-01.md §r1829（r1829: 交付 MpqCfgParseProduce-001 eda_other L1, rongjiez/huf68, 12 断言, covered 614→615. 详 daily §r1829）
+→ r1828 详块见 daily_A_2026-12-01.md §r1828（r1828: 交付 BumpVddDistMarkProduce-001 pnr_signoff L1, leo27li/cp0dz 单轮闭环, 12 断言, covered 613→614. 详 daily §r1828）
+→ r1827 详块见 daily_A_2026-12-01.md §r1827（r1827: 交付 SvStructFieldInferProduce-001 verification L1, szcao/4rqqz 单轮闭环, 11 断言, covered 612→613. 详 daily §r1827）
+→ r1826 详块见 daily_A_2026-12-01.md §r1826（r1826: 交付 VlgNetlistByLibProduce-001 eda_other L1, wellesc/w9umx 单轮闭环, 16 断言, covered 611→612. 详 daily §r1826）
+→ r1825 详块见 daily_A_2026-12-01.md §r1805（r1825: 交付 SimProbeTclOptProduce-001 verification L1, alanji/l94a0 单轮闭环, 12 断言, covered 610→611. 详 daily §r1805/§r1825）
+→ r1824 详块见 daily_A_2026-12-01.md §r1824（r1824: 交付 SvSymbolLocateProduce-001 verification L1, eva1li/znvyj, 12 断言, covered 609→610. 详 daily §r1824）
+→ r1823 详块见 daily_A_2026-12-01.md §r1823（r1823: 交付 SvStructFieldInitLocate-001 verification L1, chunfang/kv7z1 单轮闭环, 11 断言, covered 608→609. signal_init_locator.py 解析 typedef/var-decl/resolved-chain/direct-assign/task-load(loadonepin case-pin)/usage/default_init. 详 daily §r1823）
+→ r1822 详块见 daily_A_2026-12-01.md §r1822（r1822: 交付 PackSimProjectProduce-001 eda_other L1, jason17w/p6k6b 单轮闭环, 13 断言, covered 607→608. pack_sim_project.py 打包仿真工程为自包含副本. 详 daily §r1822）
+→ r1821 详块见 daily_A_2026-12-01.md §r1821（r1821: 交付 RunLogAuditProduce-001 verification L1, e0039602/leymg 单轮闭环, 13 断言, covered 606→607. runlog_audit.py regex 解析终端 stdout 日志标记行. 详 daily §r1821）
+→ r1820 详块见 daily_A_2026-12-01.md §r1820（r1820: 交付 SimStatusAuditProduce-001 verification L1, wellesc/9bjmc, 12 断言, covered 605→606. 详 daily §r1820）
+
+→ r1819 详块见 daily_A_2026-12-01.md §r1819（r1819: 交付 FmLecReportParse-001 verification L1, wellesc/0qdzh 单轮闭环, 18 断言, covered 604→605. fm_shell LEC 日志结构化解析, 真跑 fm_shell V-2023.12-SP5@hfhds201. 详 daily §r1819）
+→ r1818 详块见 daily_A_2026-12-01.md §r1818（r1818: 交付 XrunCompileDiagProduce-001 verification L1, ruisongs/sjvgb 单轮闭环, 13 断言, covered 603→604. 详 daily §r1818）
+→ r1817 详块见 daily_A_2026-12-01.md §r1817（r1817: 交付 SramVcdProbeCompare-001 verification L1, jzlbn 单轮闭环, 13 断言, covered 603 不变(jzlbn 已有 sibling FsdbVerdiInteg-001, 本轮加第 2 子任务 sibling). 取 VCD 探针时刻信号抽取+dut_q/Q_REF 4 态比对子任务, B 档 synthesized, 13 断言. ref PASS + 3 negative 全 FAIL, SKIP_RUN 框架通过. DEDUP/LIVE-NL/LITE_FIX 全清, covered 603/5432=11.1%）
+→ r1816 详块见 daily_A_2026-12-01.md §r1816（交付 StaRunDirCompare-001 pnr_signoff L1, uyvi5, 13 断言, covered 603 不变(sibling)，原文见 ARCHIVE 块 A2）
