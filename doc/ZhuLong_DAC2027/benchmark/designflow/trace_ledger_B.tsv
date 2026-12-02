@@ -1987,3 +1987,4 @@ rsipm	yansonw	hfeg0plg54	162	spice_sim	parked		2026-12-02 21:47	r1696: MQAP2 MCP
 1796199186752_7ayvl.messages.json	lucaslu	hfeg0pkn001	335	spice_sim	parked		2026-12-03 00:54	off-B: calibre104/pyAether14 dominant (physical verify C-shard), hspice9 spectre4 minor kw
 1795658528369_4dnbw.messages.json	e0048306	hfeg0pkn004	196	spice_sim	parked		2026-12-03 00:54	off-B: netlist164/cellview139/schematic139/virtuoso53 dominant (schematic capture D-shard), spectre11 minor kw
 1796128016439_j3kjc.messages.json	e0047695	hfeg0pkn004	196	spice_sim	parked		2026-12-03 00:54	off-B: cellview29/skill15/dbGet7 dominant (virtuoso SKILL D-shard), spectre7 minor kw
+1795771870410_48oxt	zoeyli	hfeg0pkn005	130	spice_sim	case	EDA-Eval-DesignFlow-SpfBitlineCapBalanceProduce-001	2026-12-03 02:38	
