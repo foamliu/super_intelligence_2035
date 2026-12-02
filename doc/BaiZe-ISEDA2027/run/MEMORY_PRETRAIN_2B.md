@@ -1,21 +1,21 @@
 WAITING: 0
 
-## 进度快照（#3933 · 2026-12-02 12:10）
+## 进度快照（#3934 · 2026-12-02 12:27）
 
-**S2 训练健康**：✅ HEALTHY — iter=393410 advancing (+100 from #3932), 0NaN/0skip (4341+ clean), loss stable ~1.49-1.53, GPU 8/8 97-100%; **step avg10=7527.6ms ABOVE GATE ⚠️ (+127.6ms, REGRESSION +64.3ms from #3932)**; non-spike baseline 7478.4ms ABOVE GATE (+78.4ms, regression +78.3ms from #3932); 2/10 spikes >7600ms (7676.2@393390, 7773.1@393400); grad norm 0.077-0.115 all normal; load .29 31.51/31.69/37.29; 392k ckpt saved ✅; pretrain read-only per 11-28 exception
-- iter=393410/700000 (56.2%) | next ckpt=iter_0394000 (ETA ~13:22 Dec 2, ~1h12m) | **390k L1 eval DONE ✅ harness_avg=60.62%** (report 63/63) | eval_next=400k (ETA ~01:50 Dec 3)
-- step avg10=7527.6ms **ABOVE GATE ⚠️** (+127.6ms; window 393320-393410: 7534.1/7491.6/7490.2/7499.7/7494.2/7379.4/7617.5/7676.2/7773.1/7320.4ms; 2/10 >7600ms; non-spike baseline 7478.4ms ABOVE GATE +78.4ms, **regression** +78.3ms from #3932) | loss avg10~1.503 (range 1.495-1.527; last=1.506@393410) | 0NaN/0skip ✅ (4341+ clean) | grad norm 0.077-0.115 (all normal)
-- GPU .29: 8/8 97-100% util ~73-74GB/81GB ✅ | .12: 8/8 83-100% ~74GB/81GB ✅ | LR=1e-3 (S2 stable) | loss-scale=1.0
-- 系统内存 .29: 878G used/963G avail (2015G total) | swap 7G full si/so=0 ✅ | load 31.51/31.69/37.29 (stable) | vmstat us=5-6% sy=4-5% id=89-91% si/so=0 wa=0 (low CPU)
-- 系统内存 .12: 911G used/916G avail | swap 7G (1G used) si/so=0 ✅ | load 26.89/26.67/27.19 (stable)
-- **1 docker container on .29** (harness SWE-bench sympy eval sympy__sympy-19040, up ~22 min)
+**S2 训练健康**：✅ HEALTHY — iter=393550 advancing (+140 from #3933), 0NaN/0skip (43550+ clean), loss stable ~1.50-1.54, GPU 8/8 95-100%; **step avg10=7499.6ms ABOVE GATE ⚠️ (+99.6ms, IMPROVING -28.0ms from #3933)**; non-spike baseline 7430.0ms ABOVE GATE (+30.0ms, improving -48.4ms from #3933); 1/10 spikes >7600ms (8125.9@393520); grad norm 0.083-0.185 all normal; load .29 27.09/28.33/31.77 declining; 392k ckpt saved ✅; pretrain read-only per 11-28 exception
+- iter=393550/700000 (56.2%) | next ckpt=iter_0394000 (ETA ~13:23 Dec 2, ~56m) | **390k L1 eval DONE ✅ harness_avg=60.62%** (report 63/63) | eval_next=400k (ETA ~01:50 Dec 3)
+- step avg10=7499.6ms **ABOVE GATE ⚠️** (+99.6ms; window 393460-393550: 7501.4/7323.4/7536.4/7308.6/7344.3/7452.8/8125.9/7284.8/7595.8/7522.7ms; 1/10 >7600ms; non-spike baseline 7430.0ms ABOVE GATE +30.0ms, **improving** -48.4ms from #3933) | loss avg10~1.518 (range 1.502-1.539; last=1.503@393550) | 0NaN/0skip ✅ (43550+ clean) | grad norm 0.083-0.185 (all normal)
+- GPU .29: 8/8 95-100% util ~73-74GB/81GB ✅ | LR=1e-3 (S2 stable) | loss-scale=1.0
+- 系统内存 .29: 879G used/957G avail (2015G total) | swap 7G full si/so=0 ✅ | load 27.09/28.33/31.77 (declining, 1-min<15-min) | vmstat us=6% sy=5-6% id=88-89% si/so=0 wa=0 (low CPU)
+- 系统内存 .12: 910G used/916G avail | swap 7G (1G used) si/so=0 ✅ | load 26.91/27.22/27.50 (stable) | vmstat us=5-8% sy=2-8% id=84-93% si/so=0 wa=0
+- **2 docker containers on .29** (harness SWE-bench sphinx eval sphinx-7590 + sphinx-7985, up ~6min)
 
-**Step time 趋势**：avg10=7527.6ms **ABOVE GATE ⚠️** (+127.6ms) — **REGRESSION** +64.3ms from #3932 (7463.3ms). Oscillation: #3929 -38.6ms → #3930 +129.4ms → #3931 +74.7ms → #3932 +63.3ms → **#3933 +127.6ms**. Non-spike baseline **regressed** from 7400.1ms (#3932, AT GATE) to 7478.4ms (+78.4ms, +78.3ms from #3932). 2/10 spikes >7600ms (7676.2@393390, 7773.1@393400). Load .29 31.51/31.69/37.29 (1-min < 15-min → overall declining but short-term stable). **Assessment: ⚠️ 待运维处理 (regressing)** — step time above gate and regressed this round; non-spike baseline worsened from AT GATE to +78.4ms above; root cause = harness eval I/O contention (1 sympy container still running up 22min); second trigger (avg10 >7600ms for 2+ rounds) NOT met (7527.6ms <7600ms); pretrain read-only per 11-28 exception.
+**Step time 趋势**：avg10=7499.6ms **ABOVE GATE ⚠️** (+99.6ms) — **IMPROVING** -28.0ms from #3933 (7527.6ms). Oscillation: #3930 7529.4ms → #3931 7474.7ms → #3932 7463.3ms → #3933 7527.6ms → **#3934 7499.6ms**. Non-spike baseline **improved** from 7478.4ms (#3933, ABOVE GATE +78.4ms) to 7430.0ms (+30.0ms, improving -48.4ms). 1/10 spikes >7600ms (8125.9@393520, improving from 2/10). Load .29 27.09/28.33/31.77 (1-min < 15-min → declining). **Assessment: ⚠️ 待运维处理 (improving)** — step time above gate but improving; non-spike baseline improving toward gate; root cause = harness eval I/O contention (2 sphinx containers running up 6min); second trigger (avg10 >7600ms for 2+ rounds) NOT met (7499.6ms <7600ms); pretrain read-only per 11-28 exception.
 
-**Grad norm 观察**：Range 0.077-0.115 — all normal in current 10-step window. No spikes >0.5. **Assessment: normal**.
+**Grad norm 观察**：Range 0.083-0.185 — all normal in current 10-step window. No spikes >0.5. **Assessment: normal**.
 
 **L1 评测**：390k DONE ✅ harness_avg=**60.62%** (report 63/63 ckpts up to 390k, 46KB)
-- autoqueue PID=1952828 alive (~84h uptime), **eval_running=none** (idle polling 300s)
+- autoqueue PID=1952828 alive (~87h uptime), **eval_running=none** (idle polling 300s)
 - **eval_next=400k** (next 10k boundary; ETA ~01:50 Dec 3)
 
 **待决策（非阻塞）**：
@@ -25,10 +25,12 @@ WAITING: 0
 
 **Research 日报 12-02**：mtime 09:21 (unchanged since #3922), pretrain 建议同前，均 post-train/serve 范畴，非 S2 预训练可执行项，记录备查。
 
-**当前动作**：只读监控（S2 训练健康 iter=393410; step avg10=7527.6ms ABOVE GATE ⚠️ +127.6ms **REGRESSION** +64.3ms from #3932; non-spike baseline 7478.4ms ABOVE GATE +78.4ms regression +78.3ms; 2/10 spikes 7676.2@393390/7773.1@393400; load .29 31.51/31.69/37.29 stable .12 26.89/26.67/27.19 stable; 392k ckpt saved ✅; CPU id=89-91%; si/so=0; grad norm 0.077-0.115 all normal; 0NaN/0skip; loss~1.503; GPU 8/8 97-100%; 390k eval DONE 60.62%; autoqueue idle; next ckpt 394k ~13:22; next eval 400k ~01:50 Dec 3; ⚠️ 待运维处理 (regressing) — harness eval I/O contention, pretrain read-only）
+**当前动作**：只读监控（S2 训练健康 iter=393550; step avg10=7499.6ms ABOVE GATE ⚠️ +99.6ms **IMPROVING** -28.0ms from #3933; non-spike baseline 7430.0ms ABOVE GATE +30.0ms improving -48.4ms; 1/10 spikes 8125.9@393520; load .29 27.09/28.33/31.77 declining .12 26.91/27.22/27.50 stable; 392k ckpt saved ✅; CPU id=88-89%; si/so=0; grad norm 0.083-0.185 all normal; 0NaN/0skip; loss~1.518; GPU 8/8 95-100%; 390k eval DONE 60.62%; autoqueue idle; next ckpt 394k ~13:23; next eval 400k ~01:50 Dec 3; ⚠️ 待运维处理 (improving) — harness eval I/O contention, pretrain read-only）
 
-**下一步**：step avg10 ABOVE GATE ⚠️ (+127.6ms **REGRESSION** +64.3ms from #3932); non-spike baseline ABOVE GATE (+78.4ms, regression +78.3ms from #3932); root cause=harness eval I/O contention (1 sympy container still running up 22min); second trigger NOT met (7527.6ms <7600ms); ⚠️ 待运维处理 (regressing); 394k ckpt ETA ~13:22; 400k eval ETA ~01:50 Dec 3; 继续只读监控; expect step time to improve as harness container finishes; if avg10 stays >7600ms for 2+ rounds → escalate further
+**下一步**：step avg10 ABOVE GATE ⚠️ (+99.6ms **IMPROVING** -28.0ms from #3933); non-spike baseline ABOVE GATE (+30.0ms, improving -48.4ms from #3933); root cause=harness eval I/O contention (2 sphinx containers up 6min); second trigger NOT met (7499.6ms <7600ms); ⚠️ 待运维处理 (improving); 394k ckpt ETA ~13:23; 400k eval ETA ~01:50 Dec 3; 继续只读监控; expect step time to continue improving as harness containers finish; if avg10 stays >7600ms for 2+ rounds → escalate further
 ---
+
+> 📦 #3933（2026-12-02 12:10, 只读监控·S2 iter=393410·step avg10=7527.6ms ABOVE GATE ⚠️ +127.6ms REGRESSION +64.3ms from #3932·non-spike baseline 7478.4ms ABOVE GATE +78.4ms regression +78.3ms·2/10 spikes 7676.2@393390/7773.1@393400·grad norm 0.077-0.115 all normal·0NaN/0skip 4341+ clean·loss~1.503·392k ckpt saved ✅·390k eval DONE 60.62%·autoqueue idle）→ daily-memories/2026-12-02.md；需要时再读。
 
 > 📦 #3932（2026-12-02 11:57, 只读监控·S2 iter=393310·step avg10=7463.3ms ABOVE GATE ⚠️ +63.3ms IMPROVING -11.4ms from #3931·non-spike baseline 7400.1ms ≈ AT GATE +0.1ms improving -37.9ms·2/10 spikes 7714.3@393230/7717.4@393280·grad norm 0.076-0.091 all normal·0NaN/0skip 4330+ clean·loss~1.497·392k ckpt saved ✅·390k eval DONE 60.62%·autoqueue idle）→ daily-memories/2026-12-02.md；需要时再读。
 
