@@ -5764,3 +5764,6 @@
 | 2026-12-02 | 2611.41733 | GameRecreationBench: Can Multimodal Coding Agents Recreate Games through Interactive Play? | cs.CV | 收录 |
 | 2026-12-02 | 2611.41490 | RTLuminate: Illuminating RTL Code Generation with Assertion Feedback | cs.AR |
 | 2026-12-02 | 2611.41862 | Sampler Replay: Train The Sampler Not The Trainer in Reinforcement Learning with Verifiable Rewards | cs.LG |
+| 2026-12-03 | 2612.02061 | Generative Curation Yields Bigger and Better Data for Pretraining LLMs | cs.CL | 收录 |
+| 2026-12-03 | 2612.02448 | Sequence-Level Score Centering Stabilizes Off-Policy LLM Reinforcement Learning | cs.LG | 收录 |
+| 2026-12-03 | 2612.02442 | Freehand: The Bitter Lesson Comes to Agent Harnesses | cs.AI | 收录 |

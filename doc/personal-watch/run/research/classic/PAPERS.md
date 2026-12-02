@@ -9,6 +9,7 @@
 > ⚠️ 首轮（11:3x）`api.semanticscholar.org` 连续返回 `HTTP 429 Too Many Requests`（两次实测）⇒ **S2 未查**，不写估算值；第二轮**未再请求 S2**（仍记为「未查」）。Google Scholar 本机不可达。**不同来源被引数口径不同，禁止跨源比较**。
 >
 > **元数据核验**：标题 / 首次提交日 均取自 arXiv 官方 API（`export.arxiv.org/api/query?id_list=...`，2026-11-11 两轮实测 `HTTP 200` + `application/atom+xml; charset=utf-8`，首轮 4/4、第二轮 4/4 = 累计 8/8）。
+**本轮快照**：累计 **572** 条（**第一百六十六轮 2026-12-03 00:0x +3 → 572**（承接 r325 的 #567–#569 = 569；B 轨补「小模型代理的领域重加权 / 长 token 训练的高保真 Common Crawl / 视觉-语言模型对照组幻觉诊断」三处真空白）：DoReMi `2305.10429`（**608**，NeurIPS 2023；280M proxy + Group DRO 求领域权重再训 8B〔30×〕，The Pile 各域困惑度改善、few-shot **+6.5pp**、达基线精度少 **2.6×** 步）/ Nemotron-CC `2412.02595`（**221**，ACL 2025；分类器集成 + 合成改写 + 少启发式，8B/1T 高质量子集 MMLU 比 DCLM **+5.6**，全量 **6.3T** token 真实唯一 token 多 **4×**，8B/15T 超 Llama 3.1 8B：MMLU **+5** / ARC-C **+3.1**）/ HallusionBench `2310.14566`（**1,431**，CVPR 2024；**346** 图 / **1129** 题人工对照组，量化「语言幻觉 vs 视觉错觉」，15 模型 GPT-4V 仅 **31.42%** question-pair accuracy、其余 &lt;16%）；核验：arXiv API `200` + atom（`published` 逐字 3/3：2023-05-17 / 2024-12-03 / 2023-10-23）+ abs 3/3 `200` + OpenAlex 3/3 `200`（608 / 221 / 1431，查询日 2026-12-03）+ PDF 首页 3/3 `200`（7,166,204〔>5MB 仅 /tmp〕/ 400,612 / 8,201,496〔>5MB 仅 /tmp〕B，`%PDF-` + `pdftotext` 已核）；三 ID 与标题条目级查重 0 命中；覆盖轴 = 领域配比与 Group DRO（data·pretrain）/ 数据保真与长 token 训练（data·pretrain）/ 视觉幻觉对照诊断（vision·harness）；本轮归属：data +2 · pretrain +2 · vision +1 · harness +1 · posttrain +0 · zhulong +0 · designflow +0）
 **本轮快照**：累计 **569** 条（**第一百六十五轮 2026-12-02 21:0x +3 → 569**（承接 r324 的 #564–#566 = 566；B 轨补「布局条件约束的可控文生图 / 模态无关的 query 式通用架构 / 把芯片布局当像素视觉表征的稠密奖励 RL」三处真空白）：GLIGEN `2301.07093`（**1,460**，CVPR 2023；冻结文生图扩散权重 + 门控自注意力注入 caption/框 grounding，零样本 COCO/LVIS 大幅超有监督 layout-to-image 基线）/ Perceiver IO `2107.14795`（**1,106**，ICLR 2022；Perceiver latent bottleneck 上加 output query 交叉注意力，输入输出线性扩展，GLUE 去分词仍超 BERT 基线、Sintel 光流 SOTA）/ MaskPlace `2211.13382`（**144**，`<500` 按「本领域权威 / EDA placement 标志性工作」收，NeurIPS 2022；把版图当像素图 + 全卷积策略 + 稠密奖励 RL，几小时产出合法布局、超超图表示法）；核验：**arXiv API 本窗仍 `403`（Fastly/Varnish，infra，按铁律 2 不计能力）**，改用 abs 页 `200`（`citation_title` / `citation_date` / `citation_author` 逐字）+ OpenAlex `200`（1,460 / 1,106 / 144，查询日 2026-12-02）+ PDF `200`（15,786,537〔>5MB 仅 /tmp〕/ 2,878,410 / 3,258,761 B，`%PDF-` + `pdftotext` 已核）；三 ID 与标题条目级查重 0 命中；⚠️ 纠错：本轮候选按记忆写的 `2211.13365` 实测为 *Finite element modeling of slow water filtering*、`2103.14202` 实测为 *A Hybrid Queuing Model for Coordinated Vehicle Platooning*、`2301.07093` 实测为 **GLIGEN**〔原以为 Muse〕，DINO 真 ID `2104.14294` **已在表内 #153 / #379** ⇒ 弃/改收；覆盖轴 = 可控 grounded 生成（vision·data·harness）/ 模态无关通用架构（vision·pretrain·harness）/ EDA 布局视觉表征与稠密奖励（designflow·vision·zhulong）；本轮归属：vision +3 · designflow +1 · harness +2 · data +1 · pretrain +1 · zhulong +1 · posttrain +0）
 **本轮快照（前一）**：累计 **566** 条（**第一百六十四轮 2026-12-02 18:4x +3 → 566**（承接 r323 的 **#561–#563 = 563**；此前顶部快照停在 560 为历史遗留，以条目实数为准；B 轨补「执行反馈驱动的代码 RL / 视觉 prompting 的 grounding / 代码指令进化」三处真空白）：CodeRL `2207.01780`（**954**，NeurIPS 2022；以**单元测试执行结果**为奖励、训练 **critic** 预测程序通过测试的概率并提供细粒度反馈，APPS 等程序合成基准超当时 SOTA）/ Set-of-Mark `2310.11441`（**1,002**，2023 预印本；用 SEEM/SAM 把图像切成不同粒度区域并叠加编号标记，解锁 GPT-4V 的视觉 grounding）/ WizardCoder `2306.08568`（**1,242**，ICLR 2024；把 **Evol-Instruct** 迁到代码领域做复杂指令微调，HumanEval / HumanEval+ / MBPP / DS-1000 大幅超其他开源 Code LLM）；核验：**arXiv API 本窗仍 `403`（Fastly/Varnish，infra，按铁律 2 不计能力）**，改用 abs 页 `200`（`citation_title` / `citation_date` / `citation_author` 逐字）+ OpenAlex `200`（954 / 1,002 / 1,242，查询日 2026-12-02）+ PDF 首页 `200`（3,779,063 / 39,379,332〔>5MB 仅 /tmp〕/ 1,273,887 B，`%PDF-` + `pdftotext` 已核）；三 ID 与标题条目级查重 0 命中；⚠️ 纠错：本轮候选 `2309.12443` 实测为 *Active Learning for Multilingual Fingerspelling Corpora*（cs.CL，无关）⇒ 弃；`2308.05341` 实测为 *Classification of Human- and AI-Generated Texts*（无关）⇒ 弃；`2304.14317` 实测为 *ICE-Score*（无关）⇒ 弃；VerilogEval 真 ID `2309.07544` 经复核**已在表内 #7 / #169** ⇒ 不收。覆盖轴 = 执行反馈 RL（posttrain·harness·designflow）/ 视觉 prompting grounding（vision·harness·designflow）/ 指令进化合成（posttrain·data·harness）；本轮归属：posttrain +2 · harness +3 · designflow +2 · vision +1 · data +1 · pretrain +0 · zhulong +0）
 **本轮快照（前一）**：累计 **560** 条（**第一百六十二轮 2026-12-02 09:0x +3 → 560**（承接 r321 的 557；B 轨补「二阶预条件优化器 / 线性复杂度自注意力 / 空洞可分离卷积的编码-解码分割」三处真空白）：Sophia `2305.14342`（**428**，`<500` 按「方法论常青 / 优化器奠基」收，ICLR 2024；对角 Hessian 轻量估计作预条件 + 逐元素裁剪，GPT 125M–1.5B 上相对 Adam **2×** 提速〔同困惑度少 **50%** 步数〕）/ Linformer `2006.04768`（**2,269**〔⚠️ OpenAlex `10.48550/arXiv.2006.04768` 记录标题误挂为 `Conv-Linformer…`，疑数据合并 ⇒ 被引数只记原始返回、不据此下结论〕，2020 预印本；自注意力可由低秩矩阵近似，复杂度 **O(n²)→O(n)** 时间与空间，性能与标准 Transformer 相当；按「开创线性注意力范式」收）/ DeepLabv3+ `1802.02611`（**24,648**，ECCV 2018；编码器-解码器 + 空洞可分离卷积，PASCAL VOC 2012 test **89.0%** / Cityscapes **82.1%** 无后处理）；**arXiv API 本窗仍 `403`（Fastly/Varnish，infra，按铁律 2 不计能力）**，改用 abs 页 `200`（`citation_title`/`citation_date`/`citation_author` 逐字）+ OpenAlex `200`（查询日 2026-12-02）+ PDF `200`（3,204,564 / 922,879 / 4,192,282 B，均 <5MB，`%PDF-`+`pdftotext` 已核）；三 ID 与标题条目级查重 0 命中；覆盖轴 = 预训练优化器（pretrain·zhulong）/ 线性注意力与长上下文（pretrain·vision·zhulong）/ 稠密分割与边界细化（vision·designflow·data）；本轮归属：pretrain +2 · vision +2 · zhulong +2 · designflow +1 · data +1 · harness +0 · posttrain +0）
@@ -9640,3 +9641,49 @@
 | 与我们工作的关系 | **designflow（主 · placement 的视觉表示 + 稠密奖励）**：<b>动作</b>：把布局/版图当像素图，用稠密奖励训练策略，作为 EDA 布局任务的 agent 环境与判分参考；<b>判据</b>：wirelength / congestion / runtime 相对已有方法。<br>**vision（次 · 版图图像理解）**：<b>动作</b>：复用「版图=图像」的表征做视觉 grounding；<b>判据</b>：像素级表征对下游定位/预测的增益。<br>**zhulong（次 · EDA 成本/质量口径）**：<b>动作</b>：记录 placement 质量与 wall-time 口径；<b>判据</b>：与论文报告的可比性。 |
 | 首次收录 | **2026-12-02**（r325 · 21:0x） |
 | 核验状态 | **arXiv API `403`（infra，按铁律 2 记）**；abs 页 **`200`**（`citation_title` / `citation_date` `2022/11/24` / 3 位作者逐字）+ OpenAlex **`200`**（144 / `conference-paper` / venue NeurIPS / DOI `10.52202/068431-1744`，查询日 2026-12-02）+ PDF 首页 **`200`**（3,258,761 B <5MB，`%PDF-` 头 + `pdftotext` 可解析，首页明文 `The University of Hong Kong` 与 `{ylai,ymu,pluo}@cs.hku.hk`）。条目级查重：`2211.13382`、标题 `MaskPlace` 在 `PAPERS.md` **0 命中**。 |
+
+## 570. DoReMi: Optimizing Data Mixtures Speeds Up Language Model Pretraining
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | DoReMi: Optimizing Data Mixtures Speeds Up Language Model Pretraining |
+| 作者（前 3） | Sang Michael Xie · Hieu Pham · Xuanyi Dong（共 **10** 位，末位 Adams Wei Yu；机构 = **Google DeepMind / Stanford University**，见 PDF 首页署名） |
+| 年份 | **2023**（published `2023-05-17T17:58:13Z`，updated `2023-11-21`；primary `cs.CL`） |
+| 会议 / 期刊 | **NeurIPS 2023**（arXiv `comments` 逐字 `NeurIPS 2023`；OpenAlex `type=conference-paper` / venue `neural information processing systems`） |
+| 被引数 | **608**（OpenAlex `10.52202/075280-3059`，查询日 **2026-12-03**） |
+| arXiv / DOI | <https://arxiv.org/abs/2305.10429> ｜ `10.52202/075280-3059`（arXiv DOI `10.48550/arXiv.2305.10429`） |
+| 一句话贡献 | 提出 **DoReMi**：先在 **280M** 参数 proxy 模型上用 **Group DRO** 按领域重加权，得到无需下游任务知识的数据配比，再据此重采样训练 **8B**（30×）大模型；The Pile 上各域困惑度均改善（即使被降权的域），平均 few-shot 下游准确率比默认配比 **+6.5pp**、达到基线精度少 **2.6×** 训练步；GLaM 数据上匹配下游调权结果（摘要口径）。 |
+| 与我们工作的关系 | **data（主 · 数据配比）**：<b>动作</b>：用小 proxy + Group DRO 求领域权重，再放大到目标模型，替代手工配比；<b>判据</b>：下游 few-shot / 困惑度 vs 手工配比，达基线所需步数。<br>**pretrain（次 · 配比与预算）**：<b>动作</b>：把配比搜索纳入预训练预算，先小后大；<b>判据</b>：同 token 预算下的 loss/下游。<br>**harness（次 · 公平对照）**：<b>动作</b>：配比变化时固定其它变量，避免把配比收益误记到模型/数据量。 |
+| 首次收录 | **2026-12-03**（r326 · 00:0x） |
+| 核验状态 | arXiv API **`200` + `application/atom+xml`**（`published` 逐字 `2023-05-17T17:58:13Z`；`comments` = `NeurIPS 2023`）+ abs 页 **`200`**（`citation_title` / `citation_date` 逐字）+ OpenAlex **`200`**（608 / `conference-paper` / venue NeurIPS，查询日 2026-12-03）+ PDF 首页 **`200`**（7,166,204 B **>5MB，仅存 `/tmp`、不入 git**，`%PDF-` 头 + `pdftotext` 可解析，首页明文 Google DeepMind / Stanford 与 10 位作者）。条目级查重：`2305.10429`、标题 `DoReMi` 在 `PAPERS.md` **0 命中**。 |
+
+## 571. Nemotron-CC: Transforming Common Crawl into a Refined Long-Horizon Pretraining Dataset
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Nemotron-CC: Transforming Common Crawl into a Refined Long-Horizon Pretraining Dataset |
+| 作者（前 3） | Dan Su · Kezhi Kong · Ying Lin（共 **9** 位，末位 Bryan Catanzaro；机构 = **NVIDIA**，通讯 `mkliegl@nvidia.com`，见 PDF 首页） |
+| 年份 | **2024**（published `2024-12-03T17:28:50Z`，updated `2025-05-30`；primary `cs.CL`） |
+| 会议 / 期刊 | **ACL 2025**（arXiv `comments` 逐字 `ACL 2025`；OpenAlex `type=conference-paper` / venue ACL） |
+| 被引数 | **221**（OpenAlex `10.18653/v1/2025.acl-long.123`，查询日 **2026-12-03**） |
+| arXiv / DOI | <https://arxiv.org/abs/2412.02595> ｜ `10.18653/v1/2025.acl-long.123`（arXiv DOI `10.48550/arXiv.2412.02595`） |
+| 一句话贡献 | 指出 FineWeb-Edu / DCLM 类清洗以激进模型过滤换取基准分，却<strong>删掉 ~90% 数据</strong>、不适合 15T 级长 token 训练；用<strong>分类器集成 + 合成数据改写 + 减少启发式过滤</strong>取得更好的「精度—数量」折中：8B/1T 高质量子集 MMLU 比 DCLM **+5.6**；全量 **6.3T** token 与 DCLM 打平但真实唯一 token **4×**；8B/15T（其中 7.2T 来自本数据）优于 Llama 3.1 8B：MMLU **+5** / ARC-C **+3.1** / 十任务平均 **+0.5**（摘要口径）。 |
+| 与我们工作的关系 | **data（主 · 保真与数量权衡）**：<b>动作</b>：用分类器集成 + 合成改写保留真实 token，而非把大半数据滤掉；<b>判据</b>：MMLU/任务分 @ 固定算力、真实唯一 token 数。<br>**pretrain（次 · 长 token 预算）**：<b>动作</b>：为长 horizon 训练评估「质量 vs 数量」，避免 token 饥饿；<b>判据</b>：多 token 预算下的 loss/下游曲线。<br>**harness（次 · 口径）**：<b>动作</b>：报分同时报数据量与唯一 token，防「少量精滤数据」与「大量保真数据」被混比。 |
+| 首次收录 | **2026-12-03**（r326 · 00:0x） |
+| 核验状态 | arXiv API **`200` + `application/atom+xml`**（`published` 逐字 `2024-12-03T17:28:50Z`；`comments` = `ACL 2025`）+ abs 页 **`200`**（`citation_title` / `citation_date` 逐字）+ OpenAlex **`200`**（221 / `conference-paper` / venue ACL，查询日 2026-12-03）+ PDF 首页 **`200`**（400,612 B <5MB，`%PDF-` 头 + `pdftotext` 可解析，首页明文 NVIDIA、9 位作者与 `mkliegl@nvidia.com`）。条目级查重：`2412.02595`、标题 `Nemotron-CC` 在 `PAPERS.md` **0 命中**。 |
+
+## 572. HallusionBench: An Advanced Diagnostic Suite for Entangled Language Hallucination and Visual Illusion in Large Vision-Language Models
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | HallusionBench: An Advanced Diagnostic Suite for Entangled Language Hallucination and Visual Illusion in Large Vision-Language Models |
+| 作者（前 3） | Tianrui Guan · Fuxiao Liu · Xiyang Wu（共 **12** 位，末位 Tianyi Zhou；机构 = **University of Maryland, College Park**，见 PDF 首页） |
+| 年份 | **2023**（published `2023-10-23T04:49:09Z`，updated `2024-03-25`；primary `cs.CV`） |
+| 会议 / 期刊 | **CVPR 2024**（arXiv `comments` 逐字 `Accepted to CVPR 2024`；OpenAlex `type=conference-paper` / venue CVPR） |
+| 被引数 | **1,431**（OpenAlex `10.1109/cvpr52733.2024.01363`，查询日 **2026-12-03**） |
+| arXiv / DOI | <https://arxiv.org/abs/2310.14566> ｜ `10.1109/cvpr52733.2024.01363`（arXiv DOI `10.48550/arXiv.2310.14566`） |
+| 一句话贡献 | 提出 **HallusionBench**：**346** 图 / **1129** 题，人工设计<strong>对照组问题</strong>以分离「语言幻觉」与「视觉错觉」，量化模型的响应倾向、逻辑一致性与失败模式；评测 **15** 个 LVLM，最强 GPT-4V 仅 **31.42%** question-pair accuracy，其余均 **<16%**；给出失败案例与改进方向（摘要口径）。 |
+| 与我们工作的关系 | **vision（主 · 看图可靠性）**：<b>动作</b>：对波形/眼图/版图做「图文一致 vs 图文冲突」配对题，检验模型是真读图还是靠语言先验；<b>判据</b>：question-pair accuracy 与一致性，而非单题准确率。<br>**harness（次 · 对照判分）**：<b>动作</b>：引入控制组与配对统计，区分感知错误与推理错误；<b>判据</b>：配对一致性 / 失败模式分布。<br>**designflow（次 · 感知题设计）**：<b>动作</b>：造题时同图成对出题、保留视觉欺骗项，不降级为纯文本题。 |
+| 首次收录 | **2026-12-03**（r326 · 00:0x） |
+| 核验状态 | arXiv API **`200` + `application/atom+xml`**（`published` 逐字 `2023-10-23T04:49:09Z`；`comments` = `Accepted to CVPR 2024`）+ abs 页 **`200`**（`citation_title` / `citation_date` 逐字）+ OpenAlex **`200`**（1,431 / `conference-paper` / venue CVPR，查询日 2026-12-03）+ PDF 首页 **`200`**（8,201,496 B **>5MB，仅存 `/tmp`、不入 git**，`%PDF-` 头 + `pdftotext` 可解析，首页明文 University of Maryland 与 12 位作者）。条目级查重：`2310.14566`、标题 `HallusionBench` 在 `PAPERS.md` **0 命中**。 |
+

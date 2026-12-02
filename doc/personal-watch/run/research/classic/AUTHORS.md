@@ -7414,7 +7414,7 @@
 | 邮箱 | **A 级** `cszyluo@comp.hkbu.edu.hk`（arXiv `2306.08568` PDF 首页明文 `{cszyluo, majing}@comp.hkbu.edu.hk`；2026-12-02 复核 PDF `200` / 1,273,887 B / `%PDF-` / `pdftotext`） |
 | 主页 | 未找到可信公开主页（本轮未定位到与作者强绑定主页） |
 | X 账号 | **未找到可信 X**（本轮未定位到本人主页外链或强绑定账号 ⇒ 不猜） |
-| 状态 | **待发信（草稿已备）**（`research/mail/drafts/2306.08568.md`，中文；今日 12/12 硬上限 ⇒ 下一时窗再发） |
+| 状态 | **已发信**（#238，`SENT OK 2026-12-03 00:04:03`；正文备份 `research/mail/bodies/2306.08568.txt`） |
 | 备注 | 语言=**中文**。WizardCoder（Evol-Instruct 代码指令进化）对 posttrain（指令数据进化）/ data（合成数据质量）/ harness（多基准并报）相关。 |
 
 ### 533. Yao Lai
@@ -7427,7 +7427,7 @@
 | 邮箱 | **A 级** `ylai@cs.hku.hk`（arXiv `2211.13382` PDF 首页明文 `{ylai,ymu,pluo}@cs.hku.hk`；2026-12-02 复核 PDF `200` / 3,258,761 B / `%PDF-` / `pdftotext`） |
 | 主页 | 未找到可信公开主页（本轮尝试 `luoyao.github.io` / `ylai.github.io` / `yaolai.github.io` 均 `404` ⇒ 不猜） |
 | X 账号 | **未找到可信 X**（本轮未定位到本人主页外链或强绑定账号 ⇒ 不猜） |
-| 状态 | 待跟踪（已建档，未发信） |
+| 状态 | **已发信**（#239，`SENT OK 2026-12-03 00:04:03`；正文备份 `research/mail/bodies/2211.13382.txt`） |
 | 备注 | 语言=**中文**。MaskPlace（版图当像素图 + 全卷积策略 + 稠密奖励 RL）对 designflow（placement 环境/判分）/ vision（版图视觉表征）/ zhulong（EDA 成本·质量口径）相关。 |
 
 ### 534. Ping Luo
@@ -7455,3 +7455,43 @@
 | X 账号 | **未找到可信 X**（本轮主页 / GLIGEN 项目页均未检出 X 外链 ⇒ 不猜） |
 | 状态 | 待跟踪（已建档，未发信） |
 | 备注 | 语言=**韩文**（判据=姓名族属；若本人更习惯英文，发信前再核）。GLIGEN（caption + 框条件注入可控文生图）对 vision（可控/可定位生成）/ data（带空间标注的合成数据）/ harness（可控生成可判分）相关。 |
+
+### 536. Sang Michael Xie
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Sang Michael Xie（`语言=中文(判据=姓氏「Xie」可还原中文姓〔谢〕+ 华裔族属；机构 Stanford 仅辅)`） |
+| 机构 | **Stanford University**（DoReMi 一作；PDF 首页署名 `Stanford University` / `Google DeepMind`） |
+| 代表论文 | DoReMi: Optimizing Data Mixtures Speeds Up Language Model Pretraining（arXiv `2305.10429`，B 轨 **#570**，**一作**，NeurIPS 2023；共 10 位，末位 Adams Wei Yu） |
+| 邮箱 | **未找到可信公开邮箱**（PDF 首页未列邮箱；主页候选 `sangmichaelxie.github.io` 本轮 `404` ⇒ 不猜） |
+| 主页 | 未找到可信公开主页（本轮未定位到与作者强绑定主页） |
+| X 账号 | **未找到可信 X**（本轮未定位到本人主页外链或强绑定账号 ⇒ 不猜） |
+| 状态 | 待跟踪（已建档，未发信） |
+| 备注 | 语言=**中文**（判据=姓氏族属；发信前再核）。DoReMi（Group DRO 领域重加权）对 **data**（数据配比）/ **pretrain**（配比搜索预算）/ **harness**（配比单一变量对照）相关。 |
+
+### 537. Markus Kliegl
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Markus Kliegl（`语言=德文问候+英文正文(判据=姓氏「Kliegl」德语族属；机构 NVIDIA 美国仅辅；发信前再核)`） |
+| 机构 | **NVIDIA**（Nemotron-CC 通讯作者；PDF 首页明文 `Correspondence to: mkliegl@nvidia.com`） |
+| 代表论文 | Nemotron-CC: Transforming Common Crawl into a Refined Long-Horizon Pretraining Dataset（arXiv `2412.02595`，B 轨 **#571**，**通讯作者**，ACL 2025；共 9 位，一作 Dan Su） |
+| 邮箱 | **A 级** `mkliegl@nvidia.com`（arXiv `2412.02595` PDF 首页明文 `Correspondence to: mkliegl@nvidia.com`；2026-12-03 复核 PDF `200` / 400,612 B / `%PDF-` / `pdftotext`） |
+| 主页 | 未找到可信公开主页（本轮未定位到与作者强绑定主页） |
+| X 账号 | **未找到可信 X**（本轮未定位到强绑定账号 ⇒ 不猜） |
+| 状态 | 待跟踪（已建档，未发信） |
+| 备注 | Nemotron-CC（分类器集成 + 合成改写 + 少启发式，保真保量）对 **data**（保真 vs 过滤）/ **pretrain**（长 token 预算）/ **harness**（数据量口径）相关。 |
+
+### 538. Tianrui Guan
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Tianrui Guan（`语言=中文(判据=拼音姓名「Tianrui Guan」可还原中文名 + 华裔族属；机构 University of Maryland 仅辅)`） |
+| 机构 | **University of Maryland, College Park**（HallusionBench 一作；PDF 首页明文 `University of Maryland, College Park`） |
+| 代表论文 | HallusionBench: An Advanced Diagnostic Suite for Entangled Language Hallucination and Visual Illusion in Large Vision-Language Models（arXiv `2310.14566`，B 轨 **#572**，**一作**，CVPR 2024；共 12 位，末位 Tianyi Zhou） |
+| 邮箱 | **A 级** `rayguan@umd.edu`（arXiv `2310.14566` PDF 首页明文 `{rayguan, fl3es, ...}@umd.edu`；2026-12-03 复核 PDF `200` / 8,201,496 B / `%PDF-` / `pdftotext`） |
+| 主页 | 未找到可信公开主页（`tianruiguan.github.io` / `rayguan.github.io` 本轮 `404`，`cs.umd.edu/~rayguan` `403` ⇒ 不据此断言） |
+| X 账号 | **未找到可信 X**（本轮未定位到强绑定账号 ⇒ 不猜） |
+| 状态 | 待跟踪（已建档，未发信） |
+| 备注 | 语言=**中文**。HallusionBench（同图对照组分离语言幻觉 vs 视觉错觉）对 **vision**（波形真读图 vs 语言先验）/ **harness**（配对一致性判分）/ **designflow**（感知题设计）相关。 |
+

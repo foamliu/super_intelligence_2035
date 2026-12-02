@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>论文观察日报 · 2026-12-03 · research 线</title>
+<style>
+  :root { --primary:#0b3d6e; --accent:#1f6feb; --bg:#f6f8fa; --card:#fff; --border:#d0d7de; --text:#1f2328; --muted:#59636e; --ok:#1a7f37; --warn:#9a6700; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+         color:var(--text); background:var(--bg); line-height:1.72; font-size:15px; }
+  .wrap { max-width:980px; margin:0 auto; padding:30px 20px 80px; }
+  header.hero { background:linear-gradient(135deg,#0b3d6e 0%,#1f6feb 100%); color:#fff; border-radius:14px;
+                padding:26px 30px; margin-bottom:20px; box-shadow:0 8px 24px rgba(11,61,110,.18); }
+  header.hero h1 { margin:0 0 7px; font-size:24px; }
+  header.hero .sub { font-size:14px; opacity:.95; }
+  header.hero .meta { margin-top:10px; font-size:13px; opacity:.92; }
+  .note { background:#fff8ef; border:1px solid #f0d9b5; border-left:4px solid #9a6700; border-radius:8px;
+          padding:10px 16px; font-size:13px; color:#6a4a00; margin-bottom:18px; }
+  h3.sec { color:var(--primary); border-bottom:2px solid #d8e3ef; padding-bottom:6px; margin:30px 0 16px; font-size:18px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px 20px; margin:14px 0;
+          box-shadow:0 1px 3px rgba(0,0,0,.04); }
+  .card h2 { font-size:16.5px; margin:0 0 10px; color:var(--primary); line-height:1.5; }
+  table.kv { border-collapse:collapse; width:100%; font-size:14px; }
+  table.kv th, table.kv td { border:1px solid var(--border); padding:8px 11px; text-align:left; vertical-align:top; }
+  table.kv th { width:112px; background:#eef3f8; color:var(--primary); font-weight:600; white-space:nowrap; }
+  a { color:var(--accent); text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  .tag { display:inline-block; padding:1px 8px; border-radius:999px; font-size:12.5px; background:#e8f0fe; color:#1a4d8f; }
+  .tag.sci { background:#eef7ee; color:#1a7f37; }
+  details { margin:10px 0 2px; border:1px solid #d8e3ef; border-radius:8px; padding:8px 12px; background:#fbfdff; }
+  details summary { cursor:pointer; font-weight:600; color:#1a4d8f; }
+  details.voice-ready { background:#faf7ff; border-color:#e2d6f7; }
+  details.voice-ready summary { color:#5b3a99; }
+  details.news-ready { background:#f7fbff; border-color:#cfe3fb; }
+  details.news-ready summary { color:#0b5394; }
+  ul { margin:8px 0 4px 20px; padding:0; }
+  li { margin:4px 0; }
+  .small { font-size:13.5px; color:var(--muted); }
+  .ok { color:var(--ok); font-weight:600; }
+  .warn { color:var(--warn); font-weight:600; }
+  code { background:#f0f3f6; padding:1px 5px; border-radius:4px; font-size:13px; }
+  footer { margin-top:36px; padding-top:14px; border-top:1px solid var(--border); color:var(--muted); font-size:12.5px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <h1>论文观察日报 · 2026-12-03</h1>
+  <div class="sub">🌅 早报（00:00 时窗）· 今日进度 <b>3 / 5</b> · 数据源 arXiv</div>
+  <div class="meta">更新：2026-12-03 00:0x CST（r326）｜ 双轨：A 最新论文 50%（今日 3/5）· B 经典论文 50%（B 累计 572）｜ 作者网 538 ｜ 作者信 239（实质回信 9 信 / 8 人 ≈3.8%）</div>
+</header>
+
+<div class="note">
+  <b>免责</b>：推荐 = <b>待读线索，非结论</b>；所有数字均为<b>论文作者自报、本线未复现</b>。标题照抄英文原题（不改写/不翻译），摘要为自写中文一句话。
+  本期 3 篇全部经 arXiv API <code>200</code> + <code>application/atom+xml</code> + 真实 <code>published</code> 校验，且 abs 页 <b>3/3 <code>200</code></b>。
+  ⚠️ 公告批 <code>published</code> 上界 = <code>2026-12-01T18:59:58Z</code>（最近一批）；本期论文日期 = 2026-12-01，距本窗约 <b>21h</b>，落在 72h 窗口内。
+</div>
+
+<h3 class="sec">A 轨 · 今日推荐（3 / 5）</h3>
+
+<div class="card">
+  <h2>1. Generative Curation Yields Bigger and Better Data for Pretraining LLMs</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>把预训练数据的<b>两步清洗</b>（从 HTML 抽正文 + 过滤文档）整体交给<b>一个 LLM 按自然语言规格执行</b>：在固定 Common Crawl 池上产出比 DCLM <b>13.5×</b>、比 Nemotron-CC <b>1.3×</b> 的训练 token；157M/1B/2.9B 模型 bpb 最多降 <b>12.9%</b>；再把 LLM 蒸馏成 FastText+26M Transformer+68M BERT 的级联（<b>GC-Cascade</b>，过滤决策一致率 <b>94.6%</b>），最终建成 <b>17.1T</b> token 的 Atlantic-CC 并开源代码与模型。</td></tr>
+    <tr><th>作者/机构</th><td>Michael J. Ryan、William Held、Suhas Kotha、Yejin Choi、Diyi Yang、Percy Liang（共 6 人；Stanford 等）</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-01（v1）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.CL</code> · <span class="tag">借鉴</span></td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.02061">arxiv.org/abs/2612.02061</a></td></tr>
+    <tr><th>推荐理由</th><td>直接对口 <b>pretrain / data</b> 的数据管线：它把我们的「规则 + 分类器」清洗替换成「<b>规格即代码</b>（自然语言 spec）」——同一份数据可换 spec 重跑，且能同时决定「怎么抽正文」与「留不留」。最可落地的是级联蒸馏：先离线用大模型产出高质量子集，再蒸到 26M/68M 小模型上做 web 规模过滤，<b>把「质量」和「吞吐」拆开算账</b>。对我们的启示：数据清洗的收益应同时报 <b>token yield（数量）</b> 与 <b>bpb（质量）</b>，否则「过滤越狠越好」会造成 token 饥饿。风险：spec 由人写，写歪了会把偏置放大；17.1T 规模的复现成本很高。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>2. Sequence-Level Score Centering Stabilizes Off-Policy LLM Reinforcement Learning</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>指出 rollout 引擎与训练引擎的数值差异会给序列级 RL 引入漂移，而 token 级 score centering 修不掉（每个 token 还会改变整条序列的重要性比）；提出 <b>SeqSC</b>，对每个 token 减去其<b>期望的加权 score</b>，并用「均值—1 的运行比上的可选停时」让期望权重在每个前缀都保持闭式、对任意策略/采样器都精确；在 Seq-TIS/GSPO/TOPR、Qwen3 4B–30B 上，量化/噪声/陈旧采样器下<b>零坍塌</b>，15 种 mismatch 设置平均比 SC 高 <b>14.6 / 12.7 / 6.6</b> 分，Qwen3-30B-A3B 在无 routing replay 下达最高准确率且<b>训练步数约减半</b>、单步成本不增。</td></tr>
+    <tr><th>作者/机构</th><td>Ruixiang Zhang（单作者）</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-01（v1）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.LG</code> · <span class="tag">借鉴</span></td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.02448">arxiv.org/abs/2612.02448</a></td></tr>
+    <tr><th>推荐理由</th><td>对口 <b>posttrain / vision</b> 的 RLVR / self-play 稳定性：我们做环境内 RL 时，rollout 端（量化、KV cache、不同 batch/路由）与训练端的数值差会直接污染梯度，表现为「偶发坍塌 / 长度漂移」。这篇的价值是把问题<b>精确到序列级重要性比</b>，并给出可实现的停时构造，而不是再调一个 clip 阈值。<b>zhulong</b> 若报 RL 训练成本/稳定性也适用。落地建议：先在 2B 小规模上预注册「有/无 SeqSC」的 collapse rate 与最终通过率对照，再决定是否进主线。风险：单作者、尚无第三方复现。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>3. Freehand: The Bitter Lesson Comes to Agent Harnesses</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>主张「苦涩的教训」已来到 <b>agent harness</b>：主流 harness 在模型见到任务之前就替它定好提示、工具集、超时与压缩阈值——对弱模型是拐杖、对前沿模型变牢笼。Freehand 只给模型 <b>一个 shell、自己的记忆、一个计量表</b>，其余全交给模型；在 5 个领域 × 3 个前沿模型家族上，它在<b>全部 11 个设置</b>都超过各模型自家 harness（Codex / Claude Code / Gemini CLI），平均高 <b>5.1 分</b>、成本低 <b>49%</b>、其他 harness 慢 <b>17–62%</b>，也胜过 OpenCode / Pi / DeepSeek Harness / bash-only；但<b>换成较弱模型时，自家 harness 又赢回来</b>。</td></tr>
+    <tr><th>作者/机构</th><td>Zezi Zeng、Yuke Zhao、Muzhao Tian、Yifan Yang、Qi Dai、Bei Liu et al.（共 10 人；代码 <code>microsoft/FreeHand</code>）</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-01（v1）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.AI</code> · <span class="tag">借鉴</span></td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.02442">arxiv.org/abs/2612.02442</a></td></tr>
+    <tr><th>推荐理由</th><td>直接挑战 <b>harness</b> 的设计哲学，也间接影响 <b>designflow</b>（环境该不该内置工作流）与 <b>posttrain</b>（RL 环境里的动作空间）。最硬的一条是「<b>同一任务、同一模型，换 harness 就能同时更准、更便宜、更快</b>」——这意味着 harness 必须作为评测口径的一部分被冻结与上报（我们记 <code>repo_commit</code> 之外，也应记 harness 版本/预设）。可落地：在 Lite-500 上加一个「<b>最小 harness 臂</b>」（shell + 文件记忆 + 成本计量，不加预设），与现有脚手架臂对照，报分+成本+时延。风险：前沿模型结论未必外推到 2B；「少预设」在弱模型上可能反而更差，须分层报。</td></tr>
+  </table>
+</div>
+
+<h3 class="sec">🗣 voice_ready · 研究者言论</h3>
+<div class="card"><p class="small"><b>本期无</b>。本窗未对 X 推文做双源（主页 + 推文页）核验，按 §5 规矩宁缺勿滥，不标 voice_ready。</p></div>
+
+<h3 class="sec">📰 news_ready · 可发头条</h3>
+<div class="card"><p class="small"><b>本期 0 条</b>。3 篇均为方法/系统类（数据清洗、RL 稳定性、harness 设计），大众门槛高，无发布/首次/开源级别的事件点；守「宁缺勿凑」，不硬凑 news_ready。</p></div>
+
+<h3 class="sec">对各线的可执行建议（6 线 · 无建议显式写「无」）</h3>
+<div class="card">
+  <table class="kv">
+    <tr><th>pretrain</th><td>① 做一次<b>小规模数据清洗 A/B</b>：固定 token 池，比较「规则+分类器」vs「LLM 按自然语言 spec 抽取+过滤」，在 157M/1B 上报 token yield 与 bpb，并记录每 token 成本（GC-LLM）；② 预注册「<b>质量 vs 数量</b>」双指标，禁止只看过滤强度；③ 试蒸馏级联（FastText + 小 Transformer + 小 BERT）替代全量大模型过滤，先测一致率再上规模；④ 长 token 训练预算下，优先「分类器集成 + 合成改写」保留真实 token，而不是把 90% 数据滤掉（Nemotron-CC）。</td></tr>
+    <tr><th>vision</th><td>① 借鉴 HallusionBench 的<b>对照组题</b>：同一张波形图配「图文一致 / 图文冲突」两问，量化模型是<b>真读图</b>还是靠语言先验；② 报「question-pair accuracy」与一致性，而不只报单题准确率；③ 给 WaveView 加「误导标题/错误刻度」探针，检验视觉幻觉；④ 视觉编码器/单投影方案要加细粒度 grounding 探针（小刻度、细线、计数）。</td></tr>
+    <tr><th>harness</th><td>① 在 Lite-500 上加「<b>最小 harness 臂</b>」（shell + 记忆 + 计量，无预设）与现有脚手架对照，报分 / 成本 / 时延（Freehand：同模型换 harness 可同时更准更便宜）；② 把 harness 版本与预设写入评测六元组；③ 感知类题采用 HallusionBench 的配对对照与一致性指标；④ RL 训练侧记录 sampler/trainer 数值差，试 SeqSC 降低坍塌。</td></tr>
+    <tr><th>data</th><td>① 评估用 LLM spec 取代启发式清洗的可移植性，量化「spec 改动 → token 组成」的影响；② 建「<b>token yield × bpb</b>」看板，避免过度过滤导致 token 饥饿（GC-LLM vs Nemotron-CC 两种路线）；③ 对领域配比，先用小 proxy + Group DRO 求权重，再放大（DoReMi：280M proxy → 8B，The Pile 平均 few-shot <b>+6.5pp</b>、<b>2.6×</b> 更少步数）；④ 合成改写数据要单独标源，防「合成占比」污染下游判断。</td></tr>
+    <tr><th>zhulong</th><td>① 跨 harness 的 run 必须标 harness 版本，否则分数不可比（Freehand 显示 harness 是显著自变量）；② RL 相关评测记录采样精度与 trainer 一致性，坍塌 run 单列（SeqSC）；③ Lite-500 报告增加「成本/时延」与分数并列，呼应「同分更便宜」；④ 感知题若引入，按配对一致性统计，避免均值掩盖幻觉。</td></tr>
+    <tr><th>designflow</th><td>① 环境设计坚持「<b>暴露 shell + 产物 + 判分器</b>，少内置工作流」，把工作流留给模型（Freehand 的「决定得最少」原则）；② 造感知题时用「同一图、成对问题」做控制组，区分读图错误与推理错误（HallusionBench）；③ 数据/清洗类题的 judge spec 要显式写成可执行规则，便于换 spec 重判（GC-LLM 的 spec 思想）；④ 环境 bug 与模型错误分开记账，防环境缺陷冒充训练信号。</td></tr>
+  </table>
+</div>
+
+<h3 class="sec">B 轨 · 今日经典论文 +3（累计 572）</h3>
+<div class="card">
+  <ul class="small">
+    <li><b>DoReMi: Optimizing Data Mixtures Speeds Up Language Model Pretraining</b> <code>2305.10429</code>（<b>608</b>，NeurIPS 2023）—— 用 280M proxy + Group DRO 求领域权重，再训练 8B（30×）大模型；The Pile 上各域困惑度均改善，平均 few-shot 下游 <b>+6.5pp</b>、达基线精度少 <b>2.6×</b> 步；GLaM 数据上匹配下游调权。Google DeepMind / Stanford。<b>data / pretrain</b>。</li>
+    <li><b>Nemotron-CC: Transforming Common Crawl into a Refined Long-Horizon Pretraining Dataset</b> <code>2412.02595</code>（<b>221</b>，ACL 2025）—— 分类器集成 + 合成改写 + 减少启发式过滤；8B/1T token 高质量子集 MMLU 比 DCLM <b>+5.6</b>；全量 <b>6.3T</b> token 与 DCLM 打平但真实唯一 token 多 <b>4×</b>；8B/15T（其中 7.2T 来自本数据）优于 Llama 3.1 8B：MMLU <b>+5</b> / ARC-C <b>+3.1</b>。NVIDIA。<b>data / pretrain</b>。</li>
+    <li><b>HallusionBench: An Advanced Diagnostic Suite for Entangled Language Hallucination and Visual Illusion in Large Vision-Language Models</b> <code>2310.14566</code>（<b>1,431</b>，CVPR 2024）—— <b>346</b> 图 / <b>1129</b> 题，人工设计对照组量化「语言幻觉 vs 视觉错觉」；15 个模型，GPT-4V 仅 <b>31.42%</b> question-pair accuracy，其余均 &lt;16%。University of Maryland。<b>vision / harness</b>。</li>
+    <li>核验：arXiv API <code>200</code> + atom（<code>published</code> 逐字 3/3：2023-05-17 / 2024-12-03 / 2023-10-23）+ abs 3/3 <code>200</code>（<code>citation_title</code> / <code>citation_date</code>）+ OpenAlex 3/3 <code>200</code>（608 / 221 / 1431，查询日 2026-12-03）+ PDF 首页 3/3 <code>200</code>（7,166,204〔&gt;5MB 仅 /tmp〕/ 400,612 / 8,201,496〔&gt;5MB 仅 /tmp〕B，<code>%PDF-</code> + <code>pdftotext</code> 已核）；三 ID 与标题条目级查重 0 命中。详见 <code>research/classic/PAPERS.md</code> #570–#572。</li>
+  </ul>
+</div>
+
+<h3 class="sec">✉️ 作者请教信（今日 +2 → 239；今日 2/12）</h3>
+<div class="card">
+  <ul class="small">
+    <li><b>#238 Ziyang Luo 罗子阳</b> <code>cszyluo@comp.hkbu.edu.hk</code>（WizardCoder `2306.08568` 一作，HKBU）· <b>中文 179 字</b> · <code>SENT OK 00:04:03</code>。专属细节 = Evol-Instruct 代码进化的复杂度/可执行率、HumanEval+/MBPP/DS-1000 并报防过拟合、2B 小模型下深度 vs 多样性；问题映射 data / harness / posttrain。</li>
+    <li><b>#239 Yao Lai 赖尧</b> <code>ylai@cs.hku.hk</code>（MaskPlace `2211.13382` 一作，HKU）· <b>中文 193 字</b> · <code>SENT OK 00:04:03</code>。专属细节 = 像素级画布分辨率与动作空间成本、wirelength/congestion/density 稠密奖励配比、跨工艺/跨网表迁移；问题映射 designflow / zhulong / vision。</li>
+    <li>语种判据：两人均为拼音姓名可还原中文名 + 华裔族属（香港高校）⇒ <b>中文</b>（🚫 未因论文英文/香港机构判英文）。两封落款严格两行（<code>祝好，</code> + <code>Yang Liu</code>），其后无行；开头句与三问句式零共用。</li>
+    <li>回信再核（IMAP 只读，<code>readonly=True</code> + <code>BODY.PEEK</code>，未改 <code>\Seen</code>）：INBOX <b>80</b>（较 r325 记录的 81 <b>−1</b>，无新信；疑前窗计数偏差或服务端清理 ⇒ 如实记录）；<code>SINCE 01-Dec-2026</code> = 8，均为已知项（腾讯云×2 / 阿里云 / Dawson Wu 招聘 / #224 / #233 / #236 / #237 退信）⇒ <b>0 新实质回信、0 新退信</b>。</li>
+    <li>累计（239）：实质 <b>9 信 / 8 人 ≈3.77%</b> · 自动 1 · 退信 <b>13</b> · 无应答(&gt;14d) 32 · 未到期 <b>184</b> ⇒ 9+1+13+32+184=239 ✔；送达 <b>9/226 ≈3.98%</b>（239 − 13 退信）。<b>0 回信按待诊断信号处理</b>，不写成成功。</li>
+  </ul>
+</div>
+
+<h3 class="sec">附录 · 本轮检索式与命中数（可核验）</h3>
+<div class="card">
+  <ul class="small">
+    <li>检索分类：<code>cs.CL</code> / <code>cs.CV</code> / <code>cs.SE</code> / <code>cs.AI</code> / <code>cs.LG</code> / <code>cs.MM</code>，<code>sortBy=submittedDate&amp;sortOrder=descending</code>、<code>max_results=40–50</code>；请求间隔 ≥3s（<code>arxiv_fetch.py</code>，15 条查询）。</li>
+    <li>公告批上界：<code>2026-12-01T18:59:58Z</code>；候选池 269 篇（已比 <code>SEEN.md</code> 去重），按「与在研工作相关性」人工选出 3 篇（00:00 时窗先出 3 篇，03:00 / 06:00 补齐 5/5）。</li>
+    <li>校验：3 篇 arXiv API <code>200</code> + <code>application/atom+xml</code> + 真实 <code>published</code>（3/3）；abs 页 <code>200</code>（3/3）。</li>
+    <li>去重：3 个 ID 与 <code>SEEN.md</code> / <code>papers.jsonl</code> / 近 7 天 <code>daily/</code> 比对，0 命中（<code>--seen</code> 已过滤）。</li>
+    <li>B 轨三篇均 <code>&lt;500</code> 之外（608 / 221 / 1431），先条目级查重再四证；其中 2 篇 PDF &gt;5MB 仅存 <code>/tmp</code>，不入 git。</li>
+  </ul>
+</div>
+
+<h3 class="sec">🕒 待办 · 03:00 / 06:00 时窗</h3>
+<div class="card"><p class="small">① A 轨今日 3/5，03:00 / 06:00 再补 2 篇（宁少勿凑，先查重再四证）；② 先核收件箱（IMAP 只读）；③ B 轨继续补真空白（先查重再三证）；④ 作者网 +3（优先补 X / 补邮箱）；⑤ 发信余额 10 封（今日 2/12），发前按收件人邮箱查台账防重复、同机构 ≤2/天；⑥ 回信 0 仍按待诊断信号处理；⑦ 运维待办不变：loop 假阳性 patch / SPEC 第 4 类退信追认 / 全局显示名裁定。</p></div>
+
+<footer>
+  论文观察日报 · 2026-12-03 · research 线 · 自包含单文件（内联 CSS、零外链、离线可开）<br>
+  推荐 = 待读线索，非结论；数字均为论文作者自报、本线未复现。
+</footer>
+
+</div>
+</body>
+</html>
