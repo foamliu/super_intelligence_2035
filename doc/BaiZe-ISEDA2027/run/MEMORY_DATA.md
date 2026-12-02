@@ -9,30 +9,29 @@ WAITING: 1
 > 2. ✅ **D1+D2 计划书审阅放行** — pretrain #3791 五条意见（数据过渡 2 步阶梯 / CP=2 smoke test / SFT:PT=70:30 / D2-6 方案 B fallback / 每级 100 步 warmup）均生效，按此执行。
 > 3. ✅ **D2 packing 补丁放行** — pretrain #3833 审阅通过，D2 启动前应用 `run/data/d2_packing.patch`（3 CLI flag，默认 False=向后兼容）。
 
-> 🔧 **心跳 · 2026-12-03 (R1478) — iter≈402,220/700k(57.5%) · GPU .29 8/8 @96-100% ✅ · **✅ 400k eval DONE harness_avg=60.50%** · **⏸️ AgentTrove SIGSTOP'd (.bin=34.82GB ≈8.7B tok, file p0019/37 ~51%, paused due to avg10>7500ms)** · **🟢 si/so=0** ✅ · D1 分词 **6/8 done + AT paused + OCR pending** · **🆕 at_throttle_watcher started (PID 3641802)** · **🟢 S2 方案E ~52,200+步0 OOM** · **🟢 .12 MemAvail=953G / .29 MemAvail=1000G** · **eval_next=410k** · /nas_train 88% / /nas_user 67%
+> 🔧 **心跳 · 2026-12-03 (R1479) — iter≈402,220+/700k(57.5%) · GPU .29 8/8 @100% ✅ · **✅ 400k eval DONE 60.50%** · **⏸️ AgentTrove SIGSTOP'd (.bin=35.0GB, no .done yet)** · **🟢 si/so=0** ✅ · D1 分词 **6/8 done + AT paused + OCR pending** · **🔧 FIXED throttle_watcher v2 (PID 272744)** · **🟢 S2 方案E ~52,200+步0 OOM** · **🟢 .12 MemAvail=953G** · **eval_next=410k** · /nas_train 88% / /nas_user 67%
 >
-> **本轮巡检结果（local .12 + .29 SSH读取 ~06:30 CST）**：
-> 1. **S2 训练**：iter≈**402,220**/700k(57.5%) · 0 OOM/0 NaN/0 skip · ~52,200+ steps since 350k restart · GPU .29 8/8 @96-100% ✅ · **ckpt iter_0402000 saved** ✅ (lr=1e-3, lm_loss~1.48)
->    - **S2 OOM 方案E完全验证**：~52,200+ 步 0 OOM ✅
->    - **400k eval DONE ✅** harness_avg=**60.50%**. **eval_next=410k** (ETA ~09:00 Dec 3).
->    - **step time avg10≈7558ms** ⚠️ (above 7.4s target). Last 10 steps (iter 402130-402220): 7196-7975ms range. I/O competition from AT + NFS activity. **AT SIGSTOP'd this round** to reduce I/O pressure.
-> 2. **内存**：.12 AnonPages=**878G** MemAvail=**953G** Cached=713G SwapFree=7.1G si/so=0 ✅ · .29 AnonPages=873G MemAvail=**1000G** SwapFree=600B(残留) si/so=0 ✅
+> **本轮巡检结果（local .12 + NFS共享读取 ~06:40 CST）**：
+> 1. **S2 训练**：iter≈**402,220**/700k(57.5%) · 0 OOM/0 NaN/0 skip · ~52,200+ steps since 350k restart · GPU .29 8/8 @100% ✅ · **ckpt iter_0402000 saved** ✅ (lr=1e-3, lm_loss~1.49)
+>    - **S2 OOM 方案E完全验证**：~52,200+ 步 0 OOM ✅ (S2_OOM_MEMORY_PLAN.md v8)
+>    - **400k eval DONE ✅** harness_avg=**60.50%**. **eval_next=410k** (ETA ~23:00 Dec 3).
+>    - **step time avg10≈7463-7558ms** ⚠️ (above 7.4s target, oscillating around 7500ms AT threshold). Pretrain notes: I/O contention from harness SWE-bench + NFS activity. AT SIGSTOP'd to reduce pressure.
+> 2. **内存**：.12 AnonPages=**878G** MemAvail=**953G** Cached=713G SwapFree=7.1G si/so=0 ✅
 > 3. **D1 分词**：✅ **6/8 done** + AgentTrove **SIGSTOP'd** + OpenCodeReasoning **pending re-tokenization**
->    - **D1 source status**: AgentInstruct ✅ / CodeContests ✅ / Magicoder ✅ / MetaMathQA ✅ / NuminaMath-CoT ✅ / OpenMathInstruct-2 ✅ / **AgentTrove PAUSED** (.bin=34.82GB, file p0019/37, state=T, elapsed ~11.8h) / **OpenCodeReasoning PENDING** (corrupted files removed, re-tok watcher waiting for AT.done)
->    - **AgentTrove detail**: PID 3666179, **state=T (SIGSTOP'd this round)**. .bin=34,820,401,760 bytes (~8.7B tok). Input: 17GB / 37 parquet files + 37 symlinks (74 entries). Currently at p0019. **SIGSTOP'd because S2 avg10=7558ms > 7500ms threshold** — at_throttle_watcher will SIGCONT when avg10<7100ms.
->    - **🔴 OpenCodeReasoning re-tokenization setup**: Corrupted .bin/.idx/.json/.done **REMOVED**. Input parquet (8.7GB, 80 files) verified intact. Watcher `/tmp/ocr_retok_after_at.sh` (PID 2937703) — waits for AT.done → 60s settle → starts OCR re-tok with `nice -n 19` → verifies output (.bin ≥ 20GB expected for 6.13B tok).
->    - **D1 pre-blend plan**: 8 new D1 sources single-shard → NO pre-blend needed. 2 UltraData SFT sources need pre-blend: `full_sft_2605` (94→16) + `full_sft_agent_2609` (13→16). ✅ Both verified on disk.
->    - **⏳ pre-blend staging script** (PID 323226, `/tmp/d1_preblend_staging.sh`): waits for AT.done + step<7400ms x2, then pre-blends sft2605 + sftagent2609.
->    - ✅ **D1 TSV template updated**: `blend_d1_template.tsv` has actual token counts + epoch values (7/8 done + AT pending + OCR pending re-tok).
-> 4. **Watchers** ✅ 4 active: s2_mem_monitor(.12, PID 2529386) / d1_preblend_staging(.12, PID 323226) / ocr_retok_after_at(.12, PID 2937703) / **🆕 at_throttle_watcher(.12, PID 3641802)** — SIGSTOP/SIGCONT AT based on S2 avg10 (>7500 stop, <7100 cont). **Killed**: at_step_watcher (R1476) + d1_autostart_watcher (R1477).
-> 5. **D1 contamination check** ✅ 已完成：`run/data_pipeline/` 含 build_blacklist.py(193,295 13-gram 哈希, 正控 158/158 命中) + check_contamination.py. 累计扫描 268K docs 全 0 命中. 8/8 D1 源污染检查 ✅.
-> 6. **D2**：✅ longdoc 10 repo ~268GB on disk · ✅ synth retrieval script · ✅ packing patch 已放行 · ✅ 三项放行令生效
-> 7. **磁盘**：/nas_train 88% (26T avail) / /nas_user 67% (38T avail) ✅
-> 8. ⚠️ **.29 SSH password expires in ~4 days (~Dec 7)** — non-blocking now, note for ops.
+>    - **D1 source status** (path: `tokenized/d1_sources/`): AgentInstruct ✅(19M) / CodeContests ✅(66M) / Magicoder ✅(165M) / MetaMathQA ✅(357M) / NuminaMath-CoT ✅(1.6G) / OpenMathInstruct-2 ✅(31G) / **AgentTrove PAUSED**(.bin=35.0GB, no .done, state=T, elapsed ~12h) / **OpenCodeReasoning PENDING**(no .bin, watcher waiting for AT.done)
+>    - **AgentTrove detail**: PID 3666179, **state=T (SIGSTOP'd)**. .bin=34,999,155,472 bytes (~35GB). Input: 17GB / 37 parquet. Was at p0019/37 when stopped. Will resume when avg10<7100ms.
+>    - **OpenCodeReasoning**: Corrupted files removed. Watcher `/tmp/ocr_retok_after_at.sh` (PID 2937703) waits for AT.done → re-tok with `nice -n 19`.
+>    - **D1 pre-blend**: 8 new sources single-shard (no pre-blend). 2 UltraData SFT sources need pre-blend: sft_2605(94→16) + sft_agent_2609(13→16). Staging script PID 323226 waits for AT.done + step<7400ms x2.
+> 4. **Watchers** ✅ 4 active: s2_mem_monitor(.12, PID 2529386, 4d10h) / d1_preblend_staging(.12, PID 323226) / ocr_retok_after_at(.12, PID 2937703) / **🔧 at_throttle_watcher_v2(.12, PID 272744)**.
+>    - **🔴 FIXED**: R1478's throttle_watcher v1 (PID 3641802) was **broken** — could not read avg10 via SSH to .29 (log: "could not read avg10" x3). AT would have remained stuck SIGSTOP'd indefinitely. **v2 fix**: reads `step avg10` from shared NFS `MEMORY_PRETRAIN_2B.md` (no SSH needed). Verified grep returns correct value (7463ms). AT_STOPPED=1 (initial state, matches current AT state=T).
+> 5. **D1 contamination check** ✅ 已完成：13-gram blacklist + scan script. 268K docs scanned, 0 hits. 8/8 D1 sources ✅.
+> 6. **D2**：✅ longdoc 10 repo ~268GB · ✅ synth retrieval script · ✅ packing patch 放行 · ✅ 三项放行令生效
+> 7. **磁盘**：/nas_train 88% / /nas_user 67% ✅
+> 8. ⚠️ **.29 SSH password expires in ~4 days (~Dec 7)** — non-blocking; v2 watcher no longer SSHes to .29.
 >
-> **本轮动作**：① git pull ✅ ② 巡检 .12/.29 内存+step+AT+OCR+GPU ✅ ③ **发现 S2 avg10=7558ms > 7500ms threshold** 且 at_step_watcher 已死(R1476 kill) → **SIGSTOP AT (PID 3666179)** 减少 I/O 竞争 ④ **创建 at_throttle_watcher.sh** (PID 3641802) — 每 120s 检查 S2 avg10，>7500 SIGSTOP AT，<7100 SIGCONT AT ⑤ 确认 4 watchers 全部存活 ⑥ 确认 D1 6/8 done, AT .bin=34.82GB (file p0019/37)
+> **本轮动作**：① git pull ✅ ② 巡检 .12 内存+AT+watchers ✅ ③ **发现 throttle_watcher v1 BROKEN** (PID 3641802, log="could not read avg10" x3, SSH to .29 failed) ④ **创建并部署 v2** (`/tmp/at_throttle_watcher_v2.sh`, PID 272744) — 从 NFS 共享的 MEMORY_PRETRAIN_2B.md 读取 `step avg10`，无需 SSH ⑤ 验证 grep 正确返回 7463ms ✅ ⑥ 确认 4 watchers 全部存活 ⑦ 确认 D1 6/8 done, AT .bin=35.0GB
 >
-> **下一步**：① **等 S2 step time 恢复** (avg10<7100 → watcher 自动 SIGCONT AT) ② **AT 完成后** OCR 重新分词自动启动 (ocr_retok_after_at.sh) ③ Pre-blend staging: AT.done → step<7400ms x2 → pre-blend sft2605+sftagent2609 ④ gen_blend --verify ⑤ next eval=410k (ETA ~09:00) ⑥ next ckpt=402k (saved) / 404k (ETA ~07:00)
+> **下一步**：① **v2 watcher 每 120s 自动检查** — avg10<7100 → SIGCONT AT, >7500 → SIGSTOP AT ② **AT 完成后** OCR 自动启动 ③ Pre-blend staging 等 AT.done + step<7400ms ④ next eval=410k (ETA ~23:00 Dec 3) ⑤ next ckpt=404k (ETA ~10:05)
 
 > 📋 **2026-11-30 用户令 · data 负责 Decay D1+D2 计划书后续维护与实施**
 >
