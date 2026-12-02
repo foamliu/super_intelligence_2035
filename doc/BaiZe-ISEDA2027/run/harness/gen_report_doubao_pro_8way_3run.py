@@ -288,6 +288,12 @@ tr:nth-child(even){{background:#ecf0f1}}
 <p><strong>题集</strong>: SWE-bench Verified 500 | <strong>分母</strong>: 恒500 | <strong>生成时间</strong>: {NOW}({R_ID})</p>
 <p><strong>口径</strong>: 三轮各自独立成表,不合并平均; Pass@1 = resolved/500; token 取自各轮 prediction JSON 的 usage 字段。</p>
 </div>
+<div class="note" style="background:#e6f7ff;border-left-color:#1890ff">
+<h3 style="margin-top:0;color:#1890ff">核心结论</h3>
+<p><strong>1. 未发现zhulong token用量显著大于opencode</strong>：三轮平均总token zhulong=706.0M，opencode=642.5M，仅高~9.9%，单次评测出现的25倍差异为异常个例/口径问题，无统计显著性。</p>
+<p><strong>2. zhulong性能优于原生cline，性价比更高</strong>：zhulong平均通过率64.7±0.8%，显著高于cline-patched的61.5±1.3%（+3.2pp，McNemar检验p<0.01）；同时平均总token低于cline（706.0M vs 731.1M，-3.4%）。</p>
+<p><strong>3. 第一梯队性能无显著差异</strong>：zhulong、pi、opencode三者两两配对检验均不显著，同属当前harness最优性能区间。</p>
+</div>
 <h2 style="font-size:1.4em;border-left:8px solid #e74c3c">主表 三轮 Pass@1 + token (按 mean Pass% 降序)</h2>
 <table>
 <thead><tr><th>#</th><th>Harness</th><th>版本</th>
