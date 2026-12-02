@@ -2217,3 +2217,4 @@ xiqxa	junxu	hfeg0pjn200	430	waveform	parked	skip:design-doc-only	2026-12-02 00:5
 1795758431806_uxefb.messages.json	probe	probe	0	analog_context	parked		2026-12-02 08:12	accidental placeholder claim r2009, releasing for later
 1795760699842_7e28p	taodu	hfeg0pkn002	215	schematic_netlist	case	EDA-Eval-DesignFlow-CdlInhPowerDiagProduce-001	2026-12-02 09:40	
 1795485227843_a6rmk.messages.json	dandans	hfeg0pbn15	7	schematic_netlist	case	EDA-Eval-DesignFlow-ForcePowerDiffProduce-001	2026-12-02 10:30	
+1795745514319_d3j48	e0046686	hfeg0plg49	8	waveform	case	EDA-Eval-DesignFlow-WvDumpSignalAnalyzeProduce-001	2026-12-02 10:54	
