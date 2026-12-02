@@ -168,9 +168,9 @@ ERROR_COUNT:  0
 
   📦 2026-12-02 07:32+06:59 心跳已归档 → daily-memories-harness/2026-12-02.md
 
-  📦 2026-12-02 08:02+08:11 心跳已归档 → daily-memories-harness/2026-12-02.md
+  📦 2026-12-02 08:02+08:11+08:28 心跳已归档 → daily-memories-harness/2026-12-02.md
 
-  🔔 心跳 2026-12-02 08:28: **StageA Phase2 eval RUNNING·zhulong🔄RUNNING(08:19起·497instances·8workers·8docker containers active·ETA~09:19)→Phase3 regen 3run(~2min·ETA~09:21)**·resume script PID1031697 alive(etimes~12019s≈3.3h)·Phase2:cc✅299+cline✅310+codex✅216+hermes✅299+pi✅322(5路evalJSON已更新)·zhulong🔄RUNNING(old309)·oc322+dsh196 skipped·r2 eval JSON 7/8 updated·3run HTML+summary STALE(04:53·Phase3重生成)·健康PASS(load44/224=19.6%·mem avail972G·0失控CPU[max139%pretrain<8000%]·0 actual HTTP 429✅·8 docker eval containers·/tmp37%60G·/nas_train88%26T)·**pretrain step=7.36s**(iter391640·≤7.4s✅但紧·08:23有spike7.46s)·**WAITING=1**(zhulong eval async·ETA~09:19)·下轮wake:①verify pipeline DONE ②git add 3run HTML+summary→commit→push ③StageB 46缺失case→re-eval ④StageC tarball ⑤StageD·📦MEMORY≈24KB/TASK≈37KB
+  🔔 心跳 2026-12-02 08:40: **StageA Phase2 eval RUNNING·zhulong🔄RUNNING(08:19起·497instances·8workers·8docker containers active·正在跑matplotlib instances·ETA~09:19)→Phase3 regen 3run(~2min·ETA~09:21)**·resume script PID1031697 alive(etimes~12806s≈3.6h)·zhulong eval进程PID3248167 alive·Phase2:cc✅299(03:43)+cline✅310(04:51)+codex✅216(06:09)+hermes✅299(07:11)+pi✅322(08:19) 5路evalJSON已更新·zhulong🔄RUNNING(old309·evalJSON仍为Nov30 20:35未更新)·oc322+dsh196 skipped(无backfill)·r2 eval JSON 7/8 updated·3run HTML+summary STALE(04:53·Phase3重生成)·健康PASS(load40/224=17.9%·mem avail969G·0失控CPU[max3.0%eval<<8000%阈值✅]·0 actual HTTP 429✅·8 docker eval containers·/tmp37%60G·/nas_train88%26T)·**pretrain step≈7.4s borderline**(iter391640·gate7.4s·08:23有spike7.46s·余量薄)·**WAITING=1**(zhulong eval async·ETA~09:19·超出本轮35min预算)·下轮wake:①verify pipeline DONE(r2_backfill_eval_zhulong.log尾出"resolved=NNN/500"+evalJSON_zhulong_run2 mtime新于09:19+3run HTML mtime新于09:21) ②git add -- reports/report_harness_doubao_pro_8way_3run_zh.html run/harness/reports/harness_3run_summary.json→commit→push ③StageB re-predict 46缺失case→re-eval→更新evalJSON(旧值记commit) ④StageC tarball三轮→harness_work ⑤StageD·📦MEMORY≈24KB/TASK≈37KB
 
 
   📦 2026-12-01 19:46+22:11 心跳已归档 → daily-memories-harness/2026-12-01.md
