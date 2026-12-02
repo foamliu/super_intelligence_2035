@@ -205,3 +205,11 @@ ERROR_COUNT:  0
 - **报告生成器**：`run/harness/gen_report_doubao_pro_7way.py`
 - **agent-arena 仓库**：`/nas_train/app.e0031982/code/agent-arena`（脚本权威源）
 - **token sidecar**：`/tmp/gw_proxy_usage.jsonl`
+
+> 📌 **自动监控规则（harness agent自动执行）**：
+> 1. 每小时巡检一次5组消融实验进度，记录各组完成率、剩余时间、有无错误
+> 2. 实时监控pretrain step avg10 ≤7.4s，超过则自动降低实验进程nice值至19，连续2轮超7.6s则暂停所有实验
+> 3. 单组实验失败（exit code≠0）自动重跑1次，连续2次失败则记录原因暂停
+> 4. 每组完成后自动触发eval，同步更新结果到summary文件
+> 5. 全部15轮实验完成后自动生成消融对比报告（Pass@1曲线+token效率+显著性检验）
+
