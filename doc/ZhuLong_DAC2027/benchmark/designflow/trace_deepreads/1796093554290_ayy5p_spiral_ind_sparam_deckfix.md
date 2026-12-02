@@ -1,3 +1,11 @@
+> ⚠️ **CROSS-SHARD COLLISION — B-OWNED (2026-12-02 r2033 复盘)**
+> 该 trace `ayy5p` (ze1xu, characterization) 属于 **B shard 域**（spice_sim/characterization），
+> **B shard 已于 r1695 claim + 建成 case** `EDA-Eval-DesignFlow-SparamIndDeckFixProduce-001`
+> （commit 28f0ee0da，B 台账已记 case）。本 D agent 在 r2033 误做冗余 deepread（未先查 B 台账），
+> 险些在 cases/D/ 落同名 case 触发 cross-shard task_id 碰撞。r2033 已删除 D 侧误建 case JSON，
+> **保留本 deepread 仅作笔记，D 不再追此 trace**。教训：deepread 前必须先 `grep <sid> trace_ledger_{A,B,C,D}.tsv`
+> 确认归属，characterization/layout_virtuoso 等 domain 不属 D（D=analog_context/schematic_netlist/waveform）。
+
 # deepread: 1796093554290_ayy5p (ze1xu @ hfeg0pkn003) — spiral inductor 2-port S-param DBC deck fix-and-run
 
 **session**: `1796093554290_ayy5p.messages.json` · ze1xu @ hfeg0pkn003 · mc=212

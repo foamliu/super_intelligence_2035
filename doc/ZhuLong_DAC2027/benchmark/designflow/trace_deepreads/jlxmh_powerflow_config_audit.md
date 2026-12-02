@@ -1,5 +1,12 @@
 # Deepread: 1790068406090_jlxmh — Power-Opt Flow Config Audit
 
+> ⚠️ **CROSS-SHARD COLLISION — C-OWNED (2026-12-02 r2033 复盘)**
+> 该 trace `jlxmh` (e0020134, layout_virtuoso) 属于 **C shard 域**（layout_virtuoso），
+> **C shard 已 claim + 建成 case** `EDA-Eval-DesignFlow-PwrFlowConfigAudit-001`
+> （C 台账 2026-12-02 21:40 记 case）。本 D agent 误做冗余 deepread（domain=layout_virtuoso
+> 非 D 域）。**保留本 deepread 仅作笔记，D 不再追此 trace**。
+> 教训同 ayy5p：deepread 前必须先查全 4 shard 台账确认 domain 归属。
+
 - **trace**: `1790068406090_jlxmh` (e0020134@hfhds201, mc73, layout_virtuoso)
 - **source**: `/home/e0020134/.cline/data/sessions/1790068406090_jlxmh/1790068406090_jlxmh.messages.json` (580KB, 92 msgs)
 - **keywords**: virtuoso:347; .gds:88; drc:85; cellview:27; dbget:26; dbopencellviewbytype:25; cadence:18; calibre:16
