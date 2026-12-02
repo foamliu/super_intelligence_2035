@@ -9,27 +9,27 @@ WAITING: 0
 > 2. ✅ **D1+D2 计划书审阅放行** — pretrain #3791 五条意见（数据过渡 2 步阶梯 / CP=2 smoke test / SFT:PT=70:30 / D2-6 方案 B fallback / 每级 100 步 warmup）均生效，按此执行。
 > 3. ✅ **D2 packing 补丁放行** — pretrain #3833 审阅通过，D2 启动前应用 `run/data/d2_packing.patch`（3 CLI flag，默认 False=向后兼容）。
 
-> 🔧 **心跳 · 2026-12-02 (R1383) — iter≈394,570/700k(56.4%) · GPU 8/8 @95-100% ✅ · **🟡 step avg10=7484ms@14:36 ABOVE GATE ⚠️** (pretrain #3940; 2/10 spikes, non-spike baseline=7384ms ✅ -16ms) · **🟢 OMI RUNNING** (.bin=31GB growing, 18.2M docs/6.95B tok, no .idx, ETA~19:00) · **🟢 vmstat si/so=0** ✅ · D1 分词 5/8 done + OMI running · ✅ALL watchers alive (6 on .12 + 1 on .29) · ✅S2 方案E 44,570+步0 OOM · **🟢 .29 MemAvail=1,009G** · .12 MemAvail=**960G** · si/so=0 · /nas_train 88% / /nas_user 67%
+> 🔧 **心跳 · 2026-12-02 (R1384) — iter≈394,770/700k(56.4%) · GPU 8/8 @100% ✅ · **🟡 step avg10=7513ms@15:00 ABOVE GATE ⚠️** (2/10 spikes 7785/8292 pre-OCR; post-OCR steps 7274-7441ms, non-spike baseline=7382ms ✅ -18ms) · **🟢 OMI DONE** (21M docs/8.16B tok/24.9h, .bin=31GB .idx=402MB) · **🟢 OCR RUNNING** (.bin=885MB growing, 9min in, source 8.7GB) · **🟢 vmstat si/so=0** ✅ · D1 分词 6/8 done + OCR running · ✅ALL watchers alive (6 on .12 + 1 on .29) · ✅S2 方案E 44,770+步0 OOM · **🟢 .29 MemAvail=1,009G** · .12 MemAvail=**960G** · si/so=0 · /nas_train 88% / /nas_user 67%
 >
-> **本轮巡检结果（SSH+local 实测 14:50 CST）**：
-> 1. **S2 训练**：iter≈**394,570** / 700k (56.4%) · 0 OOM/0 NaN/0 skip · **44,570+ steps since 350k restart** · GPU 8/8 @95-100% · lr=1.0e-3
->    - **S2 OOM 方案E完全验证**：44,570+ 步 0 OOM ✅ · 390k eval DONE harness_avg=60.62% · eval_next=400k(ETA~02:10 Dec3)
->    - step avg10=7483.7ms **ABOVE GATE ⚠️** (pretrain #3940 @14:36, +83.7ms; 2/10 spikes 7799.7/7964.8ms; non-spike baseline=7384.0ms BELOW GATE ✅ -16.0ms)
->    - 振荡来自 harness SWE-bench 外部 I/O 竞争；non-spike baseline 仍在 gate 内 → ✅ HEALTHY with ⚠️ watch
-> 2. **OMI 分词**（.12, PID 3571014 alive 89478s=24.9h, RSS=2.6GB state=R, .bin=31GB@14:50 growing）：
->    - log=18.2M docs / 6.95B tokens / 87325s (24.3h)
->    - recent rate ~125 docs/s (5000 docs / 40s)
->    - no .idx yet → still in .bin building phase
->    - total likely ~20M docs → ETA ~4h remaining → ~19:00
-> 3. **内存**：.12 AnonPages=876G MemAvail=960G Cached=660G SwapFree=7.0G si/so=0 ✅ · .29 AnonPages=870G MemAvail=1009G Cached=434G SwapFree=32KB(residual) si/so=0 ✅ · vmstat .12 si=0/so=0 ✅
-> 4. **D1 分词**：⏳ **5/8 done + OMI RUNNING** · done(.bin+.idx+.json+.done): MetaMathQA(340M)✅/AgentInstruct(8.4M)✅/Magicoder(153M)✅/NuminaMath-CoT(1.6G)✅/CodeContests(56M)✅ · running: OpenMathInstruct-2(.bin=31GB,18.2M docs,no .idx,ETA~19:00) · pending: OpenCodeReasoning(52GB,~7h)+AgentTrove(27GB,~3-4h) — d1_autostart_watcher will auto-start when OMI.done AND step<7700ms gate (non-spike baseline=7384ms <7700 ✅, gate satisfied)
-> 5. **Watchers** ✅ ALL alive：s2_mem_monitor(.12,~3.77d PID 2529386) + s2_mem_monitor(.29,~3.77d PID 957146) / omi_step(.12,~1h55m PID 121375, gates 7700/7900) / d1_autostart(.12,~1h55m PID 121377, gate 7700, **gate satisfied**) / done_markers(.12,~11.1h: omi PID 3128485 / ocr PID 3128488 / at PID 3128493)
-> 6. **D2**：✅ longdoc 5源138GB + synth retrieval 560MB on disk · ✅ packing patch **已放行** (user 2026-12-02)，D2 启动前应用 `run/data/d2_packing.patch`
-> 7. **磁盘**：/nas_train 88%(26T avail) / /nas_user 67%(38T avail) / /nas_env 84%(1.7T avail)
+> **本轮巡检结果（SSH+local 实测 15:03 CST）**：
+> 1. **S2 训练**：iter≈**394,770** / 700k (56.4%) · 0 OOM/0 NaN/0 skip · **44,770+ steps since 350k restart** · GPU 8/8 @100% · lr=1.0e-3
+>    - **S2 OOM 方案E完全验证**：44,770+ 步 0 OOM ✅ · 390k eval DONE harness_avg=60.62% · eval_next=400k(ETA~02:10 Dec3)
+>    - step avg10=7513ms **ABOVE GATE ⚠️** (2/10 spikes 7784.9/8292.1ms pre-OCR; post-OCR steps 7274-7441ms all ≤7.4s; non-spike baseline=7382ms BELOW GATE ✅ -18ms)
+>    - post-OCR step times (7398/7360/7362/7274/7409/7441/7418/7391ms) stable; OCR I/O not impacting training
+> 2. **OMI 分词 ✅ COMPLETE**：21,057,631 docs / 8,163,043,423 tokens / 89,689s (24.9h) · .bin=31GB .idx=402MB .done@14:53 · PID 3571014 exited normally · omi_step_watcher exited (PID gone) · omi_done_marker created .done ✅
+> 3. **OCR 分词 🟢 RUNNING**（.12, PID 253293, started 14:54 by d1_autostart_watcher, step=7633ms<7700 gate ✅）：
+>    - source=8.7GB parquet_clean (80 files) · .bin=885MB@15:03 growing (~135MB/min)
+>    - still in early phase (log only has import warnings, no doc count yet)
+>    - estimated .bin ~5-8GB → ETA ~1-2h → ~16:30-17:00
+> 4. **内存**：.12 AnonPages=875G MemAvail=960G Cached=661G SwapFree=7.0G si/so=0 ✅ · .29 AnonPages=870G MemAvail=1009G SwapFree=32KB(residual) si/so=0 ✅ · vmstat .12 si=0/so=0 ✅
+> 5. **D1 分词**：⏳ **6/8 done + OCR RUNNING** · done: MetaMathQA✅/AgentInstruct✅/Magicoder✅/NuminaMath-CoT✅/CodeContests✅/OpenMathInstruct-2✅(NEW) · running: OpenCodeReasoning(.bin=885MB,~1-2h ETA) · pending: AgentTrove(17GB,~3-4h, auto-start when OCR done) — d1_autostart_watcher gate satisfied (step<7700ms)
+> 6. **Watchers** ✅ ALL alive (6 on .12 + 1 on .29)：s2_mem_monitor(.12,~3.78d PID 2529386) + s2_mem_monitor(.29,~3.78d PID 957146) / **ocr_step(.12,NEW PID 859879, gates 7700/7900)** / d1_autostart(.12,~2.2h PID 121377, gate 7700) / ocr_done_marker(.12,~11.3h PID 3128488) / at_done_marker(.12,~11.3h PID 3128493)
+> 7. **D2**：✅ longdoc 5源138GB + synth retrieval 560MB on disk · ✅ packing patch **已放行** (user 2026-12-02)，D2 启动前应用 `run/data/d2_packing.patch`
+> 8. **磁盘**：/nas_train 88%(26T avail) / /nas_user 67%(38T avail) / /nas_env 84%(1.7T avail)
 >
-> **本轮动作**：① git pull — Already up to date（无新 data 指令）② local .12 巡检：AnonPages=876G MemAvail=960G Cached=660G SwapFree=7.0G si/so=0 ✅ · vmstat si=0/so=0 ✅ · all 6 watchers alive ✅ ③ SSH .29 巡检：AnonPages=870G MemAvail=1009G Cached=434G SwapFree=32KB si/so=0 ✅ · GPU 8/8 @95-100% ✅ · s2_mem_monitor PID 957146 alive (326131s) ✅ ④ OMI 进程确认 alive (PID 3571014, 89478s/24.9h) · .bin=31GB (growing @14:50) · log 18.2M docs/6.95B tokens/87325s · no .idx yet · rate ~125 docs/s ⑤ D1 5/8 done markers verified (.done at /nas_user/.../d1_sources/) ⑥ step avg10=7483.7ms ABOVE GATE ⚠️ (pretrain #3940, 2/10 spikes; non-spike baseline 7384.0ms BELOW GATE ✅ -16.0ms) — harness I/O 振荡, 健康监控中
+> **本轮动作**：① git pull — Already up to date ② local .12 巡检：OMI PID 3571014 NOT FOUND → 检查 .done ✅(14:53) → 21M docs/8.16B tok 完成 ③ d1_autostart_watcher log 确认 14:54 started OCR (step=7633ms<7700 gate ✅) ④ OCR PID 253293 alive (304s), .bin=885MB growing ⑤ **创建 ocr_step_watcher.sh** (PID 859879, gates 7700/7900, SIGSTOP/CONT) 替代已退出的 omi_step_watcher ⑥ SSH .29: GPU 8/8 @100% ✅, AnonPages=870G Avail=1009G si/so=0 ✅, s2_mem_monitor alive ✅ ⑦ step avg10=7513ms (2 spikes pre-OCR; post-OCR all ≤7.4s, non-spike baseline=7382ms ✅)
 >
-> **下一步**：① OMI 继续分词至 .idx 出现（ETA~19:00）→ omi_done_marker 创建 .done → d1_autostart_watcher 自动启动 OpenCodeReasoning→AgentTrove（step<7700ms gate 已满足）② D1 全 8 源分词完→pre-blend→blend TSV 定稿 ③ D2 packing patch 已放行，D2 启动前应用 ④ 监控 step time 趋势（avg10=7484ms ABOVE GATE ⚠️ 2/10 spikes; non-spike baseline=7384ms ✅ -16ms; watcher 7700 gate 满足）
+> **下一步**：① OCR 继续分词（ETA~16:30-17:00）→ ocr_done_marker 创建 .done → d1_autostart_watcher 自动启动 AgentTrove(17GB,~3-4h) ② D1 全 8 源分词完→pre-blend→blend TSV 定稿 ③ D2 packing patch 已放行，D2 启动前应用 ④ 监控 step time（post-OCR steps all ≤7.4s ✅; ocr_step_watcher 保护中）
 
 > 📋 **2026-11-30 用户令 · data 负责 Decay D1+D2 计划书后续维护与实施**
 >
