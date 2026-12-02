@@ -9733,3 +9733,48 @@
 | 与我们工作的关系 | **vision / 视频（主 · 快速生成）**：<b>动作</b>：视频线做 I2V / 帧生成时，把「一步/少步一致性采样」列为降延迟候选，而非只做多步扩散；<b>判据</b>：一步 FID / 主观质量 vs 采样步数与延迟。<br>**pretrain（次 · 蒸馏范式）**：<b>动作</b>：作为「教师→学生一步模型」的通用蒸馏参考。<br>**designflow（无直接关系，显式写无）**。 |
 | 首次收录 | **2026-12-03**（r327 · 03:0x） |
 | 核验状态 | abs 页 **`200`**（`citation_title` / `citation_date` / `citation_author` 逐字）+ OpenAlex **`200`**（1,147 / `conference-paper` / venue ICML，查询日 2026-12-03）+ PDF 首页 **`200`**（31,529,980 B **>5MB，仅存 `/tmp`、不入 git**，`%PDF-` 头 + `pdftotext` 可解析，首页明文 OpenAI 与 4 位作者）。条目级查重：`2303.01469`、标题 `Consistency Models` 在 `PAPERS.md` **0 命中**。 |
+
+## 576. Pre-train, Prompt, and Predict: A Systematic Survey of Prompting Methods in Natural Language Processing
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Pre-train, Prompt, and Predict: A Systematic Survey of Prompting Methods in Natural Language Processing |
+| 作者（前 3） | Pengfei Liu · Weizhe Yuan · Jinlan Fu（共 **6** 位，另 Zhengbao Jiang / Hiroaki Hayashi / Graham Neubig；机构首作者 = **Carnegie Mellon University**，Jinlan Fu = National University of Singapore，见 PDF 首页） |
+| 年份 | **2021**（abs `citation_date` = 2021/07/28；期刊版 2023） |
+| 会议 / 期刊 | **ACM Computing Surveys 2023**（OpenAlex `type=article` / venue ACM Computing Surveys / `publication_year=2023`） |
+| 被引数 | **8,523**（OpenAlex `10.48550/arxiv.2107.13586`，查询日 **2026-12-03**） |
+| arXiv / DOI | <https://arxiv.org/abs/2107.13586> ｜ `10.48550/arXiv.2107.13586` |
+| 一句话贡献 | 系统梳理「**prompt-based learning**」新范式：用模板把输入 `x` 改写成含空位的文本 prompt `x'`，由语言模型按概率填空再导出 `y`，使同一预训练模型以新 prompt 函数即可做少样本/零样本迁移；给出统一数学记号与「预训练模型 / prompt / 调优策略」多维分类，并维护网站 NLPedia 与论文清单（摘要口径）。 |
+| 与我们工作的关系 | **posttrain（主 · 提示与指令）**：<b>动作</b>：SFT/RL 前先用统一 prompt 模板与答案工程做 zero/few-shot 基线，明确「模板选择」是独立自变量。<br>**harness（次 · 评测口径）**：<b>动作</b>：把 prompt 模板与 verbalizer 固化为评测配置的一部分，防止不同臂因 prompt 不同而不可比。<br>**pretrain（次 · 范式）**：<b>动作</b>：作为「pre-train, fine-tune → pre-train, prompt, predict」范式转移的引用底座。 |
+| 首次收录 | **2026-12-03**（r328 · 06:0x） |
+| 核验状态 | abs 页 **`200`**（`citation_title` / `citation_date` / `citation_author` 逐字）+ OpenAlex **`200`**（8,523 / `article` / venue ACM Computing Surveys，查询日 2026-12-03）+ PDF 首页 **`200`**（12,329,905 B **>5MB，仅存 `/tmp`、不入 git**，`%PDF-` 头 + `pdftotext` 可解析，首页明文 CMU / NUS 与作者邮箱）。条目级查重：`2107.13586`、标题 `Pre-train, Prompt, and Predict` 在 `PAPERS.md` **0 命中**。 |
+
+## 577. Towards VQA Models That Can Read
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Towards VQA Models That Can Read |
+| 作者（前 3） | Amanpreet Singh · Vivek Natarajan · Meet Shah（共 **8** 位，另 Yu Jiang / Xinlei Chen / Dhruv Batra / Devi Parikh / Marcus Rohrbach；机构 = **Facebook AI Research** + **Georgia Institute of Technology**，见 PDF 首页） |
+| 年份 | **2019**（abs `citation_date` = 2019/04/18） |
+| 会议 / 期刊 | **CVPR 2019**（OpenAlex `type=conference-paper` / venue IEEE/CVF CVPR / `publication_year=2019`） |
+| 被引数 | **2,866**（OpenAlex `10.48550/arxiv.1904.08920`，查询日 **2026-12-03**） |
+| arXiv / DOI | <https://arxiv.org/abs/1904.08920> ｜ `10.48550/arXiv.1904.08920` |
+| 一句话贡献 | 指出 VQA 中一大类问题需**读取图中文字**，提出 **TextVQA** 数据集（**45,336** 问 / **28,408** 图，回答须对图中文字推理）与一个能「读图内文字→结合图像与问题推理→给答案」的新模型，作为「让 VQA 会读字」的起点（摘要口径）。 |
+| 与我们工作的关系 | **vision（主 · 读图内文字）**：<b>动作</b>：波形 / 版图 / 眼图 / 工具截图里大量关键信息是图中文字与标尺，视觉线应把「读图中文字」列为独立能力项而非只做整图分类；<b>判据</b>：读字类问答准确率 vs 纯图分类基线。<br>**designflow（次 · 感知题保真）**：<b>动作</b>：造「须从图中读出参数/坐标再判断」的题，防把看图题降级成读 CSV。<br>**harness（次 · 判分）**：<b>动作</b>：读字答案用归一化精确匹配与数字容差判分。 |
+| 首次收录 | **2026-12-03**（r328 · 06:0x） |
+| 核验状态 | abs 页 **`200`**（标题 / 日期 / 作者逐字）+ OpenAlex **`200`**（2,866 / `conference-paper` / venue CVPR，查询日 2026-12-03）+ PDF 首页 **`200`**（6,779,074 B **>5MB，仅存 `/tmp`、不入 git**，`%PDF-` + `pdftotext` 可解析，首页明文 FAIR / Georgia Tech 与 8 位作者）。条目级查重：`1904.08920`、标题 `Towards VQA Models That Can Read` 在 `PAPERS.md` **0 命中**。 |
+
+## 578. Evaluating Object Hallucination in Large Vision-Language Models
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Evaluating Object Hallucination in Large Vision-Language Models |
+| 作者（前 3） | Yifan Li · Yifan Du · Kun Zhou（共 **6** 位，末位/通讯 Ji-Rong Wen；机构 = **Renmin University of China**〔高瓴人工智能学院 / 信息学院 / 大数据管理分析方法北京重点实验室〕+ **Meituan Group**，见 PDF 首页） |
+| 年份 | **2023**（abs `citation_date` = 2023/05/17） |
+| 会议 / 期刊 | **EMNLP 2023**（OpenAlex `type=conference-paper` / venue EMNLP / `publication_year=2023`） |
+| 被引数 | **3,493**（OpenAlex `10.48550/arxiv.2305.10355`，查询日 **2026-12-03**） |
+| arXiv / DOI | <https://arxiv.org/abs/2305.10355> ｜ `10.48550/arXiv.2305.10355` |
+| 一句话贡献 | 首次系统研究 LVLM 的**物体幻觉**（生成图中不存在的物体），发现视觉指令会显著影响幻觉（高频/共现物体更易被幻觉）；提出 **POPE**（Polling-based Object Probing Evaluation）把幻觉评测改为对物体是否存在的**是/否轮询提问**，使评测更稳定、更灵活（摘要口径）。 |
+| 与我们工作的关系 | **vision（主 · 幻觉可判分）**：<b>动作</b>：WaveView / 波形理解臂必须报「物体/元素幻觉率」，用「存在与否」的是/否题构造负例，防模型看图后编造不存在的边沿/标签；<b>判据</b>：POPE 式 accuracy / yes-ratio。<br>**harness（次 · 可验证判分）**：<b>动作</b>：把开放式视觉描述拆成可核验的存在性断言，作为判分层的 anti-hallucination hook。<br>**designflow（次 · 负例设计）**：<b>动作</b>：出题时成对给「存在 / 不存在」元素，考察是否真看图。 |
+| 首次收录 | **2026-12-03**（r328 · 06:0x） |
+| 核验状态 | abs 页 **`200`**（标题 / 日期 / 作者逐字）+ OpenAlex **`200`**（3,493 / `conference-paper` / venue EMNLP，查询日 2026-12-03）+ PDF 首页 **`200`**（906,717 B，`%PDF-` + `pdftotext` 可解析，首页明文 RUC / Meituan 与 6 位作者）。条目级查重：`2305.10355`、标题 `Evaluating Object Hallucination` 在 `PAPERS.md` **0 命中**。 |

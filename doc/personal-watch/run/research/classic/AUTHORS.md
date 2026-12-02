@@ -6,7 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
-> **当前计数（2026-12-03 03:0x · r327）**：作者 **541** 人（编号最大 **541**）· X 已核验 **202**（本轮 **+0**：Arash Ahmadian / Xiaobo Chen / Qifeng Chen 均未在可访问页读到强绑定本人 X 外链 ⇒ 记「未找到 X」，不猜）· 已发信 **242**（台账 #1–#242，本轮 **+3**：#240 Arash Ahmadian 英文〔RLOO `2402.14740`，B 轨 #573，一作〕· #241 Xiaobo Chen 中文〔Green CI `2612.02421`，A 轨，一作〕· #242 Qifeng Chen 中文〔InSite-Bench `2612.02456`，A 轨，末位/通讯〕；今日 **5/12**）· 实质回信 **9 封 / 8 位作者**（≈3.77%；IMAP 只读再核 INBOX **80**，与 r326 持平；`SINCE 03-Dec-2026` = **0** ⇒ **0 新实质回信、0 新退信**；退信 **13**；送达 9/226 ≈3.98%；累计 实质9+自动1+退信13+无应答32+未到期187=242 ✔）· 本轮新增 3 人（Arash Ahmadian / Xiaobo Chen / Qifeng Chen）
+> **当前计数（2026-12-03 06:0x · r328）**：作者 **544** 人（编号最大 **544**）· X 已核验 **202**（本轮 **+0**：Pengfei Liu / Amanpreet Singh / Yifan Li 均未读到强绑定本人 X 外链 ⇒ 记「未找到/待核」，不猜）· 已发信 **245**（台账 #1–#245，本轮 **+3**：#243 Pengfei Liu 中文〔prompt 综述 `2107.13586`，B 轨 #576，一作〕· #244 Amanpreet Singh 英文〔TextVQA `1904.08920`，B 轨 #577，一作〕· #245 Yifan Li 中文〔POPE `2305.10355`，B 轨 #578，一作〕；今日 **8/12**）· 实质回信 **9 封 / 8 位作者**（≈3.91% 送达口径；IMAP 只读核 INBOX **82**，`SINCE 03-Dec-2026` = **2** 全为退信 ⇒ **0 新实质回信、+2 新退信**〔#229 IIIT 证书过期 / #240 Cohere 账号停用〕；退信 **15**；累计 实质9+自动1+退信15+无应答32+未到期188=245 ✔）· 本轮新增 3 人（Pengfei Liu / Amanpreet Singh / Yifan Li）
 > **当前计数（2026-12-02 18:4x · r324）**：作者 **532** 人（编号最大 **532**）· X 已核验 **202**（本轮 **+1**：`@jw2yang4ai` 由 Jianwei Yang 本人主页 <https://jwyang.github.io/> `200` 外链 `twitter.com/jw2yang4ai` + 代理抓 `x.com/jw2yang4ai` `200`，`og:title`=`Jianwei Yang (@jw2yang4ai) / X`、bio 含 `SEEM, SoM, DeepStack … Magma` ⇒ 双源；Hung Le / Ziyang Luo 未找到可信本人 X，不猜）· 已发信 **237**（台账 #1–#237，本窗 **+0**：今日 **12/12** 已达硬上限 ⇒ 只备 1 份草稿 `drafts/2306.08568.md`（Ziyang Luo，中文），不下发）· 实质回信 **9 封 / 8 位作者**（≈3.80%；IMAP 只读再核 INBOX **81**，较 r323 的 80 **+1** = `Mail Delivery Subsystem` DSN〔#237 `harrisonlee@google.com` Address not found，2026-12-02 00:57 PST〕；无新实质回信；退信 **12→13**；送达 9/224 ≈4.02%；累计 实质9+自动1+退信13+无应答32+未到期182=237 ✔）· 本轮新增 3 人（Hung Le / Jianwei Yang / Ziyang Luo）
 > **当前计数（前一 · 2026-12-02 16:5x · r323）**：作者 **529** 人（编号最大 **529**）· X 已核验 **201**（本轮 **+2**：`@brian_ichter` / `@OfirPress` 由 `x.com` 只读 `<title>` 姓名精确匹配〔单源〕；Harrison Lee 多个同名账号无法与 RLAIF 作者强绑定 ⇒ 不采用、不计入）· 已发信 **237**（台账 #1–#237；本窗 **+1**：#237 Harrison Lee 英文〔RLAIF `2309.00267`，B 轨 #561，一作〕；今日 **12/12**，达每日硬上限）· 实质回信 **9 封 / 8 位作者**（≈3.80%；IMAP 只读再核 INBOX **80**，较 r322 的 78 **+2** = `Mail Delivery Subsystem` DSN（#236 `lcchen@google.com` Address not found，2026-12-01 17:06 PST）+ 腾讯云备案通知；无新实质回信；退信 **11→12**；送达 9/225 ≈4.00%；累计 实质9+自动1+退信12+无应答32+未到期183=237 ✔）· 本轮新增 3 人（Harrison Lee / Brian Ichter / Ofir Press）
 > **当前计数（前一 · 2026-12-02 09:0x · r322）**：作者 **526** 人（编号最大 **526**）· X 已核验 **199**（本轮 **+2**：`@percyliang` / `@sinongwang` 由 `x.com` 只读 `<title>` 姓名精确匹配〔单源〕；`@Lcchen2` 显示名缩写待核、不计入）· 本轮新增 3 人（Percy Liang / Sinong Wang / Liang-Chieh Chen）
@@ -7233,7 +7233,7 @@
 | 邮箱 | **A 级** `minesh.mathew@research.iiit.ac.in`（arXiv `2007.00398v3` 首页明文；2026-12-02 03:0x 复核 PDF `200` / 12,489,241 B / `%PDF-` / `pdftotext` 可解析） |
 | 主页 | **未核到本人可访问主页**（不猜域名） |
 | X 账号 | **未找到 X**（不猜 handle） |
-| 状态 | **已发信 #229**（2026-12-02 03:06；英文 158 词） |
+| 状态 | **已发信但退信**（#229，2026-12-02 03:06，英文 158 词；2026-12-03 收退信：`minesh.mathew@research.iiit.ac.in` 服务器 `*.iiit.ac.in` **证书过期**（550 5.4.317 / CertificateExpired）⇒ 非地址错误，属对方服务器 infra；待其修复或改投备用邮箱） |
 | 备注 | 语言=**英文**。DocVQA（50,000 问 / 12,000+ 文档图 / 人类 94.36% / 结构理解题差距最大）对 harness（文档图评测）/ vision / designflow（报告与规格图题）相关。 |
 
 ### 519. Mohamed Elhoseiny
@@ -7507,7 +7507,7 @@
 | 邮箱 | **A 级** `arash@cohere.com`（arXiv `2402.14740` PDF 首页明文 `{arash,olivier,ahmet,sarahooker}@cohere.com`；2026-12-03 复核 PDF `200` / 989,314 B / `%PDF-` / `pdftotext`） |
 | 主页 | 未找到可信公开主页（本轮未定位到与作者强绑定主页） |
 | X 账号 | **未找到可信 X**（本轮未定位到强绑定账号 ⇒ 不猜） |
-| 状态 | **已发信**（#240，英文正文 166 词，`SENT OK 2026-12-03 03:19:44`；待回信） |
+| 状态 | **已发信但退信**（#240，英文正文 166 词，`SENT OK 2026-12-03 03:19:44`；2026-12-03 收退信：`arash@cohere.com` 550 5.2.1 账号停用/User unknown ⇒ 地址失效，需另查当前有效邮箱） |
 | 备注 | 语言=**英文**。RLOO（REINFORCE-style 留一基线、k 样本方差、超 PPO/DPO/RAFT）对 **posttrain**（RL 目标与成本）/ **harness**（算力口径）/ **zhulong**（优化器消融轴）相关。 |
 
 ### 540. Xiaobo Chen
@@ -7535,3 +7535,42 @@
 | X 账号 | **未找到可信 X**（主页无 X 外链、未定位强绑定账号 ⇒ 不猜） |
 | 状态 | **已发信**（#242，中文正文 187 字，`SENT OK 2026-12-03 03:19:49`；待回信） |
 | 备注 | 语言=**中文**。InSite-Bench（802 任务 / 145 站点；到达资源≠取得证据；observation coverage）对 **vision**（看图取证据）/ **harness**（覆盖度量）/ **designflow**（GUI/EDA 工具迁移）相关。 |
+
+### 542. Pengfei Liu
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Pengfei Liu 刘鹏飞（`语言=中文(判据=拼音姓名「Pengfei Liu」可还原中文名 + 华裔族属；机构论文时 CMU，现 SJTU)`） |
+| 机构 | 论文时 **Carnegie Mellon University**；现 **Shanghai Jiao Tong University（SJTU）** |
+| 代表论文 | Pre-train, Prompt, and Predict: A Systematic Survey of Prompting Methods in NLP（arXiv `2107.13586`，B 轨 **#576**，**一作**，ACM Computing Surveys 2023；共 6 位，末位 Graham Neubig） |
+| 邮箱 | **A 级** `pliu3@cs.cmu.edu`（arXiv `2107.13586` PDF 首页明文；2026-12-03 复核 abs/PDF `200` / 12,329,905 B / `%PDF-` / `pdftotext`）。⚠️ 为 2021 年 CMU 地址，现单位 SJTU ⇒ 若退信改查主页现用邮箱 |
+| 主页 | 未稳证（`pliu3.github.io` / `pengfei-liu.github.io` 均 `404`；SJTU 学院页仅见 `scs@sjtu.edu.cn` 无个人邮箱） |
+| X 账号 | **未找到可信 X**（未定位强绑定账号 ⇒ 不猜） |
+| 状态 | **已发信**（#243，中文正文 221 字，`SENT OK 2026-12-03 06:03:33`；待回信） |
+| 备注 | 语言=**中文**。prompt 综述（模板 + verbalizer、prompt tuning vs full FT）对 **posttrain**（提示与指令）/ **harness**（评测口径）/ **pretrain**（范式）相关。 |
+
+### 543. Amanpreet Singh
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Amanpreet Singh（`语言=英文(判据=姓名族属非中/日/韩 + 印度姓名族属 + 美国机构)`） |
+| 机构 | 论文时 **Facebook AI Research**；现个人主页记 ex-**Contextual AI** / **Hugging Face** / **Meta AI Research** |
+| 代表论文 | Towards VQA Models That Can Read（TextVQA）（arXiv `1904.08920`，B 轨 **#577**，**一作**，CVPR 2019；共 8 位） |
+| 邮箱 | **A 级** `me@apsdehal.in`（本人主页 <https://apsdehal.github.io/> 的 Email 链接；2026-12-03 主页实测 `200`） |
+| 主页 | <https://apsdehal.github.io/>（2026-12-03 实测 `200`） |
+| X 账号 | **待核**（主页有 Twitter 链接，但本轮未取到强绑定 handle ⇒ 不猜） |
+| 状态 | **已发信**（#244，英文正文 169 词，`SENT OK 2026-12-03 06:03:36`；待回信） |
+| 备注 | 语言=**英文**。TextVQA（读图内文字→推理）对 **vision**（读图中文字）/ **designflow**（感知题保真）/ **harness**（数字容差判分）相关。 |
+
+### 544. Yifan Li
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yifan Li 李一凡（`语言=中文(判据=拼音姓名「Yifan Li」可还原中文名 + 华裔族属；机构 RUC)`） |
+| 机构 | **Renmin University of China（高瓴人工智能学院）** |
+| 代表论文 | Evaluating Object Hallucination in Large Vision-Language Models（arXiv `2305.10355`，B 轨 **#578**，**一作**，EMNLP 2023；共 6 位，末位/通讯 Ji-Rong Wen） |
+| 邮箱 | **A 级** `liyifan0925@gmail.com`（arXiv `2305.10355` PDF 首页明文 `{liyifan0925, yifandu1999, batmanfly}@gmail.com`；2026-12-03 复核 PDF `200` / 906,717 B / `%PDF-` / `pdftotext`） |
+| 主页 | 未找到可信公开主页 |
+| X 账号 | **未找到可信 X**（未定位强绑定账号 ⇒ 不猜） |
+| 状态 | **已发信**（#245，中文正文 203 字，`SENT OK 2026-12-03 06:03:38`；待回信） |
+| 备注 | 语言=**中文**。POPE（物体幻觉的存在性轮询评测）对 **vision**（幻觉可判分）/ **harness**（可验证断言）/ **designflow**（存在/不存在负例设计）相关。 |

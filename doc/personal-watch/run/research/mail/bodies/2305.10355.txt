@@ -1,0 +1,14 @@
+李一凡同学，您好：
+
+我是刘杨，做 LLM agent 方向的研究，主页 https://foamliu.github.io/。
+
+读了你们的《Evaluating Object Hallucination in Large Vision-Language Models》。我们正把「是否存在」式的轮询提问用到波形与版图截图的元素理解上，POPE 的构造方式给了我们很大启发。
+
+1. POPE 的负例（不存在的物体）如何在「常见共现」与「随机采样」之间配比？不同配比下 yes-ratio 的偏移有多大？
+2. 若把探测对象从名词换成工程元素（边沿、标注、坐标轴刻度），直接沿用 adversarial / popular / random 三档是否仍然成立？
+3. 你们发现视觉指令会诱发幻觉；在只给图、不给指令的中性设置下，幻觉率会下降，还是转移到别的元素上？
+
+感谢你们开源数据与评测脚本，让复现变得可行。
+
+祝好，
+Yang Liu

@@ -1,0 +1,18 @@
+Dear Dr. Singh,
+
+I am Yang Liu, a researcher working on LLM agents; you can find my work at https://foamliu.github.io/.
+
+I read your TextVQA paper while studying how agents should read text embedded in technical images such as waveform plots and tool screenshots. The 45,336-question / 28,408-image setup and the "read, then reason" model were a useful reference for separating reading from downstream reasoning.
+
+Three questions:
+
+1. How do you decide whether a failure is a reading error rather than a reasoning error? Is the OCR-answer overlap heuristic reliable enough on its own, or did you need human checks?
+
+2. For numeric text such as axis ticks and tolerances, does token-level exact match unfairly penalize models, and would normalized or tolerance-based scoring be preferable?
+
+3. When text is small or low-contrast, does reading degrade mainly with input resolution or with the text-region detector? Which knob was most impactful in your ablations?
+
+Thank you for releasing the dataset and project page; they made the comparison concrete.
+
+Best regards,
+Yang Liu
