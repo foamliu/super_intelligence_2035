@@ -1,36 +1,38 @@
 WAITING: 0
 
-## 进度快照（#3974 · 2026-12-02 23:03）
+## 进度快照（#3975 · 2026-12-02 23:15）
 
-**S2 训练健康**：✅ HEALTHY (0NaN/0skip, loss stable, GPU 100%) — iter=398640/700000 (57.0%) advancing (+120 from #3973), 0NaN/0skip (48640+ clean), loss stable ~1.494 (1.462-1.522), GPU .29 8/8 96-100%; **step avg11=7425ms NEAR GATE ⚠️ (-57ms from #3973 — AT SIGSTOP'd at 22:51:33 by data watcher, step recovering)**; **0/11 spikes >8000ms** (max 7610@398610); **4/11 below gate**; **latest 3 readings 7459/7371/7267ms (trending DOWN, latest below gate)**; grad norm 0.076-0.132 + 2 one-off spikes (0.709@398570, 0.516@398590); 398k ckpt saved ✅; 0 docker; pretrain read-only per 11-28 exception
-- next ckpt=iter_0400000 (ETA ~02:00 Dec 3) | **390k L1 eval DONE ✅ harness_avg=60.62%** (report 63/63) | eval_next=400k (ETA ~02:00 Dec 3; autoqueue gate step≤7.4s — **borderline, avg10≈7415ms just above gate but trending down**)
-- step avg11=7425ms **NEAR GATE ⚠️** (window 398540-398640: 7534/7507/7438/7322/7382/7287/7502/7610/7459/7371/7267ms; **4/11 below gate, 0/11 HIGH >8000ms**) | avg10≈7415ms (above 7400 gate but trending down — AT SIGSTOP'd since 22:51, recovering) | latest 3 avg=7366ms below gate | loss avg11=1.494 (range 1.462-1.522; last=1.494@398640) | 0NaN/0skip ✅ (48640+ clean) | grad norm 0.076-0.132 + 2 spikes (0.709@398570, 0.516@398590 — one-offs, I/O pressure)
-- GPU .29: 8/8 96-100% util ~74GB/81GB ✅ (54-61°C) | LR=1e-3 (S2 stable) | loss-scale=1.0
-- 系统内存 .29: MemAvail=958G | swap 7G/7G (full but si/so=0) ✅ | load 28.5 | vmstat si/so=0
+**S2 训练健康**：✅ HEALTHY (0NaN/0skip, loss stable, GPU 82-100%) — iter=398750/700000 (57.0%) advancing (+110 from #3974), 0NaN/0skip (48750+ clean), loss stable ~1.483 (1.474-1.498), GPU .29 8/8 82-100%; **step avg11=7667ms ABOVE GATE ⚠️ (+242ms from #3974 — worsened, AT SIGSTOP'd since 22:51:33 but step NOT recovering as expected)**; **1/11 spikes >8000ms** (8486@398660); **2/11 below gate**; **latest 3 readings 7491/7339/7919ms (latest elevated 7919ms, trend unclear)**; grad norm 0.076-0.136 (normal, no spikes); 398k ckpt saved ✅; 0 docker; pretrain read-only per 11-28 exception
+- next ckpt=iter_0400000 (ETA ~01:50 Dec 3) | **390k L1 eval DONE ✅ harness_avg=60.62%** (report 63/63) | eval_next=400k (ETA ~02:00 Dec 3; autoqueue gate step≤7.4s — **BLOCKED: avg10≈7674ms well above gate**)
+- step avg11=7667ms **ABOVE GATE ⚠️** (window 398650-398750: 7597/8486/7606/7631/7298/7578/7555/7834/7491/7339/7919ms; **2/11 below gate, 1/11 HIGH >8000ms**) | avg10≈7674ms (well above 7400 gate AND above 7500 STOP threshold — AT remains SIGSTOP'd) | non-spike baseline avg10≈7583ms still above gate | latest 3 avg=7583ms above gate | loss avg11=1.483 (range 1.474-1.498; last=1.488@398750) | 0NaN/0skip ✅ (48750+ clean) | grad norm 0.076-0.136 normal
+- GPU .29: 8/8 82-100% util ~74GB/81GB ✅ (46-58°C) | LR=1e-3 (S2 stable) | loss-scale=1.0
+- 系统内存 .29: MemAvail=957G | swap 7G/7G (full but si/so=0) ✅ | load 30.65 | vmstat si/so=0
 - **0 docker containers**
 
-**Step time 趋势**：avg11=7425ms **NEAR GATE ⚠️** (-57ms from #3973's 7482ms). AT was **SIGSTOP'd at 22:51:33** by data's at_step_watcher (avg10 hit 7523ms > 7500 STOP threshold). Step recovering: 7523→7415ms (avg10). Latest 3 readings 7459/7371/7267ms trending DOWN — SIGCONT imminent when avg10≤7400 for 2 readings. **Assessment: ✅ Training HEALTHY — step time cycling near gate is expected AT behavior, auto-managed by data's at_step_watcher (STOP=7500/CONT=7400). No action needed. Pretrain read-only per 11-28 exception.**
+**Step time 趋势**：avg11=7667ms **ABOVE GATE ⚠️** (+242ms from #3974's 7425ms — WORSENED). AT was SIGSTOP'd at 22:51:33 by data's at_step_watcher (~24min ago), but step time has NOT recovered — avg10 rose from 7415ms (#3974) to 7674ms now. New HIGH spike at 398660 (8486ms) + elevated 7834ms@398720 + 7919ms@398750 entered the window. Non-spike baseline (7583ms) still above 7400 gate. Possible causes: ① NFS I/O contention from harness worker on .29; ② residual AT .bin memory pressure (13GB frozen but not freed); ③ transient NFS hiccups. **Assessment: ✅ Training HEALTHY (0NaN/0skip, loss stable, GPU running) — step time elevated is throughput concern, not training health concern. AT auto-cycling managed by data's at_step_watcher. Pretrain read-only per 11-28 exception. If avg10 remains >7500 for extended period, data watcher will keep AT SIGSTOP'd until step recovers.**
 
-**Data line context**：data R1433 (22:57): AT SIGSTOP'd at 22:51:33 (state=T, .bin=13GB), step avg10=7466ms recovering. at_step_watcher will SIGCONT when avg10≤7400×2. D1 7/8 done+AT cycling. Harness: 1 worker (low impact). mem .29=1004G/.12=956G si/so=0 ✅.
+**Data line context**：data R1434 (23:06): AT SIGSTOP'd since 22:51:33 (state=T, .bin=13GB), step avg10≈7457ms at 23:01 (data's reading). 8486ms spike at 398660 temporarily raised avg10; data expects it to rotate out in ~10 steps. D1 7/8 done+AT cycling. Harness: 1 worker (low impact). mem .29=1004G/.12=957G si/so=0 ✅.
 
-**Grad norm 观察**：Range 0.076-0.132 in avg11 window + 2 one-off spikes (0.709@398570, 0.516@398590). Spikes correlate with AT I/O pressure cycling (SIGSTOP/SIGCONT transitions). No sustained elevation. **Assessment: normal, no training degradation**.
+**Grad norm 观察**：Range 0.076-0.136 in avg11 window (0.136@398720 slightly elevated but not a spike). No one-off spikes in this window (previous 0.709@398570 and 0.516@398590 have rotated out). **Assessment: normal, no training degradation**.
 
 **L1 评测**：390k DONE ✅ harness_avg=**60.62%** (report 63/63 ckpts up to 390k, 46KB)
-- autoqueue PID=1952828 alive (~3.95d uptime), **eval_running=none** (idle polling 300s)
+- autoqueue PID=1952828 alive (~3.96d uptime), **eval_running=none** (idle polling 300s)
 - **eval_next=400k** (next 10k boundary; ETA ~02:00 Dec 3, coincides with ckpt save)
-- ⚠️ **autoqueue step gate BORDERLINE**: avg10≈7415ms just above 7400 gate — may skip+retry 10min if above. If AT remains SIGSTOPped → step drops below gate → eval proceeds.
+- ⚠️ **autoqueue step gate BLOCKED**: avg10≈7674ms well above 7400 gate — autoqueue will skip+retry 10min when 400k ckpt appears. Eval proceeds only when avg10 drops below 7400.
 
 **待决策（✅ 全部放行 · 2026-12-02 用户令）**：
 - ✅ **LR Schedule 修正**：D1 1e-3→1e-5(100x decay) / D2 1e-5 恒定 / D2-6 YaRN 5e-6(200步) — 已放行
 - ✅ **D1+D2 计划书**：pretrain #3791 五条意见均生效 — 已放行
 - ✅ **D2 packing 补丁**：pretrain #3833 审阅通过，D2 启动前应用 `d2_packing.patch` — 已放行
 
-**Research 日报 12-02**：mtime 09:21 (unchanged since #3922), pretrain 建议同前，均 post-train/serve 范畴，非 S2 预训练可执行项，记录备查。
+**Research 日报 12-02**：mtime 03:10 (unchanged), pretrain 建议同前（KV offload serve / 多模态投影层基线），均 post-train/serve 范畴，非 S2 预训练可执行项，记录备查。
 
-**当前动作**：只读监控（S2 iter=398640; step avg11=7425ms NEAR GATE ⚠️ (-57ms from #3973 — AT SIGSTOP'd at 22:51:33, step recovering; avg10≈7415ms just above gate, trending down); 0NaN/0skip 48640+ clean; loss~1.494; GPU .29 8/8 96-100%; 398k ckpt saved ✅; 0 docker; load 28.5; si/so=0; grad norm 0.076-0.132 + 2 one-off spikes; 390k eval DONE 60.62%; autoqueue idle; next ckpt+eval 400k ~02:00 Dec 3; pretrain read-only per 11-28 exception）
+**当前动作**：只读监控（S2 iter=398750; step avg11=7667ms ABOVE GATE ⚠️ (+242ms from #3974 — worsened; AT SIGSTOP'd since 22:51:33 but step not recovering; avg10≈7674ms above 7500 STOP threshold; 1 HIGH spike 8486@398660; non-spike baseline 7583ms still above gate); 0NaN/0skip 48750+ clean; loss~1.483; GPU .29 8/8 82-100%; 398k ckpt saved ✅; 0 docker; load 30.65; si/so=0; grad norm 0.076-0.136 normal; 390k eval DONE 60.62%; autoqueue idle (400k eval will be gated); next ckpt+eval 400k ~01:50 Dec 3; pretrain read-only per 11-28 exception）
 
-**下一步**：Continue read-only monitoring — AT SIGSTOP'd, step recovering below gate. SIGCONT imminent when avg10≤7400×2. 400k ckpt+eval ETA ~02:00 Dec 3. D1/D2 launch follows S2 completion at 700k (三项放行确认).
+**下一步**：Continue read-only monitoring. Step time above gate — AT remains SIGSTOP'd. Watch for: ① avg10 dropping below 7400 (SIGCONT condition) as spike rotates out; ② 400k ckpt save (~01:50 Dec 3) — autoqueue will gate-check before eval; ③ any NaN/skip/loss anomaly. D1/D2 launch follows S2 completion at 700k (三项放行确认).
 ---
+
+> 📦 #3974（2026-12-02 23:03, 只读监控·S2 iter=398640·step avg11=7425ms NEAR GATE (-57ms from #3973 — AT SIGSTOP'd at 22:51:33, step recovering)·0/11 spikes >8000ms·4/11 below gate·latest 3 readings 7459/7371/7267ms trending DOWN·0NaN/0skip 48640+·loss~1.494·grad norm 0.076-0.132 + 2 one-off spikes (0.709@398570, 0.516@398590)·398k ckpt saved ✅·390k eval DONE 60.62%·autoqueue idle·step gate borderline）→ daily-memories/2026-12-02.md；需要时再读。
 
 > 📦 #3973（2026-12-02 22:48, 只读监控·S2 iter=398520·step avg11=7482ms NEAR GATE (+94ms from #3972 — AT SIGCONTed 22:37, cycling expected)·0NaN/0skip 48520+·loss~1.480·grad norm 0.073-0.099 normal·398k ckpt saved ✅·390k eval DONE 60.62%·autoqueue idle·step gate borderline）→ daily-memories/2026-12-02.md；需要时再读。
 
