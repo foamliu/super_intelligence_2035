@@ -9,31 +9,31 @@ WAITING: 1
 > 2. ✅ **D1+D2 计划书审阅放行** — pretrain #3791 五条意见（数据过渡 2 步阶梯 / CP=2 smoke test / SFT:PT=70:30 / D2-6 方案 B fallback / 每级 100 步 warmup）均生效，按此执行。
 > 3. ✅ **D2 packing 补丁放行** — pretrain #3833 审阅通过，D2 启动前应用 `run/data/d2_packing.patch`（3 CLI flag，默认 False=向后兼容）。
 
-> 🔧 **心跳 · 2026-12-03 (R1476) — iter=401,950+/700k(57.4%+) · GPU .29 8/8 @100% ✅ · **✅ 400k eval DONE harness_avg=60.50%** · **▶️ AgentTrove RUNNING (.bin=32.64GB ≈8.16B tok, watcher killed, running free)** · **🟢 si/so=0** ✅ · D1 分词 **7/8 done + AT running** · **🔴 OpenCodeReasoning CORRUPTED (.json=6.13B tok vs .bin=66.7M tok, 92x discrepancy, needs re-tokenization)** · **✅ D1 TSV template updated with actual token counts** · 4 watchers alive · **🟢 S2 方案E ~51,950+步0 OOM** · **🟢 .12 MemAvail=954G / .29 MemAvail=1002G** · **eval_next=410k** · /nas_train 88% / /nas_user 67%
+> 🔧 **心跳 · 2026-12-03 (R1477) — iter=402,150/700k(57.4%+) · GPU .29 8/8 @100% ✅ · **✅ 400k eval DONE harness_avg=60.50%** · **▶️ AgentTrove RUNNING (.bin=33.97GB ≈8.49B tok, file p0018/37 ~50%, running freely)** · **🟢 si/so=0** ✅ · D1 分词 **6/8 done + AT running + OCR pending re-tok** · **🧹 OCR corrupted files removed + new watcher started** · **🟢 S2 方案E ~52,150+步0 OOM** · **🟢 .12 MemAvail=955G / .29 MemAvail=1000G** · **eval_next=410k** · /nas_train 88% / /nas_user 67%
 >
-> **本轮巡检结果（local .12 + .29 SSH读取 ~06:05 CST）**：
-> 1. **S2 训练**：iter=**401,950**/700k(57.4%+) · 0 OOM/0 NaN/0 skip · ~51,950+ steps since 350k restart · GPU .29 8/8 @97-100% ✅ · **ckpt iter_0400000 saved** ✅ (lr=1e-3, lm_loss=1.50)
->    - **S2 OOM 方案E完全验证**：~51,950+ 步 0 OOM ✅
->    - **400k eval DONE ✅** harness_avg=**60.50%** (completed 03:52). **eval_next=410k** (ETA ~09:00 Dec 3).
->    - **step time avg10≈7530ms** ⚠️ (above 7.4s target, but NOT from AT — step time was 7.5s even when AT was SIGSTOP'd for 14+ min; external I/O cause suspected). Individual steps 7313-7767ms. After killing watcher + SIGCONT AT, step time remained stable (7313-7576ms) → **confirms AT is NOT the bottleneck**.
-> 2. **内存**：.12 AnonPages=**878G** MemAvail=**954G** Cached=708G SwapFree=7.1G si/so=0 ✅ · .29 AnonPages=873G MemAvail=**1002G** SwapFree=600B(残留) si/so=0 ✅
-> 3. **D1 分词**：✅ **7/8 done** + AgentTrove RUNNING + 🔴 **OpenCodeReasoning CORRUPTED**
->    - **Actual token counts** (from .bin size / 4, verified against .json): AgentInstruct 2.2M ✅ / CodeContests 14.4M ✅ / Magicoder 40.1M ✅ / MetaMathQA 89.0M ✅ / NuminaMath-CoT 415.1M ✅ / OpenMathInstruct-2 8.16B ✅ / **AgentTrove ~8.16B (running, .bin=32.64GB)** / **OpenCodeReasoning 🔴 .bin=66.7M but .json=6.13B (92x mismatch!)**
->    - **🔴 OpenCodeReasoning corruption**: tokenize.log reports [done] 731,609 docs / 6,133,337,834 tokens in 13,362s, and .json correctly says 6.13B tokens. But .bin is only 267MB (66.7M tokens × 4 bytes) — **92x too small**. .idx also has garbage values (version=5784649, num_docs=3015445823547768832). .bin timestamp (Dec 2 18:40) is 2 min AFTER .done (18:38) → possible overwrite/truncation. **Must re-tokenize** (ETA ~3.7h, 8.7GB input parquet verified intact). All other 6 sources have .json/.bin consistency verified ✅.
->    - **running**: AgentTrove (PID 3666179, .12, state=**R**, .bin=**32.64GB** growing ~80MB/min, no .idx/.done yet, elapsed=11.5h). at_step_watcher **KILLED** (was re-SIGSTOP'ing AT every 2 min due to step>7500ms, but step time was elevated from external I/O not AT — keeping AT stopped was not helping S2 and only delaying D1). AT running freely now, ETA finish ~5-10 min.
->    - ✅ **.done markers created** for 5 sources that were missing them (AgentInstruct/CodeContests/Magicoder/MetaMathQA/NuminaMath-CoT).
->    - **D1 pre-blend plan**: 8 new D1 sources are **single-shard** → **NO pre-blend needed**. Only **2 UltraData SFT sources** need pre-blend: `full_sft_2605` (94 shards→16) + `full_sft_agent_2609` (13 shards→16). ✅ Both sources verified on disk.
+> **本轮巡检结果（local .12 + .29 SSH读取 ~06:20 CST）**：
+> 1. **S2 训练**：iter=**402,150**/700k(57.4%+) · 0 OOM/0 NaN/0 skip · ~52,150+ steps since 350k restart · GPU .29 8/8 @100% ✅ · **ckpt iter_0402000 saved** ✅ (lr=1e-3, lm_loss~1.48)
+>    - **S2 OOM 方案E完全验证**：~52,150+ 步 0 OOM ✅
+>    - **400k eval DONE ✅** harness_avg=**60.50%**. **eval_next=410k** (ETA ~09:00 Dec 3).
+>    - **step time avg10≈7458ms** ⚠️ (above 7.4s target). Last 10 steps: 7338-7801ms. AT running freely (not SIGSTOP'd) — step time still elevated from external I/O, not AT.
+> 2. **内存**：.12 AnonPages=**878G** MemAvail=**955G** Cached=712G SwapFree=7.1G si/so=0 ✅ · .29 AnonPages=873G MemAvail=**1000G** SwapFree=600B(残留) si/so=0 ✅
+> 3. **D1 分词**：✅ **6/8 done** + AgentTrove RUNNING + OpenCodeReasoning **pending re-tokenization**
+>    - **D1 source status**: AgentInstruct ✅ / CodeContests ✅ / Magicoder ✅ / MetaMathQA ✅ / NuminaMath-CoT ✅ / OpenMathInstruct-2 ✅ / **AgentTrove RUNNING** (.bin=33.97GB, file p0018/37 real parquet ~50%, state=R, elapsed ~11.6h) / **OpenCodeReasoning PENDING** (corrupted files removed, re-tok watcher waiting for AT.done)
+>    - **AgentTrove detail**: PID 3666179, state=R (running freely, at_step_watcher killed in R1476). .bin=33,974,792,496 bytes (~8.49B tok), growing ~31MB/min. Input: 17GB / 37 parquet files (270-623MB each) + 37 symlinks. Currently reading p0018 (37th of 74 entries if symlinks counted). **Note: symlinks (*.snappy.parquet → *.parquet) may cause double processing** — AT may process 74 entries but only 37 unique files. ETA: several more hours.
+>    - **🔴 OpenCodeReasoning re-tokenization setup**: Corrupted .bin/.idx/.json/.done **REMOVED**. Input parquet (8.7GB, 80 files) verified intact. New watcher `/tmp/ocr_retok_after_at.sh` (PID 2937703) started — waits for AT.done → 60s settle → starts OCR re-tok with `nice -n 19` → verifies output (.bin ≥ 20GB expected for 6.13B tok).
+>    - **d1_autostart_watcher KILLED** (PID 121377) — it had stale OCR .done and would have exited after AT finished without re-tokenizing OCR. Replaced by ocr_retok_after_at.sh.
+>    - **D1 pre-blend plan**: 8 new D1 sources single-shard → NO pre-blend needed. 2 UltraData SFT sources need pre-blend: `full_sft_2605` (94→16) + `full_sft_agent_2609` (13→16). ✅ Both verified on disk.
 >    - **⏳ pre-blend staging script** (PID 323226, `/tmp/d1_preblend_staging.sh`): waits for AT.done + step<7400ms x2, then pre-blends sft2605 + sftagent2609.
->    - ✅ **D1 TSV template updated**: `blend_d1_template.tsv` now has actual token counts + epoch values for all SFT sources (7/8 done + AT pending + OCR marked CORRUPT).
-> 4. **Watchers** ✅ 4 active (at_step_watcher KILLED): s2_mem_monitor(.12, PID 2529386) / d1_autostart_watcher(.12, PID 121377) / at_done_marker(.12, PID 3128493) / d1_preblend_staging(.12, PID 323226)
+>    - ✅ **D1 TSV template updated**: `blend_d1_template.tsv` has actual token counts + epoch values (7/8 done + AT pending + OCR marked CORRUPT→now pending re-tok).
+> 4. **Watchers** ✅ 3 active: s2_mem_monitor(.12, PID 2529386) / d1_preblend_staging(.12, PID 323226) / ocr_retok_after_at(.12, PID 2937703). **Killed**: at_step_watcher (R1476) + d1_autostart_watcher (R1477, replaced by ocr_retok_after_at).
 > 5. **D1 contamination check** ✅ 已完成：`run/data_pipeline/` 含 build_blacklist.py(193,295 13-gram 哈希, 正控 158/158 命中) + check_contamination.py. 累计扫描 268K docs 全 0 命中. 8/8 D1 源污染检查 ✅.
 > 6. **D2**：✅ longdoc 10 repo ~268GB on disk · ✅ synth retrieval script · ✅ packing patch 已放行 · ✅ 三项放行令生效
 > 7. **磁盘**：/nas_train 88% (26T avail) / /nas_user 67% (38T avail) ✅
 > 8. ⚠️ **.29 SSH password expires in ~4 days (~Dec 7)** — non-blocking now, note for ops.
 >
-> **本轮动作**：① git pull ✅ ② 巡检 .12/.29 内存+step ✅ ③ **发现 OpenCodeReasoning .bin/.json 92x 不一致** → 诊断：.json=6.13B tok 正确（parquet 有 ~21.8B chars → ~5.5B tok 合理），.bin=66.7M tok 被截断 → 需重新分词 ④ **SIGCONT AgentTrove**（先 kill at_step_watcher 因为 step time 7.5s 来自外部 I/O 非 AT，AT 被 SIGSTOP 14min 无改善）→ AT 恢复运行，.bin 从 32.03GB 增长到 32.64GB ⑤ **更新 blend_d1_template.tsv** 实际 token 数 + epoch（7 SFT 源 + 2 UltraData SFT 源 + OCR 标记 CORRUPT） ⑥ 其余 6 源 .json/.bin 一致性验证 ✅
+> **本轮动作**：① git pull ✅ ② 巡检 .12/.29 内存+step+AT+OCR ✅ ③ **发现 d1_autostart_watcher 有 stale OCR .done** → 如不处理，AT 完成后 watcher 会直接 exit 而不重做 OCR → **killed autostart_watcher (PID 121377)** ④ **删除 OCR 损坏文件** (.bin/.idx/.json/.done) ⑤ **创建 ocr_retok_after_at.sh** (PID 2937703) — 等 AT.done → 60s → 启动 OCR 重新分词 → 验证 .bin ≥ 20GB ⑥ 确认 AT 仍在运行 (state=R, .bin=33.97GB, file p0018/37)
 >
-> **下一步**：① **等 AT 完成**（.idx → .done, ETA ~5-10min）→ D1 分词 7/8 done（OCR 需重做） ② **重新分词 OpenCodeReasoning**（8.7GB parquet → ~6.1B tok, ETA ~3.7h, nice -n 19 + ionice -c 3, step gate 监控） ③ Pre-blend staging: AT.done → step<7400ms x2 → pre-blend sft2605(94→16) + sftagent2609(13→16) ④ gen_blend.py --tsv blend_d1_template.tsv --verify ⑤ D2: synth retrieval 待 API, packing patch D2 启动前应用 ⑥ next eval=410k (ETA ~09:00) ⑦ **重启 at_step_watcher** for OCR re-tokenization (new PID, monitor new tokenize process)
+> **下一步**：① **等 AT 完成** (ETA 数小时, .idx → .done) ② **OCR 重新分词自动启动** (ocr_retok_after_at.sh watches AT.done) → ETA ~3.7h tokenize ③ Pre-blend staging: AT.done → step<7400ms x2 → pre-blend sft2605(94→16) + sftagent2609(13→16) ④ gen_blend.py --tsv blend_d1_template.tsv --verify ⑤ D2: synth retrieval 待 API, packing patch D2 启动前应用 ⑥ next eval=410k (ETA ~09:00) ⑦ **调查 AT symlinks** — 37 .snappy.parquet symlinks 可能导致重复处理，未来分词任务需清理 symlinks
 
 > 📋 **2026-11-30 用户令 · data 负责 Decay D1+D2 计划书后续维护与实施**
 >
