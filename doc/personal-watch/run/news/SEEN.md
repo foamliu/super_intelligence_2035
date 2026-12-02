@@ -4320,8 +4320,6 @@
 | 2026-12-02 | Anthropic 离职研究员公开信：阿莫迪和奥尔特曼不妨坐下来谈谈 | IT之家 `1/035/389` | news（第 387 轮 · §5） | https://www.ithome.com/1/035/389.htm |
 | 2026-12-02 | 英伟达 CFO 克雷斯喊话新云服务商：世界需要你们 | IT之家 `1/035/391` | news（第 387 轮 · §5） | https://www.ithome.com/1/035/391.htm |
 | 2026-12-02 | 九识智能高阶防御驾驶方案全量上车：世界模型 + VLA 进入万台级无人配送车队 | 量子位 `514312` | news（第 387 轮 · §6） | https://www.qbitai.com/2026/12/514312.html |
-<<<<<<< Updated upstream
-=======
 | 2026-12-02 | 亚马逊发布开放权重 AI 模型 Ergo，宣称比 Kimi K3.1 Pro 更快更便宜 | IT之家 `1/035/434` | news（第 388 轮 · §1） | https://www.ithome.com/1/035/434.htm |
 | 2026-12-02 | OpenAI 推出 GPT-6.2 Cyber 网络安全模型，词元使用效率更高 | IT之家 `1/035/427` | news（第 388 轮 · §1） | https://www.ithome.com/1/035/427.htm |
 | 2026-12-02 | 亚马逊发布 Trainium3SR 系统：集成基于 SRAM 的专用芯片，加速 AI 推理 | IT之家 `1/035/428` | news（第 388 轮 · §1） | https://www.ithome.com/1/035/428.htm |
@@ -4348,4 +4346,21 @@
 | 2026-12-02 | 黄仁勋缺席GTC，英伟达照样放开源大招：旗舰开源模型更新，主攻Coding和Agent | 量子位 `514331` | appendix（第 389 轮 · 同题 R385 已入） | https://www.qbitai.com/2026/12/514331.html |
 | 2026-12-02 | 特斯拉弗里蒙特工厂下线第 400 万辆整车，占品牌总产量约四成 | IT之家 `1/035/452` | appendix（第 389 轮 · 相关度低） | https://www.ithome.com/1/035/452.htm |
 | 2026-12-02 | 《GTA 6》发售首周，占据全美 PS5、全球 XBOX Series X/S 四成游戏时长 | IT之家 `1/035/451` | appendix（第 389 轮 · 相关度低） | https://www.ithome.com/1/035/451.htm |
->>>>>>> Stashed changes
+| 2026-12-02 | 腾讯混元：Hy4 系列模型单日 Tokens 调用量首次突破 100 万亿 | IT之家 `1/035/914` | news（第 390 轮 · §1） | https://www.ithome.com/1/035/914.htm |
+| 2026-12-02 | 阿里云升级 AgentCore 并推出多款新工具，称每单交付耗时降低约 75% | IT之家 `1/035/801` | news（第 390 轮 · §1） | https://www.ithome.com/1/035/801.htm |
+| 2026-12-02 | 小米发布通用具身多视角生成与编辑模型 Xiaomi-Robotics-U1 | IT之家 `1/035/837` | news（第 390 轮 · §1） | https://www.ithome.com/1/035/837.htm |
+| 2026-12-02 | OpenAI Codex 云端升级：可借助浏览器与桌面环境开发并测试应用 | cnBeta `1588842` | news（第 390 轮 · §1） | https://www.cnbeta.com.tw/articles/tech/1588842.htm |
+| 2026-12-02 | 英国监管机构测试：GPT-6 网络攻击能力出现“重大跃升” | cnBeta `1588904` | news（第 390 轮 · §2） | https://www.cnbeta.com.tw/articles/tech/1588904.htm |
+| 2026-12-02 | 微软应用商店惊现数款假冒双因素认证与 AI 应用、暗藏恶意软件 | cnBeta `1588846` | news（第 390 轮 · §2） | https://www.cnbeta.com.tw/articles/tech/1588846.htm |
+| 2026-12-02 | 欧盟 AI 内容强制“打标”今起生效，未标记最高罚全球营收 3% | cnBeta `1588890` | news（第 390 轮 · §3） | https://www.cnbeta.com.tw/articles/tech/1588890.htm |
+| 2026-12-02 | 未落实年龄验证，英国四家网站被罚 87.5 万英镑 | IT之家 `1/035/935` | news（第 390 轮 · §3） | https://www.ithome.com/1/035/935.htm |
+| 2026-12-02 | 马来西亚拒绝美国扩大芯片管制，中国企业仍可投资生产 | cnBeta `1588922` | news（第 390 轮 · §3） | https://www.cnbeta.com.tw/articles/tech/1588922.htm |
+| 2026-12-02 | 阿里许晓斌：目前阿里部分团队九成以上代码已由 AI 生成 | IT之家 `1/035/819` | news（第 390 轮 · §4） | https://www.ithome.com/1/035/819.htm |
+| 2026-12-02 | 丹麦研究：一张面部照片或能借助 AI 预警死亡风险 | cnBeta `1588848` | news（第 390 轮 · §4） | https://www.cnbeta.com.tw/articles/science/1588848.htm |
+| 2026-12-02 | 韩国工程院称该国存储半导体领先幅度只剩两到三年，中国正快速追赶 | IT之家 `1/035/946` | news（第 390 轮 · §5） | https://www.ithome.com/1/035/946.htm |
+| 2026-12-02 | 韩国 11 月半导体出口额达 629.8 亿美元，首次突破 600 亿美元 | IT之家 `1/035/904` | news（第 390 轮 · §5） | https://www.ithome.com/1/035/904.htm |
+| 2026-12-02 | 沐曦杨建：国产 GPU 最终只能活下来三家公司 | IT之家 `1/035/815` | news（第 390 轮 · §5） | https://www.ithome.com/1/035/815.htm |
+| 2026-12-02 | 消息称腾讯、阿里、字节将 2027 年部分英伟达芯片预算转向国产芯片 | IT之家 `1/035/829` | news（第 390 轮 · §5） | https://www.ithome.com/1/035/829.htm |
+| 2026-12-02 | 智能织物电极问世：穿在身上的“止痛衣”或成慢性疼痛新解法 | cnBeta `1588920` | news（第 390 轮 · §6） | https://www.cnbeta.com.tw/articles/science/1588920.htm |
+| 2026-12-02 | Take-Two 持续打击《GTA 6》VIctory 第三方 PC 移植项目，约 3400 个 GitHub 仓库被禁 | IT之家 `1/035/947` | appendix（第 390 轮 · 相关度低） | https://www.ithome.com/1/035/947.htm |
+| 2026-12-02 | 广东立法：避免将手机等智能终端产品随意交由学龄前儿童使用，2027-01-01 施行 | IT之家 `1/035/805` | appendix（第 390 轮 · 弱相关） | https://www.ithome.com/1/035/805.htm |
