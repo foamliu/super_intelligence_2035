@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-02 10:53",
+  "generated": "2026-12-02 10:59",
   "round": "R3150",
   "denominator": 500,
   "harnesses": {
@@ -439,7 +439,7 @@
     },
     "zhulong": {
       "display": "zhulong(无policy)",
-      "version": "无policy",
+      "version": "git.ee7ec42b(无policy)",
       "runs": {
         "run1": {
           "eval": true,
