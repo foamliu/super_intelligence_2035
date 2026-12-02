@@ -2,33 +2,32 @@
 
 WAITING: 0
 
-> 🔧 **心跳 · 2026-12-02 (R1348) — iter≈392,030/700k(56.0%) · ✅ latest ckpt=iter_392000(saved 09:13) · next ckpt=iter_394000(ETA~13:20) · GPU 16/16 @100% ✅ · 🟡 step avg10=**7.40s**（omi_watcher@09:15 avg10=7396ms — 趋势下行 7660→7444→7396ms，已进入neutral zone 7300-7400ms；harness eval 收尾仅剩1个docker容器）· **🟢🟢 vmstat si/so=0** both nodes · D1 分词 5/8 done + OMI SIGSTOP'd ~11h · **OMI 29% done (12.2M/42.1M docs, .bin=18GB frozen)** · ✅ALL watchers alive · ✅S2 OOM 方案E完全验证(42,030+步0 OOM) · ✅D2 longdoc 5源137GB + synth retrieval 932MB on disk · ✅AnonPages .12=876G/.29=**870G** · MemAvail .12=957G/.29=**1013G** · /nas_train 88%(26TB free) / /nas_user 67%(38TB free) / /nas_env 84%(1.7TB free)
+> 🔧 **心跳 · 2026-12-02 (R1349) — iter≈392,030/700k(56.0%) · ✅ latest ckpt=iter_392000(saved 09:13) · next ckpt=iter_394000(ETA~13:20) · GPU 16/16 @78-100% ✅ · 🟡 step avg10=**7.36s**（omi_watcher@09:25 avg10=7358ms — 持续下行 7459→7424→7392→7358ms；✅harness eval FULLY COMPLETE 0 docker containers I/O竞争消除）· **🟢🟢 vmstat si/so=0** both nodes · D1 分词 5/8 done + OMI SIGSTOP'd ~19.5h · **OMI 29% done (12.2M/42.1M docs, .bin=18GB frozen)** · ✅ALL watchers alive · ✅S2 OOM 方案E完全验证(42,030+步0 OOM) · ✅D2 longdoc 5源137GB + synth retrieval 932MB on disk · ✅AnonPages .12=876G/.29=**870G** · MemAvail .12=958G/.29=**1012G** · /nas_train 88%(26TB free) / /nas_user 67%(38TB free) / /nas_env 84%(1.7TB free)
 >
-> **本轮巡检结果（SSH 实测 09:17 CST）**：
+> **本轮巡检结果（SSH 实测 09:27 CST）**：
 > 1. **S2 训练**：iter≈**392,030** / 700k (56.0%) · latest ckpt=**iter_392000**(saved 09:13, save-interval=2000) · next=iter_394000(ETA~13:20) · 0 OOM / 0 NaN / 0 skip · **42,030+ steps since 350k restart**（loss stable ~1.49-1.51）
->    - GPU 16/16 @100% (.29 8×@100% / .12 8×@80-100%) · lr=1.0e-3 (stable WSD phase) · loss=1.485-1.510
+>    - GPU 16/16 active (.29 8×@78-90% / .12 8×@95-100%) · lr=1.0e-3 (stable WSD phase) · loss=1.485-1.510
 >    - **S2 OOM plan 方案E完全验证**：nw=2+no_mmap 持续运行 42,030+ 步 0 OOM ✅ · v8最终更新已写入S2_OOM_MEMORY_PLAN.md
 >    - **390k L1 eval COMPLETED**：harness_avg=60.62% ✅
-> 2. **step time（omi_step_watcher, 09:15 latest）**：
->    - **🟡 avg10=7396ms=7.40s**（omi_watcher@09:15 — 趋势下行 7660→7444→7396ms，已进入 neutral zone 7300-7400ms）
->    - ✅ **harness eval 收尾**：.29 docker ps 仅剩 **1 个容器**（sphinx-doc__sphinx-7590, Up 24min）vs 之前 8 个 → I/O 竞争大幅缓解
->    - 历史最低点：09:11 avg10=7392ms · 09:15 回弹至7396ms · 最近5步日志 elapsed: 7447→7547→7324→7295→7337ms（已触及7295ms低点）
->    - avg10=7396ms 在 neutral zone (7300-7400ms) → OMI 仍 SIGSTOP · low_count=0 · **趋势**：持续下行，预计 1-2h 内跨过 7300ms gate 触发 SIGCONT
+> 2. **step time（omi_step_watcher, 09:25 latest）**：
+>    - **🟡 avg10=7358ms=7.36s**（omi_watcher@09:25 — 持续下行 7459→7424→7392→7402→7396→7387→7352→7343→7379→7358ms）
+>    - ✅ **harness eval FULLY COMPLETE**：.29 docker ps = **0 containers**（之前 8→1→0）→ **I/O 竞争完全消除**
+>    - 趋势：近 10 个采样点持续下行，已接近 7300ms gate · low_count=0 · **预计 1-2h 内跨过 7300ms gate 触发 SIGCONT**
 >    - **🟢🟢 vmstat si/so=0**：zero swap I/O ✅ · both nodes
-> 3. **内存（live /proc/meminfo 09:17）**：
->    - **.12**：AnonPages=**876GB** · MemAvail=**957GB** · Cached=**753GB** · SwapFree=6.8GB/8GB · si/so=**0** ✅
->    - **.29**：AnonPages=**870GB** · MemAvail=**1013GB** · Cached=**538GB** · SwapFree≈0/8GB（crash residual）· si/so=**0** ✅
+> 3. **内存（live /proc/meminfo 09:27）**：
+>    - **.12**：AnonPages=**876GB** · MemAvail=**958GB** · Cached=**758GB** · SwapFree=6.8GB/8GB · si/so=**0** ✅
+>    - **.29**：AnonPages=**870GB** · MemAvail=**1012GB** · Cached=**539GB** · SwapFree≈0/8GB（crash residual）· si/so=**0** ✅
 >    - **结论**：训练内存稳定无OOM风险 ✅（headroom >950GB per node，si/so=0 无活跃换页）
 > 4. **D1 污染扫描**：✅ **8/8 源全量扫描+过滤完成**（2026-12-01 09:35）— 结果不变
-> 5. **D1 分词**：⏳ **5/8 done + OMI SIGSTOP'd ~11h**（since Dec1 22:20）· **OMI 29% done（12.2M/42.1M docs）**
+> 5. **D1 分词**：⏳ **5/8 done + OMI SIGSTOP'd ~19.5h**（since Dec1 22:20）· **OMI 29% done（12.2M/42.1M docs）**
 >    - 完成源(5/8)：AgentInstruct(2.2M tok)✅ · CodeContests(14.4M)✅ · Magicoder(40.1M)✅ · MetaMathQA(89.0M)✅ · NuminaMath-CoT(415.1M)✅ — 合计 **560.9M tok**
->    - 进行中(1/8)：OpenMathInstruct-2 ⏸️ **SIGSTOP'd**(PID 3571014 state=T, nice=19, etime≈19.3h, RSS=2.1GB) · .bin=18GB frozen · **12.2M/42.1M docs = 29% done**（4.43B tok / est ~15.3B total）· 清洁速率=1,418 docs/s（前10M docs 7,051s 实测）· **est ~6h remaining once resumed**
+>    - 进行中(1/8)：OpenMathInstruct-2 ⏸️ **SIGSTOP'd**(PID 3571014 state=T, nice=19, etime≈19.5h, RSS=2.1GB) · .bin=18GB frozen since Dec1 22:20 · **12.2M/42.1M docs = 29% done**（4.43B tok / est ~15.3B total）· 清洁速率=1,418 docs/s · **est ~6h remaining once resumed**
 >    - 未开始(2/8)：OpenCodeReasoning(80 parquet/8.7GB) · AgentTrove(74 parquet/17GB)
->    - **OMI step watcher**(PID 3311737, etime≈11.5h ✅)：CONT=7300ms/STOP=7400ms · 09:15 avg10=7396ms → 仍 SIGSTOP（neutral zone）
->    - **D1 autostart watcher**(PID 1357868, etime≈10h ✅)：STEP_GATE=7400ms → 不启动 OCR/AT
->    - **done_marker watchers**：PID 3128485/3128488/3128493 ✅ alive（~5.6h each）
+>    - **OMI step watcher**(PID 3311737, etime≈11.6h ✅)：CONT=7300ms/STOP=7400ms · 09:25 avg10=7358ms → 仍 SIGSTOP（neutral zone，逼近 gate）
+>    - **D1 autostart watcher**(PID 1357868, etime≈10.1h ✅)：STEP_GATE=7400ms → 不启动 OCR/AT
+>    - **done_marker watchers**：PID 3128485/3128488/3128493 ✅ alive（~5.7h each）
 > 6. **D1 blend TSV**：✅ **模板已创建** `code/baize-llm/configs/blend_d1_template.tsv`（22 源 · prop=1.0000 · SFT:PT=70:30）· 待 8 源分词完→pre-blend→gen_blend --verify 定稿
-> 7. **Watchers 存活** ✅ ALL alive：s2_mem(.12,~3.1d) / omi_step(.12,~11.5h) / d1_autostart(.12,~10h) / done_markers(.12,~5.6h×3)
+> 7. **Watchers 存活** ✅ ALL alive：s2_mem(.12,~3.6d) / omi_step(.12,~11.6h) / d1_autostart(.12,~10.1h) / done_markers(.12,~5.7h×3)
 > 8. **✅ D2 longdoc ALL 5 SOURCES on disk**（137GB）：prolong(64G) · wholebooks(43G) · mixcontext(20G) · nextlong(11G) · longalign(317M)
 > 9. **✅ D2 synthetic retrieval ALL 5 TASK TYPES × 5 SIZES**（932MB）
 > 10. **LR Schedule**：✅ 已采纳 · D1: 1e-3→1e-5(100x) · D2: 1e-5 恒定 · D2-6 YaRN: 5e-6(200步)
@@ -241,10 +240,10 @@ WAITING: 0
 
 ```
 PHASE:        D1+D2 数据准备实施
-已完成:       S2 blend切换✅ / S2 OOM方案E✅(41,700+步0 OOM, v8最终验证) / 计划书自审✅ / 黑名单基础+扩展重建✅ / D1源下载8/8✅ / 通用转换器✅ / 8源转换✅ / D1污染检查8/8✅ / D1 token估算✅ / SFT分词脚本定位✅ / DECAY_D1D2_PLAN.md更新✅ / D1分词脚本✅ / D2长文档源下载10/10(268GB)✅ / D2合成检索脚本✅ / D2长文档格式调研✅ / D2长文档转换器✅ / D2 packing补丁就绪✅ / D2全5源转换器就绪✅ / D1全8源parquet验证✅ / pretrain D1+D2 review回复✅ / D2合成检索数据生成✅(5 task types×5 sizes=28 parquets) / D2长文档转换ALL 5源DONE✅ / D1 blend TSV模板创建+AgentInstruct评估✅ / LR schedule修正已采纳✅ / D2全5源manifests验证✅ / D2 multihop+nolima生成器实现+数据生成✅
-当前动作:     S2 iter≈391,750(56.0%) · ✅ckpt=iter_390000(saved 05:04) · 🟡step avg10=7522ms@08:41(反弹上行 7372→7522ms, 根因=harness SWE-bench eval 8个matplotlib docker容器 on .29 I/O竞争) · OMI SIGSTOP'd(29%, PID 3571014 state=T, etime~18.7h, STOP~10.7h) · D1分词5/8 done(合计~0.56B tok) · ✅ALL watchers alive(.12: omi_step 10.9h / d1_autostart 9.4h / done_markers 5.0h / s2_mem 3d12.5h) · .12 AnonPages=878G MemAvail=956G Cached=708G · .29 AnonPages=873G MemAvail=1016G · si/so=0 ✅ · next ckpt=iter_392000(ETA~09:20) · OCR+AT waiting for OMI done+step<7400ms
-下一步:       ①等harness eval完成→step avg10<7300ms×2→OMI SIGCONT→~6h完成 ②OMI完成后autostart OCR→AT ③D1全8源分词完→pre-blend→blend TSV→gen_blend --verify ④D2 packing补丁待user拍板 ⑤不启动新重I/O任务
-阻塞:         无（step 7.52s>7.4s gate 但根因=harness SWE-bench eval I/O竞争(8个matplotlib docker容器 on .29), 训练本身0OOM/0NaN/GPU100%/si/so=0 稳定; .29 MemAvail=1016G充足; harness eval完成后step应回落~7.0s baseline）
+已完成:       S2 blend切换✅ / S2 OOM方案E✅(42,030+步0 OOM, v8最终验证) / 计划书自审✅ / 黑名单基础+扩展重建✅ / D1源下载8/8✅ / 通用转换器✅ / 8源转换✅ / D1污染检查8/8✅ / D1 token估算✅ / SFT分词脚本定位✅ / DECAY_D1D2_PLAN.md更新✅ / D1分词脚本✅ / D2长文档源下载10/10(268GB)✅ / D2合成检索脚本✅ / D2长文档格式调研✅ / D2长文档转换器✅ / D2 packing补丁就绪✅ / D2全5源转换器就绪✅ / D1全8源parquet验证✅ / pretrain D1+D2 review回复✅ / D2合成检索数据生成✅(5 task types×5 sizes=28 parquets) / D2长文档转换ALL 5源DONE✅ / D1 blend TSV模板创建+AgentInstruct评估✅ / LR schedule修正已采纳✅ / D2全5源manifests验证✅ / D2 multihop+nolima生成器实现+数据生成✅
+当前动作:     S2 iter≈392,030(56.0%) · ✅ckpt=iter_392000(saved 09:13) · 🟡step avg10=7358ms@09:25(持续下行 7459→7358ms; ✅harness eval FULLY COMPLETE 0 docker containers I/O竞争消除) · OMI SIGSTOP'd(29%, PID 3571014 state=T, etime~19.5h, STOP~11.5h) · D1分词5/8 done(合计~0.56B tok) · ✅ALL watchers alive(.12: omi_step 11.6h / d1_autostart 10.1h / done_markers 5.7h / s2_mem 3.6d) · .12 AnonPages=876G MemAvail=958G Cached=758G · .29 AnonPages=870G MemAvail=1012G · si/so=0 ✅ · next ckpt=iter_394000(ETA~13:20) · OCR+AT waiting for OMI done+step<7400ms
+下一步:       ①step avg10<7300ms×2→OMI SIGCONT→~6h完成(harness eval已完I/O消除预计1-2h内跨gate) ②OMI完成后autostart OCR→AT ③D1全8源分词完→pre-blend→blend TSV→gen_blend --verify ④D2 packing补丁待user拍板 ⑤不启动新重I/O任务
+阻塞:         无（step 7.36s>7.3s gate但趋势下行+harness eval已完全完成I/O消除; 训练本身0OOM/0NaN/GPU@78-100%/si/so=0稳定; .12 MemAvail=958G/.29 MemAvail=1012G充足; 预计1-2h内跨过7300ms gate触发OMI SIGCONT）
 ERROR_COUNT:  0
 ```
 
