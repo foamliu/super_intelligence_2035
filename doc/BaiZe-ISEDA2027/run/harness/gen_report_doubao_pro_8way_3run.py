@@ -281,6 +281,10 @@ tr:nth-child(even){{background:#ecf0f1}}
 <div class="info">
 <p><strong>报告类型</strong>: run1/run2/run3 三轮汇总(mean+/-std + 配对检验) | <strong>模型</strong>: doubao-seed-2.0-pro-cloud</p>
 <p><strong>8路</strong>: cline-patched 3.0.76 / codex 0.172.0 / opencode v1.19.6 / claude-code 2.1.332 / pi 1.6.1 / hermes git.e0dcc39 / deepseek-harness 0.2.2rc2 / zhulong(无policy)</p>
+<p><strong>关键配置</strong>: 
+<br>• <b>cline-patched 3.0.76</b>: checkpoint = 关闭 | thinking等级 = low | 压缩机制 = basic
+<br>• <b>zhulong(无policy)</b>: checkpoint = 启用（CLI默认） | thinking等级 = none | 压缩机制 = agentic
+</p>
 <p><strong>题集</strong>: SWE-bench Verified 500 | <strong>分母</strong>: 恒500 | <strong>生成时间</strong>: {NOW}({R_ID})</p>
 <p><strong>口径</strong>: 三轮各自独立成表,不合并平均; Pass@1 = resolved/500; token 取自各轮 prediction JSON 的 usage 字段。</p>
 </div>
