@@ -2229,4 +2229,4 @@ xiqxa	junxu	hfeg0pjn200	430	waveform	parked	skip:design-doc-only	2026-12-02 00:5
 1795762889730_m38vt.messages.json	krisluo	hfeg0pkn002	116	schematic_netlist	case	EDA-Eval-DesignFlow-MinOfWinMaxMt0ParseProduce-001	2026-12-02 15:13	
 1789362375249_aaadp.messages.json					case	FsdbHierProbeFallbackProduce-001	2026-12-02 15:39	
 1789892576813_fksfh	wellesc	hfeg0pkn004	181	waveform	case	WvCompareReportParseProduce-001	2026-12-02 17:23	
-1795142982052_unz6r.messages.json	max7c	hfeg0plg99	89	schematic_netlist	claimed		2026-12-02 17:23	
+1795142982052_unz6r.messages.json	max7c	hfeg0plg99	89	schematic_netlist	case	ErrPinDriverChainTraceProduce-001	2026-12-02 17:42	
