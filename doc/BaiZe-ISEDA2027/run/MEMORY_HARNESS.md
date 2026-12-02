@@ -38,7 +38,7 @@ WAITING: 1
 
 > ✅ **用户令 · 2026-11-29 08:2x — 跑完 r2 → 妥善保存 → 启动 r3** · ✅ 全闭环（r3 eval 8/8 DONE + 3run HTML + r3 tarball + git push 2 commits 00ff819a7f+402b23a1d4）
 >
-> **当前状态 2026-12-02 20:33（wake验证）**：**消融实验 ALL 5 GROUPS RUNNING·patch有效** — 5组进度: none=293/500(95非空=32.4%·PID1647504 etimes240min·rate~0.5/min·ETA~7h)·low=77/500(76非空=98.7%·PID811983 etimes137min·rate~0.6/min·ETA~11.7h)·medium=44/500(44非空=100%·PID1804168 etimes123min·ETA~19h)·high=15/500(14非空=93.3%·PID1804171 etimes123min·ETA~60h+)·xhigh=51/500(51非空=100%·PID1804174 etimes123min·ETA~15h) — **关键发现持续确认:thinking=none非空率仅32.4%·low及以上≥93%** — 5组PID全活·health PASS(load22.3/224=10%·mem avail958G·gw_proxy×3 alive PIDs445107/445108/2111028·guard931671✅·nice19✅·无harness进程CPU失控·topCPU≤0.4%=1核非失控·pretrain iter~396k)·消融计划=5levels×3runs=15run·当前仅run1×5在跑·**无eval watcher:predict完成后需手动触发eval**·none组ETA~7h最接近完成·下轮wake若none完成则触发eval·git fetch origin无新harness令(top=a0137e6c64自身心跳)·运维指令区全✅闭环无pending·📦MEMORY≈28KB/TASK≈28.6KB(均≤32KB✅)
+> **当前状态 2026-12-02 20:41（wake验证）**：**消融实验 ALL 5 GROUPS RUNNING·patch有效** — 5组进度: none=297/500(99非空=33%·PID1647504 etimes249min·rate~0.5/min·ETA~7h)·low=81/500(80非空=98%·PID811983 etimes146min·ETA~14h)·medium=47/500(47非空=100%·PID1804168 etimes132min·ETA~20h)·high=17/500(16非空=94%·PID1804171 etimes132min·ETA~32h)·xhigh=55/500(55非空=100%·PID1804174 etimes132min·ETA~15h) — **关键发现持续确认:thinking=none非空率仅33%·low及以上≥94%** — 5组PID全活·health PASS(load25.3/224=11%·mem avail958G·gw_proxy×3 alive PIDs445107/445108/2111028·guard931671✅·nice19✅·无harness进程CPU失控·predict进程pcpu=0.0%(IO等待非失控)·pretrain iter~396k)·消融计划=5levels×3runs=15run·当前仅run1×5在跑·**无eval watcher:predict完成后需手动触发eval**·none组ETA~7h最接近完成·下轮wake若none完成则触发eval·git fetch origin无新harness令(top=23cff5aa55非harness线)·运维指令区全✅闭环无pending·📦MEMORY≈28KB/TASK≈28.6KB(均≤32KB✅)
 >
 > ---
 
@@ -181,7 +181,9 @@ ERROR_COUNT:  0
 
   📦 2026-12-02 19:58~20:19 心跳已归档 → daily-memories-harness/2026-12-02.md
 
-  🔔 心跳 2026-12-02 20:33: **消融实验5组RUNNING·none58.6%·关键发现持续确认·health PASS** — git fetch→origin无新harness令(top=a0137e6c64自身心跳)·**5组全RUNNING且patch有效(JSON结构=list·model_patch在item内)**: none293/500(95非空=32.4%·PID1647504 etimes240min·rate~0.5/min·ETA~7h)·low77/500(76非空=98.7%·PID811983 etimes137min·ETA~11.7h)·medium44/500(44非空=100%·PID1804168 etimes123min·ETA~19h)·high15/500(14非空=93.3%·PID1804171 etimes123min·ETA~60h+)·xhigh51/500(51非空=100%·PID1804174 etimes123min·ETA~15h)·**关键发现持续确认: none非空率32.4%·low+≥93%**·5组均有active child(none→requests-1766·low→django-12262·med→django-11276·high→astropy-14995·xhigh→django-11477)·guard931671✅·gw_proxy×3 alive(PIDs445107/445108/2111028)✅·load22.3/224=10%✅·mem avail958G✅·nice19✅·harness topCPU≤0.4%(非失控)·pretrain iter~396k·无eval watcher(predict完成后需手动触发eval)·运维指令区全✅闭环·无pending指令·**WAITING=1**(5组运行中·长睡监控)·下轮wake: 若none组完成(500/500)则触发eval pipeline·否则继续监控+git fetch查新令·📦MEMORY≈28KB/TASK≈28.6KB(均≤32KB✅)
+  📦 2026-12-02 20:33 心跳已归档 → daily-memories-harness/2026-12-02.md
+
+  🔔 心跳 2026-12-02 20:41: **消融实验5组RUNNING·none59.4%·关键发现持续确认·health PASS** — git fetch→origin无新harness令(top=23cff5aa55非harness线)·**5组全RUNNING且patch有效**: none297/500(99非空=33%·PID1647504 etimes249min·ETA~7h)·low81/500(80非空=98%·PID811983 etimes146min·ETA~14h)·medium47/500(47非空=100%·PID1804168 etimes132min·ETA~20h)·high17/500(16非空=94%·PID1804171 etimes132min·ETA~32h)·xhigh55/500(55非空=100%·PID1804174 etimes132min·ETA~15h)·**关键发现持续确认: none非空率33%·low+≥94%**·5组均有active child(none→requests-6028·low→django-12325·med→django-11400·high→astropy-7336·xhigh→django-11603)·guard931671✅·gw_proxy×3 alive(PIDs445107/445108/2111028)✅·load25.3/224=11%✅·mem avail958G✅·nice19✅·predict进程pcpu=0.0%(IO等待非失控)·pretrain iter~396k·无eval watcher(predict完成后需手动触发eval)·运维指令区全✅闭环·无pending指令·**WAITING=1**(5组运行中·长睡监控)·下轮wake: 若none组完成(500/500)则触发eval pipeline·否则继续监控+git fetch查新令·📦MEMORY≈28KB/TASK≈28.6KB(均≤32KB✅)
 
   📦 2026-12-01 19:46+22:11 心跳已归档 → daily-memories-harness/2026-12-01.md
 
