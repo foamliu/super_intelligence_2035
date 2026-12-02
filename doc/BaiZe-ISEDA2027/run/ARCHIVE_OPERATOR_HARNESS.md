@@ -2657,3 +2657,80 @@ sudo sh -c "echo $$ > /sys/fs/cgroup/harness/cgroup.procs"   # 或在启动 loop
 
 > 📦 §用户令·2026-11-23（全量 infra 排查 + 夜间重跑 21:00–09:00）**✅ 已闭环（被11-25令A取代）** → ARCHIVE_OPERATOR_HARNESS.md「归档 2026-11-26」节；**结论**：被11-25令(A)取代(glm53→doubao-pro重测)·硬护栏定义(docker mem128g/cpu16·predict ulimit+nice19+OMP≤8·guard PID931671常开·pretrain step≤7.4s)沿用。需要时再读。
 
+
+
+## 归档 2026-12-02（TASK 瘦身：08:2x r2->r3 令 + 复现重跑令 原文搬迁）
+
+### 🔴 用户令 · 2026-11-29 08:2x（**跑完 r2 → 妥善保存 → 启动 r3**）· ⬜ 待执行 · 最高优先（连续执行，不停在中间的等待态）
+
+> **一句话**：把 run2 跑完并存好，然后**直接起 run3**。目标是拿到 **run1/run2/run3 三轮**，满足论文口径「≥3 轮报 mean±std + 配对检验」。**不要跑完 r2 就停下等我**，按本节条件自检通过即自动接 r3。
+>
+> 🔒 **三轮严格串行（用户 2026-11-29 08:2x 明确重申）**：r1 → r2 → r3 **一次只跑一轮**。
+> - r3 **必须等 r2 的 predict + eval 全部结束、且阶段 B 落盘四证全过**才允许起跑；**🚫 严禁 r2 与 r3 并行**、🚫 严禁提前预启动 r3 的 predict、🚫 严禁两轮共用同一输出目录或共用 worker。
+> - r3 起跑前必须实测确认：**r2 的 8 路 predict 进程已全部退出、r2 eval 已完成**（给出 `pgrep` 无输出 + eval 产物时间戳作为证据）。
+> - 同理 r2 起跑时 r1 已闭环（已发生）。**串行是硬约束，任何"省时间"的理由都不成立。**
+
+---
+
+#### 阶段 A：run2 跑完（predict + eval，闭环）
+1. **predict 跑到底**：8 路各 500，全部落 `predictions_doubao_pro_run2/`。中途任何 infra 失败（429/quota/timeout/进程死）**如实记录**，不得用 run1 数据顶替；单路重试次数与原因要写进 MEMORY。
+2. **run2 eval**：predict 8 路全完成后，按与 run1 **完全相同口径**跑 eval（resolved/500，分母固定 500）。
+3. **产出 run1 vs run2 对比**（原已计划）：
+   - `reports/report_harness_doubao_pro_8way_repro_zh.html`（逐路 Pass% 对比 + 逐题翻转矩阵 + 复现性结论）
+   - 逐路报 **翻转数**（run1 pass→run2 fail / run1 fail→run2 pass），并给 **McNemar** 或等价配对检验
+   - token 同样从 run2 prediction JSON 的 `usage` 字段聚合，**与 run1 表同列同格式**，便于横向对比
+4. **口径纪律**：run1/run2 **各自独立成表**，不得合并平均；跨轮变化若落在噪声带内，直说「不显著/在噪声带内」，🚫 不许写成「趋势向好」。
+
+#### 阶段 B：妥善保存（r2 完成后立刻做，一步都不能省）
+r1 已经因「后缀隔离」保住了；**r2 用同一套纪律**，并补上 r1 缺的持久化：
+5. **后缀隔离**：run2 的 predictions / progress / eval JSON / eval log dir 全部用 `_run2` 后缀，**禁止覆盖或删除 `_run1` 任何文件**（沿用 r1 已验证的做法）。
+6. **三重落盘**（这是「妥善保存」的硬要求，缺一不算完成）：
+   - ① **结果 JSON + 报告 + 生成器** 入 git（`reports/` + `run/harness/reports/` + `run/harness/gen_report_*.py`），**`git add -- <明确路径>` 后 push**；
+   - ② **原始 predictions 目录**（run1 与 run2 **都要**）打包到**持久存储**（NFS 如 `/nas_train/app.e0031982/harness_work/`），附 `sha256sum` 清单 + 文件数 + 打包时间，**不要只留在 `/tmp` 或 `.29` 本地**（venv-HOME-wipe 已证明本地会丢）；
+   - ③ **usage sidecar** 继续追加持久化（`gw_proxy_usage_20261129.jsonl`），并记 mtime / 行数。
+7. **保存自检（写成可复核的四证）**：run1 `7×500+zhulong499` / run2 同样对账 / 8 路 eval JSON resolved 与各自 report 一致 / 归档包 sha256 可校验。四证全过才允许进入阶段 C。
+
+#### 阶段 C：启动 r3（阶段 B 四证全过后，自动执行，不等我）
+8. **起跑前置（逐条打勾，缺一条就不起、并写 BLOCKED 等我）**：
+   - ☐ **【串行】r2 的 8 路 predict 进程已全部退出**（`pgrep -f 'doubao_pro_run2'` 无输出）+ **r2 eval 已完成**（8 个 eval JSON 齐全、时间戳晚于 predict 结束）+ **阶段 B 四证全过**；
+   - ☐ **【串行】未提前启动任何 r3 进程**；r3 输出目录 `predictions_doubao_pro_run3/` 起跑前为空/不存在；
+   - ☐ **同 repo_commit / 同 8 harness 版本 / 同参数**（cline 3.0.76 · codex 0.172.0 · opencode v1.19.6 · claude-code 2.1.332 · hermes git.e0dcc39 · pi 1.6.1 · deepseek-harness 0.2.2rc2 · zhulong 无policy）及 `nice19 / OMP=8 / PREDICT_WORKERS=8`；
+   - ☐ gw_proxy ×3 健康、**0 个 429/quota 残留**、模型 = `doubao-seed-2.0-pro-cloud`；
+   - ☐ **pretrain step ≤ 7.4s**（当前 6.97s，余量薄；若超阈则推迟 r3 并报给我，🚫 不许为了跑 r3 影响 pretrain）；
+   - ☐ 内存 avail 充裕、无失控进程、`/nas_train` 与 `/tmp` 空间够（r2+r3 两轮产物）。
+9. **r3 执行**：`predictions_doubao_pro_run3/` + `_run3` 后缀隔离；predict → eval 同口径；**同样做阶段 B 的三重落盘**（不要在 r3 上又欠一次保存）。
+10. **三轮汇总（r3 eval 完成后交付）**：
+    - `reports/report_harness_doubao_pro_8way_3run_zh.html`：**主表一列一组 = run1 / run2 / run3 / mean±std**，Pass@1 与 token 都进表；
+    - 8 路逐路 mean±std（std 用样本标准差，注明 n=3）；
+    - **配对检验**：r1 vs r2、r2 vs r3、r1 vs r3 各做 McNemar（或 Wilcoxon signed-rank），报 p 值；不显著就写不显著；
+    - 落 `harness_3run_summary.json`（8 路 × 3 轮原始计数 + mean/std + 检验结果），便于复核。
+
+#### 纪律（贯穿 A/B/C）
+- 🔒 **严格串行**：r1 → r2 → r3，**同一时刻只允许一轮在跑**。r3 起跑的唯一判据 = r2 进程全退出 + r2 eval 完成 + 四证全过。🚫 不并行、🚫 不预启动、🚫 不为省时间开重叠窗口。若为赶时间想并行，**先报给我**，不得自行决定。
+- **r1 是基准，任何情况下不得覆盖/删除**；r2、r3 同理。三轮并列，不合并。
+- **一次只推进一个阶段**，每完成 A、B、C 各 push 一次（commit 前缀 `harness: 11-29令 r2 done / r2 saved / r3 start / 3run summary ...`），便于我随时看到进度。
+- **infra ≠ 能力**：429/quota/timeout/进程死一律记 `infra`，不计入能力结论，也不得静默重跑覆盖。
+- **拿不到就 BLOCKED**：任何一格取不到写 `BLOCKED: 原因`，🚫 不许估算、🚫 不许跨轮顶替。
+- **不越界**：只动 harness 自己的产物与报告，不碰 pretrain / posttrain / vision / zhulong 的进程与文件。
+
+---
+
+### 🆕 用户令 · 2026-11-29（**doubao-pro 8-way 复现重跑 · SWE-bench Verified 500**）· ⬜ 待执行
+
+> **目标**：对 11-27 已闭环的 8-way doubao-pro 结果做**可复现性核查**——用**完全相同的** 8 harness / 版本 / 参数 / gw_proxy / 评测协议重跑一遍，产出 run1 vs run2 逐路 Pass% 对比，量化 run-to-run 方差。
+>
+> **8 harness 与版本（与 11-27 令完全一致，不要改）**：cline 3.0.76（`--compaction basic --thinking low`，checkpoint 已关）· codex 0.172.0（Responses API）· opencode v1.19.6（🚫 不升 v2.4）· claude-code 2.1.332 · hermes git.e0dcc39 · pi 1.6.1 · deepseek-harness 0.2.2rc2（SDK 在 `/nas_train/app.e0031982/harness_work/dsh_sdk`）· zhulong(无policy)。模型 = doubao-pro（gw_proxy 9090/9091/9092）。基准 = SWE-bench Verified 500。
+>
+> **执行步骤**：
+> 1. **先自检**（运维令 2026-10-30 + 11-02）：gw_proxy×3 健康（不在则 `launch_doubao_7way.sh` 重启）；0 失控 eval/predict 进程；mem avail 充足。pretrain step 当前 ~6.93s、gate=7.4s，**头寸薄**——predict 阶段务必 nice19+ulimit+OMP≤8，eval 阶段单进程 %cpu>8000% 立即 kill（容器内 `sudo kill -9`/`docker kill`）。
+> 2. **保留 run1 结果（不删！）**：把现有 `harness/swebench_verified_full/predictions_doubao_pro` 重命名为 `predictions_doubao_pro_run1`；现有 `progress_doubao_pro_*.json` 同步加 `_run1` 后缀；run1 的 eval 日志（`logs/evaluation` 下 doubao_pro 相关）一并归档保留。这是复现对比的基准，删了就无法对比。
+> 3. **run2 全量重跑**：`bash harness/launch_doubao_7way.sh` 启动 8-way predict（写入默认 `predictions_doubao_pro`，即 run2）。复用 11-27 令的并行度调度（opencode 跑完后把 zhulong workers 提到 12 复用算力）。8 路全部从零跑，**不要 resume run1 的进度**。
+> 4. **eval run2**：predict 全 8 路完成后 eval（与 run1 同口径：resolved/500）。
+> 5. **对比报告**：在 `gen_report_doubao_pro_7way.py` 基础上产出一份**run1 vs run2 对比 HTML**（落 `reports/report_harness_doubao_pro_8way_repro_zh.html`），含：① 逐路 run1 Pass% / run2 Pass% / Δ（绝对值与百分点）② 逐题 resolved 翻转矩阵（run1✗→run2✓、run1✓→run2✗、两轮均✓、两轮均✗ 计数）③ 复现性结论（哪些路方差大、是否在合理噪声范围内）。报告含版本号列，cline 显示为 zhulong(cline-patched)。
+>
+> **纪律**：
+> - 一次只做一个任务；不碰 MM、不碰其他线。
+> - 🚫 不要修 opencode v2.4 bug、不要 debug 版本问题——版本已固定。
+> - run1 结果是基准，**任何情况下不得覆盖/删除** run1；run2 写入独立的默认 dir，对比报告同时读 run1+run2。
+> - 重跑期间每轮心跳写 `repro run2 进度：<路> <done/total>`；predict 全部完成后心跳写 `repro run2 predict DONE`，eval+报告完成后标 ✅ 闭环。
+> - 护栏沿用运维令 2026-10-30 / 11-02（mem/CPU 自检 + pretrain step≤7.4s 监控）。
