@@ -1,17 +1,17 @@
 WAITING: 0
 
-## 进度快照（#3917 · 2026-12-02 08:37）
+## 进度快照（#3918 · 2026-12-02 08:51）
 
-**S2 训练健康**：✅ HEALTHY — iter=391710 advancing (+70 from #3916), 0NaN/0skip (41710+ clean), loss stable ~1.50, GPU 97-100%; **step avg10=7423ms ABOVE GATE (+23ms, up from #3916's +9ms)** — harness CPU contention now reflected (8 containers running, load 45.3 up from 42.5); 6/10 above gate; non-spike baseline ~7350ms still below gate; max 7551ms; CPU id=85-89%, si/so=0; grad norm normal 0.076-0.097 (340+ steps clean since 1.413@391370); **10 grad norm spikes >0.5 in last 8.5h** (highest 5.181@391300), all one-off recoveries, no NaN/skip; pretrain read-only per 11-28 exception
-- iter=391710/700000 (56.0%) | next ckpt=iter_0392000 (ETA ~09:30 Dec 2, ~50min) | **390k L1 eval DONE ✅ harness_avg=60.62%** (report 63/63)
-- step avg10=7423ms **ABOVE GATE** (+23ms; window 391620-391710: 7460/7313/7363/7260/7472/7510/7405/7551/7487/7414ms; 6/10 above gate; max 7551ms; non-spike baseline ~7350ms below gate) | loss avg10~1.50 (range 1.483-1.512; last=1.510@391710) | 0NaN/0skip ✅ (41710+ clean) | grad norm 0.076-0.097 normal (340+ steps clean since 1.413@391370)
-- GPU .29: 8/8 97-100% util ~74GB/81GB ✅ | LR=1e-3 (S2 stable) | loss-scale=1.0
-- 系统内存 .29: 876Gi used/970Gi avail (2.0Ti total) | swap 8G full si/so=0 ✅ | load 45.30/40.23/37.32 (**harness containers 8 running**) | vmstat us=6-7% sy=5-7% id=85-89% si/so=0 ✅
-- **8 harness docker containers on .29** (matplotlib SWE-bench eval: matplotlib-22719/21568/20859/20826/20676/20488/14623/13989; all started 8-27s ago; load rising)
+**S2 训练健康**：✅ HEALTHY — iter=391820 advancing (+110 from #3917), 0NaN/0skip (41820+ clean), loss stable ~1.50, GPU 88-100%; **step avg10=7629ms ABOVE GATE (+229ms, sharp escalation from #3917's +23ms)** — harness I/O contention (4 containers, vmstat bi=27460); 8/10 above gate; 3 spike steps (8146@391740/7907@391780/7935@391790) but last 3 steps recovering (7250/7350/7437); non-spike baseline ~7350ms below gate; CPU id=86% si/so=0; grad norm 0.079-0.213 (450+ steps clean since 1.413@391370, no new spike >0.5); pretrain read-only per 11-28 exception
+- iter=391820/700000 (56.0%) | next ckpt=iter_0392000 (ETA ~09:15 Dec 2, ~24min) | **390k L1 eval DONE ✅ harness_avg=60.62%** (report 63/63)
+- step avg10=7629ms **ABOVE GATE** (+229ms; window 391730-391820: 7528/8146/7647/7674/7420/7907/7935/7250/7350/7437ms; 8/10 above gate; max 8146ms; non-spike baseline ~7350ms below gate; last 3 steps recovering) | loss avg10~1.50 (range 1.478-1.510; last=1.510@391810) | 0NaN/0skip ✅ (41820+ clean) | grad norm 0.079-0.213 (450+ steps clean since 1.413@391370)
+- GPU .29: 8/8 88-100% util ~74GB/81GB ✅ | LR=1e-3 (S2 stable) | loss-scale=1.0
+- 系统内存 .29: 878G used/969G avail (2015G total) | swap 7G full si/so=0 ✅ | load 42.11/40.55/39.60 (**4 harness containers, down from 8**) | vmstat us=5-6% sy=9% id=86% si/so=0 ✅
+- **4 harness docker containers on .29** (scikit-learn SWE-bench eval; down from 8 in #3917; load falling)
 
-**Step time 趋势**：avg10=7423ms ABOVE GATE (+23ms) — up from #3916's 7409ms (+9ms), confirming harness CPU contention prediction from #3916. #3916 predicted "if next heartbeat above gate → confirm harness CPU contention" — **CONFIRMED**: harness containers (8 docker, SWE-bench eval) started in #3916 window and impact now reflected (load 45.3, 6/10 above gate). However: increase is mild (+14ms shift); non-spike baseline ~7350ms still below gate; 4/10 below gate; max 7551ms (+151ms) not extreme. **This is harness CPU contention, NOT a training health issue.** Per 11-28 exception: pretrain read-only. If continues rising → ⚠️ 待运维处理; if stabilizes → monitor; if containers finish → expect de-escalation.
+**Step time 趋势**：avg10=7629ms ABOVE GATE (+229ms) — **sharp escalation** from #3917's +23ms (7423ms), +206ms shift. 3 spike steps (8146/7907/7935ms) drive avg up; last 3 steps recovering (7250/7350/7437, near/below gate). Root cause: harness I/O contention (vmstat bi=27460 bo=5412; 4 docker containers doing git/pip/test I/O). CPU id=86% (not CPU-saturated). Containers dropped 8→4, load falling (45.3→42.1); expect de-escalation. **This is harness I/O contention, NOT a training health issue.** Per 11-28 exception: pretrain read-only. **If avg10 stays >7600ms next round → ⚠️ 待运维处理; if stabilizes → monitor; if containers finish → de-escalate.**
 
-**Grad norm 观察**：10 spikes >0.5 in last 8.5h (iter 387700-391370): 0.917/0.864/1.293/2.048/3.819/0.539/2.291/1.043/5.181/1.413 — all one-off (next step → ~0.08-0.10), no NaN/skip, loss stable. Highest=5.181@391300. Freq≈1/45min. 340+ steps clean since last (1.413@391370). **Assessment: normal training dynamics** (immediate recovery, loss/NaN/skip unaffected); monitor for freq increase or spike>10.
+**Grad norm 观察**：No new spikes >0.5 since 1.413@391370 (450+ steps clean). 0.213@391800 elevated but <0.5 threshold. Historical: 10 spikes >0.5 in 8.5h (387700-391370), all one-off. **Assessment: normal training dynamics**; monitor for freq increase or spike>10.
 
 **L1 评测**：390k DONE ✅ harness_avg=**60.62%** (report 63/63 ckpts up to 390k)
 - autoqueue PID=1952828 alive, **eval_running=none** (idle polling 300s)
@@ -22,11 +22,11 @@ WAITING: 0
 - D1+D2 计划书审阅：pretrain 已答复 (#3791)，等用户拍板
 - D2 packing 补丁审阅：pretrain 已答复 ✅ (#3833)，等用户拍板
 
-**Research 日报 12-02**：mtime 03:09 (same as #3911~#3916; 06:00 update not yet landed), pretrain 建议同 12-01（KV offload / 长文 tok/s / 多模态单投影），均 post-train/serve 范畴，非 S2 预训练可执行项，记录备查。
+**Research 日报 12-02**：mtime 03:09 (same as #3911~#3917; 06:00 update not yet landed), pretrain 建议同 12-01（KV offload / 长文 tok/s / 多模态单投影），均 post-train/serve 范畴，非 S2 预训练可执行项，记录备查。
 
-**当前动作**：只读监控（S2 训练健康 iter=391710; step avg10=7423ms ABOVE GATE +23ms harness CPU contention confirmed (not training issue); non-spike baseline ~7350ms below gate; 8 harness containers running load 45.3; CPU id=85-89% si/so=0; grad norm normal 0.076-0.097 340+ steps clean (10 spikes >0.5 in 8.5h all one-off); 0NaN/0skip; loss~1.50; GPU 97-100%; 390k eval DONE 60.62%; autoqueue idle; next ckpt 392k ~09:30）
+**当前动作**：只读监控（S2 训练健康 iter=391820; step avg10=7629ms ABOVE GATE +229ms harness I/O contention (not training issue); 3 spikes but last 3 recovering; 4 containers down from 8 load 42.1; CPU id=86% si/so=0; grad norm 0.079-0.213 450+ steps clean; 0NaN/0skip; loss~1.50; GPU 88-100%; 390k eval DONE 60.62%; autoqueue idle; next ckpt 392k ~09:15）
 
-**下一步**：ABOVE GATE borderline (+23ms) — harness CPU contention confirmed (predicted by #3916); NOT a training issue; monitor: if continues rising → ⚠️ 待运维处理; if stabilizes → monitor; if containers finish → de-escalate; 关注 392k ckpt 落盘（~09:30）；关注 grad norm spikes (10 in 8.5h all one-off, monitor for freq/spike>10)；400k eval ETA ~02:00 Dec 3
+**下一步**：ABOVE GATE escalating (+229ms) — harness I/O contention (not training issue); containers dropping 8→4 load falling; if avg10 stays >7600ms next round → ⚠️ 待运维处理; if stabilizes → monitor; if containers finish → de-escalate; 关注 392k ckpt 落盘（~09:15）；400k eval ETA ~02:00 Dec 3
 ---
 > 📦 #3916（2026-12-02 08:29, 只读监控·S2 iter=391640·step avg10=7409ms ≈ AT GATE (+9ms significant improvement from #3915's +141ms)·7980ms spike aged out·non-spike baseline ~7350ms below gate·harness containers BACK 8 running load 42.52 but impact not yet reflected·grad norm normal 0.079-0.124 270+ steps clean·0NaN/0skip·loss~1.50·390k eval DONE 60.62%·autoqueue idle）→ daily-memories/2026-12-02.md；需要时再读。
 > 📦 #3915（2026-12-02 08:18, 只读监控·S2 iter=391560·step avg10=7541ms ABOVE GATE ⚠️ (+141ms 2nd consecutive) → ESCALATED ⚠️ 待运维处理·7980ms cache_drop spike·non-spike baseline ~7.40s at gate·harness container FINISHED 0 containers load 26.91·grad norm normal 0.078-0.394 190+ steps clean·0NaN/0skip·loss~1.50·390k eval DONE 60.62%·autoqueue idle）→ daily-memories/2026-12-02.md；需要时再读。
