@@ -7416,3 +7416,42 @@
 | X 账号 | **未找到可信 X**（本轮未定位到本人主页外链或强绑定账号 ⇒ 不猜） |
 | 状态 | **待发信（草稿已备）**（`research/mail/drafts/2306.08568.md`，中文；今日 12/12 硬上限 ⇒ 下一时窗再发） |
 | 备注 | 语言=**中文**。WizardCoder（Evol-Instruct 代码指令进化）对 posttrain（指令数据进化）/ data（合成数据质量）/ harness（多基准并报）相关。 |
+
+### 533. Yao Lai
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yao Lai（`语言=中文(判据=拼音姓名「Yao Lai」可还原中文名 + 华裔族属；机构香港大学 ⇒ 中文)`） |
+| 机构 | **The University of Hong Kong**（MaskPlace 一作；PDF 首页 `Department of Computer Science, The University of Hong Kong`，邮箱 `{ylai,ymu,pluo}@cs.hku.hk`） |
+| 代表论文 | MaskPlace: Fast Chip Placement via Reinforced Visual Representation Learning（arXiv `2211.13382`，B 轨 **#569**，**一作**，NeurIPS 2022；共 3 位，末位 Ping Luo） |
+| 邮箱 | **A 级** `ylai@cs.hku.hk`（arXiv `2211.13382` PDF 首页明文 `{ylai,ymu,pluo}@cs.hku.hk`；2026-12-02 复核 PDF `200` / 3,258,761 B / `%PDF-` / `pdftotext`） |
+| 主页 | 未找到可信公开主页（本轮尝试 `luoyao.github.io` / `ylai.github.io` / `yaolai.github.io` 均 `404` ⇒ 不猜） |
+| X 账号 | **未找到可信 X**（本轮未定位到本人主页外链或强绑定账号 ⇒ 不猜） |
+| 状态 | 待跟踪（已建档，未发信） |
+| 备注 | 语言=**中文**。MaskPlace（版图当像素图 + 全卷积策略 + 稠密奖励 RL）对 designflow（placement 环境/判分）/ vision（版图视觉表征）/ zhulong（EDA 成本·质量口径）相关。 |
+
+### 534. Ping Luo
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ping Luo（`语言=中文(判据=拼音姓名「Ping Luo」可还原中文名 + 华裔族属；机构香港大学 ⇒ 中文)`） |
+| 机构 | **The University of Hong Kong**（MaskPlace 末位 / 通讯；PDF 首页 `The University of Hong Kong`，邮箱 `{ylai,ymu,pluo}@cs.hku.hk`） |
+| 代表论文 | MaskPlace: Fast Chip Placement via Reinforced Visual Representation Learning（arXiv `2211.13382`，B 轨 **#569**，**末位 / 通讯**，NeurIPS 2022；共 3 位） |
+| 邮箱 | **A 级** `pluo@cs.hku.hk`（arXiv `2211.13382` PDF 首页明文 `{ylai,ymu,pluo}@cs.hku.hk`；2026-12-02 复核 PDF `200`） |
+| 主页 | 未找到可信公开主页（本轮 `luoping.github.io` / `pingluo-hku.github.io` 均 `404`；`i.cs.hku.hk/~pluo/` 返回极小页 ⇒ 不据此断言） |
+| X 账号 | **未找到可信 X**（本轮未定位到强绑定账号 ⇒ 不猜） |
+| 状态 | 待跟踪（已建档，未发信） |
+| 备注 | 语言=**中文**。MaskPlace 通讯作者；对 designflow（placement 环境/判分）/ vision（版图视觉表征）/ zhulong（EDA 成本·质量口径）相关。 |
+
+### 535. Yong Jae Lee
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yong Jae Lee（`语言=韩文(判据=韩文姓名族属「Yong Jae Lee」；机构美国 ⇒ 姓名族属优先；若本人更习惯英文，发信前再核)`） |
+| 机构 | **University of Wisconsin-Madison**（GLIGEN 末位 / 通讯；PDF 首页 `1 University of Wisconsin-Madison`） |
+| 代表论文 | GLIGEN: Open-Set Grounded Text-to-Image Generation（arXiv `2301.07093`，B 轨 **#567**，**末位 / 通讯**，CVPR 2023；共 8 位） |
+| 邮箱 | **A 级** `yongjaelee@cs.wisc.edu`（本人主页明文 `Email: yongjaelee at cs dot wisc dot edu`，2026-12-02 抓到） |
+| 主页 | <https://www.cs.wisc.edu/~yongjaelee/>（`200`，标题 `Yong Jae Lee, UW-Madison`） |
+| X 账号 | **未找到可信 X**（本轮主页 / GLIGEN 项目页均未检出 X 外链 ⇒ 不猜） |
+| 状态 | 待跟踪（已建档，未发信） |
+| 备注 | 语言=**韩文**（判据=姓名族属；若本人更习惯英文，发信前再核）。GLIGEN（caption + 框条件注入可控文生图）对 vision（可控/可定位生成）/ data（带空间标注的合成数据）/ harness（可控生成可判分）相关。 |
