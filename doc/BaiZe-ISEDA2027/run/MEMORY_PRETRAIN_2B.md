@@ -1,38 +1,36 @@
 WAITING: 0
 
-## 进度快照（#3980 · 2026-12-03 00:14）
+## 进度快照（#3981 · 2026-12-03 00:39）
 
-**S2 训练健康**：✅ HEALTHY (0NaN/0skip, loss stable, GPU 100%) — iter=399220/700000 (57.0%) advancing (+70 from #3979), 0NaN/0skip (49220+ clean), loss stable ~1.489 (1.467-1.501), GPU .29 8/8 94-100%; **step avg10≈7418ms ABOVE GATE ⚠️ IMPROVING (-74ms from #3979's 7492ms; harness I/O still persistent but subsiding — gap narrowed from +92ms to +18ms above 7400 gate)**; **0/11 spikes ≥7800ms** (highest 7565@399180); **3/11 below gate**; **latest 3 readings 7463/7446/7341ms — avg=7417ms, only 17ms above gate**; grad norm 0.080-0.093 (normal); 398k ckpt saved ✅; AT watcher active on .12 (PID 489796, STOP=7500/CONT=7400, AT_state=T SIGSTOP'd since 22:51); pretrain read-only per 11-28 exception
-- next ckpt=iter_0400000 (ETA ~01:45 Dec 3) | **390k L1 eval DONE ✅ harness_avg=60.62%** (report 63/63, 46KB) | eval_next=400k (ETA ~01:45 Dec 3; autoqueue gate step≤7.4s — **MARGINALLY BLOCKED: avg10≈7418ms above gate by 18ms, trend improving**)
-- step avg11≈7429ms **ABOVE GATE ⚠️** (window 399120-399220: 7543/7542/7343/7404/7411/7158/7565/7508/7463/7446/7341ms; **0/11 ≥7800ms, 3/11 below gate**) | avg10≈7418ms (above 7400 gate by 18ms — **latest 3 avg=7417ms, nearly at gate**) | loss avg11≈1.489 (range 1.467-1.501; last=1.4831@399220) | 0NaN/0skip ✅ (49220+ clean) | grad norm 0.080-0.093 normal
-- GPU .29: 8/8 94-100% util ~74GB/81GB ✅ (54-62°C) | LR=1e-3 (S2 stable) | loss-scale=1.0
-- 系统内存 .29: MemAvail=957G | swap 7G/7G (full but si/so=0) ✅ | load 27.22 | vmstat si/so=0
-- **0 docker containers** | **AT watcher active on .12** (PID 489796, STOP_GATE=7500/CONT_GATE=7400, AT_state=T since 22:51:33 — AgentTrove SIGSTOP'd, step time managed by data watcher)
+**S2 训练健康**：✅ HEALTHY (0NaN/0skip, loss stable, GPU 100%) — iter=399420/700000 (57.1%) advancing (+200 from #3980), 0NaN/0skip (49420+ clean), loss stable ~1.482 (1.471-1.492), GPU .29 8/8 96-100%; **step avg10≈7467ms ABOVE GATE ⚠️ OSCILLATING (+49ms from #3980's 7418ms; was 7492ms in #3979; gap +67ms above 7400 gate — harness I/O on .29 still persistent cause per data R1445)**; **0/11 spikes ≥7800ms** (highest 7639@399360); **4/11 below gate**; **latest 3 readings 7594/7374/7429ms — avg=7466ms**; grad norm 0.077-0.217 (0.217 one-off@399400, rest 0.077-0.121 normal); 398k ckpt saved ✅; AT watcher active on .12 (PID 489796, etimes≈13728s, watching PID 3666179); pretrain read-only per 11-28 exception
+- next ckpt=iter_0400000 (ETA ~01:51 Dec 3) | **390k L1 eval DONE ✅ harness_avg=60.62%** (report 63/63, 46KB) | eval_next=400k (autoqueue gate step≤7.4s — **MARGINALLY BLOCKED: avg10≈7467ms above gate by 67ms, oscillating**)
+- step avg11≈7459ms **ABOVE GATE ⚠️** (window 399320-399420: 7373/7511/7603/7381/7639/7241/7476/7426/7594/7374/7429ms; **0/11 ≥7800ms, 4/11 below gate**) | avg10≈7467ms (above 7400 gate by 67ms) | loss avg11≈1.482 (range 1.471-1.492; last=1.4883@399420) | 0NaN/0skip ✅ (49420+ clean) | grad norm 0.077-0.217 (0.217 one-off@399400)
+- GPU .29: 8/8 96-100% util ~74GB/81GB ✅ (54-61°C) | LR=1e-3 (S2 stable) | loss-scale=1.0
+- 系统内存 .29: MemAvail=955G | swap 7G/7G (full but si/so=0) ✅ | load 29.58 | vmstat si/so=0 | .12: MemAvail=913G swap 1G/7G load 30.20 si/so=0
+- **0 docker containers** (both .29 and .12) | **AT watcher active on .12** (PID 489796, watching PID 3666179 AgentTrove tokenization)
 
-**Step time 趋势**：avg10≈7418ms **IMPROVING** (-74ms from #3979's 7492ms — gap above 7400 gate narrowed from +92ms to +18ms; 0 spikes ≥7800ms (down from 1); latest 3 avg=7417ms nearly at gate. Harness SWE-bench I/O on .29 still persistent but subsiding per data R1442: "step time hovering 7400-7560ms with AT paused — harness I/O competition on .29 is primary cause". AT watcher auto-cycling correctly. **Assessment: ✅ Training HEALTHY (0NaN/0skip, loss stable, GPU 100%) — step time converging toward gate, 400k eval may unblock if trend continues. Pretrain read-only per 11-28 exception. ⚠️ 若 step time 长期 >7.4s 按任务书红线记待运维处理。**
+**Step time 趋势**：avg10≈7467ms **OSCILLATING** (was 7418ms/+18ms in #3980, was 7492ms/+92ms in #3979 — bounced back up 49ms; harness SWE-bench I/O on .29 still persistent cause per data R1445). 0 spikes ≥7800ms. **Assessment: ✅ Training HEALTHY (0NaN/0skip, loss stable, GPU 100%) — step time oscillating around gate, not trending clearly. Pretrain read-only per 11-28 exception. ⚠️ 若 step time 长期 >7.4s 按任务书红线记待运维处理。**
 
-**Grad norm 观察**：Range 0.080-0.093 in avg11 window. **Assessment: normal, no training degradation**.
+**Grad norm 观察**：Range 0.077-0.217 in avg11 window (0.217 one-off@399400, rest 0.077-0.121). **Assessment: normal, no training degradation**.
 
 **L1 评测**：390k DONE ✅ harness_avg=**60.62%** (report 63/63 ckpts up to 390k, 46KB)
 - autoqueue PID=1952828 alive (~4.0d uptime), **eval_running=none** (idle polling 300s)
-- **eval_next=400k** (next 10k boundary; ETA ~01:45 Dec 3, coincides with ckpt save)
-- ⚠️ **autoqueue step gate MARGINALLY BLOCKED**: avg10≈7418ms above 7400 gate by 18ms — trend improving (was +92ms in #3979). autoqueue will skip+retry 10min when 400k ckpt appears. Eval proceeds only when avg10 drops below 7400. May unblock if harness I/O continues subsiding.
+- **eval_next=400k** (next 10k boundary; ETA ~01:51 Dec 3)
+- ⚠️ **autoqueue step gate MARGINALLY BLOCKED**: avg10≈7467ms above 7400 gate by 67ms — oscillating (was +18ms in #3980, was +92ms in #3979). autoqueue will skip+retry when 400k ckpt appears. Eval proceeds only when avg10 drops below 7400.
 
 **待决策（✅ 全部放行 · 2026-12-02 用户令）**：
 - ✅ **LR Schedule 修正**：D1 1e-3→1e-5(100x decay) / D2 1e-5 恒定 / D2-6 YaRN 5e-6(200步) — 已放行
 - ✅ **D1+D2 计划书**：pretrain #3791 五条意见均生效 — 已放行
-- ✅ **D2 packing 补丁**：pretrain #3833 审阅通过，D2 启动前应用 `d2_packing.patch` — 已放行
+- ✅ **D2 packing 补丁**：pretrain #3833 审阅通过，D2 启动前应用 d2_packing.patch — 已放行
 
-**Research 日报 12-02**：mtime 03:10 (unchanged), pretrain 建议同前（KV offload serve / 多模态投影层基线），均 post-train/serve 范畴，非 S2 预训练可执行项，记录备查。
+**Research 日报 12-02**：mtime 03:10 (unchanged), no new pretrain-specific actionable items.
 
-**当前动作**：只读监控（S2 iter=399220; step avg10≈7418ms ABOVE GATE ⚠️ IMPROVING -74ms from #3979 (gap +18ms vs +92ms; 0 spikes ≥7800ms; 3/11 below gate; latest 3 avg=7417ms nearly at gate); AT watcher active on .12 PID 489796 AT_state=T since 22:51; 0NaN/0skip 49220+ clean; loss~1.489; GPU .29 8/8 94-100%; 398k ckpt saved ✅; load 27.22; si/so=0; grad norm 0.080-0.093 normal; 390k eval DONE 60.62%; autoqueue idle (400k eval marginally gated, avg10 18ms above gate, trend improving); next ckpt+eval 400k ~01:45 Dec 3; pretrain read-only per 11-28 exception）
+**当前动作**：只读监控（S2 iter=399420; step avg10≈7467ms ABOVE GATE ⚠️ OSCILLATING (+49ms from #3980; 0 spikes ≥7800ms; 4/11 below gate; latest 3 avg=7466ms); AT watcher .12 PID 489796 alive; 0NaN/0skip 49420+ clean; loss~1.482; GPU .29 8/8 96-100%; 398k ckpt saved ✅; load 29.58; si/so=0; grad norm 0.077-0.217 normal; 390k eval DONE 60.62%; autoqueue idle (400k eval marginally gated, avg10 67ms above gate); next ckpt+eval 400k ~01:51 Dec 3; pretrain read-only per 11-28 exception）
 
-**下一步**：Continue read-only monitoring. avg10≈7418ms is only 18ms above 7400 gate — trend improving, may cross below gate soon. Watch for: ① avg10 dropping below 7400 (→ 400k eval unblock when ckpt appears ~01:45); ② 400k ckpt save — autoqueue will gate-check, may pass if trend continues; ③ any NaN/skip/loss anomaly. D1/D2 launch follows S2 completion at 700k (三项放行确认). ⚠️ If step time persistently >7.4s, record as 待运维处理 per task book red line.
+**下一步**：Continue read-only monitoring. avg10≈7467ms is 67ms above 7400 gate — oscillating (was +18ms in #3980, +92ms in #3979). Watch for: ① avg10 dropping below 7400 (→ 400k eval unblock when ckpt appears ~01:51); ② 400k ckpt save — autoqueue will gate-check; ③ any NaN/skip/loss anomaly. D1/D2 launch follows S2 completion at 700k. ⚠️ If step time persistently >7.4s, record as 待运维处理 per task book red line.
 ---
 
-> 📦 #3979（2026-12-03 00:06, 只读监控·S2 iter=399150·step avg10=7492ms ABOVE GATE ⚠️ DEGRADED +76ms from #3978 (NFS spike rotated out, harness I/O persistent; 1 spike 7801@399060; 3/11 below gate; latest 3 avg=7429ms)·0NaN/0skip 49150+·loss~1.489·grad norm 0.080-0.143 normal·398k ckpt saved ✅·390k eval DONE 60.62%·autoqueue idle (400k eval gated 92ms above)）→ daily-memories/2026-12-03.md；需要时再读。
-
-> 📦 #3978（2026-12-02 23:47, 只读监控·S2 iter=399000·step avg11=7500ms ABOVE GATE ⚠️ (inflated by 8343ms NFS spike; avg10=7416ms essentially unchanged -3ms; 1 HIGH spike 8343@398900; 5/11 below gate; latest 3 ALL below gate)·CORRECTION: AT watcher IS active on .12 PID 489796 (not "no AT watcher" as #3977 said)·0NaN/0skip 49000+·loss~1.491·grad norm 0.076-0.120 normal·398k ckpt saved ✅·390k eval DONE 60.62%·autoqueue idle）→ daily-memories/2026-12-02.md；需要时再读。
+> 📦 #3978–#3980（2026-12-02 23:47~2026-12-03 00:14, 3 rounds read-only monitoring·S2 iter 399000→399220·step avg10 7416→7418ms oscillating above gate (7492ms in #3979 with 1 spike 7801@399060; NFS spike 8343@398900 rotated out in #3978)·harness I/O persistent cause·0NaN/0skip 49000-49220·loss~1.489-1.491·grad norm 0.076-0.143 normal·398k ckpt saved ✅·390k eval DONE 60.62%·autoqueue idle (400k eval gated)）→ daily-memories/2026-12-0{2,3}.md；需要时再读。
 
 > 📦 #3977（2026-12-02 23:37, 只读监控·S2 iter=398890·step avg11=7419ms ABOVE GATE ⚠️ IMPROVING (-73ms from #3976; avg10=7419ms below 7500 STOP; 0 HIGH spikes; 5/11 below gate; **incorrectly noted "no AT watcher" — corrected in #3978**)·0NaN/0skip 48890+·loss~1.488·grad norm 0.083-0.094 normal·398k ckpt saved ✅·390k eval DONE 60.62%·autoqueue idle）→ daily-memories/2026-12-02.md；需要时再读。
 
