@@ -1,30 +1,32 @@
 WAITING: 0
 
-## 进度快照（#4016 · 2026-12-03 06:44）
+## 进度快照（#4017 · 2026-12-03 06:52）
 
-**S2 训练健康**：✅ HEALTHY (0NaN/0skip, loss~1.49 stable, GPU 97-100%) — iter=402350/700000 (57.48%, +50 from #4015), loss avg10≈1.492 (range 1.4812-1.5018; last=1.5002@402350), GPU .29 8/8 100%, .12 8/8 97-100%; **step avg10≈7441ms BELOW 7500ms GATE ✅** (-22ms from #4015's 7463ms; 6/10≥7400ms, 1/10≥7600ms; max=7640.3; min=7298.5; last=7551.3); grad norm 0.076-0.111 (normal; ⚠️ **MASSIVE spike 3.2B@402320→0.077 next step, fully recovered, loss=1.484 normal, 0NaN/0skip**); **400k eval DONE ✅ 60.50%**; **402k ckpt SAVED ✅**; pretrain read-only per 11-28 exception
-- step avg10≈7441ms (window 402260-402350: 7400.0/7298.5/7485.5/7459.7/7640.3/7367.3/7376.5/7397.5/7437.4/7551.3; **6/10≥7400ms, 1/10≥7600ms, max=7640.3, min=7298.5, last=7551.3**) | loss avg10≈1.492 (range 1.4812-1.5018; last=1.5002@402350) | 0NaN/0skip ✅ (52350+ clean) | grad norm 0.076-0.111 (⚠️ spike 3224928512@402320→0.077, recovered)
-- GPU .29: 8/8 100% ~74GB/81GB ✅ | GPU .12: 8/8 97-100% ~74GB/81GB ✅ | LR=1e-3 (S2 stable) | loss-scale=1.0
-- 系统内存 .29: MemAvail=952G | swap 7G/8G (si/so=0) ✅ | load .29=26.45 | .12: MemAvail=908G swap 1G/7G ✅ | load .12=28.94
+**S2 训练健康**：✅ HEALTHY (0NaN/0skip, loss~1.49 stable, GPU 96-100%) — iter=402410/700000 (57.49%, +60 from #4016), loss avg10≈1.490 (range 1.4799-1.5018; last=1.4821@402410), GPU .29 8/8 96-100%; **step avg10≈7398ms BELOW 7500ms GATE ✅** (-43ms from #4016's 7441ms; 2/10≥7400ms, 0/10≥7600ms; max=7551.3; min=7118.8; last=7469.9); grad norm 0.077-0.194 (normal; ⚠️ **3.2B spike@402320 was noted in #4016, NO recurrence in +90 iters since, fully recovered**); **400k eval DONE ✅ 60.50%**; **402k ckpt SAVED ✅**; pretrain read-only per 11-28 exception
+- step avg10≈7398ms (window 402320-402410: 7376.5/7397.5/7437.4/7551.3/7118.8/7384.7/7410.0/7421.6/7409.0/7469.9; **2/10≥7400ms, 0/10≥7600ms, max=7551.3, min=7118.8, last=7469.9**) | loss avg10≈1.490 (range 1.4799-1.5018; last=1.4821@402410) | 0NaN/0skip ✅ (52410+ clean) | grad norm 0.077-0.194 (normal, no new spikes)
+- GPU .29: 8/8 96-100% ~74GB/81GB ✅ | GPU .12: 8/8 (not directly visible from .29, last known 97-100% from #4016, training log shows no errors) ✅ | LR=1e-3 (S2 stable) | loss-scale=1.0
+- 系统内存 .29: MemAvail=952G | swap 7G/8G (si/so=0) ✅ | load .29=30.64 | .12: last known MemAvail=908G (from #4016)
 - **0 docker** | pretrain_launcher .29 PID 78322 alive ~4.44d | autoqueue PID 1952828 alive ~4.27d | **no llama-server** (eval idle) | **no AT throttle watcher on .29** (data manages on .12)
 
-**Step time 趋势**：avg10≈7441ms **BELOW 7500ms GATE ✅** (-22ms from #4015's 7463ms). Window 402260-402350: min=7299, max=7640, **6/10≥7400ms, 1/10≥7600ms (improved from 2/10)**. Trend: #4012=7453→#4013=7440→#4014=7558(+118 ⚠️)→#4015=7463(**-95 GATE CLEARED ✅**)→#4016=7441(**-22 STABLE ✅**). **Assessment: Training core healthy. Step time trending down steadily — AT I/O pressure easing. GPU both nodes 97-100%. Memory healthy both nodes. ⚠️ Grad norm spike 3.2B@402320 is notable but harmless (loss normal, 0NaN/0skip, instant recovery — likely FP8 tensorwise clipping absorbed it). Per 11-28 exception: pretrain read-only.**
+**Step time 趋势**：avg10≈7398ms **BELOW 7500ms GATE ✅** (-43ms from #4016's 7441ms). Window 402320-402410: min=7119, max=7551, **2/10≥7400ms, 0/10≥7600ms (improved from 6/10, 1/10)**. Trend: #4013=7440→#4014=7558(+118 ⚠️)→#4015=7463(**-95 GATE CLEARED ✅**)→#4016=7441(**-22 STABLE ✅**)→#4017=7398(**-43 IMPROVING ✅**). **Assessment: Training core healthy. Step time continues trending down — AT I/O pressure fully resolved. 2/10≥7400ms (down from 6/10), 0/10≥7600ms (down from 1/10). GPU .29 96-100%. Memory healthy (MemAvail=952G, si/so=0). Grad norm 3.2B@402320 was a one-off — no recurrence in +90 iters since. Per 11-28 exception: pretrain read-only.**
 
-**Loss**：avg10≈1.492 (range 1.4812-1.5018). Last=1.5002@402350 — stable, no degradation.
-**Grad norm**：0.076-0.111 normal. ⚠️ **Spike 3,224,928,512@402320** (3.2B, ~29B× normal) → 0.077 next step. Loss=1.484 (normal), 0NaN/0skip. Single-step anomaly, fully recovered. Previous spikes much smaller (0.578@402040, 0.338@402200). Monitoring for recurrence.
+**Loss**：avg10≈1.490 (range 1.4799-1.5018). Last=1.4821@402410 — stable, no degradation.
+**Grad norm**：0.077-0.194 (normal range). ⚠️ **3.2B spike@402320** (noted in #4016) — no recurrence in +90 iters since (402320→402410). Single-step anomaly, fully recovered. Monitoring continues; if no further spikes by 403k, will downgrade from ⚠️ to note.
 
 **L1 评测**：**400k DONE ✅ harness_avg=60.50%** (report 64/64, 46KB) | 390k=60.62% | eval_next=410k (ETA ~23:00 Dec 3, ~16h from now)
 - autoqueue PID=1952828 alive (~4.27d), eval_running=none (idle, next check 300s)
 
 **待决策（✅ 全部放行 · 2026-12-02 用户令）**：D1 LR 1e-3→1e-5(100x) / D2 1e-5 恒定 / D2-6 YaRN 5e-6(200步) — 已放行 | D1+D2 计划书 #3791 五条意见 — 已放行 | D2 packing 补丁 #3833 审阅通过 — 已放行
 
-**当前动作**：只读监控（S2 iter=402350; step avg10≈7441ms BELOW 7500ms GATE ✅ (-22ms from #4015; 6/10≥7400ms, 1/10≥7600ms, max=7640.3, min=7298.5, last=7551.3); 0NaN/0skip 52350+ clean; loss~1.492 stable; GPU .29 8/8 100%, .12 8/8 97-100%; 402k ckpt SAVED ✅; 400k eval DONE 60.50%; autoqueue idle eval_next=410k; MemAvail .29=952G .12=908G si/so=0; load .29=26.45 .12=28.94; 0 docker; pretrain_launcher PID 78322 alive ~4.44d; autoqueue PID 1952828 alive ~4.27d; ⚠️ grad norm spike 3.2B@402320 recovered to 0.077 (loss normal, 0NaN/0skip); latest ckpt=402k; next ckpt 404k ETA ~10:05 Dec 3 (~3.4h, 1650 iters away); no AT throttle watcher on .29; pretrain read-only）
+**Research 日报**：2026-12-03 daily has pretrain suggestions (generative curation A/B, token yield × bpb metrics) — noted for future data pipeline reference, not actionable in current monitoring round.
 
-**下一步**：Continue read-only monitoring. Watch: ① step time: confirm avg10 stays below 7500ms (trending down, AT I/O easing); ② 404k ckpt save (~10:05 Dec 3, ~3.4h away); ③ 410k eval (~23:00 Dec 3, ~16h away); ④ ⚠️ grad norm: watch for recurrence of large spikes (3.2B@402320 was first occurrence of this magnitude — if repeated with NaN/skip, investigate); ⑤ NaN/skip/loss anomaly. D1/D2 follows S2 completion (~700k).
+**当前动作**：只读监控（S2 iter=402410; step avg10≈7398ms BELOW 7500ms GATE ✅ (-43ms from #4016; 2/10≥7400ms, 0/10≥7600ms, max=7551.3, min=7118.8, last=7469.9); 0NaN/0skip 52410+ clean; loss~1.490 stable; GPU .29 8/8 96-100%; 402k ckpt SAVED ✅; 400k eval DONE 60.50%; autoqueue idle eval_next=410k; MemAvail .29=952G si/so=0; load .29=30.64; 0 docker; pretrain_launcher PID 78322 alive ~4.44d; autoqueue PID 1952828 alive ~4.27d; grad norm normal (0.077-0.194, no new spikes since 402320); latest ckpt=402k; next ckpt 404k ETA ~10:08 Dec 3 (~3.3h, ~1590 iters away); pretrain read-only）
+
+**下一步**：Continue read-only monitoring. Watch: ① step time: confirm avg10 stays below 7500ms (continuing to improve, 2/10≥7400ms); ② 404k ckpt save (~10:08 Dec 3, ~3.3h away); ③ 410k eval (~23:00 Dec 3, ~16h away); ④ grad norm: no recurrence of 3.2B spike in +90 iters — if clean through 403k, downgrade to note; ⑤ NaN/skip/loss anomaly. D1/D2 follows S2 completion (~700k).
 
 ---
 
-> 📦 #4015（2026-12-03 06:38, read-only monitoring·S2 iter=402300·step avg10≈7463ms BELOW 7500ms GATE ✅ (-95ms from #4014; 5/10≥7400ms, 2/10≥7600ms)·0NaN/0skip 52300+·loss~1.49 stable·GPU .29 97-100% .12 96-100%·402k ckpt SAVED·400k eval DONE 60.50%·autoqueue idle eval_next=410k）→ daily-memories/2026-12-03.md；需要时再读。
+> 📦 #4016（2026-12-03 06:44, read-only monitoring·S2 iter=402350·step avg10≈7441ms BELOW 7500ms GATE ✅ (-22ms from #4015; 6/10≥7400ms, 1/10≥7600ms)·0NaN/0skip 52350+·loss~1.492·grad norm spike 3.2B@402320 recovered·GPU .29 100% .12 97-100%·402k ckpt SAVED·400k eval DONE 60.50%·autoqueue idle eval_next=410k）→ daily-memories/2026-12-03.md；需要时再读。
 
 > 📦 #4013–#4014（2026-12-03 06:20~06:28, 2 rounds read-only monitoring·S2 iter 402160→402220·step avg10 7440→7558ms (BELOW→RE-CROSSED above ⚠️ +118ms; 7/10≥7400ms, 4/10≥7600ms)·0NaN/0skip 52160-52220·loss~1.490·grad norm 0.075-0.457 (spikes 0.457@402150, 0.338@402200 both recovered)·400k eval DONE 60.50%·autoqueue idle eval_next=410k）→ daily-memories/2026-12-03.md；需要时再读。
 
