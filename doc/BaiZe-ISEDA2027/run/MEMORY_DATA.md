@@ -9,29 +9,29 @@ WAITING: 0
 > 2. ✅ **D1+D2 计划书审阅放行** — pretrain #3791 五条意见（数据过渡 2 步阶梯 / CP=2 smoke test / SFT:PT=70:30 / D2-6 方案 B fallback / 每级 100 步 warmup）均生效，按此执行。
 > 3. ✅ **D2 packing 补丁放行** — pretrain #3833 审阅通过，D2 启动前应用 `run/data/d2_packing.patch`（3 CLI flag，默认 False=向后兼容）。
 
-> 🔧 **心跳 · 2026-12-02 (R1391) — iter≈395k+/700k(56.5%) · GPU 8/8 @97-100% ✅ · **🟡 step avg10=7527ms@16:17 >7.4s gate (OCR I/O 竞争, trend declining ✅, <7700ms watcher gate ✅)** · **🟢 OCR RUNNING** (.bin=8.7GB@16:18, ETA~19:00) · **🟢 vmstat si/so=0** ✅ · D1 分词 6/8 done + OCR running · ✅ALL watchers alive · **🟢 S2 方案E 44,000+步0 OOM** · **🟢 .29 MemAvail=1010G** · .12 MemAvail=**961G** · si/so=0 · /nas_train 88% / /nas_user 67%
+> 🔧 **心跳 · 2026-12-02 (R1392) — iter≈395k+/700k(56.5%) · GPU 8/8 @96-100% ✅ · **🟡 step avg≈7.39s@16:30 ~7.4s gate (OCR I/O 竞争, <7700ms watcher gate ✅)** · **🟢 OCR RUNNING** (.bin=9.85GB@16:30, ETA~19:30-20:00) · **🟢 vmstat si/so=0** ✅ · D1 分词 6/8 done + OCR running · ✅ALL watchers alive · **🟢 S2 方案E 44,000+步0 OOM** · **🟢 .29 MemAvail=1009G** · .12 MemAvail=**960G** · si/so=0 · /nas_train 88% / /nas_user 67%
 >
-> **本轮巡检结果（SSH+local 实测 16:18 CST）**：
-> 1. **S2 训练**：latest ckpt=iter_**394000** (saved 13:22) · 0 OOM/0 NaN · **44,000+ steps since 350k restart** · GPU 8/8 @97-100% · lr=1.0e-3
+> **本轮巡检结果（SSH+local 实测 16:30 CST）**：
+> 1. **S2 训练**：latest ckpt=iter_**394000** (saved 13:22) · 0 OOM/0 NaN · **44,000+ steps since 350k restart** · GPU 8/8 @96-100% · lr=1.0e-3
 >    - **S2 OOM 方案E完全验证**：44,000+ 步 0 OOM ✅ · 390k eval DONE harness_avg=60.62% · eval_next=400k(ETA~02:10 Dec3)
->    - step avg10=**7527ms**@16:17 ⚠️ (>7.4s hard gate) · trend: 7590→7573→7566→7566→7527ms (**declining** ✅ since 16:09 peak) · still <7700ms watcher CONT gate ✅ (low_count=37)
->    - 预期 OCR 完成后 step time 回落至 ≤7.4s（OCR 前基线 ~7.0s）
+>    - step recent6=7.42/7.25/7.38/7.50/7.41/7.37s → avg **7.39s** ✅ (≤7.4s gate, OCR I/O 竞争下保持) · <7700ms watcher CONT gate ✅
+>    - 预期 OCR 完成后 step time 回落至 ~7.0s（OCR 前基线）
 > 2. **OMI 分词 ✅ COMPLETE**：21M docs / 8.16B tok / 24.9h · .bin=31GB .idx=402MB .done@14:53
-> 3. **OCR 分词 🟢 RUNNING**（.12, PID 253293, started 14:54, **83min elapsed**, RSS=1.5GB, state=R）：
->    - source=9.3GB parquet_clean (40 .snappy.parquet files)
->    - .bin=**8.7GB**@16:18 growing (8.14GB@16:08 → 8.7GB@16:18 = ~56MB/min recent, avg ~100MB/min)
->    - **ETA**: Using OMI ratio 2.82x → est total .bin ≈ 26GB · remaining ~17GB / ~100MB/min ≈ 170min → **ETA ~19:00-19:30**
-> 4. **内存**：.12 AnonPages=**875G** MemAvail=**961G** SwapFree=7.0G si/so=0 ✅ · .29 AnonPages=**870G** MemAvail=**1010G** SwapFree≈0(residual) si/so=0 ✅
-> 5. **D1 分词**：⏳ **6/8 done + OCR RUNNING** · done: MetaMathQA✅/AgentInstruct✅/Magicoder✅/NuminaMath-CoT✅/CodeContests✅/OpenMathInstruct-2✅ · running: OpenCodeReasoning(~33%, ETA~2-3h) · pending: AgentTrove(17GB,37 files,~6-7h, auto-start when OCR done) — d1_autostart_watcher gate 7700ms (step=7527ms<7700 ✅)
-> 6. **Watchers** ✅ ALL alive：s2_mem_monitor(.12, PID 2529386) / ocr_step_watcher(.12, PID 859879, gates 7700/7900, low_count=37) / d1_autostart_watcher(.12, PID 121377, gate 7700) · at_step_watcher.sh **ready** at /tmp/ (will start manually when AT launches)
+> 3. **OCR 分词 🟢 RUNNING**（.12, PID 253293, started 14:54, **97min elapsed**, RSS=1.5GB, state=R）：
+>    - source=9.32GB parquet_clean (40 .snappy.parquet files)
+>    - .bin=**9.85GB**@16:30 growing (8.7GB@16:18 → 9.85GB@16:30 = ~122MB/min recent, avg ~102MB/min)
+>    - **ETA**: Using OMI ratio 3.33x → est total .bin ≈ 31GB · remaining ~21GB / ~102MB/min ≈ 206min → **ETA ~19:55**
+> 4. **内存**：.12 AnonPages=**877G** MemAvail=**960G** SwapFree=7.0G si/so=0 ✅ · .29 AnonPages=**870G** MemAvail=**1009G** SwapFree≈0(residual) si/so=0 ✅
+> 5. **D1 分词**：⏳ **6/8 done + OCR RUNNING** · done: MetaMathQA✅(.bin=340MB)/AgentInstruct✅(8.4MB)/Magicoder✅(153MB)/NuminaMath-CoT✅(1.58GB)/CodeContests✅(55MB)/OpenMathInstruct-2✅(30.4GB) · running: OpenCodeReasoning(~32%, ETA~3.4h) · pending: AgentTrove(parquet_clean=17.3GB,74 files,~6-7h, auto-start when OCR done) — d1_autostart_watcher gate 7700ms (step≈7390ms<7700 ✅)
+> 6. **Watchers** ✅ ALL alive：s2_mem_monitor(.12, PID 2529386) / ocr_step_watcher(.12, PID 859879, gates 7700/7900) / d1_autostart_watcher(.12, PID 121377, gate 7700) · at_step_watcher.sh **ready** at /tmp/ (will start manually when AT launches)
 > 7. **D2**：✅ longdoc 5源138GB + synth retrieval 560MB on disk · ✅ packing patch 已放行 (user 2026-12-02)
 > 8. **磁盘**：/nas_train 88%(26T avail) / /nas_user 67%(38T avail) / /nas_env 84%(1.7T avail)
-> 9. **⚠️ AT step watcher TODO**：ocr_step_watcher 只监控 OCR PID，OCR 完成后退出。AgentTrove 启动后需手动 `setsid bash /tmp/at_step_watcher.sh <AT_PID> &`（脚本已就绪，gates 7700/7900ms）。AgentTrove(17GB,~6-7h) I/O 可能进一步推高 step time。
-> 10. **step time trend**：OCR I/O 竞争将 step avg10 从 ~7.0s 推至 7.59s 峰值，现已回落至 7.53s（declining ✅）。若持续 >7.7s，watcher 将 SIGSTOP 对应分词进程。
+> 9. **⚠️ AT step watcher TODO**：ocr_step_watcher 只监控 OCR PID，OCR 完成后退出。AgentTrove 启动后需手动 `setsid bash /tmp/at_step_watcher.sh <AT_PID> &`（脚本已就绪，gates 7700/7900ms）。AgentTrove(parquet_clean=17.3GB,~6-7h) I/O 可能进一步推高 step time。
+> 10. **step time trend**：OCR I/O 竞争下 step time 维持 7.37–7.50s 区间（avg 7.39s ✅）。若持续 >7.7s，watcher 将 SIGSTOP 对应分词进程。
 >
-> **本轮动作**：① git pull — Already up to date ② local .12 巡检：AnonPages=875G MemAvail=961G si/so=0 ✅ ③ OCR PID 253293 alive (83min, state=R), .bin=8.7GB@16:18 ④ ocr_step_watcher: avg10=7527ms ⚠️ (>7.4s, <7700ms gate ✅, low_count=37, **trend declining** ✅) ⑤ d1_autostart_watcher: step=7527ms<7700 gate ✅ ⑥ SSH .29: GPU 8/8 @97-100% ✅, AnonPages=870G Avail=1010G si/so=0 ✅ ⑦ ckpt=iter_0394000 ⑧ all watchers alive ⑨ at_step_watcher.sh ready at /tmp/ ⑩ research daily 12-02 checked — data 建议偏 vision/multimodal，与当前 D1 分词无直接关联，暂不纳入
+> **本轮动作**：① git pull — Already up to date ② local .12 巡检：AnonPages=877G MemAvail=960G si/so=0 ✅ ③ OCR PID 253293 alive (97min, state=R), .bin=9.85GB@16:30 ④ SSH .29: GPU 8/8 @96-100% ✅, AnonPages=870G Avail=1009G si/so=0 ✅ ⑤ ckpt=iter_0394000 · step recent6 avg=7.39s ✅ ⑥ AgentTrove parquet_clean=17.3GB(74 files) 确认与之前估算一致 ⑦ all watchers alive ⑧ at_step_watcher.sh ready at /tmp/ ⑨ research daily 12-02 checked — data 建议偏 vision/multimodal，与当前 D1 分词无直接关联，暂不纳入
 >
-> **下一步**：① OCR 继续分词（ETA~19:00-19:30）→ ocr_done_marker 创建 .done → d1_autostart_watcher 自动启动 AgentTrove ② AT 启动时手动 `setsid bash /tmp/at_step_watcher.sh <AT_PID> &`（gates 7700/7900ms）③ ⚠️ AgentTrove(17GB,~6-7h) I/O 竞争监控 — 若 step >7.7s 持续需考虑暂停 AT ④ D1 全 8 源分词完→pre-blend→blend TSV 定稿 ⑤ D2 packing patch 已放行 ⑥ eval_next=400k ETA~02:10 Dec3
+> **下一步**：① OCR 继续分词（ETA~19:55）→ .done 创建 → d1_autostart_watcher 自动启动 AgentTrove ② AT 启动时手动 `setsid bash /tmp/at_step_watcher.sh <AT_PID> &`（gates 7700/7900ms）③ ⚠️ AgentTrove(17.3GB,~6-7h) I/O 竞争监控 — 若 step >7.7s 持续需考虑暂停 AT ④ D1 全 8 源分词完→pre-blend→blend TSV 定稿 ⑤ D2 packing patch 已放行 ⑥ eval_next=400k ETA~02:10 Dec3
 
 > 📋 **2026-11-30 用户令 · data 负责 Decay D1+D2 计划书后续维护与实施**
 >
