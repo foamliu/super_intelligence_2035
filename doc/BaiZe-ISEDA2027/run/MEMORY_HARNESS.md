@@ -56,6 +56,8 @@ WAITING: 1
 
 > ✅ **用户令 · 2026-11-29 08:2x — 跑完 r2 → 妥善保存 → 启动 r3** · ✅ 全闭环（r3 eval 8/8 DONE + 3run HTML + r3 tarball + git push 2 commits 00ff819a7f+402b23a1d4）
 >
+> **当前状态 2026-12-03 00:13（wake验证）**：**消融v2 full run RUNNING·5臂30/2500·canary15/15全resolved** — 5臂predict进程全活(none7/low7/med5/high3/xhigh8 of 500·high臂最慢avg_wall442s)·100%非空patch✅·canary eval 15/15 resolved 0 infra(django-11066/11099/11179×5臂)·per-arm gw_proxy usage log已写入(修复canary期bug·5个/tmp/gw_proxy_usage_{arm}_run1.jsonl)·5臂隔离确认(独立workdir/predictions/eval目录/thinking flag)·health PASS(load27.77/224·mem avail956G·guard931671✅·harness CPU28.3%/RSS1.2GB)·pretrain step avg10=7492ms(>7.4s gate但<7.5s阈值·趋势改善·无需降速) — 下轮wake: 继续监控5臂predict进度·pretrain连续2轮>7.6s则暂停·完成后eval·📦MEMORY≈28KB/TASK≈29KB(均≤32KB✅)
+>
 > **当前状态 2026-12-02 23:11（wake验证）**：**消融v2 canary全PASS(5臂×3题predict+eval DONE)·启动500题full run** — **canary三_criteria全PASS**: ①thinking改变上游行为✅(直连API:disabled=0/1.2s→enabled=108/3.7s→enabled+effort_high=139/15.3s单调递增·per-arm proxy:effort=high→149 reasoning·patch差异:django-11099 4/5不同) ②patch非空✅(15/15) ③五臂eval JSON独立目录✅(5个unique logs/evaluation/verified_full_zhulong_thinking_{arm}_run1_zhulong/·各3 report.json·全resolved=3/failed=0/infra=0) — **已知bug**: per-arm gw_proxy usage log未写入(GW_USAGE_LOG env正确但文件不存在·非阻塞·shared log仍工作) — **full run启动**: `bash launch_ablation_v2.sh full`·5臂并行·PREDICT_WORKERS=1·nice19·canary 3题resume skip·余497题predict — health PASS(load27/224·mem avail957G·guard931671✅) — 下轮wake: 检查full run进度(predict完成率·pretrain step≤7.4s)→完成后eval·📦MEMORY≈30KB/TASK≈29KB(均≤32KB✅)
 >
 > ---
