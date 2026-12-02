@@ -2138,7 +2138,7 @@ q6c1s					case	EDA-Eval-DesignFlow-VsimSdfFailDiagnoseProduce-001	2026-11-28 19:
 1789522974581_i466b	wellesc	hfeg0plg17	243	waveform	case	EDA-Eval-DesignFlow-WvSxSessionGenProduce-001	2026-11-29 06:57	
 1795588246903_w1g29.messages.json	e03101	hfeg0plg96	135	schematic_netlist	case	EDA-Eval-DesignFlow-VlogIncludeRewriteProduce-001	2026-11-29 07:34	
 1787743463896_sjzm0					case	EDA-Eval-DesignFlow-PinEdgeClassifyProduce-001	2026-11-29 08:06	
-1795508433333_uz2b6.messages.json	wellesc	hfeg0plg17	359	schematic_netlist	case	EDA-Eval-DesignFlow-NetlistTailStripProduce-001	2026-11-29 08:58	
+1795508433333_uz2b6.messages.json	wellesc	hfeg0plg17	359	schematic_netlist	case	EDA-Eval-DesignFlow-NetlistTailStripProduce-001	2026-12-02 20:35	r2030: 2nd case EDA-Eval-DesignFlow-ConvPipelineAuditProduce-001 (subtask conv-pipeline-output-audit, sibling of NetlistTailStrip) added 2026-12-02
 1795166421741_1lqep	chuanqiz	hfeg0pnd001	32	schematic_netlist	parked		2026-11-29 09:26	r1701: Q&A/explanation session (explain preinst.pl, review skill files); not a produce task; 245 netlist tool-calls were reads to explain, not generation. Reject.
 1794987555129_579yv	adaml	hfhds201	162	schematic_netlist	parked		2026-11-29 09:31	r1701 false-positive: not a produce task (see deepread note); D-keyword counts from read/explain, not generation
 1795593122716_e6pwy	adaml	hfhds201	51	schematic_netlist	parked		2026-11-29 09:31	r1701 false-positive: not a produce task (see deepread note); D-keyword counts from read/explain, not generation
