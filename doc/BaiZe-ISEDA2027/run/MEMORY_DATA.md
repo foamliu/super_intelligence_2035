@@ -2,33 +2,32 @@
 
 WAITING: 0
 
-> 🔧 **心跳 · 2026-12-02 (R1369) — iter≈393,500/700k(56.2%) · ✅ latest ckpt=iter_392000(saved 09:13) · next ckpt=iter_394000(ETA~13:30) · GPU 8/8 @95-100% on .29 ✅ · 🟡 step avg10=**7.50s**@12:24（**plateaued 7.44-7.53s** — harness main batch DONE but **2 pytest still running** on .29, etime~525s each）· **🟢 vmstat si/so=0** both nodes ✅ · D1 分词 5/8 done + OMI SIGSTOP'd ~22.4h · **OMI 29% done (12.2M/42.1M docs, .bin=18GB frozen since Dec1 22:20)** · ✅ALL 6 watchers alive · ✅S2 OOM 方案E完全验证(43,400+步0 OOM) · ✅D2 longdoc 5源138GB + synth retrieval 560MB on disk · **🟢 .29 MemAvail=1,005G** · MemAvail .12=**959G** · SwapFree .29=**0**(residual) / .12=7.1G · /nas_train 88% / /nas_user 67% / /nas_env 84% · ✅DECAY_D1D2_PLAN.md 35.5KB
+> 🔧 **心跳 · 2026-12-02 (R1370) — iter≈393,640/700k(56.2%) · ✅ latest ckpt=iter_392000(saved 09:13) · next ckpt=iter_394000(ETA~13:30) · GPU 8/8 @100% on .29 ✅ · 🟡 step avg10=**7.54s**@12:38（harness SWE-bench 2 docker+2pytest STILL running etime~22min, timeout 1800s→~8min left · **non-spike baseline=7300ms < CONT_GATE=7370ms** → OMI should auto-resume once harness finishes）· **🟢 vmstat si/so=0** both nodes ✅ · D1 分词 5/8 done + OMI SIGSTOP'd ~22.7h · **OMI 29% done (12.2M/42.1M docs, .bin=18GB frozen since Dec1 22:20)** · ✅ALL 6 watchers alive · ✅S2 OOM 方案E完全验证(43,600+步0 OOM) · ✅D2 longdoc 5源138GB + synth retrieval 560MB on disk · **🟢 .29 MemAvail=1,005G** · MemAvail .12=**957G** · SwapFree .29=**0**(residual) / .12=7.1G · /nas_train 88% / /nas_user 67% / /nas_env 84% · ✅DECAY_D1D2_PLAN.md 35.5KB
 >
-> **本轮巡检结果（SSH 实测 12:25 CST）**：
-> 1. **S2 训练**：iter≈**393,500** / 700k (56.2%) · latest ckpt=**iter_392000**(saved 09:13, save-interval=2000) · next=iter_394000(ETA~13:30) · 0 OOM / 0 NaN / 0 skip · **43,500+ steps since 350k restart**（loss stable ~1.49-1.53）
->    - GPU 8/8 on .29 @95-100% · lr=1.0e-3 (stable WSD phase) · GPU VRAM ~74GB/card
->    - **S2 OOM plan 方案E完全验证**：nw=2+no_mmap 持续运行 43,500+ 步 0 OOM ✅ · v8最终更新已写入S2_OOM_MEMORY_PLAN.md
+> **本轮巡检结果（SSH 实测 12:38 CST）**：
+> 1. **S2 训练**：iter=**393,640** / 700k (56.2%) · latest ckpt=**iter_392000**(saved 09:13, save-interval=2000) · next=iter_394000(ETA~13:30) · 0 OOM / 0 NaN / 0 skip · **43,640+ steps since 350k restart**（loss stable ~1.49-1.53）
+>    - GPU 8/8 on .29 @100% · lr=1.0e-3 (stable WSD phase) · GPU VRAM ~74GB/card
+>    - **S2 OOM plan 方案E完全验证**：nw=2+no_mmap 持续运行 43,640+ 步 0 OOM ✅ · v8最终更新已写入S2_OOM_MEMORY_PLAN.md
 >    - **390k L1 eval COMPLETED**：harness_avg=60.62% ✅ · eval_next=400k(ETA~01:50 Dec3)
->    - pretrain #3933 报告：step avg10=7527.6ms, non-spike baseline=7478.4ms — **both ABOVE 7.4s GATE** ⚠️
-> 2. **step time（omi_step_watcher, 12:24 latest）**：
->    - **🟡 avg10=7495ms=7.50s**（**plateaued** — oscillating 7.44-7.53s over last hour）
->    - Recent trend: 7436→7449→7495ms (12:20→12:22→12:24) — briefly dipped to 7.44s, then back up
->    - **95ms above STOP_GATE=7400ms** and **125ms above CONT_GATE=7370ms** → OMI remains SIGSTOP'd
+> 2. **step time（omi_step_watcher, 12:36 latest）**：
+>    - **🟡 avg10=7552ms=7.55s**（**harness SWE-bench active** — 2 docker containers + 2 pytest, etime~22min, timeout 1800s）
+>    - Last 10 steps: 7376,7315,7851,7262,7287,7360,7996,7958,7770,7206ms → 4 spike steps (7851-7996ms) + 6 non-spike (7206-7376ms)
+>    - **Non-spike baseline = 7300ms** (avg of 6 non-spike steps) — **BELOW CONT_GATE=7370ms** ✅
 >    - **🟢 vmstat si/so=0**：zero swap I/O ✅ · both nodes
->    - ⚠️ **关键发现**：harness 主批次已完成（claude-code 进程消失），但仍有 **2 个 pytest 进程在 .29 运行**（PID 4055636/4055646, etime~525s=8.75min, pytest tests/test_domain_cpp.py + test_build_linkcheck.py）。pretrain 报告 non-spike baseline=7478.4ms — **即使排除 harness 尖峰，baseline 已高于 7.4s gate +78ms**
->    - **分析**：2 个 pytest 消耗 .29 CPU（各 99.9%），可能导致 step 微升。pytest timeout 通常 1800s → **ETA ~20-25 min 完成**。完成后 step 可能再降 50-100ms，但能否跌破 CONT_GATE=7370ms 不确定 — pretrain non-spike baseline 7478ms 距离 7370ms 仍有 108ms gap
-> 3. **内存（live /proc/meminfo 12:25）**：
->    - **.12**：AnonPages=**876GB**(stable) · MemAvail=**959GB** · Cached=**645GB** · SwapFree=7.1GB/8GB · si/so=**0** ✅
->    - **.29**：MemAvail=**1,005GB** · Cached=**410GB** · SwapFree=**0**(crash residual) · si/so=**0** ✅
+>    - **harness SWE-bench 状态**：2 docker containers (sphinx-doc__sphinx-7590, sphinx-doc__sphinx-7985) Up 22min + 2 pytest (test_domain_cpp.py, test_build_linkcheck.py) etime~21min · timeout=1800s → **ETA ~8 min completion**
+>    - **预测**：harness 完成后，spike steps 消失，avg10 应在 ~2 min 内降至 ~7300ms < CONT_GATE=7370ms → OMI watcher 在 2 次连续读数（~4 min）后自动 SIGCONT → OMI 恢复分词
+> 3. **内存（live /proc/meminfo 12:38）**：
+>    - **.12**：AnonPages=**877GB**(stable) · MemAvail=**957GB** · Cached=**645GB** · SwapFree=7.1GB/8GB · si/so=**0** ✅
+>    - **.29**：MemAvail=**1,005GB** · AnonPages=**870GB** · SwapFree=**0**(crash residual) · si/so=**0** ✅
 >    - **🟢 结论**：both nodes healthy, headroom >950GB each. Training stable.
 > 4. **D1 污染扫描**：✅ **8/8 源全量扫描+过滤完成**（2026-12-01 09:35）— 结果不变
-> 5. **D1 分词**：⏳ **5/8 done + OMI SIGSTOP'd ~22.4h**（since Dec1 22:20）· **OMI 29% done（12.2M/42.1M docs, 4.43B tok）**
+> 5. **D1 分词**：⏳ **5/8 done + OMI SIGSTOP'd ~22.7h**（since Dec1 22:20）· **OMI 29% done（12.2M/42.1M docs, 4.43B tok）**
 >    - 完成源(5/8)：AgentInstruct(8.8MB)✅ · CodeContests(57.8MB)✅ · Magicoder(160.3MB)✅ · MetaMathQA(355.9MB)✅ · NuminaMath-CoT(1.66GB)✅
->    - 进行中(1/8)：OpenMathInstruct-2 ⏸️ **SIGSTOP'd**(PID 3571014 state=T, etime≈22.4h) · .bin=18GB(19085720388B) frozen since Dec1 22:20 · **12.2M/42.1M docs = 29% done** · **est ~6h remaining once resumed**
+>    - 进行中(1/8)：OpenMathInstruct-2 ⏸️ **SIGSTOP'd**(PID 3571014 state=T, etime≈22.7h) · .bin=18GB(19085720388B) frozen since Dec1 22:20 · no .idx yet (生成于分词完成时) · **12.2M/42.1M docs = 29% done** · **est ~6h remaining once resumed**
 >    - 未开始(2/8)：OpenCodeReasoning(80 parquet/27GB ready) · AgentTrove(74 parquet/52GB ready)
->    - **OMI step watcher**(PID 1543228 ✅, etime~2.1h)：CONT=7370ms/STOP=7400ms · 12:24 avg10=7495ms > CONT_GATE → 仍 SIGSTOP ✅
->    - **D1 autostart watcher**(PID 1357868 ✅, etime~13.1h)：STEP_GATE=7400ms · step=7495ms > GATE → OCR/AT correctly blocked ✅
->    - **done_marker watchers**：PID 3128485/3128488/3128493 ✅ alive（~8.7h each）
+>    - **OMI step watcher**(PID 1543228 ✅, etime~2.3h)：CONT=7370ms/STOP=7400ms · 12:36 avg10=7552ms > CONT_GATE → 仍 SIGSTOP ✅
+>    - **D1 autostart watcher**(PID 1357868 ✅, etime~13.2h)：STEP_GATE=7400ms · step=7552ms > GATE → OCR/AT correctly blocked ✅
+>    - **done_marker watchers**：PID 3128485/3128488/3128493 ✅ alive（~8.9h each）
 > 6. **D1 blend TSV**：✅ **模板已创建** `code/baize-llm/configs/blend_d1_template.tsv`（22 源 · prop=1.0000 · SFT:PT=70:30）· 待 8 源分词完→pre-blend→gen_blend --verify 定稿
 > 7. **Watchers 存活** ✅ ALL alive：s2_mem(.12,~3.7d PID 2529386) / omi_step(.12,~2.1h PID 1543228) / d1_autostart(.12,~13.1h PID 1357868) / done_markers(.12,~8.7h×3)
 > 8. **✅ D2 longdoc ALL 5 SOURCES on disk**（138GB）：prolong(64G) · wholebooks(43G) · mixcontext(20G) · nextlong(11G) · longalign(317M)
@@ -37,9 +36,9 @@ WAITING: 0
 > 11. **D2 packing 补丁**：`data/d2_packing.patch` 就绪，**待 user 拍板**
 > 12. **磁盘**：/nas_train 88%(26T avail) / /nas_user 67%(38T avail) / /nas_env 84%(1.7T avail) / /nas_inference 38%(29T avail)
 >
-> **本轮动作**：① SSH 实测 .12/.29 全量巡检 ② **harness 主批次已完成**，但发现 2 个 pytest 进程仍在 .29 运行（etime~525s）— 之前报告的 "harness SWE-bench STILL active" 中大部分已完成 ③ step time plateaued at 7.44-7.53s — pretrain non-spike baseline=7478ms **已高于 7.4s gate**，**step drift 确认** ④ 确认 OMI 仍 SIGSTOP'd (22.4h), .bin frozen ⑤ 确认 5/8 完成源 .bin 文件大小 ⑥ 所有 6 watchers alive ⑦ git pull — 无新 data 指令 ⑧ 磁盘充足
+> **本轮动作**：① SSH 实测 .12/.29 全量巡检 ② **harness SWE-bench 2 docker+2pytest 仍在 .29 运行**（etime~22min, timeout 1800s→~8min remaining）③ **修正上轮判断**：上轮报告"non-spike baseline=7478ms 已高于 7.4s gate, step drift 确认" — **本轮实测推翻此判断**：non-spike baseline=7300ms（6 个非尖峰步骤均值），**低于 CONT_GATE=7370ms**。上轮"7478ms"是 pretrain 在更多 harness 进程活跃时的计算，不代表真实 baseline ④ 确认 OMI 仍 SIGSTOP'd (22.7h), .bin=18GB frozen, 无 .idx 文件 ⑤ 确认 D1 blend TSV 模板就绪 ⑥ 所有 6 watchers alive ⑦ git pull — 无新 data 指令 ⑧ 内存/磁盘均充足
 >
-> **下一步**：① **等 2 个 pytest 完成**（ETA ~20-25 min, timeout 1800s）→ 观察 step 是否进一步回落 ② ⚠️ **🔴 step drift 确认**：pretrain non-spike baseline=7478ms > 7.4s gate +78ms — **即使 pytest 完成后，step 可能仍 >CONT_GATE=7370ms**，OMI 无法自动 SIGCONT → **需 user 拍板是否上调 CONT_GATE 至 ~7500ms 以允许 OMI 恢复**（否则 D1 分词无限期暂停，D1 计划书时间线风险） ③ 若 step 跌破 7370ms → OMI 自动 SIGCONT → ~6h 完成 ④ OMI 完成后 autostart watcher 自动启动 OCR→AT ⑤ D1 全 8 源分词完→pre-blend→blend TSV 定稿 ⑥ D2 packing 补丁待 user 拍板 ⑦ DECAY_D1D2_PLAN.md 35.5KB
+> **下一步**：① **等 harness SWE-bench 完成**（ETA ~8 min, timeout 1800s）→ spike steps 消失 → avg10 降至 ~7300ms < CONT_GATE=7370ms ② OMI watcher 2 次连续读数 <7370ms → 自动 SIGCONT → OMI 恢复分词 → **~6h 完成 OMI**（12.2M→42.1M docs） ③ OMI 完成后 autostart watcher 自动启动 OCR→AT ④ D1 全 8 源分词完→pre-blend→blend TSV 定稿 ⑤ D2 packing 补丁待 user 拍板 ⑥ DECAY_D1D2_PLAN.md 35.5KB（接近 40KB 红线，下次归档）
 
 > 📋 **2026-11-30 用户令 · data 负责 Decay D1+D2 计划书后续维护与实施**
 >
@@ -244,9 +243,9 @@ WAITING: 0
 ```
 PHASE:        D1+D2 数据准备实施
 已完成:       S2 blend切换✅ / S2 OOM方案E✅(42,960+步0 OOM, v8最终验证) / 计划书自审✅ / 黑名单基础+扩展重建✅ / D1源下载8/8✅ / 通用转换器✅ / 8源转换✅ / D1污染检查8/8✅ / D1 token估算✅ / SFT分词脚本定位✅ / DECAY_D1D2_PLAN.md更新✅ / D1分词脚本✅ / D2长文档源下载10/10(268GB)✅ / D2合成检索脚本✅ / D2长文档格式调研✅ / D2长文档转换器✅ / D2 packing补丁就绪✅ / D2全5源转换器就绪✅ / D1全8源parquet验证✅ / pretrain D1+D2 review回复✅ / D2合成检索数据生成✅(5 task types×5 sizes=28 parquets) / D2长文档转换ALL 5源DONE✅ / D1 blend TSV模板创建+AgentInstruct评估✅ / LR schedule修正已采纳✅ / D2全5源manifests验证✅ / D2 multihop+nolima生成器实现+数据生成✅
-当前动作:     S2 iter≈393,400(56.2%) · ✅ckpt=iter_392000(saved 09:13) · 🟡step avg10=7472ms@12:06(PLATEAUED 7.45-7.48s oscillating; harness SWE-bench still active on .29 PID 1768308 ~22min, 7 instances max_workers=4 timeout=1800s) · OMI SIGSTOP'd(29%, PID 3571014 state=T, etime~22.1h, .bin=18GB frozen) · D1分词5/8 done(合计~0.56B tok) · ✅ALL watchers alive(.12: omi_step PID1543228~1.9h / d1_autostart 12.8h PID1357868 / done_markers 8.4h×3 / s2_mem 3.7d PID2529386) · .12 AnonPages=876G MemAvail=957G Cached=646G · .29 AnonPages=870G MemAvail=1012G Cached=408G · si/so=0 ✅ · next ckpt=iter_394000(ETA~13:30) · OCR+AT waiting for OMI done+step<7400ms
-下一步:       ①等harness SWE-bench batch完成(~30min worst case)→step回落至pre-harness~7.0s→<CONT_GATE=7370→OMI自动CONT→~6h完成 ②⚠️若harness完成后step仍>7.4s排除I/O竞争→需user拍板CONT_GATE上调 ③OMI完成后autostart OCR→AT ④D1全8源分词完→pre-blend→blend TSV→gen_blend --verify ⑤D2 packing补丁待user拍板 ⑥不启动新重I/O任务
-阻塞:         无（step 7.47s>7.4s gate因harness SWE-bench I/O竞争; 训练本身0OOM/0NaN/GPU 100%/si/so=0稳定; .12 MemAvail=957G/.29 MemAvail=1012G充足; harness batch完成后step预计回落至~7.0s触发OMI SIGCONT；⚠️若harness完成后step仍>7.4s则为稳态漂移需user拍板）
+当前动作:     S2 iter=393,640(56.2%) · ✅ckpt=iter_392000(saved 09:13) · 🟡step avg10=7552ms@12:36(harness SWE-bench 2docker+2pytest etime~22min timeout 1800s→~8min left; **non-spike baseline=7300ms<CONT_GATE=7370ms**→OMI should auto-resume after harness finishes) · OMI SIGSTOP'd(29%, PID 3571014 state=T, etime~22.7h, .bin=18GB frozen, no .idx yet) · D1分词5/8 done · ✅ALL 6 watchers alive · .12 AnonPages=877G MemAvail=957G Cached=645G · .29 AnonPages=870G MemAvail=1005G · si/so=0 ✅ · next ckpt=iter_394000(ETA~13:30) · OCR+AT waiting for OMI done+step<7400ms
+下一步:       ①等harness SWE-bench完成(~8min)→spike消失→avg10降至~7300ms<CONT_GATE→OMI自动SIGCONT→~6h完成OMI ②OMI完成后autostart watcher自动启动OCR→AT ③D1全8源分词完→pre-blend→blend TSV→gen_blend --verify ④D2 packing补丁待user拍板 ⑤DECAY_D1D2_PLAN.md接近40KB红线下次归档
+阻塞:         无（step avg10=7.55s因harness SWE-bench I/O竞争; non-spike baseline=7300ms<CONT_GATE→harness完成后OMI应自动恢复; 训练0OOM/0NaN/GPU100%/si/so=0稳定; .12 MemAvail=957G/.29 MemAvail=1005G充足）
 ERROR_COUNT:  0
 ```
 
