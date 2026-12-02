@@ -1564,3 +1564,6 @@ messages_jekw4.json	legendd	hfeg0plg78	394	layout_aether	parked		2026-11-30 09:4
 1795521473106_cymp2					parked		2026-12-02 22:16	thin: list-libs Q&A, agent looped on API retrieval never executed (SIGKILL), <8 assertions feasible
 1795504384593_ek7ap					parked		2026-12-02 22:16	thin: what-cellview-open/list-libs Q&A, empty results, no deliverable
 1795403960176_6v2bz					parked		2026-12-02 22:16	thin: cross-probe doc-search Q&A, no runnable deliverable
+1795520783905_9cr7e	cuij	hfhds201	18	physical_verify	case	EDA-Eval-DesignFlow-DrcOomDiag-001	2026-12-02 22:36	
+1783409462496_7vwzt	e0014566	hfhds201	34	physical_verify	parked		2026-12-02 22:27	infra-fail: run SKILL script, all sandboxes/virtuoso unavailable, no deliverable
+1794987725690_1jlox	adaml	hfhds201	33	physical_verify	parked		2026-12-02 22:27	off-domain: screenshot skill authoring, env-tooling not physical_layout, hand to A eda_other
