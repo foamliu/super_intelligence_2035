@@ -1,21 +1,21 @@
 WAITING: 0
 
-## 进度快照（#3955 · 2026-12-02 18:17）
+## 进度快照（#3956 · 2026-12-02 18:28）
 
-**S2 训练健康**：⚠️ WATCH — iter=396350 advancing (+100 from #3954), 0NaN/0skip (46350+ clean), loss stable ~1.481-1.498, GPU .29 8/8 96-100% / .12 8/8 62-100% (GPU1 62% momentary dip); **step avg11=7486.6ms ABOVE GATE ⚠️ (-7.1ms from #3954, slightly improving)**; **2/11 spikes >7600ms** (7702.5@396320, 7725.0@396330, 0 HIGH >8s); **non-spike baseline 7436.1ms ABOVE GATE ⚠️ (-1.3ms from #3954, essentially flat)**; grad norm 0.074-0.174 (0.174@396330 one-off recovered); 396k ckpt saved ✅; 0 docker containers; loads decreasing on both nodes; pretrain read-only per 11-28 exception
-- iter=396350/700000 (56.6%) | next ckpt=iter_0398000 (ETA ~21:40 Dec 2) | **390k L1 eval DONE ✅ harness_avg=60.62%** (report 63/63) | eval_next=400k (ETA ~02:00 Dec 3)
-- step avg11=7486.6ms **ABOVE GATE ⚠️** (+86.6ms; -7.1ms from #3954; window 396250-396350: 7479.5/7341.3/7397.2/7568.4/7475.7/7363.9/7431.1/7702.5/7725.0/7586.7/7281.3ms; **2/11 spikes >7600ms** (7702.5@396320, 7725.0@396330), **0 HIGH >8s**) | non-spike baseline=7436.1ms **ABOVE GATE ⚠️** (+36.1ms, -1.3ms from #3954's 7437.4ms, essentially flat) | loss avg ~1.488 (range 1.4808-1.4983; last=1.4858@396350) | 0NaN/0skip ✅ (46350+ clean) | grad norm 0.074-0.174 (0.174@396330 one-off recovered to 0.095@396340; previous 0.471@396080 aged out)
-- GPU .29: 8/8 96-100% util ~74GB/81GB ✅ | GPU .12: 8/8 62-100% util ~74GB/81GB (GPU1 62% momentary dip) ✅ | LR=1e-3 (S2 stable) | loss-scale=1.0
-- 系统内存 .29: 880G used/961G avail (2015G total) | swap 7G/7G (full but si/so=0) ✅ | load 24.69/26.29/26.64 | vmstat id=87% si/so=0 wa=0
-- 系统内存 .12: 914G used/912G avail | load 29.65/28.97/29.04 | swap 1G/7G (6G free) | vmstat id=89% si/so=0 wa=0
-- **0 docker containers on .29**
+**S2 训练健康**：⚠️ WATCH (improving) — iter=396450 advancing (+100 from #3955), 0NaN/0skip (46450+ clean), loss stable ~1.477-1.494, GPU .29 8/8 96-100% / .12 8/8 96-100% (all full util); **step avg11=7450.6ms ABOVE GATE ⚠️ (-36.0ms from #3955, improving)**; **2/11 spikes >7600ms** (7842.5@396370, 7842.7@396400, 0 HIGH >8s); **non-spike baseline 7363.5ms BELOW GATE ✅ (-72.6ms from #3955, crossed below gate for first time since #3950)**; grad norm 0.076-0.113 (all normal); 396k ckpt saved ✅; 0 docker containers; loads stable on both nodes; pretrain read-only per 11-28 exception
+- iter=396450/700000 (56.6%) | next ckpt=iter_0398000 (ETA ~21:40 Dec 2) | **390k L1 eval DONE ✅ harness_avg=60.62%** (report 63/63) | eval_next=400k (ETA ~02:00 Dec 3)
+- step avg11=7450.6ms **ABOVE GATE ⚠️** (+50.6ms; -36.0ms from #3955; window 396350-396450: 7281.3/7369.0/7842.5/7426.9/7594.2/7842.7/7268.4/7383.1/7394.8/7284.9/7269.1ms; **2/11 spikes >7600ms** (7842.5@396370, 7842.7@396400), **0 HIGH >8s**) | non-spike baseline=7363.5ms **BELOW GATE ✅** (-36.5ms, -72.6ms from #3955's 7436.1ms, crossed below gate for first time since #3950) | loss avg ~1.481 (range 1.4772-1.4939; last=1.4791@396450) | 0NaN/0skip ✅ (46450+ clean) | grad norm 0.076-0.113 (all normal; previous 0.174@396330 and 2.086@395920 aged out)
+- GPU .29: 8/8 96-100% util ~74GB/81GB ✅ | GPU .12: 8/8 96-100% util ~74GB/81GB ✅ | LR=1e-3 (S2 stable) | loss-scale=1.0
+- 系统内存 .29: 881G used/960G avail (2015G total) | swap 7G/7G (full but si/so=0) ✅ | load 28.51/27.43/26.94 | vmstat id=91% si/so=0 wa=0
+- 系统内存 .12: 917G used/909G avail | load 29.51/29.60/29.39 | swap 1G/7G (6G free) | vmstat id=87% si/so=0 wa=0
+- **0 docker containers on both nodes**
 
-**Step time 趋势**：avg11=7486.6ms **ABOVE GATE ⚠️** (-7.1ms from #3954's 7493.7ms) — slight improvement; non-spike baseline essentially flat (-1.3ms from 7437.4ms). Trend: #3949 7557.6ms (above ⚠️) → #3950 7391.7ms (below ✅) → #3951 7520.9ms (above ⚠️) → #3952 7497.6ms (above ⚠️) → #3953 7441.7ms (above ⚠️) → #3954 7493.7ms (above ⚠️) → #3955 7486.6ms (above ⚠️, -7.1ms slight improvement) — avg11 above gate for 4 consecutive rounds (#3952-#3955). Non-spike baseline above gate for 4 consecutive rounds (7439.0/7419.8/7437.4/7436.1ms, margins 39/20/37/36ms = 0.5/0.3/0.5/0.5%). Spikes 2/11 (0 HIGH). Loads decreasing on both nodes (.29 28.31→24.69, .12 35.21→29.65). **Assessment: ⚠️ WATCH** — step time still above gate 4th consecutive round but showing slight improvement in avg11; non-spike baseline flat at ~7436ms (margin 0.5%); no systemic deterioration; 0 NaN/skip; loss/grad stable; 0 docker; GPU .29+.12 8/8 62-100%; NOT systemic slowdown but warrants continued monitoring; pretrain read-only per 11-28 exception.
+**Step time 趋势**：avg11=7450.6ms **ABOVE GATE ⚠️** (-36.0ms from #3955's 7486.6ms) — clear improvement; **non-spike baseline BELOW GATE ✅** (-72.6ms from 7436.1ms, crossed below for first time since #3950). Trend: #3949 7557.6ms (above ⚠️) → #3950 7391.7ms (below ✅) → #3951 7520.9ms (above ⚠️) → #3952 7497.6ms (above ⚠️) → #3953 7441.7ms (above ⚠️) → #3954 7493.7ms (above ⚠️) → #3955 7486.6ms (above ⚠️) → #3956 7450.6ms (above ⚠️, -36.0ms clear improvement) — avg11 above gate for 5 consecutive rounds (#3952-#3956) but trending down. Non-spike baseline: 7439.0/7419.8/7437.4/7436.1/7363.5ms — **crossed below gate ✅ at #3956** (margin -36.5ms = -0.5%). Spikes 2/11 (0 HIGH). Loads stable (.29 28.51, .12 29.51). **Assessment: ⚠️ WATCH (improving)** — avg11 still above gate 5th round but dropped 36ms; non-spike baseline now BELOW gate ✅ (crossed at #3956); 2 spikes pulling avg11 up; no systemic deterioration; 0 NaN/skip; loss/grad stable; 0 docker; GPU .29+.12 8/8 96-100%; NOT systemic slowdown; trend improving; pretrain read-only per 11-28 exception.
 
-**Grad norm 观察**：Range 0.074-0.174 in this window (396250-396350). One-off spike 0.174@396330 recovered to 0.095@396340. Previous 0.471@396080 aged out of window. **Assessment: normal, no training degradation**.
+**Grad norm 观察**：Range 0.076-0.113 in this window (396350-396450), all normal. Previous spikes 0.174@396330 and 2.086@395920 aged out of window. **Assessment: normal, no training degradation**.
 
 **L1 评测**：390k DONE ✅ harness_avg=**60.62%** (report 63/63 ckpts up to 390k, 46KB)
-- autoqueue PID=1952828 alive (~3.5d uptime), **eval_running=none** (idle polling 300s)
+- autoqueue PID=1952828 alive (~3.76d uptime), **eval_running=none** (idle polling 300s)
 - **eval_next=400k** (next 10k boundary; ETA ~02:00 Dec 3)
 
 **待决策（✅ 全部放行 · 2026-12-02 用户令）**：
@@ -25,10 +25,12 @@ WAITING: 0
 
 **Research 日报 12-02**：mtime 09:21 (unchanged since #3922), pretrain 建议同前，均 post-train/serve 范畴，非 S2 预训练可执行项，记录备查。
 
-**当前动作**：只读监控（S2 训练 iter=396350; step avg11=7486.6ms ABOVE GATE ⚠️ -7.1ms from #3954 slight improvement (2/11 spikes >7600ms, 0 HIGH; non-spike baseline 7436.1ms ABOVE GATE ⚠️ -1.3ms from #3954 essentially flat); 0NaN/0skip 46350+ clean; loss~1.488; GPU .29 8/8 96-100% .12 8/8 62-100% (GPU1 dip); 396k ckpt saved ✅; 0 docker; load .29 24.69 .12 29.65 (both decreasing); CPU id=87-89%; si/so=0; grad norm 0.074-0.174 (0.174@396330 one-off recovered); 390k eval DONE 60.62%; autoqueue idle; next ckpt 398k ~21:40; next eval 400k ~02:00 Dec 3; 三项待决策全部放行; ⚠️ WATCH — step time above gate 4 consecutive rounds but slight improvement, non-spike baseline flat at 0.5% margin, not systemic — pretrain read-only）
+**当前动作**：只读监控（S2 训练 iter=396450; step avg11=7450.6ms ABOVE GATE ⚠️ -36.0ms from #3955 improving (2/11 spikes >7600ms, 0 HIGH; non-spike baseline 7363.5ms BELOW GATE ✅ -72.6ms from #3955 crossed below gate); 0NaN/0skip 46450+ clean; loss~1.481; GPU .29 8/8 96-100% .12 8/8 96-100%; 396k ckpt saved ✅; 0 docker; load .29 28.51 .12 29.51 (stable); CPU id=87-91%; si/so=0; grad norm 0.076-0.113 all normal; 390k eval DONE 60.62%; autoqueue idle; next ckpt 398k ~21:40; next eval 400k ~02:00 Dec 3; 三项待决策全部放行; ⚠️ WATCH (improving) — avg11 above gate 5 consecutive rounds but -36ms improving, non-spike baseline crossed below gate ✅, not systemic — pretrain read-only）
 
-**下一步**：continue read-only monitoring; avg11 above gate 4 consecutive rounds (#3952-#3955) but showing slight improvement (-7.1ms); non-spike baseline flat at ~7436ms (margin 0.5%); loads decreasing on both nodes; 398k ckpt ETA ~21:40; 400k eval ETA ~02:00 Dec 3; D1/D2 launch will follow S2 completion at 700k (三项放行确认)
+**下一步**：continue read-only monitoring; avg11 above gate 5 consecutive rounds (#3952-#3956) but trending down (-36.0ms from #3955); non-spike baseline now BELOW gate ✅ (crossed at #3956, -72.6ms improvement); loads stable on both nodes; 398k ckpt ETA ~21:40; 400k eval ETA ~02:00 Dec 3; D1/D2 launch will follow S2 completion at 700k (三项放行确认)
 ---
+
+> 📦 #3955（2026-12-02 18:17, 只读监控·S2 iter=396350·step avg11=7486.6ms ABOVE GATE ⚠️ -7.1ms from #3954 slight improvement (2/11 spikes >7600ms: 7702.5@396320/7725.0@396330 0 HIGH; non-spike baseline 7436.1ms ABOVE GATE ⚠️ -1.3ms from #3954 essentially flat)·0NaN/0skip 46350+ clean·loss~1.488·grad norm 0.074-0.174 (0.174@396330 one-off recovered)·396k ckpt saved ✅·390k eval DONE 60.62%·autoqueue idle）→ daily-memories/2026-12-02.md；需要时再读。
 
 > 📦 #3954（2026-12-02 18:05, 只读监控·S2 iter=396250·step avg11=7493.7ms ABOVE GATE ⚠️ +52.0ms from #3953 (2/11 spikes >7600ms: 7665.2@396210/7828.7@396220 0 HIGH; non-spike baseline 7437.4ms ABOVE GATE +17.6ms from #3953 slightly worse)·0NaN/0skip 46250+ clean·loss~1.490·grad norm 0.076-0.097 all normal·396k ckpt saved ✅·390k eval DONE 60.62%·autoqueue idle）→ daily-memories/2026-12-02.md；需要时再读。
 
