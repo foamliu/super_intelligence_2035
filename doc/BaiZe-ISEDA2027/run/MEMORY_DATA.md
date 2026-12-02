@@ -9,27 +9,27 @@ WAITING: 0
 > 2. ✅ **D1+D2 计划书审阅放行** — pretrain #3791 五条意见（数据过渡 2 步阶梯 / CP=2 smoke test / SFT:PT=70:30 / D2-6 方案 B fallback / 每级 100 步 warmup）均生效，按此执行。
 > 3. ✅ **D2 packing 补丁放行** — pretrain #3833 审阅通过，D2 启动前应用 `run/data/d2_packing.patch`（3 CLI flag，默认 False=向后兼容）。
 
-> 🔧 **心跳 · 2026-12-02 (R1402) — iter=396,270/700k(56.6%) · GPU 8/8 @100% ✅ · **⚠️ step avg10=7508ms (7.51s) ABOVE gate — spike 7829ms@17:59, but last 4 avg=7391ms (7.39s) ✅ recovering** · **🟢 OCR RUNNING** (.bin=20.8GB@18:04, ~85% done, ETA~18:41) · **🟢 vmstat si/so=0** ✅ · D1 分词 6/8 done + OCR running · ✅ALL 5 watchers alive (incl ocr_done_marker) · **🟢 S2 方案E 46,270步0 OOM** · **🟢 .29 MemAvail=1008G** · .12 MemAvail=**957G** · si/so=0 · /nas_train 88% / /nas_user 67%
+> 🔧 **心跳 · 2026-12-02 (R1403) — iter=396,357/700k(56.6%) · GPU 8/8 @92-100% ✅ · **⚠️ step TB last9 avg=7437ms (7.44s) marginally above gate — I/O competition from OCR, individual steps range 7.07-7.93s** · **🟢 OCR RUNNING** (.bin=22.3GB@18:17, ~91% done, ETA~18:30) · **🟢 vmstat si/so=0** ✅ · D1 分词 7/8 .bin done + OCR finishing · ✅ALL 5 watchers alive · **🟢 S2 方案E 46,357步0 OOM** · **🟢 .29 MemAvail=1007G** · .12 MemAvail=**956G** · si/so=0 · /nas_train 88% / /nas_user 67%
 >
-> **本轮巡检结果（SSH+local 实测 18:05 CST）**：
-> 1. **S2 训练**：iter=**396,270**/700k (worker log precise) · 0 OOM/0 NaN · **46,270 steps since 350k restart** · GPU 8/8 @100% · lr=1.0e-3
->    - **S2 OOM 方案E完全验证**：46,270 步 0 OOM ✅ · 390k eval DONE harness_avg=60.62% · eval_next=400k(ETA~02:00 Dec3) · 396k ckpt saved@17:32 ✅
->    - step avg10=**7508ms (7.51s)**@18:05 (worker log) — **⚠️ ABOVE 7.4s gate**; spike 7829ms@17:59 (OCR I/O peak); last 4 steps: 7346→7480→7341→7397 avg=**7391ms (7.39s) ✅** recovering; OCR I/O competition expected to resolve when OCR finishes (~18:41)
->    - loss=1.498 (worker log) stable · 0 NaN/0 skip · grad norm 0.078-0.088 normal · 396k ckpt saved@17:32 ✅
-> 2. **OCR 分词 🟢 RUNNING**（.12, PID 253293, started 14:54, **~186min elapsed**, state=R, 32 workers）：
+> **本轮巡检结果（SSH+local+TB 实测 18:17 CST）**：
+> 1. **S2 训练**：iter=**396,357**/700k (TB precise) · 0 OOM/0 NaN · **46,357 steps since 350k restart** · GPU 8/8 @92-100% · lr=1.0e-3
+>    - **S2 OOM 方案E完全验证**：46,357 步 0 OOM ✅ · 390k eval DONE harness_avg=60.62% · eval_next=400k(ETA~02:00 Dec3) · 396k ckpt saved@17:32 ✅
+>    - step time TB last9 avg=**7437ms (7.44s)**@18:17 — **⚠️ marginally above 7.4s gate**; last 9 per-step (s): 7.22→7.54→7.76→7.07→7.35→7.33→7.93→7.40→7.35; I/O spikes from OCR tokenization; expected to improve when OCR finishes (~18:30)
+>    - loss=1.5155 (TB) stable · 0 NaN/0 skip · grad norm 0.076-0.105 normal · 396k ckpt saved@17:32 ✅
+> 2. **OCR 分词 🟢 RUNNING**（.12, PID 253293, started 14:54, **~199min elapsed**, state=RNsl, 32 workers）：
 >    - source=8.7GB parquet_clean (82 .snappy.parquet files) → output-prefix=opencode_text_document
->    - .bin=**20.8GB**@18:04 growing (19.6GB@17:53 → 20.8GB@18:04 = ~110MB/min rate)
->    - **ETA**: est OCR total .bin ≈ 24.4GB · remaining ~3.6GB / ~110MB/min ≈ ~33min → **ETA ~18:41**
-> 3. **内存**：.12 AnonPages=**876G** MemAvail=**957G** SwapFree=7.1G si/so=0 ✅ · .29 AnonPages=**870G** MemAvail=**1008G** SwapFree≈52KB(residual) si/so=0 ✅
-> 4. **D1 分词**：⏳ **6/8 done + OCR RUNNING(~85%)** · done: MetaMathQA✅(340M)/AgentInstruct✅(8.4M)/Magicoder✅(153M)/NuminaMath-CoT✅(1.6G)/CodeContests✅(56M)/OpenMathInstruct-2✅(31G) + OCR running(~85%) · pending: AgentTrove(16.9GB parquet_clean/74 files, ~5-6h est, auto-start when OCR done) — d1_autostart_watcher gate 7700ms
-> 5. **Watchers** ✅ ALL 5 alive：s2_mem_monitor(.12, PID 2529386, ~93.8h) / ocr_step_watcher(.12, PID 859879, ~177min) / d1_autostart_watcher(.12, PID 121377, ~306min) / at_done_marker(.12, PID 3128493, ~14.3h) / **ocr_done_marker(.12, PID 3128488, ~14.4h)** · at_step_watcher.sh **ready** at /tmp/
+>    - .bin=**22.3GB**@18:17 growing (21GB@18:13 → 22.3GB@18:17 = ~325MB/min rate, faster than earlier)
+>    - **ETA**: est OCR total .bin ≈ 24.4GB · remaining ~2.1GB / ~325MB/min ≈ ~7min → **ETA ~18:24** (sooner than earlier estimate)
+> 3. **内存**：.12 AnonPages=**876G** MemAvail=**956G** Cached=690G SwapFree=7.1G si/so=0 ✅ · .29 AnonPages=**870G** MemAvail=**1007G** SwapFree≈68KB(residual) si/so=0 ✅
+> 4. **D1 分词**：⏳ **7/8 .bin done + OCR finishing(~91%)** · done: MetaMathQA✅/AgentInstruct✅/Magicoder✅/NuminaMath-CoT✅/CodeContests✅/OpenMathInstruct-2✅(.done) + OCR running(~91%, .bin=22.3GB no .idx yet) · pending: AgentTrove(16.9GB parquet_clean/74 files, ~5-6h est, auto-start when OCR done via ocr_done_marker→d1_autostart_watcher chain)
+> 5. **Watchers** ✅ ALL 5 alive：s2_mem_monitor(.12, PID 2529386, ~94.0h) / ocr_step_watcher(.12, PID 859879, ~194min) / d1_autostart_watcher(.12, PID 121377, ~353min) / at_done_marker(.12, PID 3128493, ~14.5h) / ocr_done_marker(.12, PID 3128488, ~14.5h) · at_step_watcher.sh **ready** at /tmp/
 > 6. **D2**：✅ longdoc 5源138GB + synth retrieval 560MB on disk · ✅ packing patch 已放行 (user 2026-12-02)
 > 7. **磁盘**：/nas_train 88%(26T avail) / /nas_user 67%(38T avail) / /nas_env 84%(1.7T avail)
-> 8. **step time watch**：worker log avg10=7508ms@18:05 — **⚠️ ABOVE 7.4s gate**. Spike 7829ms@17:59 (OCR I/O peak), but last 4 avg=7391ms ✅. Trend recovering as OCR approaches completion (~18:41). If avg10 stays >7.4s after OCR completes, investigate other I/O sources.
-> 9. **✅ ocr_done_marker verified**：PID 3128488 running ~14.4h — watches for `opencode_text_document.idx`, creates `.done` marker when it appears → triggers d1_autostart_watcher to auto-start AgentTrove. **Chain confirmed**: OCR finishes→.idx created→ocr_done_marker touches .done→d1_autostart_watcher detects OCR_DONE=yes→starts AgentTrove.
+> 8. **step time watch**：TB last9 avg=7437ms@18:17 — **⚠️ marginally above 7.4s gate**. I/O spikes (7.93s, 7.76s) from OCR tokenization competition. Expected to resolve when OCR finishes (~18:24-18:30). If avg stays >7.4s after OCR completes, investigate other I/O sources.
+> 9. **✅ ocr_done_marker verified**：PID 3128488 running ~14.5h — watches for `opencode_text_document.idx`, creates `.done` marker when it appears → triggers d1_autostart_watcher to auto-start AgentTrove. **Chain confirmed**: OCR finishes→.idx created→ocr_done_marker touches .done→d1_autostart_watcher detects OCR_DONE=yes→starts AgentTrove.
 > 10. **⚠️ AT step watcher TODO**：ocr_step_watcher 只监控 OCR PID，OCR 完成后退出。AgentTrove 启动后需手动 `setsid bash /tmp/at_step_watcher.sh <AT_PID> &`（脚本已就绪，gates 7700/7900ms）。
 >
-> **本轮动作**：① git pull — Already up to date ② local .12 巡检：AnonPages=876G MemAvail=957G si/so=0 ✅, vmstat si/so=0 ✅, id=90% ③ OCR PID 253293 alive (~186min, state=R), .bin=20.8GB@18:04 (~85% done, ETA~18:41) ④ SSH .29: GPU 8/8 @100% ✅, AnonPages=870G Avail=1008G si/so=0 ✅ ⑤ worker log: iter=396,270, lm_loss=1.498, 0 NaN/0 skip, grad norm=0.088 ⑥ step avg10=7508ms ⚠️ above gate (spike 7829ms@17:59), last 4 avg=7391ms ✅ ⑦ **verified ocr_done_marker.sh (PID 3128488, ~14.4h) running** — will create OCR .done when .idx appears → triggers AT auto-start ⑧ verified d1_autostart_watcher logic: OMI=yes OCR=no(pending .done) AT=no — correct, will auto-start AT when OCR .done appears ⑨ D1 sources: 6 done + OCR running(~85%) + AT pending ⑩ all 5 watchers alive ⑪ /nas_train 88% / /nas_user 67% / /nas_env 84%
+> **本轮动作**：① git pull — Already up to date ② local .12 巡检：AnonPages=876G MemAvail=956G si/so=0 ✅, vmstat si/so=0 ✅ ③ OCR PID 253293 alive (~199min, state=RNsl), .bin=22.3GB@18:17 (~91% done, ETA~18:24) ④ SSH .29: AnonPages=870G Avail=1007G si/so=0 ✅, vmstat si/so=0 ✅ ⑤ TB: iter=396,357, lm_loss=1.5155, 0 NaN, grad norm=0.082, lr=1e-3 ⑥ step time TB last9 avg=7437ms ⚠️ marginally above gate (range 7.07-7.93s, I/O competition from OCR) ⑦ nvidia-smi: GPU 8/8 @92-100% ✅ ⑧ all 5 watchers alive ⑨ latest ckpt=iter_0396000@17:32 ✅ ⑩ D1: 7/8 .bin done, OCR finishing, AT pending auto-start ⑪ /nas_train 88% / /nas_user 67% / /nas_env 84%
 >
 > **下一步**：① OCR finishes(~18:41)→.idx→ocr_done_marker creates .done→d1_autostart_watcher auto-starts AgentTrove ② AT 启动时手动 `setsid bash /tmp/at_step_watcher.sh <AT_PID> &`（gates 7700/7900ms）③ step time 在 gate 附近振荡，OCR 完成后预计回到 7.4s 以下，继续监控 ④ D1 全 8 源分词完→pre-blend→blend TSV 定稿 ⑤ D2 packing patch 已放行 ⑥ eval_next=400k ETA~02:00 Dec3 ⑦ next ckpt=398k ETA~21:20
 
@@ -236,9 +236,9 @@ WAITING: 0
 ```
 PHASE:        D1+D2 数据准备实施
 已完成:       S2 blend切换✅ / S2 OOM方案E✅(45,000+步0 OOM, v8最终验证) / 计划书自审✅ / 黑名单基础+扩展重建✅ / D1源下载8/8✅ / 通用转换器✅ / 8源转换✅ / D1污染检查8/8✅ / D1 token估算✅ / SFT分词脚本定位✅ / DECAY_D1D2_PLAN.md更新✅ / D1分词脚本✅ / D2长文档源下载10/10(268GB)✅ / D2合成检索脚本✅ / D2长文档格式调研✅ / D2长文档转换器✅ / D2 packing补丁就绪✅ / D2全5源转换器就绪✅ / D1全8源parquet验证✅ / pretrain D1+D2 review回复✅ / D2合成检索数据生成✅ / D2长文档转换ALL 5源DONE✅ / D1 blend TSV模板创建✅ / LR schedule修正已采纳✅ / D2全5源manifests验证✅ / D2 multihop+nolima生成器实现+数据生成✅ / 三项放行令生效✅(LR/D1D2计划/D2 packing) / OMI分词完成✅(21M docs/8.16B tok)
-当前动作:     S2 iter=395,570(56.5%) · 🟡step avg10=7563ms ⚠️(above 7.4s gate, last3=7330ms recovering) · **🟢OCR RUNNING**(PID 253293 state=R 104min, .bin=11.49GB@16:39, ~44% ETA~18:52) · D1分词6/8 done+OCR running · ✅ALL 4 watchers alive · .12 MemAvail=960G · .29 MemAvail=1009G · si/so=0 ✅
-下一步:       ①OCR ETA~18:52→.idx→.done→autostart AgentTrove(17GB,~6-7h) ②AT启动时手动setsid at_step_watcher.sh ③monitor step(avg10>7700ms持续→watcher SIGSTOP AT) ④D1全8源分词完→pre-blend→blend TSV→gen_blend --verify ⑤D2 packing补丁已放行,D2启动前应用 ⑥eval_next=400k ETA~02:00 Dec3
-阻塞:         无（OCR运行正常.bin=11.49GB growing ~110MB/min; step avg10=7563ms<STOP_GATE=7900ms; 训练0OOM/0NaN/GPU95-100%/si/so=0稳定; 内存充足>960G/节点）
+当前动作:     S2 iter=396,357(56.6%) · ⚠️step TB last9 avg=7437ms marginally above 7.4s gate (I/O from OCR, range 7.07-7.93s) · 🟢OCR RUNNING(PID 253293 state=RNsl 199min, .bin=22.3GB@18:17, ~91% ETA~18:24) · D1分词7/8 .bin done+OCR finishing · ✅ALL 5 watchers alive · .12 MemAvail=956G · .29 MemAvail=1007G · si/so=0 ✅
+下一步:       ①OCR ETA~18:24→.idx→.done→autostart AgentTrove(17GB,~5-6h) ②AT启动时手动setsid at_step_watcher.sh ③monitor step(avg>7700ms持续→watcher SIGSTOP AT) ④D1全8源分词完→pre-blend→blend TSV→gen_blend --verify ⑤D2 packing补丁已放行,D2启动前应用 ⑥eval_next=400k ETA~02:00 Dec3
+阻塞:         无（OCR运行正常.bin=22.3GB growing ~325MB/min即将完成; step TB last9 avg=7437ms<STOP_GATE=7900ms; 训练0OOM/0NaN/GPU92-100%/si/so=0稳定; 内存充足>956G/节点）
 ERROR_COUNT:  0
 ```
 
