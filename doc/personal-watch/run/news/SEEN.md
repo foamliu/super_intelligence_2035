@@ -4364,3 +4364,22 @@
 | 2026-12-02 | 智能织物电极问世：穿在身上的“止痛衣”或成慢性疼痛新解法 | cnBeta `1588920` | news（第 390 轮 · §6） | https://www.cnbeta.com.tw/articles/science/1588920.htm |
 | 2026-12-02 | Take-Two 持续打击《GTA 6》VIctory 第三方 PC 移植项目，约 3400 个 GitHub 仓库被禁 | IT之家 `1/035/947` | appendix（第 390 轮 · 相关度低） | https://www.ithome.com/1/035/947.htm |
 | 2026-12-02 | 广东立法：避免将手机等智能终端产品随意交由学龄前儿童使用，2027-01-01 施行 | IT之家 `1/035/805` | appendix（第 390 轮 · 弱相关） | https://www.ithome.com/1/035/805.htm |
+| 2026-12-02 | DeepSeek 深度优化华为昇腾 950DT，推理速度提升 2.75 倍 | cnBeta `1588954` | news（第 391 轮 · §1） | https://www.cnbeta.com.tw/articles/tech/1588954.htm |
+| 2026-12-02 | 百度开源文心 Unlimited SVG：约 0.5B 激活参数把图片重绘成可编辑矢量稿 | 量子位 `514133` | news（第 391 轮 · §1） | https://www.qbitai.com/2026/12/514133.html |
+| 2026-12-02 | 特斯拉 FSD v15 将补 Point-to-Drive：可在实景视图里点哪去哪 | cnBeta `1588884` | news（第 391 轮 · §1） | https://www.cnbeta.com.tw/articles/tech/1588884.htm |
+| 2026-12-02 | 黄仁勋呼吁美国支持开源 AI 模型，同时强调出口管制边界 | cnBeta `1588916` | news（第 391 轮 · §1） | https://www.cnbeta.com.tw/articles/tech/1588916.htm |
+| 2026-12-02 | 香港八达通遭网络攻击：约 60 万项收款人资料及 700 份身份证明文件被非法存取 | IT之家 `1/035/991` | news（第 391 轮 · §2） | https://www.ithome.com/1/035/991.htm |
+| 2026-12-02 | ASML 彻查全球 314 台 EUV 光刻机：无一台在中国大陆 | cnBeta `1588958` | news（第 391 轮 · §3） | https://www.cnbeta.com.tw/articles/tech/1588958.htm |
+| 2026-12-02 | 研究：加州与弗吉尼亚隐私法实施后，消费者反而更愿意分享数据 | cnBeta `1588952` | news（第 391 轮 · §3） | https://www.cnbeta.com.tw/articles/tech/1588952.htm |
+| 2026-12-02 | 消息称快手开启新一轮大裁员：涉主站、商业化等多部门，比例或达 20% | IT之家 `1/035/970` | news（第 391 轮 · §4） | https://www.ithome.com/1/035/970.htm |
+| 2026-12-02 | JetBrains 启动自愿离职计划：缩减团队、适应 AI 时代变化 | IT之家 `1/035/957` | news（第 391 轮 · §4） | https://www.ithome.com/1/035/957.htm |
+| 2026-12-02 | 若证实 AI 破解百年数学难题，百万美元奖金该归谁？ | cnBeta `1588946` | news（第 391 轮 · §4） | https://www.cnbeta.com.tw/articles/tech/1588946.htm |
+| 2026-12-02 | 传黄仁勋逼退代理 CEO 克雷斯：限期清空办公室、交还公务车 | cnBeta `1588924` | news（第 391 轮 · §5） | https://www.cnbeta.com.tw/articles/tech/1588924.htm |
+| 2026-12-02 | 消息称三星考虑收购更多 AI 基础设施和医疗健康企业，同时缩减手机、家电人员 | IT之家 `1/035/818` | news（第 391 轮 · §5） | https://www.ithome.com/1/035/818.htm |
+| 2026-12-02 | 从研究实验室到 AI 产品工厂：DeepMind 正在改变谷歌 | cnBeta `1588886` | news（第 391 轮 · §5） | https://www.cnbeta.com.tw/articles/tech/1588886.htm |
+| 2026-12-02 | 携程 CEO 孙洁：来自 AI 相关渠道的流量和预订量正快速增长 | IT之家 `1/035/845` | news（第 391 轮 · §5） | https://www.ithome.com/1/035/845.htm |
+| 2026-12-02 | 马斯克：SpaceX Colossus 2 数据中心接入美国最大公共电网，新增近 1 吉瓦供电 | IT之家 `1/035/982` | news（第 391 轮 · §5） | https://www.ithome.com/1/035/982.htm |
+| 2026-12-02 | 开源鸿蒙登顶《2026 全球开源发展报告》项目影响力榜 | IT之家 `1/035/984` | news（第 391 轮 · §6） | https://www.ithome.com/1/035/984.htm |
+| 2026-12-02 | 亚马逊云科技首个开源前沿模型 Amazon Ergo：1.1 万亿 MoE、2200 词元/秒 | 量子位 `514404` | appendix（第 391 轮 · 同题 R388 已入） | https://www.qbitai.com/2026/12/514404.html |
+| 2026-12-02 | 马斯克想把 AI 送上太空，却先在地球上打环保「算盘」 | cnBeta `1588902` | appendix（第 391 轮 · 环境许可流程类） | https://www.cnbeta.com.tw/articles/tech/1588902.htm |
+| 2026-12-02 | 巴菲特逝世相关（苹果官网悼念 / 身家增长约 630 倍） | cnBeta `1588926` | appendix（第 391 轮 · 非 AI） | https://www.cnbeta.com.tw/articles/tech/1588926.htm |
