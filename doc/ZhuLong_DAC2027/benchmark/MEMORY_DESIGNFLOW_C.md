@@ -1,4 +1,5 @@
-> **WAITING: 0** — designflow shard C r1793 · 0 case · DEBT 0 · 2026-12-02.** r1793 §4.9 anti-hardcode spot-check 轮 · 池饱和 fresh=0 持续(stop-loss 合规转 §4.9; covered=666/5432, parked=880, 高 mc C-domain fresh 池 r1768-r1792 二十四轮枯竭). §4.9 spot-check **AutoCellRuleDeckInsert-001** (physical_verify L1 k14, AutoCell standard cell compiler kit TCL produce-task: 读 kit TCL + config JSON → drop 注释行 + 在 last source 行后插入 `tech <tech> set_external_engine -bin/-drc_deck/-lvs_deck/-timeout` 块, 14 条 a-n: zip 解 autocell_rule_insert.py + py_compile / B 上 exit0+out 文件存在 / 输出无 # 注释行 / 原始非注释行按序保留(subsequence) / set_external_engine 存在 / tech 名(从 B kit `cell -tech` oracle 提取=dbc_tech_88) / DRC deck 路径(在 -drc_deck 行) / LVS deck 路径(在 -lvs_deck 行) / engine bin(在 -bin 行) / timeout(在 -timeout 行) / engine 块位置(last source 之后 + first cmd 之前) / 无重复原始行 / 二次运行确定性 / B2 anti-hardcode(different tech advanced_tech_v2 + different DRC/LVS deck, B 的 deck 不得出现在 B2 输出)). **anti-hardcode 全 PASS**: ref 自测 PASS(return True 契约合规, 14/14) + negative_selftest 3/3 FAIL(naive_empty→b / print_expected→d / deleted_core→e) + **4 新假全 FAIL distinct: fake_add_comment→c(输出尾加 `# injected comment` 注释行) / fake_wrong_tech→f(hardcode tech='WRONG_TECH_XX') / fake_wrong_drc→g(drc_deck='/COMPLETELY/WRONG/drc.rule') / fake_engine_before_source→k(engine 块插到首行, line0 ≤ last_source line9)** · 4 新 teeth c/f/g/k ✓; 合并 b/c/d/e/f/g/k 共 7 distinct teeth. **未发现漏洞**——B=kit_b.tcl+config_b.json+kit_b2.tcl+config_b2.json(4 文件 hidden, B2 tech/deck 全异); check 独立 _extract_tech_name_from_kit oracle + subsequence 双向比对 + B2 cross-check(B 的 deck 不得出现在 B2 输出). **P3 contract-fix**: metadata k_check/k_rationale None→14/14, check_sha256 8948e2a5(json test 字段与 disk check.py roundtrip 一致), judge_layers=[L0,L1]. SKIP_RUN 自验: build_jsonl C 730 含本 case + workdir leak 自检通过(A 4 附件 prompt/task_brief/kit_a.tcl/config_a.json, hidden B 4 文件不进 SUT) + verdict=FAIL(预期). 下一轮: 续 §4.9 / 池饱和治理.
+> **WAITING: 0** — designflow shard C r1794 · 0 case · DEBT 0 · 2026-12-02.** r1794 §4.9 anti-hardcode spot-check 轮 · 池饱和 fresh=0 持续(stop-loss 合规转 §4.9; covered=666/5432, parked=880, 高 mc C-domain fresh 池 r1768-r1793 二十五轮枯竭). §4.9 spot-check **3DLvsGuiCfgGen-001** (physical_verify L1 k16, 3D LVS GUI config 生成器 produce-task: 读 skill.md 规则 + spec JSON → 输出 4 段 config [System Options]/[Chip Options]/[Interface]/[Connectivity], 16 条 a-p: zip 解 gen_3dlvs_config.py + py_compile / B 上 exit0+out 非空 / 4 段顺序 / [SO] 9 键+5 处 'Key =' 无尾空格 / [SO] 4 固定值(3D Port Layer=1,Ignore Top Port=0,Bump Number=10000,CPU Number=32) / [CO] Chip Name='CmosDie ArrayDie1..M' 编号 / [CO] Layout Path 1..N 留空 'Key =' 无 N+1 / [CO] Layout Format=N×gdsii,Source Format=N×spice,Other params=N×{} / [CO] Layout Top+Source Top 与 B dies 顺序 / [CO] Hcell+LVS Rule Path 与 B dies 顺序 / [CO] Lcv Layout+Schematic '<proj>_cmos_top * layout,<proj>_array_core * layout'×(1+M) 逗号无尾空格 / [CO] Source Path 留空+[IF] Main Instance Name 留空 'Key =' / [IF] Instance Name='Bot_Inst Top_Inst1..M'+Master Name=Chip Name+Location=N×'(0 0)'+X-axis Mirror=N×'/' / [IF] Magnify+Rotate 与 B dies 顺序(含 magnify=2,R0 边界) / [CONN] Connectivity Name=LOGIC_DRAM_TOP+Instance Name 对逗号无尾空格+Layer 对逗号无尾空格 / M=1 退化 B2 Chip Name='CmosDie ArrayDie'+Instance Name='Bot_Inst Top_Inst' 无编号). **anti-hardcode 全 PASS**: ref 自测 PASS(return True 契约合规, 16/16) + negative_selftest 5/5 FAIL(neg1_empty→b / neg2_print_expected→f / neg3_core_deleted→k / neg4_always_pass→c / neg5_wrong_threshold→g) + **4 新假全 FAIL distinct: fake_d_trailing_space→d([SO] System Source 'Key = ' 尾空格违反 'Key =' 格式) / fake_e_wrong_portlayer→e(3D Port Layer=2 而非 1) / fake_h_wrong_layoutfmt→h(Layout Format 单 gdsii 而非 N×gdsii) / fake_l_sourcepath_filled→l(Source Path 填值而非留空)** · 4 新 teeth d/e/h/l ✓; 合并 b/c/d/e/f/g/h/k/l 共 9 distinct teeth. **未发现漏洞**——B=spec_B.json(vanguard N=4 M=3)+B2=spec_B2.json(kestrel N=2 M=1 退化 cross-check, project/die/layer 全异); check 独立 _parse_cfg 双正则('Key = val' vs 'Key =')区分留空格式 + 全字段与 B spec oracle 比对 + M=1/M≥2 命名退化双跑. **P3 contract-fix**: metadata k_check/k_rationale None→16/16, check_sha256/test_sha256 12346bab(json test 字段与 disk check.py roundtrip 一致), judge_layers=[L0,L1](纯 Python oracle 无需 L2.live). SKIP_RUN 自验: build_jsonl C 含本 case + workdir leak 自检通过(A 3 附件 skill.md/spec_example.json/task_brief.md, hidden B 2 spec 不进 SUT) + verdict=FAIL(预期). 下一轮: 续 §4.9 / 池饱和治理.
+> **轮(r1793) 待归档。**[摘要: r1793 §4.9 spot-check · AutoCellRuleDeckInsert-001 k14 全 PASS + 4 假 teeth c/f/g/k + P3 contract-fix(k_check/k_rationale/check_sha256 同步) · 池饱和 stop-loss · 2026-12-02, 原文见 archive 待搬]
 > **轮(r1792) 待归档。**[摘要: r1792 §4.9 spot-check · CalibreDrcRunsetConfigValidator-001 k16 全 PASS + 4 假 teeth c/f/h/o + P3 contract-fix(k_check/k_rationale/check_sha256 同步) · 池饱和 stop-loss · 2026-12-02, 原文见 archive 待搬]
 > **轮(r1791) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1791）。**[摘要: r1791 §4.9 spot-check · CdlXtractSkillMerge-001 k16 全 PASS + 4 假 teeth c/h/i/p + P3 contract-fix(k_check/k_rationale/check_sha256 同步) · 池饱和 stop-loss · 2026-12-02, 原文见 archive]
 > **轮(r1790) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1791）。**[摘要: r1790 §4.9 spot-check · AapgDummySpecGen-001 k14 全 PASS + 4 假 teeth b/n/d/e + P3 contract-fix(k_check/k_rationale/check_sha256 同步) · 池饱和 stop-loss · 2026-12-02, 原文见 archive]
@@ -6,43 +7,6 @@
 > **轮(r1788) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1789 待归档）。**[摘要: r1788 §4.9 spot-check · PinLocUnitXform-001 k14 全 PASS + 4 假 teeth b/d/e/f + P3 contract-fix(k_check/k_rationale/check_sha256 同步) · 池饱和 stop-loss · 2026-12-02, 原文见 archive]
 > **轮(r1787) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1788 待归档）。**[摘要: r1787 §4.9 spot-check · AutoCellConfigDiffCompare-001 k19 全 PASS + 4 假 teeth b/c/d/s + P3 contract-fix · 池饱和 stop-loss · 2026-12-02, 原文见 archive]
 > **轮(r1786) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1787 待归档）。**[摘要: r1786 §4.9 spot-check · Bv0AaMappingFix-001 k15 全 PASS + P3 contract-fix · 池饱和 stop-loss · 2026-12-02, 原文见 archive]
-
-> **轮(r1785) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1786 待归档）。**[摘要: r1785 §4.9 spot-check · AdjacentRectMergeColor-001 k13 全 PASS + P3 contract-fix · 池饱和 stop-loss · 2026-12-02, 原文见 archive]
-> **轮(r1783) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1784 待归档）。**[摘要: r1783 §4.9 spot-check · DrcRunStatusAnalyze-001 k30 全 PASS · 池饱和 stop-loss · 2026-12-02, 原文见 archive]
-> **轮(r1781) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1782 待归档）。**[摘要: r1781 §4.9 spot-check · ArgusDrcLogAnalyze-001 k18 全 PASS + P3 contract-fix(check_sha/k_check/k_rationale 同步) · 池饱和 stop-loss · 2026-12-02, 原文见 archive]
-> **轮(r1779) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1780）。**[摘要: r1779 §4.9 spot-check · DrcSearchReqGen-001 k14 全 PASS + P3 contract-fix(check() 加 return True) · 池饱和 stop-loss · 2026-12-02, 原文见 archive]
-> **轮(r1778) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1779 待归档）。**[摘要: r1778 §4.9 spot-check · AntennaRuleFamilyExtract-001 k20 全 PASS · 池饱和 stop-loss · 2026-12-02, 原文见 archive]
-> **轮(r1777) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1778 待归档）。**[摘要: r1777 §4.9 spot-check · ConnPathResolve-001 k17 全 PASS · 池饱和 stop-loss · 2026-12-02, 原文见 archive]
-
-> **轮(r1775) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1776 待归档）。**[摘要: r1775 §4.9 spot-check · CalibreOverlapArea-001 k14 全 PASS · 池饱和 stop-loss · 2026-12-02, 原文见 archive]
-
-> **轮(r1775 历史全文) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1776）。**[摘要: r1775 §4.9 spot-check · CalibreOverlapArea-001 k14 全 PASS · 4 假 teeth(b,d,g,n) · 池饱和 stop-loss · 2026-12-02, 原文见 archive]
-
-> **轮(r1774) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1775 待归档）。**[摘要: r1774 §4.9 spot-check · BatchGdsCdlCli-001 k16 全 PASS · 池饱和 stop-loss · 2026-12-02, 原文见 archive]
-
-> **轮(r1774 历史全文) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1775）。**[摘要: r1774 §4.9 spot-check · BatchGdsCdlCli-001 k16 全 PASS · 池饱和 stop-loss · 2026-12-02, 原文见 archive]
-
-> **轮(r1773 历史全文) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1776）。**[摘要: r1773 §4.9 spot-check · DrcDensityParseJudge-001 k14 全 PASS · 4 假 teeth(a,d) · 池饱和 stop-loss · 2026-12-02, 原文见 archive]
-
-> **轮(r1772) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1774）。**[摘要: r1772 §4.9 spot-check · PyLibApiDocGen-001 k13 L2.live 全 PASS · 池饱和 stop-loss · 2026-12-02, 原文见 archive]
-
-> **轮(r1771) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1774）。**[摘要: r1771 选料轮+§4.9 spot-check · WlAdjacentPairTriage-001 k16 全 PASS · 池饱和 stop-loss · 2026-12-02, 原文见 archive]
-
-> **轮(r1770) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1773 待归档）。**[摘要: r1770 §4.9 spot-check/交付轮 · 0-1 case · 池饱和 stop-loss · 2026-12-02, 原文见 archive]
-
-> **轮(r1769) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1773 待归档）。**[摘要: r1769 §4.9 spot-check/交付轮 · 0-1 case · 池饱和 stop-loss · 2026-12-02, 原文见 archive]
-
-> **轮(r1768) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1773 待归档）。**[摘要: r1768 §4.9 spot-check/交付轮 · 0-1 case · 池饱和 stop-loss · 2026-12-02, 原文见 archive]
-
-> **轮(r1767) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1773 待归档）。**[摘要: r1767 §4.9 spot-check/交付轮 · 0-1 case · 池饱和 stop-loss · 2026-12-02, 原文见 archive]
-
-> **轮(r1766) 已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1767 待归档）。**[摘要: r1766 §4.9 anti-hardcode spot-check 轮 · AdjViaSelect-001 k15 全 PASS · 池饱和 fresh=0 stop-loss 第 27 轮(本轮已证陈旧) · 2026-12-02, 原文见 archive]
-
-> 
-> 
-> 
-
-
 
 > **r1749 batch-archived to ARCHIVE (batch r1753).**
 > DEDUP: C total=88 · done=88 · RETIRE_ONE=18 · SUBTASK_KEEP=60 · KEEP_BOTH=10 · (r1703 复核: 本 shard 涉及 88 对(case_dedup_pairs.tsv 中 shard_a==C 或 shard_b==C)全部裁决完毕, 此前多轮"收口不变"为陈旧, 实际已完成)
