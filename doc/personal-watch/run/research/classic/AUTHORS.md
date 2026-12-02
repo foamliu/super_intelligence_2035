@@ -6,6 +6,8 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-02 09:0x · r322）**：作者 **526** 人（编号最大 **526**）· X 已核验 **199**（本轮 **+2**：`@percyliang` / `@sinongwang` 由 `x.com` 只读 `<title>` 姓名精确匹配〔单源〕；`@Lcchen2` 显示名缩写待核、不计入）· 本轮新增 3 人（Percy Liang / Sinong Wang / Liang-Chieh Chen）
+> **当前计数（前一 · 2026-12-02 06:0x · r321）**：作者 **523** 人（编号最大 **523**）· X 已核验 **197**（本轮 **+2**：`@drew_jaegle` / `@StefanoErmon` 双源）
 > **当前计数（2026-12-01 18:1x · r317b 伪重试，仅处理新退信）**：作者 **509** 人（编号最大 **509**）· X 已核验 **192**（本轮 **+0**：Xinyun Chen / Trevor Darrell / Justin Gilmer 均未在可访问页读到本人 X 外链或 `og:title` 二次核，记「未找到 X」，不猜；`xinyunchen.github.io` / `xinyun-chen.github.io` 均 `404`，`justingilmer.com` 本机 `000`）· 已发信 **225**（台账 #1–#225；本窗 **+2**：#224 Xinyun Chen 中文〔Self-Debug `2304.05128`，B 轨 #543，一作〕· #225 Trevor Darrell 英文〔FCN `1411.4038`，B 轨 #544，末位〕；今日 **12/12**，已达每日硬上限）· 实质回信 **9 封 / 8 位作者**（≈4.0%；IMAP 只读再核 INBOX **77**，较 r317 的 76 **+1** = `Mail Delivery Subsystem` DSN〔INBOX #77，2026-12-01 02:07 PST〕⇒ **#224 `xinyunchen@google.com` 退信（Address not found / NoSuchUser）**；无新实质回信；退信 **9→10**；送达 9/215 ≈4.19%；累计 实质9+自动1+退信10+无应答32+未到期173=225 ✔）。本轮 **+3**：Xinyun Chen（Self-Debug 一作，Google DeepMind；PDF 首页单源 `xinyunchen@google.com`；X 未找到 ⇒ **已发信 #224**，中文）· Trevor Darrell（FCN 末位，UC Berkeley；PDF 首页单源 `trevor@cs.berkeley.edu`；本人主页 `200` 无 X 外链 ⇒ **已发信 #225**，英文）· Justin Gilmer（MPNN 一作，Google Brain；该版 PDF 首页无明文邮箱、主页不可达 ⇒ 仅建档）。并更新既有 #17 Denny Zhou（Self-Debug 末位，补 PDF 单源 `dennyzhou@google.com` + 机构 Google DeepMind）。
 > **当前计数（前一 · 2026-12-01 15:0x · r316）**：作者 **506** 人（编号最大 **506**）· X 已核验 **192**（本轮 **+2**：`@andyzou_jiaming` 由 Andy Zou 本人主页 <https://andyzoujm.github.io/> `200` 外链 `twitter.com/andyzou_jiaming` + 代理抓 `x.com/andyzou_jiaming` `200`，`og:title`=`Andy Zou (@andyzou_jiaming) on X`、`og:description`=`PhD student at CMU, working on AI Safety and Security` ⇒ 双源；`@zicokolter` 由 Zico Kolter 本人主页 <https://zicokolter.com> `200` 外链 `twitter.com/zicokolter` + 代理抓 `x.com/zicokolter` `200`，`og:title`=`Zico Kolter (@zicokolter) on X`、`og:description`=`Professor and Head of Machine Learning Department at @CarnegieMellon. Board member @OpenAI and @Qualcomm. Chief Scientist @GraySwanAI.` ⇒ 双源；Bharath Hariharan 未找到 X，不猜） · 已发信 **223**（台账 #1–#223；本窗 **+1**：#223 Andy Zou 中文〔GCG `2307.15043`，B 轨 #540，一作〕；今日 **10/12**） · 实质回信 **9 封 / 8 位作者**（≈4.0%；IMAP 只读再核 INBOX **75**，较 r315 的 74 **+1** = 阿里云备案信息核查通知〔非学术回信〕；`SINCE 27/28/29/30-Nov/01-Dec`=9/7/6/6/2 逐封核对均已知〔#187 Petar / Ultralytics / ChatGPT / #92 Kushagra / 腾讯云 ×2 / 阿里云 / Clico / Facebook〕；无新实质回信、无新退信；退信 **9**；送达 9/214 ≈4.2%）。本轮 **+3**：Andy Zou（GCG 一作，CMU + CAIS；A 级 `andyzou@cmu.edu`〔本人主页明文〕；X `@andyzou_jiaming` 双源 ⇒ **已发信 #223**，中文）· J. Zico Kolter（GCG 第 5 作者，CMU；A 级 `zkolter@cs.cmu.edu`〔本人主页明文〕；X `@zicokolter` 双源 ⇒ 仅建档，同论文已发 #223、守「同论文 ≤1」）· Bharath Hariharan（FPN 第 5 作者，Cornell→Michigan；主页无明文邮箱、X 未寻 ⇒ 仅建档）。
 > **当前计数（前一 · 2026-12-01 12:0x · r315）**：作者 **503** 人（编号最大 **503**）· X 已核验 **190**（本轮 **+1**：`@StephenLCasper` 由 Stephen Casper 本人主页 <https://stephencasper.com/> `200` 外链 `x.com/StephenLCasper` + 代理抓 `x.com/StephenLCasper` `200`，`og:title`=`Cas (Stephen Casper) (@StephenLCasper) on X` 双源；Maciej Besta / Yujiu Yang 未找到 X，不猜） · 已发信 **222**（台账 #1–#222；本窗 **+3**：#220 Maciej Besta 英文〔GoT `2308.09687`，B 轨 #535〕· #221 Stephen Casper 英文〔RLHF 开放问题 `2307.15217`，B 轨 #537〕· #222 Yujiu Yang 中文〔CRITIC `2305.11738` 通讯作者，B 轨 #536〕；今日 **9/12**） · 实质回信 **9 封 / 8 位作者**（≈4.1%；IMAP 只读再核 INBOX **74**，较 r314 的 73 **+1** = 腾讯云备案通知〔非学术回信〕；`SINCE 27/28/29/30-Nov/01-Dec`=8/6/5/5/1 逐封核对均已知〔#187 Petar / Ultralytics / ChatGPT / #92 Kushagra / 腾讯云 ×2 / Clico / Facebook〕；无新实质回信、无新退信；退信 **9**；送达 9/213 ≈4.2%）。本轮 **+3**：Maciej Besta（GoT 一作，ETH Zurich；A 级 `bestam@inf.ethz.ch`〔PDF 首页单源〕；X 未找到 ⇒ **已发信 #220**，英文）· Stephen Casper（Open Problems RLHF 一作，MIT CSAIL；A 级 `scasper@mit.edu`〔PDF 首页单源〕；X `@StephenLCasper` 双源 ⇒ **已发信 #221**，英文）· Yujiu Yang 杨余久（CRITIC 通讯作者，清华深圳；A 级 `yang.yujiu@sz.tsinghua.edu.cn`〔PDF 首页单源〕；X 未找到 ⇒ **已发信 #222**，中文；一作 Zhibin Gou 无可核邮箱，守同论文 ≤1 只发通讯）。
@@ -7280,8 +7282,8 @@
 | 邮箱 | **A 级** `drewjaegle@deepmind.com`（arXiv `2103.03206` PDF 首页明文 `Correspondence to: Andrew Jaegle <drewjaegle@deepmind.com>`；2026-12-02 06:0x 复核 PDF `200` / 36,326,964 B **>5MB 仅 `/tmp`** / `%PDF-` / `pdftotext`）。⚠️ 2021 年地址，存在人员流动失效风险 |
 | 主页 | <https://www.drewjaegle.com/>（`200`，本人页；含 `x.com/drew_jaegle` 外链） |
 | X 账号 | **`@drew_jaegle`**（双源：本人主页外链 + <https://x.com/drew_jaegle> 只读 `<title>Drew Jaegle (@drew_jaegle) / X</title>`，2026-12-02；代理 `200`） |
-| 状态 | **已发信 #233**（2026-12-02 06:08；英文 192 词） |
-| 备注 | 语言=**英文**。Perceiver（非对称交叉注意力把任意模态输入迭代蒸馏进固定 latent bottleneck；无 2D 卷积直接 attend **50,000** 像素、ImageNet 与 ResNet-50/ViT 相当）对 vision（模态无关编码器）/ pretrain（输入规模扩展）相关。 |
+| 状态 | **已发信→退信 #233**（2026-12-02 06:08 发出；2026-12-02 09:0x 收到 DSN：`deepmind.com` 不可收，建议改投 `drewjaegle@google.com`） |
+| 备注 | 语言=**英文**。Perceiver（非对称交叉注意力把任意模态输入迭代蒸馏进固定 latent bottleneck；无 2D 卷积直接 attend **50,000** 像素、ImageNet 与 ResNet-50/ViT 相当）对 vision（模态无关编码器）/ pretrain（输入规模扩展）相关。⚠️ `@deepmind.com` 地址已失效，下轮可试 `drewjaegle@google.com`。 |
 
 ### 523. Stefano Ermon
 
@@ -7295,3 +7297,42 @@
 | X 账号 | **`@StefanoErmon`**（双源：本人主页外链 + <https://x.com/StefanoErmon> 只读 `<title>Stefano Ermon (@StefanoErmon) / X</title>`，2026-12-02；代理 `200`） |
 | 状态 | **已发信 #234**（2026-12-02 06:08；英文 170 词） |
 | 备注 | 语言=**英文**。GAIL（绕过「IRL→RL」两步直接从专家示范提策略；某实例与 GAN 同构、导出 model-free 算法）对 posttrain（RL / 自博弈奖励）/ harness（专家轨迹基线）相关。 |
+
+### 524. Percy Liang
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Percy Liang（`语言=英文(判据=given name Percy 非拼音、无中文主页信号 + 机构 Stanford 美国；英文兜底)`） |
+| 机构 | **Stanford University**（Sophia `2305.14342` 第 4 作者；ICLR 2024） |
+| 代表论文 | Sophia: A Scalable Stochastic Second-order Optimizer for LM Pre-training（arXiv `2305.14342`，B 轨 **#558**，第 4 作者，ICML/ICLR 2024；共 5 位，一作 Hong Liu）· 另有 CRAFT / HELM 等基础模型评测工作（未逐一核） |
+| 邮箱 | **A 级** `pliang@cs.stanford.edu`（arXiv `2305.14342` PDF 首页明文 `{hliu99, zhiyuanli, dlwh, pliang, tengyuma}@cs.stanford.edu`；2026-12-02 09:0x 复核 PDF `200` / 3,204,564 B / `%PDF-` / `pdftotext`） |
+| 主页 | <https://cs.stanford.edu/~pliang/>（`200`，本人页；未见本人 X 外链） |
+| X 账号 | **`@percyliang`**（**X 单源**：<https://x.com/percyliang> 只读 `<title>Percy Liang (@percyliang) / X</title>`，姓名精确匹配，2026-12-02；本人主页无 X 外链 ⇒ 未双源） |
+| 状态 | **待跟踪**（今日 Stanford 已发 2 封〔#231 Pan Lu / #234 Stefano Ermon〕，机构上限已满 ⇒ 本轮不发；下轮可发） |
+| 备注 | 语言=**英文**。Sophia（对角 Hessian 预条件 + 逐元素裁剪，125M–1.5B 上相对 Adam 2× 提速）对 pretrain（优化器 / 训练成本）相关。 |
+
+### 525. Sinong Wang
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Sinong Wang（`语言=中文(判据=拼音姓名「Sinong/Wang」可还原中文名 + 华裔常见族属；机构 Meta 美国)`） |
+| 机构 | **Meta / Facebook AI, Seattle, WA**（Linformer `2006.04768` 一作；2020 预印本） |
+| 代表论文 | Linformer: Self-Attention with Linear Complexity（arXiv `2006.04768`，B 轨 **#559**，**一作**，2020 预印本；共 5 位，末位 Hao Ma） |
+| 邮箱 | **A 级** `sinongwang@fb.com`（arXiv `2006.04768` PDF 首页明文 `{sinongwang, belindali, hanfang, mkhabsa, haom}@fb.com`；2026-12-02 09:0x 复核 PDF `200` / 922,879 B / `%PDF-` / `pdftotext`）。⚠️ 2020 年地址，存在人员流动失效风险 |
+| 主页 | 未找到本人主页（`sinongwang.com` `000`、`wangsinong.github.io` `404`） |
+| X 账号 | **`@sinongwang`**（**X 单源**：<https://x.com/SinongWang> 只读 `<title>Sinong Wang (@sinongwang) / X</title>`，姓名精确匹配，2026-12-02） |
+| 状态 | **已发信 #235**（2026-12-02 09:xx；中文，见 `发送记录` §77） |
+| 备注 | 语言=**中文**。Linformer（自注意力低秩近似，O(n²)→O(n) 时间与空间，性能与标准 Transformer 相当）对 pretrain（长上下文效率）/ vision（高分辨率 token）/ zhulong（成本）相关。 |
+
+### 526. Liang-Chieh Chen
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Liang-Chieh Chen（`语言=中文(判据=拼音姓名「Liang-Chieh Chen」可还原「陳良傑」+ 华裔族属；机构 Google 美国)`） |
+| 机构 | **Google Inc.**（DeepLabv3+ `1802.02611` 一作；ECCV 2018） |
+| 代表论文 | Encoder-Decoder with Atrous Separable Convolution for Semantic Image Segmentation（DeepLabv3+，arXiv `1802.02611`，B 轨 **#560**，**一作**，ECCV 2018；共 5 位，末位 Hartwig Adam） |
+| 邮箱 | **A 级** `lcchen@google.com`（arXiv `1802.02611` PDF 首页明文 `{lcchen, yukun, gpapan, fschroff, hadam}@google.com`；2026-12-02 09:0x 复核 PDF `200` / 4,192,282 B / `%PDF-` / `pdftotext`）。⚠️ 2018 年地址，本人主页无现邮箱，Google 冷邮件有反垃圾/离职失效风险 |
+| 主页 | <http://liangchiehchen.com/>（`200`，标题逐字 `Liang-Chieh (Jay) Chen- Home Page`；无 X 外链、无明文邮箱） |
+| X 账号 | **`@Lcchen2`**（**X 单源待核**：<https://x.com/lcchen2> 只读 `<title>Lcchen (@Lcchen2) / X</title>`，显示名仅缩写，不能与全名强绑定 ⇒ 暂不 follow、不计入已核验） |
+| 状态 | **已发信 #236**（2026-12-02 09:xx；中文，见 `发送记录` §77） |
+| 备注 | 语言=**中文**。DeepLabv3+（空洞空间金字塔 + 解码器边界细化 + 深度可分离卷积，VOC 2012 test 89.0% / Cityscapes 82.1% 无后处理）对 vision（稠密分割 / 细结构边界）/ designflow（分割式判分）/ data（标注口径）相关。 |
