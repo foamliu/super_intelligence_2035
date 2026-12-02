@@ -2,42 +2,42 @@
 
 WAITING: 0
 
-> 🔧 **心跳 · 2026-12-02 (R1367) — iter≈393,400/700k(56.2%) · ✅ latest ckpt=iter_392000(saved 09:13) · next ckpt=iter_394000(ETA~13:30) · GPU 8/8 @95-100% on .29 ✅ · 🟡 step avg10=**7.47s**@12:06（**PLATEAUED** 7.45-7.48s oscillating, no longer declining → harness SWE-bench still active on .29）· **🟢 vmstat si/so=0** both nodes ✅ · D1 分词 5/8 done + OMI SIGSTOP'd ~22.1h · **OMI 29% done (12.2M/42.1M docs, .bin=18GB frozen since Dec1 22:20)** · ✅ALL 6 watchers alive · ✅S2 OOM 方案E完全验证(43,300+步0 OOM) · ✅D2 longdoc 5源138GB + synth retrieval 560MB on disk · **🟢 .29 AnonPages=870G** · MemAvail .12=957G/.29=**1,012G** · SwapFree .29=**0**(residual) · /nas_train 88% / /nas_user 67% / /nas_env 84% · ✅DECAY_D1D2_PLAN.md 35.5KB
+> 🔧 **心跳 · 2026-12-02 (R1368) — iter≈393,500/700k(56.2%) · ✅ latest ckpt=iter_392000(saved 09:13) · next ckpt=iter_394000(ETA~13:30) · GPU 8/8 @95-100% on .29 ✅ · 🟡 step avg10=**7.53s**@12:14（**PLATEAUED+slightly worsening** 7.52-7.53s → harness SWE-bench STILL active on .29, etime~30min, first batch hitting 1800s timeout）· **🟢 vmstat si/so=0** both nodes ✅ · D1 分词 5/8 done + OMI SIGSTOP'd ~22.3h · **OMI 29% done (12.2M/42.1M docs, .bin=18GB frozen since Dec1 22:20)** · ✅ALL 6 watchers alive · ✅S2 OOM 方案E完全验证(43,400+步0 OOM) · ✅D2 longdoc 5源138GB + synth retrieval 560MB on disk · **🟢 .29 AnonPages=870G** · MemAvail .12=958G/.29=**1,008G** · SwapFree .29=**0**(residual) · /nas_train 88% / /nas_user 67% / /nas_env 84% · ✅DECAY_D1D2_PLAN.md 35.5KB
 >
-> **本轮巡检结果（SSH 实测 12:07 CST）**：
-> 1. **S2 训练**：iter≈**393,400** / 700k (56.2%) · latest ckpt=**iter_392000**(saved 09:13, save-interval=2000) · next=iter_394000(ETA~13:30) · 0 OOM / 0 NaN / 0 skip · **43,400+ steps since 350k restart**（loss stable ~1.48-1.51）
+> **本轮巡检结果（SSH 实测 12:17 CST）**：
+> 1. **S2 训练**：iter≈**393,500** / 700k (56.2%) · latest ckpt=**iter_392000**(saved 09:13, save-interval=2000) · next=iter_394000(ETA~13:30) · 0 OOM / 0 NaN / 0 skip · **43,500+ steps since 350k restart**（loss stable ~1.48-1.51）
 >    - GPU 8/8 on .29 @95-100% · lr=1.0e-3 (stable WSD phase) · GPU VRAM ~74GB/card
->    - **S2 OOM plan 方案E完全验证**：nw=2+no_mmap 持续运行 43,400+ 步 0 OOM ✅ · v8最终更新已写入S2_OOM_MEMORY_PLAN.md
+>    - **S2 OOM plan 方案E完全验证**：nw=2+no_mmap 持续运行 43,500+ 步 0 OOM ✅ · v8最终更新已写入S2_OOM_MEMORY_PLAN.md
 >    - **390k L1 eval COMPLETED**：harness_avg=60.62% ✅ · eval_next=400k(ETA~01:35 Dec3)
-> 2. **step time（omi_step_watcher, 12:06 latest）**：
->    - **🟡 avg10=7472ms=7.47s**（**PLATEAUED** — oscillating 7.45-7.48s, no longer declining）
->    - Recent trend (omi_step_watcher): 7462→7445→7453→7482→7472ms (12:00-12:06, flat/oscillating)
->    - **72ms above STOP_GATE=7400ms** and **102ms above CONT_GATE=7370ms** → OMI remains SIGSTOP'd
+> 2. **step time（omi_step_watcher, 12:14 latest）**：
+>    - **🟡 avg10=7528ms=7.53s**（**PLATEAUED+slightly worsening** — was 7.47s@12:06, now 7.53s@12:14）
+>    - Recent trend (omi_step_watcher): 7517→7520→7528ms (12:10-12:14, slightly increasing)
+>    - **128ms above STOP_GATE=7400ms** and **158ms above CONT_GATE=7370ms** → OMI remains SIGSTOP'd
 >    - **🟢 vmstat si/so=0**：zero swap I/O ✅ · both nodes
->    - ⚠️ **分析**：harness SWE-bench StageB run2 STILL running on .29 (PID 1768308, 7 sympy/sphinx/scikit-learn instances, max_workers=4, ~22min etime, timeout=1800s/instance) — NFS I/O contention source persists. Step time plateau correlates with harness activity. Once harness batch completes (~30min remaining worst case), step should return to pre-harness baseline ~7.0s, well below CONT_GATE → OMI auto-resume.
-> 3. **内存（live /proc/meminfo 12:07）**：
->    - **.12**：AnonPages=**876GB**(stable) · MemAvail=**957GB** · Cached=**646GB** · SwapFree=7.1GB/8GB · si/so=**0** ✅
->    - **.29**：AnonPages=**870GB**(stable) · MemAvail=**1,012GB** · Cached=**408GB** · SwapFree=**0**(crash residual) · si/so=**0** ✅
+>    - ⚠️ **分析**：harness SWE-bench StageB run2 STILL running on .29 (PID 1768308, etime=1804s≈30min, 7 sympy/sphinx/scikit-learn instances, max_workers=4, timeout=1800s/instance) — first batch of 4 instances about to hit 1800s timeout, then 2nd batch of 3 runs up to 1800s more → **worst case ~30 more min**. Step time slightly worsening (7.47→7.53s) as harness I/O ramps. Once both batches complete, step should return to pre-harness baseline ~7.0s, well below CONT_GATE → OMI auto-resume.
+> 3. **内存（live /proc/meminfo 12:17）**：
+>    - **.12**：AnonPages=**876GB**(stable) · MemAvail=**958GB** · Cached=**646GB** · SwapFree=7.1GB/8GB · si/so=**0** ✅
+>    - **.29**：AnonPages=**870GB**(stable) · MemAvail=**1,008GB** · Cached=**407GB** · SwapFree=**0**(crash residual) · si/so=**0** ✅
 >    - **🟢 结论**：both nodes healthy, headroom >950GB each. Training stable.
 > 4. **D1 污染扫描**：✅ **8/8 源全量扫描+过滤完成**（2026-12-01 09:35）— 结果不变
-> 5. **D1 分词**：⏳ **5/8 done + OMI SIGSTOP'd ~22.1h**（since Dec1 22:20）· **OMI 29% done（12.2M/42.1M docs, 4.43B tok）**
->    - 完成源(5/8)：AgentInstruct(2.2M tok)✅ · CodeContests(14.4M)✅ · Magicoder(40.1M)✅ · MetaMathQA(89.0M)✅ · NuminaMath-CoT(415.1M)✅ — 合计 **560.9M tok**
->    - 进行中(1/8)：OpenMathInstruct-2 ⏸️ **SIGSTOP'd**(PID 3571014 state=T, nice=19, etime≈22.1h, RSS=2.1GB) · .bin=18GB(19085720388B) frozen since Dec1 22:20 · **12.2M/42.1M docs = 29% done**（4.43B tok / est ~15.3B total）· **est ~6h remaining once resumed**
->    - 未开始(2/8)：OpenCodeReasoning(160 parquet/27GB ready) · AgentTrove(149 parquet/52GB ready)
->    - **OMI step watcher**(PID 1543228 ✅, etime~1.9h)：CONT=**7370**ms/STOP=7400ms · 12:06 avg10=7472ms > CONT_GATE → 仍 SIGSTOP ✅（plateaued, awaiting harness completion）
->    - **D1 autostart watcher**(PID 1357868 ✅, etime~12.8h)：STEP_GATE=7400ms · step=7472ms > GATE → OCR/AT correctly blocked ✅
->    - **done_marker watchers**：PID 3128485/3128488/3128493 ✅ alive（~8.4h each）
+> 5. **D1 分词**：⏳ **5/8 done + OMI SIGSTOP'd ~22.3h**（since Dec1 22:20）· **OMI 29% done（12.2M/42.1M docs, 4.43B tok）**
+>    - 完成源(5/8)：AgentInstruct(2.2M tok/8.4MB)✅ · CodeContests(14.4M/56MB)✅ · Magicoder(40.1M/153MB)✅ · MetaMathQA(89.0M/340MB)✅ · NuminaMath-CoT(415.1M/1.6GB)✅ — 合计 **560.9M tok / ~2.1GB**
+>    - 进行中(1/8)：OpenMathInstruct-2 ⏸️ **SIGSTOP'd**(PID 3571014 state=T, nice=19, etime≈22.3h, RSS=2.1GB) · .bin=18GB(19085720388B) frozen since Dec1 22:20 · **12.2M/42.1M docs = 29% done**（4.43B tok / est ~15.3B total）· **est ~6h remaining once resumed**
+>    - 未开始(2/8)：OpenCodeReasoning(**80** parquet/27GB ready) · AgentTrove(**74** parquet/52GB ready) — parquet files verified present
+>    - **OMI step watcher**(PID 1543228 ✅, etime~2.0h)：CONT=**7370**ms/STOP=7400ms · 12:14 avg10=7528ms > CONT_GATE → 仍 SIGSTOP ✅
+>    - **D1 autostart watcher**(PID 1357868 ✅, etime~12.9h)：STEP_GATE=7400ms · step=7523ms > GATE → OCR/AT correctly blocked ✅（autostart logic verified: OMI.done missing → OCR won't start even if step drops; must wait for OMI to finish first）
+>    - **done_marker watchers**：PID 3128485/3128488/3128493 ✅ alive（~8.5h each）
 > 6. **D1 blend TSV**：✅ **模板已创建** `code/baize-llm/configs/blend_d1_template.tsv`（22 源 · prop=1.0000 · SFT:PT=70:30）· 待 8 源分词完→pre-blend→gen_blend --verify 定稿
-> 7. **Watchers 存活** ✅ ALL alive：s2_mem(.12,~3.7d PID 2529386) / omi_step(.12,~1.7h PID 1543228) / d1_autostart(.12,~12.6h PID 1357868) / done_markers(.12,~8h×3)
+> 7. **Watchers 存活** ✅ ALL alive：s2_mem(.12,~3.7d PID 2529386) / omi_step(.12,~2.0h PID 1543228) / d1_autostart(.12,~12.9h PID 1357868) / done_markers(.12,~8.5h×3)
 > 8. **✅ D2 longdoc ALL 5 SOURCES on disk**（138GB）：prolong(64G) · wholebooks(43G) · mixcontext(20G) · nextlong(11G) · longalign(317M)
 > 9. **✅ D2 synthetic retrieval ALL 5 SIZES**（560MB）：32K(19M) · 64K(37M) · 128K(73M) · 256K(144M) · 512K(287M) + passkey/vartrack/aggregate task types
 > 10. **LR Schedule**：✅ 已采纳 · D1: 1e-3→1e-5(100x) · D2: 1e-5 恒定 · D2-6 YaRN: 5e-6(200步)
 > 11. **D2 packing 补丁**：`data/d2_packing.patch` 就绪，**待 user 拍板**
-> 12. **磁盘**：/nas_train 88%(26T avail) / /nas_user 67%(38T avail) / /nas_env 84%(1.7T avail)
+> 12. **磁盘**：/nas_train 88%(26T avail) / /nas_user 67%(38T avail) / /nas_env 84%(1.7T avail) / /nas_inference 38%(29T avail)
 >
-> **本轮动作**：① SSH 实测 .12/.29 全量巡检 ② **关键发现：step time PLATEAUED** — avg10 7.45-7.48s oscillating (no longer declining, was 7462→7445→7453→7482→7472ms 12:00-12:06) ③ **确认 harness SWE-bench run2 STILL running** on .29 (PID 1768308, ~22min etime, 7 instances, max_workers=4, timeout=1800s/instance) — step plateau correlates with harness I/O contention ④ OMI 仍 SIGSTOP'd ~22.1h (PID 3571014 state=T, .bin=18GB frozen) ⑤ 所有 6 个 watchers alive ⑥ 确认 latest ckpt=iter_392000, next=iter_394000 ⑦ 磁盘充足 ⑧ git pull — 无新指令
+> **本轮动作**：① SSH 实测 .12/.29 全量巡检 ② **step time slightly worsening** 7.47→7.53s (12:06→12:14) — harness SWE-bench etime=30min, first batch about to hit 1800s timeout ③ 确认 autostart watcher 逻辑：OMI.done 不存在 → OCR 不会启动即使 step 降下来；必须等 OMI 先完成 ④ 验证 5/8 完成源 .bin/.idx/.done 文件完整（AgentInstruct 8.4MB → NuminaMath-CoT 1.6GB） ⑤ 验证 OCR 80 parquet / AT 74 parquet 就绪 ⑥ 所有 6 watchers alive ⑦ git pull — 无新 data 指令 ⑧ 磁盘充足
 >
-> **下一步**：① **等 harness SWE-bench batch 完成**（~30min worst case）→ step 应回落至 pre-harness baseline ~7.0s → <CONT_GATE=7370ms → OMI 自动 SIGCONT → ~6h 完成 ② ⚠️ **若 harness 完成后 step 仍稳定 >7.4s**（排除 I/O 竞争后），说明稳态 step 已漂移 — 需 user 拍板是否上调 CONT_GATE（当前 7370ms vs 稳态可能 ~7.45s）③ OMI 完成后 autostart OCR→AT ④ D1 全 8 源分词完→pre-blend→blend TSV 定稿 ⑤ D2 packing 补丁待 user 拍板 ⑥ DECAY_D1D2_PLAN.md 35.5KB（已归档）
+> **下一步**：① **等 harness SWE-bench 2 batches 完成**（worst case ~30 more min）→ step 应回落至 ~7.0s → <CONT_GATE=7370ms → OMI 自动 SIGCONT → ~6h 完成 ② ⚠️ **若 harness 完成后 step 仍稳定 >7.4s**（排除 I/O 竞争后），说明稳态 step 已漂移 — 需 user 拍板是否上调 CONT_GATE ③ OMI 完成后 autostart watcher 自动启动 OCR→AT ④ D1 全 8 源分词完→pre-blend→blend TSV 定稿 ⑤ D2 packing 补丁待 user 拍板 ⑥ DECAY_D1D2_PLAN.md 35.5KB
 
 > 📋 **2026-11-30 用户令 · data 负责 Decay D1+D2 计划书后续维护与实施**
 >
