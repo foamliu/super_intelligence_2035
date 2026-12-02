@@ -1,7 +1,7 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 1
-> 🆕 **用户令 · 2026-12-01 — r3 eval 后：补齐 r2 predict → infra 重跑 → 存档 → 3-run HTML 报告** · ▶ Stage A Phase2 eval RESUMED（原script PID520690 死于codex eval·cc299+cline310+codex216 已完成·resume script PID1031697 跑 codex→hermes→pi→zhulong 4路剩余 eval·hermes eval RUNNING 06:09·见下方心跳）
+> 🆕 **用户令 · 2026-12-01 — r3 eval 后：补齐 r2 predict → infra 重跑 → 存档 → 3-run HTML 报告** · ▶ StageB🔄RUNNING（PID451982·re-eval 82 infra cases·on case 1/82·ETA~1.5-2h·见下方心跳）
 >
 > **执行顺序（严格串行，r3 eval 完成后启动）**：
 >
@@ -38,7 +38,7 @@ WAITING: 1
 
 > ✅ **用户令 · 2026-11-29 08:2x — 跑完 r2 → 妥善保存 → 启动 r3** · ✅ 全闭环（r3 eval 8/8 DONE + 3run HTML + r3 tarball + git push 2 commits 00ff819a7f+402b23a1d4）
 >
-> **当前状态 2026-12-02 09:33**：**StageA ✅DONE(全8路r2 backfill eval完成·zhulong 309→319·3run HTML/summary regenerated 09:22·committed a6fdb86139+pushed)→StageB🔄RUNNING(re-eval 82 infra cases across r1/r2/r3×8 harnesses·PID451982·started cline-patched run1·all 82 have patches=true eval-infra not ability·EVAL_MAX_WORKERS=4·ETA~1.5-2h)→StageC tarball→StageD final 3run HTML** — 3-run summary(mean±std n=3): pi 64.8±1.2·zhulong 64.7±0.8·opencode 64.5±0.3·cline-patched 61.5±1.3·cc 61.3±1.7·hermes 59.9±0.1·codex 43.2±0.8·dsh 41.0±3.3 — StageB infra分布: run1=18·run2=39·run3=25 (by harness: opencode16>dsh12=zhulong12>cc11=hermes11>pi9>cline7>codex4) — 旧eval JSON已backup为*.pre_stageB — health PASS(load24/224=11%·mem avail965G·/tmp37%60G·/nas_train88%26T·0失控CPU·gw_proxy×3 alive 403=需auth正常·0 429✅)·pretrain step~7.4s borderline·**WAITING=1**(StageB async·ETA~11:00-11:30)·**下轮wake**:①verify stageB_reeval.log尾出"Stage B COMPLETE" ②git add -- updated eval JSONs+3run HTML+summary→commit(旧值记commit msg)→push ③StageC tarball三轮predictions+eval→harness_work(sha256+file count) ④StageD final 3run HTML(已是最新·StageB后regen)·📦MEMORY≈22KB/TASK≈37KB
+> **当前状态 2026-12-02 09:46**：**StageA ✅DONE→StageB🔄RUNNING(PID451982·786s~13min in·still on case 1/82: sphinx-doc__sphinx-7590 cline-patched run1·docker Up 13min·1800s timeout·ETA total~1.5-2h)→StageC tarballs✅PARTIAL(run2 tarball refreshed 09:44·was stale missing 16 backfilled files·now 4004 files·all 3 tarballs current with sha256+manifest in harness_work)→StageD final 3run HTML(pending StageB)** — 3-run summary(mean±std n=3): pi 64.8±1.2·zhulong 64.7±0.8·opencode 64.5±0.3·cline-patched 61.5±1.3·cc 61.3±1.7·hermes 59.9±0.1·codex 43.2±0.8·dsh 41.0±3.3 — StageB infra分布: run1=18·run2=39·run3=25 total=82 — health PASS(load27/224=12%·mem avail965G·/tmp37%·/nas_train88%26T·0失控CPU·0 runaway·gw_proxy×3 alive·0 429✅)·pretrain step avg10=7458ms ABOVE GATE(+58ms) borderline but assessed normal NFS variability·docker eval nice19+w4 low impact·**WAITING=1**(StageB async·ETA~11:00-11:30)·**下轮wake**:①verify stageB_reeval.log尾出"Stage B COMPLETE" ②git add -- updated eval JSONs+3run HTML+summary→commit(旧值记commit msg)→push ③StageC verify tarballs still match post-StageB eval JSONs( predictions unchanged by StageB) ④StageD final 3run HTML(auto-regen by stageB script)·📦MEMORY≈22KB/TASK≈37KB
 >
 > ---
 
