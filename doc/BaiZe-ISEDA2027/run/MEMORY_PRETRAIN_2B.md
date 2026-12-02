@@ -1,30 +1,30 @@
 WAITING: 0
 
-## 进度快照（#4009 · 2026-12-03 05:40）
+## 进度快照（#4010 · 2026-12-03 05:51）
 
-**S2 训练健康**：✅ HEALTHY (0NaN/0skip, loss~1.492 stable, GPU 95-100%) — iter=401840/700000 (57.4%, +110 from #4008), loss avg10≈1.492 (range 1.478-1.502; last=1.4778@401840), GPU .29 8/8 95-100%; **step avg10≈7410ms ABOVE GATE ⚠️** (-18ms from #4008's 7428ms; 5/10≥7400ms, 0/10≥7600ms; max=7598.4 barely under 7600; AT I/O pressure persists from data SIGCONT at 05:18 but step time improving); grad norm 0.076-0.227 (one elevated 0.227@401780, rest 0.076-0.134 normal); **400k eval DONE ✅ 60.50%**; pretrain read-only per 11-28 exception
-- step avg10≈7410ms (window 401750-401840: 7516/7347/7196/7401/7488/7348/7547/7598/7336/7324; **5/10≥7400ms, 0/10≥7600ms, max=7598, last=7324**) | loss avg10≈1.492 (range 1.478-1.502; last=1.4778@401840) | 0NaN/0skip ✅ (51840+ clean) | grad norm 0.076-0.227 normal (one 0.227 spike@401780)
-- GPU .29: 8/8 95-100% ~73-74GB/81GB ✅ | LR=1e-3 (S2 stable) | loss-scale=1.0
-- 系统内存 .29: MemAvail=954G | swap 7G/7G (si/so=0) ✅ | load .29=24.58 | vmstat si/so=0
+**S2 训练健康**：✅ HEALTHY (0NaN/0skip, loss~1.493 stable, GPU 96-100%) — iter=401920/700000 (57.4%, +80 from #4009), loss avg10≈1.493 (range 1.478-1.509; last=1.4883@401920), GPU .29 8/8 96-100%; **step avg10≈7522ms ABOVE 7500ms AT THRESHOLD 🔴** (+112ms from #4009's 7410ms; 8/10≥7400ms, 2/10≥7600ms; max=7779.3; trend REVERSED from improving to worsening — AT I/O pressure from AgentTrove tokenization ~99% on .12 persists); grad norm 0.076-0.127 (normal, no spikes in recent window); **400k eval DONE ✅ 60.50%**; pretrain read-only per 11-28 exception
+- step avg10≈7522ms (window 401830-401920: 7335.6/7324.1/7632.6/7528.1/7603.5/7779.3/7563.5/7405.5/7492.6/7557.2; **8/10≥7400ms, 2/10≥7600ms, max=7779.3, last=7557.2**) | loss avg10≈1.493 (range 1.478-1.509; last=1.4883@401920) | 0NaN/0skip ✅ (51920+ clean) | grad norm 0.076-0.127 normal
+- GPU .29: 8/8 96-100% ~73-74GB/81GB ✅ | LR=1e-3 (S2 stable) | loss-scale=1.0
+- 系统内存 .29: MemAvail=954G | swap 7G/7G (si/so=0) ✅ | load .29=28.62 (up from 24.58) | vmstat si/so=0
 - **0 docker** | pretrain_launcher .29 PID 78322 alive ~4.40d | autoqueue PID 1952828 alive ~4.23d | **no llama-server** (eval idle)
 
-**Step time 趋势**：avg10≈7410ms **ABOVE GATE ⚠️** (-18ms from #4008's 7428ms, improving). Window 401750-401840: min=7196, max=7598, **5/10≥7400ms (improved from 6/10), 0/10≥7600ms (max=7598 barely under)**. Trend: #4007=7378(GATE CLEARED ✅)→#4008=7428(+50, ABOVE ⚠️)→#4009=7410(**-18, ABOVE ⚠️ but improving**). AT I/O pressure persists from data SIGCONT at 05:18, but step time trending down — last 4 steps all <7400ms (7348/7547→no, 7336/7324 yes). AT watcher threshold: re-SIGSTOP if avg10>7500ms — currently 7410<7500, not triggered. **Assessment: ABOVE GATE ⚠️ but improving. Training core healthy (0NaN/0skip, loss stable, GPU 95-100%). Step time self-regulating below 7500ms threshold. Per 11-28 exception: pretrain read-only.**
+**Step time 趋势**：avg10≈7522ms **ABOVE 7500ms AT THRESHOLD 🔴** (+112ms from #4009's 7410ms, trend REVERSED). Window 401830-401920: min=7324, max=7779, **8/10≥7400ms (worse from 5/10), 2/10≥7600ms (worse from 0/10)**. Trend: #4007=7378(GATE CLEARED ✅)→#4008=7428(+50, ABOVE ⚠️)→#4009=7410(-18, ABOVE ⚠️ improving)→#4010=7522(**+112, ABOVE 7500ms AT threshold 🔴, REVERSED**). Data line's at_step_watcher (.12, PID 489796, STOP@7500/CONT@7400) should detect avg10>7500ms and re-SIGSTOP AgentTrove imminently — data's R1475 heartbeat (~05:46) showed avg10=7440ms (below 7500, not yet triggered); pretrain's observation (~05:51) shows 7522ms (above 7500, threshold crossed). AT is ~99% done (.bin=31.72GB, ~7.93B tok). **Assessment: Training core healthy (0NaN/0skip, loss stable, GPU 96-100%, memory healthy). Step time crossed 7500ms AT re-SIGSTOP threshold — data watcher should re-SIGSTOP AT to relieve I/O. Per 11-28 exception: pretrain read-only.**
 
-**Loss**：avg10≈1.492 (range 1.478-1.502). Last=1.4778@401840 — stable, no degradation.
-**Grad norm**：0.076-0.227 (one elevated 0.227@401780, rest 0.076-0.134 normal). All within historical range, no NaN/skip resulted.
+**Loss**：avg10≈1.493 (range 1.478-1.509). Last=1.4883@401920 — stable, no degradation.
+**Grad norm**：0.076-0.127 (normal, no spikes in recent window). Earlier 0.926@401640 and 0.418@401660 both recovered immediately.
 
-**L1 评测**：**400k DONE ✅ harness_avg=60.50%** (report 64/64, 46KB) | 390k=60.62% | eval_next=410k (ETA ~22:30 Dec 3)
+**L1 评测**：**400k DONE ✅ harness_avg=60.50%** (report 64/64, 46KB) | 390k=60.62% | eval_next=410k (ETA ~09:00 Dec 3)
 - autoqueue PID=1952828 alive (~4.23d), eval_running=none (idle, next check 300s)
 
 **待决策（✅ 全部放行 · 2026-12-02 用户令）**：D1 LR 1e-3→1e-5(100x) / D2 1e-5 恒定 / D2-6 YaRN 5e-6(200步) — 已放行 | D1+D2 计划书 #3791 五条意见 — 已放行 | D2 packing 补丁 #3833 审阅通过 — 已放行
 
-**当前动作**：只读监控（S2 iter=401840; step avg10≈7410ms ABOVE GATE ⚠️ but improving (-18ms from #4008; 5/10≥7400ms, 0/10≥7600ms, max=7598; below 7500ms re-SIGSTOP threshold); 0NaN/0skip 51840+ clean; loss~1.492 stable; GPU .29 8/8 95-100%; 400k eval DONE 60.50%; autoqueue idle eval_next=410k; MemAvail=954G si/so=0; load=24.58; 0 docker; pretrain_launcher PID 78322 alive ~4.40d; autoqueue PID 1952828 alive ~4.23d; grad norm 0.076-0.227 normal; latest ckpt=400k; next ckpt 402k ETA ~06:30 Dec 3; pretrain read-only）
+**当前动作**：只读监控（S2 iter=401920; step avg10≈7522ms ABOVE 7500ms AT THRESHOLD 🔴 (+112ms from #4009; 8/10≥7400ms, 2/10≥7600ms, max=7779.3; trend REVERSED from improving); 0NaN/0skip 51920+ clean; loss~1.493 stable; GPU .29 8/8 96-100%; 400k eval DONE 60.50%; autoqueue idle eval_next=410k; MemAvail=954G si/so=0; load=28.62; 0 docker; pretrain_launcher PID 78322 alive ~4.40d; autoqueue PID 1952828 alive ~4.23d; grad norm 0.076-0.127 normal; latest ckpt=400k; next ckpt 402k ETA ~06:00 Dec 3; data at_step_watcher should re-SIGSTOP AT imminently; pretrain read-only）
 
-**下一步**：Continue read-only monitoring. Step time ABOVE gate (7410ms) but improving (-18ms), last 2 steps <7350ms. Watch: ② step time — if avg10 approaches 7500ms, AT watcher will re-SIGSTOP → step should recover; if continues improving may clear gate next round; ③ 410k eval (~22:30 Dec 3); ④ NaN/skip/loss anomaly; ⑤ 402k ckpt save (~06:30 Dec 3). D1/D2 follows S2 completion (~700k).
+**下一步**：Continue read-only monitoring. Step time crossed 7500ms AT threshold (7522ms) — data watcher should re-SIGSTOP AgentTrove → I/O pressure should drop → step time should recover. Watch: ① step time recovery after AT re-SIGSTOP (expect avg10 to drop below 7500ms, ideally below 7400ms gate); ② 402k ckpt save (~06:00 Dec 3); ③ 410k eval (~09:00 Dec 3); ④ NaN/skip/loss anomaly; ⑤ AT completion (AgentTrove ~99% done, finishing soon). D1/D2 follows S2 completion (~700k).
 
 ---
 
-> 📦 #4008（2026-12-03 05:27, 1 round read-only monitoring·S2 iter 401730·step avg10 7428ms ABOVE GATE ⚠️ (+50ms from #4007)·data SIGCONT'd AT at 05:18→I/O resumed→step re-elevated·6/10≥7400ms, 0/10≥7600ms·0NaN/0skip 51740·loss~1.493·grad norm 0.074-0.134 + 2 spikes (0.926/0.418)·400k eval DONE ✅ 60.50%·autoqueue idle eval_next=410k）→ daily-memories/2026-12-03.md；需要时再读。
+> 📦 #4008–#4009（2026-12-03 05:27~05:40, 2 rounds read-only monitoring·S2 iter 401730→401840·step avg10 7428→7410ms ABOVE GATE ⚠️ (improving -18ms)·6→5/10≥7400ms, 0/10≥7600ms·0NaN/0skip 51740→51840·loss~1.493→1.492·grad norm 0.074-0.227 + earlier spikes·400k eval DONE ✅ 60.50%·autoqueue idle eval_next=410k）→ daily-memories/2026-12-03.md；需要时再读。
 
 > 📦 #4006–#4007（2026-12-03 05:07~05:19, 2 rounds read-only monitoring·S2 iter 401610→401660·step avg10 7468→7378ms (ABOVE→BELOW gate, GATE CLEARED ✅)·data SIGSTOP'd AT at 05:00→I/O resolved·SIGCONT'd AT at 05:18→step recovered·0NaN/0skip 51610-51660·loss~1.492-1.494·grad norm 0.076-0.108 + 2 spikes (0.926/0.418)·400k eval DONE ✅ 60.50%·autoqueue idle eval_next=410k）→ daily-memories/2026-12-03.md；需要时再读。
 
