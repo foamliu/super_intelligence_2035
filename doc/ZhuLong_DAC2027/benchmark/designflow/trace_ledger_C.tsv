@@ -1583,3 +1583,4 @@ messages_jekw4.json	legendd	hfeg0plg78	394	layout_aether	parked		2026-11-30 09:4
 1794813263342_n7oew	kaixuanx	hfeg0plg57	25	physical_verify	parked		2026-12-03 03:44	dup of SpfMosLengthRewrite-001 (same trace n7oew/kaixuanx: SPF transistor L=39nm->36nm batch replace+verify); r1834 dedup
 1795697939628_c0g9j.messages.json	sharonl	hfeg0plg09	79	physical_verify	case	EDA-Eval-DesignFlow-EfuseGdsGen-001	2026-12-03 04:21	
 1789549537048_3k7w4	ivyli	hfeg0pkn003	106	physical_verify	case	EDA-Eval-DesignFlow-DanglingPinCheckSplit-001	2026-12-03 04:51	
+1795570794950_1ma4n	zongjiuh	hfeg0plg82	23	physical_verify	case	EDA-Eval-DesignFlow-SpfNetCapVariantDiff-001	2026-12-03 05:28	
