@@ -1,27 +1,32 @@
 # ZHULONG_TASK.md — ZhuLong（DAC2027）EDA 消融评测 · 合并任务书
 
-> ## 🔴 2026-12-01 用户令（最新）— **每次新 run 起跑前必须重跑 build_lite.py 刷新 roster** · 覆盖体温计常规流程
+> ## 🔴 2026-12-02 用户令（最新）— **名册锁定不变 · 不再每 run 重建** · 覆盖 12-01 的 build_lite.py 令
 
-> **用户原话**：「安排 zhulong 每次新 run 启动前，别忘了重跑 build_lite.py」
+> **用户原话**：「修改之前的用户令：每 run 之前用 build_lite 重建名册 → 名册不变」+「清理 zhulong 任务书中与此冲突的措辞」。
 
-> **一、背景**：designflow 在持续做 dedup / roster 调整，`eval/cases_lite.txt` 会变（如 11-30 的 rebuild 换了 202 题）。r15 用了旧 roster、r16 才用新 roster——如果起跑前不刷新，可能跑的是过期 roster。用户令：**每次新 run 起跑前，重跑 `build_lite.py` 确保 roster 最新。**
+> **一、背景**：12-01 令要求每 run 前重跑 `build_lite.py` 刷新 roster，但 r19 起跑时 `build_lite.py` 因 `OcCtrlOptLogicProduce-001` 的 `test` 字段是 dict 而失败 ⇒ r19 BLOCKED，体温计循环停滞。根因：designflow 持续改 case，`build_lite.py` 会把最新（含坏 case）的池拉进 roster，反而让体温计跑不动。用户裁定：**放弃「每 run 重建 roster」，改为锁定当前名册不变。**
 
-> **二、动作（嵌入体温计每轮起跑流程）**
-> 在现有「起跑前 restart_hub + strict canary 两证 + 身份四证」之后、`run_batch.sh` 之前，**新增一步**：
-> 1. `cd /nasdata/app.e0031982/code/EDA-Flow-Bench && python3 scripts/build_lite.py`
-> 2. 检查输出：`eval/cases_lite.txt` 是否有变化（行数必须 = 500，0 retired，0 duplicate case_id）
-> 3. 记录起跑时的 `cases_lite.txt` 哈希（sha256）到 `status_thermo_r<N>.roster_sha`，与 `repo_commit` 一起写进 meta
-> 4. 若 build_lite.py 失败或 roster 异常（行数≠500 / 有 retired / 有 duplicate）⇒ **不起跑**，记 infra + standby 等用户裁定
+> **二、新流程（覆盖 12-01 令的「每 run 前 build_lite.py」）**
+> - **名册锁定**：`eval/cases_lite.txt` 固定为当前版本（roster_sha=`11a4e1d14f519f8915e8f5620a452dfae46172272bfae58482626ca664fa0cde`，即 r18 起跑时 build_lite.py 产出的那份），**不再每 run 重建**。
+> - 起跑前**不跑** `build_lite.py`，直接用锁定的 `eval/cases_lite.txt`。
+> - 仍记录起跑时的 `cases_lite.txt` sha256 到 `status_thermo_r<N>.roster_sha`（应恒等于锁定值）。
+> - 若 designflow 后续做了去重 / 质量修复需要换 roster ⇒ **由用户令显式触发**重建，agent 不自决。
 
 > **三、约束**
-> - 🚫 不改 build_lite.py 本身（那是 designflow 的脚本）。
-> - 🚫 不手动编辑 cases_lite.txt（只通过 build_lite.py 生成）。
-> - roster 变化不影响轮级判据（CLEAN/MIXED 仍按 Lite-only 口径判：看 run 期间 Lite-500 判分文件是否实质变化）。
-> - 当前 r16 跑中（不中断），**r17 起执行新流程**。
+> - 🚫 不跑 `build_lite.py`（除非用户令）。
+> - 🚫 不手动编辑 `cases_lite.txt`。
+> - roster 锁定不影响轮级判据（CLEAN/MIXED 仍按 Lite-only 口径判：看 run 期间 Lite-500 判分文件是否实质变化）。
+> - r19 BLOCKED 解除：用锁定 roster 直接起跑（绕过 `OcCtrlOptLogicProduce-001` 坏 case 对 build 的阻塞）。
 
 > **四、其余不变**
 > - 体温计循环不停（只有用户令才停）。
 > - 500 cases / workers=4 / doubao-seed-2.0-pro-cloud / thinking low / 不拼接 / 不 --skip-done / 不改题与判分。
+
+---
+
+> ## ✅ 2026-12-01 用户令（已覆盖）— ~~每次新 run 起跑前必须重跑 build_lite.py 刷新 roster~~ → 见上方 12-02 令
+
+> 原 12-01 令要求每 run 前重跑 `build_lite.py`，r18 已执行（roster_sha=`11a4e1d1...`）；r19 因 `OcCtrlOptLogicProduce-001` test=dict 导致 build 失败而 BLOCKED。**12-02 令已将其改为名册锁定不变，12-01 令的「每 run 重建」部分作废**，其余（记录 roster_sha、起跑前 canary 等）仍有效。
 
 ---
 
