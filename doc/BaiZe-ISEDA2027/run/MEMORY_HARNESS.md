@@ -38,7 +38,7 @@ WAITING: 1
 
 > ✅ **用户令 · 2026-11-29 08:2x — 跑完 r2 → 妥善保存 → 启动 r3** · ✅ 全闭环（r3 eval 8/8 DONE + 3run HTML + r3 tarball + git push 2 commits 00ff819a7f+402b23a1d4）
 >
-> **当前状态 2026-12-02 19:04（wake验证）**：**消融实验 ALL 5 GROUPS RUNNING·patch全有效** — 5组进度: none=257/500(59非空=23%·PID1647504 etimes9282s=155min·~1.66/min·ETA~2.4h)·low=23/500(21非空=91%·PID811983 etimes3105s=52min·~0.44/min·ETA~17.9h)·medium=7/500(6非空=86%·PID1804168 etimes2279s=38min·~0.18/min·ETA~44.6h)·high=4/500(4非空=100%·PID1804171 etimes2279s=38min·~0.11/min·ETA~78.5h)·xhigh=7/500(7非空=100%·PID1804174 etimes2279s=38min·~0.18/min·ETA~44.6h) — 最新patch均有效(none mpl-20676 3219B·low django-10097 630B·medium astropy-13977 4780B·high astropy-13398 15264B·xhigh astropy-14096 881B) — health PASS(load29/224=13%·mem avail961G·gw_proxy×3 alive PIDs445107/445108/2111028·guard931671✅·harness总CPU<7%/proc·nice19✅)·pretrain step~7.5s ABOVE GATE但根因NFS spike非harness·📦MEMORY≈28.4KB/TASK≈28.6KB(均≤32KB✅)
+> **当前状态 2026-12-02 19:14（wake验证）**：**消融实验 ALL 5 GROUPS RUNNING·patch有效** — 5组进度: none=259/500(61非空=24%·PID1647504 etimes9643s=161min·rate0.20/min·ETA~20h)·low=27/500(26非空=96%·PID811983 etimes3466s=58min·rate0.40/min·ETA~20h)·medium=10/500(10非空=100%·PID1804168 etimes2640s=44min·rate0.30/min·ETA~27h)·high=5/500(5非空=100%·PID1804171 etimes2640s=44min·rate0.10/min·ETA~83h)·xhigh=12/500(12非空=100%·PID1804174 etimes2640s=44min·rate0.50/min·ETA~16h) — **关键发现:thinking=none非空率仅24%·low及以上≥96%** — 5组PID全活·每组均有active child run_single.py — health PASS(load29.8/224=13%·mem avail962G·gw_proxy×3 alive PIDs445107/445108/2111028·guard931671✅·nice19✅)·pretrain step avg10=7553ms=7.55s ABOVE GATE但根因NFS spike非harness·消融计划=5levels×3runs=15run·当前仅run1×5在跑·**无eval watcher:predict完成后需手动触发eval**·📦MEMORY≈28.6KB/TASK≈28.6KB(均≤32KB✅)
 >
 > ---
 
