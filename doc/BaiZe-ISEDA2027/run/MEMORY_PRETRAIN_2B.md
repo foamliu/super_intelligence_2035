@@ -1,33 +1,33 @@
 WAITING: 0
 
-## 进度快照（#3982 · 2026-12-03 00:51）
+## 进度快照（#3983 · 2026-12-03 01:00）
 
-**S2 训练健康**：✅ HEALTHY (0NaN/0skip, loss stable, GPU 100%) — iter=399510/700000 (57.1%) advancing (+90 from #3981), 0NaN/0skip (49510+ clean), loss stable ~1.482 (1.472-1.493), GPU .29 8/8 100%; **step avg10≈7435ms ABOVE GATE ⚠️ IMPROVING (-32ms from #3981's 7467ms; gap +35ms above 7400 gate — but latest 4 readings ALL below gate, trending DOWN)**; **0/11 spikes ≥7800ms** (highest 7618@399430); **5/11 below gate**; **latest 3 readings 7247/7263/7270ms — avg=7260ms WELL BELOW GATE**; grad norm 0.074-0.217 (0.217 one-off@399400, rest 0.074-0.121 normal); 398k ckpt saved ✅; AT watcher active on .12 (PID 489796, etimes≈14364s, watching PID 3666179 AgentTrove tokenization); pretrain read-only per 11-28 exception
-- next ckpt=iter_0400000 (ETA ~01:50 Dec 3) | **390k L1 eval DONE ✅ harness_avg=60.62%** (report 63/63, 46KB) | eval_next=400k (autoqueue gate step≤7.4s — **MARGINALLY BLOCKED: avg10≈7435ms above gate by 35ms, but IMPROVING — latest 4 readings all below gate, avg10 should drop below 7400 within 1-2 log entries**)
-- step avg11≈7429ms **ABOVE GATE ⚠️ IMPROVING** (window 399410-399510: 7374/7429/7618/7552/7588/7558/7499/7322/7247/7263/7270ms; **0/11 ≥7800ms, 5/11 below gate**) | avg10≈7435ms (above 7400 gate by 35ms, was 7467ms in #3981 — improving) | loss avg11≈1.482 (range 1.472-1.493; last=1.4753@399510) | 0NaN/0skip ✅ (49510+ clean) | grad norm 0.074-0.217 (0.217 one-off@399400)
-- GPU .29: 8/8 100% util ~74GB/81GB ✅ (46-55°C) | LR=1e-3 (S2 stable) | loss-scale=1.0
-- 系统内存 .29: MemAvail=957G | swap 7G/7G (full but si/so=0) ✅ | load 30.03 | vmstat si/so=0 | .12: MemAvail=913G swap 1G/7G load 25.88 si/so=0
-- **0 docker containers** (both .29 and .12) | **AT watcher active on .12** (PID 489796, etimes≈14364s, watching PID 3666179 AgentTrove tokenization)
+**S2 训练健康**：✅ HEALTHY (0NaN/0skip, loss stable, GPU 100%) — iter=399580/700000 (57.1%) advancing (+70 from #3982), 0NaN/0skip (49580+ clean), loss stable ~1.478 (1.463-1.493), GPU .29 8/8 95-100%; **step avg10≈7347ms BELOW GATE ✅** (-88ms from #3982's 7435ms; gap -53ms below 7400 gate — gate CLEARED); **0/11 spikes ≥7800ms** (highest 7615@399540); **7/11 below gate**; **latest 3 readings 7281/7239/7418ms — avg=7313ms BELOW GATE**; grad norm 0.074-0.121 (0.107 one-off@399580, rest 0.074-0.099 normal); 398k ckpt saved ✅; AT watcher active on .12 (PID 489796, etimes≈14685s, watching PID 3666179 AgentTrove tokenization still alive etimes≈22745s); pretrain read-only per 11-28 exception
+- next ckpt=iter_0400000 (ETA ~01:50 Dec 3, ~420 iters away at ~7.35s/step) | **390k L1 eval DONE ✅ harness_avg=60.62%** (report 63/63, 46KB) | eval_next=400k (autoqueue gate step≤7.4s — **✅ UNBLOCKED: avg10≈7347ms below 7400 gate by 53ms — autoqueue will eval 400k when ckpt appears**)
+- step avg11≈7344ms **BELOW GATE ✅** (window 399480-399580: 7322/7247/7263/7270/7235/7426/7615/7475/7281/7239/7418ms; **0/11 ≥7800ms, 7/11 below gate**) | avg10≈7347ms (below 7400 gate by 53ms, was 7435ms in #3982 — improved -88ms) | loss avg11≈1.478 (range 1.463-1.493; last=1.4633@399580) | 0NaN/0skip ✅ (49580+ clean) | grad norm 0.074-0.121 (0.107 one-off@399580)
+- GPU .29: 8/8 95-100% util ~74GB/81GB ✅ (57-63°C) | LR=1e-3 (S2 stable) | loss-scale=1.0
+- 系统内存 .29: MemAvail=956G | swap 7G/7G (full but si/so=0) ✅ | load 30.94 | vmstat si/so=0 | .12: MemAvail=911G swap 1G/7G load 28.92 si/so=0
+- **0 docker containers** (both .29 and .12) | **AT watcher active on .12** (PID 489796, etimes≈14685s≈4.1h, watching PID 3666179 AgentTrove tokenization still alive etimes≈22745s≈6.3h)
 
-**Step time 趋势**：avg10≈7435ms **IMPROVING** (was 7467ms/+67ms in #3981, was 7418ms/+18ms in #3980 — dropped 32ms this round; latest 4 readings 7322/7247/7263/7270ms ALL below gate, latest 3 avg=7260ms). 0 spikes ≥7800ms. **Assessment: ✅ Training HEALTHY (0NaN/0skip, loss stable, GPU 100%) — step time trending DOWN, should drop below 7400 gate within 1-2 log entries. Pretrain read-only per 11-28 exception. ⚠️ 若 step time 长期 >7.4s 按任务书红线记待运维处理。**
+**Step time 趋势**：avg10≈7347ms **BELOW GATE ✅ CLEARED** (was 7435ms/+35ms in #3982, was 7467ms/+67ms in #3981 — dropped 88ms this round; latest 3 readings 7281/7239/7418ms avg=7313ms below gate). 0 spikes ≥7800ms. **Assessment: ✅ Training HEALTHY (0NaN/0skip, loss stable, GPU 100%) — step time NOW BELOW 7400 gate. 400k eval gate UNBLOCKED. Pretrain read-only per 11-28 exception.**
 
-**Grad norm 观察**：Range 0.074-0.217 in avg11 window (0.217 one-off@399400, rest 0.074-0.121). **Assessment: normal, no training degradation**.
+**Grad norm 观察**：Range 0.074-0.121 in avg11 window (0.107 one-off@399580, rest 0.074-0.099). **Assessment: normal, no training degradation**.
 
 **L1 评测**：390k DONE ✅ harness_avg=**60.62%** (report 63/63 ckpts up to 390k, 46KB)
 - autoqueue PID=1952828 alive (~4.0d uptime), **eval_running=none** (idle polling 300s)
 - **eval_next=400k** (next 10k boundary; ETA ~01:50 Dec 3)
-- ⚠️ **autoqueue step gate MARGINALLY BLOCKED but IMPROVING**: avg10≈7435ms above 7400 gate by 35ms (was 67ms in #3981) — latest 4 readings all below gate, avg10 should drop below 7400 within 1-2 log entries. autoqueue will skip+retry when 400k ckpt appears. Eval proceeds when avg10 drops below 7400.
+- ✅ **autoqueue step gate UNBLOCKED**: avg10≈7347ms below 7400 gate by 53ms (was 7435ms/+35ms in #3982). When 400k ckpt saves (~01:50 Dec 3), autoqueue will start eval automatically.
 
 **待决策（✅ 全部放行 · 2026-12-02 用户令）**：
 - ✅ **LR Schedule 修正**：D1 1e-3→1e-5(100x decay) / D2 1e-5 恒定 / D2-6 YaRN 5e-6(200步) — 已放行
 - ✅ **D1+D2 计划书**：pretrain #3791 五条意见均生效 — 已放行
 - ✅ **D2 packing 补丁**：pretrain #3833 审阅通过，D2 启动前应用 d2_packing.patch — 已放行
 
-**Research 日报 12-02**：mtime 03:10 (unchanged), no new pretrain-specific actionable items.
+**Research 日报 12-03**：mtime 00:17 Dec 3. Pretrain advice: generative curation (LLM spec-based data cleaning) vs rule+classifier A/B — data strategy consideration for future data pipeline, not immediately actionable for S2 monitoring.
 
-**当前动作**：只读监控（S2 iter=399510; step avg10≈7435ms ABOVE GATE ⚠️ IMPROVING (-32ms from #3981; latest 4 readings all below gate, latest 3 avg=7260ms — trending DOWN; 0 spikes ≥7800ms; 5/11 below gate); AT watcher .12 PID 489796 alive (4.0h); 0NaN/0skip 49510+ clean; loss~1.482; GPU .29 8/8 100%; 398k ckpt saved ✅; load 30.03; si/so=0; grad norm 0.074-0.217 normal; 390k eval DONE 60.62%; autoqueue idle (400k eval marginally gated but improving); next ckpt+eval 400k ~01:50 Dec 3; pretrain read-only per 11-28 exception）
+**当前动作**：只读监控（S2 iter=399580; step avg10≈7347ms BELOW GATE ✅ CLEARED (-88ms from #3982; latest 3 avg=7313ms below gate; 0 spikes ≥7800ms; 7/11 below gate); AT watcher .12 PID 489796 alive (4.1h, target PID 3666179 alive 6.3h); 0NaN/0skip 49580+ clean; loss~1.478; GPU .29 8/8 95-100%; 398k ckpt saved ✅; load 30.94; si/so=0; grad norm 0.074-0.121 normal; 390k eval DONE 60.62%; autoqueue idle (400k eval gate UNBLOCKED — will auto-start when 400k ckpt saves ~01:50 Dec 3); next ckpt 400k ~01:50 Dec 3; pretrain read-only per 11-28 exception）
 
-**下一步**：Continue read-only monitoring. avg10≈7435ms is 35ms above 7400 gate but IMPROVING — latest 4 readings all below gate. Watch for: ① avg10 dropping below 7400 (imminent — should happen within 1-2 log entries → 400k eval unblock when ckpt appears ~01:50); ② 400k ckpt save — autoqueue will gate-check; ③ any NaN/skip/loss anomaly. D1/D2 launch follows S2 completion (~700k). ⚠️ If step time persistently >7.4s, record as 待运维处理 per task book red line.
+**下一步**：Continue read-only monitoring. avg10≈7347ms is now BELOW 7400 gate ✅ — 400k eval gate unblocked. Watch for: ① 400k ckpt save (~01:50 Dec 3) — autoqueue should auto-start 400k L1 eval; ② verify 400k eval completes without pushing step time >7.4s; ③ any NaN/skip/loss anomaly. D1/D2 launch follows S2 completion (~700k). ⚠️ If step time persistently >7.4s, record as 待运维处理 per task book red line.
 ---
 
 > 📦 #3981（2026-12-03 00:39, 只读监控·S2 iter=399420·step avg10≈7467ms ABOVE GATE ⚠️ OSCILLATING (+49ms from #3980; 0 spikes ≥7800ms; 4/11 below gate; latest 3 avg=7466ms)·0NaN/0skip 49420+ clean·loss~1.482·grad norm 0.077-0.217 normal·398k ckpt saved ✅·390k eval DONE 60.62%·autoqueue idle (400k eval marginally gated)）→ daily-memories/2026-12-03.md；需要时再读。
