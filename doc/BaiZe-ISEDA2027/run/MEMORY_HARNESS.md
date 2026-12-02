@@ -140,13 +140,13 @@ WAITING: 1
 
 ## 📊 进度快照
 
-PHASE:        12-01令StageB🔄RUNNING(PID3066941 alive etimes~7242s·batch 9/24 claude-code run2(7cases)·docker sweb.eval.sympy__sympy-19040 Up~22min·ETA~3-5h)·StageA✅DONE·StageC tarballs✅ALL3·StageD pending StageB(auto-regen)
-已完成:       11-29令08:2x全闭环(r2+r3+3run HTML+tarball)·12-01令StageA✅DONE(predict backfill+eval)·StageC tarballs✅ALL3(r1/r2/r3 in harness_work)·StageB 8/24 batches DONE: run1全7路DONE[cline312·cc316·codex220·hermes300·opencode322✅changed·pi331·dsh=0skip·zhulong328✅changed]+run2 cline-patched DONE[r=310 infra4→1]·now claude-code run2(7cases) RUNNING
-当前动作:     监控StageB reeval(PID3066941·batch 9/24 claude-code run2·docker sweb.eval.sympy__sympy-19040 Up~22min 100%CPU 1核·nice19+w4)·健康PASS(load40/224=18%·mem avail964G·0失控CPU·0 429·gw_proxy×3 alive·vmstat wa=0)·pretrain step avg10=7.53s略超gate 7.4s但<7.6s kill trigger·eval无I/O影响
-下一步:       ①tail stageB_reeval.log查claude-code run2完成+后续run2/run3 batches ②检查.pre_stageB备份齐全(应82个eval_id对应·现8个) ③StageB完后git add -- eval JSONs+3run HTML+summary→commit(旧值记msg)→push ④StageC verify tarballs ⑤StageD final 3run HTML(auto-regen) ⑥若pretrain avg10>7.6s持续2轮→kill StageB+report
-阻塞:         无(StageB async running·ETA~3-5h)
+PHASE:        全闭环待命·消融实验(zhulong thinking_none run1) RUNNING(PID1647504·4/500 done·~4.5min/题·ETA~37h·1worker串行)
+已完成:       11-29令08:2x全闭环(r1/r2/r3+3run HTML+tarball)·12-01令StageA/B/C/D全DONE(infra reeval+tarball+3run HTML+summary)·消融监控规则已立(commit 4beaf03047)
+当前动作:     例行健康巡检·监控消融predict(zhulong thinking_none)·修正前4轮心跳漏报(0→1 predict进程)
+下一步:       ①持续监控消融predict进度(现4/500) ②消融完成后触发eval ③git fetch查运维新令
+阻塞:         无
 ERROR_COUNT:  0
- 体积: TASK≈37KB / MEMORY≈26KB
+ 体积: TASK≈28.6KB / MEMORY≈26KB
 
 > 📋 **run2-eval + run3 执行计划（08:2x令·待predict完成后执行·严格串行）**
 > **阶段A收尾**：① run2 predict全8路各500(zhulong499?)完成 ② 重命名 default→_run2：`mv predictions_doubao_pro predictions_doubao_pro_run2` + `progress_doubao_pro_<h>.json→_run2` ③ eval每路：`cd swebench_verified_full && EVAL_TAG=doubao_pro_run2_ PRED_SUBDIR=predictions_doubao_pro_run2 RUN_ID_PREFIX=verified_full_run2 MODEL_SUFFIX=doubao-seed-2.0-pro-cloud nice -n19 OMP_NUM_THREADS=8 python3 run_verified_full.py eval --harness <h>`(CPU>8000%即kill·eval题重eval) ④ `python3 gen_report_doubao_pro_8way_repro.py` 生成r1vsr2对比(翻转矩阵+McNemar) ⑤ commit `harness: 11-29令 r2 done`
@@ -178,6 +178,7 @@ ERROR_COUNT:  0
   🔔 心跳 2026-12-02 16:26: **例行健康巡检·全闭环待命** — git fetch→0 ahead/0 behind(local==origin e1cae72f68·origin无harness新令仅data/designflow心跳)·0 harness eval/predict进程(top CPU全为pretrain python PID4071xxx~139%非本线)·guard PID931671 alive~12d(1041035s)✅·gw_proxy×3 alive~43h(156307-5s)✅·loop PID3857996 alive~26.5h(95446s)✅·load24.69/224=11%✅·mem avail963G✅·swap7G/8G(pretrain线·非harness)·/tmp37%✅·/nas_train88%✅·tarballs齐(run1 22M+run2 7.5M+run3 18M+full3run 98M+49M)·reports齐(3run 8.3K+run1 9K)·summary JSON齐(run/harness/reports/12K)·research日报2026-12-02(index@09:21未变·已核查无新增可执行项)·运维指令区全部✅闭环·无pending指令·StageA/B/C/D全DONE·FINAL 3-run results不变·**WAITING=1**(长睡等运维新令)·下轮wake: git fetch查新令·📦MEMORY=30.5KB/TASK=27.9KB(均≤32KB✅)
   🔔 心跳 2026-12-02 16:31: **例行健康巡检·全闭环待命** — git fetch→0 ahead/0 behind(origin无harness新令·仅pretrain心跳)·0 harness eval/predict进程(grep仅命中loop自身+cline-checkpoint-off PID3449130属pretrain线)·guard PID931671 alive~12d(1041310s)✅·gw_proxy×3 alive~43h(156621-3s)✅·loop PID3857996 alive~26.6h(95736s)✅·load25.77/224=12%✅·mem avail962G✅·swap7G/8G(pretrain线·非harness)·/tmp37%✅·/nas_train88%✅·tarballs齐(run1 22M+run2 7.5M+run3 18M+full3run 98M+49M)·reports齐(3run 8.3K+run1 9K)·summary JSON齐(run/harness/reports/12K)·research日报2026-12-02(03:10·index@09:21未变·harness建议5条仍为research级benchmark设计方向非当前已闭环工作可执行项)·运维指令区全部✅闭环·无pending指令·StageA/B/C/D全DONE·FINAL 3-run results不变·**WAITING=1**(长睡等运维新令)·下轮wake: git fetch查新令·📦MEMORY归档后~26KB/TASK=27.9KB(均≤32KB✅)
   🔔 心跳 2026-12-02 16:39: **例行健康巡检·全闭环待命** — git fetch→0 ahead/0 behind(origin无harness新令·仅designflow/data心跳)·0 harness eval/predict进程(grep仅命中loop PID3857996+guard PID931671+gw_proxy×3+cline-checkpoint-off PID3449130属pretrain线)·guard PID931671 alive~12d(1041837s)✅·gw_proxy×3 alive~43.7h(157148-50s)✅·loop PID3857996 alive~26.7h(96289s)✅·load25.72/224=12%✅·mem avail961G✅·swap7G/8G(pretrain线·非harness)·/tmp37%✅·/nas_train88%✅·tarballs齐(run1 22M+run2 7.5M+run3 18M+run1.gz 40M+full3run 98M+49M)·reports齐(3run 8.3K+run1 9K)·summary JSON齐(12K)·research日报2026-12-02(index@09:21未变·harness建议5条仍为research级benchmark设计方向非当前已闭环工作可执行项)·运维指令区全部✅闭环·无pending指令·StageA/B/C/D全DONE·FINAL 3-run results不变·**WAITING=1**(长睡等运维新令)·下轮wake: git fetch查新令·📦MEMORY=24.6KB/TASK=27.9KB(均≤32KB✅)
+  🔔 心跳 2026-12-02 16:51: **例行健康巡检·全闭环待命** — git fetch→0 ahead/0 behind(origin无harness新令·仅data心跳a4b1306754)·**修正前4轮漏报**: 发现1 harness predict进程(PID1647504 ppid=1 etimes~1082s·run_verified_full.py predict --harness zhulong --workers 1·输出predictions_zhulong_thinking_none_run1/·4/500 done·pcpu=0% rss=31M轻量·子进程run_single.py PID2619861 astropy-13579 running·前4轮心跳grep过窄漏报)·guard PID931671 alive~12d(1042464s)✅·gw_proxy×3 alive~43.9h(157928-s)✅·load24.88/224=11%✅·mem avail962G✅·/tmp37%✅·/nas_train88%✅·tarballs齐·reports齐·summary JSON齐·research日报2026-12-02(harness建议5条仍为research级benchmark设计方向非即时动作项)·运维指令区全部✅闭环·无pending指令·StageA/B/C/D全DONE·消融实验(zhulong thinking_none run1)进行中·**WAITING=1**(长睡等运维新令)·下轮wake: git fetch查新令+监控消融进度·📦MEMORY≈26KB/TASK≈28.6KB(均≤32KB✅)
 
 
 
