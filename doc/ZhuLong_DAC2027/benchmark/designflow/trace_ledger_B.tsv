@@ -1982,3 +1982,8 @@ rsipm	yansonw	hfeg0plg54	162	spice_sim	parked		2026-12-02 21:47	r1696: MQAP2 MCP
 1795596103457_3pg4u	thomas1w	hfeg0pjn100	106	eda_other	parked		2026-12-03 00:11	r1703 peek: /rundata/ddgoa/V0/simdir/verilog/thomaswu/libs_check script error analyze+fix+retest = verilog script debug-Q&A, off-B (verilog/libs not spice produce); hspice=5 minor kw
 1796037165690_36u9m	irene1li	hfeg0pkn002	363	spice_sim	claimed		2026-12-03 00:26	
 36u9m					case	EDA-Eval-DesignFlow-FinesimIncSyntaxCheckProduce-001	2026-12-03 00:41	
+1795692732941_im5xb.messages.json	zqzhan	hfeg0pkn005	609	spice_sim	parked		2026-12-03 00:54	off-B: virtuoso/pyAether/cellview dominant (schematic163 pyAether141 cellview31), hspice27 minor kw, NOT B-spice produce
+1796175031712_v28s9.messages.json	kaixuanx	hfeg0pkn003	794	spice_sim	parked		2026-12-03 00:54	off-B: schematic118/netlist34 dominant, hspice16 minor kw, schematic capture not B-spice produce
+1796199186752_7ayvl.messages.json	lucaslu	hfeg0pkn001	335	spice_sim	parked		2026-12-03 00:54	off-B: calibre104/pyAether14 dominant (physical verify C-shard), hspice9 spectre4 minor kw
+1795658528369_4dnbw.messages.json	e0048306	hfeg0pkn004	196	spice_sim	parked		2026-12-03 00:54	off-B: netlist164/cellview139/schematic139/virtuoso53 dominant (schematic capture D-shard), spectre11 minor kw
+1796128016439_j3kjc.messages.json	e0047695	hfeg0pkn004	196	spice_sim	parked		2026-12-03 00:54	off-B: cellview29/skill15/dbGet7 dominant (virtuoso SKILL D-shard), spectre7 minor kw
