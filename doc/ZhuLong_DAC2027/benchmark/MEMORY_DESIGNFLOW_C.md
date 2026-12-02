@@ -1,4 +1,6 @@
-> **WAITING: 0** — designflow shard C r1812 · 1 case (RpointMeanFill-001 k12) · DEBT 0 · 2026-12-02..**
+> **WAITING: 0** — designflow shard C r1813 · 0 case · DEBT 1 deepread(t99ng, r1814 合成 PcellTapNameFix-001) · 2026-12-02..**
+
+> **r1813 流水** — 选料+深读轮 · 0 case · DEBT 1 deepread(t99ng) · 池饱和+trace-purge infra: scan 20261130 的 high-mc C 域 fresh 候选在 pkn/plg compute hosts 普遍被 NFS home 轮换清掉 (0di7o pkn003+plg69 双挂 purged; t99ng/sa1xh/py4ug 文件名无 .messages.json 后缀且实存) · 本轮 ~30min 耗在 trace 可达性排查, 余量不足合成+自验, 按 §3 深读落账 · 选定 t99ng (hktklin@hfeg0pkn002 mc210 layout_virtuoso, SKILL PCell .il 文件 tap_p→lacaa_common + cell 名去 _SKILL, 135msg/336KB) · deepread 落 designflow/trace_deepreads/t99ng_pcell_tap_name_fix.md · ETA: r1814 合成 EDA-Eval-DesignFlow-PcellTapNameFix-001 (L1 k≥10, judge_layers=[L0,L1] LIVE-NA, 纯 Python 改写 SKILL 源) · 教训: 下轮选料优先 hfhds201(.75 本机, trace 持久) 或先 ssh ls 验存活再 claim · covered 673 不变 · 2026-12-02.
 
 > **r1812 流水** — 交付轮 · 1 case (EDA-Eval-DesignFlow-RpointMeanFill-001, pg_layout L1 k12, trace 1787890826200_h4v4t e0014566@hfhds201 mc27 — Report 5 五个 `--` 缺失阻值统计格由 SUT 写 fill_report.py 读 4 CSV (flow_16/baseline+iter1, flow_17/optimized+original_input) 按 MEAN 填回 markdown template; analysis-QA→script-deliverable reframe, LIVE-NA judge_layers=[L0,L1]) · 自验: ref 12/12 PASS + 3 neg (hardcode_A/printonly/sum_not_mean) 全 FAIL + §4.9 trio (empty/print/core_deleted) 全 FAIL + SKIP_RUN C.jsonl 735→736 infra_fail=0 leak-clean · covered 672→673 · 池饱和 (top-mc 全 claimed cross-shard; low-mc 5–29 挖 fresh 30, 选 h4v4t) · 2026-12-02.
 
