@@ -1965,3 +1965,4 @@ y4kgh	zjqiao	hfeahpc505	88	spice_sim	parked	EDA-Eval-DesignFlow-CrcAlertFixGen-0
 1795772262101_cfcb1	tongni	hfeg0pkn001	24	spice_sim	case	EDA-Eval-DesignFlow-CapRuleGradeAuditProduce-001	2026-12-02 20:14	r1693: case created (L1 stdlib cap-rule grade audit, 13 asserts, A 114 rows + hidden B 16 rows, multi-net pair + frozenset rule lookup)
 1795745160513_7w8al	yinyus	hfeg0pfn134		spice_sim	parked		2026-12-02 20:14	r1693: REJECTED sibling_cases=[EDA-Eval-DesignFlow-PwlPulseWidthTransformProduce-001(uml42)] same PWL pulse-halving task (yinyus), weak duplicate, no case
 1796204291823_x0btp	t0002224	hfeg0pkn004	299	spice_sim	case	EDA-Eval-DesignFlow-RunsimPathRedirectProduce-001	2026-12-02 20:55	
+1796093554290_ayy5p	ze1xu	hfeg0pkn003	212	characterization	case	EDA-Eval-DesignFlow-SparamIndDeckFixProduce-001	2026-12-02 21:27	
