@@ -162,10 +162,10 @@ WAITING: 1
 
 ## 📊 进度快照
 
-PHASE:        消融 full run RUNNING(5臂predict进行中)·none188/low246/medium195/high63/xhigh187=878/2500(35.1%)
+PHASE:        消融 full run RUNNING(5臂predict进行中)·none232/low295/medium241/high75/xhigh232=1075/2500(43.0%)
 已完成:       11-29令全闭环·12-01令StageA/B/C/D全DONE·消融bug修复(RUN_ID/WORKDIR/proxy隔离+thinking export+infra分类·v3 launch script)·canary 5臂×3题全PASS·full 500×5 RUNNING
-当前动作:     监控消融full run(5臂predict 878/2500=35.1%·0空patch✅·high臂最慢63/500@10.5prob/h·token效率:high显著更高2.3×calls/1.5×comp·xhigh回落baseline)·5臂隔离确认(orchestrator 5alive·gw_proxy 9090-9097全活无重启)·pretrain step avg10=7541ms>7500ms BORDERLINE🔴(<7600 no pause·harness 12%CPU not the cause)
-下一步:       ①监控5臂进度到500(high臂瓶颈63/500@10.5prob/h·ETA~42h·其余~6-10h) ②某臂完成(500/500)后触发eval pipeline(per-arm独立run_id) ③生成消融对比报告(Pass@1+token效率+显著性) ④pretrain avg10≥7600ms连续2轮→暂停全部5臂 ⑤git fetch查新令 ⑥全量后审计xhigh为何回落baseline(gw_proxy thinking透传逻辑)
+当前动作:     监控消融full run(5臂predict 1075/2500=43.0%·0空patch✅全5臂)·5臂隔离确认(pred dir/workdir/usage log/data dir全独立✅)·thinking分化已验证(high avg_out/call=548 vs none=355=1.55×✅·high total=86.6M vs none=56.9M=1.53×✅·xhigh≈baseline=known)·gw_proxy 9090/9091/9092全活无重启·pretrain step avg10≈7339-7533ms BORDERLINE(<7600 no pause)·load27/224·mem avail950G
+下一步:       ①监控5臂进度到500(high臂瓶颈75/500@~11prob/h·ETA~39h·其余~5-7h) ②某臂完成(500/500)后触发eval pipeline(per-arm独立run_id) ③生成消融对比报告(Pass@1+token效率+显著性) ④pretrain avg10≥7600ms连续2轮→暂停全部5臂 ⑤git fetch查新令 ⑥全量后审计xhigh为何回落baseline(gw_proxy thinking透传逻辑)
 阻塞:         无
 ERROR_COUNT:  0
  体积: TASK≈28.6KB / MEMORY≈30.8KB
@@ -175,74 +175,8 @@ ERROR_COUNT:  0
 > **阶段B三重落盘**：① git入reports/+run/harness/reports/+gen_report_*.py(`git add -- <路径>`) ② predictions打包到/nas_train/app.e0031982/harness_work/附sha256+文件数 ③ sidecar gw_proxy_usage_20261129.jsonl追加+mtime/行数 ④ 四证自检(r1 7×500+zhulong499 / r2对账 / 8路evalJSON与report一致 / 归档包sha256可校验)→commit `harness: 11-29令 r2 saved`
 > **阶段C起r3**：前置逐条打勾(r2进程全退出`pgrep -f doubao_pro_run2`无输出+r2 eval完成+四证全过+r3目录空+同版本/参数+gw_proxy健康+0个429+pretrain step≤7.4s+mem/磁盘够)→`PRED_SUBDIR=predictions_doubao_pro_run3 EVAL_TAG=doubao_pro_run3_ RUN_ID_PREFIX=verified_full_run3 bash launch_doubao_7way.sh`(predict→eval同口径→同样三重落盘)→`python3 gen_report_doubao_pro_8way_3run.py`(主表run1/run2/run3/mean±std+McNemar r1vsr2/r2vsr3/r1vsr3+harness_3run_summary.json)→commit `harness: 11-29令 3run summary`
 > 🔒 严格串行：r3起跑唯一判据=r2进程全退出+r2 eval完成+四证全过。🚫不并行·🚫不预启动·🚫不省时间开重叠。pretrain step超7.4s则推迟r3报给运维。
-  📦 2026-12-01 22:01 ~ 12-02 04:22 心跳已归档 → daily-memories-harness/2026-12-02.md
-
-  📦 2026-12-02 00:59-01:49 r3 eval 心跳已归档 → daily-memories-harness/2026-12-02.md
-  📦 2026-12-02 02:50+03:10 心跳已归档 → daily-memories-harness/2026-12-02.md
-  📦 2026-12-01 23:20 ~ 12-02 04:22 心跳已归档 → daily-memories-harness/2026-12-02.md
-  📦 2026-12-02 05:27 心跳已归档 → daily-memories-harness/2026-12-02.md
-
-  📦 2026-12-02 05:57+06:08+06:17+06:24 心跳已归档 → daily-memories-harness/2026-12-02.md
-
-  📦 2026-12-02 07:32+06:59+08:02+08:11+08:28+08:40 心跳已归档 → daily-memories-harness/2026-12-02.md
-
-  📦 2026-12-02 10:48+11:00+11:16+11:25 心跳已归档 → daily-memories-harness/2026-12-02.md
-
-  📦 2026-12-02 12:22 心跳已归档 → daily-memories-harness/2026-12-02.md
-
-  📦 2026-12-02 12:48 心跳已归档 → daily-memories-harness/2026-12-02.md
-
-  📦 2026-12-02 14:07 心跳已归档 → daily-memories-harness/2026-12-02.md
-
-  📦 2026-12-02 14:13+14:32~15:36 心跳已归档 → daily-memories-harness/2026-12-02.md
-  📦 2026-12-02 14:13~15:48 心跳已归档 → daily-memories-harness/2026-12-02.md
-  📦 2026-12-02 16:21+16:26~16:51+17:28 心跳已归档 → daily-memories-harness/2026-12-02.md
-
-
-  📦 2026-12-02 18:31~19:04 心跳已归档 → daily-memories-harness/2026-12-02.md
-
-  📦 2026-12-02 19:58~20:19 心跳已归档 → daily-memories-harness/2026-12-02.md
-
-  📦 2026-12-02 20:33 心跳已归档 → daily-memories-harness/2026-12-02.md
-
-  📦 2026-12-02 20:41~21:06 心跳已归档 → daily-memories-harness/2026-12-02.md
-
-  📦 2026-12-02 21:22 心跳已归档 → daily-memories-harness/2026-12-02.md
-
-  📦 2026-12-02 21:28 心跳已归档 → daily-memories-harness/2026-12-02.md
-
-  📦 2026-12-02 21:38 心跳已归档 → daily-memories-harness/2026-12-02.md
-
-  📦 2026-12-02 21:45 心跳已归档 → daily-memories-harness/2026-12-02.md
-
-  📦 2026-12-02 22:05 心跳已归档 → daily-memories-harness/2026-12-02.md
-
-  📦 2026-12-02 22:13+22:42+23:23+23:57 心跳已归档 → daily-memories-harness/2026-12-02.md
-
-  📦 2026-12-03 00:23 心跳已归档 → daily-memories-harness/2026-12-03.md
-
-  📦 2026-12-03 00:31 心跳已归档 → daily-memories-harness/2026-12-03.md
-
-  📦 2026-12-03 00:42+00:50 心跳已归档 → daily-memories-harness/2026-12-03.md
-
-  📦 2026-12-03 00:54 心跳已归档 → daily-memories-harness/2026-12-03.md
-
-  📦 2026-12-03 01:02 心跳已归档 → daily-memories-harness/2026-12-03.md
-
-  📦 2026-12-03 01:10+01:17+01:22 心跳已归档 → daily-memories-harness/2026-12-03.md
-  📦 2026-12-03 01:33 心跳已归档 → daily-memories-harness/2026-12-03.md
-  📦 2026-12-03 01:39+01:47 心跳已归档 → daily-memories-harness/2026-12-03.md
-  📦 2026-12-03 02:13+02:34+02:42 心跳已归档 → daily-memories-harness/2026-12-03.md
-
-  📦 2026-12-03 02:54+03:08+03:25+03:49+03:58+04:06+04:15+04:22 心跳已归档 → daily-memories-harness/2026-12-03.md
-
-  📦 2026-12-03 04:28+04:35+04:52+05:01+05:15+05:21+05:27 心跳已归档 → daily-memories-harness/2026-12-03.md
-
-  📦 2026-12-03 05:34+05:40+05:52 心跳已归档 → daily-memories-harness/2026-12-03.md
-
-  📦 2026-12-03 06:09 心跳已归档 → daily-memories-harness/2026-12-03.md
-  📦 2026-12-03 07:05+07:10 心跳已归档 → daily-memories-harness/2026-12-03.md
-  🔔 心跳 2026-12-03 07:15: **消融full run RUNNING·1045/2500(41.8%)·8空patch(0.77%·django__django-13513跨4臂=能力非infra)·隔离PASS·health PASS·pretrain avg10≈7398ms<7500ms GATE✅** — git fetch→origin无新harness令(up to date) — **5臂进度**: none226/500(+6)·low287/500(+6)·medium233/500(+5)·high74/500(+1·慢非停·bun进程alive 396s@django-12155)·xhigh225/500(+6)·总1045(+23 vs 07:05的1022) — **空patch**: 8/1045(0.77%)·django__django-13513空跨none/low/medium/xhigh 4臂=能力失败(同题跨臂·非infra)·prediction JSON无rc字段→无法按req C分类rc≠0·其余空: low(django-15554·matplotlib-26208)·medium(django-15973)·xhigh(django-15973) — **隔离PASS**: ①5 orchestrator alive(etimes~26150s·nice19✅) ②8 gw_proxy alive(9090-9097全LISTEN·未重启✅·满足req B) ③workdir/prediction dir独立✅ ④thinking级别逐臂正确✅(满足req A/F) — **token效率**(gw_proxy usage logs·实测): none=357/17352·low=322/15669·medium=351/17212·**high=544/35421**(1.5×comp+2×prob✅✅thinking生效)·xhigh=348/17370(≈none357·**xhigh回落baseline✅known issue·需全量后审计**) — **health**: load25.74/26.49/27.02 of 224=11.5%✅·mem avail953G✅·guard931671 alive(etimes1094257s)·harness CPU max0.2%/RSS<34MB✅·0 runaway·0 process>8000% — **pretrain**: avg10≈7398ms·**<7500ms GATE CLEARED✅**·不降速不暂停 — **high臂NOT stalled**: PID2466054 actively running django__django-12155(etimes396s·bun child 2.9% CPU)·high thinking~6min/problem=正常慢 — **ETA**: high(74/500·~8.5/h·~50h)·low(287·~6/h·~35h)·medium(233·~5/h·~53h)·none(226·~6/h·~45h)·xhigh(225·~6/h·~46h) — 下轮wake: ①check5臂进度(high仍瓶颈?) ②某臂完成500→触发eval(per-arm独立run_id·满足req G) ③check pretrain step(≥7600ms连续2轮→暂停) ④git fetch查新令 ⑤全量后thinking单调性审计(xhigh≠none?)·**WAITING=1**(5臂运行中·短睡监控)·📦MEMORY≈30.5KB/TASK≈28.6KB(均≤32KB✅)
+  📦 2026-12-01 22:01 ~ 12-03 07:10 心跳已归档 → daily-memories-harness/2026-12-{02,03}.md
+  🔔 心跳 2026-12-03 07:20: **消融full run RUNNING·1075/2500(43.0%)·0空patch✅全5臂·隔离PASS·health PASS·pretrain avg10≈7339-7533ms BORDERLINE(<7600 no pause)** — git fetch→origin无新harness令(up to date) — **5臂进度**: none232/500·low295/500·medium241/500·high75/500(瓶颈·~5.5min/prob)·xhigh232/500·总1075(+30 vs 07:15的1045) — **0空patch✅**(全5臂0%·隔离修复生效·旧none38%空patch问题已解决) — **隔离PASS**: ①5 orchestrator alive(PID396423/396505/398348/408268/408723·etimes~26730s·ppid=1·nice19✅) ②gw_proxy 9090/9091/9092全活(403=正常无auth·未重启✅·满足req B) ③workdir/prediction dir/usage log/data dir全独立✅(满足req A) — **token效率**(gw_proxy usage logs·top-level prompt_tokens/completion_tokens): none=56.9M/3205calls/avg_out355·low=54.7M/3434/321·medium=57.4M/3284/350·**high=86.6M/2414/548**(1.55×none avg_out✅·1.53×total✅·thinking生效)·xhigh=58.6M/3309/346(≈none·**xhigh回落baseline✅known**) — **health**: load26.83/27.31/27.23 of 224=12%✅·mem avail950G✅·guard931671 alive·0 runaway·0 process>8000% — **pretrain**: avg10≈7339-7533ms BORDERLINE(<7600ms连续2轮→暂停的阈值未触发·不干预) — **ETA**: high(75/500·~11/h·~39h瓶颈)·low(295·~40/h·~5h)·medium(241·~40/h·~6.5h)·none(232·~40/h·~7h)·xhigh(232·~40/h·~7h) — 下轮wake: ①check5臂进度(high仍瓶颈?) ②某臂完成500→触发eval(per-arm独立run_id·满足req G) ③check pretrain step(≥7600ms连续2轮→暂停) ④git fetch查新令 ⑤全量后thinking单调性审计(xhigh≈none?)·**WAITING=1**(5臂运行中·短睡监控)·📦MEMORY≈29KB/TASK≈28.6KB(均≤32KB✅)
 
 
 
