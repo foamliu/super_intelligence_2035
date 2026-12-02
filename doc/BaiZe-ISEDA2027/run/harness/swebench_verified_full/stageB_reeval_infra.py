@@ -29,8 +29,26 @@ def disp(h):
     return DISPLAY.get(h, h)
 
 def parse_reports(run_id, eval_ids, harness):
-    model = f"{disp(harness)}-{MODEL_SUFFIX}"
+    """Parse swebench v2 results.json at run_id root level.
+    Falls back to per-instance report.json (legacy) if results.json missing.
+    Returns: True=resolved, False=failed(ability), None=infra(stays infra)."""
     results = {}
+    rf = EVAL_LOG_ROOT / run_id / "results.json"
+    if rf.exists():
+        data = json.loads(rf.read_text())
+        resolved_set = set(data.get("resolved_ids", []))
+        unresolved_set = set(data.get("unresolved_ids", []))
+        for iid in eval_ids:
+            if iid in resolved_set:
+                results[iid] = True
+            elif iid in unresolved_set:
+                results[iid] = False
+            else:
+                # infra_failure / ambiguous / error / tests_timed_out → stays infra
+                results[iid] = None
+        return results
+    # Legacy fallback: per-instance report.json
+    model = f"{disp(harness)}-{MODEL_SUFFIX}"
     for iid in eval_ids:
         rj = EVAL_LOG_ROOT / run_id / model / iid / "report.json"
         if not rj.exists():
@@ -67,15 +85,19 @@ def reeval_one(run, harness, infra_cases):
            f"--run_id {sb_run_id} --timeout {TIMEOUT_EVAL}")
     log(f"  {harness} {run}: re-eval {len(eval_ids)} infra (run_id={sb_run_id}, w={mw})")
     EVAL_LOG_ROOT.mkdir(parents=True, exist_ok=True)
-    logf = HERE / "logs" / f"eval_{sb_run_id}.log"
-    try:
-        proc = subprocess.run(["sg","docker","-c",cmd], cwd=str(HERE),
-            capture_output=True, text=True, timeout=TIMEOUT_EVAL*len(eval_ids)+600)
-        logf.write_text(proc.stdout + "\n[stderr]\n" + proc.stderr)
-        log(f"  {harness} {run}: eval rc={proc.returncode}")
-    except subprocess.TimeoutExpired:
-        logf.write_text("[TIMEOUT]")
-        log(f"  {harness} {run}: eval TIMEOUT")
+    rf_check = EVAL_LOG_ROOT / sb_run_id / "results.json"
+    if rf_check.exists():
+        log(f"  {harness} {run}: SKIP eval (results.json exists, re-parsing only)")
+    else:
+        logf = HERE / "logs" / f"eval_{sb_run_id}.log"
+        try:
+            proc = subprocess.run(["sg","docker","-c",cmd], cwd=str(HERE),
+                capture_output=True, text=True, timeout=TIMEOUT_EVAL*len(eval_ids)+600)
+            logf.write_text(proc.stdout + "\n[stderr]\n" + proc.stderr)
+            log(f"  {harness} {run}: eval rc={proc.returncode}")
+        except subprocess.TimeoutExpired:
+            logf.write_text("[TIMEOUT]")
+            log(f"  {harness} {run}: eval TIMEOUT")
     new_results = parse_reports(sb_run_id, eval_ids, harness)
     evf = REPORT_DIR / f"eval_doubao_pro_{harness}_{run}.json"
     backup = evf.with_suffix(".json.pre_stageB")
