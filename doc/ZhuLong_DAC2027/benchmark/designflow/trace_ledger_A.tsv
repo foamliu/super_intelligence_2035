@@ -1077,3 +1077,4 @@ gfd5i	max7c	hfeg0pkn004	10	verification	case	SimReportDiff-001	2026-12-01 16:59
 1796202913055_k6rcw	sijialv	hfeg0plg49	0	digital	parked		2026-12-03 04:25	cross-trace dup of C shard case EDA-Eval-DesignFlow-NetlistCellReplace-001 (session qfv34, same user sijialv, same WOWTOP_1C2A/C_WrApShiftsubNew netlist-merge task). r1898 deepread missed dup because ledger cross-ref is by session-id not task-content. Parked r1899.
 1796092791506_2hhci	thomasz	hfeg0pkn001	162	eda_other	case	EDA-Eval-DesignFlow-PhmvPhy101DiagnoseProduce-001	2026-12-03 04:47	
 1796178934761_i9u9z	e0046913	hfeg0plg49	62	digital	case	EDA-Eval-DesignFlow-DcPgNetlistAuditProduce-001	2026-12-03 05:27	
+1796118160094_um409	dingshuoz	hfeg0plg49	10	eda_other	case	EDA-Eval-DesignFlow-DelvtoParamRenameProduce-001	2026-12-03 05:56	
