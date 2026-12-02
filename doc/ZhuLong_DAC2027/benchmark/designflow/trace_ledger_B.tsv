@@ -1802,7 +1802,7 @@ y4kgh	zjqiao	hfeahpc505	88	spice_sim	parked	EDA-Eval-DesignFlow-CrcAlertFixGen-0
 1795507132507_r7fzy	joeyl	hfeg0plg53	269	spice_sim	case	EDA-Eval-DesignFlow-DelvtoPatchProduce-001	2026-11-29 16:14	
 1795654812488_1zbvu.messages.json	e0039786	hfeg0plg54	170	spice_sim	case	EDA-Eval-DesignFlow-Mt0PexCompareProduce-001	2026-11-29 16:37	
 1795670314831_qfy2c	weiyue	hfeg0plg78	99	spice_sim	case	EDA-Eval-DesignFlow-CellCfgRev02DeriveProduce-001	2026-11-29 17:00	
-1795399441074_el8jc.messages.json	pirinliu	hfeg0plg77	151	spice_sim	case	EDA-Eval-DesignFlow-HspiceLogDiagProduce-001	2026-11-29 17:28	
+1795399441074_el8jc.messages.json	pirinliu	hfeg0plg77	151	spice_sim	case	EDA-Eval-DesignFlow-HspiceLogDiagProduce-001	2026-12-02 23:30	existing case (r1701 re-peeked by mistake: raw trace is debug-Q&A but already reframed into portable produce HSPICE log diagnostic analyzer, 17cond, status restored)
 1795573933836_h09n6.messages.json	ryanren	hfeg0plg95	201	spice_sim	case	EDA-Eval-DesignFlow-V0d9ZeroDegraderProduce-001	2026-11-29 17:52	
 1795750875074_731a7.messages.json	e0029308	hfeg0plg57	133	spice_sim	case	EDA-Eval-DesignFlow-StdcellTtComparatorProduce-001	2026-11-29 18:22	
 1795517006936_awbt7.messages.json	e0047547	hfeg0plg76	53	spice_sim	case	EDA-Eval-DesignFlow-PexTechfileAuditorProduce-001	2026-11-29 19:01	
