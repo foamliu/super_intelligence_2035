@@ -162,10 +162,10 @@ WAITING: 1
 
 ## 📊 进度快照
 
-PHASE:        消融 full run RUNNING(5臂predict进行中)·none140/low188/medium148/high53/xhigh143=672/2500(26.9%)
+PHASE:        消融 full run RUNNING(5臂predict进行中)·none165/low214/medium172/high57/xhigh166=774/2500(31.0%)
 已完成:       11-29令全闭环·12-01令StageA/B/C/D全DONE·消融bug修复(RUN_ID/WORKDIR/proxy隔离+thinking export+infra分类·v3 launch script)·canary 5臂×3题全PASS·full 500×5 RUNNING
-当前动作:     监控消融full run(5臂predict 672/2500=26.9%·0空patch✅·high臂最慢53/500 ETA~37h)·5臂隔离确认(v3 script per-arm all unique·gw_proxy 9093-9097全活)·thinking差异化确认(high臂29.4 calls/problem vs~14.5·output 545 vs~350)·pretrain step avg10≈7425ms<7600·无需暂停
-下一步:       ①监控5臂进度到500(high臂最慢53/500 ETA~37h·其余ETA~11-13h) ②某臂完成(500/500)后触发eval pipeline(per-arm独立run_id) ③生成消融对比报告(Pass@1+token效率+显著性) ④pretrain连续2轮>7.6s则暂停 ⑤git fetch查新令 ⑥全量后分析thinking非单调性(high>>xhigh)
+当前动作:     监控消融full run(5臂predict 774/2500=31.0%·0空patch✅·high臂最慢57/500·worker django-11734 et~888s<1800s)·5臂隔离确认(orchestrator 5alive·gw_proxy 9090-9097全活无重启)·pretrain step avg10=7468ms<7500ms GATE✅·无需暂停
+下一步:       ①监控5臂进度到500(high臂瓶颈57/500·其余ETA~8-10h) ②某臂完成(500/500)后触发eval pipeline(per-arm独立run_id) ③生成消融对比报告(Pass@1+token效率+显著性) ④pretrain连续2轮>7.6s则暂停 ⑤git fetch查新令 ⑥全量后分析thinking单调性
 阻塞:         无
 ERROR_COUNT:  0
  体积: TASK≈28.0KB / MEMORY≈29.8KB
@@ -238,7 +238,9 @@ ERROR_COUNT:  0
 
   📦 2026-12-03 04:28+04:35+04:52+05:01 心跳已归档 → daily-memories-harness/2026-12-03.md
 
-  🔔 心跳 2026-12-03 05:15: **消融full run RUNNING·759/2500(30.4%)·0空patch(0%✅✅)·隔离PASS·health PASS·pretrain step avg10=7468ms<7500ms GATE✅** — git fetch→origin无新harness令(origin/main=f1a559f22 本线commit·无harness新令) — **5臂进度**: none161/500(+11)·low211/500(+12)·medium168/500(+9)·high57/500(+1·slow但活跃·worker跑django-11734 etime~588s<1800s timeout·--thinking high确认✅)·xhigh162/500(+10)·总759(较05:01的716增43·速率~3.3/min) — **空patch**: 0/759(0%✅✅·全臂0空patch·满足req C) — **隔离PASS**: ①5 orchestrator alive(PIDs 396423/396505/398348/408268/408723·etimes~19170s·nice19✅) ②5 gw_proxy alive(端口9090-9094全LISTEN·未重启✅·满足req B) ③GW_USAGE_LOG全增长且均0-8s前更新(none456KB·low493KB·medium474KB·high355KB·xhigh476KB) ④workdir独立(/dev/shm/harness_verified_full_ablate_{arm}_run1/)✅ ⑤prediction dir独立✅ ⑥thinking级别逐臂正确(high臂cmdline见--thinking high✅)·满足req A/F ⑦5 run_single进程active(各臂均有worker在跑✅·newest预测文件0-2min前) — **health**: load25.48/26.63/26.91 of 224=11%✅·mem avail954G✅·guard931671 alive(etimes1087188s)✅·harness CPU max4.5%(bun worker)/RSS<215MB✅·0 runaway — **pretrain**: #4006 iter401610·step avg10=7468ms·<7500ms GATE CLEARED✅(improving from #4005's 7517ms·data agent SIGSTOP'd AT tokenization at 05:00 reducing I/O)·不降速不暂停 — **ETA**: high瓶颈(57/500·~0.3/min·~24h)·其余4臂~8h — 下轮wake: ①check5臂进度(high瓶颈持续) ②某组完成500→触发eval(run_id逐臂独立·满足req G) ③check pretrain step ④git fetch查新令 ⑤全量后thinking单调性对比·**WAITING=1**(5臂运行中·长睡监控)·📦MEMORY≈29.7KB/TASK≈28.6KB(均≤32KB✅)
+  📦 2026-12-03 05:15 心跳已归档 → daily-memories-harness/2026-12-03.md
+
+  🔔 心跳 2026-12-03 05:21: **消融full run RUNNING·774/2500(31.0%)·0空patch(0%✅✅)·隔离PASS·health PASS·pretrain step avg10=7468ms<7500ms GATE✅** — git fetch→origin无新harness令(origin/main=921183c536 data commit·无harness新令) — **5臂进度**: none165/500(+4)·low214/500(+3)·medium172/500(+4)·high57/500(+0·worker跑django-11734 et~888s<1800s timeout·--thinking high确认✅·慢但活跃)·xhigh166/500(+4)·总774(较05:01的716增58·20min·速率~2.9/min) — **空patch**: 0/774(0%✅✅·全臂0空patch·python3批量校验·满足req C) — **隔离PASS**: ①5 orchestrator alive(PIDs 396423/396505/398348/408268/408723·etimes~19560s·nice19✅·RSS~32MB each) ②8 gw_proxy alive(端口9090-9097全LISTEN·未重启✅·满足req B) ③workdir独立(/dev/shm/harness_verified_full_ablate_{arm}_run1/ 5dir✅) ④prediction dir独立(5dir✅) ⑤thinking级别逐臂正确(high臂cmdline见--thinking high✅)·满足req A/F ⑥5 run_single active(各臂worker在跑·newest预测文件age 5-112s) — **health**: load24.17/25.43/26.36 of 224=10.8%✅·mem avail953G✅·guard931671 alive(etimes1087505s)✅·harness CPU max13.2%(bun worker)/RSS<242MB✅·0 runaway — **pretrain**: #4006 iter401610·step avg10=7468ms·<7500ms GATE CLEARED✅(improving·data SIGCONT at 05:18)·不降速不暂停 — **ETA**: high瓶颈(57/500·~0.3/min·~24h)·其余4臂~8-10h — 下轮wake: ①check5臂进度(high瓶颈持续?) ②某组完成500→触发eval(run_id逐臂独立·满足req G) ③check pretrain step ④git fetch查新令 ⑤全量后thinking单调性对比·**WAITING=1**(5臂运行中·长睡监控)·📦MEMORY≈29.8KB/TASK≈28.6KB(均≤32KB✅)
 
 
 
