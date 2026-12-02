@@ -2243,3 +2243,5 @@ xiqxa	junxu	hfeg0pjn200	430	waveform	parked	skip:design-doc-only	2026-12-02 00:5
 1792659687732_clmaw.messages.json	wellesc	hfeg0plg17	232	schematic_netlist	case	VsszAliasDedupFixProduce-001	2026-12-03 01:09	
 1793063864950_lqj5d.messages.json	wellesc	hfeg0pkn004	200	schematic_netlist	parked		2026-12-03 01:23	doc-gen report task on verilog_lib_trans_v1 (same project as clmaw/VsszAliasDedupFix case); legitimate but heavy-tooth + project repeat, defer
 1795655176743_sa1xh.messages.json	ethan1y	hfeg0plg16	210	schematic_netlist	case	SpfLoadingAnalyzeProduce-001	2026-12-03 01:42	
+1788576850634_i05nj.messages.json	wellesc	hfeg0pkn004	143	waveform	case	EDA-Eval-DesignFlow-FsdbSigTypeClusterAnalyzeProduce-001	2026-12-03 02:08	reclaimed r2043: distinct subtask=bimodal-dwell signal-type detect + zero-crossing CLUSTER analysis
+1795572598396_2a7rc.messages.json	zhengc	hfeg0pkn004	43	analog_context	parked		2026-12-03 01:55	code-comprehension Q&A (termit SV explain); weak-teeth + hidden-B not trace-faithful; revisit if SV-control-flow-extract angle needed
