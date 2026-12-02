@@ -1962,3 +1962,5 @@ y4kgh	zjqiao	hfeahpc505	88	spice_sim	parked	EDA-Eval-DesignFlow-CrcAlertFixGen-0
 1789349018684_y6r4a.messages.json	wellesc	hfeg0plg17	158	spice_sim	case	EDA-Eval-DesignFlow-WvSigNameNormProduce-001	2026-12-02 16:15	
 1794816544722_h5lmq	xflin	hfeg0pkn001	4	spice_sim	case	EDA-Eval-DesignFlow-AcPhaseDerivCompleteProduce-001	2026-12-02 17:19	
 1795853457506_pp119	rachely	hfeahpc501	4	spice_sim	parked		2026-12-02 18:02	r1688 peek: 'read & explain /home/rachely/wave/model.sp' Q&A comprehension (330-line SPICE model lib header/version explain), no produce deliverable, weak
+1795772262101_cfcb1	tongni	hfeg0pkn001	24	spice_sim	case	EDA-Eval-DesignFlow-CapRuleGradeAuditProduce-001	2026-12-02 20:14	r1693: case created (L1 stdlib cap-rule grade audit, 13 asserts, A 114 rows + hidden B 16 rows, multi-net pair + frozenset rule lookup)
+1795745160513_7w8al	yinyus	hfeg0pfn134		spice_sim	parked		2026-12-02 20:14	r1693: REJECTED sibling_cases=[EDA-Eval-DesignFlow-PwlPulseWidthTransformProduce-001(uml42)] same PWL pulse-halving task (yinyus), weak duplicate, no case
