@@ -158,13 +158,13 @@ WAITING: 1
 
 ## 📊 进度快照
 
-PHASE:        消融实验ALL 5 GROUPS RUNNING·none308/low97/med56/high21/xhigh62
-已完成:       11-29令全闭环·12-01令StageA/B/C/D全DONE·消融实验5组全启动(none/low/med/high/xhigh)·gw_proxy thinking参数fix(adaptive→enabled)
-当前动作:     监控5组消融进度·none组308/500领先(ETA~6h)·low97/med56/high21/xhigh62(均运行中)·关键发现持续确认(none35%非空·low+≥95%)
-下一步:       ①监控5组进度到完成 ②none组完成(500/500)后触发eval pipeline ③生成消融对比报告(Pass@1+token效率+显著性) ④git fetch查新令
-阻塞:         无(gw_proxy thinking参数已修复·BLOCKED已解除)
+PHASE:        消融v2 FULL RUN RUNNING(旧voided·bug已修·canary全PASS)·none6/low7/med6/high4/xhigh6
+已完成:       11-29令全闭环·12-01令StageA/B/C/D全DONE·消融v1旧3bug修复(RUN_ID/WORKDIR/proxy隔离+thinking export+infra分类)·canary v2 5臂×3题全PASS·full 500×5 RUNNING
+当前动作:     监控消融v2 full run(5臂各4-7/500·刚启动~4min)·none臂6/6全非空patch(bug修复确认)·pretrain step avg11=7667ms ABOVE GATE(1st round·2nd连续则暂停)
+下一步:       ①监控5臂进度到500 ②某臂完成(500/500)后触发eval pipeline(per-arm独立run_id) ③生成消融对比报告(Pass@1+token效率+显著性) ④pretrain连续2轮>7.6s则暂停 ⑤git fetch查新令
+阻塞:         无
 ERROR_COUNT:  0
- 体积: TASK≈28.6KB / MEMORY≈28KB
+ 体积: TASK≈28.6KB / MEMORY≈29KB
 
 > 📋 **run2-eval + run3 执行计划（08:2x令·待predict完成后执行·严格串行）**
 > **阶段A收尾**：① run2 predict全8路各500(zhulong499?)完成 ② 重命名 default→_run2：`mv predictions_doubao_pro predictions_doubao_pro_run2` + `progress_doubao_pro_<h>.json→_run2` ③ eval每路：`cd swebench_verified_full && EVAL_TAG=doubao_pro_run2_ PRED_SUBDIR=predictions_doubao_pro_run2 RUN_ID_PREFIX=verified_full_run2 MODEL_SUFFIX=doubao-seed-2.0-pro-cloud nice -n19 OMP_NUM_THREADS=8 python3 run_verified_full.py eval --harness <h>`(CPU>8000%即kill·eval题重eval) ④ `python3 gen_report_doubao_pro_8way_repro.py` 生成r1vsr2对比(翻转矩阵+McNemar) ⑤ commit `harness: 11-29令 r2 done`
@@ -218,6 +218,8 @@ ERROR_COUNT:  0
   🔔 心跳 2026-12-02 22:42: **🔴运维令22:3x 旧消融3bug→已停→已修→canary v2 RUNNING** — 运维令: 旧消融3bug(RUN_ID_PREFIX共用→eval目录相同·WORKDIR_TAG共用none/low→proxy每臂重启断连)→旧5组PIDs已kill·旧predictions/progress已rm(3-run eval logs保留) — **3 bug修复**: ①run_verified_full.py: IDS_FILE env override+_record_result空patch+rc≠0=infra ②launch_ablation_v2.sh: 5臂全隔离(WORKDIR_TAG/RUN_ID_PREFIX/PRED_SUBDIR/GW_USAGE_LOG/per-arm port 9093-9097·export ZHULONG_THINKING·不kill shared 9090-9092) ③thinking审计PASSED(disabled=0 reasoning·enabled=75 reasoning) — **canary v1部分通过**: 5臂各产2/3非空patch(none=895B/low=1936B/med=1914B/high=1936B/xhigh=1914B for django-11099→patch大小随thinking变化✅)·**none臂产出非空patch✅**(旧voided数据none仅40%非空是bug所致) — **canary v1两个问题已修**: ①django-11440无instance JSON→KeyError→canary IDs改为django-11099/11179/11066 ②proxy pgrep匹配失败(env var不在命令行)→old proxy占端口→new proxy崩溃→改为fuser -k按端口杀 — **canary v2 RUNNING**: PIDs 3660239(none)/3670936(low)/3672622(med)/3672740(high)/3672869(xhigh)·5 gw_proxy 9093-9097(new PIDs 3655818-3658864·GW_USAGE_LOG已正确设置)·nice19✅ — 下轮wake: ①check canary v2 done(3/3 per arm·无KeyError) ②verify per-arm usage logs有reasoning tokens差异 ③verify patches non-empty ④pass→launch full 500×5·**WAITING=1**(canary v2 running)·📦MEMORY≈25KB/TASK≈29KB(均≤32KB✅)
 
   📦 2026-12-01 19:46+22:11 心跳已归档 → daily-memories-harness/2026-12-01.md
+
+  🔔 心跳 2026-12-02 23:23: **消融v2 full run RUNNING·5臂各4-7/500·bug修复确认(全非空patch)·health PASS** — git fetch→origin无新harness令(top=b9d6ab1d2a pretrain commit)·**消融v2 full run已启动**(commit b4dec86272 canary全PASS后) — **5臂全RUNNING**: none6/500(PID1516217·port9093·6/6非空patch:1783/5643/3177/762/1941/609B)·low7/500(PID1516369·port9094·7/7非空)·medium6/500(PID1524707·port9095·6/6非空)·high4/500(PID1528180·port9096·4/4非空·稍慢)·xhigh6/500(PID1528369·port9097·6/6非空) — **bug修复验证**: ①none臂6/6非空patch✅(旧voided仅40%·现为100%) ②5臂独立WORKDIR_TAG/RUN_ID_PREFIX/PRED_SUBDIR/GW_USAGE_LOG✅(/proc/environ确认) ③5 per-arm gw_proxy 9093-9097 alive(PIDs1504685/1514058/1516161/1516194/1516214·etimes~420s) ④shared 9090-9092 untouched✅ — **system health**: load28/224=12.5%✅·mem avail959G✅·nice19✅(5臂predict proc全ni=19)·harness proc pcpu=0-22%(IO等待非失控)·guard931671✅(etimes1066ks)·escalation NOT triggered — **pretrain**: step avg11=7667ms ABOVE GATE(+242ms·AT SIGSTOP since22:51·1st round above7.6s·若下轮仍>7.6s则按纪律暂停harness) — 下轮wake: ①check5臂进度(是否有臂接近500) ②check pretrain step(若连续2轮>7.6s则暂停) ③check per-arm usage logs有reasoning tokens差异 ④git fetch查新令·**WAITING=1**(5臂运行中·长睡监控)·📦MEMORY≈29KB/TASK≈28.6KB(均≤32KB✅)
 
   🔧 parse_eval路径bug(已修复): run_verified_full.py:43 EVAL_LOG_ROOT原为logs/run_evaluation,但swebench实际写入logs/evaluation。旧路径只有kimi/glm53模型目录,parse_eval的fallback glob `*/<iid>/report.json`误用旧模型结果→所有eval JSON结果错误。修复:EVAL_LOG_ROOT改为logs/evaluation。已重解析5路(cline/cc/codex/dsh/hermes),pi eval在跑(用旧代码),pi_reparse_watch(PID157685)待pi eval完成后自动重解析。opencode/zhulong eval-watcher将启动新Python进程,自动用修复后代码。
   🔧 opencode 0-patch根因(已修复): OpencodeDriver代码为v2.4.1编写(无--dir),但v1.19.6需要--dir<workdir>才能编辑目标repo文件。修复=加回--dir(commit f154c8ba50)。smoke test验证:astropy__astropy-12907产生502B patch。
