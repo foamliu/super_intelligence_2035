@@ -4308,3 +4308,15 @@
 | 2026-12-02 | AMD 与 Waymo 达成多年战略合作，引入大规模算力构建自动驾驶平台 | cnBeta `1588802` | news（第 386 轮 · §5） | https://www.cnbeta.com.tw/articles/tech/1588802.htm |
 | 2026-12-02 | 附录（第 386 轮）：Meta 将推 IRL 应用（产品预告，仅登记） | cnBeta `1588816` | W:not-news（第 386 轮 · 附录） | https://www.cnbeta.com.tw/articles/tech/1588816.htm |
 | 2026-12-02 | 附录（第 386 轮）：钛媒体《AI「掏空」消费电子》《具身智能挤了一年泡沫》等分析特稿（非报道体，仅登记） | 钛媒体 | W:not-news（第 386 轮 · 附录） | https://www.tmtpost.com/8223875.html |
+| 2026-12-02 | Hugging Face 开源生态报告：机器人数据集热度跃居第二，仅次于文本生成 | IT之家 `1/035/403` | news（第 387 轮 · §1） | https://www.ithome.com/1/035/403.htm |
+| 2026-12-02 | Docker 沙箱曝泄密漏洞 CVE-2026-136998，影响 OpenAI、GitHub 等 13 项 AI 服务 | IT之家 `1/035/419` | news（第 387 轮 · §2） | https://www.ithome.com/1/035/419.htm |
+| 2026-12-02 | 英国政府用 AI 对计算机系统做安全测试，18 个部门共揪出 1352 个漏洞 | IT之家 `1/035/405` | news（第 387 轮 · §2） | https://www.ithome.com/1/035/405.htm |
+| 2026-12-02 | 美国家长起诉谷歌，要求把 Gemini 从课堂产品中移除 | IT之家 `1/035/411` | news（第 387 轮 · §3） | https://www.ithome.com/1/035/411.htm |
+| 2026-12-02 | 三星 DX 部门今年前三季营业利润同比暴跌约 88%，消息称拟裁超万人 | IT之家 `1/035/399` | news（第 387 轮 · §4） | https://www.ithome.com/1/035/399.htm |
+| 2026-12-02 | OpenAI 今年现金消耗预计达 450 亿美元，比最初预测高 80% | IT之家 `1/035/395` | news（第 387 轮 · §5） | https://www.ithome.com/1/035/395.htm |
+| 2026-12-02 | 破产的 Character.AI 拟以 1000 万美元拍卖 2100 万美国用户数据 | IT之家 `1/035/401` | news（第 387 轮 · §5） | https://www.ithome.com/1/035/401.htm |
+| 2026-12-02 | 扎克伯格宣布 Meta AI 硬件 Muse Charm 本周开售，消息称售价 299 美元 | IT之家 `1/035/410` | news（第 387 轮 · §5） | https://www.ithome.com/1/035/410.htm |
+| 2026-12-02 | SpaceX 得州 Starmind 数据中心靠燃料电池供电，排污认定卡监管红线 | IT之家 `1/035/408` | news（第 387 轮 · §5） | https://www.ithome.com/1/035/408.htm |
+| 2026-12-02 | Anthropic 离职研究员公开信：阿莫迪和奥尔特曼不妨坐下来谈谈 | IT之家 `1/035/389` | news（第 387 轮 · §5） | https://www.ithome.com/1/035/389.htm |
+| 2026-12-02 | 英伟达 CFO 克雷斯喊话新云服务商：世界需要你们 | IT之家 `1/035/391` | news（第 387 轮 · §5） | https://www.ithome.com/1/035/391.htm |
+| 2026-12-02 | 九识智能高阶防御驾驶方案全量上车：世界模型 + VLA 进入万台级无人配送车队 | 量子位 `514312` | news（第 387 轮 · §6） | https://www.qbitai.com/2026/12/514312.html |
