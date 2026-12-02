@@ -1,36 +1,40 @@
 WAITING: 0
 
-## 进度快照（#3997 · 2026-12-03 03:34）
+## 进度快照（#3998 · 2026-12-03 03:43）
 
-**S2 训练健康**：✅ HEALTHY (0NaN/0skip, loss stable ~1.50, GPU 95-100%) — iter=400810/700000 (57.3%) advancing (+80 from #3996), 0NaN/0skip (50810+ clean), loss avg10≈1.498 (range 1.479-1.517; last=1.5035@400810 — stable), GPU .29 8/8 95-100% / load=35.9; **step avg10≈7550ms ABOVE GATE ⚠️** (+100ms; was 7450ms in #3996 — **RISING**); **2/10 spikes ≥7600ms** (8056.6@400740 + 7723.7@400810 — eval-load); **0/10 below 7300ms** (min 7365.5); grad norm 0.081-1.129 (1.129 mild spike@400730 recovered to 0.102@400740); **400k eval IN PROGRESS ✅** (~57min elapsed, ETA ~03:55); pretrain read-only per 11-28 exception
-- **400k eval RUNNING ✅** (llama-server PID 3842034 -t4 nice19, alive ~57min; gguf_lmeval PID 3854261 alive ~57min; results dir still empty; ETA ~03:55) | next ckpt=iter_0402000 (ETA ~06:30 Dec 3) | **390k L1 eval DONE ✅ harness_avg=60.62%** (report 63/63, 46KB) | **eval_next=410k** (after 400k completes)
-- step avg10≈7550ms (window 400720-400810: 7508.9/7495.5/8056.6/7378.7/7554.3/7584.9/7365.5/7451.0/7380.3/7723.7; **2/10 ≥7600ms, 0/10 below 7300ms**) | loss avg10≈1.498 (range 1.479-1.517; last=1.5035@400810 — stable) | 0NaN/0skip ✅ (50810+ clean) | grad norm 0.081-1.129, 1.129 mild spike@400730 recovered
-- GPU .29: 8/8 95-100% util ~74GB/81GB ✅ | LR=1e-3 (S2 stable) | loss-scale=1.0
-- 系统内存 .29: MemAvail=943G | swap 7G/7G (full but si/so=0) ✅ | load .29=35.87 / vmstat si/so=0
-- **0 docker containers** | **pretrain_launcher .29 PID 78322 alive 4.3d** | **torchrun .12 PID 1520512 alive 4.3d** | **llama-server PID 3842034 alive ~57min** | **autoqueue PID 1952828 alive ~4.1d** | **gguf_lmeval PID 3854261 alive ~57min**
+**S2 训练健康**：✅ HEALTHY (0NaN/0skip, loss stable ~1.50, GPU 94-100%) — iter=400890/700000 (57.3%) advancing (+80 from #3997), 0NaN/0skip (50890+ clean), loss avg10≈1.500 (range 1.491-1.511; last=1.5111@400890 — stable), GPU .29 8/8 94-100% / load=28.1; **step avg10≈7438ms ABOVE GATE ⚠️** (-112ms; was 7550ms in #3997 — **IMPROVING**); **1/10 spikes ≥7600ms** (7723.7@400810 — eval-load); **1/10 below 7300ms** (7281.9@400840); grad norm 0.077-0.109 (all normal, no spikes); **400k eval IN PROGRESS ✅** (~66min elapsed, ETA ~03:55-04:00); pretrain read-only per 11-28 exception
+- **400k eval RUNNING ✅** (llama-server PID 3842034 -t4 nice19, alive ~66min [etimes=3997s]; gguf_lmeval PID 3854261 alive ~66min [etimes=3987s]; results dir still empty; ETA ~03:55-04:00) | next ckpt=iter_0402000 (ETA ~06:30 Dec 3) | **390k L1 eval DONE ✅ harness_avg=60.62%** (report 63/63, 46KB) | **eval_next=410k** (after 400k completes)
+- step avg10≈7438ms (window 400800-400890: 7380.3/7723.7/7465.0/7443.1/7281.9/7436.1/7346.6/7546.1/7426.3/7325.9; **1/10 ≥7600ms, 1/10 below 7300ms**) | loss avg10≈1.500 (range 1.491-1.511; last=1.5111@400890 — stable) | 0NaN/0skip ✅ (50890+ clean) | grad norm 0.077-0.109 all normal
+- GPU .29: 8/8 94-100% util ~74GB/81GB ✅ | LR=1e-3 (S2 stable) | loss-scale=1.0
+- 系统内存 .29: MemAvail=940G | swap 7G/7G (full but si/so=0) ✅ | load .29=28.14 / vmstat si/so=0
+- **0 docker containers** | **pretrain_launcher .29 PID 78322 alive 4.3d** | **torchrun .12 PID 1520512 alive 4.3d** | **llama-server PID 3842034 alive ~66min** | **autoqueue PID 1952828 alive ~4.1d** | **gguf_lmeval PID 3854261 alive ~66min**
 
-**Step time 趋势**：avg10≈7550ms **ABOVE GATE ⚠️** (+100ms; was 7450ms in #3996 — **RISING, no longer plateau**). Trend: #3994=7580→#3995=7443(-137ms)→#3996=7450(+7ms)→#3997=7550(+100ms, **upward**). 2/10 spikes ≥7600ms (8056.6@400740 highest single-step seen — eval-load; 7723.7@400810). **Assessment: ✅ Training HEALTHY (0NaN/0skip, loss stable, GPU 100%). Step time RISING due to eval contention (400k eval ~57min in, ETA ~03:55). avg10=7550ms is -50ms below 7600ms flag threshold. NOT pausing eval (required 10k-point, -t4+nice19, only ~20min remaining). If avg10 hits 7600ms during eval or sustains >7600ms post-eval → will flag ⚠️ 待运维处理. Pretrain read-only per 11-28 exception.**
+**Step time 趋势**：avg10≈7438ms **ABOVE GATE ⚠️** (-112ms; was 7550ms in #3997 — **IMPROVING**). Trend: #3994=7580→#3995=7443→#3996=7450→#3997=7550→#3998=7438(-112ms, **downward**). 1/10 spikes ≥7600ms (7723.7@400810 — eval-load). **Assessment: ✅ Training HEALTHY (0NaN/0skip, loss stable, GPU 100%). Step time IMPROVING — eval contention subsiding as 400k eval nears completion (~66min in, ETA ~03:55-04:00). avg10=7438ms is -162ms below 7600ms flag threshold. NOT pausing eval (required 10k-point, -t4+nice19, ~10-15min remaining). autoqueue correctly paused 4× (01:56-02:26) when step>7.4s before starting eval at 02:36. If avg10 sustains >7600ms post-eval → flag ⚠️ 待运维处理. Pretrain read-only per 11-28 exception.**
 
-**Loss 观察**：avg10≈1.498 (range 1.479-1.517). Last=1.5035@400810. 1.517@400750 mild high, recovered immediately. **Assessment: stable, no degradation trend**.
+**Loss 观察**：avg10≈1.500 (range 1.491-1.511). Last=1.5111@400890. **Assessment: stable, no degradation trend**.
 
-**Grad norm 观察**：Range 0.081-1.129 in avg10 window, 1.129 mild spike@400730 (recovered to 0.102@400740). **Assessment: normal, spikes are transient — no training degradation**.
+**Grad norm 观察**：Range 0.077-0.109 in avg10 window, all normal (no spikes). **Assessment: normal — no training degradation**.
 
 **L1 评测**：390k DONE ✅ harness_avg=**60.62%** (report 63/63 ckpts up to 390k, 46KB)
-- autoqueue PID=1952828 alive (~4.1d uptime), **eval_running=400k** (started 02:37:14, llama-server PID 3842034 -t4 nice19; gguf_lmeval PID 3854261; ~57min elapsed)
-- **400k eval IN PROGRESS ✅** — started 02:37:14, ~57min elapsed, ETA ~03:55 (based on 390k timing ~1h18m for 8-set limit=100); results dir `gguf_iter_400000_fixed_8set` exists but EMPTY (eval still running, no results.json yet); autoqueue log confirms [5/6] eval step active
+- autoqueue PID=1952828 alive (~4.1d uptime), **eval_running=400k** (started 02:37:14, llama-server PID 3842034 -t4 nice19; gguf_lmeval PID 3854261; ~66min elapsed)
+- **400k eval IN PROGRESS ✅** — started 02:37:14, ~66min elapsed, ETA ~03:55-04:00; results dir `gguf_iter_400000_fixed_8set` exists but EMPTY (eval still running, no results.json yet); autoqueue log confirms [5/6] eval step active; autoqueue correctly paused 4× (01:56-02:26) when step>7.4s gate before starting at 02:36
 - **eval_next=410k** (after 400k completes + report refresh)
 
-**Research 日报 12-03**：mtime 03:23 Dec 3 (same as #3996). Pretrain advice: generative curation A/B (LLM spec-based data cleaning vs rule+classifier), report token yield × bpb; distilled cascade (FastText+26M Transformer+68M BERT); prefer classifier ensemble + synthetic rewrite over aggressive filtering. **Not actionable this round** (training running, D1/D2 planning done) — noted for future data pipeline improvement.
+**Research 日报 12-03**：mtime 03:23 Dec 3 (same as #3997). Pretrain advice: generative curation A/B. **Not actionable this round** (training running, D1/D2 planning done) — noted for future data pipeline improvement.
 
 **待决策（✅ 全部放行 · 2026-12-02 用户令）**：
 - ✅ **LR Schedule 修正**：D1 1e-3→1e-5(100x decay) / D2 1e-5 恒定 / D2-6 YaRN 5e-6(200步) — 已放行
 - ✅ **D1+D2 计划书**：pretrain #3791 五条意见均生效 — 已放行
 - ✅ **D2 packing 补丁**：pretrain #3833 审阅通过，D2 启动前应用 d2_packing.patch — 已放行
 
-**当前动作**：只读监控（S2 iter=400670; step avg10≈7443ms ABOVE GATE ⚠️ (+43ms; was 7580ms in #3994 — IMPROVING -137ms); 0NaN/0skip 50670+ clean; loss~1.496 stable; GPU .29 8/8 96-100%; **400k eval IN PROGRESS ✅** (started 02:37, llama-server PID 3842034, ~37min elapsed, CPU 284%, ETA ~04:00); MemAvail .29=941G; si/so=0; load .29=32.09; 0 docker; pretrain_launcher .29 PID 78322 alive 4.3d / torchrun .12 PID 1520512 alive 4.3d; grad norm 0.079-0.699, 0.699 mild spike@400580 recovered; 390k eval DONE 60.62%; next ckpt 402k ETA ~06:00 Dec 3; pretrain read-only per 11-28 exception）
+**当前动作**：只读监控（S2 iter=400890; step avg10≈7438ms ABOVE GATE ⚠️ (-112ms; was 7550ms in #3997 — IMPROVING); 0NaN/0skip 50890+ clean; loss~1.500 stable; GPU .29 8/8 94-100%; **400k eval IN PROGRESS ✅** (started 02:37, llama-server PID 3842034, ~66min elapsed, ETA ~04:00); MemAvail .29=940G; si/so=0; load .29=28.14; 0 docker; pretrain_launcher .29 PID 78322 alive 4.3d / torchrun .12 PID 1520512 alive 4.3d; grad norm 0.077-0.109 all normal; 390k eval DONE 60.62%; next ckpt 402k ETA ~06:30 Dec 3; pretrain read-only per 11-28 exception）
 
-**下一步**：Continue read-only monitoring. **400k eval in progress** (llama-server running, ETA ~04:00). Watch for: ① 400k eval completion → check harness_avg + refresh report; ② step time: IMPROVING trend (7580→7443ms), if drops below 7400ms → gate CLEARED; if reverses and sustains >7600ms → flag ⚠️ 待运维处理; ③ any NaN/skip/loss anomaly; ④ 402k ckpt save (~06:00 Dec 3 — 1330 iters × 7.5s ≈ 2.8h from current 400670). D1/D2 launch follows S2 completion (~700k). ⚠️ If step time persistently >7.6s, record as 待运维处理 per task book red line.
+**下一步**：Continue read-only monitoring. **400k eval in progress** (llama-server running, ETA ~04:00). Watch for: ① 400k eval completion → check harness_avg + refresh report; ② step time: IMPROVING trend (7550→7438ms), if drops below 7400ms → gate CLEARED; if reverses and sustains >7600ms post-eval → flag ⚠️ 待运维处理; ③ any NaN/skip/loss anomaly; ④ 402k ckpt save (~06:30 Dec 3 — 1110 iters × 7.4s ≈ 2.3h from current 400890). D1/D2 launch follows S2 completion (~700k). ⚠️ If step time persistently >7.6s, record as 待运维处理 per task book red line.
+
 ---
+
+> 📦 #3995–#3997（2026-12-03 03:14~03:34, 3 rounds read-only monitoring·S2 iter 400670→400810·step avg10 7443→7450→7550ms oscillating above gate·eval contention from 400k eval·0NaN/0skip 50670-50810·loss~1.489-1.503·grad norm 0.076-1.252 (1.252 one-off@400690)·400k eval IN PROGRESS (started 02:37, llama-server PID 3842034, ETA ~04:00)·390k eval DONE 60.62%）→ daily-memories/2026-12-03.md；需要时再读。
+
 
 > 📦 #3994（2026-12-03 03:05, 只读监控·S2 iter=400570·step avg10≈7580ms ABOVE GATE ⚠️ (+180ms; eval contention persisting +62ms trend)·0NaN/0skip 50570+·loss~1.491 stable·grad norm 0.076-0.127 baseline spike 3.085@400550 one-off·400k eval IN PROGRESS (started 02:37, llama-server PID 3842034, ~28min, ETA ~04:00)·390k eval DONE 60.62%）→ daily-memories/2026-12-03.md；需要时再读。
 
