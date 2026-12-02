@@ -2221,3 +2221,4 @@ xiqxa	junxu	hfeg0pjn200	430	waveform	parked	skip:design-doc-only	2026-12-02 00:5
 1789544564505_qrfmv.messages.json	rongjiez	hfeg0plg58	9	schematic_netlist	parked		2026-12-02 11:04	C++ Qt configloader refactor, not genuine D-domain netlist/waveform; pivot to yua7b
 1793956708971_yua7b.messages.json	shaoyou	hfeg0pkn001	9	schematic_netlist	case	EDA-Eval-DesignFlow-AdelAdexlNetlistTriggerProduce-001	2026-12-02 11:17	
 1795769454348_hx4io	e0025730	hfeg0plg49		schematic_netlist	case	EDA-Eval-DesignFlow-SimRunOutPathRewriteProduce-001	2026-12-02 12:04	r2015: produce case. SM template bl*/toc*/run -o ./ -> ${REPORT_DIR}/${SM_INS_VERSION}/ rewrite tool; 11-cond check, self-verify green
+1794453379533_fet7i.messages.json	jinsongl	hfeg0plg97	9	analog_context	case	EDA-Eval-DesignFlow-PowerNetCoverageCheckProduce-001	2026-12-02 12:28	
