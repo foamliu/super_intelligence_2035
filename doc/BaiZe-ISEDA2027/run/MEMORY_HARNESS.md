@@ -58,13 +58,9 @@ WAITING: 1
 >
 > **当前状态 2026-12-03 02:25（wake验证）**：**消融full run RUNNING·5臂332/2500(13.3%)·0空patch✅** — 5臂predict进程全活(none72/low93/medium72/high24/xhigh71 of 500·high臂最慢24/500 ETA~30h瓶颈·其余ETA~12-15h)·332全检0空patch✅·5臂隔离确认(独立/dev/shm workdir+predictions_run1+per-arm gw_proxy端口9090-9097全LISTEN✅+env var确认ZHULONG_THINKING/RUN_ID/WORKDIR/GW_USAGE五臂两两不同✅)·thinking效应确认(high臂mean_completion=593/mean_prompt=32972 vs其余~330-380/~16000-18000·xhigh~365与lower levels相似待观察API级capping)·gw_proxy×8端口全活·eval目录5臂独立✅·health PASS(load26.37/224·mem avail954G·guard931671 alive etimes1076977s✅·harness CPU<0.2%/RSS<0.1GB远低阈值✅)·pretrain step avg10 7410/7347/7467ms(<7.6s·无需暂停)·origin/main无新令 — 下轮wake: 继续监控5臂predict·high臂500完成→eval pipeline·pretrain连续2轮>7.6s则暂停·📦MEMORY≈31KB/TASK≈29KB(均≤32KB✅)
 
-> **当前状态 2026-12-03 02:20（wake验证）**：**消融full run RUNNING·5臂320/2500(12.8%)·0空patch✅** — 5臂predict进程全活(none70/low90/medium69/high23/xhigh68 of 500·high臂最慢23/500 ETA~30h瓶颈·其余ETA~12-15h)·320全检0空patch✅·5臂隔离确认(独立/dev/shm workdir+predictions_run1+per-arm gw_proxy端口9090-9097全LISTEN✅)·health PASS(load23.83/224·mem avail954G·guard931671 alive etimes1076659s✅·harness CPU max16.9%/RSS正常远低阈值✅)·pretrain step avg10≈7453ms above gate但trending down(<7.6s·无需暂停)·origin/main无新令·research日报无harness相关建议 — 下轮wake: 继续监控5臂predict·high臂500完成→eval pipeline·pretrain连续2轮>7.6s则暂停·📦MEMORY≈31KB/TASK≈29KB(均≤32KB✅)
+> **当前状态 2026-12-03 02:34（wake验证）**：**消融full run RUNNING·5臂354/2500(14.2%)·0空patch✅** — 5臂predict进程全活(none77/low98/medium77/high26/xhigh76 of 500·high臂最慢26/500 ETA~56h瓶颈·其余ETA~11-15h)·354全检0空patch✅(none77/low98/medium77/high26/xhigh76逐臂空patch=0)·5臂隔离确认(独立/dev/shm workdir+predictions_run1+per-arm gw_proxy端口9090-9097全LISTEN✅)·gw_proxy usage log全增长(none1042/low1163/medium1113/high752/xhigh1114)·health PASS(load24.36/224=11%✅·mem avail955G✅·guard931671 alive etimes1077498s✅·harness CPU<0.5%/RSS<0.1GB远低阈值✅)·pretrain step avg10≈7484ms above 7400 gate但latest3avg=7335ms BELOW gate✅(<7.6s·无需暂停)·origin/main无新令(git diff空)·research日报12-03无harness相关建议 — 下轮wake: ①继续监控5臂predict(high瓶颈26/500·ETA~56h) ②某臂完成500→触发eval(per-arm独立run_id) ③pretrain连续2轮>7.6s则暂停 ④git fetch查新令 ⑤全量后thinking单调性对比·**WAITING=1**(5臂运行中·长睡监控)·📦MEMORY≈30.5KB/TASK≈28.0KB(均≤32KB✅)
 
-> **当前状态 2026-12-03 03:07（wake验证）**：**消融full run RUNNING·5臂294/2500(11.8%)·0空patch✅** — 5臂predict进程全活(none65/low81/medium64/high22/xhigh62 of 500·high臂最慢22/500 ETA~30h瓶颈·其余ETA~12-15h)·294全检0空patch✅·5臂隔离确认(独立/dev/shm workdir+predictions_run1+per-arm gw_proxy端口9090-9097全LISTEN✅)·gw_proxy×8端口全活(9090-9097)·health PASS(load25.63/224·mem avail954G·guard931671 alive etimes1075924s✅·harness CPU max20.9%/RSS max0.2GB远低阈值✅)·pretrain step avg10 oscillating 7.30-7.50s around gate(<7.6s·无需暂停)·origin/main无新令 — 下轮wake: 继续监控5臂predict·high臂500完成→eval pipeline·pretrain连续2轮>7.6s则暂停·📦MEMORY≈30KB/TASK≈28KB(均≤32KB✅)
-
-> **当前状态 2026-12-03 02:02（wake验证）**：**消融full run RUNNING·5臂279/2500(11.2%)·0空patch✅** — 5臂predict进程全活(none61/low77/medium61/high21/xhigh59 of 500·high臂最慢ETA~30h瓶颈·其余ETA~6-15h)·279全检0空patch✅·5臂隔离确认(独立/dev/shm workdir+predictions_run1+per-arm gw_proxy端口9090-9097+per-arm usage log全在)·thinking效应sanity:high臂mean_completion=587(vs其余~340-380)偏高·clean per-problem信号canary已过gate·0真429(grep匹配=completion_tokens含"429"数字假阳)·launch脚本已退出但5 predict进程独立运行(eval待loop启动)·health PASS(load25/224·mem avail953G·guard931671✅·harness CPU~0.5%/RSS正常)·pretrain step avg10~7419ms边际高gate但latest3avg 7368ms BELOW gate✅trending down — 下轮wake: 继续监控5臂predict·high臂500完成→eval pipeline·pretrain连续2轮>7.6s则暂停·📦MEMORY≈30.0KB/TASK≈28.0KB(均≤32KB✅)
-
-> **当前状态 2026-12-03 00:13（wake验证）**：**消融v2 full run RUNNING·5臂30/2500·canary15/15全resolved** — 5臂predict进程全活(none7/low7/med5/high3/xhigh8 of 500·high臂最慢avg_wall442s)·100%非空patch✅·canary eval 15/15 resolved 0 infra(django-11066/11099/11179×5臂)·per-arm gw_proxy usage log已写入(修复canary期bug·5个/tmp/gw_proxy_usage_{arm}_run1.jsonl)·5臂隔离确认(独立workdir/predictions/eval目录/thinking flag)·health PASS(load27.77/224·mem avail956G·guard931671✅·harness CPU28.3%/RSS1.2GB)·pretrain step avg10=7492ms(>7.4s gate但<7.5s阈值·趋势改善·无需降速) — 下轮wake: 继续监控5臂predict进度·pretrain连续2轮>7.6s则暂停·完成后eval·📦MEMORY≈28KB/TASK≈29KB(均≤32KB✅)
+> 📦 02:20/03:07/02:02/00:13 心跳已归档 → daily-memories-harness/2026-12-03.md
 >
 > 📦 2026-12-02 23:11 canary全PASS→full run启动（详情见 ARCHIVE）
 >
@@ -168,13 +164,13 @@ WAITING: 1
 
 ## 📊 进度快照
 
-PHASE:        消融 full run RUNNING(5臂predict进行中)·none65/low81/medium64/high22/xhigh62=294/2500(11.8%)
+PHASE:        消融 full run RUNNING(5臂predict进行中)·none77/low98/medium77/high26/xhigh76=354/2500(14.2%)
 已完成:       11-29令全闭环·12-01令StageA/B/C/D全DONE·消融bug修复(RUN_ID/WORKDIR/proxy隔离+thinking export+infra分类)·canary 5臂×3题全PASS·full 500×5 RUNNING
-当前动作:     监控消融full run(5臂predict 294/2500=11.8%·0空patch✅·high臂最慢22/500)·5臂隔离确认(独立workdir/predictions/usage log+gw_proxy 9090-9097全活)·pretrain step avg10 oscillating 7.30-7.50s around gate(<7.6s·无需暂停)
-下一步:       ①监控5臂进度到500(high臂最慢~22/500 ETA~30h·其余ETA~12-15h) ②某臂完成(500/500)后触发eval pipeline(per-arm独立run_id) ③生成消融对比报告(Pass@1+token效率+显著性) ④pretrain连续2轮>7.6s则暂停 ⑤git fetch查新令
+当前动作:     监控消融full run(5臂predict 354/2500=14.2%·0空patch✅·high臂最慢26/500 ETA~56h)·5臂隔离确认(独立workdir/predictions/usage log+gw_proxy 9090-9097全活)·pretrain step avg10≈7484ms above gate但latest3avg=7335ms BELOW gate(<7.6s·无需暂停)
+下一步:       ①监控5臂进度到500(high臂最慢~26/500 ETA~56h·其余ETA~11-15h) ②某臂完成(500/500)后触发eval pipeline(per-arm独立run_id) ③生成消融对比报告(Pass@1+token效率+显著性) ④pretrain连续2轮>7.6s则暂停 ⑤git fetch查新令
 阻塞:         无
 ERROR_COUNT:  0
- 体积: TASK≈28.0KB / MEMORY≈29.5KB
+ 体积: TASK≈28.0KB / MEMORY≈30.5KB
 
 > 📋 **run2-eval + run3 执行计划（08:2x令·待predict完成后执行·严格串行）**
 > **阶段A收尾**：① run2 predict全8路各500(zhulong499?)完成 ② 重命名 default→_run2：`mv predictions_doubao_pro predictions_doubao_pro_run2` + `progress_doubao_pro_<h>.json→_run2` ③ eval每路：`cd swebench_verified_full && EVAL_TAG=doubao_pro_run2_ PRED_SUBDIR=predictions_doubao_pro_run2 RUN_ID_PREFIX=verified_full_run2 MODEL_SUFFIX=doubao-seed-2.0-pro-cloud nice -n19 OMP_NUM_THREADS=8 python3 run_verified_full.py eval --harness <h>`(CPU>8000%即kill·eval题重eval) ④ `python3 gen_report_doubao_pro_8way_repro.py` 生成r1vsr2对比(翻转矩阵+McNemar) ⑤ commit `harness: 11-29令 r2 done`
@@ -238,7 +234,9 @@ ERROR_COUNT:  0
   📦 2026-12-03 01:10+01:17+01:22 心跳已归档 → daily-memories-harness/2026-12-03.md
   📦 2026-12-03 01:33 心跳已归档 → daily-memories-harness/2026-12-03.md
   📦 2026-12-03 01:39+01:47 心跳已归档 → daily-memories-harness/2026-12-03.md
-  🔔 心跳 2026-12-03 02:13: **消融v3 full run RUNNING·307/2500(12.3%)·0空patch·隔离PASS·health PASS·pretrain GPU 79-100%✅** — git fetch→origin无新harness令·research日报2026-12-03 harness建议(Freehand论文·最小harness臂·已记为参考·消融优先不改排期) — **v3 5臂进度**: none67/500(+13)·low85/500(+18)·medium67/500(+14)·high23/500(+4·瓶颈持续)·xhigh65/500(+14)·总307(较01:47的244增63·速率~2.5/min) — **0空patch已核实**(307/307全非空✅) — **隔离PASS**: ①5 predict workers alive·--workers 1·nice19✅(PIDs 396423/396505/398348/408268/408723·etimes~8300s) ②5 gw_proxy alive·etimes~10830s(未重启✅·满足req B) ③GW_USAGE_LOG全增长(none895·low1008·medium952·high660·xhigh947) ④workdir独立(/dev/shm/harness_verified_full_ablate_{arm}_run1/)✅ ⑤各臂有活跃run_single进程(进行中✅) — **system health**: load25.63/224=11%✅·mem avail955G✅·CPU 88.8%idle✅·0 runaway·guard931671 alive✅(12.4天) — **pretrain**: 8×GPU util 79-100%·step avg10~7377ms(from 01:47·BELOW 7400 gate✅)·0NaN/0skip — **ETA**: high瓶颈(23/500·~0.16/min·~49h)·其余4臂~10-14h — 下轮wake: ①check5臂进度(high瓶颈) ②某组完成500→触发eval(run_id逐臂独立) ③check pretrain step(>7.5s降速·连续2轮>7.6s暂停) ④git fetch查新令 ⑤全量后thinking单调性对比·**WAITING=1**(5臂运行中·长睡监控)·📦MEMORY≈31.0KB/TASK≈27.9KB(均≤32KB✅)
+  📦 2026-12-03 02:13 心跳已归档 → daily-memories-harness/2026-12-03.md
+
+  🔔 心跳 2026-12-03 02:34: **消融full run RUNNING·354/2500(14.2%)·0空patch✅·隔离PASS·health PASS·pretrain avg10 latest3=7335ms BELOW gate✅** — git fetch→origin无新harness令(git diff空)·research日报2026-12-03无harness相关建议 — **5臂进度**: none77/500(+10)·low98/500(+13)·medium77/500(+10)·high26/500(+3·瓶颈持续)·xhigh76/500(+11)·总354(较02:13的307增47·速率~2.2/min) — **0空patch已核实**(354/354全非空✅·逐臂none77/low98/medium77/high26/xhigh76空patch=0) — **隔离PASS**: ①5 predict workers alive·--workers 1·nice19✅(PIDs 396423/396505/398348/408268/408723·etimes~9530s) ②5 gw_proxy alive·etimes~30196s(未重启✅·满足req B) ③GW_USAGE_LOG全增长(none1042·low1163·medium1113·high752·xhigh1114) ④workdir独立(/dev/shm/harness_verified_full_ablate_{arm}_run1/)✅ ⑤各臂有活跃run_single进程(进行中✅) ⑥gw_proxy端口9090-9097全LISTEN✅ — **system health**: load24.36/224=11%✅·mem avail955G✅·harness CPU<0.5%/RSS<0.1GB✅·0 runaway·guard931671 alive✅(etimes1077498s=12.5天) — **pretrain**: iter400290/700000·step avg10≈7484ms above 7400 gate⚠️但latest3avg=7335ms BELOW gate✅(<7.6s·无需暂停)·0NaN/0skip·GPU 95-100% — **ETA**: high瓶颈(26/500·~0.14/min·~56h)·其余4臂~11-15h — 下轮wake: ①check5臂进度(high瓶颈) ②某组完成500→触发eval(run_id逐臂独立) ③check pretrain step(>7.5s降速·连续2轮>7.6s暂停) ④git fetch查新令 ⑤全量后thinking单调性对比·**WAITING=1**(5臂运行中·长睡监控)·📦MEMORY≈30.5KB/TASK≈28.0KB(均≤32KB✅)
 
 
 
