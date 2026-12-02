@@ -38,7 +38,7 @@ WAITING: 1
 
 > ✅ **用户令 · 2026-11-29 08:2x — 跑完 r2 → 妥善保存 → 启动 r3** · ✅ 全闭环（r3 eval 8/8 DONE + 3run HTML + r3 tarball + git push 2 commits 00ff819a7f+402b23a1d4）
 >
-> **当前状态 2026-12-02 14:02（wake验证）**：**StageA/B/C/D 全✅DONE** — FINAL 3-run results(denom=500,sorted by mean): zhulong 328/319/327=64.9±1.0%·pi 331/322/321=64.9±1.1%·opencode 322/326/325=64.9±0.4%·cline-patched 312/310/300=61.5±1.3%·cc 316/299/305=61.3±1.7%·hermes 300/299/302=60.1±0.3%·codex 220/216/212=43.2±0.8%·dsh 224/201/195=41.3±3.1% — McNemar: 多数p>0.05 ns·dsh r1v3 p=0.0046显著 — health PASS(0 harness eval/predict进程·load27.39·mem avail962G·/tmp37%·/nas_train88%·git local==origin无新提交) — **本wake动作**：例行健康巡检(git fetch→无新commit·ps检查无harness评测进程·CPU/mem/disk均正常)·运维指令区全部✅闭环·**无pending指令·全部闭环·首行WAITING=1长睡等运维新令**·📦MEMORY≈23KB/TASK≈29KB(均≤32KB✅)
+> **当前状态 2026-12-02 14:07（wake验证）**：**StageA/B/C/D 全✅DONE** — FINAL 3-run results(denom=500,sorted by mean): zhulong 328/319/327=64.9±1.0%·pi 331/322/321=64.9±1.1%·opencode 322/326/325=64.9±0.4%·cline-patched 312/310/300=61.5±1.3%·cc 316/299/305=61.3±1.7%·hermes 300/299/302=60.1±0.3%·codex 220/216/212=43.2±0.8%·dsh 224/201/195=41.3±3.1% — McNemar: 多数p>0.05 ns·dsh r1v3 p=0.0046显著 — health PASS(0 harness eval/predict进程·load24.18/224=11%·mem avail962G·/tmp37%·/nas_train88%·git local==origin无新提交·gw_proxy×3 alive) — **本wake动作**：例行健康巡检(git fetch→无新commit·ps检查无harness评测进程·CPU/mem/disk均正常·3 tarballs齐)·运维指令区全部✅闭环·**无pending指令·全部闭环·首行WAITING=1长睡等运维新令**·📦MEMORY≈23KB/TASK≈29KB(均≤32KB✅)
 >
 > ---
 
@@ -168,7 +168,9 @@ ERROR_COUNT:  0
 
   📦 2026-12-02 12:22 心跳已归档 → daily-memories-harness/2026-12-02.md
 
-  🔔 心跳 2026-12-02 12:48: **12-01令StageB🔄RUNNING(PID3066941 alive etimes~9005s state=SN·batch 10/24: codex run2(2 infra: sphinx-doc__sphinx-7590+sphinx-7985) eval in progress PID4044336 etimes~1275s pcpu=0.2% rss=193MB·approaching 1800s timeout ~9min left·9/24 DONE: run1 7/7 DONE[cline-patched·claude-code·codex·hermes·opencode 321→322·pi·zhulong 325→328]+run2 2/8 DONE[cline-patched r=310 infra4→1·claude-code r=299 infra7→6]·remaining ~13 batches(5 run2+8 run3)·ETA~3-5h)**·StageA✅DONE·StageC tarballs✅ALL3·StageD pending StageB(auto-regen HTML on complete)·.pre_stageB备份=9(7 run1+2 run2)✅·3-run summary(pre-StageB·待regen): pi64.8±1.2·zhulong64.7±0.8·opencode64.5±0.3·cline-patched61.5±1.3·cc61.3±1.7·hermes59.9±0.1·codex43.2±0.8·dsh41.0±3.3·StageB infra: run1=18(done·2路变)·run2=39(2/8 done)·run3=25 total=82·健康PASS(load29.8/224=13%·mem avail957G·0失控CPU[swebench eval 0.2%<<8000%]·gw_proxy×3 alive(9090/9091/9092 all=200✅)·0 429✅·/tmp37%·/nas_train88%26T)·**pretrain step avg10=7.54s**(iter393650·ABOVE GATE 7.4s⚠️·WORSENING +38ms·but<7.6s kill trigger✅·pretrain归因=harness eval sphinx I/O·kill触发未达(需>7.6s×2轮)·pretrain agent标记"待运维处理"read-only)·**评估:eval仅nice19单核·StageB可继续·若pretrain avg10>7.6s持续2轮→kill PID3066941+报运维**·git diff仅submodule指针=eval容器checkout非本线提交→不动·**WAITING=1**(StageB async·ETA~3-5h)·下轮wake:①tail /tmp/stageB_reeval.log查"Stage B COMPLETE"或后续batch进度 ②检查.pre_stageB备份齐全(应增至~24) ③StageB完后git add -- <eval JSONs>+3run HTML+summary→commit(旧值记msg)→push ④StageC verify tarballs ⑤若pretrain avg10>7.6s持续2轮→kill PID3066941+report·📦MEMORY≈24KB/TASK≈37KB
+  📦 2026-12-02 12:48 心跳已归档 → daily-memories-harness/2026-12-02.md
+
+  🔔 心跳 2026-12-02 14:07: **例行健康巡检·全闭环待命** — git fetch→无新commit(local==origin d5dde81968)·0 harness eval/predict进程(仅guard PID931671+gw_proxy×3 alive~41h+loop PID3857996)·load24.18/224=11%✅·mem avail962G✅·/tmp37%✅·/nas_train88%✅·3 tarballs齐(run1 105MB+run2 40MB+run3 101MB)·运维指令区全部✅闭环·无pending指令·StageA/B/C/D全DONE·FINAL 3-run results不变·**WAITING=1**(长睡等运维新令)·下轮wake: git fetch查新令·若有则执行·无则继续巡检·📦MEMORY≈23KB/TASK≈29KB(均≤32KB✅)
 
 
   📦 2026-12-01 19:46+22:11 心跳已归档 → daily-memories-harness/2026-12-01.md
