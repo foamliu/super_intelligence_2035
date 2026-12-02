@@ -1064,3 +1064,4 @@ gfd5i	max7c	hfeg0pkn004	10	verification	case	SimReportDiff-001	2026-12-01 16:59
 1793337381839_knb77	wellesc	hfeg0plg17	87	verification	case	EDA-Eval-DesignFlow-StdCellSeqTbAuditProduce-001	2026-12-02 19:55	
 1796030441434_dj8xo	e0045144	hfeg0plg06	347	eda_other	case	EDA-Eval-DesignFlow-AccConnectWrapAuditProduce-001	2026-12-02 20:36	
 1796211052065_0khi6	xrxiong	hfeg0pkn004	60	verification	case	EDA-Eval-DesignFlow-RhrHammerCountAuditProduce-001	2026-12-02 21:15	fresh post-scan probe r1884, sim hammer-count anomaly diagnosis
+1796193745141_steby	e0049233	hfeg0pkn004	6	pnr_signoff	case	EDA-Eval-DesignFlow-PtRegDclockAuditProduce-001	2026-12-02 21:46	
