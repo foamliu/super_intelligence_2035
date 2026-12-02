@@ -21,7 +21,7 @@ tr:nth-child(even){background:#ecf0f1}
 <br>• <b>cline-patched 3.0.76</b>: checkpoint = 关闭 | thinking等级 = low | 压缩机制 = basic
 <br>• <b>zhulong(无policy)</b>: checkpoint = 启用（CLI默认） | thinking等级 = none | 压缩机制 = basic
 </p>
-<p><strong>题集</strong>: SWE-bench Verified 500 | <strong>分母</strong>: 恒500 | <strong>生成时间</strong>: 2026-12-02 11:26(R3150)</p>
+<p><strong>题集</strong>: SWE-bench Verified 500 | <strong>分母</strong>: 恒500 | <strong>生成时间</strong>: 2026-12-02 13:08(R3150)</p>
 <p><strong>口径</strong>: 三轮各自独立成表,不合并平均; Pass@1 = resolved/500; token 取自各轮 prediction JSON 的 usage 字段。</p>
 </div>
 <div class="note" style="background:#e6f7ff;border-left-color:#1890ff">
@@ -38,14 +38,14 @@ tr:nth-child(even){background:#ecf0f1}
 <th>run1<br>Total tok</th><th>run2<br>Total tok</th><th>run3<br>Total tok</th>
 <th>mean<br>Total tok</th></tr></thead>
 <tbody>
-<tr><td>1</td><td>pi</td><td>1.6.1</td><td>331/500<br>66.2%</td><td>322/500<br>64.4%</td><td>319/500<br>63.8%</td><td><strong>64.8%<br>+/-1.2</strong></td><td>702.2M</td><td>896.5M</td><td>710.6M</td><td>769.8M</td></tr>
-<tr><td>2</td><td>zhulong(无policy)</td><td>git.ee7ec42b(无policy)</td><td>325/500<br>65.0%</td><td>319/500<br>63.8%</td><td>326/500<br>65.2%</td><td><strong>64.7%<br>+/-0.8</strong></td><td>358.5M</td><td>972.1M</td><td>787.5M</td><td>706.0M</td></tr>
-<tr><td>3</td><td>opencode</td><td>v1.19.6</td><td>322/500<br>64.4%</td><td>322/500<br>64.4%</td><td>324/500<br>64.8%</td><td><strong>64.5%<br>+/-0.2</strong></td><td>305.8M</td><td>884.5M</td><td>737.4M</td><td>642.5M</td></tr>
+<tr><td>1</td><td>pi</td><td>1.6.1</td><td>331/500<br>66.2%</td><td>322/500<br>64.4%</td><td>321/500<br>64.2%</td><td><strong>64.9%<br>+/-1.1</strong></td><td>702.2M</td><td>896.5M</td><td>710.6M</td><td>769.8M</td></tr>
+<tr><td>2</td><td>zhulong(无policy)</td><td>git.ee7ec42b(无policy)</td><td>328/500<br>65.6%</td><td>319/500<br>63.8%</td><td>327/500<br>65.4%</td><td><strong>64.9%<br>+/-1.0</strong></td><td>358.5M</td><td>972.1M</td><td>787.5M</td><td>706.0M</td></tr>
+<tr><td>3</td><td>opencode</td><td>v1.19.6</td><td>322/500<br>64.4%</td><td>326/500<br>65.2%</td><td>325/500<br>65.0%</td><td><strong>64.9%<br>+/-0.4</strong></td><td>305.8M</td><td>884.5M</td><td>737.4M</td><td>642.5M</td></tr>
 <tr><td>4</td><td>cline-patched</td><td>3.0.76</td><td>312/500<br>62.4%</td><td>310/500<br>62.0%</td><td>300/500<br>60.0%</td><td><strong>61.5%<br>+/-1.3</strong></td><td>684.6M</td><td>844.3M</td><td>664.5M</td><td>731.1M</td></tr>
 <tr><td>5</td><td>claude-code</td><td>2.1.332</td><td>316/500<br>63.2%</td><td>299/500<br>59.8%</td><td>305/500<br>61.0%</td><td><strong>61.3%<br>+/-1.7</strong></td><td>724.3M</td><td>841.7M</td><td>647.3M</td><td>737.8M</td></tr>
-<tr><td>6</td><td>hermes</td><td>git.e0dcc39</td><td>300/500<br>60.0%</td><td>299/500<br>59.8%</td><td>300/500<br>60.0%</td><td><strong>59.9%<br>+/-0.1</strong></td><td>797.7M</td><td>970.8M</td><td>778.9M</td><td>849.2M</td></tr>
+<tr><td>6</td><td>hermes</td><td>git.e0dcc39</td><td>300/500<br>60.0%</td><td>299/500<br>59.8%</td><td>302/500<br>60.4%</td><td><strong>60.1%<br>+/-0.3</strong></td><td>797.7M</td><td>970.8M</td><td>778.9M</td><td>849.2M</td></tr>
 <tr><td>7</td><td>codex</td><td>0.172.0</td><td>220/500<br>44.0%</td><td>216/500<br>43.2%</td><td>212/500<br>42.4%</td><td><strong>43.2%<br>+/-0.8</strong></td><td>809.2M</td><td>899.1M</td><td>754.1M</td><td>820.8M</td></tr>
-<tr><td>8</td><td>deepseek-harness</td><td>0.2.2rc2</td><td>224/500<br>44.8%</td><td>196/500<br>39.2%</td><td>195/500<br>39.0%</td><td><strong>41.0%<br>+/-3.3</strong></td><td>785.8M</td><td>933.3M</td><td>750.9M</td><td>823.3M</td></tr>
+<tr><td>8</td><td>deepseek-harness</td><td>0.2.2rc2</td><td>224/500<br>44.8%</td><td>201/500<br>40.2%</td><td>195/500<br>39.0%</td><td><strong>41.3%<br>+/-3.1</strong></td><td>785.8M</td><td>933.3M</td><td>750.9M</td><td>823.3M</td></tr>
 
 </tbody></table>
 <div class="note"><p>std = 样本标准差(除以 n-1=2), n=3。三轮严格串行(r1->r2->r3), 同 repo_commit / 同 8 harness 版本 / 同参数。</p></div>
@@ -53,20 +53,20 @@ tr:nth-child(even){background:#ecf0f1}
 <table>
 <thead><tr><th>Harness</th><th>run1 vs run2<br>(b=回退,c=新通过,p)</th><th>run2 vs run3<br>(b=回退,c=新通过,p)</th><th>run1 vs run3<br>(b=回退,c=新通过,p)</th></tr></thead>
 <tbody>
-<tr><td>pi</td><td>b=34 c=25<br><span style='color:#27ae60'>p=0.2976 ns</span></td><td>b=27 c=24<br><span style='color:#27ae60'>p=0.7798 ns</span></td><td>b=38 c=26<br><span style='color:#27ae60'>p=0.1686 ns</span></td></tr>
-<tr><td>zhulong(无policy)</td><td>b=32 c=26<br><span style='color:#27ae60'>p=0.5118 ns</span></td><td>b=27 c=34<br><span style='color:#27ae60'>p=0.4426 ns</span></td><td>b=33 c=34<br><span style='color:#27ae60'>p=1.0000 ns</span></td></tr>
-<tr><td>opencode</td><td>b=30 c=30<br><span style='color:#27ae60'>p=1.0000 ns</span></td><td>b=31 c=33<br><span style='color:#27ae60'>p=0.9007 ns</span></td><td>b=31 c=33<br><span style='color:#27ae60'>p=0.9007 ns</span></td></tr>
+<tr><td>pi</td><td>b=34 c=25<br><span style='color:#27ae60'>p=0.2976 ns</span></td><td>b=26 c=25<br><span style='color:#27ae60'>p=1.0000 ns</span></td><td>b=36 c=26<br><span style='color:#27ae60'>p=0.2529 ns</span></td></tr>
+<tr><td>zhulong(无policy)</td><td>b=33 c=24<br><span style='color:#27ae60'>p=0.2892 ns</span></td><td>b=26 c=34<br><span style='color:#27ae60'>p=0.3663 ns</span></td><td>b=33 c=32<br><span style='color:#27ae60'>p=1.0000 ns</span></td></tr>
+<tr><td>opencode</td><td>b=26 c=30<br><span style='color:#27ae60'>p=0.6889 ns</span></td><td>b=30 c=29<br><span style='color:#27ae60'>p=1.0000 ns</span></td><td>b=30 c=33<br><span style='color:#27ae60'>p=0.8013 ns</span></td></tr>
 <tr><td>cline-patched</td><td>b=27 c=25<br><span style='color:#27ae60'>p=0.8899 ns</span></td><td>b=33 c=23<br><span style='color:#27ae60'>p=0.2288 ns</span></td><td>b=34 c=22<br><span style='color:#27ae60'>p=0.1409 ns</span></td></tr>
 <tr><td>claude-code</td><td>b=42 c=25<br><span style='color:#c0392b'>p=0.0498 *</span></td><td>b=28 c=34<br><span style='color:#27ae60'>p=0.5258 ns</span></td><td>b=30 c=19<br><span style='color:#27ae60'>p=0.1524 ns</span></td></tr>
-<tr><td>hermes</td><td>b=32 c=31<br><span style='color:#27ae60'>p=1.0000 ns</span></td><td>b=32 c=33<br><span style='color:#27ae60'>p=1.0000 ns</span></td><td>b=34 c=34<br><span style='color:#27ae60'>p=1.0000 ns</span></td></tr>
+<tr><td>hermes</td><td>b=32 c=31<br><span style='color:#27ae60'>p=1.0000 ns</span></td><td>b=30 c=33<br><span style='color:#27ae60'>p=0.8013 ns</span></td><td>b=32 c=34<br><span style='color:#27ae60'>p=0.9022 ns</span></td></tr>
 <tr><td>codex</td><td>b=58 c=54<br><span style='color:#27ae60'>p=0.7770 ns</span></td><td>b=56 c=52<br><span style='color:#27ae60'>p=0.7730 ns</span></td><td>b=67 c=59<br><span style='color:#27ae60'>p=0.5331 ns</span></td></tr>
-<tr><td>deepseek-harness</td><td>b=69 c=41<br><span style='color:#c0392b'>p=0.0097 **</span></td><td>b=56 c=55<br><span style='color:#27ae60'>p=1.0000 ns</span></td><td>b=64 c=35<br><span style='color:#c0392b'>p=0.0046 **</span></td></tr>
+<tr><td>deepseek-harness</td><td>b=66 c=43<br><span style='color:#c0392b'>p=0.0346 *</span></td><td>b=56 c=50<br><span style='color:#27ae60'>p=0.6274 ns</span></td><td>b=64 c=35<br><span style='color:#c0392b'>p=0.0046 **</span></td></tr>
 
 </tbody></table>
 <div class="note"><p>b = run_a 通过但 run_b 未通过; c = run_a 未通过但 run_b 通过。p>=0.05=ns(不显著,落在噪声带内); 不显著不写成趋势向好。</p></div>
 <h2>3. 结论</h2>
-<div class='note'><p><strong>3. 归档信息</strong><br>本次8路三轮全量评测数据已完整归档：<br>• <strong>归档路径</strong>：<code>/nas_train/app.e0031982/harness_work/swebench_verified_doubao_pro_8way_3run_20261202.tar.gz</code>（47M）<br>• <strong>归档内容</strong>：三轮全量预测轨迹（含完整工具调用/思考过程）、24份eval结果JSON（8路×3轮）、最终报告、统计汇总JSON、生成脚本<br>• <strong>校验信息</strong>：同目录下<code>swebench_verified_doubao_pro_8way_3run_20261202.tar.gz.sha256</code><br>如需评测轨迹信息进行深入分析，请联系 Paul Liu。</p></div>
+<div class='note'><p><strong>3. 归档信息</strong><br>本次8路三轮全量评测数据已完整归档：<br>• <strong>归档路径</strong>：<code>/nas_train/app.e0031982/harness_work/swebench_verified_doubao_pro_8way_3run_20261202_full.tar.gz</code>（94M）<br>• <strong>归档内容</strong>：三轮全量预测轨迹（含完整工具调用/思考过程）、24份eval结果JSON（8路×3轮）、最终报告、统计汇总JSON、生成脚本<br>• <strong>校验信息</strong>：同目录下<code>swebench_verified_doubao_pro_8way_3run_20261202.tar.gz.sha256</code><br>如需评测轨迹信息进行深入分析，请联系 Paul Liu。</p></div>
 <hr><p style="text-align:center;color:#7f8c8d;font-size:0.9em">
-BaiZe Harness R3150 2026-12-02 11:26<br>
+BaiZe Harness R3150 2026-12-02 13:08<br>
 SWE-bench Verified 500 doubao-pro 8-way 三轮汇总 (run1/run2/run3)
 </p></body></html>

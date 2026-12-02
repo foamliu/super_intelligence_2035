@@ -256,7 +256,7 @@ def main():
     n_done = sum(1 for r in rows if r["per_run"]["run3"]["eval"])
     concl = ("<div class='note'><p><strong>3. 归档信息</strong><br>"
              "本次8路三轮全量评测数据已完整归档：<br>"
-             "• <strong>归档路径</strong>：<code>/nas_train/app.e0031982/harness_work/swebench_verified_doubao_pro_8way_3run_20261202.tar.gz</code>（47M）<br>"
+             "• <strong>归档路径</strong>：<code>/nas_train/app.e0031982/harness_work/swebench_verified_doubao_pro_8way_3run_20261202_full.tar.gz</code>（94M）<br>"
              "• <strong>归档内容</strong>：三轮全量预测轨迹（含完整工具调用/思考过程）、24份eval结果JSON（8路×3轮）、最终报告、统计汇总JSON、生成脚本<br>"
              "• <strong>校验信息</strong>：同目录下<code>swebench_verified_doubao_pro_8way_3run_20261202.tar.gz.sha256</code><br>"
              "如需评测轨迹信息进行深入分析，请联系 Paul Liu。</p></div>")
