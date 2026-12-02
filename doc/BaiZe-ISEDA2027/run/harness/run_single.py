@@ -127,10 +127,46 @@ def run_zhulong(instance, workdir, timeout):
     import types
     from run_harness import UNIFIED_MODEL, ClineDriver
     driver = ClineDriver()
-    # 共用cline的数据目录，配置已适配doubao-pro网关
-    data_dir = os.environ.get(
-        "CLINE_DATA_DIR", "/nas_train/app.e0031982/harness_work/cline_harness_data")
+    # Per-arm data_dir for ablation (2026-12-02 fix): cline reads openAiBaseUrl
+    # from globalState.json, NOT from OPENAI_BASE_URL env var.  When GW_PROXY_PORT
+    # is set (ablation mode), use a per-arm data_dir and rewrite globalState.json
+    # to point to the per-arm gw_proxy port so API calls are truly isolated.
+    _gw_port = os.environ.get("GW_PROXY_PORT", "9090")
+    if _gw_port != "9090":
+        _thinking_tag = os.environ.get("ZHULONG_THINKING", "none")
+        _run_tag = os.environ.get("ZHULONG_RUN", "1")
+        data_dir = os.environ.get(
+            "CLINE_DATA_DIR",
+            f"/nas_train/app.e0031982/harness_work/cline_harness_data_ablate_{_thinking_tag}_run{_run_tag}")
+    else:
+        data_dir = os.environ.get(
+            "CLINE_DATA_DIR", "/nas_train/app.e0031982/harness_work/cline_harness_data")
     _seed_cline_data_dir(data_dir)
+    # Rewrite all base-URL configs to per-arm gw_proxy port (idempotent).
+    # cline reads from settings/providers.json (NOT globalState.json or
+    # OPENAI_BASE_URL env var), so we must patch ALL three config files.
+    _arm_url = f"http://127.0.0.1:{_gw_port}/v1"
+    _gs = Path(data_dir) / "globalState.json"
+    if _gs.exists():
+        _gsd = json.loads(_gs.read_text())
+        _gsd["openAiBaseUrl"] = _arm_url
+        _gs.write_text(json.dumps(_gsd, indent=2))
+    _pv = Path(data_dir) / "settings" / "providers.json"
+    if _pv.exists():
+        _pvd = json.loads(_pv.read_text())
+        for _prov in _pvd.get("providers", {}).values():
+            _s = _prov.get("settings", {})
+            if "baseUrl" in _s:
+                _s["baseUrl"] = _arm_url
+        _pv.write_text(json.dumps(_pvd, indent=2))
+    _md = Path(data_dir) / "settings" / "models.json"
+    if _md.exists():
+        _mdd = json.loads(_md.read_text())
+        for _prov in _mdd.get("providers", {}).values():
+            _p = _prov.get("provider", {})
+            if "baseUrl" in _p:
+                _p["baseUrl"] = _arm_url
+        _md.write_text(json.dumps(_mdd, indent=2))
     _bun = shutil.which("bun") or os.path.expanduser("~/.bun/bin/bun")
     ZHULONG_BIN = [_bun, "run", "/nas_train/app.e0031982/harness/eda_platform/apps/cli/src/index.ts"]
     def run_zhulong_impl(self, instance, workdir, timeout=3600):
