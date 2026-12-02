@@ -38,7 +38,7 @@ WAITING: 1
 
 > ✅ **用户令 · 2026-11-29 08:2x — 跑完 r2 → 妥善保存 → 启动 r3** · ✅ 全闭环（r3 eval 8/8 DONE + 3run HTML + r3 tarball + git push 2 commits 00ff819a7f+402b23a1d4）
 >
-> **当前状态 2026-12-02 14:07（wake验证）**：**StageA/B/C/D 全✅DONE** — FINAL 3-run results(denom=500,sorted by mean): zhulong 328/319/327=64.9±1.0%·pi 331/322/321=64.9±1.1%·opencode 322/326/325=64.9±0.4%·cline-patched 312/310/300=61.5±1.3%·cc 316/299/305=61.3±1.7%·hermes 300/299/302=60.1±0.3%·codex 220/216/212=43.2±0.8%·dsh 224/201/195=41.3±3.1% — McNemar: 多数p>0.05 ns·dsh r1v3 p=0.0046显著 — health PASS(0 harness eval/predict进程·load24.18/224=11%·mem avail962G·/tmp37%·/nas_train88%·git local==origin无新提交·gw_proxy×3 alive) — **本wake动作**：例行健康巡检(git fetch→无新commit·ps检查无harness评测进程·CPU/mem/disk均正常·3 tarballs齐)·运维指令区全部✅闭环·**无pending指令·全部闭环·首行WAITING=1长睡等运维新令**·📦MEMORY≈23KB/TASK≈29KB(均≤32KB✅)
+> **当前状态 2026-12-02 14:13（wake验证）**：**StageA/B/C/D 全✅DONE** — FINAL 3-run results(denom=500,sorted by mean): zhulong 328/319/327=64.9±1.0%·pi 331/322/321=64.9±1.1%·opencode 322/326/325=64.9±0.4%·cline-patched 312/310/300=61.5±1.3%·cc 316/299/305=61.3±1.7%·hermes 300/299/302=60.1±0.3%·codex 220/216/212=43.2±0.8%·dsh 224/201/195=41.3±3.1% — McNemar: 多数p>0.05 ns·dsh r1v3 p=0.0046显著 — health PASS(0 harness eval/predict进程·load27.06/224=12%·mem avail963G·/tmp37%·/nas_train88%·git local==origin b29e0dfa67·gw_proxy×3 alive~41h·guard PID931671 alive~12d) — **本wake动作**：例行健康巡检(git fetch→0 ahead/0 behind·ps检查无harness评测进程·CPU/mem/disk均正常·3 run tarballs+2 full 3run tarballs齐)·运维指令区全部✅闭环·**无pending指令·全部闭环·首行WAITING=1长睡等运维新令**·📦MEMORY≈22KB/TASK≈29KB(均≤32KB✅)
 >
 > ---
 
@@ -170,7 +170,9 @@ ERROR_COUNT:  0
 
   📦 2026-12-02 12:48 心跳已归档 → daily-memories-harness/2026-12-02.md
 
-  🔔 心跳 2026-12-02 14:07: **例行健康巡检·全闭环待命** — git fetch→无新commit(local==origin d5dde81968)·0 harness eval/predict进程(仅guard PID931671+gw_proxy×3 alive~41h+loop PID3857996)·load24.18/224=11%✅·mem avail962G✅·/tmp37%✅·/nas_train88%✅·3 tarballs齐(run1 105MB+run2 40MB+run3 101MB)·运维指令区全部✅闭环·无pending指令·StageA/B/C/D全DONE·FINAL 3-run results不变·**WAITING=1**(长睡等运维新令)·下轮wake: git fetch查新令·若有则执行·无则继续巡检·📦MEMORY≈23KB/TASK≈29KB(均≤32KB✅)
+  📦 2026-12-02 14:07 心跳已归档 → daily-memories-harness/2026-12-02.md
+
+  🔔 心跳 2026-12-02 14:13: **例行健康巡检·全闭环待命** — git fetch→0 ahead/0 behind(local==origin b29e0dfa67)·0 harness eval/predict进程(仅guard PID931671 alive~12d+gw_proxy×3 alive~41h+loop PID3857996)·load27.06/224=12%✅·mem avail963G✅·/tmp37%✅·/nas_train88%✅·tarballs齐(run1 101M+run2 40M+run3 97M+2×full 3run 94M/47M)·运维指令区全部✅闭环·无pending指令·StageA/B/C/D全DONE·FINAL 3-run results不变·**WAITING=1**(长睡等运维新令)·下轮wake: git fetch查新令·若有则执行·无则继续巡检·📦MEMORY≈22KB/TASK≈29KB(均≤32KB✅)
 
 
   📦 2026-12-01 19:46+22:11 心跳已归档 → daily-memories-harness/2026-12-01.md
