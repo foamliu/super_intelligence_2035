@@ -4383,3 +4383,21 @@
 | 2026-12-02 | 亚马逊云科技首个开源前沿模型 Amazon Ergo：1.1 万亿 MoE、2200 词元/秒 | 量子位 `514404` | appendix（第 391 轮 · 同题 R388 已入） | https://www.qbitai.com/2026/12/514404.html |
 | 2026-12-02 | 马斯克想把 AI 送上太空，却先在地球上打环保「算盘」 | cnBeta `1588902` | appendix（第 391 轮 · 环境许可流程类） | https://www.cnbeta.com.tw/articles/tech/1588902.htm |
 | 2026-12-02 | 巴菲特逝世相关（苹果官网悼念 / 身家增长约 630 倍） | cnBeta `1588926` | appendix（第 391 轮 · 非 AI） | https://www.cnbeta.com.tw/articles/tech/1588926.htm |
+| 2026-12-03 | 谷歌发布 Gemini 4 Live / Live Translate：延迟大降，新增 2000+ 预设语音 | IT之家 `1/036/051` | news（第 392 轮 · §1） | https://www.ithome.com/1/036/051.htm |
+| 2026-12-03 | 阶跃星辰发布旗舰 Step 5：600B 总参数 / 27B 激活，称万亿参数以下全球第一 | 量子位 `514193` | news（第 392 轮 · §1） | https://www.qbitai.com/2026/12/514193.html |
+| 2026-12-03 | 英伟达发布旗舰开源模型 Nemotron 4，主攻 Coding 与 Agent，另推 8B 决策模型 | 量子位 `514331` | news（第 392 轮 · §1） | https://www.qbitai.com/2026/12/514331.html |
+| 2026-12-03 | OpenAI 向更多 ChatGPT 用户开放 Dots 智能体，移动端将新增专属入口 | IT之家 `1/036/035` | news（第 392 轮 · §1） | https://www.ithome.com/1/036/035.htm |
+| 2026-12-03 | Anthropic 与亚马逊推出 Claude Managed Agents，支持在 AWS 环境中运行自主智能体 | IT之家 `1/036/008` | news（第 392 轮 · §1） | https://www.ithome.com/1/036/008.htm |
+| 2026-12-03 | Perplexity 成功抵御 AI 驱动的网络攻击，还摸清了攻击者全套运作细节 | IT之家 `1/036/056` | news（第 392 轮 · §2） | https://www.ithome.com/1/036/056.htm |
+| 2026-12-03 | 阿里云回应官方 CLI 提示词注入：系风控对抗策略，将优化、不再用提示词返回 | IT之家 `1/036/002` | news（第 392 轮 · §2） | https://www.ithome.com/1/036/002.htm |
+| 2026-12-03 | 欧盟 AI 脱衣禁令生效：违规最高罚款 3500 万欧元或年营业额 7% | IT之家 `1/036/046` | news（第 392 轮 · §3） | https://www.ithome.com/1/036/046.htm |
+| 2026-12-03 | 工信部拟制定《人形机器人伦理设计要求》强制性国标：开机持续提示身份、限制过度情感陪伴 | IT之家 `1/036/037` | news（第 392 轮 · §3） | https://www.ithome.com/1/036/037.htm |
+| 2026-12-03 | 黄仁勋「突袭」现身英伟达 GTC 大会：身着 Dior 夹克，调侃两周没见到英伟达 | IT之家 `1/036/057` | news（第 392 轮 · §5） | https://www.ithome.com/1/036/057.htm |
+| 2026-12-03 | 华为海外官宣 HarmonyOS 终端设备数突破 1 亿 | IT之家 `1/036/049` | news（第 392 轮 · §5） | https://www.ithome.com/1/036/049.htm |
+| 2026-12-03 | ChatGPT 支持查找电影、演唱会等线下活动，可跳转票务平台购票 | IT之家 `1/036/042` | news（第 392 轮 · §5） | https://www.ithome.com/1/036/042.htm |
+| 2026-12-03 | 字节火山 AI 版权商业化平台推出版权安全沙箱，近期将上架近百个 IP | IT之家 `1/036/003` | news（第 392 轮 · §5） | https://www.ithome.com/1/036/003.htm |
+| 2026-12-03 | 299 美元的 Meta Muse Charm 钥匙扣开售：2 英寸屏、可脱离手机独立联网 | 爱范儿 `1697668` | news（第 392 轮 · §6） | https://www.ifanr.com/1697668 |
+| 2026-12-03 | 密码学要完了，你的密码也要完了（分析） | 爱范儿 `1697692` | appendix（第 392 轮 · analysis） | https://www.ifanr.com/1697692 |
+| 2026-12-03 | OmAI 联汇完成新一轮融资，称加速端侧物理 AI 基础模型（公司稿） | 量子位 `514400` | appendix（第 392 轮 · 软文） | https://www.qbitai.com/2026/12/514400.html |
+| 2026-12-03 | 男子与 Claude 聊天时扬言炸毁 Anthropic 总部，FBI 通知韩国警方出动 | IT之家 `1/036/048` | appendix（第 392 轮 · 司法个案） | https://www.ithome.com/1/036/048.htm |
+| 2026-12-03 | 前《GTA》首席编剧丹·豪斯与笑门签约，将制作 3A 开放世界动作冒险游戏 | IT之家 `1/036/011` | appendix（第 392 轮 · 非 AI） | https://www.ithome.com/1/036/011.htm |
