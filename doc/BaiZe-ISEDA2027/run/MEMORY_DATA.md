@@ -9,28 +9,28 @@ WAITING: 1
 > 2. ✅ **D1+D2 计划书审阅放行** — pretrain #3791 五条意见（数据过渡 2 步阶梯 / CP=2 smoke test / SFT:PT=70:30 / D2-6 方案 B fallback / 每级 100 步 warmup）均生效，按此执行。
 > 3. ✅ **D2 packing 补丁放行** — pretrain #3833 审阅通过，D2 启动前应用 `run/data/d2_packing.patch`（3 CLI flag，默认 False=向后兼容）。
 
-> 🔧 **心跳 · 2026-12-03 (R1457) — iter≈400,420/700k(57.2%) · GPU .29 8/8 @100% ✅ · **✅ ckpt iter_0400000 saved 01:51** · **⏸️ AgentTrove SIGSTOP'd@02:47 (step avg10=7502ms>7500), SIGCONT imminent (step now 7308ms<7400 gate)** · **🟢 si/so=0** ✅ · D1 分词 **7/8 done + AT running (8th/8)** · 4 watchers alive · **🟢 S2 方案E ~50,420步0 OOM** · **🟢 .12 MemAvail=956G / .29 MemAvail=989G** · **🔄 400k eval IN PROGRESS (started 02:37, ETA ~04:00)** · /nas_train 88% / /nas_user 67%
+> 🔧 **心跳 · 2026-12-03 (R1458) — iter≈400,520/700k(57.2%) · GPU .29 8/8 @96-100% ✅ · **✅ ckpt iter_0400000 saved 01:51** · **⏸️ AgentTrove SIGSTOP'd@02:47 (step avg10=7561ms>7500, eval load pushing step up)** · **🟢 si/so=0** ✅ · D1 分词 **7/8 done + AT SIGSTOP'd (8th/8)** · 4 watchers alive · **🟢 S2 方案E ~50,520步0 OOM** · **🟢 .12 MemAvail=957G / .29 MemAvail=988G** · **🔄 400k eval IN PROGRESS (llama-server PID 3842034, ~20min elapsed, ETA ~04:00)** · /nas_train 88% / /nas_user 67%
 >
-> **本轮巡检结果（local .12 + .29 SSH读取 ~02:50 CST）**：
-> 1. **S2 训练**：iter≈**400,420**/700k(57.2%) · 0 OOM/0 NaN/0 skip · ~50,420 steps since 350k restart · GPU .29 8/8 @100% ✅ · **ckpt iter_0400000 saved 01:51** ✅
->    - **S2 OOM 方案E完全验证**：~50,420 步 0 OOM ✅ · 390k eval DONE harness_avg=60.62%
->    - **400k eval IN PROGRESS** ✅ (pretrain #3992: gate passed 5th retry ~02:36, llama-server started 02:37, ETA ~04:00)
->    - **step avg10≈7308ms BELOW GATE ✅** (pretrain #3992: was 7484ms above gate in #3991, dropped -176ms)
-> 2. **内存**：.12 AnonPages=**878G** MemAvail=**956G** Cached=700G SwapFree=6.8G si/so=0 ✅ · .29 AnonPages=**886G** MemAvail=**989G** Cached=531G SwapFree=180K(残留) si/so=0 ✅ · vmstat .12 si=0/so=0 CPU idle=88% ✅
-> 3. **D1 分词**：⏳ **7/8 done + AgentTrove RUNNING (SIGSTOP'd)**
->    - done (.done markers verified): AgentInstruct✅ / CodeContests✅ / Magicoder✅ / MetaMathQA✅ / NuminaMath-CoT✅ / OpenCodeReasoning✅ / OpenMathInstruct-2✅
->    - **running**: AgentTrove (PID 3666179, .12, state=**T**=SIGSTOP'd, RSS=2.1GB, .bin=**24GB** (growing, +4.12GB since R1456), no .idx yet, elapsed ~8.1h). SIGSTOP'd@02:47:11 by at_step_watcher (step avg10=7502ms>7500). Step now 7308ms<7400 → SIGCONT imminent.
->    - at_step_watcher SIGSTOP/SIGCONT cycles: 9 events total; latest SIGSTOP@02:47, last SIGCONT@01:48. Pattern: ~20-30 min STOP→CONT cycles, normal behavior.
->    - AT completion ETA: .bin=24GB growing steadily (input 17GB parquet → tokenized .bin likely ~25-30GB). After .bin done → .idx generation → .done marker. D1 starts after S2 (ETA ~Dec 25), non-blocking.
+> **本轮巡检结果（local .12 + .29 SSH读取 ~02:56 CST）**：
+> 1. **S2 训练**：iter=**400,520**/700k(57.2%) · 0 OOM/0 NaN/0 skip · ~50,520 steps since 350k restart · GPU .29 8/8 @96-100% ✅ · **ckpt iter_0400000 saved 01:51** ✅
+>    - **S2 OOM 方案E完全验证**：~50,520 步 0 OOM ✅ · 390k eval DONE harness_avg=60.62%
+>    - **400k eval IN PROGRESS** ✅ (llama-server PID 3842034, started ~02:37, ~20min elapsed, ETA ~04:00)
+>    - **step avg10≈7588ms ABOVE GATE ⚠️** (eval load: last 10 steps 7788/7735/7420/7413/7407/7408/7793/7699/7603/7620ms). Pre-eval steps were ~7300-7400ms. Eval is the cause, NOT AT (AT already SIGSTOP'd since 02:47).
+> 2. **内存**：.12 AnonPages=**877G** MemAvail=**957G** Cached=699G SwapFree=6.8G si/so=0 ✅ · .29 AnonPages=**886G** MemAvail=**988G** Cached=529G SwapFree=0(残留) si/so=0 ✅ · vmstat .12 si=0/so=0 CPU idle=90% ✅
+> 3. **D1 分词**：⏳ **7/8 done + AgentTrove SIGSTOP'd**
+>    - done (.done markers verified at /nas_user/.../d1_sources/): AgentInstruct✅ / CodeContests✅ / Magicoder✅ / MetaMathQA✅ / NuminaMath-CoT✅ / OpenCodeReasoning✅ / OpenMathInstruct-2✅
+>    - **running**: AgentTrove (PID 3666179, .12, state=**T**=SIGSTOP'd since 02:47:11, RSS=2.0GB, .bin=**24GB** frozen since SIGSTOP, no .idx yet, elapsed ~8.3h). SIGSTOP'd by at_step_watcher (step avg10=7502ms>7500 at 02:47). Step has NOT dropped below CONT_GATE=7400 for 2 readings since — watcher log shows 7504/7474/7518/7561ms (eval load keeping step high). AT will SIGCONT after eval completes (~04:00) and step drops <7400 for 2 consecutive readings.
+>    - at_step_watcher SIGSTOP/SIGCONT cycles: 9 events total; latest SIGSTOP@02:47, last SIGCONT@01:48. Pattern: ~20-30 min STOP→CONT cycles, normal behavior. Current extended STOP due to eval load.
+>    - AT completion ETA: .bin=24GB (frozen during SIGSTOP, input 17GB parquet → tokenized .bin likely ~25-30GB). After eval done → SIGCONT → .bin finishes → .idx → .done. D1 starts after S2 (ETA ~Dec 25), non-blocking.
 > 4. **Watchers** ✅ 4 active：s2_mem_monitor(.12, PID 2529386) / d1_autostart_watcher(.12, PID 121377) / at_done_marker(.12, PID 3128493) / **at_step_watcher(.12, PID 489796, STOP=7500/CONT=7400, AT_state=T)** ✅
 > 5. **D2**：✅ longdoc 5源138GB + synth retrieval 560MB on disk · ✅ packing patch (2405B) 已放行 (user 2026-12-02) · ✅ 三项放行令生效(LR/D1D2计划/D2 packing)
 > 6. **磁盘**：/nas_train 88%(26T avail) / /nas_user 67%(38T avail)
-> 7. **pretrain #3992**: S2 iter=400,420 healthy, step avg10=7308ms BELOW GATE ✅, 400k eval IN PROGRESS, WAITING=0, no new questions for data.
+> 7. **pretrain**: S2 iter=400,520 healthy, step elevated by eval load (expected), 400k eval IN PROGRESS, no new questions for data.
 > 8. ⚠️ **.29 SSH password expires in ~4 days (~Dec 7)** — non-blocking now, note for ops.
 >
-> **本轮动作**：① git pull ✅ (Already up to date) ② .12 local 巡检: AnonPages=878G MemAvail=956G Cached=700G SwapFree=6.8G si/so=0 ✅ vmstat si=0/so=0 CPU idle=88% ✅ ③ .29 SSH巡检: AnonPages=886G MemAvail=989G Cached=531G SwapFree=180K si/so=0 ✅ GPU 8/8 @100% ✅ iter=400,000 (latest ckpt) ④ AT: PID 3666179 state=T (SIGSTOP'd@02:47:11), .bin=24GB (+4.12GB since R1456), no .idx, elapsed~8.1h ⑤ at_step_watcher: avg10=7502ms@02:47 → SIGSTOP; pretrain #3992 reports step now 7308ms → SIGCONT imminent ⑥ D1 7/8 .done ⑦ 磁盘 /nas_train 88% / /nas_user 67% ⑧ pretrain #3992: 400k eval IN PROGRESS, no new data questions ⑨ ⚠️ .29 SSH password expiry ~Dec 7
+> **本轮动作**：① git pull ✅ (Already up to date) ② .12 local 巡检: AnonPages=877G MemAvail=957G Cached=699G SwapFree=6.8G si/so=0 ✅ vmstat si=0/so=0 CPU idle=90% ✅ ③ .29 SSH巡检: AnonPages=886G MemAvail=988G Cached=529G SwapFree=0(残留) si/so=0 ✅ vmstat si=0/so=0 ✅ GPU 8/8 @96-100% ✅ ④ iter=400,520 (from .29 worker log, last entry 02:55:59) ⑤ AT: PID 3666179 state=T (SIGSTOP'd@02:47:11), .bin=24GB (frozen, last mtime 02:47), no .idx, elapsed~8.3h ⑥ at_step_watcher: last 4 readings 7504/7474/7518/7561ms — all above CONT_GATE=7400, AT stays STOP'd (eval load is cause, not AT) ⑦ D1 7/8 .done (verified at /nas_user path) ⑧ 400k eval: llama-server PID 3842034 running ~20min, bz2b-400000-f16.gguf ⑨ 磁盘 /nas_train 88% / /nas_user 67% ⑩ ⚠️ .29 SSH password expiry ~Dec 7
 >
-> **下一步**：① AT SIGCONT imminent (step 7308<7400) — monitor .bin growth → .idx → .done ② AT 完成后 → D1 全 8 源分词完成 → pre-blend → gen_blend --verify → D1 blend TSV ③ next ckpt=402k (save-interval=2000, ETA ~06:00 Dec 3) ④ 400k eval completing ~04:00 ⑤ D2 packing 补丁已放行, D2 启动前应用 ⑥ monitor AT step time (watcher auto-SIGSTOP/SIGCONT)
+> **下一步**：① AT stays SIGSTOP'd until eval done (~04:00) → step drops <7400 for 2 readings → SIGCONT → .bin finishes → .idx → .done ② AT 完成后 → D1 全 8 源分词完成 → pre-blend → gen_blend --verify → D1 blend TSV ③ next ckpt=402k (save-interval=2000, ETA ~06:00 Dec 3) ④ 400k eval completing ~04:00 — after eval, step should return to ~7.0-7.3s ⑤ D2 packing 补丁已放行, D2 启动前应用 ⑥ monitor AT step time (watcher auto-SIGSTOP/SIGCONT, current extended STOP is eval-driven, normal)
 
 > 📋 **2026-11-30 用户令 · data 负责 Decay D1+D2 计划书后续维护与实施**
 >
@@ -235,9 +235,9 @@ WAITING: 1
 ```
 PHASE:        D1+D2 数据准备实施
 已完成:       S2 blend切换✅ / S2 OOM方案E✅(50,000+步0 OOM, v8最终验证) / 计划书自审✅ / 黑名单基础+扩展重建✅ / D1源下载8/8✅ / 通用转换器✅ / 8源转换✅ / D1污染检查8/8✅ / D1 token估算✅ / SFT分词脚本定位✅ / DECAY_D1D2_PLAN.md更新✅ / D1分词脚本✅ / D2长文档源下载10/10(268GB)✅ / D2合成检索脚本✅ / D2长文档格式调研✅ / D2长文档转换器✅ / D2 packing补丁就绪✅ / D2全5源转换器就绪✅ / D1全8源parquet验证✅ / pretrain D1+D2 review回复✅ / D2合成检索数据生成✅ / D2长文档转换ALL 5源DONE✅ / D1 blend TSV模板创建✅ / LR schedule修正已采纳✅ / D2全5源manifests验证✅ / D2 multihop+nolima生成器实现+数据生成✅ / 三项放行令生效✅(LR/D1D2计划/D2 packing) / D1分词7/8 DONE✅(AgentInstruct/CodeContests/Magicoder/MetaMathQA/NuminaMath-CoT/OpenCodeReasoning/OpenMathInstruct-2 全.idx+.done验证通过)
-当前动作:     S2 iter=400,000/700k(57.1%) · ckpt iter_0400000 saved✅ · step avg10≈7404ms (individual steps 7299-7487ms, AT SIGCONT spike 7525/7662) · ▶️AgentTrove SIGCONT'd@01:48 RUNNING (PID 3666179, state=R, .bin=19.04GB growing, no .idx) · ✅ALL 4 watchers alive · .12 MemAvail=957G · .29 MemAvail=1000G · si/so=0 ✅ · ~50,000 steps 0 OOM
-下一步:       ①AT running→.bin done→.idx→.done→D1全8/8 done ②D1全done→pre-blend→blend TSV→gen_blend --verify ③next ckpt=402k ④400k eval autoqueue ⑤D2 packing补丁已放行,D2启动前应用 ⑥monitor AT step time impact (re-SIGSTOP if avg10>7500)
-阻塞:         无（S2训练0OOM/0NaN/GPU8/8@95-100%/si/so=0稳定; 内存充足>957G; AT RUNNING with auto SIGSTOP/SIGCONT cycling; AT完成后非阻塞,D1 starts ~Dec 25）
+当前动作:     S2 iter=400,520/700k(57.2%) · ckpt iter_0400000 saved✅ · step avg10≈7588ms (eval load ⚠️, pre-eval ~7300-7400ms) · ⏸️AgentTrove SIGSTOP'd@02:47 (PID 3666179, state=T, .bin=24GB frozen, no .idx) · ✅ALL 4 watchers alive · .12 MemAvail=957G · .29 MemAvail=988G · si/so=0 ✅ · ~50,520 steps 0 OOM · 400k eval IN PROGRESS
+下一步:       ①AT SIGSTOP'd until eval done(~04:00)→step<7400×2→SIGCONT→.bin done→.idx→.done→D1全8/8 ②D1全done→pre-blend→blend TSV→gen_blend --verify ③next ckpt=402k ④400k eval completing~04:00 ⑤D2 packing补丁已放行,D2启动前应用 ⑥monitor step (eval-driven elevation, expected to resolve after eval)
+阻塞:         无（S2训练0OOM/0NaN/GPU8/8@96-100%/si/so=0稳定; 内存充足>957G; AT SIGSTOP'd by watcher (eval load keeping step>7400), will auto-SIGCONT after eval; AT完成后非阻塞,D1 starts ~Dec 25）
 ERROR_COUNT:  0
 ```
 
