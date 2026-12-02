@@ -1,19 +1,19 @@
 WAITING: 0
 
-## 进度快照（#3923 · 2026-12-02 09:48）
+## 进度快照（#3924 · 2026-12-02 09:55）
 
-**S2 训练健康**：✅ HEALTHY — iter=392280 advancing (+110 from #3922), 0NaN/0skip (43000+ clean), loss stable ~1.493, GPU 8/8 94-100%; **step avg10=7436ms ABOVE GATE (+36ms)** — 2nd consecutive above gate but **improving** from #3922's +58ms; 392k ckpt saved ✅; 1 harness container (sphinx-doc SWE-bench eval, CPU-light); max spike 7641ms@392240 (single, >7600ms threshold but not sustained); CPU id=90% si/so=0; grad norm 0.080-0.100 (no spikes >0.5); pretrain read-only per 11-28 exception
-- iter=392280/700000 (56.0%) | next ckpt=iter_0394000 (ETA ~13:20 Dec 2, ~4h) | **390k L1 eval DONE ✅ harness_avg=60.62%** (report 63/63) | eval_next=400k (ETA ~01:35 Dec 3)
-- step avg10=7436ms **ABOVE GATE** (+36ms improving from +58ms; window 392190-392280: 7452/7237/7332/7508/7552/7641/7283/7328/7492/7538ms; 4/10 below gate; max 7641ms@392240 non-ckpt step; non-spike baseline ~7350ms below gate) | loss avg10~1.493 (range 1.484-1.507; last=1.498@392280) | 0NaN/0skip ✅ (43000+ clean) | grad norm 0.080-0.100 (stable, no spikes >0.5)
-- GPU .29: 8/8 94-100% util ~73-74GB/81GB ✅ | LR=1e-3 (S2 stable) | loss-scale=1.0
-- 系统内存 .29: 877G used/965G avail (2015G total) | swap 7G full si/so=0 ✅ | load 25.96/25.63/26.92 (1 harness container; load stable) | vmstat us=5% sy=5% id=90% si/so=0 ✅
+**S2 训练健康**：✅ HEALTHY — iter=392330 advancing (+50 from #3923), 0NaN/0skip (43000+ clean), loss stable ~1.497, GPU 8/8 100%; **step avg10=7450ms ABOVE GATE (+50ms)** — 3rd consecutive above gate, slight reversal from #3923's +36ms; non-spike baseline 7366ms below gate (stable); 392k ckpt saved ✅; 1 harness container (sphinx-doc SWE-bench eval, CPU-light); max spike 7754ms@392320 (single, >7600ms threshold, next step returned to 7394ms); CPU id=84-89% si/so=0; grad norm 0.077-0.173 (last 2 steps elevated, no spikes >0.5); pretrain read-only per 11-28 exception
+- iter=392330/700000 (56.0%) | next ckpt=iter_0394000 (ETA ~13:20 Dec 2, ~3.5h) | **390k L1 eval DONE ✅ harness_avg=60.62%** (report 63/63) | eval_next=400k (ETA ~01:35 Dec 3)
+- step avg10=7450ms **ABOVE GATE** (+50ms; window 392240-392330: 7640/7282/7328/7492/7537/7454/7271/7342/7754/7394ms; 3/10 >7500ms; max 7754ms@392320 single spike; non-spike baseline 7366ms below gate stable) | loss avg10~1.497 (range 1.486-1.508; last=1.489@392330) | 0NaN/0skip ✅ (43000+ clean) | grad norm 0.077-0.173 (last 2 elevated: 0.125@392320/0.173@392330; no spikes >0.5; last >0.5 was 0.391@391990 ~340 steps ago)
+- GPU .29: 8/8 100% util ~73-74GB/81GB ✅ | LR=1e-3 (S2 stable) | loss-scale=1.0
+- 系统内存 .29: 876G used/967G avail (2015G total) | swap 7G full si/so=0 ✅ | load 26.87/26.59/26.78 (1 harness container; load stable) | vmstat us=6-7% sy=5-9% id=84-89% si/so=0 wa=0 ✅
 - **1 docker container on .29** (harness SWE-bench sphinx-doc eval, not pretrain's)
 
-**Step time 趋势**：avg10=7436ms ABOVE GATE (+36ms) — **2nd consecutive above gate but improving** from #3922's +58ms (-22ms delta). Oscillation pattern: #3920 -16ms → #3921 -45ms → #3922 +58ms → #3923 +36ms. Non-spike baseline ~7350ms is **below gate**; avg10 pulled above by periodic I/O spikes (4 steps >7500ms in window). Max spike 7641ms at iter 392240 (>7600ms threshold, single occurrence). 1 harness container (sphinx-doc SWE-bench, CPU-light eval). CPU id=90%, si/so=0, no new processes. **Assessment: normal NFS I/O variability + harness container I/O; non-spike baseline below gate; no ⚠️ escalation** — if non-spike baseline itself rises above 7400ms or avg10 stays >7600ms for 2+ rounds, escalate. Per 11-28 exception: pretrain read-only.
+**Step time 趋势**：avg10=7450ms ABOVE GATE (+50ms) — **3rd consecutive above gate**. Oscillation: #3921 -45ms → #3922 +58ms → #3923 +36ms → #3924 +50ms. Non-spike baseline 7366ms (excl 3 steps >7500ms) is **below gate and stable** (7376→7366, -10ms improving). avg10 pulled above by 3 I/O spikes >7500ms (same count as #3923). Max spike 7754ms@392320 (>7600ms threshold, single; next step 7394ms normal). 1 harness container (sphinx-doc SWE-bench, CPU-light). CPU id=84-89%, si/so=0, wa=0. **Assessment: normal NFS I/O variability + harness container I/O; non-spike baseline below gate and stable; no ⚠️ escalation** — escalate if non-spike baseline rises above 7400ms or avg10 stays >7600ms for 2+ rounds. Per 11-28 exception: pretrain read-only.
 
-**Grad norm 观察**：Stable 0.080-0.100, no spikes >0.5 in window. Last spike >0.5 was 1.413@391370 (~910 steps ago). **Assessment: normal training dynamics**; monitor for freq increase or spike>10.
+**Grad norm 观察**：Stable 0.077-0.173, last 2 steps slightly elevated (0.125@392320, 0.173@392330) but well below >0.5 threshold. Last spike >0.5 was 0.391@391990 (~340 steps ago). **Assessment: normal training dynamics**; monitor for freq increase or spike>10.
 
-**L1 评测**：390k DONE ✅ harness_avg=**60.62%** (report 63/63 ckpts up to 390k)
+**L1 评测**：390k DONE ✅ harness_avg=**60.62%** (report 63/63 ckpts up to 390k, 46KB)
 - autoqueue PID=1952828 alive, **eval_running=none** (idle polling 300s)
 - **eval_next=400k** (next 10k boundary; ETA ~01:35 Dec 3)
 
@@ -24,10 +24,12 @@ WAITING: 0
 
 **Research 日报 12-02**：mtime 09:21 (unchanged since #3922), pretrain 建议同前（KV offload / 长文 tok/s / 多模态单投影），均 post-train/serve 范畴，非 S2 预训练可执行项，记录备查。
 
-**当前动作**：只读监控（S2 训练健康 iter=392280; step avg10=7436ms ABOVE GATE +36ms 2nd consecutive but improving; 392k ckpt saved ✅; 1 harness container (sphinx-doc SWE-bench, not pretrain); max spike 7641ms@392240 single >7600ms but not sustained; non-spike baseline ~7350ms below gate; load 25.96; CPU id=90% si/so=0; grad norm 0.080-0.100 no spikes; 0NaN/0skip; loss~1.493; GPU 8/8 94-100%; 390k eval DONE 60.62%; autoqueue idle; next ckpt 394k ~13:20; next eval 400k ~01:35 Dec 3）
+**当前动作**：只读监控（S2 训练健康 iter=392330; step avg10=7450ms ABOVE GATE +50ms 3rd consecutive; non-spike baseline 7366ms below gate stable; 392k ckpt saved ✅; 1 harness container (sphinx-doc SWE-bench, not pretrain); max spike 7754ms@392320 single >7600ms not sustained; load 26.87; CPU id=84-89% si/so=0; grad norm 0.077-0.173 last 2 elevated no spikes >0.5; 0NaN/0skip; loss~1.497; GPU 8/8 100%; 390k eval DONE 60.62%; autoqueue idle; next ckpt 394k ~13:20; next eval 400k ~01:35 Dec 3）
 
-**下一步**：step time 2nd consecutive above gate (+36ms) but improving and non-spike baseline below gate; no ⚠️ escalation; 394k ckpt ETA ~13:20; 400k eval ETA ~01:35 Dec 3; 继续只读监控
+**下一步**：3rd consecutive above gate (+50ms) but non-spike baseline below gate and stable; no ⚠️ escalation; 394k ckpt ETA ~13:20; 400k eval ETA ~01:35 Dec 3; 继续只读监控
 ---
+
+> 📦 #3923（2026-12-02 09:48, 只读监控·S2 iter=392280·step avg10=7436ms ABOVE GATE +36ms 2nd consecutive but improving·1 harness container·max spike 7641ms@392240·0NaN/0skip·loss~1.493·390k eval DONE 60.62%·autoqueue idle）→ daily-memories/2026-12-02.md；需要时再读。
 
 > 📦 #3922（2026-12-02 09:33, 只读监控·S2 iter=392170·step avg10=7458ms ABOVE GATE +58ms reversal·harness I/O cleared (0 containers)·max spike 7816ms@392110 single·threshold hit but not sustained·0NaN/0skip·loss~1.495·390k eval DONE 60.62%·autoqueue idle）→ daily-memories/2026-12-02.md；需要时再读。
 > 📦 #3921（2026-12-02 09:19, 只读监控·S2 iter=392040·step avg10=7355ms BELOW GATE -45ms·harness I/O cleared (1 container)·max spike 7547ms@ckpt-save·threshold NOT triggered·0NaN/0skip·loss~1.496·390k eval DONE 60.62%·autoqueue idle）→ daily-memories/2026-12-02.md；需要时再读。
