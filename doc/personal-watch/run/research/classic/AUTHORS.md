@@ -6,7 +6,8 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
-> **当前计数（2026-12-02 09:0x · r322）**：作者 **526** 人（编号最大 **526**）· X 已核验 **199**（本轮 **+2**：`@percyliang` / `@sinongwang` 由 `x.com` 只读 `<title>` 姓名精确匹配〔单源〕；`@Lcchen2` 显示名缩写待核、不计入）· 本轮新增 3 人（Percy Liang / Sinong Wang / Liang-Chieh Chen）
+> **当前计数（2026-12-02 16:5x · r323）**：作者 **529** 人（编号最大 **529**）· X 已核验 **201**（本轮 **+2**：`@brian_ichter` / `@OfirPress` 由 `x.com` 只读 `<title>` 姓名精确匹配〔单源〕；Harrison Lee 多个同名账号无法与 RLAIF 作者强绑定 ⇒ 不采用、不计入）· 已发信 **237**（台账 #1–#237；本窗 **+1**：#237 Harrison Lee 英文〔RLAIF `2309.00267`，B 轨 #561，一作〕；今日 **12/12**，达每日硬上限）· 实质回信 **9 封 / 8 位作者**（≈3.80%；IMAP 只读再核 INBOX **80**，较 r322 的 78 **+2** = `Mail Delivery Subsystem` DSN（#236 `lcchen@google.com` Address not found，2026-12-01 17:06 PST）+ 腾讯云备案通知；无新实质回信；退信 **11→12**；送达 9/225 ≈4.00%；累计 实质9+自动1+退信12+无应答32+未到期183=237 ✔）· 本轮新增 3 人（Harrison Lee / Brian Ichter / Ofir Press）
+> **当前计数（前一 · 2026-12-02 09:0x · r322）**：作者 **526** 人（编号最大 **526**）· X 已核验 **199**（本轮 **+2**：`@percyliang` / `@sinongwang` 由 `x.com` 只读 `<title>` 姓名精确匹配〔单源〕；`@Lcchen2` 显示名缩写待核、不计入）· 本轮新增 3 人（Percy Liang / Sinong Wang / Liang-Chieh Chen）
 > **当前计数（前一 · 2026-12-02 06:0x · r321）**：作者 **523** 人（编号最大 **523**）· X 已核验 **197**（本轮 **+2**：`@drew_jaegle` / `@StefanoErmon` 双源）
 > **当前计数（2026-12-01 18:1x · r317b 伪重试，仅处理新退信）**：作者 **509** 人（编号最大 **509**）· X 已核验 **192**（本轮 **+0**：Xinyun Chen / Trevor Darrell / Justin Gilmer 均未在可访问页读到本人 X 外链或 `og:title` 二次核，记「未找到 X」，不猜；`xinyunchen.github.io` / `xinyun-chen.github.io` 均 `404`，`justingilmer.com` 本机 `000`）· 已发信 **225**（台账 #1–#225；本窗 **+2**：#224 Xinyun Chen 中文〔Self-Debug `2304.05128`，B 轨 #543，一作〕· #225 Trevor Darrell 英文〔FCN `1411.4038`，B 轨 #544，末位〕；今日 **12/12**，已达每日硬上限）· 实质回信 **9 封 / 8 位作者**（≈4.0%；IMAP 只读再核 INBOX **77**，较 r317 的 76 **+1** = `Mail Delivery Subsystem` DSN〔INBOX #77，2026-12-01 02:07 PST〕⇒ **#224 `xinyunchen@google.com` 退信（Address not found / NoSuchUser）**；无新实质回信；退信 **9→10**；送达 9/215 ≈4.19%；累计 实质9+自动1+退信10+无应答32+未到期173=225 ✔）。本轮 **+3**：Xinyun Chen（Self-Debug 一作，Google DeepMind；PDF 首页单源 `xinyunchen@google.com`；X 未找到 ⇒ **已发信 #224**，中文）· Trevor Darrell（FCN 末位，UC Berkeley；PDF 首页单源 `trevor@cs.berkeley.edu`；本人主页 `200` 无 X 外链 ⇒ **已发信 #225**，英文）· Justin Gilmer（MPNN 一作，Google Brain；该版 PDF 首页无明文邮箱、主页不可达 ⇒ 仅建档）。并更新既有 #17 Denny Zhou（Self-Debug 末位，补 PDF 单源 `dennyzhou@google.com` + 机构 Google DeepMind）。
 > **当前计数（前一 · 2026-12-01 15:0x · r316）**：作者 **506** 人（编号最大 **506**）· X 已核验 **192**（本轮 **+2**：`@andyzou_jiaming` 由 Andy Zou 本人主页 <https://andyzoujm.github.io/> `200` 外链 `twitter.com/andyzou_jiaming` + 代理抓 `x.com/andyzou_jiaming` `200`，`og:title`=`Andy Zou (@andyzou_jiaming) on X`、`og:description`=`PhD student at CMU, working on AI Safety and Security` ⇒ 双源；`@zicokolter` 由 Zico Kolter 本人主页 <https://zicokolter.com> `200` 外链 `twitter.com/zicokolter` + 代理抓 `x.com/zicokolter` `200`，`og:title`=`Zico Kolter (@zicokolter) on X`、`og:description`=`Professor and Head of Machine Learning Department at @CarnegieMellon. Board member @OpenAI and @Qualcomm. Chief Scientist @GraySwanAI.` ⇒ 双源；Bharath Hariharan 未找到 X，不猜） · 已发信 **223**（台账 #1–#223；本窗 **+1**：#223 Andy Zou 中文〔GCG `2307.15043`，B 轨 #540，一作〕；今日 **10/12**） · 实质回信 **9 封 / 8 位作者**（≈4.0%；IMAP 只读再核 INBOX **75**，较 r315 的 74 **+1** = 阿里云备案信息核查通知〔非学术回信〕；`SINCE 27/28/29/30-Nov/01-Dec`=9/7/6/6/2 逐封核对均已知〔#187 Petar / Ultralytics / ChatGPT / #92 Kushagra / 腾讯云 ×2 / 阿里云 / Clico / Facebook〕；无新实质回信、无新退信；退信 **9**；送达 9/214 ≈4.2%）。本轮 **+3**：Andy Zou（GCG 一作，CMU + CAIS；A 级 `andyzou@cmu.edu`〔本人主页明文〕；X `@andyzou_jiaming` 双源 ⇒ **已发信 #223**，中文）· J. Zico Kolter（GCG 第 5 作者，CMU；A 级 `zkolter@cs.cmu.edu`〔本人主页明文〕；X `@zicokolter` 双源 ⇒ 仅建档，同论文已发 #223、守「同论文 ≤1」）· Bharath Hariharan（FPN 第 5 作者，Cornell→Michigan；主页无明文邮箱、X 未寻 ⇒ 仅建档）。
@@ -7336,3 +7337,42 @@
 | X 账号 | **`@Lcchen2`**（**X 单源待核**：<https://x.com/lcchen2> 只读 `<title>Lcchen (@Lcchen2) / X</title>`，显示名仅缩写，不能与全名强绑定 ⇒ 暂不 follow、不计入已核验） |
 | 状态 | **已发信 #236**（2026-12-02 09:xx；中文，见 `发送记录` §77） |
 | 备注 | 语言=**中文**。DeepLabv3+（空洞空间金字塔 + 解码器边界细化 + 深度可分离卷积，VOC 2012 test 89.0% / Cityscapes 82.1% 无后处理）对 vision（稠密分割 / 细结构边界）/ designflow（分割式判分）/ data（标注口径）相关。 |
+
+### 527. Harrison Lee
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Harrison Lee（`语言=英文(判据=英语名「Harrison」+ 韩姓「Lee」歧义属判据冲突 + 机构 Google 美国 ⇒ 英文兜底)`） |
+| 机构 | **Google DeepMind / Google**（RLAIF `2309.00267` 一作；ICML 2024） |
+| 代表论文 | RLAIF vs. RLHF: Scaling Reinforcement Learning from Human Feedback with AI Feedback（arXiv `2309.00267`，B 轨 **#561**，**一作**，ICML 2024；共 11 位，末位 Sushant Prakash） |
+| 邮箱 | **A 级** `harrisonlee@google.com`（arXiv `2309.00267` PDF 首页 `Correspondence to: Harrison Lee <harrisonlee@google.com>`；2026-12-02 16:5x 复核 PDF `200` / 2,531,894 B / `%PDF-` / `pdftotext`）。⚠️ 2023 年地址，存在人员流动失效风险 |
+| 主页 | 未找到可信公开主页（本轮未核验到与 RLAIF 作者强绑定的主页） |
+| X 账号 | **未找到可信 X**（`harrisonlee` / `Harrison_Lee` / `HarrisonBlee` 等多个「Harrison Lee」同名账号，均无法与 RLAIF 作者强绑定 ⇒ **不采用、不计入已核验**） |
+| 状态 | **已发信 #237**（2026-12-02 16:57；英文，见 `发送记录` §78） |
+| 备注 | 语言=**英文**（判据=姓名「Harrison Lee」英语名 + 韩姓歧义属判据冲突；机构 Google 美国）。RLAIF vs RLHF（AI 反馈替代人工偏好、d-RLAIF 直接由 LLM 给奖励、同 checkpoint 自我提升）对 posttrain（奖励来源 / self-play RL）/ harness（反作弊）/ zhulong（成本）相关。 |
+
+### 528. Brian Ichter
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Brian Ichter（`语言=英文(判据=德语族姓「Ichter」+ 美国机构 Google / Physical Intelligence ⇒ 英语国家/判据冲突，英文兜底)`） |
+| 机构 | **Google DeepMind / Robotics at Google**（SayCan `2204.01691` 通讯作者之一）；据本人主页 **现 Physical Intelligence**（`brianichter.com` 明文 `brian@physicalintelligence.company`） |
+| 代表论文 | Do As I Can, Not As I Say: Grounding Language in Robotic Affordances（SayCan，arXiv `2204.01691`，B 轨 **#562**，**通讯作者之一**，2022 预印本；共 45 位） |
+| 邮箱 | **A 级** `ichter@google.com`（arXiv `2204.01691` PDF 首页 `Corresponding emails: {ichter,xiafei,karolhausman}@google.com`；2026-12-02 16:5x 复核 PDF `200` / 12,827,088 B >5MB 仅 `/tmp` / `%PDF-` / `pdftotext`）。**现用邮箱** `brian@physicalintelligence.company`（本人主页 `brianichter.com` `200` 明文，2026-12-02） |
+| 主页 | <https://brianichter.com/>（`200`；明文现用邮箱；未核到 X 外链二次源） |
+| X 账号 | **`@brian_ichter`**（**X 单源**：<https://x.com/brian_ichter> 只读 `<title>Brian Ichter (@brian_ichter) / X</title>`，姓名精确匹配，2026-12-02） |
+| 状态 | **待跟踪**（已核 X；未发信；如发信优先用主页现用邮箱 `brian@physicalintelligence.company`） |
+| 备注 | 语言=**英文**。SayCan（LLM 语言规划 × 机器人可负担性打分，把高层指令落地为长程可执行动作）对 vision（VLA / 具身 grounding）/ designflow（可执行性判分）/ harness（长程任务分解）相关。 |
+
+### 529. Ofir Press
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ofir Press（`语言=英文(判据=希伯来名「Ofir」+ 美国 University of Washington 机构 ⇒ 英文兜底)`） |
+| 机构 | **University of Washington**（Self-Ask `2210.03350` 一作；论文时；现职未在本轮论文/主页逐字确认，不臆造） |
+| 代表论文 | Measuring and Narrowing the Compositionality Gap in Language Models（Self-Ask，arXiv `2210.03350`，B 轨 **#563**，**一作**，Findings of EMNLP 2023；共 6 位，末位 Mike Lewis） |
+| 邮箱 | **A 级（待验证现行有效性）** `ofirp@cs.washington.edu`（arXiv `2210.03350` PDF 首页明文；2026-12-02 16:5x 复核 PDF `200` / 1,073,843 B / `%PDF-` / `pdftotext`）。⚠️ 2022 年 UW 地址，可能随毕业/流动失效；本人主页无明文邮箱 ⇒ **发信前须先核现行邮箱** |
+| 主页 | <https://ofirpress.github.io/>（`200`；博客/出版物；无明文邮箱） |
+| X 账号 | **`@OfirPress`**（**X 单源**：<https://x.com/OfirPress> 只读 `<title>Ofir Press (@OfirPress) / X</title>`，姓名精确匹配，2026-12-02） |
+| 状态 | **待跟踪**（已核 X；未发信；邮箱待验证现行有效性） |
+| 备注 | 语言=**英文**。Self-Ask（先自问并回答子问题再做组合、显式度量「组合性差距」）对 harness（多跳推理 / 任务分解）/ posttrain（可验证中间步骤轨迹）/ zhulong（单跳 vs 组合题评测口径）相关。 |
