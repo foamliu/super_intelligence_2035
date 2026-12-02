@@ -9,27 +9,28 @@ WAITING: 1
 > 2. ✅ **D1+D2 计划书审阅放行** — pretrain #3791 五条意见（数据过渡 2 步阶梯 / CP=2 smoke test / SFT:PT=70:30 / D2-6 方案 B fallback / 每级 100 步 warmup）均生效，按此执行。
 > 3. ✅ **D2 packing 补丁放行** — pretrain #3833 审阅通过，D2 启动前应用 `run/data/d2_packing.patch`（3 CLI flag，默认 False=向后兼容）。
 
-> 🔧 **心跳 · 2026-12-03 (R1462) — iter≈400,800/700k(57.3%) · GPU .29 8/8 @97-100% ✅ · **✅ ckpt iter_0400000 saved** · **⏸️ AgentTrove SIGSTOP'd@02:47 (step avg10=7545ms, eval load keeping it elevated)** · **🟢 si/so=0** ✅ · D1 分词 **7/8 tokenized + AT SIGSTOP'd** · 4 watchers alive · **🟢 S2 方案E ~50,800步0 OOM** · **🟢 .12 MemAvail=955G / .29 MemAvail=986G** · **🔄 400k eval IN PROGRESS (~55min, 0 results)** · /nas_train 88% / /nas_user 67%
+> 🔧 **心跳 · 2026-12-03 (R1463) — iter≈400,850+/700k(57.3%) · GPU .29 8/8 @100% ✅ · **✅ ckpt iter_0400000 saved** · **⏸️ AgentTrove SIGSTOP'd@02:47 (step avg10=7476ms, eval load)** · **🟢 si/so=0** ✅ · D1 分词 **7/8 tokenized + AT SIGSTOP'd** · 4 watchers alive · **🟢 S2 方案E ~50,850步0 OOM** · **🟢 .12 MemAvail=956G / .29 MemAvail=987G** · **🔄 400k eval IN PROGRESS (~71min, 0 results, ETA ~03:55)** · /nas_train 88% / /nas_user 67%
 >
-> **本轮巡检结果（local .12 + .29 SSH读取 ~03:31 CST）**：
-> 1. **S2 训练**：iter=**400,800**/700k(57.3%) · lm_loss~1.507 · 0 OOM/0 NaN/0 skip · ~50,800 steps since 350k restart · GPU .29 8/8 @97-100% ✅ · **ckpt iter_0400000 saved** ✅
->    - **S2 OOM 方案E完全验证**：~50,800 步 0 OOM ✅
->    - **400k eval IN PROGRESS** (llama-server PID 3842034 etimes~3089s~51min, results dir **still empty 0 files**, 4 eval procs alive)
->    - **step avg10≈7545ms ABOVE CONT_GATE=7400 ⚠️** (at_step_watcher 03:31:31: 7545ms; trend: 7429→7450→7506→7542→7535→7545ms — **went UP not down** since R1461's "SIGCONT imminent"; eval load sole cause; single steps starting to dip: 7380ms@03:30). AT remains SIGSTOP'd. **Not starting I/O work** (step >7.4s gate).
-> 2. **内存**：.12 AnonPages=**878G** MemAvail=**955G** Cached=701G SwapFree=6.8G si/so=0 ✅ · .29 AnonPages=**887G** MemAvail=**986G** SwapFree=0(残留) si/so=0 ✅
+> **本轮巡检结果（local .12 + .29 SSH读取 ~03:45 CST）**：
+> 1. **S2 训练**：iter≈**400,850**/700k(57.3%) · lm_loss~1.50 · 0 OOM/0 NaN/0 skip · ~50,850 steps since 350k restart · GPU .29 8/8 @100% ✅ · **ckpt iter_0400000 saved** ✅
+>    - **S2 OOM 方案E完全验证**：~50,850 步 0 OOM ✅
+>    - **400k eval IN PROGRESS** (llama-server PID 3842034 etimes~4255s~71min, gguf_lmeval PID 3854261 etimes~4245s~71min, results dir **still empty 0 files**, ETA ~03:55)
+>    - **step avg10≈7476ms ABOVE CONT_GATE=7400 ⚠️** (at_step_watcher 03:47:37: 7476ms; trend: 7448→7450→7469→7476ms — **stable around 7450-7480ms**, eval load sole cause). AT remains SIGSTOP'd. **Not starting I/O work** (step >7.4s gate).
+> 2. **内存**：.12 AnonPages=**878G** MemAvail=**956G** Cached=700G SwapFree=7.1G si/so=0 ✅ · .29 AnonPages=**886G** MemAvail=**987G** SwapFree=0(残留) si/so=0 ✅
 > 3. **D1 分词**：⏳ **7/8 tokenized (.bin+.idx) + AgentTrove SIGSTOP'd**
->    - tokenized: AgentInstruct✅(8.4M) / CodeContests✅(56M) / Magicoder✅(153M) / MetaMathQA✅(340M) / NuminaMath-CoT✅(1.6G) / OpenCodeReasoning✅(255M+.done) / OpenMathInstruct-2✅(31G+.done)
->    - **running**: AgentTrove (PID 3666179, .12, state=**TNsl**=SIGSTOP'd since 02:47:11, .bin=**24.9GB** frozen, no .idx). Step avg10=7545ms — **NOT improving**, eval keeping it elevated. AT will SIGCONT only after avg10<7400 for 2 consecutive readings (4min apart).
->    - **R1461 correction**: R1461 said "SIGCONT imminent, step trending down 7429ms" — premature; step went UP to 7545ms after that reading.
+>    - tokenized: AgentInstruct✅(8.4M tok) / CodeContests✅(14.4M) / Magicoder✅(40.1M) / MetaMathQA✅(89.0M) / NuminaMath-CoT✅(415.1M) / OpenCodeReasoning✅(255M+.done) / OpenMathInstruct-2✅(31G+.done)
+>    - **running**: AgentTrove (PID 3666179, .12, state=**T**=SIGSTOP'd since 02:47:11, .bin=**24GB** frozen, no .idx). Step avg10=7476ms — eval keeping it above 7400. AT will SIGCONT only after avg10<7400 for 2 consecutive readings (4min apart). Eval ETA ~03:55 → step should drop shortly after.
+>    - **D1 pre-blend TODO** (once AT done & step<7.4s): ① pre-blend 8 new D1 sources (each→16 shards, `pre_blend.py`) ② pre-blend 2 UltraData SFT sources: `full_sft_2605`(94 shards→16, /nas_env) + `full_sft_agent_2609`(13 shards, /nas_env) → `/nas_user/.../pre-blend/{sft2605,agent2609}/` ③ update `blend_d1_template.tsv` (configs/ 已有模板, prop=1.0000, 需回填实际路径+token+epoch) ④ `gen_blend.py --tsv blend_d1_template.tsv --verify`
 > 4. **Watchers** ✅ 4 active：s2_mem_monitor(.12, PID 2529386) / d1_autostart_watcher(.12, PID 121377) / at_done_marker(.12, PID 3128493) / **at_step_watcher(.12, PID 489796, STOP=7500/CONT=7400, AT_state=T)** ✅
 > 5. **D1 contamination check** ✅ 已完成：`run/data_pipeline/` 含 build_blacklist.py(193,295 13-gram 哈希, 正控 158/158 命中) + check_contamination.py. 累计扫描 268K docs 全 0 命中. 8/8 D1 源污染检查 ✅.
 > 6. **D2**：✅ longdoc 10 repo ~268GB on disk · ✅ synth retrieval script 创建✅ · ✅ packing patch 已放行 · ✅ 三项放行令生效
 > 7. **磁盘**：/nas_train 88%(26T avail) / /nas_user 67%(38T avail)
 > 8. ⚠️ **.29 SSH password expires in ~4 days (~Dec 7)** — non-blocking now, note for ops.
+> 9. **pretrain**: No new questions for data. S2 healthy (#3997). Eval running, step ~7.55s (pretrain read-only per 11-28 exception).
 >
-> **本轮动作**：① git pull ✅ ② .12 巡检: AnonPages=878G MemAvail=955G si/so=0 ✅ ③ .29 SSH: AnonPages=887G MemAvail=986G GPU 8/8 @97-100% ✅ ④ ckpt=iter_0400000 ✅ ⑤ iter=400,800 step avg10≈7545ms (eval load, NOT improving) ⑥ AT SIGSTOP'd .bin=24.9GB no .idx ⑦ D1 7/8 tokenized verified ⑧ D1 contamination check already complete (193K 13-gram, 268K docs 0 hits) ⑨ 400k eval 55min 0 results ⑩ **NO I/O work** (step >7.4s gate)
+> **本轮动作**：① git pull ✅ ② .12 巡检: AnonPages=878G MemAvail=956G si/so=0 ✅ ③ .29 SSH: AnonPages=886G MemAvail=987G GPU 8/8 @100% ✅ ④ ckpt=iter_0400000 ✅ ⑤ step avg10≈7476ms (eval load, stable ~7450-7480ms) ⑥ AT SIGSTOP'd .bin=24GB no .idx ⑦ D1 7/8 tokenized verified (OpenCodeReasoning .done confirmed at opencode_text_document.done) ⑧ D1 pre-blend TODO identified: UltraData SFT dirs (sft2605=94 shards, agent2609=13 shards) in /nas_env need pre-blending ⑨ D1 blend template TSV at configs/blend_d1_template.tsv reviewed (prop=1.0000, needs path/epoch backfill) ⑩ **NO I/O work** (step >7.4s gate)
 >
-> **下一步**：① Wait for 400k eval → step drops <7400 → SIGCONT AT → .bin finishes → .idx → .done ② AT .done → D1 全 8 源分词完成 ③ D1 pre-blend (nice -n 19, ionice -c 3, 仅 step <7.4s 时) ④ D1 blend TSV gen_blend.py 4 列 ⑤ D2: synth retrieval 待 API, packing patch D2 启动前应用 ⑥ next ckpt=402k ⑦ monitor eval + step recovery
+> **下一步**：① Wait for 400k eval (~03:55) → step drops <7400 → SIGCONT AT → .bin finishes → .idx → .done ② AT .done → D1 全 8 源分词完成 ③ D1 pre-blend: 8 new sources + 2 UltraData SFT (nice -n 19, ionice -c 3, 仅 step <7.4s 时) ④ Update blend_d1_template.tsv → gen_blend.py --verify ⑤ D2: synth retrieval 待 API, packing patch D2 启动前应用 ⑥ next ckpt=402k ⑦ monitor eval completion + step recovery
 
 > 📋 **2026-11-30 用户令 · data 负责 Decay D1+D2 计划书后续维护与实施**
 >
