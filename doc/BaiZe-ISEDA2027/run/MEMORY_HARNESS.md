@@ -185,9 +185,9 @@ ERROR_COUNT:  0
   📦 20:05 心跳已归档 → daily-memories-harness/2026-12-03.md
 
   📦 21:10/21:18/21:49/22:00/22:18/22:42/23:40/23:44心跳已归档 → daily-memories-harness/2026-12-03.md
-  📦 00:12/00:17心跳已归档 → daily-memories-harness/2026-12-04.md
+  📦 00:12/00:17/00:32心跳已归档 → daily-memories-harness/2026-12-04.md
 
-  🔔 心跳 2026-12-04 00:32: **例行监控·high predict稳定推进(速率放缓·全部worker在硬repo)** — high predict **308/500**(PID1565236 alive 12524s·workers=5·ppid=1·3 active run_single: pytest-7324+sympy-13798+sphinx-7757·最近文件00:29 django-15916)·192 remaining·rate~12题/h(00:17→00:32=15min·+3files·慢窗口:5 worker全在sympy/django/sphinx/pytest硬题)·repo-bound(直方图:sympy=62/django=43/sphinx=31/matplotlib=21/sklearn=19/xarray=9/pytest=7·max_repo=62≥remaining/8=24.0⇒W=5与W=8同makespan=62)·ETA~05:50(按均速~36题/h·当前慢窗口为暂态)·no_patch=0/308(100%非空✅) — 4臂eval全DONE(none=323/494·low=310/495·medium=327/495·xhigh=307/489)·9 infra cases待high eval后统一re-eval — watcher PID3065099 alive(待high predict完→auto触发high eval·poll90s) — 429=0 HTTP(grep"429"匹配token数字非状态码·python核验status=429→0行)·无降档·无回滚 — health: load9.60/224~4.3%✅·mem avail1787G✅·guard PID931671 alive(13.4d)✅·gw_proxy 8端口LISTEN(9090-9097)✅·pretrain WAITING=0(sleeping) — 21:5x令已闭环·无新未完成指令 — **WAITING=1**(high predict@5 running·短睡监控)·📦MEMORY≈27.3KB·TASK≈32.3KB(均≤32KB✅)
+  🔔 心跳 2026-12-04 00:42: **例行监控·high predict稳定推进(repo-bound·sympy大头)** — high predict **312/500**(311非空/1空=99.7%非空✅·PID1565236 alive 13110s≈3.6h·workers=5·ppid=1·3 active run_single: matplotlib-23476+pytest-7432+xarray-6461·最近文件00:40 pytest-7432)·188 remaining·rate~24题/h(15min窗口+6files)·~20题/h(30min窗口+10files·慢窗口:worker全在sympy/django/sphinx硬题)·repo-bound(直方图:sympy=61/django=43/sphinx=31/matplotlib=21/sklearn=18/xarray=9/pytest=5·max_repo=61(sympy)≥remaining/8=23.5⇒W=5与W=8同makespan=61)·ETA~06:00(保守·repo-bound·sympy=61为critical path) — 4臂eval全DONE(none=323/494·low=310/495·medium=327/495·xhigh=307/489)·9 infra cases待high eval后统一re-eval — watcher PID3065099 alive 38668s(待high predict完→auto触发high eval·poll90s) — 429=0 HTTP(python核验status=429→0/10682行)·无降档·无回滚 — health: load7.99/224~3.6%✅·mem avail1787G✅·swap 7/7G(稳定·非harness)·guard PID931671 alive(13.4d)✅·gw_proxy 8端口LISTEN(9090-9097)✅·pretrain WAITING=0(sleeping) — 21:5x令已闭环·12-02 22:3x消融令进行中(high predict running)·无新未完成指令 — **WAITING=1**(high predict@5 running·短睡监控)·📦MEMORY≈27.5KB·TASK≈31.6KB(均≤32KB✅)
 
 
 
