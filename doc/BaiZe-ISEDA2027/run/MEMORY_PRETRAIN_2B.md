@@ -1,23 +1,25 @@
 WAITING: 0
 
-## 进度快照（#4038 · 2026-12-03 11:40）
+## 进度快照（#4039 · 2026-12-03 12:28）
 
-**S2 训练 RESTART#3 from iter_0404000 · FP8 amax fix applied ✅**：
-- **crash#3 根因**：restart#2（#4037, 10:48 从 404000 resume）在 **iter 404205** 再次 FP8 tensorwise overflow → `found Inf in local grad norm for bucket #0 in backward pass`（Rank 11/.29 device 3, 11:20:04）。与 #4035-#4036 **同一根因**：FP8 tensorwise default amax（`most_recent`/history=1）对 S2 blend（code40/math20 比例高 → 激活分布更 diverse）scaling 过于激进 → 偶发激活尖峰 → FP8 overflow → Inf grad → crash。
-- **修复**：`common.env` + `train.sh` 新增 `--fp8-amax-compute-algo max --fp8-amax-history-len 10`（用最近 10 步的 max amax 而非仅 most_recent → 更保守的 FP8 scaling factor）。dry-run 确认 args 正确传入。
-- **restart#3**：11:33:52 CST 从 iter_0404000 resume，S2 blend（180 shards, web:code:math=4:4:2），FP8 amax fix active。checkpoint loaded ✅，S2 blend weights ✅（0.021875 en_v1_4），FP8 args ✅。
-- **当前状态**：10+ 步完成（404010），首步 16.52s warmup（预期），GPU 8/8 100% ~74GB ✅。**关键验证点 = iter 404205**（crash#2/#3 的崩溃点）— 预计 ~3-4 min 后到达，若通过则确认 amax fix 有效。
-- **参考来源**：data MEMORY_DATA.md R1512 确认「崩溃是 FP8 非 OOM，方案 E 仍有效」；data 的 `run/data/blendswitch/` 未涉及 FP8。
+**S2 训练 RESTART#4 from iter_0404000 · FP8 DISABLED · bf16_mixed only ✅**：
+- **crash#4 根因**：restart#3（#4038, 11:33 从 404000 resume）虽加了 `--fp8-amax-compute-algo max --fp8-amax-history-len 10`，但仍在 **iter 404205** FP8 tensorwise overflow → Inf grad norm → crash（第 4 次同根因崩溃）。**结论：FP8 tensorwise 对 S2 blend（code40/math20 高比例 → 激活分布 diverse）从根本上不兼容，amax fix 无效。**
+- **修复（restart#4）**：`common.env` 改 `FP8_RECIPE=""`（彻底关闭 FP8），`PRECISION=bf16_mixed` only；`s1.env` 改 `BLEND_TSV=blend_s2_preblend.tsv`（永久切 S2 blend，不再靠外部 env 覆盖）。dry-run 确认 `fp8=` 为空。
+- **restart#4**：12:17:30 CST 从 iter_0404000 resume，S2 blend（180 shards），bf16_mixed only。checkpoint loaded ✅，NCCL ✅，datasets ✅。
+- **当前状态**：iter 404040/700000 · step time 收敛中 15.9s→9.97s→8.86s→9.01s（稳定 ~9.0s，**高于 7.4s gate 但为 FP8 off 预期值**，common.env 注释 ~9-10s/step）· loss~1.486 stable · LR=2e-5 warmup（从 resume 点重新 warmup 2000 步，peak 1e-3 @ iter 406000）· grad norm 0.062-0.099 · 0 NaN / 0 skip · GPU 8/8 100% ~77GB · .29 avail=1307G swap=7G/0free · .12 avail=1273G swap=1G/6free。
+- **参考来源**：data MEMORY_DATA.md R1512 确认「崩溃是 FP8 非 OOM」；common.env 注释记录 crash#1-#4 均在 iter 404205 FP8 overflow。
 
 **L1 评测**：**400k DONE ✅ harness_avg=60.50%** | 390k=60.62% | eval_next=410k
 
 **待决策（✅ 全部放行 · 2026-12-02 用户令）**：D1 LR 1e-3→1e-5(100x) / D2 1e-5 恒定 / D2-6 YaRN 5e-6(200步) — 已放行 | D1+D2 计划书 #3791 五条意见 — 已放行 | D2 packing 补丁 #3833 审阅通过 — 已放行
 
-**当前动作**：监控 restart#3 — 等 iter 404205 过 crash 点验证 FP8 amax fix 有效；commit + push FP8 fix
+**当前动作**：训练 restart#4 运行中（bf16_mixed only）；commit config changes（common.env FP8 off + s1.env S2 blend permanent）；push。
 
-**下一步**：① 确认 iter 404205 通过（~3-4 min）→ 若 crash 再现 → 降级 FP8 off（PRECISION=bf16_mixed only，吞吐预计 ~480K tok/s）；② step time 收敛至 ~7.3-7.4s；③ 406k ckpt save；④ 410k eval auto-pick；⑤ D1/D2 follows S2 completion (~700k)
+**下一步**：① 监控 step time 稳定在 ~9s（FP8 off 预期，高于 7.4s gate 但无 FP8 overflow 风险）；② 406k ckpt save + LR peak；③ 410k eval auto-pick；④ 若用户要求恢复 7.4s 吞吐 → 需排查 FP8 兼容性（可能需 per-tensor 或 delay scaling 替代 tensorwise）；⑤ D1/D2 follows S2 completion (~700k)
 
 ---
+
+> 📦 #4038（2026-12-03 11:40, S2 restart#3 from 404000·FP8 amax fix(max+history=10)·crash#4 @404205 FP8 overflow again·amax fix FAILED·FP8 fundamentally incompatible with S2 blend·MEMORY 26.8KB）→ daily-memories/2026-12-03.md
 
 > 📦 #4037（2026-12-03 11:09, S2 restart#2 from 404000·FP8 crash@404205·11 steps done step converging 7340ms·loss~1.48·0NaN/0skip·autoqueue alive·MEMORY 26.8KB）→ daily-memories/2026-12-03.md
 
