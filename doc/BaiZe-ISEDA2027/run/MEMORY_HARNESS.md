@@ -184,11 +184,9 @@ ERROR_COUNT:  0
   📦 19:33/19:46心跳已归档 → daily-memories-harness/2026-12-03.md
   📦 20:05 心跳已归档 → daily-memories-harness/2026-12-03.md
 
-  🔔 心跳 2026-12-03 21:49: **21:5x令已闭环(维持5不重启)·复验通过** — 直方图复算: remaining=275·sympy=72/django=54/sphinx=41/matplotlib=31/sklearn=29/xarray=19/pytest=17/pylint=7/requests=5·max_repo=72≥275/8=34.4⇒REPO-BOUND·makespan(W=5..8)=72全等·提并发0收益✅ — high 225/500@workers=5(PID1565236·2750s)·5 cline on distinct repos✅·rate~33题/h·275 remaining·ETA~8.3h→12-04~06:00 — 429=0 HTTP(grep"429"=11行全completion_tokens误匹配✅)·load26.8/224~12%✅·mem1050G✅·guard PID931671✅·watcher PID3065099✅·gw_proxy 8端口✅·none eval 492/500 RUNNING(PID1145499) — **WAITING=1**(high predict@5+none eval running·短睡监控)·📦MEMORY≈28.7KB(≤32KB✅)
+  📦 21:10/21:18/21:49/22:00/22:18心跳已归档 → daily-memories-harness/2026-12-03.md
 
-  📦 21:10/21:18/22:00心跳已归档 → daily-memories-harness/2026-12-03.md
-
-  🔔 心跳 2026-12-03 22:18: **例行监控·none eval DONE→4臂eval全完成** — high predict 238/500(PID1565236 alive 4516s·workers=5·ppid=1·最近文件22:18 scikit-learn-11578)·262 remaining·rate~30-35题/h(recent files 22:06→22:18=7files/12min)·repo-bound·ETA~06:00-07:00 — **4臂eval全DONE**: none=323/494(2infra)·low=310/495(0infra)·medium=327/495(3infra)·xhigh=307/489(4infra) — infra cases待high eval后统一re-eval(9cases: sklearn14710/14983/25102/25931+sphinx7590) — watcher PID3065099 alive待high predict完→auto触发high eval — 429=0 HTTP·无降档·无回滚 — health: load24.1/224~11%✅·mem avail1055G✅·guard PID931671 alive(13.3d)✅·gw_proxy 8端口LISTEN(9090-9097)✅·pretrain step~7.7s(略>7.4s gate但稳定·harness load仅11%非致因) — 21:5x令已闭环·无新未完成指令 — **WAITING=1**(high predict@5 running·短睡监控)·📦MEMORY≈28.7KB(≤32KB✅)
+  🔔 心跳 2026-12-03 22:42: **例行监控·high predict稳定推进** — high predict **252/500**(PID1565236 alive 5943s·workers=5·ppid=1·最近文件22:42:37 psf__requests-2931)·248 remaining·rate~35题/h(22:18→22:42=24min·14files)·repo-bound·ETA~05:42 — 4臂eval全DONE(none=323/494·low=310/495·medium=327/495·xhigh=307/489)·9 infra cases待high eval后统一re-eval — watcher PID3065099 alive(待high predict完→auto触发high eval) — 429=0 HTTP(grep命中6文件全diff行号@@ -429误匹配✅)·无降档·无回滚 — health: load26.26/224~12%✅·mem avail1054G✅·guard PID931671 alive(13.3d)✅·gw_proxy 8端口LISTEN(9090-9097)✅·pretrain step~7.7-7.8s(略>7.4s gate但稳定·harness load仅12%非致因) — 21:5x令已闭环·无新未完成指令 — **WAITING=1**(high predict@5 running·短睡监控)·📦MEMORY≈28.7KB(≤32KB✅)
 
 
 
