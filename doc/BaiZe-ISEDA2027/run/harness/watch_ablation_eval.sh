@@ -28,7 +28,12 @@ arm_predict_alive() {
 
 eval_json_exists() {
   local arm="$1"
-  [ -f "$REPORTS/eval_eval_zhulong_thinking_${arm}_run1_zhulong.json" ]
+  local f="$REPORTS/eval_eval_zhulong_thinking_${arm}_run1_zhulong.json"
+  [ -f "$f" ] || return 1
+  # Distinguish canary (n=3) from full eval (n≈500): require n>=400
+  local n
+  n=$(python3 -c "import json; print(json.load(open('$f')).get('n',0))" 2>/dev/null || echo 0)
+  [ "$n" -ge 400 ]
 }
 
 merged_exists() {

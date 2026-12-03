@@ -162,11 +162,11 @@ WAITING: 1
 
 ## 📊 进度快照
 
-PHASE:        消融 full run RUNNING(5臂predict进行中)·none397/low488/medium399/high133/xhigh393=1810/2500(72.4%)
-已完成:       11-29令全闭环·12-01令StageA/B/C/D全DONE·消融bug修复(RUN_ID/WORKDIR/proxy隔离+thinking export+infra分类·v3 launch script)·canary 5臂×3题全PASS·full 500×5 RUNNING(1810/2500=72.4%)·auto-eval watcher PID2719453 active
-当前动作:     监控消融full run(5臂predict 1810/2500=72.4%·empty_patch=21/1810=1.16%✅fix holding)·auto-eval watcher alive(PID2719453·poll90s)·5臂隔离PASS·pretrain step~8.2s(bf16_mixed·非harness contention)→NO PAUSE·load22/224=10%·mem avail1127G
-下一步:       ①watcher自动触发low eval(low488/500·12 remaining·ETA~40min最先完成) ②high133/500仍瓶颈(thinking high慢·ETA~28h·active✅) ③git fetch查新令(本轮0新令) ④monitor pretrain step(若harness CPU升重评gate) ⑤全5臂eval后生成消融对比报告(Pass@1曲线+token效率+显著性检验)
-阻塞:         无
+PHASE:        消融 full run RUNNING(5臂predict进行中)·none407/low498+12pending/medium409/high138/xhigh403=1855/2500(74.2%)
+已完成:       11-29令全闭环·12-01令StageA-D全DONE·消融bug修复+canary 5×3 PASS·full 500×5 RUNNING(74.2%)·**本轮修复3项**: ①canary eval JSON(n=3)阻塞watcher→删除5个 ②watcher eval_json_exists加n≥400检查+重启PID3065099 ③low臂orchestrator退出(498/500)→重启PID3065106(12pending)·thinking透明度审计:CLI发reasoning_effort·gw_proxy仅改adaptive→enabled·doubao支持待验证
+当前动作:     监控消融full run·5臂predict 1855/2500(74.2%)·low臂重启12pending·watcher PID3065099 active·pretrain step~8.12s→NO PAUSE·load21/224=9.4%
+下一步:       ①low臂12pending完成→watcher自动触发eval ②需求B controlled test:thinking{type:disabled}vs不传·对比reasoning_content+output tokens ③high138/500瓶颈(ETA~28h) ④git fetch查新令 ⑤全5臂eval后生成消融对比报告
+阻塞:         无(thinking透明度待controlled test验证·非阻塞)
 ERROR_COUNT:  0
  体积: TASK≈28.6KB / MEMORY≈28.3KB
 
@@ -177,8 +177,8 @@ ERROR_COUNT:  0
 > 🔒 严格串行：r3起跑唯一判据=r2进程全退出+r2 eval完成+四证全过。🚫不并行·🚫不预启动·🚫不省时间开重叠。pretrain step超7.4s则推迟r3报给运维。
   📦 2026-12-01 22:01 ~ 12-03 10:37 心跳已归档 → daily-memories-harness/2026-12-{02,03}.md
   📦 12:03/12:10/12:16 心跳已归档 → daily-memories-harness/2026-12-03.md
-  📦 12:23/12:40/12:47/12:54/13:00/13:07/13:16/13:21/13:27/13:33 心跳已归档 → daily-memories-harness/2026-12-03.md
-  🔔 心跳 2026-12-03 13:43: **消融full run RUNNING·1846/2500(73.8%·+11 vs 13:33)·empty_patch=21/1846(1.14%✅)·隔离PASS·health PASS·pretrain step~8.2s(bf16_mixed·非harness contention·pretrain正切blockwise FP8)→NO PAUSE** — git fetch(带proxy)→origin/main=in-sync(0新harness令) — **5臂进度(+11 vs 13:33的1835·全部active)**: none406/500(+2)·low497/500(+4·99.4%·**3 remaining**·最接近完成·ETA~5min→watcher自动触发eval·当前sympy-24661 etime7s)·medium407/500(+2)·high137/500(+1·27.4%·瓶颈·ETA~28h·active✅PID1731956 etime193s)·xhigh399/500(+2)·总1846(73.8%) — **empty_patch=21/1846(1.14%)**(none1/low10/medium4/high0/xhigh6·all≤2%✅·fix-C holding·与13:33持平) — **隔离PASS(本轮重新核验ps+env)**: ①5 orchestrator alive(PID396423/396505/398348/408268/408723·ppid=1·nice19✅·ZHULONG_THINKING=none/low/medium/high/xhigh·WORKDIR_TAG=_ablate_{arm}_run1·RUN_ID_PREFIX=verified_full_zhulong_thinking_{arm}_run1·GW_USAGE_LOG=/tmp/gw_proxy_usage_{arm}_run1.jsonl·两两不同✅) ②gw_proxy alive(5实例PID445107/445108/1504685/1514058/1516161·未重启✅) ③guard PID931671 alive(etime~1117407s=~12.9d) ④auto-eval watcher PID2719453 alive(etime~6247s=~104min·poll90s·log仅2行startup·no eval triggered·all 5 predict alive) — **health**: load22.11/22.57/22.49 of 224=9.9%✅·0 runaway(orchestrator+run_single CPU<1.2%·均远<8000%阈值·RSS<35MB) — **pretrain**: RESTART#4 running·step~8.2s(bf16_mixed·FP8 disabled·非harness contention·harness load9.9%·harness CPU<1.2% I/O-bound)·**pretrain新令:切blockwise FP8从iter_0404000 resume**(harness无关)→**NO PAUSE**(暂停harness不会降pretrain step·因harness非瓶颈) — **ETA**: low~5min(3 remaining·最先完成→watcher触发eval)·none~3-4h·medium~3-4h·xhigh~7h·high~28h(瓶颈) — 下轮wake: ①check low是否predict进程退出→eval应自动启动(查watcher log `tail logs_doubao_pro/watch_ablation_eval.log`) ②high确认active(137/500·最慢) ③git fetch查新令 ④monitor pretrain step ⑤全5臂eval后生成消融对比报告(Pass@1曲线+token效率+显著性检验) — **WAITING=1**(5臂运行中·短睡监控)·📦MEMORY≈28.3KB/TASK≈28.6KB(均≤32KB✅)
+  📦 12:23~13:43 心跳已归档 → daily-memories-harness/2026-12-03.md
+  🔔 心跳 2026-12-03 13:57: **消融full run RUNNING·1855/2500(74.2%)·5臂active·FIXED 3 bugs·health PASS·pretrain step~8.12s→NO PAUSE** — git fetch(带proxy)→origin in-sync(0新令) — **本轮修复3项**: ①**canary eval JSON阻塞watcher**: 5个eval JSON均canary(n=3·Dec2 23:08)→watcher误判eval done→删除全部5个 ②**watcher加固+重启**: eval_json_exists加n≥400检查(canary n=3不算done)→kill旧watcher(2719453·EVAL_DONE[low]=1 in-memory)→重启PID3065099 ③**low臂重启PID3065106**: 旧orchestrator(396505)退出时498/500→12pending(10空patch infra+2未跑 sphinx-8593/8595)·gw_proxy 9094未重启✅ — **5臂**: none407·low498+12pending·medium409·high138(瓶颈ETA~28h)·xhigh403=1855/2500(74.2%) — **隔离PASS**: 5 orchestrator alive(396423/3065106/398348/408268/408723·ppid=1·nice19·env两两不同✅)·gw_proxy 7实例alive(9090-9097)·guard 931671 alive·watcher 3065099 active — **thinking透明度审计(需求B)**: CLI(openai.ts:141)发reasoning_effort:<level>·gw_proxy仅改thinking adaptive→enabled不改reasoning_effort·doubao是否用reasoning_effort区分等级**待controlled test** — **health**: load21.17/22.46 of 224=9.4%✅·0 runaway·CPU<1.2%·RSS<35MB — **pretrain**: iter404690·step~8.12s·0NaN/0skip·bf16_mixed(非harness contention)→NO PAUSE — 下轮: ①low 12pending完成→eval自动启动 ②需求B controlled test ③high确认active ④git fetch ⑤全5臂eval后生成报告 — **WAITING=1**(5臂运行中·短睡监控)·📦MEMORY≈28KB/TASK≈28.6KB(均≤32KB✅)
 
 
 
