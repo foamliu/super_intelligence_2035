@@ -5769,3 +5769,6 @@
 | 2026-12-03 | 2612.02442 | Freehand: The Bitter Lesson Comes to Agent Harnesses | cs.AI | 收录 |
 | 2026-12-03 | 2612.02456 | Knowing Where Is Not Enough: Evaluating Multimodal Evidence Acquisition in Search Agents | cs.AI | 收录 |
 | 2026-12-03 | 2612.02421 | Green CI, Swallowed Errors: LLM Agents Clear Warnings but Keep the Bug | cs.SE | 收录 |
+| 2026-12-04 | 2612.03956 | RLVR Makes Old Answers More Common on MATH-Perturb but Not on New Problems | cs.LG | 收录 |
+| 2026-12-04 | 2612.04319 | Generative Curriculum Learning | cs.LG | 收录 |
+| 2026-12-04 | 2612.04357 | Grounded Policy Learning for Computer Use Agents | cs.AI | 收录 |
