@@ -92,8 +92,8 @@ WAITING: 0
 >   - `grep -E 'MemAvailable|SwapFree|AnonPages' /proc/meminfo`
 >   - `vmstat 1 5`（看 si/so 是否为 0）
 >   - `nvidia-smi --query-gpu=memory.used --format=csv,noheader`
-> - **红线**：MemAvailable < 500G 或 si/so > 0 → 立即降 `BAIZE_NUM_WORKERS` 到 0 或停训练调整
-> - **如果再次 OOM/卡死**：记录内存曲线（AnonPages 增长趋势），汇报，不要硬试
+> - **红线**：MemAvailable < 500G（即内存占用 > 75% ≈ 1500GB/2015GB）或 si/so > 0 → **立即停训练**，降 `BAIZE_NUM_WORKERS` 到 0 或调参后重新启动，不要硬顶
+> - **监控频率**：前 200 步每 50 步检查一次，200 步后每 200 步检查一次
 >
 > **第 4 步：验证 100 步稳定**
 > - step time ~7.0-7.5s（FP8 加速）
