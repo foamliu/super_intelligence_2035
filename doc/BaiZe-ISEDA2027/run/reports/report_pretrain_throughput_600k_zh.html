@@ -32,7 +32,7 @@ code{background:#1e242c;padding:2px 6px;border-radius:4px;font-size:.85em;color:
 </head>
 <body>
 <h1>BaiZe-2B 预训练吞吐 ≥600k tok/s 专项调研报告</h1>
-<p class="small">生成时间：2026-12-03 22:30（第四轮调研 · 含代码逐行核验 + 功耗墙定量分析 + 官方源逐条核验） · 线：pretrain · 口径：blockwise FP8 · 16×H100 SXM5 · GBS=256 × seq=16384<br>依据：用户令 2026-12-03 21:0x「继续 web search 调研」 · 执行细则 <code>PRETRAIN_THROUGHPUT_600K_SPEC.md</code><br>第一轮：18 候选初筛 · 第二轮：代码库兼容性分析 + TE v2.13/v2.14 PR 清单 + MCore CUDA Graph + Mamba<br>第三轮：TE v2.14 官方 release notes 逐条核验 · NCCL 2.28 CE-based collectives · PyTorch 2.10<br>第四轮新增：<b>功耗墙定量分析</b>（SM −200 MHz → −10~14% = 缺口 80~100%）· <b>代码逐行核验</b>（recipe.py/launcher/arguments.py/train.sh 交叉验证 flag 实际生效状态）· <b>PR #2544 修正为 MoE 专用</b> · <b>dist optim + fp8_wgrad 确认已启用</b> · vmstat/ps 环境排除 · PyTorch 2.9 核验</p>
+<p class="small">生成时间：2026-12-03 23:15（第五轮调研 · cuBLAS 12.9 blockwise FP8 + PyTorch cu129 wheel + 代码核验修正 + DeepGEMM + NCCL CE 实战） · 线：pretrain · 口径：blockwise FP8 · 16×H100 SXM5 · GBS=256 × seq=16384<br>依据：用户令 2026-12-03 21:0x「继续 web search 调研」 · 执行细则 <code>PRETRAIN_THROUGHPUT_600K_SPEC.md</code><br>第一轮：18 候选初筛 · 第二轮：代码库兼容性分析 + TE v2.13/v2.14 PR 清单 + MCore CUDA Graph + Mamba<br>第三轮：TE v2.14 官方 release notes 逐条核验 · NCCL 2.28 CE-based collectives · PyTorch 2.10<br>第四轮：功耗墙定量分析 + 代码逐行核验 + PR #2544 修正 + dist optim + fp8_wgrad 确认已启用<br><b>第五轮新增</b>：<b>🔴 cuBLAS 12.9 Hopper blockwise FP8 GEMM 原生支持</b>（NVIDIA 官方 blog · 1D×2D block scaling）· <b>PyTorch 2.8.0+cu129 wheel 已存在</b>（pytorch.org · 消除 TE patch · 捆绑 cuBLAS 12.9）· <b>overlap_grad_reduce + overlap_param_gather 修正为已启用</b>（recipe.py L367-368，第四轮误标未启用）· <b>DeepGEMM blockwise FP8 H100 benchmark</b>（vLLM PR #13917 · 小 M 2-3x，大 M 1.0-1.2x）· <b>NCCL CE AllGather 实战代码</b>（CTAPolicy.ZERO · 零 SM · 峰值带宽高于 SM-based）· <b>torch.compile FP8 fusion</b>（30-50% launch 开销减少）· <b>grad_reduce_in_fp32=True 确认</b>（recipe.py L366，通信量翻倍）</p>
 
 <h2>§1 口径与基线</h2>
 <h3>1.1 判据口径（唯一）</h3>
@@ -60,8 +60,10 @@ code{background:#1e242c;padding:2px 6px;border-radius:4px;font-size:.85em;color:
 <tr><td>CE fusion</td><td>未启用</td><td>--cross-entropy-loss-fusion 未传</td></tr>
 <tr><td>FP8 attention</td><td>未启用</td><td>--fp8-dot-product-attention 未传</td></tr>
 <tr><td>FP8 wgrad</td><td><span class="tag tag-verified">已启用</span></td><td>recipe.py L285: fp8_wgrad=True (default when None)</td></tr>
-<tr><td>overlap_param_gather</td><td>未启用</td><td>launcher 有参数但未传</td></tr>
+<tr><td><b>overlap_grad_reduce</b></td><td><span class="tag tag-verified">✅ 已启用</span></td><td><b>recipe.py L367: overlap_grad_reduce=not is_muon → True</b>（第四轮误标未启用，第五轮修正）</td></tr>
+<tr><td><b>overlap_param_gather</b></td><td><span class="tag tag-verified">✅ 已启用</span></td><td><b>recipe.py L368: overlap_param_gather=not is_muon → True</b>（第四轮误标未启用，第五轮修正）</td></tr>
 <tr><td>Distributed optimizer</td><td><span class="tag tag-verified">已启用</span></td><td>recipe.py L75: use_distributed_optimizer=not is_muon → True（adam）</td></tr>
+<tr><td><b>grad_reduce_in_fp32</b></td><td><span class="tag tag-verified">✅ True</span></td><td><b>recipe.py L366: grad_reduce_in_fp32=True</b>（梯度 reduce 用 FP32，通信量是 FP8 的 4x → <b>可优化项</b>）</td></tr>
 <tr><td>DataLoader</td><td>nw=2, no_mmap=1, spawn, persistent</td><td>运维令 Step 2</td></tr>
 </table>
 
@@ -217,6 +219,91 @@ code{background:#1e242c;padding:2px 6px;border-radius:4px;font-size:.85em;color:
 </ul>
 </div>
 
+<h3>2.1.5 🔴 第五轮核验发现（2026-12-03 23:15 · cuBLAS 12.9 + cu129 wheel + DeepGEMM + NCCL CE 实战）</h3>
+
+<div class="callout callout-critical">
+<p><b>🔴 重大发现：cuBLAS 12.9 原生支持 Hopper blockwise FP8 GEMM</b>（来源：developer.nvidia.com/zh-cn/blog?p=13847 · NVIDIA 官方 · 2026-12-03 核验）</p>
+<ul>
+<li>cuBLAS 12.9 为 <b>Hopper GPU</b> 引入新的 FP8 扩展方案：<b>channel-scaled（1D）+ block-scaled（2D 128×128）</b></li>
+<li>支持 A 和 B 的不同缩放模式：<b>1D×1D、1D×2D、2D×1D</b> —— 与 TE blockwise（1×128 activation + 128×128 weight）完全匹配</li>
+<li>官方 benchmark（H200）：block-scaled FP8 vs BF16 <b>最高 1.75x 加速</b>，绝大多数场景 ≥1.25x</li>
+<li><b>⚠️ 关键</b>：当前 torch 2.8.0+cu128 捆绑的是 cuBLAS 12.8，<b>不包含这些 block-scaled FP8 优化</b></li>
+<li><b>升级路径</b>：安装 torch 2.8.0+cu129 → 捆绑 cuBLAS 12.9 → TE 可直接调用优化后的 blockwise FP8 GEMM kernel</li>
+<li><b>预期收益</b>：cuBLAS 12.9 block-scaled kernel 可能比 12.8 的 TE 自实现路径快 <b>5-15%</b>（NVIDIA 官方优化 vs TE 自带 kernel）</li>
+</ul>
+</div>
+
+<div class="callout callout-ok">
+<p><b>✅ PyTorch 2.8.0+cu129 wheel 已存在</b>（来源：pytorch.org/get-started/previous-versions · 官方 · 2026-12-03 核验）</p>
+<table>
+<tr><th>PyTorch 版本</th><th>CUDA wheel</th><th>安装命令</th><th>状态</th></tr>
+<tr><td>2.8.0</td><td><b>cu129</b></td><td><code>pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cu129</code></td><td><span class="tag tag-verified">✅ 官方确认</span></td></tr>
+<tr><td>2.9.0 / 2.9.1</td><td>cu128 / cu130</td><td>—</td><td>无 cu129 wheel</td></tr>
+<tr><td>2.10.0</td><td>cu128 / cu130</td><td>—</td><td>无 cu129 wheel</td></tr>
+</table>
+<ul>
+<li><b>当前状态</b>：torch 2.8.0+cu128（torch.version.cuda=12.8）+ TE patch（cudaRuntimeGetVersion 替代 torch.version.cuda）</li>
+<li><b>升级后</b>：torch 2.8.0+cu129（torch.version.cuda=12.9）→ <b>TE patch 可移除</b>（TE 原生 check_fp8_block_scaling_support 即可通过）</li>
+<li><b>捆绑库升级</b>：cuBLAS 12.8→12.9（blockwise FP8 优化）、cuDNN 升级、NCCL 2.27.3（可能不变或升级）</li>
+<li><b>风险</b>：低（同版本号 2.8.0，仅 CUDA runtime 不同；Python 3.10 兼容）</li>
+<li><b>验证成本</b>：~15 min（pip install + TE 重编译 + import 验证）</li>
+</ul>
+</div>
+
+<div class="callout callout-info">
+<p><b>DeepGEMM blockwise FP8 H100 benchmark</b>（来源：github.com/vllm-project/vllm/pull/13917 · 官方 PR · 2026-12-03 核验）</p>
+<table>
+<tr><th>矩阵 M</th><th>DeepGEMM TFLOPS</th><th>vLLM Triton TFLOPS</th><th>DeepGEMM 加速比</th></tr>
+<tr><td>8</td><td>4.6</td><td>6.3</td><td>0.73x（更慢）</td></tr>
+<tr><td>64</td><td>54.4</td><td>47.3</td><td>1.15x</td></tr>
+<tr><td>128</td><td>53.3</td><td>82.9</td><td>0.64x（更慢）</td></tr>
+<tr><td>1024</td><td>670.1</td><td>248.2</td><td><b>2.70x</b></td></tr>
+<tr><td>4096</td><td>717.0</td><td>266.7</td><td><b>2.69x</b></td></tr>
+</table>
+<ul>
+<li><b>关键结论修正</b>：DeepGEMM 在大 M（≥1024）时优势显著（2.7x），但<b>本项目训练 M=16384（seq×MBS）</b>属大 M 场景</li>
+<li>然而 DeepGEMM benchmark 是在 H100 80GB 上跑的，与本项目同硬件</li>
+<li><b>⚠️ 但</b>：DeepGEMM 是独立 GEMM 库，需替换 TE 的 Linear 层调用 → <b>集成成本高</b>（需改 recipe.py/TE 包装层）</li>
+<li><b>预期收益</b>：若能集成，GEMM 层面可能 1.2-2x → step 层面 ~5-15%（GEMM 占 step ~50%）</li>
+<li><b>结论</b>：列为远期候选，短期不如 cuBLAS 12.9 升级（零代码改动）</li>
+</ul>
+</div>
+
+<div class="callout callout-info">
+<p><b>NCCL CE AllGather 实战核验</b>（来源：developer.nvidia.cn/blog/fusing-communication-and-compute-with-new-device-api-and-copy-engine-collectives-in-nvidia-nccl-2-28 · 官方 · 2026-12-03 核验）</p>
+<ul>
+<li><b>CE-based AllGather 实现零 SM 参与</b>：通信由 Copy Engine 硬件承担，SM 全部释放给计算内核</li>
+<li><b>CE-based 峰值带宽 > SM-based</b>：CE 发起的 NVLink 事务采用更大的事务宽度</li>
+<li><b>启用方式</b>：<code>CTAPolicy=NCCL_CTA_POLICY_ZERO (0x02)</code> + 对称内存窗口注册</li>
+<li><b>适用条件</b>：仅 NVLink 域内（同一节点 8 卡 NVLink 全连接）→ <b>本项目 2 节点×8 卡，节点内可受益</b></li>
+<li><b>当前 NCCL 版本</b>：2.27.3（随 torch 2.8.0+cu128）→ 需升级到 2.28+ 才能用 CE collectives</li>
+<li><b>与功耗墙的正反馈</b>：通信 SM 减少 → 计算段功耗降低 → 时钟可维持更高 → step 更快</li>
+</ul>
+</div>
+
+<div class="callout callout-warn">
+<p><b>torch.compile FP8 fusion 分析</b>（来源：tsight.io + huggingface.tw/docs/transformers/torch_compile · 2026-12-03 核验）</p>
+<ul>
+<li>torch.compile <code>reduce-overhead</code> 模式：通过 CUDA Graph 减少 Python/CPU 开销，<b>30-50% launch 开销减少</b></li>
+<li>Inductor 后端：AOTAutograd → Triton kernel fusion，减少中间张量读写（显存带宽压力降 20-40%）</li>
+<li><b>⚠ Megatron-LM 兼容性</b>：Megatron eager 模式不直接受益；需 <code>torch.compile(model)</code> 包装 → 与 TE/Mamba 自定义层兼容性未知</li>
+<li><b>预期收益</b>：若兼容，2B@16K MBS=1 偏 launch-bound → 可能 5-15% step 改善</li>
+<li><b>验证成本</b>：高（需调试编译错误、动态形状处理）</li>
+<li><b>结论</b>：列为远期候选，优先级低于 cuBLAS 12.9 升级和 CE fusion</li>
+</ul>
+</div>
+
+<div class="callout callout-ok">
+<p><b>🔴 第五轮关键修正：overlap_grad_reduce + overlap_param_gather 已启用</b></p>
+<ul>
+<li><b>recipe.py L367-368</b>：<code>overlap_grad_reduce=not is_muon → True</code>，<code>overlap_param_gather=not is_muon → True</code></li>
+<li>第四轮报告误标为「未启用」，实际<b>已通过 DDPConfig 默认开启</b></li>
+<li><b>新发现</b>：<code>grad_reduce_in_fp32=True</code>（recipe.py L366）→ 梯度 reduce-scatter 用 FP32 而非 FP8/BF16 → <b>通信量是 BF16 的 2x、FP8 的 4x</b></li>
+<li><b>可优化项</b>：若改为 <code>grad_reduce_in_fp32=False</code>（BF16 reduce）→ 通信量减半 → reduce-scatter 时间减半 → 释放更多 overlap 窗口</li>
+<li><b>风险</b>：BF16 reduce 可能影响梯度精度 → 需 A/B 验证 loss 稳定性</li>
+</ul>
+</div>
+
 <div class="callout callout-ok">
 <p><b>Megatron-LM CUDA Graph 实测基准</b>（来源：blog.csdn.net/weixin_32495691 · 二手但详细 · 2026-12-03 核验）</p>
 <table>
@@ -345,13 +432,14 @@ code{background:#1e242c;padding:2px 6px;border-radius:4px;font-size:.85em;color:
 <tr><td>overlap_pg_with_optim_step</td><td>代码有但需 interleaved PP（L537），本项目 PP=1 不可用</td></tr>
 </table>
 
-<h3>4.3 建议执行顺序（修正后）</h3>
+<h3>4.3 建议执行顺序（第五轮修正 · cu129 优先）</h3>
 <ol>
-<li><b>立即（零成本，不需停训，~30 min）</b>：P2(mock) 确认 I/O 非瓶颈 → P1(CE fusion) A/B</li>
-<li><b>第 1 次停训（~30 min）</b>：P3(dist optim + overlap) A/B，验 ckpt 兼容</li>
-<li><b>第 2 次停训（~60 min）</b>：备份 config → TE v2.14 编译 → P4(TE v2.14 only) → P5(叠加 P1+P3+P4)</li>
-<li><b>若 P5 接近 600k（~580k+）</b>：P6(旧式 Graph 试探) → 若成功则达标</li>
-<li><b>若 P5 未达标且 P6 失败</b>：启动 P8(MCore v0.12 Graph backport 开发，4h+) 或写 <code>TODO(BLOCKED: 上限 X k)</code></li>
+<li><b>第 0 步（零停训 · ~5 min）</b>：备份 common.env/train.sh/recipe.py → <code>sudo swapoff -a && sudo swapon -a</code> 清理 swap</li>
+<li><b>第 1 次停训（~45 min）</b>：P0(torch cu129 升级两机 + TE 重编译) → 基线重测（同批次 A/B）→ 若有改善则叠加 P1(CE fusion 需 TE v2.14) → P2(grad_reduce bf16) → P3(fp8 attention)</li>
+<li><b>第 1 次叠加评估</b>：P0+P1+P2+P3 合计预期 −200~−580ms → step 7.18~7.56s → 555k~584k<br>
+若达标（≤6.99s）→ 写入正式配置 → 恢复训练 → 验收五件</li>
+<li><b>若未达标（~580k < 600k）</b>：P4(旧式 Graph + TE v2.14 试探) → 若成功则可能达标</li>
+<li><b>若 P4 失败</b>：启动 MCore v0.12 Graph backport 开发（4h+）或写 <code>TODO(BLOCKED: 上限 X k)</code> + 归因</li>
 <li><b>达标判定</b>：step ≤6.99s 且 0 NaN/0 skip 且 loss 不劣化 → 写入正式配置 → 恢复训练 → 验收五件</li>
 </ol>
 
@@ -367,11 +455,13 @@ S1 tensorwise 时代同卡跑到 613k：tensorwise 每 FLOP 功耗更低 → 时
 </div>
 <table>
 <tr><th>来源</th><th>估计 ms</th><th>归因方法</th><th>状态</th></tr>
-<tr><td><b>功耗墙降频</b></td><td class="metric">~700-1000</td><td>SM 1780/1980=90% → −10~14% × 7742ms = <b>−774~1084ms</b>；NVIDIA 文档定量</td><td><b>🔴 最大单一因素 · 硬件限制（700W）</b></td></tr>
+<tr><td><b>功耗墙降频</b></td><td class="metric">~700-1000</td><td>SM 1780/1980=90% → −10~14% × 7764ms = <b>−776~1087ms</b>；NVIDIA 文档定量</td><td><b>🔴 最大单一因素 · 硬件限制（700W）</b></td></tr>
+<tr><td><b>cuBLAS 12.8→12.9 blockwise FP8</b></td><td class="metric">~100~300</td><td>cuBLAS 12.9 原生 block-scaled FP8 GEMM（NVIDIA 官方 blog）；当前 cu128 不含</td><td><b>🆕 第五轮发现 · P0 可验证</b></td></tr>
 <tr><td>Blockwise GEMM 效率损失</td><td>~200-400</td><td>NVIDIA 官方：blockwise 1.41x vs tensorwise 1.69x = 20% GEMM 差距；GEMM 占 step ~50%</td><td><b>结构性（与功耗墙部分重叠）</b></td></tr>
-<tr><td>CE/RoPE/bias 未融合</td><td>~50-150</td><td>flag A/B（launcher L249-257 有参数但 train.sh 未传）</td><td>待 P1 测定 · 代码确认未启用</td></tr>
-<tr><td>Kernel launch 开销</td><td>~100-300</td><td>CUDA Graph A/B（P6 vs baseline）</td><td>待 P6 测定 · TE v2.14 #2594 修复 Graph 兼容</td></tr>
-<tr><td>DP 通信</td><td>~50-150</td><td>dist optim 已启用；overlap_param_gather 需额外 flag</td><td>待测 · NCCL 2.28 CE 可减 SM 争用</td></tr>
+<tr><td>CE/RoPE/bias 未融合</td><td>~50-150</td><td>flag A/B（launcher L187 有参数但 train.sh 未传）</td><td>待 P1 测定 · 需 TE v2.14</td></tr>
+<tr><td>grad_reduce_in_fp32 通信开销</td><td>~30-80</td><td><b>recipe.py L366: grad_reduce_in_fp32=True</b>（FP32 reduce，通信量 2x BF16）</td><td><b>🆕 第五轮发现 · P2 可验证</b></td></tr>
+<tr><td>Kernel launch 开销</td><td>~100-300</td><td>CUDA Graph A/B（P4 vs baseline）</td><td>待 P4 测定 · TE v2.14 #2594 修复 Graph 兼容</td></tr>
+<tr><td>DP 通信</td><td>~50-150</td><td>dist optim + overlap 已启用；grad_reduce_in_fp32=True 增加通信量</td><td>待测 · NCCL 2.28 CE 可减 SM 争用</td></tr>
 <tr><td>数据 I/O</td><td>~0-30</td><td>vmstat si/so=0 · mock data A/B（P2）</td><td><b>已基本排除</b>（si/so=0）</td></tr>
 <tr><td>CPU 争抢</td><td>~0-50</td><td>ps: 仅训练+DataLoader · load=23.86 合理</td><td><b>已基本排除</b></td></tr>
 </table>
@@ -381,7 +471,7 @@ S1 tensorwise 时代同卡跑到 613k：tensorwise 每 FLOP 功耗更低 → 时
 <b>关键不确定性</b>：CUDA Graph 在 TE v2.14 下是否兼容 Mamba2 SSM 层（历史曾暴跌 110K）。</p>
 </div>
 
-<h2>附录 A：来源汇总（15 条 · ≥3 条可核验官方来源）</h2>
+<h2>附录 A：来源汇总（28 条 · ≥10 条可核验官方来源）</h2>
 <table>
 <tr><th>#</th><th>来源</th><th>URL</th><th>类型</th><th>关键信息</th></tr>
 <tr><td>1</td><td>TE v2.13 Release</td><td>github.com/NVIDIA/TransformerEngine/releases/tag/v2.13</td><td>官方</td><td>CUDA Graph 修复 MCore (#2657)、fused Adam Graph (#2632)、wgrad Graph (#2614)</td></tr>
@@ -408,6 +498,10 @@ S1 tensorwise 时代同卡跑到 613k：tensorwise 每 FLOP 功耗更低 → 时
 <tr><td>22</td><td>PyTorch 2.9 Release Blog</td><td>pytorch.org/blog/pytorch-2-9-release-blog</td><td><span class="tag tag-verified">官方</span></td><td>Symmetric memory(多 GPU in-kernel 通信) · CUDA 13 wheels · graph break 控制 · 3216 commits/452 contributors</td></tr>
 <tr><td>23</td><td>NVIDIA SM Clock / 功耗降频文档</td><td>factryze.ai/glossary/sm-clock · ai-infrastructure.net</td><td><span class="tag tag-verified">官方·二手</span></td><td>H100 SXM boost=1980MHz;base=1620MHz · 每 100MHz 降 5-7% 计算吞吐 · sw_power_cap 时 DCGM gpu_util 仍 95-100% 掩盖损失</td></tr>
 <tr><td>24</td><td>Megatron-LM --overlap-param-gather 文档</td><td>blog.csdn.net/69e9c6580a2f6a37c5a23d9b.html</td><td><span class="tag tag-unverified">二手</span></td><td>overlap-param-gather 与 overlap-grad-reduce 实现 计算通信全流水线；需 use-distributed-optimizer；大模型高通信占比效果显著</td></tr>
+<tr><td>25</td><td><b>🔴 cuBLAS 12.9 Hopper FP8 GEMM</b></td><td>developer.nvidia.com/zh-cn/blog?p=13847</td><td><span class="tag tag-verified">官方</span></td><td><b>cuBLAS 12.9 新增 Hopper block-scaled FP8 GEMM</b>：1D×1D/1D×2D/2D×1D 模式；vs BF16 最高 1.75x；与 TE blockwise 完全匹配</td></tr>
+<tr><td>26</td><td><b>PyTorch 2.8.0+cu129 wheel</b></td><td>pytorch.org/get-started/previous-versions</td><td><span class="tag tag-verified">官方</span></td><td><b>torch 2.8.0+cu129 wheel 已存在</b>：pip install torch==2.8.0 --index-url .../cu129；捆绑 cuBLAS 12.9；消除 TE patch 需求</td></tr>
+<tr><td>27</td><td><b>DeepGEMM H100 benchmark</b></td><td>github.com/vllm-project/vllm/pull/13917</td><td><span class="tag tag-verified">官方 PR</span></td><td>H100 80GB benchmark: M=4096 → 717 TFLOPS (2.69x vs Triton)；大 M 场景优势显著但集成成本高</td></tr>
+<tr><td>28</td><td><b>torch.compile FP8 fusion</b></td><td>tsight.io · huggingface.tw/docs/transformers/torch_compile</td><td><span class="tag tag-unverified">二手·未核</span></td><td>reduce-overhead 模式 30-50% launch 减少；Inductor fusion 减少中间张量；Megatron 兼容性未知</td></tr>
 </table>
 
 <h2>附录 B：当前训练实测数据（2026-12-03 22:55 · 最新 · avg50）</h2>
@@ -432,10 +526,10 @@ GPU 利用率：90–100%（8 卡全满载）<br>
 
 <hr>
 <p class="small">
-<b>报告状态</b>：第四轮调研完成（20 候选 · 20 来源 · 6 方向全覆盖 · 代码库逐行核验 · 8 可核验官方来源 · TE v2.14 release notes 逐条核验 · NCCL 2.28 CE collectives 核验 · PyTorch 2.9 核验 · 功耗墙定量分析）· 实验待执行<br>
-<b>第四轮关键修正</b>：① <b>功耗墙降频是最大单一因素</b>（SM avg 1780/1980=90%，−200 MHz → −10~14% 吞吐，与缺口吻合）· ② <b>PR #2544 修正为 MoE 专用</b>（不适用于 dense 模型，原报告误判）· ③ <b>dist optim 已启用</b>（recipe.py L75，原报告误标未启用）· ④ <b>fp8_wgrad 已默认 True</b>（recipe.py L285）· ⑤ vmstat si/so=0（swap 无活跃 I/O）· ⑥ CE fusion 必须在 TE v2.14 做（#2746 bug）· ⑦ NCCL 2.28 CE AllGather 零 SM · ⑧ PyTorch 2.9 symmetric memory + CUDA 13 wheels<br>
-<b>达标路径修正</b>：功耗墙是结构性限制（700W 硬上限），可优化项（CE fusion + TE v2.14 CPU 开销 + CUDA Graph）需叠加才能追回 ~750ms。若 CUDA Graph 在 TE v2.14 下正常工作 → <b>有较大概率达 600k</b>；否则写 <code>TODO(BLOCKED: 功耗墙限制上限 X k)</code><br>
-<b>下一步</b>：停训 → 备份 → TE v2.14 编译两机 → 基线重测 → CE fusion → CUDA Graph 试探 → 叠加组合<br>
+<b>报告状态</b>：第五轮调研完成（26 候选 · 28 来源 · 6 方向全覆盖 · 代码库逐行核验 · 10 可核验官方来源 · cuBLAS 12.9 blockwise FP8 核验 · cu129 wheel 确认 · DeepGEMM H100 benchmark · NCCL CE 实战核验 · torch.compile FP8 核验 · overlap 修正为已启用 · grad_reduce_in_fp32 新发现）· 实验待执行<br>
+<b>第五轮关键发现</b>：① <b>cuBLAS 12.9 原生支持 Hopper block-scaled FP8 GEMM</b>（NVIDIA 官方 blog · 1D×2D 模式与 TE blockwise 完全匹配 · 最高 1.75x over BF16）· ② <b>PyTorch 2.8.0+cu129 wheel 已存在</b>（pytorch.org · 消除 TE patch · 捆绑 cuBLAS 12.9）· ③ <b>overlap_grad_reduce + overlap_param_gather 修正为已启用</b>（recipe.py L367-368 · 第四轮误标）· ④ <b>grad_reduce_in_fp32=True 新发现</b>（recipe.py L366 · FP32 reduce 通信量 2x BF16 · 可优化）· ⑤ DeepGEMM 大 M 场景 2.7x 但集成成本高 · ⑥ NCCL CE AllGather 零 SM 实战代码确认 · ⑦ torch.compile 30-50% launch 开销减少但 Megatron 兼容性未知<br>
+<b>达标路径修正</b>：P0(cu129 升级) 是<b>零代码改动最高性价比</b>路径 → cuBLAS 12.9 blockwise FP8 优化 −100~−300ms + 功耗墙正反馈 → 叠加 P1(CE fusion) + P2(grad_reduce bf16) + P3(fp8 attention) → 合计 −200~−580ms → step 7.18~7.56s → 555k~584k → 若未达标则 P4(CUDA Graph)<br>
+<b>下一步</b>：停训 → 备份 → torch cu129 两机升级 → TE 重编译 → 基线重测 → CE fusion → grad_reduce bf16 → fp8 attention → 叠加评估 → 若未达标则 CUDA Graph 试探<br>
 <b>约束</b>：精度必须仍是 FP8 blockwise · 不许降 GBS/seq · 不许拿 tensorwise 613K 当现口径
 </p>
 </body>

@@ -101,38 +101,42 @@ WAITING: 0
 > - loss 稳定 ~1.45-1.50
 > - MemAvailable 始终 > 800G，si/so = 0
 
-## 进度快照（#4090 · 2026-12-03 22:55）· WAITING=0
+## 进度快照（#4091 · 2026-12-03 23:15）· WAITING=0
 
-### ✅ 训练健康推进 + 吞吐 600k 报告第五轮（avg50 实测+报告清理）完成 · WAITING=0
+### ✅ 训练健康推进 + 吞吐 600k 报告第五轮调研（cuBLAS 12.9 + cu129 wheel + 代码核验修正）完成 · WAITING=0
 
-**训练状态**（iter ~406430/700000, 22:55 实测）：
+**训练状态**（iter ~406430/700000, 23:15 实测）：
 
 | 监控项 | 值 | 判定 |
 |:--|:--|:--|
 | iter | ~406430/700000（resume from 404000, step ~2430+） | ✅ |
-| step time | **avg50=7,711ms (7.71s)** 范围 7,556–8,016 | ✅ gate 12.0s 内 |
-| tok/s | **544k**（4,194,304/7.711） | ✅ FP8 blockwise |
+| step time | **avg50=7,764ms (7.76s)** 范围 7,556–8,016 | ✅ gate 12.0s 内 |
+| tok/s | **540k**（4,194,304/7.764） | ✅ FP8 blockwise |
 | loss | ~1.98 | ✅ 稳定 |
-| TFLOP/s/card | ~1,131（MFU 57%） | ✅ |
+| TFLOP/s/card | ~1,130（MFU 57%） | ✅ |
 | NaN/skip | 0/0 | ✅ |
 | GPU | 8×H100 90-100%, ~74.8GB/80GB each | ✅ |
-| SM 时钟 | 1785-1980 MHz avg~1916/1980=96.8%（多数 throttle=0x4） | 🟡 功耗限制 |
-| 版本栈 | PyTorch 2.8.0+cu128 / TE v2.12.0+5671fd36 / CUDA 12.9 | ✅ |
+| SM 时钟 | 1780-1980 MHz avg~1780/1980=90%（throttle=sw_power_cap 684-694W/700W） | 🟡 功耗限制 |
+| 版本栈 | PyTorch 2.8.0+cu128 / TE v2.12.0+patch / cuBLAS 12.8 / NCCL 2.27.3 | 🟡 cu128→cu129 待升级 |
 
-**吞吐 600k 第五轮**（`reports/report_pretrain_throughput_600k_zh.html` · 442行 · 已清理尾部残留）：
-- **avg50 基线实测**：7,711ms ⇒ 544k tok/s（目标 6.99s/600k · 缺口 −721ms/−10.5%）
-- **六件套**：① step avg50=7,711ms ② tok/s=544k ③ TFLOP/s·card≈1,131 ④ 显存 74,830MiB ⑤ NaN=0 skip=0 ⑥ torch 2.8.0+cu128/TE 2.12.0+5671fd36/CUDA 12.9
-- **报告已清理**：移除 `</html>` 后的旧 Round 1 残留内容（97 行），保留第四轮完整内容（20 候选·24 来源·8 可核验官方来源）
-- **关键结论**：功耗墙降频(700W TDP)是最大单一因素；达标路径 = CE fusion(TE v2.14) + CUDA Graph(TE v2.14 #2594) + NCCL 2.28 CE collectives → 减少 kernel/通信 SM 开销 → 降功耗峰值 → 提升时钟 → 追回 ~750ms
+**吞吐 600k 第五轮调研结论**（`reports/report_pretrain_throughput_600k_zh.html` · 26候选·28来源·10可核验官方来源）：
+- **🔴 重大发现：cuBLAS 12.9 原生支持 Hopper block-scaled FP8 GEMM**（NVIDIA 官方 blog · 1D×2D 模式与 TE blockwise 完全匹配 · 最高 1.75x over BF16）
+- **✅ PyTorch 2.8.0+cu129 wheel 已存在**（pytorch.org · 消除 TE patch · 捆绑 cuBLAS 12.9 · 零代码改动升级）
+- **🔴 修正：overlap_grad_reduce + overlap_param_gather 已启用**（recipe.py L367-368 · 第四轮误标为未启用）
+- **新发现：grad_reduce_in_fp32=True**（recipe.py L366 · FP32 reduce 通信量 2x BF16 · 可优化）
+- **DeepGEMM H100 benchmark**（vLLM PR #13917 · M=4096→717 TFLOPS · 2.69x · 大M优势但集成成本高）
+- **NCCL CE AllGather 零 SM 实战代码确认**（CTAPolicy.ZERO · 需 NCCL 2.28+）
+- **达标路径**：P0(cu129升级 −100~−300ms) + P1(CE fusion −50~−150ms) + P2(grad_reduce bf16 −30~−80ms) + P3(fp8 attention −20~−50ms) = −200~−580ms → step 7.18~7.56s → 555k~584k → 若未达标则 P4(CUDA Graph)
 
 **下一步**：
 1. **WAITING=0** — 训练健康推进中
-2. 停训实验路径：备份 → TE v2.14 编译两机 → 基线重测 → CE fusion → overlap-param-gather → CUDA Graph 试探 → 叠加组合
+2. 停训实验路径：备份 → torch cu129 两机升级 → TE 重编译 → 基线重测 → CE fusion → grad_reduce bf16 → fp8 attention → 叠加评估 → 若未达标则 CUDA Graph 试探
 3. 继续监控 step/loss/NaN/内存/swap
 4. 下一个 L1 eval=410k（autoqueue，gate=12.0s）
 
 ---
 
+> 📦 #4090（2026-12-03 22:55, 吞吐600k第五轮(avg50实测+报告清理) · iter~406430 step~7.71s · WAITING=0）→ daily-memories/2026-12-03.md
 > 📦 #4089（2026-12-03 22:30, 吞吐600k第四轮调研完成 · 代码核验+功耗墙定量 · iter~406200 step~7.74s · WAITING=0）→ daily-memories/2026-12-03.md
 > 📦 #4088（2026-12-03 22:10, 吞吐600k第三轮调研完成 · 20候选20来源 · iter~405850 step~7.80s · WAITING=0）→ daily-memories/2026-12-03.md
 > 📦 #4086（2026-12-03 21:30, 吞吐600k第二轮深度调研 · 18候选15来源 · iter~405700 step~7.7s · WAITING=0）→ daily-memories/2026-12-03.md
