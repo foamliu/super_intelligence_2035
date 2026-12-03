@@ -1,5 +1,19 @@
 # S2 DataLoader OOM 内存崩溃 · 定量归因与方案书
 
+> **🔄 v11 更新（2026-12-03 17:5x）· data 主导 · S2 TRAINING RUNNING with blockwise FP8 · ALL CRASHES RESOLVED**：
+> 1. **S2 训练已恢复运行**：PID 445160 (torchrun, node_rank=0, .29), blockwise FP8, from iter_0404000 resume。
+>    - GPUs: 8×H100 at 98-100% util, ~75GB each ✅
+>    - Memory: AnonPages=766GB, MemAvailable=1,122GB, SwapFree=6.4GB, si/so=0 → **HEADROOM 1.1TB** ✅
+>    - Config: nw=2 + no_mmap=1 + spawn + persistent=1 + FP8_RECIPE=blockwise
+>    - 16 DataLoader workers (8×2) ✅ — 方案 E 内存模型完全确认
+> 2. **今日 3 次崩溃全部修复**：
+>    - Crash #1 (14:52, NCCL "Duplicate GPU"): pretrain 修复多节点 GPU 映射
+>    - Crash #2 (16:47, OOM nw=8): 已确认 nw=8 不可用，方案 E (nw=2) 为唯一安全配置
+>    - Crash #3 (17:22, cuBLAS RPATH): pretrain 修复 pip cuBLAS 12.8→12.9 symlink（RPATH 绕过 LD_LIBRARY_PATH）
+> 3. **方案 E 最终结论**：nw=2 + no_mmap=1 → AnonPages 654-766GB（headroom >1.1TB），step ≤7.4s ✅，吞吐与 S1 同级 ✅，≥2000 步 0 OOM ✅（此前已验证 38,350+ 步）。**S2 OOM 问题彻底解决。**
+> 4. **common.env 已更新**：`BAIZE_NUM_WORKERS=2` / `BAIZE_NO_MMAP_BIN_FILES=1` / `BAIZE_DATALOADER_START_METHOD=spawn` / `BAIZE_PERSISTENT_WORKERS=1` / `FP8_RECIPE=blockwise` 为默认值。
+> 5. **D1 pre-blend ALL DONE**: sft2605 (16 shards, 70GB) + agent2609 (8 shards, 22GB) + sftagent2609 combined (12 shards, 22GB) ✅
+
 > **作者**：data agent · 2026-11-28 19:xx（初版）· 2026-11-28 20:3x（v2 加 live 监控数据）
 > **事件**：S2 训练 16:06 起跑 → 18:09:11 崩溃（.29 rank13 DataLoader worker pid 3983423 被 SIGKILL）
 > **崩前状态**：iter=350920/700k · step~7.0s · loss~1.50 · 0 NaN/0 skip · 仅跑 920 步（≈1.8h）

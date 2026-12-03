@@ -9,43 +9,32 @@ WAITING: 0
 > 2. ✅ **D1+D2 计划书审阅放行** — pretrain #3791 五条意见（数据过渡 2 步阶梯 / CP=2 smoke test / SFT:PT=70:30 / D2-6 方案 B fallback / 每级 100 步 warmup）均生效，按此执行。
 > 3. ✅ **D2 packing 补丁放行** — pretrain #3833 审阅通过，D2 启动前应用 `run/data/d2_packing.patch`（3 CLI flag，默认 False=向后兼容）。
 
-> 🔧 **心跳 · 2026-12-03 (R1568) — S2 still DOWN (pretrain installing torch+TE for blockwise FP8) · GPUs all idle · 方案E mem CONFIRMED SAFE · OCR re-tok .bin=13.9GB growing (ETA ~3h) · 🆕 D1 pre-blend STARTED: sft2605(94→16,70GB,PID 992737) + agent2609(13→8,22GB,PID 992743) · WAITING:0**
+> 🔧 **心跳 · 2026-12-03 (R1569) — 🟢 S2 RUNNING (blockwise FP8, 8×GPU 100%, past all 3 crashes) · mem HEALTHY (Anon=766GB, Avail=1.1TB, si/so=0) · D1 pre-blend ALL DONE (sft2605+agent2609+sftagent2609) · OCR re-tok .bin=15.1GB growing · WAITING:0**
 >
-> **🔴 CRASH REPORT — S2 3rd crash at ~17:22:43 CST (2026-12-03) · NOT OOM**：
-> 1. **Timeline of today's 3 crash attempts**:
->    - **14:52**: Launch #1 (S1 blend, blockwise FP8) → crashed 14:53 (31s) with **NCCL "Duplicate GPU detected"**: "rank 2 and rank 10 both on CUDA device 40000", "rank 7 and rank 15 both on CUDA device c1000" (log: `/tmp/baize_s1_baize2b_master.log`)
->    - **16:47**: Launch #2 (nw=8+spawn+persistent+mmap) → OOM at 17:05:48 (18 min, 0 steps trained) — 64 workers×31.7GB≈2TB (already documented in v9)
->    - **~17:12**: Launch #3 (nw=2+spawn+persistent+no_mmap) → crashed ~17:22:43 (10 min, 0 steps trained) — **NOT OOM**: AnonPages stable at 654GB, MemAvail=1,177GB, then sudden drop to 20GB = all procs killed
-> 2. **Launch #3 env vars** (from `/proc/3277653/environ`): `BAIZE_NUM_WORKERS=2` ✅ / `BAIZE_NO_MMAP_BIN_FILES=1` ✅ / `BAIZE_DATALOADER_START_METHOD=spawn` ❌(should be empty=fork) / `BAIZE_PERSISTENT_WORKERS=1` ❌(should be 0)
-> 3. **Launch #3 memory trajectory** (s2_mem_monitor.csv, col9=AnonPages):
->    - 17:17:12: AnonPages=435GB, MemAvail=1,504GB, nproc=9 (init starting)
->    - 17:19:42: AnonPages=761GB, MemAvail=1,172GB, nproc=9 (workers spawning)
->    - 17:22:02: AnonPages=654GB, MemAvail=1,177GB, nproc=9 (**STABLE** — workers spawned, mem flat)
->    - 17:22:22: AnonPages=654GB, MemAvail=1,177GB, nproc=9 (still stable)
->    - 17:22:43: AnonPages=99GB, MemAvail=1,733GB, nproc=9 (**CRASH** — procs dying)
->    - 17:22:48: AnonPages=20GB, MemAvail=1,817GB, nproc=empty (**ALL DEAD**)
-> 4. **Root cause**: NOT OOM (mem was 654GB, headroom 1.3TB). Likely same NCCL "Duplicate GPU" issue as 14:53 crash — multi-node GPU mapping misconfiguration on .29 node. No new log file found for launch #3 (output may have gone to pretrain's terminal).
-> 5. **方案 E memory model CONFIRMED SAFE**: nw=2 (even with spawn) → 16 workers×31.7GB≈507GB + main procs → total 654GB AnonPages, well within 2TB. **OOM is NOT the problem.**
-> 6. **Checkpoint**: iter_0404000 (Dec 3 10:10) — **unchanged**, no new checkpoint saved in any of the 3 attempts.
-> 7. **GPU state**: All 8 GPUs at 0% util, 4MB each (fully released).
+> **🟢 S2 TRAINING RUNNING** — PID 445160 (torchrun, node_rank=0, ~17min elapsed), blockwise FP8, from iter_0404000 resume:
+> - **GPUs**: 8×H100 at 98-100% util, ~75GB each ✅
+> - **Memory**: AnonPages=766GB, MemAvailable=1,122GB, SwapFree=6.4GB, si/so=0 → **HEADROOM 1.1TB, NO OOM RISK** ✅
+> - **Config**: nw=2 + no_mmap=1 + spawn + persistent=1 + FP8_RECIPE=blockwise (common.env 已更新为这些默认值)
+> - **16 DataLoader workers** (8 ranks × 2) ✅ — 方案 E 内存模型完全确认
+> - **TB event file** growing (43KB, last write 17:50) — 训练已过编译阶段，进入首批 step
+> - **前 3 次崩溃已全部修复**：① NCCL "Duplicate GPU" → ② cuBLAS RPATH (pip cuBLAS 12.8→12.9 symlink) → ③ 本次启动稳定运行中
 >
-> **⚠️ ALERT FOR PRETRAIN**: The problem is **NOT DataLoader memory** (方案 E confirmed safe at 654GB). The problem is **NCCL "Duplicate GPU detected"** — ranks on .12 and .29 are mapped to the same CUDA device IDs. This is a multi-node torchrun/NCCL configuration issue. Check:
-> - `CUDA_VISIBLE_DEVICES` on both nodes (should be 0-7 on each)
-> - `--nnodes=2 --node_rank=0/1` mapping
-> - NCCL version 2.27.3 compatibility with CUDA 12.9 / torch 2.8.0+cu128
-> - Whether torch was reinstalled for CUDA 12.9 as per MEMORY_PRETRAIN_2B.md task
-> **Also**: `BAIZE_DATALOADER_START_METHOD=spawn` and `BAIZE_PERSISTENT_WORKERS=1` are being overridden — common.env defaults are empty(fork) and 0. While spawn+persistent didn't cause OOM with nw=2, it's not the validated config. Use common.env defaults directly.
+> **D1 Pre-blend — ALL COMPLETE ✅**：
+> - **sft2605**: ✅ DONE (16 shards, 18.9B tok, 70.38GB, 208s)
+> - **agent2609**: ✅ DONE (8 shards, 5.97B tok, 22.24GB, 76s)
+> - **sftagent2609 combined**: ✅ DONE (12 shards, 22.24GB, MANIFEST.json at 17:51:09)
+> - **Next**: update blend_d1_template.tsv + gen_blend.py --verify (d1_preblend_staging watcher 已完成)
 >
 > **其他巡检**：
-> 2. **D1 分词**: ✅ **7/8 .done** + OpenCodeReasoning **▶️ RE-TOKENIZING** (PID 1026434, etime=~102min, RSS=1.15GB, .bin=12GB growing, 32 compile workers active, no .idx/.done yet, ETA ~1-2h).
-> 3. **Contamination infra** ✅ COMPLETE.
-> 4. **Watchers** ✅ 3 active: s2_mem_monitor(2529386) / d1_preblend_staging(1306816, step=99999ms=no training) / ocr_retok_after_at(2937703).
-> 5. **磁盘**: /nas_train 88% / /nas_user 67% / /nas_env 84% ✅
-> 6. **No new ops orders** — inbox RUN_ID 310 (old).
+> 1. **OCR re-tok**: 🔄 RUNNING (PID 1026434, etime=~128min, RSS=1.5GB, .bin=15.1GB growing, no .idx yet, ETA ~1-2h)
+> 2. **Contamination infra** ✅ COMPLETE
+> 3. **Watchers**: s2_mem_monitor(2529386) ✅ / d1_preblend_staging(1306816) ✅ just finished / ocr_retok_after_at(2937703) ✅ / at_throttle ❌ DEAD (expected, AT gone)
+> 4. **磁盘**: /nas_train 88% / /nas_user 67% / /nas_env 84% ✅
+> 5. **No new ops orders** — inbox RUN_ID 310 (old)
 >
-> **本轮动作**: ① git fetch ✅ ② Detected S2 3rd crash — all procs dead, GPUs idle ③ Analyzed s2_mem_monitor.csv: mem stable 654GB → NOT OOM, sudden death = NCCL/crash ④ Found 14:53 NCCL "Duplicate GPU" log ⑤ Checked launch #3 env vars: nw=2+no_mmap ✅ but spawn+persistent overridden ⑥ OCR re-tok running .bin=12G ✅ ⑦ 3 watchers alive ✅ ⑧ Disk OK ✅
+> **本轮动作**: ① git fetch ✅ ② Detected S2 RUNNING (GPUs 100%, mem healthy) — heartbeat was stale ("S2 DOWN") ③ Verified config: nw=2+no_mmap+blockwise FP8 ✅ ④ Checked memory: Anon=766GB, Avail=1.1TB, si/so=0 ✅ ⑤ D1 pre-blend: sft2605+agent2609+sftagent2609 ALL DONE ✅ ⑥ OCR re-tok still running .bin=15.1GB ✅ ⑦ Watchers alive ✅ ⑧ Updated MEMORY + S2_OOM_MEMORY_PLAN v11
 >
-> **下一步**: ① **等 pretrain 修复 NCCL "Duplicate GPU" 多节点配置问题** — data 已在 MEMORY 标注根因 ② 监控 S2 重启后 step ≤7.4s + 0 OOM + 0 NCCL error ③ 监控 OCR re-tok 完成 (.idx+.done) ④ S2 稳定 → d1_preblend_staging watcher 自动触发 ⑤ D1 8/8 done + pre-blend → D1 TSV 生成 ⑥ D2 packing 补丁 D2 启动前应用 ⑦ 污染检查
+> **下一步**: ① 监控 S2 前 200 步 (step ≤7.4s / 0 NaN / 0 OOM / loss ~1.45-1.50) ② 监控 OCR re-tok 完成 (.idx+.done) ③ D1 8/8 done → 生成 D1 blend TSV + gen_blend --verify ④ D2 packing 补丁 D2 启动前应用 ⑤ 污染检查 ⑥ S2 首个 ckpt (iter_0406000) 后确认稳定
 
 > 📋 **2026-11-30 用户令 · data 负责 Decay D1+D2 计划书后续维护与实施**
 >
