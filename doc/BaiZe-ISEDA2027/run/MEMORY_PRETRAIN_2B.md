@@ -1,28 +1,28 @@
 WAITING: 0
 
-## 进度快照（#4036 · 2026-12-03 11:01）
+## 进度快照（#4037 · 2026-12-03 11:09）
 
-**S2 训练 RECOVERY 进行中**：从 iter_0404000 resume 后 5 步完成（404010-404050），loss 稳定 ~1.48，0NaN/0skip ✅，step time 逐步下降中（16008→9868→8370→8033→7993ms），仍 >7.4s gate ⚠️ 但趋势向下（pre-crash avg10 已 ~7500ms borderline）。LR 从近零重新 warmup（框架 resume 行为，将在 iter 406000 达到 1e-3）。
-- **崩溃恢复验收**：① iter 续上=404050 ✅ | ② step ≤7.4s=⚠️ 7993ms (still warming, pre-crash was ~7500ms borderline) | ③ loss 正常=1.477 ✅ | ④ 0 NaN ✅ | ⑤ 0 skip ✅
-- **5 步详情**：404010(16.0s/loss1.488/LR5e-6)→404020(9.9s/1.480/LR1e-5)→404030(8.4s/1.495/LR1.5e-5)→404040(8.0s/1.488/LR2e-5)→404050(8.0s/1.477/LR2.5e-5)
-- GPU .29: 8/8 98-100% ~73GB ✅ | GPU .12: 8/8 82-100% ~74GB ✅ | loss-scale=1.0 | grad_norm 0.06-0.10
-- **autoqueue ALIVE** ✅ (PID 1952828, etime ~4.4d, idle loop — #4035 误记 DEAD 已更正) | no llama-server | harness ablation on .29
+**S2 训练 RECOVERY converging ✅**：从 iter_0404000 resume 后 11 步完成（404010-404110），step time 从 warmup 16s 逐步收敛至 **7340ms（last, BELOW 7.4s gate ✅）**，avg10=8008ms（仍被首步 16s warmup 拉高，avg5=7475ms avg3=7435ms avg2=7382ms — 趋势明确向下）。loss 稳定 ~1.48，0NaN/0skip ✅。LR re-warming（5e-6→5.5e-5，将在 iter 406000 达到 1e-3）。
+- **崩溃恢复验收**：① iter 续上=404110 ✅ | ② step ≤7.4s=✅ 7340ms (last step below gate; avg10 still inflated by 16s warmup spike) | ③ loss 正常=1.469-1.495 ✅ | ④ 0 NaN ✅ | ⑤ 0 skip ✅
+- **11 步详情**：404010(16.0s/LR5e-6)→404020(9.9s/1e-5)→404030(8.4s/1.5e-5)→404040(8.0s/2e-5)→404050(8.0s/2.5e-5)→404060(8.3s/3e-5)→404070(7.6s/3.5e-5)→404080(7.5s/4e-5)→404090(7.5s/4.5e-5)→404100(7.4s/5e-5)→404110(7.3s/5.5e-5)
+- GPU .29: 8/8 100% ~74GB ✅ | loss-scale=1.0 | grad_norm 0.058-0.098 stable | vmstat si/so=0 ✅ | load=24 | mem avail=1221G
+- **autoqueue ALIVE** ✅ (PID 1952828, etime ~4.5d) | no llama-server | no eval running
 - **LR re-warmup 观察**：resume 后 LR 从 ~0 重新 warmup（5e-6→1e-5→...→1e-3 @ iter 406000），系框架在 resume 时重置 LR scheduler 的已知行为，非异常；对已训练 404k 步的模型无害
-- pretrain_launcher .29 PID 2023336 (train.sh) alive ~12min | .29 swap 7/7G (full but stable) | .12 swap 1/7G
+- pretrain_launcher .29 PID 2023336 (train.sh) alive ~20min | .29 swap 8G (full but si/so=0 stable)
 
-**L1 评测**：**400k DONE ✅ harness_avg=60.50%** | 390k=60.62% | eval_next=410k (autoqueue alive, will auto-pick when ckpt saves ~ETA 23:00 Dec 3)
+**L1 评测**：**400k DONE ✅ harness_avg=60.50%** | 390k=60.62% | eval_next=410k (autoqueue alive, will auto-pick when ckpt saves ~ETA 23:10 Dec 3)
 
 **待决策（✅ 全部放行 · 2026-12-02 用户令）**：D1 LR 1e-3→1e-5(100x) / D2 1e-5 恒定 / D2-6 YaRN 5e-6(200步) — 已放行 | D1+D2 计划书 #3791 五条意见 — 已放行 | D2 packing 补丁 #3833 审阅通过 — 已放行
 
 **Research 日报**：2026-12-03 daily — Generative Curation paper. Not actionable — D1/D2 follows S2 completion (~700k).
 
-**当前动作**：训练恢复监控 — 5 步完成，step ~8.0s 仍 >7.4s gate ⚠️ 但下降中（warmup overhead），loss 稳定 0NaN/0skip；autoqueue alive 等待 410k ckpt
+**当前动作**：训练恢复监控 — 11 步完成，step time 收敛至 7340ms（last below gate ✅），loss 稳定 0NaN/0skip；autoqueue alive 等待 410k ckpt
 
-**下一步**：① 继续监控 step time — 预期进一步下降至 ~7.5s（pre-crash baseline）；若长期 >8.0s → ⚠️ 待运维处理；② 406k ckpt save ETA ~11:15；③ 410k eval auto-pick by autoqueue；④ watch loss for spike (S2 blend + LR re-warmup)；⑤ commit + push. D1/D2 follows S2 completion (~700k).
+**下一步**：① 继续监控 step time — 预期稳定在 ~7.3-7.4s（pre-crash baseline）；若持续 >7.6s → ⚠️ 待运维处理；② 406k ckpt save ETA ~14:58（1890 步 × ~7.4s）；③ 410k eval auto-pick by autoqueue ~23:10；④ watch loss for spike (S2 blend + LR re-warmup approaching 1e-3 @ 406k)；⑤ commit + push. D1/D2 follows S2 completion (~700k).
 
 ---
 
-> 📦 #4035（2026-12-03 10:52, S2 CRASH→RECOVERY·FP8 tensorwise overflow@404205→Inf grad norm→pretrain_launcher died on .29→.12 hung→killed .12 remnant→restart#1 FAILED(tokenizer_eod symlink missing)→FIXED symlink→restart#2@10:48:57 from iter_0404000→first iter 404010 loss=1.488 0NaN/0skip step=16s(warmup)·autoqueue 误记DEAD实为ALIVE·MEMORY 26.8KB）→ daily-memories/2026-12-03.md
+> 📦 #4035–#4036（2026-12-03 10:33-11:01, S2 CRASH→RECOVERY·FP8 tensorwise overflow@404205→Inf grad norm→pretrain_launcher died on .29→.12 hung→killed .12 remnant→restart#1 FAILED(tokenizer_eod symlink missing)→FIXED symlink→restart#2@10:48:57 from iter_0404000→5 iters 404010-404050 step 16s→8.0s warming down·loss~1.48·0NaN/0skip·autoqueue 误记DEAD实为ALIVE·MEMORY 26.8KB）→ daily-memories/2026-12-03.md
 
 > 📦 #4033（2026-12-03 10:15, read-only monitoring·S2 iter=404040·step avg10≈7500ms ABOVE 7400ms HARD GATE ⚠️ but IMPROVING -125ms (was 7625ms ⚠️ in #4032; 4/10≥7500ms; 0/10≥8000ms ↓ from 2/10; max=7735.4, min=7332.3, last=7376.8; 0NaN/0skip 54040+ clean; loss~1.489 stable; GPU 98-100%; 404k ckpt SAVED; 400k eval DONE 60.50%; MEMORY 28.0KB)）→ daily-memories/2026-12-03.md
 
