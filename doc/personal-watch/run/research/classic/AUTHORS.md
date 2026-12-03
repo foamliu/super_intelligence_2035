@@ -6,7 +6,8 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
-> **当前计数（2026-12-04 03:0x · r336）**：作者 **565** 人（编号最大 **565**）· X 已核验 **208**（本轮 **+0**：Xinlei Chen / Jure Zbontar / Ishan Misra 均未读到强绑定本人的可核验 handle ⇒ 不猜、只建档）· 本轮来源 = B 轨 #600–#602（CPC / SimSiam / Barlow Twins）；均无明文邮箱，状态待跟踪
+> **当前计数（2026-12-04 06:0x · r337）**：作者 **568** 人（编号最大 **568**）· X 已核验 **210**（本轮 **+2**，均双源：`@SebastienBubeck`〔`og:description`=`I work on AI at OpenAI. Former VP AI and Distinguished Scientist at Microsoft.`〕+ `@sohamde_`〔`og:description`=`Research @OpenAI. Science of deep learning. Prev: Research Scientist at DeepMind. PhD at the University of Maryland.`，页内 JSON 逐字一致〕；Marco Tulio Ribeiro 的 `@marcotcr` 仅名称 + Seattle 匹配、未读到 MSR bio ⇒ **待核、不计入**）· 本轮来源 = B 轨 #603–#605（Sparks of AGI / Hyena / Griffin）；均无明文邮箱，状态待跟踪
+> **当前计数（前一 · 2026-12-04 03:0x · r336）**：作者 **565** 人（编号最大 **565**）· X 已核验 **208**（本轮 **+0**：Xinlei Chen / Jure Zbontar / Ishan Misra 均未读到强绑定本人的可核验 handle ⇒ 不猜、只建档）· 本轮来源 = B 轨 #600–#602（CPC / SimSiam / Barlow Twins）；均无明文邮箱，状态待跟踪
 > **当前计数（前一 · 2026-12-04 00:0x · r335）**：作者 **562** 人（编号最大 **562**）· X 已核验 **208**（本轮 **+0**：Daoyuan Chen / Yaliang Li / Xinyin Ma 均未读到强绑定本人 X 外链 ⇒ 记「未找到 X」，不猜）· 已发信 **250**（台账 #1–#250；本轮 **+1**：#250 Deepak Narayan Gadde 英文〔Cocotb `2407.10312`，B 轨 #596，一作〕，`SENT OK 00:05:23`；今日 **1/12**）· 实质回信 **9 封 / 8 位作者**（送达口径 9/232 ≈3.88%；IMAP 只读 INBOX **84**，`SINCE 03-Dec-2026` = 6 均已知〔退信 / 垃圾 / 社媒推广〕⇒ **0 新实质回信、0 新退信**；退信 17；累计 实质9+自动1+退信17+无应答32+未到期191=250 ✔）· 本轮新增 3 人（Daoyuan Chen / Yaliang Li / Xinyin Ma）
 > **当前计数（2026-12-03 21:0x · r333）**：作者 **559** 人（编号最大 **559**）· X 已核验 **208**（本轮 **+1 计入**：`@gatecat` 双源〔GitHub `daveshah1` name + `x.com/gatecat` `og:title`〕，bio 信息少故仅记待进一步核验；Eddie Hung 两个同名账号无法确证本人 ⇒ 不计入）· 本轮新增 #557 Eddie Hung（A 级 `eddieh@ece.ubc.ca`）· #558 David Shah / gatecat · #559 Deepak Narayan Gadde（A 级 `deepak.gadde@infineon.com`）；此前顶部计数停在 553/206（r331）为历史遗留，以条目实数为准（r332 的 #554–#556 已入表）。
 > **当前计数（前一 · 2026-12-03 15:0x · r331）**：作者 **553** 人（编号最大 **553**）· X 已核验 **206**（本轮 **+1**，双源：`@liuziwei7` 本人主页 <https://liuziwei7.github.io/> 外链 + 代理抓 `x.com/liuziwei7` `200`，`og:title`=`Ziwei Liu (@liuziwei7) on X`；Kai Chen / Limin Wang 未找到本人 X ⇒ 不记、不猜）· 已发信 **249**（台账 #1–#249；本窗 **+0**：今日 **12/12** 已达硬上限 ⇒ 只备 2 份草稿〔`drafts/2307.06281.md` Kai Chen · `drafts/2311.17005.md` Limin Wang〕，不下发）· 实质回信 **9 封 / 8 位作者**（送达口径 9/232 ≈3.88%；IMAP 只读核 INBOX **85**，`SINCE 03-Dec-2026` = **5**，均 [81]–[85] 已知〔3 封退信 + 1 封垃圾 + #247 退信〕⇒ **0 新实质回信、0 新退信**；退信 **17**；累计 实质9+自动1+退信17+无应答32+未到期190=249 ✔）· 本轮新增 3 人（Kai Chen / Ziwei Liu / Limin Wang）
@@ -7853,3 +7854,42 @@
 | X 账号 | **未找到 X**（未发现可核验账号；不猜 handle） |
 | 状态 | **待跟踪**（无明文邮箱） |
 | 备注 | 语言=英文（判据=姓名族属 + 美国机构）。自监督/多模态表示对 **vision**（编码器预训练）相关。 |
+
+### 566. Sébastien Bubeck
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Sébastien Bubeck（法语姓名族属） |
+| 机构 | **OpenAI**（现职，X bio 自述）；论文期间 **Microsoft Research**（Sparks of AGI 作者块） |
+| 代表论文 | Sparks of Artificial General Intelligence: Early experiments with GPT-4（arXiv `2303.12712`，B 轨 **#603**，一作，2023 预印本）；Phi 小模型系列（"Textbooks Are All You Need"） |
+| 邮箱 | **未找到明文邮箱**（Sparks PDF 首页未给个人邮箱；不臆造） |
+| 主页 | **未验证**（不臆造） |
+| X 账号 | ✅ **`@SebastienBubeck`**（双源：`x.com/SebastienBubeck` `200`/168,414 B，`<title>` = `Sebastien Bubeck (@SebastienBubeck) / X` + `og:description` = `I work on AI at OpenAI. Former VP AI and Distinguished Scientist at Microsoft.`） |
+| 状态 | **待跟踪 / X 已核验**（无 A 级明文邮箱） |
+| 备注 | 语言=**法语**（判据=姓名族属；写信应「母语称谓问候一句 + 英文正文 ≤200 词」）。能力边界与规模涌现对 **posttrain**（后训练能力评测参照）/ **harness**（困难任务形态）/ **vision**（多模态）有决策价值（同 #603）。 |
+
+### 567. Soham De
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Soham De（印度/孟加拉姓名族属） |
+| 机构 | 现 **OpenAI**（X bio）；论文期间 **Google DeepMind**（Griffin 作者块） |
+| 代表论文 | Griffin: Mixing Gated Linear Recurrences with Local Attention for Efficient Language Models（arXiv `2402.19427`，B 轨 **#605**，一作，2024 预印本） |
+| 邮箱 | **未找到明文邮箱**（Griffin PDF 首页未给个人邮箱；不臆造） |
+| 主页 | **未验证**（不臆造） |
+| X 账号 | ✅ **`@sohamde_`**（双源：`x.com/sohamde_` `200`/180,410 B，`og:description` = `Research @OpenAI. Science of deep learning. Prev: Research Scientist at DeepMind. PhD at the University of Maryland.` + 页内 JSON `profile_bio` 逐字一致） |
+| 状态 | **待跟踪 / X 已核验**（无 A 级明文邮箱） |
+| 备注 | 语言=**英文**（判据=姓名族属非中/日/韩 + 英美机构）。门控线性递归 + 局部注意力混合架构、token 效率对 **pretrain**（长上下文架构臂）/ **zhulong**（长会话外推）/ **data**（token 效率）有决策价值（同 #605）。 |
+
+### 568. Marco Tulio Ribeiro
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Marco Tulio Ribeiro（葡萄牙/巴西姓名族属） |
+| 机构 | **Microsoft Research**（Seattle；X 页地点 Seattle, WA 佐证；Sparks 作者块） |
+| 代表论文 | Sparks of Artificial General Intelligence（arXiv `2303.12712`，B 轨 **#603**，共同作者，2023 预印本）；"Why Should I Trust You?"（LIME，KDD 2016） |
+| 邮箱 | **未找到明文邮箱**（不臆造） |
+| 主页 | **未验证**（不臆造） |
+| X 账号 | ⚠️ **`@marcotcr` 待核**（`x.com/marcotcr` `200`，`<title>` = `Marco Tulio Ribeiro (@marcotcr) on X`、`og:description` = `880 followers · 2 following. Seattle, WA. Joined May 2009`；**仅名称 + 地点匹配，未读到 MSR bio ⇒ 不计入已核验**） |
+| 状态 | **待跟踪**（无 A 级明文邮箱；X 待核） |
+| 备注 | 语言=**葡萄牙语**（判据=姓名族属；写信应「母语称谓问候一句 + 英文正文」）。可解释性与模型行为分析对 **harness**（判分可解释）/ **data**（数据问题诊断）相关。 |
