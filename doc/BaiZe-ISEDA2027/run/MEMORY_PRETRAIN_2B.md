@@ -61,46 +61,52 @@ WAITING: 0
 >
 > **WAITING=1**：等 pretrain 完成 torch 安装 + TE 编译 + 训练启动 + 100 步验证后回报。
 
-## 进度快照（#4059 · 2026-12-03 16:50）
+> 📋 **2026-12-03 运维提醒 · blockwise FP8 训练内存监控**
+>
+> 训练已启动（blockwise FP8，从 404k resume）。⚠️ **密切监控内存**：
+> - blockwise FP8 的 scale factor 比 tensorwise 多很多（每 1×128 tile / 128×128 block 一个 scale），显存和系统内存都可能增加
+> - 之前 S2 用 `nw=2 + no_mmap=1` 解决了 OOM，但那是 bf16/tensorwise FP8 的配置；blockwise 可能需要调整
+> - **前 200 步重点看**：`/proc/meminfo` 的 AnonPages / MemAvailable / SwapFree / si/so；GPU 显存 used
+> - 如果 OOM 或 swap 活跃（si/so > 0）→ 立即降低 `BAIZE_NUM_WORKERS` 或启用 `BAIZE_NO_MMAP_BIN_FILES=1`，不停训练
 
-### 🟢 torch+TE installed · FP8 blockwise verified · training STARTED (initializing)
+## 进度快照（#4060 · 2026-12-03 17:00）
 
-**本轮进展**（用户令：安装 torch+TE 并用 blockwise FP8 恢复训练）：
-1. ✅ **torch 2.8.0+cu128 安装成功**：`pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cu128`
-   - 889MB wheel，conda env 在 NFS 共享 → .29 和 .12 同时可用
-   - `torch.cuda.is_available()=True`，`torch.version.cuda=12.8`
-2. ✅ **TE .so 构建完成**（sm_90 only，6x 加速）：
-   - 原 build 6 架构（70;80;89;90;100;120）太慢（-j4 每文件 8min+，44 文件 ETA 88min）
-   - **关键优化**：kill 旧 build → `cmake -DCMAKE_CUDA_ARCHITECTURES=90` 重新配置 → `ninja -j8` 
-   - 61/61 文件编译 + linking，0 FAILED，~4 分钟完成（vs 原 ETA 88min）
-   - `.so` = 115MB（sm_90 only），路径 `/tmp/te_build/libtransformer_engine.so`
-   - 已 copy 到 NFS：`TransformerEngine/libtransformer_engine.so` + `build/cmake/libtransformer_engine.so`（替换旧 699MB 6-arch build）
-   - TE patch 确认：`quantization.py` L86 `cudaRuntimeGetVersion()` 在位
-3. ✅ **FP8 blockwise 验证 PASS**（.29 和 .12 均通过）：
-   - `check_fp8_block_scaling_support()` → `(True, '')` on both machines
-4. ✅ **训练已启动**（16:47）：`setsid bash -lc 'bash .../train.sh s1'` → PID 3317852
-   - blend 100 shards loaded, rank0@.12 + rank1@.29
-   - GPU: 8/8 loaded ~16GB each（model on GPU）
-   - GPU util: 0%（初始化中：checkpoint loading / data init / .12 sync）
-   - 日志：`/tmp/baize_s1_blockwise_fp8.log`（39 行，等待 Megatron step output）
-   - ckpt: iter_0404000 resume, FP8_RECIPE=blockwise, PRECISION=bf16_mixed
+### 🟡 FP8 blockwise 训练初始化中（NCCL✓ · ckpt✓ · dataloader spawn → inductor compile · 0 step output yet）
 
-**ckpt**：last=404000（resume target）。
-**GPU**：.29 8/8 0% util 16GB each（训练初始化中）。
-**autoqueue**：idle（训练未达稳定）。
-**FP8 config**：`PRECISION=bf16_mixed` + `FP8_RECIPE=blockwise`，S2 blend active。
+**上轮 #4059 成果**：torch 2.8.0+cu128 + TE sm_90 .so + FP8 blockwise verified + 训练启动 16:47。
+
+**本轮监控**（train.sh PID 3317852, 启动 16:47:21, ~13min in）：
+1. ✅ **NCCL init 完成**：worker log `/tmp/baize_s1_baize2b_worker.log` L551 `Post-init barrier passed — first communicator fully established`（ranks 8-15 on .29）; IB channels 0↔8..15 全建好
+2. ✅ **blend-hot-switch shim applied**（L612-652, 8 ranks 全部）
+3. ✅ **checkpoint loaded**：L1084 `load-checkpoint: (4040.89, 4041.49)` — iter_0404000 resume 成功
+4. 🔄 **dataloader workers spawning**：`BAIZE_DATALOADER_START_METHOD=spawn` + `BAIZE_NUM_WORKERS=8` + `BAIZE_PERSISTENT_WORKERS=1` + `BAIZE_NO_MMAP_BIN_FILES=0`（mmap enabled）; 每个 spawn worker import torch/TE → 打印 pynvml/flash-attn 警告 → log 增长到 1284 行
+5. 🔄 **inductor compile in progress**：PID 3358335/3358336 compile workers active（etimes~500s）; log 暂停增长（编译期无输出）
+6. ❌ **无 step/loss output**：GPU util 0%, memory ~16GB/GPU loaded（model on GPU, 未开始计算）
+
+**关键进程**：
+- train.sh: PID 3317852（`/tmp/baize_s1_blockwise_fp8.log` = wrapper log 39 行）
+- .29 pretrain_launcher: PID 3332304(100% CPU) + 3332210(47% CPU) → ranks 8-15
+- .12 pretrain_launcher: PID 1393482（child of torchrun 1381420）→ ranks 0-7; stdout=pipe via SSH
+- .12 worker log: `/tmp/baize_s1_baize2b_worker.log` = **旧 14:53 crash log**（Duplicate GPU NCCL error），当前 run 未写入
+
+**config 确认**：`common.env` = `BAIZE_NUM_WORKERS=8` + `BAIZE_NO_MMAP_BIN_FILES=0`（验证过的 613K 配方，非废弃的 nw=2/no_mmap=1）。FP8_RECIPE=blockwise, PRECISION=bf16_mixed, S2 blend active。
+
+**ckpt**：last=404000（resume target, 确认）。
+**autoqueue**：PID 1498708 running, idle（训练未达稳定）; next eval=410k。
+**eval_next**：410k（iter % 10000 == 0, 当前未到）。
 
 **下一步（下轮）**：
-1. 检查训练日志 `/tmp/baize_s1_blockwise_fp8.log` 是否出现 step/loss output
-2. 检查 GPU util 是否恢复 100%（确认训练正式开始）
+1. 检查 `/tmp/baize_s1_baize2b_worker.log` 是否出现 step/loss output（grep 'iteration\|lm loss\|grad norm'）
+2. 检查 GPU util 是否恢复 100%
 3. 监控前 100 步：step time（期望 ~7.0-7.5s）、loss（期望 ~1.45-1.50）、0 NaN / 0 skip
-4. 如果 100 步内崩溃 → 记录错误日志（tensor overflow / amax / step），汇报，**不退回 bf16**
-5. 如果训练健康 → WAITING=1，心跳记 step/loss/iter
-6. 如果训练卡住（长时间无 step output）→ 检查 .12 SSH 连接 / checkpoint loading / 数据加载
-
-**关键进程**：train.sh PID 3317852（`/tmp/baize_s1_blockwise_fp8.log`）
+4. 如果 100 步内崩溃 → 记录错误日志（tensor overflow / amax / step），**不退回 bf16**
+5. 如果训练健康 → WAITING=1
+6. 如果训练卡住（>20min 无 step output）→ 检查 .12 SSH / inductor compile 是否 hang / dataloader spawn 是否死锁
+7. ⚠️ .12 SSH 密码 ~Dec 6 过期（3 天），非阻塞但需留意
 
 ---
+
+> 📦 #4059（2026-12-03 16:50, torch+TE installed + FP8 blockwise verified + training STARTED initializing + WAITING=0）→ daily-memories/2026-12-03.md
 
 > 📦 #4058（2026-12-03 16:20, TE local-disk build running + torch MISSING + WAITING=0）→ daily-memories/2026-12-03.md
 
