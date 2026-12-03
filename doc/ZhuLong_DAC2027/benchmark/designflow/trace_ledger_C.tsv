@@ -1613,3 +1613,4 @@ messages_jekw4.json	legendd	hfeg0plg78	394	layout_aether	parked		2026-11-30 09:4
 1796178372174_zmyho	wenhanz	hfeg0pkn003	76	physical_verify	parked		2026-12-03 19:22	skill-driving+skill-creator; stdcell-drc-check for invenPFx4 but /rundata path missing -> pivoted to SKILL.md fallback-logic edit; no EDA produce deliverable, doc-edit too thin for >=8 conds; not portable
 1796008699698_yw0fd					case	EDA-Eval-DesignFlow-DrcRdbRveReportGen-001	2026-12-04 02:29	
 1796017752688_ouq7m.messages.json	stivens	hfeg0plg91	708	physical_verify	claimed		2026-12-04 03:36	
+ouq7m					case	EDA-Eval-DesignFlow-ArgusDrcOutCoordExtract-001	2026-12-04 03:53	
