@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-03 15:0x · r331）**：作者 **553** 人（编号最大 **553**）· X 已核验 **206**（本轮 **+1**，双源：`@liuziwei7` 本人主页 <https://liuziwei7.github.io/> 外链 + 代理抓 `x.com/liuziwei7` `200`，`og:title`=`Ziwei Liu (@liuziwei7) on X`；Kai Chen / Limin Wang 未找到本人 X ⇒ 不记、不猜）· 已发信 **249**（台账 #1–#249；本窗 **+0**：今日 **12/12** 已达硬上限 ⇒ 只备 2 份草稿〔`drafts/2307.06281.md` Kai Chen · `drafts/2311.17005.md` Limin Wang〕，不下发）· 实质回信 **9 封 / 8 位作者**（送达口径 9/232 ≈3.88%；IMAP 只读核 INBOX **85**，`SINCE 03-Dec-2026` = **5**，均 [81]–[85] 已知〔3 封退信 + 1 封垃圾 + #247 退信〕⇒ **0 新实质回信、0 新退信**；退信 **17**；累计 实质9+自动1+退信17+无应答32+未到期190=249 ✔）· 本轮新增 3 人（Kai Chen / Ziwei Liu / Limin Wang）
 > **当前计数（2026-12-03 12:0x · r330）**：作者 **550** 人（编号最大 **550**）· X 已核验 **205**（本轮 **+3**，均**双源**：`@danqi_chen` 本人主页 <https://www.cs.princeton.edu/~danqic/> 外链 + `x.com/danqi_chen` `og:title`/bio 核 `Danqi Chen`；`@hardy_qr` 本人主页 <https://fangyuliu.me/> 外链 + `x.com/hardy_qr` `og:title`=`Fangyu Liu`、bio 含 `From 成都`；`@kohjingyu` 本人主页 <https://jykoh.com/> 外链 + `x.com/kohjingyu` `og:title`/bio 核 `Jing Yu Koh`、`🇸🇬`）· 已发信 **249**（台账 #1–#249，本轮 **+2**：#248 Danqi Chen 中文〔QuRating `2402.09739`，B 轨 #582，末位通讯〕· #249 Jing Yu Koh 中文〔VisualWebArena `2401.13649`，B 轨 #584，一作〕；今日 **12/12**，达每日硬上限）· 实质回信 **9 封 / 8 位作者**（送达口径 9/232 ≈3.88%；IMAP 只读核 INBOX **85**，较 r329 的 84 **+1** = `Postmaster@yeah.net`「系统退信」`Delivered-To: ming.ding@zhipuai.cn`、`550 verify address failed, User not found` ⇒ **#247 退信**；**0 新实质回信**；退信 **16→17**；累计 实质9+自动1+退信17+无应答32+未到期190=249 ✔）· 本轮新增 3 人（Danqi Chen / Fangyu Liu / Jing Yu Koh）
 > **当前计数（2026-12-03 09:0x · r329）**：作者 **547** 人（编号最大 **547**）· X 已核验 **202**（本轮 **+0**：Dan Hendrycks 本人伯克利主页外链 `twitter.com/danhendrycks`，但代理抓 `x.com/danhendrycks` 实测 **404**〔`User Profile Not Found`〕⇒ 账号疑已改名/停用，**不认定、不猜新 handle**；Aohan Zeng / Ming Ding 未定位强绑定本人 X 外链 ⇒ 记「未找到 X」，不猜）· 已发信 **247**（台账 #1–#247，本轮 **+2**：#246 Aohan Zeng 中文〔AgentTuning `2310.12823`，B 轨 #580，一作〕· #247 Ming Ding 中文〔CogVLM `2311.03079`，B 轨 #581，通讯〕；今日 **10/12**）· 实质回信 **9 封 / 8 位作者**（送达口径 9/231 ≈3.90%；IMAP 只读核 INBOX **84**，较 r328b 的 83 **+1** = `leo@ikalas.com`「Try a new look on your own photo」**垃圾邮件**，非回信、非退信 ⇒ **0 新实质回信、0 新退信**；退信 **16**；累计 实质9+自动1+退信16+无应答32+未到期189=247 ✔）· 本轮新增 3 人（Dan Hendrycks / Aohan Zeng / Ming Ding）
 > **当前计数（2026-12-03 06:0x · r328）**：作者 **544** 人（编号最大 **544**）· X 已核验 **202**（本轮 **+0**：Pengfei Liu / Amanpreet Singh / Yifan Li 均未读到强绑定本人 X 外链 ⇒ 记「未找到/待核」，不猜）· 已发信 **245**（台账 #1–#245，本轮 **+3**：#243 Pengfei Liu 中文〔prompt 综述 `2107.13586`，B 轨 #576，一作〕· #244 Amanpreet Singh 英文〔TextVQA `1904.08920`，B 轨 #577，一作〕· #245 Yifan Li 中文〔POPE `2305.10355`，B 轨 #578，一作〕；今日 **8/12**）· 实质回信 **9 封 / 8 位作者**（≈3.93% 送达口径；IMAP 只读核 INBOX **83**，`SINCE 03-Dec-2026` = **3** 全为退信 ⇒ **0 新实质回信、+3 新退信**〔#229 IIIT 证书过期 / #240 Cohere 账号停用 / #243 CMU 地址失效〕；退信 **16**；累计 实质9+自动1+退信16+无应答32+未到期187=245 ✔）· 本轮新增 3 人（Pengfei Liu / Amanpreet Singh / Yifan Li）
@@ -7654,3 +7655,42 @@
 | X 账号 | **`@kohjingyu`**（双源：本人主页外链 `x.com/kohjingyu` + 代理抓 `x.com/kohjingyu` `200`，`og:title`=`Jing Yu Koh 🦘NeurIPS'26 (@kohjingyu) on X`、bio=`ML PhD candidate @CarnegieMellon … 🇸🇬`） |
 | 状态 | **已发信**（#249，中文正文，`SENT OK` 见台账；待回信） |
 | 备注 | 语言=**中文**（判据=姓氏族属 + 新加坡华人；🚫 未因 CMU / 英文论文 / gmail 域判英文，沿用 2026-11-14 用户令）。VisualWebArena（910 视觉接地任务 + 执行式判分 + 25.2% 带图）对 **harness**（多模态终态判分）/ **vision**（视觉接地）/ **designflow**（视觉必需性）相关。 |
+
+### 551. Kai Chen
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Kai Chen（`语言=中文(判据=拼音姓名 + 华人研究者；机构 Shanghai AI Lab)`） |
+| 机构 | **Shanghai AI Laboratory**（OpenGVLab；MMBench 通讯作者之一） |
+| 代表论文 | MMBench: Is Your Multi-modal Model an All-around Player?（arXiv `2307.06281`，B 轨 **#586**，**通讯作者**，ECCV 2024） |
+| 邮箱 | **A 级** `chenkai@pjlab.org.cn`（本人主页 <https://chenkai.site/> `HTTP 200` / 60,954 B `mailto:` 明文；2026-12-03 复核） |
+| 主页 | <https://chenkai.site/>（`200` / 60,954 B） |
+| X 账号 | **未找到 X**（本人主页无 x/twitter 外链；不猜 handle） |
+| 状态 | **待跟踪**（今日发信 12/12 已满；已备草稿 `drafts/2307.06281.md`，中文，待下一日发） |
+| 备注 | 语言=**中文**（判据=拼音姓名 + 华人研究者）。MMBench（双语多选 + CircularEval + 能力维度细分）对 **vision**（能力维度化评测）/ **harness**（选项位置偏置控制、LLM 抽答案）相关；MMBench 另有通讯作者 Ziwei Liu，守「同一论文 ≤1」只向其备草稿。 |
+
+### 552. Ziwei Liu（刘子纬）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ziwei Liu（`语言=中文(判据=中文姓名刘子纬 + 华人研究者；机构 NTU 新加坡)`） |
+| 机构 | **Nanyang Technological University**（MMLab@NTU，Associate Professor, Provost's Chair in AI；MMBench 通讯作者之一） |
+| 代表论文 | MMBench: Is Your Multi-modal Model an All-around Player?（arXiv `2307.06281`，B 轨 **#586**，**通讯作者**，ECCV 2024） |
+| 邮箱 | **A 级** `ziwei.liu@ntu.edu.sg`（本人主页 <https://liuziwei7.github.io/> `200` / 39,435 B，页面明文 `Email: ziwei.liu at ntu.edu.sg`；2026-12-03 复核） |
+| 主页 | <https://liuziwei7.github.io/>（`200` / 39,435 B） |
+| X 账号 | **`@liuziwei7`**（双源：本人主页外链 `twitter.com/liuziwei7` + 代理抓 `x.com/liuziwei7` `200`，`<title>`=`Ziwei Liu (@liuziwei7) / X`、`og:title`=`Ziwei Liu (@liuziwei7) on X`） |
+| 状态 | **待跟踪**（同论文 MMBench 已向 Kai Chen 备草稿，守「同一论文 ≤1」暂不发；仅建档） |
+| 备注 | 语言=**中文**（判据=中文姓名 + 华人研究者；🚫 未因 NTU / 英文论文判英文）。MMBench 对 **vision / harness** 相关（同 #586）；后续可另选其另一代表作再发信。 |
+
+### 553. Limin Wang（王利民）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Limin Wang（`语言=中文(判据=中文姓名王利民 + 华人研究者；机构南京大学)`） |
+| 机构 | **Nanjing University**（教授；MVBench 通讯作者之一） |
+| 代表论文 | MVBench: A Comprehensive Multi-modal Video Understanding Benchmark（arXiv `2311.17005`，B 轨 **#589**，**通讯作者**，CVPR 2024） |
+| 邮箱 | **A 级** `lmwang.nju@gmail.com`（本人主页 <https://wanglimin.github.io/> `200` / 55,527 B，页面明文 `Email: lmwang.nju [at] gmail.com`；2026-12-03 复核） |
+| 主页 | <https://wanglimin.github.io/>（`200` / 55,527 B，`<title>`=`Limin Wang`） |
+| X 账号 | **未找到 X**（本人主页无 x/twitter 外链；不猜 handle） |
+| 状态 | **待跟踪**（今日发信 12/12 已满；已备草稿 `drafts/2311.17005.md`，中文，待下一日发） |
+| 备注 | 语言=**中文**（判据=中文姓名 + 华人研究者）。MVBench（20 个跨帧时序任务 + static-to-dynamic 自动造 MCQ + 标注可追判分）对 **vision**（时序推理）/ **harness**（自动造题 + 公平判分）/ **designflow**（波形/边沿的跨时间窗口题）相关。 |

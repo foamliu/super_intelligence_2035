@@ -9,7 +9,8 @@
 > ⚠️ 首轮（11:3x）`api.semanticscholar.org` 连续返回 `HTTP 429 Too Many Requests`（两次实测）⇒ **S2 未查**，不写估算值；第二轮**未再请求 S2**（仍记为「未查」）。Google Scholar 本机不可达。**不同来源被引数口径不同，禁止跨源比较**。
 >
 > **元数据核验**：标题 / 首次提交日 均取自 arXiv 官方 API（`export.arxiv.org/api/query?id_list=...`，2026-11-11 两轮实测 `HTTP 200` + `application/atom+xml; charset=utf-8`，首轮 4/4、第二轮 4/4 = 累计 8/8）。
-**本轮快照**：累计 **585** 条（**第一百六十九轮 2026-12-03 12:0x +4 → 585**（承接 r329 的 #579–#581 = 581；B 轨补「LLM 成对判断驱动的语料质量筛选 / 图表反渲染 + 数值推理的视觉语言预训练 / 视觉接地的执行式多模态 agent 评测 / 指令微调的任务均衡与增强」四处真空白）：QuRating `2402.09739`（**234**，`<500` 按「数据选择方法论常青」收，ICML 2024；LLM 成对质量判断训 QuRater、给 260B 语料打四维分、选 30B token 训 1.3B 模型，质量×多样性平衡，教育价值维≈均匀采样多训 50% 步，data/pretrain）/ MatCha `2212.09662`（**265**，`<500` 按「图表视觉推理方法论常青」收，ACL 2023；在 Pix2Struct 上加图表反渲染 + 数值推理预训练任务，PlotQA/ChartQA 近 **+20%**，可迁移截图/示意图/文档插图，vision/designflow）/ VisualWebArena `2401.13649`（**986**，ACL 2024；**910** 个视觉接地真实网页任务跨 Classifieds/Shopping/Reddit，**25.2%** 带图输入，执行式判分，harness/vision/designflow）/ The Flan Collection `2301.13688`（**1,347**，ICML 2023；受控消融揭出任务均衡 + 增强是被低估的关键开关、混合 prompt 设置全设置 **+2%+**、指令微调起点收敛更快，posttrain/data/pretrain）；核验：abs 4/4 `200`（`citation_*` 逐字）+ OpenAlex 4/4 `200`（234 / 265 / 986 / 1,347，查询日 2026-12-03）+ PDF 4/4 `200`（5,237,610〔>5MB 仅 /tmp〕/ 1,110,470 / 4,564,902 / 899,298 B，`%PDF-` + `pdftotext` 已核）；4 ID 与标题条目级查重 0 命中；⚠️ 纠错：按记忆写的 `2402.19473`=RAG-AIGC 综述、`2301.13688`=Flan Collection、`2403.07718`=WorkArena 均非目标，经 arXiv 标题检索更正为真 ID（2402.09739 / 2212.09662 / 2401.13649 / 2301.13688）；本轮归属：data +2 · pretrain +2 · vision +2 · designflow +2 · harness +1 · posttrain +1 · zhulong +0）
+**本轮快照**：累计 **589** 条（**第一百七十轮 2026-12-03 15:0x +4 → 589**（承接 r330 的 #582–#585 = 585；B 轨补「多模态能力维度化双语评测 / 全谱视频 MLLM 评测 / 代码专用模型持续预训练配方 / 时序动态视频理解基准」四处真空白）：MMBench `2307.06281`（**3,370**，ECCV 2024；中英双语多选 + **CircularEval** 破选项位置偏置 + LLM 抽取答案，按能力维度细分，vision/harness）/ Video-MME `2405.21075`（**2,196**，CVPR 2025；**900** 视频 / **254** 小时 / 6 主域 30 子域 / 11s–1h，**2700** 题含字幕与音频，Gemini 1.5 Pro **75%** vs GPT-4o **71.9%**，vision/harness）/ Qwen2.5-Coder `2409.12186`（**3,137**，2024 技术报告；0.5B–32B 六尺寸、**5.5T** token 继续预训练、清洗 + 合成 + 均衡配比、10+ 代码基准 SOTA、32B 编码接近 GPT-4o，posttrain/data/harness）/ MVBench `2311.17005`（**1,805**，CVPR 2024；**20** 个单帧无法解决的时序任务，static-to-dynamic 把静态任务转动态自动造 MCQ，VideoChat2 超领先 MLLM **15%+**，vision/harness/designflow）；核验：abs 4/4 `200`（`citation_title` / `citation_date` / `citation_author` 逐字）+ OpenAlex 4/4 `200`（3,370 / 2,196 / 3,137 / 1,805，查询日 2026-12-03）+ PDF 4/4 `200`（7,311,810〔>5MB 仅 /tmp〕/ 4,306,222 / 1,204,247 / 3,947,106 B，`%PDF-` + `pdftotext` 已核）；4 ID 与标题条目级查重 0 命中；⚠️ 纠错：候选 Timeloop `1911.01258` 实测为 *SHARP*、MAESTRO `1911.06613` 实测为流体力学论文、CircuitNet `2212.05210` 实测为周期性薛定谔算子论文、RedPajama `2304.01084` 实测为 Kagome 金属论文、SlimPajama `2402.11417` 实测为 *LoRETTA* ⇒ 全部弃；本轮归属：vision +4 · harness +3 · designflow +1 · posttrain +1 · data +1 · pretrain +0 · zhulong +0）
+**本轮快照（前一）**：累计 **585** 条（**第一百六十九轮 2026-12-03 12:0x +4 → 585**（承接 r329 的 #579–#581 = 581；B 轨补「LLM 成对判断驱动的语料质量筛选 / 图表反渲染 + 数值推理的视觉语言预训练 / 视觉接地的执行式多模态 agent 评测 / 指令微调的任务均衡与增强」四处真空白）：QuRating `2402.09739`（**234**，`<500` 按「数据选择方法论常青」收，ICML 2024；LLM 成对质量判断训 QuRater、给 260B 语料打四维分、选 30B token 训 1.3B 模型，质量×多样性平衡，教育价值维≈均匀采样多训 50% 步，data/pretrain）/ MatCha `2212.09662`（**265**，`<500` 按「图表视觉推理方法论常青」收，ACL 2023；在 Pix2Struct 上加图表反渲染 + 数值推理预训练任务，PlotQA/ChartQA 近 **+20%**，可迁移截图/示意图/文档插图，vision/designflow）/ VisualWebArena `2401.13649`（**986**，ACL 2024；**910** 个视觉接地真实网页任务跨 Classifieds/Shopping/Reddit，**25.2%** 带图输入，执行式判分，harness/vision/designflow）/ The Flan Collection `2301.13688`（**1,347**，ICML 2023；受控消融揭出任务均衡 + 增强是被低估的关键开关、混合 prompt 设置全设置 **+2%+**、指令微调起点收敛更快，posttrain/data/pretrain）；核验：abs 4/4 `200`（`citation_*` 逐字）+ OpenAlex 4/4 `200`（234 / 265 / 986 / 1,347，查询日 2026-12-03）+ PDF 4/4 `200`（5,237,610〔>5MB 仅 /tmp〕/ 1,110,470 / 4,564,902 / 899,298 B，`%PDF-` + `pdftotext` 已核）；4 ID 与标题条目级查重 0 命中；⚠️ 纠错：按记忆写的 `2402.19473`=RAG-AIGC 综述、`2301.13688`=Flan Collection、`2403.07718`=WorkArena 均非目标，经 arXiv 标题检索更正为真 ID（2402.09739 / 2212.09662 / 2401.13649 / 2301.13688）；本轮归属：data +2 · pretrain +2 · vision +2 · designflow +2 · harness +1 · posttrain +1 · zhulong +0）
 **本轮快照（前一）**：累计 **581** 条（**第一百六十八轮 2026-12-03 09:0x +3 → 581**（承接 r328 的 #576–#578 = 578；此前顶部快照停在 575 为历史遗留，以条目实数为准；B 轨补「可过测试的代码基准 / agent 混合指令微调与防遗忘 / 视觉专家深度融合」三处真空白）：APPS `2105.09938`（**1,531**，NeurIPS 2021；**10,000** 道带单元测试的 Python 编程题，按入门/面试/竞赛分级，直接以隐藏测试通过率衡量，指出「语法对 ≠ 功能对」，posttrain/harness/designflow）/ AgentTuning `2310.12823`（**542**，Findings ACL 2024；AgentInstruct 轨迹 + 通用指令混合微调训 Llama 2 得 AgentLM，未见 agent 任务接近 GPT-3.5-turbo 且不损通用能力，posttrain/harness/data）/ CogVLM `2311.03079`（**1,508**，NeurIPS 2024；冻结 LM 与图像编码器之间在 attention/FFN 插入可训 visual expert 做深度融合，17 跨模态基准 SOTA 且不牺牲 NLP，vision/harness/designflow）；核验：abs 3/3 `200`（`citation_*` 逐字）+ OpenAlex 3/3 `200`（1,531 / 542 / 1,508，查询日 2026-12-03）+ PDF 3/3 `200`（594,435 / 3,213,656 / 13,620,269〔>5MB 仅 /tmp〕B，`%PDF-` + `pdftotext` 已核）；三 ID 与标题条目级查重 0 命中；本轮归属：posttrain +2 · harness +2 · designflow +2 · vision +1 · data +1 · pretrain +0 · zhulong +0）
 **本轮快照**：累计 **575** 条（**第一百六十七轮 2026-12-03 03:0x +3 → 575**（承接 r326b 的 572；B 轨补「REINFORCE 式对齐优化 / grounded 语言-图像预训练 / 一致性模型快速生成」三处真空白）：RLOO `2402.14740`（**1,161**，ACL 2024；留一基线 REINFORCE、k 样本方差、超 PPO/DPO/RAFT） / GLIP `2112.03857`（**2,589**，CVPR 2022；27M grounding 数据统一检测与短语定位，零样本 COCO 49.8 AP） / Consistency Models `2303.01469`（**1,147**，ICML 2023；噪声直接映射到数据，一步/少步生成，CIFAR-10 一步 FID 3.55）；核验：abs 3/3 `200` + OpenAlex 3/3 `200`（1,161 / 2,589 / 1,147，查询日 2026-12-03）+ PDF 3/3 `200`（989,314 / 9,170,881〔>5MB 仅 /tmp〕/ 31,529,980〔>5MB 仅 /tmp〕B，`%PDF-` + `pdftotext` 已核）；三 ID 与标题条目级查重 0 命中；本轮归属：posttrain +1 · vision +2 · data +0 · pretrain +0 · harness +0 · zhulong +0 · designflow +0）
 **本轮快照**：累计 **572** 条（**第一百六十六轮 2026-12-03 00:0x +3 → 572**（承接 r325 的 #567–#569 = 569；B 轨补「小模型代理的领域重加权 / 长 token 训练的高保真 Common Crawl / 视觉-语言模型对照组幻觉诊断」三处真空白）：DoReMi `2305.10429`（**608**，NeurIPS 2023；280M proxy + Group DRO 求领域权重再训 8B〔30×〕，The Pile 各域困惑度改善、few-shot **+6.5pp**、达基线精度少 **2.6×** 步）/ Nemotron-CC `2412.02595`（**221**，ACL 2025；分类器集成 + 合成改写 + 少启发式，8B/1T 高质量子集 MMLU 比 DCLM **+5.6**，全量 **6.3T** token 真实唯一 token 多 **4×**，8B/15T 超 Llama 3.1 8B：MMLU **+5** / ARC-C **+3.1**）/ HallusionBench `2310.14566`（**1,431**，CVPR 2024；**346** 图 / **1129** 题人工对照组，量化「语言幻觉 vs 视觉错觉」，15 模型 GPT-4V 仅 **31.42%** question-pair accuracy、其余 &lt;16%）；核验：arXiv API `200` + atom（`published` 逐字 3/3：2023-05-17 / 2024-12-03 / 2023-10-23）+ abs 3/3 `200` + OpenAlex 3/3 `200`（608 / 221 / 1431，查询日 2026-12-03）+ PDF 首页 3/3 `200`（7,166,204〔>5MB 仅 /tmp〕/ 400,612 / 8,201,496〔>5MB 仅 /tmp〕B，`%PDF-` + `pdftotext` 已核）；三 ID 与标题条目级查重 0 命中；覆盖轴 = 领域配比与 Group DRO（data·pretrain）/ 数据保真与长 token 训练（data·pretrain）/ 视觉幻觉对照诊断（vision·harness）；本轮归属：data +2 · pretrain +2 · vision +1 · harness +1 · posttrain +0 · zhulong +0 · designflow +0）
@@ -9884,4 +9885,64 @@
 | 一句话贡献 | 用**受控消融**拆解 **Flan 2022 / Flan Collection** 的指令微调设计，得到「让 Flan-T5 比此前工作高 **3–17%+**」的关键开关：**任务均衡（task balancing）**与**任务增强（enrichment）**被低估但关键；**混合 prompt 设置**（zero-shot / few-shot / chain-of-thought 一起训）在所有设置上都**再涨 2%+**；并显示指令微调后的模型作为新任务起点**收敛更快、更高**（摘要口径）。 |
 | 与我们工作的关系 | **posttrain（主 · 指令微调配方）**：<b>动作</b>：把「任务均衡 + 增强 + 混合 prompt 设置」作为 SFT 的受控变量，先预注册配比与 replay，再在同一冻结协议测「agent 通过率 + 通用能力」双指标；<b>判据</b>：agent 提升且通用不退化超过预设阈值。<br>**data（次 · 任务均衡/增强）**：<b>动作</b>：对多源指令数据做模板增强与按任务均衡采样，量化对长尾任务的增益。<br>**pretrain（次 · 起点效率）**：<b>动作</b>：把「指令微调后模型当新任务起点收敛更快」纳入后训练 vs 继续预训练的成本对照。<br>**风险**：Flan 是**英文、通用**指令集，迁到 EDA/代码域需重做任务均衡；🚫 不可把 3–17% 的数字直接当我们在 EDA 上的预期。 |
 | 首次收录 | **2026-12-03**（r330 · 12:0x） |
-| 核验状态 | abs 页 **`200`**（`citation_title` / `citation_date` / `citation_author` 逐字，42,039 B）+ OpenAlex **`200`**（1,347 / `conference-paper` / venue ICML，查询日 2026-12-03）+ PDF **`200`**（899,298 B，`%PDF-` + `pdftotext` 可解析，首页明文 Google Research 与 `slongpre@mit.edu`）。条目级查重：`2301.13688`、标题 `Flan Collection` 在 `PAPERS.md` **0 命中**（⚠️ 原拟当 MatCha ID 使用，实测即为 *The Flan Collection* ⇒ 按其真实身份收录）。 |
+| 核验状态 | abs 页 **`200`**（`citation_title` / `citation_date` / `citation_author` 逐字，42,039 B）+ OpenAlex **`200`**（1,347 / `conference-paper` / venue ICML，查询日 2026-12-03）+ PDF **`200`**（899,298 B，`%PDF-` + `pdftotext` 可解析，首页明文 Google Research 与 `slongpre@mit.edu`）。条目级查重：`2301.13688`、标题 `Flan Collection` 在 `PAPERS.md` **0 命中**（⚠️ 原拟当 MatCha ID 使用，实测即为 *The Flan Collection* ⇒ 按其真实身份收录）。
+
+## 586. MMBench: Is Your Multi-modal Model an All-around Player?
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | MMBench: Is Your Multi-modal Model an All-around Player? |
+| 作者（前 3） | Yuan Liu · Haodong Duan · Yuanhan Zhang（共 **12** 位；机构 = **Shanghai AI Laboratory / Nanyang Technological University / The Chinese University of Hong Kong / NUS / Zhejiang University**，见 PDF 首页） |
+| 年份 | **2024**（abs `citation_date` = 2023/07/12；OpenAlex `publication_year=2024`，ECCV 2024 版） |
+| 会议 / 期刊 | **ECCV 2024**（OpenAlex `type=conference-paper` / venue Lecture Notes in Computer Science） |
+| 被引数 | **3,370**（OpenAlex `10.48550/arxiv.2307.06281`，查询日 **2026-12-03**） |
+| arXiv / DOI | <https://arxiv.org/abs/2307.06281> ｜ `10.48550/arXiv.2307.06281` |
+| 一句话贡献 | 提出**中英双语多选**的 VLM 能力评测 **MMBench**：按**细粒度能力维度**组织题目，用 **CircularEval**（循环移位选项、多次评估取一致）抵消选择题的**选项位置偏置**，再用 LLM 把自由输出抽成预定义选项，让「指令跟随弱」的模型也能被公平打分（摘要口径）。 |
+| 与我们工作的关系 | **vision（主 · 能力维度化评测）**：<b>动作</b>：把视觉能力拆成可报告的子维度（识别 / 定位 / 关系 / 属性…），避免只报一个总分；<b>判据</b>：每个维度题量与判分脚本固定。<br>**harness（主 · 稳定判分）**：<b>动作</b>：借鉴 **CircularEval** 与「LLM 抽取答案→选项」，写入评测协议，报告选项顺序随机化与多次取一致的通过率；<b>判据</b>：同一题多次运行结果可复现、位置偏置被显式控制。<br>**designflow（次 · 评分卡）**：<b>动作</b>：EDA 题也按能力维度出分（结构 / 时序 / 约束），而非单一 pass。<br>**风险**：MMBench 是**自然图像**多选，EDA 图（波形 / 版图）需重新造题并重设维度；🚫 不可把其分数直接外推。 |
+| 首次收录 | **2026-12-03**（r331 · 15:0x） |
+| 核验状态 | abs 页 **`200`**（`citation_title` / `citation_date` / `citation_author` 逐字，45,295 B）+ OpenAlex **`200`**（3,370 / `conference-paper` / venue LNCS〔ECCV 2024〕，查询日 2026-12-03）+ PDF **`200`**（7,311,810 B〔>5MB 仅 /tmp〕，`%PDF-` + `pdftotext` 可解析，首页明文 Shanghai AI Lab / NTU / CUHK 与通讯作者信息）。条目级查重：`2307.06281`、标题 `MMBench` 在 `PAPERS.md` **0 命中**。 |
+
+## 587. Video-MME: The First-Ever Comprehensive Evaluation Benchmark of Multi-modal LLMs in Video Analysis
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Video-MME: The First-Ever Comprehensive Evaluation Benchmark of Multi-modal LLMs in Video Analysis |
+| 作者（前 3） | Chaoyou Fu · Yuhan Dai · Yongdong Luo（共 **20+** 位；机构 = **Nanjing University / Xiamen University / HKU / PKU / CUHK / ECNU / CASIA** 等，见 PDF 首页） |
+| 年份 | **2025**（abs `citation_date` = 2024/05/31；OpenAlex `publication_year=2025`，CVPR 2025 版） |
+| 会议 / 期刊 | **CVPR 2025**（OpenAlex `type=conference-paper` / venue IEEE/CVF CVPR） |
+| 被引数 | **2,196**（OpenAlex `10.48550/arxiv.2405.21075`，查询日 **2026-12-03**） |
+| arXiv / DOI | <https://arxiv.org/abs/2405.21075> ｜ `10.48550/arXiv.2405.21075` |
+| 一句话贡献 | 首个**全谱视频 MLLM 评测**：**900** 个视频 / **254** 小时 / 6 主视觉域 **30** 子域、时长 11 秒–1 小时（短 / 中 / 长），共 **2700** 题，且同时给字幕与音频轨；作者自报 Gemini 1.5 Pro 平均 **75%**、GPT-4o **71.9%**（摘要口径）。 |
+| 与我们工作的关系 | **vision（主 · 时序 / 视频理解）**：<b>动作</b>：把「随时间变化」的理解（动作 / 事件顺序 / 长程依赖）列为独立能力，单帧题不算通过；<b>判据</b>：题面显式要求跨帧信息。<br>**harness（主 · 分层评测）**：<b>动作</b>：按**时长分层**（短 / 中 / 长）报告通过率，并区分「有字幕 / 有音频 / 仅画面」三种输入，避免平均值掩盖长视频塌陷；<b>判据</b>：每层题量固定、输入模态变体可复跑。<br>**designflow（次 · 时序可视化）**：<b>动作</b>：波形 / 眼图 / 边沿序列题借鉴其「时长分层 + 跨帧信息」设计。<br>**风险**：视频域与 EDA 波形不同，🚫 不可照搬题面；只借分层与模态消融范式。 |
+| 首次收录 | **2026-12-03**（r331 · 15:0x） |
+| 核验状态 | abs 页 **`200`**（`citation_title` / `citation_date` / `citation_author` 逐字，47,012 B）+ OpenAlex **`200`**（2,196 / `conference-paper` / venue CVPR，查询日 2026-12-03）+ PDF **`200`**（4,306,222 B，`%PDF-` + `pdftotext` 可解析，首页明文 NJU / XMU / HKU / PKU 等与标题）。条目级查重：`2405.21075`、标题 `Video-MME` 在 `PAPERS.md` **0 命中**。 |
+
+## 588. Qwen2.5-Coder Technical Report
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Qwen2.5-Coder Technical Report |
+| 作者（前 3） | **Qwen Team**（集体署名；PDF 首页未列个人作者，正文 / 页脚未给个人邮箱） |
+| 年份 | **2024**（abs `citation_date` = 2024/09/18；OpenAlex `publication_year=2024`） |
+| 会议 / 期刊 | **arXiv 技术报告**（OpenAlex `type=preprint` / venue arXiv） |
+| 被引数 | **3,137**（OpenAlex `10.48550/arxiv.2409.12186`，查询日 **2026-12-03**） |
+| arXiv / DOI | <https://arxiv.org/abs/2409.12186> ｜ `10.48550/arXiv.2409.12186` |
+| 一句话贡献 | 发布 **Qwen2.5-Coder** 系列（**0.5B / 1.5B / 3B / 7B / 14B / 32B** 六尺寸，基于 Qwen2.5 继续预训练 **5.5T** token）：经数据清洗、可扩展合成数据、均衡配比，在 10+ 代码基准（生成 / 补全 / 推理 / 修复）达 SOTA，32B 编码能力接近 GPT-4o 且保留通用与数学能力（摘要口径）。 |
+| 与我们工作的关系 | **posttrain（主 · 代码继续预训练配方）**：<b>动作</b>：把「代码域继续预训练 + 合成数据 + 均衡配比」作为可控变量，对比「纯 SFT」与「继续预训练 + SFT」在 EDA 脚本任务上的通过率；<b>判据</b>：同一冻结协议，代码通过率↑且通用能力退化不超过预设阈值。<br>**data（主 · 代码语料清洗与混合）**：<b>动作</b>：复用其清洗 / 合成 / 配比三段式，量化每段对长尾 EDA API 的增益。<br>**harness / designflow（次 · 多类代码判分）**：<b>动作</b>：评测覆盖生成 / 补全 / 修复 / 推理四类，而非只跑 HumanEval。<br>**风险**：通用代码≠EDA 脚本，🚫 不可把其 SOTA 直接当我们的预期。 |
+| 首次收录 | **2026-12-03**（r331 · 15:0x） |
+| 核验状态 | abs 页 **`200`**（`citation_title` / `citation_date` 逐字，43,753 B）+ OpenAlex **`200`**（3,137 / `preprint` / venue arXiv，查询日 2026-12-03）+ PDF **`200`**（1,204,247 B，`%PDF-` + `pdftotext` 可解析，首页明文 Qwen2.5-Coder 系列与 5.5T token 表述）。条目级查重：`2409.12186`、标题 `Qwen2.5-Coder` 在 `PAPERS.md` **0 命中**。 |
+
+## 589. MVBench: A Comprehensive Multi-modal Video Understanding Benchmark
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | MVBench: A Comprehensive Multi-modal Video Understanding Benchmark |
+| 作者（前 3） | Kunchang Li · Yali Wang · Yinan He（共 **14** 位；机构 = **Shenzhen Institute of Advanced Technology, CAS / UCAS / Shanghai AI Laboratory / HKU / Fudan / Nanjing University**，见 PDF 首页） |
+| 年份 | **2024**（abs `citation_date` = 2023/11/28；OpenAlex `publication_year=2024`，CVPR 2024 版） |
+| 会议 / 期刊 | **CVPR 2024**（OpenAlex `type=conference-paper` / venue IEEE/CVF CVPR） |
+| 被引数 | **1,805**（OpenAlex `10.48550/arxiv.2311.17005`，查询日 **2026-12-03**） |
+| arXiv / DOI | <https://arxiv.org/abs/2311.17005> ｜ `10.48550/arXiv.2311.17005` |
+| 一句话贡献 | 构造 **20** 个**单帧无法解决**的时序视频任务，提出 **static-to-dynamic** 把静态任务自动转成动态任务、再由公开视频标注自动生成 MCQ；揭示现有 MLLM 的**时序理解**短板，配套基线 VideoChat2 超领先模型 **15%+**（摘要口径）。 |
+| 与我们工作的关系 | **vision（主 · 时序推理）**：<b>动作</b>：把「需要跨帧 / 跨时间段」的题单列，禁止用单帧即可答对的题充当视觉增益；<b>判据</b>：每题标注最小所需时间跨度。<br>**harness（主 · 自动造题 + 公平判分）**：<b>动作</b>：借鉴 static-to-dynamic + 由标注自动生成多选，降低人工介入并保证 ground truth 可追；<b>判据</b>：每题可追到源标注、判分无 LLM 主观打分。<br>**designflow（次 · 时序 / 边沿）**：<b>动作</b>：波形边沿 / 时序约束题借鉴「单帧不足、需跨时间窗口」的任务形态。<br>**风险**：视频任务的动作语义与 EDA 波形差异大；🚫 只借任务生成与判分范式，不搬题。 |
+| 首次收录 | **2026-12-03**（r331 · 15:0x） |
+| 核验状态 | abs 页 **`200`**（`citation_title` / `citation_date` / `citation_author` 逐字，44,647 B）+ OpenAlex **`200`**（1,805 / `conference-paper` / venue CVPR，查询日 2026-12-03）+ PDF **`200`**（3,947,106 B，`%PDF-` + `pdftotext` 可解析，首页明文 SIAT-CAS / UCAS / Shanghai AI Lab 与 20 个时序任务表述）。条目级查重：`2311.17005`、标题 `MVBench` 在 `PAPERS.md` **0 命中**。 | |
