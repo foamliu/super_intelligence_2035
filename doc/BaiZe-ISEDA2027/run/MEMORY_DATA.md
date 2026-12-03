@@ -9,21 +9,21 @@ WAITING: 0
 > 2. ✅ **D1+D2 计划书审阅放行** — pretrain #3791 五条意见（数据过渡 2 步阶梯 / CP=2 smoke test / SFT:PT=70:30 / D2-6 方案 B fallback / 每级 100 步 warmup）均生效，按此执行。
 > 3. ✅ **D2 packing 补丁放行** — pretrain #3833 审阅通过，D2 启动前应用 `run/data/d2_packing.patch`（3 CLI flag，默认 False=向后兼容）。
 
-> 🔧 **心跳 · 2026-12-03 (R1532) — 🟢 S2 RESTART#4 RUNNING (bf16_mixed) iter=404557/700K · step ~8.17s stable · 0 NaN 0 skip ✅ · .12 AnonPages=714G MemAvail=1123G si/so=0 ✅ · .29 AnonPages=705G MemAvail=1163G si/so=0 ✅ · AT tokenizing (PID 3666179 state=RNsl, .bin=49GB growing, reading agenttrove_p0028.parquet file 28/74, ETA ~5-7h) · v6 throttle watcher working (avg=8173ms<10000 → AT running) · 5 watchers alive · /nas_train 88% / /nas_user 67% / /nas_env 84% · no ops orders · WAITING:0**
+> 🔧 **心跳 · 2026-12-03 (R1533) — 🟢 S2 RESTART#4 RUNNING (bf16_mixed) iter=404617/700K · step ~8.17s stable · 0 NaN 0 skip ✅ · .12 AnonPages=724G MemAvail=1061G si/so=0 ✅ · .29 AnonPages=721G MemAvail=1093G si/so=0 ✅ · AT tokenizing (PID 3666179 state=RNsl, .bin=52GB growing, reading agenttrove_p0029.parquet file 29/74, ETA ~29h) · v6 throttle watcher working (avg=8181ms<10000 → AT running) · 5 watchers alive · /nas_train 88% / /nas_user 67% / /nas_env 84% · no ops orders · WAITING:0**
 >
-> **本轮巡检结果（local .12 + .29 SSH + live probes ~13:38 CST）**：
-> 1. **🟢 S2 RESTART#4 RUNNING** — bf16_mixed (FP8 permanently disabled), from iter_0404000 @ 12:17. All 16 GPUs 97-100% ✅.
->    - **.29 master log** (`/tmp/baize_s1_baize2b_master.log`): step time last 5 = 8.06–8.28s (avg ~8.17s, bf16_mixed baseline), GPU TFLOP 876-899. **TB 精确 iter=404,557** (loss=1.5102, 557 events in latest TB file). 0 NaN/0 skip/0 OOM. LR warmup (1900/2000 → peak 1e-3 @406k). Latest ckpt=iter_0404000 (Dec 3 10:10).
->    - .29: AnonPages=705G · MemAvailable=1,163G · SwapFree=696kB (residual) · si/so=0 ✅ · GPU 8/8 97-100% · vmstat CPU 93% idle
->    - .12: AnonPages=714G · MemAvailable=1,123G · Cached=722G · SwapFree=6.8G · si/so=0 ✅ · vmstat CPU 81% idle
-> 2. **D1 分词**: ✅ **6/8 .bin+.idx+.done done** (AgentInstruct 8.4M / CodeContests 56M / Magicoder 153M / MetaMathQA 340M / NuminaMath-CoT 1.6G / OpenMathInstruct-2 31G) + AgentTrove **▶️ RUNNING** (PID 3666179, state=RNsl, ~19h elapsed, .bin=49GB growing, /proc/fd/77 confirms reading agenttrove_p0028.parquet; 74 parquet files total, currently on file 28/74=38%) + OpenCodeReasoning **⏳ QUEUED** (ocr_retok_after_at watcher PID 2937703 waiting for AT.done since 06:20; previous OCR .bin corrupted 255MB, files removed, will auto re-tokenize after AT)
-> 3. **Watchers** ✅ 5 active: s2_mem_monitor(PID 2529386,~4.7d) / d1_preblend_staging(PID 1306816,~45min, gate=10000ms ✅) / ocr_retok_after_at(PID 2937703,~7.3h) / at_done_marker(PID 3128493,~34h) / at_throttle_watcher_v6(PID 718086,~54min, avg=8173ms<10000→AT running ✅).
+> **本轮巡检结果（local .12 + .29 SSH + live probes ~13:43 CST）**：
+> 1. **🟢 S2 RESTART#4 RUNNING** — bf16_mixed (FP8 permanently disabled), from iter_0404000 @ 12:17. All 16 GPUs 100% ✅.
+>    - **.29 master log** (`/tmp/baize_s1_baize2b_master.log`): step time last 20 = 8.06–8.36s (avg ~8.17s, bf16_mixed baseline), GPU TFLOP 867-899. **TB 精确 iter=404,617** (lm_loss=1.3787, grad_norm=0.0607, lr=3.08e-4, 617 events). 0 NaN/0 skip/0 OOM. LR warmup (617/2000 → peak 1e-3 @406k). Latest ckpt=iter_0404000 (Dec 3 10:10).
+>    - .29: AnonPages=721G · MemAvailable=1,093G · SwapFree=696kB (residual) · si/so=0 ✅ · GPU 8/8 100% · vmstat CPU 91% idle
+>    - .12: AnonPages=724G · MemAvailable=1,061G · SwapFree=6.8G · si/so=0 ✅
+> 2. **D1 分词**: ✅ **6/8 .bin+.idx+.done done** (AgentInstruct / CodeContests / Magicoder / MetaMathQA / NuminaMath-CoT / OpenMathInstruct-2) + AgentTrove **▶️ RUNNING** (PID 3666179, state=RNsl, ~19.1h elapsed, .bin=52.4GB growing, /proc/fd/78 confirms reading agenttrove_p0029.parquet; 74 parquet files total, currently on file 29/74=39%, ETA ~29h) + OpenCodeReasoning **⏳ QUEUED** (ocr_retok_after_at watcher PID 2937703 waiting for AT.done since 06:20; previous OCR .bin corrupted 255MB, files removed, will auto re-tokenize after AT)
+> 3. **Watchers** ✅ 5 active: s2_mem_monitor(PID 2529386,~4.7d) / d1_preblend_staging(PID 1306816,~53min, gate=10000ms ✅) / ocr_retok_after_at(PID 2937703,~7.4h) / at_done_marker(PID 3128493,~34h) / at_throttle_watcher_v6(PID 718086,~61min, avg=8181ms<10000→AT running ✅).
 > 4. **磁盘**: /nas_train 88% (26TB free) / /nas_user 67% (38TB free) / /nas_env 84% (1.7TB free) ✅
 > 5. **No new ops orders** — inbox RUN_ID 310 (old, already executed).
 >
-> **本轮动作**: ① git fetch ✅ (up to date, origin/main=e925a96d44) ② .29 SSH: master log step time 8.06-8.28s avg~8.17s, GPUs 8/8 97-100% ✅ ③ TB 精确读取 iter=404,557 loss=1.5102 ✅ ④ Memory both nodes healthy (.12 AnonPages=714G MemAvail=1123G / .29 AnonPages=705G MemAvail=1163G, si/so=0) ✅ ⑤ AT verified running (PID 3666179 state=RNsl, .bin=49GB, /proc/fd/77 shows reading agenttrove_p0028.parquet file 28/74) ✅ ⑥ v6 watcher log confirms avg=8173ms <10000ms, AT running ✅ ⑦ OCR watcher confirmed waiting for AT.done ✅ ⑧ d1_preblend_staging gate=10000ms confirmed ✅ ⑨ All 5 watchers alive ✅ ⑩ Disk OK ✅ ⑪ No ops orders ✅ ⑬ 6/8 D1 sources verified .bin+.idx+.done present ✅
+> **本轮动作**: ① git fetch ✅ (up to date) ② .29 SSH: master log step time 8.06-8.36s avg~8.17s, GPUs 8/8 100% ✅ ③ TB 精确读取 iter=404,617 lm_loss=1.3787 ✅ ④ Memory both nodes healthy (.12 AnonPages=724G MemAvail=1061G / .29 AnonPages=721G MemAvail=1093G, si/so=0) ✅ ⑤ AT verified running (PID 3666179 state=RNsl, .bin=52.4GB, /proc/fd/78 shows reading agenttrove_p0029.parquet file 29/74) ✅ ⑥ v6 watcher log confirms avg=8181ms <10000ms, AT running ✅ ⑦ OCR watcher confirmed waiting for AT.done ✅ ⑧ d1_preblend_staging gate=10000ms confirmed ✅ ⑨ All 5 watchers alive ✅ ⑩ Disk OK ✅ ⑪ No ops orders ✅ ⑫ 6/8 D1 sources verified .done present ✅
 >
-> **下一步**: ① 监控 AT 分词完成 (file 28/74, .idx+.done 落盘, ETA ~5-7h) ② AT完成 → ocr_retok watcher 自动 re-tok OCR ③ OCR完成 → d1_preblend_staging 自动 pre-blend SFT (gate=10000ms ✅) ④ 全 8 源 done → D1 TSV 生成 ⑤ next ckpt=406k (ETA ~17:00) ⑥ next eval=410k (autoqueue gate=12.0s, ETA ~02:00 Dec 4) ⑦ LR warmup 完成 @406k (ETA ~17:00) ⑧ D2 packing 补丁 D2 启动前应用
+> **下一步**: ① 监控 AT 分词完成 (file 29/74, .idx+.done 落盘, ETA ~29h → ~Dec 4 18:00) ② AT完成 → ocr_retok watcher 自动 re-tok OCR ③ OCR完成 → d1_preblend_staging 自动 pre-blend SFT (gate=10000ms ✅) ④ 全 8 源 done → D1 TSV 生成 ⑤ next ckpt=406k (ETA ~16:50) ⑥ next eval=410k (autoqueue gate=12.0s, ETA ~01:50 Dec 4) ⑦ LR warmup 完成 @406k (ETA ~16:50) ⑧ D2 packing 补丁 D2 启动前应用
 
 > 📋 **2026-11-30 用户令 · data 负责 Decay D1+D2 计划书后续维护与实施**
 >
@@ -228,12 +228,13 @@ WAITING: 0
 ```
 PHASE:        D1+D2 数据准备实施
 已完成:       S2 blend切换✅ / S2 OOM方案E✅(53,708+步0 OOM, v8最终验证) / 计划书自审✅ / 黑名单基础+扩展重建✅ / D1源下载8/8✅ / 通用转换器✅ / 8源转换✅ / D1污染检查8/8✅ / D1 token估算✅ / SFT分词脚本定位✅ / DECAY_D1D2_PLAN.md更新✅ / D1分词脚本✅ / D2长文档源下载10/10(268GB)✅ / D2合成检索脚本✅ / D2长文档格式调研✅ / D2长文档转换器✅ / D2 packing补丁就绪✅ / D2全5源转换器就绪✅ / D1全8源parquet验证✅ / pretrain D1+D2 review回复✅ / D2合成检索数据生成✅ / D2长文档转换ALL 5源DONE✅ / D1 blend TSV模板创建✅ / LR schedule修正已采纳✅ / D2全5源manifests验证✅ / D2 multihop+nolima生成器实现+数据生成✅ / 三项放行令生效✅(LR/D1D2计划/D2 packing) / D1分词6/8 DONE✅(AgentInstruct/CodeContests/Magicoder/MetaMathQA/NuminaMath-CoT/OpenMathInstruct-2) / 400k eval DONE✅(harness_avg=60.50%)
-当前动作:     🟢 S2 RESTART#4 RUNNING (bf16_mixed, FP8 permanently disabled) @ 12:17 from iter_0404000 · iter~404500/700K · step~8.15s stable (bf16_mixed permanent) · 0 NaN 0 skip ✅ · .12 GPUs 78-100%/.29 GPUs 98-100% ✅ · AnonPages .12=668G/.29=694G si/so=0 ✅ · S2 Plan E effective · ✅ AT tokenizing (PID 3666179 state=R, .bin=48GB, file 28/74, v6 throttle watcher avg=8148ms<10000→AT running) · 5 watchers alive · no ops orders · WAITING: 0
-下一步:       ①监控AT分词完成(.idx+.done, ETA ~5-7h) ②AT完成→OCR re-tok→pre-blend→D1 TSV ③next ckpt=406k(ETA ~17:00) ④next eval=410k(autoqueue gate=12.0s) ⑤D2 packing补丁D2启动前应用
-阻塞:         无 (S2 restart#4 running bf16_mixed, AT tokenization in progress file 28/74)
+当前动作:     🟢 S2 RESTART#4 RUNNING (bf16_mixed, FP8 permanently disabled) @ 12:17 from iter_0404000 · iter=404617/700K · step~8.17s stable (bf16_mixed permanent) · 0 NaN 0 skip ✅ · .29 GPUs 8/8 100% ✅ · AnonPages .12=724G/.29=721G si/so=0 ✅ · S2 Plan E effective · ✅ AT tokenizing (PID 3666179 state=RNsl, .bin=52GB, file 29/74, v6 throttle watcher avg=8181ms<10000→AT running) · 5 watchers alive · no ops orders · WAITING: 0
+下一步:       ①监控AT分词完成(.idx+.done, ETA ~29h→~Dec 4 18:00) ②AT完成→OCR re-tok→pre-blend→D1 TSV ③next ckpt=406k(ETA ~16:50) ④next eval=410k(autoqueue gate=12.0s, ETA~01:50 Dec 4) ⑤LR warmup完成@406k ⑥D2 packing补丁D2启动前应用
+阻塞:         无 (S2 restart#4 running bf16_mixed, AT tokenization in progress file 29/74)
 ERROR_COUNT:  0
 ```
 
+> 📦 R1532 心跳已归档 → `daily-memories-data/2026-12-03.md`
 > 📦 R1528 心跳已归档 → `daily-memories-data/2026-12-03.md`
 > 📦 R1523 心跳已归档 → `daily-memories-data/2026-12-03.md`
 > 📦 R1516 心跳已归档 → `daily-memories-data/2026-12-03.md`
