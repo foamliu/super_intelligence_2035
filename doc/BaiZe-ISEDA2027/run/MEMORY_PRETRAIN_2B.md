@@ -28,7 +28,20 @@ WAITING: 1
 > - autoqueue gate 已改为 12.0s，FP8 step time ~7.4s < 12.0s，无需改回
 > - LR warmup 需从 resume iter 重新计数（与 restart#4 同行为）
 >
-> **WAITING=1**：等 pretrain 执行完毕（停止训练 + 改配置 + resume + 验证 100 步）后回报。
+> **WAITING=0**：运维直接操作 CUDA 升级，pretrain 不参与。
+
+> 📋 **2026-12-03 用户令 · 升级 CUDA 到 12.9（选 A） — 运维直接执行**
+>
+> 用户令：运维（operator）直接下载安装 CUDA 12.9，不交由 pretrain 后台执行（高危操作）。
+> pretrain 只读监控 bf16 训练，不动 CUDA / TE。
+>
+> **执行计划**（运维在 .29/.12 上操作）：
+> 1. 下载 CUDA 12.9 toolkit（装到独立目录，不覆盖 12.8）
+> 2. 验证 `is_fp8_block_scaling_available()` 返回 True
+> 3. 如需重编 TE，用 CUDA 12.9 重编
+> 4. 验证通过后停 bf16 训练 → 切 blockwise FP8 → 从 404k ckpt resume → 验证 100 步
+>
+> **pretrain 职责**：只读监控 bf16 训练健康，不碰 CUDA/TE/训练配置。
 
 ## 进度快照（#4047 · 2026-12-03 13:28）
 
