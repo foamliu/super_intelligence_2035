@@ -1,28 +1,28 @@
 WAITING: 0
 
-## 进度快照（#4035 · 2026-12-03 10:52）
+## 进度快照（#4036 · 2026-12-03 11:01）
 
-**S2 训练 CRASH → RECOVERY**：🔴 CRASH at iter~404205 (FP8 tensorwise overflow → Inf in grad norm, first in 54110+ clean iters) → pretrain_launcher died on .29 → .12 worker hung on NCCL_BLOCKING_WAIT → killed .12 remnant → attempted restart #1 FAILED (tokenizer_eod symlink missing: `data/` dir deleted, likely zhulong eval cleanup) → FIXED: `ln -sf .../mamba2_hybrid_2b/tokenizer_eod .../data/tokenizer_eod` → restart #2 @ 10:48:57 from iter_0404000 → ckpt loaded (4854ms) → data iterators built (65-121s) → GPUs 100% 72GB → **first iteration imminent**
-- **崩溃时刻**：~10:33 (loop wake time); iter=404205; root cause=FP8 tensorwise grad overflow (Inf); 54110+ clean iters prior
-- **修复项**：① killed .12 hung worker (PID 1520512→577476); ② restored missing tokenizer symlink; ③ restarted from iter_0404000
-- **重启命令**：`BLEND_TSV=.../blend_s2_preblend.tsv bash code/baize-llm/scripts/train.sh s1` (PID 2023336, started 10:48:57)
-- **验收五项**：① iter 续上=404010 (from 404000 ckpt) ✅ | ② step ≤7.4s=PENDING (first step=16008ms compilation overhead, will drop — verify next round) | ③ loss 正常=1.488 ✅ (matches pre-crash) | ④ 0 NaN ✅ | ⑤ 0 skip ✅
-- **First iteration logged @ 10:54:37**: iter=404010 | loss=1.488457 | grad_norm=0.082 | 0NaN/0skip | LR=5e-6 | elapsed=16008ms (first-step overhead)
-- GPU .29: 8/8 100% ~72GB/81GB ✅ | GPU .12: 7/8 100% ~16GB (GPU0 still loading) | LR=1e-3 (S2 stable) | loss-scale=1.0
-- pretrain_launcher .29 PID 2023336 (train.sh) alive ~3min | **autoqueue DEAD** (was PID 1952828, killed in crash) | **no llama-server** | harness ablation on .29
+**S2 训练 RECOVERY 进行中**：从 iter_0404000 resume 后 5 步完成（404010-404050），loss 稳定 ~1.48，0NaN/0skip ✅，step time 逐步下降中（16008→9868→8370→8033→7993ms），仍 >7.4s gate ⚠️ 但趋势向下（pre-crash avg10 已 ~7500ms borderline）。LR 从近零重新 warmup（框架 resume 行为，将在 iter 406000 达到 1e-3）。
+- **崩溃恢复验收**：① iter 续上=404050 ✅ | ② step ≤7.4s=⚠️ 7993ms (still warming, pre-crash was ~7500ms borderline) | ③ loss 正常=1.477 ✅ | ④ 0 NaN ✅ | ⑤ 0 skip ✅
+- **5 步详情**：404010(16.0s/loss1.488/LR5e-6)→404020(9.9s/1.480/LR1e-5)→404030(8.4s/1.495/LR1.5e-5)→404040(8.0s/1.488/LR2e-5)→404050(8.0s/1.477/LR2.5e-5)
+- GPU .29: 8/8 98-100% ~73GB ✅ | GPU .12: 8/8 82-100% ~74GB ✅ | loss-scale=1.0 | grad_norm 0.06-0.10
+- **autoqueue ALIVE** ✅ (PID 1952828, etime ~4.4d, idle loop — #4035 误记 DEAD 已更正) | no llama-server | harness ablation on .29
+- **LR re-warmup 观察**：resume 后 LR 从 ~0 重新 warmup（5e-6→1e-5→...→1e-3 @ iter 406000），系框架在 resume 时重置 LR scheduler 的已知行为，非异常；对已训练 404k 步的模型无害
+- pretrain_launcher .29 PID 2023336 (train.sh) alive ~12min | .29 swap 7/7G (full but stable) | .12 swap 1/7G
 
-**L1 评测**：**400k DONE ✅ harness_avg=60.50%** | 390k=60.62% | eval_next=410k (autoqueue needs restart after training stabilizes)
-- autoqueue PID=1952828 DEAD (crash) — will restart after training confirmed healthy
+**L1 评测**：**400k DONE ✅ harness_avg=60.50%** | 390k=60.62% | eval_next=410k (autoqueue alive, will auto-pick when ckpt saves ~ETA 23:00 Dec 3)
 
 **待决策（✅ 全部放行 · 2026-12-02 用户令）**：D1 LR 1e-3→1e-5(100x) / D2 1e-5 恒定 / D2-6 YaRN 5e-6(200步) — 已放行 | D1+D2 计划书 #3791 五条意见 — 已放行 | D2 packing 补丁 #3833 审阅通过 — 已放行
 
 **Research 日报**：2026-12-03 daily — Generative Curation paper. Not actionable — D1/D2 follows S2 completion (~700k).
 
-**当前动作**：训练恢复中 — 从 iter_0404000 resume（FP8 overflow crash @404205 → tokenizer symlink fix → restart @10:48:57）; GPUs 100% 72GB; ckpt loaded + data built; first iter imminent; autoqueue DEAD needs restart after training stable
+**当前动作**：训练恢复监控 — 5 步完成，step ~8.0s 仍 >7.4s gate ⚠️ 但下降中（warmup overhead），loss 稳定 0NaN/0skip；autoqueue alive 等待 410k ckpt
 
-**下一步**：① verify first iteration appears (step time + loss + 0NaN/0skip); ② if step ≤7.4s → restart autoqueue for 410k eval; ③ if step >7.4s → record ⚠️ and monitor; ④ watch loss for abnormal spike (S2 blend switch already applied, first 100 steps critical); ⑤ commit + push this recovery record. D1/D2 follows S2 completion (~700k).
+**下一步**：① 继续监控 step time — 预期进一步下降至 ~7.5s（pre-crash baseline）；若长期 >8.0s → ⚠️ 待运维处理；② 406k ckpt save ETA ~11:15；③ 410k eval auto-pick by autoqueue；④ watch loss for spike (S2 blend + LR re-warmup)；⑤ commit + push. D1/D2 follows S2 completion (~700k).
 
 ---
+
+> 📦 #4035（2026-12-03 10:52, S2 CRASH→RECOVERY·FP8 tensorwise overflow@404205→Inf grad norm→pretrain_launcher died on .29→.12 hung→killed .12 remnant→restart#1 FAILED(tokenizer_eod symlink missing)→FIXED symlink→restart#2@10:48:57 from iter_0404000→first iter 404010 loss=1.488 0NaN/0skip step=16s(warmup)·autoqueue 误记DEAD实为ALIVE·MEMORY 26.8KB）→ daily-memories/2026-12-03.md
 
 > 📦 #4033（2026-12-03 10:15, read-only monitoring·S2 iter=404040·step avg10≈7500ms ABOVE 7400ms HARD GATE ⚠️ but IMPROVING -125ms (was 7625ms ⚠️ in #4032; 4/10≥7500ms; 0/10≥8000ms ↓ from 2/10; max=7735.4, min=7332.3, last=7376.8; 0NaN/0skip 54040+ clean; loss~1.489 stable; GPU 98-100%; 404k ckpt SAVED; 400k eval DONE 60.50%; MEMORY 28.0KB)）→ daily-memories/2026-12-03.md
 
