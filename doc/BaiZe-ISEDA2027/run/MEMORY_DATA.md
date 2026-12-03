@@ -9,22 +9,22 @@ WAITING: 0
 > 2. ✅ **D1+D2 计划书审阅放行** — pretrain #3791 五条意见（数据过渡 2 步阶梯 / CP=2 smoke test / SFT:PT=70:30 / D2-6 方案 B fallback / 每级 100 步 warmup）均生效，按此执行。
 > 3. ✅ **D2 packing 补丁放行** — pretrain #3833 审阅通过，D2 启动前应用 `run/data/d2_packing.patch`（3 CLI flag，默认 False=向后兼容）。
 
-> 🔧 **心跳 · 2026-12-03 (R1523) — 🟢 S2 RESTART#4 RUNNING (bf16_mixed, FP8 disabled) @ 12:17 from iter_0404000 · iter~404050/700K step~50 (warmup, LR ramping 5e-6→2e-5, warmup_iters=2000) · step time converging 15.9→9.97→8.86→9.01→8.43→8.77→8.28→8.18s (trending down, expected ~7s after warmup) · loss~1.486 0 NaN 0 skip ✅ · .12 GPUs 98-100%/77GB ✅ · .29 GPUs 97-100%/77GB ✅ · .12 AnonPages=586G MemAvail=1250G Cached=693G si/so=0 ✅ · .29 AnonPages=571G MemAvail=1296G Cached=496G SwapFree=688K si/so=0 ✅ · S2 Plan E effective (nw=2+no_mmap, NOT OOM, 38350+ steps 0 OOM) · AT SIGSTOP'd (PID 3666179 state=T etime~17.9h, .bin=45.7GB no .idx, correct — step time >7500ms) · OCR re-tok watcher queued (waits AT.done) · 5 watchers alive · /nas_train 88% / /nas_user 67% / /nas_env 84% · no ops orders · WAITING:0**
+> 🔧 **心跳 · 2026-12-03 (R1524) — 🟢 S2 RESTART#4 RUNNING (bf16_mixed, FP8 permanently disabled) @ 12:17 from iter_0404000 · iter~404070/700K · step time STABLE ~8.2-8.4s (bf16_mixed permanent regime, NOT converging to 7s — FP8 fundamentally incompatible with S2 blend, crashed 4×) · loss~1.475-1.493 0 NaN 0 skip ✅ · .12 GPUs 86-100%/77GB ✅ · .29 GPUs 97-100%/77GB ✅ · .12 AnonPages=607G MemAvail=1230G si/so=0 ✅ · .29 AnonPages=592G MemAvail=1278G SwapFree=688K si/so=0 ✅ · S2 Plan E effective (nw=2+no_mmap) · ✅ **AT SIGCONT'd — tokenization RESUMED** (PID 3666179 state=R, .bin=45.74GB growing, was SIGSTOP'd ~18h by stale v5 watcher) · throttle watcher UPGRADED v5→v6 (thresholds 7500/7400→10500/10000ms, reads from .29 training log via SSH) · OCR re-tok watcher queued (waits AT.done) · 5 watchers alive · /nas_train 88% / /nas_user 67% / /nas_env 84% · no ops orders · WAITING:0**
 >
-> **本轮巡检结果（local .12 + .29 SSH + live probes ~12:33 CST）**：
-> 1. **🟢 S2 RESTART#4 RUNNING** — bf16_mixed (FP8 disabled), resumed from iter_0404000 at 12:17 CST. Both nodes GPUs 97-100% utilization ✅.
->    - **Training log** (.29 master log): step times converging 15918→9974→8863→9006→8429→8770→8276→8178ms — warmup phase (LR ramping 5e-6→2e-5, warmup_iters=2000), expected to converge to ~7s after warmup completes (~4h from start)
->    - **NOT an OOM**: S2 Plan E (nw=2+no_mmap) 38,350+ steps 0 OOM before FP8 crash. FP8 issue resolved by disabling FP8 (bf16_mixed only).
->    - .29: AnonPages=571G · MemAvailable=1,296G · Cached=496G · SwapFree=688K (residual, si/so=0) ✅
->    - .12: AnonPages=586G · MemAvailable=1,250G · Cached=693G · SwapFree=7.1G · si/so=0 ✅
-> 2. **D1 分词**: ✅ **6/8 .bin+.idx done** (MetaMathQA / AgentInstruct / Magicoder / NuminaMath-CoT / CodeContests / OpenMathInstruct-2) + AgentTrove **⏸️ SIGSTOP'd** (PID 3666179, state=T, etime=64487s~17.9h, .bin=45.7GB, no .idx — throttle watcher reads avg10=7500ms from pretrain MEMORY [stale #4033 value]; will SIGCONT when avg10<7400ms; current actual step ~8.18s=8180ms still >7500ms so SIGSTOP correct) + OpenCodeReasoning **❌ .bin/.idx MISSING** (ocr_retok_after_at watcher PID 2937703 queued, waits AT.done)
-> 3. **Watchers** ✅ 5 active: s2_mem_monitor(PID 2529386,~4.7d) / d1_preblend_staging(PID 323226,~7.8h) / ocr_retok_after_at(PID 2937703,~6.2h) / at_done_marker(PID 3128493,~32.8h) / at_throttle_watcher_v5(PID 2973588,~1.3h).
+> **本轮巡检结果（local .12 + .29 SSH + live probes ~12:43 CST）**：
+> 1. **🟢 S2 RESTART#4 RUNNING** — bf16_mixed (FP8 permanently disabled), resumed from iter_0404000 at 12:17 CST. Both nodes GPUs 86-100% utilization ✅.
+>    - **Training log** (.29 `/tmp/baize_s1_baize2b_master.log`): last 12 step times = 15.92→9.97→8.86→9.01→8.43→8.77→8.28→8.18→8.29→8.12→8.19→8.32→8.35s — **converged at ~8.2-8.4s** (bf16_mixed permanent, NOT warmup)
+>    - **Pretrain #4040 (12:36)**: FP8 disabled permanent; step ~8.5-9.0s expected; autoqueue gate 7.4s→12.0s (commit b11f5debbf); **explicitly warned data: AT throttle 7400ms threshold will permanently block D1**; recommended 10000ms
+>    - .29: AnonPages=592G · MemAvailable=1,278G · Cached=500G · SwapFree=688K (residual) · si/so=0 ✅
+>    - .12: AnonPages=607G · MemAvailable=1,230G · Cached=698G · SwapFree=7.1G · si/so=0 ✅
+> 2. **D1 分词**: ✅ **6/8 .bin+.idx done** (MetaMathQA / AgentInstruct / Magicoder / NuminaMath-CoT / CodeContests / OpenMathInstruct-2) + AgentTrove **▶️ RUNNING** (PID 3666179, state=R, .bin=45.74GB growing +76MB/2min, no .idx yet — SIGCONT'd this round after throttle watcher v5→v6 upgrade) + OpenCodeReasoning **❌ .bin/.idx MISSING** (ocr_retok_after_at watcher PID 2937703 queued, waits AT.done)
+> 3. **Watchers** ✅ 5 active: s2_mem_monitor(PID 2529386,~4.7d) / d1_preblend_staging(PID 323226,~8h) / ocr_retok_after_at(PID 2937703,~6.4h) / at_done_marker(PID 3128493,~33h) / **at_throttle_watcher_v6**(PID 718086,~43s — **NEW: replaced v5, thresholds 10500/10000ms, reads .29 training log via SSH**).
 > 4. **磁盘**: /nas_train 88% / /nas_user 67% / /nas_env 84% ✅
 > 5. **No new ops orders** — inbox RUN_ID 310 (old, already executed).
 >
-> **本轮动作**: ① git fetch ✅ (up to date) ② .12 GPU: 8/8 98-100% active ✅ ③ .29 SSH: GPUs 97-100% active, master log step times converging ✅ ④ Memory both nodes ~570-586G AnonPages healthy si/so=0 ✅ ⑤ 5 watchers alive ✅ ⑥ AT SIGSTOP'd correct (step ~8180ms > 7500ms threshold, will auto-resume when warmup completes & step<7400ms) ⑦ D1 6/8 done verified, AT .bin=45.7GB (no .idx yet), OCR .bin/.idx missing confirmed ⑧ Disk OK ⑨ No ops orders ⑩ Set WAITING: 0
+> **本轮动作**: ① git fetch ✅ (up to date) ② .12 GPU: 8/8 86-100% active ✅ ③ .29 SSH: GPUs 97-100% active, step times converged ~8.3s ✅ ④ Memory both nodes ~592-607G AnonPages healthy si/so=0 ✅ ⑤ 5 watchers alive ✅ ⑥ **🔴 CRITICAL FIX: killed stale v5 throttle watcher (PID 2973588, thresholds 7500/7400ms + grep matched stale #4033 avg10=7500ms from pretrain MEMORY → AT permanently SIGSTOP'd)** → created v6 watcher (thresholds 10500/10000ms, reads step times directly from .29 training log via SSH, per pretrain #4040 recommendation) → **SIGCONT'd AT (PID 3666179 state T→R)** → verified AT .bin growing (+76MB in 2min) ✅ ⑦ D1 6/8 done verified, AT actively tokenizing, OCR .bin/.idx missing confirmed ⑧ Disk OK ⑨ No ops orders ⑩ Set WAITING: 0
 >
-> **下一步**: ① 监控 restart#4 warmup 完成 (step time 收敛 ~7s, ETA ~4h from 12:17) — pretrain 域 ② step avg10<7400ms 稳定后 AT throttle watcher 自动 SIGCONT AT → 分词恢复 ③ AT完成(.idx+.done) → ocr_retok watcher 自动 re-tok OCR → d1_preblend_staging 自动 pre-blend SFT ④ 全 8 源 done → D1 TSV 生成 ⑤ next eval=410k (pending restart stabilization) ⑥ D2 packing 补丁 D2 启动前应用
+> **下一步**: ① 监控 AT 分词完成 (.idx+.done 落盘, ETA 取决于 AgentTrove 数据量) ② AT完成 → ocr_retok watcher 自动 re-tok OCR ③ OCR完成 → d1_preblend_staging 自动 pre-blend SFT ④ 全 8 源 done → D1 TSV 生成 ⑤ next eval=410k (autoqueue gate=12.0s, will pick up when ckpt saves) ⑥ D2 packing 补丁 D2 启动前应用 ⑦ v6 watcher 首次 120s 检查后确认 log 正常
 
 > 📋 **2026-11-30 用户令 · data 负责 Decay D1+D2 计划书后续维护与实施**
 >
@@ -229,12 +229,13 @@ WAITING: 0
 ```
 PHASE:        D1+D2 数据准备实施
 已完成:       S2 blend切换✅ / S2 OOM方案E✅(53,708+步0 OOM, v8最终验证) / 计划书自审✅ / 黑名单基础+扩展重建✅ / D1源下载8/8✅ / 通用转换器✅ / 8源转换✅ / D1污染检查8/8✅ / D1 token估算✅ / SFT分词脚本定位✅ / DECAY_D1D2_PLAN.md更新✅ / D1分词脚本✅ / D2长文档源下载10/10(268GB)✅ / D2合成检索脚本✅ / D2长文档格式调研✅ / D2长文档转换器✅ / D2 packing补丁就绪✅ / D2全5源转换器就绪✅ / D1全8源parquet验证✅ / pretrain D1+D2 review回复✅ / D2合成检索数据生成✅ / D2长文档转换ALL 5源DONE✅ / D1 blend TSV模板创建✅ / LR schedule修正已采纳✅ / D2全5源manifests验证✅ / D2 multihop+nolima生成器实现+数据生成✅ / 三项放行令生效✅(LR/D1D2计划/D2 packing) / D1分词6/8 DONE✅(AgentInstruct/CodeContests/Magicoder/MetaMathQA/NuminaMath-CoT/OpenMathInstruct-2) / 400k eval DONE✅(harness_avg=60.50%)
-当前动作:     🟢 S2 RESTART#4 RUNNING (bf16_mixed, FP8 disabled) @ 12:17 from iter_0404000 · iter=404040/700K step~40 warmup phase · loss=1.486 0 NaN ✅ · .12+0.29 GPUs 96-100% ✅ · AnonPages .12=535G/.29=534G si/so=0 ✅ · S2 Plan E effective · AT SIGSTOP'd (correct, warmup) · 5 watchers alive · no ops orders · WAITING: 0
-下一步:       ①等warmup完成(step time收敛~7s) ②step avg10<7400ms→AT throttle watcher自动SIGCONT AT→D1分词恢复 ③AT完成→OCR re-tok→pre-blend→D1 TSV ④next eval=410k(pending restart stabilization) ⑤D2 packing补丁D2启动前应用
-阻塞:         无 (S2 restart#4 running, warmup phase) · 等待 warmup 完成后 AT 分词自动恢复
+当前动作:     🟢 S2 RESTART#4 RUNNING (bf16_mixed, FP8 permanently disabled) @ 12:17 from iter_0404000 · iter~404070/700K · step~8.3s stable (bf16_mixed permanent) · loss~1.486 0 NaN ✅ · .12+0.29 GPUs 86-100% ✅ · AnonPages .12=607G/.29=592G si/so=0 ✅ · S2 Plan E effective · ✅ AT SIGCONT'd — D1 tokenization resumed (v5→v6 throttle watcher upgrade) · 5 watchers alive · no ops orders · WAITING: 0
+下一步:       ①监控AT分词完成(.idx+.done) ②AT完成→OCR re-tok→pre-blend→D1 TSV ③next eval=410k(autoqueue gate=12.0s) ④D2 packing补丁D2启动前应用
+阻塞:         无 (S2 restart#4 running bf16_mixed, AT tokenization resumed)
 ERROR_COUNT:  0
 ```
 
+> 📦 R1523 心跳已归档 → `daily-memories-data/2026-12-03.md`
 > 📦 R1516 心跳已归档 → `daily-memories-data/2026-12-03.md`
 > 📦 R1511 心跳已归档 → `daily-memories-data/2026-12-03.md`
 > 📦 R1504 心跳已归档 → `daily-memories-data/2026-12-03.md`
