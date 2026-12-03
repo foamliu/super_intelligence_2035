@@ -101,28 +101,29 @@ WAITING: 0
 > - loss 稳定 ~1.45-1.50
 > - MemAvailable 始终 > 800G，si/so = 0
 
-## 进度快照（#4107 · 2026-12-04 05:40）· WAITING=0
+## 进度快照（#4108 · 2026-12-04 05:50）· WAITING=0
 
-**本轮成果**（600k 专项 P8 · 第十五轮调研 · TE v2.18 原生 blockwise + PyTorch 2.10 + MCore CUDA Graph 官方文档 + NCCL 配置分析 + step time 刷新）：
-1. **🔴 TE v2.18 Release Notes 逐条核验**（GitHub v2.18, 2026-08-11）：#3171 **原生 FP8 block scaling in GroupedLinear+fusible ops**（消除手动 patch！）· #3172 block-scaling autograd 精度修复 · #3193 fused CE backward 精度修复 · #3132 SwiGLU 融合 kernel · #3186 cuDNN attention 前向改进 · #2898 THD attention CUDA Graph 支持。**v2.18 = 最优先升级目标**（含 v2.16 的 #2620 Mixed FP8）
-2. **PyTorch 2.10 核验**（pytorch.org blog, 2026-01-21）：combo-kernels 水平融合需 torch.compile（我们未用）→ 对当前 step time 直接贡献有限，**不优先**
-3. **MCore CUDA Graph 官方文档确认**（docs.nvidia.com megatron-bridge 0.7.1）：`cuda_graph_impl=transformer_engine` + `cuda_graph_scope=["mamba"]` = 仅捕获 24/56 Mamba2 层。静态形状✅ · NCCL_GRAPH_REGISTER=0 已设✅ · 但本地 MCore 0 匹配 → 需升级 Bridge≥0.7.1+MCore≥0.18（高风险）
-4. **NCCL 配置深度分析**：当前 NCCL_NVLS_ENABLE=0（因 .12 FM dead）· 缺 NCCL_BUFFSIZE(默认4MB→建议8MB) · 缺 NCCL_NET_GDR_LEVEL(建议5) · 缺 NCCL_MIN_NCHANNELS(建议16)。零代码实验方案已制定
-5. **step time 刷新**：avg60=8.01s(523k) · avg10=8.08s · min7.68/max8.47 · 高方差=harness争抢特征 · iter~407000 · loss~1.95 · 0NaN/0skip · loadavg=22.24(2个harness SWE-bench进程)
-6. **harness 争抢定量更新**：基线7.73s→当前8.01s = **+280ms(+3.6%)**（上轮+200ms，加剧）
-7. **候选总表**：18 项 · 24 官方来源
-8. **达标路径（更新）**：全叠加(消除harness280ms+NCCL100ms+BIAS/CE50ms+TE v2.18 30ms+Mixed FP8 100ms+NVLS80ms+CUDA Graph100ms)=≈6.99s(600k) ✅勉强达标；缺任何一项差0.2-0.5s
-9. **报告更新**：`report_pretrain_throughput_600k_zh.html` §15（新增 ~120 行 · 总 15 轮 · 18 候选 · 24 官方来源）
+**本轮成果**（600k 专项 P9 · 第十六轮调研 · TE GEMM 官方基准 + GPU 功耗墙 + NVLink 拓扑 + harness 消除 + 新候选 #19/#20）：
+1. **🔴 TE GEMM Profiling Tutorial 官方基准**（docs.nvidia.com · 官方）：H200 NVL(Hopper SM90)·5B·24层：FP8 Block Scaling **1.40x** vs BF16，FP8 DelayedScaling(tensorwise) **1.69x** → **blockwise vs tensorwise GEMM 层面差距 = 20.6%**。我们实测 step 层面 13.0% → GEMM 占比约 63%。**⚠️ Hopper cuBLAS 不支持 pre-quantized blockwise** → 无法通过预量化消除开销。0.9s 代价分解：GEMM kernel ~570ms + 量化开销 ~200ms + 通信/其他 ~130ms
+2. **GPU 功耗墙分析**：8×H100 SXM5 全部运行在 700W TDP 上限（685-696W），SM 时钟 1695-1920 MHz 变异 = 功耗墙频率波动（非热降频，温度 57-64°C）。**已达硬件功耗天花板** → 优化方向应减少非计算开销
+3. **NVLink 拓扑与 NUMA 分析**：NV18 全互连(900GB/s)✅ · NUMA 0(GPU0-3)/NUMA 1(GPU4-7) · **❌ 无 numactl 绑定** · **❌ 无 NCCL_P2P_LEVEL**。新增候选 #19(NUMA 绑定 −20~−100ms) #20(NCCL_P2P_LEVEL=NV18 −10~−50ms 零代码)
+4. **harness 竞争消除确认**：harness 进程已退出（grep BAIZE_HARNESS 返回空）· loadavg 26.72→24.59·step time 仍~8.0s（loadavg 回落中，需等完全回落重测基线）
+5. **NCCL 当前配置确认**：train.sh L246 `NCCL_NVLS_ENABLE=0`(因.12 FM dead) · 无 BUFFSIZE/GDR_LEVEL/MIN_NCHANNELS/P2P_LEVEL
+6. **TE v2.18 Release Notes 二次确认**：#3171 原生 blockwise GroupedLinear+fusible · #3172 autograd 修复 · #3193 fused CE 精度修复 · #3132 SwiGLU 融合 · #3203 communication+GEMM overlap GIL 修复 · #3143 GroupedLinear+CUDA Graph+cuBLASLt 改进
+7. **候选总表更新**：20 项 · 26 官方来源
+8. **达标路径（更新·偏保守）**：基线 7.73s → 全叠加(NCCL 150ms + BIAS/CE 50ms + TE v2.18 30ms + MixedFP8 150ms + NVLS 80ms + CUDAGraph 100ms + NUMA 50ms) = **≈7.12s(589k)** ⚠️ 略低于 600k 目标。**风险评估**：blockwise GEMM 开销是硬件级限制，600k 裕度极窄(<100ms)，需全部优化项叠加且每项达上限。若 Mixed FP8 效果低于预期 → TODO(BLOCKED: 上限 ~589k)
+9. **报告更新**：`report_pretrain_throughput_600k_zh.html` §16（新增 ~110 行 · 总 16 轮 · 20 候选 · 26 官方来源）
 
-**训练状态**：iter ~407000/700000 · step avg60=8.01s(523k) · loss~1.95 · 0NaN/0skip · NVLS(.29)=OK / NVLS(.12)=FAILED · loadavg=22.24(harness 争抢) · ckpt iter_0406000 已落盘
+**训练状态**：iter ~407000/700000 · avg10≈8.01s(523k) · loss~1.95 · 0NaN/0skip · NVLS(.29)=OK / NVLS(.12)=FAILED · loadavg=24.59(harness 已退出,回落中) · ckpt iter_0406000 已落盘
 
-**下轮计划**：① **🔴 请运维在 .12 执行 `sudo systemctl restart nvidia-fabricmanager`**（最高优先 · 零代码 · 预期 −30~−150ms）→ ② 停训 → Arm-0 基线重测（等 harness 完成或无干扰时段）→ ③ Arm-1 NCCL 调优(BUFFSIZE=8MB+GDR_LEVEL=5+MIN_NCHANNELS=16) → ④ Arm-2 BIAS_ACT+CE_FUSION → ⑤ **TE v2.18 升级**（原生 blockwise+去patch+精度修复，同时获得 v2.16 Mixed FP8 能力）→ ⑥ Arm-3 Mixed FP8(Mamba blockwise+MLP tensorwise) → ⑦ MCore升级+CUDA Graph(Mamba) → ⑧ 恢复 production 验收五件
+**下轮计划**：① 等 loadavg 完全回落(~10min) → 停训 → **Arm-0 基线重测**（blockwise 默认，≥50步 avg50，确认无干扰基线）→ ② **Arm-1 NCCL 调优**(BUFFSIZE=8MB+GDR=5+CHANNELS=16+P2P_LEVEL=NV18 · 零代码 · 预期−45~−230ms) → ③ Arm-2 BIAS_ACT+CE_FUSION → ④ **TE v2.18 升级**(原生blockwise+去patch+精度修复+获得MixedFP8) → ⑤ Arm-3 Mixed FP8(Mamba blockwise+MLP tensorwise) → ⑥ 恢复 production 验收五件 · 🔴 阻塞：NVLS恢复需运维sudo
 
-**报告**：`reports/report_pretrain_throughput_600k_zh.html`（~115KB · 15 轮 · 18 候选 · 24 官方来源）
+**报告**：`reports/report_pretrain_throughput_600k_zh.html`（~122KB · 16 轮 · 20 候选 · 26 官方来源）
 **备份**：`/nas_train/app.e0031982/perf_exp_backup_20261204_0001/`（上轮备份仍有效）
 
 ---
 
+> 📦 #4107（2026-12-04 05:40, 600k P8 第十五轮 · TE v2.18原生blockwise+PyTorch 2.10+MCore CUDA Graph+NCCL分析 · 18候选24来源）→ daily-memories/2026-12-04.md
 > 📦 #4106（2026-12-04 05:35, 600k P7 第十四轮 · TE v2.16核验+MCore代码级核验+NCCL调优+Harness争抢 · 15候选21来源）→ daily-memories/2026-12-04.md
 > 📦 #4105（2026-12-04 05:25, 600k P6 第十三轮 · NVLS根因发现+TE CUDA Graph Mamba+精确实测 · 13候选19来源）→ daily-memories/2026-12-04.md
 > 📦 #4099（2026-12-04 04:40, 600k P4 TE CustomRecipe 发现 + train.sh 9 旋钮 + 报告第十轮）→ daily-memories/2026-12-04.md
