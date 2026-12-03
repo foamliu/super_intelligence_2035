@@ -43,30 +43,34 @@ WAITING: 1
 >
 > **pretrain 职责**：只读监控 bf16 训练健康，不碰 CUDA/TE/训练配置。
 
-## 进度快照（#4051 · 2026-12-03 14:08）
+## 进度快照（#4052 · 2026-12-03 14:16）
 
-### 🔴 BLOCKER — blockwise FP8 不可用（CUDA 12.8 < 12.9）· 等运维决策 A/B/C
+### 🔴 BLOCKER — blockwise FP8 不可用（CUDA 12.8 < 12.9）· 等运维升级
 
 **用户令**：停 bf16 → 改 blockwise FP8 → 从 404k resume。
-**调查结论**：blockwise FP8 无法启动。TE `is_fp8_block_scaling_available()`=False, reason="requires CUDA >= 12.9"。平台 CUDA=12.8（`ls /usr/local/cuda-12.9*`=空，14:08 复查仍无）。tensorwise FP8 在 iter 404205 确定性 overflow 崩溃。P-9.9 历史印证。
-**运维令**（commit 2e484f5c88）：CUDA 12.9 升级由运维直接执行，pretrain 只读监控。14:08 复查 `/usr/local/cuda-12.9*`仍不存在 → 运维尚未开始升级。
+**调查结论**：blockwise FP8 无法启动。TE `is_fp8_block_scaling_available()`=False, reason="requires CUDA >= 12.9"。平台 CUDA=12.8（`ls /usr/local/cuda-12.9*`=空，14:14 复查仍无）。tensorwise FP8 在 iter 404205 确定性 overflow 崩溃。
+**运维令**（commit 2e484f5c88）：CUDA 12.9 升级由运维直接执行，pretrain 只读监控。14:14 复查 `/usr/local/cuda-12.9*`仍不存在 → 运维尚未开始升级。
 
 **bf16 训练健康运行**（未停）：
-- iter =404770/700000（+770 since restart@404000）· step avg10≈8.15s（8064-8224ms bf16_mixed 稳态）· loss≈1.451 · **0 NaN / 0 skip**（worker log 全 0）· grad norm ~0.06（404760 一过性 spike 0.663→次步回 0.068，无 skip）· GPU 8/8 98-100% 77GB/81GB · PID 104204 alive (~1h50m) · .29 avail=1070G si/so=0 load=22.85 · .12 mem healthy（data R1536 报告）。
-- LR warmup 770/2000 (3.85e-4) → peak 1e-3 @406k ETA ~17:00。
+- iter =404820/700000（+820 since restart@404000）· step avg10≈8.18s（8064-8302ms bf16_mixed 稳态）· loss≈1.462 · **0 NaN / 0 skip**（worker log 全 0）· grad norm ~0.063（404760 一过性 spike 0.663→次步回 0.068，无 skip）· GPU 8/8 93-100% 77GB/81GB · PID 104204 alive (~2h) · .29 avail=1063G si/so=0 load=23.75 · .12 avail=1025G load=29.19（data 线活跃）。
+- LR warmup 820/2000 (4.10e-4) → peak 1e-3 @406k ETA ~17:00。
+- TFLOP/GPU ~890（master log 实测）。
 
 **待运维决策**：
 - A. 升级 CUDA→12.9+（系统级，需重编 TE）→ blockwise FP8 可用
 - B. 修复 tensorwise FP8 overflow（skip batch / 更激进 grad clip / amax max+history=1）
-- C. 继续 bf16_mixed（step ~8.15s, S2 ETA ~Dec 31）
+- C. 继续 bf16_mixed（step ~8.18s, S2 ETA ~Dec 31）
 
 **L1 评测**：400k DONE 60.50% | eval_next=410k（autoqueue PID 1498708 idle, gate=12.0s）。
 **ckpt**：last=404000(10:10) | next=406000(ETA~17:00)。
+**research 日报 12-03**：pretrain 建议为数据清洗 A/B（GC-Cascade / DoReMi / Nemotron-CC），属 data 线范畴，本轮不行动。
 
 **当前动作**：① 只读监控 bf16 训练健康 ② 等运维 CUDA 12.9 升级 + 决策 A/B/C ③ commit + push。
 **下一步**：① 等运维升级 CUDA 12.9 + 决策 ② 406k ckpt ETA ~17:00 ③ 410k eval auto-pick ETA ~02:00 Dec 4。
 
 ---
+
+> 📦 #4051（2026-12-03 14:08, read-only monitoring bf16 healthy iter 404770 step 8.15s loss 1.451 0NaN/0skip + CUDA 12.9 not yet installed + WAITING=1）→ daily-memories/2026-12-03.md
 
 > 📦 #4050（2026-12-03 13:59, read-only monitoring bf16 healthy iter 404710 step 8.17s loss 1.445 0NaN/0skip + CUDA 12.9 not yet installed + WAITING=1）→ daily-memories/2026-12-03.md
 
