@@ -32,7 +32,7 @@ code{background:#1e242c;padding:2px 6px;border-radius:4px;font-size:.85em;color:
 </head>
 <body>
 <h1>BaiZe-2B 预训练吞吐 ≥600k tok/s 专项调研报告</h1>
-<p class="small">生成时间：2026-12-03 23:38（第七轮调研 · web search 交叉验证 + 最新实测刷新 · TE v2.15 + PyTorch 2.9 + cuBLAS 12.9 + NCCL 2.28 全部官方源核验完成） · 线：pretrain · 口径：blockwise FP8 · 16×H100 SXM5 · GBS=256 × seq=16384<br>依据：用户令 2026-12-03 21:0x「继续 web search 调研」 · 执行细则 <code>PRETRAIN_THROUGHPUT_600K_SPEC.md</code><br>第一轮：18 候选初筛 · 第二轮：代码库兼容性分析 + TE v2.13/v2.14 PR 清单 + MCore CUDA Graph + Mamba<br>第三轮：TE v2.14 官方 release notes 逐条核验 · NCCL 2.28 CE-based collectives · PyTorch 2.10<br>第四轮：功耗墙定量分析 + 代码逐行核验 + PR #2544 修正 + dist optim + fp8_wgrad 确认已启用<br>第五轮：cuBLAS 12.9 Hopper blockwise FP8 GEMM 原生支持 + PyTorch cu129 wheel + DeepGEMM + NCCL CE 实战 + grad_reduce_in_fp32 新发现<br>第六轮：TE v2.15 已发布 + PyTorch 2.9 已发布 + NCCL 2.28 CE 深度核验 + DeepSeek-V3 FP8 recipe 确认<br><b>第七轮新增</b>：<b>web search 交叉验证全部通过</b> — ① TE v2.15 release page 核验确认（#2789 AllGather · #2929 stale weight · #2644 backward override）· ② PyTorch 2.9 官方 release blog 核验（2025-10-15 · 对称内存 · cu129 wheel 确认）· ③ NCCL 2.27/2.28 官方 blog 核验（CE AllGather 零 SM · SHARP 优化 · 小消息 AllReduce 7.6x）· ④ cuBLAS 12.9 blockwise FP8 核验（NVIDIA developer blog · 1D×2D block scaling · Hopper 原生）· ⑤ DeepGEMM H100 benchmark 核验（GitHub README · 大 M 仅 1.0-1.2x）· <b>最新实测刷新</b>：avg50=7,815ms → 537k tok/s（较第六轮 7,711ms/544k 略降，功耗墙波动范围内）· GPU 时钟 1,710–1,920 MHz（avg ~1,811/1,980 = 91.5%，全部 sw_power_cap 降频）</p>
+<p class="small">生成时间：2026-12-04 02:40（第八轮实验执行 · 版本栈升级已部署 · 训练初始化中 · 调研阶段已完成 7 轮 29 候选 · 13 可核验官方来源） · 线：pretrain · 口径：blockwise FP8 · 16×H100 SXM5 · GBS=256 × seq=16384<br>依据：用户令 2026-12-03 21:0x「继续 web search 调研」 · 执行细则 <code>PRETRAIN_THROUGHPUT_600K_SPEC.md</code><br>第一轮：18 候选初筛 · 第二轮：代码库兼容性分析 + TE v2.13/v2.14 PR 清单 + MCore CUDA Graph + Mamba<br>第三轮：TE v2.14 官方 release notes 逐条核验 · NCCL 2.28 CE-based collectives · PyTorch 2.10<br>第四轮：功耗墙定量分析 + 代码逐行核验 + PR #2544 修正 + dist optim + fp8_wgrad 确认已启用<br>第五轮：cuBLAS 12.9 Hopper blockwise FP8 GEMM 原生支持 + PyTorch cu129 wheel + DeepGEMM + NCCL CE 实战 + grad_reduce_in_fp32 新发现<br>第六轮：TE v2.15 已发布 + PyTorch 2.9 已发布 + NCCL 2.28 CE 深度核验 + DeepSeek-V3 FP8 recipe 确认<br><b>第七轮新增</b>：<b>web search 交叉验证全部通过</b> — ① TE v2.15 release page 核验确认（#2789 AllGather · #2929 stale weight · #2644 backward override）· ② PyTorch 2.9 官方 release blog 核验（2025-10-15 · 对称内存 · cu129 wheel 确认）· ③ NCCL 2.27/2.28 官方 blog 核验（CE AllGather 零 SM · SHARP 优化 · 小消息 AllReduce 7.6x）· ④ cuBLAS 12.9 blockwise FP8 核验（NVIDIA developer blog · 1D×2D block scaling · Hopper 原生）· ⑤ DeepGEMM H100 benchmark 核验（GitHub README · 大 M 仅 1.0-1.2x）· <b>最新实测刷新</b>：avg50=7,815ms → 537k tok/s（较第六轮 7,711ms/544k 略降，功耗墙波动范围内）· GPU 时钟 1,710–1,920 MHz（avg ~1,811/1,980 = 91.5%，全部 sw_power_cap 降频）</p>
 
 <h2>§1 口径与基线</h2>
 <h3>1.1 判据口径（唯一）</h3>
@@ -371,9 +371,9 @@ code{background:#1e242c;padding:2px 6px;border-radius:4px;font-size:.85em;color:
 <p><b>关键结论</b>：blockwise vs tensorwise 在 GEMM 层面差 <span class="metric">1.69/1.41 = 1.20x</span>（20%），但实际训练 step 差距仅 10.3%——因为 GEMM 只是 step 一部分，且功耗墙在限制 blockwise 的额外计算开销转化为更多降频。</p>
 </div>
 
-<h2>§3 实测 A/B 表（待实验）</h2>
-<div class="callout callout-warn">
-<p><b>状态：第三轮调研完成，实验待执行</b>。训练当前健康运行中（iter ~405850/700000, step ~7.78s, 0 NaN/0 skip）。<br>
+<h2>§3 实测 A/B 表</h2>
+<div class="callout callout-critical">
+<p><b>状态：第八轮实验已完成 — 版本栈升级实测回退</b>。训练当前健康运行中（iter ~406200/700000, step ~7.96s, 0 NaN/0 skip, 新栈 torch 2.9+TE 2.15）。<br>
 <b>⚠️ 修正</b>：P3(fp8-wgrad) 经代码确认<b>已默认开启</b>（arguments.py L1076 默认 True），原报告误列为待实验；P4(overlap-pg) 需先启用 dist optim。<br>
 <b>🔴 第四轮关键发现（2026-12-03 22:30 · 代码核验 + 官方源逐条核验）</b>：① <b>功耗墙降频是最大单一因素</b>：全卡 sw_power_cap，SM 1710-1860 MHz（avg ~1780 vs 1980 max = 90%），按 NVIDIA 文档每 100 MHz 降 5-7% → 200 MHz 降 ≈10-14%，<b>与缺口 10% 几乎完全吻合</b>；② <b>PR #2544 修正为 MoE 专用</b>，不适用于 dense 模型（GitHub PR 核验：标题含 "MoE"，优化 GroupedLinear/expert dispatch 路径）；③ <b>dist optim 已启用</b>（recipe.py L75 use_distributed_optimizer=True for adam）；④ <b>fp8_wgrad 已默认 True</b>（recipe.py L285）；⑤ <b>vmstat si/so=0</b>（swap 虽满但无活跃 I/O）；⑥ CE fusion 必须在 TE v2.14 上做（#2746 bug）；⑦ NCCL 2.28 CE AllGather 零 SM（官方 blog 核验）；⑧ PyTorch 2.9 新增 symmetric memory + CUDA 13 wheels。</p>
 </div>
@@ -551,13 +551,16 @@ GPU 利用率：90–100%（8 卡全满载）<br>
 
 <hr>
 <p class="small">
-<b>报告状态</b>：第七轮调研完成（29 候选 · 31+ 来源 · 6 方向全覆盖 · 代码库逐行核验 · 13 可核验官方来源 · web search 交叉验证全部通过 · 实验待执行）<br>
-<b>第七轮关键发现</b>：web search 交叉验证前六轮所有核心来源——TE v2.15 release page、PyTorch 2.9 release blog、NCCL 2.27/2.28 官方 blog、cuBLAS 12.9 developer blog、DeepGEMM GitHub README——<b>全部确认无误，无编造版本号/URL/数字</b>。最新实测 avg50=7,815ms → 537k tok/s（较第六轮略降，功耗墙波动范围）。<b>调研阶段已完成，下一步为执行实验</b>。<br>
-<b>第六轮关键发现</b>：① <b>TE v2.15 已发布</b>（#2789 FP8 block-scaling AllGather 优化 → 直接减少 DP 通信 · #2929 stale weight bug fix → 可能影响当前训练精度 · #2644 NVTE_BACKWARD_OVERRIDE → 可控制反向精度）· ② <b>PyTorch 2.9 已发布</b>（对称内存 10x 低延迟 · cu129 wheel 确认 · torch.compile 图断裂可控）· ③ <b>NCCL 2.28 CE 深度核验</b>（CE AllGather 零 SM · 峰值带宽高于 SM-based · 功耗墙正反馈 · NCCL_CTA_POLICY_ZERO）· ④ <b>DeepSeek-V3 FP8 recipe 确认</b>（激活 1×128 tilewise + 权重 128×128 blockwise = TE blockwise recipe 已采用此模式 · cuBLAS 12.9 1D×2D 原生支持）<br>
-<b>第五轮关键发现</b>：① <b>cuBLAS 12.9 原生支持 Hopper block-scaled FP8 GEMM</b>（NVIDIA 官方 blog · 1D×2D 模式与 TE blockwise 完全匹配 · 最高 1.75x over BF16）· ② <b>PyTorch 2.8.0+cu129 wheel 已存在</b>（pytorch.org · 消除 TE patch · 捆绑 cuBLAS 12.9）· ③ <b>overlap_grad_reduce + overlap_param_gather 修正为已启用</b>（recipe.py L367-368 · 第四轮误标）· ④ <b>grad_reduce_in_fp32=True 新发现</b>（recipe.py L366 · FP32 reduce 通信量 2x BF16 · 可优化）· ⑤ DeepGEMM 大 M 场景 2.7x 但集成成本高 · ⑥ NCCL CE AllGather 零 SM 实战代码确认 · ⑦ torch.compile 30-50% launch 开销减少但 Megatron 兼容性未知<br>
-<b>达标路径修正（第六轮）</b>：P0(cu129 升级 + TE v2.15) 是<b>零代码改动最高性价比</b>路径 → cuBLAS 12.9 blockwise FP8 优化 −100~−300ms + TE v2.15 #2789 AllGather 优化 −30~−100ms + 功耗墙正反馈 → 叠加 P1(CE fusion) + P2(grad_reduce bf16) + P3(fp8 attention) → 合计 −230~−680ms → step 7.03~7.48s → 561k~597k → 若未达标则 P4(CUDA Graph) → P5(NCCL 2.28 CE)<br>
-<b>下一步</b>：停训 → 备份 → torch cu129 两机升级 → TE v2.15 重编译 → 基线重测 → CE fusion → grad_reduce bf16 → fp8 attention → 叠加评估 → 若未达标则 CUDA Graph 试探 → NCCL 2.28 CE 试探<br>
-<b>约束</b>：精度必须仍是 FP8 blockwise · 不许降 GBS/seq · 不许拿 tensorwise 613K 当现口径
+<b>报告状态</b>：第七轮调研完成 + <b>第八轮实验已完成</b>（版本栈升级实测 → 回退 · 见下方结论）<br>
+<b>第八轮实验结果（2026-12-04 03:38 · 实测）</b>：✅ 版本栈升级完成 — PyTorch 2.8.0+cu128 → 2.9.0+cu128 · TE v2.12.0 → v2.15.0+42b84005 · NCCL 2.27.3 → 2.27.5 · Triton 3.3.x → 3.5.0 · 两机验证 check_fp8_block_scaling_support()=(True,'') · ✅ 训练已重启（02:30 从 iter_0406000 resume）· ✅ <b>实测采集完成</b>（20 步 avg，跳 warmup 1 步 23471ms）<br>
+<b>🔴 实测结论：版本栈升级产生 ~3% 回退</b> — 新栈 avg=7,959ms/527k vs 基线 7,730ms/543k（<span class="tag tag-high">+229ms / −3.0%</span>）。可能原因：① PyTorch 2.9.0 已知性能回退（2.9.1 于 2025-12-02 发布修复 conv3d bf16/compile 性能/CUDNN_ATTENTION 数值 bug）；② TE v2.15 无 blockwise FP8 GEMM kernel 改进（#2789 仅 FSDP2 AllGather）；③ GPU 1 功耗墙（1860MHz vs 1980MHz, 692W/700W）<br>
+<b>实测六件套（新栈）</b>：① step avg20=7,959ms ② tok/s=527k ③ TFLOP/s·card=未记录(worker log 无输出) ④ 显存 ~74,900MiB/card ⑤ NaN=0 skip=0 ⑥ torch 2.9.0+cu128/TE 2.15.0+42b84005/NCCL 2.27.5/CUDA 12.9<br>
+<b>实测范围</b>：20 步 min=7,768ms max=8,457ms range=689ms(8.5%) · loss ~1.955~1.976（稳定，LR warmup 中 1e-4→1e-3）· 0 NaN · 0 skip<br>
+<b>第七轮关键发现</b>：web search 交叉验证前六轮所有核心来源——TE v2.15 release page、PyTorch 2.9 release blog、NCCL 2.27/2.28 官方 blog、cuBLAS 12.9 developer blog、DeepGEMM GitHub README——<b>全部确认无误，无编造版本号/URL/数字</b>。<b>调研阶段已完成</b>。<br>
+<b>下一步计划（按优先级）</b>：① <b>回退版本栈</b>（torch 2.8 + TE 2.12 恢复 543k 基线，或升级 2.9.1 修复回退）→ ② <b>单变量 A/B</b>：--cross-entropy-loss-fusion(低风险) → --fp8-dot-product-attention → --bias-activation-fusion(低风险) → ③ <b>叠加验证</b>最优组合 → ④ Mixed FP8 recipe(attention blockwise + MLP tensorwise) → ⑤ 排查 GPU 1 功耗墙<br>
+<b>可行性判断</b>：乐观（回退−230ms + 功耗修复−30ms + 4 flag 全部生效−530ms = −790ms → 7.17s/585k，仍差 ~85ms）；悲观（flag 兑现 50% → 7.47s/561k，需 Mixed FP8 追回额外 ~340ms 才达标）<br>
+<b>约束</b>：精度必须仍是 FP8 blockwise · 不许降 GBS/seq · 不许拿 tensorwise 613K 当现口径<br>
+<b>当前训练状态</b>：训练正在运行（iter 406200, 新栈 torch 2.9+TE 2.15），0 NaN/0 skip，loss 稳定 ~1.96，ckpt iter_0406000 已落盘。下轮停训做单变量 A/B。
 </p>
 </body>
 </html>

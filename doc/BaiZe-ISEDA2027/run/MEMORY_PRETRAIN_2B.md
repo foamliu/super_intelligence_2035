@@ -101,53 +101,25 @@ WAITING: 0
 > - loss 稳定 ~1.45-1.50
 > - MemAvailable 始终 > 800G，si/so = 0
 
-## 进度快照（#4094 · 2026-12-04 00:15）· WAITING=0
+## 进度快照（#4095 · 2026-12-04 03:40）· WAITING=0
 
-### 🔄 600k 吞吐专项 P0 执行中：torch 2.9.0+cu128 + TE v2.15 升级 · 训练已停（实验窗口）
+### 🔴 600k 吞吐专项 P0 实验完成：版本栈升级回退 3% · 训练健康运行中
 
-**事故记录**：训练于 2026-12-03 23:59 收到 SIGTERM 停止（上一轮 cline 结束导致子进程被杀）。最后 iter=406910, step~7.75s, loss~1.979, 0NaN/0skip。.12 有残留 torchrun 进程（GPU 占用 75GB×5），已清理。两机 GPU 全空闲。
+**实验结论**：torch 2.9.0+TE 2.15 版本栈升级实测 **7.96s/527k**，比基线 7.73s/543k **慢 3%（+229ms）**。TE v2.15 无 blockwise FP8 GEMM kernel 改进（#2789 仅 FSDP2 AllGather）；PyTorch 2.9.0 有已知性能回退（2.9.1 于 2025-12-02 发布修复）。
 
-**升级进度**（P0 实验臂 = 版本栈升级，已备份 configs 到 `/nas_train/app.e0031982/perf_exp_backup_20261204_0001/`）：
+**六件套**（新栈，20 步 avg，跳 warmup 1 步 23471ms）：① step=7959ms ② tok/s=527k ③ TFLOP未记录 ④ 显存~74.9GB ⑤ 0NaN/0skip ⑥ torch 2.9.0+cu128/TE 2.15.0+42b84005/NCCL 2.27.5/CUDA 12.9
 
-| 项 | 旧版本 | 新版本 | 状态 |
-|:--|:--|:--|:--|
-| PyTorch | 2.8.0+cu128 | **2.9.0+cu128** | ✅ 两机已装（共享 NFS conda env） |
-| NCCL | 2.27.3（随 torch 2.8） | **2.27.5**（随 torch 2.9） | ✅ 已升级 |
-| Transformer Engine | v2.12.0+patch | **v2.15**（commit 42b84005）+patch | 🔄 .29 编译中（/tmp/te_rebuild_29.log） |
-| Triton | 3.3.x | **3.5.0** | ✅ 随 torch 2.9 升级 |
-| CUDA runtime | 12.9 | 12.9（不变） | ✅ |
-| quantization.py patch | cudaRuntimeGetVersion | 同（已移植到 v2.15） | ✅ |
+**训练状态**：iter=406200/700000 · step~7.96s · loss~1.96 · 0NaN/0skip · LR warmup 中（1e-4→1e-3）· ckpt iter_0406000 已落盘 · GPU 1 功耗墙 1860MHz/692W
 
-**TE v2.15 关键改进**（来源：NVIDIA 官方 release notes https://docs.nvidia.com/deeplearning/transformer-engine-releases/release-2.15/release-notes/index.html）：
-- #2789: 优化 FP8 block-scaling AllGather（FSDP2 通信开销降低）
-- #2644: NVTE_BACKWARD_OVERRIDE=high_precision|dequantized（反向精度可控）
-- #2929: 修复 stale columnwise weight 数值 bug
-- #2432: Flash Attention 4 支持
-- #2719: MXFP8 attention 支持
-- #2820: NVFP4 amax compute kernel 性能优化
+**下一步**：① 回退版本栈或升级 2.9.1 → ② 单变量 A/B（--ce-fusion 低风险 → --fp8-dot-product-attention → --bias-activation-fusion）→ ③ 叠加验证 → ④ Mixed FP8 recipe → ⑤ 排查 GPU 1 功耗墙
 
-**PyTorch 2.9 关键改进**（来源：PyTorch 官方 blog 2025-10-15）：
-- 对称内存（symmetric memory）支持多 GPU 算子编程（NVLink/RDMA）
-- 稳定版 libtorch ABI
-- torch.compile graph break 控制
+**报告**：`reports/report_pretrain_throughput_600k_zh.html`（已更新第八轮实测结果 + 回退结论 + 下一步计划）
 
-**发现的快速配置增益**（train.sh 当前未使用的 launcher flag）：
-- `--fp8-wgrad`：FP8 权重梯度计算（减少内存带宽）
-- `--fp8-dot-product-attention`：FP8 注意力点积（4/56 层注意力）
-- `--overlap-param-gather-with-optimizer-step`：参数收集与优化器步骤重叠
-- ⚠️ CUDA Graph 必须保持 OFF（16K 下会导致 ~110K tok/s）
-
-**下一步**：
-1. 等 TE v2.15 编译完成（~10-15 min）
-2. 验证 `import transformer_engine` + `check_fp8_block_scaling_support()` = (True, '')
-3. 用 setsid 启动训练（blockwise FP8，torch 2.9.0 + TE v2.15 + NCCL 2.27.5）
-4. 跳前 20 步 → 采 ≥50 步 → 报六件套（A/B 对照 = 旧栈 7.73s/543k）
-5. 若 step < 7.73s → 尝试叠加 --fp8-wgrad / --overlap 等快速 flag
-6. 若 step ≤ 6.99s → 采纳正式配置；否则写 TODO(BLOCKED) + 归因
-7. 实验结束恢复 production 训练（单轮停训 ≤6h，当前已停 ~15 min）
+**备份**：configs 备份在 `/nas_train/app.e0031982/perf_exp_backup_20261204_0001/`
 
 ---
 
+> 📦 #4094（2026-12-04 00:15, 600k P0 版本栈升级部署中 · torch 2.9+TE 2.15 编译 · WAITING=0）→ daily-memories/2026-12-04.md
 > 📦 #4093（2026-12-03 23:50, 吞吐600k第七轮调研完成 · 29候选31来源13官方 · iter~406600 step~7.82s · WAITING=0）→ daily-memories/2026-12-03.md
 > 📦 #4092（2026-12-03 23:40, 吞吐600k第六轮调研(TE v2.15+PyTorch 2.9+NCCL 2.28 CE 深度核验) · iter~406500 step~7.80s · WAITING=0）→ daily-memories/2026-12-03.md
 > 📦 #4089（2026-12-03 22:30, 吞吐600k第四轮调研完成 · 代码核验+功耗墙定量 · iter~406200 step~7.74s · WAITING=0）→ daily-memories/2026-12-03.md
