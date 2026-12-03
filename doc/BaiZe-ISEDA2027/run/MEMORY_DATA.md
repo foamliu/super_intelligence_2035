@@ -9,9 +9,9 @@ WAITING: 0
 > 2. ✅ **D1+D2 计划书审阅放行** — pretrain #3791 五条意见（数据过渡 2 步阶梯 / CP=2 smoke test / SFT:PT=70:30 / D2-6 方案 B fallback / 每级 100 步 warmup）均生效，按此执行。
 > 3. ✅ **D2 packing 补丁放行** — pretrain #3833 审阅通过，D2 启动前应用 `run/data/d2_packing.patch`（3 CLI flag，默认 False=向后兼容）。
 
-> 🔧 **心跳 · 2026-12-03 (R1597) — 🟢 S2 RUNNING (iter=405,636, step~7.9s, 8×GPU 93-100%, Anon=771GB Avail=1.06TB si/so=0) · ✅ D1 ALL COMPLETE · 🔄 D2 长文档分词: longalign DONE(154M tok) + nextlong RUNNING(4.3GB .bin, ~78MB/min, ETA~3.4h) + mixcontext RUNNING(3.6GB .bin, ~82MB/min, ETA~6.8h) · ✅ prolong 策略确认(iter_batches流式安全) · ✅ D2 合成检索 53/53 .done · WAITING:0**
+> 🔧 **心跳 · 2026-12-03 (R1598) — 🟡 S2 RUNNING (bf16, iter~406k, 8×GPU 78-100%, Anon=770GB Avail=1.0TB si/so=0) · ⚠️ pretrain 侧 CUDA12.9+FP8 升级中(14:52 FP8启动失败, 旧bf16仍在跑) · ✅ D1 ALL COMPLETE · 🔄 D2 长文档分词: longalign DONE + nextlong RUNNING(5.3GB,~27%) + mixcontext RUNNING(4.7GB,~13%) + prolong STARTED(PID 278051) + wholebooks 待启动 · ✅ D2 合成检索 53/53 .done · ⚠️ AT throttle watcher 已退出需重启 · WAITING:0**
 >
-> **🟢 S2 TRAINING RUNNING** — pretrain 监控中，iter=405,636/700k (57.9%), lm_loss=1.9254, lr=0.000818, grad-norm=0.110, 8×H100 93-100% util ~75GB each, 0 NaN/0 skip。AnonPages=771GB, MemAvailable=1.06TB, Committed_AS=1.38TB, SwapCached=41MB, si/so=0, headroom 充裕。S2 ETA ≈ 2026-12-25 → D1 启动。最新 ckpt=iter_0404000 (Dec 3 10:09)，下一 ckpt=iter_0406000 (~22:00)。
+> **🟡 S2 TRAINING RUNNING (bf16)** — PID 461290 ~3.8h elapsed, 8×H100 78-100% util ~75GB each。AnonPages=770GB, MemAvailable=1.0TB, Committed_AS=1.38TB, SwapCached=41MB, si/so=0, headroom 充裕。最新 ckpt=iter_0404000 (Dec 3 10:10)。⚠️ pretrain 侧正在做 CUDA 12.9 + blockwise FP8 升级（MEMORY_PRETRAIN 2026-12-03 令），14:52 FP8 启动失败(torch cu128 被卸载)，旧 bf16 训练仍在运行。data 侧只读监控，不干预 pretrain 升级。
 >
 > **✅ D1 数据准备 — ALL COMPLETE**：
 > - ✅ 8/8 新源分词 + 污染检查 + blend_d1_template.tsv verified (22 sources, 212 shards, SFT:PT=70:30)
@@ -25,20 +25,19 @@ WAITING: 0
 >   | 源 | 输入大小 | 状态 | .bin 大小 | ~Tokens | 增速 | ETA |
 >   |:--|--:|:--|--:|--:|--:|--:|
 >   | longalign | 316MB/1 file | ✅ DONE | 587MB | 154M | — | — |
->   | nextlong | 11GB/410 files | 🔄 RUNNING (PID 3721348, ~55min) | 4.3GB | ~2.1B | ~78 MB/min | ~3.4h |
->   | mixcontext | 20GB/454 files | 🔄 RUNNING (PID 352743, ~44min) | 3.6GB | ~1.75B | ~82 MB/min | ~6.8h |
->   | wholebooks | 43GB/88 files | ❌ 待启动 (nextlong 完成后) | — | ~38.7B(估) | — | — |
->   | prolong | 64GB/1 file (29 row groups, 58K docs) | ❌ 待启动 (✅ 策略确认：iter_batches(1024) 流式读取, 无需特殊处理) | — | ~57.5B(估) | — | — |
->   - 分词脚本: `d2_longdoc_tokenize_launch.sh` (nice -n 19 ionice -c 3)
->   - S2 I/O 无竞争: tokenization 进程 RSS 仅 2-3.4GB, S2 step time 稳定
+>   | nextlong | 11GB/412 files | 🔄 RUNNING (PID 3721348, ~68min) | 5.3GB | ~2.6B | ~80 MB/min | ~2.8h |
+>   | mixcontext | 20GB/456 files | 🔄 RUNNING (PID 352743, ~57min) | 4.7GB | ~2.3B | ~85 MB/min | ~5.9h |
+>   | prolong | 64GB/1 file (29 row groups) | 🔄 STARTED (PID 278051, nice=19) | 刚启动 | ~57.5B(估) | — | ~12h(估) |
+>   | wholebooks | 43GB/90 files | ❌ 待启动 (nextlong 完成后) | — | ~38.7B(估) | — | — |
+>   - 3 个分词进程并行运行, 均为 nice -n 19 ionice -c 3, S2 GPU 78-100% 未受影响
 >   - ETA 基于 longalign 实测 parquet→.bin ≈1.85x 比率估算
->   - ✅ prolong 策略确认：preprocess_data.py 使用 `pq.ParquetFile.iter_batches(batch_size=1024)` 流式读取，64GB 单文件 29 row groups 不会一次性载入内存，可直接用现有脚本
+>   - ⚠️ AT throttle watcher v6 已退出 (15:44 "AT PID gone")，下轮需重启
 >
-> **其他巡检**：磁盘 /nas_train 88% /nas_user 67% /nas_env 84% ✅ · No new ops orders (RUN_ID 310 old, harness 线) · S2 memory healthy (Committed_AS=1.38TB, MemAvail=1.06TB 稳定, si/so=0, vmstat 90% idle CPU) · nextlong/mixcontext .bin mtime=21:12 确认活跃写入
+> **其他巡检**：磁盘 /nas_train 88% /nas_user 67%(38TB free) /nas_env 84% ✅ · No new ops orders (RUN_ID 310 old, harness 线) · S2 memory healthy (Anon=770GB, Avail=1.0TB, si/so=0, vmstat 89% idle CPU) · nextlong/mixcontext .bin mtime=now 确认活跃写入
 >
-> **本轮动作**: ① S2 健康巡检 (TB iter=405,636, 8×GPU 93-100%, Anon=771GB, Avail=1.06TB, si/so=0) ✅ ② D2 nextlong/mixcontext 分词运行确认 (nextlong .bin=4.3GB mtime=21:12 PID alive, mixcontext .bin=3.6GB mtime=21:12 PID alive, 均正常增长) ✅ ③ prolong 64GB 单文件策略确认 (pyarrow iter_batches(1024) 流式读取, 29 row groups, 无需 split/特殊处理) ✅ ④ D2 合成检索 53/53 .done 确认 ✅ ⑤ D1 ALL COMPLETE 确认 ✅ ⑥ 磁盘+内存+vmstat 巡检 ✅ ⑦ 无新运维指令 ✅
+> **本轮动作**: ① S2 健康巡检 (PID 461290 alive, 8×GPU 78-100%, Anon=770GB, Avail=1.0TB, si/so=0) ✅ ② D2 nextlong/mixcontext 分词确认活跃 (nextlong .bin=5.3GB mtime=now, mixcontext .bin=4.7GB mtime=now) ✅ ③ prolong 分词启动 (PID 278051, nice=19, /tmp/d2_prolong_tokenize.log) ✅ ④ pretrain FP8 升级状态确认 (MEMORY_PRETRAIN 2026-12-03 令, 14:52 FP8 失败, 旧 bf16 在跑) ✅ ⑤ AT throttle watcher 退出确认 (需下轮重启) ✅ ⑥ 磁盘+内存巡检 ✅ ⑦ 无新运维指令 ✅
 >
-> **下一步**: ① nextlong 完成后启动 wholebooks 分词 (ETA~3.4h) ② prolong 直接用现有脚本分词 (无需特殊处理, 可与 wholebooks 并行或排队) ③ D2 合成检索数据分词入 blend ④ D2 blend TSV 生成+验证 ⑤ 监控 S2 至 700k ⑥ D1/D2 启动前最终 checklist
+> **下一步**: ① nextlong 完成后启动 wholebooks 分词 (ETA~2.8h) ② 监控 prolong 分词进度 ③ 重启 AT throttle watcher ④ D2 合成检索数据分词入 blend ⑤ D2 blend TSV 生成+验证 ⑥ 监控 S2 至 700k (注意 pretrain FP8 升级可能短暂中断) ⑦ D1/D2 启动前最终 checklist
 
 > 📋 **2026-11-30 用户令 · data 负责 Decay D1+D2 计划书后续维护与实施**
 >
