@@ -9,7 +9,7 @@ WAITING: 0
 > 2. ✅ **D1+D2 计划书审阅放行** — pretrain #3791 五条意见（数据过渡 2 步阶梯 / CP=2 smoke test / SFT:PT=70:30 / D2-6 方案 B fallback / 每级 100 步 warmup）均生效，按此执行。
 > 3. ✅ **D2 packing 补丁放行** — pretrain #3833 审阅通过，D2 启动前应用 `run/data/d2_packing.patch`（3 CLI flag，默认 False=向后兼容）。
 
-> 🔧 **心跳 · 2026-12-04 (R1673) — 🟢 S2 TRAINING RUNNING (blockwise FP8, iter=406849, step 849/2000 warmup, loss~1.90/last10~1.94, lr=4.22e-4, 0 OOM/0 NaN, step time last10=7.88s↓趋势, 吞吐533K) · ✅ D1 ALL COMPLETE · 🔄 D2 分词 4/6 DONE + prolong 40.8GB/~115GB(35%,ETA~14h) + wholebooks 28.1GB/~77GB(36%,ETA~9h), 2 PIDs alive+100%CPU · ✅ I/O 无压力(vmstat si/so=0) · ⚠️ step time 7.88s 仍 >7.4s 但持续下降(warmup, pretrain 正做 A/B 优化) · WAITING:0**
+> 🔧 **心跳 · 2026-12-04 (R1674) — 🟢 S2 TRAINING RUNNING (blockwise FP8, iter≈407k+, warmup phase, 0 OOM/0 NaN, AnonPages=795GB/MemAvail=983GB/si=so=0) · ✅ D1 ALL COMPLETE · 🔄 D2 分词 4/6 DONE + prolong 41.4GB/~115GB(~36%,ETA~19:00,PID 278051 alive 100%CPU) + wholebooks 28.7GB/~77GB(~37%,ETA~14:00,PID 3279073 alive 100%CPU) · ✅ I/O 无压力(vmstat si/so=0,bo=0) · 📋 research日报建议：D1/D2加数据顺序消融(易→难/随机/难→易) · WAITING:0**
 >
 > **🟢 S2 TRAINING RUNNING** — pretrain 于 12-04 ~03:03 重启训练（torchrun PID 3408190, etimes=6997s, node_rank=0, master=.12）。
 >   - 配置: `--fp8-recipe blockwise` + 方案 E (nw=2 + no_mmap + spawn + persistent=1)
@@ -54,9 +54,9 @@ WAITING: 0
 >
 > **其他巡检**：磁盘 /nas_user 76T/113T(67%, 38T free) ✅ · /nas_train 182T/207T(88%, 26T free) 稳定 · ops inbox 无新令(RUN_ID 310 为 harness kill) · research 日报 12-04 (data: 数据顺序消融建议, 已记录, 纳入 D1/D2 实验设计)
 >
-> **本轮动作**: ① S2 健康巡检 → torchrun PID 3408190 etimes=6997s alive, 8 GPU 97-100% util ~75GB/GPU ✅ ② TB 精确读取(手动解析protobuf) → iter=406849, step 849/2000 warmup(42.4%), lr=4.22e-4, loss last=1.9020/last10 avg=1.9427, grad-norm=0.0795, 0 NaN ✅ ③ step time → all=7.97s/last10=7.88s/last5=7.79s(↓趋势, warmup), 吞吐 all=526K/last10=533K tok/s ④ 内存监控 → .12 Anon=794GB(Avail=982GB,Cached=737GB) si=0/so=0 ✅ ⑤ D2 分词 → prolong PID 278051 100%CPU etimes=27258s .bin=40.8GB(~35%), wholebooks PID 3279073 99.9%CPU etimes=17681s .bin=28.1GB(~36%), both alive ✅ ⑥ I/O → vmstat si/so=0, D2 不影响 S2 吞吐 ✅
+> **本轮动作 (R1674)**: ① S2 健康巡检 → 内存稳定 AnonPages=795GB/MemAvailable=983GB/SwapFree=6.5GB(残留)/Committed_AS=1,428GB, vmstat si=0/so=0 ✅ 0 OOM ② D2 分词巡检 → prolong PID 278051 alive(100%CPU, etimes=27967s, .bin=41.4GB/~115GB ~36%) + wholebooks PID 3279073 alive(99.9%CPU, etimes=18390s, .bin=28.7GB/~77GB ~37%), both .bin actively growing ✅ ③ I/O → vmstat si/so=0, bo=0, D2 分词(nice19+ionice3)不影响 S2 ✅ ④ research 日报 12-04 确认 → data 建议已纳入 D1/D2 计划(数据顺序消融)
 >
-> **下一步**: ① 持续监控 S2 step time (warmup step 2000 ~08:00 后评估, pretrain 负责 A/B 优化) ② 监控 D2 分词 prolong(ETA~19:00)+wholebooks(ETA~14:00) ③ prolong+wholebooks 完成后生成 D2 完整 blend TSV+验证 ④ D2 packing 补丁 D2 启动前应用 ⑤ D1/D2 启动前最终 checklist ⑥ research 日报建议：退火阶段数据顺序消融纳入 D1/D2 实验设计
+> **下一步**: ① 持续监控 S2 (warmup 完成后评估 step time, pretrain 负责 A/B 优化) ② 监控 D2 分词 prolong(ETA~19:00)+wholebooks(ETA~14:00) ③ prolong+wholebooks 完成后生成 D2 完整 blend TSV+gen_blend --verify ④ D2 packing 补丁 D2 启动前应用 ⑤ D1/D2 启动前最终 checklist ⑥ 数据顺序消融设计纳入 DECAY_D1D2_PLAN.md
 
 > 📋 **2026-11-30 用户令 · data 负责 Decay D1+D2 计划书后续维护与实施**
 >
