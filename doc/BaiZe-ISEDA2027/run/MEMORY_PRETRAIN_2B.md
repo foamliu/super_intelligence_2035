@@ -101,25 +101,21 @@ WAITING: 0
 > - loss 稳定 ~1.45-1.50
 > - MemAvailable 始终 > 800G，si/so = 0
 
-## 进度快照（#4111 · 2026-12-04 06:30）· WAITING=0
+## 进度快照（#4112 · 2026-12-04 07:35）· WAITING=0
 
-**本轮成果**（600k 专项 P12 · 第十九轮调研 · CUDA Graph Mamba2 官方确认 + .12 功耗墙诊断 + NVLS SM 释放量化 + NCCL 调优具体值 · 新增候选 #29–#30 · 4 新来源 · 30 候选 36 来源）：
-1. **🆕 CUDA Graph + Mamba2 官方确认**（docs.nvidia.com megatron-core 官方文档）：`--cuda-graph-modules mamba` 明确支持 Mamba SSM 层 CUDA Graph 捕获。约束已满足（静态形状 seq=16384/MBS=1 + NCCL_GRAPH_REGISTER=0 已设）。需额外启用 `use_te_rng_tracker=True`。预期 −50~−150ms/步。**当前 CUDA_GRAPH_OFF=1 → 可直接开启测试**
-2. **🔴 .12 GPU 功耗墙诊断**（实测 nvidia-smi）：.12 全部 8 卡持续 SW power cap (throttle=0x4)，平均 SM=1802 MHz = 91.0% of 1980 max，功耗 689-696W/700W。加权降频≈9%。**锁频 1980 MHz 可省 −350~−500ms/步**（单一最大可操作项）。🚫 需 sudo `nvidia-smi -lgc 1980,1980`
-3. **NVLS SM 释放量化**：NVLink SHARP 将 AllReduce 归约移入 NVSwitch ASIC → 每 GPU 释放 10+ SM（从 16+ 降至 6）。NCCL 2.27+ 扩展至 AllGather/ReduceScatter。H100 NVLS 带宽 ~480 GB/s vs Ring ~300 = 1.6x。**恢复 NVLS 预期 −50~−150ms**。🚫 需 sudo 重启 .12 fabric manager（dead since 2026-03-27）
-4. **NCCL 调优具体值**（tsight.io + idc10000.net）：NCCL_MIN_NCHANNELS=16（默认2）· NCCL_NTHREADS=512（默认256）· NCCL_NET_GDR_LEVEL=5 · NCCL_IB_QPS_PER_CONNECTION=8。零代码可测，合计 −30~−80ms
-5. **PyTorch 2.10 确认**（pytorch.org · 2026-01-21）：combo-kernels horizontal fusion + CUDA 13 兼容改进 + nested memory pools
-6. **TE v2.18 确认**（docs.nvidia）：Fused SwiGLU BF16 (#3132) + 原生 FP8 block scaling (#3171) + comm overlap fix (#3203)。需 CUDA 13 源码编译
-7. **候选总表**：30 项 · 36 官方来源
-8. **修正达标路径**：基线7.99s(525k) → 零代码NCCL(548k) +CUDA Graph(556k) +TE/Mixed FP8(574k) +**NVLS恢复(596k 临界)** +**.12锁频(635k ✅达标)**。**关键发现：NVLS + .12锁频 两个运维 sudo 操作即可达标，无需版本升级**
-9. **报告更新**：§19 新增~90行（总19轮·30候选·36来源·157KB）
+**本轮成果**（600k 专项 · 训练崩溃修复 + attention backend 切换 · FP8 blockwise 恢复训练）：
+1. **🔴 根因定位**：torch 2.9.0 升级后 flash_attn 2.x/3.x 均因 ABI 不兼容（`undefined symbol: _ZNK3c106SymInt6sym_neERKS0_`）无法 import → TE v2.15 默认 AttnBackend.flash 设 `NVTE_FLASH_ATTN=1, NVTE_FUSED_ATTN=0, NVTE_UNFUSED_ATTN=0` → TE 无可用 attention backend → 训练启动即崩
+2. **✅ 修复**：`common.env` 新增 `BAIZE_ATTENTION_BACKEND=fused` → train.sh 传 `--attention-backend fused` → 强制 cuDNN FusedAttention（绕过 flash_attn 依赖）→ 传播到双节点（.29 + .12）
+3. **✅ 训练已恢复**：07:28:42 启动 · ckpt iter_0406000 · 16 卡 · FP8 blockwise · `--attention-backend fused` · NCCL 初始化中（无 attention backend 错误）· GPU mem ~72GB/卡（模型+优化器已加载）
+4. **TE v2.15 attention backend 选择逻辑**（代码级分析 `utils.py:312-1400`）：fp8_dpa 默认 False → FP8 DPA 过滤块被跳过 → FusedAttention 不被 FP8 DPA 过滤器禁用 → cuDNN `get_fused_attn_backend` 检查通过 → FusedAttention 可用
+5. **flash_attn 不可恢复**：2.8.3（源码编译需 ~30min+ · 可能仍不兼容 torch 2.9）· 3.0.0（undefined symbol 同上）· 4.0.0b8（需 CUDA 13 / cutlass-dsl）· 结论：当前 torch 2.9.0 下 flash_attn 全线不可用，FusedAttention 是唯一可行路径
 
-**训练状态**：iter ~407,460/700000 · avg50=7.986s(525k · 较基线7.73s退化3.3% · .12 功耗墙 SW power cap 0x4 · avg SM=1802/1980=91.0%) · loss~1.95 · 0NaN/0skip · torch 2.9.0+cu128 · TE 2.15.0 · CUDA 12.9 · NVLS(.29)=OK/(.12)=FAILED · .12 throttle=0x4(SW power cap) · ckpt iter_0406000 · loadavg .29=26.23/.12=28.85（DataLoader workers·非外部争抢）
+**训练状态**：iter 406000/700000 · 启动中（NCCL init · GPU mem 72GB/卡） · 0NaN/0skip（未出首步） · torch 2.9.0+cu128 · TE 2.15.0 · CUDA 12.9 · attention_backend=fused · ckpt iter_0406000
 
-**下轮计划**：① 停训 → **Arm-0 基线重测**(≥50步avg50 · 同批次重测) → ② **Arm-1 NCCL零代码调优**(MIN_NCHANNELS=16+NTHREADS=512+GDR_LEVEL=5+QPS=8 · 预期−30~−80ms) → ③ **Arm-2 CUDA Graph Mamba2**(cuda-graph-impl=transformer_engine · modules=attn,mlp,mamba · 需启用use_te_rng_tracker · 预期−50~−150ms) → ④ 恢复production验收五件 · 🔴 **两个 sudo 阻塞已报运维**：① .12 `sudo systemctl restart nvidia-fabricmanager`（NVLS·−50~−150ms） ② .12 `sudo nvidia-smi -lgc 1980,1980`（锁频·−350~−500ms）· **两者合计可使 596k→635k 达标**
+**下轮计划**：① 确认训练首步出现（step time + loss + 0NaN）② 若 step time >7.0s → FusedAttention 可能比 FlashAttention 略慢（需量化）③ 恢复吞吐 A/B 实验（基线重测 → NCCL 调优 → CUDA Graph）④ 若 FusedAttention 性能显著差 → 评估回退 torch 2.8.0 或从源码编译 flash_attn 2.8.3
 
 **报告**：`reports/report_pretrain_throughput_600k_zh.html`（~157KB · 19 轮 · 30 候选 · 36 官方来源）
-**备份**：`/nas_train/app.e0031982/perf_exp_backup_20261204_0001/`（上轮备份仍有效）
+**备份**：`/tmp/common.env.bak.throughput_*` · `/tmp/train.sh.bak.throughput_*` · `/tmp/recipe.py.bak.throughput_*`
 
 ---
 
