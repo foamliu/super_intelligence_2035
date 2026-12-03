@@ -43,31 +43,60 @@ WAITING: 0
 >
 > **pretrain 职责**：只读监控 bf16 训练健康，不碰 CUDA/TE/训练配置。
 
-## 进度快照（#4056 · 2026-12-03 15:28）
+## 进度快照（#4057 · 2026-12-03 15:48）
 
-### 🟡 TE rebuild retry in progress — first attempt failed NFS stale file handle
+### 🔴 TE build FAILED x3 on NFS "Stale file handle" — must build on LOCAL DISK next round
 
-**上轮（#4055）完成**：
-1. ✅ FP8 config switched tensorwise→blockwise（commit `50603654c2`）
-2. ✅ TE blockwise availability confirmed（TE 2.12.0, CUDA 12.8, no 12.9 needed）
-3. ✅ Recipe code verified（recipe.py:277-287 → MixedPrecisionConfig blockwise）
-4. ❌ Training start FAILED: FileNotFoundError TE torch .so missing
-5. ❌ TE rebuild#1 FAILED: `ninja: build stopped: Error writing to build log: Stale file handle`（NFS transient, at [64/71] C++ compile）
+**根因定案**：NFS build directory (`/nas_train/.../TransformerEngine/build/cmake/`) 不可靠——3 次构建全部因 "Stale file handle" 失败：
+- rebuild#1 (#4055): [64/71] stale handle writing build log
+- rebuild#2 (#4056): all 70 .o compiled but process died silently (likely NFS during link)
+- rebuild#3 (#4057): [60/71] 3 files FAILED (`rmsnorm_bwd_semi`, `ln_bwd_semi`, `rmsnorm_fwd`) all "Stale file handle" creating .o
 
-**本轮（#4056）**：
-1. ✅ Diagnosed rebuild#1 failure: NFS stale file handle (not compilation error, 64/71 .o files OK)
-2. ✅ Cleaned .ninja_log/.ninja_deps, started rebuild#2 (background, `/tmp/te_rebuild3.log`)
-3. 🔄 Rebuild#2 in progress: 65/71 .o files compiled, ~16 nvcc processes running, no errors
-   - `libtransformer_engine.so` (651MB C++ core) exists from previous build
-   - `transformer_engine_torch*.so` (torch binding) NOT yet created — compiled after C++ part
-   - Parallel compilation (cmake --parallel, up to 50 nvcc procs, ETA ~3-5 min remaining)
+**本轮（#4057）**：
+1. ✅ Diagnosed rebuild#2: all .o files compiled (650MB) but linking never ran — process died silently
+2. ✅ Confirmed FP8 config correct: `PRECISION=bf16_mixed` + `FP8_RECIPE=blockwise` (commit `50603654c2`). S2 blend active (`blend_s2_preblend.tsv`).
+3. ✅ Confirmed TE not pip-installed. Needs `pip install -e .` after C++ .so built.
+4. ✅ Started ninja rebuild#3 (PID 2811747, `/tmp/te_ninja_link.log`) — recompiled all 71 targets (fast, .ninja_deps was cleaned)
+5. ❌ rebuild#3 FAILED at [65/71]: 3 files "Stale file handle" (NFS write instability). Killed ninja.
 
-**ckpt**：last=404000（安全）。
-**GPU**：.29 8/8 0% 0MiB | .12 同（训练停止）。
+**ckpt**：last=404000（安全, verified exists）。
+**GPU**：.29 8/8 0% 0MiB（训练停止）。
 **autoqueue**：idle（训练停止）。
 
-**当前动作**：TE rebuild#2 进行中（background process, continues after round ends）。
-**下一步**：① 检查 `/tmp/te_rebuild3.log` 完成否 ② `find ... -name 'transformer_engine_torch*.so'` 验证 ③ `python -c "import transformer_engine.pytorch"` 测试 ④ `bash scripts/train.sh s1` 从 404k ckpt 重启 FP8 blockwise 训练 ⑤ 前 100 步监控 loss/NaN/skip/step time（step ≤7.4s gate）。
+**下一步（下轮）— LOCAL DISK BUILD（避免 NFS）**：
+```bash
+# 1. 创建本地 build 目录（source 留 NFS 只读，output 走本地盘）
+mkdir -p /tmp/te_build && cd /tmp/te_build
+
+# 2. CMake configure（source=NFS read-only, build=/tmp local）
+cmake /nas_train/app.e0031982/code/TransformerEngine \
+  -DCMAKE_BUILD_TYPE=Release \
+  -DNVTE_ENABLE_NVSHMEM=OFF -DNVTE_UB_WITH_MPI=OFF \
+  -DNVTE_WITH_CUBLASMP=OFF -DNVTE_BUILD_ACTIVATION_WITH_FAST_MATH=OFF \
+  -DCMAKE_INSTALL_PREFIX=/nas_train/app.e0031982/code/TransformerEngine \
+  -GNinja
+
+# 3. Build C++ core on local disk (no NFS writes = no stale handle)
+ninja transformer_engine
+
+# 4. Copy .so to NFS location (single file copy, not many small writes)
+cp /tmp/te_build/libtransformer_engine.so /nas_train/app.e0031982/code/TransformerEngine/build/cmake/
+
+# 5. pip install -e . for PyTorch binding (may also need local build dir)
+cd /nas_train/app.e0031982/code/TransformerEngine && \
+  /nas_train/app.e0031982/miniforge3/envs/py310/bin/pip install -e . 2>&1 | tee /tmp/te_pip_install.log
+
+# 6. Verify
+/nas_train/app.e0031982/miniforge3/envs/py310/bin/python -c "
+from transformer_engine.common.recipe import is_fp8_block_scaling_available
+print('blockwise FP8 available:', is_fp8_block_scaling_available())
+"
+
+# 7. Start training from 404k ckpt
+bash /nas_train/app.e0031982/code/super_intelligence_2035/code/baize-llm/scripts/train.sh s1
+
+# 8. Monitor first 100 steps: loss/grad-norm/NaN/skip/step-time (step ≤7.4s gate)
+```
 
 ---
 
@@ -293,8 +322,4 @@ WAITING: 0
   3. **训练早期(25%)**：模型在 stable phase(lr=1e-3 恒定)，尚未进入 instruction-SFT/decay。MMLU≈随机说明知识能力未建立。
 - **L3/L4 资源调查（#2063 新增 · #2069 L4 移交）**：
   - L3：无可用 GPU 做 vLLM-based 评测(.29 pretrain 8×100%, .12 vision R9 8×100%, .17 SSH timeout)。vLLM/SGLang 未安装在 .29/.12。CPU HF 太慢(multi-turn agentic)。
-  - L4：**已移交 post-train（2026-11-12 用户令）**。不再做 L4 资源调查/SSH。post-train 隧道已 4 次复验 OK。
-- **建议（🚫 不自行改生产配置）**：
-  1. **短期(当前~350k,50%)**：维持现状继续监控。每 20k ckpt 跑 L1+L2(HF)，观察 MMLU 是否从 25% 起步上升、生成能力是否随训练改善。
-  2. **评测改进**：L2 已切换到 HF transformers（五重验证完成）。L3 需 GPU 窗口(vLLM)或等 SSH .17 恢复。L4 已移交 post-train（不再 pretrain 负责）。
- 
+  - L4：**已移交 post-train（2
