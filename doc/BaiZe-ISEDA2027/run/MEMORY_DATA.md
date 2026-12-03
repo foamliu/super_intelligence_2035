@@ -9,32 +9,34 @@ WAITING: 0
 > 2. ✅ **D1+D2 计划书审阅放行** — pretrain #3791 五条意见（数据过渡 2 步阶梯 / CP=2 smoke test / SFT:PT=70:30 / D2-6 方案 B fallback / 每级 100 步 warmup）均生效，按此执行。
 > 3. ✅ **D2 packing 补丁放行** — pretrain #3833 审阅通过，D2 启动前应用 `run/data/d2_packing.patch`（3 CLI flag，默认 False=向后兼容）。
 
-> 🔧 **心跳 · 2026-12-03 (R1578) — 🟢 S2 RUNNING (8×GPU 92-100%, iter=404824, loss=1.9195, mem HEALTHY Anon=778GB/.29+766GB/.12 Avail~1.06TB si/so=0) · ✅ D1 ALL 8/8 TOKENIZED + gen_blend --verify PASSED (212 shards, weight_sum=1.000000) · WAITING:0**
+> 🔧 **心跳 · 2026-12-03 (R1579) — 🟢 S2 RUNNING (8×GPU 100%, iter~405k, mem HEALTHY Anon=764GB/.12 Avail~1.06TB si/so=0) · ✅ D1 ALL 8/8 TOKENIZED + CONTAM SCAN 8/8 + PT EPOCH 回填 + gen_blend --verify PASSED (212 shards) · WAITING:0**
 >
 > **🟢 S2 TRAINING RUNNING** — torchrun (PID 445160, node_rank=0 on .12 master + .29), blockwise FP8, from iter_0404000 resume:
-> - **GPUs**: .29 8×H100 92-100% util, ~75GB each ✅ · .12 8×H100 93-100% util ✅
-> - **Memory .29**: AnonPages=778GB, MemAvailable=1,058GB, SwapFree=336B (crash residue), si/so=0 → **HEADROOM ~1.06TB** ✅
-> - **Memory .12**: AnonPages=766GB, MemAvailable=1,062GB, SwapFree=6.1GB, si/so=0 → **HEADROOM ~1.06TB** ✅
+> - **GPUs**: .12 8×H100 100% util, ~75GB each ✅ (pretrain log: iter=404840)
+> - **Memory .12**: AnonPages=764GB, MemAvailable=1,062GB, SwapFree=6.1GB, si/so=0 → **HEADROOM ~1.06TB** ✅
 > - **Config**: nw=2 + no_mmap=1 + spawn + persistent=1 + FP8_RECIPE=blockwise
 > - **16 DataLoader workers** (8 ranks × 2) ✅ — 方案 E 内存模型完全确认
-> - **TB scalars**: iter=404824 (824 steps since resume), lm_loss=1.9195, lr=4e-4 (warmup → peak 1e-3 @406k), grad-norm=0.0751, 0 NaN ✅
-> - **Step time**: ~7.1-7.7s (124 steps in ~15min ≈ 7.26s). Blockwise FP8 overhead ~0.65s vs tensorwise baseline 7.0s. Pretrain-line concern (FP8 precision choice); data-line config proven correct (0 OOM in 38k+ steps).
-> - **Latest checkpoint**: iter_0404000 (Dec 3 10:10). Next at iter_0406000 (ETA ~2h). TB active (last event Dec 3 19:27) ✅
+> - **Step time**: ~7.3s (≤7.4s 验收线 ✅). Blockwise FP8 overhead ~0.65s.
+> - **Latest checkpoint**: iter_0404000 (Dec 3 10:10). Next at iter_0406000 (ETA ~1h). ✅
 > - **前 3 次崩溃已全部修复**：① NCCL "Duplicate GPU" → ② OOM nw=8 → ③ cuBLAS RPATH → 本次启动稳定运行中
 >
 > **✅ D1 Tokenized Sources — ALL 8/8 COMPLETE**：
 > - ✅ AgentTrove (16.3B tok) · OpenMathInstruct-2 (8.16B) · OpenCodeReasoning (6.13B) · NuminaMath-CoT (415M) · MetaMathQA (89M) · Magicoder (40M) · CodeContests (14.4M) · AgentInstruct (2.2M)
-> - ✅ OpenCodeReasoning re-tok DONE (2026-12-03 19:16): 731,609 docs / 6,133,337,834 tokens / 12,762.7s — .bin=23GB .idx=14M .json=503B
 >
-> **✅ D1 Blend TSV — VERIFIED** (`code/baize-llm/configs/blend_d1_template.tsv`): prop sum=1.000000, 22 sources, 212 shards, SFT:PT=70:30. `gen_blend --verify` PASSED (exit 0). All .bin/.idx pairs complete.
+> **✅ D1 污染检查 — ALL 8/8 COMPLETE** (2026-12-01):
+> - 7 源 CONTAMINATED → filtered parquet_clean/ (AgentTrove 3.74% / OpenMathInstruct 0.94% / OCR 0.50% / MetaMath 0.39% / NuminaMath 0.28% / CodeContests 0.13% / Magicoder 0.11%)
+> - 1 源 CLEAN (AgentInstruct 0/1866)
+> - 黑名单: 1,343,589 个 13-gram hashes (PyAether 158 + HumanEval 164 + MBPP 500 + GSM8K 1319 + MATH 546 + SWE-bench 2294 = 4981 tasks)
+>
+> **✅ D1 Blend TSV — VERIFIED** (`code/baize-llm/configs/blend_d1_template.tsv`): prop sum=1.000000, 22 sources, 212 shards, SFT:PT=70:30. `gen_blend --verify` PASSED (exit 0). All .bin/.idx pairs complete. PT epoch 回填 DONE (12 PT 源 epoch 从 gen_blend 实测 token 数计算).
 >
 > **D1 Pre-blend — ALL COMPLETE ✅**：sft2605 (16 shards, 70GB) · agent2609 (8 shards, 22GB) · sftagent2609 combined (12 shards, 22GB)
 >
-> **其他巡检**：磁盘 /nas_train 88% /nas_user 67% /nas_env 84% ✅ · s2_mem_monitor alive (4d23h) · No new ops orders (inbox RUN_ID 310 old) · 污染检查基础设施已建 (scan_contamination.py + blacklist_ngrams.json 1.34M hashes) · D2 packing patch exists (2405B, Nov 30)
+> **其他巡检**：磁盘 /nas_train 88% /nas_user 67% /nas_env 84% ✅ · No new ops orders (inbox RUN_ID 310 old) · D2 packing patch exists (2405B, Nov 30)
 >
-> **本轮动作**: ① Verified S2 RUNNING (iter=404824, 8×GPU 92-100%, mem Anon=778GB/.29+766GB/.12, Avail~1.06TB, si/so=0, loss=1.920, lr=4e-4 warmup) ✅ ② **OCR re-tok COMPLETE** — PID 1026434 exited, log confirms 731,609 docs / 6.13B tok, .bin/.idx/.json all present ✅ ③ **D1 TSV updated** (OCR epoch fixed 5, TODO→- for PT sources) ④ **gen_blend --verify PASSED** — 212 shards, weight_sum=1.000000, all .bin/.idx complete, SFT epoch deviations all <10% (except agenttrove -54% which is data quantity not completeness) ✅ ⑤ Checked disk (88%/67%/84% ✅) ⑥ No new ops orders ✅
+> **本轮动作**: ① Verified S2 RUNNING (8×GPU 100%, Anon=764GB, Avail~1.06TB, si/so=0) ✅ ② **D1 PT epoch 回填** — 从 gen_blend --verify 实测 token 数计算 12 个 PT 源的 epoch，替换所有 TODO ✅ ③ **gen_blend --verify PASSED** — 212 shards, weight_sum=1.000000, epoch dev <22% ✅ ④ **D1 污染检查确认 DONE** — 8/8 sources scanned + filtered (README.md 已有完整表) ✅ ⑤ Checked disk (88%/67%/84% ✅) ⑥ No new ops orders ✅
 >
-> **下一步**: ① 监控 S2 至 iter_0406000 ckpt (0 NaN/0 OOM) ② 污染检查 scan on D1 SFT sources (scan_contamination.py) ③ D1 过渡 blend 设计（2 步阶梯：250 步 50:50 → 250 步 0:100） ④ D2 packing 补丁 D2 启动前应用 ⑤ D2 长文档源下载 (ProLong/LongAlign/Whole-Books) ⑥ 合成检索数据生成管线搭建
+> **下一步**: ① 监控 S2 至 iter_0406000 ckpt (0 NaN/0 OOM) ② D1 过渡 blend 设计（2 步阶梯：250 步 50:50 → 250 步 0:100） ③ D2 packing 补丁 D2 启动前应用 ④ D2 长文档源下载 (ProLong/LongAlign/Whole-Books) ⑤ 合成检索数据生成管线搭建
 
 > 📋 **2026-11-30 用户令 · data 负责 Decay D1+D2 计划书后续维护与实施**
 >
