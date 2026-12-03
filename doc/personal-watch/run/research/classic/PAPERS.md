@@ -9,7 +9,8 @@
 > ⚠️ 首轮（11:3x）`api.semanticscholar.org` 连续返回 `HTTP 429 Too Many Requests`（两次实测）⇒ **S2 未查**，不写估算值；第二轮**未再请求 S2**（仍记为「未查」）。Google Scholar 本机不可达。**不同来源被引数口径不同，禁止跨源比较**。
 >
 > **元数据核验**：标题 / 首次提交日 均取自 arXiv 官方 API（`export.arxiv.org/api/query?id_list=...`，2026-11-11 两轮实测 `HTTP 200` + `application/atom+xml; charset=utf-8`，首轮 4/4、第二轮 4/4 = 累计 8/8）。
-**本轮快照**：累计 **589** 条（**第一百七十轮 2026-12-03 15:0x +4 → 589**（承接 r330 的 #582–#585 = 585；B 轨补「多模态能力维度化双语评测 / 全谱视频 MLLM 评测 / 代码专用模型持续预训练配方 / 时序动态视频理解基准」四处真空白）：MMBench `2307.06281`（**3,370**，ECCV 2024；中英双语多选 + **CircularEval** 破选项位置偏置 + LLM 抽取答案，按能力维度细分，vision/harness）/ Video-MME `2405.21075`（**2,196**，CVPR 2025；**900** 视频 / **254** 小时 / 6 主域 30 子域 / 11s–1h，**2700** 题含字幕与音频，Gemini 1.5 Pro **75%** vs GPT-4o **71.9%**，vision/harness）/ Qwen2.5-Coder `2409.12186`（**3,137**，2024 技术报告；0.5B–32B 六尺寸、**5.5T** token 继续预训练、清洗 + 合成 + 均衡配比、10+ 代码基准 SOTA、32B 编码接近 GPT-4o，posttrain/data/harness）/ MVBench `2311.17005`（**1,805**，CVPR 2024；**20** 个单帧无法解决的时序任务，static-to-dynamic 把静态任务转动态自动造 MCQ，VideoChat2 超领先 MLLM **15%+**，vision/harness/designflow）；核验：abs 4/4 `200`（`citation_title` / `citation_date` / `citation_author` 逐字）+ OpenAlex 4/4 `200`（3,370 / 2,196 / 3,137 / 1,805，查询日 2026-12-03）+ PDF 4/4 `200`（7,311,810〔>5MB 仅 /tmp〕/ 4,306,222 / 1,204,247 / 3,947,106 B，`%PDF-` + `pdftotext` 已核）；4 ID 与标题条目级查重 0 命中；⚠️ 纠错：候选 Timeloop `1911.01258` 实测为 *SHARP*、MAESTRO `1911.06613` 实测为流体力学论文、CircuitNet `2212.05210` 实测为周期性薛定谔算子论文、RedPajama `2304.01084` 实测为 Kagome 金属论文、SlimPajama `2402.11417` 实测为 *LoRETTA* ⇒ 全部弃；本轮归属：vision +4 · harness +3 · designflow +1 · posttrain +1 · data +1 · pretrain +0 · zhulong +0）
+**本轮快照**：累计 **596** 条（**第一百七十一轮 2026-12-03 21:0x +4 → 596**（承接 r332 的 #590–#592 = 592；B 轨补「开放语料与可过滤元数据 / 多源数据配比消融 / 开源 Verilog→比特流真实工具链 / Python 约束随机验证」四处真空白）：RedPajama `2411.12372`（**462**，`<500` 按「开放数据方法论常青」收，NeurIPS 2024；V1 复刻 LLaMA 语料 + V2 网页原始文本与质量信号，合计 **>100T** token，data/pretrain）/ SlimPajama-DC `2309.10818`（**143**，`<500` 按「数据配比消融方法论常青」收，arXiv 预印本；1.2T→**627B** token 严格去重，比较全局/局部去重与六种多源配比，1.3B Cerebras-GPT 训练，data/pretrain）/ Yosys+nextpnr `1903.10407`（**181**，`<500` 按「本领域权威 · 开源 EDA 工具链」收，IEEE FCCM 2019；FOSS 架构中立 FPGA 流程，iCE40/ECP5 商用器件硬件验证，designflow/zhulong/harness）/ Cocotb 约束随机验证 `2407.10312`（**10**，被引低如实标注，按「本领域权威 · 开源 Python 验证框架」收，arXiv 预印本；Python + cocotb + cocotb-coverage 的 constrained randomization + coverage，对比 SystemVerilog，designflow/harness）；核验：abs 4/4 `200`（`citation_title` / `citation_date` / `citation_author` 逐字）+ OpenAlex 4/4 `200`（462 / 143 / 181 / 10，查询日 2026-12-03）+ PDF 4/4 `200`（4,841,955 / 1,247,505 / 487,426 / 533,939 B，`%PDF-` + `pdftotext` 已核）；4 ID 与标题条目级查重 0 命中；⚠️ 纠错：r331 弃用的 RedPajama/SlimPajama/Timeloop/MAESTRO 记忆 ID 全错，本轮经 arXiv 标题检索得 RedPajama `2411.12372`、SlimPajama `2309.10818` 真 ID；Timeloop/MAESTRO 无 arXiv 暂不收；本轮归属：data +2 · pretrain +2 · designflow +2 · harness +2 · zhulong +1 · vision +0 · posttrain +0）
+**本轮快照（前一）**：累计 **589** 条（**第一百七十轮 2026-12-03 15:0x +4 → 589**（承接 r330 的 #582–#585 = 585；B 轨补「多模态能力维度化双语评测 / 全谱视频 MLLM 评测 / 代码专用模型持续预训练配方 / 时序动态视频理解基准」四处真空白）：MMBench `2307.06281`（**3,370**，ECCV 2024；中英双语多选 + **CircularEval** 破选项位置偏置 + LLM 抽取答案，按能力维度细分，vision/harness）/ Video-MME `2405.21075`（**2,196**，CVPR 2025；**900** 视频 / **254** 小时 / 6 主域 30 子域 / 11s–1h，**2700** 题含字幕与音频，Gemini 1.5 Pro **75%** vs GPT-4o **71.9%**，vision/harness）/ Qwen2.5-Coder `2409.12186`（**3,137**，2024 技术报告；0.5B–32B 六尺寸、**5.5T** token 继续预训练、清洗 + 合成 + 均衡配比、10+ 代码基准 SOTA、32B 编码接近 GPT-4o，posttrain/data/harness）/ MVBench `2311.17005`（**1,805**，CVPR 2024；**20** 个单帧无法解决的时序任务，static-to-dynamic 把静态任务转动态自动造 MCQ，VideoChat2 超领先 MLLM **15%+**，vision/harness/designflow）；核验：abs 4/4 `200`（`citation_title` / `citation_date` / `citation_author` 逐字）+ OpenAlex 4/4 `200`（3,370 / 2,196 / 3,137 / 1,805，查询日 2026-12-03）+ PDF 4/4 `200`（7,311,810〔>5MB 仅 /tmp〕/ 4,306,222 / 1,204,247 / 3,947,106 B，`%PDF-` + `pdftotext` 已核）；4 ID 与标题条目级查重 0 命中；⚠️ 纠错：候选 Timeloop `1911.01258` 实测为 *SHARP*、MAESTRO `1911.06613` 实测为流体力学论文、CircuitNet `2212.05210` 实测为周期性薛定谔算子论文、RedPajama `2304.01084` 实测为 Kagome 金属论文、SlimPajama `2402.11417` 实测为 *LoRETTA* ⇒ 全部弃；本轮归属：vision +4 · harness +3 · designflow +1 · posttrain +1 · data +1 · pretrain +0 · zhulong +0）
 **本轮快照（前一）**：累计 **585** 条（**第一百六十九轮 2026-12-03 12:0x +4 → 585**（承接 r329 的 #579–#581 = 581；B 轨补「LLM 成对判断驱动的语料质量筛选 / 图表反渲染 + 数值推理的视觉语言预训练 / 视觉接地的执行式多模态 agent 评测 / 指令微调的任务均衡与增强」四处真空白）：QuRating `2402.09739`（**234**，`<500` 按「数据选择方法论常青」收，ICML 2024；LLM 成对质量判断训 QuRater、给 260B 语料打四维分、选 30B token 训 1.3B 模型，质量×多样性平衡，教育价值维≈均匀采样多训 50% 步，data/pretrain）/ MatCha `2212.09662`（**265**，`<500` 按「图表视觉推理方法论常青」收，ACL 2023；在 Pix2Struct 上加图表反渲染 + 数值推理预训练任务，PlotQA/ChartQA 近 **+20%**，可迁移截图/示意图/文档插图，vision/designflow）/ VisualWebArena `2401.13649`（**986**，ACL 2024；**910** 个视觉接地真实网页任务跨 Classifieds/Shopping/Reddit，**25.2%** 带图输入，执行式判分，harness/vision/designflow）/ The Flan Collection `2301.13688`（**1,347**，ICML 2023；受控消融揭出任务均衡 + 增强是被低估的关键开关、混合 prompt 设置全设置 **+2%+**、指令微调起点收敛更快，posttrain/data/pretrain）；核验：abs 4/4 `200`（`citation_*` 逐字）+ OpenAlex 4/4 `200`（234 / 265 / 986 / 1,347，查询日 2026-12-03）+ PDF 4/4 `200`（5,237,610〔>5MB 仅 /tmp〕/ 1,110,470 / 4,564,902 / 899,298 B，`%PDF-` + `pdftotext` 已核）；4 ID 与标题条目级查重 0 命中；⚠️ 纠错：按记忆写的 `2402.19473`=RAG-AIGC 综述、`2301.13688`=Flan Collection、`2403.07718`=WorkArena 均非目标，经 arXiv 标题检索更正为真 ID（2402.09739 / 2212.09662 / 2401.13649 / 2301.13688）；本轮归属：data +2 · pretrain +2 · vision +2 · designflow +2 · harness +1 · posttrain +1 · zhulong +0）
 **本轮快照（前一）**：累计 **581** 条（**第一百六十八轮 2026-12-03 09:0x +3 → 581**（承接 r328 的 #576–#578 = 578；此前顶部快照停在 575 为历史遗留，以条目实数为准；B 轨补「可过测试的代码基准 / agent 混合指令微调与防遗忘 / 视觉专家深度融合」三处真空白）：APPS `2105.09938`（**1,531**，NeurIPS 2021；**10,000** 道带单元测试的 Python 编程题，按入门/面试/竞赛分级，直接以隐藏测试通过率衡量，指出「语法对 ≠ 功能对」，posttrain/harness/designflow）/ AgentTuning `2310.12823`（**542**，Findings ACL 2024；AgentInstruct 轨迹 + 通用指令混合微调训 Llama 2 得 AgentLM，未见 agent 任务接近 GPT-3.5-turbo 且不损通用能力，posttrain/harness/data）/ CogVLM `2311.03079`（**1,508**，NeurIPS 2024；冻结 LM 与图像编码器之间在 attention/FFN 插入可训 visual expert 做深度融合，17 跨模态基准 SOTA 且不牺牲 NLP，vision/harness/designflow）；核验：abs 3/3 `200`（`citation_*` 逐字）+ OpenAlex 3/3 `200`（1,531 / 542 / 1,508，查询日 2026-12-03）+ PDF 3/3 `200`（594,435 / 3,213,656 / 13,620,269〔>5MB 仅 /tmp〕B，`%PDF-` + `pdftotext` 已核）；三 ID 与标题条目级查重 0 命中；本轮归属：posttrain +2 · harness +2 · designflow +2 · vision +1 · data +1 · pretrain +0 · zhulong +0）
 **本轮快照**：累计 **575** 条（**第一百六十七轮 2026-12-03 03:0x +3 → 575**（承接 r326b 的 572；B 轨补「REINFORCE 式对齐优化 / grounded 语言-图像预训练 / 一致性模型快速生成」三处真空白）：RLOO `2402.14740`（**1,161**，ACL 2024；留一基线 REINFORCE、k 样本方差、超 PPO/DPO/RAFT） / GLIP `2112.03857`（**2,589**，CVPR 2022；27M grounding 数据统一检测与短语定位，零样本 COCO 49.8 AP） / Consistency Models `2303.01469`（**1,147**，ICML 2023；噪声直接映射到数据，一步/少步生成，CIFAR-10 一步 FID 3.55）；核验：abs 3/3 `200` + OpenAlex 3/3 `200`（1,161 / 2,589 / 1,147，查询日 2026-12-03）+ PDF 3/3 `200`（989,314 / 9,170,881〔>5MB 仅 /tmp〕/ 31,529,980〔>5MB 仅 /tmp〕B，`%PDF-` + `pdftotext` 已核）；三 ID 与标题条目级查重 0 命中；本轮归属：posttrain +1 · vision +2 · data +0 · pretrain +0 · harness +0 · zhulong +0 · designflow +0）
@@ -9991,3 +9992,63 @@
 | 与我们工作的关系 | **harness（主 · EDA 工具 RAG 助手）**：<b>动作</b>：把「工具文档 RAG」作为 agent harness 的一个可替换组件，量化它对 EDA 脚本 / 命令任务通过率的增益；<b>判据</b>：同题同判分，仅切换有无 RAG。<br>**designflow（主 · 真实工具链接地）**：<b>动作</b>：借其「公开文档 + GitHub 资源」建库口径，保证题面接地真实 OpenROAD 流程。<br>**data（次 · EDA 语料构建）**：<b>动作</b>：复用其文档/GitHub 清洗成检索语料的三段式。<br>**风险**：助手≠agent 全链路；🚫 不把其主观回答质量当通过率。 |
 | 首次收录 | **2026-12-03**（r332 · 18:0x） |
 | 核验状态 | abs 页 **`200`**（`citation_title` / `citation_date` / `citation_author` 逐字，41,182 B）+ OpenAlex **`200`**（23 / `preprint` / venue arXiv，查询日 2026-12-03）+ PDF **`200`**（651,552 B，`%PDF-` + `pdftotext` 首页明文机构与邮箱）。条目级查重：`2410.03845`、标题 `ORAssistant` 在 `PAPERS.md` **0 命中**。 |
+
+## 593. RedPajama: an Open Dataset for Training Large Language Models
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | RedPajama: an Open Dataset for Training Large Language Models |
+| 作者（前 3） | Maurice Weber · Daniel Y. Fu · Quentin Anthony（共 **20** 位；机构见 PDF 首页作者上标） |
+| 年份 | **2024**（abs `citation_date` = 2024/11/19；OpenAlex `publication_year=2024`） |
+| 会议 / 期刊 | **NeurIPS 2024**（OpenAlex `type=conference-paper` / venue *Neural Information Processing Systems*） |
+| 被引数 | **462**（OpenAlex `10.48550/arXiv.2411.12372`，查询日 **2026-12-03**；`<500`，按「开放数据方法论常青 / 开源语料标志性工作」收） |
+| arXiv / DOI | <https://arxiv.org/abs/2411.12372> ｜ `10.48550/arXiv.2411.12372` |
+| 一句话贡献 | 发布 **RedPajama-V1**（LLaMA 训练数据的开源复刻）与 **RedPajama-V2**（仅网页原始文本 + 质量信号/元数据），合计 **>100T** token，公开数据策展过程与可过滤元数据，推动全开放语言模型（摘要口径）。 |
+| 与我们工作的关系 | **data（主 · 数据策展与可过滤元数据）**：<b>动作</b>：把「原始文本 + 质量信号 + 元数据」分层保存，使过滤阈值可回滚复跑；<b>判据</b>：任一步过滤后 token 数可追到源分片与信号字段。<br>**pretrain（主 · 语料可复现）**：<b>动作</b>：以 V1/V2 作基线语料，对照自有 EDA 语料做同 token 预算对比；<b>判据</b>：同模型同步数、只换语料。<br>**风险**：网页语料与 EDA 领域差异大；🚫 不把其质量信号直接当 EDA 语料筛选器。 |
+| 首次收录 | **2026-12-03**（r333 · 21:0x） |
+| 核验状态 | abs 页 **`200`**（`citation_title` / `citation_date` / `citation_author` 逐字，45,285 B）+ OpenAlex **`200`**（462 / `conference-paper` / venue NeurIPS，查询日 2026-12-03）+ PDF **`200`**（4,841,955 B，`%PDF-` + `pdftotext` 首页明文标题、作者与摘要）。条目级查重：`2411.12372`、标题 `RedPajama` 在 `PAPERS.md` **0 命中**。 |
+
+## 594. SlimPajama-DC: Understanding Data Combinations for LLM Training
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | SlimPajama-DC: Understanding Data Combinations for LLM Training |
+| 作者（前 3） | Zhiqiang Shen · Tianhua Tao · Liqun Ma（共 **11** 位；机构见 PDF 首页） |
+| 年份 | **2023**（abs `citation_date` = 2023/09/19；OpenAlex `publication_year=2023`） |
+| 会议 / 期刊 | **arXiv 预印本（cs.CL）**（OpenAlex `type=preprint` / venue arXiv） |
+| 被引数 | **143**（OpenAlex `10.48550/arXiv.2309.10818`，查询日 **2026-12-03**；`<500`，按「数据配比消融方法论常青」收） |
+| arXiv / DOI | <https://arxiv.org/abs/2309.10818> ｜ `10.48550/arXiv.2309.10818` |
+| 一句话贡献 | 从 1.2T token RedPajama **严格去重**得 **627B** token SlimPajama，系统比较**全局 vs 局部去重**与**六种多源配比**（网页/Wikipedia/GitHub/书籍等），用 1.3B Cerebras-GPT（ALiBi + SwiGLU）逐组训练；最佳配比优于同规模 RedPajama 训练模型（摘要口径）。 |
+| 与我们工作的关系 | **data（主 · 去重与配比消融）**：<b>动作</b>：把全局/局部去重与「多源比例」拆成两个独立消融轴，逐轴建预注册对照；<b>判据</b>：每组同 token 预算、同模型、只变一个轴。<br>**pretrain（主 · 小模型代理）**：<b>动作</b>：用 1.3B 级代理模型先筛配比，再放到主线规模验证；<b>判据</b>：代理结论与主线同向，否则如实记不迁移。<br>**风险**：其语料为通用网页/代码，EDA 域配比需另测。 |
+| 首次收录 | **2026-12-03**（r333 · 21:0x） |
+| 核验状态 | abs 页 **`200`**（`citation_title` / `citation_date` / `citation_author` 逐字，44,823 B）+ OpenAlex **`200`**（143 / `preprint` / venue arXiv，查询日 2026-12-03）+ PDF **`200`**（1,247,505 B，`%PDF-` + `pdftotext` 首页明文标题、作者与 MBZUAI 机构）。条目级查重：`2309.10818`、标题 `SlimPajama` 在 `PAPERS.md` **0 命中**。 |
+
+## 595. Yosys+nextpnr: an Open Source Framework from Verilog to Bitstream for Commercial FPGAs
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Yosys+nextpnr: an Open Source Framework from Verilog to Bitstream for Commercial FPGAs |
+| 作者（前 3） | David Shah · Eddie Hung · Clifford Wolf（共 **6** 位；机构 = **Symbiotic EDA / Imperial College London / University of British Columbia**，见 PDF 首页） |
+| 年份 | **2019**（abs `citation_date` = 2019/03/25；OpenAlex `publication_year=2019`） |
+| 会议 / 期刊 | **IEEE FCCM 2019**（OpenAlex `type=conference-paper` / venue *IEEE International Symposium on Field-Programmable Custom Computing Machines*） |
+| 被引数 | **181**（OpenAlex `10.48550/arXiv.1903.10407`，查询日 **2026-12-03**；`<500`，按「本领域权威 · 开源 EDA 工具链标志性工作」收） |
+| arXiv / DOI | <https://arxiv.org/abs/1903.10407> ｜ `10.48550/arXiv.1903.10407` |
+| 一句话贡献 | 全 FOSS、**架构中立**的 FPGA 框架：**Yosys** 做 Verilog 综合 + **nextpnr** 做布局布线/比特流，支持 Lattice iCE40（≤8K LE）与 ECP5（≤85K LE），已在低功耗 NN 加速器与可启动 Linux 的 OpenRISC SoC 上硬件验证；把架构相关细节与公共映射算法解耦（摘要口径）。 |
+| 与我们工作的关系 | **designflow（主 · 真实工具链接地）**：<b>动作</b>：把「Verilog → 综合 → 布局布线 → 比特流」整条 FOSS 流程作为可离线复跑的真实 EDA 阶段接入用例；<b>判据</b>：用例能追到真实开源工具产物、可复跑。<br>**zhulong（主 · 工具链深度分层）**：<b>动作</b>：把「只需读文本」与「必须驱动综合/布局布线工具」的任务分层；<b>判据</b>：按链长报告通过率。<br>**harness（次 · 驱动真实工具）**：<b>动作</b>：作为 agent 可调用工具集的真实后端之一。<br>**风险**：FPGA 流程与 ASIC 数字后端不同；🚫 不把其 bitstream 结果当 ASIC 能力结论。 |
+| 首次收录 | **2026-12-03**（r333 · 21:0x） |
+| 核验状态 | abs 页 **`200`**（`citation_title` / `citation_date` / `citation_author` 逐字，41,664 B）+ OpenAlex **`200`**（181 / `conference-paper` / venue FCCM，查询日 2026-12-03）+ PDF **`200`**（487,426 B，`%PDF-` + `pdftotext` 首页明文标题、作者与 Symbiotic EDA / Imperial / UBC 机构）。条目级查重：`1903.10407`、标题 `Yosys+nextpnr` 在 `PAPERS.md` **0 命中**。 |
+
+## 596. Effective Design Verification -- Constrained Random with Python and Cocotb
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Effective Design Verification -- Constrained Random with Python and Cocotb |
+| 作者（前 3） | Deepak Narayan Gadde · Suruchi Kumari · Aman Kumar（共 **3** 位；机构 = **Infineon Technologies, Dresden, Germany**，见 PDF 首页） |
+| 年份 | **2024**（abs `citation_date` = 2024/05/06；OpenAlex `publication_year=2024`） |
+| 会议 / 期刊 | **arXiv 预印本（cs.AR）**（OpenAlex `type=preprint` / venue arXiv） |
+| 被引数 | **10**（OpenAlex `10.48550/arXiv.2407.10312`，查询日 **2026-12-03**；被引数低**如实标注**，按「本领域权威 · 开源 Python 验证框架实践文献」收） |
+| arXiv / DOI | <https://arxiv.org/abs/2407.10312> ｜ `10.48550/arXiv.2407.10312` |
+| 一句话贡献 | 评估 **Python + cocotb + cocotb-coverage** 的验证环境：可与任意仿真器对接，提供**约束随机化**与**覆盖率**，并与事实标准 SystemVerilog 在搭建成本与功能/性能指标上做对比（摘要口径）。 |
+| 与我们工作的关系 | **designflow（主 · verification 域任务形态）**：<b>动作</b>：把「写约束随机 testbench + 覆盖率收敛」作为 verification 域的真实任务形态，禁止降级为纯文本判断；<b>判据</b>：任务能驱动仿真器、覆盖率可离线复算。<br>**harness（主 · 约束随机与覆盖率判分）**：<b>动作</b>：借鉴 constrained randomization + coverage 作为可执行判分信号，而非 LLM 主观打分；<b>判据</b>：判分只看仿真/覆盖率产物。<br>**风险**：该文是工程实践评估、被引低；🚫 不把其结论当 SystemVerilog vs Python 的能力定论。 |
+| 首次收录 | **2026-12-03**（r333 · 21:0x） |
+| 核验状态 | abs 页 **`200`**（`citation_title` / `citation_date` / `citation_author` 逐字，39,350 B）+ OpenAlex **`200`**（10 / `preprint` / venue arXiv，查询日 2026-12-03）+ PDF **`200`**（533,939 B，`%PDF-` + `pdftotext` 首页明文标题、作者与 Infineon Dresden 机构）。条目级查重：`2407.10312`、标题 `Cocotb` 在 `PAPERS.md` **0 命中**。 |
