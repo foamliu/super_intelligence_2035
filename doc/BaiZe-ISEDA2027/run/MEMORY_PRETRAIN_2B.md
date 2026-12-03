@@ -101,53 +101,45 @@ WAITING: 0
 > - loss 稳定 ~1.45-1.50
 > - MemAvailable 始终 > 800G，si/so = 0
 
-## 进度快照（#4087 · 2026-12-03 22:00）· WAITING=0
+## 进度快照（#4088 · 2026-12-03 22:10）· WAITING=0
 
-### ✅ 训练健康推进 + 吞吐 600k 第三轮调研完成 · WAITING=0
+### ✅ 训练健康推进 + 吞吐 600k 报告整合完成 · WAITING=0
 
-**训练状态**（iter ~405850/700000, 21:40 worker log）：
+**训练状态**（iter ~406000+/700000, 22:06 实测）：
 
 | 监控项 | 值 | 判定 |
 |:--|:--|:--|
-| iter | ~405850/700000（resume from 404000, step ~1850） | ✅ 推进中 |
-| step time | avg10≈7.80s（7.63-8.20s range） | ✅ gate 12.0s 内 |
-| loss | ~1.98（稳定） | ✅ LR warmup ~93% |
-| LR | ~9.25e-4（warmup step ~1850/2000=93%） | ✅ ramping to 1e-3 |
-| grad norm | 0.095-0.139 | ✅ |
+| iter | ~406000+/700000（resume from 404000, step ~2000+） | ✅ LR warmup 完成 |
+| step time | avg47≈7.80s（7.56-8.20s range, 方差0.64s） | ✅ gate 12.0s 内 |
+| tok/s | 538k（4,194,304/7.80） | ✅ FP8 blockwise |
+| loss | ~1.97 | ✅ 稳定 |
+| TFLOP/s/card | ~930（MFU 47%） | ✅ |
 | NaN/skip | 0/0 | ✅ |
-| GPU | 8×H100 100%, ~74.8GB each, 884-950 TFLOP/s/GPU | ✅ |
-| SM 时钟 | 1695-1875 MHz（GPU0=1695/1980=85.6%, sw_power_cap） | ⚠️ 功耗墙降频 |
-| Swap | 7GB/7GB=100% | ⚠️ 满载 |
-| MemAvail | ~1049GB (.29) | ✅ |
+| GPU | 8×H100 100%, ~75GB/81GB each | ✅ |
+| SM 时钟 | 1650-1905 MHz（throttle=sw_power_cap, 700W/700W） | ⚠️ 功耗墙降频 |
+| Swap | 7GB/7GB=100% | ⚠️ 满载需清理 |
+| MemAvail | ~1054GB (.29) | ✅ |
+| 版本栈 | PyTorch 2.8.0+cu128 / TE v2.12.0+5671fd36 / CUDA 12.9 / NCCL 2.27.3 | ✅ |
 
-**🔴 吞吐 600k 第三轮调研结论**（报告 `reports/report_pretrain_throughput_600k_zh.html` 47KB 已更新）：
-- 口径：GBS=256×seq=16384=4,194,304 tok/step；600k ⇔ step≤6.99s；现状 avg10=7.80s=537k，缺口 −10.3%
-- **第三轮新增**（官方源逐条核验）：
-  - ① **TE v2.14 PR #2544**（github.com/NVIDIA/TransformerEngine/pull/2544 · 官方核验）：Casting-Free FP8 Blockwise Triton kernel，**直接加速 blockwise FP8 GEMM 3-21%** + ~16.5GB memory saving
-  - ② **CE fusion 必须在 TE v2.14 做**：TE 2.12 有 #2746 bug（`cross_entropy_forward` 非连续 logits 错误结果），v2.14 修复
-  - ③ **NCCL 2.28 CE collectives**（developer.nvidia.com 官方 blog 核验）：CE-based AllGather **零 SM 参与**，释放通信 SM → 功耗墙正反馈
-  - ④ **CUDA Graph 实测基准**（二手但详细）：7B@A100 模块级 Graph +24%（GPU util 78%→93%），本项目 2B@16K MBS=1 偏 launch-bound 收益应≥24%
-  - ⑤ **FP8 mixed recipe**：TE recipe 全局不支持 per-layer 混合；需用户确认是否允许部分层退 tensorwise
-  - ⑥ **Swap 满载**：7GB/7GB=100%，实验前需 `swapoff -a && swapon -a` 清理
-- 20 候选 · 20 来源 · 6 方向 · 6+ 可核验官方来源 · TE v2.14 逐条核验
-- **实验路径修正**：TE v2.14 升级为最高优先（自带 GEMM 加速 + 是 CE fusion 前置）
-  - 第 0 步：清理 swap + 备份
-  - 第 1 轮：TE v2.14 编译两机 + 基线重测（~60 min）
-  - 第 2 轮：TE v2.14 + CE fusion（~25 min）
-  - 第 3 轮：TE v2.14 + dist optim + overlap（~30 min）
-  - 第 4 轮：叠加组合（~25 min）
-  - 第 5 轮：NCCL 2.28 CE collectives（~30 min）
-  - 第 6 轮：MCore v0.12 CUDA Graph backport（4h+ 开发）
+**🔴 吞吐 600k 调研报告整合完成**（`reports/report_pretrain_throughput_600k_zh.html` 57KB · 中文/0外链/0script）：
+- 口径：GBS=256×seq=16384=4,194,304 tok/step；600k ⇔ step≤6.99s；现状 avg47=7.80s=538k，缺口 −810ms（−10.4%）
+- **14 候选 · 6 方向 · 6 可核验官方来源**（TE v2.13 Release / PyTorch 2.9+2.10 Release / DeepGEMM GitHub / DeepSeek-V3 arXiv / TE GEMM Profiling / Megatron Bridge 文档）
+- **🔴 关键发现**：launcher 支持 5 个 fusion 标志（CE fusion / fp8-wgrad / fp8-dot-product-attention / bias-act fusion / RoPE fusion）但 train.sh **均未传入**——这是最大的低成本提升机会
+- **P0 候选**（低成本高增益）：① kernel fusion 组合（−50~150ms, 15min）② SM 时钟+swap 清理（−50~100ms, 5min）
+- **P1 候选**：① FP8 wgrad+attn（−100~300ms, 20min）② DataLoader 复证（−0~30ms, 15min）
+- **P2 候选**：① TE v2.13 升级（−50~200ms, 45min）② CUDA Graph 重测（−100~300ms, 25min, 历史曾暴跌110K但 TE v2.13 有针对性修复）
+- **P3 候选**：DeepGEMM 集成（−200~500ms, 120min, 工程量大但增益最高）
+- **达标路径**：P0+P1 最乐观叠加 550ms→7.25s/579k（未达标）；需 P2 追回额外 260ms。若 CUDA Graph 在 TE v2.13 下正常工作→**有较大概率达 600k**
 
 **下一步**：
 1. **WAITING=0** — 训练健康推进中
-2. 吞吐第三轮调研完成，实验待下轮执行（按 SPEC §3 协议）
+2. Round 2 执行 P0+P1 实验（kernel fusion + FP8 wgrad/attn + 时钟/swap），预计 ~110min（按 SPEC §3 协议：单变量 A/B、每臂 ≥2 重复、≤6h 单轮停训）
 3. 继续监控 step/loss/NaN/内存/swap
-4. 下一个 ckpt save=406k（ETA ~22:10）— LR warmup 完成点
-5. 下一个 L1 eval=410k（autoqueue，gate=12.0s）
+4. 下一个 L1 eval=410k（autoqueue，gate=12.0s）
 
 ---
 
+> 📦 #4087（2026-12-03 22:00, 吞吐600k第三轮调研 · 20候选20来源 · iter~405850 step~7.80s · WAITING=0）→ daily-memories/2026-12-03.md
 > 📦 #4086（2026-12-03 21:30, 吞吐600k第二轮深度调研 · 18候选15来源 · iter~405700 step~7.7s · WAITING=0）→ daily-memories/2026-12-03.md
 > 📦 #4085（2026-12-03 21:10, 吞吐600k第一轮调研报告交付 · 14候选15来源 · iter=405560 step~7.71s loss~1.974 · 0NaN/0skip · WAITING=0）→ daily-memories/2026-12-03.md
 > 📦 #4084（2026-12-03 20:56, blockwise FP8 step 1500 · iter=405500 · step~7.71s · loss~1.973 · 0NaN/0skip · WAITING=0）→ daily-memories/2026-12-03.md
