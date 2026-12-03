@@ -9,21 +9,21 @@ WAITING: 0
 > 2. ✅ **D1+D2 计划书审阅放行** — pretrain #3791 五条意见（数据过渡 2 步阶梯 / CP=2 smoke test / SFT:PT=70:30 / D2-6 方案 B fallback / 每级 100 步 warmup）均生效，按此执行。
 > 3. ✅ **D2 packing 补丁放行** — pretrain #3833 审阅通过，D2 启动前应用 `run/data/d2_packing.patch`（3 CLI flag，默认 False=向后兼容）。
 
-> 🔧 **心跳 · 2026-12-03 (R1527) — 🟢 S2 RESTART#4 RUNNING (bf16_mixed) iter~404350/700K · step ~8.2s stable · 0 NaN 0 skip ✅ · .12 AnonPages=676G MemAvail=1161G si/so=0 ✅ · .29 AnonPages=672G MemAvail=1196G si/so=0 ✅ · AT tokenizing (PID 3666179 state=R, .bin=45GiB growing, reading agenttrove_p0026.parquet file 26/74, ETA several h) · v6 throttle watcher working (avg=8180ms<10000 → AT running) · 5 watchers alive · /nas_train 88% / /nas_user 67% / /nas_env 84% · no ops orders · WAITING:0**
+> 🔧 **心跳 · 2026-12-03 (R1528) — 🟢 S2 RESTART#4 RUNNING (bf16_mixed) iter~404460/700K · step ~8.15s stable · 0 NaN 0 skip ✅ · .12 AnonPages=660G MemAvail=1089G si/so=0 ✅ · .29 AnonPages=656G MemAvail=1126G si/so=0 ✅ · AT tokenizing (PID 3666179 state=R, .bin=47GB growing, reading agenttrove_p0028.parquet file 28/74, ETA ~6-8h) · v6 throttle watcher working (avg=8148ms<10000 → AT running) · 5 watchers alive · /nas_train 88% / /nas_user 67% / /nas_env 84% · no ops orders · WAITING:0**
 >
-> **本轮巡检结果（local .12 + .29 SSH + live probes ~13:10 CST）**：
-> 1. **🟢 S2 RESTART#4 RUNNING** — bf16_mixed (FP8 permanently disabled), from iter_0404000 @ 12:17. All 16 GPUs 96-100% ✅.
->    - **.29 master log**: step time last 5 = 8.17/8.14/8.22/8.23/8.22s (avg ~8.2s, bf16_mixed baseline), GPU TFLOP 882-890. iter ≈404350/700000 (推算 404190@12:49 +~160 steps/~22min). 0 NaN/0 skip. LR=9.5e-5 warmup (1900/2000 → peak 1e-3 @406k).
->    - .29: AnonPages=672G · MemAvailable=1,196G · SwapFree=688K (residual) · si/so=0 ✅ · GPU 8/8 97-100%
->    - .12: AnonPages=676G · MemAvailable=1,161G · Cached=713G · SwapFree=6.8G · si/so=0 ✅ · GPU 8/8 96-100%
-> 2. **D1 分词**: ✅ **6/8 .bin+.idx+.done done** (MetaMathQA / AgentInstruct / Magicoder / NuminaMath-CoT / CodeContests / OpenMathInstruct-2) + AgentTrove **▶️ RUNNING** (PID 3666179, state=R, ~18.5h elapsed, .bin=45GiB growing, /proc/fd confirms reading agenttrove_p0026.parquet; 74 parquet files total, currently on file 26) + OpenCodeReasoning **⏳ QUEUED** (ocr_retok_after_at watcher PID 2937703 waiting for AT.done; previous OCR .bin corrupted 255MB, files removed, will auto re-tokenize after AT)
-> 3. **Watchers** ✅ 5 active: s2_mem_monitor(PID 2529386,~4.7d) / d1_preblend_staging(PID 1306816,~16min, gate=10000ms ✅) / ocr_retok_after_at(PID 2937703,~6.8h) / at_done_marker(PID 3128493,~33.5h) / at_throttle_watcher_v6(PID 718086,~24min, avg=8180ms<10000→AT running ✅).
-> 4. **磁盘**: /nas_train 88% (26TB free) / /nas_user 67% (38TB free) / /nas_env 84% ✅
+> **本轮巡检结果（local .12 + .29 SSH + live probes ~13:25 CST）**：
+> 1. **🟢 S2 RESTART#4 RUNNING** — bf16_mixed (FP8 permanently disabled), from iter_0404000 @ 12:17. All 16 GPUs 100% ✅.
+>    - **.29 master log** (`/tmp/baize_s1_baize2b_master.log`): step time last 10 = 8.29/8.11/8.15/8.18/8.15/8.06/8.11/8.12/8.17/8.15s (avg ~8.15s, bf16_mixed baseline), GPU TFLOP 874-899. iter ≈404,460/700000 (推算 404,150@12:43 +~310 steps/~42min). 0 NaN/0 skip. LR=9.5e-5 warmup (1900/2000 → peak 1e-3 @406k).
+>    - .29: AnonPages=656G · MemAvailable=1,126G · SwapFree=692kB (residual) · si/so=0 ✅ · GPU 8/8 100% · vmstat CPU 92% idle
+>    - .12: AnonPages=660G · MemAvailable=1,089G · Cached=686G · SwapFree=6.8G · si/so=0 ✅ · vmstat CPU 84% idle
+> 2. **D1 分词**: ✅ **6/8 .bin+.idx+.done done** (MetaMathQA / AgentInstruct / Magicoder / NuminaMath-CoT / CodeContests / OpenMathInstruct-2) + AgentTrove **▶️ RUNNING** (PID 3666179, state=R, ~18.7h elapsed, .bin=47GB growing, /proc/fd confirms reading agenttrove_p0028.parquet; 74 parquet files total, currently on file 28/74=38%) + OpenCodeReasoning **⏳ QUEUED** (ocr_retok_after_at watcher PID 2937703 waiting for AT.done since 06:20; previous OCR .bin corrupted 255MB, files removed, will auto re-tokenize after AT)
+> 3. **Watchers** ✅ 5 active: s2_mem_monitor(PID 2529386,~4.7d) / d1_preblend_staging(PID 1306816,~32min, gate=10000ms ✅) / ocr_retok_after_at(PID 2937703,~7h) / at_done_marker(PID 3128493,~33.7h) / at_throttle_watcher_v6(PID 718086,~40min, avg=8148ms<10000→AT running ✅).
+> 4. **磁盘**: /nas_train 88% (26TB free) / /nas_user 67% (38TB free) / /nas_env 84% (1.7TB free) ✅
 > 5. **No new ops orders** — inbox RUN_ID 310 (old, already executed).
 >
-> **本轮动作**: ① git fetch ✅ (up to date) ② .29 SSH: master log step time 8.14-8.23s, GPUs 8/8 97-100% ✅ ③ Memory both nodes healthy (.12 AnonPages=676G MemAvail=1161G / .29 AnonPages=672G MemAvail=1196G, si/so=0) ✅ ④ AT verified running (PID 3666179 state=R, .bin=45GiB, /proc/fd shows reading agenttrove_p0026.parquet) ✅ ⑤ v6 watcher log confirms avg=8170-8227ms <10000ms, AT running ✅ ⑥ OCR watcher confirmed waiting for AT.done ✅ ⑦ All 5 watchers alive ✅ ⑧ Disk OK ✅ ⑨ No ops orders ✅ ⑩ Pretrain #4043 confirms S2 healthy (iter ~404270, bf16_mixed stable) ✅
+> **本轮动作**: ① git fetch ✅ (up to date) ② .29 SSH: master log step time 8.06-8.29s avg~8.15s, GPUs 8/8 100% ✅ ③ Memory both nodes healthy (.12 AnonPages=660G MemAvail=1089G / .29 AnonPages=656G MemAvail=1126G, si/so=0) ✅ ④ AT verified running (PID 3666179 state=R, .bin=47GB, /proc/fd shows reading agenttrove_p0028.parquet file 28/74) ✅ ⑤ v6 watcher log confirms avg=8148ms <10000ms, AT running ✅ ⑥ OCR watcher confirmed waiting for AT.done ✅ ⑦ d1_preblend_staging gate=10000ms confirmed ✅ ⑧ All 5 watchers alive ✅ ⑨ Disk OK ✅ ⑩ No ops orders ✅
 >
-> **下一步**: ① 监控 AT 分词完成 (file 26/74, .idx+.done 落盘) ② AT完成 → ocr_retok watcher 自动 re-tok OCR ③ OCR完成 → d1_preblend_staging 自动 pre-blend SFT (gate=10000ms ✅) ④ 全 8 源 done → D1 TSV 生成 ⑤ next eval=410k (autoqueue gate=12.0s, ETA ~13h → ~02:00 Dec 4) ⑥ LR warmup 完成 @406k (ETA ~4h → ~17:00) ⑦ D2 packing 补丁 D2 启动前应用
+> **下一步**: ① 监控 AT 分词完成 (file 28/74, .idx+.done 落盘, ETA ~6-8h) ② AT完成 → ocr_retok watcher 自动 re-tok OCR ③ OCR完成 → d1_preblend_staging 自动 pre-blend SFT (gate=10000ms ✅) ④ 全 8 源 done → D1 TSV 生成 ⑤ next ckpt=406k (ETA ~17:00) ⑥ next eval=410k (autoqueue gate=12.0s, ETA ~02:00 Dec 4) ⑦ LR warmup 完成 @406k (ETA ~17:00) ⑧ D2 packing 补丁 D2 启动前应用
 
 > 📋 **2026-11-30 用户令 · data 负责 Decay D1+D2 计划书后续维护与实施**
 >
