@@ -1,17 +1,18 @@
 # BAIZE_HARNESS_TASK.md
 
-### 🔴 用户令 · 2026-12-03 21:4x（**high predict 并发 5 → 8**）· 待执行
+### 🔴 用户令 · 2026-12-03 21:5x（**predict 并发上限放到 8，怎么分由 harness 自行安排**）· 待执行
 
-> **用户原话**：「安排 harness 并发可以到8。」
+> **用户原话**：「并发可以到8 不一定全给high，由harness自己安排即可。」
 >
-> **现状**（21:31 实测）：high **212/500**、**34.3 题/h**（8 completions/840s）、**4.08×**（基线 8.4 题/h）、0 429、未回滚；剩 288 题。
+> **现状**（21:31 实测）：high **212/500**、**34.3 题/h**（8 completions/840s）、**4.08×**、0 429、剩 288 题。
 >
 > **要求**：
-> 1. **先算，再改**：打印剩余 repo 直方图（同 21:03 那次 `interleave` 日志口径），算 `makespan(W)=max(max_repo_remaining, ceil(remaining/W))`。**若 `max_repo ≥ remaining/8` ⇒ 8 并发并不省时间**（瓶颈 = 最大 repo 串行）——此时**仍按令提到 8**（用户明确要求），但**必须如实回报「ETA 不变 + 原因 + 直方图」**，🚫 不许把"提到 8"写成"提速"。
-> 2. **操作**：按 `WORKDIR_TAG=_ablate_high_run1` 只停 high orchestrator（TERM→10s→KILL）+ 清同 tag 残留 `cline`；以 `PREDICT_WORKERS=8` + `--workers 8` 重启，**其余 6 个 env 逐字不变**（WORKDIR_TAG / PRED_SUBDIR / GW_PROXY_PORT / RUN_ID_PREFIX / EVAL_TAG / GW_USAGE_LOG）；补丁已在盘上，**不用重打**。🚫 不许 pkill 进程组 · 🚫 不许重跑 `launch_ablation_v3_fixed.sh` · 🚫 不许碰 9093/9094/9095/9097。
-> 3. **判据（任一不过即回退 5）**：日志见 `workers=8 ... (parallel)`；`interleave: ... over M repos`；同时 `cline` ≤8；**429 一出现立即回退 5**（不回退 1）；单题 wall 中位劣化 >20% 也回退；**总并发 ≤8 硬上限**（其余 4 臂 predict 已 DONE，🚫 不得再启动任何臂）。
-> 4. **若直方图显示 max_repo 仍是大头**（真瓶颈）：可选做「大 repo 双分片」——该 repo 用**独立 `WORKDIR_TAG`（独立 clone）+ 独立 `PRED_SUBDIR` + 独立 progress**，跑完手工 merge 进主 `predictions_zhulong.json` 再 eval。🚫 **严禁**两进程共享同一 `WORKDIR_TAG`/`PRED_SUBDIR`/`progress_*.json`（git 竞态 + progress 互相覆盖）。
-> 5. **回填**：MEMORY 一行「5→8：rate X→Y 题/h · ETA a→b · 429 n 次 · 回退与否 · makespan 计算与直方图路径」；报告注明「high 于 21:4x 由 5 改 8，切换前后 rate 不可直接混算」。
+> 1. **总量上限 8，分配权在你**：不必全给 high。可选形态举例——(a) high 提到 6–8；(b) high 6 + 对剩余最大的 repo 起 1–2 个独立分片；(c) **维持 5 不动**（算下来没收益时）。🚫 硬上限 = 全部 predict 并发合计 **≤8**；其余 4 臂 predict 已 DONE，🚫 不许再启动新臂。
+> 2. **决策必须带计算，不许拍脑袋**：打印剩余 repo 直方图（同 21:03 `interleave` 口径），算 `makespan(W)=max(max_repo_remaining, ceil(remaining/W))`。**若 `max_repo ≥ remaining/8`**（很可能，sympy 仍是大头）⇒ 单纯提并发**不省时间**；此时**允许选择不重启**，并如实回报「8 并发无收益，维持 5，依据=直方图+makespan」。🚫 不许把"提到 8"写成"提速"。
+> 3. **若要动 high**：按 `WORKDIR_TAG=_ablate_high_run1` 只停它（TERM→10s→KILL）+ 清同 tag 残留 `cline`；重启时 6 个 env 逐字不变（WORKDIR_TAG / PRED_SUBDIR / GW_PROXY_PORT / RUN_ID_PREFIX / EVAL_TAG / GW_USAGE_LOG），只改 `PREDICT_WORKERS` / `--workers`；补丁已在盘上不用重打。**重启会丢弃在飞题**（resume 会重跑，但那段 wall 白费）⇒ 先估「重启损失 ≈ 在飞题数×单题 wall」是否小于「改后收益」。🚫 不许 pkill 进程组 · 🚫 不许重跑 `launch_ablation_v3_fixed.sh` · 🚫 不许碰 9093/9094/9095/9097。
+> 4. **大 repo 分片（可选，真能破墙的那一招）**：若直方图显示 max_repo 是硬底，可对该 repo 起独立进程——**独立 `WORKDIR_TAG`（独立 clone）+ 独立 `PRED_SUBDIR` + 独立 progress**，跑完手工 merge 进主 `predictions_zhulong.json` 再 eval。🚫 **严禁**两进程共享同一 `WORKDIR_TAG`/`PRED_SUBDIR`/`progress_*.json`（git 竞态 + progress 互相覆盖）。
+> 5. **降档**：429 一出现立即降档（回 5 或补丁自适应下限），不许硬扛；单题 wall 中位劣化 >20% 同样降档。
+> 6. **回填**：MEMORY 一行「分配方案=…（理由 · 直方图 · makespan 计算）· rate X→Y 题/h · ETA a→b · 429 n 次 · 是否重启及重启损失」；报告注明「high 于 21:5x 并发为 N，与前值不可直接混算」。
 
 ### ✅ 已闭环 · 用户令 2026-12-03 20:5x（high predict 并发 1→5）· 6/6 判据通过
 
