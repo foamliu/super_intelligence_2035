@@ -101,40 +101,48 @@ WAITING: 0
 > - loss 稳定 ~1.45-1.50
 > - MemAvailable 始终 > 800G，si/so = 0
 
-## 进度快照（#4060 · 2026-12-03 17:00）
+## 进度快照（#4060 · 2026-12-03 17:15）
 
-### 🟡 FP8 blockwise 训练初始化中（NCCL✓ · ckpt✓ · dataloader spawn → inductor compile · 0 step output yet）
+### 🔴→🟡 OOM crash diagnosed+fixed (nw=8→2 no_mmap=0→1) · training RESTARTED by operator (PID 1049288, nw=2+no_mmap=1, initializing)
 
-**上轮 #4059 成果**：torch 2.8.0+cu128 + TE sm_90 .so + FP8 blockwise verified + 训练启动 16:47。
+**崩溃诊断**（本轮核心）：
+1. 🚨 **17:04:24 OOM crash**：FP8 blockwise 训练（PID 3317852, 启动 16:47）在初始化阶段被 OOM killer SIGKILL rank 15（PID 3332304, .29 local_rank 7）
+2. **根因**：`BAIZE_NUM_WORKERS=8` + `spawn` 方法 → 8 ranks × 8 workers = 64 新 Python 进程同时 spawn → 每个import torch ~2GB RSS → 瞬时 ~128GB 内存尖峰 → .29 swap(8GB) 耗尽 → OOM killer
+3. **关键区别**：`nw=8` 在 `fork` 方法下安全（COW 共享父进程 RSS），但在 `spawn` 下不安全（每个 worker 是全新 Python 解释器，无 COW）
+4. **证据**：worker log L1208 `exitcode: -9 (pid: 3332304)`; `free -h` 显示 swap 8.0GiB/0B free; GPU memory 清零（进程被杀）
 
-**本轮监控**（train.sh PID 3317852, 启动 16:47:21, ~13min in）：
-1. ✅ **NCCL init 完成**：worker log `/tmp/baize_s1_baize2b_worker.log` L551 `Post-init barrier passed — first communicator fully established`（ranks 8-15 on .29）; IB channels 0↔8..15 全建好
-2. ✅ **blend-hot-switch shim applied**（L612-652, 8 ranks 全部）
-3. ✅ **checkpoint loaded**：L1084 `load-checkpoint: (4040.89, 4041.49)` — iter_0404000 resume 成功
-4. 🔄 **dataloader workers spawning**：`BAIZE_DATALOADER_START_METHOD=spawn` + `BAIZE_NUM_WORKERS=8` + `BAIZE_PERSISTENT_WORKERS=1` + `BAIZE_NO_MMAP_BIN_FILES=0`（mmap enabled）; 每个 spawn worker import torch/TE → 打印 pynvml/flash-attn 警告 → log 增长到 1284 行
-5. 🔄 **inductor compile in progress**：PID 3358335/3358336 compile workers active（etimes~500s）; log 暂停增长（编译期无输出）
-6. ❌ **无 step/loss output**：GPU util 0%, memory ~16GB/GPU loaded（model on GPU, 未开始计算）
+**修复**（已执行）：
+1. ✅ **common.env 改回安全配置**：`BAIZE_NUM_WORKERS=8→2` + `BAIZE_NO_MMAP_BIN_FILES=0→1`
+   - nw=2 → 8 ranks × 2 workers = 16 新进程（vs 64）→ ~32GB 尖峰（vs ~128GB）
+   - no_mmap=1 → 避免 page cache 压力（.bin 文件走 read() 而非 mmap）
+   - 这正是 commit c423bcb9cc（11-28 data 线）验证过的配置
+   - baize-llm repo 已有此配置 committed，本地工作副本被改为 nw=8（bf16+fork 安全），我的 edit 恢复到 committed 安全版本
+2. ✅ **训练已由运维重启**（17:13:57）：PID 1049288, log=`/tmp/baize_s1_blockwise_fp8_restart2.log`
+   - SSH env 确认：`BAIZE_NUM_WORKERS=2 BAIZE_DATALOADER_START_METHOD=spawn BAIZE_PERSISTENT_WORKERS=1 BAIZE_NO_MMAP_BIN_FILES=1`
+   - blend 100 shards loaded ✓, rank0@.12 + rank1@.29 connected ✓
+   - NCCL init 进行中（worker log 1084 行, IB channels 建立中）
+   - checkpoint loaded: `load-checkpoint: (4930.44, 4931.17)` ✓ (iter_0404000)
+   - GPU: 8/8 ~16GB each loaded, 0% util（初始化中）
 
-**关键进程**：
-- train.sh: PID 3317852（`/tmp/baize_s1_blockwise_fp8.log` = wrapper log 39 行）
-- .29 pretrain_launcher: PID 3332304(100% CPU) + 3332210(47% CPU) → ranks 8-15
-- .12 pretrain_launcher: PID 1393482（child of torchrun 1381420）→ ranks 0-7; stdout=pipe via SSH
-- .12 worker log: `/tmp/baize_s1_baize2b_worker.log` = **旧 14:53 crash log**（Duplicate GPU NCCL error），当前 run 未写入
+**内存状态**：
+- .29: 603GiB used / 1.2TiB available / swap 8.0GiB still full（stale, 无进程持有）
+- .12: 564GiB used / 1.3TiB available / swap 1.9GiB used
+- 两机均有充裕可用内存，nw=2 安全
 
-**config 确认**：`common.env` = `BAIZE_NUM_WORKERS=8` + `BAIZE_NO_MMAP_BIN_FILES=0`（验证过的 613K 配方，非废弃的 nw=2/no_mmap=1）。FP8_RECIPE=blockwise, PRECISION=bf16_mixed, S2 blend active。
-
+**关键进程**：train.sh PID 1049288（etimes~200s）; log=`/tmp/baize_s1_blockwise_fp8_restart2.log`
 **ckpt**：last=404000（resume target, 确认）。
-**autoqueue**：PID 1498708 running, idle（训练未达稳定）; next eval=410k。
+**autoqueue**：PID 1498708 running, idle; next eval=410k。
+**FP8 config**：`PRECISION=bf16_mixed` + `FP8_RECIPE=blockwise`, S2 blend active。
 **eval_next**：410k（iter % 10000 == 0, 当前未到）。
 
 **下一步（下轮）**：
-1. 检查 `/tmp/baize_s1_baize2b_worker.log` 是否出现 step/loss output（grep 'iteration\|lm loss\|grad norm'）
+1. 检查 `/tmp/baize_s1_baize2b_worker.log` 是否出现 step/loss output
 2. 检查 GPU util 是否恢复 100%
-3. 监控前 100 步：step time（期望 ~7.0-7.5s）、loss（期望 ~1.45-1.50）、0 NaN / 0 skip
-4. 如果 100 步内崩溃 → 记录错误日志（tensor overflow / amax / step），**不退回 bf16**
-5. 如果训练健康 → WAITING=1
-6. 如果训练卡住（>20min 无 step output）→ 检查 .12 SSH / inductor compile 是否 hang / dataloader spawn 是否死锁
-7. ⚠️ .12 SSH 密码 ~Dec 6 过期（3 天），非阻塞但需留意
+3. **重点监控内存**（运维提醒）：前 200 步看 `/proc/meminfo` AnonPages/MemAvailable/SwapFree/si-so; GPU 显存 used; 如 OOM 或 si/so>0 → 降 nw 或启用 no_mmap
+4. 监控前 100 步：step time（期望 ~7.0-7.5s）、loss（期望 ~1.45-1.50）、0 NaN / 0 skip
+5. 如果 100 步内崩溃 → 记录错误日志，**不退回 bf16**
+6. 如果训练健康 → WAITING=1
+7. ⚠️ .12 SSH 密码 ~Dec 6 过期（3 天），非阻塞
 
 ---
 
