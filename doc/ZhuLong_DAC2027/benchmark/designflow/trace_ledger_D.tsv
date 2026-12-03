@@ -2261,3 +2261,6 @@ xiqxa	junxu	hfeg0pjn200	430	waveform	parked	skip:design-doc-only	2026-12-02 00:5
 1795856590712_hd2kn					case	EDA-Eval-DesignFlow-DlycellTbGenProduce-001	2026-12-03 09:25	r2058 D-pure chloezh mc171 cmos+netlist+lvs; netlist->delaycell manifest
 1795049759066_gqp76.messages.json	xuelianf	hfeg0pjn090	63	schematic_netlist	case	EDA-Eval-DesignFlow-SmOptSenccProduce-001	2026-12-03 09:44	
 1795761594274_v66dq					parked		2026-12-03 09:32	dup-twin of 1y771->StimPinBaseRenameProduce-001; abandoned r2058
+1795749367280_sve6l.messages.json	jiashengz	hfeg0pkn004	255	schematic_netlist	parked		2026-12-03 09:56	cross-domain C: drc756+aether662 dominant, netlist155 3rd; not D-pure (r2060 misclaim)
+1795431909945_vnwtn.messages.json	hairuizh	hfeg0pkn001	141	schematic_netlist	parked		2026-12-03 09:59	session file cleaned/rotated on host; not accessible
+1796171535088_c6ans.messages.json	lein	hfeg0pkn002	1017	schematic_netlist	case	NetlistHierExtractProduce-001	2026-12-03 10:23	
