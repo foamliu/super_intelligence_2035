@@ -9,28 +9,31 @@ WAITING: 1
 > 2. ✅ **D1+D2 计划书审阅放行** — pretrain #3791 五条意见（数据过渡 2 步阶梯 / CP=2 smoke test / SFT:PT=70:30 / D2-6 方案 B fallback / 每级 100 步 warmup）均生效，按此执行。
 > 3. ✅ **D2 packing 补丁放行** — pretrain #3833 审阅通过，D2 启动前应用 `run/data/d2_packing.patch`（3 CLI flag，默认 False=向后兼容）。
 
-> 🔧 **心跳 · 2026-12-03 (R1515) — S2 restart#3 progressing · TB iter=404059 (59 steps) · LR=3e-5 re-warmup · loss=1.39-1.55 · 0 NaN ✅ · loss-scale=1.0 (no FP8 overflow) · AnonPages=539G (COW building) · MemAvail=1.2T · si/so=0 ✅ · ⏸️ AgentTrove SIGSTOP'd (correct, avg10=7500ms>7400) · 5 watchers alive · D1 6/8 done · FP8 crash point iter=404205 ~146 steps away · /nas_train 88% / /nas_user 67%**
+> 🔧 **心跳 · 2026-12-03 (R1516) — S2 restart#3 progressing · TB iter=404131 (131 steps) · loss=1.4827 · 0 NaN ✅ · AnonPages=597G (.12) / 589G (.29) · MemAvail=1.18T / 1.22T · si/so=0 ✅ · ⏸️ AgentTrove SIGSTOP'd (correct, warmup phase) · 5 watchers alive · D1 6/8 done · FP8 crash point iter=404205 ~74 steps away (~9 min) · /nas_train 88% / /nas_user 67%**
 >
-> **本轮巡检结果（local .12 + TB events direct read + live probes ~11:47 CST）**：
-> 1. **S2 训练 restart#3 PROGRESSING ✅**：torchrun PID 13278 on .12, etimes=703s (~12min). TB: 59 events, iter=**404059** (59 steps since restart from 404000). loss=1.39-1.55 (正常 warmup 波动), grad-norm=0.060-0.086, LR=3.0e-5 (re-warming), loss-scale=**1.0** (0 FP8 overflow ✅), 0 NaN ✅. FP8 amax fix active (`--fp8-amax-compute-algo max --fp8-amax-history-len 10`).
->    - **FP8 crash point = iter 404205** → 当前 404059, 还差 **146 步** (~15-20 min at ~7s/step). 这是 restart#1/#2/#3 的共同崩溃点。若通过则确认 amax fix 有效。
->    - **OOM status**: 方案 E (nw=2+no_mmap) 38,350+ steps 0 OOM — **OOM 已解决**，当前崩溃是 FP8 问题（pretrain 域）。
+> **本轮巡检结果（local .12 + TB events + .29 SSH + live probes ~11:55 CST）**：
+> 1. **S2 训练 restart#3 PROGRESSING ✅**：torchrun PID 13278 on .12, etimes~1130s (~19min). TB: 131 events, iter=**404131** (131 steps since restart from 404000). loss=1.4827 (稳定收敛中), 0 NaN ✅. FP8 amax fix active (`--fp8-amax-compute-algo max --fp8-amax-history-len 10`).
+>    - **FP8 crash point = iter 404205** → 当前 404131, 还差 **74 步** (~9 min at ~7.3s/step). restart#1/#2/#3 共同崩溃点。若通过则确认 amax fix 有效。
+>    - step rate: 131 steps / ~19min = ~8.7s/step (含首步 16.5s warmup; 近期 ~7.3s/step 收敛中)
+>    - **OOM status**: 方案 E (nw=2+no_mmap) 38,350+ steps 0 OOM — **OOM 已解决**，当前仅 FP8 问题（pretrain 域）。
 >    - **400k eval DONE ✅** harness_avg=60.50%. **eval_next=410k** (autoqueue ALIVE).
-> 2. **内存（.12 ~12min post-restart）**：AnonPages=**539G**（COW 逐步建立中，从 157G→539G 符合预期）· MemAvailable=**1,211G** · Cached=662G · SwapFree=6.8G/8G · si/so=0 ✅. vmstat si=0/so=0.
-> 3. **D1 分词**：✅ **6/8 done** + AgentTrove **⏸️ SIGSTOP'd** + OpenCodeReasoning **pending re-tokenization**
->    - **AgentTrove**: PID 3666179, state=T (SIGSTOP'd, etimes~61500s=~17.1h). .bin=43G (frozen since 10:07 Dec 3). No .idx yet. v5 watcher reads avg10=**7500ms** (从 8008→7500 下降中, 仍 >7400 → AT stays SIGSTOP'd). **Correct — warmup 阶段 step time 仍高**. Will auto-SIGCONT when avg10<7400.
->    - **D1 分词完成清单**: AgentInstruct(8.4MB)✅ · CodeContests(55MB)✅ · Magicoder(153MB)✅ · MetaMathQA(340MB)✅ · NuminaMath-CoT(1.58GB)✅ · OpenMathInstruct-2(30.4GB)✅ · AgentTrove(43GB in-progress)⏳ · OpenCodeReasoning(pending)⏳
->    - **OpenCodeReasoning**: Watcher /tmp/ocr_retok_after_at.sh (PID 2937703, ~5.4h) waits for AT.done -> re-tok.
->    - **D1 pre-blend**: Staging script PID 323226 (~7h) waits for AT.done + step<7400ms x2.
-> 4. **Watchers** ✅ 5 active: s2_mem_monitor(.12, PID 2529386, ~4.6d) / d1_preblend_staging(.12, PID 323226, ~7h) / ocr_retok_after_at(.12, PID 2937703, ~5.4h) / at_done_marker(.12, PID 3128493, ~32h) / at_throttle_watcher_v5(.12, PID 2973588, ~29min).
+> 2. **内存（双节点 ~19min post-restart）**：
+>    - **.12**: AnonPages=**597G**（COW 逐步建立，539G→597G 符合预期）· MemAvailable=**1,183G** · Cached=666G · SwapFree=6.8G/8G · si/so=0 ✅
+>    - **.29**: AnonPages=**589G** · MemAvailable=**1,221G** · SwapFree≈0/8G (崩溃残留) · si/so=0 ✅
+> 3. **D1 分词**：✅ **6/8 done** + AgentTrove **⏸️ SIGSTOP'd** + OpenCodeReasoning **pending re-tok**
+>    - **AgentTrove**: PID 3666179, state=T (SIGSTOP'd, etimes~62157s=~17.3h). .bin=**45.7GB** (frozen since 10:07 Dec 3). No .idx yet. v5 watcher reads avg10=**7500ms** (stale from pretrain #4033@10:15; pretrain #4038@11:40 无 avg10 字段 → grep 回退到 #4033). **Correct — restart#3 warmup 阶段 step time 仍高**. Will auto-SIGCONT when pretrain updates avg10<7400.
+>    - **D1 分词完成清单**: AgentInstruct(8.4MB)✅ · CodeContests(55MB)✅ · Magicoder(153MB)✅ · MetaMathQA(340MB)✅ · NuminaMath-CoT(1.58GB)✅ · OpenMathInstruct-2(30.4GB)✅ · AgentTrove(45.7GB in-progress)⏳ · OpenCodeReasoning(pending)⏳
+>    - **OpenCodeReasoning**: Watcher /tmp/ocr_retok_after_at.sh (PID 2937703, ~5.5h) waits for AT.done.
+>    - **D1 pre-blend**: Staging script PID 323226 (~7.1h) waits for AT.done + step<7400ms x2.
+> 4. **Watchers** ✅ 5 active: s2_mem_monitor(PID 2529386, ~4.6d) / d1_preblend_staging(PID 323226, ~7.1h) / ocr_retok_after_at(PID 2937703, ~5.5h) / at_done_marker(PID 3128493, ~32h) / at_throttle_watcher_v5(PID 2973588, ~37min).
 > 5. **D1 contamination check** ✅ 13-gram blacklist + scan. 268K docs, 0 hits. 8/8 ✅.
 > 6. **D2**：✅ longdoc 10 repo ~268GB · ✅ synth retrieval · ✅ packing patch 放行 · ✅ 三项放行令生效
 > 7. **磁盘**：/nas_train 88% (26TB free) / /nas_user 67% (38TB free) ✅
-> 8. **No new ops orders** — inbox/outbox last RUN_ID 310 (Nov 30, harness kill). No data-line orders.
+> 8. **No new ops orders** — inbox/outbox last RUN_ID 310 (Nov 30). No data-line orders.
 >
-> **本轮动作**：① git fetch + merge origin/main ✅ (up to date) ② TB direct read: iter=404059, 59 steps, loss-scale=1.0 (0 FP8 overflow) ③ 确认 torchrun PID 13278 alive (12min) ④ 确认内存健康（AnonPages 539G COW building, MemAvail 1.2T, si/so=0）⑤ 确认 AT 仍 SIGSTOP'd — correct (avg10=7500>7400, warmup) ⑥ 确认 5 watchers 全部存活 ⑦ 确认磁盘正常 ⑧ 无需操作 — 等 FP8 crash point 404205 通过 + pretrain 更新 avg10
+> **本轮动作**：① git fetch + merge origin/main ✅ (already up to date) ② TB direct read: iter=404131, 131 steps, loss=1.4827 ③ 确认 torchrun PID 13278 alive (19min) ④ .29 SSH 确认内存健康（AnonPages 589G, MemAvail 1.22T, si/so=0）⑤ 确认 AT 仍 SIGSTOP'd — correct (warmup, avg10 stale 7500>7400) ⑥ 确认 5 watchers 全部存活 ⑦ 确认磁盘正常 ⑧ 无需操作 — 等 FP8 crash point 404205 通过
 >
-> **下一步**：① **监控 FP8 crash point iter 404205** — 预计 ~15-20 min 后到达，若通过则 amax fix 有效 ② **avg10 降至 <7400ms** -> v5 watcher 自动 SIGCONT AT -> AT 分词恢复 ③ **AT 完成** -> .idx+.done -> OCR re-tok -> pre-blend staging ④ next eval=410k (autoqueue ALIVE) ⑤ D2 packing 补丁 D2 启动前应用
+> **下一步**：① **监控 FP8 crash point iter 404205** — ~9 min 后到达，若通过则 amax fix 有效 ② **pretrain 更新 avg10** -> v5 watcher 据此决定 SIGCONT AT ③ **AT 完成** -> .idx+.done -> OCR re-tok -> pre-blend staging ④ next eval=410k (autoqueue ALIVE) ⑤ D2 packing 补丁 D2 启动前应用
 
 > 📋 **2026-11-30 用户令 · data 负责 Decay D1+D2 计划书后续维护与实施**
 >
