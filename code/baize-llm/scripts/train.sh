@@ -170,6 +170,75 @@ if [ "${CUDA_GRAPH_OFF:-1}" != "1" ]; then
   ARGS+=( --enable-cuda-graph )
 fi
 
+# ---------- 性能优化旋钮（600k 吞吐专项 · 2026-12-04）----------
+# 每个旋钮默认关闭；通过环境变量 BAIZE_<NAME>=1 在启动前 export 即可单变量 A/B。
+# 所有 flag 经 has_flag 探测，launcher 不支持时 warn 并跳过（不 die）。
+# 调研来源：TE v2.13-v2.16 release notes, megatron-system-analysis Report 21, PT 2.9 release notes.
+
+# 1. bias+activation 融合（MLP 层）：微基准 2.13x/层，175B 模型 e2e ~2-3% 提升
+#    来源: https://github.com/AmberLJC/megatron-system-analysis/blob/main/compute/30_compute_bias_activation_fusion.md
+if [ "${BAIZE_BIAS_ACT:-0}" = "1" ]; then
+  if has_flag --bias-activation-fusion; then
+    ARGS+=( --bias-activation-fusion true )
+    log "perf: bias_activation_fusion=ON (BAIZE_BIAS_ACT=1)"
+  else
+    warn "BAIZE_BIAS_ACT=1 但 launcher 不支持 --bias-activation-fusion，跳过"
+  fi
+fi
+
+# 2. FP8 dot-product attention（4 层全注意力）：注意力 QK^T / AV 在 FP8 计算
+#    来源: pretrain_launcher.py --fp8-dot-product-attention (TE-backed)
+if [ "${BAIZE_FP8_DPA:-0}" = "1" ]; then
+  if has_flag --fp8-dot-product-attention; then
+    ARGS+=( --fp8-dot-product-attention )
+    log "perf: fp8_dot_product_attention=ON (BAIZE_FP8_DPA=1)"
+  else
+    warn "BAIZE_FP8_DPA=1 但 launcher 不支持 --fp8-dot-product-attention，跳过"
+  fi
+fi
+
+# 3. 融合交叉熵 loss（减少 kernel launch + 内存带宽）
+if [ "${BAIZE_CE_FUSION:-0}" = "1" ]; then
+  if has_flag --cross-entropy-loss-fusion; then
+    ARGS+=( --cross-entropy-loss-fusion )
+    log "perf: cross_entropy_loss_fusion=ON (BAIZE_CE_FUSION=1)"
+  else
+    warn "BAIZE_CE_FUSION=1 但 launcher 不支持 --cross-entropy-loss-fusion，跳过"
+  fi
+fi
+
+# 4. RoPE 融合（PT 2.9 已有 RoPE kernel 融合 #161420，此为 Megatron 侧融合）
+if [ "${BAIZE_ROPE_FUSION:-0}" = "1" ]; then
+  if has_flag --apply-rope-fusion; then
+    ARGS+=( --apply-rope-fusion true )
+    log "perf: apply_rope_fusion=ON (BAIZE_ROPE_FUSION=1)"
+  else
+    warn "BAIZE_ROPE_FUSION=1 但 launcher 不支持 --apply-rope-fusion，跳过"
+  fi
+fi
+
+# 5. FP8 weight gradient（反向 Wgrad 在 FP8 计算）
+if [ "${BAIZE_FP8_WGRAD:-0}" = "1" ]; then
+  if has_flag --fp8-wgrad; then
+    ARGS+=( --fp8-wgrad true )
+    log "perf: fp8_wgrad=ON (BAIZE_FP8_WGRAD=1)"
+  else
+    warn "BAIZE_FP8_WGRAD=1 但 launcher 不支持 --fp8-wgrad，跳过"
+  fi
+fi
+
+# 6. overlap_param_gather_with_optimizer_step（通信-计算重叠）
+#    来源: Megatron-LM --overlap-param-gather（需 --use-distributed-optimizer + --overlap-grad-reduce）
+#    参考: https://www.hiascend.com/document/detail/zh/MindSpeed/2610/Core/MindSpeed_Core/docs/zh/features/async-ddp-param-gather.md
+if [ "${BAIZE_OVERLAP_GATHER:-0}" = "1" ]; then
+  if has_flag --overlap-param-gather-with-optimizer-step; then
+    ARGS+=( --overlap-param-gather-with-optimizer-step )
+    log "perf: overlap_param_gather_with_optimizer_step=ON (BAIZE_OVERLAP_GATHER=1)"
+  else
+    warn "BAIZE_OVERLAP_GATHER=1 但 launcher 不支持 --overlap-param-gather-with-optimizer-step，跳过"
+  fi
+fi
+
 # ---------- 日志路径 ----------
 TLOG="/tmp/baize_${STAGE}_${NAME}.log"
 LOG_M="/tmp/baize_${STAGE}_${NAME}_master.log"

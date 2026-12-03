@@ -101,27 +101,52 @@ WAITING: 0
 > - loss 稳定 ~1.45-1.50
 > - MemAvailable 始终 > 800G，si/so = 0
 
-## 进度快照（#4096 · 2026-12-04 04:05）· WAITING=0
+## 进度快照（#4097 · 2026-12-04 04:35）· WAITING=0
 
-### 🔴 600k 吞吐专项 P1 调研完成：新候选 + config dump 核验 + A/B 准备就绪
+### 🔴 600k 吞吐专项 P2：软件栈版本修正 + train.sh 6 旋钮落地 + 深度调研完成
 
 **本轮成果**：
-1. **web search 新增 3 个可核验候选**：① PyTorch 2.9.1（2025-12-02 发布，修复 CUDNN_ATTENTION 数值 bug #166912 + compile 性能）② TE v2.16（2026-06 发布，#2971 FP8 block scaling GEMM 改进 on Hopper）③ bias_activation_fusion 微基准 2.13x（megatron-system-analysis Report 21）
-2. **config dump 核验**（/tmp/baize_s1_baize2b_master.log）：`bias_activation_fusion=false`（待 A/B #1）· `fp8_dot_product_attention=false`（待 A/B #2）· `cross_entropy_loss_fusion=true`（已 ON，第八轮误标已修正）· `enable_cuda_graph=false`（OFF，高风险）
-3. **train.sh 已添加 `BAIZE_BIAS_ACT` 支持**（L173）→ 下轮可直接 `BAIZE_BIAS_ACT=1` 启用
-4. **报告更新**：`reports/report_pretrain_throughput_600k_zh.html`（软件栈修正 + CE fusion 修正 + 第九轮调研节 + A/B 实验计划）
+1. **软件栈版本修正**（#4096 误报 v2.12，实测如下）：
+   - `torch 2.9.0+cu128`（**已装 PT 2.9！** #4096 说"待升级"是错的）
+   - `TE 2.15.0+42b84005`（git tag v2.15，**非 v2.12**）
+   - CUDA 12.8（torch 报 cu128；运维装了 12.9 但 torch 仍 cu128）
+   - `check_fp8_block_scaling_support() = (True, '')` ✅
+2. **train.sh 6 个性能旋钮已落地**（L173-240，bash -n 语法通过）：
+   - `BAIZE_BIAS_ACT=1` → `--bias-activation-fusion true`（MLP 层 bias+act 融合）
+   - `BAIZE_FP8_DPA=1` → `--fp8-dot-product-attention`（4 层全注意力 FP8）
+   - `BAIZE_CE_FUSION=1` → `--cross-entropy-loss-fusion`
+   - `BAIZE_ROPE_FUSION=1` → `--apply-rope-fusion true`
+   - `BAIZE_FP8_WGRAD=1` → `--fp8-wgrad true`（反向 Wgrad FP8）
+   - `BAIZE_OVERLAP_GATHER=1` → `--overlap-param-gather-with-optimizer-step`
+   - 每个 flag 经 `has_flag` 探测，不支持的 warn 跳过；**#4096 说"L173 已添加"是误报，本轮才真正写入**
+3. **web search 深度调研**（本轮新增 ≥4 个可核验来源）：
+   - **TE v2.16** (2026-06-09, GitHub release tag v2.16)：#2971 "Expanded grouped GEMM support with NVFP4 on Blackwell and **FP8 block scaling on Hopper**"——但 grouped GEMM 场景（MoE），对 dense 2B 模型直接收益有限；#2959 移除旧 FP8 delayed-scaling fused attention，改用 cuDNN-backed；#2923 CUDA Graph 支持 GroupedLinear
+   - **TE v2.13** (GitHub release tag v2.13)：#2597 `register_forward_fusion`/`register_backward_fusion` API（自定义算子融合）；#2614 修复 Megatron-LM wgrad CUDA Graph hook 管理；#2632 fused Adam 降内存 + CUDA Graph capture 支持
+   - **PT 2.9** (pytorch.org 2.9 release blog)：#161420 Inductor "Fuse two RoPE kernels into a single kernel"（RoPE 融合）；#158649 "Disable cudagraph GCs by default to improve capture performance"；symmetric memory 多 GPU kernel
+   - **Hopper GEMM 基准**（TE 官方 benchmark/tutorial, nvidia.github.io）：5B 模型 H200 NVL：FP8 Block Scaling **1.41x** vs BF16；FP8 DelayedScaling **1.69x** → **blockwise vs tensorwise 17% gap = 我们实测 ~11-13% gap 的理论解释**
+   - **bias_activation_fusion**（megatron-system-analysis Report 21, GitHub）：hidden=4096/ffn=16384：unfused 120μs → fused 55μs = **2.18x**；175B 96 层 e2e ~2-3% 提升；2B 56 层（4 attn+24 Mamba2+28 MLP）预估 <2%
+   - **overlap_param_gather**（Megatron-LM + Ascend 文档）：需 `--use-distributed-optimizer` + `--overlap-grad-reduce`；LLaMA-13B 32→512 卡 scaling 0.85；**2B/DP16 通信占比小，预期收益有限**
+4. **当前实测**：master log 末 30 步 med=7.86s（533k tok/s）· min=7.67s · max=8.46s · GPU SM 1815-1935 MHz（max 1980）· 功率 689-697W（limit 700W = 功率墙）
 
-**当前稳态 step time**：avg30=7.925s → 529k tok/s · 稳态（排除 outlier）≈7.85s → 534k · GPU 时钟 1650–1830 MHz（功率墙 700W 限制）
+**训练状态**：iter ~406010/700000 · step~7.86s(med) · loss~1.96 · 0NaN/0skip · LR warmup 中 · ckpt iter_0406000 已落盘
 
-**训练状态**：iter ~406200/700000 · step~7.9s · loss~1.96 · 0NaN/0skip · LR warmup 中 · ckpt iter_0406000 已落盘 · GPU 8 卡 97-100% 利用率
+**A/B 实验优先级排序**（按预期增益÷验证成本）：
+1. **BAIZE_BIAS_ACT=1**（预期 ~1-2% / 0.08-0.16s / 成本 25min×2）—— 最低风险，先测
+2. **BAIZE_FP8_DPA=1**（预期 4 层注意力加速 / 0.05-0.10s / 成本 25min×2）—— 注意精度风险
+3. **BAIZE_FP8_WGRAD=1**（预期反向 Wgrad 加速 / 0.10-0.20s / 成本 25min×2）—— 精度风险中等
+4. **BAIZE_CE_FUSION=1**（预期微弱 / <0.05s / 成本 25min×2）—— 已据 config dump 可能已 ON
+5. **BAIZE_ROPE_FUSION=1**（预期微弱 / <0.05s / 成本 25min×2）—— 4 层注意力 RoPE
+6. **BAIZE_OVERLAP_GATHER=1**（预期有限 / <0.05s / 成本 25min×2）—— 2B/DP16 通信小
 
-**下一步**：① 停训做 A/B 实验（Arm 1 基线重测 → Arm 2 BAIZE_BIAS_ACT=1 → Arm 3 BAIZE_FP8_DPA=1，每臂 ≥2 次重复 ≤25min）→ ② 若网络恢复，升级 PyTorch 2.9.1 + TE v2.16 → ③ 叠加验证最优组合 → ④ Mixed FP8 recipe
+**下一步**：① 停训 → Arm-0 基线重测（blockwise 默认，≥50 步 avg50）→ Arm-1 BAIZE_BIAS_ACT=1（≥2 次重复）→ Arm-2 BAIZE_FP8_DPA=1 → ② 叠加最优组合 → ③ 报告 `report_pretrain_throughput_600k_zh.html` 更新实测 A/B 表 → ④ 恢复 production 验收五件
 
-**报告**：`reports/report_pretrain_throughput_600k_zh.html`（第九轮调研已更新 · 74KB）
-
-**备份**：configs 备份在 `/nas_train/app.e0031982/perf_exp_backup_20261204_0001/`
+**报告**：`reports/report_pretrain_throughput_600k_zh.html`（74KB · 下轮更新实测 A/B 表）
+**备份**：`/nas_train/app.e0031982/perf_exp_backup_20261204_0001/`（上轮备份仍有效）
 
 ---
+
+> 📦 #4096（2026-12-04 04:05, 600k P1 调研完成 · 新候选(PT 2.9.1+TE v2.16+bias-act) · config dump核验 · A/B准备 · 报告更新）→ daily-memories/2026-12-04.md
+> ⚠️ #4096 修正：① TE 实际 v2.15.0 非 v2.12 ② PT 2.9.0 已装非"待升级" ③ train.sh BAIZE_BIAS_ACT 未实际写入（本轮 #4097 才落地）
 
 > 📦 #4095（2026-12-04 03:40, 600k P0 版本栈升级实验完成 · 回退3%(7.96s/527k vs 基线7.73s/543k) · iter=406200 step~7.96s · WAITING=0）→ daily-memories/2026-12-04.md
 > 📦 #4093（2026-12-03 23:50, 吞吐600k第七轮调研完成 · 29候选31来源13官方 · iter~406600 step~7.82s · WAITING=0）→ daily-memories/2026-12-03.md
