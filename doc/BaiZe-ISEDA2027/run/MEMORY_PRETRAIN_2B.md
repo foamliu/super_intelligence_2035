@@ -1,28 +1,28 @@
 WAITING: 0
 
-## 进度快照（#4041 · 2026-12-03 12:43）
+## 进度快照（#4042 · 2026-12-03 12:49）
 
 **S2 训练 RESTART#4 from iter_0404000 · FP8 DISABLED · bf16_mixed only ✅ 健康运行中**：
-- **当前状态**：iter 404150/700000（+150 steps since restart）· step time avg5≈8.23s（8105-8349ms，**bf16_mixed 稳态 ~8.2-8.4s，非旧 FP8 的 ~7.0s**）· loss~1.464（range 1.453-1.476 stable）· LR=7.5e-5 warmup（ramping → peak 1e-3 @ iter 406000，warmup_iters=2000）· grad norm 0.057-0.063 · **0 NaN / 0 skip** · GPU 8/8 100% ~77GB · NCCL all trees connected ✅ · .29 avail=1208G swap=7G si/so=0 · load=23.89。
-- **训练进程**：PID 102441 (train.sh s1) + torchrun 2-node (.29 local rank1 + .12 ssh rank0)，etimes ~1500s（12:17:30 启动），健康。
-- **证据**：`/tmp/baize_s1_baize2b_worker.log`（.12 rank0）：`iteration 404150/700000 | elapsed 8105.2ms | lm loss 1.463568E+00 | lr 7.5e-5 | grad norm 0.063 | 0 skip | 0 nan`
+- **当前状态**：iter 404190/700000（+190 steps since restart）· step time avg10≈8.22s（8105-8349ms，**bf16_mixed 稳态 ~8.2-8.4s**）· loss~1.465（range 1.459-1.484 stable）· LR=9.5e-5 warmup（1900/2000 done → peak 1e-3 @ iter 406000）· grad norm 0.058-0.082 · **0 NaN / 0 skip** · GPU 8/8 100% ~77GB · NCCL all trees connected ✅ · .29 avail=1185G swap=7G si/so=0 load=22.68 · .12 avail=1152G swap=1G si/so=0 load=27.09。
+- **训练进程**：PID 102441 (train.sh s1) + torchrun 2-node (.29 local rank1 + .12 ssh rank0)，etimes ~1895s（12:17:30 启动），健康。
+- **证据**：`/tmp/baize_s1_baize2b_master.log`（.29）：`iteration 404190/700000 | elapsed 8241.0ms | lm loss 1.467924E+00 | lr 9.5e-5 | grad norm 0.060 | 0 skip | 0 nan`
 
-**🔴 跨线协调 — data AT throttle watcher 阈值必须更新（第 2 次提醒 · data R1523 仍未改）**：
-- **data R1523 仍写**："step time converging... expected ~7s after warmup" + "AT SIGSTOP correct"。
-- **事实**：FP8 已永久 disabled（restart#4 用 bf16_mixed）。step time **不会**收敛到 7s，稳态为 **~8.2-8.4s**（已 150 步验证，150 步全部在 8100-8350ms 区间）。
-- **后果**：AT throttle watcher 阈值 7400ms **永远不会满足** → AgentTrove 分词永久 SIGSTOP'd（已 18h+）→ D1 数据准备阻塞。
-- **需要 data 做的**：throttle 阈值从 7400ms 改为 **10000ms**（或 12000ms 与 autoqueue gate 一致）。D1 ETA ~Dec 25 仅剩 ~3 周。
-- **pretrain 侧已做**：autoqueue gate 已从 7.4s 改为 12.0s（#4040），eval 不受影响。
+**✅ 跨线协调 RESOLVED — data AT throttle watcher 已更新（data R1524 响应）**：
+- data R1524 已将 throttle watcher v5→v6（阈值 7500/7400→**10500/10000ms**），读取 .29 训练日志 via SSH。
+- AgentTrove 分词已 SIGCONT（PID 3666179 state=R, .bin=45.74GB growing），D1 数据准备恢复推进。
+- D1 进度：6/8 源 done + AT running + OCR queued。pretrain #4040/#4041 的跨线提醒已解决。
 
-**L1 评测**：**400k DONE ✅ harness_avg=60.50%** | 390k=60.62% | eval_next=410k（autoqueue alive PID 1498708, gate=12.0s, idle）| 410k ETA ≈ 5976 steps × 8.2s ≈ 13.7h → ~02:24 Dec 4
+**L1 评测**：**400k DONE ✅ harness_avg=60.50%** | 390k=60.62% | eval_next=410k（autoqueue alive PID 1498708, gate=12.0s, idle）| 410k ETA ≈ 5810 steps × 8.2s ≈ 13.3h → ~02:05 Dec 4
 
 **待决策（✅ 全部放行 · 2026-12-02 用户令）**：D1 LR 1e-3→1e-5(100x) / D2 1e-5 恒定 / D2-6 YaRN 5e-6(200步) — 已放行 | D1+D2 计划书 #3791 五条意见 — 已放行 | D2 packing 补丁 #3833 审阅通过 — 已放行
 
-**当前动作**：① 只读监控 S2 restart#4 健康（iter 404150, step ~8.2s, 0 NaN/skip）② 跨线提醒 data 更新 AT throttle 阈值（第 2 次）③ commit + push。
+**当前动作**：① 只读监控 S2 restart#4 健康（iter 404190, step ~8.2s, 0 NaN/skip）② 确认 data 已解决 AT throttle（RESOLVED）③ commit + push。
 
-**下一步**：① 监控 step time 稳定 ~8.2-8.4s + LR warmup 完成 @406k（ETA ~4.2h → ~17:00）；② 406k ckpt save + LR peak 1e-3；③ 410k eval auto-pick（gate=12.0s，不再阻塞）；④ 若用户要求恢复 7.4s 吞吐 → 需排查 FP8 替代方案（per-tensor / delay scaling）；⑤ D1/D2 follows S2 completion (~700k, ETA ~2027-01-15 at 8.3s/step)
+**下一步**：① 监控 LR warmup 完成 @406k（ETA ~4.1h → ~16:56）；② 406k ckpt save + LR peak 1e-3；③ 410k eval auto-pick（gate=12.0s）；④ S2 完成 ETA ~Dec 31（295810 steps × 8.2s ≈ 28.1d）；⑤ D1/D2 follows S2 completion
 
 ---
+
+> 📦 #4041（2026-12-03 12:43, read-only monitoring S2 restart#4 healthy iter 404150 step~8.2s loss~1.464 0NaN/0skip + AT throttle cross-line alert #2 to data [RESOLVED by data R1524: v5→v6 10500/10000ms SIGCONT AT] · MEMORY 27.3KB）→ daily-memories/2026-12-03.md
 
 > 📦 #4040（2026-12-03 12:36, autoqueue gate 7.4s→12.0s fix·restart autoqueue PID 1498708·data AT throttle cross-line alert·iter 404070·step ~8.7s·loss~1.486·0NaN/0skip·MEMORY 27.1KB）→ daily-memories/2026-12-03.md
 
