@@ -1615,3 +1615,4 @@ messages_jekw4.json	legendd	hfeg0plg78	394	layout_aether	parked		2026-11-30 09:4
 1796017752688_ouq7m.messages.json	stivens	hfeg0plg91	708	physical_verify	claimed		2026-12-04 03:36	
 ouq7m					case	EDA-Eval-DesignFlow-ArgusDrcOutCoordExtract-001	2026-12-04 03:53	
 agent_04ffc229-7ecb-45b8-9097-16153dc1fa22	wellesc	hfeg0plg17	1292	physical_verify	parked		2026-12-04 04:06	off-domain: digital library closure (fix 65 cells to LVS PASS, gen_digital/NOTES.md, lat/latsq/ff/trim/buf families); lvs:3961 keyword misleading; belongs shard A digital/verification not physical_layout
+1796202466012_e7rah.messages.json	xxchen	hfeg0plg96	776	physical_verify	parked		2026-12-04 05:54	off-domain: DRC-themed web-tool dev (HTML/JS workflow form for DRC pattern creation), not physical_verify EDA work; drc:2520 from rule text not DRC runs; would risk S1 退化
