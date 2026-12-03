@@ -1103,3 +1103,4 @@ gfd5i	max7c	hfeg0pkn004	10	verification	case	SimReportDiff-001	2026-12-01 16:59
 1796290381964_fnnsv	e0046913	hfeg0pkn001	31	pnr_signoff	case	EDA-Eval-DesignFlow-PtpxLogCmpDiagnose-001	2026-12-04 03:37	r1968 交付 PTPX log 对比诊断 pnr_signoff 14断言 hidden B subprocess 反硬编
 1796263672843_t3krv	yongk1li	hfeg0pkn001	88	pnr_signoff	case	EDA-Eval-DesignFlow-TotemIrRunDiagnose-001	2026-12-04 04:14	
 1796003847394_7hxxm	e0024599	hfeg0plg14	143	digital	case	EDA-Eval-DesignFlow-ZqCircuitStructureExtract-001	2026-12-04 05:19	
+1796288050668_wvslj	carterr	hfeg0pkn002	326	verification	case	EDA-Eval-DesignFlow-SgMethodologyVerFix-001	2026-12-04 06:05	
