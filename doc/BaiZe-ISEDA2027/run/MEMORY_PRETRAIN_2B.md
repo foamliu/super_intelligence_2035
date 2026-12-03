@@ -61,13 +61,45 @@ WAITING: 0
 >
 > **WAITING=1**：等 pretrain 完成 torch 安装 + TE 编译 + 训练启动 + 100 步验证后回报。
 
-> 📋 **2026-12-03 运维提醒 · blockwise FP8 训练内存监控**
+> 📋 **2026-12-03 运维令 · blockwise FP8 内存清理 + 安全启动 — ⚠️ 最高优先**
 >
-> 训练已启动（blockwise FP8，从 404k resume）。⚠️ **密切监控内存**：
-> - blockwise FP8 的 scale factor 比 tensorwise 多很多（每 1×128 tile / 128×128 block 一个 scale），显存和系统内存都可能增加
-> - 之前 S2 用 `nw=2 + no_mmap=1` 解决了 OOM，但那是 bf16/tensorwise FP8 的配置；blockwise 可能需要调整
-> - **前 200 步重点看**：`/proc/meminfo` 的 AnonPages / MemAvailable / SwapFree / si/so；GPU 显存 used
-> - 如果 OOM 或 swap 活跃（si/so > 0）→ 立即降低 `BAIZE_NUM_WORKERS` 或启用 `BAIZE_NO_MMAP_BIN_FILES=1`，不停训练
+> **事故**：blockwise FP8 训练启动后 .29 进程退出，.12 进程疯狂占满内存（2015GB/2015GB），运维被迫杀进程。训练已停。
+>
+> **根因**：启动前没有清理内存，blockwise FP8 + DataLoader workers 内存暴涨导致服务器卡死。
+>
+> **请 pretrain 严格按以下顺序执行**：
+>
+> **第 1 步：清理内存（.29 和 .12 都要做）**
+> ```bash
+> # 清理 page cache + dentries + inodes
+> echo 3 | sudo tee /proc/sys/vm/drop_caches
+> # 清理 swap 残留
+> sudo swapoff -a && sudo swapon -a
+> # 验证：两机都应 MemAvailable > 1500G、SwapFree > 7G
+> grep -E 'MemAvailable|SwapFree|AnonPages' /proc/meminfo
+> ```
+>
+> **第 2 步：降低 DataLoader 内存占用**
+> - 在 `common.env` 或启动前 export：
+>   - `BAIZE_NUM_WORKERS=2`（从 8 降到 2，减少 fork/spawn 内存翻倍）
+>   - `BAIZE_NO_MMAP_BIN_FILES=1`（禁用 mmap，避免 page cache 暴涨）
+>   - `BAIZE_DATALOADER_START_METHOD=spawn`（已有，确认生效）
+>   - `BAIZE_PERSISTENT_WORKERS=1`（已有，确认生效）
+>
+> **第 3 步：启动训练并密切监控**
+> - 从 404k ckpt resume，blockwise FP8
+> - **前 200 步每 50 步检查内存**：
+>   - `grep -E 'MemAvailable|SwapFree|AnonPages' /proc/meminfo`
+>   - `vmstat 1 5`（看 si/so 是否为 0）
+>   - `nvidia-smi --query-gpu=memory.used --format=csv,noheader`
+> - **红线**：MemAvailable < 500G 或 si/so > 0 → 立即降 `BAIZE_NUM_WORKERS` 到 0 或停训练调整
+> - **如果再次 OOM/卡死**：记录内存曲线（AnonPages 增长趋势），汇报，不要硬试
+>
+> **第 4 步：验证 100 步稳定**
+> - step time ~7.0-7.5s（FP8 加速）
+> - 0 NaN / 0 skip
+> - loss 稳定 ~1.45-1.50
+> - MemAvailable 始终 > 800G，si/so = 0
 
 ## 进度快照（#4060 · 2026-12-03 17:00）
 
