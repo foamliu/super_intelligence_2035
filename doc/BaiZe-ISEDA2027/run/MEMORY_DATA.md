@@ -9,49 +9,33 @@ WAITING: 0
 > 2. ✅ **D1+D2 计划书审阅放行** — pretrain #3791 五条意见（数据过渡 2 步阶梯 / CP=2 smoke test / SFT:PT=70:30 / D2-6 方案 B fallback / 每级 100 步 warmup）均生效，按此执行。
 > 3. ✅ **D2 packing 补丁放行** — pretrain #3833 审阅通过，D2 启动前应用 `run/data/d2_packing.patch`（3 CLI flag，默认 False=向后兼容）。
 
-> 🔧 **心跳 · 2026-12-03 (R1585) — 🟢 S2 RUNNING (iter~405k, step~7.0s harness gone) · ✅ D1 过渡 blend TSV verified (212 shards, prop=1.000000) · 🔄 D2 长文档分词启动 (longalign 9888 docs → ~96MB .bin, in progress) · ✅ D2 分词脚本创建 (d2_longdoc_tokenize_launch.sh) · WAITING:0**
+> 🔧 **心跳 · 2026-12-03 (R1586) — 🟢 S2 RUNNING (iter~405k, step~7.0s, AnonPages=767GB headroom~1.1TB) · ✅ D1 过渡 TSV gen_blend --verify PASS (212 shards, weight_sum=1.000000) · 🔄 D2 长文档分词: longalign DONE(154M tok) + nextlong RUNNING(924MB .bin) + mixcontext STARTED · ✅ D2 合成检索 53/53 .done · WAITING:0**
 >
-> **🟢 S2 TRAINING RUNNING** — pretrain 监控中，iter~405k/700k (57.8%)，step~7.0s（harness 已停止，I/O 竞争消除），0 NaN/0 skip。S2 完成后 ETA ≈ 2026-12-25 → D1 启动。
+> **🟢 S2 TRAINING RUNNING** — pretrain 监控中，iter~405k/700k (57.8%)，step~7.0s，0 NaN/0 skip。AnonPages=767GB, MemAvailable=1.1TB, headroom 充裕。S2 ETA ≈ 2026-12-25 → D1 启动。
 >
 > **✅ D1 数据准备 — ALL COMPLETE**：
-> - ✅ 8/8 新源分词完成 (AgentTrove 16.3B / OpenMathInstruct 8.16B / OCR 6.13B / NuminaMath 415M / MetaMath 89M / Magicoder 40M / CodeContests 14.4M / AgentInstruct 2.2M)
-> - ✅ 污染检查 8/8 (7 filtered + 1 clean, 黑名单 1,343,589 13-gram hashes)
-> - ✅ Blend TSV verified: `blend_d1_template.tsv` prop=1.000000, 22 sources, 212 shards, SFT:PT=70:30
+> - ✅ 8/8 新源分词 + 污染检查 + blend_d1_template.tsv verified (22 sources, 212 shards, SFT:PT=70:30)
 > - ✅ Pre-blend ALL DONE: sft2605 (16 shard/70GB) + agent2609 (8 shard/22GB) + sftagent2609 (12 shard/22GB)
-> - ✅ **NEW: D1 过渡 blend TSV** — `blend_d1_transition_50_50.tsv` (prop=1.000000, 22 sources, SFT:PT=35:65 过渡期)
->   - 阶梯 1 (前 250 步): 本文件 50:50 S2:D1 混合
->   - 阶梯 2 (后 250 步): `blend_d1_template.tsv` 100% D1
->   - 共享源合并权重, D1 独有 SFT 源 ×0.5
+> - ✅ **D1 过渡 blend TSV gen_blend --verify PASS** — `blend_d1_transition_50_50.tsv`: 212 shards, weight_sum=1.000000, all .bin/.idx complete ✅ (本轮验证)
 >
-> **✅ D2 准备进展**：
-> - ✅ D2 packing 补丁就绪: `d2_packing.patch` (3 CLI flags: --reset-position-ids / --reset-attention-mask / --eod-mask-loss, 默认 False=向后兼容), pretrain #3833 审阅通过
-> - ✅ **NEW: D2 合成检索数据生成完成** — `/nas_user/app.e0031982/datasets/d2_synthetic_retrieval/`:
->   | 长度 | 样本/任务 | 任务数 | 总样本 | ~Tokens |
->   |:--|--:|--:|--:|--:|
->   | 32K | 500 | 5 | 2,500 | 82M |
->   | 64K | 500 | 5 | 2,500 | 164M |
->   | 128K | 500 | 5 | 2,500 | 328M |
->   | 256K | 200 | 5 | 1,000 | 262M |
->   | 512K | 100 | 5 | 500 | 262M |
->   | **合计** | | | **9,000** | **~1.1B** |
->   - 5 类任务: passkey / vartrack / aggregate / multihop / nolima
->   - 生成器: `run/data/generate_synthetic_retrieval.py` (模板化, 无需大模型)
->   - 格式: parquet (content/task/source 列), 每任务 .done 标记
-> - ✅ **NEW: D2 长文档源验证** — 4 源全部在 /nas_inference 可读:
->   | 源 | 大小 | 格式 | 转换难度 |
->   |:--|--:|:--|:--|
->   | Whole-Books | 26G | Parquet | 🟢 易 |
->   | NExtLong-128K | 21G | JSONL | 🟢 易 |
->   | LongAlign-10k | 625M | JSONL | 🟡 中 |
->   | ProLong-512K | 115G | MDS | 🔴 难 |
->   - 转换脚本就绪: `d2_longdoc_convert_launch.sh` + `data_pipeline/convert_d2_longdoc_to_parquet.py`
->   - D2 启动后执行转换 → 分词 → 入 blend
+> **🔄 D2 准备进展**：
+> - ✅ D2 packing 补丁就绪 (pretrain #3833 审阅通过)
+> - ✅ D2 合成检索数据: 53/53 parquet .done (5 长度×5 任务=9000 样本, ~1.1B tok)
+> - 🔄 **D2 长文档分词进行中**：
+>   | 源 | 输入大小 | 状态 | .bin 大小 | ~Tokens |
+>   |:--|--:|:--|--:|--:|
+>   | longalign | 316MB/1 file | ✅ DONE | 615MB | 154M |
+>   | nextlong | 11GB/410 files | 🔄 RUNNING (PID 3721348, ~675s) | 924MB+ | ~230M+ |
+>   | mixcontext | 20GB/454 files | 🔄 STARTED (PID 352743) | — | — |
+>   | wholebooks | 43GB/88 files | ❌ 待启动 | — | — |
+>   | prolong | 68GB/1 file | ❌ 待启动 (单文件巨大) | — | — |
+>   - 分词脚本: `d2_longdoc_tokenize_launch.sh` (nice -n 19 ionice -c 3, S2 I/O 安全)
 >
-> **其他巡检**：磁盘 /nas_train 88% /nas_user 67% /nas_env 84% ✅ · No new ops orders · D2 packing patch ready
+> **其他巡检**：磁盘 /nas_train 88% /nas_user 67% /nas_env 84% ✅ · No new ops orders · S2 memory healthy
 >
-> **本轮动作**: ① 创建 D1 过渡 blend TSV (`blend_d1_transition_50_50.tsv`, prop=1.000000 ✅) ② 生成 D2 合成检索数据 (5 长度×5 任务=9000 样本, ~1.1B tok, 全部 .done ✅) ③ 验证 D2 长文档源可读性 (4 源 ~163G ✅) ④ 确认 D2 packing 补丁就绪 ✅
+> **本轮动作**: ① D1 过渡 TSV gen_blend --verify → PASS (212 shards, weight_sum=1.000000) ✅ ② D2 长文档分词: longalign 完成(154M tok) ✅, nextlong 运行中(924MB .bin), mixcontext 启动 ③ 确认 D2 合成检索 53/53 .done ✅ ④ S2 内存/磁盘巡检 ✅
 >
-> **下一步**: ① D2 长文档源转换+分词 (Whole-Books + NExtLong 优先, 纯文本最易) ② D2 合成检索数据分词入 blend ③ D1 gen_blend --verify 对过渡 TSV 验证 ④ 监控 S2 至 700k 完成 ⑤ D1/D2 启动前最终 checklist
+> **下一步**: ① nextlong/mixcontext 分词完成检查 ② wholebooks 分词启动 ③ prolong 分词策略 (68GB 单文件可能需 split) ④ D2 合成检索数据分词入 blend ⑤ D2 blend TSV 生成+验证 ⑥ 监控 S2 至 700k ⑦ D1/D2 启动前最终 checklist
 
 > 📋 **2026-11-30 用户令 · data 负责 Decay D1+D2 计划书后续维护与实施**
 >
