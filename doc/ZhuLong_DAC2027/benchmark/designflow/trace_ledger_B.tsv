@@ -2011,3 +2011,4 @@ a36vu					parked		2026-12-03 13:05	r1745: a36vu real session (39msgs) = Aether v
 1796121243072_mwq49.messages.json	yh1yang	hfeg0pkn002	60	spice_sim	case	EDA-Eval-DesignFlow-Lis2csvSweepMergeProduce-001	2026-12-03 14:02	r1746 deepread: lis2csv.py SiliconComp characterization parser-fix produce; DEBT=1 ETA r1747; note designflow/trace_deepreads/mwq49_yh1yang_lis2csv_siliconcomp.md
 1796268232810_vtg8g.messages.json	yh1yang	hfeg0plg94	50	spice_sim	case	EDA-Eval-DesignFlow-SpiceDeckDepTreeParse-001	2026-12-03 18:51	
 1796127234749_pqfpc.messages.json	tongni	hfeg0plg65	142	spice_sim	case	EDA-Eval-DesignFlow-VdlEqShftDecodeProduce-001	2026-12-03 19:49	
+1796103589541_dly60	xiuqiy	hfeg0plg96	90	spice_sim	case	EDA-Eval-DesignFlow-Mt0AggregateProduce-001	2026-12-03 22:13	
