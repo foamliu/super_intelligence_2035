@@ -1997,3 +1997,4 @@ rsipm	yansonw	hfeg0plg54	162	spice_sim	parked		2026-12-02 21:47	r1696: MQAP2 MCP
 2r5hm					case	EDA-Eval-DesignFlow-EsdPwrClampTbProduce-001	2026-12-03 07:05	
 1796209555507_r6wjn.messages.json	pirinliu	hfeg0pkn001	147	spice_sim	case	EDA-Eval-DesignFlow-MosCharDeckGenProduce-001	2026-12-03 07:50	
 1796105970398_1ta5j	pirinliu	hfeg0pkn001	1135	spice_sim	case	EDA-Eval-DesignFlow-LsfWaitLoopHardenProduce-001	2026-12-03 08:20	r1734 DEBT deepread done, case=LsfWaitLoopHardenProduce-001, sibling r6wjn MosCharDeckGen
+1796040884989_ab9gb.messages.json	yh1yang	hfeg0pkn004	138	spice_sim	claimed		2026-12-03 08:48	r1736 deepread done, DEBT=1, case=HspiceLisSweepCsvProduce-001 next r1737. fresh pool 64 from eda_trace_20261203.log全量提取
