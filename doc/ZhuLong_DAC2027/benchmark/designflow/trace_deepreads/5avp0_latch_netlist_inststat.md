@@ -1,6 +1,6 @@
 # Deepread: 1796039454917_5avp0 (shushengz @ hfeg0plg95=10.129.8.227, mc=314, spice_sim)
 
-> Round r1777 造题轮选料 → 深读。本轮 40min 硬预算用尽于选料(.75 spice-dominant 池过滤 e0029308 GUI 家族/已 touched)+scp trace+深读，**DEBT=1，synthesize 下轮交付**。ETA: r1778。
+> Round r1777 造题轮选料 → 深读。⚠️ **dedup-miss**: 5avp0 已被 r1696 cased 为 StimPortRewriteProduce-001 (sub-task #3/#5)，本深读选的是 alt sub-task #15-18，已 park 不造第 2 case（1-trace-1-case）。本文件留作 alt-subtask 参考；下轮选真 fresh trace 造题。
 
 ## Trace 事实
 
