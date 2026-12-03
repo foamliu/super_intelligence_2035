@@ -162,13 +162,13 @@ WAITING: 1
 
 ## 📊 进度快照
 
-PHASE:        消融 full run RUNNING·4臂predict+eval全DONE(none323/low310/medium327/xhigh307)·high predict 394/500@workers=5·watcher待high predict完→auto触发high eval
+PHASE:        消融 full run RUNNING·4臂predict+eval全DONE(none323/low310/medium327/xhigh307)·high predict 408/500@workers=5·watcher待high predict完→auto触发high eval
 已完成:       11-29令全闭环·12-01令StageA-D全DONE·消融bug修复+canary 5×3 PASS·4臂predict全完成·4臂eval全DONE(none323/low310/medium327/xhigh307)·21:5x令决策=维持5不重启(makespan REPO-BOUND)
-当前动作:     监控high predict 394/500 RUNNING@workers=5(PID1565236·20462s≈5.7h)·4臂eval DONE·watcher PID3065099待high predict完→auto触发high eval·pretrain TRAINING STOPPED(GPU全空·pretrain在做throughput研究)
-下一步:       ①high predict 106 remaining@~50题/h→ETA~05:00 ②high eval(watcher auto) ③全5臂eval后infra re-eval+thinking单调性审计+消融对比报告
+当前动作:     监控high predict 408/500 RUNNING@workers=5(PID1565236·22008s≈6.1h)·4臂eval DONE·watcher PID3065099 alive 47723s≈13.2h待high predict完→auto触发high eval·pretrain TRAINING STOPPED(GPU全空·无step gate)
+下一步:       ①high predict 92 remaining@~30题/h→ETA~06:15(repo-bound: sympy=45/django=27/sphinx=15/matplotlib=5/sklearn=3) ②high eval(watcher auto) ③全5臂eval后infra re-eval+thinking单调性审计+消融对比报告
 阻塞:         无
 ERROR_COUNT:  0
- 体积: TASK≈31.6KB / MEMORY≈28.3KB
+ 体积: TASK≈32.3KB(略超软限·下轮归档) / MEMORY≈28.3KB
 
 > 📋 **run2-eval + run3 执行计划（08:2x令·待predict完成后执行·严格串行）**
 > **阶段A收尾**：① run2 predict全8路各500(zhulong499?)完成 ② 重命名 default→_run2：`mv predictions_doubao_pro predictions_doubao_pro_run2` + `progress_doubao_pro_<h>.json→_run2` ③ eval每路：`cd swebench_verified_full && EVAL_TAG=doubao_pro_run2_ PRED_SUBDIR=predictions_doubao_pro_run2 RUN_ID_PREFIX=verified_full_run2 MODEL_SUFFIX=doubao-seed-2.0-pro-cloud nice -n19 OMP_NUM_THREADS=8 python3 run_verified_full.py eval --harness <h>`(CPU>8000%即kill·eval题重eval) ④ `python3 gen_report_doubao_pro_8way_repro.py` 生成r1vsr2对比(翻转矩阵+McNemar) ⑤ commit `harness: 11-29令 r2 done`
@@ -187,7 +187,7 @@ ERROR_COUNT:  0
   📦 21:10/21:18/21:49/22:00/22:18/22:42/23:40/23:44心跳已归档 → daily-memories-harness/2026-12-03.md
   📦 00:12/00:17/00:32/00:42/00:49/00:56/01:16/01:59/02:43心跳已归档 → daily-memories-harness/2026-12-04.md
 
-  🔔 心跳 2026-12-04 02:56: **例行监控·high predict稳定推进(repo-bound·sympy大头·pretrain已停训无gate压力)** — high predict **400/500**(400 json files·PID1565236 alive 21179s≈5.9h·workers=5·active run_single: django-16315(272s)+sympy-16450(40s)·最近文件02:55)·100 remaining·rate~35题/h(389@02:37→400@02:56=11in19min)·repo histogram: sympy=46/django=29/sphinx=16/matplotlib=6/scikit-learn=3·max_repo=46≥remaining/8=12.5⇒REPO-BOUND(makespan(W=5..8)=46全等)·ETA~06:00(100/35≈2.9h) — 4臂eval全DONE(none=323/494·low=310/495·medium=327/495·xhigh=307/489)·infra cases待high eval后统一re-eval — watcher PID3065099 alive 46894s≈13.0h(待high predict完→auto触发high eval·poll90s) — 429=0 HTTP(grep命中1=completion_tokens=429非错误码·status==429=0)·无降档·无回滚 — health: load8.34/224~3.7%✅·mem avail1788G✅·gw_proxy 8端口LISTEN(9090-9097)✅·guard PID931671 alive✅·pretrain GPU全0%(训练已停·无step gate) — 21:5x令已闭环·12-02 22:3x消融令进行中(high predict running)·无新未完成指令 — **WAITING=1**(high predict@5 running·短睡监控)·📦MEMORY≈28.3KB·TASK≈32.3KB(TASK略超32KB软限·下轮归档)
+  🔔 心跳 2026-12-04 03:12: **例行监控·high predict稳定推进(repo-bound·sympy=45大头·pretrain已停训无gate压力)** — high predict **408/500**(progress JSON done=408·PID1565236 alive 22008s≈6.1h·workers=5·active: sympy-16597+sklearn-26194+matplotlib-26113·最近文件03:09)·92 remaining·rate~30题/h(400@02:56→408@03:12=8in16min)·repo histogram: sympy=45/django=27/sphinx=15/matplotlib=5/sklearn=3·max_repo=45≥remaining/8=11.5⇒REPO-BOUND(makespan(W=5..8)=45全等)·ETA~06:15(92/30≈3.1h) — 4臂eval全DONE(none=323/494·low=310/495·medium=327/495·xhigh=307/489)·infra cases待high eval后统一re-eval — watcher PID3065099 alive 47723s≈13.2h(待high predict完→auto触发high eval·poll90s) — 429=0 HTTP·无降档·无回滚 — health: load14.40/224≈6.4%✅·mem avail1074G✅·gw_proxy 7端口LISTEN(9090-9097)✅·guard PID931671 alive✅·pretrain GPU全0%(训练已停·无step gate) — 21:5x令已闭环·12-02 22:3x消融令进行中(high predict running)·无新未完成指令 — **WAITING=1**(high predict@5 running·短睡监控)·📦MEMORY≈28.3KB·TASK≈32.3KB(略超32KB软限·下轮归档)
 
 
 
