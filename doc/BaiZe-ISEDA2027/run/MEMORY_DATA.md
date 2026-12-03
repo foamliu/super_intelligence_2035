@@ -9,16 +9,18 @@ WAITING: 0
 > 2. ✅ **D1+D2 计划书审阅放行** — pretrain #3791 五条意见（数据过渡 2 步阶梯 / CP=2 smoke test / SFT:PT=70:30 / D2-6 方案 B fallback / 每级 100 步 warmup）均生效，按此执行。
 > 3. ✅ **D2 packing 补丁放行** — pretrain #3833 审阅通过，D2 启动前应用 `run/data/d2_packing.patch`（3 CLI flag，默认 False=向后兼容）。
 
-> 🔧 **心跳 · 2026-12-04 (R1691) — 🟢 S2 TRAINING RESTARTED (torchrun PID 1401305, ~6min ago, init phase, blockwise FP8, GPU 0% util loading ckpt) · ✅ D1 ALL COMPLETE · 🔄 D2 分词 4/6 DONE + prolong 53.3GB/~115GB(~46%,ETA~18:00,PID 278051 alive,growth=1.68MB/s) + wholebooks 42.0GB/~77GB(~55%,ETA~16:00,PID 3279073 alive,growth=1.56MB/s) · ✅ 方案 E 内存 AnonPages=724GB/MemAvailable=1,126GB/si=so=0 · ✅ I/O 无压力 · WAITING:0**
+> 🔧 **心跳 · 2026-12-04 (R1692) — 🟢 S2 TRAINING ACTIVE (iter=406,031, 31 steps since restart, GPU 89-100% util, loss=1.97, 0 NaN, warmup LR=0.0) · ✅ D1 ALL COMPLETE · 🔄 D2 分词 4/6 DONE + prolong 53.9GB/~115GB(~47%,ETA~13h,PID 278051 alive,growth=1.3MB/s) + wholebooks 42.6GB/~77GB(~55%,ETA~6h,PID 3279073 alive,growth=1.6MB/s) · ✅ 方案 E 内存 AnonPages=793GB/MemAvailable=1,002GB/si=so=0 · ✅ I/O 无压力 · WAITING:0**
 >
-> **🟢 S2 TRAINING RESTARTED** — pretrain 已完成 FP8/torch 2.8+TE setup，torchrun PID 1401305 于 .12 启动 (node_rank=0, etimes~346s=~5.8min)，使用 `--fp8-recipe blockwise` ✅。
->   - GPU: 8×0% util, ~16GB VRAM each → **仍在初始化阶段**（加载 ckpt iter_0406000 + 构建 dataset index），尚未开始实际训练步
->   - spawn DataLoader workers 已启动 (PID 1598250/1598731/1598740/1598793/1599377/1558358, 各 ~33GB RSS, ~45% CPU) → spawn 方法生效 ✅
->   - 内存 (.12): AnonPages=724GB / MemAvailable=1,126GB / SwapFree=6.5GB / si=so=0 ✅ → **方案 E 预期范围 654-766GB, headroom ~1.1TB** ✅
+> **🟢 S2 TRAINING ACTIVE** — torchrun PID 1401305 于 .12 启动 (node_rank=0, etimes~688s=~11.5min)，使用 `--fp8-recipe blockwise` ✅。已过初始化阶段，**正在实际训练**。
+>   - GPU: 8×H100 at **89-100% util**, ~75GB VRAM each → **训练正常运行** ✅
+>   - TB 精确读取：**iter=406,031**（31 步 since restart from iter_0406000），lm_loss=1.9722，grad-norm=0.0797，**0 NaN** ✅
+>   - LR=0.0（warmup 阶段，--lr-warmup-iters 2000，预热中，正常）
+>   - spawn DataLoader workers 运行中（各 ~38-40GB RSS）→ spawn 方法生效 ✅
+>   - 内存 (.12): **AnonPages=793GB** / MemAvailable=1,002GB / SwapFree=6.2GB / **si=so=0** ✅ → headroom ~1.0TB ✅
 >   - S2 自 iter_0350000 起此前已累计 72,000+ 步 0 OOM ✅ (方案 E 持续有效)
 >   - **data 侧只读监控，不重复启停**；训练恢复与吞吐优化由 pretrain 负责
 >   - ckpt iter_0406000 已落盘 (Dec 3 22:00), 从该点 resume
->   - ✅ **I/O 无压力**：vmstat si/so=0
+>   - ✅ **I/O 无压力**：vmstat si/so=0, bo=88
 > **✅ D1 数据准备 — ALL COMPLETE**：
 > - ✅ 8/8 新源分词 + 污染检查 + blend_d1_template.tsv verified (22 sources, 212 shards, SFT:PT=70:30)
 > - ✅ Pre-blend ALL DONE: sft2605 (16 shard/70GB) + agent2609 (8 shard/22GB) + sftagent2609 (12 shard/22GB)
@@ -34,13 +36,14 @@ WAITING: 0
 >   | longalign | 317MB/1 file | ✅ DONE | 587MB | — | 100% | — | — | — | 153M tok, 9888 docs |
 >   | nextlong | 11.7GB/410 files | ✅ DONE | 17GB | — | 100% | — | — | — | 4.32B tok, 20500 docs, .done=12-04 00:26 |
 >   | mixcontext | 20GB/456 files | ✅ DONE | 35GB | — | 100% | — | — | — | .done=12-04 03:01 |
->   | prolong | 64G/2 parquet | 🔄 RUNNING (~10.1h) | 53.3GB | ~115GB | ~46% | 278051 | ~36524s | 1.68MB/s | ~10h (ETA~18:00) |
->   | wholebooks | 43G/88 parquet | 🔄 RUNNING (~7.5h) | 42.0GB | ~77GB | ~55% | 3279073 | ~26947s | 1.56MB/s | ~7.5h (ETA~16:00) |
+>   | prolong | 64G/2 parquet | 🔄 RUNNING (~10.2h) | 53.9GB | ~115GB | ~47% | 278051 | ~36896s | 1.3MB/s | ~13h (ETA~21:00) |
+>   | wholebooks | 43G/88 parquet | 🔄 RUNNING (~7.6h) | 42.6GB | ~77GB | ~55% | 3279073 | ~27319s | 1.6MB/s | ~6h (ETA~14:00) |
 >   | synth_retrieval | 1.2GB/25 files | ✅ DONE | 2.5GB | — | 100% | — | — | — | 636M tok, 9000 docs, .done=12-04 02:38 |
 >   - 2 个分词进程并行运行, 均为 nice -n 19 ionice -c 3, both 100% CPU confirmed alive (kill -0 + ps %cpu=100)
->   - ⭐ **4/6 DONE!** .bin growth verified (prolong +8.4MB/5s=1.68MB/s, wholebooks +7.8MB/5s=1.56MB/s) → actively writing
+>   - ⭐ **4/6 DONE!** .bin growth verified (prolong +6.3MB/5s=1.3MB/s, wholebooks +8.0MB/5s=1.6MB/s) → actively writing
 >   - Tokenization ratio (from completed sources): input→.bin ≈ 1.76x avg, confirming ETA estimates
 >   - ✅ I/O 实测无压力 (vmstat si/so=0) → D2 分词不需暂停
+>   - ⚠️ wholebooks log 有 TransformerEngine ImportError (非致命，try/except 捕获，进程 alive + .bin 增长 confirmed)
 >
 > **其他巡检**：磁盘 /nas_user 76T/113T(67%, 38T free) ✅ · /nas_train 182T/207T(88%, 26T free) 稳定 · ops inbox 无新令 (RUN_ID 310 为旧 harness 指令) · research 日报 12-04 (data: 数据顺序消融建议, 已纳入 DECAY_D1D2_PLAN.md §10.5) · common.env 确认: nw=2/no_mmap=1/FP8=blockwise ✅ (start_method/persistent 默认空/0, pretrain 运行时可覆盖)
 >
