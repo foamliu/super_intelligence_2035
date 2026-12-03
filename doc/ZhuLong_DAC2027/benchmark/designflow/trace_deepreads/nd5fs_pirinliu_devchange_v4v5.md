@@ -57,4 +57,4 @@
 - V5 请求 (msg200-202) 本 session 未完成 (最后 assistant=199 是 V4 报告) — 不造 V5 case (无交付)
 - eda_trace_20261203.log 是比 summary.tsv 更新的数据源 (5507 qualifying sessions vs summary 57688 行); 本 trace 从该日志 spice-dominant fresh 池选出
 - .75 可达: open_session/run_commands/close 全 OK (B-r1738 session)
-- **DEBT=1**: 深读完成, 待 r1739 合成 EDA-Eval-DesignFlow-DevChangeV4UpgradeProduce-001 (characterization [L0,L1])
+- **DEBT=0 (r1739 已兑现)**: 合成 EDA-Eval-DesignFlow-DevChangeV4UpgradeProduce-001 (characterization [L0,L1] 13cond, GOLD). 资产经 .75 scp hfeg0pkn001 取回 V3 源(155KB)做精简版(405行保留全部5项改动结构), V4 参考解对应 msg199. 自验 ALL GREEN (ref PASS + 3 neg FAIL incl. div_shrink Q2守卫).
