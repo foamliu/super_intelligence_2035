@@ -1,4 +1,19 @@
 # BAIZE_PRETRAIN_2B_TASK.md
+
+> ## 🔴 用户令 · 2026-12-03 21:0x（**训练吞吐专项：blockwise FP8 下做到 ≥600k tok/s**）· 待执行
+>
+> **用户原话**：「继续 web search 调研，目标 = 通过修改训练配置、升级 PyTorch+TE 等举措提升训练速度，使在 FP8+blockwise 前提下，把吞吐提升到 >=600k tok/s。若需要可以停下训练做吞吐实验。」
+>
+> **执行细则：`run/PRETRAIN_THROUGHPUT_600K_SPEC.md`**。要点：
+> 1. **口径钉死**：`GBS=256 × seq=16384 = 4,194,304 tok/step`，`tok/s = 4,194,304 ÷ step_time` ⇒ **600k ⇔ step ≤ 6.99 s**。现状 **7.73–7.81 s = 537–543k**，缺口 **−9.6%~−10.5%**（不是翻倍，是把 blockwise 相对 tensorwise 多付的 ~0.7 s 拿回来；历史 anchor：tensorwise 7.0 s ≈ 599k，见本文件 L223/L252）。
+> 2. **测量规范**：跳前 20 步、采 ≥50 步、报 `avg50` + 六件套（step/tok·s⁻¹/TFLOP·card/显存/NaN·skip/版本）；🚫 不许降 GBS/seq、回 bf16/tensorwise 凑数（**精度必须仍是 FP8 blockwise**）。
+> 3. **调研要求（web search）**：≥8 个候选进表，≥3 个带**可核验官方来源**（release note / GitHub PR·issue / 论文 URL + 版本号）。六个方向：A 版本栈（PyTorch 2.9/2.10 · TE 2.13/2.14 · CUDA 13 · NCCL）· B FP8 recipe（blockwise/tensorwise/**mixed** · DeepGEMM · MXFP8）· C 框架侧（CUDA Graph（历史 OFF）· torch.compile · 重算粒度 · fused CE）· D 并行通信（DP16×CP1 是否最优 · overlap）· E 数据管线（nw=2/no_mmap 复证非瓶颈）· F 环境（CPU 争抢 · SM 频率）。🚫 **禁止编造版本号/URL/数字**，不确定标「二手·未核」。
+> 4. **允许停训，但按协议**：停前备份 `common.env`/`train.sh`/`recipe.py` + 确认 ckpt 落盘；**单变量 A/B**、对照组同批次重测、每臂 ≥2 次重复（差异 <1% 视为噪声）、单臂 ≤25 min、整轮 ≤6 h；只有 `step ≤6.99 s 且 0 NaN/0 skip 且 loss 不劣化` 才准改进正式配置；**结束后必须恢复 production 并验收五件**。
+> 5. **交付**：`reports/report_pretrain_throughput_600k_zh.html`（中文 · 0 外链 · 0 script）+ MEMORY 一行结论 + 论文可用数字带口径。**达不到就写 `TODO(BLOCKED: 上限 X k)` + 缺口归因**，🚫 不许拿 tensorwise 的 613K 当现口径汇报。
+> 6. **边界**：不改 data 线产物（是 DataLoader/CPU 问题 ⇒ 记一行报 data）；不碰 `.17`；实验期间暂停 L1 评测/autoqueue 以免污染 step time。
+
+---
+
 > ## 🔴 常驻职责 · 2026-11-28 19:2x 用户令 · **pretrain 为预训练的健康负责**
 >
 > **用户原话**（逐字）：「加一条 pretrain 的职责：监控 S2 的训练，如果崩溃需要跟 data 协调后把训练修好。总之：pretrain 为预训练的健康负责！」
