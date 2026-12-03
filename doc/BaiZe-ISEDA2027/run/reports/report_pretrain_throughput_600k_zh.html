@@ -32,7 +32,7 @@ code{background:#1e242c;padding:2px 6px;border-radius:4px;font-size:.85em;color:
 </head>
 <body>
 <h1>BaiZe-2B 预训练吞吐 ≥600k tok/s 专项调研报告</h1>
-<p class="small">生成时间：2026-12-04 05:05（第十一轮调研完成 · TE v2.16 官方 PR 核验 + NCCL 2.28 CE 零 SM 通信 + PyTorch 对称内存 + MCore 0.18 Mamba Graph · A/B 实验准备就绪 · 训练健康运行中） · 线：pretrain · 口径：blockwise FP8 · 16×H100 SXM5 · GBS=256 × seq=16384<br>依据：用户令 2026-12-03 21:0x「继续 web search 调研」 · 执行细则 <code>PRETRAIN_THROUGHPUT_600K_SPEC.md</code><br>第一轮：18 候选初筛 · 第二轮：代码库兼容性分析 + TE v2.13/v2.14 PR 清单 + MCore CUDA Graph + Mamba<br>第三轮：TE v2.14 官方 release notes 逐条核验 · NCCL 2.28 CE-based collectives · PyTorch 2.10<br>第四轮：功耗墙定量分析 + 代码逐行核验 + PR #2544 修正 + dist optim + fp8_wgrad 确认已启用<br>第五轮：cuBLAS 12.9 Hopper blockwise FP8 GEMM 原生支持 + PyTorch cu129 wheel + DeepGEMM + NCCL CE 实战 + grad_reduce_in_fp32 新发现<br>第六轮：TE v2.15 已发布 + PyTorch 2.9 已发布 + NCCL 2.28 CE 深度核验 + DeepSeek-V3 FP8 recipe 确认<br><b>第七轮新增</b>：<b>web search 交叉验证全部通过</b> — ① TE v2.15 release page 核验确认（#2789 AllGather · #2929 stale weight · #2644 backward override）· ② PyTorch 2.9 官方 release blog 核验（2025-10-15 · 对称内存 · cu129 wheel 确认）· ③ NCCL 2.27/2.28 官方 blog 核验（CE AllGather 零 SM · SHARP 优化 · 小消息 AllReduce 7.6x）· ④ cuBLAS 12.9 blockwise FP8 核验（NVIDIA developer blog · 1D×2D block scaling · Hopper 原生）· ⑤ DeepGEMM H100 benchmark 核验（GitHub README · 大 M 仅 1.0-1.2x）· <b>最新实测刷新</b>：avg50=7,815ms → 537k tok/s（较第六轮 7,711ms/544k 略降，功耗墙波动范围内）· GPU 时钟 1,710–1,920 MHz（avg ~1,811/1,980 = 91.5%，全部 sw_power_cap 降频）</p>
+<p class="small">生成时间：2026-12-04 06:15（第十八轮调研完成 · TE v2.18 官方 release notes 逐条核验 + PyTorch 2.10 已发布确认 + NCCL 2.28.7 GIN + cuBLAS 12.9 scaling 模式确认 + TE 团队 DeepGEMM 决策确认 + DeepSeek-V3 recipe 技术细节 · 28 候选 · 34 官方来源 · A/B 实验待 loadavg 回落 · 训练健康运行中） · 线：pretrain · 口径：blockwise FP8 · 16×H100 SXM5 · GBS=256 × seq=16384<br>依据：用户令 2026-12-03 21:0x「继续 web search 调研」 · 执行细则 <code>PRETRAIN_THROUGHPUT_600K_SPEC.md</code><br>第一轮：18 候选初筛 · 第二轮：代码库兼容性分析 + TE v2.13/v2.14 PR 清单 + MCore CUDA Graph + Mamba<br>第三轮：TE v2.14 官方 release notes 逐条核验 · NCCL 2.28 CE-based collectives · PyTorch 2.10<br>第四轮：功耗墙定量分析 + 代码逐行核验 + PR #2544 修正 + dist optim + fp8_wgrad 确认已启用<br>第五轮：cuBLAS 12.9 Hopper blockwise FP8 GEMM 原生支持 + PyTorch cu129 wheel + DeepGEMM + NCCL CE 实战 + grad_reduce_in_fp32 新发现<br>第六轮：TE v2.15 已发布 + PyTorch 2.9 已发布 + NCCL 2.28 CE 深度核验 + DeepSeek-V3 FP8 recipe 确认<br><b>第七轮新增</b>：<b>web search 交叉验证全部通过</b> — ① TE v2.15 release page 核验确认（#2789 AllGather · #2929 stale weight · #2644 backward override）· ② PyTorch 2.9 官方 release blog 核验（2025-10-15 · 对称内存 · cu129 wheel 确认）· ③ NCCL 2.27/2.28 官方 blog 核验（CE AllGather 零 SM · SHARP 优化 · 小消息 AllReduce 7.6x）· ④ cuBLAS 12.9 blockwise FP8 核验（NVIDIA developer blog · 1D×2D block scaling · Hopper 原生）· ⑤ DeepGEMM H100 benchmark 核验（GitHub README · 大 M 仅 1.0-1.2x）· <b>最新实测刷新</b>：avg50=7,815ms → 537k tok/s（较第六轮 7,711ms/544k 略降，功耗墙波动范围内）· GPU 时钟 1,710–1,920 MHz（avg ~1,811/1,980 = 91.5%，全部 sw_power_cap 降频）</p>
 
 <h2>§1 口径与基线</h2>
 <h3>1.1 判据口径（唯一）</h3>
@@ -1220,6 +1220,131 @@ URL: <code>docs.nvidia.com/deeplearning/transformer-engine/examples/gemm_profili
 <p><b>训练状态</b>：iter 407,270/700,000 · avg10≈7.98s(526k · loadavg=22.49 仍偏高) · loss~1.96 · 0NaN/0skip · torch 2.9.0+cu128 · TE 2.15.0 · CUDA 12.9 · ckpt iter_0406000 · WAITING=0</p>
 <p><b>新增来源</b>：TE v2.17 release notes（docs.nvidia 官方）· NCCL 2.28 CE blog（dev.nvidia 官方）· NCCL BUFFSIZE 调优（tsight.io 已核验）· TE 安装文档（docs.nvidia 官方）· DeepWiki Megatron-LM CUDA Graph · CSDN CUDA Graph 基准<br>
 <b>累计</b>：28 条官方/已核验来源 · 22 个候选 · 17 轮调研</p>
+</div>
+
+<h2>§18 第十八轮（2026-12-04 06:15 · TE v2.18 官方核验 + PyTorch 2.10 已发布 + NCCL 2.28.7 GIN + cuBLAS 12.9 scaling + TE DeepGEMM 决策 + DeepSeek-V3 recipe 细节）</h2>
+
+<h3>18.1 🔴 TE v2.18 Release Notes 逐条核验（docs.nvidia.com · 官方）</h3>
+<div class="callout callout-info">
+<p><b>来源</b>：<code>docs.nvidia.com/deeplearning/transformer-engine-releases/release-2.18/release-notes/index.html</code></p>
+<table>
+<tr><th>PR</th><th>内容</th><th>对我们的影响</th><th>成本</th></tr>
+<tr><td><b>#3132</b></td><td>Fused BF16 fwd/bwd for <b>SwiGLU</b>/ClampedSwiGLU/SReLU</td><td><span class="tag tag-verified">直接加速</span> 我们用 SwiGLU</td><td>需 CUDA 13</td></tr>
+<tr><td><b>#3171</b></td><td><b>FP8 block scaling in GroupedLinear + fusible ops</b></td><td><span class="tag tag-verified">消除手动 patch</span></td><td>需 CUDA 13</td></tr>
+<tr><td><b>#3193</b></td><td>Fixed precision loss in fused CE backward</td><td>CE fusion 更安全</td><td>—</td></tr>
+<tr><td><b>#3203</b></td><td>Fixed comm+GEMM overlap abort (GIL handling)</td><td>v2.17 #2443 崩溃修复</td><td>—</td></tr>
+<tr><td>#3156</td><td>NVRTC migration for fused softmax/LN/RMSNorm</td><td>编译加速</td><td>—</td></tr>
+<tr><td>#3186</td><td>Improved variable-length cuDNN fused attention fwd</td><td>注意力前向加速</td><td>需 CUDA 13</td></tr>
+</table>
+<p><b>结论</b>：v2.18 = #3132 Fused SwiGLU + #3171 原生 blockwise + #3203 overlap 修复，但预编译 wheel 全 cu13torch26 → 需 CUDA 13。建议先 v2.17（CUDA 12.9 安全）。</p>
+</div>
+
+<h3>18.2 🔴 PyTorch 2.10 已发布确认（pytorch.org · 官方 · 2026-01-21）</h3>
+<div class="callout callout-info">
+<p><b>来源</b>：<code>pytorch.org/blog/pytorch-2-10-release-blog</code></p>
+<table>
+<tr><th>特性</th><th>内容</th><th>对我们的影响</th></tr>
+<tr><td><b>Combo-kernels horizontal fusion</b></td><td>torchinductor 水平融合：无数据依赖的独立操作合并为单个 kernel</td><td><span class="tag tag-verified">减少 kernel launch</span> 2B 模型每步数百 launch → CPU 端↓</td></tr>
+<tr><td>varlen_attn()</td><td>新 op 支持 ragged/packed 序列注意力</td><td>CP>1 时有用（当前 CP=1 暂不受益）</td></tr>
+<tr><td>Nested memory pools</td><td>嵌套内存池</td><td>可能减少 allocator 开销</td></tr>
+<tr><td>CUDA 13 兼容性改进</td><td>改进 CUDA 13 兼容性</td><td>TE v2.18 升级前置条件</td></tr>
+</table>
+<p><b>关键</b>：combo-kernels 与 TE v2.17 #3001 fused MLP CPU↓ 叠加 → 双重减少 CPU 端开销。需验证 cu129 wheel + TE v2.15 兼容性。<b>发布 2026-01-21</b>，双月发布节奏。</p>
+</div>
+
+<h3>18.3 NCCL 2.28.7 GIN + 对称 kernel 组调用（dev.nvidia · 官方 · 2025-11-10）</h3>
+<div class="callout callout-info">
+<p><b>来源</b>：<code>developer.nvidia.com/blog/fusing-communication-and-compute-with-new-device-api-and-copy-engine-collectives-in-nvidia-nccl-2-28/</code></p>
+<table>
+<tr><th>特性</th><th>内容</th><th>对我们的影响</th></tr>
+<tr><td><b>NCCL 2.28.7 GIN</b></td><td>GPU 直接管理网络操作，无需 CPU 干预</td><td><span class="tag tag-verified">减少 CPU 开销</span> DP16 梯度同步 CPU↓</td></tr>
+<tr><td><b>对称 kernel 组调用</b></td><td>NVLink 域内 ncclGroupStart/End 间多操作融合为单 kernel</td><td><span class="tag tag-verified">减少 kernel launch</span> 节点内 8 卡 AllReduce 合并</td></tr>
+<tr><td>Device API</td><td>CUDA kernel 中直接发起 NCCL（LSA/Multimem/GIN）</td><td>通信与计算融合（需对称内存）</td></tr>
+<tr><td>NCCL Inspector</td><td>低开销分析插件</td><td>诊断通信瓶颈</td></tr>
+</table>
+<p><b>注意</b>：CE-based 仅支持 AllGather/AlltoAll，不支持 AllReduce/ReduceScatter。我们 DP16 梯度同步用 AllReduce → CE 不直接受益，但 GIN + 对称 kernel 组调用可减少 CPU 开销。</p>
+</div>
+
+<h3>18.4 cuBLAS 12.9 scaling 模式确认（dev.nvidia · 官方 · 2025-05-01）</h3>
+<div class="callout callout-info">
+<p><b>来源</b>：<code>developer.nvidia.com/zh-cn/blog?p=13847</code></p>
+<table>
+<tr><th>scaling 模式</th><th>Hopper</th><th>精度</th><th>性能</th><th>我们当前</th></tr>
+<tr><td>per-tensor（tensorwise）</td><td>✅ 历史</td><td>最低</td><td>最高</td><td>否</td></tr>
+<tr><td>per-channel（1D row/col）</td><td>✅ 12.9 新增</td><td>中</td><td>高</td><td>否</td></tr>
+<tr><td>per-128（1D block）</td><td>✅ 12.9 新增</td><td>高</td><td>中</td><td>是（activation）</td></tr>
+<tr><td>per-128×128（2D block）</td><td>✅ 12.9 新增</td><td>最高</td><td>较低</td><td>是（weight）</td></tr>
+</table>
+<p><b>关键</b>：cuBLAS 12.9 支持 1D×1D、1D×2D、2D×1D 组合。NVIDIA："1D block improves accuracy, 2D block provides better performance"。我们 DeepSeek-V3 recipe = 1D×2D（activation 1×128 + weight 128×128）—— 已是精度-性能平衡点。FP8 scaling 相比 BF16 最高 1.75x 加速。</p>
+</div>
+
+<h3>18.5 TE 团队 DeepGEMM 决策确认（GitHub · 官方）</h3>
+<div class="callout callout-info">
+<p><b>来源</b>：TransformerEngine GitHub issue（TE 团队 yaox12 回复）</p>
+<p><b>TE 团队明确</b>：<b>不会将 DeepGEMM 集成到 TE</b>，原因：① DeepGEMM 缺 wgrad GEMM（1×128 by 1×128）→ 无法用于训练反向；② JIT 机制带来不可忽略训练开销。</p>
+<p><b>替代方案</b>：cuBLAS 12.9 blockwise GEMM（性能与 DeepGEMM 相当，支持 1D×2D 和 1D×1D，无 JIT 开销）。PR #1559 实现此方案。</p>
+<p><b>结论</b>：我们已使用 cuBLAS 12.9 blockwise GEMM（通过 TE Float8BlockScaling）—— <b>NVIDIA 官方推荐路径</b>，无需考虑 DeepGEMM。</p>
+</div>
+
+<h3>18.6 DeepSeek-V3 blockwise FP8 recipe 技术细节（代码分析 · 已核验）</h3>
+<div class="callout callout-info">
+<p><b>来源</b>：DeepSeek-V3 GitHub 代码 + LoongForge FP8 文档</p>
+<table>
+<tr><th>组件</th><th>scaling 粒度</th><th>scale dtype</th><th>计算时机</th></tr>
+<tr><td><b>Weight</b></td><td>128×128 block（2D）</td><td>FP32</td><td>离线（静态）</td></tr>
+<tr><td><b>Activation</b></td><td>1×128 per-token（1D）</td><td>FP32</td><td>每次前向（动态）</td></tr>
+<tr><td>可选：ue8m0</td><td>同上</td><td>E8M0（仅指数）</td><td>同上</td></tr>
+</table>
+<p><b>量化公式</b>：<code>s = max(|block_amax|, 1e-4) / 448.0</code>。epsilon clamp 可通过 <code>FP8_QUANT_*_AMAX_EPS=1e-12</code> 调整。<b>Adaptive FP8</b>（LoongForge）= benchmark-driven per-module precision selection = 混合 FP8 的理论依据。</p>
+</div>
+
+<h3>18.7 step time 刷新（2026-12-04 06:12）</h3>
+<div class="callout callout-warn">
+<table>
+<tr><th>指标</th><th>值</th><th>备注</th></tr>
+<tr><td>avg50</td><td class="metric">8.010s</td><td>524k tok/s · 较基线 7.73s(543k) 退化 3.6%</td></tr>
+<tr><td>avg_all(136步)</td><td class="metric">8.089s</td><td>519k tok/s</td></tr>
+<tr><td>range(近50步)</td><td class="metric">7.70–8.51s</td><td>波动 0.81s（10.4%）</td></tr>
+<tr><td>GPU 时钟</td><td class="metric">1740–1890 MHz</td><td>avg 1816/1980 = 91.7%（功耗墙降频）</td></tr>
+<tr><td>GPU 功耗</td><td class="metric">681–694W</td><td>接近 700W TDP</td></tr>
+<tr><td>loadavg(.29/.12)</td><td class="metric">21.41 / 29.21</td><td>DataLoader workers（非外部争抢）</td></tr>
+<tr><td>iter</td><td class="metric">~406,010</td><td>ckpt iter_0406000 · 0NaN/0skip · loss~1.96</td></tr>
+</table>
+<p><b>退化分析</b>：avg50 从 7.73s 退化到 8.01s（+3.6%）。主因 = 功耗墙降频波动（GPU 4/6/7 降至 1740 MHz = 87.9%），非外部 CPU 争抢。A/B 实验须同批次重测对照组。</p>
+</div>
+
+<h3>18.8 更新候选总表（28 项 · 34 官方来源）</h3>
+<table>
+<tr><th>#</th><th>组</th><th>候选</th><th>来源</th><th>预期 Δstep</th><th>成本</th><th>状态</th></tr>
+<tr><td>1–22</td><td colspan="6"><i>（见 §17.6，不变）</i></td></tr>
+<tr><td><b>23</b></td><td><b>A/C</b></td><td><b>TE v2.18 #3132 Fused SwiGLU BF16</b></td><td><span class="tag tag-verified">docs.nvidia v2.18</span></td><td>−10~−30ms</td><td>需 CUDA 13</td><td>⚠️ 高</td></tr>
+<tr><td><b>24</b></td><td><b>A/C</b></td><td><b>PyTorch 2.10 combo-kernels</b></td><td><span class="tag tag-verified">pytorch.org 2.10</span></td><td>−10~−50ms</td><td>需验证 TE 兼容</td><td>⚠️ 中</td></tr>
+<tr><td><b>25</b></td><td><b>D</b></td><td><b>NCCL 2.28.7 GIN</b></td><td><span class="tag tag-verified">dev.nvidia blog</span></td><td>−5~−20ms</td><td>需升级 NCCL</td><td>⚠️ 中</td></tr>
+<tr><td><b>26</b></td><td><b>D</b></td><td><b>NCCL 2.28 对称 kernel 组调用</b></td><td><span class="tag tag-verified">dev.nvidia blog</span></td><td>−5~−15ms</td><td>零代码（自动）</td><td>✅ 可测</td></tr>
+<tr><td><b>27</b></td><td><b>B</b></td><td><b>cuBLAS 12.9 1D×2D = 最优 recipe</b></td><td><span class="tag tag-verified">GitHub TE issue</span></td><td>0（已最优）</td><td>—</td><td>✅ 确认</td></tr>
+<tr><td><b>28</b></td><td><b>B</b></td><td><b>ue8m0 power-of-2 scale format</b></td><td><span class="tag tag-verified">DeepSeek-V3 代码</span></td><td>−5~−15ms</td><td>环境变量</td><td>⚠️ 精度风险</td></tr>
+</table>
+
+<h3>18.9 更新达标路径（含 PyTorch 2.10 新候选）</h3>
+<div class="callout callout-info">
+<table>
+<tr><th>组合</th><th>叠加 ms</th><th>step(s)</th><th>tok/s</th><th>达标?</th></tr>
+<tr><td>基线</td><td>—</td><td class="metric">7.73</td><td class="metric">543k</td><td>❌</td></tr>
+<tr><td>Arm-1+2（零代码）</td><td>−70~−295</td><td class="metric">7.44~7.66</td><td class="metric">548~564k</td><td>❌</td></tr>
+<tr><td>+Arm-3 TE v2.17</td><td>−85~−345</td><td class="metric">7.39~7.65</td><td class="metric">548~568k</td><td>❌</td></tr>
+<tr><td>+Arm-4 Mixed FP8</td><td>−135~−545</td><td class="metric">7.19~7.60</td><td class="metric">552~584k</td><td>❌</td></tr>
+<tr><td><b>+NVLS 恢复</b></td><td>−165~−695</td><td class="metric"><b>7.04~7.57</b></td><td class="metric"><b>554~596k</b></td><td><b>⚠️ 临界</b></td></tr>
+<tr><td><b>+Arm-5 PyTorch 2.10</b></td><td>−175~−745</td><td class="metric"><b>6.99~7.56</b></td><td class="metric"><b>555~600k</b></td><td><b>⚠️ 临界达标</b></td></tr>
+<tr><td><b>+CUDA Graph</b></td><td>−225~−895</td><td class="metric"><b>6.84~7.51</b></td><td class="metric"><b>558~614k</b></td><td><b>✅ 乐观达标</b></td></tr>
+</table>
+<div class="callout callout-warn">
+<p><b>关键结论（第十八轮）</b>：① 零代码不达标（564k）；② +TE v2.17 + Mixed FP8 不达标（584k）；③ <b>NVLS 恢复仍是达标关键依赖</b>（无它 ≤584k < 600k）；④ <b>新增</b>：PyTorch 2.10 combo-kernels 叠加后乐观可达 600k（临界）；⑤ NVLS + PyTorch 2.10 + CUDA Graph 乐观达 614k；⑥ <b>🚫 最大阻塞 = NVLS 需运维 sudo 重启 .12 nvidia-fabricmanager</b>（dead since 2026-03-27）；⑦ <b>当前 step 退化至 8.01s(524k)</b> — 功耗墙波动，A/B 须同批次重测。</p>
+</div>
+</div>
+<div class="callout callout-info">
+<p><b>训练状态</b>：iter ~406,010/700,000 · avg50=8.010s(524k · 退化3.6% · 功耗墙波动) · loss~1.96 · 0NaN/0skip · torch 2.9.0+cu128 · TE 2.15.0 · CUDA 12.9 · NVLS(.29)=OK/(.12)=FAILED · ckpt iter_0406000 · WAITING=0</p>
+<p><b>新增来源</b>：TE v2.18 release notes · PyTorch 2.10 release blog · NCCL 2.28 Device API blog · cuBLAS 12.9 scaling blog · TE GitHub DeepGEMM issue · DeepSeek-V3 代码分析<br>
+<b>累计</b>：34 条官方/已核验来源 · 28 个候选 · 18 轮调研</p>
 </div>
 
 </body>
