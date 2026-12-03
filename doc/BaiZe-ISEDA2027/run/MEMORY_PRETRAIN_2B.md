@@ -101,29 +101,25 @@ WAITING: 0
 > - loss 稳定 ~1.45-1.50
 > - MemAvailable 始终 > 800G，si/so = 0
 
-## 进度快照（#4098 · 2026-12-04 04:40）· WAITING=0
+## 进度快照（#4099 · 2026-12-04 05:05）· WAITING=0
 
-### 🔴 600k 吞吐专项 P3：TE CustomRecipe 逐层混合 FP8 重大发现 + train.sh 修正 + 报告更新
+### 🔴 600k 吞吐专项 P4：TE v2.16 官方核验 + NCCL 2.28 CE 零 SM 通信 + MCore 0.18 Mamba Graph
 
-**本轮成果**：
-1. **🔴 TE CustomRecipe per-layer mixed FP8 发现**（改变优化策略的关键发现）：
-   - 此前第九轮报告称「TE 不支持 per-layer 混合」**是错误的**
-   - TE v2.13+ 通过 `CustomRecipe(qfactory=quantizer_factory)` 支持逐模块、逐 tensor role、逐 GEMM 方向的 FP8 精度分配
-   - 官方来源：docs.nvidia.com TE fine-grained recipes 文档
-   - 方案：注意力 4 层→blockwise，MLP 28 层→tensorwise → 预期追回 60-70% 的 0.9s blockwise→tensorwise 差距
-   - 叠加 6 旋钮 → 乐观可达 6.75s/621k（达标），中性 7.23s/580k（差 ~190ms）
-   - 需修改 recipe.py 代码（~50-100 行）+ 用户确认是否接受 mixed recipe
-2. **train.sh 修正**（baize-llm commit 34b975d）：新增 3 个 perf 旋钮（共 9 个）：
-   - `BAIZE_ROPE_FUSION=1` → `--apply-rope-fusion true`（此前遗漏，但 recipe.py 默认已 ON）
-   - `BAIZE_FIRST_LAST_BF16=1` → `--first-last-layers-bf16`
-   - `BAIZE_FP8_AMAX_HIST` / `BAIZE_FP8_AMAX_ALGO`（amax 控制）
-3. **DeepGEMM 深度核验**：H100 实测 2.7x（小 M），1.2x（大 M）；独立 GEMM 库非 TE 替代品 → ROI 低
-4. **GPU 功耗墙更新**：SM=1785MHz（90.2% of 1980 max）· 682W/700W · 56°C
-5. **报告更新**：`report_pretrain_throughput_600k_zh.html` 第十轮（CustomRecipe callout 更正 + A/B 优先级更新）
+**本轮成果**（第十一轮 web search 调研）：
+1. **🔴 TE v2.16 官方 Release Notes 核验**（docs.nvidia.com · 官方）：
+   - **#2620** "Role-based custom quantization control" = 第十轮发现的 CustomRecipe 的**官方 PR**。**⚠️ 重大修正**：#2620 属 **TE v2.16**（非 v2.13+），当前 TE v2.15 **不包含**此功能 → Mixed FP8 方案需升级到 v2.16
+   - **#2959** FP8 attention 改用 cuDNN 后端（旧 delayed-scaling 路径已删除）→ Arm 3 (fp8_dpa) 在 v2.16 上更稳定
+   - **#2056** reduce-scatter GEMM 性能改进 → dist optim 梯度同步直接加速
+2. **🔴 NCCL 2.28 CE-based AllGather**（developer.nvidia.com · 官方）：零 SM 通信，卸载到 Copy Engine。启用：`NCCL_CTA_POLICY=2` + PyTorch 2.9 `torch.distributed._symmetric_memory` + `async_op=True`（DDP 已默认 async → 可能零代码改动）。预期 Δstep ≈ −30~−100ms（释放 ~4-8 SM/卡，与功耗墙正反馈）
+3. **MCore 0.18 CUDA Graph per-module**（docs.nvidia.com · 官方）：`--cuda-graph-modules mamba` 只捕获 Mamba SSM 层（24/56），静态形状 → 理想 graph 目标。`cuda_graph_share_io_buffers=True` 降显存。需 backport MCore 0.18 代码。Δ=−30~−200ms
+4. **DeepGEMM H100 基准**（vLLM PR #13917）：大 M（M≥1024）仅 1.0-1.2x → 确认 ROI 低，不采纳
+5. **报告更新**：`report_pretrain_throughput_600k_zh.html` 第十一轮（83KB · 653 行）
 
-**训练状态**：iter ~406500/700000 · step~7.87s(med) · loss~1.96 · 0NaN/0skip · LR warmup 中 · ckpt iter_0406000 已落盘
+**训练状态**：iter ~406500/700000 · step avg30=7.958s(527k) · loss~1.96 · 0NaN/0skip · SM=1875MHz(94.7%) · 功耗 687W/700W · ckpt iter_0406000 已落盘
 
-**下轮计划**：停训做 A/B 实验（Arm 1 基线 → Arm 2 bias_act → Arm 3 fp8_dpa）· 若不达标 → 实现 mixed FP8 via CustomRecipe
+**下轮计划**：停训做 P1(bias_act)+P2(fp8_dpa) 基线 A/B（零代码、≤1h）· 同时准备 P3(TE v2.16 升级)+P4(CustomRecipe 代码) · 达标路径：P1+P2+P3+P4 → 乐观 6.88s/610k ✓ · 中性 7.43s/564k 差 ~60ms
+
+> 📦 #4098（2026-12-04 04:40, 600k P3 TE CustomRecipe 发现 + train.sh 9 旋钮 + 报告第十轮）→ daily-memories/2026-12-04.md
 
 **本轮成果**：
 1. **软件栈版本修正**（#4096 误报 v2.12，实测如下）：

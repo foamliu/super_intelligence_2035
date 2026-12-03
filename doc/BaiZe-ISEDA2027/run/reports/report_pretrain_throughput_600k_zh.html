@@ -32,7 +32,7 @@ code{background:#1e242c;padding:2px 6px;border-radius:4px;font-size:.85em;color:
 </head>
 <body>
 <h1>BaiZe-2B 预训练吞吐 ≥600k tok/s 专项调研报告</h1>
-<p class="small">生成时间：2026-12-04 04:40（第十轮调研完成 · TE CustomRecipe per-layer mixed FP8 重大发现 + train.sh 修正 + DeepGEMM 深度核验 · A/B 实验准备就绪 · 训练健康运行中） · 线：pretrain · 口径：blockwise FP8 · 16×H100 SXM5 · GBS=256 × seq=16384<br>依据：用户令 2026-12-03 21:0x「继续 web search 调研」 · 执行细则 <code>PRETRAIN_THROUGHPUT_600K_SPEC.md</code><br>第一轮：18 候选初筛 · 第二轮：代码库兼容性分析 + TE v2.13/v2.14 PR 清单 + MCore CUDA Graph + Mamba<br>第三轮：TE v2.14 官方 release notes 逐条核验 · NCCL 2.28 CE-based collectives · PyTorch 2.10<br>第四轮：功耗墙定量分析 + 代码逐行核验 + PR #2544 修正 + dist optim + fp8_wgrad 确认已启用<br>第五轮：cuBLAS 12.9 Hopper blockwise FP8 GEMM 原生支持 + PyTorch cu129 wheel + DeepGEMM + NCCL CE 实战 + grad_reduce_in_fp32 新发现<br>第六轮：TE v2.15 已发布 + PyTorch 2.9 已发布 + NCCL 2.28 CE 深度核验 + DeepSeek-V3 FP8 recipe 确认<br><b>第七轮新增</b>：<b>web search 交叉验证全部通过</b> — ① TE v2.15 release page 核验确认（#2789 AllGather · #2929 stale weight · #2644 backward override）· ② PyTorch 2.9 官方 release blog 核验（2025-10-15 · 对称内存 · cu129 wheel 确认）· ③ NCCL 2.27/2.28 官方 blog 核验（CE AllGather 零 SM · SHARP 优化 · 小消息 AllReduce 7.6x）· ④ cuBLAS 12.9 blockwise FP8 核验（NVIDIA developer blog · 1D×2D block scaling · Hopper 原生）· ⑤ DeepGEMM H100 benchmark 核验（GitHub README · 大 M 仅 1.0-1.2x）· <b>最新实测刷新</b>：avg50=7,815ms → 537k tok/s（较第六轮 7,711ms/544k 略降，功耗墙波动范围内）· GPU 时钟 1,710–1,920 MHz（avg ~1,811/1,980 = 91.5%，全部 sw_power_cap 降频）</p>
+<p class="small">生成时间：2026-12-04 05:05（第十一轮调研完成 · TE v2.16 官方 PR 核验 + NCCL 2.28 CE 零 SM 通信 + PyTorch 对称内存 + MCore 0.18 Mamba Graph · A/B 实验准备就绪 · 训练健康运行中） · 线：pretrain · 口径：blockwise FP8 · 16×H100 SXM5 · GBS=256 × seq=16384<br>依据：用户令 2026-12-03 21:0x「继续 web search 调研」 · 执行细则 <code>PRETRAIN_THROUGHPUT_600K_SPEC.md</code><br>第一轮：18 候选初筛 · 第二轮：代码库兼容性分析 + TE v2.13/v2.14 PR 清单 + MCore CUDA Graph + Mamba<br>第三轮：TE v2.14 官方 release notes 逐条核验 · NCCL 2.28 CE-based collectives · PyTorch 2.10<br>第四轮：功耗墙定量分析 + 代码逐行核验 + PR #2544 修正 + dist optim + fp8_wgrad 确认已启用<br>第五轮：cuBLAS 12.9 Hopper blockwise FP8 GEMM 原生支持 + PyTorch cu129 wheel + DeepGEMM + NCCL CE 实战 + grad_reduce_in_fp32 新发现<br>第六轮：TE v2.15 已发布 + PyTorch 2.9 已发布 + NCCL 2.28 CE 深度核验 + DeepSeek-V3 FP8 recipe 确认<br><b>第七轮新增</b>：<b>web search 交叉验证全部通过</b> — ① TE v2.15 release page 核验确认（#2789 AllGather · #2929 stale weight · #2644 backward override）· ② PyTorch 2.9 官方 release blog 核验（2025-10-15 · 对称内存 · cu129 wheel 确认）· ③ NCCL 2.27/2.28 官方 blog 核验（CE AllGather 零 SM · SHARP 优化 · 小消息 AllReduce 7.6x）· ④ cuBLAS 12.9 blockwise FP8 核验（NVIDIA developer blog · 1D×2D block scaling · Hopper 原生）· ⑤ DeepGEMM H100 benchmark 核验（GitHub README · 大 M 仅 1.0-1.2x）· <b>最新实测刷新</b>：avg50=7,815ms → 537k tok/s（较第六轮 7,711ms/544k 略降，功耗墙波动范围内）· GPU 时钟 1,710–1,920 MHz（avg ~1,811/1,980 = 91.5%，全部 sw_power_cap 降频）</p>
 
 <h2>§1 口径与基线</h2>
 <h3>1.1 判据口径（唯一）</h3>
@@ -91,7 +91,7 @@ code{background:#1e242c;padding:2px 6px;border-radius:4px;font-size:.85em;color:
 </ul>
 </div>
 <div class="kpi-row">
-<div class="kpi kpi-red"><div class="val">7.90s</div><div class="lbl">当前 step（torch 2.9+TE 2.15 blockwise FP8）</div></div>
+<div class="kpi kpi-red"><div class="val">7.96s</div><div class="lbl">当前 step avg30（torch 2.9+TE 2.15 blockwise FP8 · 2026-12-04 05:00）</div></div>
 <div class="kpi kpi-yellow"><div class="val">6.99s</div><div class="lbl">目标 step（≥600k）</div></div>
 <div class="kpi kpi-blue"><div class="val">7.0s</div><div class="lbl">锚点（tensorwise）</div></div>
 <div class="kpi kpi-green"><div class="val">86.2%</div><div class="lbl">SM 时钟比（功耗墙）</div></div>
@@ -603,5 +603,51 @@ GPU 利用率：90–100%（8 卡全满载）<br>
 <b>⑤ 更新 A/B 优先级</b>：Arm 1 基线 → Arm 2 bias_act(−30~−100ms) → Arm 3 fp8_dpa(−50~−200ms) → <b>Arm 4 Mixed FP8 via CustomRecipe(−550~−630ms)</b> → Arm 5 PT 2.9.1+TE v2.16。达标路径：Arm 2+3+4+5 → ~6.9s ✓<br>
 <b>⑥ 更新可行性</b>：乐观（mixed−600ms+knobs−300ms+版本−200ms=−1100ms→6.75s/621k✓）；中性（7.23s/580k差~190ms）；悲观（mixed精度不合格→7.67s/547k）<br>
 </p>
+<hr>
+<h2>第十一轮调研（2026-12-04 05:05 · TE v2.16 官方核验 + NCCL 2.28 CE + MCore 0.18 Graph）</h2>
+<h3>11.1 🔴 TE v2.16 官方 Release Notes 核验</h3>
+<div class="callout callout-critical">
+<p><b>来源</b>：<span class="tag tag-verified">docs.nvidia.com/deeplearning/transformer-engine-releases/release-2.16/release-notes/index.html</span>（官方 · 2026-12-04 核验）</p>
+<table>
+<tr><th>PR</th><th>描述</th><th>与本项目关系</th></tr>
+<tr><td><b>#2620</b></td><td>"Added role-based custom quantization control, enabling recipes to target specific modules and tensor types"</td><td><span class="tag tag-high">🔴 关键</span> <b>⚠️ 重大修正</b>：#2620 属 <b>TE v2.16</b>（非 v2.13+）。当前 TE v2.15 <b>不包含</b> CustomRecipe → Mixed FP8 方案需升级到 v2.16</td></tr>
+<tr><td><b>#2959</b></td><td>"FP8 delayed-scaling fused attention path removed. FP8 attention now uses cuDNN-backed implementation"</td><td><span class="tag tag-high">关键</span> Arm 3 (BAIZE_FP8_DPA=1) 在 v2.16 上用 cuDNN 后端 → 更快更稳定</td></tr>
+<tr><td><b>#2056</b></td><td>"Improved the performance of split-overlap reduce-scatter GEMMs"</td><td><span class="tag tag-med">dist optim</span> DP=16 梯度 reduce-scatter 直接加速</td></tr>
+<tr><td>#2971</td><td>"Expanded grouped GEMM with FP8 block scaling on Hopper"</td><td><span class="tag tag-unverified">MoE 专用</span> dense 模型间接受益</td></tr>
+</table>
+<p><b>结论</b>：TE v2.16 三大关键改进：① #2620 CustomRecipe（逐层混合 FP8 硬依赖）；② #2959 cuDNN FP8 attention；③ #2056 reduce-scatter GEMM。<b>建议 TE v2.15→v2.16 升级列为 A/B 前置</b>。</p>
+</div>
+<h3>11.2 🔴 NCCL 2.28 CE-based AllGather（零 SM 通信）</h3>
+<div class="callout callout-critical">
+<p><b>来源</b>：<span class="tag tag-verified">developer.nvidia.cn/blog/fusing-communication-and-compute-with-new-device-api-and-copy-engine-collectives-in-nvidia-nccl-2-28/</span>（官方 · 2026-12-04 核验）</p>
+<p><b>核心</b>：CE 集合通信将 NVLink 域内通信从 SM 卸载到专用 CE 硬件，<b>零 SM 参与</b>。适用于 AllGather → DP=16 参数 AllGather 直接适用。CE-based AllGather <b>峰值带宽高于 SM-based</b>。与功耗墙正反馈：通信 SM 减 → 计算段功耗降 → SM 时钟更高 → step 更快。</p>
+<p><b>启用</b>：① <code>NCCL_CTA_POLICY=2</code>；② PyTorch 2.9 <code>torch.distributed._symmetric_memory</code>（alpha）；③ <code>async_op=True</code>（DDP 已默认 async → <b>可能零代码改动</b>）。<b>⚠️ 不确定 Megatron DDP 是否用对称内存分配</b>——需代码核验。预期 Δstep ≈ −30~−100ms。</p>
+</div>
+<h3>11.3 MCore 0.18 CUDA Graph per-module（Mamba 专属）</h3>
+<div class="callout callout-ok">
+<p><b>来源</b>：<span class="tag tag-verified">docs.nvidia.com/megatron-core/developer-guide/0.18.0/user-guide/features/cuda_graph.html</span>（官方 · 2026-12-04 核验）</p>
+<p><b>关键</b>：MCore 0.18 <code>--cuda-graph-modules mamba</code> 只捕获 Mamba SSM 层（24/56 层），静态形状 → 理想 graph 目标。<code>cuda_graph_share_io_buffers=True</code> 层间缓冲区复用 → 降显存。FP8：<code>fp8_autocast(_graph=True)</code> 自动处理 scaling state。<b>⚠️ 需 backport MCore 0.18 代码</b>。收益：仅 Mamba Δ=−30~−50ms；叠加 attn Δ=−50~−200ms。</p>
+</div>
+<h3>11.4 当前实测更新（2026-12-04 05:00）</h3>
+<div class="callout callout-warn">
+<p><b>最新 30 步 step time</b>：avg30=<span class="metric">7.958s</span> → 527k tok/s · min=7.71s · max=8.40s · TFLOP/s/card ~920 · <b>0 NaN/0 skip</b> ✅</p>
+<p><b>GPU</b>：SM=<b>1875 MHz</b>（94.7% of 1980 max，较第四轮 86.2% 改善）· 功耗 avg <b>687W</b>/瞬时 <b>781W</b>（超 700W → 功耗墙仍活跃）· 温度 56°C · 显存 ~75GB/80GB · 利用率 100%。</p>
+<p><b>分析</b>：avg30=7.96s 比此前 7.73-7.81s 略差，可能因功耗墙波动（SM 1695-1875 漂移）+ data 线 .12 活动。<b>需 A/B 实验同批次重测基线排除环境漂移</b>。</p>
+</div>
+<h3>11.5 更新后 A/B 实验优先级（第十一轮修正）</h3>
+<table>
+<tr><th>优先级</th><th>臂名</th><th>配置差异</th><th>前置条件</th><th>预期 Δstep</th><th>预期 step</th><th>状态</th></tr>
+<tr><td><span class="tag tag-high">P0</span></td><td>baseline</td><td>当前 production 重测</td><td>—</td><td>—</td><td class="metric">~7.96s</td><td><span class="tag tag-info">待重测</span></td></tr>
+<tr><td><span class="tag tag-high">P1</span></td><td>bias-act</td><td><code>BAIZE_BIAS_ACT=1</code></td><td>无</td><td>−30~−100ms</td><td class="metric">7.86~7.93s</td><td>待实验</td></tr>
+<tr><td><span class="tag tag-high">P2</span></td><td>fp8-dpa</td><td><code>BAIZE_FP8_DPA=1</code></td><td>无</td><td>−50~−200ms</td><td class="metric">7.76~7.91s</td><td>待实验</td></tr>
+<tr><td><span class="tag tag-high">P3</span></td><td>te-v2.16</td><td>TE v2.15→v2.16 升级</td><td>v2.16 编译两机</td><td>−50~−150ms</td><td class="metric">7.81~7.91s</td><td>待实验</td></tr>
+<tr><td><span class="tag tag-med">P4</span></td><td>mixed-fp8</td><td>TE v2.16 #2620 CustomRecipe</td><td><b>TE v2.16</b></td><td>−400~−630ms</td><td class="metric">7.33~7.56s</td><td>需 v2.16+代码</td></tr>
+<tr><td><span class="tag tag-med">P5</span></td><td>nccl228-ce</td><td>NCCL 2.28 CE AllGather</td><td>NCCL 2.28</td><td>−30~−100ms</td><td class="metric">7.86~7.93s</td><td>需核验 DDP</td></tr>
+<tr><td><span class="tag tag-low">P6</span></td><td>mcore-graph</td><td>backport MCore 0.18 Graph</td><td>开发 4h+</td><td>−50~−200ms</td><td class="metric">7.76~7.91s</td><td>需开发</td></tr>
+</table>
+<div class="callout callout-info">
+<p><b>达标路径</b>：① 路径 A（零代码·~3h）P1+P2+P3 → <b>535k~558k 未达标</b>；② 路径 B（需代码·~6h）P1+P2+P3+P4(mixed-fp8) → <b>564k~610k 乐观达标 ✓</b>；③ 路径 C（全叠加）→ <b>571k~638k 达标 ✓</b>。<b>Mixed FP8 (P4) 是达标关键</b>——需 TE v2.16 + ~50-100 行 recipe.py 修改。建议下轮停训做 P1+P2 基线 A/B（零代码、≤1h），同时准备 P3+P4。</p>
+<p><b>训练状态</b>：健康运行中（iter ~406500/700000, step~7.96s, loss~1.96, 0NaN/0skip, torch 2.9+TE 2.15）。ckpt iter_0406000 已落盘。WAITING=0。</p>
+</div>
 </body>
 </html>
