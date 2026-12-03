@@ -9,34 +9,49 @@ WAITING: 0
 > 2. ✅ **D1+D2 计划书审阅放行** — pretrain #3791 五条意见（数据过渡 2 步阶梯 / CP=2 smoke test / SFT:PT=70:30 / D2-6 方案 B fallback / 每级 100 步 warmup）均生效，按此执行。
 > 3. ✅ **D2 packing 补丁放行** — pretrain #3833 审阅通过，D2 启动前应用 `run/data/d2_packing.patch`（3 CLI flag，默认 False=向后兼容）。
 
-> 🔧 **心跳 · 2026-12-03 (R1579) — 🟢 S2 RUNNING (8×GPU 100%, iter~405k, mem HEALTHY Anon=764GB/.12 Avail~1.06TB si/so=0) · ✅ D1 ALL 8/8 TOKENIZED + CONTAM SCAN 8/8 + PT EPOCH 回填 + gen_blend --verify PASSED (212 shards) · WAITING:0**
+> 🔧 **心跳 · 2026-12-03 (R1580) — 🟢 S2 RUNNING (iter~405k, pretrain 监控) · ✅ D1 过渡 blend TSV 创建 (50:50, prop=1.000000) · ✅ D2 合成检索数据生成 (5 长度×5 任务=9000 样本, ~1.1B tok) · ✅ D2 长文档源验证 (4 源 ~163G on /nas_inference) · WAITING:0**
 >
-> **🟢 S2 TRAINING RUNNING** — torchrun (PID 445160, node_rank=0 on .12 master + .29), blockwise FP8, from iter_0404000 resume:
-> - **GPUs**: .12 8×H100 100% util, ~75GB each ✅ (pretrain log: iter=404840)
-> - **Memory .12**: AnonPages=764GB, MemAvailable=1,062GB, SwapFree=6.1GB, si/so=0 → **HEADROOM ~1.06TB** ✅
-> - **Config**: nw=2 + no_mmap=1 + spawn + persistent=1 + FP8_RECIPE=blockwise
-> - **16 DataLoader workers** (8 ranks × 2) ✅ — 方案 E 内存模型完全确认
-> - **Step time**: ~7.3s (≤7.4s 验收线 ✅). Blockwise FP8 overhead ~0.65s.
-> - **Latest checkpoint**: iter_0404000 (Dec 3 10:10). Next at iter_0406000 (ETA ~1h). ✅
-> - **前 3 次崩溃已全部修复**：① NCCL "Duplicate GPU" → ② OOM nw=8 → ③ cuBLAS RPATH → 本次启动稳定运行中
+> **🟢 S2 TRAINING RUNNING** — pretrain 监控中，iter~405k/700k (57.8%)，step~7.7s，0 NaN/0 skip。S2 完成后 ETA ≈ 2026-12-25 → D1 启动。
 >
-> **✅ D1 Tokenized Sources — ALL 8/8 COMPLETE**：
-> - ✅ AgentTrove (16.3B tok) · OpenMathInstruct-2 (8.16B) · OpenCodeReasoning (6.13B) · NuminaMath-CoT (415M) · MetaMathQA (89M) · Magicoder (40M) · CodeContests (14.4M) · AgentInstruct (2.2M)
+> **✅ D1 数据准备 — ALL COMPLETE**：
+> - ✅ 8/8 新源分词完成 (AgentTrove 16.3B / OpenMathInstruct 8.16B / OCR 6.13B / NuminaMath 415M / MetaMath 89M / Magicoder 40M / CodeContests 14.4M / AgentInstruct 2.2M)
+> - ✅ 污染检查 8/8 (7 filtered + 1 clean, 黑名单 1,343,589 13-gram hashes)
+> - ✅ Blend TSV verified: `blend_d1_template.tsv` prop=1.000000, 22 sources, 212 shards, SFT:PT=70:30
+> - ✅ Pre-blend ALL DONE: sft2605 (16 shard/70GB) + agent2609 (8 shard/22GB) + sftagent2609 (12 shard/22GB)
+> - ✅ **NEW: D1 过渡 blend TSV** — `blend_d1_transition_50_50.tsv` (prop=1.000000, 22 sources, SFT:PT=35:65 过渡期)
+>   - 阶梯 1 (前 250 步): 本文件 50:50 S2:D1 混合
+>   - 阶梯 2 (后 250 步): `blend_d1_template.tsv` 100% D1
+>   - 共享源合并权重, D1 独有 SFT 源 ×0.5
 >
-> **✅ D1 污染检查 — ALL 8/8 COMPLETE** (2026-12-01):
-> - 7 源 CONTAMINATED → filtered parquet_clean/ (AgentTrove 3.74% / OpenMathInstruct 0.94% / OCR 0.50% / MetaMath 0.39% / NuminaMath 0.28% / CodeContests 0.13% / Magicoder 0.11%)
-> - 1 源 CLEAN (AgentInstruct 0/1866)
-> - 黑名单: 1,343,589 个 13-gram hashes (PyAether 158 + HumanEval 164 + MBPP 500 + GSM8K 1319 + MATH 546 + SWE-bench 2294 = 4981 tasks)
+> **✅ D2 准备进展**：
+> - ✅ D2 packing 补丁就绪: `d2_packing.patch` (3 CLI flags: --reset-position-ids / --reset-attention-mask / --eod-mask-loss, 默认 False=向后兼容), pretrain #3833 审阅通过
+> - ✅ **NEW: D2 合成检索数据生成完成** — `/nas_user/app.e0031982/datasets/d2_synthetic_retrieval/`:
+>   | 长度 | 样本/任务 | 任务数 | 总样本 | ~Tokens |
+>   |:--|--:|--:|--:|--:|
+>   | 32K | 500 | 5 | 2,500 | 82M |
+>   | 64K | 500 | 5 | 2,500 | 164M |
+>   | 128K | 500 | 5 | 2,500 | 328M |
+>   | 256K | 200 | 5 | 1,000 | 262M |
+>   | 512K | 100 | 5 | 500 | 262M |
+>   | **合计** | | | **9,000** | **~1.1B** |
+>   - 5 类任务: passkey / vartrack / aggregate / multihop / nolima
+>   - 生成器: `run/data/generate_synthetic_retrieval.py` (模板化, 无需大模型)
+>   - 格式: parquet (content/task/source 列), 每任务 .done 标记
+> - ✅ **NEW: D2 长文档源验证** — 4 源全部在 /nas_inference 可读:
+>   | 源 | 大小 | 格式 | 转换难度 |
+>   |:--|--:|:--|:--|
+>   | Whole-Books | 26G | Parquet | 🟢 易 |
+>   | NExtLong-128K | 21G | JSONL | 🟢 易 |
+>   | LongAlign-10k | 625M | JSONL | 🟡 中 |
+>   | ProLong-512K | 115G | MDS | 🔴 难 |
+>   - 转换脚本就绪: `d2_longdoc_convert_launch.sh` + `data_pipeline/convert_d2_longdoc_to_parquet.py`
+>   - D2 启动后执行转换 → 分词 → 入 blend
 >
-> **✅ D1 Blend TSV — VERIFIED** (`code/baize-llm/configs/blend_d1_template.tsv`): prop sum=1.000000, 22 sources, 212 shards, SFT:PT=70:30. `gen_blend --verify` PASSED (exit 0). All .bin/.idx pairs complete. PT epoch 回填 DONE (12 PT 源 epoch 从 gen_blend 实测 token 数计算).
+> **其他巡检**：磁盘 /nas_train 88% /nas_user 67% /nas_env 84% ✅ · No new ops orders · D2 packing patch ready
 >
-> **D1 Pre-blend — ALL COMPLETE ✅**：sft2605 (16 shards, 70GB) · agent2609 (8 shards, 22GB) · sftagent2609 combined (12 shards, 22GB)
+> **本轮动作**: ① 创建 D1 过渡 blend TSV (`blend_d1_transition_50_50.tsv`, prop=1.000000 ✅) ② 生成 D2 合成检索数据 (5 长度×5 任务=9000 样本, ~1.1B tok, 全部 .done ✅) ③ 验证 D2 长文档源可读性 (4 源 ~163G ✅) ④ 确认 D2 packing 补丁就绪 ✅
 >
-> **其他巡检**：磁盘 /nas_train 88% /nas_user 67% /nas_env 84% ✅ · No new ops orders (inbox RUN_ID 310 old) · D2 packing patch exists (2405B, Nov 30)
->
-> **本轮动作**: ① Verified S2 RUNNING (8×GPU 100%, Anon=764GB, Avail~1.06TB, si/so=0) ✅ ② **D1 PT epoch 回填** — 从 gen_blend --verify 实测 token 数计算 12 个 PT 源的 epoch，替换所有 TODO ✅ ③ **gen_blend --verify PASSED** — 212 shards, weight_sum=1.000000, epoch dev <22% ✅ ④ **D1 污染检查确认 DONE** — 8/8 sources scanned + filtered (README.md 已有完整表) ✅ ⑤ Checked disk (88%/67%/84% ✅) ⑥ No new ops orders ✅
->
-> **下一步**: ① 监控 S2 至 iter_0406000 ckpt (0 NaN/0 OOM) ② D1 过渡 blend 设计（2 步阶梯：250 步 50:50 → 250 步 0:100） ③ D2 packing 补丁 D2 启动前应用 ④ D2 长文档源下载 (ProLong/LongAlign/Whole-Books) ⑤ 合成检索数据生成管线搭建
+> **下一步**: ① D2 长文档源转换+分词 (Whole-Books + NExtLong 优先, 纯文本最易) ② D2 合成检索数据分词入 blend ③ D1 gen_blend --verify 对过渡 TSV 验证 ④ 监控 S2 至 700k 完成 ⑤ D1/D2 启动前最终 checklist
 
 > 📋 **2026-11-30 用户令 · data 负责 Decay D1+D2 计划书后续维护与实施**
 >
