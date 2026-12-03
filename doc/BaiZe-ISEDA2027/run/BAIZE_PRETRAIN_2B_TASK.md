@@ -5,7 +5,7 @@
 > **用户原话**：「继续 web search 调研，目标 = 通过修改训练配置、升级 PyTorch+TE 等举措提升训练速度，使在 FP8+blockwise 前提下，把吞吐提升到 >=600k tok/s。若需要可以停下训练做吞吐实验。」
 >
 > **细则：`run/PRETRAIN_THROUGHPUT_600K_SPEC.md`**。要点：
-> 1. **口径钉死**：`GBS=256 × seq=16384 = 4,194,304 tok/step`，`tok/s = 4,194,304 ÷ step_time` ⇒ **600k ⇔ step ≤ 6.99 s**。现状 **7.73–7.81 s = 537–543k**，缺口 **−9.6%~−10.5%**（非翻倍：**白天 bf16 step >8 s** → 装 CUDA-12.9 + 开 blockwise 后 **7.73 s**，再压 ~10% 即达标）。
+> 1. **口径钉死**：`GBS=256 × seq=16384 = 4,194,304 tok/step`，`tok/s = 4,194,304 ÷ step_time` ⇒ **600k ⇔ step ≤ 6.99 s**。现状 **7.73–7.81 s = 537–543k**，缺口 **−9.6%~−10.5%**（非翻倍：S1 tensorwise 曾 **613k/6.84 s**，blockwise 现 7.73 s ⇒ 600k = 追回该代价 ~2/3）。
 > 2. **测量规范**：跳前 20 步、采 ≥50 步、报 `avg50` + 六件套（step/tok·s⁻¹/TFLOP·card/显存/NaN·skip/版本）；🚫 不许降 GBS/seq、回 bf16/tensorwise 凑数（**精度必须仍是 FP8 blockwise**）。
 > 3. **调研要求（web search）**：≥8 个候选进表，≥3 个带**可核验官方来源**（release note / GitHub PR·issue / 论文 URL + 版本号）。六个方向：A 版本栈（PyTorch 2.9/2.10 · TE 2.13/2.14 · CUDA 13 · NCCL）· B FP8 recipe（blockwise/tensorwise/**mixed** · DeepGEMM）· C 框架侧（CUDA Graph（历史 OFF）· torch.compile · 重算粒度 · fused CE）· D 并行通信（DP16×CP1 是否最优 · overlap）· E 数据管线（nw=2/no_mmap 复证非瓶颈）· F 环境（CPU 争抢 · SM 频率）。🚫 **禁止编造版本号/URL/数字**，不确定标「二手·未核」。
 > 4. **停训随便停（21:1x 令：不需请示、直接停）**，守四条：①停前备份 `common.env`/`train.sh`/`recipe.py` + 确认 ckpt 落盘 ②**单变量 A/B**（对照组同批次重测，每臂 ≥2 次重复，差异 <1% 视为噪声；单臂 ≤25 min）③**单轮停训 ≤6 h** ④**结束必须恢复 production 并验收五件**。只有 `step ≤6.99 s 且 0 NaN/0 skip 且 loss 不劣化` 才准改进正式配置。
