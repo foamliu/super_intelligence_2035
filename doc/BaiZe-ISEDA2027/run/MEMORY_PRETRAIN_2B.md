@@ -101,23 +101,21 @@ WAITING: 0
 > - loss 稳定 ~1.45-1.50
 > - MemAvailable 始终 > 800G，si/so = 0
 
-## 进度快照（#4100 · 2026-12-04 05:10）· WAITING=0
+## 进度快照（#4105 · 2026-12-04 05:25）· WAITING=0
 
-**本轮成果**（600k 专项 P5 · 第十二轮调研）：
-1. **NCCL 调优新候选（零代码）**：发现 `NCCL_BUFFSIZE`（默认 4MB→建议 32MB）、`NCCL_ALGO=Tree`、`NCCL_NET_GDR_LEVEL=2` 三个未设的 NCCL 环境变量，来源 tsight.io/bbccb.com 定量分析，预期合计 −35~−180ms，零代码零编译
-2. **CPU 争抢定量**：harness SWE-bench 在 .29 运行导致 loadavg=24.64，step 从 7.73s→7.97s（+3.1% 退化）。**A/B 实验须在无 harness 时进行**
-3. **TE v2.16 官方最终核验**（docs.nvidia.com fetch）：#2620 role-based custom quantization = Mixed FP8（达标关键技术依赖）；#2056 reduce-scatter GEMM 加速；#2959 BREAKING 旧 FP8 attn 路径移除→cuDNN；GitHub v2.16 发布 2026-06-09
-4. **功耗墙深度分析**：8 卡 SM 均值 1770 MHz（89.4% of 1980 max），功耗 693W/700W limit。**功耗墙占 blockwise 代价 ~60-70%**（blockwise per-block scaling 消耗更多寄存器→功耗更高→降频）。Mixed FP8 通过减少 blockwise GEMM→降功耗→SM 回升→正反馈
-5. **PyTorch 2.9 核验**（pytorch.org）：对称内存 + CUDA 13 wheel（实验性）+ torch.compile 改进
-6. **软件栈确认**：torch 2.9.0+cu128 · TE 2.15.0 · MCore 0.16.1 · CUDA 12.9（torch 报 cu128）
-7. **候选总表**：12 项 · 17 个官方来源（远超 ≥3 要求）
-8. **报告更新**：`report_pretrain_throughput_600k_zh.html` 第十二轮（§12 新增 76 行）
+**本轮成果**（600k 专项 P6 · 第十三轮调研 · 🔴 NVLS 根因发现）：
+1. **🔴🔴 重大发现：.12 的 nvidia-fabricmanager 已死亡 8 个月**：SSH 到 .12 确认 `Active: failed (Result: signal) since Fri 2026-03-27`（PID 178723 被 SIGKILL 后未重启）。导致 NCCL NVLS (NVSwitch SHARP) 在 .12 的 8 张 H100 上完全失效（240 行 "Failed to bind NVLS... Proceeding without NVLS support"）。.29 的 FM 正常、NVLS 正常。**修复 = `sudo systemctl restart nvidia-fabricmanager`（需运维/root）**，零代码零编译，预期 −30~−150ms/step
+2. **TE CUDA Graph 支持 Mamba 模块**（docs.nvidia.com megatron-bridge 0.6.2 官方）：`cuda_graph_impl="transformer_engine"` + `cuda_graph_modules=mamba` 可仅捕获 24/56 层 Mamba2 SSM（静态形状→理想 graph 目标）。预期 −30~−200ms。需确认 MCore 0.16.1 是否支持此参数
+3. **精确实测**：step avg50=7.86s(533k) · 去异常值后 min=7.67/max=7.97 · TFLOP~920/card · SM 1545-1890MHz · 功耗 690-701W/700W · 0NaN/0skip · loadavg=25.10(harness 争抢)
+4. **候选总表**：13 项 · 19 个官方来源 · NVLS 恢复为 #1 优先（最大单步增益 + 零代码）
+5. **达标路径估算**：零代码（NVLS+NCCL+BIAS_ACT+DPA）乐观追回 ~0.38s→7.48s(561k)，仍差 ~0.5s；需叠加 CUDA Graph(Mamba) 或 Mixed FP8 才达 600k
+6. **报告更新**：`report_pretrain_throughput_600k_zh.html` 第十三轮（§13 新增 ~85 行 · 总 13 轮 · 13 候选 · 19 官方来源）
 
-**训练状态**：iter ~406770/700000 · step~7.97s(526k) · loss~1.94 · 0NaN/0skip · SM 1665-1875 MHz(89.4%) · 功耗 685-701W/700W · loadavg=24.64（harness 争抢） · ckpt iter_0406000 已落盘
+**训练状态**：iter ~407000/700000 · step avg50=7.86s(533k) · loss~1.94 · 0NaN/0skip · NVLS(.29)=OK / NVLS(.12)=FAILED(FM dead 8 months) · loadavg=25.10 · ckpt iter_0406000 已落盘
 
-**下轮计划**：① 确认 harness 可否暂停 → ② 停训→备份→Arm-0 基线重测 → ③ Arm-1 NCCL env 调优（零代码 5min）→ ④ Arm-2 BAIZE_BIAS_ACT=1 → ⑤ Arm-3 BAIZE_FP8_DPA=1 → ⑥ 若仍 ≥7.0s 准备 TE v2.16 编译 + Mixed FP8 代码 → ⑦ 恢复 production 验收五件
+**下轮计划**：① **请运维在 .12 执行 `sudo systemctl restart nvidia-fabricmanager`** → ② 停训→重启→验证 NVLS 错误消失→测 avg50 → ③ 叠加 NCCL env 调优 → ④ 叠加 BIAS_ACT+DPA → ⑤ 若仍 ≥7.0s 准备 CUDA Graph(Mamba) + Mixed FP8 → ⑥ 恢复 production 验收五件
 
-**报告**：`reports/report_pretrain_throughput_600k_zh.html`（~90KB · 12 轮 · 12 候选 · 17 官方来源）
+**报告**：`reports/report_pretrain_throughput_600k_zh.html`（~100KB · 13 轮 · 13 候选 · 19 官方来源）
 **备份**：`/nas_train/app.e0031982/perf_exp_backup_20261204_0001/`（上轮备份仍有效）
 
 ---
