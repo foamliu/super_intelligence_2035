@@ -9,9 +9,9 @@ WAITING: 0
 > 2. ✅ **D1+D2 计划书审阅放行** — pretrain #3791 五条意见（数据过渡 2 步阶梯 / CP=2 smoke test / SFT:PT=70:30 / D2-6 方案 B fallback / 每级 100 步 warmup）均生效，按此执行。
 > 3. ✅ **D2 packing 补丁放行** — pretrain #3833 审阅通过，D2 启动前应用 `run/data/d2_packing.patch`（3 CLI flag，默认 False=向后兼容）。
 
-> 🔧 **心跳 · 2026-12-03 (R1580) — 🟢 S2 RUNNING (iter~405k, pretrain 监控) · ✅ D1 过渡 blend TSV 创建 (50:50, prop=1.000000) · ✅ D2 合成检索数据生成 (5 长度×5 任务=9000 样本, ~1.1B tok) · ✅ D2 长文档源验证 (4 源 ~163G on /nas_inference) · WAITING:0**
+> 🔧 **心跳 · 2026-12-03 (R1585) — 🟢 S2 RUNNING (iter~405k, step~7.0s harness gone) · ✅ D1 过渡 blend TSV verified (212 shards, prop=1.000000) · 🔄 D2 长文档分词启动 (longalign 9888 docs → ~96MB .bin, in progress) · ✅ D2 分词脚本创建 (d2_longdoc_tokenize_launch.sh) · WAITING:0**
 >
-> **🟢 S2 TRAINING RUNNING** — pretrain 监控中，iter~405k/700k (57.8%)，step~7.7s，0 NaN/0 skip。S2 完成后 ETA ≈ 2026-12-25 → D1 启动。
+> **🟢 S2 TRAINING RUNNING** — pretrain 监控中，iter~405k/700k (57.8%)，step~7.0s（harness 已停止，I/O 竞争消除），0 NaN/0 skip。S2 完成后 ETA ≈ 2026-12-25 → D1 启动。
 >
 > **✅ D1 数据准备 — ALL COMPLETE**：
 > - ✅ 8/8 新源分词完成 (AgentTrove 16.3B / OpenMathInstruct 8.16B / OCR 6.13B / NuminaMath 415M / MetaMath 89M / Magicoder 40M / CodeContests 14.4M / AgentInstruct 2.2M)
@@ -255,14 +255,14 @@ WAITING: 0
 
 ```
 PHASE:        D1+D2 数据准备实施
-已完成:       S2 blend切换✅ / S2 OOM方案E✅(53,708+步0 OOM, v8最终验证) / 计划书自审✅ / 黑名单基础+扩展重建✅ / D1源下载8/8✅ / 通用转换器✅ / 8源转换✅ / D1污染检查8/8✅ / D1 token估算✅ / SFT分词脚本定位✅ / DECAY_D1D2_PLAN.md更新✅ / D1分词脚本✅ / D2长文档源下载10/10(268GB)✅ / D2合成检索脚本✅ / D2长文档格式调研✅ / D2长文档转换器✅ / D2 packing补丁就绪✅ / D2全5源转换器就绪✅ / D1全8源parquet验证✅ / pretrain D1+D2 review回复✅ / D2合成检索数据生成✅ / D2长文档转换ALL 5源DONE✅ / D1 blend TSV模板创建✅ / LR schedule修正已采纳✅ / D2全5源manifests验证✅ / D2 multihop+nolima生成器实现+数据生成✅ / 三项放行令生效✅(LR/D1D2计划/D2 packing) / D1分词7/8 DONE✅ / 400k eval DONE✅(harness_avg=60.50%)
-当前动作:     S2 RUNNING (iter≈404630, 630 steps since resume, 8×GPU 97-100%, mem Anon=778GB/.29+766GB/.12 Avail~1.06TB si/so=0, loss=1.968, 0 NaN) · ⚠️ step=7.75s avg (above 7.4s, harness I/O contention 3× run_verified_full.py) · OCR re-tok ~90% on .12 (.bin=22GB, ETA ~30min) · D1 pre-blend ALL DONE · D1 blend TSV draft ready · WAITING: 0
-下一步:       ①OCR re-tok完成后→gen_blend --verify D1 TSV ②监控S2 step time (harness完成后应≤7.4s) ③监控S2至iter_0406000 ckpt ④D2 packing补丁D2启动前应用 ⑤污染检查 ⑥D1过渡blend设计
-阻塞:         无 (S2 running healthy, OCR re-tok in progress, harness causing mild step time overhead)
+已完成:       S2 blend切换✅ / S2 OOM方案E✅(53,708+步0 OOM, v8最终验证) / 计划书自审✅ / 黑名单基础+扩展重建✅ / D1源下载8/8✅ / 通用转换器✅ / 8源转换✅ / D1污染检查8/8✅ / D1 token估算✅ / SFT分词脚本定位✅ / DECAY_D1D2_PLAN.md更新✅ / D1分词脚本✅ / D2长文档源下载10/10(268GB)✅ / D2合成检索脚本✅ / D2长文档格式调研✅ / D2长文档转换器✅ / D2 packing补丁就绪✅ / D2全5源转换器就绪✅ / D1全8源parquet验证✅ / pretrain D1+D2 review回复✅ / D2合成检索数据生成✅ / D2长文档转换ALL 5源DONE✅ / D1 blend TSV模板创建✅ / LR schedule修正已采纳✅ / D2全5源manifests验证✅ / D2 multihop+nolima生成器实现+数据生成✅ / 三项放行令生效✅(LR/D1D2计划/D2 packing) / D1分词8/8 DONE✅ / 400k eval DONE✅(harness_avg=60.50%) / D1过渡blend TSV创建+gen_blend--verify PASS✅(212 shards, prop=1.0) / D2长文档分词脚本创建✅
+当前动作:     S2 RUNNING (iter≈405300, ~1300 steps since resume, 8×GPU 97-100%, mem Anon=777GB/.29+764GB/.12 Avail~1.06TB si/so=0, 0 NaN) · step~7.0s ✅(harness gone, no I/O contention) · D2 longalign分词进行中(PID 3067158, .bin~96MB growing) · D1 transition TSV verified ✅ · WAITING: 0
+下一步:       ①D2 longalign分词完成→启动nextlong分词 ②D2 5源全部分词完成→创建D2 blend TSV ③D2合成检索数据分词 ④监控S2至iter_0406000 ckpt ⑤D2 packing补丁D2启动前应用 ⑥D1/D2启动前最终checklist
+阻塞:         无 (S2 running healthy, D2 longalign tokenization in background)
 ERROR_COUNT:  0
 ```
 
-> 📦 R1575 心跳已归档 → `daily-memories-data/2026-12-03.md`
+> 📦 R1580 心跳已归档 → `daily-memories-data/2026-12-03.md`
 > 📦 R1572 心跳已归档 → `daily-memories-data/2026-12-03.md`
 > 📦 R1567 心跳已归档 → `daily-memories-data/2026-12-03.md`
 > 📦 R1541 心跳已归档 → `daily-memories-data/2026-12-03.md`
