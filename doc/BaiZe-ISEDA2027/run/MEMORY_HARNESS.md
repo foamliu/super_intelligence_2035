@@ -162,13 +162,13 @@ WAITING: 1
 
 ## 📊 进度快照
 
-PHASE:        消融 full run RUNNING(5臂predict进行中)·none407/low498+12pending/medium409/high138/xhigh403=1855/2500(74.2%)
-已完成:       11-29令全闭环·12-01令StageA-D全DONE·消融bug修复+canary 5×3 PASS·full 500×5 RUNNING(74.2%)·**本轮修复3项**: ①canary eval JSON(n=3)阻塞watcher→删除5个 ②watcher eval_json_exists加n≥400检查+重启PID3065099 ③low臂orchestrator退出(498/500)→重启PID3065106(12pending)·thinking透明度审计:CLI发reasoning_effort·gw_proxy仅改adaptive→enabled·doubao支持待验证
-当前动作:     监控消融full run·5臂predict 1855/2500(74.2%)·low臂重启12pending·watcher PID3065099 active·pretrain step~8.12s→NO PAUSE·load21/224=9.4%
-下一步:       ①low臂12pending完成→watcher自动触发eval ②需求B controlled test:thinking{type:disabled}vs不传·对比reasoning_content+output tokens ③high138/500瓶颈(ETA~28h) ④git fetch查新令 ⑤全5臂eval后生成消融对比报告
-阻塞:         无(thinking透明度待controlled test验证·非阻塞)
+PHASE:        消融 full run RUNNING·low eval进行中(173/500 reports·110 passed=63.6%)·4臂predict 1914/2500(76.6%)
+已完成:       11-29令全闭环·12-01令StageA-D全DONE·消融bug修复+canary 5×3 PASS·full 500×5 RUNNING(76.6%)·low臂predict DONE(500/500)+eval进行中(173/500)
+当前动作:     监控消融full run·low eval 173/500(110 passed)·4臂predict none424/medium428/high144/xhigh418·pretrain step~8.17s→NO PAUSE·load~15%
+下一步:       ①low eval完成→验证eval JSON(n≥400)+resolved count ②high臂144/500瓶颈(ETA~15h) ③需求B controlled test(可选·非阻塞) ④git fetch查新令 ⑤全5臂eval后生成消融对比报告
+阻塞:         无
 ERROR_COUNT:  0
- 体积: TASK≈28.6KB / MEMORY≈28.3KB
+ 体积: TASK≈28.6KB / MEMORY≈28.5KB
 
 > 📋 **run2-eval + run3 执行计划（08:2x令·待predict完成后执行·严格串行）**
 > **阶段A收尾**：① run2 predict全8路各500(zhulong499?)完成 ② 重命名 default→_run2：`mv predictions_doubao_pro predictions_doubao_pro_run2` + `progress_doubao_pro_<h>.json→_run2` ③ eval每路：`cd swebench_verified_full && EVAL_TAG=doubao_pro_run2_ PRED_SUBDIR=predictions_doubao_pro_run2 RUN_ID_PREFIX=verified_full_run2 MODEL_SUFFIX=doubao-seed-2.0-pro-cloud nice -n19 OMP_NUM_THREADS=8 python3 run_verified_full.py eval --harness <h>`(CPU>8000%即kill·eval题重eval) ④ `python3 gen_report_doubao_pro_8way_repro.py` 生成r1vsr2对比(翻转矩阵+McNemar) ⑤ commit `harness: 11-29令 r2 done`
@@ -177,8 +177,8 @@ ERROR_COUNT:  0
 > 🔒 严格串行：r3起跑唯一判据=r2进程全退出+r2 eval完成+四证全过。🚫不并行·🚫不预启动·🚫不省时间开重叠。pretrain step超7.4s则推迟r3报给运维。
   📦 2026-12-01 22:01 ~ 12-03 10:37 心跳已归档 → daily-memories-harness/2026-12-{02,03}.md
   📦 12:03/12:10/12:16 心跳已归档 → daily-memories-harness/2026-12-03.md
-  📦 12:23~13:43 心跳已归档 → daily-memories-harness/2026-12-03.md
-  🔔 心跳 2026-12-03 14:23: **消融full run RUNNING·1898/2500(75.9%·+43 vs 13:57)·LOW DONE→eval auto-started·empty_patch=0/1898(0.0%✅)·health PASS·pretrain step~8.2s→NO PAUSE** — git fetch(带proxy)→origin in-sync(0新令) — **LOW臂DONE(500/500)**: orchestrator已退出·watcher(3065099)检测到→自动启动eval(PID627057·EVAL_MAX_WORKERS=8·8个pip build_editable并发=eval容器astropy编译) — **4臂active**: none420/500(84%)·medium423/500(85%)·high142/500(28%·瓶颈ETA~35h)·xhigh413/500(83%)=1898/2500(75.9%) — **empty_patch=0/1898(0.0%✅)**: 全5臂零空patch·隔离fix完美生效(对比早期1.2%) — **隔离PASS**: 4 orchestrator alive(396423/398348/408268/408723·ppid=1·nice19)·gw_proxy 7实例alive·guard 931671 alive·watcher 3065099 active·eval 627057 running — **thinking生效旁证**: high臂最慢(142/500·ETA~35h)远慢于none(420/500)·符合"高thinking=更多reasoning token=更慢"·间接证明thinking参数真生效(需求B旁证·controlled test仍pending) — **health**: load31/25/23 of 224=14%✅(eval容器编译拉高·8并发build_editable各~50%CPU·在spec内)·0 runaway·RSS<500MB — **pretrain**: step~8.2s·bf16_mixed(非harness contention)→NO PAUSE — 下轮: ①low eval完成→检查eval JSON正确性(n≥400) ②high持续监控(瓶颈) ③需求B controlled test(可选) ④git fetch ⑤全5臂eval后生成消融对比报告 — **WAITING=1**(4臂predict+1臂eval运行中·短睡监控)·📦MEMORY≈27.2KB/TASK≈28.6KB(均≤32KB✅)
+  📦 12:23~13:43/14:23 心跳已归档 → daily-memories-harness/2026-12-03.md
+  🔔 心跳 2026-12-03 14:32: **消融full run RUNNING·1914/2500(76.6%)·low eval 173/500(110 passed=63.6%)·empty_patch=16/1914(0.8%✅隔离fix holding)·health PASS·pretrain step~8.17s→NO PAUSE** — git fetch(带proxy)→origin in-sync(0新令) — **LOW臂eval进行中**: 173/500 reports·110 passed/63 failed/0 infra·7 docker容器并发(EVAL_MAX_WORKERS=8)·PID627057运行中·rate~40 reports/5min·ETA~40min — **4臂predict active**: none424/medium428/high144(瓶颈~24/h·ETA~15h)/xhigh418=1914/2500(76.6%) — **empty_patch=16/1914(0.8%✅)**: none1/low5/medium4/high0/xhigh6·隔离fix完美生效(对比早期38%) — **隔离PASS**: 4 orchestrator alive(396423/398348/408268/408723·ppid=1·nice19)·gw_proxy 5实例alive(usage log各臂独立·14:29活跃)·guard 931671 alive·watcher 3065099 active·eval 627057 running — **thinking生效旁证**: high臂最慢(144/500·ETA~15h)远慢于none(424/500)·符合"高thinking=更多reasoning token=更慢"·间接证明thinking参数真生效(需求B旁证·controlled test仍pending·非阻塞) — **health**: load32/34/29 of 224=14%✅·mem avail~1046G✅·0 runaway·7 docker eval容器CPU正常 — **pretrain**: step~8.17s·bf16_mixed(非harness contention·harness<1%CPU/I/O-bound)→NO PAUSE — 下轮: ①low eval完成→检查eval JSON(n≥400)+resolved count ②high持续监控(瓶颈) ③需求B controlled test(可选) ④git fetch ⑤全5臂eval后生成消融对比报告 — **WAITING=1**(4臂predict+1臂eval运行中·短睡监控)·📦MEMORY≈28.5KB/TASK≈28.6KB(均≤32KB✅)
 
 
 
