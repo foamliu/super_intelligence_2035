@@ -9,24 +9,26 @@ WAITING: 0
 > 2. ✅ **D1+D2 计划书审阅放行** — pretrain #3791 五条意见（数据过渡 2 步阶梯 / CP=2 smoke test / SFT:PT=70:30 / D2-6 方案 B fallback / 每级 100 步 warmup）均生效，按此执行。
 > 3. ✅ **D2 packing 补丁放行** — pretrain #3833 审阅通过，D2 启动前应用 `run/data/d2_packing.patch`（3 CLI flag，默认 False=向后兼容）。
 
-> 🔧 **心跳 · 2026-12-03 (R1564) — ✅ D1 7/8 .done · OpenCodeReasoning ▶️ RE-TOKENIZING (PID 1026434, etime=3851s/~64min, .bin=7.67GB growing → expected ~24.5GB, ETA ~2.35h ~19:10) · 3 watchers alive · 🔴 S2 TRAINING DOWN (pretrain installing torch+TE for blockwise FP8, no cicc yet) · .12 AnonPages=20.9G MemAvail=1.83TB Cached=758G si/so=0 · .29 AnonPages=24.5G MemAvail=1.86TB SwapFree=780KB(crash residue si/so=0) · /nas_train 88% / /nas_user 67% / /nas_env 84% · contamination infra COMPLETE · no ops orders · WAITING:0**
+> 🔧 **心跳 · 2026-12-03 (R1565) — 🟡 S2 RESTARTED by pretrain (blockwise FP8, nw=8+spawn+persistent+mmap, NOT 方案E) · AnonPages HIGH (.12=1,293G/.29=1,271G, MemAvail .12=550G/.29=605G, si/so=0) · D1 7/8 .done · OCR re-tok .bin=8.2G growing · 3 watchers alive · /nas_train 88% / /nas_user 67% / /nas_env 84% · no ops orders · WAITING:0**
 >
-> **本轮巡检结果（local .12 live probes ~16:48 CST + .29 SSH probe）**：
-> 1. **🔴 S2 TRAINING DOWN** — pretrain MEMORY: user ordered blockwise FP8. Pretrain installing torch+TE (no cicc/cc1plus yet on .29). All 8 GPUs idle on .29 (0% util, 0 MiB used). iter=404,870, latest ckpt=iter_0404000. **Not data's responsibility** — data only monitors.
->    - .12: AnonPages=20.9G · MemAvailable=1,827G · Cached=758G · SwapFree=6.8GB · si/so=0 ✅
->    - .29: AnonPages=24.5G · MemAvailable=1,857G · SwapFree=780KB (crash residue, si/so=0) ✅
-> 2. **D1 分词**: ✅ **7/8 .done** (AgentInstruct / CodeContests / Magicoder / MetaMathQA / NuminaMath-CoT / OpenMathInstruct-2 / AgentTrove ✅) + OpenCodeReasoning **▶️ RE-TOKENIZING** (PID 1026434, state=R, etime=3851s/~64min, .bin=7.67GB growing, expected ~24.5GB [6.13B tok × 4B], ETA ~2.35h ~19:10). +1.22GB since R1563. ocr_retok_after_at watcher has Phase 4 verification (.bin > 20GB check). No .idx/.done yet.
->    - D1 .done tally: AgentInstruct(19M) / CodeContests(66M) / Magicoder(165M) / MetaMathQA(357M) / NuminaMath-CoT(1.6G) / OpenMathInstruct-2(31G) / AgentTrove(61G, 16.35B tok) — all verified .done present.
-> 3. **Contamination infra** ✅ COMPLETE — blacklist built from 6 eval sources (4981 tasks, 13-gram, 1,343,589 unique hashes, 311 entry points). All 8 D1 sources scanned. Filter scripts ready.
-> 4. **Watchers** ✅ 3 active: s2_mem_monitor(2529386,~4.9d) / d1_preblend_staging(1306816,~4.0h, AT.done detected ✅, waiting for S2 step<10000ms — currently 99999ms because S2 DOWN, expected behavior) / ocr_retok_after_at(2937703,~10.5h, OCR re-tok running, has Phase 4 size verification).
-> 5. **磁盘**: /nas_train 88% (26TB free) / /nas_user 67% (38TB free) / /nas_env 84% (1.7TB free) ✅
-> 6. **No new ops orders** — inbox RUN_ID 310 (old, already executed).
-> 7. **CPU**: .12 load=11.68/13.16/13.44. .29 GPUs all idle. OCR using moderate CPU (RSS=1.45GB).
-> 8. **S2 OOM**: ✅ SOLVED — 方案 E (nw=2 + no_mmap) ran 38,350+ steps, 0 OOM, step ≤7.4s. See S2_OOM_MEMORY_PLAN.md v8.
+> **本轮巡检结果（local .12 live probes ~16:58 CST + .29 SSH probe）**：
+> 1. **🟡 S2 TRAINING RESTARTED** by pretrain (commit 148628b90f). Config: `--fp8-recipe blockwise` + env `BAIZE_NUM_WORKERS=8 BAIZE_DATALOADER_START_METHOD=spawn BAIZE_PERSISTENT_WORKERS=1 BAIZE_NO_MMAP_BIN_FILES=0`. **⚠️ This is NOT 方案 E (nw=2+no_mmap)** — pretrain chose nw=8+spawn+persistent+mmap. iter resume from iter_0404000.
+>    - .12: torchrun(PID 1381420,~10min) + pretrain_launcher(PID 1393485,RSS=95G) running. GPUs 0% util, ~16GB each (initializing).
+>    - .29: node 1 via SSH to .12 for node 0 (PID 3318101,~10min). No local torchrun visible yet — node 1 may be starting.
+>    - ⚠️ **AnonPages HIGH** (init spike, expected with spawn+nw=8): .12=1,293G / .29=1,271G (vs 方案 E stabilized ~871G at 38k steps).
+>    - MemAvailable: .12=550G / .29=605G. SwapFree: .12=7.1G / .29=0(crash residue). **si/so=0 on both** ✅ (no active swapping).
+>    - Committed_AS: .12=1,808G / .29=1,521G.
+>    - **Assessment**: spawn+persistent should stabilize (no COW growth like fork), but headroom shrinking. If AnonPages >1,700G on either node → alert pretrain. s2_mem_monitor watcher is live and logging.
+> 2. **D1 分词**: ✅ **7/8 .done** + OpenCodeReasoning **▶️ RE-TOKENIZING** (PID 1026434, etime=~70min, .bin=8.2GB growing at `/nas_user/.../d1_sources/OpenCodeReasoning/opencode_text_document.bin`, expected ~24.5GB, ETA ~4-5h). +0.53GB since R1564. No .idx/.done yet.
+> 3. **Contamination infra** ✅ COMPLETE.
+> 4. **Watchers** ✅ 3 active: s2_mem_monitor(2529386,~4.9d) / d1_preblend_staging(1306816,~4.1h, waiting for S2 step<10000ms — will trigger when training starts) / ocr_retok_after_at(2937703,~10.6h).
+> 5. **磁盘**: /nas_train 88% / /nas_user 67% / /nas_env 84% ✅
+> 6. **No new ops orders** — inbox RUN_ID 310 (old).
+> 7. **S2 OOM**: ✅ SOLVED (方案 E). Current restart uses different config — data monitoring for OOM risk.
 >
-> **本轮动作**: ① git fetch ✅ (already up to date) ② D1 7/8 .done verified ✅ ③ OCR re-tok verified RUNNING (PID 1026434, .bin=7.67GB growing, etime=3851s, +1.22GB since R1563) ✅ ④ 3 watchers alive verified (all healthy) ✅ ⑤ Disk OK (88%/67%/84%) ✅ ⑥ No ops orders ✅ ⑦ .12 memory OK (AnonPages=20.9G, Cached=758G, MemAvail=1.83TB, si/so=0) ✅ ⑧ .29 memory OK (AnonPages=24.5G, MemAvail=1.86TB, SwapFree=780KB crash residue, si/so=0, GPUs all idle, pretrain torch+TE install in progress) ✅ ⑨ S2 OOM confirmed SOLVED ✅
+> **本轮动作**: ① git fetch ✅ (already up to date) ② S2 restart detected — verified torchrun+pretrain_launcher on .12, SSH launch from .29 ③ ⚠️ Config change flagged: nw=8+spawn+persistent+mmap ≠ 方案 E (nw=2+no_mmap) ④ AnonPages verified HIGH but si/so=0 (no swapping) ⑤ OCR .bin=8.2G verified growing (+0.53GB) ⑥ 3 watchers alive ✅ ⑦ Disk OK ✅ ⑧ No ops orders ✅
 >
-> **下一步**: ① 监控 OCR re-tok 完成 (.idx+.done 落盘 + Phase 4 size verification, ETA ~19:10) ② OCR 完成 → D1 8/8 .done ③ S2 训练恢复 → d1_preblend_staging watcher 自动 pre-blend SFT-2605+SFT-2609 ④ 全 8 源 done + pre-blend 完成 → D1 TSV 生成 ⑤ S2 训练由 pretrain 负责重启（blockwise FP8 + local disk TE build），data 只读监控 ⑥ D2 packing 补丁 D2 启动前应用 ⑦ 污染检查：D1 源入 blend 前跑 filter_contaminated.py
+> **下一步**: ① 监控 S2 初始化完成 + 首步 step time（验证 ≤7.4s）+ AnonPages 是否稳定（spawn 应稳定，若 >1,700G 告警 pretrain）② 监控 OCR re-tok 完成 ③ S2 稳定 → d1_preblend_staging watcher 自动触发 pre-blend ④ D1 8/8 done + pre-blend → D1 TSV 生成 ⑤ D2 packing 补丁 D2 启动前应用 ⑥ 污染检查：D1 源入 blend 前跑 filter_contaminated.py
 
 > 📋 **2026-11-30 用户令 · data 负责 Decay D1+D2 计划书后续维护与实施**
 >
