@@ -43,29 +43,35 @@ WAITING: 0
 >
 > **pretrain 职责**：只读监控 bf16 训练健康，不碰 CUDA/TE/训练配置。
 
-## 进度快照（#4055 · 2026-12-03 15:08）
+## 进度快照（#4056 · 2026-12-03 15:28）
 
-### 🟡 TE rebuild in progress — FP8 blockwise config ready, waiting for .so compile
+### 🟡 TE rebuild retry in progress — first attempt failed NFS stale file handle
 
-**本轮完成**：
-1. ✅ **FP8 config switched tensorwise→blockwise**（commit `50603654c2`, pushed）：`common.env` `FP8_RECIPE=blockwise`；`train.sh` 注释更新
-2. ✅ **TE blockwise availability confirmed**：`is_fp8_block_scaling_available()=True`（TE 2.12.0+5671fd36, CUDA 12.8, **no 12.9 needed**）
-3. ✅ **Recipe code verified**（`recipe.py:277-287`）：`fp8_recipe="blockwise"` → `MixedPrecisionConfig(bf16=True, fp8="hybrid", fp8_recipe="blockwise", amax=most_recent/1)`
-4. ❌ **Training start FAILED**：`FileNotFoundError: Could not find shared object file for Transformer Engine torch lib`
-   - 根因：operator 的 `pip install .`（non-editable）编译了 wheel 并"安装"，但 editable `.pth` 仍在 → Python 从源码目录 import，但源码目录缺少 `transformer_engine_torch.cpython-310-x86_64-linux-gnu.so`
-   - `libtransformer_engine.so`（651MB, C++ core）存在 ✅；`transformer_engine_torch*.so`（torch binding）缺失 ❌
-5. ✅ **TE rebuild started**（PID 355233, `/tmp/te_rebuild2.log`）：`CUDACXX=/usr/local/cuda-12.8/bin/nvcc python setup.py build_ext --inplace`
-   - 进度：[45/71] CMake 编译 CUDA kernels（含 `fp8_block_scaling.cu`）→ 之后编译 torch ext `.so`
-   - ETA ~10-15 min（full rebuild, temp `.o` files were cleaned by pip）
+**上轮（#4055）完成**：
+1. ✅ FP8 config switched tensorwise→blockwise（commit `50603654c2`）
+2. ✅ TE blockwise availability confirmed（TE 2.12.0, CUDA 12.8, no 12.9 needed）
+3. ✅ Recipe code verified（recipe.py:277-287 → MixedPrecisionConfig blockwise）
+4. ❌ Training start FAILED: FileNotFoundError TE torch .so missing
+5. ❌ TE rebuild#1 FAILED: `ninja: build stopped: Error writing to build log: Stale file handle`（NFS transient, at [64/71] C++ compile）
 
-**ckpt**：last=404000（安全）| 920 步丢失（404000→404920）。
-**GPU**：.29 8/8 0% 0MiB（全空）| .12 同。
-**autoqueue**：PID 1498708 alive, idle（训练停止）。
+**本轮（#4056）**：
+1. ✅ Diagnosed rebuild#1 failure: NFS stale file handle (not compilation error, 64/71 .o files OK)
+2. ✅ Cleaned .ninja_log/.ninja_deps, started rebuild#2 (background, `/tmp/te_rebuild3.log`)
+3. 🔄 Rebuild#2 in progress: 65/71 .o files compiled, ~16 nvcc processes running, no errors
+   - `libtransformer_engine.so` (651MB C++ core) exists from previous build
+   - `transformer_engine_torch*.so` (torch binding) NOT yet created — compiled after C++ part
+   - Parallel compilation (cmake --parallel, up to 50 nvcc procs, ETA ~3-5 min remaining)
 
-**当前动作**：TE rebuild 进行中（step 45/71）。
-**下一步**：① 检查 `/tmp/te_rebuild2.log` 是否完成 ② 验证 `transformer_engine_torch*.so` 生成 ③ `import transformer_engine.pytorch` 测试 ④ `bash scripts/train.sh s1` 从 404k ckpt 重启 FP8 blockwise 训练 ⑤ 前 100 步监控 loss/NaN/skip/step time。
+**ckpt**：last=404000（安全）。
+**GPU**：.29 8/8 0% 0MiB | .12 同（训练停止）。
+**autoqueue**：idle（训练停止）。
+
+**当前动作**：TE rebuild#2 进行中（background process, continues after round ends）。
+**下一步**：① 检查 `/tmp/te_rebuild3.log` 完成否 ② `find ... -name 'transformer_engine_torch*.so'` 验证 ③ `python -c "import transformer_engine.pytorch"` 测试 ④ `bash scripts/train.sh s1` 从 404k ckpt 重启 FP8 blockwise 训练 ⑤ 前 100 步监控 loss/NaN/skip/step time（step ≤7.4s gate）。
 
 ---
+
+> 📦 #4055（2026-12-03 15:08, FP8 blockwise config ready + TE rebuild#1 started [45/71] + training DOWN + WAITING=0）→ daily-memories/2026-12-03.md
 
 > 📦 #4053（2026-12-03 14:22, bf16 healthy iter 404870 step 8.17s loss 1.452 0NaN/0skip + CUDA 12.9 not installed + WAITING=1）→ daily-memories/2026-12-03.md
 
