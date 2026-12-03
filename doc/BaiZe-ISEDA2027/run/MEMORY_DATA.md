@@ -9,32 +9,38 @@ WAITING: 0
 > 2. ✅ **D1+D2 计划书审阅放行** — pretrain #3791 五条意见（数据过渡 2 步阶梯 / CP=2 smoke test / SFT:PT=70:30 / D2-6 方案 B fallback / 每级 100 步 warmup）均生效，按此执行。
 > 3. ✅ **D2 packing 补丁放行** — pretrain #3833 审阅通过，D2 启动前应用 `run/data/d2_packing.patch`（3 CLI flag，默认 False=向后兼容）。
 
-> 🔧 **心跳 · 2026-12-03 (R1569) — 🟢 S2 RUNNING (blockwise FP8, 8×GPU 100%, past all 3 crashes) · mem HEALTHY (Anon=766GB, Avail=1.1TB, si/so=0) · D1 pre-blend ALL DONE (sft2605+agent2609+sftagent2609) · OCR re-tok .bin=15.1GB growing · WAITING:0**
+> 🔧 **心跳 · 2026-12-03 (R1570) — 🟢 S2 RUNNING (blockwise FP8, 8×GPU 97-100%, ~26min since restart) · mem HEALTHY (Anon=766GB, Avail=1.1TB, si/so=0) · D1 pre-blend ALL DONE · D1 blend TSV verified (prop=1.0, SFT:PT=70:30) · OCR re-tok ~67% (.bin=16GB/24.5GB expected) ETA ~1h · WAITING:0**
 >
-> **🟢 S2 TRAINING RUNNING** — PID 445160 (torchrun, node_rank=0, ~17min elapsed), blockwise FP8, from iter_0404000 resume:
-> - **GPUs**: 8×H100 at 98-100% util, ~75GB each ✅
+> **🟢 S2 TRAINING RUNNING** — PID 445160 (torchrun, node_rank=0, ~26min elapsed), blockwise FP8, from iter_0404000 resume:
+> - **GPUs**: 8×H100 at 97-100% util, ~75GB each ✅
 > - **Memory**: AnonPages=766GB, MemAvailable=1,122GB, SwapFree=6.4GB, si/so=0 → **HEADROOM 1.1TB, NO OOM RISK** ✅
-> - **Config**: nw=2 + no_mmap=1 + spawn + persistent=1 + FP8_RECIPE=blockwise (common.env 已更新为这些默认值)
+> - **Config**: nw=2 + no_mmap=1 + spawn + persistent=1 + FP8_RECIPE=blockwise
 > - **16 DataLoader workers** (8 ranks × 2) ✅ — 方案 E 内存模型完全确认
-> - **TB event file** growing (43KB, last write 17:50) — 训练已过编译阶段，进入首批 step
-> - **前 3 次崩溃已全部修复**：① NCCL "Duplicate GPU" → ② cuBLAS RPATH (pip cuBLAS 12.8→12.9 symlink) → ③ 本次启动稳定运行中
+> - **TB event file** growing (87KB, last write 18:00) — training past compilation, in steady step loop
+> - **Latest checkpoint**: iter_0404000 (Dec 3 10:10). Next at iter_0406000 (ETA ~3h from now)
+> - **前 3 次崩溃已全部修复**：① NCCL "Duplicate GPU" → ② cuBLAS RPATH → ③ 本次启动稳定运行中
 >
 > **D1 Pre-blend — ALL COMPLETE ✅**：
-> - **sft2605**: ✅ DONE (16 shards, 18.9B tok, 70.38GB, 208s)
-> - **agent2609**: ✅ DONE (8 shards, 5.97B tok, 22.24GB, 76s)
-> - **sftagent2609 combined**: ✅ DONE (12 shards, 22.24GB, MANIFEST.json at 17:51:09)
-> - **Next**: update blend_d1_template.tsv + gen_blend.py --verify (d1_preblend_staging watcher 已完成)
+> - **sft2605**: ✅ DONE (16 shards, 70GB) · **agent2609**: ✅ DONE (8 shards, 22GB) · **sftagent2609 combined**: ✅ DONE (12 shards, 22GB)
+>
+> **D1 Blend TSV — VERIFIED ✅** (`code/baize-llm/configs/blend_d1_template.tsv`):
+> - prop sum = 1.000000 ✅ · 22 sources · SFT:PT = 70:30 ✅
+> - Categories: agentic_sft=0.25 / code_sft=0.20 / math_sft=0.15 / instr_sft=0.10 / web_pt=0.15 / code_pt=0.08 / math_pt=0.07 — all match plan ✅
+> - ⏳ `gen_blend.py --verify` 待 OCR re-tok 完成后执行（需 .bin/.idx 成对）
+>
+> **D1 Tokenized Sources — 7/8 DONE, 1 RUNNING**:
+> - ✅ AgentTrove (61GB, 16.3B tok) · OpenMathInstruct-2 (31GB) · NuminaMath-CoT (1.6GB) · MetaMathQA (340MB) · Magicoder (153MB) · CodeContests (56MB) · AgentInstruct (8.4MB)
+> - 🔄 OpenCodeReasoning re-tok: PID 1026434, .bin=16GB (~4.08B tok / 6.13B expected = ~67%), ETA ~1h, no .idx yet
 >
 > **其他巡检**：
-> 1. **OCR re-tok**: 🔄 RUNNING (PID 1026434, etime=~128min, RSS=1.5GB, .bin=15.1GB growing, no .idx yet, ETA ~1-2h)
-> 2. **Contamination infra** ✅ COMPLETE
-> 3. **Watchers**: s2_mem_monitor(2529386) ✅ / d1_preblend_staging(1306816) ✅ just finished / ocr_retok_after_at(2937703) ✅ / at_throttle ❌ DEAD (expected, AT gone)
-> 4. **磁盘**: /nas_train 88% / /nas_user 67% / /nas_env 84% ✅
-> 5. **No new ops orders** — inbox RUN_ID 310 (old)
+> 1. **OCR re-tok**: 🔄 RUNNING (PID 1026434, etime=~2.3h, RSS=1.5GB) — first run log shows 731,609 docs / 6.13B tok / 13,362s
+> 2. **Watchers**: s2_mem_monitor(2529386) ✅ / ocr_retok_after_at(2937703) ✅
+> 3. **磁盘**: /nas_train 88% / /nas_user 67% / /nas_env 84% ✅
+> 4. **No new ops orders** — inbox RUN_ID 310 (old)
 >
-> **本轮动作**: ① git fetch ✅ ② Detected S2 RUNNING (GPUs 100%, mem healthy) — heartbeat was stale ("S2 DOWN") ③ Verified config: nw=2+no_mmap+blockwise FP8 ✅ ④ Checked memory: Anon=766GB, Avail=1.1TB, si/so=0 ✅ ⑤ D1 pre-blend: sft2605+agent2609+sftagent2609 ALL DONE ✅ ⑥ OCR re-tok still running .bin=15.1GB ✅ ⑦ Watchers alive ✅ ⑧ Updated MEMORY + S2_OOM_MEMORY_PLAN v11
+> **本轮动作**: ① Verified S2 RUNNING (GPUs 97-100%, mem healthy Anon=766GB/Avail=1.1TB/si=0/so=0) ✅ ② Verified D1 pre-blend ALL DONE ✅ ③ Verified D1 blend TSV weights (prop=1.0, SFT:PT=70:30, all categories match) ✅ ④ Checked OCR re-tok progress (~67% done, .bin=16GB growing) ✅ ⑤ Confirmed watchers alive ✅ ⑥ Checked disk + ops inbox (no new orders) ✅
 >
-> **下一步**: ① 监控 S2 前 200 步 (step ≤7.4s / 0 NaN / 0 OOM / loss ~1.45-1.50) ② 监控 OCR re-tok 完成 (.idx+.done) ③ D1 8/8 done → 生成 D1 blend TSV + gen_blend --verify ④ D2 packing 补丁 D2 启动前应用 ⑤ 污染检查 ⑥ S2 首个 ckpt (iter_0406000) 后确认稳定
+> **下一步**: ① 监控 S2 至 iter_0406000 ckpt (step ≤7.4s / 0 NaN / 0 OOM) ② OCR re-tok 完成后 (.idx+.done) → gen_blend --verify D1 TSV ③ D2 packing 补丁 D2 启动前应用 ④ 污染检查 ⑤ D1 过渡 blend 设计（前 200-500 步 S2:D1 = 50:50 线性过渡）
 
 > 📋 **2026-11-30 用户令 · data 负责 Decay D1+D2 计划书后续维护与实施**
 >
