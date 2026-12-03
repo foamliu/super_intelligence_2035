@@ -1089,3 +1089,6 @@ gfd5i	max7c	hfeg0pkn004	10	verification	case	SimReportDiff-001	2026-12-01 16:59
 1796260327423_tolop	xrxiong	hfeg0pkn004	12	verification	case	EDA-Eval-DesignFlow-XrunLogErrorDiagnoseProduce-001	2026-12-03 11:31	
 1796210555788_mu46p	e0039602	hfeg0pkn004	40	eda_other	case	EDA-Eval-DesignFlow-SkillGarbageAuditProduce-001	2026-12-03 11:55	
 1796258975289_wr96t	shaoli	hfeg0pkn004	32	eda_other	case	EDA-Eval-DesignFlow-PrcConfigTableGenProduce-001	2026-12-03 12:26	
+1796197604644_wo8et	rose3wang	hfeg0plg56	269	digital	parked		2026-12-03 13:32	cross-trace dup of EcoSpareGenProduce-001 (9ofdu): same user rose3wang, same task 'tsensor eco_dummy + 不动原来的文件'. parked r1917
+1796263877720_lb6br					parked		2026-12-03 13:34	complex 543-msg DC synthesis monitor workflow (port DBC->FS, submit/monitor 6 Grp bsub, fix LD_LIBRARY_PATH). Interactive multi-hour monitoring, not a clean single-deliverable produce. parked r1917
+1796173558913_pehtz	e0046913	hfhds201	127	pnr_signoff	claimed		2026-12-03 13:34	
