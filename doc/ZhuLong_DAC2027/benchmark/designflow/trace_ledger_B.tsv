@@ -1993,7 +1993,7 @@ rsipm	yansonw	hfeg0plg54	162	spice_sim	parked		2026-12-02 21:47	r1696: MQAP2 MCP
 1795777351808_9t4zp					case	EDA-Eval-DesignFlow-IbisZqDeckGenProduce-001	2026-12-03 04:42	
 1794459946831_4q7vd					case	EDA-Eval-DesignFlow-AvaMcMomentsExtractProduce-001	2026-12-03 05:10	
 1795569758320_6hse2	jiangbaol	hfeg0pkn005	116	characterization	case	EDA-Eval-DesignFlow-OffsetSweepDeckGenProduce-001	2026-12-03 05:35	
-1796176235605_2r5hm.messages.json	e0040888	hfeg0pkn001	1109	spice_sim	claimed		2026-12-03 06:26	
+1796176235605_2r5hm.messages.json	e0040888	hfeg0pkn001	1109	spice_sim	case	EDA-Eval-DesignFlow-EsdPwrClampTbProduce-001	2026-12-03 20:22	
 2r5hm					case	EDA-Eval-DesignFlow-EsdPwrClampTbProduce-001	2026-12-03 07:05	
 1796209555507_r6wjn.messages.json	pirinliu	hfeg0pkn001	147	spice_sim	case	EDA-Eval-DesignFlow-MosCharDeckGenProduce-001	2026-12-03 07:50	
 1796105970398_1ta5j	pirinliu	hfeg0pkn001	1135	spice_sim	case	EDA-Eval-DesignFlow-LsfWaitLoopHardenProduce-001	2026-12-03 08:20	r1734 DEBT deepread done, case=LsfWaitLoopHardenProduce-001, sibling r6wjn MosCharDeckGen
