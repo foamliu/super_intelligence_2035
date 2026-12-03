@@ -1097,3 +1097,4 @@ gfd5i	max7c	hfeg0pkn004	10	verification	case	SimReportDiff-001	2026-12-01 16:59
 1796268549095_xfpw4	xrxiong	hfeg0pkn004	64	eda_other	case	EDA-Eval-DesignFlow-NetlistExtractSkillProduce-001	2026-12-03 16:02	
 1796208705146_9by4v	wellesc	hfeg0pkn002	484	digital	case	StdcellVerilogConvertProduce-001	2026-12-03 17:13	
 1796093681273_o7kab	e0046913	hfeg0pkn001	59	pnr_signoff	parked		2026-12-03 20:23	r1936 fresh-probe: PTPX-1127/ptpx flow analysis Q&A (evaluate bugs+list feint scripts+suggest improvements), cross-trace dup with PtpxFlowBugfixProduce-001 (pehtz e0046913 same PTPX-1127 dir, r1918 already extracted bug-identification core). Analysis Q&A not produce task, NA
+1793329546884_34vs8.messages.json	wellesc	hfeg0plg17	85	digital	case	EDA-Eval-DesignFlow-StdCellRefmGenProduce-001	2026-12-04 01:50	
