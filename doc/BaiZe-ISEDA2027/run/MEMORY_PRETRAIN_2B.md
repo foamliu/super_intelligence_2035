@@ -101,42 +101,41 @@ WAITING: 0
 > - loss 稳定 ~1.45-1.50
 > - MemAvailable 始终 > 800G，si/so = 0
 
-## 进度快照（#4091 · 2026-12-03 23:15）· WAITING=0
+## 进度快照（#4092 · 2026-12-03 23:40）· WAITING=0
 
-### ✅ 训练健康推进 + 吞吐 600k 报告第五轮调研（cuBLAS 12.9 + cu129 wheel + 代码核验修正）完成 · WAITING=0
+### ✅ 训练健康推进 + 吞吐 600k 第六轮调研（TE v2.15 + PyTorch 2.9 + NCCL 2.28 CE 深度核验）完成 · WAITING=0
 
-**训练状态**（iter ~406430/700000, 23:15 实测）：
+**训练状态**（iter ~406500/700000, 23:40 实测）：
 
 | 监控项 | 值 | 判定 |
 |:--|:--|:--|
-| iter | ~406430/700000（resume from 404000, step ~2430+） | ✅ |
-| step time | **avg50=7,764ms (7.76s)** 范围 7,556–8,016 | ✅ gate 12.0s 内 |
-| tok/s | **540k**（4,194,304/7.764） | ✅ FP8 blockwise |
+| iter | ~406500/700000（resume from 404000, step ~2500+） | ✅ |
+| step time | **avg50≈7.80s** 范围 7.73–7.88 | ✅ gate 12.0s 内 |
+| tok/s | **~538k**（4,194,304/7.80） | ✅ FP8 blockwise |
 | loss | ~1.98 | ✅ 稳定 |
-| TFLOP/s/card | ~1,130（MFU 57%） | ✅ |
+| TFLOP/s/card | ~930 | ✅ |
 | NaN/skip | 0/0 | ✅ |
-| GPU | 8×H100 90-100%, ~74.8GB/80GB each | ✅ |
-| SM 时钟 | 1780-1980 MHz avg~1780/1980=90%（throttle=sw_power_cap 684-694W/700W） | 🟡 功耗限制 |
-| 版本栈 | PyTorch 2.8.0+cu128 / TE v2.12.0+patch / cuBLAS 12.8 / NCCL 2.27.3 | 🟡 cu128→cu129 待升级 |
+| GPU | 8×H100 98-100%, ~74.8GB/80GB each | ✅ |
+| SM 时钟 | 1710-1935 MHz avg~1828/1980=92.3% | 🟡 功耗限制 |
+| 版本栈 | PyTorch 2.8.0+cu128 / TE v2.12.0+patch / cuBLAS 12.8 / NCCL 2.27.3 | 🟡 cu129+TE v2.15 待升级 |
+| 最新 ckpt | iter_0406000（22:00 落盘） | ✅ |
 
-**吞吐 600k 第五轮调研结论**（`reports/report_pretrain_throughput_600k_zh.html` · 26候选·28来源·10可核验官方来源）：
-- **🔴 重大发现：cuBLAS 12.9 原生支持 Hopper block-scaled FP8 GEMM**（NVIDIA 官方 blog · 1D×2D 模式与 TE blockwise 完全匹配 · 最高 1.75x over BF16）
-- **✅ PyTorch 2.8.0+cu129 wheel 已存在**（pytorch.org · 消除 TE patch · 捆绑 cuBLAS 12.9 · 零代码改动升级）
-- **🔴 修正：overlap_grad_reduce + overlap_param_gather 已启用**（recipe.py L367-368 · 第四轮误标为未启用）
-- **新发现：grad_reduce_in_fp32=True**（recipe.py L366 · FP32 reduce 通信量 2x BF16 · 可优化）
-- **DeepGEMM H100 benchmark**（vLLM PR #13917 · M=4096→717 TFLOPS · 2.69x · 大M优势但集成成本高）
-- **NCCL CE AllGather 零 SM 实战代码确认**（CTAPolicy.ZERO · 需 NCCL 2.28+）
-- **达标路径**：P0(cu129升级 −100~−300ms) + P1(CE fusion −50~−150ms) + P2(grad_reduce bf16 −30~−80ms) + P3(fp8 attention −20~−50ms) = −200~−580ms → step 7.18~7.56s → 555k~584k → 若未达标则 P4(CUDA Graph)
+**吞吐 600k 第六轮调研结论**（`reports/report_pretrain_throughput_600k_zh.html` · 29候选·31来源·13可核验官方来源）：
+- **🔴 新发现：TE v2.15 已发布**（docs.nvidia.com · #2789 FP8 block-scaling AllGather 优化 → 直接减少 DP 通信 · #2929 stale weight bug fix → 可能影响当前训练精度 · #2644 NVTE_BACKWARD_OVERRIDE → 可控制反向精度）
+- **🔴 新发现：PyTorch 2.9 已发布**（2025-10-15 · 对称内存 NVLink SHARP 零拷贝 RDMA 10x 低延迟 · cu129 wheel 确认 · torch.compile 图断裂可控）
+- **NCCL 2.28 CE 深度核验**（CE AllGather 零 SM · 峰值带宽高于 SM-based · NCCL_CTA_POLICY_ZERO · 功耗墙正反馈）
+- **DeepSeek-V3 FP8 recipe 确认**（激活 1×128 tilewise + 权重 128×128 blockwise = TE blockwise recipe 已采用此模式 · cuBLAS 12.9 1D×2D 原生支持）
+- **达标路径修正**：P0(cu129+TE v2.15 −130~−400ms) + P1(CE fusion −50~−150ms) + P2(grad_reduce bf16 −30~−80ms) + P3(fp8 attention −20~−50ms) = −230~−680ms → step 7.04~7.49s → 561k~596k → 若叠加 P5(NCCL 2.28 CE −30~−100ms) → 563k~598k → 临界达标 → 若未达标则 P4(CUDA Graph)
 
 **下一步**：
 1. **WAITING=0** — 训练健康推进中
-2. 停训实验路径：备份 → torch cu129 两机升级 → TE 重编译 → 基线重测 → CE fusion → grad_reduce bf16 → fp8 attention → 叠加评估 → 若未达标则 CUDA Graph 试探
+2. 停训实验路径：备份 → torch cu129 两机升级 → TE v2.15 重编译 → 基线重测 → CE fusion → grad_reduce bf16 → fp8 attention → 叠加评估 → 若未达标则 NCCL 2.28 CE → CUDA Graph 试探
 3. 继续监控 step/loss/NaN/内存/swap
 4. 下一个 L1 eval=410k（autoqueue，gate=12.0s）
 
 ---
 
-> 📦 #4090（2026-12-03 22:55, 吞吐600k第五轮(avg50实测+报告清理) · iter~406430 step~7.71s · WAITING=0）→ daily-memories/2026-12-03.md
+> 📦 #4091（2026-12-03 23:15, 吞吐600k第五轮调研(cuBLAS12.9+cu129wheel+代码核验) · iter~406430 step~7.76s · WAITING=0）→ daily-memories/2026-12-03.md
 > 📦 #4089（2026-12-03 22:30, 吞吐600k第四轮调研完成 · 代码核验+功耗墙定量 · iter~406200 step~7.74s · WAITING=0）→ daily-memories/2026-12-03.md
 > 📦 #4088（2026-12-03 22:10, 吞吐600k第三轮调研完成 · 20候选20来源 · iter~405850 step~7.80s · WAITING=0）→ daily-memories/2026-12-03.md
 > 📦 #4086（2026-12-03 21:30, 吞吐600k第二轮深度调研 · 18候选15来源 · iter~405700 step~7.7s · WAITING=0）→ daily-memories/2026-12-03.md
