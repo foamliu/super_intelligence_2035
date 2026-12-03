@@ -101,25 +101,29 @@ WAITING: 0
 > - loss 稳定 ~1.45-1.50
 > - MemAvailable 始终 > 800G，si/so = 0
 
-## 进度快照（#4095 · 2026-12-04 03:40）· WAITING=0
+## 进度快照（#4096 · 2026-12-04 04:05）· WAITING=0
 
-### 🔴 600k 吞吐专项 P0 实验完成：版本栈升级回退 3% · 训练健康运行中
+### 🔴 600k 吞吐专项 P1 调研完成：新候选 + config dump 核验 + A/B 准备就绪
 
-**实验结论**：torch 2.9.0+TE 2.15 版本栈升级实测 **7.96s/527k**，比基线 7.73s/543k **慢 3%（+229ms）**。TE v2.15 无 blockwise FP8 GEMM kernel 改进（#2789 仅 FSDP2 AllGather）；PyTorch 2.9.0 有已知性能回退（2.9.1 于 2025-12-02 发布修复）。
+**本轮成果**：
+1. **web search 新增 3 个可核验候选**：① PyTorch 2.9.1（2025-12-02 发布，修复 CUDNN_ATTENTION 数值 bug #166912 + compile 性能）② TE v2.16（2026-06 发布，#2971 FP8 block scaling GEMM 改进 on Hopper）③ bias_activation_fusion 微基准 2.13x（megatron-system-analysis Report 21）
+2. **config dump 核验**（/tmp/baize_s1_baize2b_master.log）：`bias_activation_fusion=false`（待 A/B #1）· `fp8_dot_product_attention=false`（待 A/B #2）· `cross_entropy_loss_fusion=true`（已 ON，第八轮误标已修正）· `enable_cuda_graph=false`（OFF，高风险）
+3. **train.sh 已添加 `BAIZE_BIAS_ACT` 支持**（L173）→ 下轮可直接 `BAIZE_BIAS_ACT=1` 启用
+4. **报告更新**：`reports/report_pretrain_throughput_600k_zh.html`（软件栈修正 + CE fusion 修正 + 第九轮调研节 + A/B 实验计划）
 
-**六件套**（新栈，20 步 avg，跳 warmup 1 步 23471ms）：① step=7959ms ② tok/s=527k ③ TFLOP未记录 ④ 显存~74.9GB ⑤ 0NaN/0skip ⑥ torch 2.9.0+cu128/TE 2.15.0+42b84005/NCCL 2.27.5/CUDA 12.9
+**当前稳态 step time**：avg30=7.925s → 529k tok/s · 稳态（排除 outlier）≈7.85s → 534k · GPU 时钟 1650–1830 MHz（功率墙 700W 限制）
 
-**训练状态**：iter=406200/700000 · step~7.96s · loss~1.96 · 0NaN/0skip · LR warmup 中（1e-4→1e-3）· ckpt iter_0406000 已落盘 · GPU 1 功耗墙 1860MHz/692W
+**训练状态**：iter ~406200/700000 · step~7.9s · loss~1.96 · 0NaN/0skip · LR warmup 中 · ckpt iter_0406000 已落盘 · GPU 8 卡 97-100% 利用率
 
-**下一步**：① 回退版本栈或升级 2.9.1 → ② 单变量 A/B（--ce-fusion 低风险 → --fp8-dot-product-attention → --bias-activation-fusion）→ ③ 叠加验证 → ④ Mixed FP8 recipe → ⑤ 排查 GPU 1 功耗墙
+**下一步**：① 停训做 A/B 实验（Arm 1 基线重测 → Arm 2 BAIZE_BIAS_ACT=1 → Arm 3 BAIZE_FP8_DPA=1，每臂 ≥2 次重复 ≤25min）→ ② 若网络恢复，升级 PyTorch 2.9.1 + TE v2.16 → ③ 叠加验证最优组合 → ④ Mixed FP8 recipe
 
-**报告**：`reports/report_pretrain_throughput_600k_zh.html`（已更新第八轮实测结果 + 回退结论 + 下一步计划）
+**报告**：`reports/report_pretrain_throughput_600k_zh.html`（第九轮调研已更新 · 74KB）
 
 **备份**：configs 备份在 `/nas_train/app.e0031982/perf_exp_backup_20261204_0001/`
 
 ---
 
-> 📦 #4094（2026-12-04 00:15, 600k P0 版本栈升级部署中 · torch 2.9+TE 2.15 编译 · WAITING=0）→ daily-memories/2026-12-04.md
+> 📦 #4095（2026-12-04 03:40, 600k P0 版本栈升级实验完成 · 回退3%(7.96s/527k vs 基线7.73s/543k) · iter=406200 step~7.96s · WAITING=0）→ daily-memories/2026-12-04.md
 > 📦 #4093（2026-12-03 23:50, 吞吐600k第七轮调研完成 · 29候选31来源13官方 · iter~406600 step~7.82s · WAITING=0）→ daily-memories/2026-12-03.md
 > 📦 #4092（2026-12-03 23:40, 吞吐600k第六轮调研(TE v2.15+PyTorch 2.9+NCCL 2.28 CE 深度核验) · iter~406500 step~7.80s · WAITING=0）→ daily-memories/2026-12-03.md
 > 📦 #4089（2026-12-03 22:30, 吞吐600k第四轮调研完成 · 代码核验+功耗墙定量 · iter~406200 step~7.74s · WAITING=0）→ daily-memories/2026-12-03.md
