@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-03 09:0x · r329）**：作者 **547** 人（编号最大 **547**）· X 已核验 **202**（本轮 **+0**：Dan Hendrycks 本人伯克利主页外链 `twitter.com/danhendrycks`，但代理抓 `x.com/danhendrycks` 实测 **404**〔`User Profile Not Found`〕⇒ 账号疑已改名/停用，**不认定、不猜新 handle**；Aohan Zeng / Ming Ding 未定位强绑定本人 X 外链 ⇒ 记「未找到 X」，不猜）· 已发信 **247**（台账 #1–#247，本轮 **+2**：#246 Aohan Zeng 中文〔AgentTuning `2310.12823`，B 轨 #580，一作〕· #247 Ming Ding 中文〔CogVLM `2311.03079`，B 轨 #581，通讯〕；今日 **10/12**）· 实质回信 **9 封 / 8 位作者**（送达口径 9/231 ≈3.90%；IMAP 只读核 INBOX **84**，较 r328b 的 83 **+1** = `leo@ikalas.com`「Try a new look on your own photo」**垃圾邮件**，非回信、非退信 ⇒ **0 新实质回信、0 新退信**；退信 **16**；累计 实质9+自动1+退信16+无应答32+未到期189=247 ✔）· 本轮新增 3 人（Dan Hendrycks / Aohan Zeng / Ming Ding）
 > **当前计数（2026-12-03 06:0x · r328）**：作者 **544** 人（编号最大 **544**）· X 已核验 **202**（本轮 **+0**：Pengfei Liu / Amanpreet Singh / Yifan Li 均未读到强绑定本人 X 外链 ⇒ 记「未找到/待核」，不猜）· 已发信 **245**（台账 #1–#245，本轮 **+3**：#243 Pengfei Liu 中文〔prompt 综述 `2107.13586`，B 轨 #576，一作〕· #244 Amanpreet Singh 英文〔TextVQA `1904.08920`，B 轨 #577，一作〕· #245 Yifan Li 中文〔POPE `2305.10355`，B 轨 #578，一作〕；今日 **8/12**）· 实质回信 **9 封 / 8 位作者**（≈3.93% 送达口径；IMAP 只读核 INBOX **83**，`SINCE 03-Dec-2026` = **3** 全为退信 ⇒ **0 新实质回信、+3 新退信**〔#229 IIIT 证书过期 / #240 Cohere 账号停用 / #243 CMU 地址失效〕；退信 **16**；累计 实质9+自动1+退信16+无应答32+未到期187=245 ✔）· 本轮新增 3 人（Pengfei Liu / Amanpreet Singh / Yifan Li）
 > **当前计数（2026-12-02 18:4x · r324）**：作者 **532** 人（编号最大 **532**）· X 已核验 **202**（本轮 **+1**：`@jw2yang4ai` 由 Jianwei Yang 本人主页 <https://jwyang.github.io/> `200` 外链 `twitter.com/jw2yang4ai` + 代理抓 `x.com/jw2yang4ai` `200`，`og:title`=`Jianwei Yang (@jw2yang4ai) / X`、bio 含 `SEEM, SoM, DeepStack … Magma` ⇒ 双源；Hung Le / Ziyang Luo 未找到可信本人 X，不猜）· 已发信 **237**（台账 #1–#237，本窗 **+0**：今日 **12/12** 已达硬上限 ⇒ 只备 1 份草稿 `drafts/2306.08568.md`（Ziyang Luo，中文），不下发）· 实质回信 **9 封 / 8 位作者**（≈3.80%；IMAP 只读再核 INBOX **81**，较 r323 的 80 **+1** = `Mail Delivery Subsystem` DSN〔#237 `harrisonlee@google.com` Address not found，2026-12-02 00:57 PST〕；无新实质回信；退信 **12→13**；送达 9/224 ≈4.02%；累计 实质9+自动1+退信13+无应答32+未到期182=237 ✔）· 本轮新增 3 人（Hung Le / Jianwei Yang / Ziyang Luo）
 > **当前计数（前一 · 2026-12-02 16:5x · r323）**：作者 **529** 人（编号最大 **529**）· X 已核验 **201**（本轮 **+2**：`@brian_ichter` / `@OfirPress` 由 `x.com` 只读 `<title>` 姓名精确匹配〔单源〕；Harrison Lee 多个同名账号无法与 RLAIF 作者强绑定 ⇒ 不采用、不计入）· 已发信 **237**（台账 #1–#237；本窗 **+1**：#237 Harrison Lee 英文〔RLAIF `2309.00267`，B 轨 #561，一作〕；今日 **12/12**，达每日硬上限）· 实质回信 **9 封 / 8 位作者**（≈3.80%；IMAP 只读再核 INBOX **80**，较 r322 的 78 **+2** = `Mail Delivery Subsystem` DSN（#236 `lcchen@google.com` Address not found，2026-12-01 17:06 PST）+ 腾讯云备案通知；无新实质回信；退信 **11→12**；送达 9/225 ≈4.00%；累计 实质9+自动1+退信12+无应答32+未到期183=237 ✔）· 本轮新增 3 人（Harrison Lee / Brian Ichter / Ofir Press）
@@ -7574,3 +7575,42 @@
 | X 账号 | **未找到可信 X**（未定位强绑定账号 ⇒ 不猜） |
 | 状态 | **已发信**（#245，中文正文 203 字，`SENT OK 2026-12-03 06:03:38`；待回信） |
 | 备注 | 语言=**中文**。POPE（物体幻觉的存在性轮询评测）对 **vision**（幻觉可判分）/ **harness**（可验证断言）/ **designflow**（存在/不存在负例设计）相关。 |
+
+### 545. Dan Hendrycks
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Dan Hendrycks（`语言=英文(判据=非中/日/韩姓名 + 美国机构)`） |
+| 机构 | 论文时 **UC Berkeley**；现 **Center for AI Safety**（Director；据公开信息，伯克利主页仍挂） |
+| 代表论文 | Measuring Coding Challenge Competence With APPS（arXiv `2105.09938`，B 轨 **#579**，**一作**，NeurIPS 2021；共 11 位） |
+| 邮箱 | **未采用**：旧 PDF `hendrycks@berkeley.edu`（2021）时效存疑；现行伯克利主页 <https://people.eecs.berkeley.edu/~hendrycks/> `200` / 71,308 B **无明文邮箱** ⇒ 无 A 级地址，**不发信** |
+| 主页 | <https://people.eecs.berkeley.edu/~hendrycks/>（2026-12-03 实测 `200`；`hendrycks.me` 仍 `000`） |
+| X 账号 | **未认定**：主页外链 `twitter.com/danhendrycks`，但代理抓 `x.com/danhendrycks` **`404`**（`User Profile Not Found`）⇒ 疑已改名/停用，**不猜新 handle** |
+| 状态 | **待跟踪**（无 A 级邮箱、X 未认定；仅建档，本轮未发信） |
+| 备注 | 语言=**英文**。APPS（可过隐藏测试的代码基准）对 **posttrain**（可验证奖励）/ **harness**（执行式判分）/ **designflow**（测试驱动题面）相关。 |
+
+### 546. Aohan Zeng
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Aohan Zeng 曾奥涵（`语言=中文(判据=拼音姓名「Aohan Zeng」可还原中文名 + 华裔族属；机构 Tsinghua/Zhipu)`） |
+| 机构 | **Tsinghua University（KEG）+ Zhipu.AI**（论文时） |
+| 代表论文 | AgentTuning: Enabling Generalized Agent Abilities for LLMs（arXiv `2310.12823`，B 轨 **#580**，**一作**，Findings of ACL 2024；共 7 位，通讯 Jie Tang） |
+| 邮箱 | **B 级** `zah22@mails.tsinghua.edu.cn`（arXiv `2310.12823` PDF 首页明文 `Email: {zah22,liu-md20,lu-r21}@mails.tsinghua.edu.cn`；2026-12-03 复核 PDF `200` / 3,213,656 B / `%PDF-` / `pdftotext`；论文内地址、非现行主页 ⇒ B 级） |
+| 主页 | 未定位可信公开主页（`zengao.github.io` / `aohanzeng.github.io` 均 `404`） |
+| X 账号 | **未找到可信 X**（未定位强绑定账号 ⇒ 不猜） |
+| 状态 | **已发信**（#246，中文正文 204 字，`SENT OK 2026-12-03 09:03:52`；待回信） |
+| 备注 | 语言=**中文**。AgentTuning（agent 轨迹 + 通用指令混合微调、防遗忘）对 **posttrain**（agent SFT / 混合配比 / replay）/ **harness**（未见任务泛化）/ **data**（轨迹质量过滤）相关。 |
+
+### 547. Ming Ding
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ming Ding 丁铭（`语言=中文(判据=拼音姓名「Ming Ding」可还原中文名 + 华裔族属；机构 Zhipu/Tsinghua)`） |
+| 机构 | **Zhipu AI**（CogVLM 通讯作者；合著含 Tsinghua / Beihang） |
+| 代表论文 | CogVLM: Visual Expert for Pretrained Language Models（arXiv `2311.03079`，B 轨 **#581**，**通讯**，NeurIPS 2024；共 16 位） |
+| 邮箱 | **A/B 级** `ming.ding@zhipuai.cn`（arXiv `2311.03079` PDF 首页脚注 `Correspondence to: Ming Ding <ming.ding@zhipuai.cn>, Jie Tang <jietang@tsinghua.edu.cn>`；2026-12-03 复核 PDF `200` / 13,620,269 B / `%PDF-` / `pdftotext`） |
+| 主页 | 未定位可信公开主页 |
+| X 账号 | **未找到可信 X**（未定位强绑定账号 ⇒ 不猜） |
+| 状态 | **已发信**（#247，中文正文 213 字，`SENT OK 2026-12-03 09:03:55`；待回信。共同通讯 Jie Tang 已发 #134/#188，守「同作者 ≤1」只发 Ming Ding） |
+| 备注 | 语言=**中文**。CogVLM（冻结 LM + visual expert 深度融合）对 **vision**（视觉-语言融合深度）/ **harness**（跨模态+纯文本双指标）/ **designflow**（读图保真）相关。 |

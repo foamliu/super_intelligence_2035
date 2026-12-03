@@ -9,6 +9,7 @@
 > ⚠️ 首轮（11:3x）`api.semanticscholar.org` 连续返回 `HTTP 429 Too Many Requests`（两次实测）⇒ **S2 未查**，不写估算值；第二轮**未再请求 S2**（仍记为「未查」）。Google Scholar 本机不可达。**不同来源被引数口径不同，禁止跨源比较**。
 >
 > **元数据核验**：标题 / 首次提交日 均取自 arXiv 官方 API（`export.arxiv.org/api/query?id_list=...`，2026-11-11 两轮实测 `HTTP 200` + `application/atom+xml; charset=utf-8`，首轮 4/4、第二轮 4/4 = 累计 8/8）。
+**本轮快照**：累计 **581** 条（**第一百六十八轮 2026-12-03 09:0x +3 → 581**（承接 r328 的 #576–#578 = 578；此前顶部快照停在 575 为历史遗留，以条目实数为准；B 轨补「可过测试的代码基准 / agent 混合指令微调与防遗忘 / 视觉专家深度融合」三处真空白）：APPS `2105.09938`（**1,531**，NeurIPS 2021；**10,000** 道带单元测试的 Python 编程题，按入门/面试/竞赛分级，直接以隐藏测试通过率衡量，指出「语法对 ≠ 功能对」，posttrain/harness/designflow）/ AgentTuning `2310.12823`（**542**，Findings ACL 2024；AgentInstruct 轨迹 + 通用指令混合微调训 Llama 2 得 AgentLM，未见 agent 任务接近 GPT-3.5-turbo 且不损通用能力，posttrain/harness/data）/ CogVLM `2311.03079`（**1,508**，NeurIPS 2024；冻结 LM 与图像编码器之间在 attention/FFN 插入可训 visual expert 做深度融合，17 跨模态基准 SOTA 且不牺牲 NLP，vision/harness/designflow）；核验：abs 3/3 `200`（`citation_*` 逐字）+ OpenAlex 3/3 `200`（1,531 / 542 / 1,508，查询日 2026-12-03）+ PDF 3/3 `200`（594,435 / 3,213,656 / 13,620,269〔>5MB 仅 /tmp〕B，`%PDF-` + `pdftotext` 已核）；三 ID 与标题条目级查重 0 命中；本轮归属：posttrain +2 · harness +2 · designflow +2 · vision +1 · data +1 · pretrain +0 · zhulong +0）
 **本轮快照**：累计 **575** 条（**第一百六十七轮 2026-12-03 03:0x +3 → 575**（承接 r326b 的 572；B 轨补「REINFORCE 式对齐优化 / grounded 语言-图像预训练 / 一致性模型快速生成」三处真空白）：RLOO `2402.14740`（**1,161**，ACL 2024；留一基线 REINFORCE、k 样本方差、超 PPO/DPO/RAFT） / GLIP `2112.03857`（**2,589**，CVPR 2022；27M grounding 数据统一检测与短语定位，零样本 COCO 49.8 AP） / Consistency Models `2303.01469`（**1,147**，ICML 2023；噪声直接映射到数据，一步/少步生成，CIFAR-10 一步 FID 3.55）；核验：abs 3/3 `200` + OpenAlex 3/3 `200`（1,161 / 2,589 / 1,147，查询日 2026-12-03）+ PDF 3/3 `200`（989,314 / 9,170,881〔>5MB 仅 /tmp〕/ 31,529,980〔>5MB 仅 /tmp〕B，`%PDF-` + `pdftotext` 已核）；三 ID 与标题条目级查重 0 命中；本轮归属：posttrain +1 · vision +2 · data +0 · pretrain +0 · harness +0 · zhulong +0 · designflow +0）
 **本轮快照**：累计 **572** 条（**第一百六十六轮 2026-12-03 00:0x +3 → 572**（承接 r325 的 #567–#569 = 569；B 轨补「小模型代理的领域重加权 / 长 token 训练的高保真 Common Crawl / 视觉-语言模型对照组幻觉诊断」三处真空白）：DoReMi `2305.10429`（**608**，NeurIPS 2023；280M proxy + Group DRO 求领域权重再训 8B〔30×〕，The Pile 各域困惑度改善、few-shot **+6.5pp**、达基线精度少 **2.6×** 步）/ Nemotron-CC `2412.02595`（**221**，ACL 2025；分类器集成 + 合成改写 + 少启发式，8B/1T 高质量子集 MMLU 比 DCLM **+5.6**，全量 **6.3T** token 真实唯一 token 多 **4×**，8B/15T 超 Llama 3.1 8B：MMLU **+5** / ARC-C **+3.1**）/ HallusionBench `2310.14566`（**1,431**，CVPR 2024；**346** 图 / **1129** 题人工对照组，量化「语言幻觉 vs 视觉错觉」，15 模型 GPT-4V 仅 **31.42%** question-pair accuracy、其余 &lt;16%）；核验：arXiv API `200` + atom（`published` 逐字 3/3：2023-05-17 / 2024-12-03 / 2023-10-23）+ abs 3/3 `200` + OpenAlex 3/3 `200`（608 / 221 / 1431，查询日 2026-12-03）+ PDF 首页 3/3 `200`（7,166,204〔>5MB 仅 /tmp〕/ 400,612 / 8,201,496〔>5MB 仅 /tmp〕B，`%PDF-` + `pdftotext` 已核）；三 ID 与标题条目级查重 0 命中；覆盖轴 = 领域配比与 Group DRO（data·pretrain）/ 数据保真与长 token 训练（data·pretrain）/ 视觉幻觉对照诊断（vision·harness）；本轮归属：data +2 · pretrain +2 · vision +1 · harness +1 · posttrain +0 · zhulong +0 · designflow +0）
 **本轮快照**：累计 **569** 条（**第一百六十五轮 2026-12-02 21:0x +3 → 569**（承接 r324 的 #564–#566 = 566；B 轨补「布局条件约束的可控文生图 / 模态无关的 query 式通用架构 / 把芯片布局当像素视觉表征的稠密奖励 RL」三处真空白）：GLIGEN `2301.07093`（**1,460**，CVPR 2023；冻结文生图扩散权重 + 门控自注意力注入 caption/框 grounding，零样本 COCO/LVIS 大幅超有监督 layout-to-image 基线）/ Perceiver IO `2107.14795`（**1,106**，ICLR 2022；Perceiver latent bottleneck 上加 output query 交叉注意力，输入输出线性扩展，GLUE 去分词仍超 BERT 基线、Sintel 光流 SOTA）/ MaskPlace `2211.13382`（**144**，`<500` 按「本领域权威 / EDA placement 标志性工作」收，NeurIPS 2022；把版图当像素图 + 全卷积策略 + 稠密奖励 RL，几小时产出合法布局、超超图表示法）；核验：**arXiv API 本窗仍 `403`（Fastly/Varnish，infra，按铁律 2 不计能力）**，改用 abs 页 `200`（`citation_title` / `citation_date` / `citation_author` 逐字）+ OpenAlex `200`（1,460 / 1,106 / 144，查询日 2026-12-02）+ PDF `200`（15,786,537〔>5MB 仅 /tmp〕/ 2,878,410 / 3,258,761 B，`%PDF-` + `pdftotext` 已核）；三 ID 与标题条目级查重 0 命中；⚠️ 纠错：本轮候选按记忆写的 `2211.13365` 实测为 *Finite element modeling of slow water filtering*、`2103.14202` 实测为 *A Hybrid Queuing Model for Coordinated Vehicle Platooning*、`2301.07093` 实测为 **GLIGEN**〔原以为 Muse〕，DINO 真 ID `2104.14294` **已在表内 #153 / #379** ⇒ 弃/改收；覆盖轴 = 可控 grounded 生成（vision·data·harness）/ 模态无关通用架构（vision·pretrain·harness）/ EDA 布局视觉表征与稠密奖励（designflow·vision·zhulong）；本轮归属：vision +3 · designflow +1 · harness +2 · data +1 · pretrain +1 · zhulong +1 · posttrain +0）
@@ -9778,3 +9779,48 @@
 | 与我们工作的关系 | **vision（主 · 幻觉可判分）**：<b>动作</b>：WaveView / 波形理解臂必须报「物体/元素幻觉率」，用「存在与否」的是/否题构造负例，防模型看图后编造不存在的边沿/标签；<b>判据</b>：POPE 式 accuracy / yes-ratio。<br>**harness（次 · 可验证判分）**：<b>动作</b>：把开放式视觉描述拆成可核验的存在性断言，作为判分层的 anti-hallucination hook。<br>**designflow（次 · 负例设计）**：<b>动作</b>：出题时成对给「存在 / 不存在」元素，考察是否真看图。 |
 | 首次收录 | **2026-12-03**（r328 · 06:0x） |
 | 核验状态 | abs 页 **`200`**（标题 / 日期 / 作者逐字）+ OpenAlex **`200`**（3,493 / `conference-paper` / venue EMNLP，查询日 2026-12-03）+ PDF 首页 **`200`**（906,717 B，`%PDF-` + `pdftotext` 可解析，首页明文 RUC / Meituan 与 6 位作者）。条目级查重：`2305.10355`、标题 `Evaluating Object Hallucination` 在 `PAPERS.md` **0 命中**。 |
+
+## 579. Measuring Coding Challenge Competence With APPS
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Measuring Coding Challenge Competence With APPS |
+| 作者（前 3） | Dan Hendrycks · Steven Basart · Saurav Kadavath（共 **11** 位，另 Mantas Mazeika / Akul Arora / Ethan Guo / Collin Burns / Samir Puranik / Horace He / Dawn Song / Jacob Steinhardt；机构 = **UC Berkeley**（多数）+ **UChicago** + **UIUC**，见 PDF 首页） |
+| 年份 | **2021**（abs `citation_date` = 2021/05/20） |
+| 会议 / 期刊 | **NeurIPS 2021**（abs `comments` 逐字 `NeurIPS 2021. Code and the APPS dataset is available at this https URL`；OpenAlex 记 `type=preprint` / venue arXiv，两者口径不同、并列如实记录） |
+| 被引数 | **1,531**（OpenAlex `10.48550/arxiv.2105.09938`，查询日 **2026-12-03**） |
+| arXiv / DOI | <https://arxiv.org/abs/2105.09938> ｜ `10.48550/arXiv.2105.09938` |
+| 一句话贡献 | 提出 **APPS**：**10,000** 道带**单元测试**的 Python 编程题，按入门 / 面试 / 竞赛三档分级，直接以「代码能否通过隐藏测试」衡量从自然语言到可执行程序的能力；发现模型能写出语法正确的代码，但测试通过率显著更低（摘要口径）。 |
+| 与我们工作的关系 | **posttrain（主 · 可验证奖励）**：<b>动作</b>：代码 RL / SFT 的奖励直接用「测试用例通过率」而非人工偏好，与我们的 self-play「可验证奖励」口径一致；<b>判据</b>：同批题下 Pass@1 + 测试通过率，配对检验。<br>**harness（次 · 执行式判分）**：<b>动作</b>：把「语法对 ≠ 功能对」写进判分说明，强制用隐藏测试而非格式匹配。<br>**designflow（次 · 测试驱动题面）**：<b>动作</b>：造 EDA 脚本题时配 ≥8 条可离线执行的断言（对齐我们的 ≥8 断言红线）。 |
+| 首次收录 | **2026-12-03**（r329 · 09:0x） |
+| 核验状态 | abs 页 **`200`**（`citation_title` / `citation_date` / `citation_author` 逐字）+ OpenAlex **`200`**（1,531 / `preprint` / venue arXiv，查询日 2026-12-03）+ PDF **`200`**（594,435 B，`%PDF-` + `pdftotext` 可解析，首页明文 UC Berkeley / UChicago / UIUC 与 11 位作者）。条目级查重：`2105.09938`、标题 `Measuring Coding Challenge Competence With APPS` 在 `PAPERS.md` **0 命中**。 |
+
+## 580. AgentTuning: Enabling Generalized Agent Abilities for LLMs
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | AgentTuning: Enabling Generalized Agent Abilities for LLMs |
+| 作者（前 3） | Aohan Zeng · Mingdao Liu · Rui Lu（共 **7** 位，另 Bowen Wang / Xiao Liu / Yuxiao Dong / Jie Tang；机构 = **Tsinghua University**（KEG）+ **Zhipu.AI**，见 PDF 首页） |
+| 年份 | **2023**（abs `citation_date` = 2023/10/19；OpenAlex `publication_year=2024` = 会议出版年，两者口径不同、并列如实记录） |
+| 会议 / 期刊 | **Findings of ACL 2024**（OpenAlex `type=conference-paper` / venue Findings of the Association for Computational Linguistics: ACL） |
+| 被引数 | **542**（OpenAlex `10.48550/arxiv.2310.12823`，查询日 **2026-12-03**） |
+| arXiv / DOI | <https://arxiv.org/abs/2310.12823> ｜ `10.48550/arXiv.2310.12823` |
+| 一句话贡献 | 构建 **AgentInstruct**（高质量 agent 交互轨迹）并与开源**通用指令**做**混合指令微调**，训 Llama 2 系列得 **AgentLM**；在不牺牲通用能力的前提下提升 agent 能力，AgentLM-70B 在**未见 agent 任务**上接近 GPT-3.5-turbo（摘要口径）。 |
+| 与我们工作的关系 | **posttrain（主 · agent SFT 与防遗忘）**：<b>动作</b>：把「agent 轨迹 + 通用指令」的混合配比作为受控变量，先预注册 agent/通用比例与 replay，再在同一冻结协议测 agent 与通用（MMLU/GSM8K）双指标；<b>判据</b>：agent 通过率提升且通用能力退化 ≤ 预设阈值。<br>**harness（次 · 未见任务泛化）**：<b>动作</b>：评测按「任务类型 / 工具 / 环境」划分 held-out，防在训练同分布上虚高。<br>**data（次 · 轨迹质量过滤）**：<b>动作</b>：借鉴 Task Derivation + Self-Instruct 的轨迹构造，补「成功可学轨迹」的判定与失败轨迹取舍。 |
+| 首次收录 | **2026-12-03**（r329 · 09:0x） |
+| 核验状态 | abs 页 **`200`**（`citation_title` / `citation_date` / `citation_author` 逐字）+ OpenAlex **`200`**（542 / `conference-paper` / venue Findings of ACL，查询日 2026-12-03）+ PDF **`200`**（3,213,656 B，`%PDF-` + `pdftotext` 可解析，首页明文 Tsinghua / Zhipu.AI 与 7 位作者；PDF 内 `Email: {zah22,liu-md20,lu-r21}@mails.tsinghua.edu.cn`）。条目级查重：`2310.12823`、标题 `AgentTuning` 在 `PAPERS.md` **0 命中**。 |
+
+## 581. CogVLM: Visual Expert for Pretrained Language Models
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | CogVLM: Visual Expert for Pretrained Language Models |
+| 作者（前 3） | Weihan Wang · Qingsong Lv · Wenmeng Yu（共 **16** 位，末位/通讯 Ming Ding（Zhipu）/ Jie Tang（Tsinghua）；机构 = **Tsinghua University** + **Zhipu AI** + **Beihang University**，见 PDF 首页脚注） |
+| 年份 | **2023**（abs `citation_date` = 2023/11/06；OpenAlex `publication_year=2024` = 会议出版年，两者口径不同、并列如实记录） |
+| 会议 / 期刊 | **NeurIPS 2024**（OpenAlex `type=conference-paper` / venue neural information processing systems / `publication_year=2024`） |
+| 被引数 | **1,508**（OpenAlex `10.48550/arxiv.2311.03079`，查询日 **2026-12-03**） |
+| arXiv / DOI | <https://arxiv.org/abs/2311.03079> ｜ `10.48550/arXiv.2311.03079` |
+| 一句话贡献 | 不采用「把图像特征映射进语言模型输入空间」的浅层对齐，而是在**冻结的预训练 LM 与图像编码器之间**、于 **attention 与 FFN 层**插入可训练的 **visual expert** 模块做**深度融合**，从而不牺牲 NLP 性能；CogVLM-17B 在 **17** 个经典跨模态基准（captioning / VQA / OCRVQA / POPE / MMMU / MathVista / grounding 等）上取得 SOTA（摘要口径）。 |
+| 与我们工作的关系 | **vision（主 · 视觉-语言融合）**：<b>动作</b>：对比「浅层投影对齐」vs「visual expert 深层融合」在 WaveView / 波形图读图上的增益，把融合深度作为受控变量；<b>判据</b>：读图类问答准确率 + 纯文本任务（MMLU）退化量。<br>**harness（次 · 双指标）**：<b>动作</b>：视觉指令微调后同时报跨模态与纯文本指标，防「视觉涨、语言塌」。<br>**designflow（次 · 读图保真）**：<b>动作</b>：出题保留必须看图的形态，用深度融合模型做「工具天花板」参照。 |
+| 首次收录 | **2026-12-03**（r329 · 09:0x） |
+| 核验状态 | abs 页 **`200`**（`citation_title` / `citation_date` / `citation_author` 逐字）+ OpenAlex **`200`**（1,508 / `conference-paper` / venue NeurIPS，查询日 2026-12-03）+ PDF **`200`**（13,620,269 B **>5MB，仅存 `/tmp`、不入 git**，`%PDF-` + `pdftotext` 可解析，首页脚注明文 Tsinghua / Zhipu AI / Beihang 与通讯 `ming.ding@zhipuai.cn` / `jietang@tsinghua.edu.cn`）。条目级查重：`2311.03079`、标题 `CogVLM` 在 `PAPERS.md` **0 命中**。 |
