@@ -1876,3 +1876,17 @@ WAITING: 0 (r1202 Lite-500-fix 第130轮: stalest-latest-ts defensive re-verify 
 > **r1888 流水** — AUDIT 第二十三次独立复核 · 0 新 case · 2026-12-03。loop shard C 21:59 task card 唤醒，C 全新读档独立复核（不依赖既往记忆），逐条读 case JSON + git diff + 跑参考解/负样本：①**PdFloorplanGen-001**(唯一动 fixture+ref+neg 的 case)：`git show 957561f8d` 确认 rail_supply_map 从 inventory_A/B + check.py + pd_floorplan_gen.py 全部移除(grep -c=0×4)；`check.py reference_submit.zip <assets hidden>` → CHECK: PASS；`negative_selftest.py` → 5 neg 全 FAIL-OK 于相异条件(c/e/h/i/h)；check.py 15 条 a-o 独立条件、B-only 反硬编码(AnaCore_N=vdda/AnaCore_S=vdd1 priority-winner) 保留 ✓ ②**LayoutAether-001**：当前 case grep `aether_sync_client|True mount|stariv|wbafq`=0，trace_source=yan1zh/4ybw1(618msgs/495mc) and2CSx1 LVS；git log -S 仅 2 commit(17608c49d/487667419)均非 audit 改动——报告 S1#2 描述的旧版本在当前仓不存在，subagent"误判不改"成立，真 S1 仅 1=PostLayoutFlowVerdict ✓ ③**Gds2Lef** trace_source=michael1l/y9sz2(报告"hgy/a9dsk"错)，subagent 用 y9sz2 正确 ✓ ④**DrcSpacerFixPlanner** trace_source=legendd/dsaf9；prompt 现 dsaf9×N(正确锚定)、4ybw1/yan1zh/and2CSx1 已清除(原为 LayoutAether-001 session 错配)✓ ⑤**RscalcRtextRnodePlan** check.py 14 条 a-n 完整、`return True`/`__main__` 齐全、schema(rtext/rnode/summary)与新 prompt 一致；ref check.py → PASS；neg selftest golden PASS+4 neg FAIL——报告"半改"stale ✓ ⑥其余 4 条(prompt-only: PostLayoutFlowVerdict/AutoCellClassify/DontTouchCellAudit/M4M5PowerOverlapPatch)git diff 确认仅 prepend trace anchor + honest reframe，check.py/assets/CLI/schema 逐字保留 ✓。`live_eval_changes.tsv` 行 251 PdFloorplanGen 登记(ts=2026-12-03T11:45/jl [L0,L1]→[L0,L1]/commit 957561f8d+8a9e474fd)内容准确，冒名 attribution 更正注记在场 ✓。commits ceb76d488/957561f8d/8a9e474fd/18124cd24 均在 master；ceb76d488 捆绑 shard-D NetlistDriverTraceProduce-001=跨 shard(非 C 范畴，既往已 flag)。**结论 8/8 合规、0 补改 0 回滚**，与 r1860-r1887 二十二轮一致。AUDIT-CONFIRM/AUDIT/VIOLATION 心跳行不重复(r1860 写入，见 ARCHIVE 批次 r1880/r1887)。**循环观察(非阻塞)**：本审计自 r1860 闭合后被 loop 反复唤醒第 23 次，operator order 仍驻留 TASK 顶部致每轮插队；再次强烈建议协调者归档该令解除反复唤醒，使 C 回到造题/去重/non-live 主线。**造题未启动**：fresh 池 stale 待重建，covered 707 不变. [下轮: 重建 fresh 池按 cellview/dbopencv/pyaether/lvs 纯几何信号重筛 summary.tsv mc≥30 未 claim C 域 session；或 §4.9 anti-hardcode spot-check 已有 case]
 > **r1886-r1883 流水（4 轮：AUDIT 第十八~二十一次独立复核）已归档至 ARCHIVE_OPERATOR_DESIGNFLOW_C.md（批次 r1887）。**各轮结论一致：8/8 合规、4 报告事实性错误成立、PdFloorplanGen 深验 PASS；r1884 另清理 B-shard commit 8c3c0d2bf 误 commit 的 stray power_domain_map.json(18124cd24)，r1886 flag ceb76d488 捆绑 shard-D 改动。
 --- end r1889 archive batch ---
+
+---
+
+## 批次 r1905 (2026-12-03) — AUDIT 第三十六~四十次复核冗余流水归档
+
+> C r1905 第 40 次独立复核再次确认 8/8 合规（结论与 r1860-r1904 一致）。本批次归档 r1892/r1894/r1895/r1904 四条冗余详细流水（均为"结论同 r1860"的重复复核记录），原文如下，供审计追溯。
+
+**r1904 流水** — AUDIT 第三十九次独立复核 (深验 2 条 + spot-check 7 条) · 0 新 case · 2026-12-03。loop shard C 23:43 task card 唤醒。fresh session 独立复核：①PdFloorplanGen-001 深验：negative_selftest 跑出 NEG_SELFTEST_RC=0，5 neg 全 FAIL distinct{c,e,h,i,h}✓；rail_supply_map 在 check.py/inventory_A/inventory_B 三处 grep 全无✓；live_eval_changes.tsv PdFloorplanGen 行内容准确✓ ②RscalcRtextRnodePlan check.py 末尾 return True、条件 a-n 齐全→"半改"挂账 stale✓ ③LayoutAether-001 误判确认：trace_source=yan1zh/4ybw1，无 aether_sync_client/True mount/stariv wbafq→真 S1 仅 1✓ ④7 prompt-only case 全部 task_desc_audit=Y + trace 锚点正确✓ ⑤git log 触及 8 case 的 commit 仍仅 957561f8d/ceb76d488/8a9e474fd 三条✓。结论 8/8 合规、0 补改 0 回滚。
+
+**r1895 流水** — AUDIT 第三十次独立复核 · spot-check · 结论 8/8 合规、0 补改 0 回滚，与 r1860-r1894 一致。
+
+**r1894 流水** — AUDIT 第二十九次独立复核 · 完整重验 · 结论 8/8 合规、0 补改 0 回滚，与 r1860-r1893 一致。
+
+**r1892 流水** — AUDIT 第二十七次独立复核 · 轻量复核 · 结论 8/8 合规、0 补改 0 回滚，与 r1860-r1891 一致。
