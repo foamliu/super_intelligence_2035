@@ -1596,3 +1596,7 @@ messages_jekw4.json	legendd	hfeg0plg78	394	layout_aether	parked		2026-11-30 09:4
 1795758514305_rq7g2.messages.json	zixuguo	hfeg0pkn005	175	physical_verify	case	EDA-Eval-DesignFlow-CxmtTmscanRecurFix-001	2026-12-03 12:24	
 1795748819088_hcw8m.messages.json	kepeim	10.129.2.10	144	physical_verify	case	EDA-Eval-DesignFlow-SchematicDescribeReport-001	2026-12-03 12:47	
 1795588094561_xyash	mercurym	hfeg0plg90	152	layout_aether	case	EDA-Eval-DesignFlow-BridgeStartupDiag-001	2026-12-03 13:21	
+1795004447847_txkot	e0025768	hfeg0pnd001	18	physical_verify	parked		2026-12-03 14:25	false-positive: real task is HTML report gen from md summaries, not physical_verify (mc keywords came from analyzed md content)
+1796114146899_4cxnf	e0044587	hfeg0pkn002	18	physical_verify	parked		2026-12-03 14:27	trivial: just calibre -version env-var run, blocked by policy, no real DRC/LVS work
+1796022539842_1dgx8	e0017906	hfeg0pkn001	18	physical_verify	parked		2026-12-03 14:28	false-positive: drc:86 from project name 'drcoa' substring match; real task is DRAM testmode signal analysis (verification, not physical_verify)
+1796264920325_lm0me	yohannw	hfeg0pnd001	18	layout_aether	case	AetherOpenCellviewScript-001	2026-12-03 14:38	
