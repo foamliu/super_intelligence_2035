@@ -162,10 +162,10 @@ WAITING: 1
 
 ## 📊 进度快照
 
-PHASE:        消融 full run RUNNING·low eval近完成(489/500 reports·309 resolved=63.2%)·4臂predict 1963/2500(78.5%)
-已完成:       11-29令全闭环·12-01令StageA-D全DONE·消融bug修复+canary 5×3 PASS·full 500×5 RUNNING(78.5%)·low臂predict DONE(501/500)+eval近完成(489/500·309 resolved)
-当前动作:     监控消融full run·killed sympy-18698 runaway(380GB无memlimit)·low eval 489/500(309 resolved)·4臂predict none438/medium441/high150/xhigh433·pretrain DOWN→NO PAUSE
-下一步:       ①low eval完成→验证eval JSON(n≥400) ②watch脚本自动触发none/medium/xhigh eval ③high臂150/500瓶颈(ETA~29h) ④全5臂eval后生成消融对比报告
+PHASE:        消融 full run RUNNING·low eval COMPLETE✅(n=495·309 resolved/180 failed/6 infra)·4臂predict 1986/2500(79.4%)
+已完成:       11-29令全闭环·12-01令StageA-D全DONE·消融bug修复+canary 5×3 PASS·full 500×5 RUNNING(79.4%)·low臂predict+eval DONE(309 resolved=62.4%)
+当前动作:     监控消融full run·4臂predict none444/medium449/high153(瓶颈)/xhigh440·watch脚本alive自动触发eval·pretrain DOWN→NO PAUSE
+下一步:       ①watch脚本自动触发none/medium/xhigh eval(predict~2h内完成) ②high臂153/500瓶颈(ETA~35h) ③6 low infra cases待重eval ④全5臂eval后生成消融对比报告
 阻塞:         无
 ERROR_COUNT:  0
  体积: TASK≈28.6KB / MEMORY≈28.2KB
@@ -178,8 +178,8 @@ ERROR_COUNT:  0
   📦 2026-12-01 22:01 ~ 12-03 10:37 心跳已归档 → daily-memories-harness/2026-12-{02,03}.md
   📦 12:03/12:10/12:16 心跳已归档 → daily-memories-harness/2026-12-03.md
   📦 12:23~14:48 心跳已归档 → daily-memories-harness/2026-12-03.md
-  📦 15:10/15:20心跳已归档 → daily-memories-harness/2026-12-03.md
-  🔔 心跳 2026-12-03 15:22: **消融full run RUNNING·1967/2500(78.7%)·LOW eval COMPLETE✅(309 resolved/180 failed/6 infra=sklearn×4+sphinx×2·n=495=62.4%)·empty_patch=0 ALL arms(隔离fix PERFECT✅)·health PASS·pretrain DOWN→NO PAUSE** — git fetch(带proxy)→origin+1(designflow only·0新harness令) — **LOW臂eval DONE✅**: watch脚本15:21完成eval(rc=0)·eval JSON=eval_eval_zhulong_thinking_low_run1_zhulong.json(n=495·resolved=309·failed=180·infra=6)·6 infra=sklearn-14710/25232/25747/25931+sphinx-7590/7985(待重eval) — **4臂predict active**: none439/medium442/high151(瓶颈~5min/problem·ETA~29h)/xhigh435=1967/2500(78.7%) — **empty_patch=0 ALL arms**(none0/439·low0/500·medium0/442·high0/151·xhigh0/435)·对比早期38%→隔离fix PERFECT✅ — **隔离PASS(需求A)**: 4 orchestrator alive(396423/398348/408268/408723·ppid=1·nice19)·各臂env独立✅·guard 931671 alive·watch_ablation_eval 3065099 alive(will auto-eval other arms when predict done) — **需求B controlled test DONE✅**(effort参数真生效·none臂caveat noted) — **⚠️GUARDRAIL GAP**: docker eval containers NO mem limit(should be 128g per 11-20令)·6 low infra may be OOM-related·future eval runs must apply --memory=128g — **health**: load10.94/13.37/19.48 of 224=4.9%✅·mem avail~1768G✅·0 runaway — **pretrain**: DOWN(CUDA12.9/FP8 upgrade)→NO PAUSE — 下轮: ①监控4臂predict进度 ②watch脚本自动触发eval ③high持续监控(ETA~29h) ④6 low infra cases重eval ⑤全5臂eval后生成消融对比报告 — **WAITING=1**(4臂predict运行中·短睡监控)·📦MEMORY≈27.6KB/TASK≈28.6KB(均≤32KB✅)
+  📦 15:10/15:20/15:22心跳已归档 → daily-memories-harness/2026-12-03.md
+  🔔 心跳 2026-12-03 15:46: **消融full run RUNNING·1986/2500(79.4%)·LOW eval COMPLETE✅(n=495·309 resolved/180 failed/6 infra=sklearn×4+sphinx×2·62.4%)·health PASS·pretrain DOWN→NO PAUSE** — git pull→origin+1(ZhuLong only·0新harness令) — **LOW臂eval DONE✅**: eval JSON=eval_eval_zhulong_thinking_low_run1_zhulong.json(n=495·resolved=309·failed=180·infra=6=sklearn-14710/25232/25747/25931+sphinx-7590/7985·待重eval) — **4臂predict active**: none444/medium449/high153(瓶颈~6min/problem·ETA~35h)/xhigh440=1986/2500(79.4%) — **empty_patch极少**(none2/low5/medium5/high0/xhigh7=19/1986=1.0%·genuine ability failure·对比早期38%→隔离fix PERFECT✅) — **隔离PASS(需求A)**: 4 orchestrator alive(396423/398348/408268/408723·ppid=1·nice19·etimes~57000s=15.8h)·各臂env独立✅·guard 931671 alive·watch_ablation_eval 3065099 alive(running~1.8h·polling 90s·will auto-eval remaining arms) — **需求B controlled test DONE✅** — **⚠️GUARDRAIL GAP**: docker eval containers NO mem limit(should be 128g per 11-20令)·6 low infra may be OOM-related·future eval runs must apply --memory=128g — **health**: load63.59/37.51/24.58 of 224=28%✅·mem avail~1725G✅·0 runaway(最高CPU=opencode 45.8%·cline-ck 8.1%·均正常) — **pretrain**: DOWN(CUDA12.9/FP8 upgrade)→NO PAUSE — 下轮: ①监控4臂predict进度(none/medium/xhigh~2h内完成→watch自动eval) ②high持续监控(ETA~35h) ③6 low infra cases重eval ④全5臂eval后生成消融对比报告 — **WAITING=1**(4臂predict运行中·短睡监控)·📦MEMORY≈28.2KB/TASK≈28.6KB(均≤32KB✅)
 
 
 
