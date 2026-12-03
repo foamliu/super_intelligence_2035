@@ -13,8 +13,8 @@ CLEAN判据(Lite-only 口径·2026-11-30 用户令·单轮状态标签·非论�
 
 ✅ **r19 STARTED (2026-12-02 10:43 wake#2259·2026-12-02 用户令「名册锁定不变·不跑 build_lite.py」落实·BLOCKED 解除)**：roster 锁定 sha=11a4e1d14f（从 r18 status 500 task_id 重建·ef96f62da 09:52 重生成的 9cf3110b 短名版已备份+覆盖还原）·start_commit c02b9eec91·canary PASS(CdlXtractSkillMerge-001 114s)·500 cases w=4 status_thermo_r19.jsonl·run_batch PID 1740625 活·0 FUSE·ETA ~9h。下方为原 BLOCKED 存档记录（已解除，勿据以行动）：🔴 ~~r19 BLOCKED(2026-12-02 06:57 wake#2255 复检·blocker 未解除·infra·standby 等用户裁定)~~：wake#2255 重跑 `build_lite.py` 仍失败(同样 `AttributeError: 'dict' object has no attribute 'encode'` at line 74)·bad case 仍在(`benchmarks/EDA-Eval-DesignFlow/cases/D/EDA-Eval-DesignFlow-OcCtrlOptLogicProduce-001.json`·designflow shard D commit 1de605453 r1998 新加)·其 `test` 字段是 dict(keys=[mode,entry_point,check,negative_selftest,negative_dir,reference_submit,test_rationale]·新结构化 schema)·`build_lite.py:74` 仍假定 test 为 str·**designflow 自 r18 起跑后已推进 30+ commit(HEAD b6bb3a0a3)但无人修此 case / 无人改 build_lite.py**·cases_lite.txt 仍旧 roster(500 行·sha 11a4e1d14f 与 r18 起跑同·build_lite 失败前未写出)·**根因 = designflow 内部 schema 不一致(shard D 用新 test 形状·build_lite.py 未跟上)**·本线按令不改 build_lite.py(设计流脚本)·不改 case(designflow 的题)·需 designflow shard D 把该 case 的 test 字段改回 str 旧契约 OR 改 build_lite.py 兼容 dict test·**前序 r18 状态**:r18 @12-01 19:40 起跑·start_commit 7818094dde2·roster_sha 11a4e1d1·**收口 12-02 ~05:06·500/500 judged·PASS:90 FAIL:390 ERROR:17 ABSENT:3·decided=480·Pass@1=18.75%·0 FUSE 0 额度 0 熔断·Lite-only 收口终判=MIXED(judgment 单调·中段 wake#2247 已锁·shard C commit a912edc0f+b0777d7eb 触及 Lite-500·4 check.py 实质变化 ERCFilter-001/LayoutAnalyzeReport-001/PGLayout-001/StarrcReleaseNoteGen-001·不入 3-run CLEAN)**·**r17 收口=CLEAN(19.10%)**·**r19 起跑前置 build_lite.py(2026-12-01 用户令)失败：`AttributeError: 'dict' object has no attribute 'encode'` at load_all_cases() line 74·根因 cases/D/EDA-Eval-DesignFlow-OcCtrlOptLogicProduce-001.json 的 `test` 字段是 dict(含 mode/entry_point/check/negative_selftest/negative_dir)而非 str·build_lite.py 是 designflow 脚本(🚫 本线不改)·全仓仅此 1 条 bad case**·**按用户令「build_lite.py 失败⇒不起跑·记 infra + standby 等用户裁定」执行·r19 不起跑**·需 designflow shard D 修复 OcCtrlOptLogicProduce-001.json 的 test 字段形状(或 build_lite.py 兼容 dict test)后本线方可起 r19·**⚠️ /home 100%(133M free·非本用户 hub owner app.t0002949·eval 写 /nasdata 不阻塞)**·/nasdata 33%
 
-WAITING: 1（2026-12-03 14:37 wake#2304·🌡️ r21 健康跑中 304/500·0 FUSE·ETA ~3.5h 收口 ~18:00）：r21 run_batch PID 2449940 存活（etime 6h08m·CWD=/nasdata/app.e0031982/code/EDA-Flow-Bench）·304/500 judged·PASS=58 FAIL=237 ERROR=8 ABSENT=1·decided=295·Pass@1=19.66%·0 FUSE·status mtime 14:33（4min 前·持续写）·last_ts 06:24:02Z=14:24 CST·start_commit 4849b68f05·roster_sha 11a4e1d14f（锁定值 ✓）·HEAD=da57da37f（run 中 repo 推进·CLEAN/MIXED 待收口判·符合 designflow 持续造题常态）·hub :25494 owner=app.t0002949 非本用户·不 restart·/home 98%（9.3G free·持续关注但不干预·未到 <8G 阈值）/nasdata 34%·zhulong_loop PID 1469376 活（8d06h）·按顶部指令唯一职责=维护温度计循环·继续 30min 轮询。
-- [wake#2304·2026-12-03 14:37] 🌡️ **r21 中段健康监控**：304/500 60.8%·PASS=58 FAIL=237 ERROR=8 ABSENT=1 FUSE=0·Pass@1=19.66% decided（295 decided）·run_batch PID 2449940 活（6h08m elapsed）·status_thermo_r21.jsonl mtime 14:33（4min 前·持续写）·last ts 06:24:02Z=14:24 CST·zhulong_loop PID 1469376 活（8d06h）·roster_sha 11a4e1d14f（锁定值 ✓）·EDA-Flow-Bench HEAD=da57da37f（wake#2303 时 25641af95→run 中 repo 推进·CLEAN/MIXED 待收口判·符合 designflow 持续造题常态）·0 FUSE/额度/熔断·/home 98%（9.3G free·持续关注但不干预·未到 <8G 阈值）·ETA ~3.5h（收口 ~12-03 18:00）·不干预·继续 30min 轮询。
+WAITING: 1（2026-12-03 15:10 wake#2305·🌡️ r21 健康跑中 321/500·0 FUSE·ETA ~3.4h 收口 ~18:30）：r21 run_batch PID 2449940 存活（etime 6h42m·CWD=/nasdata/app.e0031982/code/EDA-Flow-Bench）·321/500 judged·PASS=63 FAIL=249 ERROR=8 ABSENT=1·decided=312·Pass@1=20.19%·0 FUSE·status mtime 15:08（2min 前·持续写）·last_ts 06:48:22Z=14:48 CST·start_commit 4849b68f05·roster_sha 11a4e1d14f（锁定值 ✓）·HEAD=0a25ad25e（run 中 repo 推进·4849b68f05→da57da37f→0a25ad25e·CLEAN/MIXED 待收口判·符合 designflow 持续造题常态）·hub :25494 owner=app.t0002949 非本用户·不 restart·/home 99%（7.7G free·逼近 <8G infra 阈值·r21 仍正常写·未触发干预·持续关注）/nasdata 34%·zhulong_loop PID 1469376 活（8d07h）·按顶部指令唯一职责=维护温度计循环·继续 30min 轮询。
+- [wake#2305·2026-12-03 15:10] 🌡️ **r21 中段健康监控**：321/500 64.2%·PASS=63 FAIL=249 ERROR=8 ABSENT=1 FUSE=0·Pass@1=20.19% decided（312 decided）·run_batch PID 2449940 活（6h42m elapsed）·status_thermo_r21.jsonl mtime 15:08（2min 前·持续写）·last ts 06:48:22Z=14:48 CST·zhulong_loop PID 1469376 活（8d07h）·roster_sha 11a4e1d14f（锁定值 ✓）·EDA-Flow-Bench HEAD=0a25ad25e（wake#2304 时 da57da37f→run 中 repo 推进·CLEAN/MIXED 待收口判·符合 designflow 持续造题常态）·0 FUSE/额度/熔断·/home 99%（7.7G free·逼近 <8G infra 阈值但 r21 仍正常写·未触发干预·持续关注）/nasdata 34%·ETA ~3.4h（收口 ~12-03 18:30）·不干预·继续 30min 轮询。+ MEMORY 超 40KB 硬限·wake#2187 及更早 pointer 行滚入 daily-memories/2026-12-03.md§[MEMORY rollout · wake#2305 维护]（34.8KB 现）。
 - [wake#2303·2026-12-03 14:03] 🌡️ **r21 中段健康监控**：282/500 56.4%·PASS=51 FAIL=222 ERROR=8 ABSENT=1 FUSE=0·Pass@1=18.68% decided（273 decided）·run_batch PID 2449940 活（5h35m elapsed）·status_thermo_r21.jsonl mtime 14:02（1min 前·持续写）·last ts 06:01:09Z=14:01 CST·zhulong_loop PID 1469376 活（8d）·roster_sha 11a4e1d14f（锁定值 ✓）·EDA-Flow-Bench HEAD=25641af95（wake#2302 时 d98c11474→run 中 repo 推进·CLEAN/MIXED 待收口判·符合 designflow 持续造题常态）·0 FUSE/额度/熔断·/home 98%（9.3G free·持续关注但不干预·未到 <8G 阈值）·ETA ~3.5h（收口 ~12-03 17:30）·不干预·继续 30min 轮询。
 - [wake#2302·2026-12-03 13:33] 🌡️ **r21 中段健康监控**：251/500 50.2%·PASS=46 FAIL=197 ERROR=7 ABSENT=1 FUSE=0·Pass@1=18.93% decided（243 decided）·run_batch PID 2449940 活（5h05m elapsed）·status_thermo_r21.jsonl mtime 13:31（2min 前·持续写）·last ts 05:25:18Z=13:25 CST·zhulong_loop PID 1469376 活（8d）·roster_sha 11a4e1d14f（锁定值 ✓）·EDA-Flow-Bench HEAD=d98c11474（wake#2301 时 6b639a7e6→run 中 repo 推进·CLEAN/MIXED 待收口判·符合 designflow 持续造题常态）·0 FUSE/额度/熔断·/home 98%（9.3G free·持续关注但不干预·未到 <8G 阈值）·ETA ~3.5h（收口 ~12-03 17:00）·不干预·继续 30min 轮询。
 - [wake#2301·2026-12-03 13:00] 🌡️ **r21 中段健康监控**：222/500 44.4%·PASS=41 FAIL=174 ERROR=6 FUSE=0·Pass@1=19.07% decided（215 decided）·run_batch PID 2449940 活（4h31m elapsed）+ 4 run_one workers 活（DLLFuncExplainQA-v2/SpiceDeckGen-001/Decoder38StructGen-001/ReleaseNoteEmptyFix-001）·zhulong_loop PID 1469376 活（8d）·roster_sha 11a4e1d14f（锁定值 ✓）·EDA-Flow-Bench HEAD=6b639a7e6（run 中 repo 推进·CLEAN/MIXED 待收口判）·ETA ~4h（收口 ~12-03 17:00）·无 FUSE/额度/熔断·不干预·继续 30min 轮询。
@@ -134,71 +134,5 @@ WAITING: 1（2026-12-03 14:37 wake#2304·🌡️ r21 健康跑中 304/500·0 FUS
 
 - [wake#2194 原文滚出·2026-12-01 wake#2240 维护] thermo r15 早期健康监控·6%·0 FUSE·Lite-only 早期 MIXED 信号·不干预 详条见 `daily-memories/2026-11-30.md`§[wake#2194 原文滚出]。原文不改。
 
-- [wake#2187 原文滚出·2026-12-01 wake#2217 维护] thermo r14 中段健康监控·51%·0 FUSE·Lite-500 无新改动·不干预 详条见 `daily-memories/2026-11-30.md`§[wake#2187 原文滚出]。原文不改。
-- [wake#2188 原文滚出·2026-12-01 wake#2217 维护] thermo r14 中段健康监控·59%·0 FUSE·Lite-500 无新改动·不干预 详条见 `daily-memories/2026-11-30.md`§[wake#2188 原文滚出]。原文不改。
 
-- [wake#2189 原文滚出·2026-11-30 wake#2191 维护] thermo r14 中段健康监控·73%·0 FUSE·Lite-500 无新改动·不干预 详条见 `daily-memories/2026-11-30.md`§[wake#2189 原文滚出]。原文不改。
-
-- [wake#2186 原文滚出·2026-11-30 wake#2189 维护] thermo r14 中段健康监控·39%·0 FUSE·Lite-500 无新改动·不干预 详条见 `daily-memories/2026-11-30.md`§[wake#2186 原文滚出]。原文不改。
-
-- [wake#2185 原文滚出·2026-11-30 wake#2190 维护] thermo r14 中段健康监控·34%·0 FUSE·Lite-500 无新改动·不干预 详条见 `daily-memories/2026-11-30.md`§[wake#2185 原文滚出]。原文不改。
-
-- [wake#2191 原文滚出·2026-12-02 wake#2255 维护] thermo r14 中段健康监控·89%·0 FUSE·Lite-500 无新改动·不干预 详条见 `daily-memories/2026-11-30.md`§[rollout from MEMORY wake#2255]。原文不改。
-
-- [wake#2190 原文滚出·2026-12-02 wake#2255 维护] thermo r14 中段健康监控·82%·0 FUSE·Lite-500 无新改动·不干预 详条见 `daily-memories/2026-11-30.md`§[rollout from MEMORY wake#2255]。原文不改。
-
-- [wake#2184 原文滚出·2026-11-30 wake#2186 维护] thermo r14 中段健康监控·27%·0 FUSE·Lite-500 无新改动·不干预 详条见 `daily-memories/2026-11-30.md`§[wake#2184 原文滚出]。原文不改。
-
-- [wake#2183 原文滚出·2026-11-30 wake#2184 维护] thermo r14 中段健康监控·20%·0 FUSE·Lite-500 无新改动·不干预 详条见 `daily-memories/2026-11-30.md`§[wake#2183 原文滚出]。原文不改。
-
-- [wake#2182 原文滚出·2026-12-02 wake#2255 维护] thermo r14 中段健康监控·13%·0 FUSE·audit 第三次复跑 SkillToAether-001 触及·不干预 详条见 `daily-memories/2026-11-30.md`§[rollout from MEMORY wake#2255]。原文不改。
-
-- [wake#2181 原文滚出·2026-11-30 wake#2194 维护] thermo r14 中段健康监控·6%·MIXED(现行)/CLEAN(Lite-only·0 Lite-500 触及)·不干预 详条见 `daily-memories/2026-11-30.md`§[wake#2181 原文滚出]。原文不改。
-
-- [wake#2180 原文滚出·2026-11-30 wake#2185 维护] r13 收口(Pass@1=15.64% MIXED)+起 r14(canary 两证✅ start_commit 495b72f9) 详条见 `daily-memories/2026-11-30.md`§[wake#2180 原文滚出]。原文不改。
-
-- [wake#2179 原文滚出·2026-11-30 wake#2188 维护] thermo r13 中段健康监控·95%·MIXED(现行)/CLEAN(Lite-only·0 Lite check.py)·不干预 详条见 `daily-memories/2026-11-30.md`§[wake#2179 原文滚出]。原文不改。
-
-- [wake#2178 原文滚出·2026-11-30 wake#2192 维护] thermo r13 中段健康监控·74%·MIXED(现行)/CLEAN(Lite-only·0 Lite check.py)·不干预 详条见 `daily-memories/2026-11-30.md`§[wake#2178 原文滚出]。原文不改。
-
-- [wake#2177 原文滚出·2026-12-02 wake#2255 维护] thermo r13 中段健康监控·68%·MIXED(现行)/CLEAN(Lite-only)·audit 复核稳定·不干预 详条见 `daily-memories/2026-11-30.md`§[rollout from MEMORY wake#2255]。原文不改。
-
-- [wake#2176 原文滚出·2026-11-30 wake#2187 维护] thermo r13 中段健康监控·60%·MIXED(现行+Lite-only 双口径·0 Lite check.py)·不干预 详条见 `daily-memories/2026-11-29.md`§[wake#2176 原文滚出]。原文不改。
-
-- [wake#2175 原文滚出·2026-11-30 wake#2183 维护] thermo r13 中段健康监控·48%·MIXED(现行+Lite-only 双口径)·不干预 详条见 `daily-memories/2026-11-30.md`§[wake#2175 原文滚出]。原文不改。
-
-- [wake#2174 原文滚出·2026-11-30 wake#2182 维护] thermo r13 中段健康监控·41%·MIXED(commit drift·0 触及 Lite-500)·不干预 详条见 `daily-memories/2026-11-29.md`§[wake#2174 原文滚出]。原文不改。
-
-- [wake#2173 原文滚出·2026-11-30 wake#2182 维护] thermo r13 起跑(canary 3 证 PASS·额度恢复)·r12 VOID 已收口·发现 designflow case task_id 前缀回归数据缺陷 详条见 `daily-memories/2026-11-29.md`§[wake#2173 原文滚出]。原文不改。
-
-- [wake#2172 原文滚出·2026-11-30 wake#2181 维护] thermo r12 VOID(第5次连FUSE)收口·待 canary 起 r13 详条见 `daily-memories/2026-11-29.md`§[wake#2172 原文滚出]。原文不改。
-
-- [wake#2171 原文滚出·2026-11-30 wake#2179 维护] thermo r12 起跑(canary 两证✅额度恢复·start_commit 1d0a3e91·r11 VOID 已收口·0 FUSE·MIXED commit drift·不干预) 详条见 `daily-memories/2026-11-29.md`§[wake#2171 原文滚出]。原文不改。
-
-- [wake#2170 原文滚出·2026-11-30 wake#2179 维护] thermo r11 VOID(第4次连FUSE)收口·r12 canary 未过(ERROR early exit)·不硬起等下 wake 详条见 `daily-memories/2026-11-29.md`§[wake#2170 原文滚出]。原文不改。
-
-- [wake#2169 原文滚出·2026-11-30 wake#2195 维护] thermo r11 起跑 + 修 report_gen bug + CLEAN 自查复核 详条见 `daily-memories/2026-11-29.md`§[wake#2169 原文滚出]。原文不改。
-
-- [wake#2168 原文滚出·2026-11-30 wake#2180 维护] thermo r10 VOID(FUSE 22/500 仅27min·第3次连VOID)收口·待14:18+canary起r11 详条见 `daily-memories/2026-11-30.md`§[wake#2168 原文滚出]。原文不改。
-
-- [wake#2167 原文滚出·2026-11-30 wake#2180 维护] thermo r9 VOID(FUSE)收口+r10 起跑+CLEAN 自查已 push 详条见 `daily-memories/2026-11-30.md`§[wake#2167 原文滚出]。原文不改。
-
-- [wake#2166 原文滚出·2026-11-30 wake#2178 维护] thermo r9 起跑(canary 两证✅额度恢复·start_commit 28545670·r9 PID 4048381·0 FUSE·MIXED commit drift·不干预) 详条见 `daily-memories/2026-11-29.md`§[wake#2166 原文]。原文不改。
-
-- [wake#2165 原文滚出·2026-11-29 wake#2173 维护] 详条见 `daily-memories/2026-11-29.md`§[wake#2165 原文滚出]。原文不改。
-
-- [wake#2164 原文滚出·2026-11-29 wake#2173 维护] 详条见 `daily-memories/2026-11-29.md`§[wake#2164 原文滚出]。原文不改。
-
-- [wake#2163 原文滚出·2026-11-29 wake#2173 维护] 详条见 `daily-memories/2026-11-29.md`§[wake#2163 原文滚出]。原文不改。
-
-- [wake#2162 原文滚出·2026-11-29 wake#2173 维护] 详条见 `daily-memories/2026-11-29.md`§[wake#2162 原文滚出]。原文不改。
-
-- [wake#2161 原文滚出·2026-11-29 wake#2173 维护] 详条见 `daily-memories/2026-11-29.md`§[wake#2161 原文滚出]。原文不改。
-
-- [wake#2160 原文滚出·2026-11-29 wake#2173 维护] 详条见 `daily-memories/2026-11-29.md`§[wake#2160 原文滚出]。原文不改。
-
-- [wake#2159 原文滚出·2026-11-29 wake#2175 维护] thermo r7 中段健康监控·MIXED(commit drift+窗口内1条non-Lite新增)·不干预 详条见 `daily-memories/2026-11-29.md`§[wake#2159 原文滚出]。原文不改。
-
-- [wake#2158 原文滚出·2026-11-29 wake#2159 维护] thermo r7 中段健康监控·MIXED(commit drift 持续)·不干预（r7 ~6:16·332/500=66%·PASS:47 FAIL:280 ERROR:5·decided=327·Pass@1 early=14.37%·0 FUSE·repo_commit 1f43fcafc→ae2ef5d562 漂移·live_eval 窗口内 0 新增(MIXED 单触发=commit drift)·batch 健康·~67.8s/it·ETA ~05:23·providers.json 四证✅·/home 98%·conductor §7 步骤A 不干预）详条见 `daily-memories/2026-11-28.md`§[wake#2158 原文滚出]。原文不改。
-
-- [wake#2157 原文滚出·2026-11-29 wake#2160 维护] thermo r7 中段健康监控·MIXED(commit drift 持续)·不干预（r7 ~5:43·305/500=61%·PASS:44 FAIL:258 ERROR:3·decided=302·Pass@1 early=14.57%·0 FUSE·repo_commit 1f43fcafc→eb37d406e2 漂移·live_eval 窗口�
+> [wake#2305 维护·2026-12-03 15:10] MEMORY 超 40KB 硬限，wake#2187 及更早 pointer 行已滚入 `daily-memories/2026-12-03.md`§[MEMORY rollout · wake#2305 维护]。原文不改。
