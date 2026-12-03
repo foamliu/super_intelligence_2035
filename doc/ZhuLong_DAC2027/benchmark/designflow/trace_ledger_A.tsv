@@ -1095,4 +1095,4 @@ gfd5i	max7c	hfeg0pkn004	10	verification	case	SimReportDiff-001	2026-12-01 16:59
 1796087293376_myv0v	e0045144	hfeg0pkn004	87	eda_other	case	EDA-Eval-DesignFlow-AccAutoConnectAuditProduce-001	2026-12-03 14:32	
 1796124367091_mg24q.messages.json	e0039602	hfeg0plg75	447	digital	parked		2026-12-03 14:57	NA: verilog_lib_trans_v3 skill session. User asks = (1) parallelism feasibility analysis (tell me can you parallelize conversion+sim-fix), (2) what inputs needed besides netlist, (3) refine SKILL.md pre-run checklist (add output-dir 4->5-6 items). plan_batches.py pre-existed (read not written). No judgeable produce deliverable; doc-refinement too thin/S1-risk. Q&A+skill-doc-edit = NA. r1920 probe.
 1796268549095_xfpw4	xrxiong	hfeg0pkn004	64	eda_other	case	EDA-Eval-DesignFlow-NetlistExtractSkillProduce-001	2026-12-03 16:02	
-1796208705146_9by4v	wellesc	hfeg0pkn002	484	digital	claimed		2026-12-03 16:43	
+1796208705146_9by4v	wellesc	hfeg0pkn002	484	digital	case	StdcellVerilogConvertProduce-001	2026-12-03 17:08	
