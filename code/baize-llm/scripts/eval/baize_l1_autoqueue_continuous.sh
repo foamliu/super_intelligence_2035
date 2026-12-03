@@ -62,8 +62,15 @@ step_time_sec() {
 check_train_health() {
   local pid; pid=$(find_train_pid)
   local st; st=$(step_time_sec)
-  echo "$(ts) train PID=${pid:-none} step=${st}s (thresh 7.4s)" | tee -a "$LOG"
-  awk "BEGIN{exit !(${st:-99.99} <= 7.4)}"
+  # Threshold raised from 7.4s → 12.0s on 2026-12-03:
+  # FP8 tensorwise was disabled (4 crashes @ iter 404205, amax fix failed).
+  # bf16_mixed only runs at ~8.5-9.0s/step (vs ~7.0s with FP8).
+  # The old 7.4s gate would permanently block ALL evals under bf16_mixed.
+  # 12.0s accommodates bf16_mixed with margin; >12s indicates real problems
+  # (NCCL/GPU/OOM).  Eval is CPU-only (nice 19, -t 4) so minimal train impact.
+  local thresh=12.0
+  echo "$(ts) train PID=${pid:-none} step=${st}s (thresh ${thresh}s)" | tee -a "$LOG"
+  awk "BEGIN{exit !(${st:-99.99} <= ${thresh})}"
 }
 
 ckpt_stable() {

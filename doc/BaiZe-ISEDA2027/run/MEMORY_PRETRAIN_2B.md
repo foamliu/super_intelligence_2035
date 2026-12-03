@@ -1,23 +1,33 @@
 WAITING: 0
 
-## 进度快照（#4039 · 2026-12-03 12:28）
+## 进度快照（#4040 · 2026-12-03 12:36）
 
-**S2 训练 RESTART#4 from iter_0404000 · FP8 DISABLED · bf16_mixed only ✅**：
-- **crash#4 根因**：restart#3（#4038, 11:33 从 404000 resume）虽加了 `--fp8-amax-compute-algo max --fp8-amax-history-len 10`，但仍在 **iter 404205** FP8 tensorwise overflow → Inf grad norm → crash（第 4 次同根因崩溃）。**结论：FP8 tensorwise 对 S2 blend（code40/math20 高比例 → 激活分布 diverse）从根本上不兼容，amax fix 无效。**
-- **修复（restart#4）**：`common.env` 改 `FP8_RECIPE=""`（彻底关闭 FP8），`PRECISION=bf16_mixed` only；`s1.env` 改 `BLEND_TSV=blend_s2_preblend.tsv`（永久切 S2 blend，不再靠外部 env 覆盖）。dry-run 确认 `fp8=` 为空。
-- **restart#4**：12:17:30 CST 从 iter_0404000 resume，S2 blend（180 shards），bf16_mixed only。checkpoint loaded ✅，NCCL ✅，datasets ✅。
-- **当前状态**：iter 404040/700000 · step time 收敛中 15.9s→9.97s→8.86s→9.01s（稳定 ~9.0s，**高于 7.4s gate 但为 FP8 off 预期值**，common.env 注释 ~9-10s/step）· loss~1.486 stable · LR=2e-5 warmup（从 resume 点重新 warmup 2000 步，peak 1e-3 @ iter 406000）· grad norm 0.062-0.099 · 0 NaN / 0 skip · GPU 8/8 100% ~77GB · .29 avail=1307G swap=7G/0free · .12 avail=1273G swap=1G/6free。
-- **参考来源**：data MEMORY_DATA.md R1512 确认「崩溃是 FP8 非 OOM」；common.env 注释记录 crash#1-#4 均在 iter 404205 FP8 overflow。
+**S2 训练 RESTART#4 from iter_0404000 · FP8 DISABLED · bf16_mixed only ✅ 健康运行中**：
+- **当前状态**：iter 404070/700000 · step time 稳定 ~8.3-9.0s（avg6≈8.7s，**FP8 off 预期值 ~9s/step**，高于旧 7.4s gate 但无 FP8 overflow 风险）· loss~1.475-1.493 stable · LR=3.5e-5 warmup（ramping → peak 1e-3 @ iter 406000）· grad norm 0.061-0.099 · **0 NaN / 0 skip** · GPU 8/8 98-100% ~77GB · .29 avail=1240G swap=7G/0free · load=23.6。
+- **训练进程**：PID 102441 (train.sh s1) + torchrun 2-node (.29 master + .12 worker)，etimes ~900s（12:17:30 启动），健康。
 
-**L1 评测**：**400k DONE ✅ harness_avg=60.50%** | 390k=60.62% | eval_next=410k
+**🔴 本轮修复 — autoqueue step-time gate 7.4s → 12.0s**：
+- **问题**：`baize_l1_autoqueue_continuous.sh` 的 `check_train_health()` 硬编码 7.4s 阈值。FP8 disabled 后 step time 永久 ~8.5-9.0s → **410k 及所有后续 10k eval 将被永久阻塞**（autoqueue 会无限 pause 10min retry）。
+- **修复**：阈值改为 12.0s（容纳 bf16_mixed ~9s + 安全边际；>12s 才表示真异常 NCCL/GPU/OOM）。eval 是 CPU-only（nice 19, -t4），对 GPU 训练影响极小。
+- **执行**：kill 旧 autoqueue（PID 1952828）→ restart 新 autoqueue（PID 1498708, 12:36:28）→ 验证 log `=== started ===` + `[idle] no new ckpt` ✅。
+- **影响**：410k ckpt 落盘后（ETA ~14h）autoqueue 将正常 pick up 并 eval，不再被 7.4s gate 阻塞。
+
+**⚠️ 跨线协调 — data AT throttle watcher 阈值需更新**：
+- data MEMORY_DATA.md R1522 记录：AgentTrove 分词被 SIGSTOP'd，throttle watcher 等 `avg10<7400ms` 才 SIGCONT。
+- **问题**：FP8 disabled 后 step time 永久 ~8.5-9.0s > 7400ms → **AT 分词将永远 SIGSTOP'd**，D1 数据准备阻塞。
+- **建议 data 更新**：throttle 阈值从 7400ms 改为 10000ms（与 bf16_mixed regime 匹配）。D1 ETA ~Dec 25，仍有 ~3 周，但分词需尽快恢复。
+
+**L1 评测**：**400k DONE ✅ harness_avg=60.50%** | 390k=60.62% | eval_next=410k（autoqueue alive PID 1498708, gate=12.0s）
 
 **待决策（✅ 全部放行 · 2026-12-02 用户令）**：D1 LR 1e-3→1e-5(100x) / D2 1e-5 恒定 / D2-6 YaRN 5e-6(200步) — 已放行 | D1+D2 计划书 #3791 五条意见 — 已放行 | D2 packing 补丁 #3833 审阅通过 — 已放行
 
-**当前动作**：训练 restart#4 运行中（bf16_mixed only）；commit config changes（common.env FP8 off + s1.env S2 blend permanent）；push。
+**当前动作**：① autoqueue gate 修复+重启完成 ② commit autoqueue 脚本修改 ③ push。
 
-**下一步**：① 监控 step time 稳定在 ~9s（FP8 off 预期，高于 7.4s gate 但无 FP8 overflow 风险）；② 406k ckpt save + LR peak；③ 410k eval auto-pick；④ 若用户要求恢复 7.4s 吞吐 → 需排查 FP8 兼容性（可能需 per-tensor 或 delay scaling 替代 tensorwise）；⑤ D1/D2 follows S2 completion (~700k)
+**下一步**：① 监控 step time 稳定 ~9s + LR warmup 完成 @406k；② 406k ckpt save + LR peak 1e-3；③ 410k eval auto-pick（gate=12.0s，不再阻塞）；④ 若用户要求恢复 7.4s 吞吐 → 需排查 FP8 替代方案（per-tensor / delay scaling）；⑤ D1/D2 follows S2 completion (~700k, ETA ~2027-01-10 at 9s/step)
 
 ---
+
+> 📦 #4039（2026-12-03 12:28, S2 restart#4 from 404000·FP8 DISABLED bf16_mixed only·iter 404040·step~9.0s·loss~1.486·0NaN/0skip·GPU 100%·config committed·MEMORY 27.1KB）→ daily-memories/2026-12-03.md
 
 > 📦 #4038（2026-12-03 11:40, S2 restart#3 from 404000·FP8 amax fix(max+history=10)·crash#4 @404205 FP8 overflow again·amax fix FAILED·FP8 fundamentally incompatible with S2 blend·MEMORY 26.8KB）→ daily-memories/2026-12-03.md
 
