@@ -1605,3 +1605,5 @@ messages_jekw4.json	legendd	hfeg0plg78	394	layout_aether	parked		2026-11-30 09:4
 1796263505344_atvur.messages.json	xrxiong	hfeg0plg74	80		parked		2026-12-03 15:27	false positive C domain: Finesim sim/stimulus task (D/B shard), aether:45 keyword pollution
 1795501803968_kxveu.messages.json	e0024852	hfhds201	52	layout_aether	case	EDA-Eval-DesignFlow-ViaMoveGdsVerify-001	2026-12-03 15:38	
 1794362986412_knsmj.messages.json	cadmin	hfeg0plg99	17	layout_virtuoso	case	EDA-Eval-DesignFlow-StrmInWarningAudit-001	2026-12-03 17:05	B->C transfer (B parked out-of-domain not spice); real=strmIn Virtuoso GDS-import log warning audit=layout_virtuoso; case delivered r1864
+1796022812068_1y3fk.messages.json	oshen	hfeg0pbn17	59	layout_aether	parked		2026-12-03 17:22	permission denied on /home/oshen/.config/cline/sessions (e0031982 cannot read)
+1796042482168_j65an.messages.json	e0025768	hfeg0pnd001	57	layout_aether	case	EDA-Eval-DesignFlow-TraceCorpusDeptReport-001	2026-12-03 17:41	
