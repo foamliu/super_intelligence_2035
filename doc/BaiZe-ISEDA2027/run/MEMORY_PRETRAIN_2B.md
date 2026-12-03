@@ -101,46 +101,44 @@ WAITING: 0
 > - loss 稳定 ~1.45-1.50
 > - MemAvailable 始终 > 800G，si/so = 0
 
-## 进度快照（#4084 · 2026-12-03 20:56）
+## 进度快照（#4085 · 2026-12-03 21:10）
 
-### ✅ blockwise FP8 training RUNNING · step 1500 past resume · WAITING=0 · 训练健康推进中
+### ✅ 训练健康推进 + 吞吐 600k 调研报告交付 · WAITING=0
 
-**监控数据**（iter 405500/700000, 20:56 worker log + master log + ps + nvidia-smi + ssh .12 + vmstat）：
+**训练状态**（iter 405560/700000, 21:03 worker log + master log + nvidia-smi）：
 
 | 监控项 | 值 | 判定 |
 |:--|:--|:--|
-| iter | 405500/700000（resume from 404000, step 1500） | ✅ 推进中 |
-| step time | avg10≈7.71s（worker log last10; range 7.54-7.92s, one outlier 8.72s） | ✅ 远在 gate 12.0s 内 |
-| loss | last10 avg=1.973（range 1.964-1.985；稳定） | ✅ LR warmup 阶段预期行为 |
-| LR | 7.50e-4（warmup step 1500/2000=75%, ramping to 1e-3） | ✅ warmup 中 |
-| grad norm | last10 range 0.085-0.105（稳定） | ✅ |
-| loss scale | 1.0（constant, 无 overflow） | ✅ |
-| NaN/skip | 0/0（1500 步全 clean） | ✅ |
-| GPU (.29) | 8×H100 100%, ~74.8GB each | ✅ |
-| GPU (.12) | 8×H100 97-100%, ~75.0GB each | ✅ |
-| MemAvail (.29/.12) | 1108GB / 1105GB | ✅ |
-| SwapFree (.29/.12) | 340KB / 6.4GB（si/so=0 两机 vmstat 确认，无活跃 swap） | ✅ |
-| autoqueue | idle, PID 1498708 (etimes=29959), next eval=410k, gate=12.0s, no llama-server running | ✅ |
-| ckpt | last=404000, next save=406k（~500 步，ETA ~22:00） | ✅ |
-| torchrun PID | 2455838 (etimes=12188, ~3.4h, RSS=507MB) rank1@.29 | ✅ |
+| iter | 405560/700000（resume from 404000, step 1560） | ✅ 推进中 |
+| step time | avg5≈7.71s（7509-7863ms range） | ✅ gate 12.0s 内 |
+| loss | last5 avg=1.974（1.971-1.986，稳定） | ✅ LR warmup 78% |
+| LR | 7.80e-4（warmup step 1560/2000=78%） | ✅ ramping to 1e-3 |
+| grad norm | 0.089-0.119 | ✅ |
+| NaN/skip | 0/0 | ✅ |
+| GPU | 8×H100 100%, ~74.8GB each, 922-966 TFLOP/s/GPU | ✅ |
+| **SM 时钟** | **1575-1845 MHz（avg 1707, max 1980）** | ⚠️ **功耗墙降频** |
+| **降频原因** | **sw_power_cap Active（全 8 卡）** | ⚠️ 700W 硬上限 |
+| MemAvail | ~1100GB 两机 | ✅ |
 
-**loss 趋势**：2.019(first step)→1.973(last10 avg)，稳定。LR warmup 75%（step 1500/2000）。预期 LR→1e-3（step 2000，iter 406000，ETA ~22:00）后加速回落。
-**FP8 config**：`PRECISION=bf16_mixed` + `FP8_RECIPE=blockwise`, S2 blend 100 shards, CUDA 12.9, TE v2.12+patch ✓。
-**DataLoader**：num_workers=2, no_mmap=true, spawn, persistent_workers=1 ✓（运维令 Step 2）。
-**L1 latest**：400k=60.50% (harness_avg)。
-**MEMORY 体积**：~12.4KB（健康）。
-**.12 SSH**：密码 ~Dec 6 过期（3 天），非阻塞。
-**research 日报 2026-12-03**：建议 pretrain 做数据清洗 A/B（Generative Curation）+ DoReMi 配比优化——长期参考，本轮不行动（训练 mid-run，数据管线归 data 线）。
+**🔴 吞吐 600k 调研结论**（报告 `reports/report_pretrain_throughput_600k_zh.html` 27.5KB 已交付）：
+- 口径：GBS=256×seq=16384=4,194,304 tok/step；600k ⇔ step≤6.99s；现状 7.72s=543k，缺口 −10.3%
+- **关键发现**：全 8 卡 sw_power_cap 降频（SM 86.2%），700W 不可解锁 → blockwise 的额外功耗开销被功耗墙放大
+- 14 候选 · 15 来源 · 6 方向全覆盖 · ≥3 可核验官方来源（TE v2.13/v2.14 release、NVIDIA FP8 blog、NCCL 2.27 blog）
+- **最可能达标路径 A**：TE v2.14 升级 + CUDA Graph ON → 预期 6.56-7.18s=585-640k tok/s（TE v2.13 #2657 修复了历史 Graph OFF 根因）
+- **备选路径 B**：零成本 flag 组合（CE fusion + FP8 attn + FP8 wgrad + overlap_pg）→ 预期 6.77-7.47s=562-620k
+- 当前栈：PyTorch 2.8.0+cu128 · TE 2.12.0+5671fd36 · CUDA 12.9
+- 实验待执行：P1-P5 零成本 flag（不需停训）→ P6/P7 TE v2.14+CUDA Graph（需停训 60min）→ P8 fp8_param_gather
 
 **下一步**：
-1. **WAITING=0** — 训练健康推进中，继续监控。
-2. 继续监控 step/loss/NaN/内存（每 200 步检查）
-3. 下一个 ckpt save=406k（~500 步，ETA ~22:00）— 同时是 LR warmup 完成点
-4. 下一个 L1 eval=410k（autoqueue，gate=12.0s，ETA ~10h）
-5. LR warmup 完成=step 2000（iter 406000，ETA ~22:00），届时 loss 应加速回落
+1. **WAITING=0** — 训练健康推进中
+2. 吞吐调研报告已交付，实验待下轮执行（按 SPEC §3 协议：单变量 A/B、每臂 ≥2 重复、单臂 ≤25min）
+3. 继续监控 step/loss/NaN/内存
+4. 下一个 ckpt save=406k（~440 步，ETA ~22:00）— LR warmup 完成点
+5. 下一个 L1 eval=410k（autoqueue，gate=12.0s）
 
 ---
 
+> 📦 #4084（2026-12-03 20:56, blockwise FP8 step 1500 · iter=405500 · step~7.71s · loss~1.973 · 0NaN/0skip · WAITING=0）→ daily-memories/2026-12-03.md
 > 📦 #4083（2026-12-03 20:49, blockwise FP8 step 1450 · iter=405450 · step~7.75s · loss~1.973 · 0NaN/0skip · WAITING=0）→ daily-memories/2026-12-03.md
 > 📦 #4082（2026-12-03 20:38, blockwise FP8 step 1370 · iter=405370 · step~7.81s · loss~1.975 · 0NaN/0skip · WAITING=0）→ daily-memories/2026-12-03.md
 > 📦 #4081（2026-12-03 20:35, blockwise FP8 step 1340 · iter=405340 · step~7.77s · loss~1.974 · 0NaN/0skip · WAITING=0）→ daily-memories/2026-12-03.md

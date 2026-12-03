@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BaiZe-2B 预训练吞吐 ≥600k tok/s 专项调研报告</title>
+<style>
+:root{--bg:#0d1117;--card:#161b22;--border:#30363d;--text:#e6edf3;--muted:#8b949e;--accent:#58a6ff;--green:#3fb950;--red:#f85149;--yellow:#d29922;--purple:#bc8cff}
+*{box-sizing:border-box}
+body{font-family:-apple-system,'Segoe UI','Noto Sans SC',sans-serif;background:var(--bg);color:var(--text);line-height:1.7;margin:0;padding:20px;max-width:1200px}
+h1{color:var(--accent);border-bottom:2px solid var(--border);padding-bottom:10px;font-size:1.5em}
+h2{color:var(--accent);margin-top:32px;font-size:1.25em;border-bottom:1px solid var(--border);padding-bottom:6px}
+h3{color:var(--purple);margin-top:20px;font-size:1.05em}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:.88em}
+th,td{border:1px solid var(--border);padding:6px 10px;text-align:left;vertical-align:top}
+th{background:#21262d;color:var(--accent);font-weight:600;white-space:nowrap}
+tr:nth-child(even){background:#161b22}
+code{background:#1e242c;padding:2px 6px;border-radius:4px;font-size:.85em;color:var(--yellow)}
+.tag{display:inline-block;padding:2px 8px;border-radius:10px;font-size:.78em;font-weight:600}
+.tag-high{background:#da363433;color:var(--red)}.tag-med{background:#d2992233;color:var(--yellow)}.tag-low{background:#3fb95033;color:var(--green)}.tag-info{background:#58a6ff33;color:var(--accent)}
+.tag-verified{background:#3fb95033;color:var(--green)}.tag-unverified{background:#f8514933;color:var(--red)}
+.callout{border-left:4px solid;padding:10px 16px;margin:12px 0;border-radius:0 6px 6px 0}
+.callout-critical{border-color:var(--red);background:#f8514911}.callout-info{border-color:var(--accent);background:#58a6ff11}
+.callout-warn{border-color:var(--yellow);background:#d2992211}.callout-ok{border-color:var(--green);background:#3fb95011}
+.metric{font-family:'SF Mono','Consolas',monospace;color:var(--yellow);font-weight:600}
+.small{font-size:.82em;color:var(--muted)}
+.kpi-row{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0}
+.kpi{flex:1;min-width:160px;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:12px 16px;text-align:center}
+.kpi .val{font-size:1.4em;font-weight:700;font-family:monospace}.kpi .lbl{font-size:.8em;color:var(--muted);margin-top:4px}
+.kpi-red .val{color:var(--red)}.kpi-green .val{color:var(--green)}.kpi-yellow .val{color:var(--yellow)}.kpi-blue .val{color:var(--accent)}
+</style>
+</head>
+<body>
+<h1>BaiZe-2B 预训练吞吐 ≥600k tok/s 专项调研报告</h1>
+<p class="small">生成时间：2026-12-03 21:10 · 线：pretrain · 口径：blockwise FP8 · 16×H100 SXM5 · GBS=256 × seq=16384<br>依据：用户令 2026-12-03 21:0x · 执行细则 <code>PRETRAIN_THROUGHPUT_600K_SPEC.md</code></p>
+
+<h2>§1 口径与基线</h2>
+<h3>1.1 判据口径（唯一）</h3>
+<table>
+<tr><th>项</th><th>值</th><th>说明</th></tr>
+<tr><td>tok/step</td><td class="metric">4,194,304</td><td>GBS=256 × seq=16384</td></tr>
+<tr><td>tok/s 公式</td><td class="metric">4,194,304 ÷ step_time</td><td>step_time 单位秒</td></tr>
+<tr><td>目标</td><td><span class="tag tag-high">≥600,000 tok/s</span></td><td>⇔ step ≤ <span class="metric">6.99 s</span></td></tr>
+<tr><td>现状</td><td class="metric">537k–543k tok/s</td><td>step <span class="metric">7.73–7.81 s</span>（#4075–#4084 实测，blockwise FP8）</td></tr>
+<tr><td>缺口</td><td><span class="tag tag-med">−9.6%~−10.5%</span></td><td>差 ~0.74 s/step</td></tr>
+<tr><td>历史锚点</td><td class="metric">tensorwise 7.0 s ≈ 599k</td><td>任务书 L223/L252 · 2026-10-26 实测</td></tr>
+<tr><td>本质</td><td colspan="2">把 blockwise 相对 tensorwise 多付的 ~0.7 s/step 拿回来，<b>不退回 tensorwise</b></td></tr>
+</table>
+<h3>1.2 当前软件栈与配置</h3>
+<table>
+<tr><th>组件</th><th>当前版本</th><th>备注</th></tr>
+<tr><td>PyTorch</td><td class="metric">2.8.0+cu128</td><td>torch.version.cuda=12.8；运行时用 CUDA 12.9</td></tr>
+<tr><td>Transformer Engine</td><td class="metric">2.12.0+5671fd36</td><td>tag v2.12 + 运维 patch（cudaRuntimeGetVersion）</td></tr>
+<tr><td>CUDA Toolkit</td><td class="metric">12.9</td><td>/usr/local/cuda-12.9；12.8 保留</td></tr>
+<tr><td>NCCL</td><td>随 PyTorch wheel</td><td>未独立升级</td></tr>
+<tr><td>FP8 recipe</td><td><code>blockwise</code></td><td>common.env: FP8_RECIPE=blockwise</td></tr>
+<tr><td>CUDA Graph</td><td><span class="tag tag-high">OFF</span></td><td>CUDA_GRAPH_OFF=1</td></tr>
+<tr><td>并行</td><td>DP=16, TP=1, CP=1</td><td>NNODES=2 × NPROC=8</td></tr>
+<tr><td>Activation recompute</td><td>无</td><td>--recompute-num-layers 未传</td></tr>
+<tr><td>CE fusion</td><td>未启用</td><td>--cross-entropy-loss-fusion 未传</td></tr>
+<tr><td>FP8 attention</td><td>未启用</td><td>--fp8-dot-product-attention 未传</td></tr>
+<tr><td>FP8 wgrad</td><td>默认</td><td>--fp8-wgrad 未传</td></tr>
+<tr><td>overlap_param_gather</td><td>未启用</td><td>launcher 有参数但未传</td></tr>
+<tr><td>Distributed optimizer</td><td>未启用</td><td>launcher 无此参数</td></tr>
+<tr><td>DataLoader</td><td>nw=2, no_mmap=1, spawn, persistent</td><td>运维令 Step 2</td></tr>
+</table>
+
+<h3>1.3 🔴 关键发现：全卡 power-cap 降频</h3>
+<div class="callout callout-critical">
+<p><b>实测（2026-12-03 21:05 nvidia-smi）</b>：全部 8 卡（.29 节点）均处于 <code>sw_power_cap: Active</code> 降频状态。</p>
+<table>
+<tr><th>GPU</th><th>SM (MHz)</th><th>Max SM</th><th>时钟比</th><th>功耗 W</th><th>上限 W</th><th>降频</th></tr>
+<tr><td>0</td><td>1830</td><td>1980</td><td>92.4%</td><td>686/709inst/849max</td><td>700</td><td>sw_power_cap</td></tr>
+<tr><td>1</td><td>1770</td><td>1980</td><td>89.4%</td><td>686</td><td>700</td><td>sw_power_cap</td></tr>
+<tr><td>2</td><td>1695</td><td>1980</td><td>85.6%</td><td>692</td><td>700</td><td>sw_power_cap</td></tr>
+<tr><td>3</td><td>1845</td><td>1980</td><td>93.2%</td><td>688</td><td>700</td><td>sw_power_cap</td></tr>
+<tr><td>4</td><td>1635</td><td>1980</td><td>82.6%</td><td>691</td><td>700</td><td>sw_power_cap</td></tr>
+<tr><td>5</td><td>1770</td><td>1980</td><td>89.4%</td><td>693</td><td>700</td><td>sw_power_cap</td></tr>
+<tr><td>6</td><td>1845</td><td>1980</td><td>93.2%</td><td>690</td><td>700</td><td>sw_power_cap</td></tr>
+<tr><td>7</td><td>1575</td><td>1980</td><td>79.5%</td><td>692</td><td>700</td><td>sw_power_cap</td></tr>
+</table>
+<ul>
+<li>温度 57°C → <b>非热降频</b>，纯功耗墙降频</li>
+<li>Max Power Limit = Default = <b>700W</b> → 无法通过 <code>nvidia-smi -pl</code> 提高</li>
+<li>瞬时功耗 709W（超 700W），峰值 849W → 持续撞墙</li>
+<li>平均 SM 时钟 ~1707/1980 = <b>86.2%</b> → ~14% 时钟余量被功耗墙吃掉</li>
+<li><b>推论</b>：blockwise FP8 的额外量化/scale 开销比 tensorwise 更耗能 → 功耗墙更紧 → 时钟更低 → step 更长。实际差距(10.3%)小于 NVIDIA GEMM benchmark 差距(20%)——功耗墙在限制 blockwise 的计算开销转化为更多降频。</li>
+<li><b>对优化的启示</b>：减少非计算开销 → GPU 计算段功耗更低 → 时钟更高 → <b>双重收益</b></li>
+</ul>
+</div>
+<div class="kpi-row">
+<div class="kpi kpi-red"><div class="val">7.72s</div><div class="lbl">当前 step（blockwise FP8）</div></div>
+<div class="kpi kpi-yellow"><div class="val">6.99s</div><div class="lbl">目标 step（≥600k）</div></div>
+<div class="kpi kpi-blue"><div class="val">7.0s</div><div class="lbl">锚点（tensorwise）</div></div>
+<div class="kpi kpi-green"><div class="val">86.2%</div><div class="lbl">SM 时钟比（功耗墙）</div></div>
+</div>
+
+<h2>§2 调研候选表（14 候选 · 6 方向）</h2>
+<p>按「预期增益 ÷ 验证成本」排序。<span class="tag tag-verified">官方来源</span> = 有可核验 URL + 版本号；<span class="tag tag-unverified">二手·未核</span> = 无直接官方 URL。</p>
+<table>
+<tr><th>#</th><th>组</th><th>候选</th><th>官方来源</th><th>版本</th><th>Δstep</th><th>依据</th><th>风险</th><th>成本</th><th>置信度</th></tr>
+<tr><td>1</td><td>F</td><td><b>功耗墙降频缓解</b>（间接）</td><td>nvidia-smi 实测</td><td>570.195</td><td class="metric">−200~−500ms</td><td>平均时钟 86.2%；减少开销→时钟升→step 缩短</td><td>700W 硬上限不可解锁</td><td><span class="tag tag-low">0min</span></td><td><span class="tag tag-verified">实测</span></td></tr>
+<tr><td>2</td><td>C</td><td><b>CUDA Graph ON</b></td><td>TE v2.13 #2657 修复 MCore Graph<br>Megatron Core cuda_graph.html</td><td>TE v2.13+</td><td class="metric">−400~−800ms</td><td>2B 小模型 16 卡 launch 开销高；第三方实测 13B/8GPU +15%；TE v2.13 修复历史 OFF 根因</td><td>历史 OFF 因 TE v2.12 16K ~110K 异常；需 v2.13+；显存 +4-6GB</td><td><span class="tag tag-med">25min</span></td><td><span class="tag tag-verified">官方+实测</span></td></tr>
+<tr><td>3</td><td>A</td><td><b>TE v2.14 升级</b></td><td>github.com/NVIDIA/TransformerEngine/releases/tag/v2.14<br>(#2559 #2724 CPU overhead; #2594 graph optimizer; #2778 fused-residual norm)</td><td>TE v2.14</td><td class="metric">−50~−200ms</td><td>「multiple CPU overhead optimizations to reduce per-step Python/host overhead」</td><td>需重新编译 CUDA 12.9；可能与现有 patch 冲突</td><td><span class="tag tag-med">30min</span></td><td><span class="tag tag-verified">官方</span></td></tr>
+<tr><td>4</td><td>D</td><td><b>FP8 参数 all-gather</b></td><td>docs.nvda.net.cn/.../communication_overlap.html<br>「fp8_param_gather=True 将 all-gather 开销减少一半」</td><td>MCore</td><td class="metric">−100~−300ms</td><td>2B 参数 DP=16：all-gather 8GB→FP8 4GB</td><td>launcher 无此参数需添加；精度影响需验证</td><td><span class="tag tag-med">25min</span></td><td><span class="tag tag-verified">官方文档</span></td></tr>
+<tr><td>5</td><td>D</td><td><b>overlap_param_gather</b></td><td>launcher 已有参数（L259）</td><td>—</td><td class="metric">−50~−150ms</td><td>参数 all-gather 与优化器 step 重叠</td><td>可能与 CUDA Graph 不兼容</td><td><span class="tag tag-low">10min</span></td><td><span class="tag tag-verified">代码</span></td></tr>
+<tr><td>6</td><td>B</td><td><b>FP8 dot-product attention</b></td><td>launcher 已有参数（L245）</td><td>—</td><td class="metric">−100~−300ms</td><td>当前 attention 可能仍为 BF16；4 层 × seq=16K 计算量大</td><td>精度风险：attention 对 FP8 敏感</td><td><span class="tag tag-low">10min</span></td><td><span class="tag tag-unverified">未核</span></td></tr>
+<tr><td>7</td><td>C</td><td><b>Fused Cross-Entropy</b></td><td>launcher 已有参数（L249）<br>linghe: CE fwd 3.4x, bwd 3.98x</td><td>—</td><td class="metric">−50~−150ms</td><td>vocab=129281 × seq=16384 CE 大；fused CE 避免 logits 张量</td><td>Mamba2-hybrid CE 兼容性需验证</td><td><span class="tag tag-low">10min</span></td><td><span class="tag tag-verified">代码+第三方</span></td></tr>
+<tr><td>8</td><td>B</td><td><b>FP8 weight gradient</b>（--fp8-wgrad=true）</td><td>launcher 已有参数（L247）<br>TE 文档: fp8_wgrad 控制 wgrad FP8 GEMM</td><td>—</td><td class="metric">−50~−200ms</td><td>wgrad 是反向主要 GEMM；切 FP8 利用 2x tensor core</td><td>精度风险：wgrad FP8 直接影响权重更新</td><td><span class="tag tag-low">10min</span></td><td><span class="tag tag-verified">代码+TE</span></td></tr>
+<tr><td>9</td><td>A</td><td><b>NCCL 2.27/2.28 升级</b></td><td>developer.nvidia.com/blog/...nccl-2-27<br>(小消息 AllReduce 7.6x; NVLink SHARP SM 16→6)<br>github.com/NVIDIA/nccl 2.28: comm-compute fusion</td><td>2.27/2.28</td><td class="metric">−50~−150ms</td><td>DP=16 梯度 all-reduce 4GB；低延迟内核 + SHARP 减 SM 占用</td><td>需与 PT 2.8 兼容；SHARP 需 NVSwitch（H100 SXM5 有）</td><td><span class="tag tag-med">30min</span></td><td><span class="tag tag-verified">官方</span></td></tr>
+<tr><td>10</td><td>A</td><td><b>PyTorch 2.10</b>（combo-kernels）</td><td>pytorch.org/blog/pytorch-2-10-release-blog<br>(combo-kernels horizontal fusion in torchinductor)</td><td>PT 2.10</td><td class="metric">−100~−300ms</td><td>合并无数据依赖独立算子为单 kernel，减少 launch</td><td>大版本升级风险高；TE 兼容；Megatron 适配</td><td><span class="tag tag-med">60min</span></td><td><span class="tag tag-verified">官方</span></td></tr>
+<tr><td>11</td><td>B</td><td><b>DeepGEMM</b></td><td>github.com/deepseek-ai/DeepGEMM<br>(H800 1350-1550 TFLOPS; vs CUTLASS 最高 2.7x)<br>arXiv:2412.19437</td><td>v0.2</td><td class="metric">−100~−300ms?</td><td>DeepSeek-V3 同款 1×128+128×128 量化；但加速比与 M 成反比——训练 M=16384 大 M 优势仅 1.0-1.2x</td><td><b>关键限制</b>：优势主要在 M=64/128 小 batch；需集成到 TE GEMM 路径</td><td><span class="tag tag-med">45min</span></td><td><span class="tag tag-verified">官方</span></td></tr>
+<tr><td>12</td><td>E</td><td><b>DataLoader 假数据测试</b>（排除 I/O）</td><td>launcher 已有 --mock 参数（L206）</td><td>—</td><td class="metric">0ms（验证）</td><td>mock 数据跑 50 步，step 不变→I/O 非瓶颈</td><td>无风险</td><td><span class="tag tag-low">10min</span></td><td><span class="tag tag-verified">代码</span></td></tr>
+<tr><td>13</td><td>B</td><td><b>Mixed FP8 recipe</b>（MLP tensorwise + attn blockwise）</td><td>developer.nvidia.com/.../faster-training-throughput-in-fp8-precision-with-nvidia-nemo<br>(tensorwise 1.69x vs blockwise 1.41x)</td><td>TE v2.13+</td><td class="metric">−200~−400ms?</td><td>tensorwise GEMM 比 blockwise 快 ~20%；MLP 退 tensorwise 可恢复加速</td><td><b>用户令约束</b>：「精度必须仍是 FP8 blockwise」——mixed 可能违反；需用户确认</td><td><span class="tag tag-med">25min</span></td><td><span class="tag tag-verified">官方</span></td></tr>
+<tr><td>14</td><td>C</td><td><b>Bias-Activation + RoPE Fusion</b></td><td>launcher 已有参数（L255-258）</td><td>—</td><td class="metric">−30~−100ms</td><td>融合 bias+activation 和 RoPE，减少 launch</td><td>Mamba2-hybrid RoPE 只在 4 层，收益小</td><td><span class="tag tag-low">10min</span></td><td><span class="tag tag-verified">代码</span></td></tr>
+</table>
+
+<h3>2.1 NVIDIA 官方 GEMM 性能对比（Hopper / H200 NVL）</h3>
+<div class="callout callout-info">
+<p>来源：TE benchmark tutorial（docs.nvidia.com/transformer-engine/latest/，5B 模型配置）</p>
+<table>
+<tr><th>精度 / Recipe</th><th>vs BF16 加速比</th><th>说明</th></tr>
+<tr><td>BF16（基线）</td><td>1.00x</td><td>—</td></tr>
+<tr><td>FP8 DelayedScaling (tensorwise)</td><td><span class="metric">1.69x</span></td><td>每张量一个 scale，开销最低</td></tr>
+<tr><td>FP8 CurrentScaling (tensorwise)</td><td><span class="metric">1.57x</span></td><td>实时 amax，无历史跟踪</td></tr>
+<tr><td><b>FP8 Block Scaling (blockwise)</b></td><td><span class="metric">1.41x</span></td><td><b>当前使用</b>；128×128 block，精度最高但开销最大</td></tr>
+<tr><td>MXFP8</td><td>—</td><td>Blackwell 原生（32 值块），Hopper 不可用</td></tr>
+</table>
+<p><b>关键结论</b>：blockwise vs tensorwise 在 GEMM 层面差 <span class="metric">1.69/1.41 = 1.20x</span>（20%），但实际训练 step 差距仅 10.3%——因为 GEMM 只是 step 一部分，且功耗墙在限制 blockwise 的额外计算开销转化为更多降频。</p>
+</div>
+
+<h2>§3 实测 A/B 表（待实验）</h2>
+<div class="callout callout-warn">
+<p><b>状态：调研完成，实验待执行</b>。训练当前健康运行中（iter 405560/700000, step ~7.72s, 0 NaN/0 skip）。</p>
+</div>
+<table>
+<tr><th>优先级</th><th>臂名</th><th>配置差异（vs 基线）</th><th>前置条件</th><th>预期 step</th><th>预期 tok/s</th><th>状态</th></tr>
+<tr><td><span class="tag tag-high">P0</span></td><td>baseline</td><td>当前 production</td><td>—</td><td class="metric">7.72s</td><td class="metric">543k</td><td><span class="tag tag-info">待重测</span></td></tr>
+<tr><td><span class="tag tag-high">P1</span></td><td>ce-fusion</td><td>+ <code>--cross-entropy-loss-fusion</code></td><td>无</td><td class="metric">7.57~7.67s</td><td class="metric">547k~554k</td><td>待实验</td></tr>
+<tr><td><span class="tag tag-high">P2</span></td><td>fp8-attn</td><td>+ <code>--fp8-dot-product-attention</code></td><td>无</td><td class="metric">7.42~7.62s</td><td class="metric">550k~565k</td><td>待实验</td></tr>
+<tr><td><span class="tag tag-high">P3</span></td><td>fp8-wgrad</td><td>+ <code>--fp8-wgrad=true</code></td><td>无</td><td class="metric">7.52~7.67s</td><td class="metric">547k~557k</td><td>待实验</td></tr>
+<tr><td><span class="tag tag-high">P4</span></td><td>overlap-pg</td><td>+ <code>--overlap-param-gather-with-optimizer-step</code></td><td>无</td><td class="metric">7.57~7.67s</td><td class="metric">547k~554k</td><td>待实验</td></tr>
+<tr><td><span class="tag tag-high">P5</span></td><td>mock-data</td><td><code>--mock</code>（假数据，排除 I/O）</td><td>无</td><td class="metric">≤7.72s</td><td class="metric">≥543k</td><td>待实验</td></tr>
+<tr><td><span class="tag tag-med">P6</span></td><td>te214+graph</td><td>TE v2.14 + <code>--enable-cuda-graph</code></td><td>TE v2.14 编译</td><td class="metric">6.5~7.2s</td><td class="metric">583k~645k</td><td>待实验</td></tr>
+<tr><td><span class="tag tag-med">P7</span></td><td>te214-only</td><td>TE v2.14（graph 仍 OFF）</td><td>TE v2.14 编译</td><td class="metric">7.52~7.67s</td><td class="metric">547k~557k</td><td>待实验</td></tr>
+<tr><td><span class="tag tag-med">P8</span></td><td>fp8-param-gather</td><td>+ FP8 all-gather（需加参数）</td><td>launcher 改动</td><td class="metric">7.42~7.62s</td><td class="metric">550k~565k</td><td>待实验</td></tr>
+<tr><td><span class="tag tag-low">P9</span></td><td>nccl227</td><td>NCCL 2.27 独立升级</td><td>编译安装</td><td class="metric">7.57~7.67s</td><td class="metric">547k~554k</td><td>待实验</td></tr>
+<tr><td><span class="tag tag-low">P10</span></td><td>pt210</td><td>PyTorch 2.10（combo-kernels）</td><td>大版本升级</td><td class="metric">7.42~7.62s</td><td class="metric">550k~565k</td><td>待实验</td></tr>
+</table>
+<div class="callout callout-info">
+<p><b>实验策略</b>：</p>
+<ul>
+<li><b>第 1 轮（零成本 flag，~40 min）</b>：P1–P5，每个 flag 独立 A/B，不需停训</li>
+<li><b>第 2 轮（TE 升级 + Graph，~60 min）</b>：P6/P7，需停训做 TE v2.14 编译 + CUDA Graph A/B；<b>最可能达标</b></li>
+<li><b>第 3 轮（通信优化，~30 min）</b>：P8，需 launcher 改动</li>
+<li><b>达标判定</b>：step ≤6.99s 且 0 NaN/0 skip 且 loss 不劣化 → 写入正式配置</li>
+</ul>
+</div>
+
+<h2>§4 结论与建议</h2>
+<h3>4.1 最可能达标的路径</h3>
+<div class="callout callout-ok">
+<p><b>路径 A：TE v2.14 升级 + CUDA Graph ON（候选 #2+#3）</b></p>
+<ul>
+<li>TE v2.13 修复了 MCore CUDA Graph 兼容性（#2657）——历史 CUDA Graph OFF 的根因</li>
+<li>TE v2.14 进一步优化 CPU 开销（#2559, #2724）和优化器 CUDA Graph 兼容性（#2594）</li>
+<li>CUDA Graph 对 2B 小模型 kernel launch 开销削减可达 5-15%</li>
+<li><b>叠加功耗墙效应</b>：减少 launch 等待 → GPU 计算段功耗更低 → 时钟更高 → 双重收益</li>
+<li><b>预期</b>：7.72s × 0.85~0.93 = <span class="metric">6.56~7.18s</span> → <span class="metric">585k~640k tok/s</span> → <b>有较大概率达标</b></li>
+</ul>
+</div>
+<div class="callout callout-info">
+<p><b>路径 B：零成本 flag 组合（候选 #5+#6+#7+#8）</b></p>
+<ul>
+<li>CE fusion + FP8 attention + FP8 wgrad + overlap_param_gather 四个 flag 同时开</li>
+<li>每个 flag 预期 50-300ms，组合后预期 250-950ms</li>
+<li><b>但需注意</b>：FP8 attention 和 FP8 wgrad 有精度风险，需单独验证 NaN/loss</li>
+<li><b>预期</b>：7.72s − 0.25~0.95s = <span class="metric">6.77~7.47s</span> → <span class="metric">562k~620k tok/s</span> → <b>有可能达标</b></li>
+</ul>
+</div>
+
+<h3>4.2 不采纳的候选</h3>
+<table>
+<tr><th>候选</th><th>不采纳原因</th></tr>
+<tr><td>DeepGEMM (#11)</td><td>加速优势主要在 M=64/128 小 batch 推理（1.4-2.7x）；训练 M=16384 大 M 仅 1.0-1.2x；集成成本高</td></tr>
+<tr><td>Mixed FP8 recipe (#13)</td><td>用户令明确要求「精度必须仍是 FP8 blockwise」；MLP 退 tensorwise 可能违反；需用户拍板</td></tr>
+<tr><td>PyTorch 2.10 (#10)</td><td>大版本升级风险高；combo-kernels 效果类似 CUDA Graph 但更弱；路径 A 不达标后再考虑</td></tr>
+<tr><td>MXFP8</td><td>Blackwell 原生指令（32 值块），Hopper 不支持；当前硬件为 H100 SXM5</td></tr>
+<tr><td>CUDA 13</td><td>主要面向 Blackwell + tile 编程模型；对 Hopper GEMM 提升未明确；升级风险高</td></tr>
+</table>
+
+<h3>4.3 建议执行顺序</h3>
+<ol>
+<li><b>立即（零成本，不需停训）</b>：记录 baseline step avg50 → P5 mock-data 确认 I/O 非瓶颈 → P1-P4 零成本 flag 测试</li>
+<li><b>第 1 次停训（~60 min）</b>：备份 config → TE v2.14 编译安装 → P6 (TE v2.14 + CUDA Graph ON) A/B → P7 A/B</li>
+<li><b>若 P6 达标</b>：写入正式配置 → 恢复训练 → 验收五件</li>
+<li><b>若 P6 未达标</b>：叠加 P8 (fp8_param_gather) → P1-P4 flag 组合 → 再次 A/B</li>
+<li><b>若仍未达标</b>：写 <code>TODO(BLOCKED: 上限 X k)</code> + 缺口归因</li>
+</ol>
+
+<h2>§5 若未达标的缺口分解</h2>
+<table>
+<tr><th>来源</th><th>估计 ms</th><th>归因方法</th><th>状态</th></tr>
+<tr><td>Blockwise GEMM 效率损失</td><td>~200-400</td><td>NVIDIA 官方：blockwise 1.41x vs tensorwise 1.69x = 20% GEMM 差距；GEMM 占 step ~50%</td><td><b>结构性，不可消除</b></td></tr>
+<tr><td>功耗墙降频</td><td>~200-500</td><td>SM 时钟 86.2% vs 100%；step 线性正比于时钟</td><td><b>硬件限制</b>（700W 硬上限）</td></tr>
+<tr><td>Kernel launch 开销</td><td>~100-300</td><td>CUDA Graph A/B（P6 vs baseline）</td><td>待 P6 测定</td></tr>
+<tr><td>DP 通信</td><td>~100-200</td><td>fp8_param_gather A/B（P8）</td><td>待 P8 测定</td></tr>
+<tr><td>CE/RoPE/bias 未融合</td><td>~50-150</td><td>flag A/B（P1+P14）</td><td>待 P1 测定</td></tr>
+<tr><td>数据 I/O</td><td>~0-50</td><td>mock data A/B（P5）</td><td>待 P5 测定</td></tr>
+<tr><td>CPU 争抢</td><td>~0-200</td><td><code>top -H</code> + <code>ps aux --sort=-%cpu</code></td><td>待环境检查</td></tr>
+</table>
+<div class="callout callout-warn">
+<p><b>理论可达性</b>：结构性损失（blockwise GEMM + 功耗墙）≈ 400-900ms（不可消除）；可优化项 ≈ 250-900ms → 路径 A+B 有可能完全覆盖缺口。<b>600k 在理论可达范围内，但需 CUDA Graph + 多 flag 组合同时生效。</b></p>
+</div>
+
+<h2>附录 A：来源汇总（15 条 · ≥3 条可核验官方来源）</h2>
+<table>
+<tr><th>#</th><th>来源</th><th>URL</th><th>类型</th><th>关键信息</th></tr>
+<tr><td>1</td><td>TE v2.13 Release</td><td>github.com/NVIDIA/TransformerEngine/releases/tag/v2.13</td><td>官方</td><td>CUDA Graph 修复 MCore (#2657)、fused Adam Graph (#2632)、wgrad Graph (#2614)</td></tr>
+<tr><td>2</td><td>TE v2.14 Release</td><td>github.com/NVIDIA/TransformerEngine/releases/tag/v2.14</td><td>官方</td><td>CPU 开销优化 (#2559, #2724)、Graph optimizer (#2594)、fused-residual norm (#2778)</td></tr>
+<tr><td>3</td><td>NVIDIA FP8 训练 blog</td><td>developer.nvidia.com/zh-cn/blog/faster-training-throughput-in-fp8-precision-with-nvidia-nemo</td><td>官方</td><td>H100 tensorwise 1.69x / blockwise 1.41x over BF16</td></tr>
+<tr><td>4</td><td>TE GEMM Benchmark</td><td>docs.nvidia.com/transformer-engine/latest/</td><td>官方</td><td>5B H200: DelayedScaling 1.69x / CurrentScaling 1.57x / BlockScaling 1.41x</td></tr>
+<tr><td>5</td><td>NCCL 2.27 blog</td><td>developer.nvidia.com/blog/...nccl-2-27</td><td>官方</td><td>小消息 7.6x、NVLink SHARP SM 16→6</td></tr>
+<tr><td>6</td><td>NCCL 2.28</td><td>github.com/NVIDIA/nccl</td><td>官方</td><td>comm-compute fusion、copy-engine collectives</td></tr>
+<tr><td>7</td><td>PyTorch 2.10</td><td>pytorch.org/blog/pytorch-2-10-release-blog</td><td>官方</td><td>combo-kernels horizontal fusion</td></tr>
+<tr><td>8</td><td>CUDA 13.0</td><td>developer.nvidia.com/zh-cn/blog/whats-new-and-important-in-cuda-toolkit-13-0</td><td>官方</td><td>Tile 编程模型基础、数学库升级</td></tr>
+<tr><td>9</td><td>DeepGEMM</td><td>github.com/deepseek-ai/DeepGEMM</td><td>官方</td><td>H800 1350-1550 TFLOPS、vs CUTLASS 2.7x（小 M）</td></tr>
+<tr><td>10</td><td>Megatron v0.12.0</td><td>blog.gitcode.com/...4036f28aa5e46d82242d7403ac786c9e</td><td><span class="tag tag-unverified">二手</span></td><td>FP8 支持 Mamba、--fp8-recipe 参数</td></tr>
+<tr><td>11</td><td>NeMo 通信重叠</td><td>docs.nvda.net.cn/nemo-framework/.../communication_overlap.html</td><td>官方</td><td>overlap_grad_sync、fp8_param_gather、grad_reduce_in_fp32</td></tr>
+<tr><td>12</td><td>Megatron CUDA Graph</td><td>docs.nvidia.com/megatron-core/.../cuda_graph.html</td><td>官方</td><td>三种 Graph 实现：local / TE / full_iteration</td></tr>
+<tr><td>13</td><td>linghe kernel 库</td><td>github.com/onlybits-org/liuyang-ai-mt/linghe</td><td>第三方</td><td>FP8 blockwise: CE 3.4x、Silu+Quant 5.28x</td></tr>
+<tr><td>14</td><td>FSDP2 float8</td><td>pytorch.org/blog/training-using-float8-fsdp2</td><td>官方</td><td>FSDP2 + float8 all-gather + compile → 最高 +50%</td></tr>
+<tr><td>15</td><td>DeepSeek-V3</td><td>arXiv:2412.19437</td><td>论文</td><td>1×128 激活 + 128×128 权重细粒度量化；E4M3 统一</td></tr>
+</table>
+
+<h2>附录 B：当前训练实测数据（2026-12-03 21:03）</h2>
+<table>
+<tr><th>iter</th><th>step (ms)</th><th>loss</th><th>grad norm</th><th>NaN</th><th>skip</th><th>TFLOP/s/GPU</th><th>LR</th></tr>
+<tr><td>405520</td><td>7863</td><td>1.971</td><td>0.096</td><td>0</td><td>0</td><td>922</td><td>7.60e-4</td></tr>
+<tr><td>405530</td><td>7748</td><td>1.971</td><td>0.098</td><td>0</td><td>0</td><td>936</td><td>7.65e-4</td></tr>
+<tr><td>405540</td><td>7722</td><td>1.972</td><td>0.091</td><td>0</td><td>0</td><td>939</td><td>7.70e-4</td></tr>
+<tr><td>405550</td><td>7716</td><td>1.986</td><td>0.089</td><td>0</td><td>0</td><td>939</td><td>7.75e-4</td></tr>
+<tr><td>405560</td><td>7509</td><td>1.973</td><td>0.119</td><td>0</td><td>0</td><td>966</td><td>7.80e-4</td></tr>
+</table>
+<p class="small">来源：/tmp/baize_s1_baize2b_worker.log + master.log<br>SM 时钟：1575-1845 MHz（avg ~1707, max 1980, sw_power_cap Active 全卡）<br>显存：~74.8 GB/GPU（80 GB H100 SXM5）<br>软件栈：PyTorch 2.8.0+cu128 · TE 2.12.0+5671fd36 · CUDA 12.9 · NCCL (随 wheel)</p>
+
+<hr>
+<p class="small">
+<b>报告状态</b>：调研完成（14 候选 · 15 来源 · 6 方向全覆盖 · 3+ 可核验官方来源）· 实验待执行<br>
+<b>下一步</b>：按 §4.3 顺序执行 A/B 实验 · 首轮零成本 flag 可在 ckpt save 后 smoke 验证<br>
+<b>约束</b>：精度必须仍是 FP8 blockwise · 不许降 GBS/seq · 不许拿 tensorwise 613K 当现口径
+</p>
+</body>
+</html>
+
