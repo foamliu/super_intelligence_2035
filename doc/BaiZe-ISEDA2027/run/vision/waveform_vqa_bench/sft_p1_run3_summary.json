@@ -1,49 +1,49 @@
 {
   "n": 120,
-  "n_correct": 0,
-  "accuracy": 0.0,
+  "n_correct": 76,
+  "accuracy": 0.6333,
   "by_level": {
     "L3": {
-      "correct": 0,
+      "correct": 19,
       "total": 40,
-      "acc": 0.0
+      "acc": 0.475
     },
     "L2": {
-      "correct": 0,
+      "correct": 30,
       "total": 41,
-      "acc": 0.0
+      "acc": 0.7317
     },
     "L1": {
-      "correct": 0,
+      "correct": 27,
       "total": 39,
-      "acc": 0.0
+      "acc": 0.6923
     }
   },
   "by_skill": {
     "protocol_ack": {
-      "correct": 0,
+      "correct": 2,
       "total": 7,
-      "acc": 0.0
+      "acc": 0.2857
     },
     "freq_ratio": {
-      "correct": 0,
+      "correct": 7,
       "total": 7,
-      "acc": 0.0
+      "acc": 1.0
     },
     "period_compare": {
-      "correct": 0,
+      "correct": 7,
       "total": 7,
-      "acc": 0.0
+      "acc": 1.0
     },
     "freq_compare": {
-      "correct": 0,
+      "correct": 7,
       "total": 7,
-      "acc": 0.0
+      "acc": 1.0
     },
     "cycle_count": {
-      "correct": 0,
+      "correct": 12,
       "total": 13,
-      "acc": 0.0
+      "acc": 0.9231
     },
     "rise_edge_count": {
       "correct": 0,
@@ -51,14 +51,14 @@
       "acc": 0.0
     },
     "fall_edge_count": {
-      "correct": 0,
+      "correct": 9,
       "total": 9,
-      "acc": 0.0
+      "acc": 1.0
     },
     "duty_cycle": {
-      "correct": 0,
+      "correct": 6,
       "total": 8,
-      "acc": 0.0
+      "acc": 0.75
     },
     "high_time_fraction": {
       "correct": 0,
@@ -66,29 +66,29 @@
       "acc": 0.0
     },
     "delay_measure": {
-      "correct": 0,
+      "correct": 5,
       "total": 7,
-      "acc": 0.0
+      "acc": 0.7143
     },
     "setup_violation": {
-      "correct": 0,
+      "correct": 6,
       "total": 7,
-      "acc": 0.0
+      "acc": 0.8571
     },
     "counter_final_value": {
-      "correct": 0,
+      "correct": 1,
       "total": 8,
-      "acc": 0.0
+      "acc": 0.125
     },
     "counter_hex": {
-      "correct": 0,
+      "correct": 3,
       "total": 8,
-      "acc": 0.0
+      "acc": 0.375
     },
     "glitch_detect": {
-      "correct": 0,
+      "correct": 2,
       "total": 2,
-      "acc": 0.0
+      "acc": 1.0
     },
     "glitch_position": {
       "correct": 0,
@@ -96,19 +96,19 @@
       "acc": 0.0
     },
     "amplitude_read": {
-      "correct": 0,
+      "correct": 2,
       "total": 4,
-      "acc": 0.0
+      "acc": 0.5
     },
     "amplitude_pp": {
-      "correct": 0,
+      "correct": 4,
       "total": 4,
-      "acc": 0.0
+      "acc": 1.0
     },
     "period_read": {
-      "correct": 0,
+      "correct": 3,
       "total": 4,
-      "acc": 0.0
+      "acc": 0.75
     }
   }
 }

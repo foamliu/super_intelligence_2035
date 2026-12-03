@@ -1,0 +1,10 @@
+{
+  "p0_mean": 0.7194,
+  "p0_std": 0.1132,
+  "p1_mean": 0.6333,
+  "p1_std": 0.0,
+  "delta": -0.0861,
+  "mcnemar_b": 32,
+  "mcnemar_c": 34,
+  "mcnemar_p": 0.902159,
+  "significant": 
