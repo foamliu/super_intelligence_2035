@@ -1,0 +1,22 @@
+{
+  "arm": "qwen3_4b_survey",
+  "model": "Qwen3-4B-Instruct-2507",
+  "model_path": "/nas_data/app.e0031982/models/Qwen3-4B-Instruct-2507",
+  "served_model_name": "qwen3-4b",
+  "endpoint": "http://127.0.0.1:8096/v1",
+  "gpu": "GPU5",
+  "parser": "qwen3_xml",
+  "run": 1,
+  "n_tasks": 158,
+  "n_pass": 25,
+  "n_fail": 133,
+  "pass_rate_pct": 15.8228,
+  "pass_rate_fraction": 0.158228,
+  "caliber": "A0_base_ragfix (has-RAG :9003 + sandbox reachable + no_sandbox prompt + cline harness + PreToolUse hook + -p 8 -n + 158 tasks + Pass@1 + 2500s + 1-run)",
+  "framework": "vLLM 0.33.0 + cu130 + transformers 5.20.2",
+  "venv": "/nas_data/app.e0031982/venvs/vllm_serve",
+  "batch_id": "qwen3_4b_survey_run1_2026_1203_100255",
+  "final_report_path": "/nas_data/app.e0031982/posttrain_5run_eval/qwen3_4b_survey/run1/final_report.json",
+  "timestamp": "2026-12-03T11:07:24.928071",
+  "note": "model_name in final_report=zhulong_deepseek_v32 is stale label; actual model=qwen3-4b per B1 curl verification"
+}
