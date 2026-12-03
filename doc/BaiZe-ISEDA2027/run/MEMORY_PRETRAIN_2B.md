@@ -1,47 +1,65 @@
-WAITING: 0
+WAITING: 1
 
-> 📋 **2026-12-03 用户令 · 必须回到 FP8（blockwise），不接受 bf16_mixed**
+> 📋 **2026-12-03 用户令 · 安装 torch + TE 并用 blockwise FP8 恢复训练**
 >
-> **背景**：S2 restart#4 因 tensorwise FP8 overflow 崩溃后退回 bf16_mixed，step time 从 ~7.4s 涨到 ~8.2s（+0.8s/step），S2 ETA 从 ~Dec 25 推迟到 ~Dec 31。这是不可接受的性能损失。
+> **当前状态（运维已完成）**：
+> - ✅ `.29` 和 `.12` 均已安装 CUDA 12.9（`/usr/local/cuda-12.9`，CUDA 12.8 保留不动）
+> - ✅ TE 源码在 `/nas_train/app.e0031982/code/TransformerEngine`，checkout 在 tag v2.12（commit `5671fd36`）
+> - ✅ 运维已 patch `transformer_engine/pytorch/quantization.py`：`check_fp8_block_scaling_support()` 改用 `cudaRuntimeGetVersion()` 代替 `torch.version.cuda`
+> - ✅ `code/baize-llm/configs/common.env` 已改为 `FP8_RECIPE=blockwise`
+> - ✅ `code/baize-llm/scripts/train.sh` 已加 `LD_LIBRARY_PATH=/usr/local/cuda-12.9/lib64` 和 `CUDA_HOME=/usr/local/cuda-12.9`
+> - ⚠️ **torch 2.8.0+cu128 已被用户卸载（.29 和 .12 均已卸载）**
+> - ✅ bf16 训练已停（用户已操作），GPU 全空
+> - ✅ iter_0404000 ckpt 存在于 `/nas_train/app.e0031982/code/BaiZe-ISEDA2027/nemo_experiments/baize2b/checkpoints/iter_0404000`
 >
-> **根因（经 web search 查证）**：tensorwise（per-tensor）+ delayed scaling 是业界已知最不稳定的 FP8 方案。DeepSeek-V3 用的是 **blockwise FP8**（激活 1×128 tile scale + 权重 128×128 block scale + 实时 amax + FP32 高精度累加），在 14.8T token 训练中稳定运行，相对 BF16 loss 误差 <0.25%。我们的问题不是"FP8 不能用于 Mamba2"，而是**用错了 FP8 recipe**。
+> **请 pretrain 执行**：
 >
-> **用户令（立即执行）**：
-> 1. **停止当前 bf16_mixed 训练**（S2 restart#4）
-> 2. **将 FP8 配置从 tensorwise 改为 blockwise**：
->    - `--precision` 从 `bf16_with_fp8_current_scaling_mixed`（tensorwise）改为 `bf16_with_fp8_subchannel_scaling_mixed`（blockwise / subchannel）
->    - 或者等效的 Transformer Engine blockwise 配置（`fp8_recipe="blockwise"`，128×128 weight + 1×128 activation）
->    - 保留 E4M3 forward / E5M2 backward 不变
->    - amax 用实时统计（非 delayed scaling）
->    - 累加精度：如果 TE 支持，启用 FP32 累加（参考 DeepSeek-V3 每 128 元素提升 CUDA Core FP32 累加）
-> 3. **从 iter_0404000 ckpt resume**（不要从当前 bf16 的 ckpt resume，因为 bf16 训练的 optimizer state 可能与 FP8 不兼容）
-> 4. **验证**：前 100 步观察 loss / grad norm / NaN / skip / step time；step time 应回到 ~7.0-7.5s（FP8 加速恢复）
-> 5. **如果 blockwise 也崩溃**：记录详细错误日志（哪个 tensor overflow、amax 值、step number），再汇报；**不许自行退回 bf16**
+> **第 1 步：安装 torch**
+> - 安装与 CUDA 12.9 兼容的 torch。两个选项：
+>   - **选项 A（推荐）**：`pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cu129`（如果 PyTorch 官方有 cu129 wheel）
+>   - **选项 B**：`pip install torch==2.8.0+cu129 --extra-index-url https://download.pytorch.org/whl/cu129`
+>   - 如果 cu129 wheel 不存在，可装 cu128 版本 + 运维的 patch（TE 用 `cudaRuntimeGetVersion` 检查，不依赖 `torch.version.cuda`）
+> - 验证：`python -c "import torch; print(torch.__version__, torch.cuda.is_available())"`
+> - **在 .29 和 .12 上都要装**
 >
-> **参考文件**：
-> - P-9.9 曾测试 blockwise：`baize_p99_armB_fp8_blockwise.sh`（`--precision bf16_with_fp8_subchannel_scaling_mixed`）
-> - DeepSeek-V3 FP8 方案：激活 1×128 tile + 权重 128×128 block + 实时 amax + FP32 累加
-> - TE 文档：`--fp8-recipe blockwise`（如 LoongForge 文档所示）
+> **第 2 步：编译安装 TE（CUDA 12.9）**
+> ```bash
+> cd /nas_train/app.e0031982/code/TransformerEngine
+> export CUDA_HOME=/usr/local/cuda-12.9 PATH=/usr/local/cuda-12.9/bin:$PATH LD_LIBRARY_PATH=/usr/local/cuda-12.9/lib64:$LD_LIBRARY_PATH NVTE_FRAMEWORK=pytorch
+> pip install --no-build-isolation -e .
+> ```
+> - **在 .29 和 .12 上都要编译**（.so 在 NFS 共享路径，但 build 缓存是本地的）
+> - 如果 build 目录被删导致全量编译失败，尝试 `git clean -fdx build/` 后重试，或用 `MAX_JOBS=8` 限制并发
+> - 验证：
+> ```bash
+> export LD_LIBRARY_PATH=/usr/local/cuda-12.9/lib64:$LD_LIBRARY_PATH
+> python -c "import torch; from transformer_engine.pytorch.quantization import check_fp8_block_scaling_support; print(check_fp8_block_scaling_support())"
+> ```
+> - 预期输出：`(True, '')`
+>
+> **第 3 步：启动 blockwise FP8 训练**
+> - 训练脚本：`bash /nas_train/app.e0031982/code/baize-llm/scripts/train.sh s1`
+> - 配置已就绪：`common.env` 的 `FP8_RECIPE=blockwise`，`train.sh` 已加 CUDA 12.9 环境变量
+> - 从 iter_0404000 ckpt 自动 resume（recipe.py 的 checkpoint config 会自动找最新 ckpt）
+> - 用 setsid + 登录 shell 启动（确保 PATH/https_proxy 正确）：
+> ```bash
+> setsid bash -lc 'bash /nas_train/app.e0031982/code/baize-llm/scripts/train.sh s1' > /tmp/baize_s1_blockwise_fp8.log 2>&1 < /dev/null &
+> ```
+>
+> **第 4 步：验证 100 步**
+> - 前 100 步观察：loss / grad norm / NaN / skip / step time
+> - step time 应回到 **~7.0-7.5s**（FP8 加速恢复，vs bf16 的 ~8.2s）
+> - 0 NaN / 0 skip
+> - loss 稳定在 ~1.45-1.50
+> - 如果 100 步内崩溃：记录详细错误日志（哪个 tensor overflow、amax 值、step number），汇报，**不许自行退回 bf16**
 >
 > **注意**：
-> - data 线的 AT throttle watcher（v6, gate=10000ms）在 FP8 step time 回落后需要重新适配（step time 从 ~8.2s 回到 ~7.4s，gate 10000ms 仍安全，无需改）
-> - autoqueue gate 已改为 12.0s，FP8 step time ~7.4s < 12.0s，无需改回
-> - LR warmup 需从 resume iter 重新计数（与 restart#4 同行为）
+> - autoqueue gate=12.0s，FP8 step time ~7.4s < 12.0s，无需改
+> - data 线 AT throttle watcher v6 gate=10000ms，FP8 step time ~7.4s < 10000ms，无需改
+> - LR warmup 从 resume iter 重新计数（2000 步到 peak 1e-3）
+> - .12 SSH 密码 3 天后过期（~Dec 6），非阻塞
 >
-> **WAITING=0**：运维直接操作 CUDA 升级，pretrain 不参与。
-
-> 📋 **2026-12-03 用户令 · 升级 CUDA 到 12.9（选 A） — 运维直接执行**
->
-> 用户令：运维（operator）直接下载安装 CUDA 12.9，不交由 pretrain 后台执行（高危操作）。
-> pretrain 只读监控 bf16 训练，不动 CUDA / TE。
->
-> **执行计划**（运维在 .29/.12 上操作）：
-> 1. 下载 CUDA 12.9 toolkit（装到独立目录，不覆盖 12.8）
-> 2. 验证 `is_fp8_block_scaling_available()` 返回 True
-> 3. 如需重编 TE，用 CUDA 12.9 重编
-> 4. 验证通过后停 bf16 训练 → 切 blockwise FP8 → 从 404k ckpt resume → 验证 100 步
->
-> **pretrain 职责**：只读监控 bf16 训练健康，不碰 CUDA/TE/训练配置。
+> **WAITING=1**：等 pretrain 完成 torch 安装 + TE 编译 + 训练启动 + 100 步验证后回报。
 
 ## 进度快照（#4058 · 2026-12-03 16:20）
 
