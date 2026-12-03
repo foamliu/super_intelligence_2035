@@ -162,13 +162,13 @@ WAITING: 1
 
 ## 📊 进度快照
 
-PHASE:        消融 full run RUNNING(5臂predict进行中)·none363/low452/medium363/high117/xhigh362=1657/2500(66.3%)
-已完成:       11-29令全闭环·12-01令StageA/B/C/D全DONE·消融bug修复(RUN_ID/WORKDIR/proxy隔离+thinking export+infra分类·v3 launch script)·canary 5臂×3题全PASS·full 500×5 RUNNING(1657/2500=66.3%)·auto-eval watcher PID2719453 launched
-当前动作:     监控消融full run(5臂predict 1657/2500=66.3%·empty_patch<2%✅fix holding)·auto-eval watcher alive(PID2719453·poll90s)·5臂隔离PASS·pretrain restart#3 GPUs100% step~7.3s✅·load22/224=10%·mem avail1.2T
-下一步:       ①watcher自动触发low eval(low452/500 ETA~1h最先完成) ②pretrain crash point 404205 likely passed(GPUs still alive) ③high117/500仍瓶颈(确认active·ETA~40h) ④git fetch查新令 ⑤全5臂eval后生成消融对比报告
+PHASE:        消融 full run RUNNING(5臂predict进行中)·none397/low488/medium399/high133/xhigh393=1810/2500(72.4%)
+已完成:       11-29令全闭环·12-01令StageA/B/C/D全DONE·消融bug修复(RUN_ID/WORKDIR/proxy隔离+thinking export+infra分类·v3 launch script)·canary 5臂×3题全PASS·full 500×5 RUNNING(1810/2500=72.4%)·auto-eval watcher PID2719453 active
+当前动作:     监控消融full run(5臂predict 1810/2500=72.4%·empty_patch=21/1810=1.16%✅fix holding)·auto-eval watcher alive(PID2719453·poll90s)·5臂隔离PASS·pretrain step~8.2s(bf16_mixed·非harness contention)→NO PAUSE·load22/224=10%·mem avail1127G
+下一步:       ①watcher自动触发low eval(low488/500·12 remaining·ETA~40min最先完成) ②high133/500仍瓶颈(thinking high慢·ETA~28h·active✅) ③git fetch查新令(本轮0新令) ④monitor pretrain step(若harness CPU升重评gate) ⑤全5臂eval后生成消融对比报告(Pass@1曲线+token效率+显著性检验)
 阻塞:         无
 ERROR_COUNT:  0
- 体积: TASK≈28.6KB / MEMORY≈29.5KB
+ 体积: TASK≈28.6KB / MEMORY≈28.3KB
 
 > 📋 **run2-eval + run3 执行计划（08:2x令·待predict完成后执行·严格串行）**
 > **阶段A收尾**：① run2 predict全8路各500(zhulong499?)完成 ② 重命名 default→_run2：`mv predictions_doubao_pro predictions_doubao_pro_run2` + `progress_doubao_pro_<h>.json→_run2` ③ eval每路：`cd swebench_verified_full && EVAL_TAG=doubao_pro_run2_ PRED_SUBDIR=predictions_doubao_pro_run2 RUN_ID_PREFIX=verified_full_run2 MODEL_SUFFIX=doubao-seed-2.0-pro-cloud nice -n19 OMP_NUM_THREADS=8 python3 run_verified_full.py eval --harness <h>`(CPU>8000%即kill·eval题重eval) ④ `python3 gen_report_doubao_pro_8way_repro.py` 生成r1vsr2对比(翻转矩阵+McNemar) ⑤ commit `harness: 11-29令 r2 done`
@@ -177,8 +177,8 @@ ERROR_COUNT:  0
 > 🔒 严格串行：r3起跑唯一判据=r2进程全退出+r2 eval完成+四证全过。🚫不并行·🚫不预启动·🚫不省时间开重叠。pretrain step超7.4s则推迟r3报给运维。
   📦 2026-12-01 22:01 ~ 12-03 10:37 心跳已归档 → daily-memories-harness/2026-12-{02,03}.md
   📦 12:03/12:10/12:16 心跳已归档 → daily-memories-harness/2026-12-03.md
-  📦 12:23/12:40/12:47/12:54/13:00/13:07 心跳已归档 → daily-memories-harness/2026-12-03.md
-  🔔 心跳 2026-12-03 13:16: **消融full run RUNNING·1799/2500(72.0%·+15 vs 13:07)·empty_patch=21/1799(1.2%✅)·隔离PASS·health PASS·pretrain step avg10≈8.17s(bf16_mixed·非harness contention)→NO PAUSE** — git fetch→origin/main=in-sync(0新harness令·last=91c19b9709我自己13:07 commit) — **5臂进度(+15 vs 13:07的1784·全部active)**: none394/500(+3)·low485/500(+3·97.0%·15 remaining·最接近完成·ETA~45min→watcher自动触发eval)·medium397/500(+5)·high133/500(+2·26.6%·瓶颈·ETA~28h·active✅)·xhigh390/500(+2)·总1799(72.0%) — **empty_patch=21/1799(1.2%)**(none1/low10/medium4/high0/xhigh6·all<2%✅·fix-C holding·grep验证与13:07一致) — **隔离PASS(本轮重新核验ps+environ)**: ①5 orchestrator alive(PID396423/396505/398348/408268/408723·ppid=1·nice19✅·unique ZHULONG_THINKING=none/low/medium/high/xhigh·WORKDIR_TAG/RUN_ID_PREFIX全部两两不同✅) ②8 gw_proxy alive(未重启✅) ③guard PID931671 alive(etime~12d22h) ④5独立usage logs active — **health**: load22.41/22.21/22.18 of 224=10.0%✅·mem avail1130G✅·0 runaway(orchestrator CPU~0%·均远<8000%阈值) — **auto-eval watcher**: PID2719453 alive(etime~1h20m·sleep90s poll·log仅2行startup·no eval triggered yet·all 5 predict alive) — **pretrain**: RESTART#4 iter404340/700000·step avg10≈8.17s(bf16_mixed稳态·FP8 disabled·非harness contention·harness load10%)→**NO PAUSE** — **ETA**: low~45min(15 remaining@~0.33/min·最先完成→watcher触发eval)·none/medium~3-5h·xhigh~8h·high~28h(瓶颈) — 下轮wake: ①check low是否predict进程退出→eval应自动启动(查watcher log harness/logs_doubao_pro/watch_ablation_eval.log) ②high确认active(133/500·最慢) ③git fetch查新令 ④monitor pretrain step(harness非因·若harness CPU升重评gate) ⑤全5臂eval后生成消融对比报告(Pass@1曲线+token效率+显著性检验) — **WAITING=1**(5臂运行中·短睡监控)·📦MEMORY≈28.4KB/TASK≈27.9KB(均≤32KB✅)
+  📦 12:23/12:40/12:47/12:54/13:00/13:07/13:16 心跳已归档 → daily-memories-harness/2026-12-03.md
+  🔔 心跳 2026-12-03 13:21: **消融full run RUNNING·1810/2500(72.4%·+11 vs 13:16)·empty_patch=21/1810(1.16%✅)·隔离PASS·health PASS·pretrain step~8.2s(bf16_mixed·非harness contention)→NO PAUSE** — git fetch(带proxy)→origin/main=in-sync(0新harness令) — **5臂进度(+11 vs 13:16的1799·全部active)**: none397/500(+3)·low488/500(+3·97.6%·12 remaining·最接近完成·ETA~40min→watcher自动触发eval)·medium399/500(+2)·high133/500(+0·26.6%·瓶颈·ETA~28h·active✅PID106560跑django-13837 etime402s)·xhigh393/500(+3)·总1810(72.4%) — **empty_patch=21/1810(1.16%)**(none1/low10/medium4/high0/xhigh6·all<2%✅·fix-C holding) — **隔离PASS(本轮重新核验ps)**: ①5 orchestrator alive(PID396423/396505/398348/408268/408723·ppid=1·nice19✅·unique WORKDIR_TAG/RUN_ID_PREFIX两两不同✅) ②8 gw_proxy alive(未重启✅) ③guard PID931671 alive(etime~12d23h) ④auto-eval watcher PID2719453 alive(etime~85min·poll90s·log2行startup·no eval triggered·all 5 predict alive) — **health**: load22.29/22.53/22.38 of 224=10.0%✅·mem avail1127G✅·0 runaway(orchestrator CPU~0%·均远<8000%阈值) — **pretrain**: RESTART#4 running·step~8.2s(bf16_mixed·FP8 disabled·非harness contention·harness load10%·harness CPU<1% I/O-bound)→**NO PAUSE**(暂停harness不会降pretrain step·因harness非瓶颈) — **ETA**: low~40min(12 remaining·最先完成→watcher触发eval)·none/medium~3-5h·xhigh~8h·high~28h(瓶颈) — 下轮wake: ①check low是否predict进程退出→eval应自动启动(查watcher log) ②high确认active(133/500·最慢) ③git fetch查新令 ④monitor pretrain step(若harness CPU升重评gate) ⑤全5臂eval后生成消融对比报告(Pass@1曲线+token效率+显著性检验) — **WAITING=1**(5臂运行中·短睡监控)·📦MEMORY≈28.3KB/TASK≈28.6KB(均≤32KB✅)
 
 
 
