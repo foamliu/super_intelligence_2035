@@ -9,18 +9,18 @@ WAITING: 0
 > 2. ✅ **D1+D2 计划书审阅放行** — pretrain #3791 五条意见（数据过渡 2 步阶梯 / CP=2 smoke test / SFT:PT=70:30 / D2-6 方案 B fallback / 每级 100 步 warmup）均生效，按此执行。
 > 3. ✅ **D2 packing 补丁放行** — pretrain #3833 审阅通过，D2 启动前应用 `run/data/d2_packing.patch`（3 CLI flag，默认 False=向后兼容）。
 
-> 🔧 **心跳 · 2026-12-03 (R1541) — 🔴 S2 TRAINING DOWN since 14:29 (pretrain stopped bf16 for CUDA12.9/blockwise-FP8 upgrade, WAITING=1 in pretrain) · last iter=404920 · AT tokenizing file 33/74=44.6% .bin=57.5GB PID=3666179 state=R ✅ · .12 AnonPages=18G MemAvail=1.8TB (training down→low mem) · 5 watchers alive · /nas_train 88% / /nas_user 67% / /nas_env 84% · no ops orders · WAITING:0**
+> 🔧 **心跳 · 2026-12-03 (R1542) — 🔴 S2 TRAINING DOWN since 14:29 (pretrain stopped bf16 for CUDA12.9/blockwise-FP8 upgrade, WAITING=1 in pretrain) · last iter=404920 · AT tokenizing file 33/74=44.6% .bin=58.2GB PID=3666179 state=R ✅ · .12 AnonPages=18G MemAvail=1.8TB · 5 watchers alive · /nas_train 88% / /nas_user 67% / /nas_env 84% · no ops orders · WAITING:0**
 >
-> **本轮巡检结果（local .12 + .29 SSH + live probes ~14:35 CST）**：
-> 1. **🔴 S2 TRAINING DOWN** — bf16_mixed stopped at 14:29:08 (SIGTERM to rank 8, PID 123133). Last iter=404,920 @ 14:27:53 (lm_loss=1.4603, 0 NaN/0 skip). Pretrain line stopped training for **CUDA 12.9 upgrade → blockwise FP8 switch** (user令: "必须回到 FP8 blockwise"). MEMORY_PRETRAIN_2B.md `WAITING: 1` (pretrain sleeping, waiting for operator CUDA upgrade). **Not data's responsibility** — data only monitors; pretrain+operator handle restart. Latest ckpt=iter_0404000 (Dec 3 10:10). .29 GPUs all idle (0% / 0 MiB used).
->    - .29: AnonPages=22G (training down) · MemAvailable=1,861G · SwapFree=704kB (residual) · si/so=0 ✅
->    - .12: AnonPages=18G (training down) · MemAvailable=1,827G · Cached=739G · SwapFree=6.8G · si/so=0 ✅
-> 2. **D1 分词**: ✅ **6/8 .bin+.idx+.done done** (AgentInstruct / CodeContests / Magicoder / MetaMathQA / NuminaMath-CoT / OpenMathInstruct-2) + AgentTrove **▶️ RUNNING** (PID 3666179, state=R, ~19.9h elapsed, RSS=2.2GB, .bin=57.5GB growing [stat=57,500,139,492B modified 14:33], /proc/fd/77 → agenttrove_p0033.parquet; 74 parquet files total, currently on file 33/74=44.6%, ETA ~20h → ~Dec 4 10:00) + OpenCodeReasoning **⏳ QUEUED** (ocr_retok_after_at watcher PID 2937703 waiting for AT.done)
-> 3. **Watchers** ✅ 5 active: s2_mem_monitor(PID 2529386,~4d18h) / d1_preblend_staging(PID 1306816,~1h41m, gate=10000ms ✅) / ocr_retok_after_at(PID 2937703,~8h12m) / at_done_marker(PID 3128493,~1d10h) / at_throttle_watcher_v6(PID 718086,~1h49m). ⚠️ AT throttle watcher gate=10000ms designed for training-active; with training DOWN, AT runs unthrottled (good — faster completion).
+> **本轮巡检结果（local .12 + .29 SSH + live probes ~14:42 CST）**：
+> 1. **🔴 S2 TRAINING DOWN** — bf16_mixed stopped at 14:29:08. Last iter=404,920. Pretrain stopped for **CUDA 12.9 upgrade → blockwise FP8 switch** (user令: "必须回到 FP8 blockwise"). MEMORY_PRETRAIN_2B.md `WAITING: 1` (pretrain sleeping, waiting for operator CUDA upgrade). **Not data's responsibility** — data only monitors. Latest ckpt=iter_0404000. .29 GPUs all idle (0% / 0 MiB).
+>    - .29: AnonPages=23G · MemAvailable=1,859G · SwapFree=704kB (residual) · si/so=0 ✅
+>    - .12: AnonPages=18G · MemAvailable=1,831G · Cached=698G · SwapFree=6.8G · si/so=0 ✅
+> 2. **D1 分词**: ✅ **6/8 .done** (AgentInstruct/CodeContests/Magicoder/MetaMathQA/NuminaMath-CoT/OpenMathInstruct-2) + AgentTrove **▶️ RUNNING** (PID 3666179, state=R, ~20h elapsed, RSS=2.4GB, .bin=58.2GB growing [58,223,694,096B], fd=77→agenttrove_p0033.parquet, file 33/74=44.6%, ETA ~20h→~Dec 4 10:00) + OpenCodeReasoning **⏳ QUEUED** (ocr_retok watcher PID 2937703 waiting for AT.done)
+> 3. **Watchers** ✅ 5 active: s2_mem_monitor(2529386,~4d18h) / d1_preblend_staging(1306816,~1h48m) / ocr_retok_after_at(2937703,~8h19m) / at_done_marker(3128493,~1d10h) / at_throttle_watcher_v6(718086,~1h56m). ⚠️ AT throttle watcher reporting "could not read step times from remote log" since 14:35 (expected — training down → no step times). AT runs unthrottled ✅ (.bin growing ~0.7GB/6min confirms full-speed progress).
 > 4. **磁盘**: /nas_train 88% (26TB free) / /nas_user 67% (38TB free) / /nas_env 84% (1.7TB free) ✅
 > 5. **No new ops orders** — inbox RUN_ID 310 (old, already executed).
 >
-> **本轮动作**: ① git fetch ✅ (up to date, latest=ce2265a860 designflow) ② .29 SSH: discovered training DOWN since 14:29 (SIGTERM, pretrain stopped for CUDA/FP8 upgrade) ③ Verified .29 GPUs all idle, memory freed ④ AT verified running (PID 3666179 state=R, .bin=57.5GB growing, fd=77 → agenttrove_p0033.parquet file 33/74) ✅ ⑤ OCR watcher confirmed waiting for AT.done ✅ ⑥ All 5 watchers alive ✅ ⑦ Disk OK ✅ ⑧ No ops orders ✅ ⑨ 6/8 D1 sources verified .done present ✅
+> **本轮动作**: ① git fetch ✅ (up to date, latest=c5dfd069fb zhulong) ② .29 SSH: confirmed training still DOWN, GPUs idle, memory freed ✅ ③ AT verified running (.bin=58.2GB, state=R, growing ~0.7GB/6min) ✅ ④ 6/8 D1 .done verified ✅ ⑤ All 5 watchers alive ✅ ⑥ Disk OK ✅ ⑦ No ops orders ✅ ⑧ AT throttle watcher behavior correct (training down→unthrottled→faster AT) ✅
 >
 > **下一步**: ① 监控 AT 分词完成 (file 33/74, .idx+.done 落盘, ETA ~20h → ~Dec 4 10:00) ② AT完成 → ocr_retok watcher 自动 re-tok OCR ③ OCR完成 → d1_preblend_staging 自动 pre-blend SFT ④ 全 8 源 done → D1 TSV 生成 ⑤ S2 训练由 pretrain+运维负责重启（CUDA12.9升级+blockwise FP8），data 只读监控 ⑥ D2 packing 补丁 D2 启动前应用
 
@@ -227,12 +227,13 @@ WAITING: 0
 ```
 PHASE:        D1+D2 数据准备实施
 已完成:       S2 blend切换✅ / S2 OOM方案E✅(53,708+步0 OOM, v8最终验证) / 计划书自审✅ / 黑名单基础+扩展重建✅ / D1源下载8/8✅ / 通用转换器✅ / 8源转换✅ / D1污染检查8/8✅ / D1 token估算✅ / SFT分词脚本定位✅ / DECAY_D1D2_PLAN.md更新✅ / D1分词脚本✅ / D2长文档源下载10/10(268GB)✅ / D2合成检索脚本✅ / D2长文档格式调研✅ / D2长文档转换器✅ / D2 packing补丁就绪✅ / D2全5源转换器就绪✅ / D1全8源parquet验证✅ / pretrain D1+D2 review回复✅ / D2合成检索数据生成✅ / D2长文档转换ALL 5源DONE✅ / D1 blend TSV模板创建✅ / LR schedule修正已采纳✅ / D2全5源manifests验证✅ / D2 multihop+nolima生成器实现+数据生成✅ / 三项放行令生效✅(LR/D1D2计划/D2 packing) / D1分词6/8 DONE✅(AgentInstruct/CodeContests/Magicoder/MetaMathQA/NuminaMath-CoT/OpenMathInstruct-2) / 400k eval DONE✅(harness_avg=60.50%)
-当前动作:     🟢 S2 RESTART#4 RUNNING (bf16_mixed, FP8 permanently disabled) @ 12:17 from iter_0404000 · iter=404617/700K · step~8.17s stable (bf16_mixed permanent) · 0 NaN 0 skip ✅ · .29 GPUs 8/8 100% ✅ · AnonPages .12=724G/.29=721G si/so=0 ✅ · S2 Plan E effective · ✅ AT tokenizing (PID 3666179 state=RNsl, .bin=52GB, file 29/74, v6 throttle watcher avg=8181ms<10000→AT running) · 5 watchers alive · no ops orders · WAITING: 0
-下一步:       ①监控AT分词完成(.idx+.done, ETA ~29h→~Dec 4 18:00) ②AT完成→OCR re-tok→pre-blend→D1 TSV ③next ckpt=406k(ETA ~16:50) ④next eval=410k(autoqueue gate=12.0s, ETA~01:50 Dec 4) ⑤LR warmup完成@406k ⑥D2 packing补丁D2启动前应用
-阻塞:         无 (S2 restart#4 running bf16_mixed, AT tokenization in progress file 29/74)
+当前动作:     🔴 S2 TRAINING DOWN since 14:29 (pretrain stopped for CUDA12.9→blockwise FP8 upgrade, WAITING=1 in pretrain) · last iter=404920 · .29 GPUs all idle · AT tokenizing file 33/74 .bin=58.2GB PID=3666179 state=R ✅ · 5 watchers alive · no ops orders · WAITING: 0
+下一步:       ①监控AT分词完成(file 33/74, .idx+.done, ETA ~20h→~Dec 4 10:00) ②AT完成→OCR re-tok→pre-blend→D1 TSV ③S2训练由pretrain+运维负责重启(CUDA12.9+blockwise FP8), data只读监控 ④D2 packing补丁D2启动前应用
+阻塞:         无 (S2 training down for CUDA/FP8 upgrade by pretrain, AT tokenization in progress file 33/74)
 ERROR_COUNT:  0
 ```
 
+> 📦 R1541 心跳已归档 → `daily-memories-data/2026-12-03.md`
 > 📦 R1532 心跳已归档 → `daily-memories-data/2026-12-03.md`
 > 📦 R1528 心跳已归档 → `daily-memories-data/2026-12-03.md`
 > 📦 R1523 心跳已归档 → `daily-memories-data/2026-12-03.md`
