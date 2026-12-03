@@ -9,20 +9,20 @@ WAITING: 0
 > 2. ✅ **D1+D2 计划书审阅放行** — pretrain #3791 五条意见（数据过渡 2 步阶梯 / CP=2 smoke test / SFT:PT=70:30 / D2-6 方案 B fallback / 每级 100 步 warmup）均生效，按此执行。
 > 3. ✅ **D2 packing 补丁放行** — pretrain #3833 审阅通过，D2 启动前应用 `run/data/d2_packing.patch`（3 CLI flag，默认 False=向后兼容）。
 
-> 🔧 **心跳 · 2026-12-03 (R1542) — 🔴 S2 TRAINING DOWN since 14:29 (pretrain stopped bf16 for CUDA12.9/blockwise-FP8 upgrade, WAITING=1 in pretrain) · last iter=404920 · AT tokenizing file 33/74=44.6% .bin=58.2GB PID=3666179 state=R ✅ · .12 AnonPages=18G MemAvail=1.8TB · 5 watchers alive · /nas_train 88% / /nas_user 67% / /nas_env 84% · no ops orders · WAITING:0**
+> 🔧 **心跳 · 2026-12-03 (R1543) — 🔴 S2 TRAINING DOWN since 14:29 (pretrain stopped bf16 for CUDA12.9/blockwise-FP8 upgrade, WAITING=1 in pretrain) · last iter=404920 · AT tokenizing file 33/74=44.6% .bin=58.9GB PID=3666179 state=R ✅ · .12 AnonPages=21G MemAvail=1.8TB · 5 watchers alive · /nas_train 88% / /nas_user 67% / /nas_env 84% · no ops orders · WAITING:0**
 >
-> **本轮巡检结果（local .12 + .29 SSH + live probes ~14:42 CST）**：
+> **本轮巡检结果（local .12 + .29 SSH + live probes ~14:47 CST）**：
 > 1. **🔴 S2 TRAINING DOWN** — bf16_mixed stopped at 14:29:08. Last iter=404,920. Pretrain stopped for **CUDA 12.9 upgrade → blockwise FP8 switch** (user令: "必须回到 FP8 blockwise"). MEMORY_PRETRAIN_2B.md `WAITING: 1` (pretrain sleeping, waiting for operator CUDA upgrade). **Not data's responsibility** — data only monitors. Latest ckpt=iter_0404000. .29 GPUs all idle (0% / 0 MiB).
->    - .29: AnonPages=23G · MemAvailable=1,859G · SwapFree=704kB (residual) · si/so=0 ✅
->    - .12: AnonPages=18G · MemAvailable=1,831G · Cached=698G · SwapFree=6.8G · si/so=0 ✅
-> 2. **D1 分词**: ✅ **6/8 .done** (AgentInstruct/CodeContests/Magicoder/MetaMathQA/NuminaMath-CoT/OpenMathInstruct-2) + AgentTrove **▶️ RUNNING** (PID 3666179, state=R, ~20h elapsed, RSS=2.4GB, .bin=58.2GB growing [58,223,694,096B], fd=77→agenttrove_p0033.parquet, file 33/74=44.6%, ETA ~20h→~Dec 4 10:00) + OpenCodeReasoning **⏳ QUEUED** (ocr_retok watcher PID 2937703 waiting for AT.done)
-> 3. **Watchers** ✅ 5 active: s2_mem_monitor(2529386,~4d18h) / d1_preblend_staging(1306816,~1h48m) / ocr_retok_after_at(2937703,~8h19m) / at_done_marker(3128493,~1d10h) / at_throttle_watcher_v6(718086,~1h56m). ⚠️ AT throttle watcher reporting "could not read step times from remote log" since 14:35 (expected — training down → no step times). AT runs unthrottled ✅ (.bin growing ~0.7GB/6min confirms full-speed progress).
+>    - .29: AnonPages=27G · MemAvailable=1,855G · SwapFree=704kB (residual) · si/so=0 ✅
+>    - .12: AnonPages=21G · MemAvailable=~1,800G · Cached=699G · SwapFree=42MB · si/so=0 ✅
+> 2. **D1 分词**: ✅ **6/8 .done** (AgentInstruct/CodeContests/Magicoder/MetaMathQA/NuminaMath-CoT/OpenMathInstruct-2) + AgentTrove **▶️ RUNNING** (PID 3666179, state=R, ~20h elapsed, RSS=2.5GB, .bin=58.9GB growing [58,923,674,940B], fd=77→agenttrove_p0033.parquet, file 33/74=44.6%, ETA ~7-20h→~Dec 4 06:00-10:00) + OpenCodeReasoning **⏳ QUEUED** (directory exists, no .bin yet, ocr_retok watcher PID 2937703 waiting for AT.done)
+> 3. **Watchers** ✅ 5 active: s2_mem_monitor(2529386,~4d18h) / d1_preblend_staging(1306816,~1h53m) / ocr_retok_after_at(2937703,~8h24m) / at_done_marker(3128493,~1d10h) / at_throttle_watcher_v6(718086,~2h01m). ⚠️ AT throttle watcher reporting "could not read step times from remote log" since 14:35 (expected — training down → no step times). AT runs unthrottled ✅.
 > 4. **磁盘**: /nas_train 88% (26TB free) / /nas_user 67% (38TB free) / /nas_env 84% (1.7TB free) ✅
 > 5. **No new ops orders** — inbox RUN_ID 310 (old, already executed).
 >
-> **本轮动作**: ① git fetch ✅ (up to date, latest=c5dfd069fb zhulong) ② .29 SSH: confirmed training still DOWN, GPUs idle, memory freed ✅ ③ AT verified running (.bin=58.2GB, state=R, growing ~0.7GB/6min) ✅ ④ 6/8 D1 .done verified ✅ ⑤ All 5 watchers alive ✅ ⑥ Disk OK ✅ ⑦ No ops orders ✅ ⑧ AT throttle watcher behavior correct (training down→unthrottled→faster AT) ✅
+> **本轮动作**: ① git fetch ✅ (up to date) ② .29 SSH: confirmed training still DOWN, GPUs idle, memory freed, AnonPages=27G ✅ ③ AT verified running (.bin=58.9GB, state=R, fd→p0033.parquet, growing ~0.7GB/5min) ✅ ④ 6/8 D1 .done verified ✅ ⑤ OCR dir verified (no .bin yet, queued) ✅ ⑥ All 5 watchers alive ✅ ⑦ Disk OK ✅ ⑧ No ops orders ✅
 >
-> **下一步**: ① 监控 AT 分词完成 (file 33/74, .idx+.done 落盘, ETA ~20h → ~Dec 4 10:00) ② AT完成 → ocr_retok watcher 自动 re-tok OCR ③ OCR完成 → d1_preblend_staging 自动 pre-blend SFT ④ 全 8 源 done → D1 TSV 生成 ⑤ S2 训练由 pretrain+运维负责重启（CUDA12.9升级+blockwise FP8），data 只读监控 ⑥ D2 packing 补丁 D2 启动前应用
+> **下一步**: ① 监控 AT 分词完成 (file 33/74, .idx+.done 落盘, ETA ~Dec 4 06:00-10:00) ② AT完成 → ocr_retok watcher 自动 re-tok OCR ③ OCR完成 → d1_preblend_staging 自动 pre-blend SFT ④ 全 8 源 done → D1 TSV 生成 ⑤ S2 训练由 pretrain+运维负责重启（CUDA12.9升级+blockwise FP8），data 只读监控 ⑥ D2 packing 补丁 D2 启动前应用
 
 > 📋 **2026-11-30 用户令 · data 负责 Decay D1+D2 计划书后续维护与实施**
 >
