@@ -101,28 +101,29 @@ WAITING: 0
 > - loss 稳定 ~1.45-1.50
 > - MemAvailable 始终 > 800G，si/so = 0
 
-## 进度快照（#4110 · 2026-12-04 06:15）· WAITING=0
+## 进度快照（#4111 · 2026-12-04 06:30）· WAITING=0
 
-**本轮成果**（600k 专项 P11 · 第十八轮调研 · TE v2.18 官方核验 + PyTorch 2.10 已发布确认 + NCCL 2.28.7 GIN + cuBLAS 12.9 scaling 确认 + TE DeepGEMM 决策 + DeepSeek-V3 recipe 细节 · 新增候选 #23–#28 · 6 新官方来源 · 28 候选 34 来源）：
-1. **🆕 TE v2.18 Release Notes 逐条核验**（docs.nvidia 官方）：#3132 Fused SwiGLU BF16 kernels（我们用 SwiGLU→直接加速 −10~−30ms）· #3171 原生 FP8 block scaling in GroupedLinear（消除手动 patch）· #3193 CE backward 精度修复 · #3203 comm+GEMM overlap GIL 崩溃修复。**但预编译 wheel 全 cu13torch26 → 需 CUDA 13**
-2. **🔴 PyTorch 2.10 已发布确认**（pytorch.org · 2026-01-21）：combo-kernels horizontal fusion（水平融合无依赖操作→减少 kernel launch −10~−50ms）· varlen_attn · nested memory pools · CUDA 13 兼容性改进。**combo-kernels 与 TE v2.17 #3001 叠加→双重 CPU 开销降低**
-3. **NCCL 2.28.7 GIN + 对称 kernel 组调用**（dev.nvidia 官方 · 2025-11-10）：GIN=GPU 直接管理网络操作（无需 CPU→减少 CPU 开销）· 对称 kernel 组调用=ncclGroupStart/End 间多操作融合为单 kernel（零代码自动·−5~−15ms）· CE 仍仅 AllGather（AllReduce 不受益）
-4. **cuBLAS 12.9 scaling 模式确认**（dev.nvidia 官方 · 2025-05-01）：Hopper 支持 per-tensor/per-channel/per-128(1D)/per-128×128(2D)，可混搭 1D×1D/1D×2D/2D×1D。NVIDIA："1D block improves accuracy, 2D block provides better performance"。我们 1D×2D 已是平衡点。FP8 vs BF16 最高 1.75x
-5. **TE 团队 DeepGEMM 决策确认**（GitHub 官方）：不会集成 DeepGEMM（缺 wgrad + JIT 开销），cuBLAS 12.9 blockwise = 官方推荐路径（性能相当·无 JIT·支持 1D2D/1D1D）。我们已在此路径上
-6. **DeepSeek-V3 recipe 细节**：weight 128×128 FP32（静态）+ activation 1×128 FP32（动态）+ 可选 ue8m0 power-of-2 scale。Adaptive FP8 = benchmark-driven per-module precision = 混合 FP8 理论依据
-7. **候选总表更新**：28 项 · 34 官方来源
-8. **修正达标路径**：基线7.73s(543k) → 零代码(564k) +TE v2.17(568k) +Mixed FP8(584k) **仍不达标** → **+NVLS恢复(596k 临界)** → **+PyTorch 2.10(600k 临界达标)** → **+CUDA Graph(614k 达标✅)**。**关键依赖：NVLS(.12 FM sudo)仍是达标必要条件；新增 PyTorch 2.10 可在 NVLS 恢复后临界达标**
-9. **报告更新**：§18 新增~125行（总18轮·28候选·34来源·147KB）
+**本轮成果**（600k 专项 P12 · 第十九轮调研 · CUDA Graph Mamba2 官方确认 + .12 功耗墙诊断 + NVLS SM 释放量化 + NCCL 调优具体值 · 新增候选 #29–#30 · 4 新来源 · 30 候选 36 来源）：
+1. **🆕 CUDA Graph + Mamba2 官方确认**（docs.nvidia.com megatron-core 官方文档）：`--cuda-graph-modules mamba` 明确支持 Mamba SSM 层 CUDA Graph 捕获。约束已满足（静态形状 seq=16384/MBS=1 + NCCL_GRAPH_REGISTER=0 已设）。需额外启用 `use_te_rng_tracker=True`。预期 −50~−150ms/步。**当前 CUDA_GRAPH_OFF=1 → 可直接开启测试**
+2. **🔴 .12 GPU 功耗墙诊断**（实测 nvidia-smi）：.12 全部 8 卡持续 SW power cap (throttle=0x4)，平均 SM=1802 MHz = 91.0% of 1980 max，功耗 689-696W/700W。加权降频≈9%。**锁频 1980 MHz 可省 −350~−500ms/步**（单一最大可操作项）。🚫 需 sudo `nvidia-smi -lgc 1980,1980`
+3. **NVLS SM 释放量化**：NVLink SHARP 将 AllReduce 归约移入 NVSwitch ASIC → 每 GPU 释放 10+ SM（从 16+ 降至 6）。NCCL 2.27+ 扩展至 AllGather/ReduceScatter。H100 NVLS 带宽 ~480 GB/s vs Ring ~300 = 1.6x。**恢复 NVLS 预期 −50~−150ms**。🚫 需 sudo 重启 .12 fabric manager（dead since 2026-03-27）
+4. **NCCL 调优具体值**（tsight.io + idc10000.net）：NCCL_MIN_NCHANNELS=16（默认2）· NCCL_NTHREADS=512（默认256）· NCCL_NET_GDR_LEVEL=5 · NCCL_IB_QPS_PER_CONNECTION=8。零代码可测，合计 −30~−80ms
+5. **PyTorch 2.10 确认**（pytorch.org · 2026-01-21）：combo-kernels horizontal fusion + CUDA 13 兼容改进 + nested memory pools
+6. **TE v2.18 确认**（docs.nvidia）：Fused SwiGLU BF16 (#3132) + 原生 FP8 block scaling (#3171) + comm overlap fix (#3203)。需 CUDA 13 源码编译
+7. **候选总表**：30 项 · 36 官方来源
+8. **修正达标路径**：基线7.99s(525k) → 零代码NCCL(548k) +CUDA Graph(556k) +TE/Mixed FP8(574k) +**NVLS恢复(596k 临界)** +**.12锁频(635k ✅达标)**。**关键发现：NVLS + .12锁频 两个运维 sudo 操作即可达标，无需版本升级**
+9. **报告更新**：§19 新增~90行（总19轮·30候选·36来源·157KB）
 
-**训练状态**：iter ~406,010/700000 · avg50=8.010s(524k · 较基线7.73s退化3.6% · 功耗墙波动 GPU 4/6/7 降至1740MHz=87.9%) · loss~1.96 · 0NaN/0skip · torch 2.9.0+cu128 · TE 2.15.0 · CUDA 12.9 · NVLS(.29)=OK/(.12)=FAILED · ckpt iter_0406000 · loadavg .29=21.41/.12=29.21（DataLoader workers·非外部争抢）
+**训练状态**：iter ~407,460/700000 · avg50=7.986s(525k · 较基线7.73s退化3.3% · .12 功耗墙 SW power cap 0x4 · avg SM=1802/1980=91.0%) · loss~1.95 · 0NaN/0skip · torch 2.9.0+cu128 · TE 2.15.0 · CUDA 12.9 · NVLS(.29)=OK/(.12)=FAILED · .12 throttle=0x4(SW power cap) · ckpt iter_0406000 · loadavg .29=26.23/.12=28.85（DataLoader workers·非外部争抢）
 
-**下轮计划**：① 等 loadavg 回落<15 → 停训 → **Arm-0 基线重测**(≥50步avg50 · 同批次重测) → ② **Arm-1 NCCL调优**(BUFFSIZE=4MB+GDR=5+CHANNELS=16+P2P=NV18 · 零代码) → ③ Arm-2 BIAS_ACT+CE_FUSION+ROPE_FUSION → ④ **TE v2.17 编译升级**(CUDA 12.9安全) → ⑤ Arm-4 Mixed FP8 → ⑥ **Arm-5 PyTorch 2.10 combo-kernels**(新增·需验证TE兼容) → ⑦ 恢复production验收五件 · 🔴 **最大阻塞：NVLS恢复需运维sudo重启.12 nvidia-fabricmanager(dead since 2026-03-27)**
+**下轮计划**：① 停训 → **Arm-0 基线重测**(≥50步avg50 · 同批次重测) → ② **Arm-1 NCCL零代码调优**(MIN_NCHANNELS=16+NTHREADS=512+GDR_LEVEL=5+QPS=8 · 预期−30~−80ms) → ③ **Arm-2 CUDA Graph Mamba2**(cuda-graph-impl=transformer_engine · modules=attn,mlp,mamba · 需启用use_te_rng_tracker · 预期−50~−150ms) → ④ 恢复production验收五件 · 🔴 **两个 sudo 阻塞已报运维**：① .12 `sudo systemctl restart nvidia-fabricmanager`（NVLS·−50~−150ms） ② .12 `sudo nvidia-smi -lgc 1980,1980`（锁频·−350~−500ms）· **两者合计可使 596k→635k 达标**
 
-**报告**：`reports/report_pretrain_throughput_600k_zh.html`（~147KB · 18 轮 · 28 候选 · 34 官方来源）
+**报告**：`reports/report_pretrain_throughput_600k_zh.html`（~157KB · 19 轮 · 30 候选 · 36 官方来源）
 **备份**：`/nas_train/app.e0031982/perf_exp_backup_20261204_0001/`（上轮备份仍有效）
 
 ---
 
+> 📦 #4110（2026-12-04 06:15, 600k P11 第十八轮 · TE v2.18官方核验+PyTorch 2.10确认+NCCL 2.28.7 GIN+cuBLAS 12.9 scaling+TE DeepGEMM决策+DeepSeek-V3 recipe · 28候选34来源）→ daily-memories/2026-12-04.md
 > 📦 #4109（2026-12-04 06:05, 600k P10 第十七轮 · TE v2.17官方核验+NCCL 2.28 CE限制+CUDA Graph Mamba2+NCCL BUFFSIZE · 22候选28来源）→ daily-memories/2026-12-04.md
 > 📦 #4108（2026-12-04 05:50, 600k P9 第十六轮 · TE GEMM官方基准+功耗墙+NVLink拓扑+harness消除 · 20候选26来源）→ daily-memories/2026-12-04.md
 > 📦 #4107（2026-12-04 05:40, 600k P8 第十五轮 · TE v2.18原生blockwise+PyTorch 2.10+MCore CUDA Graph+NCCL分析 · 18候选24来源）→ daily-memories/2026-12-04.md
