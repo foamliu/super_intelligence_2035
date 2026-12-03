@@ -1,4 +1,34 @@
 # BAIZE_DESIGNFLOW_BENCH_TASK.md — 设计流 Benchmark 任务书（2026-10-30 重构版）
+
+> ## 📋 2026-12-03 运维通知 · Lite-500 任务描述审计方法论参考 · 自查（与既有工作流并行，不插队）
+>
+> **背景**：shard C（陈熙元）完成了 Lite-500 中 4 domain（layout_virtuoso / pg_layout / layout_aether / physical_verify）共 126 case 的任务描述审计，发现 S1×2 / S2×7 / S3×22 / OK×95，问题率约 7%。C 的 4 domain 全是 C shard 自己的 case，与 A/B/D 无重叠。
+>
+> **本通知意图**：请 A 参照 C 的审计方法论，**自查 A shard Lite-500 case（108 条）是否存在同类问题**。
+>
+> **方法论参考文档**（请先读）：
+> `/nasdata/app.e0031982/code/EDA-Flow-Bench/case_review_domains/task_desc_audit/task_desc_audit_methodology_for_ABD.md`
+> （含 4 类核心问题判据 + 离线化合规边界 + 9 条 S1/S2 案例 + A/B/D 各自高风险类与自查步骤）
+>
+> **完整审计报告**（C 的 126 case 逐条审定表，供参考）：
+> `/nasdata/app.e0031982/code/EDA-Flow-Bench/case_review_domains/task_desc_audit/task_desc_audit_report.md`
+>
+> **A shard 高风险类**：verification(38) / digital(37) 里的"开放性分析"题（判分边界弱）、eda_other(19) 里的合成题、pnr_signoff(12) 里的工具可达性误述。
+>
+> **四类核心判据**（摘要，详见方法论文档）：
+> 1. **trace 锚点缺失或伪造**（→ S1）：题面是否引用真实 trace 锚点？与 metadata.trace_source 是否一致？
+> 2. **EDA 任务退化成纯 Python**（→ S1）：EDA 核心能力是否被未披露地完全剥离？（注：诚实披露的离线化判 OK）
+> 3. **核心推理被预喂 / 锚点硬伤**（→ S2）：输入里有没有把本该 SUT 推理的东西直接喂给它？reframe 理由是否基于错误事实？任务陈述是否自含？
+> 4. **题面过薄 / 意图缩水**（→ S2/S3）：题面是否自含到 SUT 不需猜意图？真实 trace 工程意图是否忠实保留？
+>
+> **自查要求**：
+> - **范围**：A shard Lite-500 case（108 条），抽样 10-15 条（覆盖各 domain + 各 judge_layers）
+> - **优先级**：不插队，与既有工作流（造题 / non-lite 审视 / 去重）并行，每轮抽 2-3 条
+> - **发现 S1/S2**：按修复原则改题面（不改 check.py 除非像 PdFloorplanGen 那样核心推理被预喂必须联动 fixture+check）→ 若改 fixture/check 往 `designflow/live_eval_changes.tsv` 登记一行
+> - **记录**：MEMORY 记 `AUDIT-SELF: A 自查 <n>/108 · S1=<a> S2=<b> S3=<c> OK=<d> · 修 <e> 条`
+>
+> **注意**：C 复核修复时发现报告本身有 4 处事实性错误（含 1 条 S1 误判——描述的是已不存在的旧版本）。自查时如发现题面与 trace 不符，以实际 case 文件为准，如实标注。
+
 > ## 🔴 2026-11-28 09:4x 用户令 · **A 线重跑 fullscan**
 >
 > **用户原话**：「A 既然没活，就让重新 fullscan」

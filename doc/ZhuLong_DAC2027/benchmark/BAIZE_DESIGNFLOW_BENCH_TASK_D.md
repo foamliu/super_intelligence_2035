@@ -1,5 +1,34 @@
 # BAIZE_DESIGNFLOW_BENCH_TASK.md — 设计流 Benchmark 任务书（2026-10-30 重构版）
 
+> ## 📋 2026-12-03 运维通知 · Lite-500 任务描述审计方法论参考 · 自查（与既有工作流并行，不插队）
+>
+> **背景**：shard C（陈熙元）完成了 Lite-500 中 4 domain（layout_virtuoso / pg_layout / layout_aether / physical_verify）共 126 case 的任务描述审计，发现 S1×2 / S2×7 / S3×22 / OK×95，问题率约 7%。C 的 4 domain 全是 C shard 自己的 case，与 A/B/D 无重叠。
+>
+> **本通知意图**：请 D 参照 C 的审计方法论，**自查 D shard Lite-500 case（128 条）是否存在同类问题**。
+>
+> **方法论参考文档**（请先读）：
+> `/nasdata/app.e0031982/code/EDA-Flow-Bench/case_review_domains/task_desc_audit/task_desc_audit_methodology_for_ABD.md`
+> （含 4 类核心问题判据 + 离线化合规边界 + 9 条 S1/S2 案例 + A/B/D 各自高风险类与自查步骤）
+>
+> **完整审计报告**（C 的 126 case 逐条审定表，供参考）：
+> `/nasdata/app.e0031982/code/EDA-Flow-Bench/case_review_domains/task_desc_audit/task_desc_audit_report.md`
+>
+> **D shard 高风险类**：waveform(22) 里的"看图题被降级成读数值"题（🚫 不降级红线——AGENTS.md §7.4 造题红线第 1 条）、schematic_netlist(77) 里的"网表解析退化"题、analog_context(26) 里的"核心推理被预喂"题。
+>
+> **四类核心判据**（摘要，详见方法论文档）：
+> 1. **trace 锚点缺失或伪造**（→ S1）：题面是否引用真实 trace 锚点？与 metadata.trace_source 是否一致？
+> 2. **EDA 任务退化成纯 Python**（→ S1）：EDA 核心能力是否被未披露地完全剥离？（注：诚实披露的离线化判 OK）
+> 3. **核心推理被预喂 / 锚点硬伤**（→ S2）：输入里有没有把本该 SUT 推理的东西直接喂给它？reframe 理由是否基于错误事实？任务陈述是否自含？
+> 4. **题面过薄 / 意图缩水**（→ S2/S3）：题面是否自含到 SUT 不需猜意图？真实 trace 工程意图是否忠实保留？
+>
+> **自查要求**：
+> - **范围**：D shard Lite-500 case（128 条），抽样 10-15 条（覆盖各 domain + 各 judge_layers）
+> - **优先级**：不插队，与既有工作流（造题 / non-lite 审视 / 去重）并行，每轮抽 2-3 条
+> - **发现 S1/S2**：按修复原则改题面（不改 check.py 除非像 PdFloorplanGen 那样核心推理被预喂必须联动 fixture+check）→ 若改 fixture/check 往 `designflow/live_eval_changes.tsv` 登记一行
+> - **记录**：MEMORY 记 `AUDIT-SELF: D 自查 <n>/128 · S1=<a> S2=<b> S3=<c> OK=<d> · 修 <e> 条`
+>
+> **特别注意（waveform 类）**：AGENTS.md §7.4 造题红线第 1 条——"DE 要看波形图，agent 也一样；🚫 不许把'看图'改成'读 .rep/CSV/Tcl'"。D shard 的 waveform case 是 vision 线的核心评测对象（NeurIPS §5），若发现看图题被降级成读数值，**这是 S1 级红线问题**，优先修。
+
 > ## 🌐 2026-11-27 用户令 · non-Lite-500 case「实跑评估」改造 · 最高优先（造题/扩池让位）
 >
 > **用户原话**：「安排 designflow 4 agent 对 Lite-500 之外其它的 Case 进行实跑评估改造」。
