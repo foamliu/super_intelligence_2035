@@ -1102,4 +1102,4 @@ gfd5i	max7c	hfeg0pkn004	10	verification	case	SimReportDiff-001	2026-12-01 16:59
 1796023923407_ax48d.messages.json	johnl	hfeg0plg95	24	pnr_signoff	parked		2026-12-04 02:26	false-positive: user asked 本机主板硬件信息(hardware query非EDA), innovus关键词来自cwd非任务内容
 1796290381964_fnnsv	e0046913	hfeg0pkn001	31	pnr_signoff	case	EDA-Eval-DesignFlow-PtpxLogCmpDiagnose-001	2026-12-04 03:37	r1968 交付 PTPX log 对比诊断 pnr_signoff 14断言 hidden B subprocess 反硬编
 1796263672843_t3krv	yongk1li	hfeg0pkn001	88	pnr_signoff	case	EDA-Eval-DesignFlow-TotemIrRunDiagnose-001	2026-12-04 04:14	
-1796003847394_7hxxm	e0024599	hfeg0plg14	143	digital	claimed		2026-12-04 04:31	
+1796003847394_7hxxm	e0024599	hfeg0plg14	143	digital	case	EDA-Eval-DesignFlow-ZqCircuitStructureExtract-001	2026-12-04 05:19	
