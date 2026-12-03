@@ -162,13 +162,13 @@ WAITING: 1
 
 ## 📊 进度快照
 
-PHASE:        消融 full run RUNNING·low eval COMPLETE✅(n=495·309 resolved/180 failed/6 infra)·4臂predict 1986/2500(79.4%)
-已完成:       11-29令全闭环·12-01令StageA-D全DONE·消融bug修复+canary 5×3 PASS·full 500×5 RUNNING(79.4%)·low臂predict+eval DONE(309 resolved=62.4%)
-当前动作:     监控消融full run·4臂predict none444/medium449/high153(瓶颈)/xhigh440·watch脚本alive自动触发eval·pretrain DOWN→NO PAUSE
-下一步:       ①watch脚本自动触发none/medium/xhigh eval(predict~2h内完成) ②high臂153/500瓶颈(ETA~35h) ③6 low infra cases待重eval ④全5臂eval后生成消融对比报告
+PHASE:        消融 full run RUNNING·4臂predict DONE(none498/low501/medium501/xhigh499)·high predict 185/500·low eval DONE✅(62.6%)·medium eval 425/500 RUNNING
+已完成:       11-29令全闭环·12-01令StageA-D全DONE·消融bug修复+canary 5×3 PASS·4臂predict全完成·low eval DONE(310 resolved=62.6%)·medium eval 85%
+当前动作:     监控消融full run·medium eval 425/500(ETA~8min)→none/xhigh eval queued·high predict 185/500 RUNNING(PID408268)·pretrain UP(8×H100 100%)
+下一步:       ①medium eval剩余~75题→none eval自动触发→xhigh eval ②high predict 315 remaining(ETA~24h) ③pretrain step~7.7s→NO PAUSE ④全5臂eval后生成消融对比报告
 阻塞:         无
 ERROR_COUNT:  0
- 体积: TASK≈28.6KB / MEMORY≈28.2KB
+ 体积: TASK≈27.9KB / MEMORY≈27.2KB
 
 > 📋 **run2-eval + run3 执行计划（08:2x令·待predict完成后执行·严格串行）**
 > **阶段A收尾**：① run2 predict全8路各500(zhulong499?)完成 ② 重命名 default→_run2：`mv predictions_doubao_pro predictions_doubao_pro_run2` + `progress_doubao_pro_<h>.json→_run2` ③ eval每路：`cd swebench_verified_full && EVAL_TAG=doubao_pro_run2_ PRED_SUBDIR=predictions_doubao_pro_run2 RUN_ID_PREFIX=verified_full_run2 MODEL_SUFFIX=doubao-seed-2.0-pro-cloud nice -n19 OMP_NUM_THREADS=8 python3 run_verified_full.py eval --harness <h>`(CPU>8000%即kill·eval题重eval) ④ `python3 gen_report_doubao_pro_8way_repro.py` 生成r1vsr2对比(翻转矩阵+McNemar) ⑤ commit `harness: 11-29令 r2 done`
@@ -181,7 +181,7 @@ ERROR_COUNT:  0
   📦 15:10/15:20/15:22心跳已归档 → daily-memories-harness/2026-12-03.md
   📦 15:46/16:03/16:12/16:48/16:57/17:15/17:25心跳已归档 → daily-memories-harness/2026-12-03.md
   📦 17:55/18:01/18:20/18:29/18:37/18:55 心跳已归档 → daily-memories-harness/2026-12-03.md
-  🔔 心跳 2026-12-03 19:12: **消融full run RUNNING·xhigh predict DONE✅(489 merged·0 empty)·high predict 182/500 RUNNING·LOW eval DONE✅(n=495·resolved=310·Pass%=62.6%)·MEDIUM eval RUNNING(279/500=55.8%)·health PASS·pretrain UP(8×H100 100%)** — git pull→already up to date(无harness新令) — **predict状态**: none494merged✅done·low495✅done·medium495✅done·xhigh489✅DONE(orchestrator exited·merged exists·0 empty patch)·high182/500 RUNNING(PID408268·ppid=1·nice19·当前题django-15252·wall~250s/题·ETA~24h) — **empty_patch=0全5臂**(隔离fix确认✅·merged file逐条验证) — **隔离PASS(需求A)**: high orchestrator alive(408268)·ZHULONG_THINKING env verified✅(独立RUN_ID+WORKDIR+GW_USAGE) — guard 931671 alive·watch_ablation_eval 3065099 alive(serial eval: low✅done@15:21→medium RUNNING@19:12(279/500)→none QUEUED→xhigh QUEUED(predict done)→high pending)·gw_proxy 8 procs alive NOT restarted✅(需求B·etimes~20-25h未重启) — **LOW eval JSON核验**: n=495·resolved=310·failed=185·infra=6·Pass%=62.6%✅ — **medium eval**: 279/500 reports@19:12(+106 since 19:03·~14/min·ETA~16min) — **health**: load32.6/35.8/32.3 of 224=14.5%✅·mem avail 1057G·0 runaway(最高CPU=pip build 494%=5核·正常eval行为) — **pretrain**: step~7.73s·8×H100 100%·load14.5%非harness所致→NO PAUSE — 下轮: ①medium eval剩余~221题(~16min)→none eval自动触发→xhigh eval(predict done·merged489)→high eval待predict完成 ②high 318 remaining(ETA~24h·PREDICT_WORKERS=1·需求E) ③pretrain avg10>7.5s降速/>7.6s×2轮暂停 ④全5臂eval后生成消融对比报告(Pass@1+token效率+显著性) — **WAITING=1**(high predict+medium eval运行中·短睡监控)·📦MEMORY≈27.2KB/TASK≈27.9KB(均≤32KB✅)
+  🔔 心跳 2026-12-03 19:27: **消融full run RUNNING·xhigh predict DONE✅(499·0 empty)·high predict 185/500 RUNNING·LOW eval DONE✅(n=495·resolved=310·Pass%=62.6%)·MEDIUM eval RUNNING(425/500=85%)·health PASS·pretrain UP(8×H100 100%)** — git pull→already up to date(无harness新令) — **predict状态**: none498✅done·low501✅done·medium501✅done·xhigh499✅DONE·high185/500 RUNNING(PID408268·ppid=1·nice19·+3 since 19:12·ETA~24h) — **empty_patch=0全5臂**(隔离fix确认✅) — **隔离PASS(需求A)**: high orchestrator alive(408268·etimes~19.5h)·ZHULONG_THINKING env verified✅(独立RUN_ID+WORKDIR+GW_USAGE) — guard 931671 alive·watch_ablation_eval 3065099 alive(serial eval: low✅done@15:21→medium RUNNING@19:27(425/500)→none QUEUED→xhigh QUEUED(predict done)→high pending)·gw_proxy 8 procs alive NOT restarted✅(需求B·etimes~20-25h未重启)·8 docker eval containers running(medium·sphinx+sklearn) — **LOW eval JSON**: n=495·resolved=310·failed=185·infra=6·Pass%=62.6%✅ — **medium eval**: 425/500 reports@19:27(+146 since 19:12·~10/min·ETA~8min) — **health**: load61.3/40.6/35.3 of 224=27%✅·mem avail 1056G·0 sustained runaway(瞬时9923% pytest已退出·当前最高5314%=53核<8000%阈值✅) — **pretrain**: step~7.7-7.8s(GPU-bound·不受CPU load影响)·8×H100 100%·step未因harness eval升高→NO PAUSE — 下轮: ①medium eval剩余~75题(~8min)→none eval自动触发→xhigh eval→high eval待predict完成 ②high 315 remaining(ETA~24h·PREDICT_WORKERS=1·需求E) ③pretrain avg10>7.5s降速/>7.6s×2轮暂停 ④全5臂eval后生成消融对比报告(Pass@1+token效率+显著性) — **WAITING=1**(high predict+medium eval运行中·短睡监控)·📦MEMORY≈27.2KB/TASK≈27.9KB(均≤32KB✅)
 
 
 
