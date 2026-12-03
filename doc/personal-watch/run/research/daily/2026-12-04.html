@@ -48,17 +48,17 @@
 
 <header class="hero">
   <h1>论文观察日报 · 2026-12-04</h1>
-  <div class="sub">🌅 早报（00:00 时窗初版）· 今日进度 <b>3 / 5</b> · 数据源 arXiv</div>
-  <div class="meta">更新：2026-12-04 00:0x CST（r335）｜ 双轨：A 最新论文 50%（今日 3/5）· B 经典论文 50%（B 累计 596，今日待补）｜ 作者网 559 ｜ 作者信 249（累计；实质回信 9 信 / 8 人 ≈3.88%）</div>
+  <div class="sub">🌅 早报 · 03:00 补充完成 · 今日进度 <b>5 / 5</b> · 数据源 arXiv</div>
+  <div class="meta">更新：2026-12-04 03:0x CST（r336）｜ 双轨：A 最新论文 50%（今日 5/5）· B 经典论文 50%（B 累计 602）｜ 作者网 565 ｜ 作者信 251（累计；实质回信 9 信 / 8 人 · 送达口径 ≈3.85%）</div>
 </header>
 
 <div class="note">
   <b>免责</b>：推荐 = <b>待读线索，非结论</b>；所有数字均为<b>论文作者自报、本线未复现</b>。标题照抄英文原题（不改写/不翻译），摘要为自写中文一句话。
-  本期 3 篇均经 arXiv API <code>200</code> + <code>application/atom+xml</code> + 真实 <code>published</code> 校验。
-  ⚠️ 最近公告批 <code>published</code> 上界 = <code>2026-12-02T18:59Z</code>，落在本窗 72h 窗口内（本窗未出现 12-03/12-04 新批）。
+  本期 5 篇均经 arXiv API <code>200</code> + <code>application/atom+xml</code> + 真实 <code>published</code> 校验。
+  ⚠️ 最近公告批 <code>published</code> 上界 = <code>2026-12-02T18:59Z</code>，落在本窗 72h 窗口内（03:00 补充 2 篇取 12-01/12-02 批）。
 </div>
 
-<h3 class="sec">A 轨 · 今日推荐（3 / 5，早报）</h3>
+<h3 class="sec">A 轨 · 今日推荐（5 / 5 · 03:00 补充完成）</h3>
 
 <div class="card">
   <h2>1. RLVR Makes Old Answers More Common on MATH-Perturb but Not on New Problems</h2>
@@ -108,6 +108,42 @@
   </details>
 </div>
 
+<div class="card">
+  <h2>4. Seen but Overruled: Why Multimodal LLM Judges Miss Visual Errors and What Repairs Them</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>多模态裁判常给「流畅但与图矛盾」的回答打高分；作者用 <b>CrossExam</b>（<b>5,713</b> 个四元组：两张配对图 × 两个各只对一图成立的回答）分离「视觉证据」与「回答偏好」，发现 <b>11</b> 个开源 + <b>4</b> 个闭源裁判在 <b>37–84%</b> 四元组上判错，多数是<b>证据方向正确但偏好压过它</b>；隐藏状态线性读出的排序比裁判自身判决高 <b>6–41</b> 点，融合后 6 个裁判提升 <b>5.5–29.1</b> 点。</td></tr>
+    <tr><th>作者/机构</th><td>Shuyang Hou、Xuan Qi、Ting Ye、Simon Shaolei Du（et al.）</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-02（v1）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.CV</code> · <span class="tag sci">科普</span> · <span class="tag">借鉴</span></td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.03224">arxiv.org/abs/2612.03224</a></td></tr>
+    <tr><th>推荐理由</th><td>对口 <b>vision / harness</b>：把「裁判有没有真的看图」拆成可测的「证据 vs 偏好」，并给出一条<b>免重训</b>的修复（读隐状态再融合）。对我们的启发：WaveView/截图任务的 LLM 判分可加一组<b>配对反事实图</b>，把「证据方向正确率」与「偏好压过证据率」分开报；判分器可加一个隐状态读出旁路。风险：51 页、四元组构造依赖配对图，跨 EDA 图像域迁移性未验。</td></tr>
+  </table>
+  <details class="news-ready">
+    <summary>📰 news_ready · 可发头条</summary>
+    <ul>
+      <li><b>大众标题</b>：AI 评委「看懂了图」却仍打错分：新研究发现偏好压过证据</li>
+      <li><b>一句话事实</b>：Shuyang Hou 等用 5,713 组「配对图 × 配对回答」测试 15 个多模态 AI 评委，发现它们在 37%–84% 的题目上判错，多数是看到了正确证据却被回答偏好带偏。</li>
+      <li><b>可用数字</b>：37–84% 判错率 → arXiv 摘要；隐藏状态读出比自身判决高 6–41 点 → 摘要；融合后 6 个裁判提升 5.5–29.1 点 → 摘要；5,713 四元组 → 摘要。</li>
+      <li><b>配图</b>：暂未核对图号（摘要未给；如需配图须回 PDF 复核）。</li>
+      <li><b>一手信源</b>：arXiv <a href="https://arxiv.org/abs/2612.03224">2612.03224</a>；作者前 3 = Shuyang Hou、Xuan Qi、Ting Ye。</li>
+      <li><b>话题点</b>：越来越多系统用 AI 当「评委/打分器」，大众关心它是否可靠。</li>
+      <li><b>不适合发的理由</b>：纯方法 + 诊断研究，<b>未见公开发布/开源声明</b>；数字为作者自报、未复现。</li>
+    </ul>
+  </details>
+</div>
+
+<div class="card">
+  <h2>5. ReleaseSynth: Scaling Data from Software Evolution for Long-Horizon Coding Agents</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>把软件<b>版本跃迁</b>分解成单个改动、抽取 feature seed 并合成可执行训练任务：从 6,062 个仓库的 8,604 次跃迁构造 <b>45,262</b> 个任务（参考解中位数 <b>400</b> 行 / 7 文件），用 Claude Code 成功 rollout <b>19,461</b> 个；微调 Qwen3.6-27B 在 DeepSWE v1.1 上 <b>13.3%→33.3%</b>（+20.0pp），并迁移到 SWE-Bench Pro v2（+12.1pp）、Terminal-Bench 2.1（+12.6pp）、NL2Repo-Bench（+10.5pp）。</td></tr>
+    <tr><th>作者/机构</th><td>Man Ho Lam、Chaozheng Wang、Zongjie Li、Ting Peng、Yulun Wu、Hange Liu（et al.，CUHK 等）</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-01（v1）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.SE</code> · <span class="tag">借鉴</span></td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.01824">arxiv.org/abs/2612.01824</a></td></tr>
+    <tr><th>推荐理由</th><td>直接对口 <b>designflow / harness / data</b>：它把「真实软件演进」当造题原料，和我们用<b>真实 Trace 造 EDA-Flow-Bench</b> 同构——从粗粒度版本跃迁里抽 feature seed 再合成可执行任务。可借鉴：给 EDA 工具链也建「版本跃迁 → 单改动 → 可执行任务」流水线，并用 teacher rollout 过滤可解样本；预注册判据 = 同 harness 下 pass@1 提升 ≥ 若干 pp。风险：依赖强 teacher（Claude Code）与可执行构建，EDA 侧构建成本更高。</td></tr>
+  </table>
+</div>
+
 <h3 class="sec">对各线的可执行建议（6 线联动）</h3>
 <div class="card">
   <ul>
@@ -121,19 +157,29 @@
   <div class="small">共 6 条，均为可落地实验/判据；无「值得关注」式空话。</div>
 </div>
 
+<h3 class="sec">补充说明（00:00 → 03:00）</h3>
+<div class="card small">
+  <ul>
+    <li>本窗新增 A 轨 2 篇（<code>2612.03224</code> 多模态裁判诊断 · <code>2612.01824</code> 软件演进造题），今日 A 轨由 3/5 补齐至 <b>5/5</b>。</li>
+    <li>对 <b>vision</b> 的新建议：在 WaveView/截图判分里加「配对反事实图」，分开报「证据方向正确率」与「偏好压过证据率」。</li>
+    <li>对 <b>designflow</b> 的新建议：把「版本跃迁 → 单改动 → 可执行任务」作为 Trace 造题的第二条流水线，teacher rollout 过滤不可解样本（只增题、不降阈值）。</li>
+    <li>B 轨本窗 +3（CPC / SimSiam / Barlow Twins，自监督表征）、作者网 +3（565）、发信 +1（#251 Kai Chen，今日 2/12）。</li>
+  </ul>
+</div>
+
 <h3 class="sec">附录 · 检索与核验</h3>
 <div class="card small">
   <ul>
-    <li>取源：arXiv API <code>https://export.arxiv.org/api/query</code>，<code>sortBy=submittedDate&amp;sortOrder=descending</code>，经本机 Mihomo 代理（<code>x.com</code>=200， arXiv=<code>200</code>/<code>application/atom+xml</code>）。</li>
-    <li>检索式（9 条，间隔 ≥3s）：<code>cat:cs.CL</code> / <code>cat:cs.LG</code> / <code>cat:cs.CV</code> / <code>cat:cs.SE</code> / <code>cat:cs.AI</code> / <code>all:"large language model"</code> / <code>all:agent</code> / <code>all:multimodal</code> / <code>all:"reinforcement learning"</code>；候选 117 篇。</li>
-    <li>去重：与 <code>SEEN.md</code>（5,508 条）比对 arXiv ID，取未见 + <code>published ≥ 2026-12-01</code>；本轮收 3 篇，余量留给 06:00 / 18:00 晚批。</li>
-    <li>本轮 A 轨 3 篇：<code>2612.03956</code> / <code>2612.04319</code> / <code>2612.04357</code>；均来自 2026-12-02 公告批。</li>
-    <li>📰 news_ready 1 条（GPL）；🗣 voice_ready 0 条（本期无通过一手核验的顶级研究者言论）。</li>
+    <li>取源：arXiv API <code>https://export.arxiv.org/api/query</code>，<code>sortBy=submittedDate&amp;sortOrder=descending</code>，经本机 Mihomo 代理（<code>x.com</code>=200，arXiv=<code>200</code>/<code>application/atom+xml</code>）。</li>
+    <li>检索式（15 条，间隔 ≥3s，<code>--window-hours 120</code>）：<code>sweep-cs-5cats</code> / LLM / SLM / 多模态 / agent harness / 邻域；候选 <b>329</b> 篇（<code>200</code> + <code>application/atom+xml</code> 逐查询校验）。</li>
+    <li>去重：与 <code>SEEN.md</code>（5,510 条）比对 arXiv ID，取未见 + <code>published ≥ 2026-12-01</code>；本轮收 5 篇（早批 3 + 03:00 补充 2）。</li>
+    <li>本轮 A 轨 5 篇：<code>2612.03956</code> / <code>2612.04319</code> / <code>2612.04357</code> / <code>2612.03224</code> / <code>2612.01824</code>。</li>
+    <li>📰 news_ready 2 条（GPL + 多模态裁判诊断）；🗣 voice_ready 0 条（本期无通过一手核验的顶级研究者言论）。</li>
   </ul>
 </div>
 
 <footer>
-  research 线 · 观察哨 ｜ 本页自包含、零外链依赖（链接为文内引用）｜ 推荐=待读线索，非结论 ｜ 生成：2026-12-04 00:0x CST（r335 早报）
+  research 线 · 观察哨 ｜ 本页自包含、零外链依赖（链接为文内引用）｜ 推荐=待读线索，非结论 ｜ 生成：2026-12-04 03:0x CST（r336 早报 · 5/5）
 </footer>
 </div>
 </body>

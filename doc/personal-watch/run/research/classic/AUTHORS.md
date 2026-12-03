@@ -6,7 +6,8 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
-> **当前计数（2026-12-04 00:0x · r335）**：作者 **562** 人（编号最大 **562**）· X 已核验 **208**（本轮 **+0**：Daoyuan Chen / Yaliang Li / Xinyin Ma 均未读到强绑定本人 X 外链 ⇒ 记「未找到 X」，不猜）· 已发信 **250**（台账 #1–#250；本轮 **+1**：#250 Deepak Narayan Gadde 英文〔Cocotb `2407.10312`，B 轨 #596，一作〕，`SENT OK 00:05:23`；今日 **1/12**）· 实质回信 **9 封 / 8 位作者**（送达口径 9/232 ≈3.88%；IMAP 只读 INBOX **84**，`SINCE 03-Dec-2026` = 6 均已知〔退信 / 垃圾 / 社媒推广〕⇒ **0 新实质回信、0 新退信**；退信 17；累计 实质9+自动1+退信17+无应答32+未到期191=250 ✔）· 本轮新增 3 人（Daoyuan Chen / Yaliang Li / Xinyin Ma）
+> **当前计数（2026-12-04 03:0x · r336）**：作者 **565** 人（编号最大 **565**）· X 已核验 **208**（本轮 **+0**：Xinlei Chen / Jure Zbontar / Ishan Misra 均未读到强绑定本人的可核验 handle ⇒ 不猜、只建档）· 本轮来源 = B 轨 #600–#602（CPC / SimSiam / Barlow Twins）；均无明文邮箱，状态待跟踪
+> **当前计数（前一 · 2026-12-04 00:0x · r335）**：作者 **562** 人（编号最大 **562**）· X 已核验 **208**（本轮 **+0**：Daoyuan Chen / Yaliang Li / Xinyin Ma 均未读到强绑定本人 X 外链 ⇒ 记「未找到 X」，不猜）· 已发信 **250**（台账 #1–#250；本轮 **+1**：#250 Deepak Narayan Gadde 英文〔Cocotb `2407.10312`，B 轨 #596，一作〕，`SENT OK 00:05:23`；今日 **1/12**）· 实质回信 **9 封 / 8 位作者**（送达口径 9/232 ≈3.88%；IMAP 只读 INBOX **84**，`SINCE 03-Dec-2026` = 6 均已知〔退信 / 垃圾 / 社媒推广〕⇒ **0 新实质回信、0 新退信**；退信 17；累计 实质9+自动1+退信17+无应答32+未到期191=250 ✔）· 本轮新增 3 人（Daoyuan Chen / Yaliang Li / Xinyin Ma）
 > **当前计数（2026-12-03 21:0x · r333）**：作者 **559** 人（编号最大 **559**）· X 已核验 **208**（本轮 **+1 计入**：`@gatecat` 双源〔GitHub `daveshah1` name + `x.com/gatecat` `og:title`〕，bio 信息少故仅记待进一步核验；Eddie Hung 两个同名账号无法确证本人 ⇒ 不计入）· 本轮新增 #557 Eddie Hung（A 级 `eddieh@ece.ubc.ca`）· #558 David Shah / gatecat · #559 Deepak Narayan Gadde（A 级 `deepak.gadde@infineon.com`）；此前顶部计数停在 553/206（r331）为历史遗留，以条目实数为准（r332 的 #554–#556 已入表）。
 > **当前计数（前一 · 2026-12-03 15:0x · r331）**：作者 **553** 人（编号最大 **553**）· X 已核验 **206**（本轮 **+1**，双源：`@liuziwei7` 本人主页 <https://liuziwei7.github.io/> 外链 + 代理抓 `x.com/liuziwei7` `200`，`og:title`=`Ziwei Liu (@liuziwei7) on X`；Kai Chen / Limin Wang 未找到本人 X ⇒ 不记、不猜）· 已发信 **249**（台账 #1–#249；本窗 **+0**：今日 **12/12** 已达硬上限 ⇒ 只备 2 份草稿〔`drafts/2307.06281.md` Kai Chen · `drafts/2311.17005.md` Limin Wang〕，不下发）· 实质回信 **9 封 / 8 位作者**（送达口径 9/232 ≈3.88%；IMAP 只读核 INBOX **85**，`SINCE 03-Dec-2026` = **5**，均 [81]–[85] 已知〔3 封退信 + 1 封垃圾 + #247 退信〕⇒ **0 新实质回信、0 新退信**；退信 **17**；累计 实质9+自动1+退信17+无应答32+未到期190=249 ✔）· 本轮新增 3 人（Kai Chen / Ziwei Liu / Limin Wang）
 > **当前计数（2026-12-03 12:0x · r330）**：作者 **550** 人（编号最大 **550**）· X 已核验 **205**（本轮 **+3**，均**双源**：`@danqi_chen` 本人主页 <https://www.cs.princeton.edu/~danqic/> 外链 + `x.com/danqi_chen` `og:title`/bio 核 `Danqi Chen`；`@hardy_qr` 本人主页 <https://fangyuliu.me/> 外链 + `x.com/hardy_qr` `og:title`=`Fangyu Liu`、bio 含 `From 成都`；`@kohjingyu` 本人主页 <https://jykoh.com/> 外链 + `x.com/kohjingyu` `og:title`/bio 核 `Jing Yu Koh`、`🇸🇬`）· 已发信 **249**（台账 #1–#249，本轮 **+2**：#248 Danqi Chen 中文〔QuRating `2402.09739`，B 轨 #582，末位通讯〕· #249 Jing Yu Koh 中文〔VisualWebArena `2401.13649`，B 轨 #584，一作〕；今日 **12/12**，达每日硬上限）· 实质回信 **9 封 / 8 位作者**（送达口径 9/232 ≈3.88%；IMAP 只读核 INBOX **85**，较 r329 的 84 **+1** = `Postmaster@yeah.net`「系统退信」`Delivered-To: ming.ding@zhipuai.cn`、`550 verify address failed, User not found` ⇒ **#247 退信**；**0 新实质回信**；退信 **16→17**；累计 实质9+自动1+退信17+无应答32+未到期190=249 ✔）· 本轮新增 3 人（Danqi Chen / Fangyu Liu / Jing Yu Koh）
@@ -7813,3 +7814,42 @@
 | X 账号 | **未找到 X**（未发现可核验账号；不猜 handle） |
 | 状态 | **待跟踪**（无明文邮箱） |
 | 备注 | 语言=**中文**（判据=拼音姓名 + 新加坡机构）。结构化剪枝对 **vision**（端侧/波形小模型压缩）/ **pretrain**（压缩感知）相关（同 #598）；中文名写法未核实，登记时以英文名为准。 |
+
+### 563. Xinlei Chen（陈鑫磊，写法未核）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xinlei Chen（拼音姓名；中文写法**未核**，登记以英文名为准） |
+| 机构 | **Meta AI / FAIR**（SimSiam PDF 作者块与 arXiv 元数据；具体现职未逐页核） |
+| 代表论文 | Exploring Simple Siamese Representation Learning（SimSiam，arXiv `2011.10566`，B 轨 **#601**，一作，CVPR 2021）；MoCo 系列（与 Kaiming He 合作） |
+| 邮箱 | **未找到明文邮箱**（该版 PDF 首页未给个人邮箱；不臆造） |
+| 主页 | **未验证**（不臆造） |
+| X 账号 | **未找到 X**（未发现可核验账号；不猜 handle） |
+| 状态 | **待跟踪**（无明文邮箱） |
+| 备注 | 语言=英文（判据=英文姓名 + 美国机构；族属未确证，按英文名处理）。自监督表征对 **vision**（波形/截图编码器预训练）/ **pretrain**（免负样本目标）相关（同 #601）。 |
+
+### 564. Jure Zbontar
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jure Zbontar（斯洛文尼亚姓名族属） |
+| 机构 | **Meta AI / FAIR**（Barlow Twins PDF 作者块） |
+| 代表论文 | Barlow Twins: Self-Supervised Learning via Redundancy Reduction（arXiv `2103.03230`，B 轨 **#602**，一作，ICML 2021） |
+| 邮箱 | **未找到明文邮箱**（该版 PDF 首页未给个人邮箱；不臆造） |
+| 主页 | **未验证**（不臆造） |
+| X 账号 | **未找到 X**（未发现可核验账号；不猜 handle） |
+| 状态 | **待跟踪**（无明文邮箱） |
+| 备注 | 语言=英文（判据=姓名族属非中文/日/韩 + 美国机构）。互相关去冗余目标对 **vision**（小批量 EDA 数据自监督）/ **data**（batch 敏感性）相关（同 #602）。 |
+
+### 565. Ishan Misra
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ishan Misra（印度姓名族属） |
+| 机构 | **Meta AI / FAIR**（Barlow Twins 作者块） |
+| 代表论文 | Barlow Twins（arXiv `2103.03230`，B 轨 **#602**，共同作者，ICML 2021）；CLIP 共同作者 |
+| 邮箱 | **未找到明文邮箱**（该版 PDF 首页未给个人邮箱；不臆造） |
+| 主页 | **未验证**（不臆造） |
+| X 账号 | **未找到 X**（未发现可核验账号；不猜 handle） |
+| 状态 | **待跟踪**（无明文邮箱） |
+| 备注 | 语言=英文（判据=姓名族属 + 美国机构）。自监督/多模态表示对 **vision**（编码器预训练）相关。 |

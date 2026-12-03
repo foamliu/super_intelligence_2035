@@ -5772,3 +5772,5 @@
 | 2026-12-04 | 2612.03956 | RLVR Makes Old Answers More Common on MATH-Perturb but Not on New Problems | cs.LG | 收录 |
 | 2026-12-04 | 2612.04319 | Generative Curriculum Learning | cs.LG | 收录 |
 | 2026-12-04 | 2612.04357 | Grounded Policy Learning for Computer Use Agents | cs.AI | 收录 |
+| 2026-12-04 | 2612.03224 | Seen but Overruled: Why Multimodal LLM Judges Miss Visual Errors and What Repairs Them | cs.CV | 收录 |
+| 2026-12-04 | 2612.01824 | ReleaseSynth: Scaling Data from Software Evolution for Long-Horizon Coding Agents | cs.SE | 收录 |
