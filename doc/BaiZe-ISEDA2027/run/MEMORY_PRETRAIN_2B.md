@@ -101,9 +101,29 @@ WAITING: 0
 > - loss 稳定 ~1.45-1.50
 > - MemAvailable 始终 > 800G，si/so = 0
 
-## 进度快照（#4097 · 2026-12-04 04:35）· WAITING=0
+## 进度快照（#4098 · 2026-12-04 04:40）· WAITING=0
 
-### 🔴 600k 吞吐专项 P2：软件栈版本修正 + train.sh 6 旋钮落地 + 深度调研完成
+### 🔴 600k 吞吐专项 P3：TE CustomRecipe 逐层混合 FP8 重大发现 + train.sh 修正 + 报告更新
+
+**本轮成果**：
+1. **🔴 TE CustomRecipe per-layer mixed FP8 发现**（改变优化策略的关键发现）：
+   - 此前第九轮报告称「TE 不支持 per-layer 混合」**是错误的**
+   - TE v2.13+ 通过 `CustomRecipe(qfactory=quantizer_factory)` 支持逐模块、逐 tensor role、逐 GEMM 方向的 FP8 精度分配
+   - 官方来源：docs.nvidia.com TE fine-grained recipes 文档
+   - 方案：注意力 4 层→blockwise，MLP 28 层→tensorwise → 预期追回 60-70% 的 0.9s blockwise→tensorwise 差距
+   - 叠加 6 旋钮 → 乐观可达 6.75s/621k（达标），中性 7.23s/580k（差 ~190ms）
+   - 需修改 recipe.py 代码（~50-100 行）+ 用户确认是否接受 mixed recipe
+2. **train.sh 修正**（baize-llm commit 34b975d）：新增 3 个 perf 旋钮（共 9 个）：
+   - `BAIZE_ROPE_FUSION=1` → `--apply-rope-fusion true`（此前遗漏，但 recipe.py 默认已 ON）
+   - `BAIZE_FIRST_LAST_BF16=1` → `--first-last-layers-bf16`
+   - `BAIZE_FP8_AMAX_HIST` / `BAIZE_FP8_AMAX_ALGO`（amax 控制）
+3. **DeepGEMM 深度核验**：H100 实测 2.7x（小 M），1.2x（大 M）；独立 GEMM 库非 TE 替代品 → ROI 低
+4. **GPU 功耗墙更新**：SM=1785MHz（90.2% of 1980 max）· 682W/700W · 56°C
+5. **报告更新**：`report_pretrain_throughput_600k_zh.html` 第十轮（CustomRecipe callout 更正 + A/B 优先级更新）
+
+**训练状态**：iter ~406500/700000 · step~7.87s(med) · loss~1.96 · 0NaN/0skip · LR warmup 中 · ckpt iter_0406000 已落盘
+
+**下轮计划**：停训做 A/B 实验（Arm 1 基线 → Arm 2 bias_act → Arm 3 fp8_dpa）· 若不达标 → 实现 mixed FP8 via CustomRecipe
 
 **本轮成果**：
 1. **软件栈版本修正**（#4096 误报 v2.12，实测如下）：

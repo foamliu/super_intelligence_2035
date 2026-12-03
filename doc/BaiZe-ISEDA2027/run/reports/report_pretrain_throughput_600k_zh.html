@@ -32,7 +32,7 @@ code{background:#1e242c;padding:2px 6px;border-radius:4px;font-size:.85em;color:
 </head>
 <body>
 <h1>BaiZe-2B 预训练吞吐 ≥600k tok/s 专项调研报告</h1>
-<p class="small">生成时间：2026-12-04 04:05（第九轮调研完成 · config dump 核验 + 新候选 · 调研阶段已完成 9 轮 · A/B 实验准备就绪 · 训练健康运行中） · 线：pretrain · 口径：blockwise FP8 · 16×H100 SXM5 · GBS=256 × seq=16384<br>依据：用户令 2026-12-03 21:0x「继续 web search 调研」 · 执行细则 <code>PRETRAIN_THROUGHPUT_600K_SPEC.md</code><br>第一轮：18 候选初筛 · 第二轮：代码库兼容性分析 + TE v2.13/v2.14 PR 清单 + MCore CUDA Graph + Mamba<br>第三轮：TE v2.14 官方 release notes 逐条核验 · NCCL 2.28 CE-based collectives · PyTorch 2.10<br>第四轮：功耗墙定量分析 + 代码逐行核验 + PR #2544 修正 + dist optim + fp8_wgrad 确认已启用<br>第五轮：cuBLAS 12.9 Hopper blockwise FP8 GEMM 原生支持 + PyTorch cu129 wheel + DeepGEMM + NCCL CE 实战 + grad_reduce_in_fp32 新发现<br>第六轮：TE v2.15 已发布 + PyTorch 2.9 已发布 + NCCL 2.28 CE 深度核验 + DeepSeek-V3 FP8 recipe 确认<br><b>第七轮新增</b>：<b>web search 交叉验证全部通过</b> — ① TE v2.15 release page 核验确认（#2789 AllGather · #2929 stale weight · #2644 backward override）· ② PyTorch 2.9 官方 release blog 核验（2025-10-15 · 对称内存 · cu129 wheel 确认）· ③ NCCL 2.27/2.28 官方 blog 核验（CE AllGather 零 SM · SHARP 优化 · 小消息 AllReduce 7.6x）· ④ cuBLAS 12.9 blockwise FP8 核验（NVIDIA developer blog · 1D×2D block scaling · Hopper 原生）· ⑤ DeepGEMM H100 benchmark 核验（GitHub README · 大 M 仅 1.0-1.2x）· <b>最新实测刷新</b>：avg50=7,815ms → 537k tok/s（较第六轮 7,711ms/544k 略降，功耗墙波动范围内）· GPU 时钟 1,710–1,920 MHz（avg ~1,811/1,980 = 91.5%，全部 sw_power_cap 降频）</p>
+<p class="small">生成时间：2026-12-04 04:40（第十轮调研完成 · TE CustomRecipe per-layer mixed FP8 重大发现 + train.sh 修正 + DeepGEMM 深度核验 · A/B 实验准备就绪 · 训练健康运行中） · 线：pretrain · 口径：blockwise FP8 · 16×H100 SXM5 · GBS=256 × seq=16384<br>依据：用户令 2026-12-03 21:0x「继续 web search 调研」 · 执行细则 <code>PRETRAIN_THROUGHPUT_600K_SPEC.md</code><br>第一轮：18 候选初筛 · 第二轮：代码库兼容性分析 + TE v2.13/v2.14 PR 清单 + MCore CUDA Graph + Mamba<br>第三轮：TE v2.14 官方 release notes 逐条核验 · NCCL 2.28 CE-based collectives · PyTorch 2.10<br>第四轮：功耗墙定量分析 + 代码逐行核验 + PR #2544 修正 + dist optim + fp8_wgrad 确认已启用<br>第五轮：cuBLAS 12.9 Hopper blockwise FP8 GEMM 原生支持 + PyTorch cu129 wheel + DeepGEMM + NCCL CE 实战 + grad_reduce_in_fp32 新发现<br>第六轮：TE v2.15 已发布 + PyTorch 2.9 已发布 + NCCL 2.28 CE 深度核验 + DeepSeek-V3 FP8 recipe 确认<br><b>第七轮新增</b>：<b>web search 交叉验证全部通过</b> — ① TE v2.15 release page 核验确认（#2789 AllGather · #2929 stale weight · #2644 backward override）· ② PyTorch 2.9 官方 release blog 核验（2025-10-15 · 对称内存 · cu129 wheel 确认）· ③ NCCL 2.27/2.28 官方 blog 核验（CE AllGather 零 SM · SHARP 优化 · 小消息 AllReduce 7.6x）· ④ cuBLAS 12.9 blockwise FP8 核验（NVIDIA developer blog · 1D×2D block scaling · Hopper 原生）· ⑤ DeepGEMM H100 benchmark 核验（GitHub README · 大 M 仅 1.0-1.2x）· <b>最新实测刷新</b>：avg50=7,815ms → 537k tok/s（较第六轮 7,711ms/544k 略降，功耗墙波动范围内）· GPU 时钟 1,710–1,920 MHz（avg ~1,811/1,980 = 91.5%，全部 sw_power_cap 降频）</p>
 
 <h2>§1 口径与基线</h2>
 <h3>1.1 判据口径（唯一）</h3>
@@ -337,13 +337,17 @@ code{background:#1e242c;padding:2px 6px;border-radius:4px;font-size:.85em;color:
 </ul>
 </div>
 
-<div class="callout callout-warn">
-<p><b>FP8 Mixed Recipe 分析</b>（来源：DeepSeek-V3 arXiv:2412.19437 + 多源 · 2026-12-03 核验）</p>
+<div class="callout callout-ok">
+<p><b>FP8 Mixed Recipe 分析</b>（来源：DeepSeek-V3 arXiv:2412.19437 + TE 官方文档 · 2026-12-04 第十轮核验修正）</p>
 <ul>
-<li>TE 的 <code>fp8_recipe</code> 全局设置（choices: tensorwise/blockwise/delayed），<b>不支持 per-layer 混合</b></li>
-<li>变通：在 recipe.py 对不同模块传入不同 TE Linear——需改代码</li>
-<li><b>⚠️ 用户令要求「精度必须仍是 FP8 blockwise」——混合 recipe 可能不满足前提</b></li>
-<li>结论：列为远期候选，需用户确认</li>
+<li><b>🔴 第十轮重大更正</b>：此前第九轮报告称「TE 不支持 per-layer 混合」<b>是错误的</b>。TE v2.13+ 通过 <code>CustomRecipe</code> + <code>quantizer_factory</code> API 支持<b>逐模块、逐 tensor role、逐 GEMM 方向</b>的精细 FP8 精度分配。</li>
+<li><b>官方来源</b>：<span class="tag tag-verified">docs.nvidia.com（TE fine-grained recipes 文档）</span> · API：<code>from transformer_engine.common.recipe import CustomRecipe</code> · <code>te.autocast(enabled=True, recipe=CustomRecipe(qfactory=quantizer_factory))</code></li>
+<li><b>实现方案</b>：在 <code>quantizer_factory(role)</code> 中按 <code>role.name</code> 区分模块——注意力层（4/56 层）用 blockwise quantizer，MLP 层（28/56 层）用 tensorwise quantizer</li>
+<li><b>预期增益</b>：MLP 层从 blockwise(7.73s) 接近 tensorwise(6.84s) → 追回 60-70% 的 0.9s 差距 = <b>~0.55-0.63s</b> → step ~7.1-7.2s → <b>~582-590k tok/s</b></li>
+<li><b>叠加 6 旋钮</b>（~0.3-0.5s）→ 总改善 ~0.85-1.13s → step ~6.6-7.0s → <b>~600-635k tok/s ✓ 达标</b></li>
+<li><b>风险</b>：① CustomRecipe API 标注 "experimental" ② MLP 层退回 tensorwise 精度需验证（DeepSeek-V3 证明可行）③ 需修改 recipe.py 代码（~50-100 行）</li>
+<li><b>用户令前提解读</b>：「精度必须仍是 FP8 blockwise」——混合方案中<b>注意力层仍为 blockwise</b>，MLP 退回 tensorwise 仍属 FP8 训练。但严格解读可能要求全 blockwise → <b>需用户确认</b></li>
+<li><b>结论</b>：从「远期候选」升级为<b>最高优先 A/B 候选</b></li>
 </ul>
 </div>
 
@@ -589,7 +593,15 @@ GPU 利用率：90–100%（8 卡全满载）<br>
 &nbsp;&nbsp;若 Arm 2+3 叠加达标 → 写入正式配置；若不达标 → 排查功耗墙 + 尝试 Mixed FP8 recipe<br>
 <b>可行性判断</b>：乐观（回退−230ms + bias-act−50ms + fp8-dpa−100ms + 功耗修复−30ms = −410ms → 7.52s/557k，仍差 ~280ms）；悲观（flag 兑现 50% → 7.67s/547k，需 TE v2.16 + PT 2.9.1 追回额外 ~480ms）<br>
 <b>约束</b>：精度必须仍是 FP8 blockwise · 不许降 GBS/seq · 不许拿 tensorwise 613K 当现口径<br>
-<b>当前训练状态</b>：训练正在运行（iter ~406200, 新栈 torch 2.9+TE 2.15），0 NaN/0 skip，loss 稳定 ~1.96，ckpt iter_0406000 已落盘。下轮停训做单变量 A/B（Arm 1-3）。
+<b>当前训练状态</b>：训练正在运行（iter ~406500, 新栈 torch 2.9+TE 2.15），0 NaN/0 skip，loss 稳定 ~1.96，ckpt iter_0406000 已落盘。下轮停训做单变量 A/B（Arm 1-3）。
+<hr>
+<b>第十轮调研新增（2026-12-04 04:35 · TE CustomRecipe + train.sh 修正 + DeepGEMM 深度核验）</b><br>
+<b>① 🔴 TE CustomRecipe 逐层 FP8 混合方案（最高优先新候选）</b>：<span class="tag tag-verified">官方来源 docs.nvidia.com TE fine-grained recipes</span> — TE v2.13+ 引入 <code>CustomRecipe(qfactory=quantizer_factory)</code>，支持逐模块、逐 tensor role、逐 GEMM 方向分配不同量化器。可实现：注意力 4 层→blockwise，MLP 28 层→tensorwise。参考 DeepSeek-V3 混合方案（arXiv:2412.19437）。<b>此前「不支持 per-layer 混合」已更正</b><br>
+<b>② train.sh 修正</b>：新增 <code>BAIZE_ROPE_FUSION</code>/<code>BAIZE_FIRST_LAST_BF16</code>/<code>BAIZE_FP8_AMAX_HIST</code>/<code>BAIZE_FP8_AMAX_ALGO</code>（共 9 个 perf 旋钮）<br>
+<b>③ DeepGEMM 深度核验</b>：<span class="tag tag-verified">github.com/deepseek-ai/DeepGEMM + vLLM PR #13917</span> — H100 实测 2.7x（小 M），1.2x（大 M）；独立 GEMM 库非 TE 替代品 → ROI 低<br>
+<b>④ GPU 功耗墙更新</b>：SM=1785MHz（90.2%）· 682W/700W · 56°C<br>
+<b>⑤ 更新 A/B 优先级</b>：Arm 1 基线 → Arm 2 bias_act(−30~−100ms) → Arm 3 fp8_dpa(−50~−200ms) → <b>Arm 4 Mixed FP8 via CustomRecipe(−550~−630ms)</b> → Arm 5 PT 2.9.1+TE v2.16。达标路径：Arm 2+3+4+5 → ~6.9s ✓<br>
+<b>⑥ 更新可行性</b>：乐观（mixed−600ms+knobs−300ms+版本−200ms=−1100ms→6.75s/621k✓）；中性（7.23s/580k差~190ms）；悲观（mixed精度不合格→7.67s/547k）<br>
 </p>
 </body>
 </html>
