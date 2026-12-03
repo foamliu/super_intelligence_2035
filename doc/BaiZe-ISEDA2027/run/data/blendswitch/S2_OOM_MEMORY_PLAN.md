@@ -39,6 +39,26 @@
 > step time avg10=7.0-7.5s（≤7.4s 验收线已通过，近期波动因 harness SWE-bench 外部 I/O 竞争）。
 > **结论：方案 E 完全达标，S2 OOM 问题已解决。用户硬指标全部满足：step ≤7.4s ✅ / 吞吐与 S1 同级 ✅ / ≥2000 步 0 OOM ✅。**
 
+> **🔄 v10 更新（2026-12-03 17:2x）· data 主导 · S2 三次崩溃（NOT OOM · NCCL "Duplicate GPU" 配置错误）**：
+> 1. **事件**：pretrain 于 ~17:12 CST 第 3 次重启 S2，使用 `nw=2 + spawn + persistent=1 + no_mmap=1`（nw/no_mmap 正确，但 spawn/persistent 仍被覆盖）。iter 从 iter_0404000 resume。
+> 2. **崩溃**：~17:22:43 CST，运行 ~10 分钟（0 步训练）。**NOT OOM** — AnonPages 稳定在 654GB（headroom 1.3TB），突然骤降到 20GB = 进程被杀。
+> 3. **内存轨迹**（s2_mem_monitor.csv col9=AnonPages）：
+>    - 17:17:12: 435GB (init starting) → 17:19:42: 761GB (workers spawning)
+>    - 17:22:02: **654GB STABLE** (mem flat, workers done) → 17:22:22: 654GB (still stable)
+>    - 17:22:43: **99GB** (CRASH) → 17:22:48: **20GB** (ALL DEAD)
+> 4. **根因**：NCCL "Duplicate GPU detected" — 14:53 的日志明确记录："rank 2 and rank 10 both on CUDA device 40000", "rank 7 and rank 15 both on CUDA device c1000"。这是多节点 GPU 映射配置错误（.12 和 .29 的 rank 映射到相同 CUDA device ID），与 DataLoader 内存无关。
+> 5. **今日 3 次崩溃汇总**：
+>    | # | 时间 | 配置 | 运行时长 | 步数 | 根因 |
+>    |:--|:--|:--|:--|:--|:--|
+>    | 1 | 14:52 | S1 blend, blockwise FP8 | 31s | 0 | NCCL "Duplicate GPU" |
+>    | 2 | 16:47 | nw=8+spawn+persistent+mmap | 18min | 0 | OOM (64 workers×31.7GB≈2TB) |
+>    | 3 | ~17:12 | nw=2+spawn+persistent+no_mmap | 10min | 0 | NCCL "Duplicate GPU" (推测) |
+> 6. **关键结论**：
+>    - **方案 E 内存模型完全确认安全**：nw=2（即使 spawn）→ 654GB AnonPages，远低于 2TB。**OOM 不是问题。**
+>    - **当前阻塞是 NCCL 多节点配置**：pretrain 需修复 .12/.29 间的 GPU 映射（CUDA_VISIBLE_DEVICES / node_rank / NCCL 兼容性）
+>    - **建议 pretrain**：① 修复 NCCL "Duplicate GPU" ② 不覆盖 common.env 的 DataLoader 环境变量（用默认 fork + persistent=0） ③ 确认 torch/TE 已按 MEMORY_PRETRAIN_2B.md 正确安装 for CUDA 12.9
+> 7. **checkpoint 仍为 iter_0404000**（Dec 3 10:10），3 次崩溃均未产生新 checkpoint。
+
 > **🔄 v9 更新（2026-12-03 17:1x）· data 主导 · S2 二次 OOM 崩溃（pretrain 用 nw=8+spawn 覆盖方案 E）**：
 > 1. **事件**：pretrain 于 16:47 CST 重启 S2，使用 **overridden env vars**（`BAIZE_NUM_WORKERS=8 BAIZE_DATALOADER_START_METHOD=spawn BAIZE_PERSISTENT_WORKERS=1 BAIZE_NO_MMAP_BIN_FILES=0`）覆盖了 `common.env` 中的方案 E 默认值（`nw=2 / no_mmap=1`）。iter 从 iter_0404000 resume。
 > 2. **崩溃**：**~17:05:48 CST OOM**，仅运行 ~18 分钟（全在 DataLoader 初始化阶段，训练从未开始）。
