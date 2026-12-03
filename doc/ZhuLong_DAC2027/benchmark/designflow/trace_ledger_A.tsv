@@ -1086,3 +1086,4 @@ gfd5i	max7c	hfeg0pkn004	10	verification	case	SimReportDiff-001	2026-12-01 16:59
 1796259179717_laorw.messages.json	alieenwu	hfeg0pkn004	12	verification	case	EDA-Eval-DesignFlow-PvtCornerMt0AggregateProduce-001	2026-12-03 09:35	
 1796194043510_tzqem	e0039102	hfeg0pkn001	12	verification	parked		2026-12-03 09:49	cross-trace dup of existing VpsCaselistConvertProduce-001 (same e0039102@pkn001 ddgoa/alanji project, caselist-convert task); 6 fresh pkn001 sessions all vps-setup-agent repetition
 1796199878242_1rkev	yingyu	hfeg0pkn004	5	digital	case	EDA-Eval-DesignFlow-MappedVCellUsageAuditProduce-001	2026-12-03 10:55	
+1796260327423_tolop	xrxiong	hfeg0pkn004	12	verification	case	EDA-Eval-DesignFlow-XrunLogErrorDiagnoseProduce-001	2026-12-03 11:31	
