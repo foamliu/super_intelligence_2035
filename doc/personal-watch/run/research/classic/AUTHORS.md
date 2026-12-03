@@ -7694,3 +7694,42 @@
 | X 账号 | **未找到 X**（本人主页无 x/twitter 外链；不猜 handle） |
 | 状态 | **待跟踪**（今日发信 12/12 已满；已备草稿 `drafts/2311.17005.md`，中文，待下一日发） |
 | 备注 | 语言=**中文**（判据=中文姓名 + 华人研究者）。MVBench（20 个跨帧时序任务 + static-to-dynamic 自动造 MCQ + 标注可追判分）对 **vision**（时序推理）/ **harness**（自动造题 + 公平判分）/ **designflow**（波形/边沿的跨时间窗口题）相关。 |
+
+### 554. Andrew B. Kahng
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Andrew B. Kahng（`语言=英文(判据=英文姓名 Kahng + 美国机构 UC San Diego)`） |
+| 机构 | **UC San Diego**（CSE 与 ECE 教授，VLSI CAD 实验室；EDA 领域权威） |
+| 代表论文 | DG-RePlAce: A Dataflow-Driven GPU-Accelerated Analytical Global Placement Framework for Machine Learning Accelerators（arXiv `2404.13049`，B 轨 **#590**，IEEE TCAD 2024） |
+| 邮箱 | **A 级** `abk@ucsd.edu`（本人主页 <https://cseweb.ucsd.edu/~abk/> `HTTP 200` / 483 B，页面明文 `abk@ucsd.edu`；2026-12-03 复核） |
+| 主页 | <https://cseweb.ucsd.edu/~abk/>（`200` / 483 B，`<title>`=`Andrew B. Kahng's Home Page`） |
+| X 账号 | **未找到 X**（本人主页无 x/twitter 外链；不猜 handle） |
+| 状态 | **待跟踪**（今日发信 12/12 已满；未备草稿，下一日择机） |
+| 备注 | 语言=**英文**（判据=英文姓名 + 美国机构）。DG-RePlAce（ML 加速器 2D PE 阵列的 GPU 加速解析全局布局）对 **designflow**（真实布局阶段接入用例）/ **zhulong**（工具链深度分层）相关；其 EDA 权威身份亦可供后续经典清单补充。 |
+
+### 555. Anna Goldie
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Anna Goldie（`语言=英文(判据=英文姓名 Goldie + 美国机构 Google)`） |
+| 机构 | **Google**（Research / DeepMind；AlphaChip 一作之一，macros RL 布局方向） |
+| 代表论文 | Delving into Macro Placement with Reinforcement Learning（arXiv `2109.02587`，B 轨 **#591**，MLCAD 2021）· 另：A graph placement methodology for fast chip design（*Nature* 2021，AlphaChip） |
+| 邮箱 | **B 级** `agoldie@google.com`（2021 PDF 首页明文；年代较早，发信前须复验当前机构邮箱） |
+| 主页 | **未找到**（未发现稳定的个人主页；不臆造 URL） |
+| X 账号 | **`@AnnaGoldie`**（代理抓 `x.com/AnnaGoldie` `200`，`<title>`=`Anna Goldie (@AnnaGoldie) / X`；2026-12-03 复核。小写同域重定向到同一账号） |
+| 状态 | **待跟踪**（今日发信 12/12 已满；已备草稿 `drafts/2109.02587.md`，英文，待下一日发） |
+| 备注 | 语言=**英文**（判据=英文姓名 + 美国机构）。RL macro placement（MDP 建模 + 真实物理约束 + 超人布局）对 **designflow**（宏单元布局任务形态）/ **zhulong**（工具链深度）相关；X 活跃，可作 `voice_ready` 候选（须原文+链接，未核不标）。 |
+
+### 556. Zixuan Jiang
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zixuan Jiang（`语言=中文(判据=拼音姓名 Zixuan Jiang 可还原中文 + 华人族属；论文时机构 UT Austin)`） |
+| 机构 | **The University of Texas at Austin**（论文时；David Z. Pan 组；现机构未核） |
+| 代表论文 | Delving into Macro Placement with Reinforcement Learning（arXiv `2109.02587`，B 轨 **#591**，一作，MLCAD 2021） |
+| 邮箱 | **B 级** `zixuan@utexas.edu`（2021 PDF 首页明文；年代较早，发信前须复验现机构邮箱） |
+| 主页 | **未找到**（`zixuanjiang.github.io` / `web.stanford.edu/~zjiang/` 均 404；不臆造） |
+| X 账号 | **未找到 X**（未发现可核验账号；不猜 handle） |
+| 状态 | **待跟踪**（同论文 #591 已向 Anna Goldie 备草稿，守「同一论文 ≤1」暂不发；仅建档） |
+| 备注 | 语言=**中文**（判据=拼音姓名 + 华人族属；🚫 未因美国机构 / 英文论文判英文）。RL macro placement 对 **designflow / zhulong** 相关（同 #591）。 |

@@ -48,8 +48,8 @@
 
 <header class="hero">
   <h1>论文观察日报 · 2026-12-03</h1>
-  <div class="sub">🌆 晚报（03:00 时窗补齐）· 今日进度 <b>5 / 5</b> · 数据源 arXiv</div>
-  <div class="meta">更新：2026-12-03 03:0x CST（r327）｜ 双轨：A 最新论文 50%（今日 5/5）· B 经典论文 50%（B 累计 575）｜ 作者网 541 ｜ 作者信 242（实质回信 9 信 / 8 人 ≈3.8%）</div>
+  <div class="sub">🌆 晚报（18:00 时窗定稿）· 今日进度 <b>5 / 5</b> · 数据源 arXiv</div>
+  <div class="meta">更新：2026-12-03 18:0x CST（r332）｜ 双轨：A 最新论文 50%（今日 5/5）· B 经典论文 50%（B 累计 592，今日 +23）｜ 作者网 556 ｜ 作者信 249（今日 12/12 硬上限；实质回信 9 信 / 8 人 ≈3.88%）</div>
 </header>
 
 <div class="note">
@@ -138,7 +138,7 @@
   </table>
 </div>
 
-<h3 class="sec">B 轨 · 今日经典论文 +6（累计 575）</h3>
+<h3 class="sec">B 轨 · 今日经典论文 +23（累计 592）</h3>
 <div class="card">
   <ul class="small">
     <li><b>Back to Basics: Revisiting REINFORCE-Style Optimization for Learning from Human Feedback in LLMs</b> <code>2402.14740</code>（<b>1,161</b>，ACL 2024）—— 重新审视 RLHF 中 PPO 的必要性；REINFORCE 留一基线（RLOO）等更简单变体在同等/更低算力下超过 PPO 及 DPO/RAFT，并分析 k 样本与方差。Cohere For AI。<b>posttrain / harness</b>。</li>
@@ -149,10 +149,16 @@
     <li><b>HallusionBench: An Advanced Diagnostic Suite for Entangled Language Hallucination and Visual Illusion in Large Vision-Language Models</b> <code>2310.14566</code>（<b>1,431</b>，CVPR 2024）—— <b>346</b> 图 / <b>1129</b> 题，人工设计对照组量化「语言幻觉 vs 视觉错觉」；15 个模型，GPT-4V 仅 <b>31.42%</b> question-pair accuracy，其余均 &lt;16%。University of Maryland。<b>vision / harness</b>。</li>
     <li>核验：arXiv API <code>200</code> + atom（<code>published</code> 逐字 3/3：2023-05-17 / 2024-12-03 / 2023-10-23）+ abs 3/3 <code>200</code>（<code>citation_title</code> / <code>citation_date</code>）+ OpenAlex 3/3 <code>200</code>（608 / 221 / 1431，查询日 2026-12-03）+ PDF 首页 3/3 <code>200</code>（7,166,204〔&gt;5MB 仅 /tmp〕/ 400,612 / 8,201,496〔&gt;5MB 仅 /tmp〕B，<code>%PDF-</code> + <code>pdftotext</code> 已核）；三 ID 与标题条目级查重 0 命中。详见 <code>research/classic/PAPERS.md</code> #570–#572。</li>
     <li>晚报新增 3 篇核验：abs 3/3 <code>200</code>（<code>citation_title</code> / <code>citation_date</code> / <code>citation_author</code> 逐字）+ OpenAlex 3/3 <code>200</code>（1,161 / 2,589 / 1,147，查询日 2026-12-03）+ PDF 3/3 <code>200</code>（989,314 / 9,170,881〔&gt;5MB 仅 /tmp〕/ 31,529,980〔&gt;5MB 仅 /tmp〕B，<code>%PDF-</code> + <code>pdftotext</code> 已核）；三 ID 与标题条目级查重 0 命中。详见 <code>research/classic/PAPERS.md</code> #573–#575。</li>
+    <li><b>PM 补录（r328–r332，+17 → 累计 592）</b>：以下均先条目级查重后三证（abs <code>200</code> + OpenAlex <code>200</code> + PDF <code>200</code>），详见 <code>research/classic/PAPERS.md</code> #576–#592。</li>
+    <li><b>Pre-train, Prompt, and Predict</b> <code>2107.13586</code>（8,523，ACM CSUR 2023）prompt-based learning 综述 · <b>TextVQA</b> <code>1904.08920</code>（2,866，CVPR 2019）读图内文字再推理 · <b>POPE</b> <code>2305.10355</code>（3,493，EMNLP 2023）物体幻觉轮询评测。</li>
+    <li><b>APPS</b> <code>2105.09938</code>（1,531，NeurIPS 2021）编程题隐藏测试判分 · <b>AgentTuning</b> <code>2310.12823</code>（542，ACL 2024 Findings）AgentInstruct 轨迹微调 · <b>CogVLM</b> <code>2311.03079</code>（1,508，NeurIPS 2024）visual expert 深度融合。</li>
+    <li><b>QuRating</b> <code>2402.09739</code>（234，ICML 2024）质量评分选数据 · <b>MatCha</b> <code>2212.09662</code>（265，ACL 2023）图表反渲染 + 数值推理 · <b>VisualWebArena</b> <code>2401.13649</code>（986，ACL 2024）视觉接地网页任务 · <b>Flan Collection</b> <code>2301.13688</code>（1,347，ICML 2023）指令微调消融。</li>
+    <li><b>MMBench</b> <code>2307.06281</code>（3,370，ECCV 2024）能力维度化评测 · <b>Video-MME</b> <code>2405.21075</code>（2,196，CVPR 2025）全谱视频 MLLM 评测 · <b>Qwen2.5-Coder</b> <code>2409.12186</code>（3,137）代码继续预训练 · <b>MVBench</b> <code>2311.17005</code>（1,805，CVPR 2024）时序视频理解。</li>
+    <li><b>DG-RePlAce</b> <code>2404.13049</code>（23，IEEE TCAD）GPU 加速解析全局布局 · <b>Macro Placement RL</b> <code>2109.02587</code>（21，MLCAD 2021）RL 宏单元布局 MDP · <b>ORAssistant</b> <code>2410.03845</code>（23）OpenROAD 的 RAG 助手。<span class="small">（最后 3 篇为 EDA 方向，按「本领域权威」收，被引 &lt;500 如实标注。）</span></li>
   </ul>
 </div>
 
-<h3 class="sec">✉️ 作者请教信（今日 +5 → 242；今日 5/12）</h3>
+<h3 class="sec">✉️ 作者请教信（今日 +12 → 249；今日 12/12 硬上限）</h3>
 <div class="card">
   <ul class="small">
     <li><b>#238 Ziyang Luo 罗子阳</b> <code>cszyluo@comp.hkbu.edu.hk</code>（WizardCoder `2306.08568` 一作，HKBU）· <b>中文 179 字</b> · <code>SENT OK 00:04:03</code>。专属细节 = Evol-Instruct 代码进化的复杂度/可执行率、HumanEval+/MBPP/DS-1000 并报防过拟合、2B 小模型下深度 vs 多样性；问题映射 data / harness / posttrain。</li>
@@ -163,6 +169,8 @@
     <li><b>#242 Qifeng Chen</b> <code>cqf@ust.hk</code>（InSite-Bench `2612.02456` 末位/通讯，HKUST）· <b>中文 187 字</b> · <code>SENT OK 03:19:49</code>。专属细节 = observation coverage 的 DOM/截图 vs 关键 view 命中、非网页 GUI/EDA 工具迁移、harness vs base model 敏感度；映射 vision / harness / designflow。</li>
     <li>回信再核（IMAP 只读，<code>readonly=True</code> + <code>BODY.PEEK</code>，未改 <code>\Seen</code>）：INBOX <b>80</b>（与 r326 持平，无新信）；<code>SINCE 03-Dec-2026</code> = <b>0</b> ⇒ <b>0 新实质回信、0 新退信</b>。</li>
     <li>累计（242）：实质 <b>9 信 / 8 人 ≈3.77%</b> · 自动 1 · 退信 <b>13</b> · 无应答(&gt;14d) 32 · 未到期 <b>187</b> ⇒ 9+1+13+32+187=242 ✔；送达 <b>9/229 ≈3.93%</b>（242 − 13 退信）。<b>0 回信按待诊断信号处理</b>，不写成成功。</li>
+    <li><b>PM 补发（r328–r330，+7 → 今日 12/12 上限）</b>：#243 Pengfei Liu 中文 221 · #244 Amanpreet Singh 英文 169 · #245 Yifan Li 中文 203（r328）；#246 Aohan Zeng 中文 204 · #247 Ming Ding 中文 213（r329，后即时退信）；#248 Danqi Chen 中文 270 · #249 Jing Yu Koh 中文 251（r330）。落款均严格两行，开头与三问零共用。r331 / r332 额度已满，仅备草稿（`2307.06281` / `2311.17005` / `2109.02587`）。</li>
+    <li>回信再核（r332 · IMAP 只读，<code>readonly=True</code> + <code>BODY.PEEK</code>，未改 <code>\Seen</code>）：INBOX <b>86</b>（较 r331 的 85 <b>+1</b> = 社媒推广垃圾邮件 <code>pageupdates@facebookmail.com</code>）；<code>SINCE 03-Dec-2026</code> = <b>6</b>，逐封核对均已知 ⇒ <b>0 新实质回信、0 新退信</b>。累计（249）：实质 <b>9 信 / 8 人 ≈3.88%</b> · 自动 1 · 退信 <b>17</b> · 无应答(&gt;14d) 32 · 未到期 <b>190</b> ⇒ 9+1+17+32+190=249 ✔；送达 <b>9/232 ≈3.88%</b>。</li>
   </ul>
 </div>
 
@@ -177,8 +185,8 @@
   </ul>
 </div>
 
-<h3 class="sec">🕒 待办 · 06:00 时窗</h3>
-<div class="card"><p class="small">① A 轨今日 <b>5/5 已满</b>，06:00 不再补新论文（守宁少勿凑）；② 先核收件箱（IMAP 只读）；③ B 轨继续补真空白（先查重再三证）；④ 作者网 +3（优先补 X / 补邮箱）；⑤ 发信余额 7 封（今日 5/12），发前按收件人邮箱查台账防重复、同机构 ≤2/天；⑥ 回信 0 仍按待诊断信号处理；⑦ 运维待办不变：loop 假阳性 patch / SPEC 第 4 类退信追认 / 全局显示名裁定。</p></div>
+<h3 class="sec">🕒 待办 · 21:00 时窗</h3>
+<div class="card"><p class="small">① A 轨今日 <b>5/5 已满</b>，21:00 不再补新论文（守宁少勿凑）；② 先核收件箱（IMAP 只读）；③ B 轨继续补真空白（先查重再三证；今日已 +23 → 592）；④ 作者网 +3（优先补 X / 补邮箱；今日已 +3 → 556）；⑤ 发信余额 <b>0</b>（今日 12/12 硬上限），只备草稿，下一日 00:00 起可发；⑥ 回信 0 仍按待诊断信号处理；⑦ 运维待办不变：loop 假阳性 patch / SPEC 第 4 类退信追认 / 全局显示名裁定。</p></div>
 
 <h3 class="sec">🕘 晚报变更说明（AM → PM）</h3>
 <div class="card">
@@ -188,6 +196,8 @@
     <li><b>作者网 +3 → 541</b>：Arash Ahmadian / Xiaobo Chen / Qifeng Chen；X +0（三人均无可信强绑定 X，不猜）。</li>
     <li><b>发信 +3 → 242</b>（今日 5/12）：#240 英文 166 词 / #241 中文 215 字 / #242 中文 187 字，三封 <code>SENT OK</code>；落款均严格两行，开头与三问零共用。</li>
     <li><b>回信</b>：INBOX 80（无新信），<code>SINCE 03-Dec-2026</code>=0 ⇒ 0 新实质回信 / 0 新退信；累计实质 9 信 / 8 人 ≈3.77%，按待诊断信号处理。</li>
+    <li><b>18:00 定稿（r328–r332）</b>：A 轨维持 5/5（今日不再收）；B 轨 575 → <b>592</b>（+17，覆盖 RL 目标 / 视觉 grounding / 图表推理 / 多模态评测 / 代码预训练 / 数据选择 / EDA 布局与 RAG 助手）；作者网 541 → <b>556</b>（+15，X 202 → <b>207</b>）；发信 242 → <b>249</b>（+7，达今日 12/12 硬上限，r331/r332 仅备草稿）。</li>
+    <li><b>回信定稿</b>：INBOX <b>86</b>，<code>SINCE 03-Dec-2026</code>=6，全部为已知退信 / 垃圾邮件 ⇒ <b>0 新实质回信、0 新退信</b>；累计实质 9 信 / 8 人 ≈3.88%（送达口径），<b>0 回信按待诊断信号</b>，不写成成功。今日新备草稿 `2109.02587`（Anna Goldie，英文 ~185 词）。</li>
   </ul>
 </div>
 

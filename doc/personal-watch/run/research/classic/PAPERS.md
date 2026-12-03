@@ -9946,3 +9946,48 @@
 | 与我们工作的关系 | **vision（主 · 时序推理）**：<b>动作</b>：把「需要跨帧 / 跨时间段」的题单列，禁止用单帧即可答对的题充当视觉增益；<b>判据</b>：每题标注最小所需时间跨度。<br>**harness（主 · 自动造题 + 公平判分）**：<b>动作</b>：借鉴 static-to-dynamic + 由标注自动生成多选，降低人工介入并保证 ground truth 可追；<b>判据</b>：每题可追到源标注、判分无 LLM 主观打分。<br>**designflow（次 · 时序 / 边沿）**：<b>动作</b>：波形边沿 / 时序约束题借鉴「单帧不足、需跨时间窗口」的任务形态。<br>**风险**：视频任务的动作语义与 EDA 波形差异大；🚫 只借任务生成与判分范式，不搬题。 |
 | 首次收录 | **2026-12-03**（r331 · 15:0x） |
 | 核验状态 | abs 页 **`200`**（`citation_title` / `citation_date` / `citation_author` 逐字，44,647 B）+ OpenAlex **`200`**（1,805 / `conference-paper` / venue CVPR，查询日 2026-12-03）+ PDF **`200`**（3,947,106 B，`%PDF-` + `pdftotext` 可解析，首页明文 SIAT-CAS / UCAS / Shanghai AI Lab 与 20 个时序任务表述）。条目级查重：`2311.17005`、标题 `MVBench` 在 `PAPERS.md` **0 命中**。 | |
+
+## 590. DG-RePlAce: A Dataflow-Driven GPU-Accelerated Analytical Global Placement Framework for Machine Learning Accelerators
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | DG-RePlAce: A Dataflow-Driven GPU-Accelerated Analytical Global Placement Framework for Machine Learning Accelerators |
+| 作者（前 3） | Andrew B. Kahng · Zhiang Wang（共 **2** 位；机构 = **UC San Diego**，见 PDF 首页与 OpenAlex） |
+| 年份 | **2024**（abs `citation_date` = 2024/03/16；OpenAlex `publication_year=2024`） |
+| 会议 / 期刊 | **IEEE TCAD**（OpenAlex `type=article` / venue *IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems*） |
+| 被引数 | **23**（OpenAlex `10.48550/arXiv.2404.13049`，查询日 **2026-12-03**；`<500`，按「本领域权威 · EDA placement 工具链标志性工作」收） |
+| arXiv / DOI | <https://arxiv.org/abs/2404.13049> ｜ `10.48550/arXiv.2404.13049` |
+| 一句话贡献 | 面向 **ML 加速器的 2D PE 阵列** 布局，提出 **dataflow-driven、GPU 加速的解析式全局布局框架 DG-RePlAce**，针对大规模 PE 阵列的**可扩展性**与 **QoR** 重新设计解析布局（摘要口径）。 |
+| 与我们工作的关系 | **designflow（主 · 真实物理设计流程）**：<b>动作</b>：把「全局布局」作为可复跑的真实 EDA 阶段接入用例资产链，题面保留真实布局约束而非简化玩具；<b>判据</b>：用例能追真实开源流程产物、可离线复跑。<br>**zhulong（主 · 工具链深度作为自变量）**：<b>动作</b>：把「需要驱动真实布局工具」的任务单列一层，区分「纯文本可答」与「必须驱动工具」；<b>判据</b>：按链长 / 工具链深度分层报告通过率。<br>**风险**：该文是 EDA 算法论文而非 agent 论文，🚫 不把其 QoR 当 agent 能力结论；仅借真实流程与判分口径。 |
+| 首次收录 | **2026-12-03**（r332 · 18:0x） |
+| 核验状态 | abs 页 **`200`**（`citation_title` / `citation_date` / `citation_author` 逐字，40,717 B）+ OpenAlex **`200`**（23 / `article` / venue IEEE TCAD，查询日 2026-12-03）+ PDF **`200`**（13,109,982 B〔>5MB 仅存 `/tmp`，不入 git〕，`%PDF-` 头已核）。条目级查重：`2404.13049`、标题 `DG-RePlAce` 在 `PAPERS.md` **0 命中**。 |
+
+## 591. Delving into Macro Placement with Reinforcement Learning
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Delving into Macro Placement with Reinforcement Learning |
+| 作者（前 3） | Zixuan Jiang · Ebrahim Songhori · Shen Wang（共 **8** 位：+ Anna Goldie · Azalia Mirhoseini · Joe Jiang · Young-Joon Lee · David Z. Pan；机构 = **The University of Texas at Austin / Google**，见 PDF 首页） |
+| 年份 | **2021**（abs `citation_date` = 2021/09/06；OpenAlex `publication_year=2021`） |
+| 会议 / 期刊 | **ACM/IEEE Workshop on Machine Learning for CAD (MLCAD)**（OpenAlex `type=conference-paper`） |
+| 被引数 | **21**（OpenAlex `10.48550/arXiv.2109.02587`，查询日 **2026-12-03**；`<500`，按「本领域权威 · RL macro placement 方法论常青（AlphaChip 前身工作之一）」收） |
+| arXiv / DOI | <https://arxiv.org/abs/2109.02587> ｜ `10.48550/arXiv.2109.02587` |
+| 一句话贡献 | 把 **macro placement** 显式建成 **马尔可夫决策过程**，用**强化学习**在真实物理设计约束下放置宏单元，论证 RL 可超越人工 trial-and-error 的布局（摘要口径）。 |
+| 与我们工作的关系 | **designflow（主 · RL 布局任务形态）**：<b>动作</b>：借其 MDP 状态/动作/奖励抽象设计「宏单元布局」类真实任务，奖励接真实布局质量指标；<b>判据</b>：任务有可离线复跑的真实奖励、非主观打分。<br>**zhulong（次 · 工具链深度）**：<b>动作</b>：把「需驱动布局工具 / 需评估布局质量」作为难度分层变量。<br>**作者网（主）**：含 **Anna Goldie**（Google，AlphaChip 一作之一）⇒ 补入 `AUTHORS.md` 优先跟踪。<br>**风险**：其超人表现是特定布局 benchmark，🚫 不直接迁到 EDA 脚本通过率。 |
+| 首次收录 | **2026-12-03**（r332 · 18:0x） |
+| 核验状态 | abs 页 **`200`**（`citation_title` / `citation_date` / `citation_author` 逐字，41,231 B）+ OpenAlex **`200`**（21 / `conference-paper` / venue MLCAD，查询日 2026-12-03）+ PDF **`200`**（69,639 B，`%PDF-` + `pdftotext` 首页明文作者与机构邮箱）。条目级查重：`2109.02587`、标题 `Macro Placement` 在 `PAPERS.md` **0 命中**。 |
+
+## 592. ORAssistant: A Custom RAG-based Conversational Assistant for OpenROAD
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | ORAssistant: A Custom RAG-based Conversational Assistant for OpenROAD |
+| 作者（前 3） | Aviral Kaintura · Palaniappan R · Shui Song Luar（共 **4** 位：+ Indira Iyer Almeida；机构 = **National Forensic Sciences University Delhi / BITS Pilani Hyderabad / Precision Innovations Inc.**，见 PDF 首页） |
+| 年份 | **2024**（abs `citation_date` = 2024-10-04；OpenAlex `publication_year=2024`，v2 2024-11-30） |
+| 会议 / 期刊 | **arXiv 预印本（cs.CL）**（OpenAlex `type=preprint` / venue arXiv） |
+| 被引数 | **23**（OpenAlex `10.48550/arXiv.2410.03845`，查询日 **2026-12-03**；`<500`，按「本领域权威 · EDA 工具 RAG 助手标志性工作」收） |
+| arXiv / DOI | <https://arxiv.org/abs/2410.03845> ｜ `10.48550/arXiv.2410.03845` |
+| 一句话贡献 | 为 **OpenROAD** 流水线构建基于 **RAG** 的对话助手 ORAssistant：从公开文档与 GitHub 资源建数据模型，对安装 / 命令用法 / 流程搭建 / 执行等查询给出**上下文相关、散文式**回答，集成 OpenROAD / ORFS / Yosys / OpenSTA / KLayout（摘要口径）。 |
+| 与我们工作的关系 | **harness（主 · EDA 工具 RAG 助手）**：<b>动作</b>：把「工具文档 RAG」作为 agent harness 的一个可替换组件，量化它对 EDA 脚本 / 命令任务通过率的增益；<b>判据</b>：同题同判分，仅切换有无 RAG。<br>**designflow（主 · 真实工具链接地）**：<b>动作</b>：借其「公开文档 + GitHub 资源」建库口径，保证题面接地真实 OpenROAD 流程。<br>**data（次 · EDA 语料构建）**：<b>动作</b>：复用其文档/GitHub 清洗成检索语料的三段式。<br>**风险**：助手≠agent 全链路；🚫 不把其主观回答质量当通过率。 |
+| 首次收录 | **2026-12-03**（r332 · 18:0x） |
+| 核验状态 | abs 页 **`200`**（`citation_title` / `citation_date` / `citation_author` 逐字，41,182 B）+ OpenAlex **`200`**（23 / `preprint` / venue arXiv，查询日 2026-12-03）+ PDF **`200`**（651,552 B，`%PDF-` + `pdftotext` 首页明文机构与邮箱）。条目级查重：`2410.03845`、标题 `ORAssistant` 在 `PAPERS.md` **0 命中**。 |
