@@ -3888,3 +3888,32 @@ r1980 选料+深读轮 fbz0w D-force-reclaim 无新case交付(DEBT=1): 全量nex
 > r2014 流水原文见 daily_D_2026-12-02_r2014.md（r2014 造题轮 AdelAdexlNetlistTriggerProduce-001 全green新case: 复用r2013 FRESH D-pure候选表选yua7b, reframe为adexl_trigger_gen.py, 13断言, 原文见 daily_D_2026-12-02_r2014.md）
 > r2013 流水原文见 daily_D_2026-12-02_r2013.md（r2013 造题轮 WvDumpSignalAnalyzeProduce-001 全green新case: mc5-10 D-pure选d3j48 waveview纯waveform, reframe为wv_signal_analyzer.py, 13断言, 原文见 daily_D_2026-12-02_r2013.md）
 > r2012 流水原文见 daily_D_2026-12-02_r2012.md（r2012 造题轮 ForcePowerDiffProduce-001 全green新case: 下探mc5-10段fresh D-pure选a6rmk(dandans mc7 netlist/cmos), reframe为forcepower_diff.py, 13断言, 原文见 daily_D_2026-12-02_r2012.md）
+
+## 归档批次 r2095-释体积（2026-12-03）
+
+## 归档批次 r2095-释体积（2026-12-03）
+
+### r2094 心跳原文
+
+```
+WAITING: 0 · DEBT: 1 (r2094 造题选料+深读轮 无case交付: D-pure高mc池持续枯竭(r2085/r2091/r2092基线), 本轮open_session扫描summary.tsv(20261203_130235)waveview-dominant+netlist-dominant去重各top80, 对账4-shard台账(6217 seen)批量筛FRESH: mc≥158 waveview纯候选全SEEN, 仅下沉得FRESH纯waveview若干(no7e2 mc157/7p8ux mc106/v8as7 mc94/r3ct9 mc77/y8cz4 mc75/vou9a mc73)+netlist ia72t mc314; no7e2实peek=AutoDebug V3内部net-hier-trace工具调试会话(非用户EDA意图,poor case材料)弃; y8cz4实peek=对比两FSDB波形分析cc32异常(vision诊断,§7.4边缘,reframe难)弃; **vou9a claimed+深读完成**: chengk@hfeg0pkn001 mc73 waveview:323 116msgs, WaveView ACE Tcl眼图4相位时间测量, 逐字原话锚点实[U37: 继续输出代码,当ui为3e-9时测量的四个时间应该都小于这个值才满足需求], 信号ref=rdecctoctrli+base=drecc1+vref中点+ui=3e-9, t1=ref-FALL相位min(0.663ns)/t2=base-RISE first>t1(2.206ns)/t3=ref-FALL相位max(0.705ns)/t4=base-FALL first>t3(2.303ns), 四值均<ui=3ns, 实现链sx_create_eye+sx_create_scan+sx_set_threshold+sx_scan_first/next+sx_fetch_x+fmod相位折叠, §7.4非看图题(输入文本边沿表,测量经scan API非视觉判断); **合成计划已定**: Eye4TimePhaseMeasureProduce-001, ≥12断言计划, 3neg(print_only/core_deleted/hardcode_a), hidden B token-disjoint[drectli/drecc2/ui=2.5ns vs A rdecctoctrli/drecc1/ui=3ns]注入2类B-only违规, 诚实离线化FSDB→edges.csv; 同用户chengk已cased 76s2l(不同session_file=不同trace,1-trace-1-case不冲突),metadata须声明subtask_id+sibling_cases=[PerCycleSetupHoldPairProduce-001]; DEBT=1 下轮r2095直接合成(深读笔记 designflow/trace_deepreads/vou9a_eye4time_phase_meas.md); .75 REACH_OK[open_session秒级 run_commands秒级 ssh hfeg0pkn001直读vou9a 116msgs全user/assistant文本]; 累计46/128审+0造=46(tsv-grounded, vou9a claimed未mark case); 原文见 daily_D_2026-12-03_r2094.md·WAITING: 0)
+```
+
+### r2093 心跳原文
+
+```
+WAITING: 0 · DEBT: 0 (r2093 造题轮 1 case: PerCycleSetupHoldPairProduce-001 OK[waveform 逐时钟周期setup/hold边沿配对测量Produce; chengk@hfhds201 mc33 waveview:139 session 1796195308896_76s2l; 逐字原话锚点实(msg35: ref上升沿t1左右1ns找data最右t2→setup=t2-t1, t1后ref第一下降沿t3, t3右2ns找data最小t4→hold=t4-t3, 每周期都算输出min_setup+@t/min_hold+@t; msg55: config化+vref自动=y值一半=中点); 诚实离线化FSDB29GB→edges.csv(sx_create_scan RISE/FALL/CROSS提取),智力核心INI解析+总线<*>展开+逐周期配对+min/@t+vref中点+NA处理全由SUT实现,§7.4非看图题(输入文本边沿表); 12断言gold PASS+3neg全FAIL(print_only/core_deleted/hardcode_a); hidden B token-disjoint[tb.dut.xi_*.v(data<*>)/g_dataA-E/4-6-8-5-8bit/2.5ns]注入2类B-only违规[g_dataB data<2> setup全NA + g_dataC data<5> hold 3沿取最小]; A档g_po5 dwcnpre<3> hold=NA忠实trace锚点; .75 REACH_OK[r2092基线,本轮纯静态合成未触.75]; SKIP_RUN framework green workdir 3附件clean无leak case入D jsonl build754]; 累计46/128审+1造=47(tsv-grounded, 76s2l已mark case); 原文见 daily_D_2026-12-03_r2093.md·WAITING: 0)
+```
+
+### r2092 心跳原文
+
+```
+WAITING: 0 · DEBT: 1 (r2092 造题选料+深读轮 无case交付: D-pure高mc池持续枯竭(r2085/r2091基线), 本轮下沉mc≥5扫描summary.tsv(94579行) D-pure mc5-40 去重得9候选, 对账4-shard台账(5202 seen)得2 FRESH: 53wfv(colinxu cellview/aether/pyaether/floorplan→C-shard layout_aether 非D) + 76s2l(chengk@hfhds201 mc33 waveview:139 dominant D-pure FRESH); fw07i(adaml mc398 netlist+hspice+virtuoso)实peek=TSPC_RVT触发器hspice全流程优化=B-shard spice_sim 非D; bhzmr(wellesc mc385 netlist+verilog+lvs)=A/C mix 非D-pure; **76s2l claimed+深读完成**: 89msgs/498KB, 用户(chengk)开发WaveView ACE Tcl脚本"逐时钟周期setup/hold边沿配对测量", 逐字原话锚点实[msg35: ref上升沿t1左右1ns找最右data沿t2→setup=t2-t1, t1后ref第一个下降沿t3, t3右2ns找data最小沿t4→hold=t4-t3, 每周期都算, 输出min_setup+对应时刻/min_hold+对应时刻; msg55: config化+vref自动=y值一半=中点], 5 group INI(po1/corw/po2/powi/dwcnpre base<*> + 5 ref), 智力核心=INI解析+总线展开+逐周期配对+min/@t+vref中点+NA处理 全由SUT实现, 诚实离线化FSDB29GB→edges.csv(sx_create_scan RISE/FALL/CROSS提取), §7.4非看图题(输入文本边沿表); **合成计划已定**: PerCycleSetupHoldPairProduce-001, 12断言计划(含2条B-only anti-hardcode: NA注入+多沿取最小), 3neg(print_only/core_deleted/hardcode_a), hidden B token-disjoint(tb.dut.xi_a.v(data<*>)等); DEBT=1 下轮r2093直接合成(深读笔记 designflow/trace_deepreads/76s2l_perCycleSetupHoldPair.md); .75 REACH_OK[open_session秒级 run_commands秒级 ssh 10.129.2.13 peek fw07i + .75本机直读76s2l messages.json 89msgs全读]; 累计46/128审+0造=46(tsv-grounded, 76s2l claimed未mark case); 原文见 daily_D_2026-12-03_r2092.md·WAITING: 0)
+```
+
+### r2091 心跳原文
+
+```
+WAITING: 0 · DEBT: 0 (r2091 造题轮 1 case: ChktimingCckParseProduce-001 OK[waveform FineSim chktiming cckfile解析+setup/hold边沿配对检查Produce; zhengge@hfeg0pkn005 mc360 h8kg9 440msgs; 逐字原话锚点实[波形文件路径finesim.fsdb+时序检测文件路径cckfile+用该时序检测文件检测波形输出结果]; 诚实离线化FSDB29GB→edges.csv(fscript提取信号边沿时刻),智力核心cckfile语法解析(.param续行/注释/单位后缀/引号表达式)+.param表达式解析(s_vlth=0.5*pvcc=0.49)+setup/hold边沿配对(margin计算+min+±0.03容差)+报告生成全由SUT实现; 12断言gold PASS+3neg全FAIL(print_only/core_deleted/hardcode_a); hidden B token-disjoint[rwx.a0/cly.b2/cly.b0/rwx.a1/cmz.c0/cmz.c1 vs A row.x0/col.y0/cm.z0...]注入2类违规[4 hold+2 setup FAIL]; .75 REACH_OK[open_session秒级 scp c08s4/jrawb/h8kg9 trace summary.tsv 94579行 scan D-pure FRESH候选]; SKIP_RUN framework green workdir 3附件clean无leak]; 候选池观察: 本轮summary.tsv(20261203_130235)D-pure top候选多C-domain/已case/c08s4 parked-in-B, FRESH D-pure经批量ledger对账筛得h8kg9/jrawb/fw07i/bhzmr等,jrawb=finesim sim-debug(B),fw07i/bhzmr待后续轮peek; 累计46/128审+1造=47(tsv-grounded); 原文见 daily_D_2026-12-03_r2091.md·WAITING: 0)
+```
+
