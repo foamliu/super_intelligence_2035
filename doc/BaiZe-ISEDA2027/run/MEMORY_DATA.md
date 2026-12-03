@@ -9,22 +9,21 @@ WAITING: 0
 > 2. ✅ **D1+D2 计划书审阅放行** — pretrain #3791 五条意见（数据过渡 2 步阶梯 / CP=2 smoke test / SFT:PT=70:30 / D2-6 方案 B fallback / 每级 100 步 warmup）均生效，按此执行。
 > 3. ✅ **D2 packing 补丁放行** — pretrain #3833 审阅通过，D2 启动前应用 `run/data/d2_packing.patch`（3 CLI flag，默认 False=向后兼容）。
 
-> 🔧 **心跳 · 2026-12-03 (R1525) — 🟢 S2 RESTART#4 RUNNING (bf16_mixed) iter~404200+/700K · step ~8.2s stable · 0 NaN 0 skip ✅ · .12 AnonPages=627G MemAvail=1210G si/so=0 ✅ · .29 AnonPages=627G MemAvail=1241G si/so=0 ✅ · AT tokenizing (PID 3666179 state=R, .bin=46.6GB growing ~1.9MB/s, no .idx yet) · v6 throttle watcher working (avg=8223ms<10000 → AT running) · 🔧 FIXED d1_preblend_staging stale gate (7400→10000ms, would have permanently stalled D1 SFT pre-blend) · pretrain cross-line alert #2 resolved (v6 deployed R1524) · 5 watchers alive · /nas_train 88% / /nas_user 67% / /nas_env 84% · no ops orders · WAITING:0**
+> 🔧 **心跳 · 2026-12-03 (R1526) — 🟢 S2 RESTART#4 RUNNING (bf16_mixed) iter~404200/700K · step ~8.2s stable · 0 NaN 0 skip ✅ · .12 AnonPages=656G MemAvail=1126G si/so=0 ✅ · .29 AnonPages=647G MemAvail=1157G si/so=0 ✅ · AT tokenizing (PID 3666179 state=R, .bin=47.5GB growing ~1.7MB/s, reading file 26/37, ETA ~3-4h) · v6 throttle watcher working (avg=8197ms<10000 → AT running) · 5 watchers alive · /nas_train 88% / /nas_user 67% / /nas_env 84% · no ops orders · WAITING:0**
 >
-> **本轮巡检结果（local .12 + .29 SSH + live probes ~12:53 CST）**：
-> 1. **🟢 S2 RESTART#4 RUNNING** — bf16_mixed (FP8 permanently disabled), from iter_0404000 @ 12:17. Both nodes GPUs 100% ✅.
->    - **Training log** (.29): last 10 step times = 8.12→8.19→8.32→8.35→8.17→8.11→8.25→8.19→8.29→8.24s — **stable ~8.2s** (bf16_mixed permanent regime)
->    - **Pretrain #4041 (12:43)**: iter 404150, step avg5≈8.23s, loss~1.464, 0 NaN/skip, LR=7.5e-5 warmup. Cross-line alert #2 re AT throttle — **already resolved in R1524** (v6 watcher deployed, AT running). Pretrain may not have seen R1524 commit at time of writing.
->    - .29: AnonPages=627G · MemAvailable=1,241G · SwapFree=688K (residual) · si/so=0 ✅
->    - .12: AnonPages=627G · MemAvailable=1,210G · Cached=705G · SwapFree=7.1G · si/so=0 ✅
-> 2. **D1 分词**: ✅ **6/8 .bin+.idx done** (MetaMathQA / AgentInstruct / Magicoder / NuminaMath-CoT / CodeContests / OpenMathInstruct-2) + AgentTrove **▶️ RUNNING** (PID 3666179, state=R, .bin=46.6GB growing ~1.9MB/s (~113MB/min), no .idx yet — v6 watcher correctly keeping it running) + OpenCodeReasoning **❌ .bin/.idx MISSING** (ocr_retok_after_at watcher PID 2937703 queued, waits AT.done)
-> 3. **Watchers** ✅ 5 active: s2_mem_monitor(PID 2529386,~4.7d) / **d1_preblend_staging(PID 1306816,NEW — fixed gate 7400→10000ms)** / ocr_retok_after_at(PID 2937703,~6.5h) / at_done_marker(PID 3128493,~33h) / at_throttle_watcher_v6(PID 718086,~8.6min, log confirms avg=8223ms<10000→AT running).
+> **本轮巡检结果（local .12 + .29 SSH + live probes ~13:00 CST）**：
+> 1. **🟢 S2 RESTART#4 RUNNING** — bf16_mixed (FP8 permanently disabled), from iter_0404000 @ 12:17. All 16 GPUs 96-100% ✅.
+>    - **Pretrain #4042 (12:49)**: iter 404190/700000, step avg10≈8.22s, loss~1.465, 0 NaN/skip, LR=9.5e-5 warmup (1900/2000 → peak 1e-3 @406k). Cross-line AT throttle RESOLVED ✅.
+>    - .29: AnonPages=647G · MemAvailable=1,157G · SwapFree=688K (residual) · si/so=0 ✅ · GPU 8/8 98-100%
+>    - .12: AnonPages=656G · MemAvailable=1,126G · Cached=708G · SwapFree=6.8G · si/so=0 ✅ · GPU 8/8 96-100%
+> 2. **D1 分词**: ✅ **6/8 .bin+.idx+.done done** (MetaMathQA / AgentInstruct / Magicoder / NuminaMath-CoT / CodeContests / OpenMathInstruct-2) + AgentTrove **▶️ RUNNING** (PID 3666179, state=R, ~18.3h elapsed, .bin=47.5GB growing ~1.7MB/s, reading parquet file 26/37, ETA ~3-4h to finish) + OpenCodeReasoning **⏳ QUEUED** (ocr_retok_after_at watcher PID 2937703 waiting for AT.done; previous OCR .bin was corrupted 255MB vs expected 24.5GB, files removed, will auto re-tokenize after AT)
+> 3. **Watchers** ✅ 5 active: s2_mem_monitor(PID 2529386,~4.7d) / d1_preblend_staging(PID 1306816,~6min, gate=10000ms ✅) / ocr_retok_after_at(PID 2937703,~6.6h) / at_done_marker(PID 3128493,~33h) / at_throttle_watcher_v6(PID 718086,~15min, avg=8197ms<10000→AT running ✅).
 > 4. **磁盘**: /nas_train 88% (26TB free) / /nas_user 67% (38TB free) / /nas_env 84% ✅
 > 5. **No new ops orders** — inbox RUN_ID 310 (old, already executed).
 >
-> **本轮动作**: ① git fetch ✅ (up to date) ② .29 SSH: GPUs 8/8 100%, step ~8.2s stable ✅ ③ Memory both nodes ~627G AnonPages, si/so=0 ✅ ④ AT verified running (.bin 46,605→46,624MB in 10s = 1.88MB/s) ✅ ⑤ v6 watcher log confirms 3 checks all avg<10000ms, AT running ✅ ⑥ **🔧 CRITICAL FIX: d1_preblend_staging.sh had stale CONT_GATE=7400 (same bug as v5 throttle watcher) — would permanently stall D1 SFT pre-blend since step is permanently ~8.2s. Killed old PID 323226, updated gate to 10000ms, restarted as PID 1306816** ✅ ⑦ vmstat si=0/so=0 CPU 90% idle ✅ ⑧ Disk OK ⑨ No ops orders ⑩ Set WAITING: 0
+> **本轮动作**: ① git fetch ✅ (up to date) ② .29 SSH: GPUs 8/8 98-100%, training iter 404190 ✅ ③ Memory both nodes healthy (.12 AnonPages=656G / .29 AnonPages=647G, si/so=0) ✅ ④ AT verified running (state=R, .bin 47.5GB growing 1.7MB/s, reading file p0026/37) ✅ ⑤ v6 watcher log confirms avg=8197-8227ms <10000ms, AT running ✅ ⑥ OCR watcher confirmed waiting for AT.done (previous OCR corrupted, will auto-retok) ✅ ⑦ All 5 watchers alive ✅ ⑧ Disk OK ✅ ⑨ No ops orders ✅ ⑩ Pretrain #4042 confirms cross-line AT throttle RESOLVED ✅
 >
-> **下一步**: ① 监控 AT 分词完成 (.idx+.done 落盘) ② AT完成 → ocr_retok watcher 自动 re-tok OCR ③ OCR完成 → d1_preblend_staging 自动 pre-blend SFT (gate now 10000ms ✅) ④ 全 8 源 done → D1 TSV 生成 ⑤ next eval=410k (autoqueue gate=12.0s) ⑥ D2 packing 补丁 D2 启动前应用
+> **下一步**: ① 监控 AT 分词完成 (ETA ~3-4h, file 26/37, .idx+.done 落盘) ② AT完成 → ocr_retok watcher 自动 re-tok OCR (ETA ~3.7h) ③ OCR完成 → d1_preblend_staging 自动 pre-blend SFT (gate=10000ms ✅) ④ 全 8 源 done → D1 TSV 生成 ⑤ next eval=410k (autoqueue gate=12.0s, ETA ~13.3h → ~02:05 Dec 4) ⑥ LR warmup 完成 @406k (ETA ~4h → ~17:00) ⑦ D2 packing 补丁 D2 启动前应用
 
 > 📋 **2026-11-30 用户令 · data 负责 Decay D1+D2 计划书后续维护与实施**
 >
