@@ -43,30 +43,27 @@ WAITING: 0
 >
 > **pretrain 职责**：只读监控 bf16 训练健康，不碰 CUDA/TE/训练配置。
 
-## 进度快照（#4054 · 2026-12-03 14:38）
+## 进度快照（#4055 · 2026-12-03 15:08）
 
-### 🔴 TRAINING CRASHED — TE 被 partial uninstall 导致运行中训练崩溃 · 等运维完成 TE 重编
+### 🟡 TE rebuild in progress — FP8 blockwise config ready, waiting for .so compile
 
-**崩溃时刻**：2026-12-03 14:29:00（SIGTERM cascade, rank 0 @.12 先崩 → rank 8 @.29 跟着被 SIGTERM）
-**最后健康 iter**：404920/700000（14:27:53, step 8236ms, loss 1.460, grad norm 2.866, **0 NaN / 0 skip**）
-**根因**：transformer-engine 被 partial uninstall @~14:17（dist-info 删除、`__init__.py` 删除，仅留 `pytorch/` 子目录）→ 运行中进程 12min 后 crash（TE 共享库被删 → 进程 SIGTERM）。
-**证据**：worker log 最后 iter 404920 @14:27:53 健康 · master log 14:29:00 NCCL "Connection closed" → SIGTERM cascade · dmesg 无 OOM · grep NaN=0 · 无 error/traceback before SIGTERM · `transformer_engine/` mtime=14:17 · `pip show`=not found。
-**重启尝试#1（14:35）**：FAILED — exitcode 1, rank 11, `PackageNotFoundError: No package metadata was found for transformer-engine`。
-**重启尝试#2**：未尝试 — TE 重装进行中但未编译完成（见下）。
+**本轮完成**：
+1. ✅ **FP8 config switched tensorwise→blockwise**（commit `50603654c2`, pushed）：`common.env` `FP8_RECIPE=blockwise`；`train.sh` 注释更新
+2. ✅ **TE blockwise availability confirmed**：`is_fp8_block_scaling_available()=True`（TE 2.12.0+5671fd36, CUDA 12.8, **no 12.9 needed**）
+3. ✅ **Recipe code verified**（`recipe.py:277-287`）：`fp8_recipe="blockwise"` → `MixedPrecisionConfig(bf16=True, fp8="hybrid", fp8_recipe="blockwise", amax=most_recent/1)`
+4. ❌ **Training start FAILED**：`FileNotFoundError: Could not find shared object file for Transformer Engine torch lib`
+   - 根因：operator 的 `pip install .`（non-editable）编译了 wheel 并"安装"，但 editable `.pth` 仍在 → Python 从源码目录 import，但源码目录缺少 `transformer_engine_torch.cpython-310-x86_64-linux-gnu.so`
+   - `libtransformer_engine.so`（651MB, C++ core）存在 ✅；`transformer_engine_torch*.so`（torch binding）缺失 ❌
+5. ✅ **TE rebuild started**（PID 355233, `/tmp/te_rebuild2.log`）：`CUDACXX=/usr/local/cuda-12.8/bin/nvcc python setup.py build_ext --inplace`
+   - 进度：[45/71] CMake 编译 CUDA kernels（含 `fp8_block_scaling.cu`）→ 之后编译 torch ext `.so`
+   - ETA ~10-15 min（full rebuild, temp `.o` files were cleaned by pip）
 
-**TE 重装进行中**（运维操作 @14:38）：
-- editable install 完成：`transformer_engine-2.12.0+5671fd36.dist-info` 已建 · 源码 at `/nas_train/app.e0031982/code/TransformerEngine/`
-- `importlib.metadata.version('transformer-engine')`=2.12.0+5671fd36 ✅
-- **但无 .so 编译产物**（`find ... -name '*.so'`=空）· Megatron import 失败：`ModuleNotFoundError: No module named 'transformer_engine.pytorch.tensor'`
-- CUDA 12.9 仍未安装（`ls /usr/local/cuda-12.9*`=空）
+**ckpt**：last=404000（安全）| 920 步丢失（404000→404920）。
+**GPU**：.29 8/8 0% 0MiB（全空）| .12 同。
+**autoqueue**：PID 1498708 alive, idle（训练停止）。
 
-**ckpt**：last=404000（安全，10:10 保存）| 920 步丢失（404000→404920）。
-**L1 评测**：400k DONE 60.50% | eval_next=410k（autoqueue PID 1498708 alive idle, gate=12.0s）。
-**GPU**：.29 8/8 0% 0MiB（全空）| .12 同（SSH 确认无 compute apps）。
-**autoqueue**：PID 1498708 alive, idle（训练停止 → step gate 不触发 eval）。
-
-**当前动作**：① 记录崩溃+根因+证据 ② 等运维完成 TE 编译（.so 产物） ③ TE 编译完成后从 404k ckpt 重启 bf16 训练。
-**下一步**：① 下轮检查 `find TransformerEngine/ -name '*.so'` 是否非空 ② 如非空+`import transformer_engine.pytorch` 成功 → 重启训练 ③ 如仍空 → 继续等运维。
+**当前动作**：TE rebuild 进行中（step 45/71）。
+**下一步**：① 检查 `/tmp/te_rebuild2.log` 是否完成 ② 验证 `transformer_engine_torch*.so` 生成 ③ `import transformer_engine.pytorch` 测试 ④ `bash scripts/train.sh s1` 从 404k ckpt 重启 FP8 blockwise 训练 ⑤ 前 100 步监控 loss/NaN/skip/step time。
 
 ---
 
