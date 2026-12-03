@@ -4420,3 +4420,20 @@
 | 2026-12-03 | 侵权「融脸」易 维权「护脸」难（调查特稿） | 中国新闻网 `10741746` | appendix（第 393 轮 · feature） | https://www.chinanews.com.cn/sh/2026/12-03/10741746.shtml |
 | 2026-12-03 | 金巴尔·马斯克称 AI 领域赢家寥寥 | IT之家 `1/036/061` | appendix（第 393 轮 · opinion） | https://www.ithome.com/1/036/061.htm |
 | 2026-12-03 | 以前修图靠手艺，现在还能靠小艺？（体验稿） | 爱范儿 `1697741` | appendix（第 393 轮 · tool） | https://www.ifanr.com/1697741 |
+| 2026-12-03 | 银河通用发布 RoboPSer：机器人学会转笔，十项任务平均成功率 98% | IT之家 `1/036/116` | news（第 394 轮 · §1） | https://www.ithome.com/1/036/116.htm |
+| 2026-12-03 | 马斯克 AI 用「FSD」直播打《暗黑 4》：端到端看屏幕、动键鼠 | 量子位 `514522` | news（第 394 轮 · §1） | https://www.qbitai.com/2026/12/514522.html |
+| 2026-12-03 | 韩国政府称自研 AI 达海外九成性能，独立评测最高差 58 分 | IT之家 `1/036/111` | news（第 394 轮 · §1） | https://www.ithome.com/1/036/111.htm |
+| 2026-12-03 | 影视飓风联合高校推出 MediaStormBench：13 款大模型测真实影视素材，最高仅 25.9% | 量子位 `514496` | news（第 394 轮 · §1） | https://www.qbitai.com/2026/12/514496.html |
+| 2026-12-03 | 前 OpenAI 研究员阿申布伦纳发 167 页预警：明年或是「还算正常」的最后一年 | IT之家 `1/036/130` | news（第 394 轮 · §2） | https://www.ithome.com/1/036/130.htm |
+| 2026-12-03 | 中央网信办等三部门通报 40 款 App 违法违规收集使用个人信息 | IT之家 `1/036/136` | news（第 394 轮 · §3） | https://www.ithome.com/1/036/136.htm |
+| 2026-12-03 | 韩国研发 AI 辅助采血机器人：静脉识别准确率超九成，位置精度 1mm 内 | IT之家 `1/036/204` | news（第 394 轮 · §4） | https://www.ithome.com/1/036/204.htm |
+| 2026-12-03 | OpenAI 洽购 AI 智能体初创 Cowboy Labs，加码智能体商店 | IT之家 `1/036/128` | news（第 394 轮 · §5） | https://www.ithome.com/1/036/128.htm |
+| 2026-12-03 | 微软年底前把 Copilot 集成进 Win11 任务栏搜索，采用自愿开启模式 | IT之家 `1/036/129` | news（第 394 轮 · §5） | https://www.ithome.com/1/036/129.htm |
+| 2026-12-03 | 蔚来 Q3 经调整净利 8.4 亿元创新高，其中约 8.4 亿来自投资长鑫科技 | 量子位 `514369` | news（第 394 轮 · §5） | https://www.qbitai.com/2026/12/514369.html |
+| 2026-12-03 | Ayar Labs 与联发科在台积电 COUPE 平台完成多款光学引擎定案 | IT之家 `1/036/106` | news（第 394 轮 · §5） | https://www.ithome.com/1/036/106.htm |
+| 2026-12-03 | 消息称 Rapidus 高性能 2nm PDK 延后至 2028 年，标准版 2027 年初面世 | IT之家 `1/036/110` | news（第 394 轮 · §5） | https://www.ithome.com/1/036/110.htm |
+| 2026-12-03 | 裕太微 YT6802：中国大陆首款 2.5G PHY+PCIe 控制器单芯片进入头部客户测试 | IT之家 `1/036/162` | news（第 394 轮 · §6） | https://www.ithome.com/1/036/162.htm |
+| 2026-12-03 | Claude AI 帮超频玩家找到 RTX 3050 VBIOS 隐藏功耗墙并解锁 | IT之家 `1/036/160` | news（第 394 轮 · §6） | https://www.ithome.com/1/036/160.htm |
+| 2026-12-03 | 苹果 iOS 输入法「文字恐怖谷」上热搜：打出「学校」联想「贵阳市」 | IT之家 `1/036/215` | news（第 394 轮 · §6） | https://www.ithome.com/1/036/215.htm |
+| 2026-12-03 | 元点科技发布物理 AI 操作系统 Matrix OS 1.0 | 量子位 `514476` | appendix（第 394 轮 · tool/PR） | https://www.qbitai.com/2026/12/514476.html |
+| 2026-12-03 | ChatGPT 四岁了，OpenAI 却迎来最糟糕的一年 | 爱范儿 `1697716` | appendix（第 394 轮 · analysis） | https://www.ifanr.com/1697716 |
