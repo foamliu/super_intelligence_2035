@@ -1,24 +1,54 @@
-WAITING: 0
+WAITING: 1
 
-## 进度快照（#4045 · 2026-12-03 13:16）
+> 📋 **2026-12-03 用户令 · 必须回到 FP8（blockwise），不接受 bf16_mixed**
+>
+> **背景**：S2 restart#4 因 tensorwise FP8 overflow 崩溃后退回 bf16_mixed，step time 从 ~7.4s 涨到 ~8.2s（+0.8s/step），S2 ETA 从 ~Dec 25 推迟到 ~Dec 31。这是不可接受的性能损失。
+>
+> **根因（经 web search 查证）**：tensorwise（per-tensor）+ delayed scaling 是业界已知最不稳定的 FP8 方案。DeepSeek-V3 用的是 **blockwise FP8**（激活 1×128 tile scale + 权重 128×128 block scale + 实时 amax + FP32 高精度累加），在 14.8T token 训练中稳定运行，相对 BF16 loss 误差 <0.25%。我们的问题不是"FP8 不能用于 Mamba2"，而是**用错了 FP8 recipe**。
+>
+> **用户令（立即执行）**：
+> 1. **停止当前 bf16_mixed 训练**（S2 restart#4）
+> 2. **将 FP8 配置从 tensorwise 改为 blockwise**：
+>    - `--precision` 从 `bf16_with_fp8_current_scaling_mixed`（tensorwise）改为 `bf16_with_fp8_subchannel_scaling_mixed`（blockwise / subchannel）
+>    - 或者等效的 Transformer Engine blockwise 配置（`fp8_recipe="blockwise"`，128×128 weight + 1×128 activation）
+>    - 保留 E4M3 forward / E5M2 backward 不变
+>    - amax 用实时统计（非 delayed scaling）
+>    - 累加精度：如果 TE 支持，启用 FP32 累加（参考 DeepSeek-V3 每 128 元素提升 CUDA Core FP32 累加）
+> 3. **从 iter_0404000 ckpt resume**（不要从当前 bf16 的 ckpt resume，因为 bf16 训练的 optimizer state 可能与 FP8 不兼容）
+> 4. **验证**：前 100 步观察 loss / grad norm / NaN / skip / step time；step time 应回到 ~7.0-7.5s（FP8 加速恢复）
+> 5. **如果 blockwise 也崩溃**：记录详细错误日志（哪个 tensor overflow、amax 值、step number），再汇报；**不许自行退回 bf16**
+>
+> **参考文件**：
+> - P-9.9 曾测试 blockwise：`baize_p99_armB_fp8_blockwise.sh`（`--precision bf16_with_fp8_subchannel_scaling_mixed`）
+> - DeepSeek-V3 FP8 方案：激活 1×128 tile + 权重 128×128 block + 实时 amax + FP32 累加
+> - TE 文档：`--fp8-recipe blockwise`（如 LoongForge 文档所示）
+>
+> **注意**：
+> - data 线的 AT throttle watcher（v6, gate=10000ms）在 FP8 step time 回落后需要重新适配（step time 从 ~8.2s 回到 ~7.4s，gate 10000ms 仍安全，无需改）
+> - autoqueue gate 已改为 12.0s，FP8 step time ~7.4s < 12.0s，无需改回
+> - LR warmup 需从 resume iter 重新计数（与 restart#4 同行为）
+>
+> **WAITING=1**：等 pretrain 执行完毕（停止训练 + 改配置 + resume + 验证 100 步）后回报。
+
+## 进度快照（#4046 · 2026-12-03 13:23）
 
 **S2 训练 RESTART#4 from iter_0404000 · FP8 DISABLED · bf16_mixed only ✅ 健康运行中**：
-- **当前状态**：iter =404390/700000（+390 steps since restart@404000）· step time avg10≈8.20s（bf16_mixed 稳态 8.0-8.3s）· loss≈1.457（近期 1.44-1.47 稳定）· GPU TFLOP 874-894 · **0 NaN / 0 skip** · GPU 8/8 100% ~77GB/81GB · NCCL connected ✅ · .29 avail=1127G swap=7G si/so=0 load=23.20 · .12 avail=1090G swap=1G si/so=0 load=30.37。
-- **训练进程**：PID 102441 (train.sh s1) + torchrun 2-node (.29 rank1 前台 + .12 rank0 后台 SSH)，etimes 3538s（12:17:30 启动），健康。
-- **证据**：`/tmp/baize_s1_baize2b_worker.log`（.29 rank1）：last `iteration 404390/700000 ... lm loss: 1.457053E+00 ... 0 nan ... 0 skip`；`/tmp/baize_s1_baize2b_master.log`（.12 rank0 via SSH）：last `Step Time : 8.15s GPU utilization: 889.6TFLOP/s/GPU`；ckpt load `at iteration 404000`；0 nan/skip events。
-- **LR warmup**：1950/2000 → LR=1.95e-4 → peak 1e-3 @ iter 406000（ETA (406000-404390)/8.2s ≈ 1610 steps ≈ 3.7h → ~17:00）。
+- **当前状态**：iter =404440/700000（+440 steps since restart@404000）· step time avg10≈8.15s（bf16_mixed 稳态 8.0-8.3s）· loss≈1.452（近期 1.43-1.47 稳定）· GPU TFLOP 874-899 · **0 NaN / 0 skip** · GPU 8/8 99-100% ~77GB/81GB · NCCL connected ✅ · .29 avail=1124G swap=7G si/so=0 load=22.82。
+- **训练进程**：PID 102441 (train.sh s1) + torchrun 2-node (.29 rank1 前台 + .12 rank0 后台 SSH)，etimes 3938s（12:17:30 启动），健康。
+- **证据**：`/tmp/baize_s1_baize2b_worker.log`（.29 rank1）：last `iteration 404440/700000 ... lm loss: 1.472851E+00 ... 0 nan ... 0 skip`；`/tmp/baize_s1_baize2b_master.log`（.12 rank0 via SSH）：last `Step Time : 8.17s GPU utilization: 887.5TFLOP/s/GPU`；ckpt load `at iteration 404000`；grep nan/skip = 0 events。
+- **LR warmup**：440/2000 → LR=2.2e-4 → peak 1e-3 @ iter 406000（ETA (406000-404440)/8.15s ≈ 1560 steps ≈ 3.5h → ~17:00）。
 
 **✅ 跨线协调 RESOLVED — data AT throttle watcher v6 正常工作**：
 - data R1527 确认：v6 throttle watcher 工作正常（step avg=8180ms < 10000ms → AT running），AgentTrove 分词持续推进（file 26/37, ETA 3-4h）。
 - D1 数据准备：6/8 .bin+.idx+.done done，AgentTrove running，OpenCodeReasoning queued（待 AT 完成后自动续跑）。
 
-**L1 评测**：**400k DONE ✅ harness_avg=60.50%** | 390k=60.62% | eval_next=410k（autoqueue alive PID 1498708, gate=12.0s, idle, log `/tmp/baize_l1_autoqueue_continuous.log`）| 410k ETA ≈ 5610 steps × 8.2s ≈ 12.8h → ~02:00 Dec 4
+**L1 评测**：**400k DONE ✅ harness_avg=60.50%** | 390k=60.62% | eval_next=410k（autoqueue alive PID 1498708, gate=12.0s, idle, log `/tmp/baize_l1_autoqueue_continuous.log`）| 410k ETA ≈ 5560 steps × 8.15s ≈ 12.6h → ~02:00 Dec 4
 
 **待决策（✅ 全部放行 · 2026-12-02 用户令）**：D1 LR 1e-3→1e-5(100x) / D2 1e-5 恒定 / D2-6 YaRN 5e-6(200步) — 已放行 | D1+D2 计划书 #3791 五条意见 — 已放行 | D2 packing 补丁 #3833 审阅通过 — 已放行
 
-**当前动作**：① 只读监控 S2 restart#4 健康（iter 404390, step ~8.2s, loss ~1.457, 0 NaN/skip）② autoqueue idle 确认（next=410k）③ commit + push。
+**当前动作**：① 只读监控 S2 restart#4 健康（iter 404440, step ~8.15s, loss ~1.45, 0 NaN/skip, GPU 99-100%）② autoqueue idle 确认（next=410k, PID 1498708 alive）③ vmstat si/so=0 确认 ④ commit + push。
 
-**下一步**：① 监控 LR warmup 完成 @406k（ETA ~17:00）→ LR peak 1e-3；② 406k ckpt save（ETA ~17:00）；③ 410k eval auto-pick（gate=12.0s, ETA ~02:00 Dec 4）；④ S2 完成 ETA ~Dec 31（295610 steps × 8.2s ≈ 28.1d）；⑤ D1/D2 follows S2 completion
+**下一步**：① 监控 LR warmup 完成 @406k（ETA ~17:00）→ LR peak 1e-3；② 406k ckpt save（ETA ~17:00）；③ 410k eval auto-pick（gate=12.0s, ETA ~02:00 Dec 4）；④ S2 完成 ETA ~Dec 31（295560 steps × 8.15s ≈ 27.9d）；⑤ D1/D2 follows S2 completion
 
 ---
 
@@ -251,5 +281,4 @@ WAITING: 0
   - L4：**已移交 post-train（2026-11-12 用户令）**。不再做 L4 资源调查/SSH。post-train 隧道已 4 次复验 OK。
 - **建议（🚫 不自行改生产配置）**：
   1. **短期(当前~350k,50%)**：维持现状继续监控。每 20k ckpt 跑 L1+L2(HF)，观察 MMLU 是否从 25% 起步上升、生成能力是否随训练改善。
-  2. **评测改进**：L2 已切换到 HF transformers（五重验证完成）。L3 需 GPU 窗口(vLLM)或等 SSH .17 恢复。L4 已移交 post-train（不再 pretrain 负责）。
- 
+  2. **评测改进**：L2 已切换到 HF transformers（五重验证完成）。L3 需 GPU 窗口(vLLM)或等 SSH .17 恢复。L4 已移交 post-train（不再 p
