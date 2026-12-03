@@ -3870,3 +3870,21 @@ r1980 选料+深读轮 fbz0w D-force-reclaim 无新case交付(DEBT=1): 全量nex
 ### r2070 verbose 原文（归档批次 r2079-释体积）
 
 > r2070 AUDIT-SELF 自查轮（首轮）：参照 C 方法论对 D Lite-500（121 条）抽样 3 条 waveform case 过 4 判据。结论：0 S1/0 S2/2 S3/1 OK，无 §7.4 看图降级红线违反。2 条 S3 为观察项（vision-upgrade case 题面 premise 将合成 PNG 表述为真实仿真导出，asset desc 已披露合成，非阻塞，可选低优先补一句 prompt 披露）。findings 见 designflow/audit_self_D_findings.tsv。本轮未做造题（D-pure 池紧+audit 为新令首轮），下轮恢复造题主线并续 audit。原文见 daily_D_2026-12-03_r2070.md·WAITING: 0
+
+## 归档批次 r2091-释体积（r2012-r2029 verbose 搬迁）
+
+> r2029 流水原文见 daily_D_2026-12-02_r2029.md（r2029 造题轮 AbusBitmapCsvParseProduce-001 全green新case: 接续r2028 DEBT选wimrz(my7li mc3925)深读, my7li开发dqtool手搓abusmap.csv(DQ→Abus位映射), reframe为abus_bitmap_csv_parser.py, 13断言, 原文见 daily_D_2026-12-02_r2029.md）
+> r2028 流水原文见 daily_D_2026-12-02_r2028.md（r2028 选料轮无新case交付: r2027止损根因纠错(automount已恢复/stale-scan是真因)+今日live scan建立1737 D-pure候选管线+deepread sytbv但已是case, DEBT=1 next round, 原文见 daily_D_2026-12-02_r2028.md）
+> r2027 流水原文见 daily_D_2026-12-02_r2027.md（r2027 止损轮无新case交付: mc≥5 D-pure池耗尽+7 FRESH session文件automount不可达, 转case_dedup确认27/27完成+§4.9 teeth spot-check 2条OK, 原文见 daily_D_2026-12-02_r2027.md）
+> r2026 流水原文见 daily_D_2026-12-02_r2026.md（r2026 造题轮 AgingMatrixJobStatusProduce-001 全green新case: mc5-30 broad scan选lu0jp tongfanl aging sim批状态汇总, reframe为aging_matrix_status.py, 13断言, 原文见 daily_D_2026-12-02_r2026.md）
+> r2024 流水原文见 daily_D_2026-12-02_r2024.md（r2024 造题轮 ErrPinDriverChainTraceProduce-001 全green新case: mc30-100 broad scan选unz6r max7c DRAM时序错误引脚B/C驱动链层次追溯, reframe为netlist_path_trace.py, 13断言, 原文见 daily_D_2026-12-02_r2024.md）
+> r2022 流水原文见 daily_D_2026-12-02_r2022.md（r2022 造题轮 FsdbHierProbeFallbackProduce-001 全green新case: mc60-200 broad scan选aaadp wellesc AutoDebug V1 FSDB net hierarchy深度解析+probe fallback, reframe为fsdb_hier_probe.py, 13断言, 原文见 daily_D_2026-12-02_r2022.md）
+> r2021 流水原文见 daily_D_2026-12-02_r2021.md（r2021 造题轮 MinOfWinMaxMt0ParseProduce-001 全green新case: 复用r2020 FRESH候选m38vt krisluo FzCPSelX16 FineSim .mt0 min-of-window-max解析, reframe为mt0_minwin_maxparse.py, 13断言, 原文见 daily_D_2026-12-02_r2021.md）
+> r2020 流水原文见 daily_D_2026-12-02_r2020.md（r2020 造题轮 Mt0SpecCheckProduce-001 全green新case: mc≥5 broad scan选91zh8 alexli P2S DQ finesim .mt0多角达标解析, reframe为candidate.py .mt0 spec check, 13断言, 原文见 daily_D_2026-12-02_r2020.md）
+> r2019 流水原文见 daily_D_2026-12-02_r2019.md（r2019 造题轮 CdlExportPostCheckProduce-001 全green新case: mc≥5 broad scan选tfu4c taodu cdl-extract skill emy2netlist CDL导出+post-pin-ad, reframe为cdl_export_postcheck.py, 13断言, 原文见 daily_D_2026-12-02_r2019.md）
+> r2018 流水原文见 daily_D_2026-12-02_r2018.md（r2018 造题轮 MosParamMapReportProduce-001 全green新case: mc5-50 D-pure broad scan选9mqvh hairuizh drvqa2gl22_cell_map MOS参数映射, reframe为mos_param_map_report.py, 13断言, 原文见 daily_D_2026-12-02_r2018.md）
+> r2017 流水原文见 daily_D_2026-12-02_r2017.md（r2017 造题轮 SweepParamTreeGenProduce-001 全green新case: mc8-30 D-pure选eae91 OCSA参数扫描树生成器, reframe为gen_sweep.py, 13断言, 原文见 daily_D_2026-12-02_r2017.md）
+> r2016 流水原文见 daily_D_2026-12-02_r2016.md（r2016 造题轮 PowerNetCoverageCheckProduce-001 全green新case: mc5-10 D-pure选fet7i ERC电源定义覆盖校验, reframe为power_coverage_check.py, 13断言, 原文见 daily_D_2026-12-02_r2016.md）
+> r2014 流水原文见 daily_D_2026-12-02_r2014.md（r2014 造题轮 AdelAdexlNetlistTriggerProduce-001 全green新case: 复用r2013 FRESH D-pure候选表选yua7b, reframe为adexl_trigger_gen.py, 13断言, 原文见 daily_D_2026-12-02_r2014.md）
+> r2013 流水原文见 daily_D_2026-12-02_r2013.md（r2013 造题轮 WvDumpSignalAnalyzeProduce-001 全green新case: mc5-10 D-pure选d3j48 waveview纯waveform, reframe为wv_signal_analyzer.py, 13断言, 原文见 daily_D_2026-12-02_r2013.md）
+> r2012 流水原文见 daily_D_2026-12-02_r2012.md（r2012 造题轮 ForcePowerDiffProduce-001 全green新case: 下探mc5-10段fresh D-pure选a6rmk(dandans mc7 netlist/cmos), reframe为forcepower_diff.py, 13断言, 原文见 daily_D_2026-12-02_r2012.md）
