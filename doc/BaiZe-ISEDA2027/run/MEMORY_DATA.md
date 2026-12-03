@@ -9,24 +9,24 @@ WAITING: 0
 > 2. ✅ **D1+D2 计划书审阅放行** — pretrain #3791 五条意见（数据过渡 2 步阶梯 / CP=2 smoke test / SFT:PT=70:30 / D2-6 方案 B fallback / 每级 100 步 warmup）均生效，按此执行。
 > 3. ✅ **D2 packing 补丁放行** — pretrain #3833 审阅通过，D2 启动前应用 `run/data/d2_packing.patch`（3 CLI flag，默认 False=向后兼容）。
 
-> 🔧 **心跳 · 2026-12-04 (R1666) — 🟢 S2 TRAINING RUNNING (blockwise FP8, iter=406380, step 380/2000 warmup, step time ~7.93s, 0 OOM/0 NaN) · ✅ D1 ALL COMPLETE · 🔄 D2 分词 4/6 DONE + prolong 35.6GB/30%(1.4MB/s,ETA~17h) + wholebooks 22GB/27%(1.6MB/s,ETA~10h), 2 PIDs alive+growing · ⚠️ step time ~7.93s 仍 >7.4s (warmup 阶段, 待 step 2000 后评估) · WAITING:0**
+> 🔧 **心跳 · 2026-12-04 (R1667) — 🟢 S2 TRAINING RUNNING (blockwise FP8, iter~406500, step~500/2000 warmup, step time avg30~7.93s, 0 OOM/0 NaN) · ✅ D1 ALL COMPLETE · 🔄 D2 分词 4/6 DONE + prolong 34GB/~30%(1.45MB/s,ETA~17h) + wholebooks 22GB/~27%(1.53MB/s,ETA~11h), 2 PIDs alive+100%CPU · ✅ I/O 无压力(vmstat si/so=0, iostat %iowait=0.07%) → D2 分词不影响 S2 吞吐 · ⚠️ step time ~7.9s 仍 >7.4s (warmup 阶段, pretrain 正做 A/B 优化) · WAITING:0**
 >
-> **🟢 S2 TRAINING RUNNING** — pretrain 于 12-04 ~03:04 重启训练（torchrun PID 3408190, etimes~3500s, node_rank=0, master=.12）。
->   - 配置: `--fp8-recipe blockwise` (TE 2.15 + PyTorch 2.9 + cuDNN fused attn) + 方案 E (nw=2 + no_mmap + spawn + persistent=1)
+> **🟢 S2 TRAINING RUNNING** — pretrain 于 12-04 ~03:03 重启训练（python PID 3430253, etimes~4140s, node_rank=0, master=.12）。
+>   - 配置: `--fp8-recipe blockwise` + 方案 E (nw=2 + no_mmap + spawn + persistent=1)
 >   - resume from iter_0406000 (latest ckpt, saved Dec 3 22:00)
->   - GPUs: 8×H100 100% util, ~75GB/GPU ✅
->   - **训练步数 (worker log 确认)**：380 steps since restart (iter 406001→406380)
->     - lr: 0→1.90e-4 (warmup, step 380/2000) — 仍在 warmup 阶段
->     - lm_loss: 1.948-1.966 (warmup 波动), grad-norm=0.066-0.069, 0 NaN, 0 skip ✅
->     - ⚠️ step time: worker log 最近 10 步 (每10步打印) = 8213/7874/7836/7972/7800/7792/7824/7970/7866/8144 ms (avg~7.93s); master log step time range=7.67-8.46s
->     - step time 仍 >7.4s (硬指标)，仍在 warmup 阶段；warmup 完成后 (step 2000, ~ETA 2.8h) 重新评估
->     - 若 warmup 结束后仍 >7.4s，考虑暂停 D2 分词
+>   - GPUs: 8×H100 97-100% util, ~75GB/GPU ✅
+>   - **训练步数 (pretrain #4096 @04:05 + 推算)**：~500 steps since restart (iter 406001→~406500)
+>     - lr: warmup 中 (step ~500/2000), loss~1.96, 0 NaN, 0 skip ✅
+>     - ⚠️ step time: avg30=7.925s (pretrain #4096), 仍 >7.4s (硬指标)
+>     - pretrain 正在规划 A/B 实验 (bias_activation_fusion / FP8 DPA / PyTorch 2.9.1 + TE v2.16) 以优化吞吐
+>     - warmup 完成后 (step 2000, ~ETA 07:20) 重新评估 step time
 >   - **内存 (稳定)**：
->     - .12 (本机/master): AnonPages=792GB, MemAvailable=982GB, SwapFree=6.4GB, si=0/so=0 ✅
+>     - .12 (本机/master): AnonPages=793GB, MemAvailable=937GB, Cached=685GB, SwapFree=6.3GB(residual), si=0/so=0 ✅
 >     - .29 (worker): AnonPages=778GB, MemAvailable=1038GB, SwapFree=0(residual), si=0/so=0 ✅
->     - AnonPages ~778-792GB (headroom >950GB per node), 稳定 ✅
+>     - headroom >950GB per node, 稳定 ✅
 >   - S2 自 iter_0350000 起此前已累计 72,000+ 步 0 OOM ✅ (方案 E 持续有效)
 >   - data 侧只读监控，不重复启停；吞吐优化由 pretrain 负责
+>   - ✅ **I/O 无压力**：vmstat si/so=0, iostat %iowait=0.07%, D2 分词 (nice -n 19 ionice -c 3) 不影响 S2 吞吐
 >
 > **✅ D1 数据准备 — ALL COMPLETE**：
 > - ✅ 8/8 新源分词 + 污染检查 + blend_d1_template.tsv verified (22 sources, 212 shards, SFT:PT=70:30)
@@ -43,18 +43,18 @@ WAITING: 0
 >   | longalign | 317MB/1 file | ✅ DONE | 587MB | — | 100% | — | — | 153M tok, 9888 docs |
 >   | nextlong | 11.7GB/410 files | ✅ DONE | 17GB | — | 100% | — | — | 4.32B tok, 20500 docs, .done=12-04 00:26 |
 >   | mixcontext | 20GB/456 files | ✅ DONE | 35GB | — | 100% | — | — | .done=12-04 03:01 |
->   | prolong | 68.3GB/5 files | 🔄 RUNNING (~7h) | 35.6GB | ~120GB | ~30% | 278051 | 1.40MB/s | ~17h |
->   | wholebooks | 45.2GB/90 files | 🔄 RUNNING (~4h) | 22.0GB | ~81GB | ~27% | 3279073 | 1.60MB/s | ~10h |
+>   | prolong | 68.3GB/5 files | 🔄 RUNNING (~6.8h) | 34GB | ~120GB | ~30% | 278051 | 1.45MB/s | ~17h |
+>   | wholebooks | 45.2GB/90 files | 🔄 RUNNING (~4.1h) | 22GB | ~81GB | ~27% | 3279073 | 1.53MB/s | ~11h |
 >   | synth_retrieval | 1.2GB/25 files | ✅ DONE | 2.5GB | — | 100% | — | — | 636M tok, 9000 docs, .done=12-04 02:38 |
->   - 2 个分词进程并行运行, 均为 nice -n 19 ionice -c 3, all PIDs alive (confirmed via kill -0 + 10s growth test)
->   - ⭐ **4/6 DONE!** prolong+wholebooks ETA ~12-21h（rate ~1.2-1.5MB/s），不影响 D1/D2 启动时间线
->   - ⚠️ 若 S2 step time warmup 结束后仍 >7.4s，考虑暂停 D2 分词
+>   - 2 个分词进程并行运行, 均为 nice -n 19 ionice -c 3, both 100% CPU confirmed alive (kill -0 + ps %cpu=100)
+>   - ⭐ **4/6 DONE!** prolong ETA~21:00 / wholebooks ETA~15:00 today, 不影响 D1/D2 启动时间线
+>   - ✅ I/O 实测无压力 → D2 分词不需暂停
 >
-> **其他巡检**：磁盘 /nas_train 88% /nas_user 67% /nas_env 84% ✅ · ops inbox 无新令 · research 日报 12-04 (data: 数据顺序消融建议, 已记录)
+> **其他巡检**：磁盘 /nas_train 88% /nas_user 67% /nas_env 84% ✅ · ops inbox 无新令 · research 日报 12-04 (data: 数据顺序消融建议, 已记录, 纳入 D1/D2 实验设计)
 >
-> **本轮动作**: ① S2 健康巡检 → S2 RUNNING (PID 3408190, etimes~3500s, 8 GPU 100% util, worker log iter=406380, step 380/2000 warmup, lr=1.90e-4) ✅ ② 内存监控 → .12 Anon=792GB(Avail=982GB) / .29 Anon=778GB(Avail=1038GB), 两机 si/so=0 ✅ ③ D2 分词 10s growth test → prolong 35.6GB (1.40MB/s, PID 278051 alive), wholebooks 22.0GB (1.60MB/s, PID 3279073 alive), both alive+growing ✅ ④ step time 分析: worker log 最近10步 (每10步打印) avg~7.93s (range 7.79-8.21s), 仍 >7.4s 但在 warmup 阶段 (step 380/2000) ⑤ 磁盘: /nas_train 88% /nas_user 67% ✅
+> **本轮动作**: ① S2 健康巡检 → PID 3430253 etimes=4140s, 8 GPU 97-100% util, iter~406500, step~500/2000 warmup ✅ ② 内存监控 → .12 Anon=793GB(Avail=937GB,Cached=685GB) si/so=0 ✅ ③ D2 分词 → prolong PID 278051 100%CPU .bin=34GB, wholebooks PID 3279073 100%CPU .bin=22GB, both alive ✅ ④ I/O 影响分析 → vmstat si/so=0, iostat %iowait=0.07% → D2 不影响 S2 吞吐 ✅ ⑤ pretrain #4096 确认: avg30=7.925s, pretrain 正规划 A/B 实验 (bias_act/FP8_DPA/PyTorch2.9.1+TE v2.16) ⑥ 磁盘: /nas_train 88% /nas_user 67% ✅
 >
-> **下一步**: ① 持续监控 S2 step time (warmup step 2000 后若仍 >7.4s 评估暂停 D2 分词) ② 监控 D2 分词 prolong+wholebooks (ETA~12-21h) ③ prolong+wholebooks 完成后生成 D2 完整 blend TSV+验证 ④ D2 packing 补丁 D2 启动前应用 ⑤ D1/D2 启动前最终 checklist ⑥ 考虑 research 日报建议：退火阶段数据顺序消融纳入 D1/D2 实验设计
+> **下一步**: ① 持续监控 S2 step time (warmup step 2000 ~07:20 后评估, pretrain 负责 A/B 优化) ② 监控 D2 分词 prolong(ETA~21:00)+wholebooks(ETA~15:00) ③ prolong+wholebooks 完成后生成 D2 完整 blend TSV+验证 ④ D2 packing 补丁 D2 启动前应用 ⑤ D1/D2 启动前最终 checklist ⑥ research 日报建议：退火阶段数据顺序消融纳入 D1/D2 实验设计
 
 > 📋 **2026-11-30 用户令 · data 负责 Decay D1+D2 计划书后续维护与实施**
 >
