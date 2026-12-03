@@ -1,5 +1,10 @@
 WAITING: 0
 
+DEDUP: B total=82 · done=82 · RETIRE_ONE=39 · SUBTASK_KEEP=43 · KEEP_BOTH=0 （case_dedup_verdict_B.tsv 全裁决收口）
+LIVE-NL: B review=472/471 · REQ=34(done 34) · OPT=0 · NA=438 · L2.live 0→34 （non-lite 实跑评估改造全收口, live_eval_review_nonlite_B.tsv）
+
+-> r1805 0-case fresh-pool 扫描+候选预审轮 (造题主线: fresh_B_spice_r1629 池 392 条扣台账已动 → untouched 312, 扣 yfaqu(AutoDebug弱族,parked D)+9djrb(Delvto家族已mined 11+cases) → genuinely-fresh 217. 本轮经 .75 eda_flow peek 2 条: yfaqu=弱族(flow-driving tied to live /proj/dbcoa AutoDebug netlist-trace+fsdb debug, no portable kernel, 已在 D parked 不重审); 9djrb=已 mined VthReduceProduce 家族(joeyl hfeg0plg80 全集群 parked dup). 第3条 ytugn(krisluo@hfeg0plg96 mc157)=强 spice_sim produce 候选: FineSim .mt0 measure → CA<9:4>↔RedCP<4:0> delay 解析(30窗口×5ns×320ns, 30组合全遍历+无效剔除+最大delay+地址映射+批量扫目录), portable L1 script_only kernel, 已 claim 落台账, 深读笔记 designflow/trace_deepreads/ytugn_mt0_delay_parse.md, 下轮直接合成 EDA-Eval-DesignFlow-Mt0DelayParseProduce-001. 本轮 0 case: 确认池顶已尽 + ytugn 需完整深读(306msgs)+合成+自验 >40min 预算, 不硬凑. 并行工作流全收口: AUDIT-SELF 124/124 · DEDUP 82/82 · LIVE-NL 472/471 · CONTRACT P3 19/19. 下轮: ytugn 造题闭环.)
+
 AUDIT-SELF: B 自查 124/124(B-owned lite500 全审完,含2 cross_shard=126/126) · S1=0 S2=3(均修后OK) S3=47(均修后OK) OK=77(含24条S3/§1.7/stale观察不修) · 修 42 条 · 报告 case_review_domains/task_desc_audit/task_desc_audit_B.md
 
 CONTRACT: P1=0/0(B无pilot) · P2=66 L2.live 已声明(另有 95 layer=L2 stale 待 P2 check_live 扩展) · P3=19/19 missing-metadata.judge_layers 已对账(reconcile 完结, B 全 735/752 case 已声明 metadata.judge_layers; 分布 [L0,L1]=665 / [L0,L1,L2.live]=66 / [L1]=2 / 缺=0)
