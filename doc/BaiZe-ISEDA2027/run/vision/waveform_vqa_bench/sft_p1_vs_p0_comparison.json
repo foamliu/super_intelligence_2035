@@ -7,4 +7,6 @@
   "mcnemar_b": 32,
   "mcnemar_c": 34,
   "mcnemar_p": 0.902159,
-  "significant": 
+  "significant": false,
+  "note": "P1 SFT (mixed real waveform) vs P0 SFT (synthetic only). P1 worse by 8.61pp but NOT significant (p=0.902). Negative result."
+}
