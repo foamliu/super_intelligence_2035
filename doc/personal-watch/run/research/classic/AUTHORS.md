@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-03 12:0x · r330）**：作者 **550** 人（编号最大 **550**）· X 已核验 **205**（本轮 **+3**，均**双源**：`@danqi_chen` 本人主页 <https://www.cs.princeton.edu/~danqic/> 外链 + `x.com/danqi_chen` `og:title`/bio 核 `Danqi Chen`；`@hardy_qr` 本人主页 <https://fangyuliu.me/> 外链 + `x.com/hardy_qr` `og:title`=`Fangyu Liu`、bio 含 `From 成都`；`@kohjingyu` 本人主页 <https://jykoh.com/> 外链 + `x.com/kohjingyu` `og:title`/bio 核 `Jing Yu Koh`、`🇸🇬`）· 已发信 **249**（台账 #1–#249，本轮 **+2**：#248 Danqi Chen 中文〔QuRating `2402.09739`，B 轨 #582，末位通讯〕· #249 Jing Yu Koh 中文〔VisualWebArena `2401.13649`，B 轨 #584，一作〕；今日 **12/12**，达每日硬上限）· 实质回信 **9 封 / 8 位作者**（送达口径 9/232 ≈3.88%；IMAP 只读核 INBOX **85**，较 r329 的 84 **+1** = `Postmaster@yeah.net`「系统退信」`Delivered-To: ming.ding@zhipuai.cn`、`550 verify address failed, User not found` ⇒ **#247 退信**；**0 新实质回信**；退信 **16→17**；累计 实质9+自动1+退信17+无应答32+未到期190=249 ✔）· 本轮新增 3 人（Danqi Chen / Fangyu Liu / Jing Yu Koh）
 > **当前计数（2026-12-03 09:0x · r329）**：作者 **547** 人（编号最大 **547**）· X 已核验 **202**（本轮 **+0**：Dan Hendrycks 本人伯克利主页外链 `twitter.com/danhendrycks`，但代理抓 `x.com/danhendrycks` 实测 **404**〔`User Profile Not Found`〕⇒ 账号疑已改名/停用，**不认定、不猜新 handle**；Aohan Zeng / Ming Ding 未定位强绑定本人 X 外链 ⇒ 记「未找到 X」，不猜）· 已发信 **247**（台账 #1–#247，本轮 **+2**：#246 Aohan Zeng 中文〔AgentTuning `2310.12823`，B 轨 #580，一作〕· #247 Ming Ding 中文〔CogVLM `2311.03079`，B 轨 #581，通讯〕；今日 **10/12**）· 实质回信 **9 封 / 8 位作者**（送达口径 9/231 ≈3.90%；IMAP 只读核 INBOX **84**，较 r328b 的 83 **+1** = `leo@ikalas.com`「Try a new look on your own photo」**垃圾邮件**，非回信、非退信 ⇒ **0 新实质回信、0 新退信**；退信 **16**；累计 实质9+自动1+退信16+无应答32+未到期189=247 ✔）· 本轮新增 3 人（Dan Hendrycks / Aohan Zeng / Ming Ding）
 > **当前计数（2026-12-03 06:0x · r328）**：作者 **544** 人（编号最大 **544**）· X 已核验 **202**（本轮 **+0**：Pengfei Liu / Amanpreet Singh / Yifan Li 均未读到强绑定本人 X 外链 ⇒ 记「未找到/待核」，不猜）· 已发信 **245**（台账 #1–#245，本轮 **+3**：#243 Pengfei Liu 中文〔prompt 综述 `2107.13586`，B 轨 #576，一作〕· #244 Amanpreet Singh 英文〔TextVQA `1904.08920`，B 轨 #577，一作〕· #245 Yifan Li 中文〔POPE `2305.10355`，B 轨 #578，一作〕；今日 **8/12**）· 实质回信 **9 封 / 8 位作者**（≈3.93% 送达口径；IMAP 只读核 INBOX **83**，`SINCE 03-Dec-2026` = **3** 全为退信 ⇒ **0 新实质回信、+3 新退信**〔#229 IIIT 证书过期 / #240 Cohere 账号停用 / #243 CMU 地址失效〕；退信 **16**；累计 实质9+自动1+退信16+无应答32+未到期187=245 ✔）· 本轮新增 3 人（Pengfei Liu / Amanpreet Singh / Yifan Li）
 > **当前计数（2026-12-02 18:4x · r324）**：作者 **532** 人（编号最大 **532**）· X 已核验 **202**（本轮 **+1**：`@jw2yang4ai` 由 Jianwei Yang 本人主页 <https://jwyang.github.io/> `200` 外链 `twitter.com/jw2yang4ai` + 代理抓 `x.com/jw2yang4ai` `200`，`og:title`=`Jianwei Yang (@jw2yang4ai) / X`、bio 含 `SEEM, SoM, DeepStack … Magma` ⇒ 双源；Hung Le / Ziyang Luo 未找到可信本人 X，不猜）· 已发信 **237**（台账 #1–#237，本窗 **+0**：今日 **12/12** 已达硬上限 ⇒ 只备 1 份草稿 `drafts/2306.08568.md`（Ziyang Luo，中文），不下发）· 实质回信 **9 封 / 8 位作者**（≈3.80%；IMAP 只读再核 INBOX **81**，较 r323 的 80 **+1** = `Mail Delivery Subsystem` DSN〔#237 `harrisonlee@google.com` Address not found，2026-12-02 00:57 PST〕；无新实质回信；退信 **12→13**；送达 9/224 ≈4.02%；累计 实质9+自动1+退信13+无应答32+未到期182=237 ✔）· 本轮新增 3 人（Hung Le / Jianwei Yang / Ziyang Luo）
@@ -7614,3 +7615,42 @@
 | X 账号 | **未找到可信 X**（未定位强绑定账号 ⇒ 不猜） |
 | 状态 | **已发信**（#247，中文正文 213 字，`SENT OK 2026-12-03 09:03:55`；待回信。共同通讯 Jie Tang 已发 #134/#188，守「同作者 ≤1」只发 Ming Ding） |
 | 备注 | 语言=**中文**。CogVLM（冻结 LM + visual expert 深度融合）对 **vision**（视觉-语言融合深度）/ **harness**（跨模态+纯文本双指标）/ **designflow**（读图保真）相关。 |
+
+### 548. Danqi Chen
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Danqi Chen 陈丹琦（`语言=中文(判据=拼音姓名可还原中文名「陈丹琦」+华裔族属；X bio 明列清华 Tsinghua 出身；机构 Princeton)`） |
+| 机构 | **Princeton University**（CS 副教授，Princeton NLP / PLI；论文时） |
+| 代表论文 | QuRating: Selecting High-Quality Data for Training Language Models（arXiv `2402.09739`，B 轨 **#582**，**末位/通讯**，ICML 2024；共 4 位） |
+| 邮箱 | **A 级** `danqic@cs.princeton.edu`（本人主页 <https://www.cs.princeton.edu/~danqic/> `HTTP 200` / 4,734 B 明文；2026-12-03 复核） |
+| 主页 | <https://www.cs.princeton.edu/~danqic/>（`200` / 4,734 B；`og:description`=`Associate Professor of Computer Science at Princeton University. Natural language processing and large language models.`） |
+| X 账号 | **`@danqi_chen`**（双源：本人主页外链 `twitter.com/danqi_chen` + 代理抓 `x.com/danqi_chen` `200`，`og:title`=`Danqi Chen (@danqi_chen) on X`、bio=`Associate professor @princetonPLI @PrincetonCS … Previously … @Tsinghua_Uni`） |
+| 状态 | **已发信**（#248，中文正文，`SENT OK` 见台账；待回信） |
+| 备注 | 语言=**中文**。QuRating（LLM 成对质量判断 + 四维评分 + 质量×多样性采样）对 **data**（语料筛选 / 课程）/ **pretrain**（同预算数据配方）直接相关。 |
+
+### 549. Fangyu Liu 刘方宇
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Fangyu Liu 刘方宇（`语言=中文(判据=本人主页标题「fangyu liu 刘方宇」明文中文名 + 华裔族属)`） |
+| 机构 | **Meta TBD Lab**（X bio 自述现职；论文时 **Google DeepMind** + University of Cambridge PhD） |
+| 代表论文 | MatCha: Enhancing Visual Language Pretraining with Math Reasoning and Chart Derendering（arXiv `2212.09662`，B 轨 **#583**，**一作**，ACL 2023；共 9 位） |
+| 邮箱 | **B 级** `fl399@cam.ac.uk`（arXiv `2212.09662` PDF 首页明文 `For questions paper please contact fl399@cam.ac.uk`；⚠️ 2023 年 Cambridge 地址，本人现转 Meta，**现行邮箱未公开** ⇒ 本窗不发信） |
+| 主页 | <https://fangyuliu.me/>（`HTTP 200` / 2,413 B；`<title>`=`fangyu liu 刘方宇`；`about.html` `200` 自述 `staff research scientist at Google DeepMind … Gemini pretraining`，现 X bio 已转 Meta） |
+| X 账号 | **`@hardy_qr`**（双源：本人主页外链 `twitter.com/hardy_qr` + 代理抓 `x.com/hardy_qr` `200`，`og:title`=`Fangyu Liu (@hardy_qr) on X`、bio=`@meta tbd lab. prev @googledeepmind gemini pretrain. From 成都`） |
+| 状态 | **仅建档**（无现行 A/B 级邮箱，守「发得对 > 发得多」；不猜地址） |
+| 备注 | 语言=**中文**。MatCha（图表反渲染 + 数值推理预训练）对 **vision**（波形/图表读图）/ **designflow**（出题须看图）相关。 |
+
+### 550. Jing Yu Koh
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jing Yu Koh（`语言=中文(判据=姓氏族属 Koh=许〔闽南/新加坡华人〕；X bio 标 🇸🇬 新加坡；机构 CMU)`） |
+| 机构 | **Carnegie Mellon University**（LTI ML PhD candidate；论文时） |
+| 代表论文 | VisualWebArena: Evaluating Multimodal Agents on Realistic Visual Web Tasks（arXiv `2401.13649`，B 轨 **#584**，**一作**，ACL 2024；共 10 位） |
+| 邮箱 | **A 级** `jingyuk@cs.cmu.edu`（本人主页 <https://jykoh.com/> `HTTP 200` / 10,612 B 明文；PDF 首页 `{jingyuk,rsalakhu,dfried}@cs.cmu.edu` 一致；2026-12-03 复核） |
+| 主页 | <https://jykoh.com/>（`200` / 10,612 B；`<title>`=`Jing Yu Koh`） |
+| X 账号 | **`@kohjingyu`**（双源：本人主页外链 `x.com/kohjingyu` + 代理抓 `x.com/kohjingyu` `200`，`og:title`=`Jing Yu Koh 🦘NeurIPS'26 (@kohjingyu) on X`、bio=`ML PhD candidate @CarnegieMellon … 🇸🇬`） |
+| 状态 | **已发信**（#249，中文正文，`SENT OK` 见台账；待回信） |
+| 备注 | 语言=**中文**（判据=姓氏族属 + 新加坡华人；🚫 未因 CMU / 英文论文 / gmail 域判英文，沿用 2026-11-14 用户令）。VisualWebArena（910 视觉接地任务 + 执行式判分 + 25.2% 带图）对 **harness**（多模态终态判分）/ **vision**（视觉接地）/ **designflow**（视觉必需性）相关。 |
