@@ -699,7 +699,7 @@
 1793020930731_tqcuj					parked		2026-11-05 16:23	peek275 unfit (Q&A/continuation/analysis/skill-loading/agent-scaffold/debug)
 1793602194596_xu6g0					parked		2026-11-05 16:23	peek275 unfit (Q&A/continuation/analysis/skill-loading/agent-scaffold/debug)
 1793524556149_f86ll					parked		2026-11-05 16:23	peek275 unfit (Q&A/continuation/analysis/skill-loading/agent-scaffold/debug)
-1793179628980_6gjer					parked		2026-11-05 16:23	peek275 unfit (Q&A/continuation/analysis/skill-loading/agent-scaffold/debug)
+1793179628980_6gjer					case	EDA-Eval-DesignFlow-NetlistDriverTraceProduce-001	2026-12-03 11:32	r2062 shipped: NetlistDriverTraceProduce-001 (schematic_netlist/netlist_trace). Pure-stdlib netlist_driver_trace.py <netlist.v> <cell_ports.json> <target> -> JSON driver fan-in tree. A=fnNcsPcsAdj cone (5 gates/depth4/no cycle), hidden B=R_RowDrvAdj_B (6 gates/depth5/cycle=[netR3]/backref={netR5}/decoy Idec-netR7). 14 assertions, independent line-based oracle, 3 negatives (empty_shell/hardcode_a/partial_parser) all FAIL. run_one SKIP_RUN=1 gold PASS. test_sha256=2b7394d9.
 1793169999292_cjd00					parked		2026-11-05 16:23	peek275 unfit (Q&A/continuation/analysis/skill-loading/agent-scaffold/debug)
 1793168336382_q9snf					parked		2026-11-05 16:23	peek275 unfit (Q&A/continuation/analysis/skill-loading/agent-scaffold/debug)
 1793080793153_16izn					parked		2026-11-05 16:23	peek275 unfit (Q&A/continuation/analysis/skill-loading/agent-scaffold/debug)
