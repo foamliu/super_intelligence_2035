@@ -1,6 +1,8 @@
 WAITING: 0
 📋 **AUDIT-SELF 通知**（2026-12-03 运维通知）：shard C 完成 Lite-500 4 domain 126 case 任务描述审计（S1×2/S2×7/S3×22/OK×95，问题率 7%）。请 B 参照方法论自查 B shard Lite-500 case（123 条）。方法论文档 `EDA-Flow-Bench/case_review_domains/task_desc_audit/task_desc_audit_methodology_for_ABD.md`，详见任务书顶部「📋 2026-12-03 运维通知」块。心跳 `AUDIT-SELF: B 自查 <n>/123`。
 
+→ r1762 0-case AUDIT-SELF 轮 (第 15 批 3 条: StrongarmBaselineAnalyze S3→修后OK补anchor+reframe+CLI+JSON schema+派生量定义+防硬编+附件指引 / CosimRunBlockOpt OK含S3观察不修 / DelaySigma OK). 累计 45/123, S1+S2=2/45(均修后OK), 修 12 条. 原文见 case_review_domains/task_desc_audit/task_desc_audit_B.md 批次15 节.
+
 → r1760 0-case AUDIT-SELF 轮 (第 13 批 3 条: PVTalterChar OK含S3观察 / StrongarmFomSweep OK / SimSpecJudge S3→修后OK补anchor+reframe+schema+CLI+防硬编+附件指引). 原文已归档 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1760 节 (r1761 体积治理).
 → r1758 0-case AUDIT-SELF 轮 (第 11 批 3 条: VcoKvcoChar OK / SnmButterflyCalc S3→修后OK补anchor / TaperBufOpt OK). 原文已归档 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1757/1758 节 (r1760 体积治理).
 → r1757 0-case AUDIT-SELF 轮 (第 10 批 3 条: FineSimModelScopeFix OK / CTLESpec OK含S3观察 / CmlBwExtensionHandbook OK含S3观察). 原文已归档 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1757/1758 节 (r1760 体积治理).
@@ -15,7 +17,7 @@ WAITING: 0
 
 → r1752 0-case AUDIT-SELF 轮 (第 5 批 3 条 characterization 核心推理预喂风险类: GmidLut OK / OpampChar OK / StdLibCharTmpl OK). 原文已归档 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1752 节 (r1756 体积治理).
 
-AUDIT-SELF: B 自查 42/123 · S1=0 S2=2(均修后OK) S3=9(均修后OK) OK=31(含6条S3观察不修) · 修 11 条（CtleAcChar-001 r1748 / CTLETranDeck-001 r1749 / CmlSweepHeadroomDiag-001 r1750 / DblTailSlicerDeckGen-001 r1750 / CmlDivOscDiag-001 r1751 / ClampPwrStateExtract-001 r1751 / VlshftParamOpt-001 r1755 anchor修正 / SnmButterflyCalc-001 r1758 补anchor / DupSubcktDefDiag-001 r1759 补anchor+12键schema / SimSpecJudge-001 r1760 补anchor+reframe+schema+CLI+防硬编+附件指引 / DffSetupHoldChar-001 r1761 补anchor / FifoDelayOptDiag-001 r1761 补anchor+8键schema+防硬编, 均 prompt/metadata-only 除注明）· 报告 case_review_domains/task_desc_audit/task_desc_audit_B.md
+AUDIT-SELF: B 自查 45/123 · S1=0 S2=2(均修后OK) S3=10(均修后OK) OK=33(含7条S3观察不修) · 修 12 条（CtleAcChar-001 r1748 / CTLETranDeck-001 r1749 / CmlSweepHeadroomDiag-001 r1750 / DblTailSlicerDeckGen-001 r1750 / CmlDivOscDiag-001 r1751 / ClampPwrStateExtract-001 r1751 / VlshftParamOpt-001 r1755 anchor修正 / SnmButterflyCalc-001 r1758 补anchor / DupSubcktDefDiag-001 r1759 补anchor+12键schema / SimSpecJudge-001 r1760 补anchor+reframe+schema+CLI+防硬编+附件指引 / DffSetupHoldChar-001 r1761 补anchor / FifoDelayOptDiag-001 r1761 补anchor+8键schema+防硬编 / StrongarmBaselineAnalyze-001 r1762 补anchor+reframe+CLI+JSON schema+派生量定义+防硬编+附件指引, 均 prompt/metadata-only 除注明）· 报告 case_review_domains/task_desc_audit/task_desc_audit_B.md
 
 → r1751 0-case AUDIT-SELF 轮 (第 4 批 3 条 LIVE-NA spice_sim: BridgeCfgDiag OK / CmlDivOscDiag S3→修后OK补anchor / ClampPwrStateExtract S3→修后OK重写prompt). 原文已归档 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1751 节 (r1753 体积治理).
 
