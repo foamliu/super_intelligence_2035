@@ -52,6 +52,8 @@ WAITING: 1
 
 ---
 
+> 📦 #4045（2026-12-03 13:16, read-only monitoring S2 restart#4 healthy iter 404390 step avg10 8.20s loss 1.457 0NaN/0skip + data AT throttle RESOLVED · MEMORY 27.9KB）→ daily-memories/2026-12-03.md
+
 > 📦 #4044（2026-12-03 13:10, read-only monitoring S2 restart#4 healthy iter 404340 step avg10 8.17s loss 1.458 0NaN/0skip + data AT throttle RESOLVED · MEMORY 27.7KB）→ daily-memories/2026-12-03.md
 
 > 📦 #4043（2026-12-03 13:00, read-only monitoring S2 restart#4 healthy iter ~404270 step avg10 8.18s 0NaN/0skip + data AT throttle RESOLVED · MEMORY 27.3KB）→ daily-memories/2026-12-03.md
@@ -281,4 +283,5 @@ WAITING: 1
   - L4：**已移交 post-train（2026-11-12 用户令）**。不再做 L4 资源调查/SSH。post-train 隧道已 4 次复验 OK。
 - **建议（🚫 不自行改生产配置）**：
   1. **短期(当前~350k,50%)**：维持现状继续监控。每 20k ckpt 跑 L1+L2(HF)，观察 MMLU 是否从 25% 起步上升、生成能力是否随训练改善。
-  2. **评测改进**：L2 已切换到 HF transformers（五重验证完成）。L3 需 GPU 窗口(vLLM)或等 SSH .17 恢复。L4 已移交 post-train（不再 p
+  2. **评测改进**：L2 已切换到 HF transformers（五重验证完成）。L3 需 GPU 窗口(vLLM)或等 SSH .17 恢复。L4 已移交 post-train（不再 pretrain 负责）。
+ 
