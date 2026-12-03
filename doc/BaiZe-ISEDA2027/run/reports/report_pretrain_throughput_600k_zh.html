@@ -649,5 +649,82 @@ GPU 利用率：90–100%（8 卡全满载）<br>
 <p><b>达标路径</b>：① 路径 A（零代码·~3h）P1+P2+P3 → <b>535k~558k 未达标</b>；② 路径 B（需代码·~6h）P1+P2+P3+P4(mixed-fp8) → <b>564k~610k 乐观达标 ✓</b>；③ 路径 C（全叠加）→ <b>571k~638k 达标 ✓</b>。<b>Mixed FP8 (P4) 是达标关键</b>——需 TE v2.16 + ~50-100 行 recipe.py 修改。建议下轮停训做 P1+P2 基线 A/B（零代码、≤1h），同时准备 P3+P4。</p>
 <p><b>训练状态</b>：健康运行中（iter ~406500/700000, step~7.96s, loss~1.96, 0NaN/0skip, torch 2.9+TE 2.15）。ckpt iter_0406000 已落盘。WAITING=0。</p>
 </div>
+
+<h2>§12 第十二轮（2026-12-04 05:00 · NCCL 调优新候选 + CPU 争抢定量 + 功耗墙深度分析 + TE v2.16 官方最终核验）</h2>
+
+<h3>12.1 🔴 新发现：NCCL 环境变量调优（零代码改动）</h3>
+<div class="callout callout-info">
+<p><b>来源</b>：NCCL 官方文档 + tsight.io NCCL_BUFFSIZE 调优（2026-04-19）+ bbccb.com NCCL 调优。当前 <code>NCCL_ENV</code> 未设以下三变量：</p>
+<table>
+<tr><th>变量</th><th>当前</th><th>建议</th><th>依据</th><th>Δstep</th><th>风险</th></tr>
+<tr><td><code>NCCL_BUFFSIZE</code></td><td>默认 4MB</td><td>32MB</td><td>H100 NVSwitch 下 &lt;16MB 启动开销成瓶颈；2.2B 梯度 ~8.8GB，4MB 需 ~2200 次</td><td>−10~−50ms</td><td>极低</td></tr>
+<tr><td><code>NCCL_ALGO</code></td><td>auto(Ring)</td><td>Tree</td><td>8 卡 NVSwitch 全互联下 Tree AllReduce 有时优于 Ring</td><td>−5~−30ms</td><td>低</td></tr>
+<tr><td><code>NCCL_NET_GDR_LEVEL</code></td><td>未设</td><td>2</td><td>跨节点(.29↔.12) GPU Direct RDMA 绕过主机内存</td><td>−20~−100ms</td><td>低</td></tr>
+</table>
+<p><b>零代码、零编译</b>，直接加 <code>NCCL_ENV</code> 即可，成本最低的 A/B 候选。</p>
+</div>
+
+<h3>12.2 🔴 CPU 争抢定量（harness SWE-bench）</h3>
+<div class="callout callout-critical">
+<p><b>实测 04:52</b>：.29 <code>loadavg=24.64</code>，harness SWE-bench 正在 .29 运行（<code>run_single.py</code> + <code>bun</code>），与训练 DataLoader 争 CPU。</p>
+<table>
+<tr><th>指标</th><th>无 harness（基线）</th><th>当前（harness 中）</th><th>差异</th></tr>
+<tr><td>step avg</td><td class="metric">7.73s</td><td class="metric">7.97s</td><td><span class="tag tag-med">+3.1%</span></td></tr>
+<tr><td>tok/s</td><td class="metric">543k</td><td class="metric">526k</td><td>−17k</td></tr>
+<tr><td>loadavg</td><td>~12-15</td><td>24.64</td><td>+10</td></tr>
+</table>
+<p><b>结论</b>：harness 导致 ~3% 退化（+0.24s/step）。<b>A/B 须在无 harness 干扰时进行</b>。</p>
+</div>
+
+<h3>12.3 TE v2.16 官方核验（docs.nvidia.com）</h3>
+<div class="callout callout-ok">
+<p><b>来源</b>：<span class="tag tag-verified">docs.nvidia.com/.../release-2.16/release-notes</span> · GitHub v2.16 发布 <b>2026-06-09</b></p>
+<table>
+<tr><th>PR</th><th>内容</th><th>对我们影响</th></tr>
+<tr><td>#2620</td><td><b>role-based custom quantization</b>：recipes target 特定 module</td><td><b>混合 FP8</b>→追回 ~400-630ms</td></tr>
+<tr><td>#2056</td><td>Improved reduce-scatter GEMMs</td><td>dist optim 梯度同步加速</td></tr>
+<tr><td>#2959</td><td><b>BREAKING</b>：旧 FP8 delayed-scaling fused attn 移除→cuDNN-backed</td><td>FP8_DPA 在 v2.16 走 cuDNN</td></tr>
+<tr><td>#2971</td><td>FP8 block scaling on Hopper（grouped GEMM）</td><td>仅 MoE，dense 2B 有限</td></tr>
+</table>
+<p><b>#2620 Mixed FP8 是达标 600k 的关键技术依赖</b>。</p>
+</div>
+
+<h3>12.4 功耗墙深度分析（blockwise 代价主因）</h3>
+<div class="callout callout-warn">
+<p><b>实测 04:52</b>：8 卡 SM 均值 <b>1770 MHz</b>（89.4% of 1980 max），功耗均值 <b>693W</b>（limit 700W）。</p>
+<p><b>关键洞察</b>：blockwise FP8 的 128×128 per-block scaling 比 tensorwise 消耗更多寄存器→功耗更高→触发 700W 墙→SM 降频 10.6%。<b>功耗墙占 blockwise 代价的 ~60-70%</b>，kernel 效率差异是次因。</p>
+<p><b>Mixed FP8 (#2620)</b> 减少 blockwise GEMM 数量→降功耗→SM 回升→正反馈。即使 kernel 本身无改进，仅功耗墙放松即可追回大部分 gap。</p>
+</div>
+
+<h3>12.5 更新候选总表（12 项 · 17 官方来源）</h3>
+<table>
+<tr><th>#</th><th>组</th><th>候选</th><th>来源</th><th>Δstep</th><th>成本</th></tr>
+<tr><td>1</td><td>B</td><td>TE v2.16 #2620 Mixed FP8</td><td><span class="tag tag-verified">docs.nvidia.com</span></td><td>−400~−630ms</td><td>编译+代码</td></tr>
+<tr><td>2</td><td>D</td><td>NCCL_BUFFSIZE=32MB</td><td><span class="tag tag-verified">tsight.io</span></td><td>−10~−50ms</td><td>5min env</td></tr>
+<tr><td>3</td><td>D</td><td>NCCL_NET_GDR_LEVEL=2</td><td><span class="tag tag-verified">bbccb.com</span></td><td>−20~−100ms</td><td>5min env</td></tr>
+<tr><td>4</td><td>D</td><td>NCCL_ALGO=Tree</td><td>CSDN（二手）</td><td>−5~−30ms</td><td>5min env</td></tr>
+<tr><td>5</td><td>C</td><td>BAIZE_BIAS_ACT=1</td><td>Megatron Report 21</td><td>−30~−100ms</td><td>25min×2</td></tr>
+<tr><td>6</td><td>B</td><td>BAIZE_FP8_DPA=1</td><td>MCore 文档</td><td>−50~−200ms</td><td>25min×2</td></tr>
+<tr><td>7</td><td>A</td><td>TE v2.16 #2056 reduce-scatter</td><td><span class="tag tag-verified">docs.nvidia.com</span></td><td>−20~−80ms</td><td>随 v2.16</td></tr>
+<tr><td>8</td><td>A</td><td>TE v2.15→v2.16 升级</td><td><span class="tag tag-verified">GitHub v2.16</span></td><td>−50~−150ms</td><td>编译 30min×2</td></tr>
+<tr><td>9</td><td>C</td><td>MCore CUDA Graph (Mamba)</td><td>MCore v0.12 changelog</td><td>−30~−200ms</td><td>核验+25min</td></tr>
+<tr><td>10</td><td>D</td><td>NCCL 2.28 CE AllGather</td><td><span class="tag tag-verified">developer.nvidia.com</span></td><td>−30~−100ms</td><td>需安装</td></tr>
+<tr><td>11</td><td>F</td><td>功耗墙缓解(via Mixed FP8)</td><td>本轮分析</td><td>间接+50~200ms</td><td>随 #2620</td></tr>
+<tr><td>12</td><td>E</td><td>DataLoader 假数据测下限</td><td>SPEC §2-E</td><td>诊断用</td><td>25min</td></tr>
+</table>
+
+<h3>12.6 下轮 A/B 计划</h3>
+<div class="callout callout-info">
+<ol>
+<li>确认 harness 可否暂停（否则记 <code>⚠️ harness 争抢 3%</code> 后做相对 A/B）</li>
+<li>停训→备份→Arm-0 基线重测（≥50 步 avg50）</li>
+<li>Arm-1: <code>NCCL_BUFFSIZE=33554432 NCCL_NET_GDR_LEVEL=2</code>（零代码，5min）</li>
+<li>Arm-2: <code>BAIZE_BIAS_ACT=1</code>（叠加最优）</li>
+<li>Arm-3: <code>BAIZE_FP8_DPA=1</code>（叠加）</li>
+<li>若叠加仍 ≥7.0s→准备 TE v2.16 编译 + Mixed FP8 代码（P4 路径）</li>
+<li>恢复 production + 验收五件</li>
+</ol>
+<p><b>训练状态</b>：iter ~406770/700000 · step~7.97s(526k) · loss~1.94 · 0NaN/0skip · SM 1665-1875 MHz(89.4%) · 功耗 685-701W/700W · loadavg=24.64（harness 争抢） · torch 2.9.0+cu128 · TE 2.15.0 · MCore 0.16.1 · CUDA 12.9 · ckpt iter_0406000 已落盘 · WAITING=0</p>
+</div>
 </body>
 </html>
