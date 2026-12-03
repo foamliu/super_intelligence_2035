@@ -43,62 +43,41 @@ WAITING: 0
 >
 > **pretrain 职责**：只读监控 bf16 训练健康，不碰 CUDA/TE/训练配置。
 
-## 进度快照（#4057 · 2026-12-03 15:48）
+## 进度快照（#4058 · 2026-12-03 16:20）
 
-### 🔴 TE build FAILED x3 on NFS "Stale file handle" — must build on LOCAL DISK next round
+### 🟡 CUDA 12.9 installed by operator · TE local-disk build in progress · torch being reinstalled
 
-**根因定案**：NFS build directory (`/nas_train/.../TransformerEngine/build/cmake/`) 不可靠——3 次构建全部因 "Stale file handle" 失败：
-- rebuild#1 (#4055): [64/71] stale handle writing build log
-- rebuild#2 (#4056): all 70 .o compiled but process died silently (likely NFS during link)
-- rebuild#3 (#4057): [60/71] 3 files FAILED (`rmsnorm_bwd_semi`, `ln_bwd_semi`, `rmsnorm_fwd`) all "Stale file handle" creating .o
+**本轮进展**：
+1. ✅ **CUDA 12.9 已安装**：`/usr/local/cuda` → `cuda-12.9`（operator 执行，MEMORY L33-44 令）
+2. ✅ **TE 本地盘构建已启动**：`pip install -e .` with `NVTE_FRAMEWORK=pytorch` + `NVTE_CMAKE_BUILD_DIR=/tmp/te_build`（避免 NFS stale handle）
+   - C++ core: 69/70 .o files compiled with CUDA 12.9 nvcc（通过 pip install -e . 的 CMake 构建阶段）
+   - pip 进程被 tool timeout 杀死，但 nvcc 子进程存活（orphaned ppid=1）
+   - 手动启动 `ninja libtransformer_engine.so`（setsid PID 1374013，日志 `/tmp/te_ninja_link.log`）
+   - ninja 正在重新编译 [2/61]（依赖被重置，但很多 .o 已存在会跳过）
+3. ⚠️ **torch 被卸载**：operator 运行 `pip install torch==2.8.0` 从 Aliyun PyPI 镜像下载
+   - **隐患**：PyPI 的 `torch-2.8.0` 是 **CPU-only** 版本（无 +cu128 后缀），不适合 GPU 训练
+   - 之前 conda env 里的 `torch 2.8.0+cu128` 已被卸载，当前 `import torch` → ModuleNotFoundError
+   - operator 的 wget 仍在下载（PID 1168729, etimes~120s）
 
-**本轮（#4057）**：
-1. ✅ Diagnosed rebuild#2: all .o files compiled (650MB) but linking never ran — process died silently
-2. ✅ Confirmed FP8 config correct: `PRECISION=bf16_mixed` + `FP8_RECIPE=blockwise` (commit `50603654c2`). S2 blend active (`blend_s2_preblend.tsv`).
-3. ✅ Confirmed TE not pip-installed. Needs `pip install -e .` after C++ .so built.
-4. ✅ Started ninja rebuild#3 (PID 2811747, `/tmp/te_ninja_link.log`) — recompiled all 71 targets (fast, .ninja_deps was cleaned)
-5. ❌ rebuild#3 FAILED at [65/71]: 3 files "Stale file handle" (NFS write instability). Killed ninja.
-
-**ckpt**：last=404000（安全, verified exists）。
+**ckpt**：last=404000（安全, verified exists at `/nas_train/app.e0031982/code/BaiZe-ISEDA2027/nemo_experiments/baize2b/checkpoints/iter_0404000`）。
 **GPU**：.29 8/8 0% 0MiB（训练停止）。
 **autoqueue**：idle（训练停止）。
+**FP8 config**：`PRECISION=bf16_mixed` + `FP8_RECIPE=blockwise`（commit `50603654c2`），S2 blend active。
 
-**下一步（下轮）— LOCAL DISK BUILD（避免 NFS）**：
-```bash
-# 1. 创建本地 build 目录（source 留 NFS 只读，output 走本地盘）
-mkdir -p /tmp/te_build && cd /tmp/te_build
+**下一步（下轮）**：
+1. 检查 ninja 构建是否完成（`tail /tmp/te_ninja_link.log`，`ls /tmp/te_build/libtransformer_engine.so`）
+2. 检查 torch 是否安装完成（`python -c "import torch; print(torch.__version__)"`）
+3. ⚠️ 如果 operator 装了 CPU-only torch，需在 MEMORY 记一行警示，等待 operator 修正
+4. 如果 TE .so 已构建 + torch 可用 → `pip install -e .` 完成 PyTorch binding → 验证 `is_fp8_block_scaling_available()` → 启动训练
+5. 如果任一未就绪 → 继续只读监控，WAITING=0
 
-# 2. CMake configure（source=NFS read-only, build=/tmp local）
-cmake /nas_train/app.e0031982/code/TransformerEngine \
-  -DCMAKE_BUILD_TYPE=Release \
-  -DNVTE_ENABLE_NVSHMEM=OFF -DNVTE_UB_WITH_MPI=OFF \
-  -DNVTE_WITH_CUBLASMP=OFF -DNVTE_BUILD_ACTIVATION_WITH_FAST_MATH=OFF \
-  -DCMAKE_INSTALL_PREFIX=/nas_train/app.e0031982/code/TransformerEngine \
-  -GNinja
-
-# 3. Build C++ core on local disk (no NFS writes = no stale handle)
-ninja transformer_engine
-
-# 4. Copy .so to NFS location (single file copy, not many small writes)
-cp /tmp/te_build/libtransformer_engine.so /nas_train/app.e0031982/code/TransformerEngine/build/cmake/
-
-# 5. pip install -e . for PyTorch binding (may also need local build dir)
-cd /nas_train/app.e0031982/code/TransformerEngine && \
-  /nas_train/app.e0031982/miniforge3/envs/py310/bin/pip install -e . 2>&1 | tee /tmp/te_pip_install.log
-
-# 6. Verify
-/nas_train/app.e0031982/miniforge3/envs/py310/bin/python -c "
-from transformer_engine.common.recipe import is_fp8_block_scaling_available
-print('blockwise FP8 available:', is_fp8_block_scaling_available())
-"
-
-# 7. Start training from 404k ckpt
-bash /nas_train/app.e0031982/code/super_intelligence_2035/code/baize-llm/scripts/train.sh s1
-
-# 8. Monitor first 100 steps: loss/grad-norm/NaN/skip/step-time (step ≤7.4s gate)
-```
+**关键进程**：
+- ninja: `setsid bash -c '... ninja -j8 libtransformer_engine.so'` PID 1374005/1374013
+- operator torch download: wget PID 1168729 (from PID 3430426 interactive bash)
 
 ---
+
+> 📦 #4057（2026-12-03 15:48, TE rebuild#3 NFS stale handle FAILED [65/71] + local disk build planned + WAITING=0）→ daily-memories/2026-12-03.md
 
 > 📦 #4055（2026-12-03 15:08, FP8 blockwise config ready + TE rebuild#1 started [45/71] + training DOWN + WAITING=0）→ daily-memories/2026-12-03.md
 
