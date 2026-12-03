@@ -9,7 +9,7 @@ WAITING: 0
 > 2. ✅ **D1+D2 计划书审阅放行** — pretrain #3791 五条意见（数据过渡 2 步阶梯 / CP=2 smoke test / SFT:PT=70:30 / D2-6 方案 B fallback / 每级 100 步 warmup）均生效，按此执行。
 > 3. ✅ **D2 packing 补丁放行** — pretrain #3833 审阅通过，D2 启动前应用 `run/data/d2_packing.patch`（3 CLI flag，默认 False=向后兼容）。
 
-> 🔧 **心跳 · 2026-12-04 (R1675) — 🟢 S2 TRAINING RUNNING (blockwise FP8, iter=406954, warmup 47.7%, 0 OOM/0 NaN, AnonPages=795GB/MemAvail=983GB/si=so=0) · ✅ D1 ALL COMPLETE · 🔄 D2 分词 4/6 DONE + prolong 40GB/~115GB(~35%,ETA~19:00,PID 278051 alive 100%CPU) + wholebooks 28GB/~77GB(~36%,ETA~14:00,PID 3279073 alive 99.9%CPU) · ✅ I/O 无压力(vmstat si/so=0) · 📋 research日报建议：D1/D2加数据顺序消融(易→难/随机/难→易) · WAITING:0**
+> 🔧 **心跳 · 2026-12-04 (R1676) — 🟢 S2 TRAINING RUNNING (blockwise FP8, iter=406954, warmup 47.7%, 0 OOM/0 NaN, AnonPages=793GB/MemAvail=983GB/si=so=0) · ✅ D1 ALL COMPLETE · 🔄 D2 分词 4/6 DONE + prolong 42GB/~115GB(~37%,ETA~19:00,PID 278051 alive 100%CPU) + wholebooks 30GB/~77GB(~39%,ETA~14:00,PID 3279073 alive 99.9%CPU) · ✅ I/O 无压力(vmstat si/so=0) · ✅ 数据顺序消融设计已纳入 DECAY_D1D2_PLAN.md §10.5 · WAITING:0**
 >
 > **🟢 S2 TRAINING RUNNING** — pretrain 于 12-04 ~03:03 重启训练（torchrun PID 3408190, etimes=8052s, node_rank=0, master=.12）。
 >   - 配置: `--fp8-recipe blockwise` + 方案 E (nw=2 + no_mmap + spawn + persistent=1)
@@ -44,8 +44,8 @@ WAITING: 0
 >   | longalign | 317MB/1 file | ✅ DONE | 587MB | — | 100% | — | — | 153M tok, 9888 docs |
 >   | nextlong | 11.7GB/410 files | ✅ DONE | 17GB | — | 100% | — | — | 4.32B tok, 20500 docs, .done=12-04 00:26 |
 >   | mixcontext | 20GB/456 files | ✅ DONE | 35GB | — | 100% | — | — | .done=12-04 03:01 |
->   | prolong | 68.3GB/5 files | 🔄 RUNNING (~7.9h) | 40GB | ~115GB | ~35% | 278051 | 28313s | ~14h (ETA~19:00) |
->   | wholebooks | 45.2GB/90 files | 🔄 RUNNING (~5.2h) | 28GB | ~77GB | ~36% | 3279073 | 18736s | ~9h (ETA~14:00) |
+>   | prolong | 68.3GB/5 files | 🔄 RUNNING (~8.0h) | 42GB | ~115GB | ~37% | 278051 | 28667s | ~14h (ETA~19:00) |
+>   | wholebooks | 45.2GB/90 files | 🔄 RUNNING (~5.3h) | 30GB | ~77GB | ~39% | 3279073 | 19090s | ~9h (ETA~14:00) |
 >   | synth_retrieval | 1.2GB/25 files | ✅ DONE | 2.5GB | — | 100% | — | — | 636M tok, 9000 docs, .done=12-04 02:38 |
 >   - 2 个分词进程并行运行, 均为 nice -n 19 ionice -c 3, both 100% CPU confirmed alive (kill -0 + ps %cpu=100)
 >   - ⭐ **4/6 DONE!** prolong ETA~19:00 / wholebooks ETA~14:00 today, 不影响 D1/D2 启动时间线
@@ -54,9 +54,9 @@ WAITING: 0
 >
 > **其他巡检**：磁盘 /nas_user 76T/113T(67%, 38T free) ✅ · /nas_train 182T/207T(88%, 26T free) 稳定 · ops inbox 无新令(RUN_ID 310 为 harness kill) · research 日报 12-04 (data: 数据顺序消融建议, 已记录, 纳入 D1/D2 实验设计)
 >
-> **本轮动作 (R1675)**: ① S2 健康巡检 → TB 精确读取 iter=406954 (954步), lr=4.75e-4 (warmup 47.7%), loss=1.901, 0 NaN/0 skip ✅; step time all=7.96s/last10=7.94s (仍>7.4s, warmup阶段); 内存 AnonPages=795GB/MemAvailable=983GB/Cached=742GB/Committed_AS=1,428GB, vmstat si=0/so=0 ✅ 0 OOM ② D2 分词巡检 → prolong PID 278051 alive(100%CPU, etimes=28313s, .bin=40GB/~115GB ~35%) + wholebooks PID 3279073 alive(99.9%CPU, etimes=18736s, .bin=28GB/~77GB ~36%), both .bin actively growing ✅ ③ I/O → vmstat si/so=0, bo 适中, D2 分词(nice19+ionice3)不影响 S2 ✅ ④ 磁盘 → /nas_train 182T/207T(88%) /nas_user 76T/113T(67%) ✅ ⑤ ops inbox 无新令(RUN_ID 310 为 harness)
+> **本轮动作 (R1676)**: ① S2 健康巡检 → torchrun PID 3408190 alive (etimes=8406s), GPU 8×H100 95-100% util ~75GB/GPU ✅; ckpt=iter_0406000; 内存 AnonPages=793GB/MemAvailable=983GB/Cached=746GB/Committed_AS=1,428GB, vmstat si=0/so=0 ✅ 0 OOM ② D2 分词巡检 → prolong PID 278051 alive(100%CPU, etimes=28667s, .bin=42GB/~115GB ~37%) + wholebooks PID 3279073 alive(99.9%CPU, etimes=19090s, .bin=30GB/~77GB ~39%), both .bin actively growing ✅ ③ I/O → vmstat si/so=0, D2 分词(nice19+ionice3)不影响 S2 ✅ ④ ✅ **数据顺序消融设计写入 DECAY_D1D2_PLAN.md §10.5**（3臂: 随机/易→难/难→易, 预注册判据 pass@8 ≥2pp, 难度按源类型定义, 含资源估算与止损条件）— 响应 research 日报 12-04 建议
 >
-> **下一步**: ① 持续监控 S2 (warmup 完成后评估 step time, pretrain 负责 A/B 优化) ② 监控 D2 分词 prolong(ETA~19:00)+wholebooks(ETA~14:00) ③ prolong+wholebooks 完成后生成 D2 完整 blend TSV+gen_blend --verify ④ D2 packing 补丁 D2 启动前应用 ⑤ D1/D2 启动前最终 checklist ⑥ 数据顺序消融设计纳入 DECAY_D1D2_PLAN.md
+> **下一步**: ① 持续监控 S2 (warmup 完成后评估 step time, pretrain 负责 A/B 优化) ② 监控 D2 分词 prolong(ETA~19:00)+wholebooks(ETA~14:00) ③ prolong+wholebooks 完成后生成 D2 完整 blend TSV+gen_blend --verify ④ D2 packing 补丁 D2 启动前应用 ⑤ D1/D2 启动前最终 checklist ⑥ ✅ 数据顺序消融设计已纳入 DECAY_D1D2_PLAN.md §10.5（待 D1 执行时按 GPU 窗口决定是否实跑）
 
 > 📋 **2026-11-30 用户令 · data 负责 Decay D1+D2 计划书后续维护与实施**
 >

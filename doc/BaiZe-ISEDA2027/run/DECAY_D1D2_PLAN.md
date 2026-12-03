@@ -20,6 +20,7 @@
 8. [D1 后能力对标 MiniCPM5-2B 预估](#8-d1-后能力对标-minicpm5-2b-预估)
 9. [时间线与资源预算](#9-时间线与资源预算)
 10. [风险评估与缓解](#10-风险评估与缓解)
+10.5. [数据顺序消融设计](#105-数据顺序消融设计curriculum-ablation)
 11. [附录](#11-附录)
 
 ---
@@ -582,6 +583,68 @@ BaiZe-2B D1 后的 code/math 与 MiniCPM5-2B **RL 前**水平接近；L1 **持�
 | D1 能力在 D2 中退化 >2pp | 中 | 高 | 增 D1 保留至 30%；降 D2 LR；回退一级 |
 | 数据下载 / 分词被 S2 I/O 拖慢 | 高 | 低 | I/O 低谷期进行；nice/ionice；监控 step time |
 | 13-gram 污染检查拦截过多数据 | 低 | 中 | 按源逐批过闸；被拦数据按文档级跳过 |
+
+---
+
+## 10.5 数据顺序消融设计（curriculum ablation）
+
+> 来源：research 日报 2026-12-04 建议 + GCL 论文（arXiv:2612.04319）。
+> 状态：**设计稿**（D1 启动前定稿，D1 执行时可选跑）。
+
+### 10.5.1 动机
+
+当前配比实验只报**配比**（各源权重），不报**顺序**（同一 blend 内样本的呈现排列）。
+GCL（Generative Curriculum Learning）表明：固定 token 与 FLOPs，仅改变数据顺序即可在 pass@8 上产生 ≥2pp 差异。
+Decay 阶段（D1）是 SFT 混合退火，数据顺序效应最显著（SFT 数据有明确的"难度梯度"），是做消融的最佳窗口。
+
+### 10.5.2 实验设计
+
+| 臂 | 名称 | 数据顺序 | 预期效应 |
+|:--|:--|:--|:--|
+| **Arm-R** | 随机基线 | Megatron 默认 shuffle（seed=1234） | 对照组，与现行 S1/S2 一致 |
+| **Arm-E→H** | 易→难课程 | 前 50% 步用"简单"样本，后 50% 用"困难"样本 | GCL 论文预期 +2–5pp |
+| **Arm-H→E** | 难→易反课程 | 前 50% 步用"困难"样本，后 50% 用"简单"样本 | 预期 −2pp 或无显著差异（反课程通常无效） |
+
+**控制变量**（三臂必须完全一致）：
+- 总 token 数（~200B）
+- 配比（blend_d1_template.tsv，SFT:PT=70:30）
+- LR schedule（WSD exp 1e-3→1e-5）
+- seed=1234（仅 sample 内顺序不同，非重新 shuffle）
+- 硬件（同 GPU 数、同 batch size）
+
+### 10.5.3 难度定义
+
+D1 数据按源类型定义"难度"代理指标：
+
+| 源类型 | 难度代理指标 | 简单 = | 困难 = |
+|:--|:--|:--|:--|
+| Math（NuminaMath / MetaMath / OpenMathInstruct-2） | 解题步数 / 答案长度 | ≤3 步 / ≤50 tok | ≥10 步 / ≥200 tok |
+| Code（Magicoder / CodeContests / OpenCodeReasoning） | 参考解 LOC / 竞赛级别 | ≤20 LOC / Div3 | ≥100 LOC / Div1 |
+| Agentic（AgentInstruct / AgentTrove） | trajectory 步数 / tool 调用次数 | ≤5 步 | ≥20 步 |
+| PT 通用文本 | 文档长度 | ≤2K tok | ≥8K tok |
+
+**实现方式**：pre-blend 阶段对每个源按难度指标排序，生成 `easy_50pct` 和 `hard_50pct` 两个子 shard 集；Arm-E→H 在 blend TSV 中前半段指向 easy 子集、后半段指向 hard 子集。Arm-R 不做拆分（全量 shuffle）。
+
+### 10.5.4 预注册判据
+
+- **主指标**：GSM8K + MATH-500 **pass@8**（8 次采样取最优），Arm-E→H 相对 Arm-R 提升 **≥2pp** 才记为有效。
+- **次指标**：HumanEval pass@1、EDA-Eval pass@1、训练 loss 曲线收敛速度。
+- **报告格式**：mean ± std（≥3 次独立 seed 运行；若 GPU 窗口不足则报单次 + 置信区间说明）。
+- **token 消耗**：三臂均报实际 consumed_train_samples，确保一致。
+
+### 10.5.5 可行性与资源
+
+- **GPU 需求**：3 臂 × 200B token ≈ 3 × 47,700 步 ≈ 3 × ~4 天 = ~12 GPU-天（16 卡 ≈ 0.75 天）。
+- **时间窗口**：D1 主训练结束后、D2 启动前的间隙（若 D1 提前完成）；或 D1 内部拆出 3 个 50B token 子跑。
+- **风险**：①难度排序可能引入分布偏差（easy 子集语言分布偏移）②pre-blend 拆分增加 I/O ③GPU 窗口可能不足。
+- **止损**：若 Arm-E→H 在前 10B token 的 loss 曲线与 Arm-R 无差异（<0.5% loss gap），提前终止该臂。
+
+### 10.5.6 实施条件
+
+- 仅当 D1 主训练按期完成且 GPU 窗口充裕时执行。
+- 若 GPU 窗口紧张，降级为 **2 臂**（Arm-R vs Arm-E→H），跳过 Arm-H→E。
+- 若 D1 数据量不足以支撑 3 × 200B token，缩减为 3 × 50B token 小规模消融。
+- 结果写入本节 + `reports/report_decay_d1d2_plan_zh.html` 更新。
 
 ---
 
