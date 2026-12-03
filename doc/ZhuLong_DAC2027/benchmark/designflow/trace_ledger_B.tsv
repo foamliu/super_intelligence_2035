@@ -2022,3 +2022,4 @@ a36vu					parked		2026-12-03 13:05	r1745: a36vu real session (39msgs) = Aether v
 1796027162453_n7qnx.messages.json	weiyue	hfeg0plg95	109	spice_sim	case	EDA-Eval-DesignFlow-CharMergeAuditProduce-001	2026-12-04 03:03	
 1795411667344_ytugn.messages.json	krisluo	hfeg0plg96	157	spice_sim	case	EDA-Eval-DesignFlow-Mt0DelayParseProduce-001	2026-12-04 07:07	
 1796202015102_sg05m	joeyl	hfeahpc504	151	spice_sim	case	EDA-Eval-DesignFlow-FinesimDvSweepMt0ParseProduce-001	2026-12-04 07:42	
+1796008869929_nyjv2	joeyl	hfeahpc504	280	spice_sim	parked		2026-12-04 07:55	dup of joeyl ulvt_delvto/reduce_vth family (9+ cases incl DelvtoPmosNmosSignPatch-001 covers exact PMOS/NMOS sign task); hfeahpc504 cluster
