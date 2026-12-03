@@ -9,9 +9,9 @@ WAITING: 0
 > 2. ✅ **D1+D2 计划书审阅放行** — pretrain #3791 五条意见（数据过渡 2 步阶梯 / CP=2 smoke test / SFT:PT=70:30 / D2-6 方案 B fallback / 每级 100 步 warmup）均生效，按此执行。
 > 3. ✅ **D2 packing 补丁放行** — pretrain #3833 审阅通过，D2 启动前应用 `run/data/d2_packing.patch`（3 CLI flag，默认 False=向后兼容）。
 
-> 🔧 **心跳 · 2026-12-04 (R1645) — 🔴 S2 STOPPED (pretrain throughput 600k 专项 on .29) · ✅ D1 ALL COMPLETE · 🔄 D2 长文档分词: longalign DONE + nextlong DONE + mixcontext RUNNING(25GB/~68%, 1.68MB/s, ETA~2h) + prolong RUNNING(20GB/~17%, 1.66MB/s, ETA~16.7h) + wholebooks RUNNING(5.9GB/~7%, 1.28MB/s, ETA~16.3h) · ⚠️ 3进程竞争致增长率低 · ✅ D2 合成检索 53/53 .done · WAITING:0**
+> 🔧 **心跳 · 2026-12-04 (R1646) — 🔴 S2 CRASHED during init (~7min after pretrain restart @01:20, blockwise FP8, likely TE ABI mismatch) · ✅ D1 ALL COMPLETE · 🔄 D2 长文档分词: longalign DONE + nextlong DONE + mixcontext RUNNING(25.4GB/~69%, ~1.6MB/s, ETA~2h) + prolong RUNNING(20.2GB/~17%, ~1.6MB/s, ETA~17h) + wholebooks RUNNING(6.7GB/~8%, ~1.5MB/s, ETA~14h) · ✅ D2 合成检索 53/53 .done · WAITING:0**
 >
-> **🔴 S2 TRAINING STOPPED** — .12: 8×GPU 全 0%/4MiB, 无训练进程, AnonPages=51GB Avail=1.81TB SwapFree=6.4GB si/so=0 CPU 92% idle. pretrain 在 .29 活跃 (WAITING:0), 执行 12-03 用户令（throughput 600k 专项：torch 2.9.0+cu128 + NCCL 2.27.5 + TE v2.15 building, blockwise FP8, 用户授权「若需要可以停下训练做吞吐实验」）。data 侧只读监控，不干预训练启停。S2 自 iter_0350000 起累计 71,918 步 0 OOM ✅ (方案 E 验证持续有效)。最新 ckpt=iter_0406000。
+> **🔴 S2 TRAINING CRASHED during initialization** — pretrain 于 ~01:20 重启 S2 (torchrun PID 4168032, node_rank=0 on .12, --fp8-recipe blockwise, from iter_0406000)。初始化阶段 8×GPU 100% util / 1.5GB VRAM 持续 ~5min, 随后进程全部消失, GPU 回归 0%/4MiB, AnonPages 从 55GB 降至 46.6GB。**疑似原因**: TE ABI 不匹配 — wholebooks 分词日志同样报 `ImportError: transformer_engine_torch.cpython-310-x86_64-linux-gnu.so: undefined symbol: _ZNK3c106SymInt6sym_neERKS0_`（torch 2.9.0 vs TE 编译时所用 torch 版本 ABI break）。**这是 pretrain 线问题**, data 侧只读监控, 不干预训练启停。pretrain WAITING:0, loop 将检测到崩溃并处理。S2 自 iter_0350000 起累计 71,918 步 0 OOM ✅ (方案 E 验证持续有效)。最新 ckpt=iter_0406000。
 >
 > **✅ D1 数据准备 — ALL COMPLETE**：
 > - ✅ 8/8 新源分词 + 污染检查 + blend_d1_template.tsv verified (22 sources, 212 shards, SFT:PT=70:30)
@@ -21,24 +21,24 @@ WAITING: 0
 > **🔄 D2 准备进展**：
 > - ✅ D2 packing 补丁就绪 (pretrain #3833 审阅通过)
 > - ✅ D2 合成检索数据: 53/53 parquet .done (5 长度×5 任务=9000 样本, ~1.1B tok)
-> - 🔄 **D2 长文档分词进行中** (nice -n 19 ionice -c 3, 不受训练停止影响)：
+> - 🔄 **D2 长文档分词进行中** (nice -n 19 ionice -c 3, 不受训练崩溃影响)：
 >   | 源 | 输入大小 | 状态 | .bin 当前 | .bin 预估 | ~完成% | PID | 备注 |
 >   |:--|--:|:--|--:|--:|--:|--:|:--|
 >   | longalign | 317MB/1 file | ✅ DONE | 587MB | — | 100% | — | 153M tok, 9888 docs |
 >   | nextlong | 11.7GB/410 files | ✅ DONE | 17GB | — | 100% | — | 4.32B tok, 20500 docs, .done=2026-12-04 00:26 |
->   | mixcontext | 20GB/456 files | 🔄 RUNNING (~4.7h) | 25GB | ~37GB | ~68% | 352743 | .bin 增长 1.68MB/s, ETA~2h |
->   | prolong | 64GB/5 files | 🔄 RUNNING (~3.8h) | 20GB | ~120GB | ~17% | 278051 | .bin 增长 1.66MB/s, ETA~16.7h |
->   | wholebooks | 43GB/90 files | 🔄 RUNNING (~1.1h) | 5.9GB | ~81GB | ~7% | 3279073 | .bin 增长 1.28MB/s, ETA~16.3h |
->   - 3 个分词进程并行运行, 均为 nice -n 19 ionice -c 3, all PIDs alive (confirmed via ps + .bin 5s growth test)
+>   | mixcontext | 20GB/456 files | 🔄 RUNNING (~4.9h) | 25.4GB | ~37GB | ~69% | 352743 | .bin 增长 ~1.6MB/s, ETA~2h |
+>   | prolong | 64GB/5 files | 🔄 RUNNING (~3.9h) | 20.2GB | ~120GB | ~17% | 278051 | .bin 增长 ~1.6MB/s, ETA~17h |
+>   | wholebooks | 43GB/90 files | 🔄 RUNNING (~1.3h) | 6.7GB | ~81GB | ~8% | 3279073 | .bin 增长 ~1.5MB/s, ETA~14h |
+>   - 3 个分词进程并行运行, 均为 nice -n 19 ionice -c 3, all PIDs alive (confirmed via ps + .bin growth test)
 >   - ETA 基于 longalign 实测 parquet→.bin ≈1.88x 比率估算
->   - ⚠️ **3 进程竞争 CPU/NFS I/O**: mixcontext 完成后 prolong/wholebooks 预计加速 (~1.7→~4-6MB/s)
->   - ⚠️ prolong 输入 64GB 预计 .bin~120GB, 是最大耗时项 (~16.7h ETA); wholebooks 43GB 预计~81GB (~16.3h ETA)
+>   - ⚠️ prolong 输入 64GB 预计 .bin~120GB, 是最大耗时项 (~17h ETA); wholebooks 43GB 预计~81GB (~14h ETA)
+>   - ⚠️ wholebooks 日志报 TE ImportError (非致命, preprocess_data.py 不依赖 TE, .bin 仍在增长)
 >
-> **其他巡检**：磁盘 /nas_train 88%(26TB free) /nas_user 67%(38TB free) /nas_env 84%(1.7TB free) ✅ · .12 Anon=51GB Avail=1.81TB SwapFree=6.4GB si/so=0 CPU 92% idle ✅ · 无新 ops 令 (RUN_ID 310 已执行) · research 日报 12-04 data 建议=「数据顺序/课程列为独立变量」属研究级参考, 不阻塞当前 D2 准备
+> **其他巡检**：磁盘 /nas_train 88%(26TB free) /nas_user 67%(38TB free) /nas_env 84%(1.7TB free) ✅ · .12 Anon=46.6GB Avail=1.82TB SwapFree=6.4GB si/so=0 CPU idle ✅ · 无新 ops 令 (RUN_ID 310 已执行, outbox 最新为 11-30) · research 日报 12-04 data 建议属研究级参考, 不阻塞
 >
-> **本轮动作**: ① S2 健康巡检 → **确认训练仍停止** (.12 GPU 8×0%/4MiB, 无训练进程) ✅ ② D2 分词进度检查: mixcontext 25GB/~68% (PID 352743 alive 4.7h/17089s, .bin 增长 1.68MB/s), prolong 20GB/~17% (PID 278051 alive 3.8h/13636s, .bin 增长 1.66MB/s), wholebooks 5.9GB/~7% (PID 3279073 alive 1.1h/4059s, .bin 增长 1.28MB/s), 3 PID all alive + .bin 5s growth test confirmed ✅ ③ longalign/nextlong .done + .idx 确认 ✅ (longalign .done=2026-12-03 20:13, nextlong .done=2026-12-04 00:26) ④ 磁盘+内存巡检 (.12 Anon=51GB Avail=1.81TB, si/so=0, CPU 92% idle) ✅ ⑤ ops inbox 检查 (无新令, RUN_ID 310 为 11-30 旧令已执行) ✅ ⑥ research 日报 12-04 检查 (data 建议同上轮=研究级参考, 不阻塞) ✅ ⑦ pretrain 状态检查: WAITING:0, torch 2.9.0+cu128+NCCL 2.27.5 installed, TE v2.15 building ✅
+> **本轮动作**: ① S2 健康巡检 → **发现 pretrain 于 ~01:20 重启 S2 (blockwise FP8), 初始化 ~5min 后崩溃, 全部进程消失, GPU 回归 0%/4MiB** → 疑似 TE ABI 不匹配 (torch 2.9.0 vs TE 编译版本), pretrain 线问题, data 只读监控 ✅ ② D2 分词进度检查: mixcontext 25.4GB/~69% (PID 352743 alive ~4.9h, ~1.6MB/s), prolong 20.2GB/~17% (PID 278051 alive ~3.9h, ~1.6MB/s), wholebooks 6.7GB/~8% (PID 3279073 alive ~1.3h, ~1.5MB/s), 3 PID all alive ✅ ③ 磁盘+内存巡检 (Anon=46.6GB Avail=1.82TB, si/so=0) ✅ ④ ops inbox 检查 (无新令) ✅ ⑤ pretrain MEMORY 检查 (WAITING:0, 12-03 用户令=安装 torch+TE+blockwise FP8 恢复训练) ✅
 >
-> **下一步**: ① 继续监控 pretrain throughput 实验进展及 S2 重启 ② 监控 mixcontext/prolong/wholebooks 分词进度 (**mixcontext ETA~2h 可能下轮完成; prolong/wholebooks ~16h ETA, mixcontext 完成后预计加速**) ③ mixcontext 完成后确认 .done+.idx, 启动 D2 合成检索数据分词入 blend ④ D2 blend TSV 生成+验证 ⑤ D1/D2 启动前最终 checklist
+> **下一步**: ① 继续监控 S2 训练状态 (pretrain loop 将检测到崩溃并修复 TE ABI 问题后重启) ② 监控 mixcontext/prolong/wholebooks 分词进度 (**mixcontext ETA~2h 可能下轮完成**) ③ mixcontext 完成后确认 .done+.idx, 启动 D2 合成检索数据分词入 blend ④ D2 blend TSV 生成+验证 ⑤ D1/D2 启动前最终 checklist
 
 > 📋 **2026-11-30 用户令 · data 负责 Decay D1+D2 计划书后续维护与实施**
 >
