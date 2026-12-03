@@ -4401,3 +4401,22 @@
 | 2026-12-03 | OmAI 联汇完成新一轮融资，称加速端侧物理 AI 基础模型（公司稿） | 量子位 `514400` | appendix（第 392 轮 · 软文） | https://www.qbitai.com/2026/12/514400.html |
 | 2026-12-03 | 男子与 Claude 聊天时扬言炸毁 Anthropic 总部，FBI 通知韩国警方出动 | IT之家 `1/036/048` | appendix（第 392 轮 · 司法个案） | https://www.ithome.com/1/036/048.htm |
 | 2026-12-03 | 前《GTA》首席编剧丹·豪斯与笑门签约，将制作 3A 开放世界动作冒险游戏 | IT之家 `1/036/011` | appendix（第 392 轮 · 非 AI） | https://www.ithome.com/1/036/011.htm |
+| 2026-12-03 | Claude Opus 5 接入活体小鼠脑电信号，三晚搭出「数字孪生体」 | IT之家 `1/036/089` | news（第 393 轮 · §1） | https://www.ithome.com/1/036/089.htm |
+| 2026-12-03 | 微软发布 DirectX 12 Agility SDK 1.621，神经渲染推理最高提速 10 倍 | IT之家 `1/036/073` | news（第 393 轮 · §1） | https://www.ithome.com/1/036/073.htm |
+| 2026-12-03 | 小米 DriveFoundry 技术报告：把一次驾驶决策拆成「没想到」和「没选中」 | 量子位 `514239` | news（第 393 轮 · §1） | https://www.qbitai.com/2026/12/514239.html |
+| 2026-12-03 | 谷歌酝酿重塑搜索：定位升级「个人知识 AI 管家」 | IT之家 `1/036/070` | news（第 393 轮 · §1） | https://www.ithome.com/1/036/070.htm |
+| 2026-12-03 | 人类出题 5 个月，OpenAI 前沿模型 5 小时攻克英国最难网络安全测试 | IT之家 `1/036/079` | news（第 393 轮 · §2） | https://www.ithome.com/1/036/079.htm |
+| 2026-12-03 | 鸿海被黑客敲诈 1500 万美元，称已控制被攻破服务器 | IT之家 `1/036/092` | news（第 393 轮 · §2） | https://www.ithome.com/1/036/092.htm |
+| 2026-12-03 | 9 部门联合部署「人工智能+城市治理」，2030 年要建一批「城市治理智能体」 | 央视网 `ARTITSzFGiJdVTJVSANvvoRn261203` | news（第 393 轮 · §3） | https://news.cctv.com/2026/12/03/ARTITSzFGiJdVTJVSANvvoRn261203.shtml |
+| 2026-12-03 | 美国无方向盘无踏板车辆联邦法规将落地，特斯拉 Cybercab 合规路径明确 | IT之家 `1/036/072` | news（第 393 轮 · §3） | https://www.ithome.com/1/036/072.htm |
+| 2026-12-03 | 我国首艘全自主巡航 AI 探鱼无人艇发布：从「广撒网」到「精准定位」 | IT之家 `1/036/103` | news（第 393 轮 · §4） | https://www.ithome.com/1/036/103.htm |
+| 2026-12-03 | 谷歌拟斥资 170 亿美元在佐治亚州新建数据中心园区 | IT之家 `1/036/062` | news（第 393 轮 · §5） | https://www.ithome.com/1/036/062.htm |
+| 2026-12-03 | 传马斯克 Terafab 拟向阿斯麦下 400 亿美元订单，到 2030 年或需 100 台 EUV | IT之家 `1/036/083` | news（第 393 轮 · §5） | https://www.ithome.com/1/036/083.htm |
+| 2026-12-03 | 因内存带宽问题，特斯拉取消 AI4.5 车载 AI 芯片 | IT之家 `1/036/099` | news（第 393 轮 · §5） | https://www.ithome.com/1/036/099.htm |
+| 2026-12-03 | 前 Ampere 联席 CEO Jeff Wittich 出任 AMD 数据中心 GPU 业务负责人 | IT之家 `1/036/090` | news（第 393 轮 · §5） | https://www.ithome.com/1/036/090.htm |
+| 2026-12-03 | OpenAI 与 SpaceX 达成协议，Astra 等模型接入 Grok Build | IT之家 `1/036/081` | news（第 393 轮 · §5） | https://www.ithome.com/1/036/081.htm |
+| 2026-12-03 | 「豆包版 Vision Pro」发布：PICO Space Pro 售价 15999 元起 | 爱范儿 `1697756` | news（第 393 轮 · §6） | https://www.ifanr.com/1697756 |
+| 2026-12-03 | 特斯拉 Robotaxi 里程破 1000 万英里，奥斯汀服务区扩大 56% | IT之家 `1/036/064` | news（第 393 轮 · §6） | https://www.ithome.com/1/036/064.htm |
+| 2026-12-03 | 侵权「融脸」易 维权「护脸」难（调查特稿） | 中国新闻网 `10741746` | appendix（第 393 轮 · feature） | https://www.chinanews.com.cn/sh/2026/12-03/10741746.shtml |
+| 2026-12-03 | 金巴尔·马斯克称 AI 领域赢家寥寥 | IT之家 `1/036/061` | appendix（第 393 轮 · opinion） | https://www.ithome.com/1/036/061.htm |
+| 2026-12-03 | 以前修图靠手艺，现在还能靠小艺？（体验稿） | 爱范儿 `1697741` | appendix（第 393 轮 · tool） | https://www.ifanr.com/1697741 |
