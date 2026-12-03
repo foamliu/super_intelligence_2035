@@ -1,24 +1,21 @@
 # BAIZE_HARNESS_TASK.md
 
-### 🔴 用户令 · 2026-12-03 20:5x（**thinking=high 臂提速：predict 并发 1 → 5，只动 high 一臂**）· 待执行
+### 🔴 用户令 · 2026-12-03 21:4x（**high predict 并发 5 → 8**）· 待执行
 
-> **用户原话**：「harness 可以支持最多 8 并发，high 可以开 5 并发以加快评测速度。」→ 方案 A（单进程提并发 + 按 repo 轮转），已定为口径变更。
+> **用户原话**：「安排 harness 并发可以到8。」
 >
-> **背景（实测）**：5 臂消融里 **high 是唯一剩余 predict 瓶颈** —— 18:46 178/500 → 20:40 194/500 = **8.4 题/h**，剩 306 题 ⇒ 自然收口 ≈ **12-05 09:00**；其余三臂 eval 已 DONE/97%，非瓶颈。切 5 并发后 ETA ≈ **12-04 05:00**。
+> **现状**（21:31 实测）：high **212/500**、**34.3 题/h**（8 completions/840s）、**4.08×**（基线 8.4 题/h）、0 429、未回滚；剩 288 题。
 >
-> **已备好（运维代写，在本线目录内）**：
-> - `run/harness/swebench_verified_full/run_verified_full.py` 已改（+36 行）：新增 `interleave_by_repo()`：`phase_predict` 在 `workers>1` 时把 pending 按 repo **轮转打散**（per-repo 锁会让直开 5 并发有效并发≈1，根因见 OPS 手册 §0）；`workers=1` 行为与改前逐字一致。
-> - `…/patch_workers5_repo_interleave.diff`（副本是另一份代码时用它打）、`…/test_interleave_by_repo.py`（自测 ALL GREEN：相邻同 repo 对 487→39）、`…/OPS_ABLATION_HIGH_WORKERS5.md`（全流程）。
->
-> **要求（逐条，带判据；🚫 未过前置不得动 high）**：
-> 1. **前置**：① `sha256sum "$VF_DIR/run_verified_full.py"` 与仓库版本比对（不一致则确认哪份在执行，补丁打实际那份）② 对 `127.0.0.1:9096` 发 **2 个并发 curl**（手册 §1.2 有现成命令）：第二个 wall ≈ 单个 ⇒ 线程化继续；≈2× ⇒ **gw_proxy 单线程**，记 `BLOCKED: gw_proxy 单线程，5 并发无效` + 贴两组 wall，**不改并发**。
-> 2. **打补丁 + 自测**：`git apply --check` → `git apply` → `python3 -c "ast.parse..."` → `python3 test_interleave_by_repo.py` 必须 `ALL GREEN`。
-> 3. **只停 high**：从 `/proc/<pid>/environ` 里按 `WORKDIR_TAG=_ablate_high_run1` 精确挑 orchestrator（TERM→等 10s→KILL），再按同一 tag 清残留 `cline` 子进程。🚫 **不许 pkill 进程组**（5 臂同 PGID 会连坐）· 🚫 **不许重跑 `launch_ablation_v3_fixed.sh`**（会把 5 臂再起一遍）· 🚫 **不许碰 9093/9094/9095/9097**。
-> 4. **重启（env 逐字复刻，只改并发）**：`WORKDIR_TAG=_ablate_high_run1` / `PRED_SUBDIR=predictions_zhulong_thinking_high_run1` / `GW_PROXY_PORT=9096` / `RUN_ID_PREFIX` / `EVAL_TAG` / `GW_USAGE_LOG` **一律不变**（改其一 ⇒ 重克隆/丢断点），只把 `PREDICT_WORKERS=5` 与 `--workers 5`。命令见手册 §4.3。
-> 5. **切换后 15 分钟判据（任一不过 → 回滚 workers=1）**：日志出现 `workers=5 pending=NNN (parallel)`；`interleave: ... over M repos` 且 **M≥5**；同时在跑 `cline` **3–5 个**（=1 ⇒ 锁没解开）；单题 wall 中位 ≈6 min（变长 ⇒ 限流）；`429/quota` 出现不致命但须记（自适应 5→2 后爬回）。**其余 3 臂 orchestrator 必须仍在**（总并发 ≈8 顶满）；🚫 不许同时再提别的臂；xhigh 收口后可把 high 提至 6–8（≤8）。
-> 6. **回填证据（硬要求）**：`MEMORY` 一行「high 并发=5 生效 · 8.4 题/h → 实测 X 题/h（窗口 a→b）· 429 次数 · 回滚与否」；报告登记口径变更 3 条：①high predict 并发=5、其余 4 臂=1 ②eval 仍逐臂串行（`EVAL_MAX_WORKERS=8/OMP=8`）③⚠️ Pass@1 分母统一 `resolved/500`，`no_patch/quota_blocked/infra` 单列 —— `phase_eval` 只送非空 patch 去 eval（L507-508），空 patch 静默出局（现 low 臂 `310/495=62.6%`），429 溢出会抬高 Pass@1、五臂不可比。
->
-> **时间要求**：本轮唤醒即执行（high 每拖 1 小时 ≈ 少收 8 题）。完成后在 MEMORY 首屏回报上述 6 条实测证据，**不许用"应该/大约"代替 wall 与计数**。
+> **要求**：
+> 1. **先算，再改**：打印剩余 repo 直方图（同 21:03 那次 `interleave` 日志口径），算 `makespan(W)=max(max_repo_remaining, ceil(remaining/W))`。**若 `max_repo ≥ remaining/8` ⇒ 8 并发并不省时间**（瓶颈 = 最大 repo 串行）——此时**仍按令提到 8**（用户明确要求），但**必须如实回报「ETA 不变 + 原因 + 直方图」**，🚫 不许把"提到 8"写成"提速"。
+> 2. **操作**：按 `WORKDIR_TAG=_ablate_high_run1` 只停 high orchestrator（TERM→10s→KILL）+ 清同 tag 残留 `cline`；以 `PREDICT_WORKERS=8` + `--workers 8` 重启，**其余 6 个 env 逐字不变**（WORKDIR_TAG / PRED_SUBDIR / GW_PROXY_PORT / RUN_ID_PREFIX / EVAL_TAG / GW_USAGE_LOG）；补丁已在盘上，**不用重打**。🚫 不许 pkill 进程组 · 🚫 不许重跑 `launch_ablation_v3_fixed.sh` · 🚫 不许碰 9093/9094/9095/9097。
+> 3. **判据（任一不过即回退 5）**：日志见 `workers=8 ... (parallel)`；`interleave: ... over M repos`；同时 `cline` ≤8；**429 一出现立即回退 5**（不回退 1）；单题 wall 中位劣化 >20% 也回退；**总并发 ≤8 硬上限**（其余 4 臂 predict 已 DONE，🚫 不得再启动任何臂）。
+> 4. **若直方图显示 max_repo 仍是大头**（真瓶颈）：可选做「大 repo 双分片」——该 repo 用**独立 `WORKDIR_TAG`（独立 clone）+ 独立 `PRED_SUBDIR` + 独立 progress**，跑完手工 merge 进主 `predictions_zhulong.json` 再 eval。🚫 **严禁**两进程共享同一 `WORKDIR_TAG`/`PRED_SUBDIR`/`progress_*.json`（git 竞态 + progress 互相覆盖）。
+> 5. **回填**：MEMORY 一行「5→8：rate X→Y 题/h · ETA a→b · 429 n 次 · 回退与否 · makespan 计算与直方图路径」；报告注明「high 于 21:4x 由 5 改 8，切换前后 rate 不可直接混算」。
+
+### ✅ 已闭环 · 用户令 2026-12-03 20:5x（high predict 并发 1→5）· 6/6 判据通过
+
+> 21:03 切换（PID408268→PID1565236，`workers=5`，env 逐字复刻）→ 21:23 实测 **34.3 题/h = 4.08×**、**0 429**、no rollback；`interleave: 304 pending over 11 repos`、5 cline 落 5 个不同 repo。证据：`MEMORY_HARNESS.md` L187 心跳 + `OPS_ABLATION_HIGH_WORKERS5.md`。口径变更 3 条已登记（high=5/其余=1 · eval 仍串行 · **Pass@1 分母 `resolved/500`**）。细节按需回读。
 
 ---
 
