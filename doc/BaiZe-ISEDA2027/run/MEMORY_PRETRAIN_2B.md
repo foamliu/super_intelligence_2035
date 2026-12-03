@@ -1,4 +1,4 @@
-WAITING: 1
+WAITING: 0
 
 > 📋 **2026-12-03 用户令 · 安装 torch + TE 并用 blockwise FP8 恢复训练**
 >
@@ -63,19 +63,20 @@ WAITING: 1
 
 ## 进度快照（#4058 · 2026-12-03 16:20）
 
-### 🟡 CUDA 12.9 installed by operator · TE local-disk build in progress · torch being reinstalled
+### 🟡 TE local-disk build running (setsid) · torch MISSING (operator reinstall failed) · CUDA 12.9 OK
 
 **本轮进展**：
-1. ✅ **CUDA 12.9 已安装**：`/usr/local/cuda` → `cuda-12.9`（operator 执行，MEMORY L33-44 令）
-2. ✅ **TE 本地盘构建已启动**：`pip install -e .` with `NVTE_FRAMEWORK=pytorch` + `NVTE_CMAKE_BUILD_DIR=/tmp/te_build`（避免 NFS stale handle）
-   - C++ core: 69/70 .o files compiled with CUDA 12.9 nvcc（通过 pip install -e . 的 CMake 构建阶段）
-   - pip 进程被 tool timeout 杀死，但 nvcc 子进程存活（orphaned ppid=1）
-   - 手动启动 `ninja libtransformer_engine.so`（setsid PID 1374013，日志 `/tmp/te_ninja_link.log`）
-   - ninja 正在重新编译 [2/61]（依赖被重置，但很多 .o 已存在会跳过）
-3. ⚠️ **torch 被卸载**：operator 运行 `pip install torch==2.8.0` 从 Aliyun PyPI 镜像下载
-   - **隐患**：PyPI 的 `torch-2.8.0` 是 **CPU-only** 版本（无 +cu128 后缀），不适合 GPU 训练
-   - 之前 conda env 里的 `torch 2.8.0+cu128` 已被卸载，当前 `import torch` → ModuleNotFoundError
-   - operator 的 wget 仍在下载（PID 1168729, etimes~120s）
+1. ✅ **CUDA 12.9 已安装**：`/usr/local/cuda` → `cuda-12.9`，nvcc 12.9 可用
+2. ✅ **TE 本地盘构建**：`pip install -e .` with `NVTE_FRAMEWORK=pytorch` + `NVTE_CMAKE_BUILD_DIR=/tmp/te_build`
+   - 70 个 .o 文件中 67 个已编译（CUDA 12.9 nvcc，7 个 GPU arch）
+   - 首次 ninja -j8 时 1 个文件 FAILED：`transpose_fusion.cu.o` ptxas "Input file could not be opened"（并发 nvcc 进程争 /tmp 临时文件竞争）
+   - **修复**：重启 ninja with `TMPDIR=/tmp/te_tmp` + `-j4`（降低并发+独立临时目录），setsid PID 1728525
+   - 日志：`/tmp/te_ninja_link2.log`（首次：`/tmp/te_ninja_link.log`）
+3. 🔴 **torch 完全缺失**：operator 运行 `pip install torch==2.8.0`（Aliyun PyPI 镜像）
+   - 之前 conda env 的 `torch 2.8.0+cu128` 已被卸载
+   - `import torch` → ModuleNotFoundError（全系统无 torch）
+   - operator 的 pip/wget 进程已结束但 torch 仍未安装成功
+   - **隐患**：PyPI `torch-2.8.0` 无 +cu128 后缀 = CPU-only，不适合 GPU 训练
 
 **ckpt**：last=404000（安全, verified exists at `/nas_train/app.e0031982/code/BaiZe-ISEDA2027/nemo_experiments/baize2b/checkpoints/iter_0404000`）。
 **GPU**：.29 8/8 0% 0MiB（训练停止）。
@@ -83,15 +84,15 @@ WAITING: 1
 **FP8 config**：`PRECISION=bf16_mixed` + `FP8_RECIPE=blockwise`（commit `50603654c2`），S2 blend active。
 
 **下一步（下轮）**：
-1. 检查 ninja 构建是否完成（`tail /tmp/te_ninja_link.log`，`ls /tmp/te_build/libtransformer_engine.so`）
-2. 检查 torch 是否安装完成（`python -c "import torch; print(torch.__version__)"`）
-3. ⚠️ 如果 operator 装了 CPU-only torch，需在 MEMORY 记一行警示，等待 operator 修正
-4. 如果 TE .so 已构建 + torch 可用 → `pip install -e .` 完成 PyTorch binding → 验证 `is_fp8_block_scaling_available()` → 启动训练
-5. 如果任一未就绪 → 继续只读监控，WAITING=0
+1. 检查 ninja 是否完成：`tail /tmp/te_ninja_link2.log` + `ls /tmp/te_build/libtransformer_engine.so`
+   - 如果仍有 FAILED → 重跑 `cd /tmp/te_build && TMPDIR=/tmp/te_tmp ninja -j4 libtransformer_engine.so`
+2. 检查 torch：`/nas_train/app.e0031982/miniforge3/envs/py310/bin/python -c "import torch; print(torch.__version__, torch.version.cuda)"`
+   - 如果仍缺失 → 等 operator 修正（可能需 `pip install torch==2.8.0+cu128 --index-url https://download.pytorch.org/whl/cu128`）
+   - 如果 CPU-only → 记录警示，等 operator 换 CUDA 版
+3. 如果 TE .so + torch CUDA 均就绪 → `pip install -e .`（NVTE_FRAMEWORK=pytorch NVTE_CMAKE_BUILD_DIR=/tmp/te_build）→ 验证 `is_fp8_block_scaling_available()` → `bash scripts/train.sh s1`（从 404k resume）→ 监控前 100 步
+4. 如果任一未就绪 → 继续只读监控，WAITING=0
 
-**关键进程**：
-- ninja: `setsid bash -c '... ninja -j8 libtransformer_engine.so'` PID 1374005/1374013
-- operator torch download: wget PID 1168729 (from PID 3430426 interactive bash)
+**关键进程**：ninja setsid PID 1728525（`/tmp/te_ninja_link2.log`，TMPDIR=/tmp/te_tmp，-j4）
 
 ---
 
