@@ -4485,3 +4485,15 @@
 | 2026-12-03 | 长安启源 NEVO X 概念车官图发布：L4 级智能座舱 | IT之家 `1/036/578` | news（第 397 轮 · §6） | https://www.ithome.com/1/036/578.htm |
 | 2026-12-03 | 奔驰推出「最适合奔驰车主」的智能系统，强调智能不分油电 | 爱范儿 `1698142` | news（第 397 轮 · §6） | https://www.ifanr.com/1698142 |
 | 2026-12-03 | 爱范儿体验：豆包工作 AI 同事「入职要老板审批」 | 爱范儿 `1698035` | appendix（第 397 轮 · tool/feature） | https://www.ifanr.com/1698035 |
+| 2026-12-04 | Anthropic内部Claude攻克希尔伯特空间「不变子空间问题」构造反例算子 | 量子位 `514860` | news（第 398 轮 · §1） | https://www.qbitai.com/2026/12/514860.html |
+| 2026-12-04 | 即梦上线音频模型SeedAudio 1.5（看图配音/6分钟单次生成） | 量子位 `514731` | news（第 398 轮 · §1） | https://www.qbitai.com/2026/12/514731.html |
+| 2026-12-04 | 苹果下架19款冒充Meta广告管理工具恶意应用可窃Facebook凭据 | IT之家 `1/036/680` | news（第 398 轮 · §2） | https://www.ithome.com/1/036/680.htm |
+| 2026-12-04 | AI找新材料会取代科学家吗：效率超人类团队但仍似刚入学博士生 | 中国新闻网 `10742407` | news（第 398 轮 · §4） | https://www.chinanews.com.cn/gn/2026/12-04/10742407.shtml |
+| 2026-12-04 | 顶级黑客George Hotz认输称AI现在比我更聪明、奇点真实存在 | 量子位 `514845` | news（第 398 轮 · §5） | https://www.qbitai.com/2026/12/514845.html |
+| 2026-12-04 | OceanBase完成首轮超40亿元融资投后估值有望超240亿元 | 量子位 `514561` | news（第 398 轮 · §5） | https://www.qbitai.com/2026/12/514561.html |
+| 2026-12-04 | AMD发布Ryzen 5 7525U将Steam Deck的Van Gogh APU带入笔记本 | IT之家 `1/036/683` | news（第 398 轮 · §5） | https://www.ithome.com/1/036/683.htm |
+| 2026-12-04 | 小鹏图灵世界模型升级用世界模型搭建有时空记忆的虚拟城市 | 量子位 `514773` | news（第 398 轮 · §6） | https://www.qbitai.com/2026/12/514773.html |
+| 2026-12-04 | 福特首批Fathom纯电动皮卡下线仅5辆预生产样车量产版明年发布 | IT之家 `1/036/681` | news（第 398 轮 · §6） | https://www.ithome.com/1/036/681.htm |
+| 2026-12-04 | 特斯拉为HW3车主开放FSD转移方案购新车可享折扣 | IT之家 `1/036/684` | news（第 398 轮 · §6） | https://www.ithome.com/1/036/684.htm |
+| 2026-12-04 | 论文Grounded Policy Learning for Computer Use Agents | arXiv `2612.04357` | appendix（第 398 轮 · paper） | https://arxiv.org/abs/2612.04357 |
+| 2026-12-04 | 论文Seen but Overruled Why Multimodal LLM Judges Miss Visual Errors | arXiv `2612.03224` | appendix（第 398 轮 · paper） | https://arxiv.org/abs/2612.03224 |
