@@ -101,44 +101,46 @@ WAITING: 0
 > - loss 稳定 ~1.45-1.50
 > - MemAvailable 始终 > 800G，si/so = 0
 
-## 进度快照（#4073 · 2026-12-03 19:38）
+## 进度快照（#4074 · 2026-12-03 19:45）
 
-### ✅ blockwise FP8 training RUNNING · step 910 past resume · WAITING=0 · 训练健康推进中
+### ✅ blockwise FP8 training RUNNING · step 960 past resume · WAITING=0 · 训练健康推进中
 
-**监控数据**（iter 404910/700000, 19:38 worker log + master log + ps + nvidia-smi + ssh .12 + vmstat）：
+**监控数据**（iter 404960/700000, 19:45 worker log + master log + ps + nvidia-smi + ssh .12 + vmstat）：
 
 | 监控项 | 值 | 判定 |
 |:--|:--|:--|
-| iter | 404910/700000（resume from 404000, step 910） | ✅ 推进中 |
-| step time | avg10=7.79s（worker log last10；range 7.60-8.02s） | ✅ 远在 gate 12.0s 内 |
-| loss | last10 avg=1.973（range 1.964-1.982；稳定下降中） | ✅ LR warmup 阶段预期行为 |
-| LR | 4.55e-4（warmup step 910/2000=45.5%, ramping to 1e-3） | ✅ warmup 中 |
-| grad norm | last10 range 0.074-0.085（稳定） | ✅ |
+| iter | 404960/700000（resume from 404000, step 960） | ✅ 推进中 |
+| step time | avg20=7837ms=7.84s（worker log last20；range 7.60-8.45s） | ✅ 远在 gate 12.0s 内 |
+| loss | last10 avg=1.972（range 1.961-1.982；稳定下降中） | ✅ LR warmup 阶段预期行为 |
+| LR | 4.80e-4（warmup step 960/2000=48.0%, ramping to 1e-3） | ✅ warmup 中 |
+| grad norm | last10 range 0.070-0.085（稳定） | ✅ |
 | loss scale | 1.0（constant, 无 overflow） | ✅ |
-| NaN/skip | 0/0（910 步全 clean） | ✅ |
-| GPU (.29) | 8×H100 96-100%, ~74.8GB each, ~935 TFLOP/s/GPU | ✅ |
-| GPU (.12) | 8×H100 100%, ~75.1GB each（via ssh 确认进程在） | ✅ |
-| MemAvail (.29/.12) | 1108GB / 1113GB | ✅ |
-| SwapFree (.29/.12) | ~0 / 6.4GB（si/so=0 两机 vmstat 确认，无活跃 swap） | ✅ |
+| NaN/skip | 0/0（960 步全 clean） | ✅ |
+| GPU (.29) | 8×H100 97-100%, ~74.8GB each | ✅ |
+| GPU (.12) | 8×H100 100%, ~75.0GB each（via ssh 确认进程在） | ✅ |
+| MemAvail (.29/.12) | 1058GB / 1061GB | ✅ |
+| SwapFree (.29/.12) | ~0 / 6GB（si/so=0 两机 vmstat 确认，无活跃 swap） | ✅ |
 | autoqueue | idle, PID 1498708, next eval=410k, gate=12.0s, no llama-server running | ✅ |
-| ckpt | last=404000, next save=406k（~1090 步，ETA ~22:00） | ✅ |
+| ckpt | last=404000, next save=406k（~1040 步，ETA ~22:00） | ✅ |
 
-**loss 趋势**：2.019(first step)→1.973(last10 avg)，稳定下降中。LR warmup 45.5%（step 910/2000）。预期 LR→1e-3（step 2000，iter 406000，ETA ~22:00）后加速回落。
+**loss 趋势**：2.019(first step)→1.972(last10 avg)，稳定下降中。LR warmup 48.0%（step 960/2000）。预期 LR→1e-3（step 2000，iter 406000，ETA ~22:00）后加速回落。
 **FP8 config**：`PRECISION=bf16_mixed` + `FP8_RECIPE=blockwise`, S2 blend 100 shards, CUDA 12.9, TE v2.12+patch ✓。
 **DataLoader**：num_workers=2, no_mmap=true, spawn, persistent_workers=1 ✓（运维令 Step 2）。
 **L1 latest**：400k=60.50% (harness_avg)。
-**MEMORY 体积**：~11.5KB（健康）。
+**MEMORY 体积**：~11.7KB（健康）。
 **.12 SSH**：密码 ~Dec 6 过期（3 天），非阻塞。
+**research 日报 2026-12-03**：建议 pretrain 做数据清洗 A/B（Generative Curation）+ DoReMi 配比优化——长期参考，本轮不行动（训练 mid-run，数据管线归 data 线）。
 
 **下一步**：
 1. **WAITING=0** — 训练健康推进中，继续监控。
 2. 继续监控 step/loss/NaN/内存（每 200 步检查）
-3. 下一个 ckpt save=406k（~1090 步，ETA ~22:00）— 同时是 LR warmup 完成点
+3. 下一个 ckpt save=406k（~1040 步，ETA ~22:00）— 同时是 LR warmup 完成点
 4. 下一个 L1 eval=410k（autoqueue，gate=12.0s，ETA ~11h）
 5. LR warmup 完成=step 2000（iter 406000，ETA ~22:00），届时 loss 应加速回落
 
 ---
 
+> 📦 #4074（2026-12-03 19:45, blockwise FP8 step 960 · iter=404960 · step~7.84s · loss~1.972 · 0NaN/0skip · WAITING=0）→ daily-memories/2026-12-03.md
 > 📦 #4073（2026-12-03 19:38, blockwise FP8 step 910 · iter=404910 · step~7.79s · loss~1.973 · 0NaN/0skip · WAITING=0）→ daily-memories/2026-12-03.md
 > 📦 #4072（2026-12-03 19:28, blockwise FP8 step 840 · iter=404840 · step~7.78s · loss~1.972 · 0NaN/0skip · WAITING=0）→ daily-memories/2026-12-03.md
 > 📦 #4071（2026-12-03 19:15, blockwise FP8 step 730 · iter=404730 · step~7.76s · loss~1.973 · 0NaN/0skip · WAITING=0）→ daily-memories/2026-12-03.md
