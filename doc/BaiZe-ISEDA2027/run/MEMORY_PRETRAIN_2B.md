@@ -101,30 +101,30 @@ WAITING: 0
 > - loss 稳定 ~1.45-1.50
 > - MemAvailable 始终 > 800G，si/so = 0
 
-## 进度快照（#4066 · 2026-12-03 18:42）
+## 进度快照（#4067 · 2026-12-03 18:49）
 
-### ✅ blockwise FP8 training RUNNING · step 488 past resume · WAITING=0 · 两项运维令均已完成
+### ✅ blockwise FP8 training RUNNING · step 530 past resume · WAITING=0 · 两项运维令均已完成
 
 **运维令完成回报**：① torch 安装 ✅ ② TE 编译 ✅（blockwise FP8 active） ③ 训练启动 ✅（17:33:09 restart） ④ 100 步验证 ✅。两项运维令（torch+TE+train+100step / 内存清理+安全启动）均已完成。
 
-**监控数据**（iter 404488/700000, 18:42 TensorBoard + master log + ps + nvidia-smi）：
+**监控数据**（iter 404530/700000, 18:49 worker log + master log + ps + nvidia-smi + ssh .12）：
 
 | 监控项 | 值 | 判定 |
 |:--|:--|:--|
-| iter | 404488/700000（resume from 404000, step 488） | ✅ 推进中 |
-| step time | avg ~7.72s（30 log 点 from master log；range 7.55-7.96s） | ⚠️ 略高于 7.0-7.5s 预期，远在 gate 12.0s 内 |
-| loss | last10 avg=1.987（first=2.019 → last=2.134；LR warmup 噪声正常） | ✅ LR warmup 阶段预期行为 |
-| LR | 2.44e-4（warmup step 488/2000=24.4%, ramping to 1e-3） | ✅ warmup 中 |
-| grad norm | last10 avg=0.069（range 0.066-0.070，稳定） | ✅ |
+| iter | 404530/700000（resume from 404000, step 530） | ✅ 推进中 |
+| step time | avg10=7.69s（master log last10；range 7.55-7.91s） | ✅ 远在 gate 12.0s 内 |
+| loss | last10 avg=1.974（range 1.968-1.985；稳定下降中） | ✅ LR warmup 阶段预期行为 |
+| LR | 2.65e-4（warmup step 530/2000=26.5%, ramping to 1e-3） | ✅ warmup 中 |
+| grad norm | last10 range 0.067-0.078（稳定） | ✅ |
 | loss scale | 1.0（constant, 无 overflow） | ✅ |
-| NaN/skip | 0/0（488 步全 clean，check_for_nan_in_grad/loss=true） | ✅ |
-| GPU (.29) | 8×H100 97-100%, ~75GB each | ✅ |
-| MemAvail (.29/.12) | 1061GB / 1068GB | ✅ |
+| NaN/skip | 0/0（530 步全 clean，check_for_nan_in_grad/loss=true） | ✅ |
+| GPU (.29) | 8×H100 98-100%, ~74.8GB each, ~940 TFLOP/s/GPU | ✅ |
+| MemAvail (.29/.12) | 1060GB / 1065GB | ✅ |
 | SwapFree (.29/.12) | 332kB / 6.4GB（si/so=0 两机，无活跃 swap） | ✅ |
 | autoqueue | idle, PID 1498708, next eval=410k, gate=12.0s, no llama-server running | ✅ |
-| ckpt | last=404000, next save=406k（~1512 步，ETA ~22:00） | ✅ |
+| ckpt | last=404000, next save=406k（~1470 步，ETA ~22:00） | ✅ |
 
-**loss 趋势**：2.019(first)→1.987(last10 avg)，LR warmup 中（488/2000=24.4%）。预期 LR→1e-3（step 2000，iter 406000，ETA ~22:00）后加速回落。
+**loss 趋势**：2.019(first step)→1.974(last10 avg)，稳定下降中。LR warmup 26.5%（step 530/2000）。预期 LR→1e-3（step 2000，iter 406000，ETA ~22:00）后加速回落。
 **FP8 config**：`PRECISION=bf16_mixed` + `FP8_RECIPE=blockwise`, S2 blend 100 shards, CUDA 12.9, TE v2.12+patch ✓。
 **DataLoader**：num_workers=2, no_mmap=true, spawn, persistent_workers=1 ✓（运维令 Step 2）。
 **L1 latest**：400k=60.50% (harness_avg)。
@@ -134,12 +134,13 @@ WAITING: 0
 **下一步**：
 1. **WAITING=0** — 两项运维令均已完成，训练健康推进中。继续监控。
 2. 继续监控 step/loss/NaN/内存（每 200 步检查）
-3. 下一个 ckpt save=406k（~1512 步，ETA ~22:00）— 同时是 LR warmup 完成点
+3. 下一个 ckpt save=406k（~1470 步，ETA ~22:00）— 同时是 LR warmup 完成点
 4. 下一个 L1 eval=410k（autoqueue，gate=12.0s，ETA ~14h）
 5. LR warmup 完成=step 2000（iter 406000，ETA ~22:00），届时 loss 应加速回落
 
 ---
 
+> 📦 #4066（2026-12-03 18:42, blockwise FP8 step 488 · iter=404488 · step~7.72s · loss~1.987 · 0NaN/0skip · WAITING=0）→ daily-memories/2026-12-03.md
 > 📦 #4065（2026-12-03 18:31, 100-step verification COMPLETE · blockwise FP8 healthy iter=404428 step~7.72s loss~1.97 0NaN/0skip · WAITING=0）→ daily-memories/2026-12-03.md
 > 📦 #4064（2026-12-03 18:20, blockwise FP8 step 330 · iter=404330 · step~7.72s · loss~1.97 · 0NaN/0skip · WAITING=1）→ daily-memories/2026-12-03.md
 > 📦 #4063（2026-12-03 18:01, blockwise FP8 step 160 · iter=404160 · step~7.7s · loss~1.99 · 0NaN/0skip · WAITING=1）→ daily-memories/2026-12-03.md
