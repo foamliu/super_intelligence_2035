@@ -101,45 +101,46 @@ WAITING: 0
 > - loss 稳定 ~1.45-1.50
 > - MemAvailable 始终 > 800G，si/so = 0
 
-## 进度快照（#4081 · 2026-12-03 20:35）
+## 进度快照（#4082 · 2026-12-03 20:38）
 
-### ✅ blockwise FP8 training RUNNING · step 1340 past resume · WAITING=0 · 训练健康推进中
+### ✅ blockwise FP8 training RUNNING · step 1370 past resume · WAITING=0 · 训练健康推进中
 
-**监控数据**（iter 405340/700000, 20:35 worker log + master log + ps + nvidia-smi + ssh .12 + vmstat）：
+**监控数据**（iter 405370/700000, 20:38 worker log + master log + ps + nvidia-smi + ssh .12 + vmstat）：
 
 | 监控项 | 值 | 判定 |
 |:--|:--|:--|
-| iter | 405340/700000（resume from 404000, step 1340） | ✅ 推进中 |
-| step time | avg10≈7.77s（worker log last10; range 7.55-8.72s） | ✅ 远在 gate 12.0s 内 |
-| loss | last10 avg=1.974（range 1.963-1.981；稳定） | ✅ LR warmup 阶段预期行为 |
-| LR | 6.70e-4（warmup step 1340/2000=67.0%, ramping to 1e-3） | ✅ warmup 中 |
-| grad norm | last10 range 0.076-0.094（稳定） | ✅ |
+| iter | 405370/700000（resume from 404000, step 1370） | ✅ 推进中 |
+| step time | avg10≈7.81s（worker log last10; range 7.55-8.55s） | ✅ 远在 gate 12.0s 内 |
+| loss | last10 avg=1.975（range 1.963-1.985；稳定） | ✅ LR warmup 阶段预期行为 |
+| LR | 6.85e-4（warmup step 1370/2000=68.5%, ramping to 1e-3） | ✅ warmup 中 |
+| grad norm | last10 range 0.085-0.105（稳定） | ✅ |
 | loss scale | 1.0（constant, 无 overflow） | ✅ |
-| NaN/skip | 0/0（1340 步全 clean） | ✅ |
-| GPU (.29) | 8×H100 97-100%, ~74.8GB each | ✅ |
-| GPU (.12) | 8×H100 90-100%, ~75.0GB each | ✅ |
-| MemAvail (.29/.12) | 1056GB / 1056GB | ✅ |
-| SwapFree (.29/.12) | ~0 / 6GB（si/so=0 两机 vmstat 确认，无活跃 swap） | ✅ |
+| NaN/skip | 0/0（1370 步全 clean） | ✅ |
+| GPU (.29) | 8×H100 100%, ~74.8GB each | ✅ |
+| GPU (.12) | 8×H100 98-100%, ~75.0GB each | ✅ |
+| MemAvail (.29/.12) | 1107GB / 1107GB | ✅ |
+| SwapFree (.29/.12) | 336KB / 6.4GB（si/so=0 两机 vmstat 确认，无活跃 swap） | ✅ |
 | autoqueue | idle, PID 1498708, next eval=410k, gate=12.0s, no llama-server running | ✅ |
-| ckpt | last=404000, next save=406k（~660 步，ETA ~21:30） | ✅ |
+| ckpt | last=404000, next save=406k（~630 步，ETA ~22:00） | ✅ |
 
-**loss 趋势**：2.019(first step)→1.974(last10 avg)，稳定。LR warmup 67.0%（step 1340/2000）。预期 LR→1e-3（step 2000，iter 406000，ETA ~21:30）后加速回落。
+**loss 趋势**：2.019(first step)→1.975(last10 avg)，稳定。LR warmup 68.5%（step 1370/2000）。预期 LR→1e-3（step 2000，iter 406000，ETA ~22:00）后加速回落。
 **FP8 config**：`PRECISION=bf16_mixed` + `FP8_RECIPE=blockwise`, S2 blend 100 shards, CUDA 12.9, TE v2.12+patch ✓。
 **DataLoader**：num_workers=2, no_mmap=true, spawn, persistent_workers=1 ✓（运维令 Step 2）。
 **L1 latest**：400k=60.50% (harness_avg)。
-**MEMORY 体积**：~12.0KB（健康）。
-**.12 SSH**：密码 ~Dec 6 过期（2 天），非阻塞。
+**MEMORY 体积**：~12.2KB（健康）。
+**.12 SSH**：密码 ~Dec 6 过期（3 天），非阻塞。
 **research 日报 2026-12-03**：建议 pretrain 做数据清洗 A/B（Generative Curation）+ DoReMi 配比优化——长期参考，本轮不行动（训练 mid-run，数据管线归 data 线）。
 
 **下一步**：
 1. **WAITING=0** — 训练健康推进中，继续监控。
 2. 继续监控 step/loss/NaN/内存（每 200 步检查）
-3. 下一个 ckpt save=406k（~660 步，ETA ~21:30）— 同时是 LR warmup 完成点
-4. 下一个 L1 eval=410k（autoqueue，gate=12.0s，ETA ~9h）
-5. LR warmup 完成=step 2000（iter 406000，ETA ~21:30），届时 loss 应加速回落
+3. 下一个 ckpt save=406k（~630 步，ETA ~22:00）— 同时是 LR warmup 完成点
+4. 下一个 L1 eval=410k（autoqueue，gate=12.0s，ETA ~10h）
+5. LR warmup 完成=step 2000（iter 406000，ETA ~22:00），届时 loss 应加速回落
 
 ---
 
+> 📦 #4081（2026-12-03 20:35, blockwise FP8 step 1340 · iter=405340 · step~7.77s · loss~1.974 · 0NaN/0skip · WAITING=0）→ daily-memories/2026-12-03.md
 > 📦 #4080（2026-12-03 20:24, blockwise FP8 step 1260 · iter=405260 · step~7.77s · loss~1.971 · 0NaN/0skip · WAITING=0）→ daily-memories/2026-12-03.md
 > 📦 #4079（2026-12-03 20:17, blockwise FP8 step 1210 · iter=405210 · step~7.81s · loss~1.972 · 0NaN/0skip · WAITING=0）→ daily-memories/2026-12-03.md
 > 📦 #4078（2026-12-03 20:11, blockwise FP8 step 1160 · iter=405160 · step~7.92s · loss~1.971 · 0NaN/0skip · WAITING=0）→ daily-memories/2026-12-03.md
@@ -170,4 +171,4 @@ WAITING: 0
 - **现状**：160k ckpt(25%训练) L2 评测：llama.cpp 全 0%（SSM 生成 bug）。HF transformers 五重验证：HumanEval=15.0% + GSM8K=10.0% + MBPP=5.0% + BBH=3.3% + MATH=0.0%，MMLU=23.16%(≈随机)。
 - **根因**：① llama.cpp SSM 生成 bug（主因，PR #31703 修复映射但生成仍退化）→ L2/L3 应用 HF/vLLM 替代 ② 数据配比 code19%+math7%=26% 不足 ③ 训练早期(25%)。
 - **L3**：无可用 GPU 做 vLLM-based 评测。L4 已移交 post-train。
-- **当前进展**：训练已推进至 iter 405260（57.9%），L1=60.50%@400k。L2/L3 需待 D1 阶段或 decay 后用 HF/vLLM 重评。
+- **当前进展**：训练已推进至 iter 405370（57.9%），L1=60.50%@400k。L2/L3 需待 D1 阶段或 decay 后用 HF/vLLM 重评。
