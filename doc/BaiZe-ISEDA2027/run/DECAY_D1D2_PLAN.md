@@ -658,10 +658,10 @@ THUDM/LongAlign-Instruct               0.05   long_instr
 6. ✅ D1 TSV 权重重新分配（13 源 / 1.00 合计 / SFT:PT=70:30）
 7. ✅ NuminaMath-CoT 许可证更正（Apache 2.0）
 8. ✅ Magpie-Agent 移除（不存在于 HF）
-9. ⏳ 8 源分词（待 S2 step≤7.4s 稳定后启动）
-10. ⏳ pre-blend 合并（分词后）
-11. ⏳ 实际 4 列 TSV 生成（分词后按实际路径）
-12. ⏳ gen_blend --verify 验证
+9. 🔄 8 源分词 — 7/8 DONE（AgentTrove 61G ✅ / AgentInstruct 8.4M ✅ / CodeContests 56M ✅ / Magicoder 153M ✅ / MetaMathQA 340M ✅ / NuminaMath-CoT 1.6G ✅ / OpenMathInstruct-2 31G ✅），1 RUNNING（OpenCodeReasoning re-tok PID 1026434 on .12, .bin=21G/~24.5G, no .idx yet）
+10. ✅ pre-blend 合并 — SFT pre-blend ALL DONE（sft2605 16 shards 70G + agent2609 8 shards 22G + sftagent2609 combined 12 shards 22G）；PT 源复用 S2 pre-blend
+11. ✅ 实际 4 列 TSV 生成 — `code/baize-llm/configs/blend_d1_template.tsv`（22 源 / prop=1.000 / SFT:PT=70:30），⏳ OCR re-tok 完成后路径最终确认
+12. ⏳ gen_blend --verify 验证 — 待 OCR re-tok 完成（.idx 产出后）
 13. ⏳ CP=2 冒烟测试（D1 期间）
 14. ⏳ 数据过渡 blend 验证（2 步阶梯过渡）
 15. ⏳ 固定评测口径与脚本

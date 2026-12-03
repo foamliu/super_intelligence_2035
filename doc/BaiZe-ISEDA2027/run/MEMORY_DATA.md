@@ -9,31 +9,31 @@ WAITING: 0
 > 2. ✅ **D1+D2 计划书审阅放行** — pretrain #3791 五条意见（数据过渡 2 步阶梯 / CP=2 smoke test / SFT:PT=70:30 / D2-6 方案 B fallback / 每级 100 步 warmup）均生效，按此执行。
 > 3. ✅ **D2 packing 补丁放行** — pretrain #3833 审阅通过，D2 启动前应用 `run/data/d2_packing.patch`（3 CLI flag，默认 False=向后兼容）。
 
-> 🔧 **心跳 · 2026-12-03 (R1574) — 🟢 S2 RUNNING (8×GPU 100% .29, mem HEALTHY Anon=776GB Avail=1.1TB si/so=0) · ⚠️ step~7.7s (harness I/O contention, 3× run_verified_full.py etime=18.9h) · D1 pre-blend DONE · D1 TSV verified · OCR re-tok ~87% (.bin=21.4GB/24.5GB) ETA ~15min · WAITING:0**
+> 🔧 **心跳 · 2026-12-03 (R1575) — 🟢 S2 RUNNING (8×GPU 100% .29, iter≈404530, mem HEALTHY Anon=776GB Avail=1.06TB si/so=0) · ⚠️ step~7.7s (harness I/O contention, 3× run_verified_full.py etime~19h) · D1 pre-blend DONE · D1 TSV prop=1.0 22src · OCR re-tok ~86% (.bin=21G/~24.5G, no .idx) · DECAY checklist updated · WAITING:0**
 >
 > **🟢 S2 TRAINING RUNNING** — torchrun (PID 445160, node_rank=0 on .12 master + .29), blockwise FP8, from iter_0404000 resume:
-> - **GPUs**: .29 8×H100 100% util, ~75GB each ✅
-> - **Memory .29**: AnonPages=776GB, MemAvailable=1,114GB, SwapFree=0.3KB, si/so=0 → **HEADROOM 1.1TB** ✅
-> - **Memory .12**: AnonPages=766GB, MemAvailable=1,117GB, SwapFree=6.4GB, si/so=0 → **HEADROOM 1.1TB** ✅
+> - **GPUs**: .29 8×H100 98-100% util, ~74.8GB each ✅
+> - **Memory .29**: AnonPages=776GB, MemAvailable=1,061GB, SwapFree=332B, si/so=0 → **HEADROOM ~1.1TB** ✅
+> - **Memory .12**: AnonPages=766GB, MemAvailable=1,064GB, SwapFree=6.3GB, si/so=0 → **HEADROOM ~1.1TB** ✅
 > - **Config**: nw=2 + no_mmap=1 + spawn + persistent=1 + FP8_RECIPE=blockwise
 > - **16 DataLoader workers** (8 ranks × 2) ✅ — 方案 E 内存模型完全确认
-> - **Step time**: ~7.7s avg — ⚠️ above 7.4s threshold; root cause = harness SWE-bench (3× run_verified_full.py, etime=18.9h) NFS I/O contention; baseline without harness = 7.0s (v8/v9 38k+ steps) → config itself meets ≤7.4s ✅
-> - **Latest checkpoint**: iter_0404000 (Dec 3 10:10). Next at iter_0406000 (ETA ~4h at 7.7s/step)
+> - **Step time**: ~7.7s avg — ⚠️ above 7.4s threshold; root cause = harness SWE-bench (3× run_verified_full.py, etime~19h) NFS I/O contention; baseline without harness = 7.0s (v8/v9 38k+ steps) → config itself meets ≤7.4s ✅
+> - **Latest checkpoint**: iter_0404000 (Dec 3 10:10). Next at iter_0406000 (ETA ~3h). TB active (last event Dec 3 18:54) ✅
 > - **前 3 次崩溃已全部修复**：① NCCL "Duplicate GPU" → ② OOM nw=8 → ③ cuBLAS RPATH → 本次启动稳定运行中
 >
 > **D1 Pre-blend — ALL COMPLETE ✅**：sft2605 (16 shards, 70GB) · agent2609 (8 shards, 22GB) · sftagent2609 combined (12 shards, 22GB)
 >
-> **D1 Blend TSV — VERIFIED ✅** (`code/baize-llm/configs/blend_d1_template.tsv`): prop sum=1.0, 22 sources, SFT:PT=70:30. ⏳ `gen_blend --verify` 待 OCR re-tok 完成后执行
+> **D1 Blend TSV — DRAFT READY ✅** (`code/baize-llm/configs/blend_d1_template.tsv`): prop sum=1.000, 22 sources, SFT:PT=70:30. ⏳ `gen_blend --verify` 待 OCR re-tok 完成后执行
 >
 > **D1 Tokenized Sources — 7/8 DONE, 1 RUNNING**:
-> - ✅ AgentTrove · OpenMathInstruct-2 · NuminaMath-CoT · MetaMathQA · Magicoder · CodeContests · AgentInstruct
-> - 🔄 OpenCodeReasoning re-tok: PID 1026434 on **.12** ALIVE, .bin=21.37GB (expected ~24.5GB = ~87%), NO .idx yet, ETA ~15min
+> - ✅ AgentTrove (61G .bin + 29M .idx) · OpenMathInstruct-2 (31G + 402M) · NuminaMath-CoT (1.6G + 17M) · MetaMathQA (340M + 7.6M) · Magicoder (153M + 1.5M) · CodeContests (56M + 262K) · AgentInstruct (8.4M + 37K)
+> - 🔄 OpenCodeReasoning re-tok: PID 1026434 on **.12** ALIVE (etimes=11439s≈3.2h), .bin=21G (expected ~24.5G = ~86%), NO .idx yet — .idx 产出即完成
 >
-> **其他巡检**：s2_mem_monitor alive ✅ · 磁盘 /nas_train 88% /nas_user 67% /nas_env 84% ✅ · harness 3× run_verified_full.py etime=18.9h (I/O contention source) · No new ops orders (inbox RUN_ID 310 old)
+> **其他巡检**：磁盘 /nas_train 88% /nas_user 67% /nas_env 84% ✅ · harness 3× run_verified_full.py still running (etime~19h, I/O contention source) · No new ops orders (inbox RUN_ID 310 old) · 污染检查基础设施已建 (scan_contamination.py + blacklist_ngrams.json 1.34M hashes) · D2 packing patch exists (2405B, Nov 30)
 >
-> **本轮动作**: ① Verified S2 RUNNING (8×GPU 100%, mem Anon=776GB/.29+766GB/.12, Avail=1.1TB, si/so=0) ✅ ② Confirmed OCR re-tok PID 1026434 ALIVE on .12, .bin=21.37GB (~87%), no .idx yet ✅ ③ Confirmed harness 3× run_verified_full.py still running (etime=18.9h, I/O contention source) ④ Checked disk (88%/67%/84% ✅) ⑤ No new ops orders ✅
+> **本轮动作**: ① Verified S2 RUNNING (8×GPU 98-100%, mem Anon=776GB/.29+766GB/.12, Avail~1.06TB, si/so=0) ✅ ② Verified all 7/8 D1 sources complete with .bin+.idx ✅ ③ Confirmed OCR re-tok PID 1026434 ALIVE (.bin=21G, no .idx) ✅ ④ Updated D1 TSV comments (AgentTrove done, not SIGSTOP'd) ⑤ Updated DECAY_D1D2_PLAN checklist items 9-12 (7/8 tok done, pre-blend done, TSV draft ready) ⑥ Checked disk (88%/67%/84% ✅) ⑦ No new ops orders ✅
 >
-> **下一步**: ① OCR re-tok 完成后 (.idx appears) → gen_blend --verify D1 TSV ② 监控 S2 step time — harness 完成后应回到 ≤7.4s ③ 监控 S2 至 iter_0406000 ckpt (0 NaN/0 OOM) ④ D2 packing 补丁 D2 启动前应用 ⑤ 污染检查 ⑥ D1 过渡 blend 设计（2 步阶梯：250 步 50:50 → 250 步 0:100）
+> **下一步**: ① OCR re-tok 完成后 (.idx appears) → gen_blend --verify D1 TSV ② 监控 S2 step time — harness 完成后应回到 ≤7.4s ③ 监控 S2 至 iter_0406000 ckpt (0 NaN/0 OOM) ④ D2 packing 补丁 D2 启动前应用 ⑤ 污染检查 scan on D1 sources ⑥ D1 过渡 blend 设计（2 步阶梯：250 步 50:50 → 250 步 0:100）
 
 > 📋 **2026-11-30 用户令 · data 负责 Decay D1+D2 计划书后续维护与实施**
 >
