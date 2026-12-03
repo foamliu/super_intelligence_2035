@@ -1,28 +1,25 @@
 WAITING: 0
 
-## 进度快照（#4034 · 2026-12-03 10:24）
+## 进度快照（#4035 · 2026-12-03 10:52）
 
-**S2 训练健康**：✅ HEALTHY (0NaN/0skip, loss~1.488 stable, GPU 95-100%) — iter=404110/700000 (57.7%, +70 from #4033), loss avg10≈1.488 (range 1.4806-1.5026; last=1.4806@404110), GPU .29 8/8 95-100%; **step avg10≈7709ms ABOVE 7400ms HARD GATE ⚠️ RE-ESCALATED** (was 7500ms ⚠️ in #4033; 7/10≥7500ms ↑ from 4/10; **2/10≥8000ms RETURNED** ↑ from 0/10; spikes@404060=8189ms+404070=8422ms; max=8422.2, min=7307.2, last=7346.7); grad norm 0.078-0.089 normal; **400k eval DONE ✅ 60.50%**; **404k ckpt SAVED ✅**; pretrain read-only per 11-28 exception
-- step avg10≈7709ms (window 404020-404110: 7664.8/7679.9/7376.8/7845.5/8189.1/8422.2/7768.6/7307.2/7489.3/7346.7; **7/10≥7500ms, 2/10≥8000ms, max=8422.2, min=7307.2, last=7346.7**) | loss avg10≈1.488 (range 1.4806-1.5026; last=1.4806@404110) | 0NaN/0skip ✅ (54110+ clean) | grad norm 0.078-0.089 normal
-- GPU .29: 8/8 95-100% ~73-74GB/81GB ✅ | LR=1e-3 (S2 stable) | loss-scale=1.0
-- 系统内存 .29: MemAvail≈995G ↑ from 948G | swap 7G/8G (si/so=0) ✅ | load .29=25.05 (↑ from 22.44 in #4033)
-- **0 docker** | pretrain_launcher .29 PID 78322 alive ~4.6d | autoqueue PID 1952828 alive ~4.4d | **no llama-server** (eval idle) | **harness ablation on .29** (~8 cline/bun procs)
+**S2 训练 CRASH → RECOVERY**：🔴 CRASH at iter~404205 (FP8 tensorwise overflow → Inf in grad norm, first in 54110+ clean iters) → pretrain_launcher died on .29 → .12 worker hung on NCCL_BLOCKING_WAIT → killed .12 remnant → attempted restart #1 FAILED (tokenizer_eod symlink missing: `data/` dir deleted, likely zhulong eval cleanup) → FIXED: `ln -sf .../mamba2_hybrid_2b/tokenizer_eod .../data/tokenizer_eod` → restart #2 @ 10:48:57 from iter_0404000 → ckpt loaded (4854ms) → data iterators built (65-121s) → GPUs 100% 72GB → **first iteration imminent**
+- **崩溃时刻**：~10:33 (loop wake time); iter=404205; root cause=FP8 tensorwise grad overflow (Inf); 54110+ clean iters prior
+- **修复项**：① killed .12 hung worker (PID 1520512→577476); ② restored missing tokenizer symlink; ③ restarted from iter_0404000
+- **重启命令**：`BLEND_TSV=.../blend_s2_preblend.tsv bash code/baize-llm/scripts/train.sh s1` (PID 2023336, started 10:48:57)
+- **验收五项**：① iter 续上=404000 (ckpt resume) ✅ | ② step ≤7.4s=PENDING (first iter not yet logged) | ③ loss 正常=PENDING | ④ 0 NaN=PENDING | ⑤ 0 skip=PENDING
+- GPU .29: 8/8 100% ~72GB/81GB ✅ | GPU .12: 7/8 100% ~16GB (GPU0 still loading) | LR=1e-3 (S2 stable) | loss-scale=1.0
+- pretrain_launcher .29 PID 2023336 (train.sh) alive ~3min | **autoqueue DEAD** (was PID 1952828, killed in crash) | **no llama-server** | harness ablation on .29
 
-**Step time 趋势**：avg10≈7709ms **ABOVE 7400ms HARD GATE ⚠️ RE-ESCALATED +209ms** (was 7500ms ⚠️ in #4033, 7625ms ⚠️ in #4032, 7314ms ✅ in #4031, 7579ms ⚠️ in #4030, 7365ms ✅ in #4029). Window 404020-404110: **7/10 ≥7500ms (↑ from 4/10); 2/10 ≥8000ms (↑ from 0/10 — spikes RETURNED at 404060=8189ms+404070=8422ms)**. Trend: #4029=7365(✅)→#4030=7579(⚠️)→#4031=7314(✅)→#4032=7625(⚠️)→#4033=7500(⚠️ -125ms)→#4034=7709(⚠️ +209ms RE-ESCALATED). **Assessment: Step time re-escalated — 8000ms+ spikes returned (0→2), avg10 up 209ms. The improvement seen in #4033 was transient. Load .29=25.05 (↑ from 22.44) indicates increased CPU/I/O contention, likely from harness ablation on .29. Training core remains healthy: 0NaN/0skip 54110+ clean, loss stable 1.488 (no drift), GPU 95-100%, grad norm 0.078-0.089 normal. si/so=0, no docker, no eval, MemAvail 995G. Per 11-26 user令: step >7.4s → record ⚠️, do not hard-push. Per 11-28 exception: pretrain read-only — continue monitoring.**
-
-**Loss**：avg10≈1.488 (range 1.4806-1.5026). Last=1.4806@404110. Stable — no drift.
-**Grad norm**：0.078-0.089 normal. All within expected range.
-
-**L1 评测**：**400k DONE ✅ harness_avg=60.50%** (arc_c=36/easy=64/boolq=65/hellaswag=51/obqa=39/piqa=76/sciq=87/wino=66) | 390k=60.62% | eval_next=410k (ETA ~23:00 Dec 3, ~12.5h from now)
-- autoqueue PID=1952828 alive (~4.4d), eval_running=none (idle, next check 300s)
+**L1 评测**：**400k DONE ✅ harness_avg=60.50%** | 390k=60.62% | eval_next=410k (autoqueue needs restart after training stabilizes)
+- autoqueue PID=1952828 DEAD (crash) — will restart after training confirmed healthy
 
 **待决策（✅ 全部放行 · 2026-12-02 用户令）**：D1 LR 1e-3→1e-5(100x) / D2 1e-5 恒定 / D2-6 YaRN 5e-6(200步) — 已放行 | D1+D2 计划书 #3791 五条意见 — 已放行 | D2 packing 补丁 #3833 审阅通过 — 已放行
 
-**Research 日报**：2026-12-03 daily — Generative Curation paper. Not actionable in current monitoring round — D1/D2 follows S2 completion (~700k).
+**Research 日报**：2026-12-03 daily — Generative Curation paper. Not actionable — D1/D2 follows S2 completion (~700k).
 
-**当前动作**：只读监控（S2 iter=404110; step avg10≈7709ms ABOVE 7400ms HARD GATE ⚠️ RE-ESCALATED +209ms (was 7500ms ⚠️ in #4033; 7/10≥7500ms ↑ from 4/10; 2/10≥8000ms RETURNED ↑ from 0/10; spikes@404060=8189ms+404070=8422ms; max=8422.2, min=7307.2, last=7346.7); 0NaN/0skip 54110+ clean; loss~1.488 stable (last=1.4806); GPU .29 8/8 95-100%; load .29=25.05↑ from 22.44; 404k ckpt SAVED ✅ (save took 3398ms); 400k eval DONE 60.50%; autoqueue idle eval_next=410k; MemAvail≈995G↑ si/so=0; 0 docker; no llama-server; harness ablation ~8 procs on .29; pretrain_launcher PID 78322 alive ~4.6d; autoqueue PID 1952828 alive ~4.4d; grad norm 0.078-0.089; latest ckpt=404k; next ckpt 406k ETA ~10:30 Dec 3 (~6min away); eval_next=410k ETA ~23:00 Dec 3 (~12.5h away); pretrain read-only）
+**当前动作**：训练恢复中 — 从 iter_0404000 resume（FP8 overflow crash @404205 → tokenizer symlink fix → restart @10:48:57）; GPUs 100% 72GB; ckpt loaded + data built; first iter imminent; autoqueue DEAD needs restart after training stable
 
-**下一步**：Continue read-only monitoring. Watch: ① step time: avg10=7709ms ⚠️ RE-ESCALATED above 7400ms gate — 8000ms+ spikes returned (2/10); if persists at ≥8000ms for multiple rounds → ⚠️ 待运维处理; if drops below 7400ms → normal; ② 406k ckpt save (~10:30 Dec 3, ~6min away); ③ 410k eval (~23:00 Dec 3, ~12.5h away); ④ loss avg10=1.488 — watch if drifts above 1.51; ⑤ load .29=25.05↑ from 22.44 — harness contention increasing; ⑥ data v4 watcher may SIGSTOP AgentTrove on .12 if avg10 stays >7400ms. D1/D2 follows S2 completion (~700k).
+**下一步**：① verify first iteration appears (step time + loss + 0NaN/0skip); ② if step ≤7.4s → restart autoqueue for 410k eval; ③ if step >7.4s → record ⚠️ and monitor; ④ watch loss for abnormal spike (S2 blend switch already applied, first 100 steps critical); ⑤ commit + push this recovery record. D1/D2 follows S2 completion (~700k).
 
 ---
 
