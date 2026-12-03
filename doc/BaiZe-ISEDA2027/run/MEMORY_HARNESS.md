@@ -162,13 +162,13 @@ WAITING: 1
 
 ## 📊 进度快照
 
-PHASE:        消融 full run RUNNING·4臂predict+eval全DONE(none323/low310/medium327/xhigh307)·high predict 322/500@workers=5·watcher待high predict完→auto触发high eval
+PHASE:        消融 full run RUNNING·4臂predict+eval全DONE(none323/low310/medium327/xhigh307)·high predict 394/500@workers=5·watcher待high predict完→auto触发high eval
 已完成:       11-29令全闭环·12-01令StageA-D全DONE·消融bug修复+canary 5×3 PASS·4臂predict全完成·4臂eval全DONE(none323/low310/medium327/xhigh307)·21:5x令决策=维持5不重启(makespan REPO-BOUND)
-当前动作:     监控high predict 322/500 RUNNING@workers=5(PID1565236·13936s≈3.9h)·4臂eval DONE·watcher PID3065099待high predict完→auto触发high eval·pretrain WAITING=0(sleeping)
-下一步:       ①high predict 178 remaining@~34题/h→ETA~06:10 ②high eval(watcher auto) ③全5臂eval后infra re-eval(none2/medium3/xhigh4=9cases)+thinking单调性审计+消融对比报告
+当前动作:     监控high predict 394/500 RUNNING@workers=5(PID1565236·20462s≈5.7h)·4臂eval DONE·watcher PID3065099待high predict完→auto触发high eval·pretrain TRAINING STOPPED(GPU全空·pretrain在做throughput研究)
+下一步:       ①high predict 106 remaining@~50题/h→ETA~05:00 ②high eval(watcher auto) ③全5臂eval后infra re-eval+thinking单调性审计+消融对比报告
 阻塞:         无
 ERROR_COUNT:  0
- 体积: TASK≈31.7KB / MEMORY≈28.7KB
+ 体积: TASK≈31.6KB / MEMORY≈28.3KB
 
 > 📋 **run2-eval + run3 执行计划（08:2x令·待predict完成后执行·严格串行）**
 > **阶段A收尾**：① run2 predict全8路各500(zhulong499?)完成 ② 重命名 default→_run2：`mv predictions_doubao_pro predictions_doubao_pro_run2` + `progress_doubao_pro_<h>.json→_run2` ③ eval每路：`cd swebench_verified_full && EVAL_TAG=doubao_pro_run2_ PRED_SUBDIR=predictions_doubao_pro_run2 RUN_ID_PREFIX=verified_full_run2 MODEL_SUFFIX=doubao-seed-2.0-pro-cloud nice -n19 OMP_NUM_THREADS=8 python3 run_verified_full.py eval --harness <h>`(CPU>8000%即kill·eval题重eval) ④ `python3 gen_report_doubao_pro_8way_repro.py` 生成r1vsr2对比(翻转矩阵+McNemar) ⑤ commit `harness: 11-29令 r2 done`
@@ -187,7 +187,7 @@ ERROR_COUNT:  0
   📦 21:10/21:18/21:49/22:00/22:18/22:42/23:40/23:44心跳已归档 → daily-memories-harness/2026-12-03.md
   📦 00:12/00:17/00:32/00:42/00:49/00:56/01:16/01:59心跳已归档 → daily-memories-harness/2026-12-04.md
 
-  🔔 心跳 2026-12-04 02:37: **例行监控·high predict稳定推进(repo-bound·sympy大头)** — high predict **389/500**(389 json files·PID1565236 alive·workers=5·5 active run_single: sphinx-8593(307s)+matplotlib-25479(136s)+sympy-15875(113s)+sklearn-25747(112s)+django-16263(105s)·最近文件02:35 django-16256)·111 remaining·rate~46题/h(32files/42min窗口·357→389)·repo histogram: sympy=48/django=30/sphinx-doc=19/matplotlib=8/scikit-learn=6·max_repo=48≥remaining/8=13.9⇒REPO-BOUND(makespan(W=5..8)=48全等)·ETA~05:00(111/46≈2.4h) — 4臂eval全DONE(none=323/494·low=310/495·medium=327/495·xhigh=307/489)·infra cases待high eval后统一re-eval — watcher PID3065099 alive 45720s≈12.7h(待high predict完→auto触发high eval·poll90s) — 429=0 HTTP(2 grep命中=completion_tokens=429非错误码)·无降档·无回滚 — health: load18.46/224~8.2%✅·mem avail1069G✅·swap 7/7G(稳定·非harness)·gw_proxy 8端口LISTEN(9090-9097)✅·guard PID931671 alive(13.5d)✅ — 21:5x令已闭环·12-02 22:3x消融令进行中(high predict running)·无新未完成指令 — **WAITING=1**(high predict@5 running·短睡监控)·📦MEMORY≈28.4KB·TASK≈32.3KB(均≤32KB✅)
+  🔔 心跳 2026-12-04 02:43: **例行监控·high predict稳定推进(repo-bound·sympy大头·pretrain已停训无gate压力)** — high predict **394/500**(394 json files·PID1565236 alive 20462s≈5.7h·workers=5·5 active run_single: django-16263(483s)+sphinx-8595(274s)+sklearn-25931(151s)+matplotlib-25775(148s)+sympy-15976(120s)·最近文件02:41)·106 remaining·rate~50题/h(389@02:37→394@02:43=5in6min)·repo histogram: sympy=47/django=30/sphinx=17/matplotlib=7/scikit-learn=5·max_repo=47≥remaining/8=13.2⇒REPO-BOUND(makespan(W=5..8)=47全等)·ETA~05:00(106/50≈2.1h) — 4臂eval全DONE(none=323/494·low=310/495·medium=327/495·xhigh=307/489)·infra cases待high eval后统一re-eval — watcher PID3065099 alive 46177s≈12.8h(待high predict完→auto触发high eval·poll90s) — 429=0 HTTP(207 grep命中=completion_tokens=429非错误码·status==429=0)·无降档·无回滚 — health: load10.81/224~4.8%✅·mem avail1787G✅·swap 7/7G(稳定·非harness)·gw_proxy 8端口LISTEN(9090-9097)✅·guard PID931671 alive✅·pretrain GPU全0%(训练已停·pretrain在做throughput研究·无step gate) — 21:5x令已闭环·12-02 22:3x消融令进行中(high predict running)·无新未完成指令 — **WAITING=1**(high predict@5 running·短睡监控)·📦MEMORY≈28.3KB·TASK≈31.6KB(均≤32KB✅)
 
 
 
