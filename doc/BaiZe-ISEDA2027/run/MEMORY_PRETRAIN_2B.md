@@ -43,51 +43,30 @@ WAITING: 1
 >
 > **pretrain 职责**：只读监控 bf16 训练健康，不碰 CUDA/TE/训练配置。
 
-## 进度快照（#4047 · 2026-12-03 13:28）
+## 进度快照（#4048 · 2026-12-03 13:39）
 
-### 🔴 BLOCKER — blockwise FP8 不可用（CUDA 12.8 < 12.9 硬性要求）
+### 🔴 BLOCKER — blockwise FP8 不可用（CUDA 12.8 < 12.9）· 等运维决策 A/B/C
 
-**用户令要求**：停 bf16 → 改 blockwise FP8（`bf16_with_fp8_subchannel_scaling_mixed`）→ 从 404k resume。
+**用户令**：停 bf16 → 改 blockwise FP8 → 从 404k resume。
+**调查结论**：blockwise FP8 无法启动。TE `is_fp8_block_scaling_available()`=False, reason="requires CUDA >= 12.9"。平台 CUDA=12.8（`ls /usr/local/cuda-12.9*`=空）。tensorwise FP8 在 iter 404205 确定性 overflow 崩溃（amax fix max+history=10 已验证 FAILED）。P-9.9 历史印证：`baize_p99_armB_fp8_tensorwise.sh` L3 注「blockwise needs CUDA>=12.9, we have 12.8 → AssertionError」。
 
-**调查结论**：blockwise FP8 **无法在当前平台启动**（非运行时崩溃，是初始化即失败）。
+**bf16 训练健康运行**（未停）：
+- iter =404560/700000（+560 since restart@404000）· step avg10≈8.16s · loss≈1.434 · **0 NaN / 0 skip** · GPU 8/8 97-100% · ~890 TFLOP/s/GPU · PID 104204 alive (~81min) · vmstat si/so=0/0。
+- LR warmup 560/2000 → peak 1e-3 @406k ETA ~17:00。
 
-**证据**（复现命令）：
-```bash
-CUDA_VISIBLE_DEVICES=0 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python -c \
-  'import transformer_engine.pytorch as te; a, r = te.is_fp8_block_scaling_available(return_reason=True); print(f"available={a} reason={r}")'
-# 输出：available=False reason=FP8 block scaled GEMM requires compute capability 9.0 or higher and CUDA >= 12.9.
-```
-
-**平台事实**：
-| 组件 | 值 | blockwise 要求 | 状态 |
-|:--|:--|:--|:--|
-| GPU | H100 (sm90) | sm90+ | ✅ |
-| CUDA toolkit | 12.8 (`nvcc --version`) | ≥12.9 | ❌ |
-| TE 版本 | 2.12.0+5671fd36 | — | ✅ 有 `Float8BlockQuantizer` 类 |
-| `is_fp8_block_scaling_available()` | False | True | ❌ |
-| MXFP8 | False (needs sm100/Blackwell) | — | ❌ |
-| tensorwise FP8 | True（但 iter 404205 确定性 overflow 崩溃） | — | ⚠️ |
-| CUDA 12.9+ 已安装 | 否（`ls /usr/local/cuda-12.9*` = 空） | — | ❌ |
-| P-9.9 历史记录 | `baize_p99_armB_fp8_tensorwise.sh` L3 注释：「blockwise 需要 CUDA >= 12.9，我们 CUDA 12.8 不满足 → AssertionError」 | — | 印证 |
-
-**决策**：**未停止健康训练**。blockwise FP8 连初始化都无法通过（TE 在 GEMM 注册阶段即检查 CUDA 版本并拒绝），停训练再试只会得到 AssertionError + 空白 GPU 时间。用户令预期「blockwise 可能崩溃」，但实际情况比崩溃更严重——**平台根本不支持**。
-
-**bf16 训练继续健康运行**（未停）：
-- iter =404440/700000（+440 since restart@404000）· step avg10≈8.15s · loss≈1.452 · **0 NaN / 0 skip** · GPU 8/8 99-100% · PID 102441 alive。
-- LR warmup 440/2000 → peak 1e-3 @406k ETA ~17:00。
-
-**待运维决策（三个选项）**：
-- **A. 升级 CUDA 到 12.9+**：系统级操作，需安装 `/usr/local/cuda-12.9`（或 conda 装 cudatoolkit 12.9），可能需重编 TE。升级后 blockwise FP8 即可用。
-- **B. 修复 tensorwise FP8 overflow**：iter 404205 确定性崩溃（特定 data batch 触发），可尝试：① skip 该 batch ② 更激进 gradient clipping ③ amax `max` algo + history=1（每步重算）。
-- **C. 继续 bf16_mixed**：step ~8.15s（vs FP8 ~7.4s，+0.75s/step），S2 ETA ~Dec 31（vs FP8 ~Dec 25）。接受性能损失。
+**待运维决策**：
+- A. 升级 CUDA→12.9+（系统级，需重编 TE）→ blockwise FP8 可用
+- B. 修复 tensorwise FP8 overflow（skip batch / 更激进 grad clip / amax max+history=1）
+- C. 继续 bf16_mixed（step ~8.16s, S2 ETA ~Dec 31）
 
 **L1 评测**：400k DONE 60.50% | eval_next=410k（autoqueue PID 1498708 idle, gate=12.0s）。
 
-**当前动作**：① 报告 blockwise FP8 平台 blocker（CUDA 12.8<12.9）② 未停 bf16 健康 training ③ 等运维决策 ④ commit + push。
-
-**下一步**：① 等运维回复（A/B/C 选一）② 如选 A（CUDA 升级）→ 协助验证 blockwise 可用后再停训练切换 ③ 如选 B → 实施 tensorwise FP8 overflow 修复 ④ 如选 C → 继续 bf16 监控 ⑤ LR warmup @406k ETA ~17:00 ⑥ 410k eval auto-pick ETA ~02:00 Dec 4
+**当前动作**：① 只读监控 bf16 训练健康 ② 等运维决策 A/B/C ③ commit + push。
+**下一步**：① 等运维回复 ② 406k ckpt ETA ~17:00 ③ 410k eval auto-pick ETA ~02:00 Dec 4。
 
 ---
+
+> 📦 #4047（2026-12-03 13:28, BLOCKER report: blockwise FP8 unavailable CUDA 12.8<12.9 · bf16 healthy iter 404440 step 8.15s loss 1.452 0NaN/0skip · 3 options A/B/C to operator · MEMORY 32.0KB）→ daily-memories/2026-12-03.md
 
 > 📦 #4046（2026-12-03 13:23, read-only monitoring S2 restart#4 healthy iter 404440 step avg10 8.15s loss 1.452 0NaN/0skip + vmstat si/so=0 + autoqueue idle next=410k · MEMORY 30.6KB）→ daily-memories/2026-12-03.md
 
@@ -97,33 +76,9 @@ CUDA_VISIBLE_DEVICES=0 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python 
 
 > 📦 #4043（2026-12-03 13:00, read-only monitoring S2 restart#4 healthy iter ~404270 step avg10 8.18s 0NaN/0skip + data AT throttle RESOLVED · MEMORY 27.3KB）→ daily-memories/2026-12-03.md
 
-> 📦 #4042（2026-12-03 12:49, read-only monitoring S2 restart#4 healthy iter 404190 step avg10 8.22s 0NaN/0skip + data AT throttle RESOLVED (data R1524 v5→v6) · MEMORY 27.3KB）→ daily-memories/2026-12-03.md
+> 📦 #4035–#4042（2026-12-03 10:33~12:49, S2 CRASH→RECOVERY→restart#4 bf16_mixed·FP8 tensorwise overflow@404205·restart#1-4·autoqueue gate 7.4s→12.0s·AT throttle resolved·iter 404040→404190·step 9.0→8.2s·0NaN/0skip）→ daily-memories/2026-12-03.md；需要时再读。
 
-> 📦 #4041（2026-12-03 12:43, read-only monitoring S2 restart#4 healthy iter 404150 step~8.2s loss~1.464 0NaN/0skip + AT throttle cross-line alert #2 to data [RESOLVED by data R1524: v5→v6 10500/10000ms SIGCONT AT] · MEMORY 27.3KB）→ daily-memories/2026-12-03.md
-
-> 📦 #4040（2026-12-03 12:36, autoqueue gate 7.4s→12.0s fix·restart autoqueue PID 1498708·data AT throttle cross-line alert·iter 404070·step ~8.7s·loss~1.486·0NaN/0skip·MEMORY 27.1KB）→ daily-memories/2026-12-03.md
-
-> 📦 #4039（2026-12-03 12:28, S2 restart#4 from 404000·FP8 DISABLED bf16_mixed only·iter 404040·step~9.0s·loss~1.486·0NaN/0skip·GPU 100%·config committed·MEMORY 27.1KB）→ daily-memories/2026-12-03.md
-
-> 📦 #4038（2026-12-03 11:40, S2 restart#3 from 404000·FP8 amax fix(max+history=10)·crash#4 @404205 FP8 overflow again·amax fix FAILED·FP8 fundamentally incompatible with S2 blend·MEMORY 26.8KB）→ daily-memories/2026-12-03.md
-
-> 📦 #4037（2026-12-03 11:09, S2 restart#2 from 404000·FP8 crash@404205·11 steps done step converging 7340ms·loss~1.48·0NaN/0skip·autoqueue alive·MEMORY 26.8KB）→ daily-memories/2026-12-03.md
-
-> 📦 #4035–#4036（2026-12-03 10:33-11:01, S2 CRASH→RECOVERY·FP8 tensorwise overflow@404205→Inf grad norm→pretrain_launcher died on .29→.12 hung→killed .12 remnant→restart#1 FAILED(tokenizer_eod symlink missing)→FIXED symlink→restart#2@10:48:57 from iter_0404000→5 iters 404010-404050 step 16s→8.0s warming down·loss~1.48·0NaN/0skip·autoqueue 误记DEAD实为ALIVE·MEMORY 26.8KB）→ daily-memories/2026-12-03.md
-
-> 📦 #4033（2026-12-03 10:15, read-only monitoring·S2 iter=404040·step avg10≈7500ms ABOVE 7400ms HARD GATE ⚠️ but IMPROVING -125ms (was 7625ms ⚠️ in #4032; 4/10≥7500ms; 0/10≥8000ms ↓ from 2/10; max=7735.4, min=7332.3, last=7376.8; 0NaN/0skip 54040+ clean; loss~1.489 stable; GPU 98-100%; 404k ckpt SAVED; 400k eval DONE 60.50%; MEMORY 28.0KB)）→ daily-memories/2026-12-03.md
-
-> 📦 #4032（2026-12-03 09:59, read-only monitoring·S2 iter=403910·step avg10≈7625ms ABOVE 7400ms HARD GATE ⚠️ RE-ESCALATED (was 7314ms ✅ in #4031; 4/10≥7500ms; 2/10≥8000ms spikes@403870=8201ms+403900=8143ms; max=8201.7, min=7336.4, last=7336.4; 0NaN/0skip 53910+ clean; loss~1.486 stable; GPU 100%; 402k ckpt SAVED; 400k eval DONE 60.50%; MEMORY 27.6KB)）→ daily-memories/2026-12-03.md
-
-> 📦 #4031（2026-12-03 09:33, read-only monitoring·S2 iter=403708·step avg10≈7314ms BELOW 7400ms HARD GATE ✅ RECOVERED (was 7579ms ⚠️ in #4030; 2/10≥7500ms; 1/10≥8000ms spike@403702→703=8007ms; 0NaN/0skip 53708+ clean; loss~1.496 stable; GPU 100%; 402k ckpt SAVED; 400k eval DONE 60.50%; MEMORY 27KB)）→ daily-memories/2026-12-03.md
-
-> 📦 #4030（2026-12-03 09:17, read-only monitoring·S2 iter=403590·step avg10≈7579ms ABOVE 7400ms HARD GATE ⚠️ RE-ESCALATED (was 7365ms ✅ in #4029; 5/10≥7500ms; 1/10≥8000ms spike@403580=8102ms first since #4027; 0NaN/0skip 53590+ clean; loss~1.494 stable; GPU 100%; 402k ckpt SAVED; 400k eval DONE 60.50%; MEMORY 27KB)）→ daily-memories/2026-12-03.md
-
-> 📦 #4029（2026-12-03 09:05, read-only monitoring·S2 iter=403480·step avg10≈7365ms BELOW 7400ms HARD GATE ✅ FULLY NORMAL (was 7400ms in #4028; 0/10≥7500ms; max=7475.1, min=7147.2, last=7415.7; 0NaN/0skip 53480+ clean; loss~1.493 stable; GPU 100%; 402k ckpt SAVED; 400k eval DONE 60.50%; MEMORY 31KB)）→ daily-memories/2026-12-03.md
-
-> 📦 #4028（2026-12-03 08:57, read-only monitoring·S2 iter=403410·step avg10≈7400ms RECOVERED ✅ (was 7642ms ⚠️ in #4027; 0/10≥8000ms; 1/10≥7800ms; 2/10≥7500ms; 0NaN/0skip 53280+ clean; loss~1.487 stable; GPU 100%; si/so=0; 402k ckpt saved; 400k eval DONE 60.50%; MEMORY 31KB)）→ daily-memories/2026-12-03.md
-
-> 📦 #4020–#4027（2026-12-03 07:33~08:47, ~8 rounds read-only monitoring·S2 iter 402730→403410·step avg10 7383-7682ms oscillating around/above 7400ms gate·harness I/O contention·spikes up to 8266ms·0NaN/0skip throughout·loss~1.487-1.502·grad norm 0.074-0.103 + transient spikes·402k ckpt SAVED·400k eval DONE 60.50%·autoqueue idle eval_next=410k）→ daily-memories/2026-12-03.md；需要时再读。
+> 📦 #4020–#4033（2026-12-03 07:33~10:15, ~14 rounds read-only monitoring·S2 iter 402730→404040·step avg10 7314-7625ms oscillating around 7400ms gate·harness I/O contention·0NaN/0skip throughout·loss~1.487-1.502·402k/404k ckpts saved·400k eval DONE 60.50%）→ daily-memories/2026-12-03.md；需要时再读。
 > 📦 #3904–#4019（2026-12-02 06:20~2026-12-03 07:19, ~85 rounds read-only monitoring·S2 iter 390610→402630·step avg10 7308-7702ms oscillating around/above gate·harness I/O contention + data AT SIGSTOP/SIGCONT cycling·transient spikes up to 8533ms·grad norm spikes all one-offs·0NaN/0skip throughout·loss~1.475-1.524·392k-402k ckpts saved·390k eval DONE 60.62%·400k eval DONE 60.50%·autoqueue idle eval_next=410k）→ daily-memories/2026-12-0{2,3}.md；需要时再读。
 
 >
