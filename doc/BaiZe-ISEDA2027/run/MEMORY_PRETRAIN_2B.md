@@ -6,7 +6,8 @@ WAITING: 0
 - **崩溃时刻**：~10:33 (loop wake time); iter=404205; root cause=FP8 tensorwise grad overflow (Inf); 54110+ clean iters prior
 - **修复项**：① killed .12 hung worker (PID 1520512→577476); ② restored missing tokenizer symlink; ③ restarted from iter_0404000
 - **重启命令**：`BLEND_TSV=.../blend_s2_preblend.tsv bash code/baize-llm/scripts/train.sh s1` (PID 2023336, started 10:48:57)
-- **验收五项**：① iter 续上=404000 (ckpt resume) ✅ | ② step ≤7.4s=PENDING (first iter not yet logged) | ③ loss 正常=PENDING | ④ 0 NaN=PENDING | ⑤ 0 skip=PENDING
+- **验收五项**：① iter 续上=404010 (from 404000 ckpt) ✅ | ② step ≤7.4s=PENDING (first step=16008ms compilation overhead, will drop — verify next round) | ③ loss 正常=1.488 ✅ (matches pre-crash) | ④ 0 NaN ✅ | ⑤ 0 skip ✅
+- **First iteration logged @ 10:54:37**: iter=404010 | loss=1.488457 | grad_norm=0.082 | 0NaN/0skip | LR=5e-6 | elapsed=16008ms (first-step overhead)
 - GPU .29: 8/8 100% ~72GB/81GB ✅ | GPU .12: 7/8 100% ~16GB (GPU0 still loading) | LR=1e-3 (S2 stable) | loss-scale=1.0
 - pretrain_launcher .29 PID 2023336 (train.sh) alive ~3min | **autoqueue DEAD** (was PID 1952828, killed in crash) | **no llama-server** | harness ablation on .29
 
