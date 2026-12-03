@@ -9,26 +9,27 @@ WAITING: 1
 > 2. ✅ **D1+D2 计划书审阅放行** — pretrain #3791 五条意见（数据过渡 2 步阶梯 / CP=2 smoke test / SFT:PT=70:30 / D2-6 方案 B fallback / 每级 100 步 warmup）均生效，按此执行。
 > 3. ✅ **D2 packing 补丁放行** — pretrain #3833 审阅通过，D2 启动前应用 `run/data/d2_packing.patch`（3 CLI flag，默认 False=向后兼容）。
 
-> 🔧 **心跳 · 2026-12-03 (R1510) — S2 RESTARTED from iter_0404000 @~10:48 · workers R state · AnonPages=245G↑(fresh start) · MemAvail=1.53T · si/so=0 ✅ · ⏸️ AgentTrove SIGSTOP'd (stale avg10=7709 from pretrain #4034; will resume when pretrain updates MEMORY) · D1 分词 6/8 done · S2 方案E ~54k步0 OOM (pre-restart) · eval_next=410k · /nas_train 88% / /nas_user 67%
+> 🔧 **心跳 · 2026-12-03 (R1511) — S2 running ~15min post-restart · AnonPages=577G (COW ramp-up) · MemAvail=1.2T · si/so=0 ✅ · ⏸️ AgentTrove SIGSTOP'd (stale avg10=7500 from pretrain #4033 archived; waiting for pretrain to post real avg10<7400) · D1 分词 6/8 done · S2 方案E ~54k步0 OOM (pre-restart) · eval_next=410k · /nas_train 88% / /nas_user 67%**
 >
-> **本轮巡检结果（local .12 + pretrain MEMORY #4034 + live probes ~10:53 CST）**：
-> 1. **S2 训练 RESTARTED**：训练于 ~10:42:35 停止（CSV 显示 AnonPages 878G→597G→13.7G），~10:48 torchrun 重启从 `iter_0404000`（10:10 saved）。Workers 重启一次（PID 1048xxx→1227xxx @~10:52），当前 R state etimes~65s。**非 OOM**（停前 AnonPages=878G 稳定, MemAvail=953G, si/so=0）。停因不明（.12 侧无日志；可能 pretrain 主动重启 / NCCL 超时 / harness I/O）。需监控前 100 步确认稳定。
->    - **S2 OOM 方案E**：停前已 ~54,110+ 步 0 OOM ✅ (S2_OOM_MEMORY_PLAN.md v8)。重启后配置不变（nw=2 + no_mmap=1）。
->    - **400k eval DONE ✅** harness_avg=60.50%. **eval_next=410k**.
->    - **step time**：重启后尚无 avg10（需 ≥10 步）。停前 avg10=7709ms（harness I/O 竞争，外部因素）。
-> 2. **内存（.12 fresh start）**：AnonPages=**245G**（↑从 13.7G, data workers 正在加载索引）· MemAvail=**1.53T** · Cached=646G · SwapFree=6.8G · si/so=0 ✅。vmstat si=0/so=0, CPU 1% idle（训练初始化中）, load avg 4→随训练 ramp up。s2_mem_monitor CSV 76,691 行持续记录。
+> **本轮巡检结果（local .12 + pretrain MEMORY #4035 + live probes ~11:03 CST）**：
+> 1. **S2 训练 RESTARTED & RUNNING**：CRASH 原因已确认 = **FP8 tensorwise overflow @ iter~404205**（非 OOM；54110+ clean iters 后首次），pretrain #4035 记录。Restart #2 @10:48:57 from iter_0404000。First iter logged @10:54:37 (iter=404010, loss=1.488, step=16008ms first-step overhead)。pretrain_launcher PID 1167630 on .12 R state etimes~13min。TB event file 41KB growing (modified 11:01)。
+>    - **S2 OOM 方案E**：停前已 ~54,110+ 步0 OOM ✅ (S2_OOM_MEMORY_PLAN.md v8)。重启后配置不变（nw=2 + no_mmap=1）。**崩溃是 FP8 非 OOM，方案 E 仍有效**。
+>    - **400k eval DONE ✅** harness_avg=60.50%. **eval_next=410k** (autoqueue DEAD after crash, pretrain will restart).
+>    - **step time**：重启后 avg10 尚未由 pretrain 更新（first step=16s compilation overhead, will drop）。pretrain #4035 says step PENDING 7.4s.
+> 2. **内存（.12 post-restart ~15min）**：AnonPages=**577G**（COW ramp-up 中，pre-crash 平台 ~875G）· MemAvail=**1.2T** · Cached=693G · SwapFree=7.1G · si/so=0 ✅。vmstat si=0/so=0, CPU 90% idle。s2_mem_monitor CSV 76,799 行持续记录。COW 增长率 ~4G/step（初期，将衰减至 ~0.1G/step 平台）。
 > 3. **D1 分词**：✅ **6/8 done** + AgentTrove **⏸️ SIGSTOP'd** + OpenCodeReasoning **pending re-tokenization**
->    - **AgentTrove**: PID 3666179, state=T (SIGSTOP'd). .bin=45.6G (45665242700 bytes, last modified 10:07 Dec 3). No .idx yet. v4 watcher: avg10=7709ms（stale from pretrain #4034 @10:24, 训练重启后未更新）≥7500ms → AT remains SIGSTOP'd. **预期行为**：pretrain 更新 MEMORY 后 avg10 下降 → watcher 自动 SIGCONT。
->    - **OpenCodeReasoning**: Watcher `/tmp/ocr_retok_after_at.sh` (PID 2937703) waits for AT.done → re-tok.
->    - **D1 pre-blend**: Staging script PID 323226 waits for AT.done + step<7400ms x2.
-> 4. **Watchers** ✅ 5 active: s2_mem_monitor(.12, PID 2529386, ~4.6d) / d1_preblend_staging(.12, PID 323226, ~6.1h) / ocr_retok_after_at(.12, PID 2937703, ~4.5h) / at_done_marker(.12, PID 3128493, ~31.1h) / at_throttle_watcher_v4(.12, PID 951565, ~4.0h).
+>    - **AgentTrove**: PID 3666179, state=T (SIGSTOP'd, etimes~16.3h). .bin=45.66G (45665242700 bytes, last modified 10:07 Dec 3). No .idx yet. v4 watcher reading stale avg10=7500ms from pretrain **archived** entry #4033 (latest #4035 @10:52 has no step avg10 string, grep falls through to archived #4033). >=7400ms SIGCONT_THRESH, AT remains SIGSTOP'd. **预期行为**：pretrain 下轮更新 MEMORY 含真实 avg10<7400ms -> watcher 自动 SIGCONT。
+>    - **OpenCodeReasoning**: Watcher /tmp/ocr_retok_after_at.sh (PID 2937703, ~4.7h) waits for AT.done -> re-tok.
+>    - **D1 pre-blend**: Staging script PID 323226 (~6.3h) waits for AT.done + step<7400ms x2.
+> 4. **Watchers** ✅ 5 active: s2_mem_monitor(.12, PID 2529386, ~4.6d) / d1_preblend_staging(.12, PID 323226, ~6.3h) / ocr_retok_after_at(.12, PID 2937703, ~4.7h) / at_done_marker(.12, PID 3128493, ~31.3h) / at_throttle_watcher_v4(.12, PID 951565, ~4.1h).
 > 5. **D1 contamination check** ✅ 13-gram blacklist + scan. 268K docs, 0 hits. 8/8 ✅.
 > 6. **D2**：✅ longdoc 10 repo ~268GB · ✅ synth retrieval · ✅ packing patch 放行 · ✅ 三项放行令生效
 > 7. **磁盘**：/nas_train 88% (26TB free) / /nas_user 67% (38TB free) ✅
+> 8. **No new ops orders** — inbox/outbox last RUN_ID 310 (Nov 30, harness kill). No data-line orders.
 >
-> **本轮动作**：① git pull ✅ ② 发现 S2 训练重启（CSV 分析：10:42:35 停止 → 10:48 重启 → 10:52 workers 再启一次）③ 确认非 OOM（停前内存稳定 878G/MemAvail 953G/si=so=0）④ 确认重启后内存健康（AnonPages 245G↑, MemAvail 1.53T, si/so=0）⑤ 确认 AT 仍 SIGSTOP'd（stale avg10, 预期行为）⑥ 确认 5 watchers 全部存活 ⑦ 确认磁盘正常 ⑧ 无需操作 — 监控重启后前 100 步稳定性
+> **本轮动作**：① git fetch ✅ (1 new commit from designflow) ② 确认 S2 训练运行中（PID 1167630 R state, ~13min）③ 确认内存健康（AnonPages 577G COW ramp-up, MemAvail 1.2T, si/so=0）④ 确认崩溃原因=FP8 非 OOM（方案 E 仍有效）⑤ 确认 AT 仍 SIGSTOP'd（watcher 读 stale avg10=7500 from archived #4033, 预期行为）⑥ 确认 5 watchers 全部存活 ⑦ 确认磁盘正常 ⑧ 无需操作 — 等 pretrain 下轮更新 avg10
 >
-> **下一步**：① **监控 S2 重启后稳定性** — 前 100 步确认 0 OOM/0 NaN/step≤7.4s ② **pretrain 更新 MEMORY** → avg10 下降 → v4 watcher 自动 SIGCONT AT → AT 分词恢复 ③ **AT 完成** → .idx+.done → OCR re-tok → pre-blend staging ④ next eval=410k ⑤ D2 packing 补丁 D2 启动前应用
+> **下一步**：① **等 pretrain 下轮更新 MEMORY** -> avg10<7400ms -> v4 watcher 自动 SIGCONT AT -> AT 分词恢复 ② **AT 完成** -> .idx+.done -> OCR re-tok -> pre-blend staging ③ **监控 S2 稳定性** — step<=7.4s / 0 OOM / 0 NaN ④ next eval=410k (autoqueue 需 pretrain 重启) ⑤ D2 packing 补丁 D2 启动前应用
 
 > 📋 **2026-11-30 用户令 · data 负责 Decay D1+D2 计划书后续维护与实施**
 >
