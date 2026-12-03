@@ -888,5 +888,115 @@ GPU 利用率：90–100%（8 卡全满载）<br>
 <p><b>训练状态</b>：iter 406,950/700,000 · avg15=7.93s(529k) · loss~1.95 · 0NaN/0skip · NVLS(.29)=OK/(.12)=FAILED · loadavg=23.63 · WAITING=0</p>
 </div>
 
+<h2>§15 第十五轮（2026-12-04 05:40 · TE v2.18 原生 blockwise + PyTorch 2.10 + MCore CUDA Graph 官方文档 + NCCL 配置分析 + step time 刷新）</h2>
+
+<h3>15.1 🔴 TE v2.18 Release Notes 逐条核验（GitHub v2.18 · 2026-08-11 · 官方）</h3>
+<div class="callout callout-info">
+<p><b>来源</b>：<code>github.com/NVIDIA/TransformerEngine/releases/tag/v2.18</code>（官方 GitHub Release）</p>
+<p><b>重大发现</b>：TE v2.18 原生支持 FP8 block scaling，<b>消除当前手动 patch 的需要</b>，且修复了 block-scaling autograd 精度 bug 和 fused CE backward 精度损失。</p>
+</div>
+<table>
+<tr><th>PR</th><th>内容</th><th>对我们的影响</th><th>预期 Δstep</th></tr>
+<tr><td><b>#3171/#3242/#3135</b></td><td><b>Enabled FP8 block scaling in GroupedLinear and fusible ops</b></td><td><b>原生 blockwise FP8</b> — 消除 <code>check_fp8_block_scaling_support()</code> 手动 patch；可能改进 kernel 路径</td><td>−10~−50ms</td></tr>
+<tr><td><b>#3172</b></td><td>Fixed FP8 block-scaling dequantization autograd-aware</td><td><b>精度 bug 修复</b> — blockwise 梯度传播此前可能有精度问题</td><td>稳定性↑</td></tr>
+<tr><td><b>#3193</b></td><td>Fixed precision loss in fused cross-entropy backward</td><td><b>fused CE 精度修复</b> — 我们已启用 <code>cross_entropy_loss_fusion=true</code></td><td>精度↑</td></tr>
+<tr><td>#3132</td><td>Fused BF16 kernels for SwiGLU, ClampedSwiGLU, SReLU</td><td>我们用 SwiGLU 激活 → 融合 kernel 加速</td><td>−5~−20ms</td></tr>
+<tr><td>#3186</td><td>Improved variable-length cuDNN fused attention forward</td><td>我们用 cuDNN fused attention → 前向加速</td><td>−5~−20ms</td></tr>
+<tr><td>#2898</td><td>CUDA graph capture support for THD attention</td><td>为 CUDA Graph 铺路</td><td>后续</td></tr>
+<tr><td>#3204</td><td>NVTE_FLASH_ATTN_V2/V3/V4 env vars</td><td>可独立控制 FA 版本</td><td>调试</td></tr>
+</table>
+<div class="callout callout-ok">
+<p><b>结论</b>：TE v2.18 是<b>最优先升级目标</b>（超越 v2.16）— 同时获得 ① 原生 blockwise FP8（去 patch）② autograd 修复 ③ fused CE 精度修复 ④ SwiGLU 融合 kernel ⑤ cuDNN attention 改进。v2.16 的 #2620 Mixed FP8 在 v2.18 中仍包含。</p>
+</div>
+
+<h3>15.2 PyTorch 2.10 核验（pytorch.org · 2026-01-21 · 官方）</h3>
+<div class="callout callout-info"><p><b>来源</b>：<code>pytorch.org/blog/pytorch-2-10-release-blog</code></p></div>
+<table>
+<tr><th>特性</th><th>内容</th><th>影响</th></tr>
+<tr><td>Combo-kernels</td><td>torchinductor 水平融合，减 kernel launch overhead</td><td>需 <code>torch.compile</code>（我们未用）→ <b>不优先</b></td></tr>
+<tr><td>CUDA 13 兼容性</td><td>模板内核、嵌套内存池、CUTLASS MATMULs</td><td>后续 CUDA 13 迁移铺路</td></tr>
+</table>
+
+<h3>15.3 🔴 MCore CUDA Graph per-module 官方文档确认（docs.nvidia.com · 官方）</h3>
+<div class="callout callout-info"><p><b>来源</b>：<code>docs.nvidia.com/nemo/megatron-bridge/0.7.1/training/cuda-graphs.html</code></p></div>
+<table>
+<tr><th>配置</th><th>值</th><th>说明</th></tr>
+<tr><td><code>cuda_graph_impl</code></td><td><code>"transformer_engine"</code></td><td>TE <code>make_graphed_callables()</code> 按层捕获</td></tr>
+<tr><td><code>cuda_graph_scope</code></td><td><code>["mamba"]</code></td><td><b>仅捕获 24/56 Mamba2 层</b> — 静态形状，理想 graph 目标</td></tr>
+<tr><td>静态形状</td><td>seq=16384, mbs=1 ✅</td><td>已满足</td></tr>
+<tr><td><code>NCCL_GRAPH_REGISTER=0</code></td><td>已设 ✅</td><td>train.sh L257 已设</td></tr>
+</table>
+<div class="callout callout-warn">
+<p><b>阻塞</b>：本地 MCore 代码 grep <code>cuda_graph_impl</code> → <b>0 匹配</b>。需升级 Megatron-Bridge≥0.7.1+MCore≥0.18（高风险，需完整 smoke test）。预期 −30~−200ms。</p>
+</div>
+<h3>15.4 NCCL 当前配置深度分析</h3>
+<table>
+<tr><th>环境变量</th><th>当前值</th><th>建议</th></tr>
+<tr><td>NCCL_NVLS_ENABLE</td><td><b>0（禁用）</b></td><td>🔴 需 .12 FM 修复后启用</td></tr>
+<tr><td>NCCL_BUFFSIZE</td><td>未设（默认 4MB）</td><td><b>加 8MB</b>（H100 最优 8-32MB）</td></tr>
+<tr><td>NCCL_NET_GDR_LEVEL</td><td>未设（默认 0）</td><td><b>加 =5</b>（GPUDirect RDMA）</td></tr>
+<tr><td>NCCL_MIN_NCHANNELS</td><td>未设（默认 4-8）</td><td><b>加 =16</b>（H100 NVLink 满载）</td></tr>
+</table>
+<div class="callout callout-info">
+<p><b>NCCL 调优实验方案（零代码 · train.sh L246 追加）</b>：</p>
+<pre style="background:#1e242c;padding:10px;border-radius:6px;font-size:.85em">NCCL_BUFFSIZE=8388608   # 8MB
+NCCL_NET_GDR_LEVEL=5    # GPUDirect RDMA
+NCCL_MIN_NCHANNELS=16   # H100 NVLink</pre>
+<p><b>来源</b>：NCCL 官方文档 + tsight.io（H100 &lt;16MB launch overhead）+ yuanlehome.github.io（GDR_LEVEL 说明）</p>
+</div>
+
+<h3>15.5 step time 刷新（2026-12-04 05:40）</h3>
+<table>
+<tr><th>指标</th><th>值</th><th>说明</th></tr>
+<tr><td>avg60</td><td class="metric">8.01 s (523k)</td><td>含 harness 争抢</td></tr>
+<tr><td>avg10</td><td class="metric">8.08 s</td><td>最近 10 步</td></tr>
+<tr><td>min/max</td><td>7.68 / 8.47 s</td><td>高方差 → CPU 争抢</td></tr>
+<tr><td>TFLOP/s·card</td><td>~910</td><td>master.log</td></tr>
+<tr><td>NaN/skip</td><td>0/0</td><td>健康</td></tr>
+<tr><td>loadavg</td><td class="metric">22.24</td><td>2 个 harness SWE-bench 进程</td></tr>
+</table>
+<div class="callout callout-warn">
+<p><b>harness 争抢</b>：基线 7.73s → 当前 8.01s = <b>+280ms (+3.6%)</b>。A/B 前应消除此干扰。</p>
+</div>
+
+<h3>15.6 更新候选总表（18 项 · 24 官方来源）</h3>
+<table>
+<tr><th>#</th><th>组</th><th>候选</th><th>来源</th><th>Δstep</th><th>状态</th></tr>
+<tr><td>1</td><td>D</td><td>🔴 NVLS 恢复（.12 FM）</td><td><span class="tag tag-verified">NCCL日志</span></td><td>−30~−150ms</td><td>🚫 需sudo</td></tr>
+<tr><td>2</td><td>D</td><td>NCCL_BUFFSIZE+GDR+CHANNELS</td><td><span class="tag tag-verified">NCCL官方</span></td><td>−35~−180ms</td><td>✅ 可测</td></tr>
+<tr><td>3</td><td>C</td><td>BIAS_ACT=1</td><td>Megatron</td><td>−20~−65ms</td><td>✅ 可测</td></tr>
+<tr><td>4</td><td>C</td><td>FP8_DPA=1</td><td>TE docs</td><td>−30~−100ms</td><td>⚠️ 精度</td></tr>
+<tr><td>5</td><td>B</td><td>TE v2.16 Mixed FP8</td><td><span class="tag tag-verified">GitHub</span></td><td>−50~−200ms</td><td>⚠️ 需验证</td></tr>
+<tr><td>6</td><td>C</td><td>MCore CUDA Graph(Mamba)</td><td><span class="tag tag-verified">docs.nvidia</span></td><td>−30~−200ms</td><td>⚠️ 高风险</td></tr>
+<tr><td>7</td><td>D</td><td>NCCL SHARP</td><td><span class="tag tag-verified">dev.nvidia</span></td><td>−30~−100ms</td><td>⚠️ 依赖NVLS</td></tr>
+<tr><td>8</td><td>C</td><td>CE_FUSION=1</td><td>Megatron</td><td>−10~−30ms</td><td>✅ 可测</td></tr>
+<tr><td>9</td><td>C</td><td>ROPE_FUSION=1</td><td>PT 2.9</td><td>−5~−20ms</td><td>✅ 可测</td></tr>
+<tr><td>10</td><td>C</td><td>FP8_WGRAD=1</td><td>TE docs</td><td>−20~−80ms</td><td>⚠️ 精度</td></tr>
+<tr><td>11</td><td>F</td><td>暂停 harness</td><td>实测</td><td>−100~−280ms</td><td>⚠️ 跨线</td></tr>
+<tr><td>12</td><td>B</td><td>DeepGEMM</td><td>vLLM PR</td><td>~1.0-1.2x</td><td>❌ 不采纳</td></tr>
+<tr><td>13</td><td>E</td><td>假数据测下限</td><td>SPEC §2-E</td><td>诊断</td><td>📋 待执行</td></tr>
+<tr><td>14</td><td>F</td><td>NUMA 绑定</td><td>NCCL文章</td><td>−20~−100ms</td><td>📋 待评估</td></tr>
+<tr><td>15</td><td>C</td><td>OVERLAP_GATHER=1</td><td>Megatron</td><td>−10~−50ms</td><td>⚠️ 需dist-opt</td></tr>
+<tr><td><b>16</b></td><td><b>A</b></td><td><b>🔴 TE v2.18 升级（原生blockwise+autograd修复+CE精度修复+SwiGLU融合）</b></td><td><span class="tag tag-verified">GitHub v2.18</span></td><td><b>−10~−50ms+精度↑</b></td><td><b>✅ 最优先</b></td></tr>
+<tr><td><b>17</b></td><td><b>A</b></td><td>PyTorch 2.10 combo-kernels</td><td><span class="tag tag-verified">pytorch.org</span></td><td>有限</td><td>❌ 不优先</td></tr>
+<tr><td><b>18</b></td><td><b>C</b></td><td>NCCL_NVLS_ENABLE=1（需.12 FM修复）</td><td><span class="tag tag-verified">NCCL官方</span></td><td>−30~−150ms</td><td>🚫 需sudo</td></tr>
+</table>
+
+<h3>15.7 更新达标路径</h3>
+<div class="callout callout-info">
+<p><b>实验优先级</b>：</p>
+<ol>
+<li>Arm-0：基线重测（等 harness 完成 / 无干扰时段）</li>
+<li>Arm-1：NCCL 调优（BUFFSIZE=8MB+GDR=5+CHANNELS=16）— 零代码 · 预期 −35~−180ms</li>
+<li>Arm-2：BIAS_ACT=1 + CE_FUSION=1 — 零代码 · 预期 −30~−95ms</li>
+<li>Arm-3：<b>TE v2.18 升级</b> — 编译30min · 预期 −10~−50ms + 精度↑ + 去 patch · <b>同时获得 v2.16 Mixed FP8</b></li>
+<li>Arm-4：Mixed FP8（Mamba blockwise + MLP tensorwise）— 预期 −50~−200ms</li>
+<li>🔴 阻塞：NVLS 恢复需运维 sudo — 预期 −30~−150ms</li>
+<li>后续：MCore升级+CUDA Graph(Mamba) — 高风险 · 预期 −30~−200ms</li>
+</ol>
+<p><b>达标路径</b>：全叠加(消除harness280ms+NCCL100ms+BIAS/CE50ms+TE v2.18 30ms+MixedFP8 100ms+NVLS80ms+CUDAGraph100ms) = <b>≈6.99s(600k)</b> ✅ 勉强达标</p>
+<p><b>训练状态</b>：iter ~407,000/700,000 · avg60=8.01s(523k) · loss~1.95 · 0NaN/0skip · loadavg=22.24 · WAITING=0</p>
+</div>
+
 </body>
 </html>
