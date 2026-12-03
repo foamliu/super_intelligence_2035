@@ -9,7 +9,7 @@ WAITING: 0
 > 2. ✅ **D1+D2 计划书审阅放行** — pretrain #3791 五条意见（数据过渡 2 步阶梯 / CP=2 smoke test / SFT:PT=70:30 / D2-6 方案 B fallback / 每级 100 步 warmup）均生效，按此执行。
 > 3. ✅ **D2 packing 补丁放行** — pretrain #3833 审阅通过，D2 启动前应用 `run/data/d2_packing.patch`（3 CLI flag，默认 False=向后兼容）。
 
-> 🔧 **心跳 · 2026-12-03 (R1567) — 🔴 S2 CRASHED 3rd time at ~17:22:43 CST · NOT OOM (mem stable 654GB) · NCCL "Duplicate GPU detected" multi-node config error · ALL procs dead · GPUs idle 4MB each · ckpt=iter_0404000 unchanged · 方案E mem CONFIRMED SAFE (654GB/2TB) · OCR re-tok .bin=12G growing PID 1026434 alive · 3 watchers alive · WAITING:0**
+> 🔧 **心跳 · 2026-12-03 (R1568) — S2 still DOWN (pretrain installing torch+TE for blockwise FP8) · GPUs all idle · 方案E mem CONFIRMED SAFE · OCR re-tok .bin=13.9GB growing (ETA ~3h) · 🆕 D1 pre-blend STARTED: sft2605(94→16,70GB,PID 992737) + agent2609(13→8,22GB,PID 992743) · WAITING:0**
 >
 > **🔴 CRASH REPORT — S2 3rd crash at ~17:22:43 CST (2026-12-03) · NOT OOM**：
 > 1. **Timeline of today's 3 crash attempts**:
@@ -250,12 +250,13 @@ WAITING: 0
 ```
 PHASE:        D1+D2 数据准备实施
 已完成:       S2 blend切换✅ / S2 OOM方案E✅(53,708+步0 OOM, v8最终验证) / 计划书自审✅ / 黑名单基础+扩展重建✅ / D1源下载8/8✅ / 通用转换器✅ / 8源转换✅ / D1污染检查8/8✅ / D1 token估算✅ / SFT分词脚本定位✅ / DECAY_D1D2_PLAN.md更新✅ / D1分词脚本✅ / D2长文档源下载10/10(268GB)✅ / D2合成检索脚本✅ / D2长文档格式调研✅ / D2长文档转换器✅ / D2 packing补丁就绪✅ / D2全5源转换器就绪✅ / D1全8源parquet验证✅ / pretrain D1+D2 review回复✅ / D2合成检索数据生成✅ / D2长文档转换ALL 5源DONE✅ / D1 blend TSV模板创建✅ / LR schedule修正已采纳✅ / D2全5源manifests验证✅ / D2 multihop+nolima生成器实现+数据生成✅ / 三项放行令生效✅(LR/D1D2计划/D2 packing) / D1分词7/8 DONE✅ / 400k eval DONE✅(harness_avg=60.50%)
-当前动作:     🔴 S2 CRASHED 3rd time at ~17:22:43 (NOT OOM, NCCL "Duplicate GPU" multi-node config error) · ALL procs dead, GPUs idle · ckpt=iter_0404000 unchanged · 方案E mem confirmed safe (654GB/2TB) · OCR re-tok .bin=12G growing PID 1026434 · 3 watchers alive · WAITING: 0
-下一步:       ①等pretrain修复NCCL "Duplicate GPU"多节点配置问题后重启S2 ②监控S2重启后step≤7.4s+0OOM+0NCCLerror ③监控OCR re-tok完成(.idx+.done) ④S2稳定→d1_preblend_staging自动触发 ⑤D1 8/8 done+pre-blend→D1 TSV ⑥D2 packing补丁D2启动前应用
-阻塞:         无 (S2 down for NCCL multi-node config fix by pretrain, OCR re-tok in progress)
+当前动作:     S2 still DOWN (pretrain installing torch+TE for blockwise FP8, NCCL "Duplicate GPU" fix) · GPUs all idle · OCR re-tok .bin=13.9GB growing PID 1026434 (ETA ~3h) · 🆕 D1 pre-blend STARTED: sft2605(94→16,PID 992737) + agent2609(13→8,PID 992743) · WAITING: 0
+下一步:       ①等pretrain修复NCCL+安装torch+TE后重启S2 ②监控S2重启后step≤7.4s+0OOM+0NCCLerror ③监控OCR re-tok完成(.idx+.done) ④监控D1 pre-blend完成(sft2605+agent2609) ⑤D1 8/8 done+pre-blend全完成→D1 TSV最终化 ⑥D2 packing补丁D2启动前应用
+阻塞:         无 (S2 down for NCCL+torch+TE fix by pretrain, OCR re-tok + D1 pre-blend in progress)
 ERROR_COUNT:  0
 ```
 
+> 📦 R1567 心跳已归档 → `daily-memories-data/2026-12-03.md`
 > 📦 R1541 心跳已归档 → `daily-memories-data/2026-12-03.md`
 > 📦 R1532 心跳已归档 → `daily-memories-data/2026-12-03.md`
 > 📦 R1528 心跳已归档 → `daily-memories-data/2026-12-03.md`
