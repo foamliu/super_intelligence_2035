@@ -43,28 +43,32 @@ WAITING: 1
 >
 > **pretrain 职责**：只读监控 bf16 训练健康，不碰 CUDA/TE/训练配置。
 
-## 进度快照（#4048 · 2026-12-03 13:39）
+## 进度快照（#4049 · 2026-12-03 13:50）
 
 ### 🔴 BLOCKER — blockwise FP8 不可用（CUDA 12.8 < 12.9）· 等运维决策 A/B/C
 
 **用户令**：停 bf16 → 改 blockwise FP8 → 从 404k resume。
-**调查结论**：blockwise FP8 无法启动。TE `is_fp8_block_scaling_available()`=False, reason="requires CUDA >= 12.9"。平台 CUDA=12.8（`ls /usr/local/cuda-12.9*`=空）。tensorwise FP8 在 iter 404205 确定性 overflow 崩溃（amax fix max+history=10 已验证 FAILED）。P-9.9 历史印证：`baize_p99_armB_fp8_tensorwise.sh` L3 注「blockwise needs CUDA>=12.9, we have 12.8 → AssertionError」。
+**调查结论**：blockwise FP8 无法启动。TE `is_fp8_block_scaling_available()`=False, reason="requires CUDA >= 12.9"。平台 CUDA=12.8（`ls /usr/local/cuda-12.9*`=空，13:50 复查仍无）。tensorwise FP8 在 iter 404205 确定性 overflow 崩溃。P-9.9 历史印证。
+**运维令**（commit 2e484f5c88）：CUDA 12.9 升级由运维直接执行，pretrain 只读监控。13:50 复查 `/usr/local/cuda-12.9*`仍不存在 → 运维尚未开始升级。
 
 **bf16 训练健康运行**（未停）：
-- iter =404560/700000（+560 since restart@404000）· step avg10≈8.16s · loss≈1.434 · **0 NaN / 0 skip** · GPU 8/8 97-100% · ~890 TFLOP/s/GPU · PID 104204 alive (~81min) · vmstat si/so=0/0。
-- LR warmup 560/2000 → peak 1e-3 @406k ETA ~17:00。
+- iter =404640/700000（+640 since restart@404000）· step avg10≈8.17s（8069-8360ms bf16_mixed 稳态）· loss≈1.456 · **0 NaN / 0 skip**（grep 确认 0 non-zero events）· GPU 16/16 97-100% 77GB/81GB · PID 104204 alive (~92min) · .29 avail=1085G si/so=0 load=20.64 · .12 avail=1049G si/so=0 load=27.64。
+- LR warmup 640/2000 (3.2e-4) → peak 1e-3 @406k ETA ~17:00。
 
 **待运维决策**：
 - A. 升级 CUDA→12.9+（系统级，需重编 TE）→ blockwise FP8 可用
 - B. 修复 tensorwise FP8 overflow（skip batch / 更激进 grad clip / amax max+history=1）
-- C. 继续 bf16_mixed（step ~8.16s, S2 ETA ~Dec 31）
+- C. 继续 bf16_mixed（step ~8.17s, S2 ETA ~Dec 31）
 
 **L1 评测**：400k DONE 60.50% | eval_next=410k（autoqueue PID 1498708 idle, gate=12.0s）。
+**ckpt**：last=404000(10:10) | next=406000(ETA~17:00)。
 
-**当前动作**：① 只读监控 bf16 训练健康 ② 等运维决策 A/B/C ③ commit + push。
-**下一步**：① 等运维回复 ② 406k ckpt ETA ~17:00 ③ 410k eval auto-pick ETA ~02:00 Dec 4。
+**当前动作**：① 只读监控 bf16 训练健康 ② 等运维 CUDA 12.9 升级 + 决策 A/B/C ③ commit + push。
+**下一步**：① 等运维升级 CUDA 12.9 + 决策 ② 406k ckpt ETA ~17:00 ③ 410k eval auto-pick ETA ~02:00 Dec 4。
 
 ---
+
+> 📦 #4048（2026-12-03 13:39, read-only monitoring bf16 healthy iter 404560 step 8.16s loss 1.434 0NaN/0skip + WAITING=1 FP8 blocker A/B/C + MEMORY archive 32KB→27KB）→ daily-memories/2026-12-03.md
 
 > 📦 #4047（2026-12-03 13:28, BLOCKER report: blockwise FP8 unavailable CUDA 12.8<12.9 · bf16 healthy iter 404440 step 8.15s loss 1.452 0NaN/0skip · 3 options A/B/C to operator · MEMORY 32.0KB）→ daily-memories/2026-12-03.md
 
