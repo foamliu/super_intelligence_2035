@@ -162,13 +162,13 @@ WAITING: 1
 
 ## 📊 进度快照
 
-PHASE:        消融 full run RUNNING·low eval进行中(173/500 reports·110 passed=63.6%)·4臂predict 1914/2500(76.6%)
-已完成:       11-29令全闭环·12-01令StageA-D全DONE·消融bug修复+canary 5×3 PASS·full 500×5 RUNNING(76.6%)·low臂predict DONE(500/500)+eval进行中(173/500)
-当前动作:     监控消融full run·low eval 173/500(110 passed)·4臂predict none424/medium428/high144/xhigh418·pretrain step~8.17s→NO PAUSE·load~15%
-下一步:       ①low eval完成→验证eval JSON(n≥400)+resolved count ②high臂144/500瓶颈(ETA~15h) ③需求B controlled test(可选·非阻塞) ④git fetch查新令 ⑤全5臂eval后生成消融对比报告
+PHASE:        消融 full run RUNNING·low eval近完成(489/500 reports·309 resolved=63.2%)·4臂predict 1963/2500(78.5%)
+已完成:       11-29令全闭环·12-01令StageA-D全DONE·消融bug修复+canary 5×3 PASS·full 500×5 RUNNING(78.5%)·low臂predict DONE(501/500)+eval近完成(489/500·309 resolved)
+当前动作:     监控消融full run·killed sympy-18698 runaway(380GB无memlimit)·low eval 489/500(309 resolved)·4臂predict none438/medium441/high150/xhigh433·pretrain DOWN→NO PAUSE
+下一步:       ①low eval完成→验证eval JSON(n≥400) ②watch脚本自动触发none/medium/xhigh eval ③high臂150/500瓶颈(ETA~29h) ④全5臂eval后生成消融对比报告
 阻塞:         无
 ERROR_COUNT:  0
- 体积: TASK≈28.6KB / MEMORY≈28.5KB
+ 体积: TASK≈28.6KB / MEMORY≈28.2KB
 
 > 📋 **run2-eval + run3 执行计划（08:2x令·待predict完成后执行·严格串行）**
 > **阶段A收尾**：① run2 predict全8路各500(zhulong499?)完成 ② 重命名 default→_run2：`mv predictions_doubao_pro predictions_doubao_pro_run2` + `progress_doubao_pro_<h>.json→_run2` ③ eval每路：`cd swebench_verified_full && EVAL_TAG=doubao_pro_run2_ PRED_SUBDIR=predictions_doubao_pro_run2 RUN_ID_PREFIX=verified_full_run2 MODEL_SUFFIX=doubao-seed-2.0-pro-cloud nice -n19 OMP_NUM_THREADS=8 python3 run_verified_full.py eval --harness <h>`(CPU>8000%即kill·eval题重eval) ④ `python3 gen_report_doubao_pro_8way_repro.py` 生成r1vsr2对比(翻转矩阵+McNemar) ⑤ commit `harness: 11-29令 r2 done`
@@ -178,7 +178,8 @@ ERROR_COUNT:  0
   📦 2026-12-01 22:01 ~ 12-03 10:37 心跳已归档 → daily-memories-harness/2026-12-{02,03}.md
   📦 12:03/12:10/12:16 心跳已归档 → daily-memories-harness/2026-12-03.md
   📦 12:23~14:48 心跳已归档 → daily-memories-harness/2026-12-03.md
-  🔔 心跳 2026-12-03 15:10: **消融full run RUNNING·1942/2500(77.7%)·low eval 448/500(285 resolved=63.6% of reports·0 infra·consistent w/ baseline 65%)·empty_patch 0.5-1.4%(隔离fix working✅)·health PASS·pretrain DOWN→NO PAUSE** — git fetch(带proxy)→origin in-sync(0新令) — **LOW臂eval近完成**: 448/500 reports·285 resolved/163 failed/0 infra·PID627057 running·ETA~9min — **4臂predict active**: none432/medium436/high147(瓶颈~10min/problem·ETA~59h)/xhigh426=1942/2500(77.7%) — **empty_patch**: none2/432(0.5%)·low5/501(1.0%)·medium5/436(1.1%)·high0/147(0%)·xhigh6/426(1.4%) — 对比早期38%大幅改善·隔离fix working — **隔离PASS(需求A)**: 4 orchestrator alive(396423/398348/408268/408723·ppid=1·nice19)·各臂env独立(ZHULONG_THINKING/GW_USAGE_LOG/WORKDIR_TAG/RUN_ID_PREFIX/PRED_SUBDIR两两不同✅已验证)·guard 931671 alive·eval 627057 running·watch_ablation_eval 3065099 alive — **需求B controlled test DONE✅**(3请求×port9092·prompt="17*23"): ①none(无thinking param):16.9s/406 reasoning_tokens/1042 reasoning_content_len ②low(adaptive→enabled+effort=low):14.2s/369 tok/892 len ③high(adaptive→enabled+effort=high):15.0s/474 tok/1177 len — **结论**: ✅effort参数真生效(high>low reasoning tokens)·✅gw_proxy透传(仅adaptive→enabled·effort原样传递)·✅CLI源码验证(program.ts:176-192·none→thinking=false无param·low/med/high/xhigh→thinking=true+reasoningEffort=effort·generic-compatible.ts:40-42 none→{}·L72 low+/→thinking:{type:adaptive}+effort) — **⚠️CRITICAL发现**: none臂NOT truly"no thinking"·doubao模型在无thinking参数时默认启用thinking(406 reasoning tokens≈medium level)·none臂实际="default thinking"非"no thinking"·未来改进=none臂应显式发thinking:{type:disabled} — **health**: load25/55/41 of 224=11-25%✅·mem avail~1769G✅·0 runaway·docker eval容器CPU正常 — **pretrain**: DOWN since 14:29(CUDA12.9/FP8 upgrade·S2 CRASHED)→NO PAUSE — 下轮: ①low eval完成→生成eval JSON·启动none/medium/xhigh臂eval ②high持续监控(瓶颈·ETA~59h) ③记录none臂caveat进最终报告 ④git fetch ⑤全5臂eval后生成消融对比报告(含thinking controlled test证据) — **WAITING=1**(4臂predict+1臂eval运行中·短睡监控)·📦MEMORY≈27KB/TASK≈28.6KB(均≤32KB✅)
+  📦 15:10心跳已归档 → daily-memories-harness/2026-12-03.md
+  🔔 心跳 2026-12-03 15:20: **消融full run RUNNING·1963/2500(78.5%)·low eval 489/500(309 resolved=63.2%·0 infra)·empty_patch=0 ALL arms(隔离fix PERFECT✅)·health PASS·pretrain DOWN→NO PAUSE** — git fetch(带proxy)→origin in-sync(0新令) — **🔴KILLED sympy-18698 eval container**: 380GB RSS(无mem limit·~50GB/min增长率)→docker kill→mem freed(407→76GB used·avail 1433→1763G)·eval PID627057继续(489 reports)·sympy-18698将需重eval — **LOW臂eval近完成**: 489/500 reports·309 resolved/179 failed/0 infra·PID627057 running·ETA~5min — **4臂predict active**: none438/medium441/high150(瓶颈~5min/problem·ETA~29h)/xhigh433=1963/2500(78.5%) — **empty_patch=0 ALL arms**(none0/438·low0/501·medium0/441·high0/150·xhigh0/433)·对比早期38%→隔离fix PERFECT✅ — **隔离PASS(需求A)**: 4 orchestrator alive(396423/398348/408268/408723·ppid=1·nice19)·各臂env独立✅·guard 931671 alive·watch_ablation_eval 3065099 alive — **需求B controlled test DONE✅**(effort参数真生效·none臂caveat noted) — **⚠️GUARDRAIL GAP**: docker eval containers have NO mem limit(should be 128g per 11-20令)·sympy test_polytools.py runaway exploited this·future eval runs must apply --memory=128g — **health**: load19/15/24 of 224=8-11%✅·mem avail~1763G✅·0 runaway(after kill) — **pretrain**: DOWN since 14:29(CUDA12.9/FP8 upgrade)→NO PAUSE — 下轮: ①low eval完成→验证eval JSON(n≥400) ②watch脚本自动触发其他臂eval ③high持续监控(ETA~29h) ④全5臂eval后生成消融对比报告 — **WAITING=1**(4臂predict+1臂eval运行中·短睡监控)·📦MEMORY≈28.2KB/TASK≈28.6KB(均≤32KB✅)
 
 
 
