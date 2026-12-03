@@ -7,10 +7,8 @@
 >
 > **一句话：pretrain 为预训练的健康负责。**
 > - **监控 S2**：step / loss / NaN·skip / GPU 利用率 / iter 推进，异常第一时间发现。
-> - **崩溃处置**：**自己定位、自己修、自己拉起**（数据配比 / shard / DataLoader / OOM / 内存侧都在你的范围）；需要时读 data 线的 `MEMORY_DATA.md` 与 `run/data/blendswitch/` 作参考，**不用等 data、不用协商**。直到恢复健康推进。
-> - **收口记录**：MEMORY 记「崩溃时刻 · 根因 · 参考来源（可含 data MEMORY / blendswitch 文档）· 修复项 · 重启命令 · 验收五项（iter 续上 / step ≤7.4s / loss 正常 / 0 NaN / 0 skip）」。
-> - **例外（2026-11-28 20:0x 用户令）**：S2 的内存实验与重启**当前由 data 执行**；pretrain 只做只读监控、不重复启停，data 达标交付后交接回 pretrain 长跑。
-> - **现状（20:0x）**：`code/baize-llm/configs/common.env` 已被改为 `nw=2 + no_mmap=1`（commit `c423bcb9cc`，19:59），属**未验证的降速路径**；S2 实际启动配置以 data 20:0x 令的实验结论为准（硬指标 step ≤7.4s，`nw=0` 一律否决）。
+> - **崩溃处置**：**自己定位、自己修、自己拉起**（FP8 / CUDA / TE / 数据配比 / shard / DataLoader / OOM / 内存 / 精度配置 / 任何训练相关都在你的范围）；需要时读 data 线的 `MEMORY_DATA.md` 与 `run/data/blendswitch/` 作参考，**不用等 data、不用等运维、不用协商**。直到恢复健康推进。
+> - **收口记录**：MEMORY 记「崩溃时刻 · 根因 · 参考来源 · 修复项 · 重启命令 · 验收五项（iter 续上 / step 正常 / loss 正常 / 0 NaN / 0 skip）」。
 
 > 📦 §2026-11-28 三令（19:0x 内存清理 · 09:2x 停 S1 · 08:1x S2 切换）已全部完成 → ARCHIVE_OPERATOR_PRETRAIN.md「归档 2026-11-28」节。**结论**：①内存清理 #3605 完成（report_pretrain_memory_cleanup_zh.html 14KB）· 两机 avail>1000G · si/so=0 · OOM 定性 fork-COW→swap 耗尽 · 修复 nw=2+no_mmap；② S1 已停（ckpt=340k 安全）· S2 从 350k resume 起跑；③ S2 切换完成 · 16 卡 100% · step~7.0s · loss~1.498 · 0NaN/0skip。需要时再读。
 
