@@ -39,6 +39,29 @@
 > step time avg10=7.0-7.5s（≤7.4s 验收线已通过，近期波动因 harness SWE-bench 外部 I/O 竞争）。
 > **结论：方案 E 完全达标，S2 OOM 问题已解决。用户硬指标全部满足：step ≤7.4s ✅ / 吞吐与 S1 同级 ✅ / ≥2000 步 0 OOM ✅。**
 
+> **🔄 v9 更新（2026-12-03 17:1x）· data 主导 · S2 二次 OOM 崩溃（pretrain 用 nw=8+spawn 覆盖方案 E）**：
+> 1. **事件**：pretrain 于 16:47 CST 重启 S2，使用 **overridden env vars**（`BAIZE_NUM_WORKERS=8 BAIZE_DATALOADER_START_METHOD=spawn BAIZE_PERSISTENT_WORKERS=1 BAIZE_NO_MMAP_BIN_FILES=0`）覆盖了 `common.env` 中的方案 E 默认值（`nw=2 / no_mmap=1`）。iter 从 iter_0404000 resume。
+> 2. **崩溃**：**~17:05:48 CST OOM**，仅运行 ~18 分钟（全在 DataLoader 初始化阶段，训练从未开始）。
+>    - 根因：8 ranks × 8 workers = **64 DataLoader workers/node**，spawn 模式每个 ~31.7GB RSS → 64 × 31.7GB ≈ **2,029GB**，超过 2TB RAM。
+>    - s2_mem_monitor.csv（81K 行）记录完整崩溃曲线：
+>      - 16:47:38: nproc=9, AnonPages=22GB, MemAvail=1741GB（启动）
+>      - 17:05:00: **MemAvailable = 0**（.12）
+>      - 17:05:48: AnonPages **峰值 1,931GB**, MemAvail=0, nproc 开始下降（OOM killer 激活）
+>      - 17:05:58: nproc=1, AnonPages=1,302GB（进程被杀中）
+>      - 17:09:00: **全死**, AnonPages=20GB, MemAvail=1,927GB
+>    - GPU 全程 0% util、~16GB each —— 训练从未开始，纯粹在 DataLoader init 阶段 OOM。
+> 3. **与 11-28 首次崩溃对比**：完全相同的模式（nw=8 + spawn → 64 workers → init 阶段 OOM）。
+>    | 维度 | 11-28 首次崩溃 | 12-03 二次崩溃 |
+>    |:--|:--|:--|
+>    | 配置 | nw=8 / fork / persistent=0 / mmap | nw=8 / **spawn** / persistent=**1** / mmap |
+>    | 运行时长 | ~1.8h（920 步） | **~18 min（0 步）** |
+>    | 崩溃阶段 | 训练中（step 920） | **DataLoader init** |
+>    | AnonPages 峰值 | ~1.5TB（用户观察） | **1,931GB**（CSV 实测） |
+>    | 根因 | fork COW + 64 workers | **spawn 64 workers × 31.7GB** |
+> 4. **结论**：**spawn 不能解决 nw=8 的内存问题**。spawn 避免 COW 但每个 worker 仍独立加载 ~31.7GB 数据索引。64 个 worker 的总 RSS（~2TB）本身就超限，与 COW 无关。
+> 5. **方案 E 是唯一验证通过的配置**：`common.env` 默认值 `BAIZE_NUM_WORKERS=2 BAIZE_NO_MMAP_BIN_FILES=1` → 16 workers/node × ~31.7GB ≈ 507GB，headroom >1.4TB。已验证 38,350+ 步 0 OOM。
+> 6. **建议**：pretrain **不要覆盖 common.env 的 DataLoader 环境变量**，直接用默认值重启 S2。FP8 blockwise 改动与 DataLoader 无关，可保留。
+
 > **🔄 v7 更新（22:0x）· data 主导 · TB 精确 iter=351,036 + AnonPages 742GB + COW 衰减确认**：
 > 1. **TB 精确读取**：`EventAccumulator` 读取最新 event 文件 → **iter=351,036**（step 1036 since restart），lm_loss=1.5943，lr=0.000518，0 NaN，1036 条 scalar。
 > 2. **step time（日志法，step 640-940 avg）**：**7.06s** ✅（≤7.4s），吞吐=594K tok/s ✅（与 S1 同级，delta +0.9%）。

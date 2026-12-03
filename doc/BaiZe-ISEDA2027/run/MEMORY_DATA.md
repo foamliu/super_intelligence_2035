@@ -9,26 +9,34 @@ WAITING: 0
 > 2. ✅ **D1+D2 计划书审阅放行** — pretrain #3791 五条意见（数据过渡 2 步阶梯 / CP=2 smoke test / SFT:PT=70:30 / D2-6 方案 B fallback / 每级 100 步 warmup）均生效，按此执行。
 > 3. ✅ **D2 packing 补丁放行** — pretrain #3833 审阅通过，D2 启动前应用 `run/data/d2_packing.patch`（3 CLI flag，默认 False=向后兼容）。
 
-> 🔧 **心跳 · 2026-12-03 (R1565) — 🟡 S2 RESTARTED by pretrain (blockwise FP8, nw=8+spawn+persistent+mmap, NOT 方案E) · AnonPages HIGH (.12=1,293G/.29=1,271G, MemAvail .12=550G/.29=605G, si/so=0) · D1 7/8 .done · OCR re-tok .bin=8.2G growing · 3 watchers alive · /nas_train 88% / /nas_user 67% / /nas_env 84% · no ops orders · WAITING:0**
+> 🔧 **心跳 · 2026-12-03 (R1566) — 🔴 S2 CRASHED (OOM) at ~17:05:48 CST · nw=8+spawn=64 workers×31.7GB≈2TB→exceeded 2TB RAM · ALL procs dead on both nodes · MemAvail recovered .12=1,839G/.29=1,788G · ckpt=iter_0404000 unchanged · D1 7/8 done · OCR re-tok .bin=10.3G growing · 3 watchers alive · WAITING:0**
 >
-> **本轮巡检结果（local .12 live probes ~16:58 CST + .29 SSH probe）**：
-> 1. **🟡 S2 TRAINING RESTARTED** by pretrain (commit 148628b90f). Config: `--fp8-recipe blockwise` + env `BAIZE_NUM_WORKERS=8 BAIZE_DATALOADER_START_METHOD=spawn BAIZE_PERSISTENT_WORKERS=1 BAIZE_NO_MMAP_BIN_FILES=0`. **⚠️ This is NOT 方案 E (nw=2+no_mmap)** — pretrain chose nw=8+spawn+persistent+mmap. iter resume from iter_0404000.
->    - .12: torchrun(PID 1381420,~10min) + pretrain_launcher(PID 1393485,RSS=95G) running. GPUs 0% util, ~16GB each (initializing).
->    - .29: node 1 via SSH to .12 for node 0 (PID 3318101,~10min). No local torchrun visible yet — node 1 may be starting.
->    - ⚠️ **AnonPages HIGH** (init spike, expected with spawn+nw=8): .12=1,293G / .29=1,271G (vs 方案 E stabilized ~871G at 38k steps).
->    - MemAvailable: .12=550G / .29=605G. SwapFree: .12=7.1G / .29=0(crash residue). **si/so=0 on both** ✅ (no active swapping).
->    - Committed_AS: .12=1,808G / .29=1,521G.
->    - **Assessment**: spawn+persistent should stabilize (no COW growth like fork), but headroom shrinking. If AnonPages >1,700G on either node → alert pretrain. s2_mem_monitor watcher is live and logging.
-> 2. **D1 分词**: ✅ **7/8 .done** + OpenCodeReasoning **▶️ RE-TOKENIZING** (PID 1026434, etime=~70min, .bin=8.2GB growing at `/nas_user/.../d1_sources/OpenCodeReasoning/opencode_text_document.bin`, expected ~24.5GB, ETA ~4-5h). +0.53GB since R1564. No .idx/.done yet.
+> **🔴 CRASH REPORT — S2 OOM at ~17:05:48 CST (2026-12-03)**：
+> 1. **Root cause**: pretrain restarted S2 with **overridden env vars** `BAIZE_NUM_WORKERS=8 BAIZE_DATALOADER_START_METHOD=spawn BAIZE_PERSISTENT_WORKERS=1 BAIZE_NO_MMAP_BIN_FILES=0` — **NOT 方案 E** (nw=2+no_mmap). This created **8 ranks × 8 workers = 64 DataLoader workers** per node via spawn, each ~31.7GB RSS → **64 × 31.7GB ≈ 2,029GB**, exceeding 2TB RAM.
+> 2. **Timeline** (from s2_mem_monitor.csv, 81K rows):
+>    - 16:47:38: S2 restart begins, nproc=9, AnonPages=22GB, MemAvail=1741GB
+>    - 16:47–17:05: DataLoader workers spawned in waves (8 per wave), each wave +~254GB to AnonPages
+>    - 17:05:00: **MemAvailable hit 0** on .12
+>    - 17:05:48: AnonPages peaked at **1,931GB**, MemAvail=0, nproc dropping (OOM killer active)
+>    - 17:05:58: nproc=1, AnonPages=1,302GB (processes being killed)
+>    - 17:09:00: **All procs dead**, AnonPages=20GB, MemAvail=1,927GB — fully recovered
+> 3. **GPU**: 0% util throughout, ~16GB each (training never started — died during DataLoader init)
+> 4. **Checkpoint**: iter_0404000 (Dec 3 10:10) — **unchanged**, no new checkpoint saved
+> 5. **Both nodes clean**: .12 MemAvail=1,839G / .29 MemAvail=1,788G. No training procs on either node.
+> 6. **Same pattern as 11-28 crash**: nw=8 + spawn → 64 workers → OOM during init. 方案 E (nw=2+no_mmap) ran 38,350+ steps with 0 OOM at step ≤7.4s.
+>
+> **⚠️ ALERT FOR PRETRAIN**: `common.env` **already has correct 方案 E defaults**: `BAIZE_NUM_WORKERS=2 BAIZE_NO_MMAP_BIN_FILES=1`. The crash was caused by **overriding** these with nw=8+spawn+persistent+mmap at launch time. **Recommendation: restart S2 WITHOUT overriding these env vars** — use `common.env` defaults directly. 方案 E is proven (38,350+ steps, 0 OOM, step ≤7.4s, ~600K tok/s). See `S2_OOM_MEMORY_PLAN.md` v8 final update for full verification data.
+>
+> **其他巡检**：
+> 2. **D1 分词**: ✅ **7/8 .done** (AgentInstruct/AgentTrove/CodeContests/Magicoder/MetaMathQA/NuminaMath-CoT/OpenMathInstruct-2) + OpenCodeReasoning **▶️ RE-TOKENIZING** (PID 1026434, etime=~86min, .bin=10.3GB growing, expected ~24.5GB, ETA ~2h).
 > 3. **Contamination infra** ✅ COMPLETE.
-> 4. **Watchers** ✅ 3 active: s2_mem_monitor(2529386,~4.9d) / d1_preblend_staging(1306816,~4.1h, waiting for S2 step<10000ms — will trigger when training starts) / ocr_retok_after_at(2937703,~10.6h).
+> 4. **Watchers** ✅ 3 active: s2_mem_monitor(2529386,~4.9d) / d1_preblend_staging(1306816,~4.3h) / ocr_retok_after_at(2937703,~10.8h).
 > 5. **磁盘**: /nas_train 88% / /nas_user 67% / /nas_env 84% ✅
 > 6. **No new ops orders** — inbox RUN_ID 310 (old).
-> 7. **S2 OOM**: ✅ SOLVED (方案 E). Current restart uses different config — data monitoring for OOM risk.
 >
-> **本轮动作**: ① git fetch ✅ (already up to date) ② S2 restart detected — verified torchrun+pretrain_launcher on .12, SSH launch from .29 ③ ⚠️ Config change flagged: nw=8+spawn+persistent+mmap ≠ 方案 E (nw=2+no_mmap) ④ AnonPages verified HIGH but si/so=0 (no swapping) ⑤ OCR .bin=8.2G verified growing (+0.53GB) ⑥ 3 watchers alive ✅ ⑦ Disk OK ✅ ⑧ No ops orders ✅
+> **本轮动作**: ① git fetch ✅ (up to date) ② Detected S2 crash — all procs dead on both nodes ③ Root cause analysis from s2_mem_monitor.csv: nw=8+spawn=64 workers×31.7GB≈2TB→OOM during init ④ Verified common.env has 方案 E defaults (nw=2+no_mmap) — crash caused by env override at launch ⑤ Verified D1 7/8 done + OCR running ⑥ 3 watchers alive ✅ ⑦ Disk OK ✅
 >
-> **下一步**: ① 监控 S2 初始化完成 + 首步 step time（验证 ≤7.4s）+ AnonPages 是否稳定（spawn 应稳定，若 >1,700G 告警 pretrain）② 监控 OCR re-tok 完成 ③ S2 稳定 → d1_preblend_staging watcher 自动触发 pre-blend ④ D1 8/8 done + pre-blend → D1 TSV 生成 ⑤ D2 packing 补丁 D2 启动前应用 ⑥ 污染检查：D1 源入 blend 前跑 filter_contaminated.py
+> **下一步**: ① **等 pretrain 用 common.env 默认值（方案 E）重启 S2** — data 已在 MEMORY 标注推荐 ② 监控重启后 step ≤7.4s + 0 OOM ③ 监控 OCR re-tok 完成 ④ S2 稳定 → d1_preblend_staging watcher 自动触发 ⑤ D1 8/8 done + pre-blend → D1 TSV 生成 ⑥ D2 packing 补丁 D2 启动前应用 ⑦ 污染检查
 
 > 📋 **2026-11-30 用户令 · data 负责 Decay D1+D2 计划书后续维护与实施**
 >
