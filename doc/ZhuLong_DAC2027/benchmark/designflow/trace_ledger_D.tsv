@@ -2265,3 +2265,4 @@ xiqxa	junxu	hfeg0pjn200	430	waveform	parked	skip:design-doc-only	2026-12-02 00:5
 1795431909945_vnwtn.messages.json	hairuizh	hfeg0pkn001	141	schematic_netlist	parked		2026-12-03 09:59	session file cleaned/rotated on host; not accessible
 1796171535088_c6ans.messages.json	lein	hfeg0pkn002	1017	schematic_netlist	case	NetlistHierExtractProduce-001	2026-12-03 10:23	
 1796091376366_ohryu.messages.json	e0048306	hfeg0pkn004	2832	schematic_netlist	case	EDA-Eval-DesignFlow-MosParamBatchEditProduce-001	2026-12-03 10:52	
+1795765093866_vbbrf.messages.json	cyrusrao	hfeg0pkn002	167	schematic_netlist	case	EDA-Eval-DesignFlow-StimPinRenameProduce-001	2026-12-03 12:01	
