@@ -162,10 +162,10 @@ WAITING: 1
 
 ## 📊 进度快照
 
-PHASE:        消融 full run RUNNING·4臂predict+eval全DONE(none323/low310/medium327/xhigh307)·high predict 238/500@workers=5·watcher待high predict完→auto触发high eval
+PHASE:        消融 full run RUNNING·4臂predict+eval全DONE(none323/low310/medium327/xhigh307)·high predict 305/500@workers=5·watcher待high predict完→auto触发high eval
 已完成:       11-29令全闭环·12-01令StageA-D全DONE·消融bug修复+canary 5×3 PASS·4臂predict全完成·4臂eval全DONE(none323/low310/medium327/xhigh307)·21:5x令决策=维持5不重启(makespan REPO-BOUND)
-当前动作:     监控high predict 238/500 RUNNING@workers=5(PID1565236·4516s)·4臂eval DONE·watcher PID3065099待high predict完→auto触发high eval·pretrain UP(step~7.7s)
-下一步:       ①high predict 262 remaining@~30-35题/h→ETA~06:00-07:00 ②high eval(watcher auto) ③全5臂eval后infra re-eval(none2/medium3/xhigh4=9cases)+thinking单调性审计+消融对比报告
+当前动作:     监控high predict 305/500 RUNNING@workers=5(PID1565236·11614s)·4臂eval DONE·watcher PID3065099待high predict完→auto触发high eval·pretrain UP(step~7.7s)
+下一步:       ①high predict 195 remaining@~36题/h→ETA~05:40 ②high eval(watcher auto) ③全5臂eval后infra re-eval(none2/medium3/xhigh4=9cases)+thinking单调性审计+消融对比报告
 阻塞:         无
 ERROR_COUNT:  0
  体积: TASK≈31.7KB / MEMORY≈28.7KB
@@ -185,8 +185,9 @@ ERROR_COUNT:  0
   📦 20:05 心跳已归档 → daily-memories-harness/2026-12-03.md
 
   📦 21:10/21:18/21:49/22:00/22:18/22:42/23:40/23:44心跳已归档 → daily-memories-harness/2026-12-03.md
+  📦 00:12心跳已归档 → daily-memories-harness/2026-12-04.md
 
-  🔔 心跳 2026-12-04 00:12: **例行监控·high predict稳定推进** — high predict **302/500**(PID1565236 alive 11230s·workers=5·ppid=1·最近文件00:10 xarray-4695)·198 remaining·rate~39题/h(23:44→00:10=26min·+17files)·repo-bound(直方图:sympy=63/django=44/sphinx=32/matplotlib=22/sklearn=20/xarray=10/pytest=7·max_repo=63≥remaining/8=24.75⇒W=5与W=8同makespan=63)·ETA~05:50·no_patch=1/302(99.7%非空✅) — 4臂eval全DONE(none=323/494·low=310/495·medium=327/495·xhigh=307/489)·9 infra cases待high eval后统一re-eval — watcher PID3065099 alive(待high predict完→auto触发high eval) — 429=0 HTTP·无降档·无回滚 — health: load6.82/224~3%✅·mem avail1788G✅·guard PID931671 alive(13.4d)✅·gw_proxy 8端口LISTEN(9090-9097)✅·pretrain step~7.7s(略>7.4s gate但稳定·harness load仅3%非致因) — 21:5x令已闭环·无新未完成指令 — **WAITING=1**(high predict@5 running·短睡监控)·📦MEMORY≈27.4KB·TASK≈32.3KB(均≤32KB✅)
+  🔔 心跳 2026-12-04 00:17: **例行监控·high predict稳定推进** — high predict **305/500**(PID1565236 alive 11614s·workers=5·ppid=1·2 active run_single: xarray-4966+django-15916·最近文件00:17 sklearn-13439)·195 remaining·rate~36题/h(00:12→00:17=5min·+3files)·repo-bound(直方图:sympy=62/django=44/sphinx-doc=32/matplotlib=21/sklearn=19/pydata=10/pytest-dev=7·max_repo=62≥remaining/8=24.4⇒W=5与W=8同makespan=62)·ETA~05:40·no_patch=1/305(99.7%非空✅) — 4臂eval全DONE(none=323/494·low=310/495·medium=327/495·xhigh=307/489)·9 infra cases待high eval后统一re-eval — watcher PID3065099 alive(待high predict完→auto触发high eval·poll90s) — 429=0 HTTP·无降档·无回滚 — health: load16.68/224~7.5%✅·mem avail1863G✅·guard PID931671 alive(13.4d)✅·gw_proxy 8端口LISTEN(9090-9097)✅·pretrain step~7.7s(略>7.4s gate但稳定·harness load仅7.5%非致因) — 21:5x令已闭环·无新未完成指令 — **WAITING=1**(high predict@5 running·短睡监控)·📦MEMORY≈27.4KB·TASK≈32.3KB(均≤32KB✅)
 
 
 
