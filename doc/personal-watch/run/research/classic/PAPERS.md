@@ -10052,3 +10052,48 @@
 | 与我们工作的关系 | **designflow（主 · verification 域任务形态）**：<b>动作</b>：把「写约束随机 testbench + 覆盖率收敛」作为 verification 域的真实任务形态，禁止降级为纯文本判断；<b>判据</b>：任务能驱动仿真器、覆盖率可离线复算。<br>**harness（主 · 约束随机与覆盖率判分）**：<b>动作</b>：借鉴 constrained randomization + coverage 作为可执行判分信号，而非 LLM 主观打分；<b>判据</b>：判分只看仿真/覆盖率产物。<br>**风险**：该文是工程实践评估、被引低；🚫 不把其结论当 SystemVerilog vs Python 的能力定论。 |
 | 首次收录 | **2026-12-03**（r333 · 21:0x） |
 | 核验状态 | abs 页 **`200`**（`citation_title` / `citation_date` / `citation_author` 逐字，39,350 B）+ OpenAlex **`200`**（10 / `preprint` / venue arXiv，查询日 2026-12-03）+ PDF **`200`**（533,939 B，`%PDF-` + `pdftotext` 首页明文标题、作者与 Infineon Dresden 机构）。条目级查重：`2407.10312`、标题 `Cocotb` 在 `PAPERS.md` **0 命中**。 |
+
+## 597. Data-Juicer: A One-Stop Data Processing System for Large Language Models
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Data-Juicer: A One-Stop Data Processing System for Large Language Models |
+| 作者（前 3） | Daoyuan Chen · Yilun Huang · Zhijian Ma（共 **13** 位；GitHub 组织 = `alibaba/data-juicer`） |
+| 年份 | **2023**（abs `published` = 2023-09-05；OpenAlex `publication_year=2024`） |
+| 会议 / 期刊 | **arXiv 预印本（数据系统）**（OpenAlex `type=preprint` / venue arXiv；系统持续维护） |
+| 被引数 | **164**（OpenAlex `10.48550/arXiv.2309.02033`，查询日 **2026-12-04**；<500，按「数据管线工具权威 · 方法论常青」收，如实标注） |
+| arXiv / DOI | <https://arxiv.org/abs/2309.02033> ｜ `10.48550/arXiv.2309.02033` ｜ 代码 <https://github.com/alibaba/data-juicer> |
+| 一句话贡献 | 一站式 LLM 数据处理系统：把 **50+ 可组合算子**（格式化 / 映射 / 过滤 / 去重）组织成**配置驱动的 data recipe**，支持从原始数据到可训练 token 的端到端流水线，并持续维护（摘要口径）。 |
+| 与我们工作的关系 | **data（主 · 数据配方工程化）**：<b>动作</b>：把清洗/配比写成可版本化的算子图，任一算子可开关做消融；<b>判据</b>：同一原始池换 recipe 可重跑，并同时报 token yield 与下游 bpb。<br>**pretrain（辅 · 配方可复现）**：<b>动作</b>：把其 recipe 作为数据配比实验的工程骨架；<b>判据</b>：配方可被第三方按配置复跑。<br>**风险**：被引 164 属工具型非奠基；🚫 不把「支持某算子」当成「该算子必然有效」。 |
+| 首次收录 | **2026-12-04**（r335 · 00:0x） |
+| 核验状态 | abs 页 **`200`**（`citation_title` 逐字，45,904 B）+ OpenAlex **`200`**（164 / `preprint` / venue arXiv，查询日 2026-12-04）+ PDF **`200`**（2,780,968 B，`%PDF-` + `pdftotext` 首页明文标题与作者）。条目级查重：`2309.02033`、标题 `Data-Juicer` 在 `PAPERS.md` **0 命中**。 |
+
+## 598. LLM-Pruner: On the Structural Pruning of Large Language Models
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | LLM-Pruner: On the Structural Pruning of Large Language Models |
+| 作者（前 3） | Xinyin Ma · Gongfan Fang · Xinchao Wang（共 **3** 位；机构 = 新加坡国立大学 NUS） |
+| 年份 | **2023**（abs `published` = 2023-05-19；NeurIPS 2023） |
+| 会议 / 期刊 | **NeurIPS 2023**（arXiv `comment` = "Accepted at NeurIPS 2023"） |
+| 被引数 | **1,667**（OpenAlex `10.48550/arXiv.2305.11627`，查询日 **2026-12-04**） |
+| arXiv / DOI | <https://arxiv.org/abs/2305.11627> ｜ `10.48550/arXiv.2305.11627` |
+| 一句话贡献 | 任务无关的**结构化剪枝**：先用依赖图把耦合结构分组，再用重要性估计 + 低秩近似/参数更新，一次剪枝即可压缩 LLaMA 等 LLM 并保留多任务能力（摘要口径）。 |
+| 与我们工作的关系 | **vision（主 · 端侧/波形小模型压缩）**：<b>动作</b>：把结构化剪枝作为部署侧基线，与量化对照；<b>判据</b>：同硬件下加速比 vs 精度损失。<br>**pretrain（辅 · 压缩感知训练）**：<b>动作</b>：评估剪枝后是否需再训练补偿；<b>判据</b>：剪枝前后同评测集配对比较。<br>**风险**：结构化剪枝对特定结构的依赖可能在混架构上失效，需逐模型复验。 |
+| 首次收录 | **2026-12-04**（r335 · 00:0x） |
+| 核验状态 | abs 页 **`200`**（`citation_title` 逐字，43,147 B）+ OpenAlex **`200`**（1,667 / venue arXiv，查询日 2026-12-04）+ PDF **`200`**（1,598,878 B，`%PDF-` + `pdftotext` 首页明文标题）。条目级查重：`2305.11627`、标题 `LLM-Pruner` 在 `PAPERS.md` **0 命中**。 |
+
+## 599. SparseGPT: Massive Language Models Can Be Accurately Pruned in One-Shot
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | SparseGPT: Massive Language Models Can Be Accurately Pruned in One-Shot |
+| 作者（前 3） | Elias Frantar · Dan Alistarh（共 **2** 位；IST Austria） |
+| 年份 | **2023**（abs `published` = 2023-01-02；`comment` 空） |
+| 会议 / 期刊 | **arXiv 预印本**（`comment` 空；不据二手版本写会议） |
+| 被引数 | **1,632**（OpenAlex `10.48550/arXiv.2301.00774`，查询日 **2026-12-04**） |
+| arXiv / DOI | <https://arxiv.org/abs/2301.00774> ｜ `10.48550/arXiv.2301.00774` |
+| 一句话贡献 | 首次证明 GPT 家族可在**不重训**下一次剪到 **≥50% 稀疏**且精度损失很小；用近似二阶（Hessian 逆）逐层重构误差，OPT-175B / BLOOM-176B 单卡数小时完成（摘要口径）。 |
+| 与我们工作的关系 | **vision（主 · 部署侧压缩基线）**：<b>动作</b>：把 one-shot 剪枝纳入压缩对照矩阵；<b>判据</b>：稀疏度–精度曲线与推理成本。<br>**pretrain（辅 · 稀疏训练/剪枝顺序）**：<b>动作</b>：评估「先训后剪」与「稀疏训练」的差异；<b>判据</b>：同 token/FLOPs 下配对比较。<br>**风险**：one-shot 结论基于 GPT 架构，迁移到 MoE/长上下文需复验。 |
+| 首次收录 | **2026-12-04**（r335 · 00:0x） |
+| 核验状态 | abs 页 **`200`**（`citation_title` 逐字，40,738 B）+ OpenAlex **`200`**（1,632 / venue arXiv，查询日 2026-12-04）+ PDF **`200`**（740,346 B，`%PDF-` + `pdftotext` 首页明文标题与作者）。条目级查重：`2301.00774`、标题 `SparseGPT` 在 `PAPERS.md` **0 命中**。 |

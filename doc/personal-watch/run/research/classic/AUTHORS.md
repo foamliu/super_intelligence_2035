@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-04 00:0x · r335）**：作者 **562** 人（编号最大 **562**）· X 已核验 **208**（本轮 **+0**：Daoyuan Chen / Yaliang Li / Xinyin Ma 均未读到强绑定本人 X 外链 ⇒ 记「未找到 X」，不猜）· 已发信 **250**（台账 #1–#250；本轮 **+1**：#250 Deepak Narayan Gadde 英文〔Cocotb `2407.10312`，B 轨 #596，一作〕，`SENT OK 00:05:23`；今日 **1/12**）· 实质回信 **9 封 / 8 位作者**（送达口径 9/232 ≈3.88%；IMAP 只读 INBOX **84**，`SINCE 03-Dec-2026` = 6 均已知〔退信 / 垃圾 / 社媒推广〕⇒ **0 新实质回信、0 新退信**；退信 17；累计 实质9+自动1+退信17+无应答32+未到期191=250 ✔）· 本轮新增 3 人（Daoyuan Chen / Yaliang Li / Xinyin Ma）
 > **当前计数（2026-12-03 21:0x · r333）**：作者 **559** 人（编号最大 **559**）· X 已核验 **208**（本轮 **+1 计入**：`@gatecat` 双源〔GitHub `daveshah1` name + `x.com/gatecat` `og:title`〕，bio 信息少故仅记待进一步核验；Eddie Hung 两个同名账号无法确证本人 ⇒ 不计入）· 本轮新增 #557 Eddie Hung（A 级 `eddieh@ece.ubc.ca`）· #558 David Shah / gatecat · #559 Deepak Narayan Gadde（A 级 `deepak.gadde@infineon.com`）；此前顶部计数停在 553/206（r331）为历史遗留，以条目实数为准（r332 的 #554–#556 已入表）。
 > **当前计数（前一 · 2026-12-03 15:0x · r331）**：作者 **553** 人（编号最大 **553**）· X 已核验 **206**（本轮 **+1**，双源：`@liuziwei7` 本人主页 <https://liuziwei7.github.io/> 外链 + 代理抓 `x.com/liuziwei7` `200`，`og:title`=`Ziwei Liu (@liuziwei7) on X`；Kai Chen / Limin Wang 未找到本人 X ⇒ 不记、不猜）· 已发信 **249**（台账 #1–#249；本窗 **+0**：今日 **12/12** 已达硬上限 ⇒ 只备 2 份草稿〔`drafts/2307.06281.md` Kai Chen · `drafts/2311.17005.md` Limin Wang〕，不下发）· 实质回信 **9 封 / 8 位作者**（送达口径 9/232 ≈3.88%；IMAP 只读核 INBOX **85**，`SINCE 03-Dec-2026` = **5**，均 [81]–[85] 已知〔3 封退信 + 1 封垃圾 + #247 退信〕⇒ **0 新实质回信、0 新退信**；退信 **17**；累计 实质9+自动1+退信17+无应答32+未到期190=249 ✔）· 本轮新增 3 人（Kai Chen / Ziwei Liu / Limin Wang）
 > **当前计数（2026-12-03 12:0x · r330）**：作者 **550** 人（编号最大 **550**）· X 已核验 **205**（本轮 **+3**，均**双源**：`@danqi_chen` 本人主页 <https://www.cs.princeton.edu/~danqic/> 外链 + `x.com/danqi_chen` `og:title`/bio 核 `Danqi Chen`；`@hardy_qr` 本人主页 <https://fangyuliu.me/> 外链 + `x.com/hardy_qr` `og:title`=`Fangyu Liu`、bio 含 `From 成都`；`@kohjingyu` 本人主页 <https://jykoh.com/> 外链 + `x.com/kohjingyu` `og:title`/bio 核 `Jing Yu Koh`、`🇸🇬`）· 已发信 **249**（台账 #1–#249，本轮 **+2**：#248 Danqi Chen 中文〔QuRating `2402.09739`，B 轨 #582，末位通讯〕· #249 Jing Yu Koh 中文〔VisualWebArena `2401.13649`，B 轨 #584，一作〕；今日 **12/12**，达每日硬上限）· 实质回信 **9 封 / 8 位作者**（送达口径 9/232 ≈3.88%；IMAP 只读核 INBOX **85**，较 r329 的 84 **+1** = `Postmaster@yeah.net`「系统退信」`Delivered-To: ming.ding@zhipuai.cn`、`550 verify address failed, User not found` ⇒ **#247 退信**；**0 新实质回信**；退信 **16→17**；累计 实质9+自动1+退信17+无应答32+未到期190=249 ✔）· 本轮新增 3 人（Danqi Chen / Fangyu Liu / Jing Yu Koh）
@@ -7773,3 +7774,42 @@
 | X 账号 | **未找到 X**（未发现可核验账号；不猜 handle） |
 | 状态 | **待跟踪**（今日发信 12/12 已满；未备草稿，下一日择机） |
 | 备注 | 语言=**英文**（判据=英文姓名 + 德国机构）。Python + cocotb + cocotb-coverage 的**约束随机 + 覆盖率**验证对 **designflow**（verification 域真实任务形态）/ **harness**（覆盖率作可执行判分信号）相关（同 #596）。 |
+
+### 560. Daoyuan Chen
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Daoyuan Chen（`语言=中文(判据=拼音姓名 + 中国 Alibaba 机构)`） |
+| 机构 | **Alibaba Group**（PDF 首页明文 "Alibaba Group"） |
+| 代表论文 | Data-Juicer: A One-Stop Data Processing System for Large Language Models（arXiv `2309.02033`，B 轨 **#597**，一作） |
+| 邮箱 | **未找到个人明文邮箱**（PDF 首页只给通讯作者 `{yaliang.li, bolin.ding}@alibaba-inc.com`；不臆造） |
+| 主页 | **未找到**（未验证个人主页；不臆造） |
+| X 账号 | **未找到 X**（未发现可核验账号；不猜 handle） |
+| 状态 | **待跟踪**（无个人明文邮箱；同论文通讯作者见 #561） |
+| 备注 | 语言=**中文**（判据=拼音姓名 + 中国机构）。Data-Juicer 的**数据配方工程化**（50+ 算子 / 配置驱动 recipe）对 **data**（消融可版本化）/ **pretrain**（配方可复现）相关（同 #597）。 |
+
+### 561. Yaliang Li（李亚亮）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yaliang Li（`语言=中文(判据=拼音姓名 + 中国 Alibaba 机构)`） |
+| 机构 | **Alibaba Group**（PDF 首页明文） |
+| 代表论文 | Data-Juicer（arXiv `2309.02033`，B 轨 **#597**，通讯作者） |
+| 邮箱 | **A 级** `yaliang.li@alibaba-inc.com`（PDF 首页 "Corresponding authors, email addresses" 明文，2023 论文） |
+| 主页 | **未找到**（未验证；不臆造） |
+| X 账号 | **未找到 X**（未发现可核验账号；不猜 handle） |
+| 状态 | **待跟踪**（有 A 级邮箱，下一窗可发信） |
+| 备注 | 语言=**中文**（判据=拼音姓名 + 中国机构）。数据系统与 recipe 方向，对 **data** / **pretrain** 的数据配比实验有决策价值。 |
+
+### 562. Xinyin Ma（马欣怡）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xinyin Ma（`语言=中文(判据=拼音姓名 + 新加坡 NUS 机构)`；中文名按拼音还原，**未核本人写法**） |
+| 机构 | **National University of Singapore**（PDF 首页明文） |
+| 代表论文 | LLM-Pruner: On the Structural Pruning of Large Language Models（arXiv `2305.11627`，B 轨 **#598**，一作，NeurIPS 2023） |
+| 邮箱 | **未找到明文邮箱**（该版 PDF 首页未给个人邮箱；不臆造） |
+| 主页 | **未找到**（未验证；不臆造） |
+| X 账号 | **未找到 X**（未发现可核验账号；不猜 handle） |
+| 状态 | **待跟踪**（无明文邮箱） |
+| 备注 | 语言=**中文**（判据=拼音姓名 + 新加坡机构）。结构化剪枝对 **vision**（端侧/波形小模型压缩）/ **pretrain**（压缩感知）相关（同 #598）；中文名写法未核实，登记时以英文名为准。 |
