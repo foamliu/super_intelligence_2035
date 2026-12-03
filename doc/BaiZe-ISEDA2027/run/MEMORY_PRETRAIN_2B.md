@@ -101,18 +101,20 @@ WAITING: 0
 > - loss 稳定 ~1.45-1.50
 > - MemAvailable 始终 > 800G，si/so = 0
 
-## 进度快照（#4112 · 2026-12-04 07:35）· WAITING=0
+## 进度快照（#4113 · 2026-12-04 07:45）· WAITING=0
 
 **本轮成果**（600k 专项 · 训练崩溃修复 + attention backend 切换 · FP8 blockwise 恢复训练）：
 1. **🔴 根因定位**：torch 2.9.0 升级后 flash_attn 2.x/3.x 均因 ABI 不兼容（`undefined symbol: _ZNK3c106SymInt6sym_neERKS0_`）无法 import → TE v2.15 默认 AttnBackend.flash 设 `NVTE_FLASH_ATTN=1, NVTE_FUSED_ATTN=0, NVTE_UNFUSED_ATTN=0` → TE 无可用 attention backend → 训练启动即崩
-2. **✅ 修复**：`common.env` 新增 `BAIZE_ATTENTION_BACKEND=fused` → train.sh 传 `--attention-backend fused` → 强制 cuDNN FusedAttention（绕过 flash_attn 依赖）→ 传播到双节点（.29 + .12）
-3. **✅ 训练已恢复**：07:28:42 启动 · ckpt iter_0406000 · 16 卡 · FP8 blockwise · `--attention-backend fused` · NCCL 初始化中（无 attention backend 错误）· GPU mem ~72GB/卡（模型+优化器已加载）
-4. **TE v2.15 attention backend 选择逻辑**（代码级分析 `utils.py:312-1400`）：fp8_dpa 默认 False → FP8 DPA 过滤块被跳过 → FusedAttention 不被 FP8 DPA 过滤器禁用 → cuDNN `get_fused_attn_backend` 检查通过 → FusedAttention 可用
-5. **flash_attn 不可恢复**：2.8.3（源码编译需 ~30min+ · 可能仍不兼容 torch 2.9）· 3.0.0（undefined symbol 同上）· 4.0.0b8（需 CUDA 13 / cutlass-dsl）· 结论：当前 torch 2.9.0 下 flash_attn 全线不可用，FusedAttention 是唯一可行路径
+2. **✅ 修复**：`common.env` 新增 `BAIZE_ATTENTION_BACKEND=fused` → train.sh 传 `--attention-backend fused` → 强制 cuDNN FusedAttention（绕过 flash_attn 依赖）→ 传播到双节点（.29 + .12）· commit af34e17 (baize-llm)
+3. **✅ 训练已恢复并稳定**：07:28 启动 · ckpt iter_0406000 · 16 卡 100% · FP8 blockwise · `--attention-backend fused`
+4. **✅ 首步+稳态验证**：step1=19.95s（编译开销）· step2=7.99s · step3=7.77s · step4=7.97s · step5=7.77s · avg(step2-5)=**7.88s → 533k tok/s** · loss=1.976 · 0NaN/0skip · GPU mem ~75GB/卡
+5. **TE v2.15 attention backend 选择逻辑**（代码级分析 `utils.py:312-1400`）：fp8_dpa 默认 False → FP8 DPA 过滤块被跳过 → FusedAttention 不被 FP8 DPA 过滤器禁用 → cuDNN `get_fused_attn_backend` 检查通过 → FusedAttention 可用
+6. **flash_attn 不可恢复**：2.8.3（源码编译需 ~30min+ · 可能仍不兼容 torch 2.9）· 3.0.0（undefined symbol 同上）· 4.0.0b8（需 CUDA 13 / cutlass-dsl）· 结论：当前 torch 2.9.0 下 flash_attn 全线不可用，FusedAttention 是唯一可行路径
+7. **吞吐对比**：FusedAttention avg=7.88s/533k vs 之前 FlashAttention baseline=7.73-7.81s/537-543k → **FusedAttention 仅慢 ~1%**，非瓶颈。600k 目标仍缺 11.2%（需 step ≤6.99s）
 
-**训练状态**：iter 406000/700000 · 启动中（NCCL init · GPU mem 72GB/卡） · 0NaN/0skip（未出首步） · torch 2.9.0+cu128 · TE 2.15.0 · CUDA 12.9 · attention_backend=fused · ckpt iter_0406000
+**训练状态**：iter 406050/700000 · step avg4=7.88s(533k tok/s) · loss~1.976 · 0NaN/0skip · 16卡100% · torch 2.9.0+cu128 · TE 2.15.0 · CUDA 12.9 · attention_backend=fused · ckpt iter_0406000
 
-**下轮计划**：① 确认训练首步出现（step time + loss + 0NaN）② 若 step time >7.0s → FusedAttention 可能比 FlashAttention 略慢（需量化）③ 恢复吞吐 A/B 实验（基线重测 → NCCL 调优 → CUDA Graph）④ 若 FusedAttention 性能显著差 → 评估回退 torch 2.8.0 或从源码编译 flash_attn 2.8.3
+**下轮计划**：① 继续监控训练健康（step time 稳态确认 ≥50步）② 恢复吞吐 A/B 实验（zero-code 旋钮：bias_act/ce_fusion/rope_fusion/fp8_wgrad/overlap_gather 逐一开/关对比）③ NCCL CE-based AllGather（`NCCL_CTA_POLICY=2`）④ 评估 TE v2.16 升级（CustomRecipe #2620 + FP8 DPA cuDNN #2959）
 
 **报告**：`reports/report_pretrain_throughput_600k_zh.html`（~157KB · 19 轮 · 30 候选 · 36 官方来源）
 **备份**：`/tmp/common.env.bak.throughput_*` · `/tmp/train.sh.bak.throughput_*` · `/tmp/recipe.py.bak.throughput_*`
