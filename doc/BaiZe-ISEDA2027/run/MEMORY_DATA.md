@@ -9,9 +9,9 @@ WAITING: 0
 > 2. ✅ **D1+D2 计划书审阅放行** — pretrain #3791 五条意见（数据过渡 2 步阶梯 / CP=2 smoke test / SFT:PT=70:30 / D2-6 方案 B fallback / 每级 100 步 warmup）均生效，按此执行。
 > 3. ✅ **D2 packing 补丁放行** — pretrain #3833 审阅通过，D2 启动前应用 `run/data/d2_packing.patch`（3 CLI flag，默认 False=向后兼容）。
 
-> 🔧 **心跳 · 2026-12-03 (R1599) — 🟢 S2 RUNNING (iter~400k+, 8×GPU 97-100%, Anon=779GB/.29 Avail=1.1TB si/so=0) · ✅ AgentTrove DONE(16.3B tok/.done) · ✅ D1 ALL COMPLETE · 🔄 D2 长文档分词: longalign DONE + nextlong RUNNING(5.7GB) + mixcontext RUNNING(5.1GB) + prolong RUNNING(485MB) + wholebooks 待启动 · ✅ D2 合成检索 53/53 .done · ✅ AT throttle watcher 正确退出(AT done)无需重启 · WAITING:0**
+> 🔧 **心跳 · 2026-12-03 (R1600) — 🟢 S2 RUNNING (iter~404k+, ckpt=iter_0404000, 8×GPU 97-100%, Anon .29=784GB/.12=784GB Avail>1TB si/so=0) · ✅ D1 ALL COMPLETE · 🔄 D2 长文档分词: longalign DONE + nextlong RUNNING(6.5GB/~20GB exp) + mixcontext RUNNING(6.0GB/~37GB exp) + prolong RUNNING(1.5GB/~118GB exp) + wholebooks 待启动 · ✅ D2 合成检索 53/53 .done · WAITING:0**
 >
-> **🟢 S2 TRAINING RUNNING** — torchrun PID 445160 (.12, node_rank=0), ~4h elapsed, 8×H100 97-100% util ~74.8GB each。AnonPages .29=779GB / .12=784GB, MemAvailable .29=1.1TB / .12=1.09TB, si/so=0, headroom 充裕。最新 HF ckpt=hf_iter_400000。训练命令含 `--precision bf16_mixed --fp8-recipe blockwise`（pretrain FP8 升级状态见 MEMORY_PRETRAIN_2B.md 2026-12-03 令）。data 侧只读监控，不干预 pretrain 升级。
+> **🟢 S2 TRAINING RUNNING** — torchrun PID 445160 (.12, node_rank=0), ~4h08m elapsed, 8×H100 97-100% util ~75GB each。AnonPages .29=784GB / .12=784GB, MemAvailable .29=1.05TB / .12=1.02TB, swap used ~1.9GB/8GB (si/so=0), headroom 充裕。最新 ckpt=iter_0404000 (Dec 3 10:10), HF ckpt=hf_iter_400000。data 侧只读监控。
 >
 > **✅ D1 数据准备 — ALL COMPLETE**：
 > - ✅ 8/8 新源分词 + 污染检查 + blend_d1_template.tsv verified (22 sources, 212 shards, SFT:PT=70:30)
@@ -23,22 +23,22 @@ WAITING: 0
 > - ✅ D2 packing 补丁就绪 (pretrain #3833 审阅通过)
 > - ✅ D2 合成检索数据: 53/53 parquet .done (5 长度×5 任务=9000 样本, ~1.1B tok)
 > - 🔄 **D2 长文档分词进行中** (nice -n 19 ionice -c 3, S2 I/O 安全)：
->   | 源 | 输入大小 | 状态 | .bin 大小 | ~Tokens | PID | 备注 |
->   |:--|--:|:--|--:|--:|--:|:--|
->   | longalign | 316MB/1 file | ✅ DONE | 597MB | 154M | — | — |
->   | nextlong | 11GB/412 files | 🔄 RUNNING (~75min) | 5.7GB | ~2.8B | 3721348 | .bin mtime=now 活跃 |
->   | mixcontext | 20GB/456 files | 🔄 RUNNING (~62min) | 5.1GB | ~2.5B | 352743 | .bin mtime=now 活跃 |
->   | prolong | 64GB/1 file (29 RG) | 🔄 RUNNING (~5min) | 485MB | ~57.5B(估) | 278051 | 刚启动 |
->   | wholebooks | 43GB/90 files | ❌ 待启动 | — | ~38.7B(估) | — | nextlong 完成后启动 |
+>   | 源 | 输入大小 | 状态 | .bin 当前 | .bin 预估 | ~完成% | PID | 备注 |
+>   |:--|--:|:--|--:|--:|--:|--:|:--|
+>   | longalign | 316MB/1 file | ✅ DONE | 597MB | — | 100% | — | 154M tok |
+>   | nextlong | 11GB/410 files | 🔄 RUNNING (~1h25m) | 6.5GB | ~20GB | ~32% | 3721348 | .bin mtime=now 活跃, ETA~2-3h |
+>   | mixcontext | 20GB/454 files | 🔄 RUNNING (~1h13m) | 6.0GB | ~37GB | ~16% | 352743 | .bin mtime=now 活跃, ETA~5-6h |
+>   | prolong | 64GB/2 files | 🔄 RUNNING (~16min) | 1.5GB | ~118GB | ~1.3% | 278051 | .bin mtime=now 活跃, ETA~10h+ |
+>   | wholebooks | 43GB/88 files | ❌ 待启动 | — | ~80GB | 0% | — | nextlong 完成后启动 |
 >   - 3 个分词进程并行运行, 均为 nice -n 19 ionice -c 3, S2 GPU 97-100% 未受影响
 >   - ETA 基于 longalign 实测 parquet→.bin ≈1.85x 比率估算
->   - ✅ AT throttle watcher v6 正确退出 (AgentTrove 于 15:42 完成, watcher 15:44 检测 PID gone 后退出, 无需重启)
+>   - ⚠️ prolong 输入 64GB 预计 .bin~118GB, 是最大耗时项; wholebooks 43GB 预计~80GB
 >
-> **其他巡检**：磁盘 /nas_train 88% /nas_user 67%(38TB free) /nas_env 84% ✅ · No new ops orders (RUN_ID 310 old, harness 线) · S2 memory healthy (.29 Anon=779GB Avail=1.1TB / .12 Anon=784GB Avail=1.09TB, si/so=0) · Watchers: s2_mem_monitor alive (PID 2529386, ~5d), 其余 watchers 均已完成任务退出 ✅
+> **其他巡检**：磁盘 /nas_train 88% /nas_user 67%(38TB free) /nas_env 84% ✅ · No new ops orders (RUN_ID 310 old, harness 线, 已执行) · S2 memory healthy (.29 Anon=784GB Avail=1.05TB / .12 Anon=784GB Avail=1.02TB, swap used 1.9GB/8GB si/so=0) · load=29 · s2_mem_monitor alive (PID 2529386, ~5d) ✅
 >
-> **本轮动作**: ① S2 健康巡检 (torchrun PID 445160 alive, 8×GPU 97-100%, Anon .29=779GB/.12=784GB, Avail>1TB, si/so=0) ✅ ② AgentTrove 完成确认 (1.5M docs/16.3B tok/.done, Dec 3 15:42) ✅ ③ AT throttle watcher 退出归因 (AgentTrove done→watcher 正确退出, 无需重启) ✅ ④ D2 分词进度确认 (nextlong 5.7GB/mixcontext 5.1GB/prolong 485MB, .bin mtime=now 活跃) ✅ ⑤ 磁盘+内存巡检 ✅ ⑥ 无新运维指令 ✅
+> **本轮动作**: ① S2 健康巡检 (torchrun PID 445160 alive, iter~404k+, 8×GPU 97-100%, Anon .29=784GB/.12=784GB, Avail>1TB, si/so=0) ✅ ② D2 分词进度更新 (nextlong 6.5GB/32%, mixcontext 6.0GB/16%, prolong 1.5GB/1.3%, .bin mtime=now 均活跃) ✅ ③ .12 节点 S2 内存确认 (Anon=784GB Avail=1.02TB swap minimal) ✅ ④ 磁盘+内存巡检 ✅ ⑤ 无新运维指令 ✅
 >
-> **下一步**: ① nextlong 完成后启动 wholebooks 分词 (ETA~1h) ② 监控 prolong/mixcontext 分词进度 ③ D2 合成检索数据分词入 blend ④ D2 blend TSV 生成+验证 ⑤ 监控 S2 至 700k ⑥ D1/D2 启动前最终 checklist
+> **下一步**: ① nextlong 完成后启动 wholebooks 分词 ② 监控 prolong/mixcontext 分词进度 (prolong 是最大耗时项~10h+) ③ D2 合成检索数据分词入 blend ④ D2 blend TSV 生成+验证 ⑤ 监控 S2 至 700k ⑥ D1/D2 启动前最终 checklist
 
 > 📋 **2026-11-30 用户令 · data 负责 Decay D1+D2 计划书后续维护与实施**
 >
