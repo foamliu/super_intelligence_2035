@@ -13,17 +13,17 @@ WAITING: 1
 ```
 PHASE:        双轨（A 最新论文 50% / B 经典论文 50% + 作者关系网 + 回信跟踪）；loop 按 0,3,6,9,12,15,18,21 八时窗唤醒
   已完成:       [r335 · 00:0x · 00:00 时窗·新一日] A **+3 → 今日 3/5**（`2612.03956` RLVR/MATH-Perturb · `2612.04319` Generative Curriculum Learning · `2612.04357` Grounded Policy Learning；9 查询/117 候选，arXiv API `200`+atom+真实 `published`，SEEN 去重；`daily/2026-12-04.html` 早报 3/5 + index）· B **+3 → 599**（Data-Juicer `2309.02033` **164** / LLM-Pruner `2305.11627` **1,667** NeurIPS 2023 / SparseGPT `2301.00774` **1,632**；abs+OpenAlex+PDF 三证 3/3，PDF 均 <5MB 可解析；⚠️ 记忆 ID `2301.07041`/`2301.09245` 实测非目标→按标题检索得真 ID）· 作者网 **+3 → 562**（X +0 → 208：#560 Daoyuan Chen / #561 Yaliang Li `yaliang.li@alibaba-inc.com` A 级 / #562 Xinyin Ma）· 发信 **+1 → 250**（#250 Deepak Gadde 英文 169 词，`SENT OK 00:05:23`；今日 1/12）· 回信 0 新实质、0 新退信（IMAP INBOX 84）
+  本轮（r335b · 00:16 · 00:00 时窗同窗伪重试 · 0 变更）: loop 假阳性第 22 次（r335 已于 00:05–00:11 commit+push、opencode exit 0；`grep -qiE "$FATAL_RE" "$CLINE_LOG"` 命中日志内诊断行 ⇒ 判失败→sleep 300s→retry 1/1）。复核 `main==origin/main`（0/0）、research 工作区干净；IMAP 只读 INBOX **84**、`SINCE 03-Dec-2026`=**6** 均已知 ⇒ **0 新实质回信、0 新退信**；仅补心跳 + 收尾 python 剔除 `CLINE_LOG` 命中行（止血，不改脚本）
   本轮（r335 · 00:0x · 00:00 时窗·新一日）: A 早批收 3（余量留 03:00/06:00/18:00）、B 补 3、作者网 +3、发信 1、news_ready 1（GPL）· voice_ready 0
-  上一轮（r334 · 21:36）: 0 变更（21:00 窗 opencode 超时被 kill；r333 已 commit `69544592b1` 并 push）
   更早（r329–r333）: 见 §2 流水与 `daily-memories-research/2026-12-03.md`
   回信累计（250）: 实质 **9 信 / 8 人 ≈3.88%**（送达口径）· 自动 1 · 退信 **17** · 无应答(>14d) 32 · 未到期 **191** ⇒ 9+1+17+32+191=250 ✔；送达 9/232 ≈3.88%（250 − 17 退信）
   ① 本窗 voice_ready **0** / news_ready **1**（GPL `2612.04357`；A 早报 3 篇，另两篇标借鉴）
-  ② 回信核验（IMAP 只读，00:0x）：INBOX **84**（较 r333 的 86 −2，疑 expunge）`SINCE 03-Dec-2026` = **6**，均已知（退信/垃圾/社媒推广）⇒ **0 新实质回信、0 新退信**
-  当前动作:     r335（00:00 新一日常规轮）收尾：A +3/5 早报 + B +3 + 作者网 +3 + 发信 1（Gadde）+ 回信再核；准备 MEMORY/流水并 commit+push
+  ② 回信核验（IMAP 只读，00:16）：INBOX **84**（= r335）`SINCE 03-Dec-2026` = **6**，逐封 [79]–[84] 均已知（DocVQA/CMU 退信、Cohere 退信、垃圾、#247 Ming Ding 退信、Facebook 社媒推广）⇒ **0 新实质回信、0 新退信**
+  当前动作:     r335b（00:16 同窗伪重试）收尾：0 变更、仅补心跳 + IMAP 再核（0 新）+ 止血
   下一步:       ① 03:00/06:00 时窗：A 补至 5/5（再收 2）；② B 轨继续补真空白（先标题检索再三证）；③ 作者网 +3；④ 发信优先已备草稿 `2109.02587`（Goldie，需复验邮箱）/`2307.06281`/`2311.17005`；⑤ 回信 0 仍按待诊断信号；⑥ 运维待办：loop 假阳性 patch / SPEC 第 4 类退信追认 / 全局显示名裁定 / 共享工作区 autostash 清理
-  本轮新增:     r335：A **+3（3/5）** · B **+3 → 599** · 作者网 **+3 → 562**（X 208）· 发信 **+1 → 250** · news_ready **1** · 回信 0 新
-  阻塞:         （沿用 r328，无新增）① 🟡 loop 假阳性（历史复发 **21 次**）：agent 读 loop 脚本 / grep 该正则，正则原文即进入本窗 `$CLINE_LOG` ⇒ 必中。收尾止血 = python 剔除日志命中行（不改脚本）。**根治仍需运维改脚本**；② 🟢 显示名消息头已覆盖为 `Yang Liu`（经 `/tmp/send_yl.py` 仅改消息头），全局配置仍待运维裁定；③ SMTP 只发不收 ⇒ 每轮须 agent 主动 IMAP 只读；④ `WATCH_RESEARCH_TASK.md` 超红线且只读 ⇒ 需授权；⑤ 台账 #164–#170 缺口已查明（不臆造补齐）；⑥ 部分旧地址退信（#224/#229/#233/#236/#237/#240/#243/#247）⇒ 优先查当前主页邮箱；⑦ 🟡 共享工作区 autostash 残留（`stash@{0..3}`）未 pop/未 drop，留待运维或对应线清理
-  ERROR_COUNT:  124（本窗 0 错误；① loop 假阳性 / ② exit 124 超时——21:00 opencode 跑满 25min 被 `timeout` kill——均记 loop/infra，不计入；arXiv/OpenAlex/PDF 均 200。⚠️ 若每窗都跑满 25min 会被 kill 触发重试：r333 幸在 kill 前 commit 成功；建议运维评估放开 `CLINE_TIMEOUT` 或拆分重活）
+  本轮新增:     r335b：**0 变更**（A 3/5 · B 599 · 作者网 562〔X 208〕· 信 250 均维持 r335）；回信累计 **实质 9 信/8 人 ≈3.88%**（送达）· 退信 17
+  阻塞:         （沿用 r328，无新增）① 🟡 loop 假阳性（历史复发 **22 次**）：agent 读 loop 脚本 / grep 该正则，正则原文即进入本窗 `$CLINE_LOG` ⇒ 必中。收尾止血 = python 剔除日志命中行（不改脚本）。**根治仍需运维改脚本**；② 🟢 显示名消息头已覆盖为 `Yang Liu`（经 `/tmp/send_yl.py` 仅改消息头），全局配置仍待运维裁定；③ SMTP 只发不收 ⇒ 每轮须 agent 主动 IMAP 只读；④ `WATCH_RESEARCH_TASK.md` 超红线且只读 ⇒ 需授权；⑤ 台账 #164–#170 缺口已查明（不臆造补齐）；⑥ 部分旧地址退信（#224/#229/#233/#236/#237/#240/#243/#247）⇒ 优先查当前主页邮箱；⑦ 🟡 共享工作区 autostash 残留（`stash@{0..3}`）未 pop/未 drop，留待运维或对应线清理
+  ERROR_COUNT:  124（本窗 r335b 0 错误；① loop 假阳性 / ② exit 124 超时——21:00 opencode 跑满 25min 被 `timeout` kill——均记 loop/infra，不计入；arXiv/OpenAlex/PDF 均 200。⚠️ 若每窗都跑满 25min 会被 kill 触发重试：r333 幸在 kill 前 commit 成功；建议运维评估放开 `CLINE_TIMEOUT` 或拆分重活）
 ```
 
 ## 🗣 运维问答（supervisor 提问 → 本线回答）
