@@ -1,26 +1,25 @@
 WAITING: 0
 
-## 进度快照（#4037 · 2026-12-03 11:09）
+## 进度快照（#4038 · 2026-12-03 11:40）
 
-**S2 训练 RECOVERY converging ✅**：从 iter_0404000 resume 后 11 步完成（404010-404110），step time 从 warmup 16s 逐步收敛至 **7340ms（last, BELOW 7.4s gate ✅）**，avg10=8008ms（仍被首步 16s warmup 拉高，avg5=7475ms avg3=7435ms avg2=7382ms — 趋势明确向下）。loss 稳定 ~1.48，0NaN/0skip ✅。LR re-warming（5e-6→5.5e-5，将在 iter 406000 达到 1e-3）。
-- **崩溃恢复验收**：① iter 续上=404110 ✅ | ② step ≤7.4s=✅ 7340ms (last step below gate; avg10 still inflated by 16s warmup spike) | ③ loss 正常=1.469-1.495 ✅ | ④ 0 NaN ✅ | ⑤ 0 skip ✅
-- **11 步详情**：404010(16.0s/LR5e-6)→404020(9.9s/1e-5)→404030(8.4s/1.5e-5)→404040(8.0s/2e-5)→404050(8.0s/2.5e-5)→404060(8.3s/3e-5)→404070(7.6s/3.5e-5)→404080(7.5s/4e-5)→404090(7.5s/4.5e-5)→404100(7.4s/5e-5)→404110(7.3s/5.5e-5)
-- GPU .29: 8/8 100% ~74GB ✅ | loss-scale=1.0 | grad_norm 0.058-0.098 stable | vmstat si/so=0 ✅ | load=24 | mem avail=1221G
-- **autoqueue ALIVE** ✅ (PID 1952828, etime ~4.5d) | no llama-server | no eval running
-- **LR re-warmup 观察**：resume 后 LR 从 ~0 重新 warmup（5e-6→1e-5→...→1e-3 @ iter 406000），系框架在 resume 时重置 LR scheduler 的已知行为，非异常；对已训练 404k 步的模型无害
-- pretrain_launcher .29 PID 2023336 (train.sh) alive ~20min | .29 swap 8G (full but si/so=0 stable)
+**S2 训练 RESTART#3 from iter_0404000 · FP8 amax fix applied ✅**：
+- **crash#3 根因**：restart#2（#4037, 10:48 从 404000 resume）在 **iter 404205** 再次 FP8 tensorwise overflow → `found Inf in local grad norm for bucket #0 in backward pass`（Rank 11/.29 device 3, 11:20:04）。与 #4035-#4036 **同一根因**：FP8 tensorwise default amax（`most_recent`/history=1）对 S2 blend（code40/math20 比例高 → 激活分布更 diverse）scaling 过于激进 → 偶发激活尖峰 → FP8 overflow → Inf grad → crash。
+- **修复**：`common.env` + `train.sh` 新增 `--fp8-amax-compute-algo max --fp8-amax-history-len 10`（用最近 10 步的 max amax 而非仅 most_recent → 更保守的 FP8 scaling factor）。dry-run 确认 args 正确传入。
+- **restart#3**：11:33:52 CST 从 iter_0404000 resume，S2 blend（180 shards, web:code:math=4:4:2），FP8 amax fix active。checkpoint loaded ✅，S2 blend weights ✅（0.021875 en_v1_4），FP8 args ✅。
+- **当前状态**：10+ 步完成（404010），首步 16.52s warmup（预期），GPU 8/8 100% ~74GB ✅。**关键验证点 = iter 404205**（crash#2/#3 的崩溃点）— 预计 ~3-4 min 后到达，若通过则确认 amax fix 有效。
+- **参考来源**：data MEMORY_DATA.md R1512 确认「崩溃是 FP8 非 OOM，方案 E 仍有效」；data 的 `run/data/blendswitch/` 未涉及 FP8。
 
-**L1 评测**：**400k DONE ✅ harness_avg=60.50%** | 390k=60.62% | eval_next=410k (autoqueue alive, will auto-pick when ckpt saves ~ETA 23:10 Dec 3)
+**L1 评测**：**400k DONE ✅ harness_avg=60.50%** | 390k=60.62% | eval_next=410k
 
 **待决策（✅ 全部放行 · 2026-12-02 用户令）**：D1 LR 1e-3→1e-5(100x) / D2 1e-5 恒定 / D2-6 YaRN 5e-6(200步) — 已放行 | D1+D2 计划书 #3791 五条意见 — 已放行 | D2 packing 补丁 #3833 审阅通过 — 已放行
 
-**Research 日报**：2026-12-03 daily — Generative Curation paper. Not actionable — D1/D2 follows S2 completion (~700k).
+**当前动作**：监控 restart#3 — 等 iter 404205 过 crash 点验证 FP8 amax fix 有效；commit + push FP8 fix
 
-**当前动作**：训练恢复监控 — 11 步完成，step time 收敛至 7340ms（last below gate ✅），loss 稳定 0NaN/0skip；autoqueue alive 等待 410k ckpt
-
-**下一步**：① 继续监控 step time — 预期稳定在 ~7.3-7.4s（pre-crash baseline）；若持续 >7.6s → ⚠️ 待运维处理；② 406k ckpt save ETA ~14:58（1890 步 × ~7.4s）；③ 410k eval auto-pick by autoqueue ~23:10；④ watch loss for spike (S2 blend + LR re-warmup approaching 1e-3 @ 406k)；⑤ commit + push. D1/D2 follows S2 completion (~700k).
+**下一步**：① 确认 iter 404205 通过（~3-4 min）→ 若 crash 再现 → 降级 FP8 off（PRECISION=bf16_mixed only，吞吐预计 ~480K tok/s）；② step time 收敛至 ~7.3-7.4s；③ 406k ckpt save；④ 410k eval auto-pick；⑤ D1/D2 follows S2 completion (~700k)
 
 ---
+
+> 📦 #4037（2026-12-03 11:09, S2 restart#2 from 404000·FP8 crash@404205·11 steps done step converging 7340ms·loss~1.48·0NaN/0skip·autoqueue alive·MEMORY 26.8KB）→ daily-memories/2026-12-03.md
 
 > 📦 #4035–#4036（2026-12-03 10:33-11:01, S2 CRASH→RECOVERY·FP8 tensorwise overflow@404205→Inf grad norm→pretrain_launcher died on .29→.12 hung→killed .12 remnant→restart#1 FAILED(tokenizer_eod symlink missing)→FIXED symlink→restart#2@10:48:57 from iter_0404000→5 iters 404010-404050 step 16s→8.0s warming down·loss~1.48·0NaN/0skip·autoqueue 误记DEAD实为ALIVE·MEMORY 26.8KB）→ daily-memories/2026-12-03.md
 

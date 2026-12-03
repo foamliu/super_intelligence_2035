@@ -122,6 +122,9 @@ ARGS=( --arch "$ARCH" --name "$NAME" --dir "$EXP_ROOT"
 
 [ "$CP" -gt 1 ] && ARGS+=( --context-parallel "$CP" )
 [ -n "${FP8_RECIPE:-}" ] && ARGS+=( --fp8-recipe "$FP8_RECIPE" )
+# FP8 amax settings (2026-12-03 fix: iter 404205 FP8 tensorwise overflow → Inf grad norm crash)
+[ -n "${FP8_AMAX_COMPUTE_ALGO:-}" ] && has_flag --fp8-amax-compute-algo && ARGS+=( --fp8-amax-compute-algo "$FP8_AMAX_COMPUTE_ALGO" )
+[ -n "${FP8_AMAX_HISTORY_LEN:-}" ] && has_flag --fp8-amax-history-len && ARGS+=( --fp8-amax-history-len "$FP8_AMAX_HISTORY_LEN" )
 
 # ---------- RoPE（用户令 2026-10-26：4 层注意力的 max position = 1M）----------
 # 训练期真正生效的是 rope_theta（ABF）；max_position_embeddings 在导出/推理 config 生效。
