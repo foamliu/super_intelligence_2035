@@ -101,40 +101,54 @@ WAITING: 0
 > - loss 稳定 ~1.45-1.50
 > - MemAvailable 始终 > 800G，si/so = 0
 
-## 进度快照（#4093 · 2026-12-03 23:50）· WAITING=0
+## 进度快照（#4094 · 2026-12-04 00:15）· WAITING=0
 
-### ✅ 训练健康推进 + 吞吐 600k 第七轮调研（web search 交叉验证 + 最新实测刷新）完成 · WAITING=0
+### 🔄 600k 吞吐专项 P0 执行中：torch 2.9.0+cu128 + TE v2.15 升级 · 训练已停（实验窗口）
 
-**训练状态**（iter ~406600/700000, 23:50 实测）：
+**事故记录**：训练于 2026-12-03 23:59 收到 SIGTERM 停止（上一轮 cline 结束导致子进程被杀）。最后 iter=406910, step~7.75s, loss~1.979, 0NaN/0skip。.12 有残留 torchrun 进程（GPU 占用 75GB×5），已清理。两机 GPU 全空闲。
 
-| 监控项 | 值 | 判定 |
-|:--|:--|:--|
-| iter | ~406600/700000（resume from 404000, step ~2600+） | ✅ |
-| step time | **avg50=7,815ms ≈ 7.82s** 范围 7,556–8,768 | ✅ gate 12.0s 内 |
-| tok/s | **~537k**（4,194,304/7.815） | ✅ FP8 blockwise |
-| loss | ~1.98 | ✅ 稳定 |
-| TFLOP/s/card | ~1,116 | ✅ |
-| NaN/skip | 0/0 | ✅ |
-| GPU | 8×H100 98-100%, ~74.8GB/80GB each | ✅ |
-| SM 时钟 | 1,710–1,920 MHz avg~1,811/1,980=91.5% 全部 sw_power_cap | 🟡 功耗限制 |
-| 版本栈 | PyTorch 2.8.0+cu128 / TE v2.12.0+patch / CUDA 12.9 / NCCL(随wheel) | 🟡 cu129+TE v2.15 待升级 |
-| 最新 ckpt | iter_0406000（22:00 落盘） | ✅ |
-| 内存 | 780G used / 2015G total / 1052G avail · swap 7G(满但 si/so=0) | ✅ |
+**升级进度**（P0 实验臂 = 版本栈升级，已备份 configs 到 `/nas_train/app.e0031982/perf_exp_backup_20261204_0001/`）：
 
-**吞吐 600k 第七轮调研结论**（`reports/report_pretrain_throughput_600k_zh.html` · 29候选·31+来源·13可核验官方来源·web search交叉验证全部通过）：
-- **web search 交叉验证全部通过**：TE v2.15 release page（#2789 AllGather · #2929 stale weight · #2644 backward override）、PyTorch 2.9 release blog（2025-10-15 · 对称内存 · cu129 wheel）、NCCL 2.27/2.28 官方 blog（CE AllGather 零 SM · SHARP · 小消息 7.6x）、cuBLAS 12.9 developer blog（1D×2D block scaling · Hopper 原生）、DeepGEMM GitHub README（大 M 仅 1.0-1.2x）——**全部确认无误，无编造版本号/URL/数字**
-- **最新实测刷新**：avg50=7,815ms → 537k tok/s（较第六轮 7,711ms/544k 略降，功耗墙波动范围内）
-- **达标路径不变**：P0(cu129+TE v2.15 −130~−400ms) + P1(CE fusion −50~−150ms) + P2(grad_reduce bf16 −30~−80ms) + P3(fp8 attention −20~−50ms) = −230~−680ms → step 7.04~7.49s → 561k~596k → 若叠加 NCCL 2.28 CE → 临界达标 → 若未达标则 CUDA Graph
-- **调研阶段已完成，下一步为执行实验**
+| 项 | 旧版本 | 新版本 | 状态 |
+|:--|:--|:--|:--|
+| PyTorch | 2.8.0+cu128 | **2.9.0+cu128** | ✅ 两机已装（共享 NFS conda env） |
+| NCCL | 2.27.3（随 torch 2.8） | **2.27.5**（随 torch 2.9） | ✅ 已升级 |
+| Transformer Engine | v2.12.0+patch | **v2.15**（commit 42b84005）+patch | 🔄 .29 编译中（/tmp/te_rebuild_29.log） |
+| Triton | 3.3.x | **3.5.0** | ✅ 随 torch 2.9 升级 |
+| CUDA runtime | 12.9 | 12.9（不变） | ✅ |
+| quantization.py patch | cudaRuntimeGetVersion | 同（已移植到 v2.15） | ✅ |
+
+**TE v2.15 关键改进**（来源：NVIDIA 官方 release notes https://docs.nvidia.com/deeplearning/transformer-engine-releases/release-2.15/release-notes/index.html）：
+- #2789: 优化 FP8 block-scaling AllGather（FSDP2 通信开销降低）
+- #2644: NVTE_BACKWARD_OVERRIDE=high_precision|dequantized（反向精度可控）
+- #2929: 修复 stale columnwise weight 数值 bug
+- #2432: Flash Attention 4 支持
+- #2719: MXFP8 attention 支持
+- #2820: NVFP4 amax compute kernel 性能优化
+
+**PyTorch 2.9 关键改进**（来源：PyTorch 官方 blog 2025-10-15）：
+- 对称内存（symmetric memory）支持多 GPU 算子编程（NVLink/RDMA）
+- 稳定版 libtorch ABI
+- torch.compile graph break 控制
+
+**发现的快速配置增益**（train.sh 当前未使用的 launcher flag）：
+- `--fp8-wgrad`：FP8 权重梯度计算（减少内存带宽）
+- `--fp8-dot-product-attention`：FP8 注意力点积（4/56 层注意力）
+- `--overlap-param-gather-with-optimizer-step`：参数收集与优化器步骤重叠
+- ⚠️ CUDA Graph 必须保持 OFF（16K 下会导致 ~110K tok/s）
 
 **下一步**：
-1. **WAITING=0** — 训练健康推进中
-2. 停训实验路径：备份 → torch cu129 两机升级 → TE v2.15 重编译 → 基线重测 → CE fusion → grad_reduce bf16 → fp8 attention → 叠加评估 → 若未达标则 NCCL 2.28 CE → CUDA Graph 试探
-3. 继续监控 step/loss/NaN/内存/swap
-4. 下一个 L1 eval=410k（autoqueue，gate=12.0s）
+1. 等 TE v2.15 编译完成（~10-15 min）
+2. 验证 `import transformer_engine` + `check_fp8_block_scaling_support()` = (True, '')
+3. 用 setsid 启动训练（blockwise FP8，torch 2.9.0 + TE v2.15 + NCCL 2.27.5）
+4. 跳前 20 步 → 采 ≥50 步 → 报六件套（A/B 对照 = 旧栈 7.73s/543k）
+5. 若 step < 7.73s → 尝试叠加 --fp8-wgrad / --overlap 等快速 flag
+6. 若 step ≤ 6.99s → 采纳正式配置；否则写 TODO(BLOCKED) + 归因
+7. 实验结束恢复 production 训练（单轮停训 ≤6h，当前已停 ~15 min）
 
 ---
 
+> 📦 #4093（2026-12-03 23:50, 吞吐600k第七轮调研完成 · 29候选31来源13官方 · iter~406600 step~7.82s · WAITING=0）→ daily-memories/2026-12-03.md
 > 📦 #4092（2026-12-03 23:40, 吞吐600k第六轮调研(TE v2.15+PyTorch 2.9+NCCL 2.28 CE 深度核验) · iter~406500 step~7.80s · WAITING=0）→ daily-memories/2026-12-03.md
 > 📦 #4089（2026-12-03 22:30, 吞吐600k第四轮调研完成 · 代码核验+功耗墙定量 · iter~406200 step~7.74s · WAITING=0）→ daily-memories/2026-12-03.md
 > 📦 #4088（2026-12-03 22:10, 吞吐600k第三轮调研完成 · 20候选20来源 · iter~405850 step~7.80s · WAITING=0）→ daily-memories/2026-12-03.md
