@@ -9,18 +9,18 @@ WAITING: 0
 > 2. ✅ **D1+D2 计划书审阅放行** — pretrain #3791 五条意见（数据过渡 2 步阶梯 / CP=2 smoke test / SFT:PT=70:30 / D2-6 方案 B fallback / 每级 100 步 warmup）均生效，按此执行。
 > 3. ✅ **D2 packing 补丁放行** — pretrain #3833 审阅通过，D2 启动前应用 `run/data/d2_packing.patch`（3 CLI flag，默认 False=向后兼容）。
 
-> 🔧 **心跳 · 2026-12-03 (R1571) — 🟢 S2 RUNNING (iter=404238, 8×GPU 97-100%, mem HEALTHY Anon=766GB Avail=1.1TB si/so=0) · ⚠️ step=7.67-7.82s (slightly >7.4s, OCR re-tok CPU contention, wa=0 not I/O) · D1 pre-blend ALL DONE · D1 blend TSV verified · OCR re-tok ~72% (.bin=17.6GB/24.5GB) ETA ~1h · WAITING:0**
+> 🔧 **心跳 · 2026-12-03 (R1572) — 🟢 S2 RUNNING (iter=404366, 8×GPU 100%, mem HEALTHY Anon=766GB Avail=1.1TB si/so=0) · ⚠️ step=7.61-7.78s (slightly >7.4s, OCR re-tok CPU contention, wa=0) · D1 pre-blend ALL DONE · D1 blend TSV verified · OCR re-tok ~78% (.bin=19.1GB/24.5GB) ETA ~23min · WAITING:0**
 >
-> **🟢 S2 TRAINING RUNNING** — PID 445160 (torchrun, node_rank=0, ~37min elapsed), blockwise FP8, from iter_0404000 resume:
-> - **GPUs**: 8×H100 at 97-100% util, ~75GB each ✅
+> **🟢 S2 TRAINING RUNNING** — PID 445160 (torchrun, node_rank=0, ~51min elapsed), blockwise FP8, from iter_0404000 resume:
+> - **GPUs**: 8×H100 at 100% util, ~75GB each ✅
 > - **Memory**: AnonPages=766GB, MemAvailable=1,122GB, SwapFree=6.4GB, si/so=0 → **HEADROOM 1.1TB, NO OOM RISK** ✅
 > - **Config**: nw=2 + no_mmap=1 + spawn + persistent=1 + FP8_RECIPE=blockwise
 > - **16 DataLoader workers** (8 ranks × 2) ✅ — 方案 E 内存模型完全确认
-> - **TB**: iter=404238, lm_loss=2.16 (normal post-restart range 1.93-2.16), grad-norm=0.063, lr=1.16e-4, 0 NaN ✅
-> - **Step time**: 7.67-7.82s/step (5 segments, 238 steps) — ⚠️ **above 7.4s threshold**
->   - Cause: OCR re-tok CPU contention (32 torch inductor compile workers, nice=19 but high ctx switch ~70-85K/s)
->   - vmstat: wa=0 (no I/O wait), id=86-93% → **CPU contention not I/O**, so `ionice` wouldn't help
->   - Decision: OCR re-tok is 72% done (~1h ETA), pausing wastes 2.4h progress; step time only ~5% over threshold; will re-check after OCR finishes. If >8.5s, will pause.
+> - **TB**: iter=404366 (366 steps since restart), 0 NaN ✅
+> - **Step time**: 7.61-7.78s/step (365 steps in 2839s = 7.78s avg incl startup; recent ~7.61s) — ⚠️ **above 7.4s threshold**
+>   - Cause: OCR re-tok CPU contention (preprocess_data.py PID 1026434, nice=19, ~2.7h elapsed)
+>   - vmstat: wa=0 (no I/O wait), id=88-93% → **CPU contention not I/O**
+>   - Decision: OCR re-tok is 78% done (~23min ETA), pausing wastes 2.7h progress; step time only ~3-5% over threshold; will re-check after OCR finishes. If >8.5s, will pause.
 > - **Latest checkpoint**: iter_0404000 (Dec 3 10:10). Next at iter_0406000 (ETA ~4h)
 > - **前 3 次崩溃已全部修复**：① NCCL "Duplicate GPU" → ② cuBLAS RPATH → ③ 本次启动稳定运行中
 >
@@ -34,17 +34,17 @@ WAITING: 0
 >
 > **D1 Tokenized Sources — 7/8 DONE, 1 RUNNING**:
 > - ✅ AgentTrove (61GB, 16.3B tok) · OpenMathInstruct-2 (31GB) · NuminaMath-CoT (1.6GB) · MetaMathQA (340MB) · Magicoder (153MB) · CodeContests (56MB) · AgentInstruct (8.4MB)
-> - 🔄 OpenCodeReasoning re-tok: PID 1026434 (etime=~2.4h, nice=19), .bin=17.6GB (~4.4B tok / 6.13B expected = ~72%), growing ~2MB/s, ETA ~57min, no .idx yet
+> - 🔄 OpenCodeReasoning re-tok: PID 1026434 (etime=~2.7h, nice=19), .bin=19.1GB (~4.8B tok / 6.13B expected = ~78%), growing ~4MB/s, ETA ~23min, no .idx yet
 >
 > **其他巡检**：
-> 1. **Watchers**: s2_mem_monitor(2529386, etime=4.9d) ✅ / ocr_retok_after_at(2937703, etime=11.8h) ✅
+> 1. **Watchers**: s2_mem_monitor(2529386, etime=4.9d) ✅ / ocr_retok_after_at(2937703, etime=12.1h) ✅
 > 2. **磁盘**: /nas_train 88% / /nas_user 67% / /nas_env 84% ✅
-> 3. **Load**: 29.72 (high but id=86-93%, mostly OCR compile workers sleeping)
+> 3. **Load**: ~25 (high but id=88-93%, mostly OCR workers sleeping)
 > 4. **No new ops orders** — inbox RUN_ID 310 (old)
 >
-> **本轮动作**: ① Verified S2 RUNNING (iter=404238, GPUs 97-100%, mem Anon=766GB/Avail=1.1TB/si=0/so=0, 0 NaN) ✅ ② Checked step time trend (5 segments: 8.07/7.76/7.67/7.76/7.82s — consistently >7.4s, attributed to OCR re-tok CPU contention via vmstat analysis wa=0) ⚠️ ③ Verified D1 pre-blend ALL DONE ✅ ④ Verified D1 blend TSV (prop=1.0, SFT:PT=70:30) ✅ ⑤ Checked OCR re-tok progress (~72%, .bin=17.6GB growing at 2MB/s, ETA ~1h) ✅ ⑥ Confirmed watchers alive ✅ ⑦ Checked disk/load/ops inbox (no new orders) ✅
+> **本轮动作**: ① Verified S2 RUNNING (iter=404366, 8×GPU 100%, mem Anon=766GB/Avail=1.1TB/si=0/so=0, 0 NaN) ✅ ② Checked step time (365 steps in 2839s = 7.78s avg incl startup; recent ~7.61s — still >7.4s, OCR contention continues) ⚠️ ③ Verified D1 blend TSV (prop=1.0, SFT:PT=70:30, 22 sources) ✅ ④ Checked OCR re-tok progress (~78%, .bin=19.1GB growing ~4MB/s, ETA ~23min, no .idx yet) ✅ ⑤ Confirmed watchers alive ✅ ⑥ Checked disk/load/ops inbox (no new orders) ✅
 >
-> **下一步**: ① 监控 S2 step time — OCR re-tok 完成后若仍 >7.4s 则排查 blockwise FP8 开销 ② OCR re-tok 完成后 (.idx+.done) → gen_blend --verify D1 TSV ③ 监控 S2 至 iter_0406000 ckpt (0 NaN / 0 OOM) ④ D2 packing 补丁 D2 启动前应用 ⑤ 污染检查 ⑥ D1 过渡 blend 设计（2 步阶梯：250 步 50:50 → 250 步 0:100）
+> **下一步**: ① OCR re-tok 完成后 (.idx+.done) → gen_blend --verify D1 TSV ② 监控 S2 step time — OCR 完成后若仍 >7.4s 则排查 blockwise FP8 开销 ③ 监控 S2 至 iter_0406000 ckpt (0 NaN / 0 OOM) ④ D2 packing 补丁 D2 启动前应用 ⑤ 污染检查 ⑥ D1 过渡 blend 设计（2 步阶梯：250 步 50:50 → 250 步 0:100）
 
 > 📋 **2026-11-30 用户令 · data 负责 Decay D1+D2 计划书后续维护与实施**
 >
