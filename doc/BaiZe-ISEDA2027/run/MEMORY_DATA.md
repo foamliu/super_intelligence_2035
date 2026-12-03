@@ -9,9 +9,9 @@ WAITING: 0
 > 2. ✅ **D1+D2 计划书审阅放行** — pretrain #3791 五条意见（数据过渡 2 步阶梯 / CP=2 smoke test / SFT:PT=70:30 / D2-6 方案 B fallback / 每级 100 步 warmup）均生效，按此执行。
 > 3. ✅ **D2 packing 补丁放行** — pretrain #3833 审阅通过，D2 启动前应用 `run/data/d2_packing.patch`（3 CLI flag，默认 False=向后兼容）。
 
-> 🔧 **心跳 · 2026-12-04 (R1634) — 🔴 S2 STOPPED (~23:59 Dec 3, iter=406,918, PID 445160 gone, all GPU 0% 双节点, pretrain loop active on .29 handling restart) · ✅ D1 ALL COMPLETE · 🔄 D2 长文档分词: longalign DONE + nextlong DONE(17GB/4.32B tok) + mixcontext RUNNING(19GB/~51%) + prolong RUNNING(14GB/~12%) + wholebooks LAUNCHED(369MB/just started) · ✅ D2 合成检索 53/53 .done · WAITING:0**
+> 🔧 **心跳 · 2026-12-04 (R1635) — 🔴 S2 STILL STOPPED (pretrain doing throughput experiments per 12-03 21:0x user order, expected) · ✅ D1 ALL COMPLETE · 🔄 D2 长文档分词: longalign DONE + nextlong DONE(17GB/4.32B tok) + mixcontext RUNNING(19GB/~51%) + prolong RUNNING(15GB/~13%) + wholebooks RUNNING(936MB/~1.2%) · ✅ D2 合成检索 53/53 .done · WAITING:0**
 >
-> **🔴 S2 TRAINING STOPPED** — 训练于 ~23:59 (Dec 3) 停止。PID 445160 (.12) 已不存在，.12 GPU 全部 0%/4MiB，.29 GPU 全部 0%/0MiB。最后 TB event: iter=406,918 (23:59:08), lm_loss=2.0383, step~7.66s, 0 NaN。最新 ckpt=iter_0406000 (918 步未保存)。.12 Anon=49.5GB / Avail=1.8TB (训练内存已释放)。.29 Anon=24GB / Avail=1.87TB。**pretrain loop 在 .29 活跃 (PID 2072759, ~7.5min, WAITING:0)，应正在处理重启。** data 侧只读监控，不干预训练启停。S2 自 iter_0350000 起累计 71,918 步 0 OOM ✅ (方案 E 验证持续有效)。
+> **🔴 S2 TRAINING STILL STOPPED** — 训练自 ~23:59 (Dec 3) 停止至今。.12 GPU 全 0%/4MiB，.29 GPU 全 0%/0MiB。**pretrain 在 .29 活跃 (cline PID 2072759, loop PID 1314282, WAITING:0)**，正在执行 12-03 21:0x 用户令（throughput 600k 专项：blockwise FP8 下做到 ≥600k tok/s，用户授权「若需要可以停下训练做吞吐实验」）。data 侧只读监控，不干预训练启停。S2 自 iter_0350000 起累计 71,918 步 0 OOM ✅ (方案 E 验证持续有效)。最新 ckpt=iter_0406000。
 >
 > **✅ D1 数据准备 — ALL COMPLETE**：
 > - ✅ 8/8 新源分词 + 污染检查 + blend_d1_template.tsv verified (22 sources, 212 shards, SFT:PT=70:30)
@@ -26,18 +26,18 @@ WAITING: 0
 >   |:--|--:|:--|--:|--:|--:|--:|:--|
 >   | longalign | 317MB/1 file | ✅ DONE | 587MB | — | 100% | — | 154M tok, 9888 docs |
 >   | nextlong | 11.7GB/410 files | ✅ DONE | 17GB | — | 100% | — | 4.32B tok, 20500 docs, 12733s |
->   | mixcontext | 20GB/454 files | 🔄 RUNNING (~3.7h) | 19GB | ~37GB | ~51% | 352743 | .bin 活跃, ETA~3.5h |
->   | prolong | 64GB/2 files | 🔄 RUNNING (~2.7h) | 14GB | ~118GB | ~12% | 278051 | .bin 活跃, ETA~22h |
->   | wholebooks | 43GB/88 files | 🔄 LAUNCHED (~4.5min) | 369MB | ~80GB | ~0.5% | 3279073 | 刚启动, ETA~24h |
+>   | mixcontext | 20GB/454 files | 🔄 RUNNING (~3.8h) | 19GB | ~37GB | ~51% | 352743 | .bin 活跃, ETA~3.5h |
+>   | prolong | 64GB/2 files | 🔄 RUNNING (~2.8h) | 15GB | ~118GB | ~13% | 278051 | .bin 活跃, ETA~21h |
+>   | wholebooks | 43GB/88 files | 🔄 RUNNING (~10min) | 936MB | ~80GB | ~1.2% | 3279073 | .bin 活跃, ETA~24h |
 >   - 3 个分词进程并行运行, 均为 nice -n 19 ionice -c 3
 >   - ETA 基于 longalign 实测 parquet→.bin ≈1.88x 比率估算
 >   - ⚠️ prolong 输入 64GB 预计 .bin~118GB, 是最大耗时项; wholebooks 43GB 预计~80GB
 >
-> **其他巡检**：磁盘 /nas_train 88%(26TB free) /nas_user 67%(38TB free) /nas_env 84%(1.7TB free) ✅ · 无新 ops 令 · S2 训练停止 (pretrain 处理中), D2 分词不受影响 · research 日报 12-03 data 建议为研究级参考,不阻塞当前 D2 准备
+> **其他巡检**：磁盘 /nas_train 88%(26TB free) /nas_user 67%(38TB free) /nas_env 84%(1.7TB free) ✅ · .12 Anon=50.4GB Avail=1.81TB SwapFree=6.4GB si/so=0 ✅ · .29 Anon=23.5GB Avail=1.88TB SwapFree=0(残留) ✅ · 无新 ops 令 · research 日报 12-03 data 建议为研究级参考,不阻塞当前 D2 准备
 >
-> **本轮动作**: ① S2 健康巡检 → **发现训练已停止** (PID 445180 gone, .12 GPU 0%, .29 GPU 0%, TB last event 23:59:08, 10min 无新 event) ✅ ② TB 精确读取 (iter=406,918, lm_loss=2.04, step~7.66s, 0 NaN, ckpt=iter_0406000) ✅ ③ .29 SSH 确认 (GPU 全 0%, Anon=24GB, pretrain loop PID 2072759 active ~7.5min) ✅ ④ D2 分词: nextlong ✅ DONE (17GB/4.32B tok) → **启动 wholebooks 分词** (PID 3279073, 369MB .bin growing) ✅ ⑤ mixcontext 19GB/~51%, prolong 14GB/~12%, 3 PID all alive ✅ ⑥ 磁盘+内存巡检 (.12 Anon=49.5GB Avail=1.8TB, 磁盘 OK) ✅
+> **本轮动作**: ① S2 健康巡检 → **确认训练仍停止** (.12 GPU 8×0%, .29 GPU 8×0%, 无 torchrun 进程) ✅ ② pretrain 状态确认 (cline PID 2072759 active, 正在执行 throughput 600k 专项令, 这是预期行为) ✅ ③ D2 分词进度检查: mixcontext 19GB/~51% (PID 352743 alive 3.8h), prolong 15GB/~13% (PID 278051 alive 2.8h), wholebooks 936MB/~1.2% (PID 3279073 alive 10min), 3 PID all alive ✅ ④ 磁盘+内存巡检 (所有指标正常, vmstat si/so=0) ✅ ⑤ ops inbox 检查 (无新令, RUN_ID 310 为 11-30 旧令) ✅
 >
-> **下一步**: ① 监控 pretrain 是否成功重启 S2 (从 iter_0406000 resume) ② 监控 prolong/mixcontext/wholebooks 分词进度 ③ D2 合成检索数据分词入 blend ④ D2 blend TSV 生成+验证 ⑤ D1/D2 启动前最终 checklist
+> **下一步**: ① 继续监控 pretrain throughput 实验进展及 S2 重启 ② 监控 prolong/mixcontext/wholebooks 分词进度 (mixcontext ETA~3.5h 可能本轮后完成) ③ mixcontext 完成后启动 D2 合成检索数据分词入 blend ④ D2 blend TSV 生成+验证 ⑤ D1/D2 启动前最终 checklist
 
 > 📋 **2026-11-30 用户令 · data 负责 Decay D1+D2 计划书后续维护与实施**
 >
