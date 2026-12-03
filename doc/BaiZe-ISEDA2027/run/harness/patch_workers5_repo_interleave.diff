@@ -1,0 +1,54 @@
+diff --git a/doc/BaiZe-ISEDA2027/run/harness/swebench_verified_full/run_verified_full.py b/doc/BaiZe-ISEDA2027/run/harness/swebench_verified_full/run_verified_full.py
+index becf9cfbed..d5cb91447f 100644
+--- a/doc/BaiZe-ISEDA2027/run/harness/swebench_verified_full/run_verified_full.py
++++ b/doc/BaiZe-ISEDA2027/run/harness/swebench_verified_full/run_verified_full.py
+@@ -390,6 +390,39 @@ def _record_result(harness: str, results: list[dict], r: dict):
+         results.append(r)
+ 
+ 
++def interleave_by_repo(pending: list[str], insts: dict[str, dict]) -> list[str]:
++    """Round-robin pending instance ids across repos (2026-12-03).
++
++    Why: the predict workdir is PER REPO (`WORKDIRS/harness/<owner>_<repo>`), and
++    `_worker` holds `_get_repo_lock(repo)` for the whole `predict_one` call.  SWE-bench
++    ids are repo-clustered (`owner__repo-NNNN`, dataset order), so N threads pulling
++    adjacent ids all queue on ONE repo lock -> effective concurrency ~1.  Interleaving
++    spreads threads over distinct repos so the repo locks do not collide.
++
++    Order inside a repo is preserved; repos are visited largest-first so the tail of
++    the run is not a single long repo.
++    """
++    if not pending:
++        return pending
++    buckets: dict[str, list[str]] = {}
++    for iid in pending:
++        repo = insts[iid]["repo"]
++        buckets.setdefault(repo, []).append(iid)
++    order = sorted(buckets, key=lambda r: (-len(buckets[r]), r))
++    out: list[str] = []
++    idx = {r: 0 for r in order}
++    while len(out) < len(pending):
++        for r in order:
++            i = idx[r]
++            if i < len(buckets[r]):
++                out.append(buckets[r][i])
++                idx[r] = i + 1
++    sizes = ", ".join(f"{r.split('/')[-1]}={len(buckets[r])}" for r in order[:6])
++    log(f"  interleave: {len(pending)} pending over {len(buckets)} repos "
++        f"({sizes}{' ...' if len(buckets) > 6 else ''})")
++    return out
++
++
+ def phase_predict(harness: str, ids: list[str], insts: dict[str, dict],
+                   workers: int = 1) -> list[dict]:
+     PRED_DIR.mkdir(parents=True, exist_ok=True)
+@@ -424,6 +457,9 @@ def phase_predict(harness: str, ids: list[str], insts: dict[str, dict],
+         return results
+ 
+     parallel = workers > 1
++    if parallel:
++        # 2026-12-03: repo locks serialize per-repo workdirs; spread threads across repos.
++        pending = interleave_by_repo(pending, insts)
+     pool = AdaptiveConcurrency(cap=workers) if parallel else None
+     log(f"predict {harness}: workers={workers} pending={len(pending)} "
+         f"({'parallel' if parallel else 'serial'})")
