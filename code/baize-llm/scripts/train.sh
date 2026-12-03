@@ -2,7 +2,7 @@
 # ============================================================
 # baize-llm · 训练统一入口
 #   bash scripts/train.sh s1|s2|decay|longctx [--smoke N] [--dry-run] [--nodes N] [--name X]
-# 配方固定：Mamba2-hybrid 2.2B / 16K / AdamW / WSD(D=exponential) / graph OFF / FP8 tensorwise
+# 配方固定：Mamba2-hybrid 2.2B / 16K / AdamW / WSD(D=exponential) / graph OFF / FP8 blockwise
 # ============================================================
 set -uo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
