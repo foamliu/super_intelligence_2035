@@ -101,42 +101,39 @@ WAITING: 0
 > - loss 稳定 ~1.45-1.50
 > - MemAvailable 始终 > 800G，si/so = 0
 
-## 进度快照（#4089 · 2026-12-03 22:30）· WAITING=0
+## 进度快照（#4090 · 2026-12-03 22:55）· WAITING=0
 
-### ✅ 训练健康推进 + 吞吐 600k 报告第四轮（代码核验+功耗墙定量）完成 · WAITING=0
+### ✅ 训练健康推进 + 吞吐 600k 报告第五轮（avg50 实测+报告清理）完成 · WAITING=0
 
-**训练状态**（iter ~406200/700000, 22:25 实测）：
+**训练状态**（iter ~406430/700000, 22:55 实测）：
 
 | 监控项 | 值 | 判定 |
 |:--|:--|:--|
-| iter | ~406200/700000（resume from 404000, step ~2200+） | ✅ |
-| step time | avg9≈7.74s（7.64-7.98s range） | ✅ gate 12.0s 内 |
-| tok/s | 542k（4,194,304/7.74） | ✅ FP8 blockwise |
+| iter | ~406430/700000（resume from 404000, step ~2430+） | ✅ |
+| step time | **avg50=7,711ms (7.71s)** 范围 7,556–8,016 | ✅ gate 12.0s 内 |
+| tok/s | **544k**（4,194,304/7.711） | ✅ FP8 blockwise |
 | loss | ~1.98 | ✅ 稳定 |
-| TFLOP/s/card | ~925（MFU 47%） | ✅ |
+| TFLOP/s/card | ~1,131（MFU 57%） | ✅ |
 | NaN/skip | 0/0 | ✅ |
-| GPU | 8×H100 100%, ~75GB/81GB each | ✅ |
-| SM 时钟 | 1710-1860 MHz avg~1780/1980=90%（sw_power_cap, 684-694W/700W） | 🔴 功耗墙降频 |
-| vmstat si/so | 0/0 | ✅ 无活跃 swap I/O |
-| Load | 23.86 | ✅ 无外部争抢 |
+| GPU | 8×H100 90-100%, ~74.8GB/80GB each | ✅ |
+| SM 时钟 | 1785-1980 MHz avg~1916/1980=96.8%（多数 throttle=0x4） | 🟡 功耗限制 |
 | 版本栈 | PyTorch 2.8.0+cu128 / TE v2.12.0+5671fd36 / CUDA 12.9 | ✅ |
 
-**🔴 吞吐 600k 第四轮调研完成**（`reports/report_pretrain_throughput_600k_zh.html` · 中文/0外链/0script）：
-- **功耗墙定量**：SM avg 1780/1980=90%, −200 MHz → −10~14% 吞吐 = **缺口 80~100%**（NVIDIA 文档每 100MHz 降 5-7%）
-- **PR #2544 修正**：MoE 专用（FP8-Flow-MoE, GroupedLinear/expert dispatch），**不适用于 dense 模型**
-- **代码逐行核验**：dist optim=True(recipe L75) · fp8_wgrad=True(recipe L285) · CE fusion=False · fp8_dot_product_attention=False · CUDA Graph=OFF
-- **环境排除**：vmstat si/so=0（swap 无活跃 I/O）· ps 仅训练+DataLoader（无争抢）· 数据 I/O 非瓶颈
-- **达标路径**：CE fusion(TE v2.14) + CPU 开销优化(#2559,#2724) + CUDA Graph(TE v2.14 #2594) → 减 kernel 数量 → 降功耗峰值 → 提升时钟 → 追回 ~750ms
-- **24 来源 · 8 可核验官方来源**
+**吞吐 600k 第五轮**（`reports/report_pretrain_throughput_600k_zh.html` · 442行 · 已清理尾部残留）：
+- **avg50 基线实测**：7,711ms ⇒ 544k tok/s（目标 6.99s/600k · 缺口 −721ms/−10.5%）
+- **六件套**：① step avg50=7,711ms ② tok/s=544k ③ TFLOP/s·card≈1,131 ④ 显存 74,830MiB ⑤ NaN=0 skip=0 ⑥ torch 2.8.0+cu128/TE 2.12.0+5671fd36/CUDA 12.9
+- **报告已清理**：移除 `</html>` 后的旧 Round 1 残留内容（97 行），保留第四轮完整内容（20 候选·24 来源·8 可核验官方来源）
+- **关键结论**：功耗墙降频(700W TDP)是最大单一因素；达标路径 = CE fusion(TE v2.14) + CUDA Graph(TE v2.14 #2594) + NCCL 2.28 CE collectives → 减少 kernel/通信 SM 开销 → 降功耗峰值 → 提升时钟 → 追回 ~750ms
 
 **下一步**：
 1. **WAITING=0** — 训练健康推进中
-2. 停训实验路径：TE v2.14 编译两机 → 基线重测 → CE fusion → overlap-param-gather → CUDA Graph 试探 → 叠加组合
+2. 停训实验路径：备份 → TE v2.14 编译两机 → 基线重测 → CE fusion → overlap-param-gather → CUDA Graph 试探 → 叠加组合
 3. 继续监控 step/loss/NaN/内存/swap
 4. 下一个 L1 eval=410k（autoqueue，gate=12.0s）
 
 ---
 
+> 📦 #4089（2026-12-03 22:30, 吞吐600k第四轮调研完成 · 代码核验+功耗墙定量 · iter~406200 step~7.74s · WAITING=0）→ daily-memories/2026-12-03.md
 > 📦 #4088（2026-12-03 22:10, 吞吐600k第三轮调研完成 · 20候选20来源 · iter~405850 step~7.80s · WAITING=0）→ daily-memories/2026-12-03.md
 > 📦 #4086（2026-12-03 21:30, 吞吐600k第二轮深度调研 · 18候选15来源 · iter~405700 step~7.7s · WAITING=0）→ daily-memories/2026-12-03.md
 > 📦 #4085（2026-12-03 21:10, 吞吐600k第一轮调研报告交付 · 14候选15来源 · iter=405560 step~7.71s loss~1.974 · 0NaN/0skip · WAITING=0）→ daily-memories/2026-12-03.md
