@@ -9,9 +9,9 @@ WAITING: 0
 > 2. ✅ **D1+D2 计划书审阅放行** — pretrain #3791 五条意见（数据过渡 2 步阶梯 / CP=2 smoke test / SFT:PT=70:30 / D2-6 方案 B fallback / 每级 100 步 warmup）均生效，按此执行。
 > 3. ✅ **D2 packing 补丁放行** — pretrain #3833 审阅通过，D2 启动前应用 `run/data/d2_packing.patch`（3 CLI flag，默认 False=向后兼容）。
 
-> 🔧 **心跳 · 2026-12-03 (R1608) — 🟢 S2 RUNNING (iter=406,232 lm_loss=2.036 lr=1e-3 0 NaN, ckpt=iter_0406000, 8×GPU 100%/.12+98-100%/.29, Anon .29=777GB/.12=792GB Avail>1TB si/so=0) · ✅ D1 ALL COMPLETE · 🔄 D2 长文档分词: longalign DONE + nextlong RUNNING(10.8GB/~54%) + mixcontext RUNNING(10.4GB/~28%) + prolong RUNNING(6.1GB/~5%) + wholebooks 待启动 · ✅ D2 合成检索 53/53 .done · WAITING:0**
+> 🔧 **心跳 · 2026-12-03 (R1609) — 🟢 S2 RUNNING (iter=406,277 lm_loss=1.917 lr=1e-3 0 NaN, ckpt=iter_0406000, 8×GPU 54-100%/.12+97-100%/.29, Anon .29=740GB/.12=750GB Avail>1TB si/so=0) · ✅ D1 ALL COMPLETE · 🔄 D2 长文档分词: longalign DONE + nextlong RUNNING(11.3GB/~56%) + mixcontext RUNNING(10.9GB/~30%) + prolong RUNNING(6.6GB/~6%) + wholebooks 待启动 · ✅ D2 合成检索 53/53 .done · WAITING:0**
 >
-> **🟢 S2 TRAINING RUNNING** — torchrun PID 445160 (.12, node_rank=0), ~5h elapsed, 8×H100 100%/98% util (.12) / 100%/98% (.29), ~75GB each。AnonPages .29=777GB / .12=792GB, MemAvailable .29=1.11TB / .12=1.08TB, swap .29=344kB free(残留) / .12=6.4GB free, si/so=0 双节点 (vmstat 确认 89-91% idle), headroom >1TB。TB 精确读取: **iter=406,232**, lm_loss=2.0364, lr=1e-3(stable), grad_norm=0.1119, 0 NaN。最新 ckpt=iter_0406000 (saved 22:00), 下一个 save-interval=2000 在 iter_408000 (~ETA 02:00)。data 侧只读监控。
+> **🟢 S2 TRAINING RUNNING** — torchrun PID 445160 (.12, node_rank=0), ~5h elapsed (etimes=18083s), 8×H100 54-100%/.12 + 97-100%/.29 util, ~75GB each。AnonPages .29=740GB / .12=750GB, MemAvailable .29=1.05TB / .12=1.04TB, swap .29=348kB free(残留) / .12=6.1GB free, si/so=0 双节点 (vmstat 确认 91-93% idle), headroom >1TB。TB 精确读取: **iter=406,277**, lm_loss=1.9168, lr=1e-3(stable), grad_norm=0.0910, 0 NaN。最新 ckpt=iter_0406000, 下一个 save-interval=2000 在 iter_408000 (~ETA 01:00)。data 侧只读监控。
 >
 > **✅ D1 数据准备 — ALL COMPLETE**：
 > - ✅ 8/8 新源分词 + 污染检查 + blend_d1_template.tsv verified (22 sources, 212 shards, SFT:PT=70:30)
@@ -26,9 +26,9 @@ WAITING: 0
 >   | 源 | 输入大小 | 状态 | .bin 当前 | .bin 预估 | ~完成% | PID | 备注 |
 >   |:--|--:|:--|--:|--:|--:|--:|:--|
 >   | longalign | 317MB/1 file | ✅ DONE | 615MB | — | 100% | — | 154M tok, 9888 docs |
->   | nextlong | 11GB/410 files | 🔄 RUNNING (~2h13m) | 10.81GB | ~20GB | ~54% | 3721348 | .bin mtime=22:29 活跃, ETA~1h45m |
->   | mixcontext | 20GB/454 files | 🔄 RUNNING (~2h01m) | 10.43GB | ~37GB | ~28% | 352743 | .bin mtime=22:29 活跃, ETA~5h |
->   | prolong | 64GB/2 files | 🔄 RUNNING (~1h04m) | 6.10GB | ~118GB | ~5% | 278051 | .bin mtime=22:29 活跃, ETA~18h+ |
+>   | nextlong | 11GB/410 files | 🔄 RUNNING (~2h18m) | 11.29GB | ~20GB | ~56% | 3721348 | .bin 活跃, ETA~1h30m |
+>   | mixcontext | 20GB/454 files | 🔄 RUNNING (~2h07m) | 10.93GB | ~37GB | ~30% | 352743 | .bin 活跃, ETA~4h30m |
+>   | prolong | 64GB/2 files | 🔄 RUNNING (~1h09m) | 6.62GB | ~118GB | ~6% | 278051 | .bin 活跃, ETA~17h+ |
 >   | wholebooks | 43GB/88 files | ❌ 待启动 | — | ~80GB | 0% | — | nextlong 完成后启动 |
 >   - 3 个分词进程并行运行, 均为 nice -n 19 ionice -c 3, S2 GPU 100% 未受影响
 >   - ETA 基于 longalign 实测 parquet→.bin ≈1.88x 比率估算
