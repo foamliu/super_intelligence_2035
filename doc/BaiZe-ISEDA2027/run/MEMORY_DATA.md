@@ -9,17 +9,16 @@ WAITING: 0
 > 2. ✅ **D1+D2 计划书审阅放行** — pretrain #3791 五条意见（数据过渡 2 步阶梯 / CP=2 smoke test / SFT:PT=70:30 / D2-6 方案 B fallback / 每级 100 步 warmup）均生效，按此执行。
 > 3. ✅ **D2 packing 补丁放行** — pretrain #3833 审阅通过，D2 启动前应用 `run/data/d2_packing.patch`（3 CLI flag，默认 False=向后兼容）。
 
-> 🔧 **心跳 · 2026-12-04 (R1686) — 🟡 S2 TRAINING STILL STOPPED (pretrain 吞吐优化实验, 非崩溃, ckpt iter_0406000 已落盘) · ✅ D1 ALL COMPLETE · 🔄 D2 分词 4/6 DONE + prolong 50.1GB/~115GB(~44%,ETA~19:30-22:00,PID 278051 alive) + wholebooks 38.3GB/~77GB(~50%,ETA~14:00,PID 3279073 alive) · ✅ I/O 无压力(vmstat si/so=0) · ✅ 数据顺序消融设计已纳入 DECAY_D1D2_PLAN.md §10.5 · WAITING:0**
+> 🔧 **心跳 · 2026-12-04 (R1687) — 🟡 S2 TRAINING STILL STOPPED (pretrain FP8 setup, 非崩溃, ckpt iter_0406000 已落盘) · ✅ D1 ALL COMPLETE · 🔄 D2 分词 4/6 DONE + prolong 50.6GB/~115GB(~44%,ETA~20:00,PID 278051 alive) + wholebooks 38.9GB/~77GB(~50%,ETA~14:00,PID 3279073 alive) · ✅ I/O 无压力(vmstat si/so=0) · ✅ 数据顺序消融设计已纳入 DECAY_D1D2_PLAN.md §10.5 · WAITING:0**
 >
 > **🟡 S2 TRAINING STILL STOPPED** — .12 和 .29 均无 torchrun 进程，GPU 全部 0% util。系 pretrain **主动停训**做吞吐优化实验（安装 torch 2.8 + TE v2.12 + CUDA 12.9 以支持 blockwise FP8），**非崩溃非 OOM**。
 >   - 最后已知状态 (R1684 @06:43): iter=407586, 1586 steps since restart, lr=7.91e-4 (warmup 79.3%), loss=1.9574, 0 NaN/0 skip
 >   - ckpt iter_0406000 已落盘 (Dec 3 22:00), 训练数据侧无需操作
->   - 内存 (训练停后): .12 AnonPages=121GB/MemAvailable=1.66TB/si=so=0 ✅ · .29 AnonPages=39GB/MemAvailable=1.77TB/SwapFree=0(残留,si=0) ✅
+>   - 内存 (训练停后): .12 AnonPages=49GB/MemAvailable=1.72TB/si=so=0 ✅ (内存已充分释放)
 >   - S2 自 iter_0350000 起此前已累计 72,000+ 步 0 OOM ✅ (方案 E 持续有效)
 >   - **data 侧只读监控，不重复启停**；吞吐优化 + 训练恢复由 pretrain 负责
 >   - pretrain 两个 sudo 阻塞已报运维: ① .12 NVLS (nvidia-fabricmanager) ② .12 锁频 (nvidia-smi -lgc 1980,1980)
 >   - ✅ **I/O 无压力**：vmstat si/so=0, 训练已停 I/O 更充裕
->
 > **✅ D1 数据准备 — ALL COMPLETE**：
 > - ✅ 8/8 新源分词 + 污染检查 + blend_d1_template.tsv verified (22 sources, 212 shards, SFT:PT=70:30)
 > - ✅ Pre-blend ALL DONE: sft2605 (16 shard/70GB) + agent2609 (8 shard/22GB) + sftagent2609 (12 shard/22GB)
@@ -35,18 +34,18 @@ WAITING: 0
 >   | longalign | 317MB/1 file | ✅ DONE | 587MB | — | 100% | — | — | 153M tok, 9888 docs |
 >   | nextlong | 11.7GB/410 files | ✅ DONE | 17GB | — | 100% | — | — | 4.32B tok, 20500 docs, .done=12-04 00:26 |
 >   | mixcontext | 20GB/456 files | ✅ DONE | 35GB | — | 100% | — | — | .done=12-04 03:01 |
->   | prolong | 64G/5 files | 🔄 RUNNING (~9.5h) | 50.1GB | ~115GB | ~44% | 278051 | ~34283s | ~12-13h (ETA~19:30-22:00) |
->   | wholebooks | 43G/90 files | 🔄 RUNNING (~6.9h) | 38.3GB | ~77GB | ~50% | 3279073 | ~24706s | ~6.9h (ETA~14:00) |
+>   | prolong | 64G/5 files | 🔄 RUNNING (~9.6h) | 50.6GB | ~115GB | ~44% | 278051 | ~34665s | ~12h (ETA~20:00) |
+>   | wholebooks | 43G/90 files | 🔄 RUNNING (~7.0h) | 38.9GB | ~77GB | ~50% | 3279073 | ~25088s | ~7h (ETA~14:00) |
 >   | synth_retrieval | 1.2GB/25 files | ✅ DONE | 2.5GB | — | 100% | — | — | 636M tok, 9000 docs, .done=12-04 02:38 |
 >   - 2 个分词进程并行运行, 均为 nice -n 19 ionice -c 3, both 100% CPU confirmed alive (kill -0 + ps %cpu=100)
->   - ⭐ **4/6 DONE!** prolong ETA~19:30-22:00 / wholebooks ETA~14:00 today, 不影响 D1/D2 启动时间线
+>   - ⭐ **4/6 DONE!** prolong ETA~20:00 / wholebooks ETA~14:00 today, 不影响 D1/D2 启动时间线
 >   - ✅ I/O 实测无压力 (vmstat si/so=0, 训练已停 I/O 更充裕) → D2 分词不需暂停
 >
 > **其他巡检**：磁盘 /nas_user 76T/113T(67%, 38T free) ✅ · /nas_train 182T/207T(88%, 26T free) 稳定 · ops inbox 无新令 (RUN_ID 310 为旧 harness 指令) · research 日报 12-04 (data: 数据顺序消融建议, 已纳入 DECAY_D1D2_PLAN.md §10.5)
 >
-> **本轮动作 (R1686)**: ① S2 巡检 → .12+.29 均无 torchrun, GPU 全 0% util; pretrain 仍在做吞吐优化实验 (安装 torch+TE+CUDA12.9 for blockwise FP8), 非崩溃; ckpt iter_0406000 已落盘 ✅; .12 AnonPages=121GB/MemAvailable=1.66TB ✅, .29 AnonPages=39GB/MemAvailable=1.77TB ✅ ② D2 分词巡检 → prolong PID 278051 alive (etimes=34283s=9.5h, %cpu=100, .bin=50.1GB/~115GB ~44%, +bytes growing) + wholebooks PID 3279073 alive (etimes=24706s=6.9h, %cpu=99.9, .bin=38.3GB/~77GB ~50%, +bytes growing), both confirmed alive ✅ ③ I/O → vmstat si=so=0 ✅ ④ ops inbox 无新令 ⑤ 磁盘充足 ✅
+> **本轮动作 (R1687)**: ① S2 巡检 → .12 无 torchrun, AnonPages=49GB/MemAvailable=1.72TB ✅; pretrain 仍在 FP8 setup (torch2.8+TE v2.12+CUDA12.9), 非崩溃; ckpt iter_0406000 已落盘 ✅ ② D2 分词巡检 → prolong PID 278051 alive (etimes=34665s=9.6h, %cpu=100, .bin=50.6GB/~115GB ~44%, stat mtime=07:04 fresh) + wholebooks PID 3279073 alive (etimes=25088s=7.0h, %cpu=99.9, .bin=38.9GB/~77GB ~50%, stat mtime=07:04 fresh), both confirmed alive ✅ ③ I/O → vmstat si=so=0 ✅ ④ ops inbox 无新令 ⑤ 磁盘充足 ✅
 >
-> **下一步**: ① 持续监控 D2 分词 prolong(ETA~19:30-22:00)+wholebooks(ETA~14:00) ② prolong+wholebooks 完成后生成 D2 完整 blend TSV+gen_blend --verify ③ D2 packing 补丁 D2 启动前应用 ④ D1/D2 启动前最终 checklist ⑤ S2 恢复训练后恢复只读监控 (pretrain 负责) ⑥ ✅ 数据顺序消融设计已纳入 DECAY_D1D2_PLAN.md §10.5（待 D1 执行时按 GPU 窗口决定是否实跑）
+> **下一步**: ① 持续监控 D2 分词 prolong(ETA~20:00)+wholebooks(ETA~14:00) ② prolong+wholebooks 完成后生成 D2 完整 blend TSV+gen_blend --verify ③ D2 packing 补丁 D2 启动前应用 ④ D1/D2 启动前最终 checklist ⑤ S2 恢复训练后恢复只读监控 (pretrain 负责) ⑥ ✅ 数据顺序消融设计已纳入 DECAY_D1D2_PLAN.md §10.5（待 D1 执行时按 GPU 窗口决定是否实跑）
 
 > 📋 **2026-11-30 用户令 · data 负责 Decay D1+D2 计划书后续维护与实施**
 >
