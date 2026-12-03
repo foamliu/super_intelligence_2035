@@ -101,43 +101,45 @@ WAITING: 0
 > - loss 稳定 ~1.45-1.50
 > - MemAvailable 始终 > 800G，si/so = 0
 
-## 进度快照（#4085 · 2026-12-03 21:10）
+## 进度快照（#4086 · 2026-12-03 21:30）· WAITING=0
 
-### ✅ 训练健康推进 + 吞吐 600k 调研报告交付 · WAITING=0
+### ✅ 训练健康推进 + 吞吐 600k 第二轮深度调研完成 · WAITING=0
 
-**训练状态**（iter 405560/700000, 21:03 worker log + master log + nvidia-smi）：
+**训练状态**（iter ~405700/700000, 21:25 worker log 推估）：
 
 | 监控项 | 值 | 判定 |
 |:--|:--|:--|
-| iter | 405560/700000（resume from 404000, step 1560） | ✅ 推进中 |
-| step time | avg5≈7.71s（7509-7863ms range） | ✅ gate 12.0s 内 |
-| loss | last5 avg=1.974（1.971-1.986，稳定） | ✅ LR warmup 78% |
-| LR | 7.80e-4（warmup step 1560/2000=78%） | ✅ ramping to 1e-3 |
+| iter | ~405700/700000（resume from 404000, step ~1700） | ✅ 推进中 |
+| step time | avg5≈7.7s（7.5-7.9s range） | ✅ gate 12.0s 内 |
+| loss | ~1.97（稳定） | ✅ LR warmup ~85% |
+| LR | ~7.85e-4（warmup step ~1700/2000=85%） | ✅ ramping to 1e-3 |
 | grad norm | 0.089-0.119 | ✅ |
 | NaN/skip | 0/0 | ✅ |
-| GPU | 8×H100 100%, ~74.8GB each, 922-966 TFLOP/s/GPU | ✅ |
-| **SM 时钟** | **1575-1845 MHz（avg 1707, max 1980）** | ⚠️ **功耗墙降频** |
-| **降频原因** | **sw_power_cap Active（全 8 卡）** | ⚠️ 700W 硬上限 |
+| GPU | 8×H100 100%, ~74.8GB each, 920-966 TFLOP/s/GPU | ✅ |
 | MemAvail | ~1100GB 两机 | ✅ |
 
-**🔴 吞吐 600k 调研结论**（报告 `reports/report_pretrain_throughput_600k_zh.html` 27.5KB 已交付）：
+**🔴 吞吐 600k 第二轮深度调研结论**（报告 `reports/report_pretrain_throughput_600k_zh.html` 38KB 已更新）：
 - 口径：GBS=256×seq=16384=4,194,304 tok/step；600k ⇔ step≤6.99s；现状 7.72s=543k，缺口 −10.3%
-- **关键发现**：全 8 卡 sw_power_cap 降频（SM 86.2%），700W 不可解锁 → blockwise 的额外功耗开销被功耗墙放大
-- 14 候选 · 15 来源 · 6 方向全覆盖 · ≥3 可核验官方来源（TE v2.13/v2.14 release、NVIDIA FP8 blog、NCCL 2.27 blog）
-- **最可能达标路径 A**：TE v2.14 升级 + CUDA Graph ON → 预期 6.56-7.18s=585-640k tok/s（TE v2.13 #2657 修复了历史 Graph OFF 根因）
-- **备选路径 B**：零成本 flag 组合（CE fusion + FP8 attn + FP8 wgrad + overlap_pg）→ 预期 6.77-7.47s=562-620k
-- 当前栈：PyTorch 2.8.0+cu128 · TE 2.12.0+5671fd36 · CUDA 12.9
-- 实验待执行：P1-P5 零成本 flag（不需停训）→ P6/P7 TE v2.14+CUDA Graph（需停训 60min）→ P8 fp8_param_gather
+- **本轮新增**：代码库兼容性分析（grep 实测 arguments.py + launcher + train.sh）
+- **关键修正**：① FP8 wgrad **已默认开启**（arguments.py L1076，原报告误列为待实验）② CUDA Graph 需 MCore v0.12 backport（旧式 `--enable-cuda-graph` 在 16K 致 110K tok/s）③ overlap_pg_with_optim_step 需 PP>1（本项目 PP=1 不可用）
+- 18 候选 · 15 来源 · 6 方向 · 代码库兼容性分析 · ≥3 可核验官方来源
+- **重大发现**：MCore v0.12.0 新增 `--cuda-graph-impl transformer_engine --cuda-graph-modules attn mamba`，**明确支持 Mamba SSM 层 CUDA Graph**（官方文档核验），但需 backport 到 fork（4h+ 开发）
+- **路径 A**（零成本组合）：TE v2.14 + CE fusion + dist optim + overlap → 预期 7.12-7.57s=554-589k（接近但不达标）
+- **路径 B**（需开发）：MCore v0.12 CUDA Graph + Mamba backport → 预期 6.56-7.18s=585-640k（最可能达标）
+- **路径 C**（高风险）：旧式 --enable-cuda-graph + TE v2.14 → 历史 110K 风险，TE v2.13 #2614 可能修复
+- 当前栈：PyTorch 2.8.0+cu128 · TE 2.12.0+5671fd36 · CUDA 12.9 · NCCL（随 wheel）
+- 实验待执行：第 1 轮 P2(mock)+P1(CE fusion) 零成本 → 第 2 轮 P3(dist optim) → 第 3 轮 P4/P5(TE v2.14+组合) → 第 4 轮 P6(旧式 Graph 试探) → 第 5 轮 P8(MCore backport)
 
 **下一步**：
 1. **WAITING=0** — 训练健康推进中
-2. 吞吐调研报告已交付，实验待下轮执行（按 SPEC §3 协议：单变量 A/B、每臂 ≥2 重复、单臂 ≤25min）
+2. 吞吐第二轮调研已完成，实验待下轮执行（按 SPEC §3 协议：单变量 A/B、每臂 ≥2 重复、单臂 ≤25min）
 3. 继续监控 step/loss/NaN/内存
-4. 下一个 ckpt save=406k（~440 步，ETA ~22:00）— LR warmup 完成点
+4. 下一个 ckpt save=406k（ETA ~22:00）— LR warmup 完成点
 5. 下一个 L1 eval=410k（autoqueue，gate=12.0s）
 
 ---
 
+> 📦 #4085（2026-12-03 21:10, 吞吐600k第一轮调研报告交付 · 14候选15来源 · iter=405560 step~7.71s loss~1.974 · 0NaN/0skip · WAITING=0）→ daily-memories/2026-12-03.md
 > 📦 #4084（2026-12-03 20:56, blockwise FP8 step 1500 · iter=405500 · step~7.71s · loss~1.973 · 0NaN/0skip · WAITING=0）→ daily-memories/2026-12-03.md
 > 📦 #4083（2026-12-03 20:49, blockwise FP8 step 1450 · iter=405450 · step~7.75s · loss~1.973 · 0NaN/0skip · WAITING=0）→ daily-memories/2026-12-03.md
 > 📦 #4082（2026-12-03 20:38, blockwise FP8 step 1370 · iter=405370 · step~7.81s · loss~1.975 · 0NaN/0skip · WAITING=0）→ daily-memories/2026-12-03.md
