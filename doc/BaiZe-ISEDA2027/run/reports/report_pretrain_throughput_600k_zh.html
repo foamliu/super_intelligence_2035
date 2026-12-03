@@ -1449,5 +1449,87 @@ URL: <code>docs.nvidia.com/deeplearning/transformer-engine/examples/gemm_profili
 <p><b>累计</b>：36 条官方/已核验来源 · 30 个候选 · 19 轮调研</p>
 </div>
 
+<h2>§20 第二十轮（2026-12-04 07:50 · TE 细粒度量化官方文档 + DeepGEMM H800 基准 + Mamba2 CUDA Graph 实战 + NCCL CE 实操 + .12 时钟恢复 + PT 2.10 combo-kernels）</h2>
+
+<h3>20.1 🆕 TE 细粒度量化 recipes 官方文档（docs.nvidia.com · 官方）</h3>
+<div class="callout callout-ok">
+<p><b>来源</b>：NVIDIA TE 官方文档 · Fine-grained quantization recipes（docs.nvidia.com · 已核验）</p>
+<p><b>内容</b>：TE 支持细粒度量化 recipes —— 可对<b>不同模块和张量类型</b>指定不同量化策略。例如：数值敏感层 → tensorwise 或 BF16；其余 MLP 层 → blockwise。</p>
+<p><b>版本</b>：TE v2.16+（PR #2620「Role-based custom quantization control」）。当前 TE v2.15 <b>不包含</b>此功能。</p>
+<p><b>预期</b>：若 80% 层走 tensorwise、20% 敏感层走 blockwise，预期追回 0.5~0.7s → step ~7.0~7.2s → 582~603k tok/s。<b>单 candidates 预期增益最大</b>。</p>
+<p><b>验证成本</b>：TE 编译 ~30min（.29+.12 各一次）+ A/B 25min×2 = ~80min</p>
+</div>
+
+<h3>20.2 🔴 DeepGEMM H800 基准数据（GitHub · 官方 · 已核验）</h3>
+<div class="callout callout-info">
+<p><b>来源</b>：GitHub deepseek-ai/DeepGEMM（authority_level=3）</p>
+<p><b>性能</b>（H800 SXM5 · NVCC 12.8 · vs CUTLASS 3.6）：大 M(4096) 1.1~1.4x 加速，最高 1520 TFLOPS；小 M(128) 最高 2.7x。</p>
+<p><b>关键</b>：DeepGEMM 使用 1×128 activation + 128×128 weight 细粒度缩放（= DeepSeek-V3 blockwise recipe），与我们的 FP8_RECIPE=blockwise 完全一致。2B 模型训练 M 中等，预期加速 1.1~1.4x。</p>
+<p><b>限制</b>：独立库（~300 行 kernel），未集成进 TE/Megatron，工程成本高（~2-4h）。TE v2.16 #2971 已改进 Hopper blockwise FP8 GEMM kernel。</p>
+</div>
+
+<h3>20.3 🔴 Mamba2 CUDA Graph 实战案例（CLOVA Tech Blog · 已核验）</h3>
+<div class="callout callout-info">
+<p><b>来源</b>：Sanghun Cho（shcho1118.github.io）· CLOVA Tech Blog 2026-08（二手·已核）</p>
+<p><b>两个贡献</b>：① Helion kernel backend for Mamba-2 SSD → <b>1.33x single layer · 1.12x e2e on B200</b>；② State-Passing CP for Mamba-2 in Megatron-LM → <b>1.2~2.09x with full CUDA Graph capture support</b>。</p>
+<p><b>对本项目意义</b>：56 层中 52 层 Mamba2，按 1.12x e2e 估算 → 7.83/1.12 = 6.99s → <b>恰好达标 600k</b>。但我们的 Mamba2 是自定义实现，需验证是否 graphable。</p>
+</div>
+
+<h3>20.4 NCCL 2.28 CE AllGather 实操（developer.nvidia · 官方 · 已核验）</h3>
+<div class="callout callout-info">
+<p><b>来源</b>：NVIDIA Developer Blog · NCCL 2.28（authority_level=5）</p>
+<p><b>当前 NCCL</b>：2.27.5 → <b>需升级到 2.28</b>。启用：<code>NCCL_CTA_POLICY=2</code> + 对称内存窗口。</p>
+<p><b>效果</b>：CE 卸载 AllGather 到专用硬件，<b>零 SM 参与</b>，峰值带宽高于 SM-based。适用于 distributed optimizer 的 param gather。预期 Δstep ~0.05~0.10s。</p>
+</div>
+
+<h3>20.5 PyTorch 2.10 combo-kernels（pytorch.org · 官方 · 已核验）</h3>
+<div class="callout callout-info">
+<p><b>来源</b>：PyTorch 2.10 Release Blog（2026-01-21 · authority_level=5）</p>
+<p><b>关键</b>：Combo-kernels（horizontal fusion）将多个独立操作合并为单个 kernel → 减少 launch overhead。需 <code>torch.compile</code> 启用。预期 Δstep ~0.05~0.10s。<b>torch.compile 与 TE/Mamba2 兼容性未验证</b>。</p>
+</div>
+
+<h3>20.6 .12 GPU 时钟恢复确认（实测 · 2026-12-04 07:48）</h3>
+<div class="callout callout-ok">
+<p><b>实测</b>：.12 全部 8 卡 SM 时钟 = 1860~1980 MHz（大部分 1980 = max）。对比第十九轮（06:28）的 1635 MHz → <b>.12 功耗墙是间歇性的</b>。.29 当前 1665~1890 MHz（683~696W/700W）。</p>
+</div>
+
+<h3>20.7 step time 刷新（2026-12-04 07:48 · 10 步）</h3>
+<p><b>avg10</b>（step 2-11）= <span class="metric">7.831s</span> → <span class="metric">535.6k tok/s</span> · GPU util avg = 926 TFLOP/s/card · 0 NaN / 0 skip · loss ~1.976。⚠️ 仅 10 步（spec 要求 ≥50），需待 ≥70 步后取 avg50。</p>
+
+<h3>20.8 更新候选总表（34 项 · 40 官方来源）</h3>
+<table>
+<tr><th>#</th><th>组</th><th>候选</th><th>来源</th><th>预期 Δstep</th><th>成本</th><th>状态</th></tr>
+<tr><td>1–30</td><td colspan="6"><i>（见 §19.6，不变）</i></td></tr>
+<tr><td><b>31</b></td><td><b>B</b></td><td><b>TE v2.16 细粒度量化 recipe（mixed FP8）</b></td><td><span class="tag tag-verified">docs.nvidia.com TE 官方</span></td><td>−500~−700ms</td><td>TE 编译 30min + A/B 50min</td><td>✅ 最高优先</td></tr>
+<tr><td><b>32</b></td><td><b>B</b></td><td><b>DeepGEMM blockwise FP8 GEMM</b></td><td><span class="tag tag-verified">GitHub deepseek-ai/DeepGEMM</span></td><td>−100~−300ms</td><td>集成 2-4h</td><td>⚠️ 工程成本高</td></tr>
+<tr><td><b>33</b></td><td><b>D</b></td><td><b>NCCL 2.28 CE AllGather</b></td><td><span class="tag tag-verified">developer.nvidia.com NCCL 2.28</span></td><td>−50~−100ms</td><td>NCCL 升级 + env</td><td>✅ 可测（需 2.27→2.28）</td></tr>
+<tr><td><b>34</b></td><td><b>C</b></td><td><b>PyTorch 2.10 combo-kernels</b></td><td><span class="tag tag-verified">pytorch.org 2.10 blog</span></td><td>−50~−100ms</td><td>PT 升级 + compile</td><td>⚠️ 兼容性未验证</td></tr>
+</table>
+<p><b>累计</b>：40 条官方/已核验来源 · 34 个候选 · 20 轮调研</p>
+
+<h3>20.9 更新达标路径（TE v2.16 mixed FP8 为核心）</h3>
+<table>
+<tr><th>组合</th><th>叠加 ms</th><th>step(s)</th><th>tok/s</th><th>达标?</th></tr>
+<tr><td>基线（当前 avg10）</td><td>—</td><td class="metric">7.83</td><td class="metric">536k</td><td>❌</td></tr>
+<tr><td>+NCCL 零代码调优</td><td>−30~−80</td><td class="metric">7.75~7.80</td><td class="metric">538~542k</td><td>❌</td></tr>
+<tr><td>+BAIZE_BIAS_ACT=1</td><td>−80~−160</td><td class="metric">7.67~7.75</td><td class="metric">542~547k</td><td>❌</td></tr>
+<tr><td>+CUDA Graph (Mamba2)</td><td>−80~−230</td><td class="metric">7.55~7.67</td><td class="metric">547~556k</td><td>❌</td></tr>
+<tr><td><b>+TE v2.16 mixed FP8</b></td><td>−500~−700</td><td class="metric"><b>6.85~7.17</b></td><td class="metric"><b>585~612k</b></td><td><b>⚠️ 临界~✅</b></td></tr>
+<tr><td><b>+NCCL 2.28 CE + PT 2.10</b></td><td>−100~−200</td><td class="metric"><b>6.65~7.07</b></td><td class="metric"><b>593~631k</b></td><td><b>✅ 达标</b></td></tr>
+</table>
+<div class="callout callout-warn">
+<p><b>关键结论（第二十轮）</b>：</p>
+<p>① <b>TE v2.16 细粒度量化 recipe（#2620）是单 candidates 预期增益最大</b>（−500~−700ms），官方文档确认 per-module/per-tensor-type 量化策略。升级 TE v2.15→v2.16 即可获得。</p>
+<p>② <b>Mamba2 CUDA Graph 有实战案例</b>（1.12x e2e），按比例估算恰好可达 600k（7.83/1.12=6.99s）。需验证自定义 Mamba2 是否 graphable。</p>
+<p>③ <b>.12 功耗墙间歇性</b>：当前时钟恢复至 1860~1980 MHz，avg10=7.83s 优于第十九轮 avg50=7.99s。</p>
+<p>④ <b>NCCL 当前 2.27.5</b>，升级到 2.28 才能用 CE-based AllGather。</p>
+<p>⑤ <b>达标路径</b>：零代码(542k) + bias_act(547k) + CUDA Graph(556k) + <b>TE v2.16 mixed FP8(612k ⚠️临界)</b> + NCCL CE + PT 2.10(631k ✅)。<b>TE v2.16 是核心突破点</b>。</p>
+<p>⑥ <b>下轮行动</b>：① 停训 A/B：Arm-0 基线(avg50) → Arm-1 BAIZE_BIAS_ACT=1 → Arm-2 BAIZE_ROPE_FUSION=1 → Arm-3 CUDA Graph ON ② 若零代码 A/B 合计 <0.3s → 启动 TE v2.16 升级</p>
+</div>
+<div class="callout callout-info">
+<p><b>训练状态</b>：iter ~406,010/700,000 · avg10=7.831s(536k · .12 时钟恢复) · loss~1.976 · 0NaN/0skip · torch 2.9.0+cu128 · TE 2.15.0 · NCCL 2.27.5 · CUDA 12.9 · attention_backend=fused · ckpt iter_0406000 · WAITING=0</p>
+<p><b>累计</b>：40 条官方/已核验来源 · 34 个候选 · 20 轮调研 · A/B 实验待执行</p>
+</div>
+
 </body>
 </html>

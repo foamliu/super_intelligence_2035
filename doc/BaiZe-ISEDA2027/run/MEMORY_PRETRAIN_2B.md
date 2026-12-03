@@ -101,26 +101,28 @@ WAITING: 0
 > - loss 稳定 ~1.45-1.50
 > - MemAvailable 始终 > 800G，si/so = 0
 
-## 进度快照（#4113 · 2026-12-04 07:45）· WAITING=0
+## 进度快照（#4114 · 2026-12-04 07:50）· WAITING=0
 
-**本轮成果**（600k 专项 · 训练崩溃修复 + attention backend 切换 · FP8 blockwise 恢复训练）：
-1. **🔴 根因定位**：torch 2.9.0 升级后 flash_attn 2.x/3.x 均因 ABI 不兼容（`undefined symbol: _ZNK3c106SymInt6sym_neERKS0_`）无法 import → TE v2.15 默认 AttnBackend.flash 设 `NVTE_FLASH_ATTN=1, NVTE_FUSED_ATTN=0, NVTE_UNFUSED_ATTN=0` → TE 无可用 attention backend → 训练启动即崩
-2. **✅ 修复**：`common.env` 新增 `BAIZE_ATTENTION_BACKEND=fused` → train.sh 传 `--attention-backend fused` → 强制 cuDNN FusedAttention（绕过 flash_attn 依赖）→ 传播到双节点（.29 + .12）· commit af34e17 (baize-llm)
-3. **✅ 训练已恢复并稳定**：07:28 启动 · ckpt iter_0406000 · 16 卡 100% · FP8 blockwise · `--attention-backend fused`
-4. **✅ 首步+稳态验证**：step1=19.95s（编译开销）· step2=7.99s · step3=7.77s · step4=7.97s · step5=7.77s · avg(step2-5)=**7.88s → 533k tok/s** · loss=1.976 · 0NaN/0skip · GPU mem ~75GB/卡
-5. **TE v2.15 attention backend 选择逻辑**（代码级分析 `utils.py:312-1400`）：fp8_dpa 默认 False → FP8 DPA 过滤块被跳过 → FusedAttention 不被 FP8 DPA 过滤器禁用 → cuDNN `get_fused_attn_backend` 检查通过 → FusedAttention 可用
-6. **flash_attn 不可恢复**：2.8.3（源码编译需 ~30min+ · 可能仍不兼容 torch 2.9）· 3.0.0（undefined symbol 同上）· 4.0.0b8（需 CUDA 13 / cutlass-dsl）· 结论：当前 torch 2.9.0 下 flash_attn 全线不可用，FusedAttention 是唯一可行路径
-7. **吞吐对比**：FusedAttention avg=7.88s/533k vs 之前 FlashAttention baseline=7.73-7.81s/537-543k → **FusedAttention 仅慢 ~1%**，非瓶颈。600k 目标仍缺 11.2%（需 step ≤6.99s）
+**本轮成果**（600k 专项 · 第二十轮 web search 调研 + .12 时钟恢复确认 + 训练健康监控）：
+1. **✅ 训练健康**：07:28 启动 · iter ~406,010 · step avg10=7.831s(536k tok/s) · loss~1.976 · 0NaN/0skip · 16卡100% · GPU mem ~75GB/卡
+2. **✅ .12 功耗墙间歇性确认**：第十九轮报告 .12 throttle=0x4（时钟低至 1635 MHz），本轮实测 .12 SM 时钟恢复至 1860~1980 MHz（大部分 1980=max）→ 功耗墙与训练负载/温度相关，非永久故障
+3. **🆕 TE 细粒度量化 recipes 官方文档核验**（docs.nvidia.com）：TE v2.16+ PR #2620 支持按 module/tensor-type 指定不同量化策略 → 可对敏感层用 tensorwise、其余层用 blockwise → 预期追回 0.5~0.7s（单 candidates 预期增益最大）→ **TE v2.16 升级是核心突破点**
+4. **🆕 DeepGEMM H800 基准数据核验**（GitHub deepseek-ai/DeepGEMM）：大 M(4096) 1.1~1.4x vs CUTLASS 3.6，最高 1520 TFLOPS；使用 1×128+128×128 细粒度缩放（= 我们 blockwise recipe）。但独立库未集成 TE，工程成本高
+5. **🆕 Mamba2 CUDA Graph 实战案例**（CLOVA Tech Blog · Sanghun Cho）：Helion kernel backend 1.33x single layer / 1.12x e2e on B200；State-Passing CP 1.2~2.09x with full CUDA Graph capture。按 1.12x e2e 估算 → 7.83/1.12=6.99s → 恰好达标 600k
+6. **🆕 NCCL 2.28 CE AllGather 实操确认**（developer.nvidia.com）：当前 NCCL 2.27.5 → 需升级 2.28。CE 卸载 AllGather 到 Copy Engine，零 SM 参与，峰值带宽高于 SM-based
+7. **🆕 PyTorch 2.10 combo-kernels**（pytorch.org）：horizontal fusion 减少 kernel launch overhead。需 torch.compile（当前未用），与 TE/Mamba2 兼容性未验证
+8. **达标路径更新**：零代码(542k) + bias_act(547k) + CUDA Graph(556k) + **TE v2.16 mixed FP8(612k ⚠️临界)** + NCCL CE + PT 2.10(631k ✅)
 
-**训练状态**：iter 406050/700000 · step avg4=7.88s(533k tok/s) · loss~1.976 · 0NaN/0skip · 16卡100% · torch 2.9.0+cu128 · TE 2.15.0 · CUDA 12.9 · attention_backend=fused · ckpt iter_0406000
+**训练状态**：iter ~406,010/700000 · step avg10=7.831s(536k tok/s) · loss~1.976 · 0NaN/0skip · 16卡100% · torch 2.9.0+cu128 · TE 2.15.0 · NCCL 2.27.5 · CUDA 12.9 · attention_backend=fused · ckpt iter_0406000
 
-**下轮计划**：① 继续监控训练健康（step time 稳态确认 ≥50步）② 恢复吞吐 A/B 实验（zero-code 旋钮：bias_act/ce_fusion/rope_fusion/fp8_wgrad/overlap_gather 逐一开/关对比）③ NCCL CE-based AllGather（`NCCL_CTA_POLICY=2`）④ 评估 TE v2.16 升级（CustomRecipe #2620 + FP8 DPA cuDNN #2959）
+**下轮计划**：① 待训练 ≥70 步取 avg50 确认稳态 ② 停训 A/B：Arm-0 基线(avg50) → Arm-1 BAIZE_BIAS_ACT=1 → Arm-2 BAIZE_ROPE_FUSION=1 → Arm-3 CUDA Graph ON ③ 若零代码 A/B 合计 <0.3s → 启动 TE v2.16 升级（mixed FP8 recipe 是唯一可能单独达标的 candidates）
 
-**报告**：`reports/report_pretrain_throughput_600k_zh.html`（~157KB · 19 轮 · 30 候选 · 36 官方来源）
+**报告**：`reports/report_pretrain_throughput_600k_zh.html`（~165KB · 20 轮 · 34 候选 · 40 官方来源）
 **备份**：`/tmp/common.env.bak.throughput_*` · `/tmp/train.sh.bak.throughput_*` · `/tmp/recipe.py.bak.throughput_*`
 
 ---
 
+> 📦 #4113（2026-12-04 07:45, 600k P12 第十九轮+训练修复 · flash_attn ABI崩→FusedAttention修复→训练恢复 · avg4=7.88s/533k · TE v2.15 backend 代码级分析）→ daily-memories/2026-12-04.md
 > 📦 #4110（2026-12-04 06:15, 600k P11 第十八轮 · TE v2.18官方核验+PyTorch 2.10确认+NCCL 2.28.7 GIN+cuBLAS 12.9 scaling+TE DeepGEMM决策+DeepSeek-V3 recipe · 28候选34来源）→ daily-memories/2026-12-04.md
 > 📦 #4109（2026-12-04 06:05, 600k P10 第十七轮 · TE v2.17官方核验+NCCL 2.28 CE限制+CUDA Graph Mamba2+NCCL BUFFSIZE · 22候选28来源）→ daily-memories/2026-12-04.md
 > 📦 #4108（2026-12-04 05:50, 600k P9 第十六轮 · TE GEMM官方基准+功耗墙+NVLink拓扑+harness消除 · 20候选26来源）→ daily-memories/2026-12-04.md
