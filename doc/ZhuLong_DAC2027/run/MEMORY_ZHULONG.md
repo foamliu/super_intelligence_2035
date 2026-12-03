@@ -193,7 +193,4 @@ WAITING: 1（2026-12-03 09:37 wake#2296·🌡️ r21 中段健康监控 59/500 1
 
 - [wake#2158 原文滚出·2026-11-29 wake#2159 维护] thermo r7 中段健康监控·MIXED(commit drift 持续)·不干预（r7 ~6:16·332/500=66%·PASS:47 FAIL:280 ERROR:5·decided=327·Pass@1 early=14.37%·0 FUSE·repo_commit 1f43fcafc→ae2ef5d562 漂移·live_eval 窗口内 0 新增(MIXED 单触发=commit drift)·batch 健康·~67.8s/it·ETA ~05:23·providers.json 四证✅·/home 98%·conductor §7 步骤A 不干预）详条见 `daily-memories/2026-11-28.md`§[wake#2158 原文滚出]。原文不改。
 
-- [wake#2157 原文滚出·2026-11-29 wake#2160 维护] thermo r7 中段健康监控·MIXED(commit drift 持续)·不干预（r7 ~5:43·305/500=61%·PASS:44 FAIL:258 ERROR:3·decided=302·Pass@1 early=14.57%·0 FUSE·repo_commit 1f43fcafc→eb37d406e2 漂移·live_eval 窗口内 0 新增·batch 健康·~67.5s/it·ETA ~05:40+1d·providers.json 四证✅·/home 98%·conductor §7 步骤A 不干预）详条见 `daily-memories/2026-11-29.md`§[wake#2157 原文滚出]。原文不改。
-
-
-- [wake#2156 及更早条目已滚出归档·2026-11-29 wake#2159 维护] 见 `daily-memories/2026-11-29.md`（wake#2156 指针 / wake#2155 full / wake#2154 指针 / 更早，共 148 行·34113B 原文不改）。
+- [wake#2157 原文滚出·2026-11-29 wake#2160 维护] thermo r7 中段健康监控·MIXED(commit drift 持续)·不干预（r7 ~5:43·305/500=61%·PASS:44 FAIL:258 ERROR:3·decided=302·Pass@1 early=14.57%·0 FUSE·repo_commit 1f43fcafc→eb37d406e2 漂移·live_eval 窗口�
