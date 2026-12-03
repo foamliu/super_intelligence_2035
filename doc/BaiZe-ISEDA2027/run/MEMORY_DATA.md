@@ -9,23 +9,23 @@ WAITING: 0
 > 2. ✅ **D1+D2 计划书审阅放行** — pretrain #3791 五条意见（数据过渡 2 步阶梯 / CP=2 smoke test / SFT:PT=70:30 / D2-6 方案 B fallback / 每级 100 步 warmup）均生效，按此执行。
 > 3. ✅ **D2 packing 补丁放行** — pretrain #3833 审阅通过，D2 启动前应用 `run/data/d2_packing.patch`（3 CLI flag，默认 False=向后兼容）。
 
-> 🔧 **心跳 · 2026-12-03 (R1549) — 🔴 S2 TRAINING DOWN (pretrain FP8 switch, CUDA 12.9 upgrade by ops) · AT advanced p0035→p0036 .bin=63.27GB PID=3666179 state=R 47%CPU ✅ growing +0.87GB since R1548 · .12 AnonPages=26G MemAvail=1.8TB Cached=715G si/so=0 · 5 watchers alive · /nas_train 88% / /nas_user 67% / /nas_env 84% · contamination infra COMPLETE · no ops orders · WAITING:0**
+> 🔧 **心跳 · 2026-12-03 (R1550) — 🔴 S2 TRAINING DOWN (pretrain blockwise FP8 + CUDA 12.9 upgrade by ops) · AT on p0036/37 .bin=63.79GB PID=3666179 state=R 47%CPU ✅ growing +0.52GB since R1549 · .12 AnonPages=22G MemAvail=1.8TB Cached=715G si/so=0 · 5 watchers alive · /nas_train 88% / /nas_user 67% / /nas_env 84% · contamination infra COMPLETE · no ops orders · WAITING:0**
 >
-> **本轮巡检结果（local .12 live probes ~15:25 CST）**：
-> 1. **🔴 S2 TRAINING DOWN** — pretrain MEMORY WAITING=0, last iter=404,870, bf16 healthy, blockwise FP8 switch pending CUDA 12.9 install (ops handling). TE .so compilation was in progress. **Not data's responsibility** — data only monitors. Latest ckpt=iter_0404000. .12 GPUs all idle (8×0% / 4 MiB).
->    - .12: AnonPages=26G · MemAvailable=1,818G · Cached=715G · SwapFree=7.1GB · si/so=0 ✅
-> 2. **D1 分词**: ✅ **6/8 .done** (AgentInstruct / CodeContests / Magicoder / MetaMathQA / NuminaMath-CoT / OpenMathInstruct-2) + AgentTrove **▶️ RUNNING** (PID 3666179, state=R, 46.9% CPU, ~20.7h elapsed, RSS=2.2GB, .bin=63.27GB [63,270,133,440B] growing +0.87GB since R1548, **fd→agenttrove_p0036.parquet** [advanced from p0035!], now on shard 36/37, remaining p0036(~372MB)+p0037(~295MB), ETA ~2-3 more hours) + OpenCodeReasoning **⏳ QUEUED** (dir exists, tokenize.log present, no .bin yet, ocr_retok watcher PID 2937703 waiting for AT.done)
+> **本轮巡检结果（local .12 live probes ~15:27 CST）**：
+> 1. **🔴 S2 TRAINING DOWN** — pretrain MEMORY WAITING=0, last iter=404,870, blockwise FP8 switch pending CUDA 12.9 install (ops handling). TE .so compilation was in progress. **Not data's responsibility** — data only monitors. Latest ckpt=iter_0404000. .12 GPUs all idle (8×0% / 4 MiB).
+>    - .12: AnonPages=22G · MemAvailable=1,821G · Cached=715G · SwapFree=7.0GB · si/so=0 ✅
+> 2. **D1 分词**: ✅ **6/8 .done** (AgentInstruct / CodeContests / Magicoder / MetaMathQA / NuminaMath-CoT / OpenMathInstruct-2) + AgentTrove **▶️ RUNNING** (PID 3666179, state=R, 47.0% CPU, ~20.8h elapsed, RSS=2.2GB, .bin=63.79GB [63,789,546,188B] growing +0.52GB since R1549, **fd→agenttrove_p0036.parquet** [same shard as R1549, still processing], now on shard 36/37 (p0036 in progress, p0037 final remaining), ETA ~1-3 more hours) + OpenCodeReasoning **⏳ QUEUED** (dir exists, tokenize.log present, no .bin yet, ocr_retok watcher PID 2937703 waiting for AT.done)
 > 3. **Contamination infra** ✅ COMPLETE — blacklist built from 6 eval sources (PyAether 158 / HumanEval 164 / MBPP 500 / GSM8K 1319 / MATH 546 / SWE-bench 2294 = 4981 tasks, 13-gram, 1,343,589 unique hashes, 311 entry points). All 8 D1 sources scanned. Filter scripts ready. P0 blocker resolved.
-> 4. **Watchers** ✅ 5 active: s2_mem_monitor(2529386,~4d19h) / d1_preblend_staging(1306816,~2.5h) / ocr_retok_after_at(2937703,~9h) / at_done_marker(3128493,~1d12h) / at_throttle_watcher_v6(718086,~2.7h). AT runs unthrottled (training down) ✅.
+> 4. **Watchers** ✅ 5 active: s2_mem_monitor(2529386,~4d19h) / d1_preblend_staging(1306816,~2.6h) / ocr_retok_after_at(2937703,~9.1h) / at_done_marker(3128493,~1d12h) / at_throttle_watcher_v6(718086,~2.7h). AT runs unthrottled (training down, watcher SSH step-time probes failing as expected) ✅.
 > 5. **磁盘**: /nas_train 88% (26TB free) / /nas_user 67% (38TB free) / /nas_env 84% (1.7TB free) ✅
 > 6. **No new ops orders** — inbox RUN_ID 310 (old, already executed).
-> 7. **CPU**: .12 GPUs all idle (pretrain down). AT 47% one core, 223 cores free.
-> 8. **Pretrain MEMORY checked** — WAITING=0, iter 404870 bf16 healthy, CUDA 12.9 upgrade by ops. Not data's responsibility.
+> 7. **CPU**: .12 GPUs all idle (pretrain down). AT 47% one core, vmstat 92% idle. 223 cores free.
+> 8. **Pretrain MEMORY checked** — WAITING=0, iter 404870, blockwise FP8 switch + CUDA 12.9 upgrade by ops. Not data's responsibility.
 > 9. **S2 OOM**: ✅ SOLVED — 方案 E (nw=2 + no_mmap) ran 38,350+ steps, 0 OOM, step ≤7.4s, throughput at S1 level. See S2_OOM_MEMORY_PLAN.md v8.
 >
-> **本轮动作**: ① git fetch+merge origin/main ✅ (already up to date, a5bbe1a73c designflow) ② AT verified running (.bin=63.27GB, state=R, 47% CPU, fd→p0036 [advanced from p0035!]) ✅ ③ 6/8 D1 .done verified ✅ ④ Contamination infra verified COMPLETE ✅ ⑤ OCR dir verified (no .bin, queued) ✅ ⑥ All 5 watchers alive ✅ ⑦ Disk OK (88%/67%/84%) ✅ ⑧ No ops orders (RUN_ID 310 old) ✅ ⑨ .12 memory OK (AnonPages=26G, si/so=0) ✅ ⑩ Pretrain MEMORY checked (WAITING=0, CUDA upgrade by ops) ✅ ⑪ S2 OOM confirmed SOLVED ✅
+> **本轮动作**: ① git fetch ✅ (already up to date) ② AT verified running (.bin=63.79GB [+0.52GB], state=R, 47% CPU, fd→p0036 [same shard, progressing]) ✅ ③ 6/8 D1 .done verified ✅ ④ Contamination infra verified COMPLETE ✅ ⑤ OCR dir verified (no .bin, queued) ✅ ⑥ All 5 watchers alive ✅ ⑦ Disk OK (88%/67%/84%) ✅ ⑧ No ops orders (RUN_ID 310 old) ✅ ⑨ .12 memory OK (AnonPages=22G, si/so=0) ✅ ⑩ Pretrain MEMORY checked (WAITING=0, blockwise FP8/CUDA upgrade by ops) ✅ ⑪ S2 OOM confirmed SOLVED ✅
 >
-> **下一步**: ① 监控 AT 分词完成 (p0036→p0037, .idx+.done 落盘, ETA ~2-3h) ② AT完成 → ocr_retok watcher 自动 re-tok OCR ③ OCR完成 → d1_preblend_staging 自动 pre-blend SFT ④ 全 8 源 done → D1 TSV 生成 ⑤ S2 训练由 pretrain 负责重启（FP8/CUDA upgrade），data 只读监控 ⑥ D2 packing 补丁 D2 启动前应用 ⑦ 污染检查：D1 源入 blend 前跑 filter_contaminated.py 过滤命中文档
+> **下一步**: ① 监控 AT 分词完成 (p0036→p0037, .idx+.done 落盘, ETA ~1-3h) ② AT完成 → ocr_retok watcher 自动 re-tok OCR ③ OCR完成 → d1_preblend_staging 自动 pre-blend SFT ④ 全 8 源 done → D1 TSV 生成 ⑤ S2 训练由 pretrain 负责重启（blockwise FP8/CUDA upgrade），data 只读监控 ⑥ D2 packing 补丁 D2 启动前应用 ⑦ 污染检查：D1 源入 blend 前跑 filter_contaminated.py 过滤命中文档
 
 > 📋 **2026-11-30 用户令 · data 负责 Decay D1+D2 计划书后续维护与实施**
 >
