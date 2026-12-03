@@ -61,40 +61,48 @@ WAITING: 0
 >
 > **WAITING=1**：等 pretrain 完成 torch 安装 + TE 编译 + 训练启动 + 100 步验证后回报。
 
-## 进度快照（#4058 · 2026-12-03 16:20）
+## 进度快照（#4059 · 2026-12-03 16:50）
 
-### 🟡 TE local-disk build running (setsid) · torch MISSING (operator reinstall failed) · CUDA 12.9 OK
+### 🟢 torch+TE installed · FP8 blockwise verified · training STARTED (initializing)
 
-**本轮进展**：
-1. ✅ **CUDA 12.9 已安装**：`/usr/local/cuda` → `cuda-12.9`，nvcc 12.9 可用
-2. ✅ **TE 本地盘构建**：`pip install -e .` with `NVTE_FRAMEWORK=pytorch` + `NVTE_CMAKE_BUILD_DIR=/tmp/te_build`
-   - 70 个 .o 文件中 67 个已编译（CUDA 12.9 nvcc，7 个 GPU arch）
-   - 首次 ninja -j8 时 1 个文件 FAILED：`transpose_fusion.cu.o` ptxas "Input file could not be opened"（并发 nvcc 进程争 /tmp 临时文件竞争）
-   - **修复**：重启 ninja with `TMPDIR=/tmp/te_tmp` + `-j4`（降低并发+独立临时目录），setsid PID 1728525
-   - 日志：`/tmp/te_ninja_link2.log`（首次：`/tmp/te_ninja_link.log`）
-3. 🔴 **torch 完全缺失**：operator 运行 `pip install torch==2.8.0`（Aliyun PyPI 镜像）
-   - 之前 conda env 的 `torch 2.8.0+cu128` 已被卸载
-   - `import torch` → ModuleNotFoundError（全系统无 torch）
-   - operator 的 pip/wget 进程已结束但 torch 仍未安装成功
-   - **隐患**：PyPI `torch-2.8.0` 无 +cu128 后缀 = CPU-only，不适合 GPU 训练
+**本轮进展**（用户令：安装 torch+TE 并用 blockwise FP8 恢复训练）：
+1. ✅ **torch 2.8.0+cu128 安装成功**：`pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cu128`
+   - 889MB wheel，conda env 在 NFS 共享 → .29 和 .12 同时可用
+   - `torch.cuda.is_available()=True`，`torch.version.cuda=12.8`
+2. ✅ **TE .so 构建完成**（sm_90 only，6x 加速）：
+   - 原 build 6 架构（70;80;89;90;100;120）太慢（-j4 每文件 8min+，44 文件 ETA 88min）
+   - **关键优化**：kill 旧 build → `cmake -DCMAKE_CUDA_ARCHITECTURES=90` 重新配置 → `ninja -j8` 
+   - 61/61 文件编译 + linking，0 FAILED，~4 分钟完成（vs 原 ETA 88min）
+   - `.so` = 115MB（sm_90 only），路径 `/tmp/te_build/libtransformer_engine.so`
+   - 已 copy 到 NFS：`TransformerEngine/libtransformer_engine.so` + `build/cmake/libtransformer_engine.so`（替换旧 699MB 6-arch build）
+   - TE patch 确认：`quantization.py` L86 `cudaRuntimeGetVersion()` 在位
+3. ✅ **FP8 blockwise 验证 PASS**（.29 和 .12 均通过）：
+   - `check_fp8_block_scaling_support()` → `(True, '')` on both machines
+4. ✅ **训练已启动**（16:47）：`setsid bash -lc 'bash .../train.sh s1'` → PID 3317852
+   - blend 100 shards loaded, rank0@.12 + rank1@.29
+   - GPU: 8/8 loaded ~16GB each（model on GPU）
+   - GPU util: 0%（初始化中：checkpoint loading / data init / .12 sync）
+   - 日志：`/tmp/baize_s1_blockwise_fp8.log`（39 行，等待 Megatron step output）
+   - ckpt: iter_0404000 resume, FP8_RECIPE=blockwise, PRECISION=bf16_mixed
 
-**ckpt**：last=404000（安全, verified exists at `/nas_train/app.e0031982/code/BaiZe-ISEDA2027/nemo_experiments/baize2b/checkpoints/iter_0404000`）。
-**GPU**：.29 8/8 0% 0MiB（训练停止）。
-**autoqueue**：idle（训练停止）。
-**FP8 config**：`PRECISION=bf16_mixed` + `FP8_RECIPE=blockwise`（commit `50603654c2`），S2 blend active。
+**ckpt**：last=404000（resume target）。
+**GPU**：.29 8/8 0% util 16GB each（训练初始化中）。
+**autoqueue**：idle（训练未达稳定）。
+**FP8 config**：`PRECISION=bf16_mixed` + `FP8_RECIPE=blockwise`，S2 blend active。
 
 **下一步（下轮）**：
-1. 检查 ninja 是否完成：`tail /tmp/te_ninja_link2.log` + `ls /tmp/te_build/libtransformer_engine.so`
-   - 如果仍有 FAILED → 重跑 `cd /tmp/te_build && TMPDIR=/tmp/te_tmp ninja -j4 libtransformer_engine.so`
-2. 检查 torch：`/nas_train/app.e0031982/miniforge3/envs/py310/bin/python -c "import torch; print(torch.__version__, torch.version.cuda)"`
-   - 如果仍缺失 → 等 operator 修正（可能需 `pip install torch==2.8.0+cu128 --index-url https://download.pytorch.org/whl/cu128`）
-   - 如果 CPU-only → 记录警示，等 operator 换 CUDA 版
-3. 如果 TE .so + torch CUDA 均就绪 → `pip install -e .`（NVTE_FRAMEWORK=pytorch NVTE_CMAKE_BUILD_DIR=/tmp/te_build）→ 验证 `is_fp8_block_scaling_available()` → `bash scripts/train.sh s1`（从 404k resume）→ 监控前 100 步
-4. 如果任一未就绪 → 继续只读监控，WAITING=0
+1. 检查训练日志 `/tmp/baize_s1_blockwise_fp8.log` 是否出现 step/loss output
+2. 检查 GPU util 是否恢复 100%（确认训练正式开始）
+3. 监控前 100 步：step time（期望 ~7.0-7.5s）、loss（期望 ~1.45-1.50）、0 NaN / 0 skip
+4. 如果 100 步内崩溃 → 记录错误日志（tensor overflow / amax / step），汇报，**不退回 bf16**
+5. 如果训练健康 → WAITING=1，心跳记 step/loss/iter
+6. 如果训练卡住（长时间无 step output）→ 检查 .12 SSH 连接 / checkpoint loading / 数据加载
 
-**关键进程**：ninja setsid PID 1728525（`/tmp/te_ninja_link2.log`，TMPDIR=/tmp/te_tmp，-j4）
+**关键进程**：train.sh PID 3317852（`/tmp/baize_s1_blockwise_fp8.log`）
 
 ---
+
+> 📦 #4058（2026-12-03 16:20, TE local-disk build running + torch MISSING + WAITING=0）→ daily-memories/2026-12-03.md
 
 > 📦 #4057（2026-12-03 15:48, TE rebuild#3 NFS stale handle FAILED [65/71] + local disk build planned + WAITING=0）→ daily-memories/2026-12-03.md
 
