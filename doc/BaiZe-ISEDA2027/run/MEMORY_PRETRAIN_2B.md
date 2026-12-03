@@ -101,25 +101,29 @@ WAITING: 0
 > - loss 稳定 ~1.45-1.50
 > - MemAvailable 始终 > 800G，si/so = 0
 
-## 进度快照（#4105 · 2026-12-04 05:25）· WAITING=0
+## 进度快照（#4106 · 2026-12-04 05:35）· WAITING=0
 
-**本轮成果**（600k 专项 P6 · 第十三轮调研 · 🔴 NVLS 根因发现）：
-1. **🔴🔴 重大发现：.12 的 nvidia-fabricmanager 已死亡 8 个月**：SSH 到 .12 确认 `Active: failed (Result: signal) since Fri 2026-03-27`（PID 178723 被 SIGKILL 后未重启）。导致 NCCL NVLS (NVSwitch SHARP) 在 .12 的 8 张 H100 上完全失效（240 行 "Failed to bind NVLS... Proceeding without NVLS support"）。.29 的 FM 正常、NVLS 正常。**修复 = `sudo systemctl restart nvidia-fabricmanager`（需运维/root）**，零代码零编译，预期 −30~−150ms/step
-2. **TE CUDA Graph 支持 Mamba 模块**（docs.nvidia.com megatron-bridge 0.6.2 官方）：`cuda_graph_impl="transformer_engine"` + `cuda_graph_modules=mamba` 可仅捕获 24/56 层 Mamba2 SSM（静态形状→理想 graph 目标）。预期 −30~−200ms。需确认 MCore 0.16.1 是否支持此参数
-3. **精确实测**：step avg50=7.86s(533k) · 去异常值后 min=7.67/max=7.97 · TFLOP~920/card · SM 1545-1890MHz · 功耗 690-701W/700W · 0NaN/0skip · loadavg=25.10(harness 争抢)
-4. **候选总表**：13 项 · 19 个官方来源 · NVLS 恢复为 #1 优先（最大单步增益 + 零代码）
-5. **达标路径估算**：零代码（NVLS+NCCL+BIAS_ACT+DPA）乐观追回 ~0.38s→7.48s(561k)，仍差 ~0.5s；需叠加 CUDA Graph(Mamba) 或 Mixed FP8 才达 600k
-6. **报告更新**：`report_pretrain_throughput_600k_zh.html` 第十三轮（§13 新增 ~85 行 · 总 13 轮 · 13 候选 · 19 官方来源）
+**本轮成果**（600k 专项 P7 · 第十四轮调研 · TE v2.16 官方核验 + MCore 代码级核验 + NCCL 调优 + Harness 争抢确认）：
+1. **🔴 TE v2.16 官方 Release Notes 逐条核验**（GitHub v2.16 tag, 2026-06-09）：#2620 role-based custom quantization = Mixed FP8 官方实现（可对 Mamba2 用 blockwise / MLP 用 tensorwise）；#2056 reduce-scatter GEMM 加速；#2959 BREAKING: 旧 delayed-scaling attention 删除改 cuDNN（不影响我们 blockwise recipe）；#2949 BREAKING: 移除 h16_max512 backend。当前 TE 2.15.0 → 升级 v2.16 可解锁 Mixed FP8，预期 −50~−200ms
+2. **🔴 MCore CUDA Graph 代码级核验**：官方 `--cuda-graph-impl local --cuda-graph-modules mamba` 支持仅捕获 24/56 Mamba2 层。**但本地 MCore 代码 0 匹配**（grep cuda_graph_impl/CudaGraph → 空）→ 当前版本不支持，需升级 MCore（高风险）。旧 `--enable-cuda-graph` 是全步 graph，16K 下崩溃（#786/#788）
+3. **NCCL 调优候选**（多来源）：当前仅 IB 参数，缺失 NCCL_BUFFSIZE=8MB(15% AllReduce 提速) / NCCL_NET_GDR_LEVEL=5(GPUDirect RDMA) / NCCL_MIN_NCHANNELS=16(H100 NVLink 满载) / NCCL_ALGO=Tree,Ring / NCCL_P2P_LEVEL=NV18。零代码，预期 −35~−180ms
+4. **🔴 Harness CPU 争抢确认**：.29 上 2 个 harness SWE-bench 进程运行中（zhulong/django + zhulong/sympy）→ loadavg=23.63 → kcompactd1 33% CPU → **step time 从 7.73s 退化到 7.93s(+200ms)**，与 11-18 MegaMath 同模式
+5. **精确实测**：step avg15=7.93s(529k) · min=7.68/max=8.16 · iter=406950 · loss~1.95 · 0NaN/0skip · SM 1905-1980MHz · 功耗墙 700W · NVLS(.29)=OK/(.12)=FAILED(sudo 需密码无法自修)
+6. **软件栈确认**：torch 2.9.0+cu128 · TE 2.15.0 · CUDA 12.8(运行)/12.9(编译) · MCore 版本未知(不支持新 CUDA Graph)
+7. **候选总表**：15 项 · 21 官方来源
+8. **达标路径估算（更新）**：全叠加（NVLS+NCCL+BIAS+DPA+CE+ROPE+TE v2.16 Mixed FP8+MCore CUDA Graph+消除 harness 争抢）乐观 6.98s(601k) ✅ 勉强达标；缺任何一项差 0.2-0.5s
+9. **报告更新**：`report_pretrain_throughput_600k_zh.html` §14（新增 ~90 行 · 总 14 轮 · 15 候选 · 21 官方来源）
 
-**训练状态**：iter ~407000/700000 · step avg50=7.86s(533k) · loss~1.94 · 0NaN/0skip · NVLS(.29)=OK / NVLS(.12)=FAILED(FM dead 8 months) · loadavg=25.10 · ckpt iter_0406000 已落盘
+**训练状态**：iter 406950/700000 · step avg15=7.93s(529k) · loss~1.95 · 0NaN/0skip · NVLS(.29)=OK / NVLS(.12)=FAILED(FM dead 8 months, sudo 需密码) · loadavg=23.63(harness 争抢) · ckpt iter_0406000 已落盘
 
-**下轮计划**：① **请运维在 .12 执行 `sudo systemctl restart nvidia-fabricmanager`** → ② 停训→重启→验证 NVLS 错误消失→测 avg50 → ③ 叠加 NCCL env 调优 → ④ 叠加 BIAS_ACT+DPA → ⑤ 若仍 ≥7.0s 准备 CUDA Graph(Mamba) + Mixed FP8 → ⑥ 恢复 production 验收五件
+**下轮计划**：① **🔴 请运维在 .12 执行 `sudo systemctl restart nvidia-fabricmanager`**（最高优先 · 零代码 · 预期 −30~−150ms）→ ② 停训 → Arm-0 基线重测（无 harness 干扰）→ ③ Arm-1 NCCL 调优(BUFFSIZE+GDR+CHANNELS) → ④ Arm-2 BIAS_ACT+DPA → ⑤ TE v2.16 升级+Mixed FP8 → ⑥ MCore 升级+CUDA Graph(Mamba) → ⑦ 恢复 production 验收五件
 
-**报告**：`reports/report_pretrain_throughput_600k_zh.html`（~100KB · 13 轮 · 13 候选 · 19 官方来源）
+**报告**：`reports/report_pretrain_throughput_600k_zh.html`（~108KB · 14 轮 · 15 候选 · 21 官方来源）
 **备份**：`/nas_train/app.e0031982/perf_exp_backup_20261204_0001/`（上轮备份仍有效）
 
 ---
 
+> 📦 #4105（2026-12-04 05:25, 600k P6 第十三轮 · NVLS根因发现+TE CUDA Graph Mamba+精确实测 · 13候选19来源）→ daily-memories/2026-12-04.md
 > 📦 #4099（2026-12-04 04:40, 600k P4 TE CustomRecipe 发现 + train.sh 9 旋钮 + 报告第十轮）→ daily-memories/2026-12-04.md
 
 ### 🔴 600k 吞吐专项 P4：TE v2.16 官方核验 + NCCL 2.28 CE 零 SM 通信 + MCore 0.18 Mamba Graph
