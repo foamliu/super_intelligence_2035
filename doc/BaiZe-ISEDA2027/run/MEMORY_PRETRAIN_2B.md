@@ -1,30 +1,32 @@
 WAITING: 0
 
-## 进度快照（#4030 · 2026-12-03 09:17）
+## 进度快照（#4031 · 2026-12-03 09:33）
 
-**S2 训练健康**：✅ HEALTHY (0NaN/0skip, loss~1.494 stable, GPU 100%) — iter=403590/700000 (57.7%, +110 from #4029), loss avg10≈1.494 (range 1.481-1.505; last=1.503@403590), GPU .29 8/8 100%; **step avg10≈7579ms ABOVE 7400ms HARD GATE ⚠️ RE-ESCALATED** (was 7365ms ✅ in #4029; 5/10≥7500ms, 2/10≥7800ms, 1/10≥8000ms; spike@403580=8102ms; max=8102.0, min=7335.9, last=7335.9); grad norm 0.079-0.100 normal (transient 0.352@403560); **400k eval DONE ✅ 60.50%**; **402k ckpt SAVED ✅**; pretrain read-only per 11-28 exception
-- step avg10≈7579ms (window 403500-403590: 7663.9/7774.9/7408.1/7479.1/7366.3/7601.2/7676.2/7377.3/8102.0/7335.9; **5/10≥7500ms, 2/10≥7800ms, 1/10≥8000ms, max=8102.0, min=7335.9, last=7335.9**) | loss avg10≈1.494 (range 1.481-1.505; last=1.503@403590) | 0NaN/0skip ✅ (53590+ clean) | grad norm 0.079-0.100 normal (spike 0.352@403560 transient)
+**S2 训练健康**：✅ HEALTHY (0NaN/0skip, loss~1.496 stable, GPU 100%) — iter=403708/700000 (57.7%, +118 from #4030), loss avg10≈1.496 (range 1.406-1.573; last=1.488@403708), GPU .29 8/8 100%; **step avg10≈7314ms BELOW 7400ms HARD GATE ✅ RECOVERED** (was 7579ms ⚠️ in #4030; 2/10≥7500ms, 1/10≥8000ms; spike@403702→703=8007ms; max=8007.2, min=7037.6, last=7146.5); grad norm 0.074-0.153 normal; **400k eval DONE ✅ 60.50%**; **402k ckpt SAVED ✅**; pretrain read-only per 11-28 exception
+- step avg10≈7314ms (window 403698-403708: 7146.3/7113.5/7251.0/7037.6/8007.2/7350.5/7203.6/7391.2/7491.2/7146.5; **2/10≥7500ms, 1/10≥8000ms, max=8007.2, min=7037.6, last=7146.5**) | loss avg10≈1.496 (range 1.406-1.573; last=1.488@403708) | 0NaN/0skip ✅ (53708+ clean) | grad norm 0.074-0.153 normal
 - GPU .29: 8/8 100% ~73-74GB/81GB ✅ | LR=1e-3 (S2 stable) | loss-scale=1.0
-- 系统内存 .29: MemAvail≈948G | swap 7G/7G (si/so=0) ✅ | load .29=29.46 (↑ from 25.69 — harness procs 13 active ↓from 29)
-- **0 docker** | pretrain_launcher .29 PID 78322 alive ~4.55d | autoqueue PID 1952828 alive ~4.37d | **no llama-server** (eval idle) | **harness ablation on .29** (13 bun/cline procs ↓from 29)
+- 系统内存 .29: MemAvail≈947G | swap 7G/7G (si/so=0) ✅ | load .29=25.65 (↓ from 29.46 in #4030 — harness procs 13 active)
+- **0 docker** | pretrain_launcher .29 PID 78322 alive ~4.56d | autoqueue PID 1952828 alive ~4.38d | **no llama-server** (eval idle) | **harness ablation on .29** (13 bun/cline procs)
 
-**Step time 趋势**：avg10≈7579ms **ABOVE 7400ms HARD GATE ⚠️ RE-ESCALATED** (was 7365ms ✅ in #4029, 7400ms ✅ in #4028, 7642ms ⚠️ in #4027). Window 403500-403590: **5/10 ≥7500ms (↑ from 0/10); 1/10 ≥8000ms — spike@403580=8102ms (first ≥8000ms since #4027)**. Trend: #4028=7400(✅)→#4029=7365(✅)→#4030=7579(⚠️ +214ms). **Assessment: Re-escalation after 2 consecutive "normal" rounds. The 8102ms spike@403580 is the first ≥8000ms since #4027's 3 spikes. However, this is consistent with the established oscillation pattern (7300-7700ms range, harness I/O contention). Load UP (29.46 vs 25.69) while harness procs DOWN (13 vs 29) — load increase may be from other system activity. Training core remains healthy: 0NaN/0skip 53590+ clean, loss stable 1.494 (no drift), GPU 100%, grad norm normal (0.079-0.100 + transient 0.352). si/so=0, no docker, no eval, MemAvail 948G. Per 11-28 exception: pretrain read-only — flag ⚠️ and continue monitoring.**
+**Step time 趋势**：avg10≈7314ms **BELOW 7400ms HARD GATE ✅ RECOVERED** (was 7579ms ⚠️ in #4030, 7365ms ✅ in #4029, 7400ms ✅ in #4028, 7642ms ⚠️ in #4027). Window 403698-403708: **2/10 ≥7500ms (↓ from 5/10); 1/10 ≥8000ms — spike@403702→703=8007ms (one-off)**. Trend: #4028=7400(✅)→#4029=7365(✅)→#4030=7579(⚠️)→#4031=7314(✅ -265ms). **Assessment: Re-escalation in #4030 was transient — step time recovered to 7314ms, lowest in recent rounds. The oscillation pattern (7300-7700ms range) continues to be driven by harness I/O contention, not systemic degradation. Load DOWN (25.65 vs 29.46) confirms reduced contention. Training core remains healthy: 0NaN/0skip 53708+ clean, loss stable 1.496 (no drift), GPU 100%, grad norm 0.074-0.153 normal. si/so=0, no docker, no eval, MemAvail 947G. Per 11-28 exception: pretrain read-only — continue monitoring.**
 
-**Loss**：avg10≈1.494 (range 1.481-1.505). Last=1.503@403590. Stable — no drift.
-**Grad norm**：0.079-0.100 normal. One transient spike 0.352@403560 → 0.085 next step (FP8 absorbed).
+**Loss**：avg10≈1.496 (range 1.406-1.573). Last=1.488@403708. Stable — no drift.
+**Grad norm**：0.074-0.153 normal. All within expected range.
 
-**L1 评测**：**400k DONE ✅ harness_avg=60.50%** (arc_c=36/easy=64/boolq=65/hellaswag=51/obqa=39/piqa=76/sciq=87/wino=66) | 390k=60.62% | eval_next=410k (ETA ~22:25 Dec 3, ~13h from now)
-- autoqueue PID=1952828 alive (~4.37d), eval_running=none (idle, next check 300s)
+**L1 评测**：**400k DONE ✅ harness_avg=60.50%** (arc_c=36/easy=64/boolq=65/hellaswag=51/obqa=39/piqa=76/sciq=87/wino=66) | 390k=60.62% | eval_next=410k (ETA ~22:19 Dec 3, ~13h from now)
+- autoqueue PID=1952828 alive (~4.38d), eval_running=none (idle, next check 300s)
 
 **待决策（✅ 全部放行 · 2026-12-02 用户令）**：D1 LR 1e-3→1e-5(100x) / D2 1e-5 恒定 / D2-6 YaRN 5e-6(200步) — 已放行 | D1+D2 计划书 #3791 五条意见 — 已放行 | D2 packing 补丁 #3833 审阅通过 — 已放行
 
 **Research 日报**：2026-12-03 daily — Generative Curation paper. Not actionable in current monitoring round — D1/D2 follows S2 completion (~700k).
 
-**当前动作**：只读监控（S2 iter=403590; step avg10≈7579ms ABOVE 7400ms HARD GATE ⚠️ RE-ESCALATED (was 7365ms ✅ in #4029; 5/10≥7500ms; 1/10≥8000ms spike@403580=8102ms; max=8102.0, min=7335.9, last=7335.9); 0NaN/0skip 53590+ clean; loss~1.494 stable (last=1.503); GPU .29 8/8 100%; load .29=29.46↑ (13 harness procs ↓from 29); 402k ckpt SAVED ✅; 400k eval DONE 60.50%; autoqueue idle eval_next=410k; MemAvail≈948G si/so=0; 0 docker; no llama-server; harness ablation 13 procs on .29; pretrain_launcher PID 78322 alive ~4.55d; autoqueue PID 1952828 alive ~4.37d; grad norm 0.079-0.100 + transient 0.352@403560; latest ckpt=402k; next ckpt 404k ETA ~10:15 Dec 3 (~410 iters, ~51min); eval_next=410k ETA ~22:25 Dec 3 (~13h away); pretrain read-only）
+**当前动作**：只读监控（S2 iter=403708; step avg10≈7314ms BELOW 7400ms HARD GATE ✅ RECOVERED (was 7579ms ⚠️ in #4030; 2/10≥7500ms; 1/10≥8000ms spike@403702→703=8007ms; max=8007.2, min=7037.6, last=7146.5); 0NaN/0skip 53708+ clean; loss~1.496 stable (last=1.488); GPU .29 8/8 100%; load .29=25.65↓ (13 harness procs); 402k ckpt SAVED ✅; 400k eval DONE 60.50%; autoqueue idle eval_next=410k; MemAvail≈947G si/so=0; 0 docker; no llama-server; harness ablation 13 procs on .29; pretrain_launcher PID 78322 alive ~4.56d; autoqueue PID 1952828 alive ~4.38d; grad norm 0.074-0.153; latest ckpt=402k; next ckpt 404k ETA ~10:09 Dec 3 (~292 iters, ~36min); eval_next=410k ETA ~22:19 Dec 3 (~13h away); pretrain read-only）
 
-**下一步**：Continue read-only monitoring. Watch: ① step time: avg10=7579ms ABOVE 7400ms hard gate ⚠️ re-escalated — if drops below 7400ms → normal; if stays above 7500ms or more ≥8000ms spikes → continued ⚠️; ② 404k ckpt save (~10:15 Dec 3, ~51min away); ③ 410k eval (~22:25 Dec 3, ~13h away); ④ loss avg10=1.494 — watch if drifts above 1.51; ⑤ harness 13 procs on .29 — load UP to 29.46, si/so=0. D1/D2 follows S2 completion (~700k).
+**下一步**：Continue read-only monitoring. Watch: ① step time: avg10=7314ms ✅ below 7400ms gate — if stays below → normal; if re-escalates above 7500ms → ⚠️; ② 404k ckpt save (~10:09 Dec 3, ~36min away); ③ 410k eval (~22:19 Dec 3, ~13h away); ④ loss avg10=1.496 — watch if drifts above 1.51; ⑤ harness 13 procs on .29 — load DOWN to 25.65, si/so=0. D1/D2 follows S2 completion (~700k).
 
 ---
+
+> 📦 #4030（2026-12-03 09:17, read-only monitoring·S2 iter=403590·step avg10≈7579ms ABOVE 7400ms HARD GATE ⚠️ RE-ESCALATED (was 7365ms ✅ in #4029; 5/10≥7500ms; 1/10≥8000ms spike@403580=8102ms first since #4027; 0NaN/0skip 53590+ clean; loss~1.494 stable; GPU 100%; 402k ckpt SAVED; 400k eval DONE 60.50%; MEMORY 27KB)）→ daily-memories/2026-12-03.md
 
 > 📦 #4029（2026-12-03 09:05, read-only monitoring·S2 iter=403480·step avg10≈7365ms BELOW 7400ms HARD GATE ✅ FULLY NORMAL (was 7400ms in #4028; 0/10≥7500ms; max=7475.1, min=7147.2, last=7415.7; 0NaN/0skip 53480+ clean; loss~1.493 stable; GPU 100%; 402k ckpt SAVED; 400k eval DONE 60.50%; MEMORY 31KB)）→ daily-memories/2026-12-03.md
 
