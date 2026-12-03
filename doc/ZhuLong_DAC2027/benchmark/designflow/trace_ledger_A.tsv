@@ -1084,3 +1084,4 @@ gfd5i	max7c	hfeg0pkn004	10	verification	case	SimReportDiff-001	2026-12-01 16:59
 1796193584656_et439.messages.json	e0039102	hfeg0pkn001	19	verification	case	EDA-Eval-DesignFlow-VpsCaselistConvertProduce-001	2026-12-03 08:15	
 1796199169261_c8n67					case	EDA-Eval-DesignFlow-VeriMpcTmloadAuditProduce-001	2026-12-03 09:08	r1907: verification DDR5 DRPA MPC load cm audit, 15 assertions, direct-line B discriminator
 1796259179717_laorw.messages.json	alieenwu	hfeg0pkn004	12	verification	case	EDA-Eval-DesignFlow-PvtCornerMt0AggregateProduce-001	2026-12-03 09:35	
+1796194043510_tzqem	e0039102	hfeg0pkn001	12	verification	parked		2026-12-03 09:49	cross-trace dup of existing VpsCaselistConvertProduce-001 (same e0039102@pkn001 ddgoa/alanji project, caselist-convert task); 6 fresh pkn001 sessions all vps-setup-agent repetition
