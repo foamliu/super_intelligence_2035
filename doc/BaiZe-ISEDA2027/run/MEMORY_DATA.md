@@ -9,29 +9,29 @@ WAITING: 1
 > 2. ✅ **D1+D2 计划书审阅放行** — pretrain #3791 五条意见（数据过渡 2 步阶梯 / CP=2 smoke test / SFT:PT=70:30 / D2-6 方案 B fallback / 每级 100 步 warmup）均生效，按此执行。
 > 3. ✅ **D2 packing 补丁放行** — pretrain #3833 审阅通过，D2 启动前应用 `run/data/d2_packing.patch`（3 CLI flag，默认 False=向后兼容）。
 
-> 🔧 **心跳 · 2026-12-03 (R1504) — iter≈403,708/700k(57.7%) · GPU 8/8 ✅ · **✅ 400k eval DONE 60.50%** · **▶️ AgentTrove RUNNING (avg10=7314ms<7400ms; .bin=45.5G growing; no .idx yet; elapsed 15.4h)** · **🟢 si/so=0** ✅ · D1 分词 **6/8 done + AT running + OCR pending** · **✅ step avg10≈7314ms BELOW 7400ms gate STABLE** · **🟢 S2 方案E ~53,708+步0 OOM** · **🟢 .12 MemAvail=953G** · **eval_next=410k** · /nas_train 88% / /nas_user 67%
+> 🔧 **心跳 · 2026-12-03 (R1505) — iter≈403,910/700k(57.7%) · GPU 8/8 ✅ · **✅ 400k eval DONE 60.50%** · **⏸️ AgentTrove SIGSTOP'd (v4 watcher paused at 10:07 when avg10=7625ms>7500ms; .bin=45.7G; no .idx yet; elapsed 15.5h)** · **🟢 si/so=0** ✅ · D1 分词 **6/8 done + AT paused + OCR pending** · **⚠️ step avg10≈7625ms ABOVE 7400ms gate (harness I/O contention on .29; 29 procs ↑from 13)** · **🟢 S2 方案E ~53,910+步0 OOM** · **🟢 .12 MemAvail=951G** · **eval_next=410k** · /nas_train 88% / /nas_user 67%
 >
-> **本轮巡检结果（local .12 + pretrain MEMORY #4031 + live probes ~10:06 CST）**：
-> 1. **S2 训练**：iter=**403,708**/700k(57.7%, pretrain #4031 confirmed) · loss avg10≈1.496 (last=1.488) · 0 OOM/0 NaN/0 skip · ~53,708+ steps since 350k restart · GPU 8/8 ✅ (100%) · **ckpt iter_0402000 saved** ✅. Next ckpt=iter_0404000 (ETA ~10:09 Dec 3).
->    - **S2 OOM 方案E完全验证**：~53,708+ 步 0 OOM ✅ (S2_OOM_MEMORY_PLAN.md v8)
->    - **400k eval DONE ✅** harness_avg=**60.50%**. **eval_next=410k** (ETA ~22:19 Dec 3).
->    - **step time avg10≈7314ms BELOW 7400ms gate ✅ STABLE** (pretrain #4031 confirmed). vmstat: si=0/so=0, CPU 82-93% idle, load ~25 (.29 harness contention). Training core healthy.
-> 2. **内存**：.12 AnonPages=**879G** MemAvail=**953G** SwapFree=7.1G Cached=724G si/so=0 ✅ (vmstat confirms si=0/so=0). s2_mem_monitor CSV (76,159 lines, ~4.6d) shows stable memory, no upward trend.
-> 3. **D1 分词**：✅ **6/8 done** + AgentTrove **▶️ RUNNING** + OpenCodeReasoning **pending re-tokenization**
->    - **D1 source status**: AgentInstruct ✅ / CodeContests ✅ / Magicoder ✅ / MetaMathQA ✅ / NuminaMath-CoT ✅ / OpenMathInstruct-2 ✅(31G) / **AgentTrove ▶️ RUNNING**(.bin=45.5G growing, modified 10:05) / **OpenCodeReasoning PENDING**(first run .bin corrupted 255MB→removed; watcher waiting for AT.done to re-tok)
->    - **AgentTrove detail**: PID 3666179, state=R (running). .bin=45.5G (45534988980 bytes, modified 10:05, growing +0.9G since 09:57). Elapsed ~15.4h (etimes=55516s, includes SIGSTOP periods). RSS=2.0GB. 74 parquet input files (17GB total). No .idx yet (generated at end). 32 torch compile workers active. v4 watcher: avg10=7314ms <7400ms → AT stays running (latest 10:05:19 no change). Non-blocking for D1 timeline (D1 starts ~Dec 25).
->    - **OpenCodeReasoning**: First tokenization completed (731K docs / 6.13B tokens / 13362s) but .bin was corrupted (255MB vs expected 24.5GB). Corrupted files removed. Watcher `/tmp/ocr_retok_after_at.sh` (PID 2937703, ~3.8h/13514s) waits for AT.done → re-tok with `nice -n 19`.
->    - **D1 pre-blend**: 8 new sources single-shard (no pre-blend). 2 UltraData SFT sources need pre-blend: sft_2605(94→16) + sft_agent_2609(13→16). Staging script PID 323226 (~5.3h/19275s) waits for AT.done + step<7400ms x2.
-> 4. **Watchers** ✅ 5 active: s2_mem_monitor(.12, PID 2529386, ~4.6d/395483s) / d1_preblend_staging(.12, PID 323226, ~5.3h/19275s) / ocr_retok_after_at(.12, PID 2937703, ~3.8h/13514s) / at_done_marker(.12, PID 3128493, ~30.3h/109387s) / **at_throttle_watcher_v4(.12, PID 951565, ~3.2h/11641s)**.
->    - **v4 watcher latest**: avg10=7314ms at 10:05:19 → AT running (no change). 3 SIGCONT + 2 SIGSTOP total since watcher start (last SIGSTOP 09:29 at 7579ms, last SIGCONT 09:37 at 7314ms). AT currently running.
+> **本轮巡检结果（local .12 + pretrain MEMORY #4032 + live probes ~10:12 CST）**：
+> 1. **S2 训练**：iter=**403,910**/700k(57.7%, pretrain #4032 confirmed) · loss avg10≈1.486 (last=1.485) · 0 OOM/0 NaN/0 skip · ~53,910+ steps since 350k restart · GPU 8/8 ✅ (100%) · **ckpt iter_0402000 saved** ✅. Next ckpt=iter_0404000 (ETA ~10:12 Dec 3).
+>    - **S2 OOM 方案E完全验证**：~53,910+ 步 0 OOM ✅ (S2_OOM_MEMORY_PLAN.md v8)
+>    - **400k eval DONE ✅** harness_avg=**60.50%**. **eval_next=410k** (ETA ~22:50 Dec 3).
+>    - **step time avg10≈7625ms ABOVE 7400ms gate ⚠️ RE-ESCALATED** (pretrain #4032). Was 7314ms ✅ in #4031. 4/10≥7500ms, 2/10≥8000ms (spikes@403870=8201ms + 403900=8143ms). Driven by harness I/O contention on .29 (29 harness procs ↑ from 13). Per 11-26 user令: step >7.4s → record ⚠️, do not hard-push. Training core healthy: 0NaN/0skip, loss stable, GPU 100%, si/so=0.
+> 2. **内存**：.12 AnonPages=**880G** MemAvail=**951G** SwapFree=7.1G Cached=727G si/so=0 ✅ (vmstat confirms si=0/so=0, CPU 90-93% idle, load ~24). s2_mem_monitor CSV (76,200+ lines, ~4.6d) shows stable memory, no upward trend.
+> 3. **D1 分词**：✅ **6/8 done** + AgentTrove **⏸️ SIGSTOP'd** + OpenCodeReasoning **pending re-tokenization**
+>    - **D1 source status**: AgentInstruct ✅ / CodeContests ✅ / Magicoder ✅ / MetaMathQA ✅ / NuminaMath-CoT ✅ / OpenMathInstruct-2 ✅(31G) / **AgentTrove ⏸️ SIGSTOP'd**(.bin=45.7G=45665242700 bytes, modified 10:07, paused since 10:07) / **OpenCodeReasoning PENDING**(first run .bin corrupted 255MB→removed; watcher waiting for AT.done to re-tok)
+>    - **AgentTrove detail**: PID 3666179, state=T (SIGSTOP'd). .bin=45.7G (45665242700 bytes, last modified 10:07 Dec 3). Elapsed ~15.5h (etimes=55927s, includes SIGSTOP periods). RSS=2.0GB. 74 parquet input files (17GB total). No .idx yet (generated at end). 32 torch compile workers sleeping. v4 watcher: avg10=7625ms >7500ms → SIGSTOP at 10:07 (correct behavior). Non-blocking for D1 timeline (D1 starts ~Dec 25).
+>    - **OpenCodeReasoning**: First tokenization completed (731K docs / 6.13B tokens / 13362s) but .bin was corrupted (255MB vs expected 24.5GB). Corrupted files removed. Watcher `/tmp/ocr_retok_after_at.sh` (PID 2937703, ~3.9h/13903s) waits for AT.done → re-tok with `nice -n 19`.
+>    - **D1 pre-blend**: 8 new sources single-shard (no pre-blend). 2 UltraData SFT sources need pre-blend: sft_2605(94→16) + sft_agent_2609(13→16). Staging script PID 323226 (~5.5h/19664s) waits for AT.done + step<7400ms x2.
+> 4. **Watchers** ✅ 5 active: s2_mem_monitor(.12, PID 2529386, ~4.6d/395872s) / d1_preblend_staging(.12, PID 323226, ~5.5h/19664s) / ocr_retok_after_at(.12, PID 2937703, ~3.9h/13903s) / at_done_marker(.12, PID 3128493, ~30.5h/109776s) / **at_throttle_watcher_v4(.12, PID 951565, ~3.3h/12030s)**.
+>    - **v4 watcher latest**: avg10=7625ms at 10:07:19 → SIGSTOP AT (3 SIGCONT + 3 SIGSTOP total since watcher start). AT currently paused; will resume when avg10 drops below 7400ms for 2 consecutive checks.
 > 5. **D1 contamination check** ✅ 已完成：13-gram blacklist + scan script. 268K docs scanned, 0 hits. 8/8 D1 sources ✅.
 > 6. **D2**：✅ longdoc 10 repo ~268GB · ✅ synth retrieval script · ✅ packing patch 放行 · ✅ 三项放行令生效
 > 7. **磁盘**：/nas_train 88% (26TB free) / /nas_user 67% (38TB free) ✅
 > 8. ⚠️ **.29 SSH password expires in ~3 days (~Dec 6)** — non-blocking; v4 watcher reads NFS not SSH.
 >
-> **本轮动作**：① git pull ✅ (already up to date) ② 巡检 S2/pretrain MEMORY #4031 → iter=403,708, step avg10=7314ms ✅ STABLE ③ 确认 AT RUNNING (PID 3666179 state=R, .bin=45.5G growing +0.9G since R1503, elapsed 15.4h) ④ 确认 5 watchers 全部存活 (PID/etimes verified) ⑤ 确认 .12 内存 AnonPages=879G MemAvail=953G si/so=0 稳定 ⑥ 确认 vmstat si=0 CPU 82-93% idle ⑦ 确认 v4 watcher avg10=7314ms <7400ms → AT running ⑧ 确认 AT .bin 持续增长 (45.5G, 74 parquet/17G input, 32 torch workers active) ⑨ 确认磁盘 /nas_train 88% / /nas_user 67% ✅
+> **本轮动作**：① git pull ✅ ② 巡检 pretrain MEMORY #4032 → iter=403,910, step avg10=7625ms ⚠️ ABOVE 7400ms gate (re-escalated, harness I/O contention 29 procs) ③ 确认 AT SIGSTOP'd (PID 3666179 state=T, .bin=45.7G, paused at 10:07 by v4 watcher — correct behavior) ④ 确认 5 watchers 全部存活 (PID/etimes verified) ⑤ 确认 .12 内存 AnonPages=880G MemAvail=951G si/so=0 稳定 ⑥ 确认 vmstat si=0 CPU 90-93% idle load~24 ⑦ 确认 v4 watcher 正确 SIGSTOP AT at 10:07 when avg10=7625ms>7500ms ⑧ 确认磁盘 /nas_train 88% / /nas_user 67% ✅ ⑨ 无需操作 — step time 超标为 harness I/O 外部竞争, 训练核心健康
 >
-> **下一步**：① **v4 watcher 每 120s 自动监控** — avg10<7400ms → keep AT running；>7500ms → SIGSTOP AT（当前 RUNNING） ② **AT 分词完成** → .idx + .done → at_done_marker 触发 → OCR 自动 re-tok → pre-blend staging 启动 ③ next ckpt=404k (ETA ~10:09 Dec 3) ④ next eval=410k (ETA ~22:19 Dec 3) ⑤ D2 packing 补丁已放行, D2 启动前应用 ⑥ 继续监控 S2 step time 是否维持 <7400ms
+> **下一步**：① **v4 watcher 每 120s 自动监控** — avg10<7400ms → SIGCONT AT；>7500ms → keep SIGSTOP（当前 PAUSED） ② **AT 分词完成** → .idx + .done → at_done_marker 触发 → OCR 自动 re-tok → pre-blend staging 启动 ③ next ckpt=404k (ETA ~10:12 Dec 3, imminent) ④ next eval=410k (ETA ~22:50 Dec 3) ⑤ D2 packing 补丁已放行, D2 启动前应用 ⑥ 继续监控 S2 step time — harness I/O 竞争为外部因素, 训练核心健康
 
 > 📋 **2026-11-30 用户令 · data 负责 Decay D1+D2 计划书后续维护与实施**
 >
@@ -236,12 +236,13 @@ WAITING: 1
 ```
 PHASE:        D1+D2 数据准备实施
 已完成:       S2 blend切换✅ / S2 OOM方案E✅(53,708+步0 OOM, v8最终验证) / 计划书自审✅ / 黑名单基础+扩展重建✅ / D1源下载8/8✅ / 通用转换器✅ / 8源转换✅ / D1污染检查8/8✅ / D1 token估算✅ / SFT分词脚本定位✅ / DECAY_D1D2_PLAN.md更新✅ / D1分词脚本✅ / D2长文档源下载10/10(268GB)✅ / D2合成检索脚本✅ / D2长文档格式调研✅ / D2长文档转换器✅ / D2 packing补丁就绪✅ / D2全5源转换器就绪✅ / D1全8源parquet验证✅ / pretrain D1+D2 review回复✅ / D2合成检索数据生成✅ / D2长文档转换ALL 5源DONE✅ / D1 blend TSV模板创建✅ / LR schedule修正已采纳✅ / D2全5源manifests验证✅ / D2 multihop+nolima生成器实现+数据生成✅ / 三项放行令生效✅(LR/D1D2计划/D2 packing) / D1分词6/8 DONE✅(AgentInstruct/CodeContests/Magicoder/MetaMathQA/NuminaMath-CoT/OpenMathInstruct-2) / 400k eval DONE✅(harness_avg=60.50%)
-当前动作:     S2 iter≈403,708/700k(57.7%) · ckpt iter_0402000 saved✅ · **400k eval DONE✅ harness_avg=60.50%** · step avg10≈7314ms ✅ BELOW 7400ms gate STABLE · ▶️AgentTrove RUNNING (PID 3666179 state=R, .bin=41G growing, elapsed 15h08m) · ✅5 watchers alive · .12 AnonPages=878G MemAvail=953G si/so=0 ✅ · ~53,708 steps 0 OOM · eval_next=410k
-下一步:       ①v4 watcher每120s检查avg10(<7400→keep AT running; >7500→SIGSTOP; current=RUNNING) ②AT continue→.idx→.done→OCR retok→D1全8/8 ③D1全done→pre-blend(8 new+2 UltraData SFT)→blend TSV→gen_blend --verify ④next ckpt=404k(ETA~10:09) ⑤next eval=410k(ETA~22:19) ⑥D2 packing补丁已放行,D2启动前应用 ⑦监控step time是否维持<7400ms
-阻塞:         无（S2训练0OOM/0NaN/GPU8/8/si/so=0稳定; 内存充足>953G; AT RUNNING+throttle watcher自动管理; AT完成后非阻塞,D1 starts ~Dec 25）
+当前动作:     S2 iter≈403,910/700k(57.7%) · ckpt iter_0402000 saved✅ · **400k eval DONE✅ harness_avg=60.50%** · ⚠️step avg10≈7625ms ABOVE 7400ms gate (harness I/O contention .29 29procs) · ⏸️AgentTrove SIGSTOP'd (PID 3666179 state=T, .bin=45.7G, paused 10:07 by v4 watcher) · ✅5 watchers alive · .12 AnonPages=880G MemAvail=951G si/so=0 ✅ · ~53,910 steps 0 OOM · eval_next=410k
+下一步:       ①v4 watcher每120s检查avg10(<7400→SIGCONT AT; >7500→keep SIGSTOP; current=PAUSED) ②AT resume→.idx→.done→OCR retok→D1全8/8 ③D1全done→pre-blend(8 new+2 UltraData SFT)→blend TSV→gen_blend --verify ④next ckpt=404k(imminent) ⑤next eval=410k(ETA~22:50) ⑥D2 packing补丁已放行,D2启动前应用 ⑦监控step time—harness I/O竞争为外部因素,训练核心健康
+阻塞:         无（S2训练0OOM/0NaN/GPU8/8/si/so=0稳定; 内存充足>951G; AT SIGSTOP'd+throttle watcher自动管理; step time超标为harness外部I/O竞争,非训练问题; AT完成后非阻塞,D1 starts ~Dec 25）
 ERROR_COUNT:  0
 ```
 
+> 📦 R1504 心跳已归档 → `daily-memories-data/2026-12-03.md`
 > 📦 R1501 心跳已归档 → `daily-memories-data/2026-12-03.md`
 > 📦 R1495 心跳已归档 → `daily-memories-data/2026-12-03.md`
 > 📦 R1409~R1411 心跳已归档 → `daily-memories-data/2026-12-02.md`
