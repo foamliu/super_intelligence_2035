@@ -2006,3 +2006,6 @@ rsipm	yansonw	hfeg0plg54	162	spice_sim	parked		2026-12-02 21:47	r1696: MQAP2 MCP
 1796006719938_q4w1s.messages.archive.json	e0029308	hfeg0pkn001	0	spice_sim	parked		2026-12-03 11:22	r1741: e0029308 non-portable GUI family (same as e9m7f r1398 parked, Auto_Check.py tkinter), .messages.archive.json huge sessions hspice~14000, no headless spice artifact
 1795480783937_t1ehm	shanliny	hfeg0pkn002	247	spice_sim	case	EDA-Eval-DesignFlow-MosComparaLogFormatProduce-001	2026-12-03 12:15	
 1794818688008_a36vu	kaixuanx	hfeg0pkn003	38	spice_sim	claimed		2026-12-03 12:39	
+a36vu					parked		2026-12-03 13:05	r1745: a36vu real session (39msgs) = Aether voltage-domain vssz Q&A (schematic如何map电压域vssz/这个没法编辑电压域 + grep_refs.sh against Aether docs), NOT stdcell FO3/hspice/PVT as prior round summary claimed (that was hallucinated/misread). Non-portable tool-Q&A, no spice artifact. Parked.
+1796004636747_eweop	elpsinl	hfeg0pkn003	57	spice_sim	claimed		2026-12-03 13:05	r1745: elpsinl MTBF metastability field-compat produce (calc_mtbf.py delta_v/T0s_ns + mtbf_seconds underflow guard)
+eweop					case	EDA-Eval-DesignFlow-MtbfFieldCompatProduce-001	2026-12-03 13:05	
