@@ -9,33 +9,34 @@ WAITING: 0
 > 2. ✅ **D1+D2 计划书审阅放行** — pretrain #3791 五条意见（数据过渡 2 步阶梯 / CP=2 smoke test / SFT:PT=70:30 / D2-6 方案 B fallback / 每级 100 步 warmup）均生效，按此执行。
 > 3. ✅ **D2 packing 补丁放行** — pretrain #3833 审阅通过，D2 启动前应用 `run/data/d2_packing.patch`（3 CLI flag，默认 False=向后兼容）。
 
-> 🔧 **心跳 · 2026-12-03 (R1586) — 🟢 S2 RUNNING (iter~405k, step~7.0s, AnonPages=767GB headroom~1.1TB) · ✅ D1 过渡 TSV gen_blend --verify PASS (212 shards, weight_sum=1.000000) · 🔄 D2 长文档分词: longalign DONE(154M tok) + nextlong RUNNING(924MB .bin) + mixcontext STARTED · ✅ D2 合成检索 53/53 .done · WAITING:0**
+> 🔧 **心跳 · 2026-12-03 (R1592) — 🟢 S2 RUNNING (iter~405k, step~7.77s FP8 warmup, AnonPages=770GB headroom~1.1TB) · ✅ D1 ALL COMPLETE · 🔄 D2 长文档分词: longalign DONE(154M tok) + nextlong RUNNING(1.53GB .bin, ETA~4h) + mixcontext RUNNING(587MB .bin, ETA~7h) · ✅ D2 合成检索 53/53 .done · WAITING:0**
 >
-> **🟢 S2 TRAINING RUNNING** — pretrain 监控中，iter~405k/700k (57.8%)，step~7.0s，0 NaN/0 skip。AnonPages=767GB, MemAvailable=1.1TB, headroom 充裕。S2 ETA ≈ 2026-12-25 → D1 启动。
+> **🟢 S2 TRAINING RUNNING** — pretrain 监控中，iter~405k/700k (57.9%)，step~7.73-7.87s (FP8 warmup 阶段，LR→1e-3@406k；非 I/O 竞争所致，tokenization 启动前后 step time 无显著变化)，0 NaN/0 skip。AnonPages=770GB, MemAvailable=1.1TB, si/so=0, headroom 充裕。S2 ETA ≈ 2026-12-25 → D1 启动。
 >
 > **✅ D1 数据准备 — ALL COMPLETE**：
 > - ✅ 8/8 新源分词 + 污染检查 + blend_d1_template.tsv verified (22 sources, 212 shards, SFT:PT=70:30)
 > - ✅ Pre-blend ALL DONE: sft2605 (16 shard/70GB) + agent2609 (8 shard/22GB) + sftagent2609 (12 shard/22GB)
-> - ✅ **D1 过渡 blend TSV gen_blend --verify PASS** — `blend_d1_transition_50_50.tsv`: 212 shards, weight_sum=1.000000, all .bin/.idx complete ✅ (本轮验证)
+> - ✅ **D1 过渡 blend TSV gen_blend --verify PASS** — `blend_d1_transition_50_50.tsv`: 212 shards, weight_sum=1.000000, all .bin/.idx complete ✅
 >
 > **🔄 D2 准备进展**：
 > - ✅ D2 packing 补丁就绪 (pretrain #3833 审阅通过)
 > - ✅ D2 合成检索数据: 53/53 parquet .done (5 长度×5 任务=9000 样本, ~1.1B tok)
-> - 🔄 **D2 长文档分词进行中**：
->   | 源 | 输入大小 | 状态 | .bin 大小 | ~Tokens |
->   |:--|--:|:--|--:|--:|
->   | longalign | 316MB/1 file | ✅ DONE | 615MB | 154M |
->   | nextlong | 11GB/410 files | 🔄 RUNNING (PID 3721348, ~675s) | 924MB+ | ~230M+ |
->   | mixcontext | 20GB/454 files | 🔄 STARTED (PID 352743) | — | — |
->   | wholebooks | 43GB/88 files | ❌ 待启动 | — | — |
->   | prolong | 68GB/1 file | ❌ 待启动 (单文件巨大) | — | — |
->   - 分词脚本: `d2_longdoc_tokenize_launch.sh` (nice -n 19 ionice -c 3, S2 I/O 安全)
+> - 🔄 **D2 长文档分词进行中** (nice -n 19 ionice -c 3, S2 I/O 安全)：
+>   | 源 | 输入大小 | 状态 | .bin 大小 | ~Tokens | 增速 | ETA |
+>   |:--|--:|:--|--:|--:|--:|--:|
+>   | longalign | 316MB/1 file | ✅ DONE | 615MB | 154M | — | — |
+>   | nextlong | 11GB/410 files | 🔄 RUNNING (PID 3721348, ~17min) | 1.53GB | ~383M | 1.36 MB/s | ~4h |
+>   | mixcontext | 20GB/454 files | 🔄 RUNNING (PID 352743, ~5.5min) | 587MB | ~147M | 1.46 MB/s | ~7h |
+>   | wholebooks | 43GB/88 files | ❌ 待启动 (nextlong 完成后) | — | — | — | — |
+>   | prolong | 64GB/1 file | ❌ 待启动 (单文件 64GB/58K docs) | — | — | — | — |
+>   - 分词脚本: `d2_longdoc_tokenize_launch.sh` (nice -n 19 ionice -c 3)
+>   - S2 step time 无 I/O 退化: tokenization 启动前 7.73s → 启动后 7.77s (Δ<0.04s, 噪声级)
 >
-> **其他巡检**：磁盘 /nas_train 88% /nas_user 67% /nas_env 84% ✅ · No new ops orders · S2 memory healthy
+> **其他巡检**：磁盘 /nas_train 88% /nas_user 67% /nas_env 84% ✅ · No new ops orders · S2 memory healthy (si/so=0, Committed_AS=1.38TB<2TB)
 >
-> **本轮动作**: ① D1 过渡 TSV gen_blend --verify → PASS (212 shards, weight_sum=1.000000) ✅ ② D2 长文档分词: longalign 完成(154M tok) ✅, nextlong 运行中(924MB .bin), mixcontext 启动 ③ 确认 D2 合成检索 53/53 .done ✅ ④ S2 内存/磁盘巡检 ✅
+> **本轮动作**: ① S2 健康巡检 (AnonPages=770GB, step~7.77s FP8 warmup, 0 NaN) ✅ ② D2 nextlong/mixcontext 分词运行确认 (增速 ~1.4 MB/s, ETA ~4h/~7h) ✅ ③ D2 合成检索 53/53 .done 确认 ✅ ④ D1 ALL COMPLETE 确认 ✅ ⑤ 磁盘巡检 ✅
 >
-> **下一步**: ① nextlong/mixcontext 分词完成检查 ② wholebooks 分词启动 ③ prolong 分词策略 (68GB 单文件可能需 split) ④ D2 合成检索数据分词入 blend ⑤ D2 blend TSV 生成+验证 ⑥ 监控 S2 至 700k ⑦ D1/D2 启动前最终 checklist
+> **下一步**: ① nextlong 完成后启动 wholebooks 分词 ② prolong 64GB 单文件分词策略 (parquet row-group 流式读取或 split) ③ D2 合成检索数据分词入 blend ④ D2 blend TSV 生成+验证 ⑤ 监控 S2 至 700k ⑥ D1/D2 启动前最终 checklist
 
 > 📋 **2026-11-30 用户令 · data 负责 Decay D1+D2 计划书后续维护与实施**
 >
