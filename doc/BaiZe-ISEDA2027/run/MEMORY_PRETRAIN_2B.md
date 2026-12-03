@@ -1,4 +1,4 @@
-WAITING: 1
+WAITING: 0
 
 > 📋 **2026-12-03 用户令 · 必须回到 FP8（blockwise），不接受 bf16_mixed**
 >
@@ -43,32 +43,34 @@ WAITING: 1
 >
 > **pretrain 职责**：只读监控 bf16 训练健康，不碰 CUDA/TE/训练配置。
 
-## 进度快照（#4053 · 2026-12-03 14:22）
+## 进度快照（#4054 · 2026-12-03 14:38）
 
-### 🔴 BLOCKER — blockwise FP8 不可用（CUDA 12.8 < 12.9）· 等运维升级
+### 🔴 TRAINING CRASHED — TE 被 partial uninstall 导致运行中训练崩溃 · 等运维完成 TE 重编
 
-**用户令**：停 bf16 → 改 blockwise FP8 → 从 404k resume。
-**调查结论**：blockwise FP8 无法启动。TE `is_fp8_block_scaling_available()`=False, reason="requires CUDA >= 12.9"。平台 CUDA=12.8（`ls /usr/local/cuda-12.9*`=空，14:22 复查仍无）。tensorwise FP8 在 iter 404205 确定性 overflow 崩溃。
-**运维令**（commit 2e484f5c88）：CUDA 12.9 升级由运维直接执行，pretrain 只读监控。14:22 复查 `/usr/local/cuda-12.9*`仍不存在 → 运维尚未开始升级。
+**崩溃时刻**：2026-12-03 14:29:00（SIGTERM cascade, rank 0 @.12 先崩 → rank 8 @.29 跟着被 SIGTERM）
+**最后健康 iter**：404920/700000（14:27:53, step 8236ms, loss 1.460, grad norm 2.866, **0 NaN / 0 skip**）
+**根因**：transformer-engine 被 partial uninstall @~14:17（dist-info 删除、`__init__.py` 删除，仅留 `pytorch/` 子目录）→ 运行中进程 12min 后 crash（TE 共享库被删 → 进程 SIGTERM）。
+**证据**：worker log 最后 iter 404920 @14:27:53 健康 · master log 14:29:00 NCCL "Connection closed" → SIGTERM cascade · dmesg 无 OOM · grep NaN=0 · 无 error/traceback before SIGTERM · `transformer_engine/` mtime=14:17 · `pip show`=not found。
+**重启尝试#1（14:35）**：FAILED — exitcode 1, rank 11, `PackageNotFoundError: No package metadata was found for transformer-engine`。
+**重启尝试#2**：未尝试 — TE 重装进行中但未编译完成（见下）。
 
-**bf16 训练健康运行**（未停）：
-- iter =404870/700000（+870 since restart@404000）· step avg10≈8.17s（8074-8302ms bf16_mixed 稳态）· loss≈1.452 · **0 NaN / 0 skip**（worker log 88 行全 0）· grad norm ~0.07（404850 一过性 spike 1.257→次步回 0.070，无 skip）· GPU 8/8 100% 77GB/81GB · PID 104204 alive (~2h4m) · .29 avail=1058G si/so=0 · .12 load=46.28（data 线活跃）。
-- LR warmup 870/2000 (4.35e-4) → peak 1e-3 @406k ETA ~17:00。
-- TFLOP/GPU ~890（master log 实测）。
+**TE 重装进行中**（运维操作 @14:38）：
+- editable install 完成：`transformer_engine-2.12.0+5671fd36.dist-info` 已建 · 源码 at `/nas_train/app.e0031982/code/TransformerEngine/`
+- `importlib.metadata.version('transformer-engine')`=2.12.0+5671fd36 ✅
+- **但无 .so 编译产物**（`find ... -name '*.so'`=空）· Megatron import 失败：`ModuleNotFoundError: No module named 'transformer_engine.pytorch.tensor'`
+- CUDA 12.9 仍未安装（`ls /usr/local/cuda-12.9*`=空）
 
-**待运维决策**：
-- A. 升级 CUDA→12.9+（系统级，需重编 TE）→ blockwise FP8 可用
-- B. 修复 tensorwise FP8 overflow（skip batch / 更激进 grad clip / amax max+history=1）
-- C. 继续 bf16_mixed（step ~8.17s, S2 ETA ~Dec 31）
+**ckpt**：last=404000（安全，10:10 保存）| 920 步丢失（404000→404920）。
+**L1 评测**：400k DONE 60.50% | eval_next=410k（autoqueue PID 1498708 alive idle, gate=12.0s）。
+**GPU**：.29 8/8 0% 0MiB（全空）| .12 同（SSH 确认无 compute apps）。
+**autoqueue**：PID 1498708 alive, idle（训练停止 → step gate 不触发 eval）。
 
-**L1 评测**：400k DONE 60.50% | eval_next=410k（autoqueue PID 1498708 idle, gate=12.0s）。
-**ckpt**：last=404000(10:10) | next=406000(ETA~17:00)。
-**research 日报 12-03**：pretrain 建议为数据清洗 A/B（GC-Cascade / DoReMi / Nemotron-CC），属 data 线范畴，本轮不行动。
-
-**当前动作**：① 只读监控 bf16 训练健康 ② 等运维 CUDA 12.9 升级 + 决策 A/B/C ③ commit + push。
-**下一步**：① 等运维升级 CUDA 12.9 + 决策 ② 406k ckpt ETA ~17:00 ③ 410k eval auto-pick ETA ~02:00 Dec 4。
+**当前动作**：① 记录崩溃+根因+证据 ② 等运维完成 TE 编译（.so 产物） ③ TE 编译完成后从 404k ckpt 重启 bf16 训练。
+**下一步**：① 下轮检查 `find TransformerEngine/ -name '*.so'` 是否非空 ② 如非空+`import transformer_engine.pytorch` 成功 → 重启训练 ③ 如仍空 → 继续等运维。
 
 ---
+
+> 📦 #4053（2026-12-03 14:22, bf16 healthy iter 404870 step 8.17s loss 1.452 0NaN/0skip + CUDA 12.9 not installed + WAITING=1）→ daily-memories/2026-12-03.md
 
 > 📦 #4052（2026-12-03 14:16, read-only monitoring bf16 healthy iter 404820 step 8.18s loss 1.462 0NaN/0skip + CUDA 12.9 still not installed + WAITING=1）→ daily-memories/2026-12-03.md
 
