@@ -2020,3 +2020,4 @@ a36vu					parked		2026-12-03 13:05	r1745: a36vu real session (39msgs) = Aether v
 1796201228972_wpc27	yuezhong	hfeg0pkn005	325	spice_sim	case	EDA-Eval-DesignFlow-XdecCmForceGenProduce-001	2026-12-04 01:56	spice_sim L1 DRAM XDEC cm_force stimulus gen; recursive port-direction analysis; 14 conds; ref PASS, 3 negs FAIL; r1783
 1795999751325_rsipm.messages.json	yansonw	hfeg0plg15	195	spice_sim	case	EDA-Eval-DesignFlow-ModelCardDeviceDimsProduce-001	2026-12-04 02:26	
 1796027162453_n7qnx.messages.json	weiyue	hfeg0plg95	109	spice_sim	case	EDA-Eval-DesignFlow-CharMergeAuditProduce-001	2026-12-04 03:03	
+1795411667344_ytugn.messages.json	krisluo	hfeg0plg96	157	spice_sim	claimed		2026-12-04 06:51	
