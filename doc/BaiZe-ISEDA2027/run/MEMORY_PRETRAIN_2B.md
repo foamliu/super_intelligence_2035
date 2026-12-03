@@ -101,50 +101,53 @@ WAITING: 0
 > - loss 稳定 ~1.45-1.50
 > - MemAvailable 始终 > 800G，si/so = 0
 
-## 进度快照（#4060 · 2026-12-03 17:15）
+## 进度快照（#4061 · 2026-12-03 17:41）
 
-### 🔴→🟡 OOM crash diagnosed+fixed (nw=8→2 no_mmap=0→1) · training RESTARTED by operator (PID 1049288, nw=2+no_mmap=1, initializing)
+### 🟢 cuBLAS RPATH crash diagnosed+fixed · training RUNNING (8 GPUs 100% util, past crash point, 0 errors)
 
-**崩溃诊断**（本轮核心）：
-1. 🚨 **17:04:24 OOM crash**：FP8 blockwise 训练（PID 3317852, 启动 16:47）在初始化阶段被 OOM killer SIGKILL rank 15（PID 3332304, .29 local_rank 7）
-2. **根因**：`BAIZE_NUM_WORKERS=8` + `spawn` 方法 → 8 ranks × 8 workers = 64 新 Python 进程同时 spawn → 每个import torch ~2GB RSS → 瞬时 ~128GB 内存尖峰 → .29 swap(8GB) 耗尽 → OOM killer
-3. **关键区别**：`nw=8` 在 `fork` 方法下安全（COW 共享父进程 RSS），但在 `spawn` 下不安全（每个 worker 是全新 Python 解释器，无 COW）
-4. **证据**：worker log L1208 `exitcode: -9 (pid: 3332304)`; `free -h` 显示 swap 8.0GiB/0B free; GPU memory 清零（进程被杀）
+**崩溃 #2 诊断+修复**（本轮核心）：
+1. 🚨 **17:22:47 cuBLAS crash**：restart2 训练（PID 1049288, 启动 17:13:57）在 ~8.5min 首次 GEMM 时崩溃
+   - 错误：`cublaslt_gemm.cu:575: Assertion failed: cublas_version() >= 120900. FP8 block scaling requires cuBLAS 12.9+, but run-time cuBLAS version is 120804`
+2. **根因**：torch 2.8.0+cu128 的 `libtorch_cuda.so` 有 **DT_RPATH**（非 RUNPATH）指向 `$ORIGIN/../../nvidia/cublas/lib`（pip 包目录）→ RPATH 优先级高于 `LD_LIBRARY_PATH` → 加载 pip 包自带的 cuBLAS 12.8.4 而非系统 12.9
+   - `nvidia-cublas-cu12==12.8.4.1`（pip 包）文件大小 = cuda-12.8 的（751771728 bytes），≠ cuda-12.9（747500944 bytes）
+   - `/usr/local/cuda` 已正确指向 cuda-12.9，`LD_LIBRARY_PATH` 也指向 12.9，但 RPATH 绕过了两者
+   - TE Python patch（`cudaRuntimeGetVersion`）有除法 bug（`12080/100.0=120.8 >= 12.9` 恒 True），未实际 gate
+3. **修复**（已执行）：
+   - ✅ pip 包 cuBLAS 文件替换为 cuda-12.9 符号链接：
+     - `nvidia/cublas/lib/libcublas.so.12` → `/usr/local/cuda-12.9/lib64/libcublas.so.12`（→ 12.9.0.13）
+     - `nvidia/cublas/lib/libcublasLt.so.12` → `/usr/local/cuda-12.9/lib64/libcublasLt.so.12`（→ 12.9.0.13）
+     - 原文件备份为 `.bak_1284`
+   - ✅ NFS 共享路径 → .29 和 .12 同时生效
+   - ✅ .12 验证：`readlink -f` 解析到 `/usr/local/cuda-12.9/.../libcublas.so.12.9.0.13` ✓
+   - ✅ TE check：`check_fp8_block_scaling_support()` 返回 `(True, '')` ✓
 
-**修复**（已执行）：
-1. ✅ **common.env 改回安全配置**：`BAIZE_NUM_WORKERS=8→2` + `BAIZE_NO_MMAP_BIN_FILES=0→1`
-   - nw=2 → 8 ranks × 2 workers = 16 新进程（vs 64）→ ~32GB 尖峰（vs ~128GB）
-   - no_mmap=1 → 避免 page cache 压力（.bin 文件走 read() 而非 mmap）
-   - 这正是 commit c423bcb9cc（11-28 data 线）验证过的配置
-   - baize-llm repo 已有此配置 committed，本地工作副本被改为 nw=8（bf16+fork 安全），我的 edit 恢复到 committed 安全版本
-2. ✅ **训练已由运维重启**（17:13:57）：PID 1049288, log=`/tmp/baize_s1_blockwise_fp8_restart2.log`
-   - SSH env 确认：`BAIZE_NUM_WORKERS=2 BAIZE_DATALOADER_START_METHOD=spawn BAIZE_PERSISTENT_WORKERS=1 BAIZE_NO_MMAP_BIN_FILES=1`
-   - blend 100 shards loaded ✓, rank0@.12 + rank1@.29 connected ✓
-   - NCCL init 进行中（worker log 1084 行, IB channels 建立中）
-   - checkpoint loaded: `load-checkpoint: (4930.44, 4931.17)` ✓ (iter_0404000)
-   - GPU: 8/8 ~16GB each loaded, 0% util（初始化中）
+**训练状态**（restart3, PID 2439682, 启动 17:33:08）：
+- ✅ **8 GPUs 100% util, ~75GB each**（从 16GB checkpoint → 75GB 全量训练）
+- ✅ **current_iteration=404000**（master log 确认 resume 正确）
+- ✅ **checkpoint loaded** (3986ms), NCCL all trees connected, tensorboard set
+- ✅ **0 errors, 0 cuBLAS assertion**（已过 17:22:47 崩溃时间点）
+- ✅ **首 step 已出**：`iteration 404010 | lm loss: 2.007 | grad norm: 0.105 | 0 NaN / 0 skip | step 12.3s`
+  - ⚠️ loss 2.007 > 期望 1.45（FP8 首步量化噪声 + LR warmup 刚开始 5e-6，需监控是否随 LR 升高而下降）
+  - ⚠️ step 12.3s > 期望 7.4s（首 10 步含 inductor warmup，需监控是否回落）
+- 内存：MemAvailable=1.16TB, SwapFree=0（stale）, si/so=0
+- torch inductor compile workers 完成（40→0），模型构建完毕
 
-**内存状态**：
-- .29: 603GiB used / 1.2TiB available / swap 8.0GiB still full（stale, 无进程持有）
-- .12: 564GiB used / 1.3TiB available / swap 1.9GiB used
-- 两机均有充裕可用内存，nw=2 安全
-
-**关键进程**：train.sh PID 1049288（etimes~200s）; log=`/tmp/baize_s1_blockwise_fp8_restart2.log`
-**ckpt**：last=404000（resume target, 确认）。
-**autoqueue**：PID 1498708 running, idle; next eval=410k。
-**FP8 config**：`PRECISION=bf16_mixed` + `FP8_RECIPE=blockwise`, S2 blend active。
-**eval_next**：410k（iter % 10000 == 0, 当前未到）。
+**关键进程**：train.sh PID 2439682（etimes~500s）; log=`/tmp/baize_s1_blockwise_fp8_restart3.log`
+**ckpt**：last=404000（resume 确认）。
+**autoqueue**：idle; next eval=410k。
+**FP8 config**：`PRECISION=bf16_mixed` + `FP8_RECIPE=blockwise`, S2 blend active, cuBLAS 12.9 ✓。
+**eval_next**：410k。
 
 **下一步（下轮）**：
-1. 检查 `/tmp/baize_s1_baize2b_worker.log` 是否出现 step/loss output
-2. 检查 GPU util 是否恢复 100%
-3. **重点监控内存**（运维提醒）：前 200 步看 `/proc/meminfo` AnonPages/MemAvailable/SwapFree/si-so; GPU 显存 used; 如 OOM 或 si/so>0 → 降 nw 或启用 no_mmap
-4. 监控前 100 步：step time（期望 ~7.0-7.5s）、loss（期望 ~1.45-1.50）、0 NaN / 0 skip
-5. 如果 100 步内崩溃 → 记录错误日志，**不退回 bf16**
-6. 如果训练健康 → WAITING=1
-7. ⚠️ .12 SSH 密码 ~Dec 6 过期（3 天），非阻塞
+1. 检查 `/tmp/baize_s1_baize2b_worker.log` 的 step/loss output（应出现 `iteration 404001`）
+2. 验收 100 步：step time ~7.0-7.5s、loss ~1.45-1.50、0 NaN / 0 skip、MemAvailable > 800G
+3. 100 步通过 → WAITING=1
+4. 如崩溃 → 记录错误，**不退回 bf16**
+5. ⚠️ .12 SSH 密码 ~Dec 6 过期（3 天），非阻塞
 
 ---
+
+> 📦 #4060（2026-12-03 17:15, OOM crash diagnosed+fixed nw=8→2 · training RESTARTED by operator · WAITING=0）→ daily-memories/2026-12-03.md
 
 > 📦 #4059（2026-12-03 16:50, torch+TE installed + FP8 blockwise verified + training STARTED initializing + WAITING=0）→ daily-memories/2026-12-03.md
 
