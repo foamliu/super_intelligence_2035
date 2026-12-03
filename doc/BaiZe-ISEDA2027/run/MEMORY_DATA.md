@@ -9,27 +9,27 @@ WAITING: 1
 > 2. ✅ **D1+D2 计划书审阅放行** — pretrain #3791 五条意见（数据过渡 2 步阶梯 / CP=2 smoke test / SFT:PT=70:30 / D2-6 方案 B fallback / 每级 100 步 warmup）均生效，按此执行。
 > 3. ✅ **D2 packing 补丁放行** — pretrain #3833 审阅通过，D2 启动前应用 `run/data/d2_packing.patch`（3 CLI flag，默认 False=向后兼容）。
 
-> 🔧 **心跳 · 2026-12-03 (R1513) — S2 recovering ~36min post-restart · TB iter=404204 (204 steps) · avg10=7666ms (TB, above gate, trending down) · AnonPages=633G · MemAvail=1.2T · si/so=0 ✅ · ⏸️ AgentTrove SIGSTOP'd (correct, avg10>7400) · v5 watcher alive · D1 分词 6/8 done · eval_next=410k · /nas_train 88% / /nas_user 67%**
+> 🔧 **心跳 · 2026-12-03 (R1514) — S2 restart#3 JUST STARTED (~3min) · TB iter=404006 (6 steps) · LR=3e-6 re-warmup · loss=1.473 · 0 NaN ✅ · AnonPages=157G (low, just started) · MemAvail=1.6T · si/so=0 ✅ · ⏸️ AgentTrove SIGSTOP'd (correct, warmup) · v5 watcher alive · D1 分词 6/8 done · eval_next=410k · /nas_train 88% / /nas_user 67%**
 >
-> **本轮巡检结果（local .12 + TB events direct read + pretrain MEMORY #4037 + live probes ~11:24 CST）**：
-> 1. **S2 训练 RECOVERY in progress ✅**：TB direct read — iter=**404204** (204 steps since restart from 404000). loss avg10=1.4652 stable, grad-norm avg10=0.0606, 0 NaN/0skip ✅. LR=1e-4 (re-warming toward 1e-3 @ 406000). pretrain_launcher PID 1032780 on .12, etimes~36min.
->    - **Step time (TB wall_time 法, per-step)**: avg10 (last 10 individual steps)=**7666ms** — above 7400 gate but trending down. avg5=7450ms. Recent: 7402/8013/7722/7820/8021/7617/7485/7250/7436/7628ms. Oscillating 7.2-8.0s (warmup spike + harness I/O contention). Pre-crash baseline ~7.0-7.3s. Convergence expected as warmup clears (~iter 405000+).
->    - **S2 OOM 方案E**：停前 ~54,110+ 步 0 OOM ✅ (v8)。重启后配置不变（nw=2 + no_mmap=1）。**崩溃是 FP8 非 OOM，方案 E 仍有效**。
+> **本轮巡检结果（local .12 + TB events direct read + live probes ~11:39 CST）**：
+> 1. **S2 训练 restart#3 JUST STARTED ✅**：PID 1032780 (restart#2 from 10:48) DIED sometime after 11:09. New torchrun PID 13278 on .12, etimes=184s (~3min). TB latest file: 6 events, iter=**404006** (6 steps since restart from 404000). loss=1.4733, grad-norm=0.0813, LR=3e-6 (re-warming), loss-scale=1.0, 0 NaN ✅. GPU util low (0-10%, warmup phase). Step time too early to measure meaningfully (startup overhead).
+>    - **Previous crashes**: #4035-#4036 = FP8 tensorwise overflow@404205 → Inf grad norm → crash. NOT OOM. 方案 E (nw=2+no_mmap) still valid (38,350+ steps 0 OOM before FP8 crash).
 >    - **400k eval DONE ✅** harness_avg=60.50%. **eval_next=410k** (autoqueue ALIVE).
-> 2. **内存（.12 ~36min post-restart）**：AnonPages=**633G**（COW ramp-up 中, pre-crash 平台 ~875G）· MemAvailable=**1206G** · Cached=701G · SwapFree=7.1G/8G · si/so=0 ✅. vmstat si=0/so=0. s2_mem_monitor CSV 77063 rows 持续记录.
+> 2. **内存（.12 ~3min post-restart）**：AnonPages=**157G**（low — training just started, COW not yet built up）· MemAvailable=**1,604G** · Cached=638G · SwapFree=6.8G/8G · si/so=0 ✅. vmstat si=0/so=0.
 > 3. **D1 分词**：✅ **6/8 done** + AgentTrove **⏸️ SIGSTOP'd** + OpenCodeReasoning **pending re-tokenization**
->    - **AgentTrove**: PID 3666179, state=T (SIGSTOP'd, etimes~60300s=~16.8h). .bin=45.67G (45665242700 bytes, unchanged since 10:07 Dec 3). No .idx yet. v5 watcher (PID 2973588, ~8min) reads avg10=8008ms from pretrain MEMORY (stale from #4037 @11:09) > 7400 → AT stays SIGSTOP'd. **TB confirms actual avg10=7666ms > 7400 → AT correctly stopped**. When avg10 drops below 7400 (pretrain MEMORY update needed), v5 will auto-SIGCONT.
->    - **OpenCodeReasoning**: Watcher /tmp/ocr_retok_after_at.sh (PID 2937703, ~5.1h) waits for AT.done -> re-tok.
->    - **D1 pre-blend**: Staging script PID 323226 (~6.7h) waits for AT.done + step<7400ms x2.
-> 4. **Watchers** ✅ 5 active: s2_mem_monitor(.12, PID 2529386, ~4.6d) / d1_preblend_staging(.12, PID 323226, ~6.7h) / ocr_retok_after_at(.12, PID 2937703, ~5.1h) / at_done_marker(.12, PID 3128493, ~31.7h) / at_throttle_watcher_v5(.12, PID 2973588, ~8min).
+>    - **AgentTrove**: PID 3666179, state=T (SIGSTOP'd, etimes~61000s=~16.9h). .bin=45.67G (unchanged since 10:07 Dec 3). No .idx yet. v5 watcher reads avg10=8008ms from stale pretrain MEMORY #4037 (11:09) > 7400 → AT stays SIGSTOP'd. **Correct — training just restarted, step time will be high during warmup (first step ~16s based on previous restart)**. Will auto-SIGCONT when pretrain updates MEMORY with avg10<7400.
+>    - **D1 分词完成清单**: AgentInstruct(8.4MB)✅ · CodeContests(55MB)✅ · Magicoder(153MB)✅ · MetaMathQA(340MB)✅ · NuminaMath-CoT(1.58GB)✅ · OpenMathInstruct-2(30.4GB)✅ · AgentTrove(42.5GB in-progress)⏳ · OpenCodeReasoning(pending)⏳
+>    - **OpenCodeReasoning**: Watcher /tmp/ocr_retok_after_at.sh (PID 2937703, ~5.3h) waits for AT.done -> re-tok.
+>    - **D1 pre-blend**: Staging script PID 323226 (~6.9h) waits for AT.done + step<7400ms x2.
+> 4. **Watchers** ✅ 5 active: s2_mem_monitor(.12, PID 2529386, ~4.6d) / d1_preblend_staging(.12, PID 323226, ~6.9h) / ocr_retok_after_at(.12, PID 2937703, ~5.3h) / at_done_marker(.12, PID 3128493, ~31.9h) / at_throttle_watcher_v5(.12, PID 2973588, ~20min).
 > 5. **D1 contamination check** ✅ 13-gram blacklist + scan. 268K docs, 0 hits. 8/8 ✅.
 > 6. **D2**：✅ longdoc 10 repo ~268GB · ✅ synth retrieval · ✅ packing patch 放行 · ✅ 三项放行令生效
 > 7. **磁盘**：/nas_train 88% (26TB free) / /nas_user 67% (38TB free) ✅
 > 8. **No new ops orders** — inbox/outbox last RUN_ID 310 (Nov 30, harness kill). No data-line orders.
 >
-> **本轮动作**：① git fetch ✅ (already up to date) ② TB direct read: iter=404204, avg10=7666ms (above gate, trending down) ③ 确认内存健康（AnonPages 633G, MemAvail 1.2T, si/so=0）④ 确认 AT 仍 SIGSTOP'd — TB avg10=7666 > 7400, 正确 ⑤ 确认 5 watchers 全部存活 ⑥ 确认磁盘正常 ⑦ 无需操作 — 等 avg10 降至 7400 以下（预计 pretrain 下次 MEMORY 更新后 v5 watcher 自动 SIGCONT）
+> **本轮动作**：① git fetch + merge origin/main ✅ (behind 2, merged designflow commits) ② TB direct read: iter=404006, 6 steps only (restart#3 just started ~3min ago) ③ 确认 PID 1032780 dead, new PID 13278 alive ④ 确认内存健康（AnonPages 157G low because just restarted, MemAvail 1.6T, si/so=0）⑤ 确认 AT 仍 SIGSTOP'd — correct (training warmup) ⑥ 确认 5 watchers 全部存活 ⑦ 确认磁盘正常 ⑧ 无需操作 — 等 pretrain 更新 MEMORY with new avg10 after warmup stabilizes
 >
-> **下一步**：① **avg10 降至 <7400ms** -> v5 watcher 自动 SIGCONT AT -> AT 分词恢复 ② **AT 完成** -> .idx+.done -> OCR re-tok -> pre-blend staging ③ **监控 S2 稳定性** — step<=7.4s / 0 OOM / 0 NaN ④ next eval=410k (autoqueue ALIVE) ⑤ D2 packing 补丁 D2 启动前应用
+> **下一步**：① **监控 S2 restart#3 收敛** — step time 预计 warmup 16s→7.3s（pre-crash baseline），需 pretrain 确认 avg10<7400 ② **avg10 降至 <7400ms** -> v5 watcher 自动 SIGCONT AT -> AT 分词恢复 ③ **AT 完成** -> .idx+.done -> OCR re-tok -> pre-blend staging ④ next eval=410k (autoqueue ALIVE) ⑤ D2 packing 补丁 D2 启动前应用
 
 > 📋 **2026-11-30 用户令 · data 负责 Decay D1+D2 计划书后续维护与实施**
 >
