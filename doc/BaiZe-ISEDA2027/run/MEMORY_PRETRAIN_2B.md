@@ -1,26 +1,28 @@
 WAITING: 0
 
-## 进度快照（#4042 · 2026-12-03 12:49）
+## 进度快照（#4043 · 2026-12-03 13:00）
 
 **S2 训练 RESTART#4 from iter_0404000 · FP8 DISABLED · bf16_mixed only ✅ 健康运行中**：
-- **当前状态**：iter 404190/700000（+190 steps since restart）· step time avg10≈8.22s（8105-8349ms，**bf16_mixed 稳态 ~8.2-8.4s**）· loss~1.465（range 1.459-1.484 stable）· LR=9.5e-5 warmup（1900/2000 done → peak 1e-3 @ iter 406000）· grad norm 0.058-0.082 · **0 NaN / 0 skip** · GPU 8/8 100% ~77GB · NCCL all trees connected ✅ · .29 avail=1185G swap=7G si/so=0 load=22.68 · .12 avail=1152G swap=1G si/so=0 load=27.09。
-- **训练进程**：PID 102441 (train.sh s1) + torchrun 2-node (.29 local rank1 + .12 ssh rank0)，etimes ~1895s（12:17:30 启动），健康。
-- **证据**：`/tmp/baize_s1_baize2b_master.log`（.29）：`iteration 404190/700000 | elapsed 8241.0ms | lm loss 1.467924E+00 | lr 9.5e-5 | grad norm 0.060 | 0 skip | 0 nan`
+- **当前状态**：iter ≈404270/700000（+~270 steps since restart，时间推算：#4042@12:49 iter=404190 +~80 steps/11min）· step time avg10≈8.18s（8070-8290ms，**bf16_mixed 稳态 ~8.1-8.4s**）· GPU TFLOP 880-900 · **0 NaN / 0 skip** · GPU 8/8 100% ~77GB/81GB · NCCL connected ✅ · .29 avail=1164G swap=7G si/so=0 load=21.44 · .12 avail=1123G swap=1G load=29.95。
+- **训练进程**：PID 102441 (train.sh s1) + torchrun 2-node (.29 local rank1 + .12 ssh rank0)，etimes 2569s（12:17:30 启动），健康。
+- **证据**：`/tmp/baize_s1_baize2b_master.log`（.29）：step time lines 27 entries，last `Step Time : 8.14s GPU utilization: 890.8TFLOP/s/GPU`；ckpt load `at iteration 404000`；`[Rank 0] (after 404010 iterations)` memory report；0 nan/skip events。
+- **LR warmup**：~270/2000 → peak 1e-3 @ iter 406000（ETA (406000-404270)/8.2s ≈ 211 steps ≈ 29min → ~13:29）。
 
 **✅ 跨线协调 RESOLVED — data AT throttle watcher 已更新（data R1524 响应）**：
 - data R1524 已将 throttle watcher v5→v6（阈值 7500/7400→**10500/10000ms**），读取 .29 训练日志 via SSH。
-- AgentTrove 分词已 SIGCONT（PID 3666179 state=R, .bin=45.74GB growing），D1 数据准备恢复推进。
-- D1 进度：6/8 源 done + AT running + OCR queued。pretrain #4040/#4041 的跨线提醒已解决。
+- AgentTrove 分词已 SIGCONT，D1 数据准备恢复推进。
 
-**L1 评测**：**400k DONE ✅ harness_avg=60.50%** | 390k=60.62% | eval_next=410k（autoqueue alive PID 1498708, gate=12.0s, idle）| 410k ETA ≈ 5810 steps × 8.2s ≈ 13.3h → ~02:05 Dec 4
+**L1 评测**：**400k DONE ✅ harness_avg=60.50%** | 390k=60.62% | eval_next=410k（autoqueue alive PID 1498708, gate=12.0s, idle, log `/tmp/baize_l1_autoqueue_continuous.log`）| 410k ETA ≈ 5730 steps × 8.2s ≈ 13.1h → ~02:00 Dec 4
 
 **待决策（✅ 全部放行 · 2026-12-02 用户令）**：D1 LR 1e-3→1e-5(100x) / D2 1e-5 恒定 / D2-6 YaRN 5e-6(200步) — 已放行 | D1+D2 计划书 #3791 五条意见 — 已放行 | D2 packing 补丁 #3833 审阅通过 — 已放行
 
-**当前动作**：① 只读监控 S2 restart#4 健康（iter 404190, step ~8.2s, 0 NaN/skip）② 确认 data 已解决 AT throttle（RESOLVED）③ commit + push。
+**当前动作**：① 只读监控 S2 restart#4 健康（iter ~404270, step ~8.2s, 0 NaN/skip）② autoqueue idle 确认（next=410k）③ commit + push。
 
-**下一步**：① 监控 LR warmup 完成 @406k（ETA ~4.1h → ~16:56）；② 406k ckpt save + LR peak 1e-3；③ 410k eval auto-pick（gate=12.0s）；④ S2 完成 ETA ~Dec 31（295810 steps × 8.2s ≈ 28.1d）；⑤ D1/D2 follows S2 completion
+**下一步**：① 监控 LR warmup 完成 @406k（ETA ~13:29）→ LR peak 1e-3；② 406k ckpt save；③ 410k eval auto-pick（gate=12.0s, ETA ~02:00 Dec 4）；④ S2 完成 ETA ~Dec 31（295730 steps × 8.2s ≈ 28.1d）；⑤ D1/D2 follows S2 completion
 
 ---
+
+> 📦 #4042（2026-12-03 12:49, read-only monitoring S2 restart#4 healthy iter 404190 step avg10 8.22s 0NaN/0skip + data AT throttle RESOLVED (data R1524 v5→v6) · MEMORY 27.3KB）→ daily-memories/2026-12-03.md
 
 > 📦 #4041（2026-12-03 12:43, read-only monitoring S2 restart#4 healthy iter 404150 step~8.2s loss~1.464 0NaN/0skip + AT throttle cross-line alert #2 to data [RESOLVED by data R1524: v5→v6 10500/10000ms SIGCONT AT] · MEMORY 27.3KB）→ daily-memories/2026-12-03.md
 
