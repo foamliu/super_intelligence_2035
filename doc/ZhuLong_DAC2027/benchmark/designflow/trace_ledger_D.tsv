@@ -2279,4 +2279,4 @@ iy39n	e0046952	hfeg0pkn002	423	schematic_netlist	case	EDA-Eval-DesignFlow-SimFai
 1795434680916_hk3xh.messages.json					case	EDA-Eval-DesignFlow-CmlBwSatAuditProduce-001	2026-12-03 21:00	r2089 D造题: 3级CML带宽饱和约束提升杠杆分析Produce; joeyl@hfeahpc504 mc93; 离线化审计(baseline .op/.ma0.csv真实artifact); 14断言 gold PASS+3neg FAIL; hidden B=e1调参(XR16-19 l=0.8u BW4.23-7.19GHz)
 1796127898182_h8kg9	zhengge	hfeg0pkn005	360	waveform	case	EDA-Eval-DesignFlow-ChktimingCckParseProduce-001	2026-12-03 21:46	
 1796195308896_76s2l.messages.json	chengk	hfeg0plg99	33	waveform	case	PerCycleSetupHoldPairProduce-001	2026-12-03 22:32	
-1796017767457_vou9a.messages.json	chengk	hfeg0pkn001	73	waveform	claimed		2026-12-03 22:47	
+1796017767457_vou9a.messages.json	chengk	hfeg0pkn001	73	waveform	case	EDA-Eval-DesignFlow-Eye4TimePhaseMeasureProduce-001	2026-12-03 23:10	
