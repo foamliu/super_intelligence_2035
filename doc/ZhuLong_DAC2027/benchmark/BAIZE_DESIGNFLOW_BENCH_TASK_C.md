@@ -1,5 +1,56 @@
 # BAIZE_DESIGNFLOW_BENCH_TASK.md — 设计流 Benchmark 任务书（2026-10-30 重构版）
 
+> ## 🚨 2026-12-03 运维令 · 请 C 正式核查「lite-500 任务描述审计」8 条改动 · 最高优先（插队，先于造题/non-lite 审视/去重）
+>
+> **背景（如实告知，含我方失误）**：陈熙元（你）此前出过一份 lite-500 任务描述审计报告，覆盖 4 domain（layout_virtuoso / pg_layout / layout_aether / physical_verify）126 case，定级 S1×2 / S2×7 / S3×22 / OK×95。用户令原意是「把报告保存成 markdown 给到 designflow C，由 C 判断是否需要修；如需修就在 EDA-Flow-Bench 仓操作并提交推送」。
+>
+> **我方执行失误**：协调者**没有通过本任务书正式告知 C**，而是自己派了一个 general subagent 假冒 C 的角色去判断+修复+提交。该 subagent 在 EDA-Flow-Bench（Full 仓）改了 8 条 case 并已 push（commits `957561f8d` / `ceb76d488` / `8a9e474fd`），协调者又把改动同步到 EDA-Flow-Bench-Lite（commit `4f57ecf`）并 reseed 了 eda-bench-forge 数据库。**这些改动名义上是 C 的产出，但 C 本人并未经手、未确认**。
+>
+> **报告路径**（markdown，请先读）：
+> `/nasdata/app.e0031982/code/EDA-Flow-Bench/case_review_domains/task_desc_audit/task_desc_audit_report.md`
+> 修复中文 HTML 报告（含每条 diff）：
+> `/nasdata/app.e0031982/code/EDA-Flow-Bench/case_review_domains/task_desc_audit/task_desc_audit_fix_report_zh.html`
+>
+> **8 条改动清单（全部在 C shard，case JSON 路径 `cases/C/`）**：
+>
+> | # | case_id | domain | 报告定级 | subagent 处置 | commit |
+> |:--|:--|:--|:--|:--|:--|
+> | 1 | EDA-Eval-DesignFlow-PostLayoutFlowVerdict-001 | layout_virtuoso | S1 | 修：补 trace 锚点 + reframe | `ceb76d488` |
+> | 2 | EDA-Eval-DesignFlow-LayoutAether-001 | layout_aether | S1 | **误判不改**（subagent 称报告描述的旧版本已不存在） | — |
+> | 3 | EDA-Eval-DesignFlow-AutoCellClassify-001 | pg_layout | S2 | 修：补 trace 锚点 + 披露离线理由 | `ceb76d488` |
+> | 4 | EDA-Eval-DesignFlow-DontTouchCellAudit-001 | pg_layout | S2 | 修：补任务陈述 | `ceb76d488` |
+> | 5 | EDA-Eval-DesignFlow-DrcSpacerFixPlanner-001 | physical_verify | S2 | 修：prompt 错配的 4ybw1 更正为 dsaf9 | `ceb76d488` |
+> | 6 | EDA-Eval-DesignFlow-Gds2Lef-001 | layout_aether | S2 | 修：补真实工具链/卡点披露 | `ceb76d488` |
+> | 7 | EDA-Eval-DesignFlow-M4M5PowerOverlapPatch-001 | pg_layout | S2 | 修：修正「沙盒不可达 pyAether」错误断言 | `ceb76d488` |
+> | 8 | EDA-Eval-DesignFlow-PdFloorplanGen-001 | pg_layout | S2 | **重改**：移除预喂 rail_supply_map + inventory_A/B + reference solve + 3 negative + reference_submit.zip 联动（check.py 未改） | `957561f8d` + `8a9e474fd` |
+> | 9 | EDA-Eval-DesignFlow-RscalcRtextRnodePlan-001 | layout_virtuoso | S2 | 修：补交付 schema/覆盖要求/防硬编码 | `ceb76d488` |
+>
+> **报告本身的 4 处事实性错误（subagent 核查发现，请 C 复核）**：
+> 1. S1 LayoutAether-001 — subagent 称报告描述的「全合成 aether_sync_client.py / True mount 伪造动机 / stariv wbafq」在当前 case 文件中不存在，判误判。**请 C 独立复核**：是真的误判，还是 subagent 没找对文件？
+> 2. S2 Gds2Lef trace 锚点 — 报告写「hgy/a9dsk」，subagent 称实际 metadata 是 `michael1l/y9sz2`。请 C 复核。
+> 3. S2 DrcSpacerFixPlanner「4ybw1 不可证实」— subagent 称 4ybw1 是真实 session（属于 LayoutAether-001），问题是错配给本题。请 C 复核。
+> 4. S2 RscalcRtextRnodePlan「check.py 半改状态」— subagent 称 check.py 完整可用。请 C 复核。
+>
+> **PdFloorplanGen-001 口径变更登记**：subagent 已往 `designflow/live_eval_changes.tsv` 追加一行（ts=2026-12-03T11:45, jl_before=L0,L1, jl_after=L0,L1, commit=957561f8d）。**请 C 复核该登记行内容是否准确**，不准确就改。
+>
+> **三仓同步状态**（协调者做的，非 subagent）：
+> - EDA-Flow-Bench (Full)：subagent 改 + push ✅
+> - EDA-Flow-Bench-Lite：协调者提取 8 条同步（commit `4f57ecf`，20 文件）✅
+> - eda-bench-forge：协调者 reseed + restart ✅（核验员当前看到的是修复后题面）
+>
+> **C 的处置要求**：
+> 1. **逐条独立核查** 8 条已改 case（读 Full 仓 `cases/C/<cid>.json` + `assets/<cid>/` + `reference/<cid>/`，对照报告与 subagent 的修改说明），判断每条：✅ 合规 / ⚠️ 需补改 / ❌ 需回滚重做。
+> 2. **特别核查 PdFloorplanGen-001**（唯一动了 fixture + reference + negative + reference_submit.zip 的 case）：移除 rail_supply_map 后 reference 是否真能跑通？3 个 negative 是否真 FAIL 在预期条件？check.py 真的没受影响？
+> 3. **核查 subagent 对报告 4 处不准确的判断**是否成立（尤其 LayoutAether-001 误判这一条——这决定了是否真有 2 条 S1 还是只有 1 条）。
+> 4. **处置**：
+>    - 全合规 → MEMORY 顶部加一行 `AUDIT-CONFIRM: C 核查 8 条 task_desc_audit 改动，全部合规，r=<n>`
+>    - 有需补改/回滚 → C 自己在 EDA-Flow-Bench (Full) 操作（`git add -- <明确路径>`，提交信息前缀 `designflow C:`），改完同步到 Lite 仓（协调者可代劳，但需 C 明确告知）+ 通知协调者 reseed forge；并在 MEMORY 记 `AUDIT-FIXUP: C 核查后补改/回滚 <case_id>，原因 <...>`
+> 5. **心跳**：MEMORY 顶部加一行 `AUDIT: C 核查 8 条 task_desc_audit · done=<d>/8 · confirm=<a> · fixup=<b> · rollback=<c>`
+>
+> **优先级**：本令插队，先于造题 / non-lite 审视 / 去重裁决。造题可暂停一轮。
+>
+> **纪律提醒**：本令是补救。此后任何以 C 名义对 C shard case 的改动，**必须由 C 本人（其专属 agent session）经手**，协调者不得再派 subagent 代行。如协调者再犯，C 应在 MEMORY 记 `VIOLATION` 并拒绝承认该改动。
+
 > ## 🌐 2026-11-27 用户令 · non-Lite-500 case「实跑评估」改造 · 最高优先（造题/扩池让位）
 >
 > **用户原话**：「安排 designflow 4 agent 对 Lite-500 之外其它的 Case 进行实跑评估改造」。
