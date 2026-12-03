@@ -1,7 +1,9 @@
 # BAIZE_HARNESS_TASK.md
 
-### 🔴 用户令 · 2026-12-03 21:5x（**predict 并发上限放到 8，怎么分由 harness 自行安排**）· 待执行
+### ✅ 用户令 · 2026-12-03 21:5x（**predict 并发上限放到 8，怎么分由 harness 自行安排**）· 已闭环（21:44 决策=维持5不重启·21:49 复验通过）
 
+> **✅ 闭环结论**：makespan 分析 → remaining=275·repo 直方图 sympy=72/django=54/sphinx=41/matplotlib=31/sklearn=29/xarray=19/pytest=17/pylint=7/requests=5·**max_repo=72(sympy) ≥ remaining/8=34.4 ⇒ REPO-BOUND**·makespan(W=5..8)=72 全等·**提并发 0 收益**·重启损失≈30min(5 在飞×6min)·sympy 分片可省~2h 但复杂/高风险(独立 clone+merge+竞态)·**按令选不重启(形态 c)**·high 225/500@33题/h·ETA~06:00·0 HTTP 429·无重启。回填见 `MEMORY_HARNESS.md` 21:42 状态行 + 21:49 心跳。
+>
 > **用户原话**：「并发可以到8 不一定全给high，由harness自己安排即可。」
 >
 > **现状**（21:31 实测）：high **212/500**、**34.3 题/h**（8 completions/840s）、**4.08×**、0 429、剩 288 题。

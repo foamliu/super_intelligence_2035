@@ -162,13 +162,13 @@ WAITING: 1
 
 ## 📊 进度快照
 
-PHASE:        消融 full run RUNNING·4臂predict DONE(none498/low501/medium501/xhigh499)·high predict 191/500·low eval DONE✅(62.6%)·medium eval DONE✅(66.1%)·xhigh eval 328/489 RUNNING·none eval QUEUED
-已完成:       11-29令全闭环·12-01令StageA-D全DONE·消融bug修复+canary 5×3 PASS·4臂predict全完成·low eval DONE(310 resolved=62.6%)·medium eval DONE(327 resolved=66.1%)·xhigh eval 328/489(67%)
-当前动作:     监控消融full run·xhigh eval 328/489 RUNNING→none eval watcher自动触发·high predict 191/500 RUNNING(PID408268)·pretrain UP(8×H100 100%)
-下一步:       ①xhigh eval剩余~161题→none eval自动触发→high eval待predict ②high predict 309 remaining(ETA~32h) ③pretrain step~7.9s warmup基线→NO PAUSE ④全5臂eval后thinking单调性审计+消融对比报告(Pass@1+token效率+显著性)
+PHASE:        消融 full run RUNNING·4臂predict DONE(none498/low501/medium501/xhigh499)·high predict 225/500@workers=5·low eval DONE✅(62.6%)·medium eval DONE✅(66.1%)·xhigh eval DONE✅(500/500)·none eval RUNNING(492/500)
+已完成:       11-29令全闭环·12-01令StageA-D全DONE·消融bug修复+canary 5×3 PASS·4臂predict全完成·low eval DONE(310 resolved=62.6%)·medium eval DONE(327 resolved=66.1%)·xhigh eval DONE(500/500)·21:5x令决策=维持5不重启(makespan REPO-BOUND)
+当前动作:     监控消融full run·high predict 225/500 RUNNING@workers=5(PID1565236)·none eval 492/500 RUNNING(PID1145499)·pretrain UP
+下一步:       ①high predict 275 remaining@33题/h→ETA~06:00 ②none eval完成→watcher触发high eval ③全5臂eval后thinking单调性审计+消融对比报告
 阻塞:         无
 ERROR_COUNT:  0
- 体积: TASK≈27.9KB / MEMORY≈27.2KB
+ 体积: TASK≈31.7KB / MEMORY≈28.7KB
 
 > 📋 **run2-eval + run3 执行计划（08:2x令·待predict完成后执行·严格串行）**
 > **阶段A收尾**：① run2 predict全8路各500(zhulong499?)完成 ② 重命名 default→_run2：`mv predictions_doubao_pro predictions_doubao_pro_run2` + `progress_doubao_pro_<h>.json→_run2` ③ eval每路：`cd swebench_verified_full && EVAL_TAG=doubao_pro_run2_ PRED_SUBDIR=predictions_doubao_pro_run2 RUN_ID_PREFIX=verified_full_run2 MODEL_SUFFIX=doubao-seed-2.0-pro-cloud nice -n19 OMP_NUM_THREADS=8 python3 run_verified_full.py eval --harness <h>`(CPU>8000%即kill·eval题重eval) ④ `python3 gen_report_doubao_pro_8way_repro.py` 生成r1vsr2对比(翻转矩阵+McNemar) ⑤ commit `harness: 11-29令 r2 done`
@@ -183,6 +183,8 @@ ERROR_COUNT:  0
   📦 17:55/18:01/18:20/18:29/18:37/18:55/19:27 心跳已归档 → daily-memories-harness/2026-12-03.md
   📦 19:33/19:46心跳已归档 → daily-memories-harness/2026-12-03.md
   📦 20:05 心跳已归档 → daily-memories-harness/2026-12-03.md
+
+  🔔 心跳 2026-12-03 21:49: **21:5x令已闭环(维持5不重启)·复验通过** — 直方图复算: remaining=275·sympy=72/django=54/sphinx=41/matplotlib=31/sklearn=29/xarray=19/pytest=17/pylint=7/requests=5·max_repo=72≥275/8=34.4⇒REPO-BOUND·makespan(W=5..8)=72全等·提并发0收益✅ — high 225/500@workers=5(PID1565236·2750s)·5 cline on distinct repos✅·rate~33题/h·275 remaining·ETA~8.3h→12-04~06:00 — 429=0 HTTP(grep"429"=11行全completion_tokens误匹配✅)·load26.8/224~12%✅·mem1050G✅·guard PID931671✅·watcher PID3065099✅·gw_proxy 8端口✅·none eval 492/500 RUNNING(PID1145499) — **WAITING=1**(high predict@5+none eval running·短睡监控)·📦MEMORY≈28.7KB(≤32KB✅)
 
   🔔 心跳 2026-12-03 21:18: **high 并发=5 rate复测 · 8.4题/h → 实测34.3题/h(窗口21:03:40→21:17:39=840s·8 completions·wall=180/263/297/332/350/368/656/665s·中位341s≈5.7min) · 429次数=0(HTTP·gw_proxy usage中101个"429"均为token计数子串误匹配·非HTTP 429) · 回滚=否** — PID1565236 alive(881s·workers=5·ppid=1)·5 concurrent cline on distinct repos(seaborn/flask/sympy+2)·xhigh eval DONE 500/500✅·none eval RUNNING(docker PID1145501)·load32/224~14%·mem avail1055G✅·gw_proxy 8端口LISTEN✅·guard PID931671 alive(13.2d)·eval watcher PID3065099 alive(7.4h) — ETA 296 remaining÷34.3≈8.6h→12-04~06:00 — **WAITING=1**(high predict@5+none eval running·短睡监控)
 
