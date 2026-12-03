@@ -101,45 +101,43 @@ WAITING: 0
 > - loss 稳定 ~1.45-1.50
 > - MemAvailable 始终 > 800G，si/so = 0
 
-## 进度快照（#4088 · 2026-12-03 22:10）· WAITING=0
+## 进度快照（#4089 · 2026-12-03 22:30）· WAITING=0
 
-### ✅ 训练健康推进 + 吞吐 600k 报告整合完成 · WAITING=0
+### ✅ 训练健康推进 + 吞吐 600k 报告第四轮（代码核验+功耗墙定量）完成 · WAITING=0
 
-**训练状态**（iter ~406000+/700000, 22:06 实测）：
+**训练状态**（iter ~406200/700000, 22:25 实测）：
 
 | 监控项 | 值 | 判定 |
 |:--|:--|:--|
-| iter | ~406000+/700000（resume from 404000, step ~2000+） | ✅ LR warmup 完成 |
-| step time | avg47≈7.80s（7.56-8.20s range, 方差0.64s） | ✅ gate 12.0s 内 |
-| tok/s | 538k（4,194,304/7.80） | ✅ FP8 blockwise |
-| loss | ~1.97 | ✅ 稳定 |
-| TFLOP/s/card | ~930（MFU 47%） | ✅ |
+| iter | ~406200/700000（resume from 404000, step ~2200+） | ✅ |
+| step time | avg9≈7.74s（7.64-7.98s range） | ✅ gate 12.0s 内 |
+| tok/s | 542k（4,194,304/7.74） | ✅ FP8 blockwise |
+| loss | ~1.98 | ✅ 稳定 |
+| TFLOP/s/card | ~925（MFU 47%） | ✅ |
 | NaN/skip | 0/0 | ✅ |
 | GPU | 8×H100 100%, ~75GB/81GB each | ✅ |
-| SM 时钟 | 1650-1905 MHz（throttle=sw_power_cap, 700W/700W） | ⚠️ 功耗墙降频 |
-| Swap | 7GB/7GB=100% | ⚠️ 满载需清理 |
-| MemAvail | ~1054GB (.29) | ✅ |
-| 版本栈 | PyTorch 2.8.0+cu128 / TE v2.12.0+5671fd36 / CUDA 12.9 / NCCL 2.27.3 | ✅ |
+| SM 时钟 | 1710-1860 MHz avg~1780/1980=90%（sw_power_cap, 684-694W/700W） | 🔴 功耗墙降频 |
+| vmstat si/so | 0/0 | ✅ 无活跃 swap I/O |
+| Load | 23.86 | ✅ 无外部争抢 |
+| 版本栈 | PyTorch 2.8.0+cu128 / TE v2.12.0+5671fd36 / CUDA 12.9 | ✅ |
 
-**🔴 吞吐 600k 调研报告整合完成**（`reports/report_pretrain_throughput_600k_zh.html` 57KB · 中文/0外链/0script）：
-- 口径：GBS=256×seq=16384=4,194,304 tok/step；600k ⇔ step≤6.99s；现状 avg47=7.80s=538k，缺口 −810ms（−10.4%）
-- **14 候选 · 6 方向 · 6 可核验官方来源**（TE v2.13 Release / PyTorch 2.9+2.10 Release / DeepGEMM GitHub / DeepSeek-V3 arXiv / TE GEMM Profiling / Megatron Bridge 文档）
-- **🔴 关键发现**：launcher 支持 5 个 fusion 标志（CE fusion / fp8-wgrad / fp8-dot-product-attention / bias-act fusion / RoPE fusion）但 train.sh **均未传入**——这是最大的低成本提升机会
-- **P0 候选**（低成本高增益）：① kernel fusion 组合（−50~150ms, 15min）② SM 时钟+swap 清理（−50~100ms, 5min）
-- **P1 候选**：① FP8 wgrad+attn（−100~300ms, 20min）② DataLoader 复证（−0~30ms, 15min）
-- **P2 候选**：① TE v2.13 升级（−50~200ms, 45min）② CUDA Graph 重测（−100~300ms, 25min, 历史曾暴跌110K但 TE v2.13 有针对性修复）
-- **P3 候选**：DeepGEMM 集成（−200~500ms, 120min, 工程量大但增益最高）
-- **达标路径**：P0+P1 最乐观叠加 550ms→7.25s/579k（未达标）；需 P2 追回额外 260ms。若 CUDA Graph 在 TE v2.13 下正常工作→**有较大概率达 600k**
+**🔴 吞吐 600k 第四轮调研完成**（`reports/report_pretrain_throughput_600k_zh.html` · 中文/0外链/0script）：
+- **功耗墙定量**：SM avg 1780/1980=90%, −200 MHz → −10~14% 吞吐 = **缺口 80~100%**（NVIDIA 文档每 100MHz 降 5-7%）
+- **PR #2544 修正**：MoE 专用（FP8-Flow-MoE, GroupedLinear/expert dispatch），**不适用于 dense 模型**
+- **代码逐行核验**：dist optim=True(recipe L75) · fp8_wgrad=True(recipe L285) · CE fusion=False · fp8_dot_product_attention=False · CUDA Graph=OFF
+- **环境排除**：vmstat si/so=0（swap 无活跃 I/O）· ps 仅训练+DataLoader（无争抢）· 数据 I/O 非瓶颈
+- **达标路径**：CE fusion(TE v2.14) + CPU 开销优化(#2559,#2724) + CUDA Graph(TE v2.14 #2594) → 减 kernel 数量 → 降功耗峰值 → 提升时钟 → 追回 ~750ms
+- **24 来源 · 8 可核验官方来源**
 
 **下一步**：
 1. **WAITING=0** — 训练健康推进中
-2. Round 2 执行 P0+P1 实验（kernel fusion + FP8 wgrad/attn + 时钟/swap），预计 ~110min（按 SPEC §3 协议：单变量 A/B、每臂 ≥2 重复、≤6h 单轮停训）
+2. 停训实验路径：TE v2.14 编译两机 → 基线重测 → CE fusion → overlap-param-gather → CUDA Graph 试探 → 叠加组合
 3. 继续监控 step/loss/NaN/内存/swap
 4. 下一个 L1 eval=410k（autoqueue，gate=12.0s）
 
 ---
 
-> 📦 #4087（2026-12-03 22:00, 吞吐600k第三轮调研 · 20候选20来源 · iter~405850 step~7.80s · WAITING=0）→ daily-memories/2026-12-03.md
+> 📦 #4088（2026-12-03 22:10, 吞吐600k第三轮调研完成 · 20候选20来源 · iter~405850 step~7.80s · WAITING=0）→ daily-memories/2026-12-03.md
 > 📦 #4086（2026-12-03 21:30, 吞吐600k第二轮深度调研 · 18候选15来源 · iter~405700 step~7.7s · WAITING=0）→ daily-memories/2026-12-03.md
 > 📦 #4085（2026-12-03 21:10, 吞吐600k第一轮调研报告交付 · 14候选15来源 · iter=405560 step~7.71s loss~1.974 · 0NaN/0skip · WAITING=0）→ daily-memories/2026-12-03.md
 > 📦 #4084（2026-12-03 20:56, blockwise FP8 step 1500 · iter=405500 · step~7.71s · loss~1.973 · 0NaN/0skip · WAITING=0）→ daily-memories/2026-12-03.md
