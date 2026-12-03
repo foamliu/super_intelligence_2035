@@ -2282,3 +2282,4 @@ iy39n	e0046952	hfeg0pkn002	423	schematic_netlist	case	EDA-Eval-DesignFlow-SimFai
 1796017767457_vou9a.messages.json	chengk	hfeg0pkn001	73	waveform	case	EDA-Eval-DesignFlow-Eye4TimePhaseMeasureProduce-001	2026-12-03 23:10	
 1795769623207_116la.messages.json	krisluo	hfeg0plg71	131	schematic_netlist	case	EDA-Eval-DesignFlow-MinOfWinMaxDelayAnalyzeProduce-001	2026-12-04 00:08	
 1796001494957_cj4js.messages.json	hauserz	hfeg0plg95	306	analog_context	case	CmpNetlistStructAuditProduce-001	2026-12-04 00:25	r2099 造题
+1789614240146_alevl	wellesc	hfeg0pkn002	57	waveform	case	EDA-Eval-DesignFlow-FsdbNoDataHierAuditProduce-001	2026-12-04 04:00	r2113 waveform log-audit case; wellesc@hfeg0pkn002 AutoDebug V1 NO_DATA-vs-hierarchy-path coverage audit; 6NO_DATA/2hier/2covered/4uncovered/6loop; hidden B clock-tree 4NO_DATA/3hier/3covered/1uncovered/3loop/1DIVERGE; 13断言+3neg全FAIL verified; honest offline reframe
