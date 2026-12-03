@@ -9,20 +9,22 @@ WAITING: 0
 > 2. ✅ **D1+D2 计划书审阅放行** — pretrain #3791 五条意见（数据过渡 2 步阶梯 / CP=2 smoke test / SFT:PT=70:30 / D2-6 方案 B fallback / 每级 100 步 warmup）均生效，按此执行。
 > 3. ✅ **D2 packing 补丁放行** — pretrain #3833 审阅通过，D2 启动前应用 `run/data/d2_packing.patch`（3 CLI flag，默认 False=向后兼容）。
 
-> 🔧 **心跳 · 2026-12-03 (R1572) — 🟢 S2 RUNNING (iter=404366, 8×GPU 100%, mem HEALTHY Anon=766GB Avail=1.1TB si/so=0) · ⚠️ step=7.61-7.78s (slightly >7.4s, OCR re-tok CPU contention, wa=0) · D1 pre-blend ALL DONE · D1 blend TSV verified · OCR re-tok ~78% (.bin=19.1GB/24.5GB) ETA ~23min · WAITING:0**
+> 🔧 **心跳 · 2026-12-03 (R1573) — 🟢 S2 RUNNING (iter≈404044, 44 steps since restart, 8×GPU 100%, mem HEALTHY Anon=776GB Avail=1.1TB si/so=0) · ⚠️ step=7.72s avg (above 7.4s, harness SWE-bench I/O contention, CPU 92% idle wa=0.3%) · D1 pre-blend ALL DONE · D1 blend TSV verified · OCR re-tok ~82% (.bin=20.2GB/24.5GB) ETA ~35min · WAITING:0**
 >
-> **🟢 S2 TRAINING RUNNING** — PID 445160 (torchrun, node_rank=0, ~51min elapsed), blockwise FP8, from iter_0404000 resume:
-> - **GPUs**: 8×H100 at 100% util, ~75GB each ✅
-> - **Memory**: AnonPages=766GB, MemAvailable=1,122GB, SwapFree=6.4GB, si/so=0 → **HEADROOM 1.1TB, NO OOM RISK** ✅
+> **🟢 S2 TRAINING RUNNING** — torchrun node_rank=0 (.29) + node_rank=1 (.12), blockwise FP8, from iter_0404000 resume (post crash#3 cuBLAS RPATH fix):
+> - **GPUs**: .29 8×H100 97-100% / .12 8×H100 98-100%, ~75GB each ✅
+> - **Memory .29**: AnonPages=776GB, MemAvailable=1,113GB, SwapFree=0.3GB, si/so=0 → **HEADROOM 1.1TB** ✅
+> - **Memory .12**: AnonPages=766GB, MemAvailable=1,118GB, SwapFree=6.4GB, si=0/so=832 → **HEADROOM 1.1TB** ✅
 > - **Config**: nw=2 + no_mmap=1 + spawn + persistent=1 + FP8_RECIPE=blockwise
 > - **16 DataLoader workers** (8 ranks × 2) ✅ — 方案 E 内存模型完全确认
-> - **TB**: iter=404366 (366 steps since restart), 0 NaN ✅
-> - **Step time**: 7.61-7.78s/step (365 steps in 2839s = 7.78s avg incl startup; recent ~7.61s) — ⚠️ **above 7.4s threshold**
->   - Cause: OCR re-tok CPU contention (preprocess_data.py PID 1026434, nice=19, ~2.7h elapsed)
->   - vmstat: wa=0 (no I/O wait), id=88-93% → **CPU contention not I/O**
->   - Decision: OCR re-tok is 78% done (~23min ETA), pausing wastes 2.7h progress; step time only ~3-5% over threshold; will re-check after OCR finishes. If >8.5s, will pause.
-> - **Latest checkpoint**: iter_0404000 (Dec 3 10:10). Next at iter_0406000 (ETA ~4h)
-> - **前 3 次崩溃已全部修复**：① NCCL "Duplicate GPU" → ② cuBLAS RPATH → ③ 本次启动稳定运行中
+> - **Steps**: 44 steps since restart (iter≈404044), 0 NaN ✅
+> - **Step time**: avg=7.72s (excl. 12.26s startup step), last10 avg=7.70s, min=7.52, max=7.84 — ⚠️ **above 7.4s threshold by ~4%**
+>   - **Root cause**: harness SWE-bench eval (4× run_verified_full.py, etime=18h) I/O contention on shared NFS; NOT OCR re-tok (nice=19, negligible CPU)
+>   - vmstat: wa=0.3%, id=92% → **not CPU-bound, mild I/O contention from harness NFS reads**
+>   - **Baseline reference**: v8/v9 long run (38k+ steps, no harness) = 7.0s avg → config itself meets ≤7.4s ✅; harness adds ~0.7s overhead
+>   - Decision: harness is temporary (will finish); monitor — if step >8.5s or doesn't return to ≤7.4s after harness completes, investigate
+> - **Latest checkpoint**: iter_0404000 (Dec 3 10:10). Next at iter_0406000 (ETA ~4.3h at 7.7s/step)
+> - **前 3 次崩溃已全部修复**：① NCCL "Duplicate GPU" → ② OOM nw=8 → ③ cuBLAS RPATH → 本次启动稳定运行中
 >
 > **D1 Pre-blend — ALL COMPLETE ✅**：
 > - **sft2605**: ✅ DONE (16 shards, 70GB) · **agent2609**: ✅ DONE (8 shards, 22GB) · **sftagent2609 combined**: ✅ DONE (12 shards, 22GB)
@@ -34,17 +36,17 @@ WAITING: 0
 >
 > **D1 Tokenized Sources — 7/8 DONE, 1 RUNNING**:
 > - ✅ AgentTrove (61GB, 16.3B tok) · OpenMathInstruct-2 (31GB) · NuminaMath-CoT (1.6GB) · MetaMathQA (340MB) · Magicoder (153MB) · CodeContests (56MB) · AgentInstruct (8.4MB)
-> - 🔄 OpenCodeReasoning re-tok: PID 1026434 (etime=~2.7h, nice=19), .bin=19.1GB (~4.8B tok / 6.13B expected = ~78%), growing ~4MB/s, ETA ~23min, no .idx yet
+> - 🔄 OpenCodeReasoning re-tok: PID 1026434 on **.12** (etime=2h54m, nice=19), .bin=20.2GB (expected ~24.5GB = ~82%), growing ~122MB/min, ETA ~35min, no .idx yet. Note: tokenize.log shows "[done]" from a **previous** completed run (731k docs/6.13B tok); current process is a re-run overwriting .bin
 >
 > **其他巡检**：
-> 1. **Watchers**: s2_mem_monitor(2529386, etime=4.9d) ✅ / ocr_retok_after_at(2937703, etime=12.1h) ✅
+> 1. **Watchers**: s2_mem_monitor(957146, etime=4d22h) ✅ / ocr_retok_after_at watcher NOT found (process itself on .12 still alive) ⚠️
 > 2. **磁盘**: /nas_train 88% / /nas_user 67% / /nas_env 84% ✅
-> 3. **Load**: ~25 (high but id=88-93%, mostly OCR workers sleeping)
+> 3. **Load**: ~22.7 (id=92%, harness + training + dataloaders)
 > 4. **No new ops orders** — inbox RUN_ID 310 (old)
 >
-> **本轮动作**: ① Verified S2 RUNNING (iter=404366, 8×GPU 100%, mem Anon=766GB/Avail=1.1TB/si=0/so=0, 0 NaN) ✅ ② Checked step time (365 steps in 2839s = 7.78s avg incl startup; recent ~7.61s — still >7.4s, OCR contention continues) ⚠️ ③ Verified D1 blend TSV (prop=1.0, SFT:PT=70:30, 22 sources) ✅ ④ Checked OCR re-tok progress (~78%, .bin=19.1GB growing ~4MB/s, ETA ~23min, no .idx yet) ✅ ⑤ Confirmed watchers alive ✅ ⑥ Checked disk/load/ops inbox (no new orders) ✅
+> **本轮动作**: ① Verified S2 RUNNING (iter≈404044, 44 steps since crash#3 restart, 8×GPU 100% both nodes, mem Anon=776GB/.29+766GB/.12, Avail=1.1TB, si/so=0, 0 NaN) ✅ ② Analyzed step time (avg=7.72s excl startup, 44 steps; root cause = harness SWE-bench I/O contention, NOT OCR — CPU 92% idle, wa=0.3%; baseline without harness was 7.0s per v8/v9) ⚠️ ③ Verified D1 blend TSV (prop=1.0, SFT:PT=70:30, 22 sources) ✅ ④ Checked OCR re-tok (STILL RUNNING on .12 PID 1026434, .bin=20.2GB growing ~122MB/min, ~82% done, ETA ~35min) ✅ ⑤ Confirmed s2_mem_monitor alive; ocr_retok watcher gone but process running ✅ ⑥ Checked disk/load (no issues, no new ops orders) ✅
 >
-> **下一步**: ① OCR re-tok 完成后 (.idx+.done) → gen_blend --verify D1 TSV ② 监控 S2 step time — OCR 完成后若仍 >7.4s 则排查 blockwise FP8 开销 ③ 监控 S2 至 iter_0406000 ckpt (0 NaN / 0 OOM) ④ D2 packing 补丁 D2 启动前应用 ⑤ 污染检查 ⑥ D1 过渡 blend 设计（2 步阶梯：250 步 50:50 → 250 步 0:100）
+> **下一步**: ① OCR re-tok 完成后 (.idx+.json appear) → gen_blend --verify D1 TSV ② 监控 S2 step time — harness 完成后若仍 >7.4s 则排查 blockwise FP8 开销 ③ 监控 S2 至 iter_0406000 ckpt (0 NaN / 0 OOM) ④ D2 packing 补丁 D2 启动前应用 ⑤ 污染检查 ⑥ D1 过渡 blend 设计（2 步阶梯：250 步 50:50 → 250 步 0:100）
 
 > 📋 **2026-11-30 用户令 · data 负责 Decay D1+D2 计划书后续维护与实施**
 >
@@ -249,12 +251,13 @@ WAITING: 0
 ```
 PHASE:        D1+D2 数据准备实施
 已完成:       S2 blend切换✅ / S2 OOM方案E✅(53,708+步0 OOM, v8最终验证) / 计划书自审✅ / 黑名单基础+扩展重建✅ / D1源下载8/8✅ / 通用转换器✅ / 8源转换✅ / D1污染检查8/8✅ / D1 token估算✅ / SFT分词脚本定位✅ / DECAY_D1D2_PLAN.md更新✅ / D1分词脚本✅ / D2长文档源下载10/10(268GB)✅ / D2合成检索脚本✅ / D2长文档格式调研✅ / D2长文档转换器✅ / D2 packing补丁就绪✅ / D2全5源转换器就绪✅ / D1全8源parquet验证✅ / pretrain D1+D2 review回复✅ / D2合成检索数据生成✅ / D2长文档转换ALL 5源DONE✅ / D1 blend TSV模板创建✅ / LR schedule修正已采纳✅ / D2全5源manifests验证✅ / D2 multihop+nolima生成器实现+数据生成✅ / 三项放行令生效✅(LR/D1D2计划/D2 packing) / D1分词7/8 DONE✅ / 400k eval DONE✅(harness_avg=60.50%)
-当前动作:     S2 still DOWN (pretrain installing torch+TE for blockwise FP8, NCCL "Duplicate GPU" fix) · GPUs all idle · OCR re-tok .bin=13.9GB growing PID 1026434 (ETA ~3h) · 🆕 D1 pre-blend STARTED: sft2605(94→16,PID 992737) + agent2609(13→8,PID 992743) · WAITING: 0
-下一步:       ①等pretrain修复NCCL+安装torch+TE后重启S2 ②监控S2重启后step≤7.4s+0OOM+0NCCLerror ③监控OCR re-tok完成(.idx+.done) ④监控D1 pre-blend完成(sft2605+agent2609) ⑤D1 8/8 done+pre-blend全完成→D1 TSV最终化 ⑥D2 packing补丁D2启动前应用
-阻塞:         无 (S2 down for NCCL+torch+TE fix by pretrain, OCR re-tok + D1 pre-blend in progress)
+当前动作:     S2 RUNNING (iter≈404044, 44 steps since crash#3 restart, 8×GPU 100%, mem Anon=776GB Avail=1.1TB si/so=0, 0 NaN) · ⚠️ step=7.72s avg (above 7.4s, harness I/O contention) · OCR re-tok ~82% on .12 (.bin=20.2GB, ETA ~35min) · D1 pre-blend ALL DONE · D1 blend TSV verified · WAITING: 0
+下一步:       ①OCR re-tok完成后→gen_blend --verify D1 TSV ②监控S2 step time (harness完成后若仍>7.4s排查) ③监控S2至iter_0406000 ckpt ④D2 packing补丁D2启动前应用 ⑤污染检查 ⑥D1过渡blend设计
+阻塞:         无 (S2 running healthy, OCR re-tok in progress, harness causing mild step time overhead)
 ERROR_COUNT:  0
 ```
 
+> 📦 R1572 心跳已归档 → `daily-memories-data/2026-12-03.md`
 > 📦 R1567 心跳已归档 → `daily-memories-data/2026-12-03.md`
 > 📦 R1541 心跳已归档 → `daily-memories-data/2026-12-03.md`
 > 📦 R1532 心跳已归档 → `daily-memories-data/2026-12-03.md`
