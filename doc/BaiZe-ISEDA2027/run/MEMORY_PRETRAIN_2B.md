@@ -30,27 +30,53 @@ WAITING: 1
 >
 > **WAITING=1**：等 pretrain 执行完毕（停止训练 + 改配置 + resume + 验证 100 步）后回报。
 
-## 进度快照（#4046 · 2026-12-03 13:23）
+## 进度快照（#4047 · 2026-12-03 13:28）
 
-**S2 训练 RESTART#4 from iter_0404000 · FP8 DISABLED · bf16_mixed only ✅ 健康运行中**：
-- **当前状态**：iter =404440/700000（+440 steps since restart@404000）· step time avg10≈8.15s（bf16_mixed 稳态 8.0-8.3s）· loss≈1.452（近期 1.43-1.47 稳定）· GPU TFLOP 874-899 · **0 NaN / 0 skip** · GPU 8/8 99-100% ~77GB/81GB · NCCL connected ✅ · .29 avail=1124G swap=7G si/so=0 load=22.82。
-- **训练进程**：PID 102441 (train.sh s1) + torchrun 2-node (.29 rank1 前台 + .12 rank0 后台 SSH)，etimes 3938s（12:17:30 启动），健康。
-- **证据**：`/tmp/baize_s1_baize2b_worker.log`（.29 rank1）：last `iteration 404440/700000 ... lm loss: 1.472851E+00 ... 0 nan ... 0 skip`；`/tmp/baize_s1_baize2b_master.log`（.12 rank0 via SSH）：last `Step Time : 8.17s GPU utilization: 887.5TFLOP/s/GPU`；ckpt load `at iteration 404000`；grep nan/skip = 0 events。
-- **LR warmup**：440/2000 → LR=2.2e-4 → peak 1e-3 @ iter 406000（ETA (406000-404440)/8.15s ≈ 1560 steps ≈ 3.5h → ~17:00）。
+### 🔴 BLOCKER — blockwise FP8 不可用（CUDA 12.8 < 12.9 硬性要求）
 
-**✅ 跨线协调 RESOLVED — data AT throttle watcher v6 正常工作**：
-- data R1527 确认：v6 throttle watcher 工作正常（step avg=8180ms < 10000ms → AT running），AgentTrove 分词持续推进（file 26/37, ETA 3-4h）。
-- D1 数据准备：6/8 .bin+.idx+.done done，AgentTrove running，OpenCodeReasoning queued（待 AT 完成后自动续跑）。
+**用户令要求**：停 bf16 → 改 blockwise FP8（`bf16_with_fp8_subchannel_scaling_mixed`）→ 从 404k resume。
 
-**L1 评测**：**400k DONE ✅ harness_avg=60.50%** | 390k=60.62% | eval_next=410k（autoqueue alive PID 1498708, gate=12.0s, idle, log `/tmp/baize_l1_autoqueue_continuous.log`）| 410k ETA ≈ 5560 steps × 8.15s ≈ 12.6h → ~02:00 Dec 4
+**调查结论**：blockwise FP8 **无法在当前平台启动**（非运行时崩溃，是初始化即失败）。
 
-**待决策（✅ 全部放行 · 2026-12-02 用户令）**：D1 LR 1e-3→1e-5(100x) / D2 1e-5 恒定 / D2-6 YaRN 5e-6(200步) — 已放行 | D1+D2 计划书 #3791 五条意见 — 已放行 | D2 packing 补丁 #3833 审阅通过 — 已放行
+**证据**（复现命令）：
+```bash
+CUDA_VISIBLE_DEVICES=0 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python -c \
+  'import transformer_engine.pytorch as te; a, r = te.is_fp8_block_scaling_available(return_reason=True); print(f"available={a} reason={r}")'
+# 输出：available=False reason=FP8 block scaled GEMM requires compute capability 9.0 or higher and CUDA >= 12.9.
+```
 
-**当前动作**：① 只读监控 S2 restart#4 健康（iter 404440, step ~8.15s, loss ~1.45, 0 NaN/skip, GPU 99-100%）② autoqueue idle 确认（next=410k, PID 1498708 alive）③ vmstat si/so=0 确认 ④ commit + push。
+**平台事实**：
+| 组件 | 值 | blockwise 要求 | 状态 |
+|:--|:--|:--|:--|
+| GPU | H100 (sm90) | sm90+ | ✅ |
+| CUDA toolkit | 12.8 (`nvcc --version`) | ≥12.9 | ❌ |
+| TE 版本 | 2.12.0+5671fd36 | — | ✅ 有 `Float8BlockQuantizer` 类 |
+| `is_fp8_block_scaling_available()` | False | True | ❌ |
+| MXFP8 | False (needs sm100/Blackwell) | — | ❌ |
+| tensorwise FP8 | True（但 iter 404205 确定性 overflow 崩溃） | — | ⚠️ |
+| CUDA 12.9+ 已安装 | 否（`ls /usr/local/cuda-12.9*` = 空） | — | ❌ |
+| P-9.9 历史记录 | `baize_p99_armB_fp8_tensorwise.sh` L3 注释：「blockwise 需要 CUDA >= 12.9，我们 CUDA 12.8 不满足 → AssertionError」 | — | 印证 |
 
-**下一步**：① 监控 LR warmup 完成 @406k（ETA ~17:00）→ LR peak 1e-3；② 406k ckpt save（ETA ~17:00）；③ 410k eval auto-pick（gate=12.0s, ETA ~02:00 Dec 4）；④ S2 完成 ETA ~Dec 31（295560 steps × 8.15s ≈ 27.9d）；⑤ D1/D2 follows S2 completion
+**决策**：**未停止健康训练**。blockwise FP8 连初始化都无法通过（TE 在 GEMM 注册阶段即检查 CUDA 版本并拒绝），停训练再试只会得到 AssertionError + 空白 GPU 时间。用户令预期「blockwise 可能崩溃」，但实际情况比崩溃更严重——**平台根本不支持**。
+
+**bf16 训练继续健康运行**（未停）：
+- iter =404440/700000（+440 since restart@404000）· step avg10≈8.15s · loss≈1.452 · **0 NaN / 0 skip** · GPU 8/8 99-100% · PID 102441 alive。
+- LR warmup 440/2000 → peak 1e-3 @406k ETA ~17:00。
+
+**待运维决策（三个选项）**：
+- **A. 升级 CUDA 到 12.9+**：系统级操作，需安装 `/usr/local/cuda-12.9`（或 conda 装 cudatoolkit 12.9），可能需重编 TE。升级后 blockwise FP8 即可用。
+- **B. 修复 tensorwise FP8 overflow**：iter 404205 确定性崩溃（特定 data batch 触发），可尝试：① skip 该 batch ② 更激进 gradient clipping ③ amax `max` algo + history=1（每步重算）。
+- **C. 继续 bf16_mixed**：step ~8.15s（vs FP8 ~7.4s，+0.75s/step），S2 ETA ~Dec 31（vs FP8 ~Dec 25）。接受性能损失。
+
+**L1 评测**：400k DONE 60.50% | eval_next=410k（autoqueue PID 1498708 idle, gate=12.0s）。
+
+**当前动作**：① 报告 blockwise FP8 平台 blocker（CUDA 12.8<12.9）② 未停 bf16 健康 training ③ 等运维决策 ④ commit + push。
+
+**下一步**：① 等运维回复（A/B/C 选一）② 如选 A（CUDA 升级）→ 协助验证 blockwise 可用后再停训练切换 ③ 如选 B → 实施 tensorwise FP8 overflow 修复 ④ 如选 C → 继续 bf16 监控 ⑤ LR warmup @406k ETA ~17:00 ⑥ 410k eval auto-pick ETA ~02:00 Dec 4
 
 ---
+
+> 📦 #4046（2026-12-03 13:23, read-only monitoring S2 restart#4 healthy iter 404440 step avg10 8.15s loss 1.452 0NaN/0skip + vmstat si/so=0 + autoqueue idle next=410k · MEMORY 30.6KB）→ daily-memories/2026-12-03.md
 
 > 📦 #4045（2026-12-03 13:16, read-only monitoring S2 restart#4 healthy iter 404390 step avg10 8.20s loss 1.457 0NaN/0skip + data AT throttle RESOLVED · MEMORY 27.9KB）→ daily-memories/2026-12-03.md
 
