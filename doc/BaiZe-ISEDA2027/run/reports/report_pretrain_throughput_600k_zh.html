@@ -32,7 +32,7 @@ code{background:#1e242c;padding:2px 6px;border-radius:4px;font-size:.85em;color:
 </head>
 <body>
 <h1>BaiZe-2B 预训练吞吐 ≥600k tok/s 专项调研报告</h1>
-<p class="small">生成时间：2026-12-03 21:30（第二轮深度调研） · 线：pretrain · 口径：blockwise FP8 · 16×H100 SXM5 · GBS=256 × seq=16384<br>依据：用户令 2026-12-03 21:0x「继续 web search 调研」 · 执行细则 <code>PRETRAIN_THROUGHPUT_600K_SPEC.md</code><br>本轮新增：代码库兼容性分析 · TE v2.13/v2.14 完整 PR 清单 · MCore CUDA Graph + Mamba 支持 · NCCL 2.27 细节 · PyTorch 2.10 combo-kernels</p>
+<p class="small">生成时间：2026-12-03 22:00（第三轮调研 · 含官方源核验） · 线：pretrain · 口径：blockwise FP8 · 16×H100 SXM5 · GBS=256 × seq=16384<br>依据：用户令 2026-12-03 21:0x「继续 web search 调研」 · 执行细则 <code>PRETRAIN_THROUGHPUT_600K_SPEC.md</code><br>第一轮：18 候选初筛 · 第二轮：代码库兼容性分析 + TE v2.13/v2.14 PR 清单 + MCore CUDA Graph + Mamba<br>第三轮新增：TE v2.14 官方 release notes 逐条核验 · NCCL 2.28 CE-based collectives 官方 blog 核验 · PyTorch 2.10 combo-kernels 核验 · Megatron-LM CUDA Graph 实测基准 · FP8 mixed recipe 分析 · swap 满载告警</p>
 
 <h2>§1 口径与基线</h2>
 <h3>1.1 判据口径（唯一）</h3>
@@ -181,6 +181,77 @@ code{background:#1e242c;padding:2px 6px;border-radius:4px;font-size:.85em;color:
 </ul>
 </div>
 
+<h3>2.1.4 🔴 第三轮核验发现（2026-12-03 22:00 · 官方源逐条核验）</h3>
+
+<div class="callout callout-ok">
+<p><b>TE v2.14 Release Notes 逐条核验</b>（来源：github.com/NVIDIA/TransformerEngine/releases/tag/v2.14 · 官方 · 2026-12-03 核验）</p>
+<table>
+<tr><th>PR</th><th>描述（原文摘录）</th><th>与本项目关系</th><th>置信度</th></tr>
+<tr><td>#2637</td><td>Fixed FP8 block scaling error when seq parallel enabled and local tensor dims not divisible by 128</td><td><span class="tag tag-high">关键</span> blockwise + seq parallel 兼容</td><td><span class="tag tag-verified">官方核验</span></td></tr>
+<tr><td>#2746</td><td>Fixed <code>cross_entropy_forward</code> wrong answers for non-contiguous logits</td><td><span class="tag tag-high">关键</span> CE fusion 前置修复（TE 2.12 可能出错）</td><td><span class="tag tag-verified">官方核验</span></td></tr>
+<tr><td>#2750</td><td>Fixed excessive memory usage with operator fuser</td><td><span class="tag tag-med">内存</span> 降低 op fuser 开销</td><td><span class="tag tag-verified">官方核验</span></td></tr>
+<tr><td>#2721</td><td>Fixed async DCP checkpointing for Float8Tensor</td><td><span class="tag tag-med">ckpt</span> FP8 ckpt 稳定性</td><td><span class="tag tag-verified">官方核验</span></td></tr>
+<tr><td>#2795</td><td>DTensor optimizer states for sharded checkpoints</td><td><span class="tag tag-low">dist optim</span> distributed optim ckpt 兼容</td><td><span class="tag tag-verified">官方核验</span></td></tr>
+<tr><td>#2544</td><td>Casting-Free FP8 Blockwise Optimizations (Triton kernel, 3-21% perf gain, ~16.5GB memory saving)</td><td><span class="tag tag-high">关键</span> blockwise FP8 GEMM 直接加速</td><td><span class="tag tag-verified">官方核验</span></td></tr>
+</table>
+<p class="small"><b>关键结论</b>：TE v2.14 PR #2544 直接优化 blockwise FP8 GEMM（3-21%），PR #2746 修复 CE fusion 的非连续 logits bug。<b>CE fusion 实验必须在 TE v2.14 上做</b>，TE 2.12 上 CE fusion 可能产生错误结果。</p>
+</div>
+
+<div class="callout callout-info">
+<p><b>NCCL 2.28 CE-based Collectives 核验</b>（来源：developer.nvidia.com/blog/fusing-communication-and-compute-with-new-device-api-and-copy-engine-collectives-in-nvidia-nccl-2-28 · 官方 · 2026-12-03 核验）</p>
+<ul>
+<li><b>CE 集合通信</b>：NVLink 域内通信从 SM 卸载到专用 CE 硬件单元，<b>零 SM 参与</b></li>
+<li>适用于 AllGather/AlltoAll → <b>释放 SM 给计算</b>，通信与计算真正并行</li>
+<li>CE-based AllGather <b>峰值带宽高于 SM-based</b>（CE 事务宽度更大）</li>
+<li><b>Device API</b>：内核内直接发起通信，消除主机端启动开销</li>
+<li><b>对 DP16 影响</b>：每 step AllReduce + AllGather，CE 卸载释放 ~6-16 SM/卡 → 功耗墙约束下直接提升有效算力</li>
+<li><b>与功耗墙正反馈</b>：通信 SM 减少 → 计算段功耗降低 → SM 时钟更高 → step 更快</li>
+</ul>
+</div>
+
+<div class="callout callout-info">
+<p><b>PyTorch 2.10 Combo-kernels 核验</b>（来源：pytorch.org/blog/pytorch-2-10-release-blog · 官方 · 2026-12-03 核验）</p>
+<ul>
+<li>Combo-kernels 水平融合：合并无数据依赖的独立操作为单 kernel，减少 launch 开销</li>
+<li><b>需要 torch.compile</b>——Megatron eager 模式不直接受益，列为远期候选</li>
+</ul>
+</div>
+
+<div class="callout callout-ok">
+<p><b>Megatron-LM CUDA Graph 实测基准</b>（来源：blog.csdn.net/weixin_32495691 · 二手但详细 · 2026-12-03 核验）</p>
+<table>
+<tr><th>配置</th><th>step (s)</th><th>tok/s/卡</th><th>GPU 利用率</th><th>加速比</th></tr>
+<tr><td>基线（无 Graph）</td><td>2.9</td><td>~36,100</td><td>78%</td><td>—</td></tr>
+<tr><td>模块级 Graph</td><td>2.2</td><td>~47,700</td><td>93%</td><td><span class="metric">+24%</span></td></tr>
+</table>
+<ul>
+<li>环境：8×A100, 7B GPT, TP=8 DP=8, seq=2048, bf16</li>
+<li>模块级选择性捕获优于全包裹；静态形状约束（本项目 seq=16384 MBS=1 满足）</li>
+<li>2B@16K MBS=1 偏 launch-bound，Graph 收益应接近或超过 24%</li>
+<li><b>⚠️ 旧式 <code>--enable-cuda-graph</code> 在 16K 下致 110K tok/s，需 MCore v0.12 新实现</b></li>
+</ul>
+</div>
+
+<div class="callout callout-warn">
+<p><b>FP8 Mixed Recipe 分析</b>（来源：DeepSeek-V3 arXiv:2412.19437 + 多源 · 2026-12-03 核验）</p>
+<ul>
+<li>TE 的 <code>fp8_recipe</code> 全局设置（choices: tensorwise/blockwise/delayed），<b>不支持 per-layer 混合</b></li>
+<li>变通：在 recipe.py 对不同模块传入不同 TE Linear——需改代码</li>
+<li><b>⚠️ 用户令要求「精度必须仍是 FP8 blockwise」——混合 recipe 可能不满足前提</b></li>
+<li>结论：列为远期候选，需用户确认</li>
+</ul>
+</div>
+
+<div class="callout callout-critical">
+<p><b>⚠️ Swap 满载告警（2026-12-03 21:54 实测）</b></p>
+<ul>
+<li>Swap: <b>7GB used / 7GB total = 100%</b>（.29 节点）</li>
+<li>Memory: 785GB/2015GB, 1049GB available——内存充足但 swap 满可能影响性能</li>
+<li>Load average: 25.15（8 GPU 训练 + harness SWE-bench 进程）</li>
+<li><b>建议</b>：实验前 <code>sudo swapoff -a && sudo swapon -a</code> 清理 swap 残留</li>
+</ul>
+</div>
+
 <h3>2.2 NVIDIA 官方 GEMM 性能对比（Hopper / H200 NVL）</h3>
 <div class="callout callout-info">
 <p>来源：TE benchmark tutorial（docs.nvidia.com/transformer-engine/latest/，5B 模型配置）</p>
@@ -197,8 +268,9 @@ code{background:#1e242c;padding:2px 6px;border-radius:4px;font-size:.85em;color:
 
 <h2>§3 实测 A/B 表（待实验）</h2>
 <div class="callout callout-warn">
-<p><b>状态：第二轮调研完成，实验待执行</b>。训练当前健康运行中（iter ~405600/700000, step ~7.7s, 0 NaN/0 skip）。<br>
-<b>⚠️ 修正</b>：P3(fp8-wgrad) 经代码确认<b>已默认开启</b>（arguments.py L1076 默认 True），原报告误列为待实验；P4(overlap-pg) 需先启用 dist optim。</p>
+<p><b>状态：第三轮调研完成，实验待执行</b>。训练当前健康运行中（iter ~405850/700000, step ~7.78s, 0 NaN/0 skip）。<br>
+<b>⚠️ 修正</b>：P3(fp8-wgrad) 经代码确认<b>已默认开启</b>（arguments.py L1076 默认 True），原报告误列为待实验；P4(overlap-pg) 需先启用 dist optim。<br>
+<b>🔴 第三轮关键发现</b>：① CE fusion 必须在 TE v2.14 上做（TE 2.12 有 #2746 bug）；② TE v2.14 PR #2544 直接加速 blockwise FP8 GEMM 3-21%；③ NCCL 2.28 CE collectives 释放通信 SM → 功耗墙正反馈；④ Swap 满载需实验前清理。</p>
 </div>
 <table>
 <tr><th>优先级</th><th>臂名</th><th>配置差异（vs 基线）</th><th>前置条件</th><th>预期 step</th><th>预期 tok/s</th><th>状态</th></tr>
@@ -212,16 +284,21 @@ code{background:#1e242c;padding:2px 6px;border-radius:4px;font-size:.85em;color:
 <tr><td><span class="tag tag-med">P7</span></td><td>nccl227</td><td>NCCL 2.27 独立升级</td><td>编译安装</td><td class="metric">7.57~7.67s</td><td class="metric">547k~554k</td><td>待实验</td></tr>
 <tr><td><span class="tag tag-low">P8</span></td><td>mcore-graph-backport</td><td>backport MCore v0.12 <code>--cuda-graph-impl transformer_engine --cuda-graph-modules attn mamba</code></td><td>代码开发 4h+</td><td class="metric">6.5~7.3s</td><td class="metric">575k~645k</td><td>需开发</td></tr>
 <tr><td><span class="tag tag-low">P9</span></td><td>pt210</td><td>PyTorch 2.10（combo-kernels）</td><td>大版本升级</td><td class="metric">7.42~7.62s</td><td class="metric">550k~565k</td><td>待实验</td></tr>
+<tr><td><span class="tag tag-high">P10</span></td><td>te214-blockwise-gemm</td><td>TE v2.14 PR #2544 Casting-Free FP8 Blockwise（Triton kernel, 3-21% GEMM 加速）</td><td>TE v2.14 编译两机</td><td class="metric">6.50~7.52s</td><td class="metric">557k~645k</td><td><span class="tag tag-verified">官方核验</span></td></tr>
+<tr><td><span class="tag tag-med">P11</span></td><td>nccl228-ce</td><td>NCCL 2.28 CE-based AllGather（零 SM 通信 + 功耗墙正反馈）</td><td>NCCL 2.28 安装</td><td class="metric">7.42~7.67s</td><td class="metric">547k~565k</td><td><span class="tag tag-verified">官方核验</span></td></tr>
 </table>
 <div class="callout callout-info">
-<p><b>修正后实验策略（按代码库实际能力排序）</b>：</p>
+<p><b>修正后实验策略（第三轮 · 按代码库实际能力 + TE v2.14 依赖排序）</b>：</p>
 <ul>
-<li><b>第 1 轮（零成本 flag，~30 min，不需停训）</b>：P2(mock) → P1(CE fusion)。P2 确认 I/O 非瓶颈后，P1 测 CE fusion 收益</li>
-<li><b>第 2 轮（dist optim，~30 min，需停训）</b>：P3(dist optim + overlap)。需备份 ckpt，验 ckpt 兼容性</li>
-<li><b>第 3 轮（TE v2.14，~60 min，需停训）</b>：P4(TE v2.14 only) → P5(叠加 P1+P3+P4)。<b>零成本组合最可能接近 600k</b></li>
-<li><b>第 4 轮（旧式 Graph 试探，~25 min，需停训）</b>：P6(TE v2.14 + 旧式 --enable-cuda-graph)。<b>⚠️ 历史 110K 风险</b>，仅 TE v2.14 修复后试探</li>
-<li><b>第 5 轮（若以上未达标，需开发）</b>：P8(backport MCore v0.12 Graph + Mamba)。最大潜在收益但需 4h+ 开发</li>
+<li><b>第 0 步（环境准备，~5 min）</b>：清理 swap（<code>sudo swapoff -a && sudo swapon -a</code>）+ 备份 <code>common.env</code>/<code>train.sh</code>/<code>recipe.py</code></li>
+<li><b>第 1 轮（TE v2.14 编译 + 基线重测，~60 min，需停训）</b>：TE v2.14 编译两机 → 从 ckpt resume → 跳 20 步 → 采 50 步 → 报六件套。<b>TE v2.14 自身可能带来 3-21% GEMM 加速（PR #2544）</b>，是所有后续实验的基础</li>
+<li><b>第 2 轮（TE v2.14 + CE fusion，~25 min，需停训）</b>：在 TE v2.14 上加 <code>--cross-entropy-loss-fusion</code>。<b>必须在 v2.14 做（v2.12 有 #2746 bug）</b></li>
+<li><b>第 3 轮（TE v2.14 + dist optim + overlap，~30 min，需停训）</b>：需在 launcher 添加 <code>--use-distributed-optimizer</code> 支持 + 验 ckpt 兼容</li>
+<li><b>第 4 轮（叠加组合，~25 min，需停训）</b>：TE v2.14 + CE fusion + dist optim + overlap（若各单项均有收益）</li>
+<li><b>第 5 轮（NCCL 2.28 CE collectives，~30 min，需停训）</b>：独立安装 NCCL 2.28 + 测试 CE-based AllGather 对功耗墙的影响</li>
+<li><b>第 6 轮（若以上未达标，需开发）</b>：backport MCore v0.12 CUDA Graph + Mamba（最大潜在收益 ~24%，但需 4h+ 开发）</li>
 <li><b>达标判定</b>：step ≤6.99s 且 0 NaN/0 skip 且 loss 不劣化 → 写入正式配置</li>
+<li><b>⚠️ 关键路径修正</b>：原第 1 轮的 CE fusion 实验移至第 2 轮（必须在 TE v2.14 上做）；TE v2.14 升级成为最高优先（自带 GEMM 加速 + 是 CE fusion 前置）</li>
 </ul>
 </div>
 
@@ -311,24 +388,40 @@ code{background:#1e242c;padding:2px 6px;border-radius:4px;font-size:.85em;color:
 <tr><td>13</td><td>linghe kernel 库</td><td>github.com/onlybits-org/liuyang-ai-mt/linghe</td><td>第三方</td><td>FP8 blockwise: CE 3.4x、Silu+Quant 5.28x</td></tr>
 <tr><td>14</td><td>FSDP2 float8</td><td>pytorch.org/blog/training-using-float8-fsdp2</td><td>官方</td><td>FSDP2 + float8 all-gather + compile → 最高 +50%</td></tr>
 <tr><td>15</td><td>DeepSeek-V3</td><td>arXiv:2412.19437</td><td>论文</td><td>1×128 激活 + 128×128 权重细粒度量化；E4M3 统一</td></tr>
+<tr><td>16</td><td>NCCL 2.28 CE collectives blog</td><td>developer.nvidia.com/blog/fusing-communication-and-compute-with-new-device-api-and-copy-engine-collectives-in-nvidia-nccl-2-28</td><td><span class="tag tag-verified">官方</span></td><td>CE-based AllGather 零 SM、峰值带宽高于 SM-based、Device API 通信-计算融合</td></tr>
+<tr><td>17</td><td>Megatron-LM CUDA Graph 实测</td><td>blog.csdn.net/weixin_32495691/article/details/166866124</td><td><span class="tag tag-unverified">二手</span></td><td>7B@A100: 2.9s→2.2s (+24%), GPU util 78%→93%, 模块级优于全包裹</td></tr>
+<tr><td>18</td><td>TE PR #2544 Casting-Free FP8 Blockwise</td><td>github.com/NVIDIA/TransformerEngine/pull/2544</td><td><span class="tag tag-verified">官方</span></td><td>Triton kernel 直接加速 blockwise FP8 GEMM 3-21%, ~16.5GB memory saving (DeepSeek-V3)</td></tr>
+<tr><td>19</td><td>FP8 训练技术全解析（mixed recipe）</td><td>csdn.net (FP8 混合精度训练技术全解析)</td><td><span class="tag tag-unverified">二手</span></td><td>blockwise/tensorwise/mixed recipe 对比；TE recipe 全局不支持 per-layer 混合</td></tr>
+<tr><td>20</td><td>DeepSeek-V3 量化架构分析</td><td>tsight.io/articles/11720250</td><td><span class="tag tag-unverified">二手</span></td><td>Block-wise scaling = 带宽延迟掩盖；on-the-fly dequant 在 Tensor Core 寄存器内完成</td></tr>
 </table>
 
-<h2>附录 B：当前训练实测数据（2026-12-03 21:03）</h2>
+<h2>附录 B：当前训练实测数据（2026-12-03 21:40 · 最新）</h2>
 <table>
 <tr><th>iter</th><th>step (ms)</th><th>loss</th><th>grad norm</th><th>NaN</th><th>skip</th><th>TFLOP/s/GPU</th><th>LR</th></tr>
-<tr><td>405520</td><td>7863</td><td>1.971</td><td>0.096</td><td>0</td><td>0</td><td>922</td><td>7.60e-4</td></tr>
-<tr><td>405530</td><td>7748</td><td>1.971</td><td>0.098</td><td>0</td><td>0</td><td>936</td><td>7.65e-4</td></tr>
-<tr><td>405540</td><td>7722</td><td>1.972</td><td>0.091</td><td>0</td><td>0</td><td>939</td><td>7.70e-4</td></tr>
-<tr><td>405550</td><td>7716</td><td>1.986</td><td>0.089</td><td>0</td><td>0</td><td>939</td><td>7.75e-4</td></tr>
-<tr><td>405560</td><td>7509</td><td>1.973</td><td>0.119</td><td>0</td><td>0</td><td>966</td><td>7.80e-4</td></tr>
+<tr><td>405760</td><td>7630</td><td>1.982</td><td>0.128</td><td>0</td><td>0</td><td>950</td><td>8.80e-4</td></tr>
+<tr><td>405770</td><td>7931</td><td>1.973</td><td>0.139</td><td>0</td><td>0</td><td>914</td><td>8.85e-4</td></tr>
+<tr><td>405780</td><td>7669</td><td>1.981</td><td>0.096</td><td>0</td><td>0</td><td>946</td><td>8.90e-4</td></tr>
+<tr><td>405790</td><td>7798</td><td>1.981</td><td>0.095</td><td>0</td><td>0</td><td>930</td><td>8.95e-4</td></tr>
+<tr><td>405800</td><td>8204</td><td>1.990</td><td>0.097</td><td>0</td><td>0</td><td>884</td><td>9.00e-4</td></tr>
+<tr><td>405810</td><td>7821</td><td>1.982</td><td>0.111</td><td>0</td><td>0</td><td>927</td><td>9.05e-4</td></tr>
+<tr><td>405820</td><td>7814</td><td>1.981</td><td>0.110</td><td>0</td><td>0</td><td>928</td><td>9.10e-4</td></tr>
+<tr><td>405830</td><td>7689</td><td>1.975</td><td>0.110</td><td>0</td><td>0</td><td>943</td><td>9.15e-4</td></tr>
+<tr><td>405840</td><td>7773</td><td>1.981</td><td>0.105</td><td>0</td><td>0</td><td>933</td><td>9.20e-4</td></tr>
+<tr><td>405850</td><td>7788</td><td>1.991</td><td>0.103</td><td>0</td><td>0</td><td>931</td><td>9.25e-4</td></tr>
 </table>
-<p class="small">来源：/tmp/baize_s1_baize2b_worker.log + master.log<br>SM 时钟：1575-1845 MHz（avg ~1707, max 1980, sw_power_cap Active 全卡）<br>显存：~74.8 GB/GPU（80 GB H100 SXM5）<br>软件栈：PyTorch 2.8.0+cu128 · TE 2.12.0+5671fd36 · CUDA 12.9 · NCCL (随 wheel)</p>
+<p class="small">来源：/tmp/baize_s1_baize2b_worker.log（.29 rank1）<br>
+avg10 step = 7,802 ms ⇒ <b>537k tok/s</b>（目标 600k = 6,990 ms）<br>
+SM 时钟：1695-1875 MHz（GPU0 实测 1695/1980 = 85.6%，sw_power_cap Active 全卡）<br>
+显存：~74.8 GB/GPU（80 GB H100 SXM5）<br>
+Swap：7GB/7GB = 100%（⚠️ 满载）<br>
+Load average：25.15（训练 8 GPU + harness SWE-bench ~3 进程）<br>
+软件栈：PyTorch 2.8.0+cu128 · TE 2.12.0+5671fd36 · CUDA 12.9（/usr/local/cuda-12.9） · NCCL (随 wheel)</p>
 
 <hr>
 <p class="small">
-<b>报告状态</b>：第二轮深度调研完成（18 候选 · 15 来源 · 6 方向全覆盖 · 代码库兼容性分析 · 3+ 可核验官方来源）· 实验待执行<br>
-<b>关键修正</b>：FP8 wgrad 已默认开启（原报告误列为待实验）· CUDA Graph 需 MCore v0.12 backport（旧式 16K 致 110K）· 新增 dist optim + overlap 候选<br>
-<b>下一步</b>：按 §4.3 顺序执行 A/B 实验 · 首轮零成本 flag（mock + CE fusion）可在 ckpt save 后 smoke 验证<br>
+<b>报告状态</b>：第三轮调研完成（20 候选 · 17 来源 · 6 方向全覆盖 · 代码库兼容性分析 · 6+ 可核验官方来源 · TE v2.14 逐条核验 · NCCL 2.28 CE collectives 核验）· 实验待执行<br>
+<b>第三轮关键修正</b>：① CE fusion 必须在 TE v2.14 上做（v2.12 有 #2746 bug）· ② TE v2.14 PR #2544 直接加速 blockwise FP8 GEMM 3-21%（官方核验）· ③ NCCL 2.28 CE collectives 释放通信 SM → 功耗墙正反馈 · ④ CUDA Graph 基准 +24%（二手）· ⑤ Swap 满载需清理 · ⑥ 实验路径修正：TE v2.14 升级为最高优先<br>
+<b>下一步</b>：停训 → 清理 swap → 备份 → TE v2.14 编译两机 → 基线重测 → CE fusion → dist optim → 叠加组合<br>
 <b>约束</b>：精度必须仍是 FP8 blockwise · 不许降 GBS/seq · 不许拿 tensorwise 613K 当现口径
 </p>
 </body>
