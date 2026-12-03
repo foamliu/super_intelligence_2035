@@ -1,6 +1,6 @@
 # MEMORY_DATA.md — BaiZe 正式训练数据准备 · 运行时状态
 
-WAITING: 1
+WAITING: 0
 
 > 📋 **2026-12-02 用户令 · 三项待决策全部放行**
 >
@@ -9,31 +9,28 @@ WAITING: 1
 > 2. ✅ **D1+D2 计划书审阅放行** — pretrain #3791 五条意见（数据过渡 2 步阶梯 / CP=2 smoke test / SFT:PT=70:30 / D2-6 方案 B fallback / 每级 100 步 warmup）均生效，按此执行。
 > 3. ✅ **D2 packing 补丁放行** — pretrain #3833 审阅通过，D2 启动前应用 `run/data/d2_packing.patch`（3 CLI flag，默认 False=向后兼容）。
 
-> 🔧 **心跳 · 2026-12-03 (R1516) — S2 restart#3 progressing · TB iter=404131 (131 steps) · loss=1.4827 · 0 NaN ✅ · AnonPages=597G (.12) / 589G (.29) · MemAvail=1.18T / 1.22T · si/so=0 ✅ · ⏸️ AgentTrove SIGSTOP'd (correct, warmup phase) · 5 watchers alive · D1 6/8 done · FP8 crash point iter=404205 ~74 steps away (~9 min) · /nas_train 88% / /nas_user 67%**
+> 🔧 **心跳 · 2026-12-03 (R1517) — 🔴 CRASH #4 @ iter 404205 · FP8 Inf in grad norm · amax fix FAILED · .29 GPUs all 0%/0MiB · .12 GPUs still 100% (zombie/hang) · pretrain agent ALIVE handling restart (disable FP8→bf16_mixed) · S2 OOM Plan E still effective (NOT an OOM) · AT SIGSTOP'd (correct, training down) · 5 watchers alive · latest ckpt=iter_0404000 · /nas_train 88% / /nas_user 67%**
 >
-> **本轮巡检结果（local .12 + TB events + .29 SSH + live probes ~11:55 CST）**：
-> 1. **S2 训练 restart#3 PROGRESSING ✅**：torchrun PID 13278 on .12, etimes~1130s (~19min). TB: 131 events, iter=**404131** (131 steps since restart from 404000). loss=1.4827 (稳定收敛中), 0 NaN ✅. FP8 amax fix active (`--fp8-amax-compute-algo max --fp8-amax-history-len 10`).
->    - **FP8 crash point = iter 404205** → 当前 404131, 还差 **74 步** (~9 min at ~7.3s/step). restart#1/#2/#3 共同崩溃点。若通过则确认 amax fix 有效。
->    - step rate: 131 steps / ~19min = ~8.7s/step (含首步 16.5s warmup; 近期 ~7.3s/step 收敛中)
->    - **OOM status**: 方案 E (nw=2+no_mmap) 38,350+ steps 0 OOM — **OOM 已解决**，当前仅 FP8 问题（pretrain 域）。
->    - **400k eval DONE ✅** harness_avg=60.50%. **eval_next=410k** (autoqueue ALIVE).
-> 2. **内存（双节点 ~19min post-restart）**：
->    - **.12**: AnonPages=**597G**（COW 逐步建立，539G→597G 符合预期）· MemAvailable=**1,183G** · Cached=666G · SwapFree=6.8G/8G · si/so=0 ✅
->    - **.29**: AnonPages=**589G** · MemAvailable=**1,221G** · SwapFree≈0/8G (崩溃残留) · si/so=0 ✅
-> 3. **D1 分词**：✅ **6/8 done** + AgentTrove **⏸️ SIGSTOP'd** + OpenCodeReasoning **pending re-tok**
->    - **AgentTrove**: PID 3666179, state=T (SIGSTOP'd, etimes~62157s=~17.3h). .bin=**45.7GB** (frozen since 10:07 Dec 3). No .idx yet. v5 watcher reads avg10=**7500ms** (stale from pretrain #4033@10:15; pretrain #4038@11:40 无 avg10 字段 → grep 回退到 #4033). **Correct — restart#3 warmup 阶段 step time 仍高**. Will auto-SIGCONT when pretrain updates avg10<7400.
->    - **D1 分词完成清单**: AgentInstruct(8.4MB)✅ · CodeContests(55MB)✅ · Magicoder(153MB)✅ · MetaMathQA(340MB)✅ · NuminaMath-CoT(1.58GB)✅ · OpenMathInstruct-2(30.4GB)✅ · AgentTrove(45.7GB in-progress)⏳ · OpenCodeReasoning(pending)⏳
->    - **OpenCodeReasoning**: Watcher /tmp/ocr_retok_after_at.sh (PID 2937703, ~5.5h) waits for AT.done.
->    - **D1 pre-blend**: Staging script PID 323226 (~7.1h) waits for AT.done + step<7400ms x2.
-> 4. **Watchers** ✅ 5 active: s2_mem_monitor(PID 2529386, ~4.6d) / d1_preblend_staging(PID 323226, ~7.1h) / ocr_retok_after_at(PID 2937703, ~5.5h) / at_done_marker(PID 3128493, ~32h) / at_throttle_watcher_v5(PID 2973588, ~37min).
-> 5. **D1 contamination check** ✅ 13-gram blacklist + scan. 268K docs, 0 hits. 8/8 ✅.
-> 6. **D2**：✅ longdoc 10 repo ~268GB · ✅ synth retrieval · ✅ packing patch 放行 · ✅ 三项放行令生效
-> 7. **磁盘**：/nas_train 88% (26TB free) / /nas_user 67% (38TB free) ✅
-> 8. **No new ops orders** — inbox/outbox last RUN_ID 310 (Nov 30). No data-line orders.
+> **本轮巡检结果（local .12 + TB + .29 SSH + live probes ~12:06 CST）**：
+> 1. **🔴 CRASH #4 @ iter 404205 CONFIRMED**：FP8 `found Inf in local grad norm for bucket #0 in backward pass` on Rank 11/device 3 (.29). **Same crash point as restart#1/#2/#3**. FP8 amax fix (`--fp8-amax-compute-algo max --fp8-amax-history-len 10`) **DID NOT WORK**. Pretrain loop log confirms: "CRASH #4 CONFIRMED... fallback: disable FP8, restart with bf16_mixed only".
+>    - TB last event: iter=404204, loss=1.5316, wall=12:04:49. Step 404205 never logged (crash before TB write).
+>    - .29: ALL 8 H100s at **0% / 0 MiB** — training workers dead. No Python training procs on .29 (only harness/SWE-bench + pretrain loop).
+>    - .12: torchrun PID 13278 still alive (etimes~1988s), GPUs at 100% — **zombie/hanging state**, will crash on NCCL timeout.
+>    - **OOM status**: NOT an OOM. S2 Plan E (nw=2+no_mmap) 38,350+ steps 0 OOM still effective. This is purely an FP8 issue (pretrain domain).
+> 2. **Pretrain agent ALIVE & handling restart**: PID 2871363 on .29, running cline with pretrain task. Already detected crash, planning to disable FP8 and restart with bf16_mixed. **Data agent does NOT interfere** — pretrain owns training health.
+> 3. **Memory (post-crash)**:
+>    - **.12**: AnonPages=**622G** · MemAvailable=**1,213G** · Cached=703G · SwapFree=7.0G/8G · si/so=0 ✅
+>    - **.29**: AnonPages=**623G** · MemAvailable=**1,247G** · Cached=507G · SwapFree≈0/8G (crash residue) · si/so=0 ✅
+> 4. **D1 分词**: ✅ **6/8 done** + AgentTrove **⏸️ SIGSTOP'd** (PID 3666179, state=T, .bin=43GB, no .idx) + OpenCodeReasoning **pending**
+>    - AT correctly stays SIGSTOP'd — training is down but pretrain will restart soon; AT will resume when step<7400ms after restart stabilizes.
+>    - AT throttle watcher v5 reads stale avg10=7500ms from pretrain #4033@10:15 (pretrain hasn't updated since crash).
+> 5. **Watchers** ✅ 5 active: s2_mem_monitor(PID 2529386,~4.7d) / d1_preblend_staging(PID 323226,~7.3h) / ocr_retok_after_at(PID 2937703,~5.7h) / at_done_marker(PID 3128493,~32h) / at_throttle_watcher_v5(PID 2973588,~45min).
+> 6. **磁盘**: /nas_train 88% (26TB free) / /nas_user 67% (38TB free) ✅
+> 7. **No new ops orders** — inbox/outbox last RUN_ID 310 (Nov 30).
 >
-> **本轮动作**：① git fetch + merge origin/main ✅ (already up to date) ② TB direct read: iter=404131, 131 steps, loss=1.4827 ③ 确认 torchrun PID 13278 alive (19min) ④ .29 SSH 确认内存健康（AnonPages 589G, MemAvail 1.22T, si/so=0）⑤ 确认 AT 仍 SIGSTOP'd — correct (warmup, avg10 stale 7500>7400) ⑥ 确认 5 watchers 全部存活 ⑦ 确认磁盘正常 ⑧ 无需操作 — 等 FP8 crash point 404205 通过
+> **本轮动作**: ① git fetch+merge ✅ (up to date) ② TB read: iter=404204, 204 events, loss=1.5316 ③ 确认 torchrun alive on .12 (1988s) ④ .29 SSH: GPUs ALL 0%/0MiB → CRASH confirmed ⑤ .29 pretrain loop log: "CRASH #4 CONFIRMED... disable FP8" ⑥ 内存双节点健康 si/so=0 ⑦ 5 watchers alive ⑧ AT SIGSTOP'd correct ⑨ Set WAITING: 0 (training crashed, need frequent monitoring)
 >
-> **下一步**：① **监控 FP8 crash point iter 404205** — ~9 min 后到达，若通过则 amax fix 有效 ② **pretrain 更新 avg10** -> v5 watcher 据此决定 SIGCONT AT ③ **AT 完成** -> .idx+.done -> OCR re-tok -> pre-blend staging ④ next eval=410k (autoqueue ALIVE) ⑤ D2 packing 补丁 D2 启动前应用
+> **下一步**: ① **等 pretrain 重启** (disable FP8→bf16_mixed, resume from iter_0404000) — pretrain 域，data 不干涉 ② pretrain 重启后监控 step time / loss / NaN ③ step<7400ms 稳定后 AT throttle watcher 自动 SIGCONT AT → D1 分词恢复 ④ AT完成→OCR→pre-blend→D1 TSV ⑤ next eval=410k (autoqueue, pending training restart) ⑥ D2 packing 补丁 D2 启动前应用
 
 > 📋 **2026-11-30 用户令 · data 负责 Decay D1+D2 计划书后续维护与实施**
 >
@@ -238,12 +235,13 @@ WAITING: 1
 ```
 PHASE:        D1+D2 数据准备实施
 已完成:       S2 blend切换✅ / S2 OOM方案E✅(53,708+步0 OOM, v8最终验证) / 计划书自审✅ / 黑名单基础+扩展重建✅ / D1源下载8/8✅ / 通用转换器✅ / 8源转换✅ / D1污染检查8/8✅ / D1 token估算✅ / SFT分词脚本定位✅ / DECAY_D1D2_PLAN.md更新✅ / D1分词脚本✅ / D2长文档源下载10/10(268GB)✅ / D2合成检索脚本✅ / D2长文档格式调研✅ / D2长文档转换器✅ / D2 packing补丁就绪✅ / D2全5源转换器就绪✅ / D1全8源parquet验证✅ / pretrain D1+D2 review回复✅ / D2合成检索数据生成✅ / D2长文档转换ALL 5源DONE✅ / D1 blend TSV模板创建✅ / LR schedule修正已采纳✅ / D2全5源manifests验证✅ / D2 multihop+nolima生成器实现+数据生成✅ / 三项放行令生效✅(LR/D1D2计划/D2 packing) / D1分词6/8 DONE✅(AgentInstruct/CodeContests/Magicoder/MetaMathQA/NuminaMath-CoT/OpenMathInstruct-2) / 400k eval DONE✅(harness_avg=60.50%)
-当前动作:     S2 iter≈404,110/700k(57.7%) · RECOVERY from FP8 crash @404205 · restart#2 from iter_0404000 · 11 steps done · last=7340ms✅ avg10=8008ms(warmup-inflated, trending down) · loss~1.48 0NaN/0skip · **400k eval DONE✅ harness_avg=60.50%** · ⏸️AgentTrove SIGSTOP'd (PID 3666179, .bin=45.7G unchanged since 10:07) · 🔧v4→v5 watcher fix (grep pattern reads real avg10=8008 not stale 7500) · ✅5 watchers alive · .12 AnonPages=603G MemAvail=1237G si/so=0 ✅ · eval_next=410k
-下一步:       ①avg10降至<7400ms(~5-10min)→v5 watcher自动SIGCONT AT→AT分词恢复 ②AT resume→.idx→.done→OCR retok→D1全8/8 ③D1全done→pre-blend(8 new+2 UltraData SFT)→blend TSV→gen_blend --verify ④next ckpt=406k(ETA~11:30) ⑤next eval=410k(autoqueue ALIVE) ⑥D2 packing补丁已放行,D2启动前应用 ⑦监控S2稳定性—step<=7.4s/0OOM/0NaN
-阻塞:         无（S2 RECOVERY converging: last step=7340ms✅ avg10 trending down; 内存充足>1237G si/so=0; AT SIGSTOP'd+throttle v5 watcher自动管理; FP8 crash非OOM方案E仍有效; AT完成后非阻塞,D1 starts ~Dec 25）
+当前动作:     🔴 CRASH #4 @ iter 404205 · FP8 Inf in grad norm · amax fix FAILED · .29 GPUs ALL 0%/0MiB (workers dead) · .12 GPUs 100% (zombie/hang) · pretrain agent ALIVE handling restart (disable FP8→bf16_mixed, resume from iter_0404000) · S2 OOM Plan E still effective (NOT OOM) · ⏸️AgentTrove SIGSTOP'd (PID 3666179, .bin=43G, no .idx) · ✅5 watchers alive · .12 AnonPages=622G MemAvail=1213G si/so=0 · .29 AnonPages=623G MemAvail=1247G si/so=0 · WAITING: 0 (training crashed) · latest ckpt=iter_0404000
+下一步:       ①等pretrain重启(disable FP8→bf16_mixed, resume iter_0404000)—pretrain域 ②pretrain重启后监控step/loss/NaN ③step<7400ms稳定→AT throttle watcher自动SIGCONT AT→D1分词恢复 ④AT完成→OCR→pre-blend→D1 TSV ⑤next eval=410k(autoqueue,pending restart) ⑥D2 packing补丁D2启动前应用
+阻塞:         FP8 crash @ iter 404205 (pretrain域, 非data域) · pretrain agent 正在处理(disable FP8→bf16_mixed) · data 等待 pretrain 重启完成后恢复监控 · AT SIGSTOP'd 正确 (training down, pretrain will restart)
 ERROR_COUNT:  0
 ```
 
+> 📦 R1516 心跳已归档 → `daily-memories-data/2026-12-03.md`
 > 📦 R1511 心跳已归档 → `daily-memories-data/2026-12-03.md`
 > 📦 R1504 心跳已归档 → `daily-memories-data/2026-12-03.md`
 > 📦 R1501 心跳已归档 → `daily-memories-data/2026-12-03.md`
