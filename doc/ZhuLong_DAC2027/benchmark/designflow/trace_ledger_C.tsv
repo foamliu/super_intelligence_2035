@@ -1558,7 +1558,7 @@ messages_jekw4.json	legendd	hfeg0plg78	394	layout_aether	parked		2026-11-30 09:4
 1790068406090_jlxmh	e0020134	hfhds201	73	layout_virtuoso	case	EDA-Eval-DesignFlow-PwrFlowConfigAudit-001	2026-12-02 21:40	
 1792572617383_es7yj.messages.json	e0020134	hfhds201	71	physical_verify	parked		2026-12-02 21:46	dup-of-5h4m9 SvrfSkillDistill-001 (e0020134 ran same SVRF-distill task in 5h4m9/hij47/es7yj; lvs/pex kw from manual content not real runs)
 1795162761153_i4xn6.messages.json	cuij	hfhds201	64	physical_verify	case	EDA-Eval-DesignFlow-LvsPwrRailDiag-001	2026-12-02 22:02	
-1795143431133_wqeeo	cuij	hfhds201	65	layout_aether	claimed		2026-12-02 22:16	
+1795143431133_wqeeo	cuij	hfhds201	65	layout_aether	parked		2026-12-03 13:30	doc-only SKILL.md authoring, not §4.1/§4.2 script-deliverable (r1821 deepread concluded)
 1792648567479_m4aia					parked		2026-12-02 22:16	dup-of-5h4m9: e0020134 SVRF-distill same task as SvrfSkillDistill-001 (r1818 revert precedent)
 1789524553032_dhrfs					parked		2026-12-02 22:16	off-domain: zl-cli model-switch tutorial, not layout/C-domain
 1795521473106_cymp2					parked		2026-12-02 22:16	thin: list-libs Q&A, agent looped on API retrieval never executed (SIGKILL), <8 assertions feasible
