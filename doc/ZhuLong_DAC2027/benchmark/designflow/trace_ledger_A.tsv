@@ -1129,3 +1129,4 @@ agent_beb2be1c-7d85-43e4-bfe9-008551aa0cbc	wellesc	hfeg0pkn005	484	digital	case	
 1796277610977_3u2bm	e0049233	hfeg0plg11	29	pnr_signoff	case	EDA-Eval-DesignFlow-PtSessionAllCellReportProduce-001	2026-12-05 04:03	
 1796042092955_ke7dw	jolinz	hfeg0plg99	272	verification	case	EDA-Eval-DesignFlow-NetlistPortWireMatchCheck-001	2026-12-05 04:59	
 1796401398649_l7jbi	shaoli	hfeg0pkn002	117	eda_other	case	EDA-Eval-DesignFlow-PrcConfigTableGen-001	2026-12-05 06:21	
+1796001396476_reaq6	lein	hfeg0plg73	130	verification	parked		2026-12-05 06:39	intent-dup: lein irun.log print-categorize intent already covered by IrunLogPrintRank-001 (yk8qc, '都有哪些打印按打印量') + IrunWarnClassifyProduce-001 (vpmdl, warn-classify). reaq6 U#0 '分析打印类型分别有哪些' is same lein/irun.log print-taxonomy intent. Park per dedup discipline.
