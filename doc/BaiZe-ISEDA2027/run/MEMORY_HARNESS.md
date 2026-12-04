@@ -56,7 +56,7 @@ WAITING: 0
 
 > ✅ **用户令 · 2026-11-29 08:2x — 跑完 r2 → 妥善保存 → 启动 r3** · ✅ 全闭环（r3 eval 8/8 DONE + 3run HTML + r3 tarball + git push 2 commits 00ff819a7f+402b23a1d4）
 >
-> **当前状态 2026-12-04 15:02（wake诊断·9-way ablation FAILED根因已定位+launch脚本已修复·待清旧产物+canary+重启）**：**🔴 9-way消融实验失败根因3条已定位+修复** — ①**429限流(primary)**: 9臂共享gw_proxy:9090→API网关429→gw_proxy 5次重试全失败(40行429日志)→zhulong CLI收到错误rc=0退出5-9s无patch=「silent exit」·policy臂(14:36起)先跑拿到成功请求·none臂(14:41起)全遇429 ②**共享EVAL_TAG/RUN_ID_PREFIX(同2026-12-02 bug A)**: arms 0-3均harness=zhulong→共享`progress_ablate_run1_zhulong.json`(5进程竞写·仅21 results存活)·arms 4-7均zhulong-policy→共享(仅2 results) ③**进程死亡**: nohup不防SIGTERM·cline agent 35min超时→SIGTERM传播→子进程全杀·zhulong-policy首题rc=-15(SIGTERM)确认 — **手动测试**: zhulong(none)单题直跑→CLI正常启动(agent_start事件)·非CLI bug·是429致API调用失败 — **修复(launch_ablation_9way.sh)**: ①EVAL_TAG/RUN_ID_PREFIX改为per-arm(含arm id) ②nohup→setsid(新session防SIGTERM) ③sleep 2→10(错峰减429) ④status命令修gw_proxy检测(ss替代pgrep)+running检测(log新鲜度替代pgrep) ⑤syntax OK+status验证通过 — **CPU/内存自检PASS**: load 12/224≈5%·mem avail 1755G·无RSS>50GB — **下轮wake**: ①清旧progress/predictions(progress_ablate_run1_*,predictions_ablate_*_run1/) ②canary 3题×1臂验证per-arm隔离+无429 ③canary PASS后重启9-way ④若429仍严重→考虑分批(3臂/批)或per-arm gw_proxy(端口9100-9108) · **5臂消融已交付**(上轮) · **WAITING=0** · 📦MEMORY≈31KB(≤32KB✅)·📦TASK≈32KB(≤32KB✅)
+> **当前状态 2026-12-04 15:20（wake·3臂canary启动失败已停+清理+根因定位·429已止）**：**🔴 3臂canary(15:15起·手写inline命令非固定脚本)失败已全停+清理** — 某次wake用**手写for-loop命令**(非已修复的launch_ablation_9way.sh)起3臂(0=zhulong/none/low·1=zhulong/none/medium·8=cline-patched/none/medium)→**3条bug重现**: ①**未设EVAL_TAG**(默认空)→arm0+arm1(均zhulong)共享`progress_zhulong.json`(竞写·同12-02 bug A) ②**用nohup非setsid**→python父进程被SIGTERM杀·留2孤儿bun CLI(ppid=1·PID1901914/1926763·空跑429无人收output) ③**429风暴**: 3臂并发→`gw_proxy_deepseek_9090.log` 87次429(retry5/5全失败)→arm1 13题全blocked(patch=0B wall=None)·**0 useful prediction** — **处置**: TERM→10s→确认dead 2孤儿bun·清5个stale progress(`progress_ablate_run1_{zhulong,zhulong-policy,cline-patched}.json`+`progress_{zhulong,cline-patched}.json`)+3空`predictions_ablate_{0,1,8}_run1`+9个`/dev/shm/harness_verified_full_ablate_{0..8}_run1`·**delivered数据(progress_doubao_pro_*_run{1,2,3}+progress_eval_zhulong_thinking_*)未动** — **429已止**: 杀消费方后10s×2计数稳定87无新增·port9090无连接·gw_proxy(PID446122)存活空闲 — **launch_ablation_9way.sh(15:12)已有修复但未被使用**: L133 `EVAL_TAG=ablate_${id}_${RUN_TAG}_`·L134 `RUN_ID_PREFIX=verified_full_ablate_${id}_${RUN_TAG}`·L151 `setsid`·sleep10 — **CPU/内存自检PASS**: load 7.9/224≈3.5%·mem avail 1763G·无RSS>50GB — **下轮wake**: ①**用launch_ablation_9way.sh起canary**(3题×2 thinking级 none vs high·验证per-arm EVAL_TAG隔离+setsid存活+无429+thinking单调reasoning/output token) ②canary PASS后才scale全9-way ③若1臂仍429→上游网关冷却未过·等30min再试或per-arm gw_proxy — **5臂消融已交付**(上轮) · **WAITING=0** · 📦MEMORY≈31KB(≤32KB✅)·📦TASK≈32KB(≤32KB✅)
 
 > 📦 14:29/14:26/14:20/14:16/14:11/14:06/13:57/13:49/13:39/13:34/13:31/12:37/12:33/12:27/12:25/12:19/12:04/10:42/10:24/10:16/09:57/09:00/08:52/08:44/08:36/08:28/08:22/08:11/08:04/07:49/07:43/07:30/07:24/07:05/06:58/06:37/06:32/06:10/05:57/05:49/05:34/05:29/05:18/04:50/04:38/04:33/04:24/04:17/04:01/03:53/03:47/03:38/03:29/03:17/03:04/02:52/02:22/02:14/01:52/01:37/01:29/01:23/00:24/23:53/23:32/23:11/23:02/22:56/22:36/22:32/22:10/21:42/21:38/21:29/21:18/20:40/20:30/20:25/18:46/18:37/18:13/17:49/17:42/17:33/17:27/16:50/16:21/16:06/15:55/15:31/14:13/12:31/11:20/10:42/10:37/10:12 心跳已归档 → daily-memories-harness/2026-12-03.md + 2026-12-04.md（14:29 no-op心跳已并入归档，14:49为9-way ablation失败状态行）
 >
@@ -162,13 +162,13 @@ WAITING: 0
 
 ## 📊 进度快照
 
-PHASE:        消融 full run DONE·全5臂eval完成·报告已交付·待新运维令
-已完成:       11-29令全闭环·12-01令StageA-D全DONE·12-02令消融bug修复+canary+全5臂predict+eval+报告·12-03令high并发决策(维持5)·3run HTML已交付
-当前动作:     no-op wake·health自检PASS·所有运维令已闭环·无待执行指令
-下一步:       待新运维令·长睡
-阻塞:         无
+PHASE:        消融重启准备·3臂canary失败已停+清理·待用固定脚本重试canary
+已完成:       11-29令全闭环·12-01令StageA-D全DONE·12-02令消融bug修复+全5臂交付·12-03令high并发决策·3run HTML交付·12-04 9way失败定位+launch脚本修复+3臂canary失败清理
+当前动作:     wake·3臂canary(手写命令非固定脚本)失败已停+清理stale progress/predictions/shm·429风暴已止(87稳定)·launch_ablation_9way.sh已有修复但未被使用
+下一步:       用launch_ablation_9way.sh起canary(3题×2 thinking级 none vs high)·验证per-arm隔离+setsid存活+无429+thinking单调·PASS后scale全9-way
+阻塞:         429上游网关冷却(87次429·杀消费方后已止)·需验证冷却是否过去再起canary
 ERROR_COUNT:  0
- 体积: TASK≈31.6KB / MEMORY≈28.4KB
+ 体积: TASK≈32KB / MEMORY≈31KB
 
 > 📋 **run2-eval + run3 执行计划（08:2x令·待predict完成后执行·严格串行）**
 > **阶段A收尾**：① run2 predict全8路各500(zhulong499?)完成 ② 重命名 default→_run2：`mv predictions_doubao_pro predictions_doubao_pro_run2` + `progress_doubao_pro_<h>.json→_run2` ③ eval每路：`cd swebench_verified_full && EVAL_TAG=doubao_pro_run2_ PRED_SUBDIR=predictions_doubao_pro_run2 RUN_ID_PREFIX=verified_full_run2 MODEL_SUFFIX=doubao-seed-2.0-pro-cloud nice -n19 OMP_NUM_THREADS=8 python3 run_verified_full.py eval --harness <h>`(CPU>8000%即kill·eval题重eval) ④ `python3 gen_report_doubao_pro_8way_repro.py` 生成r1vsr2对比(翻转矩阵+McNemar) ⑤ commit `harness: 11-29令 r2 done`
