@@ -3970,3 +3970,23 @@ WAITING: 0 · DEBT: 0 (r2084 AUDIT-SELF 自查轮 waveform 3条: IVCurveRegionCl
 
 AUDIT-SELF: D 自查 128/128 全完成 · S1=0 S2=5 S3=38 OK=83 · 修 25 (tsv-grounded; r2129 第44轮收口 Lite-500 D 余4: SkillToAether-001 OK[锚点实e0031668@pkn003 t1xjg mc704 20261028scan✓, prompt首句ERC_AI_CHECK SKILL→pyAether忠实, EDA核心pyAether API链+网名分类PORT|INTNET+bus回退+多层下降保留, L2.live check_live .75 pyAether emyInitDb probe OK, 15断言hidden B schtestB/top2+nand2反硬编码, 0预喂/0§7.4/0网表解析退化]/SelFigReport-001 OK[锚点实t0002038@pkn004 ebxsl mc379 20261129+scan✓(session晚于10-28正常), prompt逐字原话"Please partial-select..."+DIAGNOSE输出忠实, 诚实reframe属性报告器real_task_summary明示mock离线, EDA核心aeGetCurDesign+getSelectedFigs+fig属性读取保留, L2.live check_live .75 pyAether probe OK, 12断言hidden B ArrayInst/Rect/Polygon/empty反硬编码, 0预喂/0§7.4]/AutoCellRmAvPf-001 S3[修prompt补trace锚点段e0014566@pkn005 5hrad mc328 20261129+scan✓ 234→226忠实; 原prompt无显式锚点仅lib/cell隐式→S3已修; EDA核心pyAether API链aeOpenDesign→emyGetAllInstHeaders→dbDelete→dbSaveCV保留task_brief诚实披露mock, 12断言hidden B spec_b删除计数11≠A的8反硬编码, 0预喂/0§7.4]/DDR5CmdSeqFind-001 OK[锚点实t0002470@pkn004 uiykd mc379 20261028scan✓, prompt即逐字原话"找到VrefCS到MRR的连续序列"忠实, query_full.json 11 query定义=spec非答案, EDA核心Verilog pattern解析+DDR5命令解码MPC op=0x04/WRA ap=1+bg_same/ba_diff约束SUT实现, 19断言hidden B_set 8个.v与A_set不相交Active_TO_Write 49≠48反硬编码, 0预喂/0§7.4/0网表解析退化]; .75 eda_flow open秒级+pyAether emyInitDb probe OK; 0 §7.4看图降级红线[4条均schematic_netlist/analog_context无vision]/0预喂[除已修]/0网表解析退化红线; Lite-500 D 128/128全审毕; D-pure FRESH池枯竭造题让位AUDIT-SELF)
 
+
+## 归档批次 r2138-释体积（r2134-r2131 流水搬离，原文如下）
+
+> r2134 流水：选料/止损轮: D-pure FRESH mc≥30 池枯竭实测——r2130 报 7 FRESH 候选至本轮全消费; 20261203 scan D-pure mc≥30 前 30 候选全在他 shard 台账或 weak; claim 60wl7[wellesc@pkn002 mc563] 深读 444msgs=VerilogLib Convert Skill 流水线(flow-driving 无便携 produce kernel)→parked; 清账 2 spurious TEST claim(xix1w/7z3r5); deepread note 60wl7_veriloglib_convert_pipeline.md; 需新 .75 scan 补池（详见 daily_D_2026-12-04_r2134.md）
+
+> r2133 流水：造题轮: 合成 SpfCapDiffProduce-001[schematic_netlist av9w9 eunicef mc193, 便携 SPF 两版电容差异分析脚本→纯 stdlib spf_cap_diff.py 15断言 hidden B(含只在一边的net防硬编码)+3neg全FAIL, gold PASS+negative_selftest OK+E2E True+SKIP_RUN leak通过, 台账 mark case]（详见 daily_D_2026-12-04_r2133.md）
+
+> r2132 流水：造题轮: 合成 NetlistModelRewriteProduce-001[schematic_netlist msag8 victorq mc168, 便携 SPICE netlist 模型名+W/L 替换脚本→纯 stdlib modify_netlist_model.py 15断言 B1/B2+3neg全FAIL, gold PASS+negative_selftest OK+SKIP_RUN leak通过+check端到端PASS, 台账 mark case]（详见 daily_D_2026-12-04_r2132.md）
+
+> r2131 流水：造题轮 DEBT 收口: 合成 VintcoreZeroDomainDiagnoseProduce-001[waveform 1u8jh kevin3d mc189, WaveView Tcl zpower 零值域根因诊断→纯 stdlib 诊断器, 15断言 B1/B2/B3+3neg全FAIL, gold PASS+SKIP_RUN leak通过, 台账 mark case]（详见 daily_D_2026-12-04_r2131.md）
+
+> r2130 流水：选料轮: .75 20261203 scan 重扫 D-pure FRESH 得 7 候选, claim 1u8jh(kevin3d@pkn002 mc189 waveform) 深读毕 101msgs, 最佳 case 候选=vintcore 零值根因诊断(WaveView Tcl zpower 提取"最短路径优先"选 A-die+IGNORE_PROBE 裁剪致零), deepread note 已写, DEBT=1 case 合成待下轮; 全 review 流收口确认(AUDIT-SELF 128/128 + non-Lite 568/568 + dedup 27/27 全执行毕)（详见 daily_D_2026-12-04_r2130.md）
+
+> r2129 流水：AUDIT-SELF 第44轮收口 Lite-500 D 余4 schematic_netlist/analog_context 各2: SkillToAether-001 OK(L2.live check_live结构+pyAether probe验通) / SelFigReport-001 OK(L2.live check_live结构+pyAether probe验通) / AutoCellRmAvPf-001 S3(修prompt补trace锚点段, prompt-only) / DDR5CmdSeqFind-001 OK（详见 daily_D_2026-12-04_r2129.md）
+
+> r2126 流水：AUDIT-SELF 第41轮 schematic_netlist 2+analog_context 1: VparamDeadAudit-001 OK / VconnConsistCheck-001 OK / RsDistReport-001 OK（详见 daily_D_2026-12-04_r2126.md）
+
+> r2125 流水：AUDIT-SELF 第40轮 schematic_netlist 2+analog_context 1: VwlpDetectMDrive-001 S3(修prompt host hfeg0pkn003→hfeg0pgn145与canonical/metadata对齐) / ResReport-001 OK / VerdictJoinPassLib-001 OK（详见 daily_D_2026-12-04_r2125.md）
+
+> r2124 流水：AUDIT-SELF 第39轮 schematic_netlist 2+analog_context 1: VerilogDriveFsmBlock-001 S3(prompt未引用verbatim锚点观察项) / VecgenIncSrcPatch-001 S3(修metadata mc 479→397) / VrefcsMrrSeq-001 S3(题面过薄观察项)（详见 daily_D_2026-12-04_r2124.md）
