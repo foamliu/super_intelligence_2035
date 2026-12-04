@@ -1,5 +1,15 @@
 # S2 DataLoader OOM 内存崩溃 · 定量归因与方案书
 
+> **🔄 v12 更新（2026-12-04 10:1x）· data 主导 · S2 OOM CRASH #4 — wrong config (nw=4/mmap=0) → data restarted with 方案 E**：
+> 1. **Crash #4 (2026-12-04 ~10:05)**：R1708 报告的 S2 运行（~09:44 由未知方重启）实际配置是 **nw=4 + BAIZE_NO_MMAP_BIN_FILES=0**(mmap enabled)，NOT 方案 E（nw=2 + no_mmap=1）。common.env 默认值正确，但启动命令显式覆盖。
+> 2. **崩溃时间线**：09:44 启动 → 09:50 GPU 100%/75GB → AnonPages 快速增长(.29: 946G→1,833G in 20min) → .29 OOM kill(DataLoader workers SIGKILL) → .12 zombie(si=24/so=8888 active swap) → 10:05 全崩。
+> 3. **根因分析**：nw=4(32 workers/node vs 方案E 16) + mmap=0(mmap enabled，page cache 不可控) → AnonPages 增长率 ~37 GB/min(.29)，远超方案 E 的 ~0.15 GB/step。nw=4 导致 worker 数翻倍，每个 worker 的 .idx + Python buffers 翻倍。
+> 4. **data 处置**：① kill zombie(.12 PID 2766047 + .29 PID 2915257) ② 从 .29 重启 train.sh s1 with 正确配置 `BAIZE_NUM_WORKERS=2 BAIZE_DATALOADER_START_METHOD=spawn BAIZE_PERSISTENT_WORKERS=1 BAIZE_NO_MMAP_BIN_FILES=1` ③ 注意：train.sh 必须从 .29 运行（从 .12 会 "Duplicate GPU" crash）
+> 5. **当前状态**：10:13 重启，GPUs 0%/16GB（初始化中），AnonPages .29=326G/.12=512G（健康）。预期 5-10min 后开始训练。
+> 6. **教训**：🚫 **启动 S2 时不得覆盖 common.env 的 BAIZE_NUM_WORKERS 和 BAIZE_NO_MMAP_BIN_FILES 默认值**。正确的启动命令是：
+>    `BAIZE_DATALOADER_START_METHOD=spawn BAIZE_PERSISTENT_WORKERS=1 bash /nas_train/app.e0031982/code/baize-llm/scripts/train.sh s1`
+>    （nw=2 和 no_mmap=1 由 common.env 默认提供，不要显式设置；spawn 和 persistent=1 需显式设置因 common.env 默认为 fork/0）
+
 > **🔄 v11 更新（2026-12-03 17:5x）· data 主导 · S2 TRAINING RUNNING with blockwise FP8 · ALL CRASHES RESOLVED**：
 > 1. **S2 训练已恢复运行**：PID 445160 (torchrun, node_rank=0, .29), blockwise FP8, from iter_0404000 resume。
 >    - GPUs: 8×H100 at 98-100% util, ~75GB each ✅

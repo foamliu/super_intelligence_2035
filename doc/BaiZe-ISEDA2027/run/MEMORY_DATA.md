@@ -9,28 +9,22 @@ WAITING: 0
 > 2. ✅ **D1+D2 计划书审阅放行** — pretrain #3791 五条意见（数据过渡 2 步阶梯 / CP=2 smoke test / SFT:PT=70:30 / D2-6 方案 B fallback / 每级 100 步 warmup）均生效，按此执行。
 > 3. ✅ **D2 packing 补丁放行** — pretrain #3833 审阅通过，D2 启动前应用 `run/data/d2_packing.patch`（3 CLI flag，默认 False=向后兼容）。
 
-> 🔧 **心跳 · 2026-12-04 (R1708) — 🔄 S2 NCCL INIT DONE GPU 94-100%/72.5GB (0 steps yet, ~17min since restart) · 🔴 PRETRAIN LOOP DEAD (4th round) · ⚠️ .12 MEM PRESSURE Anon=1560G headroom=298G so=16 · 🔄 D2 分词 prolong 65G/wholebooks 55G alive · WAITING:0**
+> 🔧 **心跳 · 2026-12-04 (R1709) — 🔴 S2 CRASHED OOM ~10:05 (wrong config nw=4/mmap=0, NOT 方案 E) → data killed zombie → RESTARTED from .29 with correct config nw=2/no_mmap=1/spawn/persistent=1 · GPU 100%/16GB initializing · 🔴 PRETRAIN LOOP DEAD (5th round) · 🔄 D2 分词 prolong 66G/wholebooks 56G alive · WAITING:0**
 >
-> **🔄 S2 TRAINING — NCCL init complete, awaiting first step**:
->   - torchrun started ~09:40 (etime ~17min) · resuming from iter_402000
->   - **GPUs now loaded**: 8×H100 at 94-100% util, ~72.5 GB VRAM each (FP8 blockwise) ✅
->   - **0 iteration steps so far** (worker log shows NCCL channel setup only, no "iteration" lines)
->   - Config: nw=2/spawn/no_mmap=1/persistent=1/FP8=blockwise ✅ (方案 E 不变)
->   - Memory monitors running on BOTH nodes (.29 PID 957146 / .12 PID 2529386) ✅
->   - **⚠️ WATCH**: Once first step completes, monitor step time — must drop to ≤7.4s. If still >7.4s by step ~200, pause D2 tokenization.
+> **🔴🔴 S2 OOM CRASH #4 — 2026-12-04 ~10:05 · data 已处置并重启**：
+> - **根因**：R1708 报告的 S2 运行（~09:44 由未知方重启）实际配置是 **nw=4 + mmap=0**(mmap enabled)，**NOT** 方案 E（nw=2 + no_mmap=1）。common.env 默认值正确(nw=2/no_mmap=1)，但启动命令显式覆盖为 nw=4/mmap=0。
+> - **崩溃过程**：09:44 启动 → 09:50 GPUs 100%/75GB（开始训练）→ AnonPages 快速增长：
+>   - .29: 946G(09:45) → 1,536G(10:02) → 1,833G(10:05) → OOM kill → 34G(10:08)
+>   - .12: 1,367G(09:45) → 1,546G(10:02) → 1,847G(10:05) → 1,852G(10:08, zombie)
+>   - .29 SwapFree=0（满）、.12 si=24/so=8888（活跃换页）
+> - **data 处置**：① kill .12 zombie torchrun(PID 2766047) + .29 ssh tunnel(PID 2915257) ② 从 **.29** 重启 train.sh s1（train.sh 必须从 .29 运行，从 .12 运行会 "Duplicate GPU" crash）
+> - **重启配置（方案 E，验证过的）**：`BAIZE_NUM_WORKERS=2 BAIZE_DATALOADER_START_METHOD=spawn BAIZE_PERSISTENT_WORKERS=1 BAIZE_NO_MMAP_BIN_FILES=1` + FP8=blockwise · 从 iter_402000 resume · blend_s2_preblend.tsv(180 shards/12 sources)
+> - **当前状态**：torchrun 启动 ~10:13，GPUs 100%/16GB（模型加载中），未产出 step。预期 5-10min 后开始训练。
+> - **⚠️ 验收**：首步完成后 step time 必须 ≤7.4s；AnonPages 应稳定在 650-875G/节点（方案 E 验证值）；≥2000 步 0 OOM。
 >
-> **🔴 PRETRAIN LOOP STILL DEAD** — R1703 flagged, R1708 confirms (4th consecutive round)
->   - S2 was restarted by someone else (~09:40, not by the dead loop)
+> **🔴 PRETRAIN LOOP STILL DEAD** — R1703 flagged, R1709 confirms (5th consecutive round)
 >   - **⚠️ OPS ACTION NEEDED**: Restart pretrain loop on .29:
 >     `setsid bash -lc "exec bash /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/baize_pretrain_loop.sh" > /tmp/baize_pretrain_loop.log 2>&1 < /dev/null &`
->
-> **⚠️ Memory — .12 pressure increasing**:
->   - .29: AnonPages=1,093G · MemAvail=784G · SwapFree=52K(full) · si/so=0 ✅ (no active swap)
->   - .12: AnonPages=**1,560G** · MemAvail=**298G** · SwapFree=6.2G · si=0/**so=16** ⚠️ (low-rate swap-out ~300KB/s)
->   - .12 AnonPages grew +193G since R1707 (1,367→1,560 in ~10min) — spawn workers + training procs initializing
->   - .12 training procs: 8× pretrain_launcher @ ~46GB RSS each = ~368G + prolong 20.6G + wholebooks 5G
->   - Headroom .29=784G adequate / .12=**298G tight** — if AnonPages keeps growing >1,700G, consider pausing D2 tokenization
->   - .29 swap full but si/so=0 (crash residue, no active paging)
 >
 > **✅ D1 数据准备 — ALL COMPLETE**：
 > - ✅ 8/8 新源分词 + 污染检查 + blend_d1_template.tsv verified (22 sources, 212 shards, SFT:PT=70:30)
@@ -47,17 +41,16 @@ WAITING: 0
 >   | nextlong | ✅ DONE | 17GB | — | — |
 >   | mixcontext | ✅ DONE | 35GB | — | — |
 >   | synth_retrieval | ✅ DONE | 2.5GB | — | — |
->   | prolong | 🔄 RUNNING | 65G | 278051 | ~19:00 |
->   | wholebooks | 🔄 RUNNING | 55G | 3279073 | ~13:15 |
+>   | prolong | 🔄 RUNNING | 66G | 278051(.12) | ~19:00 |
+>   | wholebooks | 🔄 RUNNING | 56G | 3279073(.12) | ~13:15 |
 >   - Both PIDs alive; .bin growing; wholebooks TE ImportError non-fatal
->   - ⚠️ S2 + D2 tokenization = I/O competition on /nas_user (training reads + tokenization writes)
 >   - **D2 blend TSV 待生成** (需先解决 LongAlign-Instruct 缺失)
 >
-> **其他巡检**：磁盘 /nas_user 76T/113T(67%) · /nas_train 182T/207T(88%) · ops inbox RUN_ID=310(旧,无新 data 令) · DECAY_D1D2_PLAN.md=39.0KB(接近40KB红线)
+> **其他巡检**：磁盘 /nas_user 76T/113T(67%) · /nas_train 182T/207T(88%) · ops inbox 无新 data 令 · DECAY_D1D2_PLAN.md=39.0KB(接近40KB红线)
 >
-> **本轮动作 (R1708)**: ① S2 巡检 — NCCL init done, GPU 94-100%/72.5GB, 0 steps yet (~17min since restart) ② ⚠️ .12 内存压力 — Anon=1560G(headroom 298G), so=16(活跃换页), 较 R1707 +193G ③ pretrain loop 仍 DEAD(连续第4轮) ④ D2 分词 prolong 65G + wholebooks 55G both alive ⑤ ops inbox 无新令
+> **本轮动作 (R1709)**: ① 🔴 发现 S2 OOM crash #4 — R1708 报告的 nw=2 配置有误，实际是 nw=4/mmap=0 ② 定位根因：启动命令覆盖了 common.env 正确默认值 ③ kill zombie 进程(.12 torchrun + .29 ssh tunnel) ④ 从 .29 重启 train.sh s1 with 方案 E 正确配置(nw=2/no_mmap=1/spawn/persistent=1) ⑤ 首次从 .12 启动失败(Duplicate GPU)，改为从 .29 启动成功 ⑥ pretrain loop 仍 DEAD(第5轮) ⑦ D2 分词 prolong 66G + wholebooks 56G both alive
 >
-> **下一步**: ① ⚠️ 下轮检查 S2 是否产出 step + step time(若 >7.4s by step~200 则暂停 D2 分词) ② ⚠️ 监控 .12 AnonPages — 若 >1,700G 则暂停 D2 分词减内存压力 ③ 持续 flag pretrain loop dead for ops ④ wholebooks ETA~13:15 / prolong ETA~19:00 → 完成后检查 .done+.idx ⑤ DECAY_D1D2_PLAN.md 39KB 需归档 ⑥ S2 只读监控
+> **下一步**: ① ⚠️ 下轮检查 S2 是否产出 step + step time ≤7.4s + AnonPages ≤875G/节点 ② 若 S2 稳定(≥200步 0 OOM)，可交付 pretrain 监控 ③ 持续 flag pretrain loop dead for ops ④ wholebooks ETA~13:15 / prolong ETA~19:00 → 完成后检查 .done+.idx ⑤ DECAY_D1D2_PLAN.md 39KB 需归档
 
 > 📋 **2026-11-30 用户令 · data 负责 Decay D1+D2 计划书后续维护与实施**
 >
