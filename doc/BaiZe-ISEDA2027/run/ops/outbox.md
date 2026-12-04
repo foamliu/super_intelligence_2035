@@ -4715,3 +4715,82 @@ echo "=== DONE 314 | $(date '+%F %T') ==="
   recent_log: 2026-12-05_07:39:47 /tmp/baize_s1_baize2b_worker.log
 === DONE 314 | 2026-12-05 07:40:01 ===
 ```
+
+---
+
+## RUN_ID 316 · 2026-12-05 07:42:16 · host=`whag0pgpuap29` · exit=0
+
+**命令**
+```bash
+set -u
+echo "[0] host=$(hostname) date=$(date '+%F %T')"
+[ "$(hostname -I 2>/dev/null | grep -c '10.239.2.29')" -eq 0 ] && { echo "not-.29 skip"; exit 0; }
+REPO=/nas_train/app.e0031982/code/super_intelligence_2035
+RUN=$REPO/doc/BaiZe-ISEDA2027/run
+L=/tmp/baize_harness_loop.log
+
+echo "== A. harness agent loop 是否活着 =="
+echo "  loop_pids=[$(pgrep -af 'baize_harness_loop\.sh' 2>/dev/null | awk '{print $1}' | tr '\n' ' ')] count=$(pgrep -fc 'baize_harness_loop\.sh' 2>/dev/null || echo 0)"
+echo "  sentinel_pids=[$(pgrep -af 'baize_harness_sentinel\.sh' 2>/dev/null | awk '{print $1}' | tr '\n' ' ')]"
+echo "  cline=$(ps -eo comm= | grep -cx 'cline') bun=$(ps -eo comm= | grep -cx 'bun')"
+ls -l --time-style=+%F_%T "$L" 2>/dev/null | awk '{print "  loop_log_mtime="$6" size="$5}' || echo "  loop_log: NOT FOUND"
+echo "  health_jsonl: $(ls -l --time-style=+%F_%T /tmp/baize_harness_health.jsonl 2>/dev/null | awk '{print $6" "$5"B"}' || echo NOT_FOUND)"
+echo "  --- loop log tail 8 ---"
+tail -8 "$L" 2>/dev/null | sed 's/\x1b\[[0-9;]*m//g' | cut -c1-140
+
+echo "== B. arm0 (PID 3956856 起于 22:34) =="
+ps -o pid,ppid,etime,stat,args -p 3956856 2>/dev/null || echo "  PID3956856 GONE"
+echo "  所有 ablate 相关进程:"
+pgrep -af 'ablate|run_single\.py|launch_ablation' 2>/dev/null | cut -c1-150 | head -8 || echo "  none"
+
+echo "== C. 网关 gw_proxy 9100/9090 =="
+echo "  9100_listen=$(ss -tln 2>/dev/null | grep -c ':9100')  9090_listen=$(ss -tln 2>/dev/null | grep -c ':9090')"
+echo "  gw_procs=$(pgrep -fc 'gw_proxy\.py' 2>/dev/null || echo 0)"
+
+echo "== D. arm0 产出证据（判定是否真跑过）=="
+for f in $(timeout 30 find /nas_train/app.e0031982 -maxdepth 7 -name 'progress_ablate_0*' -newermt '-12 hours' 2>/dev/null | head -3); do
+  echo "  $f | mtime=$(stat -c %y "$f" 2>/dev/null | cut -c1-19) size=$(stat -c %s "$f" 2>/dev/null)"
+done
+for d in $(timeout 30 find /nas_train/app.e0031982 -maxdepth 7 -type d -name 'predictions_*ablate_*' -newermt '-12 hours' 2>/dev/null | head -3); do
+  echo "  pred=$d files=$(ls "$d"/*.json 2>/dev/null | wc -l) newest=$(ls -t "$d" 2>/dev/null | head -1)"
+done
+echo "  (空=12h 内无产出)"
+
+echo "== E. 训练态旁证（避免误伤 pretrain）=="
+echo "  gpu_util=[$(nvidia-smi --query-gpu=utilization.gpu --format=csv,noheader 2>/dev/null | tr '\n' ' ' | cut -c1-60)]"
+echo "  loadavg=$(cut -d' ' -f1-3 /proc/loadavg 2>/dev/null)"
+echo "=== DONE 316 | $(date '+%F %T') ==="
+```
+
+**输出**
+```
+[0] host=whag0pgpuap29 date=2026-12-05 07:42:16
+== A. harness agent loop 是否活着 ==
+  loop_pids=[1272628 ] count=1
+  sentinel_pids=[910019 ]
+  cline=1 bun=0
+  loop_log_mtime=2026-12-05_07:41:10 size=748298
+  health_jsonl: 2026-12-05_07:42:11 81840B
+  --- loop log tail 8 ---
+[loop] 2026-12-05 07:39:07 wake up, invoking cline ...
+/nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/baize_harness_loop.sh: line 160: 524168 Killed                 
+[loop] 2026-12-05 07:39:09 cline returned (exit 0), checking git sync ...
+[loop] 2026-12-05 07:39:09 WAITING=1 (async task running) → sleep 120s
+[loop] 2026-12-05 07:41:09 wake up, invoking cline ...
+/nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/baize_harness_loop.sh: line 160: 660714 Killed                 
+[loop] 2026-12-05 07:41:10 cline returned (exit 0), checking git sync ...
+[loop] 2026-12-05 07:41:10 WAITING=1 (async task running) → sleep 120s
+== B. arm0 (PID 3956856 起于 22:34) ==
+    PID    PPID     ELAPSED STAT COMMAND
+  PID3956856 GONE
+  所有 ablate 相关进程:
+== C. 网关 gw_proxy 9100/9090 ==
+  9100_listen=1  9090_listen=1
+  gw_procs=2
+== D. arm0 产出证据（判定是否真跑过）==
+  (空=12h 内无产出)
+== E. 训练态旁证（避免误伤 pretrain）==
+  gpu_util=[97 % 100 % 100 % 100 % 100 % 100 % 100 % 100 % ]
+  loadavg=25.04 24.67 24.71
+=== DONE 316 | 2026-12-05 07:43:18 ===
+```
