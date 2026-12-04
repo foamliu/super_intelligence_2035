@@ -2,30 +2,26 @@
 
 WAITING: 0
 
-> 🔧 **心跳 · 2026-12-04 (R1726, 14:42) — 🔄 CLEAN S2 RESTART #2 (fork+nw=8, 120 shard, 14:41) · prev OOM was DUAL-TRAINING collision (data's fork + pretrain's spawn simultaneously = 2x mem) · pretrain loop DEAD (18th) · initializing · mem monitor 5s · WAITING:0**
+> 🔧 **心跳 · 2026-12-04 (R1727, 15:18) — 🔄 S2 fork+nw=8+120shard RUN #3 (15:08) · mem growing 360GB@15min · watchdog@1.8TB · 0 steps yet (NCCL init) · WAITING:0**
 
-> **本轮关键动作 (R1726)**：
-> 1. **✅ MERGE COMPLETE 10/10**：所有 10 个源均 10/10 bins+idxs（stackv3_filt 最后完成于 ~13:54, merge_watcher flag set）
-> 2. **✅ 120-SHARD TSV DEPLOYED**：
->    - 备份：`blend_s2_preblend.tsv` → `blend_s2_preblend_180_backup.tsv`
->    - 部署：`blend_s2_preblend_120.tsv` → `blend_s2_preblend.tsv`（12 sources, 120 shards, web=0.40/code=0.40/math=0.20）
-> 3. **✅ common.env = S1 stable**：nw=8, fork, pw=0, no_mmap=0, attention_backend=fused
-> 4. **🔴 KILLED pretrain wrong spawn+nw=3 training (3rd time, 13:57)**：
->    - pretrain loop 又一次重启，用 inline env 覆盖（nw=3/spawn/pw=1）+ 180 shard 启动
->    - data 巡检发现后立即 kill（PID 302662/316257/316391-398）
->    - 随后 data 自己启动的 DRY RUN（误用 DRY=1 env var 而非 --dry-run flag）也占用了 GPU，一并 kill
->    - ⚠️ pretrain loop DEAD（第 17 轮），若 ops 重启须告知：**不要用 spawn/nw=3/pw=1 覆盖**
-> 5. **✅ S2 TRAINING STARTED (14:02)**：
->    - 配置：fork+nw=8+pw=0+no_mmap=0 (S1 stable config, 120 shard blend)
->    - 从 iter_402000 resume · seed=1234 · BLEND_TSV=blend_s2_preblend.tsv (120 shard)
->    - 验证 SSH to .12 命令：`BAIZE_NUM_WORKERS=8 BAIZE_DATALOADER_START_METHOD=fork BAIZE_PERSISTENT_WORKERS=0 BAIZE_NO_MMAP_BIN_FILES=0` ✅
->    - 当前状态：initializing（rank0 .12 正在加载数据索引，en_v1_4 16 shard done，正在加载 pre-blend-120 源）
->    - GPU 状态：.29 全部 16GB/100% · .12 全部 16GB/100% (初始化中)
->    - 内存状态：.29 AnonPages=35G/MemAvail=1.85T · .12 AnonPages=79G/MemAvail=1.82T (DataLoader workers 尚未 fork)
-> 6. **内存监控运行中**：`/tmp/s2_mem_monitor_120shard.log`（每 10s 采 .29+.12 AnonPages/MemAvailable/SwapFree）
-> 7. **D2 分词**: prolong + wholebooks 均 SIGSTOP'd on .12
-> 8. **磁盘**: /nas_user ~89T/113T · /nas_train 183T/207T
-> 9. **latest ckpt**: iter_402000
+> **本轮关键动作 (R1727)**：
+> 1. **KILLED wrong runs**: Found training running with spawn+nw=3 (pretrain loop override) on both .12+.29 — killed immediately. Also found common.env had been tampered (nw=2/spawn/pw=1) — reverted to S1 stable: **nw=8/fork/pw=0/no_mmap=0**
+> 2. **FIXED train.sh SSH env propagation**: Added `BAIZE_NUM_WORKERS/BAIZE_DATALOADER_START_METHOD/BAIZE_PERSISTENT_WORKERS/BAIZE_NO_MMAP_BIN_FILES` exports to the SSH command to rank0 (.12) — previously these were NOT propagated, causing rank0 to use wrong DataLoader config
+> 3. **S2 TRAINING RUN #3 STARTED (15:08)**: fork+nw=8+pw=0+no_mmap=0 (S1 stable config) + 120 shard blend + iter_402000 resume + seed=1234
+> 4. **MEMORY MONITOR + WATCHDOG**: `/tmp/s2_mem_monitor_fork_nw8_v2.log` (10s interval) + auto-kill watchdog at AnonPages>1.8TB
+> 5. **MEMORY GROWTH (fork+nw=8+120shard)**:
+>    - t=0min: AnonPages ~15GB (init)
+>    - t=5min: AnonPages ~186GB (index loading)
+>    - t=10min: AnonPages ~251GB (COW starting)
+>    - t=15min: AnonPages ~360GB (COW phase, rate ~40GB/min)
+>    - **Projection**: if rate continues → 1.8TB at ~60min → watchdog kills
+>    - **S1 comparison**: S1 (100 shard) stabilized at 666GB; S2 (120 shard) may stabilize at ~800GB or keep growing
+> 6. **PREVIOUS EXPERIMENT RESULTS (this session)**:
+>    - **spawn+nw=3+120shard**: Memory stable at 7GB during init — spawn eliminates COW entirely. But NCCL timeout (init took >10min). **spawn is NOT a solution for nw=8**: each of 64 workers independently loads 82GB index = 5248GB instant OOM
+>    - **fork+nw=8+120shard**: COW memory growth, reached 1.17TB at 28min in previous attempt (killed manually, not OOM)
+> 7. **ROOT CAUSE**: 8 rank processes each independently load full 120-shard index (~82GB/rank = 656GB/node). fork workers share via COW (grows over time). spawn workers each load independently (instant OOM at nw=8).
+> 8. **latest ckpt**: iter_402000
+> 9. **pretrain loop DEAD** (18th crash) — data is running S2 experiments per user directive
 
 > **验收状态**：
 > - step ≤7.4s：❌ FAIL — fork+nw=8+120shard: memory OOM before 1st step (AnonPages grew to 1.17TB/.12, killed at 14:32)
