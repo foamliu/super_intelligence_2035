@@ -6,7 +6,8 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
-> **当前计数（2026-12-04 15:0x · r340）**：作者 **577** 人（编号最大 **577**）· X 已核验 **211**（本轮 **+1**：`@Muennighoff` 双源〔`og:title`=`Niklas Muennighoff (@Muennighoff) on X` + `og:description`=`ai/llms`〕；Wayne Xin Zhao 的 `x.com/WayneXinZhao` 实测 **404** ⇒ 记「未找到 X」，不猜；Jingfeng Yang 未找到 ⇒ 不猜）· 已发信 **261**（台账 #1–#261；本轮 **+2**：#260 Wayne Xin Zhao 中文〔LLM Survey `2303.18223`，B 轨 #612，Renmin University of China〕· #261 Niklas Muennighoff 英文〔OctoPack `2308.07124`，B 轨 #613，BigCode〕；今日 **12/12**，达每日硬上限）· 实质回信 **9 封 / 8 位作者**（送达口径 9/242 ≈3.72%；IMAP 只读 INBOX **85**，`SINCE 04-Dec-2026` = **1** 为已知 #257 退信 ⇒ **0 新实质回信、0 新退信**；退信 **18**；累计 实质9+自动1+退信18+无应答32+未到期201=261 ✔）· 本轮新增 3 人（Wayne Xin Zhao / Niklas Muennighoff / Jingfeng Yang）
+> **当前计数（2026-12-04 18:0x · r341）**：作者 **580** 人（编号最大 **580**）· X 已核验 **212**（本轮 **+1**：`@ch402`〔`og:title`=`Chris Olah (@ch402) on X` + `og:description`=`Reverse engineering neural networks at @AnthropicAI ...`〕；同论文另核 `@nelhage`（Nelson Elhage，`200`）与 `@AmandaAskell`（Amanda Askell，`200`），见 #578/#579 备注；Deep Ganguli `@DeepGanguli` 实测 **404**、Can Xu 未定位 ⇒ 记「未找到 X」，不猜）· 已发信 **261**（台账 #1–#261；本轮 **+0**：今日 **12/12** 已达硬上限 ⇒ 只建档、不下发）· 实质回信 **9 封 / 8 位作者**（送达口径 9/242 ≈3.72%；IMAP 只读 INBOX **86**，`SINCE 04-Dec-2026` = **2**：`[85]` 已知 #257 退信 + `[86]` 阿里云备案通知〔非回信、非退信〕⇒ **0 新实质回信、0 新退信**；退信 **18**；累计 实质9+自动1+退信18+无应答32+未到期201=261 ✔）· 本轮新增 3 人（Chris Olah / Deep Ganguli / Can Xu）
+> **当前计数（前一 · 2026-12-04 15:0x · r340）**：作者 **577** 人（编号最大 **577**）· X 已核验 **211**（本轮 **+1**：`@Muennighoff` 双源〔`og:title`=`Niklas Muennighoff (@Muennighoff) on X` + `og:description`=`ai/llms`〕；Wayne Xin Zhao 的 `x.com/WayneXinZhao` 实测 **404** ⇒ 记「未找到 X」，不猜；Jingfeng Yang 未找到 ⇒ 不猜）· 已发信 **261**（台账 #1–#261；本轮 **+2**：#260 Wayne Xin Zhao 中文〔LLM Survey `2303.18223`，B 轨 #612，Renmin University of China〕· #261 Niklas Muennighoff 英文〔OctoPack `2308.07124`，B 轨 #613，BigCode〕；今日 **12/12**，达每日硬上限）· 实质回信 **9 封 / 8 位作者**（送达口径 9/242 ≈3.72%；IMAP 只读 INBOX **85**，`SINCE 04-Dec-2026` = **1** 为已知 #257 退信 ⇒ **0 新实质回信、0 新退信**；退信 **18**；累计 实质9+自动1+退信18+无应答32+未到期201=261 ✔）· 本轮新增 3 人（Wayne Xin Zhao / Niklas Muennighoff / Jingfeng Yang）
 > **当前计数（前一 · 2026-12-04 12:0x · r339）**：作者 **574** 人（编号最大 **574**）· X 已核验 **210**（本轮 **+0**：Yue Wang / Qinkai Zheng / Taicheng Guo 均未定位强绑定本人 X 外链 ⇒ 记「未找到 X」，不猜）· 已发信 **259**（台账 #1–#259；本轮 **+3**：#257 Yue Wang 中文〔CodeT5 `2109.00859`，B 轨 #609，Salesforce Research Asia〕· #258 Qinkai Zheng 中文〔CodeGeeX `2303.17568`，B 轨 #610，Tsinghua KEG·Zhipu.AI〕· #259 Taicheng Guo 中文〔LLM-MA Survey `2402.01680`，B 轨 #611，Notre Dame〕；今日 **10/12**）· 实质回信 **9 封 / 8 位作者**（送达口径 9/239 ≈3.77%；IMAP 只读 INBOX **84**，`SINCE 04-Dec-2026` = **0** ⇒ **0 新实质回信、0 新退信**；退信 **17**；累计 实质9+自动1+退信17+无应答32+未到期200=259 ✔）· 本轮新增 3 人（Yue Wang / Qinkai Zheng / Taicheng Guo）
 > **当前计数（前一 · 2026-12-04 09:0x · r338）**：作者 **571** 人（编号最大 **571**）· X 已核验 **210**（本轮 **+0**：Yeyun Gong / Shih-Yang Liu / Julian McAuley 均未定位强绑定本人 X 外链 ⇒ 记「未找到 X」，不猜）· 已发信 **256**（台账 #1–#256；本轮 **+3**：#254 Yeyun Gong 中文〔ToRA `2309.17452`，B 轨 #606，MSRA〕· #255 Shih-Yang Liu 中文〔DoRA `2402.09353`，B 轨 #607，一作/通讯〕· #256 Julian McAuley 英文〔RepoBench `2306.03091`，B 轨 #608，UCSD〕；今日 **7/12**）· 实质回信 **9 封 / 8 位作者**（送达口径 9/239 ≈3.77%；IMAP 只读 INBOX **84**，`SINCE 04-Dec-2026` = **0** ⇒ **0 新实质回信、0 新退信**；退信 **17**；累计 实质9+自动1+退信17+无应答32+未到期197=256 ✔）· 本轮新增 3 人（Yeyun Gong / Shih-Yang Liu / Julian McAuley）
 > **当前计数（前一 · 2026-12-04 06:0x · r337）**：作者 **568** 人（编号最大 **568**）· X 已核验 **210**（本轮 **+2**，均双源：`@SebastienBubeck`〔`og:description`=`I work on AI at OpenAI. Former VP AI and Distinguished Scientist at Microsoft.`〕+ `@sohamde_`〔`og:description`=`Research @OpenAI. Science of deep learning. Prev: Research Scientist at DeepMind. PhD at the University of Maryland.`，页内 JSON 逐字一致〕；Marco Tulio Ribeiro 的 `@marcotcr` 仅名称 + Seattle 匹配、未读到 MSR bio ⇒ **待核、不计入**）· 本轮来源 = B 轨 #603–#605（Sparks of AGI / Hyena / Griffin）；均无明文邮箱，状态待跟踪
@@ -8013,3 +8014,42 @@
 | X 账号 | **未找到 X**（不猜） |
 | 状态 | **待跟踪**（本轮未发信；今日发信额度已用于 #260/#261） |
 | 备注 | 语言=**中文**（判据=拼音姓名族属；机构在美国但华人姓名族属优先 ⇒ 中文）。use/non-use cases 与任务适用性对 **harness/designflow/posttrain** 相关。 |
+
+### 578. Chris Olah
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Chris Olah（Christopher Olah） |
+| 机构 | **Anthropic**（Transformer Circuits Thread / 可解释性团队；Toy Models 论文首页 `Anthropic` / `Harvard` 与通讯 `colah@anthropic.com` 逐字） |
+| 代表论文 | Toy Models of Superposition（arXiv `2209.10652`，B 轨 **#615**，通讯/资深作者，2022）；另 Distill / Circuits 系列可解释性工作 |
+| 邮箱 | **`colah@anthropic.com`**（Toy Models PDF 通讯块明文 `Correspondence to colah@anthropic.com`，A 级） |
+| 主页 | **未验证**（不臆造；另有公开个人站但本轮未逐一核） |
+| X 账号 | **`@ch402`**（代理抓 `x.com/ch402` `200`，`og:title`=`Chris Olah (@ch402) on X`、`og:description`=`Reverse engineering neural networks at @AnthropicAI ...`） |
+| 状态 | **待跟踪**（本轮未发信；今日发信额度 12/12 已满，建档待明日；发信前按母语判据=英文） |
+| 备注 | 语言=**英文**（判据=英文姓名族属 / 美国机构）。同论文另可核 X：`@nelhage`（Nelson Elhage，一作，`200`）。叠加态 / polysemanticity 对 **pretrain/harness/posttrain** 相关。 |
+
+### 579. Deep Ganguli
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Deep Ganguli |
+| 机构 | **Anthropic**（Red Teaming 论文首页 `Anthropic` 与通讯块逐字） |
+| 代表论文 | Red Teaming Language Models to Reduce Harms（arXiv `2209.07858`，B 轨 **#616**，一作，2022） |
+| 邮箱 | **`deep@anthropic.com`**（Red Teaming PDF 通讯块明文 `{deep,liane,jackson,jared,jack}@anthropic.com`，A 级） |
+| 主页 | **未验证**（不臆造） |
+| X 账号 | **未找到 X**（`x.com/DeepGanguli` 实测 **404**；同论文另核 `@AmandaAskell`（Amanda Askell）`200`，非本人；不猜新 handle） |
+| 状态 | **待跟踪**（本轮未发信；今日发信额度已满，建档待明日） |
+| 备注 | 语言=**英文**（判据=英文/南亚拼音姓名族属 + 美国机构；无中文/日/韩判据）。红队 / RLHF 安全对 **posttrain/harness/data** 相关。 |
+
+### 580. Can Xu
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Can Xu（徐灿；拼音姓名可还原中文名，具体汉字未逐字核，不臆造） |
+| 机构 | **Microsoft**（WizardLM 论文首页 `Microsoft` / `Peking University` 与通讯块逐字） |
+| 代表论文 | WizardLM: Empowering large pre-trained language models to follow complex instructions（arXiv `2304.12244`，B 轨 **#617**，一作，ICLR 2024） |
+| 邮箱 | **`caxu@microsoft.com`**（WizardLM PDF 通讯块明文 `{caxu,qins,zhengkai,xigeng,puzhao,chongyang.tao,qlin,djiang}@microsoft.com`，A 级） |
+| 主页 | **未验证**（不臆造） |
+| X 账号 | **未找到 X**（未定位强绑定本人 handle ⇒ 不猜） |
+| 状态 | **待跟踪**（本轮未发信；今日发信额度已满，建档待明日） |
+| 备注 | 语言=**中文**（判据=拼音姓名族属 + 中国教育背景；机构在美国但华人姓名族属优先）。Evol-Instruct / 指令进化对 **data/posttrain/harness** 相关。 |
