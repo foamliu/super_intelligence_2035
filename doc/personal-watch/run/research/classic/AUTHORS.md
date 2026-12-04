@@ -6,7 +6,8 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
-> **当前计数（2026-12-04 06:0x · r337）**：作者 **568** 人（编号最大 **568**）· X 已核验 **210**（本轮 **+2**，均双源：`@SebastienBubeck`〔`og:description`=`I work on AI at OpenAI. Former VP AI and Distinguished Scientist at Microsoft.`〕+ `@sohamde_`〔`og:description`=`Research @OpenAI. Science of deep learning. Prev: Research Scientist at DeepMind. PhD at the University of Maryland.`，页内 JSON 逐字一致〕；Marco Tulio Ribeiro 的 `@marcotcr` 仅名称 + Seattle 匹配、未读到 MSR bio ⇒ **待核、不计入**）· 本轮来源 = B 轨 #603–#605（Sparks of AGI / Hyena / Griffin）；均无明文邮箱，状态待跟踪
+> **当前计数（2026-12-04 09:0x · r338）**：作者 **571** 人（编号最大 **571**）· X 已核验 **210**（本轮 **+0**：Yeyun Gong / Shih-Yang Liu / Julian McAuley 均未定位强绑定本人 X 外链 ⇒ 记「未找到 X」，不猜）· 已发信 **256**（台账 #1–#256；本轮 **+3**：#254 Yeyun Gong 中文〔ToRA `2309.17452`，B 轨 #606，MSRA〕· #255 Shih-Yang Liu 中文〔DoRA `2402.09353`，B 轨 #607，一作/通讯〕· #256 Julian McAuley 英文〔RepoBench `2306.03091`，B 轨 #608，UCSD〕；今日 **7/12**）· 实质回信 **9 封 / 8 位作者**（送达口径 9/239 ≈3.77%；IMAP 只读 INBOX **84**，`SINCE 04-Dec-2026` = **0** ⇒ **0 新实质回信、0 新退信**；退信 **17**；累计 实质9+自动1+退信17+无应答32+未到期197=256 ✔）· 本轮新增 3 人（Yeyun Gong / Shih-Yang Liu / Julian McAuley）
+> **当前计数（前一 · 2026-12-04 06:0x · r337）**：作者 **568** 人（编号最大 **568**）· X 已核验 **210**（本轮 **+2**，均双源：`@SebastienBubeck`〔`og:description`=`I work on AI at OpenAI. Former VP AI and Distinguished Scientist at Microsoft.`〕+ `@sohamde_`〔`og:description`=`Research @OpenAI. Science of deep learning. Prev: Research Scientist at DeepMind. PhD at the University of Maryland.`，页内 JSON 逐字一致〕；Marco Tulio Ribeiro 的 `@marcotcr` 仅名称 + Seattle 匹配、未读到 MSR bio ⇒ **待核、不计入**）· 本轮来源 = B 轨 #603–#605（Sparks of AGI / Hyena / Griffin）；均无明文邮箱，状态待跟踪
 > **当前计数（前一 · 2026-12-04 03:0x · r336）**：作者 **565** 人（编号最大 **565**）· X 已核验 **208**（本轮 **+0**：Xinlei Chen / Jure Zbontar / Ishan Misra 均未读到强绑定本人的可核验 handle ⇒ 不猜、只建档）· 本轮来源 = B 轨 #600–#602（CPC / SimSiam / Barlow Twins）；均无明文邮箱，状态待跟踪
 > **当前计数（前一 · 2026-12-04 00:0x · r335）**：作者 **562** 人（编号最大 **562**）· X 已核验 **208**（本轮 **+0**：Daoyuan Chen / Yaliang Li / Xinyin Ma 均未读到强绑定本人 X 外链 ⇒ 记「未找到 X」，不猜）· 已发信 **250**（台账 #1–#250；本轮 **+1**：#250 Deepak Narayan Gadde 英文〔Cocotb `2407.10312`，B 轨 #596，一作〕，`SENT OK 00:05:23`；今日 **1/12**）· 实质回信 **9 封 / 8 位作者**（送达口径 9/232 ≈3.88%；IMAP 只读 INBOX **84**，`SINCE 03-Dec-2026` = 6 均已知〔退信 / 垃圾 / 社媒推广〕⇒ **0 新实质回信、0 新退信**；退信 17；累计 实质9+自动1+退信17+无应答32+未到期191=250 ✔）· 本轮新增 3 人（Daoyuan Chen / Yaliang Li / Xinyin Ma）
 > **当前计数（2026-12-03 21:0x · r333）**：作者 **559** 人（编号最大 **559**）· X 已核验 **208**（本轮 **+1 计入**：`@gatecat` 双源〔GitHub `daveshah1` name + `x.com/gatecat` `og:title`〕，bio 信息少故仅记待进一步核验；Eddie Hung 两个同名账号无法确证本人 ⇒ 不计入）· 本轮新增 #557 Eddie Hung（A 级 `eddieh@ece.ubc.ca`）· #558 David Shah / gatecat · #559 Deepak Narayan Gadde（A 级 `deepak.gadde@infineon.com`）；此前顶部计数停在 553/206（r331）为历史遗留，以条目实数为准（r332 的 #554–#556 已入表）。
@@ -7893,3 +7894,42 @@
 | X 账号 | ⚠️ **`@marcotcr` 待核**（`x.com/marcotcr` `200`，`<title>` = `Marco Tulio Ribeiro (@marcotcr) on X`、`og:description` = `880 followers · 2 following. Seattle, WA. Joined May 2009`；**仅名称 + 地点匹配，未读到 MSR bio ⇒ 不计入已核验**） |
 | 状态 | **待跟踪**（无 A 级明文邮箱；X 待核） |
 | 备注 | 语言=**葡萄牙语**（判据=姓名族属；写信应「母语称谓问候一句 + 英文正文」）。可解释性与模型行为分析对 **harness**（判分可解释）/ **data**（数据问题诊断）相关。 |
+
+### 569. Yeyun Gong
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yeyun Gong（拼音姓名可还原中文名） |
+| 机构 | **Microsoft Research Asia**（MSRA；ToRA 首页机构块 `1 Tsinghua University · 2 Microsoft Research · 3 Microsoft Azure AI`） |
+| 代表论文 | ToRA: A Tool-Integrated Reasoning Agent for Mathematical Problem Solving（arXiv `2309.17452`，B 轨 **#606**，资深作者，ICLR 2024） |
+| 邮箱 | **`yegong@microsoft.com`**（ToRA PDF 首页作者邮箱块 `{yegong,yeshe,nanduan,wzchen}@microsoft.com` 明文，A 级） |
+| 主页 | **未验证**（不臆造） |
+| X 账号 | **未找到 X**（不猜） |
+| 状态 | **已发信**（#254 · r338 · 2026-12-04 09:03:07，中文） |
+| 备注 | 语言=**中文**（判据=拼音姓名可还原中文名 + 中国 MSRA 机构）。工具集成推理轨迹与 output space shaping 对 **harness**（轨迹构造/判分）/ **posttrain**（模仿学习配方）相关。 |
+
+### 570. Shih-Yang Liu
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Shih-Yang Liu（拼音姓名可还原中文名） |
+| 机构 | **NVIDIA · HKUST**（DoRA 首页机构块 `1 NVIDIA · 2 HKUST`；通讯作者） |
+| 代表论文 | DoRA: Weight-Decomposed Low-Rank Adaptation（arXiv `2402.09353`，B 轨 **#607**，一作 + 通讯，ICML 2024 Oral） |
+| 邮箱 | **`shihyangl@nvidia.com`**（DoRA PDF 首页通讯块 `shihyangl@nvidia.com, sliuau@connect.ust.hk` 明文，A 级） |
+| 主页 | **未验证**（不臆造） |
+| X 账号 | **未找到 X**（不猜） |
+| 状态 | **已发信**（#255 · r338 · 2026-12-04 09:03:08，中文） |
+| 备注 | 语言=**中文**（判据=拼音姓名可还原中文名 + NVIDIA/HKUST；华人姓名族属优先）。权重分解低秩适配对 **vision**（视觉主干 PEFT）/ **pretrain**·**SLM**（低秩适配）相关。 |
+
+### 571. Julian McAuley
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Julian McAuley（英文姓名族属） |
+| 机构 | **University of California, San Diego**（RepoBench 首页机构块） |
+| 代表论文 | RepoBench: Benchmarking Repository-Level Code Auto-Completion Systems（arXiv `2306.03091`，B 轨 **#608**，资深/通讯作者，ICLR 2024） |
+| 邮箱 | **`jmcauley@ucsd.edu`**（RepoBench PDF 首页作者邮箱块 `{til040, cxu, jmcauley}@ucsd.edu` 明文，A 级） |
+| 主页 | **未验证**（不臆造） |
+| X 账号 | **未找到 X**（不猜） |
+| 状态 | **已发信**（#256 · r338 · 2026-12-04 09:03:08，英文） |
+| 备注 | 语言=**英文**（判据=英文姓名 + 美国 UCSD）。仓库级代码补全基准对 **designflow**（仓库级任务/判分）/ **harness**（检索-生成误差分解）相关。 |
