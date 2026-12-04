@@ -129,29 +129,32 @@ WAITING: 0
 > - loss 稳定 ~1.45-1.50
 > - MemAvailable 始终 > 800G，si/so = 0
 
-## 进度快照（#4132 · 2026-12-04 20:59）· WAITING=0
+## 进度快照（#4133 · 2026-12-04 21:12）· WAITING=0
 
-**运维交接（16:50 令）**：运维完成 infra 三件套 + 启动训练，交回 pretrain 看护。**吞吐优化暂停**——不调研/实验/A/B，不碰性能旋钮；若用户后续下令再恢复。
+**运维交接（16:50 令）**：infra 三件套已落地 + 训练已启动（16:30:13），交回 pretrain 看护。**吞吐优化暂停**——不调研/实验/A/B，不碰性能旋钮。
 
-**infra 三件套（运维已落地，只读引用）**：`.29`+`.12` `nvidia-smi -rgc`（撤销锁频，恢复驱动自管）· `.12` fabric manager 重启（NVLS 生效）· NCCL 调优 4 参数（train.sh L186）· common.env：`BAIZE_CE_FUSION=1` + `BAIZE_ROPE_FUSION=1`（BIAS_ACT=0 不兼容）
+**infra 三件套（运维已落地，只读引用）**：`.29`+`.12` `nvidia-smi -rgc`（撤销锁频）· `.12` fabric manager 重启（NVLS 生效）· NCCL 调优 4 参数（train.sh L186）· common.env：`BAIZE_CE_FUSION=1` + `BAIZE_ROPE_FUSION=1`
 
-**训练状态（20:59 实测 · 健康 ✅ · 双节点 ssh 直验）**：
-- 双节点从 iter_0402000 resume · S2 blend（web40/code40/math20）· blockwise FP8 · torch 2.9.0+cu128 / TE 2.15.0 / CUDA 12.9 · .29 GPU 8×97-100% 688-696W / .12 GPU 8×97-100% 685-695W（ssh 直验）
-- iter = **404020/700000**（20:58 日志，稳步 ~10 iter/79s）· step avg20 = **7.92s / 529k tok/s** · loss avg20 = **1.470** · **0 NaN / 0 skip** ✅（全日志 0/0）· grad norm 0.077-0.092（健康低值）
-- **LR warmup COMPLETE ✅**：1.000000E-03（iter 404000 达峰，2000 步 warmup 结束）→ 进入 WSD 稳定段（peak 1e-3，decay 尚未开始，lr-decay-iters=0 即恒峰至 700k）
-- 内存 .29：MemAvailable=**502G**（#4131=528G，缓慢下降但 >500G 红线）· **si=0/so=0 ✅**（vmstat 确认）· SwapFree=6G
-- ckpt：**iter_0404000 已保存 ✅**（master.log 确认 `saving checkpoint at iteration 404000`）= resume 后**首个干净 S2 ckpt**（旧 404k/406k 已污染删除）· 下次保存 iter_0406000（ETA ~04:30 12-05，~2000 步）
-- 日志诊断修正：`.12` master.log **live**（mtime=20:58:58，含 404k ckpt 保存记录 + step time 7.67-8.24s + TFLOP 880-945/GPU）· #4131 的 "stale" 判定为瞬时 mtime 检查偏差
+**训练状态（21:12 实测 · 健康 ✅ · 双节点 ssh 直验）**：
+- 双节点从 iter_0402000 resume · S2 blend（web40/code40/math20）· blockwise FP8 · torch 2.9.0+cu128 / TE 2.15.0 / CUDA 12.9 · startup log 确认 fp8=blockwise / CE fusion / RoPE fusion / CUDA Graph OFF
+- iter = **404080/700000**（21:05 worker.log，稳步 ~10 iter/77s）· step avg7 = **7.74s / 541k tok/s** · loss avg7 = **1.479** · **0 NaN / 0 skip** ✅（全日志 0/0）· grad norm 0.078-0.094
+- **LR peak ✅**：1.000000E-03（iter 404000 达峰，WSD 恒峰段至 700k）
+- .29 GPU 8×97-100% 686-699W 54-63℃ / .12 GPU 8×97-100% 684-695W（card 2 瞬时 77%→98% 恢复）
+- 内存：.29 MemAvail=**500G** si=0/so=0（AnonPages ~1.4TB 稳定，波动属 page cache 非真实压力）/ .12 MemAvail=357G si=0/so=0
+- ckpt：**iter_0404000 已保存 ✅**（resume 后首个干净 S2 ckpt）· 下次 iter_0406000 ETA ~04:30 12-05
+- 日志：.29 worker.log LIVE（iter 级 loss/step/NaN）+ .29 master.log LIVE（mtime=21:12，Step Time 7.80-8.27s / TFLOP 877-930/GPU）· ⚠️ .12 /tmp/baize_s1_*.log 均 stale（10:12 晨崩残留），rank0 输出经 SSH 管道→.29 master.log
 
-**吞吐结论（运维判定，暂停）**：avg=529k tok/s（运维基线 538k，噪声内 1.7%），未达 600k。根因=功耗墙 0x4（700W TDP）+ blockwise FP8 GEMM 开销 ~570ms。剩余路径暂停不动。
+**吞吐结论（运维判定，暂停）**：avg=541k tok/s（运维基线 538k，噪声内 +0.6%），未达 600k。根因=功耗墙 0x4（700W TDP）+ blockwise FP8 GEMM 开销。剩余路径暂停不动。
 
-**L1 评测**：400k=60.50% 已评（390k=60.62%）。下一个=410k（ETA ~12-05 10:15，距当前 ~6000 步≈13h）。⚠️ step 7.92s > autoqueue gate 7.4s → 自动评测被 gate 阻断；autoqueue 进程未运行。410k 落盘后需手动跑 eval（nice 19 / -t4 / 串行单 ckpt）。
+**L1 评测**：400k=60.50% 已评（390k=60.62%）。下一个=410k（ETA ~12-05 10:15）。⚠️ step 7.74s > autoqueue gate 7.4s → autoqueue 阻断；410k 落盘后手动跑 eval（nice 19 / -t4 / 串行单 ckpt）。
 
-**下轮计划**：① 继续看护训练健康（step/loss/NaN/skip/iter 推进）② 监控 LR 峰值段 loss 稳定性（应维持 ~1.47-1.50）③ 406k ckpt 落盘确认（~04:30 12-05）④ 410k eval runbook 备好（手动，gate 冲突）⑤ 监控 MemAvail 趋势（502G，若 <500G 需警觉）⑥ 不碰吞吐旋钮 ⑦ 体积：MEMORY ~29KB<32KB ✅
+**下轮计划**：① 继续看护训练健康 ② 监控 LR 峰值段 loss（~1.47-1.50）③ 406k ckpt 落盘确认（~04:30）④ 410k eval runbook 备好 ⑤ 监控 MemAvail（.29=500G 边界，若 <500G 或 si/so>0 需降 NUM_WORKERS）⑥ 不碰吞吐旋钮 ⑦ 体积：MEMORY ~29KB<32KB ✅
 
 **报告**：`reports/report_pretrain_throughput_600k_zh.html`（暂停，不再追加）
 
 ---
+
+> 📦 #4132（2026-12-04 20:59, 看护训练健康 iter=404020 step avg20=7.92s/529k loss~1.470 0NaN/0skip · LR warmup COMPLETE · 404k ckpt SAVED · MemAvail=502G si=0）→ daily-memories/2026-12-04.md
 
 > 📦 #4131（2026-12-04 20:43, 看护训练健康 · iter=403900 step avg50=7.92s/530k loss~1.464 0NaN/0skip · LR warmup 95% · 404k ckpt ETA~20:57 · MemAvail=528G si=0）→ daily-memories/2026-12-04.md
 
