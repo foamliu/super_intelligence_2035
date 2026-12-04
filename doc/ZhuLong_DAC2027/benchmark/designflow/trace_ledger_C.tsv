@@ -1618,3 +1618,4 @@ agent_04ffc229-7ecb-45b8-9097-16153dc1fa22	wellesc	hfeg0plg17	1292	physical_veri
 1796202466012_e7rah.messages.json	xxchen	hfeg0plg96	776	physical_verify	parked		2026-12-04 05:54	off-domain: DRC-themed web-tool dev (HTML/JS workflow form for DRC pattern creation), not physical_verify EDA work; drc:2520 from rule text not DRC runs; would risk S1 退化
 1796275598266_qwnph	xxchen	hfeg0plg09	611	physical_verify	case	EDA-Eval-DesignFlow-SpfR3dDiffAnalyze-001	2026-12-04 14:13	
 1795673693903_ioeqf	ytian	hfeg0pkn005	602	physical_verify	case	EDA-Eval-DesignFlow-M6MatchM5CoverageDrc-001	2026-12-04 14:39	
+1796028563886_qy1nh	lenali	hfeg0pgn142	553	physical_verify	case	EDA-Eval-DesignFlow-ArgusLdlDrcCompareReport-001	2026-12-04 15:15	
