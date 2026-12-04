@@ -1,5 +1,47 @@
 # S2 DataLoader OOM 内存崩溃 · 定量归因与方案书
 
+> **🔄 v14 更新（2026-12-04 11:3x）· data 主导 · fork+nw=8 运行 33 min · step 7.78s(>7.4s ❌) · 0 OOM · 缓慢改善中(cache 回热) · 需 30-60 min 观察**：
+>
+> 1. **fork+nw=8 运行状态（iter 402000→402220，33 min）**：
+>    - 220 步，0 OOM，0 NaN ✅
+>    - GPUs 97-100% util，~75GB each ✅
+>    - step time: avg 7.78s（最后 10 步），趋势 7.96→7.83→7.78（缓慢改善，改善率递减）
+>    - LR warmup 进行中（5e-6→1.1e-4，目标 1e-3 @ 2000 步）
+>
+> 2. **step time 分析**：
+>    - S1 stable (100 shards): ~7.0s
+>    - S2 (180 shards): ~7.78s → delta +0.78s (+11%)
+>    - R1712 杀 cache drop 脚本 + 暂停 D2 分词后 step time 基本无改善（7.76→7.78）
+>    - **结论：cache drop 不是主因；主因是 S2 本身 180 shard vs S1 100 shard 的 NFS 随机读开销**
+>    - 缓慢改善来自 NFS page cache 回热（Cached 从 0→409GB 在涨），但改善率递减
+>    - **可能 plateau 在 ~7.7s**（仍 >7.4s ❌）
+>
+> 3. **内存状态**：
+>    - .29: AnonPages=1,367GB · Cached=409GB · MemAvail=449GB · SwapFree=2KB · si/so=0/0
+>    - .12: AnonPages=1,378GB · Cached=185GB · MemAvail=425GB · SwapFree=6.2GB · si/so=0/0
+>    - AnonPages 增速：初期 65GB/min → 当前 10GB/min → COW 饱和中
+>    - 预计 plateau ~1,500-1,600GB（< 2TB ✅，但 .29 swap 几乎满，需密切监控）
+>
+> 4. **v13 表格更新**：
+>
+>    | 配置 | AnonPages(.29) | MemAvailable(.29) | num_procs | step time | 结果 |
+>    |:---|---:|---:|---:|---:|:---|
+>    | spawn+nw=2+pw=1+no_mmap=1 (v12 方案E) | 1,093 GB | 785 GB | 10 | 8.67s ❌ | 5次 OOM 崩溃 (rc=137) |
+>    | spawn+nw=4+pw=1+no_mmap=0 (crash #4) | 1,833 GB | 105 GB | 27 | — | 立即 OOM |
+>    | fork+nw=8+pw=0+no_mmap=0 (v13 启动时) | 217 GB | 1,620 GB | 74 | — | ✅ 启动 |
+>    | **fork+nw=8+pw=0+no_mmap=0 (v14 33min后)** | **1,367 GB** | **449 GB** | **74** | **7.78s ❌** | **0 OOM, 220 步** |
+>
+> 5. **判断**：
+>    - fork+nw=8 解决了 OOM（COW 饱和后 AnonPages 应 plateau < 2TB）
+>    - 但 step time 7.78s > 7.4s ❌，且可能 plateau 在 ~7.7s
+>    - **若 30-60 min 后 step 仍 >7.4s**：需考虑减少 shard 数（180→~120，更接近 S1 的 100）来降低 NFS 读开销
+>    - **若减少 shard 仍不行**：按用户令写「S2 不做」+ 证据
+>
+> 6. **备选方案（若 step time 不达标）**：
+>    - **方案 F：减少 shard 数**：将 12 源 × 16 shard = 192 合并为 12 源 × 10 shard = 120（用 pre-blend 工具合并），预计 NFS 读开销降低 ~33%，step time 可能从 7.78→~7.4s。代价：需停训练 1-2h 重新 pre-blend + 更新 TSV + 重启
+>    - **方案 G：增加 NFS read-ahead**：`nfs_rpages` 调大，可能减少随机读延迟。风险：增加 Cached 内存压力
+>    - **方案 H：S2 不做**：若所有方案都无法同时满足 step ≤7.4s + 0 OOM，如实上报
+
 > **🔄 v13 更新（2026-12-04 11:0x）· data 主导 · SPAWN IS THE ROOT CAUSE — reverted to fork+nw=8 (S1 stable config)**：
 >
 > 1. **根因确认**：spawn 导致每个 DataLoader worker 独立加载全部 548 个 .idx 文件（75.2 GB）→ 16 workers × ~75 GB = **~1.2 TB 匿名内存副本**。fork 时父进程加载一次，子进程通过 COW 共享 → AnonPages 仅 ~666 GB（S1 实测）。**spawn 不仅 OOM，还导致 step time 8.67s（不满足 7.4s 验收线）**——spawn 的 per-worker 初始化开销 + 索引重复加载拖慢了数据管道。

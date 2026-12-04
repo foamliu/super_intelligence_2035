@@ -2,37 +2,32 @@
 
 WAITING: 0
 
-> 🔧 **心跳 · 2026-12-04 (R1712) — ⚠️ S2 训练 fork+nw=8 运行中 · step 7.76s(>7.4s阈值) · AnonPages 1.23TB(仍在涨) · .29 swap 仅 2MB · 已杀 cache drop 脚本 + 已暂停 D2 分词 · 需观察改善**
+> 🔧 **心跳 · 2026-12-04 (R1713) — ⚠️ S2 fork+nw=8 运行中 · iter 402220 · step avg 7.78s(>7.4s ❌) · 缓慢改善中(cache 回热) · AnonPages 1.37TB(增速 10GB/min↓ vs 初期 65GB/min) · 0 OOM · prolong 分词已死需重跑**
 >
-> **本轮关键发现与操作**：
-> 1. **S2 fork+nw=8+mmap=0 正在运行**：iter 402001→402164+，164 步产出中，step avg=**7.76s**（>7.4s 阈值 ❌）
-> 2. **🔴 ROOT CAUSE of slow step = cache drop 脚本 + D2 分词 I/O 竞争**：
->    - .12 和 .29 上各跑了 2 个脚本（`periodic_drop_cache.py` 5min 间隔 + `cache_drop_12.sh`/`cache_drop_29.sh` 30min 间隔），对 pre-blend `.bin/.idx` 调 `posix_fadvise(DONTNEED)`，驱逐 mmap page cache → NFS 重新读取 → step time +0.9s
->    - D2 分词（prolong PID 278051 + wholebooks PID 3279073）各 99.9% CPU，NFS I/O 竞争
-> 3. **✅ 已杀全部 4 个 cache drop 进程**：
->    - .12: kill 2773148 (periodic_drop_cache.py) + 4193687 (cache_drop_12.sh)
->    - .29: kill 2441552 (cache_drop_29.sh) + 4026398 (periodic_drop_cache.py)
-> 4. **✅ common.env 已更新**：nw=8, fork, pw=0, no_mmap=0（全部恢复 S1 stable 值）+ 注释记录完整修复历程
-> 5. **✅ 已暂停 D2 分词**（SIGSTOP，非 kill — 可 SIGCONT 恢复）：
->    - kill -STOP 278051 (prolong) + 3279073 (wholebooks)
->    - 原因：用户令「avg10 持续 >7.4s 则暂停」
->    - 恢复命令：`kill -CONT 278051 3279073`
-> 6. **⚠️ 内存仍在增长（但增速放缓）**：
->    - .12: AnonPages=1,233GB · MemAvailable=590GB · Cached=172GB (11:31)
->    - .29: AnonPages=1,222GB · MemAvailable=619GB · **SwapFree=2MB** (11:30)
->    - S1 stable 时 AnonPages≈666GB；当前 1.23TB（+564GB）—— S2 180 shard vs S1 100 shard
->    - 内存增长 ∝ shard 数：666 × 180/100 ≈ 1,200GB → **可能接近 plateau**
->    - 已启动 30s 间隔内存监控 `/tmp/s2_mem_monitor.log`
-> 7. **⏳ 待观察**（下轮检查）：杀 cache drop + 暂停 D2 分词后 step time 是否回落到 ≤7.4s（需等 5-10 min 让 NFS page cache 回热 + I/O 竞争消除）；AnonPages 是否 plateau
-> 8. **🔴 .29 swap 仅 2MB** — 如果 AnonPages 继续涨，可能再次 OOM。需密切监控。
-> 9. **pretrain loop 仍 DEAD**（第 7 轮）—— 需 ops 重启
+> **本轮关键发现**：
+> 1. **S2 fork+nw=8+mmap=0 运行 33 min**：iter 402000→402220，220 步，0 OOM，0 NaN ✅
+> 2. **step time 仍 >7.4s 但缓慢改善**（NFS page cache 回热中）：
+>    - step 20-50 (11:12-11:16): avg 7.96s
+>    - step 60-110 (11:17-11:24): avg 7.83s
+>    - step 120-220 (11:25-11:38): avg 7.78s
+>    - 最后 10 步: 7.88,7.77,7.78,7.78,7.81,7.78,7.83,7.71,7.78,7.70 → avg **7.78s**
+>    - 趋势：改善速率递减（0.13→0.05 per 10 min），**可能 plateau 在 ~7.7s**
+>    - S1 stable = ~7.0s；S2 delta = +0.78s（+11%），主因 = 180 shard vs 100 shard 的 NFS 随机读开销
+> 3. **R1712 杀 cache drop + 暂停 D2 分词后效果有限**：step time 从 7.76→7.78（基本无改善），说明 cache drop 不是主因——主因是 S2 本身 180 shard 的 NFS 读开销
+> 4. **AnonPages 增长减速 = COW 饱和中**：
+>    - .29: AnonPages=1,367GB · Cached=409GB(在涨) · MemAvail=449GB · SwapFree=2KB(危险但 si/so=0)
+>    - .12: AnonPages=1,378GB · Cached=185GB · MemAvail=425GB · SwapFree=6.2GB
+>    - 增速：初期 65GB/min → 当前 10GB/min → 预计 plateau ~1,500-1,600GB（在 2TB 内 ✅）
+> 5. **🔴 prolong 分词已死**：PID 278051 不存在（R1712 的 SIGSTOP 未生效或被 OOM kill），.bin=72.9GB 存在但 .idx 缺失 → 需重跑（非紧急，D2 要等 S2 完成后）
+> 6. **wholebooks 分词仍 SIGSTOP'd**（PID 3279073 on .12，状态 T）
+> 7. **pretrain loop 仍 DEAD**（第 8 轮）—— 需 ops 重启
 >
 > **验收状态**：
-> - step ≤7.4s：❌ 7.76s（杀 cache drop + 暂停 D2 分词后待复测，预计下轮可见改善）
-> - ≥2000 步 0 OOM：🔄 ~164 步（从 402001 起）
-> - AnonPages plateau ~666GB：❌ 当前 1.23TB（S2 180 shard，预期 plateau ~1,200GB）
+> - step ≤7.4s：❌ 7.78s（缓慢改善中，需 30-60 min 观察）
+> - ≥2000 步 0 OOM：🔄 220 步（从 402001 起）
+> - AnonPages plateau：🔄 1.37TB（增速放缓，预计 plateau ~1.5-1.6TB < 2TB ✅）
 >
-> **下一步**：① 下轮复测 step time（预期 cache 回热 + D2 暂停后改善到 ≤7.4s）② 监控 AnonPages 是否 plateau ③ 若 step ≤7.4s + 0 OOM 持续 2000 步 → 交付 pretrain + 恢复 D2 分词 ④ 若 AnonPages 撞顶 → 需考虑降 nw 或分片索引
+> **下一步**：① 等 30-60 min 后复测 step time（若 NFS cache 充分回热后仍 >7.4s → 需考虑减少 shard 数 180→~120）② 监控 AnonPages 是否 plateau 在 2TB 内 ③ 若 step ≤7.4s + 0 OOM 持续 2000 步 → 交付 pretrain ④ prolong 分词需重跑（D2 用，非紧急）⑤ 已启动 30s 间隔监控 `/tmp/s2_mem_monitor_v2.log`
 
 > 📋 **2026-12-02 用户令 · 三项待决策全部放行**
 >
