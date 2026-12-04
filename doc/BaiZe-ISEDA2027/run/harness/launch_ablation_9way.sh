@@ -26,7 +26,11 @@ export no_proxy="127.0.0.1,localhost,agi-gateway.cxmt.com"
 export NO_PROXY="127.0.0.1,localhost,agi-gateway.cxmt.com"
 unset http_proxy https_proxy HTTP_PROXY HTTPS_PROXY 2>/dev/null || true
 
-export GW_PROXY_PORT="9090"
+# 2026-12-04: 9090 now serves the harness LOOP's own cline agent (glm-5.2 via
+# /cloud, restarted by ops RUN_ID 313). The ablation must use a DEDICATED proxy
+# so it does not collide with / break the loop's cline. Default = 9100 (first of
+# the 9100-9108 per-arm range). Override with GW_PROXY_PORT env if needed.
+export GW_PROXY_PORT="${GW_PROXY_PORT:-9100}"
 export OPENAI_API_KEY="dummy-key-for-proxy"
 export PREDICT_WORKERS="${PREDICT_WORKERS:-1}"
 
@@ -81,7 +85,7 @@ print(len(r), sum(1 for x in r if x.get('model_patch_len',0)>0), sum(1 for x in 
       "$id" "$h" "$pol" "$comp" "$think" "$done_n" "$patch_n" "$infra_n" "$running"
   done
   echo ""
-  echo "gw_proxy: $(ss -tlnp 2>/dev/null | grep -q ':9090' && echo UP || echo DOWN)"
+  echo "gw_proxy:${GW_PROXY_PORT} $(ss -tlnp 2>/dev/null | grep -q \":${GW_PROXY_PORT}\" && echo UP || echo DOWN)"
   exit 0
 fi
 
@@ -100,8 +104,13 @@ fi
 ACTION="${1:-run1}"
 case "$ACTION" in
   run1|run2|run3) RUN_TAG="$ACTION" ;;
-  *) echo "Usage: $0 {run1|run2|run3|status|stop}"; exit 1 ;;
+  *) echo "Usage: $0 {run1|run2|run3|status|stop} [arm_id]"; echo "  arm_id (optional): launch only that single arm (0-8), for L1 canary / staggered ladder"; exit 1 ;;
 esac
+
+# Optional 2nd positional arg = single arm id (0-8) to launch ONLY that arm.
+# Used for the concurrency ladder (L1=1 arm, L2=2 arms launched one-by-one, ...).
+# When empty, all 9 arms launch (legacy behaviour).
+ARM_FILTER="${2:-}"
 
 export PRED_SUBDIR_BASE="predictions_ablate"
 # NOTE: EVAL_TAG and RUN_ID_PREFIX are set PER-ARM inside the loop (include arm id)
@@ -110,13 +119,19 @@ export WORKDIR_TAG="_ablate_${RUN_TAG}"
 
 echo "========================================"
 echo "SWE-bench Verified 500 × 9 configs | $RUN_TAG"
-echo "  Model: $HARNESS_MODEL"
+echo "  Model: $HARNESS_MODEL  gw_proxy port: $GW_PROXY_PORT"
+echo "  Arm filter: ${ARM_FILTER:-all 9}"
 echo "  Start: $(date)"
 echo "========================================"
 
 PIDS=()
 for cfg in "${CONFIGS[@]}"; do
   IFS=':' read -r id h pol comp think <<< "$cfg"
+
+  # Single-arm filter: skip arms that don't match ARM_FILTER
+  if [ -n "$ARM_FILTER" ] && [ "$id" != "$ARM_FILTER" ]; then
+    continue
+  fi
 
   # Per-arm env
   export ZHULONG_THINKING="$think"
@@ -158,6 +173,10 @@ for cfg in "${CONFIGS[@]}"; do
 done
 
 echo ""
-echo "All 9 arms launched for $RUN_TAG. PIDs: ${PIDS[*]}"
+if [ -n "$ARM_FILTER" ]; then
+  echo "Arm #$ARM_FILTER launched for $RUN_TAG. PID: ${PIDS[*]}"
+else
+  echo "All 9 arms launched for $RUN_TAG. PIDs: ${PIDS[*]}"
+fi
 echo "Logs: $LOGDIR/ablate_*_${RUN_TAG}.log"
 echo "Monitor: bash $0 status"

@@ -112,7 +112,7 @@ WAITING: 0
 
 > ✅ **用户令 · 2026-11-29 08:2x — 跑完 r2 → 妥善保存 → 启动 r3** · ✅ 全闭环（r3 eval 8/8 DONE + 3run HTML + r3 tarball + git push 2 commits 00ff819a7f+402b23a1d4）
 >
-> **当前状态 2026-12-04 15:33（wake·3臂canary 429风暴→降档1臂→429止·arm0运行中）**：**2轮3臂launch均429风暴→降档至1臂→429止** — ①第1轮(15:15·手写命令无EVAL_TAG+nohup)→87次429+共享progress+孤儿bun→已全停+清理 ②第2轮(15:25·手写命令有per-arm EVAL_TAG+setsid但3臂并发)→429续涨至149→**降档停arm1+arm8只留arm0**→**429 delta=0/20s✅止** — **arm0(zhulong/none/low·PID2724971)运行中**: instance1完成(no-patch wall=340s·疑风暴期429损伤)·instance2进行中·progress_ablate_0_run1_zhulong.json已写(total=500 done=1)·setsid存活8min✅·per-arm EVAL_TAG隔离✅ — **结论**: 上游网关仅支持~1并发·3臂即429风暴·gw_proxy 5次重试可处理1臂偶发429 — **已清理**: 5+2 stale progress+3+2空predictions+9+2 /dev/shm失败workdir·delivered数据未动 — **launch_ablation_9way.sh(15:12)已有修复(per-arm EVAL_TAG L133+setsid L151)但两轮launch均用手写命令绕过** — **CPU/内存自检PASS**: load 7.9/224≈3.5%·mem avail 1763G — **下轮wake**: ①查arm0是否出real patch(429止后instance2+应正常) ②若real patch出现→arm0健康·考虑加arm1(2臂)测网关上限 ③若仍no-patch→429冷却未过·等更长 ④9-way全量需串行1臂/批或per-arm gw_proxy(9100-9108) ⑤**必须用launch_ablation_9way.sh不再手写命令** — **5臂消融已交付**(上轮) · **WAITING=0** · 📦MEMORY≈31KB(≤32KB✅)·📦TASK≈32KB(≤32KB✅)
+> **当前状态 2026-12-04 22:25（wake·429配额冷却诊断+gw_proxy:9100独立建+脚本改单臂模式·等23:04冷却结束开L1）**：①**arm0已死**(PID2724971无·15:37后零增长)·progress done=2 patch=0 quota_blocked=1 no_patch=1 → **2样本全429残留·0真patch·Step0闸门FAIL(<3/5)** ②**429根因=per-key token配额耗尽**(非per-gateway)·直探网关返回"本次Token额度已用完,请等待38分钟46秒后重试"@22:25:36 → **冷却结束≈23:04:22** ③**gw_proxy:9090已被ops重启为glm-5.2+/cloud**(供loop自身cline用)·🚫不可碰 → **新建gw_proxy:9100**(deepseek-v4-flash+/v1·PID2902792·127.0.0.1:9100 LISTEN✅·429 retry log确认转发正确) ④**launch_ablation_9way.sh已改**: GW_PROXY_PORT默认9100(原9090)+新增单臂模式`run1 <arm_id>`(L1阶梯用)+status端口动态化 ⑤**决策:不现在开跑**(429活跃·现在跑会浪费实例计infra)→**等23:04冷却结束→直探网关确认429清→`bash launch_ablation_9way.sh run1 0`开L1(arm0单臂·端口9100)→取5干净样本评Step0闸门(≥3/5非空)→过则升L2** ⑥**硬时间盒**: 00:00前必须开跑(用户22:30令)·23:00/23:40/00:00各报心跳行 — **gw_proxy 429解析bug**: `_parse_429_wait`正则只匹配"49秒"不匹配"49分钟"→重试间隔偏短(5-30s)·冷却期内重试无效·不影响冷却后正常请求 — **CPU/内存PASS**: load26/224·mem avail495G·disk4% — **WAITING=0**(异步任务已停)·📦MEMORY≈31KB
 
 > 📦 14:29/14:26/14:20/14:16/14:11/14:06/13:57/13:49/13:39/13:34/13:31/12:37/12:33/12:27/12:25/12:19/12:04/10:42/10:24/10:16/09:57/09:00/08:52/08:44/08:36/08:28/08:22/08:11/08:04/07:49/07:43/07:30/07:24/07:05/06:58/06:37/06:32/06:10/05:57/05:49/05:34/05:29/05:18/04:50/04:38/04:33/04:24/04:17/04:01/03:53/03:47/03:38/03:29/03:17/03:04/02:52/02:22/02:14/01:52/01:37/01:29/01:23/00:24/23:53/23:32/23:11/23:02/22:56/22:36/22:32/22:10/21:42/21:38/21:29/21:18/20:40/20:30/20:25/18:46/18:37/18:13/17:49/17:42/17:33/17:27/16:50/16:21/16:06/15:55/15:31/14:13/12:31/11:20/10:42/10:37/10:12 心跳已归档 → daily-memories-harness/2026-12-03.md + 2026-12-04.md（14:29 no-op心跳已并入归档，14:49为9-way ablation失败状态行）
 >
@@ -218,11 +218,11 @@ WAITING: 0
 
 ## 📊 进度快照
 
-PHASE:        消融重启·1臂canary运行中(429风暴降档后429止)
-已完成:       11-29令全闭环·12-01令StageA-D全DONE·12-02令消融bug修复+全5臂交付·12-03令high并发决策·3run HTML交付·12-04 9way失败定位+launch脚本修复+2轮3臂canary429风暴+降档1臂
-当前动作:     arm0(zhulong/none/low)1臂运行中·429已止(delta=0/20s)·instance1完成(no-patch)·instance2进行中·per-arm EVAL_TAG+setsid工作正常
-下一步:       查arm0是否出real patch→若健康考虑加arm1(2臂)测网关上限→9-way全量需串行1臂/批或per-arm gw_proxy·必须用launch_ablation_9way.sh不再手写命令
-阻塞:         上游网关仅支持~1并发(3臂即429风暴149次)·9-way全量需串行或per-arm gw_proxy方案
+PHASE:        9way消融L1待启动·429配额冷却中(结束≈23:04)·gw_proxy:9100已建·脚本已改单臂模式
+已完成:       11-29令全闭环·12-01~04 StageA-D+5臂交付·12-04 9way失败定位+launch脚本修复+gw_proxy:9100独立建(脱离9090)+单臂launch模式+429根因诊断(per-key配额冷却)
+当前动作:     等429冷却结束(≈23:04)→直探网关确认429清→bash launch_ablation_9way.sh run1 0 开L1(arm0单臂·端口9100)→取5干净样本评Step0闸门
+下一步:       429清→开L1 arm0→5样本闸门(≥3/5非空)→过则升L2(2臂)→L3→...→L6(8臂)·23:00/23:40/00:00报心跳·00:00前必须开跑(硬时间盒)
+阻塞:         429 per-key token配额耗尽·冷却结束≈23:04:22(直探网关"等待38分钟46秒"@22:25:36)
 ERROR_COUNT:  0
  体积: TASK≈32KB / MEMORY≈31KB
 
