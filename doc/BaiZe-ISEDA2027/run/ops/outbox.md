@@ -4422,3 +4422,79 @@ df: /nasdata: No such file or directory
   cline_now=1
 === DONE 311 | 2026-12-04 21:55:27 ===
 ```
+
+---
+
+## RUN_ID 312 · 2026-12-04 21:57:36 · host=`whag0pgpuap29` · exit=0
+
+**命令**
+```bash
+set -u
+echo "[0] host=$(hostname) date=$(date '+%F %T')"
+[ "$(hostname -I 2>/dev/null | grep -c '10.239.2.29')" -eq 0 ] && { echo "not-.29 skip"; exit 0; }
+L=/tmp/baize_harness_loop.log
+echo "== A. loop/cline 现状 =="
+echo "  loop_count=$(pgrep -fc 'baize_harness_loop\.sh' 2>/dev/null || echo 0) loop_pid=[$(pgrep -f 'baize_harness_loop\.sh' | tr '\n' ' ')]"
+echo "  cline_etimes=[$(ps -eo comm=,etimes= | awk '$1=="cline"{printf "%ss ",$2}')]"
+ls -l --time-style=+%F_%T "$L" 2>/dev/null | awk '{print "  log_mtime="$6" size="$5}'
+echo "  429_new=$(grep -ac '429' "$L" 2>/dev/null || echo 0) forbidden_new=$(grep -ac 'Forbidden' "$L" 2>/dev/null || echo 0)"
+echo "== B. 新日志尾 12 行 =="
+tail -12 "$L" 2>/dev/null | cut -c1-190
+echo "== C. cline provider 配置（key 打码）=="
+P=$HOME/.cline/data/settings/providers.json
+if [ -f "$P" ]; then
+  sed -E 's/("apiKey"[[:space:]]*:[[:space:]]*")[^"]*/\1***/g; s/("key"[[:space:]]*:[[:space:]]*")[^"]*/\1***/g' "$P" | grep -E 'baseUrl|"model"|provider|"name"' | head -12 | cut -c1-190
+else
+  echo "  providers.json NOT FOUND"
+fi
+echo "== D. 登录 shell 的 proxy =="
+bash -lc 'env | grep -iE "^(http|https|all|ftp)_proxy=" | sed "s/=.*/=<set>/"' 2>/dev/null | head -6
+echo "== E. 网关连通性（剥代理 = 模拟 loop 内 cline 环境）=="
+GW=$(sed -nE 's/.*"baseUrl"[[:space:]]*:[[:space:]]*"([^"]+)".*/\1/p' "$P" 2>/dev/null | head -1)
+echo "  baseUrl=[${GW:-<none>}]"
+if [ -n "${GW:-}" ]; then
+  echo "  curl_no_proxy=$(env -u http_proxy -u https_proxy -u HTTP_PROXY -u HTTPS_PROXY curl -s -o /dev/null -w '%{http_code}' --max-time 8 "$GW/models" 2>/dev/null)"
+  echo "  curl_with_proxy=$(curl -s -o /dev/null -w '%{http_code}' --max-time 8 -x http://172.19.92.25:13128 "$GW/models" 2>/dev/null)"
+  HOST=$(echo "$GW" | sed -E 's#https?://([^/:]+).*#\1#')
+  echo "  dns=[$(getent hosts "$HOST" 2>/dev/null | head -1 | cut -c1-60)]"
+fi
+echo "=== DONE 312 | $(date '+%F %T') ==="
+```
+
+**输出**
+```
+[0] host=whag0pgpuap29 date=2026-12-04 21:57:36
+== A. loop/cline 现状 ==
+  loop_count=3 loop_pid=[1272628 1445392 ]
+  cline_etimes=[422s ]
+  log_mtime=2026-12-04_21:57:36 size=1445
+  429_new=0
+0 forbidden_new=0
+0
+== B. 新日志尾 12 行 ==
+[push] push OK.
+[loop] 2026-12-04 21:55:13 WAITING=0 (no blocker) → sleep 60s
+[loop] 2026-12-04 21:56:13 wake up, invoking cline ...
+[31merror:[0m hook dispatch failed: session.hook requires a valid hook event payload
+[31merror:[0m Cannot connect to API: Unable to connect. Is the computer able to access the url?: Unable to connect. Is the computer able to access the url? (ConnectionRefused)
+[loop] 2026-12-04 21:56:25 cline returned (exit 0), checking git sync ...
+[loop] 2026-12-04 21:56:25 WAITING=0 (no blocker) → sleep 60s
+[loop] 2026-12-04 21:57:25 wake up, invoking cline ...
+[31merror:[0m hook dispatch failed: session.hook requires a valid hook event payload
+[31merror:[0m Cannot connect to API: Unable to connect. Is the computer able to access the url?: Unable to connect. Is the computer able to access the url? (ConnectionRefused)
+[loop] 2026-12-04 21:57:36 cline returned (exit 0), checking git sync ...
+[loop] 2026-12-04 21:57:36 WAITING=0 (no blocker) → sleep 60s
+== C. cline provider 配置（key 打码）==
+  "providers": {
+        "provider": "openai-compatible",
+        "model": "glm-5.2",
+        "baseUrl": "http://127.0.0.1:9090/v1"
+== D. 登录 shell 的 proxy ==
+https_proxy=<set>
+== E. 网关连通性（剥代理 = 模拟 loop 内 cline 环境）==
+  baseUrl=[http://127.0.0.1:9090/v1]
+  curl_no_proxy=000
+  curl_with_proxy=403
+  dns=[127.0.0.1       localhost]
+=== DONE 312 | 2026-12-04 21:57:37 ===
+```
