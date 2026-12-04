@@ -1620,3 +1620,5 @@ agent_04ffc229-7ecb-45b8-9097-16153dc1fa22	wellesc	hfeg0plg17	1292	physical_veri
 1795673693903_ioeqf	ytian	hfeg0pkn005	602	physical_verify	case	EDA-Eval-DesignFlow-M6MatchM5CoverageDrc-001	2026-12-04 14:39	
 1796028563886_qy1nh	lenali	hfeg0pgn142	553	physical_verify	case	EDA-Eval-DesignFlow-ArgusLdlDrcCompareReport-001	2026-12-04 15:15	
 1796107748979_ph12u	hongfeil	hfeg0pgn002	456	physical_verify	case	EDA-Eval-DesignFlow-GdsAcquisitionModePlanner-001	2026-12-04 15:46	
+1796259747176_e4n60	jingy	hfeg0plg17	448	physical_verify	case	EDA-Eval-DesignFlow-AutoViaYlayerPlanGen-001	2026-12-04 16:12	
+1796190994519_6wk0s	hktklin	hfeg0pkn002	422	layout_aether	case	EDA-Eval-DesignFlow-CompileToSkillBatchPlan-001	2026-12-04 16:44	
