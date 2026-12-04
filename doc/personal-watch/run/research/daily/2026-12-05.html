@@ -49,8 +49,8 @@
 
 <header class="hero">
   <h1>论文观察日报 · 2026-12-05</h1>
-  <div class="sub">🌅 早报 · 00:00 生成 · 今日进度 <b>3 / 5</b> · 数据源 arXiv</div>
-  <div class="meta">更新：2026-12-05 00:0x CST（r343）｜ 双轨：A 最新论文 50%（今日 3/5）· B 经典论文 50%（B 累计 623）｜ 作者网 586（X 214）｜ 作者信 263（累计；实质回信 9 信 / 8 人 · 送达口径 ≈3.72%）</div>
+  <div class="sub">🌅 早报 · 00:00 生成 · 今日进度 <b>5 / 5</b> · 数据源 arXiv</div>
+  <div class="meta">更新：2026-12-05 00:1x CST（r343 + r343b 补批）｜ 双轨：A 最新论文 50%（今日 5/5）· B 经典论文 50%（B 累计 623）｜ 作者网 586（X 214）｜ 作者信 263（累计；实质回信 9 信 / 8 人 · 送达口径 ≈3.72%）</div>
 </header>
 
 <div class="note">
@@ -59,7 +59,7 @@
   ⚠️ arXiv 周末不公告：最近公告批 <code>published</code> 上界 = <code>2026-12-03T18:59Z</code>，落在本窗 96h 内。
 </div>
 
-<h3 class="sec">A 轨 · 今日推荐（3 / 5 · 00:00 早批 · 余量 2 篇留后续时窗）</h3>
+<h3 class="sec">A 轨 · 今日推荐（5 / 5 · 00:00 早批 3 + 00:1x 补批 2 · 今日收口）</h3>
 
 <div class="card">
   <h2>1. HarnessTax: How Much Does the Harness Matter for Coding Agents?</h2>
@@ -99,6 +99,30 @@
   </table>
 </div>
 
+<div class="card">
+  <h2>4. Scaling Laws for End-to-End LeVJEPA Pretraining: Compute- and Data-Efficient Representation Learning</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>系统研究<b>视频 JEPA（LeVJEPA）</b>的预训练规模律：编码器 <b>5.5M–1.01B</b> 参数、约 <b>170,000</b> 小时视频；给出「训练至收敛」的经验律（反映当前多遍数据混合的实践），并证明测试损失随规模下降与图像识别 / 视频理解 / 机器人操作下游表现<b>强相关</b>；在新鲜数据上，算力最优分配把更多新增算力给<b>模型尺寸</b>而非数据，最优数据量近似随模型尺寸<b>平方根</b>增长。</td></tr>
+    <tr><th>作者/机构</th><td>Andy Zeyi Liu, Haoran Sun, Yagiz Devre, et al.（Yale · DKFZ · Mila · Brown · AMI Labs）</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-03（v1）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.LG</code> · <span class="tag">借鉴</span></td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.06223">arxiv.org/abs/2612.06223</a></td></tr>
+    <tr><th>推荐理由</th><td>给 <b>pretrain / vision</b> 提供「端到端表征预训练怎么配算力」的可复用方法论：① 用「测试损失 vs 下游表现强相关」作为代理信号，可在不跑全下游时先定规模；② 「额外算力优先给模型尺寸、数据量随参数平方根长」是一个可检验的先验，可直接对照我们 2B 主线的数据/参数配比假设；③ 提醒「新鲜数据边际更高」，与我们的去污染 / 数据新鲜度口径呼应。⚠️ 研究对象是视频 JEPA（非文本 LLM），结论迁移到 EDA 文本/代码预训练需二次验证；作者自报、未复现。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>5. Agentic Data Curation: Coding Agents Can Train Policies to Privileged-Code Success Rates</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>提出 <b>agentic data curation</b>：用 coding agent <b>迭代地写代码</b>生成示范、训练策略、评估并分析失败、再改写代码以最大化策略成功率，能自动发现并修复长停顿 / 策略含糊 / 易错动作等<b>数据缺陷</b>；25 任务 / 9 基准上，单任务平均策略成功率由基准已发布数据与配方的 <b>34.5%</b> 升到 <b>98.0%</b>，部分仿真训练策略可<b>零样本迁移真机</b>。</td></tr>
+    <tr><th>作者/机构</th><td>Xinyue Zhu, Shuangyu Xie, Kaiyuan Chen, et al.（UC Berkeley 等）</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-03（v1）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.RO</code> · <span class="tag">借鉴</span></td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.06252">arxiv.org/abs/2612.06252</a></td></tr>
+    <tr><th>推荐理由</th><td>把「coding agent 造 / 洗训练数据」从口号做成闭环：<b>写代码 → 训练 → 评估 → 分析失败 → 改代码</b>。对我们 <b>data / harness / posttrain</b> 直接可借：让 agent 自动诊断训练数据的「长停顿 / 含糊 / 易错」缺陷并重写生成脚本，正是 EDA 轨迹造题与 RL 环境构造缺的一环。核心可检验判据 = <b>teacher-student 差距</b>（生成数据的特权代码成功率 vs 蒸馏策略成功率）。⚠️ 场景是机器人仿真 / VLA，迁移到 EDA 工具链需重定「特权代码」（如 golden netlist / 参考脚本）；作者自报、未复现。</td></tr>
+  </table>
+</div>
+
 <h3 class="sec">对各线的可执行建议（6 线联动）</h3>
 <div class="card">
   <ul>
@@ -115,7 +139,7 @@
 <h3 class="sec">本轮说明（00:00 时窗 · r343）</h3>
 <div class="card small">
   <ul>
-    <li>A 轨本窗 +3（今日 <b>3/5</b>，余量 2 篇留后续时窗）：<code>2612.05657</code> HarnessTax · <code>2612.06015</code> CADAgentBench · <code>2612.06002</code> RLVR-trace。</li>
+    <li>A 轨早批 +3：<code>2612.05657</code> HarnessTax · <code>2612.06015</code> CADAgentBench · <code>2612.06002</code> RLVR-trace；<b>00:1x 补批 +2 → 今日 5/5 收口</b>：<code>2612.06223</code> LeVJEPA 规模律 · <code>2612.06252</code> Agentic Data Curation（abs 5/5 + PDF 5/5 均 <code>200</code>）。</li>
     <li>B 轨本窗 +3（经典，不占 A 轨额度）：G-Eval <code>2303.16634</code>（4,648）· Linear Attention <code>2006.16236</code>（3,921）· β-VAE <code>1804.03599</code>（1,472），详见下方 B 轨补充。</li>
     <li>作者网 +3（#584–#586）· 作者信 +2（#262 Melissa Z. Pan 英文 / #263 Jiale Liu 中文），均为 A 级 PDF 明文邮箱、单作者单信。</li>
     <li>回信核验（IMAP 只读）：INBOX 83，<code>SINCE 04-Dec-2026</code> = 2（已知 #257 退信 + 阿里云备案通知）⇒ <b>0 新实质回信、0 新退信</b>；累计实质回信 9 / 8 人（送达口径 ≈3.72%）。</li>
@@ -136,14 +160,14 @@
   <ul>
     <li>取源：arXiv API <code>https://export.arxiv.org/api/query</code>，<code>sortBy=submittedDate&amp;sortOrder=descending</code>；arXiv=<code>200</code>/<code>application/atom+xml</code>。X（只读）经本机 Mihomo 代理 <code>x.com</code>=<code>200</code>。</li>
     <li>检索式（5 条，间隔 ≥3s，<code>--window-hours 96</code>）：<code>cat:cs.CL</code> / <code>cat:cs.LG</code> / <code>cat:cs.SE</code> / <code>cat:cs.CV</code> / <code>cat:cs.AI</code>；候选 <b>155</b> 篇（跨类去重后，均 <code>200</code> + atom 校验）。</li>
-    <li>去重：与 <code>SEEN.md</code> 比对 arXiv ID（<code>--seen</code> 过滤），取未见且落在本公告批 <code>published 2026-12-03T00:31–18:59Z</code>；本轮收 3 篇。</li>
-    <li>本轮 A 轨 3 篇：<code>2612.05657</code> / <code>2612.06015</code> / <code>2612.06002</code>（abs 3/3 <code>200</code>；PDF 3/3 <code>200</code>，<code>%PDF-</code>/<code>%%EOF</code> 已核）。</li>
-    <li>📰 news_ready <b>0</b> 条（本轮 3 篇均为方法 / 基准类，缺可核到 PDF 具体页码的大众向数字，不硬凑）；🗣 voice_ready <b>0</b> 条（本期无通过一手核验的顶级研究者言论）。</li>
+    <li>去重：与 <code>SEEN.md</code> 比对 arXiv ID（<code>--seen</code> 过滤），取未见且落在本公告批 <code>published 2026-12-03T00:31–18:59Z</code>；本轮共收 <b>5</b> 篇（早批 3 + 补批 2）。</li>
+    <li>本轮 A 轨 5 篇：<code>2612.05657</code> / <code>2612.06015</code> / <code>2612.06002</code> / <code>2612.06223</code> / <code>2612.06252</code>（abs 5/5 <code>200</code>；PDF 5/5 <code>200</code>，<code>%PDF-</code>/<code>%%EOF</code> 已核；其中 <code>2612.06252</code> 为 8.17MB &gt; 5MB，仅 /tmp，不入 git）。</li>
+    <li>📰 news_ready <b>0</b> 条（本轮 5 篇均为方法 / 基准类，缺可核到 PDF 具体页码的大众向数字，不硬凑）；🗣 voice_ready <b>0</b> 条（本期无通过一手核验的顶级研究者言论）。</li>
   </ul>
 </div>
 
 <footer>
-  research 线 · 观察哨 ｜ 本页自包含、零外链依赖（链接为文内引用）｜ 推荐=待读线索，非结论 ｜ 生成：2026-12-05 00:0x CST（r343 早报 · 3/5；B +3 → 623；信 +2 → 263）
+  research 线 · 观察哨 ｜ 本页自包含、零外链依赖（链接为文内引用）｜ 推荐=待读线索，非结论 ｜ 生成：2026-12-05 00:1x CST（r343 早批 3 + r343b 补批 2 · 今日 5/5 收口；B +3 → 623；信 +2 → 263）
 </footer>
 </div>
 </body>

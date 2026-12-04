@@ -5777,3 +5777,5 @@
 | 2026-12-05 | 2612.05657 | HarnessTax: How Much Does the Harness Matter for Coding Agents? | cs.AI | 收录 |
 | 2026-12-05 | 2612.06015 | CADAgentBench: Benchmarking LLM Agents on End-to-End Mechanical Engineering Workflows | cs.AI | 收录 |
 | 2026-12-05 | 2612.06002 | RLVR Makes Agents Win More, but Not Necessarily Reason More Reliably | cs.AI | 收录 |
+| 2026-12-05 | 2612.06223 | Scaling Laws for End-to-End LeVJEPA Pretraining: Compute- and Data-Efficient Representation Learning | cs.LG | 收录 |
+| 2026-12-05 | 2612.06252 | Agentic Data Curation: Coding Agents Can Train Policies to Privileged-Code Success Rates | cs.RO | 收录 |
