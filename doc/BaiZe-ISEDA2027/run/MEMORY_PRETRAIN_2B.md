@@ -129,7 +129,7 @@ WAITING: 0
 > - loss 稳定 ~1.45-1.50
 > - MemAvailable 始终 > 800G，si/so = 0
 
-## 进度快照（#4120 · 2026-12-04 17:42）· WAITING=0
+## 进度快照（#4121 · 2026-12-04 18:03）· WAITING=0
 
 **运维交接（16:50 令）**：运维亲自完成 infra 三件套 + 启动训练，交回 pretrain 看护。**吞吐优化暂停**——不再调研/实验/A/B，不碰 common.env/train.sh 性能旋钮；若用户后续下令再恢复。
 
@@ -139,25 +139,25 @@ WAITING: 0
 - NCCL 调优 4 参数（train.sh L186）：`NCCL_MIN_NCHANNELS=16 NCCL_NTHREADS=512 NCCL_NET_GDR_LEVEL=5 NCCL_IB_QPS_PER_CONNECTION=8`
 - common.env：`BAIZE_CE_FUSION=1` + `BAIZE_ROPE_FUSION=1`（BIAS_ACT=0 不兼容报错）；FP8_DPA/WGRAD 未开
 
-**训练状态（17:42 实测 · 健康 ✅）**：
-- PID 3437074（.29 train.sh，etimes≈52min）+ PID 2204796（.12 torchrun rank0，etimes≈52min）· 从 iter_0402000 resume · S2 blend · blockwise FP8
-- iter = **402530/700000** · step avg30（402200→402530）≈ **7.84s / 535k tok/s** · loss = **1.453–1.478（avg20≈1.461）** · **0 NaN / 0 skip**（grep [1-9] 双日志核验零事件 ✅）
-- LR warmup 中（5e-6→2.65e-4，目标 1e-3 over 2000 iters；已 530 步，ETA 完成≈20:50）
-- GPU 8×97-100% · 显存 ~74.9/81.5GB · 功耗 ~682-697W（700W TDP 墙触顶）· SM 1635-1905MHz
-- 内存：MemAvailable=514G（>500G 红线 ✅，较 #4118 的 610G 降 96G，趋势监控）· si/so≈0
-- .12 日志 /tmp/baize_s1_baize2b_master.log = ssh 捕获 .12 master 输出（实时非 stale；506KB @17:36），当前训练 stdout 经 ssh 后台；.29 worker log 实时推进确认双节点存活 ✅
-- ckpt：latest=iter_0402000 · 版本：torch 2.9.0+cu128 · TE 2.15.0 · CUDA 12.9
+**训练状态（18:03 实测 · 健康 ✅）**：
+- torchrun 双节点存活（.29 rank1 前台 + ssh→.12 rank0 后台 PID 3437177，etimes≈92min）· 从 iter_0402000 resume · S2 blend · blockwise FP8
+- iter = **402670/700000** · step avg20（末20步）≈ **7.87s / 533k tok/s** · loss = **1.451–1.466（avg5≈1.457）** · **0 NaN / 0 skip**（双日志 grep 核验零事件 ✅）
+- LR warmup 中（3.35e-4，目标 1e-3 over 2000 iters；已 670 步，ETA 完成≈20:50）
+- GPU 8×98-100% · 显存 ~74.9/81.5GB · 功耗 390-580W（瞬时快照；满载步均 ~680-700W 触 700W TDP 墙）· SM 1830-1950MHz
+- 内存：MemAvailable=509G（>500G 红线 ✅，较 #4120 的 514G 再降 5G，**趋势下行重点盯**）· si/so=0（无活跃换页）
+- ckpt：latest=iter_0402000 · 下次保存 iter_0404000（ETA ~21:00）· 版本：torch 2.9.0+cu128 · TE 2.15.0 · CUDA 12.9
 
-**吞吐结论（运维判定，暂停）**：538k tok/s，未达 600k 目标。根因=功耗墙 0x4（SW Power Cap 700W TDP 硬限制）+ blockwise FP8 GEMM 开销 ~570ms（Hopper 硬件级）。三件套+CE/ROPE fusion 未提升（7.80s vs 旧 7.73s，噪声内）。剩余路径（TE v2.16+ mixed FP8 recipe / CUDA Graph+Mamba2）**暂停不动**，待用户下令。报告 `reports/report_pretrain_throughput_600k_zh.html` 保留参考。
+**吞吐结论（运维判定，暂停）**：533-538k tok/s，未达 600k 目标。根因=功耗墙 0x4（SW Power Cap 700W TDP 硬限制）+ blockwise FP8 GEMM 开销 ~570ms（Hopper 硬件级）。三件套+CE/ROPE fusion 未提升（7.80s vs 旧 7.73s，噪声内）。剩余路径（TE v2.16+ mixed FP8 recipe / CUDA Graph+Mamba2）**暂停不动**，待用户下令。报告 `reports/report_pretrain_throughput_600k_zh.html` 保留参考。
 
-**L1 评测**：下一个=410k。当前 iter=402530，ETA ~16h。autoqueue 未启动（warmup 完成后启动，ETA ~20:50）。
+**L1 评测**：下一个=410k。当前 iter=402670，ETA ~16h（≈12-05 10:00）。⚠️ **autoqueue gate 冲突待决**：`baize_l1_autoqueue_*.sh` 的 `check_train_health` 在 step>7.4s 时 abort，但 blockwise FP8 基线已永久 ~7.8s（硬件墙）→ gate 永久触发。计划：410k 落盘后**手动跑 eval**（-t4/nice19/CPU-only/串行单 ckpt，按 11-21 令前后各测 step time），不依赖 abort-on-slow 的 autoqueue；**不动 gate 口径**（是否上调 7.4s→~8.5s 待运维/用户拍板）。
 
-**下轮计划**：① 继续看护训练健康 ② warmup 完成后（~20:50）启动 autoqueue 备 410k eval ③ 监控 MemAvailable 趋势（若 <500G 红线则降 nw/排查）④ 不碰吞吐旋钮 ⑤ 体积维护：MEMORY=25.6KB <32KB ✅，吞吐调研 P4 块（已暂停）可后续归档，非紧急
+**下轮计划**：① 继续看护训练健康（step/loss/NaN·skip/iter 推进）② **重点监控 MemAvailable**（509G 接近 500G 红线，若跌破则降 BAIZE_NUM_WORKERS 8→4 排查）③ warmup 完成（~20:50）后取 avg50 正式基线确认 ④ 410k 落盘前（~12-05 10:00）备好手动 eval runbook ⑤ 不碰吞吐旋钮 ⑥ 体积维护：MEMORY=26.0KB <32KB ✅
 
 **报告**：`reports/report_pretrain_throughput_600k_zh.html`（暂停，不再追加）
 
 ---
 
+> 📦 #4120（2026-12-04 17:42, 看护训练健康首轮 · iter=402530 · step avg30=7.84s/535k · loss~1.461 · 0NaN/0skip · MemAvail=514G · LR warmup 530/2000）→ daily-memories/2026-12-04.md
 > 📦 #4119（2026-12-04 17:22, 看护训练健康 · iter=402370 · step avg30=7.81s/537k · loss~1.466 · 0NaN/0skip · MemAvail=514G · LR warmup 370/2000）→ daily-memories/2026-12-04.md
 > 📦 #4118（2026-12-04 16:57, 运维交接首轮回看护 · iter=402180 · step avg17=7.82s/537k · loss~1.48 · 0NaN/0skip · MemAvail=610G · LR warmup 180/2000）→ daily-memories/2026-12-04.md
 > 📦 #4117（2026-12-04 08:48, 训练 3×SIGTERM 崩溃修复+ckpt 路径修复+loss 异常根因(S1 blend)+零代码旋钮盘点 · 运维随后接管做 infra 三件套+重启训练+暂停吞吐优化）→ daily-memories/2026-12-04.md
