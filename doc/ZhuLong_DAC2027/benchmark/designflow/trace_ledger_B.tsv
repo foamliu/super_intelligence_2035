@@ -2071,3 +2071,6 @@ a36vu					parked		2026-12-03 13:05	r1745: a36vu real session (39msgs) = Aether v
 1796264843986_mz270.messages.json	curryxu	hfhds201	164	spice_sim	case	EDA-Eval-DesignFlow-PvtCornerSweepDeckGenProduce-001	2026-12-05 03:21	
 1796210503643_f36xz	clarawu	hfhds201	161	spice_sim	claimed		2026-12-05 03:28	
 1796259824610_m96c5.messages.json	tongni	hfeg0plg45	25	spice_sim	parked		2026-12-05 04:18	skill-maintenance: edits in /home/tongni/.cline/skills/sim-sp-gen/, core produce in user skill dir sandbox-unreachable, same pattern as r1851 xqld3/ow9iy/7a6ku park
+1796374849938_paaag.messages.json	clarawu	hfeg0pkn004	128	spice_sim	parked		2026-12-05 04:40	NFS purge 20261205, fresh in eda_trace_20261205, hspice=85 netlist=27, clarawu reliable producer, un-park when NFS recovers
+1796177574910_i24a1.messages.json	vincentz	hfeg0pkn005	577	spice_sim	parked		2026-12-05 04:40	NFS purge 20261205, fresh in eda_trace_20261205, hspice=519 netlist=31, vincentz pure spice, un-park when NFS recovers
+1796364913980_lha3c.messages.json	joeyl	hfeg0pkn002	186	spice_sim	parked		2026-12-05 04:40	NFS purge 20261205, fresh in eda_trace_20261205, hspice=128 netlist=46, joeyl pure spice, un-park when NFS recovers
