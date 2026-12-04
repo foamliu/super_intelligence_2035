@@ -6,7 +6,8 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
-> **当前计数（2026-12-04 21:0x · r342）**：作者 **583** 人（编号最大 **583**）· X 已核验 **213**（本轮 **+1**：`@natanielruizg` 双源〔本人主页 <https://natanielruiz.github.io/> `href` + 代理抓 `x.com/natanielruizg` `200`，`og:title`=`Nataniel Ruiz (@natanielruizg) on X`、`og:description` bio 含 `author of dreambooth`〕；Han Zhang 同名人多、Yada Pruksachatkun 未定位强绑定 handle ⇒ 记「未找到 X」，不猜）· 已发信 **261**（台账 #1–#261；本轮 **+0**：今日 **12/12** 已达硬上限 ⇒ 只建档、不下发）· 实质回信 **9 封 / 8 位作者**（送达口径 9/242 ≈3.72%；IMAP 只读 INBOX **86**，`SINCE 04-Dec-2026` = **2**：`[85]` 已知 #257 退信 + `[86]` 阿里云备案通知〔非回信、非退信〕⇒ **0 新实质回信、0 新退信**；退信 **18**；累计 实质9+自动1+退信18+无应答32+未到期201=261 ✔）· 本轮新增 3 人（Han Zhang / Nataniel Ruiz / Yada Pruksachatkun）
+> **当前计数（2026-12-05 00:0x · r343）**：作者 **586** 人（编号最大 **586**）· X 已核验 **214**（本轮 **+1**：`@angeloskath` 双源〔本人主页 <https://angeloskath.github.io/> `href` + 代理抓 `x.com/angeloskath` `200`，`og:title`=`Angelos Katharopoulos (@angeloskath) on X`、bio 含 `Machine Learning Research @Apple. Previously PhD student at @idiap_ch and @EPFL`〕；Yang Liu 同名多、Irina Higgins `@IrinaHiggins` bio 无机构强绑定 ⇒ 记「未找到 / 待核」，不猜）· 已发信 **263**（台账 #1–#263；本轮 **+2**：#262 Melissa Z. Pan 英文〔HarnessTax `2612.05657`，A 轨 r343，一作，UC Berkeley〕· #263 Jiale Liu 中文〔CADAgentBench `2612.06015`，A 轨 r343，一作，Penn State〕；今日 **2/12**）· 实质回信 **9 封 / 8 位作者**（送达口径 9/244 ≈3.69%；IMAP 只读 INBOX **83**，`SINCE 04-Dec-2026` = **2**：`[82]` 已知 #257 退信 + `[83]` 阿里云备案通知〔非回信、非退信〕⇒ **0 新实质回信、0 新退信**；退信 **18**；累计 实质9+自动1+退信18+无应答32+未到期203=263 ✔）· 本轮新增 3 人（Angelos Katharopoulos / Yang Liu / Irina Higgins）
+> **当前计数（前一 · 2026-12-04 21:0x · r342）**：作者 **583** 人（编号最大 **583**）· X 已核验 **213**（本轮 **+1**：`@natanielruizg` 双源〔本人主页 <https://natanielruiz.github.io/> `href` + 代理抓 `x.com/natanielruizg` `200`，`og:title`=`Nataniel Ruiz (@natanielruizg) on X`、`og:description` bio 含 `author of dreambooth`〕；Han Zhang 同名人多、Yada Pruksachatkun 未定位强绑定 handle ⇒ 记「未找到 X」，不猜）· 已发信 **261**（台账 #1–#261；本轮 **+0**：今日 **12/12** 已达硬上限 ⇒ 只建档、不下发）· 实质回信 **9 封 / 8 位作者**（送达口径 9/242 ≈3.72%；IMAP 只读 INBOX **86**，`SINCE 04-Dec-2026` = **2**：`[85]` 已知 #257 退信 + `[86]` 阿里云备案通知〔非回信、非退信〕⇒ **0 新实质回信、0 新退信**；退信 **18**；累计 实质9+自动1+退信18+无应答32+未到期201=261 ✔）· 本轮新增 3 人（Han Zhang / Nataniel Ruiz / Yada Pruksachatkun）
 > **当前计数（前一 · 2026-12-04 18:0x · r341）**：作者 **580** 人（编号最大 **580**）· X 已核验 **212**（本轮 **+1**：`@ch402`〔`og:title`=`Chris Olah (@ch402) on X` + `og:description`=`Reverse engineering neural networks at @AnthropicAI ...`〕；同论文另核 `@nelhage`（Nelson Elhage，`200`）与 `@AmandaAskell`（Amanda Askell，`200`），见 #578/#579 备注；Deep Ganguli `@DeepGanguli` 实测 **404**、Can Xu 未定位 ⇒ 记「未找到 X」，不猜）· 已发信 **261**（台账 #1–#261；本轮 **+0**：今日 **12/12** 已达硬上限 ⇒ 只建档、不下发）· 实质回信 **9 封 / 8 位作者**（送达口径 9/242 ≈3.72%；IMAP 只读 INBOX **86**，`SINCE 04-Dec-2026` = **2**：`[85]` 已知 #257 退信 + `[86]` 阿里云备案通知〔非回信、非退信〕⇒ **0 新实质回信、0 新退信**；退信 **18**；累计 实质9+自动1+退信18+无应答32+未到期201=261 ✔）· 本轮新增 3 人（Chris Olah / Deep Ganguli / Can Xu）
 > **当前计数（前一 · 2026-12-04 15:0x · r340）**：作者 **577** 人（编号最大 **577**）· X 已核验 **211**（本轮 **+1**：`@Muennighoff` 双源〔`og:title`=`Niklas Muennighoff (@Muennighoff) on X` + `og:description`=`ai/llms`〕；Wayne Xin Zhao 的 `x.com/WayneXinZhao` 实测 **404** ⇒ 记「未找到 X」，不猜；Jingfeng Yang 未找到 ⇒ 不猜）· 已发信 **261**（台账 #1–#261；本轮 **+2**：#260 Wayne Xin Zhao 中文〔LLM Survey `2303.18223`，B 轨 #612，Renmin University of China〕· #261 Niklas Muennighoff 英文〔OctoPack `2308.07124`，B 轨 #613，BigCode〕；今日 **12/12**，达每日硬上限）· 实质回信 **9 封 / 8 位作者**（送达口径 9/242 ≈3.72%；IMAP 只读 INBOX **85**，`SINCE 04-Dec-2026` = **1** 为已知 #257 退信 ⇒ **0 新实质回信、0 新退信**；退信 **18**；累计 实质9+自动1+退信18+无应答32+未到期201=261 ✔）· 本轮新增 3 人（Wayne Xin Zhao / Niklas Muennighoff / Jingfeng Yang）
 > **当前计数（前一 · 2026-12-04 12:0x · r339）**：作者 **574** 人（编号最大 **574**）· X 已核验 **210**（本轮 **+0**：Yue Wang / Qinkai Zheng / Taicheng Guo 均未定位强绑定本人 X 外链 ⇒ 记「未找到 X」，不猜）· 已发信 **259**（台账 #1–#259；本轮 **+3**：#257 Yue Wang 中文〔CodeT5 `2109.00859`，B 轨 #609，Salesforce Research Asia〕· #258 Qinkai Zheng 中文〔CodeGeeX `2303.17568`，B 轨 #610，Tsinghua KEG·Zhipu.AI〕· #259 Taicheng Guo 中文〔LLM-MA Survey `2402.01680`，B 轨 #611，Notre Dame〕；今日 **10/12**）· 实质回信 **9 封 / 8 位作者**（送达口径 9/239 ≈3.77%；IMAP 只读 INBOX **84**，`SINCE 04-Dec-2026` = **0** ⇒ **0 新实质回信、0 新退信**；退信 **17**；累计 实质9+自动1+退信17+无应答32+未到期200=259 ✔）· 本轮新增 3 人（Yue Wang / Qinkai Zheng / Taicheng Guo）
@@ -8093,3 +8094,42 @@
 | X 账号 | **未找到 X**（未定位强绑定本人 handle ⇒ 不猜） |
 | 状态 | **待跟踪**（本轮未发信；今日发信额度已满，建档待明日） |
 | 备注 | 语言=**英文**。更难 NLU 基准 / 评测工具对 **harness/data/posttrain** 相关。 |
+
+### 584. Angelos Katharopoulos
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Angelos Katharopoulos（`语言=英文(判据=希腊姓名族属 + 瑞士/法国机构 EPFL/Idiap；无中日韩信号)`） |
+| 机构 | **EPFL · Idiap Research Institute**（论文时）；现 Apple（X bio 自述 `Machine Learning Research @Apple`） |
+| 代表论文 | Transformers are RNNs: Fast Autoregressive Transformers with Linear Attention（arXiv `2006.16236`，B 轨 **#622**，**一作**，ICML 2020） |
+| 邮箱 | **未找到个人明文**（PDF 首页为模板 `firstname.lastname@idiap.ch`，非个人地址；不猜） |
+| 主页 | **`https://angeloskath.github.io/`**（`200` / 34,068 B；页内含 `twitter.com/angeloskath` 外链） |
+| X 账号 | **`@angeloskath`**（双源：本人主页 `href` + 代理抓 `x.com/angeloskath` `200`，`og:title`=`Angelos Katharopoulos (@angeloskath) on X`、`og:description`=`Machine Learning Research @Apple. Previously PhD student at @idiap_ch and @EPFL. Interested in all things machine learnable` ⇒ 身份自证） |
+| 状态 | **待跟踪**（本轮未发信） |
+| 备注 | 语言=**英文**。线性注意力 / 长上下文效率对 **pretrain** 相关。 |
+
+### 585. Yang Liu
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yang Liu（`语言=中文(判据=拼音姓名可还原中文名；具体汉字未逐字核，不臆造)`） |
+| 机构 | **Microsoft**（G-Eval 论文；PDF 首页 Microsoft 相关） |
+| 代表论文 | G-Eval: NLG Evaluation using GPT-4 with Better Human Alignment（arXiv `2303.16634`，B 轨 **#621**，**一作**，EMNLP 2023） |
+| 邮箱 | **未找到**（PDF 无公开个人邮箱；不猜） |
+| 主页 | **未验证**（Microsoft Research people 页返回 `403`；不臆造） |
+| X 账号 | **未找到 X**（`Yang Liu` 同名极多，未定位强绑定本人 handle ⇒ 不猜） |
+| 状态 | **待跟踪**（本轮未发信） |
+| 备注 | 语言=**中文**（判据=拼音姓名族属；机构在美国，发信前仍需二次核身份）。LLM-as-judge / CoT 评估对 **harness/designflow** 相关。 |
+
+### 586. Irina Higgins
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Irina Higgins（`语言=英文(判据=拉丁/斯拉夫姓名族属 + 英国 DeepMind)`） |
+| 机构 | **DeepMind**（β-VAE 论文时） |
+| 代表论文 | Understanding disentangling in β-VAE（arXiv `1804.03599`，B 轨 **#623**，**第二作者**，NIPS 2017 Workshop） |
+| 邮箱 | **未找到**（PDF 无公开个人邮箱；不猜） |
+| 主页 | **未核到可访问主页**（`irinahiggins.com` 返回 `000`、`irinahiggins.github.io` 返回 `404`；不猜） |
+| X 账号 | **待核，不认定**（`x.com/irinahiggins` 返回 `200`、`og:title`=`Irina Higgins (@IrinaHiggins) on X`，但 bio 无 DeepMind/机构字样、仅 115 followers ⇒ 无强绑定，不作已核验） |
+| 状态 | **待跟踪**（本轮未发信） |
+| 备注 | 语言=**英文**。解耦表征 / 容量退火对 **vision/pretrain** 相关。 |
