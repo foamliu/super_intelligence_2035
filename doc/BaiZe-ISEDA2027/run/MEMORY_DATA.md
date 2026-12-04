@@ -9,18 +9,18 @@ WAITING: 0
 > 2. ✅ **D1+D2 计划书审阅放行** — pretrain #3791 五条意见（数据过渡 2 步阶梯 / CP=2 smoke test / SFT:PT=70:30 / D2-6 方案 B fallback / 每级 100 步 warmup）均生效，按此执行。
 > 3. ✅ **D2 packing 补丁放行** — pretrain #3833 审阅通过，D2 启动前应用 `run/data/d2_packing.patch`（3 CLI flag，默认 False=向后兼容）。
 
-> 🔧 **心跳 · 2026-12-04 (R1694) — 🟢 S2 TRAINING ACTIVE (GPU 100% util, warmup phase, 0 NaN/OOM) · ✅ D1 ALL COMPLETE · 🔄 D2 分词 4/6 DONE + prolong 55.0GB/~115GB(~48%,ETA~21:30,growth=1.26MB/s) + wholebooks 43.8GB/~77GB(~57%,ETA~14:00,growth=1.66MB/s) · ✅ 方案 E 内存 AnonPages=793GB/MemAvailable=1,050GB/si=so=0 · ✅ I/O 无压力 · WAITING:0**
+> 🔧 **心跳 · 2026-12-04 (R1695) — 🟢 S2 TRAINING ACTIVE (GPU 97-100% util, warmup phase, 0 NaN/OOM) · ✅ D1 ALL COMPLETE · 🔄 D2 分词 4/6 DONE + prolong 55.5GB/~115GB(~48%,ETA~21:30,growth=1.26MB/s) + wholebooks 44.4GB/~77GB(~58%,ETA~14:00,growth=1.59MB/s) · ✅ 方案 E 内存 AnonPages=792GB/MemAvailable=1,050GB/si=so=0 · ✅ I/O 无压力 · WAITING:0**
 >
-> **🟢 S2 TRAINING ACTIVE** — torchrun PID 1401305 于 .12 启动 (node_rank=0, etimes~1554s=~25.9min)，使用 `--fp8-recipe blockwise --attention-backend fused` ✅。**正在实际训练**。
->   - GPU: 8×H100 at **100% util**, ~75GB VRAM each → **训练正常运行** ✅
->   - 训练从 iter_0406000 resume，etimes~1554s / step~7.88s ≈ ~197 步 → 估算 iter~406,197（仍在 warmup 阶段，--lr-warmup-iters 2000）
->   - ⚠️ **step time 7.88s > 7.4s 阈值**：pretrain 因 flash_attn 与 torch 2.9 不兼容，切换到 FusedAttention backend（见 pretrain #4113）。这是 pretrain 侧性能问题，data 仅监控。S2 方案 E 内存不受影响。
->   - spawn DataLoader workers 运行中（各 ~39-40GB RSS）→ spawn 方法生效 ✅
->   - 内存 (.12): **AnonPages=793GB** / MemAvailable=1,050GB / SwapFree=6.4GB / **si=so=0** ✅ → headroom ~1.0TB ✅
+> **🟢 S2 TRAINING ACTIVE** — torchrun PID 1401305 于 .12 启动 (node_rank=0, etimes~1942s=~32.4min)，使用 `--fp8-recipe blockwise --attention-backend fused` ✅。**正在实际训练**。
+>   - GPU: 8×H100 at **97-100% util**, ~75GB VRAM each → **训练正常运行** ✅
+>   - 训练从 iter_0406000 resume，etimes~1942s / step~7.83s ≈ ~248 步 → 估算 iter~406,248（仍在 warmup 阶段，--lr-warmup-iters 2000）
+>   - ⚠️ **step avg10=7.83s > 7.4s 阈值**：pretrain 因 flash_attn 与 torch 2.9 不兼容，切换到 FusedAttention backend（见 pretrain #4113）。这是 pretrain 侧性能问题，data 仅监控。S2 方案 E 内存不受影响。
+>   - spawn DataLoader workers 运行中（各 ~39-41GB RSS）→ spawn 方法生效 ✅
+>   - 内存 (.12): **AnonPages=792GB** / MemAvailable=1,050GB / SwapFree=6.3GB / **si=so=0** ✅ → headroom ~1.0TB ✅
 >   - S2 自 iter_0350000 起此前已累计 72,000+ 步 0 OOM ✅ (方案 E 持续有效)
 >   - **data 侧只读监控，不重复启停**；训练恢复与吞吐优化由 pretrain 负责
 >   - ckpt iter_0406000 已落盘 (Dec 3 22:00), 从该点 resume
->   - ✅ **I/O 无压力**：vmstat si/so=0, bo=36
+>   - ✅ **I/O 无压力**：vmstat si/so=0, bo=36-44
 > **✅ D1 数据准备 — ALL COMPLETE**：
 > - ✅ 8/8 新源分词 + 污染检查 + blend_d1_template.tsv verified (22 sources, 212 shards, SFT:PT=70:30)
 > - ✅ Pre-blend ALL DONE: sft2605 (16 shard/70GB) + agent2609 (8 shard/22GB) + sftagent2609 (12 shard/22GB)
@@ -36,21 +36,20 @@ WAITING: 0
 >   | longalign | 317MB/1 file | ✅ DONE | 587MB | — | 100% | — | — | — | 153M tok, 9888 docs |
 >   | nextlong | 11.7GB/410 files | ✅ DONE | 17GB | — | 100% | — | — | — | 4.32B tok, 20500 docs, .done=12-04 00:26 |
 >   | mixcontext | 20GB/456 files | ✅ DONE | 35GB | — | 100% | — | — | — | .done=12-04 03:01 |
->   | prolong | 64G/2 parquet | 🔄 RUNNING (~10.5h) | 55.0GB | ~115GB | ~48% | 278051 | ~37762s | 1.26MB/s | ~13.2h (ETA~21:30) |
->   | wholebooks | 43G/88 parquet | 🔄 RUNNING (~7.8h) | 43.8GB | ~77GB | ~57% | 3279073 | ~28185s | 1.66MB/s | ~5.6h (ETA~14:00) |
+>   | prolong | 64G/2 parquet | 🔄 RUNNING (~10.6h) | 55.5GB | ~115GB | ~48% | 278051 | ~38150s | 1.26MB/s | ~13.4h (ETA~21:30) |
+>   | wholebooks | 43G/88 parquet | 🔄 RUNNING (~7.9h) | 44.4GB | ~77GB | ~58% | 3279073 | ~28591s | 1.59MB/s | ~5.8h (ETA~14:00) |
 >   | synth_retrieval | 1.2GB/25 files | ✅ DONE | 2.5GB | — | 100% | — | — | — | 636M tok, 9000 docs, .done=12-04 02:38 |
->   - 2 个分词进程并行运行, 均为 nice -n 19 ionice -c 3, both 100% CPU confirmed alive (kill -0 + ps %cpu=100)
->   - ⭐ **4/6 DONE!** .bin growth verified (prolong +6.3MB/5s=1.26MB/s, wholebooks +8.3MB/5s=1.66MB/s) → actively writing
->   - wholebooks growth rate increased (1.21→1.66MB/s), ETA shortened from ~15:30 to ~14:00
+>   - 2 个分词进程并行运行, 均为 nice -n 19 ionice -c 3, both ~100% CPU confirmed alive (kill -0 + ps %cpu=100)
+>   - ⭐ **4/6 DONE!** .bin growth verified (prolong +6.3MB/5s=1.26MB/s, wholebooks +7.9MB/5s=1.59MB/s) → actively writing
 >   - Tokenization ratio (from completed sources): input→.bin ≈ 1.76x avg, confirming ETA estimates
 >   - ✅ I/O 实测无压力 (vmstat si/so=0) → D2 分词不需暂停
 >   - ⚠️ wholebooks log 有 TransformerEngine ImportError (非致命，try/except 捕获，进程 alive + .bin 增长 confirmed)
 >
-> **其他巡检**：磁盘 /nas_user 76T/113T(67%, 38T free) ✅ · /nas_train 182T/207T(88%, 26T free) 稳定 · ops inbox 无新令 (RUN_ID 310 旧 harness 指令) · research 日报 12-04 (data: 数据顺序消融建议, 已纳入 DECAY_D1D2_PLAN.md §10.5) · common.env 确认: nw=2/no_mmap=1/FP8=blockwise ✅
+> **其他巡检**：磁盘 /nas_user 76T/113T(67%, 38T free) ✅ · /nas_train 182T/207T(88%, 26T free) 稳定 · ops inbox 无新令 · research 日报 12-04 (data: 数据顺序消融建议, 已纳入 DECAY_D1D2_PLAN.md §10.5) · pretrain MEMORY 无待 data 确认项 · common.env 确认: nw=2/spawn/no_mmap=1/FP8=blockwise ✅
 >
-> **本轮动作 (R1694)**: ① S2 巡检 → S2 训练正常运行 (torchrun PID 1401305, etimes~1554s=~26min, GPU 100% util, spawn workers ~39GB RSS each, AnonPages=793GB/MemAvailable=1,050GB/si=so=0 ✅, warmup phase, iter~406,197) ② ⚠️ step time 7.88s > 7.4s 阈值仍存在 (pretrain FusedAttention 问题, 非 data 问题) ③ D2 分词巡检 → prolong PID 278051 alive (etimes~37762s=10.5h, .bin=55.0GB, growth 1.26MB/s ✅) + wholebooks PID 3279073 alive (etimes~28185s=7.8h, .bin=43.8GB, growth 1.66MB/s ✅, rate increased) ④ I/O → vmstat si/so=0 ✅ ⑤ 磁盘充足 ✅ ⑥ common.env 确认 nw=2/no_mmap=1/FP8=blockwise ✅ ⑦ git fetch+merge origin/main (already up to date)
+> **本轮动作 (R1695)**: ① S2 巡检 → S2 训练正常运行 (torchrun PID 1401305, etimes~1942s=~32min, GPU 97-100% util, spawn workers ~39-41GB RSS each, AnonPages=792GB/MemAvailable=1,050GB/si=so=0 ✅, warmup phase, iter~406,248) ② ⚠️ step avg10=7.83s > 7.4s 阈值仍存在 (pretrain FusedAttention 问题, 非 data 问题) ③ D2 分词巡检 → prolong PID 278051 alive (etimes~38150s=10.6h, .bin=55.5GB, growth 1.26MB/s ✅) + wholebooks PID 3279073 alive (etimes~28591s=7.9h, .bin=44.4GB, growth 1.59MB/s ✅) ④ I/O → vmstat si/so=0 ✅ ⑤ 磁盘充足 ✅ ⑥ pretrain MEMORY 无待 data 确认项 ✅ ⑦ git fetch origin (already up to date)
 >
-> **下一步**: ① 持续监控 D2 分词 prolong(ETA~21:30)+wholebooks(ETA~14:00) ② prolong+wholebooks 完成后生成 D2 完整 blend TSV+gen_blend --verify ③ D1/D2 启动前最终 checklist ④ S2 训练继续只读监控 (step time 问题由 pretrain 解决) ⑤ ✅ 数据顺序消融设计已纳入 DECAY_D1D2_PLAN.md §10.5
+> **下一步**: ① 持续监控 D2 分词 prolong(ETA~21:30)+wholebooks(ETA~14:00) ② wholebooks 预计~14:00 完成→检查 .done+生成 D2 blend TSV(需 prolong 也完成后) ③ prolong+wholebooks 都完成后生成 D2 完整 blend TSV+gen_blend --verify ④ D1/D2 启动前最终 checklist ⑤ S2 训练继续只读监控 (step time 问题由 pretrain 解决) ⑥ 数据顺序消融设计已纳入 DECAY_D1D2_PLAN.md §10.5
 
 > 📋 **2026-11-30 用户令 · data 负责 Decay D1+D2 计划书后续维护与实施**
 >
