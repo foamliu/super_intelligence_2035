@@ -1,6 +1,16 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
+> 🔴 **2026-12-04 22:30 用户令（Cline 代理下发）· 「今晚必须开跑」硬时间盒（放宽到午夜）**
+> **依据（用户原话）**：「把『今晚必须开跑』钉死，时间可以从 22:50 放宽到午夜」。
+> **「开跑」的客观判据（缺一不算）**：① ≥1 个臂在写 `predictions_*ablate_*/`；② 该臂 progress 里 **完成 ≥10 实例且 patch 非空 ≥6**；③ 0 真 FUSE；④ 有日志/时间戳可追。
+> **时间盒（硬）**：**12-05 00:00 前**，不管自愈/sentinel/并发档做到哪一步，**必须用当前能用的通路（优先共享 `9090`）让 arm0 先跑起来**；自愈与并发阶梯**全部让路**。
+> **未达标处置**：00:00 仍未开跑 ⇒ 立刻停基建，写 `BLOCKED: 原因` + 当晚缩范围方案（9×1 的 1/3，或 500→200 分层子集），并在 MEMORY 首行报告，🚫 不许无声拖到早上。
+> **开跑之后**：才允许回头补 sentinel（≤30 min），补完再按 21:30 令的阶梯升并发（L2→L3…）。
+> **节奏**：23:00 / 23:40 / 00:00 各报一行 `arm0 完成数 | 非空率 | 429 占比 | ETA`；00:00 那次必须含"是否达标"结论。
+> **禁止**：为等基建把 T-A 推到白天；🚫 手写并发命令；🚫 改判分/题面。
+
+
 > 🔴 **2026-12-04 22:20 用户令（Cline 代理下发）· harness 自接管 gw_proxy / loop 自愈（P0，≤30 min）**：今晚事故 = loop 16:12 被 SIGTERM 静默 6h + gw_proxy:9090 悄悄死（cline 每 60s `ConnectionRefused`）⇒ **禁止再依赖 ops 中继**。交付三件：① loop 每次 wake 先 pre-flight 探 9090，不通则用脚本内 `CLINE_KEY` + `GW_UPSTREAM=http://agi-gateway.cxmt.com/cloud` 拉起 gw_proxy ② 新增 `run/baize_harness_sentinel.sh`（60s、flock 单实例、loop_count=0 则拉起、≥2 只留 etimes 最大、写 `/tmp/baize_harness_health.jsonl`、可选 crontab @reboot + */5 兜底）③ 连续 3 次 `Cannot connect` 熔断重启一次，连续 2 次仍不通则停手写 `BLOCKED`。验收：kill gw_proxy ≤90s 自愈；kill loop ≤5min 自愈且恒单实例；30 min 浸泡无双实例。全文见 `BAIZE_HARNESS_TASK.md` 顶部 🔴 用户令 · 2026-12-04 22:20。
 
 
