@@ -148,11 +148,11 @@ WAITING: 0
 - ckpt：**iter_0404000 已保存 ✅**（20:56，resume 后首个干净 S2 ckpt）· 下次 iter_0406000 ETA ~04:30 12-05
 - 日志：.29 worker.log LIVE（iter 级 loss/step/NaN）· master.log LIVE（mtime=21:30，.12 rank0 经 SSH 管道）· ⚠️ .12 /tmp/baize_s1_*.log stale（晨崩残留）
 
-**吞吐结论（运维判定，暂停）**：avg=526k tok/s（运维基线 538k，噪声内 −2.2%），未达 600k。根因=功耗墙 0x4（700W TDP）+ blockwise FP8 GEMM 开销。剩余路径暂停不动。
+**吞吐（🔴 21:30 令重开 · 6h 窗至 12-05 03:30）**：P0 基线核实 ✅ — tok/step=4,194,304（GBS256×seq16384）· **avg50=7.91s / 530k**（master log Step Time 7.68-8.11s / TFLOP 894-944/GPU）· 缺口 T1(6.99s)=−0.92s(−11.6%) · T2(7.40s)=−0.51s(−6.5%) · loss_avg50=1.476 · 0NaN/0skip。主攻 TE 2.16 mixed FP8（CUDA Graph/PT2.10/锁频/零代码旋钮均禁）。
 
-**L1 评测**：400k=60.50% 已评（390k=60.62%）。下一个=410k（ETA ~12-05 10:15）。⚠️ step ~8.0s > autoqueue gate 7.4s → autoqueue 阻断；410k 落盘后手动跑 eval（nice 19 / -t4 / 串行单 ckpt）。
+**L1 评测**：400k=60.50% 已评（390k=60.62%）。下一个=410k（ETA ~12-05 10:15）。⚠️ **实验窗内暂停 L1/autoqueue**（避免污染 step time）。
 
-**下轮计划**：① 继续看护训练健康 ② 监控 LR 峰值段 loss（~1.47-1.50）③ 406k ckpt 落盘确认（~04:30）④ 410k eval runbook 备好 ⑤ 监控 MemAvail（.29=500G 边界，若 <500G 或 si/so>0 需降 NUM_WORKERS）⑥ 不碰吞吐旋钮 ⑦ 体积：MEMORY ~29KB<32KB ✅
+**下轮计划**：① **P1 主攻**：停训→备份三文件(common.env/train.sh/recipe.py)→TE 2.15→2.16(或2.17)+CustomRecipe mixed FP8→100步冒烟→300-500步 avg50 定值 ② 前置：MemAvail>550G（当前 500G=红线，先 drop_caches）③ 停训前确认 404k ckpt 已落盘 ✅ ④ T3 止损：+3h(~00:30) step>7.55s 即回滚 ⑤ 窗口结束(03:30)恢复 production(blockwise FP8)+验收五件 ⑥ 继续看护训练健康 ⑦ 体积：MEMORY ~30KB<32KB ✅
 
 **报告**：`reports/report_pretrain_throughput_600k_zh.html`（暂停，不再追加）
 
