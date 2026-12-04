@@ -9,10 +9,10 @@ WAITING: 0
 > 2. ✅ **D1+D2 计划书审阅放行** — pretrain #3791 五条意见（数据过渡 2 步阶梯 / CP=2 smoke test / SFT:PT=70:30 / D2-6 方案 B fallback / 每级 100 步 warmup）均生效，按此执行。
 > 3. ✅ **D2 packing 补丁放行** — pretrain #3833 审阅通过，D2 启动前应用 `run/data/d2_packing.patch`（3 CLI flag，默认 False=向后兼容）。
 
-> 🔧 **心跳 · 2026-12-04 (R1700) — 🟡 S2 TRAINING NOT RUNNING (pretrain A/B 吞吐实验中, GPUs idle) · ✅ D1 ALL COMPLETE · 🔄 D2 分词 4/6 DONE + prolong 58.5GB/~115GB(~51%,ETA~19:30,growth=1.47MB/s↑) + wholebooks 47.8GB/~77GB(~62%,ETA~13:45,growth=1.63MB/s↑) · ✅ 内存 AnonPages=55GB/MemAvailable=1.79TB/si=so=0 · ✅ I/O 无压力 · WAITING:0**
+> 🔧 **心跳 · 2026-12-04 (R1701) — 🟡 S2 TRAINING NOT RUNNING (pretrain A/B 吞吐实验中, GPUs idle) · ✅ D1 ALL COMPLETE · 🔄 D2 分词 4/6 DONE + prolong 59.1GB/~115GB(~51%,ETA~18:25,growth=1.60MB/s↑) + wholebooks 48.5GB/~77GB(~63%,ETA~13:30,growth=1.64MB/s↑) · ✅ 内存 AnonPages=50GB/MemAvailable=1.76TB/si=so=0 · ✅ I/O 无压力 · WAITING:0**
 >
-> **🟡 S2 TRAINING NOT RUNNING** — pretrain 正在 .29 做 A/B 吞吐实验（cline PID 397956, etimes~1387s）。
->   - torchrun PID 2031701 曾短暂启动(~25s)后退出，GPUs 全 idle(0% util, 4MiB each)
+> **🟡 S2 TRAINING NOT RUNNING** — pretrain 正在 .29 做 A/B 吞吐实验（cline PID 397956, etimes~1700s）。
+>   - GPUs 全 idle(0% util, 0 MiB each)，无 torchrun 进程
 >   - 运维令：从 iter_0402000 ckpt resume（404k/406k 已污染已删数据），blockwise FP8
 >   - pretrain 任务：blockwise FP8 下做到 ≥600k tok/s（step ≤6.99s），当前 7.73-7.81s=537-543k，缺口 ~10%
 >   - 这是 **pretrain 侧吞吐优化**，非 data 职责。data 仅只读监控。
@@ -33,21 +33,21 @@ WAITING: 0
 >   | longalign | 317MB/1 file | ✅ DONE | 587MB | — | 100% | — | — | — | 153M tok, 9888 docs |
 >   | nextlong | 11.7GB/410 files | ✅ DONE | 17GB | — | 100% | — | — | — | 4.32B tok, 20500 docs, .done=12-04 00:26 |
 >   | mixcontext | 20GB/456 files | ✅ DONE | 35GB | — | 100% | — | — | — | .done=12-04 03:01 |
->   | prolong | 64G/2 parquet | 🔄 RUNNING (~11.2h) | 58.5GB | ~115GB | ~51% | 278051 | ~40285s | 1.47MB/s | ~10.9h (ETA~19:30) |
->   | wholebooks | 43G/88 parquet | 🔄 RUNNING (~8.5h) | 47.8GB | ~77GB | ~62% | 3279073 | ~30708s | 1.63MB/s | ~5.1h (ETA~13:45) |
+>   | prolong | 64G/2 parquet | 🔄 RUNNING (~11.3h) | 59.1GB | ~115GB | ~51% | 278051 | ~40751s | 1.60MB/s | ~9.7h (ETA~18:25) |
+>   | wholebooks | 43G/88 parquet | 🔄 RUNNING (~8.7h) | 48.5GB | ~77GB | ~63% | 3279073 | ~31174s | 1.64MB/s | ~4.8h (ETA~13:30) |
 >   | synth_retrieval | 1.2GB/25 files | ✅ DONE | 2.5GB | — | 100% | — | — | — | 636M tok, 9000 docs, .done=12-04 02:38 |
 >   - 2 个分词进程并行运行, 均为 nice -n 19 ionice -c 3, both alive confirmed (kill -0 ✅)
->   - ⭐ **4/6 DONE!** .bin growth verified (prolong +14.7MB/10s=1.47MB/s ✅, wholebooks +16.3MB/10s=1.63MB/s ✅) → actively writing
->   - growth rate 较 R1699 上升 (prolong 1.2→1.47, wholebooks 0.94→1.63) 因 S2 训练未运行=无 I/O 竞争
+>   - ⭐ **4/6 DONE!** .bin growth verified (prolong +16.0MB/10s=1.60MB/s ✅, wholebooks +16.4MB/10s=1.64MB/s ✅) → actively writing
+>   - growth rate 持续稳定 (prolong 1.47→1.60, wholebooks 1.63→1.64) 因 S2 训练未运行=无 I/O 竞争
 >   - Tokenization ratio (from completed sources): input→.bin ≈ 1.76x avg, confirming ETA estimates
 >   - ✅ I/O 实测无压力 (vmstat si/so=0, bo low) → D2 分词不需暂停
 >   - ⚠️ wholebooks log 有 TransformerEngine ImportError (非致命，try/except 捕获，进程 alive + .bin 增长 confirmed)
 >
 > **其他巡检**：磁盘 /nas_user 76T/113T(67%, 38T free) ✅ · /nas_train 182T/207T(88%, 26T free) 稳定 · ops inbox 无新令 · research 日报 12-04 (data: 数据顺序消融建议, 已纳入 DECAY_D1D2_PLAN.md §10.5) · pretrain MEMORY 无待 data 确认项 · common.env 确认: nw=2/spawn/no_mmap=1/FP8=blockwise ✅
 >
-> **本轮动作 (R1700)**: ① S2 巡检 → torchrun PID 2031701 短暂启动后退出(死), GPUs 全 idle(0%/4MiB), pretrain cline PID 397956 on .29 (etimes~1387s) 做 A/B 吞吐实验, 运维令从 iter_0402000 resume, AnonPages=55GB(低=无训练) ② D2 分词巡检 → prolong PID 278051 alive (etimes~40285s=11.2h, .bin=58.5GB, growth 1.47MB/s ✅↑) + wholebooks PID 3279073 alive (etimes~30708s=8.5h, .bin=47.8GB, growth 1.63MB/s ✅↑) ③ 4/6 .done 确认 (longalign+nextlong+mixcontext+synth_retrieval) ④ I/O → vmstat si/so=0 ✅ ⑤ 磁盘 /nas_user 67% /nas_train 88% ✅ ⑥ 内存 AnonPages=55GB/MemAvailable=1.79TB/si=so=0 ✅ ⑦ pretrain MEMORY 无待 data 确认项 ✅ ⑧ ops inbox 无新 data 令 ✅
+> **本轮动作 (R1701)**: ① S2 巡检 → .29 无 torchrun, GPUs 全 idle(0%/0MiB), pretrain cline PID 397956 on .29 (etimes~1700s) 做 A/B 吞吐实验, .29 AnonPages=34.6GB/MemAvailable=1.86TB(低=无训练) ② D2 分词巡检 → prolong PID 278051 alive (etimes~40751s=11.3h, .bin=59.1GB, growth 1.60MB/s ✅↑) + wholebooks PID 3279073 alive (etimes~31174s=8.7h, .bin=48.5GB, growth 1.64MB/s ✅↑) ③ 4/6 .done 确认 (longalign+nextlong+mixcontext+synth_retrieval) ④ I/O → vmstat si/so=0 ✅ ⑤ 磁盘 /nas_user 67% /nas_train 88% ✅ ⑥ 内存 .12 AnonPages=50GB/MemAvailable=1.76TB/si=so=0 ✅ ⑦ pretrain MEMORY 无待 data 确认项 ✅ ⑧ ops inbox 无新 data 令 ✅
 >
-> **下一步**: ① 持续监控 D2 分词 prolong(ETA~19:30)+wholebooks(ETA~13:45) ② wholebooks 预计~13:45 完成→检查 .done ③ prolong+wholebooks 都完成后生成 D2 完整 blend TSV+gen_blend --verify ④ D1/D2 启动前最终 checklist ⑤ S2 训练恢复后继续只读监控 (吞吐优化由 pretrain 负责) ⑥ 数据顺序消融设计已纳入 DECAY_D1D2_PLAN.md §10.5
+> **下一步**: ① 持续监控 D2 分词 prolong(ETA~18:25)+wholebooks(ETA~13:30) ② wholebooks 预计~13:30 完成→检查 .done ③ prolong+wholebooks 都完成后生成 D2 完整 blend TSV+gen_blend --verify ④ D1/D2 启动前最终 checklist ⑤ S2 训练恢复后继续只读监控 (吞吐优化由 pretrain 负责) ⑥ 数据顺序消融设计已纳入 DECAY_D1D2_PLAN.md §10.5
 
 > 📋 **2026-11-30 用户令 · data 负责 Decay D1+D2 计划书后续维护与实施**
 >
