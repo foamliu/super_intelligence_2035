@@ -1631,3 +1631,5 @@ agent_04ffc229-7ecb-45b8-9097-16153dc1fa22	wellesc	hfeg0plg17	1292	physical_veri
 1789352095418_ccth9	xddong	hfeg0pkn004	361	physical_verify	case	EDA-Eval-DesignFlow-SvrfSpecVersionDiff-001	2026-12-04 20:19	
 1795695086170_2rc7v	kepeim	hfeg0plg49	237	physical_verify	parked		2026-12-04 20:29	teaching/flow-driving trace; pyAether sandbox timed out, agent never read real schematic structure (inst/pin/net); drcoa_digital DB not accessible from judge sandbox; no check()-able real deliverable
 1796087379580_cw3hf	zhililu	hfeg0pkn005	97	physical_verify	case	EDA-Eval-DesignFlow-SpectreNetlistGateDiff-001	2026-12-04 20:51	
+1795411370113_apkjj	krystall	hfeg0plg80	54	physical_verify	parked		2026-12-04 21:00	analysis-Q&A no deliverable; drc count inflated by DRCOA project name in paths, not real DRC ops; ended code_sidecar_sigterm
+1796201338439_7lbpq	hbpeng	hfeg0pkn005	265	physical_verify	case	EDA-Eval-DesignFlow-LpeQaPatternFlowPlanner-001	2026-12-04 21:16	
