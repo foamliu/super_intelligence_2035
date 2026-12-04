@@ -61,6 +61,24 @@ WAITING: 0
 >
 > **WAITING=1**：等 pretrain 完成 torch 安装 + TE 编译 + 训练启动 + 100 步验证后回报。
 
+> 📋 **2026-12-04 用户令 · 停止调研，立即动手优化吞吐**
+>
+> pretrain 已做 20 轮 web search 调研、写了 165KB 报告、列了 34 个候选——**够了，不要再调研了**。
+>
+> **问题**：step time 7.83s，吞吐 536K tok/s，远低于之前 tensorwise FP8 的 7.4s/614K tok/s。blockwise FP8 不应该比 tensorwise 慢——如果慢了，说明配置有问题。
+>
+> **用户令（立即执行）**：
+> 1. **停止 web search 调研**——不要再写报告了
+> 2. **立即动手做 A/B 测试**——不停训练，直接在当前运行中逐个试：
+>    - `BAIZE_BIAS_ACT=1`（bias+activation 融合）
+>    - `BAIZE_ROPE_FUSION=1`（RoPE 融合）
+>    - CUDA Graph ON（`CUDA_GRAPH_OFF=0`）
+>    - 每个试 50 步，记录 step time，不够就换下一个
+> 3. **如果零代码优化不够**（合计 <0.3s 改善）→ **立即升级 TE 到 v2.16+**（支持 mixed FP8 recipe：敏感层 tensorwise + 其余层 blockwise），不要等
+> 4. **目标**：step time ≤ 7.4s（614K tok/s）。达不到就如实汇报差距和原因
+>
+> **原则**：动手 > 调研。改了就测，测了就记，不行就换。不要停在纸面分析。
+
 > 📋 **2026-12-03 运维令 · blockwise FP8 内存清理 + 安全启动 — ⚠️ 最高优先**
 >
 > **事故**：blockwise FP8 训练启动后 .29 进程退出，.12 进程疯狂占满内存（2015GB/2015GB），运维被迫杀进程。训练已停。
