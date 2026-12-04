@@ -1,6 +1,46 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
+> 🆕 **用户令 · 2026-12-04 — 9路消融实验（deepseek-v4-flash）· 3-run·下周一前完成**
+>
+> **实验配置（9组×3轮，SWE-bench Verified 500）**：
+> | # | harness | policy | compact | thinking |
+> |---|---------|--------|---------|----------|
+> | 0 | zhulong | 无 | basic | low |
+> | 1 | zhulong | 无 | basic | medium |
+> | 2 | zhulong | 无 | agentic | low |
+> | 3 | zhulong | 无 | agentic | medium |
+> | 4 | zhulong | 有 | basic | low |
+> | 5 | zhulong | 有 | basic | medium |
+> | 6 | zhulong | 有 | agentic | low |
+> | 7 | zhulong | 有 | agentic | medium |
+> | 8 | cline-patched 3.0.76 | 无 | basic | medium |
+>
+> **API配置**：deepseek-v4-flash，key=02_088EE9051AAE4BF0ABFC7130331BF697_c43c1f4a-03c6-4148-b722-f4c8604c78d3，base=http://agi-gateway.cxmt.com/v1
+> **gw_proxy**：9090端口，已启动，需`cline auth -p openai -k <key> -b http://127.0.0.1:9090/v1 -m deepseek-v4-flash`配auth
+>
+> **已完成适配**：
+> - eda_platform已切dev分支（含agent-policy-engine plugin）
+> - plugin已安装（`cline plugin install sdk/examples/plugins/agent-policy-engine`）
+> - run_single.py支持动态compaction/thinking（环境变量ZHULONG_COMPACTION/CLINE_THINKING/CLINE_COMPACTION）
+> - run_single.py新增zhulong-policy harness类型（动态生成policy文件，设CLINE_AGENT_POLICY_PATH）
+> - launch_ablation_9way.sh已编写（per-arm EVAL_TAG/PRED_SUBDIR/WORKDIR_TAG隔离）
+> - smoke test 9组全部通过（policy组token~10×无policy组，验证policy引擎生效）
+>
+> **已知问题**：
+> - deepseek-v4-flash API 429限流严重，3路并发即持续429
+> - 必须降并发或等API空闲时段（5点半后）再跑
+> - cline auth已配（openai-compatible provider），但需确认dev分支CLI正确读取auth
+>
+> **执行要求**：
+> 1. **优先9组各1轮完整跑完**，时间允许再跑run2/run3
+> 2. **动态调节并发**：429严重时降并发（1-3路），API空闲时（晚间/周末）加并发
+> 3. **infra失败自动rerun**
+> 4. 全程nice19/OMP≤8
+> 5. 全部完成后生成消融报告（Pass@1 + token + McNemar）
+>
+> **进度**：smoke test通过·全量评测因429暂未成功启动·等API空闲后重试
+>
 > ✅ **用户令 · 2026-12-02 22:3x（运维代录）— 消融评测链路有 bug：先修，再重启 5 组并发评测** · 已闭环（全5臂eval完成+报告已交付·commit dade642366·10:05心跳确认A-H全满足）
 >
 > **一、已确证的问题（带证据行号，先复核再动手）**
