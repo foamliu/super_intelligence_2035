@@ -2,6 +2,38 @@
 
 WAITING: 0
 
+> 🔧 **心跳 · 2026-12-04 (R1712) — ⚠️ S2 训练 fork+nw=8 运行中 · step 7.76s(>7.4s阈值) · AnonPages 1.23TB(仍在涨) · .29 swap 仅 2MB · 已杀 cache drop 脚本 + 已暂停 D2 分词 · 需观察改善**
+>
+> **本轮关键发现与操作**：
+> 1. **S2 fork+nw=8+mmap=0 正在运行**：iter 402001→402164+，164 步产出中，step avg=**7.76s**（>7.4s 阈值 ❌）
+> 2. **🔴 ROOT CAUSE of slow step = cache drop 脚本 + D2 分词 I/O 竞争**：
+>    - .12 和 .29 上各跑了 2 个脚本（`periodic_drop_cache.py` 5min 间隔 + `cache_drop_12.sh`/`cache_drop_29.sh` 30min 间隔），对 pre-blend `.bin/.idx` 调 `posix_fadvise(DONTNEED)`，驱逐 mmap page cache → NFS 重新读取 → step time +0.9s
+>    - D2 分词（prolong PID 278051 + wholebooks PID 3279073）各 99.9% CPU，NFS I/O 竞争
+> 3. **✅ 已杀全部 4 个 cache drop 进程**：
+>    - .12: kill 2773148 (periodic_drop_cache.py) + 4193687 (cache_drop_12.sh)
+>    - .29: kill 2441552 (cache_drop_29.sh) + 4026398 (periodic_drop_cache.py)
+> 4. **✅ common.env 已更新**：nw=8, fork, pw=0, no_mmap=0（全部恢复 S1 stable 值）+ 注释记录完整修复历程
+> 5. **✅ 已暂停 D2 分词**（SIGSTOP，非 kill — 可 SIGCONT 恢复）：
+>    - kill -STOP 278051 (prolong) + 3279073 (wholebooks)
+>    - 原因：用户令「avg10 持续 >7.4s 则暂停」
+>    - 恢复命令：`kill -CONT 278051 3279073`
+> 6. **⚠️ 内存仍在增长（但增速放缓）**：
+>    - .12: AnonPages=1,233GB · MemAvailable=590GB · Cached=172GB (11:31)
+>    - .29: AnonPages=1,222GB · MemAvailable=619GB · **SwapFree=2MB** (11:30)
+>    - S1 stable 时 AnonPages≈666GB；当前 1.23TB（+564GB）—— S2 180 shard vs S1 100 shard
+>    - 内存增长 ∝ shard 数：666 × 180/100 ≈ 1,200GB → **可能接近 plateau**
+>    - 已启动 30s 间隔内存监控 `/tmp/s2_mem_monitor.log`
+> 7. **⏳ 待观察**（下轮检查）：杀 cache drop + 暂停 D2 分词后 step time 是否回落到 ≤7.4s（需等 5-10 min 让 NFS page cache 回热 + I/O 竞争消除）；AnonPages 是否 plateau
+> 8. **🔴 .29 swap 仅 2MB** — 如果 AnonPages 继续涨，可能再次 OOM。需密切监控。
+> 9. **pretrain loop 仍 DEAD**（第 7 轮）—— 需 ops 重启
+>
+> **验收状态**：
+> - step ≤7.4s：❌ 7.76s（杀 cache drop + 暂停 D2 分词后待复测，预计下轮可见改善）
+> - ≥2000 步 0 OOM：🔄 ~164 步（从 402001 起）
+> - AnonPages plateau ~666GB：❌ 当前 1.23TB（S2 180 shard，预期 plateau ~1,200GB）
+>
+> **下一步**：① 下轮复测 step time（预期 cache 回热 + D2 暂停后改善到 ≤7.4s）② 监控 AnonPages 是否 plateau ③ 若 step ≤7.4s + 0 OOM 持续 2000 步 → 交付 pretrain + 恢复 D2 分词 ④ 若 AnonPages 撞顶 → 需考虑降 nw 或分片索引
+
 > 📋 **2026-12-02 用户令 · 三项待决策全部放行**
 >
 > 用户令：「三项全部放行」。以下立即生效：
