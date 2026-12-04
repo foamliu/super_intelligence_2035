@@ -6,7 +6,8 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
-> **当前计数（2026-12-04 18:0x · r341）**：作者 **580** 人（编号最大 **580**）· X 已核验 **212**（本轮 **+1**：`@ch402`〔`og:title`=`Chris Olah (@ch402) on X` + `og:description`=`Reverse engineering neural networks at @AnthropicAI ...`〕；同论文另核 `@nelhage`（Nelson Elhage，`200`）与 `@AmandaAskell`（Amanda Askell，`200`），见 #578/#579 备注；Deep Ganguli `@DeepGanguli` 实测 **404**、Can Xu 未定位 ⇒ 记「未找到 X」，不猜）· 已发信 **261**（台账 #1–#261；本轮 **+0**：今日 **12/12** 已达硬上限 ⇒ 只建档、不下发）· 实质回信 **9 封 / 8 位作者**（送达口径 9/242 ≈3.72%；IMAP 只读 INBOX **86**，`SINCE 04-Dec-2026` = **2**：`[85]` 已知 #257 退信 + `[86]` 阿里云备案通知〔非回信、非退信〕⇒ **0 新实质回信、0 新退信**；退信 **18**；累计 实质9+自动1+退信18+无应答32+未到期201=261 ✔）· 本轮新增 3 人（Chris Olah / Deep Ganguli / Can Xu）
+> **当前计数（2026-12-04 21:0x · r342）**：作者 **583** 人（编号最大 **583**）· X 已核验 **213**（本轮 **+1**：`@natanielruizg` 双源〔本人主页 <https://natanielruiz.github.io/> `href` + 代理抓 `x.com/natanielruizg` `200`，`og:title`=`Nataniel Ruiz (@natanielruizg) on X`、`og:description` bio 含 `author of dreambooth`〕；Han Zhang 同名人多、Yada Pruksachatkun 未定位强绑定 handle ⇒ 记「未找到 X」，不猜）· 已发信 **261**（台账 #1–#261；本轮 **+0**：今日 **12/12** 已达硬上限 ⇒ 只建档、不下发）· 实质回信 **9 封 / 8 位作者**（送达口径 9/242 ≈3.72%；IMAP 只读 INBOX **86**，`SINCE 04-Dec-2026` = **2**：`[85]` 已知 #257 退信 + `[86]` 阿里云备案通知〔非回信、非退信〕⇒ **0 新实质回信、0 新退信**；退信 **18**；累计 实质9+自动1+退信18+无应答32+未到期201=261 ✔）· 本轮新增 3 人（Han Zhang / Nataniel Ruiz / Yada Pruksachatkun）
+> **当前计数（前一 · 2026-12-04 18:0x · r341）**：作者 **580** 人（编号最大 **580**）· X 已核验 **212**（本轮 **+1**：`@ch402`〔`og:title`=`Chris Olah (@ch402) on X` + `og:description`=`Reverse engineering neural networks at @AnthropicAI ...`〕；同论文另核 `@nelhage`（Nelson Elhage，`200`）与 `@AmandaAskell`（Amanda Askell，`200`），见 #578/#579 备注；Deep Ganguli `@DeepGanguli` 实测 **404**、Can Xu 未定位 ⇒ 记「未找到 X」，不猜）· 已发信 **261**（台账 #1–#261；本轮 **+0**：今日 **12/12** 已达硬上限 ⇒ 只建档、不下发）· 实质回信 **9 封 / 8 位作者**（送达口径 9/242 ≈3.72%；IMAP 只读 INBOX **86**，`SINCE 04-Dec-2026` = **2**：`[85]` 已知 #257 退信 + `[86]` 阿里云备案通知〔非回信、非退信〕⇒ **0 新实质回信、0 新退信**；退信 **18**；累计 实质9+自动1+退信18+无应答32+未到期201=261 ✔）· 本轮新增 3 人（Chris Olah / Deep Ganguli / Can Xu）
 > **当前计数（前一 · 2026-12-04 15:0x · r340）**：作者 **577** 人（编号最大 **577**）· X 已核验 **211**（本轮 **+1**：`@Muennighoff` 双源〔`og:title`=`Niklas Muennighoff (@Muennighoff) on X` + `og:description`=`ai/llms`〕；Wayne Xin Zhao 的 `x.com/WayneXinZhao` 实测 **404** ⇒ 记「未找到 X」，不猜；Jingfeng Yang 未找到 ⇒ 不猜）· 已发信 **261**（台账 #1–#261；本轮 **+2**：#260 Wayne Xin Zhao 中文〔LLM Survey `2303.18223`，B 轨 #612，Renmin University of China〕· #261 Niklas Muennighoff 英文〔OctoPack `2308.07124`，B 轨 #613，BigCode〕；今日 **12/12**，达每日硬上限）· 实质回信 **9 封 / 8 位作者**（送达口径 9/242 ≈3.72%；IMAP 只读 INBOX **85**，`SINCE 04-Dec-2026` = **1** 为已知 #257 退信 ⇒ **0 新实质回信、0 新退信**；退信 **18**；累计 实质9+自动1+退信18+无应答32+未到期201=261 ✔）· 本轮新增 3 人（Wayne Xin Zhao / Niklas Muennighoff / Jingfeng Yang）
 > **当前计数（前一 · 2026-12-04 12:0x · r339）**：作者 **574** 人（编号最大 **574**）· X 已核验 **210**（本轮 **+0**：Yue Wang / Qinkai Zheng / Taicheng Guo 均未定位强绑定本人 X 外链 ⇒ 记「未找到 X」，不猜）· 已发信 **259**（台账 #1–#259；本轮 **+3**：#257 Yue Wang 中文〔CodeT5 `2109.00859`，B 轨 #609，Salesforce Research Asia〕· #258 Qinkai Zheng 中文〔CodeGeeX `2303.17568`，B 轨 #610，Tsinghua KEG·Zhipu.AI〕· #259 Taicheng Guo 中文〔LLM-MA Survey `2402.01680`，B 轨 #611，Notre Dame〕；今日 **10/12**）· 实质回信 **9 封 / 8 位作者**（送达口径 9/239 ≈3.77%；IMAP 只读 INBOX **84**，`SINCE 04-Dec-2026` = **0** ⇒ **0 新实质回信、0 新退信**；退信 **17**；累计 实质9+自动1+退信17+无应答32+未到期200=259 ✔）· 本轮新增 3 人（Yue Wang / Qinkai Zheng / Taicheng Guo）
 > **当前计数（前一 · 2026-12-04 09:0x · r338）**：作者 **571** 人（编号最大 **571**）· X 已核验 **210**（本轮 **+0**：Yeyun Gong / Shih-Yang Liu / Julian McAuley 均未定位强绑定本人 X 外链 ⇒ 记「未找到 X」，不猜）· 已发信 **256**（台账 #1–#256；本轮 **+3**：#254 Yeyun Gong 中文〔ToRA `2309.17452`，B 轨 #606，MSRA〕· #255 Shih-Yang Liu 中文〔DoRA `2402.09353`，B 轨 #607，一作/通讯〕· #256 Julian McAuley 英文〔RepoBench `2306.03091`，B 轨 #608，UCSD〕；今日 **7/12**）· 实质回信 **9 封 / 8 位作者**（送达口径 9/239 ≈3.77%；IMAP 只读 INBOX **84**，`SINCE 04-Dec-2026` = **0** ⇒ **0 新实质回信、0 新退信**；退信 **17**；累计 实质9+自动1+退信17+无应答32+未到期197=256 ✔）· 本轮新增 3 人（Yeyun Gong / Shih-Yang Liu / Julian McAuley）
@@ -7214,7 +7215,7 @@
 |:--|:--|
 | 姓名 | Alex Wang（`语言=英文(判据=英文姓名族属 + 美国机构 NYU)`） |
 | 机构 | **New York University**（Courant；GLUE `1804.07461` 一作；ICLR 2019） |
-| 代表论文 | GLUE: A Multi-Task Benchmark and Analysis Platform for Natural Language Understanding（arXiv `1804.07461`，B 轨 **#551**，**一作**；共 6 位，末位 Samuel R. Bowman） |
+| 代表论文 | GLUE: A Multi-Task Benchmark and Analysis Platform for Natural Language Understanding（arXiv `1804.07461`，B 轨 **#551**，**一作**；共 6 位，末位 Samuel R. Bowman）· SuperGLUE（arXiv `1905.00537`，B 轨 **#620**，**一作**，NeurIPS 2019；r342 补充） |
 | 邮箱 | **A 级** `alexwang@nyu.edu`（arXiv `1804.07461v3` 首页明文 `{alexwang,amanpreet,bowman}@nyu.edu`；2026-12-02 00:0x 复核 PDF `200` / 382,439 B / `%PDF-` / ICLR 2019 页眉） |
 | 主页 | **未核到本人可访问主页**（不猜域名） |
 | X 账号 | **未找到 X**（不猜 handle） |
@@ -8053,3 +8054,42 @@
 | X 账号 | **未找到 X**（未定位强绑定本人 handle ⇒ 不猜） |
 | 状态 | **待跟踪**（本轮未发信；今日发信额度已满，建档待明日） |
 | 备注 | 语言=**中文**（判据=拼音姓名族属 + 中国教育背景；机构在美国但华人姓名族属优先）。Evol-Instruct / 指令进化对 **data/posttrain/harness** 相关。 |
+
+### 581. Han Zhang
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Han Zhang（`语言=中文(判据=拼音姓名族属 + 美国机构 Rutgers/Google；具体汉字未逐字核，不臆造)`） |
+| 机构 | **Rutgers University · Google Brain**（SAGAN `1805.08318` 一作；PDF 首页「Department of Computer Science, Rutgers University / Google Research, Brain Team」逐字） |
+| 代表论文 | Self-Attention Generative Adversarial Networks（SAGAN，arXiv `1805.08318`，B 轨 **#618**，**一作**，ICML 2019） |
+| 邮箱 | **A 级** `zhanghan@google.com`（SAGAN PDF 首页明文；2026-12-04 21:0x 复核 PDF `200` / 6,338,711 B / `%PDF-` / `pdftotext` 5,369 词） |
+| 主页 | **未验证**（不臆造） |
+| X 账号 | **未找到 X**（同名人多、未定位强绑定本人 handle ⇒ 不猜） |
+| 状态 | **待跟踪**（本轮未发信；今日发信额度已满，建档待明日） |
+| 备注 | 语言=**中文**（判据=拼音姓名族属；机构在美国但华人姓名族属优先）。自注意力 GAN / 长程依赖对 **vision/pretrain** 相关。 |
+
+### 582. Nataniel Ruiz
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Nataniel Ruiz（`语言=英文(判据=拉丁姓名族属 + 美国机构 Google Research/BU)`） |
+| 机构 | **Google Research · Boston University**（DreamBooth 论文时；X bio 自述 `research @ citadel | prev. @ google deepmind`） |
+| 代表论文 | DreamBooth: Fine Tuning Text-to-Image Diffusion Models for Subject-Driven Generation（arXiv `2208.12242`，B 轨 **#619**，**一作**，CVPR 2023） |
+| 邮箱 | **未找到**（个人主页无 `mailto:`；不猜） |
+| 主页 | **`https://natanielruiz.github.io/`**（`200` / 10,554 B；页内含 `x.com/natanielruizg` 外链） |
+| X 账号 | **`@natanielruizg`**（双源：本人主页 `href` + 代理抓 `x.com/natanielruizg` `200`，`og:title`=`Nataniel Ruiz (@natanielruizg) on X`、`og:description`=`research @ citadel | prev. @ google deepmind | gemini omni pretraining + video ref lead | author of dreambooth | model personalization` ⇒ 身份自证） |
+| 状态 | **待跟踪**（本轮未发信；今日发信额度已满，建档待明日） |
+| 备注 | 语言=**英文**。少样本主体驱动生成 / 先验保持微调对 **vision/posttrain/data** 相关。 |
+
+### 583. Yada Pruksachatkun
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yada Pruksachatkun（`语言=英文(判据=泰语姓名族属，无中/日/韩信号 + 美国机构 NYU)`） |
+| 机构 | **New York University**（SuperGLUE `1905.00537` 共同一作；PDF 首页 `New York University` 逐字） |
+| 代表论文 | SuperGLUE: A Stickier Benchmark for General-Purpose Language Understanding Systems（arXiv `1905.00537`，B 轨 **#620**，**共同一作**，NeurIPS 2019） |
+| 邮箱 | **未找到**（PDF 仅群组邮箱 `glue-benchmark-admin@googlegroups.com`；个人邮箱不猜） |
+| 主页 | **未核到可访问主页**（`yadapruksachatkun.com` / `*.github.io` 候选均 `404` 或 `000`；不猜域名） |
+| X 账号 | **未找到 X**（未定位强绑定本人 handle ⇒ 不猜） |
+| 状态 | **待跟踪**（本轮未发信；今日发信额度已满，建档待明日） |
+| 备注 | 语言=**英文**。更难 NLU 基准 / 评测工具对 **harness/data/posttrain** 相关。 |
