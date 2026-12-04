@@ -4645,3 +4645,73 @@ The command timed out (likely the background process handling). Let me check if 
   recent_log: 2026-12-04_22:19:34 /tmp/gw_proxy_debug.log
 === DONE 314 | 2026-12-04 22:19:46 ===
 ```
+
+---
+
+## RUN_ID 315 · 2026-12-05 07:39:10 · host=`whag0pgpuap29` · exit=0
+
+**命令**
+```bash
+set -u
+echo "[0] host=$(hostname) date=$(date '+%F %T')"
+[ "$(hostname -I 2>/dev/null | grep -c '10.239.2.29')" -eq 0 ] && { echo "not-.29 skip"; exit 0; }
+REPO=/nas_train/app.e0031982/code/super_intelligence_2035
+RUN=$REPO/doc/BaiZe-ISEDA2027/run
+L=/tmp/baize_harness_loop.log
+
+echo "== A. loop / gateway =="
+echo "  loop_pids=[$(pgrep -f 'baize_harness_loop\.sh' | tr '\n' ' ')] count=$(pgrep -fc 'baize_harness_loop\.sh' 2>/dev/null || echo 0)"
+echo "  proxy9090_listen=$(ss -tln 2>/dev/null | grep -c ':9090') gw_procs=$(pgrep -fc 'gw_proxy\.py' 2>/dev/null || echo 0)"
+echo "  cline=$(ps -eo comm= | grep -cx 'cline') bun=$(ps -eo comm= | grep -cx 'bun')"
+ls -l --time-style=+%F_%T "$L" 2>/dev/null | awk '{print "  log_mtime="$6" size="$5}'
+echo "  new_429=$(grep -ac '429' "$L" 2>/dev/null || echo 0) new_connrefused=$(grep -ac 'ConnectionRefused' "$L" 2>/dev/null || echo 0)"
+echo "  --- log tail 6 ---"
+tail -6 "$L" 2>/dev/null | cut -c1-150
+
+echo "== B. 22:20 令开工迹象 =="
+ls -l --time-style=+%F_%T "$RUN/baize_harness_sentinel.sh" 2>/dev/null | awk '{print "  sentinel: "$6" "$5" bytes"}' || echo "  sentinel: NOT FOUND"
+ls -l --time-style=+%F_%T /tmp/baize_harness_health.jsonl 2>/dev/null | awk '{print "  health_jsonl: "$6" "$5" bytes"}' || echo "  health_jsonl: NOT FOUND"
+
+echo "== C. arm0 进度证据 =="
+for f in $(timeout 25 find /nas_train/app.e0031982 -maxdepth 7 -name 'progress_ablate_0*' -newermt '-3 hours' 2>/dev/null | head -3); do
+  echo "  $f | mtime=$(stat -c %y "$f" 2>/dev/null | cut -c1-19) size=$(stat -c %s "$f" 2>/dev/null)"
+done
+PD=$(timeout 25 find /nas_train/app.e0031982 -maxdepth 7 -type d -name 'predictions_*ablate_0*' -newermt '-3 hours' 2>/dev/null | head -1)
+[ -n "${PD:-}" ] && echo "  pred_dir=$PD files=$(ls "$PD"/*.json 2>/dev/null | wc -l)" || echo "  pred_dir: none(<3h)"
+
+echo "== D. data 侧旁证（.29 本机）=="
+echo "  blend_procs=[$(pgrep -af 'preblend|blend_s2|tokenize_mirror|build_tokenized' 2>/dev/null | awk '{print $1}' | head -4 | tr '\n' ' ')]"
+echo "  py3_count=$(ps -eo comm= | grep -cx 'python3') gpu_util=[$(nvidia-smi --query-gpu=utilization.gpu --format=csv,noheader 2>/dev/null | tr '\n' ' ' | cut -c1-60)]"
+ls -lt --time-style=+%F_%T /tmp/*.log 2>/dev/null | head -3 | awk '{print "  recent_log: "$6" "$7}'
+echo "=== DONE 314 | $(date '+%F %T') ==="
+```
+
+**输出**
+```
+[0] host=whag0pgpuap29 date=2026-12-05 07:39:10
+== A. loop / gateway ==
+  loop_pids=[1272628 ] count=1
+  proxy9090_listen=1 gw_procs=2
+  cline=1 bun=0
+  log_mtime=2026-12-05_07:39:09 size=747505
+  new_429=236 new_connrefused=5
+  --- log tail 6 ---
+[loop] 2026-12-05 07:37:07 cline returned (exit 0), checking git sync ...
+[loop] 2026-12-05 07:37:07 WAITING=1 (async task running) → sleep 120s
+[loop] 2026-12-05 07:39:07 wake up, invoking cline ...
+/nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/baize_harness_loop.sh: line 160: 524168 Killed                  env -u ht
+[loop] 2026-12-05 07:39:09 cline returned (exit 0), checking git sync ...
+[loop] 2026-12-05 07:39:09 WAITING=1 (async task running) → sleep 120s
+== B. 22:20 令开工迹象 ==
+  sentinel: 2026-12-04_22:49:20 7101 bytes
+  health_jsonl: 2026-12-05_07:39:09 81375 bytes
+== C. arm0 进度证据 ==
+  pred_dir: none(<3h)
+== D. data 侧旁证（.29 本机）==
+  blend_procs=[3741495 3741505 ]
+  py3_count=3 gpu_util=[100 % 96 % 100 % 97 % 100 % 100 % 100 % 100 % ]
+  recent_log: 2026-12-05_07:40:01 /tmp/baize_pretrain_loop.log
+  recent_log: 2026-12-05_07:39:47 /tmp/baize_s1_baize2b_master.log
+  recent_log: 2026-12-05_07:39:47 /tmp/baize_s1_baize2b_worker.log
+=== DONE 314 | 2026-12-05 07:40:01 ===
+```
