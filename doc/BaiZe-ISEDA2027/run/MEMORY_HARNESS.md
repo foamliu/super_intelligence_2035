@@ -210,6 +210,9 @@ ERROR_COUNT:  0
 
   🔔 心跳 2026-12-04 14:20: **no-op wake·状态不变·所有运维令已闭环·无待执行指令** — 消融全5臂eval完成+报告已交付(commit dade642366) — 无活跃predict/eval进程 — 进程自检: resource_guard PID931671 alive(uptime~14d)·cline-checkpoint hub PID3449130 idle(444MB/7.4%)·docker ps=0容器 — health: load23.43/224≈10.4%✅·mem725G avail/2015G✅·无harness进程>8000%CPU✅·无harness进程>50GB RSS✅(最高CPU/RSS均为pretrain torchrun·非harness·不干预) — gw_proxy端口9090-9097仍0 LISTEN(idle·无活跃predict不需) — CPU/内存自检PASS — git fetch✅(local=origin/main=0fae97c610·无新BaiZe令) — research日报2026-12-04已查·建议=RLVR论文2612.03956的三分对照(旧答案/其他错误/新题)可作EDA脚本任务的反记忆作弊检查·属未来方向非即时工作 — **下一步**: 待新运维令·长睡 — WAITING=0·📦MEMORY≈29.4KB·TASK≈31.6KB
 
+  🔔 心跳 2026-12-04 14:26: **no-op wake·状态不变·所有运维令已闭环·无待执行指令** — 消融全5臂eval完成+报告已交付(commit dade642366) — 无活跃predict/eval进程 — 进程自检: resource_guard PID931671 alive(uptime~14d)·cline-checkpoint hub PID3449130 idle(444MB/7.4%)·docker ps=0容器 — health: load17.49/224≈7.8%✅·mem1453G avail/2015G✅·无harness进程>8000%CPU✅·无harness进程>50GB RSS✅(最高CPU/RSS均为pretrain torchrun·非harness·不干预) — gw_proxy port9090 LISTEN(PID2028965)·9091-9097 idle(无活跃predict不需) — CPU/内存自检PASS — git fetch✅(local=origin/main=e7fa06dd00·无新BaiZe令) — housekeeping: 提交run_single.py未入库改动(env-var化CLINE_COMPACTION/CLINE_THINKING/ZHULONG_COMPACTION·默认值保持backward-compatible) — research日报2026-12-04已查·无pending工作可应用 — **下一步**: 待新运维令·长睡 — WAITING=0·📦MEMORY≈29.6KB·TASK≈31.6KB
+
+
 
 
   🔧 parse_eval路径bug(已修复): run_verified_full.py:43 EVAL_LOG_ROOT原为logs/run_evaluation,但swebench实际写入logs/evaluation。旧路径只有kimi/glm53模型目录,parse_eval的fallback glob `*/<iid>/report.json`误用旧模型结果→所有eval JSON结果错误。修复:EVAL_LOG_ROOT改为logs/evaluation。已重解析5路(cline/cc/codex/dsh/hermes),pi eval在跑(用旧代码),pi_reparse_watch(PID157685)待pi eval完成后自动重解析。opencode/zhulong eval-watcher将启动新Python进程,自动用修复后代码。

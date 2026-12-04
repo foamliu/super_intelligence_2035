@@ -103,11 +103,13 @@ def run_cline_patched(instance, workdir, timeout):
         "CLINE_DATA_DIR", "/nas_train/app.e0031982/harness_work/cline_harness_data")
     _seed_cline_data_dir(data_dir)
     def run_patched(self, instance, workdir, timeout=3600):
+        compaction_mode = os.environ.get("CLINE_COMPACTION", "basic")
+        thinking_level = os.environ.get("CLINE_THINKING", "low")
         cmd = [CLINE_BIN, "-c", str(workdir), "--data-dir", data_dir,
                "-P", "openai", "-m", UNIFIED_MODEL, "-k", DUMMY_KEY,
                "--auto-approve", "true",
-               "--compaction", "basic",
-               "--thinking", "low",
+               "--compaction", compaction_mode,
+               "--thinking", thinking_level,
                "--json", instance["problem_statement"]]
         r = _run(cmd, workdir, timeout, env={
             "OPENAI_API_KEY": DUMMY_KEY,
@@ -171,10 +173,11 @@ def run_zhulong(instance, workdir, timeout):
     ZHULONG_BIN = [_bun, "run", "/nas_train/app.e0031982/harness/eda_platform/apps/cli/src/index.ts"]
     def run_zhulong_impl(self, instance, workdir, timeout=3600):
         thinking_level = os.environ.get("ZHULONG_THINKING", "none")
+        compaction_mode = os.environ.get("ZHULONG_COMPACTION", "basic")
         cmd = ZHULONG_BIN + ["-c", str(workdir), "--data-dir", data_dir,
                "-P", "openai-compatible", "-m", UNIFIED_MODEL, "-k", DUMMY_KEY,
                "--auto-approve", "true",
-               "--compaction", "basic",
+               "--compaction", compaction_mode,
                "--thinking", thinking_level,
                "--json", instance["problem_statement"]]
         r = _run(cmd, workdir, timeout, env={
@@ -213,10 +216,11 @@ def run_zhulong_policy(instance, workdir, timeout):
 
     def run_zhulong_policy_impl(self, instance, workdir, timeout=3600):
         thinking_level = os.environ.get("ZHULONG_THINKING", "none")
+        compaction_mode = os.environ.get("ZHULONG_COMPACTION", "basic")
         cmd = ZHULONG_BIN + ["-c", str(workdir), "--data-dir", data_dir,
                "-P", "openai-compatible", "-m", UNIFIED_MODEL, "-k", DUMMY_KEY,
                "--auto-approve", "true",
-               "--compaction", "basic",
+               "--compaction", compaction_mode,
                "--thinking", thinking_level,
                "--json", instance["problem_statement"]]
         r = _run(cmd, workdir, timeout, env={
