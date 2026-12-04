@@ -198,7 +198,7 @@ ERROR_COUNT:  0
 
   🔔 心跳 2026-12-04 11:46心跳已归档 → daily-memories-harness/2026-12-04.md
 
-  🔔 心跳 2026-12-04 12:53: **状态不变·所有运维令已闭环·无待执行指令** — 消融实验全5臂eval完成+报告已交付(commit dade642366+34272e95e0+c313778e3b) — 交付物验证on disk: doc/BaiZe-ISEDA2027/reports/report_harness_zhulong_thinking_ablation_zh.html✅+report_harness_doubao_pro_8way_3run_zh.html✅+run/harness/reports/zhulong_thinking_ablation_summary.json✅ — 无活跃predict/eval进程 — 进程自检: cline-checkpoint hub PID3449130 443MB/7.5%(idle)·gw_proxy×8 idle(port9090-9097全LISTEN✅)·resource_guard PID931671 alive(uptime~13.9d) — docker ps=0容器 — health: load8.83/224≈3.9%✅·mem1776G avail/2015G✅·swap7/7G(常态)·无进程>8000%CPU✅·无harness进程>50GB RSS✅ — 非本线opencode交互会话(PID3126678 31.6%/18.8GB·app.e0016372用户·非harness自动评测)不干预 — CPU/内存自检PASS — git fetch+merge origin/main✅(local=origin/main·无新harness commit) — research日报12-04无本线可执行建议(RLVR反作弊/screen sensitivity/版本跃迁造题均属posttrain/vision/designflow线) — **下一步**: 待新运维令·长睡 — WAITING=0·📦MEMORY≈28.4KB·TASK≈31.6KB
+  🔔 心跳 2026-12-04 13:01: **状态不变·所有运维令已闭环·无待执行指令** — 消融实验全5臂eval完成+报告已交付(commit dade642366+34272e95e0+c313778e3b) — 交付物验证on disk: report_harness_zhulong_thinking_ablation_zh.html(8272B Dec4 11:01)✅+report_harness_doubao_pro_8way_3run_zh.html(8336B Dec2 13:15)✅ — 无活跃predict/eval进程 — 进程自检: cline-checkpoint hub PID3449130 443MB/7.5%(idle)·gw_proxy×8 idle(port9090-9097全LISTEN✅)·resource_guard PID931671 alive(uptime~13.9d) — docker ps=0容器 — health: load9.88/224≈4.4%✅·mem1776G avail/2015G✅·swap7/7G(常态)·无进程>8000%CPU✅·无harness进程>50GB RSS✅ — 非本线opencode交互会话(PID30.3%·app.e0016372用户·非harness)不干预 — CPU/内存自检PASS — git fetch✅(local=origin/main·无新harness commit) — **下一步**: 待新运维令·长睡 — WAITING=0·📦MEMORY≈28.3KB·TASK≈32.3KB
 
 
 
