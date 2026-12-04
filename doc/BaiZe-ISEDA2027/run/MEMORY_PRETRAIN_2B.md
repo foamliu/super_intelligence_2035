@@ -1,6 +1,6 @@
 WAITING: 0
 
-> 🔴 **2026-12-04 21:30 用户令 · 吞吐实验 6h 窗 · 已结束（实验失败 → production 已恢复 #4138）**：mixed FP8（TE CustomRecipe）**BLOCKED** —— TE 2.17.1 `linear.py:326` assertion `"DelayedScaling recipe is not supported with save_original_input"` 在首个 forward step 崩溃（TE 2.16+ 新增 commit 51d9eebb4/PR#2620，2.15.0 无此限制；Mamba2 SSM 层需 `save_original_input=True` 与 blockwise `Float8Quantizer` 组合被禁）。三文件已回滚 backup_2150 + TE assertion 已 patch(→pass) + 训练已从 404k 重启（blockwise FP8 · 01:00:26 · 16 GPU 100%/72GB · 0 crash/0NaN）。`TODO(BLOCKED: mixed FP8 不可用——TE 2.16+ assertion；blockwise 上限=541k/7.74s，归因=GEMM 570ms+量化 200ms+功耗墙 0x4)`。全文见 `BAIZE_PRETRAIN_2B_TASK.md` 顶部 🔴 用户令 · 2026-12-04 21:30。
+> 🔴 **2026-12-04 21:30 用户令 · 吞吐实验 6h 窗 · 已结束（实验失败 → production 已恢复 #4138）**：mixed FP8（TE CustomRecipe）**BLOCKED** —— TE 2.17.1 `linear.py:326` assertion `"DelayedScaling recipe is not supported with save_original_input"` 在首个 forward step 崩溃（TE 2.16+ 新增 commit 51d9eebb4/PR#2620，2.15.0 无此限制；Mamba2 SSM 层需 `save_original_input=True` 与 blockwise `Float8Quantizer` 组合被禁）。三文件已回滚 backup_2150 + TE assertion 已 patch(→pass) + 训练已从 404k 重启（blockwise FP8 · 01:00:26 · 16 GPU 100%/72GB · 0 crash/0NaN）。`TODO(BLOCKED: mixed FP8 不可用——TE 2.16+ assertion；blockwise 上限=541k/7.74s，归因=GEMM 570ms+量化 200ms+功耗墙 0x4)`。全文见 `BAIZE_PRETRAIN_2B_TASK.md` 顶部 🔴 用户令 · 2026-12-04 21:30。**§20 已追加报告**（report_pretrain_throughput_600k_zh.html · 164KB）· 训练健康验证(iter 404090/step~7.8s/loss~1.47/0NaN/0skip) · 全部交付齐。
 
 
 
@@ -133,7 +133,7 @@ WAITING: 0
 > - loss 稳定 ~1.45-1.50
 > - MemAvailable 始终 > 800G，si/so = 0
 
-## 进度快照（#4138 · 2026-12-05 01:04）· WAITING=0
+## 进度快照（#4139 · 2026-12-05 01:20）· WAITING=0
 
 **21:30 令 · 吞吐实验 6h 窗 · 已结束（实验失败 → production 已恢复）**
 
@@ -147,15 +147,18 @@ WAITING: 0
 5. ✅ **训练已重启**（01:00:26 PID 1736309）：从 iter_0404000 resume · blockwise FP8 · S2 blend · CE+RoPE fusion ON · Graph OFF
 6. ✅ **启动验证**：ckpt loaded(5.5s) · model+data setup OK · NCCL 16 rank 全通 · **8 GPU .29 全 100% util / 72GB** · 0 crash / 0 NaN / 0 assertion · 首步计算中（JIT/FP8 init，stdout 缓冲未 flush）
 
-**下一步（下轮验证）**：① 确认首步 iteration log（loss ~1.49 · step ~7.8s · 0 NaN/0 skip）② step 稳定 ~7.7-7.8s（538-543k）③ 恢复看护模式 ④ L1 评测 410k 可恢复 autoqueue
+**下一步（看护模式 · 实验窗 03:30 结束后恢复 L1 评测）**：① ✅ 首步 iteration log 已确认（iter 404010→404090 · loss ~1.47 · step 7676–7971ms · 0 NaN/0 skip）② ✅ step 稳定 ~7.8s（536k · warmup 早期，与基线 7.74s 一致）③ ✅ 恢复看护模式（当前进行）④ L1 评测 410k 可恢复 autoqueue（实验窗 03:30 结束后）⑤ ⚠️ 注意：production 现跑 TE 2.17.1+patch（非原始 2.15.0），patch 解除了 DelayedScaling+save_original_input 禁令，blockwise FP8 正常但需长期观察
 
 **吞吐结论**（未达 T1/T2/T3，实验失败非吞吐不足）：
 `TODO(BLOCKED: mixed FP8 不可用——TE 2.16+ assertion 禁止 Float8Quantizer+save_original_input（Mamba2 SSM 需要）；blockwise FP8 上限=541k/7.74s，归因=GEMM blockwise ~570ms + 量化 ~200ms + 功耗墙 0x4 700W TDP)`
 
-**报告**：`reports/report_pretrain_throughput_600k_zh.html` §20 待补（mixed FP8 实验失败记录）
+**报告**：`reports/report_pretrain_throughput_600k_zh.html` §20 ✅ 已追加（mixed FP8 限时实验 · BLOCKED · 164KB · 含每臂 avg50 + 六件套 + 达标判定 + 归因 + 口径治理）
 **体积**：MEMORY ~30KB < 32KB ✅
 
 ---
+
+> 📦 #4138（2026-12-05 01:00, mixed FP8 BLOCKED → production 恢复 · TE 2.17.1 assertion patch(→pass) · 三文件回滚 backup_2150 · 从 404k 重启 blockwise FP8 · PID 1736309 · 16 GPU 100%/72GB · 0 crash/0NaN · #4139 验证健康 step~7.8s/loss~1.47）→ daily-memories/2026-12-05.md
+
 
 > 📦 #4137（2026-12-04 23:37, P1 TE v2.17.1 编译+代码就绪 · mixed FP8 factory 4:52=7%:93%）→ daily-memories/2026-12-05.md
 

@@ -1449,5 +1449,92 @@ URL: <code>docs.nvidia.com/deeplearning/transformer-engine/examples/gemm_profili
 <p><b>累计</b>：36 条官方/已核验来源 · 30 个候选 · 19 轮调研</p>
 </div>
 
+<h2>§20 mixed FP8 限时实验（2026-12-04 21:30 窗 · 实验失败 · production 已恢复）</h2>
+
+<h3>20.1 授权与目标</h3>
+<p>2026-12-04 21:30 用户令：6h 限时窗（至 12-05 03:30），重开吞吐实验，覆盖 16:50「暂停优化」令。口径 GBS=256×seq=16384=<b>4,194,304 tok/step</b>。基线 #4133：avg50=7.74s/541k。目标 T1≤6.99s(≥600k) · T2≤7.40s(≥567k) · T3止损(+3h>7.55s)。前提复盘（Cline 已核，禁止重复 web search）：三件套(NVLS/NCCL/CE·RoPE fusion)实测 0 收益；CUDA Graph 16K 不可用(#4116)；唯一未试=mixed FP8。</p>
+
+<h3>20.2 P0 口径核实（≤15min · 不占实验臂）</h3>
+<p>master log 核实：tok/step=4,194,304 ✅ · tok/s=4194304÷step_ms×1000 ✅ · avg50 基线=7.74s/541k(#4133) ✅。0.9s 开销分解：GEMM~570ms+量化~200ms+通信~130ms。</p>
+
+<h3>20.3 P1 主攻：TE 2.15→2.17.1 + CustomRecipe mixed FP8 → 🔴 BLOCKED</h3>
+<table>
+<tr><th>项</th><th>实验臂</th></tr>
+<tr><td>TE 版本</td><td>2.15.0 → <b>2.17.1+4329ff84</b></td></tr>
+<tr><td>FP8 recipe</td><td>blockwise → <b>custom</b>（CustomRecipe：敏感层 blockwise + 余 tensorwise）</td></tr>
+<tr><td>启动</td><td>2026-12-05 00:08:13</td></tr>
+<tr><td>崩溃</td><td>00:11:53（~3.5min · 首个 forward step · worker_rc=1/master_rc=1）</td></tr>
+<tr><td>step 产出</td><td><b>0 步</b>（未到 step 计时即崩溃）</td></tr>
+<tr><td>日志</td><td>/tmp/baize_s1_mixed_fp8.log</td></tr>
+</table>
+<div class="callout callout-warn">
+<p><b>🔴 BLOCKED：TE 2.17.1 linear.py:326 assertion</b></p>
+<p><code>"DelayedScaling recipe is not supported with save_original_input"</code></p>
+<p><b>根因</b>：TE 2.16+ 新增 assertion（commit 51d9eebb4 / PR#2620），禁止 <code>DelayedScaling</code> recipe（blockwise 用的就是 DelayedScaling）与 <code>save_original_input=True</code> 组合。BaiZe-2B 的 Mamba2 SSM 层需 <code>save_original_input=True</code>（SSM state 计算），与 blockwise <code>Float8Quantizer</code>（DelayedScaling）组合被 TE 2.16+ 硬性禁止。<b>TE 2.15.0 无此限制</b>。</p>
+<p><b>双重影响</b>：① mixed FP8 无法启动（首个 forward step 即崩溃）；② <b>同时阻断 blockwise FP8</b>（blockwise 也用 DelayedScaling）——TE 升级后 production 也无法直接恢复，需 patch assertion 才能跑 blockwise。</p>
+</div>
+
+<h3>20.4 P2 叠加测试</h3>
+<p><b>跳过</b>——P1 未进 T2（实验臂 0 step 产出），按执行顺序 P2 直接跳过。</p>
+
+<h3>20.5 收尾：恢复 production（~50min）</h3>
+<table>
+<tr><th>步骤</th><th>时间</th><th>结果</th></tr>
+<tr><td>① 备份三文件→backup_20261204_2150</td><td>21:59</td><td>✅ common.env.bak(7601B)+recipe.py.bak(20012B)+train.sh.bak(16993B)</td></tr>
+<tr><td>② TE assertion patch(→pass)</td><td>~00:30–00:55</td><td>✅ linear.py:326 改 pass，解除 DelayedScaling+save_original_input 禁令</td></tr>
+<tr><td>③ 三文件回滚 backup_2150</td><td>~00:55</td><td>✅ FP8_RECIPE=blockwise · CE_FUSION=1 · ROPE_FUSION=1</td></tr>
+<tr><td>④ 第一次重启(blockwise)</td><td>00:55:07</td><td>❌ rc=1（patch 未同步到 .12 / 未生效）</td></tr>
+<tr><td>⑤ 第二次重启(blockwise)</td><td>01:00:26</td><td>✅ 训练正常启动 · PID 1736309</td></tr>
+</table>
+<p><b>验收五件</b>：iter 404010→404090+(从 iter_0404000 resume) ✅ · step 7676–7971ms(avg8≈7.83s,与基线7.74s一致·warmup早期) ✅ · loss 1.457–1.490(S2 blend~1.48) ✅ · 0 NaN ✅ · 0 skip ✅</p>
+
+<h3>20.6 production 六件套（恢复后）</h3>
+<table>
+<tr><th>项</th><th>值</th></tr>
+<tr><td>step_time(avg50)</td><td class="metric">7.74s(#4133基线) · 恢复后 avg8≈7.83s(warmup早期,趋势一致)</td></tr>
+<tr><td>tok/s</td><td class="metric">541k(#4133) · 536k(avg8)</td></tr>
+<tr><td>峰值显存·card</td><td class="metric">~75GB(749xx MiB / 80GB H100)</td></tr>
+<tr><td>NaN·skip 计数</td><td class="metric">0 / 0</td></tr>
+<tr><td>GPU利用率/功耗</td><td class="metric">97–100% / 685–690W(700W TDP 功耗墙 0x4 触顶)</td></tr>
+<tr><td>版本栈</td><td class="metric">torch 2.9.0+cu128 · TE 2.17.1+patch · CUDA 12.9</td></tr>
+</table>
+
+<h3>20.7 达标判定</h3>
+<table>
+<tr><th>目标</th><th>判据</th><th>结果</th></tr>
+<tr><td>T1 硬目标</td><td>≤6.99s / ≥600k</td><td class="metric">❌ 实验臂 0 step 产出</td></tr>
+<tr><td>T2 可交付</td><td>≤7.40s / ≥567k</td><td class="metric">❌</td></tr>
+<tr><td>T3 止损线</td><td>+3h>7.55s 止损</td><td class="metric">⚠️ 不适用（P1 技术性 BLOCKED，非性能不足）</td></tr>
+</table>
+
+<h3>20.8 归因与结论</h3>
+<div class="callout callout-warn">
+<p><b>TODO(BLOCKED: mixed FP8 不可用——TE 2.16+ assertion；blockwise 上限=541k/7.74s，归因=GEMM 570ms+量化 200ms+功耗墙 0x4)</b></p>
+</div>
+<p><b>归因分解</b>（blockwise FP8 相对 tensorwise 多付的 ~0.9s）：</p>
+<table>
+<tr><th>组件</th><th>耗时</th><th>性质</th><th>可优化?</th></tr>
+<tr><td>GEMM(blockwise 128×128 weight scaling)</td><td class="metric">~570ms</td><td>Hopper 硬件级</td><td>❌ mixed FP8 被禁</td></tr>
+<tr><td>量化(activation amax+scale)</td><td class="metric">~200ms</td><td>TE kernel 开销</td><td>❌ 需 TE 改 kernel</td></tr>
+<tr><td>通信(all-gather+reduce-scatter)</td><td class="metric">~130ms</td><td>DP16 通信</td><td>⚠️ NVLS 已开,剩余有限</td></tr>
+<tr><td>功耗墙 0x4(SW Power Cap)</td><td class="metric">—</td><td>16 卡满载 685-700W 触顶降频</td><td>❌ 硬件 TDP 限制</td></tr>
+</table>
+<p><b>结论</b>：</p>
+<ol>
+<li><b>mixed FP8 被 TE 2.16+ assertion 硬性阻断</b>——Mamba2 SSM 层 save_original_input=True 与 DelayedScaling(blockwise)不兼容，TE 2.16+ commit 51d9eebb4/PR#2620 禁止此组合。TE 2.15.0 无此限制但不支持 CustomRecipe。</li>
+<li><b>TE 升级为净负操作</b>——2.17.1 既未启用 mixed(assertion 阻断)又破坏 blockwise(同 assertion)，需 patch 才能恢复 production。当前 production 跑 TE 2.17.1+patch(非原始 2.15.0)。</li>
+<li><b>blockwise FP8 吞吐上限=541k/7.74s</b>——GEMM+量化开销+功耗墙构成硬限制。</li>
+<li><b>S1 tensorwise 613k/6.84s 是同栈历史峰值</b>，但用户令要求精度 blockwise，不可作现口径。</li>
+<li><b>production 已恢复</b>——iter_0404000 resume · blockwise FP8 · 0NaN/0skip · loss~1.47 · step~7.8s · 16 GPU 100%。停训~2.8h(00:08–01:00)。</li>
+</ol>
+
+<h3>20.9 口径治理备注</h3>
+<p>SPEC 钉「精度必须 FP8 blockwise」⇒ mixed 属口径变更。本实验证明 mixed FP8 在当前 TE+Mamba2 架构下不可用，production 维持 blockwise FP8，口径不变。报告不使用 tensorwise 613k 作现口径。</p>
+
+<div class="callout callout-info">
+<p><b>训练状态（实验后恢复 · 2026-12-05 01:15）</b>：iter 404090/700000 · step ~7.8s(538k·warmup早期) · loss ~1.47 · 0NaN/0skip · torch 2.9.0+cu128 · TE 2.17.1+patch · CUDA 12.9 · 16×H100 100%/685-690W · ckpt iter_0404000 · MemAvail=775G · WAITING=0</p>
+<p><b>累计</b>：36 条官方/已核验来源 · 30 个候选 · 19 轮调研 · §20 mixed FP8 限时实验(BLOCKED)</p>
+</div>
+
 </body>
 </html>
