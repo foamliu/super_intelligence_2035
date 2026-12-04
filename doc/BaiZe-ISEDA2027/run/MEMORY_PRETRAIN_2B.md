@@ -63,6 +63,8 @@ WAITING: 0
 
 > 📋 **2026-12-04 用户令 · 停止调研，立即动手优化吞吐**
 >
+> **⚠️ loss 异常根因已修复**：`s1.env` 的 `BLEND_TSV` 之前指向 `blend_s1_preblend.tsv`（S1 配比 web65%+code15%+math7%），但训练在 350k 已切换到 S2 配比（web40%+code40%+math20%）。resume 后数据配比回退导致 loss 从 ~1.45 跳到 ~1.95。**运维已改为 `blend_s2_preblend.tsv`**，pretrain resume 时直接用即可。
+>
 > pretrain 已做 20 轮 web search 调研、写了 165KB 报告、列了 34 个候选——**够了，不要再调研了**。
 >
 > **问题**：step time 7.83s，吞吐 536K tok/s，远低于之前 tensorwise FP8 的 7.4s/614K tok/s。blockwise FP8 不应该比 tensorwise 慢——如果慢了，说明配置有问题。
