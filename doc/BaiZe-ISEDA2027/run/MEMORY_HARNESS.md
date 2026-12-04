@@ -193,11 +193,9 @@ ERROR_COUNT:  0
   📦 05:08/05:12/05:18心跳已归档 → daily-memories-harness/2026-12-04.md
   📦 05:42/06:05/06:52心跳已归档 → daily-memories-harness/2026-12-04.md
 
-  📦 07:13/06:44心跳已归档 → daily-memories-harness/2026-12-04.md
+  📦 07:13/06:44/09:36心跳已归档 → daily-memories-harness/2026-12-04.md
 
-  🔔 心跳 2026-12-04 09:36: **high eval接近完成(491/497·3容器运行中)·5臂predict全DONE·消融报告生成器已就绪** — high eval **491/497** report.json(PID2704776 alive 2825s≈47min·3 docker容器: sympy-19040+sympy-18698+sphinx-7590·timeout 1800s·ETA~09:55)·high predict 500/500 COMPLETE(merged=497 nonempty=497/497) — 4臂eval全DONE(none=323/494 pass=64.6%·low=310/495 pass=62.0%·medium=327/495 pass=65.4%·xhigh=307/489 pass=61.4%)·infra: none=2/low=0/medium=3/xhigh=4/high=TBD — **🔑关键发现:high臂token=1.63B(10×其余四臂均值140M)·API calls=44166(6×其余均值7022)→--thinking high确实触发上游扩展推理✅·但none/low/medium/xhigh四臂token几乎无差异(102-144M)→这4等级在API层可能未区分对待** — 报告生成器gen_report_zhulong_thinking_ablation.py已创建(syntax OK·待high eval JSON产出后运行·主表5臂Pass@1+token+McNemar配对检验) — watcher PID3065099 alive — **HTTP 429=0**·无降档·无回滚 — health: load26.52/224≈11.8%✅·mem avail587G✅·gw_proxy PIDs445107+445108 alive(141903s≈39.4h)✅·guard PID931671 alive(1189185s≈13.8d)✅·3 docker容器(各~100% CPU=3核·远<8000%阈值·mem 60-170MB/容器) — CPU/内存自检PASS(无>8000%/>50GB·eval容器受控) — pretrain step~7.72s(>7.4s gate但12-03即此值·harness非致因·pretrain自记"GPU+数据加载自然波动") — 12-02 22:3x消融令进行中(high eval running·4臂eval done)·无新未完成指令 — **WAITING=1**(high eval running·短睡监控)·📦MEMORY≈30.5KB·TASK≈31.6KB
-
-  📦 06:05/05:42心跳已归档 → daily-memories-harness/2026-12-04.md
+  🔔 心跳 2026-12-04 09:44: **high eval 491/497·6 remaining(3 docker容器 up 19-24min + 3 queued)·ETA~10:10-10:20** — high eval PID2704776 alive 3323s≈55min·3 containers: sympy-19040(19min)+sympy-18698(20min)+sphinx-7590(24min)·timeout 1800s·remaining: sklearn-14710/14894/14983 queued — 4臂eval DONE(none=323/500=64.6%·low=310/500=62.0%·medium=327/500=65.4%·xhigh=307/500=61.4%) — high predict 500/500 DONE(merged=497) — **🔑high token=1.63B(10×其余4臂均值140M)·API calls=44166(6×其余均值7022)→thinking high确实触发扩展推理✅·none/low/medium/xhigh token 102-144M几乎无差异→4等级API层可能未区分** — gen_report_zhulong_thinking_ablation.py ready(syntax OK·待high eval JSON) — watcher PID3065099 alive — HTTP 429=0(usage log中263条含"429"=completion_tokens数字匹配非HTTP状态码) — health: load15.14/224≈6.8%✅·mem avail1761G✅·docker容器CPU≤1.2%远<8000%阈值✅ — CPU/内存自检PASS — pretrain step~7.72s(12-03即此值·harness非致因) — **下一步**: high eval完成后watcher自动生成eval JSON→运行gen_report→更新MEMORY→commit+push — **WAITING=1**(high eval running·短睡监控)·📦MEMORY≈30KB·TASK≈31.6KB
 
 
 
