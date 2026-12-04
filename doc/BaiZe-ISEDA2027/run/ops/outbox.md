@@ -4794,3 +4794,180 @@ echo "=== DONE 316 | $(date '+%F %T') ==="
   loadavg=25.04 24.67 24.71
 === DONE 316 | 2026-12-05 07:43:18 ===
 ```
+
+---
+
+## RUN_ID 317 · 2026-12-05 07:50:38 · host=`whag0pgpuap29` · exit=0
+
+**命令**
+```bash
+set -u
+echo "[0] host=$(hostname) date=$(date '+%F %T')"
+[ "$(hostname -I 2>/dev/null | grep -c '10.239.2.29')" -eq 0 ] && { echo "not-.29 skip"; exit 0; }
+REPO=/nas_train/app.e0031982/code/super_intelligence_2035
+RUN=$REPO/doc/BaiZe-ISEDA2027/run
+L=/tmp/baize_harness_loop.log
+
+echo "== A. loop 脚本的 agent 后端：cline 还是 opencode =="
+H=$RUN/baize_harness_loop.sh
+ls -l --time-style=+%F_%T "$H" 2>/dev/null | awk '{print "  loop.sh mtime="$6" size="$5}'
+echo "  --- 第 150-175 行（Killed 报错处 line 160）---"
+sed -n '150,175p' "$H" 2>/dev/null
+echo "  --- 脚本内 cline/opencode 引用统计 ---"
+echo "    cline=$(grep -c 'cline' "$H" 2>/dev/null)  opencode=$(grep -c 'opencode' "$H" 2>/dev/null)"
+echo "  --- 实际调用行 ---"
+grep -nE 'cline|opencode' "$H" 2>/dev/null | grep -vE '^\s*#' | head -12 | cut -c1-150
+
+echo "== B. 进程级：当前真跑的是谁 =="
+ps -eo pid,ppid,rss,etime,comm,args --sort=-rss 2>/dev/null | grep -E 'cline|opencode|bun' | grep -v grep | cut -c1-170 | head -10
+echo "  cline_cnt=$(pgrep -xc cline 2>/dev/null || echo 0) opencode_cnt=$(pgrep -xc opencode 2>/dev/null || echo 0) bun_cnt=$(pgrep -xc bun 2>/dev/null || echo 0)"
+
+echo "== C. 谁杀的：OOM / cgroup / 外部 SIGKILL =="
+echo "  --- kernel OOM (dmesg) ---"
+(dmesg -T 2>/dev/null || journalctl -k -n 2000 2>/dev/null) | grep -iE 'out of memory|oom.kill|killed process' | tail -12 | cut -c1-160
+echo "  --- 该进程是否被 cgroup 限制（memory.events / oom_kill 计数）---"
+for cg in /sys/fs/cgroup/memory.events /sys/fs/cgroup/user.slice/memory.events; do
+  [ -r "$cg" ] && { echo "  $cg:"; grep -E 'oom|max' "$cg" | sed 's/^/    /'; }
+done
+echo "  --- 是否有外部 kill 者（kill 类脚本/sentinel/watchdog）---"
+pgrep -af 'watchdog|autokill|auto_kill|oom_guard|sentin' 2>/dev/null | cut -c1-150 | head -8
+echo "  --- loop 日志里所有 Killed/oom 行（全量计数+末 5 条）---"
+echo "    Killed_cnt=$(grep -ac 'Killed' "$L" 2>/dev/null || echo 0)"
+grep -an 'Killed\|OOM\|oom' "$L" 2>/dev/null | tail -5 | cut -c1-160
+echo "  --- line 160 上下文（脚本里到底哪条命令被杀）---"
+sed -n '156,164p' "$H" 2>/dev/null
+
+echo "== D. 为何不 push：git/git-sync 环节 =="
+echo "  --- loop 日志里 git 相关行 ---"
+grep -anE 'git|push|pull|sync|commit' "$L" 2>/dev/null | tail -12 | cut -c1-160
+echo "  --- 工作副本 git 状态（只读）---"
+cd "$REPO" 2>/dev/null && {
+  echo "    HEAD=$(git rev-parse --short HEAD) origin=$(git rev-parse --short origin/main 2>/dev/null)"
+  echo "    ahead_behind=$(git rev-list --left-right --count origin/main...HEAD 2>/dev/null | tr '\t' '/')"
+  echo "    未提交改动数=$(git status --porcelain 2>/dev/null | wc -l)"
+  git status --porcelain 2>/dev/null | grep -E 'MEMORY_HARNESS|daily-memories-harness|harness/' | head -6 | sed 's/^/    /'
+  echo "    --- 最后 3 个本地提交 ---"
+  git --no-pager log -3 --pretty=format:'    %h %ad %s' --date=format:'%m-%d %H:%M' 2>/dev/null | cut -c1-130; echo
+}
+echo "  --- MEMORY_HARNESS 首行（WAITING）---"
+head -3 "$RUN/MEMORY_HARNESS.md" 2>/dev/null | cut -c1-140
+
+echo "== E. 内存全景（判断是否 OOM 根因）=="
+free -g 2>/dev/null | sed 's/^/  /'
+echo "  .29 MemAvail=$(awk '/MemAvailable/{printf "%.0fG", $2/1024/1024}' /proc/meminfo)"
+echo "  loadavg=$(cut -d' ' -f1-3 /proc/loadavg)"
+echo "  最大 RSS 5 进程:"
+ps -eo pid,rss,comm --sort=-rss 2>/dev/null | head -6 | awk 'NR>1{printf "    %s %.1fG %s\n",$1,$2/1024/1024,$3}'
+echo "=== DONE 317 | $(date '+%F %T') ==="
+```
+
+**输出**
+```
+[0] host=whag0pgpuap29 date=2026-12-05 07:50:38
+== A. loop 脚本的 agent 后端：cline 还是 opencode ==
+  loop.sh mtime=2026-12-01_13:54:12 size=8608
+  --- 第 150-175 行（Killed 报错处 line 160）---
+        echo "[loop] $(date '+%F %T') TASK_MD missing at $TASK_MD"
+    fi
+    git_sync_and_push
+    if waiting_is_1; then
+        echo "[loop] $(date '+%F %T') WAITING=1 (async task running) → sleep ${SLEEP_WAIT}s"
+        sleep "$SLEEP_WAIT"
+    else
+        echo "[loop] $(date '+%F %T') WAITING=0 (no blocker) → sleep ${SLEEP_BUSY}s"
+        sleep "$SLEEP_BUSY"
+    fi
+done
+  --- 脚本内 cline/opencode 引用统计 ---
+    cline=11  opencode=0
+  --- 实际调用行 ---
+3:# 让 cline 读任务书连续推进，并每约 PUSH_INTERVAL 秒兜底做一次 git 同步 + commit + push。
+30:CLINE_TIMEOUT=2400              # 单次 cline 最多 40 分钟（2026-12-01 统一为 2400s，同 designflow / SWE-bench 默认值）
+42:HARNESS_LOAD_MAX="${HARNESS_LOAD_MAX:-120}"  # .29 1min load 阈值（224 核 ~54%），超则本轮跳过 cline
+108:    echo "[loop] $(date '+%F %T') wake up, invoking cline ..."
+125:        # 🚫 2026-10-04 运维修复：给 cline 剥掉代理环境变量。
+127:        #   否则网关返回 `error: Forbidden`，而 cline 仍 exit 0 → loop 静默空转（.29 曾因此瞎跑 ~9h，
+130:          # 2026-11-20 用户令：pretrain 保护闸——.29 的 1min load 超阈值 → 本轮跳过 cline（让 pretrain 先跑）
+134:              echo "[loop] $(date '+%F %T') SKIP cline: load=${L1} > ${HARNESS_LOAD_MAX}（让 pretrain）"
+142:        # 2026-12-01：用 timeout -k 15 包裹 cline（仿 designflow loop），防止 cline 静默卡死不退出
+147:          timeout -k 15 "$CLINE_TIMEOUT" "${taskline[@]}" cline -c "$CWD" --auto-approve true -m "$MODEL" -k "$CLINE_KEY" -P openai-compatible "$p
+148:        echo "[loop] $(date '+%F %T') cline returned (exit $?), checking git sync ..."
+== B. 进程级：当前真跑的是谁 ==
+3259765 2219979 954636   15:22:41 opencode        opencode -s ses_dc02f6555ffexYGhYWFRcBaTVD --auto
+3194364 2309058 768144   15:23:34 opencode        opencode -s ses_dcb627bd1ffexeCex8pTzgr2bL
+1279443       1 663656   09:55:35 cline-checkpoin /nas_train/app.e0031982/harness/cline/dist/cline-checkpoint-off --cline-hub-daemon --cwd /nas_train/app.e0031982/code/su
+3741505 3741495 641644      25:16 cline           cline --data-dir /nas_train/app.e0031982/.cline_pretrain -c /nas_train/app.e0031982/code/super_intelligence_2035/doc/Bai
+ 769492       1 209464 10-11:42:45 opencode.exe   /home/app.e0016372/.nvm/versions/node/v26.13.1/lib/node_modules/@opencode/cli/bin/opencode.exe serve --service
+3741495 1107833  1152       25:16 timeout         timeout -k 15 2400 cline --data-dir /nas_train/app.e0031982/.cline_pretrain -c /nas_train/app.e0031982/code/super_intell
+  cline_cnt=1 opencode_cnt=2 bun_cnt=0
+0
+== C. 谁杀的：OOM / cgroup / 外部 SIGKILL ==
+  --- kernel OOM (dmesg) ---
+  --- 该进程是否被 cgroup 限制（memory.events / oom_kill 计数）---
+  /sys/fs/cgroup/user.slice/memory.events:
+    max 0
+    oom 0
+    oom_kill 4
+  --- 是否有外部 kill 者（kill 类脚本/sentinel/watchdog）---
+1647 watchdogd
+910019 bash /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/baize_harness_sentinel.sh
+  --- loop 日志里所有 Killed/oom 行（全量计数+末 5 条）---
+    Killed_cnt=250
+4952:/nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/baize_harness_loop.sh: line 160: 660714 Killed                  env -u http_pr
+4956:/nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/baize_harness_loop.sh: line 160: 810657 Killed                  env -u http_pr
+4960:/nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/baize_harness_loop.sh: line 160: 949934 Killed                  env -u http_pr
+5012:/nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/baize_harness_loop.sh: line 160: 1091619 Killed                  env -u http_p
+5016:/nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/baize_harness_loop.sh: line 160: 1301138 Killed                  env -u http_p
+  --- line 160 上下文（脚本里到底哪条命令被杀）---
+    else
+        echo "[loop] $(date '+%F %T') WAITING=0 (no blocker) → sleep ${SLEEP_BUSY}s"
+        sleep "$SLEEP_BUSY"
+    fi
+done
+== D. 为何不 push：git/git-sync 环节 ==
+  --- loop 日志里 git 相关行 ---
+4961:[loop] 2026-12-05 07:45:13 cline returned (exit 0), checking git sync ...
+4962:[push] 2026-12-05 07:45:13 push interval reached, syncing ...
+4963:[push] ahead=0 behind=0
+4964:[push] nothing of ours to commit.
+4966:[push] push OK.
+4967:[loop] 2026-12-05 07:45:16 WAITING=1 (async task running) → sleep 120s
+4975:[36m[run_commands][0m ["cd /nas_train/app.e0031982/code/super_intelligence_2035 && git pull --no-edit 2>&1 | tail -20", "echo '=== PGREP LO...
+4979:[36m[run_commands][0m cd /nas_train/app.e0031982/code/super_intelligence_2035 && git pull --no-edit 2>&1 | tail -20; echo '=== LOOP ===' &&...
+5013:[loop] 2026-12-05 07:48:14 cline returned (exit 0), checking git sync ...
+5014:[loop] 2026-12-05 07:48:14 WAITING=1 (async task running) → sleep 120s
+5017:[loop] 2026-12-05 07:50:16 cline returned (exit 0), checking git sync ...
+5018:[loop] 2026-12-05 07:50:16 WAITING=1 (async task running) → sleep 120s
+  --- 工作副本 git 状态（只读）---
+    HEAD=7be7e33fac origin=7be7e33fac
+    ahead_behind=0/0
+    未提交改动数=219
+     M doc/BaiZe-ISEDA2027/run/harness/swebench_verified_full/alibi-detect
+     M doc/BaiZe-ISEDA2027/run/harness/swebench_verified_full/django
+     M doc/BaiZe-ISEDA2027/run/harness/swebench_verified_full/matplotlib
+     M doc/BaiZe-ISEDA2027/run/harness/swebench_verified_full/scikit_learn_repo
+     M doc/BaiZe-ISEDA2027/run/harness/swebench_verified_full/sphinx-issue-examples
+     M doc/BaiZe-ISEDA2027/run/harness/swebench_verified_full/sphinx-test-locale-override
+    --- 最后 3 个本地提交 ---
+    7be7e33fac 12-05 07:49 cline: 2026-12-05 pretrain 附加令(data pre-blend 内存四问) + ops RUN_ID 317 harness 深挖(cline
+    c6434aa53e 12-05 07:47 designflow shard D #r2185: ParamSweepTreeGenProduce-001 全green (OCSA param-sweep tree gen, 14断言+4
+    6a07c31693 12-05 07:47 r2096 C: dcbpgu → DpbgBusRoleDataflowAnalyze-001 (+1 case, k13)
+
+  --- MEMORY_HARNESS 首行（WAITING）---
+# MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
+
+WAITING: 1
+== E. 内存全景（判断是否 OOM 根因）==
+                 total        used        free      shared  buff/cache   available
+  Mem:            2015        1471         143          40         400         493
+  Swap:              7           5           2
+  .29 MemAvail=493G
+  loadavg=24.98 25.01 24.85
+  最大 RSS 5 进程:
+    1904040 52.5G pt_data_worker
+    1904152 52.1G pt_data_worker
+    1905337 52.1G pt_data_worker
+    1904087 52.1G pt_data_worker
+    1904850 52.0G pt_data_worker
+=== DONE 317 | 2026-12-05 07:50:40 ===
+```
