@@ -1,4 +1,57 @@
 # OPS INBOX — 运维下发命令（外部运维编辑，中继只读）
+<!-- RUN_ID: 311 -->
+## RUN_ID 311 — **检查 harness agent loop 是否存活；死则拉起 · 2026-12-04 21:5x（用户令）**
+
+> **用户令**：「用 .29 的 ops 中继看一下 harness agent loop 是否在，死了就拉起来」。
+> **背景**：harness 最后提交 15:42（`cba10a6`），此后 ~6h 零心跳、`MEMORY_HARNESS` 仍 `WAITING: 0`；21:30 已下发「晚间阶梯提并发」令（`39ad662b45`），**loop 若死则该令无人执行**。
+> **写操作范围（只允许一种）**：仅当 `.29` 上**确实没有** `baize_harness_loop.sh` 进程时，用 `setsid` 拉起**一次**；**已存活则只报状态、不动**。不 kill 任何进程、不改文件、不做 git 操作。
+> **输出纪律**：≤30 行，只打短字段。
+
+```bash
+set -u
+echo "[0] exec_host=$(hostname) date=$(date '+%F %T')"
+[ "$(hostname -I 2>/dev/null | grep -c '10.239.2.29')" -eq 0 ] && { echo "not-.29 skip"; exit 0; }
+
+REPO=/nas_train/app.e0031982/code/super_intelligence_2035
+RUN=$REPO/doc/BaiZe-ISEDA2027/run
+LOOP=$RUN/baize_harness_loop.sh
+L=/tmp/baize_harness_loop.log
+
+echo "== A. 现状（只读）=="
+PIDS=$(pgrep -f 'baize_harness_loop\.sh' 2>/dev/null | tr '\n' ' ')
+echo "  loop_pids=[$PIDS] count=$(pgrep -fc 'baize_harness_loop\.sh' 2>/dev/null || echo 0)"
+for p in $PIDS; do
+  echo "    pid=$p ppid=$(ps -o ppid= -p "$p" | tr -d ' ') etime=$(ps -o etime= -p "$p" | tr -d ' ') cwd=$(readlink /proc/"$p"/cwd 2>/dev/null)"
+done
+echo "  cline=$(ps -eo comm= | grep -cx 'cline') bun=$(ps -eo comm= | grep -cx 'bun')"
+ls -l --time-style=+%F_%T "$L" 2>/dev/null | awk '{print "  log_mtime="$6" size="$5}'
+echo "  last_wake=[$(grep -aE '\[loop\].*wake up' "$L" 2>/dev/null | tail -1 | cut -c1-70)]"
+echo "  last_push=[$(grep -aE '\[push\]' "$L" 2>/dev/null | tail -1 | cut -c1-70)]"
+echo "  log_tail=[$(tail -2 "$L" 2>/dev/null | tr '\n' '|' | cut -c1-100)]"
+echo "  429_hits=$(grep -ac '429' "$L" 2>/dev/null || echo 0) forbidden=$(grep -ac 'error:.*Forbidden' "$L" 2>/dev/null || echo 0)"
+echo "  load=$(cut -d' ' -f1 /proc/loadavg) memavail=$(awk '/MemAvailable/{printf "%dG",$2/1048576}' /proc/meminfo)"
+echo "  home_free=$(df -h /home | awk 'NR==2{print $4}') nasdata_free=$(df -h /nasdata | awk 'NR==2{print $4}')"
+echo "  repo_head=$(cd "$REPO" 2>/dev/null && git rev-parse --short HEAD 2>/dev/null) head_time=$(cd "$REPO" 2>/dev/null && git log -1 --format=%cd --date=format:%m-%d_%H:%M 2>/dev/null)"
+
+echo "== B. 动作 =="
+if [ -n "$PIDS" ]; then
+  echo "  VERDICT=ALIVE -> no action"
+else
+  echo "  VERDICT=DEAD -> restart"
+  bash -n "$LOOP" 2>/dev/null && echo "  bash -n OK" || { echo "  ABORT: bash -n FAIL"; echo "=== DONE 311 ==="; exit 9; }
+  cd "$RUN" 2>/dev/null || { echo "  ABORT: cd fail"; exit 9; }
+  mv -f "$L" "$L.old.$(date +%H%M%S)" 2>/dev/null
+  setsid bash -lc "export PATH=/usr/local/bin:/usr/bin:/bin:\$PATH; exec bash $LOOP" > "$L" 2>&1 < /dev/null &
+  sleep 25
+  echo "  after_pids=[$(pgrep -f 'baize_harness_loop\.sh' 2>/dev/null | tr '\n' ' ')] count=$(pgrep -fc 'baize_harness_loop\.sh' 2>/dev/null || echo 0)"
+  ls -l --time-style=+%F_%T "$L" 2>/dev/null | awk '{print "  log_mtime="$6" size="$5}'
+  echo "  log_head2=[$(head -2 "$L" 2>/dev/null | tr '\n' '|' | cut -c1-100)]"
+  echo "  cline_now=$(ps -eo comm= | grep -cx 'cline')"
+fi
+echo "=== DONE 311 | $(date '+%F %T') ==="
+```
+
+
 <!-- RUN_ID: 310 -->
 ## RUN_ID 310 — **A 方案 kill（第 4 次；改为「任意机 → ssh .29」执行，绕开 .29 relay 未消费）· 2026-11-30 19:5x**
 
@@ -7,7 +60,7 @@
 > **本 RUN 改法**：kill 逻辑写进 `/tmp/ops310_kill.sh`；**在 .29 上直接跑，否则从当前机 `ssh app.e0031982@10.239.2.29 'bash -s'` 跑**（RUN 291 已验证免密可用）。幂等：victim 已不存在则直接退出。
 > **输出纪律**：只打布尔/短字段，总输出 < 40 行。**写操作仅限 `kill -9 3158838`**（最多执行一次生效）。
 
-```bash
+```text
 set -u
 echo "[0] exec_host=$(hostname) date=$(date '+%F %T')"
 B=/tmp/ops310_kill.sh
