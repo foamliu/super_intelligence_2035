@@ -1,4 +1,60 @@
 # OPS INBOX — 运维下发命令（外部运维编辑，中继只读）
+<!-- RUN_ID: 316 -->
+## RUN_ID 316 — **harness agent 状态探查（只读 · 2026-12-05 · 判断是否需要拉起）**
+
+> **用户令 2026-12-05**：用 `.29` 的 ops 中继探查 harness agent 状态，**先只读**；若已死，下一 RUN 再拉起。
+> **本 RUN 只读，不做任何 kill / 启动 / 修改**。目标：分清「arm0 还在跑」「arm0 死了」「agent loop 死了」三种情况。
+> **背景**：harness 线最后一次提交 12-04 22:34，此后 23:00/23:40/00:00 三次必报心跳全缺（依 22:30「今晚必须开跑」令）。
+
+```bash
+set -u
+echo "[0] host=$(hostname) date=$(date '+%F %T')"
+[ "$(hostname -I 2>/dev/null | grep -c '10.239.2.29')" -eq 0 ] && { echo "not-.29 skip"; exit 0; }
+REPO=/nas_train/app.e0031982/code/super_intelligence_2035
+RUN=$REPO/doc/BaiZe-ISEDA2027/run
+L=/tmp/baize_harness_loop.log
+
+echo "== A. harness agent loop 是否活着 =="
+echo "  loop_pids=[$(pgrep -af 'baize_harness_loop\.sh' 2>/dev/null | awk '{print $1}' | tr '\n' ' ')] count=$(pgrep -fc 'baize_harness_loop\.sh' 2>/dev/null || echo 0)"
+echo "  sentinel_pids=[$(pgrep -af 'baize_harness_sentinel\.sh' 2>/dev/null | awk '{print $1}' | tr '\n' ' ')]"
+echo "  cline=$(ps -eo comm= | grep -cx 'cline') bun=$(ps -eo comm= | grep -cx 'bun')"
+ls -l --time-style=+%F_%T "$L" 2>/dev/null | awk '{print "  loop_log_mtime="$6" size="$5}' || echo "  loop_log: NOT FOUND"
+echo "  health_jsonl: $(ls -l --time-style=+%F_%T /tmp/baize_harness_health.jsonl 2>/dev/null | awk '{print $6" "$5"B"}' || echo NOT_FOUND)"
+echo "  --- loop log tail 8 ---"
+tail -8 "$L" 2>/dev/null | sed 's/\x1b\[[0-9;]*m//g' | cut -c1-140
+
+echo "== B. arm0 (PID 3956856 起于 22:34) =="
+ps -o pid,ppid,etime,stat,args -p 3956856 2>/dev/null || echo "  PID3956856 GONE"
+echo "  所有 ablate 相关进程:"
+pgrep -af 'ablate|run_single\.py|launch_ablation' 2>/dev/null | cut -c1-150 | head -8 || echo "  none"
+
+echo "== C. 网关 gw_proxy 9100/9090 =="
+echo "  9100_listen=$(ss -tln 2>/dev/null | grep -c ':9100')  9090_listen=$(ss -tln 2>/dev/null | grep -c ':9090')"
+echo "  gw_procs=$(pgrep -fc 'gw_proxy\.py' 2>/dev/null || echo 0)"
+
+echo "== D. arm0 产出证据（判定是否真跑过）=="
+for f in $(timeout 30 find /nas_train/app.e0031982 -maxdepth 7 -name 'progress_ablate_0*' -newermt '-12 hours' 2>/dev/null | head -3); do
+  echo "  $f | mtime=$(stat -c %y "$f" 2>/dev/null | cut -c1-19) size=$(stat -c %s "$f" 2>/dev/null)"
+done
+for d in $(timeout 30 find /nas_train/app.e0031982 -maxdepth 7 -type d -name 'predictions_*ablate_*' -newermt '-12 hours' 2>/dev/null | head -3); do
+  echo "  pred=$d files=$(ls "$d"/*.json 2>/dev/null | wc -l) newest=$(ls -t "$d" 2>/dev/null | head -1)"
+done
+echo "  (空=12h 内无产出)"
+
+echo "== E. 训练态旁证（避免误伤 pretrain）=="
+echo "  gpu_util=[$(nvidia-smi --query-gpu=utilization.gpu --format=csv,noheader 2>/dev/null | tr '\n' ' ' | cut -c1-60)]"
+echo "  loadavg=$(cut -d' ' -f1-3 /proc/loadavg 2>/dev/null)"
+echo "=== DONE 316 | $(date '+%F %T') ==="
+```
+
+> 判读规则（下一 RUN 据此决定是否拉起）：
+> - **A 段 loop count=0** ⇒ agent 死了，必须拉起（优先 `setsid bash run/baize_harness_loop.sh`，参照 12-04 22:20 令）
+> - **A 活但 B 全无** ⇒ agent 活着、arm0 死了，需按 22:30 令清 stale 后重起 arm0
+> - **B 活且有 D 产出** ⇒ 一切正常，只需补 23:00/00:00 缺失心跳
+
+---
+
+# OPS INBOX — 运维下发命令（外部运维编辑，中继只读）
 <!-- RUN_ID: 315 -->
 ## RUN_ID 315 — **🟡 pretrain 吞吐 6h 实验窗 · 开工前备份与回滚就位（2026-12-05 · 用户令 · 三方协作）**
 
