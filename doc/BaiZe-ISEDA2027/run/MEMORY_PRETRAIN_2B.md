@@ -63,7 +63,15 @@ WAITING: 0
 
 > 📋 **2026-12-04 用户令 · 停止调研，立即动手优化吞吐**
 >
-> **⚠️ loss 异常根因已修复**：`s1.env` 的 `BLEND_TSV` 之前指向 `blend_s1_preblend.tsv`（S1 配比 web65%+code15%+math7%），但训练在 350k 已切换到 S2 配比（web40%+code40%+math20%）。resume 后数据配比回退导致 loss 从 ~1.45 跳到 ~1.95。**运维已改为 `blend_s2_preblend.tsv`**，pretrain resume 时直接用即可。
+> **⚠️ 2026-12-04 运维令：从 iter_0402000 ckpt resume**
+>
+> 404k 和 406k ckpt 已被污染（404k 含 bf16 optimizer state，406k 含错误 S1 blend 训练数据）。
+> **必须从 402k ckpt resume**（`iter_0402000`，S2 正常训练保存，loss ~1.49）。
+> - 需要删除 404k 和 406k ckpt，确保 train.sh 自动找最新 ckpt 时找到 402k：
+>   `rm -rf /nas_train/app.e0031982/code/BaiZe-ISEDA2027/nemo_experiments/baize2b/checkpoints/iter_0404000`
+>   `rm -rf /nas_train/app.e0031982/code/BaiZe-ISEDA2027/nemo_experiments/baize2b/checkpoints/iter_0406000`
+> - `s1.env` 的 `BLEND_TSV` 已改为 `blend_s2_preblend.tsv`（S2 配比 web40/code40/math20）
+> - blockwise FP8 配置已就绪（`FP8_RECIPE=blockwise`）
 >
 > pretrain 已做 20 轮 web search 调研、写了 165KB 报告、列了 34 个候选——**够了，不要再调研了**。
 >

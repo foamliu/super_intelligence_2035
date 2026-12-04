@@ -20,6 +20,10 @@
 >
 > **修正（2026-11-28 19:3x 用户令）**：「让它自己解决，遇到问题可以读取 data 记忆作为参考。」
 >
+> **⚠️ 2026-12-04 运维令：从 iter_0402000 ckpt resume**
+>
+> 404k 和 406k ckpt 已被污染（404k 含 bf16 optimizer state，406k 含错误 S1 blend 训练数据）。**必须从 402k ckpt resume**（`iter_0402000`，S2 正常训练保存，loss ~1.49）。
+>
 > **一句话：pretrain 为预训练的健康负责。**
 > - **监控 S2**：step / loss / NaN·skip / GPU 利用率 / iter 推进，异常第一时间发现。
 > - **崩溃处置**：**自己定位、自己修、自己拉起**（FP8 / CUDA / TE / 数据配比 / shard / DataLoader / OOM / 内存 / 精度配置 / 任何训练相关都在你的范围）；需要时读 data 线的 `MEMORY_DATA.md` 与 `run/data/blendswitch/` 作参考，**不用等 data、不用等运维、不用协商**。直到恢复健康推进。
