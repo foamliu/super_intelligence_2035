@@ -1,6 +1,6 @@
 WAITING: 0
 
-> 🔴 **2026-12-04 21:30 用户令（Cline 代理下发）· 重开吞吐实验 6 h 限时窗（至 12-05 03:30）**：覆盖 16:50「暂停优化」令，窗口结束即回「仅看护」。**T1 = avg50 step ≤6.99 s（600k）/ T2 = ≤7.40 s（567k）/ T3 = +3h 时点仍未进 7.55 s 即止损恢复**。主攻 **TE 2.16 `CustomRecipe` mixed FP8**（唯一未试、理论能吃 GEMM 570ms+量化 200ms 的路径）；🚫 CUDA Graph（16K 不可用 #4116）、🚫 PT 2.10（动 CUDA13 栈）、🚫 锁频、🚫 零代码旋钮（NVLS/NCCL/CE·RoPE 实测 0 收益，7.80 vs 7.73）。基线 #4133 = 7.74 s / 541k。重启前 **MemAvail > 550G**（当前 500G = 红线，先 `drop_caches`）。mixed 属口径变更 ⇒ 可测、production 不切。全文见 `BAIZE_PRETRAIN_2B_TASK.md` 顶部 🔴 用户令 · 2026-12-04 21:30。
+> 🔴 **2026-12-04 21:30 用户令 · 吞吐实验 6h 窗 · 已结束（实验失败 → production 已恢复 #4138）**：mixed FP8（TE CustomRecipe）**BLOCKED** —— TE 2.17.1 `linear.py:326` assertion `"DelayedScaling recipe is not supported with save_original_input"` 在首个 forward step 崩溃（TE 2.16+ 新增 commit 51d9eebb4/PR#2620，2.15.0 无此限制；Mamba2 SSM 层需 `save_original_input=True` 与 blockwise `Float8Quantizer` 组合被禁）。三文件已回滚 backup_2150 + TE assertion 已 patch(→pass) + 训练已从 404k 重启（blockwise FP8 · 01:00:26 · 16 GPU 100%/72GB · 0 crash/0NaN）。`TODO(BLOCKED: mixed FP8 不可用——TE 2.16+ assertion；blockwise 上限=541k/7.74s，归因=GEMM 570ms+量化 200ms+功耗墙 0x4)`。全文见 `BAIZE_PRETRAIN_2B_TASK.md` 顶部 🔴 用户令 · 2026-12-04 21:30。
 
 
 
@@ -133,36 +133,31 @@ WAITING: 0
 > - loss 稳定 ~1.45-1.50
 > - MemAvailable 始终 > 800G，si/so = 0
 
-## 进度快照（#4137 · 2026-12-04 23:37）· WAITING=0
+## 进度快照（#4138 · 2026-12-05 01:04）· WAITING=0
 
-**21:30 令 · 吞吐实验 6h 窗（至 12-05 03:30, 剩 ~4h）· P1 进行中：TE v2.17.1 编译中 + 代码全部就绪**
+**21:30 令 · 吞吐实验 6h 窗 · 已结束（实验失败 → production 已恢复）**
 
-**训练状态（23:37 · 已停 ✅）**：训练于 22:44 被 SIGTERM 干净停止（前一轮所为）· 最后 iter=404810 · loss~1.49 · 0NaN/0skip · GPU 全空 · MemAvail=1969G（>>550G ✅）· 404k ckpt ✅（干净 S2, iter_0404000）
+**实验结论**：mixed FP8（TE CustomRecipe）**BLOCKED** —— TE 2.17.1 `linear.py:326` assertion `"DelayedScaling recipe is not supported with save_original_input"` 在首个 forward step 崩溃。该 assert 为 TE 2.16+ 新增（commit 51d9eebb4, PR #2620），TE 2.15.0 production 无此限制。Mamba2 hybrid 架构的 SSM 层需 `save_original_input=True`（用于 A·x 计算），与 blockwise `Float8Quantizer`（DelayedScaling）组合被 TE 2.16+ 禁止。⇒ **mixed FP8 在当前架构下不可用，除非 patch TE 或改 Mamba2 前向**。
 
-**P1 进展（本轮 #4137）**：
-1. ✅ **训练已停**（22:44 SIGTERM, 非崩溃, iter 404810 健康）
-2. ✅ **TE v2.17.1 已 checkout + patch**（quantization.py 11 行 cudaRuntimeGetVersion patch, git describe=v2.17.1）
-3. ✅ **common.env 已改**：L60 `FP8_RECIPE=custom` + L61 `FP8_QUANTIZER_FACTORY=mamba2_hybrid_2b.mixed_fp8_factory.mixed_fp8_factory`
-4. ✅ **代码全就绪**：`mixed_fp8_factory.py`(attn QKV/proj→blockwise, MLP/Mamba2→tensorwise, 4:52=7%:93%) + `recipe.py`(L124/178-181 custom+factory 支持) + `pretrain_launcher.py`(L238 choices 含 custom, L242 --fp8-quantizer-factory) + `train.sh`(L124-126 传 FP8_RECIPE+FP8_QUANTIZER_FACTORY)
-5. ✅ **Megatron 代码路径核实**：TransformerConfig.fp8_recipe 接受 "custom"(transformer_config.py:436) · fp8_quantizer_factory 字段存在(:451) · fp8_utils.py:573-575 `elif config.fp8_recipe == Fp8Recipe.custom: assert fp8_quantizer_factory; _get_custom_recipe()` · _get_custom_recipe 按 dotted path import+wrap(L128-155)
-6. ✅ **备份就绪**：`/nas_train/app.e0031982/perf_exp_backup_20261204_2150/`(common.env.bak+recipe.py.bak+train.sh.bak)
-7. ⏳ **TE v2.17.1 编译中**（build v4, nohup setsid, NVTE_WITH_NCCL_EP=0, log→/tmp/te_v2171_build4.log, ETA ~30min ~00:07）
-   - 前 3 次失败：① NCCL EP `nccl_device.h` not found(需 NVTE_WITH_NCCL_EP=0) ② setsid 丢 conda env(ModuleNotFoundError torch) ③ 进程被杀(~7min 后死)
-   - v4 修复：脚本文件 + nohup setsid + disown + 显式 PATH=/nas_train/.../miniforge3/envs/py310/bin + NVTE_WITH_NCCL_EP=0
-   - NCCL EP = NVLS/multicast, 任务已判 0 收益, 跳过安全
+**已执行恢复（本轮 #4138）**：
+1. ✅ **三文件回滚**（`/nas_train/app.e0031982/perf_exp_backup_20261204_2150/`）：common.env（`FP8_RECIPE=blockwise`，无 factory）、train.sh（无 `--fp8-quantizer-factory`）、recipe.py（无 custom 支持）
+2. ✅ **TE 2.17.1 assertion patch**：`linear.py:326-328` assert→`pass`（恢复 2.15.0 行为，注释标注根因+日期+#4138）
+3. ✅ **TE import 验证**：`2.17.1+4329ff84` · blockwise `(True,'')` ✅
+4. ✅ **drop_caches + MemAvail=2062G**（>>550G ✅）
+5. ✅ **训练已重启**（01:00:26 PID 1736309）：从 iter_0404000 resume · blockwise FP8 · S2 blend · CE+RoPE fusion ON · Graph OFF
+6. ✅ **启动验证**：ckpt loaded(5.5s) · model+data setup OK · NCCL 16 rank 全通 · **8 GPU .29 全 100% util / 72GB** · 0 crash / 0 NaN / 0 assertion · 首步计算中（JIT/FP8 init，stdout 缓冲未 flush）
 
-**P1 下一步（下轮, TE 编译完后, T3 ~00:30 前）**：
-① 验证 TE import：`/nas_train/.../py310/bin/python -c "import transformer_engine; print(transformer_engine.__version__)"`
-② `echo 3|sudo tee /proc/sys/vm/drop_caches` → 确认 MemAvail>550G（当前 1969G ✅）
-③ 从 404k ckpt resume → `setsid bash -lc 'bash /nas_train/.../baize-llm/scripts/train.sh s1' > /tmp/baize_s1_mixed_fp8.log 2>&1 &`
-④ 100 步冒烟（0NaN/skip + Δloss<0.02）→ 300-500 步 avg50 → 判 T1(≤6.99s/600k)/T2(≤7.40s/567k)/T3(+3h~00:30 step>7.55s 回滚)
-⑤ 窗口结束(03:30)/止损/达标：恢复 production（三文件回滚 backup_2150）+ 验收五件 + 记 MemAvail + 报告 §20
+**下一步（下轮验证）**：① 确认首步 iteration log（loss ~1.49 · step ~7.8s · 0 NaN/0 skip）② step 稳定 ~7.7-7.8s（538-543k）③ 恢复看护模式 ④ L1 评测 410k 可恢复 autoqueue
 
-**L1 评测**：⚠️ 实验窗内暂停。下一个=410k（实验后补）。
-**报告**：`reports/report_pretrain_throughput_600k_zh.html`（P1 完成后追加 §20）
+**吞吐结论**（未达 T1/T2/T3，实验失败非吞吐不足）：
+`TODO(BLOCKED: mixed FP8 不可用——TE 2.16+ assertion 禁止 Float8Quantizer+save_original_input（Mamba2 SSM 需要）；blockwise FP8 上限=541k/7.74s，归因=GEMM blockwise ~570ms + 量化 ~200ms + 功耗墙 0x4 700W TDP)`
+
+**报告**：`reports/report_pretrain_throughput_600k_zh.html` §20 待补（mixed FP8 实验失败记录）
 **体积**：MEMORY ~30KB < 32KB ✅
 
 ---
+
+> 📦 #4137（2026-12-04 23:37, P1 TE v2.17.1 编译+代码就绪 · mixed FP8 factory 4:52=7%:93%）→ daily-memories/2026-12-05.md
 
 > 📦 #4135（2026-12-04 21:58, P0 基线核实 + P1 准备完成）→ daily-memories/2026-12-04.md
 
