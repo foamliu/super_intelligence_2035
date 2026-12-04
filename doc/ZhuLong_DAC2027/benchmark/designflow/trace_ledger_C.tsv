@@ -1636,3 +1636,4 @@ agent_04ffc229-7ecb-45b8-9097-16153dc1fa22	wellesc	hfeg0plg17	1292	physical_veri
 1796276915223_ua7dw.messages.json	claire1l	hfeg0plg11	404	physical_verify	case	EDA-Eval-DesignFlow-PexQaReportCompare-001	2026-12-04 21:43	
 1796287337250_iyroa	tiashu	hfeg0pkn004	51	physical_verify	parked		2026-12-04 21:53	CSV cellname分类by DDR5 functional path category，lvs:7855来自cellname非真LVS工具跑，实为data-processing任务非physical_verify，跨域(D/eda_other)，parked
 1796262193002_kn7n9	e0047722	hfeg0plg107	169	physical_verify	case	EDA-Eval-DesignFlow-DrcRdbReportGen-001	2026-12-04 22:32	DRC RDB parser+report gen, k13, physical_verify
+1796103832394_l01pe	yazhaol	hfeg0plg09	401	physical_verify	case	EDA-Eval-DesignFlow-PtvRdvPatternMigrate-001	2026-12-04 22:58	
