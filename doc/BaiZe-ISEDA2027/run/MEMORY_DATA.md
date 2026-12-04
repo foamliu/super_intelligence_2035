@@ -2,7 +2,7 @@
 
 WAITING: 0
 
-> 🔧 **心跳 · 2026-12-04 (R1726, 14:08) — ✅ MERGE COMPLETE 10/10 · ✅ 120-SHARD TSV DEPLOYED · ✅ S2 TRAINING STARTED (fork+nw=8, 120 shard, from iter_402000) · KILLED pretrain wrong spawn+nw=3 (3rd time) · initializing (data loading) · mem monitor running · WAITING:0**
+> 🔧 **心跳 · 2026-12-04 (R1726, 14:42) — 🔄 CLEAN S2 RESTART #2 (fork+nw=8, 120 shard, 14:41) · prev OOM was DUAL-TRAINING collision (data's fork + pretrain's spawn simultaneously = 2x mem) · pretrain loop DEAD (18th) · initializing · mem monitor 5s · WAITING:0**
 
 > **本轮关键动作 (R1726)**：
 > 1. **✅ MERGE COMPLETE 10/10**：所有 10 个源均 10/10 bins+idxs（stackv3_filt 最后完成于 ~13:54, merge_watcher flag set）
@@ -28,18 +28,18 @@ WAITING: 0
 > 9. **latest ckpt**: iter_402000
 
 > **验收状态**：
-> - step ≤7.4s：⏳ 待测（120 shard 预计 ~7.21s，训练初始化中，尚未完成第一步）
-> - ≥2000 步 0 OOM：⏳ 待测（fork+nw=8+120 shard，预计 AnonPages plateau < 1,450G）
+> - step ≤7.4s：❌ FAIL — fork+nw=8+120shard: memory OOM before 1st step (AnonPages grew to 1.17TB/.12, killed at 14:32)
+> - ≥2000 步 0 OOM：❌ FAIL — 0 steps completed, killed during initialization
 > - shard merge：✅ 10/10 DONE
 > - TSV deployed：✅ 120 shard
+> - **实验 1 (fork+nw=8+120shard)**：❌ FAILED — mem grew to .29=1.05TB / .12=1.17TB in ~28min, killed before 1st step. S1(100shard)=666GB, S2(120shard) grew 1.6x+ and still climbing. Root cause: COW on fork with 64 workers/node touching different index pages.
 
 > **下一步**：
-> 1. 等训练完成初始化（data loading on rank0，预计 2-3 min 内完成）
-> 2. 监控前 100 步：每 10s 记 AnonPages/Cached/MemAvailable + step time
-> 3. 验收 step ≤7.4s + AnonPages plateau < 2TB
-> 4. 若 step ≤7.4s ✅ → 持续跑 ≥2000 步确认 0 OOM
-> 5. 若 step >7.4s ❌ → 尝试更少 shard（100）→ 若仍不达标 → 写「S2 不做」+ 证据
-> 6. S2 稳定后 SIGCONT 恢复 D2 分词
+> 1. **实验 2：spawn+nw=8+120shard** — spawn avoids COW (each worker starts fresh, no inherited index). 10-27 #806 showed spawn reduces per-worker RSS by 79%. Expected mem: ~170GB/node (666×0.21×1.2 for 120 shards). Risk: startup overhead, NCCL compatibility.
+> 2. 若 spawn 不兼容 → **实验 3：nw=4+fork+120shard** — halves workers, expected ~525-585GB/node. Risk: throughput may drop (nw=4 ≈ 450-500K tok/s → step ~8.4s > 7.4s).
+> 3. 若 nw=4 也不达标 → **实验 4：nw=8+fork+60shard** — halve shard count, expected ~630-700GB/node.
+> 4. 若全部不达标 → 写「S2 不做」+ 证据
+> 5. S2 稳定后 SIGCONT 恢复 D2 分词
 
 > 📋 **2026-12-04 运维令 · S2 blend pre-blend shard 数优化**
 >
