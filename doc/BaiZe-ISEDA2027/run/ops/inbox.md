@@ -1,4 +1,4 @@
-﻿# OPS INBOX — 运维下发命令（外部运维编辑，中继只读）
+# OPS INBOX — 运维下发命令（外部运维编辑，中继只读）
 <!-- RUN_ID: 318 -->
 ## RUN_ID 318 — **kill opencode 孤儿 + 修 loop 3 处 bug + 重启 harness agent loop（2026-12-05 · 用户令）**
 > **用户令**：「kill 孤儿 改三处 重启 harness agent loop」。
