@@ -2054,4 +2054,4 @@ a36vu					parked		2026-12-03 13:05	r1745: a36vu real session (39msgs) = Aether v
 1796349384494_o42pw	ryanren	hfeg0pkn003	455	spice_sim	case	EDA-Eval-DesignFlow-AnalogIddAggregatorProduce-001	2026-12-04 22:20	
 1796261373218_7pm3k.messages.json	vincentz	hfeg0pkn002	184	spice_sim	parked		2026-12-04 22:31	NFS stale-cache purge (ls visible, test -r UNREADABLE, same as bni6x/sytnk)
 1796173538085_2y19y.messages.json	adaml	hfhds201	204	spice_sim	parked		2026-12-04 22:49	Core produce (netlist_param_variant.py) in user skill /home/adaml/.cline/skills/netlist-param-variant/scripts/ (sandbox-inaccessible, same as 2od94). Agent produce = verification scripts (spf_inspect/verify_output), analysis-dominated. 291 msgs (128 archive + 163 recent). Park.
-1796199136773_org0l	curryxu	hfhds201	306	spice_sim	claimed		2026-12-04 23:08	
+1796199136773_org0l	curryxu	hfhds201	306	spice_sim	case	EDA-Eval-DesignFlow-SpfLvariantDeriverProduce-001	2026-12-04 23:45	
