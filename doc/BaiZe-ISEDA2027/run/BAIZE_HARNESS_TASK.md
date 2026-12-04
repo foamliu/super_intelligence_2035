@@ -1,5 +1,32 @@
 # BAIZE_HARNESS_TASK.md
 
+### 🔴 用户令 · 2026-12-04 22:20（Cline 代用户下发）· **harness 自己接管 gw_proxy / loop 的自愈（不许再靠 ops 中继）**
+
+> **依据（用户原话）**：「『gw_proxy 无守护』的隐患，可否交代 harness 想办法」。
+> **今晚事故链（实测）**：loop **16:12 被 SIGTERM** → 无人拉起 → 静默 6h；21:55 中继拉起 loop → 22:00 发现 **gw_proxy:9090 不在**（cline 每 60s `Cannot connect to API (ConnectionRefused)`）→ 中继手拉 gw_proxy 才恢复。**根因 = 没有守护** ⇒ 本线自己解决；ops 中继只作最后兜底。
+>
+> **优先级**：**P0，但 ≤30 min 落地**（不阻塞 9 路消融主线：先做最小可用，再迭代）。
+>
+> **交付三件（缺一不可）**
+> 1. **gw_proxy 自愈**：`baize_harness_loop.sh` 每次 wake（60s 一轮）先做 pre-flight：
+>    - `ss -tln | grep -q ':9090'`（或 `curl /v1/models`）不通 ⇒ 用**脚本内已有** `CLINE_KEY` + `GW_UPSTREAM=http://agi-gateway.cxmt.com/cloud` 启动 `gw_proxy.py`（`GW_PROXY_PORT=9090`、`GW_USAGE_LOG=/tmp/gw_proxy_usage_9090.jsonl`、日志 `/tmp/gw_proxy_9090.log`），**≤5s 后再探一次**；成功写一行 health，失败写 `BLOCKED`。
+>    - **不 kill 在飞 cline**；**不打印 / 不落盘 API key**。
+> 2. **loop 自愈**：新增 `run/baize_harness_sentinel.sh`（60s 轮询，`flock` 单实例 + pidfile）：
+>    - `pgrep -fc 'baize_harness_loop\.sh'` = **0** ⇒ `setsid bash -lc` 拉起（沿用 21:55 生效的启动方式）；
+>    - = **1** ⇒ 什么都不做；**≥2 ⇒ 只保留 `etimes` 最大者**（判据同 `run/AGENTS.md` §3.5(1)，🚫 不要两个都杀）；
+>    - 每轮把 `{ts, loop_pid, loop_count, proxy_9090, cline_pid}` 写 `/tmp/baize_harness_health.jsonl`（单行 JSON）；
+>    - **若环境允许**，加 `crontab` 兜底：`@reboot` + `*/5 * * * *`（flock 幂等，防重入）；**手动恢复命令整理成 5 行 runbook 贴 MEMORY 顶部**。
+> 3. **连续失败熔断**：连续 **3 次** wake 出现 `Cannot connect to API` ⇒ **强制重启一次** gw_proxy，并把 `gw_proxy_9090.log` 尾 20 行落到 MEMORY；**连续 2 次熔断仍不通 ⇒ 停止重启**（防风暴），写 `BLOCKED: gateway down` 等人处理。
+>
+> **验收（必须实测，🚫 不许"应该可以"）**
+> - **A**：`kill -9 $(pgrep -f gw_proxy.py)` → **≤90 s** 内 9090 恢复监听 + chat 探针 200 + health 行有记录；
+> - **B**：`kill -9 $(pgrep -f baize_harness_loop.sh)` → **≤5 min** 内 loop 恢复，且 `pgrep -fc` **恒为 1**（不出现双实例）；
+> - **C**：30 min 浸泡：health.jsonl 每轮一行、`loop_count` 恒 1、无重复 cline；
+> - 三项证据（时间戳 / PID / 探针码）写进 `MEMORY_HARNESS.md`。
+>
+> **边界**：不碰别线进程；不改预测语义 / 判分；sentinel 必须幂等；`WAITING` 纪律照旧；**自愈做完立刻回去跑 T-A（9 臂 × 1 轮）**。
+
+
 ### 🔴 用户令 · 2026-12-04 21:30（Cline 代用户下发）· **进入晚间空闲窗：阶梯提并发，把 9 路消融跑起来**
 
 > **依据（用户口述）**：「现在已经 9:30 PM，下班时间，可以尝试提高并发数了」。本条**覆盖**此前"等 API 空闲再跑"的被动等待。

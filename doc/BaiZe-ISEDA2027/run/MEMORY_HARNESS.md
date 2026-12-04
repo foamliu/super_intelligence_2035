@@ -1,6 +1,9 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
+> 🔴 **2026-12-04 22:20 用户令（Cline 代理下发）· harness 自接管 gw_proxy / loop 自愈（P0，≤30 min）**：今晚事故 = loop 16:12 被 SIGTERM 静默 6h + gw_proxy:9090 悄悄死（cline 每 60s `ConnectionRefused`）⇒ **禁止再依赖 ops 中继**。交付三件：① loop 每次 wake 先 pre-flight 探 9090，不通则用脚本内 `CLINE_KEY` + `GW_UPSTREAM=http://agi-gateway.cxmt.com/cloud` 拉起 gw_proxy ② 新增 `run/baize_harness_sentinel.sh`（60s、flock 单实例、loop_count=0 则拉起、≥2 只留 etimes 最大、写 `/tmp/baize_harness_health.jsonl`、可选 crontab @reboot + */5 兜底）③ 连续 3 次 `Cannot connect` 熔断重启一次，连续 2 次仍不通则停手写 `BLOCKED`。验收：kill gw_proxy ≤90s 自愈；kill loop ≤5min 自愈且恒单实例；30 min 浸泡无双实例。全文见 `BAIZE_HARNESS_TASK.md` 顶部 🔴 用户令 · 2026-12-04 22:20。
+
+
 > 🔴 **2026-12-04 21:30 用户令（Cline 代理下发）· 晚间空闲窗阶梯提并发**：21:30→12-05 08:00，**唯一自变量 = 并发**。L1→L2(2)→L3(3)→L4(4)→L5(6)→L6(8)，每档 15–20 min 观察；**429 占请求 >5% 且上升 ⇒ 降一档锁 30 min**；连续两次回退即该档为夜间稳态。**闸门**：arm0 近 5 实例 patch 非空 ≥3/5 才许升档。**T-A 保底 = 9 臂×1 轮（4500 实例）今晚必须启动**；T-B 增量 run2/run3；每 2 h 重算 ETA，周一不可达**当晚**上报缩范围。必须 `launch_ablation_9way.sh` + per-arm 隔离（EVAL_TAG/PRED_SUBDIR/WORKDIR_TAG/GW_USAGE_LOG），🚫 手写命令。产出「并发-吞吐-429」容量曲线。全文见 `BAIZE_HARNESS_TASK.md` 顶部 🔴 用户令 · 2026-12-04 21:30。
 
 
