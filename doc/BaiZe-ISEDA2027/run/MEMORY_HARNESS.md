@@ -162,13 +162,13 @@ WAITING: 0
 
 ## 📊 进度快照
 
-PHASE:        消融 full run RUNNING·5臂predict全DONE·4臂eval全DONE(none323/low310/medium327/xhigh307)·high eval 491/497 RUNNING(3容器：2sympy+1sphinx·ETA~09:55)
-已完成:       11-29令全闭环·12-01令StageA-D全DONE·消融bug修复+canary 5×3 PASS·5臂predict全完成·4臂eval全DONE·high eval RUNNING·消融报告生成器已就绪(gen_report_zhulong_thinking_ablation.py)
-当前动作:     监控high eval 491/497 RUNNING(PID2704776·3 docker容器·ETA~09:55)·报告生成器已创建待high eval完→运行
-下一步:       ①high eval完成(3容器timeout 1800s·ETA~09:55) ②运行gen_report_zhulong_thinking_ablation.py生成5臂对比HTML ③infra re-eval(none2+medium3+xhigh4+highTBD=约9-15题) ④最终报告+commit+push
+PHASE:        消融 full run DONE·全5臂eval完成·报告已交付·待新运维令
+已完成:       11-29令全闭环·12-01令StageA-D全DONE·12-02令消融bug修复+canary+全5臂predict+eval+报告·12-03令high并发决策(维持5)·3run HTML已交付
+当前动作:     no-op wake·health自检PASS·所有运维令已闭环·无待执行指令
+下一步:       待新运维令·长睡
 阻塞:         无
 ERROR_COUNT:  0
- 体积: TASK≈31.6KB / MEMORY≈30.5KB
+ 体积: TASK≈31.6KB / MEMORY≈28.0KB
 
 > 📋 **run2-eval + run3 执行计划（08:2x令·待predict完成后执行·严格串行）**
 > **阶段A收尾**：① run2 predict全8路各500(zhulong499?)完成 ② 重命名 default→_run2：`mv predictions_doubao_pro predictions_doubao_pro_run2` + `progress_doubao_pro_<h>.json→_run2` ③ eval每路：`cd swebench_verified_full && EVAL_TAG=doubao_pro_run2_ PRED_SUBDIR=predictions_doubao_pro_run2 RUN_ID_PREFIX=verified_full_run2 MODEL_SUFFIX=doubao-seed-2.0-pro-cloud nice -n19 OMP_NUM_THREADS=8 python3 run_verified_full.py eval --harness <h>`(CPU>8000%即kill·eval题重eval) ④ `python3 gen_report_doubao_pro_8way_repro.py` 生成r1vsr2对比(翻转矩阵+McNemar) ⑤ commit `harness: 11-29令 r2 done`
@@ -194,9 +194,9 @@ ERROR_COUNT:  0
   📦 05:42/06:05/06:52心跳已归档 → daily-memories-harness/2026-12-04.md
 
   📦 07:13/06:44/09:36心跳已归档 → daily-memories-harness/2026-12-04.md
-  📦 10:19/10:24/10:34/10:42/11:00心跳已归档 → daily-memories-harness/2026-12-04.md
+  📦 10:19/10:24/10:34/10:42/11:00/11:41心跳已归档 → daily-memories-harness/2026-12-04.md
 
-  🔔 心跳 2026-12-04 11:41: **状态不变·所有运维令已闭环·无待执行指令** — 消融实验全5臂eval完成+报告已交付(commit dade642366+34272e95e0) — 无活跃predict/eval进程 — 进程自检: cline-checkpoint hub PID3449130 443MB/7.5%(idle)·gw_proxy×8 idle(port9090-9097全LISTEN✅)·resource_guard PID931671 alive — docker ps=0容器 — health: load26.9/224≈12.0%✅(pretrain主导)·mem448G avail/2015G✅·swap7/7G(常态·pretrain主导)·无进程>8000%CPU✅·无harness进程>50GB RSS✅·pretrain健康(PID415826 132%/25GB alive) — 非本线opencode交互会话(PID3126678 62.6%/18.8GB·app.e00+用户·非harness自动评测)不干预 — CPU/内存自检PASS — git fetch+fast-forward merge origin/main✅(cd6f06ab7a→622f565d17·仅ZhuLong文件) — **下一步**: 待新运维令·长睡 — WAITING=0·📦MEMORY≈27.8KB·TASK≈31.6KB
+  🔔 心跳 2026-12-04 11:46: **状态不变·所有运维令已闭环·无待执行指令** — 消融实验全5臂eval完成+报告已交付(commit dade642366+34272e95e0+c313778e3b) — 交付物验证on disk: report_harness_zhulong_thinking_ablation_zh.html✅+report_harness_doubao_pro_8way_3run_zh.html✅+zhulong_thinking_ablation_summary.json✅ — 无活跃predict/eval进程 — 进程自检: cline-checkpoint hub PID3449130 443MB/7.5%(idle)·gw_proxy×8 idle(port9090-9097全LISTEN✅)·resource_guard PID931671 alive — docker ps=0容器 — health: load24.4/224≈10.9%✅(pretrain主导)·mem391G avail/2015G✅·swap7/7G(常态·pretrain主导)·无进程>8000%CPU✅·无harness进程>50GB RSS✅·pretrain健康(PID598481 16%/44GB alive) — 非本线opencode交互会话(PID3126678 57%/18.9GB·app.e0016372用户·非harness自动评测)不干预 — CPU/内存自检PASS — git fetch✅(local=origin/main·无新commit) — research日报12-04无本线可执行建议(RLVR反作弊/screen sensitivity属posttrain/vision线) — **下一步**: 待新运维令·长睡 — WAITING=0·📦MEMORY≈28.0KB·TASK≈31.6KB
 
 
 
