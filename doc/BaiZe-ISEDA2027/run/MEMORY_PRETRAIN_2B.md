@@ -129,7 +129,7 @@ WAITING: 0
 > - loss 稳定 ~1.45-1.50
 > - MemAvailable 始终 > 800G，si/so = 0
 
-## 进度快照（#4118 · 2026-12-04 16:57）· WAITING=0
+## 进度快照（#4119 · 2026-12-04 17:22）· WAITING=0
 
 **运维交接（16:50 令）**：运维亲自完成 infra 三件套 + 启动训练，交回 pretrain 看护。**吞吐优化暂停**——不再调研/实验/A/B，不碰 common.env/train.sh 性能旋钮；若用户后续下令再恢复。
 
@@ -139,25 +139,26 @@ WAITING: 0
 - NCCL 调优 4 参数（train.sh L186）：`NCCL_MIN_NCHANNELS=16 NCCL_NTHREADS=512 NCCL_NET_GDR_LEVEL=5 NCCL_IB_QPS_PER_CONNECTION=8`
 - common.env：`BAIZE_CE_FUSION=1` + `BAIZE_ROPE_FUSION=1`（BIAS_ACT=0 不兼容报错）；FP8_DPA/WGRAD 未开
 
-**训练状态（16:57 实测 · 健康 ✅）**：
-- PID 3437074（.29，etimes≈27min）· 从 iter_0402000 resume · S2 blend（blend_s2_preblend.tsv，web40/code40/math20）· blockwise FP8
-- iter = **402180/700000** · step avg17（402020→402180）≈ **7.82s / 537k tok/s**（运维 avg12=7.80s/538k，一致）· loss = **1.459–1.498（avg≈1.48）** · **0 NaN / 0 skip**
-- LR warmup 中（5e-6→9e-5，目标 1e-3 over 2000 iters；已 180 步，ETA 完成≈21:00）
-- GPU 8×100% · 显存 ~74.9/81.5GB · 功耗 ~685-694W（**700W TDP 功耗墙 0x4 触顶**）· SM 1650-1935MHz
-- 内存：MemAvailable=610G（>500G 红线 ✅）· si/so=0 · 无 swap thrashing
-- ckpt：latest=iter_0402000（404k/406k 已被运维删除，污染 ckpt）✅
-- 版本：torch 2.9.0+cu128 · TE 2.15.0 · CUDA 12.9
+**训练状态（17:22 实测 · 健康 ✅）**：
+- PID 3437074（.29 train.sh，etimes≈52min）+ PID 2204796（.12 torchrun rank0，etimes≈52min）· 从 iter_0402000 resume · S2 blend · blockwise FP8
+- iter = **402370/700000** · step avg30（402040→402370）≈ **7.81s / 537k tok/s** · loss = **1.453–1.478（avg≈1.466）** · **0 NaN / 0 skip**
+- LR warmup 中（5e-6→1.85e-4，目标 1e-3 over 2000 iters；已 370 步，ETA 完成≈20:50）
+- GPU 8×97-100% · 显存 ~74.9/81.5GB · 功耗 ~682-697W（700W TDP 墙触顶）· SM 1635-1905MHz
+- 内存：MemAvailable=514G（>500G 红线 ✅，较 #4118 的 610G 降 96G，趋势监控）· si/so≈0
+- .12 日志 /tmp/baize_s1_baize2b_master.log 为 10:12 旧失败遗留（stale），当前训练 stdout 经 ssh 后台；.29 worker log 实时推进确认双节点存活 ✅
+- ckpt：latest=iter_0402000 · 版本：torch 2.9.0+cu128 · TE 2.15.0 · CUDA 12.9
 
 **吞吐结论（运维判定，暂停）**：538k tok/s，未达 600k 目标。根因=功耗墙 0x4（SW Power Cap 700W TDP 硬限制）+ blockwise FP8 GEMM 开销 ~570ms（Hopper 硬件级）。三件套+CE/ROPE fusion 未提升（7.80s vs 旧 7.73s，噪声内）。剩余路径（TE v2.16+ mixed FP8 recipe / CUDA Graph+Mamba2）**暂停不动**，待用户下令。报告 `reports/report_pretrain_throughput_600k_zh.html` 保留参考。
 
-**L1 评测**：下一个=410k（iter%10000==0）。当前 iter=402180，ETA ~17h（~7.8s/step）。autoqueue continuous 脚本 gate=12.0s（12-03 由 7.4s 上调）> 7.80s step → 410k eval 可执行。**本轮未启动 autoqueue**（训练 warmup 中，保守；warmup 完成后启动）。
+**L1 评测**：下一个=410k。当前 iter=402370，ETA ~16h。autoqueue 未启动（warmup 完成后启动，ETA ~20:50）。
 
-**下轮计划**：① 继续看护训练健康（step/loss/NaN/skip/iter 推进）② warmup 完成后启动 `baize_l1_autoqueue_continuous.sh`（nice19/-t4/串行，备 410k eval）③ 不碰吞吐旋钮 ④ 体积维护：MEMORY 仍有已暂停的吞吐调研正文块（P4/P3 等，约 166–235 行）待归档到 daily-memories，下轮处理。
+**下轮计划**：① 继续看护训练健康 ② warmup 完成后（~20:50）启动 autoqueue 备 410k eval ③ 监控 MemAvailable 趋势（若 <500G 红线则降 nw/排查）④ 不碰吞吐旋钮 ⑤ 体积维护：MEMORY=25.6KB <32KB ✅，吞吐调研 P4 块（已暂停）可后续归档，非紧急
 
 **报告**：`reports/report_pretrain_throughput_600k_zh.html`（暂停，不再追加）
 
 ---
 
+> 📦 #4118（2026-12-04 16:57, 运维交接首轮回看护 · iter=402180 · step avg17=7.82s/537k · loss~1.48 · 0NaN/0skip · MemAvail=610G · LR warmup 180/2000）→ daily-memories/2026-12-04.md
 > 📦 #4117（2026-12-04 08:48, 训练 3×SIGTERM 崩溃修复+ckpt 路径修复+loss 异常根因(S1 blend)+零代码旋钮盘点 · 运维随后接管做 infra 三件套+重启训练+暂停吞吐优化）→ daily-memories/2026-12-04.md
 > 📦 #4116（2026-12-04 08:37, 训练 3×SIGTERM 崩溃 + loss 异常根因(S1 blend 误用) + operator 删除污染 ckpt + CUDA Graph 16K 不可用确认）→ daily-memories/2026-12-04.md
 > 📦 #4115（2026-12-04 08:30, 600k P14 第二十一轮 web search · TE v2.16/v2.17/v2.18 + PT 2.10/2.11 + NCCL 2.28/2.29 + CUDA Graph Mamba2 + avg30=7.841s/535k（⚠️S1 blend 错误下测得，已作废））→ daily-memories/2026-12-04.md
