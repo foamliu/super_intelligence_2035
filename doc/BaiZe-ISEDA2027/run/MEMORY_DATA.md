@@ -9,26 +9,21 @@ WAITING: 0
 > 2. ✅ **D1+D2 计划书审阅放行** — pretrain #3791 五条意见（数据过渡 2 步阶梯 / CP=2 smoke test / SFT:PT=70:30 / D2-6 方案 B fallback / 每级 100 步 warmup）均生效，按此执行。
 > 3. ✅ **D2 packing 补丁放行** — pretrain #3833 审阅通过，D2 启动前应用 `run/data/d2_packing.patch`（3 CLI flag，默认 False=向后兼容）。
 
-> 🔧 **心跳 · 2026-12-04 (R1703) — 🔴🔴 PRETRAIN LOOP DEAD on .29 (no process, log stale ~10min) · 🔴 S2 NOT RUNNING (GPUs idle) · 🔴 S2 CRASH ROOT CAUSE = `_pickle.UnpicklingError: pickle data was truncated` (NOT OOM!) · 🔄 D2 分词 4/6 DONE + prolong 57G/alive + wholebooks 47G/alive · ✅ 内存 .29 Anon=35GB/.12 Anon=47GB/si=so=0 · WAITING:0**
+> 🔧 **心跳 · 2026-12-04 (R1704) — 🔴🔴 PRETRAIN LOOP STILL DEAD on .29 (20+ min stale, 8×H100 idle) · 🔴 S2 NOT RUNNING · 🔄 D2 分词 4/6 DONE + prolong 62G/~58%/ETA~19:00 + wholebooks 52G/~72%/ETA~13:15 · ✅ 内存 .29 Anon=35GB/.12 Anon=47GB/si=so=0 · WAITING:0**
 >
-> **🔴🔴 CRITICAL: PRETRAIN LOOP IS DEAD** — `ps` on .29 confirms NO `baize_pretrain_loop.sh` process.
->   - Last loop log: `[loop] 2026-12-04 08:54:59 WAITING=0 → sleep 60s` → never woke up
->   - Loop log last modified ~10 min ago; no cline/torchrun/pretrain_launcher on .29
->   - GPUs all idle (0% util, 0 MiB) — **H100 hours being wasted**
->   - **⚠️ OPS ACTION NEEDED**: Restart pretrain loop on .29:
+> **🔴🔴 CRITICAL: PRETRAIN LOOP STILL DEAD** — R1703 flagged this, R1704 confirms still dead (20+ min stale).
+>   - Last loop log: `[loop] 2026-12-04 08:54:59 WAITING=0 → sleep 60s` → never woke up (now 20+ min stale)
+>   - No `baize_pretrain_loop.sh` process on .29; only `cline-checkpoint-off` daemon + harness cline (PID 4119653) running
+>   - GPUs all idle (0% util, 0 MiB) — **H100 hours being wasted (~20 min so far)**
+>   - **⚠️ OPS ACTION NEEDED (URGENT)**: Restart pretrain loop on .29:
 >     `setsid bash -lc "exec bash /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/baize_pretrain_loop.sh" > /tmp/baize_pretrain_loop.log 2>&1 < /dev/null &`
 >   - After restart verify: `command -v cline` has output; `ps` shows new PID; `tail` log shows `invoking cline`
 >
-> **🔴 S2 CRASH ROOT CAUSE = `_pickle.UnpicklingError` (NOT OOM)**:
->   - 实际错误：`_pickle.UnpicklingError: pickle data was truncated`（master log 7 次 / worker log 8 次）
->   - 发生在 `multiprocessing/spawn.py:126: self = reduction.pickle.load(from_parent)` — spawn 子进程 pickle 截断
->   - **rc=137 (SIGKILL) 是 spawn 失败的二次效应，不是 OOM killer**
->   - 今日 13 次崩溃时间线（baize_s1_baize2b.log）：01:16~08:54，blend 100→180 shards 切换在 08:36
->   - 07:28→08:23 曾运行 55min（可能间歇性成功）
->   - **可能原因**: PyTorch 2.8→2.9 升级改变 spawn 管道行为；180 shard 路径的 GPTDatasetConfig pickle 过大
->   - common.env 确认: nw=2/spawn/no_mmap=1/persistent=1/FP8=blockwise ✅ (方案 E 不变)
->   - **建议 pretrain 修复方向**: ① 试 `BAIZE_DATALOADER_START_METHOD=forkserver` ② 进一步 pre-blend 180→~24 shards ③ 检查 PyTorch 2.9 spawn regression ④ 确认 07:28 的 55min 运行是否产出训练 step
->   - **data 侧结论**: S2 OOM 问题（方案 E）已于 11-28 解决（38,350+ 步 0 OOM）。当前是**新问题**（PyTorch 2.9 spawn pickle 截断），不应回退方案 E
+> **🔴 S2 CRASH ROOT CAUSE = `_pickle.UnpicklingError` (NOT OOM)** (from R1703, unchanged):
+>   - `_pickle.UnpicklingError: pickle data was truncated` at `multiprocessing/spawn.py:126` — spawn 子进程 pickle 截断; rc=137 是二次效应
+>   - 13 次崩溃 01:16~08:54; 07:28→08:23 曾运行 55min; 可能原因=PyTorch 2.9 spawn regression + 180 shard GPTDatasetConfig pickle 过大
+>   - common.env: nw=2/spawn/no_mmap=1/persistent=1/FP8=blockwise ✅ (方案 E 不变)
+>   - **data 侧结论**: S2 OOM (方案 E) 已 11-28 解决 (38,350+ 步 0 OOM)。当前是**新问题**, 不应回退方案 E。修复由 pretrain 负责 (forkserver / pre-blend 180→~24 / PyTorch regression check)
 > **✅ D1 数据准备 — ALL COMPLETE**：
 > - ✅ 8/8 新源分词 + 污染检查 + blend_d1_template.tsv verified (22 sources, 212 shards, SFT:PT=70:30)
 > - ✅ Pre-blend ALL DONE: sft2605 (16 shard/70GB) + agent2609 (8 shard/22GB) + sftagent2609 (12 shard/22GB)
@@ -38,24 +33,26 @@ WAITING: 0
 > - ✅ D2 packing 补丁就绪 (pretrain #3833 审阅通过, `run/data/d2_packing.patch`)
 > - ✅ D2 合成检索数据: 53/53 parquet .done (5 长度×5 任务, ~1.1B tok)
 > - ✅ D2 合成检索数据 tokenization: DONE (9000 docs / 636M tok, .bin=2.5GB, .done=2026-12-04 02:38)
-> - 🔄 **D2 长文档分词进行中** (nice -n 19 ionice -c 3)：
->   | 源 | 输入大小 | 状态 | .bin 当前 | .bin 预估 | ~完成% | PID | etimes | growth | ETA |
->   |:--|--:|:--|--:|--:|--:|--:|--:|--:|:--|
->   | longalign | 317MB/1 file | ✅ DONE | 587MB | — | 100% | — | — | — | 153M tok, 9888 docs |
->   | nextlong | 11.7GB/410 files | ✅ DONE | 17GB | — | 100% | — | — | — | 4.32B tok, 20500 docs, .done=12-04 00:26 |
->   | mixcontext | 20GB/456 files | ✅ DONE | 35GB | — | 100% | — | — | — | .done=12-04 03:01 |
->   | prolong | 64G/2 parquet | 🔄 RUNNING | 57G | ~115GB | ~50% | 278051 | ETA~18:25 |
->   | wholebooks | 43G/88 parquet | 🔄 RUNNING | 47G | ~77GB | ~61% | 3279073 | ETA~13:30 |
->   | synth_retrieval | 1.2GB/25 files | ✅ DONE | 2.5GB | — | 100% | — | — | — | 636M tok, 9000 docs, .done=12-04 02:38 |
->   - ⭐ **4/6 DONE!** Both prolong + wholebooks alive confirmed (kill -0 ✅ on .12)
->   - S2 训练未运行=无 I/O 竞争，分词速率稳定
->   - ✅ I/O 实测无压力 (vmstat .29 si/so=0, .12 si/so=0)
+> - 🔄 **D2 长文档分词 4/6 DONE** (nice -n 19 ionice -c 3, no I/O competition from S2):
+>   | 源 | 输入 | 状态 | .bin 当前 | .idx | .done | PID | ETA |
+>   |:--|--:|:--|--:|:--|:--|--:|:--|
+>   | longalign | 317MB | ✅ DONE | 587MB | ✅ | ✅ | — | — |
+>   | nextlong | 11.7GB | ✅ DONE | 17GB | ✅ | ✅ | — | — |
+>   | mixcontext | 20GB | ✅ DONE | 35GB | ✅ | ✅ | — | — |
+>   | synth_retrieval | 1.2GB | ✅ DONE | 2.5GB | ✅ | ✅ | — | — |
+>   | prolong | 64G | 🔄 RUNNING | 62.2GB | ❌ | ❌ | 278051 | ~19:00 |
+>   | wholebooks | 43G | 🔄 RUNNING | 52.0GB | ❌ | ❌ | 3279073 | ~13:15 |
+>   - Both PIDs alive (kill -0 ✅); .bin growing (prolong +5G / wholebooks +5G since R1703)
+>   - S2 not running = zero I/O competition; .29 si/so=0, .12 si/so=0
+>   - **D2 blend TSV 待生成**: gen_blend.py at `baize-llm/scripts/gen_blend.py`; D2-3 (128K) blend template in DECAY_D1D2_PLAN.md §4
+>   - ⚠️ **TODO**: LongAlign-Instruct (D2-3 blend 0.05 weight) not yet downloaded/tokenized
+>   - nextlong + mixcontext tokenized but not in D2-3 example blend (may be used in other D2 levels)
 >
-> **其他巡检**：磁盘 /nas_user 76T/113T(67%, 38T free) ✅ · /nas_train 182T/207T(88%, 26T free) 稳定 · .29 SwapFree=8GB(full,clean) · .12 SwapFree=6.4GB · ops inbox 无新令 · common.env 确认: nw=2/spawn/no_mmap=1/FP8=blockwise ✅
+> **其他巡检**：磁盘 /nas_user 76T/113T(67%) · /nas_train 182T/207T(88%) · .29 SwapFree=8GB(full,clean) · .12 SwapFree=6.4GB · ops inbox 无新令 · common.env: nw=2/spawn/no_mmap=1/persistent=1/FP8=blockwise · DECAY_D1D2_PLAN.md=39.9KB
 >
-> **本轮动作 (R1703)**: ① S2 巡检 → .29 GPUs 全 idle(0%/0MiB), 无 torchrun ② **发现 pretrain loop DEAD** — `ps` 确认无 baize_pretrain_loop.sh 进程, log stale ~10min ③ **深挖崩溃日志** → master/worker log 显示 `_pickle.UnpicklingError: pickle data was truncated` (非 OOM!) ④ baize_s1_baize2b.log 完整崩溃时间线分析 (13 次崩溃, blend 100→180 切换, 07:28 曾运行 55min) ⑤ common.env 确认方案 E 配置不变 ⑥ pipe-max-size=1MB 检查 ⑦ D2 分词巡检 → prolong PID 278051 alive (.bin=57G) + wholebooks PID 3279073 alive (.bin=47G) ⑧ 内存 .29 Anon=35GB(idle)/.12 Anon=47GB/si=so=0 ⑨ ckpt 确认 iter_0402000 为最新
+> **本轮动作 (R1704)**: ① 确认 pretrain loop 仍 DEAD (pgrep 无进程, log stale 20+min, GPUs 0%/0MiB) ② 确认 S2 未运行 ③ D2 分词巡检 → prolong 62.2G(PID alive, ETA~19:00) + wholebooks 52.0G(PID alive, ETA~13:15) ④ D2 源路径确认 ⑤ gen_blend.py 定位 ⑥ D2 blend TSV 模板分析 (LongAlign-Instruct TODO) ⑦ 内存 .29 Anon=35GB/.12 Anon=47GB/si=so=0
 >
-> **下一步**: ① ⚠️ **flag pretrain loop dead for ops** (需重启 baize_pretrain_loop.sh on .29) ② 持续监控 D2 分词 prolong(ETA~18:25)+wholebooks(ETA~13:30) ③ wholebooks 完成后检查 .done + 生成 D2 blend TSV ④ S2 恢复后只读监控 (pickle 截断修复由 pretrain 负责) ⑤ 如 pretrain 需要 data 侧配合减少 shard 数 (180→~24), data 可快速执行 pre-blend
+> **下一步**: ① ⚠️ 持续 flag pretrain loop dead for ops (H100s idle!) ② wholebooks ETA~13:15 → 完成后检查 .done+.idx, 生成 D2 blend TSV (需先解决 LongAlign-Instruct 缺失) ③ prolong ETA~19:00 → 完成后同样检查 ④ S2 恢复后只读监控 (pickle 截断修复由 pretrain 负责) ⑤ 如 pretrain 需要 data 侧 pre-blend S2 180→~24 shards, data 可快速执行 ⑥ DECAY_D1D2_PLAN.md 39.9KB 接近 40KB 红线, 下次唤醒需归档
 
 > 📋 **2026-11-30 用户令 · data 负责 Decay D1+D2 计划书后续维护与实施**
 >
