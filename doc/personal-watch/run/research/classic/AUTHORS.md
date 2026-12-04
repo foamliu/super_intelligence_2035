@@ -6,7 +6,8 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
-> **当前计数（2026-12-05 00:0x · r343）**：作者 **586** 人（编号最大 **586**）· X 已核验 **214**（本轮 **+1**：`@angeloskath` 双源〔本人主页 <https://angeloskath.github.io/> `href` + 代理抓 `x.com/angeloskath` `200`，`og:title`=`Angelos Katharopoulos (@angeloskath) on X`、bio 含 `Machine Learning Research @Apple. Previously PhD student at @idiap_ch and @EPFL`〕；Yang Liu 同名多、Irina Higgins `@IrinaHiggins` bio 无机构强绑定 ⇒ 记「未找到 / 待核」，不猜）· 已发信 **263**（台账 #1–#263；本轮 **+2**：#262 Melissa Z. Pan 英文〔HarnessTax `2612.05657`，A 轨 r343，一作，UC Berkeley〕· #263 Jiale Liu 中文〔CADAgentBench `2612.06015`，A 轨 r343，一作，Penn State〕；今日 **2/12**）· 实质回信 **9 封 / 8 位作者**（送达口径 9/244 ≈3.69%；IMAP 只读 INBOX **83**，`SINCE 04-Dec-2026` = **2**：`[82]` 已知 #257 退信 + `[83]` 阿里云备案通知〔非回信、非退信〕⇒ **0 新实质回信、0 新退信**；退信 **18**；累计 实质9+自动1+退信18+无应答32+未到期203=263 ✔）· 本轮新增 3 人（Angelos Katharopoulos / Yang Liu / Irina Higgins）
+> **当前计数（2026-12-05 03:0x · r344）**：作者 **589** 人（编号最大 **589**）· X 已核验 **217**（本轮 **+3**：`@sameer_` 双源〔本人主页 <https://sameersingh.org/> 外链 + 代理抓 `x.com/sameer_` `200`，`og:title`=`Sameer Singh (@sameer_) on X`、`og:description`=`Safety at @AIatMeta and Prof at @UCIrvine, prev Cofounder @SpiffyAI ... reliable LLMs ...`〕；`@GabiStanovsky` 双源〔本人主页 <https://gabrielstanovsky.github.io/> 外链 + 代理抓 `x.com/GabiStanovsky` `200`，`og:title`=`Gabriel Stanovsky (@GabiStanovsky) on X`、`og:description`=`Associate Professor at @CseHuji`〕；`@nlpmattg` 单源〔`x.com/nlpmattg` `200`，`og:title`=`Matt Gardner (@nlpmattg) on X`、bio 含 `MTS at @MicrosoftAI ... @allen_ai` 佐证，本人主页未见 X 外链〕；Iryna Gurevych `@IrynaGurevych` 名称匹配但 13 followers、无机构 bio ⇒ 待核不认定；`@ilijar` 实为 Ilija Radakovic、`@pdollar` 实为他人 ⇒ 不猜、不认定）· 已发信 **264**（台账 #1–#264；本轮 **+1**：#264 Sameer Singh 英文〔DROP `1903.00161`，B 轨 #624，共同作者 / UC Irvine 教授，A 级 `sameer@uci.edu`〔本人主页 <https://sameersingh.org/> 明文〕，`SENT OK 03:07:05`〕；今日 **3/12**）· 实质回信 **9 封 / 8 位作者**（送达口径 9/245 ≈3.67%；IMAP 只读 INBOX **85**，`SINCE 04-Dec-2026` = **4**：`[82]` 已知 #257 退信 + `[83]` 阿里云备案通知 + `[84]` Supervisely 推广 + `[85]` Ollama 推广〔后两封为营销，非回信、非退信〕⇒ **0 新实质回信、0 新退信**；退信 **18**；累计 实质9+自动1+退信18+无应答32+未到期204=264 ✔）· 本轮新增 3 人（Sameer Singh / Gabriel Stanovsky / Matt Gardner）
+> **当前计数（前一 · 2026-12-05 00:0x · r343）**：作者 **586** 人（编号最大 **586**）· X 已核验 **214**（本轮 **+1**：`@angeloskath` 双源〔本人主页 <https://angeloskath.github.io/> `href` + 代理抓 `x.com/angeloskath` `200`，`og:title`=`Angelos Katharopoulos (@angeloskath) on X`、bio 含 `Machine Learning Research @Apple. Previously PhD student at @idiap_ch and @EPFL`〕；Yang Liu 同名多、Irina Higgins `@IrinaHiggins` bio 无机构强绑定 ⇒ 记「未找到 / 待核」，不猜）· 已发信 **263**（台账 #1–#263；本轮 **+2**：#262 Melissa Z. Pan 英文〔HarnessTax `2612.05657`，A 轨 r343，一作，UC Berkeley〕· #263 Jiale Liu 中文〔CADAgentBench `2612.06015`，A 轨 r343，一作，Penn State〕；今日 **2/12**）· 实质回信 **9 封 / 8 位作者**（送达口径 9/244 ≈3.69%；IMAP 只读 INBOX **83**，`SINCE 04-Dec-2026` = **2**：`[82]` 已知 #257 退信 + `[83]` 阿里云备案通知〔非回信、非退信〕⇒ **0 新实质回信、0 新退信**；退信 **18**；累计 实质9+自动1+退信18+无应答32+未到期203=263 ✔）· 本轮新增 3 人（Angelos Katharopoulos / Yang Liu / Irina Higgins）
 > **当前计数（前一 · 2026-12-04 21:0x · r342）**：作者 **583** 人（编号最大 **583**）· X 已核验 **213**（本轮 **+1**：`@natanielruizg` 双源〔本人主页 <https://natanielruiz.github.io/> `href` + 代理抓 `x.com/natanielruizg` `200`，`og:title`=`Nataniel Ruiz (@natanielruizg) on X`、`og:description` bio 含 `author of dreambooth`〕；Han Zhang 同名人多、Yada Pruksachatkun 未定位强绑定 handle ⇒ 记「未找到 X」，不猜）· 已发信 **261**（台账 #1–#261；本轮 **+0**：今日 **12/12** 已达硬上限 ⇒ 只建档、不下发）· 实质回信 **9 封 / 8 位作者**（送达口径 9/242 ≈3.72%；IMAP 只读 INBOX **86**，`SINCE 04-Dec-2026` = **2**：`[85]` 已知 #257 退信 + `[86]` 阿里云备案通知〔非回信、非退信〕⇒ **0 新实质回信、0 新退信**；退信 **18**；累计 实质9+自动1+退信18+无应答32+未到期201=261 ✔）· 本轮新增 3 人（Han Zhang / Nataniel Ruiz / Yada Pruksachatkun）
 > **当前计数（前一 · 2026-12-04 18:0x · r341）**：作者 **580** 人（编号最大 **580**）· X 已核验 **212**（本轮 **+1**：`@ch402`〔`og:title`=`Chris Olah (@ch402) on X` + `og:description`=`Reverse engineering neural networks at @AnthropicAI ...`〕；同论文另核 `@nelhage`（Nelson Elhage，`200`）与 `@AmandaAskell`（Amanda Askell，`200`），见 #578/#579 备注；Deep Ganguli `@DeepGanguli` 实测 **404**、Can Xu 未定位 ⇒ 记「未找到 X」，不猜）· 已发信 **261**（台账 #1–#261；本轮 **+0**：今日 **12/12** 已达硬上限 ⇒ 只建档、不下发）· 实质回信 **9 封 / 8 位作者**（送达口径 9/242 ≈3.72%；IMAP 只读 INBOX **86**，`SINCE 04-Dec-2026` = **2**：`[85]` 已知 #257 退信 + `[86]` 阿里云备案通知〔非回信、非退信〕⇒ **0 新实质回信、0 新退信**；退信 **18**；累计 实质9+自动1+退信18+无应答32+未到期201=261 ✔）· 本轮新增 3 人（Chris Olah / Deep Ganguli / Can Xu）
 > **当前计数（前一 · 2026-12-04 15:0x · r340）**：作者 **577** 人（编号最大 **577**）· X 已核验 **211**（本轮 **+1**：`@Muennighoff` 双源〔`og:title`=`Niklas Muennighoff (@Muennighoff) on X` + `og:description`=`ai/llms`〕；Wayne Xin Zhao 的 `x.com/WayneXinZhao` 实测 **404** ⇒ 记「未找到 X」，不猜；Jingfeng Yang 未找到 ⇒ 不猜）· 已发信 **261**（台账 #1–#261；本轮 **+2**：#260 Wayne Xin Zhao 中文〔LLM Survey `2303.18223`，B 轨 #612，Renmin University of China〕· #261 Niklas Muennighoff 英文〔OctoPack `2308.07124`，B 轨 #613，BigCode〕；今日 **12/12**，达每日硬上限）· 实质回信 **9 封 / 8 位作者**（送达口径 9/242 ≈3.72%；IMAP 只读 INBOX **85**，`SINCE 04-Dec-2026` = **1** 为已知 #257 退信 ⇒ **0 新实质回信、0 新退信**；退信 **18**；累计 实质9+自动1+退信18+无应答32+未到期201=261 ✔）· 本轮新增 3 人（Wayne Xin Zhao / Niklas Muennighoff / Jingfeng Yang）
@@ -8133,3 +8134,42 @@
 | X 账号 | **待核，不认定**（`x.com/irinahiggins` 返回 `200`、`og:title`=`Irina Higgins (@IrinaHiggins) on X`，但 bio 无 DeepMind/机构字样、仅 115 followers ⇒ 无强绑定，不作已核验） |
 | 状态 | **待跟踪**（本轮未发信） |
 | 备注 | 语言=**英文**。解耦表征 / 容量退火对 **vision/pretrain** 相关。 |
+
+### 587. Sameer Singh
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Sameer Singh（`语言=英文(判据=印度裔姓名族属 + 美国 UC Irvine；无中日韩信号)`） |
+| 机构 | **UC Irvine**（Bren School of ICS 教授）；另 Meta AI（安全方向，X bio 自述） |
+| 代表论文 | DROP: A Reading Comprehension Benchmark Requiring Discrete Reasoning Over Paragraphs（arXiv `1903.00161`，B 轨 **#624**，**共同作者**，2019） |
+| 邮箱 | **`sameer@uci.edu`**（本人主页 <https://sameersingh.org/> 明文，A 级；同页亦写 `sameer{AT}uci.edu`） |
+| 主页 | **`https://sameersingh.org/`**（`200` / 62,878 B；页内含 `twitter.com/sameer_` 外链） |
+| X 账号 | **`@sameer_`**（双源：本人主页 `href` + 代理抓 `x.com/sameer_` `200`，`og:title`=`Sameer Singh (@sameer_) on X`、`og:description`=`Safety at @AIatMeta and Prof at @UCIrvine, prev Cofounder @SpiffyAI ... reliable LLMs ...`） |
+| 状态 | **已发信**（#264，2026-12-05 03:07:05，DROP 离散推理评测，英文 195 词） |
+| 备注 | 语言=**英文**（印度裔姓名族属 + 美国机构）。离散推理 / 评测可靠性与安全对 **harness/posttrain/designflow** 相关。 |
+
+### 588. Gabriel Stanovsky
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Gabriel Stanovsky（`语言=英文(判据=希伯来 / 以色列姓名族属 + 以色列 Hebrew University)`） |
+| 机构 | **Hebrew University of Jerusalem**（CSE 副教授，X bio 自述 `Associate Professor at @CseHuji`） |
+| 代表论文 | DROP: A Reading Comprehension Benchmark Requiring Discrete Reasoning Over Paragraphs（arXiv `1903.00161`，B 轨 **#624**，**第四作者**，2019） |
+| 邮箱 | **`gabriel.stanovsky@mail.huji.ac.il`**（本人主页 <https://gabrielstanovsky.github.io/> 明文，A 级；同页亦给 `gabis@cs.huji.ac.il`） |
+| 主页 | **`https://gabrielstanovsky.github.io/`**（`200` / 80,419 B；页内含 `twitter.com/GabiStanovsky` 外链） |
+| X 账号 | **`@GabiStanovsky`**（双源：本人主页 `href` + 代理抓 `x.com/GabiStanovsky` `200`，`og:title`=`Gabriel Stanovsky (@GabiStanovsky) on X`、`og:description`=`Associate Professor at @CseHuji`） |
+| 状态 | **待跟踪**（本轮未发；同论文已发 #264，守「同一论文 ≤1」） |
+| 备注 | 语言=**英文**。语义解析 / 离散推理评测对 **harness/designflow** 相关。 |
+
+### 589. Matt Gardner
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Matt Gardner（`语言=英文(判据=英语姓名族属 + 美国 AI2 / Microsoft AI)`） |
+| 机构 | **Microsoft AI**（X bio 自述 `MTS at @MicrosoftAI`）；DROP 论文时为 **Allen Institute for AI（AI2）** |
+| 代表论文 | DROP: A Reading Comprehension Benchmark Requiring Discrete Reasoning Over Paragraphs（arXiv `1903.00161`，B 轨 **#624**，**末位作者**，2019） |
+| 邮箱 | **未找到**（`matt-gardner.github.io` 本轮 `200` 但未见明文个人邮箱；不猜） |
+| 主页 | **`https://matt-gardner.github.io/`**（`200` / 5,048 B；未见 X 外链） |
+| X 账号 | **`@nlpmattg`**（单源：代理抓 `x.com/nlpmattg` `200`，`og:title`=`Matt Gardner (@nlpmattg) on X`、`og:description`=`MTS at @MicrosoftAI. Formerly at @ScaledCognition, Semantic Machines, @allen_ai (@ai2_allennlp, #nlphighlights).` ⇒ Allen AI 经历佐证） |
+| 状态 | **待跟踪**（本轮未发；同论文已发 #264，守「同一论文 ≤1」） |
+| 备注 | 语言=**英文**。阅读理解 / 基准构建与评测工具对 **harness/data** 相关。 |
