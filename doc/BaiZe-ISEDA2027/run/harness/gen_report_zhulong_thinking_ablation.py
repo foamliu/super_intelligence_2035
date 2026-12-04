@@ -94,6 +94,15 @@ tr:nth-child(even) {{ background: #f4f7fa; }}
   旧 none 数据已作废；五臂彻底隔离；gw_proxy 端口复用不重启；空 patch 且 rc≠0 记 infra。
   Pass% = resolved / 500。Missing = 500 - eval_n（空 patch 未进入 eval）。
 </div>
+<h2>核心结论</h2>
+<div class="obs" style="background:#e6f7ff;border-left-color:#1890ff">
+<p><strong>1. 推荐low为线上默认配置：token节省27%，仅牺牲2.6pp通过率，性价比最优</strong><br>
+low 310题/103M vs none 323题/142M，省39M token换-13题（-2.6pp）；low vs none McNemar p=0.066，通过率差异不显著。</p>
+<p><strong>2. medium在低token区间内通过率最优，适合对质量有一定要求的场景：327题/145M，比low多解17题仅多花42M token</strong><br>
+medium vs low McNemar p=0.011，通过率显著高于low；medium vs none无显著差异（p=0.78），但多解4题仅多花3M token。</p>
+<p><strong>3. high通过率最高（71.6%）但token代价10倍不可接受；xhigh不升反降，过度thinking有害</strong><br>
+high=1.63B token，是low的16倍，每多解1题需42M token；xhigh 307题 &lt; none 323题，medium vs xhigh显著（p=0.020），呈倒U型。</p>
+</div>
 <h2>主表：五臂 Pass@1 与 Token 成本</h2>
 <table>
 <thead><tr><th>thinking</th><th>Resolved</th><th>Pass@1</th><th>Eval N</th><th>Missing</th>
