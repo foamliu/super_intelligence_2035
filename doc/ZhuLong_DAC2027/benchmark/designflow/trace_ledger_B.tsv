@@ -2075,3 +2075,4 @@ a36vu					parked		2026-12-03 13:05	r1745: a36vu real session (39msgs) = Aether v
 1796177574910_i24a1.messages.json	vincentz	hfeg0pkn005	577	spice_sim	parked		2026-12-05 04:40	NFS purge 20261205, fresh in eda_trace_20261205, hspice=519 netlist=31, vincentz pure spice, un-park when NFS recovers
 1796364913980_lha3c.messages.json	joeyl	hfeg0pkn002	186	spice_sim	parked		2026-12-05 04:40	NFS purge 20261205, fresh in eda_trace_20261205, hspice=128 netlist=46, joeyl pure spice, un-park when NFS recovers
 1796021291959_kwbc0	adaml	hfhds201	188	spice_sim	case	EDA-Eval-DesignFlow-DelvtoParamAcceptProbe-001	2026-12-05 06:08	
+1796201460358_7a6ku.messages.json	alan17z	hfhds201	225	characterization	case	EDA-Eval-DesignFlow-IbisT2bBiasConfig-001	2026-12-05 06:39	
