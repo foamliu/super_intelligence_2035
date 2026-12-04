@@ -6,7 +6,8 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
-> **当前计数（2026-12-05 03:0x · r344）**：作者 **589** 人（编号最大 **589**）· X 已核验 **217**（本轮 **+3**：`@sameer_` 双源〔本人主页 <https://sameersingh.org/> 外链 + 代理抓 `x.com/sameer_` `200`，`og:title`=`Sameer Singh (@sameer_) on X`、`og:description`=`Safety at @AIatMeta and Prof at @UCIrvine, prev Cofounder @SpiffyAI ... reliable LLMs ...`〕；`@GabiStanovsky` 双源〔本人主页 <https://gabrielstanovsky.github.io/> 外链 + 代理抓 `x.com/GabiStanovsky` `200`，`og:title`=`Gabriel Stanovsky (@GabiStanovsky) on X`、`og:description`=`Associate Professor at @CseHuji`〕；`@nlpmattg` 单源〔`x.com/nlpmattg` `200`，`og:title`=`Matt Gardner (@nlpmattg) on X`、bio 含 `MTS at @MicrosoftAI ... @allen_ai` 佐证，本人主页未见 X 外链〕；Iryna Gurevych `@IrynaGurevych` 名称匹配但 13 followers、无机构 bio ⇒ 待核不认定；`@ilijar` 实为 Ilija Radakovic、`@pdollar` 实为他人 ⇒ 不猜、不认定）· 已发信 **264**（台账 #1–#264；本轮 **+1**：#264 Sameer Singh 英文〔DROP `1903.00161`，B 轨 #624，共同作者 / UC Irvine 教授，A 级 `sameer@uci.edu`〔本人主页 <https://sameersingh.org/> 明文〕，`SENT OK 03:07:05`〕；今日 **3/12**）· 实质回信 **9 封 / 8 位作者**（送达口径 9/245 ≈3.67%；IMAP 只读 INBOX **85**，`SINCE 04-Dec-2026` = **4**：`[82]` 已知 #257 退信 + `[83]` 阿里云备案通知 + `[84]` Supervisely 推广 + `[85]` Ollama 推广〔后两封为营销，非回信、非退信〕⇒ **0 新实质回信、0 新退信**；退信 **18**；累计 实质9+自动1+退信18+无应答32+未到期204=264 ✔）· 本轮新增 3 人（Sameer Singh / Gabriel Stanovsky / Matt Gardner）
+> **当前计数（2026-12-05 06:0x · r345）**：作者 **592** 人（编号最大 **592**）· X 已核验 **220**（本轮 **+3**，均双源/佐证：`@tqchenml`〔本人主页 <https://tqchen.com/> 外链 + `x.com/tqchenml` `200`，`og:description`=`AssocProf @CarnegieMellon. Distinguished Eng @NVIDIA. Creator of @XGBoostProject, @ApacheTVM...`〕；`@guestrin`〔`x.com/guestrin` `200`，`og:description`=`@Stanford Prof. @Noeri_AI Co-CEO... Co-author of XGBoost, LIME, TextGrad, Alpaca, TVM, GraphLab.`〕；`@bneyshabur`〔本人主页 <https://neyshabur.net/> 外链 + `x.com/bneyshabur` `200`，`og:description`=`Co-Founder & CEO @mirendil ... Past: co-led Discovery team @AnthropicAI & Blueshift team @GoogleDeepMind`〕）· 已发信 **266**（台账 #1–#266；本轮 **+2**：#265 Carlos Guestrin 英文〔梯度检查点 `1604.06174`，B 轨 #629，末位作者 / Stanford，沿用 #191 A 级 `guestrin@stanford.edu`〕· #266 Behnam Neyshabur 英文〔SAM `2010.01412`，B 轨 #628，末位作者，A 级 `bneyshabur@gmail.com`〔本人主页明文〕〕；今日 **5/12**；Tianqi Chen 已于 #191 发过 XGBoost ⇒ 本论文不再发〔同作者 ≤1〕）· 实质回信 **9 封 / 8 位作者**（送达口径 9/245 ≈3.67%；IMAP 只读 INBOX **85**，`SINCE 04-Dec-2026` = **4** 均已知〔#257 退信 + 阿里云备案 + 2 封营销〕⇒ **0 新实质回信、0 新退信**；退信 **18**；累计 实质9+自动1+退信18+无应答32+未到期206=266 ✔）· 本轮新增 3 人（Tianqi Chen / Carlos Guestrin / Behnam Neyshabur）
+> **当前计数（前一 · 2026-12-05 03:0x · r344）**：作者 **589** 人（编号最大 **589**）· X 已核验 **217**（本轮 **+3**：`@sameer_` 双源〔本人主页 <https://sameersingh.org/> 外链 + 代理抓 `x.com/sameer_` `200`，`og:title`=`Sameer Singh (@sameer_) on X`、`og:description`=`Safety at @AIatMeta and Prof at @UCIrvine, prev Cofounder @SpiffyAI ... reliable LLMs ...`〕；`@GabiStanovsky` 双源〔本人主页 <https://gabrielstanovsky.github.io/> 外链 + 代理抓 `x.com/GabiStanovsky` `200`，`og:title`=`Gabriel Stanovsky (@GabiStanovsky) on X`、`og:description`=`Associate Professor at @CseHuji`〕；`@nlpmattg` 单源〔`x.com/nlpmattg` `200`，`og:title`=`Matt Gardner (@nlpmattg) on X`、bio 含 `MTS at @MicrosoftAI ... @allen_ai` 佐证，本人主页未见 X 外链〕；Iryna Gurevych `@IrynaGurevych` 名称匹配但 13 followers、无机构 bio ⇒ 待核不认定；`@ilijar` 实为 Ilija Radakovic、`@pdollar` 实为他人 ⇒ 不猜、不认定）· 已发信 **264**（台账 #1–#264；本轮 **+1**：#264 Sameer Singh 英文〔DROP `1903.00161`，B 轨 #624，共同作者 / UC Irvine 教授，A 级 `sameer@uci.edu`〔本人主页 <https://sameersingh.org/> 明文〕，`SENT OK 03:07:05`〕；今日 **3/12**）· 实质回信 **9 封 / 8 位作者**（送达口径 9/245 ≈3.67%；IMAP 只读 INBOX **85**，`SINCE 04-Dec-2026` = **4**：`[82]` 已知 #257 退信 + `[83]` 阿里云备案通知 + `[84]` Supervisely 推广 + `[85]` Ollama 推广〔后两封为营销，非回信、非退信〕⇒ **0 新实质回信、0 新退信**；退信 **18**；累计 实质9+自动1+退信18+无应答32+未到期204=264 ✔）· 本轮新增 3 人（Sameer Singh / Gabriel Stanovsky / Matt Gardner）
 > **当前计数（前一 · 2026-12-05 00:0x · r343）**：作者 **586** 人（编号最大 **586**）· X 已核验 **214**（本轮 **+1**：`@angeloskath` 双源〔本人主页 <https://angeloskath.github.io/> `href` + 代理抓 `x.com/angeloskath` `200`，`og:title`=`Angelos Katharopoulos (@angeloskath) on X`、bio 含 `Machine Learning Research @Apple. Previously PhD student at @idiap_ch and @EPFL`〕；Yang Liu 同名多、Irina Higgins `@IrinaHiggins` bio 无机构强绑定 ⇒ 记「未找到 / 待核」，不猜）· 已发信 **263**（台账 #1–#263；本轮 **+2**：#262 Melissa Z. Pan 英文〔HarnessTax `2612.05657`，A 轨 r343，一作，UC Berkeley〕· #263 Jiale Liu 中文〔CADAgentBench `2612.06015`，A 轨 r343，一作，Penn State〕；今日 **2/12**）· 实质回信 **9 封 / 8 位作者**（送达口径 9/244 ≈3.69%；IMAP 只读 INBOX **83**，`SINCE 04-Dec-2026` = **2**：`[82]` 已知 #257 退信 + `[83]` 阿里云备案通知〔非回信、非退信〕⇒ **0 新实质回信、0 新退信**；退信 **18**；累计 实质9+自动1+退信18+无应答32+未到期203=263 ✔）· 本轮新增 3 人（Angelos Katharopoulos / Yang Liu / Irina Higgins）
 > **当前计数（前一 · 2026-12-04 21:0x · r342）**：作者 **583** 人（编号最大 **583**）· X 已核验 **213**（本轮 **+1**：`@natanielruizg` 双源〔本人主页 <https://natanielruiz.github.io/> `href` + 代理抓 `x.com/natanielruizg` `200`，`og:title`=`Nataniel Ruiz (@natanielruizg) on X`、`og:description` bio 含 `author of dreambooth`〕；Han Zhang 同名人多、Yada Pruksachatkun 未定位强绑定 handle ⇒ 记「未找到 X」，不猜）· 已发信 **261**（台账 #1–#261；本轮 **+0**：今日 **12/12** 已达硬上限 ⇒ 只建档、不下发）· 实质回信 **9 封 / 8 位作者**（送达口径 9/242 ≈3.72%；IMAP 只读 INBOX **86**，`SINCE 04-Dec-2026` = **2**：`[85]` 已知 #257 退信 + `[86]` 阿里云备案通知〔非回信、非退信〕⇒ **0 新实质回信、0 新退信**；退信 **18**；累计 实质9+自动1+退信18+无应答32+未到期201=261 ✔）· 本轮新增 3 人（Han Zhang / Nataniel Ruiz / Yada Pruksachatkun）
 > **当前计数（前一 · 2026-12-04 18:0x · r341）**：作者 **580** 人（编号最大 **580**）· X 已核验 **212**（本轮 **+1**：`@ch402`〔`og:title`=`Chris Olah (@ch402) on X` + `og:description`=`Reverse engineering neural networks at @AnthropicAI ...`〕；同论文另核 `@nelhage`（Nelson Elhage，`200`）与 `@AmandaAskell`（Amanda Askell，`200`），见 #578/#579 备注；Deep Ganguli `@DeepGanguli` 实测 **404**、Can Xu 未定位 ⇒ 记「未找到 X」，不猜）· 已发信 **261**（台账 #1–#261；本轮 **+0**：今日 **12/12** 已达硬上限 ⇒ 只建档、不下发）· 实质回信 **9 封 / 8 位作者**（送达口径 9/242 ≈3.72%；IMAP 只读 INBOX **86**，`SINCE 04-Dec-2026` = **2**：`[85]` 已知 #257 退信 + `[86]` 阿里云备案通知〔非回信、非退信〕⇒ **0 新实质回信、0 新退信**；退信 **18**；累计 实质9+自动1+退信18+无应答32+未到期201=261 ✔）· 本轮新增 3 人（Chris Olah / Deep Ganguli / Can Xu）
@@ -8173,3 +8174,42 @@
 | X 账号 | **`@nlpmattg`**（单源：代理抓 `x.com/nlpmattg` `200`，`og:title`=`Matt Gardner (@nlpmattg) on X`、`og:description`=`MTS at @MicrosoftAI. Formerly at @ScaledCognition, Semantic Machines, @allen_ai (@ai2_allennlp, #nlphighlights).` ⇒ Allen AI 经历佐证） |
 | 状态 | **待跟踪**（本轮未发；同论文已发 #264，守「同一论文 ≤1」） |
 | 备注 | 语言=**英文**。阅读理解 / 基准构建与评测工具对 **harness/data** 相关。 |
+
+### 590. Tianqi Chen（陈天奇）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Tianqi Chen（`语言=中文(判据=华人姓名族属〔陈天奇〕+ CMU 机构；姓名族属优先)`） |
+| 机构 | **Carnegie Mellon University**（Machine Learning & CS 副教授）；NVIDIA Distinguished Engineer；XGBoost / TVM / MXNet 作者 |
+| 代表论文 | Training Deep Nets with Sublinear Memory Cost（arXiv `1604.06174`，B 轨 **#629**，**一作**，2016）· XGBoost `1603.02754`（B 轨 **#458**） |
+| 邮箱 | **`tqchen@cmu.edu`**（本人主页 <https://tqchen.com/> 明文 `Email : tqchen at cmu dot edu`，A 级） |
+| 主页 | **`https://tqchen.com/`** / `https://tqchen.github.io/`（`200` / 6,008 B；页内含 `twitter.com/tqchenml` 外链） |
+| X 账号 | **`@tqchenml`**（双源：本人主页 `href` + 代理抓 `x.com/tqchenml` `200`，`og:title`=`Tianqi Chen (@tqchenml) on X`、`og:description`=`AssocProf @CarnegieMellon. Distinguished Eng @NVIDIA. Creator of @XGBoostProject, @ApacheTVM...`） |
+| 状态 | **已发信**（#191，2026-11-28，XGBoost `1603.02754`，中文 279 字）；本论文不再发（同作者 ≤1） |
+| 备注 | 语言=**中文**。训练系统 / 显存优化 / 编译器对 **pretrain/zhulong** 直接相关；#1617 已覆盖，守「同作者 ≤1」。 |
+
+### 591. Carlos Guestrin
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Carlos Guestrin（`语言=英文(判据=巴西裔 / 英语姓名 + 美国 Stanford)`） |
+| 机构 | **Stanford University**（教授）；@Noeri_AI Co-CEO；前 Apple Sr Dir of AI；XGBoost / LIME / TextGrad / TVM 共同作者 |
+| 代表论文 | Training Deep Nets with Sublinear Memory Cost（arXiv `1604.06174`，B 轨 **#629**，**末位作者**，2016）· XGBoost `1603.02754`（B 轨 **#458**） |
+| 邮箱 | **`guestrin@stanford.edu`**（沿用 #191 台账记录的 A 级核验；⚠️ 本轮 <https://profiles.stanford.edu/carlos-guestrin> `200` 与 <https://homes.cs.washington.edu/~guestrin/> `200` 均未见明文邮箱，未在本轮独立复核，标「沿用」） |
+| 主页 | **`https://homes.cs.washington.edu/~guestrin/`**（`200` / 41,047 B；无明文邮箱） |
+| X 账号 | **`@guestrin`**（代理抓 `x.com/guestrin` `200`，`og:title`=`Carlos Guestrin (@guestrin) on X`、`og:description`=`@Stanford Prof. @Noeri_AI Co-CEO. National Acad of Eng. Frm Sr Dir AI @Apple. Co-author of XGBoost, LIME, TextGrad, Alpaca, TVM, GraphLab.`） |
+| 状态 | **已发信**（#265，2026-12-05，梯度检查点 `1604.06174`，英文；见台账） |
+| 备注 | 语言=**英文**。内存 / 训练系统 / 可扩展 ML 对 **pretrain/zhulong** 相关。 |
+
+### 592. Behnam Neyshabur
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Behnam Neyshabur（`语言=英文(判据=伊朗/波斯裔姓名 + 美国机构；无中日韩信号)`） |
+| 机构 | **Mirendil**（Co-Founder & CEO）；前 **Anthropic** Research Scientist（co-led Discovery team）、Blueshift/Google DeepMind；论文时为 Google Research |
+| 代表论文 | Sharpness-Aware Minimization for Efficiently Improving Generalization（arXiv `2010.01412`，B 轨 **#628**，**末位作者**，ICLR 2021） |
+| 邮箱 | **`bneyshabur@gmail.com`**（本人主页 <https://neyshabur.net/> 明文 `bneyshabur(at)gmail.com`，A 级） |
+| 主页 | **`https://neyshabur.net/`**（`200` / 33,804 B；页内含 `twitter.com/bneyshabur` 外链） |
+| X 账号 | **`@bneyshabur`**（双源：本人主页外链 + 代理抓 `x.com/bneyshabur` `200`，`og:title`=`Behnam Neyshabur (@bneyshabur) on X`、`og:description`=`Co-Founder & CEO @mirendil 💼 Past: co-led Discovery team @AnthropicAI & Blueshift team @GoogleDeepMind...`） |
+| 状态 | **已发信**（#266，2026-12-05，SAM `2010.01412`，英文；见台账） |
+| 备注 | 语言=**英文**。优化 / 泛化 / 锐度对 **pretrain/posttrain** 相关。 |
