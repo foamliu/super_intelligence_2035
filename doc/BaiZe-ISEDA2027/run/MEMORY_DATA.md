@@ -2,45 +2,37 @@
 
 WAITING: 0
 
-> 🔧 **心跳 · 2026-12-04 (R1723, 13:18) — ⚠️ S2 RUNNING WITH WRONG CONFIG (spawn+nw=3 by pretrain, will OOM ~13:30) · SHARD MERGE 9/10 DONE (code_l2 ✅, stackv3_filt 5/10 ETA~14:25) · 120-shard TSV ready · pretrain loop DEAD**
+> 🔧 **心跳 · 2026-12-04 (R1724, 13:33) — ✅ KILLED wrong spawn+nw=3 training (by data) · GPUs FREE · MEM recovered (Anon 6G/.29) · stackv3_filt merge 6/10 (s006 started, ETA~14:23) · deploy script ready · WAITING:0**
 
-> **🔴 CRITICAL: S2 was restarted by pretrain at 13:10 with spawn+nw=3 (WRONG config)**：
-> - pretrain 在 loop 死前最后一轮启动了 `train.sh s1`，环境变量被覆盖为 `BAIZE_NUM_WORKERS=3 BAIZE_DATALOADER_START_METHOD=spawn BAIZE_PERSISTENT_WORKERS=1`
-> - common.env 本身仍是 S1 stable（nw=8/fork/pw=0），但 pretrain 在调用前用 inline env 覆盖了
-> - **内存急速攀升**（spawn 根因再现）：.29 AnonPages 34→164→328→598GB（~130GB/min），.12 AnonPages 668GB
-> - **预计 ~13:25-13:30 OOM 崩溃**（与之前 5 次 spawn 崩溃同模式：rc=137）
-> - **这是 pretrain 的错误操作**，不是 data 的实验。data 的计划是 fork+nw=8 + 120 shard
-
-> **本轮关键动作 (R1723)**：
-> 1. **Shard merge 9/10 DONE**：
->    - ✅ DONE 9/10：finemath · megamath_pb · math_l3 · ufw_l1_en_hq · code_l3 · math_l1 · nemotron · megamath_web · **code_l2**(10/10 bin+idx, process exited)
->    - 🔄 stackv3_filt: 5/10 bin(1.15TB/1.8TB), s004 in progress, ~13 min/shard, ETA ~14:25 **(唯一剩余瓶颈)**
->    - 输出：`/nas_user/app.e0031982/datasets/pre-blend-120/`（6.3TB / 预计 ~7.1TB）
-> 2. **120 shard TSV ready**: `blend_s2_preblend_120.tsv`（12 sources, 120 shards, prop=1.0, predicted step=7.21s）
-> 3. **S2 训练状态**（spawn+nw=3 by pretrain, WRONG config）：
->    - iter 402000 resume, 180 shards, seed=1234
->    - 0 steps produced（仍在初始化 CUDA/TE）
->    - AnonPages .29=598G/.12=668G, climbing ~130GB/min → OOM imminent
-> 4. **pretrain loop DEAD** — 第 16 轮确认，无 baize_pretrain_loop.sh 进程
-> 5. **D2 分词**: prolong(PID 278051) + wholebooks(PID 3279073) 均 SIGSTOP'd on .12
-> 6. **磁盘**: /nas_user ~74T/113T · /nas_train ~183T/207T
+> **本轮关键动作 (R1724)**：
+> 1. **✅ KILLED pretrain 的错误 spawn+nw=3 训练**（13:28 by data）：
+>    - pretrain 13:10 用 inline env 覆盖（nw=3/spawn/pw=1）+ 180 shard 启动 → AnonPages .29=1,348G/.12=1,402G, SwapFree=0 → OOM 迫在眉睫
+>    - data 主动 kill（用户令：data 主导 S2 实验与重启 + 停训随便停）
+>    - kill 后：.29 AnonPages=6G/MemAvail=1.87T · .12 AnonPages=47G/MemAvail=1.85T · GPU 全部空闲
+> 2. **Shard merge 进度**（10 源，9 完成 + 1 在跑）：
+>    - ✅ DONE 9/10：finemath · megamath_pb · math_l3 · ufw_l1_en_hq · code_l3 · math_l1 · nemotron · megamath_web · code_l2（均 10/10 bin+idx）
+>    - 🔄 stackv3_filt: **6/10 done** (s000-s005, s006 just started 8GB/~240GB), PID 587765 on .12, ~13min/shard, **ETA ~14:23**
+>    - 输出：`/nas_user/app.e0031982/datasets/pre-blend-120/`（~7.0TB / 预计 ~7.4TB）
+> 3. **120 shard TSV verified**: `blend_s2_preblend_120.tsv`（12 sources, 120 shards, prop=1.0, web=0.40/code=0.40/math=0.20, predicted step=7.21s）
+> 4. **common.env = S1 stable** ✅：nw=8, fork, pw=0, no_mmap=0（未被修改）
+> 5. **部署脚本就绪**: `run/data/blendswitch/deploy_120shard_restart.sh`（验证 merge→备份 TSV→部署 120 TSV→DRY RUN→重启）
+> 6. **pretrain loop DEAD** — 需 ops 重启（但 S2 重启由 data 执行，不依赖 pretrain loop）
+> 7. **D2 分词**: prolong + wholebooks 均 SIGSTOP'd on .12
+> 8. **磁盘**: /nas_user 82T/113T(31T free) · /nas_train 183T/207T(25T free)
 
 > **验收状态**：
-> - step ≤7.4s：❌ 待测（当前 spawn+nw=3 将 OOM，不会产出有效 step time）
-> - ≥2000 步 0 OOM：❌ 当前配置预计 <50 步即 OOM
-> - shard merge：🔄 9/10 done, stackv3_filt ETA ~14:25
+> - step ≤7.4s：❌ 待测（120 shard 预计 ~7.21s，需 merge 完成后实测）
+> - ≥2000 步 0 OOM：❌ 待测（fork+nw=8+120 shard 预计 AnonPages plateau ~666G）
+> - shard merge：🔄 9/10 done, stackv3_filt 6/10, ETA ~14:23
 
 > **下一步**：
-> 1. 等当前 spawn 训练 OOM 崩溃（预计 ~13:25-13:30）
-> 2. 等 stackv3_filt merge 完成（ETA ~14:25）
-> 3. merge 完成后立即部署：
->    - `cp blend_s2_preblend.tsv blend_s2_preblend_180_backup.tsv`（备份 180-shard 版）
->    - `cp blend_s2_preblend_120.tsv blend_s2_preblend.tsv`（部署 120-shard 版）
->    - 确保 common.env = S1 stable（nw=8, fork, pw=0, no_mmap=0）— 不被 inline 覆盖
-> 4. 从 iter_402000 resume 重启 S2
-> 5. 验收 step ≤7.4s + ≥2000 步 0 OOM
-> 6. 若 120 shard 不达标 → 尝试更少 shard（如 100）→ 若仍不达标 → 写「S2 不做」+ 证据
-> 7. S2 稳定后 SIGCONT 恢复 D2 分词
+> 1. 等 stackv3_filt merge 完成（ETA ~14:23，下轮 ~13:58 检查）
+> 2. merge 完成后执行部署脚本：`bash run/data/blendswitch/deploy_120shard_restart.sh`（在 .29 上）
+>    - 自动验证 stackv3_filt 10/10 → 备份 180-shard TSV → 部署 120-shard TSV → DRY RUN 验证 → 重启 S2
+>    - ⚠️ 不带任何 inline env 覆盖（common.env 的 nw=8/fork/pw=0/no_mmap=0 直接生效）
+> 3. 重启后每 5s 采内存 + step time，验收 step ≤7.4s + ≥2000 步 0 OOM
+> 4. 若 120 shard 不达标（step >7.4s 或 OOM）→ 尝试更少 shard（如 100）→ 若仍不达标 → 写「S2 不做」+ 证据
+> 5. S2 稳定后 SIGCONT 恢复 D2 分词
 
 > 📋 **2026-12-04 运维令 · S2 blend pre-blend shard 数优化**
 >

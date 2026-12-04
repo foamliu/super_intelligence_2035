@@ -1,5 +1,27 @@
 # S2 DataLoader OOM 内存崩溃 · 定量归因与方案书
 
+> **🔄 v20 更新（2026-12-04 13:33）· data 主导 · ✅ KILLED wrong spawn+nw=3 training · GPUs FREE · stackv3_filt merge 6/10 (s006 started, ETA~14:23) · deploy script ready**：
+>
+> 1. **✅ data 主动 kill 了 pretrain 的错误 spawn+nw=3 训练**（13:28）：
+>    - pretrain 13:10 用 inline env（nw=3/spawn/pw=1）+ 180 shard 启动 → AnonPages .29=1,348G / .12=1,402G, SwapFree=0
+>    - data kill 后：.29 AnonPages=6G/MemAvail=1.87T · .12 AnonPages=47G/MemAvail=1.85T · GPU 全空闲
+>    - 理由：spawn step time ~8.67s 不满足 7.4s；内存将 OOM；零价值等待自然崩溃
+> 2. **stackv3_filt merge 6/10**：s000-s005 done, s006 started (8GB/~240GB), PID 587765 on .12, ETA ~14:23
+> 3. **9/10 源已 verified complete**（10 .bin + 10 .idx each）
+> 4. **部署脚本就绪**：`run/data/blendswitch/deploy_120shard_restart.sh`
+>    - 验证 stackv3_filt 10/10 → 备份 180-shard TSV → 部署 120-shard TSV → DRY RUN → GPU 空闲检查 → `bash train.sh s1`（无 inline env 覆盖）
+> 5. **下一步**：merge 完成 → 执行部署脚本 → 从 iter_402000 resume fork+nw=8+120 shard → 验收 step ≤7.4s + ≥2000 步 0 OOM
+>
+> | 配置 | AnonPages(.29) | MemAvailable(.29) | step time | 结果 |
+> |:---|---:|---:|---:|:---|
+> | spawn+nw=2+pw=1+no_mmap=1 (v12 方案E) | 1,093 GB | 785 GB | 8.67s ❌ | 5次 OOM 崩溃 (rc=137) |
+> | spawn+nw=4+pw=1+no_mmap=0 (crash #4) | 1,833 GB | 105 GB | — | 立即 OOM |
+> | fork+nw=8+pw=0+no_mmap=0 (v13 启动时) | 217 GB | 1,620 GB | — | ✅ 启动 |
+> | fork+nw=8+pw=0+no_mmap=0 (v14 33min后) | 1,367 GB | 449 GB | 7.78s ❌ | 0 OOM, 220 步 |
+> | fork+nw=8+pw=0+no_mmap=0 (v15 47min·plateau) | 1,450 GB | 370 GB | 7.82s ❌ | 0 OOM, 330 步·已停 |
+> | spawn+nw=3+pw=1 (v19 pretrain错误重启) | 1,348 GB→killed | 1,874 GB→killed | — | **data 主动 kill (13:28)** |
+> | **fork+nw=8+pw=0+no_mmap=0 (120 shard·待测)** | **待测** | **待测** | **~7.21s? ✅?** | **待测** |
+
 > **🔄 v19 更新（2026-12-04 13:20）· data 主导 · ⚠️ PRETRAIN RESTARTED S2 WITH WRONG CONFIG (spawn+nw=3, 180 shard) · OOM IMMINENT · SHARD MERGE 9/10 DONE (code_l2 ✅, stackv3_filt 5/10 ETA~14:25) · 120-shard TSV ready**：
 >
 > 1. **🔴 PRETRAIN 错误重启 S2（13:10）**：
