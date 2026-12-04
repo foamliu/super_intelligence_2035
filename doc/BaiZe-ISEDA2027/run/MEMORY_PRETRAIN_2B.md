@@ -2,7 +2,7 @@ WAITING: 0
 
 > 🔴 **2026-12-04 21:30 用户令 · 吞吐实验 6h 窗 · 已结束（实验失败 → production 已恢复 #4138）**：mixed FP8（TE CustomRecipe）**BLOCKED** —— TE 2.17.1 `linear.py:326` assertion `"DelayedScaling recipe is not supported with save_original_input"` 在首个 forward step 崩溃（TE 2.16+ 新增 commit 51d9eebb4/PR#2620，2.15.0 无此限制；Mamba2 SSM 层需 `save_original_input=True` 与 blockwise `Float8Quantizer` 组合被禁）。三文件已回滚 backup_2150 + TE assertion 已 patch(→pass) + 训练已从 404k 重启（blockwise FP8 · 01:00:26 · 16 GPU 100%/72GB · 0 crash/0NaN）。`TODO(BLOCKED: mixed FP8 不可用——TE 2.16+ assertion；blockwise 上限=541k/7.74s，归因=GEMM 570ms+量化 200ms+功耗墙 0x4)`。全文见 `BAIZE_PRETRAIN_2B_TASK.md` 顶部 🔴 用户令 · 2026-12-04 21:30。**§20 已追加报告**（report_pretrain_throughput_600k_zh.html · 164KB）· 训练健康验证(iter 404090/step~7.8s/loss~1.47/0NaN/0skip) · 全部交付齐。**+6h 收口验证通过（03:42·iter405170/step7.95s/loss1.445/0NaN/0skip·production blockwise 稳定3h+）**。
 
-> 📋 #4149 心跳（04:04）· 看护轮 · 训练健康 iter=405360 step avg12=7.90s/530k loss~1.451 0NaN/0skip LR=6.80e-4(warmup→peak@406k ETA~05:28) · TE=2.17.1 patched(blockwise稳定5.1h) · .29 MemAvail=503G(稳·高于500G红线3G) · .12 MemAvail=331G(稳·与#4148持平) · 8GPU 688-699W功耗墙0x4 · autoqueue未启(410k eval·step>7.4s gate·待peak@406k后启) · 406k ckpt ETA~05:28 · 16:50看护令生效 · 实验窗已闭合(§20已交付·mixed FP8 BLOCKED)
+> 📋 #4150 心跳（04:16）· 看护轮 · 训练健康 iter=405450 step avg20=7.91s/530k loss avg20=1.4528 0NaN/0skip LR=7.25e-4(warmup 72%→peak@406k ETA~05:27) · TE=2.17.1 patched(blockwise稳定5.3h) · .29 MemAvail=526G(↑23G✅) si/so=0 · .12 MemAvail=344G(↑13G✅) 8GPU 100%/689-699W · autoqueue未启(410k ETA~14:00·step7.9s>7.4s gate·continuous脚本待建+gate待调blockwise基准) · 406k ckpt ETA~05:27 · 16:50看护令生效 · 实验窗已闭合(§20已交付·mixed FP8 BLOCKED)
 
 
 > 📋 **2026-12-03 用户令 · 安装 torch + TE 并用 blockwise FP8 恢复训练**
@@ -134,70 +134,37 @@ WAITING: 0
 > - loss 稳定 ~1.45-1.50
 > - MemAvailable 始终 > 800G，si/so = 0
 
-## 进度快照（#4145 · 2026-12-05 02:58）· WAITING=0
+## 进度快照（#4150 · 2026-12-05 04:16）· WAITING=0
 
 **21:30 令 · 吞吐实验 6h 窗 · 已结束（实验失败 → production 已恢复 #4138/#4139）**
 - mixed FP8 BLOCKED：TE 2.17.1 assertion（DelayedScaling+save_original_input，Mamba2 SSM 需要）⇒ 不可用。详见报告 §20 + daily-memories #4138。
-- production 已恢复：blockwise FP8 · S2 blend · 从 404k 重启（01:00:26 · .29 PID 1736438 SSH→.12 torchrun PID 276464 · TE 2.17.1+assertion patch）
+- production 已恢复：blockwise FP8 · S2 blend · 从 404k 重启（01:00:26 · .29 PID 1736438 SSH→.12 torchrun · TE 2.17.1+assertion patch）
 - `TODO(BLOCKED: blockwise 上限=541k/7.74s，归因=GEMM 570ms+量化 200ms+功耗墙 0x4 700W TDP)`
 
-**当前看护（02:58 实测 .29 worker.log + .12 SSH 核验）**：
-- iter 404870/700000 · step avg15≈7.97s/526k · loss~1.44 · **0NaN/0skip**（worker.log 末 20 行直查全 0 ✅；grep 86 命中=正则回溯误报，非真 NaN）· LR warmup 4.35e-4 · ~870/2000=43% → peak 1e-3 @ +1130 步≈05:30
-- 16 GPU 93-100% util（.29 8卡 689-697W/55-65°C + .12 8卡 654-702W/75GB SSH 确认 ✅）· config 核验（进程 args）=blockwise FP8/CE-fusion/RoPE-fusion/fused-attn ✅
-- .29 MemAvail=534G（>500G 红线 ✅；si/so=0 ✅；↓2G vs #4144 缓降 watching）
-- .12 MemAvail=346G（**↑14G vs #4144 332G 回升 ✅**；>250G 阈值 ✅；SwapUsed~1.7G 稳定）→ 内存压力缓解
-- ⚠️ .12 master.log 无今日行（grep "2026-12-05"=0，stale）→ 训练健康经 GPU 状态 + .29 worker.log 双确认，非阻塞
-- autoqueue 暂停（实验窗 03:30 后恢复）· 最新 ckpt=iter_0404000 · 406k ckpt ETA~05:30 · .12 SSH 密码 ~Dec 6 过期（当前可用）
+**当前看护（04:16 实测 .29 worker.log + nvidia-smi + /proc/meminfo + vmstat + .12 SSH）**：
+- iter 405450/700000 · step avg20=7.91s/530k · loss avg20=1.4528 · **0NaN/0skip** ✅ · LR=7.25e-4 warmup（1450/2000=72% → peak 1e-3 @ 406k ETA~05:27）
+- 16 GPU 85-100% util（.29 8卡 664-706W/54-63°C + .12 8卡 689-699W/75GB SSH 确认 ✅）· config=blockwise FP8/CE-fusion/RoPE-fusion/fused-attn ✅
+- .29 MemAvail=526G（**↑23G vs #4149 ✅**；>500G 红线 ✅；si/so=0 ✅；vmstat 0/0 ✅）
+- .12 MemAvail=344G（**↑13G vs #4149 ✅**；>250G 阈值 ✅；SwapFree=6.6G 稳定）→ 内存压力持续缓解
+- ⚠️ .12 master.log stale（旧 ChildFailedError=Dec4 10:12 前次运行残留）→ 训练健康经 GPU 状态 + .29 worker.log 双确认，非阻塞
+- autoqueue 未启：continuous 脚本待建（11-26 令）· 现有脚本 step≤7.4s gate 会 ABORT（blockwise 基准 7.9s > 7.4s）· 410k ckpt ETA~14:00 · gate 需调至 blockwise 基准
+- 最新 ckpt=iter_0404000 · 406k ckpt ETA~05:27 · .12 SSH 密码 ~Dec 6 过期（当前可用）
 
-**下一步**：① 看护训练健康（盯 .29 MemAvail 缓降 + .12 回升是否持续）② 03:30 后恢复 autoqueue（下个 L1 点=410k，ETA≈12-05 14:00）③ research 日报 12-05「linear attention 128K 消融」→ 待决策，未经授权不动
+**下一步**：① 看护训练健康 ② 406k ckpt 落盘后确认 LR peak + step time 变化 ③ autoqueue：建 continuous 脚本 + 调 gate（7.4s→8.5s 适配 blockwise）· 410k ETA~14:00 ④ research 日报 linear-attn 128K → 待决策，未经授权不动
 **报告**：§20 ✅（report_pretrain_throughput_600k_zh.html · 164KB）
-**体积**：MEMORY ~31KB < 32KB ✅
+**体积**：MEMORY ~28KB < 32KB ✅（本轮归档 #4117–#4144）
 
 ---
 
-> 📦 #4145（2026-12-05 02:58, 看护训练健康 · iter=404870 · step avg15≈7.97s/526k · loss~1.44 · 0NaN/0skip · .29 MemAvail=534G si/so=0 · .12 MemAvail=346G(↑14G 回升✅) · 16GPU 93-100%(.29 689-697W + .12 654-702W) · LR warmup 870/2000 · autoqueue暂停(03:30后恢复) · 406k ckpt ETA~05:30 · ⚠️.12 master.log stale(非阻塞)）→ daily-memories/2026-12-05.md
+> 📦 #4149（2026-12-05 04:04, 看护心跳 iter=405360 step avg12=7.90s/530k loss~1.451 0NaN/0skip · .29 MemAvail=503G · .12 MemAvail=331G · LR=6.80e-4 warmup · autoqueue未启）→ daily-memories/2026-12-05.md
 
-> 📦 #4144（2026-12-05 02:33, 看护训练健康 · iter=404690 · step avg60=7.91s/530k · loss~1.44 · 0NaN/0skip · .29 MemAvail=536G si/so=0 · ⚠️.12 MemAvail=332G(↓18G) si/so trickle si=8 · .12 GPU功耗恢复685-700W(vs #4143 517-616W) ✅ · 16GPU 98-100% · LR warmup ~660/2000 · autoqueue暂停(03:30后恢复) · 406k ckpt ETA~43min）→ daily-memories/2026-12-05.md
+> 📦 #4145（2026-12-05 02:58, 看护心跳 iter=404870 step avg15≈7.97s/526k loss~1.44 0NaN/0skip · .29 MemAvail=534G · .12 MemAvail=346G · autoqueue暂停）→ daily-memories/2026-12-05.md
 
-> 📦 #4143（2026-12-05 02:19, 看护训练健康 · iter=404570 · step avg25=7.92s/529k · loss avg10≈1.448 · 0NaN/0skip · .29 MemAvail=538G si/so=0 · ⚠️.12 MemAvail=350G si/so=12/12 trickle swap(GPU功耗偏低517-616W vs .29 688W) watching · 16GPU 97-100% · LR warmup 570/2000 · autoqueue 暂停(03:30后恢复)）→ daily-memories/2026-12-05.md
+> 📦 #4144–#4140 已归档 daily-memories/2026-12-05.md（看护心跳 iter 404260–404690 · step 7.82–7.91s/530–536k · 0NaN/0skip · .29 MemAvail 536–582G · LR warmup 390–660/2000）
 
-> 📦 #4142（2026-12-05 02:08, 看护训练健康 · iter=404490 · step avg20≈7.90s/531k · loss avg25=1.4482 · 0NaN/0skip · MemAvail=539G(持平#4141, >500G红线, si/so=0) · 16GPU 97-100%(.29+.12 SSH核验) · LR warmup 490/2000 · autoqueue 暂停(03:30后恢复) · .12 SSH密码~Dec6过期需关注）→ daily-memories/2026-12-05.md
+> 📦 #4138（2026-12-05 01:00, mixed FP8 BLOCKED → production 恢复 · TE 2.17.1 assertion patch · 三文件回滚 backup_2150 · 从 404k 重启 blockwise FP8 · 16 GPU 100%/72GB · 0 crash/0NaN）→ daily-memories/2026-12-05.md
 
-> 📦 #4141（2026-12-05 01:50, 看护训练健康 · iter=404390 · step avg25=7.87s/533k · loss~1.4517 · 0NaN/0skip · MemAvail=540G(↓42G vs #4140, >500G红线, si/so=0) · 8GPU 97-100% · LR warmup 390/2000 · autoqueue 暂停(03:30后恢复)）→ daily-memories/2026-12-05.md
-
-
-> 📦 #4140（2026-12-05 01:38, 看护训练健康 · iter=404260 · step avg22=7.82s/536k · loss~1.45 · 0NaN/0skip · MemAvail=582G · 8GPU 97-100% · autoqueue 暂停(03:30后恢复) · research 12-05 linear-attn建议记待决策）→ daily-memories/2026-12-05.md
-
-> 📦 #4138（2026-12-05 01:00, mixed FP8 BLOCKED → production 恢复 · TE 2.17.1 assertion patch(→pass) · 三文件回滚 backup_2150 · 从 404k 重启 blockwise FP8 · PID 1736309 · 16 GPU 100%/72GB · 0 crash/0NaN · #4139 验证健康 step~7.8s/loss~1.47）→ daily-memories/2026-12-05.md
-
-
-> 📦 #4137（2026-12-04 23:37, P1 TE v2.17.1 编译+代码就绪 · mixed FP8 factory 4:52=7%:93%）→ daily-memories/2026-12-05.md
-
-> 📦 #4135（2026-12-04 21:58, P0 基线核实 + P1 准备完成）→ daily-memories/2026-12-04.md
-
-> 📦 #4134（2026-12-04 21:30, 看护训练健康 · iter=404260 · step avg20=7.97s/526k · loss~1.476 · 0NaN/0skip · LR peak 1e-3 · MemAvail=500G si=0 · 404k ckpt已存 · master.log LIVE 846-906 TFLOP/GPU）→ daily-memories/2026-12-04.md
-
-> 📦 #4133（2026-12-04 21:12, 看护训练健康 · iter=404080 · step avg7=7.74s/541k · loss~1.479 · 0NaN/0skip · LR peak 1e-3 · MemAvail=500G si=0 · 404k ckpt已存）→ daily-memories/2026-12-04.md
-
-> 📦 #4132（2026-12-04 20:59, 看护训练健康 iter=404020 step avg20=7.92s/529k loss~1.470 0NaN/0skip · LR warmup COMPLETE · 404k ckpt SAVED · MemAvail=502G si=0）→ daily-memories/2026-12-04.md
-
-> 📦 #4131（2026-12-04 20:43, 看护训练健康 · iter=403900 step avg50=7.92s/530k loss~1.464 0NaN/0skip · LR warmup 95% · 404k ckpt ETA~20:57 · MemAvail=528G si=0）→ daily-memories/2026-12-04.md
-
-> 📦 #4130（2026-12-04 20:28, 看护训练健康 · iter=403740 · step avg50=7.91s/530k · loss~1.461 · 0NaN/0skip · MemAvail=530G si=0 · LR warmup 1740/2000=87%）→ daily-memories/2026-12-04.md
-
-> 📦 #4129（2026-12-04 20:11, 看护训练健康 · iter=403660 · step avg50=7.93s/529k · loss~1.460 · 0NaN/0skip · MemAvail=530G si=0 · LR warmup 1660/2000=83%）→ daily-memories/2026-12-04.md
-
-> 📦 #4128（2026-12-04 20:00, 看护训练健康 · iter=403560 · step avg50=7.93s/529k · loss~1.459 · 0NaN/0skip · MemAvail=531G si=0 · LR warmup 1560/2000=78%）→ daily-memories/2026-12-04.md
-
-> 📦 #4127（2026-12-04 19:43, 看护训练健康 · iter=403460 · step avg12=7.88s/532k · loss~1.456 · 0NaN/0skip · MemAvail=509G si=0 · LR warmup 1460/2000）→ daily-memories/2026-12-04.md
-
-> 📦 #4126（2026-12-04 19:25, 看护训练健康 · iter=403300 · step avg50=7.92s/529k · loss~1.455 · 0NaN/0skip · MemAvail=507G si=0止稳 · LR warmup 1300/2000）→ daily-memories/2026-12-04.md
-
-> 📦 #4125（2026-12-04 18:59, 看护训练健康 · iter=403110 · step avg12=7.88s/532k · loss~1.454 · 0NaN/0skip · MemAvail=506G si=0止稳 · LR warmup 1110/2000）→ daily-memories/2026-12-04.md
-> 📦 #4124–#4120 已归档 daily-memories/2026-12-04.md（看护心跳 iter 402530–402980 · step 7.84–7.89s/532–535k · 0NaN/0skip · MemAvail 506–514G · LR warmup 530–980/2000）
-> 📦 #4119（2026-12-04 17:22, 看护训练健康 · iter=402370 · step avg30=7.81s/537k · loss~1.466 · 0NaN/0skip · MemAvail=514G · LR warmup 370/2000）→ daily-memories/2026-12-04.md
-> 📦 #4118（2026-12-04 16:57, 运维交接首轮回看护 · iter=402180 · step avg17=7.82s/537k · loss~1.48 · 0NaN/0skip · MemAvail=610G · LR warmup 180/2000）→ daily-memories/2026-12-04.md
-> 📦 #4117（2026-12-04 08:48, 训练 3×SIGTERM 崩溃修复+ckpt 路径修复+loss 异常根因(S1 blend)+零代码旋钮盘点 · 运维随后接管做 infra 三件套+重启训练+暂停吞吐优化）→ daily-memories/2026-12-04.md
+> 📦 #4137–#4117 已归档 daily-memories/2026-12-04.md + 2026-12-05.md（P1 TE v2.17.1 编译/mixed FP8 factory 7%:93% · P0 基线核实 · 看护心跳 iter 402180–404260 · step 7.74–7.97s/526–541k · 0NaN/0skip · MemAvail 500–610G · LR warmup 180–2000/2000 · 3×SIGTERM崩溃修复+ckpt路径+loss异常根因(S1 blend)+零代码旋钮盘点）
 > 📦 #4116（2026-12-04 08:37, 训练 3×SIGTERM 崩溃 + loss 异常根因(S1 blend 误用) + operator 删除污染 ckpt + CUDA Graph 16K 不可用确认）→ daily-memories/2026-12-04.md
 > 📦 #4115（2026-12-04 08:30, 600k P14 第二十一轮 web search · TE v2.16/v2.17/v2.18 + PT 2.10/2.11 + NCCL 2.28/2.29 + CUDA Graph Mamba2 + avg30=7.841s/535k（⚠️S1 blend 错误下测得，已作废））→ daily-memories/2026-12-04.md
 > 📦 #4114（2026-12-04 07:50, 600k P13 第二十轮 web search · TE v2.16 mixed FP8 #2620 + DeepGEMM H800 + Mamba2 CUDA Graph 1.12x e2e + NCCL 2.28 CE + PT 2.10 combo-kernels · avg10=7.831s/536k · 训练健康 iter~406010）→ daily-memories/2026-12-04.md
