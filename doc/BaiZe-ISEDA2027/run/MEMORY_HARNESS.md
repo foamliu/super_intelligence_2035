@@ -206,6 +206,8 @@ ERROR_COUNT:  0
 
   🔔 心跳 2026-12-04 13:55: **状态不变·所有运维令已闭环·无待执行指令** — 消融实验全5臂eval完成+报告已交付(commit dade642366) — 无活跃predict/eval进程 — 进程自检: cline-checkpoint hub PID3449130 444MB/7.5%(idle)·gw_proxy×8 idle(port9090-9097全LISTEN✅)·resource_guard PID931671 alive(uptime~13.9d) — docker ps=0容器 — health: load7.90/224≈3.5%✅·mem1775G avail/2015G✅·无进程>8000%CPU✅·无harness进程>50GB RSS✅(opencode PID2275270 131%/19GB=交互SSH pts/6·非harness·不干预) — CPU/内存自检PASS — git fetch✅(local=origin/main=f0f6095f34·无新BaiZe令) — research日报2026-12-04已查(13:47)·无pending工作可应用 — **下一步**: 待新运维令·长睡 — WAITING=0·📦MEMORY≈28.4KB·TASK≈32.3KB
 
+  🔔 心跳 2026-12-04 14:02: **no-op wake·状态不变·所有运维令已闭环·无待执行指令** — 消融全5臂eval完成+报告已交付(commit dade642366) — 无活跃predict/eval进程 — 进程自检: resource_guard PID931671 alive·cline-checkpoint hub PID3449130 idle(444MB/7.5%)·docker ps=0容器 — health: load10.53/224≈4.7%✅·mem1861G avail✅·无进程>8000%CPU✅·无harness进程>50GB RSS✅(opencode PID2275270 104%/19GB=交互SSH·非harness·不干预) — ⚠️ gw_proxy端口9090-9097现0 LISTEN(13:55时尚在·现已停·无活跃predict不需·launch脚本启动新run时会自动重启) — CPU/内存自检PASS — git fetch✅(local=origin/main=caee3279f9·无新BaiZe令) — research日报2026-12-04已查·无pending工作可应用 — **下一步**: 待新运维令·长睡 — WAITING=0·📦MEMORY≈28.7KB·TASK≈32.3KB
+
 
 
   🔧 parse_eval路径bug(已修复): run_verified_full.py:43 EVAL_LOG_ROOT原为logs/run_evaluation,但swebench实际写入logs/evaluation。旧路径只有kimi/glm53模型目录,parse_eval的fallback glob `*/<iid>/report.json`误用旧模型结果→所有eval JSON结果错误。修复:EVAL_LOG_ROOT改为logs/evaluation。已重解析5路(cline/cc/codex/dsh/hermes),pi eval在跑(用旧代码),pi_reparse_watch(PID157685)待pi eval完成后自动重解析。opencode/zhulong eval-watcher将启动新Python进程,自动用修复后代码。
