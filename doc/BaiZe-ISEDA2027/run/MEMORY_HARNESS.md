@@ -1,6 +1,9 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
+> 🔴 **2026-12-04 21:30 用户令（Cline 代理下发）· 晚间空闲窗阶梯提并发**：21:30→12-05 08:00，**唯一自变量 = 并发**。L1→L2(2)→L3(3)→L4(4)→L5(6)→L6(8)，每档 15–20 min 观察；**429 占请求 >5% 且上升 ⇒ 降一档锁 30 min**；连续两次回退即该档为夜间稳态。**闸门**：arm0 近 5 实例 patch 非空 ≥3/5 才许升档。**T-A 保底 = 9 臂×1 轮（4500 实例）今晚必须启动**；T-B 增量 run2/run3；每 2 h 重算 ETA，周一不可达**当晚**上报缩范围。必须 `launch_ablation_9way.sh` + per-arm 隔离（EVAL_TAG/PRED_SUBDIR/WORKDIR_TAG/GW_USAGE_LOG），🚫 手写命令。产出「并发-吞吐-429」容量曲线。全文见 `BAIZE_HARNESS_TASK.md` 顶部 🔴 用户令 · 2026-12-04 21:30。
+
+
 > 🆕 **用户令 · 2026-12-04 — 9路消融实验（deepseek-v4-flash）· 3-run·下周一前完成**
 >
 > **实验配置（9组×3轮，SWE-bench Verified 500）**：
