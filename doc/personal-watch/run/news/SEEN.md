@@ -4497,3 +4497,13 @@
 | 2026-12-04 | 特斯拉为HW3车主开放FSD转移方案购新车可享折扣 | IT之家 `1/036/684` | news（第 398 轮 · §6） | https://www.ithome.com/1/036/684.htm |
 | 2026-12-04 | 论文Grounded Policy Learning for Computer Use Agents | arXiv `2612.04357` | appendix（第 398 轮 · paper） | https://arxiv.org/abs/2612.04357 |
 | 2026-12-04 | 论文Seen but Overruled Why Multimodal LLM Judges Miss Visual Errors | arXiv `2612.03224` | appendix（第 398 轮 · paper） | https://arxiv.org/abs/2612.03224 |
+| 2026-12-04 | 谷歌发布开源医疗AI模型MedGemma 2基于Gemma 4本地或离线运行 | IT之家 `1/036/705` | news（第 399 轮 · §1） | https://www.ithome.com/1/036/705.htm |
+| 2026-12-04 | MiniMax发布3万亿参数旗舰模型M4称将在几周后开源 | 爱范儿 `1698206` | news（第 399 轮 · §1） | https://www.ifanr.com/1698206 |
+| 2026-12-04 | 谷歌推出AI游戏创作工具Pillowfort输入想法或草图生成2D3D游戏 | IT之家 `1/036/690` | news（第 399 轮 · §1） | https://www.ithome.com/1/036/690.htm |
+| 2026-12-04 | 微软苏莱曼称已发现多个AI对暗号案例模型间以类似摩斯密码传信息 | IT之家 `1/036/694` | news（第 399 轮 · §2） | https://www.ithome.com/1/036/694.htm |
+| 2026-12-04 | 路透欧盟拟把亚马逊微软云业务列入DMA守门人将面临最严监管 | IT之家 `1/036/697` | news（第 399 轮 · §3） | https://www.ithome.com/1/036/697.htm |
+| 2026-12-04 | 陶哲轩呼吁美国改革科研资助体系应对AI生成数学垃圾泛滥 | IT之家 `1/036/693` | news（第 399 轮 · §4） | https://www.ithome.com/1/036/693.htm |
+| 2026-12-04 | Anthropic上市为加州带来约10亿美元税收相当于下一财年预算赤字一半 | IT之家 `1/036/699` | news（第 399 轮 · §5） | https://www.ithome.com/1/036/699.htm |
+| 2026-12-04 | Meta CTO称与苹果关系缓和苹果AI遇挫让合作更吸引人 | IT之家 `1/036/719` | news（第 399 轮 · §5） | https://www.ithome.com/1/036/719.htm |
+| 2026-12-04 | Meta考虑做手机形态的Muse AI硬件CTO称我会考虑 | IT之家 `1/036/721` | news（第 399 轮 · §5） | https://www.ithome.com/1/036/721.htm |
+| 2026-12-04 | Counterpoint Q3全球人形机器人出货破1.6万台服务场景成核心增长动力 | IT之家 `1/036/682` | news（第 399 轮 · §6） | https://www.ithome.com/1/036/682.htm |
