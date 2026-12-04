@@ -129,30 +129,31 @@ WAITING: 0
 > - loss 稳定 ~1.45-1.50
 > - MemAvailable 始终 > 800G，si/so = 0
 
-## 进度快照（#4115 · 2026-12-04 08:30）· WAITING=0
+## 进度快照（#4116 · 2026-12-04 08:37）· WAITING=0
 
-**本轮成果**（600k 专项 · 第二十一轮 web search + 训练崩溃修复重启 + avg30 基线确认）：
-1. **🔴 训练崩溃修复**：前轮 cline 超时(2400s)→SIGTERM 杀训练(08:23) · 根因=cline timeout 时子进程未完全 detach · 修复=setsid 重启(ppid=1, PID=1149126) · 从 iter_406000 resume · 两机 GPU 全空→重启中 · ckpt 安全
-2. **✅ avg30 基线确认**：31步稳态(排除 19.95s warmup) · avg30=7.841s(534.9k tok/s) · avg10=7.850s(534.3k) · min=7.660s max=8.210s range=0.550s · 0NaN/0skip · ~930 TFLOP/s/card · 75GB/卡
-3. **🆕 TE v2.16 官方 Release Notes 核验**（GitHub v2.16 released 2026-06-09）：#2620 role-based custom quantization(mixed FP8 recipe) · #2971 FP8 block scaling on Hopper expanded · #2923 CUDA Graph for GroupedLinear · #2056 split-overlap reduce-scatter GEMM improvement
-4. **🆕 TE v2.17 官方 Release Notes 核验**（docs.nvidia.com）：#3001 reduced CPU overhead of fused MLP block(直接降 per-step host 开销) · #3038 GroupedLinear CUDA graph · #2863 GEMM Profiling Guide+benchmark tool · #2984/2985 cuDNN-backed flex attention · #2443 comm+GEMM overlap API for cuBLASMp
-5. **🆕 TE v2.18 最新版确认**（PyPI released 2026-08-11）：纯 Python wheel · 当前 v2.15→可跳级升级到 v2.18(含 v2.16/v2.17 全部改进)
-6. **🆕 PyTorch 2.10 核验**（pytorch.org released 2026-01-21）：combo-kernels(horizontal fusion, 需 torch.compile) · varlen_attn() · Python 3.14 support
-7. **🆕 PyTorch 2.11 核验**（pytorch.ac.cn released 2026-03-23）：default CUDA 13 · FlexAttention+FA4 on Hopper(1.2-3.2x vs Triton) · differentiable collective comms · 发布节奏改为每 2 个月
-8. **🆕 NCCL 2.28/2.29 核验**（docs.nvidia.com/developer.nvidia.com）：2.28 CE-based collectives(零 SM, 卸载到 Copy Engine) · 2.28.7/2.28.9 GIN bug fix · 2.29.2 improved AllGather with symmetric memory · 当前 2.27.5→需升级 2.28+
-9. **🆕 CUDA Graph for Mamba2 官方文档核验**（docs.nvidia.com Megatron Bridge）：支持 transformer_engine scoped graphs(含 mamba 层) · up to ~30% faster for launch-bound steps · 两种模式: local(全 iteration) vs transformer_engine(per layer)
-10. **⚠️ 数据集重建瓶颈发现**：path_to_cache=None → 每次重启训练需 ~30-45 min 重建 100 shard×179M sample 数据集 → A/B 实验单臂实际需 ~45-55 min(超 25 min 预算) → 需用 --mock 跳过数据集加载做纯吞吐测试，或启用 path_to_cache
-11. **零代码实验旋钮确认**：train.sh 已有 BAIZE_CE_FUSION(→--cross-entropy-loss-fusion) · BAIZE_BIAS_ACT(→--bias-activation-fusion) · BAIZE_ROPE_FUSION(→--apply-rope-fusion) · CUDA_GRAPH_OFF(→--enable-cuda-graph) · 全部默认 OFF
-12. **达标路径更新**：avg30=535k → +CE fusion(547-554k) → +bias_act+rope_fusion(550-560k) → +CUDA Graph(560-590k ⚠️历史 16K 崩溃需 TE v2.15+验证) → +TE v2.18 mixed FP8(590-630k ✅核心突破 #2620) → +NCCL 2.28 CE(叠加) → +PT 2.10/2.11(叠加)
+**本轮成果**（训练崩溃修复（3 次 SIGTERM）+ loss 异常根因发现 + 用户令转向动手 A/B）：
+1. **🔴 训练 3 次 SIGTERM 崩溃**：① 08:23 cline 超时→SIGTERM ② 08:32 仅运行 6 min 后再次 SIGTERM（setsid 未能防住）③ 08:36 第三次重启(nohup+setsid+disown, PID=1834160, ppid=1, sid=1834160) · 根因不明（可能 operator 或 cline cleanup 杀进程）· ckpt iter_406000 安全
+2. **🔴 loss 异常根因发现**（operator 08:30 定位）：s1.env 的 BLEND_TSV 之前指向 blend_s1_preblend.tsv（S1: web65%+code15%+math7%），但训练 350k 已切 S2（web40%+code40%+math20%）→ resume 后数据配比回退 → loss 从 ~1.45 跳到 ~1.95 · **operator 已改为 blend_s2_preblend.tsv** · 本轮重启已确认使用 S2 blend
+3. **⚠️ 前轮 avg30 基线作废**：前轮测得 avg30=7.841s/535k 是在**错误 S1 blend** 下测的 → loss=1.97 异常 · S2 blend 下 step time 和 loss 都需重新测量
+4. **🔴 CUDA Graph 16K 不可用确认**（train.sh L164-167 警告）：CUDA_GRAPH_OFF!=1 时启用 CUDA Graph，16K 下预期掉到 ~110K tok/s（#786/#788）→ **CUDA Graph 不是可选优化项**
+5. **🆕 用户令转向**（2026-12-04 operator 转）：停止 web search 调研，立即动手 A/B 测试 · 原则：动手 > 调研
+6. **可用零代码旋钮**（仅 3 个，CUDA Graph 排除）：BAIZE_CE_FUSION=1(→--cross-entropy-loss-fusion) · BAIZE_BIAS_ACT=1(→--bias-activation-fusion true) · BAIZE_ROPE_FUSION=1(→--apply-rope-fusion true) · 全部默认 OFF
+7. **数据集重建瓶颈**：无 --mock/path_to_cache 选项 → 每次重启 ~30-45 min 重建数据集 → A/B 单臂实际 ~45-55 min（超 25 min 预算）
 
-**训练状态**：重启中(08:26 setsid PID=1149126 ppid=1) · 从 iter_406000 resume · 数据集重建中(~30-45 min to first step) · torch 2.9.0+cu128 · TE 2.15.0 · NCCL 2.27.5 · CUDA 12.9 · attention_backend=fused
+**训练状态**：重启中(08:36 nohup+setsid PID=1834160 ppid=1) · 从 iter_406000 resume · S2 blend(web40/code40/math20) · 数据集重建中(~30-45 min to first step) · torch 2.9.0+cu128 · TE 2.15.0 · CUDA 12.9 · attention_backend=fused · fp8=blockwise
 
-**下轮计划**：① 验证训练恢复(iter 续上/step 正常/0NaN/0skip) ② 取 avg50 确认稳态基线 ③ 停训 A/B(用 --mock 跳过数据集重建)：Arm-0 mock 基线 → Arm-1 CE fusion → Arm-2 CUDA Graph ON → Arm-3 CE+CUDA Graph 叠加 ④ 若零代码 A/B 不达标 → 启动 TE v2.18 升级(mixed FP8 recipe #2620 是唯一可能单独达标的 candidate)
+**下轮计划**（执行用户令 · 停调研 · 动手 A/B）：
+① 验证训练恢复(iter 续上/step 正常/loss ~1.45/0NaN/0skip) — **关键：确认 loss 回到 ~1.45 证明 S2 blend 修复生效**
+② 取 avg50 确认 S2 blend 下真实基线 step time
+③ 停训 A/B（一次性开全部 3 个零代码旋钮以提高效率）：export BAIZE_CE_FUSION=1 BAIZE_BIAS_ACT=1 BAIZE_ROPE_FUSION=1 → 重启 → 50 步测 avg50
+④ 若零代码 A/B 改善 <0.3s → 立即升级 TE v2.16+（mixed FP8 recipe #2620：敏感层 tensorwise + 其余层 blockwise）
+⑤ 目标：step ≤6.99s(600k) 或至少 ≤7.4s(566k)
 
 **报告**：`reports/report_pretrain_throughput_600k_zh.html`（~172KB · 21 轮 · 36+ 候选 · 45+ 官方来源）
 
 ---
 
+> 📦 #4115（2026-12-04 08:30, 600k P14 第二十一轮 web search · TE v2.16/v2.17/v2.18 + PT 2.10/2.11 + NCCL 2.28/2.29 + CUDA Graph Mamba2 + avg30=7.841s/535k（⚠️S1 blend 错误下测得，已作废））→ daily-memories/2026-12-04.md
 > 📦 #4114（2026-12-04 07:50, 600k P13 第二十轮 web search · TE v2.16 mixed FP8 #2620 + DeepGEMM H800 + Mamba2 CUDA Graph 1.12x e2e + NCCL 2.28 CE + PT 2.10 combo-kernels · avg10=7.831s/536k · 训练健康 iter~406010）→ daily-memories/2026-12-04.md
 > 📦 #4113（2026-12-04 07:45, 600k P12 第十九轮+训练修复 · flash_attn ABI崩→FusedAttention修复→训练恢复 · avg4=7.88s/533k · TE v2.15 backend 代码级分析）→ daily-memories/2026-12-04.md
 > 📦 #4110（2026-12-04 06:15, 600k P11 第十八轮 · TE v2.18官方核验+PyTorch 2.10确认+NCCL 2.28.7 GIN+cuBLAS 12.9 scaling+TE DeepGEMM决策+DeepSeek-V3 recipe · 28候选34来源）→ daily-memories/2026-12-04.md
