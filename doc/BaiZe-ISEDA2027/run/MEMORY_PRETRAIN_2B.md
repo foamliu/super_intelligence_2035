@@ -140,7 +140,7 @@ WAITING: 0
 6. **可用零代码旋钮**（仅 3 个，CUDA Graph 排除）：BAIZE_CE_FUSION=1(→--cross-entropy-loss-fusion) · BAIZE_BIAS_ACT=1(→--bias-activation-fusion true) · BAIZE_ROPE_FUSION=1(→--apply-rope-fusion true) · 全部默认 OFF
 7. **数据集重建瓶颈**：无 --mock/path_to_cache 选项 → 每次重启 ~30-45 min 重建数据集 → A/B 单臂实际 ~45-55 min（超 25 min 预算）
 
-**训练状态**：重启中(08:36 nohup+setsid PID=1834160 ppid=1) · 从 iter_406000 resume · S2 blend(web40/code40/math20) · 数据集重建中(~30-45 min to first step) · torch 2.9.0+cu128 · TE 2.15.0 · CUDA 12.9 · attention_backend=fused · fp8=blockwise
+**训练状态**：重启中(08:41 nohup+setsid PID=2173244 ppid=1) · 从 iter_402000 resume（operator 删除了被 S1 blend 污染的 404k/406k ckpt）· S2 blend(web40/code40/math20) · 数据集重建中(~30-45 min to first step) · torch 2.9.0+cu128 · TE 2.15.0 · CUDA 12.9 · attention_backend=fused · fp8=blockwise
 
 **下轮计划**（执行用户令 · 停调研 · 动手 A/B）：
 ① 验证训练恢复(iter 续上/step 正常/loss ~1.45/0NaN/0skip) — **关键：确认 loss 回到 ~1.45 证明 S2 blend 修复生效**
