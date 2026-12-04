@@ -35,37 +35,58 @@ bench: `/rundata/m2701/V0_DDR4/simdir/finesim/workdir/joeyl/testbench_dqs/m2701/
 
 analysis phase (msg551~749): 用户问「vth 绝对值越大 intpower 为何变小」, agent 跑 probe_ig_shape/probe_intp_mech*.py 测 xpm1 栅电流波形, 得结论: 1/2CV² 没错但用错 C — pulse 节点 V/C 不变, 变的是电流波形形状 (|vth| 小在前段小 vds 区猛烈导通, 搬走更多电荷), Q = 4.2194e-13 − 4.1733e-13×|Vth| (R²=0.9995). **analysis-only, 不进 case**.
 
-## reframe 方案 (下轮 r1835 兑现)
+## .mt0 格式确认 (msg49/96 tool_result)
 
-**核心 judgeable kernel = `mt0_sweep_parser.py`** (parser-produce, B 传统强项, 自包含, 仿 lis2csv/ncbiq 先例).
+FineSim 输出 `..mt0.csv` (非 HSPICE .mt0):
+```
+$DATA1 SOURCE='FineSimPro' VERSION='V-2023.12-1' PARAM_COUNT=0
+.TITLE '****** ... 1. Design Description ...'
+    leakage,       hold,   intpower,  leak_pmos,  leak_nmos,   leak_net,   leak_res,   hold_sig,   int_pmos,    int_pos,     temper,     alter#
+ -2.6588e-10, 8.8540e-01, 2.5830e-13, 2.6588e-10, -2.5893e-49, -2.6588e-10, 2.6588e-10, 8.8540e-01, -2.5830e-13, 2.5830e-13, 4.5000e+01, 1.0000e+00
+```
+单行 CSV (csv 模块可直接读) → 解析本身 trivial. **故 parser kernel 太薄, 改用 netlist generator kernel** (核心推理在 build_case 的几何表达式替换).
 
-- 输入: 21 个 case 目录的 `.mt0` (FineSim measure 输出) + `.op` (operating point) 真样例 (从 trace read_files tool_result 重建, reduced).
-- 产出: `step1.csv` (21 行 × 16 列: dv,vth0,vth1,ids0,ids1,leak,leak_res_equiv,ration,hold,ir_drop_mv,intpower,intpower_abs,w_um,l_nm,case).
-- 核心推理: .mt0 多 measure 块解析 (leak_pmos=AVG i(xpm0) / hold_sig=v(hold) / int_pmos=INTEG -i(xpm1)) + .op operating point 块解析 (per-instance vth/ids) + dv 从 case 目录名 `dv%+05.2f` 解析 + IR drop = 1.0 - hold_sig + leak_res_equiv = ir_drop/R_RING.
+## bench netlist 确认 (msg209 diff 露出 1_tran.sp 真文)
 
-**为何 L1 静态 (非 L2.live)**: .75 PDK lib + finesim 可达, 但 bench 1_tran.sp 在生产路径 /rundata/m2701/ (沙箱 Permission denied), 无法真跑 finesim 取实测 .mt0/.op. 判分对象 = parser 正确性 (结构/字段/数值), 诚实披露 L1. (taskA 闭环 W 调谐 = sim 闭环, 排除出 case.)
+xpm0/xpm1 = `puhvt_ckt` 子电路调用, 关键参数: `_delvto=<dv>` + `w='width*1'` + `l=length` + **ad/as/pd/ps/nrs/nrd 嵌套三元几何表达式** (引用 width/length, 如 `ad='width<100e-9?(int(500e-3)*(6e-15+(width*2)*...))...'`). `.param width=1u` `.param length=30n` 在 deck 头. `.inc '/proj/drjpa/.../finesim_option_new'` + `.lib PDK.lib puhvt`.
 
-**资产 A**: sample_a/case_{dv_m05,dv0,dv_p05}/ 的 .mt0 + .op (3 点 reduced, 忠实 FineSim 格式) + prompt.txt + AI_USAGE.md.
-**hidden B** (embedded in check.py): case_{dv_m10,dv_p08,dv_p10}/ 的 .mt0 + .op (不同 dv/不同 measure 值/不同 op vth, 防 hardcode; 3 点 != A 的 3 点).
-**ref** = `mt0_sweep_parser_ref.py` (从 shared_sim.py read_mt0/read_op + step1_sim.py 重建, 纯标准库 py3.6+).
+## reframe 方案 (下轮 r1835 兑现) — netlist generator kernel
 
-**check.py 断言草案 (≥12)**:
-① zip 无泄漏 + 含 mt0_sweep_parser.py
+**核心 judgeable kernel = `gen_delvto_sweep_deck.py`** (config-driven netlist generator-produce, 自包含).
+
+- 输入: base bench 模板 `bench_template.sp` (从 msg209 真文重建, 含 xpm0/xpm1 puhvt_ckt + _delvto=0 占位 + .param width/length + 嵌套三元 ad/as/pd/ps/nrs/nrd + .inc/.lib + 电阻/vpulse/vvc/vcm) + `config.json` (dv_list, xpm0_w, xpm0_l, xpm1_w, xpm1_l, out_dir).
+- 产出: N 个 swept `.sp` deck (每 deck: _delvto=dv 替换到 xpm0+xpm1, .param width/length 设为 config 值, 几何表达式逐字保留, 非 target 行逐字不变).
+- 核心推理: ① 正确定位 xpm0/xpm1 两行的 `_delvto=\S+` 替换为 dv (不动其他 X 器件) ② `.param width`/`.param length` 替换为 config 值 (注意 xpm0/xpm1 共享 width/length 还是分开 — trace 中 xpm0 测 leak 改尺寸, xpm1 不改, 故需两套 .param 或子电路参数化, 这是核心判断点) ③ 嵌套三元 ad/as/pd/ps/nrs/nrd 表达式**逐字保留** (不能因换 width 而重算, 它们是 deck 内由 simulator 求值的表达式) ④ dv 从 config 读不硬编码.
+
+**为何 L1 静态 (非 L2.live)**: .75 PDK lib + finesim 可达, 但 bench 1_tran.sp 在生产路径 /rundata/m2701/ + /proj/drjpa/ (沙箱 Permission denied), 无法真跑 finesim 验证 deck. 判分对象 = 生成 deck 的结构正确性 (逐字比对 + _delvto/width/length 替换语义), 诚实披露 L1. (taskA 闭环 W 调谐 = sim 闭环, 排除出 case; .mt0 单行 CSV 解析太薄, 不单独成 case.)
+
+**资产 A**: `bench_template.sp` (A 配置: dv_list=[-0.05,0,+0.05], xpm0_w=1u xpm0_l=30n, xpm1_w=1u xpm1_l=30n) + `config_A.json` + prompt.txt + AI_USAGE.md.
+**hidden B** (embedded in check.py): `config_B.json` (dv_list=[-0.10,+0.08,+0.10], xpm0_w=0.9u xpm0_l=40n, xpm1_w=1.2u xpm1_l=30n — 不同 dv/不同尺寸, 防 hardcode).
+**ref** = `gen_delvto_sweep_deck_ref.py` (从 shared_sim.py build_case 重建, 纯标准库 py3.6+).
+
+**check.py 断言草案 (≥14)**:
+① zip 无泄漏 + 含 gen_delvto_sweep_deck.py
 ② py_compile exit 0
-③ B 跑 exit 0 产出 step1.csv 非空
-④ header 16 列齐全 (dv,vth0,vth1,ids0,ids1,leak,leak_res_equiv,ration,hold,ir_drop_mv,intpower,intpower_abs,w_um,l_nm,case)
-⑤ 行数 == B case 数 (3)
-⑥ dv 从目录名解析正确 (与目录名 dv%+05.2f 一致, 排序)
-⑦ 每行 leak = .mt0 leak_pmos 值 (独立 oracle 解析, float 容差 1e-9)
-⑧ 每行 hold = .mt0 hold_sig 值
-⑨ 每行 intpower = .mt0 int_pmos 值
-⑩ 每行 vth0/vth1 = .op xpm0.main/xpm1.main vth 值
-⑪ ir_drop_mv = (1.0 - hold) * 1e3 计算正确
-⑫ leak_res_equiv = (1.0 - hold) / R_RING 计算正确 (R_RING 从 config 读)
-⑬ 防硬编码: A 的 dv 值 (-0.05/0.0/+0.05) 与 A 的数值字面量不出现
-⑭ 3 seed × 随机抽 2 行 × 5 字段逐字段一致
-⑮ 幂等: 跑两次字节一致
-⑯ 单 case convert (只给 1 case dir) exit 0 产 1 行
+③ B 跑 exit 0 产出 N 个 .sp 文件 (N=len(config_B.dv_list))
+④ 每 deck 含 xpm0 + xpm1 两行 puhvt_ckt
+⑤ 每 deck xpm0/xpm1 的 _delvto= 与该 deck 对应 dv 一致 (float)
+⑥ `.param width` = config xpm0_w (或两套 .param if 分开)
+⑦ `.param length` = config xpm0_l
+⑧ ad/as/pd/ps/nrs/nrd 表达式逐字与 template 一致 (regex 比对, 不重算)
+⑨ 非 target 行 (电阻/vpulse/vvc/vcm/.inc/.lib/.GLOBAL/.title) 逐字与 template 一致
+⑩ deck 间仅 _delvto + (若分两套) width/length 差异, 其余一致
+⑪ 防硬编码: A 的 dv 值 (-0.05/0/+0.05) 与 A 的 width=1u 字面量不出现
+⑫ 3 seed × 随机 2 deck × _delvto + width + length 三字段逐字段一致
+⑬ 幂等: 跑两次字节一致
+⑭ N=1 variant (config 单 dv) exit 0 产 1 deck
+⑮ (可选) xpm0 vs xpm1 尺寸区分断言: 若 config xpm0_w != xpm1_w, 两管 .param 必分开
+
+## 注意事项 (下轮兑现)
+
+- msg209 diff 露出 1_tran.sp 头部 + xpm0 行 (含 ad 表达式前段), 但 as/pd/ps/nrs/nrd 完整表达式须从 trace 其他 read_files/diff 抓全. 下轮先 grep trace 抓 `puhvt_ckt` 全行真文.
+- 确认 xpm0/xpm1 是否共享 .param width/length (trace 中 xpm0 改尺寸测 leak, xpm1 不改 — 若共享 .param 则两管同尺寸, 与用户「xpm1 不改尺寸」矛盾; 可能 build_case 用两套 .param 或子电路参数化. 这是核心判断点, 须从 shared_sim.py build_case 真文确认).
+- R_RING 值 + 电阻行从 template 抓.
+- 与既有 B case 区分: ncbiq(.lis x/y 子表 wide_table) / gas3x(_delvto 符号 patch 单网表) / 5f0z7(L retune k). 本 case = config-driven **多 deck sweep 生成器** (21 点 _delvto + W/L 参数化 + 几何表达式保留), 产出形态 = N 个 .sp deck, 与 gas3x 单网表 patch 不同.
 
 ## 注意事项 (下轮兑现)
 
