@@ -129,18 +129,16 @@ WAITING: 0
 > - loss 稳定 ~1.45-1.50
 > - MemAvailable 始终 > 800G，si/so = 0
 
-## 进度快照（#4116 · 2026-12-04 08:37）· WAITING=0
+## 进度快照（#4117 · 2026-12-04 08:48）· WAITING=0
 
-**本轮成果**（训练崩溃修复（3 次 SIGTERM）+ loss 异常根因发现 + 用户令转向动手 A/B）：
-1. **🔴 训练 3 次 SIGTERM 崩溃**：① 08:23 cline 超时→SIGTERM ② 08:32 仅运行 6 min 后再次 SIGTERM（setsid 未能防住）③ 08:36 第三次重启(nohup+setsid+disown, PID=1834160, ppid=1, sid=1834160) · 根因不明（可能 operator 或 cline cleanup 杀进程）· ckpt iter_406000 安全
-2. **🔴 loss 异常根因发现**（operator 08:30 定位）：s1.env 的 BLEND_TSV 之前指向 blend_s1_preblend.tsv（S1: web65%+code15%+math7%），但训练 350k 已切 S2（web40%+code40%+math20%）→ resume 后数据配比回退 → loss 从 ~1.45 跳到 ~1.95 · **operator 已改为 blend_s2_preblend.tsv** · 本轮重启已确认使用 S2 blend
-3. **⚠️ 前轮 avg30 基线作废**：前轮测得 avg30=7.841s/535k 是在**错误 S1 blend** 下测的 → loss=1.97 异常 · S2 blend 下 step time 和 loss 都需重新测量
-4. **🔴 CUDA Graph 16K 不可用确认**（train.sh L164-167 警告）：CUDA_GRAPH_OFF!=1 时启用 CUDA Graph，16K 下预期掉到 ~110K tok/s（#786/#788）→ **CUDA Graph 不是可选优化项**
-5. **🆕 用户令转向**（2026-12-04 operator 转）：停止 web search 调研，立即动手 A/B 测试 · 原则：动手 > 调研
-6. **可用零代码旋钮**（仅 3 个，CUDA Graph 排除）：BAIZE_CE_FUSION=1(→--cross-entropy-loss-fusion) · BAIZE_BIAS_ACT=1(→--bias-activation-fusion true) · BAIZE_ROPE_FUSION=1(→--apply-rope-fusion true) · 全部默认 OFF
-7. **数据集重建瓶颈**：无 --mock/path_to_cache 选项 → 每次重启 ~30-45 min 重建数据集 → A/B 单臂实际 ~45-55 min（超 25 min 预算）
+**本轮成果**（训练崩溃修复完整链路：SIGTERM×3 → ckpt 路径修复 → 正常启动 + loss 异常根因）：
+1. **🔴 训练 3 次 SIGTERM 崩溃**：① 08:23 cline 超时→SIGTERM ② 08:32 仅运行 6 min 后再次 SIGTERM ③ 08:36 SIGTERM → 根因不明（可能 operator 或 cline cleanup 杀进程）
+2. **🔴 ckpt 路径错误修复**：prune_ckpts.sh 删除了 iter_0406000，但 latest_train_state.pt 仍记录 step=406000 → 训练报 "Unknown checkpoint format in iter_0406000" → **修复：更新 latest_train_state.pt step=402000** → 第 4 次重启(PID=2470217)成功通过 ckpt 加载阶段（无 "Unknown checkpoint" 错误 ✅）
+3. **🔴 loss 异常根因确认**（operator 08:30 定位）：s1.env BLEND_TSV 之前指向 S1 blend → resume 后数据配比回退 → loss 从 ~1.45 跳到 ~1.95 → operator 已改为 blend_s2_preblend.tsv · operator 还删除了被 S1 blend 污染的 404k/406k ckpt
+4. **⚠️ 前轮 avg30 基线作废**：avg30=7.841s/535k 是在错误 S1 blend 下测的 → S2 blend 下需重新测量
+5. **可用零代码旋钮**（仅 3 个，CUDA Graph 排除）：BAIZE_CE_FUSION · BAIZE_BIAS_ACT · BAIZE_ROPE_FUSION · 全部默认 OFF
 
-**训练状态**：重启中(08:41 nohup+setsid PID=2173244 ppid=1) · 从 iter_402000 resume（operator 删除了被 S1 blend 污染的 404k/406k ckpt）· S2 blend(web40/code40/math20) · 数据集重建中(~30-45 min to first step) · torch 2.9.0+cu128 · TE 2.15.0 · CUDA 12.9 · attention_backend=fused · fp8=blockwise
+**训练状态**：启动中(08:45 PID=2470217 ppid=1) · 从 iter_402000 resume · S2 blend(web40/code40/math20) · NCCL+optimizer 初始化完成 · 数据集重建中(~30-45 min to first step) · torch 2.9.0+cu128 · TE 2.15.0 · CUDA 12.9 · fp8=blockwise · 无 "Unknown checkpoint" 错误 ✅
 
 **下轮计划**（执行用户令 · 停调研 · 动手 A/B）：
 ① 验证训练恢复(iter 续上/step 正常/loss ~1.45/0NaN/0skip) — **关键：确认 loss 回到 ~1.45 证明 S2 blend 修复生效**
@@ -153,6 +151,7 @@ WAITING: 0
 
 ---
 
+> 📦 #4116（2026-12-04 08:37, 训练 3×SIGTERM 崩溃 + loss 异常根因(S1 blend 误用) + operator 删除污染 ckpt + CUDA Graph 16K 不可用确认）→ daily-memories/2026-12-04.md
 > 📦 #4115（2026-12-04 08:30, 600k P14 第二十一轮 web search · TE v2.16/v2.17/v2.18 + PT 2.10/2.11 + NCCL 2.28/2.29 + CUDA Graph Mamba2 + avg30=7.841s/535k（⚠️S1 blend 错误下测得，已作废））→ daily-memories/2026-12-04.md
 > 📦 #4114（2026-12-04 07:50, 600k P13 第二十轮 web search · TE v2.16 mixed FP8 #2620 + DeepGEMM H800 + Mamba2 CUDA Graph 1.12x e2e + NCCL 2.28 CE + PT 2.10 combo-kernels · avg10=7.831s/536k · 训练健康 iter~406010）→ daily-memories/2026-12-04.md
 > 📦 #4113（2026-12-04 07:45, 600k P12 第十九轮+训练修复 · flash_attn ABI崩→FusedAttention修复→训练恢复 · avg4=7.88s/533k · TE v2.15 backend 代码级分析）→ daily-memories/2026-12-04.md
