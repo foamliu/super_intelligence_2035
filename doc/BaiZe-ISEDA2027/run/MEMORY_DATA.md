@@ -2,30 +2,32 @@
 
 WAITING: 0
 
-> 🔧 **心跳 · 2026-12-04 (R1718, 12:41) — 🔄 SHARD MERGE 4/10 DONE · code_l3 10/10 bins(last idx writing) · nemotron 8/10 · math_l1 9/10 · stackv3_filt 3/10(slowest) · ETA ~14:10 · GPUs idle · D2 SIGSTOP'd · pretrain loop DEAD(12th)**
+> 🔧 **心跳 · 2026-12-04 (R1719, 12:48) — 🔄 SHARD MERGE 7/10 DONE · nemotron just finished · megamath_web 6/10(ETA ~13:10) · code_l2 5/10(ETA ~13:25) · stackv3_filt 3/10(ETA ~14:10, bottleneck) · GPUs idle · D2 SIGSTOP'd · pretrain loop DEAD(13th)**
 >
-> **本轮关键动作 (R1718)**：
-> 1. **SHARD MERGE 进度**（merge 启动 ~12:01, 40 min elapsed, 10 源并行）：
->    - ✅ DONE 4/10：finemath · megamath_pb · math_l3 · ufw_l1_en_hq（均 10/10 bins+idxs+MANIFEST）
->    - 🔄 Near done 3/10：code_l3(10 bins/9 idxs, shard 009/9 copying ~30GB, ETA ~12:45) · nemotron(8/10, ETA ~12:55) · math_l1(9/10, ETA ~12:55)
->    - 🔄 Mid 3/10：code_l2(5/10, orphaned ppid=1, ETA ~13:25) · megamath_web(5/10, ETA ~13:20) · stackv3_filt(3/10, 24.5%, 1.73TB, ETA ~14:10)
->    - 输出：`/nas_user/app.e0031982/datasets/pre-blend-120/`（当前 ~4.3TB / 预计 ~6.5TB）
->    - ⚠️ code_l2 orphaned(ppid=1) → 需查 log 尾部 "DONE" 确认完成
+> **本轮关键动作 (R1719)**：
+> 1. **SHARD MERGE 进度**（merge 启动 ~12:01, 47 min elapsed, 10 源并行）：
+>    - ✅ DONE 7/10：finemath · megamath_pb · math_l3 · ufw_l1_en_hq · code_l3 · math_l1 · nemotron（均 10/10 bins+idxs+MANIFEST，nemotron 12:46:57 刚完成）
+>    - 🔄 In progress 3/10：
+>      - megamath_web: 6/10 bins, 5/10 idxs, 62.5%, ~271 MB/s, ETA ~13:10
+>      - code_l2: 5/10 bins, 4/10 idxs, 50%, ~345 MB/s, PID 4117016(orphaned ppid=1, still running RNl), ETA ~13:25
+>      - stackv3_filt: 3/10 bins, 2/10 idxs, 24.5%, ~264 MB/s, ETA ~14:10 **(bottleneck)**
+>    - 输出：`/nas_user/app.e0031982/datasets/pre-blend-120/`（当前 ~5.0TB / 预计 ~6.5TB）
 > 2. **120 shard 方案**（R1717 决策，不变）：10×10(merged) + 16(en_v1_4 original) + 4(ufw_zh) = 120 shard
 >    - 预计 step ~7.21s ≤ 7.4s ✅ · en_v1_4 merge 已跳过(节省 6-7h)
->    - TSV ready: `blend_s2_preblend_120.tsv` → 等 merge 完成后部署为 `blend_s2_preblend.tsv`
-> 3. **D2 分词**：prolong(PID 278051, 68GB .bin) + wholebooks(PID 3279073, 60GB .bin) 均 SIGSTOP'd(状态 T)，alive。merge 完成后 SIGCONT。
-> 4. **pretrain loop 仍 DEAD**（第 12 轮）—— 需 ops 重启
-> 5. **磁盘**：/nas_user 80T/113T(71%, 34T free) · /nas_train 183T/207T(88%, 25T free)
-> 6. **内存**：.29 AnonPages=27G MemAvail=1.86TB · .12 AnonPages=49G MemAvail=1.84TB（无训练，充裕）
-> 7. **ops inbox**：无新 data 令
+>    - TSV ready: `blend_s2_preblend_120.tsv`（已验证路径正确）→ 等 merge 完成后部署为 `blend_s2_preblend.tsv`
+>    - common.env 已在 S1 stable config: nw=8, fork, pw=0, mmap=0 ✅
+> 3. **D2 分词**：prolong(PID 278051, T) + wholebooks(PID 3279073, T) 均 SIGSTOP'd，alive。S2 重启稳定后 SIGCONT。
+> 4. **pretrain loop 仍 DEAD**（第 13 轮）—— 需 ops 重启
+> 5. **磁盘**：/nas_user 81T/113T(72%, 33T free) · /nas_train 183T/207T(88%, 25T free)
+> 6. **内存**：.29 AnonPages=26G MemAvail=1.86TB · .12 AnonPages=47G MemAvail=1.84TB（无训练，充裕）
+> 7. **ops inbox**：无新 data 令（最新 RUN_ID 310 为 harness kill，与 data 无关）
 >
 > **验收状态**：
 > - step ≤7.4s：❌ 7.82s（180 shard, 已停）→ 待测 120 shard（预计 ~7.21s）
 > - ≥2000 步 0 OOM：🔄 330 步（0 OOM ✅ 但 step 不达标已停）
-> - shard merge：🔄 4/10 done, 3 near done, 3 mid progress
+> - shard merge：🔄 7/10 done, 3 in progress (ETA ~14:10 for last)
 >
-> **下一步**：① 下轮(~13:15) 查更多源完成 ② 等 10 源全部完成(ETA ~14:10) ③ 部署 blend_s2_preblend_120.tsv → blend_s2_preblend.tsv ④ 从 iter_402000 resume 重启 S2 ⑤ 验收 step ≤7.4s + ≥2000 步 0 OOM ⑥ 若 120 shard 不达标 → 尝试 114 shard(全 merge) 或更少 ⑦ 若仍不达标 → 写「S2 不做」+ 证据 ⑧ merge 完成后 SIGCONT 恢复 D2 分词
+> **下一步**：① 下轮(~13:20) 查 megamath_web/code_l2 是否完成 ② 等 10 源全部完成(ETA ~14:10) ③ 部署 blend_s2_preblend_120.tsv → blend_s2_preblend.tsv（backup 旧 180-shard TSV）④ 从 iter_402000 resume 重启 S2 ⑤ 验收 step ≤7.4s + ≥2000 步 0 OOM ⑥ 若 120 shard 不达标 → 尝试更少 shard ⑦ 若仍不达标 → 写「S2 不做」+ 证据 ⑧ S2 稳定后 SIGCONT 恢复 D2 分词
 
 > 📋 **2026-12-02 用户令 · 三项待决策全部放行**
 >
