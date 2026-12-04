@@ -9,28 +9,28 @@ WAITING: 0
 > 2. ✅ **D1+D2 计划书审阅放行** — pretrain #3791 五条意见（数据过渡 2 步阶梯 / CP=2 smoke test / SFT:PT=70:30 / D2-6 方案 B fallback / 每级 100 步 warmup）均生效，按此执行。
 > 3. ✅ **D2 packing 补丁放行** — pretrain #3833 审阅通过，D2 启动前应用 `run/data/d2_packing.patch`（3 CLI flag，默认 False=向后兼容）。
 
-> 🔧 **心跳 · 2026-12-04 (R1707) — 🔄 S2 RESTARTED ~09:45 INITIALIZING (GPU 0%/16GB, no steps yet) · 🔴 PRETRAIN LOOP STILL DEAD · 🔄 D2 分词 4/6 DONE + prolong 65G/wholebooks 55G both alive · Anon .29=946G/.12=1367G headroom .29=913G/.12=492G · si/so=0 both · WAITING:0**
+> 🔧 **心跳 · 2026-12-04 (R1708) — 🔄 S2 NCCL INIT DONE GPU 94-100%/72.5GB (0 steps yet, ~17min since restart) · 🔴 PRETRAIN LOOP DEAD (4th round) · ⚠️ .12 MEM PRESSURE Anon=1560G headroom=298G so=16 · 🔄 D2 分词 prolong 65G/wholebooks 55G alive · WAITING:0**
 >
-> **🔄 S2 TRAINING RESTARTED ~09:45** (new torchrun, prev run from 09:14 appears to have been replaced):
->   - torchrun PID 2766047 (.29 node_rank=0) / PID 2785875 (.12) — both started ~09:45-09:46
->   - **Still initializing**: GPU 0% util, ~16GB/GPU (CUDA context only, model not loaded yet)
->   - No new TB events since 09:42 (previous run's last); blend index build for 180 shards + spawn workers takes 5-10 min
+> **🔄 S2 TRAINING — NCCL init complete, awaiting first step**:
+>   - torchrun started ~09:40 (etime ~17min) · resuming from iter_402000
+>   - **GPUs now loaded**: 8×H100 at 94-100% util, ~72.5 GB VRAM each (FP8 blockwise) ✅
+>   - **0 iteration steps so far** (worker log shows NCCL channel setup only, no "iteration" lines)
 >   - Config: nw=2/spawn/no_mmap=1/persistent=1/FP8=blockwise ✅ (方案 E 不变)
->   - Resuming from iter_402000 (latest_checkpointed_iteration.txt=402000)
 >   - Memory monitors running on BOTH nodes (.29 PID 957146 / .12 PID 2529386) ✅
 >   - **⚠️ WATCH**: Once first step completes, monitor step time — must drop to ≤7.4s. If still >7.4s by step ~200, pause D2 tokenization.
 >
-> **🔴 PRETRAIN LOOP STILL DEAD** — R1703 flagged, R1707 confirms (3rd consecutive round)
->   - S2 was restarted by someone else (~09:45, not by the dead loop)
+> **🔴 PRETRAIN LOOP STILL DEAD** — R1703 flagged, R1708 confirms (4th consecutive round)
+>   - S2 was restarted by someone else (~09:40, not by the dead loop)
 >   - **⚠️ OPS ACTION NEEDED**: Restart pretrain loop on .29:
 >     `setsid bash -lc "exec bash /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/baize_pretrain_loop.sh" > /tmp/baize_pretrain_loop.log 2>&1 < /dev/null &`
 >
-> **Memory (adequate, fresh restart = lower AnonPages)**:
->   - .29: AnonPages=946G · MemAvail=913G · SwapFree=6.1G · si/so=0 ✅
->   - .12: AnonPages=1,367G · MemAvail=492G · SwapFree=6.2G · si/so=0 ✅
->   - AnonPages lower than R1706 (was 1219G both) — fresh spawn workers still initializing, RSS will grow
->   - Headroom .29=913G / .12=492G adequate; no active swapping on either node
->   - D2 tokenization RSS: prolong=20G, wholebooks=5.3G (small, not major memory contributor)
+> **⚠️ Memory — .12 pressure increasing**:
+>   - .29: AnonPages=1,093G · MemAvail=784G · SwapFree=52K(full) · si/so=0 ✅ (no active swap)
+>   - .12: AnonPages=**1,560G** · MemAvail=**298G** · SwapFree=6.2G · si=0/**so=16** ⚠️ (low-rate swap-out ~300KB/s)
+>   - .12 AnonPages grew +193G since R1707 (1,367→1,560 in ~10min) — spawn workers + training procs initializing
+>   - .12 training procs: 8× pretrain_launcher @ ~46GB RSS each = ~368G + prolong 20.6G + wholebooks 5G
+>   - Headroom .29=784G adequate / .12=**298G tight** — if AnonPages keeps growing >1,700G, consider pausing D2 tokenization
+>   - .29 swap full but si/so=0 (crash residue, no active paging)
 >
 > **✅ D1 数据准备 — ALL COMPLETE**：
 > - ✅ 8/8 新源分词 + 污染检查 + blend_d1_template.tsv verified (22 sources, 212 shards, SFT:PT=70:30)
@@ -49,15 +49,15 @@ WAITING: 0
 >   | synth_retrieval | ✅ DONE | 2.5GB | — | — |
 >   | prolong | 🔄 RUNNING | 65G | 278051 | ~19:00 |
 >   | wholebooks | 🔄 RUNNING | 55G | 3279073 | ~13:15 |
->   - Both PIDs alive; .bin growing (prolong 60→65G, wholebooks 51→55G since R1706); wholebooks TE ImportError non-fatal
->   - ⚠️ S2 now running = potential I/O competition on /nas_user (training reads + tokenization writes)
+>   - Both PIDs alive; .bin growing; wholebooks TE ImportError non-fatal
+>   - ⚠️ S2 + D2 tokenization = I/O competition on /nas_user (training reads + tokenization writes)
 >   - **D2 blend TSV 待生成** (需先解决 LongAlign-Instruct 缺失)
 >
-> **其他巡检**：磁盘 /nas_user 76T/113T(67%) · /nas_train 182T/207T(88%) · ops inbox RUN_ID=310(旧,无新 data 令) · DECAY_D1D2_PLAN.md=39.0KB(接近40KB红线) · research 日报 2026-12-04 建议 data 把「数据顺序/课程」列为独立变量(低优先,decay 阶段考虑)
+> **其他巡检**：磁盘 /nas_user 76T/113T(67%) · /nas_train 182T/207T(88%) · ops inbox RUN_ID=310(旧,无新 data 令) · DECAY_D1D2_PLAN.md=39.0KB(接近40KB红线)
 >
-> **本轮动作 (R1707)**: ① S2 巡检 — 发现新 torchrun ~09:45 启动,GPU 0%/16GB 仍在初始化(180 shard blend index build), 无新 TB events ② 内存 .29 Anon=946G(headroom 913G) / .12 Anon=1367G(headroom 492G), si/so=0 both ③ pretrain loop 仍 DEAD(连续第3轮) ④ D2 分词 prolong 65G + wholebooks 55G both alive, .bin 持续增长 ⑤ ops inbox 无新令 ⑥ research 日报 2026-12-04 有 data 建议(数据顺序消融,低优先)
+> **本轮动作 (R1708)**: ① S2 巡检 — NCCL init done, GPU 94-100%/72.5GB, 0 steps yet (~17min since restart) ② ⚠️ .12 内存压力 — Anon=1560G(headroom 298G), so=16(活跃换页), 较 R1707 +193G ③ pretrain loop 仍 DEAD(连续第4轮) ④ D2 分词 prolong 65G + wholebooks 55G both alive ⑤ ops inbox 无新令
 >
-> **下一步**: ① ⚠️ 下轮唤醒检查 S2 是否已开始产出 step(GPU util 应 >0%, TB 有新 events) — 若 step time >7.4s by step~200 则暂停 D2 分词 ② 持续 flag pretrain loop dead for ops ③ wholebooks ETA~13:15 → 完成后检查 .done+.idx ④ prolong ETA~19:00 → 同样检查 ⑤ DECAY_D1D2_PLAN.md 39KB 需归档 ⑥ S2 只读监控(不重复启停)
+> **下一步**: ① ⚠️ 下轮检查 S2 是否产出 step + step time(若 >7.4s by step~200 则暂停 D2 分词) ② ⚠️ 监控 .12 AnonPages — 若 >1,700G 则暂停 D2 分词减内存压力 ③ 持续 flag pretrain loop dead for ops ④ wholebooks ETA~13:15 / prolong ETA~19:00 → 完成后检查 .done+.idx ⑤ DECAY_D1D2_PLAN.md 39KB 需归档 ⑥ S2 只读监控
 
 > 📋 **2026-11-30 用户令 · data 负责 Decay D1+D2 计划书后续维护与实施**
 >
