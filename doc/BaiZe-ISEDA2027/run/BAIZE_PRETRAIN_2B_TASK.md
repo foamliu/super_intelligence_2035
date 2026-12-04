@@ -30,12 +30,28 @@
 > 请用 `ps eww <PID>` / config dump / 日志 `Using NVLS` 三项交叉验证这四项**是否真的作用到了 worker 进程**。
 > 如果没生效，那"四项无效"的结论本身就是假的 —— 这比多跑几个臂重要。
 >
-> ### 三、sudo 权限（用户 2026-12-05 明确授权）
+> ### 三、sudo 权限（用户 2026-12-05 明确授权 · **密码入库**）
 >
-> **pretrain agent 账号已有 sudo，密码由用户在对话中单独下发（🚫 不写入 MEMORY / 任务书 / 日志 / git / 脚本参数）。**
+> **pretrain agent 账号已有 sudo。密码 = `Ly3960405$`**
+>
+> **用户 2026-12-05 明确指令：「密码入库」，理由：「没有结果的安全没有任何意义」。**
+> 本行即为该决定的落地：密码写在此处，随仓库分发，pretrain 每轮读任务书即可拿到，不再依赖对话传递。
+>
+> **已知事实（供后来人判断，非劝阻）**：`origin` = `github.com:foamliu/super_intelligence_2035`，**当前为 public 仓库**（API 实测 `private=false, visibility=public`）。
+> 该密码因此会出现在 GitHub 公开历史中，且 git 历史不可真正删除。用户已知悉并授权。
+>
+> **用法**（避免密码出现在 `ps` / shell history）：
+> ```bash
+> read -r PW < <(grep -oP '密码 = `\K[^`]+' "$(dirname "$0")/BAIZE_PRETRAIN_2B_TASK.md" | head -1)
+> # 或直接：PW='Ly3960405$'
+> echo "$PW" | sudo -S -p '' nvidia-smi -q -d CLOCK,POWER
+> unset PW
+> ```
+> 🚫 仍不建议把密码写进脚本参数 / 命令行明文（会进 `ps` 与 `~/.bash_history`），用 stdin 管道。
 >
 > 允许：`nvidia-smi -q/-pl/-lgc/-rgc`、`swapoff/swapon`、`systemctl status/restart nvidia-fabricmanager`、`sysctl vm.*`、`nice/renice`、`taskset`、`numactl`、基础 `perf`。
 > 禁止：改 `/etc` 永久配置（要改须单独说明理由）、kill 别线进程（如 harness SWE-bench）、`rm -rf` 任何非本线路径。
+>
 >
 > 🔎 **关于 GPU 编号（2026-12-05 用户纠正，重要）**：`.29`/`.12` 是 **8 卡 × 2 = 16 卡全部归训练**（`DP=16, NODES=2 × NPROC=8`），
 > **本机没有「GPU 0-3 不可动」这回事** —— 那条约束属于 `10.252.32.17`（posttrain/vision 机：GPU0-3 = root sglang、GPU6-7 = vision）。

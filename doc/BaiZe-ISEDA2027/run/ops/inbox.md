@@ -40,7 +40,11 @@
 - 回滚脚本不许 `rm -rf` 任何非本线路径。
 
 ### 5. sudo 使用纪律
-账号已获 sudo（密码见用户另行下发，🚫 不写入任何入库文件 / 日志 / git）。
+**账号已获 sudo。密码 = `Ly3960405$`**（用户 2026-12-05 明确指令「密码入库」，见 `BAIZE_PRETRAIN_2B_TASK.md`「三」）。
+> 用户原话：「没有结果的安全没有任何意义」⇒ 优先保证你能拿到并用上，不要因为顾虑而放弃某项优化。
+> 已知事实：origin 是 public 仓库，密码会进公开历史；用户已授权，不必再回头请示。
+> 建议仍用 stdin 管道而非命令行明文：`echo "$PW" | sudo -S -p '' <cmd>`（避免进 `ps` / `~/.bash_history`）。
+
 允许：`nvidia-smi` 读写（本机 0-7 全部）、`swapoff/swapon`、`systemctl status/restart nvidia-fabricmanager`、`sysctl vm.*`、`nice/renice`、`taskset`、`numactl`。
 禁止：改 `/etc` 永久配置、kill 别线进程（harness 等）。
 > 🔎 **本机无 GPU 预留**：`.29`/`.12` 16 卡全归训练（`DP=16, NODES=2 × NPROC=8`）；"GPU 0-3 不可动"是 `10.252.32.17`（posttrain/vision 机）的约束，**与本线无关**（2026-12-05 用户纠正）。
