@@ -1656,3 +1656,5 @@ agent_1796296876053_4mbii2	lein	hfeg0pgn145	305	layout_aether	parked		2026-12-05
 1796086400967_zkpoo	xydou	hfeg0pkn003	171	layout_aether	case	EDA-Eval-DesignFlow-AetherCellmapLibCellExtract-001	2026-12-05 06:14	
 1796086268658_zxupk	xxchen	hfeg0plg09	339	physical_verify	case	EDA-Eval-DesignFlow-DrcSummaryRuleCompare-001	2026-12-05 06:44	
 1796341061094_6wxo7	tinliu	hfeg0pkn003	419	layout_virtuoso	case	EDA-Eval-DesignFlow-CdsLibResolve-001	2026-12-05 07:12	
+1795761916703_hrsdb	ellawu	hfeg0plg107	178	layout_aether	parked		2026-12-05 07:23	CROSS_TRACE_DUP: same user ellawu + same aa_pg_dummy_skill + same target ella_train/and2Fx3_gut as AapgDummyRunnerGen-001(vx6nm)/AapgDummySpecGen-001(v8gyz)/AapgDummyFillVerify-001(twk05); 4th case from same skill/cell violates 1-trace-1-case
+agent_1796282773921_dcbpgu	lein	hfeg0pgn145	161	layout_aether	case	EDA-Eval-DesignFlow-DpbgBusRoleDataflowAnalyze-001	2026-12-05 07:45	
