@@ -51,7 +51,15 @@ if [ "${1:-}" = "status" ]; then
   for cfg in "${CONFIGS[@]}"; do
     IFS=':' read -r id h pol comp think <<< "$cfg"
     tag="ablate_${id}_${h}_${pol}_${comp}_${think}"
-    pf="$VF_DIR/reports/progress_ablate_${id}_${RUN_TAG}.json"
+    # Compute harness name (same logic as launch section)
+    if [ "$h" = "zhulong" ] && [ "$pol" = "policy" ]; then
+      HARNESS_NAME_FOR_STATUS="zhulong-policy"
+    elif [ "$h" = "zhulong" ]; then
+      HARNESS_NAME_FOR_STATUS="zhulong"
+    else
+      HARNESS_NAME_FOR_STATUS="$h"
+    fi
+    pf="$VF_DIR/reports/progress_ablate_${id}_${RUN_TAG}_${HARNESS_NAME_FOR_STATUS}.json"
     done_n=0; patch_n=0; infra_n=0
     if [ -f "$pf" ]; then
       read -r done_n patch_n infra_n < <(python3 -c "
@@ -61,12 +69,19 @@ r=d.get('results',[])
 print(len(r), sum(1 for x in r if x.get('model_patch_len',0)>0), sum(1 for x in r if x.get('classification') in ('infra','blocked')))
 " 2>/dev/null || echo "0 0 0")
     fi
-    running=$(pgrep -f "predict.*ablate_${id}" >/dev/null 2>&1 && echo "RUN" || echo "idle")
+    # Check if arm is running: log file modified in last 5 min (setsid detaches from parent)
+    LOG_FILE="$LOGDIR/ablate_${id}_${RUN_TAG}.log"
+    if [ -f "$LOG_FILE" ]; then
+      age=$(( $(date +%s) - $(stat -c %Y "$LOG_FILE" 2>/dev/null || echo 0) ))
+      running=$( [ "$age" -lt 300 ] && echo "RUN" || echo "idle" )
+    else
+      running="idle"
+    fi
     printf '  [%s] %-12s pol=%-6s comp=%-7s think=%-6s  %3s/500 done | patch=%3s infra=%3s | %s\n' \
       "$id" "$h" "$pol" "$comp" "$think" "$done_n" "$patch_n" "$infra_n" "$running"
   done
   echo ""
-  echo "gw_proxy: $(pgrep -f 'gw_proxy.*9090' >/dev/null 2>&1 && echo UP || echo DOWN)"
+  echo "gw_proxy: $(ss -tlnp 2>/dev/null | grep -q ':9090' && echo UP || echo DOWN)"
   exit 0
 fi
 
@@ -89,8 +104,8 @@ case "$ACTION" in
 esac
 
 export PRED_SUBDIR_BASE="predictions_ablate"
-export EVAL_TAG="ablate_${RUN_TAG}_"
-export RUN_ID_PREFIX="verified_full_ablate_${RUN_TAG}"
+# NOTE: EVAL_TAG and RUN_ID_PREFIX are set PER-ARM inside the loop (include arm id)
+# to prevent arms with the same harness name from sharing progress/eval files.
 export WORKDIR_TAG="_ablate_${RUN_TAG}"
 
 echo "========================================"
@@ -113,6 +128,10 @@ for cfg in "${CONFIGS[@]}"; do
   arm_tag="ablate_${id}_${h}_${pol}_${comp}_${think}"
   export PRED_SUBDIR="predictions_ablate_${id}_${RUN_TAG}"
   export WORKDIR_TAG="_ablate_${id}_${RUN_TAG}"
+  # CRITICAL FIX 2026-12-04: per-arm EVAL_TAG + RUN_ID_PREFIX (include arm id)
+  # Without this, arms 0-3 (all harness=zhulong) share one progress file → race condition.
+  export EVAL_TAG="ablate_${id}_${RUN_TAG}_"
+  export RUN_ID_PREFIX="verified_full_ablate_${id}_${RUN_TAG}"
 
   # Determine harness name for run_verified_full.py
   if [ "$h" = "zhulong" ] && [ "$pol" = "policy" ]; then
@@ -126,13 +145,16 @@ for cfg in "${CONFIGS[@]}"; do
   LOG="$LOGDIR/ablate_${id}_${RUN_TAG}.log"
   echo "Starting [#$id] $HARNESS_NAME pol=$pol comp=$comp think=$think -> $LOG"
 
-  nice -n 19 nohup python3 "$VF_DIR/run_verified_full.py" predict \
+  # CRITICAL FIX 2026-12-04: use setsid (not nohup) to fully detach from parent
+  # process group. nohup only ignores SIGHUP; setsid creates a new session so
+  # SIGTERM to the parent (cline agent timeout) does not kill background predicts.
+  nice -n 19 setsid python3 "$VF_DIR/run_verified_full.py" predict \
     --harness "$HARNESS_NAME" --workers "$PREDICT_WORKERS" \
     > "$LOG" 2>&1 &
   PID=$!
   PIDS+=($PID)
   echo "  PID=$PID"
-  sleep 2
+  sleep 10  # stagger startup to reduce 429 pressure on shared gw_proxy
 done
 
 echo ""
