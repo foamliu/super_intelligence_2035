@@ -2291,4 +2291,4 @@ iy39n	e0046952	hfeg0pkn002	423	schematic_netlist	case	EDA-Eval-DesignFlow-SimFai
 1795763935809_7z3r5.messages.json					parked		2026-12-04 09:10	r2134 spurious TEST claim cleanup: 7z3r5 is C case StarrcGloryXlate-001
 1796201536901_60wl7.messages.json	wellesc	hfeg0pkn002	563	schematic_netlist	parked		2026-12-04 09:15	r2134 deepread: 444msgs VerilogLib Convert/Verify pipeline (wellesc@pkn002 mc563 verilog:1189/netlist:175), flow-driving + Skill-engineering (execute conversion Skill on 1520 cells, audit subagent prompts, record pitfalls), no clean portable produce kernel — same weak family as B-parked xix1w; org netlist convert rules tied to live /home/wellesc/VerilogLib_Convert_Verify_V2 Skill workspace
 1796211416862_ia72t.messages.json	chaoz	hfeg0plg83	314	schematic_netlist	case	EDA-Eval-DesignFlow-MetalJumpSignalReportProduce-001	2026-12-04 09:41	
-1796179065642_rmjmb.messages.json	hairuizh	hfeg0plg53	282	schematic_netlist	claimed		2026-12-04 12:24	
+1796179065642_rmjmb.messages.json	hairuizh	hfeg0plg53	282	schematic_netlist	case	EDA-Eval-DesignFlow-NetlistPlatMigrateProduce-001	2026-12-04 12:36	
