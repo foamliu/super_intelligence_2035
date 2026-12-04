@@ -4498,3 +4498,82 @@ https_proxy=<set>
   dns=[127.0.0.1       localhost]
 === DONE 312 | 2026-12-04 21:57:37 ===
 ```
+
+---
+
+## RUN_ID 313 · 2026-12-04 21:59:45 · host=`whag0pgpuap29` · exit=0
+
+**命令**
+```bash
+set -u
+echo "[0] host=$(hostname) date=$(date '+%F %T')"
+[ "$(hostname -I 2>/dev/null | grep -c '10.239.2.29')" -eq 0 ] && { echo "not-.29 skip"; exit 0; }
+GWPY=/nas_train/app.e0031982/harness_work/gw_proxy.py
+LOOP=/nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/baize_harness_loop.sh
+L=/tmp/baize_harness_loop.log
+
+echo "== A. 代理与端口 =="
+echo "  gw_proxy_procs=[$(pgrep -af 'gw_proxy\.py' 2>/dev/null | awk '{print $1}' | tr '\n' ' ')]"
+for p in $(pgrep -f 'gw_proxy\.py' 2>/dev/null); do
+  pt=$(tr '\0' '\n' < /proc/"$p"/environ 2>/dev/null | sed -n 's/^GW_PROXY_PORT=//p' | head -1)
+  up=$(tr '\0' '\n' < /proc/"$p"/environ 2>/dev/null | sed -n 's/^GW_UPSTREAM=//p' | head -1)
+  echo "    pid=$p port=${pt:-?} upstream=${up:-?}"
+done
+echo "  listen=[$(ss -tln 2>/dev/null | awk '$4 ~ /:(9090|9091|9092|9093)$/ {print $4}' | tr '\n' ' ')]"
+echo "  gwpy_exists=$([ -f "$GWPY" ] && echo yes || echo no) log_files=[$(ls /tmp/gw_proxy*.log 2>/dev/null | wc -l)]"
+
+echo "== B. 9090 是否已活 =="
+CODE=$(env -u http_proxy -u https_proxy -u HTTP_PROXY -u HTTPS_PROXY curl -s -o /dev/null -w '%{http_code}' --max-time 5 http://127.0.0.1:9090/v1/models 2>/dev/null)
+echo "  code_9090_models=$CODE"
+
+if [ "$CODE" = "000" ]; then
+  echo "== C. 拉起 gw_proxy:9090 =="
+  UP=$(for p in $(pgrep -f 'gw_proxy\.py' 2>/dev/null); do tr '\0' '\n' < /proc/"$p"/environ 2>/dev/null | sed -n 's/^GW_UPSTREAM=//p' | head -1; done | head -1)
+  [ -n "${UP:-}" ] || UP="http://agi-gateway.cxmt.com/cloud"
+  KEY=$(grep -m1 '^CLINE_KEY=' "$LOOP" 2>/dev/null | cut -d'"' -f2)
+  echo "  upstream=$UP key_len=${#KEY}"
+  if [ -z "${KEY:-}" ]; then echo "  ABORT: CLINE_KEY not found"; else
+    cd /nas_train/app.e0031982/harness_work || exit 9
+    GW_API_KEY="$KEY" GW_UPSTREAM="$UP" GW_PROXY_PORT=9090 GW_PROXY_HOST=127.0.0.1 \
+      GW_USAGE_LOG=/tmp/gw_proxy_usage_9090.jsonl \
+      setsid python3 "$GWPY" > /tmp/gw_proxy_9090.log 2>&1 < /dev/null &
+    sleep 4
+    echo "  started_pids=[$(pgrep -f 'gw_proxy\.py' | tr '\n' ' ')]"
+    echo "  proxy_log_tail=[$(tail -2 /tmp/gw_proxy_9090.log 2>/dev/null | tr '\n' '|' | cut -c1-120)]"
+    BODY='{"model":"glm-5.2","messages":[{"role":"user","content":"reply with OK"}],"max_tokens":8}'
+    HC=$(env -u http_proxy -u https_proxy -u HTTP_PROXY -u HTTPS_PROXY curl -s -m 40 -o /tmp/gw9090_probe.json -w '%{http_code}' -X POST http://127.0.0.1:9090/v1/chat/completions -H 'Content-Type: application/json' -d "$BODY" 2>/dev/null)
+    echo "  chat_http=$HC resp=[$(head -c 160 /tmp/gw9090_probe.json 2>/dev/null | tr '\n' ' ')]"
+  fi
+else
+  echo "  gw_proxy 已在，无需启动"
+fi
+
+echo "== D. loop recheck (wait one wake) =="
+sleep 75
+echo "  loop_alive=$(pgrep -fc 'baize_harness_loop\.sh' 2>/dev/null || echo 0) log_size=$(stat -c %s "$L" 2>/dev/null)"
+tail -4 "$L" 2>/dev/null | cut -c1-170
+echo "=== DONE 313 | $(date '+%F %T') ==="
+```
+
+**输出**
+```
+[0] host=whag0pgpuap29 date=2026-12-04 21:59:45
+== A. 代理与端口 ==
+  gw_proxy_procs=[]
+  listen=[]
+  gwpy_exists=yes log_files=[13]
+== B. 9090 是否已活 ==
+  code_9090_models=000
+== C. 拉起 gw_proxy:9090 ==
+  upstream=http://agi-gateway.cxmt.com/cloud key_len=72
+  started_pids=[1610342 ]
+  proxy_log_tail=[gw_proxy listening on http://127.0.0.1:9090 -> http://agi-gateway.cxmt.com/cloud|]
+  chat_http=200 resp=[{"id":"20261204220004096728b8a1ef4998","object":"chat.completion","created":1796392803,"model":"glm-5.2","choices":[{"index":0,"message":{"role":"assistant","co]
+== D. loop recheck (wait one wake) ==
+  loop_alive=3 log_size=8254
+
+Let me look[0m[2m for the harness code[0m[2m location[0m[2m and[0m[2m ab[0m[2mlation files. The[0m[2m MEMORY[0m[2m mentions[0m[2m `s[0m[2mwebench_verifi
+The loop is alive (PID 1272628). The harness code dir seems elsewhere. Let me locate the ablation files and check arm0's current progress.
+[36m[run_commands][0m ls -la /nas_train/app.e0031982/harness/ 2>/dev/null | head -40; find /nas_train/app.e0031982 -maxdepth 4 -name 'launc...
+=== DONE 313 | 2026-12-04 22:01:19 ===
+```
