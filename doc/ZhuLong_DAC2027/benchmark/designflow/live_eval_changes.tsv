@@ -295,3 +295,4 @@ r1790	EDA-Eval-DesignFlow-TbMeasCheck-001	B	prompt(补anchor背景e0030760@hfeg0
 2026-12-04T18:10+08:00	C	EDA-Eval-DesignFlow-StarrcReleaseNoteGen-001	forge-fix-checkpath	[L0,L1]	[L0,L1]	afbe8e3ed	forge-fix(核验陈熙元): tmp=abspath(mkdtemp)(路径叠层 chk_xxx/chk_xxx); jl 不变; judge-layout 自验 PASS
 2026-12-04T18:10+08:00	C	EDA-Eval-DesignFlow-TechViaChainResolver-001	forge-fix-checkpath	[L0,L1]	[L0,L1]	afbe8e3ed	forge-fix(核验陈熙元): techB/techB2 abspath(run_cand 主判+洗牌重跑); jl 不变; judge-layout 自验 PASS
 2026-12-04T18:10+08:00	C	EDA-Eval-DesignFlow-VirlayerNotParse-001	forge-fix-checkpath	[L0,L1]	[L0,L1]	afbe8e3ed	forge-fix(核验陈熙元): config_b abspath+ selftest workdir 修正; jl 不变; judge-layout 自验 PASS
+- case_id	EDA-Eval-DesignFlow-PostLayoutFlowVerdict-001	jl_old	[L0,L1]	jl_new	[L0,L1,L2.live]	change	forge-revise-eda-native-v4	date	2026-12-04	note	核验员陈熙元 revise:原静态4产物解析器→EDA-native run_postlayout_flow.sh 真跑strmout+calibre两轮,check.py全新,断言19→20,assets重做,reference重做,.75自验ref PASS+3neg FAIL
