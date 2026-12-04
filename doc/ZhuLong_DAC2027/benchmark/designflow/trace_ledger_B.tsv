@@ -2029,4 +2029,4 @@ a36vu					parked		2026-12-03 13:05	r1745: a36vu real session (39msgs) = Aether v
 1796191046588_iz0qn	zhiqiangz	hfeg0pkn001	184	characterization	case	EDA-Eval-DesignFlow-CdfPdkDiffCompareProduce-001	2026-12-04 09:49	
 1796095711328_akhs4.messages.json	gyzhou	hfeg0plg99	143	spice_sim	case	EDA-Eval-DesignFlow-NetlistGlobalDiffProduce-001	2026-12-04 10:21	
 1796026191556_sytnk.messages.json	e13zhang	hfeg0pfn104	78	spice_sim	parked		2026-12-04 10:44	brand-new user e13zhang mc78 hspice:519 but trace NFS-purged on hfeg0pfn104/hfeg0pkn004 (ls shows file, cat fails - stale NFS cache)
-1796092114312_0crjn.messages.json	e0030760	hfhds201	69	spice_sim	claimed		2026-12-04 10:44	
+1796092114312_0crjn.messages.json	e0030760	hfhds201	69	spice_sim	case	EDA-Eval-DesignFlow-SolidoRndMisLockProduce-001	2026-12-04 10:59	
