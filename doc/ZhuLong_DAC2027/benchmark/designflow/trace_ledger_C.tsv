@@ -1639,3 +1639,4 @@ agent_04ffc229-7ecb-45b8-9097-16153dc1fa22	wellesc	hfeg0plg17	1292	physical_veri
 1796103832394_l01pe	yazhaol	hfeg0plg09	401	physical_verify	case	EDA-Eval-DesignFlow-PtvRdvPatternMigrate-001	2026-12-04 22:58	
 1796085919428_5tbhm	dsgao	hfeg0pgn145	178	physical_verify	parked		2026-12-04 23:06	real task=spice sim measurement (.sp/.mt0/fscript/PrimeSim ra_latch_check), keyword drc=5576 from project name 'drcpa' not real DRC; B-domain spice_sim/characterization, not C physical_verify
 1796286981301_ej2sx	tiashu	hfeg0pkn004	200	physical_verify	case	EDA-Eval-DesignFlow-PgCurrentClassifier-001	2026-12-04 23:36	
+1796009251546_7f3eo	cyrusrao	hfeahpc502	501	layout_aether	case	EDA-Eval-DesignFlow-SchSignalInfluenceAnalyze-001	2026-12-05 00:04	
