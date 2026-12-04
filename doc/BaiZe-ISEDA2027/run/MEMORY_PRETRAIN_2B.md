@@ -129,28 +129,36 @@ WAITING: 0
 > - loss 稳定 ~1.45-1.50
 > - MemAvailable 始终 > 800G，si/so = 0
 
-## 进度快照（#4117 · 2026-12-04 08:48）· WAITING=0
+## 进度快照（#4118 · 2026-12-04 16:57）· WAITING=0
 
-**本轮成果**（训练崩溃修复完整链路：SIGTERM×3 → ckpt 路径修复 → 正常启动 + loss 异常根因）：
-1. **🔴 训练 3 次 SIGTERM 崩溃**：① 08:23 cline 超时→SIGTERM ② 08:32 仅运行 6 min 后再次 SIGTERM ③ 08:36 SIGTERM → 根因不明（可能 operator 或 cline cleanup 杀进程）
-2. **🔴 ckpt 路径错误修复**：prune_ckpts.sh 删除了 iter_0406000，但 latest_train_state.pt 仍记录 step=406000 → 训练报 "Unknown checkpoint format in iter_0406000" → **修复：更新 latest_train_state.pt step=402000** → 第 4 次重启(PID=2470217)成功通过 ckpt 加载阶段（无 "Unknown checkpoint" 错误 ✅）
-3. **🔴 loss 异常根因确认**（operator 08:30 定位）：s1.env BLEND_TSV 之前指向 S1 blend → resume 后数据配比回退 → loss 从 ~1.45 跳到 ~1.95 → operator 已改为 blend_s2_preblend.tsv · operator 还删除了被 S1 blend 污染的 404k/406k ckpt
-4. **⚠️ 前轮 avg30 基线作废**：avg30=7.841s/535k 是在错误 S1 blend 下测的 → S2 blend 下需重新测量
-5. **可用零代码旋钮**（仅 3 个，CUDA Graph 排除）：BAIZE_CE_FUSION · BAIZE_BIAS_ACT · BAIZE_ROPE_FUSION · 全部默认 OFF
+**运维交接（16:50 令）**：运维亲自完成 infra 三件套 + 启动训练，交回 pretrain 看护。**吞吐优化暂停**——不再调研/实验/A/B，不碰 common.env/train.sh 性能旋钮；若用户后续下令再恢复。
 
-**训练状态**：启动中(08:45 PID=2470217 ppid=1) · 从 iter_402000 resume · S2 blend(web40/code40/math20) · NCCL+optimizer 初始化完成 · 数据集重建中(~30-45 min to first step) · torch 2.9.0+cu128 · TE 2.15.0 · CUDA 12.9 · fp8=blockwise · 无 "Unknown checkpoint" 错误 ✅
+**infra 三件套（运维已落地，只读引用）**：
+- `.29`+`.12` `nvidia-smi -rgc`（撤销锁频1980，因锁频反触发 SW Power Cap 降频到1410MHz 更差，现恢复驱动自管）
+- `.12` fabric manager 重启（NVLS 生效：`NVLS multicast support is available` ×8 卡 + 16 nvls channels）
+- NCCL 调优 4 参数（train.sh L186）：`NCCL_MIN_NCHANNELS=16 NCCL_NTHREADS=512 NCCL_NET_GDR_LEVEL=5 NCCL_IB_QPS_PER_CONNECTION=8`
+- common.env：`BAIZE_CE_FUSION=1` + `BAIZE_ROPE_FUSION=1`（BIAS_ACT=0 不兼容报错）；FP8_DPA/WGRAD 未开
 
-**下轮计划**（执行用户令 · 停调研 · 动手 A/B）：
-① 验证训练恢复(iter 续上/step 正常/loss ~1.45/0NaN/0skip) — **关键：确认 loss 回到 ~1.45 证明 S2 blend 修复生效**
-② 取 avg50 确认 S2 blend 下真实基线 step time
-③ 停训 A/B（一次性开全部 3 个零代码旋钮以提高效率）：export BAIZE_CE_FUSION=1 BAIZE_BIAS_ACT=1 BAIZE_ROPE_FUSION=1 → 重启 → 50 步测 avg50
-④ 若零代码 A/B 改善 <0.3s → 立即升级 TE v2.16+（mixed FP8 recipe #2620：敏感层 tensorwise + 其余层 blockwise）
-⑤ 目标：step ≤6.99s(600k) 或至少 ≤7.4s(566k)
+**训练状态（16:57 实测 · 健康 ✅）**：
+- PID 3437074（.29，etimes≈27min）· 从 iter_0402000 resume · S2 blend（blend_s2_preblend.tsv，web40/code40/math20）· blockwise FP8
+- iter = **402180/700000** · step avg17（402020→402180）≈ **7.82s / 537k tok/s**（运维 avg12=7.80s/538k，一致）· loss = **1.459–1.498（avg≈1.48）** · **0 NaN / 0 skip**
+- LR warmup 中（5e-6→9e-5，目标 1e-3 over 2000 iters；已 180 步，ETA 完成≈21:00）
+- GPU 8×100% · 显存 ~74.9/81.5GB · 功耗 ~685-694W（**700W TDP 功耗墙 0x4 触顶**）· SM 1650-1935MHz
+- 内存：MemAvailable=610G（>500G 红线 ✅）· si/so=0 · 无 swap thrashing
+- ckpt：latest=iter_0402000（404k/406k 已被运维删除，污染 ckpt）✅
+- 版本：torch 2.9.0+cu128 · TE 2.15.0 · CUDA 12.9
 
-**报告**：`reports/report_pretrain_throughput_600k_zh.html`（~172KB · 21 轮 · 36+ 候选 · 45+ 官方来源）
+**吞吐结论（运维判定，暂停）**：538k tok/s，未达 600k 目标。根因=功耗墙 0x4（SW Power Cap 700W TDP 硬限制）+ blockwise FP8 GEMM 开销 ~570ms（Hopper 硬件级）。三件套+CE/ROPE fusion 未提升（7.80s vs 旧 7.73s，噪声内）。剩余路径（TE v2.16+ mixed FP8 recipe / CUDA Graph+Mamba2）**暂停不动**，待用户下令。报告 `reports/report_pretrain_throughput_600k_zh.html` 保留参考。
+
+**L1 评测**：下一个=410k（iter%10000==0）。当前 iter=402180，ETA ~17h（~7.8s/step）。autoqueue continuous 脚本 gate=12.0s（12-03 由 7.4s 上调）> 7.80s step → 410k eval 可执行。**本轮未启动 autoqueue**（训练 warmup 中，保守；warmup 完成后启动）。
+
+**下轮计划**：① 继续看护训练健康（step/loss/NaN/skip/iter 推进）② warmup 完成后启动 `baize_l1_autoqueue_continuous.sh`（nice19/-t4/串行，备 410k eval）③ 不碰吞吐旋钮 ④ 体积维护：MEMORY 仍有已暂停的吞吐调研正文块（P4/P3 等，约 166–235 行）待归档到 daily-memories，下轮处理。
+
+**报告**：`reports/report_pretrain_throughput_600k_zh.html`（暂停，不再追加）
 
 ---
 
+> 📦 #4117（2026-12-04 08:48, 训练 3×SIGTERM 崩溃修复+ckpt 路径修复+loss 异常根因(S1 blend)+零代码旋钮盘点 · 运维随后接管做 infra 三件套+重启训练+暂停吞吐优化）→ daily-memories/2026-12-04.md
 > 📦 #4116（2026-12-04 08:37, 训练 3×SIGTERM 崩溃 + loss 异常根因(S1 blend 误用) + operator 删除污染 ckpt + CUDA Graph 16K 不可用确认）→ daily-memories/2026-12-04.md
 > 📦 #4115（2026-12-04 08:30, 600k P14 第二十一轮 web search · TE v2.16/v2.17/v2.18 + PT 2.10/2.11 + NCCL 2.28/2.29 + CUDA Graph Mamba2 + avg30=7.841s/535k（⚠️S1 blend 错误下测得，已作废））→ daily-memories/2026-12-04.md
 > 📦 #4114（2026-12-04 07:50, 600k P13 第二十轮 web search · TE v2.16 mixed FP8 #2620 + DeepGEMM H800 + Mamba2 CUDA Graph 1.12x e2e + NCCL 2.28 CE + PT 2.10 combo-kernels · avg10=7.831s/536k · 训练健康 iter~406010）→ daily-memories/2026-12-04.md

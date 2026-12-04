@@ -1,6 +1,39 @@
 # BAIZE_PRETRAIN_2B_TASK.md
 
-> ## 🔴 用户令 · 2026-12-03 21:0x（**训练吞吐专项：blockwise FP8 下做到 ≥600k tok/s**）· 待执行
+> ## 🔴 运维令 · 2026-12-04 16:50（**吞吐优化暂停，恢复看护训练**）· 最高优先
+>
+> **背景**：运维今晚（12-04）亲自上手做了 infra 三件套 + 启动了训练，现交回 pretrain 看护。吞吐优化**暂停**，不再调研/实验。
+>
+> **运维已完成并交接的事项**：
+> 1. **infra 三件套已落地**：
+>    - `.29` + `.12` 两机 `nvidia-smi -rgc`（已撤销锁频 1980，因锁频反触发 SW Power Cap 硬降频到 1410MHz，比不锁更差；现恢复驱动自管）
+>    - `.12` fabric manager 已重启（active since 15:45:06），**NVLS 已生效**（日志见 `NVLS multicast support is available` × 8 卡 + `16 nvls channels`）
+>    - NCCL 调优 4 参数已在 `train.sh` L186（`NCCL_MIN_NCHANNELS=16 NCCL_NTHREADS=512 NCCL_NET_GDR_LEVEL=5 NCCL_IB_QPS_PER_CONNECTION=8`）
+> 2. **common.env 旋钮已改**：`BAIZE_CE_FUSION=1` + `BAIZE_ROPE_FUSION=1`（`BAIZE_BIAS_ACT=0` 不兼容：`add_bias_linear=False` + `gated_linear_unit=False` + `gelu` → Megatron 校验报 ValueError）；`BAIZE_FP8_DPA=0` / `BAIZE_FP8_WGRAD=0` 未开
+> 3. **训练已启动**：PID 3437074（.29），从 `iter_0402000` resume，S2 blend（`blend_s2_preblend.tsv`，web40/code40/math20），blockwise FP8，torch 2.9.0+cu128 / TE 2.15.0 / CUDA 12.9
+> 4. **实测 avg（12 步，iter 402020→402130）**：step = **7.80s / 538k tok/s**，loss = **1.486 avg**（S2 blend 修复确认 ✅），0 NaN / 0 skip
+>
+> **吞吐现状与结论**（运维判定，pretrain 只读引用）：
+> - 三件套 + CE/ROPE fusion **未带来吞吐提升**（7.80s vs 旧基线 7.73s，退化 0.9%，在噪声范围内）
+> - **功耗墙 0x4（SW Power Cap）是硬限制**：两机 16 卡满载均 680-700W 触顶降频，时钟 1545-1875 MHz（无法突破 700W TDP）
+> - blockwise FP8 的 GEMM 开销（~570ms）是 Hopper 硬件级限制
+> - **剩余达标路径**（暂停，不动）：TE v2.16+ mixed FP8 recipe（−500~−700ms，需停训+TE 升级）/ CUDA Graph + Mamba2（−50~−150ms，需代码改动）
+> - **报告**：`reports/report_pretrain_throughput_600k_zh.html`（19 轮 · 30 候选 · 36 来源）保留作参考，不再追加
+>
+> **pretrain 接手后的职责（仅看护，不碰吞吐）**：
+> 1. **监控训练健康**：step / loss / NaN·skip / iter 推进 / GPU 利用率；loss 应稳定在 ~1.48-1.50
+> 2. **崩溃处置**：自己定位、自己修、自己拉起（FP8 / CUDA / TE / 数据配比 / DataLoader / OOM / 任何训练相关）；不用等运维
+> 3. **吞吐优化不要动**：不再 web search、不再 A/B、不再改 common.env/train.sh 的性能旋钮；若用户后续下令再恢复
+> 4. **L1 评测照常**：每 10k step 一个点（下一个 = 410k），按既有口径
+> 5. **收口记录**：MEMORY 记「训练健康状态 · infra 三件套已落地 · 吞吐=538k 暂停优化」
+>
+> **关键文件指针**：
+> - 训练日志：`/tmp/baize_s1_baize2b_worker.log`（.29）/ `/tmp/baize_s1_baize2b_master.log`（.12）
+> - 启动日志：`/tmp/baize_s1_blockwise_fp8.log`（.29）
+> - ckpt：`/nas_train/app.e0031982/code/BaiZe-ISEDA2027/nemo_experiments/baize2b/checkpoints/iter_0402000`
+> - 运维命令清单：`doc/cmd.txt`（v2，含锁频教训）
+
+> ## 🔴 用户令 · 2026-12-03 21:0x（**训练吞吐专项：blockwise FP8 下做到 ≥600k tok/s**）· ⏸️ 暂停（运维 12-04 16:50 令）
 >
 > **用户原话**：「继续 web search 调研，目标 = 通过修改训练配置、升级 PyTorch+TE 等举措提升训练速度，使在 FP8+blockwise 前提下，把吞吐提升到 >=600k tok/s。若需要可以停下训练做吞吐实验。」
 >
