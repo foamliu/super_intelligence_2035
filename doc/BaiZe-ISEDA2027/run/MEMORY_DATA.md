@@ -2,32 +2,33 @@
 
 WAITING: 0
 
-> 🔧 **心跳 · 2026-12-04 (R1713) — ⚠️ S2 fork+nw=8 运行中 · iter 402220 · step avg 7.78s(>7.4s ❌) · 缓慢改善中(cache 回热) · AnonPages 1.37TB(增速 10GB/min↓ vs 初期 65GB/min) · 0 OOM · prolong 分词已死需重跑**
+> 🔧 **心跳 · 2026-12-04 (R1714) — 🔴 S2 TRAINING STOPPED (step plateaued 7.82s >7.4s) · SHARD REDUCTION MERGE RUNNING (180→114) · ETA 1-2h · GPUs idle on .29+.12 · D2 分词 SIGSTOP'd(未死)**
 >
-> **本轮关键发现**：
-> 1. **S2 fork+nw=8+mmap=0 运行 33 min**：iter 402000→402220，220 步，0 OOM，0 NaN ✅
-> 2. **step time 仍 >7.4s 但缓慢改善**（NFS page cache 回热中）：
->    - step 20-50 (11:12-11:16): avg 7.96s
->    - step 60-110 (11:17-11:24): avg 7.83s
->    - step 120-220 (11:25-11:38): avg 7.78s
->    - 最后 10 步: 7.88,7.77,7.78,7.78,7.81,7.78,7.83,7.71,7.78,7.70 → avg **7.78s**
->    - 趋势：改善速率递减（0.13→0.05 per 10 min），**可能 plateau 在 ~7.7s**
->    - S1 stable = ~7.0s；S2 delta = +0.78s（+11%），主因 = 180 shard vs 100 shard 的 NFS 随机读开销
-> 3. **R1712 杀 cache drop + 暂停 D2 分词后效果有限**：step time 从 7.76→7.78（基本无改善），说明 cache drop 不是主因——主因是 S2 本身 180 shard 的 NFS 读开销
-> 4. **AnonPages 增长减速 = COW 饱和中**：
->    - .29: AnonPages=1,367GB · Cached=409GB(在涨) · MemAvail=449GB · SwapFree=2KB(危险但 si/so=0)
->    - .12: AnonPages=1,378GB · Cached=185GB · MemAvail=425GB · SwapFree=6.2GB
->    - 增速：初期 65GB/min → 当前 10GB/min → 预计 plateau ~1,500-1,600GB（在 2TB 内 ✅）
-> 5. **🔴 prolong 分词已死**：PID 278051 不存在（R1712 的 SIGSTOP 未生效或被 OOM kill），.bin=72.9GB 存在但 .idx 缺失 → 需重跑（非紧急，D2 要等 S2 完成后）
-> 6. **wholebooks 分词仍 SIGSTOP'd**（PID 3279073 on .12，状态 T）
-> 7. **pretrain loop 仍 DEAD**（第 8 轮）—— 需 ops 重启
+> **本轮关键动作**：
+> 1. **S2 fork+nw=8 实验 conclusion（330 步，47 min）**：
+>    - 0 OOM, 0 NaN ✅（fork 解决了 spawn OOM 根因）
+>    - step time **PLATEAUED at 7.82s** ❌（>7.4s 硬指标）
+>    - 趋势：7.96→7.83→7.78→7.82s → 已 plateau，不再改善
+>    - 主因：180 shard vs S1 100 shard 的 NFS 随机读开销（+0.82s, +11.7%）
+> 2. **TRAINING STOPPED**：kill train.sh(386790) on .29 + torchrun(121537) on .12 + torchrun(401355) on .29
+>    - .29 GPUs released ✅ · .12 GPUs released ✅
+>    - .29 AnonPages: 1,450→25 GB（内存全释放）
+> 3. **SHARD REDUCTION MERGE STARTED**（方案 F）：
+>    - 脚本：`run/data/blendswitch/s2_shard_merge.sh`（3 源并行，nice -n 19）
+>    - 目标：11 源 × 16 shard → 10 shard = 110 + ufw_zh 4 = **114 total**
+>    - 输出：`/nas_user/app.e0031982/datasets/pre-blend-120/`
+>    - 日志：`/tmp/s2_shard_merge/`
+>    - 预计 step time：~7.14s（线性模型：7.0 + 0.82×14/80 = 7.14）
+>    - en_v1_4 merging 1.04TB shard 000 · code_l2 merging 200GB shard 000 · 进展正常
+> 4. **D2 分词纠正**：prolong (PID 278051) 和 wholebooks (PID 3279073) 均 SIGSTOP'd（状态 T），**未死**（R1713 误报）。merge 完成后恢复。
+> 5. **pretrain loop 仍 DEAD**（第 9 轮）—— 需 ops 重启
 >
 > **验收状态**：
-> - step ≤7.4s：❌ 7.78s（缓慢改善中，需 30-60 min 观察）
-> - ≥2000 步 0 OOM：🔄 220 步（从 402001 起）
-> - AnonPages plateau：🔄 1.37TB（增速放缓，预计 plateau ~1.5-1.6TB < 2TB ✅）
+> - step ≤7.4s：❌ 7.82s（已停，等 114 shard merge 后重测）
+> - ≥2000 步 0 OOM：🔄 330 步（0 OOM ✅ 但 step 不达标已停）
+> - shard merge：🔄 3/11 源 in progress（en_v1_4, ufw_l1_en_hq, code_l2）
 >
-> **下一步**：① 等 30-60 min 后复测 step time（若 NFS cache 充分回热后仍 >7.4s → 需考虑减少 shard 数 180→~120）② 监控 AnonPages 是否 plateau 在 2TB 内 ③ 若 step ≤7.4s + 0 OOM 持续 2000 步 → 交付 pretrain ④ prolong 分词需重跑（D2 用，非紧急）⑤ 已启动 30s 间隔监控 `/tmp/s2_mem_monitor_v2.log`
+> **下一步**：① 等 merge 完成（ETA ~13:00-14:00）② 更新 blend_s2_preblend.tsv 指向 pre-blend-120/ ③ 从 iter_402000 resume 重启 S2 ④ 验收 step ≤7.4s + ≥2000 步 0 OOM ⑤ 若 114 shard 不达标 → 尝试 8 shard/source=92 total ⑥ 若仍不达标 → 写「S2 不做」+ 证据
 
 > 📋 **2026-12-02 用户令 · 三项待决策全部放行**
 >

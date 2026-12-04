@@ -1,5 +1,46 @@
 # S2 DataLoader OOM 内存崩溃 · 定量归因与方案书
 
+> **🔄 v15 更新（2026-12-04 12:0x）· data 主导 · step time PLATEAUED at 7.82s(>7.4s ❌) · TRAINING STOPPED · SHARD REDUCTION MERGE STARTED (180→114)**：
+>
+> 1. **fork+nw=8 实验结论（330 步，47 min）**：
+>    - 0 OOM, 0 NaN ✅（fork 解决了 spawn 的 OOM 根因）
+>    - step time **plateaued at 7.82s**（最后 15 步 avg 7,825ms，含 spike 8,215ms）
+>    - 趋势：7.96s(steps 20-50) → 7.83s(60-110) → 7.78s(120-220) → 7.82s(220-330) → **已 plateau，不再改善** ❌
+>    - S1 stable (100 shards): ~7.0s · S2 (180 shards): ~7.82s · delta = +0.82s (+11.7%)
+>    - **主因确认**：180 shard vs S1 100 shard 的 NFS 随机读开销（R1712 杀 cache drop 无改善已证实）
+>
+> 2. **内存状态（停止前）**：
+>    - .29: AnonPages=1,450 GB · MemAvail=370 GB · SwapFree=2 KB · si/so=0
+>    - .12: AnonPages=1,367 GB · MemAvail=365 GB · SwapFree=8 GB · si/so=0
+>    - AnonPages 增速已降至 ~5 GB/min（COW 接近饱和），预计 plateau ~1,500-1,550 GB < 2TB ✅
+>    - **内存不会 OOM**（fork+nw=8 已验证），但 step time 不达标
+>
+> 3. **决策：停止训练，启动 shard reduction merge（方案 F）**：
+>    - **训练已停止**（.29 + .12 所有进程已 kill，GPU 已释放）
+>    - **shard merge 已启动**（`s2_shard_merge.sh`，3 源并行，nice -n 19）
+>    - 目标：11 源 × 16 shard → 11 源 × 10 shard = 110 + ufw_zh 4 = **114 shard**
+>    - 预计 step time：7.0 + 0.82 × (114-100)/(180-100) = 7.0 + 0.14 = **~7.14s** → ≤7.4s ✅
+>    - 输出目录：`/nas_user/app.e0031982/datasets/pre-blend-120/<source>/`
+>    - 日志：`/tmp/s2_shard_merge/`
+>    - 预计耗时：1-2h（16TB 数据 read+write）
+>
+> 4. **下一步**：
+>    - 等 merge 完成 → 更新 `blend_s2_preblend.tsv` 指向 `pre-blend-120/` 目录
+>    - 从 iter_402000 resume 重启 S2
+>    - 验收：step ≤7.4s + ≥2000 步 0 OOM
+>    - 若 114 shard 仍不达标 → 尝试 8 shard/source = 92 total → 若仍不达标 → 写「S2 不做」
+>
+> 5. **D2 分词更新**：prolong (PID 278051) 和 wholebooks (PID 3279073) 均在 .12 上 SIGSTOP'd（状态 T），**未死**（R1713 误报 prolong 已死）。prolong .bin=72.9GB，wholebooks .bin=54GB，均无 .idx。merge 完成后恢复 SIGCONT。
+>
+> | 配置 | AnonPages(.29) | MemAvailable(.29) | num_procs | step time | 结果 |
+> |:---|---:|---:|---:|---:|:---|
+> | spawn+nw=2+pw=1+no_mmap=1 (v12 方案E) | 1,093 GB | 785 GB | 10 | 8.67s ❌ | 5次 OOM 崩溃 (rc=137) |
+> | spawn+nw=4+pw=1+no_mmap=0 (crash #4) | 1,833 GB | 105 GB | 27 | — | 立即 OOM |
+> | fork+nw=8+pw=0+no_mmap=0 (v13 启动时) | 217 GB | 1,620 GB | 74 | — | ✅ 启动 |
+> | fork+nw=8+pw=0+no_mmap=0 (v14 33min后) | 1,367 GB | 449 GB | 74 | 7.78s ❌ | 0 OOM, 220 步 |
+> | **fork+nw=8+pw=0+no_mmap=0 (v15 47min后·plateau)** | **1,450 GB** | **370 GB** | **74** | **7.82s ❌** | **0 OOM, 330 步·已停** |
+> | **fork+nw=8+pw=0+no_mmap=0 (v15+114 shard·待测)** | **待测** | **待测** | **待测** | **~7.14s? ✅?** | **待测** |
+
 > **🔄 v14 更新（2026-12-04 11:3x）· data 主导 · fork+nw=8 运行 33 min · step 7.78s(>7.4s ❌) · 0 OOM · 缓慢改善中(cache 回热) · 需 30-60 min 观察**：
 >
 > 1. **fork+nw=8 运行状态（iter 402000→402220，33 min）**：
