@@ -194,9 +194,9 @@ ERROR_COUNT:  0
   📦 05:42/06:05/06:52心跳已归档 → daily-memories-harness/2026-12-04.md
 
   📦 07:13/06:44/09:36心跳已归档 → daily-memories-harness/2026-12-04.md
-  📦 10:19心跳已归档 → daily-memories-harness/2026-12-04.md
+  📦 10:19/10:24心跳已归档 → daily-memories-harness/2026-12-04.md
 
-  🔔 心跳 2026-12-04 10:24: **状态不变·所有运维令已闭环·无待执行指令** — 消融实验全5臂eval完成+报告已交付(commit dade642366)·产物复验在盘:ablation HTML 6694B✅+3run HTML 8336B✅+3run summary JSON 12124B✅+ablation summary JSON 3591B✅+5臂eval JSON(eval_eval_zhulong_thinking_{none,low,medium,high,xhigh}_run1_zhulong.json)全在✅ — 无活跃predict/eval进程(仅cline-checkpoint hub daemon 7.5%CPU/439MB idle)·无watcher·docker ps=0容器 — health: load17.84/224≈8%✅·mem911GB/2015GB(avail915GB)✅·无进程>8000%CPU✅·无harness进程>50GB RSS✅ — CPU/内存自检PASS — git HEAD=origin/main=16150fdd9a(ahead0/behind0)同步✅ — **下一步**: 待新运维令·长睡 — WAITING=0·📦MEMORY≈27.4KB·TASK≈32.3KB
+  🔔 心跳 2026-12-04 10:34: **状态不变·所有运维令已闭环·无待执行指令** — 消融实验全5臂eval完成+报告已交付(commit dade642366)·产物复验在盘:ablation HTML 6694B✅+3run HTML 8336B✅+3run summary JSON 12124B✅+ablation summary JSON 3591B✅+5臂eval JSON全在✅ — 无活跃predict/eval进程·无watcher — **遗留opencode session**(修正10:24心跳遗漏): PID858527 `opencode --auto` 29.5GB RSS/18.8%CPU/无子进程/存活20.2h(已完成eval的残留session·<50GB阈值故未kill·记录待观察)+PID1384955 opencode -s 837MB/2%CPU/4d+PID769492 opencode serve daemon 210MB+cline-checkpoint hub daemon 7.5%CPU/439MB — docker ps=1容器(sympy-18698 run3 claude-code 处于Removal In Progress·docker自清理非活跃eval) — health: load21.75/224≈9.7%✅·mem1223GB/2015GB(avail601GB)✅·无进程>8000%CPU✅·无harness进程>50GB RSS✅·pretrain(PID772401)90%CPU/1核健康✅ — CPU/内存自检PASS — git HEAD=origin/main=154d4dc728(ahead0/behind0)同步✅ — **下一步**: 待新运维令·长睡 — WAITING=0·📦MEMORY≈27.6KB·TASK≈32.3KB
 
 
 
