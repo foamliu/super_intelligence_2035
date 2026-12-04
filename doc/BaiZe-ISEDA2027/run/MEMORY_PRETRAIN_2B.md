@@ -172,22 +172,24 @@ WAITING: 0
    - **overlap_param_gather**（Megatron-LM + Ascend 文档）：需 `--use-distributed-optimizer` + `--overlap-grad-reduce`；LLaMA-13B 32→512 卡 scaling 0.85；**2B/DP16 通信占比小，预期收益有限**
 4. **当前实测**：master log 末 30 步 med=7.86s（533k tok/s）· min=7.67s · max=8.46s · GPU SM 1815-1935 MHz（max 1980）· 功率 689-697W（limit 700W = 功率墙）
 
-**训练状态**：iter ~406010/700000 · step~7.86s(med) · loss~1.96 · 0NaN/0skip · LR warmup 中 · ckpt iter_0406000 已落盘
+**训练状态**：iter ~406030/700000 · avg20=7.883s(532k · 仅 20 步) · loss~1.97 · 0NaN/0skip · ckpt iter_0406000 · WAITING=0
 
-**A/B 实验优先级排序**（按预期增益÷验证成本）：
-1. **BAIZE_BIAS_ACT=1**（预期 ~1-2% / 0.08-0.16s / 成本 25min×2）—— 最低风险，先测
-2. **BAIZE_FP8_DPA=1**（预期 4 层注意力加速 / 0.05-0.10s / 成本 25min×2）—— 注意精度风险
-3. **BAIZE_FP8_WGRAD=1**（预期反向 Wgrad 加速 / 0.10-0.20s / 成本 25min×2）—— 精度风险中等
-4. **BAIZE_CE_FUSION=1**（预期微弱 / <0.05s / 成本 25min×2）—— 已据 config dump 可能已 ON
-5. **BAIZE_ROPE_FUSION=1**（预期微弱 / <0.05s / 成本 25min×2）—— 4 层注意力 RoPE
-6. **BAIZE_OVERLAP_GATHER=1**（预期有限 / <0.05s / 成本 25min×2）—— 2B/DP16 通信小
+**本轮新增（P21 调研 · TE v2.16/v2.17/v2.18 官方 release notes 核验）**：
+1. **TE v2.16 #2620 confirmed**（NVIDIA 官方 docs）：role-based custom quantization control → **mixed FP8 recipe**（per-module/per-tensor-type 量化策略）= 本专项单 candidates 最大预期增益（−500~−700ms）
+2. **TE v2.16 #2971**：FP8 block scaling on **Hopper** GEMM 优化 → 直接加速当前 blockwise 路径
+3. **CE fusion assert 解除**：arguments.py L877-879 确认 assert 仅在 `--deterministic-mode` 块内 → 本项目不用 deterministic → **CE fusion 可安全启用**（TE 2.15 已满足 #2746 前置）
+4. **9 个实验 knob 全就绪**（train.sh L170-180）：CE_FUSION/BIAS_ACT/ROPE_FUSION/OVERLAP_GATHER/FIRST_LAST_BF16/FP8_DPA/FP8_WGRAD/ATTENTION_BACKEND/AMAX — 默认全关，env var 控制零代码可测
+5. **TE git tag 确认**：v2.16/v2.17.1/v2.18/v2.19/v2.20/v2.21 均可 checkout；当前 HEAD=42b84005（v2.15.0）；**推荐升级 v2.17.1**（含 #2620 + 稳定性修复）
+6. **基线不足**：当前仅 21 步（含 warmup），不满足 spec ≥50 步 avg50；avg20=7.883s(532k) 可作参考
 
-**下一步**：① 停训 → Arm-0 基线重测（blockwise 默认，≥50 步 avg50）→ Arm-1 BAIZE_BIAS_ACT=1（≥2 次重复）→ Arm-2 BAIZE_FP8_DPA=1 → ② 叠加最优组合 → ③ 报告 `report_pretrain_throughput_600k_zh.html` 更新实测 A/B 表 → ④ 恢复 production 验收五件
+**下一步**：① 待训练 ≥70 步取 avg50 正式基线 ② 停训执行 Arm-1~3 零代码 A/B（ce-fusion → bias-act → combined，每臂 2 重复×50 步）③ 若零代码合计 <0.3s → 启动 TE v2.17.1 编译升级（~60min 停训窗口，.29+.12 各编译 ~30min）④ 达标路径：零代码(566k) + TE v2.17.1 mixed FP8(612k ⚠️临界) + NCCL CE(631k ✅)
 
-**报告**：`reports/report_pretrain_throughput_600k_zh.html`（74KB · 下轮更新实测 A/B 表）
-**备份**：`/nas_train/app.e0031982/perf_exp_backup_20261204_0001/`（上轮备份仍有效）
+**报告**：`reports/report_pretrain_throughput_600k_zh.html`（21 轮 · 43 来源 · 34 候选 · A/B 待执行）
+**备份**：`/nas_train/app.e0031982/perf_exp_backup_20261204_0001/`（仍有效）
 
 ---
+
+> 📦 #4100（2026-12-04 08:05, 600k P21 调研 · TE v2.16/v2.17/v2.18 官方 release notes 核验 · CE fusion assert 解除 · 9 knob 就绪 · TE v2.17.1 升级路径确认 · iter~406030 avg20=7.88s · WAITING=0）→ daily-memories/2026-12-04.md
 
 > 📦 #4096（2026-12-04 04:05, 600k P1 调研完成 · 新候选(PT 2.9.1+TE v2.16+bias-act) · config dump核验 · A/B准备 · 报告更新）→ daily-memories/2026-12-04.md
 > ⚠️ #4096 修正：① TE 实际 v2.15.0 非 v2.12 ② PT 2.9.0 已装非"待升级" ③ train.sh BAIZE_BIAS_ACT 未实际写入（本轮 #4097 才落地）
