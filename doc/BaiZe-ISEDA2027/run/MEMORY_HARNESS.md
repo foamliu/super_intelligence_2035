@@ -56,7 +56,7 @@ WAITING: 0
 
 > ✅ **用户令 · 2026-11-29 08:2x — 跑完 r2 → 妥善保存 → 启动 r3** · ✅ 全闭环（r3 eval 8/8 DONE + 3run HTML + r3 tarball + git push 2 commits 00ff819a7f+402b23a1d4）
 >
-> **当前状态 2026-12-04 15:20（wake·3臂canary启动失败已停+清理+根因定位·429已止）**：**🔴 3臂canary(15:15起·手写inline命令非固定脚本)失败已全停+清理** — 某次wake用**手写for-loop命令**(非已修复的launch_ablation_9way.sh)起3臂(0=zhulong/none/low·1=zhulong/none/medium·8=cline-patched/none/medium)→**3条bug重现**: ①**未设EVAL_TAG**(默认空)→arm0+arm1(均zhulong)共享`progress_zhulong.json`(竞写·同12-02 bug A) ②**用nohup非setsid**→python父进程被SIGTERM杀·留2孤儿bun CLI(ppid=1·PID1901914/1926763·空跑429无人收output) ③**429风暴**: 3臂并发→`gw_proxy_deepseek_9090.log` 87次429(retry5/5全失败)→arm1 13题全blocked(patch=0B wall=None)·**0 useful prediction** — **处置**: TERM→10s→确认dead 2孤儿bun·清5个stale progress(`progress_ablate_run1_{zhulong,zhulong-policy,cline-patched}.json`+`progress_{zhulong,cline-patched}.json`)+3空`predictions_ablate_{0,1,8}_run1`+9个`/dev/shm/harness_verified_full_ablate_{0..8}_run1`·**delivered数据(progress_doubao_pro_*_run{1,2,3}+progress_eval_zhulong_thinking_*)未动** — **429已止**: 杀消费方后10s×2计数稳定87无新增·port9090无连接·gw_proxy(PID446122)存活空闲 — **launch_ablation_9way.sh(15:12)已有修复但未被使用**: L133 `EVAL_TAG=ablate_${id}_${RUN_TAG}_`·L134 `RUN_ID_PREFIX=verified_full_ablate_${id}_${RUN_TAG}`·L151 `setsid`·sleep10 — **CPU/内存自检PASS**: load 7.9/224≈3.5%·mem avail 1763G·无RSS>50GB — **下轮wake**: ①**用launch_ablation_9way.sh起canary**(3题×2 thinking级 none vs high·验证per-arm EVAL_TAG隔离+setsid存活+无429+thinking单调reasoning/output token) ②canary PASS后才scale全9-way ③若1臂仍429→上游网关冷却未过·等30min再试或per-arm gw_proxy — **5臂消融已交付**(上轮) · **WAITING=0** · 📦MEMORY≈31KB(≤32KB✅)·📦TASK≈32KB(≤32KB✅)
+> **当前状态 2026-12-04 15:33（wake·3臂canary 429风暴→降档1臂→429止·arm0运行中）**：**2轮3臂launch均429风暴→降档至1臂→429止** — ①第1轮(15:15·手写命令无EVAL_TAG+nohup)→87次429+共享progress+孤儿bun→已全停+清理 ②第2轮(15:25·手写命令有per-arm EVAL_TAG+setsid但3臂并发)→429续涨至149→**降档停arm1+arm8只留arm0**→**429 delta=0/20s✅止** — **arm0(zhulong/none/low·PID2724971)运行中**: instance1完成(no-patch wall=340s·疑风暴期429损伤)·instance2进行中·progress_ablate_0_run1_zhulong.json已写(total=500 done=1)·setsid存活8min✅·per-arm EVAL_TAG隔离✅ — **结论**: 上游网关仅支持~1并发·3臂即429风暴·gw_proxy 5次重试可处理1臂偶发429 — **已清理**: 5+2 stale progress+3+2空predictions+9+2 /dev/shm失败workdir·delivered数据未动 — **launch_ablation_9way.sh(15:12)已有修复(per-arm EVAL_TAG L133+setsid L151)但两轮launch均用手写命令绕过** — **CPU/内存自检PASS**: load 7.9/224≈3.5%·mem avail 1763G — **下轮wake**: ①查arm0是否出real patch(429止后instance2+应正常) ②若real patch出现→arm0健康·考虑加arm1(2臂)测网关上限 ③若仍no-patch→429冷却未过·等更长 ④9-way全量需串行1臂/批或per-arm gw_proxy(9100-9108) ⑤**必须用launch_ablation_9way.sh不再手写命令** — **5臂消融已交付**(上轮) · **WAITING=0** · 📦MEMORY≈31KB(≤32KB✅)·📦TASK≈32KB(≤32KB✅)
 
 > 📦 14:29/14:26/14:20/14:16/14:11/14:06/13:57/13:49/13:39/13:34/13:31/12:37/12:33/12:27/12:25/12:19/12:04/10:42/10:24/10:16/09:57/09:00/08:52/08:44/08:36/08:28/08:22/08:11/08:04/07:49/07:43/07:30/07:24/07:05/06:58/06:37/06:32/06:10/05:57/05:49/05:34/05:29/05:18/04:50/04:38/04:33/04:24/04:17/04:01/03:53/03:47/03:38/03:29/03:17/03:04/02:52/02:22/02:14/01:52/01:37/01:29/01:23/00:24/23:53/23:32/23:11/23:02/22:56/22:36/22:32/22:10/21:42/21:38/21:29/21:18/20:40/20:30/20:25/18:46/18:37/18:13/17:49/17:42/17:33/17:27/16:50/16:21/16:06/15:55/15:31/14:13/12:31/11:20/10:42/10:37/10:12 心跳已归档 → daily-memories-harness/2026-12-03.md + 2026-12-04.md（14:29 no-op心跳已并入归档，14:49为9-way ablation失败状态行）
 >
@@ -162,11 +162,11 @@ WAITING: 0
 
 ## 📊 进度快照
 
-PHASE:        消融重启准备·3臂canary失败已停+清理·待用固定脚本重试canary
-已完成:       11-29令全闭环·12-01令StageA-D全DONE·12-02令消融bug修复+全5臂交付·12-03令high并发决策·3run HTML交付·12-04 9way失败定位+launch脚本修复+3臂canary失败清理
-当前动作:     wake·3臂canary(手写命令非固定脚本)失败已停+清理stale progress/predictions/shm·429风暴已止(87稳定)·launch_ablation_9way.sh已有修复但未被使用
-下一步:       用launch_ablation_9way.sh起canary(3题×2 thinking级 none vs high)·验证per-arm隔离+setsid存活+无429+thinking单调·PASS后scale全9-way
-阻塞:         429上游网关冷却(87次429·杀消费方后已止)·需验证冷却是否过去再起canary
+PHASE:        消融重启·1臂canary运行中(429风暴降档后429止)
+已完成:       11-29令全闭环·12-01令StageA-D全DONE·12-02令消融bug修复+全5臂交付·12-03令high并发决策·3run HTML交付·12-04 9way失败定位+launch脚本修复+2轮3臂canary429风暴+降档1臂
+当前动作:     arm0(zhulong/none/low)1臂运行中·429已止(delta=0/20s)·instance1完成(no-patch)·instance2进行中·per-arm EVAL_TAG+setsid工作正常
+下一步:       查arm0是否出real patch→若健康考虑加arm1(2臂)测网关上限→9-way全量需串行1臂/批或per-arm gw_proxy·必须用launch_ablation_9way.sh不再手写命令
+阻塞:         上游网关仅支持~1并发(3臂即429风暴149次)·9-way全量需串行或per-arm gw_proxy方案
 ERROR_COUNT:  0
  体积: TASK≈32KB / MEMORY≈31KB
 
