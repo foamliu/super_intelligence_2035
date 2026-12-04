@@ -310,7 +310,7 @@
 1793241722276_abtf1	lorikx	hfeg0pkn004	132	verification	case	EDA-Eval-DesignFlow-VcsIpdSverilogFix-001	2026-11-10 04:30	
 1793933365155_c4vkj					case	EDA-Eval-DesignFlow-FaultInjExtract-001	2026-11-12 19:04	r431 reopen from parked: reframe as fault-inject interface extractor (B档); park was about check-design difficulty, not trace fitness
 1792222798503_5fpod	tongfanl	hfeg0plg72	134	digital	case	EDA-Eval-DesignFlow-BankskewVecgenCfg-001	2026-11-10 05:46	
-1794190176104_bhcla.messages.json	ray1lei	hfeg0pkn004	0	eda_other	case	EDA-Eval-DesignFlow-SpfCouplingParser-001	2026-11-10 06:34	
+1794190176104_bhcla.messages.json	ray1lei	hfeg0pkn004	0	eda_other	case	EDA-Eval-DesignFlow-SpfCouplingCsvParser-001	2026-12-05 03:15	
 1792047975640_tdmdj.messages.json	qi3wang	hfhds209	105	digital	parked		2026-11-10 07:57	inaccessible: .messages.json not at /home/qi3wang/.cline on hfhds209/hfeg0pjn178 (cleaned or non-standard path); fresh digital candidate (verilog:333 rtl:106) but unreadable
 1792631504800_0cv47.messages.json	t0002470	hfeg0plg76	95	verification	case	EDA-Eval-DesignFlow-IrunIllegalLogParser-001	2026-11-10 07:59	
 1794024347310_fkhb8.messages.json	graywang	hfeg0plg108	59	digital_front	case	EDA-Eval-DesignFlow-RunTaskMapExtractor-001	2026-11-10 09:12	
@@ -1125,3 +1125,4 @@ gfd5i	max7c	hfeg0pkn004	10	verification	case	SimReportDiff-001	2026-12-01 16:59
 1796268267722_n7ex6.messages.json	e0046913	hfeg0pkn001	152	pnr_signoff	case	EDA-Eval-DesignFlow-PtpxInvisErrorDiagProduce-001	2026-12-05 00:00	
 1796348507835_qapjv.messages.json	e0049233	hfeg0plg11	58	pnr_signoff	case	EDA-Eval-DesignFlow-GatedClkEpinTieReportProduce-001	2026-12-05 01:37	
 agent_beb2be1c-7d85-43e4-bfe9-008551aa0cbc	wellesc	hfeg0pkn005	484	digital	case	EDA-Eval-DesignFlow-StdcellVerilogConvert-001	2026-12-05 02:23	
+1796290796081_too78.messages.json	lorikx	hfeg0plg16	170	digital	case	EDA-Eval-DesignFlow-DcTclSemanticDiffDiagnoseProduce-001	2026-12-05 03:37	
