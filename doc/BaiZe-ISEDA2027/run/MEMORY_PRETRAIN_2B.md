@@ -129,29 +129,31 @@ WAITING: 0
 > - loss 稳定 ~1.45-1.50
 > - MemAvailable 始终 > 800G，si/so = 0
 
-## 进度快照（#4130 · 2026-12-04 20:28）· WAITING=0
+## 进度快照（#4131 · 2026-12-04 20:43）· WAITING=0
 
 **运维交接（16:50 令）**：运维完成 infra 三件套 + 启动训练，交回 pretrain 看护。**吞吐优化暂停**——不调研/实验/A/B，不碰性能旋钮；若用户后续下令再恢复。
 
 **infra 三件套（运维已落地，只读引用）**：`.29`+`.12` `nvidia-smi -rgc`（撤销锁频，恢复驱动自管）· `.12` fabric manager 重启（NVLS 生效）· NCCL 调优 4 参数（train.sh L186）· common.env：`BAIZE_CE_FUSION=1` + `BAIZE_ROPE_FUSION=1`（BIAS_ACT=0 不兼容）
 
-**训练状态（20:28 实测 · 健康 ✅）**：
-- train.sh PID 3437074 存活（.29，etimes≈13813s≈230min）· .12 torchrun PID 2204796 存活（etimes≈14115s≈235min）· 双节点从 iter_0402000 resume · S2 blend · blockwise FP8 · torch 2.9.0+cu128 / TE 2.15.0 / CUDA 12.9
-- iter = **403740/700000**（20:19 日志，稳步 ~10 iter/78s）· step avg50 = **7.91s / 530k tok/s** · loss avg50 = **1.461** · **0 NaN / 0 skip** ✅（全日志 0/0）
-- LR warmup 中（~8.7e-4，目标 1e-3 over 2000 iters；已 1740 步 = 87%，ETA 峰值≈21:02 @ iter 404000）· GPU .29 8×97-100% / .12 8×100% · 功耗 680-696W · 温度 56-63℃
-- 内存 .29：MemAvailable=**530G**（#4129=530G，稳）· **si=0/so=0 ✅**（vmstat 确认）· .12 MemAvail=337G SwapFree=6.5G
-- ckpt：latest=iter_0402000 · 下次保存 iter_0404000（ETA ~21:02，距当前 ~260 步≈34min）= warmup 终点，干净 S2 ckpt
-- ⚠️ 日志诊断：`.12` master.log **stale**（mtime=10:12，今晨 OOM 事故残留，非当前运行）· 当前 iter 输出仅在 `.29` worker.log · 两机时钟同步（均 20:28 CST 无 skew）· 崩溃排查读 worker.log + 两机 nvidia-smi/ps
+**训练状态（20:43 实测 · 健康 ✅ · 双节点 ssh 直验）**：
+- .29 train.sh PID 3437074 存活（etimes=15195s≈4h13m，ppid=1 守护）· .12 torchrun PID 2204796 存活（ssh 直验，etime≈4h14m，--nnodes=2 --node_rank=0 master）· 双节点从 iter_0402000 resume · S2 blend（web40/code40/math20）· blockwise FP8 · torch 2.9.0+cu128 / TE 2.15.0 / CUDA 12.9
+- iter = **403900/700000**（20:43 日志，稳步 ~10 iter/79s）· step avg = **7.92s / 530k tok/s** · loss avg = **1.464** · **0 NaN / 0 skip** ✅（全日志 0/0）· grad norm 0.077-0.092（健康低值）
+- LR warmup 中（9.5e-4，目标 1e-3 over 2000 iters；已 1900 步 = 95%，ETA 峰值≈20:56 @ iter 404000）· GPU .29 8×97-100% 680-694W 56-65℃ / .12 8×98-100% 565-605W（ssh 验证）
+- 内存 .29：MemAvailable=**528G**（#4130=530G，稳）· **si=0/so=0 ✅**（vmstat 确认）· .12 MemAvail=340G SwapFree=6.5G（ssh 验证）
+- ckpt：latest=iter_0402000 · 下次保存 iter_0404000（ETA ~20:57，距当前 ~100 步≈13min）= **warmup 终点 + resume 后首个干净 S2 ckpt**（旧 404k/406k 已污染删除）
+- ⚠️ 日志诊断：`.12` master.log **stale**（mtime=10:12，今晨 OOM 残留，非当前运行）· 当前 iter 输出仅在 `.29` worker.log · worker.log 每 ~79s 推进 = 双节点 all-reduce 同步存活证明
 
-**吞吐结论（运维判定，暂停）**：avg50=530k tok/s（运维基线 538k，噪声内 1.4%），未达 600k。根因=功耗墙 0x4（700W TDP）+ blockwise FP8 GEMM 开销 ~570ms。剩余路径暂停不动。
+**吞吐结论（运维判定，暂停）**：avg=530k tok/s（运维基线 538k，噪声内 1.5%），未达 600k。根因=功耗墙 0x4（700W TDP）+ blockwise FP8 GEMM 开销 ~570ms。剩余路径暂停不动。
 
-**L1 评测**：400k=60.50% 已评（390k=60.62%）。下一个=410k（ETA ~12-05 10:15，距当前 ~13.7h）。⚠️ step 7.91s > autoqueue gate 7.4s → 自动评测被 gate 阻断；autoqueue 进程未运行。410k 落盘后需手动跑 eval（nice 19 / -t4 / 串行单 ckpt）或待运维调 gate。
+**L1 评测**：400k=60.50% 已评（390k=60.62%）。下一个=410k（ETA ~12-05 10:15，距当前 ~13.5h）。⚠️ step 7.92s > autoqueue gate 7.4s → 自动评测被 gate 阻断；autoqueue 进程未运行。410k 落盘后需手动跑 eval（nice 19 / -t4 / 串行单 ckpt）。
 
-**下轮计划**：① 继续看护训练健康 ② warmup 完成（~21:02，iter 404000）后取 avg50 正式基线 ③ 404k ckpt 落盘确认干净（S2 blend） ④ 410k eval runbook 备好（手动，gate 冲突） ⑤ 不碰吞吐旋钮 ⑥ 体积：MEMORY<32KB ✅
+**下轮计划**：① 继续看护训练健康 ② warmup 完成（~20:56，iter 404000）后取正式基线 avg50 ③ 404k ckpt 落盘确认干净（S2 blend） ④ 410k eval runbook 备好（手动，gate 冲突） ⑤ 不碰吞吐旋钮 ⑥ 体积：MEMORY=28KB<32KB ✅
 
 **报告**：`reports/report_pretrain_throughput_600k_zh.html`（暂停，不再追加）
 
 ---
+
+> 📦 #4130（2026-12-04 20:28, 看护训练健康 · iter=403740 · step avg50=7.91s/530k · loss~1.461 · 0NaN/0skip · MemAvail=530G si=0 · LR warmup 1740/2000=87%）→ daily-memories/2026-12-04.md
 
 > 📦 #4129（2026-12-04 20:11, 看护训练健康 · iter=403660 · step avg50=7.93s/529k · loss~1.460 · 0NaN/0skip · MemAvail=530G si=0 · LR warmup 1660/2000=83%）→ daily-memories/2026-12-04.md
 
