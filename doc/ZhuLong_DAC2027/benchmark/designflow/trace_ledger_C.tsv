@@ -1626,3 +1626,5 @@ agent_04ffc229-7ecb-45b8-9097-16153dc1fa22	wellesc	hfeg0plg17	1292	physical_veri
 1796209859541_1u0rw	xxchen	hfeg0plg09	409	physical_verify	case	EDA-Eval-DesignFlow-ParamConfigDraftIsolation-001	2026-12-04 17:21	
 1796280473658_gx8ey	liwan	hfeg0pgn030	592	layout_aether	case	EDA-Eval-DesignFlow-SchNoteAbbaDecodePlan-001	2026-12-04 17:56	
 1796108974957_1tang	wenhanz	hfeg0plg106	84	physical_verify	case	EDA-Eval-DesignFlow-DrcTriageStitchStage-001	2026-12-04 19:26	
+1796211473010_xm6sd	colinxu	hfeg0pjn200	558	physical_verify	parked		2026-12-04 19:35	Qt desktop app dev (DPWS), not physical_verify; drc/lvs keywords from project mgmt UI context not tool ops
+1796088161976_u7eio	xydou	hfeg0pkn003	306	physical_verify	case	EDA-Eval-DesignFlow-DrcHierReportGen-001	2026-12-04 19:48	
