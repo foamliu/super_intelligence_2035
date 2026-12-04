@@ -1,5 +1,20 @@
 # S2 DataLoader OOM 内存崩溃 · 定量归因与方案书
 
+> **🔄 v17 更新（2026-12-04 12:3x）· data 主导 · en_v1_4 MERGE SKIPPED · 120 SHARD 方案 · 3/10 DONE · 7/10 IN PROGRESS · ETA ~14:10**：
+>
+> 1. **🔑 决策：跳过 en_v1_4 merge**：
+>    - en_v1_4 = 8.14TB，10 shard merge 需 6-7h，是唯一瓶颈阻塞 S2 重启
+>    - 跳过后总 shard = 10×10(merged) + 16(en_v1_4 original) + 4(ufw_zh) = **120 shard**
+>    - 预计 step = 7.0 + 0.82 × (120-100)/80 = **7.21s** ≤ 7.4s ✅
+>    - vs 114 shard(全 merge) 的 7.14s，差仅 0.07s，节省 6-7h
+>    - en_v1_4 merge 进程已 kill (PID 4117013)，401GB 部分输出已清理
+> 2. **Merge 进度（R1717 监控，~12:33）**：
+>    - ✅ finemath DONE · ✅ megamath_pb DONE · ✅ math_l3 DONE（3/10）
+>    - 🔄 7/10 in progress：ufw_l1_en_hq(s008/9,~done) · code_l3(s005/9) · math_l1(s004/9) · nemotron(s004/9) · megamath_web(s003/9) · code_l2(s003/9) · stackv3_filt(s001/9,~100min ETA ~14:10)
+>    - ⚠️ batch1 源(ufw_l1_en_hq/code_l2)orphaned(ppid=1)→不会写.done→需查 log 尾部"DONE"确认
+> 3. **已准备 120 shard TSV**：`blend_s2_preblend_120.tsv`（10 源→pre-blend-120/ + en_v1_4→pre-blend/ + ufw_zh 不变）
+> 4. **下一步**：等 10 源 merge 完成 → 部署 TSV → 从 iter_402000 resume → 验收 step ≤7.4s + ≥2000 步 0 OOM
+
 > **🔄 v16 更新（2026-12-04 12:2x）· data 主导 · SHARD MERGE 1/11 DONE · 10/11 IN PROGRESS · en_v1_4(8.3TB) BOTTLENECK · ETA ~16:00-17:00**：
 >
 > 1. **Merge 进度（R1716 监控）**：
