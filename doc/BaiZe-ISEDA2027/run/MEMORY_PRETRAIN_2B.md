@@ -133,25 +133,28 @@ WAITING: 0
 > - loss 稳定 ~1.45-1.50
 > - MemAvailable 始终 > 800G，si/so = 0
 
-## 进度快照（#4144 · 2026-12-05 02:33）· WAITING=0
+## 进度快照（#4145 · 2026-12-05 02:58）· WAITING=0
 
 **21:30 令 · 吞吐实验 6h 窗 · 已结束（实验失败 → production 已恢复 #4138/#4139）**
 - mixed FP8 BLOCKED：TE 2.17.1 assertion（DelayedScaling+save_original_input，Mamba2 SSM 需要）⇒ 不可用。详见报告 §20 + daily-memories #4138。
-- production 已恢复：blockwise FP8 · S2 blend · 从 404k 重启（01:00:26 · PID 1736309/.29 + PID 276464/.12）· TE 2.17.1+assertion patch
+- production 已恢复：blockwise FP8 · S2 blend · 从 404k 重启（01:00:26 · .29 PID 1736438 SSH→.12 torchrun PID 276464 · TE 2.17.1+assertion patch）
 - `TODO(BLOCKED: blockwise 上限=541k/7.74s，归因=GEMM 570ms+量化 200ms+功耗墙 0x4 700W TDP)`
 
-**当前看护（02:33 实测 .29 worker.log + .12 SSH 核验）**：
-- iter 404690/700000 · step avg60=7.91s/530k · loss~1.44 · **0NaN/0skip**（全日志 grep 核验）✅
-- 16 GPU 98-100% util（.29 8卡 557-699W/1650-1875MHz + .12 8卡 98-100%/685-700W/1725-1875MHz SSH 确认 · **.12 GPU 功耗已恢复 685-700W** vs #4143 的 517-616W ✅）· LR warmup 中（3.35e-4 · ~660/2000=33% → peak 1e-3 @ +1340 步≈05:30）
-- .29 MemAvail=536G（>500G 红线 ✅；si/so=0 ✅；较 #4143 的 538G ↓2G 缓降 watching）
-- ⚠️ **.12 内存压力持续但 GPU 功耗已恢复**：MemAvail=332G（↓18G vs #4143 350G，>250G 阈值 · si/so trickle si=8 偶发 · SwapUsed=1.7G 稳定 · Free=78G+Cache=471G 可回收）→ 持续监控；若 MemAvail<250G 或 swap 加剧→drop_caches(.12)+降 nw+记 infra 报运维
-- autoqueue 暂停（实验窗 03:30 后恢复）· .12 SSH 密码 ~Dec 6 过期（当前可用）· 406k ckpt ETA~43min
+**当前看护（02:58 实测 .29 worker.log + .12 SSH 核验）**：
+- iter 404870/700000 · step avg15≈7.97s/526k · loss~1.44 · **0NaN/0skip**（worker.log 末 20 行直查全 0 ✅；grep 86 命中=正则回溯误报，非真 NaN）· LR warmup 4.35e-4 · ~870/2000=43% → peak 1e-3 @ +1130 步≈05:30
+- 16 GPU 93-100% util（.29 8卡 689-697W/55-65°C + .12 8卡 654-702W/75GB SSH 确认 ✅）· config 核验（进程 args）=blockwise FP8/CE-fusion/RoPE-fusion/fused-attn ✅
+- .29 MemAvail=534G（>500G 红线 ✅；si/so=0 ✅；↓2G vs #4144 缓降 watching）
+- .12 MemAvail=346G（**↑14G vs #4144 332G 回升 ✅**；>250G 阈值 ✅；SwapUsed~1.7G 稳定）→ 内存压力缓解
+- ⚠️ .12 master.log 无今日行（grep "2026-12-05"=0，stale）→ 训练健康经 GPU 状态 + .29 worker.log 双确认，非阻塞
+- autoqueue 暂停（实验窗 03:30 后恢复）· 最新 ckpt=iter_0404000 · 406k ckpt ETA~05:30 · .12 SSH 密码 ~Dec 6 过期（当前可用）
 
-**下一步**：① 看护训练健康（重点盯 .12 内存趋势 + .29 MemAvail 缓降）② 03:30 后恢复 autoqueue（下个 L1 点=410k，ETA≈12-05 14:00）③ research 日报 12-05 建议「linear attention 128K 消融」→ 记待决策，未经授权不动
+**下一步**：① 看护训练健康（盯 .29 MemAvail 缓降 + .12 回升是否持续）② 03:30 后恢复 autoqueue（下个 L1 点=410k，ETA≈12-05 14:00）③ research 日报 12-05「linear attention 128K 消融」→ 待决策，未经授权不动
 **报告**：§20 ✅（report_pretrain_throughput_600k_zh.html · 164KB）
 **体积**：MEMORY ~31KB < 32KB ✅
 
 ---
+
+> 📦 #4145（2026-12-05 02:58, 看护训练健康 · iter=404870 · step avg15≈7.97s/526k · loss~1.44 · 0NaN/0skip · .29 MemAvail=534G si/so=0 · .12 MemAvail=346G(↑14G 回升✅) · 16GPU 93-100%(.29 689-697W + .12 654-702W) · LR warmup 870/2000 · autoqueue暂停(03:30后恢复) · 406k ckpt ETA~05:30 · ⚠️.12 master.log stale(非阻塞)）→ daily-memories/2026-12-05.md
 
 > 📦 #4144（2026-12-05 02:33, 看护训练健康 · iter=404690 · step avg60=7.91s/530k · loss~1.44 · 0NaN/0skip · .29 MemAvail=536G si/so=0 · ⚠️.12 MemAvail=332G(↓18G) si/so trickle si=8 · .12 GPU功耗恢复685-700W(vs #4143 517-616W) ✅ · 16GPU 98-100% · LR warmup ~660/2000 · autoqueue暂停(03:30后恢复) · 406k ckpt ETA~43min）→ daily-memories/2026-12-05.md
 
