@@ -1642,3 +1642,5 @@ agent_04ffc229-7ecb-45b8-9097-16153dc1fa22	wellesc	hfeg0plg17	1292	physical_veri
 1796009251546_7f3eo	cyrusrao	hfeahpc502	501	layout_aether	case	EDA-Eval-DesignFlow-SchSignalInfluenceAnalyze-001	2026-12-05 00:04	
 agent_1796296876053_4mbii2	lein	hfeg0pgn145	305	layout_aether	parked		2026-12-05 00:16	cross-domain D: schematic bus analysis (read decqa_digital schematic for 4 buses), not physical layout; pyAether license expired in trace, agent fell back to RTL/cell-naming
 1796194805854_kfk3z	shanliny	hfeahpc505	283	physical_verify	case	EDA-Eval-DesignFlow-PexBatchCdResolver-001	2026-12-05 00:31	
+1795683801930_q2jho	wenhanz	hfeg0plg106	35	physical_verify	parked		2026-12-05 00:41	task ambiguous: plug definition unclear (P+Plug/N+Plug ring? PG layer?); agent never delivered (Python SIGABRT); no reference solution path; weak case
+1795683912241_8mvbm	xinqiaoz	hfeg0plg56	66	physical_verify	case	EDA-Eval-DesignFlow-StiDummyDirSurvey-001	2026-12-05 01:18	
