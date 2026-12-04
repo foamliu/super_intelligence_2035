@@ -2062,3 +2062,4 @@ a36vu					parked		2026-12-03 13:05	r1745: a36vu real session (39msgs) = Aether v
 1796206823076_xqld3.messages.json	alan17z	hfhds201	118	spice_sim	parked		2026-12-05 00:58	IBIS-extract skill-dir dependent (alan17z DDCPC DQ TX IBIS ZQ pipeline, same as wyyjf/2od94). core produce in /home/alan17z/.cline/skills/ibis-extract, sandbox-unreachable. agent edits project wrappers gen_zq_ddcpc.py/check_decks_ddcpc.py around skill. park
 1796124165170_videv.messages.json	curryxu	hfhds201	11	spice_sim	parked		2026-12-05 01:20	dead session: skill invoked, sidecar_sigterm at clarifying question, 0 produce, hspice kw from skill template not real work
 1795336935857_6kfqu.messages.json	aryaoy	hfhds201	8	spice_sim	parked		2026-12-05 01:34	doc-Q&A/how-to: user asked how to use block-sim skill, agent read SKILL.md/templates, 0 produce; netlist/hspice kw from skill docs not real work
+1796299976914_jnk3p	lvyy	hfhds201	2813	spice_sim	claimed		2026-12-05 01:47	
