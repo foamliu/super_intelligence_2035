@@ -2,6 +2,46 @@
 
 WAITING: 0
 
+> 🔧 **心跳 · 2026-12-04 (R1723, 13:18) — ⚠️ S2 RUNNING WITH WRONG CONFIG (spawn+nw=3 by pretrain, will OOM ~13:30) · SHARD MERGE 9/10 DONE (code_l2 ✅, stackv3_filt 5/10 ETA~14:25) · 120-shard TSV ready · pretrain loop DEAD**
+
+> **🔴 CRITICAL: S2 was restarted by pretrain at 13:10 with spawn+nw=3 (WRONG config)**：
+> - pretrain 在 loop 死前最后一轮启动了 `train.sh s1`，环境变量被覆盖为 `BAIZE_NUM_WORKERS=3 BAIZE_DATALOADER_START_METHOD=spawn BAIZE_PERSISTENT_WORKERS=1`
+> - common.env 本身仍是 S1 stable（nw=8/fork/pw=0），但 pretrain 在调用前用 inline env 覆盖了
+> - **内存急速攀升**（spawn 根因再现）：.29 AnonPages 34→164→328→598GB（~130GB/min），.12 AnonPages 668GB
+> - **预计 ~13:25-13:30 OOM 崩溃**（与之前 5 次 spawn 崩溃同模式：rc=137）
+> - **这是 pretrain 的错误操作**，不是 data 的实验。data 的计划是 fork+nw=8 + 120 shard
+
+> **本轮关键动作 (R1723)**：
+> 1. **Shard merge 9/10 DONE**：
+>    - ✅ DONE 9/10：finemath · megamath_pb · math_l3 · ufw_l1_en_hq · code_l3 · math_l1 · nemotron · megamath_web · **code_l2**(10/10 bin+idx, process exited)
+>    - 🔄 stackv3_filt: 5/10 bin(1.15TB/1.8TB), s004 in progress, ~13 min/shard, ETA ~14:25 **(唯一剩余瓶颈)**
+>    - 输出：`/nas_user/app.e0031982/datasets/pre-blend-120/`（6.3TB / 预计 ~7.1TB）
+> 2. **120 shard TSV ready**: `blend_s2_preblend_120.tsv`（12 sources, 120 shards, prop=1.0, predicted step=7.21s）
+> 3. **S2 训练状态**（spawn+nw=3 by pretrain, WRONG config）：
+>    - iter 402000 resume, 180 shards, seed=1234
+>    - 0 steps produced（仍在初始化 CUDA/TE）
+>    - AnonPages .29=598G/.12=668G, climbing ~130GB/min → OOM imminent
+> 4. **pretrain loop DEAD** — 第 16 轮确认，无 baize_pretrain_loop.sh 进程
+> 5. **D2 分词**: prolong(PID 278051) + wholebooks(PID 3279073) 均 SIGSTOP'd on .12
+> 6. **磁盘**: /nas_user ~74T/113T · /nas_train ~183T/207T
+
+> **验收状态**：
+> - step ≤7.4s：❌ 待测（当前 spawn+nw=3 将 OOM，不会产出有效 step time）
+> - ≥2000 步 0 OOM：❌ 当前配置预计 <50 步即 OOM
+> - shard merge：🔄 9/10 done, stackv3_filt ETA ~14:25
+
+> **下一步**：
+> 1. 等当前 spawn 训练 OOM 崩溃（预计 ~13:25-13:30）
+> 2. 等 stackv3_filt merge 完成（ETA ~14:25）
+> 3. merge 完成后立即部署：
+>    - `cp blend_s2_preblend.tsv blend_s2_preblend_180_backup.tsv`（备份 180-shard 版）
+>    - `cp blend_s2_preblend_120.tsv blend_s2_preblend.tsv`（部署 120-shard 版）
+>    - 确保 common.env = S1 stable（nw=8, fork, pw=0, no_mmap=0）— 不被 inline 覆盖
+> 4. 从 iter_402000 resume 重启 S2
+> 5. 验收 step ≤7.4s + ≥2000 步 0 OOM
+> 6. 若 120 shard 不达标 → 尝试更少 shard（如 100）→ 若仍不达标 → 写「S2 不做」+ 证据
+> 7. S2 稳定后 SIGCONT 恢复 D2 分词
+
 > 📋 **2026-12-04 运维令 · S2 blend pre-blend shard 数优化**
 >
 > **背景**：S2 blend 有 180 个 shard，DataLoader 用 fork+nw=8 会 OOM（2TB 内存不够）。当前被迫用 spawn+nw=2，step time ~7.9s（vs 之前 S1 的 100 shard + fork + nw=8 = 7.4s）。瓶颈是数据加载并发不足。

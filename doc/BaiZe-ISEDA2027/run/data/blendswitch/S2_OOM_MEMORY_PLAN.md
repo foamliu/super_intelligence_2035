@@ -1,5 +1,30 @@
 # S2 DataLoader OOM 内存崩溃 · 定量归因与方案书
 
+> **🔄 v19 更新（2026-12-04 13:20）· data 主导 · ⚠️ PRETRAIN RESTARTED S2 WITH WRONG CONFIG (spawn+nw=3, 180 shard) · OOM IMMINENT · SHARD MERGE 9/10 DONE (code_l2 ✅, stackv3_filt 5/10 ETA~14:25) · 120-shard TSV ready**：
+>
+> 1. **🔴 PRETRAIN 错误重启 S2（13:10）**：
+>    - pretrain loop 在死前最后一轮启动了 `train.sh s1`，inline 覆盖环境变量为 `BAIZE_NUM_WORKERS=3 BAIZE_DATALOADER_START_METHOD=spawn BAIZE_PERSISTENT_WORKERS=1`
+>    - common.env 本身仍是 S1 stable（nw=8/fork/pw=0），但被 inline 覆盖
+>    - 使用 180 shard blend（pre-blend/ 路径，非 pre-blend-120/）
+>    - 内存急速攀升：.29 AnonPages 34→164→328→598→864GB（~130GB/min），.12 AnonPages 668→948GB
+>    - **预计 ~13:26-13:30 OOM 崩溃**（第 6 次 spawn OOM，rc=137 预期）
+>    - 这是 pretrain 的错误操作，不是 data 的实验
+> 2. **Shard merge 9/10 DONE**：
+>    - ✅ DONE 9/10：finemath · megamath_pb · math_l3 · ufw_l1_en_hq · code_l3 · math_l1 · nemotron · megamath_web · **code_l2**(10/10 bin+idx, process exited ✅)
+>    - 🔄 stackv3_filt: 5/10 bin(1.15TB/1.8TB), s004 in progress, ~13 min/shard, ETA ~14:25 **(唯一剩余瓶颈)**
+> 3. **120 shard TSV ready**: `blend_s2_preblend_120.tsv`（12 sources, 120 shards, predicted step=7.21s）
+> 4. **下一步**：等 spawn 训练 OOM → 等 stackv3_filt 完成 → 部署 120-shard TSV → 从 iter_402000 resume fork+nw=8 → 验收 step ≤7.4s + ≥2000 步 0 OOM
+>
+> | 配置 | AnonPages(.29) | MemAvailable(.29) | step time | 结果 |
+> |:---|---:|---:|---:|:---|
+> | spawn+nw=2+pw=1+no_mmap=1 (v12 方案E) | 1,093 GB | 785 GB | 8.67s ❌ | 5次 OOM 崩溃 (rc=137) |
+> | spawn+nw=4+pw=1+no_mmap=0 (crash #4) | 1,833 GB | 105 GB | — | 立即 OOM |
+> | fork+nw=8+pw=0+no_mmap=0 (v13 启动时) | 217 GB | 1,620 GB | — | ✅ 启动 |
+> | fork+nw=8+pw=0+no_mmap=0 (v14 33min后) | 1,367 GB | 449 GB | 7.78s ❌ | 0 OOM, 220 步 |
+> | fork+nw=8+pw=0+no_mmap=0 (v15 47min·plateau) | 1,450 GB | 370 GB | 7.82s ❌ | 0 OOM, 330 步·已停 |
+> | **spawn+nw=3+pw=1 (v19 pretrain错误重启)** | **864 GB→crash** | **1,020 GB→crash** | **—** | **OOM imminent (第6次 spawn 崩溃)** |
+> | **fork+nw=8+pw=0+no_mmap=0 (120 shard·待测)** | **待测** | **待测** | **~7.21s? ✅?** | **待测** |
+
 > **🔄 v18 更新（2026-12-04 13:07）· data 主导 · SHARD MERGE 8/10 DONE · code_l2 9/10(last shard ETA~13:12) · stackv3_filt 5/10(ETA~14:00 bottleneck) · TSV ready**：
 >
 > 1. **Merge 进度**（R1722 监控，~13:07）：
