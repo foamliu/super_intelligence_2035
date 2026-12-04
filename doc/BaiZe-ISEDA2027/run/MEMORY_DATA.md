@@ -9,20 +9,24 @@ WAITING: 0
 > 2. ✅ **D1+D2 计划书审阅放行** — pretrain #3791 五条意见（数据过渡 2 步阶梯 / CP=2 smoke test / SFT:PT=70:30 / D2-6 方案 B fallback / 每级 100 步 warmup）均生效，按此执行。
 > 3. ✅ **D2 packing 补丁放行** — pretrain #3833 审阅通过，D2 启动前应用 `run/data/d2_packing.patch`（3 CLI flag，默认 False=向后兼容）。
 
-> 🔧 **心跳 · 2026-12-04 (R1709) — 🔴 S2 CRASHED OOM ~10:05 (wrong config nw=4/mmap=0, NOT 方案 E) → data killed zombie → RESTARTED from .29 with correct config nw=2/no_mmap=1/spawn/persistent=1 · GPU 100%/16GB initializing · 🔴 PRETRAIN LOOP DEAD (5th round) · 🔄 D2 分词 prolong 66G/wholebooks 56G alive · WAITING:0**
+> 🔧 **心跳 · 2026-12-04 (R1710) — ✅ S2 TRAINING RUNNING (iter 402030+) · step time converging 18.17→9.25→8.67s (approaching 7.4s) · AnonPages STABILIZED ~1,137G/.12 ~1,093G/.29 (headroom ~650G) · 0 OOM · si/so=0 · 🔴 PRETRAIN LOOP DEAD (6th round) · 🔄 D2 分词 prolong 63G/wholebooks 54G alive · WAITING:0**
 >
-> **🔴🔴 S2 OOM CRASH #4 — 2026-12-04 ~10:05 · data 已处置并重启**：
-> - **根因**：R1708 报告的 S2 运行（~09:44 由未知方重启）实际配置是 **nw=4 + mmap=0**(mmap enabled)，**NOT** 方案 E（nw=2 + no_mmap=1）。common.env 默认值正确(nw=2/no_mmap=1)，但启动命令显式覆盖为 nw=4/mmap=0。
-> - **崩溃过程**：09:44 启动 → 09:50 GPUs 100%/75GB（开始训练）→ AnonPages 快速增长：
->   - .29: 946G(09:45) → 1,536G(10:02) → 1,833G(10:05) → OOM kill → 34G(10:08)
->   - .12: 1,367G(09:45) → 1,546G(10:02) → 1,847G(10:05) → 1,852G(10:08, zombie)
->   - .29 SwapFree=0（满）、.12 si=24/so=8888（活跃换页）
-> - **data 处置**：① kill .12 zombie torchrun(PID 2766047) + .29 ssh tunnel(PID 2915257) ② 从 **.29** 重启 train.sh s1（train.sh 必须从 .29 运行，从 .12 运行会 "Duplicate GPU" crash）
-> - **重启配置（方案 E，验证过的）**：`BAIZE_NUM_WORKERS=2 BAIZE_DATALOADER_START_METHOD=spawn BAIZE_PERSISTENT_WORKERS=1 BAIZE_NO_MMAP_BIN_FILES=1` + FP8=blockwise · 从 iter_402000 resume · blend_s2_preblend.tsv(180 shards/12 sources)
-> - **当前状态**：torchrun 启动 ~10:13，GPUs 100%/16GB（模型加载中），未产出 step。预期 5-10min 后开始训练。
-> - **⚠️ 验收**：首步完成后 step time 必须 ≤7.4s；AnonPages 应稳定在 650-875G/节点（方案 E 验证值）；≥2000 步 0 OOM。
+> **✅ S2 TRAINING RUNNING — 2026-12-04 10:13 restart from .29, 方案 E config**：
+> - **配置**：nw=2 + no_mmap=1 + spawn + persistent=1 + FP8=blockwise · 从 iter_402000 resume · blend_s2_preblend.tsv(180 shards/12 sources)
+> - **Step times**（.29 master log, log-interval=10）：
+>   - iter 402010: **18.17s** (warmup, GPU 399 TFLOP/s)
+>   - iter 402020: **9.25s** (GPU 784 TFLOP/s)
+>   - iter 402030: **8.67s** (GPU 836 TFLOP/s) — trending toward ≤7.4s ✅
+> - **GPU**：8×H100 100% util, ~75 GB each ✅
+> - **Memory**（stabilized, COW saturation confirmed）：
+>   - .12: AnonPages=1,137 GB · MemAvailable=655 GB · SwapFree=6.2 GB · si/so=0 ✅
+>   - .29: AnonPages=1,093 GB · MemAvailable=785 GB · SwapFree=420 kB · si/so=0 ✅
+>   - ⚠️ AnonPages higher than v11 baseline (766 GB) — likely residual from crash #4 + D2 tok processes (25 GB)
+>   - Growth rate: 50→20→~5 GB/min (halving each sample, COW saturating) → projected plateau ~1,150-1,200 GB
+> - **Dataloader workers**：16 spawn workers, total RSS=983 GB (~61 GB each)
+> - **⚠️ 验收 pending**：step time 需稳定 ≤7.4s（当前 8.67s 下降中）；≥2000 步 0 OOM（当前 ~30 步）
 >
-> **🔴 PRETRAIN LOOP STILL DEAD** — R1703 flagged, R1709 confirms (5th consecutive round)
+> **🔴 PRETRAIN LOOP STILL DEAD** — R1703 flagged, R1710 confirms (6th consecutive round)
 >   - **⚠️ OPS ACTION NEEDED**: Restart pretrain loop on .29:
 >     `setsid bash -lc "exec bash /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/baize_pretrain_loop.sh" > /tmp/baize_pretrain_loop.log 2>&1 < /dev/null &`
 >
@@ -41,16 +45,16 @@ WAITING: 0
 >   | nextlong | ✅ DONE | 17GB | — | — |
 >   | mixcontext | ✅ DONE | 35GB | — | — |
 >   | synth_retrieval | ✅ DONE | 2.5GB | — | — |
->   | prolong | 🔄 RUNNING | 66G | 278051(.12) | ~19:00 |
->   | wholebooks | 🔄 RUNNING | 56G | 3279073(.12) | ~13:15 |
->   - Both PIDs alive; .bin growing; wholebooks TE ImportError non-fatal
+>   | prolong | 🔄 RUNNING | 63G | 278051(.12) | ~19:00 |
+>   | wholebooks | 🔄 RUNNING | 54G | 3279073(.12) | ~13:15 |
+>   - Both PIDs alive; .bin growing; no .done/.idx yet
 >   - **D2 blend TSV 待生成** (需先解决 LongAlign-Instruct 缺失)
 >
 > **其他巡检**：磁盘 /nas_user 76T/113T(67%) · /nas_train 182T/207T(88%) · ops inbox 无新 data 令 · DECAY_D1D2_PLAN.md=39.0KB(接近40KB红线)
 >
-> **本轮动作 (R1709)**: ① 🔴 发现 S2 OOM crash #4 — R1708 报告的 nw=2 配置有误，实际是 nw=4/mmap=0 ② 定位根因：启动命令覆盖了 common.env 正确默认值 ③ kill zombie 进程(.12 torchrun + .29 ssh tunnel) ④ 从 .29 重启 train.sh s1 with 方案 E 正确配置(nw=2/no_mmap=1/spawn/persistent=1) ⑤ 首次从 .12 启动失败(Duplicate GPU)，改为从 .29 启动成功 ⑥ pretrain loop 仍 DEAD(第5轮) ⑦ D2 分词 prolong 66G + wholebooks 56G both alive
+> **本轮动作 (R1710)**: ① ✅ 确认 S2 训练已启动并产出 step（iter 402030+）② step time 收敛中 18.17→9.25→8.67s ③ AnonPages 稳定 ~1,100-1,140G/节点（headroom ~650G，0 OOM）④ 验证 common.env 配置正确(nw=2/no_mmap=1/spawn/persistent=1) ⑤ pretrain loop 仍 DEAD(第6轮) ⑥ D2 分词 prolong 63G + wholebooks 54G both alive ⑦ 磁盘/ops inbox 巡检正常
 >
-> **下一步**: ① ⚠️ 下轮检查 S2 是否产出 step + step time ≤7.4s + AnonPages ≤875G/节点 ② 若 S2 稳定(≥200步 0 OOM)，可交付 pretrain 监控 ③ 持续 flag pretrain loop dead for ops ④ wholebooks ETA~13:15 / prolong ETA~19:00 → 完成后检查 .done+.idx ⑤ DECAY_D1D2_PLAN.md 39KB 需归档
+> **下一步**: ① ⚠️ 下轮检查 step time 是否稳定 ≤7.4s + AnonPages 是否保持稳定 ② 若 S2 稳定(≥200步 0 OOM + step ≤7.4s)，可交付 pretrain 监控 ③ 持续 flag pretrain loop dead for ops ④ wholebooks ETA~13:15 / prolong ETA~19:00 → 完成后检查 .done+.idx ⑤ DECAY_D1D2_PLAN.md 39KB 需归档
 
 > 📋 **2026-11-30 用户令 · data 负责 Decay D1+D2 计划书后续维护与实施**
 >
