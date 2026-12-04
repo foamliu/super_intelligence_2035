@@ -4287,3 +4287,63 @@ echo "=== DONE 310 | $(date '+%F %T') ==="
   ssh_rc=0
 === DONE 310 | 2026-11-30 20:03:12 ===
 ```
+
+---
+
+## RUN_ID 310 · 2026-12-04 17:22:09 · host=`whag0pgpuap29` · exit=0
+
+**命令**
+```bash
+set -u
+echo "[0] exec_host=$(hostname) date=$(date '+%F %T')"
+B=/tmp/ops310_kill.sh
+cat > "$B" <<'EOS'
+set -u
+LOOPPID=299357; V=3158838; L=/tmp/baize_harness_loop.log; ok=1
+echo "  on_host=$(hostname) date=$(date '+%F %T')"
+echo "  relay_procs=$(pgrep -fc 'ops_relay\.sh' 2>/dev/null || echo 0)"
+kill -0 $V 2>/dev/null || { echo "  victim 已不存在（可能已被前一轮 kill）"; exit 0; }
+pp=$(ps -o ppid= -p $V | tr -d ' '); ets=$(ps -o etimes= -p $V | tr -d ' ')
+cw=$(readlink /proc/$V/cwd | grep -c 'super_intelligence_2035')
+hm=$(tr '\0' '\n' < /proc/$V/cmdline | grep -cx 'glm-5.2')
+hc=$(tr '\0' ' ' < /proc/$V/cmdline | grep -c '^cline')
+lc=$(tr '\0' ' ' < /proc/$LOOPPID/cmdline 2>/dev/null | grep -c 'baize_harness_loop.sh')
+echo "  gate: ppid=$pp etimes=${ets}s cwd_ok=$cw model=$hm is_cline=$hc loop_ok=$lc"
+[ "$pp" = "$LOOPPID" ] || ok=0
+[ "${ets:-0}" -gt 36000 ] 2>/dev/null || ok=0
+[ "$cw" -ge 1 ] || ok=0
+[ "$hm" -ge 1 ] || ok=0
+[ "$hc" -ge 1 ] || ok=0
+[ "$lc" -ge 1 ] || ok=0
+echo "  gate_all_pass=$ok"
+[ "$ok" -eq 1 ] || { echo "  BLOCKED: 闸门未过，未 kill"; exit 0; }
+kill -9 $V; echo "  kill_rc=$?"
+sleep 6
+kill -0 $V 2>/dev/null && echo "  victim_alive=1 FAIL" || echo "  victim_alive=0 OK"
+kill -0 $LOOPPID 2>/dev/null && echo "  loop_alive=1 OK" || echo "  loop_alive=0 FAIL"
+sleep 70
+echo "  --- cline 进程 ---"
+ps -eo pid,ppid,etimes,stat,comm | grep -w cline | grep -v grep | head -4
+ls -l --time-style=+%F_%T "$L" 2>/dev/null | awk '{print "  log_mtime="$6" "$7" size="$5}'
+echo "  --- 最后 2 条 wake ---"; grep -aE '\[loop\].*wake up' "$L" 2>/dev/null | tail -2 | cut -c1-70
+echo "  --- 最后 2 条 push ---"; grep -aE '\[push\]' "$L" 2>/dev/null | tail -2 | cut -c1-70
+EOS
+if [ "$(hostname -I 2>/dev/null | grep -c '10.239.2.29')" -gt 0 ]; then
+  echo "  (local .29)"; bash "$B" 2>&1 | cut -c1-180
+else
+  echo "  (remote -> .29 via ssh)"
+  timeout 200 ssh -o BatchMode=yes -o ConnectTimeout=15 -o StrictHostKeyChecking=no app.e0031982@10.239.2.29 'bash -s' < "$B" 2>&1 | sed 's/^/  .29| /' | cut -c1-190
+  echo "  ssh_rc=$?"
+fi
+echo "=== DONE 310 | $(date '+%F %T') ==="
+```
+
+**输出**
+```
+[0] exec_host=whag0pgpuap29 date=2026-12-04 17:22:09
+  (local .29)
+  on_host=whag0pgpuap29 date=2026-12-04 17:22:09
+  relay_procs=4
+  victim 已不存在（可能已被前一轮 kill）
+=== DONE 310 | 2026-12-04 17:22:09 ===
+```
