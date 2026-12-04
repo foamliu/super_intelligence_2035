@@ -2,6 +2,55 @@
 
 > 📦 §用户令·2026-12-04 21:30（吞吐实验 6h 窗 · 已闭合）→ `run/ARCHIVE_OPERATOR_PRETRAIN.md`「归档 2026-12-05」节。**结论**：mixed FP8 BLOCKED（TE 2.17.1 assertion），production 已恢复（blockwise FP8 自 404k @01:00 重启），§20 已交付（report 164KB）。`TODO(BLOCKED: 上限=541k/7.74s，归因=GEMM 570ms+量化 200ms+功耗墙 0x4)`。
 
+> ## 📋 用户令 · 2026-12-05（附加）· **查 data 昨天 pre-blend 结果，能否降低内存占用**
+>
+> **用户原话**：「安排 pretrain 看看 data 昨天 pre-blend 的结果，可否降低内存占用。」
+>
+> **为什么找你**：`.29` MemAvail 已跌到 **493G（低于 500G 红线）**，且已见实证后果 ——
+> `ops/RUN_ID 316` 探查发现 harness 的 `cline` 进程 **07:39/07:41 连续被 Killed**（`baize_harness_loop.sh line 160`），arm0 **12h 零产出**。
+> 嫌疑根因 = `.29` 内存被训练 + DataLoader 挤压，**红线正在杀人**。所以这是内存专项，不是顺便看看。
+>
+> **先读现成证据（勿重做）**：`run/MEMORY_DATA.md` L5–83（R1728/R1722）+ `run/daily-memories-data/2026-12-04.md`
+>
+> | 已知事实（data 线 12-04 实测） | 值 |
+> |:--|:--|
+> | pre-blend 输出 | `/nas_user/app.e0031982/datasets/pre-blend-120/`（~6.5TB，120 shard） |
+> | TSV | `blend_s2_preblend_120.tsv`（web .40 / code .40 / math .20） |
+> | **fork+nw=8+120shard** | ❌ **OOM**：`.29=1.05TB / .12=1.17TB`，28min 涨满，**未到第 1 步** |
+> | S1 对照（100 shard） | 稳定 **666GB** |
+> | **spawn+nw=2** | 能跑，step **7.9s**（vs S1 7.4s） |
+> | spawn+nw=8 | ❌ 立即 OOM（每 worker 独立载 82GB index） |
+> | ROOT CAUSE | 每 rank 独立载全量 120-shard index（82GB×8=656GB/node）+ **fork COW 随 worker 触碰不同页持续增长** |
+>
+> ### 要回答的四问（每问需落盘证据，不许估）
+>
+> 1. **昨天 pre-blend 最终结论？** data 停在 RUN#4（fork+nw=8+120shard, auto-kill@1.8TB）**VERDICT PENDING** 后无记录。
+>    查 `/tmp/s2_train_fork_nw8_v3.log`(.29)、`/tmp/s2_autokill_fork_nw8.log`、`/tmp/s2_mem_monitor_fork_nw8_v2.log` ⇒
+>    **最后跑到哪步 / 内存峰值 / 是否被 auto-kill / 之后有无重启**。
+> 2. **shard 能否再降？**（12-04 运维令问 180→100，data 做到 120）**120→80 / 60 会怎样？**
+>    给每 shard 大小、per-rank index 预计占用、COW 增长预估。**关键：降到 N 能让 fork+nw=8 稳在 1.2TB 以下。**
+> 3. **除降 shard 外还有别的手段？**（标明猜想/已验证）`nw=4` / `persistent_workers` / `no_mmap` 反向 /
+>    mmap MAP_SHARED 共享 index / torchdata 换实现 / 仅 S2 用 nw=2 双机错峰。
+> 4. **⚠️ production 当前到底哪个配置？** 从进程实测（`ps eww <master_pid>` 看 `--num-workers`、config dump 看 fork/spawn），
+>    **不要从 common.env 推断**（data 线记录过 common.env 被 tampered 两次）。
+>
+> ### 与吞吐专项的关系（重要）
+>
+> - **若当前是 fork+nw=8** ⇒ 528k 已是 nw=8 下的值，内存代价已付，**A3 不必为内存让步**；
+> - **若当前是 spawn+nw=2** ⇒ step 含 ~0.3–0.5s 数据欠载，**这本身是独立提速项**（回 nw=8 即可），
+>    应作为 **A3.5 臂**插在 A4 之前；同时也意味着 harness 被杀**不是训练造成**，需另找凶手并回报。
+>
+> ### 交付与边界
+>
+> - **只读 + 只分析**，🚫 **不许为此停训**（停训权只给 A0–A4 臂）；
+> - 结论写 `run/reports/` 短报告（可并入 §21 内存小节）+ MEMORY 一行；
+> - 若判断"必须改 production 的 DataLoader 参数"⇒ **先报我，不自行改**（属稳定性变更）；
+> - **不归你**：真跑 pre-blend merge 是 data 线的事 ⇒ 你只给「降到 N shard」建议与预估。
+>
+> **请与 A0–A4 意见一起回报**（即上方「七」那四条之外，加这一条）。
+>
+
+
 > ## 🟡 用户令 · 2026-12-05（**吞吐实测重启 · 目标降级 589k · 6h 实验窗 · 三方协作 · 先备份**）
 >
 > **承接 2026-12-04 16:50「吞吐优化暂停」令 —— 该暂停令自本令起解除。**
@@ -123,20 +172,11 @@
 
 
 
-> ## ⏸ 运维令 · 2026-12-04 16:50（吞吐优化暂停 · **已被 2026-12-05 令解除**）
+> ## ⏸ 运维令 · 2026-12-04 16:50（吞吐优化暂停 · **已被 2026-12-05 令解除**）→ 原文 `run/ARCHIVE_OPERATOR_PRETRAIN.md`「归档 2026-12-05」
 >
-> 原文已归档 → `run/ARCHIVE_OPERATOR_PRETRAIN.md`「归档 2026-12-05」节；要点见上方 2026-12-05 令「二」。
-> 摘要：运维落地 infra 四项 + 启动训练（PID 3437074 · iter_0402000 resume · blockwise FP8 · torch 2.9.0+cu128 / TE 2.15.0 / CUDA 12.9），
-> 12 步实测 **7.80s/538k · loss 1.486 · 0NaN/0skip**；运维判「功耗墙硬限制、提速暂停」。
-> **看护期职责**：监控健康 / 自行处置崩溃 / 不碰性能旋钮 / L1 每 10k 一评 / 收口记 MEMORY。
->
-> **关键文件指针**：
-> - 训练日志：`/tmp/baize_s1_baize2b_worker.log`（.29）/ `/tmp/baize_s1_baize2b_master.log`（.12）
-> - 启动日志：`/tmp/baize_s1_blockwise_fp8.log`（.29）
-> - ckpt：`/nas_train/app.e0031982/code/BaiZe-ISEDA2027/nemo_experiments/baize2b/checkpoints/iter_0402000`
-> - 运维命令清单：`doc/cmd.txt`（v2，含锁频教训）
-
-> 📦 §用户令·2026-12-03 21:0x（训练吞吐专项 600k · 已闭合 BLOCKED）→ `run/ARCHIVE_OPERATOR_PRETRAIN.md`「归档 2026-12-05」节 + `run/PRETRAIN_THROUGHPUT_600K_SPEC.md`。**结论**：未达 600k，mixed FP8 BLOCKED（TE assertion），blockwise 上限=541k/7.74s，归因=GEMM 570ms+量化 200ms+功耗墙 0x4。报告 §20 已交付。
+> 训练日志 `/tmp/baize_s1_baize2b_worker.log`(.29) / `_master.log`(.12) · 启动日志 `/tmp/baize_s1_blockwise_fp8.log`(.29)
+> ckpt `/nas_train/app.e0031982/code/BaiZe-ISEDA2027/nemo_experiments/baize2b/checkpoints/iter_0402000` · 运维命令 `doc/cmd.txt`(v2)
+> 📦 §用户令·2026-12-03 21:0x（600k 专项 · **已被 2026-12-05 的 589k 目标取代**）→ `run/PRETRAIN_THROUGHPUT_600K_SPEC.md` + 报告 §20。结论：mixed FP8 BLOCKED（TE assertion），blockwise 上限 541k/7.74s。
 
 ---
 
@@ -146,16 +186,14 @@
 >
 > **修正（2026-11-28 19:3x 用户令）**：「让它自己解决，遇到问题可以读取 data 记忆作为参考。」
 >
-> **⚠️ 2026-12-04 运维令：从 iter_0402000 ckpt resume**
->
-> 404k 和 406k ckpt 已被污染（404k 含 bf16 optimizer state，406k 含错误 S1 blend 训练数据）。**必须从 402k ckpt resume**（`iter_0402000`，S2 正常训练保存，loss ~1.49）。
+> **⚠️ 2026-12-04 运维令：从 iter_0402000 ckpt resume**（404k 含 bf16 optimizer state / 406k 含错误 S1 blend → 均已污染）。已执行，勿再回退。
 >
 > **一句话：pretrain 为预训练的健康负责。**
 > - **监控 S2**：step / loss / NaN·skip / GPU 利用率 / iter 推进，异常第一时间发现。
 > - **崩溃处置**：**自己定位、自己修、自己拉起**（FP8 / CUDA / TE / 数据配比 / shard / DataLoader / OOM / 内存 / 精度配置 / 任何训练相关都在你的范围）；需要时读 data 线的 `MEMORY_DATA.md` 与 `run/data/blendswitch/` 作参考，**不用等 data、不用等运维、不用协商**。直到恢复健康推进。
 > - **收口记录**：MEMORY 记「崩溃时刻 · 根因 · 参考来源 · 修复项 · 重启命令 · 验收五项（iter 续上 / step 正常 / loss 正常 / 0 NaN / 0 skip）」。
 
-> 📦 §2026-11-28 三令（19:0x 内存清理 · 09:2x 停 S1 · 08:1x S2 切换）已全部完成 → ARCHIVE_OPERATOR_PRETRAIN.md「归档 2026-11-28」节。**结论**：①内存清理 #3605 完成（report_pretrain_memory_cleanup_zh.html 14KB）· 两机 avail>1000G · si/so=0 · OOM 定性 fork-COW→swap 耗尽 · 修复 nw=2+no_mmap；② S1 已停（ckpt=340k 安全）· S2 从 350k resume 起跑；③ S2 切换完成 · 16 卡 100% · step~7.0s · loss~1.498 · 0NaN/0skip。需要时再读。
+> 📦 §2026-11-28 三令（内存清理 / 停 S1 / S2 切换）已全部完成 → `ARCHIVE_OPERATOR_PRETRAIN.md`「归档 2026-11-28」。结论：内存清理后两机 avail>1000G；OOM 定性 fork-COW→swap 耗尽；S2 从 350k resume，step~7.0s/loss~1.498/0NaN/0skip。需要时再读。
 
 > ## 🔴 2026-11-26 20:3x 用户令 · **L1 评测节奏 2k → 每 1 万步一次** · 覆盖 11-21 放行令的 2k 口径
 >
@@ -277,85 +315,9 @@
 5. **数字与证据**：结论要能追到落盘文件（路径/行号/命令输出）；取不到就标 `TODO/BLOCKED`，不要估。
 
 > 📦 §运维令·2026-11-10（刷新 ISEDA2027 论文预训练章节 · 详细指令）已归档 → `run/ARCHIVE_OPERATOR_PRETRAIN.md`「归档 2026-11-15」节。
-> **仍有效**：① §4.6 进度句需更新为实测 iter/tok·s⁻¹/loss（论文根目录 `doc/BaiZe-ISEDA2027/BaiZe-ISEDA2027/`，只改 `ISEDA2027/4_llm_pretrain.tex`）；② 🚫 评测数字不进论文正文（21:2x 更正，§4.7 已撤回）；③ 11-11 起关注点转向四层评测拿结果，非打磨论文。
-> 📦 §运维令·2026-11-08 15:3x（全量eval均值37.40%异常调查）已归档 → run/ARCHIVE_OPERATOR_PRETRAIN.md「归档 2026-11-09」节；**结论**：✅ 报告report_pretrain_eval_avg7_anomaly_zh.html(50KB)已交付,结论A(口径差异):stale results.json缺piqa致低估,补全后Avg7=55.96%与历史56.71%仅差-0.75pp。需要时再读。
-
-### 📌 常驻 · 论文观察日报（research 线产出 · 2026-11-07 用户令）
-
-> 索引：`doc/personal-watch/run/research/daily/index.html`｜最新一期：`doc/personal-watch/run/research/daily/<日期>.html`
-> 更新：每日 06:00 / 18:00（本地时区）。每期含「对各线的可执行建议」节，覆盖 pretrain / vision / harness / data / zhulong / designflow。
-> 用法：每次唤醒 `git pull` 后先看索引最新一期；若「本线建议」有相关条目 -> 纳入本轮计划，并在心跳注明「来自 research 日报 <日期>」；无相关条目则忽略，不影响既有排期。
-> 定位：仅作输入参考、不构成新指令；与本任务书冲突时以本任务书为准。
-
-> 📦 §运维令·2026-11-07 15:2x（全量eval提速）已归档 → run/ARCHIVE_OPERATOR_PRETRAIN.md「归档 2026-11-09」节；**结论**：✅ 报告report_pretrain_cpu_eval_speedup_zh.html(17KB)已交付,llama.cpp 7×提速已用于万整数ckpt评测。需要时再读。
-
-
-> 📦 §运维令·2026-11-07 09:1x（11w 检查点 8 集评测：去 `--limit 100` 改全量 + 扫线程/batch）**✅ 已交付 #1570**；§2026-10-30 22:2x（1M 长上下文 + 95% 大海捞针报告，`report_pretrain_1m_needle_zh.html` 33.7KB）**✅ 已交付 #983** → 两者原文归档 `run/ARCHIVE_OPERATOR_PRETRAIN.md`。**结论**：① 探测矩阵 8/8 完成，**16 线程饱和（SSM 顺序扫描不可并行）、80 线程 bs1 反变慢、80×bs2 最优 1.36x** → `report_pretrain_cpu_eval_thread_scaling_zh.html`；② 全量 eval 已启动（16 线程 bs1 无 limit）。需要时再读。
-
-
-
-
-## 🔧 运维指令区（OPERATOR NOTES）— 每次唤醒必须先读本区
-
-### ✅ 用户令 · 2026-11-27 08:3x（**S2 切换准备：350k 时执行 blend hot-switch，由你操作**）· 用户直令 · 最高优先 · 已完成（运维直接执行）
-
-**背景（必读）**：
-- 训练当前 iter ≈ 340k/700k，**350k 切换点 ETA ≈ 11-28 06:00**（约 18h 后）
-- data 线已完成 **Plan F 自定义改造**：`blend_switcher.py`（416 行）+ `blend_hotswitch.patch`，实现了 S1→S2 权重热更新 + per-source 游标映射 + 零重叠
-- 验证状态：standalone 8/8 PASS + Megatron integration 7/7 PASS，zero_overlap=0，flag-off 与 stock 逐字节等价
-- **你的职责**：在 350k ckpt 保存后，应用 patch + 切换 S2 blend → 重启训练 → 继续监控
-
-**切换前准备（现在就做，不等 350k）**：
-
-1. **阅读 data 交付物**（理解 patch 原理和操作步骤）：
-   - `run/data/blendswitch/README_PATCH.md`：patch 说明 + 安装步骤 + 验证结果
-   - `run/data/blendswitch/blend_hotswitch.patch`：patch 本体（新增 `blend_switcher.py` + 修改 `blended_dataset.py` / `samplers.py` / `loaders.py`）
-   - `run/data/blendswitch/blend_switcher.py`：核心逻辑（权重热更新 + 游标映射）
-   - `run/data/blendswitch/s2_blend_switch_config.json`：S2 切换配置（source keys + weights）
-   - `run/data/blendswitch/test_blend_switch.py`：验证脚本（8 项测试）
-   - `run/data/blendswitch/verify_results.json`：验证结果（8/8 PASS）
-   - `run/data/blendswitch/verify_results_integration.json`：集成验证结果（7/7 PASS）
-
-2. **理解关键参数**：
-   - patch 的开关是 `--blend-hot-switch`（默认关闭，关闭时与 stock 逐字节等价）
-   - S2 blend 配置：`blend_s2_preblend.tsv`（已在 `code/baize-llm/configs/` 中，10 源 web40/code40/math20）
-   - 切换时机：350k ckpt 保存后（save-interval=2000，所以 350k 会自然落盘）
-   - 切换后训练参数不变（LR、warmup、seq-length 等全保持，只换 blend）
-
-3. **制定切换 runbook**（写进 MEMORY，不等 350k）：
-   - 步骤 1：等 350k ckpt 落盘确认（`ls checkpoints/iter_0350000`）
-   - 步骤 2：kill 当前训练进程（两个节点的 torchrun + pretrain_launcher）
-   - 步骤 3：应用 patch 到训练代码（`cd code/baize-llm && git apply run/data/blendswitch/blend_hotswitch.patch`，或手动 cp `blend_switcher.py`）
-   - 步骤 4：修改 `s1.env` 或启动参数，加入 `--blend-hot-switch` + S2 blend TSV 路径
-   - 步骤 5：从 350k ckpt resume 启动训练（`bash scripts/train.sh s1`，配置已含 S2 blend）
-   - 步骤 6：验证切换成功（step time 正常 ~7s、loss 无异常突跳、前 100 步 ratio 偏差 ≤1pp）
-   - 步骤 7：继续监控 + L1 评测 350k（S1 最后一个点）
-
-4. **向 data 确认疑问**：如果阅读 patch 后有不确定的操作步骤，在自己的 MEMORY 记一行「待 data 确认：<具体问题>」，data 下轮唤醒会看到并回答。
-
-**执行切换（350k 时）**：
-- 在 350k 时执行 kill 训练 + 应用 patch + 重启
-- 切换后恢复维护态（不再自行重启）
-- 切换前先 commit 记录现场（当前 ckpt / step time / loss / 进程 PID）
-
-**纪律**：
-- 切换前后的 step time / loss / GPU 状态必须记录
-- 如果 patch 应用失败或切换后训练异常（loss spike / NaN / step time >>7.4s），**排查修好再起**；🚫 不回退 S1（2026-11-28 用户令：绝不退回 S1）
-- S2 blend 的 zero_overlap 已由 data 验证（8/8 + 7/7 PASS），你不需要重验，但切换后前 100 步要观察 loss 是否有异常突跳
-
----
-
-> 📦 §2026-11-25 13:1x（daemon print 口径修复 acc_only→harness_avg · #3365 已完成）→ `run/ARCHIVE_OPERATOR_PRETRAIN.md`「归档 2026-11-25」节。
-
----
-
-> 📦 §2026-11-25 10:2x（L1 评测持续下降排查 · NOT 真下降 · #3349 已完成）→ `run/ARCHIVE_OPERATOR_PRETRAIN.md`「归档 2026-11-25」节。
-
----
-
-> 📦 **2026-11-19 13:2x 改论文第二轮**（贡献点重写/§5改Domain Adaptation）**✅ 已完成**（commit 53985409e · 2026-11-19 14:12）→ 原文归档 `run/ARCHIVE_OPERATOR_PRETRAIN.md`「归档 2026-11-19 论文改进第二轮」节。**结论**：① 删重复引述句+中文注释；② 贡献点3项重写(2B Mamba2-hybrid+1M ctx / curriculum learning / domain adaptation)；③ §5标题改Domain Adaptation(label不变)+ACI段落；④ pipeline表改"Domain adaptation (anneal, SFT, RLVR)"；⑤ latexmk 0err 5pp 0undefined。已push。
-
-> 📦 **2026-11-19 08:3x 论文改进令**（精简摘要/贡献点拆解3项/backbone TikZ图fig:backbone）**✅ 已完成**（commit 23068482d · 2026-11-19 10:01）→ 原文归档 `run/ARCHIVE_OPERATOR_PRETRAIN.md`「归档 2026-11-19 论文改进」节。**结论**：0_abstract删volatile快照句(169130/591K/loss≈2.04)、1_intro贡献点拆解3项(cost-privacy子agent/Mamba2-hybrid结构成本/budget recipe+449eval)、3_architecture加TikZ Mamba2-hybrid层结构图(fig:backbone,4/56层session-growing state)、latexmk编译0err5页0undefined。已push到origin/main。需要时再读。
+> 📦 **2026-11-06 ~ 11-25 的 14 条旧令已折叠**（论文回填 × 4 / 评测异常调查 × 3 / CPU 评测提速 × 2 / 日报 / 吞吐诊断四令 等）
+> → 全文见 `run/ARCHIVE_OPERATOR_PRETRAIN.md`。**2026-12-05 用户令「不再考虑论文」⇒ 其中与论文回填相关的全部失效。**
+> 仍有效的只有：**L1 评测节奏（每 10k 一评）** 与 **评测不得拖训练吞吐**（`-t 4` + `nice -n 19` + 单 ckpt 串行）。
 
 > 📦 **2026-11-18 吞吐诊断四令**（14:2x 告知重启 / 13:1x 立即重启 / 11:1x 授权重启 / 10:5x 排查吞吐腰斩）**✅ 均已完成** → 原文归档 `run/ARCHIVE_OPERATOR_PRETRAIN.md`「归档 2026-11-19」节。**结论**：根因=`.12` CPU 争抢（data 线 MegaMath 分词 `pc2_fast.py` 8925% CPU 占 89 核）；运维直接干预重启训练自 iter_244000；data 线释放 CPU 后 step time 从 ~13.3s 回落至 ~7.0s，吞吐闭环。截至 2026-11-19 06:36 训练健康 iter=252000/700000 step~7.0s/1030TFLOP/0NaN/0skip。需要时再读。
 

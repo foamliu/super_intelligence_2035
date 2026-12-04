@@ -1,4 +1,79 @@
 # OPS INBOX — 运维下发命令（外部运维编辑，中继只读）
+<!-- RUN_ID: 317 -->
+## RUN_ID 317 — **harness 深入探查：用 cline 还是 opencode / 被谁杀 / 为何不 push（只读 · 2026-12-05）**
+
+> **用户令 2026-12-05**：继续探查 ①harness agent loop 目前用 cline 还是 opencode ②谁在杀它 ③**为何 agent loop 一直不 push 状态——这跟被杀无关**（用户判断正确：Killed 只影响当次进程，不解释"为什么 9 小时不提交"）。
+> **本 RUN 严格只读**：不 kill、不启停、不改文件。
+
+```bash
+set -u
+echo "[0] host=$(hostname) date=$(date '+%F %T')"
+[ "$(hostname -I 2>/dev/null | grep -c '10.239.2.29')" -eq 0 ] && { echo "not-.29 skip"; exit 0; }
+REPO=/nas_train/app.e0031982/code/super_intelligence_2035
+RUN=$REPO/doc/BaiZe-ISEDA2027/run
+L=/tmp/baize_harness_loop.log
+
+echo "== A. loop 脚本的 agent 后端：cline 还是 opencode =="
+H=$RUN/baize_harness_loop.sh
+ls -l --time-style=+%F_%T "$H" 2>/dev/null | awk '{print "  loop.sh mtime="$6" size="$5}'
+echo "  --- 第 150-175 行（Killed 报错处 line 160）---"
+sed -n '150,175p' "$H" 2>/dev/null
+echo "  --- 脚本内 cline/opencode 引用统计 ---"
+echo "    cline=$(grep -c 'cline' "$H" 2>/dev/null)  opencode=$(grep -c 'opencode' "$H" 2>/dev/null)"
+echo "  --- 实际调用行 ---"
+grep -nE 'cline|opencode' "$H" 2>/dev/null | grep -vE '^\s*#' | head -12 | cut -c1-150
+
+echo "== B. 进程级：当前真跑的是谁 =="
+ps -eo pid,ppid,rss,etime,comm,args --sort=-rss 2>/dev/null | grep -E 'cline|opencode|bun' | grep -v grep | cut -c1-170 | head -10
+echo "  cline_cnt=$(pgrep -xc cline 2>/dev/null || echo 0) opencode_cnt=$(pgrep -xc opencode 2>/dev/null || echo 0) bun_cnt=$(pgrep -xc bun 2>/dev/null || echo 0)"
+
+echo "== C. 谁杀的：OOM / cgroup / 外部 SIGKILL =="
+echo "  --- kernel OOM (dmesg) ---"
+(dmesg -T 2>/dev/null || journalctl -k -n 2000 2>/dev/null) | grep -iE 'out of memory|oom.kill|killed process' | tail -12 | cut -c1-160
+echo "  --- 该进程是否被 cgroup 限制（memory.events / oom_kill 计数）---"
+for cg in /sys/fs/cgroup/memory.events /sys/fs/cgroup/user.slice/memory.events; do
+  [ -r "$cg" ] && { echo "  $cg:"; grep -E 'oom|max' "$cg" | sed 's/^/    /'; }
+done
+echo "  --- 是否有外部 kill 者（kill 类脚本/sentinel/watchdog）---"
+pgrep -af 'watchdog|autokill|auto_kill|oom_guard|sentin' 2>/dev/null | cut -c1-150 | head -8
+echo "  --- loop 日志里所有 Killed/oom 行（全量计数+末 5 条）---"
+echo "    Killed_cnt=$(grep -ac 'Killed' "$L" 2>/dev/null || echo 0)"
+grep -an 'Killed\|OOM\|oom' "$L" 2>/dev/null | tail -5 | cut -c1-160
+echo "  --- line 160 上下文（脚本里到底哪条命令被杀）---"
+sed -n '156,164p' "$H" 2>/dev/null
+
+echo "== D. 为何不 push：git/git-sync 环节 =="
+echo "  --- loop 日志里 git 相关行 ---"
+grep -anE 'git|push|pull|sync|commit' "$L" 2>/dev/null | tail -12 | cut -c1-160
+echo "  --- 工作副本 git 状态（只读）---"
+cd "$REPO" 2>/dev/null && {
+  echo "    HEAD=$(git rev-parse --short HEAD) origin=$(git rev-parse --short origin/main 2>/dev/null)"
+  echo "    ahead_behind=$(git rev-list --left-right --count origin/main...HEAD 2>/dev/null | tr '\t' '/')"
+  echo "    未提交改动数=$(git status --porcelain 2>/dev/null | wc -l)"
+  git status --porcelain 2>/dev/null | grep -E 'MEMORY_HARNESS|daily-memories-harness|harness/' | head -6 | sed 's/^/    /'
+  echo "    --- 最后 3 个本地提交 ---"
+  git --no-pager log -3 --pretty=format:'    %h %ad %s' --date=format:'%m-%d %H:%M' 2>/dev/null | cut -c1-130; echo
+}
+echo "  --- MEMORY_HARNESS 首行（WAITING）---"
+head -3 "$RUN/MEMORY_HARNESS.md" 2>/dev/null | cut -c1-140
+
+echo "== E. 内存全景（判断是否 OOM 根因）=="
+free -g 2>/dev/null | sed 's/^/  /'
+echo "  .29 MemAvail=$(awk '/MemAvailable/{printf "%.0fG", $2/1024/1024}' /proc/meminfo)"
+echo "  loadavg=$(cut -d' ' -f1-3 /proc/loadavg)"
+echo "  最大 RSS 5 进程:"
+ps -eo pid,rss,comm --sort=-rss 2>/dev/null | head -6 | awk 'NR>1{printf "    %s %.1fG %s\n",$1,$2/1024/1024,$3}'
+echo "=== DONE 317 | $(date '+%F %T') ==="
+```
+
+> 判读目标：
+> - **A/B** ⇒ 确认后端是 cline 还是 opencode（22:20 令说 "loop 每次 wake 先 pre-flight 探 9090"，但 12-04 有 opencode 残留清理记录，需证实）
+> - **C** ⇒ 区分 `OOM-killer`（dmesg 有 `Killed process`）/ `cgroup oom` / `外部 kill`（watchdog/sentinel/auto-kill）
+> - **D** ⇒ **回答用户的第三个问题**：不 push 是 git 环节问题（ahead>0 未推 / 改动未 commit / 或 loop 根本没走 git 步骤），与 Killed 无因果
+
+---
+
+# OPS INBOX — 运维下发命令（外部运维编辑，中继只读）
 <!-- RUN_ID: 316 -->
 ## RUN_ID 316 — **harness agent 状态探查（只读 · 2026-12-05 · 判断是否需要拉起）**
 
