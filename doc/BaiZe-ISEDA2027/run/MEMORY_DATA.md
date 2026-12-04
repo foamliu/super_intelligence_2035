@@ -9,22 +9,22 @@ WAITING: 0
 > 2. ✅ **D1+D2 计划书审阅放行** — pretrain #3791 五条意见（数据过渡 2 步阶梯 / CP=2 smoke test / SFT:PT=70:30 / D2-6 方案 B fallback / 每级 100 步 warmup）均生效，按此执行。
 > 3. ✅ **D2 packing 补丁放行** — pretrain #3833 审阅通过，D2 启动前应用 `run/data/d2_packing.patch`（3 CLI flag，默认 False=向后兼容）。
 
-> 🔧 **心跳 · 2026-12-04 (R1710) — ✅ S2 TRAINING RUNNING (iter 402030+) · step time converging 18.17→9.25→8.67s (approaching 7.4s) · AnonPages STABILIZED ~1,137G/.12 ~1,093G/.29 (headroom ~650G) · 0 OOM · si/so=0 · 🔴 PRETRAIN LOOP DEAD (6th round) · 🔄 D2 分词 prolong 63G/wholebooks 54G alive · WAITING:0**
+> 🔧 **心跳 · 2026-12-04 (R1711) — 🔄 S2 RESTARTED with fork+nw=8 (S1 stable config) · SPAWN ROOT CAUSE IDENTIFIED · AnonPages 217G/.29 (vs 1,093G with spawn) · MemAvailable 1.62TB · 74 procs · 0 OOM · 待 first iteration · WAITING:0**
 >
-> **✅ S2 TRAINING RUNNING — 2026-12-04 10:13 restart from .29, 方案 E config**：
-> - **配置**：nw=2 + no_mmap=1 + spawn + persistent=1 + FP8=blockwise · 从 iter_402000 resume · blend_s2_preblend.tsv(180 shards/12 sources)
-> - **Step times**（.29 master log, log-interval=10）：
->   - iter 402010: **18.17s** (warmup, GPU 399 TFLOP/s)
->   - iter 402020: **9.25s** (GPU 784 TFLOP/s)
->   - iter 402030: **8.67s** (GPU 836 TFLOP/s) — trending toward ≤7.4s ✅
-> - **GPU**：8×H100 100% util, ~75 GB each ✅
-> - **Memory**（stabilized, COW saturation confirmed）：
->   - .12: AnonPages=1,137 GB · MemAvailable=655 GB · SwapFree=6.2 GB · si/so=0 ✅
->   - .29: AnonPages=1,093 GB · MemAvailable=785 GB · SwapFree=420 kB · si/so=0 ✅
->   - ⚠️ AnonPages higher than v11 baseline (766 GB) — likely residual from crash #4 + D2 tok processes (25 GB)
->   - Growth rate: 50→20→~5 GB/min (halving each sample, COW saturating) → projected plateau ~1,150-1,200 GB
-> - **Dataloader workers**：16 spawn workers, total RSS=983 GB (~61 GB each)
-> - **⚠️ 验收 pending**：step time 需稳定 ≤7.4s（当前 8.67s 下降中）；≥2000 步 0 OOM（当前 ~30 步）
+> **🔑 ROOT CAUSE: spawn 是所有 5 次 OOM 崩溃的根因 — 2026-12-04 11:0x**：
+> - spawn 导致每个 DataLoader worker 独立加载全部 548 .idx 文件（75.2 GB）→ 16 workers × 75 GB = ~1.2 TB 匿名内存副本
+> - fork 时父进程加载一份，子进程通过 COW 共享 → AnonPages 仅 ~666 GB（S1 实测）
+> - spawn 还导致 step time 8.67s（不满足 7.4s 验收线），fork 时 S1 实测 ~7.0s
+>
+> **✅ S2 RESTARTED — 2026-12-04 11:05, fork+nw=8+pw=0+mmap=0 (S1 stable config)**：
+> - **common.env 修改**：nw 2→8, spawn→fork, pw 1→0, no_mmap 1→0（全部恢复 S1 stable 值）
+> - **backup**: `common.env.bak.20261204_110343`
+> - **从 iter_402000 resume** · blend_s2_preblend.tsv(180 shards/12 sources)
+> - **启动后状态**（11:08）：
+>   - .29: AnonPages=217 GB · MemAvailable=1,620 GB · 74 procs · GPUs ramping up ✅
+>   - .12: AnonPages=203 GB · MemAvailable=1,677 GB ✅
+>   - 对比 spawn 时：AnonPages 1,093 GB / MemAvailable 785 GB ❌
+> - **⚠️ 验收 pending**：step ≤7.4s（S1 同配置 = 7.0s）；≥2000 步 0 OOM；AnonPages plateau ~666 GB
 >
 > **🔴 PRETRAIN LOOP STILL DEAD** — R1703 flagged, R1710 confirms (6th consecutive round)
 >   - **⚠️ OPS ACTION NEEDED**: Restart pretrain loop on .29:
