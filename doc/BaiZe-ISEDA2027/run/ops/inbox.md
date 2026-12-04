@@ -1,4 +1,63 @@
 # OPS INBOX — 运维下发命令（外部运维编辑，中继只读）
+<!-- RUN_ID: 313 -->
+## RUN_ID 313 — **312 定因：`baseUrl=127.0.0.1:9090` 且 curl=000 ⇒ 本地 gw_proxy 已死。本 RUN：探明参数并拉起 9090 · 2026-12-04 22:1x**
+
+> **312 结论**：providers.json `baseUrl=http://127.0.0.1:9090/v1`、`model=glm-5.2`；`curl_no_proxy=000`（ConnectionRefused）⇒ **loop 活着但 gw_proxy:9090 不在**，cline 每分钟空转。
+> **本块动作**：① 探活代理/端口 ② 从**仍在运行的** gw_proxy 读 `GW_UPSTREAM`（避免猜）② 若 9090 未监听 ⇒ 用 loop 脚本内的 `CLINE_KEY`（运行时提取，**不写进本文件**）拉起 gw_proxy:9090 ③ 用一次真实 chat 请求验收 ④ sleep 75 s 看 loop 下一轮 cline 是否连上。
+> **写操作仅限**：启动一个 `gw_proxy.py`（端口 9090）+ 其日志/usage 文件；不 kill 任何进程。
+
+```bash
+set -u
+echo "[0] host=$(hostname) date=$(date '+%F %T')"
+[ "$(hostname -I 2>/dev/null | grep -c '10.239.2.29')" -eq 0 ] && { echo "not-.29 skip"; exit 0; }
+GWPY=/nas_train/app.e0031982/harness_work/gw_proxy.py
+LOOP=/nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/baize_harness_loop.sh
+L=/tmp/baize_harness_loop.log
+
+echo "== A. 代理与端口 =="
+echo "  gw_proxy_procs=[$(pgrep -af 'gw_proxy\.py' 2>/dev/null | awk '{print $1}' | tr '\n' ' ')]"
+for p in $(pgrep -f 'gw_proxy\.py' 2>/dev/null); do
+  pt=$(tr '\0' '\n' < /proc/"$p"/environ 2>/dev/null | sed -n 's/^GW_PROXY_PORT=//p' | head -1)
+  up=$(tr '\0' '\n' < /proc/"$p"/environ 2>/dev/null | sed -n 's/^GW_UPSTREAM=//p' | head -1)
+  echo "    pid=$p port=${pt:-?} upstream=${up:-?}"
+done
+echo "  listen=[$(ss -tln 2>/dev/null | awk '$4 ~ /:(9090|9091|9092|9093)$/ {print $4}' | tr '\n' ' ')]"
+echo "  gwpy_exists=$([ -f "$GWPY" ] && echo yes || echo no) log_files=[$(ls /tmp/gw_proxy*.log 2>/dev/null | wc -l)]"
+
+echo "== B. 9090 是否已活 =="
+CODE=$(env -u http_proxy -u https_proxy -u HTTP_PROXY -u HTTPS_PROXY curl -s -o /dev/null -w '%{http_code}' --max-time 5 http://127.0.0.1:9090/v1/models 2>/dev/null)
+echo "  code_9090_models=$CODE"
+
+if [ "$CODE" = "000" ]; then
+  echo "== C. 拉起 gw_proxy:9090 =="
+  UP=$(for p in $(pgrep -f 'gw_proxy\.py' 2>/dev/null); do tr '\0' '\n' < /proc/"$p"/environ 2>/dev/null | sed -n 's/^GW_UPSTREAM=//p' | head -1; done | head -1)
+  [ -n "${UP:-}" ] || UP="http://agi-gateway.cxmt.com/cloud"
+  KEY=$(grep -m1 '^CLINE_KEY=' "$LOOP" 2>/dev/null | cut -d'"' -f2)
+  echo "  upstream=$UP key_len=${#KEY}"
+  if [ -z "${KEY:-}" ]; then echo "  ABORT: CLINE_KEY not found"; else
+    cd /nas_train/app.e0031982/harness_work || exit 9
+    GW_API_KEY="$KEY" GW_UPSTREAM="$UP" GW_PROXY_PORT=9090 GW_PROXY_HOST=127.0.0.1 \
+      GW_USAGE_LOG=/tmp/gw_proxy_usage_9090.jsonl \
+      setsid python3 "$GWPY" > /tmp/gw_proxy_9090.log 2>&1 < /dev/null &
+    sleep 4
+    echo "  started_pids=[$(pgrep -f 'gw_proxy\.py' | tr '\n' ' ')]"
+    echo "  proxy_log_tail=[$(tail -2 /tmp/gw_proxy_9090.log 2>/dev/null | tr '\n' '|' | cut -c1-120)]"
+    BODY='{"model":"glm-5.2","messages":[{"role":"user","content":"reply with OK"}],"max_tokens":8}'
+    HC=$(env -u http_proxy -u https_proxy -u HTTP_PROXY -u HTTPS_PROXY curl -s -m 40 -o /tmp/gw9090_probe.json -w '%{http_code}' -X POST http://127.0.0.1:9090/v1/chat/completions -H 'Content-Type: application/json' -d "$BODY" 2>/dev/null)
+    echo "  chat_http=$HC resp=[$(head -c 160 /tmp/gw9090_probe.json 2>/dev/null | tr '\n' ' ')]"
+  fi
+else
+  echo "  gw_proxy 已在，无需启动"
+fi
+
+echo "== D. loop recheck (wait one wake) =="
+sleep 75
+echo "  loop_alive=$(pgrep -fc 'baize_harness_loop\.sh' 2>/dev/null || echo 0) log_size=$(stat -c %s "$L" 2>/dev/null)"
+tail -4 "$L" 2>/dev/null | cut -c1-170
+echo "=== DONE 313 | $(date '+%F %T') ==="
+```
+
+
 <!-- RUN_ID: 312 -->
 ## RUN_ID 312 — **311 后续取证：新 loop 首启 cline 报 `Cannot connect to API`（只读，不重启）· 2026-12-04 22:0x**
 
@@ -6,7 +65,7 @@
 > **本块只取证**：① 新日志尾 12 行原文 ② cline 进程/存活 ③ `providers.json` 的 baseUrl/model（**apiKey 打码**）④ 登录 shell 的 proxy 变量 ⑤ 对 baseUrl 的 curl 状态码（剥代理 / 带代理各一次）+ DNS。
 > **写操作：无**（不重启、不 kill、不改文件；若发现 loop 已再次死掉，只报告，留给下一 RUN）。
 
-```bash
+```text
 set -u
 echo "[0] host=$(hostname) date=$(date '+%F %T')"
 [ "$(hostname -I 2>/dev/null | grep -c '10.239.2.29')" -eq 0 ] && { echo "not-.29 skip"; exit 0; }
