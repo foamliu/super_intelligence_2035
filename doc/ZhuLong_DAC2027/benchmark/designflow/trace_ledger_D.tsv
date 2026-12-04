@@ -1581,7 +1581,7 @@ yaddy	xinqiaoz	hfeg0pkn002	0	schematic_netlist	parked		2026-11-08 12:35	r401 pee
 1794375590334_9jyih	wendy1w	hfeg0pkn005	906	schematic_netlist	parked		2026-11-13 04:15	r587 newuser-probe reject: skill-dependent (eda_agent), non-falsifiable skill query
 1794373573339_6krs0	alexli	hfeg0pkn004	733	schematic_netlist	parked		2026-11-13 04:15	r587 newuser-probe reject: skill-dependent (spef-check), non-falsifiable skill query
 1794453844573_ynoa5	e0046913	hfeg0pkn003	785	schematic_netlist	parked		2026-11-13 04:15	r587 newuser-probe reject: asset-inaccessible /proj private wall (produce-task blocked)
-1794308888937_ddye0	haoliu	hfeg0pkn004	550	schematic_netlist	parked		2026-11-13 04:15	r587 newuser-probe reject: wrong-domain A-STA (timing analysis, shard A not D)
+1794308888937_ddye0	haoliu	hfeg0pkn004	550	schematic_netlist	case	EDA-Eval-DesignFlow-DelvtoTagInstProduce-001	2026-12-04 13:02	r2150 re-eval: actual trace=add _delvto=vtn to slicer M2/M4 MOS instances in hspice netlist = schematic_netlist (D). Prior B-park(spice_sim devops) and D-park(r587 A-STA timing) both misjudged. Built DelvtoTagInstProduce-001.
 1794361090583_vi4ut	vincentz	hfeg0pkn004	595	schematic_netlist	parked		2026-11-13 04:15	r587 newuser-probe reject: asset-inaccessible /proj (genuine produce-task netlist diff blocked by private wall)
 1794297506042_5z4ou	sfeng	hfeg0pkn004	397	schematic_netlist	parked		2026-11-13 04:15	r587 newuser-probe reject: ssh-failed (host unreachable, cannot verify content)
 1794445991004_godra	williang	hfeg0pkn002	387	schematic_netlist	parked		2026-11-13 04:15	r587 newuser-probe reject: Q&A inventory (find RCPC cells), non-falsifiable comprehension
