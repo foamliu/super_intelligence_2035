@@ -133,36 +133,34 @@ WAITING: 0
 > - loss 稳定 ~1.45-1.50
 > - MemAvailable 始终 > 800G，si/so = 0
 
-## 进度快照（#4135 · 2026-12-04 21:58）· WAITING=0
+## 进度快照（#4136 · 2026-12-04 22:30）· WAITING=0
 
-**21:30 令 · 吞吐实验 6h 窗（至 12-05 03:30）· P0 完成 + P1 准备就绪 → 下轮执行 P1**
+**21:30 令 · 吞吐实验 6h 窗（至 12-05 03:30, 剩 ~5h）· P0 完成 + P1 代码就绪 → 下轮停训+编译TE+启动**
 
-**P0 基线核实 ✅**（worker.log 末 60 步 avg60）：tok/step=4,194,304（GBS256×seq16384）✅口径钉死 · **avg60=7.915s / 529,904 tok/s** · 缺口 T1(6.99s)=−0.925s(−11.7%) · T2(7.40s)=−0.515s(−6.5%) · T3(7.55s)=−0.365s · loss avg60≈1.478 · 0 NaN/0 skip ✅ · LR peak 1e-3 · grad norm 0.074-0.104
+**训练状态（22:30 · 健康 ✅）**：iter=404710/700000 · step~8.0s（噪声, 基线 avg60=7.915s/530k）· loss~1.479 · 0NaN/0skip · MemAvail=518G（<550G, P1 须 drop_caches）· 404k ckpt ✅（20:56 干净 S2）
 
-**训练状态（21:53 实测 · 健康 ✅）**：iter=404430/700000 · 8×GPU 100% 677-700W（功耗墙 0x4 触顶）· MemAvail=498G（<550G 重启门槛，P1 前须 drop_caches）· 404k ckpt 已存 ✅（20:56，干净 S2 ckpt）
+**P1 代码就绪（本轮完成 ✅）**：
+1. ✅ `mamba2_hybrid_2b/mixed_fp8_factory.py` 已写 + 语法验证通过（attn QKV/proj→blockwise, MLP/Mamba2→tensorwise; 层比例 4:52=7%:93%）
+2. ✅ **注入方案确定**：bridge `update_config_with_precision_overrides()`（mixed_precision.py:125-133）是**泛型遍历** `for field in fields(mpc): if hasattr(config,field.name): setattr(config,...)` ⇒ **定义 `MixedPrecisionConfig` 子类加 `fp8_quantizer_factory` 字段**即可自动流入 TransformerConfig（:451 有该字段），**无需改 site-packages**
+3. ✅ `fp8_quantizer_factory` 格式 = `pkg.mod.func`（fp8_utils.py:128）⇒ 用 `mamba2_hybrid_2b.mixed_fp8_factory.mixed_fp8_factory`
+4. ✅ TE v2.17.1 API 确认：`CustomRecipe`(common/recipe/__init__.py:620) + `QuantizerRole`(pytorch/quantization.py:57, 字段 module_type/tensor_type/name) + factory 在 `pytorch/custom_recipes/quantization_recipes_base.py`（`float8_block_scaling_quantizer_factory` L92 返回 Float8BlockQuantizer / `delayed_scaling_quantizer_factory` L35 返回 DelayedScalingRequest）；TE test_custom_recipe.py:570-595 示范单 factory 混用两种
+5. ⚠️ **TE v2.17.1 仍需 cudaRuntimeGetVersion patch**（quantization.py L180 `float(torch.version.cuda)>=12.9`，torch cu128 报 "12.8" < 12.9）⇒ checkout 后须重打 patch（当前 patch diff 11 行，改 `_compute_fp8_block_scaling_support`）
 
-**P1 准备（本轮完成 ✅）**：
-1. ✅ 三文件备份 → `/nas_train/app.e0031982/perf_exp_backup_20261204_2150/`（common.env.bak 7.6KB / train.sh.bak 17KB / recipe.py.bak 20KB）
-2. ✅ TE tags 确认：v2.16/v2.16.1/v2.17/v2.17.1/v2.18/v2.19 均在；当前 HEAD=v2.15(42b84005)；**目标 v2.17.1**（含 #2620 QuantizerRole + #2971 Hopper blockwise GEMM 优化 + 稳定性修复）
-3. ✅ **关键发现：Megatron-Core 已原生支持 `fp8_recipe="custom"` + `fp8_quantizer_factory`（transformer_config.py:436 `Literal[...,'custom']`，:1019-1024 校验 "fp8_quantizer_factory must be provided when fp8_recipe is 'custom'. Specify a Python import path via --fp8-quantizer-factory"）**——无需改 site-packages！
-4. ✅ TE v2.17.1 API 摸清：`CustomRecipe(qfactory=fn)` + `QuantizerRole(module_type, tensor_type, name)`；预建 factory：`float8_block_scaling_quantizer_factory`（blockwise，2D weight 128×128 / 1D act 1×128）+ `delayed_scaling_quantizer_factory`（tensorwise）；**混合策略=敏感层(attn QKV/proj)→blockwise + MLP/Mamba2→tensorwise**，预期吃掉 GEMM ~570ms 的大头
-5. ⚠️ bridge `MixedPrecisionConfig`（mixed_precision.py:27-64）**无 `fp8_quantizer_factory` 字段** → `update_config_with_precision_overrides()` 不会传递 → 需在 model provider(`provider.py`)或 launcher 层注入（下轮首查 provider.py 如何创建 TransformerConfig）
+**P1 执行（下轮起, 严格串行, T3 时点 ~00:30 前）**：
+① 停训（找 torchrun/python PID, 精准 kill; .29+.12 两机）→ `echo 3|sudo tee /proc/sys/vm/drop_caches` → 确认 MemAvail>550G（达不到不重启, 记 infra 报运维）
+② TE v2.15→v2.17.1：`cd TransformerEngine && git stash && git checkout v2.17.1 && git stash pop`（重打 patch）→ `CUDA_HOME=/usr/local/cuda-12.9 PATH=/usr/local/cuda-12.9/bin:$PATH pip install --no-build-isolation -e .`（~30min CPU 编译, setsid 后台跑, log→/tmp/te_v2171_build.log）
+③ 改 `recipe.py`：加 `@dataclass class CustomMixedPrecisionConfig(MixedPrecisionConfig): fp8_quantizer_factory: Optional[str]=None` + `pretrain_config()` L277 分支：`fp8_recipe=="custom"` 时用 `CustomMixedPrecisionConfig(bf16=True, fp8="hybrid", fp8_recipe="custom", fp8_quantizer_factory="mamba2_hybrid_2b.mixed_fp8_factory.mixed_fp8_factory", ...)`
+④ 改 `pretrain_launcher.py:237` choices 加 `"custom"`；改 `common.env` L60 `FP8_RECIPE=custom`（**仅启动前改**）
+⑤ 从 404k ckpt resume → 100 步冒烟（0NaN/skip + Δloss<0.02）→ 300-500 步 avg50 → 判 T1(≤6.99s)/T2(≤7.40s)/T3(+3h~00:30 step>7.55s 回滚)
+⑥ 窗口结束(03:30)/止损/达标：恢复 production（blockwise FP8, 三文件回滚 `/nas_train/app.e0031982/perf_exp_backup_20261204_2150/`）+ 验收五件 + 记 MemAvail
 
-**P1 执行计划（下轮起，严格串行）**：
-① 停训 → `echo 3 > /proc/sys/vm/drop_caches` → 确认 MemAvail > 550G（达不到不重启，记 infra 报运维）
-② TE v2.15 → v2.17.1：`git checkout v2.17.1` + `pip install --no-build-isolation -e .`（CUDA_HOME=/usr/local/cuda-12.9，~30min CPU 编译）
-③ 查 `provider.py` → 找 TransformerConfig 创建处 → 注入 `fp8_quantizer_factory` 路径
-④ 创建 `mamba2_hybrid_2b/mixed_fp8_factory.py`（attn 层→blockwise，MLP/Mamba2→tensorwise；记 blockwise:tensorwise 比例）
-⑤ 改 `pretrain_launcher.py:237` 加 `"custom"` choice + `--fp8-quantizer-factory` 参数；改 `recipe.py:277` 设 `fp8_recipe="custom"`
-⑥ 从 404k ckpt resume → 100 步冒烟（0 NaN/skip + loss 不劣化 Δ<0.02）
-⑦ 300-500 步 avg50 定值 → 判 T1(≤6.99s)/T2(≤7.40s)/T3(+3h~00:30 step>7.55s 回滚)
-⑧ 窗口结束(03:30)：恢复 production（blockwise FP8，三文件回滚）+ 验收五件 + 记 MemAvail
-
-**L1 评测**：⚠️ 实验窗内暂停（避免污染 step time）。下一个=410k（ETA ~12-05 10:15，实验后补）。
+**L1 评测**：⚠️ 实验窗内暂停（避免污染 step time）。下一个=410k（ETA ~12-05 10:15, 实验后补）。
 **报告**：`reports/report_pretrain_throughput_600k_zh.html`（P1 完成后追加 §20「mixed FP8 限时实验」）
-**体积**：MEMORY ~30KB < 32KB ✅
+**体积**：MEMORY ~31KB < 32KB ✅
 
 ---
+
+> 📦 #4135（2026-12-04 21:58, P0 基线核实 + P1 准备完成）→ daily-memories/2026-12-04.md
 
 > 📦 #4134（2026-12-04 21:30, 看护训练健康 · iter=404260 · step avg20=7.97s/526k · loss~1.476 · 0NaN/0skip · LR peak 1e-3 · MemAvail=500G si=0 · 404k ckpt已存 · master.log LIVE 846-906 TFLOP/GPU）→ daily-memories/2026-12-04.md
 
