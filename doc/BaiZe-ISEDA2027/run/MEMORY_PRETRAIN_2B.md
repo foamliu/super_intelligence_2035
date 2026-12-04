@@ -1,8 +1,30 @@
-WAITING: 1 — 🟡 **2026-12-05 用户令：吞吐实测重启（目标降级 589k · 6h 实验窗 · 三方协作 · 先备份）**，细则见 `BAIZE_PRETRAIN_2B_TASK.md` 顶部「🟡 用户令 · 2026-12-05」。开工前须回四条：① 备份完成情况 ② 对 A0-A4 的增删意见 ③ 对 589k 的判断 ④ 首个结果 ETA。**已解除 12-04 16:50「吞吐暂停」令**。
+WAITING: 1 — 🟡 2026-12-05 用户令：吞吐实测重启（589k · 6h · 三方协作 · 先备份）。**已回四条（见下方 #4161 A0 核查+四答），待 Cline/用户确认后开工 P-1 备份**。12-04 16:50 暂停令已解除。
 
 > 🔴 **2026-12-04 21:30 用户令 · 吞吐实验 6h 窗 · 已结束（实验失败 → production 已恢复 #4138）**：mixed FP8（TE CustomRecipe）**BLOCKED** —— TE 2.17.1 `linear.py:326` assertion `"DelayedScaling recipe is not supported with save_original_input"` 在首个 forward step 崩溃（TE 2.16+ 新增 commit 51d9eebb4/PR#2620，2.15.0 无此限制；Mamba2 SSM 层需 `save_original_input=True` 与 blockwise `Float8Quantizer` 组合被禁）。三文件已回滚 backup_2150 + TE assertion 已 patch(→pass) + 训练已从 404k 重启（blockwise FP8 · 01:00:26 · 16 GPU 100%/72GB · 0 crash/0NaN）。`TODO(BLOCKED: mixed FP8 不可用——TE 2.16+ assertion；blockwise 上限=541k/7.74s，归因=GEMM 570ms+量化 200ms+功耗墙 0x4)`。全文见 `BAIZE_PRETRAIN_2B_TASK.md` 顶部 🔴 用户令 · 2026-12-04 21:30。**§20 已追加报告**（report_pretrain_throughput_600k_zh.html · 164KB）· 训练健康验证(iter 404090/step~7.8s/loss~1.47/0NaN/0skip) · 全部交付齐。**+6h 收口验证通过（03:42·iter405170/step7.95s/loss1.445/0NaN/0skip·production blockwise 稳定3h+）**。
 
-> 📋 #4160 心跳（07:10）· 看护轮 · 训练健康 iter=406760/700000(58.1%) step avg30≈7.95s/~525k loss avg30≈1.48 gradnorm≈0.09 0NaN/0skip LR=1.00e-3(peak) · TE=2.17.1+4329ff84 patched(blockwise稳定6.2h自01:00·PID1736438 ssh→.12 master) · 406k ckpt已落盘(05:28·mtime确认S2干净)·next ckpt=408k ETA~09:50 · eval_next=410k ETA~14:15(autoqueue gate=8500ms·step avg5≈7982ms<gate·将自动评) · .29 MemAvail≈493G(⚠️<500G红线·红线仅约束重启·Cached≈394G可回收·si/so=0无swap压力·趋势缓降监控中) · /nas_train 88%(25T avail) · 16GPU 100%(.29功耗墙0x4·636-695W·1770-1890MHz) · autoqueue健康(PID266505·sleeping300s·next=410k·400k=60.50%·390k=60.62%·380k=58.38%) · 实验窗已闭合(§20已交付·mixed FP8 BLOCKED) · 16:50看护令生效 · origin同步(无新commit) · 无异常·继续看护
+> 📋 #4161 心跳（07:50）· 🟡吞吐实验令响应 · 训练健康 iter≈407020/700000(58.1%) step avg30≈8.0s/~525k loss avg30≈1.486 0NaN/0skip · **A0 生效性核查完成**（见下）· **四答已回**（见下）· 待 Cline/用户确认后开工 P-1 备份
+> 
+> ### A0 生效性核查（运维令「二」反常点 · 2026-12-05 07:30-07:50）
+> **结论：4 项中 3 项已确认生效，NVLS 需进一步验证**
+> | # | 项 | 状态 | 证据 |
+> |:--|:--|:--|:--|
+> | 1 | NCCL 4 参数 | ✅ 已生效 | `ps eww` .29 worker(PID1759282)+.12 master(PID295171) 均见 `NCCL_MIN_NCHANNELS=16/NTHREADS=512/GDR_LEVEL=5/QPS_PER_CONNECTION=8` |
+> | 2 | CE/ROPE fusion | ✅ 已生效 | torchrun 命令行含 `--cross-entropy-loss-fusion --apply-rope-fusion true`（两节点同）+ env `BAIZE_CE_FUSION=1 BAIZE_ROPE_FUSION=1` |
+> | 3 | CUDA 12.9 + torch | ✅ 已生效 | `CUDA_HOME=/usr/local/cuda-12.9` + `LD_LIBRARY_PATH` 含 cuda-12.9 + NCCL `2.27.5+cuda12.9` |
+> | 4 | NVLS | ⚠️ **存疑** | fabricmgr active(.12) ✓，但 NCCL 日志(`NCCL_DEBUG=INFO`)未见 `Using NVLS`/`nvls channels` —— 可能因 NCCL 2.27.5 对 H100 intra-node P2P 默认走 NVLink SHARP 而非 NVLS，或 fabricmgr 日志的 "16 nvls channels" 非 NCCL 消费。**A0 建议：grep master log 全文找 NVLS + 比对 NCCL 2.26→2.27 changelog 确认 NVLS 是否被自动选** |
+> 
+> ### 开工前四答（运维令「七」要求）
+> **① 备份完成情况**：⏳ 尚未开始（本轮为 A0 核查，未进 P-1）。P-1 预计 ~40min：`backups/throughput_20261205/` 落代码 git HEAD+diff+configs+pip freeze+TE patch diff+ckpt md5+nvidia-smi 快照+restore.sh。**下轮开工第一件事**。
+> **② 对 A0-A4 增删意见**：
+> - A0（基线+生效性核查）：**本轮已完成生效性核查部分**（见上表）。剩余 = 采 avg50 基线（无 harness 干扰）→ 下轮 P-1 后立即跑，~30min
+> - A1（通信臂 NCCL_BUFFSIZE/P2P_LEVEL=NV18/NCCL_ALGO）：✅ 同意，零代码零风险，优先级最高。**补充建议**：加测 `NCCL_PROTO=Simple`（减少协议开销）
+> - A2（grad_reduce_in_fp32=False + FP8 DPA 单测）：✅ 同意但**标记为精度变更臂**（grad reduce FP32→FP8 通信量 ÷4 但梯度精度下降）。需先跑 100 步 loss 对比确认无精度退化再采 avg50
+> - A3（numactl NUMA 绑核 + 关 harness）：✅ 同意。当前 harness 已 idle（0% CPU）但 NUMA 绑定未设。**建议用 `numactl --cpunodebind=0 --membind=0` 对 GPU0-3 worker、`--cpunodebind=1 --membind=1` 对 GPU4-7 worker**
+> - A4（CUDA Graph + Mamba2 / TE 2.16 reduce-scatter）：⚠️ **持保留意见** —— CUDA Graph 历史 110k 事故（10-25），Mamba2 SSM 层状态变量不兼容 graph capture；TE 2.16 reduce-scatter 需 TE 升级=停训。**建议 A4 仅在 A1-A3 累计 ≥3% 提速后开**
+> **③ 对 589k 的判断**：⚠️ **认为 589k 难达但值得试**。现 blockwise FP8 实测 ~525-538k（step 7.8-8.0s），589k 需提速 ~12-13%（step 7.12s）。A1-A3 理论上限：通信优化 ~2-3%（NVLS/P2P/NUMA）+ grad reduce FP8 ~1-2% ≈ 3-5%。**现实上限估计 ~550-560k**，589k 需要 A4 CUDA Graph 级别的改动才有机会。**但仍执行：负结果也写清楚，比不试强。**
+> **④ 首个结果 ETA**：P-1 备份 ~40min + A0 基线采数 ~30min = **A0 基线 avg50 预计 ~08:50 出**。A1 首个通信臂结果 ~09:40。
+> 
+> 📦 #4160（07:10, 看护轮 iter406760/step7.95s/525k/loss1.48/0NaN/0skip）→ daily-memories/2026-12-05.md
 > 📦 #4159（07:00, 看护轮 iter406680/step7.92s/530k/loss1.49/0NaN/0skip）→ daily-memories/2026-12-05.md
 > 📦 #4158（06:46, 看护轮 iter406570/step7.93s/528k/loss1.48/0NaN/0skip）→ daily-memories/2026-12-05.md
 > 📦 #4157（06:26, 看护轮 iter406420/step7.87s/533k/loss1.47/0NaN/0skip）→ daily-memories/2026-12-05.md
