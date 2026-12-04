@@ -162,10 +162,10 @@ WAITING: 1
 
 ## 📊 进度快照
 
-PHASE:        消融 full run RUNNING·4臂predict+eval全DONE(none323/low310/medium327/xhigh307)·high predict 485/500@workers=5·watcher待high predict完→auto触发high eval
-已完成:       11-29令全闭环·12-01令StageA-D全DONE·消融bug修复+canary 5×3 PASS·4臂predict全完成·4臂eval全DONE(none323/low310/medium327/xhigh307)·21:5x令决策=维持5不重启(makespan REPO-BOUND)
-当前动作:     监控high predict 485/500 RUNNING@workers=5(PID1565236·~9.9h)·4臂eval DONE·watcher PID3065099 alive ~17.3h待high predict完→auto触发high eval
-下一步:       ①high predict 15 remaining(sympy=14/sphinx-doc=1·REPO-BOUND·makespan(W=5..8)=14全等)→ETA~09:50(14×11min÷1worker≈154min) ②high eval(watcher auto) ③全5臂eval后infra re-eval+thinking单调性审计+消融对比报告+low results.json重新汇总
+PHASE:        消融 full run RUNNING·5臂predict全DONE·4臂eval全DONE(none323/low310/medium327/xhigh307)·high eval 491/497 RUNNING(3容器：2sympy+1sphinx·ETA~09:55)
+已完成:       11-29令全闭环·12-01令StageA-D全DONE·消融bug修复+canary 5×3 PASS·5臂predict全完成·4臂eval全DONE·high eval RUNNING·消融报告生成器已就绪(gen_report_zhulong_thinking_ablation.py)
+当前动作:     监控high eval 491/497 RUNNING(PID2704776·3 docker容器·ETA~09:55)·报告生成器已创建待high eval完→运行
+下一步:       ①high eval完成(3容器timeout 1800s·ETA~09:55) ②运行gen_report_zhulong_thinking_ablation.py生成5臂对比HTML ③infra re-eval(none2+medium3+xhigh4+highTBD=约9-15题) ④最终报告+commit+push
 阻塞:         无
 ERROR_COUNT:  0
  体积: TASK≈31.6KB / MEMORY≈30.5KB
@@ -193,9 +193,9 @@ ERROR_COUNT:  0
   📦 05:08/05:12/05:18心跳已归档 → daily-memories-harness/2026-12-04.md
   📦 05:42/06:05/06:52心跳已归档 → daily-memories-harness/2026-12-04.md
 
-  🔔 心跳 2026-12-04 07:13: **例行监控·high predict接近完成(REPO-BOUND·sympy=14大头·2 repo剩余·load低无gate压力)** — high predict **485/500**(PID1565236 alive ~9.9h·workers=5·active: sympy-22456@259s·repo锁限并发·4 worker idle)·15 remaining·rate≈6.2题/h(482@06:44→485@07:13=3in29min·sympy主导速率下降·单题wall~11min)·repo histogram: sympy=14/sphinx-doc=1·max_repo=14≥remaining/8=1.9⇒REPO-BOUND(makespan(W=5..8)=14全等)·ETA~09:50(14×11min÷1worker≈154min) — 4臂predict基本DONE(none498/low501/medium501/xhigh499)·4臂eval全DONE(none=323/494·low=310/495·medium=327/495·xhigh=307/489)·infra cases待high eval后统一re-eval — watcher PID3065099 alive 62364s≈17.3h(待high predict完→auto触发high eval·poll90s) — **HTTP 429=0**(usage log last3000行 status_code==429 count=0·全部含prompt/completion/total_tokens=成功调用)·无降档·无回滚 — health: load7.22/224≈3.2%✅·mem avail1852G✅·gw_proxy PIDs445107+445108 alive(133402s≈37h)✅·guard PID931671 alive(1180684s≈13.7d)✅·0 docker容器 — CPU/内存自检PASS(run_single pcpu 0.0%·bun pcpu 4.8%·RSS 207MB·无>8000%/>50GB·cline-checkpoint daemon为共享infra非本线eval) — 21:5x令已闭环·12-02 22:3x消融令进行中(high predict running·4臂eval done)·无新未完成指令 — **WAITING=1**(high predict@5 running·短睡监控)·📦MEMORY≈30.5KB·TASK≈31.6KB
+  📦 07:13/06:44心跳已归档 → daily-memories-harness/2026-12-04.md
 
-  🔔 心跳 2026-12-04 06:44: **例行监控·high predict接近完成(REPO-BOUND·sympy=17大头·2 repo剩余·load低无gate压力)** — high predict **482/500**(PID1565236 alive 34963s≈9.7h·workers=5·active: sympy-21847@125s·repo锁限并发·4 worker idle)·18 remaining·rate≈13.8题/h(473@06:05→482@06:44=9in39min·sympy主导速率下降)·repo histogram: sympy=17/sphinx-doc=1·max_repo=17≥remaining/8=2.2⇒REPO-BOUND(makespan(W=2..8)=17全等)·ETA~08:05(18/13.8≈1.3h·sympy=17 serial瓶颈) — 4臂predict基本DONE(none498/low501/medium501/xhigh499)·4臂eval全DONE(none=323/494·low=310/495·medium=327/495·xhigh=307/489)·infra cases待high eval后统一re-eval — watcher PID3065099 alive 60661s≈16.9h(待high predict完→auto触发high eval·poll90s) — **HTTP 429=0**(usage log 16854行·grep '429'命中254条均为token计数子串如prompt_tokens:30429·实际status_code==429=0·全部含prompt/completion/total_tokens=成功调用)·无降档·无回滚 — health: load22.46/224≈10%✅·mem avail968G✅·gw_proxy PIDs445107+445108 alive(131608s≈36.6h)✅·guard PID931671 alive(1178890s≈13.6d)✅·0 docker容器 — CPU/内存自检PASS(harness workers pcpu 0-0.3%·max RSS<40MB·无>8000%/>50GB·cline-checkpoint daemon 31.4%/603MB为共享infra非本线eval) — 21:5x令已闭环·12-02 22:3x消融令进行中(high predict running·4臂eval done)·无新未完成指令 — **WAITING=1**(high predict@5 running·短睡监控)·📦MEMORY≈30.0KB·TASK≈31.6KB
+  🔔 心跳 2026-12-04 09:36: **high eval接近完成(491/497·3容器运行中)·5臂predict全DONE·消融报告生成器已就绪** — high eval **491/497** report.json(PID2704776 alive 2825s≈47min·3 docker容器: sympy-19040+sympy-18698+sphinx-7590·timeout 1800s·ETA~09:55)·high predict 500/500 COMPLETE(merged=497 nonempty=497/497) — 4臂eval全DONE(none=323/494 pass=64.6%·low=310/495 pass=62.0%·medium=327/495 pass=65.4%·xhigh=307/489 pass=61.4%)·infra: none=2/low=0/medium=3/xhigh=4/high=TBD — **🔑关键发现:high臂token=1.63B(10×其余四臂均值140M)·API calls=44166(6×其余均值7022)→--thinking high确实触发上游扩展推理✅·但none/low/medium/xhigh四臂token几乎无差异(102-144M)→这4等级在API层可能未区分对待** — 报告生成器gen_report_zhulong_thinking_ablation.py已创建(syntax OK·待high eval JSON产出后运行·主表5臂Pass@1+token+McNemar配对检验) — watcher PID3065099 alive — **HTTP 429=0**·无降档·无回滚 — health: load26.52/224≈11.8%✅·mem avail587G✅·gw_proxy PIDs445107+445108 alive(141903s≈39.4h)✅·guard PID931671 alive(1189185s≈13.8d)✅·3 docker容器(各~100% CPU=3核·远<8000%阈值·mem 60-170MB/容器) — CPU/内存自检PASS(无>8000%/>50GB·eval容器受控) — pretrain step~7.72s(>7.4s gate但12-03即此值·harness非致因·pretrain自记"GPU+数据加载自然波动") — 12-02 22:3x消融令进行中(high eval running·4臂eval done)·无新未完成指令 — **WAITING=1**(high eval running·短睡监控)·📦MEMORY≈30.5KB·TASK≈31.6KB
 
   📦 06:05/05:42心跳已归档 → daily-memories-harness/2026-12-04.md
 
