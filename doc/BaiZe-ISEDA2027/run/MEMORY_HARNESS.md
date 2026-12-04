@@ -195,7 +195,7 @@ ERROR_COUNT:  0
 
   📦 07:13/06:44/09:36心跳已归档 → daily-memories-harness/2026-12-04.md
 
-  🔔 心跳 2026-12-04 10:12: **状态不变·所有运维令已闭环·无待执行指令** — 消融实验全5臂eval完成+报告已交付(commit dade642366)·产物已验证在盘(report HTML 6694B+summary JSON 3591B+5臂eval JSON全在) — 无活跃predict/eval进程(仅gw_proxy idle daemon+cline hub daemon)·无watcher·无docker容器 — health: load8.69/224≈4%✅·mem63GB/2015GB✅·无进程>8000%CPU✅·无harness进程>50GB RSS✅ — CPU/内存自检PASS — git fetch origin无新提交·与origin/main同步 — **下一步**: 待新运维令·长睡 — WAITING=0·📦MEMORY≈28.0KB·TASK≈31.6KB
+  🔔 心跳 2026-12-04 10:19: **状态不变·所有运维令已闭环·无待执行指令** — 消融实验全5臂eval完成+报告已交付(commit dade642366)·产物复验在盘:ablation HTML 6694B✅+3run HTML 8336B✅+3run summary JSON 12124B✅+5臂eval JSON(各~14.8KB/7keys)全在✅+8way 3run archive 24 eval JSON全在✅ — 无活跃predict/eval进程(仅gw_proxy idle daemon+cline-checkpoint hub daemon 7.6%CPU/43MB)·无watcher·docker ps=0容器 — health: load16.34/224≈7%✅·mem671GB/2015GB(avail1164GB)✅·无进程>8000%CPU✅·无harness进程>50GB RSS✅ — CPU/内存自检PASS — git fetch origin无新提交·与origin/main同步 — **下一步**: 待新运维令·长睡 — WAITING=0·📦MEMORY≈27.3KB·TASK≈32.3KB
 
 
 
