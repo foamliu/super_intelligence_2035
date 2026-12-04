@@ -2,7 +2,7 @@
 
 **Trace**: `1796275778686_an7sx.messages.json` · irene1li @ hfeg0plg58 · mc=228 · ~123 msgs · 860KB
 **Claimed**: r1824 (2026-12-04) · domain spice_sim
-**Status**: DEBT — synthesis deferred to r1825 (ETA next round)
+**Status**: DONE — case EDA-Eval-DesignFlow-LretuneWidthScaleProduce-001 synthesized & self-verified r1825 (2026-12-04)
 
 ## 真实用户任务（trace-faithful）
 
@@ -58,10 +58,12 @@ irene1li 在 DDR4 DQ 通道仿真 (`sim_P2sTop`, testbench `test_dout_channellp6
 
 ## 待办（r1825）
 
-- [ ] 完整提取 117 器件行（从 messages read_files 全部分块结果拼接）
-- [ ] 构造 netlist_30n_vth / netlist_40n_vth 附件（含 header/footer/subckt 定义）
-- [ ] 合成 hidden B（50n 变体，不同实例子集）
-- [ ] 写 check.py + reference 解 + 3 negative + selftest
-- [ ] 自验：ref PASS / 3假 FAIL / negative_selftest 全 FAIL
-- [ ] 写 cases/B/EDA-Eval-DesignFlow-WlScaleTune-001.json
-- [ ] ledger mark --status case
+- [x] 完整提取 117 器件行 — r1825 从 msg4+msg6 tool_result 重建 500 行净表
+- [x] 构造 netlist_30n_vth / netlist_40n_vth 附件 — r1825 (实测 msg70 确认 both pulvt&nulvt _delvto=-0.05)
+- [x] 合成 hidden B（50n 变体，正确比 5/3）— r1825
+- [x] 写 check.py + reference 解 + 3 negative + selftest — r1825 13 断言 positional 比对
+- [x] 自验：ref PASS / 3假 FAIL / negative_selftest 全 FAIL — r1825 全绿
+- [x] 写 cases/B/EDA-Eval-DesignFlow-LretuneWidthScaleProduce-001.json — r1825 落库
+- [x] ledger mark --status case — r1825 完成
+
+**r1825 实际交付**: reframe 成 produce width_tuner.py(通用化 factor 从 l= 推导, 不硬编码 40/30) 支持 hidden B(L=50n 正确比 5/3 防 hardcode-4/3)。资产从 trace read_files tool_result 忠实重建 117 器件(/proj 生产路径 Permission denied)。judge_layers [L0,L1](L2.live FineSim 波形对比受 model.sp 生产 /proj 权限限制留可选扩展)。
