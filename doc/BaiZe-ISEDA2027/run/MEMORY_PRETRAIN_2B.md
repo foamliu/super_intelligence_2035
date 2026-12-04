@@ -133,28 +133,34 @@ WAITING: 0
 > - loss 稳定 ~1.45-1.50
 > - MemAvailable 始终 > 800G，si/so = 0
 
-## 进度快照（#4134 · 2026-12-04 21:30）· WAITING=0
+## 进度快照（#4135 · 2026-12-04 21:58）· WAITING=0
 
-**运维交接（16:50 令）**：infra 三件套已落地 + 训练已启动（16:30:13），交回 pretrain 看护。**吞吐优化暂停**——不调研/实验/A/B，不碰性能旋钮。
+**21:30 令 · 吞吐实验 6h 窗（至 12-05 03:30）· P0 完成 + P1 准备就绪 → 下轮执行 P1**
 
-**infra 三件套（运维已落地，只读引用）**：`.29`+`.12` `nvidia-smi -rgc`（撤销锁频）· `.12` fabric manager 重启（NVLS 生效）· NCCL 调优 4 参数（train.sh L186）· common.env：`BAIZE_CE_FUSION=1` + `BAIZE_ROPE_FUSION=1`
+**P0 基线核实 ✅**（worker.log 末 60 步 avg60）：tok/step=4,194,304（GBS256×seq16384）✅口径钉死 · **avg60=7.915s / 529,904 tok/s** · 缺口 T1(6.99s)=−0.925s(−11.7%) · T2(7.40s)=−0.515s(−6.5%) · T3(7.55s)=−0.365s · loss avg60≈1.478 · 0 NaN/0 skip ✅ · LR peak 1e-3 · grad norm 0.074-0.104
 
-**训练状态（21:30 实测 · 健康 ✅）**：
-- 双节点从 iter_0402000 resume · S2 blend（web40/code40/math20）· blockwise FP8 · torch 2.9.0+cu128 / TE 2.15.0 / CUDA 12.9 · CUDA Graph OFF
-- iter = **404260/700000**（21:30 worker.log LIVE）· step avg20 = **7.97s / 526k tok/s**（avg7=8.07s，末步偶发 8.56s）· loss avg20 = **1.476** · **0 NaN / 0 skip** ✅（全日志 225 步 0/0）· grad norm 0.074-0.096
-- **LR peak ✅**：1.000000E-03（iter 404000 达峰，WSD 恒峰段至 700k）
-- .29 GPU 8×100% 675-698W 1515-1950MHz（功耗墙 0x4 触顶降频，预期）· master.log LIVE（21:30，.12 rank0 经 SSH 管道，TFLOP 846-906/GPU）
-- 内存：.29 MemAvail=**500G** si=0/so=0（vmstat 3×0/0 稳定）/ .12 MemAvail=357G si=0/so=0
-- ckpt：**iter_0404000 已保存 ✅**（20:56，resume 后首个干净 S2 ckpt）· 下次 iter_0406000 ETA ~04:30 12-05
-- 日志：.29 worker.log LIVE（iter 级 loss/step/NaN）· master.log LIVE（mtime=21:30，.12 rank0 经 SSH 管道）· ⚠️ .12 /tmp/baize_s1_*.log stale（晨崩残留）
+**训练状态（21:53 实测 · 健康 ✅）**：iter=404430/700000 · 8×GPU 100% 677-700W（功耗墙 0x4 触顶）· MemAvail=498G（<550G 重启门槛，P1 前须 drop_caches）· 404k ckpt 已存 ✅（20:56，干净 S2 ckpt）
 
-**吞吐（🔴 21:30 令重开 · 6h 窗至 12-05 03:30）**：P0 基线核实 ✅ — tok/step=4,194,304（GBS256×seq16384）· **avg50=7.91s / 530k**（master log Step Time 7.68-8.11s / TFLOP 894-944/GPU）· 缺口 T1(6.99s)=−0.92s(−11.6%) · T2(7.40s)=−0.51s(−6.5%) · loss_avg50=1.476 · 0NaN/0skip。主攻 TE 2.16 mixed FP8（CUDA Graph/PT2.10/锁频/零代码旋钮均禁）。
+**P1 准备（本轮完成 ✅）**：
+1. ✅ 三文件备份 → `/nas_train/app.e0031982/perf_exp_backup_20261204_2150/`（common.env.bak 7.6KB / train.sh.bak 17KB / recipe.py.bak 20KB）
+2. ✅ TE tags 确认：v2.16/v2.16.1/v2.17/v2.17.1/v2.18/v2.19 均在；当前 HEAD=v2.15(42b84005)；**目标 v2.17.1**（含 #2620 QuantizerRole + #2971 Hopper blockwise GEMM 优化 + 稳定性修复）
+3. ✅ **关键发现：Megatron-Core 已原生支持 `fp8_recipe="custom"` + `fp8_quantizer_factory`（transformer_config.py:436 `Literal[...,'custom']`，:1019-1024 校验 "fp8_quantizer_factory must be provided when fp8_recipe is 'custom'. Specify a Python import path via --fp8-quantizer-factory"）**——无需改 site-packages！
+4. ✅ TE v2.17.1 API 摸清：`CustomRecipe(qfactory=fn)` + `QuantizerRole(module_type, tensor_type, name)`；预建 factory：`float8_block_scaling_quantizer_factory`（blockwise，2D weight 128×128 / 1D act 1×128）+ `delayed_scaling_quantizer_factory`（tensorwise）；**混合策略=敏感层(attn QKV/proj)→blockwise + MLP/Mamba2→tensorwise**，预期吃掉 GEMM ~570ms 的大头
+5. ⚠️ bridge `MixedPrecisionConfig`（mixed_precision.py:27-64）**无 `fp8_quantizer_factory` 字段** → `update_config_with_precision_overrides()` 不会传递 → 需在 model provider(`provider.py`)或 launcher 层注入（下轮首查 provider.py 如何创建 TransformerConfig）
 
-**L1 评测**：400k=60.50% 已评（390k=60.62%）。下一个=410k（ETA ~12-05 10:15）。⚠️ **实验窗内暂停 L1/autoqueue**（避免污染 step time）。
+**P1 执行计划（下轮起，严格串行）**：
+① 停训 → `echo 3 > /proc/sys/vm/drop_caches` → 确认 MemAvail > 550G（达不到不重启，记 infra 报运维）
+② TE v2.15 → v2.17.1：`git checkout v2.17.1` + `pip install --no-build-isolation -e .`（CUDA_HOME=/usr/local/cuda-12.9，~30min CPU 编译）
+③ 查 `provider.py` → 找 TransformerConfig 创建处 → 注入 `fp8_quantizer_factory` 路径
+④ 创建 `mamba2_hybrid_2b/mixed_fp8_factory.py`（attn 层→blockwise，MLP/Mamba2→tensorwise；记 blockwise:tensorwise 比例）
+⑤ 改 `pretrain_launcher.py:237` 加 `"custom"` choice + `--fp8-quantizer-factory` 参数；改 `recipe.py:277` 设 `fp8_recipe="custom"`
+⑥ 从 404k ckpt resume → 100 步冒烟（0 NaN/skip + loss 不劣化 Δ<0.02）
+⑦ 300-500 步 avg50 定值 → 判 T1(≤6.99s)/T2(≤7.40s)/T3(+3h~00:30 step>7.55s 回滚)
+⑧ 窗口结束(03:30)：恢复 production（blockwise FP8，三文件回滚）+ 验收五件 + 记 MemAvail
 
-**下轮计划**：① **P1 主攻**：停训→备份三文件(common.env/train.sh/recipe.py)→TE 2.15→2.16(或2.17)+CustomRecipe mixed FP8→100步冒烟→300-500步 avg50 定值 ② 前置：MemAvail>550G（当前 500G=红线，先 drop_caches）③ 停训前确认 404k ckpt 已落盘 ✅ ④ T3 止损：+3h(~00:30) step>7.55s 即回滚 ⑤ 窗口结束(03:30)恢复 production(blockwise FP8)+验收五件 ⑥ 继续看护训练健康 ⑦ 体积：MEMORY ~30KB<32KB ✅
-
-**报告**：`reports/report_pretrain_throughput_600k_zh.html`（暂停，不再追加）
+**L1 评测**：⚠️ 实验窗内暂停（避免污染 step time）。下一个=410k（ETA ~12-05 10:15，实验后补）。
+**报告**：`reports/report_pretrain_throughput_600k_zh.html`（P1 完成后追加 §20「mixed FP8 限时实验」）
+**体积**：MEMORY ~30KB < 32KB ✅
 
 ---
 
