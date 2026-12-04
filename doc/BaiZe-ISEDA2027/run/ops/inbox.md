@@ -1,4 +1,63 @@
 # OPS INBOX — 运维下发命令（外部运维编辑，中继只读）
+<!-- RUN_ID: 315 -->
+## RUN_ID 315 — **🟡 pretrain 吞吐 6h 实验窗 · 开工前备份与回滚就位（2026-12-05 · 用户令 · 三方协作）**
+
+> **来源**：用户 2026-12-05 对话令。**完整细则**：`run/BAIZE_PRETRAIN_2B_TASK.md` 顶部「🟡 用户令 · 2026-12-05」。
+> **性质**：本 RUN 只做 **P-1 备份 + 可回滚验证**，**不做任何性能实验**。备份没做完不许进 A0。
+
+### 0. 一句话
+把「代码 / 配置 / 环境 / 训练态 / 运行态」五类全量备份到
+`/nas_train/app.e0031982/code/BaiZe-ISEDA2027/backups/throughput_20261205/`，
+出清单 `run/reports/backup_manifest_20261205.md`，并**验证一条命令能回到当前态**。
+
+### 1. 口径变更（用户拍板）
+| 项 | 旧 | 新 |
+|:--|:--|:--|
+| 硬目标 | ≥600k / step ≤6.99s | **≥589k / step ≤7.12s** |
+| 600k | 硬目标 | 降级，不再追 |
+| 论文 | 需回填 §4 | **不再考虑论文**（纯工程提速） |
+| 停训 | 需请示 | **已批准 6h 窗** |
+
+### 2. 必须先回答的反常点（A0 首要问题，不是实验臂）
+运维 2026-12-04 已做完四项：`.12` fabricmanager 重启（NVLS 生效 ×8 + 16 nvls channels）、
+两机 `-rgc` 撤锁频、NCCL 4 参数（`train.sh` L186）、`BAIZE_CE_FUSION=1` + `BAIZE_ROPE_FUSION=1`。
+**但 12 步实测 7.80s/538k vs 旧基线 7.73s —— 退化 0.9%。**
+请核实 **这四项是否真的作用到了 worker 进程**（`ps eww <PID>` 看 NCCL_* 是否传入 / config dump 看 fusion / 日志看 `Using NVLS`）。
+如果没生效，那「四项无效」的结论本身是假的 —— 这比多跑几个臂重要。
+
+### 3. 备份清单（P-1，逐项打勾，缺一项不许进 A0）
+| # | 类别 | 命令要点 |
+|:--|:--|:--|
+| ① | 代码 | `baize-llm` 的 `git rev-parse HEAD` + `git status --porcelain` + `git diff > code_worktree.patch`（**未提交改动必须留**） |
+| ② | 配置 | `configs/common.env` `configs/s1.env` `configs/s2.env` `scripts/train.sh` `recipe.py` 原文件 cp |
+| ③ | 环境 | 两机 `pip freeze`、`torch.__version__`、`TE.__version__`、`cudaRuntimeGetVersion()`、NCCL 版本；**TE 现有 patch 的 diff**（`quantization.py` + `linear.py:326` assertion patch） |
+| ④ | 训练态 | 最新 ckpt 路径 + `du -sh` + `md5sum`（≥1 个最新 ckpt） |
+| ⑤ | 运行态 | `nvidia-smi -q -d CLOCK,POWER` 快照、`loadavg`、master/worker PID、`ps eww` 环境变量快照 |
+
+### 4. 回滚判据
+- 每臂开始前在 `backup_manifest_20261205.md` 记一行「回滚点 = 本臂前状态」；
+- **6h 结束必须能用一条命令回到 A0 基线态**（备份目录内配 `restore.sh`，本 RUN 只验证**命令可达**，不真跑）；
+- 回滚脚本不许 `rm -rf` 任何非本线路径。
+
+### 5. sudo 使用纪律
+账号已获 sudo（密码见用户另行下发，🚫 不写入任何入库文件 / 日志 / git）。
+允许：`nvidia-smi` 读写（本机 0-7 全部）、`swapoff/swapon`、`systemctl status/restart nvidia-fabricmanager`、`sysctl vm.*`、`nice/renice`、`taskset`、`numactl`。
+禁止：改 `/etc` 永久配置、kill 别线进程（harness 等）。
+> 🔎 **本机无 GPU 预留**：`.29`/`.12` 16 卡全归训练（`DP=16, NODES=2 × NPROC=8`）；"GPU 0-3 不可动"是 `10.252.32.17`（posttrain/vision 机）的约束，**与本线无关**（2026-12-05 用户纠正）。
+> ⚠️ `report §16.3`：NUMA 绑定未设置（NUMA0=GPU0-3/CPU 0-55,112-167；NUMA1=GPU4-7/CPU 56-111,168-223）—— 候选 #19，属可做项。
+
+### 6. 输出（本 RUN 收口交付）
+1. `backups/throughput_20261205/` 五类齐全 + 体积；
+2. `run/reports/backup_manifest_20261205.md`（路径 / md5 / 时间 / 执行人 / 回滚点表）；
+3. **四条书面回答**：① 备份完成情况 ② 对 A0-A4 的增删意见 ③ 你对 589k 的现实判断 ④ 首个结果 ETA；
+4. MEMORY 顶部一行收口。
+
+> ⚠️ **你有反对权**：备份不齐 / 你判断某臂注定无效 / 你认为 589k 也不现实 / 你有更优方案 —— **直接写出来，不必迁就我们的方案**。
+> 用户明确要求：这一轮**商量着来**，不是单方面下命令。
+
+---
+
+# OPS INBOX — 运维下发命令（外部运维编辑，中继只读）
 <!-- RUN_ID: 314 -->
 ## RUN_ID 314 — **harness 恢复后健康核查 + data 侧旁证（只读，无写操作）· 2026-12-04 22:2x**
 

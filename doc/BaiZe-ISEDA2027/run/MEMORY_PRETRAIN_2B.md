@@ -1,4 +1,4 @@
-WAITING: 0
+WAITING: 1 — 🟡 **2026-12-05 用户令：吞吐实测重启（目标降级 589k · 6h 实验窗 · 三方协作 · 先备份）**，细则见 `BAIZE_PRETRAIN_2B_TASK.md` 顶部「🟡 用户令 · 2026-12-05」。开工前须回四条：① 备份完成情况 ② 对 A0-A4 的增删意见 ③ 对 589k 的判断 ④ 首个结果 ETA。**已解除 12-04 16:50「吞吐暂停」令**。
 
 > 🔴 **2026-12-04 21:30 用户令 · 吞吐实验 6h 窗 · 已结束（实验失败 → production 已恢复 #4138）**：mixed FP8（TE CustomRecipe）**BLOCKED** —— TE 2.17.1 `linear.py:326` assertion `"DelayedScaling recipe is not supported with save_original_input"` 在首个 forward step 崩溃（TE 2.16+ 新增 commit 51d9eebb4/PR#2620，2.15.0 无此限制；Mamba2 SSM 层需 `save_original_input=True` 与 blockwise `Float8Quantizer` 组合被禁）。三文件已回滚 backup_2150 + TE assertion 已 patch(→pass) + 训练已从 404k 重启（blockwise FP8 · 01:00:26 · 16 GPU 100%/72GB · 0 crash/0NaN）。`TODO(BLOCKED: mixed FP8 不可用——TE 2.16+ assertion；blockwise 上限=541k/7.74s，归因=GEMM 570ms+量化 200ms+功耗墙 0x4)`。全文见 `BAIZE_PRETRAIN_2B_TASK.md` 顶部 🔴 用户令 · 2026-12-04 21:30。**§20 已追加报告**（report_pretrain_throughput_600k_zh.html · 164KB）· 训练健康验证(iter 404090/step~7.8s/loss~1.47/0NaN/0skip) · 全部交付齐。**+6h 收口验证通过（03:42·iter405170/step7.95s/loss1.445/0NaN/0skip·production blockwise 稳定3h+）**。
 

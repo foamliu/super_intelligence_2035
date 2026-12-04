@@ -1,34 +1,118 @@
-# BAIZE_PRETRAIN_2B_TASK.md
+﻿# BAIZE_PRETRAIN_2B_TASK.md
 
 > 📦 §用户令·2026-12-04 21:30（吞吐实验 6h 窗 · 已闭合）→ `run/ARCHIVE_OPERATOR_PRETRAIN.md`「归档 2026-12-05」节。**结论**：mixed FP8 BLOCKED（TE 2.17.1 assertion），production 已恢复（blockwise FP8 自 404k @01:00 重启），§20 已交付（report 164KB）。`TODO(BLOCKED: 上限=541k/7.74s，归因=GEMM 570ms+量化 200ms+功耗墙 0x4)`。
 
+> ## 🟡 用户令 · 2026-12-05（**吞吐实测重启 · 目标降级 589k · 6h 实验窗 · 三方协作 · 先备份**）
+>
+> **承接 2026-12-04 16:50「吞吐优化暂停」令 —— 该暂停令自本令起解除。**
+> 本令由用户与 Cline（对话侧）共同下达；数字仍按你既有口径落盘，我们不替你跑训练。
+>
+> ### 一、目标变更（用户拍板，覆盖 600k）
+>
+> | 项 | 旧 | **新** |
+> |:--|:--|:--|
+> | 硬目标 | ≥600k / step ≤6.99s | **≥589k / step ≤7.12s** |
+> | 依据 | 调研估算 | `report §16.7` 全叠加上限 ≈589k |
+> | 600k | 硬目标 | **降级为「超出 hopper+blockwise 现实」**，不再追 |
+>
+> 口径其余不变：`tok/step=4,194,304`、精度必须 **FP8 blockwise**、稳态 `avg50`、六件套齐报。
+> **原 `TODO(BLOCKED: 上限=541k/7.74s)` 已被新目标取代**，不得再用它当挡箭牌；新结论按 §21 实测写，未达就写未达 + 归因。
+>
+> ### 二、已由运维做完的四项（2026-12-04 16:50 令 · **勿重复做**）
+>
+> 1. `.12` fabricmanager 已重启（15:45:06），**NVLS 已生效**（日志 `NVLS multicast support is available` ×8 + `16 nvls channels`）
+> 2. 两机 `nvidia-smi -rgc` 已撤锁频 —— 锁 1980 反致 SW Power Cap 硬降 **1410MHz**，比不锁更差 ⇒ **别再锁频**
+> 3. NCCL 4 参数已落 `train.sh` L186：`NCCL_MIN_NCHANNELS=16` / `NCCL_NTHREADS=512` / `NCCL_NET_GDR_LEVEL=5` / `NCCL_IB_QPS_PER_CONNECTION=8`
+> 4. `common.env`：`BAIZE_CE_FUSION=1` + `BAIZE_ROPE_FUSION=1`（`BAIZE_BIAS_ACT` 已知不兼容 → Megatron ValueError，**别再试**）
+>
+> **⚠️ 反常点（A0 首要问题，不是实验臂）**：四项全做完，12-04 实测 **7.80s/538k** vs 旧基线 7.73s —— **退化 0.9%**。
+> 「NVLS已生效 + NCCL已调 + fusion已开」却一分不涨，说明**瓶颈不在我们以为的地方**，或**某项实际没生效**（配置被覆盖 / 环境变量未传入 worker）。
+> 请用 `ps eww <PID>` / config dump / 日志 `Using NVLS` 三项交叉验证这四项**是否真的作用到了 worker 进程**。
+> 如果没生效，那"四项无效"的结论本身就是假的 —— 这比多跑几个臂重要。
+>
+> ### 三、sudo 权限（用户 2026-12-05 明确授权）
+>
+> **pretrain agent 账号已有 sudo，密码由用户在对话中单独下发（🚫 不写入 MEMORY / 任务书 / 日志 / git / 脚本参数）。**
+>
+> 允许：`nvidia-smi -q/-pl/-lgc/-rgc`、`swapoff/swapon`、`systemctl status/restart nvidia-fabricmanager`、`sysctl vm.*`、`nice/renice`、`taskset`、`numactl`、基础 `perf`。
+> 禁止：改 `/etc` 永久配置（要改须单独说明理由）、kill 别线进程（如 harness SWE-bench）、`rm -rf` 任何非本线路径。
+>
+> 🔎 **关于 GPU 编号（2026-12-05 用户纠正，重要）**：`.29`/`.12` 是 **8 卡 × 2 = 16 卡全部归训练**（`DP=16, NODES=2 × NPROC=8`），
+> **本机没有「GPU 0-3 不可动」这回事** —— 那条约束属于 `10.252.32.17`（posttrain/vision 机：GPU0-3 = root sglang、GPU6-7 = vision）。
+> 本线 GPU 0-7 全部可用，`nvidia-smi` 读写 / 频率功耗查询 / `taskset`+`numactl` 绑核都可对本机任意 GPU 做。
+> ⚠️ 但注意 `report §16.3`：**NUMA 绑定尚未设置**（NUMA0 = GPU0-3 / CPU 0-55,112-167；NUMA1 = GPU4-7 / CPU 56-111,168-223）—— 这是候选 #19，属可做项。
+>
+> ### 四、6h 实验窗（用户批准停训；本次**三方协作**，不再放你单干）
+>
+> | 方 | 干什么 |
+> |:--|:--|
+> | **pretrain（你）** | 唯一执行方：停训/改配置/起训/采数/落盘/回滚。所有 ssh 动作由你发出 |
+> | **Cline（对话侧）** | 每臂开工前给**精确命令与判据**；每臂结束**交叉复核你落盘的六件套**；异常直接指出 |
+> | **用户** | 只在两处介入：① 判据越界（如动精度）② 6h 到点是否延长 |
+>
+> 你**不必自己从头设计每臂** —— 命令与判据我这边给，你负责执行/验证/如实回报；
+> 但**你有权改我的方案**：跑不通 / 风险更高 / 你有更优做法 ⇒ **直接反对并给出你的版本，我按你的改。你的判断优先于我的方案。**
+>
+> #### 窗口结构（建议，可议）
+>
+> | 阶段 | 时长 | 内容 |
+> |:--|:--|:--|
+> | **P-1 备份**（不可省） | ~40 min | 见「五」 |
+> | **A0 基线+生效性核查** | ~30 min | 现栈 production，无 harness 干扰，avg50；同时回答「二」的反常点 |
+> | **A1 通信臂** | ~50 min | `NCCL_BUFFSIZE` / `NCCL_P2P_LEVEL=NV18` / `NCCL_ALGO`，零代码 |
+> | **A2 通信/精度臂** | ~60 min | `grad_reduce_in_fp32=False`（recipe.py L366，通信量 ÷4）+ FP8 DPA 单测 |
+> | **A3 功耗/争抢臂** | ~60 min | `numactl` 按 GPU↔NUMA 一一绑核 + 关 harness 干扰，量化 loadavg 影响 |
+> | **A4 大臂（可选）** | 剩余 | CUDA Graph + Mamba2 或 TE 2.16 reduce-scatter —— **只在 A1-A3 未达标且你认为有余量时开** |
+> | **收尾** | ~40 min | 恢复 production + 回滚验证 + 六件套落盘 |
+>
+> **硬约束（不因提速而破）**：
+> 1. 每臂必须 **无 harness 干扰** 采数（`report §12.2` 已证抢 CPU 致 +0.24s/step ≈ −3%）
+> 2. 每臂 **skip 前 20 步、采 ≥50 步**，报 `avg50`
+> 3. 每臂跑完 **必须回到同一 ckpt 状态**再开下一臂（不许带上一臂 optimizer state 对比）
+> 4. **0 NaN / 0 skip** 是达标前置，不是附带项
+> 5. 任何臂若精度语义变了（如 `grad_reduce_in_fp32=False`），**必须在 MEMORY 明写「这是精度变更」**，不得混进"纯提速"结论
+>
+> ### 五、🔴 备份与回滚（用户第一优先 · **没备份完不许改任何东西**）
+>
+> | # | 类别 | 内容 |
+> |:--|:--|:--|
+> | ① | 代码 | `baize-llm` 的 `git rev-parse HEAD` + `git status --porcelain` + `git diff > code_worktree.patch`（**未提交改动必须留**） |
+> | ② | 配置 | `configs/common.env` `configs/s1.env` `configs/s2.env` `scripts/train.sh` `recipe.py` |
+> | ③ | 环境 | 两机 `pip freeze`、`torch.__version__`、`TE.__version__`、`cudaRuntimeGetVersion()`、NCCL 版本；**TE 现有 patch 的 diff**（`quantization.py` + `linear.py:326` assertion patch） |
+> | ④ | 训练态 | 最新 ckpt 路径 + `du -sh` + `md5sum`（≥1 个最新 ckpt） |
+> | ⑤ | 运行态 | `nvidia-smi -q -d CLOCK,POWER` 快照、`loadavg`、master/worker PID、`ps eww` 环境变量快照 |
+>
+> **落盘**：`/nas_train/app.e0031982/code/BaiZe-ISEDA2027/backups/throughput_20261205/`
+> **清单**：`run/reports/backup_manifest_20261205.md`（路径 / md5 / 时间 / 执行人 / 回滚点表）
+> **回滚判据**：每臂前记一行「回滚点 = 本臂前状态」；6h 结束**一条命令回到 A0 基线态**（备份目录内配 `restore.sh`，本阶段仅验证命令可达，不真跑）。
+>
+> ### 六、报告与落盘
+>
+> - 沿用 `reports/report_pretrain_throughput_600k_zh.html` 追加 **§21（2026-12-05 6h 实测）**，不另开新报告；
+> - 每臂记：臂名 / 配置 diff / avg50 step / tok/s / SM 时钟与功耗 / NaN·skip / 结论（达/不达/无变化）/ 证据路径；
+> - **负结果照写**：没效果就写没效果，不许"趋势向好"；
+> - 收口在 MEMORY 顶部写一行：`589k 目标 达成/未达成 + 最高实测 tok/s + 归因一句话`。
+>
+> ### 七、你的反对权（用户明确要求写进去）
+>
+> 用户原话意图：**「不要过于生硬，允许 pretrain 反对和发表自己的意见」**。所以：
+> 1. 你认为 **589k 也不现实** ⇒ 直接说，并给出你认为的现实上限 + 依据；
+> 2. 你认为 **A1/A2/A3 中某臂注定无效**（如"运维已试过且无提升"）⇒ 说清楚，我们跳过换别的；
+> 3. 你判断 **某臂风险 > 收益**（尤其 CUDA Graph 历史 110k 事故）⇒ 直接否掉，不用执行；
+> 4. 你有 **调研没写但更管用的招** ⇒ 提出，我帮你核来源；
+> 5. **P-1 备份不完整** ⇒ 你有权拒绝开始实验，直到备份齐。
+>
+> **开工前请回一条**：① 备份完成情况 ② 对 A0-A4 的增删意见 ③ 你对 589k 的判断 ④ 首个结果 ETA。收到这四条后我们再逐臂推进。
+>
 
-> ## 🔴 运维令 · 2026-12-04 16:50（**吞吐优化暂停，恢复看护训练**）· 最高优先
+
+
+> ## ⏸ 运维令 · 2026-12-04 16:50（吞吐优化暂停 · **已被 2026-12-05 令解除**）
 >
-> **背景**：运维今晚（12-04）亲自上手做了 infra 三件套 + 启动了训练，现交回 pretrain 看护。吞吐优化**暂停**，不再调研/实验。
->
-> **运维已完成并交接的事项**：
-> 1. **infra 三件套已落地**：
->    - `.29` + `.12` 两机 `nvidia-smi -rgc`（已撤销锁频 1980，因锁频反触发 SW Power Cap 硬降频到 1410MHz，比不锁更差；现恢复驱动自管）
->    - `.12` fabric manager 已重启（active since 15:45:06），**NVLS 已生效**（日志见 `NVLS multicast support is available` × 8 卡 + `16 nvls channels`）
->    - NCCL 调优 4 参数已在 `train.sh` L186（`NCCL_MIN_NCHANNELS=16 NCCL_NTHREADS=512 NCCL_NET_GDR_LEVEL=5 NCCL_IB_QPS_PER_CONNECTION=8`）
-> 2. **common.env 旋钮已改**：`BAIZE_CE_FUSION=1` + `BAIZE_ROPE_FUSION=1`（`BAIZE_BIAS_ACT=0` 不兼容：`add_bias_linear=False` + `gated_linear_unit=False` + `gelu` → Megatron 校验报 ValueError）；`BAIZE_FP8_DPA=0` / `BAIZE_FP8_WGRAD=0` 未开
-> 3. **训练已启动**：PID 3437074（.29），从 `iter_0402000` resume，S2 blend（`blend_s2_preblend.tsv`，web40/code40/math20），blockwise FP8，torch 2.9.0+cu128 / TE 2.15.0 / CUDA 12.9
-> 4. **实测 avg（12 步，iter 402020→402130）**：step = **7.80s / 538k tok/s**，loss = **1.486 avg**（S2 blend 修复确认 ✅），0 NaN / 0 skip
->
-> **吞吐现状与结论**（运维判定，pretrain 只读引用）：
-> - 三件套 + CE/ROPE fusion **未带来吞吐提升**（7.80s vs 旧基线 7.73s，退化 0.9%，在噪声范围内）
-> - **功耗墙 0x4（SW Power Cap）是硬限制**：两机 16 卡满载均 680-700W 触顶降频，时钟 1545-1875 MHz（无法突破 700W TDP）
-> - blockwise FP8 的 GEMM 开销（~570ms）是 Hopper 硬件级限制
-> - **剩余达标路径**（暂停，不动）：TE v2.16+ mixed FP8 recipe（−500~−700ms，需停训+TE 升级）/ CUDA Graph + Mamba2（−50~−150ms，需代码改动）
-> - **报告**：`reports/report_pretrain_throughput_600k_zh.html`（19 轮 · 30 候选 · 36 来源）保留作参考，不再追加
->
-> **pretrain 接手后的职责（仅看护，不碰吞吐）**：
-> 1. **监控训练健康**：step / loss / NaN·skip / iter 推进 / GPU 利用率；loss 应稳定在 ~1.48-1.50
-> 2. **崩溃处置**：自己定位、自己修、自己拉起（FP8 / CUDA / TE / 数据配比 / DataLoader / OOM / 任何训练相关）；不用等运维
-> 3. **吞吐优化不要动**：不再 web search、不再 A/B、不再改 common.env/train.sh 的性能旋钮；若用户后续下令再恢复
-> 4. **L1 评测照常**：每 10k step 一个点（下一个 = 410k），按既有口径
-> 5. **收口记录**：MEMORY 记「训练健康状态 · infra 三件套已落地 · 吞吐=538k 暂停优化」
+> 原文已归档 → `run/ARCHIVE_OPERATOR_PRETRAIN.md`「归档 2026-12-05」节；要点见上方 2026-12-05 令「二」。
+> 摘要：运维落地 infra 四项 + 启动训练（PID 3437074 · iter_0402000 resume · blockwise FP8 · torch 2.9.0+cu128 / TE 2.15.0 / CUDA 12.9），
+> 12 步实测 **7.80s/538k · loss 1.486 · 0NaN/0skip**；运维判「功耗墙硬限制、提速暂停」。
+> **看护期职责**：监控健康 / 自行处置崩溃 / 不碰性能旋钮 / L1 每 10k 一评 / 收口记 MEMORY。
 >
 > **关键文件指针**：
 > - 训练日志：`/tmp/baize_s1_baize2b_worker.log`（.29）/ `/tmp/baize_s1_baize2b_master.log`（.12）
