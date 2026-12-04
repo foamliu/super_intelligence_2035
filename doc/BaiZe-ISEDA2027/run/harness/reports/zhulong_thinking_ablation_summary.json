@@ -1,0 +1,180 @@
+{
+  "rows": [
+    {
+      "arm": "none",
+      "resolved": 323,
+      "failed": 169,
+      "infra": 2,
+      "eval_n": 494,
+      "missing": 6,
+      "pass_pct": 64.6,
+      "has_patch": 494,
+      "files": 497,
+      "input_tokens": 135730139,
+      "output_tokens": 2567203,
+      "total_tokens": 138297342,
+      "n_api_calls": 7198,
+      "tok_per_solve": 428165.1455108359
+    },
+    {
+      "arm": "low",
+      "resolved": 310,
+      "failed": 185,
+      "infra": 0,
+      "eval_n": 495,
+      "missing": 5,
+      "pass_pct": 62.0,
+      "has_patch": 495,
+      "files": 500,
+      "input_tokens": 100980514,
+      "output_tokens": 1962649,
+      "total_tokens": 102943163,
+      "n_api_calls": 6072,
+      "tok_per_solve": 332074.7193548387
+    },
+    {
+      "arm": "medium",
+      "resolved": 327,
+      "failed": 165,
+      "infra": 3,
+      "eval_n": 495,
+      "missing": 5,
+      "pass_pct": 65.4,
+      "has_patch": 495,
+      "files": 500,
+      "input_tokens": 141551132,
+      "output_tokens": 2607847,
+      "total_tokens": 144158979,
+      "n_api_calls": 7393,
+      "tok_per_solve": 440853.1467889908
+    },
+    {
+      "arm": "high",
+      "resolved": 358,
+      "failed": 133,
+      "infra": 6,
+      "eval_n": 497,
+      "missing": 3,
+      "pass_pct": 71.6,
+      "has_patch": 497,
+      "files": 499,
+      "input_tokens": 1606828004,
+      "output_tokens": 21291207,
+      "total_tokens": 1628119211,
+      "n_api_calls": 44166,
+      "tok_per_solve": 4547819.025139665
+    },
+    {
+      "arm": "xhigh",
+      "resolved": 307,
+      "failed": 178,
+      "infra": 4,
+      "eval_n": 489,
+      "missing": 11,
+      "pass_pct": 61.4,
+      "has_patch": 489,
+      "files": 498,
+      "input_tokens": 137987140,
+      "output_tokens": 2617530,
+      "total_tokens": 140604670,
+      "n_api_calls": 7425,
+      "tok_per_solve": 457995.667752443
+    }
+  ],
+  "mcnemar": [
+    {
+      "a": "none",
+      "b": "low",
+      "b_count": 36,
+      "c_count": 22,
+      "chi2": 3.379,
+      "p": 0.066,
+      "sig": "不显著"
+    },
+    {
+      "a": "none",
+      "b": "medium",
+      "b_count": 24,
+      "c_count": 26,
+      "chi2": 0.08,
+      "p": 0.7773,
+      "sig": "不显著"
+    },
+    {
+      "a": "none",
+      "b": "high",
+      "b_count": 18,
+      "c_count": 54,
+      "chi2": 18.0,
+      "p": 0.0,
+      "sig": "显著"
+    },
+    {
+      "a": "none",
+      "b": "xhigh",
+      "b_count": 36,
+      "c_count": 23,
+      "chi2": 2.864,
+      "p": 0.0906,
+      "sig": "不显著"
+    },
+    {
+      "a": "low",
+      "b": "medium",
+      "b_count": 14,
+      "c_count": 31,
+      "chi2": 6.422,
+      "p": 0.0113,
+      "sig": "显著"
+    },
+    {
+      "a": "low",
+      "b": "high",
+      "b_count": 17,
+      "c_count": 66,
+      "chi2": 28.928,
+      "p": 0.0,
+      "sig": "显著"
+    },
+    {
+      "a": "low",
+      "b": "xhigh",
+      "b_count": 21,
+      "c_count": 24,
+      "chi2": 0.2,
+      "p": 0.6547,
+      "sig": "不显著"
+    },
+    {
+      "a": "medium",
+      "b": "high",
+      "b_count": 15,
+      "c_count": 49,
+      "chi2": 18.062,
+      "p": 0.0,
+      "sig": "显著"
+    },
+    {
+      "a": "medium",
+      "b": "xhigh",
+      "b_count": 35,
+      "c_count": 18,
+      "chi2": 5.453,
+      "p": 0.0195,
+      "sig": "显著"
+    },
+    {
+      "a": "high",
+      "b": "xhigh",
+      "b_count": 66,
+      "c_count": 16,
+      "chi2": 30.488,
+      "p": 0.0,
+      "sig": "显著"
+    }
+  ],
+  "model": "doubao-seed-2.0-pro-cloud",
+  "harness": "zhulong(cline-patched 3.0.76)",
+  "denom": 500,
+  "generated": "2026-12-04 09:57"
+}

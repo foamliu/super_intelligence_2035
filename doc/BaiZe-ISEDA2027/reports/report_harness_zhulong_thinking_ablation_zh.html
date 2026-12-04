@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>zhulong thinking 消融实验报告</title>
+<style>
+body { font-family: -apple-system, "Segoe UI", Roboto, "Noto Sans SC", sans-serif;
+       max-width: 1100px; margin: 0 auto; padding: 20px; color: #222; line-height: 1.6; }
+h1 { color: #1a3a5c; border-bottom: 3px solid #1a3a5c; padding-bottom: 8px; font-size: 1.5em; }
+h2 { color: #1a3a5c; margin-top: 32px; font-size: 1.2em; border-left: 4px solid #4a90d9; padding-left: 10px; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 0.9em; }
+th, td { border: 1px solid #ccc; padding: 6px 10px; text-align: center; }
+th { background: #1a3a5c; color: #fff; font-weight: 600; }
+tr:nth-child(even) { background: #f4f7fa; }
+.note { background: #fff3cd; border-left: 4px solid #ffc107; padding: 10px 14px; margin: 12px 0; font-size: 0.9em; }
+.obs { background: #e8f5e9; border-left: 4px solid #4caf50; padding: 10px 14px; margin: 10px 0; font-size: 0.9em; }
+.meta { color: #666; font-size: 0.85em; margin-bottom: 16px; }
+.tag-data { background: #e3f2fd; padding: 1px 6px; border-radius: 3px; font-size: 0.85em; }
+</style></head><body>
+<h1>zhulong thinking 消融实验报告</h1>
+<div class="meta">
+  生成时间：2026-12-04 09:57 ｜ 模型：doubao-seed-2.0-pro-cloud ｜ Harness：zhulong(cline-patched 3.0.76)<br>
+  基准：SWE-bench Verified 500（分母固定 500）｜ 消融变量：<code>--thinking</code>（none / low / medium / high / xhigh）<br>
+  实验设计：5 臂独立 WORKDIR_TAG / RUN_ID_PREFIX / PRED_SUBDIR / GW_USAGE_LOG；canary 3 题×5 臂验证 thinking 生效后放开全量
+</div>
+<div class="note">
+  <strong>口径说明</strong>：本轮为 2026-12-02 22:3x 用户令要求修复消融链路 bug 后的全量重跑。
+  旧 none 数据已作废；五臂彻底隔离；gw_proxy 端口复用不重启；空 patch 且 rc≠0 记 infra。
+  Pass% = resolved / 500。Missing = 500 - eval_n（空 patch 未进入 eval）。
+</div>
+<h2>主表：五臂 Pass@1 与 Token 成本</h2>
+<table>
+<thead><tr><th>thinking</th><th>Resolved</th><th>Pass@1</th><th>Eval N</th><th>Missing</th>
+<th>Infra</th><th>非空 patch</th><th>Input tok</th><th>Output tok</th><th>Total tok</th>
+<th>API calls</th><th>tok/解题</th></tr></thead>
+<tbody><tr><td>high</td><td>358/500</td><td><strong>71.6%</strong></td><td>497</td><td>3</td><td>6</td><td>497</td><td>1.61B</td><td>21.3M</td><td>1.63B</td><td>44,166</td><td>4.5M</td></tr>
+<tr><td>medium</td><td>327/500</td><td><strong>65.4%</strong></td><td>495</td><td>5</td><td>3</td><td>495</td><td>141.6M</td><td>2.6M</td><td>144.2M</td><td>7,393</td><td>440.9K</td></tr>
+<tr><td>none</td><td>323/500</td><td><strong>64.6%</strong></td><td>494</td><td>6</td><td>2</td><td>494</td><td>135.7M</td><td>2.6M</td><td>138.3M</td><td>7,198</td><td>428.2K</td></tr>
+<tr><td>low</td><td>310/500</td><td><strong>62.0%</strong></td><td>495</td><td>5</td><td>0</td><td>495</td><td>101.0M</td><td>2.0M</td><td>102.9M</td><td>6,072</td><td>332.1K</td></tr>
+<tr><td>xhigh</td><td>307/500</td><td><strong>61.4%</strong></td><td>489</td><td>11</td><td>4</td><td>489</td><td>138.0M</td><td>2.6M</td><td>140.6M</td><td>7,425</td><td>458.0K</td></tr>
+</tbody></table>
+<div class="obs">
+  <span class="tag-data">关键发现</span>
+  <strong>high 臂 Token 用量为其余四臂的 ~10×</strong>：high 总 token = 1.63B，
+  其余四臂均值 = 131.5M；high API calls = 44,166，
+  其余四臂均值 = 7,022。证明 <code>--thinking high</code> 确实触发上游扩展推理，独立变量生效。
+  但 none/low/medium/xhigh 四臂 token 与调用次数几乎无差异（131.5M ± ~20M），
+  提示这四个等级在 API 层面可能未被区分对待。
+</div>
+<h2>Token 效率分析</h2>
+<table>
+<thead><tr><th>thinking</th><th>input/题</th><th>output/题</th><th>in:out</th>
+<th>calls/题</th><th>Pass@1</th><th>tok/解题</th></tr></thead>
+<tbody><tr><td>none</td><td>273,099</td><td>5,165</td><td>52.9×</td><td>14.5</td><td>64.6%</td><td>428.2K</td></tr>
+<tr><td>low</td><td>201,961</td><td>3,925</td><td>51.5×</td><td>12.1</td><td>62.0%</td><td>332.1K</td></tr>
+<tr><td>medium</td><td>283,102</td><td>5,216</td><td>54.3×</td><td>14.8</td><td>65.4%</td><td>440.9K</td></tr>
+<tr><td>high</td><td>3,220,096</td><td>42,668</td><td>75.5×</td><td>88.5</td><td>71.6%</td><td>4.5M</td></tr>
+<tr><td>xhigh</td><td>277,083</td><td>5,256</td><td>52.7×</td><td>14.9</td><td>61.4%</td><td>458.0K</td></tr>
+</tbody></table>
+<h2>McNemar 配对检验（排除双方 infra 题）</h2>
+<table>
+<thead><tr><th>对比</th><th>b (A✓B✗)</th><th>c (A✗B✓)</th><th>χ²</th><th>p</th>
+<th>显著性 (α=0.05)</th></tr></thead>
+<tbody><tr><td>none vs low</td><td>36</td><td>22</td><td>3.379</td><td>0.0660</td><td>不显著</td></tr>
+<tr><td>none vs medium</td><td>24</td><td>26</td><td>0.080</td><td>0.7773</td><td>不显著</td></tr>
+<tr><td>none vs high</td><td>18</td><td>54</td><td>18.000</td><td>0.0000</td><td>显著</td></tr>
+<tr><td>none vs xhigh</td><td>36</td><td>23</td><td>2.864</td><td>0.0906</td><td>不显著</td></tr>
+<tr><td>low vs medium</td><td>14</td><td>31</td><td>6.422</td><td>0.0113</td><td>显著</td></tr>
+<tr><td>low vs high</td><td>17</td><td>66</td><td>28.928</td><td>0.0000</td><td>显著</td></tr>
+<tr><td>low vs xhigh</td><td>21</td><td>24</td><td>0.200</td><td>0.6547</td><td>不显著</td></tr>
+<tr><td>medium vs high</td><td>15</td><td>49</td><td>18.062</td><td>0.0000</td><td>显著</td></tr>
+<tr><td>medium vs xhigh</td><td>35</td><td>18</td><td>5.453</td><td>0.0195</td><td>显著</td></tr>
+<tr><td>high vs xhigh</td><td>66</td><td>16</td><td>30.488</td><td>0.0000</td><td>显著</td></tr>
+</tbody></table>
+<h2>实验配置</h2>
+<table>
+<thead><tr><th>项目</th><th>值</th></tr></thead>
+<tbody>
+<tr><td>模型</td><td>doubao-seed-2.0-pro-cloud</td></tr>
+<tr><td>Harness</td><td>zhulong(cline-patched 3.0.76)（--compaction basic）</td></tr>
+<tr><td>消融变量</td><td><code>--thinking</code> ∈ {none, low, medium, high, xhigh}</td></tr>
+<tr><td>基准</td><td>SWE-bench Verified 500</td></tr>
+<tr><td>分母</td><td>500（固定）</td></tr>
+<tr><td>Predict 并发</td><td>每臂 PREDICT_WORKERS=1（high 臂后期提至 5）</td></tr>
+<tr><td>Eval 并发</td><td>每臂 EVAL_MAX_WORKERS=8 / OMP_NUM_THREADS=8</td></tr>
+<tr><td>隔离</td><td>每臂独立 WORKDIR_TAG / RUN_ID_PREFIX / PRED_SUBDIR / GW_USAGE_LOG</td></tr>
+<tr><td>gw_proxy</td><td>端口 9090/9091/9092 复用不重启</td></tr>
+<tr><td>nice / OMP</td><td>nice -n 19 / OMP_NUM_THREADS=8</td></tr>
+</tbody></table>
+</body></html>
