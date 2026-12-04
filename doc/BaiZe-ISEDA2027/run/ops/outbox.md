@@ -4347,3 +4347,78 @@ echo "=== DONE 310 | $(date '+%F %T') ==="
   victim 已不存在（可能已被前一轮 kill）
 === DONE 310 | 2026-12-04 17:22:09 ===
 ```
+
+---
+
+## RUN_ID 311 · 2026-12-04 21:55:01 · host=`whag0pgpuap29` · exit=0
+
+**命令**
+```bash
+set -u
+echo "[0] exec_host=$(hostname) date=$(date '+%F %T')"
+[ "$(hostname -I 2>/dev/null | grep -c '10.239.2.29')" -eq 0 ] && { echo "not-.29 skip"; exit 0; }
+
+REPO=/nas_train/app.e0031982/code/super_intelligence_2035
+RUN=$REPO/doc/BaiZe-ISEDA2027/run
+LOOP=$RUN/baize_harness_loop.sh
+L=/tmp/baize_harness_loop.log
+
+echo "== A. 现状（只读）=="
+PIDS=$(pgrep -f 'baize_harness_loop\.sh' 2>/dev/null | tr '\n' ' ')
+echo "  loop_pids=[$PIDS] count=$(pgrep -fc 'baize_harness_loop\.sh' 2>/dev/null || echo 0)"
+for p in $PIDS; do
+  echo "    pid=$p ppid=$(ps -o ppid= -p "$p" | tr -d ' ') etime=$(ps -o etime= -p "$p" | tr -d ' ') cwd=$(readlink /proc/"$p"/cwd 2>/dev/null)"
+done
+echo "  cline=$(ps -eo comm= | grep -cx 'cline') bun=$(ps -eo comm= | grep -cx 'bun')"
+ls -l --time-style=+%F_%T "$L" 2>/dev/null | awk '{print "  log_mtime="$6" size="$5}'
+echo "  last_wake=[$(grep -aE '\[loop\].*wake up' "$L" 2>/dev/null | tail -1 | cut -c1-70)]"
+echo "  last_push=[$(grep -aE '\[push\]' "$L" 2>/dev/null | tail -1 | cut -c1-70)]"
+echo "  log_tail=[$(tail -2 "$L" 2>/dev/null | tr '\n' '|' | cut -c1-100)]"
+echo "  429_hits=$(grep -ac '429' "$L" 2>/dev/null || echo 0) forbidden=$(grep -ac 'error:.*Forbidden' "$L" 2>/dev/null || echo 0)"
+echo "  load=$(cut -d' ' -f1 /proc/loadavg) memavail=$(awk '/MemAvailable/{printf "%dG",$2/1048576}' /proc/meminfo)"
+echo "  home_free=$(df -h /home | awk 'NR==2{print $4}') nasdata_free=$(df -h /nasdata | awk 'NR==2{print $4}')"
+echo "  repo_head=$(cd "$REPO" 2>/dev/null && git rev-parse --short HEAD 2>/dev/null) head_time=$(cd "$REPO" 2>/dev/null && git log -1 --format=%cd --date=format:%m-%d_%H:%M 2>/dev/null)"
+
+echo "== B. 动作 =="
+if [ -n "$PIDS" ]; then
+  echo "  VERDICT=ALIVE -> no action"
+else
+  echo "  VERDICT=DEAD -> restart"
+  bash -n "$LOOP" 2>/dev/null && echo "  bash -n OK" || { echo "  ABORT: bash -n FAIL"; echo "=== DONE 311 ==="; exit 9; }
+  cd "$RUN" 2>/dev/null || { echo "  ABORT: cd fail"; exit 9; }
+  mv -f "$L" "$L.old.$(date +%H%M%S)" 2>/dev/null
+  setsid bash -lc "export PATH=/usr/local/bin:/usr/bin:/bin:\$PATH; exec bash $LOOP" > "$L" 2>&1 < /dev/null &
+  sleep 25
+  echo "  after_pids=[$(pgrep -f 'baize_harness_loop\.sh' 2>/dev/null | tr '\n' ' ')] count=$(pgrep -fc 'baize_harness_loop\.sh' 2>/dev/null || echo 0)"
+  ls -l --time-style=+%F_%T "$L" 2>/dev/null | awk '{print "  log_mtime="$6" size="$5}'
+  echo "  log_head2=[$(head -2 "$L" 2>/dev/null | tr '\n' '|' | cut -c1-100)]"
+  echo "  cline_now=$(ps -eo comm= | grep -cx 'cline')"
+fi
+echo "=== DONE 311 | $(date '+%F %T') ==="
+```
+
+**输出**
+```
+[0] exec_host=whag0pgpuap29 date=2026-12-04 21:55:01
+== A. 现状（只读）==
+  loop_pids=[] count=0
+0
+  cline=1 bun=0
+  log_mtime=2026-12-04_16:12:10 size=31322129
+  last_wake=[[loop] 2026-12-04 16:11:22 wake up, invoking cline ...]
+  last_push=[[push] push OK.]
+  log_tail=[[loop] 2026-12-04 16:11:24 WAITING=0 (no blocker) → sleep 60s|Terminated|]
+  429_hits=2113 forbidden=33
+  load=24.50 memavail=498G
+df: /nasdata: No such file or directory
+  home_free=98G nasdata_free=
+  repo_head=ee5d1ce7d9 head_time=12-04_21:54
+== B. 动作 ==
+  VERDICT=DEAD -> restart
+  bash -n OK
+  after_pids=[1272628 ] count=1
+  log_mtime=2026-12-04_21:55:13 size=529
+  log_head2=[[loop] 2026-12-04 21:55:01 wake up, invoking cline ...|[31merror:[0m Cannot connect to API: Unable]
+  cline_now=1
+=== DONE 311 | 2026-12-04 21:55:27 ===
+```
