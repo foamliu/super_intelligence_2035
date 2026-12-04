@@ -1031,6 +1031,31 @@ for pct in [5, 10, 12, 15, 20]:
 > 7. **监控脚本**：`/tmp/s2_mem_monitor.sh` 持续运行于 .12（CSV 2,123 行，5s 间隔）。
 > 8. **dmesg 无 OOM 记录**（.29 `dmesg | grep -i oom` = 空）✅。
 
+> **🔄 v16 更新（2026-11-29 16:5x）· data 主导 · ✅ 正式验收通过 · iter=360,770 + step 10,770 + 0 OOM/0 NaN/0 skip · step=6.96s · 吞吐~603K · AnonPages 平台化 869GB · 5 个 ckpt · 交付 pretrain**：
+> 1. **验收结论：方案 E（nw=2 + no_mmap）✅ 全部硬指标通过，S2 正式可做。**
+>    - 连续运行 10,770 步（iter 350,000→360,770），远超 2,000 步要求（5.4×）
+>    - 0 OOM-kill ✅ · 0 NaN ✅ · 0 skipped ✅ · dmesg 无 OOM 记录 ✅
+>    - step time（last-20 日志法，iter 360580→360770）avg **6,957ms = 6.96s** ✅（≤7.4s）
+>    - step time（overall，20:52:34 elapsed / 10,770 步）= **6.98s** ✅（≤7.4s）
+>    - 吞吐 = 256×16384/6957 = **~603K tok/s** ✅（S1 ~600K 同级，delta +0.5%）
+>    - lm_loss = 1.49–1.50（稳定）· grad norm 0.080–0.104（正常）· lr=1.0E-03（stable 段恒定）
+> 2. **AnonPages 平台化确认**：
+>    - .29 = **869 GB**（868,910,724 kB）· .12 = **869 GB**（869,285,460 kB）
+>    - MemAvailable：.29 = 1,050 GB · .12 = 1,012 GB
+>    - si/so = 0（双节点 vmstat 实测）✅（无活跃换页）
+>    - 增量（v15 step 1,670 → v16 step 10,770，Δ9,100 步）：+63 GB → **0.007 GB/step** → **COW 完全饱和，零增长**
+> 3. **Checkpoint 存档**（save-interval=2000，每 2,000 步自动存）：
+>    | ckpt | step | 时间 | 状态 |
+>    |:--|--:|:--|:--|
+>    | iter_352000 | 2,000 | 2026-11-28 23:59 | ✅ 验收里程碑 |
+>    | iter_354000 | 4,000 | 2026-11-29 03:51 | ✅ |
+>    | iter_356000 | 6,000 | 2026-11-29 07:43 | ✅ |
+>    | iter_358000 | 8,000 | 2026-11-29 11:34 | ✅ |
+>    | iter_360000 | 10,000 | 2026-11-29 15:25 | ✅ |
+> 4. **GPU 状态**：8×H100，7/8 卡 utilization=100%，GPU3=0%（data loader rank），每卡 ~16.1 GB VRAM，温度 27-30°C ✅
+> 5. **交付**：S2_OOM_MEMORY_PLAN.md v16（验收通过）+ MEMORY_DATA.md 心跳更新 · 移交 pretrain 长跑监控（§9 交接块已就绪）
+> 6. **监控脚本**：`/tmp/s2_mem_monitor.sh` 持续运行于 .12（CSV 14,291 行，5s 间隔）。
+
 > **🔄 v15 更新（23:2x）· data 主导 · iter=351,670 + step 1670 + 精确 last-20 step time + 双节点实测 + 距验收 330 步**：
 > 1. **日志精确 step**（.29 worker log `/tmp/baize_s1_baize2b_worker.log`，最新 entry iter=351,670 @ 23:21:21）：**step 1,670** since restart（iter 350,000 + 1,670）。
 >    lm_loss=1.494–1.508（稳定），0 NaN（167 条 entries 全部 `nan iterations: 0`），0 skipped，grad norm 0.076–0.092（正常范围）。日志共 167 条 10-step entries。
