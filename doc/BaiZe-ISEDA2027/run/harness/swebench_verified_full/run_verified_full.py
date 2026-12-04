@@ -44,7 +44,7 @@ EVAL_LOG_ROOT = HERE / "logs" / "evaluation"  # fixed: swebench writes here (was
 
 ALL_HARNESSES = [
     "cline-patched", "codex", "opencode", "pi",
-    "claude-code", "hermes", "deepseek-harness", "zhulong",
+    "claude-code", "hermes", "deepseek-harness", "zhulong", "zhulong-policy",
 ]
 DISPLAY = {"cline-patched": "cline"}
 

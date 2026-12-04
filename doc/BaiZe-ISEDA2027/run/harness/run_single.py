@@ -188,11 +188,54 @@ def run_zhulong(instance, workdir, timeout):
     return driver.run(instance, workdir, timeout)
 
 
+def run_zhulong_policy(instance, workdir, timeout):
+    """Zhulong CLI with agent policy engine plugin runner.
+    复用zhulong参数配置，额外加载agent-policy-engine plugin。
+    每题根据workdir动态生成policy文件。
+    """
+    import types
+    from run_harness import UNIFIED_MODEL, ClineDriver
+    driver = ClineDriver()
+    data_dir = os.environ.get(
+        "CLINE_DATA_DIR", "/nas_train/app.e0031982/harness_work/cline_harness_data")
+    _seed_cline_data_dir(data_dir)
+    _bun = shutil.which("bun") or os.path.expanduser("~/.bun/bin/bun")
+    ZHULONG_BIN = [_bun, "run", "/nas_train/app.e0031982/harness/eda_platform/apps/cli/src/index.ts"]
+
+    POLICY_TEMPLATE = "/nas_train/app.e0031982/code/super_intelligence_2035/doc/ZhuLong_DAC2027/policy/agent-policy-template.json"
+    _policy_dir = f"/tmp/zhulong_policy_{os.getpid()}"
+    os.makedirs(_policy_dir, exist_ok=True)
+    _policy_path = os.path.join(_policy_dir, "agent-policy.json")
+    _audit_path = os.path.join(_policy_dir, "policy_audit.ndjson")
+    _template = json.loads(Path(POLICY_TEMPLATE).read_text())
+    _template_json = json.dumps(_template).replace("{WORKDIR}", str(workdir)).replace("{AUDIT_PATH}", _audit_path)
+    Path(_policy_path).write_text(_template_json)
+
+    def run_zhulong_policy_impl(self, instance, workdir, timeout=3600):
+        thinking_level = os.environ.get("ZHULONG_THINKING", "none")
+        cmd = ZHULONG_BIN + ["-c", str(workdir), "--data-dir", data_dir,
+               "-P", "openai-compatible", "-m", UNIFIED_MODEL, "-k", DUMMY_KEY,
+               "--auto-approve", "true",
+               "--compaction", "basic",
+               "--thinking", thinking_level,
+               "--json", instance["problem_statement"]]
+        r = _run(cmd, workdir, timeout, env={
+            "OPENAI_API_KEY": DUMMY_KEY,
+            "OPENAI_BASE_URL": f"http://127.0.0.1:{os.environ.get('GW_PROXY_PORT', '9090')}/v1",
+            "CLINE_AGENT_POLICY_PATH": _policy_path,
+        })
+        r.harness = "zhulong-policy"
+        r.model_patch = git_patch(workdir)
+        return r
+    driver.run = types.MethodType(run_zhulong_policy_impl, driver)
+    return driver.run(instance, workdir, timeout)
+
+
 def main():
     ap = argparse.ArgumentParser(
         description="Run a single harness on a single SWE-bench instance")
     ap.add_argument("--harness", required=True,
-                    choices=list(DRIVERS.keys()) + ["cline-patched", "zhulong"])
+                    choices=list(DRIVERS.keys()) + ["cline-patched", "zhulong", "zhulong-policy"])
     ap.add_argument("--instance-json", required=True)
     ap.add_argument("--workdir", required=True)
     ap.add_argument("--base-commit", default="")
@@ -222,6 +265,9 @@ def main():
     elif harness_name == "zhulong":
         print(f"[run_single] running zhulong (no policy) ...")
         res = run_zhulong(inst, workdir, args.timeout)
+    elif harness_name == "zhulong-policy":
+        print(f"[run_single] running zhulong (with policy) ...")
+        res = run_zhulong_policy(inst, workdir, args.timeout)
     else:
         driver = DRIVERS[harness_name]
         if not driver.available():
