@@ -119,27 +119,31 @@ WAITING: 0
 > - loss 稳定 ~1.45-1.50
 > - MemAvailable 始终 > 800G，si/so = 0
 
-## 进度快照（#4114 · 2026-12-04 07:50）· WAITING=0
+## 进度快照（#4115 · 2026-12-04 08:30）· WAITING=0
 
-**本轮成果**（600k 专项 · 第二十轮 web search 调研 + .12 时钟恢复确认 + 训练健康监控）：
-1. **✅ 训练健康**：07:28 启动 · iter ~406,010 · step avg10=7.831s(536k tok/s) · loss~1.976 · 0NaN/0skip · 16卡100% · GPU mem ~75GB/卡
-2. **✅ .12 功耗墙间歇性确认**：第十九轮报告 .12 throttle=0x4（时钟低至 1635 MHz），本轮实测 .12 SM 时钟恢复至 1860~1980 MHz（大部分 1980=max）→ 功耗墙与训练负载/温度相关，非永久故障
-3. **🆕 TE 细粒度量化 recipes 官方文档核验**（docs.nvidia.com）：TE v2.16+ PR #2620 支持按 module/tensor-type 指定不同量化策略 → 可对敏感层用 tensorwise、其余层用 blockwise → 预期追回 0.5~0.7s（单 candidates 预期增益最大）→ **TE v2.16 升级是核心突破点**
-4. **🆕 DeepGEMM H800 基准数据核验**（GitHub deepseek-ai/DeepGEMM）：大 M(4096) 1.1~1.4x vs CUTLASS 3.6，最高 1520 TFLOPS；使用 1×128+128×128 细粒度缩放（= 我们 blockwise recipe）。但独立库未集成 TE，工程成本高
-5. **🆕 Mamba2 CUDA Graph 实战案例**（CLOVA Tech Blog · Sanghun Cho）：Helion kernel backend 1.33x single layer / 1.12x e2e on B200；State-Passing CP 1.2~2.09x with full CUDA Graph capture。按 1.12x e2e 估算 → 7.83/1.12=6.99s → 恰好达标 600k
-6. **🆕 NCCL 2.28 CE AllGather 实操确认**（developer.nvidia.com）：当前 NCCL 2.27.5 → 需升级 2.28。CE 卸载 AllGather 到 Copy Engine，零 SM 参与，峰值带宽高于 SM-based
-7. **🆕 PyTorch 2.10 combo-kernels**（pytorch.org）：horizontal fusion 减少 kernel launch overhead。需 torch.compile（当前未用），与 TE/Mamba2 兼容性未验证
-8. **达标路径更新**：零代码(542k) + bias_act(547k) + CUDA Graph(556k) + **TE v2.16 mixed FP8(612k ⚠️临界)** + NCCL CE + PT 2.10(631k ✅)
+**本轮成果**（600k 专项 · 第二十一轮 web search + 训练崩溃修复重启 + avg30 基线确认）：
+1. **🔴 训练崩溃修复**：前轮 cline 超时(2400s)→SIGTERM 杀训练(08:23) · 根因=cline timeout 时子进程未完全 detach · 修复=setsid 重启(ppid=1, PID=1149126) · 从 iter_406000 resume · 两机 GPU 全空→重启中 · ckpt 安全
+2. **✅ avg30 基线确认**：31步稳态(排除 19.95s warmup) · avg30=7.841s(534.9k tok/s) · avg10=7.850s(534.3k) · min=7.660s max=8.210s range=0.550s · 0NaN/0skip · ~930 TFLOP/s/card · 75GB/卡
+3. **🆕 TE v2.16 官方 Release Notes 核验**（GitHub v2.16 released 2026-06-09）：#2620 role-based custom quantization(mixed FP8 recipe) · #2971 FP8 block scaling on Hopper expanded · #2923 CUDA Graph for GroupedLinear · #2056 split-overlap reduce-scatter GEMM improvement
+4. **🆕 TE v2.17 官方 Release Notes 核验**（docs.nvidia.com）：#3001 reduced CPU overhead of fused MLP block(直接降 per-step host 开销) · #3038 GroupedLinear CUDA graph · #2863 GEMM Profiling Guide+benchmark tool · #2984/2985 cuDNN-backed flex attention · #2443 comm+GEMM overlap API for cuBLASMp
+5. **🆕 TE v2.18 最新版确认**（PyPI released 2026-08-11）：纯 Python wheel · 当前 v2.15→可跳级升级到 v2.18(含 v2.16/v2.17 全部改进)
+6. **🆕 PyTorch 2.10 核验**（pytorch.org released 2026-01-21）：combo-kernels(horizontal fusion, 需 torch.compile) · varlen_attn() · Python 3.14 support
+7. **🆕 PyTorch 2.11 核验**（pytorch.ac.cn released 2026-03-23）：default CUDA 13 · FlexAttention+FA4 on Hopper(1.2-3.2x vs Triton) · differentiable collective comms · 发布节奏改为每 2 个月
+8. **🆕 NCCL 2.28/2.29 核验**（docs.nvidia.com/developer.nvidia.com）：2.28 CE-based collectives(零 SM, 卸载到 Copy Engine) · 2.28.7/2.28.9 GIN bug fix · 2.29.2 improved AllGather with symmetric memory · 当前 2.27.5→需升级 2.28+
+9. **🆕 CUDA Graph for Mamba2 官方文档核验**（docs.nvidia.com Megatron Bridge）：支持 transformer_engine scoped graphs(含 mamba 层) · up to ~30% faster for launch-bound steps · 两种模式: local(全 iteration) vs transformer_engine(per layer)
+10. **⚠️ 数据集重建瓶颈发现**：path_to_cache=None → 每次重启训练需 ~30-45 min 重建 100 shard×179M sample 数据集 → A/B 实验单臂实际需 ~45-55 min(超 25 min 预算) → 需用 --mock 跳过数据集加载做纯吞吐测试，或启用 path_to_cache
+11. **零代码实验旋钮确认**：train.sh 已有 BAIZE_CE_FUSION(→--cross-entropy-loss-fusion) · BAIZE_BIAS_ACT(→--bias-activation-fusion) · BAIZE_ROPE_FUSION(→--apply-rope-fusion) · CUDA_GRAPH_OFF(→--enable-cuda-graph) · 全部默认 OFF
+12. **达标路径更新**：avg30=535k → +CE fusion(547-554k) → +bias_act+rope_fusion(550-560k) → +CUDA Graph(560-590k ⚠️历史 16K 崩溃需 TE v2.15+验证) → +TE v2.18 mixed FP8(590-630k ✅核心突破 #2620) → +NCCL 2.28 CE(叠加) → +PT 2.10/2.11(叠加)
 
-**训练状态**：iter ~406,010/700000 · step avg10=7.831s(536k tok/s) · loss~1.976 · 0NaN/0skip · 16卡100% · torch 2.9.0+cu128 · TE 2.15.0 · NCCL 2.27.5 · CUDA 12.9 · attention_backend=fused · ckpt iter_0406000
+**训练状态**：重启中(08:26 setsid PID=1149126 ppid=1) · 从 iter_406000 resume · 数据集重建中(~30-45 min to first step) · torch 2.9.0+cu128 · TE 2.15.0 · NCCL 2.27.5 · CUDA 12.9 · attention_backend=fused
 
-**下轮计划**：① 待训练 ≥70 步取 avg50 确认稳态 ② 停训 A/B：Arm-0 基线(avg50) → Arm-1 BAIZE_BIAS_ACT=1 → Arm-2 BAIZE_ROPE_FUSION=1 → Arm-3 CUDA Graph ON ③ 若零代码 A/B 合计 <0.3s → 启动 TE v2.16 升级（mixed FP8 recipe 是唯一可能单独达标的 candidates）
+**下轮计划**：① 验证训练恢复(iter 续上/step 正常/0NaN/0skip) ② 取 avg50 确认稳态基线 ③ 停训 A/B(用 --mock 跳过数据集重建)：Arm-0 mock 基线 → Arm-1 CE fusion → Arm-2 CUDA Graph ON → Arm-3 CE+CUDA Graph 叠加 ④ 若零代码 A/B 不达标 → 启动 TE v2.18 升级(mixed FP8 recipe #2620 是唯一可能单独达标的 candidate)
 
-**报告**：`reports/report_pretrain_throughput_600k_zh.html`（~165KB · 20 轮 · 34 候选 · 40 官方来源）
-**备份**：`/tmp/common.env.bak.throughput_*` · `/tmp/train.sh.bak.throughput_*` · `/tmp/recipe.py.bak.throughput_*`
+**报告**：`reports/report_pretrain_throughput_600k_zh.html`（~172KB · 21 轮 · 36+ 候选 · 45+ 官方来源）
 
 ---
 
+> 📦 #4114（2026-12-04 07:50, 600k P13 第二十轮 web search · TE v2.16 mixed FP8 #2620 + DeepGEMM H800 + Mamba2 CUDA Graph 1.12x e2e + NCCL 2.28 CE + PT 2.10 combo-kernels · avg10=7.831s/536k · 训练健康 iter~406010）→ daily-memories/2026-12-04.md
 > 📦 #4113（2026-12-04 07:45, 600k P12 第十九轮+训练修复 · flash_attn ABI崩→FusedAttention修复→训练恢复 · avg4=7.88s/533k · TE v2.15 backend 代码级分析）→ daily-memories/2026-12-04.md
 > 📦 #4110（2026-12-04 06:15, 600k P11 第十八轮 · TE v2.18官方核验+PyTorch 2.10确认+NCCL 2.28.7 GIN+cuBLAS 12.9 scaling+TE DeepGEMM决策+DeepSeek-V3 recipe · 28候选34来源）→ daily-memories/2026-12-04.md
 > 📦 #4109（2026-12-04 06:05, 600k P10 第十七轮 · TE v2.17官方核验+NCCL 2.28 CE限制+CUDA Graph Mamba2+NCCL BUFFSIZE · 22候选28来源）→ daily-memories/2026-12-04.md
@@ -238,19 +242,4 @@ WAITING: 0
 > 📦 #4055–#4060（2026-12-03 15:08~17:15, FP8 blockwise config+TE build+torch install+OOM crash+cuBLAS fix）→ daily-memories/2026-12-03.md
 > 📦 #4035–#4053（2026-12-03 10:33~14:22, S2 CRASH→RECOVERY→restart#4→bf16 monitoring→FP8 blocker→CUDA 12.9 install）→ daily-memories/2026-12-03.md
 > 📦 #4020–#4033（2026-12-03 07:33~10:15, ~14 rounds read-only monitoring·iter 402730→404040·400k eval DONE 60.50%）→ daily-memories/2026-12-03.md
-> 📦 #3904–#4019（2026-12-02 06:20~2026-12-03 07:19, ~85 rounds read-only monitoring·iter 390610→402630·390k eval 60.62%·400k eval 60.50%）→ daily-memories/2026-12-0{2,3}.md
-
-> 📋 **2026-11-30 用户令 · data 负责 Decay D1+D2 计划书后续维护与实施**
-> data 线已接管 Decay 计划书（`run/reports/report_decay_d1d2_plan_zh.html`）的维护与数据准备实施。pretrain 职责不变：S2 训练健康 + D1/D2 训练参数执行（LR/CP/eval）。数据管线由 data 负责，pretrain 只读引用。详见 `MEMORY_DATA.md` 顶部用户令。
-
-> 📦 LR Schedule 修正讨论(#3825) + D2 packing 审阅(#3833) + D1+D2 计划书审阅(#3791) + 旧📦指针(#2922~#3888) + S2切换Runbook → 已归档 daily-memories/2026-12-03.md「MEMORY 归档」节。需要时再读。
-
----
-
-## 待决策（等用户拍板）
-
-### P2-001: L2/L3 评测瓶颈（2026-11-12 #2063 · HF五重验证完成）
-- **现状**：160k ckpt(25%训练) L2 评测：llama.cpp 全 0%（SSM 生成 bug）。HF transformers 五重验证：HumanEval=15.0% + GSM8K=10.0% + MBPP=5.0% + BBH=3.3% + MATH=0.0%，MMLU=23.16%(≈随机)。
-- **根因**：① llama.cpp SSM 生成 bug（主因，PR #31703 修复映射但生成仍退化）→ L2/L3 应用 HF/vLLM 替代 ② 数据配比 code19%+math7%=26% 不足 ③ 训练早期(25%)。
-- **L3**：无可用 GPU 做 vLLM-based 评测。L4 已移交 post-train。
-- **当前进展**：训练已推进至 iter 405450（57.9%），L1=60.50%@400k。L2/L3 需待 D1 阶段或 decay 后用 HF/vLLM 重评。
+> 📦 #3904–#4019（2026-12-02 06:20~2026-12-03 07:19, ~85 rounds read-only monitoring·iter 390610→402630·390k eval 60.62%·400k eval 60.50%）→ daily-memories/2026-
