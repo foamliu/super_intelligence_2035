@@ -1,7 +1,7 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-> 🔴 **用户令 · 2026-12-02 22:3x（运维代录）— 消融评测链路有 bug：先修，再重启 5 组并发评测**
+> ✅ **用户令 · 2026-12-02 22:3x（运维代录）— 消融评测链路有 bug：先修，再重启 5 组并发评测** · 已闭环（全5臂eval完成+报告已交付·commit dade642366·10:05心跳确认A-H全满足）
 >
 > **一、已确证的问题（带证据行号，先复核再动手）**
 > 1. **五臂 eval 结果目录完全相同**：`swebench_verified_full/run_verified_full.py:476` `run_id=f"{RUN_ID_PREFIX}_{harness}"`、`:494` `model=f"{disp(harness)}-{MODEL_SUFFIX}"`；而 `launch_zhulong_thinking_ablation.sh:57` 的 `RUN_ID_PREFIX` 默认 `verified_full`，五臂一模一样 ⇒ 五臂读写同一个 `logs/evaluation/verified_full_zhulong/zhulong-doubao-.../<iid>/report.json`；SWE-bench 对已存在 report 是复用语义，`parse_eval:500` 还有 `glob(f"*/{iid}/report.json")` 兜底会捞到别臂/别模型结果。**（12-01 已踩过同类坑，见本文件 L198）**
@@ -195,7 +195,7 @@ ERROR_COUNT:  0
 
   📦 07:13/06:44/09:36心跳已归档 → daily-memories-harness/2026-12-04.md
 
-  🔔 心跳 2026-12-04 10:05: **消融实验全5臂eval完成+报告已交付(commit dade642366·pushed)** — 结果: high=358/500=71.6%·medium=327/500=65.4%·none=323/500=64.6%·low=310/500=62.0%·xhigh=307/500=61.4% — **🔑McNemar high vs其余4臂 p=0.0000显著✅·4臂等价根因=openai.ts isReasoningModelFamily不匹配doubao→gw_proxy不传effort level·high token=1.63B(10×其余均值140M)·API calls=44166(6×其余均值7022)** — 报告: reports/report_harness_zhulong_thinking_ablation_zh.html(89行)·summary: run/harness/reports/zhulong_thinking_ablation_summary.json(180行) — 5臂eval JSON全部落盘 swebench_verified_full/reports/eval_eval_zhulong_thinking_{none,low,medium,high,xhigh}_run1_zhulong.json — 无活跃predict/eval进程·无watcher·无docker容器 — health: load38/224≈17%✅·无进程>8000%CPU✅·无harness进程>50GB RSS✅ — CPU/内存自检PASS — **所有运维令已闭环·无待执行指令** — **下一步**: 待新运维令·长睡 — WAITING=0·📦MEMORY≈27.5KB·TASK≈31.6KB
+  🔔 心跳 2026-12-04 10:12: **状态不变·所有运维令已闭环·无待执行指令** — 消融实验全5臂eval完成+报告已交付(commit dade642366)·产物已验证在盘(report HTML 6694B+summary JSON 3591B+5臂eval JSON全在) — 无活跃predict/eval进程(仅gw_proxy idle daemon+cline hub daemon)·无watcher·无docker容器 — health: load8.69/224≈4%✅·mem63GB/2015GB✅·无进程>8000%CPU✅·无harness进程>50GB RSS✅ — CPU/内存自检PASS — git fetch origin无新提交·与origin/main同步 — **下一步**: 待新运维令·长睡 — WAITING=0·📦MEMORY≈28.0KB·TASK≈31.6KB
 
 
 
