@@ -1625,3 +1625,4 @@ agent_04ffc229-7ecb-45b8-9097-16153dc1fa22	wellesc	hfeg0plg17	1292	physical_veri
 1796176751310_5j02s	ytian	hfeg0pkn005	514	physical_verify	parked		2026-12-04 16:56	CROSS_TRACE_DUP of ioeqf/M6MatchM5CoverageDrc-001 (same ytian M6 MATCH 551:27 / M5 drawing 103:0 DRC, M6_MATCH NOT M5_drawing, DDGOA cxmtG4C) - r2068
 1796209859541_1u0rw	xxchen	hfeg0plg09	409	physical_verify	case	EDA-Eval-DesignFlow-ParamConfigDraftIsolation-001	2026-12-04 17:21	
 1796280473658_gx8ey	liwan	hfeg0pgn030	592	layout_aether	case	EDA-Eval-DesignFlow-SchNoteAbbaDecodePlan-001	2026-12-04 17:56	
+1796108974957_1tang	wenhanz	hfeg0plg106	84	physical_verify	case	EDA-Eval-DesignFlow-DrcTriageStitchStage-001	2026-12-04 19:26	
