@@ -1,4 +1,46 @@
 # OPS INBOX — 运维下发命令（外部运维编辑，中继只读）
+<!-- RUN_ID: 314 -->
+## RUN_ID 314 — **harness 恢复后健康核查 + data 侧旁证（只读，无写操作）· 2026-12-04 22:2x**
+
+> **目的**：311/313 修复后确认 ① loop/gw_proxy 是否仍活 ② cline 是否真的在跑（arm0 是否有非空 patch）③ 新令（22:20「自愈」）是否已开工（`baize_harness_sentinel.sh` 是否出现）④ 顺带看 `.29` 上有没有 S2/blend 相关进程（data 线已 6h+ 无提交）。
+> **写操作：无**。不 kill、不启停、不改文件。
+
+```bash
+set -u
+echo "[0] host=$(hostname) date=$(date '+%F %T')"
+[ "$(hostname -I 2>/dev/null | grep -c '10.239.2.29')" -eq 0 ] && { echo "not-.29 skip"; exit 0; }
+REPO=/nas_train/app.e0031982/code/super_intelligence_2035
+RUN=$REPO/doc/BaiZe-ISEDA2027/run
+L=/tmp/baize_harness_loop.log
+
+echo "== A. loop / gateway =="
+echo "  loop_pids=[$(pgrep -f 'baize_harness_loop\.sh' | tr '\n' ' ')] count=$(pgrep -fc 'baize_harness_loop\.sh' 2>/dev/null || echo 0)"
+echo "  proxy9090_listen=$(ss -tln 2>/dev/null | grep -c ':9090') gw_procs=$(pgrep -fc 'gw_proxy\.py' 2>/dev/null || echo 0)"
+echo "  cline=$(ps -eo comm= | grep -cx 'cline') bun=$(ps -eo comm= | grep -cx 'bun')"
+ls -l --time-style=+%F_%T "$L" 2>/dev/null | awk '{print "  log_mtime="$6" size="$5}'
+echo "  new_429=$(grep -ac '429' "$L" 2>/dev/null || echo 0) new_connrefused=$(grep -ac 'ConnectionRefused' "$L" 2>/dev/null || echo 0)"
+echo "  --- log tail 6 ---"
+tail -6 "$L" 2>/dev/null | cut -c1-150
+
+echo "== B. 22:20 令开工迹象 =="
+ls -l --time-style=+%F_%T "$RUN/baize_harness_sentinel.sh" 2>/dev/null | awk '{print "  sentinel: "$6" "$5" bytes"}' || echo "  sentinel: NOT FOUND"
+ls -l --time-style=+%F_%T /tmp/baize_harness_health.jsonl 2>/dev/null | awk '{print "  health_jsonl: "$6" "$5" bytes"}' || echo "  health_jsonl: NOT FOUND"
+
+echo "== C. arm0 进度证据 =="
+for f in $(timeout 25 find /nas_train/app.e0031982 -maxdepth 7 -name 'progress_ablate_0*' -newermt '-3 hours' 2>/dev/null | head -3); do
+  echo "  $f | mtime=$(stat -c %y "$f" 2>/dev/null | cut -c1-19) size=$(stat -c %s "$f" 2>/dev/null)"
+done
+PD=$(timeout 25 find /nas_train/app.e0031982 -maxdepth 7 -type d -name 'predictions_*ablate_0*' -newermt '-3 hours' 2>/dev/null | head -1)
+[ -n "${PD:-}" ] && echo "  pred_dir=$PD files=$(ls "$PD"/*.json 2>/dev/null | wc -l)" || echo "  pred_dir: none(<3h)"
+
+echo "== D. data 侧旁证（.29 本机）=="
+echo "  blend_procs=[$(pgrep -af 'preblend|blend_s2|tokenize_mirror|build_tokenized' 2>/dev/null | awk '{print $1}' | head -4 | tr '\n' ' ')]"
+echo "  py3_count=$(ps -eo comm= | grep -cx 'python3') gpu_util=[$(nvidia-smi --query-gpu=utilization.gpu --format=csv,noheader 2>/dev/null | tr '\n' ' ' | cut -c1-60)]"
+ls -lt --time-style=+%F_%T /tmp/*.log 2>/dev/null | head -3 | awk '{print "  recent_log: "$6" "$7}'
+echo "=== DONE 314 | $(date '+%F %T') ==="
+```
+
+
 <!-- RUN_ID: 313 -->
 ## RUN_ID 313 — **312 定因：`baseUrl=127.0.0.1:9090` 且 curl=000 ⇒ 本地 gw_proxy 已死。本 RUN：探明参数并拉起 9090 · 2026-12-04 22:1x**
 
@@ -6,7 +48,7 @@
 > **本块动作**：① 探活代理/端口 ② 从**仍在运行的** gw_proxy 读 `GW_UPSTREAM`（避免猜）② 若 9090 未监听 ⇒ 用 loop 脚本内的 `CLINE_KEY`（运行时提取，**不写进本文件**）拉起 gw_proxy:9090 ③ 用一次真实 chat 请求验收 ④ sleep 75 s 看 loop 下一轮 cline 是否连上。
 > **写操作仅限**：启动一个 `gw_proxy.py`（端口 9090）+ 其日志/usage 文件；不 kill 任何进程。
 
-```bash
+```text
 set -u
 echo "[0] host=$(hostname) date=$(date '+%F %T')"
 [ "$(hostname -I 2>/dev/null | grep -c '10.239.2.29')" -eq 0 ] && { echo "not-.29 skip"; exit 0; }
