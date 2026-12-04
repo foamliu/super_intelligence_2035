@@ -1,4 +1,45 @@
 # OPS INBOX — 运维下发命令（外部运维编辑，中继只读）
+<!-- RUN_ID: 312 -->
+## RUN_ID 312 — **311 后续取证：新 loop 首启 cline 报 `Cannot connect to API`（只读，不重启）· 2026-12-04 22:0x**
+
+> **背景**：311 结果 = loop 已于 **16:12 被杀**（log tail `Terminated`，last wake 16:11:22），21:55 中继已重启（PID 1272628）；但新日志第 2 行 `error: Cannot connect to API: Unable…`（被截断），需取全量证据定位。
+> **本块只取证**：① 新日志尾 12 行原文 ② cline 进程/存活 ③ `providers.json` 的 baseUrl/model（**apiKey 打码**）④ 登录 shell 的 proxy 变量 ⑤ 对 baseUrl 的 curl 状态码（剥代理 / 带代理各一次）+ DNS。
+> **写操作：无**（不重启、不 kill、不改文件；若发现 loop 已再次死掉，只报告，留给下一 RUN）。
+
+```bash
+set -u
+echo "[0] host=$(hostname) date=$(date '+%F %T')"
+[ "$(hostname -I 2>/dev/null | grep -c '10.239.2.29')" -eq 0 ] && { echo "not-.29 skip"; exit 0; }
+L=/tmp/baize_harness_loop.log
+echo "== A. loop/cline 现状 =="
+echo "  loop_count=$(pgrep -fc 'baize_harness_loop\.sh' 2>/dev/null || echo 0) loop_pid=[$(pgrep -f 'baize_harness_loop\.sh' | tr '\n' ' ')]"
+echo "  cline_etimes=[$(ps -eo comm=,etimes= | awk '$1=="cline"{printf "%ss ",$2}')]"
+ls -l --time-style=+%F_%T "$L" 2>/dev/null | awk '{print "  log_mtime="$6" size="$5}'
+echo "  429_new=$(grep -ac '429' "$L" 2>/dev/null || echo 0) forbidden_new=$(grep -ac 'Forbidden' "$L" 2>/dev/null || echo 0)"
+echo "== B. 新日志尾 12 行 =="
+tail -12 "$L" 2>/dev/null | cut -c1-190
+echo "== C. cline provider 配置（key 打码）=="
+P=$HOME/.cline/data/settings/providers.json
+if [ -f "$P" ]; then
+  sed -E 's/("apiKey"[[:space:]]*:[[:space:]]*")[^"]*/\1***/g; s/("key"[[:space:]]*:[[:space:]]*")[^"]*/\1***/g' "$P" | grep -E 'baseUrl|"model"|provider|"name"' | head -12 | cut -c1-190
+else
+  echo "  providers.json NOT FOUND"
+fi
+echo "== D. 登录 shell 的 proxy =="
+bash -lc 'env | grep -iE "^(http|https|all|ftp)_proxy=" | sed "s/=.*/=<set>/"' 2>/dev/null | head -6
+echo "== E. 网关连通性（剥代理 = 模拟 loop 内 cline 环境）=="
+GW=$(sed -nE 's/.*"baseUrl"[[:space:]]*:[[:space:]]*"([^"]+)".*/\1/p' "$P" 2>/dev/null | head -1)
+echo "  baseUrl=[${GW:-<none>}]"
+if [ -n "${GW:-}" ]; then
+  echo "  curl_no_proxy=$(env -u http_proxy -u https_proxy -u HTTP_PROXY -u HTTPS_PROXY curl -s -o /dev/null -w '%{http_code}' --max-time 8 "$GW/models" 2>/dev/null)"
+  echo "  curl_with_proxy=$(curl -s -o /dev/null -w '%{http_code}' --max-time 8 -x http://172.19.92.25:13128 "$GW/models" 2>/dev/null)"
+  HOST=$(echo "$GW" | sed -E 's#https?://([^/:]+).*#\1#')
+  echo "  dns=[$(getent hosts "$HOST" 2>/dev/null | head -1 | cut -c1-60)]"
+fi
+echo "=== DONE 312 | $(date '+%F %T') ==="
+```
+
+
 <!-- RUN_ID: 311 -->
 ## RUN_ID 311 — **检查 harness agent loop 是否存活；死则拉起 · 2026-12-04 21:5x（用户令）**
 
@@ -7,7 +48,7 @@
 > **写操作范围（只允许一种）**：仅当 `.29` 上**确实没有** `baize_harness_loop.sh` 进程时，用 `setsid` 拉起**一次**；**已存活则只报状态、不动**。不 kill 任何进程、不改文件、不做 git 操作。
 > **输出纪律**：≤30 行，只打短字段。
 
-```bash
+```text
 set -u
 echo "[0] exec_host=$(hostname) date=$(date '+%F %T')"
 [ "$(hostname -I 2>/dev/null | grep -c '10.239.2.29')" -eq 0 ] && { echo "not-.29 skip"; exit 0; }
