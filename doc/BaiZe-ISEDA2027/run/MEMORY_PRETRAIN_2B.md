@@ -133,23 +133,26 @@ WAITING: 0
 > - loss 稳定 ~1.45-1.50
 > - MemAvailable 始终 > 800G，si/so = 0
 
-## 进度快照（#4141 · 2026-12-05 01:50）· WAITING=0
+## 进度快照（#4142 · 2026-12-05 02:08）· WAITING=0
 
 **21:30 令 · 吞吐实验 6h 窗 · 已结束（实验失败 → production 已恢复 #4138/#4139）**
 - mixed FP8 BLOCKED：TE 2.17.1 assertion（DelayedScaling+save_original_input，Mamba2 SSM 需要）⇒ 不可用。详见报告 §20 + daily-memories #4138。
-- production 已恢复：blockwise FP8 · S2 blend · 从 404k 重启（01:00:26 · PID 1736309）· TE 2.17.1+assertion patch（assert→pass，blockwise 无影响，需长期观察）
+- production 已恢复：blockwise FP8 · S2 blend · 从 404k 重启（01:00:26 · PID 1736309/.29 + PID 276464/.12）· TE 2.17.1+assertion patch
 - `TODO(BLOCKED: blockwise 上限=541k/7.74s，归因=GEMM 570ms+量化 200ms+功耗墙 0x4 700W TDP)`
 
-**当前看护（01:50 实测 .29）**：
-- iter 404390/700000 · step avg25=7.87s/533k · loss~1.4517 · **0NaN/0skip**（全日志 grep 核验）✅
-- 8 GPU 全 97-100% util / 75GB · MemAvail=540G（>500G 红线 ✅；较 #4140 的 582G 降 42G，DataLoader nw=8 page cache 增长，watching trend；si/so=0 ✅ · SwapFree=7.8G）
-- LR warmup 中（1.75e-4 · 390/2000=19.5% → peak 1e-3 @ +1610 步≈03:50）· autoqueue 暂停（实验窗 03:30 后恢复）
+**当前看护（02:08 实测 .29 worker.log + .12 SSH 核验）**：
+- iter 404490/700000 · step avg20≈7.90s/531k · loss avg25=1.4482 · **0NaN/0skip**（全日志 grep 核验）✅
+- 16 GPU 全 97-100% util / 75GB（.29 8卡 + .12 8卡 SSH 确认）· MemAvail=539G（>500G 红线 ✅；较 #4141 的 540G 持平，page cache 已止稳；si/so=0 ✅ · SwapFree=7.8G）
+- LR warmup 中（2.45e-4 · 490/2000=24.5% → peak 1e-3 @ +1510 步≈07:00）· autoqueue 暂停（实验窗 03:30 后恢复）
+- ⚠️ .12 SSH 密码 ~Dec 6 过期（当前可用），需运维关注
 
-**下一步**：① 看护训练健康（step/loss/NaN·skip/MemAvail）② 03:30 后恢复 autoqueue（下个 L1 点=410k，ETA≈12-05 14:00）③ research 日报 12-05 建议「linear attention 128K 消融」→ 记待决策，未经授权不动（吞吐/架构实验暂停中）
+**下一步**：① 看护训练健康（step/loss/NaN·skip/MemAvail，539G 接近红线持续监控）② 03:30 后恢复 autoqueue（下个 L1 点=410k，ETA≈12-05 14:00）③ research 日报 12-05 建议「linear attention 128K 消融」→ 记待决策，未经授权不动（吞吐/架构实验暂停中）
 **报告**：§20 ✅（report_pretrain_throughput_600k_zh.html · 164KB）
-**体积**：MEMORY ~30KB < 32KB ✅
+**体积**：MEMORY ~30.5KB < 32KB ✅
 
 ---
+
+> 📦 #4142（2026-12-05 02:08, 看护训练健康 · iter=404490 · step avg20≈7.90s/531k · loss avg25=1.4482 · 0NaN/0skip · MemAvail=539G(持平#4141, >500G红线, si/so=0) · 16GPU 97-100%(.29+.12 SSH核验) · LR warmup 490/2000 · autoqueue 暂停(03:30后恢复) · .12 SSH密码~Dec6过期需关注）→ daily-memories/2026-12-05.md
 
 > 📦 #4141（2026-12-05 01:50, 看护训练健康 · iter=404390 · step avg25=7.87s/533k · loss~1.4517 · 0NaN/0skip · MemAvail=540G(↓42G vs #4140, >500G红线, si/so=0) · 8GPU 97-100% · LR warmup 390/2000 · autoqueue 暂停(03:30后恢复)）→ daily-memories/2026-12-05.md
 
