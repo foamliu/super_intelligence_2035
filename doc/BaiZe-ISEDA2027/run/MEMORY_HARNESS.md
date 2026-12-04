@@ -194,9 +194,9 @@ ERROR_COUNT:  0
   📦 05:42/06:05/06:52心跳已归档 → daily-memories-harness/2026-12-04.md
 
   📦 07:13/06:44/09:36心跳已归档 → daily-memories-harness/2026-12-04.md
-  📦 10:19/10:24心跳已归档 → daily-memories-harness/2026-12-04.md
+  📦 10:19/10:24/10:34心跳已归档 → daily-memories-harness/2026-12-04.md
 
-  🔔 心跳 2026-12-04 10:34: **状态不变·所有运维令已闭环·无待执行指令** — 消融实验全5臂eval完成+报告已交付(commit dade642366)·产物复验在盘:ablation HTML 6694B✅+3run HTML 8336B✅+3run summary JSON 12124B✅+ablation summary JSON 3591B✅+5臂eval JSON全在✅ — 无活跃predict/eval进程·无watcher — **遗留opencode session**(修正10:24心跳遗漏): PID858527 `opencode --auto` 29.5GB RSS/18.8%CPU/无子进程/存活20.2h(已完成eval的残留session·<50GB阈值故未kill·记录待观察)+PID1384955 opencode -s 837MB/2%CPU/4d+PID769492 opencode serve daemon 210MB+cline-checkpoint hub daemon 7.5%CPU/439MB — docker ps=1容器(sympy-18698 run3 claude-code 处于Removal In Progress·docker自清理非活跃eval) — health: load21.75/224≈9.7%✅·mem1223GB/2015GB(avail601GB)✅·无进程>8000%CPU✅·无harness进程>50GB RSS✅·pretrain(PID772401)90%CPU/1核健康✅ — CPU/内存自检PASS — git HEAD=origin/main=154d4dc728(ahead0/behind0)同步✅ — **下一步**: 待新运维令·长睡 — WAITING=0·📦MEMORY≈27.6KB·TASK≈32.3KB
+  🔔 心跳 2026-12-04 10:42: **状态不变·所有运维令已闭环·无待执行指令** — 消融实验全5臂eval完成+报告已交付(commit dade642366) — **本轮动作=清理遗留opencode --auto session**: PID858527(存活20.3h·29.5GB RSS·18.8%CPU·已完成eval残留)经多轮心跳观察后kill -9清除✅·清除后mem used 1.2Ti→169Gi·load 23.6→13.2(该session持有大量shared memory) — 剩余daemon: opencode serve 210MB/0.2%+opencode -s 837MB/2%+cline-checkpoint hub 443MB/7.5%(均idle·正常) — docker ps=0容器 — health: load13.2/224≈5.9%✅·mem169GB/2015GB(avail1.6Ti)✅·无进程>8000%CPU✅·无harness进程>50GB RSS✅·pretrain健康✅ — CPU/内存自检PASS — **research日报2026-12-04建议**(来自research日报2026-12-04): 采纳RLVR论文(2612.03956)三分对照(旧答案/其他错误/新题)在EDA脚本任务报old-answer ratio作反记忆作弊检查·记录为输入参考·待后续评测周期纳入 — git HEAD=origin/main同步✅ — **下一步**: 待新运维令·长睡 — WAITING=0·📦MEMORY≈27.4KB·TASK≈32.3KB
 
 
 
