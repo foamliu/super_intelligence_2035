@@ -1,36 +1,6 @@
 # BAIZE_PRETRAIN_2B_TASK.md
 
-> ## 🔴 用户令 · 2026-12-04 21:30（Cline 代用户下发）· **重开吞吐实验：6 小时限时窗 + 两级目标** · 覆盖 16:50「暂停优化」令
->
-> **授权**：自生效起 **6 h（至 2026-12-05 03:30）**，12-04 16:50「暂停优化」令在本窗内失效；窗口结束 / 止损 / 达标后**立即回到「仅看护」**。仅此一窗，不续期。
->
-> **前提复盘（Cline 已核，🚫 禁止重复 web search 调研）**
-> 1. 口径（`run/PRETRAIN_THROUGHPUT_600K_SPEC.md` 已钉）：`GBS 256 × seq 16384 = 4,194,304 tok/step` ⇒ **600k ⇔ step ≤ 6.99 s**。
-> 2. 最新基线 **#4133：7.74 s / 541k** ⇒ 缺口 **−0.75 s（−9.7%）**。
-> 3. 0.9 s 开销分解：**GEMM ~570 + 量化 ~200 + 通信 ~130 ms**；三件套（NVLS / NCCL / CE·RoPE fusion）**实测 0 收益**（7.80 vs 7.73）⇒ **不再做零代码旋钮与环境项**。
-> 4. 唯一未试、能吃掉 GEMM+量化大头的 = **mixed FP8（TE 2.16+ `CustomRecipe`）**；**CUDA Graph 16K 已判不可用（#4116）**；PT 2.10 动 CUDA13 栈，6 h 内**不做**。
->
-> **目标（先定判据，跑完不许改判、🚫 不许拿 tensorwise 的 613k 冒充现口径）**
-> - **T1 硬目标**：avg50 **step ≤ 6.99 s（≥600k）**，0 NaN / 0 skip，loss 不劣化（对照臂 Δloss < 0.02）。
-> - **T2 可交付**：avg50 **step ≤ 7.40 s（≥567k）**，其余同上。
-> - **T3 止损线**：**+3 h 时点若 step 仍 > 7.55 s（<556k）** ⇒ 停实验、恢复 production、写结论；🚫 换方向硬顶。
->
-> **执行顺序（严格串行、单变量、单臂 ≤25 min；跳前 20 步、采 ≥50 步报 avg50）**
-> 1. **P0（≤15 min，不占实验臂）**：master log 核实 `tok/step=4,194,304`、`tok/s` 字段与最近 **avg50** 基线，写 MEMORY 作口径证据。
-> 2. **P1（主攻，预算 ≤2.5 h）**：TE 2.15 → **2.16（或 2.17，取能编译过的最高版）** + `CustomRecipe` mixed FP8（敏感层 blockwise、余 tensorwise）。100 步冒烟 → 300–500 步 avg50 定值；记 **blockwise:tensorwise 层比例**。
-> 3. **P2（≤1.5 h，仅当 P1 已进 T2）**：在 mixed 臂上叠 `BAIZE_FP8_DPA` / `overlap-param-gather` 等未验证项，单臂 ≤25 min；未进 T2 直接跳过。
-> 4. **收尾（≥1 h）**：恢复 production（S2 blend + **blockwise FP8**，三文件原样回滚）+ 验收五件 + 记 `MemAvail`。
->
-> **红线（任一触发立即回滚止损，🚫 不许硬顶）**
-> - **内存**：`.29 MemAvailable = 500G`（=红线，见 #4133）⇒ **每次重启前**先 `drop_caches` 并确认 **MemAvail > 550G**；达不到就**不重启**，记 infra、报运维。
-> - 出现**任何 NaN / skip**，或 loss 连续 >1.55 超 200 步 ⇒ 立即回滚。
-> - 单次停训 **≤6 h**；停训前必须 ① 备份三文件 ② 确认最新 ckpt 已落盘（当前 404k）。
-> - **不改** data 线产物、**不碰** `.17`、实验窗内**暂停 L1 评测 / autoqueue**（避免污染 step time）。
->
-> **口径治理**：SPEC 钉「精度必须仍是 FP8 blockwise」⇒ **mixed 属口径变更**：可在实验臂测、可进报告，**production 未经用户批准不得切**；报告须写 mixed 层比例与是否满足 SPEC 精度约束。
->
-> **交付（窗口结束必须齐）**：① 报告追加 **§20「mixed FP8 限时实验」**（每臂 avg50 + 六件套 + 达标/未达标 + 归因）② MEMORY 一行收口 ③ 未达 T1 写 `TODO(BLOCKED: 上限 X k，归因=GEMM blockwise ~570ms + 功耗墙 0x4)`。
-> **汇报**：+1 h（P0 基线 / P1 冒烟）· +3 h（T3 判定）· +6 h（收口 + 恢复证据）。
+> 📦 §用户令·2026-12-04 21:30（吞吐实验 6h 窗 · 已闭合）→ `run/ARCHIVE_OPERATOR_PRETRAIN.md`「归档 2026-12-05」节。**结论**：mixed FP8 BLOCKED（TE 2.17.1 assertion），production 已恢复（blockwise FP8 自 404k @01:00 重启），§20 已交付（report 164KB）。`TODO(BLOCKED: 上限=541k/7.74s，归因=GEMM 570ms+量化 200ms+功耗墙 0x4)`。
 
 
 > ## 🔴 运维令 · 2026-12-04 16:50（**吞吐优化暂停，恢复看护训练**）· 最高优先
@@ -66,17 +36,7 @@
 > - ckpt：`/nas_train/app.e0031982/code/BaiZe-ISEDA2027/nemo_experiments/baize2b/checkpoints/iter_0402000`
 > - 运维命令清单：`doc/cmd.txt`（v2，含锁频教训）
 
-> ## 🔴 用户令 · 2026-12-03 21:0x（**训练吞吐专项：blockwise FP8 下做到 ≥600k tok/s**）· ⏸️ 暂停（运维 12-04 16:50 令）
->
-> **用户原话**：「继续 web search 调研，目标 = 通过修改训练配置、升级 PyTorch+TE 等举措提升训练速度，使在 FP8+blockwise 前提下，把吞吐提升到 >=600k tok/s。若需要可以停下训练做吞吐实验。」
->
-> **细则：`run/PRETRAIN_THROUGHPUT_600K_SPEC.md`**。要点：
-> 1. **口径钉死**：`GBS=256 × seq=16384 = 4,194,304 tok/step`，`tok/s = 4,194,304 ÷ step_time` ⇒ **600k ⇔ step ≤ 6.99 s**。现状 **7.73–7.81 s = 537–543k**，缺口 **−9.6%~−10.5%**（非翻倍：S1 tensorwise 曾 **613k/6.84 s**，blockwise 现 7.73 s ⇒ 600k = 追回该代价 ~2/3）。
-> 2. **测量规范**：跳前 20 步、采 ≥50 步、报 `avg50` + 六件套（step/tok·s⁻¹/TFLOP·card/显存/NaN·skip/版本）；🚫 不许降 GBS/seq、回 bf16/tensorwise 凑数（**精度必须仍是 FP8 blockwise**）。
-> 3. **调研要求（web search）**：≥8 个候选进表，≥3 个带**可核验官方来源**（release note / GitHub PR·issue / 论文 URL + 版本号）。六个方向：A 版本栈（PyTorch 2.9/2.10 · TE 2.13/2.14 · CUDA 13 · NCCL）· B FP8 recipe（blockwise/tensorwise/**mixed** · DeepGEMM）· C 框架侧（CUDA Graph（历史 OFF）· torch.compile · 重算粒度 · fused CE）· D 并行通信（DP16×CP1 是否最优 · overlap）· E 数据管线（nw=2/no_mmap 复证非瓶颈）· F 环境（CPU 争抢 · SM 频率）。🚫 **禁止编造版本号/URL/数字**，不确定标「二手·未核」。
-> 4. **停训随便停（21:1x 令：不需请示、直接停）**，守四条：①停前备份 `common.env`/`train.sh`/`recipe.py` + 确认 ckpt 落盘 ②**单变量 A/B**（对照组同批次重测，每臂 ≥2 次重复，差异 <1% 视为噪声；单臂 ≤25 min）③**单轮停训 ≤6 h** ④**结束必须恢复 production 并验收五件**。只有 `step ≤6.99 s 且 0 NaN/0 skip 且 loss 不劣化` 才准改进正式配置。
-> 5. **交付**：`reports/report_pretrain_throughput_600k_zh.html`（中文/0 外链/0 script）+ MEMORY 一行结论 + 论文可用数字带口径。**未达标写 `TODO(BLOCKED: 上限 X k)` + 归因**，🚫 不许拿 tensorwise 的 613K 当现口径汇报。
-> 6. **边界**：不改 data 线产物（是 DataLoader/CPU 问题 ⇒ 记一行报 data）；不碰 `.17`；实验期间暂停 L1 评测/autoqueue 以免污染 step time。
+> 📦 §用户令·2026-12-03 21:0x（训练吞吐专项 600k · 已闭合 BLOCKED）→ `run/ARCHIVE_OPERATOR_PRETRAIN.md`「归档 2026-12-05」节 + `run/PRETRAIN_THROUGHPUT_600K_SPEC.md`。**结论**：未达 600k，mixed FP8 BLOCKED（TE assertion），blockwise 上限=541k/7.74s，归因=GEMM 570ms+量化 200ms+功耗墙 0x4。报告 §20 已交付。
 
 ---
 
