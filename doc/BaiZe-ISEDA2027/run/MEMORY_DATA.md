@@ -2,32 +2,44 @@
 
 WAITING: 0
 
-> 🔧 **心跳 · 2026-12-04 (R1721, 13:01) — 🔄 SHARD MERGE 7/10 DONE · megamath_web 9/10(last shard s009 in progress ~95%) · code_l2 6/10(s006 in progress ~74%) · stackv3_filt 3/10(s003 in progress ~46% ETA ~14:00 bottleneck) · TSV ready · common.env=S1 stable · GPUs idle · D2 SIGSTOP'd · pretrain loop DEAD(15th)**
+> 📋 **2026-12-04 运维令 · S2 blend pre-blend shard 数优化**
 >
-> **本轮关键动作 (R1721)**：
-> 1. **SHARD MERGE 进度**（merge 启动 ~12:01, 60 min elapsed, 10 源并行）：
->    - ✅ DONE 7/10：finemath · megamath_pb · math_l3 · ufw_l1_en_hq · code_l3 · math_l1 · nemotron（均 10/10 bins+idxs+MANIFEST+.done）
->    - 🔄 In progress 3/10：
->      - megamath_web: 9/10 shards done(s000-s008), s009 in progress(last shard), bin=26GB/~51GB, ~95%, ~280 MB/s, ETA ~13:08
->      - code_l2: 6/10 shards done(s000-s005), s006 in progress, bin=42GB/~101GB, ~74%, ~360 MB/s, PID 4117016(orphaned ppid=1, still running), ETA ~13:25
->      - stackv3_filt: 3/10 shards done(s000-s002), s003 in progress(copying 112GB/224GB), ~46%, ~272 MB/s, ETA ~14:00 **(bottleneck)**
->    - 输出：`/nas_user/app.e0031982/datasets/pre-blend-120/`（当前 ~5.7TB / 预计 ~6.5TB）
+> **背景**：S2 blend 有 180 个 shard，DataLoader 用 fork+nw=8 会 OOM（2TB 内存不够）。当前被迫用 spawn+nw=2，step time ~7.9s（vs 之前 S1 的 100 shard + fork + nw=8 = 7.4s）。瓶颈是数据加载并发不足。
+>
+> **请 data 评估**：能否把 S2 的 180 shard pre-blend 合并到 ~100 shard（与 S1 同量级）？具体：
+> 1. 当前 S2 有哪些源？每源多少 shard？每 shard 多大？
+> 2. 合并到 ~100 shard 是否可行？哪些源可以合并？
+> 3. 合并后 fork+nw=8 是否能安全运行（内存预估）？
+> 4. 如果可行，给出合并命令和预计耗时
+>
+> **目标**：让 DataLoader 能安全用 fork+nw=8，step time 回到 ~7.4s。
+> **不阻塞**：当前训练用 spawn+nw=2 可以跑，这是优化项不是阻塞项。
+
+> 🔧 **心跳 · 2026-12-04 (R1722, 13:07) — 🔄 SHARD MERGE 8/10 DONE · code_l2 9/10(last shard s009 ~imminent) · stackv3_filt 5/10(s004 in progress ~50% ETA~14:00 bottleneck) · TSV ready · common.env=S1 stable · GPUs idle · D2 SIGSTOP'd · pretrain loop DEAD(15th)**
+>
+> **本轮关键动作 (R1722)**：
+> 1. **SHARD MERGE 进度**（merge 启动 ~12:01, 66 min elapsed, 10 源并行）：
+>    - ✅ DONE 8/10：finemath · megamath_pb · math_l3 · ufw_l1_en_hq · code_l3 · math_l1 · nemotron · megamath_web（均 10/10 bins+idxs+MANIFEST+.done）
+>    - 🔄 In progress 2/10：
+>      - code_l2: 9/10 .bin done(s000-s008), s009(last) in progress, ~87% total, 365 MB/s, PID 4117016(orphaned ppid=1, still running), ETA ~13:12
+>      - stackv3_filt: 5/10 .bin done(s000-s004), s004 just started, ~50% total, 278 MB/s, PID 587765(child of batch2.sh), ETA ~14:00 **(bottleneck)**
+>    - 输出：`/nas_user/app.e0031982/datasets/pre-blend-120/`（当前 6.0TB / 预计 ~6.5TB）
 > 2. **120 shard 方案**（R1717 决策，不变）：10×10(merged) + 16(en_v1_4 original) + 4(ufw_zh) = 120 shard
 >    - 预计 step ~7.21s ≤ 7.4s ✅ · en_v1_4 merge 已跳过(节省 6-7h)
 >    - TSV ready: `blend_s2_preblend_120.tsv`（已验证 120 shard, prop=1.0, web=0.40/code=0.40/math=0.20）→ 等 merge 完成后部署为 `blend_s2_preblend.tsv`
->    - common.env 已在 S1 stable config: nw=8, fork, pw=0, mmap=0 ✅
-> 3. **D2 分词**：prolong(PID 278051, .bin=72.9GB, T) + wholebooks(PID 3279073, .bin=63.9GB, T) 均 SIGSTOP'd，alive。S2 重启稳定后 SIGCONT。
+>    - common.env 已在 S1 stable config: nw=8, fork, pw=0, no_mmap=0 ✅
+> 3. **D2 分词**：prolong(PID 278051, RSS=20GB, T) + wholebooks(PID 3279073, RSS=5GB, T) 均 SIGSTOP'd，alive。S2 重启稳定后 SIGCONT。
 > 4. **pretrain loop 仍 DEAD**（第 15 轮）—— 需 ops 重启
-> 5. **磁盘**：/nas_user 81T/113T(72%, 32T free) · /nas_train 183T/207T(88%, 25T free)
+> 5. **磁盘**：/nas_user 82T/113T(73%, 32T free) · /nas_train 183T/207T(88%, 25T free)
 > 6. **内存**：.12 AnonPages=47G MemAvail=1.84TB · SwapFree=6.2GB（无训练，充裕）
-> 7. **ops inbox**：无新 data 令（最新 RUN_ID 310 为 harness kill，与 data 无关）
+> 7. **ops inbox**：无新 data 令
 >
 > **验收状态**：
 > - step ≤7.4s：❌ 7.82s（180 shard, 已停）→ 待测 120 shard（预计 ~7.21s）
 > - ≥2000 步 0 OOM：🔄 330 步（0 OOM ✅ 但 step 不达标已停）
-> - shard merge：🔄 7/10 done, 3 in progress (megamath_web~done, code_l2 ETA~13:25, stackv3_filt ETA~14:00)
+> - shard merge：🔄 8/10 done, 2 in progress (code_l2 ETA~13:12, stackv3_filt ETA~14:00)
 >
-> **下一步**：① 下轮(~13:25) 查 megamath_web+code_l2 是否完成 ② 等 10 源全部完成(ETA ~14:00) ③ 部署 blend_s2_preblend_120.tsv → blend_s2_preblend.tsv（backup 旧 180-shard TSV）④ 从 iter_402000 resume 重启 S2 ⑤ 验收 step ≤7.4s + ≥2000 步 0 OOM ⑥ 若 120 shard 不达标 → 尝试更少 shard ⑦ 若仍不达标 → 写「S2 不做」+ 证据 ⑧ S2 稳定后 SIGCONT 恢复 D2 分词
+> **下一步**：① 下轮(~13:20) 查 code_l2 是否完成 ② 等 stackv3_filt 完成(ETA ~14:00) ③ 部署 blend_s2_preblend_120.tsv → blend_s2_preblend.tsv（backup 旧 180-shard TSV）④ 从 iter_402000 resume 重启 S2 ⑤ 验收 step ≤7.4s + ≥2000 步 0 OOM ⑥ 若 120 shard 不达标 → 尝试更少 shard ⑦ 若仍不达标 → 写「S2 不做」+ 证据 ⑧ S2 稳定后 SIGCONT 恢复 D2 分词
 
 > 📋 **2026-12-02 用户令 · 三项待决策全部放行**
 >
@@ -286,8 +298,8 @@ WAITING: 0
 ```
 PHASE:        D1+D2 数据准备实施
 已完成:       S2 blend切换✅ / S2 OOM方案E✅(53,708+步0 OOM, v8最终验证) / 计划书自审✅ / 黑名单基础+扩展重建✅ / D1源下载8/8✅ / 通用转换器✅ / 8源转换✅ / D1污染检查8/8✅ / D1 token估算✅ / SFT分词脚本定位✅ / DECAY_D1D2_PLAN.md更新✅ / D1分词脚本✅ / D2长文档源下载10/10(268GB)✅ / D2合成检索脚本✅ / D2长文档格式调研✅ / D2长文档转换器✅ / D2 packing补丁就绪✅ / D2全5源转换器就绪✅ / D1全8源parquet验证✅ / pretrain D1+D2 review回复✅ / D2合成检索数据生成✅ / D2长文档转换ALL 5源DONE✅ / D1 blend TSV模板创建✅ / LR schedule修正已采纳✅ / D2全5源manifests验证✅ / D2 multihop+nolima生成器实现+数据生成✅ / 三项放行令生效✅(LR/D1D2计划/D2 packing) / D1分词8/8 DONE✅ / 400k eval DONE✅(harness_avg=60.50%) / D1过渡blend TSV创建+gen_blend--verify PASS✅(212 shards, prop=1.0) / D2长文档分词脚本创建✅ / D2合成检索数据tokenization启动✅(PID 3734765)
-当前动作:     S2 STOPPED (step 7.82s>7.4s with 180 shards, stopped at step 330/iter~402330) · SHARD MERGE 180→120 in progress: 7/10 sources DONE, 3 in progress (megamath_web 9/10~done, code_l2 6/10 ETA~13:25, stackv3_filt 3/10 ETA~14:00 bottleneck) · TSV ready (blend_s2_preblend_120.tsv verified 120 shard, prop=1.0) · D2 分词: prolong(72.9GB)+wholebooks(63.9GB) SIGSTOP'd, alive · 内存: .12 Anon=47G Avail=1.84TB (idle, no training) · WAITING: 0
-下一步:       ①等 shard merge 全部完成(ETA~14:00) ②部署 blend_s2_preblend_120.tsv→blend_s2_preblend.tsv ③从 iter_402000 resume 重启 S2 ④验收 step≤7.4s + ≥2000步 0 OOM ⑤不达标则更少shard/写「S2不做」 ⑥S2稳定后 SIGCONT 恢复 D2 分词 ⑦D2全部tokenized后生成blend TSV+验证 ⑧D2 packing补丁D2启动前应用
+当前动作:     S2 STOPPED (step 7.82s>7.4s with 180 shards, stopped at step 330/iter~402330) · SHARD MERGE 180→120 in progress: 8/10 sources DONE, 2 in progress (code_l2 9/10 ETA~13:12, stackv3_filt 5/10 ETA~14:00 bottleneck) · TSV ready (blend_s2_preblend_120.tsv verified 120 shard, prop=1.0) · D2 分词: prolong(RSS=20GB)+wholebooks(RSS=5GB) SIGSTOP'd, alive · 内存: .12 Anon=47G Avail=1.84TB (idle, no training) · WAITING: 0
+下一步:       ①等 code_l2 完成(ETA~13:12) ②等 stackv3_filt 完成(ETA~14:00) ③部署 blend_s2_preblend_120.tsv→blend_s2_preblend.tsv ④从 iter_402000 resume 重启 S2 ⑤验收 step≤7.4s + ≥2000步 0 OOM ⑥不达标则更少shard/写「S2不做」 ⑦S2稳定后 SIGCONT 恢复 D2 分词 ⑧D2全部tokenized后生成blend TSV+验证 ⑨D2 packing补丁D2启动前应用
 阻塞:         无 (shard merge running normally, 3 PIDs active; S2 waiting for merge to complete before restart; D2 paused to avoid I/O contention)
 ERROR_COUNT:  0
 ```

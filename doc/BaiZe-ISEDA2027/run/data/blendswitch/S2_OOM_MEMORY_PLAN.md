@@ -1,5 +1,16 @@
 # S2 DataLoader OOM 内存崩溃 · 定量归因与方案书
 
+> **🔄 v18 更新（2026-12-04 13:07）· data 主导 · SHARD MERGE 8/10 DONE · code_l2 9/10(last shard ETA~13:12) · stackv3_filt 5/10(ETA~14:00 bottleneck) · TSV ready**：
+>
+> 1. **Merge 进度**（R1722 监控，~13:07）：
+>    - ✅ DONE 8/10：finemath · megamath_pb · math_l3 · ufw_l1_en_hq · code_l3 · math_l1 · nemotron · megamath_web（均 10/10 bins+idxs+MANIFEST+.done）
+>    - 🔄 code_l2: 9/10 .bin done, s009(last shard) in progress, 87% total, 365 MB/s, ETA ~13:12
+>    - 🔄 stackv3_filt: 5/10 .bin done, s004 in progress, 50% total, 278 MB/s, ETA ~14:00 **(bottleneck)**
+>    - 输出：`/nas_user/app.e0031982/datasets/pre-blend-120/`（6.0TB / 预计 ~6.5TB）
+> 2. **120 shard TSV verified**：`blend_s2_preblend_120.tsv`（12 sources, 120 shards, prop=1.0, web=0.40/code=0.40/math=0.20, predicted step=7.21s）
+> 3. **common.env = S1 stable**：nw=8, fork, pw=0, no_mmap=0（unchanged from S1）
+> 4. **下一步**：等 2 源完成 → cp blend_s2_preblend_120.tsv → blend_s2_preblend.tsv（backup 180-shard TSV）→ 从 iter_402000 resume → 验收 step ≤7.4s + ≥2000 步 0 OOM
+
 > **🔄 v17 更新（2026-12-04 12:3x）· data 主导 · en_v1_4 MERGE SKIPPED · 120 SHARD 方案 · 3/10 DONE · 7/10 IN PROGRESS · ETA ~14:10**：
 >
 > 1. **🔑 决策：跳过 en_v1_4 merge**：
