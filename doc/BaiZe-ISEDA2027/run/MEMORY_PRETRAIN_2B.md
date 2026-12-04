@@ -133,23 +133,26 @@ WAITING: 0
 > - loss 稳定 ~1.45-1.50
 > - MemAvailable 始终 > 800G，si/so = 0
 
-## 进度快照（#4140 · 2026-12-05 01:38）· WAITING=0
+## 进度快照（#4141 · 2026-12-05 01:50）· WAITING=0
 
 **21:30 令 · 吞吐实验 6h 窗 · 已结束（实验失败 → production 已恢复 #4138/#4139）**
 - mixed FP8 BLOCKED：TE 2.17.1 assertion（DelayedScaling+save_original_input，Mamba2 SSM 需要）⇒ 不可用。详见报告 §20 + daily-memories #4138。
 - production 已恢复：blockwise FP8 · S2 blend · 从 404k 重启（01:00:26 · PID 1736309）· TE 2.17.1+assertion patch（assert→pass，blockwise 无影响，需长期观察）
 - `TODO(BLOCKED: blockwise 上限=541k/7.74s，归因=GEMM 570ms+量化 200ms+功耗墙 0x4 700W TDP)`
 
-**当前看护（01:38 实测 .29）**：
-- iter 404260/700000 · step avg22=7.82s/536k · loss~1.45 · **0NaN/0skip**（全日志 grep 核验）✅
-- 8 GPU 全 97-100% util / 75GB · MemAvail=582G（>550G ✅，>500G 红线 ✅）
-- LR warmup 中（1.3e-4 → peak 1e-3 @ +1740 步）· autoqueue 暂停（实验窗 03:30 后恢复）
+**当前看护（01:50 实测 .29）**：
+- iter 404390/700000 · step avg25=7.87s/533k · loss~1.4517 · **0NaN/0skip**（全日志 grep 核验）✅
+- 8 GPU 全 97-100% util / 75GB · MemAvail=540G（>500G 红线 ✅；较 #4140 的 582G 降 42G，DataLoader nw=8 page cache 增长，watching trend；si/so=0 ✅ · SwapFree=7.8G）
+- LR warmup 中（1.75e-4 · 390/2000=19.5% → peak 1e-3 @ +1610 步≈03:50）· autoqueue 暂停（实验窗 03:30 后恢复）
 
 **下一步**：① 看护训练健康（step/loss/NaN·skip/MemAvail）② 03:30 后恢复 autoqueue（下个 L1 点=410k，ETA≈12-05 14:00）③ research 日报 12-05 建议「linear attention 128K 消融」→ 记待决策，未经授权不动（吞吐/架构实验暂停中）
 **报告**：§20 ✅（report_pretrain_throughput_600k_zh.html · 164KB）
 **体积**：MEMORY ~30KB < 32KB ✅
 
 ---
+
+> 📦 #4141（2026-12-05 01:50, 看护训练健康 · iter=404390 · step avg25=7.87s/533k · loss~1.4517 · 0NaN/0skip · MemAvail=540G(↓42G vs #4140, >500G红线, si/so=0) · 8GPU 97-100% · LR warmup 390/2000 · autoqueue 暂停(03:30后恢复)）→ daily-memories/2026-12-05.md
+
 
 > 📦 #4140（2026-12-05 01:38, 看护训练健康 · iter=404260 · step avg22=7.82s/536k · loss~1.45 · 0NaN/0skip · MemAvail=582G · 8GPU 97-100% · autoqueue 暂停(03:30后恢复) · research 12-05 linear-attn建议记待决策）→ daily-memories/2026-12-05.md
 
