@@ -2,12 +2,12 @@ WAITING: 0
 
 > 🔴 **2026-12-04 21:30 用户令 · 吞吐实验 6h 窗 · 已结束（实验失败 → production 已恢复 #4138）**：mixed FP8（TE CustomRecipe）**BLOCKED** —— TE 2.17.1 `linear.py:326` assertion `"DelayedScaling recipe is not supported with save_original_input"` 在首个 forward step 崩溃（TE 2.16+ 新增 commit 51d9eebb4/PR#2620，2.15.0 无此限制；Mamba2 SSM 层需 `save_original_input=True` 与 blockwise `Float8Quantizer` 组合被禁）。三文件已回滚 backup_2150 + TE assertion 已 patch(→pass) + 训练已从 404k 重启（blockwise FP8 · 01:00:26 · 16 GPU 100%/72GB · 0 crash/0NaN）。`TODO(BLOCKED: mixed FP8 不可用——TE 2.16+ assertion；blockwise 上限=541k/7.74s，归因=GEMM 570ms+量化 200ms+功耗墙 0x4)`。全文见 `BAIZE_PRETRAIN_2B_TASK.md` 顶部 🔴 用户令 · 2026-12-04 21:30。**§20 已追加报告**（report_pretrain_throughput_600k_zh.html · 164KB）· 训练健康验证(iter 404090/step~7.8s/loss~1.47/0NaN/0skip) · 全部交付齐。**+6h 收口验证通过（03:42·iter405170/step7.95s/loss1.445/0NaN/0skip·production blockwise 稳定3h+）**。
 
-> 📋 #4158 心跳（06:46）· 看护轮 · 训练健康 iter=406570/700000 step avg30≈7.93s/528k loss avg30≈1.48 0NaN/0skip LR=1.00e-3(peak) · TE=2.17.1+4329ff84 patched(blockwise稳定5.8h自01:00·PID1736438) · 406k ckpt已落盘(05:28)·next=408k ETA~09:50 · .29 MemAvail≈493G(⚠️<500G红线·红线仅约束重启·Cached≈394G可回收·si/so≈0无swap压力·pswpout=0·趋势缓降监控中) · 16GPU 100%(.29功耗墙0x4·688-692W·1890-1965MHz) · autoqueue健康(PID266505·sleeping300s·next=410k ETA~14:00·400k=60.50%·380k=58.38%·390k=60.62%) · 实验窗已闭合(§20已交付·mixed FP8 BLOCKED) · 16:50看护令生效 · origin+2(designflow非本线)·已merge · 无异常·继续看护
+> 📋 #4159 心跳（07:00）· 看护轮 · 训练健康 iter=406680/700000(58.1%) step avg30≈7.92s/530k loss avg30≈1.49 gradnorm≈0.10 0NaN/0skip LR=1.00e-3(peak) · TE=2.17.1+4329ff84 patched(blockwise稳定6h自01:00·PID1736438 ssh→.12 master) · 406k ckpt已落盘(05:28)·next=408k ETA~09:50 · .29 MemAvail≈496G(⚠️<500G红线·红线仅约束重启·Cached≈370G可回收·SwapCached=22MB无swap压力·趋势缓降监控中) · 16GPU 100%(.29功耗墙0x4·685-696W·1695-1950MHz) · autoqueue健康(PID266505·sleeping300s·next=410k ETA~14:00·400k=60.50%·390k=60.62%·380k=58.38%) · 实验窗已闭合(§20已交付·mixed FP8 BLOCKED) · 16:50看护令生效 · origin同步(无新commit) · 无异常·继续看护
+> 📦 #4158（06:46, 看护轮 iter406570/step7.93s/528k/loss1.48/0NaN/0skip）→ daily-memories/2026-12-05.md
 > 📦 #4157（06:26, 看护轮 iter406420/step7.87s/533k/loss1.47/0NaN/0skip）→ daily-memories/2026-12-05.md
 > 📦 #4156（06:10, 看护轮 iter406300/step7.87s/532k/loss1.47/0NaN/0skip）→ daily-memories/2026-12-05.md
 > 📦 #4155（05:57, 看护轮 iter406210/step7.86s/534k/loss1.47/0NaN/0skip/406k ckpt已落盘）→ daily-memories/2026-12-05.md
 > 📦 #4154（05:49, 看护轮 iter406160+/step7.89s/532k/loss1.47/0NaN/0skip/406k ckpt已落盘）→ daily-memories/2026-12-05.md
-> 📦 #4153（05:37, 看护轮 iter406000+/step7.98s/525k/loss1.46/0NaN/0skip/autoqueue已启动）→ daily-memories/2026-12-05.md
 
 
 > 📋 **2026-12-03 用户令 · 安装 torch + TE 并用 blockwise FP8 恢复训练**
