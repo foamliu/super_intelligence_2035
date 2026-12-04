@@ -2067,3 +2067,4 @@ a36vu					parked		2026-12-03 13:05	r1745: a36vu real session (39msgs) = Aether v
 1796131978258_prjjn.messages.json	pirinliu	hfeg0plg77	32	characterization	parked		2026-12-05 02:39	device_change GUI version-mgmt/debug 54msg, produce=copy-scripts+changelog, weak kernel
 1796279849390_8d4dp.messages.json	joeyl	hfeg0plg70	28	spice_sim	parked		2026-12-05 02:39	clock-buf L30->40+tpd-match intent good BUT testbench 1_tran.sp deleted, cant reproduce bench tpd 23.882ps; L1 reframe=dup xbe1r r1850
 1796127291099_xs9wq.messages.json	jeremy1q	hfeg0pkn002	35	spice_sim	parked		2026-12-05 02:39	list-csv analysis + run-hspice-failed(IBIS path missing), produce=run_hspice_CHF.sh wrapper, weak kernel
+1796021531596_xhxnv	clarawu	hfeg0plg106	40	spice_sim	case	EDA-Eval-DesignFlow-NulvtDelvtoAllCellsXformProduce-001	2026-12-05 03:00	
