@@ -6,7 +6,8 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
-> **当前计数（2026-12-04 09:0x · r338）**：作者 **571** 人（编号最大 **571**）· X 已核验 **210**（本轮 **+0**：Yeyun Gong / Shih-Yang Liu / Julian McAuley 均未定位强绑定本人 X 外链 ⇒ 记「未找到 X」，不猜）· 已发信 **256**（台账 #1–#256；本轮 **+3**：#254 Yeyun Gong 中文〔ToRA `2309.17452`，B 轨 #606，MSRA〕· #255 Shih-Yang Liu 中文〔DoRA `2402.09353`，B 轨 #607，一作/通讯〕· #256 Julian McAuley 英文〔RepoBench `2306.03091`，B 轨 #608，UCSD〕；今日 **7/12**）· 实质回信 **9 封 / 8 位作者**（送达口径 9/239 ≈3.77%；IMAP 只读 INBOX **84**，`SINCE 04-Dec-2026` = **0** ⇒ **0 新实质回信、0 新退信**；退信 **17**；累计 实质9+自动1+退信17+无应答32+未到期197=256 ✔）· 本轮新增 3 人（Yeyun Gong / Shih-Yang Liu / Julian McAuley）
+> **当前计数（2026-12-04 12:0x · r339）**：作者 **574** 人（编号最大 **574**）· X 已核验 **210**（本轮 **+0**：Yue Wang / Qinkai Zheng / Taicheng Guo 均未定位强绑定本人 X 外链 ⇒ 记「未找到 X」，不猜）· 已发信 **259**（台账 #1–#259；本轮 **+3**：#257 Yue Wang 中文〔CodeT5 `2109.00859`，B 轨 #609，Salesforce Research Asia〕· #258 Qinkai Zheng 中文〔CodeGeeX `2303.17568`，B 轨 #610，Tsinghua KEG·Zhipu.AI〕· #259 Taicheng Guo 中文〔LLM-MA Survey `2402.01680`，B 轨 #611，Notre Dame〕；今日 **10/12**）· 实质回信 **9 封 / 8 位作者**（送达口径 9/239 ≈3.77%；IMAP 只读 INBOX **84**，`SINCE 04-Dec-2026` = **0** ⇒ **0 新实质回信、0 新退信**；退信 **17**；累计 实质9+自动1+退信17+无应答32+未到期200=259 ✔）· 本轮新增 3 人（Yue Wang / Qinkai Zheng / Taicheng Guo）
+> **当前计数（前一 · 2026-12-04 09:0x · r338）**：作者 **571** 人（编号最大 **571**）· X 已核验 **210**（本轮 **+0**：Yeyun Gong / Shih-Yang Liu / Julian McAuley 均未定位强绑定本人 X 外链 ⇒ 记「未找到 X」，不猜）· 已发信 **256**（台账 #1–#256；本轮 **+3**：#254 Yeyun Gong 中文〔ToRA `2309.17452`，B 轨 #606，MSRA〕· #255 Shih-Yang Liu 中文〔DoRA `2402.09353`，B 轨 #607，一作/通讯〕· #256 Julian McAuley 英文〔RepoBench `2306.03091`，B 轨 #608，UCSD〕；今日 **7/12**）· 实质回信 **9 封 / 8 位作者**（送达口径 9/239 ≈3.77%；IMAP 只读 INBOX **84**，`SINCE 04-Dec-2026` = **0** ⇒ **0 新实质回信、0 新退信**；退信 **17**；累计 实质9+自动1+退信17+无应答32+未到期197=256 ✔）· 本轮新增 3 人（Yeyun Gong / Shih-Yang Liu / Julian McAuley）
 > **当前计数（前一 · 2026-12-04 06:0x · r337）**：作者 **568** 人（编号最大 **568**）· X 已核验 **210**（本轮 **+2**，均双源：`@SebastienBubeck`〔`og:description`=`I work on AI at OpenAI. Former VP AI and Distinguished Scientist at Microsoft.`〕+ `@sohamde_`〔`og:description`=`Research @OpenAI. Science of deep learning. Prev: Research Scientist at DeepMind. PhD at the University of Maryland.`，页内 JSON 逐字一致〕；Marco Tulio Ribeiro 的 `@marcotcr` 仅名称 + Seattle 匹配、未读到 MSR bio ⇒ **待核、不计入**）· 本轮来源 = B 轨 #603–#605（Sparks of AGI / Hyena / Griffin）；均无明文邮箱，状态待跟踪
 > **当前计数（前一 · 2026-12-04 03:0x · r336）**：作者 **565** 人（编号最大 **565**）· X 已核验 **208**（本轮 **+0**：Xinlei Chen / Jure Zbontar / Ishan Misra 均未读到强绑定本人的可核验 handle ⇒ 不猜、只建档）· 本轮来源 = B 轨 #600–#602（CPC / SimSiam / Barlow Twins）；均无明文邮箱，状态待跟踪
 > **当前计数（前一 · 2026-12-04 00:0x · r335）**：作者 **562** 人（编号最大 **562**）· X 已核验 **208**（本轮 **+0**：Daoyuan Chen / Yaliang Li / Xinyin Ma 均未读到强绑定本人 X 外链 ⇒ 记「未找到 X」，不猜）· 已发信 **250**（台账 #1–#250；本轮 **+1**：#250 Deepak Narayan Gadde 英文〔Cocotb `2407.10312`，B 轨 #596，一作〕，`SENT OK 00:05:23`；今日 **1/12**）· 实质回信 **9 封 / 8 位作者**（送达口径 9/232 ≈3.88%；IMAP 只读 INBOX **84**，`SINCE 03-Dec-2026` = 6 均已知〔退信 / 垃圾 / 社媒推广〕⇒ **0 新实质回信、0 新退信**；退信 17；累计 实质9+自动1+退信17+无应答32+未到期191=250 ✔）· 本轮新增 3 人（Daoyuan Chen / Yaliang Li / Xinyin Ma）
@@ -7933,3 +7934,42 @@
 | X 账号 | **未找到 X**（不猜） |
 | 状态 | **已发信**（#256 · r338 · 2026-12-04 09:03:08，英文） |
 | 备注 | 语言=**英文**（判据=英文姓名 + 美国 UCSD）。仓库级代码补全基准对 **designflow**（仓库级任务/判分）/ **harness**（检索-生成误差分解）相关。 |
+
+### 572. Yue Wang
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yue Wang（拼音姓名可还原中文名；具体汉字未核，不臆造） |
+| 机构 | **Salesforce Research Asia**（CodeT5 首页机构块；另 NTU Singapore 合作者） |
+| 代表论文 | CodeT5: Identifier-aware Unified Pre-trained Encoder-Decoder Models for Code Understanding and Generation（arXiv `2109.00859`，B 轨 **#609**，一作，EMNLP 2021） |
+| 邮箱 | **`wang.y@salesforce.com`**（CodeT5 PDF 首页 `{wang.y,weishi.wang,sjoty,shoi}@salesforce.com` 明文展开，A 级） |
+| 主页 | **未验证**（不臆造） |
+| X 账号 | **未找到 X**（不猜） |
+| 状态 | **已发信**（#257 · r339 · 2026-12-04 12:03:57，中文） |
+| 备注 | 语言=**中文**（判据=拼音姓名族属；机构在美国但华人姓名族属优先 ⇒ 中文）。标识符感知代码预训练对 **pretrain/data/posttrain/harness** 相关。 |
+
+### 573. Qinkai Zheng
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Qinkai Zheng（拼音姓名可还原中文名；具体汉字未核，不臆造） |
+| 机构 | **Tsinghua University（KEG）· Zhipu.AI**（CodeGeeX 首页机构块；另有 Huawei 合作者） |
+| 代表论文 | CodeGeeX: A Pre-Trained Model for Code Generation with Multilingual Benchmarking on HumanEval-X（arXiv `2303.17568`，B 轨 **#610**，一作〔与 Xiao Xia 等贡献〕，KDD 2023） |
+| 邮箱 | **`qinkai@tsinghua.edu.cn`**（CodeGeeX PDF 脚注 `Emails: {qinkai|xiax19}@tsinghua.edu.cn` 明文展开，A 级） |
+| 主页 | **未验证**（不臆造） |
+| X 账号 | **未找到 X**（不猜） |
+| 状态 | **已发信**（#258 · r339 · 2026-12-04 12:04:00，中文） |
+| 备注 | 语言=**中文**（判据=拼音姓名族属 + 中国清华机构）。多语言代码生成与 HumanEval-X 基准对 **pretrain/data/posttrain/harness/designflow** 相关。 |
+
+### 574. Taicheng Guo
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Taicheng Guo（拼音姓名可还原中文名；具体汉字未核，不臆造） |
+| 机构 | **University of Notre Dame**（survey 首页机构块；另有 KAUST / SUSTech / UMass Boston 合作者） |
+| 代表论文 | Large Language Model based Multi-Agents: A Survey of Progress and Challenges（arXiv `2402.01680`，B 轨 **#611**，一作，IJCAI 2024） |
+| 邮箱 | **`tguo2@nd.edu`**（survey PDF 首页作者块 `{tguo2, nchawla, owiest, xzhang33}@nd.edu` 明文，A 级） |
+| 主页 | **未验证**（不臆造） |
+| X 账号 | **未找到 X**（不猜） |
+| 状态 | **已发信**（#259 · r339 · 2026-12-04 12:04:03，中文） |
+| 备注 | 语言=**中文**（判据=拼音姓名族属；机构在美国但华人姓名族属优先 ⇒ 中文）。LLM 多智能体系统综述对 **harness/designflow/posttrain** 相关。 |
