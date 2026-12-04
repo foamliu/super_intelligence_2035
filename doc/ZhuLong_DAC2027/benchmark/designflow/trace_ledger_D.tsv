@@ -2286,3 +2286,7 @@ iy39n	e0046952	hfeg0pkn002	423	schematic_netlist	case	EDA-Eval-DesignFlow-SimFai
 1796267372182_1u8jh	kevin3d	hfeg0pkn002	189	waveform	case	VintcoreZeroDomainDiagnoseProduce-001	2026-12-04 08:08	
 1796009204078_msag8	victorq	hfeg0pkn001	168	schematic_netlist	case	NetlistModelRewriteProduce-001	2026-12-04 08:27	
 1795759008193_av9w9	eunicef	hfeg0pkn003	193	schematic_netlist	case	EDA-Eval-DesignFlow-SpfCapDiffProduce-001	2026-12-04 08:48	
+1796200288964_xix1w.messages.json	TEST	TEST	1	schematic_netlist	parked		2026-12-04 09:09	r2134 spurious TEST claim cleanup: xix1w already parked by B r1696 (Totem-SC IR debug-Q&A no portable produce kernel)
+1796200288964_7z3r5.messages.json	TEST	TEST	1	schematic_netlist	claimed		2026-12-04 09:01	
+1795763935809_7z3r5.messages.json					parked		2026-12-04 09:10	r2134 spurious TEST claim cleanup: 7z3r5 is C case StarrcGloryXlate-001
+1796201536901_60wl7.messages.json	wellesc	hfeg0pkn002	563	schematic_netlist	parked		2026-12-04 09:15	r2134 deepread: 444msgs VerilogLib Convert/Verify pipeline (wellesc@pkn002 mc563 verilog:1189/netlist:175), flow-driving + Skill-engineering (execute conversion Skill on 1520 cells, audit subagent prompts, record pitfalls), no clean portable produce kernel — same weak family as B-parked xix1w; org netlist convert rules tied to live /home/wellesc/VerilogLib_Convert_Verify_V2 Skill workspace
