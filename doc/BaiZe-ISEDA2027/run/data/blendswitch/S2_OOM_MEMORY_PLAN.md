@@ -1,5 +1,15 @@
 # S2 DataLoader OOM 内存崩溃 · 定量归因与方案书
 
+> **🔄 v16 更新（2026-12-04 12:2x）· data 主导 · SHARD MERGE 1/11 DONE · 10/11 IN PROGRESS · en_v1_4(8.3TB) BOTTLENECK · ETA ~16:00-17:00**：
+>
+> 1. **Merge 进度（R1716 监控）**：
+>    - ✅ finemath DONE（10/10 shards, 35GB, 148s, 242 MB/s）
+>    - 🔄 10/11 in progress，各源吞吐 ~250-300 MB/s，aggregate ~2.5-3 GB/s
+>    - ⚠️ en_v1_4(8.3TB) 是瓶颈：shard 000/9 仍未完成（292GB/1.04TB），单源 ETA ~8h（但其他源完成后带宽释放 → 整体 ETA ~16:00-17:00）
+>    - 输出：`/nas_user/app.e0031982/datasets/pre-blend-120/`（~1.9TB / 预计 ~14.6TB）
+>    - ⚠️ 3 batch1 源（en_v1_4/code_l2/ufw_l1_en_hq）orphaned(ppid=1) → 不会自动写 .done → 需查 log 尾部 "DONE" 确认
+> 2. **下一步不变**：等 merge 完成 → 更新 blend_s2_preblend.tsv → 从 iter_402000 resume → 验收 step ≤7.4s + ≥2000 步 0 OOM
+
 > **🔄 v15 更新（2026-12-04 12:0x）· data 主导 · step time PLATEAUED at 7.82s(>7.4s ❌) · TRAINING STOPPED · SHARD REDUCTION MERGE STARTED (180→114)**：
 >
 > 1. **fork+nw=8 实验结论（330 步，47 min）**：

@@ -2,27 +2,29 @@
 
 WAITING: 0
 
-> 🔧 **心跳 · 2026-12-04 (R1715) — 🔄 SHARD MERGE ALL 11 SOURCES PARALLEL · ~2GB/s · ETA ~4-5h · git rebase FIXED · GPUs idle · D2 分词 SIGSTOP'd(未死)**
+> 🔧 **心跳 · 2026-12-04 (R1716) — 🔄 SHARD MERGE 1/11 DONE · 10/11 IN PROGRESS · en_v1_4(8.3TB) BOTTLENECK · ETA ~16:00-17:00 · GPUs idle · D2 SIGSTOP'd · pretrain loop DEAD(11th)**
 >
-> **本轮关键动作**：
-> 1. **git rebase 修复**：共享 NFS 副本卡在 interactive rebase 状态（harness commit replay）→ `git rebase --abort` + `git checkout main` + `git fetch origin` + `git merge origin/main` → 恢复正常 ✅
-> 2. **SHARD MERGE 升级为全 11 源并行**：
->    - 原脚本 `s2_shard_merge.sh` 按 3 源分批串行 → en_v1_4(8.3TB) 独占 batch1 ~7.7h，总 ETA ~10h ❌
->    - **改为全 11 源并行**：启动 batch2 脚本 `/tmp/s2_shard_merge_batch2.sh`（8 源），kill 原脚本 parent（保留 python 子进程）
->    - 当前吞吐 ~2GB/s（3 源时 ~1GB/s）→ 总 ~31TB I/O → **ETA ~4-5h**（~16:00-17:00）
->    - 输出：`/nas_user/app.e0031982/datasets/pre-blend-120/`（当前 ~724GB）
->    - 日志：`/tmp/s2_shard_merge/*.log`
->    - finemath(36GB) 即将完成第一个 · en_v1_4(8.3TB) 是瓶颈
-> 3. **前轮结论（R1714 保留）**：S2 fork+nw=8 跑 330 步 0 OOM ✅ 但 step plateaued 7.82s ❌（180 shard NFS 随机读开销 +0.82s）
-> 4. **D2 分词**：prolong(68GB .bin) + wholebooks(60GB .bin) 均 SIGSTOP'd（状态 T），未死。merge 完成后 SIGCONT 恢复。
-> 5. **pretrain loop 仍 DEAD**（第 10 轮）—— 需 ops 重启
+> **本轮关键动作 (R1716)**：
+> 1. **SHARD MERGE 监控**（merge 启动于 R1715，~12:01）：
+>    - ✅ finemath DONE（10/10 shards, 35GB, 148s, 242 MB/s）
+>    - 🔄 10/11 in progress，各源吞吐 ~250-300 MB/s
+>    - ⚠️ en_v1_4(8.3TB) 是瓶颈：当前 shard 000/9 仍未完成，292GB/1.04TB @~300MB/s → 单源 ETA ~8h（但其他源完成后带宽释放会加速 → 整体 ETA ~16:00-17:00）
+>    - 其他源预计完成时间：megamath_pb ~5min · ufw_l1_en_hq ~15min · math_l3 ~15min · code_l3 ~30min · nemotron ~30min · math_l1 ~40min · megamath_web ~40min · code_l2 ~1h · stackv3_filt ~2h
+>    - 输出：`/nas_user/app.e0031982/datasets/pre-blend-120/`（当前 ~1.9TB / 预计 ~14.6TB）
+>    - 日志：`/tmp/s2_shard_merge/*.log` · .done 文件在 `/tmp/s2_shard_merge/`
+>    - ⚠️ **3 batch1 源（en_v1_4/code_l2/ufw_l1_en_hq）parent 已被 kill → 进程 orphaned(ppid=1) → 不会自动写 .done → 需查 log 尾部 "DONE" 确认**
+> 2. **前轮结论（R1714 保留）**：S2 fork+nw=8 跑 330 步 0 OOM ✅ 但 step plateaued 7.82s ❌（180 shard NFS 随机读开销 +0.82s）
+> 3. **D2 分词**：prolong(PID 278051, 68GB .bin) + wholebooks(PID 3279073, 54GB .bin) 均 SIGSTOP'd（状态 T），未死。merge 完成后 SIGCONT 恢复。
+> 4. **pretrain loop 仍 DEAD**（第 11 轮）—— 需 ops 重启
+> 5. **磁盘**：/nas_user 77T/113T(69%, 36T free) · /nas_train 182T/207T(88%, 26T free)
+> 6. **ops inbox**：无新 data 令（RUN_ID 310 为旧 harness kill 命令）
 >
 > **验收状态**：
 > - step ≤7.4s：❌ 7.82s（已停，等 114 shard merge 后重测，预计 ~7.14s）
 > - ≥2000 步 0 OOM：🔄 330 步（0 OOM ✅ 但 step 不达标已停）
-> - shard merge：🔄 11/11 源 in parallel（0 done yet, finemath closest）
+> - shard merge：🔄 1/11 done（finemath ✅），10/11 in progress
 >
-> **下一步**：① 等 merge 完成（ETA ~16:00-17:00）② 检查 .done 文件 + shard 计数 ③ 更新 blend_s2_preblend.tsv 指向 pre-blend-120/ ④ 从 iter_402000 resume 重启 S2 ⑤ 验收 step ≤7.4s + ≥2000 步 0 OOM ⑥ 若 114 shard 不达标 → 尝试 8 shard/source=92 total ⑦ 若仍不达标 → 写「S2 不做」+ 证据 ⑧ merge 完成后 SIGCONT 恢复 D2 分词
+> **下一步**：① 下轮（~30min 后）再查 merge 进度：查 .done 文件 + log 尾部确认 batch1 3 源完成状态 ② 等 merge 全部完成（ETA ~16:00-17:00）③ 更新 blend_s2_preblend.tsv 指向 pre-blend-120/ ④ 从 iter_402000 resume 重启 S2 ⑤ 验收 step ≤7.4s + ≥2000 步 0 OOM ⑥ 若 114 shard 不达标 → 尝试 8 shard/source=92 total ⑦ 若仍不达标 → 写「S2 不做」+ 证据 ⑧ merge 完成后 SIGCONT 恢复 D2 分词
 
 > 📋 **2026-12-02 用户令 · 三项待决策全部放行**
 >
