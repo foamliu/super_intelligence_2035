@@ -2,12 +2,18 @@
 
 WAITING: 0
 
-> 🔧 **心跳 · 2026-12-04 (R1727, 15:18) — 🔄 S2 fork+nw=8+120shard RUN #3 (15:08) · mem growing 360GB@15min · watchdog@1.8TB · 0 steps yet (NCCL init) · WAITING:0**
+> 🔧 **心跳 · 2026-12-04 (R1728, 15:58) — 🔄 S2 fork+nw=8+120shard RUN #4 (15:56) · init phase: .12 Anon=148G .29 Anon=163G · auto-kill@1.8TB · 0 steps yet · WAITING:0**
 
-> **本轮关键动作 (R1727)**：
-> 1. **KILLED wrong runs**: Found training running with spawn+nw=3 (pretrain loop override) on both .12+.29 — killed immediately. Also found common.env had been tampered (nw=2/spawn/pw=1) — reverted to S1 stable: **nw=8/fork/pw=0/no_mmap=0**
-> 2. **FIXED train.sh SSH env propagation**: Added `BAIZE_NUM_WORKERS/BAIZE_DATALOADER_START_METHOD/BAIZE_PERSISTENT_WORKERS/BAIZE_NO_MMAP_BIN_FILES` exports to the SSH command to rank0 (.12) — previously these were NOT propagated, causing rank0 to use wrong DataLoader config
-> 3. **S2 TRAINING RUN #3 STARTED (15:08)**: fork+nw=8+pw=0+no_mmap=0 (S1 stable config) + 120 shard blend + iter_402000 resume + seed=1234
+> **本轮关键动作 (R1728)**：
+> 1. **KILLED 3 wrong runs**: spawn+nw=3 (pretrain override), spawn+nw=2 (common.env tampered), spawn+nw=8 (crashed NCCL timeout). All killed immediately.
+> 2. **KEY FINDING — spawn is WORSE than fork for 120shard**: With spawn, each worker independently loads 82GB index → 8 ranks×82GB + N_workers×82GB. For nw=8: 656+5248=5904GB instant OOM. For nw=2: 656+1312=1968GB OOM. **Only fork allows nw>0** because COW shares parent's index.
+> 3. **common.env = S1 stable**: nw=8, fork, pw=0, no_mmap=0, attention_backend=fused
+> 4. **S2 TRAINING RUN #4 STARTED (15:56)**: fork+nw=8+pw=0+no_mmap=0 (S1 stable config) + 120 shard blend + iter_402000 resume + seed=1234
+>    - Auto-kill guard at 1.8TB AnonPages (checks every 15s, kills both nodes)
+>    - Monitor log: `/tmp/s2_autokill_fork_nw8.log`
+>    - Train log: `/tmp/s2_train_fork_nw8_v3.log` on .29
+> 5. **PREVIOUS RUN DATA**: fork+nw=8+120shard reached 1.17TB at 28min (killed prematurely). S1 (100shard) stabilized at 666GB. Unknown if 120shard stabilizes under 1.8TB — letting it run this time.
+> 6. **VERDICT PENDING**: If mem stabilizes <1.8TB and step≤7.4s → S2 GO. If mem hits 1.8TB → S2 NOT FEASIBLE with current 120shard layout.
 > 4. **MEMORY MONITOR + WATCHDOG**: `/tmp/s2_mem_monitor_fork_nw8_v2.log` (10s interval) + auto-kill watchdog at AnonPages>1.8TB
 > 5. **MEMORY GROWTH (fork+nw=8+120shard)**:
 >    - t=0min: AnonPages ~15GB (init)
