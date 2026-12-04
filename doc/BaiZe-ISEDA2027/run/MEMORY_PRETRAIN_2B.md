@@ -1,5 +1,9 @@
 WAITING: 0
 
+> 🔴 **2026-12-04 21:30 用户令（Cline 代理下发）· 重开吞吐实验 6 h 限时窗（至 12-05 03:30）**：覆盖 16:50「暂停优化」令，窗口结束即回「仅看护」。**T1 = avg50 step ≤6.99 s（600k）/ T2 = ≤7.40 s（567k）/ T3 = +3h 时点仍未进 7.55 s 即止损恢复**。主攻 **TE 2.16 `CustomRecipe` mixed FP8**（唯一未试、理论能吃 GEMM 570ms+量化 200ms 的路径）；🚫 CUDA Graph（16K 不可用 #4116）、🚫 PT 2.10（动 CUDA13 栈）、🚫 锁频、🚫 零代码旋钮（NVLS/NCCL/CE·RoPE 实测 0 收益，7.80 vs 7.73）。基线 #4133 = 7.74 s / 541k。重启前 **MemAvail > 550G**（当前 500G = 红线，先 `drop_caches`）。mixed 属口径变更 ⇒ 可测、production 不切。全文见 `BAIZE_PRETRAIN_2B_TASK.md` 顶部 🔴 用户令 · 2026-12-04 21:30。
+
+
+
 > 📋 **2026-12-03 用户令 · 安装 torch + TE 并用 blockwise FP8 恢复训练**
 >
 > **当前状态（运维已完成）**：
