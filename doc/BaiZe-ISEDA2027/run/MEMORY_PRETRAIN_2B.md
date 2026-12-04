@@ -133,25 +133,27 @@ WAITING: 0
 > - loss 稳定 ~1.45-1.50
 > - MemAvailable 始终 > 800G，si/so = 0
 
-## 进度快照（#4143 · 2026-12-05 02:19）· WAITING=0
+## 进度快照（#4144 · 2026-12-05 02:33）· WAITING=0
 
 **21:30 令 · 吞吐实验 6h 窗 · 已结束（实验失败 → production 已恢复 #4138/#4139）**
 - mixed FP8 BLOCKED：TE 2.17.1 assertion（DelayedScaling+save_original_input，Mamba2 SSM 需要）⇒ 不可用。详见报告 §20 + daily-memories #4138。
 - production 已恢复：blockwise FP8 · S2 blend · 从 404k 重启（01:00:26 · PID 1736309/.29 + PID 276464/.12）· TE 2.17.1+assertion patch
 - `TODO(BLOCKED: blockwise 上限=541k/7.74s，归因=GEMM 570ms+量化 200ms+功耗墙 0x4 700W TDP)`
 
-**当前看护（02:19 实测 .29 worker.log + .12 SSH 核验）**：
-- iter 404570/700000 · step avg25=7.92s/529k · loss avg10≈1.448 · **0NaN/0skip**（全日志 grep 核验）✅
-- 16 GPU 97-100% util（.29 8卡 688W/1890MHz + .12 8卡 97-100%/517-616W SSH 确认）· LR warmup 中（2.85e-4 · 570/2000=28.5% → peak 1e-3 @ +1430 步≈06:30）
-- .29 MemAvail=538G（>500G 红线 ✅；si/so=0 ✅；较 #4142 的 539G ↓1G 缓降 watching）
-- ⚠️ **.12 内存压力（新发现）**：MemAvail=350G（远低于 .29 538G）· **si/so=12/12 trickle swap**（SwapUsed=1.77G / SwapFree=6.6G）→ 疑为 .12 GPU 功耗偏低（517-616W vs .29 688W）根因；训练仍健康（0NaN/0skip/step 稳定 7.92s），持续监控；若 MemAvail<250G 或 swap 加剧→drop_caches(.12)+降 nw+记 infra 报运维
-- autoqueue 暂停（实验窗 03:30 后恢复）· .12 SSH 密码 ~Dec 6 过期（当前可用）
+**当前看护（02:33 实测 .29 worker.log + .12 SSH 核验）**：
+- iter 404690/700000 · step avg60=7.91s/530k · loss~1.44 · **0NaN/0skip**（全日志 grep 核验）✅
+- 16 GPU 98-100% util（.29 8卡 557-699W/1650-1875MHz + .12 8卡 98-100%/685-700W/1725-1875MHz SSH 确认 · **.12 GPU 功耗已恢复 685-700W** vs #4143 的 517-616W ✅）· LR warmup 中（3.35e-4 · ~660/2000=33% → peak 1e-3 @ +1340 步≈05:30）
+- .29 MemAvail=536G（>500G 红线 ✅；si/so=0 ✅；较 #4143 的 538G ↓2G 缓降 watching）
+- ⚠️ **.12 内存压力持续但 GPU 功耗已恢复**：MemAvail=332G（↓18G vs #4143 350G，>250G 阈值 · si/so trickle si=8 偶发 · SwapUsed=1.7G 稳定 · Free=78G+Cache=471G 可回收）→ 持续监控；若 MemAvail<250G 或 swap 加剧→drop_caches(.12)+降 nw+记 infra 报运维
+- autoqueue 暂停（实验窗 03:30 后恢复）· .12 SSH 密码 ~Dec 6 过期（当前可用）· 406k ckpt ETA~43min
 
 **下一步**：① 看护训练健康（重点盯 .12 内存趋势 + .29 MemAvail 缓降）② 03:30 后恢复 autoqueue（下个 L1 点=410k，ETA≈12-05 14:00）③ research 日报 12-05 建议「linear attention 128K 消融」→ 记待决策，未经授权不动
 **报告**：§20 ✅（report_pretrain_throughput_600k_zh.html · 164KB）
 **体积**：MEMORY ~31KB < 32KB ✅
 
 ---
+
+> 📦 #4144（2026-12-05 02:33, 看护训练健康 · iter=404690 · step avg60=7.91s/530k · loss~1.44 · 0NaN/0skip · .29 MemAvail=536G si/so=0 · ⚠️.12 MemAvail=332G(↓18G) si/so trickle si=8 · .12 GPU功耗恢复685-700W(vs #4143 517-616W) ✅ · 16GPU 98-100% · LR warmup ~660/2000 · autoqueue暂停(03:30后恢复) · 406k ckpt ETA~43min）→ daily-memories/2026-12-05.md
 
 > 📦 #4143（2026-12-05 02:19, 看护训练健康 · iter=404570 · step avg25=7.92s/529k · loss avg10≈1.448 · 0NaN/0skip · .29 MemAvail=538G si/so=0 · ⚠️.12 MemAvail=350G si/so=12/12 trickle swap(GPU功耗偏低517-616W vs .29 688W) watching · 16GPU 97-100% · LR warmup 570/2000 · autoqueue 暂停(03:30后恢复)）→ daily-memories/2026-12-05.md
 
@@ -188,16 +190,7 @@ WAITING: 0
 > 📦 #4126（2026-12-04 19:25, 看护训练健康 · iter=403300 · step avg50=7.92s/529k · loss~1.455 · 0NaN/0skip · MemAvail=507G si=0止稳 · LR warmup 1300/2000）→ daily-memories/2026-12-04.md
 
 > 📦 #4125（2026-12-04 18:59, 看护训练健康 · iter=403110 · step avg12=7.88s/532k · loss~1.454 · 0NaN/0skip · MemAvail=506G si=0止稳 · LR warmup 1110/2000）→ daily-memories/2026-12-04.md
-
-> 📦 #4124（2026-12-04 18:42, 看护训练健康 · iter=402980 · step avg30=7.89s/532k · loss~1.455 · 0NaN/0skip · MemAvail=509G si=36 · LR warmup 980/2000）→ daily-memories/2026-12-04.md
-
-> 📦 #4123（2026-12-04 18:28, 看护训练健康 · iter=402880 · step avg20=7.89s/532k · loss~1.456 · 0NaN/0skip · MemAvail=509G · LR warmup 870/2000）→ daily-memories/2026-12-04.md
-
-> 📦 #4122（2026-12-04 18:17, 看护训练健康 · iter=402790 · step avg30=7.88s/532k · loss~1.457 · 0NaN/0skip · MemAvail=513G · LR warmup 790/2000）→ daily-memories/2026-12-04.md
-
-> 📦 #4121（2026-12-04 18:03, 看护训练健康 · iter=402670 · step avg20=7.87s/533k · loss~1.457 · 0NaN/0skip · MemAvail=509G趋势下行 · LR warmup 670/2000）→ daily-memories/2026-12-04.md
-
-> 📦 #4120（2026-12-04 17:42, 看护训练健康首轮 · iter=402530 · step avg30=7.84s/535k · loss~1.461 · 0NaN/0skip · MemAvail=514G · LR warmup 530/2000）→ daily-memories/2026-12-04.md
+> 📦 #4124–#4120 已归档 daily-memories/2026-12-04.md（看护心跳 iter 402530–402980 · step 7.84–7.89s/532–535k · 0NaN/0skip · MemAvail 506–514G · LR warmup 530–980/2000）
 > 📦 #4119（2026-12-04 17:22, 看护训练健康 · iter=402370 · step avg30=7.81s/537k · loss~1.466 · 0NaN/0skip · MemAvail=514G · LR warmup 370/2000）→ daily-memories/2026-12-04.md
 > 📦 #4118（2026-12-04 16:57, 运维交接首轮回看护 · iter=402180 · step avg17=7.82s/537k · loss~1.48 · 0NaN/0skip · MemAvail=610G · LR warmup 180/2000）→ daily-memories/2026-12-04.md
 > 📦 #4117（2026-12-04 08:48, 训练 3×SIGTERM 崩溃修复+ckpt 路径修复+loss 异常根因(S1 blend)+零代码旋钮盘点 · 运维随后接管做 infra 三件套+重启训练+暂停吞吐优化）→ daily-memories/2026-12-04.md
