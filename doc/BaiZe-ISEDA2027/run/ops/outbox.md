@@ -4577,3 +4577,71 @@ The loop is alive (PID 1272628). The harness code dir seems elsewhere. Let me lo
 [36m[run_commands][0m ls -la /nas_train/app.e0031982/harness/ 2>/dev/null | head -40; find /nas_train/app.e0031982 -maxdepth 4 -name 'launc...
 === DONE 313 | 2026-12-04 22:01:19 ===
 ```
+
+---
+
+## RUN_ID 314 · 2026-12-04 22:18:54 · host=`whag0pgpuap29` · exit=0
+
+**命令**
+```bash
+set -u
+echo "[0] host=$(hostname) date=$(date '+%F %T')"
+[ "$(hostname -I 2>/dev/null | grep -c '10.239.2.29')" -eq 0 ] && { echo "not-.29 skip"; exit 0; }
+REPO=/nas_train/app.e0031982/code/super_intelligence_2035
+RUN=$REPO/doc/BaiZe-ISEDA2027/run
+L=/tmp/baize_harness_loop.log
+
+echo "== A. loop / gateway =="
+echo "  loop_pids=[$(pgrep -f 'baize_harness_loop\.sh' | tr '\n' ' ')] count=$(pgrep -fc 'baize_harness_loop\.sh' 2>/dev/null || echo 0)"
+echo "  proxy9090_listen=$(ss -tln 2>/dev/null | grep -c ':9090') gw_procs=$(pgrep -fc 'gw_proxy\.py' 2>/dev/null || echo 0)"
+echo "  cline=$(ps -eo comm= | grep -cx 'cline') bun=$(ps -eo comm= | grep -cx 'bun')"
+ls -l --time-style=+%F_%T "$L" 2>/dev/null | awk '{print "  log_mtime="$6" size="$5}'
+echo "  new_429=$(grep -ac '429' "$L" 2>/dev/null || echo 0) new_connrefused=$(grep -ac 'ConnectionRefused' "$L" 2>/dev/null || echo 0)"
+echo "  --- log tail 6 ---"
+tail -6 "$L" 2>/dev/null | cut -c1-150
+
+echo "== B. 22:20 令开工迹象 =="
+ls -l --time-style=+%F_%T "$RUN/baize_harness_sentinel.sh" 2>/dev/null | awk '{print "  sentinel: "$6" "$5" bytes"}' || echo "  sentinel: NOT FOUND"
+ls -l --time-style=+%F_%T /tmp/baize_harness_health.jsonl 2>/dev/null | awk '{print "  health_jsonl: "$6" "$5" bytes"}' || echo "  health_jsonl: NOT FOUND"
+
+echo "== C. arm0 进度证据 =="
+for f in $(timeout 25 find /nas_train/app.e0031982 -maxdepth 7 -name 'progress_ablate_0*' -newermt '-3 hours' 2>/dev/null | head -3); do
+  echo "  $f | mtime=$(stat -c %y "$f" 2>/dev/null | cut -c1-19) size=$(stat -c %s "$f" 2>/dev/null)"
+done
+PD=$(timeout 25 find /nas_train/app.e0031982 -maxdepth 7 -type d -name 'predictions_*ablate_0*' -newermt '-3 hours' 2>/dev/null | head -1)
+[ -n "${PD:-}" ] && echo "  pred_dir=$PD files=$(ls "$PD"/*.json 2>/dev/null | wc -l)" || echo "  pred_dir: none(<3h)"
+
+echo "== D. data 侧旁证（.29 本机）=="
+echo "  blend_procs=[$(pgrep -af 'preblend|blend_s2|tokenize_mirror|build_tokenized' 2>/dev/null | awk '{print $1}' | head -4 | tr '\n' ' ')]"
+echo "  py3_count=$(ps -eo comm= | grep -cx 'python3') gpu_util=[$(nvidia-smi --query-gpu=utilization.gpu --format=csv,noheader 2>/dev/null | tr '\n' ' ' | cut -c1-60)]"
+ls -lt --time-style=+%F_%T /tmp/*.log 2>/dev/null | head -3 | awk '{print "  recent_log: "$6" "$7}'
+echo "=== DONE 314 | $(date '+%F %T') ==="
+```
+
+**输出**
+```
+[0] host=whag0pgpuap29 date=2026-12-04 22:18:54
+== A. loop / gateway ==
+  loop_pids=[1272628 1610382 1610383 ] count=3
+  proxy9090_listen=1 gw_procs=2
+  cline=2 bun=0
+  log_mtime=2026-12-04_22:18:43 size=149565
+  new_429=62 new_connrefused=5
+  --- log tail 6 ---
+[2m[thinking] [0m[2mThe[0m[2m command timed out.[0m[2m The sets[0m[2mid background process +[0m[2m sleep 3 +[0m[2m ss[0m[2m might[0m[
+
+Actually, the issue[0m[2m:[0m[2m I[0m[2m background[0m[2med the gw[0m[2m_proxy with `[0m[2m&` but the[0m[2m tool[0m[2m waits[0m[2m f
+The command timed out (likely the background process handling). Let me check if gw_proxy:9100 started.
+[36m[run_commands][0m ss -tln 2>/dev/null | grep ':9100' || echo '9100 NOT listening'; pgrep -af 'gw_proxy.py' | head; tail -10 /tmp/gw_pro...
+   [90m⎿ [0m[2mLISTEN 0      5          127.0.0.1:9100       0.0.0.0:* (+2 more)[0m
+== B. 22:20 令开工迹象 ==
+== C. arm0 进度证据 ==
+  pred_dir: none(<3h)
+== D. data 侧旁证（.29 本机）==
+  blend_procs=[2544238 2544281 ]
+  py3_count=3 gpu_util=[96 % 89 % 96 % 100 % 86 % 96 % 94 % 97 % ]
+  recent_log: 2026-12-04_22:19:37 /tmp/baize_s1_baize2b_master.log
+  recent_log: 2026-12-04_22:19:37 /tmp/baize_s1_baize2b_worker.log
+  recent_log: 2026-12-04_22:19:34 /tmp/gw_proxy_debug.log
+=== DONE 314 | 2026-12-04 22:19:46 ===
+```
