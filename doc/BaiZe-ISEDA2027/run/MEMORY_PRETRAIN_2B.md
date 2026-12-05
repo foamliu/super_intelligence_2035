@@ -1,6 +1,15 @@
-WAITING: 1 — **训练已停，等 data math cross-merge 完成后部署 7src TSV → 从 iter_402000 resume**（用户令 2026-12-05，目标 >600k tok/s）。merge 进度 ~49%（shard 004/9 写入中, ~1.3TB/2.66TB），ETA~18:28。
+WAITING: 1 — **训练已停，等 data math cross-merge 完成后部署 7src TSV → 从 iter_402000 resume**（用户令 2026-12-05，目标 >600k tok/s）。merge 进度 ~49%（shard 004/9 近完成 228GB/247GB, ~1.3TB/2.66TB），ETA~18:28。
 
 > 🔴 **2026-12-04 21:30 用户令 · 吞吐实验 6h 窗 · 已结束（mixed FP8 BLOCKED → production 已恢复 #4138）**。TE 2.17.1 assertion 阻断 mixed FP8，blockwise FP8 上限=541k/7.74s。§20 报告已交付（164KB）。
+
+> 📋 **#4167 心跳（17:08）· 训练已停 · 等 data merge ~49%（shard 004 近完成）· 7src resume 待命**
+>
+> **训练已停（17:08 实测 .12）**：
+> - .12 8 GPU 全空（0% util / 0 MiB）· 无 torchrun/train.sh 进程 · MemAvail 1809G
+> - iter_402000 ckpt ✅（Dec 3 06:00）· 7src TSV 未部署（等 merge 完）
+> - **data math cross-merge 进行中**：PID 3842076 alive, shard 004/9 近完成（228GB/247GB）, ~49% @268MB/s, ETA~18:28
+> - 0 个 .done 文件（merge 未结束）· math_combined s000-s003 verified + s004 写入中
+> - **下一步**：merge 完成 + data 部署 7src TSV 后 → 从 iter_402000 resume S2 → 50 步冒烟（step ≤7.4s / 0 NaN / 0 skip）→ 长跑 ≥2000 步确认 >600k tok/s
 
 > 📋 **#4166 心跳（17:03）· 训练已停 · 等 data merge ~49% · 7src resume 待命**
 >
