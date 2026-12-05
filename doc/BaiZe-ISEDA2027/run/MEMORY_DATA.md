@@ -2,13 +2,13 @@
 
 WAITING: 1
 
-> 🔧 **心跳 · 2026-12-05 (R1796, 22:55) — CODE MERGE 8/10 DONE + s008 ~82%(ETA~23:25) · auto_deploy_v2 alive(PID 1518181, polling 30s) · math DONE · 7src TSV active · 5src TSV ready · pretrain A/B: flash vs fused=0.11s(噪声)→attention backend 非根因 · common.env→flash · .12 healthy(MemAvail 1.8TB/Anon 9.6GB) · .29 GPUs all idle · ckpt=iter_402000 · WAITING:1(code merge async, ETA~23:25)**
+> 🔧 **心跳 · 2026-12-05 (R1797, 23:02) — CODE MERGE 9/10 DONE + s009 started(332GB, ETA~23:20) · auto_deploy_v2 alive(PID 1518181, polling 30s) · math DONE · 7src TSV active · 5src TSV ready · pretrain A/B: flash vs fused=0.11s(噪声)→attention backend 非根因 · common.env→flash · .12 healthy(MemAvail 1.8TB/Anon 9.4GB) · .29 GPUs all idle · ckpt=iter_402000 · WAITING:1(code merge async, ETA~23:20)**
 
-> **R1796 巡检 (2026-12-05 22:55) — code merge s008 82% + pretrain A/B 结果 + auto_deploy_v2 polling**：
+> **R1797 巡检 (2026-12-05 23:02) — code merge 9/10 + s009 started + auto_deploy_v2 polling**：
 >
-> **Code merge (22:55)**：PID 486648 alive (elapsed ~11134s). 8/10 complete (s000-s007 .bin+.idx+.json verified). s008 in progress (.bin=271GB/351.7GB≈77%, copying cc_02_02 done@22:51, cc_05+cc_09 pending). avg ~23 min/shard @ 312MB/s. **ETA ~23:25** (s008~23:00, s009~23:25). No .fail. 3.1TB/3.73TB=83%.
+> **Code merge (23:02)**：PID 486648 alive (elapsed ~11503s). 9/10 complete (s000-s008 .bin+.idx+.json all verified PASS). s009 (LAST shard) just started at 23:01:53, target 332GB, currently ~3GB. At ~310MB/s, **ETA ~23:20** (~18 min copy + verify). No .fail. 3.41TB/3.73TB=91%.
 >
-> **auto_deploy_v2 (22:55)**：PID 1518181 alive (elapsed ~3401s), polling 30s. bins=9/10 idxs=8/10. Will auto-deploy 5src when 10/10+process exit. Does NOT restart training (per user令 ③).
+> **auto_deploy_v2 (23:02)**：PID 1518181 alive (elapsed ~3636s), polling 30s. bins=9/10 idxs=8/10. Will auto-deploy 5src when 10/10+process exit. Does NOT restart training (per user令 ③).
 >
 > **Pretrain A/B test (#4187)**：flash 8GPU avg20-50=14.96s vs fused=15.07s → diff=0.11s(**噪声级**). ❌ **attention backend 非 S1→S2 0.8s 差距根因**. 投影 16GPU: flash~7.48s / fused~7.54s (vs production 7.81s, 2节点开销~0.3s). common.env 已改 flash（稳定性变更）. 7src smoke on .29 aborted during init (NCCL abort, no step data). .29 GPUs all idle.
 >
@@ -39,7 +39,9 @@ WAITING: 1
 > 4. **web 是否需动**: No. Web 3 sources (en_v1_4=16shard / ufw_l1=10 / ufw_zh=4) remain separate in both 7src and 5src. Merging web would add ~1h+ for en_v1_4 (largest source) with no memory benefit beyond 5src. 5src (475GB Anon) already well below S1's 666GB. Web merge not needed.
 > 5. **部署交接**: No异议. Code merge completes (~23:28) → auto_deploy_v2 auto-deploys 5src TSV (backup 7src + cp 5src + gen_blend --verify) → prints pretrain instructions → notify pretrain/ops to ssh .29 restart train.sh s1 from iter_402000 + 50步冒烟 (step ≤7.4s). data deploys TSV, pretrain restarts training.
 >
-> **Next**：merge completes (~23:28) → auto_deploy_v2 auto-deploys 5src TSV → verify → notify pretrain ssh .29 restart train.sh s1.
+> **Next**：s009 completes (~23:20) → auto_deploy_v2 auto-deploys 5src TSV → verify → notify pretrain ssh .29 restart train.sh s1.
+
+> 📦 R1796 巡检已归档 → `daily-memories-data/2026-12-05.md`（code merge 8/10 + pretrain A/B flash vs fused）
 
 > **R1790 巡检 (2026-12-05 22:08) — auto_deploy v2 fix + 5src TSV verified**：
 > - 🔧 auto_deploy_5src.sh v1 had bug (missing --tok-root for gen_blend.py). Created v2 (PID 1518181) with fix, did NOT modify v1 (avoid bash incremental-read crash per user令).
