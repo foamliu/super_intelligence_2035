@@ -2,7 +2,7 @@
 
 WAITING: 1
 
-> 🔧 **心跳 · 2026-12-05 (R1770, 20:24) — ✅ data 已接管 code merge 主导权（用户令 20:1x）· CODE MERGE RUNNING (PID 486648, s000 DONE 397GB + s001 DONE 415GB + s002 22GB in progress, 2/10 .bin+.idx complete, ~835GB/3.9TB=21%, rate declining s000=11min→s001=22min, ETA ~23:00-23:30) · auto_deploy_5src.sh (PID 883013, healthy, polling 30s, will auto: verify→gen_blend→backup 7src→deploy 5src TSV) · pretrain loop DEAD on .12 (需 ops 重启) · 7src FAIL(7.81s avg>7.4s, pretrain 观察到 blend 结构本身有额外开销, 内存非唯一瓶颈) · 5src TSV ready(5src/50shard/4:4:2) · math merge DONE(10/10,730B tok/2.66TB) · GPUs ALL IDLE · ckpt=iter_402000 · ⚠️ 不改 auto_deploy_5src.sh 须与 pretrain 协调 · WAITING:1(code merge async)**
+> 🔧 **心跳 · 2026-12-05 (R1771, 20:29) — CODE MERGE RUNNING (PID 486648, 3/10 .bin done: s000=370GB✅ s001=387GB✅ s002=150GB/439GB in progress, 935GB/3.73TB=25%, rate ~300MB/s declining, ETA ~23:00) · auto_deploy_5src.sh (PID 883013, healthy, polling 30s, auto: verify paths→gen_blend --verify→backup 7src→deploy 5src TSV) · 5src TSV all 5 paths verified ✅ (en_v1_4=16bin, ufw_l1=10bin, ufw_zh=4bin, code_combined=3/10bin in progress, math_combined=10/10bin ✅) · pretrain loop DEAD on .12 (需 ops 重启) · 7src FAIL(7.81s avg>7.4s) · GPUs ALL IDLE · ckpt=iter_402000 · /nas_user 27TB free · ⚠️ 不改 auto_deploy_5src.sh 须与 pretrain 协调 · WAITING:1(code merge async)**
 
 > **R1761 巡检 (2026-12-05 19:17) — 运维征询5问 + code merge 启动**：
 >
