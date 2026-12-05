@@ -2,19 +2,20 @@
 
 WAITING: 1
 
-> 🔧 **心跳 · 2026-12-06 (R1835, 03:15) — 训练已停(pretrain torch2.8.0回归准备) · 5src TSV active(md5=2070b0✅) · D2 prolong(PID991572,.bin=17.7G/input68G,~3.2h)+wholebooks(PID991685,.bin=17.5G/input45G,~3.2h)分词中(无.idx/.done,ETA~1-3h) · .12 Anon=30G/MemAvail=1.86T · /nas_user 79%(25T) · /nas_train 89%(25T) · data merge/TSV全部DONE · D2 4/6 done · D2异步运行中→WAITING:1(30min睡)**
+> 🔧 **心跳 · 2026-12-06 (R1836, 03:20) — 训练已停(pretrain torch2.8.0回归准备) · 5src TSV active(md5=2070b0✅) · D2 prolong(PID991572,.bin=17.1G/input64G,~3.3h)+wholebooks(PID991685,.bin=17.0G/input43G,~3.3h)分词中(无.idx/.done,ETA~1-3h) · .12 Anon=30G/MemAvail=1.86T · /nas_user 79%(25T) · /nas_train 89%(25T) · data merge/TSV全部DONE · D2 4/6 done · D2异步运行中→WAITING:1(30min睡)**
 
-> **R1835 (2026-12-06 03:15) — 巡检：D2分词正常推进，训练已停，无异常，设WAITING:1(异步任务running)**：
-> - 无 torchrun/train.sh 进程 → 训练已停（.29 8GPU + .12 8GPU 全部 0% util / 0 MiB）
-> - D2 prolong: PID 991572 alive (~3.2h, RSS 17.7GB), .bin=17.7GB growing (input 68.3GB), no .idx/.done, ETA~1-3h
-> - D2 wholebooks: PID 991685 alive (~3.2h, RSS 5.8GB), .bin=17.5GB growing (input 45.2GB), no .idx/.done, ETA~1-3h
+> **R1836 (2026-12-06 03:20) — 巡检：D2分词正常推进，训练已停，无异常，设WAITING:1(异步任务running)**：
+> - 无 torchrun/train.sh 进程 → 训练已停（16 GPU 全 0% util / 4 MiB）
+> - D2 prolong: PID 991572 alive (~3.3h, RSS 17.7GB), .bin=17.1GB growing (input 64GB), no .idx/.done, ETA~1-3h
+> - D2 wholebooks: PID 991685 alive (~3.3h, RSS 5.9GB), .bin=17.0GB growing (input 43GB), no .idx/.done, ETA~1-3h
 > - 5src TSV md5=2070b0c5... ✅（active = 5src 版，50 shard / 5 source / 4:4:2）
 > - math merge DONE(10shard/2.66T/730.3B tok) · code merge DONE(10shard/3.73T/1.03T tok)
-> - 7src+120src backups 存在 · .12 Anon=30GB/MemAvail=1.86TB · /nas_user 79%(25T) · /nas_train 89%(25T) · 磁盘正常
+> - .12 Anon=30GB/MemAvail=1.86TB · /nas_user 79%(25T) · /nas_train 89%(25T) · 磁盘正常
+> - pretrain 侧：TE v2.12 编译中 @.29，完成后停训→50步冒烟(py308_venv/torch2.8.0/blockwise FP8/5src/iter_402000 resume)，data 侧不干预
 > - data 侧无阻塞；D2 完成后做 pre-blend + blend 生成
 > - **设 WAITING:1**：D2 异步分词 running，data 无其他任务，30min 后再巡检
 
-> 📦 R1818~R1834 心跳已归档 → `daily-memories-data/2026-12-06.md`（巡检全绿，无新信息）
+> 📦 R1818~R1835 心跳已归档 → `daily-memories-data/2026-12-06.md`（巡检全绿，无新信息）
 
 > **R1829 (2026-12-06 02:38) — 巡检：D2分词正常推进，无异常，设WAITING:1(异步任务running)**：
 > - 无 torchrun/train.sh 进程 → 训练已停（pretrain torch 2.8.0 回归准备中）
