@@ -4227,3 +4227,41 @@ WAITING: 0 · DEBT: 0 · r2199 LIVE-UPGRADE eval 轮 3 候选评估(0 改造, �
 - **r2235** 止损复核+释体积: r2234 后 ~5min 无变化, scan 仍 20261204, forge 0 条, Lite pending=0(13 DONE/28 NA/2 NA_VISION/2 SKIP); 归档 r2229-r2233 5 行止损流水
 
 2 轮均为 r2228(DominoPVTsweep-001 LIVE-UPGRADE)之后的外部无变化止损复核, 无 case/check/判分变更, 无 live_eval_changes 登记. 归档以释 MEMORY 体积回 32KB 软限内.
+
+## 归档批次 r2237-释体积（2026-12-06）
+
+r2198-r2228 共 ~30 行 inline 流水指针（含 r2228 DominoPVTsweep / r2217 SpiceClosureExtract / r2216 VerilogDriveFsmBlock / r2215 CellMap / r2213 GenSPv2 / r2212 SaNPTrannoiseFix / r2210 FinesimMcConvert / r2209 DecoderNetlistGen / r2208 WvAcReportGen / r2207 OPT池收口 / r2205 通病C / r2204 通病B/D / r2203 InvCSOpt / r2202 SpiceDeckGen / r2201 eval / r2200 造题止损 / r2199 eval / r2198 WvLauncherFix 等，含已归档指针重复行与截断 artifact 行）整体搬离 MEMORY 以释体积回 32KB 软限内。各轮详情见对应 daily_D_2026-12-05/06_r2*.md 及既有归档批次「r2201/r2207/r2227-释体积」。搬离原文：
+
+> r2228 流水原文见 daily_D_2026-12-06_r2228.md（LIVE-UPGRADE DominoPVTsweep-001 real FineSim 通病A, judge_layers [L0,L1]→[L0,L1,L2.live], k_check 15→18, L2.live D 21→22）
+> r2226 流水原文已归档 → ARCHIVE_OPERATOR_DESIGNFLOW_D.md「归档批次 r2227-释体积」（NA verdict 口径纠错 SpStimGen-001, 详见 daily_D_2026-12-06_r2226.md）
+> r2225 流水原文已归档 → ARCHIVE_OPERATOR_DESIGNFLOW_D.md「归档批次 r2227-释体积」（PEND_IMPL 收口 FifoTbStimGen-001 check_live, 详见 daily_D_2026-12-06_r2225.md）
+> r2224 流水原文已归档 → ARCHIVE_OPERATOR_DESIGNFLOW_D.md「归档批次 r2227-释体积」（eval 轮发现漏网通病A候选 FifoTbStimGen, 详见 daily_D_2026-12-06_r2224.md）
+> > r2217  流水原文见 daily_D_2026-12-05_r2217.md（r2217 LIVE-UPGRADE SpiceClosureExtract-001 加 L2.live real FineSim 通病A+SPEC-FIX: trace dsgao@hfhds201 mc273 ran FineSim f…）
+> > r2216  流水原文见 daily_D_2026-12-05_r2216.md（r2216 LIVE-UPGRADE VerilogDriveFsmBlock-001 加 L2.live + 通病A: trace mike@hfeg0pkn003 mc401 ran VCS-AMS+PrimeSim 混合信号协仿开发 …）
+> > r2215  流水原文见 daily_D_2026-12-05_r2215.md（r2215 LIVE-UPGRADE CellMap-001 加 L2.live + SPEC-FIX 通病A(通病A + SPEC-FIX ref cell_mapper 丢端口声明): trace e0039602@hfeg0plg85…）
+> > r2215  流水原文见 daily_D_2026-12-05_r2215.md（r2215 LIVE-UPGRADE CellMap-001 加 L2.live + SPEC-FIX 通病A: trace e0039602@hfeg0plg85 mc661 ran Verilog sim, benchmark 简化成纯…）
+> > r2214  流水原文见 daily_D_2026-12-05_r2214.md（r2214 LIVE-UPGRADE eval 轮 6 NA + GrDecPwrSwitchTbGen .75 probe: forge 队列空, 从 pending 91 筛 trace 跑过真 hspice/finesim/vcs 候…）
+> > r2213b  流水原文见 daily_D_2026-12-05_r2213b.md（r2213b LIVE-UPGRADE eval PwrIremCfgFix-001 判 NA（.75 probe 实证，与 r2213 GenSPv2 升级并行轮）: 通病A候选——trace e0014566@hfeg0pkn004 m…）
+> > r2213  流水原文见 daily_D_2026-12-05_r2213.md（r2213 LIVE-UPGRADE GenSPv2-001 加 L2.live + SPEC-FIX 通病A: trace reedchen@hfeg0pkn004 mc=163 ran real FineSim 9 PVT corner…）
+> > r2212  流水原文见 daily_D_2026-12-05_r2212.md（r2212 LIVE-UPGRADE SaNPTrannoiseFix-001 加 L2.live + SPEC-FIX 通病A: trace ming1w@hfeg0pkn005 跑 FineSim+PrimeSim HSPICE 验 S…）
+> > r2210  流水原文见 daily_D_2026-12-05_r2210.md（r2210 LIVE-UPGRADE FinesimMcConvert-001 加 L2.live + SPEC-FIX 通病A: .75 probe 实测 FineSim REJECT .dc var gauss 0 1 N 语法("in…）
+> > r2209  流水原文见 daily_D_2026-12-05_r2209.md（r2209 LIVE-UPGRADE DecoderNetlistGen-001 加 L2.live real HSPICE truth-table sim: 行为 Shichman-Hodges L=1 模型注入 invLx1/nand3…）
+> > r2208  流水原文见 daily_D_2026-12-05_r2208.md（r2208 LIVE-UPGRADE WvAcReportGen OPT 收口 NA, .75 probe 实测 WaveView 真导出格式 vs 合成格式不兼容 + 无 CLI）
+…）
+> > r2207  流水原文见 daily_D_2026-12-05_r2207.md（r2207 LIVE-UPGRADE OPT 池收口: 8 OPT 全 .75 probe 确认 NA, 6 候选评估 IOBufTune/IOBufParamTune/BitcellMcSpGen/CTLEAcMetric/GrDecPw…）
+> r2205 流水原文已归档 → ARCHIVE_OPERATOR_DESIGNFLOW_D.md「归档批次 r2207-释体积」（r2205 通病C 全 D 自查+12 case 修复, 详见 daily_D_2026-12-05_r2205.md）
+> r2203 流水原文已归档 → ARCHIVE_OPERATOR_DESIGNFLOW_D.md「归档批次 r2207-释体积」（r2203 LIVE-UPGRADE InvCSOpt-001 加 L2.live, 详见 daily_D_2026-12-05_r2203.md）
+> > r2202  流水原文见 daily_D_2026-12-05_r2202.md（r2202 LIVE-UPGRADE SpiceDeckGen-001 加 L2.live real hspice + behavioral MOS model）
+…）
+> r2204 流水原文已归档 → ARCHIVE_OPERATOR_DESIGNFLOW_D.md「归档批次 r2207-释体积」（r2204 通病B/D 自查+4 case 修复, 详见 daily_D_2026-12-05_r2204.md）
+> > r2202  流水原文见 daily_D_2026-12-05_r2202.md（r2202 LIVE-UPGRADE 执行轮: SpiceDeckGen-001 加 L2.live）
+…）
+> > r2201  流水原文见 daily_D_2026-12-05_r2201.md（r2201 LIVE-UPGRADE eval 轮 11 候选评估 10 NA + 1 OPT）
+…）
+> r2200 流水原文已归档 → ARCHIVE_OPERATOR_DESIGNFLOW_D.md「归档批次 r2207-释体积」（r2200 造题轮 0 case 选料止损, 详见 daily_D_2026-12-05_r2200.md）
+> > r2199  流水原文见 daily_D_2026-12-05_r2199.md（r2199 LIVE-UPGRADE eval 轮 3 候选 NA）
+…）
+> r2199 流水原文已归档 → ARCHIVE_OPERATOR_DESIGNFLOW_D.md「归档批次 r2207-释体积」（r2199 LIVE-UPGRADE eval 3 候选 NA, 详见 daily_D_2026-12-05_r2199.md）
+> > r2198  流水原文见 daily_D_2026-12-05_r2198.md（r2198 造题轮 WvLauncherFixProduce-001 全green新case）
+…）
+> r2149-r2198 流水原文已归档 → ARCHIVE_OPERATOR_DESIGNFLOW_D.md「归档批次 r2201-释体积」（r2198 WvLauncherFix / r2197 WvToggleCount / r2196 TmplCellClassifyRenumber / r2195 EyeDiamondOpeningMeasure / r2194-r2149 各 case 详见各 daily_D_*.md）
