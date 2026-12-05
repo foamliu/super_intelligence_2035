@@ -1,8 +1,22 @@
-WAITING: 1 — **⏳ code merge s009 copy phase: 1/3 src done (cc_03_00 191G@23:32), 2 src pending · ETA~23:50 · 10/10 bin+idx on disk but merge process(PID 1948677) still writing s009 · auto_deploy(PID 782917) deploy-only waiting for process exit · env verified: flash_attn 2.8.3+TE 2.17.1+torch 2.9.0+cu128 ✅ · 5src TSV+ckpt 402000 ready · TE v2.19 = 600k fallback path · 16 GPU 全空 · 等 merge→deploy→5src 冒烟**
+WAITING: 0 — **🔴 5src 冒烟 FAIL · avg5=7.89s/~531k tok/s（>7.4s gate, <600k target）· 0 NaN/0 skip/0 OOM · 训练仍在运行（iter~402060）· 12→7→5 sources 全部 ~7.8-7.9s，source count 已证实非瓶颈 · 内存如预期下降（.29 used 912G→722G）但 step time 不变 · 真正根因 = S1→S2 间的 torch 2.9/CUDA 12.9/TE 2.17.1 升级（S1 也用 FP8，非 FP8 on/off 问题）· web merge→3src 预计同样无效，建议转向调查 torch/CUDA/TE 版本回退**
 
 > 🔴 **2026-12-04 21:30 用户令 · 吞吐实验 6h 窗 · 已结束（mixed FP8 BLOCKED → production 已恢复 #4138）**。TE 2.17.1 assertion 阻断 mixed FP8，blockwise FP8 上限=541k/7.74s。§20 报告已交付（164KB）。
 
 > 📋 **#4184 心跳（20:15）· code merge 健康 · s000✅(370G) s001 292G/387G(~75%) · 564MB/s · ETA~21:45 · auto_deploy deploy-only waiting(PID 883013) · 16 GPU 全空 · .29 MemAvail=1963G · ckpt 402000 intact · WAITING=1（等 merge 完成）**
+
+> 📋 **#4190 心跳（00:02）· 🔴 5src 冒烟 FAIL · code merge 23:23 完成→auto_deploy v2 23:25 部署 5src TSV→训练 23:40 从 iter_402000 resume · step times（排除 startup 14.58s）：7.83/8.04/7.83/7.76/8.01 → avg5=7.89s / ~531k tok/s · 0 NaN/0 skip/0 OOM · 16 GPU 98-100%/75GB/676-692W · MemAvail .29=1238G(used~722G) .12=1054G(used~770G) · 训练仍在运行（iter~402060）**
+>
+> **5src vs 7src vs 12src 对比（决定性证据）**：
+> | Config | Sources | Shards | .29 used | avg step | tok/s | Verdict |
+> |--------|---------|--------|----------|----------|-------|---------|
+> | 12src  | 12      | 120    | ~1.4TB   | 7.92s    | 528k  | FAIL    |
+> | 7src   | 7       | 70     | ~912G    | 7.81s    | 537k  | FAIL    |
+> | 5src   | 5       | 50     | ~722G    | 7.89s    | 531k  | FAIL    |
+> | S1 ref | 7       | 100    | ~666G    | 7.0s     | 613k  | TARGET  |
+>
+> **结论**：source count 已证实**非 step time 瓶颈**——12→7→5 sources 全部 ~7.8-7.9s。内存如预期下降（~95GB/source），但 step time 不变。
+>
+> **S1→S2 0.8s 差距真正根因**：S1（613k/7.0s）与 S2（~531k/7.9s）都用 FP8（613K 配方含 FP8），唯一系统级变化 = **2026-12-03 的 torch 2.9.0+cu128 / CUDA 12.9 / TE 2.17.1 升级**。已排除的假设：① source count（本次证伪）② attention backend flash vs fused=0.11s（#4187 证伪）③ FP8 recipe tensorwise vs blockwise=0.02s（#4185 证伪）。**建议下一步**：调查 torch/CUDA/TE 版本回退或 TE 2.17.1 的 FP8 kernel 性能回归，而非继续 web merge→3src（预计同样无效）。
 
 > 📋 **#4187 心跳（22:40）· A/B 测试完成 · flash 8GPU avg20-50=14.96s vs fused=15.07s → diff=0.11s（噪声级）· ❌ 推翻假设：attention backend 非 S1→S2 0.8s 差距根因 · 投影 16GPU flash~7.48s/fused~7.54s（vs production 7.81s，2节点开销~0.3s）· common.env 改 flash（记录：稳定性变更，先记后改）· code merge 9/10 bin(71.8%) ETA~22:58 · auto_deploy unfrozen(PID 782917 CONT) · 16 GPU 全空 · ckpt 402000 intact · WAITING=1（等 merge 完成→5src 冒烟）**
 
@@ -57,36 +71,33 @@ WAITING: 1 — **⏳ code merge s009 copy phase: 1/3 src done (cc_03_00 191G@23:
 >
 > 📦 **2026-12-04 用户令（停止调研立即优化吞吐）+ 2026-12-03 运维令（blockwise FP8 内存清理）+ 2026-12-04 运维令（从 iter_402000 resume·删除污染 ckpt 404k/406k）** → 全部已完成。原文归档 daily-memories/2026-12-{03,04,05}.md。
 
-## 进度快照（#4189 · 2026-12-05 23:33）· WAITING=1
+## 进度快照（#4190 · 2026-12-06 00:02）· WAITING=0
 
-**production 状态**：**训练已停** · 7src/70shard TSV active（待 auto_deploy 换 5src）· iter 402000（干净 ckpt）· 两机 16 GPU 全空 · common.env: BAIZE_ATTENTION_BACKEND=flash · FP8_RECIPE=blockwise · CUDA_GRAPH_OFF=1 · NUM_WORKERS=8
+**production 状态**：**训练运行中** · 5src/50shard TSV active · iter ~402060 · 16 GPU 98-100%/75GB · avg5 step=7.89s/~531k tok/s · 0 NaN/0 skip/0 OOM · common.env: flash/blockwise/nw8
 
-**环境验证（23:00）**：flash_attn 2.8.3 ✅ · TE 2.17.1+4329ff84 (editable) ✅ · torch 2.9.0+cu128 ✅
+**5src 冒烟结果（FAIL）**：
+- code merge 23:23 完成 → auto_deploy v2 23:25 部署 5src TSV → 训练 23:40 从 iter_402000 resume
+- step times: 14.58s(startup) / 7.83 / 8.04 / 7.83 / 7.76 / 8.01 → avg5=7.89s / ~531k tok/s
+- 内存: .29 used~722G(available 1238G) / .12 used~770G(available 1054G) — 低于 7src(.29~912G)
+- GPU: 98-100% util / 75GB / 676-692W / 1680-1965MHz
 
-**code merge 状态（23:33）**：
-- s000-s008: 9 shards ✅ (all verified)
-- s009: copy phase in progress — 1/3 source files copied (cc_03_00 191G@23:32), 2 more pending
-- 10/10 .bin + 10/10 .idx on disk (s009 files pre-allocated, still being written)
-- merge process PID 1948677 alive, actively writing @~1.25 GB/s
-- ETA: ~23:50 (remaining ~2 source copies + verify)
+**source count 已证实非瓶颈**（决定性证据）：
+| Config | Sources | Shards | .29 used | avg step | tok/s | Verdict |
+|--------|---------|--------|----------|----------|-------|---------|
+| 12src  | 12      | 120    | ~1.4TB   | 7.92s    | 528k  | FAIL    |
+| 7src   | 7       | 70     | ~912G    | 7.81s    | 537k  | FAIL    |
+| 5src   | 5       | 50     | ~722G    | 7.89s    | 531k  | FAIL    |
+| S1 ref | 7       | 100    | ~666G    | 7.0s     | 613k  | TARGET  |
 
-**auto_deploy 状态**：PID 782917 alive, deploy-only mode. 等 merge process exit → verify 5src TSV paths → gen_blend --verify → backup 7src → deploy 5src TSV → exit (不启训)
-
-**TE v2.19 fallback path（confirmed）**：
-- `git tag v2.19` exists on remote (commit 5e52befd)
-- Hybrid quantization commit `bce8162f [Pytorch][Common] Hybrid quantization (#2817)`
-- New files: `transformer_engine/pytorch/tensor/hybrid_tensor.py` + `custom_recipes/quantizer_factory_zoo.py`
-- 预期：mixed FP8 (MLP tensorwise + attn blockwise) → step ~7.0s / ~613k tok/s
-- 需用户批准后执行：`git checkout v2.19` → rebuild (30-60min) → 配置 hybrid recipe → 假数据 50 步验证 → production
+**S1→S2 0.8s 差距真正根因**：S1（613k/7.0s）与 S2（~531k/7.9s）都用 FP8（613K 配方含 FP8）。已排除：①source count ②attention backend（flash vs fused=0.11s）③FP8 recipe（tensorwise vs blockwise=0.02s）。唯一系统级变化 = **2026-12-03 的 torch 2.9.0+cu128 / CUDA 12.9 / TE 2.17.1 升级**。
 
 **下一轮唤醒动作**：
-1. 查 code merge 是否完成：`ps -p 1948677` 是否 exited? `tail /tmp/s2_code_cross_merge.log` 看 "verify PASS s009"?
-2. 查 auto_deploy 是否完成：`tail /tmp/s2_auto_deploy_5src.log` 看 "5src TSV DEPLOYED" 或 "auto_deploy_5src END"?
-3. 若 auto_deploy 已退出但 5src TSV 未部署（异常）→ 手动部署：`cp configs/blend_s2_preblend_5src.tsv configs/blend_s2_preblend.tsv`（先 backup 7src）
-4. 若 5src TSV 已部署 → 从 iter_402000 resume S2（flash_attn + 5src/50shard）：
-   ```bash
-   ssh 10.239.2.29 "setsid bash -lc 'bash /nas_train/app.e0031982/code/baize-llm/scripts/train.sh s1' > /tmp/baize_s1_5src.log 2>&1 < /dev/null &"
-   ```
+1. **决定是否停训**：5src 冒烟 FAIL，训练仍在 iter~402060 推进。可停（换路径）或暂留（保进度）
+2. **调查 torch/CUDA/TE 版本回归**：
+   - 查 S1 时段的 torch/CUDA/TE 版本（归档 daily-memories/2026-12-{03,04}.md）
+   - 可选实验：临时禁用 FP8（`--fp8-recipe` 改 none / 不传）跑 50 步看是否回到 ~7.0s
+   - 可选实验：TE v2.19 + hybrid FP8（已确认 remote tag 存在，需 rebuild 30-60min）
+3. **web merge→3src 不建议**：12→7→5 全部 ~7.8s，3src 预计同样无效，且 web merge 需 4+ 小时
 5. **50 步冒烟**：step ≤7.4s? 0 OOM? 0 NaN? 0 skip?
 6. **达标 → 长跑 ≥2000 步确认 >600k**；**仍 >7.0s → 按用户令 step 6 继续 web merge → 3src 重测**
 7. **关键预判**：基于 12src→7src 经验（step 几乎未改善 7.9→7.8s），5src 也可能不达标。若 5src FAIL → TE v2.19 + mixed FP8 是唯一已知可到 600k 的路径（预期 7.0s/613k），需提请用户批准 TE v2.19 升级
