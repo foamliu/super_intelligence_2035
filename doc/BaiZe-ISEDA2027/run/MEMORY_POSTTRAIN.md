@@ -6,28 +6,29 @@
 WAITING: 0
 
 
-> 🔴 **wake923（2026-12-05 19:30 · GLM-4-9B UP✅ + Qwen4 vLLM 不兼容 + 隧道仍 DOWN · eval BLOCKED）**：
+> 🔴 **wake924（2026-12-05 19:4x · 隧道:3333仍DOWN(第6轮) + Qwen2.5-Coder-14B下载中 · eval BLOCKED）**：
 > **本轮目标**：继续 2026-12-05 16:5x 用户令「扩展 survey：加大模型」。
 >
-> **实测（19:30）**：
-> 1. **隧道 :3333 仍 DOWN**（Connection refused）— 需运维从 Windows 11 侧运行 `tunnel.ps1` 重启中继。已持续 >2h。直接 SSH 10.251.36.15:22 也 timeout（防火墙挡）。
-> 2. **GLM-4-9B :8096 UP✅**（NEW！wake922 时还在 D-state 加载，现已完成）：B1 验证 id=glm-4-9b-chat root=/nas_data/.../glm-4-9b-chat，PID3061311 alive 2852s，GPU5=38141MiB，vLLM 0.33.0 + hermes parser + --max-model-len 32768。
-> 3. **Qwen3.8-27B :8099 UP✅**（root SGLang TP4，B1 已验，可消费 API 做评测）。
-> 4. **Qwen4-35B-A3B-FP8 BLOCKED**：vLLM 0.33.0 registry **无** `Qwen4MoeForConditionalGeneration`（仅有 `Qwen4ExpForConditionalGeneration`）⇒ vLLM 无法 serve。模型 config architecture=`Qwen4MoeForConditionalGeneration` model_type=`qwen4_moe`，vLLM registry 全库 grep 无匹配。需 SGLang 或 vLLM 升级，本线无可行路径（root SGLang /opt/sglang 不可访问）。
+> **实测（19:43）**：
+> 1. **隧道 :3333 仍 DOWN**（第 6 轮确认）。所有沙盒端口 8664-8669/8653 全 CLOSED。直接 SSH 10.251.36.15:22 也 timeout。隧道由 Windows 11 侧 `tunnel.ps1` 建立（`/nas_data/app.e0031982/code/dual-nix-tunnel/tunnel.ps1`），.17 无法自行重启。
+> 2. **GLM-4-9B :8096 UP✅**（B1已验，PID3061311，GPU5=38141MiB）。
+> 3. **Qwen3.8-27B :8099 UP✅**（root SGLang TP4，可消费 API）。
+> 4. **Qwen4-35B-A3B-FP8 BLOCKED**（vLLM 0.33.0 不支持 Qwen4Moe 架构；sglang 未安装在 posttrain venv）。
 > 5. **已就绪服务**：MCP :18888 UP✅ / RAG :9003 UP✅(GPU4 8GB) / GLM-4-9B :8096 UP✅ / Qwen3.8-27B :8099 UP✅。GPU7=0MiB 空闲。
-> 6. **load avg=178**（root SGLang 4×~85% + kangyi node + NFS kworker，非本线造成）。
+> 6. **Qwen2.5-Coder-14B-Instruct 下载已启动**（setsid daemon，HF proxy，目标 `/nas_data/app.e0031982/models/Qwen2.5-Coder-14B-Instruct`，14B fp16≈28GB，下载中）。
 >
 > **infra blocker（eval 无法执行的根因，非本线可控）**：
-> - 🔴 隧道 :3333 DOWN >2h → 沙盒 run_code 不可用 → run_eval.py 无法评分 → eval 全 0%(infra)（铁律2 不跑）。隧道由 Windows 11 侧 `tunnel.ps1` 建立，.17 无法自行重启。
+> - 🔴 隧道 :3333 DOWN >3h → 沙盒 run_code 不可用 → run_eval.py 无法评分 → eval 全 0%(infra)（铁律2 不跑）。
 >
 > **下一步（待 infra 解除）**：
-> ① 🔴 **需运维重启隧道**（Windows `.\tunnel.ps1`）→ **立即起 Qwen3.8-27B 1-run eval**（:8099 就绪）+ **GLM-4-9B 1-run eval**（:8096 就绪）— 两个模型均可立即 eval
-> ② Qwen4-35B-A3B：需 vLLM 升级或 SGLang 安装（vLLM 0.33.0 不支持 Qwen4Moe），标记 `BLOCKED(vLLM不支持Qwen4Moe)`
-> ③ 全部完成→更新 `reports/report_model_survey_zh.html`
+> ① 🔴 **需运维重启隧道**（Windows `.\tunnel.ps1`）→ 立即起 Qwen3.8-27B + GLM-4-9B 1-run eval（两个均就绪）
+> ② Qwen2.5-Coder-14B 下载完成后 → vLLM serve GPU7:8095（14B fp16≈28GB<46GB 单卡）→ 1-run eval
+> ③ Qwen4-35B-A3B BLOCKED(vLLM不支持Qwen4Moe)
+> ④ 全部完成→更新 `reports/report_model_survey_zh.html`
 >
-> **状态**：隧道 DOWN 持续(第 5 轮 standby)。GLM-4-9B :8096 + Qwen3.8-27B :8099 均就绪待隧道。Qwen4 BLOCKED(vLLM不兼容)。未碰 GPU0-3/6 / 未 kill 别线。**本轮进展**：GLM-4-9B 加载完成(B1✅) + Qwen4 兼容性诊断(BLOCKED)。
+> **状态**：隧道 DOWN 持续(第 6 轮)。GLM-4-9B :8096 + Qwen3.8-27B :8099 均就绪待隧道。Qwen2.5-Coder-14B 下载中。Qwen4 BLOCKED。未碰 GPU0-3/6 / 未 kill 别线。**本轮进展**：确认隧道仍DOWN + 启动 Qwen2.5-Coder-14B 下载。
 >
-> 📦 **wake922（2026-12-05 19:17 · GLM-4-9B D-state+隧道DOWN · 被 wake923 取代）**→ 原文见 daily-memories-posttrain/2026-12-05.md。**要点**：GLM-4-9B serve 仍 D-state 加载中(PID3061311 alive 1992s)；隧道 :3333 DOWN。**wake923 确认 GLM-4-9B 已加载完成**。
+> 📦 **wake922-923（2026-12-05 19:1x-3x · GLM-4-9B UP✅ + Qwen4 vLLM不兼容 + 隧道DOWN · 被 wake924 取代）**→ 原文见 daily-memories-posttrain/2026-12-05.md。**要点**：GLM-4-9B :8096 加载完成(B1✅)；Qwen4-35B-A3B vLLM 0.33.0 不支持 Qwen4Moe 架构 BLOCKED；隧道 :3333 DOWN。**wake924 确认隧道仍DOWN + 启动 Qwen2.5-Coder-14B 下载**。
 >
 > 📦 **wake919（2026-12-05 18:3x · MCP :18888 重启✅ · GLM-4-9B serve 启动 · 隧道 DOWN）**→ 原文见 daily-memories-posttrain/2026-12-05.md。**要点**：MCP :18888 恢复✅；GLM-4-9B vLLM serve PID3061311 GPU5:8096 启动(hermes parser)；隧道 :3333 DOWN；load=170。被 wake921 取代。
 
@@ -83,10 +84,10 @@ WAITING: 0
 
 ## 进度快照
 
-- PHASE: posttrain-wake923。**A0 新框架 5-run=39.37%±4.33% 收口**(权威 A0)；**A1(Qwen3.5-2B)=2.15%±1.06%+配对 Δ=−37.22pp**。**小模型 survey(1-4B) 收口**: Qwen3-4B=15.82%✅ / Phi-4-mini=0%❌(infra) / Granite=0%❌ / LFM2=SKIP。**大模型 survey(4-30B)**: GLM-4-9B :8096 UP✅(B1已验) / Qwen3.8-27B :8099 UP✅(root SGLang) / Qwen4-35B-A3B BLOCKED(vLLM0.33.0不支持Qwen4Moe架构)。RAG :9003 UP✅ / MCP :18888 UP✅ / **隧道 :3333 DOWN >2h** → **eval BLOCKED**（铁律2 不跑 0% eval）。
+- PHASE: posttrain-wake924。**A0 新框架 5-run=39.37%±4.33% 收口**(权威 A0)；**A1(Qwen3.5-2B)=2.15%±1.06%+配对 Δ=−37.22pp**。**小模型 survey(1-4B) 收口**: Qwen3-4B=15.82%✅ / Phi-4-mini=0%❌(infra) / Granite=0%❌ / LFM2=SKIP。**大模型 survey(4-30B)**: GLM-4-9B :8096 UP✅(B1已验) / Qwen3.8-27B :8099 UP✅(root SGLang) / Qwen4-35B-A3B BLOCKED(vLLM0.33.0不支持Qwen4Moe架构) / Qwen2.5-Coder-14B 下载中(setsid daemon)。RAG :9003 UP✅ / MCP :18888 UP✅ / **隧道 :3333 DOWN >3h** → **eval BLOCKED**（铁律2 不跑 0% eval）。
 - 已完成: P0-P3预备✅;R1-R210✅;A0 新框架 5-run✅;A1 5-run✅;小模型 survey 交付。[详态见 daily-memories-posttrain/]
-- 当前动作: wake923(2026-12-05 19:30 · GLM-4-9B UP✅ + Qwen4 vLLM不兼容 + 隧道DOWN · eval BLOCKED)。
-- 下一步: ① 🔴需运维重启隧道(Windows `tunnel.ps1`)→ 立即起 Qwen3.8-27B + GLM-4-9B 1-run eval(两个均就绪); ② Qwen4-35B-A3B BLOCKED(vLLM0.33.0不支持Qwen4Moe,需SGLang或vLLM升级); ③ 全部完成→更新 report_model_survey_zh.html。**主线阻塞 pretrain ckpt ETA≈2026-12-25**。
+- 当前动作: wake924(2026-12-05 19:4x · 隧道仍DOWN第6轮 + Qwen2.5-Coder-14B下载中 · eval BLOCKED)。
+- 下一步: ① 🔴需运维重启隧道(Windows `tunnel.ps1`)→ 立即起 Qwen3.8-27B + GLM-4-9B 1-run eval(两个均就绪); ② Qwen2.5-Coder-14B 下载完成→vLLM serve GPU7:8095→1-run eval; ③ Qwen4-35B-A3B BLOCKED(vLLM0.33.0不支持Qwen4Moe); ④ 全部完成→更新 report_model_survey_zh.html。**主线阻塞 pretrain ckpt ETA≈2026-12-25**。
 - 阻塞: R0=诚实负结果(proxy reward 无方向信号);R2 5-run mean≈0.475% decisively负;RL 基座=MiniCPM5-2B/SFT step105。GPU 现状(wake637):GPU0-3=root/GPU4=base serve(:8098)/GPU5=A1 serve(:8097)/GPU6-7=vision。沙盒经 dual-nix-tunnel 通。verl 0.4.0 GRPO 结论性 BLOCKED(自写单进程 GRPO loop 替代)。**正式 SFT/RL 阻塞于 pretrain ckpt ETA≈2026-12-25**。
 - 未完成指令: 🔴 2026-11-27/28 用户令(A5→A1 评测+口径定案+矛盾排查)**✅ 全闭合**(serve+5run+配对+消融报告+矛盾排查件+A0 calib N3 收口)。🔴2026-11-22 ops 三条令全闭合。✅A0_base_ragfix 收口 wake842。其余旧令全闭合。**主线阻塞 pretrain ckpt ETA≈2026-12-25**。
 - git 铁律(condensed):⚠ NFS stale-ref:`git fetch`后**绝不用符号 ref `origin/main` read-tree**,改用**显式 hash**(`git rev-parse FETCH_HEAD`),read-tree 带 `--reset <hash>`+verify `diff --cached <hash>` 为空;⚠ 工作树在 NFS 巨大,`pull --rebase`/`reset --mixed` hang D-state⇒**纯对象库提交法**:temp-index(`GIT_INDEX_FILE=/tmp/idx git read-tree --reset <显式hash>`→`hash-object -w`+`update-index --add --cacheinfo` 仅本线文件→`write-tree`→`commit-tree -p <显式hash>`→`update-ref`→`git push`)+verify diff 只含本线文件否则 abort;⚠ push 前重 fetch+用最新 origin 重建 tree(wake687 force-push 教训)。提交前缀 posttrain;不用 -A,用 `git add -- <本线路径>`。
