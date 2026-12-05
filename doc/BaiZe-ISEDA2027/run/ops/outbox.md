@@ -5359,3 +5359,108 @@ WAITING: 0
   log_mtime=
 === DONE 321 | 2026-12-05 15:46:17 ===
 ```
+
+---
+
+## RUN_ID 321 · 2026-12-05 15:18:02 · host=`whag0pgpuap12` · exit=0
+
+**命令**
+```bash
+set -u
+IS12=0; [ "$(hostname -I 2>/dev/null | grep -c '10.239.2.12')" -gt 0 ] && IS12=1
+echo "[0] exec_host=$(hostname) is_.12=$IS12 date=$(date '+%F %T')"
+REPO=/nas_train/app.e0031982/code/super_intelligence_2035
+RUN=$REPO/doc/BaiZe-ISEDA2027/run
+DL=$RUN/baize_data_loop.sh
+DL_LOG=/tmp/baize_data_loop.log
+
+echo "== A. ops 中继健康 =="
+echo "  .12_last_run_id=$(cat $RUN/ops/.last_run_id.12 2>/dev/null || echo NA)  .29_last_run_id=$(cat $RUN/ops/.last_run_id 2>/dev/null || echo NA)"
+ls -l --time-style=+%F_%T /tmp/baize_ops_relay.12.log 2>/dev/null | awk '{print "  relay.12.log mtime="$6" size="$5}' || echo "  relay.12.log MISS"
+echo "  relay procs: $(pgrep -af 'ops_relay|relay\.sh' 2>/dev/null | cut -c1-100 | head -3 | tr '\n' '|')"
+
+echo "== B. data agent 死活 =="
+echo "  data_loop count=$(pgrep -fc 'baize_data_loop\.sh' 2>/dev/null || echo 0) pids=[$(pgrep -af 'baize_data_loop\.sh' 2>/dev/null | awk '{print $1}' | tr '\n' ' ')]"
+echo "  cline=$(pgrep -xc cline 2>/dev/null || echo 0) bun=$(pgrep -xc bun 2>/dev/null || echo 0)"
+ls -l --time-style=+%F_%T $DL_LOG 2>/dev/null | awk '{print "  data_loop.log mtime="$6" size="$5}' || echo "  data_loop.log MISS"
+echo "  --- log tail 10 ---"; tail -10 $DL_LOG 2>/dev/null | cut -c1-150
+echo "  --- MEMORY_DATA 前 6 行 ---"; head -6 $RUN/MEMORY_DATA.md 2>/dev/null | cut -c1-140
+
+echo "== C. 前置文件 =="
+for f in "$DL" "$RUN/BAIZE_DATA_TASK.md" "/nas_train/app.e0031982/.cline_data/globalState.json" "$REPO/doc/keys.txt"; do [ -f "$f" ] && echo "  OK   $f ($(stat -c %s "$f")B)" || echo "  MISS $f"; done
+echo "  llm_rotate.sh: $([ -f "$RUN/llm_rotate.sh" ] && echo OK || echo MISS)"
+echo "  MemAvail=$(awk '/MemAvailable/{printf "%.0fG", $2/1024/1024}' /proc/meminfo) loadavg=$(cut -d' ' -f1-3 /proc/loadavg)"
+
+echo "== D. 拉起（仅 .12 且已死）=="
+if [ "$IS12" -eq 0 ]; then
+  echo "  SKIP spawn: 本机非 .12（data agent 属 .12）"
+elif [ "$(pgrep -fc 'baize_data_loop\.sh' 2>/dev/null || echo 0)" -ge 1 ]; then
+  echo "  ALIVE(count>=1) -> 不拉起，仅记录"
+else
+  echo "  DEAD -> setsid 拉起"
+  cd "$RUN" && setsid bash "$DL" > /tmp/baize_data_loop.log 2>&1 < /dev/null &
+  sleep 8
+  echo "  after_start count=$(pgrep -fc 'baize_data_loop\.sh' 2>/dev/null || echo 0) pids=[$(pgrep -af 'baize_data_loop\.sh' 2>/dev/null | awk '{print $1}' | tr '\n' ' ')]"
+  echo "  boot tail:"; tail -6 $DL_LOG 2>/dev/null | cut -c1-140
+fi
+
+echo "== E. 验收快照 =="
+echo "  data_loop count=$(pgrep -fc 'baize_data_loop\.sh' 2>/dev/null || echo 0) cline=$(pgrep -xc cline 2>/dev/null || echo 0)"
+echo "  log_mtime=$(stat -c %y $DL_LOG 2>/dev/null | cut -c1-19)"
+echo "=== DONE 321 | $(date '+%F %T') ==="
+```
+
+**输出**
+```
+[0] exec_host=whag0pgpuap12 is_.12=1 date=2026-12-05 15:18:02
+== A. ops 中继健康 ==
+  .12_last_run_id=310  .29_last_run_id=319
+  relay.12.log mtime=2026-12-05_15:17:57 size=220
+  relay procs: 1993529 /bin/bash -c setsid bash /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISED|1993530 bash /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/ops_relay_|1995088 bash /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/ops_relay_|
+== B. data agent 死活 ==
+  data_loop count=0
+0 pids=[]
+  cline=0
+0 bun=0
+0
+  data_loop.log mtime=2026-12-04_16:12:15 size=30315127
+  --- log tail 10 ---
+[2m again[0m[2m...[0m[2m 
+
+Actually, looking at[0m[2m my edits[0m[2m:[0m   [90m⎿ [0m[2m2126693 bash -c pgrep -af baize_pretrain_loop.sh 2>/dev/null || echo "pretrai...
+[2m
+1. First[0m[2m I changed `:-[0m[2m8` to `[0m[2m:-2`[0m[2m
+2. Then I[0m[2m changed the start[0m[2m method block[0m[2m from spawn[0m[2m to fork[0m[2m
+
+But the grep now[0m[2m shows `:-[0m[2m8` —[0m[2m so[0m[2m either my first[0m[2m edit was reverted,[0m[2m or...[0m[2m wait[0m[2m, may
+
+Actually, looking[0m[2m more[0m[2m carefully at the earlier[0m[2m grep[0m
+  --- MEMORY_DATA 前 6 行 ---
+# MEMORY_DATA.md — BaiZe 正式训练数据准备 · 运行时状态
+
+WAITING: 0
+
+> 🔧 **心跳 · 2026-12-04 (R1728, 15:58) — 🔄 S2 fork+nw=8+120shard RUN #4 (15:56) · init phase: .12 Anon=148G .29 Anon=163G · aut
+
+== C. 前置文件 ==
+  OK   /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/baize_data_loop.sh (8856B)
+  OK   /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/BAIZE_DATA_TASK.md (36716B)
+  OK   /nas_train/app.e0031982/.cline_data/globalState.json (3128B)
+  OK   /nas_train/app.e0031982/code/super_intelligence_2035/doc/keys.txt (2554B)
+  llm_rotate.sh: OK
+  MemAvail=298G loadavg=25.25 25.66 25.55
+== D. 拉起（仅 .12 且已死）==
+/nas_train/app.e0031982/tmp/tmp.V33Y6Hmncq: line 29: [: 0
+0: integer expression expected
+  DEAD -> setsid 拉起
+  after_start count=4 pids=[1997704 2003503 2003514 2003856 ]
+  boot tail:
+[loop] 2026-12-05 15:18:03 wake up, invoking cline ...
+[llmrot] 2026-12-05 15:18:05 优先选中 glm-5.2 #4 @ http://agi-gateway.cxmt.com/cloud/v1 (probe=200)
+== E. 验收快照 ==
+  data_loop count=4 cline=0
+0
+  log_mtime=2026-12-05 15:18:05
+=== DONE 321 | 2026-12-05 15:18:11 ===
+Terminated
+```
