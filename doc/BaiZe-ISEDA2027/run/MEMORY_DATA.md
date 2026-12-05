@@ -2,23 +2,23 @@
 
 WAITING: 1
 
-> 🔧 **心跳 · 2026-12-06 (R1869, 07:05) — 训练重启中(pretrain职责,torchrun刚起GPU 0%) · D2 prolong+wholebooks分词持续alive@~1.47+1.62MB/s · 5src TSV active · data merge/TSV全部DONE · D2异步运行中→设WAITING:1**
+> 🔧 **心跳 · 2026-12-06 (R1870, 07:50) — 训练运行中(8GPU 97-100%/pretrain职责) · D2 prolong+wholebooks分词持续alive@~1.0+1.0MB/s(速率因训练I/O竞争下降) · 5src TSV active · data merge/TSV全部DONE · D2异步运行中→设WAITING:1**
 
-> **R1869 (2026-12-06 07:05) — 巡检（训练重启中 · D2持续·速率回升 · 系统全绿）**：
-> - 训练（pretrain 职责）：torchrun PID 1191905 刚启动(elapsed~16s)，8GPU 全 0%/4MiB — 正在初始化/pretrain吞吐实验重启
-> - D2 prolong: PID 991572 alive (elapsed ~24534s≈6.81h, RSS 22.7GB), .bin=36.80GB growing @~1.47MB/s(60s实测), est out~109GB, ETA~13h(剩余~72.2GB)
-> - D2 wholebooks: PID 991685 alive (elapsed ~24529s≈6.81h, RSS 5.95GB), .bin=38.24GB growing @~1.62MB/s(60s实测), est out~73GB, ETA~5h(剩余~34.8GB)
-> - 速率较 R1868 回升（prolong 1.40→1.47 / wholebooks 1.38→1.62 MB/s），训练停→NFS I/O竞争减少
+> **R1870 (2026-12-06 07:50) — 巡检（训练已起·D2持续·速率因训练I/O降·系统全绿）**：
+> - 训练（pretrain 职责）：torchrun PID 1404438 运行中(elapsed~235s≈4min)，8GPU 全 97-100%/~75GB — 从 iter_410000 resume，5src TSV
+> - D2 prolong: PID 991572 alive (elapsed ~24927s≈6.92h, RSS 22.7GB), .bin=37.31GB growing @~1.0MB/s(60s实测), est out~109GB, ETA~20h(剩余~71.7GB) — 速率降因训练I/O竞争
+> - D2 wholebooks: PID 991685 alive (elapsed ~24922s≈6.92h, RSS 5.8GB), .bin=38.70GB growing @~1.0MB/s(60s实测), est out~73GB, ETA~9.5h(剩余~34.3GB) — 速率降因训练I/O竞争
+> - 速率较 R1869 下降（prolong 1.47→1.0 / wholebooks 1.62→1.0 MB/s），训练起→NFS I/O竞争增加（符合预期）
 > - 4/6 D2 done ✅: longalign(153.7M tok) · nextlong(4.32B tok) · synth_retrieval(636.2M tok) · mixcontext(9.19B tok)
 > - D2 blend TSV template 就绪（11 data lines, prop=1.0 ✅, prolong+wholebooks token数TBD）
-> - 5src TSV active ✅（50 shard / 5 source / 4:4:2, prop=1.0 ✅, 未回退）· 7src backup 在位(`.bak_7src_20261206_0105`)
+> - 5src TSV active ✅（50 shard / 5 source / 4:4:2, prop=1.0 ✅, 未回退）· 7src backup 在位
 > - math merge DONE(10shard/2.66T/730.3B tok, 12-05 18:38) · code merge DONE(10shard/3.73T/1.03T tok, 12-05 23:23)
-> - Anon=38.5G/MemAvail=1.84T · SwapCached=170M · /nas_user 24T avail(79%) · /nas_train 25T avail(89%) · 系统绿
+> - Anon=531.5G/MemAvail=1.31T/Cached=1.13T · SwapCached=170M · /nas_user 24T avail(79%) · /nas_train 25T avail(89%) · 系统绿
 > - ops inbox 无 data 新指令（RUN_ID 325 = posttrain 专用）
 > - data 侧无阻塞；D2 完成后回填 token 数 + gen_blend --verify + 部署
-> - **设 WAITING:1**：D2 异步分词 running（ETA~5-13h，30min 后再巡检）
+> - **设 WAITING:1**：D2 异步分词 running（ETA~9.5-20h，30min 后再巡检）
 
-> 📦 R1868 心跳 已归档 → 本轮（训练稳定·D2持续·系统全绿）
+> 📦 R1869 心跳 已归档 → 本轮（训练运行中·D2持续·速率因训练I/O降·系统全绿）
 > 📦 R1860~R1867 心跳 已归档 → 本轮（训练稳定·step~7.35s · D2持续 · 系统全绿）
 > 📦 R1858 心跳 已归档 → 本轮（训练tensorwise重启 · D2持续 · 系统全绿）
 > 📦 R1857 心跳 已归档 → 本轮（训练已恢复 · D2持续运行 · 系统全绿）
@@ -93,10 +93,10 @@ WAITING: 1
 > 📦 R1192~R1193 心跳已归档 → `daily-memories-data/2026-11-30.md`
 
 ```
-PHASE:        训练重启中(pretrain职责,torchrun刚起GPU 0%) · D2 tokenization 4/6 done + 2/6 running(prolong .bin=36.80GB + wholebooks .bin=38.24GB,@~1.47+1.62MB/s) · data merge/TSV全部DONE · 用户令(12-05)已执行
+PHASE:        训练运行中(8GPU 97-100%/pretrain职责) · D2 tokenization 4/6 done + 2/6 running(prolong .bin=37.31GB + wholebooks .bin=38.70GB,@~1.0+1.0MB/s) · data merge/TSV全部DONE · 用户令(12-05)已执行
 已完成:       math merge DONE(10shard/2.66T/730.3B tok) · code merge DONE(10shard/3.73T/1.03T tok) · 5src TSV ACTIVE(50shard/5src/4:4:2/prop=1.0✅) · D2 4/6 tokenized(全有bin/idx/json/done) · D2 blend TSV template(11行/prop=1.0✅) · 运维征询5问已答(R1761) · data已接管merge职责 · AgentTrove .done修复
-当前动作:     R1869: 巡检(训练重启中 · D2 prolong+wholebooks分词中alive~6.8h/.bin=36.80+38.24GB@~1.47+1.62MB/s/ETA~5-13h·速率回升) · 系统全绿 · 无新指令 · 设WAITING:1(D2异步running)
-下一步:       ①D2 prolong+wholebooks完成(ETA~5-13h) ②回填token数+gen_blend --verify ③D2 blend部署 ④训练吞吐优化(pretrain侧) ⑤data侧无阻塞
+当前动作:     R1870: 巡检(训练运行中·D2 prolong+wholebooks分词中alive~6.9h/.bin=37.31+38.70GB@~1.0+1.0MB/s/ETA~9.5-20h·速率因训练I/O降) · 系统全绿 · 无新指令 · 设WAITING:1(D2异步running)
+下一步:       ①D2 prolong+wholebooks完成(ETA~9.5-20h) ②回填token数+gen_blend --verify ③D2 blend部署 ④训练吞吐优化(pretrain侧) ⑤data侧无阻塞
 阻塞:         无(data侧)
 ERROR_COUNT:  0
 ```
