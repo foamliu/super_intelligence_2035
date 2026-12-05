@@ -6,6 +6,31 @@
 WAITING: 0
 
 
+> 🔴 **wake917（2026-12-05 18:1x · Qwen4 vLLM serve DEAD(D-state 544s) · MCP DEAD · 隧道 DOWN · GLM-4-9B 下载 8/10 · load=176 · eval BLOCKED）**：
+> **本轮目标**：继续执行 2026-12-05 16:5x 用户令「扩展 survey：加大模型 + 自选优秀 agentic 模型」。
+>
+> **本轮进展**：
+> 1. **Qwen4 vLLM serve (PID3022680) DEAD** — D-state(NFS I/O wait) 544s 后死亡，模型从未加载(GPU4=8GB 仅 RAG, GPU5=0MiB)。根因=系统 load avg=176/128 cores，root SGLang 4×scheduler(75-108% CPU each) + NFS kworker I/O 竞争致 vLLM import 卡 D-state。
+> 2. **MCP :18888 启动失败 DEAD** — `.venv/bin/python main.py` 同样卡 NFS import D-state 后退出，log 空。load avg 176 下 NFS Python import 不可行。
+> 3. **隧道 :3333 仍 DOWN**（Connection refused）— 需运维从 Windows 11 侧运行 `tunnel.ps1` 重启中继。沙盒端口 8664/8665/8653/8669 全 CLOSED。
+> 4. **GLM-4-9B 下载进展**（PID3023558 alive, 724s）— 8/10 safetensors, 16GB。预计即将完成。
+> 5. **RAG :9003 UP ✅**（PID2987600, GPU4 8GB）；**Qwen3.8-27B :8099 UP**（root SGLang TP4 GPU0-3）。
+> 6. **GPU 现状**：GPU0-3=root SGLang(44GB/卡, 0% util) / GPU4=RAG(8GB) / GPU5=空(0MiB) / GPU6=vision(4MiB) / GPU7=空(0MiB)。
+>
+> **infra blocker 清单**（eval 无法执行的根因）：
+> - 🔴 系统 load avg=176 → NFS I/O 极慢 → vLLM/MCP Python import 卡 D-state 死亡
+> - 🔴 隧道 :3333 DOWN → 沙盒 run_code 不可用 → eval Pass@1 全 0%(infra)
+> - 🔴 MCP :18888 DOWN → cline 无 MCP 工具(search_apis/get_api_details/run_code)
+>
+> **下一步**：
+> ① 等系统负载降低(root SGLang 闲置? 0% GPU util 但 75-108% CPU) → 重启 Qwen4 vLLM serve + MCP
+> ② 🔴 需运维从 Windows 11 重启隧道(`.\tunnel.ps1`) → 沙盒端口恢复
+> ③ GLM-4-9B 下载完成 → 等 load 降低后 serve
+> ④ MCP+隧道+serve 就绪后 → Qwen4/Qwen3.8-27B/GLM-4-9B 各 1-run eval
+> ⑤ 全部完成后更新 `reports/report_model_survey_zh.html`
+>
+> **状态**：Qwen4 vLLM serve DEAD / MCP DEAD / 隧道 DOWN / RAG UP / GLM-4-9B 下载 8/10 / eval BLOCKED。主线阻塞 pretrain ckpt ETA≈2026-12-25。未碰 GPU0-3/6 / 未 kill 别线。
+
 > 🔴 **wake916（2026-12-05 18:0x · Qwen4 下载完成+vLLM serve 启动中(D-state 慢) · RAG :9003 UP · GLM-4-9B 下载中 · MCP/隧道仍 DOWN · eval BLOCKED）**：
 > **本轮目标**：继续执行 2026-12-05 16:5x 用户令「扩展 survey：加大模型 + 自选优秀 agentic 模型」。
 >
@@ -124,10 +149,10 @@ WAITING: 0
 
 ## 进度快照
 
-- PHASE: posttrain-wake916。**A0 新框架 5-run=39.37%±4.33% 收口**(权威 A0)；**A1(Qwen3.5-2B)=2.15%±1.06%+配对 Δ=−37.22pp**。**小模型 survey(1-4B) 收口**: Qwen3-4B=15.82%✅ / Phi-4-mini=0%❌(infra) / Granite=0%❌ / LFM2=SKIP。**大模型 survey(4-30B) 进行中**: Qwen4-35B-A3B-FP8 下载完成✅(57GB,33/33) / vLLM serve 启动中(PID3022680,TP=2 GPU4+5,D-state 慢) / Qwen3.8-27B 在 root :8099 / GLM-4-9B 下载中(7/24) / 自选4模型已定(GLM-4-9B/Qwen2.5-Coder-14B/Mistral-Small-24B/Devstral-24B)。RAG :9003 UP✅ / MCP :18888 DOWN(load avg 166 NFS D-state) / 隧道 :3333 DOWN(需运维重启 Windows 中继) / **eval BLOCKED**（MCP+隧道均 DOWN）。
+- PHASE: posttrain-wake917。**A0 新框架 5-run=39.37%±4.33% 收口**(权威 A0)；**A1(Qwen3.5-2B)=2.15%±1.06%+配对 Δ=−37.22pp**。**小模型 survey(1-4B) 收口**: Qwen3-4B=15.82%✅ / Phi-4-mini=0%❌(infra) / Granite=0%❌ / LFM2=SKIP。**大模型 survey(4-30B) BLOCKED**: Qwen4-35B-A3B-FP8 下载完成✅(57GB) 但 vLLM serve DEAD(D-state load=176) / Qwen3.8-27B 在 root :8099(可消费 API) / GLM-4-9B 下载 8/10(16GB,进行中) / 自选4模型已定。RAG :9003 UP✅ / MCP :18888 DEAD(load=176 NFS D-state) / 隧道 :3333 DOWN(需运维重启 Windows 中继) / **eval BLOCKED**（MCP+隧道均 DOWN + load=176 无法启动新 serve）。
 - 已完成: P0-P3预备✅;R1-R210✅;A0 新框架 5-run✅;A1 5-run✅;小模型 survey 交付。[详态见 daily-memories-posttrain/]
-- 当前动作: wake916(2026-12-05 · Qwen4 vLLM serve 启动中 · GLM-4-9B 下载中 · RAG UP / MCP+隧道 DOWN / eval BLOCKED)。
-- 下一步: ① vLLM serve 加载完成→B1 验证; ② MCP :18888 等负载降低启动; ③ 隧道需运维重启; ④ GLM-4-9B 下载完→serve; ⑤ MCP+隧道就绪后→Qwen4/Qwen3.8-27B/GLM-4-9B 各 1-run eval; ⑥ 全部完成→更新 report_model_survey_zh.html。**主线阻塞 pretrain ckpt ETA≈2026-12-25**。
+- 当前动作: wake917(2026-12-05 · Qwen4 serve DEAD / MCP DEAD / 隧道 DOWN / GLM-4-9B 下载 8/10 / load=176 / eval BLOCKED)。
+- 下一步: ① 等 load 降低→重启 Qwen4 vLLM serve+MCP; ② 🔴需运维重启隧道(Windows `tunnel.ps1`); ③ GLM-4-9B 下载完→serve; ④ MCP+隧道+serve 就绪→Qwen4/Qwen3.8-27B/GLM-4-9B 各 1-run eval; ⑤ 全部完成→更新 report_model_survey_zh.html。**主线阻塞 pretrain ckpt ETA≈2026-12-25**。
 - 阻塞: R0=诚实负结果(proxy reward 无方向信号);R2 5-run mean≈0.475% decisively负;RL 基座=MiniCPM5-2B/SFT step105。GPU 现状(wake637):GPU0-3=root/GPU4=base serve(:8098)/GPU5=A1 serve(:8097)/GPU6-7=vision。沙盒经 dual-nix-tunnel 通。verl 0.4.0 GRPO 结论性 BLOCKED(自写单进程 GRPO loop 替代)。**正式 SFT/RL 阻塞于 pretrain ckpt ETA≈2026-12-25**。
 - 未完成指令: 🔴 2026-11-27/28 用户令(A5→A1 评测+口径定案+矛盾排查)**✅ 全闭合**(serve+5run+配对+消融报告+矛盾排查件+A0 calib N3 收口)。🔴2026-11-22 ops 三条令全闭合。✅A0_base_ragfix 收口 wake842。其余旧令全闭合。**主线阻塞 pretrain ckpt ETA≈2026-12-25**。
 - git 铁律(condensed):⚠ NFS stale-ref:`git fetch`后**绝不用符号 ref `origin/main` read-tree**,改用**显式 hash**(`git rev-parse FETCH_HEAD`),read-tree 带 `--reset <hash>`+verify `diff --cached <hash>` 为空;⚠ 工作树在 NFS 巨大,`pull --rebase`/`reset --mixed` hang D-state⇒**纯对象库提交法**:temp-index(`GIT_INDEX_FILE=/tmp/idx git read-tree --reset <显式hash>`→`hash-object -w`+`update-index --add --cacheinfo` 仅本线文件→`write-tree`→`commit-tree -p <显式hash>`→`update-ref`→`git push`)+verify diff 只含本线文件否则 abort;⚠ push 前重 fetch+用最新 origin 重建 tree(wake687 force-push 教训)。提交前缀 posttrain;不用 -A,用 `git add -- <本线路径>`。
@@ -141,8 +166,8 @@ WAITING: 0
 | GPU | 端口 | served-model-name | 用途 | VRAM | 状态 |
 |:--:|:--:|:--|:--|:--:|:--|
 | 0-3 | 8099 | qwen3.8-27b | root SGLang Qwen3.8-27B TP4 | ~44GB/卡 | ✅ root 占用，**可消费 API 做评测** |
-| 4 | — | — | RAG :9003 (Octen-Embedding-4B, 8GB) + Qwen4 vLLM TP=2 (PID3022680, 启动中) | 8GB+pending | 🟡 vLLM 加载中 |
-| 5 | — | — | Qwen4 vLLM TP=2 (pending) | pending | 🟡 vLLM 加载中 |
+| 4 | — | — | RAG :9003 (Octen-Embedding-4B, 8GB) | 8GB | ✅ UP |
+| 5 | — | — | 空（Qwen4 vLLM serve DEAD） | 0 MiB | 🔴 待重启 |
 | 6 | — | — | vision（不碰） | 4 MiB | 🔵 vision 线 |
 | 7 | — | — | ALL SERVES DOWN | 0 MiB | 🔴 待用 |
 
