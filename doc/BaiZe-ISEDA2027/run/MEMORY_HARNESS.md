@@ -226,18 +226,18 @@ WAITING: 0
 
 ## 📊 进度快照
 
-PHASE:        9way消融 run1·L2 running·target=9×1×100(用户令20:1x)·429=100% on 9100·232/900 done·76% patch
-已完成:       22:30 deadline MET·sentinel+gw_proxy self-heal running·232/900(9×1×100) done 76% patch
-当前动作:     L2 hold·429=100%·throughput declining(16/10min→2/5min)·21:30 evening window test in ~22min
-下一步:       21:30 evening window test→if 429<5% step up L2→L3→stop arms at 100 each→eval+ablation report
-阻塞:         429=100% on 9100 proxy blocking throughput·evening window may clear at 21:30
+PHASE:        9way消融 run1·RESTARTED with --max 100(用户令20:1x)·90/900 first-100 done·810 pending·429=100% on 9100
+已完成:       22:30 deadline MET·sentinel+gw_proxy self-heal running·500-inst runs killed+restarted with IDS_FILE_OVERRIDE=verified_100_ids.txt·90/900 first-100 done(resume)
+当前动作:     9 arms restarted at 21:27 with --max 100·all 9 running with 2 workers each·429=100% on 9100·~66 pred/h
+下一步:       monitor 9×1×100 progress→when 900 done→eval all 9 arms→ablation report→then escalate to 9×1×200
+阻塞:         429=100% on 9100 proxy(per-key rate limit on deepseek-v4-flash)·ETA ~12h for 900
 ERROR_COUNT:  0
  体积: TASK≈32KB / MEMORY≈29KB(archived 12-04 heartbeats)
   📦 2026-12-01 22:01 ~ 12-03 10:37 心跳已归档 → daily-memories-harness/2026-12-{02,03}.md
   📦 12-01~12-04 心跳已归档 → daily-memories-harness/2026-12-{02,03,04}.md
 
   📦 18:10 心跳已归档(见上)
-  🔔 心跳 2026-12-05 21:08: **L2 hold·429=100% on 9100·232/900(9×1×100) done·76% patch(177/232)** — progress: arm0=24(19ne)·arm1=19(14ne)·arm2=18(13ne)·arm3=16(15ne)·arm4=22(19ne)·arm5=22(16ne)·arm6=20(16ne)·arm7=18(12ne)·arm8=73(53ne) — all 9 arms running(25 cline procs) — 9100 proxy last 200 lines: 200×429, 0×200/ok — throughput declining: 16/10min→2/5min→1/2min — arm0 gate 19/24=79%≥60%✅ PASSES — **ETA**: 668 remaining @30-60/h(declining)→~11-22h·if 429 clears 21:30 expect 200+/h→~3.3h — health: load11.68/224✅·mem1962G avail✅·disk88%✅·shm1%✅·sentinel healthy(loop_count=1·fail=0·breaker=0)·gw_proxy 9090+9100 both UP·no失控进程 — **下一步**: hold L2·21:30 evening window test→if 429<5% escalate L2→L3·stop arms at 100 each→eval+ablation report — WAITING=0
+  🔔 心跳 2026-12-05 21:30: **RESTARTED 9×1×100** — killed all 500-inst ablation runs + orphaned cline/bun procs → created `verified_100_ids.txt`(first 100 IDs) → relaunched all 9 arms with `IDS_FILE_OVERRIDE=verified_100_ids.txt PREDICT_WORKERS=2 bash launch_ablation_9way.sh run1` — checkpoint resume working: arm0=11/100 skip·arm1=7·arm2=6·arm3=8·arm4=8·arm5=9·arm6=6·arm7=5·arm8=30 — pending=810/900 — 429=100% on 9100(per-key deepseek-v4-flash limit)·throughput ~66/h(prev 500-inst run had ~40% going to first-100, now 100%) — **ETA**: 810@66/h≈12.3h→~09:45 Dec6 — gw_proxy: 9090=/cloud(glm-5.2,0 429)·9100=/v1(deepseek,99% 429)·different keys+cant share — sentinel healthy(loop_count=1·fail=0·breaker=0) — health: load~15/224✅·mem avail✅ — **下一步**: monitor→900 done→eval→ablation report→9×1×200 — WAITING=0
 
 
 
