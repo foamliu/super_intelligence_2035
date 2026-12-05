@@ -2,24 +2,24 @@
 
 WAITING: 0
 
-> 🔧 **心跳 · 2026-12-06 (R1808, 00:50) — 5src训练iter~402410 step~7.9s(pretrain建py308_venv回退torch2.8) · D2 prolong(.bin=5.1G)+wholebooks(.bin=4.5G)分词中ETA~15-20h · .29 Anon=720G/.12 Anon=750G稳定 · data merge/TSV全部DONE · WAITING:0**
+> 🔧 **心跳 · 2026-12-06 (R1809, 01:20) — 5src训练iter~402048 step~7.9s(48步since resume,0 OOM) · D2 prolong(.bin=5.6G)+wholebooks(.bin=5.0G)分词中ETA~14-18h · .29 Anon=720G/.12 Anon=750G稳定 · data merge/TSV全部DONE · WAITING:0**
 
-> **R1808 (2026-12-06 00:50) — 巡检：训练健康/D2分词推进/无data侧阻塞**：
+> **R1809 (2026-12-06 01:20) — 巡检：训练健康/D2分词推进/无data侧阻塞**：
 >
-> **训练状态（5src, 16GPU, flash, iter~402410）**：
-> - iter ~402410/700000, avg step ~7.9s, ~531k tok/s, 0 NaN/0 skip/0 OOM, loss~1.465
-> - 16 GPU 97-100% util / 75GB VRAM each → 训练正常运行
-> - pretrain 正在建 py308_venv（torch 2.8.0+cu128 回退），mamba_ssm+causal_conv1d 编译中（PID 1600282@.29）。根因已确认=torch 2.9.0 回归，非 source count（12/7/5 src 全 ~7.9s 已证伪）。step time 属 pretrain 决策范畴。
+> **训练状态（5src, 16GPU, flash, iter~402048）**：
+> - resumed from iter_402000, 48 steps done, step ~7.8-7.9s (a few 8.0-8.3s outliers), 0 NaN/0 OOM
+> - 16 GPU 97-100% util / ~75GB VRAM each → 训练正常运行
+> - step >7.4s 阈值但属 pretrain 决策范畴（torch 2.9.0 回归, pretrain 建 py308_venv 回退 torch 2.8 中）。data 侧无阻塞。
 >
 > **内存（稳定，无 OOM 风险）**：
-> - .29: AnonPages=720GB, MemAvailable=1.29TB, SwapCached=0.05GB → 5src Anon ≈ S1 水平(666GB) ✅
-> - .12: AnonPages=750GB, MemAvailable=1.09TB → 训练 master + D2 分词共存正常
+> - .29: AnonPages=720GB, MemAvailable=1.23TB, SwapCached=0.05GB → 5src Anon ≈ S1 水平(666GB) ✅
+> - .12: AnonPages=750GB, MemAvailable=1.03TB → 训练 master + D2 分词共存正常
 > - /nas_user 79%(25TB avail) · /nas_train 88%(25TB avail) → 磁盘充足
 >
 > **D2 tokenization (.12, nice 19, 不干扰训练)**：
-> - prolong: PID 991572 alive (elapsed ~56min, RSS 23.7GB), .bin=5.1GB(growing), source=64GB/2parquet/58275docs → rate~91MB/min → ETA ~20h (目标~109GB)
-> - wholebooks: PID 991685 alive (elapsed ~56min, RSS 8GB), .bin=4.5GB(growing), source=43GB/44parquet/18947docs → rate~80MB/min → ETA ~15h (目标~73GB)
-> - 4/6 D2 sources done: longalign(9888docs/153M tok) · nextlong(20500docs/4.3B tok) · synth_retrieval(9000docs/636M tok) · mixcontext(72000docs/9.2B tok)
+> - prolong: PID 991572 alive (elapsed ~62min, RSS 23.7GB), .bin=5.6GB(growing), source=64GB/2parquet/58275docs → ETA ~18h
+> - wholebooks: PID 991685 alive (elapsed ~62min, RSS 8GB), .bin=5.0GB(growing), source=43GB/44parquet/18947docs → ETA ~14h
+> - 4/6 D2 sources done: longalign · nextlong · synth_retrieval · mixcontext
 >
 > **data merge/TSV 职责（12-05 用户令 · 全部 DONE）**：
 > - math merge: 10 shard / 2.66TB / 730B tok ✅
