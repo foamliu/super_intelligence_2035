@@ -2,9 +2,9 @@
 
 WAITING: 0
 
-> 🔧 **心跳 · 2026-12-06 (R1824, 02:20) — 训练已停(pretrain做torch2.8.0冒烟,非data职责) · 16GPU全空(.29/.12均0%) · 5src TSV active(md5=2070b0✅,50shard/5src/4:4:2) · D2 prolong(PID991572,.bin=13G,~142min)+wholebooks(PID991685,.bin=12G,~142min)分词中 · .29 Anon=6.1G/MemAvail=2.0T · .12 Anon=34G/MemAvail=1.8T · /nas_user 79%(25T avail) · /nas_train 88%(25T avail) · data merge/TSV全部DONE · D2 4/6 done · data侧无阻塞 · WAITING:0**
+> 🔧 **心跳 · 2026-12-06 (R1825, 02:25) — 训练已停(pretrain做torch2.8.0冒烟,非data职责) · 16GPU全空(.29/.12均0%) · 5src TSV active(md5=2070b0✅,50shard/5src/4:4:2) · D2 prolong(PID991572,.bin=13G,~145min)+wholebooks(PID991685,.bin=12G,~145min)分词中 · .29 Anon=6.1G/MemAvail=2.0T · .12 Anon=34G/MemAvail=1.8T · /nas_user 79%(25T avail) · /nas_train 88%(25T avail) · data merge/TSV全部DONE · D2 4/6 done · data侧无阻塞 · WAITING:0**
 
-> 📦 R1818~R1823 心跳已归档 → `daily-memories-data/2026-12-06.md`（巡检全绿，无新信息）
+> 📦 R1818~R1824 心跳已归档 → `daily-memories-data/2026-12-06.md`（巡检全绿，无新信息）
 
 > **R1824 (2026-12-06 02:20) — 巡检：训练已停，data 侧无异常**：
 >
@@ -112,10 +112,10 @@ WAITING: 0
 > 📦 R1192~R1193 心跳已归档 → `daily-memories-data/2026-11-30.md`
 
 ```
-PHASE:        S2 5src TRAINING RUNNING(iter~402000+/700k, step~8.0s, pretrain处理torch2.8.0回退) · D2 tokenization 4/6 done + 2/6 running(prolong src=64G/.bin=12G + wholebooks src=43G/.bin=11G, ETA~5-7h) · Anon=725-743G(稳定) · data merge/TSV全部DONE
+PHASE:        S2 5src TRAINING STOPPED(pretrain torch2.8.0冒烟中,非data职责) · D2 tokenization 4/6 done + 2/6 running(prolong .bin=13G + wholebooks .bin=12G, ETA~3-5h) · Anon=6G/.29+34G/.12(稳定) · data merge/TSV全部DONE
 已完成:       math merge DONE(10shard/2.66TB) · code merge DONE(10shard/3.73TB) · 5src TSV ACTIVE(50shard/4:4:2) · D2 4/6 tokenized(longalign/nextlong/synth_retrieval/mixcontext) · data已接管merge职责
-当前动作:     R1822: 训练/D2巡检(iter~402000+ step~8.0s 0OOM) · D2 prolong(.bin=12G)+wholebooks(.bin=11G)分词中(ETA~5-7h) · data侧无阻塞
-下一步:       ①D2 prolong+wholebooks完成(~5-7h ETA) ②D2完成后pre-blend+blend生成 ③torch回退实验(pretrain侧) ④data侧无阻塞
+当前动作:     R1825: 巡检(训练已停16GPU全空/D2 prolong+wholebooks分词中alive/.bin增长中/磁盘内存正常) · data侧无阻塞
+下一步:       ①D2 prolong+wholebooks完成(~3-5h ETA) ②D2完成后pre-blend+blend生成 ③torch回退冒烟(pretrain侧) ④data侧无阻塞
 阻塞:         无(data侧) · step>7.4s根因=torch2.9回归(pretrain正在处理torch2.8.0回退)
 ERROR_COUNT:  0
 ```
