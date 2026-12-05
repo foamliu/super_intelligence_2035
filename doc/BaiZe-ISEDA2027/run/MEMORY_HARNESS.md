@@ -226,11 +226,11 @@ WAITING: 0
 
 ## 📊 进度快照
 
-PHASE:        9way消融 run1·9×1×100 RUNNING·102/900 done·429 retries w/backoff but proxy succeeding·ETA ~13h
-已完成:       22:30 deadline MET·sentinel+gw_proxy self-heal running·9×1×100 restarted at 21:30·102/900 done
-当前动作:     9 arms running 2 workers each(18 concurrent)·429 first-attempt ~100% but retries succeed(500 ok/10min)·~60 completions/h
-下一步:       monitor 9×1×100→when 900 done→eval all 9 arms→ablation report→then 9×1×200
-阻塞:         429 retries slow throughput(20-30s backoff per retry)·ETA ~13h→~11:00 Dec6
+PHASE:        9way消融 run1·9×1×100 RUNNING·253/900 files done(79.8% patch nonempty)·429=100% first-attempt but retries succeed·ETA ~13h→~11:00 Dec6
+已完成:       22:30 deadline MET·sentinel+gw_proxy self-heal running·9×1×100 restarted at 21:30·253/900 done
+当前动作:     9 arms running L2(2 workers/arm=18 concurrent)·429=100% first-attempt on 9100·retries succeed(~1000 ok/10min)·throughput ~42-60/h·5 arms(2,3,4,5,6) stalled on long 429-retry instances·arm8 near done 87/100
+下一步:       hold L2(429 blocks escalation)·monitor 9×1×100→when 900 done→eval all 9 arms→ablation report→then 9×1×200
+阻塞:         429=100% on 9100(deepseek-v4-flash per-key limit)·retries succeed but 30s backoff slows throughput·ETA ~11:00 Dec6(before Monday✅)
 ERROR_COUNT:  0
   体积: TASK≈32KB / MEMORY≈29KB(archived 12-04 heartbeats)
   📦 2026-12-01 22:01 ~ 12-03 10:37 心跳已归档 → daily-memories-harness/2026-12-{02,03}.md
@@ -239,7 +239,7 @@ ERROR_COUNT:  0
   📦 18:10 心跳已归档(见上)
   🔔 心跳 2026-12-05 21:30: **RESTARTED 9×1×100** — killed all 500-inst ablation runs + orphaned cline/bun procs → created `verified_100_ids.txt`(first 100 IDs) → relaunched all 9 arms with `IDS_FILE_OVERRIDE=verified_100_ids.txt PREDICT_WORKERS=2 bash launch_ablation_9way.sh run1` — checkpoint resume working: arm0=11/100 skip·arm1=7·arm2=6·arm3=8·arm4=8·arm5=9·arm6=6·arm7=5·arm8=30 — pending=810/900 — 429=100% on 9100(per-key deepseek-v4-flash limit)·throughput ~66/h(prev 500-inst run had ~40% going to first-100, now 100%) — **ETA**: 810@66/h≈12.3h→~09:45 Dec6 — gw_proxy: 9090=/cloud(glm-5.2,0 429)·9100=/v1(deepseek,99% 429)·different keys+cant share — sentinel healthy(loop_count=1·fail=0·breaker=0) — health: load~15/224✅·mem avail✅ — **下一步**: monitor→900 done→eval→ablation report→9×1×200 — WAITING=0
 
-  🔔 心跳 2026-12-05 21:42: **9×1×100 RUNNING** — 102/900 done(arm0=12·arm1=8·arm2=7·arm3=9·arm4=8·arm5=10·arm6=6·arm7=7·arm8=35) — 429: gw_proxy 9100 .log shows 100% first-attempt 429 w/20-30s backoff BUT usage log shows 500 successful req in last 10min(retry mechanism working) — throughput ~60/h(12 new completions in 12min since restart) — **ETA**: (900-102)/60≈13.3h→~11:00 Dec6 — arm0 gate: 4/5 patch non-empty✅(eligible for escalation but 🚫 not killing in-flight) — sentinel: loop PID3395129·sentinel PID3263625·health.jsonl loop_count=1·fail=0·breaker=0 — gw_proxy: 9090 UP·9100 UP — 14 run_single.py + 16 cline/bun procs active — health: load 11.89/224✅·mem avail 1961G✅·disk /nas_train 88%✅·shm 2%✅ — **下一步**: monitor throughput·if 429 decreases further ETA improves·when arms complete→eval→ablation report — WAITING=0
+  🔔 心跳 2026-12-05 21:54: **9×1×100 RUNNING L2** — 253/900 files done(arm0=27·arm1=22·arm2=19·arm3=19·arm4=23·arm5=24·arm6=21·arm7=21·arm8=77) — patch nonempty=202/253=79.8%✅ — progress(done incl infra): arm0=39·arm1=30·arm2=28·arm3=29·arm4=33·arm5=33·arm6=31·arm7=30·arm8=87 — 429: gw_proxy 9100 log=100% first-attempt 429 w/30s backoff BUT usage log shows ~1000 successful req/10min(retry mechanism working) — throughput ~42-60/h(7 new files in 10min) — **5 arms stalled** (arm2/3/4/5/6: 0 new files in 10min, procs alive at 0% CPU waiting on 429 retries, etimes~1600s) — arm8 near done 87/100 — **ETA**: (900-253)/50≈13h→~11:00 Dec6 — arm0 gate: 5/5 patch non-empty✅(PASSES but 429=100% blocks escalation) — sentinel: loop PID3395129·sentinel PID3263625·health.jsonl loop_count=1·fail=0·breaker=0 — gw_proxy: 9090 UP(glm-5.2,0 429)·9100 UP(deepseek-v4-flash,100% 429 first-attempt) — 19 run_single + 23 cline/bun procs — health: load 17/224✅·mem avail 1957G✅·disk /nas_train 88%✅·shm 2%✅ — **HOLD L2** (429=100% ⇒ no escalation per 21:30 order) — **下一步**: monitor·if 429 clears escalate L3·when arms complete→eval→ablation report — WAITING=0
 
 
 
