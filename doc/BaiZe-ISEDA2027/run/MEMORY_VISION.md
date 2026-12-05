@@ -1,11 +1,18 @@
 WAITING: 0
 
+> 🚀 wake#1789 2026-12-05 23:3x · **🔵 P2 eval run3 已启动(1/120)·run2=53.33%确认·负结果趋势明确**：
+> PID3298830 eval alive·PID3288799 VQA :30006 healthy(GPU6=4949MiB·36%util)。
+> **P2 run1=53.33%✅·P2 run2=53.33%✅·run3 1/120 刚启动·ETA~36min**。
+> **负结果趋势**：P2(r=64) 两 run 均 53.33% vs P0(r=16) 71.94% ⇒ Δ≈-18.6pp，rank 增大反而降分。
+> **数据完整性**：P0 backup `/tmp/p0_backup_run23/` 完好(run2=0.85/run3=0.65)·`sft_p0_run2_*` 已被 P2 覆盖(acc=0.5333)·rescue 脚本就绪。
+> **下轮计划**：① 查 run3 是否完成 → `python rescue_p2_eval.py` → `python p2_vs_p0_mcnemar.py`；②报告追加 P2 节（负结果照写）；③P3 tool-augmented VQA。
+> **git**：本轮仅提交 MEMORY + daily。**WAITING: 0**。
+
 > 🚀 wake#1788 2026-12-05 23:2x · **🔵 P2 eval run2 87/120·server healthy·ETA~46min**：
 > PID3298830 eval alive(3829s)·PID3288799 VQA :30006 healthy(4534s·GPU6=4949MiB·28%util)。
 > **P2 run1=53.33%✅·run2 87/120 all [ok]·0 ERR·ETA ~(33+120)×18s≈46min**。
 > eval 写 `/tmp/p2_r64_eval_run2.log`（非旧 `sft_p2_r64_eval.log`）。server 写 `/tmp/vqa_p2_server3.log`（HTTP 200 正常）。
 > **修复 rescue 脚本**：`check_eval_done()` 原来总返回 True（只检查文件存在）→ 改为检查 acc≠0.65（P0 run3 原值）才认为 P2 run3 已写入。
-> **下轮计划**：① 查 eval 是否完成(3 runs done)→`python rescue_p2_eval.py`→`python p2_vs_p0_mcnemar.py`；②报告追加 P2 节；③P3 tool-augmented VQA。
 > **git**：本轮提交 rescue_p2_eval.py(fix) + MEMORY + daily。**WAITING: 0**。
 
 > 🚀 wake#1784 2026-12-05 22:5x · **🔵 P2 eval 进展正常（93/120 run1·全 [ok]·0 ERR·ETA ~75min）**：PID3298830 eval alive(1882s)·PID3288799 VQA server :30006 healthy(2587s·GPU6=4949MiB·29%util)。93/120 run1 全 [ok]·~18s/题。**WAITING: 0**。
