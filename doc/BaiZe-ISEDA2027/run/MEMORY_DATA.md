@@ -2,7 +2,28 @@
 
 WAITING: 0
 
-> 🔧 **心跳 · 2026-12-05 (R1800, 23:59) — ✅ 训练已重启(5src, iter_402000) · step=7.76-8.04s(早期5步,>7.4s阈值,需更多步观察) · Anon=665GB/.29(=S1水平✅) · D2 prolong+wholebooks分词重启(PID 991572/991685) · WAITING:0**
+> 🔧 **心跳 · 2026-12-06 (R1807, 00:42) — 5src训练iter~402060 step~7.89s(pretrain定根因=torch2.9回归) · D2 prolong(.bin=4.9G)+wholebooks(.bin=4.3G)分词中ETA~13-17h · Anon=750GB稳定 · data merge/TSV全部DONE · WAITING:0**
+
+> **R1807 (2026-12-06 00:42) — 训练/D2巡检**：
+>
+> **训练状态（5src, 16GPU, flash, iter~402060）**：
+> - iter ~402060 (from 402000 resume, ~60 steps done), step ~7.89s, 0 NaN/0 skip/0 OOM
+> - pretrain已定根因: torch 2.8.0→2.9.0升级回归(613k→531k tok/s, -13%). step time是pretrain决策范畴, data侧无阻塞.
+>
+> **内存(稳定, 无OOM风险)**:
+> - AnonPages=750GB, MemAvailable=1.05TB, SwapCached=0.17GB
+> - 5src Anon远低于2TB上限, 0 OOM风险
+>
+> **D2 tokenization (.12, nice 19, 不干扰训练)**:
+> - prolong: PID 991572 alive, .bin=4.9GB(growing), source=64GB/2parquet → ETA ~17h (目标~109GB)
+> - wholebooks: PID 991685 alive, .bin=4.3GB(growing), source=43GB/44parquet → ETA ~13h (目标~73GB)
+> - 4/6 D2 sources done: longalign(597MB)/nextlong(17GB)/synth_retrieval(2.4GB)/mixcontext(35GB)
+>
+> **data merge/TSV职责**: 全部DONE. math merge(10shard/2.66TB) + code merge(10shard/3.73TB) + 5src TSV ACTIVE(50shard/4:4:2). data已正式接管merge职责(12-05用户令).
+>
+> **📣 待 pretrain/用户决策**: torch 2.8.0回退实验(pretrain #4191, 需用户批准, 停训~1-2h). data侧无阻塞.
+
+> 📦 R1800 心跳已归档 → `daily-memories-data/2026-12-06.md`
 
 > **R1800 (2026-12-05 23:55) — D2 prolong+wholebooks tokenization 重启 + 5src TSV 全量验证**：
 >
@@ -173,11 +194,11 @@ WAITING: 0
 > 📦 R1192~R1193 心跳已归档 → `daily-memories-data/2026-11-30.md`
 
 ```
-PHASE:        S2 5src TRAINING RUNNING(iter_402010+, step~7.8s early) · D2 tokenization 4/6 done + 2/6 running · Anon=665GB(=S1 ✅)
-已完成:       code merge DONE(10shard/3.73TB/1.03T tok) · math merge DONE(10shard/2.66TB/730B tok) · 5src TSV ACTIVE(gen_blend --verify PASS) · 7src backed up · D2 4/6 tokenized · pretrain已自行重启训练
-当前动作:     R1800: 训练已重启(5src, step 7.76-8.04s早期) · D2 prolong+wholebooks分词重启(PID 991572/991685)
-下一步:       ①观察step是否稳定≤7.4s(需≥50步) ②若持续>7.4s→pretrain决策(写「S2不做」或调参) ③D2 prolong+wholebooks完成(ETA~14h/13h) ④S2稳定后D2 pre-blend+blend生成
-阻塞:         无(data侧) · step>7.4s需pretrain判断(非data职责)
+PHASE:        S2 5src TRAINING RUNNING(iter~402060, step~7.89s, pretrain定根因=torch2.9回归) · D2 tokenization 4/6 done + 2/6 running(prolong+wholebooks ETA~13-17h) · Anon=750GB(稳定) · data merge/TSV全部DONE
+已完成:       math merge DONE(10shard/2.66TB) · code merge DONE(10shard/3.73TB) · 5src TSV ACTIVE(50shard/4:4:2) · D2 4/6 tokenized · data已接管merge职责
+当前动作:     R1807: 训练/D2巡检(iter~402060 step~7.89s) · D2 prolong+wholebooks分词中(ETA~13-17h) · data侧无阻塞
+下一步:       ①D2 prolong+wholebooks完成(~13-17h ETA) ②D2完成后pre-blend+blend生成 ③torch回退实验待pretrain/用户决策 ④data侧无阻塞
+阻塞:         无(data侧) · step>7.4s根因=torch2.9回归(待pretrain/用户决策torch回退)
 ERROR_COUNT:  0
 ```
 
