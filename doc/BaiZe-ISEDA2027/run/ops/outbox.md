@@ -4971,3 +4971,135 @@ WAITING: 1
     1904850 52.0G pt_data_worker
 === DONE 317 | 2026-12-05 07:50:40 ===
 ```
+
+---
+
+## RUN_ID 318 · 2026-12-05 08:00:05 · host=`whag0pgpuap29` · exit=2
+
+**命令**
+```bash
+set -u
+echo "[0] host=$(hostname) date=$(date '+%F %T')"
+[ "$(hostname -I 2>/dev/null | grep -c '10.239.2.29')" -eq 0 ] && { echo "not-.29 skip"; exit 0; }
+REPO=/nas_train/app.e0031982/code/super_intelligence_2035
+RUN=$REPO/doc/BaiZe-ISEDA2027/run
+H=$RUN/baize_harness_loop.sh
+L=/tmp/baize_harness_loop.log
+OOMLOG=/tmp/baize_harness_oom_events.log
+
+echo "== A. kill 两个 opencode 孤儿 =="
+for p in 3259765 3194364; do
+  if ps -p $p >/dev/null 2>&1; then
+    echo "  pid=$p etime=$(ps -o etime= -p $p|tr -d ' ') rss=$(ps -o rss= -p $p|awk '{printf "%.0fMB",$1/1024}')"
+    kill -TERM $p 2>/dev/null; echo "    -> SIGTERM"
+  else echo "  pid=$p already gone"; fi
+done
+sleep 5
+for p in 3259765 3194364; do
+  ps -p $p >/dev/null 2>&1 && { kill -9 $p 2>/dev/null; echo "  pid=$p -> SIGKILL"; } || echo "  pid=$p confirmed gone"
+done
+echo "  MemAvail_after=$(awk '/MemAvailable/{printf "%.0fG", $2/1024/1024}' /proc/meminfo)"
+
+echo "== B. 备份 loop 脚本 =="
+TS=$(date +%Y%m%d_%H%M%S); BAK="${H}.bak_${TS}"
+cp -a "$H" "$BAK" && echo "  backup=$BAK ($(stat -c %s "$BAK")B)"
+echo "  md5_before=$(md5sum "$H"|cut -d' ' -f1)"
+
+echo "== C0. 改前 L143-153 留证 =="
+sed -n '143,153p' "$H"
+
+
+
+echo "== C. 改三处（python 精确替换，idempotent）=="
+cat > /tmp/fix_loop_318.py <<'PYEOF'
+import sys, io
+p = sys.argv[1]
+s = io.open(p, encoding='utf-8').read(); orig = s
+
+old1 = '''          timeout -k 15 "$CLINE_TIMEOUT" "${taskline[@]}" cline -c "$CWD" --auto-approve true -m "$MODEL" -k "$CLINE_KEY" -P openai-compatible "$prompt" < /dev/null
+        echo "[loop] $(date '+%F %T') cline returned (exit $?), checking git sync ..."'''
+new1 = '''          timeout -k 15 "$CLINE_TIMEOUT" "${taskline[@]}" cline -c "$CWD" --auto-approve true -m "$MODEL" -k "$CLINE_KEY" -P openai-compatible "$prompt" < /dev/null
+        rc=$?
+        if [ "$rc" -eq 137 ] || [ "$rc" -eq 143 ]; then
+          echo "[loop] $(date '+%F %T') CLINE_KILLED rc=$rc (OOM/SIGKILL) -- NOT success" | tee -a "$OOMLOG"
+          echo "$(date '+%F %T') rc=$rc mem_avail=$(awk '/MemAvailable/{printf "%.0fG",$2/1024/1024}' /proc/meminfo) load=$(cut -d' ' -f1 /proc/loadavg)" >> "$OOMLOG"
+          CLINE_KILLED=1
+        else
+          echo "[loop] $(date '+%F %T') cline returned (exit $rc), checking git sync ..."
+          CLINE_KILLED=0
+        fi'''
+print("  C1 " + ("OK" if old1 in s else "MISS"))
+s = s.replace(old1, new1, 1)
+
+old2 = '''    git_sync_and_push
+    if waiting_is_1; then'''
+new2 = '''    git_sync_and_push
+    if [ "${CLINE_KILLED:-0}" -eq 1 ]; then
+        OOM_STREAK=$(( ${OOM_STREAK:-0} + 1 ))
+        BACKOFF=$(( SLEEP_WAIT + OOM_STREAK * 60 )); [ "$BACKOFF" -gt 600 ] && BACKOFF=600
+        echo "[loop] $(date '+%F %T') OOM streak=$OOM_STREAK -> backoff ${BACKOFF}s" | tee -a "$OOMLOG"
+        sleep "$BACKOFF"
+    elif waiting_is_1; then'''
+print("  C2 " + ("OK" if old2 in s else "MISS"))
+s = s.replace(old2, new2, 1)
+
+old3 = '''        sleep "$SLEEP_BUSY"
+    fi
+done'''
+new3 = '''        OOM_STREAK=0
+        sleep "$SLEEP_BUSY"
+    fi
+done'''
+print("  C3 " + ("OK" if old3 in s else "MISS"))
+s = s.replace(old3, new3, 1)
+
+if 'CLINE_KILLED=0; OOM_STREAK=0' not in s:
+    s = s.replace('while true; do', 'CLINE_KILLED=0; OOM_STREAK=0\nwhile true; do', 1); print("  C4 OK(init)")
+else: print("  C4 already")
+
+if s != orig:
+    io.open(p, 'w', encoding='utf-8').write(s); print("  WRITE done")
+else:
+    print("  WRITE none")
+PYEOF
+python3 /tmp/fix_loop_318.py "$H"
+
+echo "  md5_after=$(md5sum "$H"|cut -d' ' -f1)"
+echo "== C5. 改后复核 =="
+grep -n 'CLINE_KILLED\|OOM_STREAK\|rc=\$?' "$H" | head -10 | cut -c1-110
+
+<!-- RUN_ID: 317 -->
+
+echo "== D. 语法校验（失败自动还原）=="
+if bash -n "$H"; then
+  echo "  bash -n OK"
+else
+  echo "  bash -n FAILED -> restore backup"; cp -a "$BAK" "$H"; echo "  restored, abort"; exit 1
+fi
+
+echo "== E. 重启 loop =="
+echo "  before pids=[$(pgrep -f 'baize_harness_loop\.sh'|tr '\n' ' ')]"
+pkill -TERM -f 'baize_harness_loop\.sh' 2>/dev/null; sleep 3
+pkill -KILL -f 'baize_harness_loop\.sh' 2>/dev/null; sleep 1
+echo "  after_stop count=$(pgrep -fc 'baize_harness_loop\.sh' 2>/dev/null || echo 0)"
+cd "$RUN" || exit 1
+setsid bash "$H" > /tmp/baize_harness_loop_boot.log 2>&1 < /dev/null &
+sleep 8
+echo "  after_start pids=[$(pgrep -f 'baize_harness_loop\.sh'|tr '\n' ' ')] count=$(pgrep -fc 'baize_harness_loop\.sh' 2>/dev/null || echo 0)"
+echo "  boot_log tail 5:"; tail -5 /tmp/baize_harness_loop_boot.log 2>/dev/null | cut -c1-130
+
+echo "== F. 验收快照 =="
+echo "  MemAvail=$(awk '/MemAvailable/{printf "%.0fG", $2/1024/1024}' /proc/meminfo) loadavg=$(cut -d' ' -f1-3 /proc/loadavg)"
+echo "  opencode_left=$(pgrep -xc opencode 2>/dev/null || echo 0) cline=$(pgrep -xc cline 2>/dev/null || echo 0)"
+echo "  oomlog_size=$(ls -l "$OOMLOG" 2>/dev/null | awk '{print $5"B"}')"
+echo "=== DONE 318 | $(date '+%F %T') ==="
+```
+
+**输出**
+```
+/tmp/tmp.zB9Ta9UZsd: line 1: set: -: invalid option
+set: usage: set [-abefhkmnptuvxBCHP] [-o option-name] [--] [arg ...]
+[0] host=whag0pgpuap29 date=2026-12-05 08:00:05
+/tmp/tmp.zB9Ta9UZsd: line 11: syntax error near unexpected token `$'do\r''
+/tmp/tmp.zB9Ta9UZsd: line 11: `for p in 3259765 3194364; do'
+```
