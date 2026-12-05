@@ -27,8 +27,11 @@ def check_eval_done():
     # Check if it's P2 data (acc should match P2 run1 ~53%) or still P0 (acc ~65%)
     with open(p) as f:
         d = json.load(f)
-    # P0 run3 was 65.0%, P2 run1 was 53.33%. If acc is very different from 65%, it's been overwritten
-    return True, f"run3 summary acc={d['accuracy']:.4f}"
+    # P0 run3 was 65.0% (0.65). If overwritten by P2, acc will differ.
+    acc = d['accuracy']
+    if abs(acc - 0.65) < 0.001:
+        return False, f"sft_p0_run3_summary.json still P0 data (acc={acc:.4f}), eval not complete"
+    return True, f"run3 summary acc={acc:.4f} (overwritten by P2, eval done)"
 
 def copy_file(src, dst):
     if os.path.exists(src):
