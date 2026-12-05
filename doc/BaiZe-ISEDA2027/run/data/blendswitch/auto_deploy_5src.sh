@@ -72,32 +72,49 @@ echo "[deploy] ✅ TSV deployed. Contents:"
 cat "$PROD_TSV"
 
 # ---- Phase 4: Start training from iter_402000 ----
-echo "[train] Starting S2 training from iter_402000 with 5src blend..."
-echo "[train] Command: bash $BAIZE_LLM_HOME/scripts/train.sh s1"
-cd "$BAIZE_LLM_HOME"
-setsid bash -lc "bash $BAIZE_LLM_HOME/scripts/train.sh s1" > /tmp/baize_s1_5src.log 2>&1 < /dev/null &
-TRAIN_PID=$!
-echo "[train] Launched PID=$TRAIN_PID at $(date)"
-echo "[train] Log: /tmp/baize_s1_5src.log"
+# train.sh MUST run on .29 (rank1/worker node; it ssh's to .12 for rank0/master).
+# common.env: MASTER_IP=10.239.2.12, "本脚本所在机"=.29. Running on .12 would put
+# both rank0+rank1 on .12's 8 GPUs → crash.
+REMOTE="10.239.2.29"
+REMOTE_TRAIN_LOG="/tmp/baize_s1_5src.log"
+REMOTE_WORKER_LOG="/tmp/baize_s1_baize2b_worker.log"
+REMOTE_MASTER_LOG="/tmp/baize_s1_baize2b_master.log"
 
-# ---- Phase 5: Monitor first 50 steps ----
+echo "[train] Starting S2 training from iter_402000 with 5src blend on $REMOTE..."
+echo "[train] Command: ssh $REMOTE -> bash $BAIZE_LLM_HOME/scripts/train.sh s1"
+ssh -n -o StrictHostKeyChecking=no -o BatchMode=yes "$REMOTE" \
+    "setsid bash -lc 'bash $BAIZE_LLM_HOME/scripts/train.sh s1' > $REMOTE_TRAIN_LOG 2>&1 < /dev/null &"
+echo "[train] Launched on $REMOTE at $(date)"
+echo "[train] Logs on $REMOTE: $REMOTE_TRAIN_LOG / $REMOTE_WORKER_LOG / $REMOTE_MASTER_LOG"
+
+# ---- Phase 5: Monitor first 50 steps (via ssh to .29) ----
 echo "[monitor] Waiting for training to produce steps..."
 sleep 120  # wait for init
 
-MONITOR_LOG="/tmp/baize_s1_5src.log"
 STEPS_SEEN=0
 FAIL=0
 for i in $(seq 1 120); do  # up to 60 min of monitoring
-  # Check for NaN/skip
-  if grep -qi 'nan\|skip' "$MONITOR_LOG" 2>/dev/null | grep -v '0 NaN\|0 skip\|no NaN\|no skip'; then
-    echo "[monitor] ⚠️ NaN/skip detected at $(date)"
-    tail -20 "$MONITOR_LOG"
+  # Check for training process alive on .29
+  ALIVE=$(ssh -n -o BatchMode=yes "$REMOTE" "pgrep -f pretrain_launcher | head -1" 2>/dev/null)
+  if [ -z "$ALIVE" ]; then
+    echo "[monitor] ❌ Training process not found on $REMOTE at $(date)"
+    ssh -n -o BatchMode=yes "$REMOTE" "tail -30 $REMOTE_TRAIN_LOG 2>/dev/null; echo '--- worker ---'; tail -20 $REMOTE_WORKER_LOG 2>/dev/null" 2>/dev/null
     FAIL=1
     break
   fi
 
-  # Count steps
-  STEP_LINES=$(grep -c 'iteration' "$MONITOR_LOG" 2>/dev/null || echo 0)
+  # Check for NaN/skip in worker log (exclude the "0 NaN" / "0 skip" lines)
+  NAN_LINE=$(ssh -n -o BatchMode=yes "$REMOTE" "grep -i 'nan\|skip' $REMOTE_WORKER_LOG 2>/dev/null | grep -iv '0 NaN\|0 skip\|no NaN\|no skip\|NaN detected\|skip detected' | head -1" 2>/dev/null)
+  if [ -n "$NAN_LINE" ]; then
+    echo "[monitor] ⚠️ NaN/skip detected at $(date): $NAN_LINE"
+    ssh -n -o BatchMode=yes "$REMOTE" "tail -20 $REMOTE_WORKER_LOG 2>/dev/null" 2>/dev/null
+    FAIL=1
+    break
+  fi
+
+  # Count steps in worker log
+  STEP_LINES=$(ssh -n -o BatchMode=yes "$REMOTE" "grep -c 'iteration' $REMOTE_WORKER_LOG 2>/dev/null" 2>/dev/null || echo 0)
+  STEP_LINES=${STEP_LINES:-0}
   if [ "$STEP_LINES" -gt "$STEPS_SEEN" ]; then
     STEPS_SEEN=$STEP_LINES
     echo "[monitor] $(date): $STEPS_SEEN steps seen"
@@ -107,24 +124,16 @@ for i in $(seq 1 120); do  # up to 60 min of monitoring
     fi
   fi
 
-  # Check process alive
-  if ! kill -0 $TRAIN_PID 2>/dev/null; then
-    echo "[monitor] ❌ Training process died at $(date)"
-    tail -30 "$MONITOR_LOG"
-    FAIL=1
-    break
-  fi
-
   sleep 30
 done
 
 # ---- Phase 6: Extract step time stats ----
 echo "[stats] === Step time analysis ==="
 if [ "$FAIL" -eq 0 ]; then
-  echo "[stats] Last 10 step times:"
-  grep 'iteration' "$MONITOR_LOG" 2>/dev/null | tail -10
-  echo "[stats] Step times (s):"
-  grep 'iteration' "$MONITOR_LOG" 2>/dev/null | tail -10 | grep -oP 'elapsed[:\s]+\K[0-9.]+' || true
+  echo "[stats] Last 10 iteration lines from worker log:"
+  ssh -n -o BatchMode=yes "$REMOTE" "grep 'iteration' $REMOTE_WORKER_LOG 2>/dev/null | tail -10" 2>/dev/null
+  echo "[stats] Last 10 step times (elapsed s):"
+  ssh -n -o BatchMode=yes "$REMOTE" "grep 'iteration' $REMOTE_WORKER_LOG 2>/dev/null | tail -10 | grep -oP 'elapsed[:\s]+\K[0-9.]+'" 2>/dev/null || true
 fi
 
 echo "===== auto_deploy_5src END $(date) ====="

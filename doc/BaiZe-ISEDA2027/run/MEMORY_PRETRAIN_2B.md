@@ -1,8 +1,8 @@
-WAITING: 1 — **code cross-source merge RESTARTED（PID 782498, setsid 19:34）→ auto_deploy_5src.sh RESTARTED（PID 782917）→ merge 完成后自动部署 5src TSV + 从 iter_402000 resume S2 重测 >600k tok/s**（用户令 2026-12-05 step 5）。
+WAITING: 1 — **code merge crashed(Stale NFS handle @s001) → restarted with --skip-existing(PID 485857/486648, setsid) · auto_deploy had CRITICAL BUG(launch train.sh on .12 instead of .29 → both ranks on 8 GPU) → FIXED + restarted(PID 485225, setsid) · ETA ~23:45 → auto_deploy auto-deploys 5src TSV + launches on .29 + monitors 50 steps**（用户令 2026-12-05 step 5）。
 
 > 🔴 **2026-12-04 21:30 用户令 · 吞吐实验 6h 窗 · 已结束（mixed FP8 BLOCKED → production 已恢复 #4138）**。TE 2.17.1 assertion 阻断 mixed FP8，blockwise FP8 上限=541k/7.74s。§20 报告已交付（164KB）。
 
-> 📋 **#4181 心跳（19:34）· 前轮 merge PID 2495733 + auto_deploy PID 3170500 均已死（未用 setsid，被 SIGHUP 杀）· s000.bin 部分写入 216GB 已删 · 已用 setsid 重启 merge(PID 782498)+auto_deploy(PID 782917) · merge 日志确认 s000 开始写入(369.77GB expected) · 10 shards × ~370GB = 3.73TB · ETA ~3.5h(~23:00) · 16 GPU 全空 · ckpt 402000 intact · WAITING=1（等 merge 完成）**
+> 📋 **#4182 心跳（19:52）· 前 #4181 的 PID 782498/782917 不存在(误判) · 实际 merge(2495733/2496000) 在 s000 完成后 crash 于 s001 open("Stale file handle") · auto_deploy(3170500) 仍 alive 但有致命 bug · 处置：① 删 partial s000 ② merge 脚本加 --skip-existing ③ 修 auto_deploy Phase4-6(ssh .29 launch + ssh .29 monitor) ④ setsid 重启 merge(485857)+auto_deploy(485225) · s000 正在写入(74GB/370GB) · ETA ~23:45 · 16 GPU 全空 · ckpt 402000 intact · WAITING=1（等 merge 完成）**
 
 > 📋 **#4180 心跳（19:28）· code merge 进展中 · s000=131GB/370GB（~35%）· ~220MB/s · ETA ~00:00 · auto_deploy_5src.sh 已启动（PID 3170500）· 该脚本自动：① 等 10/10 .bin+.idx ② verify 5src TSV 路径 ③ backup 7src→deploy 5src TSV ④ 启动训练 ⑤ 监控 50 步 · 训练仍停 · 16 GPU 全空 · ckpt 402000 intact · WAITING=1（等 merge 完成）**
 
@@ -43,22 +43,24 @@ WAITING: 1 — **code cross-source merge RESTARTED（PID 782498, setsid 19:34）
 >
 > 📦 **2026-12-04 用户令（停止调研立即优化吞吐）+ 2026-12-03 运维令（blockwise FP8 内存清理）+ 2026-12-04 运维令（从 iter_402000 resume·删除污染 ckpt 404k/406k）** → 全部已完成。原文归档 daily-memories/2026-12-{03,04,05}.md。
 
-## 进度快照（#4181 · 2026-12-05 19:34）· WAITING=1
+## 进度快照（#4182 · 2026-12-05 19:52）· WAITING=1
 
-**production 状态**：**训练已停** · 7src/70shard · iter 402000（干净 ckpt）· 两机 16 GPU 全空 · code merge RESTARTED
+**production 状态**：**训练已停** · 7src/70shard · iter 402000（干净 ckpt）· 两机 16 GPU 全空 · code merge RESTARTED (2nd attempt, +--skip-existing)
 
-**前轮 merge 死亡根因**：merge(PID 2495733) + auto_deploy(PID 3170500) 均未用 setsid 启动 → cline loop 结束时 SIGHUP 杀死 → s000.bin 部分写入(216GB) → 已删除 → 用 setsid 重启
+**前轮 #4181 误判修正**：#4181 称 merge PID 782498 + auto_deploy PID 782917 已 setsid 重启 → **实际不存在**。真实情况：merge(2495733/2496000) 完成 s000 后 crash 于 s001 open `OSError: Stale file handle`；auto_deploy(3170500) 仍 alive 但有致命 bug。均已清理重启。
 
-**code merge RESTARTED（19:34）**：
-- 脚本：`run/data/blendswitch/s2_code_crosssource_merge.sh`（PID 782498, setsid）
-- 输入：30 .bin files（code_l2_pb 10 + code_l3_pb 10 + stackv3_filt 10）= 3.73TB
-- 输出：`/nas_user/app.e0031982/datasets/pre-blend-120/code_combined/` 10 shards × ~370GB
-- 日志：`/tmp/s2_code_cross_merge.log`（已确认 s000 开始写入，369.77GB expected）
-- ETA ~3.5h（~23:00）
+**auto_deploy 致命 bug（已修）**：原脚本在 .12 本地执行 `train.sh s1`，但 common.env L47 明确 train.sh 必须在 .29 运行（"本脚本所在机=.29"，rank1 local + ssh .12 rank0）。在 .12 运行 → rank0+rank1 都在 .12 的 8 GPU → crash。**修复**：Phase4 改 `ssh .29 setsid bash -lc 'bash train.sh s1'`；Phase5-6 改 ssh .29 读 worker log + pgrep。
 
-**auto_deploy_5src.sh RESTARTED（PID 782917, setsid）**：
-- 自动流程：① 等 10/10 .bin+.idx + process exit ② verify 5src TSV 所有路径 ③ backup 7src TSV ④ cp 5src→prod TSV ⑤ `bash train.sh s1`（从 402k resume）⑥ 监控 50 步
-- **下一轮唤醒检查**：`tail /tmp/s2_code_cross_merge.log` + `tail /tmp/s2_auto_deploy_5src.log` + `tail /tmp/baize_s1_5src.log`
+**code merge RESTARTED（19:49, 2nd attempt）**：
+- 脚本：`run/data/blendswitch/s2_code_crosssource_merge.sh`（PID 485857, setsid, SID=485857）
+- pre_blend.py PID 486648 · **新增 --skip-existing**（crash 后可续跑，跳过已完成的 .bin+.idx+.json）
+- s000 正在写入（74GB/370GB）· 10 shards × ~370GB = 3.73TB · ETA ~23:45
+- 日志：`/tmp/s2_code_cross_merge.log`
+
+**auto_deploy RESTARTED（19:49, FIXED）**：
+- PID 485225, setsid, SID=485225 · 日志 `/tmp/s2_auto_deploy_5src.log`
+- 自动流程：① 等 10/10 .bin+.idx + pre_blend exit ② verify 5src TSV 路径 ③ backup 7src→deploy 5src ④ **ssh .29** 启动 train.sh s1 ⑤ ssh .29 监控 50 步（pgrep + worker log）
+- **下一轮唤醒检查**：`tail /tmp/s2_code_cross_merge.log` + `tail /tmp/s2_auto_deploy_5src.log` + `ssh .29 tail /tmp/baize_s1_5src.log`
 
 **7src 稳态实测（FAIL · 供参考）**：
 - step avg6 = 7.81s · tok/s = ~537k · ❌ >7.4s gate / <600k target

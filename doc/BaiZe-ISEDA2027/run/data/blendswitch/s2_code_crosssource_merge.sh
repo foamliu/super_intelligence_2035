@@ -55,16 +55,19 @@ if [ "$bin_count" -ne 30 ]; then
 fi
 
 # Run pre_blend.py (ionice -c 3 = idle I/O, nice -n 19 = lowest CPU)
+# --skip-existing: resume from last completed shard after crash
 mkdir -p "$OUT_DIR"
 echo "Starting pre_blend.py at $(date '+%H:%M:%S')..." | tee -a "$LOG"
+set +e
 ionice -c 3 nice -n 19 $PYTHON "$SCRIPT" \
   --src-dir "$LINK_DIR" \
   --out-dir "$OUT_DIR" \
   --prefix code_combined \
   --target-shards 10 \
+  --skip-existing \
   --verify >> "$LOG" 2>&1
-
 rc=$?
+set -e
 if [ $rc -eq 0 ]; then
   echo "✅ Code cross-source merge DONE $(date '+%Y-%m-%d %H:%M:%S')" | tee -a "$LOG"
   out_bins=$(ls "$OUT_DIR"/*.bin 2>/dev/null | wc -l)
