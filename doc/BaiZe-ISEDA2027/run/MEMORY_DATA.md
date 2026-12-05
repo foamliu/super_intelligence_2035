@@ -2,9 +2,11 @@
 
 WAITING: 0
 
-> 🔧 **心跳 · 2026-12-06 (R1818, 01:42) — 巡检正常 · 5src训练iter402840/700k/step~7.9s/0OOM · 5src TSV active ✅ · D2 prolong(.bin=9.5G,~109min,growing)+wholebooks(.bin=8.8G,~109min,growing)分词中 · .29 Anon=720G/MemAvail=1.28T · .12 Anon=746G/MemAvail=1.04T · /nas_user 79% · /nas_train 88% · data merge/TSV全部DONE+ownership reclaimed · data侧无阻塞 · WAITING:0**
+> 🔧 **心跳 · 2026-12-06 (R1819, 01:47) — 巡检正常 · 5src训练iter~402850/700k/step~7.9s/0OOM · 5src TSV active(md5=2070b0 ✅) · D2 prolong(PID991572,.bin=10G,~115min,growing)+wholebooks(PID991685,.bin=9.3G,~115min,growing)分词中 · .29 Anon=720G · .12 Anon=745G · /nas_user 79% · /nas_train 88% · data merge/TSV全部DONE+ownership reclaimed · data侧无阻塞 · WAITING:0**
 
-> **R1818 (2026-12-06 01:42) — 巡检：全绿，无 data 侧动作需要**：
+> 📦 R1818 心跳已归档 → `daily-memories-data/2026-12-06.md`（巡检全绿，无新信息）
+
+> **R1819 (2026-12-06 01:47) — 巡检：全绿，无 data 侧动作需要**：
 >
 > **训练状态（5src, 16GPU, flash, iter402840/700k）**：
 > - 16 GPU 97-100% util / ~75GB VRAM on .29
@@ -87,10 +89,10 @@ WAITING: 0
 > 📦 R1192~R1193 心跳已归档 → `daily-memories-data/2026-11-30.md`
 
 ```
-PHASE:        S2 5src TRAINING RUNNING(iter402840/700k, step~7.9s, pretrain定根因=torch2.9回归) · D2 tokenization 4/6 done + 2/6 running(prolong+wholebooks ETA~8-12h) · Anon=720GB(稳定) · data merge/TSV全部DONE
-已完成:       math merge DONE(10shard/2.66TB) · code merge DONE(10shard/3.73TB) · 5src TSV ACTIVE(50shard/4:4:2) · D2 4/6 tokenized · data已接管merge职责
-当前动作:     R1818: 训练/D2巡检(iter402840 step~7.9s) · D2 prolong+wholebooks分词中(ETA~8-12h) · data侧无阻塞
-下一步:       ①D2 prolong+wholebooks完成(~8-12h ETA) ②D2完成后pre-blend+blend生成 ③torch回退实验待pretrain/用户决策 ④data侧无阻塞
+PHASE:        S2 5src TRAINING RUNNING(iter~402850/700k, step~7.9s, pretrain定根因=torch2.9回归) · D2 tokenization 4/6 done + 2/6 running(prolong+wholebooks ETA~6-10h) · Anon=720-745GB(稳定) · data merge/TSV全部DONE
+已完成:       math merge DONE(10shard/2.66TB) · code merge DONE(10shard/3.73TB) · 5src TSV ACTIVE(50shard/4:4:2,md5=2070b0) · D2 4/6 tokenized · data已接管merge职责
+当前动作:     R1819: 训练/D2巡检(iter~402850 step~7.9s) · D2 prolong+wholebooks分词中(ETA~6-10h) · data侧无阻塞
+下一步:       ①D2 prolong+wholebooks完成(~6-10h ETA) ②D2完成后pre-blend+blend生成 ③torch回退实验待pretrain/用户决策 ④data侧无阻塞
 阻塞:         无(data侧) · step>7.4s根因=torch2.9回归(待pretrain/用户决策torch回退)
 ERROR_COUNT:  0
 ```
