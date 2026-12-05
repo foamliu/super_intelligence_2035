@@ -1,5 +1,11 @@
 WAITING: 0
 
+> 🚀 wake#1771 2026-12-05 16:4x · **🔵 P2 训练监控 + eval 输出路径 bug 修复**：
+> P2 r=64 SFT 训练进行中（PID2897077·GPU6 81%·step1600/10006·0.33s/step·ETA~46min·loss avg10~0.015 健康）。
+> **bug 修复**：`stage3_p2_rank.py` 调 `p0.stage_eval()` 时输出路径硬编码为 `sft_p0_*`，会**覆盖 P0 结果**。已修：p0 新增 `SUMMARY_PATH/PERTASK_PATH/COMPARISON_PATH` 模块变量，p2 覆盖为 `sft_p2_r64_*`。dry import 验证通过。P0 原文件未受影响。
+> **下轮计划**：训练完成后跑 `python stage3_p2_rank.py --stage eval`（自启 :30006 VQA·3run·120题·check.py·cheat=0）。然后做 McNemar A/B 对比（P0 r=16 vs P2 r=64）。
+> **git**：本轮提交 stage3_p0_sft.py + stage3_p2_rank.py + MEMORY + daily。**WAITING: 0**（训练后台跑·下轮 eval）。
+
 > 🚀 wake#1770 2026-12-05 16:2x · **🔵 P2 启动：rank-sweep SFT (r=16→r=64) 后台训练中**：
 > **预注册（开跑前写）**：臂 A=P0 r=16 alpha=32 → sft_p0_adapter (71.94%±11.32%)｜臂 B=P2 r=64 alpha=128 → sft_p2_r64_adapter (本次)。同数据(sft_train_data/sft_cot.jsonl 5003条·seeds999-1003≠eval42 ⇒ cheat=0 by construction)、同模型(Qwen3.5-2B)、同target_modules、同lr=1e-4、同epochs=2、同eval(3run·bench.jsonl·check.py·sequential 1-worker 300s)。唯一变量=LoRA rank/alpha。判据：McNemar per-question(run1) p<0.05 且 Δ>0 ⇒ P2 胜；否则负结果照写。
 > **为何选增大rank而非GRPO**：GRPO 已两次负（P5 tie p=1.0 / GRPOv2 0.6667<0.70 p=1.0），P1 混合真实波形 SFT 亦负(-8.61pp p=0.902)；P0 合成SFT 是唯一大胜(+64pp)，沿 P0 配方扩容 rank 是最低风险/最高性价比的下一杆。

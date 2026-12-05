@@ -42,6 +42,9 @@ TRAIN_DIR = os.path.join(ROOT, "sft_train_data")
 TRAIN_JSONL = os.path.join(TRAIN_DIR, "sft_cot.jsonl")
 ADAPTER_DIR = os.path.join(ROOT, "sft_p0_adapter")
 EVAL_BASELINE = os.path.join(ROOT, "baseline_qwen35_2b_3run_summary.json")
+SUMMARY_PATH = os.path.join(BENCH_DIR, "sft_p0_3run_summary.json")
+PERTASK_PATH = os.path.join(BENCH_DIR, "sft_p0_3run_pertask.json")
+COMPARISON_PATH = os.path.join(BENCH_DIR, "sft_p0_vs_baseline_comparison.json")
 
 # Import gen.py scenario functions
 sys.path.insert(0, ROOT)
@@ -552,11 +555,11 @@ def stage_eval(port=30005, n_runs=3, gpu_id=6):
             "adapter_dir": ADAPTER_DIR,
             "ts": time.strftime("%Y-%m-%dT%H:%M:%S"),
         }
-        agg_path = os.path.join(BENCH_DIR, "sft_p0_3run_summary.json")
+        agg_path = SUMMARY_PATH
         with open(agg_path, "w") as f:
             json.dump(agg, f, ensure_ascii=False, indent=2)
 
-        pertask_path = os.path.join(BENCH_DIR, "sft_p0_3run_pertask.json")
+        pertask_path = PERTASK_PATH
         with open(pertask_path, "w") as f:
             for p in sorted(pertask, key=lambda x: x["qid"]):
                 f.write(json.dumps(p, ensure_ascii=False) + "\n")
@@ -603,7 +606,7 @@ def stage_eval(port=30005, n_runs=3, gpu_id=6):
                 "significant": p_value < 0.05,
                 "cheat_rate": cheat_rate,
             }
-            comp_path = os.path.join(BENCH_DIR, "sft_p0_vs_baseline_comparison.json")
+            comp_path = COMPARISON_PATH
             with open(comp_path, "w") as f:
                 json.dump(comparison, f, ensure_ascii=False, indent=2)
             print(f"\n{'='*60}")

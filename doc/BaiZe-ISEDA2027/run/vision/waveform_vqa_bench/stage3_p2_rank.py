@@ -26,6 +26,9 @@ import stage3_p0_sft as p0
 
 ADAPTER_DIR = os.path.join(ROOT, "sft_p2_r64_adapter")
 p0.ADAPTER_DIR = ADAPTER_DIR
+p0.SUMMARY_PATH = os.path.join(ROOT, "sft_p2_r64_3run_summary.json")
+p0.PERTASK_PATH = os.path.join(ROOT, "sft_p2_r64_3run_pertask.json")
+p0.COMPARISON_PATH = os.path.join(ROOT, "sft_p2_r64_vs_baseline_comparison.json")
 
 
 def main():
