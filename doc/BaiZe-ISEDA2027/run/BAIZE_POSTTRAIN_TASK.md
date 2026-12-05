@@ -1,6 +1,39 @@
 # BAIZE_POSTTRAIN_TASK.md
 
 
+> ## 🔴🔴🔴 用户令 · 2026-12-05 16:5x（**扩展 survey：加大模型 + 自选优秀 agentic 模型**）
+>
+> **用户原话**：「survey 加几模型：1. Qwen4-35B-A3B；2. Qwen3.8-27b；3. 请你自己再找一些 4-30B 的优秀 agentic 模型」
+>
+> **背景**：当前小模型 survey（1-4B 档）已收口（Qwen3-4B=15.82%✅ / Phi-4-mini=timeout❌ / Granite=0%❌ / LFM2 未跑）。用户现要求**扩展到 4-30B 档**，看更大的模型在 EDA-Eval-PyAether 158 题上是否有竞争力。
+>
+> **本令任务**：
+>
+> **必须评测的 2 个模型**（用户指定）：
+>
+> | # | 模型 | 参数 | 备注 |
+> |:--|:--|:--|:--|
+> | 1 | **Qwen4-35B-A3B** | 35B（A3B MoE） | Qwen 最新 MoE，激活参数仅 3B，agentic 能力强 |
+> | 2 | **Qwen3.8-27B** | 27B | Qwen3.8 系列 dense 大模型 |
+>
+> **自选模型（3-5 个，4-30B 档，优秀 agentic）**：
+> - 自行调研当前 4-30B 范围内** agentic / tool-calling 最强**的开源模型（参考 BFCL / SWE-bench / agent benchmarks）
+> - 候选方向（不限定）：GLM-4-9B / Yi-1.5-9B / Llama-3.3-8B-Instruct / Mistral-Small / Gemma-2-27B / InternLM2.5 等
+> - 选定后**先在 MEMORY 记录选型理由**再下载评测
+> - 1-run 快速 survey，不做 5-run
+>
+> **执行要求**：
+> 1. 先确认 GPU 显存够用（35B MoE A3B ≈ 需 ~40-70GB；27B dense ≈ 需 ~54GB；.17 的 A40 单卡 46GB ⇒ 大模型可能需要 TP=2 或量化）
+> 2. 下载模型到 `/nas_data/app.e0031982/models/`
+> 3. 用 vLLM serve（必要时 TP=2 跨 GPU 4-5），同口径评测（EDA-Eval-PyAether 158 题 / Pass@1 / cline harness / PreToolUse hook / 2500s / 1-run）
+> 4. **GPU 分配**：GPU 4-5 可用（posttrain 自有）；🚫 不碰 GPU 0-3（root sglang）/ GPU 6-7（vision）
+> 5. 所有 serve 当前 DOWN，需重启；eval 需要的 RAG :9003 和沙盒 MCP 也需确认可达
+> 6. 结果落盘 `baseline_<model>_survey_run1_pertask.json` + `_summary.json`
+> 7. 全部完成后更新 `reports/report_small_model_survey_zh.html`（改名为 `report_model_survey_zh.html` 或新建汇总报告）
+>
+> **纪律**：同口径 / 负结果照写 / 不碰别线 GPU / git worktree 隔离提交。**WAITING: 0**。
+
+
 > ## 🔴🔴🔴 用户令 · 2026-12-01 11:0x（**新令 · A0 链跑完后接续执行**）
 >
 > **用户原话**：「除了 MiniCPM5-2B 和 Qwen3.5-2B，还有哪些 agentic 强悍的 1-4B 模型」→ 调研后用户令：「选 3-5 个下载，排队评测（1-run 就够了）」。
