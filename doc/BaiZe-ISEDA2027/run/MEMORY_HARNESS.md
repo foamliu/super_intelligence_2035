@@ -112,15 +112,14 @@ WAITING: 0
 
 > ✅ **用户令 · 2026-11-29 08:2x — 跑完 r2 → 妥善保存 → 启动 r3** · ✅ 全闭环（r3 eval 8/8 DONE + 3run HTML + r3 tarball + git push 2 commits 00ff819a7f+402b23a1d4）
 >
-> **当前状态 2026-12-05 20:39（wake·9 arms @ L2(2/arm)·222/900 target(9×1×100)·429 100% daytime(last500=466×429,0×200)·patch 66%(147/222)·evening test @21:30）**
+> **当前状态 2026-12-05 20:46（wake·9 arms @ L2(2/arm)·204/900 target(9×1×100)·429 heavy daytime·patch 74%(151/204)·evening test @21:30）**
 > **用户令 20:1x 生效**: 优先级改为 9×1×100(=900)→9×1×200(=1800)→9×1×500(=4500)，逐级推进。当前目标=**9×1×100**。
-> **Sentinel HEALTHY**: loop PID3395129·sentinel alive·health.jsonl loop_count=1·fail_count=0·breaker_trips=0·gw_proxy 9090+9100 both UP. Self-healing verified ✅.
-> **Progress (20:39)**: 222 done / 900 target (9×1×100): arm0=28·arm1=19·arm2=18·arm3=16·arm4=20·arm5=21·arm6=18·arm7=18·arm8=64 → **147 patches non-empty (66%)**·22 infra. Rate: +41 since 20:17 (~110/h with 429 retries). All 9 arms actively running (L2=2/arm), 18 cline/bun procs alive.
-> **429 = 100% in 9100 log (last 500 lines: 466×429, 0×200)**: Daytime rate limit fully blocking. Patches still produced via retry slips. 9090 serves glm-5.2 only.
-> **arm0 gate PASSES**: 17/28 non-empty (61%). All arms producing patches (56-81% non-empty rate).
-> **9×1×100 ETA**: 900-222=678 remaining. arm8 needs 36 more (closest to 100), arm0 needs 72, arms1-7 need ~80 each. @daytime ~110/h→~6h. @evening(if 429 clears, expect 200+/h)→~3h. **FEASIBLE before Monday** ✓✓.
+> **Sentinel HEALTHY**: loop PID3395129·sentinel alive·health.jsonl loop_count=1·fail_count=0·breaker_trips=0·gw_proxy 9090+9100 both UP.
+> **Progress (20:46)**: 204 done / 900 target (9×1×100): arm0=22(17ne)·arm1=17(12ne)·arm2=16(11ne)·arm3=15(14ne)·arm4=19(16ne)·arm5=19(13ne)·arm6=16(12ne)·arm7=16(10ne)·arm8=64(46ne) → **151 patches non-empty (74%)**. Rate: ~54/h (27 files/30min). All 9 arms actively running (9 predict procs·25 cline·19 bun).
+> **429 = heavy**: gw_proxy 9100 log last 100 lines = 100×429 retries. But 200 successful API calls in last 5min (retries eventually succeed). Usage log shows real tokens flowing.
+> **9×1×100 ETA**: 900-204=696 remaining. @daytime ~54/h→~13h. @evening(if 429 clears, expect 200+/h)→~3.5h. **FEASIBLE before Monday** but tight if 429 persists.
 > **PLAN**: ①Let runs continue (🚫 no kill in-flight) ②21:30 test evening window—if 429<5% & rate↑→escalate concurrency per L2→L3 ③Monitor each arm, stop at 100 done ④All 9 arms reach 100→eval+ablation report ⑤If time permits→continue to 200.
-> **System health**: load 8.36/224=3.7%✅·mem 1963G avail✅·disk /nas_train 88%✅·shm 1%✅. No失控进程.
+> **System health**: load 9.76/224=4.4%✅·mem 1963G avail✅·disk /nas_train 88%✅·shm 1%✅. No失控进程.
 > **next wake**: hold L2·monitor 429+throughput+arm completion·21:30 evening window test→if clears step up concurrency·stop arms at 100 each — WAITING=0
 
 > 📦 14:29/14:26/14:20/14:16/14:11/14:06/13:57/13:49/13:39/13:34/13:31/12:37/12:33/12:27/12:25/12:19/12:04/10:42/10:24/10:16/09:57/09:00/08:52/08:44/08:36/08:28/08:22/08:11/08:04/07:49/07:43/07:30/07:24/07:05/06:58/06:37/06:32/06:10/05:57/05:49/05:34/05:29/05:18/04:50/04:38/04:33/04:24/04:17/04:01/03:53/03:47/03:38/03:29/03:17/03:04/02:52/02:22/02:14/01:52/01:37/01:29/01:23/00:24/23:53/23:32/23:11/23:02/22:56/22:36/22:32/22:10/21:42/21:38/21:29/21:18/20:40/20:30/20:25/18:46/18:37/18:13/17:49/17:42/17:33/17:27/16:50/16:21/16:06/15:55/15:31/14:13/12:31/11:20/10:42/10:37/10:12 心跳已归档 → daily-memories-harness/2026-12-03.md + 2026-12-04.md（14:29 no-op心跳已并入归档，14:49为9-way ablation失败状态行）
