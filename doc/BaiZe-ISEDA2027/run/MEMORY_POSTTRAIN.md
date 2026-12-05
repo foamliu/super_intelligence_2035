@@ -6,27 +6,28 @@
 WAITING: 0
 
 
-> 🔴 **wake928（2026-12-05 20:5x · 隧道:3333仍DOWN(第10轮) + load=173 + sglang安装FAILED + B1验证GLM-4-9B✅/Qwen3.8-27B✅ · eval BLOCKED）**：
+> 🔴 **wake929（2026-12-05 21:0x · 隧道:3333仍DOWN(第11轮) + load=172 + Qwen2.5-Coder-14B serve D-state启动中 + sglang安装重启 + eval编排脚本就绪 · eval BLOCKED）**：
 > **本轮目标**：继续 2026-12-05 16:5x 用户令「扩展 survey：加大模型」。
 >
-> **实测（20:53）**：
-> 1. **隧道 :3333 仍 DOWN**（第 10 轮确认，>4.5h）。需运维重启 Windows `tunnel.ps1`。
-> 2. **系统 load=173**（8天 uptime，NFS I/O 饱和）→ pip install sglang hung（已 kill）→ vLLM serve 无法启动。
-> 3. **sglang 安装 FAILED**：py310 env `pip install sglang[all]` 报 `OSError: isympy No such file`（sympy 卸载冲突）；retry hung（load=173），已 kill PID 3186838/3186839。
-> 4. **B1 身份验证 PASS**（已 UP 服务，eval 待隧道恢复即可用）：
->    - **GLM-4-9B :8096** ✅ id=`glm-4-9b-chat` / root=`/nas_data/.../models/glm-4-9b-chat` / owned_by=vllm
->    - **Qwen3.8-27B :8099** ✅ id=`qwen3.8-27b` / owned_by=sglang（root SGLang TP4）
-> 5. **模型下载全完成**：Qwen2.5-Coder-14B(6 safetensors✅) / Qwen4-35B-A3B-FP8(33 safetensors✅) / GLM-4-9B(已serve✅)。
-> 6. **服务状态**：:8096 UP / :8099 UP / :9003 RAG UP / :18888 MCP UP / :8095 DOWN / :8097 DOWN / :8098 DOWN。GPU6-7=0MiB。
+> **实测（21:15）**：
+> 1. **隧道 :3333 仍 DOWN**（第 11 轮确认，>5h）。需运维重启 Windows `tunnel.ps1`。
+> 2. **系统 load=172**（128核；根因=root sglang 4×scheduler 75-108% CPU + kangyi node 251% + NFS kworker）。`import torch` 60s 超时。
+> 3. **已 UP 服务**：GLM-4-9B :8096✅(B1 id=glm-4-9b-chat) / Qwen3.8-27B :8099✅(root SGLang) / RAG :9003✅ / MCP :18888✅。GPU6-7=0MiB 空闲。
+> 4. **模型下载全完成✅**：Qwen4-35B-A3B-FP8(33/33,57GB) / Qwen2.5-Coder-14B-Instruct(6/6,28GB) / GLM-4-9B-Chat(serving)。
+> 5. **Qwen2.5-Coder-14B serve 启动中**（PID3241188 GPU7:8095 hermes parser，D-state 500s+，NFS I/O 饱和致 import 极慢，后台运行中）。
+> 6. **sglang 安装重启**（PID3246810 py310 env `pip install sglang[all]`，前次 isympy 失败重试中）。
+> 7. **创建 `baize_posttrain_large_survey_eval.sh`**：编排脚本，隧道恢复后一键跑 4 模型 1-run eval（`bash baize_posttrain_large_survey_eval.sh all`）。
 >
-> **infra blocker（双重·均无法自行修复）**：🔴 ① 隧道 :3333 DOWN → 沙盒不可达 → eval 全 infra fail（铁律2 不跑）；② load=173 → vLLM/sglang serve 无法启动。
+> **infra blocker（隧道 DOWN · 非本线可控）**：🔴 隧道 :3333 DOWN → 沙盒 .75 不可达 → eval 全 infra fail（铁律2 不跑）。
 >
 > **下一步（待 infra 解除）**：
 > ① 🔴 **需运维重启隧道**（Windows `.\tunnel.ps1`）
-> ② 等系统 load 回落 → 修 sglang 安装(重装 sympy 后 `pip install sglang[all]`) → sglang serve Qwen4-35B-A3B-FP8
-> ③ vLLM serve Qwen2.5-Coder-14B GPU4:8095（hermes parser，14B fp16≈28GB < 38GB free）
-> ④ 隧道+serve 就绪 → 1-run eval（4模型: Qwen3.8-27B:8099 / GLM-4-9B:8096 / Qwen2.5-Coder-14B:8095 / Qwen4-35B-A3B 待定）
+> ② Qwen2.5-Coder-14B serve 完成(PID3241188) → B1 验证 → :8095
+> ③ sglang 安装完成(PID3246810) → sglang serve Qwen4-35B-A3B-FP8 GPU6:8094
+> ④ 隧道恢复 → `bash baize_posttrain_large_survey_eval.sh all`
 > ⑤ 全部完成 → 更新 `reports/report_model_survey_zh.html`
+>
+> 📦 **wake928（2026-12-05 20:5x · 隧道DOWN第10轮 + load=173 + sglang FAILED + B1验证✅ · 被 wake929 取代）**→ 原文见 daily-memories-posttrain/2026-12-05.md。**要点**：sglang安装FAILED(isympy冲突)；B1 GLM-4-9B+Qwen3.8-27B PASS；模型下载全完成✅。**wake929 重启 sglang 安装 + 启动 Qwen2.5-Coder-14B serve + 创建编排脚本**。
 >
 > 📦 **wake926-927（2026-12-05 20:2x-4x · 隧道DOWN第8-9轮 + load=170-172 + vLLM serve NFS卡死 + .75 TCP直连被防火墙挡 · 被 wake928 取代）**→ 原文见 daily-memories-posttrain/2026-12-05.md。**要点**：vLLM serve GPU7:8095 卡 `rpc_wait_bit_killable` 7min+ 已 kill；.75 ping通但TCP 8664/8669/8653 全blocked→隧道是唯一通路；load=172→import torch 60s超时。**wake928 确认 load 仍 173 + sglang FAILED + B1 两服务 PASS**。
 >
@@ -86,10 +87,10 @@ WAITING: 0
 
 ## 进度快照
 
-- PHASE: posttrain-wake928。**A0 新框架 5-run=39.37%±4.33% 收口**(权威 A0)；**A1(Qwen3.5-2B)=2.15%±1.06%+配对 Δ=−37.22pp**。**小模型 survey(1-4B) 收口**: Qwen3-4B=15.82%✅ / Phi-4-mini=0%❌(infra) / Granite=0%❌ / LFM2=SKIP。**大模型 survey(4-30B)**: 模型下载全完成✅(Qwen4-35B-A3B-FP8 33safetensors / Qwen3.8-27B :8099 UP✅(root) B1✅ / GLM-4-9B :8096 UP✅ B1✅ / Qwen2.5-Coder-14B 6safetensors vLLM原生支持)。sglang安装FAILED(isympy OSError)。RAG :9003 UP✅ / MCP :18888 UP✅ / **隧道 :3333 DOWN >4.5h(第10轮)** + **系统 load=173(NFS饱和)** → **eval BLOCKED**（铁律2）。
+- PHASE: posttrain-wake929。**A0 新框架 5-run=39.37%±4.33% 收口**(权威 A0)；**A1(Qwen3.5-2B)=2.15%±1.06%+配对 Δ=−37.22pp**。**小模型 survey(1-4B) 收口**: Qwen3-4B=15.82%✅ / Phi-4-mini=0%❌(infra) / Granite=0%❌ / LFM2=SKIP。**大模型 survey(4-30B)**: 模型下载全完成✅(Qwen4-35B-A3B-FP8 33safetensors 57GB / Qwen2.5-Coder-14B 6safetensors 28GB)。GLM-4-9B :8096 UP✅ B1✅ / Qwen3.8-27B :8099 UP✅(root) B1✅。Qwen2.5-Coder-14B serve启动中(PID3241188 GPU7:8095 D-state NFS慢)。sglang安装重启中(PID3246810)。RAG :9003 UP✅ / MCP :18888 UP✅ / **隧道 :3333 DOWN >5h(第11轮)** + **系统 load=172(NFS饱和)** → **eval BLOCKED**（铁律2）。**编排脚本就绪** `baize_posttrain_large_survey_eval.sh`。
 - 已完成: P0-P3预备✅;R1-R210✅;A0 新框架 5-run✅;A1 5-run✅;小模型 survey 交付。[详态见 daily-memories-posttrain/]
-- 当前动作: wake928(2026-12-05 20:5x · 隧道DOWN第10轮 + load=173 + sglang FAILED + B1验证两服务PASS · eval BLOCKED)。
-- 下一步: ① 🔴需运维重启隧道(Windows `tunnel.ps1`); ② 等load回落→vLLM serve Qwen2.5-Coder-14B GPU7:8095(hermes); ③ sglang安装完成→sglang serve Qwen4-35B-A3B-FP8; ④ 隧道+serve就绪→1-run eval(4模型); ⑤ 更新 report_model_survey_zh.html。**主线阻塞 pretrain ckpt ETA≈2026-12-25**。
+- 当前动作: wake929(2026-12-05 21:0x · 隧道DOWN第11轮 + load=172 + Qwen2.5-Coder-14B serve D-state启动中 + sglang安装重启 + eval编排脚本就绪 · eval BLOCKED)。
+- 下一步: ① 🔴需运维重启隧道(Windows `tunnel.ps1`); ② Qwen2.5-Coder-14B serve完成(PID3241188)→B1; ③ sglang安装完成(PID3246810)→sglang serve Qwen4-35B-A3B-FP8; ④ 隧道恢复→`bash baize_posttrain_large_survey_eval.sh all`; ⑤ 更新 report_model_survey_zh.html。**主线阻塞 pretrain ckpt ETA≈2026-12-25**。
 - 阻塞: R0=诚实负结果(proxy reward 无方向信号);R2 5-run mean≈0.475% decisively负;RL 基座=MiniCPM5-2B/SFT step105。GPU 现状(wake637):GPU0-3=root/GPU4=base serve(:8098)/GPU5=A1 serve(:8097)/GPU6-7=vision。沙盒经 dual-nix-tunnel 通。verl 0.4.0 GRPO 结论性 BLOCKED(自写单进程 GRPO loop 替代)。**正式 SFT/RL 阻塞于 pretrain ckpt ETA≈2026-12-25**。
 - 未完成指令: 🔴 2026-11-27/28 用户令(A5→A1 评测+口径定案+矛盾排查)**✅ 全闭合**(serve+5run+配对+消融报告+矛盾排查件+A0 calib N3 收口)。🔴2026-11-22 ops 三条令全闭合。✅A0_base_ragfix 收口 wake842。其余旧令全闭合。**主线阻塞 pretrain ckpt ETA≈2026-12-25**。
 - git 铁律(condensed):⚠ NFS stale-ref:`git fetch`后**绝不用符号 ref `origin/main` read-tree**,改用**显式 hash**(`git rev-parse FETCH_HEAD`),read-tree 带 `--reset <hash>`+verify `diff --cached <hash>` 为空;⚠ 工作树在 NFS 巨大,`pull --rebase`/`reset --mixed` hang D-state⇒**纯对象库提交法**:temp-index(`GIT_INDEX_FILE=/tmp/idx git read-tree --reset <显式hash>`→`hash-object -w`+`update-index --add --cacheinfo` 仅本线文件→`write-tree`→`commit-tree -p <显式hash>`→`update-ref`→`git push`)+verify diff 只含本线文件否则 abort;⚠ push 前重 fetch+用最新 origin 重建 tree(wake687 force-push 教训)。提交前缀 posttrain;不用 -A,用 `git add -- <本线路径>`。
