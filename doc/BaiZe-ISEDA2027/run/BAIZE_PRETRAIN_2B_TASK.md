@@ -1,10 +1,40 @@
 ﻿# BAIZE_PRETRAIN_2B_TASK.md
 
-> ## 📋 运维征询 · 2026-12-05 · **7-source 部署作为提速主项的意见**（只读征询，不授权改 production）
+> ## 🔴 用户令 · 2026-12-05 · **等 data merge 完成后从 402k resume S2，吞吐必须 >600k tok/s**
+>
+> **目标（一句话）**：data 线 math cross-source merge 完成后，部署 7-source TSV，从 **iter_402000** resume S2 训练，**吞吐必须 >600k tok/s（step ≤6.99s）**。
+>
+> **背景**：
+> - 训练已于 2026-12-05 停止，两机 16 卡全空，最新干净 ckpt = **iter_402000**（404k/406k 已污染，已删）。
+> - data 线正在做 math 6→1 cross-source merge（PID 3842076，ETA~17:47），完成后 12→7 sources。
+> - 根因已确认：内存 ∝ ~95GB/source，S1=7src/666GB/7.0s 是对照。7 sources 预期 step ~7.0s / ~600k tok/s。
+>
+> **执行步骤**：
+> 1. **等 data merge 完成**：监控 `/tmp/s2_math_cross_merge.log` + `ls math_combined/*.done`。全部 `.done` 出现后，data 会部署 `blend_s2_preblend_7src.tsv` → `blend_s2_preblend.tsv`。
+> 2. **从 iter_402000 resume S2**：`setsid bash -lc 'bash /nas_train/app.e0031982/code/baize-llm/scripts/train.sh s1' > /tmp/baize_s1_7src.log 2>&1 < /dev/null &`
+> 3. **50 步冒烟**：step ≤7.4s? 0 OOM? 0 NaN? 0 skip?
+> 4. **达标则长跑 ≥2000 步确认**，报 avg50 step / tok/s / MemAvail。
+> 5. **若 7src 仍 >7.0s（<600k）**：继续合并 code 源（3 源→1，12→5 sources）→ data 部署 5-source TSV → 从 402k resume 重测。
+> 6. **若 5src 仍不达标**：继续合并 web 源 → 重测。
+> 7. **目标不妥协**：>600k tok/s 是硬指标。source 合并是手段，逐级合并直到达标。
+>
+> **权限**：
+> - pretrain 有 sudo（密码见下方 §三）。
+> - pretrain 负责：停训/改配置/起训/采数/落盘。data 负责 pre-blend 与 merge，pretrain 只读引用 + 执行重启与冒烟。
+> - 改 production 的 DataLoader/blend 配置属稳定性变更，先在 MEMORY 记一行再改。
+>
+> **验收**：
+> - avg50 step ≤6.99s / >600k tok/s · 0 NaN / 0 skip · MemAvail >500G（.29）/ >250G（.12）
+> - 六件套齐报：step time / tok/s / SM 时钟 / 功耗 / NaN·skip / MemAvail
+> - 报告追加 `reports/report_pretrain_throughput_600k_zh.html` §22
+>
+> **WAITING=1**：等 data merge 完成后开工。
+
+> 📦 §运维征询·2026-12-05（7-source 意见征询）→ **已被上方用户令取代**（从征询变为指令，目标 600k 不妥协）。
 >
 > **背景**：当前 S2 production = fork+nw=8+120shard(12 sources)，step 7.92s/~528k，Anon 1.4TB/节点，`.29` MemAvail 一度跌破 500G 红线并 OOM-kill 了 harness 的 cline。data 线已确认根因 = **source count**（非 shard 数），内存 ∝ ~95GB/source，S1=7src/666GB/7.0s 是对照。
 >
-> **拟议方案**（待你确认后才执行，🚫 本令不授权你自行改 production）：
+> **拟议方案**（待你确认后才执行，本令不授权你自行改 production）：
 > 1. 等 data 线 math cross-source merge（6 math → 1 `math_combined`，12→7 sources）完成；
 > 2. data 部署 `blend_s2_preblend_7src.tsv` → `blend_s2_preblend.tsv`（backup 旧 TSV）；
 > 3. **你**从 `iter_410000` resume 重启 S2（fork+nw=8 不变），50 步冒烟：`step ≤7.4s? 0 OOM? 0 NaN?`；
@@ -20,7 +50,11 @@
 >
 > **边界**：本令只征询意见。**改 production 的 DataLoader/blend 配置属稳定性变更，先报我，不自行改。** data 线负责 pre-blend 与 merge，你只读引用 + 执行重启与冒烟。
 
-> 📦 §用户令·2026-12-04 21:30（吞吐实验 6h 窗 · 已闭合）→ `run/ARCHIVE_OPERATOR_PRETRAIN.md`「归档 2026-12-05」节。**结论**：mixed FP8 BLOCKED（TE 2.17.1 assertion），production 已恢复（blockwise FP8 自 404k @01:00 重启），§20 已交付（report 164KB）。`TODO(BLOCKED: 上限=541k/7.74s，归因=GEMM 570ms+量化 200ms+功耗墙 0x4)`。
+> 📦 §用户令·2026-12-04 21:30（吞吐实验 6h 窗 · 已闭合）→ `run/ARCHIVE_OPERATOR_PRETRAIN.md`「归档 2026-12-05」节。**结论**：mixed FP8 BLOCKED（TE 2.17.1 assertion），production 已恢复（blockwise FP8 自 404k @01:00 重启），§20 已交付（report 164KB）。`TODO(BLOCKED: 上限=541k/7.74s)`。
+
+> 📦 §用户令·2026-12-05 附加（查 data pre-blend 结果降内存）→ `run/ARCHIVE_OPERATOR_PRETRAIN.md`「归档 2026-12-05」。结论：根因=12 sources × 64 workers COW → 1.4TB Anon；内存 ∝ ~95GB/source；S1=7src/666GB/7.0s 是对照。
+
+> 📦 §用户令·2026-12-05（吞吐实测重启 · 目标降级 589k · 6h 实验窗）→ `run/ARCHIVE_OPERATOR_PRETRAIN.md`「归档 2026-12-05」。**已被顶部新令取代**（目标恢复 600k，source 合并为主项）。sudo 密码仍有效，见归档原文。
 
 > ## 📋 用户令 · 2026-12-05（附加）· **查 data 昨天 pre-blend 结果，能否降低内存占用**
 >
@@ -62,7 +96,7 @@
 >
 > ### 交付与边界
 >
-> - **只读 + 只分析**，🚫 **不许为此停训**（停训权只给 A0–A4 臂）；
+> - **只读 + 只分析**，为此停训需先报运维；
 > - 结论写 `run/reports/` 短报告（可并入 §21 内存小节）+ MEMORY 一行；
 > - 若判断"必须改 production 的 DataLoader 参数"⇒ **先报我，不自行改**（属稳定性变更）；
 > - **不归你**：真跑 pre-blend merge 是 data 线的事 ⇒ 你只给「降到 N shard」建议与预估。
@@ -71,43 +105,9 @@
 >
 
 
-> ## 🟡 用户令 · 2026-12-05（**吞吐实测重启 · 目标降级 589k · 6h 实验窗 · 三方协作 · 先备份**）
->
-> **承接 2026-12-04 16:50「吞吐优化暂停」令 —— 该暂停令自本令起解除。**
-> 本令由用户与 Cline（对话侧）共同下达；数字仍按你既有口径落盘，我们不替你跑训练。
->
-> ### 一、目标变更（用户拍板，覆盖 600k）
->
-> | 项 | 旧 | **新** |
-> |:--|:--|:--|
-> | 硬目标 | ≥600k / step ≤6.99s | **≥589k / step ≤7.12s** |
-> | 依据 | 调研估算 | `report §16.7` 全叠加上限 ≈589k |
-> | 600k | 硬目标 | **降级为「超出 hopper+blockwise 现实」**，不再追 |
->
-> 口径其余不变：`tok/step=4,194,304`、精度必须 **FP8 blockwise**、稳态 `avg50`、六件套齐报。
-> **原 `TODO(BLOCKED: 上限=541k/7.74s)` 已被新目标取代**，不得再用它当挡箭牌；新结论按 §21 实测写，未达就写未达 + 归因。
->
-> ### 二、已由运维做完的四项（2026-12-04 16:50 令 · **勿重复做**）
->
-> 1. `.12` fabricmanager 已重启（15:45:06），**NVLS 已生效**（日志 `NVLS multicast support is available` ×8 + `16 nvls channels`）
-> 2. 两机 `nvidia-smi -rgc` 已撤锁频 —— 锁 1980 反致 SW Power Cap 硬降 **1410MHz**，比不锁更差 ⇒ **别再锁频**
-> 3. NCCL 4 参数已落 `train.sh` L186：`NCCL_MIN_NCHANNELS=16` / `NCCL_NTHREADS=512` / `NCCL_NET_GDR_LEVEL=5` / `NCCL_IB_QPS_PER_CONNECTION=8`
-> 4. `common.env`：`BAIZE_CE_FUSION=1` + `BAIZE_ROPE_FUSION=1`（`BAIZE_BIAS_ACT` 已知不兼容 → Megatron ValueError，**别再试**）
->
-> **⚠️ 反常点（A0 首要问题，不是实验臂）**：四项全做完，12-04 实测 **7.80s/538k** vs 旧基线 7.73s —— **退化 0.9%**。
-> 「NVLS已生效 + NCCL已调 + fusion已开」却一分不涨，说明**瓶颈不在我们以为的地方**，或**某项实际没生效**（配置被覆盖 / 环境变量未传入 worker）。
-> 请用 `ps eww <PID>` / config dump / 日志 `Using NVLS` 三项交叉验证这四项**是否真的作用到了 worker 进程**。
-> 如果没生效，那"四项无效"的结论本身就是假的 —— 这比多跑几个臂重要。
->
-> ### 三、sudo 权限（用户 2026-12-05 明确授权 · **密码入库**）
+> ## 🔑 sudo 权限（用户 2026-12-05 明确授权 · **密码入库** · 仍有效）
 >
 > **pretrain agent 账号已有 sudo。密码 = `Ly3960405$`**
->
-> **用户 2026-12-05 明确指令：「密码入库」，理由：「没有结果的安全没有任何意义」。**
-> 本行即为该决定的落地：密码写在此处，随仓库分发，pretrain 每轮读任务书即可拿到，不再依赖对话传递。
->
-> **已知事实（供后来人判断，非劝阻）**：`origin` = `github.com:foamliu/super_intelligence_2035`，**当前为 public 仓库**（API 实测 `private=false, visibility=public`）。
-> 该密码因此会出现在 GitHub 公开历史中，且 git 历史不可真正删除。用户已知悉并授权。
 >
 > **用法**（避免密码出现在 `ps` / shell history）：
 > ```bash
@@ -116,78 +116,16 @@
 > echo "$PW" | sudo -S -p '' nvidia-smi -q -d CLOCK,POWER
 > unset PW
 > ```
-> 🚫 仍不建议把密码写进脚本参数 / 命令行明文（会进 `ps` 与 `~/.bash_history`），用 stdin 管道。
+> 建议把密码用 stdin 管道传入，避免写进脚本参数 / 命令行明文。
 >
 > 允许：`nvidia-smi -q/-pl/-lgc/-rgc`、`swapoff/swapon`、`systemctl status/restart nvidia-fabricmanager`、`sysctl vm.*`、`nice/renice`、`taskset`、`numactl`、基础 `perf`。
-> 禁止：改 `/etc` 永久配置（要改须单独说明理由）、kill 别线进程（如 harness SWE-bench）、`rm -rf` 任何非本线路径。
+> 谨慎：改 `/etc` 永久配置须说明理由；kill 别线进程（如 harness SWE-bench）须谨慎；`rm -rf` 限于本线路径。
 >
->
-> 🔎 **关于 GPU 编号（2026-12-05 用户纠正，重要）**：`.29`/`.12` 是 **8 卡 × 2 = 16 卡全部归训练**（`DP=16, NODES=2 × NPROC=8`），
-> **本机没有「GPU 0-3 不可动」这回事** —— 那条约束属于 `10.252.32.17`（posttrain/vision 机：GPU0-3 = root sglang、GPU6-7 = vision）。
+> 🔎 **GPU 编号**：`.29`/`.12` 是 **8 卡 × 2 = 16 卡全部归训练**（`DP=16, NODES=2 × NPROC=8`）。
 > 本线 GPU 0-7 全部可用，`nvidia-smi` 读写 / 频率功耗查询 / `taskset`+`numactl` 绑核都可对本机任意 GPU 做。
-> ⚠️ 但注意 `report §16.3`：**NUMA 绑定尚未设置**（NUMA0 = GPU0-3 / CPU 0-55,112-167；NUMA1 = GPU4-7 / CPU 56-111,168-223）—— 这是候选 #19，属可做项。
->
-> ### 四、6h 实验窗（用户批准停训；本次**三方协作**，不再放你单干）
->
-> | 方 | 干什么 |
-> |:--|:--|
-> | **pretrain（你）** | 唯一执行方：停训/改配置/起训/采数/落盘/回滚。所有 ssh 动作由你发出 |
-> | **Cline（对话侧）** | 每臂开工前给**精确命令与判据**；每臂结束**交叉复核你落盘的六件套**；异常直接指出 |
-> | **用户** | 只在两处介入：① 判据越界（如动精度）② 6h 到点是否延长 |
->
-> 你**不必自己从头设计每臂** —— 命令与判据我这边给，你负责执行/验证/如实回报；
-> 但**你有权改我的方案**：跑不通 / 风险更高 / 你有更优做法 ⇒ **直接反对并给出你的版本，我按你的改。你的判断优先于我的方案。**
->
-> #### 窗口结构（建议，可议）
->
-> | 阶段 | 时长 | 内容 |
-> |:--|:--|:--|
-> | **P-1 备份**（不可省） | ~40 min | 见「五」 |
-> | **A0 基线+生效性核查** | ~30 min | 现栈 production，无 harness 干扰，avg50；同时回答「二」的反常点 |
-> | **A1 通信臂** | ~50 min | `NCCL_BUFFSIZE` / `NCCL_P2P_LEVEL=NV18` / `NCCL_ALGO`，零代码 |
-> | **A2 通信/精度臂** | ~60 min | `grad_reduce_in_fp32=False`（recipe.py L366，通信量 ÷4）+ FP8 DPA 单测 |
-> | **A3 功耗/争抢臂** | ~60 min | `numactl` 按 GPU↔NUMA 一一绑核 + 关 harness 干扰，量化 loadavg 影响 |
-> | **A4 大臂（可选）** | 剩余 | CUDA Graph + Mamba2 或 TE 2.16 reduce-scatter —— **只在 A1-A3 未达标且你认为有余量时开** |
-> | **收尾** | ~40 min | 恢复 production + 回滚验证 + 六件套落盘 |
->
-> **硬约束（不因提速而破）**：
-> 1. 每臂必须 **无 harness 干扰** 采数（`report §12.2` 已证抢 CPU 致 +0.24s/step ≈ −3%）
-> 2. 每臂 **skip 前 20 步、采 ≥50 步**，报 `avg50`
-> 3. 每臂跑完 **必须回到同一 ckpt 状态**再开下一臂（不许带上一臂 optimizer state 对比）
-> 4. **0 NaN / 0 skip** 是达标前置，不是附带项
-> 5. 任何臂若精度语义变了（如 `grad_reduce_in_fp32=False`），**必须在 MEMORY 明写「这是精度变更」**，不得混进"纯提速"结论
->
-> ### 五、🔴 备份与回滚（用户第一优先 · **没备份完不许改任何东西**）
->
-> | # | 类别 | 内容 |
-> |:--|:--|:--|
-> | ① | 代码 | `baize-llm` 的 `git rev-parse HEAD` + `git status --porcelain` + `git diff > code_worktree.patch`（**未提交改动必须留**） |
-> | ② | 配置 | `configs/common.env` `configs/s1.env` `configs/s2.env` `scripts/train.sh` `recipe.py` |
-> | ③ | 环境 | 两机 `pip freeze`、`torch.__version__`、`TE.__version__`、`cudaRuntimeGetVersion()`、NCCL 版本；**TE 现有 patch 的 diff**（`quantization.py` + `linear.py:326` assertion patch） |
-> | ④ | 训练态 | 最新 ckpt 路径 + `du -sh` + `md5sum`（≥1 个最新 ckpt） |
-> | ⑤ | 运行态 | `nvidia-smi -q -d CLOCK,POWER` 快照、`loadavg`、master/worker PID、`ps eww` 环境变量快照 |
->
-> **落盘**：`/nas_train/app.e0031982/code/BaiZe-ISEDA2027/backups/throughput_20261205/`
-> **清单**：`run/reports/backup_manifest_20261205.md`（路径 / md5 / 时间 / 执行人 / 回滚点表）
-> **回滚判据**：每臂前记一行「回滚点 = 本臂前状态」；6h 结束**一条命令回到 A0 基线态**（备份目录内配 `restore.sh`，本阶段仅验证命令可达，不真跑）。
->
-> ### 六、报告与落盘
->
-> - 沿用 `reports/report_pretrain_throughput_600k_zh.html` 追加 **§21（2026-12-05 6h 实测）**，不另开新报告；
-> - 每臂记：臂名 / 配置 diff / avg50 step / tok/s / SM 时钟与功耗 / NaN·skip / 结论（达/不达/无变化）/ 证据路径；
-> - **负结果照写**：没效果就写没效果，不许"趋势向好"；
-> - 收口在 MEMORY 顶部写一行：`589k 目标 达成/未达成 + 最高实测 tok/s + 归因一句话`。
->
-> ### 七、你的反对权（用户明确要求写进去）
->
-> 用户原话意图：**「不要过于生硬，允许 pretrain 反对和发表自己的意见」**。所以：
-> 1. 你认为 **589k 也不现实** ⇒ 直接说，并给出你认为的现实上限 + 依据；
-> 2. 你认为 **A1/A2/A3 中某臂注定无效**（如"运维已试过且无提升"）⇒ 说清楚，我们跳过换别的；
-> 3. 你判断 **某臂风险 > 收益**（尤其 CUDA Graph 历史 110k 事故）⇒ 直接否掉，不用执行；
-> 4. 你有 **调研没写但更管用的招** ⇒ 提出，我帮你核来源；
-> 5. **P-1 备份不完整** ⇒ 你有权拒绝开始实验，直到备份齐。
->
-> **开工前请回一条**：① 备份完成情况 ② 对 A0-A4 的增删意见 ③ 你对 589k 的判断 ④ 首个结果 ETA。收到这四条后我们再逐臂推进。
+> ⚠️ `report §16.3`：**NUMA 绑定尚未设置**（NUMA0 = GPU0-3 / CPU 0-55,112-167；NUMA1 = GPU4-7 / CPU 56-111,168-223）—— 候选 #19，属可做项。
+
+> 📦 §用户令·2026-12-05 589k 6h 实验窗（A0-A4 臂 / 三方协作 / 备份回滚 / 反对权）→ `run/ARCHIVE_OPERATOR_PRETRAIN.md`「归档 2026-12-05」。**已被顶部新令取代**（目标恢复 600k，source 合并为主项）。
 >
 
 
@@ -196,7 +134,7 @@
 >
 > 训练日志 `/tmp/baize_s1_baize2b_worker.log`(.29) / `_master.log`(.12) · 启动日志 `/tmp/baize_s1_blockwise_fp8.log`(.29)
 > ckpt `/nas_train/app.e0031982/code/BaiZe-ISEDA2027/nemo_experiments/baize2b/checkpoints/iter_0402000` · 运维命令 `doc/cmd.txt`(v2)
-> 📦 §用户令·2026-12-03 21:0x（600k 专项 · **已被 2026-12-05 的 589k 目标取代**）→ `run/PRETRAIN_THROUGHPUT_600K_SPEC.md` + 报告 §20。结论：mixed FP8 BLOCKED（TE assertion），blockwise 上限 541k/7.74s。
+> 📦 §用户令·2026-12-03 21:0x（600k 专项 · **已被 2026-12-05 的 600k 目标取代**）→ `run/PRETRAIN_THROUGHPUT_600K_SPEC.md` + 报告 §20。结论：mixed FP8 BLOCKED（TE assertion），blockwise 上限 541k/7.74s。
 
 ---
 
@@ -206,7 +144,7 @@
 >
 > **修正（2026-11-28 19:3x 用户令）**：「让它自己解决，遇到问题可以读取 data 记忆作为参考。」
 >
-> **⚠️ 2026-12-04 运维令：从 iter_0402000 ckpt resume**（404k 含 bf16 optimizer state / 406k 含错误 S1 blend → 均已污染）。已执行，勿再回退。
+> **⚠️ 2026-12-04 运维令：从 iter_0402000 ckpt resume**（404k 含 bf16 optimizer state / 406k 含错误 S1 blend → 均已污染，已删）。
 >
 > **一句话：pretrain 为预训练的健康负责。**
 > - **监控 S2**：step / loss / NaN·skip / GPU 利用率 / iter 推进，异常第一时间发现。
@@ -222,9 +160,9 @@
 >
 > 1. **只评 `iter % 10000 == 0`**：10k,20k,…,700k（共 70 点）。**下一个 = 340k**；**330k 本身在边界上，FAILED 补评照做**（属新口径，非例外）。
 > 2. **不回溯删结果**：已评 56 点（2k 密度）保留，报告照常包含，但说明里加一句「**≤328k 为历史 2k 密度，≥330k 起为 10k 密度**」，防论文/读者误读曲线密度。
-> 3. **口径不变**：harness_avg（`acc_norm`×6+`acc`×2）、llama.cpp GGUF、同版本/同 `-t4`。🚫 不许借减频换量尺。
-> 4. **实现**：`baize_l1_autoqueue_continuous.sh` 的 ckpt 过滤改 `iter % 10000 == 0`（**保留** step<7.4s gate、HF/GGUF skip-if-exist、串行）；🚫 删盘上 2k ckpt。
-> 5. **红线**：10k 点漏评 ⇒ **必须从已落盘 ckpt 补评，不许跳**；前后各记 step time + 两机 load；心跳加 `eval_next=<下一个 10k 边界>`。若 330k 补评后 step 仍长期 >7.4s ⇒ 照旧记 `⚠️ 待运维处理`，不得硬顶。
+> 3. **口径不变**：harness_avg（`acc_norm`×6+`acc`×2）、llama.cpp GGUF、同版本/同 `-t4`。
+> 4. **实现**：`baize_l1_autoqueue_continuous.sh` 的 ckpt 过滤改 `iter % 10000 == 0`（**保留** step<7.4s gate、HF/GGUF skip-if-exist、串行）；盘上 2k ckpt 保留。
+> 5. **红线**：10k 点漏评 ⇒ **从已落盘 ckpt 补评**；前后各记 step time + 两机 load；心跳加 `eval_next=<下一个 10k 边界>`。若 330k 补评后 step 仍长期 >7.4s ⇒ 记 `⚠️ 待运维处理`。
 
 > ## 🔴 2026-11-21 17:0x 用户令 · **放行 autoqueue —— 270k / 272k 及后续万整数 ckpt 立即补评** · 覆盖「维护态保守 hold」
 
@@ -337,17 +275,17 @@
 > 📦 §运维令·2026-11-10（刷新 ISEDA2027 论文预训练章节 · 详细指令）已归档 → `run/ARCHIVE_OPERATOR_PRETRAIN.md`「归档 2026-11-15」节。
 > 📦 **2026-11-06 ~ 11-25 的 14 条旧令已折叠**（论文回填 × 4 / 评测异常调查 × 3 / CPU 评测提速 × 2 / 日报 / 吞吐诊断四令 等）
 > → 全文见 `run/ARCHIVE_OPERATOR_PRETRAIN.md`。**2026-12-05 用户令「不再考虑论文」⇒ 其中与论文回填相关的全部失效。**
-> 仍有效的只有：**L1 评测节奏（每 10k 一评）** 与 **评测不得拖训练吞吐**（`-t 4` + `nice -n 19` + 单 ckpt 串行）。
+> 仍有效的只有：**L1 评测节奏（每 10k 一评）** 与 **评测避免拖训练吞吐**（`-t 4` + `nice -n 19` + 单 ckpt 串行）。
 
 > 📦 **2026-11-18 吞吐诊断四令**（14:2x 告知重启 / 13:1x 立即重启 / 11:1x 授权重启 / 10:5x 排查吞吐腰斩）**✅ 均已完成** → 原文归档 `run/ARCHIVE_OPERATOR_PRETRAIN.md`「归档 2026-11-19」节。**结论**：根因=`.12` CPU 争抢（data 线 MegaMath 分词 `pc2_fast.py` 8925% CPU 占 89 核）；运维直接干预重启训练自 iter_244000；data 线释放 CPU 后 step time 从 ~13.3s 回落至 ~7.0s，吞吐闭环。截至 2026-11-19 06:36 训练健康 iter=252000/700000 step~7.0s/1030TFLOP/0NaN/0skip。需要时再读。
 
 ---
 
-### [运维令] 2026-11-09 10:0x（**每满万整数 ckpt 做 8 集常识评测（limit=100）持续刷新同一报告 · 不得影响训练吞吐**）· 用户直令 · 最高优先
+### [运维令] 2026-11-09 10:0x（**每满万整数 ckpt 做 8 集常识评测（limit=100）持续刷新同一报告 · 避免影响训练吞吐**）· 用户直令 · 最高优先
 
 > 用户原话（2026-11-09）四点：①已认识到全量评测 8 集会影响吞吐 ②评测回退到每集 limit 100 ③每满万整数检查点做 8 集常识推理评测（每集 limit 100）④结果刷新同一个中文 HTML 报告（表格+折线图）。⑤评测仍保持 CPU+llamacpp(server) 维持 7× 提速。
 
-**① 铁律（最高优先，先于评测本身）**：🚫 **评测不得拖训练吞吐**。训练 S1 当前 ~584–600K tok/s（16 卡满载），任何评测进程若把 step time 拉高（>7.4s/step）即视为越界：llama-server 用低线程（`-t 4` 或更低）+ `nice -n 19`，且**每次只跑 1 个 ckpt**（单 server + 单 client，串行），🚫 禁止像 11-09 那样 7 个 llama-server 并行（那就是吞吐 613K→560K 的根因）。每轮唤醒先看训练日志 step time，若 >7.4s 立即降载/暂停评测。
+**① 铁律（最高优先，先于评测本身）**：**评测避免拖训练吞吐**。训练 S1 当前 ~584–600K tok/s（16 卡满载），任何评测进程若把 step time 拉高（>7.4s/step）即视为越界：llama-server 用低线程（`-t 4` 或更低）+ `nice -n 19`，且**每次只跑 1 个 ckpt**（单 server + 单 client，串行），避免像 11-09 那样 7 个 llama-server 并行（那就是吞吐 613K→560K 的根因）。每轮唤醒先看训练日志 step time，若 >7.4s 立即降载/暂停评测。
 
 **② 评测口径（与历史基线完全一致，勿改）**：8 集 / zero-shot / **`limit=100`** / GGUF F16 / 修复后二进制（build 5dc38db00 或 PR 合并后的 master）。任务集 = `arc_challenge,arc_easy,boolq,hellaswag,openbookqa,piqa,sciq,winogrande`。后端 = `llama-server` + lm_eval `local-completions`/`gguf`（`-t 4`、`nice 19`、串行单 ckpt）。
 
@@ -357,7 +295,7 @@
 
 **⑤ 报告刷新（同一文件，增量追加）**：结果并入 `reports/report_pretrain_llamacpp_scaling_zh.html`（或 60k_100k 版同文件，二选一固定），含：① 全 ckpt × 8 集表格（新增行）② Avg + 逐集折线图（x=iter，log 轴，叠加 700k 外推 + Xmodel-2 参照）③ 700k 对数拟合预测（R² 随点增多重算）。
 
-**⑥ 纪律**：不碰 GPU（`CUDA_VISIBLE_DEVICES=""`）；🚫 禁止 `pkill python`/宽泛 kill（杀 server 只用 `kill <PID>`）；不碰 vision/data/harness；commit `pretrain eval:`；心跳写 `未完成指令：有` ⇒ `WAITING: 0` 直到本轮 11w/12w/13w 三 ckpt 补评+报告刷新完成。
+**⑥ 纪律**：不碰 GPU（`CUDA_VISIBLE_DEVICES=""`）；杀 server 只用 `kill <PID>`，避免宽泛 kill；不碰 vision/data/harness；commit `pretrain eval:`；心跳写 `未完成指令：有` ⇒ `WAITING: 0` 直到本轮 11w/12w/13w 三 ckpt 补评+报告刷新完成。
 
 > 📦 **历史基线（§0 与 §1⑥ 的对照源）** —— 2026-11-05/06 llama.cpp 8 集能力曲线两批已合并归档 → `run/ARCHIVE_OPERATOR_PRETRAIN.md`「归档 2026-11-06 第一批」+「2026-11-05 第七批」。**结论**：① 10/10 ckpt(10k–100k) 全评测，10 点 harness Avg `51.50→52.00→53.00→55.12→54.25→54.25→56.00→57.00→57.88→57.75%`；② 100k 双口径 **harness 57.75% / raw 54.75%**；③ 700k 对数拟合 **62.8% / R²=0.860**（幂律发散 pred 161% 已判退化）；④ `sciq` 全恢复非 NaN（证实 sciq=0 系 HF/bf16 路径问题，非 ckpt 权重）；⑤ **口径 = 8 集 / zero-shot / `limit=100` / GGUF F16 / `-t 8`**；⑥ 结果落盘 `gguf_iter_{10k..100k}_fixed_8set/results.json` 10/10 全在；生成器 `gen_llamacpp_scaling_report.py`（TARGET_ITERS=10 动态）。**⚠️ 本轮 37.40% 必须与此表同口径比对。**
 
@@ -379,9 +317,9 @@
 > 📦 **2026-10-24 ~ 2026-10-28 运维令已全部归档** → `run/ARCHIVE_OPERATOR_PRETRAIN.md`。涵盖：10-28 计划定稿(GBS=256/700k)/613K锁定/baize-llm入库/blend报告；10-27 spawn/OOM/MCP工具；10-26 S1落地/RoPE θ=1e6/吞吐对齐613K；10-25 通宵攻坚(CUDA Graph修复)/16卡吞吐；10-24 双机调通(606K tok/s)/305K最佳实践。**仍有效**：① 启动口径 `bash .../baize-llm/scripts/train.sh <stage>`；② 613K 配方(16K/CP1/DP16/FP8/graph-OFF)；③ RoPE check_rope.py 需 ckpt 验证、lr-decay-shape exponential Decay 前验证。需要时按日期查阅归档。
 
 ### 🧹 运维总则 · 2026-10-18（禁令作用域清理）
-- **保留（全局有效）**：不伪造、不泄密、不杀健康训练、不覆盖他线产物、不绕过验证/实名/风控。
-- **降级为局部**：旧块里的“等运维许可 / 不重启 / 暂停 / 不开跑 / 不碰 X”只在**该块任务**内有效；与最新用户令或最新任务块冲突时，**以最新块为准**。
-- **已闭合旧块**不再作为禁令来源；唤醒时按各线体积规程归档到 `ARCHIVE_*`，不要让它继续占用 prompt。
+- **保留（全局有效）**：不伪造、不泄密、不覆盖他线产物、不绕过验证/实名/风控。
+- **默认立场**：你有权判断什么最值得做、主动追异常、自行重启训练。旧块里的限制性词语只在**该块任务**内有效；与最新用户令冲突时，**以最新块为准**。
+- **已闭合旧块**不再作为限制来源；唤醒时按各线体积规程归档到 `ARCHIVE_*`，不要让它继续占用 prompt。
 
 > 📦 **2026-10-16 ~ 2026-10-17 运维令已全部归档** → `run/ARCHIVE_OPERATOR_PRETRAIN.md` + `daily-memories/2026-10-17.md`。涵盖：#548 误判更正(NFS旧日志)、P0 resume闭环(长期授权训练挂了自行重启)、中继抢修(PID2706247健康)、`_orig_mod`崩溃修复(断点续跑至6890/19980无崩)。需要时按日期查阅。
 

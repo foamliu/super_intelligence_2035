@@ -3,7 +3,7 @@
 > **用途**：`run/` 下有多个 `*_loop.sh` 与多个 `MEMORY*.md`，但**真正活跃的 agent 只有 5 个**。
 > 本文件是**唯一权威**的"谁在跑"清单，避免数错。
 >
-> 最后更新：2026-11-13
+> 最后更新：2026-12-05（pretrain 迁至 `.12`）
 
 > 🔑 **应急 API Key**：`doc/token_plan.txt` 是运维个人 API Key 的应急备份，额度耗尽或鉴权故障时可从中取用。⚠️ 仓库须保持 private；不得把 Key 复制进任务书/MEMORY/代码。
 
@@ -13,7 +13,7 @@
 
 | Agent | 机器 | loop 脚本 | 任务书 | 状态文件 | 日志目录 | 跑什么 | 状态 |
 |:---|:--|:---|:---|:---|:---|:---|:---|
-| **pretrain** | `10.239.2.29` | `baize_pretrain_loop.sh` | `BAIZE_PRETRAIN_2B_TASK.md` | `MEMORY_PRETRAIN_2B.md` | `daily-memories/` | 预训练 R2 P-1~P-8（训练在 `.29`） | ✅ 运行中 |
+| **pretrain** | `10.239.2.12` | `baize_pretrain_loop.sh` | `BAIZE_PRETRAIN_2B_TASK.md` | `MEMORY_PRETRAIN_2B.md` | `daily-memories/` | 预训练 R2 P-1~P-8（**torchrun master 在 `.12`，worker 跨 `.12`+`.29` 双机 16 卡**） | ✅ 运行中 |
 | **harness** | `10.239.2.29` | `baize_harness_loop.sh` | `BAIZE_HARNESS_TASK.md` | `MEMORY_HARNESS.md` | `daily-memories-harness/` | **H-A** SWE-bench 横评 · **H-B** harness 源码分析（从 cline 起） | ⬜ 待 ops 启动 |
 | **vision** | `10.252.32.17` | `baize_vision_loop.sh` | `BAIZE_VISION_TASK.md` | `MEMORY_VISION.md` | `daily-memories-vision/` | 视觉编码器 R2~R8（已收敛，待运维处置）+ **R9** 波形 RL（**2026-11-13 由 `.12` 迁至 `.17`**，空卡） | ⏹ 待启动 |
 | **data** | `10.239.2.12` | `baize_data_loop.sh` | `BAIZE_DATA_TASK.md` | `MEMORY_DATA.md` | `daily-memories-data/` | 数据准备 phase0~phase6 + R2/R3 调研 | ✅ 运行中 |
@@ -26,7 +26,7 @@
 >
 > 🆕 **posttrain 线（2026-11-06 新建）**：与其它线**互不干扰** ——
 > 正式训练待 pretrain 收敛 ckpt（ETA≈2026-12-25）。当前 GPU 4-5 用于 vLLM 推理服务。
-> 重 I/O 仍要避让 `10.239.2.29` 上的 pretrain 训练。
+> 重 I/O 仍要避让 `10.239.2.12` / `10.239.2.29` 上的 pretrain 训练（双机 16 卡）。
 
 ## 2. 已收敛（**2 个，不应再跑**）
 
@@ -149,8 +149,8 @@ ps -eo pid=,ppid=,etimes=,args= | grep 'ops_relay\.sh' | grep -v grep
 
 | 机器 | 上跑的 agent | 备注 |
 |:--|:--|:--|
-| `10.239.2.29` | pretrain · harness | 8×H100；pretrain 占 GPU，harness 不占 GPU |
-| `10.239.2.12` | data | 8×H100；data 多为 CPU/IO |
+| `10.239.2.29` | harness | 8×H100；pretrain 训练 worker 节点（torchrun node_rank=1） |
+| `10.239.2.12` | **pretrain**（torchrun master） · data | 8×H100；pretrain 训练 master 节点 + data 多为 CPU/IO |
 | `10.252.32.17` | posttrain · vision · **ops-relay** | 8×A40；**2026-11-09（周一）起分配 4 张给 post-train**；**2026-11-13 vision 迁入（空卡）**；**2026-11-23 ops-relay v2 启动（TAG=17，PID 1409258）** |
 | `10.251.36.15` | zhulong · designflow | ZhuLong 项目（独立于 BaiZe） |
 

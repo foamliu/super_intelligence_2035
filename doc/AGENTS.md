@@ -4,7 +4,7 @@
 > 本文件是**唯一权威**的「**哪个 agent 负责哪篇论文的哪一节、哪批实验、哪块数据回填**」清单，
 > 也是跨线交接（谁产出 / 谁消费）的接口约定。
 >
-> **最后更新**：2026-11-20
+> **最后更新**：2026-12-05（pretrain 训练已停，机器更新为 `.12`）
 >
 > **一句话版**（每个 agent 只记这一句也行）：
 > `pretrain` = ISEDA §4 预训练实验与回填；`posttrain` = ISEDA §5 后训练（**MiniCPM5-2B + 158 用例 + self-play RL**）；
@@ -63,7 +63,7 @@
 
 | Agent | 目标论文（本地路径） | 负责章节 / 交付物 | 机器 | 任务书 | 记忆 |
 |:--|:--|:--|:--|:--|:--|
-| **pretrain** | `doc/BaiZe-ISEDA2027/BaiZe-ISEDA2027/` | `ISEDA2027/4_llm_pretrain.tex` + 相关表/图 | `10.239.2.29` | `run/BAIZE_PRETRAIN_2B_TASK.md` | `run/MEMORY_PRETRAIN_2B.md` |
+| **pretrain** | `doc/BaiZe-ISEDA2027/BaiZe-ISEDA2027/` | `ISEDA2027/4_llm_pretrain.tex` + 相关表/图 | `10.239.2.12`（torchrun master，worker 跨 `.12`+`.29` 双机 16 卡） | `run/BAIZE_PRETRAIN_2B_TASK.md` | `run/MEMORY_PRETRAIN_2B.md` |
 | **posttrain** | `doc/BaiZe-ISEDA2027/BaiZe-ISEDA2027/` | `ISEDA2027/5_llm_posttrain.tex` + 相关表/图 | `10.252.32.17`（GPU 4-5） | `run/BAIZE_POSTTRAIN_TASK.md` | `run/MEMORY_POSTTRAIN.md` |
 | **vision** | `doc/BaiZe-ISEDA2027/BaiZe-NeurIPS2027/` | `NeurIPS2027/6_domain_rl.tex` + 表 `tab:domain-rl` | `10.252.32.17`（GPU 6-7） | `run/BAIZE_VISION_TASK.md` | `run/MEMORY_VISION.md` |
 | **zhulong** | `doc/ZhuLong_DAC2027/EDA-Flow-Bench_ICML2027/` | 全篇实验数字（`sections/6_experiments.tex`、`7_analysis.tex`、`appendix/B_*`） | `10.251.36.15` | `run/ZHULONG_TASK.md` | `run/MEMORY_ZHULONG.md` |
