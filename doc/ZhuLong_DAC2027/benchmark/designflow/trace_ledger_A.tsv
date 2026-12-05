@@ -1144,3 +1144,37 @@ agent_beb2be1c-7d85-43e4-bfe9-008551aa0cbc	wellesc	hfeg0pkn005	484	digital	case	
 1796025638657_ohedw	e06960	hfeg0plg56	97	digital	case	EDA-Eval-DesignFlow-Seq2vMrInitSc0FixProduce-001	2026-12-05 13:09	
 1796109490235_huaoj	robin1z	hfeg0plg56	178	digital	case	EDA-Eval-DesignFlow-AteMrwMrrVectorGenProduce-001	2026-12-05 13:36	
 1796087974011_zg3ns.messages.json	eva1li	hfeg0plg99	178	verification	claimed		2026-12-05 13:43	
+1796297754495_jjwcv.messages.json	weihanwu	hfeg0plg74	150	verification	parked		2026-12-05 14:37	Q&A multi-topic: ctags config/coverage-merge debug/aether-highlight/zhulong-meta, no clean single-produce
+1796202317196_k12y9.messages.json	gracew	hfeg0plg79	161	verification	parked		2026-12-05 14:38	continuation-sprawl debug: LPDDR5 mskcp masking/ECC-Red error codes, Context-summary msg0, multi-request interactive debug
+1796295571186_lg9qz.messages.json	yxjiang	hfeg0plg106	136	verification	parked		2026-12-05 14:38	open-ended: U#0 分析这个目录下的文件, exploratory Q&A not produce
+1796261248767_h3yy0.messages.json	zheng3w	hfeg0plg77	120	eda_other	parked		2026-12-05 14:38	Q&A: U#0 怎么查看verilog波形, waveform-viewer howto
+1796201430654_quujq.messages.json	t0002909	hfeg0plg79	165	verification	parked		2026-12-05 14:38	Q&A: U#0 can you use cadence verilog sim tool, capability/setup question
+1796351166856_o7z1q.messages.json	t0002909	hfeg0plg79	95	verification	parked		2026-12-05 14:38	Q&A: U#0 vsim支持哪些功能, tool-feature question
+1796125740973_s6px1.messages.json	ronghu	hfeg0pkn005	107	verification	parked		2026-12-05 14:38	Q&A: U#0 你能读到...文件吗, capability-check
+1796108198331_p9nax.messages.json	my7li	hfeg0plg99	104	eda_other	parked		2026-12-05 14:38	open-ended: U#0 理清里面的文件结构和调用关系, structure-analysis Q&A
+1796194700737_rlbls.messages.json	leon1cao	hfeg0pnd002	175	verification	parked		2026-12-05 14:38	skill-runner: U#0 waveview-trn-reader skill invocation
+1796264900460_922gk.messages.json	e0039102	hfeg0pnd002	132	verification	parked		2026-12-05 14:38	skill-orchestration: U#0 vps-setup-agent config VPS+report, agent orchestration not clean produce
+1796028886095_0i10q.messages.json	e0039102	hfeg0pnd002	95	verification	parked		2026-12-05 14:38	continuation: U#0 继续, no self-contained task
+1795611604924_2dyqs.messages.json	alexli	hfhds201	79	verification	parked		2026-12-05 14:38	debug: U#0 dumps hierarchical net path, signal-trace Q&A
+1796002074676_zx8u1.messages.json	ruisongs	hfhds209	72	verification	parked		2026-12-05 14:38	debug: U#0 看下环境差异...为什么, env-diff Q&A
+1795766923430_9qkdy.messages.json	eva1li	hfeg0plg99	69	verification	parked		2026-12-05 14:38	code-search: U#0 查找random_bg()的task定义位置, lookup Q&A
+1796353797037_s6ght.messages.json	t0002470	hfeg0plg76	68	verification	parked		2026-12-05 14:38	debug: U#0 为什么会报 pattern_start DQ_Err, error-diagnosis Q&A
+1796350968692_nict1.messages.json	e0035082	hfeg0plg20	79	eda_other	parked		2026-12-05 14:38	skill-runner: U#0 chip-fault-analysis skill invocation
+1796132806994_ilps3.messages.json	jkxu	hfeg0plg97	169	verification	parked		2026-12-05 14:38	explain: U#0 给我介绍下 imc cov文件, explain Q&A
+1796263955267_7tm0h.messages.json	thomas1w	hfhds206	124	verification	parked		2026-12-05 14:38	discussion: U#0 探讨一下电路内容, open discussion
+1796350798012_saxrx.messages.json	t0002113	hfeg0pkn004	121	eda_other	parked		2026-12-05 14:38	skill-runner: U#0 chip-fault-analysis skill invocation
+1796035580402_rxfc2.messages.json	e03101	hfeg0plg96	119	verification	parked		2026-12-05 14:38	lookup: U#0 帮我查看...函数的详细内容, code-lookup Q&A
+1795056992909_7pvp3.messages.json	meng1l	hfeg0plg67	77	verification	parked		2026-12-05 14:38	language-Q&A: U#0 verilog !=和!==的区别
+1795763980229_5zcvj.messages.json	learli	hfeg0plg96	86	verification	parked		2026-12-05 14:38	debug: U#0 ncsim SHM probe error paste, error-diagnosis
+1796088710475_jupx2.messages.json	peiliu	hfeg0plg27	84	verification	parked		2026-12-05 14:38	debug: U#0 macro removal + vsim build/run command debug, multi-step debug
+1795164431446_8y36x.messages.json	harrywu	hfeg0plg71	82	eda_other	parked		2026-12-05 14:38	skill-Q&A: U#0 tracetviz-auto-scan 你可以调用这个skill吗
+1796123893021_5pqh7.messages.json	thomas1w	hfhds206	81	verification	parked		2026-12-05 14:38	debug: U#0 netlist address-error 检查, vague netlist-debug
+1796127329764_xsul7.messages.json	dechaoc	hfhds201	84	verification	parked		2026-12-05 14:38	explain: U#0 详细解释下...每行代码都能理解, code-explain Q&A
+1796352007839_4rzf7.messages.json	lein	hfeg0plg73	165	verification	parked		2026-12-05 14:39	open-analysis: U#0 分析读写用例数据流/关键信号, exploratory waveform analysis Q&A
+1796270624503_3s5wp.messages.json	e0014036	hfhds207	154	verification	parked		2026-12-05 14:39	Q&A: U#0 识别log里面的报错信息, log-error-identification
+1796214564986_33q9g.messages.json	tongni	hfeg0plg65	144	eda_other	parked		2026-12-05 14:39	skill+Q&A: U#0 sim-sp-gen skill + 帮我检查网表R7, netlist-check Q&A
+1796026735854_cupeu.messages.json	xrxiong	hfeg0plg74	142	verification	parked		2026-12-05 14:39	open-ended: U#0 阅读这个目录下的仿真组件, read/explain Q&A
+1796263674457_t4d1z.messages.json	clarawang	hfeg0plg77	118	verification	parked		2026-12-05 14:39	debug: U#0 激励为什么抽取的时候报错, stimulus-extraction debug Q&A
+1796351985470_zn6pe.messages.json	e0046951	hfeg0plg106	79	verification	parked		2026-12-05 14:39	orchestration: U#0 3-step sim workflow pull-avc/run/analyze, depends on workspace.cxmt.com URL access, multi-step not single-produce
+1796281837942_gdnbf.messages.json					case	EDA-Eval-DesignFlow-NetlistCellReplaceProduce-001	2026-12-05 14:40	
+1796281837942_zg3ns.messages.json					parked		2026-12-05 14:41	skill-runner invoked 3x (lp6bug); 218 msgs sprawling LPDDR6 regression debug — not clean single-produce; parked
