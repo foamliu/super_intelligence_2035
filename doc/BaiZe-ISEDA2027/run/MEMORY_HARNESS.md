@@ -112,15 +112,15 @@ WAITING: 0
 
 > ✅ **用户令 · 2026-11-29 08:2x — 跑完 r2 → 妥善保存 → 启动 r3** · ✅ 全闭环（r3 eval 8/8 DONE + 3run HTML + r3 tarball + git push 2 commits 00ff819a7f+402b23a1d4）
 >
-> **当前状态 2026-12-06 00:48（wake·9 arms all alive·437/900 pred files·286 nonempty=65%·ETA ~10:00 Sat）**
+> **当前状态 2026-12-06 00:55（wake·9 arms all alive·439/900 pred files·288 nonempty=66%·ETA ~10:30 Sat）**
 > **用户令 20:1x 生效**: 优先级改为 9×1×100(=900)→9×1×200(=1800)→9×1×500(=4500)，逐级推进。当前目标=**9×1×100**。
-> **Progress (00:48)**: 437/900 pred files. arm0=51(31p)·arm1=38(24p)·arm2=33(23p)·arm3=39(26p)·arm4=43(30p)·arm5=48(25p)·arm6=44(26p)·arm7=42(28p)·arm8=99(73p·nearly done). Nonempty rate 52-73%. +40 files in 50min=~48/h. 463 remaining→ETA ~10:00 Sat. **FEASIBLE before Monday**.
-> **Sentinel HEALTHY**: loop PID3395129 (ppid=1, single)·sentinel PID3263625 (ppid=1)·gw_proxy 9090+9100 both UP·fail_count=0·breaker_trips=0·health.jsonl every 60s.
-> **429**: gw_proxy 9100 first-attempt 429 rate ~100% (deepseek-v4-flash per-key limit). Retries 1-5 succeed for some; 42379 successful requests logged in usage_9100.jsonl. Throughput ~48 pred files/h.
-> **9-way eval watcher**: PID1224098 alive (poll 90s). arm2 had partial eval at 23:48 (14 inst, resolved=6/failed=8) but n<50 so watcher will re-eval when predict finishes. All 9 arms predict alive → watcher polling.
-> **PLAN**: ①Let 9 arms continue predict ②arm8 nearly done (99/100) → watcher auto-evals ③All 9×100 done ~10:00 Sat ④Watcher auto-evals remaining arms ⑤Ablation report ⑥If time→9×1×200.
-> **System health**: load 27/224·mem avail 1227G✅·shm 2%✅·disk 88%✅. All nice19.
-> **next wake**: check arm8 done+eval·monitor progress·if 429 worsens consider reducing arms — WAITING=0
+> **Progress (00:55)**: 439/900 pred files (+2 since 00:48). arm0=51(31p)·arm1=38(24p)·arm2=33(23p)·arm3=39(26p)·arm4=43(30p)·arm5=48(25p)·arm6=44(27p)·arm7=42(28p)·arm8=100(74p). arm8 hit 100=target! Nonempty rate 52-74%. ~45/h aggregate. 461 remaining→ETA ~10:30 Sat. **FEASIBLE before Monday**.
+> **Sentinel HEALTHY**: loop PID3395129 (ppid=1, single)·sentinel PID3263625 (ppid=1)·gw_proxy 9090+9100 both UP (curl 9100 /v1/models=200)·fail_count=0·breaker_trips=0·health.jsonl every 60s.
+> **429**: gw_proxy 9100 first-attempt 429 rate high (deepseek-v4-flash per-key limit). Retries 1-5 with backoff succeed for most. 43k+ requests logged. Throughput ~45 pred files/h.
+> **9-way eval watcher**: PID1224098 alive (poll 90s). No eval results yet (arms still predicting). Watcher will auto-eval when arms reach sufficient count.
+> **PLAN**: ①Let 9 arms continue predict ②arm8 at 100 → watcher should eval soon ③All 9×100 done ~10:30 Sat ④Watcher auto-evals ⑤Ablation report ⑥If time→9×1×200.
+> **System health**: load 26/224·mem avail 1228G✅·shm 2%✅. All nice19.
+> **next wake**: check arm8 eval done·monitor progress·if 429 worsens consider reducing arms — WAITING=0
 
 > 📦 23:14/14:29/14:26/14:20/14:16/14:11/14:06/13:57/13:49/13:39/13:34/13:31/12:37/12:33/12:27/12:25/12:19/12:04/10:42/10:24/10:16/09:57/09:00/08:52/08:44/08:36/08:28/08:22/08:11/08:04/07:49/07:43/07:30/07:24/07:05/06:58/06:37/06:32/06:10/05:57/05:49/05:34/05:29/05:18/04:50/04:38/04:33/04:24/04:17/04:01/03:53/03:47/03:38/03:29/03:17/03:04/02:52/02:22/02:14/01:52/01:37/01:29/01:23/00:24/23:53/23:32/23:11/23:02/22:56/22:36/22:32/22:10/21:42/21:38/21:29/21:18/20:40/20:30/20:25/18:46/18:37/18:13/17:49/17:42/17:33/17:27/16:50/16:21/16:06/15:55/15:31/14:13/12:31/11:20/10:42/10:37/10:12 心跳已归档 → daily-memories-harness/2026-12-03.md + 2026-12-04.md + 2026-12-05.md
 >
