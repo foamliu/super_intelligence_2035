@@ -2,12 +2,17 @@
 
 WAITING: 1
 
-> 🔧 **心跳 · 2026-12-06 (R1837, 03:40) — 训练已重启(pretrain torch2.8.0冒烟,torchrun PID6497@.29,GPU100%) · 5src TSV active(md5=2070b0✅) · D2 prolong(PID991572,.bin=18.9G/input64G,~3.4h)+wholebooks(PID991685,.bin=18.8G/input43G,~3.4h)分词中(无.idx/.done,修正ETA~14-20h) · .12 Anon=31G/MemAvail=1.85T · /nas_user 79%(25T) · /nas_train 89%(25T) · data merge/TSV全部DONE · D2 4/6 done · D2异步运行中→WAITING:1(30min睡)**
+> 🔧 **心跳 · 2026-12-06 (R1838, 04:00) — 训练已停(pretrain冒烟结束,GPU全0%) · 5src TSV active(md5=2070b0✅) · D2 prolong(PID991572,.bin=19G,~3.6h)+wholebooks(PID991685,.bin=19G,~3.6h)分词中(无.idx/.done) · .29 Anon=5G/MemAvail=2.0T · .12 Anon=31G/MemAvail=1.85T · /nas_user 79%(25T) · /nas_train 89%(25T) · data merge/TSV全部DONE · D2 4/6 done · D2异步运行中→WAITING:1(30min睡)**
 
-> **R1837 (2026-12-06 03:40) — 巡检：训练已重启(pretrain冒烟)，D2分词正常推进，ETA修正**：
-> - 训练已重启：.29 torchrun PID 6497 (elapsed~272s), 8 GPU 100% util / 1483MiB, train.sh s1 PID 4185301
-> - D2 prolong: PID 991572 alive (~3.4h, RSS 17.6GB), .bin=18.9GB growing (input 64GB/2 parquet files), no .idx/.done
->   - ETA修正：bin/parquet ratio~1.65(参考mixcontext 20G→35G), 预计总bin~106GB, 当前~18%, ETA~16-20h
+> **R1838 (2026-12-06 04:00) — 巡检：训练已停(pretrain冒烟结束)，D2分词正常推进**：
+> - 训练已停：.29 8GPU + .12 8GPU 全 0% util / 0 MiB，无 torchrun/train.sh 进程（pretrain 冒烟已结束，pretrain 职责）
+> - D2 prolong: PID 991572 alive (~3.6h/12822s, RSS 18.7GB), .bin=19GB growing (input 64GB), no .idx/.done
+> - D2 wholebooks: PID 991685 alive (~3.6h/12817s, RSS 5.6GB), .bin=19GB growing (input 43GB), no .idx/.done
+> - 5src TSV md5=2070b0c5... ✅（active = 5src 版，50 shard / 5 source / 4:4:2，未回退）
+> - math merge DONE(10shard/2.66T/730.3B tok) · code merge DONE(10shard/3.73T/1.03T tok)
+> - .29 Anon=5.3G/MemAvail=2.0T · .12 Anon=31G/MemAvail=1.85T · /nas_user 79%(25T) · /nas_train 89%(25T)
+> - data 侧无阻塞；D2 完成后做 pre-blend + blend 生成
+> - **设 WAITING:1**：D2 异步分词 running（ETA 较长，30min 后再巡检）
 > - D2 wholebooks: PID 991685 alive (~3.4h, RSS 6.2GB), .bin=18.8GB growing (input 43GB/88 parquet files), no .idx/.done
 >   - ETA修正：预计总bin~71GB, 当前~26%, ETA~10-14h
 > - 5src TSV md5=2070b0c5... ✅（active = 5src 版，50 shard / 5 source / 4:4:2，未回退）
