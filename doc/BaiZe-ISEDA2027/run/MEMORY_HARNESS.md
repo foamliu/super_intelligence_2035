@@ -112,16 +112,16 @@ WAITING: 0
 
 > ✅ **用户令 · 2026-11-29 08:2x — 跑完 r2 → 妥善保存 → 启动 r3** · ✅ 全闭环（r3 eval 8/8 DONE + 3run HTML + r3 tarball + git push 2 commits 00ff819a7f+402b23a1d4）
 >
-> **当前状态 2026-12-06 02:27（wake·589/900·317 patches·153 infra·7 arms running(0-7)·arm2+arm8 PAST100·429 ~97% on 9100 but still producing ~20/h·ETA 9×1×100 ~18:00 Sun）**
+> **当前状态 2026-12-06 02:33（wake·589/900·317 patches·153 infra·9 arms running(0-8)·arm8 RESTARTED after dead 78min·ETA 9×1×100 ~18:00 Sun）**
 > **用户令 20:1x 生效**: 优先级改为 9×1×100(=900)→9×1×200(=1800)→9×1×500(=4500)，逐级推进。当前目标=**9×1×100**。
-> **Progress (02:27)**: 589/900 (317 patches, 153 infra). arm0=62(34p,11inf,need38)·arm1=45(27p,7inf,need55)·arm2=119(25p,87inf,DONE·still running for more real patches)·arm3=48(29p,9inf,need52)·arm4=50(35p,7inf,need50)·arm5=55(29p,7inf,need45)·arm6=51(30p,7inf,need49)·arm7=50(30p,8inf,need50)·arm8=109(78p,10inf,DONE). Remaining=311 to reach 100/arm. ~20 inst/h (last 30min: 10 new). ETA ~18:00 Sun. **FEASIBLE before Monday**.
-> **arms 4-7 verified producing after 02:10 restart**: run_single.py processes confirmed for arms 0-7 (checked 02:15). arm8 predict PID gone (DONE).
-> **arm2**: 119 total but 87 infra (git-fetch-timeout from before 01:40 relaunch). Still running, producing real predictions. Will need infra rerun after completion.
-> **arm8 eval DONE**: resolved=47/78=60.3% Pass@1 (0 infra). arm2 eval partial: 11/23=47.8% (needs RE-EVAL after more patches).
+> **Progress (02:33)**: 589/900 (317 patches, 153 infra). arm0=62(34p,11inf,need38)·arm1=45(27p,7inf,need55)·arm2=119(25p,87inf,PAST100·still running)·arm3=48(29p,9inf,need52)·arm4=50(35p,7inf,need50)·arm5=55(29p,7inf,need45)·arm6=51(30p,7inf,need49)·arm7=50(30p,8inf,need50)·arm8=109(78p,10inf,PAST100·RESTARTED at 02:33 after dead since 01:15·PID1523230·422 pending). Remaining=311 to reach 100/arm. ~20 inst/h. ETA ~18:00 Sun. **FEASIBLE before Monday**.
+> **arm8 RESTARTED**: cline-patched predict died ~01:15 (silent exit rc=0). Restarted via `launch_ablation_9way.sh run1 8` at 02:33, PID=1523230, 422 pending. Confirmed running.
+> **arm2**: 119 total but 87 infra (80 blocked + 7 infra, git-fetch-timeout from before 01:40 relaunch). Still running, producing real predictions. Will need infra rerun after completion.
+> **arm8 eval DONE (partial)**: resolved=47/78=60.3% Pass@1 (0 infra). arm2 eval partial: 11/23=47.8% (needs RE-EVAL after more patches).
 > **Sentinel HEALTHY**: loop PID3395129·sentinel PID3263625·gw_proxy 9090(glm-5.2)+9100(deepseek-v4-flash) both UP·fail_count=0·breaker_trips=0.
-> **429 (9100)**: ~97% in last 500 gw_proxy_9100 log lines (483/500 are 429 retries, 0 are 200). gw_proxy retries 5x with 8-21s backoff on retry 1 then 0s on retries 2-5. Usage log shows ~125 successful req/min (requests getting through after retries). Arms still producing ~20 pred/h. Not blocking but throttling throughput.
-> **9-way eval watcher**: PID1224098 alive. arm2+arm8 eval done. Will eval remaining 7 arms as predict completes. Note: watcher tried eval arms 4-7 at 02:09 (saw old PIDs gone before restart) but failed (no merged predictions yet) — harmless, will retry when arms finish.
-> **PLAN**: ①Monitor 7 arms→stop each at 100 total→rerun arm2's 87 infra ②Re-eval arm2 ③Eval remaining 7 arms via watcher ④9×1×100 ablation report ⑤If time→9×1×200.
+> **429 (9100)**: ~97% in last 500 gw_proxy_9100 log lines. gw_proxy retries 5x. Arms still producing ~20 pred/h. Not blocking but throttling throughput.
+> **9-way eval watcher**: PID1224098 alive. arm2+arm8 eval done. Will eval remaining 7 arms as predict completes.
+> **PLAN**: ①Monitor 9 arms→stop each at 100 total→rerun arm2's 87 infra ②Re-eval arm2 ③Eval remaining 7 arms via watcher ④9×1×100 ablation report ⑤If time→9×1×200.
 > **System health**: load 12.8/224·shm 2%✅·disk /nas_train 88%(25T free)✅·All nice19. 0 torchrun on .29 (pretrain stopped per 12-05 user order).
 > **next wake**: monitor arm progress·stop arms at 100 total→merge+eval·rerun arm2 infra·consider per-arm gw_proxy if 429 persists — WAITING=0
 
