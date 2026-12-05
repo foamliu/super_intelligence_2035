@@ -1,5 +1,14 @@
 WAITING: 1
 
+> 🚀 wake#1795 2026-12-06 02:0x · **🔵 P0 retrain 重启（NFS image 优化+CUDA_VISIBLE_DEVICES=6 修复）**：
+> **问题**：wake#1794 的 PID3527493 训练极慢（~8-11s/step vs 正常 0.23s/step，慢 40x）——根因 = 每步 `Image.open()` 从 NFS 读 PNG，pretrain 16 卡训练饱和 NFS 带宽。ETA 从 39min 膨胀到 ~22h。
+> **修复**：① kill PID3527493；② copy 67 PNG（2.2MB）到 `/tmp/waveform_assets/`（本地盘）；③ 创建 `/tmp/sft_cot_local.jsonl`（image 路径改为 /tmp），临时替换 `sft_train_data/sft_cot.jsonl`（原文件备份 `.bak`）；④ 重启时首次忘设 `CUDA_VISIBLE_DEVICES=6` → GPU0 OOM crash（sglang 占满）；⑤ 二次重启 PID3565526 `CUDA_VISIBLE_DEVICES=6 QWEN35_VQA_MODEL=/tmp/qwen35_2b_local`。
+> **当前**：PID3565526·D state·NFS import 阶段（82s·rchar 22.7MB·尚未出 log）。NFS 仍 jam 但进程在读。
+> **预期**：import 完成后 → model loaded from /tmp（~21s）→ 训练 ~0.23s/step（images 从 /tmp 读）→ ETA ~39min for 10006 steps。
+> **⚠️ 待办**：训练完成后**恢复 `sft_train_data/sft_cot.jsonl`**（从 `.bak`）——当前工作树中该文件被临时替换为 /tmp 路径版。
+> **下一步**：① 10min 后查 PID3565526 + log（应见 step 50+）；② 训练完成 → `python stage3_p3_tool.py --stage eval --port 30007 --n-runs 3 --gpu 6`（P3 tool-augmented VQA·3run→McNemar A/B P0 vs P3）；③ 恢复 sft_cot.jsonl.bak。
+> **git**：本轮仅提交 MEMORY + daily。**WAITING: 1**（P0 retrain 后台跑·10min poll）。
+
 > 🚀 wake#1794 2026-12-06 01:3x · **🔵 P0 retrain 训练中（model loaded 21s·IO active·ETA~39min）**：
 > **P0 retrain 已过 NFS jam**：PID3527493·S state（futex_wait·非 D state NFS wait）·GPU6 7544MiB·IO 活跃（3s 内 rchar+5.6M wchar+2.9M）。
 > **log 进展**：5003 records loaded → model loaded in 21.0s（vs 之前 NFS jam 91s import）。训练 loop 启动中（stdout block-buffered·尚未 flush step log）。
