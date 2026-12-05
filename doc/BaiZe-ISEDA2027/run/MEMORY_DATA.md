@@ -2,7 +2,7 @@
 
 WAITING: 1
 
-> 🔧 **心跳 · 2026-12-05 (R1761, 19:17) — ⛔ 7src FAIL(step 7.97s>7.4s, 11/11 steps above threshold, rising trend) · ✅ CODE MERGE STARTED 19:16:55 (PID 2331997, 30→10 shards, ~3.9TB, ETA ~22:45) · math merge DONE · 7src TSV active · GPUs ALL IDLE · pretrain loop DEAD · 运维征询5问已答(见下) · WAITING:0**
+> 🔧 **心跳 · 2026-12-05 (R1762, 19:24) — ⛔ 7src FAIL(step 7.97s>7.4s) · 🔄 CODE MERGE RUNNING (PID 2495733, shard 000/9 at ~23% 84GB/370GB, ~3.73TB total, ETA ~22:40) · math merge DONE · 7src TSV active(will be replaced by 5src when code merge done) · GPUs ALL IDLE · pretrain loop DEAD · 运维征询5问已答(见下) · WAITING:1(code merge async running)**
 
 > **R1761 巡检 (2026-12-05 19:17) — 运维征询5问 + code merge 启动**：
 >
