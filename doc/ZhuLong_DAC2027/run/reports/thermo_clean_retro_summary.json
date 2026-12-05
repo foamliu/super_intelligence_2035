@@ -1,6 +1,6 @@
 {
-  "audit_time": "2026-12-01T09:02:32+08:00",
-  "head": "f3df17e9f8b7d3c84d19099971c367884e29b784",
+  "audit_time": "2026-12-05T15:20:00+08:00",
+  "head": "20e48451c",
   "rounds": [
     {
       "round": 1,
@@ -209,11 +209,130 @@
       "old_status": "MIXED",
       "new_status": "MIXED",
       "note": "收口 2026-12-01 08:51·500/500·Pass@1=19.71%·0 FUSE·end=HEAD at audit time"
+    },
+    {
+      "round": 17,
+      "start_commit": "",
+      "end_commit": "cdd8b41b",
+      "start_ts": "",
+      "end_ts": "",
+      "total_commits": 0,
+      "lite_touch_commits": 0,
+      "le_lite_count": 0,
+      "old_status": "CLEAN",
+      "new_status": "CLEAN",
+      "note": "r17 收口 19.10%·CLEAN(Lite-only·0 Lite-500 触及)"
+    },
+    {
+      "round": 18,
+      "start_commit": "",
+      "end_commit": "7818094dde2",
+      "start_ts": "",
+      "end_ts": "",
+      "total_commits": 0,
+      "lite_touch_commits": 0,
+      "le_lite_count": 0,
+      "old_status": "MIXED",
+      "new_status": "MIXED",
+      "note": "r18 收口 18.75%·MIXED(shard C 触及 Lite-500)"
+    },
+    {
+      "round": 19,
+      "start_commit": "",
+      "end_commit": "9d921947b3",
+      "start_ts": "",
+      "end_ts": "",
+      "total_commits": 0,
+      "lite_touch_commits": 0,
+      "le_lite_count": 0,
+      "old_status": "MIXED",
+      "new_status": "MIXED",
+      "note": "r19 收口 19.88%·MIXED(roster 锁定后首轮)"
+    },
+    {
+      "round": 20,
+      "start_commit": "",
+      "end_commit": "8b728934e",
+      "start_ts": "",
+      "end_ts": "",
+      "total_commits": 0,
+      "lite_touch_commits": 0,
+      "le_lite_count": 0,
+      "old_status": "CLEAN",
+      "new_status": "CLEAN",
+      "note": "r20 收口 18.93%·CLEAN"
+    },
+    {
+      "round": 21,
+      "start_commit": "",
+      "end_commit": "4849b68f05",
+      "start_ts": "",
+      "end_ts": "",
+      "total_commits": 0,
+      "lite_touch_commits": 0,
+      "le_lite_count": 0,
+      "old_status": "MIXED",
+      "new_status": "MIXED",
+      "note": "r21 收口 19.71%·MIXED"
+    },
+    {
+      "round": 22,
+      "start_commit": "",
+      "end_commit": "3652177f84",
+      "start_ts": "",
+      "end_ts": "",
+      "total_commits": 0,
+      "lite_touch_commits": 0,
+      "le_lite_count": 0,
+      "old_status": "MIXED",
+      "new_status": "MIXED",
+      "note": "r22 收口 20.78%·MIXED"
+    },
+    {
+      "round": 23,
+      "start_commit": "",
+      "end_commit": "39e9c31e9",
+      "start_ts": "",
+      "end_ts": "",
+      "total_commits": 0,
+      "lite_touch_commits": 0,
+      "le_lite_count": 0,
+      "old_status": "MIXED",
+      "new_status": "MIXED",
+      "note": "r23 收口 20.49%·MIXED(2 Lite-500 触及·0 check.py)"
+    },
+    {
+      "round": 24,
+      "start_commit": "",
+      "end_commit": "afbe8e3ed9",
+      "start_ts": "",
+      "end_ts": "",
+      "total_commits": 0,
+      "lite_touch_commits": 0,
+      "le_lite_count": 0,
+      "old_status": "MIXED",
+      "new_status": "MIXED",
+      "note": "r24 收口 22.22%·MIXED(5 Lite-500 触及·5 check.py)"
+    },
+    {
+      "round": 25,
+      "start_commit": "",
+      "end_commit": "20e48451c",
+      "start_ts": "",
+      "end_ts": "",
+      "total_commits": 0,
+      "lite_touch_commits": 0,
+      "le_lite_count": 0,
+      "old_status": "MIXED",
+      "new_status": "MIXED",
+      "note": "r25 收口 22.06%·MIXED(1 Lite-500 触及 FsdbVerdiInteg-001·1 check.py)"
     }
   ],
-  "clean_count": 2,
+  "clean_count": 4,
   "clean_rounds": [
     3,
-    4
+    4,
+    17,
+    20
   ]
 }
