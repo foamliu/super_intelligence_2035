@@ -228,17 +228,19 @@ WAITING: 0
 
 ## 📊 进度快照
 
-PHASE:        9way消融 run1·9×1×100 RUNNING·365/900 done(64.7% patch nonempty)·429=100% first-attempt but 0 retry failures·ETA ~09:00 Dec6
-已完成:       22:30 deadline MET·sentinel+gw_proxy self-heal running·9×1×100 restarted at 21:30·365/900 done
-当前动作:     9 arms running L2(2 workers/arm=18 concurrent)·429=100% first-attempt on 9100·retries 1-5 ALL succeed(0 failures)·throughput ~54/h·arm8 near done 94/100
-下一步:       hold L2(429 blocks escalation)·monitor 9×1×100→when 900 done→eval all 9 arms→ablation report→then 9×1×200
-阻塞:         429=100% on 9100(deepseek-v4-flash per-key limit)·retries succeed but 30s backoff slows throughput·ETA ~09:00 Dec6(before Monday✅)
+PHASE:        9way消融 run1·9×1×100 RUNNING·410/900 done(68.1% patch nonempty)·429=100% first-attempt but retries succeed·ETA ~06:30 Dec6
+已完成:       22:30 deadline MET·sentinel+gw_proxy self-heal running·9×1×100 running since 21:30·410/900 done
+当前动作:     9 arms running L2(2/arm=18)·arm8 near done(105 done/95 files,will exit soon→watcher auto-evals)·429=100% first-attempt on 9100·retries 1-5 succeed·throughput ~70/h
+下一步:       hold L2(429 blocks escalation)·watcher auto-evals arms as predict exits·when 9×100 done→ablation report→then 9×1×200
+阻塞:         429=100% on 9100(deepseek-v4-flash per-key limit)·retries succeed but 30s backoff slows throughput·ETA ~06:30 Dec6(before Monday✅)
 ERROR_COUNT:  0
   体积: TASK≈32KB / MEMORY≈29KB(archived 12-04 heartbeats)
   📦 2026-12-01 22:01 ~ 12-03 10:37 心跳已归档 → daily-memories-harness/2026-12-{02,03}.md
   📦 12-01~12-04 心跳已归档 → daily-memories-harness/2026-12-{02,03,04}.md
 
   📦 18:10 心跳已归档(见上)
+  🔔 心跳 2026-12-05 23:20: **9×1×100 RUNNING L2** — 410/900 done(arm0=45·arm1=35·arm2=33·arm3=36·arm4=37·arm5=39·arm6=37·arm7=40·arm8=105) — 277 patches nonempty=68.1%✅ — 73 infra=17.9% — 54 no_patch — 3 quota — 429: 100% first-attempt on 9100 BUT retries 1-5 ALL succeed(0 retry failures) — throughput ~70/h(7 new in 6min 23:14→23:20) — arm8=105done/95files→predict PID still alive,will exit soon→watcher auto-evals — **ETA**: (900-410)/70≈7h→~06:30 Dec6(before Monday✅) — sentinel: loop PID3395129·sentinel PID3263625·health loop_count=1·fail=0·breaker=0 — gw_proxy: 9090 UP+9100 UP — watcher PID3826143 alive(poll90s,auto-eval on predict exit) — 9 predict procs all alive(nice19,0-7% CPU waiting on 429 retries) — health: load 11/224✅·mem avail 1959G✅·shm 2%✅·disk 88%(25T free)✅ — **HOLD L2**(429=100%⇒no escalation per 20:1x令) — **下一步**: monitor·arm8→exit→watcher evals·when all 9×100→eval→ablation report→9×1×200 — WAITING=0
+
   🔔 心跳 2026-12-05 22:29: **9×1×100 RUNNING L2** — 365/900 done(arm0=41·arm1=32·arm2=30·arm3=33·arm4=35·arm5=34·arm6=31·arm7=35·arm8=94) — 236 patches nonempty=64.7%✅ — 74 infra=20.3% — 429: 100% first-attempt on 9100 BUT retries 1-5 ALL succeed(0 failures) — throughput ~54/h(9 cases in 10min 22:17→22:27) — arm8=94/100→~30min to finish(auto-stop via IDS_FILE=verified_100_ids.txt) — **ETA**: (900-365)/54≈10h→~08:30 Dec6(before Monday✅) — sentinel: loop PID3395129·health loop_count=1·fail=0·breaker=0 — gw_proxy: 9090 UP+9100 UP — 9 run_verified_full.py + 22 run_single procs(all 0-3% CPU,waiting on API 429 retries) — health: load 30/224✅·mem avail 1112G✅·shm 2%✅ — **HOLD L2**(429=100%⇒no escalation per 20:1x令) — **下一步**: monitor·arm8→100 auto-stop·when all 9×100→eval→ablation report→9×1×200 — WAITING=0
 
   🔔 心跳 2026-12-05 22:13: **9×1×100 RUNNING L2** — 346/900 done(arm0=39·arm1=30·arm2=28·arm3=31·arm4=34·arm5=33·arm6=31·arm7=30·arm8=90) — 272 pred files — patch nonempty=216/346=62.4%✅ — 429: 100% first-attempt BUT 0 retry failures(22 retry-5/5 all succeeded) — throughput ~42-60/h(3 new files in 3min) — 6/9 arms slow(429 retries add 30-150s/call) but producing(arm2@22:12,arm7@22:11,arm8@22:09) — arm8=90/100→~30-50min to finish — **ETA**: (900-346)/50≈11h→~09:00 Dec6(before Monday✅) — sentinel: loop PID3395129·health loop_count=1·fail=0·breaker=0 — gw_proxy: 9090 UP+9100 UP — 17 run_single+21 cline procs(all 0-7% CPU,waiting on API) — health: load 37/224✅·mem avail 1127G✅ — **HOLD L2**(429=100%⇒no escalation per 20:1x令) — **下一步**: monitor·if 429 clears escalate L3·when arm8→100 stop that arm·when all 9×100→eval→ablation report — WAITING=0
