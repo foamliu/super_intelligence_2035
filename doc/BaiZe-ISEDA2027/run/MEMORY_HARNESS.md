@@ -112,18 +112,16 @@ WAITING: 0
 
 > ✅ **用户令 · 2026-11-29 08:2x — 跑完 r2 → 妥善保存 → 启动 r3** · ✅ 全闭环（r3 eval 8/8 DONE + 3run HTML + r3 tarball + git push 2 commits 00ff819a7f+402b23a1d4）
 >
-> **当前状态 2026-12-06 03:18（wake·500/900·337 patches·8 arms running·arm8 STOPPED+eval done·arm2 RESTARTED·arm3 dup FIXED·429 high but API functional·ETA 04:00-08:00 Sun）**
+> **当前状态 2026-12-06 03:25（wake·500/900·339 patches·8 arms running·arm8 STOPPED+eval done·429 100% on 9100 but retries succeed·rate 27/h·ETA ~18:00 Sun）**
 > **用户令 20:1x 生效**: 优先级改为 9×1×100(=900)→9×1×200(=1800)→9×1×500(=4500)，逐级推进。当前目标=**9×1×100**。
-> **Progress (03:18)**: 500/900 (442 files, 337 patches). arm0=62(36p,need38)·arm1=45(29p,need55)·arm2=26[RESTARTED:was119done/34files→deleted progress→relaunched PID436086·need74]·arm3=48(30p,need52)·arm4=54(39p,need46)·arm5=55(31p,need45)·arm6=51(31p,need49)·arm7=50(32p,need50)·arm8=109(83p,✅STOPPED·eval:48/80=60.0%). Remaining=400 to reach 100/arm.
-> **arm3 DUP FIXED**: old orchestrator PID1131199(9472s) survived 03:01 restart→killed old,kept PID3543193.
-> **arm8 STOPPED**: PID3553859 was running despite done=109≥100→killed.
-> **arm2 RESTARTED**: old progress=119done but only 34 files(85 infra git-fetch-timeout)→deleted progress+merged→relaunched→skipped 19 existing>30B→processing 474 pending.
-> **arm8 eval DONE**: resolved=48/80=60.0% Pass@1 (0 infra). arm2 eval will need re-run after more patches.
-> **Sentinel HEALTHY**: loop PID3395129·sentinel PID3263625·gw_proxy 9090+9100 UP·fail_count=0·breaker_trips=0.
-> **429 (9100)**: 983/1000 log lines are 429 BUT usage log shows ~75 API calls/min succeeding. gw_proxy retries absorbing most 429s. Throughput slow but non-zero.
-> **9-way eval watcher**: PID1224098 alive. arm8 eval done. Will eval remaining 8 arms as predict completes.
-> **PLAN**: ①Monitor 8 arms→stop each at 100 done ②Run stop_arms_at_100.sh each wake ③Eval remaining arms via watcher ④9×1×100 ablation report ⑤If time→9×1×200.
-> **System health**: load 18/224·mem avail 1937G✅·shm 2%✅·disk /nas_train 88%✅·All nice19. 0 torchrun on .29 (pretrain stopped per 12-05 user order).
+> **Progress (03:25)**: 500/900 done, 339 patches (67.8%). arm0=62(38p,need38)·arm1=45(29p,need55)·arm2=26(26p,need74)·arm3=48(30p,need52)·arm4=54(39p,need46)·arm5=55(31p,need45)·arm6=51(32p,need49)·arm7=50(32p,need50)·arm8=109(82p,✅STOPPED·eval:48/80=60.0%). Remaining=400 to reach 100/arm.
+> **Throughput**: 27/h (8 arms), ETA ~15h → ~18:00 Sun Dec 6 for 9×1×100 completion. Monday deadline easily met.
+> **arm3 orphaned worker**: PID3612583 (ppid=1, from old predict proc) still running on different instance than PID3543359 (from current predict proc 3543193) — bonus worker, no conflict.
+> **Sentinel HEALTHY**: loop PID3395129·sentinel PID3263625·gw_proxy 9090+9100 UP·fail_count=0·breaker_trips=0·health.jsonl updating every 60s.
+> **429 (9100)**: 100/100 last log lines are 429 retries, but gw_proxy retries (up to 5x) succeed → API functional. Port 9090 unused (0 429 but no traffic). All 8 arms share 9100 (per-key rate limit likely).
+> **9-way eval watcher**: PID1224098 alive (~2.9h). arm8 eval done. Will eval remaining 8 arms as predict completes.
+> **PLAN**: ①Monitor 8 arms→stop each at 100 done via stop_arms_at_100.sh ②Eval remaining arms via watcher ③9×1×100 ablation report when all done ④If time→9×1×200.
+> **System health**: load 24/224·mem avail 1813G✅·shm 2%✅·disk /nas_train 89%✅·All nice19. 0 torchrun on .29 (pretrain stopped per 12-05 user order).
 > **next wake**: monitor arm progress·run stop_arms_at_100.sh·watch for arms reaching 100→merge+eval — WAITING=0
 
 > 📦 23:14/14:29/14:26/14:20/14:16/14:11/14:06/13:57/13:49/13:39/13:34/13:31/12:37/12:33/12:27/12:25/12:19/12:04/10:42/10:24/10:16/09:57/09:00/08:52/08:44/08:36/08:28/08:22/08:11/08:04/07:49/07:43/07:30/07:24/07:05/06:58/06:37/06:32/06:10/05:57/05:49/05:34/05:29/05:18/04:50/04:38/04:33/04:24/04:17/04:01/03:53/03:47/03:38/03:29/03:17/03:04/02:52/02:22/02:14/01:52/01:37/01:29/01:23/00:24/23:53/23:32/23:11/23:02/22:56/22:36/22:32/22:10/21:42/21:38/21:29/21:18/20:40/20:30/20:25/18:46/18:37/18:13/17:49/17:42/17:33/17:27/16:50/16:21/16:06/15:55/15:31/14:13/12:31/11:20/10:42/10:37/10:12 心跳已归档 → daily-memories-harness/2026-12-03.md + 2026-12-04.md + 2026-12-05.md
