@@ -21,7 +21,8 @@
 3. **不动 merge**：`pre_blend.py` / `s2_code_crosssource_merge.sh` 一律不碰、不 kill。
 4. **不改 production 配置**：实验只通过**环境变量/独立 config 覆盖**，跑完恢复；改动前备份 `configs/common.env`+`scripts/train.sh`+`recipe.py` 到 `/nas_train/app.e0031982/perf_exp_backup_<TS>/`。
 5. **内存红线**：实验全程挂内存监控；`.29/.12` 任一 `MemAvail < 300G` 立即杀实验（merge + 训练叠加曾 OOM-kill cline）。
-6. **硬时长**：单个实验 ≤60 步或 ≤15min 取先到；整批 Phase 1a ≤90min；Phase 1a 必须在 merge ETA 前 ≥40min 收尾并 `kill -CONT` 恢复 auto_deploy。
+6. **职责边界（code merge 归 data）**：`code/math cross-source merge`、`pre-blend`、`TSV 部署` 属 **data 线职责**（AGENTS §6/§7）；pretrain 只读引用。今日因 data loop 等待态死锁，pretrain 临时越界接管；**现已交回 data**（data auto_deploy PID 883013 deploy-only）。pretrain 今后**不再长期代跑 merge**，只做诊断/提醒；若 data loop 再死锁，报 ops 裁定，不自行接管。改 `auto_deploy_5src.sh` 前须与 pretrain 协调（上次改写致 pretrain 端 bash 增量读 crash）。
+7. **硬时长**：单个实验 ≤60 步或 ≤15min 取先到；整批 Phase 1a ≤90min；Phase 1a 必须在 merge ETA 前 ≥40min 收尾并 `kill -CONT` 恢复 auto_deploy。
 7. **口径三件套**：每个结果报 `step_time(avg50)/tok/s/TFLOPs·card/峰值显存·card/NaN·skip 计数/torch+TE+CUDA+NCCL 版本`。
 
 ---
@@ -54,7 +55,8 @@
 ## 四、Phase 1b（**5src 部署/merge 完成后**才做，真实数据 50 步 A/B）
 
 - 用**真实 5src/7src**复验 Phase 1a 的赢家（假数据可能掩盖 packing 差异），同一 harness、同一 resume 点、单一变量。
-- 若 Phase 1a 全不达 600k（因纯 blockwise 上限），如实写负结果并保留 5src 长跑；把「纯 blockwise 是否放宽」提给用户裁定。
+- **FP8 口径已由用户裁定（2026-12-05 20:1x）→ 选 (A)：允许 mixed FP8（敏感层退回 tensorwise）冲 600k。** Phase 1a 的 F1 直接按此口径跑，不再需要请示；若某层退 tensorwise 引入 NaN/skip，如实记录并二分定位敏感层。
+- 若 Phase 1a 全不达 600k（含 mixed FP8），如实写负结果并保留 5src 长跑。
 
 ---
 

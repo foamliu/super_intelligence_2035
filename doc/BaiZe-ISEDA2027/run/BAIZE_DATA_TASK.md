@@ -1,5 +1,9 @@
 # BAIZE_DATA_TASK.md
 
+> ## 🔴 用户令（Cline 代录）· 2026-12-05 20:1x · **code/math merge & pre-blend & TSV 部署归 data 线，请回收长期主导权**
+>
+> 按 AGENTS：`cross-source merge`、`pre-blend`、`gen_blend --verify`、`TSV 部署`属 **data 职责**，pretrain 只读引用。今日因 data loop 等待态 + 死锁，pretrain 临时越界代跑 code merge。**现请 data 正式接管**：① 不要 pretrain 长期代跑 merge；② 改 `auto_deploy_5src.sh` 前须与 pretrain 协调（上次改写致其端 bash 增量读 crash）；③ merge 完成→data 部署 5src TSV→通知 pretrain 手动 `ssh .29` 起 `train.sh s1`。
+
 > ## 📋 运维征询 · 2026-12-05 · **7-source 部署进度 + 是否预备 code merge fallback**（只读征询）
 >
 > **背景**：当前 S2 production = fork+nw=8+120shard(12 sources)，step 7.92s/~528k，Anon 1.4TB/节点，`.29` MemAvail 一度跌破 500G 红线并 OOM-kill harness cline。你线已确认根因 = source count（~95GB/source），并启动 math cross-source merge（6→1，12→7 sources）以对齐 S1（7src/666GB/7.0s）。
