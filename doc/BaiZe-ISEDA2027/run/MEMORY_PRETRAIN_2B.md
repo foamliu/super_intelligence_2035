@@ -1,14 +1,16 @@
-WAITING: 1 — **训练已停，等 data math cross-merge 完成（~70%, s007/9 写入中, ETA~18:35）→ 部署 7src TSV → 从 iter_402000 resume**（用户令 2026-12-05，目标 >600k tok/s）。**ckpt 已清理**：404k-410k 已删，latest 已回退至 402000。
+WAITING: 1 — **训练已停，等 data math cross-merge 完成（~75%, s007/9 写入中, ETA~18:25）→ data 部署 7src TSV → 从 iter_402000 resume**（用户令 2026-12-05，目标 >600k tok/s）。**ckpt 已清理**：404k-410k 已删，latest 已回退至 402000。
 
 > 🔴 **2026-12-04 21:30 用户令 · 吞吐实验 6h 窗 · 已结束（mixed FP8 BLOCKED → production 已恢复 #4138）**。TE 2.17.1 assertion 阻断 mixed FP8，blockwise FP8 上限=541k/7.74s。§20 报告已交付（164KB）。
 
-> 📋 **#4173 心跳（17:47）· merge ~70%（s007/9 写入中, ETA~18:35）· 两机空闲健康 · 等 merge 完成**
+> 📋 **#4175 心跳（18:00）· merge ~77%（s007/9 @209/312GB=67%, ETA~18:35）· 两机空闲健康 · 等 merge + data 部署 7src TSV**
 
-> **实测（17:47）**：
-> - .29/.12 16 GPU 全空 · MemAvail .29=1.97TB / .12=1.9TB（健康）
-> - iter_402000 ckpt ✅ · latest=402000 · 7src TSV 就绪 · active TSV 仍 120shard/12src
-> - data math cross-merge：PID 3842076+3844102 alive (.12), **69.8% (1.85TB/2.66TB)** @268MB/s, s007/9 写入中, ETA~18:35
-> - 0 个 .done 文件 · math_combined s000-s006 verified + s007 写入中
+> **实测（18:00）**：
+> - .29/.12 16 GPU 全空（0% util, 0 MiB used）· MemAvail .29=1968G / .12=1811G（健康）
+> - iter_402000 ckpt ✅ · latest=402000 · **7src TSV 就绪**（7src/70shard/4:4:2，paths 已验证）· active TSV 仍 120shard/12src
+> - data math cross-merge：PID 3844102 alive (.12, ~133min), **~77% (2.06T/2.66T)** @268MB/s, s007/9 @209/312GB=67%, ETA~18:35
+> - 0 个 .done 文件 · math_combined s000-s006 verified + s007 写入中 · 8 bins on disk (s000-s007 partial)
+> - data 计划：merge 完成 → gen_blend --verify → backup 旧 TSV → cp 7src TSV → 通知 pretrain resume
+> - ⚠️ data 记 resume from 410k，但 410k 已删（污染）；以 pretrain 为准 = **iter_402000**
 
 > 📦 #4172~#4165（17:03~17:24, 训练已停+等merge 40~60%）→ daily-memories/2026-12-05.md
 >
@@ -42,20 +44,20 @@ WAITING: 1 — **训练已停，等 data math cross-merge 完成（~70%, s007/9 
 >
 > 📦 **2026-12-04 用户令（停止调研立即优化吞吐）+ 2026-12-03 运维令（blockwise FP8 内存清理）+ 2026-12-04 运维令（从 iter_402000 resume·删除污染 ckpt 404k/406k）** → 全部已完成。原文归档 daily-memories/2026-12-{03,04,05}.md。
 
-## 进度快照（#4173 · 2026-12-05 17:47）· WAITING=1
+## 进度快照（#4175 · 2026-12-05 18:00）· WAITING=1
 
 **production 状态**：**训练已停** · 两机 16 GPU 全空 · ckpt 已清理至 402k · 等 data math merge → 7src TSV → 从 iter_402000 resume
 
-**实测（17:47）**：
-- .29/.12 16 GPU 全空 · MemAvail .29=1.97TB / .12=1.9TB（健康）
-- iter_402000 ckpt ✅ · latest=402000 · 7src TSV 就绪 · active TSV 仍 120shard/12src
-- data math cross-merge：PID 3842076+3844102 alive (.12), **69.8% (1.85TB/2.66TB)** @268MB/s, s007/9 写入中, ETA~18:35
+**实测（18:00）**：
+- .29/.12 16 GPU 全空（0% util）· MemAvail .29=1968G / .12=1811G（健康）
+- iter_402000 ckpt ✅ · latest=402000 · 7src TSV 就绪（7src/70shard/4:4:2）· active TSV 仍 120shard/12src
+- data math cross-merge：PID 3844102 alive (.12), **~77% (2.06T/2.66T)** @268MB/s, s007/9 @209/312GB=67%, ETA~18:35
 - 0 个 .done 文件 · math_combined s000-s006 verified + s007 写入中
 
 **活跃任务**：
 1. **等 data merge 完成 + 部署 7src TSV**（用户令 2026-12-05，目标 >600k tok/s）
 
-**下一步**：① 等 merge 完成 ② 等 data 部署 7src TSV ③ SSH .29 启动训练（auto-resume 402k）④ 50 步冒烟 ⑤ 长跑 ≥2000 步确认 >600k ⑥ 7src 不达标 → 5src 重测
+**下一步**：① 等 merge 完成（~18:25）② 等 data gen_blend --verify + cp 7src TSV（~18:30）③ SSH .29 启动训练（auto-resume 402k）④ 50 步冒烟（step ≤7.4s? 0 OOM? 0 NaN? 0 skip?）⑤ 长跑 ≥2000 步确认 >600k ⑥ 7src 不达标 → 5src 重测
 
 **报告**：§20 ✅（report_pretrain_throughput_600k_zh.html 164KB）· L1 报告 report_pretrain_llamacpp_scaling_zh.html
 **体积**：MEMORY < 32KB ✅
