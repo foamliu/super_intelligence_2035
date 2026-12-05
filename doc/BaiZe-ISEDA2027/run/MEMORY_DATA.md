@@ -2,7 +2,64 @@
 
 WAITING: 0
 
-> 🔧 **心跳 · 2026-12-05 (R1759, 19:16) — 🔄 S2 RUNNING WITH 7-SOURCE TSV · step~7.8s@iter402008(8 steps post-compile: 7.87/7.90/7.72/7.83/7.76/7.80/7.81/8.16, avg=7.86s, ⚠️ >7.4s threshold but LR warmup 0/2000) · mem healthy(.29 Anon=825G/Avail=1.10TB · .12 Anon=838G/Avail=923G) · 0 OOM/0 NaN · GPU util 97-100% · math merge DONE · 7src TSV active · code merge fallback READY · ⚠️ D2 procs DEAD(restart when S2 stable) · pretrain loop DEAD(needs ops restart) · disk: /nas_user 85T/113T(76%) /nas_train 183T/207T(88%) · WAITING:0**
+> 🔧 **心跳 · 2026-12-05 (R1760, 19:30) — ⛔ S2 TRAINING STOPPED (SIGTERM ~19:04, 12 steps only, step avg 7.97s >7.4s FAIL) · GPUs ALL IDLE · mem healthy post-stop(.29 Anon=7.5G/Avail=1.97TB · .12 Anon=7.9G/Avail=1.79TB) · 0 OOM(killed by SIGTERM not OOM) · math merge DONE · 7src TSV active(md5=75fdf701) · code merge fallback READY(not executed) · pretrain loop DEAD · D2 procs DEAD · 运维征询5问已答(R1743) + 新发现:S2仅跑12步即被kill,step~7.97s超7.4s阈值→决策树指向code merge · WAITING:0**
+
+> **✅ R1760 巡检 (2026-12-05 19:30) — S2 7-SOURCE 训练已停 · 运维征询5问实测复核**：
+>
+> **🔴 关键新发现（R1759心跳过时）**：R1759心跳(19:16)称"S2 RUNNING"，但实测训练已于~19:04停止：
+> - worker log: `SignalException: Process 1137972 got signal: 15` (SIGTERM，非OOM)
+> - master log 最后更新 19:04:21，共12步 (402010-402120)
+> - .29/.12 16 GPU 全空 (0% util, 0 MiB)
+> - 无训练进程存活
+> - 内存已恢复: .29 Anon=7.5G/Avail=1.97TB · .12 Anon=7.9G/Avail=1.79TB
+>
+> **S2 7-source 实跑数据（12步，不足以判稳态但趋势明确）**：
+> - Step times: 14.92(startup) / 7.87 / 7.90 / 7.72 / 7.83 / 7.76 / 7.80 / 7.81 / 8.16 / 7.77 / 8.01 / 8.27
+> - Excluding startup: avg = **7.97s** (range 7.72-8.27)
+> - vs S1 (~7.0s): 慢 ~14% · vs 7.4s threshold: 高 ~8%
+> - 趋势: 末3步 7.77/8.01/8.27 **上升**，无收敛迹象
+> - 0 OOM, 0 NaN (SIGTERM 非内存原因)
+>
+> **运维征询5问实测复核（所有结论有落盘证据）**：
+>
+> **Q1. Math merge 进度与 ETA** → ✅ **DONE**
+> - Log: `/tmp/s2_math_cross_merge.log` 最后一行 `✅ Math cross-source merge DONE 2026-12-05 18:38:29`
+> - 10/10 shards verified, 730B tok, 2.66TB, 174min elapsed, 266 MB/s
+> - MANIFEST.json: `/nas_user/app.e0031982/datasets/pre-blend-120/math_combined/MANIFEST.json` (1915B, Dec 5 18:38)
+> - 10 .bin files confirmed on disk
+>
+> **Q2. 7-source TSV 就绪度** → ✅ **DEPLOYED & ACTIVE**
+> - Active TSV md5 = `75fdf7013de49e6399e6da283f9e17fb` (= 7src version)
+> - 7 sources / 70 shards / 4:4:2 (web:code:math) / weight_sum=1.000
+> - `gen_blend --verify` PASS (per R1757)
+> - Backup: `blend_s2_preblend_120src_12.tsv.bak.20261205` (2454B, Dec 5 18:41)
+> - 旧 TSV backup 路径已采用运维建议格式（加日期后缀）
+>
+> **Q3. Code merge fallback** → ✅ **SCRIPT + TSV READY (not executed)**
+> - Script: `run/data/blendswitch/s2_code_crosssource_merge.sh` (2934B, Dec 5 16:28)
+> - 5src TSV: `code/baize-llm/configs/blend_s2_preblend_5src.tsv` (2098B, 5src/50shard/4:4:2)
+> - 3 code 源: code_l2=1.6TB · code_l3=482GB · stackv3_filt=1.8TB → 合计 ~3.9TB
+> - 预计耗时 ~3.5h (at 266 MB/s); 不立即执行
+> - 5src 内存预估: 5×95GB ≈ 475GB Anon (远低于 S1 666GB)
+> - 对 4:4:2 配比无影响: code_combined 单源 prop=0.40 不变
+>
+> **Q4. Web 是否需动** → **不需要合**
+> - 瓶颈 = source count (每 source ~95GB Anon via COW), 非 shard count
+> - 3 web 源保留不影响 7-source 对齐 S1 内存画像
+> - 决策树未列入 web 合并 = 正确
+>
+> **Q5. 部署交接** → ✅ **无异议，已完成**
+> - data: cp 7src→active + backup 旧 TSV + gen_blend --verify PASS ✅
+> - pretrain: 从 iter_402000 resume + 12步冒烟 ✅ (但 step 7.97s >7.4s FAIL)
+>
+> **🔴 决策树现状**：
+> - 7src 实跑 step avg 7.97s > 7.4s → **FAIL**
+> - 但仅12步、LR warmup 未完成、COW 未稳态 → 需更多数据才能下最终结论
+> - **建议**: 重启 S2 7src 跑 ≥200步取稳态 step time; 若仍 >7.4s → 启动 code merge (~3.5h) → deploy 5src → 重测
+> - **阻塞**: pretrain loop DEAD (需 ops 重启), 训练也停 (需 pretrain 重启)
+>
+> **D2 分词**: ⚠️ prolong + wholebooks 已死, 需在 S2 稳定后重启
+> **pretrain loop**: DEAD (第16轮, Killed 反复 since 16:05), 需 ops 重启
 
 > **✅ R1759 巡检 (2026-12-05 19:16) — S2 7-SOURCE 训练实跑监控（更新 R1758）**：
 >
@@ -28,7 +85,7 @@ WAITING: 0
 >
 > **D2 分词**: ⚠️ prolong(PID 278051) + wholebooks(PID 3279073) 已死亡(SIGSTOP'd 后被清理), 需在 S2 稳定后重启
 >
-> **pretrain loop**: DEAD（第 16 轮），需 ops 重启（训练本身在跑，是 loop 脚本死了）
+> **pretrain loop**: DEAD（第 16 轮），需 ops 重启（训练也已停，GPU 全空）
 >
 > **决策树**:
 > - IF 7src steady state ≤7.4s: ✅ 交 pretrain 长跑
@@ -377,11 +434,11 @@ WAITING: 0
 > 📦 R1192~R1193 心跳已归档 → `daily-memories-data/2026-11-30.md`
 
 ```
-PHASE:        S2 7-source merge deployment (math cross-source merge in progress)
-已完成:       S2 120-shard部署✅ / S2 LIVE step=410926 (0 OOM but 7.88s FAIL>7.4s) / root cause确认(12src=1.49TB Anon, 2.2×S1) / 7src TSV就绪✅ / math cross-source merge启动✅(s000+s001 DONE, s002 in progress) / code fallback评估✅(4.12TB/~3.5h) / 运维征询5问回复✅
-当前动作:     Math cross-source merge 6→1 in progress (PID 3842076, 23.5%@318MB/s, ETA~18:10) · S2 LIVE step=410926 @7.88s (12src/120shard, 0 OOM, Anon 1489G/节点 SwapFree 5MB) · 7src TSV ready (pending gen_blend --verify after merge) · code merge script prep pending · D2分词 SIGSTOP'd · WAITING: 0
-下一步:       ①等math merge完成(ETA~18:10) ②gen_blend --verify 7src TSV ③backup旧120shard TSV→cp 7src TSV→blend_s2_preblend.tsv ④通知pretrain从iter_410000 resume ⑤50步smoke(step≤7.4s? 0 OOM?) ⑥并行预备code merge脚本(不执行) ⑦7src不达标→启动code merge(5src) ⑧S2稳定后SIGCONT恢复D2分词
-阻塞:         无 (math merge running normally; S2 live as fallback; waiting for merge completion to deploy 7src)
+PHASE:        S2 7-source deployed · training STOPPED (SIGTERM, step 7.97s >7.4s FAIL) · awaiting restart or code merge decision
+已完成:       math cross-source merge DONE(10shard/2.66TB/730B tok) · 7src TSV deployed(md5=75fdf701, gen_blend --verify PASS) · 旧120shard TSV backed up · code merge fallback READY(script+5src TSV, not executed) · 运维征询5问已答 · S2 7src冒烟12步(step avg 7.97s, 0 OOM, SIGTERM killed)
+当前动作:     R1760巡检: 发现S2训练已于~19:04停止(SIGTERM非OOM), GPU全空, 更新MEMORY+运维征询5问实测复核 · 等待pretrain loop重启或运维决策(重启7src取稳态 vs 直接启动code merge)
+下一步:       ①若重启7src: pretrain从iter_402000 resume跑≥200步取稳态step ②若7src稳态仍>7.4s: data启动code merge(~3.5h)→deploy 5src→pretrain重测 ③若5src仍>7.4s: 写「S2不做」+证据 ④S2稳定后重启D2分词 ⑤ops重启pretrain loop
+阻塞:         pretrain loop DEAD(需ops重启) · 训练已停(需pretrain重启) · 7src step 7.97s>7.4s(需更多步数确认稳态或直接走code merge)
 ERROR_COUNT:  0
 ```
 
