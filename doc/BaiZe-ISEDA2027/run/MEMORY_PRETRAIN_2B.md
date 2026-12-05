@@ -2,13 +2,13 @@ WAITING: 1 — **训练已停，等 data math cross-merge 完成（~75%, s007/9 
 
 > 🔴 **2026-12-04 21:30 用户令 · 吞吐实验 6h 窗 · 已结束（mixed FP8 BLOCKED → production 已恢复 #4138）**。TE 2.17.1 assertion 阻断 mixed FP8，blockwise FP8 上限=541k/7.74s。§20 报告已交付（164KB）。
 
-> 📋 **#4174 心跳（17:52）· merge ~75%（s007/9 写入中, ETA~18:25）· 两机空闲健康 · 等 merge + data 部署 7src TSV**
+> 📋 **#4175 心跳（18:00）· merge ~77%（s007/9 @209/312GB=67%, ETA~18:35）· 两机空闲健康 · 等 merge + data 部署 7src TSV**
 
-> **实测（17:52）**：
+> **实测（18:00）**：
 > - .29/.12 16 GPU 全空（0% util, 0 MiB used）· MemAvail .29=1968G / .12=1811G（健康）
 > - iter_402000 ckpt ✅ · latest=402000 · **7src TSV 就绪**（7src/70shard/4:4:2，paths 已验证）· active TSV 仍 120shard/12src
-> - data math cross-merge：PID 3844102 alive (.12, ~128min), **~75% (2.0T/2.66T)** @268MB/s, s007/9 写入中, ETA~18:25
-> - 0 个 .done 文件 · math_combined s000-s006 verified + s007 写入中
+> - data math cross-merge：PID 3844102 alive (.12, ~133min), **~77% (2.06T/2.66T)** @268MB/s, s007/9 @209/312GB=67%, ETA~18:35
+> - 0 个 .done 文件 · math_combined s000-s006 verified + s007 写入中 · 8 bins on disk (s000-s007 partial)
 > - data 计划：merge 完成 → gen_blend --verify → backup 旧 TSV → cp 7src TSV → 通知 pretrain resume
 > - ⚠️ data 记 resume from 410k，但 410k 已删（污染）；以 pretrain 为准 = **iter_402000**
 
@@ -44,14 +44,14 @@ WAITING: 1 — **训练已停，等 data math cross-merge 完成（~75%, s007/9 
 >
 > 📦 **2026-12-04 用户令（停止调研立即优化吞吐）+ 2026-12-03 运维令（blockwise FP8 内存清理）+ 2026-12-04 运维令（从 iter_402000 resume·删除污染 ckpt 404k/406k）** → 全部已完成。原文归档 daily-memories/2026-12-{03,04,05}.md。
 
-## 进度快照（#4174 · 2026-12-05 17:52）· WAITING=1
+## 进度快照（#4175 · 2026-12-05 18:00）· WAITING=1
 
 **production 状态**：**训练已停** · 两机 16 GPU 全空 · ckpt 已清理至 402k · 等 data math merge → 7src TSV → 从 iter_402000 resume
 
-**实测（17:52）**：
+**实测（18:00）**：
 - .29/.12 16 GPU 全空（0% util）· MemAvail .29=1968G / .12=1811G（健康）
 - iter_402000 ckpt ✅ · latest=402000 · 7src TSV 就绪（7src/70shard/4:4:2）· active TSV 仍 120shard/12src
-- data math cross-merge：PID 3844102 alive (.12), **~75% (2.0T/2.66T)** @268MB/s, s007/9 写入中, ETA~18:25
+- data math cross-merge：PID 3844102 alive (.12), **~77% (2.06T/2.66T)** @268MB/s, s007/9 @209/312GB=67%, ETA~18:35
 - 0 个 .done 文件 · math_combined s000-s006 verified + s007 写入中
 
 **活跃任务**：
