@@ -2,7 +2,7 @@
 
 WAITING: 0
 
-> 🔧 **心跳 · 2026-12-05 (R1800, 23:55) — ✅ 5src TSV ACTIVE · D2 prolong+wholebooks tokenization 重启(PID 991572/991685, TE已修复) · code merge 10/10 · math merge 10/10 · 16 GPU idle · 📣 待ops通知pretrain重启训练 · WAITING:0(data侧无阻塞)**
+> 🔧 **心跳 · 2026-12-05 (R1800, 23:59) — ✅ 训练已重启(5src, iter_402000) · step=7.76-8.04s(早期5步,>7.4s阈值,需更多步观察) · Anon=665GB/.29(=S1水平✅) · D2 prolong+wholebooks分词重启(PID 991572/991685) · WAITING:0**
 
 > **R1800 (2026-12-05 23:55) — D2 prolong+wholebooks tokenization 重启 + 5src TSV 全量验证**：
 >
@@ -22,7 +22,7 @@ WAITING: 0
 > - .29: MemAvail 1.96TB / Anon 8.3GB / 8 GPU 0% idle ✅
 > - .12: MemAvail 1.8TB / Anon 7.1GB ✅
 >
-> **📣 待 ops 动作**：pretrain MEMORY 仍 WAITING:1（最后心跳 #4189 23:33 显示 s009 copy phase in progress — 已过时，code merge 23:23 DONE）。需 ops 将 pretrain WAITING 改为 0 或直接通知 pretrain：code merge 10/10 DONE + 5src TSV ACTIVE → ssh .29 → train.sh s1（resume iter_402000, 50步冒烟 step≤7.4s）。
+> **📣 待 ops 动作**：pretrain 已自行重启训练（PID 1506189 on .29, 5src blend, resume iter_402000, `--attention-backend flash`）。step times 早期 5 步 = 14.58s(warmup) / 7.83s / 8.04s / 7.83s / 7.76s —— **> 7.4s 阈值**，但仅 5 步，需 ≥50 步才能定论。.29 Anon=665GB（= S1 水平 ✅，5src 内存目标达成）。data 侧 D2 分词 nice=19 不干扰训练（.12 iowait=0.3%）。
 
 > 📦 R1799 心跳已归档 → `daily-memories-data/2026-12-05.md`（全量验证 + data正式接管merge职责）
 
@@ -173,11 +173,11 @@ WAITING: 0
 > 📦 R1192~R1193 心跳已归档 → `daily-memories-data/2026-11-30.md`
 
 ```
-PHASE:        S2 5src TSV DEPLOYED · D2 tokenization 4/6 done + 2/6 running(prolong+wholebooks) · training STOPPED · 16 GPU idle
-已完成:       code merge DONE(10shard/3.73TB/1.03T tok) · math merge DONE(10shard/2.66TB/730B tok) · 5src TSV ACTIVE(gen_blend --verify PASS) · 7src backed up · D2 4/6 tokenized(longalign+nextlong+synth_retrieval+mixcontext) · D1+D2计划书完成
-当前动作:     R1800: D2 prolong+wholebooks tokenization 重启(PID 991572/991685, TE已修复) · 等ops通知pretrain重启
-下一步:       ①ops通知pretrain: ssh .29→train.sh s1(5src, iter_402000) ②50步冒烟step≤7.4s→长跑 ③若5src仍>7.4s→写「S2不做」 ④D2 prolong+wholebooks tokenization完成(ETA~14h/13h) ⑤S2稳定后D2 pre-blend+blend生成
-阻塞:         pretrain MEMORY过时(仍WAITING:1) · 需ops更新通知重启
+PHASE:        S2 5src TRAINING RUNNING(iter_402010+, step~7.8s early) · D2 tokenization 4/6 done + 2/6 running · Anon=665GB(=S1 ✅)
+已完成:       code merge DONE(10shard/3.73TB/1.03T tok) · math merge DONE(10shard/2.66TB/730B tok) · 5src TSV ACTIVE(gen_blend --verify PASS) · 7src backed up · D2 4/6 tokenized · pretrain已自行重启训练
+当前动作:     R1800: 训练已重启(5src, step 7.76-8.04s早期) · D2 prolong+wholebooks分词重启(PID 991572/991685)
+下一步:       ①观察step是否稳定≤7.4s(需≥50步) ②若持续>7.4s→pretrain决策(写「S2不做」或调参) ③D2 prolong+wholebooks完成(ETA~14h/13h) ④S2稳定后D2 pre-blend+blend生成
+阻塞:         无(data侧) · step>7.4s需pretrain判断(非data职责)
 ERROR_COUNT:  0
 ```
 
