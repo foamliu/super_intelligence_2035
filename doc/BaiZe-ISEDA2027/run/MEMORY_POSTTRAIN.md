@@ -6,7 +6,9 @@
 WAITING: 0
 
 
-> 🔴 **wake937（2026-12-05 23:14 · 隧道DOWN第19轮 · 无变化心跳 · eval仍BLOCKED）**：隧道:3333 Connection refused（第19轮 >8h，无 ssh 3333 进程存活）；load=173.33；3 serves UP(GLM-4-9B :8096 B1✅ / Qwen3.8-27B :8099 root B1✅ / Qwen2.5-Coder-14B :8095 B1✅)；RAG :9003✅ / MCP :18888✅；GPU4=8GB(RAG)/GPU5=38GB(GLM)/GPU6=5GB(vision)/GPU7=38GB(Coder)；Mistral-Small-3.1-24B 下载 11GB/~48GB(PID3350581,etimes~11min,进行中)；eval 仍 BLOCKED by tunnel；.17 无自救路径（已排查 17 轮）。无新可执行动作。
+> 🔴 **wake938（2026-12-05 23:22 · 隧道DOWN第20轮 · 无变化心跳 · eval仍BLOCKED）**：隧道:3333 Connection refused（第20轮 >8h）；load=179.48；3 serves UP(GLM-4-9B :8096 / Qwen3.8-27B :8099 root / Qwen2.5-Coder-14B :8095)；RAG :9003✅ / MCP :18888✅；GPU4=8GB(RAG)/GPU5=38GB(GLM)/GPU6=5GB(vision)/GPU7=38GB(Coder)；Mistral-Small-3.1-24B 下载 8.1GB/~48GB(PID3350581,etimes~1242s,进行中)；eval 仍 BLOCKED by tunnel；origin 无新 posttrain 指令。无新可执行动作。
+
+> 📦 **wake937（2026-12-05 23:14 · 隧道DOWN第19轮 · 无变化心跳 · eval仍BLOCKED）**→ 原文见 daily-memories-posttrain/2026-12-05.md。**要点**：同 wake938，隧道第19轮 DOWN，无变化。被 wake938 取代。
 
 > 🔴 **wake936（2026-12-05 23:08 · 隧道DOWN第18轮 · 无变化心跳 · eval仍BLOCKED）**：隧道:3333 Connection refused（第18轮 >8h）；load=173.71；3 serves UP(GLM-4-9B :8096 / Qwen3.8-27B :8099 root / Qwen2.5-Coder-14B :8095)；RAG :9003✅ / MCP :18888✅；Mistral-Small-3.1-24B 下载 8.1GB/~48GB(PID3350581,~20MB/s,ETA~33min)；eval 仍 BLOCKED by tunnel；.17 无自救路径。无新可执行动作。
 
@@ -91,9 +93,9 @@ WAITING: 0
 
 ## 进度快照
 
-- PHASE: posttrain-wake937。**A0 新框架 5-run=39.37%±4.33% 收口**(权威 A0)；**A1(Qwen3.5-2B)=2.15%±1.06%+配对 Δ=−37.22pp**。**小模型 survey(1-4B) 收口**: Qwen3-4B=15.82%✅ / Phi-4-mini=0%❌(infra) / Granite=0%❌ / LFM2=SKIP。**大模型 survey(4-30B)**: 3 模型 serve 就绪待 eval。GLM-4-9B :8096 UP✅B1✅ / Qwen3.8-27B :8099 UP✅B1✅(root) / Qwen2.5-Coder-14B :8095 UP✅B1✅。Qwen4-35B-A3B ❌SKIP(qwen4_moe不支持)。Mistral-Small-3.1-24B 下载中(PID3350581)。RAG :9003✅ / MCP :18888✅ / **隧道 :3333 DOWN >7.5h(第17轮)** + **load=177** → **eval BLOCKED**（铁律2）。**全路径排查**:.17无法自行重启隧道(.75/.15/Windows TCP全BLOCKED)。**编排脚本就绪** `baize_posttrain_large_survey_eval.sh`。
+- PHASE: posttrain-wake938。**A0 新框架 5-run=39.37%±4.33% 收口**(权威 A0)；**A1(Qwen3.5-2B)=2.15%±1.06%+配对 Δ=−37.22pp**。**小模型 survey(1-4B) 收口**: Qwen3-4B=15.82%✅ / Phi-4-mini=0%❌(infra) / Granite=0%❌ / LFM2=SKIP。**大模型 survey(4-30B)**: 3 模型 serve 就绪待 eval。GLM-4-9B :8096 UP✅B1✅ / Qwen3.8-27B :8099 UP✅B1✅(root) / Qwen2.5-Coder-14B :8095 UP✅B1✅。Qwen4-35B-A3B ❌SKIP(qwen4_moe不支持)。Mistral-Small-3.1-24B 下载中(PID3350581)。RAG :9003✅ / MCP :18888✅ / **隧道 :3333 DOWN >7.5h(第17轮)** + **load=177** → **eval BLOCKED**（铁律2）。**全路径排查**:.17无法自行重启隧道(.75/.15/Windows TCP全BLOCKED)。**编排脚本就绪** `baize_posttrain_large_survey_eval.sh`。
 - 已完成: P0-P3预备✅;R1-R210✅;A0 新框架 5-run✅;A1 5-run✅;小模型 survey 交付。[详态见 daily-memories-posttrain/]
-- 当前动作: wake937(2026-12-05 23:14 · 隧道DOWN第19轮无变化心跳 · eval仍BLOCKED by tunnel)。
+- 当前动作: wake938(2026-12-05 23:22 · 隧道DOWN第20轮无变化心跳 · eval仍BLOCKED by tunnel)。
 - 下一步: ① 🔴需运维重启隧道(Windows `tunnel.ps1`)—唯一硬阻塞,.17无自救路径; ② 隧道恢复→`bash baize_posttrain_large_survey_eval.sh all`(3模型1-run); ③ Mistral下载完→TP=2 serve+补评; ④ 全部完成→更新 `reports/report_model_survey_zh.html`。**主线阻塞 pretrain ckpt ETA≈2026-12-25**。
 - 阻塞: R0=诚实负结果(proxy reward 无方向信号);R2 5-run mean≈0.475% decisively负;RL 基座=MiniCPM5-2B/SFT step105。GPU 现状(wake637):GPU0-3=root/GPU4=base serve(:8098)/GPU5=A1 serve(:8097)/GPU6-7=vision。沙盒经 dual-nix-tunnel 通。verl 0.4.0 GRPO 结论性 BLOCKED(自写单进程 GRPO loop 替代)。**正式 SFT/RL 阻塞于 pretrain ckpt ETA≈2026-12-25**。
 - 未完成指令: 🔴 2026-11-27/28 用户令(A5→A1 评测+口径定案+矛盾排查)**✅ 全闭合**(serve+5run+配对+消融报告+矛盾排查件+A0 calib N3 收口)。🔴2026-11-22 ops 三条令全闭合。✅A0_base_ragfix 收口 wake842。其余旧令全闭合。**主线阻塞 pretrain ckpt ETA≈2026-12-25**。
