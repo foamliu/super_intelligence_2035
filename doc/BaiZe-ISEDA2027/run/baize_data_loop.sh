@@ -17,6 +17,9 @@
 #   4) 编排 harness 用 opencode（config 在 ~/.config/opencode/），与被采样对象 cline 完全隔离。
 set -u
 
+# 确保 opencode 在 PATH（.29 的 login shell 默认不含 ~/.npm-global/bin）
+export PATH="$HOME/.npm-global/bin:$PATH"
+
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 TASK_MD="$SCRIPT_DIR/BAIZE_DATA_TASK.md"
 CWD="$SCRIPT_DIR"

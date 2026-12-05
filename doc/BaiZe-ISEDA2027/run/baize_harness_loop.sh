@@ -19,6 +19,9 @@
 #   3) commit 只 add 本任务自己的文件（旧版 git add -A 会把别的任务在途文件一起卷进提交）
 set -u
 
+# 确保 opencode 在 PATH（.29 的 login shell 默认不含 ~/.npm-global/bin）
+export PATH="$HOME/.npm-global/bin:$PATH"
+
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 TASK_MD="$SCRIPT_DIR/BAIZE_HARNESS_TASK.md"
 CWD="$SCRIPT_DIR"
