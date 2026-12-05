@@ -112,17 +112,18 @@ WAITING: 0
 
 > ✅ **用户令 · 2026-11-29 08:2x — 跑完 r2 → 妥善保存 → 启动 r3** · ✅ 全闭环（r3 eval 8/8 DONE + 3run HTML + r3 tarball + git push 2 commits 00ff819a7f+402b23a1d4）
 >
-> **当前状态 2026-12-05 23:35（wake·9 arms @ L2(2/arm)·370/900 files on disk·patch 283/370=76.4%·empty 87(429 absorbed but some fail after 5 retries)·429 rate very high but progress continues·ETA ~10:00 Sat）**
+> **当前状态 2026-12-05 23:55（wake·9 arms @ L2·397/900 files·284 nonempty=71%·arm2 restarted+eval fixed·ETA ~05:30 Sat）**
 > **用户令 20:1x 生效**: 优先级改为 9×1×100(=900)→9×1×200(=1800)→9×1×500(=4500)，逐级推进。当前目标=**9×1×100**。
-> **Sentinel HEALTHY**: loop PID3395129 (ppid=1, single)·sentinel PID3263625 (ppid=1)·gw_proxy 9090+9100 both UP·fail_count=0·breaker_trips=0·health.jsonl writing every 60s.
-> **Progress (23:35, file count on disk)**: 370/900: arm0=39(31p,8e)·arm1=31(23p,8e)·arm2=29(22p,7e)·arm3=31(26p,5e)·arm4=35(29p,6e)·arm5=38(25p,13e)·arm6=34(26p,8e)·arm7=36(28p,8e)·arm8=97(73p,24e)✅almost done(3 more). All 9 predict procs alive(ppid=1); 19 cline workers(L2=2/arm). arm8 will exit soon→watcher triggers eval.
-> **429**: gw_proxy 9100 log shows ~100% 429 retry rate in recent lines (retry 1-5/5, sleep 5-30s). 429s absorbed by proxy retry for most requests; 87/370=23.6% empty patches = all 5 retries failed. Progress continues but throughput impacted. 9090 healthy.
-> **9-way eval watcher**: PID3826143 running(setsid, polls 90s). No evals started yet (waiting for predict PIDs to exit). arm8 closest to done(97/100)→will be first eval.
-> **9×1×100 ETA**: 530 remaining. Started ~16:00, 370 in ~7.5h = ~49/h aggregate. 530/49 ≈ 10.8h → ETA ~10:00 Sat. Slowest arm2@29 needs 71 more. **FEASIBLE before Monday**.
-> **Concurrency decision**: Holding L2 (2/arm=18 workers). 429 rate very high but reducing to L1 would halve throughput; retries absorbing most 429s; nighttime window. No CPU contention (pretrain paused).
-> **PLAN**: ①Hold L2 ②arm8 exits→watcher auto-evals ③All 9×100 predict done ~10:00 Sat ④Eval ~2-3h after ⑤Ablation report ⑥If time+quota→9×1×200.
-> **System health**: load 14.18/224✅·mem 1960G avail✅·shm 2%✅·nas_train 88%(25T free)✅·CPU 98.5% idle✅. No失控. All nice19.
-> **next wake**: check if arm8 exited+eval started·check arm2/arm1 progress·if 429 worsens consider L1·hold L2 — WAITING=0
+> **FIX this wake**: ①`datasets`模块缺失→eval全部crash(ModuleNotFoundError)→已pip install --user datasets==5.2.0✅ ②arm2 predict exited early(429 storm·119 results but 88 blocked·merged 14/100)→已重启PID2477910·86 pending·is_predicted()会自动重试空patch实例✅
+> **Sentinel HEALTHY**: loop PID3395129 (ppid=1, single)·sentinel PID3263625 (ppid=1)·gw_proxy 9090+9100 both UP·fail_count=0·breaker_trips=0·health.jsonl every 60s.
+> **Progress (23:55)**: 397/900: arm0=43(31p)·arm1=34(23p)·arm2=32(23p,restarted,86 pending)·arm3=33(26p)·arm4=38(29p)·arm5=43(25p)·arm6=39(26p)·arm7=38(28p)·arm8=97(73p,3 left). 7 arms alive(arm2 just restarted)+arm8 alive. arm2 eval running(23:48,14 instances,docker swebench,datasets fixed).
+> **429**: gw_proxy 9100 still 100% first-attempt 429(deepseek-v4-flash per-key limit). Retries 1-5 with 5-30s backoff; some succeed(mixed), some exhaust all 5→empty patch. Throughput ~90/h despite 429. 9090 healthy(loop cline).
+> **9-way eval watcher**: PID3826143 alive(poll 90s). arm2 eval triggered at 23:48(running with fixed datasets). Watcher will skip arm2 while predict alive. arm8 not yet eval'd(predict still alive).
+> **9×1×100 ETA**: 503 remaining. 397 in ~8h = ~50/h. 503/50 ≈ 10h → ETA ~09:00 Sat. **FEASIBLE before Monday**.
+> **Concurrency**: HOLD L2(2/arm). 429=100% but dropping to L1 halves throughput; nighttime window; no pretrain contention.
+> **PLAN**: ①Hold L2 ②arm2 eval finishes(14 inst,partial)→arm2 predict completes 86 pending→watcher re-evals full 100 ③arm8 finishes 3 remaining→watcher evals ④All 9×100 done ~09:00 Sat ⑤Eval all arms ⑥Ablation report ⑦If time→9×1×200.
+> **System health**: load 33/224(arm2 eval docker running)·mem 1288G avail✅·shm 2%✅·disk 88%✅. All nice19.
+> **next wake**: check arm2 eval result·check arm8 done·monitor arm2 predict progress·if 429 worsens consider L1 — WAITING=0
 
 > 📦 23:14/14:29/14:26/14:20/14:16/14:11/14:06/13:57/13:49/13:39/13:34/13:31/12:37/12:33/12:27/12:25/12:19/12:04/10:42/10:24/10:16/09:57/09:00/08:52/08:44/08:36/08:28/08:22/08:11/08:04/07:49/07:43/07:30/07:24/07:05/06:58/06:37/06:32/06:10/05:57/05:49/05:34/05:29/05:18/04:50/04:38/04:33/04:24/04:17/04:01/03:53/03:47/03:38/03:29/03:17/03:04/02:52/02:22/02:14/01:52/01:37/01:29/01:23/00:24/23:53/23:32/23:11/23:02/22:56/22:36/22:32/22:10/21:42/21:38/21:29/21:18/20:40/20:30/20:25/18:46/18:37/18:13/17:49/17:42/17:33/17:27/16:50/16:21/16:06/15:55/15:31/14:13/12:31/11:20/10:42/10:37/10:12 心跳已归档 → daily-memories-harness/2026-12-03.md + 2026-12-04.md + 2026-12-05.md
 >
@@ -228,17 +229,19 @@ WAITING: 0
 
 ## 📊 进度快照
 
-PHASE:        9way消融 run1·9×1×100 RUNNING·341/900 files(278 nonempty=81.5%)·429=100% first-attempt but retries succeed·ETA ~07:30 Dec6
-已完成:       22:30 deadline MET·sentinel+gw_proxy self-heal running·9×1×100 running since 21:30·341 files done
-当前动作:     9 arms running L2(2/arm=18)·arm8=96/100 near done·429=100% first-attempt on 9100·retries 1-5 succeed·throughput ~70/h
-下一步:       hold L2(429 blocks escalation)·watcher auto-evals arms as predict exits·when 9×100 done→ablation report→then 9×1×200
-阻塞:         429=100% on 9100(deepseek-v4-flash per-key limit)·retries succeed but 30s backoff slows throughput·ETA ~07:30 Dec6(before Monday✅)
+PHASE:        9way消融 run1·9×1×100 RUNNING·397/900 files(284 nonempty=71%)·arm2 restarted+eval fixed·ETA ~09:00 Sat
+已完成:       22:30 deadline MET·sentinel+gw_proxy self-heal running·datasets fix applied·arm2 predict restarted
+当前动作:     7 arms running L2(2/arm)+arm2 restarted(86 pending)+arm8(3 left)·arm2 eval running(datasets fixed)·429=100% first-attempt
+下一步:       arm2 eval result→arm8 done→watcher evals→all 9×100 predict done→eval all→ablation report→9×1×200
+阻塞:         429=100% on 9100(deepseek-v4-flash per-key limit)·retries mixed·throughput ~50/h·ETA before Monday✅
 ERROR_COUNT:  0
   体积: TASK≈32KB / MEMORY≈33KB(archived 21:54/22:13/22:29 heartbeats→daily-memories-harness/2026-12-05.md)
   📦 2026-12-01 22:01 ~ 12-03 10:37 心跳已归档 → daily-memories-harness/2026-12-{02,03}.md
   📦 12-01~12-04 心跳已归档 → daily-memories-harness/2026-12-{02,03,04}.md
 
   📦 21:54/22:13/22:29 心跳已归档 → daily-memories-harness/2026-12-05.md
+  🔔 心跳 2026-12-05 23:55: **9×1×100 RUNNING L2** — 397/900 files(arm0=43·arm1=34·arm2=32(restarted,86 pending)·arm3=33·arm4=38·arm5=43·arm6=39·arm7=38·arm8=97) — 284 nonempty=71%✅ — **FIX**: datasets模块缺失导致eval crash→已pip install --user✅·arm2 predict exited(429 storm,88/119 blocked)→已重启PID2477910✅ — 429: 100% first-attempt on 9100,retries mixed — throughput ~50/h — arm2 eval running(23:48,14 inst,docker swebench,datasets fixed) — **ETA**: (900-397)/50≈10h→~09:00 Sat(before Monday✅) — sentinel: loop PID3395129·sentinel PID3263625·health loop_count=1·fail=0·breaker=0 — gw_proxy: 9090+9100 UP — watcher PID3826143 alive — health: load 33/224(arm2 eval docker)·mem 1288G✅·shm 2%✅·disk 88%✅ — **HOLD L2** — **下一步**: arm2 eval result·arm8 done·monitor arm2 predict·if 429 worsens→L1 — WAITING=0
+
   🔔 心跳 2026-12-05 23:24: **9×1×100 RUNNING L2** — 341/900 files(arm0=34·arm1=28·arm2=26·arm3=28·arm4=31·arm5=34·arm6=32·arm7=32·arm8=96) — 278 patches nonempty=81.5%✅ — 429: 100% first-attempt on 9100 BUT retries 1-5 ALL succeed(0 retry failures·usage log shows successful reqs w/tokens) — throughput ~70/h — arm8=96/100→will finish soon→watcher auto-evals — **ETA**: (900-341)/70≈8h→~07:30 Dec6(before Monday✅) — sentinel: loop PID3395129·sentinel PID3263625(etimes 25892)·health loop_count=1·fail=0·breaker=0 — gw_proxy: 9090 UP+9100 UP(ss confirmed) — watcher PID3826143 alive(poll90s) — 9 predict procs all alive(nice19,0-5.6% CPU,waiting on 429 retries) — health: load 11/224✅·mem avail 1961G✅·shm 2%✅·disk 88%(25T free)✅ — **HOLD L2**(429=100%⇒no escalation per 20:1x令) — **下一步**: monitor·arm8→100→exit→watcher evals·when all 9×100→eval→ablation report→9×1×200 — WAITING=0
 
   🔔 心跳 2026-12-05 23:20: **9×1×100 RUNNING L2** — 410/900 done(arm0=45·arm1=35·arm2=33·arm3=36·arm4=37·arm5=39·arm6=37·arm7=40·arm8=105) — 277 patches nonempty=68.1%✅ — 73 infra=17.9% — 54 no_patch — 3 quota — 429: 100% first-attempt on 9100 BUT retries 1-5 ALL succeed(0 retry failures) — throughput ~70/h(7 new in 6min 23:14→23:20) — arm8=105done/95files→predict PID still alive,will exit soon→watcher auto-evals — **ETA**: (900-410)/70≈7h→~06:30 Dec6(before Monday✅) — sentinel: loop PID3395129·sentinel PID3263625·health loop_count=1·fail=0·breaker=0 — gw_proxy: 9090 UP+9100 UP — watcher PID3826143 alive(poll90s,auto-eval on predict exit) — 9 predict procs all alive(nice19,0-7% CPU waiting on 429 retries) — health: load 11/224✅·mem avail 1959G✅·shm 2%✅·disk 88%(25T free)✅ — **HOLD L2**(429=100%⇒no escalation per 20:1x令) — **下一步**: monitor·arm8→exit→watcher evals·when all 9×100→eval→ablation report→9×1×200 — WAITING=0
