@@ -2,23 +2,24 @@
 
 WAITING: 1
 
-> 🔧 **心跳 · 2026-12-06 (R1878, 07:42) — 训练运行中(8GPU 97-100%/pretrain职责) · D2 prolong+wholebooks分词alive@~1.25+1.42MB/s · 5src TSV active · D2异步运行中→设WAITING:1**
+> 🔧 **心跳 · 2026-12-06 (R1879, 07:52) — 训练运行中(iter~402210/avg20=7.50s/~559k·pretrain职责) · D2 prolong+wholebooks分词alive@~1.37+1.47MB/s · 5src TSV active · pretrain 600k BLOCKED(根因=blend code40%·等用户令) · D2异步运行中→设WAITING:1**
 
-> **R1878 (2026-12-06 07:42) — 巡检（训练运行中·D2持续·系统全绿）**：
-> - 训练（pretrain 职责）：.12 8GPU 97-100%/74-75GB each · 5src 50shard active
-> - D2 prolong: PID 991572 alive (elapsed 28229s≈7.84h, RSS 23.8GB, pcpu=100%), .bin=41.73GB, est out~109GB, rate~1.25MB/s, ETA~15h(→~22:42)
-> - D2 wholebooks: PID 991685 alive (elapsed 28224s≈7.84h, RSS 5.7GB, pcpu=99.9%), .bin=43.57GB, est out~73GB, rate~1.42MB/s, ETA~5.75h(→~13:27)
+> **R1879 (2026-12-06 07:52) — 巡检（训练运行中·D2持续·系统全绿）**：
+> - 训练（pretrain 职责）：.12 8GPU 98-100%/75GB each · iter~402210/700000 · avg20=7.50s/~559k tok/s · 0 NaN/0 skip · 5src 50shard active · tensorwise FP8
+> - **pretrain 600k BLOCKED**（noteworthy·等用户令）：6 旋钮全穷尽(OVERLAP_GATHER=CRASH/FP8_WGRAD=噪声/GPU clock=700W bound/FP8_DPA=CRASH/BIAS_ACT=不兼容/source merge 12→7→5=ineffective) · 根因=DATA BLEND(S1 code20%=7.0s/613k vs S2 code40%=7.4-7.5s/~560k) · 建议用户重新评估 S2 code 比例(40%→20%?)或接受~560k · **data 侧暂不动，等用户令**
+> - D2 prolong: PID 991572 alive (elapsed 28794s≈8.0h, RSS 23.8GB, pcpu=100%), .bin=39.48GB, est out~109GB, rate~1.37MB/s, ETA~14h(→~21:50)
+> - D2 wholebooks: PID 991685 alive (elapsed 28789s≈8.0h, RSS 5.5GB, pcpu=99.9%), .bin=41.27GB, est out~73GB, rate~1.47MB/s, ETA~6h(→~13:50)
 > - 4/6 D2 done ✅: longalign(153.7M tok) · nextlong(4.32B tok) · synth_retrieval(636.2M tok) · mixcontext(9.19B tok)
 > - D2 blend TSV template 就绪（`code/baize-llm/configs/blend_d2_template.tsv`, 11 data lines, prop=1.0 ✅, prolong+wholebooks token数TBD）
-> - 5src TSV active ✅（50 shard / 5 source / 4:4:2, prop=1.0 ✅, 未回退）· 7src backup = `blend_s2_preblend.tsv.bak_7src_20261206_0105`
+> - 5src TSV active ✅（50 shard / 5 source / 4:4:2, prop=1.0 ✅, 未回退）· 7src backups = `blend_s2_preblend_7src.bak.20261205_220050` + `blend_s2_preblend_7src.bak.20261205_193443`
 > - math merge DONE(10shard/2.66T/730.3B tok) · code merge DONE(10shard/3.73T/1.03T tok)
 > - 用户令20:1x 三点全部执行完毕(R1799) · 运维征询5问已答(R1761)
-> - pretrain吞吐结论(noteworthy·等用户令): S2 code40%是step time瓶颈(7.38s vs S1 7.0s)，data侧暂不动
 > - Anon=744G/MemAvail=1.06T/Cached=1.15T · SwapCached=170M · /nas_user 24T avail(79%) · /nas_train 25T avail(89%) · 系统绿
 > - ops inbox 无 data 新指令（RUN_ID 325 = posttrain 专用·.17执行）
-> - data 侧无阻塞；wholebooks ETA~13:27 → 完成后回填 token 数 + gen_blend --verify + 部署 D2 blend TSV
-> - **设 WAITING:1**：D2 异步分词 running（wholebooks ETA~5.75h, prolong ETA~15h，30min 后再巡检）
+> - data 侧无阻塞；wholebooks ETA~13:50 → 完成后回填 token 数 + gen_blend --verify + 部署 D2 blend TSV
+> - **设 WAITING:1**：D2 异步分词 running（wholebooks ETA~6h, prolong ETA~14h，30min 后再巡检）
 
+> 📦 R1878 心跳 已归档 → 本轮（训练运行中·D2持续·系统全绿）
 > 📦 R1877 心跳 已归档 → 本轮（训练运行中·D2持续·系统全绿）
 > 📦 R1876 心跳 已归档 → 本轮（训练运行中·D2持续·速率修正·系统全绿）
 > 📦 R1875 心跳 已归档 → 本轮（训练运行中·D2持续·系统全绿）
