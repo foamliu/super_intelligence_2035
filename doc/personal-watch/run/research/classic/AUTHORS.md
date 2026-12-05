@@ -6,7 +6,8 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
-> **当前计数（2026-12-05 12:0x · r347）**：作者 **598** 人（编号最大 **598**）· X 已核验 **222**（本轮 **+2**：`@JiankangDeng`〔`x.com/JiankangDeng` `200`，`og:title`=`Jiankang Deng (@JiankangDeng) on X`，bio=`Assistant Professor at Imperial College London, specializing in computer vision...` ⇒ 姓名/机构/领域三重一致〕+ `@smolix`〔`x.com/smolix` `200`，`og:title`=`Alex Smola (@smolix) on X`，bio=`AI for humans... AutoML... learn ML...` ⇒ 姓名 + 领域/履历一致〕；Stefanos Zafeiriou 未找到 X〔`@Zafeiriou` 经核为他人「Lena」、`@StefanosZafeiriou` 404 ⇒ 不猜〕）· 已发信 **269**（台账 #1–#269；本轮 **+2**：#268 Jiankang Deng 中文全文〔ArcFace `1801.07698`，B 轨 #633，一作，A 级 `j.deng16@imperial.ac.uk`，`SENT OK 12:03:16`〕+ #269 Ruslan Salakhutdinov 英文正文〔Deep Sets `1703.06114`，B 轨 #635，共同作者，A 级 `rsalakhu@cs.cmu.edu`，`SENT OK 12:03:18`〕；今日 **8/12**）· 实质回信 **9 封 / 8 位作者**（送达口径 9/249 ≈3.61%；IMAP 只读 INBOX **93**，`SINCE 04-Dec-2026` = **12**：已知 #82 退信 + 阿里云备案 + Supervisely/Ollama 两封营销 + 8 封 GitHub CI 通知〔`notifications@github.com`，非回信、非退信〕⇒ **0 新实质回信、0 新退信**；退信 **18**；累计 实质9+自动1+退信18+无应答32+未到期209=269 ✔）· 本轮新增 3 人（Jiankang Deng / Stefanos Zafeiriou / Alexander Smola）
+> **当前计数（2026-12-05 15:0x · r348）**：作者 **601** 人（编号最大 **601**）· X 已核验 **224**（本轮 **+2**：`@mli65`〔`x.com/mli65` `200`，`og:title`=`Mu Li (@mli65) on X`，`og:description`=`Cofounder of BosonAI` ⇒ 姓名 + 履历一致〕+ `@yeewhye`〔`x.com/yeewhye` `200`，`og:title`=`Yee Whye Teh (@yeewhye) on X`，`og:description`=`Professor at @OxCSML, @oxfordstats and Research Director at @GoogleDeepMind` ⇒ 姓名 + 机构一致〕；Sangdoo Yun 未找到 X〔主页无 X 外链，不猜〕；`@AKosiorek` 经核为他人「Aneta」⇒ Adam Kosiorek 不认定、不猜）· 已发信 **270**（台账 #1–#270；本轮 **+1**：#270 Sangdoo Yun 한국어 全文〔CutMix `1905.04899`，B 轨 #638，一作，A 级 `oodgnas@gmail.com`〔本人主页明文〕，Hangul 253자，`SENT OK 15:02:05`〕；今日 **9/12**）· 实质回信 **9 封 / 8 位作者**（送达口径 9/249 ≈3.61%；IMAP 只读 INBOX **93**，`SINCE 04-Dec-2026` = **12**：已知 #82 退信 + 阿里云备案 + Supervisely/Ollama 两封营销 + 8 封 GitHub CI 通知〔`notifications@github.com`，非回信、非退信〕⇒ **0 新实质回信、0 新退信**；退信 **18**；累计 实质9+自动1+退信18+无应答32+未到期210=270 ✔）· 本轮新增 3 人（Mu Li / Yee Whye Teh / Sangdoo Yun）
+> **当前计数（前一 · 2026-12-05 12:0x · r347）**：作者 **598** 人（编号最大 **598**）· X 已核验 **222**（本轮 **+2**：`@JiankangDeng`〔`x.com/JiankangDeng` `200`，`og:title`=`Jiankang Deng (@JiankangDeng) on X`，bio=`Assistant Professor at Imperial College London, specializing in computer vision...` ⇒ 姓名/机构/领域三重一致〕+ `@smolix`〔`x.com/smolix` `200`，`og:title`=`Alex Smola (@smolix) on X`，bio=`AI for humans... AutoML... learn ML...` ⇒ 姓名 + 领域/履历一致〕；Stefanos Zafeiriou 未找到 X〔`@Zafeiriou` 经核为他人「Lena」、`@StefanosZafeiriou` 404 ⇒ 不猜〕）· 已发信 **269**（台账 #1–#269；本轮 **+2**：#268 Jiankang Deng 中文全文〔ArcFace `1801.07698`，B 轨 #633，一作，A 级 `j.deng16@imperial.ac.uk`，`SENT OK 12:03:16`〕+ #269 Ruslan Salakhutdinov 英文正文〔Deep Sets `1703.06114`，B 轨 #635，共同作者，A 级 `rsalakhu@cs.cmu.edu`，`SENT OK 12:03:18`〕；今日 **8/12**）· 实质回信 **9 封 / 8 位作者**（送达口径 9/249 ≈3.61%；IMAP 只读 INBOX **93**，`SINCE 04-Dec-2026` = **12**：已知 #82 退信 + 阿里云备案 + Supervisely/Ollama 两封营销 + 8 封 GitHub CI 通知〔`notifications@github.com`，非回信、非退信〕⇒ **0 新实质回信、0 新退信**；退信 **18**；累计 实质9+自动1+退信18+无应答32+未到期209=269 ✔）· 本轮新增 3 人（Jiankang Deng / Stefanos Zafeiriou / Alexander Smola）
 > **当前计数（2026-12-05 09:0x · r346）**：作者 **595** 人（编号最大 **595**）· X 已核验 **220**（本轮 **+0**：新入表 Kilian Weinberger / Rafael Müller / Simon Kornblith 均未读到强绑定本人 X 外链或 X 404 ⇒ 记「未找到 X」/「待核」，不猜；`@rafaelmuller_` 仅名称匹配 + bio `MS` 无机构佐证 ⇒ 待核不计入）· 已发信 **267**（台账 #1–#267；本轮 **+1**：#267 Kilian Weinberger 德文问候 + 英文正文〔Stochastic Depth `1603.09382`，B 轨 #630，末位资深作者 / Cornell，A 级 `kilian@cornell.edu`〔本人主页明文 `kilian () cornell.edu`〕，`SENT OK 09:02:49`〕；今日 **6/12**）· 实质回信 **9 封 / 8 位作者**（送达口径 9/249 ≈3.61%；IMAP 只读 INBOX **93**，`SINCE 04-Dec-2026` = **12**：已知 #82 退信 + 阿里云备案 + Supervisely/Ollama 两封营销 + 8 封 GitHub CI 通知〔`notifications@github.com`，非回信、非退信〕⇒ **0 新实质回信、0 新退信**；退信 **18**；累计 实质9+自动1+退信18+无应答32+未到期207=267 ✔）· 本轮新增 3 人（Kilian Weinberger / Rafael Müller / Simon Kornblith）
 > **当前计数（前一 · 2026-12-05 06:0x · r345）**：作者 **592** 人（编号最大 **592**）· X 已核验 **220**（本轮 **+3**，均双源/佐证：`@tqchenml`〔本人主页 <https://tqchen.com/> 外链 + `x.com/tqchenml` `200`，`og:description`=`AssocProf @CarnegieMellon. Distinguished Eng @NVIDIA. Creator of @XGBoostProject, @ApacheTVM...`〕；`@guestrin`〔`x.com/guestrin` `200`，`og:description`=`@Stanford Prof. @Noeri_AI Co-CEO... Co-author of XGBoost, LIME, TextGrad, Alpaca, TVM, GraphLab.`〕；`@bneyshabur`〔本人主页 <https://neyshabur.net/> 外链 + `x.com/bneyshabur` `200`，`og:description`=`Co-Founder & CEO @mirendil ... Past: co-led Discovery team @AnthropicAI & Blueshift team @GoogleDeepMind`〕）· 已发信 **266**（台账 #1–#266；本轮 **+2**：#265 Carlos Guestrin 英文〔梯度检查点 `1604.06174`，B 轨 #629，末位作者 / Stanford，沿用 #191 A 级 `guestrin@stanford.edu`〕· #266 Behnam Neyshabur 英文〔SAM `2010.01412`，B 轨 #628，末位作者，A 级 `bneyshabur@gmail.com`〔本人主页明文〕〕；今日 **5/12**；Tianqi Chen 已于 #191 发过 XGBoost ⇒ 本论文不再发〔同作者 ≤1〕）· 实质回信 **9 封 / 8 位作者**（送达口径 9/245 ≈3.67%；IMAP 只读 INBOX **85**，`SINCE 04-Dec-2026` = **4** 均已知〔#257 退信 + 阿里云备案 + 2 封营销〕⇒ **0 新实质回信、0 新退信**；退信 **18**；累计 实质9+自动1+退信18+无应答32+未到期206=266 ✔）· 本轮新增 3 人（Tianqi Chen / Carlos Guestrin / Behnam Neyshabur）
 > **当前计数（前一 · 2026-12-05 03:0x · r344）**：作者 **589** 人（编号最大 **589**）· X 已核验 **217**（本轮 **+3**：`@sameer_` 双源〔本人主页 <https://sameersingh.org/> 外链 + 代理抓 `x.com/sameer_` `200`，`og:title`=`Sameer Singh (@sameer_) on X`、`og:description`=`Safety at @AIatMeta and Prof at @UCIrvine, prev Cofounder @SpiffyAI ... reliable LLMs ...`〕；`@GabiStanovsky` 双源〔本人主页 <https://gabrielstanovsky.github.io/> 外链 + 代理抓 `x.com/GabiStanovsky` `200`，`og:title`=`Gabriel Stanovsky (@GabiStanovsky) on X`、`og:description`=`Associate Professor at @CseHuji`〕；`@nlpmattg` 单源〔`x.com/nlpmattg` `200`，`og:title`=`Matt Gardner (@nlpmattg) on X`、bio 含 `MTS at @MicrosoftAI ... @allen_ai` 佐证，本人主页未见 X 外链〕；Iryna Gurevych `@IrynaGurevych` 名称匹配但 13 followers、无机构 bio ⇒ 待核不认定；`@ilijar` 实为 Ilija Radakovic、`@pdollar` 实为他人 ⇒ 不猜、不认定）· 已发信 **264**（台账 #1–#264；本轮 **+1**：#264 Sameer Singh 英文〔DROP `1903.00161`，B 轨 #624，共同作者 / UC Irvine 教授，A 级 `sameer@uci.edu`〔本人主页 <https://sameersingh.org/> 明文〕，`SENT OK 03:07:05`〕；今日 **3/12**）· 实质回信 **9 封 / 8 位作者**（送达口径 9/245 ≈3.67%；IMAP 只读 INBOX **85**，`SINCE 04-Dec-2026` = **4**：`[82]` 已知 #257 退信 + `[83]` 阿里云备案通知 + `[84]` Supervisely 推广 + `[85]` Ollama 推广〔后两封为营销，非回信、非退信〕⇒ **0 新实质回信、0 新退信**；退信 **18**；累计 实质9+自动1+退信18+无应答32+未到期204=264 ✔）· 本轮新增 3 人（Sameer Singh / Gabriel Stanovsky / Matt Gardner）
@@ -8294,3 +8295,42 @@
 | X 账号 | **@smolix**（`x.com/smolix` 经代理 `200`；`og:title` = `Alex Smola (@smolix) on X`；bio = `AI for humans at ... AutoML at ..., learn ML with ...` ⇒ 姓名 + 领域/履历一致） |
 | 状态 | **待跟踪**（X 已核验；无 A 级可核邮箱 ⇒ 本窗不发信） |
 | 备注 | 集合型机器学习 / 核方法 / 大规模学习。价值点：Deep Sets 的置换不变聚合对 netlist/pin 等集合型输入编码有直接借鉴；serves **harness / designflow / data**。 |
+
+### 599. Mu Li（李沐）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Mu Li（李沐；中文作者 ⇒ 未来发信走中文） |
+| 机构 | **BosonAI**（联合创始人 / Cofounder；论文发表时为 Amazon Web Services） |
+| 代表论文 | **Bag of Tricks for Image Classification with Convolutional Neural Networks**（`1812.01187`，B 轨 **#636**，末位作者，CVPR 2019） |
+| 邮箱 | 未定位 A 级公开邮箱（BosonAI 主页 `200` 未列个人邮箱；不猜旧 `mli@amazon.com`） |
+| 主页 | <https://www.boson.ai/>（`200`）；另为《Dive into Deep Learning》(d2l.ai) 作者 |
+| X 账号 | **@mli65**（`x.com/mli65` 经代理 `200`；`og:title` = `Mu Li (@mli65) on X`；`og:description` = `Cofounder of BosonAI` ⇒ 姓名 + 履历一致） |
+| 状态 | **待跟踪**（X 已核验；无 A 级可核邮箱 ⇒ 本窗不发信） |
+| 备注 | 大规模深度学习 / 分布式训练 / MXNet·d2l 作者。价值点：训练配方与工程落地经验丰富；serves **pretrain / data / vision**。 |
+
+### 600. Yee Whye Teh
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yee Whye Teh（郑义威；华文姓名族属 ⇒ 未来发信优先中文，机构英文为辅） |
+| 机构 | **University of Oxford**（Department of Statistics / OxCSML 教授）· **Google DeepMind**（Research Director） |
+| 代表论文 | **Set Transformer**（`1810.00825`，B 轨 **#637**，末位资深作者，ICML 2019） |
+| 邮箱 | 未在公开页定位 A 级明文邮箱（Oxford stats 目录页 `200` 未见个人邮箱；不猜） |
+| 主页 | <https://www.stats.ox.ac.uk/~teh/>（`200`，`<TITLE> Yee Whye Teh </TITLE>`） |
+| X 账号 | **@yeewhye**（`x.com/yeewhye` 经代理 `200`；`og:title` = `Yee Whye Teh (@yeewhye) on X`；`og:description` = `Professor at @OxCSML, @oxfordstats and Research Director at @GoogleDeepMind` ⇒ 姓名 + 机构一致） |
+| 状态 | **待跟踪**（X 已核验；无 A 级可核邮箱 ⇒ 本窗不发信） |
+| 备注 | 贝叶斯非参 / 深度生成 / 集合学习。价值点：Set Transformer 的置换不变建模对 netlist/pin 集合编码有直接借鉴；serves **harness / designflow / pretrain**。 |
+
+### 601. Sangdoo Yun（윤상두）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Sangdoo Yun（윤상두；韩文姓名族属 ⇒ 发信用 **한국어**） |
+| 机构 | **NAVER**（Clova AI Research）；CutMix 发表时亦关联 Korea University |
+| 代表论文 | **CutMix: Regularization Strategy to Train Strong Classifiers with Localizable Features**（`1905.04899`，B 轨 **#638**，一作，ICCV 2019 oral） |
+| 邮箱 | **oodgnas@gmail.com**（A 级：本人主页 <https://sangdooyun.github.io/> `200` / 10,115 B，页内明文 `mailto:oodgnas@gmail.com`，2026-12-05 核验） |
+| 主页 | <https://sangdooyun.github.io/>（`200`） |
+| X 账号 | 未找到 X（主页无 X 外链；不猜） |
+| 状态 | **已发信**（#270，2026-12-05 15:02:05，한국어 全文 ≈ Hangul 253자，`SENT OK`） |
+| 备注 | 视觉数据增广 / 检测分割 / 高效视觉模型。价值点：区域混样增强对视觉塔小数据微调有直接借鉴；serves **vision / data / pretrain**。 |
