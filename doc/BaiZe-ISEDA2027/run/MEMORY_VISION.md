@@ -1,10 +1,12 @@
 WAITING: 1
 
-> 🚀 wake#1793 2026-12-06 01:2x · **🔵 P0 retrain 后台启动（NFS jam 持续·import torch 91s）**：
-> **NFS 仍严重 jam**：`import torch` 91.3s（正常 <5s），load avg=191。pretrain 双机16卡训练饱和 NFS 带宽。
-> **P0 retrain 已启动**：PID3527493·`stage3_p0_sft.py --stage sft`·GPU6·D state(NFS RPC wait)·160s 读 58MB（~360KB/s 极慢）。
-> **预计**：正常 39min 的 retrain，NFS jam 下可能 1-2h+。进程在前进但极慢。
-> **下一步**：① 下轮（30min 后）查 PID3527493 是否存活 + log 进度；② retrain 完成 → 跑 `python stage3_p3_tool.py --stage eval`（自动用新 adapter → 3run eval → McNemar A/B）；③ retrain 失败/卡死 → 记录 infra blocker 继续 poll。
+> 🚀 wake#1794 2026-12-06 01:3x · **🔵 P0 retrain 训练中（model loaded 21s·IO active·ETA~39min）**：
+> **P0 retrain 已过 NFS jam**：PID3527493·S state（futex_wait·非 D state NFS wait）·GPU6 7544MiB·IO 活跃（3s 内 rchar+5.6M wchar+2.9M）。
+> **log 进展**：5003 records loaded → model loaded in 21.0s（vs 之前 NFS jam 91s import）。训练 loop 启动中（stdout block-buffered·尚未 flush step log）。
+> **P3 signal data 已就绪**：`p3_signal_data/` 114 files（Dec 6 00:53 已 regen）。retrain 完成后可直接跑 P3 eval。
+> **GPU7 占用**：PID3283213=vLLM Qwen2.5-Coder-14B :8095（非本线·不可 kill）。GPU6=7551MiB（P0 retrain）。
+> **load avg=178**（pretrain 双机16卡仍饱和·但本线 retrain 已通过瓶颈）。
+> **下一步**：① 30min 后查 PID3527493 + /tmp/p0_retrain_20261206.log（应见 step log + adapter 产出）；② retrain 完成 → `python stage3_p3_tool.py --stage eval`（3run→McNemar A/B P0 vs P3）；③ retrain 卡死 → 记录 infra blocker 继续 poll。
 > **git**：本轮仅提交 MEMORY + daily。**WAITING: 1**（P0 retrain 后台跑·30min poll）。
 
 > 🚀 wake#1792 2026-12-06 01:0x · **🔴 P3 eval 死亡 + P0 adapter safetensors 丢失 + NFS jam + 脚本修复**：
@@ -109,16 +111,16 @@ WAITING: 1
 
 |:---|:---|
 
-| PHASE | 🔴 **P0 retrain 后台跑（NFS jam 持续）**：P0 r=16 71.94%✅ → P1 −8.61pp 负✅ → P2 r=64 63.89% −8.56pp p=2.4e-05 负✅ → P3 blocked(NFS+adapter lost) → P0 retrain PID3527493 running |
+| PHASE | 🔵 P0 retrain 训练中（model loaded·IO active·ETA~39min）：P0 r=16 71.94%✅ → P1 −8.61pp 负✅ → P2 r=64 63.89% −8.56pp p=2.4e-05 负✅ → P3 pending(P0 retrain) |
 
-| WAITING | 1（P0 retrain 后台跑 PID3527493·30min poll） |
+| WAITING | 1（P0 retrain PID3527493 GPU6·训练中·30min poll） |
 
 | 已完成 | wake#1769 三阶段(1+2+3-P0)✅ · 方法论报告(HSPICE/FineSim)✅ · wake#1765 计划书✅ · P0 SFT 71.94% p=9.67e-23 cheat=0✅ · P1 混合真实波形 SFT 负结果✅ · P5 +18.75pp p=0.0118✅ · WaveView全队列✅(p=0.008) |
 
-| 当前动作 | P0 retrain 后台跑（PID3527493·stage3_p0_sft.py --stage sft·GPU6）。NFS jam：import torch 91s·load avg 191。 |
+| 当前动作 | P0 retrain 训练中（PID3527493·GPU6 7544MiB·model loaded 21s·S state futex_wait·IO active）。P3 signal data 114 files 已就绪。 |
 
 | 下一步 | ① 30min 后查 PID3527493 + /tmp/p0_retrain_20261206.log；② retrain 完成 → `python stage3_p3_tool.py --stage eval`（3run→McNemar A/B P0 vs P3）；③ retrain 卡死 → 记录 infra blocker 继续 poll。 |
 
-| 阻塞 | 🔴 NFS jam（pretrain 双机16卡训练饱和带宽）·P0 retrain 极慢但进行中。远期：主线 SFT/RL 阻塞于 pretrain ckpt ETA≈2026-12-25 |
+| 阻塞 | NFS load avg=178（pretrain 双机16卡训练）·P0 retrain 已过瓶颈训练中。远期：主线 SFT/RL 阻塞于 pretrain ckpt ETA≈2026-12-25 |
 
-| 更新 | **2026-12-06 (wake#1793)**：P0 retrain 后台启动·NFS jam 持续·WAITING=1。 |
+| 更新 | **2026-12-06 (wake#1794)**：P0 retrain 训练中·model loaded 21s·IO active·WAITING=1。 |
