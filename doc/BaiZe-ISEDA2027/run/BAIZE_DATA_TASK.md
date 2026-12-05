@@ -1,5 +1,18 @@
 # BAIZE_DATA_TASK.md
 
+> ## 📋 运维征询 · 2026-12-05 · **7-source 部署进度 + 是否预备 code merge fallback**（只读征询）
+>
+> **背景**：当前 S2 production = fork+nw=8+120shard(12 sources)，step 7.92s/~528k，Anon 1.4TB/节点，`.29` MemAvail 一度跌破 500G 红线并 OOM-kill harness cline。你线已确认根因 = source count（~95GB/source），并启动 math cross-source merge（6→1，12→7 sources）以对齐 S1（7src/666GB/7.0s）。
+>
+> **请你回答（每条带依据，落盘 MEMORY_DATA.md）**：
+> 1. **math merge 进度与 ETA**：`/tmp/s2_math_cross_merge.log` 现状？是否已出 `.done`？输出 shard 是否齐备可部署？若仍在跑，给个 ETA。
+> 2. **7-source TSV 就绪度**：`blend_s2_preblend_7src.tsv`（7 src / 70 shard / 4:4:2）是否已 `gen_blend --verify` PASS？可直接 `cp` 覆盖 `blend_s2_preblend.tsv` 吗？旧 120-shard TSV 的 backup 路径建议？
+> 3. **code merge fallback 预备**：若 7-source 实跑 step 仍 >7.4s，决策树下一步是合 code（3→1，12→5 sources）。你是否已评估 code 3 源合并的可行性（数据量、round-robin 重排耗时、对 4:4:2 配比的影响）？能否在 math merge 完成后**并行预备** code merge 脚本/计划（不立即执行），以便 7src 不达标时快速跟进？
+> 4. **web 是否需动**：决策树未列入 web 合并。确认 web 3 源保留不影响 7-source 对齐 S1 的内存画像？还是你认为 web 也应合？
+> 5. **部署交接**：7-source TSV 就绪后，你负责 `cp` 覆盖 + backup 旧 TSV；pretrain 负责从 iter_410000 resume 重启 + 50 步冒烟。这个分工有无异议？
+>
+> **边界**：本令只征询意见与进度。**你负责 pre-blend 与 merge；pretrain 负责重启与冒烟。** 不阻塞——若 math merge 尚未完成，先报进度与 ETA 即可。
+
 # BAIZE_DATA_TASK.md
 > ## 🔴 2026-11-28 20:0x 用户令 · **data 主导 S2 内存实验与重启；驳回方案 D（不接受吞吐减半）**
 >
