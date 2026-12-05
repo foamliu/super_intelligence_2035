@@ -2,7 +2,19 @@
 
 WAITING: 1
 
-> 🔧 **心跳 · 2026-12-05 (R1791, 22:17) — SMOKE DONE(7src+flash 8GPU=14.9s→proj16GPU≈7.45s BORDERLINE) · CODE MERGE 7/10(s006 at 349GB/~420GB=83%, ETA~23:32) · auto_deploy_v2 alive(PID 1518181, polling) · math merge DONE · 5src TSV ready · active=7src · ckpt=iter_402000 · .29 post-smoke healthy(MemAvail=1.92TB, Anon=144GB) · WAITING:1(code merge async, ETA~23:32)**
+> 🔧 **心跳 · 2026-12-05 (R1792, 22:24) — CODE MERGE 8/10(s007 in progress, ETA~23:28) · auto_deploy_v2 alive(PID 1518181, polling 30s) · math merge DONE · 7src active · 5src TSV ready · .29 running fused smoke(iter20/50=15.88s, pretrain's biz) · ckpt=iter_402000 · WAITING:1(code merge async, ETA~23:28)**
+
+> **R1792 巡检 (2026-12-05 22:24) — code merge 8/10 healthy + auto_deploy_v2 verified + pretrain fused smoke observed**：
+>
+> **Code merge (22:24)**：PID 486648 alive (elapsed 9296s, RSS 3.6GB). 7/10 complete (s000-s006 .bin+.idx+.json), s007 in progress (1/3 source files copied, 61.84GB/393.32GB=15.7%). avg ~23 min/shard. **ETA ~23:28** (s007~22:42, s008~23:05, s009~23:28). No .fail, process healthy.
+>
+> **auto_deploy_v2 (22:24)**：PID 1518181 alive (elapsed 1350s), polling 30s. Last log: `bins=8/10 idxs=7/10`. Script logic verified: Phase1 wait(10/10+process exit) → Phase2 verify paths → Phase3 gen_blend --verify (--tok-root fixed) → Phase4 backup 7src + cp 5src. Will auto-deploy when merge completes.
+>
+> **Pretrain smoke on .29 (22:24, pretrain's business)**：pretrain running NEW smoke with `--attention-backend fused` (not flash). iter 20/50, step=15.88s (vs flash's 14.9s → fused is WORSE). GPU util 100%, Anon=753GB. This is pretrain's concern; data only observes.
+>
+> **运维征询5问 · status unchanged from R1791**（Q1 math DONE / Q2 7src active / Q3 code merge running ETA~23:28 / Q4 web不合 / Q5 无异议）.
+>
+> **Next**：merge completes (~23:28) → auto_deploy_v2 auto-deploys 5src → notify pretrain. WAITING:1.
 
 > **R1791 巡检 (2026-12-05 22:17) — 7src+flash smoke DONE + 运维征询更新 + code merge 83%**：
 >
