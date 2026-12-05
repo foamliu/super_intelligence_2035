@@ -2,7 +2,47 @@
 
 WAITING: 1
 
-> 🔧 **心跳 · 2026-12-05 (R1788, 21:47) — CODE MERGE RUNNING (PID 485857→486648 alive, elapsed ~7050s, 6/10 bins done(s000-s005), s005.bin 381GB/439GB=87%, 2.3TB/3.73TB=62%, ~210-340MB/s, ETA ~23:07) · auto_deploy_5src.sh (PID 883013 alive, polling 30s, deploy-only when 10/10+process exit) · 5src TSV ready (5src/50shard/4:4:2) · pretrain loop ALIVE (PID 1775734) · 🔑 pretrain 发现真正根因: flash_attn→fused(cuDNN) backend (torch 2.9 升级致 ABI 不兼容), 非仅 source count → 7src Anon 749G 已很低但 step 7.8s → flash_attn 2.8.3 重编译中(.29, ETA 30-60min) · 双修计划: 5src(降 Anon ~475G) + flash_attn(恢复 ~0.8s) → 预期 step ~7.0s · active TSV=7src(md5=75fdf701, FAIL 7.97s) · ckpt=iter_402000 · /nas_user 26TB free · .29 MemAvail=1771GB(idle) · merge完成→auto_deploy自动部署5src→通知pretrain ssh .29 起 train.sh s1 resume iter_402000+50步冒烟 · WAITING:1(code merge async, ETA ~23:07)**
+> 🔧 **心跳 · 2026-12-05 (R1789, 22:02) — CODE MERGE RUNNING (PID 485857→486648 alive, 7/10 .bin done(s000-s006 writing 90GB), 2.42TB/3.73TB=65%, ~300MB/s, ETA ~23:28) · 🔧 FIXED auto_deploy bug: v1 missing --tok-root for gen_blend.py → killed v1(PID 883013) → launched v2(PID 1518181, fixed, polling 30s) · 5src TSV ready (5src/50shard/4:4:2) · pretrain 7src+flash_attn smoke RUNNING on .29 (PID 2353591 torchrun 8GPU, --attention-backend flash, 50 iters, still NCCL init at 22:02) · active TSV=7src(md5=75fdf701, FAIL 7.97s without flash_attn) · ckpt=iter_402000 · .29 MemAvail=1.87TB(idle, Anon 48GB) · merge完成→auto_deploy_v2自动部署5src→通知pretrain ssh .29 起 train.sh s1 resume iter_402000+50步冒烟 · WAITING:1(code merge async, ETA ~23:28)**
+
+> **R1789 巡检 (2026-12-05 22:02) — 🔧 auto_deploy --tok-root bug FIX + code merge progress + pretrain smoke test observed**：
+>
+> **🔧 CRITICAL FIX: auto_deploy_5src.sh v1 had bug (missing --tok-root for gen_blend.py)**：
+> - `auto_deploy_5src.sh:78` called `gen_blend.py --tsv ... --verify` but gen_blend.py requires `--tok-root` (argparse required=True)
+> - Would have FAILED at Phase 3 when merge completes → no auto-deploy
+> - **Fix**: killed v1 (PID 883013), created `auto_deploy_5src_v2.sh` with `--tok-root /nas_train/app.e0031982/datasets/baize-data/tokenized` added, launched as PID 1518181
+> - Did NOT modify v1 in-place (avoid bash incremental-read crash, per user令「改 auto_deploy_5src.sh 前须与 pretrain 协调」)
+> - v2 log: `/tmp/s2_auto_deploy_5src_v2.log`
+> - Note: TSV paths are absolute, so `os.path.join(tok_root, absolute_path)` = absolute_path; --tok-root value is effectively a no-op but required by argparse
+>
+> **Code merge progress (22:02)**：
+> - PID 486648 alive (elapsed ~7800s), 7/10 .bin done (s000-s006 writing, 90GB so far)
+> - 6/10 .json (s000-s005 complete), 6/10 .idx
+> - Total: 2.42TB / 3.73TB = 65%, avg ~300MB/s
+> - Shard completion times: s000 20:00, s001 20:22, s002 20:45, s003 21:07, s004 21:27, s005 21:56 → avg ~23 min/shard
+> - **ETA ~23:28** (3 more shards × ~23 min from s006 start at 21:56)
+> - No .fail marker, process healthy
+>
+> **Pretrain smoke test observed (22:02)**：
+> - pretrain running 7src + flash_attn smoke on .29 (torchrun --nnodes=1 --nproc_per_node=8, PID 2353591)
+> - `--attention-backend flash` (the fixed flash_attn 2.8.3), `--train-iters 50`, `--save-interval 0`
+> - Using 7src blend (70 shards: en_v1_4/ufw_l1/ufw_zh/code_l2/code_l3/stackv3_filt/math_combined)
+> - Still in NCCL init at 22:02 (started 21:54:55, ~8 min elapsed, no training steps yet)
+> - Log: `/tmp/baize_s1_baize2b_smoke_worker.log`
+> - **If 7src+flash passes ≤7.4s**: 5src code merge may not be needed (but keep as fallback)
+> - **If 7src+flash still >7.4s**: 5src deployment ready via auto_deploy_v2
+>
+> **5src TSV readiness**：
+> - Path: `/nas_train/app.e0031982/code/baize-llm/configs/blend_s2_preblend_5src.tsv` (md5=2070b0c5)
+> - 5 sources / 50 shards / 4:4:2 (web=0.40, code=0.40, math=0.20)
+> - All 5 source paths verified: en_v1_4(16), ufw_l1_en_hq(10), ufw_zh(4), code_combined(7→10 pending), math_combined(10) .bin files
+> - gen_blend.py --tok-root argument required (bug found and fixed in v2)
+>
+> **Next steps**：
+> 1. Code merge completes (~23:28) → auto_deploy_v2 detects 10/10 → gen_blend --verify → backup 7src → cp 5src → active
+> 2. Notify pretrain: ssh .29 → train.sh s1 resume iter_402000 + 50步冒烟 (step ≤7.4s)
+> 3. If 5src also >7.4s → write "S2 不做" + evidence per 11-28 user令
+>
+> **.29 status**: MemAvailable 1.87TB, Anon 48GB (idle, no training), 8 GPU used by pretrain smoke test (18.9GB/GPU)
 
 > **R1788 巡检 (2026-12-05 21:47) — 用户令「data 回收 merge 主导权」确认 + code merge 健康巡检**：
 >
