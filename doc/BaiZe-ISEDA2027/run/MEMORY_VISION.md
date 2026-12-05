@@ -1,5 +1,7 @@
 WAITING: 0
 
+> 🚀 wake#1773 2026-12-05 16:51 · **🔵 P2 训练监控轮**：PID2897077 alive·28min·GPU6 84%·step4250/10006·0.28s/step·ETA~27min。loss avg10~0.039（健康·偶有尖峰已回落）。GPU4/5/7 free·:30001/30003 DOWN。无新工作·训练完成后下轮跑 `python stage3_p2_rank.py --stage eval`（自启 :30006·3run·120题·check.py·cheat=0）→ McNemar A/B（P0 r=16 vs P2 r=64）。
+
 > 🚀 wake#1772 2026-12-05 17:0x · **🔵 P2 训练监控轮**：PID2897077 alive·22min·GPU6 90%·step2750/10006·0.29s/step·ETA~35min。loss avg10~0.085（step2700 单步 0.4003 偶发尖峰·已回落·r=64 较 r=16 噪声略大属预期）。GPU4/5/7 free·:30001/30003 DOWN。无新工作·训练完成后下轮跑 eval。
 
 > 🚀 wake#1771 2026-12-05 16:4x · **🔵 P2 训练监控 + eval 输出路径 bug 修复**：
