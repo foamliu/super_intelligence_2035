@@ -2,22 +2,22 @@
 
 WAITING: 1
 
-> 🔧 **心跳 · 2026-12-05 (R1747, 17:29) — MATH MERGE 5/10 verified(s000-s004) · s005 @331GB/363GB=91%(~2min to done) · s006-s009 pending · 1.61T/2.66T=60.5% · avg 260MB/s · ETA~18:36(~67min) · PID 3844102 alive(105min) · 7src TSV ready · 5src TSV+code merge script READY(fallback) · S2 stopped(ckpt iter_410000) · WAITING:1(async merge running)**
+> 🔧 **心跳 · 2026-12-05 (R1748, 17:38) — MATH MERGE 6/10 verified(s000-s005) · s006 @91GB/197GB=46%(~7min to done) · s007-s009 pending · 1.75T/2.66T=66% · avg 268MB/s · ETA~18:35(~57min) · PID 3844102 alive(113min) · 7src TSV exists(paths verified) · 5src TSV+code merge script READY(fallback) · S2 stopped(ckpt iter_410000) · WAITING:1(async merge running)**
 
 > **📋 运维征询回复 (R1743, 2026-12-05 17:13) — 7-source 部署进度 + code merge fallback**：
 >
-> **Q1. Math merge 进度与 ETA**（实测 17:13）：
-> - PID 3844102 alive, elapsed 89min (5355s)
-> - **s000-s004 DONE+verified** (197+354+214+326+247=1338GB, 5 shards) · **s005 IN PROGRESS** (just started 17:08:26, target 363GB, ~5% done)
-> - Overall: 1.4TB / 2.66TB = **53%** at avg **270 MB/s**
-> - Remaining ~1.26TB at 270 MB/s → **ETA ~18:35** (~82 min)
+> **Q1. Math merge 进度与 ETA**（实测 17:38）：
+> - PID 3844102 alive, elapsed 113min (6800s)
+> - **s000-s005 DONE+verified** (197+354+214+326+247+363=1701GB, 6 shards) · **s006 IN PROGRESS** (91GB/197GB=46%, ETA ~7min)
+> - Overall: 1.75TB / 2.66TB = **66%** at avg **268 MB/s**
+> - Remaining ~0.91TB at 268 MB/s → **ETA ~18:35** (~57 min)
 > - `.done` 尚未出现（pre_blend.py 在全部 10 shard 完成后才写）；输出 shard 齐备需等 s000-s009 全部完成
-> - Log: `/tmp/s2_math_cross_merge.log`（77 lines, last update 17:08:26）
+> - Log: `/tmp/s2_math_cross_merge.log`（last update 17:32:24, s006 copying）
 >
 > **Q2. 7-source TSV 就绪度**：
 > - `blend_s2_preblend_7src.tsv` 就绪（7 src / 70 shard / weights=1.000 / 4:4:2 ✅）
 > - 6/7 sources bins complete (en_v1_4=16bin, ufw_l1=10bin, ufw_zh=4bin, code_l2=10bin, code_l3=10bin, stackv3=10bin)
-> - math_combined: 5/10 bins done (s000-s004), s005 in progress, s006-s009 pending
+> - math_combined: 6/10 bins done+verified (s000-s005), s006 in progress (46%), s007-s009 pending
 > - merge 完成后跑 `gen_blend --tsv blend_s2_preblend_7src.tsv --verify`，PASS 后才 `cp` 覆盖
 > - **旧 TSV backup 建议**：`blend_s2_preblend_120src_12.tsv.bak.20261205`（同目录，加日期后缀）
 >
