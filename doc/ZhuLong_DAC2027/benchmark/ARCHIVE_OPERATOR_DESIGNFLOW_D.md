@@ -4208,3 +4208,15 @@ WAITING: 0 · DEBT: 0 · r2199 LIVE-UPGRADE eval 轮 3 候选评估(0 改造, �
 
 > r2224 流水: LIVE-UPGRADE eval 轮. r2223 STOP-LOSS 结论"broader口径已复判完无遗漏"被本轮推翻——发现 78 条未评估 Lite-500 D case 中有漏网通病A候选 FifoTbStimGen-001. 逐条检查 38 条含 sim keyword 的未评估 case, 排除 Q&A/vision/pyAether/上游工具类, 锁定 FifoTbStimGen(deck 生成器, trace ran hspiceD sim, benchmark 简化成纯 regex). .75 probe: write_file 需 base64-encoded content(plain content 误判 base64 fail); X-call→M-call transform 处理 nlvt_ckt 6-pin(invB: D G B ? ? S) vs 4-pin(fbrBsub: D G S B) 变 pin-count; FineSim Successfully Completed + iavg_vcc numeric. SPEC-FIX: XI_ovf 7->6 net(remove Dout<15>). PEND_IMPL next round: check_live(job concluded+iavg_vcc numeric+cross-input A 6-model inject)+non-invasive wrap+live-neg+3-way sync. live_upgrade_lite500_D.tsv 45→46 行(11 DONE/28 NA/2 NA_VISION/1 OPT/2 SKIP/1 EVAL_PEND_IMPL/1 PEND_IMPL=FifoTbStimGen).
 
+
+### 归档批次 r2235-释体积
+
+> r2229-r2233 流水原文见 daily_D_2026-12-06_r2229.md / r2230.md / r2231.md / r2232.md / r2233.md（5 轮纯止损复核无产出, 全部结论=「三任务轨无可行产出 WAITING:0」, 详见各 daily_D_*.md）
+
+- **r2229** 止损核对: 27 NA 复抽 CellVerilogExtract broader 重判→NA; 释体积 34616→32807B
+- **r2230** 止损复核: r2229 后 1h 无变化, forge 空/Lite pending=0/scan 仍 20261204
+- **r2231** 止损复核: r2230 后 ~45min 无变化, forge TSV 00:00 sync 0 条/forge API root 200/cases 401 需登录但 cron 已同步为权威源, Lite pending=0, scan 仍 20261204
+- **r2232** 止损复核: r2231 后 ~50min 无变化, .75 open_session+run_commands 实测 scan 仍 20261204_132326(无新 ssh_eda_search), forge_fix_queue_D.tsv 0 条, live_upgrade_lite500_D.tsv 45 行全判(13 DONE/27 NA/2 NA_VISION/1 OPT/2 SKIP pending=0), DEDUP 27/27 已决, AUDIT-SELF 128/128 已收口, LIVE-NL 568/568 已收口, 造题候选池枯竭
+- **r2233** 止损复核: r2232 后 ~5min 无变化, 同 r2232 全项确认
+
+5 轮均为 r2228 (DominoPVTsweep-001 LIVE-UPGRADE 产出轮) 之后的外部无变化止损复核, 无 case/check/判分变更, 无 live_eval_changes 登记. 归档以释 MEMORY 体积回 32KB 软限内.
