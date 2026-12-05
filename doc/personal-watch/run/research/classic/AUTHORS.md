@@ -6037,7 +6037,7 @@
 |:--|:--|
 | 姓名 | Mohammad Norouzi |
 | 机构 | **Google DeepMind**（论文发表时为 Google Brain Toronto）；X bio 现为 **Ideogram** Founder & CEO |
-| 代表论文 | **Dream to Control: Learning Behaviors by Latent Imagination**（`1912.01603`，B 轨 2026-11-28 收录，末位） |
+| 代表论文 | **Dream to Control: Learning Behaviors by Latent Imagination**（`1912.01603`，B 轨 2026-11-28 收录，末位）· **Google's Neural Machine Translation System / GNMT**（`1609.08144`，B 轨 **#642**，第 5 作者，2016） |
 | 邮箱 | **未找到**（本人主页 <https://norouzi.github.io/> `200` / 23,647 B 无明文邮箱；按纪律不猜） |
 | 主页 | <https://norouzi.github.io/>（`200` / 23,647 B） |
 | X 账号 | **@mo_norouzi**（本人主页外链 `twitter.com/mo_norouzi` + 代理抓 `x.com/mo_norouzi` `200` / 198,504 B，`og:title` = `Mohammad Norouzi (@mo_norouzi) on X`、bio = `Founder and CEO at Ideogram` ⇒ 双源；⚠️ 身份已从学界转业界，当前机构以 bio 为准） |
@@ -8374,3 +8374,42 @@
 | X 账号 | **未找到 X**（`x.com/tim_salimans` 实测 **404**；不猜其他 handle） |
 | 状态 | **已发信**（**#137**，2026-12-05 09:05:29，CFG `2207.12598`，荷兰语问候 + 英文 189 词，`SENT OK`；同作者 ≤1 ⇒ 本论文不再发） |
 | 备注 | 生成模型 / 扩散与 CFG / 优化与参数化。价值点：weight norm 与 CFG 分别对预训练优化和多模态条件生成有借鉴；serves **pretrain / vision**。 |
+
+### 605. Jonathon Shlens
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jonathon Shlens（英文姓名族属 ⇒ 英文写信） |
+| 机构 | **Google DeepMind**（本人主页自述 senior director of research and distinguished scientist，视觉/语言/物理接地） |
+| 代表论文 | **Rethinking the Inception Architecture for Computer Vision（Inception-v3）**（`1512.00567`，B 轨 **#643**，第 4 作者，2015 arXiv） |
+| 邮箱 | **shlens@google.com**（A 级：论文 PDF 首页明文 2015；本人主页现署 Google DeepMind、域名一致 ⇒ 本轮据此发信） |
+| 主页 | <https://shlens.github.io/>（经代理 `200`，页面自述 Google DeepMind） |
+| X 账号 | **未找到 X**（`x.com/shlens` 返回 `200` 但无 `og:title` / bio，无法确认同一人 ⇒ 不认定、不猜其它 handle） |
+| 状态 | **已发信**（**#272**，2026-12-05 21:0x，Inception-v3 `1512.00567`，英文正文，`SENT OK`） |
+| 备注 | 视觉编码器 / 多模态 / 物理接地。价值点：因式分解卷积 + 标签平滑的效率优先缩放，对 vision 编码器效率与成本口径有直接借鉴；serves **vision / pretrain**。 |
+
+### 606. Vincent Vanhoucke
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Vincent Vanhoucke（英文姓名族属 ⇒ 英文写信） |
+| 机构 | **Google / Google Research**（Inception-v3 发表时；⚠️ 本轮未独立复核其现机构） |
+| 代表论文 | **Rethinking the Inception Architecture for Computer Vision（Inception-v3）**（`1512.00567`，B 轨 **#643**，第 2 作者，2015 arXiv） |
+| 邮箱 | `vanhoucke@google.com`（论文 PDF 首页明文 2015；**未在主页复核、标待核**，不据此发信） |
+| 主页 | 未定位（`vincentvanhoucke.com` 经代理 `000`；不猜） |
+| X 账号 | **未找到 X**（`x.com/vanhoucke` = Maarten Vanhoucke，他人；`@VinVanhoucke` 404 ⇒ 不猜） |
+| 状态 | **仅建档**（同论文 ≤1，Shlens 已发 #272 ⇒ 本论文不再发；邮箱待核） |
+| 备注 | 视觉 / 语音 / 高效推理与模型压缩。价值点：Inception 系列的效率优先设计对 vision 编码器选型与端侧推理有参照；serves **vision / pretrain**。 |
+
+### 607. Sashank J. Reddi
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Sashank J. Reddi（印度姓名族属，工作语言英文；不在需全文母语清单 ⇒ 英文兜底） |
+| 机构 | **Google / Google Research**（AMSGrad 发表时；本轮未独立复核现机构） |
+| 代表论文 | **On the Convergence of Adam and Beyond（AMSGrad）**（`1904.09237`，B 轨 **#644**，一作，ICLR 2018） |
+| 邮箱 | **未找到**（PDF 前两页无明文邮箱；不猜） |
+| 主页 | 未定位 |
+| X 账号 | **未找到 X**（`x.com/sashankjreddi` 实测 **404**；不猜） |
+| 状态 | **待跟踪**（无 A 级公开邮箱 ⇒ 不发信） |
+| 备注 | 自适应优化算法 / 大规模机器学习。价值点：AMSGrad 的二阶矩历史最大值修正，对 pretrain 优化器稳定性排查与收敛性判断有直接参照；serves **pretrain / zhulong**。 |

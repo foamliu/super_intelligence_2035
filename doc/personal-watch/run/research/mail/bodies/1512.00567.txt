@@ -1,0 +1,15 @@
+Dear Dr. Shlens,
+
+I'm Yang Liu, a researcher working on LLM agents (https://foamliu.github.io/). I reread your Inception-v3 paper while choosing an efficient visual encoder for a small multimodal model, and its budget-first framing changed how I evaluate encoders.
+
+The factorized convolutions (5x5 -> two 3x3, nxn -> 1xn + nx1), auxiliary classifiers, and label smoothing all spend params and FLOPs where they pay off rather than simply going deeper.
+
+Three questions:
+1. The 1xn/nx1 factorizations assume image-like spatial structure. On schematics, waveforms, or rendered layouts, do they still hold, or must the factorization be retuned?
+2. You chose the width expansion ratio empirically. Under modern recipes (GroupNorm, long schedules), does that optimum shift, and is there a cheap proxy for picking it?
+3. Label smoothing helps accuracy but is known to hurt distillation. When distilling a small encoder from a larger teacher, would you drop it or keep it and compensate?
+
+Thank you for the questions the paper left open.
+
+Best regards,
+Yang Liu
