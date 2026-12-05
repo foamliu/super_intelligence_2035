@@ -1,42 +1,25 @@
-# S2 配比（2026-11-21 定稿 · 4:4:2 = web:code:math · main 版）
-# 列：key <TAB> tokenized 子目录（绝对路径） <TAB> prop <TAB> 预估 epoch（S1+S2 累计 / 可用量）
+# S2 配比（2026-12-05 更新 · 4:4:2 = web:code:math · 7-source 版 · math cross-source merged）
+# 2026-12-05 更新：cross-source merge 6 math sources → 1 math_combined (12→7 sources = match S1)
+# 根因：12 sources × 64 workers/node COW = 1.4TB Anon (2.1× S1's 666GB) → swap thrash → 7.9s step (FAIL ≤7.4s)
+# 7 sources = S1 level → 预期 ~666GB mem / ~7.0s step
+# 列：key <TAB> tokenized 子目录（绝对路径） <TAB> prop <TAB> 预估 epoch
 # prop 之和 = 1.000；类别校验：web=0.40, code=0.40, math=0.20
-#
-# 说明：
-# - 这是 main 版本（fallback 版已存为 blend_s2_preblend_fallback.tsv）
-# - MegaMath-web Batch2 分词✅100%完成（4950 shard / 218.1B tok），已纳入 math 类别
-# - Nemotron-CC-Math 分词✅100%完成（193 shard / 195.4B tok），已纳入 math 类别
-# - MegaMath Batch1 实测 64.97B tokens（4 子集：web-pro 12.8B + text-code-block 40.5B + qa 5.9B + translated-code 5.8B）
-# - megamath-code 因 schema 无 text 列无法分词，0 tokens，未纳入
-# - finemath-4plus 分词完成（64 shard / 9.4B tok），prop=0.005（epoch=0.78，新源零重叠）
-# - stack-v3-train 使用全量 8192 shard (476B tokens)，L4 过滤为文档级（90.5% 保留），.bin 未裁剪
-# - math 类别调整：megamath Batch1 epoch 从 fallback 的 1.69 降至 0.62（prop 0.075→0.028）
-# - 新增 nemotron (prop=0.067, epoch=0.50) + megamath_web (prop=0.060, epoch=0.40)，均为零重叠新源
-# - math_l1/math_l3 下调（prop 0.08→0.025 / 0.04→0.015），优先零重叠新源
-# - 零重叠策略：nemotron + megamath_web + finemath + megamath = 0.160 prop (80% math 预算)
-#   共享源 math_l1 + math_l3 = 0.040 prop (20% math 预算)，S2 用同 SEED=1234（=S1）保证零重叠
-# - 📌 2026-11-28 用户纠错：不换 SEED 才能保证零重叠。同 seed=1234 → 同 shuffle_index
-#   → S2 从 S1 消费过的位置继续往后读 → 天然跳过已消费样本 → 零重叠。
-#   换 SEED 会生成全新排列，从头读时可能读到 S1 已消费样本，破坏零重叠。
+# 总 shard = 16(en_v1_4) + 10(ufw_l1) + 4(ufw_zh) + 10(code_l2) + 10(code_l3) + 10(stackv3) + 10(math_combined) = 70
+# 预计 step time ≈ 7.0s (7 sources = S1 level) ≤ 7.4s ✅
 #
 # ═══════════════════════════════════════════════════════════
 # Web (0.40)
 # ═══════════════════════════════════════════════════════════
 en_v1_4	/nas_user/app.e0031982/datasets/pre-blend/en_v1_4	0.35	0.66
-ufw_l1_en_hq	/nas_user/app.e0031982/datasets/pre-blend/ufw_l1_en_hq	0.03	0.78
+ufw_l1_en_hq	/nas_user/app.e0031982/datasets/pre-blend-120/ufw_l1_en_hq	0.03	0.78
 ufw_zh	/nas_train/app.e0031982/datasets/baize-data/tokenized/Ultra-FineWeb/ultrafineweb_zh	0.02	0.78
 # ═══════════════════════════════════════════════════════════
 # Code (0.40)
 # ═══════════════════════════════════════════════════════════
-code_l2	/nas_user/app.e0031982/datasets/pre-blend/code_l2	0.18	1.15
-code_l3	/nas_user/app.e0031982/datasets/pre-blend/code_l3	0.05	1.03
-stackv3_filt	/nas_user/app.e0031982/datasets/pre-blend/stackv3_filt	0.17	0.58
+code_l2	/nas_user/app.e0031982/datasets/pre-blend-120/code_l2	0.18	1.15
+code_l3	/nas_user/app.e0031982/datasets/pre-blend-120/code_l3	0.05	1.03
+stackv3_filt	/nas_user/app.e0031982/datasets/pre-blend-120/stackv3_filt	0.17	0.58
 # ═══════════════════════════════════════════════════════════
-# Math (0.20)
+# Math (0.20) — 6 sources merged into 1 (math_combined)
 # ═══════════════════════════════════════════════════════════
-math_l1	/nas_user/app.e0031982/datasets/pre-blend/math_l1	0.025	0.67
-math_l3	/nas_user/app.e0031982/datasets/pre-blend/math_l3	0.015	0.66
-megamath	/nas_user/app.e0031982/datasets/pre-blend/megamath_pb	0.028	0.62
-finemath	/nas_user/app.e0031982/datasets/pre-blend/finemath	0.005	0.78
-nemotron	/nas_user/app.e0031982/datasets/pre-blend/nemotron	0.067	0.50
-megamath_web	/nas_user/app.e0031982/datasets/pre-blend/megamath_web	0.060	0.40
+math_combined	/nas_user/app.e0031982/datasets/pre-blend-120/math_combined	0.20	0.55
