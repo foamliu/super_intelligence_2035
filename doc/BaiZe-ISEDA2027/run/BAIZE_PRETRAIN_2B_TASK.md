@@ -39,6 +39,25 @@
 > | 6 | **CUDA version** | `CUDA 12.9`（系统 toolkit + torch runtime `torch.version.cuda=12.9`，因 #4 用 cu129 wheel，两者天然一致） | `nvcc --version` + `torch.version.cuda` |
 > | 7 | **data blend + source** | **S2 code 比例 = 40%**、**5src**（50 shard） | active blend TSV（`blend_s2_preblend.tsv`） |
 >
+> **#8 补充冻结组（用户令 2026-12-06 · 反复验证过、锁成固定值；含"一开就崩的地雷 / 硬约束 / 已开对的优化"）**
+>
+> | # | 冻结项 | 锁定值 | 依据（实测） | 可机检 |
+> |:--|:--|:--|:--|:--|
+> | 8.1 | **OVERLAP_GATHER** | `BAIZE_OVERLAP_GATHER=0` | #4198 `=1` → CRASH(DistributedOptimizer IndexError) | common.env |
+> | 8.2 | **FP8_DPA（FP8 attention）** | `BAIZE_FP8_DPA=0` | #4199 `=1` → CRASH(No dot product attention backend) | common.env |
+> | 8.3 | **BIAS_ACT** | 关闭/默认（`BAIZE_BIAS_ACT=0` 或不设） | #4198 `=1` → 不兼容(gated=False+gelu) | common.env |
+> | 8.4 | **CUDA Graph** | `CUDA_GRAPH_OFF=1`（关） | 16K 下历史不可用；开则风险 | common.env |
+> | 8.5 | **MBS（微批）** | `MBS=1` | MBS=2 激活翻倍 → 70GB/80GB 超限 OOM | train.sh |
+> | 8.6 | **并行度** | `DP=16 · TP=1 · CP=1` | 2 节点×8 卡 2B；改则显存/通信失衡 | train.sh / 启动 |
+> | 8.7 | **activation recompute** | **OFF**（不传 `--recompute-num-layers`） | 开了更慢（多算前向） | train.sh |
+> | 8.8 | **CE / RoPE fusion** | `CE_FUSION=1` · `ROPE_FUSION=1` | 已开对的优化，关掉更慢 | common.env |
+> | 8.9 | **FP8_WGRAD** | `BAIZE_FP8_WGRAD=1` | #4198 实测 ≈基线(噪声级)，保留 | common.env |
+> | 8.10 | **grad reduce 精度** | `grad_reduce_in_fp32=True` | recipe 默认，关可能影响稳定性 | recipe.py/config dump |
+> | 8.11 | **distributed optimizer 三件** | `use_distributed_optimizer` / `overlap_grad_reduce` / `overlap_param_gather` 均**启用** | recipe 默认，误关会变慢 | recipe.py/config dump |
+> | 8.12 | **模型/数据身份** | 架构 2.22B·Mamba2-56L·hidden2048·ffn8192·4 attn·GQA·head_dim128·vocab 129,281 · tokenizer=DeepSeek-V4.1-Flash · seq=16384 | 改了就不是同一实验（身份项） | config dump |
+>
+> ⚠️ **8.10 / 8.11 / 8.12 若脚本取不到（需读 recipe.py 或 config dump）⇒ 标注「需人工确认」，但同样不得改**；8.1–8.9 由 `verify_config.sh` 机检（common.env / train.sh）。
+>
 > ### 变更规矩（三件套，缺一不许动）
 > 凡确需改动上述任一项（例如未来要做 A/B 对照）：
 > 1. **先写 MEMORY 一行**：`拟改 <项>：<现值>→<新值>，原因 <…>，实验完还原点 <…>`；
@@ -47,7 +66,7 @@
 >
 > ### 启动前置校验（强制）
 > - **每次启动/重启训练前，必须先跑** `bash /nas_train/app.e0031982/code/baize-llm/scripts/verify_config.sh`（Cline 已起草，见 `run/pretrain/verify_config.sh`）；**校验不过 ⇒ 拒绝启动并报警**（exit≠0）。
-> - 该脚本核对：`FP8_RECIPE=blockwise` · 精度=FP8 · `GBS=256`/`seq=16384` · **`torch==2.8.0+cu129`（且 `torch.version.cuda==12.9`）** · `BAIZE_ATTENTION_BACKEND=flash` · active TSV code 比例=40%/5src · 并与 `common.env.FROZEN.bak` 做 md5 比对（若存在）。
+> - 该脚本核对：`FP8_RECIPE=blockwise` · 精度=FP8 · `GBS=256`/`seq=16384` · **`torch==2.8.0+cu129`（且 `torch.version.cuda==12.9`）** · `BAIZE_ATTENTION_BACKEND=flash` · active TSV code 比例=40%/5src · **#8 组（OVERLAP_GATHER=0 · FP8_DPA=0 · BIAS_ACT=0 · CUDA_GRAPH_OFF=1 · MBS=1 · DP16/TP1/CP1 · recompute OFF · CE/ROPE_FUSION=1 · FP8_WGRAD=1）** · 并与 `common.env.FROZEN.bak` 做 md5 比对（若存在）。
 >
 > ### 首轮必做（冻结基线快照）
 > 本令下达后第一件事：**报当前真实值 + 生成冻结快照**——

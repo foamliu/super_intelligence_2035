@@ -9,6 +9,9 @@
 #   1) FP8_RECIPE=blockwise   2) 精度=FP8（禁 bf16/tensorwise 凑速度）  3) GBS=256 × seq=16384 (=4194304 tok/step)
 #   4) torch==2.8.0+cu129(cp310)  5) BAIZE_ATTENTION_BACKEND=flash      6) CUDA 12.9
 #   7) data blend: S2 code 比例=40% · 5src（50 shard）
+#   8 组补充冻结（用户令 2026-12-06）：OVERLAP_GATHER=0 · FP8_DPA=0 · BIAS_ACT=0 · CUDA_GRAPH_OFF=1 ·
+#        MBS=1 · DP16/TP1/CP1 · recompute OFF · CE/ROPE_FUSION=1 · FP8_WGRAD=1
+#        (8.10 grad_reduce_in_fp32 / 8.11 dist-optimizer 三件 / 8.12 模型·tokenizer 身份 → 需人工确认)
 #
 # 退出码：0=全部通过（可启动训练）；1=有不一致（禁止启动）；2=环境缺失（找不到文件/解释器，需人工）
 
@@ -109,6 +112,53 @@ if [ -n "${tsv:-}" ] && [ -f "$tsv" ]; then
 else
   warn "未找到 active blend TSV（BLEND_TSV 未设且默认路径不存在），跳过 #7；请在真机补 BLEND_TSV=... 重跑"
 fi
+
+# ---------- 8 组补充冻结（用户令 2026-12-06 · 锁成固定值）----------
+# 辅助：期望 env 键 == 值；未显式设时按 default 判定
+chk_env_eq(){ # $1=key $2=expect $3=label ; 未设且 expect 非空 -> WARN（要求显式）
+  local k="$1" e="$2" lb="$3" v
+  v=$(getenv_key "$k")
+  if [ "${v:-}" = "$e" ]; then pass "$lb: $k=$v"
+  elif [ -z "${v:-}" ]; then warn "$lb: $k 未显式设（冻结要求 =$e），当前默认可能合规，但建议写入 common.env"
+  else fail "$lb: $k=$v (expect $e)"; fi
+}
+# 辅助：期望 env 键 != 危险值（用于"锁关"的地雷项：BIAS_ACT 必须非 1）
+chk_env_off(){ # $1=key $2=label ; 允许 0 / 空；=1 -> FAIL
+  local k="$1" lb="$2" v
+  v=$(getenv_key "$k")
+  case "${v:-}" in
+    ""|0|false|False) pass "$lb: $k=${v:-<unset=off>}";;
+    *) fail "$lb: $k=$v (冻结=off，一开就崩)";;
+  esac
+}
+
+# 8.1 OVERLAP_GATHER=0
+chk_env_eq  "BAIZE_OVERLAP_GATHER" "0" "#8.1 OVERLAP_GATHER"
+# 8.2 FP8_DPA=0
+chk_env_eq  "BAIZE_FP8_DPA" "0" "#8.2 FP8_DPA"
+# 8.3 BIAS_ACT 必须关（0/空）
+chk_env_off "BAIZE_BIAS_ACT" "#8.3 BIAS_ACT"
+# 8.4 CUDA_GRAPH_OFF=1
+chk_env_eq  "CUDA_GRAPH_OFF" "1" "#8.4 CUDA_GRAPH_OFF"
+# 8.8 CE/ROPE_FUSION=1
+chk_env_eq  "CE_FUSION"   "1" "#8.8 CE_FUSION"
+chk_env_eq  "ROPE_FUSION" "1" "#8.8 ROPE_FUSION"
+# 8.9 FP8_WGRAD=1
+chk_env_eq  "BAIZE_FP8_WGRAD" "1" "#8.9 FP8_WGRAD"
+# 8.5 MBS=1（common.env 或 train.sh）
+mbs=$(getenv_key "MBS"); [ -z "${mbs:-}" ] && mbs=$(grep -Eo 'MB[Ss][=[:space:]]*[0-9]+' "$TRAIN_SH" 2>/dev/null | grep -Eo '[0-9]+' | tail -n1)
+if [ "${mbs:-}" = "1" ]; then pass "#8.5 MBS=1"; elif [ -z "${mbs:-}" ]; then warn "#8.5 MBS 未显式找到（须=1）"; else fail "#8.5 MBS=${mbs} (expect 1)"; fi
+# 8.6 并行度 DP16/TP1/CP1（train.sh 搜）
+dp=$(grep -Eo '(DP|data[-_]parallel[-_]size)[=[:space:]]*[0-9]+' "$TRAIN_SH" 2>/dev/null | grep -Eo '[0-9]+' | tail -n1)
+tp=$(grep -Eo '(TP|tensor[-_]parallel[-_]size)[=[:space:]]*[0-9]+' "$TRAIN_SH" 2>/dev/null | grep -Eo '[0-9]+' | tail -n1)
+cp=$(grep -Eo '(CP|context[-_]parallel[-_]size)[=[:space:]]*[0-9]+' "$TRAIN_SH" 2>/dev/null | grep -Eo '[0-9]+' | tail -n1)
+[ "${dp:-}" = "16" ] && pass "#8.6 DP=16" || warn "#8.6 DP 未显式找到（须=16；若由 nodes×gpus 推导请人工确认）"
+[ "${tp:-}" = "1" ]  && pass "#8.6 TP=1"  || warn "#8.6 TP 未显式找到（须=1）"
+[ "${cp:-}" = "1" ]  && pass "#8.6 CP=1"  || warn "#8.6 CP 未显式找到（须=1）"
+# 8.7 recompute OFF（train.sh 中不得出现 --recompute-num-layers）
+if grep -q -- '--recompute-num-layers' "$TRAIN_SH" 2>/dev/null; then fail "#8.7 activation recompute 被开启（train.sh 含 --recompute-num-layers，冻结=OFF）"; else pass "#8.7 recompute=OFF"; fi
+# 8.10/8.11/8.12 需 recipe.py/config dump -> 仅提示人工确认
+warn "#8.10/#8.11/#8.12 (grad_reduce_in_fp32 / dist-optimizer 三件 / 模型·tokenizer 身份) 需读 recipe.py 或 config dump —— 请人工确认，不得改"
 
 # ---------- 8) FROZEN 快照 md5 比对（若存在）----------
 if [ -f "$FROZEN_BAK" ]; then
