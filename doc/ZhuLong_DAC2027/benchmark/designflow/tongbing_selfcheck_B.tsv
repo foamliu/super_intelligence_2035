@@ -1,10 +1,10 @@
 case_id	bug_type	status	note
 EDA-Eval-DesignFlow-FinesimTbCodebaseAuditProduce-001	B	FIXED_r1888	b_dir=os.path.join(workdir,'hidden','dir_B') passed to subprocess cwd=tmp; fix abspath; ref now PASS workdir='.'; 3 neg still FAIL
 EDA-Eval-DesignFlow-AetherAutoloadDiag-001	C	PENDING	grep hit; needs per-case inspect (judge layout assets path)
-EDA-Eval-DesignFlow-AetherHierNavAnalyze-001	C	PENDING	grep hit; needs per-case inspect (judge layout assets path)
+EDA-Eval-DesignFlow-AetherHierNavAnalyze-001	C	FIXED_r1890	通病C TRUE POSITIVE: assets_dir=os.path.join(workdir,'assets',CASE_ID) no fallback -> judge layout cwd=g1/g2 ./assets/CASE_ID not exist (symlink at ../assets/ ../../assets/). ref FAIL 'assets env/ or hidden/env/ missing'. FIX: add HERE+_find_assets_dir multi-candidate (./assets, ../assets, ../../assets) non-invasive. 验证: judge-layout sim ref PASS 13/13 + dev negative_selftest ref PASS+4neg FAIL; 3-way sync JSON.test==check.py md5=994212711647.
 EDA-Eval-DesignFlow-BiasTrimSubcktFilter-001	C	FALSE_POSITIVE_FALLBACK	has fallback candidate list / already-fixed (heuristic scan r1889)
 EDA-Eval-DesignFlow-BistOscRccReorder-001	D	FALSE_POSITIVE_INFRA	repo-root infra (RuntimeError legit)
-EDA-Eval-DesignFlow-BlockSimHarnessGen-001	C	PENDING	grep hit; needs per-case inspect (judge layout assets path)
+EDA-Eval-DesignFlow-BlockSimHarnessGen-001	C	FIXED_r1890	通病C TRUE POSITIVE: hidden_dir=os.path.join(workdir,'assets',CASE_ID,'hidden') no fallback -> judge layout cwd=g1/g2 ./assets/CASE_ID/hidden not exist. ref FAIL 'hidden B file missing'. FIX: add HERE+_find_assets_dir multi-candidate (./assets, ../assets, ../../assets) non-invasive. 验证: judge-layout sim ref PASS True + neg_naive_empty FAIL 'c: candidate did not produce sim.sp'; dev negative_selftest ref PASS+3neg FAIL; 3-way sync JSON.test==check.py md5=eca5804b7bf8.
 EDA-Eval-DesignFlow-BridgeServerFix-001	D	FALSE_POSITIVE_INFRA	free-port infra (RuntimeError legit)
 EDA-Eval-DesignFlow-BuildStepCacheClassifyProduce-001	C	FALSE_POSITIVE_FALLBACK	has fallback candidate list / already-fixed (heuristic scan r1889)
 EDA-Eval-DesignFlow-CTLEAC-001	D	FALSE_POSITIVE_INFRA	finesim-not-found + GT-exit infra (note: tool-missing should be env-skip=通病E, not通病D; RuntimeError infra-legit for GT-exit)
@@ -13,7 +13,7 @@ EDA-Eval-DesignFlow-CabufPvtDatAudit-001	C	FALSE_POSITIVE_FALLBACK	has fallback 
 EDA-Eval-DesignFlow-CgtMeetExactlyFilter-001	C	FALSE_POSITIVE_FALLBACK	has fallback candidate list / already-fixed (heuristic scan r1889)
 EDA-Eval-DesignFlow-ClkbufL40TpdRetuneProduce-001	C	PENDING	grep hit; needs per-case inspect (judge layout assets path)
 EDA-Eval-DesignFlow-CmlDivOscDiag-001	D	FALSE_POSITIVE_INFRA	hidden/ not-found infra (RuntimeError legit; possible通病C layout but not通病D)
-EDA-Eval-DesignFlow-CmlWckTopTunerProduce-001	C	PENDING	grep hit; needs per-case inspect (judge layout assets path)
+EDA-Eval-DesignFlow-CmlWckTopTunerProduce-001	C	FIXED_r1890	通病C TRUE POSITIVE: hidden_dir=os.path.join(workdir,'assets',CASE_ID,'hidden') no fallback -> judge layout cwd=g1/g2 ./assets/CASE_ID/hidden not exist. ref FAIL 'hidden B netlist missing'. FIX: add HERE+_find_assets_dir multi-candidate (./assets, ../assets, ../../assets) non-invasive. 验证: judge-layout sim ref PASS True + neg_naive_empty FAIL 'c: candidate did not produce tuned_netlist.sp'; dev negative_selftest 3neg FAIL; 3-way sync JSON.test==check.py md5.
 EDA-Eval-DesignFlow-CosimPvintUndefDiag-001	C	PENDING	grep hit; needs per-case inspect (judge layout assets path)
 EDA-Eval-DesignFlow-CsLossMt0CollectProduce-001	C	FALSE_POSITIVE_FALLBACK	has fallback candidate list / already-fixed (heuristic scan r1889)
 EDA-Eval-DesignFlow-CtleAcChar-001	C	FALSE_POSITIVE_FALLBACK	has fallback candidate list / already-fixed (heuristic scan r1889)
