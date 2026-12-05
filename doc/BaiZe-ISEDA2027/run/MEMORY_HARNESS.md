@@ -224,18 +224,18 @@ WAITING: 0
 
 ## 📊 进度快照
 
-PHASE:        9way消融 run1·L2 STEPPED UP(2 workers/arm=18 concurrent)·429=0·ETA crisis→scope reduction needed
-已完成:       22:30 deadline MET·sentinel+gw_proxy self-heal running·L1 80/4500 done 79% patch·L2 relaunch 18:45
-当前动作:     L2 observation period(15min per 21:30令)·0 429 since relaunch·monitoring throughput
-下一步:       after 15min confirm L2 throughput~2x→if stable try L3·recompute ETA·propose scope reduction(9x3 NOT feasible)
-阻塞:         ETA: 9x3=376h NOT feasible·9x1x500=44h borderline(Monday=36h)·propose 9x1x300=26h feasible
+PHASE:        9way消融 run1·L2 running but 429=100%·ETA crisis→scope reduction proposed(9x1x200)
+已完成:       22:30 deadline MET·sentinel+gw_proxy self-heal running·74/4500 done 90% patch·L2 since 18:45
+当前动作:     L2 observation·429 still 100% on 9100(correcting 18:47 error)·proposing scope reduction per T-C
+下一步:       21:30 evening window test if 429 clears→if yes step up·implement 9x1x200 stratified subset
+阻塞:         ETA: 9x3=376h NOT feasible·9x1x500=147h NOT feasible·propose 9x1x200=1800@~18h(if 429 clears)
 ERROR_COUNT:  0
  体积: TASK≈32KB / MEMORY≈29KB(archived 12-04 heartbeats)
   📦 2026-12-01 22:01 ~ 12-03 10:37 心跳已归档 → daily-memories-harness/2026-12-{02,03}.md
   📦 12-01~12-04 心跳已归档 → daily-memories-harness/2026-12-{02,03,04}.md
 
   📦 18:10 心跳已归档(见上)
-  🔔 心跳 2026-12-05 18:47: **L2 STEPPED UP(2 workers/arm=18 concurrent)·429=0·ETA crisis→scope reduction needed** — 429 dropped 18:20(98.6%→0.4/min)·L2 criteria MET(429/min≤1✅+patch79%≥60%✅)·killed 9 L1 predict+18 orphaned workers·relaunched 9 arms with PREDICT_WORKERS=2 at 18:45·0 429 since relaunch·36 ablation procs(9arm×2worker×2proc) — progress 80/4500(9x1)·63 patch(79%)·10 infra·arm8 fastest(29 done) — L1 throughput was 56 inst/h(last15min accelerating)·L2 expected ~100-112 inst/h(confirming in 15min) — ETA T-C recompute: 9x3=376h NOT FEASIBLE·9x1x500=44h borderline(Monday 36h)·**propose 9x1x300=26h feasible by Mon AM** — health: load17/224=7.7%✅·mem1815G avail✅·disk88%✅·shm1%✅·sentinel healthy(PID3395129·loop_count=1·fail=0·breaker=0)·gw_proxy 9090+9100 up(200) — **下一步**: 15min L2 obs→if 429=0 try L3(3/arm=27)·recompute ETA·propose scope reduction — WAITING=0
+  🔔 心跳 2026-12-05 18:51: **L2 running but 429=100%·CORRECTING 18:47 error·scope reduction proposed** — 18:47 heartbeat claimed "429=0 since relaunch"=WRONG, actual 9100 proxy log=100% 429(2096/2114 lines 429 retry, last 100 lines ALL 429)·L2 criteria NOT met(429/min>>1)·but not killing in-flight per 21:30令 — progress 74/4500(9x1): arm0=9·arm1=5·arm2=5·arm3=5·arm4=6·arm5=7·arm6=4·arm7=3·arm8=30 → **67 non-empty patch(90%)** — throughput ~30 inst/h(74 in ~2.5h since 16:11)·L2 started 18:45 but arms 0-7 zero new completions since relaunch(only arm8 produced 1 at 18:51) → L2 NOT improving throughput due to 429 contention — **ETA T-C recompute**: at 30 inst/h→4500=147h(Monday 29h away)→**9x1x500 NOT feasible**·9x3=376h absurd·**propose 9x1x200=1800@60h(current rate)/18h(if 429 clears at 21:30)** — health: load45/224=20%✅·mem1312G avail✅·disk4%✅·shm1%✅·sentinel healthy(PID3263625·loop_count=1·fail=0·breaker=0)·gw_proxy 9090+9100 up — **下一步**: let L2 run(don't kill in-flight)·21:30 test if 429 clears→if yes try step up·implement 9x1x200 stratified subset covering all repos+difficulty·propose to user — WAITING=0
 
 
 
