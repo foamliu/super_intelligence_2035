@@ -2,7 +2,7 @@
 
 WAITING: 1
 
-> 🔧 **心跳 · 2026-12-05 (R1748, 17:38) — MATH MERGE 6/10 verified(s000-s005) · s006 @91GB/197GB=46%(~7min to done) · s007-s009 pending · 1.75T/2.66T=66% · avg 268MB/s · ETA~18:35(~57min) · PID 3844102 alive(113min) · 7src TSV exists(paths verified) · 5src TSV+code merge script READY(fallback) · S2 stopped(ckpt iter_410000) · WAITING:1(async merge running)**
+> 🔧 **心跳 · 2026-12-05 (R1749, 17:42) — MATH MERGE 6/10 verified(s000-s005) · s006 @189GB/197GB=96%(~30s to done) · s007-s009 pending · 2.02T/2.66T=76% · avg 268MB/s · ETA~18:22(~40min) · PID 3844102 alive(117min) · 7src TSV exists(paths verified, 6/7 sources bins complete) · 5src TSV+code merge script READY(fallback) · S2 stopped(ckpt iter_410000) · WAITING:1(async merge running)**
 
 > **📋 运维征询回复 (R1743, 2026-12-05 17:13) — 7-source 部署进度 + code merge fallback**：
 >
@@ -36,9 +36,9 @@ WAITING: 1
 > **S2 训练状态**：已停训（2026-12-05 用户令）。Latest ckpt=iter_410000。
 
 > **下一步**：
-> 1. **MONITOR merge** (~18:30): 查 log + `.done`。全 10 shard DONE → 跑 `gen_blend --verify`
-> 2. **DEPLOY 7src** (merge done + verify PASS): backup 旧 TSV → cp 7src TSV → 通知 pretrain resume from iter_410000
-> 3. **code merge fallback READY** (script+TSV prepared, not executed)
+> 1. **MONITOR merge** (~18:22 ETA): 查 log + `.done`。全 10 shard DONE → 跑 `gen_blend --verify`
+> 2. **DEPLOY 7src** (merge done + verify PASS): backup 旧 TSV (`blend_s2_preblend_120src_12.tsv.bak.20261205`) → cp 7src TSV → 通知 pretrain resume from iter_410000
+> 3. **code merge fallback READY** (script+TSV prepared, not executed; ~3.5h if needed)
 > 4. **IF 7src ≤7.4s**: ✅ ≥2000 步确认 → 交 pretrain 长跑
 > 5. **IF 7src >7.4s**: 启动 code merge (~3.5h) → 5src 重试 → 仍 fail → 写「S2 不做」+ 证据
 > 6. S2 stable后 SIGCONT 恢复 D2 分词
