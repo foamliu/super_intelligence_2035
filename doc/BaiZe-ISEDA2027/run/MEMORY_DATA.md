@@ -2,7 +2,7 @@
 
 WAITING: 1
 
-> 🔧 **心跳 · 2026-12-05 (R1753, 17:58) — MATH MERGE 7/10 verified(s000-s006) · s007 @210GB/312GB=67%(2/6 bins copied, mid-copy, log 17:56) · s008-s009 pending · 2.10T/2.66T=79% · avg 268MB/s · ETA~18:37(~39min) · PID 3844102 alive(8031s=134min) · 7src TSV(25 lines,7 src/70 shard/4:4:2) ready · 5src TSV(21 lines)+code merge script READY(fallback) · S2 stopped · ⚠️ CKPT DISCREPANCY: data 记 iter_410000 but pretrain 任务书 says 最新干净=iter_402000(404k/406k 已污染已删) → 以 pretrain 为准 · WAITING:1(async merge running)**
+> 🔧 **心跳 · 2026-12-05 (R1755, 18:02) — MATH MERGE s007 @93%(289/312GB, mid-copy bin 4/6) · s000-s006 verified DONE(2.03TB) · s008+s009 pending(~0.5TB) · 2.34T/2.66T=88% · avg 268MB/s · ETA~18:35(~33min) · PID 3844102 alive(8285s=138min) · 7src TSV(25 lines,7 src/70 shard/4:4:2) ready · 5src TSV(21 lines)+code merge script READY(fallback) · S2 stopped · ⚠️ CKPT DISCREPANCY: data 记 iter_410000 but pretrain 任务书 says 最新干净=iter_402000(404k/406k 已污染已删) → 以 pretrain 为准 · WAITING:1(async merge running)**
 
 > **📋 运维征询回复 (R1743, 2026-12-05 17:13) — 7-source 部署进度 + code merge fallback**：
 >
@@ -36,8 +36,8 @@ WAITING: 1
 > **S2 训练状态**：已停训（2026-12-05 用户令）。Latest ckpt=iter_410000。
 
 > **下一步**：
-> 1. **MONITOR merge** (~18:22 ETA): 查 log + `.done`。全 10 shard DONE → 跑 `gen_blend --verify`
-> 2. **DEPLOY 7src** (merge done + verify PASS): backup 旧 TSV (`blend_s2_preblend_120src_12.tsv.bak.20261205`) → cp 7src TSV → 通知 pretrain resume from iter_410000
+> 1. **MONITOR merge** (~18:35 ETA): 查 log + `.done`。全 10 shard DONE → 跑 `gen_blend --verify`
+> 2. **DEPLOY 7src** (merge done + verify PASS): backup 旧 TSV (`blend_s2_preblend_120src_12.tsv.bak.20261205`) → cp 7src TSV → 通知 pretrain resume（⚠️ ckpt 以 pretrain 为准=iter_402000，非 410000）
 > 3. **code merge fallback READY** (script+TSV prepared, not executed; ~3.5h if needed)
 > 4. **IF 7src ≤7.4s**: ✅ ≥2000 步确认 → 交 pretrain 长跑
 > 5. **IF 7src >7.4s**: 启动 code merge (~3.5h) → 5src 重试 → 仍 fail → 写「S2 不做」+ 证据
