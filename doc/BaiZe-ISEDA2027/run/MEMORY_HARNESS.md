@@ -228,16 +228,16 @@ WAITING: 0
 
 ## 📊 进度快照
 
-PHASE:        9way消融 run1·9×1×100 RUNNING·450/900 files(50%)·8 arms predicting+arm8 STOPPED&EVAL DONE(48/80=60%)·429=2%·ETA ~20:30 Sun
+PHASE:        9way消融 run1·9×1×100 RUNNING·512/900 files(57%)·8 arms predicting+arm8 STOPPED&EVAL DONE(48/80=60%)·429=0% recent·ETA ~20:00 Sun
 已完成:       arm8 STOPPED(eval:48/80=60.0%)·sentinel+gw_proxy self-heal running·stop_arms_loop running(PID1959943)·watcher running(PID1224098)
-当前动作:     8 arms predicting(arm0=62·arm1=48·arm2=27·arm3=48·arm4=56·arm5=55·arm6=53·arm7=50 done)·429=2% well under 5% threshold·arm2 slowest(now on astropy-14598)
+当前动作:     8 arms predicting(arm0=62·arm1=48·arm2=27·arm3=48·arm4=56·arm5=56·arm6=53·arm7=53 done)·429=0% recent(770 total in 61521 req=1.25%)·arm2 slowest(27/100,100% nonempty,restarted@03:17 after brief crash)·arm2 had premature eval(n=26<50,will be overwritten when reaches 100)
 下一步:       stop_arms_loop auto-stops at 100→watcher auto-evals→9×1×100 ablation report→if time→9×1×200
-阻塞:         无·429=2% not blocking·ETA ~20:30 Sun
+阻塞:         无·429=0% recent not blocking·ETA ~20:00 Sun
 ERROR_COUNT:  0
   体积: TASK≈32KB / MEMORY≈31KB
   📦 2026-12-01 22:01 ~ 12-05 23:55 心跳已归档 → daily-memories-harness/2026-12-{02,03,04,05,06}.md
 
-  🔔 心跳 2026-12-06 03:55: **9×1×100 RUNNING** — 450/900 files (50%) — 8 arms predicting(arm0=62·arm1=48·arm2=27·arm3=48·arm4=56·arm5=55·arm6=53·arm7=50 done)·arm8 STOPPED&EVAL DONE(48/80=60.0%) — **stop_arms_loop PID1959943** running — **watcher PID1224098** alive — **429**: 2/100 recent on 9100 (2%), 757/60334 total (1.25%) — throughput 27 files/h — ETA ~20:30 Sun Dec 6 — sentinel: loop PID3395129·sentinel PID3263625·gw_proxy 9090+9100 UP — health: load 10/224✅·mem avail 1946G✅·shm 2%✅·disk 89%✅ — **PLAN**: stop_arms_loop auto-stops→watcher auto-evals→9×1×100 ablation report→if time→9×1×200 — WAITING=0
+  🔔 心跳 2026-12-06 04:05: **9×1×100 RUNNING** — 512/900 files (57%) — 8 arms predicting(arm0=62·arm1=48·arm2=27·arm3=48·arm4=56·arm5=56·arm6=53·arm7=53 done)·arm8 STOPPED&EVAL DONE(48/80=60.0%) — **stop_arms_loop PID1959943** running — **watcher PID1224098** alive(waiting for arms to finish,arm2 premature eval n=26 will be overwritten) — **429**: 0/200 recent on 9100 (0%), 770/61521 total (1.25%) — throughput ~27 files/h — ETA ~20:00 Sun Dec 6 — sentinel: loop PID3395129·sentinel PID3263625·gw_proxy 9090+9100 UP — health: load 11/224✅·mem avail 1945G✅·shm 2%✅·disk 89%✅ — **PLAN**: stop_arms_loop auto-stops→watcher auto-evals→9×1×100 ablation report→if time→9×1×200 — WAITING=0
 
 
 
