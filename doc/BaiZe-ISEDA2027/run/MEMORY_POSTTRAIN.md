@@ -6,6 +6,33 @@
 WAITING: 0
 
 
+> 🔴 **wake914（2026-12-05 17:0x · 扩展 survey 到 4-30B 档 · Qwen3.8-27B 已在 :8099 运行 · Qwen4-35B-A3B-FP8 下载中 · RAG/隧道 DOWN）**：
+> **本轮目标**：执行 2026-12-05 16:5x 用户令「扩展 survey：加大模型 + 自选优秀 agentic 模型」。
+>
+> **关键发现**：
+> 1. **Qwen3.8-27B 已在 root SGLang :8099 运行**（`qwen3.8-27b`，TP4，GPU0-3）！无需自己下载/serve，直接用 :8099 endpoint 评测即可（不碰 GPU，仅消费 API）。
+> 2. **Qwen4-35B-A3B** 存在 FP8 版本 `Qwen/Qwen4-35B-A3B-FP8`（~35GB，单卡 A40 可跑）。已启动下载到 `/nas_data/app.e0031982/models/Qwen4-35B-A3B-FP8`（PID2957946，background）。
+> 3. **RAG :9003 启动失败**：系统负载 load avg=178（vision 训练 + NFS I/O），RAG embedding 模型加载超时。
+> 4. **隧道 :3333 DOWN**：dual-nix-tunnel 需 Windows 11 中继启动，无法从 .17 侧重启。
+> 5. **GPU 4-5/7 全空**（0 MiB），GPU6=vision（15.8GB, 77% util）。
+>
+> **自选模型选型（4-30B 档 · agentic/tool-calling 最强）**：
+> | # | 模型 | HF ID | 参数 | 选型理由 |
+> |:--|:--|:--|:--|:--|
+> | 1 | GLM-4-9B-Chat | `zai-org/glm-4-9b-chat` | 9B | BFCL 9B 档 top performer；中文+工具调用强；~18GB FP16 单卡可跑 |
+> | 2 | Qwen2.5-Coder-14B-Instruct | `Qwen/Qwen2.5-Coder-14B-Instruct` | 14B | 代码生成+工具调用专精；EDA 脚本任务核心能力；~28GB FP16 单卡可跑 |
+> | 3 | Mistral-Small-3.2-24B-Instruct-2506 | `mistralai/Mistral-Small-3.2-24B-Instruct-2506` | 24B | Mistral 最新 small，agentic benchmark 强；~48GB 需 TP=2 或 FP8 |
+> | 4 | Devstral-Small-2-24B-Instruct-2512 | `mistralai/Devstral-Small-2-24B-Instruct-2512` | 24B | coding 专精变体，SWE-bench 强；EDA 脚本可能受益 |
+>
+> **下一步**：
+> ① 等 Qwen4-35B-A3B-FP8 下载完成 → GPU4 vLLM serve → 1-run eval
+> ② Qwen3.8-27B 用 :8099 直接评测（需先恢复 RAG :9003 + 隧道）
+> ③ 下载自选模型（GLM-4-9B / Qwen2.5-Coder-14B 优先，单卡可跑）
+> ④ RAG :9003 需等系统负载降低后重启；隧道需运维从 Windows 侧重启
+> ⑤ 全部完成后更新 `reports/report_model_survey_zh.html`
+>
+> **状态**：Qwen4-35B-A3B-FP8 下载中（background）；RAG/隧道 DOWN；全部 posttrain serve DOWN。主线阻塞 pretrain ckpt ETA≈2026-12-25。未碰 GPU0-3/6 / 未 kill 别线。
+
 > 🔴 **wake913（2026-12-05 16:3x · Phi-4-mini parser 修复尝试受阻 · 系统负载过高 NFS I/O 瓶颈）**：
 > **本轮目标**：修复 Phi-4-mini parser 并重跑 1-run survey。**发现**：v3 日志确认之前用的是 `hermes` parser（非 `phi4_mini_json`），serve 本身正常(HTTP 200)但 158/158 全 timeout(completion="pass"占位, 0 scripts assembled)。根因=模型 tool call 格式与 parser 不匹配 → cline 收不到有效 tool_calls → 每题 2500s 超时。
 > **修复尝试**：用正确 parser `phi4_mini_json` 在 GPU7:8095 起 vLLM serve。**受阻**：系统负载极高(load avg 184, vision stage3_p2_rank.py 481% CPU + kworker NFS I/O)，vLLM 进程卡 D-state 2分40秒仍未加载模型(GPU7=0MiB, log=0 bytes)。已 kill 退出。
@@ -70,10 +97,10 @@ WAITING: 0
 
 ## 进度快照
 
-- PHASE: posttrain-wake913。**A0 新框架 5-run=39.37%±4.33% 收口**(权威 A0)；**A1(Qwen3.5-2B)=2.15%±1.06%+配对 Δ=−37.22pp**。**小模型 survey 收口**: Qwen3-4B=**15.82%**(25/158)✅ / Phi-4-mini=0%❌(infra-confounded: hermes parser 不匹配→全 timeout, 正确 parser phi4_mini_json 重试受阻于系统负载184) / Granite=0.00%❌(81 gen success/0 correct,真实负结果) / LFM2=SKIP(未评测)。**survey 汇总报告 `reports/report_small_model_survey_zh.html` 已交付**+granite/phi4 pertask/summary JSON 已生成。全部 serve DOWN(GPU4-7空, 仅 GPU6 vision 15.8GB)。
-- 已完成: P0-P3预备✅;R1-R210✅;A0 新框架 5-run✅;A1 5-run✅;小模型 survey 交付(report+pertask/summary for Qwen3-4B/Granite/Phi4)。[详态见 daily-memories-posttrain/]
-- 当前动作: wake913(2026-12-05 · Phi-4-mini parser 修复尝试受阻于系统负载184,已kill退出)。全部 serve DOWN,无异步任务在跑。
-- 下一步: ① survey 已实质完成(Qwen3-4B 唯一竞争力模型 15.82%);② 可选:等系统负载降低后用正确 parser(phi4_mini_json)重跑 Phi-4-mini;③ 主线阻塞 pretrain ckpt ETA≈2026-12-25(退火/SFT/RL)。
+- PHASE: posttrain-wake914。**A0 新框架 5-run=39.37%±4.33% 收口**(权威 A0)；**A1(Qwen3.5-2B)=2.15%±1.06%+配对 Δ=−37.22pp**。**小模型 survey(1-4B) 收口**: Qwen3-4B=15.82%✅ / Phi-4-mini=0%❌(infra) / Granite=0%❌ / LFM2=SKIP。**大模型 survey(4-30B) 启动中**: Qwen3.8-27B 已在 root :8099 运行(可直接评测) / Qwen4-35B-A3B-FP8 下载中 / 自选4模型已定(GLM-4-9B/Qwen2.5-Coder-14B/Mistral-Small-24B/Devstral-24B)。RAG :9003 + 隧道 :3333 均 DOWN(需负载降低/运维重启)。
+- 已完成: P0-P3预备✅;R1-R210✅;A0 新框架 5-run✅;A1 5-run✅;小模型 survey 交付。[详态见 daily-memories-posttrain/]
+- 当前动作: wake914(2026-12-05 · 扩展 survey 到 4-30B 档 · Qwen4-35B-A3B-FP8 下载中 · Qwen3.8-27B 已在 :8099 · RAG/隧道 DOWN)。
+- 下一步: ① 等 Qwen4-35B-A3B-FP8 下载完→serve+eval; ② Qwen3.8-27B 用 :8099 评测(需 RAG+隧道恢复); ③ 下载自选模型; ④ RAG 等负载降→重启; 隧道等运维; ⑤ 全部完成→更新 report_model_survey_zh.html。**主线阻塞 pretrain ckpt ETA≈2026-12-25**。
 - 阻塞: R0=诚实负结果(proxy reward 无方向信号);R2 5-run mean≈0.475% decisively负;RL 基座=MiniCPM5-2B/SFT step105。GPU 现状(wake637):GPU0-3=root/GPU4=base serve(:8098)/GPU5=A1 serve(:8097)/GPU6-7=vision。沙盒经 dual-nix-tunnel 通。verl 0.4.0 GRPO 结论性 BLOCKED(自写单进程 GRPO loop 替代)。**正式 SFT/RL 阻塞于 pretrain ckpt ETA≈2026-12-25**。
 - 未完成指令: 🔴 2026-11-27/28 用户令(A5→A1 评测+口径定案+矛盾排查)**✅ 全闭合**(serve+5run+配对+消融报告+矛盾排查件+A0 calib N3 收口)。🔴2026-11-22 ops 三条令全闭合。✅A0_base_ragfix 收口 wake842。其余旧令全闭合。**主线阻塞 pretrain ckpt ETA≈2026-12-25**。
 - git 铁律(condensed):⚠ NFS stale-ref:`git fetch`后**绝不用符号 ref `origin/main` read-tree**,改用**显式 hash**(`git rev-parse FETCH_HEAD`),read-tree 带 `--reset <hash>`+verify `diff --cached <hash>` 为空;⚠ 工作树在 NFS 巨大,`pull --rebase`/`reset --mixed` hang D-state⇒**纯对象库提交法**:temp-index(`GIT_INDEX_FILE=/tmp/idx git read-tree --reset <显式hash>`→`hash-object -w`+`update-index --add --cacheinfo` 仅本线文件→`write-tree`→`commit-tree -p <显式hash>`→`update-ref`→`git push`)+verify diff 只含本线文件否则 abort;⚠ push 前重 fetch+用最新 origin 重建 tree(wake687 force-push 教训)。提交前缀 posttrain;不用 -A,用 `git add -- <本线路径>`。
@@ -86,11 +113,11 @@ WAITING: 0
 
 | GPU | 端口 | served-model-name | 用途 | VRAM | 状态 |
 |:--:|:--:|:--|:--|:--:|:--|
-| 0-3 | 8099 | qwen3.8-27b | root SGLang Qwen3.8-27B TP4 | ~41-42GB/卡 | ✅ root 占用，不可动 |
-| 4 | — | — | **ALL SERVES DOWN** (base:8098 died) | 0 MiB | 🔴 需重启 |
-| 5 | — | — | **ALL SERVES DOWN** (Qwen3-4B survey :8096 died) | 0 MiB | 🔴 需重启 |
-| 6 | — | — | vision（不碰） | 0 MiB | 🔵 vision 线(空) |
-| 7 | — | — | **ALL SERVES DOWN** (Phi-4-mini survey :8095 died) | 0 MiB | 🔴 需重启 |
+| 0-3 | 8099 | qwen3.8-27b | root SGLang Qwen3.8-27B TP4 | ~44GB/卡 | ✅ root 占用，**可消费 API 做评测** |
+| 4 | — | — | ALL SERVES DOWN (待 Qwen4-35B-A3B-FP8 下载完 serve) | 0 MiB | 🔴 待用 |
+| 5 | — | — | ALL SERVES DOWN | 0 MiB | 🔴 待用 |
+| 6 | — | — | vision（不碰） | 15.8GB | 🔵 vision 线 |
+| 7 | — | — | ALL SERVES DOWN | 0 MiB | 🔴 待用 |
 
 > vLLM venv：**现行持久** `/nas_data/app.e0031982/venvs/vllm_serve`（vLLM 0.33.0+torch 2.14.0+cu130+transformers 5.20.2,Python 3.13,重建脚本 `baize_posttrain_rebuild_vllm_venv.sh`）；旧 `~/code/vllm_venv` 被 HOME-wipe 删（wake885 A1 serve:8097 已从持久 venv 重生,deleted-inode fragility 消除），旧 `/tmp/vllm_venv`(0.7.3) 重启丢。
 > 🔧 **minicpm5 tool-parser**：自定义 parser 解析 MiniCPM5 `<function name><param>` XML→`tool_calls`；源 `baize_posttrain_vllm_minicpm5_parser_v033.py`（0.33.0 适配,tool_parsers 迁到 vllm.tool_parsers），装到 venv `vllm/tool_parsers/minicpm5_tool_parser.py`+`__init__.py` eager import；serve 加 `--tool-call-parser minicpm5`。🔴 **wake882 必加 `--override-generation-config '{"skip_special_tokens":false}'`**：MiniCPM5 的 `<function>/<param>` 是 special token，0.33.0 默认 skip 会剥光致 parser 失效；可复现脚本 `baize_posttrain_base_serve_8098.sh`。
