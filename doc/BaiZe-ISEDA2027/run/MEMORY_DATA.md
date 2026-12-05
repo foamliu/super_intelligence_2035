@@ -2,11 +2,11 @@
 
 WAITING: 0
 
-> 🔧 **心跳 · 2026-12-06 (R1823, 02:15) — 训练已停(pretrain做torch2.8.0冒烟,非data职责) · 16GPU全空(.29/.12均0%) · 5src TSV active(md5=2070b0✅,50shard/5src/4:4:2) · D2 prolong(PID991572,.bin=12G,~136min)+wholebooks(PID991685,.bin=12G,~136min)分词中 · .29 Anon=6.3G/MemAvail=2.0T · .12 Anon=34G/MemAvail=1.8T · /nas_user 79%(25T avail) · /nas_train 88%(25T avail) · data merge/TSV全部DONE · D2 4/6 done · data侧无阻塞 · WAITING:0**
+> 🔧 **心跳 · 2026-12-06 (R1824, 02:20) — 训练已停(pretrain做torch2.8.0冒烟,非data职责) · 16GPU全空(.29/.12均0%) · 5src TSV active(md5=2070b0✅,50shard/5src/4:4:2) · D2 prolong(PID991572,.bin=13G,~142min)+wholebooks(PID991685,.bin=12G,~142min)分词中 · .29 Anon=6.1G/MemAvail=2.0T · .12 Anon=34G/MemAvail=1.8T · /nas_user 79%(25T avail) · /nas_train 88%(25T avail) · data merge/TSV全部DONE · D2 4/6 done · data侧无阻塞 · WAITING:0**
 
-> 📦 R1818~R1822 心跳已归档 → `daily-memories-data/2026-12-06.md`（巡检全绿，无新信息）
+> 📦 R1818~R1823 心跳已归档 → `daily-memories-data/2026-12-06.md`（巡检全绿，无新信息）
 
-> **R1823 (2026-12-06 02:15) — 巡检：训练已停，data 侧无异常**：
+> **R1824 (2026-12-06 02:20) — 巡检：训练已停，data 侧无异常**：
 >
 > **训练状态（已停，pretrain 职责）**：
 > - .29 8GPU + .12 8GPU 全部 0% util / 0 MiB → 训练已完全停止
