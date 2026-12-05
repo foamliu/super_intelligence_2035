@@ -1,4 +1,11 @@
-WAITING: 0
+WAITING: 1
+
+> 🚀 wake#1793 2026-12-06 01:2x · **🔵 P0 retrain 后台启动（NFS jam 持续·import torch 91s）**：
+> **NFS 仍严重 jam**：`import torch` 91.3s（正常 <5s），load avg=191。pretrain 双机16卡训练饱和 NFS 带宽。
+> **P0 retrain 已启动**：PID3527493·`stage3_p0_sft.py --stage sft`·GPU6·D state(NFS RPC wait)·160s 读 58MB（~360KB/s 极慢）。
+> **预计**：正常 39min 的 retrain，NFS jam 下可能 1-2h+。进程在前进但极慢。
+> **下一步**：① 下轮（30min 后）查 PID3527493 是否存活 + log 进度；② retrain 完成 → 跑 `python stage3_p3_tool.py --stage eval`（自动用新 adapter → 3run eval → McNemar A/B）；③ retrain 失败/卡死 → 记录 infra blocker 继续 poll。
+> **git**：本轮仅提交 MEMORY + daily。**WAITING: 1**（P0 retrain 后台跑·30min poll）。
 
 > 🚀 wake#1792 2026-12-06 01:0x · **🔴 P3 eval 死亡 + P0 adapter safetensors 丢失 + NFS jam + 脚本修复**：
 > **P3 eval/server 已死**：PID3493651+3493806 均已退出。VQA server 在 D state (NFS RPC wait) 中死亡。
@@ -102,16 +109,16 @@ WAITING: 0
 
 |:---|:---|
 
-| PHASE | 🔴 **P3 blocked (NFS jam + P0 adapter safetensors 丢失)**：P0 r=16 71.94%✅ → P1 −8.61pp 负✅ → P2 r=64 63.89% −8.56pp p=2.4e-05 负✅ → P3 eval 死亡·待 NFS 恢复 |
+| PHASE | 🔴 **P0 retrain 后台跑（NFS jam 持续）**：P0 r=16 71.94%✅ → P1 −8.61pp 负✅ → P2 r=64 63.89% −8.56pp p=2.4e-05 负✅ → P3 blocked(NFS+adapter lost) → P0 retrain PID3527493 running |
 
-| WAITING | 0（infra blocker·NFS jam·非异步等待） |
+| WAITING | 1（P0 retrain 后台跑 PID3527493·30min poll） |
 
 | 已完成 | wake#1769 三阶段(1+2+3-P0)✅ · 方法论报告(HSPICE/FineSim)✅ · wake#1765 计划书✅ · P0 SFT 71.94% p=9.67e-23 cheat=0✅ · P1 混合真实波形 SFT 负结果✅ · P5 +18.75pp p=0.0118✅ · WaveView全队列✅(p=0.008) |
 
-| 当前动作 | P3 eval 死亡；P0 adapter safetensors 丢失；NFS jam（import torch 45s 超时）；脚本已修复（_ensure_adapter_local + cusparselt LD_LIBRARY_PATH）。 |
+| 当前动作 | P0 retrain 后台跑（PID3527493·stage3_p0_sft.py --stage sft·GPU6）。NFS jam：import torch 91s·load avg 191。 |
 
-| 下一步 | ① NFS 恢复后跑 `python stage3_p3_tool.py --stage eval`（自动 retrain P0 adapter → copy /tmp → 3run eval → McNemar A/B）→ 报告追加 §5 P3 节。 |
+| 下一步 | ① 30min 后查 PID3527493 + /tmp/p0_retrain_20261206.log；② retrain 完成 → `python stage3_p3_tool.py --stage eval`（3run→McNemar A/B P0 vs P3）；③ retrain 卡死 → 记录 infra blocker 继续 poll。 |
 
-| 阻塞 | 🔴 NFS jam（pretrain 双机16卡训练饱和带宽）+ P0 adapter safetensors 丢失（需 retrain）。远期：主线 SFT/RL 阻塞于 pretrain ckpt ETA≈2026-12-25 |
+| 阻塞 | 🔴 NFS jam（pretrain 双机16卡训练饱和带宽）·P0 retrain 极慢但进行中。远期：主线 SFT/RL 阻塞于 pretrain ckpt ETA≈2026-12-25 |
 
-| 更新 | **2026-12-06 (wake#1792)**：P3 eval 死亡·P0 adapter 丢失·NFS jam·脚本修复。**WAITING=0**。 |
+| 更新 | **2026-12-06 (wake#1793)**：P0 retrain 后台启动·NFS jam 持续·WAITING=1。 |
