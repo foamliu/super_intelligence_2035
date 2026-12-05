@@ -112,15 +112,15 @@ WAITING: 0
 
 > ✅ **用户令 · 2026-11-29 08:2x — 跑完 r2 → 妥善保存 → 启动 r3** · ✅ 全闭环（r3 eval 8/8 DONE + 3run HTML + r3 tarball + git push 2 commits 00ff819a7f+402b23a1d4）
 >
-> **当前状态 2026-12-05 22:39（wake·9 arms @ L2(2/arm)·299/900 target(9×1×100)·429=0% last 1000 reqs·patch 81.6%(244/299)·throughput ~55/h·ETA ~09:30 Sat）**
+> **当前状态 2026-12-05 22:46（wake·9 arms @ L2(2/arm)·308/900 files·progress 382/900·patch 82%(253/308)·throughput ~77/h(7min delta=9 files)·ETA ~06:30 Sat）**
 > **用户令 20:1x 生效**: 优先级改为 9×1×100(=900)→9×1×200(=1800)→9×1×500(=4500)，逐级推进。当前目标=**9×1×100**。
-> **Sentinel HEALTHY**: loop PID3395129 (ppid=1, single instance)·gw_proxy 9090+9100 both UP (HTTP 200)·9090=shared/9100=ablation·fail_count=0·breaker_trips=0.
-> **Progress (22:39)**: 299 files / 900 (9×1×100): arm0=30(26ne)·arm1=26(20ne)·arm2=23(18ne)·arm3=24(23ne)·arm4=28(25ne)·arm5=28(21ne)·arm6=27(23ne)·arm7=28(23ne)·arm8=85(65ne) → **244 non-empty (81.6%)**. 9 predict procs alive + 12 run_single (some arms L2=2 workers). All procs actively running cline/zhulong on astropy+django instances.
-> **429**: **0% in last 1000 requests on 9100** (major improvement vs 22:35's 100% first-attempt). Retries working or quota freed up.
-> **9×1×100 ETA**: 601 remaining. Measured throughput 55 files/60min → ETA ~10.9h → **~09:30 Sat**. **FEASIBLE before Monday**. arm8 at 85/100 → ~15 remaining → ~16min to finish (~22:55).
-> **PLAN**: ①Hold L2 (429=0%, throughput healthy) ②arm8→100: stop predict, start eval ③Other 8 arms reach 100 by ~09:30 Sat ④All 9×100→eval+ablation report ⑤If time+quota permit→continue to 9×1×200.
-> **System health**: load 11.99/224✅·max single-proc CPU 6.2%✅·mem <1GB total✅·shm 2% (12G/1008G)✅·nas_train 88% (25T free)✅. No pretrain on .29. No失控进程. All procs nice19.
-> **next wake**: monitor arm8→100 (stop+eval if hit)·hold L2·recheck 429 trend·stop arms at 100 each — WAITING=0
+> **Sentinel HEALTHY**: loop PID3395129 (ppid=1, single)·sentinel PID3263625 (ppid=1)·gw_proxy 9090+9100 both UP (HTTP 200)·fail_count=0·breaker_trips=0.
+> **Progress (22:46)**: 308 pred files / 900 (progress tracker: 382/900 incl resumed): arm0=32(28ne)·arm1=26(20ne)·arm2=23(18ne)·arm3=26(25ne)·arm4=28(25ne)·arm5=30(23ne)·arm6=28(24ne)·arm7=28(23ne)·arm8=87(67ne) → **253 non-empty (82%)**. arm8 progress=98/100 (nearly done). 9 predict procs alive (workers=2 each) + ~16 run_single. All procs actively running cline/bun on astropy+django instances.
+> **429**: gw_proxy 9100 usage log shows only successful requests (no 429 entries in recent tail). Quota appears healthy.
+> **9×1×100 ETA**: 592 remaining. Throughput ~77 files/h (measured 22:39→22:46: 299→308 = 9 files/7min). ETA ~7.7h → **~06:30 Sat**. **FEASIBLE before Monday**. arm8 at 98/100 progress → finishing imminently.
+> **PLAN**: ①Hold L2 (healthy) ②arm8→100: will auto-stop predict; then eval arm8 ③Other 8 arms reach 100 by ~06:30 Sat ④All 9×100→eval+ablation report ⑤If time+quota permit→continue to 9×1×200.
+> **System health**: load 12.52/224✅·shm 2% (12G/1008G)✅·nas_train 88% (25T free)✅. No pretrain on .29. No失控进程. All procs nice19.
+> **next wake**: monitor arm8 completion→eval·hold L2·recheck 429 trend·stop arms at 100 each — WAITING=0
 
 > 📦 14:29/14:26/14:20/14:16/14:11/14:06/13:57/13:49/13:39/13:34/13:31/12:37/12:33/12:27/12:25/12:19/12:04/10:42/10:24/10:16/09:57/09:00/08:52/08:44/08:36/08:28/08:22/08:11/08:04/07:49/07:43/07:30/07:24/07:05/06:58/06:37/06:32/06:10/05:57/05:49/05:34/05:29/05:18/04:50/04:38/04:33/04:24/04:17/04:01/03:53/03:47/03:38/03:29/03:17/03:04/02:52/02:22/02:14/01:52/01:37/01:29/01:23/00:24/23:53/23:32/23:11/23:02/22:56/22:36/22:32/22:10/21:42/21:38/21:29/21:18/20:40/20:30/20:25/18:46/18:37/18:13/17:49/17:42/17:33/17:27/16:50/16:21/16:06/15:55/15:31/14:13/12:31/11:20/10:42/10:37/10:12 心跳已归档 → daily-memories-harness/2026-12-03.md + 2026-12-04.md（14:29 no-op心跳已并入归档，14:49为9-way ablation失败状态行）
 >
