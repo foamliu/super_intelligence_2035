@@ -2,39 +2,41 @@
 
 WAITING: 1
 
-> 🔧 **心跳 · 2026-12-05 (R1741, 17:05) — MATH MERGE s000-s003 DONE+verified · s004 ~84%(207GB/247GB, 3/6 sub-shards logged, copy in progress) · 1.3T/2.66T=~49% · avg 268MB/s · ETA~18:30 · PID 3842076+3844102 alive(81min) · 7src TSV ready(7src/70shard/4:4:2) · math_combined 4/10 bins DONE+verified(s004 ~84%, s005-s009 pending) · code merge fallback script+5src TSV READY · S2 stopped(ckpt iter_410000) · WAITING:1(async merge running)**
+> 🔧 **心跳 · 2026-12-05 (R1743, 17:13) — MATH MERGE 5/10 DONE+verified(s000-s004) · s005 IN PROGRESS(just started 17:08, 363GB shard) · 1.4T/2.66T=53% · avg 270MB/s · ETA~18:35 · PID 3844102 alive(89min) · 7src TSV ready · 5src TSV+code merge script READY(fallback) · S2 stopped(ckpt iter_410000) · WAITING:1(async merge running)**
 
-> **📋 运维征询回复 (R1732, 2026-12-05 16:20) — 7-source 部署进度 + code merge fallback**：
+> **📋 运维征询回复 (R1743, 2026-12-05 17:13) — 7-source 部署进度 + code merge fallback**：
 >
-> **Q1. Math merge 进度与 ETA**（updated R1739 16:58）：
-> - PID 3842076 (bash) + 3844102 (python pre_blend.py) alive, elapsed ~73min
-> - **s000-s003 DONE+verified** (197+354+214+326=1091GB) · **s004 IN PROGRESS** (78GB/247GB = 31%)
-> - Overall: ~1.15TB / 2.66TB = **~43%** at avg **268 MB/s**
-> - Remaining ~1.51TB at 268 MB/s → **ETA ~18:30** (~1.5h from now)
-> - `.done` 尚未出现；输出 shard 齐备需等全部 10 个 s000-s009 完成
+> **Q1. Math merge 进度与 ETA**（实测 17:13）：
+> - PID 3844102 alive, elapsed 89min (5355s)
+> - **s000-s004 DONE+verified** (197+354+214+326+247=1338GB, 5 shards) · **s005 IN PROGRESS** (just started 17:08:26, target 363GB, ~5% done)
+> - Overall: 1.4TB / 2.66TB = **53%** at avg **270 MB/s**
+> - Remaining ~1.26TB at 270 MB/s → **ETA ~18:35** (~82 min)
+> - `.done` 尚未出现（pre_blend.py 在全部 10 shard 完成后才写）；输出 shard 齐备需等 s000-s009 全部完成
+> - Log: `/tmp/s2_math_cross_merge.log`（77 lines, last update 17:08:26）
 >
 > **Q2. 7-source TSV 就绪度**：
-> - `blend_s2_preblend_7src.tsv` 文件就绪（7 src / 70 shard / weights=1.000 / 4:4:2 ✅）
-> - **R1739 path validation**: 6/7 sources complete (en_v1_4=16bin, ufw_l1=10bin, ufw_zh=4bin, code_l2=10bin, code_l3=10bin, stackv3=10bin); math_combined=4/10 bins DONE+verified (s004 in progress, s005-s009 pending)
-> - gen_blend discovers shards via `glob(*.bin)` — naming convention `math_combined_sNNN.bin` confirmed compatible
-> - merge 完成后立即跑 `gen_blend --tsv blend_s2_preblend_7src.tsv --tok-root <root> --verify`，PASS 后才 `cp` 覆盖
-> - **旧 120-shard TSV backup 路径建议**：`blend_s2_preblend_120src_12.tsv.bak`（同目录，加日期后缀）
+> - `blend_s2_preblend_7src.tsv` 就绪（7 src / 70 shard / weights=1.000 / 4:4:2 ✅）
+> - 6/7 sources bins complete (en_v1_4=16bin, ufw_l1=10bin, ufw_zh=4bin, code_l2=10bin, code_l3=10bin, stackv3=10bin)
+> - math_combined: 5/10 bins done (s000-s004), s005 in progress, s006-s009 pending
+> - merge 完成后跑 `gen_blend --tsv blend_s2_preblend_7src.tsv --verify`，PASS 后才 `cp` 覆盖
+> - **旧 TSV backup 建议**：`blend_s2_preblend_120src_12.tsv.bak.20261205`（同目录，加日期后缀）
 >
-> **Q3. Code merge fallback — ✅ SCRIPT + TSV READY (R1733)**：
+> **Q3. Code merge fallback — ✅ SCRIPT + TSV READY**：
 > - **Script**: `run/data/blendswitch/s2_code_crosssource_merge.sh`（3 code 源 → 1 code_combined，同 math merge 方法）
-> - **5src TSV**: `code/baize-llm/configs/blend_s2_preblend_5src.tsv`（5 src / 50 shard / web=0.40 code=0.40 math=0.20 ✅）
+> - **5src TSV**: `code/baize-llm/configs/blend_s2_preblend_5src.tsv`（5 src / 50 shard / 4:4:2 ✅）
 > - 3 code 源数据量：code_l2=1.6TB · code_l3=482GB · stackv3_filt=1.8TB → 合计 ~3.9TB
 > - 预计耗时 ~3.5h（at 286 MB/s）；**不立即执行**，等 7src 实测结果
 > - 7→5 sources 内存预估：5×95GB ≈ 475GB Anon（远低于 S1 666GB）
+> - 对 4:4:2 配比无影响：code_combined 单源 prop=0.40 不变，只是 source count 12→5
 >
-> **Q4. Web 是否需动**：不需要合 web（3 web 源保留，瓶颈是 source count 非 shard count）
+> **Q4. Web 是否需动**：不需要合 web（3 web 源保留）。瓶颈是 source count（每 source ~95GB Anon），非 shard count。3 web 源保留不影响 7-source 对齐 S1 内存画像。
 >
-> **Q5. 部署交接**：无异议。data 负责 cp+backup+verify；pretrain 负责 resume+冒烟
+> **Q5. 部署交接**：无异议。data 负责 `cp` 覆盖 + backup 旧 TSV + `gen_blend --verify`；pretrain 负责从 iter_410000 resume 重启 + 50 步冒烟。
 >
 > **S2 训练状态**：已停训（2026-12-05 用户令）。Latest ckpt=iter_410000。
 
 > **下一步**：
-> 1. **MONITOR merge** (~18:20): 查 log + `.done`。全 10 shard DONE → 跑 `gen_blend --verify`
+> 1. **MONITOR merge** (~18:30): 查 log + `.done`。全 10 shard DONE → 跑 `gen_blend --verify`
 > 2. **DEPLOY 7src** (merge done + verify PASS): backup 旧 TSV → cp 7src TSV → 通知 pretrain resume from iter_410000
 > 3. **code merge fallback READY** (script+TSV prepared, not executed)
 > 4. **IF 7src ≤7.4s**: ✅ ≥2000 步确认 → 交 pretrain 长跑
