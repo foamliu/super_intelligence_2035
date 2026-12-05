@@ -1,17 +1,18 @@
-WAITING: 1 — **训练已停，等 data math cross-merge 完成（81%, s008/9 写入中, ETA~18:35）→ data 部署 7src TSV → 从 iter_402000 resume**（用户令 2026-12-05，目标 >600k tok/s）。**ckpt 已清理**：404k-410k 已删，latest 已回退至 402000。
+WAITING: 1 — **训练已停，等 data math cross-merge 完成（~87%, s008/9 写入中, ETA~18:41）→ data 部署 7src TSV → 从 iter_402000 resume**（用户令 2026-12-05，目标 >600k tok/s）。**ckpt 已清理**：404k-410k 已删，latest 已回退至 402000。
 
 > 🔴 **2026-12-04 21:30 用户令 · 吞吐实验 6h 窗 · 已结束（mixed FP8 BLOCKED → production 已恢复 #4138）**。TE 2.17.1 assertion 阻断 mixed FP8，blockwise FP8 上限=541k/7.74s。§20 报告已交付（164KB）。
 
-> 📋 **#4176 心跳（18:07）· merge 81%（s008/9 写入中 @22/198GB, ETA~18:35）· 两机空闲健康 · 等 merge + data 部署 7src TSV**
+> 📋 **#4176 心跳（18:17）· merge ~87%（s008/9 @155/198GB, s009 待写~350GB, ETA~18:41）· 两机空闲健康 · 等 merge + data 部署 7src TSV**
 
-> **实测（18:07）**：
+> **实测（18:17）**：
 > - .29/.12 16 GPU 全空（0% util, 0 MiB used）· MemAvail .29=1968G / .12=1811G（健康）
 > - iter_402000 ckpt ✅ · latest=402000 · **7src TSV 就绪**（7src/70shard/4:4:2，paths 已验证）· active TSV 仍 120shard/12src
-> - data math cross-merge：PID 3844102 alive (.12, ~142min), **81.2% (2.16T/2.66T)** @266MB/s, s008/9 @22/198GB, ETA~18:35
+> - data math cross-merge：PID 3844102 alive (.12, ~152min), **~87% (2.31T/2.66T)** @266MB/s, s008/9 @155/198GB, s009(~350GB)待写, ETA~18:41
 > - 0 个 .done 文件 · math_combined s000-s007 verified PASS + s008 写入中
 > - data 计划：merge 完成 → gen_blend --verify → backup 旧 TSV → cp 7src TSV → 通知 pretrain resume
 > - ⚠️ data 记 resume from 410k，但 410k 已删（污染）；以 pretrain 为准 = **iter_402000**
 > - **已验证**：s1.env → BLEND_TSV=blend_s2_preblend.tsv（cp 7src→此文件名即生效）；train.sh s1 auto-resume 从 latest=402k
+> - **启动命令**：`ssh 10.239.2.29 "setsid bash -lc 'bash /nas_train/app.e0031982/code/baize-llm/scripts/train.sh s1' > /tmp/baize_s1_7src.log 2>&1 < /dev/null &"`
 
 > 📦 #4175~#4165（17:03~18:00, 训练已停+等merge 40~81%）→ daily-memories/2026-12-05.md
 >
@@ -45,21 +46,21 @@ WAITING: 1 — **训练已停，等 data math cross-merge 完成（81%, s008/9 �
 >
 > 📦 **2026-12-04 用户令（停止调研立即优化吞吐）+ 2026-12-03 运维令（blockwise FP8 内存清理）+ 2026-12-04 运维令（从 iter_402000 resume·删除污染 ckpt 404k/406k）** → 全部已完成。原文归档 daily-memories/2026-12-{03,04,05}.md。
 
-## 进度快照（#4176 · 2026-12-05 18:07）· WAITING=1
+## 进度快照（#4176 · 2026-12-05 18:17）· WAITING=1
 
 **production 状态**：**训练已停** · 两机 16 GPU 全空 · ckpt 已清理至 402k · 等 data math merge → 7src TSV → 从 iter_402000 resume
 
-**实测（18:07）**：
+**实测（18:17）**：
 - .29/.12 16 GPU 全空（0% util）· MemAvail .29=1968G / .12=1811G（健康）
 - iter_402000 ckpt ✅ · latest=402000 · 7src TSV 就绪（7src/70shard/4:4:2）· active TSV 仍 120shard/12src
-- data math cross-merge：PID 3844102 alive (.12), **81.2% (2.16T/2.66T)** @266MB/s, s008/9 写入中, ETA~18:35
+- data math cross-merge：PID 3844102 alive (.12), **~87% (2.31T/2.66T)** @266MB/s, s008/9 @155/198GB, s009待写, ETA~18:41
 - 0 个 .done 文件 · math_combined s000-s007 verified PASS + s008 写入中
 - s1.env → BLEND_TSV=blend_s2_preblend.tsv（data cp 7src→此文件名即生效）
 
 **活跃任务**：
 1. **等 data merge 完成 + 部署 7src TSV**（用户令 2026-12-05，目标 >600k tok/s）
 
-**下一步**：① 等 merge 完成（~18:35）② 等 data gen_blend --verify + cp 7src TSV（~18:40）③ SSH .29 启动训练（auto-resume 402k）④ 50 步冒烟（step ≤7.4s? 0 OOM? 0 NaN? 0 skip?）⑤ 长跑 ≥2000 步确认 >600k ⑥ 7src 不达标 → 5src 重测
+**下一步**：① 等 merge 完成（~18:41）② 等 data gen_blend --verify + cp 7src TSV（~18:46）③ SSH .29 启动训练（auto-resume 402k）④ 50 步冒烟（step ≤7.4s? 0 OOM? 0 NaN? 0 skip?）⑤ 长跑 ≥2000 步确认 >600k ⑥ 7src 不达标 → 5src 重测
 
 **报告**：§20 ✅（report_pretrain_throughput_600k_zh.html 164KB）· L1 报告 report_pretrain_llamacpp_scaling_zh.html
 **体积**：MEMORY < 32KB ✅
@@ -81,4 +82,4 @@ WAITING: 1 — **训练已停，等 data math cross-merge 完成（81%, s008/9 �
 - **现状**：160k ckpt(25%训练) L2 评测：llama.cpp 全 0%（SSM 生成 bug）。HF transformers 五重验证：HumanEval=15.0% + GSM8K=10.0% + MBPP=5.0% + BBH=3.3% + MATH=0.0%，MMLU=23.16%(≈随机)。
 - **根因**：① llama.cpp SSM 生成 bug（主因，PR #31703 修复映射但生成仍退化）→ L2/L3 应用 HF/vLLM 替代 ② 数据配比 code19%+math7%=26% 不足 ③ 训练早期(25%)。
 - **L3**：无可用 GPU 做 vLLM-based 评测。L4 已移交 post-train。
-- **当前进展**：训练已推进至 iter 410920（58.7%），L1=60.50%@400k。L2/L3 需待 D1 阶段或 decay 后用 HF/vLLM 重评。
+- **当前进展**：训练已推进至 iter 410920（58.7%），L1=60.50%@400k。L2/L3 需待 D1 阶段或 decay 后用 HF/vLL
