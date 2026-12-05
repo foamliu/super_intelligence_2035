@@ -1,6 +1,8 @@
-WAITING: 1 — **code merge running(PID 486648, s000 289GB/370GB, ETA ~23:45) · data agent's auto_deploy running(PID 883013, deploy-only: deploys 5src TSV + exits, does NOT start training) · 当 merge 完成+TSV 部署后，pretrain 须手动 ssh .29 启动 train.sh s1 + 监控 50 步**（用户令 2026-12-05 step 5）。
+WAITING: 1 — **code merge running(PID 486648, s001 in progress, 2/10 bins, ETA ~21:45) · auto_deploy waiting(PID 883013, deploy-only) · Phase 0 完成：TE v2.19 unblocks mixed FP8（关键发现）· 600k 路径=TE 升级+mixed FP8，非 source 合并**
 
 > 🔴 **2026-12-04 21:30 用户令 · 吞吐实验 6h 窗 · 已结束（mixed FP8 BLOCKED → production 已恢复 #4138）**。TE 2.17.1 assertion 阻断 mixed FP8，blockwise FP8 上限=541k/7.74s。§20 报告已交付（164KB）。
+
+> 📋 **#4183 心跳（20:10）· Phase 0 吞吐实验完成 · 关键发现：TE v2.19 unblocks mixed FP8 via HybridQuantizer+CustomRecipe（save_original_input 断言从 raise→warn）· 600k 路径=TE v2.19 升级+mixed FP8（预期 7.0s/613k），非 source 合并 · code merge s001 进行中(2/10 bins, ETA~21:45) · auto_deploy waiting · 16 GPU 全空 · ckpt 402000 intact · WAITING=1（等 merge 完成）**
 
 > 📋 **#4182 心跳（19:52→20:00）· merge crashed(Stale NFS handle @s001)→restarted with --skip-existing(PID 485857/486648) · 我的 auto_deploy(485225) 被 data agent 改写脚本导致 bash 增量读取 crash · data agent 已重启 auto_deploy(883013, deploy-only 版) · 我 kill 了重复的 static copy(1064548) · 当前单实例 auto_deploy(883013) 运行中 · merge s000 289GB/370GB ETA~23:45 · 16 GPU 全空 · ckpt 402000 intact · WAITING=1**
 
@@ -43,33 +45,26 @@ WAITING: 1 — **code merge running(PID 486648, s000 289GB/370GB, ETA ~23:45) ·
 >
 > 📦 **2026-12-04 用户令（停止调研立即优化吞吐）+ 2026-12-03 运维令（blockwise FP8 内存清理）+ 2026-12-04 运维令（从 iter_402000 resume·删除污染 ckpt 404k/406k）** → 全部已完成。原文归档 daily-memories/2026-12-{03,04,05}.md。
 
-## 进度快照（#4182 · 2026-12-05 19:52）· WAITING=1
+## 进度快照（#4183 · 2026-12-05 20:10）· WAITING=1
 
-**production 状态**：**训练已停** · 7src/70shard · iter 402000（干净 ckpt）· 两机 16 GPU 全空 · code merge RESTARTED (2nd attempt, +--skip-existing)
+**production 状态**：**训练已停** · 7src/70shard · iter 402000（干净 ckpt）· 两机 16 GPU 全空 · code merge s001 进行中(2/10 bins)
 
-**前轮 #4181 误判修正**：#4181 称 merge PID 782498 + auto_deploy PID 782917 已 setsid 重启 → **实际不存在**。真实情况：merge(2495733/2496000) 完成 s000 后 crash 于 s001 open `OSError: Stale file handle`；auto_deploy(3170500) 仍 alive 但有致命 bug。均已清理重启。
+**Phase 0 吞吐实验完成（关键发现）**：
+- **TE v2.19 unblocks mixed FP8**：HybridQuantizer+CustomRecipe（PR #2817），save_original_input 断言从 `raise ValueError` → `warnings.warn + disable`（使用 custom recipe 时）
+- **600k 路径**：TE v2.19 升级 + mixed FP8（MLP tensorwise + attention blockwise）→ 预期 ~7.0s/~613k
+- **source 合并只降内存不降 step**：7src 实测 7.81s ≈ 12src 7.92s（噪声级），主因是 FP8 recipe 非 source 数
+- 详见 `run/pretrain/phase0_findings.md`
 
-**auto_deploy 致命 bug（已修）**：原脚本在 .12 本地执行 `train.sh s1`，但 common.env L47 明确 train.sh 必须在 .29 运行（"本脚本所在机=.29"，rank1 local + ssh .12 rank0）。在 .12 运行 → rank0+rank1 都在 .12 的 8 GPU → crash。**修复**：Phase4 改 `ssh .29 setsid bash -lc 'bash train.sh s1'`；Phase5-6 改 ssh .29 读 worker log + pgrep。
-
-**code merge RESTARTED（19:49, 2nd attempt）**：
-- 脚本：`run/data/blendswitch/s2_code_crosssource_merge.sh`（PID 485857, setsid, SID=485857）
-- pre_blend.py PID 486648 · **新增 --skip-existing**（crash 后可续跑，跳过已完成的 .bin+.idx+.json）
-- s000 正在写入（74GB/370GB）· 10 shards × ~370GB = 3.73TB · ETA ~23:45
-- 日志：`/tmp/s2_code_cross_merge.log`
-
-**auto_deploy（data agent 版, PID 883013, deploy-only）**：
-- data agent 在我修脚本后**又重写了** auto_deploy 为 deploy-only 版（只部署 TSV + 退出，不启动训练）
-- 我先启动的 auto_deploy(485225) 因 data agent 改文件→bash 增量读取 crash（AGENTS.md §3 警告的风险）
-- data agent 随后自行重启了 auto_deploy(883013, setsid, SID=883013) · 日志 `/tmp/s2_auto_deploy_5src.log`
-- 流程：① 等 10/10 .bin+.idx + pre_blend exit ② verify 5src TSV 路径 ③ gen_blend --verify ④ backup 7src→deploy 5src ⑤ 退出（**不启动训练**）
-- **⚠️ 训练须由 pretrain 手动启动**（auto_deploy 只部署 TSV）
+**code merge 进度（20:08）**：
+- 脚本 PID 485857/486648 · --skip-existing · s000 ✅(369GB verified) · s001 进行中(62GB/387GB)
+- 10 shards × ~370GB = 3.73TB · 564MB/s · ETA ~21:45
+- auto_deploy PID 883013 waiting（deploy-only: 部署 5src TSV + 退出，不启动训练）
 
 **下一轮唤醒动作**：
-1. `tail /tmp/s2_code_cross_merge.log` — merge 是否完成？
-2. `tail /tmp/s2_auto_deploy_5src.log` — TSV 是否已部署？（看到 "5src TSV DEPLOYED" = yes）
-3. **若 TSV 已部署** → `ssh 10.239.2.29 "setsid bash -lc 'bash /nas_train/app.e0031982/code/baize-llm/scripts/train.sh s1' > /tmp/baize_s1_5src.log 2>&1 < /dev/null &"`
-4. 监控 50 步：`ssh 10.239.2.29 "tail /tmp/baize_s1_baize2b_worker.log"` — step ≤7.4s? 0 NaN/skip?
-5. 达标→长跑≥2000步 / 不达标→web merge→3src
+1. `tail /tmp/s2_code_cross_merge.log` — merge 完成？（10/10 bins+idxs）
+2. `tail /tmp/s2_auto_deploy_5src.log` — 5src TSV 已部署？
+3. **若 TSV 已部署** → ssh .29 启动 train.sh s1 + 监控 50 步
+4. **并行**：准备 TE v2.19 编译（待用户批准后执行）
 
 **7src 稳态实测（FAIL · 供参考）**：
 - step avg6 = 7.81s · tok/s = ~537k · ❌ >7.4s gate / <600k target
@@ -96,6 +91,13 @@ WAITING: 1 — **code merge running(PID 486648, s000 289GB/370GB, ETA ~23:45) ·
 ---
 
 ## 待决策（等用户拍板）
+
+### P2-TE19: TE v2.19 升级 + mixed FP8（2026-12-05 #4183 · Phase 0 发现）
+- **发现**：TE v2.19 引入 HybridQuantizer+CustomRecipe，save_original_input 断言从 raise→warn（使用 custom recipe 时），**unblocks mixed FP8**
+- **预期**：mixed FP8（MLP tensorwise + attention blockwise）→ step ~7.0s / ~613k tok/s（回到 S1 水平）
+- **风险**：TE v2.19 编译需 30-60min；HybridQuantizer 标注 "Experimental"；torch 2.9.0 兼容性未验证
+- **建议**：5src merge 完成后先做 5src blockwise 长跑确认 step（预期 ~7.8s FAIL 600k），然后提请用户批准 TE v2.19 升级 + Phase 1a 假数据实验
+- **详见**：`run/pretrain/phase0_findings.md`
 
 ### P2-001: L2/L3 评测瓶颈（2026-11-12 #2063 · HF五重验证完成）
 - **现状**：160k ckpt(25%训练) L2 评测：llama.cpp 全 0%（SSM 生成 bug）。HF transformers 五重验证：HumanEval=15.0% + GSM8K=10.0% + MBPP=5.0% + BBH=3.3% + MATH=0.0%，MMLU=23.16%(≈随机)。
