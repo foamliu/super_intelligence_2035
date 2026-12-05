@@ -2,20 +2,22 @@
 
 WAITING: 1
 
-> 🔧 **心跳 · 2026-12-06 (R1836, 03:20) — 训练已停(pretrain torch2.8.0回归准备) · 5src TSV active(md5=2070b0✅) · D2 prolong(PID991572,.bin=17.1G/input64G,~3.3h)+wholebooks(PID991685,.bin=17.0G/input43G,~3.3h)分词中(无.idx/.done,ETA~1-3h) · .12 Anon=30G/MemAvail=1.86T · /nas_user 79%(25T) · /nas_train 89%(25T) · data merge/TSV全部DONE · D2 4/6 done · D2异步运行中→WAITING:1(30min睡)**
+> 🔧 **心跳 · 2026-12-06 (R1837, 03:40) — 训练已重启(pretrain torch2.8.0冒烟,torchrun PID6497@.29,GPU100%) · 5src TSV active(md5=2070b0✅) · D2 prolong(PID991572,.bin=18.9G/input64G,~3.4h)+wholebooks(PID991685,.bin=18.8G/input43G,~3.4h)分词中(无.idx/.done,修正ETA~14-20h) · .12 Anon=31G/MemAvail=1.85T · /nas_user 79%(25T) · /nas_train 89%(25T) · data merge/TSV全部DONE · D2 4/6 done · D2异步运行中→WAITING:1(30min睡)**
 
-> **R1836 (2026-12-06 03:20) — 巡检：D2分词正常推进，训练已停，无异常，设WAITING:1(异步任务running)**：
-> - 无 torchrun/train.sh 进程 → 训练已停（16 GPU 全 0% util / 4 MiB）
-> - D2 prolong: PID 991572 alive (~3.3h, RSS 17.7GB), .bin=17.1GB growing (input 64GB), no .idx/.done, ETA~1-3h
-> - D2 wholebooks: PID 991685 alive (~3.3h, RSS 5.9GB), .bin=17.0GB growing (input 43GB), no .idx/.done, ETA~1-3h
-> - 5src TSV md5=2070b0c5... ✅（active = 5src 版，50 shard / 5 source / 4:4:2）
+> **R1837 (2026-12-06 03:40) — 巡检：训练已重启(pretrain冒烟)，D2分词正常推进，ETA修正**：
+> - 训练已重启：.29 torchrun PID 6497 (elapsed~272s), 8 GPU 100% util / 1483MiB, train.sh s1 PID 4185301
+> - D2 prolong: PID 991572 alive (~3.4h, RSS 17.6GB), .bin=18.9GB growing (input 64GB/2 parquet files), no .idx/.done
+>   - ETA修正：bin/parquet ratio~1.65(参考mixcontext 20G→35G), 预计总bin~106GB, 当前~18%, ETA~16-20h
+> - D2 wholebooks: PID 991685 alive (~3.4h, RSS 6.2GB), .bin=18.8GB growing (input 43GB/88 parquet files), no .idx/.done
+>   - ETA修正：预计总bin~71GB, 当前~26%, ETA~10-14h
+> - 5src TSV md5=2070b0c5... ✅（active = 5src 版，50 shard / 5 source / 4:4:2，未回退）
 > - math merge DONE(10shard/2.66T/730.3B tok) · code merge DONE(10shard/3.73T/1.03T tok)
-> - .12 Anon=30GB/MemAvail=1.86TB · /nas_user 79%(25T) · /nas_train 89%(25T) · 磁盘正常
-> - pretrain 侧：TE v2.12 编译中 @.29，完成后停训→50步冒烟(py308_venv/torch2.8.0/blockwise FP8/5src/iter_402000 resume)，data 侧不干预
+> - .12 Anon=31GB/MemAvail=1.85TB · /nas_user 79%(25T) · /nas_train 89%(25T) · 磁盘正常
+> - pretrain 侧：torch 2.8.0 冒烟运行中（py308_venv），data 侧不干预
 > - data 侧无阻塞；D2 完成后做 pre-blend + blend 生成
-> - **设 WAITING:1**：D2 异步分词 running，data 无其他任务，30min 后再巡检
+> - **设 WAITING:1**：D2 异步分词 running（ETA 较长，30min 后再巡检）
 
-> 📦 R1818~R1835 心跳已归档 → `daily-memories-data/2026-12-06.md`（巡检全绿，无新信息）
+> 📦 R1818~R1836 心跳已归档 → `daily-memories-data/2026-12-06.md`（巡检全绿，无新信息）
 
 > **R1829 (2026-12-06 02:38) — 巡检：D2分词正常推进，无异常，设WAITING:1(异步任务running)**：
 > - 无 torchrun/train.sh 进程 → 训练已停（pretrain torch 2.8.0 回归准备中）
@@ -140,11 +142,11 @@ WAITING: 1
 > 📦 R1192~R1193 心跳已归档 → `daily-memories-data/2026-11-30.md`
 
 ```
-PHASE:        S2 5src TRAINING STOPPED(pretrain torch2.8.0冒烟中) · D2 tokenization 4/6 done + 2/6 running(prolong .bin=17.7G + wholebooks .bin=17.5G, ETA~1-3h) · Anon=30G/.12(稳定) · data merge/TSV全部DONE
+PHASE:        S2 5src TRAINING RESTARTED(pretrain torch2.8.0冒烟) · D2 tokenization 4/6 done + 2/6 running(prolong .bin=18.9G ETA~16-20h + wholebooks .bin=18.8G ETA~10-14h) · Anon=31G/.12(稳定) · data merge/TSV全部DONE
 已完成:       math merge DONE(10shard/2.66T/730.3B tok) · code merge DONE(10shard/3.73T/1.03T tok) · 5src TSV ACTIVE(50shard/4:4:2) · D2 4/6 tokenized(longalign/nextlong/synth_retrieval/mixcontext) · data已接管merge职责
-当前动作:     R1835: 巡检(D2 prolong+wholebooks分词中alive~3.2h/.bin增长中/5src TSV未回退/内存磁盘正常) · 设WAITING:1(D2异步running)
-下一步:       ①D2 prolong+wholebooks完成(~1-3h ETA) ②D2完成后pre-blend+blend生成 ③torch2.8.0冒烟(pretrain侧) ④data侧无阻塞
-阻塞:         无(data侧) · step>7.4s根因=torch2.9回归(pretrain正在处理torch2.8.0回退)
+当前动作:     R1837: 巡检(训练已重启pretrain冒烟/D2 prolong+wholebooks分词中alive~3.4h/.bin增长中/5src TSV未回退/ETA修正~14-20h/内存磁盘正常) · 设WAITING:1(D2异步running)
+下一步:       ①D2 prolong+wholebooks完成(~10-20h ETA) ②D2完成后pre-blend+blend生成 ③torch2.8.0冒烟(pretrain侧,进行中) ④data侧无阻塞
+阻塞:         无(data侧) · step>7.4s根因=torch2.9回归(pretrain正在处理torch2.8.0回退冒烟)
 ERROR_COUNT:  0
 ```
 
