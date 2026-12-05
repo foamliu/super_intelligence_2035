@@ -6,35 +6,26 @@
 WAITING: 0
 
 
-> 🔴 **wake933（2026-12-05 22:18 · 隧道:3333仍DOWN(第15轮) + load=181 + Qwen4 sglang CRASHED + Qwen2.5-Coder stuck import + eval BLOCKED）**：
+> 🔴 **wake935（2026-12-05 22:55 · 隧道DOWN第17轮 + 全路径排查无解 + Mistral-Small-24B下载启动 + eval仍BLOCKED）**：
 > **本轮目标**：继续 2026-12-05 16:5x 用户令「扩展 survey：加大模型」。
 >
-> **实测（22:18）**：
-> 1. **隧道 :3333 仍 DOWN**（第 15 轮，>7h）。Connection refused。
-> 2. **load=181**（NFS 饱和，conda/pip/import 全 >2min timeout）。
-> 3. **GLM-4-9B :8096** UP✅ B1✅（GPU5, 38GB）→ ready for eval。
-> 4. **Qwen3.8-27B :8099** UP✅ B1✅（root GPU0-3 sglang TP4）→ ready for eval。
-> 5. **Qwen2.5-Coder-14B serve (PID3283213, GPU7:8095)**：alive 但卡在 import 阶段（17min, GPU7=0MiB, log 停在 22:16 deprecation warning）。under load=181 import 极慢，可能最终加载成功。
-> 6. **Qwen4-35B-A3B-FP8 sglang serve (PID3284396) CRASHED**：`ValueError: model type 'qwen4_moe' but Transformers does not recognize this architecture`（py310 transformers 5.3.0 不支持 Qwen4MoE）。load=181 下无法升级 transformers。需从源码装 transformers 或 SKIP。
-> 7. **RAG :9003✅ / MCP :18888✅**。编排脚本 `baize_posttrain_large_survey_eval.sh` 就绪。
+> **实测（22:55）**：
+> 1. **隧道 :3333 仍 DOWN**（第 17 轮，>7.5h）。Connection refused。
+> 2. **load=177**（NFS 极度饱和）。
+> 3. **全路径排查**：① .75 沙盒 TCP 8664/8665/8653/8669/8668/8652 全 BLOCKED（ICMP 通但 TCP 被防火墙挡）② .15:22 SSH BLOCKED ③ .75:22 SSH BLOCKED ④ Windows 172.19.195.133 pingable 但 22/3389/5985/5986/445/80/443/8080 全 BLOCKED ⑤ .17 无 tunnel 进程存活 → **结论：.17 无法自行重启隧道，唯一路径=运维物理/RDP 到 Windows 机器跑 `tunnel.ps1`**。
+> 4. **3 serves 仍 UP**：GLM-4-9B :8096✅ / Qwen3.8-27B :8099✅(root) / Qwen2.5-Coder-14B :8095✅。
+> 5. **RAG :9003** ✅UP / **MCP :18888** ✅UP。
+> 6. **Mistral-Small-3.1-24B 下载启动**（PID3350581, hf download, 已 70MB→进行中, 目标 ~48GB 到 `/nas_data/.../models/Mistral-Small-3.1-24B-Instruct`）。修了 no_proxy `[::1]` 致 httpx InvalidURL 报错（改为 `no_proxy=localhost,127.0.0.1`）。
+> 7. **eval 脚本链验证**：`baize_posttrain_large_survey_eval.sh` → `baize_posttrain_survey_eval.sh` → eda_fastmcp venv + benchmark jsonl + MCP master 全在位✅。
 >
-> **infra blocker（隧道 DOWN · 非本线可控）**：🔴 隧道 :3333 DOWN → 沙盒 .75 不可达 → eval 全 infra fail（铁律2 不跑）。GLM-4-9B + Qwen3.8-27B 已就位但无法评测。
+> **eval 状态**：🔴 **仍 BLOCKED by tunnel :3333 DOWN**。3 模型 serve + RAG + MCP 就绪，唯一缺隧道。
 >
-> **下一步（待 infra 解除）**：
-> ① 🔴 **需运维重启隧道**（Windows `.\tunnel.ps1`）
-> ② Qwen2.5-Coder-14B serve 完成(GPU7:8095 PID3283213) → B1 验证（或 kill 重启 under lower load）
-> ③ Qwen4-35B-A3B：需 `pip install git+https://github.com/huggingface/transformers.git` 到 py310（under load<10 才可行）；或标 SKIP(不兼容)
-> ④ 隧道恢复 → `bash baize_posttrain_large_survey_eval.sh all`
-> ⑤ 全部完成 → 更新 `reports/report_model_survey_zh.html`
->
-> **infra blocker（隧道 DOWN · 非本线可控）**：🔴 隧道 :3333 DOWN → 沙盒 .75 不可达 → eval 全 infra fail（铁律2 不跑）。GLM-4-9B + Qwen3.8-27B 已就位但无法评测。
->
-> **下一步（待 infra 解除）**：
-> ① 🔴 **需运维重启隧道**（Windows `.\tunnel.ps1`）
-> ② Qwen2.5-Coder-14B serve 完成(GPU7:8095 PID3283213) → B1 验证
-> ③ Qwen4-35B-A3B sglang serve 完成(GPU4:8094 PID3284396) → B1 验证
-> ④ 隧道恢复 → `bash baize_posttrain_large_survey_eval.sh all`
-> ⑤ 全部完成 → 更新 `reports/report_model_survey_zh.html`
+> **下一步（待隧道恢复）**：
+> ① 🔴 **需运维重启隧道**（Windows `.\tunnel.ps1`）— 唯一硬阻塞，已排查 .17 无自救路径
+> ② 隧道恢复 → `bash baize_posttrain_large_survey_eval.sh all`（3 模型 1-run survey）
+> ③ Mistral-Small-24B 下载完成后（~48GB），需 TP=2 跨 GPU4-5 serve（停 GLM-4-9B 腾 GPU5），补评
+> ④ 全部完成 → 更新 `reports/report_model_survey_zh.html`（含小模型+大模型汇总）
+> ⑤ Qwen4-35B-A3B 标 SKIP 已定案
 >
 > 📦 **wake928-931（2026-12-05 20:5x-21:4x · 隧道DOWN第10-13轮 + load=172-175 + sglang FAILED+重启 + B1验证✅ + Qwen2.5-Coder serve死+重启 · 被 wake932 取代）**→ 原文见 daily-memories-posttrain/2026-12-05.md。**要点**：sglang安装FAILED(isympy冲突)→wake929重启完成✅；B1 GLM-4-9B+Qwen3.8-27B PASS；模型下载全完成✅；wake929 创建编排脚本 `baize_posttrain_large_survey_eval.sh`。**wake931 Qwen2.5-Coder serve(PID3266948 GPU4)死因=tokenizer文件不全(下载503丢vocab.json)**。
 >
@@ -96,10 +87,10 @@ WAITING: 0
 
 ## 进度快照
 
-- PHASE: posttrain-wake933。**A0 新框架 5-run=39.37%±4.33% 收口**(权威 A0)；**A1(Qwen3.5-2B)=2.15%±1.06%+配对 Δ=−37.22pp**。**小模型 survey(1-4B) 收口**: Qwen3-4B=15.82%✅ / Phi-4-mini=0%❌(infra) / Granite=0%❌ / LFM2=SKIP。**大模型 survey(4-30B)**: 模型下载全完成✅。GLM-4-9B :8096 UP✅ B1✅(ready for eval) / Qwen3.8-27B :8099 UP✅(root) B1✅(ready for eval)。Qwen2.5-Coder-14B serve GPU7:8095 卡 import(load=181, 17min, 0MiB)。**Qwen4-35B-A3B sglang CRASHED**(transformers 5.3.0 不支持 qwen4_moe)。RAG :9003✅ / MCP :18888✅ / **隧道 :3333 DOWN >7h(第15轮)** + **系统 load=181(NFS饱和)** → **eval BLOCKED**（铁律2）。**编排脚本就绪** `baize_posttrain_large_survey_eval.sh`。
+- PHASE: posttrain-wake935。**A0 新框架 5-run=39.37%±4.33% 收口**(权威 A0)；**A1(Qwen3.5-2B)=2.15%±1.06%+配对 Δ=−37.22pp**。**小模型 survey(1-4B) 收口**: Qwen3-4B=15.82%✅ / Phi-4-mini=0%❌(infra) / Granite=0%❌ / LFM2=SKIP。**大模型 survey(4-30B)**: 3 模型 serve 就绪待 eval。GLM-4-9B :8096 UP✅B1✅ / Qwen3.8-27B :8099 UP✅B1✅(root) / Qwen2.5-Coder-14B :8095 UP✅B1✅。Qwen4-35B-A3B ❌SKIP(qwen4_moe不支持)。Mistral-Small-3.1-24B 下载中(PID3350581)。RAG :9003✅ / MCP :18888✅ / **隧道 :3333 DOWN >7.5h(第17轮)** + **load=177** → **eval BLOCKED**（铁律2）。**全路径排查**:.17无法自行重启隧道(.75/.15/Windows TCP全BLOCKED)。**编排脚本就绪** `baize_posttrain_large_survey_eval.sh`。
 - 已完成: P0-P3预备✅;R1-R210✅;A0 新框架 5-run✅;A1 5-run✅;小模型 survey 交付。[详态见 daily-memories-posttrain/]
-- 当前动作: wake933(2026-12-05 22:18 · 隧道DOWN第15轮 + load=181 + Qwen4 sglang CRASHED(qwen4_moe不支持) + Qwen2.5-Coder stuck import · eval BLOCKED)。
-- 下一步: ① 🔴需运维重启隧道(Windows `tunnel.ps1`); ② Qwen2.5-Coder serve完成或kill重启(under lower load)→B1; ③ Qwen4-35B-A3B: 升级transformers(从源码)或标SKIP; ④ 隧道恢复→eval all models; ⑤ 更新 report_model_survey_zh.html。**主线阻塞 pretrain ckpt ETA≈2026-12-25**。
+- 当前动作: wake935(2026-12-05 22:55 · 隧道DOWN第17轮全路径排查无解 + Mistral-Small-24B下载启动 + eval仍BLOCKED)。
+- 下一步: ① 🔴需运维重启隧道(Windows `tunnel.ps1`)—唯一硬阻塞,.17无自救路径; ② 隧道恢复→`bash baize_posttrain_large_survey_eval.sh all`(3模型1-run); ③ Mistral下载完→TP=2 serve+补评; ④ 全部完成→更新 `reports/report_model_survey_zh.html`。**主线阻塞 pretrain ckpt ETA≈2026-12-25**。
 - 阻塞: R0=诚实负结果(proxy reward 无方向信号);R2 5-run mean≈0.475% decisively负;RL 基座=MiniCPM5-2B/SFT step105。GPU 现状(wake637):GPU0-3=root/GPU4=base serve(:8098)/GPU5=A1 serve(:8097)/GPU6-7=vision。沙盒经 dual-nix-tunnel 通。verl 0.4.0 GRPO 结论性 BLOCKED(自写单进程 GRPO loop 替代)。**正式 SFT/RL 阻塞于 pretrain ckpt ETA≈2026-12-25**。
 - 未完成指令: 🔴 2026-11-27/28 用户令(A5→A1 评测+口径定案+矛盾排查)**✅ 全闭合**(serve+5run+配对+消融报告+矛盾排查件+A0 calib N3 收口)。🔴2026-11-22 ops 三条令全闭合。✅A0_base_ragfix 收口 wake842。其余旧令全闭合。**主线阻塞 pretrain ckpt ETA≈2026-12-25**。
 - git 铁律(condensed):⚠ NFS stale-ref:`git fetch`后**绝不用符号 ref `origin/main` read-tree**,改用**显式 hash**(`git rev-parse FETCH_HEAD`),read-tree 带 `--reset <hash>`+verify `diff --cached <hash>` 为空;⚠ 工作树在 NFS 巨大,`pull --rebase`/`reset --mixed` hang D-state⇒**纯对象库提交法**:temp-index(`GIT_INDEX_FILE=/tmp/idx git read-tree --reset <显式hash>`→`hash-object -w`+`update-index --add --cacheinfo` 仅本线文件→`write-tree`→`commit-tree -p <显式hash>`→`update-ref`→`git push`)+verify diff 只含本线文件否则 abort;⚠ push 前重 fetch+用最新 origin 重建 tree(wake687 force-push 教训)。提交前缀 posttrain;不用 -A,用 `git add -- <本线路径>`。
@@ -116,7 +107,7 @@ WAITING: 0
 | 4 | — | — | RAG :9003 (Octen-Embedding-4B, 8GB) | 8GB | ✅ UP |
 | 5 | 8096 | glm-4-9b-chat | GLM-4-9B-Chat (vLLM 0.33.0, hermes parser) | 38141 MiB | ✅ UP (wake923 B1已验) |
 | 6 | — | — | vision（不碰） | 4631 MiB | 🔵 vision 线 |
-| 7 | 8095 | qwen2.5-coder-14b | Qwen2.5-Coder-14B-Instruct (vLLM 0.33.0, hermes parser, gpu_mem_util=0.85) | 0 MiB | 🟡 卡 import (PID3283213, 17min, load=181) |
+| 7 | 8095 | qwen2.5-coder-14b | Qwen2.5-Coder-14B-Instruct (vLLM 0.33.0, hermes parser, gpu_mem_util=0.85) | 37837 MiB | ✅ UP (wake934 B1已验) |
 
 > vLLM venv：**现行持久** `/nas_data/app.e0031982/venvs/vllm_serve`（vLLM 0.33.0+torch 2.14.0+cu130+transformers 5.20.2,Python 3.13,重建脚本 `baize_posttrain_rebuild_vllm_venv.sh`）；旧 `~/code/vllm_venv` 被 HOME-wipe 删（wake885 A1 serve:8097 已从持久 venv 重生,deleted-inode fragility 消除），旧 `/tmp/vllm_venv`(0.7.3) 重启丢。
 > 🔧 **minicpm5 tool-parser**：自定义 parser 解析 MiniCPM5 `<function name><param>` XML→`tool_calls`；源 `baize_posttrain_vllm_minicpm5_parser_v033.py`（0.33.0 适配,tool_parsers 迁到 vllm.tool_parsers），装到 venv `vllm/tool_parsers/minicpm5_tool_parser.py`+`__init__.py` eager import；serve 加 `--tool-call-parser minicpm5`。🔴 **wake882 必加 `--override-generation-config '{"skip_special_tokens":false}'`**：MiniCPM5 的 `<function>/<param>` 是 special token，0.33.0 默认 skip 会剥光致 parser 失效；可复现脚本 `baize_posttrain_base_serve_8098.sh`。
