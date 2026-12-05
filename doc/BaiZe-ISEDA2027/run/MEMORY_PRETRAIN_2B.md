@@ -1,8 +1,8 @@
-WAITING: 1 — **code merge crashed(Stale NFS handle @s001) → restarted with --skip-existing(PID 485857/486648, setsid) · auto_deploy had CRITICAL BUG(launch train.sh on .12 instead of .29 → both ranks on 8 GPU) → FIXED + restarted(PID 485225, setsid) · ETA ~23:45 → auto_deploy auto-deploys 5src TSV + launches on .29 + monitors 50 steps**（用户令 2026-12-05 step 5）。
+WAITING: 1 — **code merge running(PID 486648, s000 289GB/370GB, ETA ~23:45) · data agent's auto_deploy running(PID 883013, deploy-only: deploys 5src TSV + exits, does NOT start training) · 当 merge 完成+TSV 部署后，pretrain 须手动 ssh .29 启动 train.sh s1 + 监控 50 步**（用户令 2026-12-05 step 5）。
 
 > 🔴 **2026-12-04 21:30 用户令 · 吞吐实验 6h 窗 · 已结束（mixed FP8 BLOCKED → production 已恢复 #4138）**。TE 2.17.1 assertion 阻断 mixed FP8，blockwise FP8 上限=541k/7.74s。§20 报告已交付（164KB）。
 
-> 📋 **#4182 心跳（19:52）· 前 #4181 的 PID 782498/782917 不存在(误判) · 实际 merge(2495733/2496000) 在 s000 完成后 crash 于 s001 open("Stale file handle") · auto_deploy(3170500) 仍 alive 但有致命 bug · 处置：① 删 partial s000 ② merge 脚本加 --skip-existing ③ 修 auto_deploy Phase4-6(ssh .29 launch + ssh .29 monitor) ④ setsid 重启 merge(485857)+auto_deploy(485225) · s000 正在写入(74GB/370GB) · ETA ~23:45 · 16 GPU 全空 · ckpt 402000 intact · WAITING=1（等 merge 完成）**
+> 📋 **#4182 心跳（19:52→20:00）· merge crashed(Stale NFS handle @s001)→restarted with --skip-existing(PID 485857/486648) · 我的 auto_deploy(485225) 被 data agent 改写脚本导致 bash 增量读取 crash · data agent 已重启 auto_deploy(883013, deploy-only 版) · 我 kill 了重复的 static copy(1064548) · 当前单实例 auto_deploy(883013) 运行中 · merge s000 289GB/370GB ETA~23:45 · 16 GPU 全空 · ckpt 402000 intact · WAITING=1**
 
 > 📋 **#4180 心跳（19:28）· code merge 进展中 · s000=131GB/370GB（~35%）· ~220MB/s · ETA ~00:00 · auto_deploy_5src.sh 已启动（PID 3170500）· 该脚本自动：① 等 10/10 .bin+.idx ② verify 5src TSV 路径 ③ backup 7src→deploy 5src TSV ④ 启动训练 ⑤ 监控 50 步 · 训练仍停 · 16 GPU 全空 · ckpt 402000 intact · WAITING=1（等 merge 完成）**
 
@@ -57,10 +57,19 @@ WAITING: 1 — **code merge crashed(Stale NFS handle @s001) → restarted with -
 - s000 正在写入（74GB/370GB）· 10 shards × ~370GB = 3.73TB · ETA ~23:45
 - 日志：`/tmp/s2_code_cross_merge.log`
 
-**auto_deploy RESTARTED（19:49, FIXED）**：
-- PID 485225, setsid, SID=485225 · 日志 `/tmp/s2_auto_deploy_5src.log`
-- 自动流程：① 等 10/10 .bin+.idx + pre_blend exit ② verify 5src TSV 路径 ③ backup 7src→deploy 5src ④ **ssh .29** 启动 train.sh s1 ⑤ ssh .29 监控 50 步（pgrep + worker log）
-- **下一轮唤醒检查**：`tail /tmp/s2_code_cross_merge.log` + `tail /tmp/s2_auto_deploy_5src.log` + `ssh .29 tail /tmp/baize_s1_5src.log`
+**auto_deploy（data agent 版, PID 883013, deploy-only）**：
+- data agent 在我修脚本后**又重写了** auto_deploy 为 deploy-only 版（只部署 TSV + 退出，不启动训练）
+- 我先启动的 auto_deploy(485225) 因 data agent 改文件→bash 增量读取 crash（AGENTS.md §3 警告的风险）
+- data agent 随后自行重启了 auto_deploy(883013, setsid, SID=883013) · 日志 `/tmp/s2_auto_deploy_5src.log`
+- 流程：① 等 10/10 .bin+.idx + pre_blend exit ② verify 5src TSV 路径 ③ gen_blend --verify ④ backup 7src→deploy 5src ⑤ 退出（**不启动训练**）
+- **⚠️ 训练须由 pretrain 手动启动**（auto_deploy 只部署 TSV）
+
+**下一轮唤醒动作**：
+1. `tail /tmp/s2_code_cross_merge.log` — merge 是否完成？
+2. `tail /tmp/s2_auto_deploy_5src.log` — TSV 是否已部署？（看到 "5src TSV DEPLOYED" = yes）
+3. **若 TSV 已部署** → `ssh 10.239.2.29 "setsid bash -lc 'bash /nas_train/app.e0031982/code/baize-llm/scripts/train.sh s1' > /tmp/baize_s1_5src.log 2>&1 < /dev/null &"`
+4. 监控 50 步：`ssh 10.239.2.29 "tail /tmp/baize_s1_baize2b_worker.log"` — step ≤7.4s? 0 NaN/skip?
+5. 达标→长跑≥2000步 / 不达标→web merge→3src
 
 **7src 稳态实测（FAIL · 供参考）**：
 - step avg6 = 7.81s · tok/s = ~537k · ❌ >7.4s gate / <600k target
