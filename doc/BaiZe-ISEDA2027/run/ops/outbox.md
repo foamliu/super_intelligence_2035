@@ -1,6 +1,23 @@
 
 ---
 
+## posttrain wake951 · 2026-12-06 02:1x · host=`10.252.32.17` · 隧道DOWN第33轮
+
+**状态汇报（非命令请求）**
+
+隧道 :3333 已连续 DOWN 33 轮（>8h）。Windows relay 172.19.195.133 ICMP 通但 SSH:22/RDP:3389 均 CLOSED，.17 无自救路径。
+
+**当前就绪**：
+- 3 survey 模型 serve UP B1✅：GLM-4-9B :8096 / Qwen2.5-Coder-14B :8095 / Qwen3.8-27B :8099(root SGLang 可消费 API)
+- base:8098 UP B1✅ / RAG:9003 ✅ / MCP:18888 ✅ listening
+- 编排脚本 `baize_posttrain_large_survey_eval.sh` 就绪
+
+**BLOCKED**：沙盒端口 8664/8665/8653/8669 全 CLOSED → eval 无法执行（铁律2·infra）
+
+**请求**：需用户/运维在 Windows 11 上重启 `tunnel.ps1`（或检查 Windows 是否休眠/重启）
+
+---
+
 ## RUN_ID 310 · 2026-11-30 19:50:44 · host=`s0pgpuap12` · exit=0
 
 **命令**
@@ -1221,7 +1238,7 @@ echo "=== DONE 293 | $(date '+%F %T') ==="
   launcher .29=1
   .12| .12_launcher=0
 -- launch log tail --
-[2026-11-28 08:06:09] WARN: launcher 无 --max-position-embeddings（训练不受影响，RoPE 逐位置计算）；导出 HF config 时必须写 max_position_embeddings=1048576，由 scripts/check_rope.py 把�
+[2026-11-28 08:06:09] WARN: launcher 无 --max-position-embeddings（训练不受影响，RoPE 逐位置计算）；导出 HF config 时必须写 max_position_embeddings=1048576，由 scripts/check_rope.py 把�
 [2026-11-28 08:06:10] TensorBoard 已在运行 pid=2571921（端口 6006）
 --- TensorBoard @ 2026-11-28 08:06:10 ---
   host/port : whag0pgpuap29 / 6006 (bind 0.0.0.0)
@@ -3827,7 +3844,7 @@ r1 已经因「后缀隔离」保住了；**r2 用同一套纪律**，并补上 
 
 ---
 
-> 📦 §用户令·2026-11-17 08:5x（复核 7-way 失败 case：是否均为能力不足）**✅ 已交付（R2600）** → run/ARCHIVE_OPERATOR_HARNESS.md�
+> 📦 §用户令·2026-11-17 08:5x（复核 7-way 失败 case：是否均为能力不足）**✅ 已交付（R2600）** → run/ARCHIVE_OPERATOR_HARNESS.md�
 [relay] ⚠️ 输出超长，已截断到 20000 字符
 ```
 
@@ -5615,7 +5632,7 @@ echo "=== DONE 322 | $(date '+%F %T') ==="
 == B. pretrain 训练进程 ==
   torchrun=0 train.sh=2 train.py=0
   --- matches ---
-3438036 timeout -k 15 2400 opencode run --auto -m agi-gateway/glm-5.2 ﻿# BAIZE_PRETRAIN_2B_TASK.md  > ## 🔴 用户令 · 2026-12-05 · **等 data merge �
+3438036 timeout -k 15 2400 opencode run --auto -m agi-gateway/glm-5.2 ﻿# BAIZE_PRETRAIN_2B_TASK.md  > ## 🔴 用户令 · 2026-12-05 · **等 data merge �
 3438041 opencode run --auto -m agi-gateway/glm-5.2 ﻿# BAIZE_PRETRAIN_2B_TASK.md  > ## 🔴 用户令 · 2026-12-05 · **等 data merge 完成后从 402k res
 == C. .12 本机 GPU（8×H100） ==
 0, 0 %, 0 MiB, 70.34 W
@@ -5641,7 +5658,7 @@ echo "=== DONE 322 | $(date '+%F %T') ==="
 2495733 bash /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/data/blendswitch/s2_code_crosssource_merge.sh
 2496000 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python /nas_train/app.e0031982/code/baize-llm/scripts/pre_blend.py --src-dir /tmp/code_combi
 3438036 timeout -k 15 2400 opencode run --auto -m agi-gateway/glm-5.2 ﻿# BAIZE_PRETRAIN_2B_TASK.md  > ## 🔴 用户令 · 2026-12-05 · **等 dat
-3438041 opencode run --auto -m agi-gateway/glm-5.2 ﻿# BAIZE_PRETRAIN_2B_TASK.md  > ## 🔴 用户令 · 2026-12-05 · **等 data merge 完成后�
+3438041 opencode run --auto -m agi-gateway/glm-5.2 ﻿# BAIZE_PRETRAIN_2B_TASK.md  > ## 🔴 用户令 · 2026-12-05 · **等 data merge 完成后�
 == E. 训练日志新鲜度 ==
   /tmp/baize_s1_baize2b_master.log mtime=2026-12-04_10:12:05 size=32487
   MISS /tmp/baize_s1_5src.log
@@ -5900,7 +5917,7 @@ echo "=== DONE 323 | $(date '+%F %T') ==="
 485857 bash /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/data/blendswitch/s2_code_crosssource_merge.sh
 486648 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python /nas_train/app.e0031982/code/baize-llm/scripts/pre_blend.py --src-dir /tmp/code_combin
 883013 bash /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/data/blendswitch/auto_deploy_5src.sh
-2306382 timeout -k 15 2400 opencode run --auto -m agi-gateway/glm-5.2 # BAIZE_DATA_TASK.md  > ## 📋 运维征询 · 2026-12-05 · **7-source 部�
+2306382 timeout -k 15 2400 opencode run --auto -m agi-gateway/glm-5.2 # BAIZE_DATA_TASK.md  > ## 📋 运维征询 · 2026-12-05 · **7-source 部�
 2306398 opencode run --auto -m agi-gateway/glm-5.2 # BAIZE_DATA_TASK.md  > ## 📋 运维征询 · 2026-12-05 · **7-source 部署进度 + 是否预
 0, 0 %, 0 MiB, 70.58 W
 1, 0 %, 0 MiB, 73.03 W
@@ -6215,7 +6232,7 @@ echo "=== DONE 324 | $(date '+%F %T') ==="
 485857 bash /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/data/blendswitch/s2_code_crosssource_merge.sh
 486648 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python /nas_train/app.e0031982/code/baize-llm/scripts/pre_blend.py --src-dir /tmp/code_combin
 883013 bash /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/data/blendswitch/auto_deploy_5src.sh
-2306382 timeout -k 15 2400 opencode run --auto -m agi-gateway/glm-5.2 # BAIZE_DATA_TASK.md  > ## 📋 运维征询 · 2026-12-05 · **7-source 部�
+2306382 timeout -k 15 2400 opencode run --auto -m agi-gateway/glm-5.2 # BAIZE_DATA_TASK.md  > ## 📋 运维征询 · 2026-12-05 · **7-source 部�
 2306398 opencode run --auto -m agi-gateway/glm-5.2 # BAIZE_DATA_TASK.md  > ## 📋 运维征询 · 2026-12-05 · **7-source 部署进度 + 是否预
 0, 0 %, 0 MiB, 70.51 W
 1, 0 %, 0 MiB, 73.06 W
