@@ -148,18 +148,28 @@ def run_zhulong(instance, workdir, timeout):
     # cline reads from settings/providers.json (NOT globalState.json or
     # OPENAI_BASE_URL env var), so we must patch ALL three config files.
     _arm_url = f"http://127.0.0.1:{_gw_port}/v1"
+    _arm_key = os.environ.get("OPENAI_API_KEY", DUMMY_KEY)
+    _arm_model = UNIFIED_MODEL
     _gs = Path(data_dir) / "globalState.json"
     if _gs.exists():
         _gsd = json.loads(_gs.read_text())
         _gsd["openAiBaseUrl"] = _arm_url
+        _gsd["openAiApiKey"] = _arm_key
+        _gsd["actModeOpenAiModelId"] = _arm_model
+        _gsd["planModeOpenAiModelId"] = _arm_model
         _gs.write_text(json.dumps(_gsd, indent=2))
     _pv = Path(data_dir) / "settings" / "providers.json"
     if _pv.exists():
         _pvd = json.loads(_pv.read_text())
-        for _prov in _pvd.get("providers", {}).values():
+        for _prov_name, _prov in _pvd.get("providers", {}).items():
             _s = _prov.get("settings", {})
             if "baseUrl" in _s:
                 _s["baseUrl"] = _arm_url
+            if "apiKey" in _s:
+                _s["apiKey"] = _arm_key
+            if "model" in _s:
+                _s["model"] = _arm_model
+        _pvd["lastUsedProvider"] = "openai-compatible"
         _pv.write_text(json.dumps(_pvd, indent=2))
     _md = Path(data_dir) / "settings" / "models.json"
     if _md.exists():
@@ -202,6 +212,39 @@ def run_zhulong_policy(instance, workdir, timeout):
     data_dir = os.environ.get(
         "CLINE_DATA_DIR", "/nas_train/app.e0031982/harness_work/cline_harness_data")
     _seed_cline_data_dir(data_dir)
+    _gw_port = os.environ.get("GW_PROXY_PORT", "9090")
+    _arm_url = f"http://127.0.0.1:{_gw_port}/v1"
+    _arm_key = os.environ.get("OPENAI_API_KEY", DUMMY_KEY)
+    _arm_model = UNIFIED_MODEL
+    _gs = Path(data_dir) / "globalState.json"
+    if _gs.exists():
+        _gsd = json.loads(_gs.read_text())
+        _gsd["openAiBaseUrl"] = _arm_url
+        _gsd["openAiApiKey"] = _arm_key
+        _gsd["actModeOpenAiModelId"] = _arm_model
+        _gsd["planModeOpenAiModelId"] = _arm_model
+        _gs.write_text(json.dumps(_gsd, indent=2))
+    _pv = Path(data_dir) / "settings" / "providers.json"
+    if _pv.exists():
+        _pvd = json.loads(_pv.read_text())
+        for _prov_name, _prov in _pvd.get("providers", {}).items():
+            _s = _prov.get("settings", {})
+            if "baseUrl" in _s:
+                _s["baseUrl"] = _arm_url
+            if "apiKey" in _s:
+                _s["apiKey"] = _arm_key
+            if "model" in _s:
+                _s["model"] = _arm_model
+        _pvd["lastUsedProvider"] = "openai-compatible"
+        _pv.write_text(json.dumps(_pvd, indent=2))
+    _md = Path(data_dir) / "settings" / "models.json"
+    if _md.exists():
+        _mdd = json.loads(_md.read_text())
+        for _prov in _mdd.get("providers", {}).values():
+            _p = _prov.get("provider", {})
+            if "baseUrl" in _p:
+                _p["baseUrl"] = _arm_url
+        _md.write_text(json.dumps(_mdd, indent=2))
     _bun = shutil.which("bun") or os.path.expanduser("~/.bun/bin/bun")
     ZHULONG_BIN = [_bun, "run", "/nas_train/app.e0031982/harness/eda_platform/apps/cli/src/index.ts"]
 
