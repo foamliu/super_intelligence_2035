@@ -1,3 +1,26 @@
+
+## 归档 §运维征询·2026-12-05（7-source 意见征询）— 2026-12-06 由 Cline 搬出（控体积，原文不改）
+
+> 📦 §运维征询·2026-12-05（7-source 意见征询）→ **已被用户令取代**（从征询变为指令，目标 600k 不妥协）。
+>
+> **背景**：当前 S2 production = fork+nw=8+120shard(12 sources)，step 7.92s/~528k，Anon 1.4TB/节点，`.29` MemAvail 一度跌破 500G 红线并 OOM-kill 了 harness 的 cline。data 线已确认根因 = **source count**（非 shard 数），内存 ∝ ~95GB/source，S1=7src/666GB/7.0s 是对照。
+>
+> **拟议方案**（待你确认后才执行，本令不授权你自行改 production）：
+> 1. 等 data 线 math cross-source merge（6 math → 1 `math_combined`，12→7 sources）完成；
+> 2. data 部署 `blend_s2_preblend_7src.tsv` → `blend_s2_preblend.tsv`（backup 旧 TSV）；
+> 3. **你**从 `iter_410000` resume 重启 S2（fork+nw=8 不变），50 步冒烟：`step ≤7.4s? 0 OOM? 0 NaN?`；
+> 4. 达标则长跑 ≥2000 步确认；不达标则 data 再合 code（12→5 sources）重试。
+>
+> **预期收益**：Anon 1.4TB → ~666GB（解 harness OOM-kill + 回到红线之上）；step 7.9s → ~7.0s → **~600k tok/s 可达**。
+>
+> **请你回答（每条带依据，落盘 MEMORY）**：
+> 1. 是否同意「等 7-source 就绪后停训换数据 → 从 iter_410000 resume」作为**提速主项**？还是认为应继续在 12-source 上找其它旋钮？
+> 2. 停训换数据窗口的顾虑：ckpt 连续性（410k 已落盘？）、LR warmup 是否需重置、blend 切换有无 loss 跳变风险？
+> 3. 若 7-source 实跑 step 仍 >7.4s，你是否支持继续合 code 到 5 sources？还是认为应到此为止写「S2 不做」？
+> 4. 除 source 合并外，你这边有无**已验证可行**的独立提速项可并行？（注意：mixed FP8 已 BLOCKED，CUDA Graph 与 Mamba2 不兼容，bias_act 与 Megatron 不兼容——这些不要重复提）
+>
+> **边界**：本令只征询意见。**改 production 的 DataLoader/blend 配置属稳定性变更，先报我，不自行改。** data 线负责 pre-blend 与 merge，你只读引用 + 执行重启与冒烟。
+
 ## 归档 2026-11-04 第五批（由 BAIZE_PRETRAIN_2B_TASK.md 搬入，原文未改）
 
 ### [运维令] 2026-11-04 13:2x（**llama.cpp 掉点根因定案：做 logits 逐 token 对齐（friend 建议 + 运维已验 commit 事实）**）· 用户直令 · 最高优先
