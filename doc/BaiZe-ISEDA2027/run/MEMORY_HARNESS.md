@@ -223,55 +223,17 @@ WAITING: 0
 
 ## 📊 进度快照
 
-PHASE:        9way消融 run1·9 arms running·22:30 deadline MET·ETA crisis(scope reduction awaits user)
-已完成:       22:30 deadline criteria all met·sentinel healthy·gw_proxy 9090+9100 up·36/4500 done 94% nonempty
-当前动作:     9 arms async predict(L1=1 worker/arm=9 total)·monitoring 429+throughput·ETA recompute每2h
-下一步:       keep arms running·await user decision on scope reduction(9×1×100 or 9×1×50)·if approved implement stratified subset
-阻塞:         ETA crisis: 28 inst/h→9×1×500=161h/9×3=482h·Monday~34h→NOT FEASIBLE·需用户决定缩范围
+PHASE:        9way消融 run1·9 arms running·429 saturated·L1 gate FAIL·9x1 feasible/9x3 NOT
+已完成:       22:30 deadline MET·sentinel+gw_proxy self-heal running·9 arms launched·61/4500 done 77% patch
+当前动作:     monitoring 9 arms at L1(1 worker/arm=9 total)·429 rate 100%·staying at L1(gate FAIL 2/5<3/5)
+下一步:       keep arms running at L1·recheck gate in 30min·if 429 drops tonight try L2·report 9x3 infeasibility
+阻塞:         429 saturation: 1288/1306 log lines=429(98.6%)·9 arms on 1 key via gw_proxy:9100·gate arm0 last5=2/5<3/5
 ERROR_COUNT:  0
- 体积: TASK≈32KB / MEMORY≈31KB
-
-> 📋 **run2-eval + run3 执行计划（08:2x令·待predict完成后执行·严格串行）**
-> **阶段A收尾**：① run2 predict全8路各500(zhulong499?)完成 ② 重命名 default→_run2：`mv predictions_doubao_pro predictions_doubao_pro_run2` + `progress_doubao_pro_<h>.json→_run2` ③ eval每路：`cd swebench_verified_full && EVAL_TAG=doubao_pro_run2_ PRED_SUBDIR=predictions_doubao_pro_run2 RUN_ID_PREFIX=verified_full_run2 MODEL_SUFFIX=doubao-seed-2.0-pro-cloud nice -n19 OMP_NUM_THREADS=8 python3 run_verified_full.py eval --harness <h>`(CPU>8000%即kill·eval题重eval) ④ `python3 gen_report_doubao_pro_8way_repro.py` 生成r1vsr2对比(翻转矩阵+McNemar) ⑤ commit `harness: 11-29令 r2 done`
-> **阶段B三重落盘**：① git入reports/+run/harness/reports/+gen_report_*.py(`git add -- <路径>`) ② predictions打包到/nas_train/app.e0031982/harness_work/附sha256+文件数 ③ sidecar gw_proxy_usage_20261129.jsonl追加+mtime/行数 ④ 四证自检(r1 7×500+zhulong499 / r2对账 / 8路evalJSON与report一致 / 归档包sha256可校验)→commit `harness: 11-29令 r2 saved`
-> **阶段C起r3**：前置逐条打勾(r2进程全退出`pgrep -f doubao_pro_run2`无输出+r2 eval完成+四证全过+r3目录空+同版本/参数+gw_proxy健康+0个429+pretrain step≤7.4s+mem/磁盘够)→`PRED_SUBDIR=predictions_doubao_pro_run3 EVAL_TAG=doubao_pro_run3_ RUN_ID_PREFIX=verified_full_run3 bash launch_doubao_7way.sh`(predict→eval同口径→同样三重落盘)→`python3 gen_report_doubao_pro_8way_3run.py`(主表run1/run2/run3/mean±std+McNemar r1vsr2/r2vsr3/r1vsr3+harness_3run_summary.json)→commit `harness: 11-29令 3run summary`
-> 🔒 严格串行：r3起跑唯一判据=r2进程全退出+r2 eval完成+四证全过。🚫不并行·🚫不预启动·🚫不省时间开重叠。pretrain step超7.4s则推迟r3报给运维。
+ 体积: TASK≈32KB / MEMORY≈29KB(archived 12-04 heartbeats)
   📦 2026-12-01 22:01 ~ 12-03 10:37 心跳已归档 → daily-memories-harness/2026-12-{02,03}.md
-  📦 12:03/12:10/12:16 心跳已归档 → daily-memories-harness/2026-12-03.md
-  📦 12:23~14:48 心跳已归档 → daily-memories-harness/2026-12-03.md
-  📦 15:10/15:20/15:22心跳已归档 → daily-memories-harness/2026-12-03.md
-  📦 15:46/16:03/16:12/16:48/16:57/17:15/17:25心跳已归档 → daily-memories-harness/2026-12-03.md
-  📦 17:55/18:01/18:20/18:29/18:37/18:55/19:27 心跳已归档 → daily-memories-harness/2026-12-03.md
-  📦 19:33/19:46心跳已归档 → daily-memories-harness/2026-12-03.md
-  📦 20:05 心跳已归档 → daily-memories-harness/2026-12-03.md
+  📦 12-01~12-04 心跳已归档 → daily-memories-harness/2026-12-{02,03,04}.md
 
-  📦 21:10/21:18/21:49/22:00/22:18/22:42/23:40/23:44心跳已归档 → daily-memories-harness/2026-12-03.md
-  📦 00:12/00:17/00:32/00:42/00:49/00:56/01:16/01:59/02:43/03:12心跳已归档 → daily-memories-harness/2026-12-04.md
-
-  📦 03:24心跳已归档 → daily-memories-harness/2026-12-04.md
-  📦 04:09心跳已归档 → daily-memories-harness/2026-12-04.md
-
-  📦 05:08/05:12/05:18心跳已归档 → daily-memories-harness/2026-12-04.md
-  📦 05:42/06:05/06:52心跳已归档 → daily-memories-harness/2026-12-04.md
-
-  📦 07:13/06:44/09:36心跳已归档 → daily-memories-harness/2026-12-04.md
-  📦 10:19/10:24/10:34/10:42/11:00/11:41心跳已归档 → daily-memories-harness/2026-12-04.md
-
-  🔔 心跳 2026-12-04 11:46心跳已归档 → daily-memories-harness/2026-12-04.md
-  📦 13:09心跳已归档 → daily-memories-harness/2026-12-04.md
-
-  📦 13:14心跳已归档 → daily-memories-harness/2026-12-04.md
-  📦 13:39心跳已归档 → daily-memories-harness/2026-12-04.md
-
-  📦 13:47心跳已归档 → daily-memories-harness/2026-12-04.md
-
-  🔔 心跳 2026-12-04 13:55: **状态不变·所有运维令已闭环·无待执行指令** — 消融实验全5臂eval完成+报告已交付(commit dade642366) — 无活跃predict/eval进程 — 进程自检: cline-checkpoint hub PID3449130 444MB/7.5%(idle)·gw_proxy×8 idle(port9090-9097全LISTEN✅)·resource_guard PID931671 alive(uptime~13.9d) — docker ps=0容器 — health: load7.90/224≈3.5%✅·mem1775G avail/2015G✅·无进程>8000%CPU✅·无harness进程>50GB RSS✅(opencode PID2275270 131%/19GB=交互SSH pts/6·非harness·不干预) — CPU/内存自检PASS — git fetch✅(local=origin/main=f0f6095f34·无新BaiZe令) — research日报2026-12-04已查(13:47)·无pending工作可应用 — **下一步**: 待新运维令·长睡 — WAITING=0·📦MEMORY≈28.4KB·TASK≈32.3KB
-
-  🔔 心跳 2026-12-04 14:02: **no-op wake·状态不变·所有运维令已闭环·无待执行指令** — 消融全5臂eval完成+报告已交付(commit dade642366) — 无活跃predict/eval进程 — 进程自检: resource_guard PID931671 alive·cline-checkpoint hub PID3449130 idle(444MB/7.5%)·docker ps=0容器 — health: load10.53/224≈4.7%✅·mem1861G avail✅·无进程>8000%CPU✅·无harness进程>50GB RSS✅(opencode PID2275270 104%/19GB=交互SSH·非harness·不干预) — ⚠️ gw_proxy端口9090-9097现0 LISTEN(13:55时尚在·现已停·无活跃predict不需·launch脚本启动新run时会自动重启) — CPU/内存自检PASS — git fetch✅(local=origin/main=caee3279f9·无新BaiZe令) — research日报2026-12-04已查·无pending工作可应用 — **下一步**: 待新运维令·长睡 — WAITING=0·📦MEMORY≈28.7KB·TASK≈32.3KB
-
-  🔔 心跳 2026-12-04 14:20: **no-op wake·状态不变·所有运维令已闭环·无待执行指令** — 消融全5臂eval完成+报告已交付(commit dade642366) — 无活跃predict/eval进程 — 进程自检: resource_guard PID931671 alive(uptime~14d)·cline-checkpoint hub PID3449130 idle(444MB/7.4%)·docker ps=0容器 — health: load23.43/224≈10.4%✅·mem725G avail/2015G✅·无harness进程>8000%CPU✅·无harness进程>50GB RSS✅(最高CPU/RSS均为pretrain torchrun·非harness·不干预) — gw_proxy端口9090-9097仍0 LISTEN(idle·无活跃predict不需) — CPU/内存自检PASS — git fetch✅(local=origin/main=0fae97c610·无新BaiZe令) — research日报2026-12-04已查·建议=RLVR论文2612.03956的三分对照(旧答案/其他错误/新题)可作EDA脚本任务的反记忆作弊检查·属未来方向非即时工作 — **下一步**: 待新运维令·长睡 — WAITING=0·📦MEMORY≈29.4KB·TASK≈31.6KB
-
-  🔔 心跳 2026-12-04 14:26: **no-op wake·状态不变·所有运维令已闭环·无待执行指令** — 消融全5臂eval完成+报告已交付(commit dade642366) — 无活跃predict/eval进程 — 进程自检: resource_guard PID931671 alive(uptime~14d)·cline-checkpoint hub PID3449130 idle(444MB/7.4%)·docker ps=0容器 — health: load17.49/224≈7.8%✅·mem1453G avail/2015G✅·无harness进程>8000%CPU✅·无harness进程>50GB RSS✅(最高CPU/RSS均为pretrain torchrun·非harness·不干预) — gw_proxy port9090 LISTEN(PID2028965)·9091-9097 idle(无活跃predict不需) — CPU/内存自检PASS — git fetch✅(local=origin/main=e7fa06dd00·无新BaiZe令) — housekeeping: 提交run_single.py未入库改动(env-var化CLINE_COMPACTION/CLINE_THINKING/ZHULONG_COMPACTION·默认值保持backward-compatible) — research日报2026-12-04已查·无pending工作可应用 — **下一步**: 待新运维令·长睡 — WAITING=0·📦MEMORY≈29.6KB·TASK≈31.6KB
+  🔔 心跳 2026-12-05 18:10: **9way消融run1进行中·429饱和·L1 gate FAIL·维持L1** — 9 arms async predict(L1=1/arm=9 total)·61/4500 done·47 patch(77%)·12 infra(429-induced) — sentinel healthy(PID3395129·loop_count=1·health.jsonl每60s)·gw_proxy 9090+9100 up(200) — 429: 1288/1306 log lines=98.6%·all 9 arms share 1 key via gw_proxy:9100 — gate: arm0 last5=2/5 nonempty <3/5 ⇒ CANNOT升档(per 21:30令)·diagnosis=429饱和非坏数据 — ETA: per-arm~23 inst/h→9-arm~207 inst/h→9x1=21h(FEASIBLE·Monday=54h)·9x3=65h(NOT FEASIBLE) — health: load9.37/224=4.2%✅·mem1969G avail✅·shm1%✅·nas88%✅·无进程>8000%CPU✅ — self-heal: sentinel✅·gw_proxy pre-flight in sentinel(9090)✅·loop pre-flight NOT in loop script(delegated to sentinel)·crontab NOT set·22:20 verification A/B/C NOT formally run — **下一步**: keep L1·recheck gate 30min·if 429 drops tonight try L2·report 9x3 infeasibility — WAITING=0
 
 
 
