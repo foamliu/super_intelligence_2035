@@ -5812,3 +5812,233 @@ echo "=== DONE 323 | $(date '+%F %T') ==="
 ```
 REFUSED: 命中危险模式 [:()[[:space:]]*\{]（如需强行执行，请人工在服务器上操作）
 ```
+
+---
+
+## RUN_ID 323 · 2026-12-05 20:15:41 · host=`whag0pgpuap12` · exit=0
+
+**命令**
+```bash
+set -u
+IS12=0; [ "$(hostname -I 2>/dev/null | grep -c '10.239.2.12')" -gt 0 ] && IS12=1
+echo "[0] host=$(hostname) is_.12=$IS12 date=$(date '+%F %T')"
+if [ "$IS12" -ne 1 ]; then
+  echo "SKIP: RUN 323 仅在 .12 执行，本机非 .12"
+  exit 0
+fi
+
+echo "== A. merge / GPU 现状（只读） =="
+echo "  merge procs:"; pgrep -af 'pre_blend\.py|crosssource_merge\.sh|auto_deploy_5src\.sh' 2>/dev/null | cut -c1-150 | head -6
+timeout 20 nvidia-smi --query-gpu=index,utilization.gpu,memory.used,power.draw --format=csv,noheader 2>/dev/null || echo "  nvidia-smi NA"
+
+echo "== B. TE 版本 + mixed-FP8 assertion 探测 =="
+PY=/nas_train/app.e0031982/miniforge3/envs/py310/bin/python
+$PY - <<'PYEOF' 2>/dev/null || echo "  TE import NA"
+import importlib, sys
+for m in ("transformer_engine", "torch"):
+    try:
+        mod = importlib.import_module(m)
+        print(f"  {m} = {getattr(mod,'__version__','?')}")
+    except Exception as e:
+        print(f"  {m} import FAIL: {type(e).__name__}: {e}")
+PYEOF
+TE_DIR=$($PY - <<'PYEOF' 2>/dev/null
+import os, transformer_engine as te
+print(os.path.dirname(te.__file__))
+PYEOF
+)
+echo "  TE_DIR=${TE_DIR:-NA}"
+if [ -n "${TE_DIR:-}" ]; then
+  echo "  --- grep mixed/recipe assert (fp8) ---"
+  grep -rniE 'assert|blockwise|tensorwise|recipe' "$TE_DIR/pytorch/fp8" 2>/dev/null | grep -iE 'assert|mixed|recipe' | head -20 | cut -c1-160
+fi
+
+echo "== C. blend TSV 结构（5src/7src/prod） =="
+D=/nas_train/app.e0031982/code/baize-llm
+for t in configs/blend_s2_preblend.tsv configs/blend_s2_preblend_7src.tsv configs/blend_s2_preblend_5src.tsv; do
+  f="$D/$t"
+  if [ -f "$f" ]; then
+    echo "  === $t  lines=$(wc -l < "$f") ==="
+    head -4 "$f" | cut -c1-180
+  else
+    echo "  MISS $t"
+  fi
+done
+
+echo "== D. 性能旋钮盘点（train.sh / common.env / recipe.py） =="
+for f in scripts/train.sh configs/common.env recipe.py; do
+  if [ -f "$D/$f" ]; then
+    echo "  ===== $f ====="
+    grep -nEi 'GBS|global_batch|seq|recompute|activation|checkpoint|cuda.?graph|graph|compile|fp8|recipe|attention|flash|num_workers|\bnw\b|prefetch|mmap|persistent|overlap|tensor_parallel|pipeline|context_parallel|micro' "$D/$f" 2>/dev/null | head -50 | cut -c1-170
+  else
+    echo "  MISS $f"
+  fi
+done
+
+echo "== E. packing / idx 可解析性（best-effort） =="
+BASE=/nas_user/app.e0031982/datasets/pre-blend-120
+echo "  dirs:"; ls -1 "$BASE" 2>/dev/null | head -12
+echo "  sample .idx/.bin:"; find "$BASE" -maxdepth 2 \( -name '*.idx' -o -name '*.bin' \) 2>/dev/null | head -4
+IDX=$(find "$BASE" -maxdepth 2 -name '*.idx' 2>/dev/null | head -1)
+if [ -n "${IDX:-}" ]; then
+  echo "  idx=$IDX  size=$(stat -c %s "$IDX" 2>/dev/null)"
+  echo "  first bytes (od):"; od -An -tx1 -N64 "$IDX" 2>/dev/null | head -4
+else
+  echo "  BLOCKED: 未找到 .idx，需 data 提供 pre-blend index 格式/路径"
+fi
+
+echo "== F. 结论提示 =="
+echo "  D 段旋钮 = mixed-FP8/CUDA-graph/recompute 的开关名候选；C 段=5src/7src 源数与权重；B 段=TE 对 mixed 的限制"
+echo "=== DONE 323 | $(date '+%F %T') ==="
+```
+
+**输出**
+```
+[0] host=whag0pgpuap12 is_.12=1 date=2026-12-05 20:15:41
+== A. merge / GPU 现状（只读） ==
+  merge procs:
+485857 bash /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/data/blendswitch/s2_code_crosssource_merge.sh
+486648 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python /nas_train/app.e0031982/code/baize-llm/scripts/pre_blend.py --src-dir /tmp/code_combin
+883013 bash /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/data/blendswitch/auto_deploy_5src.sh
+2306382 timeout -k 15 2400 opencode run --auto -m agi-gateway/glm-5.2 # BAIZE_DATA_TASK.md  > ## 📋 运维征询 · 2026-12-05 · **7-source 部�
+2306398 opencode run --auto -m agi-gateway/glm-5.2 # BAIZE_DATA_TASK.md  > ## 📋 运维征询 · 2026-12-05 · **7-source 部署进度 + 是否预
+0, 0 %, 0 MiB, 70.58 W
+1, 0 %, 0 MiB, 73.03 W
+2, 0 %, 0 MiB, 70.40 W
+3, 0 %, 0 MiB, 72.03 W
+4, 0 %, 0 MiB, 71.53 W
+5, 0 %, 0 MiB, 71.97 W
+6, 0 %, 4 MiB, 71.22 W
+7, 0 %, 4 MiB, 70.56 W
+== B. TE 版本 + mixed-FP8 assertion 探测 ==
+  transformer_engine = 2.17.1+4329ff84
+  torch = 2.9.0+cu128
+  TE_DIR=/nas_train/app.e0031982/code/TransformerEngine/transformer_engine
+  --- grep mixed/recipe assert (fp8) ---
+== C. blend TSV 结构（5src/7src/prod） ==
+  === configs/blend_s2_preblend.tsv  lines=25 ===
+# S2 配比（2026-12-05 更新 · 4:4:2 = web:code:math · 7-source 版 · math cross-source merged）
+# 2026-12-05 更新：cross-source merge 6 math sources → 1 math_combined (12→7 sources = match S1)
+# 根因：12 sources × 64 workers/node COW = 1.4TB Anon (2.1× S1's 666GB) → swap thrash → 7.9s step (FAIL ≤7.4s)
+# 7 sources = S1 level → 预期 ~666GB mem / ~7.0s step
+  === configs/blend_s2_preblend_7src.tsv  lines=25 ===
+# S2 配比（2026-12-05 更新 · 4:4:2 = web:code:math · 7-source 版 · math cross-source merged）
+# 2026-12-05 更新：cross-source merge 6 math sources → 1 math_combined (12→7 sources = match S1)
+# 根因：12 sources × 64 workers/node COW = 1.4TB Anon (2.1× S1's 666GB) → swap thrash → 7.9s step (FAIL ≤7.4s)
+# 7 sources = S1 level → 预期 ~666GB mem / ~7.0s step
+  === configs/blend_s2_preblend_5src.tsv  lines=21 ===
+# S2 配比（2026-12-05 · FALLBACK 5-source 版 · math+code both cross-source merged）
+# 仅在 7-source 实测 step >7.4s 时启用
+# 5 sources = 5×95GB ≈ 475GB Anon (远低于 S1 666GB) → step 应 ≤7.0s
+# 列：key <TAB> tokenized 子目录（绝对路径） <TAB> prop <TAB> 预估 epoch
+== D. 性能旋钮盘点（train.sh / common.env / recipe.py） ==
+  ===== scripts/train.sh =====
+5:# 配方固定：Mamba2-hybrid 2.2B / 16K / AdamW / WSD(D=exponential) / graph OFF / FP8 tensorwise
+48:  # WSD 调度器断言 lr_warmup_steps < lr_decay_steps；recipe.py:89-91 把
+56:MICRO=$(( MBS * DP ))
+57:[ "$MICRO" -gt 0 ] || die "MBS*DP = $MICRO，非法"
+58:[ $(( GBS % MICRO )) -eq 0 ] || die "GBS=$GBS 不是 MBS×DP=$MICRO 的整数倍"
+59:ACCUM=$(( GBS / MICRO ))
+60:TPS=$(( GBS * SEQ ))
+67:  batch     : MBS=$MBS GBS=$GBS accum=$ACCUM /卡
+70:  优化器    : $OPTIMIZER（AdamW）  精度: $PRECISION / fp8=$FP8_RECIPE
+72:  CUDA Graph: $([ "${CUDA_GRAPH_OFF:-1}" = "1" ] && echo "OFF（不传 --enable-cuda-graph）" || echo "ON")
+115:       --train-iters "$ITERS" --global-batch-size "$GBS"
+116:       --micro-batch-size "$MBS" --seq-length "$SEQ"
+124:[ -n "${FP8_RECIPE:-}" ] && ARGS+=( --fp8-recipe "$FP8_RECIPE" )
+164:# CUDA Graph 必须 OFF（16K 满速前提）：默认永不追加 --enable-cuda-graph
+165:if [ "${CUDA_GRAPH_OFF:-1}" != "1" ]; then
+166:  warn "CUDA_GRAPH_OFF!=1 ⇒ 将启用 CUDA Graph；16K 下预期掉到 ~110K tok/s（#786/#788）"
+167:  ARGS+=( --enable-cuda-graph )
+171:[ "${BAIZE_FP8_DPA:-0}" = "1" ] && ARGS+=( --fp8-dot-product-attention )
+173:[ "${BAIZE_BIAS_ACT:-0}" = "1" ] && ARGS+=( --bias-activation-fusion true )
+174:[ "${BAIZE_OVERLAP_GATHER:-0}" = "1" ] && ARGS+=( --overlap-param-gather-with-optimizer-step )
+175:[ -n "${BAIZE_FP8_WGRAD:-}" ] && ARGS+=( --fp8-wgrad "$BAIZE_FP8_WGRAD" )
+178:[ -n "${BAIZE_ATTENTION_BACKEND:-}" ] && ARGS+=( --attention-backend "$BAIZE_ATTENTION_BACKEND" )
+179:[ -n "${BAIZE_FP8_AMAX_HIST:-}" ] && ARGS+=( --fp8-amax-history-len "$BAIZE_FP8_AMAX_HIST" )
+180:[ -n "${BAIZE_FP8_AMAX_ALGO:-}" ] && ARGS+=( --fp8-amax-compute-algo "$BAIZE_FP8_AMAX_ALGO" )
+193:# by BAIZE_NUM_WORKERS=4 (common.env), so default debug tracing is no longer
+197:PYTORCH_ENV="PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True NCCL_GRAPH_REGISTER=0 TORCH_NCCL_BLOCKING_WAIT=1 TORCH_NCCL_HEARTBEAT_TIMEOUT=3600"
+198:# 2026-10-27 fix (#801): BAIZE_NUM_WORKERS must reach BOTH nodes.
+199:# common.env sets BAIZE_NUM_WORKERS=4, but this script only sourced it on .29;
+200:# the ssh command to .12 exported NCCL_ENV + PYTORCH_ENV but NOT BAIZE_NUM_WORKERS
+201:# → recipe.py defaulted to 8 on .12 → 8×8=64 worker procs → swap exhaustion →
+203:# Fix: inject BAIZE_NUM_WORKERS into PYTORCH_ENV (which IS exported to both nodes
+205:PYTORCH_ENV="$PYTORCH_ENV BAIZE_NUM_WORKERS=${BAIZE_NUM_WORKERS:-4}"
+206:# 2026-10-27 #806 spawn+COW 修复：把 start-method / persistent_workers 透传到双节点
+207:# （与 BAIZE_NUM_WORKERS 同机制，避免 #801 那种「只 .29 生效 .12 默认值」坑）。
+209:PYTORCH_ENV="$PYTORCH_ENV BAIZE_PERSISTENT_WORKERS=${BAIZE_PERSISTENT_WORKERS:-0}"
+210:# 2026-10-28 #810 OOM fix: propagate mmap_bin_files disable to both nodes
+211:# (same mechanism as BAIZE_NUM_WORKERS — avoid #801-style "only .29 gets it").
+212:PYTORCH_ENV="$PYTORCH_ENV BAIZE_NO_MMAP_BIN_FILES=${BAIZE_NO_MMAP_BIN_FILES:-1}"
+220:# 2026-10-28 fix (#810): TORCHINDUCTOR_COMPILE_THREADS defaults to min(32, cpu_count)
+221:# per rank → 8 ranks × 32 = 256 inductor compile workers (each ~0.75GB) → 2TB RAM
+223:PYTORCH_ENV="$PYTORCH_ENV TORCHINDUCTOR_COMPILE_THREADS=${TORCHINDUCTOR_COMPILE_THREADS:-4}"
+229:# offsets → S1 data overlap) while rank1 applies offsets → inconsistent data
+230:# across ranks. Same mechanism as BAIZE_NUM_WORKERS (#801 fix). Empty = no-op.
+265:# 2026-12-03: CUDA 12.9 for blockwise FP8 (TE built with CUDA 12.9)
+270:  echo "  name=$NAME iters=$ITERS (from $START_ITER) gbs=$GBS mbs=$MBS seq=$SEQ dp=$DP accum=$ACCUM"
+272:  echo "  decay_iters=$LR_DECAY_ITERS shape=$LR_DECAY_SHAPE graph=OFF fp8=$FP8_RECIPE"
+303:       export BAIZE_NUM_WORKERS=${BAIZE_NUM_WORKERS} BAIZE_DATALOADER_START_METHOD=${BAIZE_DATALOADER_START_METHOD} BAIZE_PERSISTENT_WORKERS=${BAIZE_PERSISTENT_WORKER
+  ===== configs/common.env =====
+4:# 定案 2026-10-26：AdamW + WSD(D 段 exponential) + graph OFF + TensorBoard .29:6006
+23:# flash_attn 2.8.4 .so was built against PyTorch 2.8 ABI → undefined symbol with 2.9
+24:# TE v2.15 max flash_attn = 2.8.3; flash-attn egg moved aside (.broken_torch29)
+25:# Use --attention-backend fused (cuDNN) via BAIZE_ATTENTION_BACKEND env var in train.sh
+26:# NOTE: Do NOT set NVTE_FLASH_ATTN=0 — it conflicts with Megatron-Core's _set_attention_backend assertion
+27:# 2026-12-04 FIX: flash_attn egg moved aside → TE has no attention backend → crash.
+28:# Must explicitly set BAIZE_ATTENTION_BACKEND=fused so train.sh passes --attention-backend fused
+30:export BAIZE_ATTENTION_BACKEND=fused
+40:SEQ="${SEQ:-16384}"            # 长上下文阶梯可覆盖（configs/longctx.env + longctx_ladder.sh）
+60:FP8_RECIPE="${FP8_RECIPE:-blockwise}"    # 2026-12-03 tensorwise→blockwise（DeepSeek-V3 方案，128×128 weight + 1×128 activation，需 CUDA 12.9+TE patch）
+61:CUDA_GRAPH_OFF="${CUDA_GRAPH_OFF:-1}"    # 1 ⇒ 不传 --enable-cuda-graph（16K 满速的必要条件）
+81:# DataLoader workers/rank（recipe.py:387 读 BAIZE_NUM_WORKERS，默认 8）。
+82:# 历史 OOM-kill：原 628 片小 shard + nw=8 → fork-COW RSS 累积 → .29 swap(8G) 耗尽 → OOM-kill。
+83:# #803 临时定论：nw=0（主进程同步加载，无子进程→无 OOM，但吞吐仅 308K tok/s 数据/计算串行）。
+86:#   索引骤小 → COW 可忽略 → nw=8 fork 安全 → 恢复 613K tok/s 基线吞吐。
+87:# 当前 S1 训练使用 nw=8 + fork + mmap enabled，0 NaN，~7s/step ≈ 599K tok/s（已验证 1.7h+）。
+88:export BAIZE_NUM_WORKERS="${BAIZE_NUM_WORKERS:-8}"
+91:#   fork+nw=8+120shard: AnonPages 1.17TB@28min → OOM@38min (1.3TB+. S1=666GB stabilized). 120 shard has 12 sources vs S1's 7.
+92:#   fork+nw=4+120shard: TRYING NOW - halve COW growth → target ~650GB (near S1's 666GB). Step time TBD.
+94:export BAIZE_PERSISTENT_WORKERS="${BAIZE_PERSISTENT_WORKERS:-0}"
+95:# .bin mmap：0=enabled（pre-blend 后 100 片大 shard，page cache 压力可忽略）。
+96:# 历史：原 628 片 × N workers → page cache 1.85TB → OOM-kill；曾设 =1 禁用 mmap 作为临时措施。
+97:# pre-blend 后已安全恢复 mmap（commit c2563a9d0）。
+98:export BAIZE_NO_MMAP_BIN_FILES="${BAIZE_NO_MMAP_BIN_FILES:-0}"
+99:# ETA 估算用的吞吐（tok/s）。运维令 22:0x：S1 gbs128 实测 ~480K，#792 gbs256 基线 613,992。
+100:# 默认按 gbs256(方案A) 613,992 估；跑 gbs128 时设 ETA_TPS=480000 让 ETA 不再虚低。
+110:# - exp1: nw=2,no_mmap=1,+CE/ROPE/DPA/WGRAD → 8.0s/486K（数据加载瓶颈掩盖计算优化）
+111:# - exp2: nw=4,no_mmap=0 → OOM crash（.29 DataLoader killed）
+112:# - exp3: nw=2,no_mmap=1,无优化旋钮 → 纯基线（待测）
+116:export BAIZE_FP8_DPA=0         # 待基线后单独开测
+117:export BAIZE_FP8_WGRAD=0       # 待基线后单独开测
+  MISS recipe.py
+== E. packing / idx 可解析性（best-effort） ==
+  dirs:
+code_combined
+code_l2
+code_l3
+finemath
+math_combined
+math_l1
+math_l3
+megamath_pb
+megamath_web
+nemotron
+stackv3_filt
+ufw_l1_en_hq
+  sample .idx/.bin:
+/nas_user/app.e0031982/datasets/pre-blend-120/math_combined/math_combined_s000.bin
+/nas_user/app.e0031982/datasets/pre-blend-120/math_combined/math_combined_s000.idx
+/nas_user/app.e0031982/datasets/pre-blend-120/math_combined/math_combined_s001.bin
+/nas_user/app.e0031982/datasets/pre-blend-120/math_combined/math_combined_s001.idx
+  idx=/nas_user/app.e0031982/datasets/pre-blend-120/math_combined/math_combined_s000.idx  size=1030811502
+  first bytes (od):
+ 4d 4d 49 44 49 44 58 00 00 01 00 00 00 00 00 00
+ 00 04 5d 72 12 03 00 00 00 00 5e 72 12 03 00 00
+ 00 00 08 02 00 00 c2 04 00 00 e9 02 00 00 7d 02
+ 00 00 3d 01 00 00 4e 02 00 00 87 02 00 00 c9 00
+== F. 结论提示 ==
+  D 段旋钮 = mixed-FP8/CUDA-graph/recompute 的开关名候选；C 段=5src/7src 源数与权重；B 段=TE 对 mixed 的限制
+=== DONE 323 | 2026-12-05 20:15:54 ===
+```
