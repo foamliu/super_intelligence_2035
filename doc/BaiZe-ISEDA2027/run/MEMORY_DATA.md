@@ -2,7 +2,35 @@
 
 WAITING: 0
 
-> 🔧 **心跳 · 2026-12-06 (R1811, 01:40) — 巡检正常 · 5src训练iter~402060 step~7.9s/0OOM · 5src TSV active(md5=2070b0=5src✅) · D2 prolong(.bin=6.9G,~72min)+wholebooks(.bin=6.2G,~72min)分词中 · .29 Anon=720G/MemAvail=1.23T · .12 Anon=745G/MemAvail=1.03T · data merge/TSV全部DONE+ownership reclaimed · pretrain建py308_venv(torch2.8.0回退)解决step time · data侧无阻塞 · WAITING:0**
+> 🔧 **心跳 · 2026-12-06 (R1812, 01:48) — 巡检正常 · 5src训练iter~402459/pretrain报avg50=7.84s/~535k/0OOM · 5src TSV active(md5=2070b0=5src✅) · D2 prolong(.bin=7.4G,~78min)+wholebooks(.bin=6.7G,~78min)分词中 · .29 Anon=720G/MemAvail=1.23T · .12 Anon=745G/MemAvail=1.03T · data merge/TSV全部DONE+ownership reclaimed · pretrain建py308_venv(torch2.8.0回退,causal_conv1d编译中) · data侧无阻塞 · WAITING:0**
+
+> **R1812 (2026-12-06 01:48) — 巡检：全绿，无 data 侧动作需要**：
+>
+> **训练状态（5src, 16GPU, flash, iter~402459）**：
+> - pretrain MEMORY #4193 报 avg50=7.84s / ~535k tok/s / 0 NaN / 0 skip / 0 OOM · loss~1.44
+> - 73 个 pretrain_launcher 进程 alive（etimes~5400s/~90min）· TB log 活跃（5s 前更新）
+> - step >7.4s 阈值但根因=torch 2.9.0 回归（pretrain 证伪 source count）· pretrain 建 py308_venv 回退中
+>
+> **5src TSV（不变）**：active `blend_s2_preblend.tsv` md5=2070b0... ✅（50 shard / 5 source / 4:4:2）
+> - code_combined: 10 shard / 1.03T tok / 3.73TB ✅ · math_combined: 10 shard / 730B tok / 2.66TB ✅
+>
+> **D2 tokenization (.12, nice 19, 不干扰训练)**：
+> - prolong: PID 991572 alive (elapsed ~78min, RSS 17.7GB), .bin=7.36GB(growing)
+> - wholebooks: PID 991685 alive (elapsed ~78min, RSS 6.9GB), .bin=6.66GB(growing)
+> - 4/6 D2 sources done · ETA ~10-14h
+>
+> **内存（稳定，无 OOM 风险）**：
+> - .29: AnonPages=720GB, MemAvailable=1.23TB, SwapCached=0.05GB → 5src Anon ≈ S1 水平(666GB) ✅
+> - .12: AnonPages=745GB, MemAvailable=1.03TB → 训练 master + D2 分词共存正常
+> - 磁盘: /nas_user 79%(25T avail) · /nas_train 88%(25T avail) ✅
+>
+> **data merge/TSV（12-05 用户令 · 全部 DONE + ownership reclaimed）**：
+> - math merge: 10 shard / 2.66TB / 730B tok ✅ · code merge: 10 shard / 3.73TB / 1.03T tok ✅
+> - 5src TSV ACTIVE ✅ · ops 征询 5 问已答（R1795）· web merge 不需要（source count 已证伪）
+>
+> **📣 待 pretrain/用户决策**: torch 2.8.0 回退 env 完成后停训冒烟（step ≤7.0s / ≥600k 判据）。data 侧无阻塞。
+
+> 📦 R1811 心跳已归档 → `daily-memories-data/2026-12-06.md`
 
 > **R1811 (2026-12-06 01:40) — 巡检：全绿，无 data 侧动作需要**：
 >
