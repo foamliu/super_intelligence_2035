@@ -5165,3 +5165,111 @@ set: usage: set [-abefhkmnptuvxBCHP] [-o option-name] [--] [arg ...]
 [0] host=whag0pgpuap29 date=2026-12-05 08:04:22
 /tmp/tmp.Q2BW4AGTdG: line 47: syntax error: unexpected end of file
 ```
+
+---
+
+## RUN_ID 320 · 2026-12-05 08:06:32 · host=`whag0pgpuap29` · exit=0
+
+**命令**
+```bash
+set -u
+echo "[0] host=$(hostname) date=$(date '+%F %T')"
+[ "$(hostname -I 2>/dev/null | grep -c '10.239.2.29')" -eq 0 ] && { echo "not-.29 skip"; exit 0; }
+REPO=/nas_train/app.e0031982/code/super_intelligence_2035
+RUN=$REPO/doc/BaiZe-ISEDA2027/run
+H=$RUN/baize_harness_loop.sh
+OOMLOG=/tmp/baize_harness_oom_events.log
+
+echo "== A. kill 两个 opencode 孤儿 =="
+for p in 3259765 3194364; do if ps -p $p >/dev/null 2>&1; then echo "  pid=$p alive etime=$(ps -o etime= -p $p|tr -d ' ') rss=$(ps -o rss= -p $p|awk '{printf "%.0fMB",$1/1024}')"; kill -TERM $p 2>/dev/null; echo "    SIGTERM"; else echo "  pid=$p gone"; fi; done
+sleep 5
+for p in 3259765 3194364; do if ps -p $p >/dev/null 2>&1; then kill -9 $p 2>/dev/null; echo "  pid=$p SIGKILL"; else echo "  pid=$p confirmed gone"; fi; done
+echo "  MemAvail_after_kill=$(awk '/MemAvailable/{printf "%.0fG", $2/1024/1024}' /proc/meminfo)"
+
+echo "== B. 备份 loop 脚本 =="
+TS=$(date +%Y%m%d_%H%M%S); BAK="${H}.bak_${TS}"
+cp -a "$H" "$BAK"; echo "  backup=$BAK size=$(stat -c %s "$BAK")"
+echo "  md5_before=$(md5sum "$H"|cut -d' ' -f1)"
+
+echo "== C. 写补丁脚本(base64) 并执行 =="
+printf '%s' 'aW1wb3J0IHN5cywgaW8NCnAgPSBzeXMuYXJndlsxXQ0KcyA9IGlvLm9wZW4ocCwgZW5jb2Rpbmc9J3V0Zi04JykucmVhZCgpOyBvcmlnID0gcw0KDQpvbGQxID0gJycnICAgICAgICBlY2hvICJbbG9vcF0gJChkYXRlICcrJUYgJVQnKSBjbGluZSByZXR1cm5lZCAoZXhpdCAkPyksIGNoZWNraW5nIGdpdCBzeW5jIC4uLiInJycNCm5ldzEgPSAnJycgICAgICAgIHJjPSQ/DQogICAgICAgIGlmIFsgIiRyYyIgLWVxIDEzNyBdIHx8IFsgIiRyYyIgLWVxIDE0MyBdOyB0aGVuDQogICAgICAgICAgZWNobyAiW2xvb3BdICQoZGF0ZSAnKyVGICVUJykgQ0xJTkVfS0lMTEVEIHJjPSRyYyAoT09NL1NJR0tJTEwpIC0tIE5PVCBzdWNjZXNzIiB8IHRlZSAtYSAiJE9PTUxPRyINCiAgICAgICAgICBlY2hvICIkKGRhdGUgJyslRiAlVCcpIHJjPSRyYyBtZW1fYXZhaWw9JChhd2sgJy9NZW1BdmFpbGFibGUve3ByaW50ZiAiJS4wZkciLCQyLzEwMjQvMTAyNH0nIC9wcm9jL21lbWluZm8pIiA+PiAiJE9PTUxPRyINCiAgICAgICAgICBDTElORV9LSUxMRUQ9MQ0KICAgICAgICBlbHNlDQogICAgICAgICAgZWNobyAiW2xvb3BdICQoZGF0ZSAnKyVGICVUJykgY2xpbmUgcmV0dXJuZWQgKGV4aXQgJHJjKSwgY2hlY2tpbmcgZ2l0IHN5bmMgLi4uIg0KICAgICAgICAgIENMSU5FX0tJTExFRD0wDQogICAgICAgIGZpJycnDQpwcmludCgiQzEgIiArICgiT0siIGlmIG9sZDEgaW4gcyBlbHNlICJNSVNTIikpDQpzID0gcy5yZXBsYWNlKG9sZDEsIG5ldzEsIDEpDQoNCm9sZDIgPSAnJycgICAgZ2l0X3N5bmNfYW5kX3B1c2gNCiAgICBpZiB3YWl0aW5nX2lzXzE7IHRoZW4nJycNCm5ldzIgPSAnJycgICAgZ2l0X3N5bmNfYW5kX3B1c2gNCiAgICBpZiBbICIke0NMSU5FX0tJTExFRDotMH0iIC1lcSAxIF07IHRoZW4NCiAgICAgICAgT09NX1NUUkVBSz0kKCggJHtPT01fU1RSRUFLOi0wfSArIDEgKSkNCiAgICAgICAgQkFDS09GRj0kKCggU0xFRVBfV0FJVCArIE9PTV9TVFJFQUsgKiA2MCApKTsgWyAiJEJBQ0tPRkYiIC1ndCA2MDAgXSAmJiBCQUNLT0ZGPTYwMA0KICAgICAgICBlY2hvICJbbG9vcF0gJChkYXRlICcrJUYgJVQnKSBPT00gc3RyZWFrPSRPT01fU1RSRUFLIC0+IGJhY2tvZmYgJHtCQUNLT0ZGfXMiIHwgdGVlIC1hICIkT09NTE9HIg0KICAgICAgICBzbGVlcCAiJEJBQ0tPRkYiDQogICAgZWxpZiB3YWl0aW5nX2lzXzE7IHRoZW4nJycNCnByaW50KCJDMiAiICsgKCJPSyIgaWYgb2xkMiBpbiBzIGVsc2UgIk1JU1MiKSkNCnMgPSBzLnJlcGxhY2Uob2xkMiwgbmV3MiwgMSkNCg0Kb2xkMyA9ICcnJyAgICAgICAgc2xlZXAgIiRTTEVFUF9CVVNZIg0KICAgIGZpDQpkb25lJycnDQpuZXczID0gJycnICAgICAgICBPT01fU1RSRUFLPTANCiAgICAgICAgc2xlZXAgIiRTTEVFUF9CVVNZIg0KICAgIGZpDQpkb25lJycnDQpwcmludCgiQzMgIiArICgiT0siIGlmIG9sZDMgaW4gcyBlbHNlICJNSVNTIikpDQpzID0gcy5yZXBsYWNlKG9sZDMsIG5ldzMsIDEpDQoNCmlmICdDTElORV9LSUxMRUQ9MDsgT09NX1NUUkVBSz0wJyBub3QgaW4gczoNCiAgICBzID0gcy5yZXBsYWNlKCd3aGlsZSB0cnVlOyBkbycsICdDTElORV9LSUxMRUQ9MDsgT09NX1NUUkVBSz0wXG53aGlsZSB0cnVlOyBkbycsIDEpDQogICAgcHJpbnQoIkM0IE9LIikNCmVsc2U6DQogICAgcHJpbnQoIkM0IGFscmVhZHkiKQ0KDQppZiAnT09NTE9HPScgbm90IGluIHM6DQogICAgcyA9IHMucmVwbGFjZSgnd2hpbGUgdHJ1ZTsgZG8nLCAnT09NTE9HPSIke09PTUxPRzotL3RtcC9iYWl6ZV9oYXJuZXNzX29vbV9ldmVudHMubG9nfSJcbndoaWxlIHRydWU7IGRvJywgMSkNCiAgICBwcmludCgiQzUgT0sgKE9PTUxPRyBkZWYpIikNCmVsc2U6DQogICAgcHJpbnQoIkM1IGFscmVhZHkiKQ0KDQppZiBzICE9IG9yaWc6DQogICAgaW8ub3BlbihwLCAndycsIGVuY29kaW5nPSd1dGYtOCcsIG5ld2xpbmU9J1xuJykud3JpdGUocykNCiAgICBwcmludCgiV1JJVEUgZG9uZSIpDQplbHNlOg0KICAgIHByaW50KCJXUklURSBub25lIikNCg==' | base64 -d > /tmp/fix_loop_320.py
+echo "  py_size=$(stat -c %s /tmp/fix_loop_320.py)"
+python3 /tmp/fix_loop_320.py "$H"
+echo "  md5_after=$(md5sum "$H"|cut -d' ' -f1)"
+
+echo "== D. 复核改后关键行 =="
+grep -n 'rc=\$?\|CLINE_KILLED\|OOM_STREAK\|OOMLOG' "$H" | cut -c1-100
+
+echo "== E. 语法校验（失败自动还原）=="
+if bash -n "$H"; then echo "  bash -n OK"; else echo "  bash -n FAILED -> restore"; cp -a "$BAK" "$H"; echo "  restored, abort"; exit 1; fi
+
+echo "== F. 重启 loop =="
+echo "  before pids=[$(pgrep -f 'baize_harness_loop\.sh'|tr '\n' ' ')]"
+pkill -TERM -f 'baize_harness_loop\.sh' 2>/dev/null; sleep 3
+pkill -KILL -f 'baize_harness_loop\.sh' 2>/dev/null; sleep 1
+echo "  after_stop=$(pgrep -fc 'baize_harness_loop\.sh' 2>/dev/null || echo 0)"
+cd "$RUN" && setsid bash "$H" > /tmp/baize_harness_loop_boot.log 2>&1 < /dev/null &
+sleep 8
+echo "  after_start pids=[$(pgrep -f 'baize_harness_loop\.sh'|tr '\n' ' ')] count=$(pgrep -fc 'baize_harness_loop\.sh' 2>/dev/null || echo 0)"
+echo "  boot tail:"; tail -4 /tmp/baize_harness_loop_boot.log 2>/dev/null | cut -c1-120
+
+echo "== G. 验收快照 =="
+echo "  MemAvail=$(awk '/MemAvailable/{printf "%.0fG", $2/1024/1024}' /proc/meminfo) loadavg=$(cut -d' ' -f1-3 /proc/loadavg)"
+echo "  opencode_left=$(pgrep -xc opencode 2>/dev/null || echo 0) cline=$(pgrep -xc cline 2>/dev/null || echo 0)"
+echo "  oomlog=$(ls -l "$OOMLOG" 2>/dev/null | awk '{print $5"B"}')"
+echo "=== DONE 320 | $(date '+%F %T') ==="
+```
+
+**输出**
+```
+[0] host=whag0pgpuap29 date=2026-12-05 08:06:32
+== A. kill 两个 opencode 孤儿 ==
+  pid=3259765 alive etime=15:38:35 rss=926MB
+    SIGTERM
+  pid=3194364 alive etime=15:39:28 rss=743MB
+    SIGTERM
+  pid=3259765 confirmed gone
+  pid=3194364 confirmed gone
+  MemAvail_after_kill=486G
+== B. 备份 loop 脚本 ==
+  backup=/nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/baize_harness_loop.sh.bak_20261205_080638 size=8608
+  md5_before=3486f5bb1633cdf5a5b6ede19dedd2be
+== C. 写补丁脚本(base64) 并执行 ==
+  py_size=2026
+C1 OK
+C2 OK
+C3 OK
+C4 OK
+C5 OK (OOMLOG def)
+WRITE done
+  md5_after=d409df98fc071ae628aceeedb77c3fc4
+== D. 复核改后关键行 ==
+107:CLINE_KILLED=0; OOM_STREAK=0
+108:OOMLOG="${OOMLOG:-/tmp/baize_harness_oom_events.log}"
+150:        rc=$?
+152:          echo "[loop] $(date '+%F %T') CLINE_KILLED rc=$rc (OOM/SIGKILL) -- NOT success" | tee 
+153:          echo "$(date '+%F %T') rc=$rc mem_avail=$(awk '/MemAvailable/{printf "%.0fG",$2/1024/1
+154:          CLINE_KILLED=1
+157:          CLINE_KILLED=0
+163:    if [ "${CLINE_KILLED:-0}" -eq 1 ]; then
+164:        OOM_STREAK=$(( ${OOM_STREAK:-0} + 1 ))
+165:        BACKOFF=$(( SLEEP_WAIT + OOM_STREAK * 60 )); [ "$BACKOFF" -gt 600 ] && BACKOFF=600
+166:        echo "[loop] $(date '+%F %T') OOM streak=$OOM_STREAK -> backoff ${BACKOFF}s" | tee -a "$
+173:        OOM_STREAK=0
+== E. 语法校验（失败自动还原）==
+  bash -n OK
+== F. 重启 loop ==
+  before pids=[1272628 ]
+  after_stop=0
+0
+  after_start pids=[2467043 2467057 2467058 ] count=3
+  boot tail:
+[loop] 2026-12-05 08:06:42 wake up, invoking cline ...
+== G. 验收快照 ==
+  MemAvail=488G loadavg=24.11 24.12 24.41
+  opencode_left=0
+0 cline=1
+  oomlog=
+=== DONE 320 | 2026-12-05 08:06:51 ===
+Terminated
+```
