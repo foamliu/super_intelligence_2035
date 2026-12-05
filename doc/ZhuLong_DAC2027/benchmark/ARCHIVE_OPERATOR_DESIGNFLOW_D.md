@@ -4143,3 +4143,115 @@ WAITING: 0 · DEBT: 0 · r2200 造题轮 0 case(选料止损·grep bug 致 2 tra
 
 ### r2199 流水原文
 WAITING: 0 · DEBT: 0 · r2199 LIVE-UPGRADE eval 轮 3 候选评估(0 改造, 全 NA)。forge_fix_queue_D.tsv 空(无修复)。复用 r2198 .75 可达证据(open_session 秒级)。本 round 转常驻任务 B(Lite-500 实跑难度提升, 广义口径"实跑能提升难度就改"): 从 43 个含 EDA 工具关键词的 D Lite-500 pending case 中抽 3 个 sim/deck-flavored 候选(DominoPVTsweep/DlySigmaSweep/SimSpGen)用广义口径评估。**结构发现**: D shard 的 sim/deck 类 case 全是 *deck生成/spec翻译/sweep优化器* 任务, deliverable=文本(deck/harness/report), check 验文本忠实度; 候选核心静态。两类: ①deck生成类(DominoPVTsweep/SimSpGen)候选 deck 引用生产 PDK .lib(`/proj/pdk/b06/corner.lib`), .75 无 PDK→跑候选 deck 不可行(同 WvSigListGen "需 ship 不可行外部依赖" NA 模式); 且存在 Q2-cheat 面(候选 emit .measure 死节点 deck, Vm 来自预烘焙 CSV 不受 deck 影响→过静态)但 live 在 .75 无法捕(PDK 依赖)。②sweep优化器类(DlySigmaSweep)候选在*提供的* analytic measure_B.py(KD/C0/S0/A2 纯 W/L 函数)上优化, mock 非盲回放(读 swept_netlist 真提取目标 4 管 W/L→强制正确编辑网表), 是 prompt 诚实披露契约(判据2 OK), live finesim MC 测不同技能非任务所求。3 条均 NA。live_upgrade_lite500_D.tsv 追加 3 行(7字段校验通过)。心跳 eval 7→10 / pending 39→36 / L2.live 3→4 不变。详见 daily_D_2026-12-05_r2199.md
+
+## 归档批次 r2220-释体积（2026-12-06）
+以下为 MEMORY_DESIGNFLOW_D.md r2219-r2198 verbose 流水原文，因 MEMORY 体积超 32KB 红线归档至此。
+
+### r2219 流水原文（top WAITING line）
+WAITING: 0 · DEBT: 0 · r2219 LIVE-UPGRADE eval 7 NA + DQTXStim .75 probe: forge 队列空, 从 pending 78 筛 sim-keyword 候选. DQTXStim-001(schematic_netlist, adaml@hfeg0pkn001 mc240 生成 DQ TX 仿真激励 deck): .75 FineSim V-2023.12-1 probe 实证 B netlist 自含 .MODEL NMOS/PMOS LEVEL=1 无 PDK 依赖, canonicalized probe(strip .inc '//home/...'+inject .GLOBAL VDD+VDD+Xtop+shim BIT()->PULSE()) 真跑 SuccessfullyCompleted(DC converged, transient 50ns/10163pts, fsdb 131KB). BUT 候选 deliverable=stimulus deck 文本 FRAGMENT(无 Xtop 实例化+.inc '//home/usr/...' 不可达+.inc 'measure.sp' 外部引用)非自含可跑 deck; judge-side canonicalization 注入 Xtop+supplies+strip .inc+shim BIT 比 SpiceDeckGen/InvCSOpt(仅注入 behavioral models)更重=测 judge netlist 解析非候选逻辑; static 14 conds(a-n)已精确覆盖候选核心(.tran/.param pvcc/tck=B/.include/probe B clocks+pad+data/FFE/measure/cross-input A-name absent/determinism); FineSim lenient: B-hardcode 候选在 A 上 .probe v(DQS_Pad) 仅 WARNING 'can't find node dqs_pad' 非 FATAL(case-sensitivity+lenient probe), cross-input live guard 弱; 无自然 live-neg 能过 static 但 FineSim FATAL. NA. 余 6 NA: LatchListMatch(.list->.SUBCKT 文本匹配)/NetlistCmp(两网表文本 diff)/SubcktExtract(大网表按名流式提取段)/TskewCalc(预烘焙 .mt0.csv 后处理 同 FineSimTskew)/WvStimExtract(WaveView PWL->V 源文本片段 无 .tran/.include)/SiOutDiag(si.out 日志文本解析). D shard 真正通病A 升级候选已采完(11 upgraded), pending 78->71 全 NA 模式(诚实离线化/上游工具/预烘焙 sim 后处理/文本生成片段). 下轮继续扫剩余 pending 或转 P3/造题止损. (r2218 3 NA + r2219 7 NA = 10 NA 连续, 0 upgrade 候选剩余)
+
+### r2214 流水原文
+> r2214 流水原文见 daily_D_2026-12-05_r2214.md（r2214 LIVE-UPGRADE eval 轮 6 NA + GrDecPwrSwitchTbGen .75 probe: forge 队列空, 从 pending 91 筛 trace 跑过真 hspice/finesim/vcs 候选. GrDecPwrSwitchTbGen-001(schematic_netlist, dsgao@hfhds234 mc1429 ran ALPS 仿真+agent 写 R_GidlAryCtrl_switch_sim_tb.sp): 候选 dec_pwr_switch_tb_gen.py 解析 CDL 网表识别 PMOS 上拉链/NMOS 下拉/NAND 控制逻辑生成 tb.sp. 通病A check_live 候选评估. .75 hfhds201 probe(FineSim V-2023.12-1 + HSPICE V-2023.12-SP1-1): golden tb.sp 用行为 E 源 VALUE={IF((V(phase)>0.55)&&(V(ctrl)>0.55),0,1.1)} 表达 NAND, FineSim "syntax error => {if" rc5, HSPICE "syntax error at before {IF" aborted; 改三元 VALUE={...?0:1.1} 仍 "syntax error at before {V"(PrimeSim HSPICE 变体不接受行为 E VALUE={expr}, 仅受控源 in+ in- 形式). 候选 tb.sp(模仿 golden)两工具均无法直接仿真=假阴性参考解; judge-side canonical probe 注 Level-1 .model ntk/ptk+MOSFET-NAND2 只重跑 B DUT 验 DecPwr toggle, 但 B DUT 结构已由静态 conds c-k 完整覆盖(top_subckt/ports/pullup_chain/pulldown/truth_table/tb 文本), truth_table ACT->pull_up/PRE->pull_down 已 cond j 精确断言 -> canonical probe 无超出静态判分增量; 直接跑候选需 E->NAND2 脆性变换(候选可能异型不可靠) -> NA. 余 5 NA: TempThreshChar NA_VISION(prompt 明令看图读数 §7.4 红线); MBistAnalyze/RasNetlistAnalyze 离线 HSPICE 网表拓扑/功能分析器(纯 Python, trace read+解释无脚本诚实离线化, 静态 oracle 忠实); NetlistStructDiff 两份网表文本 diff; RonMismatchMd0 解析预烘焙 FineSim .md0 算 mismatch(后处理非仿真). 下轮候选 CellMap(VCS 编译候选变换 Verilog 抓 unresolved cell, 无 PDK 依赖强路径)/SpiceClosureExtract(FineSim 闭包网表验传递依赖完整)/VerilogDriveFsmBlock(VCS 编译 stimulus.v). 心跳 LIVE-UPGRADE scanned 122->128 eval 42->48 pending 84）
+
+### r2213b 流水原文
+> r2213b 流水原文见 daily_D_2026-12-05_r2213b.md（r2213b LIVE-UPGRADE eval PwrIremCfgFix-001 判 NA（.75 probe 实证，与 r2213 GenSPv2 升级并行轮）: 通病A候选——trace e0014566@hfeg0pkn004 mc=556 ran PowerIREM(Totem-SC+FineSim), FineSim 报 cannot parse .model ./ 卡片, 0 .mt0/.fsdb; benchmark 提取全静态 16 conds(a-p) subprocess 跑候选 fix_pwrirem.py on hidden B + spice_model_lint.py(regex .model header) + runme_drycheck.py(static preflight). 候选fix仅strip .model ./. check_live可行性probe(.75 hfhds201 FineSim V-2023.12-1): extract 13 .model cards from fixed B incFile->probe deck(注 .param sigmaflag/dtoxe_*=0 + instantiate each model w/ distinct nodes + .dc vvg 0 1.2)->finesim -mode spice. REF: SuccessfullyCompleted + .pd0 + no unknown-model/could-not-open(确认 .//0-model-cards 失败模式被fix逆转). BUT FineSim极lenient: cheat3(.model ntn. card cont line 加 bogus param) linter PASS/FineSim SuccessfullyCompleted; cheat5(ntn. toxe 表达式去闭合引号 unbalanced quote) linter PASS/FineSim SuccessfullyCompleted——FineSim silently accepts both. .lib-call approach(.lib 'fixed' mos) hits duplicate-element errors(incFile .lib mos 块含 loose mp1/mn1/cg2l template elements 非 subckt 包裹, .lib call 拉入 top-level 致 duplicate). 结论: extract-based check_live 对 lint-clean fix 恒 PASS, 不 catch static 漏的 cheat; .lib-call 不可行(loose elements); 无 meaningful 难度lift -> NA. 已更 live_eval_review_D.tsv + live_upgrade_lite500_D.tsv. 下一轮候选: NetlistChk/LibCell(deliverable 是 SPICE deck w/ .measure 应产特定值, check_live 断言真 HSPICE .measure 数值=strong upgrade 路径)）
+
+### r2209 流水原文
+> r2209 流水原文见 daily_D_2026-12-05_r2209.md（r2209 LIVE-UPGRADE DecoderNetlistGen-001 加 L2.live real HSPICE truth-table sim: 行为 Shichman-Hodges L=1 模型注入 invLx1/nand3/and3Lx1 + CDL->HSPICE name-last token reorder shim, 8-phase PWL testbench 64 .measure 验真值表 diagonal>0.7V/off-diag<0.3V, ref PASS / corrupted-literal FAIL）
+
+### r2208 流水原文
+> r2208 流水原文见 daily_D_2026-12-05_r2208.md（r2208 LIVE-UPGRADE WvAcReportGen OPT 收口 NA, .75 probe 实测 WaveView 真导出格式 vs 合成格式不兼容 + 无 CLI）
+
+### r2207 流水原文
+> r2207 流水原文见 daily_D_2026-12-05_r2207.md（r2207 LIVE-UPGRADE OPT 池收口: 8 OPT 全 .75 probe 确认 NA, 6 候选评估 IOBufTune/IOBufParamTune/BitcellMcSpGen/CTLEAcMetric/GrDecPwrMeasure/Characterization 全 NA; 书补登 SpiceDeckGen+InvCSOpt DONE 行 + IOBufTune SKIP 行; D shard sim/deck 类 NA 模式=PDK 依赖/预烘焙 sim 输出/诚实披露离线化）
+
+### r2202 流水原文
+> r2202 流水原文见 daily_D_2026-12-05_r2202.md（r2202 LIVE-UPGRADE SpiceDeckGen-001 加 L2.live real hspice + behavioral MOS model）
+
+### r2202 流水原文
+> r2202 流水原文见 daily_D_2026-12-05_r2202.md（r2202 LIVE-UPGRADE 执行轮: SpiceDeckGen-001 加 L2.live）
+
+### r2201 流水原文
+> r2201 流水原文见 daily_D_2026-12-05_r2201.md（r2201 LIVE-UPGRADE eval 轮 11 候选评估 10 NA + 1 OPT）
+
+### r2199 流水原文
+> r2199 流水原文见 daily_D_2026-12-05_r2199.md（r2199 LIVE-UPGRADE eval 轮 3 候选 NA）
+
+### r2198 流水原文
+> r2198 流水原文见 daily_D_2026-12-05_r2198.md（r2198 造题轮 WvLauncherFixProduce-001 全green新case）
+
+### r1978 流水原文
+> r1978 流水原文见 daily_D_2026-12-01_r1978.md（r1978 选料轮无新case交付: r1977 fresh短表逐条验尽全stale 下轮须跑全量next awk on .75取真fresh D-pure候选 DEBT=0 WAITING=0; 详见 daily_D_2026-12-01_r1978.md）
+
+### r1809 流水原文
+> r1809 流水原文见 daily_D_2026-11-30_r1809.md（r1809 DEDUP case级去重裁决轮8: 裁决3对D-D SAME_TRACE_SUBTASK——Pair129 RETIRE_ONE + Pair205/209 SUBTASK_KEEP, 详见 daily_D_2026-11-30_r1809.md）
+
+### r2220 流水原文
+> r2220 流水原文见 daily_D_2026-12-06_r2220.md（r2220 STOP-LOSS + 释体积归档: 全主线闭合, 新 scan top10 候选全 A/C 域无 D-pure, 造题池仍枯竭不硬刷; 归档 verbose r2219-r2198 流水到 ARCHIVE「归档批次 r2220-释体积」, MEMORY 48KB→<32KB 合规）
+
+### r2217 流水原文
+> r2217 流水原文见 daily_D_2026-12-05_r2217.md（r2217 LIVE-UPGRADE SpiceClosureExtract-001 加 L2.live real FineSim 通病A+SPEC-FIX: trace dsgao@hfhds201 mc273 ran FineSim focused TB sim on dependency-closure netlist, benchmark 简化成纯静态 16 conds(a-p) 文本/manifest 结构校验从不真跑 FineSim. SPEC-FIX: lib_B.sp/lib_B2.sp/lib_A.sp X-instance body 连接遗漏(4-port leaf 传 3 net; root X-instance net 数与 std cell 端口不符)致 golden closure 不可仿真, 修=补 body net(gnd/vdd)+调 root X-instance net 数; manifest 值(ports/deps/counts/topo)不变(源自 .SUBCKT 头). 非侵入包装 _check_static_impl(16 conds a-p verbatim)+check_static 3-tuple+check_live(sess)+check() 兼容. check_live .75 真 FineSim V-2023.12-1 -mode spice 精编候选 closure.sp(B+A 各产 closure+注入 .MODEL stub+顶层实例化全部 roots+.OP), 2 live conds: q B rc0+SuccessfullyCompleted+无 fatal(击败 manifest 正确但 body 损坏桩) / r cross-input A rc0(击败 B-only-hardcode). live-neg=live_neg_corrupt_xmaster.py(golden manifest+emit 时首 X-master 改名_BAD, 静态 16/16 PASS/真 FineSim no-reference-ckt ntn_m_bad rc5 -> live FAIL q). .75 端到端自验: ref static PASS(16)+live PASS(q/r B+A 全 elaborate rc0 DC converged); live_neg static PASS(16)+live FAIL q(no reference ckt); 5 static neg FAIL distinct{c,e,k,m,h}; negative_selftest ALL_FAIL=True. 3-way sync JSON.test==check.py sha8=a60e7bf7, jl [L0,L1]->[L0,L1,L2.live], rationale 16->18. L2.live D 13->14, pending 82->81)
+
+### r2216 流水原文
+> r2216 流水原文见 daily_D_2026-12-05_r2216.md（r2216 LIVE-UPGRADE VerilogDriveFsmBlock-001 加 L2.live + 通病A: trace mike@hfeg0pkn003 mc401 ran VCS-AMS+PrimeSim 混合信号协仿开发 VerilogDriveFsmBlock.pl, benchmark 简化成纯静态 16 conds(a-p) 文本 regex 从不真编译 Verilog. 非侵入包装 _check_static_impl(16 conds a-p 一字不动)+check_static 3-tuple+check_live(sess)+check() 兼容. check_live .75 真 VCS R-2020.12 -full64 -sverilog 编译候选 stimulus.v(B+A 各跑候选 perl 产 stimulus.v 上传 .75), 2 live conds: q B rc0+无 Error-[(击败静态 regex 全过但 Verilog 结构破损桩) / r cross-input A rc0+无 Error-[(击败 B-only-hardcode/passthrough 桩). VCS 接受 gen_stimulus(output reg ports)+initial #delay 作 top module elaborate(探针实测 rc0). live-neg=live_neg_syntax_err.pl(ref .pl bit-select 替换 [$1]->[$1 丢 ], stimulus.v Addr[15 = 1'b0 缺 ], 静态 16/16 PASS, 真 VCS Error-[SE] Syntax error rc255 -> live FAIL q). .75 端到端自验: ref static PASS(16)+live PASS(q/r B 27-pin+A 3-pin rc0); live_neg static PASS(16)+live FAIL q(Error-[SE]); 5 static neg FAIL distinct; negative_selftest ALL_FAIL=True. 3-way sync JSON.test==check.py sha8=2011f8a3, jl [L0,L1]->[L0,L1,L2.live], rationale 16->18. 注: check.py 由并发 shard A commit 906636cd6 扫入工作树, 本 commit 69aabb4c2 修 live_neg(HEAD 原为 pre-corruption 副本)+negative_selftest(HEAD 原旧版)+JSON. L2.live D 12->13, pending 83->82)
+
+### r2215 流水原文
+> r2215 流水原文见 daily_D_2026-12-05_r2215.md（r2215 LIVE-UPGRADE CellMap-001 加 L2.live + SPEC-FIX 通病A(通病A + SPEC-FIX ref cell_mapper 丢端口声明): trace e0039602@hfeg0plg85 mc661 ran Verilog sim, benchmark 提取简化成纯静态 regex 15 conds(a-o) 从不真编译; 候选产 regex-correct 但 Verilog 结构破损(未解析 cell/错端口)也过静态. SPEC-FIX: ref cell_mapper.py 原本丢掉 input/output/inout/wire/parameter 声明行(只重发 header+变换实例), 致 transformed_netlist.sv 不可编译(VCS PNDIID "Port not defined in IO declaration"); 修复=main() 保留原 body 声明行 verbatim. 非侵入包装 _check_static_impl(15 conds a-o 一字不动)+check_static 3-tuple+check_live(sess)+check() 兼容. check_live 在 .75 真 VCS R-2020.12 -full64 -sverilog 编译候选(跑 hidden B+visible A 各产 transformed_netlist)+simlib_base, 2 live conds: (p)B 编译 rc0+无 Error-[(所有映射 cell 解析到 simlib, 击败静态 regex 全过但 Verilog 结构破损桩) (q)cross-input A 编译 rc0+无 Error-[(击败 B-only-hardcode/passthrough 桩对 A 产破损). VCS 接受 Aether 导出 quirk(.vcc(inh_vcc) port-list 配合显式 IO 声明可编, 探针实测). live-neg=live_neg_typo_cell.py(transformed_netlist 实例行 inv_base->inv_baseX 但 result_map 仍写 inv_base, 静态 15/15 PASS, 真 VCS URMI Unresolved module inv_baseX rc255 -> live FAIL cond p). .75 端到端自验(hfhds201 VCS R-2020.12): ref static PASS(15)+live PASS(p/q: 26 modules 全 elaborate rc0, B+A 干净); live_neg static PASS(15)+live FAIL p(URMI); 5 static neg FAIL distinct. 3-way sync JSON.test==check.py sha8=68cd1338, jl [L0,L1]->[L0,L1,L2.live], rationale 15->17. 注: check.py/cell_mapper.py/live-neg 由并发 shard C commit 1cb82ae9b 扫入工作树, case JSON 由本 commit 723ee55de 独立提交. forge_fix_queue_D.tsv 空, pending=83. 下轮候选 SpiceClosureExtract(FineSim 闭包网表)/VerilogDriveFsmBlock(VCS 编译 stimulus.v)/NetlistChk/LibCell(SPICE deck w/ .measure 真跑 HSPICE 数值断言)
+
+### r2215 流水原文
+> r2215 流水原文见 daily_D_2026-12-05_r2215.md（r2215 LIVE-UPGRADE CellMap-001 加 L2.live + SPEC-FIX 通病A: trace e0039602@hfeg0plg85 mc661 ran Verilog sim, benchmark 简化成纯静态 regex 15 conds(a-o) 从不真编译. SPEC-FIX: ref cell_mapper.py main() 丢掉 body 的 input/output/inout/wire/parameter 声明行(只重发 header+变换实例), 致 transformed_netlist.sv 不可编译(VCS PNDIID "Port not defined in IO declaration"); 修复=保留原 body 声明行 verbatim. VCS 接受 Aether quirk(.vcc(inh_vcc) port-list 配显式 IO 声明可编, 探针实测 rc0). 非侵入包装 _check_static_impl(15 conds a-o 一字不动)+check_static 3-tuple+check_live(sess)+check() 兼容. check_live .75 真 VCS R-2020.12 -full64 -sverilog 编译候选(B+A 各产 transformed_netlist)+simlib_base, 2 live conds: (p)B rc0+无 Error-[(击败静态 regex 全过但 Verilog 结构破损桩) (q)cross-input A rc0+无 Error-[(击败 B-only-hardcode/passthrough 桩). live-neg=live_neg_typo_cell.py(实例行 inv_base->inv_baseX 但 result_map 仍 inv_base, 静态 15/15 PASS, 真 VCS URMI Unresolved module inv_baseX rc255 -> live FAIL p). .75 端到端自验: ref static PASS(15)+live PASS(p/q 26 modules 全 elaborate rc0); live_neg static PASS(15)+live FAIL p(URMI); 5 static neg FAIL distinct; negative_selftest ALL_FAIL=True. 3-way sync JSON.test==check.py sha8=68cd1338, jl [L0,L1]->[L0,L1,L2.live], rationale 15->17. 注: check.py/cell_mapper.py/live-neg 由并发 shard C commit 1cb82ae9b 扫入工作树, case JSON 由 commit 723ee55de 独立提交. L2.live D 11->12, pending 84->83)
+
+### r2213 流水原文
+> r2213 流水原文见 daily_D_2026-12-05_r2213.md（r2213 LIVE-UPGRADE GenSPv2-001 加 L2.live + SPEC-FIX 通病A: trace reedchen@hfeg0pkn004 mc=163 ran real FineSim 9 PVT corners(msg[143] all variants verified, user accepted DDGOA FineSim 模块仿真 GenSP.py v2 改造); benchmark 提取全静态 16 conds(a-p) regex 校验生成 deck 的变换 markers(.param pvintbus/sigmaflag/mis_flag / .tran sweep monte / .inc trtf/skew / .lib '...model.sp' CORNER / .temp tc / runscript bsub) 从不真跑 FineSim; 候选产 marker-correct 但仿真崩 deck(剥 .subckt DbusRcv1bit 定义, Xtop 引用未定义 subckt)也过静态. 非侵入包装 _check_static_impl(16 conds a-p 一字不动)+check_static 3-tuple+check_live(sess)+check() 兼容. check_live: 候选跑 hidden B(vintbus/normal/trtf + vintbus/mc/trtf)及可见 A(vintbus/normal/trtf, 跨输入 live 护栏)->build probe deck(剥离 .lib '/proj/...' PDK + .inc "../../template_sp/..." unreachable, 注入 .model nch nmos(level=1 vto=0.4 kp=200u) + .meas tran clkper trig/targ v(clk) val=0.5*pvcc, MC sweep monte=1000->3 加速)->.75 真 FineSim -mode spice 跑, 4 live conds q-t: q B TRTF deck rc0+SuccessfullyCompleted+无 fatal ERROR(击败剥 .subckt stub, FineSim "no reference ckt dbusrcv1bitb for xtop" fatal) / r B TRTF .mt0 含 \$DATA1+clkper 列头+数值数据行(真实 .meas 产出 clkper=3.0e-09, mt0 格式 \$DATA1/.TITLE/列头/数据行, _mt0_has_numeric 解析列头含 meas_name + 后续全数值行) / s B MC deck Finished N sweep runs+.mt0 含 mc_index 列(静态(g)只 regex .tran sweep monte, 此处断 MC 分析真执行 3 sweep runs, mc_index=1) / t 跨输入 live 护栏: A deck 也真跑 FineSim 干净通过+.mt0 clkper 数值(A clkper=2.0e-09; B-only-hardcode 桩产 B-golden deck 可仿真但 A deck 破损时静态(n)仅查字符串差异放行, live 抓获). SPEC-FIX(judge-layout): _resolve_assets_dir 加 BENCH_CASES_DIR/../assets/CASE fallback + inputs/ 子目录优先判定; run_one.sh judge 在 \$JUDGE/g1/g2/ 跑, 只复制 hidden/ + attachment basename(inputs/ 子目录的 A 输入 golden.sp/pvt.csv 的 cp 因 \$ASSETS_SRC/basename 路径不匹配而静默失败), 原 HERE/../../assets/CASE/inputs/ 在 judge scratch 不存在致 cond(b) not all A variants ran(0/10)假阴性; 修复后 BENCH_CASES_DIR(run_one.sh line 476 导出)=\$BENCH/.../cases -> ../assets/CASE = 真 assets dir(含 inputs/+hidden/), judge 可读真实 A+B fixtures. live-neg live_neg_strip_subckt.py: golden GenSP.py logic(完整 apply_mode/stress/mc/mea/pvt 变换, 输入相关, 过静态 a-p 含(n)跨输入 + (o)确定性) + 后处理剥 .subckt/.ends 块(静态 a-p 只 regex markers 不查 .subckt 定义, PASS static 16; 真跑 FineSim rc5 ERROR no reference ckt dbusrcv1bitb for xtop -> q FAIL). live_negative_selftest.py 落盘(golden static+live PASS / live_neg static PASS + live FAIL q). 验证(.75 hfhds201 FineSim V-2023.12-1, 探针 deck 实测): ref static PASS(16)+live PASS(q/r/s/t: B TRTF mt0 clkper=3.0e-09, B MC 3 sweep runs mc_index=1, A TRTF mt0 clkper=2.0e-09) / live_neg static PASS(16)+live FAIL q(rc5 no reference ckt dbusrcv1bitb); 4 static neg 全 FAIL distinct{b,d,n}(empty_shell->b / print_fixed_A->n / core_deleted->d / naive_passthrough->d); judge-layout 模拟(\$JUDGE/g1/g2 + BENCH_CASES_DIR) static+live 全 PASS. 3-way sync JSON.test==check.py sha=1407c10f, k_check 16->20, jl [L0,L1]->[L0,L1,L2.live], rationale 16->20. EDA-Flow-Bench commit 9d797886c)
+
+### r2212 流水原文
+> r2212 流水原文见 daily_D_2026-12-05_r2212.md（r2212 LIVE-UPGRADE SaNPTrannoiseFix-001 加 L2.live + SPEC-FIX 通病A: trace ming1w@hfeg0pkn005 跑 FineSim+PrimeSim HSPICE 验 SaNP 瞬态噪声 testbench 出 .tr0; benchmark 提取全静态 16 conds(a-p) spice_lint.py regex(.trannoise/.option mode/.option list/ARTIST/W range) 从不真跑; 候选产 lint-clean 但仿真崩 deck 也能过静态. SPEC-FIX: 3 fixture(A.sp/B.sp/Ap.sp) `xr1`->`r1` 电阻前缀 bug(X 前缀使 testbench 不可仿真=FineSim "no reference ckt 2.2k for xr1" fatal, 与 case 前提"修好能仿真"矛盾). 非侵入包装 _check_static_impl(16 conds a-p 不变)+check_static 3-tuple+check_live(sess)+check() 兼容. check_live: 候选跑 hidden B->out_B.sp, .75 真 FineSim -mode spice 跑, 4 live conds q-t: q rc0+SuccessfullyCompleted+无 fatal ERROR(击败 lint-clean 但仿真崩 deck) / r Starting+End Transient Noise Analysis(.trannoise 语义有效非 regex 通过) / s .fsdb 波形非空(trace .tr0 缺陷真波形交付) / t # time points>0. FineSim 实测坑: .option mode/DCON/noiseseed FineSim 全 warn-ignored(mode 必须用 CLI -mode spice 驱动; fmin 自动调; 输出文件名 -o 前缀无 .lis. infix 不一致, 改 grep markers+ls -la parse size field 4). live-neg live_neg_strip_model.py: golden logic + 剥 .model 卡(静态 lint defect1 用 model_ranges.json sidecar 不查 deck .model, PASS static 16; 真跑 FineSim rc5 ERROR can't find model for mosfet mn1 -> q FAIL). negative_selftest 契约修复(check 返回 False=FAIL 非 raise). live_negative_selftest.py 落盘. 验证(.75 hfhds201 FineSim V-2023.12-1): ref static PASS(16)+live PASS(q/r/s/t: fsdb 29582B, 4028 time points, transient noise ran, seed=2) / live_neg static PASS(16)+live FAIL q(rc5 unknown model); 5 static neg 全 FAIL distinct. 3-way sync JSON.test==check.py sha=8c966157, k_check 16->20, jl [L0,L1]->[L0,L1,L2.live], rationale 11->20, byte_sync refresh)
+
+### r2210 流水原文
+> r2210 流水原文见 daily_D_2026-12-05_r2210.md（r2210 LIVE-UPGRADE FinesimMcConvert-001 加 L2.live + SPEC-FIX 通病A: .75 probe 实测 FineSim REJECT .dc var gauss 0 1 N 语法("incomplete or unsupported sweep statement" = trace 原始报错), 静态 check 反校验此坏语法奖励不可跑 deck; 重写 ref converter 发 FineSim 真正接受的 MC 语法 .param mc_sigmaflag=agauss(0,1,3)+.param sigmaflag=base+mc_sigmaflag+.tran sweep monte=200, 同步改静态 conds d/g/q; 非侵入包装 check_live .75 真 FineSim MC 3 conds s-u(s 无 unsupported-sweep/语法错且.mt0非空 / t .mt0>=8行 monte真执行非nominal / u 测量输出跨run spread>0 捕 zero-sigma/var-mismatch); live-neg live_neg_zero_sigma.py agauss(0,0,3) 静态21 PASS/真跑 vout常数 std=0 FAIL u; ref probe 8 monte runs vout 9.9795e-01~9.9878e-01 std=3.0e-04 LIVE PASS)
+
+### r2039 流水原文
+> r2039 流水原文见 daily_D_2026-12-03_r2039.md（r2039 造题轮 WvTblSignalAnalyzeProduce-001 全green新case: 重大发现r2036/r2037"automount集群级失效"实为路径错误(cline session是目录<sid>/<sid>.messages.…
+
+### r2038 流水原文
+> r2038 流水原文见 daily_D_2026-12-03_r2038.md（r2038 造题轮 XrunUminqtStringizeFix-001 新case: 修claim源根因=load_all_shards扫4shard TSV(v3只含D漏判), touched_v4=5283全slug重滤得207 FRESH, cla…
+
+### r2037 流水原文
+> r2037 流水原文见 daily_D_2026-12-02_r2037.md（r2037 teeth-guard test_sha256 sync轮无新case: automount集群级失效持续第2轮(pkn+plg+.75本机全ls-OK/head-ENOENT, .75 MCP正常), top300 D-pure非pkn候选查…
+
+### r2036 流水原文
+> r2036 流水原文见 daily_D_2026-12-02_r2036.md（r2036 止损/teeth-guard spot-check轮无新case: eda_trace_20261202.log 1487 D-pure候选, top80逐条查FRESH得3可达候选(xexnd/b089y/5wc3r)但pkn集群automo…
+
+### r2035 流水原文
+> r2035 流水原文见 daily_D_2026-12-02_r2035.md（r2035 造题轮 PsijBatchDistProduce-001 sibling新case: 选9072c已有EdgeTimingDiffProduce-001+SelfRefTieProduce-001取不同subtask=msg86-113 PSI…
+
+### r2034 流水原文
+> r2034 流水原文见 daily_D_2026-12-02_r2034.md（r2034 造题轮 SelfRefTieProduce-001 sibling新case: 选9072c已有EdgeTimingDiffProduce-001取不同subtask=msg157-171自参考TIE, reframe纯stdlibself_r…
+
+### r2033 流水原文
+> r2033 流水原文见 daily_D_2026-12-02_r2033.md（r2033 止误/治理轮无新case交付: ayy5p cross-shard collision清理(B-owned characterization, 删D误建case JSON+deepread加头注) + jlxmh cross-domain de…
+
+### r2032 流水原文
+> r2032 流水原文见 daily_D_2026-12-02_r2032.md（r2032 造题轮 Mt0ContribRankProduce-001 sibling新case: 选1ic1t(shanliny mc3350 netlist)B shard已parked(spice_sim non-portable), 取不同subt…
+
+### r2031 流水原文
+> r2031 流水原文见 daily_D_2026-12-02_r2031.md（r2031 造题轮 Mt0PinJudgeProduce-001 sibling新case: 选wj4a9已有FsdbCutterFrontend-001(B shard)取不同subtask=mt0-pin-judge, reframe纯stdlibmt…
+
+### r2030 流水原文
+> r2030 流水原文见 daily_D_2026-12-02_r2030.md（r2030 造题轮 ConvPipelineAuditProduce-001 sibling新case: 选uz2b6已有NetlistTailStripProduce-001取不同subtask=转换管线产出目录审计, reframe纯stdlibcon…
+
+### r1977 流水原文
+> r1977 流水原文见 daily_D_2026-12-01_r1977.md（r1977 选料轮无新case交付: ukkn7 e0031668 mc=1627 台账claim REFUSED ukkn7已park=duplicate of SkillToAether-001 符合1-trace-1-case互斥 DEBT=0 WA…
+
+### r1826 流水原文
+> r1826 流水原文见 daily_D_2026-11-30_r1826.md（r1826 teeth-guard FULL live spot-check cycle6 round29 IOBufTune-001 + 9-case L2.live wiring audit确认r1825 gap为SelFigReport特例·D-pu…
+
+### r1825 流水原文
+> r1825 流水原文见 daily_D_2026-11-30_r1825.md（r1825 teeth-guard FULL live spot-check cycle6 round28 SelFigReport-001 修复latent L2.live gap(judge_layers=None+upload bug)·D-pure…
+
+### r1810 流水原文
+> r1810 流水原文见 daily_D_2026-11-30_r1810.md（r1810 DEDUP case级去重裁决轮9收口轮: 裁决3对D-D SAME_TRACE_SUBTASK全SUBTASK_KEEP——Pair221 CompressNetlist/CompressNetlistToggle + Pair234 Net…
+
+### r1808 流水原文
+> r1808 流水原文见 daily_D_2026-11-30_r1808.md（r1808 DEDUP 轮7: 3对D-D SAME_TRACE_SUBTASK全SUBTASK_KEEP, 6 case加subtask_id+sibling_cases metadata-only·test/prompt sha全UNCHANGED, …
+
