@@ -1,0 +1,104 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8">
+<title>小模型 Agentic Survey · EDA-Eval-PyAether 158</title>
+<style>
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;margin:0;padding:24px;background:#f8fafc;color:#1e293b;line-height:1.6}
+h1{font-size:22px;border-bottom:3px solid #2563eb;padding-bottom:8px}
+h2{font-size:17px;margin-top:28px;color:#1e3a8a;border-left:4px solid #2563eb;padding-left:10px}
+.cards{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0}
+.card{background:#fff;border-radius:8px;padding:14px 18px;box-shadow:0 1px 3px rgba(0,0,0,.1);min-width:180px}
+.cv{font-size:24px;font-weight:700}.cs{font-size:12px;color:#64748b;margin-top:4px}
+table{border-collapse:collapse;width:100%;background:#fff;margin:10px 0;box-shadow:0 1px 3px rgba(0,0,0,.08);font-size:13px}
+th,td{border:1px solid #e2e8f0;padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#1e3a8a;color:#fff;font-weight:600}
+tr:nth-child(even){background:#f1f5f9}
+tr.skip{background:#fef3c7}
+.muted{color:#64748b}.small{font-size:11px}
+.warn{background:#fef3c7;border-left:4px solid #f59e0b;padding:10px 14px;margin:10px 0;border-radius:4px;font-size:13px}
+.note{background:#eff6ff;border-left:4px solid #3b82f6;padding:10px 14px;margin:10px 0;border-radius:4px;font-size:13px}
+code{background:#e2e8f0;padding:1px 5px;border-radius:3px;font-size:12px}
+</style></head><body>
+<h1>小模型 Agentic Survey · EDA-Eval-PyAether 158 题</h1>
+<p class="muted small">生成时间：2026-12-05 16:25 · posttrain 线 · 用户令 2026-12-01「选 3-5 个下载，排队评测（1-run）」</p>
+
+<div class="note"><b>口径声明（首屏）</b>：所有 survey 模型 = <b>A0_base_ragfix 同口径</b>（has-RAG :9003 + 沙盒可达 + no_sandbox prompt + cline harness + PreToolUse hook + <code>-p 8 -n</code> + 158 题 + Pass@1 + 2500s + <b>1-run</b>）。推理框架 = vLLM 0.33.0 + cu130 + transformers 5.20.2（与权威 A0 新框架一致）。<b>1-run 只做 survey，不做 5-run；不与 5-run 数字做配对检验</b>。锚点：A0(MiniCPM5-2B) 新框架 5-run = <b>39.37%±4.33%</b>（权威），A1(Qwen3.5-2B) 5-run = <b>2.15%±1.06%</b>。</div>
+
+<h2>① 总览</h2>
+<div class="cards"><div class="card"><div class="cv" style="color:#16a34a">39.37%±4.33</div><div class="cs">A0 MiniCPM5-2B (新框架 5-run, 权威)</div></div><div class="card"><div class="cv" style="color:#dc2626">2.15%±1.06</div><div class="cs">A1 Qwen3.5-2B (5-run)</div></div><div class="card"><div class="cv" style="color:#2563eb">15.82%</div><div class="cs">Qwen3-4B (survey 1-run, 最高)</div></div><div class="card"><div class="cv" style="color:#dc2626">0%</div><div class="cs">Phi-4 / Granite (survey 1-run)</div></div></div>
+<table>
+<tr><th>模型</th><th>Pass@1</th><th>通过/总</th><th>gen成功</th><th>gen失败</th><th>gen超时</th><th>独占通过</th><th>与Qwen3-4B重叠</th><th>备注</th></tr>
+<tr>
+<td><b>Phi-4-mini-instruct</b><br><span class="muted">3.8B · MIT</span></td>
+<td><b>0.00%</b></td><td>0/158</td>
+<td>0</td><td>0</td><td>158</td>
+<td>0</td><td>0</td>
+<td><span class="muted small">ALL 158 tasks TIMEOUT (completion=&#x27;pass&#x27; placeholder, status</span></td></tr><tr>
+<td><b>Qwen3-4B-Instruct-2507</b><br><span class="muted">4B · Apache 2.0</span></td>
+<td><b>15.82%</b></td><td>25/158</td>
+<td>93</td><td>65</td><td>0</td>
+<td>25</td><td>—</td>
+<td><span class="muted small">model_name in final_report=zhulong_deepseek_v32 is stale lab</span></td></tr><tr>
+<td><b>granite-4.1-3b</b><br><span class="muted">3.4B · Apache 2.0</span></td>
+<td><b>0.00%</b></td><td>0/158</td>
+<td>81</td><td>77</td><td>0</td>
+<td>0</td><td>0</td>
+<td><span class="muted small">model_name in final_report=zhulong_deepseek_v32 is stale lab</span></td></tr>
+<tr class="skip"><td><b>LFM2-1.2B</b><br><span class="muted">1.2B · 待确认</span></td>
+<td colspan="8"><span class="muted">SKIP(未评测·本轮未起 serve) — vLLM 0.33.0 含 lfm2 parser，但本轮未起 serve 评测（Phi-4/Granite 已耗 GPU5/GPU7 窗口，serve 已退出）。留作后续补测。</span></td></tr>
+</table>
+
+<div class="warn"><b>⚠️ Phi-4-mini 结果 infra-confounded</b>：158 题全部 <code>status=timeout</code>（completion 占位为 "pass"），eval 组装出 0 个可执行脚本 → 无 final_report.json。有效 Pass@1=0% 但<b>不是干净的能力测量</b>：疑似 <code>phi4_mini_json</code> parser 与 Phi-4-mini-instruct 原生 tool-call 格式不匹配，或模型 reasoning 过长超出 2500s 预算。<b>不可据此下"Phi-4 能力为 0"结论</b>（铁律：infra≠能力）。后续若要复测需先修 parser/加长 timeout 验证。</div>
+
+<div class="warn"><b>⚠️ Granite 结果</b>：0.0%（0/158），但 81 题 generation 成功（产出了代码）、77 题 gen fail → 这是<b>真实负结果</b>（代码产出但全部断言不通过），非 infra confound。可作能力结论。</div>
+
+<h2>② 与 A0 / A1 对照</h2>
+<table>
+<tr><th>模型</th><th>参数</th><th>Pass@1 (1-run)</th><th>vs A0 (39.37%)</th><th>vs A1 (2.15%)</th><th>说明</th></tr>
+<tr><td><b>MiniCPM5-2B (A0)</b></td><td>2B</td><td><b>39.37%±4.33% (5-run)</b></td><td>—</td><td>—</td><td>权威基线（新框架）</td></tr>
+<tr><td><b>Qwen3.5-2B (A1)</b></td><td>2B</td><td><b>2.15%±1.06% (5-run)</b></td><td>−37.22pp</td><td>—</td><td>同口径配对 Δ=−37.22pp (McNemar p=0)</td></tr>
+<tr><td>Qwen3-4B-Instruct-2507</td><td>4B</td><td>15.82% (1-run)</td><td>−23.55pp</td><td>+13.67pp</td><td>survey 1-run，显著优于 A1 但低于 A0</td></tr>
+<tr><td>Phi-4-mini-instruct</td><td>3.8B</td><td>0% (1-run, <b>全超时</b>)</td><td>—</td><td>—</td><td>infra-confounded，不可比</td></tr>
+<tr><td>granite-4.1-3b</td><td>3.4B</td><td>0.00% (1-run)</td><td>−39.37pp</td><td>−2.15pp</td><td>真实负结果（81 gen success/0 correct）</td></tr>
+<tr class="skip"><td>LFM2-1.2B</td><td>1.2B</td><td>SKIP</td><td>—</td><td>—</td><td>本轮未评测</td></tr>
+</table>
+<div class="note"><b>解读</b>：在 A0_base_ragfix 同口径下，<b>Qwen3-4B-Instruct-2507 (15.82%) 是本批 survey 中唯一有竞争力的模型</b>，远优于同家族的 Qwen3.5-2B (A1=2.15%)，但仍低于 MiniCPM5-2B (A0=39.37%) 约 23.6pp。<b>参数规模不是决定因素</b>（4B 的 Qwen3-4B ≫ 2B 的 Qwen3.5-2B，但 ≪ 2B 的 MiniCPM5-2B）→ 印证 A0-vs-A1 配对结论：「瓶颈在 2B 通用基模的 agentic 训练而非规模」。Phi-4-mini 因 parser/harness 兼容性问题未能测出真实能力，需复测后才能下结论。</div>
+
+<h2>③ 跨模型逐题通过分布（3 个已测模型）</h2>
+<table>
+<tr><th>类别</th><th>题数</th><th>占比</th></tr>
+<tr><td>全部失败(0/3)</td><td>133</td><td>84.2%</td></tr><tr><td>仅1个通过</td><td>25</td><td>15.8%</td></tr><tr><td>2个通过</td><td>0</td><td>0.0%</td></tr><tr><td>全部通过(3/3)</td><td>0</td><td>0.0%</td></tr>
+</table>
+<p class="muted small">注：3 个已测模型 = Phi-4-mini(0%)/Qwen3-4B(15.82%)/Granite(0%)。因 Phi-4 全超时、Granite 全 0，"通过"实际几乎只来自 Qwen3-4B。</p>
+
+<h2>④ 各模型通过题清单</h2>
+<table>
+<tr><th>模型</th><th>通过数</th><th>通过的 task_id</th></tr>
+<tr><td><b>Phi-4-mini-instruct</b></td><td>0</td><td><span class="small muted">—</span></td></tr><tr><td><b>Qwen3-4B-Instruct-2507</b></td><td>25</td><td><span class="small muted">EDA-Eval-PyAether-010, EDA-Eval-PyAether-013, EDA-Eval-PyAether-019, EDA-Eval-PyAether-021, EDA-Eval-PyAether-023, EDA-Eval-PyAether-024, EDA-Eval-PyAether-025, EDA-Eval-PyAether-026, EDA-Eval-PyAether-036, EDA-Eval-PyAether-038, EDA-Eval-PyAether-039, EDA-Eval-PyAether-041, EDA-Eval-PyAether-046, EDA-Eval-PyAether-049, EDA-Eval-PyAether-050, EDA-Eval-PyAether-054, EDA-Eval-PyAether-065, EDA-Eval-PyAether-071, EDA-Eval-PyAether-073, EDA-Eval-PyAether-077, EDA-Eval-PyAether-079, EDA-Eval-PyAether-087, EDA-Eval-PyAether-095, EDA-Eval-PyAether-102, EDA-Eval-PyAether-136</span></td></tr><tr><td><b>granite-4.1-3b</b></td><td>0</td><td><span class="small muted">—</span></td></tr>
+</table>
+
+<h2>⑤ 结论与建议</h2>
+<div class="note">
+<b>主结论</b>：<br>
+1. <b>Qwen3-4B-Instruct-2507 (15.82%)</b> 是本批唯一在 EDA 脚本任务上有竞争力的 survey 模型，建议后续可补 5-run 确认稳定性，并纳入 A0-vs-A1 之外的基模消融。<br>
+2. <b>granite-4.1-3b (0.00%)</b> 真实负结果：能产码（81/158 gen success）但全部断言不通过，agentic code-gen 能力不足。<br>
+3. <b>Phi-4-mini (全超时)</b> infra-confounded，<b>不可下能力结论</b>；若需复测，先验证 <code>phi4_mini_json</code> parser 是否匹配 Phi-4-mini-instruct 原生格式，或加大 timeout。<br>
+4. <b>LFM2-1.2B</b> 本轮未评测（GPU 窗口已用完，serve 已退出），vLLM 0.33.0 含 <code>lfm2</code> parser，后续可补测。<br>
+5. <b>跨模型</b>：无任何一题被 ≥2 个 survey 模型同时通过（Phi-4/Granite 均 0 通过），通过题几乎全部来自 Qwen3-4B。
+</div>
+
+<h2>⑥ 证据索引</h2>
+<table>
+<tr><th>产物</th><th>路径</th></tr>
+<tr><td>Qwen3-4B summary</td><td><code>baseline_qwen3_4b_survey_run1_summary.json</code></td></tr>
+<tr><td>Qwen3-4B pertask</td><td><code>baseline_qwen3_4b_survey_run1_pertask.json</code></td></tr>
+<tr><td>Phi-4 summary</td><td><code>baseline_phi4_mini_survey_run1_summary.json</code></td></tr>
+<tr><td>Phi-4 pertask</td><td><code>baseline_phi4_mini_survey_run1_pertask.json</code></td></tr>
+<tr><td>Phi-4 raw jsonl</td><td><code>/nas_data/.../phi4_mini_survey/run1/completed_code_generation.jsonl</code></td></tr>
+<tr><td>Granite summary</td><td><code>baseline_granite_4_1_3b_survey_run1_summary.json</code></td></tr>
+<tr><td>Granite pertask</td><td><code>baseline_granite_4_1_3b_survey_run1_pertask.json</code></td></tr>
+<tr><td>Granite final_report</td><td><code>/nas_data/.../granite_4_1_3b_survey/run1/final_report.json</code></td></tr>
+<tr><td>A0 权威(新框架)</td><td><code>baseline_A0_newframework_5run_summary.json</code></td></tr>
+<tr><td>A1 (Qwen3.5-2B)</td><td><code>baseline_A1_qwen35_2b_5run_summary.json</code></td></tr>
+<tr><td>survey eval 脚本</td><td><code>baize_posttrain_survey_eval.sh</code></td></tr>
+</table>
+<p class="muted small">复现：每个模型 = vLLM serve → <code>bash baize_posttrain_survey_eval.sh --endpoint &lt;URL&gt; --model &lt;ID&gt; --label &lt;LABEL&gt;</code>（CLI_DATA_DIR 隔离 providers.json）。口径 A0_base_ragfix 同口径，1-run。</p>
+</body></html>

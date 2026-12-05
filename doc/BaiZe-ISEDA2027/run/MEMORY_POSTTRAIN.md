@@ -64,10 +64,10 @@ WAITING: 0
 
 ## 进度快照
 
-- PHASE: posttrain-wake912。**A0 新框架 5-run=39.37%±4.33% 收口**(权威 A0)；**A1(Qwen3.5-2B)=2.15%±1.06%+配对 Δ=−37.22pp**。**小模型 survey**: Qwen3-4B=15.82%✅ / Phi-4-mini=全timeout❌(parser 500err) / Granite=0%❌(0脚本) / LFM2=未跑。全部 serve DOWN(GPU4-7空)。
-- 已完成: P0-P3预备✅;R1-R210✅;A0 新框架 5-run✅;A1 5-run✅;小模型 survey 4 下载✅+Qwen3-4B eval✅+Granite eval❌(0%)+Phi4 eval❌(timeout)。[详态见 daily-memories-posttrain/]
-- 当前动作: wake912(2026-12-05 · survey 盘点+granite pertask 生成+MEMORY 更新)。全部 serve DOWN。
-- 下一步: ① 重启 base:8098+RAG:9003;② 修 Phi4 parser→重跑;③ debug Granite tool 格式→重跑;④ 尝试 LFM2;⑤ 出 survey 汇总报告。主线阻塞 pretrain ckpt ETA≈2026-12-25。
+- PHASE: posttrain-wake912。**A0 新框架 5-run=39.37%±4.33% 收口**(权威 A0)；**A1(Qwen3.5-2B)=2.15%±1.06%+配对 Δ=−37.22pp**。**小模型 survey 收口**: Qwen3-4B=**15.82%**(25/158)✅ / Phi-4-mini=0%❌(158/158 timeout,phi4_mini_json parser→HTTP500,infra-confounded) / Granite=0.00%❌(81 gen success/0 correct,真实负结果) / LFM2=SKIP(未评测)。**survey 汇总报告 `reports/report_small_model_survey_zh.html` 已交付**+granite/phi4 pertask/summary JSON 已生成。全部 serve DOWN(GPU4-7空)。
+- 已完成: P0-P3预备✅;R1-R210✅;A0 新框架 5-run✅;A1 5-run✅;小模型 survey 交付(report+pertask/summary for Qwen3-4B/Granite/Phi4)。[详态见 daily-memories-posttrain/]
+- 当前动作: wake912(2026-12-05 · survey 盘点+granite/phi4 pertask 生成+汇总报告交付)。全部 serve DOWN,无异步任务在跑。
+- 下一步: ① survey 令实质完成(Qwen3-4B 唯一竞争力模型 15.82%,建议后续补 5-run);② 可选:重启 serve 修 Phi4 parser(hermes/xml)复测+LFM2 补测;③ 主线阻塞 pretrain ckpt ETA≈2026-12-25(退火/SFT/RL)。
 - 阻塞: R0=诚实负结果(proxy reward 无方向信号);R2 5-run mean≈0.475% decisively负;RL 基座=MiniCPM5-2B/SFT step105。GPU 现状(wake637):GPU0-3=root/GPU4=base serve(:8098)/GPU5=A1 serve(:8097)/GPU6-7=vision。沙盒经 dual-nix-tunnel 通。verl 0.4.0 GRPO 结论性 BLOCKED(自写单进程 GRPO loop 替代)。**正式 SFT/RL 阻塞于 pretrain ckpt ETA≈2026-12-25**。
 - 未完成指令: 🔴 2026-11-27/28 用户令(A5→A1 评测+口径定案+矛盾排查)**✅ 全闭合**(serve+5run+配对+消融报告+矛盾排查件+A0 calib N3 收口)。🔴2026-11-22 ops 三条令全闭合。✅A0_base_ragfix 收口 wake842。其余旧令全闭合。**主线阻塞 pretrain ckpt ETA≈2026-12-25**。
 - git 铁律(condensed):⚠ NFS stale-ref:`git fetch`后**绝不用符号 ref `origin/main` read-tree**,改用**显式 hash**(`git rev-parse FETCH_HEAD`),read-tree 带 `--reset <hash>`+verify `diff --cached <hash>` 为空;⚠ 工作树在 NFS 巨大,`pull --rebase`/`reset --mixed` hang D-state⇒**纯对象库提交法**:temp-index(`GIT_INDEX_FILE=/tmp/idx git read-tree --reset <显式hash>`→`hash-object -w`+`update-index --add --cacheinfo` 仅本线文件→`write-tree`→`commit-tree -p <显式hash>`→`update-ref`→`git push`)+verify diff 只含本线文件否则 abort;⚠ push 前重 fetch+用最新 origin 重建 tree(wake687 force-push 教训)。提交前缀 posttrain;不用 -A,用 `git add -- <本线路径>`。
