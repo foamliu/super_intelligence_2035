@@ -1,6 +1,6 @@
 {
   "audit_time": "2026-12-05T15:20:00+08:00",
-  "head": "20e48451c",
+  "head": "6b3da3b6b",
   "rounds": [
     {
       "round": 1,
@@ -326,6 +326,19 @@
       "old_status": "MIXED",
       "new_status": "MIXED",
       "note": "r25 收口 22.06%·MIXED(1 Lite-500 触及 FsdbVerdiInteg-001·1 check.py)"
+    },
+    {
+      "round": 26,
+      "start_commit": "1500f573a1",
+      "end_commit": "6b3da3b6b",
+      "start_ts": "2026-12-05T07:37:10Z",
+      "end_ts": "2026-12-05T16:31:00Z",
+      "total_commits": 86,
+      "lite_touch_commits": 60,
+      "le_lite_count": 0,
+      "old_status": "MIXED",
+      "new_status": "MIXED",
+      "note": "r26 收口 22.02%·MIXED(60 Lite-500 触及 commit·35 check.py 改·1 verdict 翻转 GdsRectGen-001·0 FUSE·status 重建因 run_one.sh cd-judge bug)"
     }
   ],
   "clean_count": 4,
