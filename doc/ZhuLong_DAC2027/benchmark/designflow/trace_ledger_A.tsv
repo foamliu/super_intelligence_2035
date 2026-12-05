@@ -1178,3 +1178,4 @@ agent_beb2be1c-7d85-43e4-bfe9-008551aa0cbc	wellesc	hfeg0pkn005	484	digital	case	
 1796351985470_zn6pe.messages.json	e0046951	hfeg0plg106	79	verification	parked		2026-12-05 14:39	orchestration: U#0 3-step sim workflow pull-avc/run/analyze, depends on workspace.cxmt.com URL access, multi-step not single-produce
 1796281837942_gdnbf.messages.json					case	EDA-Eval-DesignFlow-NetlistCellReplaceProduce-001	2026-12-05 14:40	
 1796281837942_zg3ns.messages.json					parked		2026-12-05 14:41	skill-runner invoked 3x (lp6bug); 218 msgs sprawling LPDDR6 regression debug — not clean single-produce; parked
+1796095322256_v8d2u.messages.json	dingshuoz	hfeg0plg53	11	digital	case	EDA-Eval-DesignFlow-SimStimuliComboGenProduce-001	2026-12-05 15:21	
