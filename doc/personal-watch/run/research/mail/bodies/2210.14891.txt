@@ -1,0 +1,16 @@
+Dear Dr. Caballero,
+
+I am Yang Liu, a researcher working on LLM pretraining and agents; you can find my work at https://foamliu.github.io/.
+
+We are pretraining a ~2B model and want to extrapolate loss and downstream behavior from early checkpoints. Your smoothly broken power law is attractive because it captures the double-descent and sharp inflections that plain power laws cannot, yet our early checkpoints sit far below the break. I would value your view on three points:
+
+1. How many anchor points, and how close to the break region, are needed before the BNSL parameters become identifiable and extrapolation is trustworthy? Does including the break materially change the fit versus fitting only the low-loss tail?
+
+2. For a downstream metric that is flat then shows a sharp inflection (your arithmetic / "emergence" case), can BNSL predict the inflection from the flat regime alone, or only once an anchor point passes it? This decides whether we can use it to early-stop or to justify continuing a run.
+
+3. With limited compute for fitting, do you recommend one BNSL per task, or a shared functional form with task-specific parameters?
+
+Thank you for your time.
+
+Best regards,
+Yang Liu

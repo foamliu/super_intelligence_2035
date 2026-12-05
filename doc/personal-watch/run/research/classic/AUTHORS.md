@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-06 03:1x · r352b · 03:00 时窗伪重试补充）**：作者 **615** 人（编号最大 **615**）· X 已核验 **229**（本轮 **+2**：`@ethanCaballero`〔`x.com/ethancaballero` `200`，`og:title`=`Ethan Caballero (@ethanCaballero) on X`，bio=`ML @Mila_Quebec ; previously @GoogleDeepMind` ⇒ 姓名+机构一致〕；`@yukangchen_`〔本人主页 `yukangchen.com` 外链 `twitter.com/yukangchen_` + `x.com/yukangchen_` `200`，`og:title`=`Yukang Chen (@yukangchen_) on X`；`@YukangChen`〔3 followers〕/`@yukang_chen`〔0 followers〕经核非本人不认定〕）· 已发信 **275**（台账 #1–#275；本轮 **+1**：#275 Ethan Caballero 英文正文 195 词〔BNSL `2210.14891`，B 轨 #651，一作 / Mila·McGill，A 级 `ethan.caballero@mila.quebec`〔PDF 首页明文〕，`SENT OK 03:13:27`；今日 **3/12**〕）· 实质回信 **10 封 / 9 位作者**（发出口径 10/275 ≈3.64%；IMAP 只读 INBOX **89**，`SINCE 05-Dec-2026` = **12** 均已知〔含 [89] Muennighoff 回信已记〕⇒ **0 新实质回信、0 新退信**；退信 **18**；累计 实质10+自动1+退信18+无应答32+未到期214=275 ✔）· 本轮新增 2 人（Ethan Caballero / Yukang Chen）
 > **当前计数（2026-12-06 03:0x · r352）**：作者 **613** 人（编号最大 **613**）· X 已核验 **227**（本轮 **+1**：`@rogerio_bonatti`〔本人主页外链 `twitter.com/rogerio_bonatti` + `x.com/rogerio_bonatti` `200`，`og:title`=`Rogerio Bonatti (@rogerio_bonatti) on X`，bio=`AI researcher @microsoft (LLMs, agents 🤖), PhD @CMU_Robotics` 双源〕；Qian Liu / Xiaosen Zheng 未定位本人主页与 X ⇒ 未找到 X，不猜）· 已发信 **274**（台账 #1–#274；本轮 **+1**：#274 Qian Liu 中文正文〔RegMix `2407.01492`，B 轨 #648，共同一作 / Sea AI Lab，A 级 `liuqian.sea@gmail.com`〔PDF 首页明文〕，`SENT OK`；今日 **2/12**〕）· 实质回信 **10 封 / 9 位作者**（发出口径 10/274 ≈3.65%；送达口径 10/256 ≈3.91%；**本轮新增 1 封实质回信**：Niklas Muennighoff〔OctoPack `2308.07124`，#261〕→ 指向 GitHub issue #34 并逐题内联作答；IMAP 只读 INBOX **89**，`SINCE 04-Dec-2026` = **14** ⇒ 除该回信外均为已知营销/CI/账单；退信 **18**；累计 实质10+自动1+退信18+无应答32+未到期213=274 ✔）· 本轮新增 3 人（Rogerio Bonatti / Qian Liu / Xiaosen Zheng）
 > **当前计数（2026-12-06 00:0x · r351）**：作者 **610** 人（编号最大 **610**）· X 已核验 **226**（本轮 **+1**：`@junxian_he`〔`x.com/junxian_he` `200`，`og:title`=`Junxian He (@junxian_he) on X` ⇒ 姓名一致〕；Jiasheng Ye 的 `@JiashengYe` 0 followers / 2026-08 新建、无 bio ⇒ 不认定；Chang Ma 未定位可确认 handle ⇒ 未找到 X，不猜）· 已发信 **273**（台账 #1–#273；本轮 **+1**：#273 Junxian He 中文正文〔AgentBoard `2401.13178`，B 轨 #647，末位资深作者 / HKUST，A 级 `junxianh@cse.ust.hk`〔本人主页 `mailto:` 明文〕，`SENT OK`；今日 **1/12**〕）· 实质回信 **9 封 / 8 位作者**（发出口径 9/273 ≈3.30%；送达口径 9/249 ≈3.61%；IMAP 只读 INBOX **88**，`SINCE 05-Dec-2026` = **11**：2 封营销〔Supervisely / Ollama〕+ 8 封 GitHub CI 通知 + 1 封医院账单〔`ufh_collection@notice-tmp.ufh.com.cn`〕⇒ **0 新实质回信、0 新退信**；退信 **18**；累计 实质9+自动1+退信18+无应答32+未到期213=273 ✔）· 本轮新增 3 人（Jiasheng Ye / Chang Ma / Junxian He）
 > **当前计数（2026-12-05 18:0x · r349）**：作者 **604** 人（编号最大 **604**）· X 已核验 **225**（本轮 **+1**：`@AndreaBanino`〔`x.com/AndreaBanino` `200`，`og:title`=`Andrea Banino (@AndreaBanino) on X`，bio=`I work at @DeepMind, I'm a machine learning researcher working on artificial general intelligence...` ⇒ 姓名 + 机构一致〕；Charles Blundell 的 `@charlesblundell` 虽 `200` 但仅 8 followers、无机构 bio ⇒ **待核不认定**；Tim Salimans 的 `x.com/tim_salimans` 实测 **404**、个人站点 `timsalimans.com` `000`/GitHub Pages `Site not found` ⇒ **未找到 X，不猜**）· 已发信 **271**（台账 #1–#271；本轮 **+1**：#271 Andrea Banino 意大利语问候 + 英文正文〔PonderNet `2107.05407`，B 轨 **#639**，一作，A 级 PDF 明文 `abanino@deepmind.com`，199 词，`SENT OK 18:02:29`〕；今日 **10/12**；Tim Salimans 已于 #137〔CFG `2207.12598`〕发过 ⇒ 同作者 ≤1，本论文不再发）· 实质回信 **9 封 / 8 位作者**（送达口径 9/249 ≈3.61%；IMAP 只读 INBOX **93**，`SINCE 04-Dec-2026` = **12**：已知 #82 退信 + 阿里云备案 + Supervisely/Ollama 两封营销 + 8 封 GitHub CI 通知〔`notifications@github.com`，非回信、非退信〕⇒ **0 新实质回信、0 新退信**；退信 **18**；累计 实质9+自动1+退信18+无应答32+未到期211=271 ✔）· 本轮新增 3 人（Andrea Banino / Charles Blundell / Tim Salimans）
@@ -8493,3 +8494,29 @@
 | X 账号 | 未找到（未定位本人主页 / 账号 ⇒ 不猜） |
 | 状态 | **待跟踪**（有 A 级邮箱；本轮未发，避免同论文同窗重复——RegMix 已发一作 Qian Liu） |
 | 备注 | `语言=中文(判据=拼音姓名族属 + SMU)`。价值点：RegMix 共同一作，数据配比回归方法论；serves **data / pretrain**。 |
+
+### 614. Ethan Caballero
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ethan Caballero |
+| 机构 | **Mila · McGill University**（BNSL 一作 `2210.14891`，PDF 首页上标；X bio 自述 `ML @Mila_Quebec ; previously @GoogleDeepMind`） |
+| 代表论文 | **Broken Neural Scaling Laws**（`2210.14891`，B 轨 **#651**，一作，ICLR 2023）；scaling law 函数形式 / 预训练外推方向 |
+| 邮箱 | **ethan.caballero@mila.quebec**（A 级：PDF 首页明文，2026-12-06 实测 PDF `200` / `pdftotext` 可解析）；备 **ethan.victor.caballero@gmail.com**（PDF 明文） |
+| 主页 | 未定位可靠本人主页（`ethancaballero.github.io` 实测 `200` 但无 `og:title`/身份佐证 ⇒ 不认定；不猜） |
+| X 账号 | **@ethanCaballero**（`x.com/ethancaballero` `200`，`og:title`=`Ethan Caballero (@ethanCaballero) on X`，`og:description`=`ML @Mila_Quebec ; previously @GoogleDeepMind` ⇒ 姓名 + 机构一致） |
+| 状态 | **已发信**（**#275**，2026-12-06 03:13:27，BNSL `2210.14891`，英文正文 195 词，`SENT OK`） |
+| 备注 | `语言=英文(判据=英语姓名族属 Ethan Caballero + 加拿大 McGill/Mila)`。价值点：smoothly broken power law 可建模双下降非单调与算术「涌现」延迟拐点，对 2B 主线早期 ckpt 外推 loss/下游、数据配比与规模决策有直接借鉴；serves **pretrain / zhulong / data**。 |
+
+### 615. Yukang Chen（陈宇康 / 陈昱康 义项待核）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yukang Chen（拼音姓名族属 ⇒ 若发信应用中文；具体汉字本线未核，不臆断） |
+| 机构 | **The Chinese University of Hong Kong (CUHK)**（LongLoRA 一作 `2309.12307`，PDF 上标 1；本人主页并提 CUHK / MIT） |
+| 代表论文 | **LongLoRA: Efficient Fine-tuning of Long-Context Large Language Models**（`2309.12307`，B 轨 **#652**，一作，ICLR 2024）；长上下文高效微调方向 |
+| 邮箱 | **chenyukang2020@gmail.com**（A 级：本人主页 <https://yukangchen.com/> `mailto:` 明文，2026-12-06 实测 `200` / 52,247 B） |
+| 主页 | <https://yukangchen.com/>（`200`，`<title>`=`Yukang Chen \| Homepage`，页内提 LongLoRA ×18 / CUHK / MIT / Ph.D；google scholar `6p0ygKUAAAAJ`） |
+| X 账号 | **@yukangchen_**（双源：本人主页外链 `twitter.com/yukangchen_` + 代理抓 `x.com/yukangchen_` `200`，`og:title`=`Yukang Chen (@yukangchen_) on X`；⚠️ `@YukangChen`〔3 followers〕/ `@yukang_chen`〔0 followers〕经核非本人，不认定） |
+| 状态 | **待跟踪**（有 A 级邮箱 + 已核 X；本轮已发 Caballero，未发，可下轮按长上下文选题发） |
+| 备注 | `语言=中文(判据=拼音姓名族属 Yukang Chen + 香港中文大学 CUHK)`。价值点：S²-Attn（训练稀疏、推理稠密）+ 可训练 embedding/norm 的改进 LoRA，Llama2 7B 4k→100k 单 8×A100，对 2B 主线长上下文阶梯与多模态长上下文有直接借鉴；serves **pretrain / vision / harness**。 |

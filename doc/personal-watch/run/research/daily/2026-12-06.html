@@ -146,8 +146,29 @@
   <p>⚠️ <b>跨线事故已修复</b>：<code>0451cb92dd vision auto-commit</code>（00:42）回退了 r351/r351b 的 research 产物 13 文件（-442 行）；本轮 <code>git pull --rebase</code> 后用 <code>git checkout 081edfac38 -- &lt;research 路径&gt;</code> 全量恢复（diff vs r351b = 空），并在其上继续 r352。</p>
 </div>
 
+<h3 class="sec">r352b · 03:1x 伪重试补充（B 轨 +2 / 作者网 +2 / 发信 +1）</h3>
+<div class="card small">
+  <p><b>说明</b>：本轮为 03:00 时窗<b>伪重试</b>（loop <code>FATAL_RE</code> 误命中；r352 已于 03:0x 完成并 push <code>8029b54f65</code>）。A 轨今日已 <b>5/5</b> 满 ⇒ 不新收；本窗尾补充 B 轨 +2 与 1 封请教信，<b>不重复</b> r352 已完成的采集/发信。</p>
+  <p><b>B 轨 +2</b>（#651–#652）：</p>
+  <ul>
+    <li><b>Broken Neural Scaling Laws</b>（arXiv <a href="https://arxiv.org/abs/2210.14891">2210.14891</a>，ICLR 2023；OpenAlex 被引 <b>139</b>〔如实标注，疑收录滞后；&lt;500 按「奠基/方法论常青」收〕）— smoothly broken power law 函数形式，可拟合/外推 DNN scaling，能表达<b>双下降</b>非单调转折与算术「涌现」的<b>延迟尖锐拐点</b>。归属 <b>pretrain / zhulong / data</b>。</li>
+    <li><b>LongLoRA</b>（arXiv <a href="https://arxiv.org/abs/2309.12307">2309.12307</a>，ICLR 2024；被引 <b>753</b>）— <b>S²-Attn</b> 训练稀疏注意力 + 可训练 embedding/norm 的改进 LoRA，Llama2 7B 4k→100k / 70B→32k（单 8×A100），附 LongAlpaca。归属 <b>pretrain / vision / harness</b>。</li>
+  </ul>
+  <p>三证 abs+OpenAlex+PDF 均 <code>200</code>（PDF 3,644,353 / 1,168,784 B 均 &lt;5MB，<code>pdftotext</code> 15,747 / 11,096 词）；2 ID 标题级查重 0 命中。<b>作者网 +2</b> = #614 Ethan Caballero（X 已核 <code>@ethanCaballero</code>，bio「ML @Mila_Quebec；prev @GoogleDeepMind」）/ #615 Yukang Chen（X 已核 <code>@yukangchen_</code>，由本人主页外链确认）。<b>发信 +1</b> = #275 Ethan Caballero（BNSL，英文正文 195 词，<code>ethan.caballero@mila.quebec</code>，<code>SENT OK 03:13:27</code>）。</p>
+  <p><b>回信</b>：IMAP 只读 INBOX <b>89</b>，<code>SINCE 05-Dec</code> = <b>12</b> 均已知（含 [89] Muennighoff 回信已记）⇒ <b>0 新实质回信 / 0 新退信</b>。累计实质回信 <b>10 封 / 9 人 ≈3.64%</b>（发出口径 10/275）。</p>
+  <p><b>对各线的可执行建议（本窗）：</b></p>
+  <ul>
+    <li><b>pretrain</b>：① 用 BNSL 在 2B 主线<b>早期 ckpt</b> 上拟合 loss→iter 曲线，量化「距 break 多远才可信」并据此给 ETA/续训判据；② 长上下文阶梯可试 LongLoRA 的 S²-Attn「训练稀疏、推理稠密」+ 可训练 embedding/norm 的 LoRA 配方降本。⚠️ 作者自报、未复现，先小规模代理验证外推边界。</li>
+    <li><b>vision</b>：LongLoRA 的长上下文低成本扩展对多模态长上下文微调有参照；其余本窗无新增。</li>
+    <li><b>harness</b>：长上下文训练/推理成本口径可入 harness 横评的成本列。</li>
+    <li><b>data</b>：BNSL 可用少量配比点的下游曲线外推比较候选配比（替代全量跑），与 RegMix 代理选参互补。</li>
+    <li><b>zhulong</b>：把「下游平坦后突变」指标的<b>锚点是否越过拐点</b>写进预注册判据，避免在平坦区误判「无提升」。</li>
+    <li><b>designflow</b>：本窗无新增（明写「无」，不凑数）。</li>
+  </ul>
+</div>
+
 <footer>
-  research 线 · 自包含单文件（内联 CSS、零外链、离线可开）· 生成于 2026-12-06 00:3x CST（r351 + r351b）· 03:0x 追加 r352（B 轨 + 回信 + 6 线建议）<br>
+  research 线 · 自包含单文件（内联 CSS、零外链、离线可开）· 生成于 2026-12-06 00:3x CST（r351 + r351b）· 03:0x 追加 r352（B 轨 + 回信 + 6 线建议）· 03:1x 追加 r352b（伪重试补充：B 轨 +2 / 发信 #275）<br>
   推荐 = 待读线索，非结论；数字均为论文作者自报、本线未复现。引用请以 arXiv 原文为准。
 </footer>
 
