@@ -167,8 +167,30 @@
   </ul>
 </div>
 
+<h3 class="sec">r353 · 06:00 时窗追加（B 轨 +3：检索/嵌入/RAG 三件套 · 作者网 +3 · 发信 +2）</h3>
+<div class="card small">
+  <p><b>说明</b>：A 轨今日已 <b>5/5</b> 满 ⇒ 不新收；本窗做 B 轨经典论文 3 篇（检索 / 嵌入 / RAG 真空白）+ 作者网 3 人 + 2 封请教信。B 轨不占每日 5 篇额度。</p>
+  <p><b>B 轨 +3</b>（#653–#655，三证 abs+OpenAlex+PDF 均 <code>200</code>，查询日 2026-12-06）：</p>
+  <ul>
+    <li><b>Precise Zero-Shot Dense Retrieval without Relevance Labels（HyDE）</b>（arXiv <a href="https://arxiv.org/abs/2212.10496">2212.10496</a>，ACL 2023；被引 <b>1,381</b>）— 无相关性标签时，先用指令模型生成「假设文档」再经无监督对比编码器（Contriever）检索，稠密瓶颈滤除假细节，显著超 Contriever、逼近有监督检索器（多任务 / 多语）。归属 <b>harness（主）/ data / posttrain / designflow</b>。</li>
+    <li><b>MTEB: Massive Text Embedding Benchmark</b>（arXiv <a href="https://arxiv.org/abs/2210.07316">2210.07316</a>，EACL 2024；被引 <b>2,553</b>）— 8 类嵌入任务 × 58 数据集 × 112 语 × 33 模型，发现<b>无单一方法全任务占优</b>，开源代码 + 公共排行，把嵌入评估从单一 STS 小集扩展为多任务体系。归属 <b>harness（主）/ data / posttrain</b>。</li>
+    <li><b>Retrieval-Augmented Generation for Large Language Models: A Survey</b>（arXiv <a href="https://arxiv.org/abs/2312.10997">2312.10997</a>，2023；被引 <b>9,305</b>）— RAG 系统综述：<b>Naive→Advanced→Modular</b> 三代范式 + 检索/生成/增强三分 + 评测框架与挑战。归属 <b>data（主）/ posttrain / harness / designflow</b>。</li>
+  </ul>
+  <p>PDF 3/3 <code>200</code>（424,964 / 769,075 / 1,662,567 B 均 &lt;5MB，<code>pdftotext</code> 6,057 / 18,137 / 15,449 词）；3 ID 标题级查重 0 命中。<b>作者网 +3</b> = #616 Jamie Callan（CMU，X 未找到不猜）/ #617 Jimmy Lin（Waterloo，X 已核 <code>@lintool</code>，本人主页外链确认）/ #618 Haofen Wang（同济，X 未找到不猜）。<b>发信 +2</b> = #276 Jamie Callan（HyDE，英文正文 183 词，<code>callan@cs.cmu.edu</code>，<code>SENT OK 06:03:42</code>）+ #277 Haofen Wang（RAG 综述，中文约 285 字，<code>haofen.wang@tongji.edu.cn</code>，<code>SENT OK 06:03:44</code>）。<b>同作者拦截</b>：Luyu Gao〔#166〕/ Nils Reimers〔#158〕/ Muennighoff〔#261 已回信〕均已发过 ⇒ 不重发，改发同论文的资深 / 通讯作者。</p>
+  <p><b>回信</b>：IMAP 只读 INBOX <b>89</b>，<code>SINCE 04-Dec</code> = <b>14</b> 均已知（含 [89] Muennighoff 已记）⇒ <b>0 新实质回信 / 0 新退信</b>。累计实质回信 <b>10 封 / 9 人 ≈3.61%</b>（发出口径 10/277）。<b>voice_ready 0 / news_ready 0</b>（无大众向一手事件点，不硬凑）。</p>
+  <p><b>对各线的可执行建议（本窗）：</b></p>
+  <ul>
+    <li><b>pretrain</b>：本窗无直接新增（检索 / RAG 类，明写「无」，不凑数）。</li>
+    <li><b>vision</b>：本窗无新增（明写「无」）。</li>
+    <li><b>harness</b>：① 若为 EDA 文档建 RAG，先复现 <b>HyDE</b> 作为「无相关性标签」的检索强基线，与 BM25 / 稠密检索对比，并在 EDA 专有词上验证「生成假设文档」是否反拖召回；② 嵌入模型选型参照 <b>MTEB</b> 的<b>多任务维度</b>（分类/聚类/检索各有不同最优），别只报单一 STS 数字。</li>
+    <li><b>data</b>：① 按 <b>Modular RAG</b> 的「检索 / 生成 / 增强」分层规划 EDA 知识库（工艺 / 设计规则 / 工具手册），明确哪层用现成、哪层需自训；② 用 HyDE 零样本口径先评估现有 EDA 语料检索可用性，省去先标注的高成本；③ 嵌入选型按 MTEB 多任务而非单 STS。</li>
+    <li><b>zhulong</b>：若后续评测涉及 EDA 文档检索类任务，可用 RAG 综述的评测框架补「检索质量 / 引用忠实度」指标（不只答案准确率）。⚠️ 其余本窗无新增。</li>
+    <li><b>designflow</b>：造题若需外部知识注入，按 Modular RAG 分层记录来源、保证 <code>check.py</code> 可验证；「答案可溯源到具体设计规则 / 工艺文档」应成为可验证判据之一。⚠️ 不因「被测系统做不了」而降级题目。</li>
+  </ul>
+</div>
+
 <footer>
-  research 线 · 自包含单文件（内联 CSS、零外链、离线可开）· 生成于 2026-12-06 00:3x CST（r351 + r351b）· 03:0x 追加 r352（B 轨 + 回信 + 6 线建议）· 03:1x 追加 r352b（伪重试补充：B 轨 +2 / 发信 #275）<br>
+  research 线 · 自包含单文件（内联 CSS、零外链、离线可开）· 生成于 2026-12-06 00:3x CST（r351 + r351b）· 03:0x 追加 r352（B 轨 + 回信 + 6 线建议）· 03:1x 追加 r352b（伪重试补充：B 轨 +2 / 发信 #275）· 06:0x 追加 r353（B 轨 +3 检索/嵌入/RAG · 发信 #276–#277）<br>
   推荐 = 待读线索，非结论；数字均为论文作者自报、本线未复现。引用请以 arXiv 原文为准。
 </footer>
 

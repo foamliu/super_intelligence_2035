@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-06 06:0x · r353 · 06:00 时窗）**：作者 **618** 人（编号最大 **618**）· X 已核验 **230**（本轮 **+1**：`@lintool`〔本人主页 `cs.uwaterloo.ca/~jimmylin/` 外链 `twitter.com/lintool` + `x.com/lintool` `200`，`og:title`=`Jimmy Lin (@lintool) on X` ⇒ 姓名一致〕；Jamie Callan 主页无 X 外链、Haofen Wang 的 `x.com/HaofenWang` 实测 `404` ⇒ 均「未找到 X」，不猜）· 已发信 **277**（台账 #1–#277；本轮 **+2**：#276 Jamie Callan 英文正文 183 词〔HyDE `2212.10496`，B 轨 #653，末位资深 / CMU，A 级 `callan@cs.cmu.edu`〔PDF 首页明文〕，`SENT OK 06:03:42`〕· #277 Haofen Wang 中文正文约 285 字〔RAG 综述 `2312.10997`，B 轨 #655，通讯 / 同济，A 级 `haofen.wang@tongji.edu.cn`〔PDF 首页明文〕，`SENT OK 06:03:44`〕；今日 **5/12**）· 实质回信 **10 封 / 9 位作者**（发出口径 10/277 ≈3.61%；IMAP 只读 INBOX **89**，`SINCE 04-Dec-2026` = **14** 均已知〔含 [89] Muennighoff 回信已记〕⇒ **0 新实质回信、0 新退信**；退信 **18**；累计 实质10+自动1+退信18+无应答32+未到期216=277 ✔）· 本轮新增 3 人（Jamie Callan / Jimmy Lin / Haofen Wang）
 > **当前计数（2026-12-06 03:1x · r352b · 03:00 时窗伪重试补充）**：作者 **615** 人（编号最大 **615**）· X 已核验 **229**（本轮 **+2**：`@ethanCaballero`〔`x.com/ethancaballero` `200`，`og:title`=`Ethan Caballero (@ethanCaballero) on X`，bio=`ML @Mila_Quebec ; previously @GoogleDeepMind` ⇒ 姓名+机构一致〕；`@yukangchen_`〔本人主页 `yukangchen.com` 外链 `twitter.com/yukangchen_` + `x.com/yukangchen_` `200`，`og:title`=`Yukang Chen (@yukangchen_) on X`；`@YukangChen`〔3 followers〕/`@yukang_chen`〔0 followers〕经核非本人不认定〕）· 已发信 **275**（台账 #1–#275；本轮 **+1**：#275 Ethan Caballero 英文正文 195 词〔BNSL `2210.14891`，B 轨 #651，一作 / Mila·McGill，A 级 `ethan.caballero@mila.quebec`〔PDF 首页明文〕，`SENT OK 03:13:27`；今日 **3/12**〕）· 实质回信 **10 封 / 9 位作者**（发出口径 10/275 ≈3.64%；IMAP 只读 INBOX **89**，`SINCE 05-Dec-2026` = **12** 均已知〔含 [89] Muennighoff 回信已记〕⇒ **0 新实质回信、0 新退信**；退信 **18**；累计 实质10+自动1+退信18+无应答32+未到期214=275 ✔）· 本轮新增 2 人（Ethan Caballero / Yukang Chen）
 > **当前计数（2026-12-06 03:0x · r352）**：作者 **613** 人（编号最大 **613**）· X 已核验 **227**（本轮 **+1**：`@rogerio_bonatti`〔本人主页外链 `twitter.com/rogerio_bonatti` + `x.com/rogerio_bonatti` `200`，`og:title`=`Rogerio Bonatti (@rogerio_bonatti) on X`，bio=`AI researcher @microsoft (LLMs, agents 🤖), PhD @CMU_Robotics` 双源〕；Qian Liu / Xiaosen Zheng 未定位本人主页与 X ⇒ 未找到 X，不猜）· 已发信 **274**（台账 #1–#274；本轮 **+1**：#274 Qian Liu 中文正文〔RegMix `2407.01492`，B 轨 #648，共同一作 / Sea AI Lab，A 级 `liuqian.sea@gmail.com`〔PDF 首页明文〕，`SENT OK`；今日 **2/12**〕）· 实质回信 **10 封 / 9 位作者**（发出口径 10/274 ≈3.65%；送达口径 10/256 ≈3.91%；**本轮新增 1 封实质回信**：Niklas Muennighoff〔OctoPack `2308.07124`，#261〕→ 指向 GitHub issue #34 并逐题内联作答；IMAP 只读 INBOX **89**，`SINCE 04-Dec-2026` = **14** ⇒ 除该回信外均为已知营销/CI/账单；退信 **18**；累计 实质10+自动1+退信18+无应答32+未到期213=274 ✔）· 本轮新增 3 人（Rogerio Bonatti / Qian Liu / Xiaosen Zheng）
 > **当前计数（2026-12-06 00:0x · r351）**：作者 **610** 人（编号最大 **610**）· X 已核验 **226**（本轮 **+1**：`@junxian_he`〔`x.com/junxian_he` `200`，`og:title`=`Junxian He (@junxian_he) on X` ⇒ 姓名一致〕；Jiasheng Ye 的 `@JiashengYe` 0 followers / 2026-08 新建、无 bio ⇒ 不认定；Chang Ma 未定位可确认 handle ⇒ 未找到 X，不猜）· 已发信 **273**（台账 #1–#273；本轮 **+1**：#273 Junxian He 中文正文〔AgentBoard `2401.13178`，B 轨 #647，末位资深作者 / HKUST，A 级 `junxianh@cse.ust.hk`〔本人主页 `mailto:` 明文〕，`SENT OK`；今日 **1/12**〕）· 实质回信 **9 封 / 8 位作者**（发出口径 9/273 ≈3.30%；送达口径 9/249 ≈3.61%；IMAP 只读 INBOX **88**，`SINCE 05-Dec-2026` = **11**：2 封营销〔Supervisely / Ollama〕+ 8 封 GitHub CI 通知 + 1 封医院账单〔`ufh_collection@notice-tmp.ufh.com.cn`〕⇒ **0 新实质回信、0 新退信**；退信 **18**；累计 实质9+自动1+退信18+无应答32+未到期213=273 ✔）· 本轮新增 3 人（Jiasheng Ye / Chang Ma / Junxian He）
@@ -8520,3 +8521,42 @@
 | X 账号 | **@yukangchen_**（双源：本人主页外链 `twitter.com/yukangchen_` + 代理抓 `x.com/yukangchen_` `200`，`og:title`=`Yukang Chen (@yukangchen_) on X`；⚠️ `@YukangChen`〔3 followers〕/ `@yukang_chen`〔0 followers〕经核非本人，不认定） |
 | 状态 | **待跟踪**（有 A 级邮箱 + 已核 X；本轮已发 Caballero，未发，可下轮按长上下文选题发） |
 | 备注 | `语言=中文(判据=拼音姓名族属 Yukang Chen + 香港中文大学 CUHK)`。价值点：S²-Attn（训练稀疏、推理稠密）+ 可训练 embedding/norm 的改进 LoRA，Llama2 7B 4k→100k 单 8×A100，对 2B 主线长上下文阶梯与多模态长上下文有直接借鉴；serves **pretrain / vision / harness**。 |
+
+### 616. Jamie Callan
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jamie Callan |
+| 机构 | **Carnegie Mellon University, Language Technologies Institute**（HyDE `2212.10496` 末位资深作者，PDF 上标 `†` LTI CMU） |
+| 代表论文 | **Precise Zero-Shot Dense Retrieval without Relevance Labels**（HyDE，`2212.10496`，B 轨 **#653**，末位资深，ACL 2023）；信息检索 / 稠密检索方向 |
+| 邮箱 | **callan@cs.cmu.edu**（A 级：PDF 首页明文 `{luyug, callan}@cs.cmu.edu`，2026-12-06 实测 PDF `200` / `pdftotext` 可解析） |
+| 主页 | <https://www.cs.cmu.edu/~callan/>（`200`，`<title>`=`Jamie Callan`） |
+| X 账号 | **未找到 X**（本人主页未见 X/twitter 外链，未猜） |
+| 状态 | **已发信**（**#276**，2026-12-06 06:03:42，HyDE `2212.10496`，英文正文 183 词，`SENT OK`） |
+| 备注 | `语言=英文(判据=英语姓名族属 Jamie Callan + 美国 CMU)`。价值点：HyDE 用「假设文档 + 无监督对比编码器」做零样本稠密检索，对 EDA 文档（标注贵、领域词专）RAG 的检索器选型有直接借鉴；serves **harness / data / posttrain / designflow**。同论文一作 Luyu Gao 已于 #166 发过 ⇒ 同作者 ≤1，本论文仅发 Callan 一封。 |
+
+### 617. Jimmy Lin（林俊民 义项待核，未臆断）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jimmy Lin（职业名全英文；中文姓名汉字本线未核，不臆断） |
+| 机构 | **University of Waterloo, David R. Cheriton School of Computer Science**（HyDE `2212.10496` 共同作者，PDF 上标 `‡`；IR 领域知名学者） |
+| 代表论文 | **Precise Zero-Shot Dense Retrieval without Relevance Labels**（HyDE，`2212.10496`，B 轨 **#653**，共同作者，ACL 2023）；信息检索 / 神经 IR / 稠密检索方向 |
+| 邮箱 | **jimmylin@uwaterloo.ca**（A 级：PDF 首页明文 `{x93ma, jimmylin}@uwaterloo.ca`，2026-12-06 实测 PDF `200` / `pdftotext` 可解析） |
+| 主页 | <https://cs.uwaterloo.ca/~jimmylin/>（`200`，`<title>`=`Jimmy Lin » Homepage`） |
+| X 账号 | **@lintool**（双源：本人主页外链 `twitter.com/lintool` + 代理抓 `x.com/lintool` `200`，`og:title`=`Jimmy Lin (@lintool) on X` ⇒ 姓名一致） |
+| 状态 | **待跟踪**（有 A 级邮箱 + 已核 X；同论文 HyDE 已发 Callan〔#276〕⇒ 同论文 ≤1，本轮不发，留作后续） |
+| 备注 | `语言=英文(判据=职业名 Jimmy Lin 全英文 + 加拿大 Waterloo)`。⚠️ 华人姓氏，若日后联系建议按「姓名族属优先」再判一次，避免母语误判。价值点：IR 权威，HyDE / 稠密检索 / 排序方向；serves **harness / data**。 |
+
+### 618. Haofen Wang（王昊奋 义项待核，未臆断汉字）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Haofen Wang（拼音姓名族属 ⇒ 中文发信；汉字本线未核，不臆断） |
+| 机构 | **同济大学（Tongji University）**，上海自主智能无人系统科学中心 · 设计创意学院（RAG 综述 `2312.10997` 通讯作者，PDF 首页「a,c」上标） |
+| 代表论文 | **Retrieval-Augmented Generation for Large Language Models: A Survey**（`2312.10997`，B 轨 **#655**，通讯作者，2023）；知识图谱 / RAG / 大模型方向 |
+| 邮箱 | **haofen.wang@tongji.edu.cn**（A 级：PDF 首页明文，2026-12-06 实测 PDF `200` / `pdftotext` 可解析） |
+| 主页 | **未可靠定位**（`haofenwang.com` 实测 `502` / `000`；`tjdi.tongji.edu.cn` 通用页未能确认 `Id` 对应本人 ⇒ 不臆断） |
+| X 账号 | **未找到 X**（`x.com/HaofenWang` 实测 `404`；主页无外链；未猜） |
+| 状态 | **已发信**（**#277**，2026-12-06 06:03:44，RAG 综述 `2312.10997`，中文正文约 285 字，`SENT OK`） |
+| 备注 | `语言=中文(判据=拼音姓名族属 Haofen Wang + 同济大学)`。价值点：RAG 综述（Naive→Advanced→Modular 三代范式 + 检索/生成/增强三分 + 评测框架）为 EDA 知识库落地提供地图；serves **data / posttrain / harness / designflow**。同论文一作 Yunfan Gao 等不发（已发通讯）。 |
