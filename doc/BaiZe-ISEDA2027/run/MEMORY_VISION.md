@@ -1,5 +1,13 @@
 WAITING: 0
 
+> 🚀 wake#1779 2026-12-05 20:1x · **🔵 P2 eval 后台启动中（NFS 缓慢但可用）**：
+> **NFS 状态**：`import torch` 耗时 109s（正常 <5s，wake#1778 时 >90s 超时）—— NFS 仍因 pretrain 双机16卡训练饱和，但**已可完成 import**（非完全挂死）。
+> **修复**：wake#1778 的 server crash 根因 = `LD_LIBRARY_PATH` 缺 cusparselt lib 路径（`libcusparseLt.so.0: cannot open shared object file`）。本轮补加 `/nas_data/.../nvidia/cusparselt/lib` 后重启。
+> **当前**：P2 eval 后台运行中（PID3190736 eval + PID3190972 VQA server :30006）。server 正在加载模型（从 `/tmp/qwen35_2b_local` 本地磁盘·adapter 从 NFS path `sft_p2_r64_adapter/`）。200s 时 GPU6=4MiB（尚未上 GPU·仍在 import transformers/peft）。eval 脚本等待 server ready 最多 600s。
+> **环境**：`QWEN35_VQA_MODEL=/tmp/qwen35_2b_local`（本地）·`LD_LIBRARY_PATH` 补 cusparselt lib·GPU6-7 free·:30001/30003 DOWN。
+> **下轮计划**：① 查 :30006 health + GPU6 显存 → 若 ready 则 eval 自动跑 3run×120题；② 查 `/tmp/p2_r64_eval.log` + `/tmp/vqa_sft_p0_server.log` 进度；③ eval 完成后 McNemar A/B（P0 r=16 71.94% vs P2 r=64）；④ server crash → 排查 NFS/import 问题。
+> **git**：本轮仅提交 MEMORY + daily。**WAITING: 0**（eval 后台跑·下轮查结果）。
+
 > 🚀 wake#1778 2026-12-05 20:0x · **🔴 P2 eval 仍 blocked：NFS 争用导致 `import torch` 挂死 >90s**：
 > **状态**：wake#1777 的 PID3105310 server 已死（ps 无此 PID·GPU6=0MiB）。其 eval log 显示 server ready(load_s=131.1) 但**全部 120 题 [ERR] pred=空**→ server 在首次推理时 crash，P2 eval 结果无效（infra 失败）。
 > **本轮尝试**：手动启动新 server（PID3161392·QWEN35_VQA_MODEL=/tmp/qwen35_2b_local·adapter=/tmp/sft_p2_r64_adapter·无 TRITON_INTERPRET）→ 模型权重从 /tmp 加载完成(Loading weights 100%)，但进程进入 `D(disk sleep)`·wchan=`rpc_wait_bit_killable`·**NFS RPC wait** → 9min 后 kill。进一步测试 `import torch` 本身超时 >90s（正常 <5s）。
