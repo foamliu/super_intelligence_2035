@@ -1,13 +1,14 @@
 WAITING: 1
 
-> 🚀 wake#1795 2026-12-06 02:0x · **🔵 P0 retrain 重启（NFS image 优化+CUDA_VISIBLE_DEVICES=6 修复）**：
-> **问题**：wake#1794 的 PID3527493 训练极慢（~8-11s/step vs 正常 0.23s/step，慢 40x）——根因 = 每步 `Image.open()` 从 NFS 读 PNG，pretrain 16 卡训练饱和 NFS 带宽。ETA 从 39min 膨胀到 ~22h。
-> **修复**：① kill PID3527493；② copy 67 PNG（2.2MB）到 `/tmp/waveform_assets/`（本地盘）；③ 创建 `/tmp/sft_cot_local.jsonl`（image 路径改为 /tmp），临时替换 `sft_train_data/sft_cot.jsonl`（原文件备份 `.bak`）；④ 重启时首次忘设 `CUDA_VISIBLE_DEVICES=6` → GPU0 OOM crash（sglang 占满）；⑤ 二次重启 PID3565526 `CUDA_VISIBLE_DEVICES=6 QWEN35_VQA_MODEL=/tmp/qwen35_2b_local`。
-> **当前**：PID3565526·D state·NFS import 阶段（82s·rchar 22.7MB·尚未出 log）。NFS 仍 jam 但进程在读。
-> **预期**：import 完成后 → model loaded from /tmp（~21s）→ 训练 ~0.23s/step（images 从 /tmp 读）→ ETA ~39min for 10006 steps。
-> **⚠️ 待办**：训练完成后**恢复 `sft_train_data/sft_cot.jsonl`**（从 `.bak`）——当前工作树中该文件被临时替换为 /tmp 路径版。
-> **下一步**：① 10min 后查 PID3565526 + log（应见 step 50+）；② 训练完成 → `python stage3_p3_tool.py --stage eval --port 30007 --n-runs 3 --gpu 6`（P3 tool-augmented VQA·3run→McNemar A/B P0 vs P3）；③ 恢复 sft_cot.jsonl.bak。
-> **git**：本轮仅提交 MEMORY + daily。**WAITING: 1**（P0 retrain 后台跑·10min poll）。
+> 🚀 wake#1796 2026-12-06 02:2x · **🔵 P0 retrain 训练中（step 100/10006·8.3s/step·ETA~23h·CPU 瓶颈）**：
+> **PID3565526 alive**（R state·1507s·324 threads·GPU6 13395MiB 31%util）。正确日志 = `/tmp/p0_retrain_local2_20261206.log`（**非** MEMORY 之前写的 `/tmp/p0_retrain_20261206.log`——fd 1/2 指向 local2）。
+> **训练进度**：model loaded 20.6s（from /tmp）→ step1=11.26s→step50=8.35s→step100=8.32s/step。loss=0.0289 avg10=0.0753（健康·收敛中）。
+> **速度分析**：8.3s/step vs 原始 P0 的 0.23s/step = **36x 慢**。根因 = **CPU 单线程瓶颈**（utime≈1508s/1507s wall = 100% 单核），非 NFS I/O（images 已在 /tmp）。pretrain 双机16卡 load avg=174 饱和 CPU 调度。GPU6 仅 31% util（等 CPU）。
+> **P0 safetensors 确认丢失**：`sft_p0_adapter/` 仅 config/README/training_log（Dec 1 原版），无 safetensors。/tmp 也无 P0 副本（仅有 P2 r64 的）。retrain 是唯一途径。
+> **ETA**：10006 steps × 8.3s = ~23h。可能随 pretrain 负载变化加速/减速。
+> **⚠️ 待办**：训练完成后**恢复 `sft_train_data/sft_cot.jsonl`**（从 `.bak`）——当前被临时替换为 /tmp 路径版。
+> **下一步**：① 下轮查 `/tmp/p0_retrain_local2_20261206.log` step 进度；② 训练完成 → `python stage3_p3_tool.py --stage eval --port 30007 --n-runs 3 --gpu 6`（P3 tool-augmented VQA·3run→McNemar A/B P0 vs P3）；③ 恢复 sft_cot.jsonl.bak。
+> **git**：本轮仅提交 MEMORY + daily。**WAITING: 1**（P0 retrain 后台跑·poll）。
 
 > 🚀 wake#1794 2026-12-06 01:3x · **🔵 P0 retrain 训练中（model loaded 21s·IO active·ETA~39min）**：
 > **P0 retrain 已过 NFS jam**：PID3527493·S state（futex_wait·非 D state NFS wait）·GPU6 7544MiB·IO 活跃（3s 内 rchar+5.6M wchar+2.9M）。
@@ -120,16 +121,16 @@ WAITING: 1
 
 |:---|:---|
 
-| PHASE | 🔵 P0 retrain 训练中（model loaded·IO active·ETA~39min）：P0 r=16 71.94%✅ → P1 −8.61pp 负✅ → P2 r=64 63.89% −8.56pp p=2.4e-05 负✅ → P3 pending(P0 retrain) |
+| PHASE | 🔵 P0 retrain 训练中（step 100/10006·8.3s/step·ETA~23h·CPU 瓶颈）：P0 r=16 71.94%✅ → P1 −8.61pp 负✅ → P2 r=64 63.89% −8.56pp p=2.4e-05 负✅ → P3 pending(P0 retrain) |
 
-| WAITING | 1（P0 retrain PID3527493 GPU6·训练中·30min poll） |
+| WAITING | 1（P0 retrain PID3565526 GPU6·step 100/10006·8.3s/step·ETA~23h） |
 
 | 已完成 | wake#1769 三阶段(1+2+3-P0)✅ · 方法论报告(HSPICE/FineSim)✅ · wake#1765 计划书✅ · P0 SFT 71.94% p=9.67e-23 cheat=0✅ · P1 混合真实波形 SFT 负结果✅ · P5 +18.75pp p=0.0118✅ · WaveView全队列✅(p=0.008) |
 
-| 当前动作 | P0 retrain 训练中（PID3527493·GPU6 7544MiB·model loaded 21s·S state futex_wait·IO active）。P3 signal data 114 files 已就绪。 |
+| 当前动作 | P0 retrain 训练中（PID3565526·GPU6 13395MiB 31%util·step 100/10006·8.3s/step·CPU 单线程瓶颈 load avg=174）。P3 signal data 114 files 已就绪。 |
 
-| 下一步 | ① 30min 后查 PID3527493 + /tmp/p0_retrain_20261206.log；② retrain 完成 → `python stage3_p3_tool.py --stage eval`（3run→McNemar A/B P0 vs P3）；③ retrain 卡死 → 记录 infra blocker 继续 poll。 |
+| 下一步 | ① 下轮查 `/tmp/p0_retrain_local2_20261206.log` step 进度；② retrain 完成 → `python stage3_p3_tool.py --stage eval`（3run→McNemar A/B P0 vs P3）；③ 恢复 sft_cot.jsonl.bak。 |
 
-| 阻塞 | NFS load avg=178（pretrain 双机16卡训练）·P0 retrain 已过瓶颈训练中。远期：主线 SFT/RL 阻塞于 pretrain ckpt ETA≈2026-12-25 |
+| 阻塞 | CPU 瓶颈（load avg=174·pretrain 双机16卡训练饱和 CPU 调度）→ P0 retrain 36x 慢（8.3s/step vs 0.23s/step）。远期：主线 SFT/RL 阻塞于 pretrain ckpt ETA≈2026-12-25 |
 
-| 更新 | **2026-12-06 (wake#1794)**：P0 retrain 训练中·model loaded 21s·IO active·WAITING=1。 |
+| 更新 | **2026-12-06 (wake#1796)**：P0 retrain step 100/10006·8.3s/step·ETA~23h·CPU 瓶颈·WAITING=1。 |
