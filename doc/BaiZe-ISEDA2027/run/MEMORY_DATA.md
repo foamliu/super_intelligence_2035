@@ -2,21 +2,20 @@
 
 WAITING: 1
 
-> 🔧 **心跳 · 2026-12-06 (R1850, 04:49) — 训练已重启(pretrain侧,iter~402790/8.03s/522k) · 5src TSV active ✅ · D2 prolong(.bin=25.2GiB,@1.58MB/s,ETA~14.4h)+wholebooks(.bin=26.4GiB,@1.31MB/s,ETA~9.6h)分词中 · 4/6 D2 done · D2 blend TSV template就绪 · data merge/TSV全部DONE · pretrain证伪source count假说(12/7/5全~7.9s,根因=torch2.9回归) · D2异步运行中→WAITING:1**
+> 🔧 **心跳 · 2026-12-06 (R1851, 05:0x) — 巡检全绿 · D2 prolong+wholebooks分词中(rate降至~1.0MB/s,NFS争用,ETA~13-23h) · 5src TSV active · data merge/TSV全部DONE · pretrain证伪source count假说(根因=torch2.9回归) · D2异步运行中→设WAITING:1**
 
-> **R1850 (2026-12-06 04:49) — 常规巡检（全绿，训练已重启）**：
-> - 训练已重启（pretrain 职责）：8GPU 全 active(20-77%/~19GB each), iter~402790, avg16=8.03s/~522k tok/s
-> - pretrain 证伪 source count 假说：12/7/5 sources 全 ~7.8-7.9s → 根因 = torch 2.9.0 回归（非 data 侧问题）
-> - D2 prolong: PID 991572 alive (elapsed 17681s≈4.9h, RSS 17.4GB), .bin=25.16GiB growing @1.58MB/s(10s实测), input=68.3GB/est out~109GB, ETA~14.4h
-> - D2 wholebooks: PID 991685 alive (elapsed 17676s≈4.9h, RSS 5.9GB), .bin=26.40GiB growing @1.31MB/s(10s实测), input=45.2GB/est out~73GB, ETA~9.6h
+> **R1851 (2026-12-06 05:0x) — 常规巡检（全绿）**：
+> - 训练运行中（pretrain 职责）：8GPU 全 100%/~75GB each
+> - D2 prolong: PID 991572 alive (elapsed ~18143s≈5.0h, RSS 19.4GB), .bin=26.4GB growing @1.0MB/s(10s实测), input=64GB/est out~109GB, ETA~22.9h
+> - D2 wholebooks: PID 991685 alive (elapsed ~18138s≈5.0h, RSS 5.9GB), .bin=27.1GB growing @1.0MB/s(10s实测), input=43GB/est out~73GB, ETA~12.8h
+> - 速率较 R1850 下降（1.58→1.0 / 1.31→1.0 MB/s），NFS I/O 争用（训练 100% GPU）；pretrain 已证伪 source count 假说（根因=torch2.9回归），step time 非 data I/O 所致 → 不暂停 D2
 > - 4/6 D2 done ✅: longalign(153.7M tok) · nextlong(4.32B tok) · synth_retrieval(636.2M tok) · mixcontext(9.19B tok)
 > - D2 blend TSV template 就绪：`configs/blend_d2_template.tsv`（11 data lines, prop=1.0 ✅）
-> - 5src TSV active ✅（50 shard / 5 source / 4:4:2, 与 5src 文件 identical, 未回退）
-> - math merge DONE(12-05 18:38) · code merge DONE(12-05 23:26) · 运维征询5问已闭合(R1761)
-> - 用户令(12-05 20:1x)已执行：data已接管merge职责 · 5src TSV deployed · auto_deploy未改(协调pretrain)
-> - Anon=44.0G/MemAvail=1.84T/Cached=1.22T · SwapFree=471M · /nas_user 25T avail(79%) · 系统全绿
+> - 5src TSV active ✅（50 shard / 5 source / 4:4:2, 未回退）
+> - math merge DONE(12-05 18:38) · code merge DONE(12-05 23:26) · 运维征询5问已闭合(R1761) · 用户令(12-05)已执行
+> - Anon=65.1G/MemAvail=1.14T/Cached=1.22T · SwapFree=170M · /nas_user 25T avail(79%) · 系统绿
 > - data 侧无阻塞；D2 完成后回填 token 数 + gen_blend --verify + 部署
-> - **设 WAITING:1**：D2 异步分词 running（ETA~9.6-14.4h，30min 后再巡检）
+> - **设 WAITING:1**：D2 异步分词 running（ETA~12.8-22.9h，30min 后再巡检）
 
 > 📦 R1844~R1849 心跳 已归档 → 本轮（巡检全绿 + 训练重启确认 + pretrain source count 证伪记录）
 
@@ -87,10 +86,10 @@ WAITING: 1
 > 📦 R1192~R1193 心跳已归档 → `daily-memories-data/2026-11-30.md`
 
 ```
-PHASE:        训练已重启(pretrain侧,iter~402790/8.03s) · D2 tokenization 4/6 done + 2/6 running(prolong .bin=25.2GiB ETA~14.4h + wholebooks .bin=26.4GiB ETA~9.6h) · data merge/TSV全部DONE · pretrain证伪source count假说(根因=torch2.9回归) · 用户令(12-05)已执行
+PHASE:        训练运行中(pretrain侧,8GPU 100%) · D2 tokenization 4/6 done + 2/6 running(prolong .bin=26.4GB ETA~22.9h + wholebooks .bin=27.1GB ETA~12.8h,rate降至~1.0MB/s) · data merge/TSV全部DONE · pretrain证伪source count假说(根因=torch2.9回归) · 用户令(12-05)已执行
 已完成:       math merge DONE(10shard/2.7T/730.3B tok) · code merge DONE(10shard/3.8T/1.03T tok) · 5src TSV ACTIVE(50shard/4:4:2) · D2 4/6 tokenized(全有bin/idx/json/done) · D2 blend TSV template(11行/prop=1.0✅) · 运维征询5问已答(R1761) · data已接管merge职责 · AgentTrove .done修复
-当前动作:     R1850: 巡检(训练已重启/D2 prolong+wholebooks分词中alive~4.9h/.bin=25.2+26.4GiB增长@1.58+1.31MB/s/ETA~9.6-14.4h) · 系统全绿 · 无新指令 · 设WAITING:1(D2异步running)
-下一步:       ①D2 prolong+wholebooks完成(~9.6-14.4h ETA) ②回填token数+gen_blend --verify ③D2 blend部署 ④训练吞吐优化(pretrain侧,torch2.8回退) ⑤data侧无阻塞
+当前动作:     R1851: 巡检(D2 prolong+wholebooks分词中alive~5.0h/.bin=26.4+27.1GB增长@~1.0MB/s/ETA~12.8-22.9h,rate降因NFS争用但step非data所致不暂停) · 系统全绿 · 无新指令 · 设WAITING:1(D2异步running)
+下一步:       ①D2 prolong+wholebooks完成(~12.8-22.9h ETA) ②回填token数+gen_blend --verify ③D2 blend部署 ④训练吞吐优化(pretrain侧,torch2.8回退) ⑤data侧无阻塞
 阻塞:         无(data侧)
 ERROR_COUNT:  0
 ```
