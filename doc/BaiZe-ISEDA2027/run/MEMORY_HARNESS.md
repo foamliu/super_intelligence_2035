@@ -228,17 +228,19 @@ WAITING: 0
 
 ## 📊 进度快照
 
-PHASE:        9way消融 run1·9×1×100 RUNNING·589/900 done(329 patches)·7 arms predicting+arm8 EVAL RUNNING+arm2 stopped·ETA ~10:30 Sat
-已完成:       22:30 deadline MET·sentinel+gw_proxy self-heal running·arm8 stopped@109done(78 patches)→eval RUNNING·arm2 stopped@119done(23 patches,87 infra)→merged,watcher will eval after arm8
-当前动作:     arm8 eval running(78 instances workers=8)·arm2 merged(23 patches) waiting for watcher eval·7 arms predicting(arm0=62·arm1=45·arm3=48·arm4=50·arm5=55·arm6=51·arm7=50 done)·watcher PID1224098 alive·429 retries working(45k+ reqs)
-下一步:       arm8 eval done→watcher evals arm2(23 patches)→7 arms reach 100 done each→stop+eval→9×1×100 ablation report→if time→9×1×200
-阻塞:         arm2 87/119=73% infra(429 storm on agentic+low)→only 23 patches·arm2 eval will be small but reportable·ETA before Monday✅
+PHASE:        9way消融 run1·9×1×100 RUNNING·436/900 files(269 patches,61.7%)·8 arms predicting+arm8 EVAL DONE+arm2 EVAL DONE(partial)·ETA ~11:30 Sun
+已完成:       22:30 deadline MET·sentinel+gw_proxy self-heal running·arm8 eval DONE(47/78=60.3%)·arm2 eval DONE(11/25=44%)
+当前动作:     8 arms predicting(arm0=51·arm1=38·arm2=33·arm3=39·arm4=43·arm5=48·arm6=44·arm7=41 files)·watcher PID1224098 alive·429=2% low·throughput ~48/h
+下一步:       monitor 8 arms→stop each at 100 real predictions→merge+eval→9×1×100 ablation report→if time→9×1×200
+阻塞:         无·arm2 had 86 no-patch from earlier 429 storm but now recovering(new instances producing patches)·ETA before Monday✅
 ERROR_COUNT:  0
   体积: TASK≈32KB / MEMORY≈33KB(archived 21:54/22:13/22:29/23:55 heartbeats→daily-memories-harness/2026-12-05.md)
   📦 2026-12-01 22:01 ~ 12-03 10:37 心跳已归档 → daily-memories-harness/2026-12-{02,03}.md
   📦 12-01~12-04 心跳已归档 → daily-memories-harness/2026-12-{02,03,04}.md
 
   📦 21:54/22:13/22:29/23:55 心跳已归档 → daily-memories-harness/2026-12-05.md
+  🔔 心跳 2026-12-06 01:54: **9×1×100 RUNNING** — 436/900 files(arm0=51·arm1=38·arm2=33·arm3=39·arm4=43·arm5=48·arm6=44·arm7=41·arm8=99✅DONE) — 269 patches=61.7%✅ — 8 predict procs all alive(PID 978048/1325791/1346554/1807229/2013486/2025802/2091890/2598087,nice19) — 429: ~2%(4/200 on 9100,5/200 on 9090)low✅ — throughput ~48/h — arm8 eval DONE(47/78=60.3%)·arm2 eval DONE(11/25=44% partial,will re-eval when more patches) — **ETA**: (900-436)/48≈9.7h→~11:30 Sun(before Monday✅) — sentinel: loop PID3395129·sentinel PID3263625·health loop_count=1·fail=0·breaker=0 — gw_proxy: 9090+9100 UP — watcher PID1224098 alive(poll90s,auto-eval on predict exit) — health: load 34/224✅·mem avail 1209G✅·shm 2%✅·disk 4%✅ — **arm2 note**: done=119 in progress but only 33 files(86 no-patch from earlier 429 storm,now resolved,new instances producing patches)·381 remaining·needs 67 more files — **PLAN**: monitor 8 arms→stop each at 100 real files→merge+eval→9×1×100 ablation report→if time→9×1×200 — WAITING=0
+
   🔔 心跳 2026-12-06 01:01: **9×1×100 RUNNING** — 437/900 files(arm0=51·arm1=38·arm2=33·arm3=39·arm4=43·arm5=48·arm6=44·arm7=42·arm8=98) — 289 nonempty=66%✅ — 9 predict procs all alive(nice19,0-12% CPU) — 429: 0/44000=0%✅(gw_proxy 9100 retries absorbing all) — throughput ~45/h — **arm2 issue**: 80 blocked(429 storm from earlier)skipped on resume,effective pool=381,needs 67 more files for 100 — **ETA**: (900-437)/45≈10.3h→~11:30 Sat(before Monday✅) — sentinel: loop PID3395129·sentinel PID3263625·health loop_count=1·fail=0·breaker=0 — gw_proxy: 9090+9100 UP(curl 200) — watcher PID1224098 alive(poll90s,auto-eval on predict exit) — health: load 27/224✅·mem avail 1226G✅·shm 2%✅·disk 88%✅ — **NOTE**: arms running toward 500 not 100·when all reach 100 files→stop+eval+report for 9×1×100 level — WAITING=0
 
   🔔 心跳 2026-12-05 23:55: **9×1×100 RUNNING L2** — 397/900 files(arm0=43·arm1=34·arm2=32(restarted,86 pending)·arm3=33·arm4=38·arm5=43·arm6=39·arm7=38·arm8=97) — 284 nonempty=71%✅ — **FIX**: datasets模块缺失导致eval crash→已pip install --user✅·arm2 predict exited(429 storm,88/119 blocked)→已重启PID2477910✅ — 429: 100% first-attempt on 9100,retries mixed — throughput ~50/h — arm2 eval running(23:48,14 inst,docker swebench,datasets fixed) — **ETA**: (900-397)/50≈10h→~09:00 Sat(before Monday✅) — sentinel: loop PID3395129·sentinel PID3263625·health loop_count=1·fail=0·breaker=0 — gw_proxy: 9090+9100 UP — watcher PID3826143 alive — health: load 33/224(arm2 eval docker)·mem 1288G✅·shm 2%✅·disk 88%✅ — **HOLD L2** — **下一步**: arm2 eval result·arm8 done·monitor arm2 predict·if 429 worsens→L1 — WAITING=0
