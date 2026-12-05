@@ -112,15 +112,15 @@ WAITING: 0
 
 > ✅ **用户令 · 2026-11-29 08:2x — 跑完 r2 → 妥善保存 → 启动 r3** · ✅ 全闭环（r3 eval 8/8 DONE + 3run HTML + r3 tarball + git push 2 commits 00ff819a7f+402b23a1d4）
 >
-> **当前状态 2026-12-05 20:57（wake·9 arms @ L2(2/arm)·215/900 target(9×1×100)·429 heavy daytime·patch 74%(160/215)·evening test @21:30）**
+> **当前状态 2026-12-05 21:02（wake·9 arms @ L2(2/arm)·220/900 target(9×1×100)·429 100% daytime·patch 75%(165/220)·evening window 21:30 imminent）**
 > **用户令 20:1x 生效**: 优先级改为 9×1×100(=900)→9×1×200(=1800)→9×1×500(=4500)，逐级推进。当前目标=**9×1×100**。
-> **Sentinel HEALTHY**: loop PID3395129·sentinel alive·health.jsonl loop_count=1·fail_count=0·breaker_trips=0·gw_proxy 9090+9100 both UP.
-> **Progress (20:57)**: 215 done / 900 target (9×1×100): arm0=23(18ne)·arm1=17(12ne)·arm2=16(11ne)·arm3=16(15ne)·arm4=21(18ne)·arm5=21(15ne)·arm6=16(12ne)·arm7=16(10ne)·arm8=69(49ne) → **160 patches non-empty (74%)**. Rate: ~56/h (28 files/30min·9 files/10min). All 9 arms actively running (10 run_single procs + 9 run_verified_full predict parents).
-> **429 = 100% in logs but retries succeed**: gw_proxy 9100 last 200 lines = 200×429 retry. But files still being produced (retries 1-5 eventually succeed). arm0 gate: 18/23=78% non-empty ≥3/5 ✅ PASSES.
-> **9×1×100 ETA**: 900-215=685 remaining. @daytime ~56/h→~12.2h. @evening(if 429 clears, expect 200+/h)→~3.4h. **FEASIBLE before Monday** but tight if 429 persists.
-> **PLAN**: ①Let runs continue (🚫 no kill in-flight) ②21:30 evening window (33 min away)—if 429<5% & rate↑→escalate L2→L3 via launch_ablation_9way.sh with PREDICT_WORKERS=3 ③Monitor each arm, stop at 100 done ④All 9 arms reach 100→eval+ablation report ⑤If time permits→continue to 200.
-> **System health**: load 9.20/224=4.1%✅·mem avail✅·disk /nas_train 88%✅·shm 1%✅. No失控进程.
-> **next wake**: hold L2·monitor 429+throughput+arm completion·21:30 evening window test→if clears step up to L3·stop arms at 100 each — WAITING=0
+> **Sentinel HEALTHY**: loop PID3395129·sentinel PID3263625·health.jsonl loop_count=1·fail_count=0·breaker_trips=0·gw_proxy 9090+9100 both UP.
+> **Progress (21:02)**: 220 done / 900 target (9×1×100): arm0=23(18ne)·arm1=17(12ne)·arm2=16(11ne)·arm3=16(15ne)·arm4=21(18ne)·arm5=22(16ne)·arm6=17(13ne)·arm7=16(10ne)·arm8=72(52ne) → **165 patches non-empty (75%)**. Rate: ~60/h (5 files/5min 20:57→21:02). All 9 arms actively running.
+> **429 = 100% in last 100 log lines** (every line = 429 retry). But retries 1-5 eventually succeed → files still produced. arm0 gate: 18/23=78% non-empty ≥3/5 ✅ PASSES. **NOT escalating**: 429/min ≫1, fails L2→L3 threshold.
+> **9×1×100 ETA**: 900-220=680 remaining. @daytime ~60/h→~11.3h. @evening(if 429 clears 21:30, expect 200+/h)→~3.4h. **FEASIBLE before Monday** if evening 429 clears.
+> **PLAN**: ①Hold L2 (🚫 no ramp — 429=100%) ②21:30 evening window now — recheck 429 in ~28min; if 429<5% & rate↑→escalate L3 via launch_ablation_9way.sh PREDICT_WORKERS=3 ③Stop arms at 100 done each ④All 9×100→eval+ablation report ⑤If time permits→continue to 200.
+> **System health**: load 10.41/224✅·mem avail 2TB✅·disk /nas_train 88%✅·shm 1%✅. No失控进程.
+> **next wake**: hold L2·monitor 429+throughput+arm completion·21:30 evening window test→if 429 clears step up to L3·stop arms at 100 each — WAITING=0
 
 > 📦 14:29/14:26/14:20/14:16/14:11/14:06/13:57/13:49/13:39/13:34/13:31/12:37/12:33/12:27/12:25/12:19/12:04/10:42/10:24/10:16/09:57/09:00/08:52/08:44/08:36/08:28/08:22/08:11/08:04/07:49/07:43/07:30/07:24/07:05/06:58/06:37/06:32/06:10/05:57/05:49/05:34/05:29/05:18/04:50/04:38/04:33/04:24/04:17/04:01/03:53/03:47/03:38/03:29/03:17/03:04/02:52/02:22/02:14/01:52/01:37/01:29/01:23/00:24/23:53/23:32/23:11/23:02/22:56/22:36/22:32/22:10/21:42/21:38/21:29/21:18/20:40/20:30/20:25/18:46/18:37/18:13/17:49/17:42/17:33/17:27/16:50/16:21/16:06/15:55/15:31/14:13/12:31/11:20/10:42/10:37/10:12 心跳已归档 → daily-memories-harness/2026-12-03.md + 2026-12-04.md（14:29 no-op心跳已并入归档，14:49为9-way ablation失败状态行）
 >
