@@ -2,7 +2,26 @@
 
 WAITING: 0
 
-> 🔧 **心跳 · 2026-12-06 (R1809, 01:20) — 5src训练iter~402048 step~7.9s(48步since resume,0 OOM) · D2 prolong(.bin=5.6G)+wholebooks(.bin=5.0G)分词中ETA~14-18h · .29 Anon=720G/.12 Anon=750G稳定 · data merge/TSV全部DONE · WAITING:0**
+> 🔧 **心跳 · 2026-12-06 (R1810, 01:30) — 5src训练iter~402410 step~7.9s(0 OOM) · 🔧TSV修复:active被回退为7src→重新部署5src(match running training) · D2 prolong(.bin=6.1G)+wholebooks(.bin=5.4G)分词中ETA~12-16h · .29 Anon=720G/.12 Anon=744G稳定 · data merge/TSV全部DONE+ownership reclaimed · WAITING:0**
+
+> **R1810 (2026-12-06 01:30) — TSV discrepancy 修复 + 巡检**：
+>
+> **🔧 TSV 修复（重要）**：发现 active `blend_s2_preblend.tsv` 被**回退为 7src 版**（md5=75fdf... = `blend_s2_preblend_7src.tsv`），但 running torchrun 实际使用 5src 路径（code_combined+math_combined）。推测 pretrain A/B 实验期间回退。已修复：backup 7src→`.bak_7src_20261206_0105`，cp 5src→active（md5=2070b0... = `blend_s2_preblend_5src.tsv` ✅）。确保 pretrain torch 2.8.0 回退重启时读到正确 5src TSV。
+>
+> **训练状态（5src, 16GPU, flash, iter~402410）**：
+> - step ~7.9s / ~531k tok/s / 0 NaN / 0 OOM（pretrain MEMORY #4192 确认）
+> - step >7.4s 阈值但根因=torch 2.9.0 回归（pretrain 证伪 source count：12/7/5 全 ~7.9s），pretrain 正构建 py308_venv 回退 torch 2.8.0。**data 侧无阻塞**。
+>
+> **内存（稳定）**：.29 Anon=720G/MemAvail=1.23T · .12 Anon=744G/MemAvail=1.03T · 5src Anon≈S1水平(666G)✅
+>
+> **D2 tokenization (.12, nice 19)**：prolong PID 991572 alive(.bin=6.1G, RSS 16.8G, elapsed 66min) · wholebooks PID 991685 alive(.bin=5.4G, RSS 7.1G, elapsed 66min) · 4/6 done · ETA ~12-16h
+>
+> **data merge/TSV（12-05 用户令 · 全部 DONE + ownership reclaimed）**：
+> - math merge: 10 shard/2.66TB/730B tok ✅ · code merge: 10 shard/3.73TB/1.03T tok ✅
+> - 5src TSV ACTIVE (50 shard/5 source/4:4:2) ✅ · 7src backup=`blend_s2_preblend_7src.bak.20261205_220050` ✅
+> - ops 征询 5 问已答（R1795）· pretrain source count 证伪后 web merge 不再需要
+
+> 📦 R1809 心跳已归档 → `daily-memories-data/2026-12-06.md`
 
 > **R1809 (2026-12-06 01:20) — 巡检：训练健康/D2分词推进/无data侧阻塞**：
 >
