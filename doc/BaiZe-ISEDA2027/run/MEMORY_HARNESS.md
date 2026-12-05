@@ -112,10 +112,12 @@ WAITING: 0
 
 > ✅ **用户令 · 2026-11-29 08:2x — 跑完 r2 → 妥善保存 → 启动 r3** · ✅ 全闭环（r3 eval 8/8 DONE + 3run HTML + r3 tarball + git push 2 commits 00ff819a7f+402b23a1d4）
 >
-> **当前状态 2026-12-05 17:36（wake·1h ETA reassessment·9×3 Monday NOT FEASIBLE·scope reduction proposal）**
-> **arm8 FIX** (prev wake): cline-patched policy plugin fix — `run_single.py:run_cline_patched` now generates permissive policy file. arm8 restarted PID3581202.
-> **Step0 gate PASSED** (16:25): 4/4 patch non-empty → all 9 arms launched 16:25-16:45.
-> ①**39 done / 4500** (9×1): arm0=9·arm1=3·arm2=4·arm3=3·arm4=3·arm5=4·arm6=3·arm7=2·arm8=8 → **27 patches non-empty (69%)·10 infra·2 no-patch** ②**429**: 238 unique incidents/h, 64 exhausted (5/5)→caused 10 infra failures at 17:27 burst; gw_proxy:9100 shared by 9 arms; retries mostly succeed (retry 2-5/5 at 0s) ③**sentinel HEALTHY**: loop PID3395129·sentinel PID3263625·health.jsonl loop_count=1·fail_count=0·breaker_trips=0 ④**ETA CRISIS**: 36 inst/h → 4500(9×1)=125h / 13500(9×3)=375h. Monday 12-07 ~36h away. **9×3 NOT FEASIBLE. 9×1 NOT FEASIBLE.** ⑤**Scope reduction proposal** (per 21:30 令 T-C): **9×1×100=900 instances @ ~23h** = feasible by Monday; alt: 9×1×150=1350 @ ~37h = borderline. Reduce SWE-bench Verified 500→100/150 stratified subset (cover all repos, preserve difficulty distribution). ⑥**System health**: load 8/224·mem 32G/2015G·disk 4%·shm 1% — all clean. ⑦**next wake**: keep all 9 arms running·monitor 429+throughput·if user approves scope reduction→implement stratified subset·consider per-arm gw_proxy test (9100-9108) to answer per-key vs per-gateway question — WAITING=0(9 arms async running, ETA crisis needs user decision on scope)
+> **当前状态 2026-12-05 17:44（wake·22:30 deadline criteria MET·9 arms running·ETA crisis persists·scope reduction awaits user decision）**
+> **22:30 deadline criteria ✅ ALL MET**: ①≥1 arm writing predictions_*ablate_* (all 9 arms active) ②arm8=10 done/9 nonempty, arm0=7 done/6 nonempty (≥10 done ≥6 patch) ③0 FUSE ④logs/timestamps present. Sentinel HEALTHY (loop PID3395129·health.jsonl loop_count=1·fail_count=0·breaker_trips=0·gw_proxy 9090+9100 both up HTTP 200).
+> **Progress**: 36 done / 4500 (9×1): arm0=7·arm1=2·arm2=3·arm3=3·arm4=2·arm5=5·arm6=2·arm7=2·arm8=10 → **34 patches non-empty (94%)·2 no-patch**. 429 still active (gw_proxy_9100 log shows retry 1-5/5 cycles, mostly succeed after 2-3 retries). Throughput ≈28 inst/h (36 done in ~1.3h since 16:25 launch).
+> **ETA CRISIS (unchanged, needs user decision per 21:30 令 T-C)**: 28 inst/h → 4500(9×1)=161h / 13500(9×3)=482h. Monday 12-07 ~34h away. **9×3 NOT FEASIBLE. 9×1×500 NOT FEASIBLE.** Scope reduction proposal: **9×1×100=900 @ ~32h** (feasible by Monday) / alt 9×1×50=450 @ ~16h (safe). Stratified subset covering all repos, preserve difficulty distribution. **Not stepping up concurrency**: 9 arms×1 worker=9 total already at L6+; 429 straining; L2(18 total) would worsen.
+> **System health**: load ~10/224·mem avail>1800G·disk 4%·shm 1% — all clean. No harness proc >8000% CPU or >50GB RSS.
+> **next wake**: keep all 9 arms running·monitor 429+throughput·every 2h recompute ETA·if user approves scope reduction→implement stratified subset (100 or 50 per arm) — WAITING=0
 
 > 📦 14:29/14:26/14:20/14:16/14:11/14:06/13:57/13:49/13:39/13:34/13:31/12:37/12:33/12:27/12:25/12:19/12:04/10:42/10:24/10:16/09:57/09:00/08:52/08:44/08:36/08:28/08:22/08:11/08:04/07:49/07:43/07:30/07:24/07:05/06:58/06:37/06:32/06:10/05:57/05:49/05:34/05:29/05:18/04:50/04:38/04:33/04:24/04:17/04:01/03:53/03:47/03:38/03:29/03:17/03:04/02:52/02:22/02:14/01:52/01:37/01:29/01:23/00:24/23:53/23:32/23:11/23:02/22:56/22:36/22:32/22:10/21:42/21:38/21:29/21:18/20:40/20:30/20:25/18:46/18:37/18:13/17:49/17:42/17:33/17:27/16:50/16:21/16:06/15:55/15:31/14:13/12:31/11:20/10:42/10:37/10:12 心跳已归档 → daily-memories-harness/2026-12-03.md + 2026-12-04.md（14:29 no-op心跳已并入归档，14:49为9-way ablation失败状态行）
 >
@@ -221,11 +223,11 @@ WAITING: 0
 
 ## 📊 进度快照
 
-PHASE:        9way消融L1 arm0运行中·429冷却中(结束≈23:04)·gw_proxy:9100专用·等干净patch
-已完成:       11-29令全闭环·12-01~04 StageA-D+5臂交付·12-04 429根因诊断+gw_proxy:9100独立建+单臂launch模式+L1 arm0已启动(PID3956856)
-当前动作:     arm0 L1运行中(PID3956856 ppid=1·端口9100)·429冷却期实例失败计infra·等23:04出干净patch
-下一步:       429清→取arm0最近5干净样本评Step0闸门(≥3/5非空)→过则升L2→23:00/23:40/00:00报心跳·00:00前达标(≥10done≥6patch)
-阻塞:         429 per-key配额冷却(结束≈23:04:22)·冷却期实例失败(可后续重跑恢复)
+PHASE:        9way消融 run1·9 arms running·22:30 deadline MET·ETA crisis(scope reduction awaits user)
+已完成:       22:30 deadline criteria all met·sentinel healthy·gw_proxy 9090+9100 up·36/4500 done 94% nonempty
+当前动作:     9 arms async predict(L1=1 worker/arm=9 total)·monitoring 429+throughput·ETA recompute每2h
+下一步:       keep arms running·await user decision on scope reduction(9×1×100 or 9×1×50)·if approved implement stratified subset
+阻塞:         ETA crisis: 28 inst/h→9×1×500=161h/9×3=482h·Monday~34h→NOT FEASIBLE·需用户决定缩范围
 ERROR_COUNT:  0
  体积: TASK≈32KB / MEMORY≈31KB
 
