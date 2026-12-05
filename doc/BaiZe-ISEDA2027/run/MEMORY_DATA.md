@@ -2,7 +2,7 @@
 
 WAITING: 1
 
-> 🔧 **心跳 · 2026-12-05 (R1766, 20:01) — 🔄 CODE MERGE RUNNING (PID 486648, s000 387GB/~388GB nearly done, 9 shards remaining, rate ~580MB/s, ETA ~21:40-22:00) · auto_deploy_5src.sh (PID 883013) waiting for 10/10 .bin+.idx then auto cp 5src TSV + gen_blend --verify · pretrain loop ALIVE on .12 (PID 1775734, WAITING:1) · 7src FAIL(7.97s>7.4s) · 5src TSV ready(5src/50shard/4:4:2) · math merge DONE(10/10) · GPUs ALL IDLE · ckpt=iter_402000 · WAITING:1(code merge async)**
+> 🔧 **心跳 · 2026-12-05 (R1767, 20:08) — 🔄 CODE MERGE RUNNING (PID 486648, s000 DONE+verified 370GB, s001 in progress 62GB/387GB, 2/10 .bin, rate ~565MB/s, 9.7% done, ETA ~21:40) · auto_deploy_5src.sh (PID 883013, 750s elapsed) waiting 10/10 .bin+.idx → auto cp 5src TSV + gen_blend --verify · pretrain loop ALIVE on .12 (PID 1775734, WAITING:1) · 7src FAIL(7.97s>7.4s) · 5src TSV ready(5src/50shard/4:4:2) · math merge DONE(10/10,730B tok/2.66TB) · GPUs ALL IDLE · ckpt=iter_402000 · WAITING:1(code merge async)**
 
 > **R1761 巡检 (2026-12-05 19:17) — 运维征询5问 + code merge 启动**：
 >
