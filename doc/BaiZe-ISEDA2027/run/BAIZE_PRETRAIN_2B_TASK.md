@@ -1,5 +1,9 @@
 ﻿# BAIZE_PRETRAIN_2B_TASK.md
 
+> ## 🔴 用户令（Cline 代录）· 2026-12-05 · **merge 等待窗做吞吐实验（详见独立子任务书）**
+>
+> **全文见 `BAIZE_PRETRAIN_2B_IDLE_THROUGHPUT_ORDER.md`**（本条**优先于**下方「等 merge→resume→长跑」令的**长跑**部分）。要点：① 开工先查 merge/auto_deploy 进程唯一性；② **现在可做** Phase 0（CPU-only 打包复算）+ Phase 1a（假数据 GPU 微跑：跑前 `kill -STOP` 冻结 auto_deploy、跑完 `-CONT`；flock + 内存红线 + 硬时长）；③ 真实数据 50 步 A/B **等 5src/merge 完成后**做；④ 关键结论：纯 blockwise 上限 541k，600k 需混合 FP8，最终是否放宽 FP8 口径待用户裁定。
+
 > ## 🔴 用户令 · 2026-12-05 · **等 data merge 完成后从 402k resume S2，吞吐必须 >600k tok/s**
 >
 > **目标（一句话）**：data 线 math cross-source merge 完成后，部署 7-source TSV，从 **iter_402000** resume S2 训练，**吞吐必须 >600k tok/s（step ≤6.99s）**。
