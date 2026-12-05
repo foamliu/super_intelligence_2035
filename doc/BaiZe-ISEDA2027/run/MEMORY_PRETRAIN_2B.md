@@ -1,10 +1,12 @@
-WAITING: 1 — **⏳ A/B 测试完成（flash vs fused 差 0.11s=噪声，attention backend 非瓶颈）· common.env 已改 flash · code merge 9/10 bin ETA~22:58 · auto_deploy(PID 782917) unfrozen 等待 deploy 5src TSV · 16 GPU 全空 · ckpt 402000 intact · 等 merge→deploy→5src 16GPU 冒烟**
+WAITING: 1 — **⏳ code merge 9/10 bin 8/10 idx · s007 copying (cc_09_00.bin pending) ETA~23:20 · auto_deploy(PID 782917) deploy-only waiting · env verified: flash_attn 2.8.3+TE 2.17.1+torch 2.9.0+cu128 ✅ · 5src TSV+ckpt 402000 ready · TE v2.19 tag confirmed (hybrid quantization path to 600k) · 16 GPU 全空 · 等 merge→deploy→5src 冒烟**
 
 > 🔴 **2026-12-04 21:30 用户令 · 吞吐实验 6h 窗 · 已结束（mixed FP8 BLOCKED → production 已恢复 #4138）**。TE 2.17.1 assertion 阻断 mixed FP8，blockwise FP8 上限=541k/7.74s。§20 报告已交付（164KB）。
 
 > 📋 **#4184 心跳（20:15）· code merge 健康 · s000✅(370G) s001 292G/387G(~75%) · 564MB/s · ETA~21:45 · auto_deploy deploy-only waiting(PID 883013) · 16 GPU 全空 · .29 MemAvail=1963G · ckpt 402000 intact · WAITING=1（等 merge 完成）**
 
 > 📋 **#4187 心跳（22:40）· A/B 测试完成 · flash 8GPU avg20-50=14.96s vs fused=15.07s → diff=0.11s（噪声级）· ❌ 推翻假设：attention backend 非 S1→S2 0.8s 差距根因 · 投影 16GPU flash~7.48s/fused~7.54s（vs production 7.81s，2节点开销~0.3s）· common.env 改 flash（记录：稳定性变更，先记后改）· code merge 9/10 bin(71.8%) ETA~22:58 · auto_deploy unfrozen(PID 782917 CONT) · 16 GPU 全空 · ckpt 402000 intact · WAITING=1（等 merge 完成→5src 冒烟）**
+
+> 📋 **#4188 心跳（22:53）· code merge 9/10 bin 8/10 idx · s007 copying cc_05_02.bin@22:51 (295/393GB) → cc_09_00.bin pending → verify → s008 → s009 · ETA~23:20 · auto_deploy(PID 782917) deploy-only waiting for 10/10+process exit · env verified: flash_attn 2.8.3✅ TE 2.17.1✅ torch 2.9.0+cu128✅ · 5src TSV(50shard/5src) ready · ckpt 402000 intact · MemAvail .29=1960G .12=1809G · TE v2.19 tag confirmed on remote (hybrid_tensor.py+quantizer_factory_zoo.py, commit bce8162f) = 600k fallback path · 16 GPU 全空 · WAITING=1（等 merge→deploy→5src 冒烟）**
 
 > 📋 **#4186 心跳（21:45）· 🔴 根因定位 · S1 7.0s vs S2 7.8s = flash_attn→fused attention backend · 旧 S1 日志无 BAIZE_ATTENTION_BACKEND=默认flash_attn · torch 2.9 升级致 flash_attn 2.8.4 .so ABI 不兼容→move aside→被迫用 fused(cuDNN) · flash_attn 2.8.3 编译中(PID 1434894 @.29, sm90 only, ETA 30-60min) · Phase 1a M1 在 fused 栈上测 FP8 recipe 当然无差异(attention backend 未作为独立变量) · code merge 仍 CRASHED · auto_deploy(782917) waiting · 16 GPU 全空 · ckpt 402000 intact · WAITING=0**
 
@@ -53,29 +55,27 @@ WAITING: 1 — **⏳ A/B 测试完成（flash vs fused 差 0.11s=噪声，attent
 >
 > 📦 **2026-12-04 用户令（停止调研立即优化吞吐）+ 2026-12-03 运维令（blockwise FP8 内存清理）+ 2026-12-04 运维令（从 iter_402000 resume·删除污染 ckpt 404k/406k）** → 全部已完成。原文归档 daily-memories/2026-12-{03,04,05}.md。
 
-## 进度快照（#4187 · 2026-12-05 22:40）· WAITING=1
+## 进度快照（#4188 · 2026-12-05 22:53）· WAITING=1
 
-**production 状态**：**训练已停** · 7src/70shard · iter 402000（干净 ckpt）· 两机 16 GPU 全空 · common.env 已改 BAIZE_ATTENTION_BACKEND=flash
+**production 状态**：**训练已停** · 7src/70shard · iter 402000（干净 ckpt）· 两机 16 GPU 全空 · common.env: BAIZE_ATTENTION_BACKEND=flash · FP8_RECIPE=blockwise · CUDA_GRAPH_OFF=1 · NUM_WORKERS=8
 
-**A/B 测试结果（8GPU smoke, DP=8, accum=32, random init, 7src TSV, blockwise FP8）**：
+**环境验证（22:53）**：flash_attn 2.8.3 ✅ · TE 2.17.1 (editable, /nas_train/.../TransformerEngine) ✅ · torch 2.9.0+cu128 ✅
 
-| Arm | iter 20 | iter 30 | iter 40 | iter 50 | stable avg(20-50) |
-|:--|:--|:--|:--|:--|:--|
-| **flash_attn** | 15.07s | 14.85s | 14.95s | 14.98s | **14.96s** |
-| **fused** | 15.88s | 14.72s | 14.75s | 14.91s | **15.07s** |
-
-- **diff = 0.11s（噪声级）** → ❌ 推翻假设：attention backend 非 S1→S2 0.8s 差距根因
-- 投影 16GPU（÷2）：flash ~7.48s / ~561k · fused ~7.54s / ~556k
-- 但实际 7src production（16GPU, fused, 2节点）= 7.81s → 2节点开销 ~0.3s
-- **结论**：flash_attn 仅边际改善（~0.06s on 16GPU），600k 目标无法通过 attention backend 切换达成
-
-**code merge 状态（22:40）**：
-- s000-s006: ✅ DONE (verified)
-- s007: in progress (61.84/393.32 GB, ~16%)
+**code merge 状态（22:53）**：
+- 9/10 .bin, 8/10 .idx on disk
+- s007: copying (cc_05_02.bin done@22:51, cc_09_00.bin pending, then verify)
 - s008-s009: pending
-- ETA: ~22:58 (remaining ~1.05TB at ~1.0 GB/s)
+- ETA: ~23:20 (remaining ~670GB at ~312 MB/s)
+- merge process: PID 1948290 (script) + 1948677 (pre_blend.py) alive on .29
 
-**auto_deploy 状态**：unfrozen (kill -CONT 782917 at 22:38) → 等 10/10 .bin+.idx + merge process exit → 验证 5src TSV → backup 7src → deploy 5src TSV → 退出（不启训）
+**auto_deploy 状态**：PID 782917 alive, deploy-only mode. 等 10/10 .bin+.idx + merge process exit → verify 5src TSV paths → gen_blend --verify → backup 7src → deploy 5src TSV → exit (不启训)
+
+**TE v2.19 fallback path（confirmed）**：
+- `git tag v2.19` exists on remote (commit 5e52befd)
+- Hybrid quantization commit `bce8162f [Pytorch][Common] Hybrid quantization (#2817)`
+- New files: `transformer_engine/pytorch/tensor/hybrid_tensor.py` + `custom_recipes/quantizer_factory_zoo.py`
+- 预期：mixed FP8 (MLP tensorwise + attn blockwise) → step ~7.0s / ~613k tok/s
+- 需用户批准后执行：`git checkout v2.19` → rebuild (30-60min) → 配置 hybrid recipe → 假数据 50 步验证 → production
 
 **下一轮唤醒动作**：
 1. 查 code merge 是否完成：`ls code_combined/*.bin | wc -l` == 10? + merge process exited?
@@ -89,8 +89,8 @@ WAITING: 1 — **⏳ A/B 测试完成（flash vs fused 差 0.11s=噪声，attent
 6. 报告追加 §22
 
 **关键预判**：基于 12src→7src 经验（step 几乎未改善 7.9→7.8s），7src→5src 也可能不达标。若 5src FAIL：
-- P2-TE19（TE v2.19 + mixed FP8）是唯一已知可到 600k 的路径（预期 7.0s/613k）
-- 需提请用户批准 TE v2.19 升级
+- TE v2.19 + mixed FP8 是唯一已知可到 600k 的路径（预期 7.0s/613k）
+- 需提请用户批准 TE v2.19 升级（已确认 tag 可用 + hybrid quantization 代码在 v2.19）
 
 ---
 
