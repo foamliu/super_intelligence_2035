@@ -2,7 +2,7 @@
 
 WAITING: 1
 
-> 🔧 **心跳 · 2026-12-05 (R1769, 20:16) — 🔄 CODE MERGE RUNNING (PID 486648, 1260s elapsed, s000 DONE+verified 370GB, s001 ~77%(296GB/387GB), 2/10 .bin, 666GB/3.73TB=17.8%, rate ~530MB/s, ETA ~21:52) · auto_deploy_5src.sh (PID 883013, 1260s elapsed) waiting 10/10 .bin+.idx → auto cp 5src TSV + gen_blend --verify · pretrain loop DEAD on .12 · 7src FAIL(7.97s>7.4s) · 5src TSV ready(5src/50shard/4:4:2) · math merge DONE(10/10,730B tok/2.66TB) · GPUs ALL IDLE · ckpt=iter_402000 · WAITING:1(code merge async)**
+> 🔧 **心跳 · 2026-12-05 (R1770, 20:24) — ✅ data 已接管 code merge 主导权（用户令 20:1x）· CODE MERGE RUNNING (PID 486648, s000 DONE 397GB + s001 DONE 415GB + s002 22GB in progress, 2/10 .bin+.idx complete, ~835GB/3.9TB=21%, rate declining s000=11min→s001=22min, ETA ~23:00-23:30) · auto_deploy_5src.sh (PID 883013, healthy, polling 30s, will auto: verify→gen_blend→backup 7src→deploy 5src TSV) · pretrain loop DEAD on .12 (需 ops 重启) · 7src FAIL(7.81s avg>7.4s, pretrain 观察到 blend 结构本身有额外开销, 内存非唯一瓶颈) · 5src TSV ready(5src/50shard/4:4:2) · math merge DONE(10/10,730B tok/2.66TB) · GPUs ALL IDLE · ckpt=iter_402000 · ⚠️ 不改 auto_deploy_5src.sh 须与 pretrain 协调 · WAITING:1(code merge async)**
 
 > **R1761 巡检 (2026-12-05 19:17) — 运维征询5问 + code merge 启动**：
 >
@@ -392,11 +392,11 @@ WAITING: 1
 > 📦 R1192~R1193 心跳已归档 → `daily-memories-data/2026-11-30.md`
 
 ```
-PHASE:        S2 7-source deployed · training STOPPED (SIGTERM, step 7.97s >7.4s FAIL) · awaiting restart or code merge decision
-已完成:       math cross-source merge DONE(10shard/2.66TB/730B tok) · 7src TSV deployed(md5=75fdf701, gen_blend --verify PASS) · 旧120shard TSV backed up · code merge fallback READY(script+5src TSV, not executed) · 运维征询5问已答 · S2 7src冒烟12步(step avg 7.97s, 0 OOM, SIGTERM killed)
-当前动作:     R1760巡检: 发现S2训练已于~19:04停止(SIGTERM非OOM), GPU全空, 更新MEMORY+运维征询5问实测复核 · 等待pretrain loop重启或运维决策(重启7src取稳态 vs 直接启动code merge)
-下一步:       ①若重启7src: pretrain从iter_402000 resume跑≥200步取稳态step ②若7src稳态仍>7.4s: data启动code merge(~3.5h)→deploy 5src→pretrain重测 ③若5src仍>7.4s: 写「S2不做」+证据 ④S2稳定后重启D2分词 ⑤ops重启pretrain loop
-阻塞:         pretrain loop DEAD(需ops重启) · 训练已停(需pretrain重启) · 7src step 7.97s>7.4s(需更多步数确认稳态或直接走code merge)
+PHASE:        S2 code cross-source merge RUNNING (2/10 shards done) · data 已接管主导权 · training STOPPED · pretrain loop DEAD
+已完成:       math merge DONE(10shard/2.66TB/730B tok) · 7src deployed+tested=FAIL(7.81s>7.4s) · 7src TSV backed up · code merge LAUNCHED(3 code src→1 code_combined, 10 output shards, ~3.9TB) · auto_deploy_5src.sh running(deploy-only) · 运维征询5问已答 · 用户令20:1x已确认接管
+当前动作:     R1770: 监控 code merge 进度(s000+s001 DONE, s002 in progress, 2/10, ETA~23:00) · auto_deploy waiting · 确认不改 auto_deploy_5src.sh(须与pretrain协调)
+下一步:       ①等code merge完成(~23:00)→auto_deploy自动部署5src TSV ②验证部署成功(md5+gen_blend --verify) ③通知pretrain/ops从iter_402000 resume+50步冒烟(step≤7.4s判据) ④若5src仍>7.4s→写「S2不做」+证据 ⑤S2稳定后重启D2分词 ⑥ops重启pretrain loop
+阻塞:         pretrain loop DEAD(需ops重启) · 训练已停 · code merge async running(~2.5h remaining)
 ERROR_COUNT:  0
 ```
 
