@@ -112,15 +112,15 @@ WAITING: 0
 
 > ✅ **用户令 · 2026-11-29 08:2x — 跑完 r2 → 妥善保存 → 启动 r3** · ✅ 全闭环（r3 eval 8/8 DONE + 3run HTML + r3 tarball + git push 2 commits 00ff819a7f+402b23a1d4）
 >
-> **当前状态 2026-12-05 21:08（wake·9 arms @ L2(2/arm)·232/900 target(9×1×100)·429 100% on 9100·patch 76%(177/232)·throughput declining·21:30 evening window ~22min away）**
+> **当前状态 2026-12-05 22:05（wake·9 arms @ L2(2/arm)·341/900 target(9×1×100)·429 100% initial but retries OK ~1000 req/10min·patch 61%(211/341)·throughput 49/h·ETA ~09:30 Sat）**
 > **用户令 20:1x 生效**: 优先级改为 9×1×100(=900)→9×1×200(=1800)→9×1×500(=4500)，逐级推进。当前目标=**9×1×100**。
-> **Sentinel HEALTHY**: loop PID3395129·sentinel PID3263625·health.jsonl loop_count=1·fail_count=0·breaker_trips=0·gw_proxy 9090+9100 both UP.
-> **Progress (21:08)**: 232 done / 900 target (9×1×100): arm0=24(19ne)·arm1=19(14ne)·arm2=18(13ne)·arm3=16(15ne)·arm4=22(19ne)·arm5=22(16ne)·arm6=20(16ne)·arm7=18(12ne)·arm8=73(53ne) → **177 patches non-empty (76%)**. All 9 arms actively running (25 cline procs).
-> **429 = 100% on 9100 proxy** (200/200 lines = 429, 0×200/ok). Retries 1-5 eventually succeed → files still produced but SLOW. Throughput declining: 16 files/10min → 2/5min → 1/2min. arm0 gate: 19/24=79% ≥3/5 ✅ PASSES (eligible for escalation IF 429 clears).
-> **9×1×100 ETA**: 900-232=668 remaining. @current ~30-60/h(declining)→~11-22h. @evening(if 429 clears 21:30, expect 200+/h)→~3.3h. **FEASIBLE before Monday** if evening 429 clears; **AT RISK** if 429 persists.
-> **PLAN**: ①Hold L2 (🚫 no ramp — 429=100%) ②21:30 evening window test in ~22min; if 429<5% & rate↑→escalate L3 via launch_ablation_9way.sh PREDICT_WORKERS=3 ③Stop arms at 100 done each ④All 9×100→eval+ablation report ⑤If time permits→continue to 200.
-> **System health**: load 11.68/224✅·mem avail 1962G✅·disk /nas_train 88%✅·shm 1%✅. No失控进程. No harness CPU hog.
-> **next wake**: hold L2·recheck 429 at/after 21:30·if 429<5% escalate L2→L3·monitor throughput+arm completion·stop arms at 100 each — WAITING=0
+> **Sentinel HEALTHY**: loop PID3395129·health.jsonl loop_count=1·fail_count=0·breaker_trips=0·gw_proxy 9090+9100 both UP.
+> **Progress (22:05)**: 341 done / 900 target (9×1×100): arm0=39(23ne,12inf)·arm1=30(18ne,7inf)·arm2=28(15ne,8inf)·arm3=30(20ne,9inf)·arm4=33(23ne,7inf)·arm5=33(18ne,8inf)·arm6=31(19ne,8inf)·arm7=30(16ne,9inf)·arm8=87(59ne,10inf) → **211 patches non-empty (61%), 78 infra (23%)**. All 9 arms running (10 predict procs, 24 cline).
+> **429 = 100% on 9100 initial requests** BUT retries 1-5 succeed → ~1000 successful API calls/10min in usage log. Throughput trend (files/10min): 13→10→6→3→6→11 (dip 21:33, recovering 21:53+). 429 NOT clearing despite evening window (21:30+ now 35min in).
+> **9×1×100 ETA**: 900-341=559 remaining. @current 49/h→~11.4h→ETA ~09:30 Sat. **FEASIBLE before Monday** even if 429 persists (retries working). arm8 closest to 100 (87/100, ~2.4h away).
+> **PLAN**: ①Hold L2 (429=100%, 20:1x令 says stay at current level if 429/ETA doesn't allow) ②Monitor 429 — if clears later tonight → escalate L3 via PREDICT_WORKERS=3 ③When each arm hits 100 done → stop that arm ④All 9×100→eval+ablation report ⑤If time permits→continue to 200.
+> **System health**: load 51/224✅·mem avail 1932G✅·disk /nas_train 88%(25T free)✅·shm 2%✅·/tmp 45%✅. No pretrain on .29 (stopped per 12-05令). No失控进程.
+> **next wake**: hold L2·recheck 429 trend·if 429<5% escalate L2→L3·monitor arm8→100·stop arms at 100 each — WAITING=0
 
 > 📦 14:29/14:26/14:20/14:16/14:11/14:06/13:57/13:49/13:39/13:34/13:31/12:37/12:33/12:27/12:25/12:19/12:04/10:42/10:24/10:16/09:57/09:00/08:52/08:44/08:36/08:28/08:22/08:11/08:04/07:49/07:43/07:30/07:24/07:05/06:58/06:37/06:32/06:10/05:57/05:49/05:34/05:29/05:18/04:50/04:38/04:33/04:24/04:17/04:01/03:53/03:47/03:38/03:29/03:17/03:04/02:52/02:22/02:14/01:52/01:37/01:29/01:23/00:24/23:53/23:32/23:11/23:02/22:56/22:36/22:32/22:10/21:42/21:38/21:29/21:18/20:40/20:30/20:25/18:46/18:37/18:13/17:49/17:42/17:33/17:27/16:50/16:21/16:06/15:55/15:31/14:13/12:31/11:20/10:42/10:37/10:12 心跳已归档 → daily-memories-harness/2026-12-03.md + 2026-12-04.md（14:29 no-op心跳已并入归档，14:49为9-way ablation失败状态行）
 >
