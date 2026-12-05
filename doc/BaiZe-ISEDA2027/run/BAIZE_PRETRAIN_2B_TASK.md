@@ -1,5 +1,28 @@
 ﻿# BAIZE_PRETRAIN_2B_TASK.md
 
+> ## 🔴 用户令（Cline 代录 · 原文下发）· 2026-12-06 晨 · **blockwise 口径 + 保留已有收益旋钮 + 10AM 前做 P0-1 packing 分析**
+>
+> **用户原话（逐字，不许改写/不许加解释）**：
+>
+> 「好的 下令 1.先把口径拉回 SPEC 的 blockwise，再谈 600k。从402k resume。
+> pretrain把很多信号当做【噪声级】抛弃，但真的是噪声级吗？比如flash attn。2.恢复flash attn
+> 3.source 合并 12→7→5，【只降内存】也是收益，给后续优化留出空间，因此：3.保留。
+> 4.torch 2.9→2.8 回退，收回 ~0.4s（7.94→7.54），收益明显，因此：4.保留。
+> 5.TE v2.19 + mixed FP8：昨晚我看到pretrain回报，这条路已经走通了。信息不实吗？
+> 6.直接测 data blend 的 packing 效率（P0-1），要求在10AM之前结束。不追求一次达到600k tok，但每个有收益的旋钮必须保留。」
+>
+> **Cline 对 #5 的事实核查（供 pretrain 核对，不改用户原话）**：仓库内**无任何一次 TE v2.19 + mixed FP8 成功记录**。实际记录为——mixed FP8 在 **TE 2.17.1** 上启动 **48s 崩溃**（`AssertionError: DelayedScaling recipe is not supported with save_original_input`，linear.py L326-328，PR #2620；Mamba2 SSM 需 `save_original_input=True`），已在 `daily-memories/2026-12-05.md §4138` 落盘，并已回滚 production。**TE v2.19 从未升级/编译/测试**（仅 §P2-TE19「待批准」方案）。→ 若用户要啃此路，那是「升级 TE v2.19 并端到端验证」，**不是「已走通重测」**；**10AM 窗口内不排**，作为后续批次。
+>
+> **执行顺序（按用户令 1→6；数字 = 用户原话编号）**：
+> 1. **【口径】** `FP8_RECIPE=blockwise`，从 `iter_402000` resume。⚠️ blockwise 历史基线 = **7.73–7.81s / ~541k**，**不得与 tensorwise 7.0s 直接比**；先确认当前 torch 版本（#4199 状态头为 torch 2.9.0，需与「#4 保留 2.8.0」对齐后定版）。
+> 2. **【flash】** 不轻易当噪声丢弃：在 **16 卡完整栈、≥50 步、同批次** 重做 **flash vs fused** 干净对照（#4187 那次是 8 卡/差 0.11s，样本不足）。当前状态 flash 本就开着（#4199 `flash`），本项 = 用大样本钉死结论。
+> 3. **【保留】** 5src 合并**正式定性为「成功的资源优化」**（1.4TB→~722G，为 D1/D2/CUDA Graph/MBS 留空间），**保留**，不再列为「证伪失败」。
+> 4. **【保留】** torch 2.9→2.8 回退（实测 −0.4s）**保留**；执行 #1 时把 torch 定回 2.8.0 并记录。
+> 5. **【待验】** TE v2.19 + mixed FP8：按上方核查，现状 BLOCKED（非走通）；升级验证排 10AM 后批次。
+> 6. **【10AM 前必做·核心】P0-1 data blend packing 效率分析**：S1（code20%/7src/100shard）vs S2（code40%/5src/50shard）各采样 ~100 万条，算 **packing 填充率 = Σ真token /(pack×16384)** + 填充/截断占比；判据 S2 填充率低 ≥3–5% ⇒ 坐实 data-blend 主因，否则另找。离线、不占 GPU、不动训练；产物 `reports/report_p0_1_packing_efficiency_zh.md` + MEMORY 回填；取不到写 `TODO(BLOCKED)`。
+>
+> **总约束**：**不追求一次达到 600k**（用户原话），但**每个有收益的旋钮必须保留**、且每条数字带六件套口径。**不把 tensorwise 7.0s 当 blockwise 结果。**
+
 > ## 🔴 用户令（Cline 代录）· 2026-12-05 · **merge 等待窗做吞吐实验（详见独立子任务书）**
 >
 > **全文见 `BAIZE_PRETRAIN_2B_IDLE_THROUGHPUT_ORDER.md`**（本条**优先于**下方「等 merge→resume→长跑」令的**长跑**部分）。要点：① 开工先查 merge/auto_deploy 进程唯一性；② **现在可做** Phase 0（CPU-only 打包复算）+ Phase 1a（假数据 GPU 微跑：跑前 `kill -STOP` 冻结 auto_deploy、跑完 `-CONT`；flock + 内存红线 + 硬时长）；③ 真实数据 50 步 A/B **等 5src/merge 完成后**做；④ 关键结论：纯 blockwise 上限 541k，600k 需混合 FP8，最终是否放宽 FP8 口径待用户裁定。
@@ -34,25 +57,7 @@
 >
 > **WAITING=1**：等 data merge 完成后开工。
 
-> 📦 §运维征询·2026-12-05（7-source 意见征询）→ **已被上方用户令取代**（从征询变为指令，目标 600k 不妥协）。
->
-> **背景**：当前 S2 production = fork+nw=8+120shard(12 sources)，step 7.92s/~528k，Anon 1.4TB/节点，`.29` MemAvail 一度跌破 500G 红线并 OOM-kill 了 harness 的 cline。data 线已确认根因 = **source count**（非 shard 数），内存 ∝ ~95GB/source，S1=7src/666GB/7.0s 是对照。
->
-> **拟议方案**（待你确认后才执行，本令不授权你自行改 production）：
-> 1. 等 data 线 math cross-source merge（6 math → 1 `math_combined`，12→7 sources）完成；
-> 2. data 部署 `blend_s2_preblend_7src.tsv` → `blend_s2_preblend.tsv`（backup 旧 TSV）；
-> 3. **你**从 `iter_410000` resume 重启 S2（fork+nw=8 不变），50 步冒烟：`step ≤7.4s? 0 OOM? 0 NaN?`；
-> 4. 达标则长跑 ≥2000 步确认；不达标则 data 再合 code（12→5 sources）重试。
->
-> **预期收益**：Anon 1.4TB → ~666GB（解 harness OOM-kill + 回到红线之上）；step 7.9s → ~7.0s → **~600k tok/s 可达**。
->
-> **请你回答（每条带依据，落盘 MEMORY）**：
-> 1. 是否同意「等 7-source 就绪后停训换数据 → 从 iter_410000 resume」作为**提速主项**？还是认为应继续在 12-source 上找其它旋钮？
-> 2. 停训换数据窗口的顾虑：ckpt 连续性（410k 已落盘？）、LR warmup 是否需重置、blend 切换有无 loss 跳变风险？
-> 3. 若 7-source 实跑 step 仍 >7.4s，你是否支持继续合 code 到 5 sources？还是认为应到此为止写「S2 不做」？
-> 4. 除 source 合并外，你这边有无**已验证可行**的独立提速项可并行？（注意：mixed FP8 已 BLOCKED，CUDA Graph 与 Mamba2 不兼容，bias_act 与 Megatron 不兼容——这些不要重复提）
->
-> **边界**：本令只征询意见。**改 production 的 DataLoader/blend 配置属稳定性变更，先报我，不自行改。** data 线负责 pre-blend 与 merge，你只读引用 + 执行重启与冒烟。
+> 📦 §运维征询·2026-12-05（7-source 意见征询）→ **已被上方用户令取代**（从征询变为指令）；全文搬 `run/ARCHIVE_OPERATOR_PRETRAIN.md`（归档 §运维征询·2026-12-05）。原文不改。
 
 > 📦 §用户令·2026-12-04 21:30（吞吐实验 6h 窗 · 已闭合）→ `run/ARCHIVE_OPERATOR_PRETRAIN.md`「归档 2026-12-05」节。**结论**：mixed FP8 BLOCKED（TE 2.17.1 assertion），production 已恢复（blockwise FP8 自 404k @01:00 重启），§20 已交付（report 164KB）。`TODO(BLOCKED: 上限=541k/7.74s)`。
 
