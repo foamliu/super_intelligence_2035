@@ -112,16 +112,16 @@ WAITING: 0
 
 > ✅ **用户令 · 2026-11-29 08:2x — 跑完 r2 → 妥善保存 → 启动 r3** · ✅ 全闭环（r3 eval 8/8 DONE + 3run HTML + r3 tarball + git push 2 commits 00ff819a7f+402b23a1d4）
 >
-> **当前状态 2026-12-06 03:55（wake·450/900 files(50%)·8 arms running·arm8 STOPPED+eval done(48/80=60%)·429=2/100 recent(2%)·ETA ~20:30 Sun）**
+> **当前状态 2026-12-06 04:25（wake·518 done/900(57.6%)·8 arms running·arm8 STOPPED+eval done(48/80=60%)·0 429·ETA ~15:55 Sun）**
 > **用户令 20:1x 生效**: 优先级改为 9×1×100(=900)→9×1×200(=1800)→9×1×500(=4500)，逐级推进。当前目标=**9×1×100**。
-> **Progress (03:55)**: 450 files / 900 target (50%). arm0=51f·arm1=41f·arm2=34f·arm3=39f·arm4=49f·arm5=48f·arm6=46f·arm7=42f·arm8=100f(✅STOPPED·eval:48/80=60.0%). Done counts: arm0=62·arm1=48·arm2=27·arm3=48·arm4=56·arm5=55·arm6=53·arm7=50·arm8=109. Remaining=450 files.
-> **Throughput**: 27 files/h (last 60min, 8 arms), ETA ~16.7h → ~20:30 Sun Dec 6 for 9×1×100. Monday deadline easily met.
-> **arm2 slow**: done=27 (slowest, now on astropy-14598 ~7min in, healthy). Will catch up.
+> **Progress (04:25)**: arms 0-7 done=409/800. arm0=62·arm1=50·arm2=28·arm3=48·arm4=57·arm5=56·arm6=55·arm7=53·arm8=109(✅STOPPED·eval:48/80=60.0%). Remaining=391 (arms 0-7). File counts: arm0=51f·arm1=43f·arm2=36f·arm3=39f·arm4=51f·arm5=49f·arm6=48f·arm7=45f·arm8=100f. All non-empty✅.
+> **Throughput**: 34 files/h (last 30min, 8 arms), ETA ~11.5h → ~15:55 Sun Dec 6 for 9×1×100. Monday deadline easily met.
+> **arm2 slow**: done=28 (slowest, on astropy-14995, healthy). Will catch up.
 > **stop_arms_loop**: PID1959943 running (polls stop_arms_at_100.sh every 60s, auto-stops arms at 100 done + merges predictions).
 > **Sentinel HEALTHY**: loop PID3395129·sentinel PID3263625·gw_proxy 9090+9100 UP·health.jsonl updating every 60s·fail_count=0·breaker_trips=0.
-> **429**: 2/100 recent on 9100 (2%), 757/60334 total (1.25%) — well under 5% threshold. API functional.
-> **PLAN**: ①stop_arms_loop auto-stops arms at 100 ②watcher PID1224098 auto-evals stopped arms ③9×1×100 ablation report when all done ④If time→9×1×200.
-> **System health**: load 10/224✅·mem avail 1946G✅·shm 2%✅·disk 89%✅·All nice19. 0 torchrun on .29 (pretrain stopped per 12-05 user order).
+> **429**: 0 in recent gw_proxy log. API functional.
+> **PLAN**: ①stop_arms_loop auto-stops arms at 100 ②auto-evals stopped arms ③9×1×100 ablation report when all done ④If time→9×1×200.
+> **System health**: load 10.2/224✅·max harness RSS ~340MB✅·shm 2%✅·disk 89%✅·All nice19. 0 torchrun on .29 (pretrain stopped per 12-05 user order).
 > **next wake**: monitor arm progress·check stop_arms_loop·watch for arms reaching 100→merge+eval — WAITING=0
 
 > 📦 23:14/14:29/14:26/14:20/14:16/14:11/14:06/13:57/13:49/13:39/13:34/13:31/12:37/12:33/12:27/12:25/12:19/12:04/10:42/10:24/10:16/09:57/09:00/08:52/08:44/08:36/08:28/08:22/08:11/08:04/07:49/07:43/07:30/07:24/07:05/06:58/06:37/06:32/06:10/05:57/05:49/05:34/05:29/05:18/04:50/04:38/04:33/04:24/04:17/04:01/03:53/03:47/03:38/03:29/03:17/03:04/02:52/02:22/02:14/01:52/01:37/01:29/01:23/00:24/23:53/23:32/23:11/23:02/22:56/22:36/22:32/22:10/21:42/21:38/21:29/21:18/20:40/20:30/20:25/18:46/18:37/18:13/17:49/17:42/17:33/17:27/16:50/16:21/16:06/15:55/15:31/14:13/12:31/11:20/10:42/10:37/10:12 心跳已归档 → daily-memories-harness/2026-12-03.md + 2026-12-04.md + 2026-12-05.md
