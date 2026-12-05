@@ -29,6 +29,7 @@ p0.ADAPTER_DIR = ADAPTER_DIR
 p0.SUMMARY_PATH = os.path.join(ROOT, "sft_p2_r64_3run_summary.json")
 p0.PERTASK_PATH = os.path.join(ROOT, "sft_p2_r64_3run_pertask.json")
 p0.COMPARISON_PATH = os.path.join(ROOT, "sft_p2_r64_vs_baseline_comparison.json")
+p0.RUN_PREFIX = "sft_p2_r64"
 
 
 def main():

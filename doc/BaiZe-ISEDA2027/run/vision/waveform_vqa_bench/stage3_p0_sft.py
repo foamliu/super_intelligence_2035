@@ -45,6 +45,7 @@ EVAL_BASELINE = os.path.join(ROOT, "baseline_qwen35_2b_3run_summary.json")
 SUMMARY_PATH = os.path.join(BENCH_DIR, "sft_p0_3run_summary.json")
 PERTASK_PATH = os.path.join(BENCH_DIR, "sft_p0_3run_pertask.json")
 COMPARISON_PATH = os.path.join(BENCH_DIR, "sft_p0_vs_baseline_comparison.json")
+RUN_PREFIX = "sft_p0"
 
 # Import gen.py scenario functions
 sys.path.insert(0, ROOT)
@@ -462,13 +463,13 @@ def _run_eval(server, run_id, seed=42, n_workers=8):
                   f"pred={str(result.get('pred',''))[:80]}", flush=True)
 
     preds = [results[idx] for idx in range(len(order))]
-    pred_path = os.path.join(BENCH_DIR, f"sft_p0_run{run_id}_pertask.json")
+    pred_path = os.path.join(BENCH_DIR, f"{RUN_PREFIX}_run{run_id}_pertask.json")
     with open(pred_path, "w") as f:
         for p in preds:
             f.write(json.dumps(p, ensure_ascii=False) + "\n")
 
-    scored_path = os.path.join(BENCH_DIR, f"sft_p0_run{run_id}_scored.json")
-    summary_path = os.path.join(BENCH_DIR, f"sft_p0_run{run_id}_summary.json")
+    scored_path = os.path.join(BENCH_DIR, f"{RUN_PREFIX}_run{run_id}_scored.json")
+    summary_path = os.path.join(BENCH_DIR, f"{RUN_PREFIX}_run{run_id}_summary.json")
     check_py = os.path.join(BENCH_DIR, "check.py")
     r = subprocess.run(
         [sys.executable, check_py,
