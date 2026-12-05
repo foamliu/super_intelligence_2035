@@ -1,8 +1,10 @@
-WAITING: 0 — **🔴 5src 冒烟 FAIL · avg5=7.89s/~531k tok/s（>7.4s gate, <600k target）· 0 NaN/0 skip/0 OOM · 训练仍在运行（iter~402060）· 12→7→5 sources 全部 ~7.8-7.9s，source count 已证实非瓶颈 · 内存如预期下降（.29 used 912G→722G）但 step time 不变 · 真正根因 = S1→S2 间的 torch 2.9/CUDA 12.9/TE 2.17.1 升级（S1 也用 FP8，非 FP8 on/off 问题）· web merge→3src 预计同样无效，建议转向调查 torch/CUDA/TE 版本回退**
+WAITING: 0 — **🔴 torch 2.8.0 回退 env 构建中 · 训练运行中 iter~402410/avg~7.9s/~531k · 0 NaN/0 skip · 5src 50shard · py308_venv: torch 2.8.0+cu128 ✅ numpy+deps ✅ mamba_ssm+causal_conv1d 编译中(PID 1600282) · 待装: flash_attn 2.8.3 + TE 2.12 · 根因=torch 2.9.0 回归 · S1=613k/7.0s · source count 已证伪(12/7/5 全 ~7.9s)**
 
 > 🔴 **2026-12-04 21:30 用户令 · 吞吐实验 6h 窗 · 已结束（mixed FP8 BLOCKED → production 已恢复 #4138）**。TE 2.17.1 assertion 阻断 mixed FP8，blockwise FP8 上限=541k/7.74s。§20 报告已交付（164KB）。
 
 > 📋 **#4184 心跳（20:15）· code merge 健康 · s000✅(370G) s001 292G/387G(~75%) · 564MB/s · ETA~21:45 · auto_deploy deploy-only waiting(PID 883013) · 16 GPU 全空 · .29 MemAvail=1963G · ckpt 402000 intact · WAITING=1（等 merge 完成）**
+
+> 📋 **#4192 心跳（00:44）· 🔴 torch 2.8.0 回退 env 构建中 · 训练健康 iter 402410/700000 · avg~7.9s/~531k tok/s · 0 NaN/0 skip/0 OOM · loss~1.465 · LR warmup 2.05e-4/1e-3 · 16 GPU 97-100%/75GB/683-694W · MemAvail .29=1233G .12=1048G · py308_venv 进展：torch 2.8.0+cu128 ✅ · numpy+einops+datasets+tokenizers 等 ✅ · mamba_ssm+causal_conv1d 编译中(PID 1600282@.29, CUDA_HOME=12.8) · 待装：flash_attn 2.8.3 + TE 2.12 源码编译 · 下一步：env 完成后停训 50 步冒烟（tensorwise FP8 + 5src TSV + iter_402000 resume）· 判据：step ≤7.0s / ≥600k / 0 NaN / 0 skip**
 
 > 📋 **#4190 心跳（00:02）· 🔴 5src 冒烟 FAIL · code merge 23:23 完成→auto_deploy v2 23:25 部署 5src TSV→训练 23:40 从 iter_402000 resume · step times（排除 startup 14.58s）：7.83/8.04/7.83/7.76/8.01 → avg5=7.89s / ~531k tok/s · 0 NaN/0 skip/0 OOM · 16 GPU 98-100%/75GB/676-692W · MemAvail .29=1238G(used~722G) .12=1054G(used~770G) · 训练仍在运行（iter~402060）**
 >
@@ -71,9 +73,16 @@ WAITING: 0 — **🔴 5src 冒烟 FAIL · avg5=7.89s/~531k tok/s（>7.4s gate, <
 >
 > 📦 **2026-12-04 用户令（停止调研立即优化吞吐）+ 2026-12-03 运维令（blockwise FP8 内存清理）+ 2026-12-04 运维令（从 iter_402000 resume·删除污染 ckpt 404k/406k）** → 全部已完成。原文归档 daily-memories/2026-12-{03,04,05}.md。
 
-## 进度快照（#4190 · 2026-12-06 00:02）· WAITING=0
+## 进度快照（#4192 · 2026-12-06 00:44）· WAITING=0
 
-**production 状态**：**训练运行中** · 5src/50shard TSV active · iter ~402060 · 16 GPU 98-100%/75GB · avg5 step=7.89s/~531k tok/s · 0 NaN/0 skip/0 OOM · common.env: flash/blockwise/nw8
+**production 状态**：**训练运行中** · 5src/50shard TSV active · iter ~402410/700000 · 16 GPU 97-100%/75GB · avg step=7.9s/~531k tok/s · 0 NaN/0 skip/0 OOM · loss~1.465 · LR warmup 2.05e-4/1e-3 · common.env: flash/blockwise/nw8
+
+**torch 2.8.0 回退 env 构建（py308_venv @ .29）**：
+- torch 2.8.0+cu128 ✅（`/nas_train/app.e0031982/miniforge3/envs/py308_venv`）
+- numpy 1.26.4 + einops + datasets + tokenizers + safetensors + PyYAML + tqdm ✅
+- mamba_ssm 2.2.6.post3 + causal_conv1d 1.5.3.post1 **编译中**（PID 1600282, CUDA_HOME=/usr/local/cuda-12.8）
+- 待装：flash_attn 2.8.3 + TransformerEngine 2.12 源码编译
+- 冒烟计划：停训 → 切 py308_venv → tensorwise FP8 + 5src TSV + iter_402000 resume → 50 步 → 判据 step ≤7.0s / ≥600k / 0 NaN / 0 skip
 
 **5src 冒烟结果（FAIL）**：
 - code merge 23:23 完成 → auto_deploy v2 23:25 部署 5src TSV → 训练 23:40 从 iter_402000 resume
@@ -92,12 +101,12 @@ WAITING: 0 — **🔴 5src 冒烟 FAIL · avg5=7.89s/~531k tok/s（>7.4s gate, <
 **S1→S2 0.8s 差距真正根因**：S1（613k/7.0s）与 S2（~531k/7.9s）都用 FP8（613K 配方含 FP8）。已排除：①source count ②attention backend（flash vs fused=0.11s）③FP8 recipe（tensorwise vs blockwise=0.02s）。唯一系统级变化 = **2026-12-03 的 torch 2.9.0+cu128 / CUDA 12.9 / TE 2.17.1 升级**。
 
 **下一轮唤醒动作**：
-1. **决定是否停训**：5src 冒烟 FAIL，训练仍在 iter~402060 推进。可停（换路径）或暂留（保进度）
-2. **调查 torch/CUDA/TE 版本回归**：
-   - 查 S1 时段的 torch/CUDA/TE 版本（归档 daily-memories/2026-12-{03,04}.md）
-   - 可选实验：临时禁用 FP8（`--fp8-recipe` 改 none / 不传）跑 50 步看是否回到 ~7.0s
-   - 可选实验：TE v2.19 + hybrid FP8（已确认 remote tag 存在，需 rebuild 30-60min）
-3. **web merge→3src 不建议**：12→7→5 全部 ~7.8s，3src 预计同样无效，且 web merge 需 4+ 小时
+1. **训练健康**：训练继续运行（iter 402410，0 NaN/0 skip），无需干预
+2. **检查 mamba_ssm/causal_conv1d 编译**：`/nas_train/app.e0031982/miniforge3/envs/py308_venv/bin/pip list | grep -E 'mamba|causal'` — 若已完成，继续装 flash_attn 2.8.3
+3. **flash_attn 2.8.3 安装**：`pip install flash-attn==2.8.3 --no-build-isolation`（需 CUDA_HOME=/usr/local/cuda-12.8）
+4. **TE 2.12 源码编译**：`cd /nas_train/app.e0031982/code/TransformerEngine && git checkout v2.12.0 && CUDACXX=/usr/local/cuda-12.8/bin/nvcc pip install -e .`
+5. **50 步冒烟**（env 完成后）：停训 → 切 py308_venv → tensorwise FP8 + 5src TSV + iter_402000 resume → 判据 step ≤7.0s / ≥600k / 0 NaN / 0 skip
+6. **ckpt 安全**：iter_402000 intact，当前训练推进至 402410（下一个 save@404000）
 5. **50 步冒烟**：step ≤7.4s? 0 OOM? 0 NaN? 0 skip?
 6. **达标 → 长跑 ≥2000 步确认 >600k**；**仍 >7.0s → 按用户令 step 6 继续 web merge → 3src 重测**
 7. **关键预判**：基于 12src→7src 经验（step 几乎未改善 7.9→7.8s），5src 也可能不达标。若 5src FAIL → TE v2.19 + mixed FP8 是唯一已知可到 600k 的路径（预期 7.0s/613k），需提请用户批准 TE v2.19 升级
