@@ -6,7 +6,8 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
-> **当前计数（2026-12-05 06:0x · r345）**：作者 **592** 人（编号最大 **592**）· X 已核验 **220**（本轮 **+3**，均双源/佐证：`@tqchenml`〔本人主页 <https://tqchen.com/> 外链 + `x.com/tqchenml` `200`，`og:description`=`AssocProf @CarnegieMellon. Distinguished Eng @NVIDIA. Creator of @XGBoostProject, @ApacheTVM...`〕；`@guestrin`〔`x.com/guestrin` `200`，`og:description`=`@Stanford Prof. @Noeri_AI Co-CEO... Co-author of XGBoost, LIME, TextGrad, Alpaca, TVM, GraphLab.`〕；`@bneyshabur`〔本人主页 <https://neyshabur.net/> 外链 + `x.com/bneyshabur` `200`，`og:description`=`Co-Founder & CEO @mirendil ... Past: co-led Discovery team @AnthropicAI & Blueshift team @GoogleDeepMind`〕）· 已发信 **266**（台账 #1–#266；本轮 **+2**：#265 Carlos Guestrin 英文〔梯度检查点 `1604.06174`，B 轨 #629，末位作者 / Stanford，沿用 #191 A 级 `guestrin@stanford.edu`〕· #266 Behnam Neyshabur 英文〔SAM `2010.01412`，B 轨 #628，末位作者，A 级 `bneyshabur@gmail.com`〔本人主页明文〕〕；今日 **5/12**；Tianqi Chen 已于 #191 发过 XGBoost ⇒ 本论文不再发〔同作者 ≤1〕）· 实质回信 **9 封 / 8 位作者**（送达口径 9/245 ≈3.67%；IMAP 只读 INBOX **85**，`SINCE 04-Dec-2026` = **4** 均已知〔#257 退信 + 阿里云备案 + 2 封营销〕⇒ **0 新实质回信、0 新退信**；退信 **18**；累计 实质9+自动1+退信18+无应答32+未到期206=266 ✔）· 本轮新增 3 人（Tianqi Chen / Carlos Guestrin / Behnam Neyshabur）
+> **当前计数（2026-12-05 09:0x · r346）**：作者 **595** 人（编号最大 **595**）· X 已核验 **220**（本轮 **+0**：新入表 Kilian Weinberger / Rafael Müller / Simon Kornblith 均未读到强绑定本人 X 外链或 X 404 ⇒ 记「未找到 X」/「待核」，不猜；`@rafaelmuller_` 仅名称匹配 + bio `MS` 无机构佐证 ⇒ 待核不计入）· 已发信 **267**（台账 #1–#267；本轮 **+1**：#267 Kilian Weinberger 德文问候 + 英文正文〔Stochastic Depth `1603.09382`，B 轨 #630，末位资深作者 / Cornell，A 级 `kilian@cornell.edu`〔本人主页明文 `kilian () cornell.edu`〕，`SENT OK 09:02:49`〕；今日 **6/12**）· 实质回信 **9 封 / 8 位作者**（送达口径 9/249 ≈3.61%；IMAP 只读 INBOX **93**，`SINCE 04-Dec-2026` = **12**：已知 #82 退信 + 阿里云备案 + Supervisely/Ollama 两封营销 + 8 封 GitHub CI 通知〔`notifications@github.com`，非回信、非退信〕⇒ **0 新实质回信、0 新退信**；退信 **18**；累计 实质9+自动1+退信18+无应答32+未到期207=267 ✔）· 本轮新增 3 人（Kilian Weinberger / Rafael Müller / Simon Kornblith）
+> **当前计数（前一 · 2026-12-05 06:0x · r345）**：作者 **592** 人（编号最大 **592**）· X 已核验 **220**（本轮 **+3**，均双源/佐证：`@tqchenml`〔本人主页 <https://tqchen.com/> 外链 + `x.com/tqchenml` `200`，`og:description`=`AssocProf @CarnegieMellon. Distinguished Eng @NVIDIA. Creator of @XGBoostProject, @ApacheTVM...`〕；`@guestrin`〔`x.com/guestrin` `200`，`og:description`=`@Stanford Prof. @Noeri_AI Co-CEO... Co-author of XGBoost, LIME, TextGrad, Alpaca, TVM, GraphLab.`〕；`@bneyshabur`〔本人主页 <https://neyshabur.net/> 外链 + `x.com/bneyshabur` `200`，`og:description`=`Co-Founder & CEO @mirendil ... Past: co-led Discovery team @AnthropicAI & Blueshift team @GoogleDeepMind`〕）· 已发信 **266**（台账 #1–#266；本轮 **+2**：#265 Carlos Guestrin 英文〔梯度检查点 `1604.06174`，B 轨 #629，末位作者 / Stanford，沿用 #191 A 级 `guestrin@stanford.edu`〕· #266 Behnam Neyshabur 英文〔SAM `2010.01412`，B 轨 #628，末位作者，A 级 `bneyshabur@gmail.com`〔本人主页明文〕〕；今日 **5/12**；Tianqi Chen 已于 #191 发过 XGBoost ⇒ 本论文不再发〔同作者 ≤1〕）· 实质回信 **9 封 / 8 位作者**（送达口径 9/245 ≈3.67%；IMAP 只读 INBOX **85**，`SINCE 04-Dec-2026` = **4** 均已知〔#257 退信 + 阿里云备案 + 2 封营销〕⇒ **0 新实质回信、0 新退信**；退信 **18**；累计 实质9+自动1+退信18+无应答32+未到期206=266 ✔）· 本轮新增 3 人（Tianqi Chen / Carlos Guestrin / Behnam Neyshabur）
 > **当前计数（前一 · 2026-12-05 03:0x · r344）**：作者 **589** 人（编号最大 **589**）· X 已核验 **217**（本轮 **+3**：`@sameer_` 双源〔本人主页 <https://sameersingh.org/> 外链 + 代理抓 `x.com/sameer_` `200`，`og:title`=`Sameer Singh (@sameer_) on X`、`og:description`=`Safety at @AIatMeta and Prof at @UCIrvine, prev Cofounder @SpiffyAI ... reliable LLMs ...`〕；`@GabiStanovsky` 双源〔本人主页 <https://gabrielstanovsky.github.io/> 外链 + 代理抓 `x.com/GabiStanovsky` `200`，`og:title`=`Gabriel Stanovsky (@GabiStanovsky) on X`、`og:description`=`Associate Professor at @CseHuji`〕；`@nlpmattg` 单源〔`x.com/nlpmattg` `200`，`og:title`=`Matt Gardner (@nlpmattg) on X`、bio 含 `MTS at @MicrosoftAI ... @allen_ai` 佐证，本人主页未见 X 外链〕；Iryna Gurevych `@IrynaGurevych` 名称匹配但 13 followers、无机构 bio ⇒ 待核不认定；`@ilijar` 实为 Ilija Radakovic、`@pdollar` 实为他人 ⇒ 不猜、不认定）· 已发信 **264**（台账 #1–#264；本轮 **+1**：#264 Sameer Singh 英文〔DROP `1903.00161`，B 轨 #624，共同作者 / UC Irvine 教授，A 级 `sameer@uci.edu`〔本人主页 <https://sameersingh.org/> 明文〕，`SENT OK 03:07:05`〕；今日 **3/12**）· 实质回信 **9 封 / 8 位作者**（送达口径 9/245 ≈3.67%；IMAP 只读 INBOX **85**，`SINCE 04-Dec-2026` = **4**：`[82]` 已知 #257 退信 + `[83]` 阿里云备案通知 + `[84]` Supervisely 推广 + `[85]` Ollama 推广〔后两封为营销，非回信、非退信〕⇒ **0 新实质回信、0 新退信**；退信 **18**；累计 实质9+自动1+退信18+无应答32+未到期204=264 ✔）· 本轮新增 3 人（Sameer Singh / Gabriel Stanovsky / Matt Gardner）
 > **当前计数（前一 · 2026-12-05 00:0x · r343）**：作者 **586** 人（编号最大 **586**）· X 已核验 **214**（本轮 **+1**：`@angeloskath` 双源〔本人主页 <https://angeloskath.github.io/> `href` + 代理抓 `x.com/angeloskath` `200`，`og:title`=`Angelos Katharopoulos (@angeloskath) on X`、bio 含 `Machine Learning Research @Apple. Previously PhD student at @idiap_ch and @EPFL`〕；Yang Liu 同名多、Irina Higgins `@IrinaHiggins` bio 无机构强绑定 ⇒ 记「未找到 / 待核」，不猜）· 已发信 **263**（台账 #1–#263；本轮 **+2**：#262 Melissa Z. Pan 英文〔HarnessTax `2612.05657`，A 轨 r343，一作，UC Berkeley〕· #263 Jiale Liu 中文〔CADAgentBench `2612.06015`，A 轨 r343，一作，Penn State〕；今日 **2/12**）· 实质回信 **9 封 / 8 位作者**（送达口径 9/244 ≈3.69%；IMAP 只读 INBOX **83**，`SINCE 04-Dec-2026` = **2**：`[82]` 已知 #257 退信 + `[83]` 阿里云备案通知〔非回信、非退信〕⇒ **0 新实质回信、0 新退信**；退信 **18**；累计 实质9+自动1+退信18+无应答32+未到期203=263 ✔）· 本轮新增 3 人（Angelos Katharopoulos / Yang Liu / Irina Higgins）
 > **当前计数（前一 · 2026-12-04 21:0x · r342）**：作者 **583** 人（编号最大 **583**）· X 已核验 **213**（本轮 **+1**：`@natanielruizg` 双源〔本人主页 <https://natanielruiz.github.io/> `href` + 代理抓 `x.com/natanielruizg` `200`，`og:title`=`Nataniel Ruiz (@natanielruizg) on X`、`og:description` bio 含 `author of dreambooth`〕；Han Zhang 同名人多、Yada Pruksachatkun 未定位强绑定 handle ⇒ 记「未找到 X」，不猜）· 已发信 **261**（台账 #1–#261；本轮 **+0**：今日 **12/12** 已达硬上限 ⇒ 只建档、不下发）· 实质回信 **9 封 / 8 位作者**（送达口径 9/242 ≈3.72%；IMAP 只读 INBOX **86**，`SINCE 04-Dec-2026` = **2**：`[85]` 已知 #257 退信 + `[86]` 阿里云备案通知〔非回信、非退信〕⇒ **0 新实质回信、0 新退信**；退信 **18**；累计 实质9+自动1+退信18+无应答32+未到期201=261 ✔）· 本轮新增 3 人（Han Zhang / Nataniel Ruiz / Yada Pruksachatkun）
@@ -8213,3 +8214,42 @@
 | X 账号 | **`@bneyshabur`**（双源：本人主页外链 + 代理抓 `x.com/bneyshabur` `200`，`og:title`=`Behnam Neyshabur (@bneyshabur) on X`、`og:description`=`Co-Founder & CEO @mirendil 💼 Past: co-led Discovery team @AnthropicAI & Blueshift team @GoogleDeepMind...`） |
 | 状态 | **已发信**（#266，2026-12-05，SAM `2010.01412`，英文；见台账） |
 | 备注 | 语言=**英文**。优化 / 泛化 / 锐度对 **pretrain/posttrain** 相关。 |
+
+### 593. Kilian Weinberger
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Kilian Weinberger（`语言=德文称谓问候+英文正文(判据=德/奥姓名族属 Kilian Weinberger + 美国 Cornell)`） |
+| 机构 | **Cornell University**（Computer Science 教授）；论文时为 Cornell |
+| 代表论文 | Deep Networks with Stochastic Depth（arXiv `1603.09382`，B 轨 **#630**，**末位资深作者**，ECCV 2016） |
+| 邮箱 | **`kilian@cornell.edu`**（本人主页 <https://www.cs.cornell.edu/~kilian/> `200`，页内明文 `kilian () cornell.edu`〔反爬写法〕，A 级） |
+| 主页 | **`https://www.cs.cornell.edu/~kilian/`**（`200` / 64,401 B） |
+| X 账号 | 未找到 X（本人主页无 X 外链；`x.com/kilianweinberger` 实测 **404**；不猜） |
+| 状态 | **已发信**（#267，2026-12-05，Stochastic Depth `1603.09382`，德文问候 + 英文正文；见台账） |
+| 备注 | 语言=**德文称谓问候 + 英文正文**。深度正则 / 训练加速 / 度量学习 → **pretrain/vision**。 |
+
+### 594. Rafael Müller
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Rafael Müller（`语言=英文(判据=姓名族属不确定〔Müller 德系〕+ 美国 Google Research；按兜底英文)`） |
+| 机构 | **Google Research, Brain Team**（论文时） |
+| 代表论文 | When Does Label Smoothing Help?（arXiv `1906.02629`，B 轨 **#631**，**一作**，NeurIPS 2019） |
+| 邮箱 | 未找到（未在可核验页面定位 A 级邮箱） |
+| 主页 | 未找到（未定位到可核验本人主页；常见域名 `rafaelmuller.com` 仅 114 B 空壳） |
+| X 账号 | `@rafaelmuller_`（**单源待核**：代理抓 `x.com/rafaelmuller_` `200`，`og:title`=`Rafael Müller (@rafaelmuller_) on X`，但 `og:description` 仅 `MS`、无机构佐证 ⇒ **不计入已核验**；不据此外发） |
+| 状态 | **待跟踪**（无 A 级邮箱，本轮不发信） |
+| 备注 | 校准 / 标签平滑 / 蒸馏 → **pretrain/posttrain/harness**。语言=英文。 |
+
+### 595. Simon Kornblith
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Simon Kornblith（`语言=英文(判据=英语姓名 + 美国 Google Research)`） |
+| 机构 | **Google Research, Brain Team**（论文时；后 Anthropic） |
+| 代表论文 | When Does Label Smoothing Help?（arXiv `1906.02629`，B 轨 **#631**，**共同一作**，NeurIPS 2019） |
+| 邮箱 | 未找到（未在可核验页面定位 A 级邮箱） |
+| 主页 | 未找到（`simonkornblith.github.io`、`simonkornblith.com` 均 **000/404**，未定位可核验主页） |
+| X 账号 | 未找到 X（`x.com/simonkornblith`、`x.com/SimonKornblith` 均 **404**；不猜） |
+| 状态 | **待跟踪**（无 A 级邮箱 / 无 X，本轮不发信） |
+| 备注 | 校准 / 标签平滑 / 表征 → **pretrain/posttrain**。语言=英文。 |
