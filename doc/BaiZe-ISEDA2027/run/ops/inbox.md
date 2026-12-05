@@ -1,6 +1,6 @@
 # OPS INBOX — 运维下发命令（外部运维编辑，中继只读）
-<!-- RUN_ID: 323 -->
-## RUN_ID 323 — **Phase 0 吞吐事实盘点（只读 · 仅 .12 执行 · Cline 代跑 · 2026-12-05）**
+<!-- RUN_ID: 324 -->
+## RUN_ID 324 — **Phase 0 吞吐事实盘点（只读 · 仅 .12 执行 · Cline 代跑 · 2026-12-05）**
 
 > **用户令**：「你通过 ops 把 Phase 0 跑掉」。
 > **目的**：不改任何东西，仅采集 5src 窗口里做吞吐 A/B 所需的事实：merge/GPU 现状、TE 版本与 mixed-FP8 assertion、blend TSV（5src/7src/prod）结构、train.sh/common.env/recipe.py 的性能旋钮、packing/index 可解析性。
@@ -12,7 +12,7 @@ set -u
 IS12=0; [ "$(hostname -I 2>/dev/null | grep -c '10.239.2.12')" -gt 0 ] && IS12=1
 echo "[0] host=$(hostname) is_.12=$IS12 date=$(date '+%F %T')"
 if [ "$IS12" -ne 1 ]; then
-  echo "SKIP: RUN 323 仅在 .12 执行，本机非 .12"
+  echo "SKIP: RUN 324 仅在 .12 执行，本机非 .12"
   exit 0
 fi
 
@@ -29,7 +29,7 @@ for m in ("transformer_engine", "torch"):
         mod = importlib.import_module(m)
         print(f"  {m} = {getattr(mod,'__version__','?')}")
     except Exception as e:
-        print(f"  {m} import FAIL: {type(e).__name__}: {e}")
+        print(f"  {m} import FAIL -> " + type(e).__name__ + " " + str(e))
 PYEOF
 TE_DIR=$($PY - <<'PYEOF' 2>/dev/null
 import os, transformer_engine as te
@@ -78,5 +78,5 @@ fi
 
 echo "== F. 结论提示 =="
 echo "  D 段旋钮 = mixed-FP8/CUDA-graph/recompute 的开关名候选；C 段=5src/7src 源数与权重；B 段=TE 对 mixed 的限制"
-echo "=== DONE 323 | $(date '+%F %T') ==="
+echo "=== DONE 324 | $(date '+%F %T') ==="
 ```
