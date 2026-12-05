@@ -2,11 +2,34 @@
 
 WAITING: 0
 
-> 🔧 **心跳 · 2026-12-06 (R1822, 02:10) — 巡检正常 · 5src训练iter~402000+/700k/step~8.0s/0OOM · 5src TSV active(50shard/5src/4:4:2 ✅) · D2 prolong(PID991572,.bin=12G,~130min,src=64G,growing)+wholebooks(PID991685,.bin=11G,~130min,src=43G,growing)分词中 · .29 Anon=725G/MemAvail=1.27T · .12 Anon=743G/MemAvail=1.04T · /nas_user 79%(25T avail) · /nas_train 88%(25T avail) · data merge/TSV全部DONE+ownership reclaimed · D2 4/6 done · data侧无阻塞 · WAITING:0**
+> 🔧 **心跳 · 2026-12-06 (R1823, 02:15) — 训练已停(pretrain做torch2.8.0冒烟,非data职责) · 16GPU全空(.29/.12均0%) · 5src TSV active(md5=2070b0✅,50shard/5src/4:4:2) · D2 prolong(PID991572,.bin=12G,~136min)+wholebooks(PID991685,.bin=12G,~136min)分词中 · .29 Anon=6.3G/MemAvail=2.0T · .12 Anon=34G/MemAvail=1.8T · /nas_user 79%(25T avail) · /nas_train 88%(25T avail) · data merge/TSV全部DONE · D2 4/6 done · data侧无阻塞 · WAITING:0**
 
-> 📦 R1818~R1821 心跳已归档 → `daily-memories-data/2026-12-06.md`（巡检全绿，无新信息）
+> 📦 R1818~R1822 心跳已归档 → `daily-memories-data/2026-12-06.md`（巡检全绿，无新信息）
 
-> **R1822 (2026-12-06 02:10) — 巡检：全绿，无 data 侧动作需要**：
+> **R1823 (2026-12-06 02:15) — 巡检：训练已停，data 侧无异常**：
+>
+> **训练状态（已停，pretrain 职责）**：
+> - .29 8GPU + .12 8GPU 全部 0% util / 0 MiB → 训练已完全停止
+> - 无 torchrun / train.sh 进程；TE v2.12 编译进程也已消失
+> - pretrain #4194 心跳（01:35）计划：TE 编译完→停训→50步冒烟(py308_venv/torch2.8.0/blockwise FP8/5src/iter_402000 resume)
+> - ckpt iter_402000 应 intact（pretrain 多次确认）
+> - **data 侧不干预训练启停**；5src TSV 已就绪，等 pretrain 冒烟即可
+>
+> **5src TSV（已验证，不变）**：
+> - active `blend_s2_preblend.tsv` md5=2070b0c5... = 5src 版 ✅（两份副本一致：code repo + doc tree）
+> - 50 shard / 5 source / 4:4:2（web=0.40, code=0.40, math=0.20）
+>
+> **D2 tokenization (.12, nice 19)**：
+> - prolong: PID 991572 alive (elapsed ~136min, RSS 20.1GB), .bin=12G(growing), no .idx/.done yet
+> - wholebooks: PID 991685 alive (elapsed ~136min, RSS 6.5GB), .bin=12G(growing), no .idx/.done yet
+> - 4/6 D2 done: longalign ✅ · nextlong ✅ · synth_retrieval ✅ · mixcontext ✅
+>
+> **内存/磁盘**：
+> - .29: AnonPages=6.3GB, MemAvailable=2.0TB → 训练已停，内存完全释放
+> - .12: AnonPages=34.5GB, MemAvailable=1.8TB → D2 分词 + 其他正常
+> - /nas_user 79%(25T avail) · /nas_train 88%(25T avail) ✅
+>
+> **data 侧无阻塞**。训练启停 = pretrain 职责（torch 2.8.0 冒烟）。
 >
 > **训练状态（5src, 16GPU, flash, iter402840/700k）**：
 > - 16 GPU 97-100% util / ~75GB VRAM on .29
