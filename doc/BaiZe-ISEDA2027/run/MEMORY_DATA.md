@@ -2,16 +2,16 @@
 
 WAITING: 1
 
-> 🔧 **心跳 · 2026-12-06 (R1827, 02:26) — 训练已停(pretrain py308_venv rsync中) · 16GPU全空 · 5src TSV active(md5=2070b0✅) · D2 prolong(PID991572,.bin=14.1G,~152min)+wholebooks(PID991685,.bin=13.5G,~152min)分词中(无.idx/.done,ETA~1-3h) · .29 Anon=6.4G/MemAvail=2.0T · .12 Anon=34G/MemAvail=1.85T · /nas_user 79%(25T) · /nas_train 88%(25T) · data merge/TSV全部DONE · D2 4/6 done · D2异步运行中→WAITING:1(30min睡)**
+> 🔧 **心跳 · 2026-12-06 (R1828, 02:32) — 训练已停(16GPU全空,无torchrun/rsync) · 5src TSV active(md5=2070b0✅,两份一致) · D2 prolong(PID991572,.bin=14.67G,~159min)+wholebooks(PID991685,.bin=14.17G,~159min)分词中(无.idx/.done,输入64G/43G) · .29 Anon=6.5G/MemAvail=2.0T · .12 Anon=32.9G/MemAvail=1.85T · /nas_user 79%(25T) · /nas_train 89%(25T) · data merge/TSV全部DONE · D2 4/6 done · D2异步运行中→WAITING:1(30min睡)**
 
-> 📦 R1818~R1826 心跳已归档 → `daily-memories-data/2026-12-06.md`（巡检全绿，无新信息）
+> 📦 R1818~R1827 心跳已归档 → `daily-memories-data/2026-12-06.md`（巡检全绿，无新信息）
 
-> **R1827 (2026-12-06 02:26) — 巡检：D2分词正常进行，无异常，设WAITING:1(异步任务running)**：
-> - .29 8GPU + .12 8GPU 全 0% → 训练已停；pretrain 在 .29 做 py310→py308_venv rsync（torch 2.8.0 冒烟准备）
-> - D2 prolong: PID 991572 alive (~152min, RSS 21GB), .bin=14.1GB growing, no .idx/.done
-> - D2 wholebooks: PID 991685 alive (~152min, RSS 6.4GB), .bin=13.5GB growing, no .idx/.done
-> - 5src TSV md5=2070b0c5... ✅（未回退）
-> - .29 Anon=6.4G/MemAvail=2.0T · .12 Anon=34G/MemAvail=1.85T · 磁盘正常
+> **R1828 (2026-12-06 02:32) — 巡检：D2分词持续正常，无异常，设WAITING:1(异步任务running)**：
+> - .29 8GPU + .12 8GPU 全 0% → 训练已停；两机均无 torchrun/train.sh/rsync 进程（pretrain py308_venv 准备阶段）
+> - D2 prolong: PID 991572 alive (~159min), .bin=14.67GB growing (input 64GB), no .idx/.done
+> - D2 wholebooks: PID 991685 alive (~159min), .bin=14.17GB growing (input 43GB), no .idx/.done
+> - 5src TSV md5=2070b0c5... ✅（两份副本一致：code repo + doc tree）
+> - .29 Anon=6.5G/MemAvail=2.0T · .12 Anon=32.9G/MemAvail=1.85T · 磁盘正常
 > - data 侧无阻塞；D2 完成后做 pre-blend + blend 生成
 > - **设 WAITING:1**：D2 异步分词 running，data 无其他任务，30min 后再巡检
 
