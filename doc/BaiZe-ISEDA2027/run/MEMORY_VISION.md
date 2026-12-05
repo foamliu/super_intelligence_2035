@@ -1,15 +1,13 @@
 WAITING: 0
 
-> 🚀 wake#1786 2026-12-05 23:2x · **🔵 P2 eval run1 done=53.33%·run2 进行中(25/120)·🐛 修复 per-run 文件覆盖 bug**：
-> PID3298830 eval alive(2514s)·PID3288799 VQA :30006 healthy(3219s·GPU6=4949MiB·36%util)。
-> **P2 run1 = 53.33% (64/120)** — 低于 P0 run1=65.83%（注意 P0 3run mean=71.94%·run 间方差大）。
-> **🐛 bug 发现+修复**：`stage3_p2_rank.py` 未覆盖 per-run 路径 → P2 eval 将 run 结果写入 `sft_p0_run{N}_*`（覆盖 P0 数据）。
-> - 已修：`stage3_p0_sft.py` 加 `RUN_PREFIX` 模块变量；`stage3_p2_rank.py` 覆盖为 `"sft_p2_r64"`。
-> - P2 run1 已存 `sft_p2_r64_run1_*`；P0 run1 已从 git 恢复（acc=0.6583）。
-> - **run2/run3 待 eval 完成后同样处理**：copy `sft_p0_run{2,3}_*` → `sft_p2_r64_run{2,3}_*`，再从 git 恢复 P0。
-> - McNemar 不受影响（读 3run pertask，已正确覆盖路径）。
-> **下轮计划**：① 查 eval 进度（run2 25/120·~18s/题·ETA ~65min）；② eval 完成 → 拯救 run2/3 文件 + git 恢复 P0；③ `python p2_vs_p0_mcnemar.py`；④ 报告追加 P2 节。
-> **git**：本轮提交 stage3_p0_sft.py + stage3_p2_rank.py + sft_p2_r64_run1_* + MEMORY + daily。**WAITING: 0**。
+> 🚀 wake#1787 2026-12-05 23:2x · **🔵 P2 eval run2 60/120·P0 backup done·rescue script ready**：
+> PID3298830 eval alive(3245s)·PID3288799 VQA :30006 healthy(3950s·GPU6=4949MiB·36%util)。
+> **P2 run1=53.33%✅·run2 60/120 all [ok]·0 ERR·ETA ~54min(run2+run3)**。
+> **关键发现**：eval 进程(PID3298830 启动于 22:22) 使用**旧代码**(RUN_PREFIX 修复在 23:08)→ run2/run3 仍写入 `sft_p0_run{2,3}_*` 覆盖 P0。
+> **已保护**：P0 run2(acc=85.0%)/run3(acc=65.0%) 已备份 `/tmp/p0_backup_run23/`。P0 run1=65.83% 已验证正确。
+> **rescue 脚本**：`rescue_p2_eval.py` — eval 完成后运行：①copy `sft_p0_run{2,3}_*`→`sft_p2_r64_run{2,3}_*` + `sft_p0_3run_*`→`sft_p2_r64_3run_*`；②restore P0 from backup；③recompute P0 3run aggregate；④verify。
+> **下轮计划**：① 查 eval 是否完成(3 runs done)→`python rescue_p2_eval.py`→`python p2_vs_p0_mcnemar.py`；②报告追加 P2 节；③P3 tool-augmented VQA。
+> **git**：本轮提交 rescue_p2_eval.py + MEMORY + daily。**WAITING: 0**。
 
 > 🚀 wake#1784 2026-12-05 22:5x · **🔵 P2 eval 进展正常（93/120 run1·全 [ok]·0 ERR·ETA ~75min）**：PID3298830 eval alive(1882s)·PID3288799 VQA server :30006 healthy(2587s·GPU6=4949MiB·29%util)。93/120 run1 全 [ok]·~18s/题。**WAITING: 0**。
 
@@ -83,16 +81,16 @@ WAITING: 0
 
 |:---|:---|
 
-| PHASE | 🔴 **P2 rank-sweep eval 进行中**：P0 r=16 71.94%✅ → P2 r=64 run1=53.33%·run2 25/120（后台·ETA~65min）→ McNemar A/B。🐛 per-run 文件覆盖 bug 已修。 |
+| PHASE | 🔴 **P2 rank-sweep eval 进行中**：P0 r=16 71.94%✅ → P2 r=64 run1=53.33%·run2 60/120（后台·ETA~54min）→ McNemar A/B。P0 数据已备份+rescue 脚本就绪。 |
 
 | WAITING | 0（P2 eval 后台跑·下轮查结果） |
 
 | 已完成 | wake#1769 三阶段(1+2+3-P0)✅ · 方法论报告(HSPICE/FineSim)✅ · wake#1765 计划书✅ · P0 SFT 71.94% p=9.67e-23 cheat=0✅ · P1 混合真实波形 SFT 负结果✅ · P5 +18.75pp p=0.0118✅ · WaveView全队列✅(p=0.008) |
 
-| 当前动作 | **P2 r=64 eval**：run1=53.33%·run2 25/120·PID3298830+PID3288799 :30006。🐛 bug 修复：per-run 路径覆盖（RUN_PREFIX）。run1 已拯救+P0 已恢复。 |
+| 当前动作 | **P2 r=64 eval**：run1=53.33%✅·run2 60/120·PID3298830+PID3288799 :30006。P0 run2/3 已备份 `/tmp/p0_backup_run23/`。`rescue_p2_eval.py` 就绪。 |
 
-| 下一步 | ① P2 eval 完成 → 拯救 run2/3 + git 恢复 P0 → McNemar A/B → 报告追加 P2 节。② P3: Tool-augmented VQA + 终评。每步同评测集+同check+配对检验+cheat=0。 |
+| 下一步 | ① eval 完成 → `python rescue_p2_eval.py` → `python p2_vs_p0_mcnemar.py` → 报告追加 P2 节。② P3: Tool-augmented VQA + 终评。每步同评测集+同check+配对检验+cheat=0。 |
 
 | 阻塞 | 无（GPU6 使用中·P2 eval 跑·GPU7 free）。远期：主线 SFT/RL 阻塞于 pretrain ckpt ETA≈2026-12-25 |
 
-| 更新 | **2026-12-05 (wake#1786)**：P2 r=64 run1=53.33%·run2 进行中·per-run 文件覆盖 bug 已修+P0 run1 已恢复。**WAITING=0**。 |
+| 更新 | **2026-12-05 (wake#1787)**：P2 run2 60/120·P0 backup done·rescue script ready。**WAITING=0**。 |
