@@ -1,4 +1,4 @@
-WAITING: 1 — **code merge CRASHED(Stale NFS, no process running, 5/10 bins) · auto_deploy waiting(PID 782917) · Phase 1a M1 完成：tensorwise FP8=7.83s≈blockwise=7.81s · Phase 0 假设被推翻 · 600k 路径不明，需排查 S1 vs S2 真实差异**
+WAITING: 0 — **Phase 1a M1 完成：tensorwise FP8=7.83s≈blockwise=7.81s · Phase 0 假设被推翻 · code merge CRASHED(Stale NFS) · 下一步：排查 S1 vs S2 真实配置差异找 0.8s 根因**
 
 > 🔴 **2026-12-04 21:30 用户令 · 吞吐实验 6h 窗 · 已结束（mixed FP8 BLOCKED → production 已恢复 #4138）**。TE 2.17.1 assertion 阻断 mixed FP8，blockwise FP8 上限=541k/7.74s。§20 报告已交付（164KB）。
 
