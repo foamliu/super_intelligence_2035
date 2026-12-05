@@ -1,6 +1,7 @@
-WAITING: 0 · DEBT: 0 · r2229 止损核对轮· forge 空 + Lite-500 pending=0 + AUDIT-SELF/DEDUP/LIVE-NL 全闭合 · .75 scan 仍 20261204→造题不可行 · 📦 TASK=39KB/MEMORY=32KB
+WAITING: 0 · DEBT: 0 · r2230 止损复核轮· forge 空 + Lite-500 pending=0 + AUDIT-SELF/DEDUP/LIVE-NL 全闭合 · .75 scan 仍 20261204→造题不可行 · 📦 TASK=39KB/MEMORY=32KB
 LIVE-UPGRADE: D scanned=47 · upgraded=13 · skipped_na=27 · pending=0 · L2.live 21→22 (cases/D JSON)
-> r2229 流水原文见 daily_D_2026-12-06_r2229.md（止损核对: 27 NA 复抽 CellVerilogExtract broader 重判→NA; MEMORY 释体积 34616→32807B）
+> r2230 流水原文见 daily_D_2026-12-06_r2230.md（止损复核: r2229 后 1h 无变化, forge 空/Lite pending=0/scan 仍 20261204, 心跳 WAITING:0）
+> r2229 流水原文见 daily_D_2026-12-06_r2229.md（止损核对: 27 NA 复抽 CellVerilogExtract broader 重判→NA; 释体积 34616→32807B）
 > r2228 流水原文见 daily_D_2026-12-06_r2228.md（LIVE-UPGRADE DominoPVTsweep-001 real FineSim 通病A, judge_layers [L0,L1]→[L0,L1,L2.live], k_check 15→18, L2.live D 21→22）
 > r2226 流水原文已归档 → ARCHIVE_OPERATOR_DESIGNFLOW_D.md「归档批次 r2227-释体积」（NA verdict 口径纠错 SpStimGen-001, 详见 daily_D_2026-12-06_r2226.md）
 > r2225 流水原文已归档 → ARCHIVE_OPERATOR_DESIGNFLOW_D.md「归档批次 r2227-释体积」（PEND_IMPL 收口 FifoTbStimGen-001 check_live, 详见 daily_D_2026-12-06_r2225.md）
