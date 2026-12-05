@@ -2,7 +2,26 @@
 
 WAITING: 0
 
-> 🔧 **心跳 · 2026-12-05 (R1798, 23:26) — ✅ CODE MERGE 10/10 DONE(3.73TB/1.03T tok, 23:23) · ✅ 5src TSV DEPLOYED(gen_blend --verify PASS, 23:25) · 7src backed up · math DONE · .12/.29 healthy · ckpt=iter_402000 · 📣 NOTIFY PRETRAIN: ssh .29 → train.sh s1 (5src active, 50 shards, 4:4:2) · WAITING:0(任务完成,等pretrain重启)**
+> 🔧 **心跳 · 2026-12-05 (R1799, 23:31) — ✅ 全量验证通过 · data 正式接管 merge 职责 · 5src TSV ACTIVE(50shard/5src/4:4:2, gen_blend --verify PASS) · code merge 10/10(3.73TB/1.03T tok) · math merge 10/10(2.66TB/730B tok) · 7src backup OK · .29 MemAvail 1.96TB/8GPU idle · .12 MemAvail 1.8TB · ckpt=iter_402000 · 📣 NOTIFY PRETRAIN(需ops改其WAITING=0): ssh .29 → train.sh s1 (5src, resume iter_402000, 50步冒烟 step≤7.4s) · WAITING:0(data侧无阻塞)**
+
+> **R1799 (2026-12-05 23:31) — 全量验证 + 正式接管 merge 职责**：
+>
+> **用户令 20:1x 确认执行**：
+> ① data 正式接管 cross-source merge / pre-blend / gen_blend --verify / TSV 部署（不再由 pretrain 代跑）✅
+> ② auto_deploy_5src.sh：v1 未改动（避免 bash 增量读 crash），v2 已完成部署并退出；今后改动前须与 pretrain 协调 ✅
+> ③ merge 完成 → data 部署 5src TSV → 通知 pretrain 手动 ssh .29 起 train.sh s1 ✅（TSV 已部署，通知已写入本 MEMORY 待 ops 转达）
+>
+> **全量验证（本轮实测）**：
+> - code_combined: 10 .bin + 10 .idx + 10 .json + MANIFEST.json ✅（1,025,861,961,104 tok / 3.73TB）
+> - math_combined: 10 shards + MANIFEST.json ✅（730B tok / 2.66TB）
+> - active TSV = `blend_s2_preblend.tsv` = 5src（50 shards / 5 sources / 4:4:2）✅
+> - gen_blend --verify PASS（5 sources: en_v1_4=16, ufw_l1=10, ufw_zh=4, code_combined=10, math_combined=10）✅
+> - 7src backup = `blend_s2_preblend_7src.bak.20261205_220050` ✅
+> - auto_deploy_v2 已正常退出（Phase1-4 全 PASS）✅
+> - .29: MemAvail 1.96TB / Anon 8.5GB / 8 GPU 0% idle ✅
+> - .12: MemAvail 1.8TB / Anon 7.7GB ✅
+>
+> **📣 待 ops 动作**：pretrain MEMORY 仍 WAITING:1（最后心跳 22:53 显示 9/10，已过时）。需 ops 将 pretrain WAITING 改为 0 或直接通知 pretrain：code merge 10/10 DONE + 5src TSV ACTIVE → ssh .29 → train.sh s1（resume iter_402000, 50步冒烟 step≤7.4s）。
 
 > **R1798 (2026-12-05 23:26) — ✅ CODE MERGE COMPLETE + ✅ 5src TSV DEPLOYED**：
 >
@@ -151,11 +170,11 @@ WAITING: 0
 > 📦 R1192~R1193 心跳已归档 → `daily-memories-data/2026-11-30.md`
 
 ```
-PHASE:        S2 5src TSV DEPLOYED · code+math merge DONE · 等pretrain从.29重启训练(5src, iter_402000) · training STOPPED · GPUs idle
-已完成:       code merge DONE(10shard/3.73TB/1.03T tok, 23:23) · math merge DONE(10shard/2.66TB/730B tok) · 5src TSV DEPLOYED(gen_blend --verify PASS, 23:25) · 7src backed up(7src.bak.20261205_220050) · 7src tested=FAIL(7.97s>7.4s) · 运维征询5问已答 · 用户令20:1x已确认接管 · D1+D2计划书自审+review完成(归档) · D1 8源下载完成 · D2 packing补丁就绪
-当前动作:     R1798: code merge+5src deploy已完成验证 · 等pretrain从.29重启train.sh s1(5src, resume iter_402000, 50步冒烟 step≤7.4s)
-下一步:       ①pretrain从.29重启train.sh s1(5src, iter_402000) ②50步冒烟step≤7.4s→长跑 ③若5src仍>7.4s→写「S2不做」+证据 ④S2稳定后重启D2分词 ⑤ops重启pretrain loop
-阻塞:         pretrain loop DEAD(需ops重启) · 训练已停 · 等pretrain手动ssh .29重启
+PHASE:        S2 5src TSV DEPLOYED + VERIFIED · code+math merge DONE · data正式接管merge职责 · 等pretrain从.29重启训练(5src, iter_402000) · training STOPPED · 16 GPU idle
+已完成:       code merge DONE(10shard/3.73TB/1.03T tok) · math merge DONE(10shard/2.66TB/730B tok) · 5src TSV ACTIVE(gen_blend --verify PASS) · 7src backed up · 7src tested=FAIL(7.97s>7.4s) · 运维征询5问已答 · 用户令20:1x已确认接管 · D1+D2计划书自审+review完成(归档) · D1 8源下载完成 · D2 packing补丁就绪
+当前动作:     R1799: 全量验证通过 · data正式接管merge职责 · 等ops通知pretrain重启
+下一步:       ①ops通知pretrain(改WAITING=0或直接传达): ssh .29→train.sh s1(5src, iter_402000) ②50步冒烟step≤7.4s→长跑 ③若5src仍>7.4s→写「S2不做」+证据 ④S2稳定后重启D2分词
+阻塞:         pretrain MEMORY过时(仍9/10 WAITING:1) · 需ops更新pretrain状态通知重启
 ERROR_COUNT:  0
 ```
 
