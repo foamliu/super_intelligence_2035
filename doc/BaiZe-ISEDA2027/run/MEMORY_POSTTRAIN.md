@@ -6,28 +6,37 @@
 WAITING: 0
 
 
-> 🔴 **wake931（2026-12-05 21:42 · 隧道:3333仍DOWN(第13轮) + load=175 + Qwen2.5-Coder-14B serve restarted on GPU4 · eval BLOCKED）**：
+> 🔴 **wake933（2026-12-05 22:18 · 隧道:3333仍DOWN(第15轮) + load=181 + Qwen4 sglang CRASHED + Qwen2.5-Coder stuck import + eval BLOCKED）**：
 > **本轮目标**：继续 2026-12-05 16:5x 用户令「扩展 survey：加大模型」。
 >
-> **实测（21:42）**：
-> 1. **隧道 :3333 仍 DOWN**（第 13 轮，>6h）。Connection refused。
-> 2. **load=175**（NFS 饱和，import vllm 极慢）。
-> 3. **GLM-4-9B :8096** B1 **PASS✅**（GPU5, 38GB）→ ready for eval。
-> 4. **Qwen3.8-27B :8099** B1 **PASS✅**（root GPU0-3 sglang TP4）→ ready for eval。
-> 5. **Qwen2.5-Coder-14B serve (旧 PID3241188 on GPU7) 已死** → **本轮重启到 GPU4:8095**（PID3266948, D-state, vllm import 中 under load=175, log 空）。GPU4 有 RAG:9003(8GB)+38GB free → 14B fp16(~28GB)+gpu_mem_util=0.55 可共存。
-> 6. **sglang install (PID3252164) 已完成✅**（sglang 0.5.10.post1 in py310 conda env, transformers 降级到 5.3.0）→ **Qwen4-35B-A3B-FP8 serve ready to start**（待 GPU 释放：Qwen2.5-Coder-14B eval 完成后 kill 其 serve → GPU4 空出 → sglang serve Qwen4-35B-A3B-FP8 :8094）。
-> 7. **RAG :9003✅ / MCP :18888✅**。base :8098 / A1 :8097 DOWN（非本轮任务）。编排脚本 `baize_posttrain_large_survey_eval.sh` 就绪。
+> **实测（22:18）**：
+> 1. **隧道 :3333 仍 DOWN**（第 15 轮，>7h）。Connection refused。
+> 2. **load=181**（NFS 饱和，conda/pip/import 全 >2min timeout）。
+> 3. **GLM-4-9B :8096** UP✅ B1✅（GPU5, 38GB）→ ready for eval。
+> 4. **Qwen3.8-27B :8099** UP✅ B1✅（root GPU0-3 sglang TP4）→ ready for eval。
+> 5. **Qwen2.5-Coder-14B serve (PID3283213, GPU7:8095)**：alive 但卡在 import 阶段（17min, GPU7=0MiB, log 停在 22:16 deprecation warning）。under load=181 import 极慢，可能最终加载成功。
+> 6. **Qwen4-35B-A3B-FP8 sglang serve (PID3284396) CRASHED**：`ValueError: model type 'qwen4_moe' but Transformers does not recognize this architecture`（py310 transformers 5.3.0 不支持 Qwen4MoE）。load=181 下无法升级 transformers。需从源码装 transformers 或 SKIP。
+> 7. **RAG :9003✅ / MCP :18888✅**。编排脚本 `baize_posttrain_large_survey_eval.sh` 就绪。
 >
 > **infra blocker（隧道 DOWN · 非本线可控）**：🔴 隧道 :3333 DOWN → 沙盒 .75 不可达 → eval 全 infra fail（铁律2 不跑）。GLM-4-9B + Qwen3.8-27B 已就位但无法评测。
 >
 > **下一步（待 infra 解除）**：
 > ① 🔴 **需运维重启隧道**（Windows `.\tunnel.ps1`）
-> ② Qwen2.5-Coder-14B serve 完成(GPU4:8095 PID3266948) → B1 验证
-> ③ sglang 安装完成(PID3252164) → sglang serve Qwen4-35B-A3B-FP8 :8094
+> ② Qwen2.5-Coder-14B serve 完成(GPU7:8095 PID3283213) → B1 验证（或 kill 重启 under lower load）
+> ③ Qwen4-35B-A3B：需 `pip install git+https://github.com/huggingface/transformers.git` 到 py310（under load<10 才可行）；或标 SKIP(不兼容)
 > ④ 隧道恢复 → `bash baize_posttrain_large_survey_eval.sh all`
 > ⑤ 全部完成 → 更新 `reports/report_model_survey_zh.html`
 >
-> 📦 **wake928-930（2026-12-05 20:5x-21:3x · 隧道DOWN第10-12轮 + load=172-175 + sglang FAILED+重启 + B1验证✅ + Qwen2.5-Coder serve(GPU7)死 · 被 wake931 取代）**→ 原文见 daily-memories-posttrain/2026-12-05.md。**要点**：sglang安装FAILED(isympy冲突)→wake929重启；B1 GLM-4-9B+Qwen3.8-27B PASS；模型下载全完成✅；wake929 创建编排脚本 `baize_posttrain_large_survey_eval.sh`+启动 Qwen2.5-Coder-14B serve(GPU7)+重启 sglang 安装。**wake930 确认隧道仍DOWN第12轮+GLM-4-9B gen smoke PASS+两模型 ready for eval**。**wake931 确认隧道仍DOWN第13轮+Qwen2.5-Coder旧serve(GPU7 PID3241188)已死→重启到GPU4:8095+sglang安装仍在进行**。
+> **infra blocker（隧道 DOWN · 非本线可控）**：🔴 隧道 :3333 DOWN → 沙盒 .75 不可达 → eval 全 infra fail（铁律2 不跑）。GLM-4-9B + Qwen3.8-27B 已就位但无法评测。
+>
+> **下一步（待 infra 解除）**：
+> ① 🔴 **需运维重启隧道**（Windows `.\tunnel.ps1`）
+> ② Qwen2.5-Coder-14B serve 完成(GPU7:8095 PID3283213) → B1 验证
+> ③ Qwen4-35B-A3B sglang serve 完成(GPU4:8094 PID3284396) → B1 验证
+> ④ 隧道恢复 → `bash baize_posttrain_large_survey_eval.sh all`
+> ⑤ 全部完成 → 更新 `reports/report_model_survey_zh.html`
+>
+> 📦 **wake928-931（2026-12-05 20:5x-21:4x · 隧道DOWN第10-13轮 + load=172-175 + sglang FAILED+重启 + B1验证✅ + Qwen2.5-Coder serve死+重启 · 被 wake932 取代）**→ 原文见 daily-memories-posttrain/2026-12-05.md。**要点**：sglang安装FAILED(isympy冲突)→wake929重启完成✅；B1 GLM-4-9B+Qwen3.8-27B PASS；模型下载全完成✅；wake929 创建编排脚本 `baize_posttrain_large_survey_eval.sh`。**wake931 Qwen2.5-Coder serve(PID3266948 GPU4)死因=tokenizer文件不全(下载503丢vocab.json)**。
 >
 > 📦 **wake926-927（2026-12-05 20:2x-4x · 隧道DOWN第8-9轮 + load=170-172 + vLLM serve NFS卡死 + .75 TCP直连被防火墙挡 · 被 wake928 取代）**→ 原文见 daily-memories-posttrain/2026-12-05.md。**要点**：vLLM serve GPU7:8095 卡 `rpc_wait_bit_killable` 7min+ 已 kill；.75 ping通但TCP 8664/8669/8653 全blocked→隧道是唯一通路；load=172→import torch 60s超时。**wake928 确认 load 仍 173 + sglang FAILED + B1 两服务 PASS**。
 >
@@ -87,10 +96,10 @@ WAITING: 0
 
 ## 进度快照
 
-- PHASE: posttrain-wake931。**A0 新框架 5-run=39.37%±4.33% 收口**(权威 A0)；**A1(Qwen3.5-2B)=2.15%±1.06%+配对 Δ=−37.22pp**。**小模型 survey(1-4B) 收口**: Qwen3-4B=15.82%✅ / Phi-4-mini=0%❌(infra) / Granite=0%❌ / LFM2=SKIP。**大模型 survey(4-30B)**: 模型下载全完成✅。GLM-4-9B :8096 UP✅ B1✅(ready for eval) / Qwen3.8-27B :8099 UP✅(root) B1✅(ready for eval)。Qwen2.5-Coder-14B serve GPU4:8095 加载中(PID3266948, D-state, load=175 致慢)。**sglang 0.5.10.post1 安装完成✅** → Qwen4-35B-A3B-FP8 serve ready(待 GPU 释放)。RAG :9003✅ / MCP :18888✅ / **隧道 :3333 DOWN >6h(第13轮)** + **系统 load=175(NFS饱和)** → **eval BLOCKED**（铁律2）。**编排脚本就绪** `baize_posttrain_large_survey_eval.sh`。
+- PHASE: posttrain-wake933。**A0 新框架 5-run=39.37%±4.33% 收口**(权威 A0)；**A1(Qwen3.5-2B)=2.15%±1.06%+配对 Δ=−37.22pp**。**小模型 survey(1-4B) 收口**: Qwen3-4B=15.82%✅ / Phi-4-mini=0%❌(infra) / Granite=0%❌ / LFM2=SKIP。**大模型 survey(4-30B)**: 模型下载全完成✅。GLM-4-9B :8096 UP✅ B1✅(ready for eval) / Qwen3.8-27B :8099 UP✅(root) B1✅(ready for eval)。Qwen2.5-Coder-14B serve GPU7:8095 卡 import(load=181, 17min, 0MiB)。**Qwen4-35B-A3B sglang CRASHED**(transformers 5.3.0 不支持 qwen4_moe)。RAG :9003✅ / MCP :18888✅ / **隧道 :3333 DOWN >7h(第15轮)** + **系统 load=181(NFS饱和)** → **eval BLOCKED**（铁律2）。**编排脚本就绪** `baize_posttrain_large_survey_eval.sh`。
 - 已完成: P0-P3预备✅;R1-R210✅;A0 新框架 5-run✅;A1 5-run✅;小模型 survey 交付。[详态见 daily-memories-posttrain/]
-- 当前动作: wake931(2026-12-05 21:42 · 隧道DOWN第13轮 + load=175 + Qwen2.5-Coder-14B serve重启GPU4:8095 + sglang安装中 · eval BLOCKED)。
-- 下一步: ① 🔴需运维重启隧道(Windows `tunnel.ps1`); ② Qwen2.5-Coder-14B serve完成(GPU4:8095 PID3266948)→B1; ③ 隧道恢复→eval GLM-4-9B+Qwen3.8-27B+Qwen2.5-Coder-14B; ④ kill Qwen2.5-Coder→sglang serve Qwen4-35B-A3B-FP8 GPU4:8094→eval; ⑤ 更新 report_model_survey_zh.html。**主线阻塞 pretrain ckpt ETA≈2026-12-25**。
+- 当前动作: wake933(2026-12-05 22:18 · 隧道DOWN第15轮 + load=181 + Qwen4 sglang CRASHED(qwen4_moe不支持) + Qwen2.5-Coder stuck import · eval BLOCKED)。
+- 下一步: ① 🔴需运维重启隧道(Windows `tunnel.ps1`); ② Qwen2.5-Coder serve完成或kill重启(under lower load)→B1; ③ Qwen4-35B-A3B: 升级transformers(从源码)或标SKIP; ④ 隧道恢复→eval all models; ⑤ 更新 report_model_survey_zh.html。**主线阻塞 pretrain ckpt ETA≈2026-12-25**。
 - 阻塞: R0=诚实负结果(proxy reward 无方向信号);R2 5-run mean≈0.475% decisively负;RL 基座=MiniCPM5-2B/SFT step105。GPU 现状(wake637):GPU0-3=root/GPU4=base serve(:8098)/GPU5=A1 serve(:8097)/GPU6-7=vision。沙盒经 dual-nix-tunnel 通。verl 0.4.0 GRPO 结论性 BLOCKED(自写单进程 GRPO loop 替代)。**正式 SFT/RL 阻塞于 pretrain ckpt ETA≈2026-12-25**。
 - 未完成指令: 🔴 2026-11-27/28 用户令(A5→A1 评测+口径定案+矛盾排查)**✅ 全闭合**(serve+5run+配对+消融报告+矛盾排查件+A0 calib N3 收口)。🔴2026-11-22 ops 三条令全闭合。✅A0_base_ragfix 收口 wake842。其余旧令全闭合。**主线阻塞 pretrain ckpt ETA≈2026-12-25**。
 - git 铁律(condensed):⚠ NFS stale-ref:`git fetch`后**绝不用符号 ref `origin/main` read-tree**,改用**显式 hash**(`git rev-parse FETCH_HEAD`),read-tree 带 `--reset <hash>`+verify `diff --cached <hash>` 为空;⚠ 工作树在 NFS 巨大,`pull --rebase`/`reset --mixed` hang D-state⇒**纯对象库提交法**:temp-index(`GIT_INDEX_FILE=/tmp/idx git read-tree --reset <显式hash>`→`hash-object -w`+`update-index --add --cacheinfo` 仅本线文件→`write-tree`→`commit-tree -p <显式hash>`→`update-ref`→`git push`)+verify diff 只含本线文件否则 abort;⚠ push 前重 fetch+用最新 origin 重建 tree(wake687 force-push 教训)。提交前缀 posttrain;不用 -A,用 `git add -- <本线路径>`。
@@ -105,10 +114,9 @@ WAITING: 0
 |:--:|:--:|:--|:--|:--:|:--|
 | 0-3 | 8099 | qwen3.8-27b | root SGLang Qwen3.8-27B TP4 | ~44GB/卡 | ✅ root 占用，**可消费 API 做评测** |
 | 4 | — | — | RAG :9003 (Octen-Embedding-4B, 8GB) | 8GB | ✅ UP |
-| 4 | 8095 | qwen2.5-coder-14b | Qwen2.5-Coder-14B (vLLM 0.33.0, hermes parser, gpu_mem_util=0.55) | ~28GB+8GB RAG | 🟡 加载中 (PID3266948, D-state, wake931 重启) |
 | 5 | 8096 | glm-4-9b-chat | GLM-4-9B-Chat (vLLM 0.33.0, hermes parser) | 38141 MiB | ✅ UP (wake923 B1已验) |
-| 6 | — | — | vision（不碰） | 4 MiB | 🔵 vision 线 |
-| 7 | — | — | 空闲（Qwen2.5-Coder-14B 下载完成✅,旧serve(GPU7)已死→wake931重启到GPU4;Qwen4-35B-A3B-FP8下载完成✅但vLLM不兼容,sglang安装中） | 0 MiB | 🔴 待用 |
+| 6 | — | — | vision（不碰） | 4631 MiB | 🔵 vision 线 |
+| 7 | 8095 | qwen2.5-coder-14b | Qwen2.5-Coder-14B-Instruct (vLLM 0.33.0, hermes parser, gpu_mem_util=0.85) | 0 MiB | 🟡 卡 import (PID3283213, 17min, load=181) |
 
 > vLLM venv：**现行持久** `/nas_data/app.e0031982/venvs/vllm_serve`（vLLM 0.33.0+torch 2.14.0+cu130+transformers 5.20.2,Python 3.13,重建脚本 `baize_posttrain_rebuild_vllm_venv.sh`）；旧 `~/code/vllm_venv` 被 HOME-wipe 删（wake885 A1 serve:8097 已从持久 venv 重生,deleted-inode fragility 消除），旧 `/tmp/vllm_venv`(0.7.3) 重启丢。
 > 🔧 **minicpm5 tool-parser**：自定义 parser 解析 MiniCPM5 `<function name><param>` XML→`tool_calls`；源 `baize_posttrain_vllm_minicpm5_parser_v033.py`（0.33.0 适配,tool_parsers 迁到 vllm.tool_parsers），装到 venv `vllm/tool_parsers/minicpm5_tool_parser.py`+`__init__.py` eager import；serve 加 `--tool-call-parser minicpm5`。🔴 **wake882 必加 `--override-generation-config '{"skip_special_tokens":false}'`**：MiniCPM5 的 `<function>/<param>` 是 special token，0.33.0 默认 skip 会剥光致 parser 失效；可复现脚本 `baize_posttrain_base_serve_8098.sh`。
