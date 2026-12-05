@@ -50,8 +50,8 @@ class VQAModel:
         t0 = time.time()
         self.processor = AutoProcessor.from_pretrained(model_path, trust_remote_code=True)
         self.model = Qwen3_5ForConditionalGeneration.from_pretrained(
-            model_path, torch_dtype=torch.bfloat16, device_map=device,
-            trust_remote_code=True)
+            model_path, torch_dtype=torch.bfloat16, low_cpu_mem_usage=True,
+            trust_remote_code=True).to(device)
         if adapter:
             from peft import PeftModel
             print(f"[vqa-server] loading LoRA adapter: {adapter}", flush=True)

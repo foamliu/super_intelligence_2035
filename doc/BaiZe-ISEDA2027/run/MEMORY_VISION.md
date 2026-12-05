@@ -1,14 +1,15 @@
 WAITING: 0
 
-> 🚀 wake#1774 2026-12-05 17:4x · **🟡 P2 eval 排障轮（triton autotuner bug）**：
+> 🚀 wake#1775 2026-12-05 18:0x · **🟡 P2 eval 排障轮2（5次尝试·NFS I/O 慢+triton bug）**：
 > **P2 r=64 训练已完成**：10006 steps·loss avg10=0.0573·42min·adapter saved to `sft_p2_r64_adapter/`。
-> **eval 排障**：3次尝试均遇 triton autotuner `TypeError: 'NoneType' object is not a mapping`（`fla/ops/gated_delta_rule/chunk.py`→`triton/runtime/autotuner.py:145`，`current`=None）。所有 VQA 查询返回 500。
-> - 尝试1：`stage3_p2_rank.py --stage eval`（无 env var）→ 500
-> - 尝试2：`FLA_DISABLE_BACKEND_DISPATCH=1` → 仍 500（transformers `hub_kernels.py` 绕过 fla 直调 triton）
-> - 尝试3（**当前运行中**）：`USE_HUB_KERNELS=NO FLA_DISABLE_BACKEND_DISPATCH=1` → VQA server PID3003214 加载中（NFS 慢读 ~150s+）。eval PID3002543 后台等待 server ready（600s timeout）。
-> **根因**：triton 3.2.0 autotuner 在 `fla` gated_delta_rule kernel 的 config pruning 中产生 None config。P0 eval 成功是因为用了已 warm 的 :30001 服务（triton cache 已 populate）。:30006 冷启动触发 autotuner 重新编译 → crash。
-> **下轮计划**：① 查 :30006 server 是否 ready + VQA 是否 200（`USE_HUB_KERNELS=NO` 应禁用 hub kernels 走 PyTorch ref impl ~2.7s/req）；② 若仍 500 → 清 triton cache `rm -rf ~/.triton/cache` 后重试；③ 若仍失败 → patch `triton/runtime/autotuner.py:145` 跳过 None config；④ eval 成功后跑 McNemar A/B（P0 r=16 71.94% vs P2 r=64）。
-> **git**：本轮仅更新 MEMORY + daily。**WAITING: 0**（eval 后台运行·下轮查结果）。
+> **wake#1774 续：5次 VQA 冷启动尝试**（:30001/:30003 DOWN·必须冷启 :30006）：
+> - 尝试1-3（wake#1774）：无 env / FLA_DISABLE / USE_HUB_KERNELS+FLA_DISABLE → triton 3.2.0 autotuner crash 或 NFS hang
+> - 尝试4（wake#1775）：清 triton cache + `TRITON_INTERPRET=1` → 无法加载模型（更差）
+> - 尝试5（wake#1775）：清 triton cache + `USE_HUB_KERNELS=NO` + **改 server 代码 `device_map`→`low_cpu_mem_usage=True`+`.to(device)`** → PID3027776 运行中（D/R state 交替=NFS 慢但非死锁），模型权重已成功加载到 GPU6(4539MiB) 但 `from_pretrained` 后处理阶段卡 NFS RPC wait
+> **根因分析**：① triton 3.2.0 autotuner 在 FLA gated_delta_rule 的 config pruning 产生 None config → crash（`USE_HUB_KERNELS=NO` 可绕过）；② `device_map=device` 触发 `accelerate` 大量 NFS 文件检视 → NFS 争用（pretrain 双机 16 卡训练）下极慢/挂起；③ P0 eval 成功是因为 :30001 已 warm（模型在 NFS 争用前加载）
+> **server 代码已改**：`qwen35_vqa_server.py:52-54` 从 `device_map=device` 改为 `low_cpu_mem_usage=True`+`.to(device)`（避免 accelerate NFS 检视）
+> **下轮计划**：① 查 PID3027776/:30006 是否 ready（`curl localhost:30006/health`）→ 若 ready 直接跑 `python stage3_p2_rank.py --stage eval --port 30006 --n-runs 3 --gpu 6`（但需先 kill 已运行的 server 避免端口冲突）；② 若仍 stuck → 尝试 copy 模型到 `/tmp/qwen35_2b_local/` 再加载（绕过 NFS）；③ eval 成功后跑 McNemar A/B（P0 r=16 71.94% vs P2 r=64）；④ 若 server 代码改动有问题需回退 `device_map`
+> **git**：本轮提交 server 代码改动 + MEMORY + daily。**WAITING: 0**（server 后台运行·下轮查结果）。
 
 > 🚀 wake#1773 2026-12-05 16:51 · **🔵 P2 训练监控轮**：PID2897077 alive·28min·GPU6 84%·step4250/10006·0.28s/step·ETA~27min。loss avg10~0.039（健康·偶有尖峰已回落）。GPU4/5/7 free·:30001/30003 DOWN。无新工作·训练完成后下轮跑 `python stage3_p2_rank.py --stage eval`（自启 :30006·3run·120题·check.py·cheat=0）→ McNemar A/B（P0 r=16 vs P2 r=64）。
 
