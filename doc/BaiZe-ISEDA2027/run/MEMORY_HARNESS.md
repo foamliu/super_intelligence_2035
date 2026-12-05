@@ -112,18 +112,19 @@ WAITING: 0
 
 > ✅ **用户令 · 2026-11-29 08:2x — 跑完 r2 → 妥善保存 → 启动 r3** · ✅ 全闭环（r3 eval 8/8 DONE + 3run HTML + r3 tarball + git push 2 commits 00ff819a7f+402b23a1d4）
 >
-> **当前状态 2026-12-06 07:13（wake536·progress=612/900(68.0%)·8 arms predicting·arm8 DONE+eval 48/80 resolved(60%)·429 98.3% gw_proxy log but 5930 succ reqs/60min·throughput ~60/h·ETA ~12:00 Sun）**
-> **用户令 20:1x 生效**: 优先级改为 9×1×100(=900)→9×1×200(=1800)→9×1×500(=4500)，逐级推进。当前目标=**9×1×100**。
-> **Progress (07:12)**: arm0=72·arm1=64·arm2=44·arm3=54·arm4=76·arm5=64·arm6=66·arm7=69·arm8=109(stopped). Total=612/900(68.0%). Remaining=288. patch=487/612(79.6%)·infra=67/612(10.9%).
-> **arm8**: ✅DONE·eval 48 resolved/80 evaluated(60.0%)·0 infra. Eval JSON at reports/eval_ablate_8_run1_cline-patched.json.
-> **Throughput**: ~60/h (16 instances in 16 min, 07:04 vs 06:48). Remaining=296. ETA ~5h→~12:00 Sun Dec 6. Monday deadline met.
-> **429 STORM**: gw_proxy 9100: 98.8% of log lines are 429, BUT usage log shows 5973 successful requests in last 60min (~100/min). Retries absorb 429s. Per-key rate limit confirmed. All 8 arms share port 9100. Maintaining L1(8 arms×1 worker).
-> **arm2 premature eval (FIXED)**: old watcher triggered eval at 23:07-23:16 (before 05:54 race fix). New watcher requires merged_file_exists → no false evals since 05:54 fix.
-> **watcher**: PID3285078 running (fixed; auto-evals stopped arms serially via merged-file signal).
-> **stop_arms_loop**: PID1959943 running (polls every 60s, auto-stops arms at 100 done + merges predictions).
+> **当前状态 2026-12-06 07:33（wake537·7 arms predicting·arm1+arm8 stopped@100+eval-done·arm2 slowest=47/100·intersection_all9=44·ETA 100-subset ~16:30 today·9×1×500 NOT feasible by Monday）**
+> **用户令 20:1x 生效**: 优先级 9×1×100→9×1×200→9×1×500。当前目标=**9×1×100**。
+> **Progress (07:30)**: arm0=74·arm1=112(stopped,eval-done)·arm2=47·arm3=55·arm4=77·arm5=64·arm6=70·arm7=72·arm8=109(stopped,eval-done). 7 arms RUNNING, 2 stopped.
+> **Eval done**: arm1(zhulong none basic medium)=23/45=51.1%·arm8(cline-patched none basic medium)=48/80=60.0%. ⚠️不同 instance 集，不可直接横比；最终报告需取 intersection.
+> **Intersection all 9 arms = 44 instances**（随 arm2 推进增长）。runner 按 repo 分组处理（非 enriched_500 顺序），各 arm 前 100 done 不完全相同 ⇒ 最终 100-subset 报告须用 intersection.
+> **Throughput**: arm2(slowest)=5.9/h（21 new pred in 3.58h）. 剩 53→100, ETA ~9h→~16:30. 9×1×500 ETA ~77h（Monday 不可达⇒仅做 100/200）.
+> **429**: gw_proxy 9100 仍高频 429（last 100 log lines 全 429 retry），但 /v1/models=200·retries 吸收·arms 仍出 patch. 8 arms 共享 9100 per-key.
+> **arm8 note**: 03:12 predict proc 死亡（silent，无 error in log），但已被 stop_arms_loop 正确 stop@100+merge+eval. wake537 误重启→已被 stop_arms_loop re-stop，无 harm.
+> **watcher**: PID3285078 running（merged-file signal → auto-eval stopped arms serially）.
+> **stop_arms_loop**: PID1959943 running（60s poll, stop@100+merge）.
 > **Sentinel HEALTHY**: loop PID3395129·gw_proxy 9090+9100 UP·health.jsonl every 60s·fail_count=0·breaker_trips=0·loop_count=1.
-> **PLAN**: ①stop_arms_loop auto-stops arms at 100 ②watcher auto-evals stopped arms ③9×1×100 ablation report when all done ④If time→9×1×200.
-> **System health**: load 25.55/224✅·mem avail 1220G✅·shm 2%✅·disk /nas_train 89%(25T free)⚠️monitor·All nice19.
+> **PLAN**: ①等 7 arms 逐个到 100→stop_arms_loop auto-stop+merge ②watcher auto-eval ③全 9 arm eval-done 后取 intersection 出 100-subset ablation 报告 ④若 ETA 允许→9×1×200.
+> **System health**: load 26/224✅·mem avail 1219G✅·shm 3%✅·disk /nas_train 89%(25T free)⚠️monitor·All nice19.
 > **next wake**: monitor arm progress·check arms reaching 100→merged→watcher evals·monitor 429 rate & throughput & disk — WAITING=0
 
 > 📦 06:33+06:22心跳已归档 → daily-memories-harness/2026-12-06.md
