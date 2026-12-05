@@ -1,12 +1,17 @@
 WAITING: 0
 
-> 🚀 wake#1791 2026-12-06 00:4x · **🔵 P3 Tool-augmented VQA 启动：脚本已写·signal data 已生成·VQA server + eval 后台启动中**：
-> **P3 预注册（开跑前写）**：臂 A=P0 r=16 无工具增强 → sft_p0_adapter (71.94%±11.32%)｜臂 B=P0 r=16 + tool-augmented (signal data text) → 同 adapter。同模型(Qwen3.5-2B+sft_p0)、同评测集(bench.jsonl 120题)、同check.py、同3run sequential 1-worker 300s。唯一变量=是否在 prompt 中附加波形信号数据文本(digital transitions / analog samples)。判据：McNemar per-question(run1) p<0.05 且 Δ>0 ⇒ P3 胜；否则负结果照写。
-> **P3 设计**：`stage3_p3_tool.py` — ① `--stage regen`：重放 gen.py seed=42 RNG 序列，为每题生成信号数据文本(digital→transition list, analog→30 samples)，落 `p3_signal_data/`；② `--stage eval`：附加信号数据到 question prompt，自启 :30007 VQA server(P0 adapter)，3run×120题。
-> **反作弊**：信号数据仅含波形采样/跳变点(PNG 可见信息)，不含 answer/meta(ack/final/violated/has_glitch)。模型仍需推理。cheat_rate=0 by construction。
-> **状态**：regen ✅(113/120 unique qids covered, 7 gen.py dedup 重复 qids 使用近似 signal data)。VQA server + eval 后台启动中(PID 待查)。ETA server~8min + eval~108min(3run×120×18s)。
-> **下轮计划**：查 :30007 health + eval 进度 → 3run 完成 → McNemar A/B(P0 vs P3) → 报告追加 §5 P3 节。
-> **git**：本轮提交 stage3_p3_tool.py + p3_signal_data/ + MEMORY + daily。**WAITING: 0**（eval 后台跑·下轮查结果）。
+> 🚀 wake#1792 2026-12-06 01:0x · **🔴 P3 eval 死亡 + P0 adapter safetensors 丢失 + NFS jam + 脚本修复**：
+> **P3 eval/server 已死**：PID3493651+3493806 均已退出。VQA server 在 D state (NFS RPC wait) 中死亡。
+> **P0 adapter_model.safetensors 丢失**：`sft_p0_adapter/` 仅剩 config/README/training_log，**safetensors 不存在**。P0 eval (Dec 5 23:09) 时还在，Dec 6 00:4x 已丢。原因不明。
+> **NFS 严重 jam**：`import torch` 45s 超时无输出。pretrain 双机16卡训练饱和 NFS 带宽。
+> **脚本修复**（`stage3_p3_tool.py`）：
+> 1. 新增 `_ensure_adapter_local()`：safetensors 存在→copy 到 /tmp→不存在→试 /tmp 副本→都没有→自动 retrain P0（`stage3_p0_sft.py --stage sft`）
+> 2. `stage_eval()` 改用 local adapter path（避免 eval 期间 NFS 争用）
+> 3. `_start_vqa_server()` 加 `LD_LIBRARY_PATH` cusparselt lib（修复 wake#1779 的 libcusparseLt.so.0 crash）
+> **下一步**：NFS 恢复后 → P3 eval 自动 retrain P0 → 3run eval → McNemar A/B(P0 vs P3) → 报告追加 §5 P3 节。
+> **git**：本轮提交 stage3_p3_tool.py(3处fix) + MEMORY + daily。**WAITING: 0**（infra blocker·非异步等待）。
+>
+> *[wake#1791 P3 启动详情已降级至 daily-memories-vision/2026-12-06.md]*
 
 > 🚀 wake#1790 2026-12-06 00:2x · **✅ P2 rank-sweep 完成·负结果确认·报告已更新·VQA server 已 kill·GPU6 freed**：
 > **P2 eval 3run 全部完成**：run1=53.33%(64/120)·run2=85%(102/120)·run3=53.33%(64/120) → **mean=63.89% ± 18.28%**。
@@ -97,16 +102,16 @@ WAITING: 0
 
 |:---|:---|
 
-| PHASE | 🔵 **P3 Tool-augmented VQA eval 后台跑中**：P0 r=16 71.94%✅ → P1 −8.61pp 负✅ → P2 r=64 63.89% −8.56pp p=2.4e-05 负✅ → P3 eval running |
+| PHASE | 🔴 **P3 blocked (NFS jam + P0 adapter safetensors 丢失)**：P0 r=16 71.94%✅ → P1 −8.61pp 负✅ → P2 r=64 63.89% −8.56pp p=2.4e-05 负✅ → P3 eval 死亡·待 NFS 恢复 |
 
-| WAITING | 0（P2 eval 后台跑·下轮查结果） |
+| WAITING | 0（infra blocker·NFS jam·非异步等待） |
 
 | 已完成 | wake#1769 三阶段(1+2+3-P0)✅ · 方法论报告(HSPICE/FineSim)✅ · wake#1765 计划书✅ · P0 SFT 71.94% p=9.67e-23 cheat=0✅ · P1 混合真实波形 SFT 负结果✅ · P5 +18.75pp p=0.0118✅ · WaveView全队列✅(p=0.008) |
 
-| 当前动作 | P3 eval 后台启动中（:30007 VQA server + 3run×120题 tool-augmented）。 |
+| 当前动作 | P3 eval 死亡；P0 adapter safetensors 丢失；NFS jam（import torch 45s 超时）；脚本已修复（_ensure_adapter_local + cusparselt LD_LIBRARY_PATH）。 |
 
-| 下一步 | ① 查 :30007 health + eval 进度 → 3run 完成 → McNemar A/B(P0 vs P3) → 报告追加 §5 P3 节。 |
+| 下一步 | ① NFS 恢复后跑 `python stage3_p3_tool.py --stage eval`（自动 retrain P0 adapter → copy /tmp → 3run eval → McNemar A/B）→ 报告追加 §5 P3 节。 |
 
-| 阻塞 | 无（GPU6 使用中·P2 eval 跑·GPU7 free）。远期：主线 SFT/RL 阻塞于 pretrain ckpt ETA≈2026-12-25 |
+| 阻塞 | 🔴 NFS jam（pretrain 双机16卡训练饱和带宽）+ P0 adapter safetensors 丢失（需 retrain）。远期：主线 SFT/RL 阻塞于 pretrain ckpt ETA≈2026-12-25 |
 
-| 更新 | **2026-12-06 (wake#1791)**：P3 启动·脚本+signal data 已生成·eval 后台跑。**WAITING=0**。 |
+| 更新 | **2026-12-06 (wake#1792)**：P3 eval 死亡·P0 adapter 丢失·NFS jam·脚本修复。**WAITING=0**。 |

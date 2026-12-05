@@ -14,7 +14,7 @@ Usage:
   $PY stage3_p3_tool.py --stage eval --port 30007 --n-runs 3 --gpu 6
   $PY stage3_p3_tool.py --stage all --port 30007 --n-runs 3 --gpu 6
 """
-import argparse, base64, json, os, random, subprocess, sys, time, urllib.request
+import argparse, base64, json, os, random, shutil, subprocess, sys, time, urllib.request
 import numpy as np
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -162,6 +162,41 @@ def load_signal_map():
             with open(path) as f: sm[qid] = f.read()
     return sm
 
+def _ensure_adapter_local():
+    """Copy adapter to /tmp if safetensors exists; return local path. Retrain P0 if missing."""
+    safetensors = os.path.join(ADAPTER_DIR, "adapter_model.safetensors")
+    if os.path.exists(safetensors):
+        tmp_dir = "/tmp/sft_p0_adapter"
+        if not os.path.exists(os.path.join(tmp_dir, "adapter_model.safetensors")):
+            os.makedirs(tmp_dir, exist_ok=True)
+            shutil.copy2(safetensors, tmp_dir)
+            for f in os.listdir(ADAPTER_DIR):
+                if f != "adapter_model.safetensors":
+                    shutil.copy2(os.path.join(ADAPTER_DIR, f), tmp_dir)
+            print(f"[p3] copied adapter to {tmp_dir}", flush=True)
+        return tmp_dir
+    print(f"[p3] adapter_model.safetensors MISSING at {ADAPTER_DIR}", flush=True)
+    tmp_dir = "/tmp/sft_p0_adapter"
+    if os.path.exists(os.path.join(tmp_dir, "adapter_model.safetensors")):
+        print(f"[p3] using existing /tmp copy", flush=True)
+        return tmp_dir
+    print("[p3] no /tmp copy either -- retraining P0 adapter", flush=True)
+    p0_script = os.path.join(BENCH_DIR, "stage3_p0_sft.py")
+    ret = subprocess.run([sys.executable, p0_script, "--stage", "sft", "--gpu", "6"],
+                         cwd=BENCH_DIR, timeout=3600)
+    if ret.returncode != 0:
+        print(f"[p3] P0 retrain failed (rc={ret.returncode})", flush=True)
+        return None
+    if os.path.exists(safetensors):
+        os.makedirs(tmp_dir, exist_ok=True)
+        shutil.copy2(safetensors, tmp_dir)
+        for f in os.listdir(ADAPTER_DIR):
+            if f != "adapter_model.safetensors":
+                shutil.copy2(os.path.join(ADAPTER_DIR, f), tmp_dir)
+        return tmp_dir
+    print("[p3] retrain completed but safetensors still missing", flush=True)
+    return None
+
 def _start_vqa_server(port, adapter_path, gpu_id=6):
     try:
         req = urllib.request.Request(f"http://127.0.0.1:{port}/health")
@@ -172,7 +207,10 @@ def _start_vqa_server(port, adapter_path, gpu_id=6):
     except Exception: pass
     server_script = os.path.join(os.path.dirname(ROOT), "vqa_tool", "qwen35_vqa_server.py")
     log_path = "/tmp/vqa_p3_server.log"
-    os.system(f"CUDA_VISIBLE_DEVICES={gpu_id} setsid python {server_script} --port {port} --gpu 0 --adapter {adapter_path} > {log_path} 2>&1 < /dev/null &")
+    cusparselt_lib = "/nas_data/app.e0031982/miniforge3/envs/py310/lib/python3.10/site-packages/nvidia/cusparselt/lib"
+    ld_path = f"{cusparselt_lib}:{os.environ.get('LD_LIBRARY_PATH', '')}"
+    env_prefix = f"LD_LIBRARY_PATH={ld_path} CUDA_VISIBLE_DEVICES={gpu_id}"
+    os.system(f"{env_prefix} setsid python {server_script} --port {port} --gpu 0 --adapter {adapter_path} > {log_path} 2>&1 < /dev/null &")
     print(f"[p3] started VQA server on :{port}", flush=True)
     for _ in range(120):
         time.sleep(5)
@@ -258,11 +296,13 @@ def _mcnemar_exact(b, c):
 
 def stage_eval(port=30007, n_runs=3, gpu_id=6):
     server_url = f"http://127.0.0.1:{port}"
-    if not os.path.isdir(ADAPTER_DIR): print(f"[p3] adapter not found: {ADAPTER_DIR}"); return
+    local_adapter = _ensure_adapter_local()
+    if local_adapter is None:
+        print("[p3] no usable adapter, aborting eval"); return
     signal_map = load_signal_map()
     if not signal_map: print("[p3] no signal data, run --stage regen first"); return
     print(f"[p3] signal data for {len(signal_map)} items", flush=True)
-    server_port = _start_vqa_server(port, ADAPTER_DIR, gpu_id)
+    server_port = _start_vqa_server(port, local_adapter, gpu_id)
     if server_port is None: print("[p3] failed to start server"); return
     try:
         all_summaries = []; all_scored = []
