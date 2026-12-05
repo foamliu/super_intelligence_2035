@@ -2086,3 +2086,4 @@ a36vu					parked		2026-12-03 13:05	r1745: a36vu real session (39msgs) = Aether v
 1796262838433_eq42s.messages.json	reedchen	hfeg0pkn001	561	characterization	parked		2026-12-05 14:01	r1878: 57msgs, skill-meta/consulting. U[0]=block-simulation skill description invocation, U[2]='anasim-cli是什么' meta-Q about companion skill. No portable spice_sim deliverable. Weak.
 1796379356924_4nd93.messages.json	hayleyz	hfeg0pkn001	576	characterization	parked		2026-12-05 14:01	r1878: 80msgs, debug-Q&A on inaccessible prod netlist. cell xor2Lx1_RRed_hayleyz @ /proj/dfvrt/V0_CMOS/.../netlist (29297 lines, prod-inaccessible). No portable deliverable shape. Weak.
 1796292678080_xpd8q	hayleyz	hfeg0pkn001	1582	spice_sim	case	EDA-Eval-DesignFlow-PulsePhaseFlipMeasProduce-001	2026-12-06 05:14	
+1796361285862_oh0ma	e0044979	hfeg0pkn004	61	spice_sim	case	EDA-Eval-DesignFlow-NanoSpiceConlyDetectParseProduce-001	2026-12-06 05:40	
