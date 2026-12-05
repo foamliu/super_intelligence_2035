@@ -1,8 +1,10 @@
-WAITING: 1 — **7src 稳态 step ~7.8s (~537k tok/s) 确认 FAIL（>7.4s gate / <600k 目标），训练已停，等 data 完成 code cross-source merge (~3.5h) 后部署 5src TSV → 从 iter_402000 resume 重测**（用户令 2026-12-05 step 5）。
+WAITING: 1 — **code cross-source merge RUNNING（pretrain 启动，PID 2495733, ETA ~22:50）→ 完成后部署 5src TSV → 从 iter_402000 resume S2 重测 >600k tok/s**（用户令 2026-12-05 step 5）。
 
 > 🔴 **2026-12-04 21:30 用户令 · 吞吐实验 6h 窗 · 已结束（mixed FP8 BLOCKED → production 已恢复 #4138）**。TE 2.17.1 assertion 阻断 mixed FP8，blockwise FP8 上限=541k/7.74s。§20 报告已交付（164KB）。
 
-> 📋 **#4178 心跳（19:05）· 7src 稳态确认 FAIL step ~7.8s/~537k tok/s · 训练已停（.29+.12 16 GPU 全空）· ckpt 402k intact/latest=402000 · 等 data code merge → 5src 重测 · WAITING=1（等 data code cross-source merge ~3.5h）**
+> 📋 **#4179 心跳（19:20）· code cross-source merge STARTED by pretrain（修复 prefix bug: code_l2→code_l2_pb / code_l3→code_l3_pb / stackv3→stackv3_filt）· PID 2495733 · 30/30 input shards found · 3.73TB → 10 output shards · ETA ~3.5h (~22:50) · 训练仍停 · 16 GPU 全空 · ckpt 402000 intact · WAITING=1（等 merge 完成）**
+
+> **⚠️ 边界说明**：code merge 属 data 线职责，但 data loop 处于等待态（其 MEMORY 记"pretrain loop DEAD, awaiting decision"），双方陷入死锁。pretrain 按「目标不妥协 + 自己解决不用等 data」常驻职责主动启动 merge，并修复了脚本中的文件名 prefix bug（原脚本会因找不到文件而 abort）。merge 完成后由 pretrain 部署 5src TSV + 重启训练。
 
 > **7src 稳态实测（19:00, iter 402010-402070, 7 data points）**：
 > - step time: 402010=14.9s(startup) → 402020=7.87s → 402030=7.90s → 402040=7.72s → 402050=7.83s → 402060=7.76s → 402070=7.80s
@@ -19,10 +21,9 @@ WAITING: 1 — **7src 稳态 step ~7.8s (~537k tok/s) 确认 FAIL（>7.4s gate /
 > - 7src TSV 仍 active（blend_s2_preblend.tsv = 7src/70shard）
 > - 5src TSV 在盘（blend_s2_preblend_5src.tsv, 50shard/5src）· 但 **code_combined 目录不存在**（需 data 执行 s2_code_crosssource_merge.sh）
 
-> **⚠️ 下一步（等 data code merge 完成后执行）**：
-> 1. **等 data 执行 code cross-source merge**：`run/data/blendswitch/s2_code_crosssource_merge.sh` → 产出 `code_combined/`（10 shards, ~3.5h）
->    - 监控：`ls /nas_user/app.e0031982/datasets/pre-blend-120/code_combined/*.done`
-> 2. **data 部署 5src TSV**：cp blend_s2_preblend_5src.tsv → blend_s2_preblend.tsv（backup 7src）
+> **⚠️ 下一步（code merge 完成后执行）**：
+> 1. **确认 code merge 完成**：`ls /nas_user/app.e0031982/datasets/pre-blend-120/code_combined/.done` · 日志 `/tmp/s2_code_cross_merge.log`
+> 2. **部署 5src TSV**：`cp code/baize-llm/configs/blend_s2_preblend_5src.tsv code/baize-llm/configs/blend_s2_preblend.tsv`（backup 7src）
 > 3. **从 iter_402000 resume S2**：
 >    ```bash
 >    ssh 10.239.2.29 "setsid bash -lc 'bash /nas_train/app.e0031982/code/baize-llm/scripts/train.sh s1' > /tmp/baize_s1_5src.log 2>&1 < /dev/null &"
@@ -40,9 +41,9 @@ WAITING: 1 — **7src 稳态 step ~7.8s (~537k tok/s) 确认 FAIL（>7.4s gate /
 >
 > 📦 **2026-12-04 用户令（停止调研立即优化吞吐）+ 2026-12-03 运维令（blockwise FP8 内存清理）+ 2026-12-04 运维令（从 iter_402000 resume·删除污染 ckpt 404k/406k）** → 全部已完成。原文归档 daily-memories/2026-12-{03,04,05}.md。
 
-## 进度快照（#4178 · 2026-12-05 19:05）· WAITING=1
+## 进度快照（#4179 · 2026-12-05 19:20）· WAITING=1
 
-**production 状态**：**训练已停** · 7src/70shard · iter 402000（干净 ckpt）· 两机 16 GPU 全空 · 等 data code merge
+**production 状态**：**训练已停** · 7src/70shard · iter 402000（干净 ckpt）· 两机 16 GPU 全空 · code merge RUNNING
 
 **7src 稳态实测（FAIL）**：
 - step avg6 = 7.81s · tok/s = ~537k · ❌ >7.4s gate / <600k target
@@ -50,11 +51,19 @@ WAITING: 1 — **7src 稳态 step ~7.8s (~537k tok/s) 确认 FAIL（>7.4s gate /
 - MemAvail: .29=1103G · .12=927G · Anon ~749G（COW 稳态）· GPU 97-100%/75GB
 - **关键观察**：7src Anon(749G) ≈ S1(666G) 但 step 7.8s vs S1 7.0s → 同 source 数差 0.8s → S2 blend 结构有额外开销 → 5src 也可能 FAIL
 
+**code merge 进展（19:19 启动）**：
+- 脚本：`run/data/blendswitch/s2_code_crosssource_merge.sh`（pretrain 修复 prefix bug 后启动）
+- 输入：30 .bin files（code_l2_pb 10 + code_l3_pb 10 + stackv3_filt 10）= 3.73TB
+- 输出：`/nas_user/app.e0031982/datasets/pre-blend-120/code_combined/` 10 shards
+- PID 2495733 (bash) + 2496000 (python pre_blend.py)
+- 日志：`/tmp/s2_code_cross_merge.log`
+- ETA ~3.5h → ~22:50
+
 **活跃任务**：
-1. **等 data 完成 code cross-source merge**（~3.5h）→ 部署 5src TSV → 从 402k resume 重测
+1. **监控 code merge 完成**（`ls code_combined/.done`）→ 部署 5src TSV → 从 402k resume 重测
 2. **5src 冒烟**：step ≤7.4s? 0 OOM/NaN/skip? → 达标长跑 ≥2000 步 / 不达标 → web merge → 3src
 
-**下一步**：① 等 code_combined/ 产出 ② data 部署 5src TSV ③ SSH .29 启动训练 ④ 50 步冒烟 ⑤ 报告 §22
+**下一步**：① 等 code_combined/.done ② cp blend_s2_preblend_5src.tsv → blend_s2_preblend.tsv ③ SSH .29 启动训练 ④ 50 步冒烟 ⑤ 报告 §22
 
 **报告**：§20 ✅（report_pretrain_throughput_600k_zh.html 164KB）· L1 报告 report_pretrain_llamacpp_scaling_zh.html
 **体积**：MEMORY < 32KB ✅
