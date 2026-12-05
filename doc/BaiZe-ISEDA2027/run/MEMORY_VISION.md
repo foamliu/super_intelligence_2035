@@ -1,12 +1,14 @@
 WAITING: 0
 
-> 🚀 wake#1789 2026-12-05 23:3x · **🔵 P2 eval run3 已启动(1/120)·run2=53.33%确认·负结果趋势明确**：
-> PID3298830 eval alive·PID3288799 VQA :30006 healthy(GPU6=4949MiB·36%util)。
-> **P2 run1=53.33%✅·P2 run2=53.33%✅·run3 1/120 刚启动·ETA~36min**。
-> **负结果趋势**：P2(r=64) 两 run 均 53.33% vs P0(r=16) 71.94% ⇒ Δ≈-18.6pp，rank 增大反而降分。
-> **数据完整性**：P0 backup `/tmp/p0_backup_run23/` 完好(run2=0.85/run3=0.65)·`sft_p0_run2_*` 已被 P2 覆盖(acc=0.5333)·rescue 脚本就绪。
-> **下轮计划**：① 查 run3 是否完成 → `python rescue_p2_eval.py` → `python p2_vs_p0_mcnemar.py`；②报告追加 P2 节（负结果照写）；③P3 tool-augmented VQA。
-> **git**：本轮仅提交 MEMORY + daily。**WAITING: 0**。
+> 🚀 wake#1790 2026-12-06 00:2x · **✅ P2 rank-sweep 完成·负结果确认·报告已更新·VQA server 已 kill·GPU6 freed**：
+> **P2 eval 3run 全部完成**：run1=53.33%(64/120)·run2=85%(102/120)·run3=53.33%(64/120) → **mean=63.89% ± 18.28%**。
+> **McNemar A/B**（113 共同 qid）：P0 r=16 mean_pass=70.21% vs P2 r=64 mean_pass=61.65%·b=10/c=40/**p=2.4e-05**·**显著负结果**（Δ=−8.56pp）。
+> **修复**：P0 3run_pertask.json 之前 pass_rate 全 0（损坏）→ 从 scored 文件重新聚合修复。P2 3run_pertask/summary 同步重建。
+> **关键发现**：①VQA server 非确定性（temp>0）→ 3run 真实方差；②r=64 比 r=16 方差更大（18.28% vs 11.32%）；③L1 识别受创最重（−35.90pp）。
+> **报告**：`reports/report_waveform_vqa_bench_construction_zh.html` 追加 §4 P2 节（负结果照写）+ §5 更新为 P3。
+> **VQA server PID3288799 已 kill·GPU6=0MiB free**。
+> **下轮计划**：P3 Tool-augmented VQA（允许 agent 用工具分析 VCD/CSV 波形数据源）。
+> **git**：本轮提交 report + P2 产物 + P0 修复 + MEMORY + daily。**WAITING: 0**。
 
 > 🚀 wake#1788 2026-12-05 23:2x · **🔵 P2 eval run2 87/120·server healthy·ETA~46min**：
 > PID3298830 eval alive(3829s)·PID3288799 VQA :30006 healthy(4534s·GPU6=4949MiB·28%util)。
@@ -87,16 +89,16 @@ WAITING: 0
 
 |:---|:---|
 
-| PHASE | 🔴 **P2 rank-sweep eval 进行中**：P0 r=16 71.94%✅ → P2 r=64 run1=53.33%✅·run2 87/120（后台·ETA~46min）→ McNemar A/B。P0 数据已备份+rescue 脚本就绪。 |
+| PHASE | 🔵 **P2 完成（负结果）→ P3 待启动**：P0 r=16 71.94%✅ → P1 混合SFT −8.61pp 负✅ → P2 r=64 63.89% −8.56pp p=2.4e-05 负✅ → P3 Tool-augmented VQA |
 
 | WAITING | 0（P2 eval 后台跑·下轮查结果） |
 
 | 已完成 | wake#1769 三阶段(1+2+3-P0)✅ · 方法论报告(HSPICE/FineSim)✅ · wake#1765 计划书✅ · P0 SFT 71.94% p=9.67e-23 cheat=0✅ · P1 混合真实波形 SFT 负结果✅ · P5 +18.75pp p=0.0118✅ · WaveView全队列✅(p=0.008) |
 
-| 当前动作 | **P2 r=64 eval**：run1=53.33%✅·run2 87/120·PID3298830+PID3288799 :30006。P0 run2/3 已备份 `/tmp/p0_backup_run23/`。`rescue_p2_eval.py`(fixed) 就绪。 |
+| 当前动作 | P2 完成·VQA server killed·GPU6 free。报告 §4 P2 节已追加。 |
 
-| 下一步 | ① eval 完成 → `python rescue_p2_eval.py` → `python p2_vs_p0_mcnemar.py` → 报告追加 P2 节。② P3: Tool-augmented VQA + 终评。每步同评测集+同check+配对检验+cheat=0。 |
+| 下一步 | ① P3: Tool-augmented VQA（允许 agent 用工具分析 VCD/CSV 波形数据源）+ 全评测集终评。每步同评测集+同check+配对检验+cheat=0。 |
 
 | 阻塞 | 无（GPU6 使用中·P2 eval 跑·GPU7 free）。远期：主线 SFT/RL 阻塞于 pretrain ckpt ETA≈2026-12-25 |
 
-| 更新 | **2026-12-05 (wake#1788)**：P2 run2 87/120·server healthy·rescue script fixed。**WAITING=0**。 |
+| 更新 | **2026-12-06 (wake#1790)**：P2 负结果 p=2.4e-05·报告更新·GPU6 freed。**WAITING=0**。 |
