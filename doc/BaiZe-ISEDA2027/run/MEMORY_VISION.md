@@ -1,5 +1,13 @@
 WAITING: 0
 
+> 🚀 wake#1791 2026-12-06 00:4x · **🔵 P3 Tool-augmented VQA 启动：脚本已写·signal data 已生成·VQA server + eval 后台启动中**：
+> **P3 预注册（开跑前写）**：臂 A=P0 r=16 无工具增强 → sft_p0_adapter (71.94%±11.32%)｜臂 B=P0 r=16 + tool-augmented (signal data text) → 同 adapter。同模型(Qwen3.5-2B+sft_p0)、同评测集(bench.jsonl 120题)、同check.py、同3run sequential 1-worker 300s。唯一变量=是否在 prompt 中附加波形信号数据文本(digital transitions / analog samples)。判据：McNemar per-question(run1) p<0.05 且 Δ>0 ⇒ P3 胜；否则负结果照写。
+> **P3 设计**：`stage3_p3_tool.py` — ① `--stage regen`：重放 gen.py seed=42 RNG 序列，为每题生成信号数据文本(digital→transition list, analog→30 samples)，落 `p3_signal_data/`；② `--stage eval`：附加信号数据到 question prompt，自启 :30007 VQA server(P0 adapter)，3run×120题。
+> **反作弊**：信号数据仅含波形采样/跳变点(PNG 可见信息)，不含 answer/meta(ack/final/violated/has_glitch)。模型仍需推理。cheat_rate=0 by construction。
+> **状态**：regen ✅(113/120 unique qids covered, 7 gen.py dedup 重复 qids 使用近似 signal data)。VQA server + eval 后台启动中(PID 待查)。ETA server~8min + eval~108min(3run×120×18s)。
+> **下轮计划**：查 :30007 health + eval 进度 → 3run 完成 → McNemar A/B(P0 vs P3) → 报告追加 §5 P3 节。
+> **git**：本轮提交 stage3_p3_tool.py + p3_signal_data/ + MEMORY + daily。**WAITING: 0**（eval 后台跑·下轮查结果）。
+
 > 🚀 wake#1790 2026-12-06 00:2x · **✅ P2 rank-sweep 完成·负结果确认·报告已更新·VQA server 已 kill·GPU6 freed**：
 > **P2 eval 3run 全部完成**：run1=53.33%(64/120)·run2=85%(102/120)·run3=53.33%(64/120) → **mean=63.89% ± 18.28%**。
 > **McNemar A/B**（113 共同 qid）：P0 r=16 mean_pass=70.21% vs P2 r=64 mean_pass=61.65%·b=10/c=40/**p=2.4e-05**·**显著负结果**（Δ=−8.56pp）。
@@ -89,16 +97,16 @@ WAITING: 0
 
 |:---|:---|
 
-| PHASE | 🔵 **P2 完成（负结果）→ P3 待启动**：P0 r=16 71.94%✅ → P1 混合SFT −8.61pp 负✅ → P2 r=64 63.89% −8.56pp p=2.4e-05 负✅ → P3 Tool-augmented VQA |
+| PHASE | 🔵 **P3 Tool-augmented VQA eval 后台跑中**：P0 r=16 71.94%✅ → P1 −8.61pp 负✅ → P2 r=64 63.89% −8.56pp p=2.4e-05 负✅ → P3 eval running |
 
 | WAITING | 0（P2 eval 后台跑·下轮查结果） |
 
 | 已完成 | wake#1769 三阶段(1+2+3-P0)✅ · 方法论报告(HSPICE/FineSim)✅ · wake#1765 计划书✅ · P0 SFT 71.94% p=9.67e-23 cheat=0✅ · P1 混合真实波形 SFT 负结果✅ · P5 +18.75pp p=0.0118✅ · WaveView全队列✅(p=0.008) |
 
-| 当前动作 | P2 完成·VQA server killed·GPU6 free。报告 §4 P2 节已追加。 |
+| 当前动作 | P3 eval 后台启动中（:30007 VQA server + 3run×120题 tool-augmented）。 |
 
-| 下一步 | ① P3: Tool-augmented VQA（允许 agent 用工具分析 VCD/CSV 波形数据源）+ 全评测集终评。每步同评测集+同check+配对检验+cheat=0。 |
+| 下一步 | ① 查 :30007 health + eval 进度 → 3run 完成 → McNemar A/B(P0 vs P3) → 报告追加 §5 P3 节。 |
 
 | 阻塞 | 无（GPU6 使用中·P2 eval 跑·GPU7 free）。远期：主线 SFT/RL 阻塞于 pretrain ckpt ETA≈2026-12-25 |
 
-| 更新 | **2026-12-06 (wake#1790)**：P2 负结果 p=2.4e-05·报告更新·GPU6 freed。**WAITING=0**。 |
+| 更新 | **2026-12-06 (wake#1791)**：P3 启动·脚本+signal data 已生成·eval 后台跑。**WAITING=0**。 |
