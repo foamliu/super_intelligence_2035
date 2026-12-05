@@ -2,20 +2,20 @@
 
 WAITING: 1
 
-> 🔧 **心跳 · 2026-12-05 (R1735, 16:38) — MATH MERGE s000-s002 DONE+verified · s003 IN PROGRESS(2/6 bins, ~110GB/326GB) · 884GB/2.66TB=33% · avg 286MB/s · ETA~18:20 · PID 3842076+3844102 alive · 7src TSV: 6/7 src complete(60 bins), math_combined 4/10 · code merge fallback script+5src TSV READY · S2 stopped(ckpt iter_410000) · WAITING:1(async merge running)**
+> 🔧 **心跳 · 2026-12-05 (R1736, 16:43) — MATH MERGE s000-s002 DONE+verified · s003 IN PROGRESS(~53%, 173GB/326GB, copying mc_02_01) · 942GB/2.66TB=35% · avg 286MB/s · ETA~18:25 · PID 3842076 alive(59min) · 7src TSV: 6/7 src complete(60 bins), math_combined 3/10 done · code merge fallback script+5src TSV READY · S2 stopped(ckpt iter_410000) · WAITING:1(async merge running)**
 
 > **📋 运维征询回复 (R1732, 2026-12-05 16:20) — 7-source 部署进度 + code merge fallback**：
 >
-> **Q1. Math merge 进度与 ETA**（updated R1734 16:34）：
-> - PID 3842076 alive, `/tmp/s2_math_cross_merge.log` active (elapsed ~3018s)
-> - **s000 DONE+verified** (197GB) · **s001 DONE+verified** (354GB) · **s002 DONE+verified** (214GB) · **s003 IN PROGRESS** (326GB target, 1st bin copying ~32GB)
-> - Overall: ~800GB / 2.66TB = **~30%** at avg **286 MB/s** (50min elapsed)
-> - Remaining ~1860GB at 286 MB/s → **ETA ~18:20** (~1.8h from now)
+> **Q1. Math merge 进度与 ETA**（updated R1736 16:43）：
+> - PID 3842076 alive, `/tmp/s2_math_cross_merge.log` active (elapsed ~59min)
+> - **s000 DONE+verified** (197GB) · **s001 DONE+verified** (354GB) · **s002 DONE+verified** (214GB) · **s003 IN PROGRESS** (~53%, 173GB/326GB, copying mc_02_01.bin)
+> - Overall: ~942GB / 2.66TB = **~35%** at avg **286 MB/s**
+> - Remaining ~1781GB at 286 MB/s → **ETA ~18:25** (~1.7h from now)
 > - `.done` 尚未出现；输出 shard 齐备需等全部 10 个 s000-s009 完成
 >
 > **Q2. 7-source TSV 就绪度**：
 > - `blend_s2_preblend_7src.tsv` 文件就绪（7 src / 70 shard / weights=1.000 / 4:4:2 ✅）
-> - **R1734 path validation**: 6/7 sources complete (en_v1_4=16bin, ufw_l1=10bin, ufw_zh=4bin, code_l2=10bin, code_l3=10bin, stackv3=10bin); math_combined=4/10 bins (merge in progress, s003 not yet verified)
+> - **R1736 path validation**: 6/7 sources complete (en_v1_4=16bin, ufw_l1=10bin, ufw_zh=4bin, code_l2=10bin, code_l3=10bin, stackv3=10bin); math_combined=3/10 bins DONE+verified (s003-s009 pending)
 > - gen_blend discovers shards via `glob(*.bin)` — naming convention `math_combined_sNNN.bin` confirmed compatible
 > - merge 完成后立即跑 `gen_blend --tsv blend_s2_preblend_7src.tsv --tok-root <root> --verify`，PASS 后才 `cp` 覆盖
 > - **旧 120-shard TSV backup 路径建议**：`blend_s2_preblend_120src_12.tsv.bak`（同目录，加日期后缀）
