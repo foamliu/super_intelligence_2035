@@ -1,10 +1,10 @@
 WAITING: 1
 
-> 🚀 wake#1813 2026-12-06 04:02 · **🔵 P0 retrain 训练中（step 800/10006·8.34s/step·ETA~21.3h·log 健康）**：
-> **PID3565526 alive**（Rl state·7440s wall·GPU6 15077MiB 31%util）。日志 `/tmp/p0_retrain_local2_20261206.log`（mtime=03:59·step800 loss=0.0001 avg10=0.0047）。
-> **训练进度**：step800 loss=0.0001 avg10=0.0047（健康·持续收敛）。8.34s/step 稳定。下一个 flush 点 step 850（~7min 后）。
+> 🚀 wake#1814 2026-12-06 04:09 · **🔵 P0 retrain 训练中（step 850/10006·8.33s/step·ETA~21.2h·log 健康）**：
+> **PID3565526 alive**（Rl state·7851s wall·GPU6 15077MiB 31%util）。日志 `/tmp/p0_retrain_local2_20261206.log`（step850 loss=0.0312 avg10=0.0064）。
+> **训练进度**：step850 loss=0.0312 avg10=0.0064（健康·正常波动）。8.33s/step 稳定。下一个 flush 点 step 900（~7min 后）。
 > **P3 prep 全部就绪**：p3_signal_data/ 114 files·manifest 覆盖全部 113 qid·0 missing·P0 pertask/summary 存在·sft_cot.jsonl.bak(2959850B) 待恢复。
-> **ETA**：(10006−800)×8.34s ≈ 21.3h。
+> **ETA**：(10006−850)×8.33s ≈ 21.2h（≈明日凌晨 01:30）。
 > **下一步**：① 下轮查 log step 进度；② 训练完成 → `python stage3_p3_tool.py --stage eval --port 30007 --n-runs 3 --gpu 6`；③ 恢复 sft_cot.jsonl.bak。
 > **git**：本轮仅提交 MEMORY + daily。**WAITING: 1**（P0 retrain 后台跑·poll）。
 
