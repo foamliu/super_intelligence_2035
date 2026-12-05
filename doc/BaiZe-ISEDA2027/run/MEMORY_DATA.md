@@ -2,7 +2,7 @@
 
 WAITING: 1
 
-> 🔧 **心跳 · 2026-12-05 (R1783, 21:27) — CODE MERGE RUNNING (PID 486648 alive, elapsed ~5745s, s000-s003 DONE+verified, s004 bin ~360GB/387GB ~93% done, 5/10bins 4/10idxs, 1.53TB/3.73TB≈41%, avg 343MB/s, ETA ~23:10) · auto_deploy_5src.sh (PID 883013 alive, polling 30s, will auto-deploy when 10/10+process exit) · 5src TSV ready (5src/50shard/4:4:2, md5=2070b0c5) · auto_deploy logic verified: wait→verify paths→gen_blend --verify→backup 7src→cp 5src→print restart notice (NO training restart by data) · math merge DONE(10/10, 730B tok, 2.66TB) · pretrain loop ALIVE(PID 1775734), running throughput experiment (tensorwise FP8 test, 7src data, step 7.71-7.88s, still >7.4s) · 7src FAIL on throughput · active TSV=7src(md5=75fdf701) · ckpt=iter_402000 · /nas_user 26TB free · .29 MemAvail=1138GB healthy · 用户令(20:1x) data 接管 merge/pre-blend/TSV部署 ✅ · 不改 auto_deploy_5src.sh · merge完成→auto_deploy自动部署5src TSV→通知pretrain从iter_402000 resume+50步冒烟 · WAITING:1(code merge async, ETA ~23:10)**
+> 🔧 **心跳 · 2026-12-05 (R1784, 21:31) — CODE MERGE RUNNING (PID 486648 alive, elapsed 6096s, s000-s004 DONE+verified, s005 IN PROGRESS just started, 5/10 shards done, 1.90TB/3.73TB=51%, 340MB/s, ETA ~23:00) · auto_deploy_5src.sh (PID 883013 alive, polling 30s, auto-deploys 5src when 10/10+exit) · 5src TSV ready (5src/50shard/4:4:2, md5=2070b0c5) · pretrain loop ALIVE(PID 1775734) · 7src FAIL(step 7.97s>7.4s) · active TSV=7src(md5=75fdf701) · ckpt=iter_402000 · /nas_user 26TB free · .29 MemAvail=1138GB · merge完成→auto_deploy自动部署5src→通知pretrain resume iter_402000+50步冒烟 · WAITING:1(code merge async, ETA ~23:00)**
 
 > **R1761 巡检 (2026-12-05 19:17) — 运维征询5问 + code merge 启动**：
 >
