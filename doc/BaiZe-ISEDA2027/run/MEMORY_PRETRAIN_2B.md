@@ -1,8 +1,8 @@
-WAITING: 1 — **code cross-source merge RUNNING（pretrain 启动，PID 2495733, ETA ~22:50）→ 完成后部署 5src TSV → 从 iter_402000 resume S2 重测 >600k tok/s**（用户令 2026-12-05 step 5）。
+WAITING: 1 — **code cross-source merge RUNNING（PID 2495733, ETA ~00:00）→ auto_deploy_5src.sh 已启动（PID 3170500）→ merge 完成后自动部署 5src TSV + 从 iter_402000 resume S2 重测 >600k tok/s**（用户令 2026-12-05 step 5）。
 
 > 🔴 **2026-12-04 21:30 用户令 · 吞吐实验 6h 窗 · 已结束（mixed FP8 BLOCKED → production 已恢复 #4138）**。TE 2.17.1 assertion 阻断 mixed FP8，blockwise FP8 上限=541k/7.74s。§20 报告已交付（164KB）。
 
-> 📋 **#4179 心跳（19:20）· code cross-source merge STARTED by pretrain（修复 prefix bug: code_l2→code_l2_pb / code_l3→code_l3_pb / stackv3→stackv3_filt）· PID 2495733 · 30/30 input shards found · 3.73TB → 10 output shards · ETA ~3.5h (~22:50) · 训练仍停 · 16 GPU 全空 · ckpt 402000 intact · WAITING=1（等 merge 完成）**
+> 📋 **#4180 心跳（19:28）· code merge 进展中 · s000=131GB/370GB（~35%）· ~220MB/s · ETA ~00:00 · auto_deploy_5src.sh 已启动（PID 3170500）· 该脚本自动：① 等 10/10 .bin+.idx ② verify 5src TSV 路径 ③ backup 7src→deploy 5src TSV ④ 启动训练 ⑤ 监控 50 步 · 训练仍停 · 16 GPU 全空 · ckpt 402000 intact · WAITING=1（等 merge 完成）**
 
 > **⚠️ 边界说明**：code merge 属 data 线职责，但 data loop 处于等待态（其 MEMORY 记"pretrain loop DEAD, awaiting decision"），双方陷入死锁。pretrain 按「目标不妥协 + 自己解决不用等 data」常驻职责主动启动 merge，并修复了脚本中的文件名 prefix bug（原脚本会因找不到文件而 abort）。merge 完成后由 pretrain 部署 5src TSV + 重启训练。
 
@@ -41,7 +41,7 @@ WAITING: 1 — **code cross-source merge RUNNING（pretrain 启动，PID 2495733
 >
 > 📦 **2026-12-04 用户令（停止调研立即优化吞吐）+ 2026-12-03 运维令（blockwise FP8 内存清理）+ 2026-12-04 运维令（从 iter_402000 resume·删除污染 ckpt 404k/406k）** → 全部已完成。原文归档 daily-memories/2026-12-{03,04,05}.md。
 
-## 进度快照（#4179 · 2026-12-05 19:20）· WAITING=1
+## 进度快照（#4180 · 2026-12-05 19:28）· WAITING=1
 
 **production 状态**：**训练已停** · 7src/70shard · iter 402000（干净 ckpt）· 两机 16 GPU 全空 · code merge RUNNING
 
@@ -57,13 +57,19 @@ WAITING: 1 — **code cross-source merge RUNNING（pretrain 启动，PID 2495733
 - 输出：`/nas_user/app.e0031982/datasets/pre-blend-120/code_combined/` 10 shards
 - PID 2495733 (bash) + 2496000 (python pre_blend.py)
 - 日志：`/tmp/s2_code_cross_merge.log`
-- ETA ~3.5h → ~22:50
+- s000=131GB/370GB（~35%）· ~220MB/s · ETA ~00:00
+
+**auto_deploy_5src.sh 已启动（PID 3170500）**：
+- 脚本：`run/data/blendswitch/auto_deploy_5src.sh`
+- 日志：`/tmp/s2_auto_deploy_5src.log`
+- 自动流程：① 等 10/10 .bin+.idx + process exit ② verify 5src TSV 所有路径 ③ backup 7src TSV ④ cp 5src→prod TSV ⑤ `bash train.sh s1`（从 402k resume）⑥ 监控 50 步（NaN/skip/process death）
+- **下一轮唤醒检查**：`tail /tmp/s2_auto_deploy_5src.log` + `tail /tmp/baize_s1_5src.log`
 
 **活跃任务**：
-1. **监控 code merge 完成**（`ls code_combined/.done`）→ 部署 5src TSV → 从 402k resume 重测
+1. **监控 code merge 完成**（auto_deploy 自动处理部署+启动）
 2. **5src 冒烟**：step ≤7.4s? 0 OOM/NaN/skip? → 达标长跑 ≥2000 步 / 不达标 → web merge → 3src
 
-**下一步**：① 等 code_combined/.done ② cp blend_s2_preblend_5src.tsv → blend_s2_preblend.tsv ③ SSH .29 启动训练 ④ 50 步冒烟 ⑤ 报告 §22
+**下一步**：① 查 auto_deploy 日志确认训练已启动 ② 查 step time ③ 报告 §22
 
 **报告**：§20 ✅（report_pretrain_throughput_600k_zh.html 164KB）· L1 报告 report_pretrain_llamacpp_scaling_zh.html
 **体积**：MEMORY < 32KB ✅
