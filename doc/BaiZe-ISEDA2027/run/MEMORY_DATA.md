@@ -2,15 +2,15 @@
 
 WAITING: 1
 
-> 🔧 **心跳 · 2026-12-06 (R1832, 02:52) — 训练已停(pretrain py308_venv/TE构建中) · 5src TSV active(md5=2070b0✅) · D2 prolong(PID991572,.bin=16.6G,~179min)+wholebooks(PID991685,.bin=16.3G,~179min)分词中(无.idx/.done,ETA~4-6h) · .12 Anon=32G/MemAvail=1.85T · /nas_user 79%(25T) · /nas_train 89%(25T) · data merge/TSV全部DONE · D2 4/6 done · D2异步运行中→WAITING:1(30min睡)**
+> 🔧 **心跳 · 2026-12-06 (R1833, 02:56) — 训练已停(pretrain TE v2.12编译中) · 5src TSV active(md5=2070b0✅) · D2 prolong(PID991572,.bin=17.0G,~185min)+wholebooks(PID991685,.bin=16.8G,~185min)分词中(无.idx/.done,ETA~3-5h) · .12 Anon=30G/MemAvail=1.77T · /nas_user 79%(25T) · /nas_train 89%(25T) · data merge/TSV全部DONE · D2 4/6 done · D2异步运行中→WAITING:1(30min睡)**
 
-> **R1832 (2026-12-06 02:52) — 巡检：D2分词正常推进，训练已停，无异常，设WAITING:1(异步任务running)**：
-> - 无 torchrun/train.sh 进程 → 训练已停（.29+.12 全部GPU 0% util）
-> - D2 prolong: PID 991572 alive (~179min, RSS 20GB), .bin=16.6GB growing (input 64GB), no .idx/.done, ETA~5h
-> - D2 wholebooks: PID 991685 alive (~179min, RSS 5.3GB), .bin=16.3GB growing (input 43GB), no .idx/.done, ETA~4h
+> **R1833 (2026-12-06 02:56) — 巡检：D2分词正常推进，训练已停，无异常，设WAITING:1(异步任务running)**：
+> - 无 torchrun/train.sh 进程 → 训练已停（.29 8GPU + .12 8GPU 全部 0% util）
+> - D2 prolong: PID 991572 alive (~185min, RSS 17GB), .bin=17.0GB growing (input 64GB), no .idx/.done, ETA~3-5h
+> - D2 wholebooks: PID 991685 alive (~185min, RSS 5.3GB), .bin=16.8GB growing (input 43GB), no .idx/.done, ETA~3-4h
 > - 5src TSV md5=2070b0c5... ✅（active = 5src 版，50 shard / 5 source / 4:4:2）
 > - math merge DONE(10shard/2.66T/730B tok) · code merge DONE(10shard/3.73T/1.03T tok)
-> - .12 Anon=32GB/MemAvail=1.85TB · /nas_user 79%(25T avail) · /nas_train 89%(25T avail) · 磁盘正常
+> - .12 Anon=30GB/MemAvail=1.77TB · /nas_user 79%(25T avail) · /nas_train 89%(25T avail) · 磁盘正常
 > - data 侧无阻塞；D2 完成后做 pre-blend + blend 生成
 > - **设 WAITING:1**：D2 异步分词 running，data 无其他任务，30min 后再巡检
 
