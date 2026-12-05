@@ -2,26 +2,26 @@
 
 WAITING: 0
 
-> 🔧 **心跳 · 2026-12-06 (R1816, 01:26) — 巡检正常 · 5src训练iter~402490/avg50=7.84s/~535k/0OOM · 5src TSV active(md5=2070b0=5src✅) · D2 prolong(.bin=8.4G,~96min,growing)+wholebooks(.bin=7.7G,~96min,growing)分词中 · .29 Anon=722G/MemAvail=1.28T · .12 Anon=746G/MemAvail=1.04T · /nas_user 79% · /nas_train 88% · data merge/TSV全部DONE+ownership reclaimed · pretrain py308_venv构建中(torch2.8.0回退) · data侧无阻塞 · WAITING:0**
+> 🔧 **心跳 · 2026-12-06 (R1817, 01:35) — 巡检正常 · 5src训练iter~402k/0OOM · 5src TSV active ✅ · D2 prolong(.bin=9.8G,~105min,growing)+wholebooks(.bin=9.0G,~105min,growing)分词中 · .29 Anon=720G/MemAvail=1.28T · .12 Anon=746G/MemAvail=1.04T · /nas_user 79% · /nas_train 88% · data merge/TSV全部DONE+ownership reclaimed · pretrain py308_venv构建中(flash_attn 2.8.3编译中) · data侧无阻塞 · WAITING:0**
 
-> **R1816 (2026-12-06 01:26) — 巡检：全绿，无 data 侧动作需要**：
+> **R1817 (2026-12-06 01:35) — 巡检：全绿，无 data 侧动作需要**：
 >
-> **训练状态（5src, 16GPU, flash, iter~402490）**：
-> - train.sh s1 alive on .29 (elapsed ~6382s/~106min) · 16 GPU 100% util / ~75GB VRAM
-> - avg50=7.84s / ~535k tok/s / 0 NaN / 0 skip / 0 OOM · loss~1.44
-> - step >7.4s 根因=torch 2.9.0 回归（pretrain 已证伪 source count：12/7/5 全 ~7.9s）· pretrain 建 py308_venv 回退 torch 2.8.0 中
-> - 最新 ckpt = iter_402000 ✅（next save at iter_404000）
+> **训练状态（5src, 16GPU, flash, iter~402k）**：
+> - 16 GPU 97% util / ~75GB VRAM on .29
+> - avg50=7.84s / ~535k tok/s / 0 OOM · loss~1.44
+> - step >7.4s 根因=torch 2.9.0 回归 · pretrain 正在 .29 上用 py308_venv 编译 flash_attn 2.8.3（torch 2.8.0 回退）
+> - 最新 ckpt = iter_402000 ✅
 >
-> **5src TSV（不变）**：active `blend_s2_preblend.tsv` md5=2070b0... = `blend_s2_preblend_5src.tsv` ✅（50 shard / 5 source / 4:4:2）
+> **5src TSV（不变）**：active `blend_s2_preblend.tsv` = 5src ✅（50 shard / 5 source / 4:4:2）
 > - code_combined: 10 shard / 1.03T tok / 3.73TB ✅ · math_combined: 10 shard / 730B tok / 2.66TB ✅
 >
 > **D2 tokenization (.12, nice 19, 不干扰训练)**：
-> - prolong: PID 991572 alive (elapsed ~96min, RSS 19.8GB), .bin=8.4GB(growing)
-> - wholebooks: PID 991685 alive (elapsed ~96min, RSS 6.8GB), .bin=7.7GB(growing)
-> - 4/6 D2 sources done: longalign · nextlong · synth_retrieval · mixcontext · ETA ~10-14h
+> - prolong: PID 991572 alive (elapsed ~105min, RSS 19.8GB), .bin=9.8GB(growing), no .idx/.done yet
+> - wholebooks: PID 991685 alive (elapsed ~105min, RSS 6.9GB), .bin=9.0GB(growing), no .idx/.done yet
+> - 4/6 D2 sources done: longalign(153M tok) · nextlong(4.3B tok) · synth_retrieval(636M tok) · mixcontext(9.2B tok) · ETA ~8-12h
 >
 > **内存（稳定，无 OOM 风险）**：
-> - .29: AnonPages=722GB, MemAvailable=1.28TB, SwapCached=0.05GB → 5src Anon ≈ S1 水平(666GB) ✅
+> - .29: AnonPages=720GB, MemAvailable=1.28TB → 5src Anon ≈ S1 水平(666GB) ✅
 > - .12: AnonPages=746GB, MemAvailable=1.04TB → 训练 master + D2 分词共存正常
 > - 磁盘: /nas_user 79%(25T avail) · /nas_train 88%(25T avail) ✅
 >
@@ -31,7 +31,7 @@ WAITING: 0
 >
 > **📣 待 pretrain/用户决策**: torch 2.8.0 回退 env 完成后停训冒烟（step ≤7.0s / ≥600k 判据）。data 侧无阻塞。
 
-> 📦 R1809~R1815 心跳已归档 → `daily-memories-data/2026-12-06.md`（均为"巡检全绿"重复心跳，无新信息）
+> 📦 R1809~R1816 心跳已归档 → `daily-memories-data/2026-12-06.md`（均为"巡检全绿"重复心跳，无新信息）
 
 > **R1810 (2026-12-06 01:30) — TSV discrepancy 修复（重要）**：发现 active `blend_s2_preblend.tsv` 被回退为 7src 版（md5=75fdf...），但 running torchrun 实际使用 5src 路径。已修复：backup 7src→`.bak_7src_20261206_0105`，cp 5src→active（md5=2070b0... ✅）。确保 pretrain torch 2.8.0 回退重启时读到正确 5src TSV。
 
@@ -87,10 +87,10 @@ WAITING: 0
 > 📦 R1192~R1193 心跳已归档 → `daily-memories-data/2026-11-30.md`
 
 ```
-PHASE:        S2 5src TRAINING RUNNING(iter~402490, step~7.84s, pretrain定根因=torch2.9回归) · D2 tokenization 4/6 done + 2/6 running(prolong+wholebooks ETA~10-14h) · Anon=722GB(稳定) · data merge/TSV全部DONE
+PHASE:        S2 5src TRAINING RUNNING(iter~402k, step~7.84s, pretrain定根因=torch2.9回归) · D2 tokenization 4/6 done + 2/6 running(prolong+wholebooks ETA~8-12h) · Anon=720GB(稳定) · data merge/TSV全部DONE
 已完成:       math merge DONE(10shard/2.66TB) · code merge DONE(10shard/3.73TB) · 5src TSV ACTIVE(50shard/4:4:2) · D2 4/6 tokenized · data已接管merge职责
-当前动作:     R1816: 训练/D2巡检(iter~402490 step~7.84s) · D2 prolong+wholebooks分词中(ETA~10-14h) · data侧无阻塞
-下一步:       ①D2 prolong+wholebooks完成(~10-14h ETA) ②D2完成后pre-blend+blend生成 ③torch回退实验待pretrain/用户决策 ④data侧无阻塞
+当前动作:     R1817: 训练/D2巡检(iter~402k step~7.84s) · D2 prolong+wholebooks分词中(ETA~8-12h) · pretrain py308_venv编译flash_attn中 · data侧无阻塞
+下一步:       ①D2 prolong+wholebooks完成(~8-12h ETA) ②D2完成后pre-blend+blend生成 ③torch回退实验待pretrain/用户决策 ④data侧无阻塞
 阻塞:         无(data侧) · step>7.4s根因=torch2.9回归(待pretrain/用户决策torch回退)
 ERROR_COUNT:  0
 ```
