@@ -1,7 +1,7 @@
 WAITING: 0
 DEBT: 0 (DblTailSlicerDeckGen-001 r1884 planned-upgrade 证伪为 NA, stale debt 清除)
-LIVE: B review=126/126 · REQ=35(done 35) · OPT=19(done 0) · NA=69 · L2.live 0→37
-LIVE-UPGRADE: B scanned=30 · upgraded=7(LvLvioSweep-001 r1897 + MonteCarloDeckGen-001 r1891 + DcaStimSweepGen-001 r1892 + TrtfMeasDeckGen-001 r1893 + SpiceMeasInjector-001 r1894 + CdlPvtDeckGen-001 r1895 + Sram6tTbBuild-001 r1896 under 2026-12-05 broader口径) · reverted=1(DblTailSlicer r1884) · stale_fix=1 · L2.live 36→37
+LIVE: B review=126/126 · REQ=38(done 38) · OPT=19(done 0) · NA=66 · L2.live 0→40
+LIVE-UPGRADE: B scanned=33 · upgraded=10(SpRcAlterGen-001 r1898 + TspcTimingBisecTbGen-001 r1899 + LvLvioSweep-001 r1897 + MonteCarloDeckGen-001 r1891 + DcaStimSweepGen-001 r1892 + TrtfMeasDeckGen-001 r1893 + SpiceMeasInjector-001 r1894 + CdlPvtDeckGen-001 r1895 + Sram6tTbBuild-001 r1896 + TscodecompTbVerify-001 r1900 under 2026-12-05/06 broader口径) · reverted=1(DblTailSlicer r1884) · stale_fix=1 · L2.live 39→40
 FORGE-FIX: B queue=0 · fixed=0 · retired=0 · skipped=0 · pending=0
 TONGBING: B scanned=787(check.py) · B=8 FIXED(r1888 FinesimTbCodebaseAuditProduce + r1889 7case: NetlistLibdefsTrap/SpfAutosimSetup/StcCrfGenerator/VtscRefR5Logic/FineSimDcConvGuide/HspiceAcMergeDiag/WvModalPopupTclFix) · C=34 PENDING(r1890 FIXED 3: AetherHierNavAnalyze/BlockSimHarnessGen/CmlWckTopTunerProduce + 41 FALSE_POSITIVE_FALLBACK) · D=0 PENDING(7 FIXED + 24 FALSE_POSITIVE_INFRA) · E=TBD
 
