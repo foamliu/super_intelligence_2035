@@ -1,6 +1,6 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
-WAITING: 1
+WAITING: 0
 > 🔴 **2026-12-04 22:30 用户令（Cline 代理下发）· 「今晚必须开跑」硬时间盒（放宽到午夜）**
 > **依据（用户原话）**：「把『今晚必须开跑』钉死，时间可以从 22:50 放宽到午夜」。
 > **「开跑」的客观判据（缺一不算）**：① ≥1 个臂在写 `predictions_*ablate_*/`；② 该臂 progress 里 **完成 ≥10 实例且 patch 非空 ≥6**；③ 0 真 FUSE；④ 有日志/时间戳可追。
@@ -112,7 +112,9 @@ WAITING: 1
 
 > ✅ **用户令 · 2026-11-29 08:2x — 跑完 r2 → 妥善保存 → 启动 r3** · ✅ 全闭环（r3 eval 8/8 DONE + 3run HTML + r3 tarball + git push 2 commits 00ff819a7f+402b23a1d4）
 >
-> **当前状态 2026-12-04 22:33（wake·L1 arm0已启动·429冷却中跑透·等23:04出干净patch）**：①**arm0已启动**(PID3956856·ppid=1 setsid存活·gw_proxy:9100·deepseek-v4-flash/v1)→log确认"loaded 2 existing results pending=500 serial" ②**429冷却仍活跃**(直探"等待38min46s"@22:25:36→结束≈23:04:22)·gw_proxy:9100 429 retry 1-5/5 正常转发(解析bug致间隔偏短5-30s·冷却期内重试无效但不影响冷却后) ③arm0冷却期内实例≈5-6min/个失败(no-patch·计infra·可后续重跑恢复)→23:04后出real patch ④**gw_proxy:9090=loop cline(glm-5.2/cloud)🚫不可碰**·**gw_proxy:9100=ablation专用(flash/v1 PID2902792 ppid=1)** ⑤**launch_ablation_9way.sh已改**:端口默认9100+单臂模式`run1 <arm_id>` ⑥**下轮wake(≈2min)**:直探网关→若429清→查arm0 progress取最近5干净样本评Step0闸门(≥3/5非空)→过则升L2(arm0+arm1)→23:00报心跳 ⑦**硬时间盒**:00:00前必须达标(≥10done≥6patch) — **WAITING=1**(arm0异步运行中)·📦MEMORY≈36KB(超32KB目标·<40KB红线·下轮需滚动)
+> **当前状态 2026-12-05 16:18（wake·arm0 running L1·2/500 done·2/2 patch非空·429 ~1%）**
+> **🔴 00:00 deadline missed**：原 arm0(PID3956856 22:33启动) 跑到 ~01:xx 后死亡，overnight 3323 API 请求但 0 prediction 存活。15:41 重启(当前 PID994313 ppid=1)。
+> ①**arm0 RUNNING**(PID994313·run_verified_full.py predict --harness zhulong --workers 1·gw_proxy:9100 PID2902792) ②**progress**: 2/500 done·both patch-produced(2711B+3536B)·第3题(astropy-13236)在跑(~6min) ③**429 rate ~1%**(46/4574 usage log)·gw_proxy 9100 retry 1-5/5 正常 ④**sentinel HEALTHY**(health.jsonl 60s/轮·loop_count=1·proxy_9090/9100=up·fail_count=0) ⑤**gw_proxy:9090=loop cline(glm-5.2/cloud)🚫不可碰** ⑥**Step0 gate**: 2/2 non-empty(100%)但需5个才能判3/5→等3更多(~54min@18min/题) ⑦**throughput**: 题1=30min(timeout)·题2=1min·variance大·需更多数据 ⑧**ETA risk**: 9×500=4500@18min/题/8workers≈7天·周一不可达·若median<5min则~2天·仍紧·需尽快升并发 ⑨**next wake**: 查progress≥5→评Step0→过则launch L2(arm0+arm1) ⑩**infra**: disk /dev/shm=1002G free·nas_train=25T free·load=26/224 — WAITING=0(arm0 async running)
 
 > 📦 14:29/14:26/14:20/14:16/14:11/14:06/13:57/13:49/13:39/13:34/13:31/12:37/12:33/12:27/12:25/12:19/12:04/10:42/10:24/10:16/09:57/09:00/08:52/08:44/08:36/08:28/08:22/08:11/08:04/07:49/07:43/07:30/07:24/07:05/06:58/06:37/06:32/06:10/05:57/05:49/05:34/05:29/05:18/04:50/04:38/04:33/04:24/04:17/04:01/03:53/03:47/03:38/03:29/03:17/03:04/02:52/02:22/02:14/01:52/01:37/01:29/01:23/00:24/23:53/23:32/23:11/23:02/22:56/22:36/22:32/22:10/21:42/21:38/21:29/21:18/20:40/20:30/20:25/18:46/18:37/18:13/17:49/17:42/17:33/17:27/16:50/16:21/16:06/15:55/15:31/14:13/12:31/11:20/10:42/10:37/10:12 心跳已归档 → daily-memories-harness/2026-12-03.md + 2026-12-04.md（14:29 no-op心跳已并入归档，14:49为9-way ablation失败状态行）
 >
