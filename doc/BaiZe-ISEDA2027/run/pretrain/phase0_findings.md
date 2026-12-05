@@ -55,7 +55,55 @@
 `run/pretrain/bench_50step.sh` 尚未创建。Phase 1a 需此脚本。
 设计：入参=env 覆盖（FP8_RECIPE / FAKE_DATA / CUDA_GRAPH 等），flock 单实例，50 步解析 step/tok/s/util/Mem，输出 CSV。
 
-## 结论
+## Phase 1a M1 实验：tensorwise FP8 实测（2026-12-05 21:15-21:30 · 2-node 16 GPU · 7src/70shard · iter_402000 resume）
 
-**600k 的可行路径 = TE v2.19 升级 + mixed FP8**，而非 source 合并。
+### 方法
+- 配置：`FP8_RECIPE=tensorwise`（覆盖 common.env 的 blockwise），其余全同 production（fork+nw=8+mmap+7src/70shard）
+- 从 iter_402000 ckpt resume，2 节点 16 GPU，GBS=256/MBS=1/SEQ=16384/DP=16
+- auto_deploy 已冻结（kill -STOP），实验后恢复（kill -CONT）
+- 日志：`/tmp/baize_s1_baize2b_master.log`（.29）
+
+### 结果
+
+| step (iter) | step time | TFLOP/s/GPU | tok/s |
+|:--|:--|:--|:--|
+| 402010 | 17.85s | 406.3 | ~235k (startup) |
+| 402020 | 8.91s | 813.7 | ~471k |
+| 402030 | 7.90s | 917.4 | ~531k |
+| 402040 | 7.88s | 920.2 | ~532k |
+| 402050 | 7.71s | 940.5 | ~544k |
+
+**稳态（排除 startup）avg3 = 7.83s · tok/s = 4194304/7.83 = ~536k**
+
+### 关键发现：❌ Phase 0 假设被推翻
+
+**tensorwise FP8（7.83s）≈ blockwise FP8（7.81s）—— 差异在噪声范围内（0.02s）。**
+
+Phase 0 假设「S1 7.0s vs S2 7.8s 的 0.8s 差距来自 FP8 recipe」**被实验证伪**。
+切换 tensorwise 并未回收任何 step time。
+
+### 重新归因 S1 vs S2 的 0.8s 差距
+
+既然 FP8 recipe 不是原因，候选根因：
+1. **shard 数差异**：S1=100 shard vs S2=70 shard（Phase 0 估计 <0.1s，但未实测）
+2. **blend TSV 差异**：S1 用 `blend_s1_preblend.tsv`，S2 用 `blend_s2_preblend.tsv`（不同数据源配比 → 不同序列长度分布 → 不同 packing 效率）
+3. **其他配置差异**：S1 与 S2 可能有未记录的配置差异（attention backend / recompute / etc.）
+4. **测量时间差**：S1 7.0s 是早期测量，可能系统负载不同
+
+### 600k 路径重新评估
+
+| 路径 | 预期 | 状态 |
+|:--|:--|:--|
+| ~~FP8 recipe 切换~~ | ~~7.0s/613k~~ | ❌ **已证伪**（tensorwise=blockwise=7.8s） |
+| ~~source 合并~~ | ~~降内存不降 step~~ | ❌ 已证伪（7src=12src=7.8s） |
+| TE v2.19 + CustomRecipe mixed | 未验证 | ⚠️ 但 tensorwise 已不提速，mixed（部分 tensorwise）更不可能 |
+| shard 数 70→100 | 未知 | 🟡 需实测 |
+| blend TSV 差异 | 未知 | 🟡 需对比 S1 vs S2 的序列长度分布 |
+| 其他 S1 配置差异 | 未知 | 🟡 需对比 S1 vs S2 完整配置 |
+
+**结论：600k 目标在当前 S2 配置下可能无法达成。需要排查 S1 7.0s 的真实条件，对比 S1 vs S2 的完整配置差异。**
+
+## 原始结论（已过时，保留备查）
+
+~~600k 的可行路径 = TE v2.19 升级 + mixed FP8~~（已被 Phase 1a 实验推翻）
 source 合并（5src）仍应完成（降内存解 harness OOM），但不应期待 step 改善。
