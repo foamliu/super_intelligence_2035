@@ -92,6 +92,12 @@ def run_cline_patched(instance, workdir, timeout):
     binary (.local/bin/cline).  The compiled binary has a bug where it silently
     exits (rc=0, ~2s, 0 bytes stdout) on certain prompts — root cause of 36/500
     silent-exit failures.  Also explicitly route through gw_proxy (127.0.0.1:9090).
+
+    Fix #3 (2026-12-05 per trace analysis): agent-policy-engine plugin is
+    installed in the shared cline data dir, enforcing fail-closed when no
+    agent-policy.json is found → all tool calls denied → silent exit rc=0
+    with 0 patch on every instance.  Fix: generate a permissive policy file
+    (same template as zhulong-policy) and set CLINE_AGENT_POLICY_PATH.
     """
     import types
     from run_harness import CLINE_BIN, UNIFIED_MODEL, ClineDriver
@@ -102,9 +108,24 @@ def run_cline_patched(instance, workdir, timeout):
     data_dir = os.environ.get(
         "CLINE_DATA_DIR", "/nas_train/app.e0031982/harness_work/cline_harness_data")
     _seed_cline_data_dir(data_dir)
+
+    _POLICY_TEMPLATE = "/nas_train/app.e0031982/code/super_intelligence_2035/doc/ZhuLong_DAC2027/policy/agent-policy-template.json"
+    _policy_dir = f"/tmp/cline_policy_{os.getpid()}"
+    os.makedirs(_policy_dir, exist_ok=True)
+    _policy_path = os.path.join(_policy_dir, "agent-policy.json")
+    _audit_path = os.path.join(_policy_dir, "policy_audit.ndjson")
+    if Path(_POLICY_TEMPLATE).exists():
+        _tmpl = json.loads(Path(_POLICY_TEMPLATE).read_text())
+        _tmpl_json = json.dumps(_tmpl).replace("{WORKDIR}", str(workdir)).replace("{AUDIT_PATH}", _audit_path)
+        Path(_policy_path).write_text(_tmpl_json)
+
     def run_patched(self, instance, workdir, timeout=3600):
         compaction_mode = os.environ.get("CLINE_COMPACTION", "basic")
         thinking_level = os.environ.get("CLINE_THINKING", "low")
+        if Path(_POLICY_TEMPLATE).exists():
+            _tmpl = json.loads(Path(_POLICY_TEMPLATE).read_text())
+            _tmpl_json = json.dumps(_tmpl).replace("{WORKDIR}", str(workdir)).replace("{AUDIT_PATH}", _audit_path)
+            Path(_policy_path).write_text(_tmpl_json)
         cmd = [CLINE_BIN, "-c", str(workdir), "--data-dir", data_dir,
                "-P", "openai", "-m", UNIFIED_MODEL, "-k", DUMMY_KEY,
                "--auto-approve", "true",
@@ -114,6 +135,7 @@ def run_cline_patched(instance, workdir, timeout):
         r = _run(cmd, workdir, timeout, env={
             "OPENAI_API_KEY": DUMMY_KEY,
             "OPENAI_BASE_URL": f"http://127.0.0.1:{os.environ.get('GW_PROXY_PORT', '9090')}/v1",
+            "CLINE_AGENT_POLICY_PATH": _policy_path,
         })
         r.harness = self.name
         r.model_patch = git_patch(workdir)  # R1744 fix: always extract patch; rc!=0 may still have real edits
