@@ -226,10 +226,10 @@ WAITING: 0
 
 ## 📊 进度快照
 
-PHASE:        9way消融 run1·L2 running·target=9×1×100(用户令20:1x)·429=100% daytime·222/900 done
-已完成:       22:30 deadline MET·sentinel+gw_proxy self-heal running·222/900(9×1×100) done 66% patch
-当前动作:     L2 hold·429=100% daytime·monitoring·waiting 21:30 evening window
-下一步:       21:30 evening window test→if 429 clears step up concurrency→stop arms at 100 each→eval+ablation report
+PHASE:        9way消融 run1·L2 running·target=9×1×100(用户令20:1x)·429=100% daytime·214/900 done
+已完成:       22:30 deadline MET·sentinel+gw_proxy self-heal running·214/900(9×1×100) done 74% patch
+当前动作:     L2 hold·429=100% daytime·monitoring·21:30 evening window test in ~40min
+下一步:       21:30 evening window test→if 429 clears step up concurrency L2→L3→stop arms at 100 each→eval+ablation report
 阻塞:         429=100% daytime blocking throughput·evening window may clear at 21:30
 ERROR_COUNT:  0
  体积: TASK≈32KB / MEMORY≈29KB(archived 12-04 heartbeats)
@@ -237,7 +237,7 @@ ERROR_COUNT:  0
   📦 12-01~12-04 心跳已归档 → daily-memories-harness/2026-12-{02,03,04}.md
 
   📦 18:10 心跳已归档(见上)
-  🔔 心跳 2026-12-05 19:06: **L2 hold·429=100% daytime(expected)·83/4500 done·89% patch** — progress 83/4500(9x1): arm0=9·arm1=5·arm2=5·arm3=6·arm4=8·arm5=7·arm6=4·arm7=4·arm8=35 → **74 non-empty patch(89%)** — all 18 cline/bun alive(2/arm), stuck on sympy-11618+django-10097 in 429 retry loops — 9100 proxy last 200 lines: 200×429, 0×200/ok — arm0 gate check PASS(8/9 non-empty≥3/5) — throughput ~83 inst in ~3h since 16:11 = ~28/h — **ETA**: @28/h→4500=161h(Monday 33h away)→**9x1x500 NOT feasible**·propose **9x1x200=1800@64h(current)/~18h(if 429 clears)** — health: load14.75/224=6.6%✅·mem1965G avail✅·disk88%✅·shm1%✅·sentinel healthy(loop_count=1·fail=0·breaker=0)·gw_proxy 9090+9100 both UP — **下一步**: let L2 run(🚫 no kill in-flight)·21:00 ETA recompute·21:30 test if 429 clears→if yes step up per L2→L3…·implement 9x1x200 stratified subset if user approves — WAITING=0
+  🔔 心跳 2026-12-05 20:51: **L2 hold·429=100% daytime·214/900(9×1×100) done·74% patch** — progress: arm0=23(18ne)·arm1=17(12ne)·arm2=16(11ne)·arm3=16(15ne)·arm4=21(18ne)·arm5=21(15ne)·arm6=16(12ne)·arm7=16(10ne)·arm8=68(49ne) → **160 non-empty(74%)** — all 9 arms running(2 workers/arm=18 predict procs) — 9100 proxy last 100 lines: 100×429, 0×200/ok — rate ~108/h(9 completions in 5min) — **ETA**: 687 remaining @108/h → ~6.4h(~03:15)·if 429 clears at 21:30 rate should jump — health: load15.65/224=7%✅·mem1962G avail✅·disk88%✅·shm1%✅·sentinel healthy(loop_count=1·fail=0·breaker=0)·gw_proxy 9090+9100 both UP·no失控进程 — **下一步**: let L2 run(🚫 no kill in-flight)·21:30 evening window test→if 429<5% step up L2→L3→stop arms at 100 each→eval+ablation report — WAITING=0
 
 
 
