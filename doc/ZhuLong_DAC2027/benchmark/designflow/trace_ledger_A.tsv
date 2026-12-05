@@ -1179,3 +1179,21 @@ agent_beb2be1c-7d85-43e4-bfe9-008551aa0cbc	wellesc	hfeg0pkn005	484	digital	case	
 1796281837942_gdnbf.messages.json					case	EDA-Eval-DesignFlow-NetlistCellReplaceProduce-001	2026-12-05 14:40	
 1796281837942_zg3ns.messages.json					parked		2026-12-05 14:41	skill-runner invoked 3x (lp6bug); 218 msgs sprawling LPDDR6 regression debug — not clean single-produce; parked
 1796095322256_v8d2u.messages.json	dingshuoz	hfeg0plg53	11	digital	case	EDA-Eval-DesignFlow-SimStimuliComboGenProduce-001	2026-12-05 15:21	
+1796125345781_oo0ap	ritacui	hfeg0plg100	161	verification	parked		2026-12-05 15:42	skill-dispatch lp6-regr-debug
+1796195621717_32brx	e04605	hfeg0plg106	62	digital	parked		2026-12-05 15:42	too-thin U0=enter-dir-only
+1796192447361_dswol	e04605	hfeg0plg106	62	digital	parked		2026-12-05 15:42	too-thin U0 (sibling 32brx)
+1795573527326_62uzb	e0039503	hfeg0plg76	59	verification	parked		2026-12-05 15:42	debug Q&A analyze-log-error
+1796288553665_qq0he	yuankong	hfeg0plg89	64	verification	parked		2026-12-05 15:42	debug Q&A coverage-merge-why
+1796117071875_ax4j9	leon1cao	hfeg0pnd002	124	digital	parked		2026-12-05 15:42	too-thin U0=你好
+1795763243492_42ea4	e0039102	hfeg0pnd002	73	digital	parked		2026-12-05 15:42	Q&A agent-install-location
+1795766620189_9ed64	yuankong	hfeg0plg89	67	verification	parked		2026-12-05 15:42	Q&A understand-vsim-script
+1796099223773_it6hs	e0046658	hfeg0plg06	69	digital	parked		2026-12-05 15:42	context-summary continuation fault-inj sprawling
+1796178000694_rt9cs	e0017052	hfeg0plg53	60	verification	parked		2026-12-05 15:42	open-ended analyze circuit explain issue
+1796361864081_rywxx	lein	hfeg0plg10	66	digital	parked		2026-12-05 15:42	context-summary continuation multi-task sprawling
+1796267140398_ino1p	wenfeiz	hfeg0plg09	60	verification	parked		2026-12-05 15:42	Q&A can-you-access-path
+1796211433335_ja3d6	tongni	hfeg0plg65	59	verification	parked		2026-12-05 15:42	no-user-msg (skill/context)
+1796016672911_l1vck	leon1cao	hfeg0pnd002	94	digital	parked		2026-12-05 15:42	debug Q&A ncsim SHM probe error
+1796113909256_wqsl4	leon1cao	hfeg0pnd002	59	digital	parked		2026-12-05 15:42	skill-dispatch lp6-regr-debug
+1796005294322_g3xcu	ivyli	hfeg0plg79	59	digital	parked		2026-12-05 15:42	Q&A analyze-script-judge-parse
+1796005266897_urusr	sijialv	hfeg0plg83	93	digital	parked		2026-12-05 15:42	no-user-msg (skill/context)
+1795524821814_3oc2i	jkxu	hfeg0plg97	69	verification	parked		2026-12-05 15:42	sprawling 8-task; U0 vsim_report-generalize extractable for dedicated round
