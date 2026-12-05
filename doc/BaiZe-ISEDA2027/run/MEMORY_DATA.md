@@ -2,20 +2,20 @@
 
 WAITING: 1
 
-> 🔧 **心跳 · 2026-12-06 (R1846, 04:24) — 训练已停(GPU全0%) · 5src TSV active ✅ · D2 prolong(.bin=24.9G,~4.5h,@1.5MB/s,ETA~15.4h)+wholebooks(.bin=25.4G,~4.5h,@1.56MB/s,ETA~8.5h)分词中 · 4/6 D2 done · D2 blend TSV template就绪(11行/prop=1.0✅) · data merge/TSV全部DONE · 运维征询5问已答(R1761) · D2异步运行中→WAITING:1**
+> 🔧 **心跳 · 2026-12-06 (R1847, 04:31) — 训练已停(GPU全0%) · 5src TSV active ✅ · D2 prolong(.bin=25.6G,@1.45MB/s,ETA~16h)+wholebooks(.bin=26.1G,@1.71MB/s,ETA~7.6h)分词中 · 4/6 D2 done · D2 blend TSV template就绪 · data merge/TSV全部DONE · D2异步运行中→WAITING:1**
 
-> **R1846 (2026-12-06 04:24) — 巡检+确认运维征询已闭合**：
+> **R1847 (2026-12-06 04:31) — 常规巡检（全绿，无新动作）**：
 > - 训练已停：8GPU 全 0% / 4 MiB（pretrain 职责）
-> - D2 prolong: PID 991572 alive (elapsed 16313s≈4.5h, RSS 19.4GB), .bin=24.9GB growing @1.5MB/s(10s实测), input=64G/est out~109G, ETA~15.4h
-> - D2 wholebooks: PID 991685 alive (elapsed 16308s≈4.5h, RSS 6.3GB), .bin=25.4GB growing @1.56MB/s(10s实测), input=43G/est out~73G, ETA~8.5h
-> - 4/6 D2 done（全有 .bin/.idx/.json/.done ✅）: longalign(153.7M tok) · nextlong(4.32B tok) · synth_retrieval(636.2M tok) · mixcontext(9.19B tok)
-> - D2 blend TSV template 就绪：`configs/blend_d2_template.tsv`（11 data lines, prop=1.000000 ✅, 长文档45%+合成检索20%+D1保留20%+短PT10%+长指令5%）；prolong+wholebooks token数待完成回填
+> - D2 prolong: PID 991572 alive (elapsed 16722s≈4.6h, RSS 16.6GB), .bin=25.58GB growing @1.45MB/s(10s实测), input=64G/est out~109G, ETA~16h
+> - D2 wholebooks: PID 991685 alive (elapsed 16717s≈4.6h, RSS 5.5GB), .bin=26.11GB growing @1.71MB/s(10s实测), input=43G/est out~73G, ETA~7.6h
+> - 4/6 D2 done ✅: longalign(153.7M tok) · nextlong(4.32B tok) · synth_retrieval(636.2M tok) · mixcontext(9.19B tok)
+> - D2 blend TSV template 就绪：`configs/blend_d2_template.tsv`（11 data lines, prop=1.0 ✅）
 > - 5src TSV active ✅（50 shard / 5 source / 4:4:2, 未回退）
-> - 运维征询5问已闭合（R1761, daily-memories-data/2026-12-05.md）：①math merge DONE ②7src TSV deployed+verified ③7src FAIL(11/11>7.4s)→code merge触发→DONE→5src部署 ④web不需合 ⑤部署交接无异议
-> - 用户令(12-05 20:1x)已执行：data已接管merge职责 · code merge DONE · 5src TSV deployed · auto_deploy未改(协调pretrain)
-> - Anon=32.8G/MemAvail=1.85T/Cached=1.21T · SwapFree=471M · /nas_user 25T avail(79%) · 系统全绿
+> - math merge DONE(12-05 18:38) · code merge DONE(12-05 23:26) · 运维征询5问已闭合(R1761)
+> - 用户令(12-05 20:1x)已执行：data已接管merge职责 · 5src TSV deployed · auto_deploy未改(协调pretrain)
+> - Anon=30.2G/MemAvail=1.85T/Cached=1.21T · SwapFree=471M · /nas_user 25T avail(79%) · 系统全绿
 > - data 侧无阻塞；D2 完成后回填 token 数 + gen_blend --verify + 部署
-> - **设 WAITING:1**：D2 异步分词 running（ETA~8.5-15.4h，30min 后再巡检）
+> - **设 WAITING:1**：D2 异步分词 running（ETA~7.6-16h，30min 后再巡检）
 
 > 📦 R1844~R1845 心跳 已归档 → 本轮（巡检全绿 + 运维征询确认闭合 + 用户令确认执行完毕）
 
