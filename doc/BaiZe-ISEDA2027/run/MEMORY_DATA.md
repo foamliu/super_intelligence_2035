@@ -1,8 +1,8 @@
 # MEMORY_DATA.md — BaiZe 正式训练数据准备 · 运行时状态
 
-WAITING: 0
+WAITING: 1
 
-> 🔧 **心跳 · 2026-12-05 (R1734, 16:34) — MATH MERGE ~30%@286MB/s ETA~18:20 · s000-s002 DONE+verified · s003 IN PROGRESS(1st bin copying) · 4/10 bins on disk · code merge fallback script+5src TSV READY · 7src TSV paths validated(6/7 complete) · S2 stopped(ckpt iter_410000) · WAITING:0**
+> 🔧 **心跳 · 2026-12-05 (R1735, 16:38) — MATH MERGE s000-s002 DONE+verified · s003 IN PROGRESS(2/6 bins, ~110GB/326GB) · 884GB/2.66TB=33% · avg 286MB/s · ETA~18:20 · PID 3842076+3844102 alive · 7src TSV: 6/7 src complete(60 bins), math_combined 4/10 · code merge fallback script+5src TSV READY · S2 stopped(ckpt iter_410000) · WAITING:1(async merge running)**
 
 > **📋 运维征询回复 (R1732, 2026-12-05 16:20) — 7-source 部署进度 + code merge fallback**：
 >
