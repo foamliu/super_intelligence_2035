@@ -1,6 +1,6 @@
 # MEMORY_DATA.md — BaiZe 正式训练数据准备 · 运行时状态
 
-WAITING: 0
+WAITING: 1
 
 > 🔧 **心跳 · 2026-12-05 (R1761, 19:17) — ⛔ 7src FAIL(step 7.97s>7.4s, 11/11 steps above threshold, rising trend) · ✅ CODE MERGE STARTED 19:16:55 (PID 2331997, 30→10 shards, ~3.9TB, ETA ~22:45) · math merge DONE · 7src TSV active · GPUs ALL IDLE · pretrain loop DEAD · 运维征询5问已答(见下) · WAITING:0**
 
