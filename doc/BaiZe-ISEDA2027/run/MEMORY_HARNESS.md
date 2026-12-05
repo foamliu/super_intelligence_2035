@@ -112,18 +112,19 @@ WAITING: 0
 
 > ✅ **用户令 · 2026-11-29 08:2x — 跑完 r2 → 妥善保存 → 启动 r3** · ✅ 全闭环（r3 eval 8/8 DONE + 3run HTML + r3 tarball + git push 2 commits 00ff819a7f+402b23a1d4）
 >
-> **当前状态 2026-12-06 02:33（wake·589/900·317 patches·153 infra·9 arms running(0-8)·arm8 RESTARTED after dead 78min·ETA 9×1×100 ~18:00 Sun）**
+> **当前状态 2026-12-06 03:02（wake·592/900·329 patches·152 infra·ALL 9 arms running·arm3+arm8 RESTARTED·429 high but proxy retrying·ETA 9×1×100 ~18:00 Sun）**
 > **用户令 20:1x 生效**: 优先级改为 9×1×100(=900)→9×1×200(=1800)→9×1×500(=4500)，逐级推进。当前目标=**9×1×100**。
-> **Progress (02:33)**: 589/900 (317 patches, 153 infra). arm0=62(34p,11inf,need38)·arm1=45(27p,7inf,need55)·arm2=119(25p,87inf,PAST100·still running)·arm3=48(29p,9inf,need52)·arm4=50(35p,7inf,need50)·arm5=55(29p,7inf,need45)·arm6=51(30p,7inf,need49)·arm7=50(30p,8inf,need50)·arm8=109(78p,10inf,PAST100·RESTARTED at 02:33 after dead since 01:15·PID1523230·422 pending). Remaining=311 to reach 100/arm. ~20 inst/h. ETA ~18:00 Sun. **FEASIBLE before Monday**.
-> **arm8 RESTARTED**: cline-patched predict died ~01:15 (silent exit rc=0). Restarted via `launch_ablation_9way.sh run1 8` at 02:33, PID=1523230, 422 pending. Confirmed running.
-> **arm2**: 119 total but 87 infra (80 blocked + 7 infra, git-fetch-timeout from before 01:40 relaunch). Still running, producing real predictions. Will need infra rerun after completion.
+> **Progress (03:02)**: 592/900 (329 patches, 152 infra). arm0=62(36p,11inf,need38)·arm1=45(28p,7inf,need55)·arm2=119(26p,86inf,PAST100·still running)·arm3=48(29p,9inf,RESTARTED 03:01 PID3543193·need52)·arm4=53(38p,7inf,need47)·arm5=55(30p,7inf,need45)·arm6=51(31p,7inf,need49)·arm7=50(31p,8inf,need50)·arm8=109(80p,10inf,PAST100·RESTARTED 03:02 PID3553859·420 pending). Remaining=308 to reach 100/arm. ~20 inst/h. ETA ~18:00 Sun. **FEASIBLE before Monday**.
+> **arm3 RESTARTED**: zhulong none agentic medium predict died ~02:32 (last log). Restarted at 03:01 PID=3543193, 471 pending.
+> **arm8 RESTARTED (2nd time)**: cline-patched predict died ~02:43 (silent exit rc=0 after no-patch×2). Restarted at 03:02 PID=3553859, 420 pending. Need to monitor for repeated silent exits.
+> **arm2**: 119 total but 86 infra (git-fetch-timeout from before 01:40 relaunch). Still running, producing real predictions. Will need infra rerun after completion.
 > **arm8 eval DONE (partial)**: resolved=47/78=60.3% Pass@1 (0 infra). arm2 eval partial: 11/23=47.8% (needs RE-EVAL after more patches).
 > **Sentinel HEALTHY**: loop PID3395129·sentinel PID3263625·gw_proxy 9090(glm-5.2)+9100(deepseek-v4-flash) both UP·fail_count=0·breaker_trips=0.
-> **429 (9100)**: ~97% in last 500 gw_proxy_9100 log lines. gw_proxy retries 5x. Arms still producing ~20 pred/h. Not blocking but throttling throughput.
+> **429 (9100)**: High rate (17K+ 429 lines in log) BUT proxy retry logic working: 769 successful API calls in last 10 min. Throughput ~20 pred/h. Not blocking but throttling.
 > **9-way eval watcher**: PID1224098 alive. arm2+arm8 eval done. Will eval remaining 7 arms as predict completes.
-> **PLAN**: ①Monitor 9 arms→stop each at 100 total→rerun arm2's 87 infra ②Re-eval arm2 ③Eval remaining 7 arms via watcher ④9×1×100 ablation report ⑤If time→9×1×200.
-> **System health**: load 12.8/224·shm 2%✅·disk /nas_train 88%(25T free)✅·All nice19. 0 torchrun on .29 (pretrain stopped per 12-05 user order).
-> **next wake**: monitor arm progress·stop arms at 100 total→merge+eval·rerun arm2 infra·consider per-arm gw_proxy if 429 persists — WAITING=0
+> **PLAN**: ①Monitor 9 arms→stop each at 100 total→rerun arm2's 86 infra ②Re-eval arm2 ③Eval remaining 7 arms via watcher ④9×1×100 ablation report ⑤If time→9×1×200.
+> **System health**: load 11.8/224·mem avail 1948G✅·disk /nas_train 25T free✅·All nice19. 0 torchrun on .29 (pretrain stopped per 12-05 user order).
+> **next wake**: monitor arm progress·watch arm8 for repeated silent exits·stop arms at 100 total→merge+eval·rerun arm2 infra — WAITING=0
 
 > 📦 23:14/14:29/14:26/14:20/14:16/14:11/14:06/13:57/13:49/13:39/13:34/13:31/12:37/12:33/12:27/12:25/12:19/12:04/10:42/10:24/10:16/09:57/09:00/08:52/08:44/08:36/08:28/08:22/08:11/08:04/07:49/07:43/07:30/07:24/07:05/06:58/06:37/06:32/06:10/05:57/05:49/05:34/05:29/05:18/04:50/04:38/04:33/04:24/04:17/04:01/03:53/03:47/03:38/03:29/03:17/03:04/02:52/02:22/02:14/01:52/01:37/01:29/01:23/00:24/23:53/23:32/23:11/23:02/22:56/22:36/22:32/22:10/21:42/21:38/21:29/21:18/20:40/20:30/20:25/18:46/18:37/18:13/17:49/17:42/17:33/17:27/16:50/16:21/16:06/15:55/15:31/14:13/12:31/11:20/10:42/10:37/10:12 心跳已归档 → daily-memories-harness/2026-12-03.md + 2026-12-04.md + 2026-12-05.md
 >
