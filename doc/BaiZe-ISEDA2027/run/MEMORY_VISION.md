@@ -1,5 +1,15 @@
 WAITING: 0
 
+> 🚀 wake#1774 2026-12-05 17:4x · **🟡 P2 eval 排障轮（triton autotuner bug）**：
+> **P2 r=64 训练已完成**：10006 steps·loss avg10=0.0573·42min·adapter saved to `sft_p2_r64_adapter/`。
+> **eval 排障**：3次尝试均遇 triton autotuner `TypeError: 'NoneType' object is not a mapping`（`fla/ops/gated_delta_rule/chunk.py`→`triton/runtime/autotuner.py:145`，`current`=None）。所有 VQA 查询返回 500。
+> - 尝试1：`stage3_p2_rank.py --stage eval`（无 env var）→ 500
+> - 尝试2：`FLA_DISABLE_BACKEND_DISPATCH=1` → 仍 500（transformers `hub_kernels.py` 绕过 fla 直调 triton）
+> - 尝试3（**当前运行中**）：`USE_HUB_KERNELS=NO FLA_DISABLE_BACKEND_DISPATCH=1` → VQA server PID3003214 加载中（NFS 慢读 ~150s+）。eval PID3002543 后台等待 server ready（600s timeout）。
+> **根因**：triton 3.2.0 autotuner 在 `fla` gated_delta_rule kernel 的 config pruning 中产生 None config。P0 eval 成功是因为用了已 warm 的 :30001 服务（triton cache 已 populate）。:30006 冷启动触发 autotuner 重新编译 → crash。
+> **下轮计划**：① 查 :30006 server 是否 ready + VQA 是否 200（`USE_HUB_KERNELS=NO` 应禁用 hub kernels 走 PyTorch ref impl ~2.7s/req）；② 若仍 500 → 清 triton cache `rm -rf ~/.triton/cache` 后重试；③ 若仍失败 → patch `triton/runtime/autotuner.py:145` 跳过 None config；④ eval 成功后跑 McNemar A/B（P0 r=16 71.94% vs P2 r=64）。
+> **git**：本轮仅更新 MEMORY + daily。**WAITING: 0**（eval 后台运行·下轮查结果）。
+
 > 🚀 wake#1773 2026-12-05 16:51 · **🔵 P2 训练监控轮**：PID2897077 alive·28min·GPU6 84%·step4250/10006·0.28s/step·ETA~27min。loss avg10~0.039（健康·偶有尖峰已回落）。GPU4/5/7 free·:30001/30003 DOWN。无新工作·训练完成后下轮跑 `python stage3_p2_rank.py --stage eval`（自启 :30006·3run·120题·check.py·cheat=0）→ McNemar A/B（P0 r=16 vs P2 r=64）。
 
 > 🚀 wake#1772 2026-12-05 17:0x · **🔵 P2 训练监控轮**：PID2897077 alive·22min·GPU6 90%·step2750/10006·0.29s/step·ETA~35min。loss avg10~0.085（step2700 单步 0.4003 偶发尖峰·已回落·r=64 较 r=16 噪声略大属预期）。GPU4/5/7 free·:30001/30003 DOWN。无新工作·训练完成后下轮跑 eval。
