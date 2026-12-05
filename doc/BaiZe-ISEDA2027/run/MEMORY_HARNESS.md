@@ -229,16 +229,16 @@ WAITING: 0
 
 ## 📊 进度快照
 
-PHASE:        9way消融 run1·9×1×100 RUNNING·527/900 done(58.6%)·8 arms predicting+arm8 STOPPED&EVAL DONE(48 resolved)·429 storm on 9100(all arms share)·ETA ~18:00 Sun
-已完成:       arm8 STOPPED(eval:48 resolved)·sentinel+gw_proxy self-heal running·stop_arms_loop running(PID1959943)·watcher running(PID1224098)
-当前动作:     8 arms predicting(arm0=62·arm1=51·arm2=29·arm3=48·arm4=58·arm5=57·arm6=56·arm7=57 done)·ALL arms on gw_proxy 9100(100% 429 in last 100 lines,retries absorb some)·throughput 14 files/30min=28 files/h·arm2 slowest(29/100,stuck on astropy-7166 ~29min,timeout 30min imminent)·watcher bug: keeps re-evaling arm2 partial(26 instances,evaled 12/14)but eval JSON missing each time,not critical
+PHASE:        9way消融 run1·9×1×100 RUNNING·475 files on disk/900(52.8%)·536 done in progress JSON·8 arms predicting+arm8 STOPPED&EVAL DONE(48/80 resolved)·429 storm on 9100(retries absorb)·ETA ~14:15 Sun
+已完成:       arm8 STOPPED(eval:48/80=60% resolved)·sentinel+gw_proxy self-heal running·stop_arms_loop running(PID1959943)·watcher running(PID1224098)
+当前动作:     8 arms predicting(arm0=51files/62done·arm1=45/52·arm2=38/31·arm3=39/50·arm4=53/61·arm5=50/57·arm6=50/57·arm7=49/57)·ALL arms on gw_proxy 9100(deepseek-v4-flash API)·429 retries with 11-30s backoff absorb some·throughput 23 files/30min=46 files/h·watcher temp bug with arm2(self-resolved:predict PID gap caused premature eval attempts,now predict alive again,watcher sleeping normally)
 下一步:       stop_arms_loop auto-stops arms at 100→watcher auto-evals→9×1×100 ablation report→if time→9×1×200
-阻塞:         无·429 storm on 9100 but retries absorbing·ETA ~18:00 Sun
+阻塞:         无·429 storm on 9100 but retries absorbing·ETA ~14:15 Sun
 ERROR_COUNT:  0
   体积: TASK≈32KB / MEMORY≈31KB
   📦 2026-12-01 22:01 ~ 12-05 23:55 心跳已归档 → daily-memories-harness/2026-12-{02,03,04,05,06}.md
 
-  🔔 心跳 2026-12-06 04:53: **9×1×100 RUNNING** — 527/900 done (58.6%) — 8 arms predicting(arm0=62·arm1=51·arm2=29·arm3=48·arm4=58·arm5=57·arm6=56·arm7=57 done)·arm8 STOPPED&EVAL DONE(48 resolved) — **stop_arms_loop PID1959943** running — **watcher PID1224098** alive(bug:re-evaling arm2 partial,not critical) — **429 STORM**: ALL 8 arms on gw_proxy 9100→upstream /v1·100% 429 in last 100 log lines·retries with 16-30s backoff absorb some(arm7 last file@04:54,arm5@04:48)·9090(→/cloud,doubao-pro)idle 0 429 — throughput 14 files/30min=28 files/h — ETA ~18:00 Sun Dec 6 — sentinel: loop PID3395129·sentinel PID3263625·gw_proxy 9090+9100 UP·fail_count=0·breaker_trips=0·loop_count=1 — health: load 32/224✅·mem avail 1251G✅·shm 2%✅·disk 89%✅ — arm2 stuck on astropy-7166(29min,timeout 30min imminent) — **PLAN**: stop_arms_loop auto-stops at 100→watcher auto-evals→9×1×100 ablation report→if time→9×1×200 — WAITING=0
+  🔔 心跳 2026-12-06 05:05: **9×1×100 RUNNING** — 475 files on disk/900 (52.8%) — 536 done in progress JSON — 8 arms predicting(arm0=51f/62d·arm1=45f/52d·arm2=38f/31d·arm3=39f/50d·arm4=53f/61d·arm5=50f/57d·arm6=50f/57d·arm7=49f/57d)·arm8 STOPPED&EVAL DONE(48/80=60%) — **stop_arms_loop PID1959943** running — **watcher PID1224098** alive(sleeping normally,temp arm2 bug self-resolved) — **429 STORM**: gw_proxy 9100→deepseek-v4-flash /v1·100% 429 retries in log·backoff 11-30s·some eventually succeed·9090(→/cloud,doubao-pro)idle 0 429 — throughput 23 files/30min=46 files/h — ETA ~14:15 Sun Dec 6 (425 remaining÷46/h≈9.2h) — sentinel: loop PID3395129·sentinel PID3263625·gw_proxy 9090+9100 UP·fail_count=0·breaker_trips=0·loop_count=1 — health: load 26/224✅·mem avail 1161G✅·shm 2%✅·disk 4%✅ — **PLAN**: stop_arms_loop auto-stops at 100→watcher auto-evals→9×1×100 ablation report→if time→9×1×200 — WAITING=0
 
 
 
