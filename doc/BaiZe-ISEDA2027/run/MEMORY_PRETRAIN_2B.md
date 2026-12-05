@@ -1,34 +1,20 @@
-WAITING: 1 — **训练已停，等 data math cross-merge 完成（~35%, ETA~18:25）→ 部署 7src TSV → 删 404k-410k → 从 iter_402000 resume**（用户令 2026-12-05，目标 >600k tok/s）。**⚠️ 关键发现：404k-410k 仍在盘，NeMo 会从 410k 自动 resume，必须在启动前删除。**
+WAITING: 1 — **训练已停，等 data math cross-merge 完成后部署 7src TSV → 从 iter_402000 resume**（用户令 2026-12-05，目标 >600k tok/s）。merge 进度 ~35%（shard 003/9 写入中），ETA~18:20。
 
 > 🔴 **2026-12-04 21:30 用户令 · 吞吐实验 6h 窗 · 已结束（mixed FP8 BLOCKED → production 已恢复 #4138）**。TE 2.17.1 assertion 阻断 mixed FP8，blockwise FP8 上限=541k/7.74s。§20 报告已交付（164KB）。
 
-> 📋 **#4165 心跳（16:45）· 训练已停 · 等 data merge · 预检完成 · 7src resume 待命**
+> 📋 **#4164 心跳（16:40）· 训练已停 · 等 data merge · 7src resume 待命**
 >
-> **训练已停（16:45 实测）**：
-> - .12 8 GPU 全空（0% / 0 MiB / ~70W idle）· .29 8 GPU 全空 · MemAvail .29=2.06TB
-> - 无 torchrun/train.sh 进程
+> **训练已停（16:40 实测）**：
+> - .12 8 GPU 全空（0% util / 0 MiB / ~70W idle）· 无 torchrun/train.sh 进程
+> - iter_402000 ckpt ✅（4.2GB, Dec 3 06:00）· 404k-410k 也在盘
+> - .12 MemAvailable=1.88TB（训练停后全释放）
+> - **data math cross-merge 进行中**：PID 3842076 alive (3394s), shard 003/9 写入中 (166GB/326GB), ~35% total, ~286MB/s, ETA~18:20
+> - 7src TSV 未部署 · math_combined/ 有 s000-s002 完整 + s003 部分
 >
-> **预检完成（16:45）**：
-> - ✅ iter_402000 ckpt 完好（4.2GB, Dec 3 06:00）
-> - ⚠️ **iter_404000/406k/408k/410k 仍在盘**（404k=Dec4 20:56, 406k=Dec5 05:28, 408k=Dec5 09:52, 410k=Dec5 14:16）— 均为 120-shard/12src blend 训练产物。**必须在启动前删除**，否则 NeMo auto-resume 从 410k 而非 402k。
-> - ✅ train.sh 就绪（16993B, Dec 4 21:59）· `train.sh s1` → s1.env → BLEND_TSV=`configs/blend_s2_preblend.tsv`
-> - ✅ 7src TSV 模板就绪（`configs/blend_s2_preblend_7src.tsv`: 7 src / 70 shard / web40 code40 math20 ✅）
-> - ✅ 5src TSV fallback 就绪（`configs/blend_s2_preblend_5src.tsv`: 5 src / 50 shard）+ code merge script ready
-> - ⏳ 当前 production TSV = `blend_s2_preblend.tsv` 仍为 120-shard/12src 版 — 等 data merge 完成后替换
-> - ⏳ math_combined/ 有 s000-s002 完整 + s003 写入中（~35% total）
+> **下一步**：① 等 merge 完成（监控 /tmp/s2_math_cross_merge.log + ls *.done）② data 部署 7src TSV ③ 从 iter_402000 resume S2 ④ 50 步冒烟 ⑤ 长跑 ≥2000 步确认 >600k
 >
-> **data math cross-merge**：PID 3842076 alive (3678s), shard 003/9 写入中, ~35%, ~286MB/s, ETA~18:25
->
-> **启动序列（merge 完成后执行）**：
-> 1. 确认 `ls math_combined/*.done` 全齐 + data 部署 7src TSV → `blend_s2_preblend.tsv`
-> 2. **删除 404k-410k**：`rm -rf checkpoints/iter_040{4000,6000} checkpoints/iter_040{8000} checkpoints/iter_0410000`
-> 3. 启动：`setsid bash -lc 'bash /nas_train/app.e0031982/code/baize-llm/scripts/train.sh s1' > /tmp/baize_s1_7src.log 2>&1 < /dev/null &`
-> 4. 50 步冒烟：step ≤7.4s? 0 OOM? 0 NaN? 0 skip?
-> 5. 达标则长跑 ≥2000 步确认，报 avg50 step/tok/s/MemAvail
-> 6. 若 7src 仍 <600k → 继续 code merge → 5src → 重测
->
-> 📦 #4164（16:40, 训练已停+等merge）→ daily-memories/2026-12-05.md
 > 📦 #4163（16:33, 训练已停+等merge）→ daily-memories/2026-12-05.md
+> 📦 #4162（16:20, 训练健康 iter410920 + 四答）→ daily-memories/2026-12-05.md
 
 
 > 📦 **2026-12-03 用户令（安装 torch+TE+blockwise FP8 恢复训练）+ 2026-12-04 用户令（停止调研立即优化吞吐）+ 2026-12-03 运维令（blockwise FP8 内存清理+安全启动）** → 全部已完成，原文归档 daily-memories/2026-12-{03,04,05}.md。**结论**：torch 2.9.0+cu128 / TE 2.17.1+patched / CUDA 12.9 / blockwise FP8 / 从 iter_404000 resume / S2 blend(web40/code40/math20) / fork+nw=8+pw=0+mmap_on+120shard(12src)。production 稳定运行中。
@@ -37,26 +23,23 @@ WAITING: 1 — **训练已停，等 data math cross-merge 完成（~35%, ETA~18:
 >
 > 📦 **2026-12-04 用户令（停止调研立即优化吞吐）+ 2026-12-03 运维令（blockwise FP8 内存清理）+ 2026-12-04 运维令（从 iter_402000 resume·删除污染 ckpt 404k/406k）** → 全部已完成。原文归档 daily-memories/2026-12-{03,04,05}.md。
 
-## 进度快照（#4165 · 2026-12-05 16:45）· WAITING=1
+## 进度快照（#4164 · 2026-12-05 16:40）· WAITING=1
 
-**production 状态**：**训练已停** · 两机 16 GPU 全空 · 等 data math merge → 7src TSV → 删 404k-410k → 从 iter_402000 resume
+**production 状态**：**训练已停** · 两机 16 GPU 全空 · 等 data math merge → 7src TSV → 从 iter_402000 resume
 
-**实测（16:45）**：
-- .12 8 GPU 0% / 0 MiB · .29 8 GPU 0% / 0 MiB · MemAvail .29=2.06TB · 无训练进程
-- iter_402000 ckpt ✅（4.2GB, Dec 3 06:00）
-- ⚠️ iter_404000/406k/408k/410k 仍在盘（120-shard/12src 产物）— 启动前必须删
-- 7src TSV 模板 ✅（`configs/blend_s2_preblend_7src.tsv`）· 5src fallback ✅
-- data math cross-merge：PID 3842076 alive (3678s), shard 003/9, ~35%, ETA~18:25
-- math_combined/ 有 s000-s002 完整 + s003 写入中
-
-**预检完成**：ckpt ✅ / train.sh ✅ / 7src TSV ✅ / 5src fallback ✅ / GPU idle ✅ / ⚠️ 404k-410k 待删
+**实测（16:40）**：
+- .12 8 GPU 0% / 0 MiB / ~70W idle · 无训练进程
+- iter_402000 ckpt ✅（4.2GB）· 404k-410k 也在盘
+- .12 MemAvail=1.88TB（训练停后全释放）
+- data math cross-merge：PID 3842076 alive (3394s), shard 003/9 写入中, ~35%, ~286MB/s, ETA~18:20
+- 7src TSV 未部署 · math_combined/ 有 s000-s002 完整 + s003 部分
 
 **活跃任务**：
 1. **等 data merge 完成**（用户令 2026-12-05，目标 >600k tok/s）
 2. **589k 吞吐实验**：四答已回（#4161），被 600k 路线覆盖优先，待 7src 结果再定是否需调参
 3. **看护**：训练已停，监控 merge 进度
 
-**下一步**：① 监控 merge 完成 ② 确认 data 部署 7src TSV ③ 删 404k-410k ④ `train.sh s1` 启动 ⑤ 50 步冒烟 ⑥ 长跑 ≥2000 步确认 >600k
+**下一步**：① 监控 merge（/tmp/s2_math_cross_merge.log + ls *.done）② merge 完成后等 data 部署 7src TSV ③ 从 iter_402000 resume S2 ④ 50 步冒烟 ⑤ 长跑 ≥2000 步确认 >600k
 
 **报告**：§20 ✅（report_pretrain_throughput_600k_zh.html 164KB）· L1 报告 report_pretrain_llamacpp_scaling_zh.html
 **体积**：MEMORY 9.4KB < 32KB ✅（本轮归档 #4085~#4150 + 旧令块 + 600k 调研全文）
