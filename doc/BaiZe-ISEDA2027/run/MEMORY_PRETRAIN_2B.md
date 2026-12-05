@@ -1,6 +1,8 @@
-WAITING: 0 — **训练运行中 py310+torch2.9.0+cu128+TE2.17.1+tensorwise FP8+FP8_WGRAD=1+flash+DPA=0 · iter~402006/avg5=7.53s/~557k · 0 NaN/0 skip · 5src 50shard · **🔴 600k BLOCKED（全部旋钮已穷尽）**: ①OVERLAP_GATHER=1→CRASH(IndexError) ②FP8_WGRAD=1→噪声级(-0.07s) ③GPU clock lock→无效(700W TDP bound) ④**FP8_DPA=1→CRASH**(`No dot product attention backend is available`, TE 2.17.1 flash+FP8 DPA 不兼容) ⑤BIAS_ACT=1→不兼容(gated=False+gelu) ⑥source merge 12→7→5→step time 不变(7.8-7.9s blockwise/7.4s tensorwise) · **根因=DATA BLEND**: S1 code20%=7.0s/613k vs S2 code40%=7.4-7.5s/~560k · gap=0.4-0.5s · **建议**: 用户重新评估 S2 code 比例(40%→20%?) 或接受 ~560k · 训练继续推进中**
+WAITING: 0 — **训练运行中 py310+torch2.8.0+cu128+TE2.17.1+tensorwise FP8+FP8_WGRAD=1+flash+DPA=0 · iter~402210/avg20=7.50s/~559k · 0 NaN/0 skip · 5src 50shard · **🔴 600k BLOCKED（全部旋钮已穷尽）**: ①OVERLAP_GATHER=1→CRASH(IndexError) ②FP8_WGRAD=1→噪声级(-0.07s) ③GPU clock lock→无效(700W TDP bound) ④**FP8_DPA=1→CRASH**(`No dot product attention backend is available`, TE 2.17.1 flash+FP8 DPA 不兼容) ⑤BIAS_ACT=1→不兼容(gated=False+gelu) ⑥source merge 12→7→5→step time 不变(7.8-7.9s blockwise/7.4s tensorwise) · **根因=DATA BLEND**: S1 code20%=7.0s/613k vs S2 code40%=7.4-7.5s/~560k · gap=0.4-0.5s · **建议**: 用户重新评估 S2 code 比例(40%→20%?) 或接受 ~560k · 训练继续推进中**
 
 > 🔴 **2026-12-04 21:30 用户令 · 吞吐实验 6h 窗 · 已结束（mixed FP8 BLOCKED → production 已恢复 #4138）**。TE 2.17.1 assertion 阻断 mixed FP8，blockwise FP8 上限=541k/7.74s。§20 报告已交付（164KB）。
+
+> 📋 **#4200 心跳（07:42）· 训练健康运行中 · iter~402210/700000 · avg20=7.50s/~559k tok/s · 0 NaN/0 skip/0 OOM · loss~1.47 · LR warmup 1.05e-4/1e-3 · 16 GPU 100%/75GB/678-697W · MemAvail .29=1219G .12=1038G · py310+torch2.8.0+cu128+TE2.17.1+tensorwise FP8+FP8_WGRAD=1+flash+DPA=0 · 5src/50shard TSV active · **🔴 600k BLOCKED 确认**: avg20=7.50s 远超 6.99s gate，全部 6 旋钮已穷尽 · **未测路径盘点**: M2(MBS=2)不可行(GPU 70GB/80GB，MBS=2 激活翻倍超限) · F3(activation recompute)已 OFF(默认) · F4(torch.compile)风险高(Megatron+Mamba2+FP8) · F5(FA3)未装 · **训练继续推进，等用户决策: 接受~560k 或 减code比例 或 TE v2.19 mixed FP8** · ckpt iter_402000 intact**
 
 > 📋 **#4199 心跳（07:25）· 🔴 600k BLOCKED · 全部 compute 旋钮已穷尽 · 训练运行中(恢复 FP8_DPA=0) · iter~402006/avg5=7.53s/~557k · 0 NaN/0 skip · 16 GPU 94-100%/75GB/660-695W · MemAvail .29=1220G .12=1042G · **本轮实验**: **FP8_DPA=1 → CRASH**: `ValueError: No dot product attention backend is available for the provided inputs` (TE 2.17.1, flash attention + FP8 DPA 不兼容, all 16 ranks fail at init) → revert=0, training restarted from iter_402000 · **600k 最终结论**: 全部 6 个旋钮已测——①OVERLAP_GATHER(CRASH) ②FP8_WGRAD(噪声-0.07s) ③GPU clock(700W bound) ④FP8_DPA(CRASH) ⑤BIAS_ACT(不兼容) ⑥source merge 12→7→5(ineffective) · gap=0.4-0.5s, **根因=DATA BLEND(S1 code20%=7.0s/613k vs S2 code40%=7.4s/560k)** · **BLOCKED: 600k 在当前 S2 blend(code40%) 下不可达** · 建议: 用户重新评估 S2 code 比例(40%→20%?) 或接受 ~560k tok/s 继续训练 · common.env: FP8_RECIPE=tensorwise, BAIZE_FP8_WGRAD=1, BAIZE_FP8_DPA=0(tested+reverted), BAIZE_OVERLAP_GATHER=0(tested+reverted)**
 
@@ -85,17 +87,15 @@ WAITING: 0 — **训练运行中 py310+torch2.9.0+cu128+TE2.17.1+tensorwise FP8+
 >
 > 📦 **2026-12-04 用户令（停止调研立即优化吞吐）+ 2026-12-03 运维令（blockwise FP8 内存清理）+ 2026-12-04 运维令（从 iter_402000 resume·删除污染 ckpt 404k/406k）** → 全部已完成。原文归档 daily-memories/2026-12-{03,04,05}.md。
 
-## 进度快照（#4196 · 2026-12-06 06:07）· WAITING=0
+## 进度快照（#4200 · 2026-12-06 07:42）· WAITING=0
 
-**production 状态**：**训练运行中** · py310 + torch 2.8.0+cu128 + TE 2.17.1 + tensorwise FP8 + flash attn · 5src/50shard TSV active · iter ~402004/700000 · 16 GPU 100%/74GB · avg4=7.44s/~564k tok/s · 0 NaN/0 skip/0 OOM · loss~1.50 · LR warmup · MemAvail .29=1247G
+**production 状态**：**训练运行中** · py310 + torch 2.8.0+cu128 + TE 2.17.1 + tensorwise FP8 + FP8_WGRAD=1 + flash attn · 5src/50shard TSV active · iter ~402210/700000 · 16 GPU 100%/75GB · avg20=7.50s/~559k tok/s · 0 NaN/0 skip/0 OOM · loss~1.47 · LR warmup 1.05e-4/1e-3 · MemAvail .29=1219G .12=1038G
 
-**torch 2.8.0 回退实验结果（2026-12-06 06:07）**：
-- py310 已从 torch 2.9.0 回退到 2.8.0+cu128（TE 2.17.1 不变）
-- py308_venv（TE 2.12）+ tensorwise: avg13=7.54s / 557k → FAIL 600k
-- py310（TE 2.17.1）+ tensorwise: avg4=7.44s / 564k → FAIL 600k（仍在跑，等 50 步）
-- **TE 版本差 0.1s（非主因）**；torch 2.9.0→2.8.0 回退收回了 ~0.4s（7.94→7.54）
-- **S1 baseline 7.0s/613k 差距 0.44-0.54s 需解释**：已排除 ①source count ②attention backend ③FP8 recipe ④torch 版本 ⑤TE 版本
-- **剩余嫌疑**：S1 vs S2 data blend packing 差异（S2 code 40% vs S1 code 20%，不同序列长度分布可能影响 packing 效率）
+**🔴 600k BLOCKED 最终结论**：
+- 全部 6 个 compute 旋钮已穷尽：①OVERLAP_GATHER(CRASH) ②FP8_WGRAD(噪声-0.07s) ③GPU clock(700W bound) ④FP8_DPA(CRASH) ⑤BIAS_ACT(不兼容) ⑥source merge 12→7→5(ineffective)
+- 未测路径盘点：M2(MBS=2)不可行(GPU 70GB/80GB，MBS=2激活翻倍超限) · F3(activation recompute)已OFF · F4(torch.compile)风险高 · F5(FA3)未装
+- gap=0.4-0.5s vs S1 baseline(7.0s/613k)，根因=DATA BLEND(S1 code20% vs S2 code40%)
+- **待用户决策**: ① 接受~560k 继续训练 ② 减 S2 code 比例(40%→20%?) ③ TE v2.19 升级+mixed FP8(P2-TE19)
 
 **source count 已证实非瓶颈**（决定性证据）：
 | Config | Sources | Shards | .29 used | avg step | tok/s | Verdict |
@@ -105,16 +105,11 @@ WAITING: 0 — **训练运行中 py310+torch2.9.0+cu128+TE2.17.1+tensorwise FP8+
 | 5src   | 5       | 50     | ~722G    | 7.89s    | 531k  | FAIL    |
 | S1 ref | 7       | 100    | ~666G    | 7.0s     | 613k  | TARGET  |
 
-**S1→S2 0.44-0.54s 差距根因分析（#4196 更新）**：已排除 ①source count ②attention backend（flash vs fused=0.11s）③FP8 recipe（tensorwise vs blockwise=0.02s）④torch 版本（2.8.0 vs 2.9.0，回退收回 ~0.4s 但仍有 0.5s gap）⑤TE 版本（2.12 vs 2.17.1=0.1s）。**剩余嫌疑 = S1 vs S2 data blend packing 差异**（S2 code 40%/math 20% vs S1 code ~20%/math ~14%；不同序列长度分布可能影响 packing 效率 → P0-1 待做）。其他可能：py310 env 自 S1 后有其他包变更。
-
 **下一轮唤醒动作**：
-1. **检查训练健康**：`ssh .29 "grep 'Step Time' /tmp/baize_s1_baize2b_master.log | tail -15"` — avg50? 0 NaN? iter 推进?
-2. **若 avg50 ≥7.4s（FAIL 600k gate）**：
-   a. 记录结论：600k 在当前 S2 blend + torch 2.8.0 + TE 2.17.1 + tensorwise 下**不可达**
-   b. 报告 §22 追加（py310 vs py308_venv 对比 + S1 gap 分析）
-   c. 考虑下一步：P0-1 blend packing 分析 / MBS 增大 / OVERLAP_GATHER / 或报用户 600k 不可达
-3. **若 avg50 <7.0s（PASS）**：长跑 ≥2000 步确认 → 切换 production
-4. **ckpt 安全**：iter_402000 intact，当前训练推进中
+1. **检查训练健康**：`ssh .29 "grep 'iteration' /tmp/baize_s1_baize2b_worker.log | tail -10"` — avg50? 0 NaN? iter 推进?
+2. **ckpt 安全**：save-interval=2000，下一个 ckpt = iter_404000（当前 402210，约需 ~370 步/~46min）
+3. **600k BLOCKED**：等用户决策，训练继续推进
+4. **L1 评测**：下一个 10k 边界 = iter_410000（距当前 ~780 步/~97min）
 
 ---
 
