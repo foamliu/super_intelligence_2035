@@ -112,18 +112,18 @@ WAITING: 0
 
 > ✅ **用户令 · 2026-11-29 08:2x — 跑完 r2 → 妥善保存 → 启动 r3** · ✅ 全闭环（r3 eval 8/8 DONE + 3run HTML + r3 tarball + git push 2 commits 00ff819a7f+402b23a1d4）
 >
-> **当前状态 2026-12-06 06:02（wake529·558 done/900(62.0%)·8 arms predicting·arm8 DONE+eval 48/80=60%·429 storm 9100 71% retries absorb·ETA ~12:00 Sun）**
+> **当前状态 2026-12-06 06:17（wake530·569 done/900(63.2%)·8 arms predicting·arm8 DONE+eval 48/80=60%·429 storm 9100 98% retries absorb·ETA ~14:30 Sun）**
 > **用户令 20:1x 生效**: 优先级改为 9×1×100(=900)→9×1×200(=1800)→9×1×500(=4500)，逐级推进。当前目标=**9×1×100**。
-> **Progress (06:02)**: arms 0-7 done=449/800. arm0=65·arm1=54·arm2=37·arm3=52·arm4=65·arm5=57·arm6=57·arm7=61·arm8=109(✅DONE·eval 48/80=60%). Total done=558/900(62.0%)·patch=428(76.7%)·infra=66. Remaining=342 (arms 0-7).
-> **Throughput**: ~73/h. ETA ~4.7h for predict→~10:45 + eval ~80min → ~12:05 Sun Dec 6. Monday deadline comfortably met.
-> **429 STORM**: gw_proxy 9100 last 100 lines 71 are 429 (up from 66). 9090 has 0 429s. Retries absorb → arms still progressing. Per-key rate limit confirmed. Maintaining L1(8 arms×1 worker) — throughput sufficient for Monday.
+> **Progress (06:17)**: arms 0-7 done=460/800. arm0=67·arm1=55·arm2=40·arm3=53·arm4=68·arm5=57·arm6=57·arm7=63·arm8=109(✅DONE·eval 48/80=60%). Total done=569/900(63.2%)·patch=440(77.3%)·infra=5. Remaining=331 (arms 0-7).
+> **Throughput**: ~40/h (down from 73/h@06:02 due to 429 storm worsening). ETA ~8.3h for predict→~14:30 + eval ~80min → ~16:00 Sun Dec 6. Monday deadline still met.
+> **429 STORM**: gw_proxy 9100 last 5000 lines 4898 are 429 (98%). 9090 has 0 429s. Retries absorb → arms still progressing slowly. Per-key rate limit confirmed. All 8 arms share port 9100. Maintaining L1(8 arms×1 worker) — can't go lower without stopping arms.
 > **watcher RACE FIX (05:54)**: killed old watcher→fixed trigger requires `merged_file_exists` OR crash-recovery fallback. No false evals since.
 > **stop_arms_loop**: PID1959943 running (polls every 60s, auto-stops arms at 100 done + merges predictions).
 > **watcher**: PID3285078 running (fixed; auto-evals stopped arms serially via merged-file signal).
 > **Sentinel HEALTHY**: loop PID3395129·gw_proxy 9090+9100 UP·health.jsonl every 60s·fail_count=0·breaker_trips=0·loop_count=1.
 > **PLAN**: ①stop_arms_loop auto-stops arms at 100 ②watcher auto-evals stopped arms ③9×1×100 ablation report when all done ④If time→9×1×200.
-> **System health**: load 15.6/224✅·mem avail 1250G✅·shm 2%✅·harness procs ~2.2GB total✅·All nice19. No torchrun on .29 (pretrain stopped per 12-05 user order).
-> **next wake**: monitor arm progress·check arms reaching 100→merged→watcher evals·check /nas_train disk — WAITING=0
+> **System health**: load 26/224✅·mem avail 1222G✅·shm 2%✅·disk /nas_train 89%(25T free)⚠️monitor·All nice19. No torchrun on .29 (pretrain stopped per 12-05 user order).
+> **next wake**: monitor arm progress·check arms reaching 100→merged→watcher evals·monitor 429 rate & disk — WAITING=0
 
 > 📦 23:14/14:29/14:26/14:20/14:16/14:11/14:06/13:57/13:49/13:39/13:34/13:31/12:37/12:33/12:27/12:25/12:19/12:04/10:42/10:24/10:16/09:57/09:00/08:52/08:44/08:36/08:28/08:22/08:11/08:04/07:49/07:43/07:30/07:24/07:05/06:58/06:37/06:32/06:10/05:57/05:49/05:34/05:29/05:18/04:50/04:38/04:33/04:24/04:17/04:01/03:53/03:47/03:38/03:29/03:17/03:04/02:52/02:22/02:14/01:52/01:37/01:29/01:23/00:24/23:53/23:32/23:11/23:02/22:56/22:36/22:32/22:10/21:42/21:38/21:29/21:18/20:40/20:30/20:25/18:46/18:37/18:13/17:49/17:42/17:33/17:27/16:50/16:21/16:06/15:55/15:31/14:13/12:31/11:20/10:42/10:37/10:12 心跳已归档 → daily-memories-harness/2026-12-03.md + 2026-12-04.md + 2026-12-05.md
 >
