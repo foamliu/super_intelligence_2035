@@ -32,106 +32,15 @@ WAITING: 0
 >
 > **状态**：MCP :18888 UP ✅ / RAG :9003 UP ✅ / Qwen3.8-27B :8099 UP ✅ / GLM-4-9B serve 启动中(D-state) / 隧道 DOWN / eval BLOCKED(隧道)。模型下载全完成(Qwen4✅+GLM-4-9B✅)。主线阻塞 pretrain ckpt ETA≈2026-12-25。未碰 GPU0-3/6 / 未 kill 别线。
 
-> 🔴 **wake918（2026-12-05 18:2x · 全部 infra blocker 持续 · GLM-4-9B 下载确认完成 ✅ · MCP 启动卡 D-state · vLLM import 超时 · eval BLOCKED）**：
-> **本轮目标**：继续执行 2026-12-05 16:5x 用户令「扩展 survey：加大模型 + 自选优秀 agentic 模型」。
->
-> **本轮进展**：
-> 1. **Qwen4 vLLM serve (PID3022680) DEAD** — D-state(NFS I/O wait) 544s 后死亡，模型从未加载(GPU4=8GB 仅 RAG, GPU5=0MiB)。根因=系统 load avg=176/128 cores，root SGLang 4×scheduler(75-108% CPU each) + NFS kworker I/O 竞争致 vLLM import 卡 D-state。
-> 2. **MCP :18888 启动失败 DEAD** — `.venv/bin/python main.py` 同样卡 NFS import D-state 后退出，log 空。load avg 176 下 NFS Python import 不可行。
-> 3. **隧道 :3333 仍 DOWN**（Connection refused）— 需运维从 Windows 11 侧运行 `tunnel.ps1` 重启中继。沙盒端口 8664/8665/8653/8669 全 CLOSED。
-> 4. **GLM-4-9B 下载进展**（PID3023558 alive, 724s）— 8/10 safetensors, 16GB。预计即将完成。
-> 5. **RAG :9003 UP ✅**（PID2987600, GPU4 8GB）；**Qwen3.8-27B :8099 UP**（root SGLang TP4 GPU0-3）。
-> 6. **GPU 现状**：GPU0-3=root SGLang(44GB/卡, 0% util) / GPU4=RAG(8GB) / GPU5=空(0MiB) / GPU6=vision(4MiB) / GPU7=空(0MiB)。
->
-> **infra blocker 清单**（eval 无法执行的根因）：
-> - 🔴 系统 load avg=176 → NFS I/O 极慢 → vLLM/MCP Python import 卡 D-state 死亡
-> - 🔴 隧道 :3333 DOWN → 沙盒 run_code 不可用 → eval Pass@1 全 0%(infra)
-> - 🔴 MCP :18888 DOWN → cline 无 MCP 工具(search_apis/get_api_details/run_code)
->
-> **下一步**：
-> ① 等系统负载降低(root SGLang 闲置? 0% GPU util 但 75-108% CPU) → 重启 Qwen4 vLLM serve + MCP
-> ② 🔴 需运维从 Windows 11 重启隧道(`.\tunnel.ps1`) → 沙盒端口恢复
-> ③ GLM-4-9B 下载完成 → 等 load 降低后 serve
-> ④ MCP+隧道+serve 就绪后 → Qwen4/Qwen3.8-27B/GLM-4-9B 各 1-run eval
-> ⑤ 全部完成后更新 `reports/report_model_survey_zh.html`
->
-> **状态**：Qwen4 vLLM serve DEAD / MCP DEAD / 隧道 DOWN / RAG UP / GLM-4-9B 下载 8/10 / eval BLOCKED。主线阻塞 pretrain ckpt ETA≈2026-12-25。未碰 GPU0-3/6 / 未 kill 别线。
+> 📦 **wake918（2026-12-05 18:2x · MCP/vLLM 卡 D-state load=170 · 被 wake919 取代）**→ 原文见 daily-memories-posttrain/2026-12-05.md。**要点**：GLM-4-9B+Qwen4 下载全完成✅；MCP+vLLM import 卡 D-state(load=170)；隧道 DOWN。**wake919 已恢复 MCP**。
 
-> 🔴 **wake916（2026-12-05 18:0x · Qwen4 下载完成+vLLM serve 启动中(D-state 慢) · RAG :9003 UP · GLM-4-9B 下载中 · MCP/隧道仍 DOWN · eval BLOCKED）**：
-> **本轮目标**：继续执行 2026-12-05 16:5x 用户令「扩展 survey：加大模型 + 自选优秀 agentic 模型」。
->
-> **本轮进展**：
-> 1. **RAG :9003 已 UP ✅**（PID2987600, executor_ready=true, 14019 docs, GPU4 8GB）。wake915 启动成功。
-> 2. **Qwen4-35B-A3B-FP8 下载完成 ✅**（33/33 safetensors, 57GB, config=qwen4_moe/fp8, PID2957946 已退出）。
-> 3. **Qwen4 vLLM serve 启动中**（PID3022680, TP=2 GPU4+5, port :8095, `--gpu-memory-utilization 0.75 --max-model-len 32768 --tool-call-parser hermes`）——但系统 load avg=166（root SGLang TP4 + deepseek-harness node + kworker NFS I/O）致 vLLM import 卡 D-state 158s+ 无 log 输出。**仍在后台运行，等负载降低后会加载**。
-> 4. **GLM-4-9B 下载重启**（PID3023558, 需 https_proxy=http://172.19.92.25:13128, 首次无 proxy 失败 "Network is unreachable"）。当前 7/24 文件下载中。
-> 5. **MCP :18888 启动失败**——`.venv/bin/python main.py` 在 load avg 166 下卡 D-state (NFS RPC wait) 后退出。需等系统负载降低后重试。
-> 6. **隧道 :3333 仍 DOWN**（Connection refused）——需运维从 Windows 11 侧运行 `tunnel.ps1` 重启中继，.17 侧无法修复。沙盒端口 8664/8665/8653/8669 全 CLOSED。直接 SSH 36.15:22 = timeout（防火墙挡）。
-> 7. **Qwen3.8-27B 已在 root SGLang :8099**（TP4, GPU0-3, `qwen3.8-27b`），可直接消费 API 评测。
->
-> **infra blocker 清单**（eval 无法执行的根因）：
-> - 🔴 隧道 :3333 DOWN → 沙盒 run_code 不可用 → run_eval.py 无法执行生成代码 → Pass@1 全 0%（infra）
-> - 🔴 MCP :18888 DOWN → cline 无 MCP 工具（search_apis/get_api_details/run_code 全不可用）→ codegen 无法正常工作
-> - 🟡 系统 load avg=166 → NFS I/O 极慢 → vLLM/MCP 启动卡 D-state
->
-> **下一步**：
-> ① vLLM serve 后台等加载完成 → `curl :8095/v1/models` 验证 B1 → 1-run eval（**需 MCP+隧道先就绪**）
-> ② 等 MCP :18888 可启动（负载降低后）→ `EDA_MCP_PORT=18888 EDA_MCP_TRANSPORT=sse .venv/bin/python main.py`
-> ③ 隧道 :3333 需运维从 Windows 11 重启（`.\tunnel.ps1`）→ 沙盒端口 8664-8669 恢复
-> ④ GLM-4-9B 下载完成 → GPU5（或 GPU7 如 vision 释放）vLLM serve → 1-run eval
-> ⑤ Qwen3.8-27B 用 :8099 直接评测（需 MCP+隧道就绪后）
-> ⑥ 全部完成后更新 `reports/report_model_survey_zh.html`
->
-> **状态**：Qwen4 vLLM serve 后台启动中(PID3022680,D-state,慢) / GLM-4-9B 下载中(PID3023558) / RAG :9003 UP / MCP+隧道 DOWN / eval BLOCKED。主线阻塞 pretrain ckpt ETA≈2026-12-25。未碰 GPU0-3/6 / 未 kill 别线。
+> 📦 **wake916-917（2026-12-05 18:0x-1x · Qwen4 serve DEAD/GLM-4-9B 下载 · 被 wake919 取代）**→ 原文见 daily-memories-posttrain/2026-12-05.md。**要点**：Qwen4 vLLM serve DEAD(D-state 544s)；MCP DEAD；GLM-4-9B 下载完成✅；RAG :9003 UP。**wake919 已恢复 MCP + GLM-4-9B serve 启动中**。
 
-> 📦 **wake914（2026-12-05 17:0x · 扩展 survey 到 4-30B 档 · Qwen3.8-27B 已在 :8099 运行 · Qwen4-35B-A3B-FP8 下载中 · RAG/隧道 DOWN）**：
-> **本轮目标**：执行 2026-12-05 16:5x 用户令「扩展 survey：加大模型 + 自选优秀 agentic 模型」。
->
-> **关键发现**：
-> 1. **Qwen3.8-27B 已在 root SGLang :8099 运行**（`qwen3.8-27b`，TP4，GPU0-3）！无需自己下载/serve，直接用 :8099 endpoint 评测即可（不碰 GPU，仅消费 API）。
-> 2. **Qwen4-35B-A3B** 存在 FP8 版本 `Qwen/Qwen4-35B-A3B-FP8`（~35GB，单卡 A40 可跑）。已启动下载到 `/nas_data/app.e0031982/models/Qwen4-35B-A3B-FP8`（PID2957946，background）。
-> 3. **RAG :9003 启动失败**：系统负载 load avg=178（vision 训练 + NFS I/O），RAG embedding 模型加载超时。
-> 4. **隧道 :3333 DOWN**：dual-nix-tunnel 需 Windows 11 中继启动，无法从 .17 侧重启。
-> 5. **GPU 4-5/7 全空**（0 MiB），GPU6=vision（15.8GB, 77% util）。
->
-> **自选模型选型（4-30B 档 · agentic/tool-calling 最强）**：
-> | # | 模型 | HF ID | 参数 | 选型理由 |
-> |:--|:--|:--|:--|:--|
-> | 1 | GLM-4-9B-Chat | `zai-org/glm-4-9b-chat` | 9B | BFCL 9B 档 top performer；中文+工具调用强；~18GB FP16 单卡可跑 |
-> | 2 | Qwen2.5-Coder-14B-Instruct | `Qwen/Qwen2.5-Coder-14B-Instruct` | 14B | 代码生成+工具调用专精；EDA 脚本任务核心能力；~28GB FP16 单卡可跑 |
-> | 3 | Mistral-Small-3.2-24B-Instruct-2506 | `mistralai/Mistral-Small-3.2-24B-Instruct-2506` | 24B | Mistral 最新 small，agentic benchmark 强；~48GB 需 TP=2 或 FP8 |
-> | 4 | Devstral-Small-2-24B-Instruct-2512 | `mistralai/Devstral-Small-2-24B-Instruct-2512` | 24B | coding 专精变体，SWE-bench 强；EDA 脚本可能受益 |
->
-> **下一步**：
-> ① 等 Qwen4-35B-A3B-FP8 下载完成 → GPU4 vLLM serve → 1-run eval
-> ② Qwen3.8-27B 用 :8099 直接评测（需先恢复 RAG :9003 + 隧道）
-> ③ 下载自选模型（GLM-4-9B / Qwen2.5-Coder-14B 优先，单卡可跑）
-> ④ RAG :9003 需等系统负载降低后重启；隧道需运维从 Windows 侧重启
-> ⑤ 全部完成后更新 `reports/report_model_survey_zh.html`
->
-> **状态**：Qwen4-35B-A3B-FP8 下载中（background）；RAG/隧道 DOWN；全部 posttrain serve DOWN。主线阻塞 pretrain ckpt ETA≈2026-12-25。未碰 GPU0-3/6 / 未 kill 别线。
+> 📦 **wake914（2026-12-05 17:0x · 扩展 survey 到 4-30B 档 · 自选模型选型 · 被 wake919 取代）**→ 原文见 daily-memories-posttrain/2026-12-05.md。**要点**：Qwen3.8-27B 在 root :8099（可消费 API）；Qwen4-35B-A3B-FP8 下载启动。**自选模型**：GLM-4-9B-Chat(9B) / Qwen2.5-Coder-14B(14B) / Mistral-Small-3.2-24B(24B) / Devstral-Small-2-24B(24B)。GLM-4-9B+Qwen4 下载已完成✅。
 
-> 🔴 **wake913（2026-12-05 16:3x · Phi-4-mini parser 修复尝试受阻 · 系统负载过高 NFS I/O 瓶颈）**：
-> **本轮目标**：修复 Phi-4-mini parser 并重跑 1-run survey。**发现**：v3 日志确认之前用的是 `hermes` parser（非 `phi4_mini_json`），serve 本身正常(HTTP 200)但 158/158 全 timeout(completion="pass"占位, 0 scripts assembled)。根因=模型 tool call 格式与 parser 不匹配 → cline 收不到有效 tool_calls → 每题 2500s 超时。
-> **修复尝试**：用正确 parser `phi4_mini_json` 在 GPU7:8095 起 vLLM serve。**受阻**：系统负载极高(load avg 184, vision stage3_p2_rank.py 481% CPU + kworker NFS I/O)，vLLM 进程卡 D-state 2分40秒仍未加载模型(GPU7=0MiB, log=0 bytes)。已 kill 退出。
-> **结论**：Phi-4-mini rerun 需等系统负载降低(vision 训练完成)后重试。当前 survey 已实质完成(Qwen3-4B=15.82% 唯一竞争力模型, Phi4/Granite=infra-confounded 0%, LFM2=SKIP)。汇总报告 `reports/report_small_model_survey_zh.html` 已交付。
-> **状态**：全部 serve DOWN(GPU4-7空, 仅 GPU6 vision 15.8GB)。无异步任务。主线阻塞 pretrain ckpt ETA≈2026-12-25。未碰 GPU0-3/6 / 未 kill 别线。
+> 📦 **wake912-913（2026-12-05 16:1x-3x · 小模型 survey 盘点+Phi-4-mini parser 修复受阻 · 均已归档）**→ 原文见 daily-memories-posttrain/2026-12-05.md。**要点**：Qwen3-4B=15.82%✅ / Phi-4-mini=0%❌(parser 不兼容) / Granite=0%❌ / LFM2=SKIP；A0 新框架 5-run=39.37%±4.33%(wake911 收口)；A1=2.15%±1.06%；配对 Δ=−37.22pp p=0。汇总报告 `reports/report_small_model_survey_zh.html` 已交付。
 
-> 🔴 **wake912（2026-12-05 16:1x · 小模型 survey 状态盘点：Qwen3-4B=15.82%✅ / Phi-4-mini=全timeout❌ / Granite=0%❌ / LFM2未跑 / 全部 serve 已 DOWN）**：
-> **发现所有异步任务已停止**：GPU 4-7 全空(0 MiB)，端口 8095/8096/8097/8098/9003 全无 LISTEN。无 eval/run_cline 进程在跑。机器 uptime 8 天(无重启)。
->
-> **小模型 survey 结果盘点**（2026-12-01 用户令）：
-> - **Qwen3-4B** ✅ DONE：Pass@1=**15.82%**(25/158)，batch=qwen3_4b_survey_run1_2026_1203_100255，final_report+pertask+summary 均在位(Dec 4 14:47 生成)。**在 4 个 survey 模型中唯一成功**。
-> - **Phi-4-mini** ❌ FAILED：158/158 全 `status=timeout`，completion 全为字面"pass"(无码)。codegen.log(16MB)含 **175 次 HTTP 500** + 413 次 error。根因=phi4_mini_json parser 与 vLLM 0.33.0 不兼容→serve 返回 500→cline 全 timeout。无 final_report.json。**需修 parser 或换 hermes/xml parser 重跑**。
-> - **Granite-4.1-3b** ❌ FAILED：Pass@1=**0.0%**(0/158)，final_report.json 在位但"0 个脚本被组装"（tool calling 格式未被 extractor 识别）。codegen 158 行但 assembly 得 0 可执行脚本。**本轮已生成 `baseline_granite_4_1_3b_survey_run1_pertask.json`+`_summary.json`**（0%结果已落盘）。需 debug tool 格式或换 parser 重跑。
-> - **LFM2-1.2B** ⬜ 未尝试：已下载 `/nas_data/app.e0031982/models/LFM2-1.2B`。非 Transformer 架构，vLLM 可能不支持→可能 SKIP。
->
-> **A0 新框架 5-run=39.37%±4.33%**（wake911 收口，权威 A0）；**A1(Qwen3.5-2B)=2.15%±1.06%**；配对 Δ(A1−A0)=−37.22pp p=0。
->
-> **下一步**：① 重启 base:8098 + RAG:9003 serve（全 DOWN）；② 修 Phi-4-mini parser（phi4_mini_json→试 hermes 或自定义）→重跑 1-run；③ debug Granite tool 格式→重跑；④ 尝试 LFM2（可能 SKIP）；⑤ 全部完成后出 `reports/report_small_model_survey_zh.html`。**主线阻塞 pretrain ckpt ETA≈2026-12-25**。
-> 未碰 GPU0-3/6 / 未 kill 别线 / 未改协议。
-
-> 🔴 **wake909（2026-11-30 09:0x · 执行 2026-11-30 08:4x 用户令「重新用新框架测 A0」· 新框架 A0 5-run 链已起跑）**：用户令=新框架(vLLM0.33.0+cu130+transformers5.20.2+skip_special_tokens=false+minicpm5 parser)重测 A0(MiniCPM5-2B)完整 5-run，替代旧框架 45.06%±3.89% 成权威 A0，消除 N3 caveat，A0-vs-A1 配对用同框架数字。**预注册**（先定后测）：臂=A0_newframework；口径=A0_base_ragfix 同口径(has-RAG :9003+沙盒可达+no_sandbox prompt+cline harness+PreToolUse hook+-p 8 -n+158题+Pass@1+2500s+单trace)，唯一变化=评测框架换新；serve=base:8098(PID1956081,不动)；判据=B1身份四证/B3 judge_sd=0/5-run mean±std/新框架 A0 vs A1 逐题配对(McNemar+paired bootstrap)。**执行**：① B1 验证 `curl :8098`=minicpm5-2b root=/nas_data/.../MiniCPM5-2B ✅ / RAG :9003 ok ✅ / 串行门 CLEAR ✅；② **run1 复用 wake884 A0_calib_nasdata run1=39.2%(62/158)**——该 run 由 `5run_eval.sh --endpoint :8098 --model minicpm5-2b --label A0_calib_nasdata --run 1` 发起，与新框架 A0 5-run 同 serve/同 5run_eval.sh 路径/同评分 benchmark(EDA-Eval-pyAether-158.jsonl,sha1 d6f4b87d)/同口径，仅 label 串不同⇒计算等价作 run1；③ run2-5 新跑。**链脚本** `baize_posttrain_a0_newframework_5run.sh`（setsid PID4027246，LOG=/tmp/baize_posttrain_a0_newframework_5run.log，STATUS=/nas_data/.../posttrain_5run_eval/A0_newframework/.chain_status）已起：STEP1 run1 seeded(0.3924)✅ / STEP2 run2 codegen START(PID4027491 run_cline_script.sh -p 8 -n @:8098)✅。链自动：run2-5 串行门→finalize(`baize_posttrain_a0_finalize_5run.py --label A0_newframework --require-all`,RUN_DIR_ROOT=/nas_data/.../posttrain_5run_eval)→paired compare vs A1(`baseline_A1_qwen35_2b_5run_summary.json`)。**交付物**(落 run/)：`baseline_A0_newframework_run{1..5}_pertask.json`+`baseline_A0_newframework_5run_summary.json`+`baseline_A0_newframework_vs_A1_paired_compare.json`。ETA≈12-20h(4 run×~3-5h)。未碰 GPU0-3/6-7、未 kill 别线、未改协议题面超时-p、未动 serve。**下次唤醒**：查 .chain_status/tail LOG，run2-5 完成则验交付物+收口报告；若链断则续跑。
+> 📦 **wake909（2026-11-30 09:0x · 新框架 A0 5-run 链起跑 · 已收口 wake911）**→ 原文见 daily-memories-posttrain/2026-11-30.md。**结论**：新框架 A0 5-run=39.37%±4.33%（权威 A0），替代旧框架 45.06%±3.89%；A0-vs-A1 配对 Δ=−37.22pp p=0。
 
 
 
