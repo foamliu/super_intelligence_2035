@@ -2,24 +2,24 @@
 
 WAITING: 1
 
-> 🔧 **心跳 · 2026-12-06 (R1877, 07:34) — 训练运行中(8GPU 98-100%/pretrain职责) · D2 prolong+wholebooks分词alive@~1.5+1.7MB/s(长期均值·R1876的6.3/6.9系5s burst) · 5src TSV active · D2异步运行中→设WAITING:1**
+> 🔧 **心跳 · 2026-12-06 (R1878, 07:42) — 训练运行中(8GPU 97-100%/pretrain职责) · D2 prolong+wholebooks分词alive@~1.25+1.42MB/s · 5src TSV active · D2异步运行中→设WAITING:1**
 
-> **R1877 (2026-12-06 07:34) — 巡检（训练运行中·D2持续·系统全绿）**：
-> - 训练（pretrain 职责）：.12 8GPU 98-100%/75GB each · 5src 50shard active
-> - D2 prolong: PID 991572 alive (elapsed 27790s≈7.72h, RSS 23.8GB, pcpu=100%), .bin=41.13GB, est out~109GB, 长期均值~1.55MB/s(R1844→now 3h24m), ETA~12.2h(→~19:50)
-> - D2 wholebooks: PID 991685 alive (elapsed 27785s≈7.72h, RSS 5.7GB, pcpu=99.9%), .bin=42.89GB, est out~73GB, 长期均值~1.66MB/s(R1844→now 3h24m), ETA~5.0h(→~12:35)
-> - ⚠️ 速率修正：R1876 报 6.3/6.9 MB/s 系 5s burst；长期均值(R1844 04:10→07:34) = 1.55/1.66 MB/s，NFS I/O 与训练争用所致
-> - 4/6 D2 done ✅: longalign(153.7M tok/587MB) · nextlong(4.32B tok/17GB) · synth_retrieval(636.2M tok/2.4GB) · mixcontext(9.19B tok/35GB)
+> **R1878 (2026-12-06 07:42) — 巡检（训练运行中·D2持续·系统全绿）**：
+> - 训练（pretrain 职责）：.12 8GPU 97-100%/74-75GB each · 5src 50shard active
+> - D2 prolong: PID 991572 alive (elapsed 28229s≈7.84h, RSS 23.8GB, pcpu=100%), .bin=41.73GB, est out~109GB, rate~1.25MB/s, ETA~15h(→~22:42)
+> - D2 wholebooks: PID 991685 alive (elapsed 28224s≈7.84h, RSS 5.7GB, pcpu=99.9%), .bin=43.57GB, est out~73GB, rate~1.42MB/s, ETA~5.75h(→~13:27)
+> - 4/6 D2 done ✅: longalign(153.7M tok) · nextlong(4.32B tok) · synth_retrieval(636.2M tok) · mixcontext(9.19B tok)
 > - D2 blend TSV template 就绪（`code/baize-llm/configs/blend_d2_template.tsv`, 11 data lines, prop=1.0 ✅, prolong+wholebooks token数TBD）
 > - 5src TSV active ✅（50 shard / 5 source / 4:4:2, prop=1.0 ✅, 未回退）· 7src backup = `blend_s2_preblend.tsv.bak_7src_20261206_0105`
-> - math merge DONE(10shard/2.66T/730.3B tok, 12-05 18:38) · code merge DONE(10shard/3.73T/1.03T tok, 12-05 23:23)
+> - math merge DONE(10shard/2.66T/730.3B tok) · code merge DONE(10shard/3.73T/1.03T tok)
 > - 用户令20:1x 三点全部执行完毕(R1799) · 运维征询5问已答(R1761)
 > - pretrain吞吐结论(noteworthy·等用户令): S2 code40%是step time瓶颈(7.38s vs S1 7.0s)，data侧暂不动
 > - Anon=744G/MemAvail=1.06T/Cached=1.15T · SwapCached=170M · /nas_user 24T avail(79%) · /nas_train 25T avail(89%) · 系统绿
 > - ops inbox 无 data 新指令（RUN_ID 325 = posttrain 专用·.17执行）
-> - data 侧无阻塞；wholebooks ETA~12:35 → 完成后回填 token 数 + gen_blend --verify + 部署 D2 blend TSV
-> - **设 WAITING:1**：D2 异步分词 running（wholebooks ETA~5h, prolong ETA~12h，30min 后再巡检）
+> - data 侧无阻塞；wholebooks ETA~13:27 → 完成后回填 token 数 + gen_blend --verify + 部署 D2 blend TSV
+> - **设 WAITING:1**：D2 异步分词 running（wholebooks ETA~5.75h, prolong ETA~15h，30min 后再巡检）
 
+> 📦 R1877 心跳 已归档 → 本轮（训练运行中·D2持续·系统全绿）
 > 📦 R1876 心跳 已归档 → 本轮（训练运行中·D2持续·速率修正·系统全绿）
 > 📦 R1875 心跳 已归档 → 本轮（训练运行中·D2持续·系统全绿）
 > 📦 R1874 心跳 已归档 → 本轮（训练已恢复·D2持续·系统全绿·pretrain吞吐结论noteworthy）
@@ -102,10 +102,10 @@ WAITING: 1
 > 📦 R1192~R1193 心跳已归档 → `daily-memories-data/2026-11-30.md`
 
 ```
-PHASE:        训练运行中(8GPU~98-100%/pretrain职责) · D2 tokenization 4/6 done + 2/6 running(prolong .bin=~37.3GB + wholebooks .bin=~38.9GB,@~1.2+1.4MB/s) · data merge/TSV全部DONE · 用户令(12-05)已执行
+PHASE:        训练运行中(8GPU~97-100%/pretrain职责) · D2 tokenization 4/6 done + 2/6 running(prolong .bin=~41.7GB + wholebooks .bin=~43.6GB,@~1.25+1.42MB/s) · data merge/TSV全部DONE · 用户令(12-05)已执行
 已完成:       math merge DONE(10shard/2.66T/730.3B tok) · code merge DONE(10shard/3.73T/1.03T tok) · 5src TSV ACTIVE(50shard/5src/4:4:2/prop=1.0✅) · D2 4/6 tokenized(全有bin/idx/json/done) · D2 blend TSV template(11行/prop=1.0✅) · 运维征询5问已答(R1761) · data已接管merge职责 · AgentTrove .done修复
-当前动作:     R1875: 巡检(训练运行中·D2 prolong+wholebooks分词中alive~7.5h/.bin=~37.3+38.9GB@~1.2+1.4MB/s/ETA~6.8-16.6h) · 系统全绿 · 无新指令 · 设WAITING:1(D2异步running)
-下一步:       ①D2 wholebooks完成(ETA~6.8h)→prolong完成(ETA~16.6h) ②回填token数+gen_blend --verify ③D2 blend部署 ④若用户令调整S2 code比例则data侧配合 ⑤data侧无阻塞
+当前动作:     R1878: 巡检(训练运行中·D2 prolong+wholebooks分词中alive~7.84h/.bin=~41.7+43.6GB@~1.25+1.42MB/s/ETA~15+5.75h) · 系统全绿 · 无新指令 · 设WAITING:1(D2异步running)
+下一步:       ①D2 wholebooks完成(ETA~5.75h)→prolong完成(ETA~15h) ②回填token数+gen_blend --verify ③D2 blend部署 ④若用户令调整S2 code比例则data侧配合 ⑤data侧无阻塞
 阻塞:         无(data侧)
 ERROR_COUNT:  0
 ```
