@@ -6,66 +6,15 @@
 WAITING: 0
 
 
-> 🔴 **wake938（2026-12-05 23:22 · 隧道DOWN第20轮 · 无变化心跳 · eval仍BLOCKED）**：隧道:3333 Connection refused（第20轮 >8h）；load=179.48；3 serves UP(GLM-4-9B :8096 / Qwen3.8-27B :8099 root / Qwen2.5-Coder-14B :8095)；RAG :9003✅ / MCP :18888✅；GPU4=8GB(RAG)/GPU5=38GB(GLM)/GPU6=5GB(vision)/GPU7=38GB(Coder)；Mistral-Small-3.1-24B 下载 8.1GB/~48GB(PID3350581,etimes~1242s,进行中)；eval 仍 BLOCKED by tunnel；origin 无新 posttrain 指令。无新可执行动作。
+> 🔴 **wake939（2026-12-05 23:27 · 隧道DOWN第21轮 · 无变化心跳 · eval仍BLOCKED）**：隧道:3333 Connection refused（第21轮 >8h）；load=175.70；3 serves UP(GLM-4-9B :8096 PID3061311 GPU5 / Qwen3.8-27B :8099 root / Qwen2.5-Coder-14B :8095 PID3283213 GPU7)；RAG :9003✅ / MCP :18888✅(PID3054386)；GPU4=8GB(RAG)/GPU5=38GB(GLM)/GPU6=5GB(vision)/GPU7=38GB(Coder)；Mistral-Small-3.1-24B 下载 24GB/~48GB(3/10 safetensors,PID3350581,进行中)；eval 仍 BLOCKED by tunnel；origin 无新 posttrain 指令。无新可执行动作。
 
-> 📦 **wake937（2026-12-05 23:14 · 隧道DOWN第19轮 · 无变化心跳 · eval仍BLOCKED）**→ 原文见 daily-memories-posttrain/2026-12-05.md。**要点**：同 wake938，隧道第19轮 DOWN，无变化。被 wake938 取代。
-
-> 🔴 **wake936（2026-12-05 23:08 · 隧道DOWN第18轮 · 无变化心跳 · eval仍BLOCKED）**：隧道:3333 Connection refused（第18轮 >8h）；load=173.71；3 serves UP(GLM-4-9B :8096 / Qwen3.8-27B :8099 root / Qwen2.5-Coder-14B :8095)；RAG :9003✅ / MCP :18888✅；Mistral-Small-3.1-24B 下载 8.1GB/~48GB(PID3350581,~20MB/s,ETA~33min)；eval 仍 BLOCKED by tunnel；.17 无自救路径。无新可执行动作。
-
-> 🔴 **wake935（2026-12-05 22:55 · 隧道DOWN第17轮 + 全路径排查无解 + Mistral-Small-24B下载启动 + eval仍BLOCKED）**：
-> **本轮目标**：继续 2026-12-05 16:5x 用户令「扩展 survey：加大模型」。
->
-> **实测（22:55）**：
-> 1. **隧道 :3333 仍 DOWN**（第 17 轮，>7.5h）。Connection refused。
-> 2. **load=177**（NFS 极度饱和）。
-> 3. **全路径排查**：① .75 沙盒 TCP 8664/8665/8653/8669/8668/8652 全 BLOCKED（ICMP 通但 TCP 被防火墙挡）② .15:22 SSH BLOCKED ③ .75:22 SSH BLOCKED ④ Windows 172.19.195.133 pingable 但 22/3389/5985/5986/445/80/443/8080 全 BLOCKED ⑤ .17 无 tunnel 进程存活 → **结论：.17 无法自行重启隧道，唯一路径=运维物理/RDP 到 Windows 机器跑 `tunnel.ps1`**。
-> 4. **3 serves 仍 UP**：GLM-4-9B :8096✅ / Qwen3.8-27B :8099✅(root) / Qwen2.5-Coder-14B :8095✅。
-> 5. **RAG :9003** ✅UP / **MCP :18888** ✅UP。
-> 6. **Mistral-Small-3.1-24B 下载启动**（PID3350581, hf download, 已 70MB→进行中, 目标 ~48GB 到 `/nas_data/.../models/Mistral-Small-3.1-24B-Instruct`）。修了 no_proxy `[::1]` 致 httpx InvalidURL 报错（改为 `no_proxy=localhost,127.0.0.1`）。
-> 7. **eval 脚本链验证**：`baize_posttrain_large_survey_eval.sh` → `baize_posttrain_survey_eval.sh` → eda_fastmcp venv + benchmark jsonl + MCP master 全在位✅。
->
-> **eval 状态**：🔴 **仍 BLOCKED by tunnel :3333 DOWN**。3 模型 serve + RAG + MCP 就绪，唯一缺隧道。
->
-> **下一步（待隧道恢复）**：
-> ① 🔴 **需运维重启隧道**（Windows `.\tunnel.ps1`）— 唯一硬阻塞，已排查 .17 无自救路径
-> ② 隧道恢复 → `bash baize_posttrain_large_survey_eval.sh all`（3 模型 1-run survey）
-> ③ Mistral-Small-24B 下载完成后（~48GB），需 TP=2 跨 GPU4-5 serve（停 GLM-4-9B 腾 GPU5），补评
-> ④ 全部完成 → 更新 `reports/report_model_survey_zh.html`（含小模型+大模型汇总）
-> ⑤ Qwen4-35B-A3B 标 SKIP 已定案
->
-> 📦 **wake928-931（2026-12-05 20:5x-21:4x · 隧道DOWN第10-13轮 + load=172-175 + sglang FAILED+重启 + B1验证✅ + Qwen2.5-Coder serve死+重启 · 被 wake932 取代）**→ 原文见 daily-memories-posttrain/2026-12-05.md。**要点**：sglang安装FAILED(isympy冲突)→wake929重启完成✅；B1 GLM-4-9B+Qwen3.8-27B PASS；模型下载全完成✅；wake929 创建编排脚本 `baize_posttrain_large_survey_eval.sh`。**wake931 Qwen2.5-Coder serve(PID3266948 GPU4)死因=tokenizer文件不全(下载503丢vocab.json)**。
->
-> 📦 **wake926-927（2026-12-05 20:2x-4x · 隧道DOWN第8-9轮 + load=170-172 + vLLM serve NFS卡死 + .75 TCP直连被防火墙挡 · 被 wake928 取代）**→ 原文见 daily-memories-posttrain/2026-12-05.md。**要点**：vLLM serve GPU7:8095 卡 `rpc_wait_bit_killable` 7min+ 已 kill；.75 ping通但TCP 8664/8669/8653 全blocked→隧道是唯一通路；load=172→import torch 60s超时。**wake928 确认 load 仍 173 + sglang FAILED + B1 两服务 PASS**。
->
-> 📦 **wake922-923（2026-12-05 19:1x-3x · GLM-4-9B UP✅ + Qwen4 vLLM不兼容 + 隧道DOWN · 被 wake924 取代）**→ 原文见 daily-memories-posttrain/2026-12-05.md。**要点**：GLM-4-9B :8096 加载完成(B1✅)；Qwen4-35B-A3B vLLM 0.33.0 不支持 Qwen4Moe 架构 BLOCKED；隧道 :3333 DOWN。**wake924 确认隧道仍DOWN + 启动 Qwen2.5-Coder-14B 下载**。
->
-> 📦 **wake919（2026-12-05 18:3x · MCP :18888 重启✅ · GLM-4-9B serve 启动 · 隧道 DOWN）**→ 原文见 daily-memories-posttrain/2026-12-05.md。**要点**：MCP :18888 恢复✅；GLM-4-9B vLLM serve PID3061311 GPU5:8096 启动(hermes parser)；隧道 :3333 DOWN；load=170。被 wake921 取代。
-
-> 📦 **wake918（2026-12-05 18:2x · MCP/vLLM 卡 D-state load=170 · 被 wake919 取代）**→ 原文见 daily-memories-posttrain/2026-12-05.md。**要点**：GLM-4-9B+Qwen4 下载全完成✅；MCP+vLLM import 卡 D-state(load=170)；隧道 DOWN。**wake919 已恢复 MCP**。
-
-> 📦 **wake916-917（2026-12-05 18:0x-1x · Qwen4 serve DEAD/GLM-4-9B 下载 · 被 wake919 取代）**→ 原文见 daily-memories-posttrain/2026-12-05.md。**要点**：Qwen4 vLLM serve DEAD(D-state 544s)；MCP DEAD；GLM-4-9B 下载完成✅；RAG :9003 UP。**wake919 已恢复 MCP + GLM-4-9B serve 启动中**。
-
-> 📦 **wake914（2026-12-05 17:0x · 扩展 survey 到 4-30B 档 · 自选模型选型 · 被 wake919 取代）**→ 原文见 daily-memories-posttrain/2026-12-05.md。**要点**：Qwen3.8-27B 在 root :8099（可消费 API）；Qwen4-35B-A3B-FP8 下载启动。**自选模型**：GLM-4-9B-Chat(9B) / Qwen2.5-Coder-14B(14B) / Mistral-Small-3.2-24B(24B) / Devstral-Small-2-24B(24B)。GLM-4-9B+Qwen4 下载已完成✅。
+> 📦 **wake914-938（2026-12-05 17:0x-23:2x · 大模型 survey 铺设 · 隧道DOWN 17-20轮 · eval BLOCKED · 均被 wake939 取代）**→ 原文见 daily-memories-posttrain/2026-12-05.md。**合并要点**：wake914 自选模型选型(GLM-4-9B/Qwen2.5-Coder-14B/Mistral-Small-24B)；wake916-919 GLM-4-9B 下载✅+serve :8096 GPU5✅+MCP :18888 恢复✅；wake922-923 Qwen4-35B-A3B vLLM不兼容(Qwen4Moe)→SKIP；wake924 Qwen2.5-Coder-14B 下载✅；wake928-931 sglang FAILED+重启+编排脚本`baize_posttrain_large_survey_eval.sh`创建+Qwen2.5-Coder serve :8095 GPU7✅(B1✅)；wake935 全路径排查(.75/.15/Windows TCP全BLOCKED→.17无自救隧道路径)+Mistral-Small-24B下载启动；wake936-938 隧道DOWN心跳。**eval BLOCKED by tunnel :3333 DOWN >8h**。
 
 > 📦 **wake912-913（2026-12-05 16:1x-3x · 小模型 survey 盘点+Phi-4-mini parser 修复受阻 · 均已归档）**→ 原文见 daily-memories-posttrain/2026-12-05.md。**要点**：Qwen3-4B=15.82%✅ / Phi-4-mini=0%❌(parser 不兼容) / Granite=0%❌ / LFM2=SKIP；A0 新框架 5-run=39.37%±4.33%(wake911 收口)；A1=2.15%±1.06%；配对 Δ=−37.22pp p=0。汇总报告 `reports/report_small_model_survey_zh.html` 已交付。
 
-> 📦 **wake909（2026-11-30 09:0x · 新框架 A0 5-run 链起跑 · 已收口 wake911）**→ 原文见 daily-memories-posttrain/2026-11-30.md。**结论**：新框架 A0 5-run=39.37%±4.33%（权威 A0），替代旧框架 45.06%±3.89%；A0-vs-A1 配对 Δ=−37.22pp p=0。
+> 📦 **wake879–913（2026-11-29~12-01 · A1 5run收口/A0新框架5run/小模型survey · 均已归档）**→ 原文见 daily-memories-posttrain/2026-11-{29,30}.md + 2026-12-01.md。**关键结论**：wake879 A1=2.15%±1.06%+配对Δ=−42.91pp(旧A0)；wake909 A0新框架5run=39.37%±4.33%(权威A0)+配对Δ=−37.22pp p=0；wake911 小模型survey收口(Qwen3-4B=15.82%✅/Phi-4-mini=0%❌/Granite=0%❌/LFM2=SKIP)+`reports/report_small_model_survey_zh.html`交付。需要时再读各 daily。
 
-
-
-> 📦 **wake902–908（2026-11-30 · standby 心跳·均无新可执行令）**→ 详 daily-memories-posttrain/2026-11-30.md。**合并要点**：origin 各轮无新 posttrain 指令；两 serve B1 UP(:8098 minicpm5-2b PID1956081 / :8097 qwen3.5-2b-a5 PID2791809)；交付 3 主件 json.load 逐位一致(A0_base_ragfix=45.06%±3.89% / A1=2.15%±1.06% / Δ=−42.91pp n=158 McNemar χ²=72.01 p=0)；GPU0-3 root/GPU4 base/GPU5 A1/GPU6 vision/GPU7 free；端口 8097/8098/8099/9003 LISTEN；串行自检 clear。均无待办。被 wake909 取代。
-
-> 📦 **wake883–885（2026-11-29 13-21 · A1 serve:8097 de-risk 持久 venv 重生 + 口径矛盾收口 + A0 calib run1=39.2% · 均 被 wake884/909 取代）**→ 原文见 daily-memories-posttrain/2026-11-29.md。**合并要点**：wake885 旧 A1 serve deleted-inode ⇒ 从持久 NFS venv `/nas_data/.../venvs/vllm_serve`(vLLM0.33.0+torch2.14 cu130)重启 A1 serve:8097(PID2791809,qwen3_xml parser),deleted-inode fragility 消除;wake884 新框架下 A0 单 run=39.2%(62/158) vs 旧框架 45.06%±3.89%⇒框架差~5.8pp(N3 caveat,**该 calib run1 已被 wake909 复用为新框架 A0 5-run 的 run1**);wake883 修正 paired-compare 残留 SFT 标签(统计量逐位不变)。需要时再读。
-
-> 🔴 **wake882（2026-11-29 14:1x · 🔴发现并修复 skip_special_tokens BLOCKER · base:8098 起服+端到端验证+A0 校准 run1 起跑 · 被 wake884 取代）**→ 原文见 daily-memories-posttrain/2026-11-29.md。**要点**：🔴 MiniCPM5 `<function>/<param>` 是 special token，vLLM 0.33.0 默认 `skip_special_tokens=True` 会剥光致 tool 解析失效（全 F1_no_code≈0%）→ serve 加 `--override-generation-config` skip_special=false 修复（curl+harness 端到端 tool_calls POPULATED，worker_1 tool_use=10）；base:8098 持久 venv 起服 PID1956081 B1=minicpm5-2b；A0_calib run1 起跑解 N3（**wake884 已收口=39.2%**）。skip_special fix 详见下方「GPU 端口映射表」minicpm5 parser 注。需要时再读。
-
-> 📦 **wake880–881（2026-11-29 12-13 · 持久 NFS venv 重建 + base:8098 起服 · 被 wake882 取代）**→ 原文见 daily-memories-posttrain/2026-11-29.md。**合并要点**：wake880 持久 NFS venv 重建 `/nas_data/.../venvs/vllm_serve`(vllm0.33.0+torch2.14+cu130+transformers5.20.2,脚本 `baize_posttrain_rebuild_vllm_venv.sh`)+minicpm5 tool-parser 移植 0.33.0(`baize_posttrain_vllm_minicpm5_parser_v033.py`)+A0A1 消融报告 `reports/report_posttrain_a0a1_basemodel_ablation_zh.html`;wake881 base:8098 用持久 venv 起 MiniCPM5-2b+minicpm5 parser(PID1820726→被 wake882 换带 fix 的 PID1956081)。需要时再读。
-
-> 📦 **wake879（2026-11-29 11:3x · A1 5-run 收口=2.15%±1.06%+配对 Δ=−42.91pp · 2026-11-27 用户令全闭合 · 被 wake882 取代）**→ 原文见 daily-memories-posttrain/2026-11-29.md。**要点**：A1 5-run=2.15%±1.06%(per_run 3.16/1.90/3.16/1.90/0.63%)；配对 A0=45.06%±3.89% vs A1=2.15%±1.06% **Δ(A1−A0)=−42.91pp**(McNemar χ²=72.01/bootstrap CI95[−48.48,−37.47]/Wilcoxon/t 全 p≈0)；预注册结论：**A1≪A0 decisively⇒Qwen3.5-2B agentic code-gen 严重不足,MiniCPM5-2B 远优**。交付 `baseline_A1_qwen35_2b_run{1..5}_pertask.json`×5+`_5run_summary.json`+`baseline_A0_vs_A1_paired_compare.json`。详 daily 2026-11-29 wake879。
->
-> 📦 **wake878（2026-11-29 09:1x · run4=1.90%+pertask+起 run5+finalize-watcher 就位 · 被 wake879 取代）**→ 原文见 daily-memories-posttrain/2026-11-29.md。**要点**：run4=1.90%(3/158)+pertask；4-run partial mean=2.53%±0.73%；起 run5(PID1279426)+finalize-watcher(PID1288578)+finalize 脚本泛化(RUN_DIR_ROOT env 覆盖)。**wake879 已收口 run5=0.63%+5run=2.15%±1.06%+配对 Δ=−42.91pp**。需要时再读。
->
-> 📦 **wake877/wake871–876（2026-11-28~29 · run1=3.16%/run2=1.90%/run3=3.16%/评分链修复+量尺 bug+MCP config 根因修 · 均被 wake879 取代）**→ 原文见 daily-memories-posttrain/2026-11-{28,29}.md。**合并要点**：wake871 修评分链(`.env EVAL_FW_DIR`→NFS 框架+`5run_eval.sh --benchmark pyAether-158`)+修量尺抽取器 bug(format_cline_cli_output.py 加 ws/*.py 兜底,A0 不受影响);wake874 根因=cline_mcp_settings.json 被 HOME-wipe 清空→MCP 工具全 unavailable,已修(master 回补+guard);wake875 run1=3.16%(5)+pertask+venv-wipe BLOCKER 发现;wake876 run2=1.90%(3);wake877 run3=3.16%(5)+起 run4。**wake879 已收口 5run**。需要时再读各 daily。
+> 📦 **wake882–908（2026-11-29~30 · skip_special_tokens fix/持久venv/A0校准/standby · 均已归档）**→ 原文见 daily-memories-posttrain/2026-11-{29,30}.md。**关键结论**：wake882 🔴MiniCPM5 `<function>/<param>`是special token→vLLM默认skip剥光→加`--override-generation-config skip_special_tokens=false`修复；wake880持久NFS venv`/nas_data/.../venvs/vllm_serve`重建(vLLM0.33.0+torch2.14+cu130)。需要时再读各 daily。
 
 > 🔴 **2026-11-28 09:0x 用户令定案接收（最高优先 · 覆盖此前所有 A0/A5 口径表述）**：
 > - **A0 = A0_base_ragfix**（有 RAG :9003 + 沙盒可达 + no_sandbox prompt + cline harness + PreToolUse hook）= **45.06%±3.89%**（5-run，权威；落盘 `baseline_A0_base_ragfix_5run_summary.json`）。任务书「A0=无 RAG/无沙盒 MCP」**作废**。
@@ -93,9 +42,9 @@ WAITING: 0
 
 ## 进度快照
 
-- PHASE: posttrain-wake938。**A0 新框架 5-run=39.37%±4.33% 收口**(权威 A0)；**A1(Qwen3.5-2B)=2.15%±1.06%+配对 Δ=−37.22pp**。**小模型 survey(1-4B) 收口**: Qwen3-4B=15.82%✅ / Phi-4-mini=0%❌(infra) / Granite=0%❌ / LFM2=SKIP。**大模型 survey(4-30B)**: 3 模型 serve 就绪待 eval。GLM-4-9B :8096 UP✅B1✅ / Qwen3.8-27B :8099 UP✅B1✅(root) / Qwen2.5-Coder-14B :8095 UP✅B1✅。Qwen4-35B-A3B ❌SKIP(qwen4_moe不支持)。Mistral-Small-3.1-24B 下载中(PID3350581)。RAG :9003✅ / MCP :18888✅ / **隧道 :3333 DOWN >7.5h(第17轮)** + **load=177** → **eval BLOCKED**（铁律2）。**全路径排查**:.17无法自行重启隧道(.75/.15/Windows TCP全BLOCKED)。**编排脚本就绪** `baize_posttrain_large_survey_eval.sh`。
+- PHASE: posttrain-wake939。**A0 新框架 5-run=39.37%±4.33% 收口**(权威 A0)；**A1(Qwen3.5-2B)=2.15%±1.06%+配对 Δ=−37.22pp**。**小模型 survey(1-4B) 收口**: Qwen3-4B=15.82%✅ / Phi-4-mini=0%❌(infra) / Granite=0%❌ / LFM2=SKIP。**大模型 survey(4-30B)**: 3 模型 serve 就绪待 eval。GLM-4-9B :8096 UP✅B1✅ / Qwen3.8-27B :8099 UP✅B1✅(root) / Qwen2.5-Coder-14B :8095 UP✅B1✅。Qwen4-35B-A3B ❌SKIP(qwen4_moe不支持)。Mistral-Small-3.1-24B 下载中(24GB/48GB,PID3350581)。RAG :9003✅ / MCP :18888✅ / **隧道 :3333 DOWN >8h(第21轮)** + **load=176** → **eval BLOCKED**（铁律2）。**全路径排查**:.17无法自行重启隧道(.75/.15/Windows TCP全BLOCKED)。**编排脚本就绪** `baize_posttrain_large_survey_eval.sh`。
 - 已完成: P0-P3预备✅;R1-R210✅;A0 新框架 5-run✅;A1 5-run✅;小模型 survey 交付。[详态见 daily-memories-posttrain/]
-- 当前动作: wake938(2026-12-05 23:22 · 隧道DOWN第20轮无变化心跳 · eval仍BLOCKED by tunnel)。
+- 当前动作: wake939(2026-12-05 23:27 · 隧道DOWN第21轮无变化心跳 · eval仍BLOCKED by tunnel)。
 - 下一步: ① 🔴需运维重启隧道(Windows `tunnel.ps1`)—唯一硬阻塞,.17无自救路径; ② 隧道恢复→`bash baize_posttrain_large_survey_eval.sh all`(3模型1-run); ③ Mistral下载完→TP=2 serve+补评; ④ 全部完成→更新 `reports/report_model_survey_zh.html`。**主线阻塞 pretrain ckpt ETA≈2026-12-25**。
 - 阻塞: R0=诚实负结果(proxy reward 无方向信号);R2 5-run mean≈0.475% decisively负;RL 基座=MiniCPM5-2B/SFT step105。GPU 现状(wake637):GPU0-3=root/GPU4=base serve(:8098)/GPU5=A1 serve(:8097)/GPU6-7=vision。沙盒经 dual-nix-tunnel 通。verl 0.4.0 GRPO 结论性 BLOCKED(自写单进程 GRPO loop 替代)。**正式 SFT/RL 阻塞于 pretrain ckpt ETA≈2026-12-25**。
 - 未完成指令: 🔴 2026-11-27/28 用户令(A5→A1 评测+口径定案+矛盾排查)**✅ 全闭合**(serve+5run+配对+消融报告+矛盾排查件+A0 calib N3 收口)。🔴2026-11-22 ops 三条令全闭合。✅A0_base_ragfix 收口 wake842。其余旧令全闭合。**主线阻塞 pretrain ckpt ETA≈2026-12-25**。
@@ -151,14 +100,10 @@ WAITING: 0
 - Q: 评测怎么接入 BaiZe？→ A: vLLM/SGLang 暴露 OpenAI-compatible endpoint → `cline auth -p openai -k <KEY> -b <BASE_URL> -m <MODEL_ID>`，harness 不改。
 - Q: 红线？→ A: ① 158 任务禁入训练集（污染隔离）② anti-cheat 全程开 + 报 cheat rate ③ 5-run mean±std + 配对检验 ④ 评测协议冻结不改。
 
-## 本唤醒流水
+## 本唤醒流水（历史归档指针）
 
-> ✅ **wake879（2026-11-29 11:3x · A1 5-run 收口=2.15%±1.06%+配对 Δ=−42.91pp+2026-11-27 用户令全闭合）**→ 详见顶部 wake879 块（完整数字/配对/双向解释）。交付物 `baseline_A1_qwen35_2b_run{1..5}_pertask.json`×5+`_5run_summary.json`+`baseline_A0_vs_A1_paired_compare.json`。详 daily 2026-11-29 wake879。
+> 📦 **wake879–938（2026-11-27~12-05 · A1 5run收口/大模型survey铺设/隧道DOWN · 均已归档）**→ 详 daily-memories-posttrain/2026-11-{27,28,29,30}.md + 2026-12-05.md。**关键结论**：wake879 A1 5run=2.15%±1.06%+配对Δ=−42.91pp(旧A0口径)/wake909 A0新框架5run=39.37%±4.33%(权威A0)+配对Δ=−37.22pp；wake911 小模型survey收口(Qwen3-4B=15.82%)；wake914-938 大模型survey铺设(GLM-4-9B/Qwen2.5-Coder-14B/Mistral-Small-24B 下载+serve)+隧道DOWN>8h eval BLOCKED。需要时再读各 daily。
 
-> 📦 **wake862–878（2026-11-27~29 · 驱动升级595/A5 serve就位/口径审计/A1 run1-4 评分链修复+量尺 bug+MCP 根因修 · 均被 wake879/884 取代）**→ 原文见 daily-memories-posttrain/2026-11-{27,28,29}.md。**合并要点**：wake862 驱动550→595.91.07+重启+A5 fp16 serve GPU5:8097(B1)；wake864 口径审计定论（已被 09:0x 定案印证）；wake866 A5 code-gen UNBLOCKED(qwen3_xml)；wake870 隧道+沙盒恢复+HOME-wipe 灾后重建(全落NFS)；wake871 修评分链+量尺抽取器 bug；wake874 根因=cline_mcp_settings 被 HOME-wipe 清空→MCP unavailable 已修；wake875-878 A1 run1-4=3.16/1.90/3.16/1.90%。**wake879 已收口 5run=2.15%±1.06%**。需要时再读各 daily。
+> 📦 **wake788–861（2026-11-24~26 · RAG:9003铺设/A0_base_ragfix run1-5监控链/standby心跳 · 均已归档）**→ 原文见 daily-memories-posttrain/2026-11-{24,25,26}.md。**合并结论**：A0_base_ragfix 5-run=45.06%±3.89%(旧权威,被新框架39.37%取代)。需要时再读。
 
-> ✅ **wake842（2026-11-26 · A0_base_ragfix 5-run 收口 · 已归档）**→ 原文见 daily-memories-posttrain/2026-11-26.md。**结论**：A0_base_ragfix 5-run=45.06%±3.89% vs 旧A0_base 43.29%±3.92% ⇒ Δ=+1.77pp n.s.(McNemar p=0.735/bootstrap CI95[-2.41,+6.08] 跨0)⇒基线对检索质量稳健(铁律2)；产物 7 件落盘+commit。需要时再读。
-
-> 📦 **wake788–861（2026-11-24~26 · RAG:9003 铺设/A0_base_ragfix run1-5 监控链/standby 心跳 · 均已归档）**→ 原文见 daily-memories-posttrain/2026-11-{24,25,26}.md。**合并结论**：wake788-789 方案B 铺 RAG:9003(Octen-Embedding-4B 2560d,CPU-only)+追溯登记孤儿 ragfix eval；wake797-841 run1-5=41.14/43.04/43.04(salvage)/47.47/50.63%→收口 wake842(45.06%±3.89%)，finalize --require-all 幂等，wake812 编排器 mid-run2 死亡→resume setsid 续跑，wake813 杀 rogue --run-all+串行纪律恢复，KV overflow=0，B1 免疫(7 worker 隔离 providers.json)；wake843-861 多次 standby 健康复验。需要时再读各 daily。
-
-> 📦 **wake476–776（2026-11-14~24 · Stage1-3/旧5run/A1sft chain/A5 Q4_K_M/GPU收缩/clean_5run guard/kill_gpu_serve bug/RCA · 均已归档）**→ 详见 daily-memories-posttrain/2026-11-{14..24}.md。**合并结论**(⚠ 2026-11-28 09:0x 令：旧 43.29%/6.84%/4.56%/Q4_K_M 0.0% 均不再采用)：旧 5run 6.84%±6.12% rca CLEAN(McNemar p<0.001)；A1sft(原A1) 5-run=4.56%±1.70%+配对 Δ=-38.73pp(SFT 退化,历史参考)；A5 Q4_K_M run1=0.0%(禁配对)；R2 诚实负(4-run 0.47%±0.61%)；clean_5run guard 硬化(exit 7)；kill_gpu_serve child-PID bug 修复(wake634)；GPU 收缩到 4-5(wake637)；wake723 NFS stale-ref 铁律(显式 hash read-tree)。需要时再读各 daily。
+> 📦 **wake476–776（2026-11-14~24 · Stage1-3/旧5run/A1sft/A5 Q4_K_M/GPU收缩/RCA · 均已归档）**→ 详见 daily-memories-posttrain/2026-11-{14..24}.md。**合并结论**(⚠ 09:0x令：旧43.29%/6.84%/4.56%/Q4_K_M 0.0%均不再采用)。需要时再读各 daily。
