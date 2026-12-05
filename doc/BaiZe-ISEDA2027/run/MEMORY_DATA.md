@@ -2,7 +2,7 @@
 
 WAITING: 1
 
-> 🔧 **心跳 · 2026-12-05 (R1746, 17:26) — MATH MERGE 6/10 .bin(s000-s005 writing,275GB/363GB=76%) · 5/10 verified(s000-s004) · ~1.6T/2.66T=60% · avg 270MB/s · ETA~18:22 · PID 3844102 alive(~101min) · 7src TSV ready · 5src TSV+code merge script READY(fallback) · S2 stopped(ckpt iter_410000) · WAITING:1(async merge running)**
+> 🔧 **心跳 · 2026-12-05 (R1747, 17:29) — MATH MERGE 5/10 verified(s000-s004) · s005 @331GB/363GB=91%(~2min to done) · s006-s009 pending · 1.61T/2.66T=60.5% · avg 260MB/s · ETA~18:36(~67min) · PID 3844102 alive(105min) · 7src TSV ready · 5src TSV+code merge script READY(fallback) · S2 stopped(ckpt iter_410000) · WAITING:1(async merge running)**
 
 > **📋 运维征询回复 (R1743, 2026-12-05 17:13) — 7-source 部署进度 + code merge fallback**：
 >
