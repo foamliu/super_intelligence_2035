@@ -112,15 +112,15 @@ WAITING: 0
 
 > ✅ **用户令 · 2026-11-29 08:2x — 跑完 r2 → 妥善保存 → 启动 r3** · ✅ 全闭环（r3 eval 8/8 DONE + 3run HTML + r3 tarball + git push 2 commits 00ff819a7f+402b23a1d4）
 >
-> **当前状态 2026-12-05 21:02（wake·9 arms @ L2(2/arm)·220/900 target(9×1×100)·429 100% daytime·patch 75%(165/220)·evening window 21:30 imminent）**
+> **当前状态 2026-12-05 21:08（wake·9 arms @ L2(2/arm)·232/900 target(9×1×100)·429 100% on 9100·patch 76%(177/232)·throughput declining·21:30 evening window ~22min away）**
 > **用户令 20:1x 生效**: 优先级改为 9×1×100(=900)→9×1×200(=1800)→9×1×500(=4500)，逐级推进。当前目标=**9×1×100**。
 > **Sentinel HEALTHY**: loop PID3395129·sentinel PID3263625·health.jsonl loop_count=1·fail_count=0·breaker_trips=0·gw_proxy 9090+9100 both UP.
-> **Progress (21:02)**: 220 done / 900 target (9×1×100): arm0=23(18ne)·arm1=17(12ne)·arm2=16(11ne)·arm3=16(15ne)·arm4=21(18ne)·arm5=22(16ne)·arm6=17(13ne)·arm7=16(10ne)·arm8=72(52ne) → **165 patches non-empty (75%)**. Rate: ~60/h (5 files/5min 20:57→21:02). All 9 arms actively running.
-> **429 = 100% in last 100 log lines** (every line = 429 retry). But retries 1-5 eventually succeed → files still produced. arm0 gate: 18/23=78% non-empty ≥3/5 ✅ PASSES. **NOT escalating**: 429/min ≫1, fails L2→L3 threshold.
-> **9×1×100 ETA**: 900-220=680 remaining. @daytime ~60/h→~11.3h. @evening(if 429 clears 21:30, expect 200+/h)→~3.4h. **FEASIBLE before Monday** if evening 429 clears.
-> **PLAN**: ①Hold L2 (🚫 no ramp — 429=100%) ②21:30 evening window now — recheck 429 in ~28min; if 429<5% & rate↑→escalate L3 via launch_ablation_9way.sh PREDICT_WORKERS=3 ③Stop arms at 100 done each ④All 9×100→eval+ablation report ⑤If time permits→continue to 200.
-> **System health**: load 10.41/224✅·mem avail 2TB✅·disk /nas_train 88%✅·shm 1%✅. No失控进程.
-> **next wake**: hold L2·monitor 429+throughput+arm completion·21:30 evening window test→if 429 clears step up to L3·stop arms at 100 each — WAITING=0
+> **Progress (21:08)**: 232 done / 900 target (9×1×100): arm0=24(19ne)·arm1=19(14ne)·arm2=18(13ne)·arm3=16(15ne)·arm4=22(19ne)·arm5=22(16ne)·arm6=20(16ne)·arm7=18(12ne)·arm8=73(53ne) → **177 patches non-empty (76%)**. All 9 arms actively running (25 cline procs).
+> **429 = 100% on 9100 proxy** (200/200 lines = 429, 0×200/ok). Retries 1-5 eventually succeed → files still produced but SLOW. Throughput declining: 16 files/10min → 2/5min → 1/2min. arm0 gate: 19/24=79% ≥3/5 ✅ PASSES (eligible for escalation IF 429 clears).
+> **9×1×100 ETA**: 900-232=668 remaining. @current ~30-60/h(declining)→~11-22h. @evening(if 429 clears 21:30, expect 200+/h)→~3.3h. **FEASIBLE before Monday** if evening 429 clears; **AT RISK** if 429 persists.
+> **PLAN**: ①Hold L2 (🚫 no ramp — 429=100%) ②21:30 evening window test in ~22min; if 429<5% & rate↑→escalate L3 via launch_ablation_9way.sh PREDICT_WORKERS=3 ③Stop arms at 100 done each ④All 9×100→eval+ablation report ⑤If time permits→continue to 200.
+> **System health**: load 11.68/224✅·mem avail 1962G✅·disk /nas_train 88%✅·shm 1%✅. No失控进程. No harness CPU hog.
+> **next wake**: hold L2·recheck 429 at/after 21:30·if 429<5% escalate L2→L3·monitor throughput+arm completion·stop arms at 100 each — WAITING=0
 
 > 📦 14:29/14:26/14:20/14:16/14:11/14:06/13:57/13:49/13:39/13:34/13:31/12:37/12:33/12:27/12:25/12:19/12:04/10:42/10:24/10:16/09:57/09:00/08:52/08:44/08:36/08:28/08:22/08:11/08:04/07:49/07:43/07:30/07:24/07:05/06:58/06:37/06:32/06:10/05:57/05:49/05:34/05:29/05:18/04:50/04:38/04:33/04:24/04:17/04:01/03:53/03:47/03:38/03:29/03:17/03:04/02:52/02:22/02:14/01:52/01:37/01:29/01:23/00:24/23:53/23:32/23:11/23:02/22:56/22:36/22:32/22:10/21:42/21:38/21:29/21:18/20:40/20:30/20:25/18:46/18:37/18:13/17:49/17:42/17:33/17:27/16:50/16:21/16:06/15:55/15:31/14:13/12:31/11:20/10:42/10:37/10:12 心跳已归档 → daily-memories-harness/2026-12-03.md + 2026-12-04.md（14:29 no-op心跳已并入归档，14:49为9-way ablation失败状态行）
 >
@@ -226,18 +226,18 @@ WAITING: 0
 
 ## 📊 进度快照
 
-PHASE:        9way消融 run1·L2 running·target=9×1×100(用户令20:1x)·429=100% daytime·214/900 done
-已完成:       22:30 deadline MET·sentinel+gw_proxy self-heal running·214/900(9×1×100) done 74% patch
-当前动作:     L2 hold·429=100% daytime·monitoring·21:30 evening window test in ~40min
-下一步:       21:30 evening window test→if 429 clears step up concurrency L2→L3→stop arms at 100 each→eval+ablation report
-阻塞:         429=100% daytime blocking throughput·evening window may clear at 21:30
+PHASE:        9way消融 run1·L2 running·target=9×1×100(用户令20:1x)·429=100% on 9100·232/900 done·76% patch
+已完成:       22:30 deadline MET·sentinel+gw_proxy self-heal running·232/900(9×1×100) done 76% patch
+当前动作:     L2 hold·429=100%·throughput declining(16/10min→2/5min)·21:30 evening window test in ~22min
+下一步:       21:30 evening window test→if 429<5% step up L2→L3→stop arms at 100 each→eval+ablation report
+阻塞:         429=100% on 9100 proxy blocking throughput·evening window may clear at 21:30
 ERROR_COUNT:  0
  体积: TASK≈32KB / MEMORY≈29KB(archived 12-04 heartbeats)
   📦 2026-12-01 22:01 ~ 12-03 10:37 心跳已归档 → daily-memories-harness/2026-12-{02,03}.md
   📦 12-01~12-04 心跳已归档 → daily-memories-harness/2026-12-{02,03,04}.md
 
   📦 18:10 心跳已归档(见上)
-  🔔 心跳 2026-12-05 20:51: **L2 hold·429=100% daytime·214/900(9×1×100) done·74% patch** — progress: arm0=23(18ne)·arm1=17(12ne)·arm2=16(11ne)·arm3=16(15ne)·arm4=21(18ne)·arm5=21(15ne)·arm6=16(12ne)·arm7=16(10ne)·arm8=68(49ne) → **160 non-empty(74%)** — all 9 arms running(2 workers/arm=18 predict procs) — 9100 proxy last 100 lines: 100×429, 0×200/ok — rate ~108/h(9 completions in 5min) — **ETA**: 687 remaining @108/h → ~6.4h(~03:15)·if 429 clears at 21:30 rate should jump — health: load15.65/224=7%✅·mem1962G avail✅·disk88%✅·shm1%✅·sentinel healthy(loop_count=1·fail=0·breaker=0)·gw_proxy 9090+9100 both UP·no失控进程 — **下一步**: let L2 run(🚫 no kill in-flight)·21:30 evening window test→if 429<5% step up L2→L3→stop arms at 100 each→eval+ablation report — WAITING=0
+  🔔 心跳 2026-12-05 21:08: **L2 hold·429=100% on 9100·232/900(9×1×100) done·76% patch(177/232)** — progress: arm0=24(19ne)·arm1=19(14ne)·arm2=18(13ne)·arm3=16(15ne)·arm4=22(19ne)·arm5=22(16ne)·arm6=20(16ne)·arm7=18(12ne)·arm8=73(53ne) — all 9 arms running(25 cline procs) — 9100 proxy last 200 lines: 200×429, 0×200/ok — throughput declining: 16/10min→2/5min→1/2min — arm0 gate 19/24=79%≥60%✅ PASSES — **ETA**: 668 remaining @30-60/h(declining)→~11-22h·if 429 clears 21:30 expect 200+/h→~3.3h — health: load11.68/224✅·mem1962G avail✅·disk88%✅·shm1%✅·sentinel healthy(loop_count=1·fail=0·breaker=0)·gw_proxy 9090+9100 both UP·no失控进程 — **下一步**: hold L2·21:30 evening window test→if 429<5% escalate L2→L3·stop arms at 100 each→eval+ablation report — WAITING=0
 
 
 
