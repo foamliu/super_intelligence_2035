@@ -1,8 +1,16 @@
-WAITING: 1 — **训练已停，等 data math cross-merge 完成（~66%, s006/9 写入中, ETA~18:35）→ 部署 7src TSV → 从 iter_402000 resume**（用户令 2026-12-05，目标 >600k tok/s）。**ckpt 已清理**：404k-410k 已删（任务书称"已删"但实际在盘），latest 已回退至 402000。
+WAITING: 1 — **训练已停，等 data math cross-merge 完成（~70%, s007/9 写入中, ETA~18:35）→ 部署 7src TSV → 从 iter_402000 resume**（用户令 2026-12-05，目标 >600k tok/s）。**ckpt 已清理**：404k-410k 已删，latest 已回退至 402000。
 
 > 🔴 **2026-12-04 21:30 用户令 · 吞吐实验 6h 窗 · 已结束（mixed FP8 BLOCKED → production 已恢复 #4138）**。TE 2.17.1 assertion 阻断 mixed FP8，blockwise FP8 上限=541k/7.74s。§20 报告已交付（164KB）。
 
-> 📋 **#4172 心跳（17:40）· ckpt 清理完成 · 等 data merge ~66%（s006/9 写入中）· 7src resume 待命**
+> 📋 **#4173 心跳（17:47）· merge ~70%（s007/9 写入中, ETA~18:35）· 两机空闲健康 · 等 merge 完成**
+
+> **实测（17:47）**：
+> - .29/.12 16 GPU 全空 · MemAvail .29=1.97TB / .12=1.9TB（健康）
+> - iter_402000 ckpt ✅ · latest=402000 · 7src TSV 就绪 · active TSV 仍 120shard/12src
+> - data math cross-merge：PID 3842076+3844102 alive (.12), **69.8% (1.85TB/2.66TB)** @268MB/s, s007/9 写入中, ETA~18:35
+> - 0 个 .done 文件 · math_combined s000-s006 verified + s007 写入中
+
+> 📦 #4172~#4165（17:03~17:24, 训练已停+等merge 40~60%）→ daily-memories/2026-12-05.md
 >
 > **ckpt 清理（17:35 执行）**：
 > - ⚠️ 任务书称"404k/406k 已污染，已删"，但实测 404k/406k/408k/410k **全部仍在盘**（各 4.2GB）
@@ -34,21 +42,18 @@ WAITING: 1 — **训练已停，等 data math cross-merge 完成（~66%, s006/9 
 >
 > 📦 **2026-12-04 用户令（停止调研立即优化吞吐）+ 2026-12-03 运维令（blockwise FP8 内存清理）+ 2026-12-04 运维令（从 iter_402000 resume·删除污染 ckpt 404k/406k）** → 全部已完成。原文归档 daily-memories/2026-12-{03,04,05}.md。
 
-## 进度快照（#4172 · 2026-12-05 17:40）· WAITING=1
+## 进度快照（#4173 · 2026-12-05 17:47）· WAITING=1
 
 **production 状态**：**训练已停** · 两机 16 GPU 全空 · ckpt 已清理至 402k · 等 data math merge → 7src TSV → 从 iter_402000 resume
 
-**实测（17:40）**：
-- .29/.12 16 GPU 全空 · 无训练进程 · MemAvail .29=1.97TB / .12=1.9TB（健康）
-- iter_402000 ckpt ✅（4.2GB）· **latest=402000**（404k-410k 已删）· NeMo auto-resume 将从此恢复
-- 停训前最后状态：iter 410960 · step ~7.9s · loss ~1.48 · 0 NaN/skip · 12src/120shard
-- data math cross-merge：PID 3844102 alive, shard 006/9 写入中 (134GB/197GB), **~66% (~1.75TB/2.66TB)** @268MB/s, ETA~18:35
-- **7src TSV 已就绪**（7src/70shard）· 5src fallback 也在盘 · active TSV 仍 120shard/12src
-- math_combined/：s000-s005 verified + s006 写入中 · s007-s009 待写
+**实测（17:47）**：
+- .29/.12 16 GPU 全空 · MemAvail .29=1.97TB / .12=1.9TB（健康）
+- iter_402000 ckpt ✅ · latest=402000 · 7src TSV 就绪 · active TSV 仍 120shard/12src
+- data math cross-merge：PID 3842076+3844102 alive (.12), **69.8% (1.85TB/2.66TB)** @268MB/s, s007/9 写入中, ETA~18:35
+- 0 个 .done 文件 · math_combined s000-s006 verified + s007 写入中
 
 **活跃任务**：
 1. **等 data merge 完成 + 部署 7src TSV**（用户令 2026-12-05，目标 >600k tok/s）
-2. **看护**：训练已停，监控 merge 进度
 
 **下一步**：① 等 merge 完成 ② 等 data 部署 7src TSV ③ SSH .29 启动训练（auto-resume 402k）④ 50 步冒烟 ⑤ 长跑 ≥2000 步确认 >600k ⑥ 7src 不达标 → 5src 重测
 
