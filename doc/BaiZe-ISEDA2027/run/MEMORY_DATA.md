@@ -2,7 +2,7 @@
 
 WAITING: 1
 
-> 🔧 **心跳 · 2026-12-05 (R1764, 19:34) — ⛔ 7src FAIL(7.97s) · 🔄 CODE MERGE RUNNING (PID 2495733, 873s, shard 000/9 at 62% 229GB/370GB, ~3.73TB total, rate ~262MB/s, ETA ~23:15) · 5src TSV ready+verified(4:4:2) · deploy_5src.sh prepared · math merge DONE · GPUs ALL IDLE · pretrain loop DEAD · WAITING:1(code merge async)**
+> 🔧 **心跳 · 2026-12-05 (R1765, 19:56) — 🔄 CODE MERGE RUNNING (PID 486648, shard 000/9, 204GB/370GB, rate ~607MB/s, ETA ~21:30-22:30) after NFS crash+restart with --skip-existing · auto_deploy_5src.sh deploy-only mode (PID 883013, will cp 5src TSV + verify, NO training restart — pretrain/ops must SSH .29 to run train.sh s1) · 7src FAIL(7.97s) · 5src TSV ready(4:4:2) · math merge DONE(10/10) · ckpt=iter_402000 · GPUs ALL IDLE · pretrain loop DEAD · WAITING:1(code merge async)**
 
 > **R1761 巡检 (2026-12-05 19:17) — 运维征询5问 + code merge 启动**：
 >
