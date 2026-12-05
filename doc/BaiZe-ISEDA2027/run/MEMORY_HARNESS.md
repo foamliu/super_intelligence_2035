@@ -228,16 +228,16 @@ WAITING: 0
 
 ## 📊 进度快照
 
-PHASE:        9way消融 run1·9×1×100 RUNNING·518/900 done(58%)·8 arms predicting+arm8 STOPPED&EVAL DONE(48/80=60%)·429 high but retries handling·ETA ~18:30 Sun
-已完成:       arm8 STOPPED(eval:48/80=60.0%)·arm2 premature eval(12 resolved,will re-eval at 100)·sentinel+gw_proxy self-heal running·stop_arms_loop running(PID1959943)·watcher running(PID1224098)
-当前动作:     8 arms predicting(arm0=62·arm1=50·arm2=28·arm3=48·arm4=57·arm5=56·arm6=55·arm7=53 done)·429 retries frequent(gw_proxy 9100 log 100% 429 lines) but 5988 successful reqs/60min·throughput ~27 files/h·arm2 slowest(28/100)
+PHASE:        9way消融 run1·9×1×100 RUNNING·522/900 done(58%)·8 arms predicting+arm8 STOPPED&EVAL DONE(48/80=60%)·429 retry ~42% but gw_proxy absorbs·ETA ~22:00 Sun
+已完成:       arm8 STOPPED(eval:48/80=60.0%)·sentinel+gw_proxy self-heal running·stop_arms_loop running(PID1959943)·watcher running(PID1224098)
+当前动作:     8 arms predicting(arm0=62·arm1=50·arm2=29·arm3=48·arm4=58·arm5=57·arm6=56·arm7=53 done)·429 retry 1/5=42%·retry 5/5(fail)=10%·but usage log shows successful reqs@04:36·throughput ~22 files/h·arm2 slowest(29/100)
 下一步:       stop_arms_loop auto-stops at 100→watcher auto-evals→9×1×100 ablation report→if time→9×1×200
-阻塞:         无·429 retries handled by gw_proxy·ETA ~18:30 Sun
+阻塞:         无·429 retries handled by gw_proxy·ETA ~22:00 Sun
 ERROR_COUNT:  0
   体积: TASK≈32KB / MEMORY≈31KB
   📦 2026-12-01 22:01 ~ 12-05 23:55 心跳已归档 → daily-memories-harness/2026-12-{02,03,04,05,06}.md
 
-  🔔 心跳 2026-12-06 04:21: **9×1×100 RUNNING** — 518/900 done (58%) — 8 arms predicting(arm0=62·arm1=50·arm2=28·arm3=48·arm4=57·arm5=56·arm6=55·arm7=53 done)·arm8 STOPPED&EVAL DONE(48/80=60.0%)·arm2 premature eval(12 resolved,will re-eval at 100) — **stop_arms_loop PID1959943** running — **watcher PID1224098** alive(last log 03:16,polling silently waiting for arms to stop) — **429**: frequent retries in gw_proxy 9100 log but 5988 successful reqs/60min=system functional — throughput ~27 files/h — ETA ~18:30 Sun Dec 6 — sentinel: loop PID3395129·sentinel PID3263625·gw_proxy 9090+9100 UP·fail_count=0·breaker_trips=0 — health: load 10/224✅·mem avail 1945G✅·shm 2%✅·disk 89%✅ — **PLAN**: stop_arms_loop auto-stops at 100→watcher auto-evals→9×1×100 ablation report→if time→9×1×200 — WAITING=0
+  🔔 心跳 2026-12-06 04:36: **9×1×100 RUNNING** — 522/900 done (58%) — 8 arms predicting(arm0=62·arm1=50·arm2=29·arm3=48·arm4=58·arm5=57·arm6=56·arm7=53 done)·arm8 STOPPED&EVAL DONE(48/80=60.0%) — **stop_arms_loop PID1959943** running — **watcher PID1224098** alive(etimes=14480s) — **429**: gw_proxy 9100 retry1/5=42%·retry5/5(fail)=10%·but usage log shows successful reqs@04:36(2468/2622/2604 tok)=system functional — throughput ~22 files/h(429 drag) — ETA ~22:00 Sun Dec 6 — sentinel: loop PID3395129·sentinel PID3263625·gw_proxy 9090+9100 UP·fail_count=0·breaker_trips=0 — health: load 12.6/224✅·mem avail 1946G✅·shm 2%✅·disk 89%✅·8 cline procs etimes 61-1046s — **PLAN**: stop_arms_loop auto-stops at 100→watcher auto-evals→9×1×100 ablation report→if time→9×1×200 — WAITING=0
 
 
 
