@@ -2,26 +2,29 @@
 
 WAITING: 0
 
-> 🔧 **心跳 · 2026-12-05 (R1799, 23:31) — ✅ 全量验证通过 · data 正式接管 merge 职责 · 5src TSV ACTIVE(50shard/5src/4:4:2, gen_blend --verify PASS) · code merge 10/10(3.73TB/1.03T tok) · math merge 10/10(2.66TB/730B tok) · 7src backup OK · .29 MemAvail 1.96TB/8GPU idle · .12 MemAvail 1.8TB · ckpt=iter_402000 · 📣 NOTIFY PRETRAIN(需ops改其WAITING=0): ssh .29 → train.sh s1 (5src, resume iter_402000, 50步冒烟 step≤7.4s) · WAITING:0(data侧无阻塞)**
+> 🔧 **心跳 · 2026-12-05 (R1800, 23:55) — ✅ 5src TSV ACTIVE · D2 prolong+wholebooks tokenization 重启(PID 991572/991685, TE已修复) · code merge 10/10 · math merge 10/10 · 16 GPU idle · 📣 待ops通知pretrain重启训练 · WAITING:0(data侧无阻塞)**
 
-> **R1799 (2026-12-05 23:31) — 全量验证 + 正式接管 merge 职责**：
+> **R1800 (2026-12-05 23:55) — D2 prolong+wholebooks tokenization 重启 + 5src TSV 全量验证**：
 >
-> **用户令 20:1x 确认执行**：
-> ① data 正式接管 cross-source merge / pre-blend / gen_blend --verify / TSV 部署（不再由 pretrain 代跑）✅
-> ② auto_deploy_5src.sh：v1 未改动（避免 bash 增量读 crash），v2 已完成部署并退出；今后改动前须与 pretrain 协调 ✅
-> ③ merge 完成 → data 部署 5src TSV → 通知 pretrain 手动 ssh .29 起 train.sh s1 ✅（TSV 已部署，通知已写入本 MEMORY 待 ops 转达）
+> **D2 tokenization 根因修复**：prolong+wholebooks 于 Dec 4 00:05/03:01 启动后因 TE .so 损坏（`undefined symbol: _ZNK3c106SymInt6sym_neERKS0_`）crash，.bin 写入但无 .idx/.json。TE .so 已于 Dec 4 23:56 由 pretrain 重编译（吞吐实验期间），现 `from megatron.core.datasets.indexed_dataset import IndexedDatasetBuilder` import 成功。已移动旧 .bin → .bin.incomplete_20261204，重新启动 tokenization。
 >
-> **全量验证（本轮实测）**：
-> - code_combined: 10 .bin + 10 .idx + 10 .json + MANIFEST.json ✅（1,025,861,961,104 tok / 3.73TB）
-> - math_combined: 10 shards + MANIFEST.json ✅（730B tok / 2.66TB）
+> **D2 tokenization 进度**：
+> - prolong: PID 991572 alive, .bin=163MB/@138s, source=64GB/2parquet/58275docs, ETA~14h
+> - wholebooks: PID 991685 alive, .bin=145MB/@133s, source=43GB/44parquet/18947docs, ETA~13h
+> - 已完成 4/6: longalign(9888docs/153M tok) · nextlong(20500docs/4.3B tok) · synth_retrieval(9000docs/636M tok) · mixcontext(72000docs/9.2B tok)
+> - 命令: `python3 preprocess_data_cm.py --input-dir <src> --output-prefix <out> --tokenizer <tokenizer_eod> --dtype int32 --text-column content`，`setsid nice -n 19` 后台
+>
+> **S2 5src TSV 状态（不变，R1799 已验证）**：
 > - active TSV = `blend_s2_preblend.tsv` = 5src（50 shards / 5 sources / 4:4:2）✅
-> - gen_blend --verify PASS（5 sources: en_v1_4=16, ufw_l1=10, ufw_zh=4, code_combined=10, math_combined=10）✅
-> - 7src backup = `blend_s2_preblend_7src.bak.20261205_220050` ✅
-> - auto_deploy_v2 已正常退出（Phase1-4 全 PASS）✅
-> - .29: MemAvail 1.96TB / Anon 8.5GB / 8 GPU 0% idle ✅
-> - .12: MemAvail 1.8TB / Anon 7.7GB ✅
+> - gen_blend --verify PASS ✅ · 7src backup = `blend_s2_preblend_7src.bak.20261205_220050` ✅
+> - code_combined: 10 .bin+.idx+.json (1.03T tok / 3.73TB) ✅
+> - math_combined: 10 .bin+.idx+.json (730B tok / 2.66TB) ✅
+> - .29: MemAvail 1.96TB / Anon 8.3GB / 8 GPU 0% idle ✅
+> - .12: MemAvail 1.8TB / Anon 7.1GB ✅
 >
-> **📣 待 ops 动作**：pretrain MEMORY 仍 WAITING:1（最后心跳 22:53 显示 9/10，已过时）。需 ops 将 pretrain WAITING 改为 0 或直接通知 pretrain：code merge 10/10 DONE + 5src TSV ACTIVE → ssh .29 → train.sh s1（resume iter_402000, 50步冒烟 step≤7.4s）。
+> **📣 待 ops 动作**：pretrain MEMORY 仍 WAITING:1（最后心跳 #4189 23:33 显示 s009 copy phase in progress — 已过时，code merge 23:23 DONE）。需 ops 将 pretrain WAITING 改为 0 或直接通知 pretrain：code merge 10/10 DONE + 5src TSV ACTIVE → ssh .29 → train.sh s1（resume iter_402000, 50步冒烟 step≤7.4s）。
+
+> 📦 R1799 心跳已归档 → `daily-memories-data/2026-12-05.md`（全量验证 + data正式接管merge职责）
 
 > **R1798 (2026-12-05 23:26) — ✅ CODE MERGE COMPLETE + ✅ 5src TSV DEPLOYED**：
 >
@@ -170,11 +173,11 @@ WAITING: 0
 > 📦 R1192~R1193 心跳已归档 → `daily-memories-data/2026-11-30.md`
 
 ```
-PHASE:        S2 5src TSV DEPLOYED + VERIFIED · code+math merge DONE · data正式接管merge职责 · 等pretrain从.29重启训练(5src, iter_402000) · training STOPPED · 16 GPU idle
-已完成:       code merge DONE(10shard/3.73TB/1.03T tok) · math merge DONE(10shard/2.66TB/730B tok) · 5src TSV ACTIVE(gen_blend --verify PASS) · 7src backed up · 7src tested=FAIL(7.97s>7.4s) · 运维征询5问已答 · 用户令20:1x已确认接管 · D1+D2计划书自审+review完成(归档) · D1 8源下载完成 · D2 packing补丁就绪
-当前动作:     R1799: 全量验证通过 · data正式接管merge职责 · 等ops通知pretrain重启
-下一步:       ①ops通知pretrain(改WAITING=0或直接传达): ssh .29→train.sh s1(5src, iter_402000) ②50步冒烟step≤7.4s→长跑 ③若5src仍>7.4s→写「S2不做」+证据 ④S2稳定后重启D2分词
-阻塞:         pretrain MEMORY过时(仍9/10 WAITING:1) · 需ops更新pretrain状态通知重启
+PHASE:        S2 5src TSV DEPLOYED · D2 tokenization 4/6 done + 2/6 running(prolong+wholebooks) · training STOPPED · 16 GPU idle
+已完成:       code merge DONE(10shard/3.73TB/1.03T tok) · math merge DONE(10shard/2.66TB/730B tok) · 5src TSV ACTIVE(gen_blend --verify PASS) · 7src backed up · D2 4/6 tokenized(longalign+nextlong+synth_retrieval+mixcontext) · D1+D2计划书完成
+当前动作:     R1800: D2 prolong+wholebooks tokenization 重启(PID 991572/991685, TE已修复) · 等ops通知pretrain重启
+下一步:       ①ops通知pretrain: ssh .29→train.sh s1(5src, iter_402000) ②50步冒烟step≤7.4s→长跑 ③若5src仍>7.4s→写「S2不做」 ④D2 prolong+wholebooks tokenization完成(ETA~14h/13h) ⑤S2稳定后D2 pre-blend+blend生成
+阻塞:         pretrain MEMORY过时(仍WAITING:1) · 需ops更新通知重启
 ERROR_COUNT:  0
 ```
 
