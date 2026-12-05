@@ -2,9 +2,34 @@
 
 WAITING: 0
 
-> 🔧 **心跳 · 2026-12-05 (R1800, 23:59) — ✅ 训练已重启(5src, iter_402000) · step=7.76-8.04s(早期5步,>7.4s阈值,需更多步观察) · Anon=665GB/.29(=S1水平✅) · D2 prolong+wholebooks分词重启(PID 991572/991685) · WAITING:0**
+> 🔧 **心跳 · 2026-12-06 (R1801, 00:04) — 5src训练运行中(iter_402010, 9步实步mean=7.84s, **全部>7.4s阈值**) · Anon=720GB/.29(略高于S1的665GB) · D2 prolong+wholebooks分词运行中(ETA~14h/13h) · data已接管merge职责 · WAITING:0**
 
-> **R1800 (2026-12-05 23:55) — D2 prolong+wholebooks tokenization 重启 + 5src TSV 全量验证**：
+> **R1801 (2026-12-06 00:04) — 5src训练step time巡检 + D2分词进度 + 内存监控**：
+>
+> **训练step time（5src, 16GPU, flash, resume iter_402000）**：
+> - 10步总计(1 warmup + 9 real): 14.58(warmup) / 7.83 / 8.04 / 7.83 / 7.76 / 8.01 / 7.77 / 7.74 / 7.75 / 7.81
+> - **Real steps: mean=7.84s, min=7.74s, max=8.04s — 全部 > 7.4s 阈值**
+> - GPU util: ~930 TFLOP/s/GPU (正常), loss=1.507, lr=5e-6, 0 NaN, 0 skipped
+> - 仅9步，需≥50步定论，但趋势稳定在7.74-8.04s区间，不太可能降至7.4s
+> - **判定**: step time由GPU计算主导(非数据加载)，5src vs 7src不应改变step time。若持续>7.4s → 决策树终点=「S2不做」(11-28用户令)。**此为pretrain决策范畴，data职责(merge+TSV部署)已完成。**
+>
+> **内存**:
+> - .29: AnonPages=720GB(↑从R1800的665GB，缓慢增长中), MemAvailable=1295GB(1.26TB), 无OOM风险
+> - .12: AnonPages=738GB, MemAvailable=1101GB(1.05TB), iowait=0.6%
+> - 5src Anon目标~475GB(预估)，当前720GB可能因训练刚启动索引仍在加载。需持续监控是否稳定。
+>
+> **D2 tokenization (.12, nice 19)**:
+> - prolong: PID 991572 alive(elapsed~643s), .bin=1.03GB, source=64GB/2parquet, ETA~14h
+> - wholebooks: PID 991685 alive(elapsed~638s), .bin=912MB, source=43GB/44parquet, ETA~13h
+> - 不干扰训练(.12 iowait=0.6%)
+>
+> **用户令(12-05 20:1x)执行状态**: ✅ data已正式接管merge/pre-blend/TSV部署职责。math merge DONE, code merge DONE, 5src TSV已部署并active。pretrain已自行重启训练。data不再需要pretrain代跑merge。
+>
+> **📣 待 pretrain/ops 决策**: step time持续>7.4s。按11-28用户令硬指标(step≤7.4s)，若50步后仍不达标 → 写「S2不做」。此为pretrain判断范畴。
+
+> 📦 R1800 心跳已归档 → `daily-memories-data/2026-12-05.md`（D2分词重启+5src TSV全量验证）
+
+> **R1798 (2026-12-05 23:26) — ✅ CODE MERGE COMPLETE + ✅ 5src TSV DEPLOYED**：
 >
 > **D2 tokenization 根因修复**：prolong+wholebooks 于 Dec 4 00:05/03:01 启动后因 TE .so 损坏（`undefined symbol: _ZNK3c106SymInt6sym_neERKS0_`）crash，.bin 写入但无 .idx/.json。TE .so 已于 Dec 4 23:56 由 pretrain 重编译（吞吐实验期间），现 `from megatron.core.datasets.indexed_dataset import IndexedDatasetBuilder` import 成功。已移动旧 .bin → .bin.incomplete_20261204，重新启动 tokenization。
 >
@@ -173,10 +198,10 @@ WAITING: 0
 > 📦 R1192~R1193 心跳已归档 → `daily-memories-data/2026-11-30.md`
 
 ```
-PHASE:        S2 5src TRAINING RUNNING(iter_402010+, step~7.8s early) · D2 tokenization 4/6 done + 2/6 running · Anon=665GB(=S1 ✅)
-已完成:       code merge DONE(10shard/3.73TB/1.03T tok) · math merge DONE(10shard/2.66TB/730B tok) · 5src TSV ACTIVE(gen_blend --verify PASS) · 7src backed up · D2 4/6 tokenized · pretrain已自行重启训练
-当前动作:     R1800: 训练已重启(5src, step 7.76-8.04s早期) · D2 prolong+wholebooks分词重启(PID 991572/991685)
-下一步:       ①观察step是否稳定≤7.4s(需≥50步) ②若持续>7.4s→pretrain决策(写「S2不做」或调参) ③D2 prolong+wholebooks完成(ETA~14h/13h) ④S2稳定后D2 pre-blend+blend生成
+PHASE:        S2 5src TRAINING RUNNING(iter_402010, step mean=7.84s >7.4s阈值) · D2 tokenization 4/6 done + 2/6 running · Anon=720GB/.29
+已完成:       code merge DONE(10shard/3.73TB/1.03T tok) · math merge DONE(10shard/2.66TB/730B tok) · 5src TSV ACTIVE · 7src backed up · D2 4/6 tokenized · data已接管merge职责
+当前动作:     R1801: 5src训练step time巡检(9步mean=7.84s全>7.4s) · D2 prolong+wholebooks分词运行中(ETA~14h/13h)
+下一步:       ①持续监控step time至≥50步(若仍>7.4s→pretrain决策S2做不做) ②D2 prolong+wholebooks完成(ETA~14h/13h) ③S2稳定后D2 pre-blend+blend生成 ④监控.29 Anon是否稳定
 阻塞:         无(data侧) · step>7.4s需pretrain判断(非data职责)
 ERROR_COUNT:  0
 ```
