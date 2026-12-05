@@ -112,14 +112,20 @@ WAITING: 0
 
 > ✅ **用户令 · 2026-11-29 08:2x — 跑完 r2 → 妥善保存 → 启动 r3** · ✅ 全闭环（r3 eval 8/8 DONE + 3run HTML + r3 tarball + git push 2 commits 00ff819a7f+402b23a1d4）
 >
-> **当前状态 2026-12-05 19:43（wake·9 arms @ L2(2/arm)·145/4500·429 100% daytime but intermittent 200s·non-empty 70%(overall)/39%(last30min)·ETA not feasible daytime·evening test @21:30）**
-> **Sentinel HEALTHY**: loop PID3395129·health.jsonl loop_count=1·fail_count=0·breaker_trips=0·gw_proxy 9090+9100 both UP(200). Self-healing verified ✅ (22:20 令 交付三件 ✅).
-> **Progress (19:43)**: 145 done / 4500 (9×1): arm0=17·arm1=14·arm2=11·arm3=10·arm4=13·arm5=14·arm6=11·arm7=12·arm8=43 → **101 patches non-empty (70% overall)**. Last 30min: 61 files, 24 non-empty (39%). Last 60min: 75 files, 36 non-empty (48%). All 9 arms actively running (18 concurrent, 2/arm). Rate ~2 files/min, ~0.8 non-empty/min ≈ 48 non-empty/h daytime.
-> **429 = 100% in 9100 log (last 200 lines all 429, 0 are 200)**: But files still created — some 200s slip through between 429 retries. Retries 5× with ~20s backoff; most fail → empty patches (~130B files). Non-empty files ~1-42KB with real patches. 9090 serves glm-5.2 only.
-> **L2 gate FAILS (arm0 recent 1/5 < 3/5 required; 429/min ≤1 required, actual ~100%)**: Holding at L2(2/arm) because ①429 is steady not rising ②falling to L1 won't help — API rate-limited per-key/per-gateway regardless of our concurrency ③evening window 21:30 is ~1h47m away ④instances are warm and cycling. Will test 21:30 evening window: if 429 drops→step up per L2→L3; if not→hold or fall back.
-> **ETA CRISIS (recomputed 19:43)**: 4500-145=4355 remaining. Daytime effective rate (non-empty): ~48/h. Monday 12-07 ~34h away. **9×3 NOT FEASIBLE. 9×1×500 NOT FEASIBLE at daytime rate.** If evening window 21:30 gives 429<5%: expect ≥100/h non-empty → 4500 feasible in ~43h (tight for Monday). **Awaiting user decision on scope reduction.** Next ETA recompute at ~21:17.
-> **System health**: load 11.69·mem avail 1961G·disk /nas_train 88%·shm 1% — all OK. No失控进程. Top harness CPU=25.5% (well under 8000% limit).
-> **next wake**: hold 9 arms at L2(2/arm)·monitor 429+throughput+non-empty rate·at 21:30 test evening window: if 429 drops→step up per L2→L3…·recompute ETA at ~21:17·if user approves scope reduction→implement stratified subset — WAITING=0
+> **当前状态 2026-12-05 19:52（wake·9 arms @ L2(2/arm)·154/4500·429 100% daytime·non-empty 71%(overall)/51%(last60min)·arm0 gate PASS 4/5·SCOPE REDUCTION PROPOSAL READY·evening test @21:30）**
+> **Sentinel HEALTHY**: loop PID3395129·sentinel PID3263625·health.jsonl loop_count=1·fail_count=0·breaker_trips=0·gw_proxy 9090+9100 both UP(200). Self-healing verified ✅ (22:20 令 交付三件 ✅).
+> **Progress (19:52)**: 154 done / 4500 (9×1): arm0=18·arm1=14·arm2=12·arm3=11·arm4=13·arm5=14·arm6=13·arm7=13·arm8=46 → **109 patches non-empty (71% overall)**. Last 30min: 52 files, 18 non-empty (35%). Last 60min: 82 files, 42 non-empty (51%). All 9 arms actively running (18 concurrent, 2/arm). Rate ~1.4 files/min, ~0.7 non-empty/min ≈ 42 non-empty/h daytime.
+> **429 = 100% in 9100 log (last 100 lines all 429, 0 are 200)**: Some 200s slip through between 429 retries → files still created. Retries 5× with ~30s backoff; most fail → empty patches (~130B files). 9090 serves glm-5.2 only.
+> **arm0 gate PASSES (recent 5: 4/5 non-empty ≥ 3/5 required)**: flask-5014(1539ch✅)·seaborn-3069(2308ch✅)·requests-1142(489ch✅)·pytest-10051(435ch✅)·astropy-13977(0ch❌). But L2 retention still fails on 429/min≤1 (actual ~100%). Holding at L2(2/arm): ①429 steady not rising ②L1 won't help (per-key/per-gateway limit) ③evening window 21:30 ~1h38m away ④instances warm and cycling.
+> **ETA CRISIS + SCOPE REDUCTION PROPOSAL (19:52)**: 4500-154=4346 remaining. Monday 12-07 ~28.2h away. Rates: daytime 42 non-empty/h, optimistic evening 100/h.
+> - **9×3×500** (13500): 133h @ evening → **NOT FEASIBLE**
+> - **9×1×500** (4500): 43h @ evening → **NOT FEASIBLE** (need 43h, have 28h)
+> - **9×1×200** (1800): 16h @ evening → **FEASIBLE** ✓ (if 21:30 window delivers ≥100/h)
+> - **9×2×200** (3600): 33h @ evening → **TIGHT** (barely over 28h)
+> - **9×1×100** (900): 7h @ evening / 18h @ daytime → **FEASIBLE** ✓✓ (safe fallback)
+> **PLAN**: At 21:30 test evening window. If 429<5% & rate≥100/h → switch to **9×1×200 stratified subset** (pick 200 by repo diversity + difficulty spread). If 429 persists → switch to **9×1×100 minimal subset**. Already-done 154 instances are across full 500; subset selection will maximize overlap with completed work. **Proposal submitted, awaiting 21:30 test to determine which option.**
+> **System health**: load 8.97·mem avail 1961G·disk /nas_train 88%·shm 1% — all OK. No失控进程.
+> **next wake**: hold 9 arms at L2(2/arm)·monitor 429+throughput·at 21:30 test evening window→select scope option→implement subset if needed·next ETA recompute at ~21:17 — WAITING=0
 
 > 📦 14:29/14:26/14:20/14:16/14:11/14:06/13:57/13:49/13:39/13:34/13:31/12:37/12:33/12:27/12:25/12:19/12:04/10:42/10:24/10:16/09:57/09:00/08:52/08:44/08:36/08:28/08:22/08:11/08:04/07:49/07:43/07:30/07:24/07:05/06:58/06:37/06:32/06:10/05:57/05:49/05:34/05:29/05:18/04:50/04:38/04:33/04:24/04:17/04:01/03:53/03:47/03:38/03:29/03:17/03:04/02:52/02:22/02:14/01:52/01:37/01:29/01:23/00:24/23:53/23:32/23:11/23:02/22:56/22:36/22:32/22:10/21:42/21:38/21:29/21:18/20:40/20:30/20:25/18:46/18:37/18:13/17:49/17:42/17:33/17:27/16:50/16:21/16:06/15:55/15:31/14:13/12:31/11:20/10:42/10:37/10:12 心跳已归档 → daily-memories-harness/2026-12-03.md + 2026-12-04.md（14:29 no-op心跳已并入归档，14:49为9-way ablation失败状态行）
 >
