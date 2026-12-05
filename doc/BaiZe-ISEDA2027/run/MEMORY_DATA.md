@@ -2,7 +2,19 @@
 
 WAITING: 1
 
-> 🔧 **心跳 · 2026-12-05 (R1795, 22:48) — CODE MERGE 8/10 DONE + s008 ~53%(ETA s008~23:05, s009~23:28) · auto_deploy_v2 alive(PID 1518181, polling) · math DONE · 7src TSV active · 5src TSV ready · .12 healthy(MemAvail 1.83TB/Anon 9.3GB) · GPUs idle · ckpt=iter_402000 · WAITING:1(code merge async, ETA~23:28)**
+> 🔧 **心跳 · 2026-12-05 (R1796, 22:55) — CODE MERGE 8/10 DONE + s008 ~82%(ETA~23:25) · auto_deploy_v2 alive(PID 1518181, polling 30s) · math DONE · 7src TSV active · 5src TSV ready · pretrain A/B: flash vs fused=0.11s(噪声)→attention backend 非根因 · common.env→flash · .12 healthy(MemAvail 1.8TB/Anon 9.6GB) · .29 GPUs all idle · ckpt=iter_402000 · WAITING:1(code merge async, ETA~23:25)**
+
+> **R1796 巡检 (2026-12-05 22:55) — code merge s008 82% + pretrain A/B 结果 + auto_deploy_v2 polling**：
+>
+> **Code merge (22:55)**：PID 486648 alive (elapsed ~11134s). 8/10 complete (s000-s007 .bin+.idx+.json verified). s008 in progress (.bin=271GB/351.7GB≈77%, copying cc_02_02 done@22:51, cc_05+cc_09 pending). avg ~23 min/shard @ 312MB/s. **ETA ~23:25** (s008~23:00, s009~23:25). No .fail. 3.1TB/3.73TB=83%.
+>
+> **auto_deploy_v2 (22:55)**：PID 1518181 alive (elapsed ~3401s), polling 30s. bins=9/10 idxs=8/10. Will auto-deploy 5src when 10/10+process exit. Does NOT restart training (per user令 ③).
+>
+> **Pretrain A/B test (#4187)**：flash 8GPU avg20-50=14.96s vs fused=15.07s → diff=0.11s(**噪声级**). ❌ **attention backend 非 S1→S2 0.8s 差距根因**. 投影 16GPU: flash~7.48s / fused~7.54s (vs production 7.81s, 2节点开销~0.3s). common.env 已改 flash（稳定性变更）. 7src smoke on .29 aborted during init (NCCL abort, no step data). .29 GPUs all idle.
+>
+> **🔴 决策树更新**: 7src+fused(16GPU)=7.97s FAIL · 7src+flash proj16GPU≈7.48s BORDERLINE(≤7.4s?) · **5src 投影**: step 应与 7src 相近(只减 Anon 不减 step)，但需实测 · **下一步=code merge→auto_deploy 5src→pretrain 16GPU 实测 5src**, 若>7.4s→写「S2 不做」
+>
+> **ops征询5问**: 已答(R1795)，状态不变(math DONE / 7src active / 5src ready / web不动 / 交接无异议).
 
 > **R1795 巡检 (2026-12-05 22:48) — code merge 8/10 + s008 53% + auto_deploy_v2 polling + ops征询5问已答**：
 >
