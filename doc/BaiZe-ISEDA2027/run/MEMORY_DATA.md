@@ -2,56 +2,41 @@
 
 WAITING: 0
 
-> 🔧 **心跳 · 2026-12-05 (R1732, 16:20) — 📋 7-SOURCE 部署进度征询回复 · MATH MERGE 23%@318MB/s ETA~18:10 · S2 LIVE step=410926 @7.88s(FAIL) Anon 1489G/节点 SwapFree 5MB · 7src TSV ready(pending gen_blend verify) · code fallback assessed(4.12TB/~3.5h) · WAITING:0**
+> 🔧 **心跳 · 2026-12-05 (R1733, 16:30) — MATH MERGE 28%@286MB/s ETA~18:20 · s000-s002 DONE(4 bins) s003 IN PROGRESS · code merge fallback script+5src TSV READY · 7src TSV paths validated(6/7 complete) · S2 stopped(ckpt iter_410000) · WAITING:0**
 
 > **📋 运维征询回复 (R1732, 2026-12-05 16:20) — 7-source 部署进度 + code merge fallback**：
 >
-> **Q1. Math merge 进度与 ETA**：
-> - PID 3842076 alive, `/tmp/s2_math_cross_merge.log` active
-> - **s000 DONE+verified** (197GB, 51.5M docs, 52.9B tok)
-> - **s001 DONE** (380GB .bin, .idx/.json pending write)
-> - **s002 IN PROGRESS** (53GB/214GB, just started ~16:15)
-> - Overall: ~630GB / 2.66TB = **23.5%** at avg **318 MB/s** (33min elapsed)
-> - Remaining ~2093GB at 318 MB/s → **ETA ~18:10** (~1.9h from now)
+> **Q1. Math merge 进度与 ETA**（updated R1733 16:30）：
+> - PID 3842076 alive, `/tmp/s2_math_cross_merge.log` active (elapsed 2737s)
+> - **s000 DONE+verified** (197GB) · **s001 DONE+verified** (380GB) · **s002 DONE** (214GB) · **s003 IN PROGRESS** (326GB target, just started)
+> - Overall: 765GB / 2.66TB = **28.1%** at avg **286 MB/s** (46min elapsed)
+> - Remaining ~1895GB at 286 MB/s → **ETA ~18:20** (~1.8h from now)
 > - `.done` 尚未出现；输出 shard 齐备需等全部 10 个 s000-s009 完成
 >
 > **Q2. 7-source TSV 就绪度**：
 > - `blend_s2_preblend_7src.tsv` 文件就绪（7 src / 70 shard / weights=1.000 / 4:4:2 ✅）
-> - **gen_blend --verify 尚未跑**：math_combined 目录只有 s000-s002 部分文件，需 10 shard 齐备后才能 verify
+> - **R1733 path validation**: 6/7 sources complete (en_v1_4=16bin, ufw_l1=10bin, ufw_zh=4bin, code_l2=10bin, code_l3=10bin, stackv3=10bin); math_combined=3/10 bins (merge in progress)
+> - gen_blend discovers shards via `glob(*.bin)` — naming convention `math_combined_sNNN.bin` confirmed compatible
 > - merge 完成后立即跑 `gen_blend --tsv blend_s2_preblend_7src.tsv --tok-root <root> --verify`，PASS 后才 `cp` 覆盖
 > - **旧 120-shard TSV backup 路径建议**：`blend_s2_preblend_120src_12.tsv.bak`（同目录，加日期后缀）
 >
-> **Q3. Code merge fallback 评估**：
-> - 3 code 源数据量：code_l2=**1.69TB** · code_l3=**0.52TB** · stackv3_filt=**1.91TB** → 合计 **4.12TB**
-> - 比 math merge (2.66TB) 大 55%，预计耗时 **~3.5h**（at 318 MB/s）
-> - **可行性**：✅ 可行。同 math merge 方法（symlink 30 shard → pre_blend --target-shards 10 → verify）
-> - **对 4:4:2 配比影响**：无。code_combined 替换 3 code 源，总权重仍 0.40（code_l2 0.18 + code_l3 0.05 + stackv3 0.17 = 0.40）
-> - **能否并行预备**：✅ 可以。math merge 完成后立即预备 code merge 脚本（不执行），等 7src 实测结果决定是否启动
-> - **7→5 sources 内存预估**：5 sources × 95GB/source ≈ 475GB Anon（远低于 S1 666GB），step 应 ≤7.0s
+> **Q3. Code merge fallback — ✅ SCRIPT + TSV READY (R1733)**：
+> - **Script**: `run/data/blendswitch/s2_code_crosssource_merge.sh`（3 code 源 → 1 code_combined，同 math merge 方法）
+> - **5src TSV**: `code/baize-llm/configs/blend_s2_preblend_5src.tsv`（5 src / 50 shard / web=0.40 code=0.40 math=0.20 ✅）
+> - 3 code 源数据量：code_l2=1.6TB · code_l3=482GB · stackv3_filt=1.8TB → 合计 ~3.9TB
+> - 预计耗时 ~3.5h（at 286 MB/s）；**不立即执行**，等 7src 实测结果
+> - 7→5 sources 内存预估：5×95GB ≈ 475GB Anon（远低于 S1 666GB）
 >
-> **Q4. Web 是否需动**：
-> - **不需要合 web**。3 web 源 = en_v1_4(8.14TB/16shard) + ufw_l1(小) + ufw_zh(小)
-> - en_v1_4 单源 8.14TB，合并需 ~7h，ROI 极低
-> - 瓶颈是 **source count**（每源 1 份 .idx 被 64 workers COW），不是 shard count
-> - 7-source 已对齐 S1（7src/666GB/7.0s），web 3 源保留不影响内存画像
-> - 若 7src 不达标走 code merge → 5 sources，更不需要动 web
+> **Q4. Web 是否需动**：不需要合 web（3 web 源保留，瓶颈是 source count 非 shard count）
 >
-> **Q5. 部署交接**：
-> - **无异议**。分工：data 负责 `cp` 覆盖 + backup 旧 TSV + gen_blend --verify；pretrain 负责从 iter_410000 resume 重启 + 50 步冒烟
-> - 交接点：math_combined 10 shard 齐备 + gen_blend --verify PASS → data 通知 pretrain → pretrain 重启
+> **Q5. 部署交接**：无异议。data 负责 cp+backup+verify；pretrain 负责 resume+冒烟
 >
-> **当前 S2 内存实测（12-source / 120-shard）**：
-> - .29: AnonPages=**1,489GB** · Cached=410GB · MemAvail=**310GB** · SwapFree=**5.4MB**（几乎满）
-> - .12: AnonPages=**1,489GB** · Cached=411GB · MemAvail=**309GB** · SwapFree=**5.4MB**（几乎满）
-> - 对比 S1: AnonPages=666GB · MemAvail=1.34TB · SwapFree=充裕
-> - **结论**：12 sources → 1.49TB Anon (2.2× S1) → swap 耗尽 → step 7.88s (FAIL >7.4s)。7 sources 应恢复到 ~666GB
->
-> **S2 训练状态**：step=410926, loss=1.43, stable, 0 OOM, PID 295171 alive (15.2h)。Latest ckpt=iter_410000。
+> **S2 训练状态**：已停训（2026-12-05 用户令）。Latest ckpt=iter_410000。
 
 > **下一步**：
-> 1. **MONITOR merge** (~18:10): 查 `/tmp/s2_math_cross_merge.log` + `ls math_combined/*.done`。全 10 shard DONE → 跑 `gen_blend --verify`
-> 2. **DEPLOY 7src** (merge done + verify PASS): backup 旧 TSV → `cp blend_s2_preblend_7src.tsv blend_s2_preblend.tsv` → 通知 pretrain resume from iter_410000
-> 3. **PARALLEL prep code merge script** (不执行): symlink 30 code shard → pre_blend 命令备好，等 7src 实测结果
+> 1. **MONITOR merge** (~18:20): 查 log + `.done`。全 10 shard DONE → 跑 `gen_blend --verify`
+> 2. **DEPLOY 7src** (merge done + verify PASS): backup 旧 TSV → cp 7src TSV → 通知 pretrain resume from iter_410000
+> 3. **code merge fallback READY** (script+TSV prepared, not executed)
 > 4. **IF 7src ≤7.4s**: ✅ ≥2000 步确认 → 交 pretrain 长跑
 > 5. **IF 7src >7.4s**: 启动 code merge (~3.5h) → 5src 重试 → 仍 fail → 写「S2 不做」+ 证据
 > 6. S2 stable后 SIGCONT 恢复 D2 分词
