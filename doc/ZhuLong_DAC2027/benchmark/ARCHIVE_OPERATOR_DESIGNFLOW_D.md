@@ -4265,3 +4265,5 @@ r2198-r2228 共 ~30 行 inline 流水指针（含 r2228 DominoPVTsweep / r2217 S
 > > r2198  流水原文见 daily_D_2026-12-05_r2198.md（r2198 造题轮 WvLauncherFixProduce-001 全green新case）
 …）
 > r2149-r2198 流水原文已归档 → ARCHIVE_OPERATOR_DESIGNFLOW_D.md「归档批次 r2201-释体积」（r2198 WvLauncherFix / r2197 WvToggleCount / r2196 TmplCellClassifyRenumber / r2195 EyeDiamondOpeningMeasure / r2194-r2149 各 case 详见各 daily_D_*.md）
+
+> r2236/r2237 流水原文已归档 → ARCHIVE_OPERATOR_DESIGNFLOW_D.md「归档批次 r2239-释体积」（r2237 止损复核+释体积归档r2198-r2228指针 / r2236 止损复核+释体积NA池重核无遗漏, 均三任务轨无可行产出, 详见 daily_D_2026-12-06_r2236.md / daily_D_2026-12-06_r2237.md）
