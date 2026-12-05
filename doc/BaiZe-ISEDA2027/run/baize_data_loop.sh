@@ -27,7 +27,7 @@ GIT_ROOT="$(git -C "$SCRIPT_DIR" rev-parse --show-toplevel 2>/dev/null || echo '
 REL="doc/BaiZe-ISEDA2027/run"
 
 # 编排 agent 的模型（opencode 的 provider/model 格式）
-OPENCODE_MODEL="glm/glm-5.2"
+OPENCODE_MODEL="agi-gateway/glm-5.2"
 
 # 🔑 2026-12-05 fix: 显式注入代理（loop 自身 git fetch/push 需访问 GitHub 外网）。
 # 启动环境注入不可靠（login shell / setsid 多次 fork 后 environ 丢失）→ 直接在脚本内 export。

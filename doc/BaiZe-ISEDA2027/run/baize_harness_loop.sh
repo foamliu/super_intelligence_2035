@@ -19,6 +19,11 @@
 #   3) commit 只 add 本任务自己的文件（旧版 git add -A 会把别的任务在途文件一起卷进提交）
 set -u
 
+# 2026-12-05 修复（Bug B）：sentinel 用 `setsid bash -lc` 重启本脚本时，login profile 未必把
+# ~/.npm-global/bin 放进 PATH → `ionice: failed to execute opencode` exit 127 静默空转。
+# 在脚本内显式补 PATH（opencode 在 ~/.npm-global/bin；cline 在 ~/.bun/bin，保留兼容）。
+export PATH="${HOME:-/home/app.e0031982}/.npm-global/bin:${HOME:-/home/app.e0031982}/.bun/bin:${HOME:-/home/app.e0031982}/.local/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:${PATH:-}"
+
 # 确保 opencode 在 PATH（.29 的 login shell 默认不含 ~/.npm-global/bin）
 export PATH="$HOME/.npm-global/bin:$PATH"
 
@@ -28,7 +33,7 @@ CWD="$SCRIPT_DIR"
 GIT_ROOT="$(git -C "$SCRIPT_DIR" rev-parse --show-toplevel 2>/dev/null || echo '/nas_train/app.e0031982/code/super_intelligence_2035')"
 REL="doc/BaiZe-ISEDA2027/run"
 
-MODEL="agi/glm-5.2"                 # 编排模型（opencode provider/model 格式；deepseek-v4-pro-fp4 额度已耗尽）
+MODEL="agi-gateway/glm-5.2"        # 编排模型（opencode provider/model 格式；provider 名匹配 ~/.config/opencode/opencode.json）
 # 🔑 key 不再传命令行：opencode 从 ~/.config/opencode/opencode.json 的 agi provider 读
 #    （该 provider 的 apiKey 与原 CLINE_KEY 同值，2026-12-05 冒烟测试通过）
 
