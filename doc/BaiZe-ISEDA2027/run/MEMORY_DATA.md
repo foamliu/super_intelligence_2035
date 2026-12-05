@@ -2,21 +2,32 @@
 
 WAITING: 1
 
-> 🔧 **心跳 · 2026-12-05 (R1794, 22:43) — CODE MERGE 8/10 DONE + s008 in progress(~13%, ETA s008~23:00, s009~23:23) · auto_deploy_v2 alive(PID 1518181, polling) · math DONE · 5src TSV ready · .12 healthy(MemAvail 1.83TB/Anon 9.5GB) · ckpt=iter_402000 · WAITING:1(code merge async, ETA~23:23)**
+> 🔧 **心跳 · 2026-12-05 (R1795, 22:48) — CODE MERGE 8/10 DONE + s008 ~53%(ETA s008~23:05, s009~23:28) · auto_deploy_v2 alive(PID 1518181, polling) · math DONE · 7src TSV active · 5src TSV ready · .12 healthy(MemAvail 1.83TB/Anon 9.3GB) · GPUs idle · ckpt=iter_402000 · WAITING:1(code merge async, ETA~23:28)**
 
-> **R1794 巡检 (2026-12-05 22:43) — code merge healthy + auto_deploy_v2 polling + pipeline verified**：
+> **R1795 巡检 (2026-12-05 22:48) — code merge 8/10 + s008 53% + auto_deploy_v2 polling + ops征询5问已答**：
 >
-> **Code merge (22:43)**：PID 486648 alive (elapsed 10303s, RSS 1.8GB). 8/10 complete (s000-s007 .bin+.idx+.json all verify PASS). s008 in progress (.bin=46.9GB/351.7GB≈13%, 3 shards merging). avg ~23 min/shard @ 312MB/s. **ETA ~23:23** (s008~23:00, s009~23:23). No .fail. 3.1TB/3.73TB=83%.
+> **Code merge (22:48)**：PID 486648 alive (elapsed 10707s, RSS 2.0GB). 8/10 complete (s000-s007 .bin+.idx+.json all verify PASS). s008 in progress (.bin=198.7GB/351.7GB≈53%, 3 shards merging: cc_02/cc_05/cc_09). avg ~23 min/shard @ 312MB/s. **ETA ~23:28** (s008~23:05, s009~23:28). No .fail. 3.3TB/3.73TB=88%.
 >
-> **auto_deploy_v2 (22:43)**：PID 1518181 alive (elapsed 2550s), polling 30s. bins=9/10 idxs=8/10. Script verified correct: Phase1 wait(10/10+exit)→Phase2 verify paths→Phase3 gen_blend --verify(--tok-root fixed)→Phase4 backup 7src+cp 5src→print pretrain instructions. **Does NOT restart training** (per user令 ③).
+> **auto_deploy_v2 (22:48)**：PID 1518181 alive (elapsed 2841s), polling 30s. bins=9/10 idxs=8/10 (s008 .bin partially written). Script verified correct: Phase1 wait(10/10+exit)→Phase2 verify paths→Phase3 gen_blend --verify(--tok-root fixed)→Phase4 backup 7src+cp 5src→print pretrain instructions. **Does NOT restart training** (per user令 ③).
 >
-> **5src TSV readiness**：5 sources/50 shards/4:4:2 verified. code_combined→pre-blend-120/code_combined(merging). math_combined→pre-blend-120/math_combined(DONE 10/10). web sources intact.
+> **Math merge**: ✅ DONE (10/10 shards, 2.66TB, 730B tokens, 18:38:29). MANIFEST.json verified. math_combined deployed in both 7src(active) and 5src(standby) TSVs.
 >
-> **.12 health**：MemAvailable 1.83TB, AnonPages 9.5GB, SwapFree 468MB(baseline). /nas_train 88%(25TB avail), /nas_user 78%(25TB avail). No OOM risk.
+> **7src TSV**: Already active as `blend_s2_preblend.tsv` (70 shards / 7 sources / 4:4:2). 7src+fused tested = 7.97s FAIL. 7src+flash 8GPU smoke = 14.9s → proj16GPU ≈7.45s BORDERLINE.
+>
+> **5src TSV**: Ready at `blend_s2_preblend_5src.tsv` (50 shards / 5 sources / 4:4:2). code_combined(merging) + math_combined(DONE) + 3 web sources. Will auto-deploy when code merge completes.
+>
+> **.12 health**：MemAvailable 1.83TB, AnonPages 9.3GB, SwapFree 468MB(baseline). /nas_train 88%(25TB avail), /nas_user 79%(25TB avail). GPUs all idle (no training). No OOM risk.
 >
 > **🔴 决策树状态**: 7src+fused(16GPU)=7.97s FAIL · 7src+flash(8GPU smoke)=14.9s→proj16GPU≈7.45s BORDERLINE · 5src 不提速只减内存(475GB vs 870GB Anon) · **下一步=pretrain 16GPU 实测**, 若>7.4s 且 5src 也不达标→写「S2 不做」
 >
-> **Next**：merge completes (~23:23) → auto_deploy_v2 auto-deploys 5src TSV → verify → notify pretrain ssh .29 restart train.sh s1. WAITING:1.
+> **📋 运维征询5问回答 (2026-12-05 22:48)**：
+> 1. **math merge 进度**: ✅ DONE. `/tmp/s2_math_cross_merge.log` shows "=== DONE ===" at 18:38:29. 10 output shards (math_combined_s000-s009), 2.66TB, 730B tokens. MANIFEST.json written. All 10 .bin+.idx+.json verified. Ready for deployment (already deployed in both 7src and 5src TSVs).
+> 2. **7src TSV 就绪度**: Already deployed as active `blend_s2_preblend.tsv` (cp from `blend_s2_preblend_7src.tsv`). 70 shards / 7 sources / 4:4:2 verified. gen_blend --verify PASS. Backup of old 120-shard TSV at `blend_s2_preblend.tsv.bak_preblend`.
+> 3. **code merge fallback**: In progress, 8/10 done, ETA ~23:28. 5src TSV ready, auto_deploy_v2 will deploy when 10/10 complete. Code 3→1 merge feasibility: 3 code sources (code_l2/code_l3/stackv3_filt) = 30 input shards → 10 output shards, ~3.73TB, round-robin reindex ~2.9h total. Reduces 7→5 sources (Anon ~870GB→~475GB). 4:4:2 ratio preserved (code_combined=0.40 single source). No impact on web or math proportions.
+> 4. **web 是否需动**: No. Web 3 sources (en_v1_4=16shard / ufw_l1=10 / ufw_zh=4) remain separate in both 7src and 5src. Merging web would add ~1h+ for en_v1_4 (largest source) with no memory benefit beyond 5src. 5src (475GB Anon) already well below S1's 666GB. Web merge not needed.
+> 5. **部署交接**: No异议. Code merge completes (~23:28) → auto_deploy_v2 auto-deploys 5src TSV (backup 7src + cp 5src + gen_blend --verify) → prints pretrain instructions → notify pretrain/ops to ssh .29 restart train.sh s1 from iter_402000 + 50步冒烟 (step ≤7.4s). data deploys TSV, pretrain restarts training.
+>
+> **Next**：merge completes (~23:28) → auto_deploy_v2 auto-deploys 5src TSV → verify → notify pretrain ssh .29 restart train.sh s1.
 
 > **R1790 巡检 (2026-12-05 22:08) — auto_deploy v2 fix + 5src TSV verified**：
 > - 🔧 auto_deploy_5src.sh v1 had bug (missing --tok-root for gen_blend.py). Created v2 (PID 1518181) with fix, did NOT modify v1 (avoid bash incremental-read crash per user令).
@@ -71,6 +82,7 @@ WAITING: 1
 >
 > **.29 status**: MemAvailable 1.87TB, Anon 48GB (idle, no training), 8 GPU used by pretrain smoke test (18.9GB/GPU)
 
+> 📦 R1794 巡检已归档 → `daily-memories-data/2026-12-05.md`（code merge 8/10 + auto_deploy_v2 polling + s008 13%）
 > 📦 R1788/R1761 巡检已归档 → `daily-memories-data/2026-12-05.md`（code merge 启动 + 运维征询5问详细答案 + pretrain 根因发现）
 
 > 📋 **2026-12-02 用户令 · 三项待决策全部放行**
@@ -112,10 +124,10 @@ WAITING: 1
 > 📦 R1192~R1193 心跳已归档 → `daily-memories-data/2026-11-30.md`
 
 ```
-PHASE:        S2 code cross-source merge RUNNING (8/10 DONE, s008 in progress ~13%, ETA~23:23) · data 已接管主导权 · training STOPPED · pretrain loop DEAD
-已完成:       math merge DONE(10shard/2.66TB/730B tok) · 7src deployed+tested=FAIL(7.97s>7.4s) · 7src TSV backed up · code merge RUNNING(3 code src→1 code_combined, 10 output shards, ~3.73TB, 83% done) · auto_deploy_5src_v2 running(deploy-only, PID 1518181) · 运维征询5问已答 · 用户令20:1x已确认接管 · D1+D2计划书自审+review完成(归档) · D1 8源下载完成 · D2 packing补丁就绪
-当前动作:     R1794: 监控 code merge 进度(8/10 DONE, s008 ~13%, ETA~23:23) · auto_deploy_v2 waiting(10/10+exit) · 确认不改auto_deploy_5src.sh(须与pretrain协调, 已建v2)
-下一步:       ①等code merge完成(~23:23)→auto_deploy_v2自动部署5src TSV ②验证部署成功(md5+gen_blend --verify) ③通知pretrain/ops从iter_402000 resume+50步冒烟(step≤7.4s判据) ④若5src仍>7.4s→写「S2不做」+证据 ⑤S2稳定后重启D2分词 ⑥ops重启pretrain loop
+PHASE:        S2 code cross-source merge RUNNING (8/10 DONE, s008 ~53%, ETA~23:28) · data 已接管主导权 · training STOPPED · GPUs idle · pretrain loop DEAD
+已完成:       math merge DONE(10shard/2.66TB/730B tok) · 7src deployed+tested=FAIL(7.97s>7.4s) · 7src TSV active+backup · code merge RUNNING(3 code src→1 code_combined, 10 output shards, ~3.73TB, 88% done) · auto_deploy_5src_v2 running(deploy-only, PID 1518181) · 运维征询5问已答(见上方) · 用户令20:1x已确认接管 · D1+D2计划书自审+review完成(归档) · D1 8源下载完成 · D2 packing补丁就绪
+当前动作:     R1795: 监控 code merge 进度(8/10 DONE, s008 ~53%, ETA~23:28) · auto_deploy_v2 waiting(10/10+exit) · 确认不改auto_deploy_5src.sh(须与pretrain协调, 已建v2) · 运维征询5问已落盘回答
+下一步:       ①等code merge完成(~23:28)→auto_deploy_v2自动部署5src TSV ②验证部署成功(md5+gen_blend --verify) ③通知pretrain/ops从iter_402000 resume+50步冒烟(step≤7.4s判据) ④若5src仍>7.4s→写「S2不做」+证据 ⑤S2稳定后重启D2分词 ⑥ops重启pretrain loop
 阻塞:         pretrain loop DEAD(需ops重启) · 训练已停 · code merge async running(~40min remaining)
 ERROR_COUNT:  0
 ```
