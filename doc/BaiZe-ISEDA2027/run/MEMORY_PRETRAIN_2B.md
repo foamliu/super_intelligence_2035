@@ -1,8 +1,10 @@
-WAITING: 0 — **🔴 torch 2.8.0 回退 env 构建中 · 训练运行中 iter~402459/avg50=7.84s/~535k · 0 NaN/0 skip · 5src 50shard · py308_venv: torch 2.8.0+cu128 ✅ causal_conv1d 1.5.3.post1 编译中(PID 2334222) · 待装: mamba_ssm 2.2.6.post3(--no-deps) + flash_attn 2.8.3 + TE v2.12 · 根因=torch 2.9.0 回归 · S1=613k/7.0s · source count 已证伪(12/7/5 全 ~7.9s)**
+WAITING: 0 — **🔴 TE v2.12 编译中(PID 2346997 @.29) · 训练运行中 iter~402790/avg16=8.03s/~522k · 0 NaN/0 skip · 5src 50shard · py308_venv: torch 2.8.0+cu128 ✅ flash_attn 2.8.3 ✅(pre-built wheel) causal_conv1d 1.5.3.post1 ✅ mamba_ssm 2.2.6.post3 ✅ megatron/omegaconf/transformers ✅(copied from py310) pybind11/cmake ✅ · TE v2.12 building(NVTE_SKIP_SUBMODULE_CHECKS=1, CUDA_HOME=cuda-12.8) · 下一步: TE 完成后停训→50步冒烟(py308_venv+blockwise FP8+5src+iter_402000 resume) · 判据 step ≤7.0s/≥600k · 根因=torch 2.9.0 回归 · S1=613k/7.0s · source count 已证伪(12/7/5 全 ~7.9s)**
 
 > 🔴 **2026-12-04 21:30 用户令 · 吞吐实验 6h 窗 · 已结束（mixed FP8 BLOCKED → production 已恢复 #4138）**。TE 2.17.1 assertion 阻断 mixed FP8，blockwise FP8 上限=541k/7.74s。§20 报告已交付（164KB）。
 
 > 📋 **#4184 心跳（20:15）· code merge 健康 · s000✅(370G) s001 292G/387G(~75%) · 564MB/s · ETA~21:45 · auto_deploy deploy-only waiting(PID 883013) · 16 GPU 全空 · .29 MemAvail=1963G · ckpt 402000 intact · WAITING=1（等 merge 完成）**
+
+> 📋 **#4194 心跳（01:35）· 🔴 TE v2.12 编译中 · 训练健康 iter 402790/700000 · avg16=8.03s/~522k tok/s · 0 NaN/0 skip/0 OOM · loss~1.46 · LR warmup 3.9e-4/1e-3 · 16 GPU 81-100%/75GB/603-688W · MemAvail .29~1048G · py308_venv 进展：torch 2.8.0+cu128 ✅ · flash_attn 2.8.3 ✅（pre-built wheel: flash_attn-2.8.3+cu12torch2.8cxx11abiTRUE-cp310，直接从 GitHub releases 下载安装，ABI 匹配 torch 2.8.0）· causal_conv1d 1.5.3.post1 ✅ · mamba_ssm 2.2.6.post3 ✅ · megatron/omegaconf/transformers/mcore_bridge ✅（从 py310 site-packages 复制）· pybind11 3.1.0 + cmake 4.5.1 ✅ · peft 0.21.3 + accelerate ✅ · **TE v2.12 编译中**（PID 2346997, NVTE_SKIP_SUBMODULE_CHECKS=1, CUDA_HOME=cuda-12.8, TORCH_CUDA_ARCH_LIST=9.0, MAX_JOBS=8, ETA~30min）· numpy 仍 1.26.4 ✅（未被 TE deps 升级）· 下一步：TE 完成后→验证 import transformer_engine→停训→50步冒烟（PY=py308_venv + blockwise FP8 + 5src TSV + iter_402000 resume）· 判据：step ≤7.0s / ≥600k / 0 NaN / 0 skip · 注意：train.sh 硬编码 CUDA_HOME=cuda-12.9，冒烟需改 PY + CUDA_HOME（或用 env override）**
 
 > 📋 **#4193 心跳（00:52）· 🔴 torch 2.8.0 回退 env 构建中 · 训练健康 iter 402459/700000 · avg50=7.84s/~535k tok/s · 0 NaN/0 skip/0 OOM · loss~1.44 · LR warmup 2.28e-4/1e-3 · 16 GPU 87-100%/75GB/493-587W · MemAvail .29=1048G · py308_venv 进展：torch 2.8.0+cu128 ✅ · causal_conv1d 1.7.0→卸载→1.5.3.post1 编译中(后台 PID 2334222, build script /tmp/build_py308_v2.sh) · 首次尝试 mamba_ssm 无版本 pin → 拉 CUDA 13 deps → kill → 重启用 --no-deps · 待装：mamba_ssm 2.2.6.post3 --no-deps + flash_attn 2.8.3 + TE v2.12 源码编译 · 下一步：env 完成后停训 50 步冒烟（blockwise FP8 + 5src TSV + iter_402000 resume）· 判据：step ≤7.0s / ≥600k / 0 NaN / 0 skip**
 
@@ -73,18 +75,21 @@ WAITING: 0 — **🔴 torch 2.8.0 回退 env 构建中 · 训练运行中 iter~4
 >
 > 📦 **2026-12-04 用户令（停止调研立即优化吞吐）+ 2026-12-03 运维令（blockwise FP8 内存清理）+ 2026-12-04 运维令（从 iter_402000 resume·删除污染 ckpt 404k/406k）** → 全部已完成。原文归档 daily-memories/2026-12-{03,04,05}.md。
 
-## 进度快照（#4193 · 2026-12-06 00:52）· WAITING=0
+## 进度快照（#4194 · 2026-12-06 01:35）· WAITING=0
 
-**production 状态**：**训练运行中** · 5src/50shard TSV active · iter ~402459/700000 · 16 GPU 87-100%/75GB · avg50=7.84s/~535k tok/s · 0 NaN/0 skip/0 OOM · loss~1.44 · LR warmup 2.28e-4/1e-3 · common.env: flash/blockwise/nw8
+**production 状态**：**训练运行中** · 5src/50shard TSV active · iter ~402790/700000 · 16 GPU 81-100%/75GB · avg16=8.03s/~522k tok/s · 0 NaN/0 skip/0 OOM · loss~1.46 · LR warmup 3.9e-4/1e-3 · common.env: flash/blockwise/nw8
 
 **torch 2.8.0 回退 env 构建（py308_venv @ .29）**：
-- torch 2.8.0+cu128 ✅（`/nas_train/app.e0031982/miniforge3/envs/py308_venv`）
-- numpy 1.26.4 + einops + datasets + tokenizers + safetensors + PyYAML + tqdm ✅
-- causal_conv1d 1.5.3.post1 **编译中**（后台 PID 2334222, CUDA_HOME=/usr/local/cuda-12.8, TORCH_CUDA_ARCH_LIST=9.0）
-- 待装：mamba_ssm 2.2.6.post3 (--no-deps, 避免 CUDA 13 依赖) → flash_attn 2.8.3 → TE v2.12 源码编译
-- 首次 mamba_ssm 安装无版本 pin → 拉 CUDA 13 deps (nvidia-cuda-cupti==13.0.85 等) → kill → 重启带 --no-deps
-- 冒烟计划：停训 → 切 py308_venv → blockwise FP8 + 5src TSV + iter_402000 resume → 50 步 → 判据 step ≤7.0s / ≥600k / 0 NaN / 0 skip
-- build 脚本：`/tmp/build_py308_v2.sh`，日志 `/tmp/py308_build_v2.log`
+- torch 2.8.0+cu128 ✅ · cxx11ABI=True
+- flash_attn 2.8.3 ✅（pre-built wheel: `flash_attn-2.8.3+cu12torch2.8cxx11abiTRUE-cp310-cp310-linux_x86_64.whl`，从 GitHub releases 下载，ABI 匹配 torch 2.8.0）
+- causal_conv1d 1.5.3.post1 ✅ · mamba_ssm 2.2.6.post3 ✅
+- megatron / mcore_bridge / omegaconf / transformers ✅（从 py310 site-packages 复制）
+- pybind11 3.1.0 + cmake 4.5.1 ✅ · peft 0.21.3 + accelerate ✅ · torch_memory_saver 0.0.9 ✅
+- numpy 1.26.4 ✅（未被 TE deps 升级）
+- **TE v2.12 编译中**（PID 2346997, NVTE_SKIP_SUBMODULE_CHECKS=1, CUDA_HOME=cuda-12.8, ETA~30min）
+- TE repo at v2.12 tag (`/nas_train/app.e0031982/code/TransformerEngine`)
+- 冒烟计划：TE 完成 → 验证 import → 停训 → PY=py308_venv + blockwise FP8 + 5src TSV + iter_402000 resume → 50 步 → 判据 step ≤7.0s / ≥600k / 0 NaN / 0 skip
+- 注意：train.sh 硬编码 `CUDA_HOME=/usr/local/cuda-12.9`（L281-282, L315-316），冒烟需改 PY + CUDA_HOME 或用 env override
 
 **5src 冒烟结果（FAIL）**：
 - code merge 23:23 完成 → auto_deploy v2 23:25 部署 5src TSV → 训练 23:40 从 iter_402000 resume
@@ -103,16 +108,17 @@ WAITING: 0 — **🔴 torch 2.8.0 回退 env 构建中 · 训练运行中 iter~4
 **S1→S2 0.8s 差距真正根因**：S1（613k/7.0s）与 S2（~531k/7.9s）都用 FP8（613K 配方含 FP8）。已排除：①source count ②attention backend（flash vs fused=0.11s）③FP8 recipe（tensorwise vs blockwise=0.02s）。唯一系统级变化 = **2026-12-03 的 torch 2.9.0+cu128 / CUDA 12.9 / TE 2.17.1 升级**。
 
 **下一轮唤醒动作**：
-1. **训练健康**：训练继续运行（iter 402410，0 NaN/0 skip），无需干预
-2. **检查 mamba_ssm/causal_conv1d 编译**：`/nas_train/app.e0031982/miniforge3/envs/py308_venv/bin/pip list | grep -E 'mamba|causal'` — 若已完成，继续装 flash_attn 2.8.3
-3. **flash_attn 2.8.3 安装**：`pip install flash-attn==2.8.3 --no-build-isolation`（需 CUDA_HOME=/usr/local/cuda-12.8）
-4. **TE 2.12 源码编译**：`cd /nas_train/app.e0031982/code/TransformerEngine && git checkout v2.12.0 && CUDACXX=/usr/local/cuda-12.8/bin/nvcc pip install -e .`
-5. **50 步冒烟**（env 完成后）：停训 → 切 py308_venv → tensorwise FP8 + 5src TSV + iter_402000 resume → 判据 step ≤7.0s / ≥600k / 0 NaN / 0 skip
-6. **ckpt 安全**：iter_402000 intact，当前训练推进至 402410（下一个 save@404000）
-5. **50 步冒烟**：step ≤7.4s? 0 OOM? 0 NaN? 0 skip?
-6. **达标 → 长跑 ≥2000 步确认 >600k**；**仍 >7.0s → 按用户令 step 6 继续 web merge → 3src 重测**
-7. **关键预判**：基于 12src→7src 经验（step 几乎未改善 7.9→7.8s），5src 也可能不达标。若 5src FAIL → TE v2.19 + mixed FP8 是唯一已知可到 600k 的路径（预期 7.0s/613k），需提请用户批准 TE v2.19 升级
-8. 报告追加 §22
+1. **检查 TE v2.12 编译**：`ps -p 2346997` / `tail /tmp/te_v212_py308_build3.log` — 若完成，验证 `import transformer_engine` in py308_venv
+2. **若 TE 编译失败**：检查 `/tmp/te_v212_py308_build3.log` 错误，可能需装 ninja 或调整 CMake 参数
+3. **TE 完成后 → 50 步冒烟**：
+   a. 停训：`.29` kill train.sh PID 1506189 + launcher；`.12` pkill -9 pretrain_launcher
+   b. 确认 16 GPU 全空 + iter_402000 ckpt intact
+   c. 修改 train.sh 或用 env override：`PY=/nas_train/app.e0031982/miniforge3/envs/py308_venv/bin` + `CUDA_HOME=/usr/local/cuda-12.8` + `LD_LIBRARY_PATH=/usr/local/cuda-12.8/lib64`
+   d. 从 iter_402000 resume S2：`setsid bash -lc 'PY=... CUDA_HOME=... bash /nas_train/app.e0031982/code/baize-llm/scripts/train.sh s1' > /tmp/baize_s1_py308_smoke.log 2>&1 < /dev/null &`
+   e. 50 步冒烟判据：step ≤7.0s / ≥600k / 0 NaN / 0 skip
+4. **达标 → 长跑 ≥2000 步确认 >600k**；**仍 >7.0s → torch 2.9.0 非根因，需另找原因**
+5. **ckpt 安全**：iter_402000 intact，当前训练推进至 ~402790（下一个 save@404000）
+6. 报告追加 §22
 
 ---
 
