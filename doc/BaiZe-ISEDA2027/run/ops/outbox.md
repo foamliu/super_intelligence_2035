@@ -6451,3 +6451,106 @@ echo "=== DONE 325 | $(date '+%F %T') ==="
 [0] host=whag0pgpuap12 is_.17=0 date=2026-12-05 21:36:41
 SKIP: RUN 325 仅 .17 执行
 ```
+
+---
+
+## RUN_ID 325 · 2026-12-05 22:34:29 · host=s0pgpuap12 · exit=0
+
+**Command**
+```bash
+set -u
+IS17=0; [ "$(hostname -I 2>/dev/null | grep -c '10.252.32.17')" -gt 0 ] && IS17=1
+case "$(hostname)" in *p17*) IS17=1;; esac
+echo "[0] host=$(hostname) is_.17=$IS17 date=$(date '+%F %T')"
+if [ "$IS17" -ne 1 ]; then echo "SKIP: RUN 325 仅 .17 执行"; exit 0; fi
+
+echo "== A. 端口监听 =="
+ss -tlnp 2>/dev/null | grep -E ':(3333|18096|8666|18888|9003|8096|8097|8099|8090)\b' | cut -c1-130
+for p in 3333 18096 8666 18888 9003 8096 8097 8099; do
+  if timeout 3 bash -c "echo > /dev/tcp/127.0.0.1/$p" 2>/dev/null; then echo "  port $p OPEN"; else echo "  port $p closed"; fi
+done
+
+echo "== B. HTTP 探针 =="
+for u in http://127.0.0.1:18888/docs http://127.0.0.1:9003/ http://127.0.0.1:8096/v1/models http://127.0.0.1:8097/v1/models http://127.0.0.1:8099/v1/models; do
+  code=$(curl -m5 -sS -o /dev/null -w '%{http_code}' "$u" 2>/dev/null || echo ERR)
+  echo "  $u -> $code"
+done
+
+echo "== C. GPU / load =="
+timeout 15 nvidia-smi --query-gpu=index,utilization.gpu,memory.used --format=csv,noheader 2>/dev/null || echo "  nvidia-smi NA"
+uptime
+
+echo "== D. 关键进程 =="
+pgrep -af 'vllm|sglang' 2>/dev/null | cut -c1-140 | head -6
+pgrep -af 'baize_posttrain_loop|eda_fastmcp|Octen|chroma' 2>/dev/null | cut -c1-140 | head -6
+
+echo "== E. 日志尾 =="
+ls -lt /tmp/*posttrain* /tmp/*vllm* /tmp/*tunnel* 2>/dev/null | head -8
+tail -6 /tmp/baize_posttrain_loop.log 2>/dev/null | cut -c1-160
+
+echo "== F. 判断提示 =="
+echo "  3333 OPEN 且沙盒映射端口(18096/8666) OPEN ⇒ 隧道通；再看 18888/9003/8096/8097 模型与工具链"
+echo "=== DONE 325 | $(date '+%F %T') ==="
+```
+
+**Output**
+```
+[0] host=s0pgpuap12 is_.17=1 date=2026-12-05 22:34:33
+== A. 端口监听 ==
+LISTEN    0         2048               0.0.0.0:8096             0.0.0.0:*        users:(("python",pid=3061311,fd=44))             
+LISTEN    0         2048               0.0.0.0:8099             0.0.0.0:*                                                         
+LISTEN    0         2048               0.0.0.0:18888            0.0.0.0:*        users:(("python",pid=3054387,fd=3))              
+LISTEN    0         2048               0.0.0.0:9003             0.0.0.0:*        users:(("python",pid=2987600,fd=86))             
+  port 3333 closed
+  port 18096 closed
+  port 8666 closed
+  port 18888 OPEN
+  port 9003 OPEN
+  port 8096 OPEN
+  port 8097 closed
+  port 8099 OPEN
+== B. HTTP 探针 ==
+  http://127.0.0.1:18888/docs -> 404
+  http://127.0.0.1:9003/ -> 404
+  http://127.0.0.1:8096/v1/models -> 200
+  http://127.0.0.1:8097/v1/models -> 000ERR
+  http://127.0.0.1:8099/v1/models -> 200
+== C. GPU / load ==
+0, 0 %, 44309 MiB
+1, 0 %, 43902 MiB
+2, 0 %, 43902 MiB
+3, 0 %, 43902 MiB
+4, 0 %, 8077 MiB
+5, 0 %, 38143 MiB
+6, 29 %, 4949 MiB
+7, 0 %, 37837 MiB
+ 22:34:40 up 8 days,  9:17,  6 users,  load average: 176.87, 178.24, 178.21
+== D. 关键进程 ==
+20343 sglang::router                                                                                                                   
+20823 /opt/sglang/bin/python3 /opt/sglang/bin/sglang serve --trust-remote-code --model-path /models/Qwen3.8-27B --kv-cache-dtype fp8_e4m3 --
+21323 /opt/sglang/bin/python3 -c from multiprocessing.resource_tracker import main;main(32)
+21324 sglang::scheduler_TP0                                                                                                                 
+21357 sglang::scheduler_TP1                                                                                                                 
+21396 sglang::scheduler_TP2                                                                                                                 
+2892010 bash /nas_data/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/baize_posttrain_loop.sh
+2908318 /nas_data/app.e0031982/code/eda_fastmcp/.venv/bin/python /nas_data/app.e0031982/code/research_fastmcp/main.py
+3054386 bash -c cd /home/app.e0031982/code/eda_fastmcp && EDA_MCP_PORT=18888 EDA_MCP_TRANSPORT=sse .venv/bin/python main.py > /tmp/mcp_18888
+== E. 日志尾 ==
+-rw-r-----  1 app.e0031982 app.adm 2032370 Dec  5 22:34 /tmp/baize_posttrain_loop.log
+-rw-r-----  1 app.e0031982 app.adm   29438 Dec  5 22:34 /tmp/vllm_glm4_8096.log
+-rw-r-----  1 app.e0031982 app.adm   30799 Dec  5 22:32 /tmp/vllm_qwen25coder_gpu7_8095.log
+-rw-r-----  1 app.e0031982 app.adm    1178 Dec  5 22:26 /tmp/vllm_dist_93941995e8454d9c8fefc6e0f41f2f50
+-rw-r-----  1 app.e0031982 app.adm    8509 Dec  5 21:58 /tmp/vllm_survey_qwen25coder_gpu4_8095.log
+-rw-r-----  1 app.e0031982 app.adm 3033511 Dec  5 21:39 /tmp/posttrain_idx_wake930
+-rw-r-----  1 app.e0031982 app.adm    9299 Dec  5 21:36 /tmp/vllm_survey_qwen2.5-coder-14b_gpu7_8095.log
+-rw-r-----  1 app.e0031982 app.adm      11 Dec  5 20:37 /tmp/baize_posttrain_last_push
+- **GLM-4-9B :8096** UP✅ / **Qwen3.8-27B :8099** UP✅ → both ready for eval once tunnel recovers
+- **Qwen2.5-Coder-14B (GPU7:8095)**: alive but stuck in vLLM import (17min, 0 MiB on GPU) due to load=181
+- **Qwen4-35B-A3B sglang CRASHED**: `transformers 5.3.0` doesn't support `qwen4_moe` architecture; can't upgrade under load=181
+- **Next**: need ops to restart tunnel (Windows `tunnel.ps1`); once tunnel+load recover → run eval on available models; Qwen4 may need transformers from sourc
+[loop] 2026-12-05 22:34:38 opencode returned (exit 0), checking git sync ...
+[push] 2026-12-05 22:34:39 push interval reached, syncing ...
+== F. 判断提示 ==
+  3333 OPEN 且沙盒映射端口(18096/8666) OPEN ⇒ 隧道通；再看 18888/9003/8096/8097 模型与工具链
+=== DONE 325 | 2026-12-05 22:34:41 ===
+```
