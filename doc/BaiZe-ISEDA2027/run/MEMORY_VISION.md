@@ -1,17 +1,15 @@
 WAITING: 1
 
-> 🚀 wake#1830 2026-12-06 07:3x · **🔵 P0 retrain 训练中（step 1650/10006·8.32s/step·ETA~19.3h·log 健康）**：
-> **PID3565526 alive**（Rl state·14474s wall·GPU6 15077MiB 30%util）。日志 `/tmp/p0_retrain_local2_20261206.log`（step1650 loss=0.0004 avg10=0.0175·log 3min 前活跃）。
-> **训练进度**：step1650/10006（ep0/2）loss avg10=0.0175（健康·正常波动）。8.32s/step 稳定。
+> 🚀 wake#1831 2026-12-06 06:0x · **🔵 P0 retrain 训练中（step 1700/10006·8.32s/step·ETA~19.2h·log 健康）**：
+> **PID3565526 alive**（Rl state·14829s wall·GPU6 15077MiB 30%util）。日志 `/tmp/p0_retrain_local2_20261206.log`（step1700 loss=0.0001 avg10=0.0189·log 2min 前活跃）。
+> **训练进度**：step1700/10006（ep0/2）loss avg10=0.0189（健康·正常波动）。8.32s/step 稳定。
 > **P3 prep 全部就绪**：p3_signal_data/ 114 files·manifest 覆盖全部 113 qid·0 missing·P0 pertask/summary 存在·sft_cot.jsonl.bak(2959850B) 待恢复。
-> **ETA**：(10006−1650)×8.32s ≈ 19.3h（≈明日凌晨 ~02:40）。
+> **ETA**：(10006−1700)×8.32s ≈ 19.2h（≈明日凌晨 ~01:20）。
 > **research 日报**：2026-12-06 期 vision 无新增可执行项（Liquid AI 对照基线仅参考·非指令）。
 > **下一步**：① 下轮查 log step 进度；② 训练完成 → `python stage3_p3_tool.py --stage eval --port 30007 --n-runs 3 --gpu 6`；③ 恢复 sft_cot.jsonl.bak。
 > **git**：本轮仅更新 MEMORY + daily。**WAITING: 1**（P0 retrain 后台跑·poll）。
 
-> 📦 wake#1829~#1798（2026-12-06 02:2x~07:0x，~32 轮 P0 retrain polling·step 150→1600）已滚动归档至 `daily-memories-vision/2026-12-06.md`。
-
-> 📦 wake#1828~#1798（2026-12-06 02:2x~07:0x，~32 轮 P0 retrain polling·step 150→1600）已滚动归档至 `daily-memories-vision/2026-12-06.md`。
+> 📦 wake#1830~#1798（2026-12-06 02:2x~07:3x，~33 轮 P0 retrain polling·step 150→1650）已滚动归档至 `daily-memories-vision/2026-12-06.md`。
 
 > 📦 wake#1821~#1798（2026-12-06 02:2x~05:0x，~24 轮 P0 retrain polling·step 150→1200）已滚动归档至 `daily-memories-vision/2026-12-06.md`。
 
