@@ -1,4 +1,63 @@
 # OPS INBOX — 运维下发命令（外部运维编辑，中继只读）
+<!-- RUN_ID: 321 -->
+## RUN_ID 321 — **data agent 探查 + 若死则拉起（2026-12-05 · 用户令 · 需在 .12 执行）**
+
+> **用户令**：「用 .12 的 ops 中继把 data agent 拉起来，它可能死了」。
+> **背景**：`ops/.last_run_id.12 = 310`，`.12` 中继最后执行 **RUN 310 @ 2026-11-30 20:03**（已停 ~5 天）；
+> data 线 MEMORY 最后心跳 **2026-12-04 15:58（R1728）**，S2 pre-blend RUN#4 后 **VERDICT PENDING** 再无记录。
+> **本 RUN 需在 `.12` 执行**（data agent 跑在 `.12`）。若落在 `.29`，**只探查不拉起**（脚本内已判断）。
+>
+> ① 探查 data agent + `.12` 中继健康 ② data agent 若死 → `setsid` 拉起（用法见 `baize_data_loop.sh` L6-8）。
+> 🚫 不碰 pretrain 训练、不改 data 配置、不 kill 别线。
+
+```bash
+set -u
+IS12=0; [ "$(hostname -I 2>/dev/null | grep -c '10.239.2.12')" -gt 0 ] && IS12=1
+echo "[0] exec_host=$(hostname) is_.12=$IS12 date=$(date '+%F %T')"
+REPO=/nas_train/app.e0031982/code/super_intelligence_2035
+RUN=$REPO/doc/BaiZe-ISEDA2027/run
+DL=$RUN/baize_data_loop.sh
+DL_LOG=/tmp/baize_data_loop.log
+
+echo "== A. ops 中继健康 =="
+echo "  .12_last_run_id=$(cat $RUN/ops/.last_run_id.12 2>/dev/null || echo NA)  .29_last_run_id=$(cat $RUN/ops/.last_run_id 2>/dev/null || echo NA)"
+ls -l --time-style=+%F_%T /tmp/baize_ops_relay.12.log 2>/dev/null | awk '{print "  relay.12.log mtime="$6" size="$5}' || echo "  relay.12.log MISS"
+echo "  relay procs: $(pgrep -af 'ops_relay|relay\.sh' 2>/dev/null | cut -c1-100 | head -3 | tr '\n' '|')"
+
+echo "== B. data agent 死活 =="
+echo "  data_loop count=$(pgrep -fc 'baize_data_loop\.sh' 2>/dev/null || echo 0) pids=[$(pgrep -af 'baize_data_loop\.sh' 2>/dev/null | awk '{print $1}' | tr '\n' ' ')]"
+echo "  cline=$(pgrep -xc cline 2>/dev/null || echo 0) bun=$(pgrep -xc bun 2>/dev/null || echo 0)"
+ls -l --time-style=+%F_%T $DL_LOG 2>/dev/null | awk '{print "  data_loop.log mtime="$6" size="$5}' || echo "  data_loop.log MISS"
+echo "  --- log tail 10 ---"; tail -10 $DL_LOG 2>/dev/null | cut -c1-150
+echo "  --- MEMORY_DATA 前 6 行 ---"; head -6 $RUN/MEMORY_DATA.md 2>/dev/null | cut -c1-140
+
+echo "== C. 前置文件 =="
+for f in "$DL" "$RUN/BAIZE_DATA_TASK.md" "/nas_train/app.e0031982/.cline_data/globalState.json" "$REPO/doc/keys.txt"; do [ -f "$f" ] && echo "  OK   $f ($(stat -c %s "$f")B)" || echo "  MISS $f"; done
+echo "  llm_rotate.sh: $([ -f "$RUN/llm_rotate.sh" ] && echo OK || echo MISS)"
+echo "  MemAvail=$(awk '/MemAvailable/{printf "%.0fG", $2/1024/1024}' /proc/meminfo) loadavg=$(cut -d' ' -f1-3 /proc/loadavg)"
+
+echo "== D. 拉起（仅 .12 且已死）=="
+if [ "$IS12" -eq 0 ]; then
+  echo "  SKIP spawn: 本机非 .12（data agent 属 .12）"
+elif [ "$(pgrep -fc 'baize_data_loop\.sh' 2>/dev/null || echo 0)" -ge 1 ]; then
+  echo "  ALIVE(count>=1) -> 不拉起，仅记录"
+else
+  echo "  DEAD -> setsid 拉起"
+  cd "$RUN" && setsid bash "$DL" > /tmp/baize_data_loop.log 2>&1 < /dev/null &
+  sleep 8
+  echo "  after_start count=$(pgrep -fc 'baize_data_loop\.sh' 2>/dev/null || echo 0) pids=[$(pgrep -af 'baize_data_loop\.sh' 2>/dev/null | awk '{print $1}' | tr '\n' ' ')]"
+  echo "  boot tail:"; tail -6 $DL_LOG 2>/dev/null | cut -c1-140
+fi
+
+echo "== E. 验收快照 =="
+echo "  data_loop count=$(pgrep -fc 'baize_data_loop\.sh' 2>/dev/null || echo 0) cline=$(pgrep -xc cline 2>/dev/null || echo 0)"
+echo "  log_mtime=$(stat -c %y $DL_LOG 2>/dev/null | cut -c1-19)"
+echo "=== DONE 321 | $(date '+%F %T') ==="
+```
+
+> **判据**：① A 段看出 `.12` 中继是否还活；② B 段给出 data agent 存活证据；③ 若在 `.12` 且原 DEAD，D 段拉起后 `count=1`；④ 若落在 `.29`，D 段显示 `SKIP spawn`（**不算失败**，需另让 `.12` 中继执行）。
+
+---
 <!-- RUN_ID: 320 -->
 ## RUN_ID 320 — **kill opencode 孤儿 + 修 loop 三处 bug + 重启 loop（重发 RUN 318 · 修复 CRLF/heredoc 问题）**
 
