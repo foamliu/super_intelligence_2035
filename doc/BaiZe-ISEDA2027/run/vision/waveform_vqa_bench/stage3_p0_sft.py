@@ -348,6 +348,16 @@ def stage_sft(seed=42, epochs=2, lr=1e-4, rank=16, alpha=32, max_steps=None):
 
 def _start_vqa_server(port, adapter_path, gpu_id=6):
     """Start a temporary VQA server with the trained adapter."""
+    try:
+        req = urllib.request.Request(f"http://127.0.0.1:{port}/health")
+        with urllib.request.urlopen(req, timeout=5) as r:
+            res = json.loads(r.read())
+        if res.get("ok") and res.get("ready"):
+            print(f"[eval] found existing server on :{port}: {res}", flush=True)
+            return port
+    except Exception:
+        pass
+
     server_script = os.path.join(os.path.dirname(ROOT), "vqa_tool", "qwen35_vqa_server.py")
     log_path = "/tmp/vqa_sft_p0_server.log"
     cmd = (f"CUDA_VISIBLE_DEVICES={gpu_id} setsid python {server_script} "
@@ -479,15 +489,11 @@ def _run_eval(server, run_id, seed=42, n_workers=8):
 
 def _mcnemar_exact(b, c):
     """Exact McNemar test (binomial)."""
-    from scipy.stats import binom_test
     if b + c == 0:
         return 1.0
-    p = binom_test(min(b, c), b + c, 0.5) if hasattr(binom_test, '__call__') else None
-    if p is None:
-        from scipy.stats import binomtest
-        result = binomtest(min(b, c), b + c, 0.5)
-        p = result.pvalue
-    return p
+    from scipy.stats import binomtest
+    result = binomtest(min(b, c), b + c, 0.5)
+    return result.pvalue
 
 
 def stage_eval(port=30005, n_runs=3, gpu_id=6):
