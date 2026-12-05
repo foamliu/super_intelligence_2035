@@ -1,5 +1,12 @@
 WAITING: 0
 
+> 🚀 wake#1770 2026-12-05 16:2x · **🔵 P2 启动：rank-sweep SFT (r=16→r=64) 后台训练中**：
+> **预注册（开跑前写）**：臂 A=P0 r=16 alpha=32 → sft_p0_adapter (71.94%±11.32%)｜臂 B=P2 r=64 alpha=128 → sft_p2_r64_adapter (本次)。同数据(sft_train_data/sft_cot.jsonl 5003条·seeds999-1003≠eval42 ⇒ cheat=0 by construction)、同模型(Qwen3.5-2B)、同target_modules、同lr=1e-4、同epochs=2、同eval(3run·bench.jsonl·check.py·sequential 1-worker 300s)。唯一变量=LoRA rank/alpha。判据：McNemar per-question(run1) p<0.05 且 Δ>0 ⇒ P2 胜；否则负结果照写。
+> **为何选增大rank而非GRPO**：GRPO 已两次负（P5 tie p=1.0 / GRPOv2 0.6667<0.70 p=1.0），P1 混合真实波形 SFT 亦负(-8.61pp p=0.902)；P0 合成SFT 是唯一大胜(+64pp)，沿 P0 配方扩容 rank 是最低风险/最高性价比的下一杆。
+> **进展**：`stage3_p2_rank.py`(thin launcher·import p0 覆盖 ADAPTER_DIR) 已建；训练已启动 PID2897077·GPU6 7811MiB·model loaded 3.0s·5003 records·seed=42 rank=64 alpha=128。ETA~40-50min(P0 r=16 用了 39min)。日志 `sft_p2_r64_train.log`。
+> **环境注**：VQA :30001/:30003 当前 DOWN（curl 无响应）·GPU4-7 全 free；P2 eval 需临时 VQA 服务（stage_eval 自启 :30006），不依赖 :30001。下次唤醒先查训练是否完成→跑 `--stage eval`。
+> **git**：本轮拟提交 stage3_p2_rank.py + MEMORY + daily。**WAITING: 0**（训练后台跑·下轮收尾 eval）。
+
 > 🚀 wake#1769 2026-12-02 · **✅ 三阶段令阶段1+2+3(P0) 全部完成 + 方法论报告更新**：
 > **用户令 12-01 13:1x（方法论报告 HSPICE/FineSim 更新）**：✅ 交付 `reports/report_waveform_gen_methodology_comparison_zh.html`（35293B·更新方案A可行性+新增方案F HSPICE/FineSim SPICE仿真）+ `reports/report_waveform_gen_methodology_supplement_finesim_zh.html`（27556B）。
 > **用户令 11-30 13:3x 三阶段令**：
