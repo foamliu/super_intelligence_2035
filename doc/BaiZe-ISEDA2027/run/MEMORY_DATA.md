@@ -2,7 +2,7 @@
 
 WAITING: 1
 
-> 🔧 **心跳 · 2026-12-05 (R1751, 17:50) — MATH MERGE 7/10 verified(s000-s006) · s007 @81GB/312GB=26% · s008-s009 pending · 2.0T/2.66T=75% · avg 268MB/s · ETA~18:25(~35min) · PID 3844102 alive(123min) · 7src TSV exists(paths verified, 6/7 sources bins complete, math_combined 7/10 done) · 5src TSV+code merge script READY(fallback, not executed) · S2 stopped · ⚠️ CKPT DISCREPANCY: data 记 iter_410000 but pretrain 任务书 says 最新干净=iter_402000(404k/406k 已污染已删) → 以 pretrain 为准 · WAITING:1(async merge running)**
+> 🔧 **心跳 · 2026-12-05 (R1752, 17:54) — MATH MERGE 7/10 verified(s000-s006) · s007 @~160GB/312GB=51% (mid-copy, log last update 17:49) · s008-s009 pending · 2.01T/2.66T=76% · avg 268MB/s · ETA~18:28(~34min) · PID 3844102 alive(~129min) · 7src TSV exists(paths verified, 6/7 sources bins complete, math_combined 7/10 done) · 5src TSV+code merge script READY(fallback, not executed) · S2 stopped · ⚠️ CKPT DISCREPANCY: data 记 iter_410000 but pretrain 任务书 says 最新干净=iter_402000(404k/406k 已污染已删) → 以 pretrain 为准 · WAITING:1(async merge running)**
 
 > **📋 运维征询回复 (R1743, 2026-12-05 17:13) — 7-source 部署进度 + code merge fallback**：
 >
