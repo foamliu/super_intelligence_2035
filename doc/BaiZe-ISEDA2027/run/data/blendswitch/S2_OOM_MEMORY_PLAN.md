@@ -1,26 +1,27 @@
 # S2 DataLoader OOM 内存崩溃 · 定量归因与方案书
 
-> **🔄 v20 更新（2026-12-04 13:33）· data 主导 · ✅ KILLED wrong spawn+nw=3 training · GPUs FREE · stackv3_filt merge 6/10 (s006 started, ETA~14:23) · deploy script ready**：
+> **🔄 v21 更新（2026-12-05 15:25）· data 主导 · ✅ S2 120-shard fork+nw=8 LIVE: 8000 steps 0 OOM · step ~7.9s (≤7.4s ❌) · mem 1.4TB plateau · watchdog v2 restarted · FLAGGING FOR USER DECISION**：
 >
-> 1. **✅ data 主动 kill 了 pretrain 的错误 spawn+nw=3 训练**（13:28）：
->    - pretrain 13:10 用 inline env（nw=3/spawn/pw=1）+ 180 shard 启动 → AnonPages .29=1,348G / .12=1,402G, SwapFree=0
->    - data kill 后：.29 AnonPages=6G/MemAvail=1.87T · .12 AnonPages=47G/MemAvail=1.85T · GPU 全空闲
->    - 理由：spawn step time ~8.67s 不满足 7.4s；内存将 OOM；零价值等待自然崩溃
-> 2. **stackv3_filt merge 6/10**：s000-s005 done, s006 started (8GB/~240GB), PID 587765 on .12, ETA ~14:23
-> 3. **9/10 源已 verified complete**（10 .bin + 10 .idx each）
-> 4. **部署脚本就绪**：`run/data/blendswitch/deploy_120shard_restart.sh`
->    - 验证 stackv3_filt 10/10 → 备份 180-shard TSV → 部署 120-shard TSV → DRY RUN → GPU 空闲检查 → `bash train.sh s1`（无 inline env 覆盖）
-> 5. **下一步**：merge 完成 → 执行部署脚本 → 从 iter_402000 resume fork+nw=8+120 shard → 验收 step ≤7.4s + ≥2000 步 0 OOM
+> **🔑 120-SHARD EXPERIMENT RESULT (Dec-4 15:56 → Dec-5 15:25, ~23h)**：
+> 1. **S2 RUN #4**: fork+nw=8+pw=0+no_mmap=0 + 120-shard blend + iter_402000 resume + seed=1234
+> 2. **PROGRESS**: iter_402000 → iter_410000 (**8000 steps completed**), 4 checkpoints saved OK
+> 3. **0 OOM ✅**: No crash in ~23h. Memory plateaued at ~1.4TB/node (NOT growing).
+> 4. **STEP TIME ~7.9s ❌**: 651 logged steps, avg=7.91s, range 7.64–9.00s. Stable from step 2 (7.79s) to step 650+ (~7.9s) — **NOT degrading**. Never below 7.4s. Root cause: swap thrashing from 1.4TB AnonPages (.12 SwapFree=4KB!).
+> 5. **MEMORY**: .29 Anon=1,424G MemAvail=449G SwapFree=3.5G · .12 Anon=1,417G MemAvail=299G SwapFree=4KB. 2.1× S1's 666GB. Swap essentially exhausted on .12 but system survives (kernel reclaiming pages).
+> 6. **WATCHDOG**: Original v1 died at 15:59 (~23h ago). **Restarted v2** (PID 2540601, threshold 1.7TB, 15s interval, log `/tmp/s2_autokill_fork_nw8_v2.log`).
+> 7. **VERDICT**: 0 OOM criterion ✅ PASS (8000 ≫ 2000). Step ≤7.4s ❌ FAIL (7.9s, ~7% over). Memory high but stable. **Awaiting user decision**: accept 7.9s (~7% over, not 50% like nw=0) or try 100-shard to match S1's ~7.0s?
 >
 > | 配置 | AnonPages(.29) | MemAvailable(.29) | step time | 结果 |
 > |:---|---:|---:|---:|:---|
 > | spawn+nw=2+pw=1+no_mmap=1 (v12 方案E) | 1,093 GB | 785 GB | 8.67s ❌ | 5次 OOM 崩溃 (rc=137) |
 > | spawn+nw=4+pw=1+no_mmap=0 (crash #4) | 1,833 GB | 105 GB | — | 立即 OOM |
-> | fork+nw=8+pw=0+no_mmap=0 (v13 启动时) | 217 GB | 1,620 GB | — | ✅ 启动 |
-> | fork+nw=8+pw=0+no_mmap=0 (v14 33min后) | 1,367 GB | 449 GB | 7.78s ❌ | 0 OOM, 220 步 |
-> | fork+nw=8+pw=0+no_mmap=0 (v15 47min·plateau) | 1,450 GB | 370 GB | 7.82s ❌ | 0 OOM, 330 步·已停 |
-> | spawn+nw=3+pw=1 (v19 pretrain错误重启) | 1,348 GB→killed | 1,874 GB→killed | — | **data 主动 kill (13:28)** |
-> | **fork+nw=8+pw=0+no_mmap=0 (120 shard·待测)** | **待测** | **待测** | **~7.21s? ✅?** | **待测** |
+> | fork+nw=8+pw=0+no_mmap=0 (v13 180shard 启动) | 217 GB | 1,620 GB | — | ✅ 启动 |
+> | fork+nw=8+pw=0+no_mmap=0 (v14 180shard 33min) | 1,367 GB | 449 GB | 7.78s ❌ | 0 OOM, 220 步 |
+> | fork+nw=8+pw=0+no_mmap=0 (v15 180shard 47min) | 1,450 GB | 370 GB | 7.82s ❌ | 0 OOM, 330 步·已停 |
+> | spawn+nw=3+pw=1 (v19 pretrain错误重启) | 1,348 GB→killed | 1,874 GB→killed | — | data 主动 kill (13:28) |
+> | **fork+nw=8+pw=0+no_mmap=0 (120shard v21·23h)** | **1,424 GB** | **449 GB** | **7.91s ❌** | **✅ 0 OOM, 8000 步, LIVE** |
+>
+> **⚠️ KEY INSIGHT**: 120-shard vs 180-shard makes almost NO difference in step time (7.91s vs 7.78-7.82s) or memory (1,424 vs 1,367-1,450 GB). The bottleneck is **12 sources × 64 workers/node COW breakage**, not shard count. S1 (7 sources, 100 shards) = 666GB / 7.0s. S2 (12 sources, 120 shards) = 1.4TB / 7.9s. The 5 extra sources drive 2.1× memory → swap pressure → +0.9s step time.
 
 > **🔄 v19 更新（2026-12-04 13:20）· data 主导 · ⚠️ PRETRAIN RESTARTED S2 WITH WRONG CONFIG (spawn+nw=3, 180 shard) · OOM IMMINENT · SHARD MERGE 9/10 DONE (code_l2 ✅, stackv3_filt 5/10 ETA~14:25) · 120-shard TSV ready**：
 >

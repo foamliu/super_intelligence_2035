@@ -2,46 +2,30 @@
 
 WAITING: 0
 
-> 🔧 **心跳 · 2026-12-04 (R1728, 15:58) — 🔄 S2 fork+nw=8+120shard RUN #4 (15:56) · init phase: .12 Anon=148G .29 Anon=163G · auto-kill@1.8TB · 0 steps yet · WAITING:0**
+> 🔧 **心跳 · 2026-12-05 (R1729, 15:25) — S2 fork+nw=8+120shard RUN #4 LIVE · 8000 steps 0 OOM · step ~7.9s (≤7.4s ❌) · Anon .29=1,424G .12=1,417G · swap nearly full · watchdog v2 restarted · iter_410000 · WAITING:0**
 
-> **本轮关键动作 (R1728)**：
-> 1. **KILLED 3 wrong runs**: spawn+nw=3 (pretrain override), spawn+nw=2 (common.env tampered), spawn+nw=8 (crashed NCCL timeout). All killed immediately.
-> 2. **KEY FINDING — spawn is WORSE than fork for 120shard**: With spawn, each worker independently loads 82GB index → 8 ranks×82GB + N_workers×82GB. For nw=8: 656+5248=5904GB instant OOM. For nw=2: 656+1312=1968GB OOM. **Only fork allows nw>0** because COW shares parent's index.
-> 3. **common.env = S1 stable**: nw=8, fork, pw=0, no_mmap=0, attention_backend=fused
-> 4. **S2 TRAINING RUN #4 STARTED (15:56)**: fork+nw=8+pw=0+no_mmap=0 (S1 stable config) + 120 shard blend + iter_402000 resume + seed=1234
->    - Auto-kill guard at 1.8TB AnonPages (checks every 15s, kills both nodes)
->    - Monitor log: `/tmp/s2_autokill_fork_nw8.log`
->    - Train log: `/tmp/s2_train_fork_nw8_v3.log` on .29
-> 5. **PREVIOUS RUN DATA**: fork+nw=8+120shard reached 1.17TB at 28min (killed prematurely). S1 (100shard) stabilized at 666GB. Unknown if 120shard stabilizes under 1.8TB — letting it run this time.
-> 6. **VERDICT PENDING**: If mem stabilizes <1.8TB and step≤7.4s → S2 GO. If mem hits 1.8TB → S2 NOT FEASIBLE with current 120shard layout.
-> 4. **MEMORY MONITOR + WATCHDOG**: `/tmp/s2_mem_monitor_fork_nw8_v2.log` (10s interval) + auto-kill watchdog at AnonPages>1.8TB
-> 5. **MEMORY GROWTH (fork+nw=8+120shard)**:
->    - t=0min: AnonPages ~15GB (init)
->    - t=5min: AnonPages ~186GB (index loading)
->    - t=10min: AnonPages ~251GB (COW starting)
->    - t=15min: AnonPages ~360GB (COW phase, rate ~40GB/min)
->    - **Projection**: if rate continues → 1.8TB at ~60min → watchdog kills
->    - **S1 comparison**: S1 (100 shard) stabilized at 666GB; S2 (120 shard) may stabilize at ~800GB or keep growing
-> 6. **PREVIOUS EXPERIMENT RESULTS (this session)**:
->    - **spawn+nw=3+120shard**: Memory stable at 7GB during init — spawn eliminates COW entirely. But NCCL timeout (init took >10min). **spawn is NOT a solution for nw=8**: each of 64 workers independently loads 82GB index = 5248GB instant OOM
->    - **fork+nw=8+120shard**: COW memory growth, reached 1.17TB at 28min in previous attempt (killed manually, not OOM)
-> 7. **ROOT CAUSE**: 8 rank processes each independently load full 120-shard index (~82GB/rank = 656GB/node). fork workers share via COW (grows over time). spawn workers each load independently (instant OOM at nw=8).
-> 8. **latest ckpt**: iter_402000
-> 9. **pretrain loop DEAD** (18th crash) — data is running S2 experiments per user directive
+> **本轮关键发现 (R1729)**：
+> 1. **S2 RUN #4 STILL ALIVE**: fork+nw=8+120shard, started Dec-4 15:56, now ~23h elapsed. Progressed iter_402000→410000 (**8000 steps, 0 OOM ✅**). Checkpoints every 2000 steps saved OK.
+> 2. **STEP TIME = ~7.9s (above 7.4s ❌)**: 651 logged steps, avg=7.91s, range 7.64–9.00s. Step time was 7.79s at step 2 and still ~7.9s at step 650 — **stable, NOT degrading**. Never below 7.4s. Root cause: memory pressure (1.4TB Anon vs S1's 666GB) → swap thrashing (.12 SwapFree=4KB!).
+> 3. **MEMORY = 1.4TB/node (2.1× S1)**: .29 AnonPages=1,424G MemAvail=449G SwapFree=3.5G · .12 AnonPages=1,417G MemAvail=299G SwapFree=4KB. Memory plateaued (hasn't crashed in 23h) but swap is essentially exhausted on .12.
+> 4. **WATCHDOG WAS DEAD** (died at 15:59, ~23h ago) → **restarted v2** (PID 2540601, threshold 1.7TB, checks every 15s, log `/tmp/s2_autokill_fork_nw8_v2.log`). Training continues safely.
+> 5. **VERDICT**: 0 OOM criterion ✅ PASS (8000 steps). Step ≤7.4s ❌ FAIL (avg 7.9s, consistently above threshold). Memory high but stable. **Flagging for user decision**: 7.9s is ~7% over 7.4s (not the 50% reduction the user feared from nw=0). Training is making progress — 8000 steps / 4 checkpoints saved.
+> 6. **PRETRAIN LOOP STILL DEAD** (19th+ crash) — data running S2 per user directive. OPS needs to restart pretrain loop.
+> 7. **latest ckpt**: iter_410000
 
 > **验收状态**：
-> - step ≤7.4s：❌ FAIL — fork+nw=8+120shard: memory OOM before 1st step (AnonPages grew to 1.17TB/.12, killed at 14:32)
-> - ≥2000 步 0 OOM：❌ FAIL — 0 steps completed, killed during initialization
+> - step ≤7.4s：❌ FAIL — avg 7.91s (range 7.64–9.00s), stable but consistently above 7.4s
+> - ≥2000 步 0 OOM：✅ PASS — 8000 steps, 0 OOM in ~23h
 > - shard merge：✅ 10/10 DONE
-> - TSV deployed：✅ 120 shard
-> - **实验 1 (fork+nw=8+120shard)**：❌ FAILED — mem grew to .29=1.05TB / .12=1.17TB in ~28min, killed before 1st step. S1(100shard)=666GB, S2(120shard) grew 1.6x+ and still climbing. Root cause: COW on fork with 64 workers/node touching different index pages.
+> - TSV deployed：✅ 120 shard (blend_s2_preblend.tsv)
+> - **120-shard fork+nw=8 实验**：0 OOM ✅ / step 7.9s ❌ / mem 1.4TB (precarious but stable)
 
 > **下一步**：
-> 1. **实验 2：spawn+nw=8+120shard** — spawn avoids COW (each worker starts fresh, no inherited index). 10-27 #806 showed spawn reduces per-worker RSS by 79%. Expected mem: ~170GB/node (666×0.21×1.2 for 120 shards). Risk: startup overhead, NCCL compatibility.
-> 2. 若 spawn 不兼容 → **实验 3：nw=4+fork+120shard** — halves workers, expected ~525-585GB/node. Risk: throughput may drop (nw=4 ≈ 450-500K tok/s → step ~8.4s > 7.4s).
-> 3. 若 nw=4 也不达标 → **实验 4：nw=8+fork+60shard** — halve shard count, expected ~630-700GB/node.
-> 4. 若全部不达标 → 写「S2 不做」+ 证据
-> 5. S2 稳定后 SIGCONT 恢复 D2 分词
+> 1. **MONITOR**: Let S2 continue running (making progress, saving checkpoints). Watchdog guards against OOM crash.
+> 2. **FLAG FOR USER**: Step time 7.9s > 7.4s threshold — is this acceptable (~7% over, not 50% like nw=0)? Or declare "S2 不做"?
+> 3. **IF USER REJECTS 7.9s**: Try reducing shard count to 100 (match S1) — would reduce COW pressure, expected mem ~700-800GB, step ~7.0-7.2s. But changes blend ratios.
+> 4. **IF USER ACCEPTS 7.9s**: Let it run to completion (700k iters). At 7.9s/step, remaining ~290k steps ≈ 23.7 days.
+> 5. S2 stable后 SIGCONT 恢复 D2 分词 (prolong/wholebooks still SIGSTOP'd)
 
 > 📋 **2026-12-04 运维令 · S2 blend pre-blend shard 数优化**
 >
