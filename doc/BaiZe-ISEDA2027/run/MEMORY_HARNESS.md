@@ -112,12 +112,12 @@ WAITING: 0
 
 > ✅ **用户令 · 2026-11-29 08:2x — 跑完 r2 → 妥善保存 → 启动 r3** · ✅ 全闭环（r3 eval 8/8 DONE + 3run HTML + r3 tarball + git push 2 commits 00ff819a7f+402b23a1d4）
 >
-> **当前状态 2026-12-06 05:21（wake525·536 done/900(59.6%)·8 arms predicting·arm8 STOPPED+eval done·429 storm on 9100 retries absorb·ETA ~12h→Sun ~17:30）**
+> **当前状态 2026-12-06 05:29（wake526·540 done/900(60.0%)·8 arms predicting·arm8 STOPPED+eval done·429 storm on 9100 retries absorb·ETA ~12h→Sun ~17:30）**
 > **用户令 20:1x 生效**: 优先级改为 9×1×100(=900)→9×1×200(=1800)→9×1×500(=4500)，逐级推进。当前目标=**9×1×100**。
-> **Progress (05:21)**: arms 0-7 done=427/800. arm0=62·arm1=52·arm2=31·arm3=50·arm4=61·arm5=57·arm6=57·arm7=57·arm8=109(✅STOPPED·eval done). Remaining=364 (arms 0-7). Files on disk: 478 (all non-empty✅). done-vs-files gap=58=in-flight instances.
-> **Throughput**: ~30 done/h (since 04:48). ETA ~12h → ~17:30 Sun Dec 6 for 9×1×100. Monday deadline met.
-> **arm2 slowest**: done=31 (on astropy-7606, hard instance). arm0=62 (django-11095 in-flight).
-> **429 STORM**: gw_proxy 9100 log last 200 lines ALL 429 (backoff 18-30s). 9090 has 0 429s. Retries absorb → throughput ~30/h (slow but progressing). All 8 remaining arms on 9100.
+> **Progress (05:29)**: arms 0-7 done=431/800. arm0=64·arm1=52·arm2=32·arm3=50·arm4=62·arm5=57·arm6=57·arm7=57·arm8=109(✅STOPPED·eval done 48/100). Remaining=360 (arms 0-7). Files on disk: 482 (all non-empty✅). done-vs-files gap=58=in-flight instances. patch=406/540=75.2%·infra=66/540=12.2%.
+> **Throughput**: ~30 done/h. ETA ~12h → ~17:30 Sun Dec 6 for 9×1×100. Monday deadline met.
+> **arm2 slowest**: done=32 (on astropy-7606, hard instance). arm3+arm5 on long instances 24-25min (astropy/django).
+> **429 STORM**: gw_proxy 9100 log last 60 lines ALL 429 (backoff 30s). 9090 has 0 429s. Retries absorb → throughput ~30/h (slow but progressing). All 8 remaining arms on 9100.
 > **watcher bug (transient, self-resolved)**: watch_ablation_9way_eval.sh line 53 race condition — pgrep returns PID that exits before /proc/PID/environ read → `arm_predict_alive` falsely returns "not alive" → triggered repeated arm2 evals 03:00–03:16 (each ~8s on 26 instances, eval JSON n<50 so retried). Self-resolved after exiting PID left pgrep results. Watcher now correctly sees all 8 arms alive, silently looping. No harm (eval at nice19, no predict interference). Bug noted for future fix.
 > **stop_arms_loop**: PID1959943 running (polls every 60s, auto-stops arms at 100 done + merges predictions).
 > **watcher**: PID1224098 running (auto-evals stopped arms serially; currently silent — all arms alive).
@@ -230,16 +230,16 @@ WAITING: 0
 
 ## 📊 进度快照
 
-PHASE:        9way消融 run1·9×1×100 RUNNING·475 files on disk/900(52.8%)·536 done in progress JSON·8 arms predicting+arm8 STOPPED&EVAL DONE(48/80 resolved)·429 storm on 9100(retries absorb)·ETA ~14:15 Sun
-已完成:       arm8 STOPPED(eval:48/80=60% resolved)·sentinel+gw_proxy self-heal running·stop_arms_loop running(PID1959943)·watcher running(PID1224098)
-当前动作:     8 arms predicting(arm0=51files/62done·arm1=45/52·arm2=38/31·arm3=39/50·arm4=53/61·arm5=50/57·arm6=50/57·arm7=49/57)·ALL arms on gw_proxy 9100(deepseek-v4-flash API)·429 retries with 11-30s backoff absorb some·throughput 23 files/30min=46 files/h·watcher temp bug with arm2(self-resolved:predict PID gap caused premature eval attempts,now predict alive again,watcher sleeping normally)
+PHASE:        9way消融 run1·9×1×100 RUNNING·540 done/900(60.0%)·482 files on disk·8 arms predicting+arm8 STOPPED&EVAL DONE(48/100 resolved)·429 storm on 9100(retries absorb)·ETA ~17:30 Sun
+已完成:       arm8 STOPPED(eval:48/100=48% resolved)·sentinel+gw_proxy self-heal running·stop_arms_loop running(PID1959943)·watcher running(PID1224098)
+当前动作:     8 arms predicting(arm0=53f/64d·arm1=45f/52d·arm2=39f/32d·arm3=41f/50d·arm4=55f/62d·arm5=50f/57d·arm6=50f/57d·arm7=49f/57d)·ALL arms on gw_proxy 9100(deepseek-v4-flash)·429 100% retries w/ 30s backoff·throughput ~30 done/h·arm3+arm5 on long instances(astropy/django,24-25min)
 下一步:       stop_arms_loop auto-stops arms at 100→watcher auto-evals→9×1×100 ablation report→if time→9×1×200
-阻塞:         无·429 storm on 9100 but retries absorbing·ETA ~14:15 Sun
+阻塞:         无·429 storm on 9100 but retries absorbing·ETA ~17:30 Sun(360 remaining÷30/h≈12h)
 ERROR_COUNT:  0
   体积: TASK≈32KB / MEMORY≈31KB
   📦 2026-12-01 22:01 ~ 12-05 23:55 心跳已归档 → daily-memories-harness/2026-12-{02,03,04,05,06}.md
 
-  🔔 心跳 2026-12-06 05:05: **9×1×100 RUNNING** — 475 files on disk/900 (52.8%) — 536 done in progress JSON — 8 arms predicting(arm0=51f/62d·arm1=45f/52d·arm2=38f/31d·arm3=39f/50d·arm4=53f/61d·arm5=50f/57d·arm6=50f/57d·arm7=49f/57d)·arm8 STOPPED&EVAL DONE(48/80=60%) — **stop_arms_loop PID1959943** running — **watcher PID1224098** alive(sleeping normally,temp arm2 bug self-resolved) — **429 STORM**: gw_proxy 9100→deepseek-v4-flash /v1·100% 429 retries in log·backoff 11-30s·some eventually succeed·9090(→/cloud,doubao-pro)idle 0 429 — throughput 23 files/30min=46 files/h — ETA ~14:15 Sun Dec 6 (425 remaining÷46/h≈9.2h) — sentinel: loop PID3395129·sentinel PID3263625·gw_proxy 9090+9100 UP·fail_count=0·breaker_trips=0·loop_count=1 — health: load 26/224✅·mem avail 1161G✅·shm 2%✅·disk 4%✅ — **PLAN**: stop_arms_loop auto-stops at 100→watcher auto-evals→9×1×100 ablation report→if time→9×1×200 — WAITING=0
+  🔔 心跳 2026-12-06 05:29: **9×1×100 RUNNING** — 540 done/900 (60.0%) — 482 files on disk — 8 arms predicting(arm0=53f/64d·arm1=45f/52d·arm2=39f/32d·arm3=41f/50d·arm4=55f/62d·arm5=50f/57d·arm6=50f/57d·arm7=49f/57d)·arm8 STOPPED&EVAL DONE(48/100=48%) — patch_total=406/540=75.2%·infra=66/540=12.2% — **stop_arms_loop PID1959943** running — **watcher PID1224098** alive — **429 STORM**: gw_proxy 9100→deepseek-v4-flash·100% 429 retries·30s backoff·9090 idle 0 429 — throughput ~30 done/h — ETA ~17:30 Sun Dec 6 (360 remaining÷30/h≈12h) — sentinel: loop PID3395129·sentinel PID3263625·gw_proxy 9090+9100 UP·fail_count=0·breaker_trips=0·loop_count=1 — health: load 9.3/224✅·mem avail 1952G✅·shm 2%✅·disk 89%✅ — **PLAN**: stop_arms_loop auto-stops at 100→watcher auto-evals→9×1×100 ablation report→if time→9×1×200 — WAITING=0
 
 
 
