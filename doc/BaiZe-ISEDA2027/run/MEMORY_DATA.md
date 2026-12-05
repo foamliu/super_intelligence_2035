@@ -2,7 +2,7 @@
 
 WAITING: 1
 
-> 🔧 **心跳 · 2026-12-05 (R1774, 20:47) — CODE MERGE RUNNING (PID 486648 alive, elapsed ~3400s, 3/10 shards verified DONE s000-s002, s003 IN PROGRESS, 1.17TB/3.73TB=31%, avg 367MB/s, ETA ~22:45) · auto_deploy_5src.sh (PID 883013, polling 30s, bins=4/10 idxs=3/10 at 20:46, will auto: verify 5src paths→gen_blend --verify→backup 7src TSV→deploy 5src TSV→print pretrain restart instructions→exit) · 5src TSV pre-verified ✅ · 用户令已确认 data 正式接管 merge/pre-blend/TSV部署 · 不改 auto_deploy_5src.sh · merge完成→auto_deploy部署→通知pretrain/ops ssh .29 起 train.sh s1 · S2 training STOPPED · 7src FAIL(7.97s avg>7.4s) · ckpt=iter_402000 · /nas_user 27TB free · WAITING:1(code merge async)**
+> 🔧 **心跳 · 2026-12-05 (R1775, 20:51) — CODE MERGE RUNNING (PID 486648 alive, elapsed ~3655s, 4/10 .bin done s000-s003, 3/10 .idx verified s000-s002, s003 .bin writing 89GB/367GB, 1.3TB/3.73TB=35%, avg 366MB/s, ETA ~22:45) · auto_deploy_5src.sh (PID 883013, polling 30s, will auto: verify 5src paths→gen_blend --verify→backup 7src TSV→deploy 5src TSV→print pretrain restart instructions→exit) · 5src TSV pre-verified ✅ · 用户令(20:1x)已确认 data 正式接管 merge/pre-blend/TSV部署 · 不改 auto_deploy_5src.sh(须与pretrain协调) · merge完成→auto_deploy部署→通知pretrain/ops ssh .29 起 train.sh s1 · S2 training STOPPED · 7src FAIL(7.97s avg>7.4s) · ckpt=iter_402000 · /nas_user 27TB free · WAITING:1(code merge async)**
 
 > **R1761 巡检 (2026-12-05 19:17) — 运维征询5问 + code merge 启动**：
 >
