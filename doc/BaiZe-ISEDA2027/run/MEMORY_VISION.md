@@ -1,5 +1,7 @@
 WAITING: 0
 
+> 🚀 wake#1772 2026-12-05 17:0x · **🔵 P2 训练监控轮**：PID2897077 alive·22min·GPU6 90%·step2750/10006·0.29s/step·ETA~35min。loss avg10~0.085（step2700 单步 0.4003 偶发尖峰·已回落·r=64 较 r=16 噪声略大属预期）。GPU4/5/7 free·:30001/30003 DOWN。无新工作·训练完成后下轮跑 eval。
+
 > 🚀 wake#1771 2026-12-05 16:4x · **🔵 P2 训练监控 + eval 输出路径 bug 修复**：
 > P2 r=64 SFT 训练进行中（PID2897077·GPU6 81%·step1600/10006·0.33s/step·ETA~46min·loss avg10~0.015 健康）。
 > **bug 修复**：`stage3_p2_rank.py` 调 `p0.stage_eval()` 时输出路径硬编码为 `sft_p0_*`，会**覆盖 P0 结果**。已修：p0 新增 `SUMMARY_PATH/PERTASK_PATH/COMPARISON_PATH` 模块变量，p2 覆盖为 `sft_p2_r64_*`。dry import 验证通过。P0 原文件未受影响。
