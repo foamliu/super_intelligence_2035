@@ -15,7 +15,7 @@ WAITING: 0
 > 3. **GLM-4-9B :8096** B1 **PASS✅**（GPU5, 38GB）→ ready for eval。
 > 4. **Qwen3.8-27B :8099** B1 **PASS✅**（root GPU0-3 sglang TP4）→ ready for eval。
 > 5. **Qwen2.5-Coder-14B serve (旧 PID3241188 on GPU7) 已死** → **本轮重启到 GPU4:8095**（PID3266948, D-state, vllm import 中 under load=175, log 空）。GPU4 有 RAG:9003(8GB)+38GB free → 14B fp16(~28GB)+gpu_mem_util=0.55 可共存。
-> 6. **sglang install (PID3252164)** 仍在运行（1066s, 正在卸载 transformers 5.20.2 → 装 sglang 兼容版）→ 用于 Qwen4-35B-A3B-FP8 serve。
+> 6. **sglang install (PID3252164) 已完成✅**（sglang 0.5.10.post1 in py310 conda env, transformers 降级到 5.3.0）→ **Qwen4-35B-A3B-FP8 serve ready to start**（待 GPU 释放：Qwen2.5-Coder-14B eval 完成后 kill 其 serve → GPU4 空出 → sglang serve Qwen4-35B-A3B-FP8 :8094）。
 > 7. **RAG :9003✅ / MCP :18888✅**。base :8098 / A1 :8097 DOWN（非本轮任务）。编排脚本 `baize_posttrain_large_survey_eval.sh` 就绪。
 >
 > **infra blocker（隧道 DOWN · 非本线可控）**：🔴 隧道 :3333 DOWN → 沙盒 .75 不可达 → eval 全 infra fail（铁律2 不跑）。GLM-4-9B + Qwen3.8-27B 已就位但无法评测。
@@ -87,10 +87,10 @@ WAITING: 0
 
 ## 进度快照
 
-- PHASE: posttrain-wake931。**A0 新框架 5-run=39.37%±4.33% 收口**(权威 A0)；**A1(Qwen3.5-2B)=2.15%±1.06%+配对 Δ=−37.22pp**。**小模型 survey(1-4B) 收口**: Qwen3-4B=15.82%✅ / Phi-4-mini=0%❌(infra) / Granite=0%❌ / LFM2=SKIP。**大模型 survey(4-30B)**: 模型下载全完成✅。GLM-4-9B :8096 UP✅ B1✅(ready for eval) / Qwen3.8-27B :8099 UP✅(root) B1✅(ready for eval)。Qwen2.5-Coder-14B serve **重启到 GPU4:8095**(PID3266948, D-state, vllm import 中 under load=175)。sglang安装中(PID3252164,1066s)。RAG :9003✅ / MCP :18888✅ / **隧道 :3333 DOWN >6h(第13轮)** + **系统 load=175(NFS饱和)** → **eval BLOCKED**（铁律2）。**编排脚本就绪** `baize_posttrain_large_survey_eval.sh`。
+- PHASE: posttrain-wake931。**A0 新框架 5-run=39.37%±4.33% 收口**(权威 A0)；**A1(Qwen3.5-2B)=2.15%±1.06%+配对 Δ=−37.22pp**。**小模型 survey(1-4B) 收口**: Qwen3-4B=15.82%✅ / Phi-4-mini=0%❌(infra) / Granite=0%❌ / LFM2=SKIP。**大模型 survey(4-30B)**: 模型下载全完成✅。GLM-4-9B :8096 UP✅ B1✅(ready for eval) / Qwen3.8-27B :8099 UP✅(root) B1✅(ready for eval)。Qwen2.5-Coder-14B serve GPU4:8095 加载中(PID3266948, D-state, load=175 致慢)。**sglang 0.5.10.post1 安装完成✅** → Qwen4-35B-A3B-FP8 serve ready(待 GPU 释放)。RAG :9003✅ / MCP :18888✅ / **隧道 :3333 DOWN >6h(第13轮)** + **系统 load=175(NFS饱和)** → **eval BLOCKED**（铁律2）。**编排脚本就绪** `baize_posttrain_large_survey_eval.sh`。
 - 已完成: P0-P3预备✅;R1-R210✅;A0 新框架 5-run✅;A1 5-run✅;小模型 survey 交付。[详态见 daily-memories-posttrain/]
 - 当前动作: wake931(2026-12-05 21:42 · 隧道DOWN第13轮 + load=175 + Qwen2.5-Coder-14B serve重启GPU4:8095 + sglang安装中 · eval BLOCKED)。
-- 下一步: ① 🔴需运维重启隧道(Windows `tunnel.ps1`); ② Qwen2.5-Coder-14B serve完成(GPU4:8095 PID3266948)→B1; ③ sglang安装完成(PID3252164)→sglang serve Qwen4-35B-A3B-FP8; ④ 隧道恢复→`bash baize_posttrain_large_survey_eval.sh all`; ⑤ 更新 report_model_survey_zh.html。**主线阻塞 pretrain ckpt ETA≈2026-12-25**。
+- 下一步: ① 🔴需运维重启隧道(Windows `tunnel.ps1`); ② Qwen2.5-Coder-14B serve完成(GPU4:8095 PID3266948)→B1; ③ 隧道恢复→eval GLM-4-9B+Qwen3.8-27B+Qwen2.5-Coder-14B; ④ kill Qwen2.5-Coder→sglang serve Qwen4-35B-A3B-FP8 GPU4:8094→eval; ⑤ 更新 report_model_survey_zh.html。**主线阻塞 pretrain ckpt ETA≈2026-12-25**。
 - 阻塞: R0=诚实负结果(proxy reward 无方向信号);R2 5-run mean≈0.475% decisively负;RL 基座=MiniCPM5-2B/SFT step105。GPU 现状(wake637):GPU0-3=root/GPU4=base serve(:8098)/GPU5=A1 serve(:8097)/GPU6-7=vision。沙盒经 dual-nix-tunnel 通。verl 0.4.0 GRPO 结论性 BLOCKED(自写单进程 GRPO loop 替代)。**正式 SFT/RL 阻塞于 pretrain ckpt ETA≈2026-12-25**。
 - 未完成指令: 🔴 2026-11-27/28 用户令(A5→A1 评测+口径定案+矛盾排查)**✅ 全闭合**(serve+5run+配对+消融报告+矛盾排查件+A0 calib N3 收口)。🔴2026-11-22 ops 三条令全闭合。✅A0_base_ragfix 收口 wake842。其余旧令全闭合。**主线阻塞 pretrain ckpt ETA≈2026-12-25**。
 - git 铁律(condensed):⚠ NFS stale-ref:`git fetch`后**绝不用符号 ref `origin/main` read-tree**,改用**显式 hash**(`git rev-parse FETCH_HEAD`),read-tree 带 `--reset <hash>`+verify `diff --cached <hash>` 为空;⚠ 工作树在 NFS 巨大,`pull --rebase`/`reset --mixed` hang D-state⇒**纯对象库提交法**:temp-index(`GIT_INDEX_FILE=/tmp/idx git read-tree --reset <显式hash>`→`hash-object -w`+`update-index --add --cacheinfo` 仅本线文件→`write-tree`→`commit-tree -p <显式hash>`→`update-ref`→`git push`)+verify diff 只含本线文件否则 abort;⚠ push 前重 fetch+用最新 origin 重建 tree(wake687 force-push 教训)。提交前缀 posttrain;不用 -A,用 `git add -- <本线路径>`。
