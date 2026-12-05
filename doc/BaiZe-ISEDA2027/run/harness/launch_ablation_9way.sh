@@ -160,11 +160,24 @@ for cfg in "${CONFIGS[@]}"; do
   LOG="$LOGDIR/ablate_${id}_${RUN_TAG}.log"
   echo "Starting [#$id] $HARNESS_NAME pol=$pol comp=$comp think=$think -> $LOG"
 
+  # 用户令 2026-12-06: 9 臂跑同一固定 ablation 清单（禁止事后取交集）。
+  # 设 ABLATION_IDS_FILE=<绝对路径> 即启用；9 臂读到同一份 instance_id 清单 → 同集可比。
+  # 未设则行为与旧版完全一致（跑 verified_500 全量，由 stop_arms_at_100.sh 截断）。
+  IDS_ARG=()
+  if [ -n "${ABLATION_IDS_FILE:-}" ]; then
+    if [ -f "$ABLATION_IDS_FILE" ]; then
+      IDS_ARG=(--ids-file "$ABLATION_IDS_FILE")
+      echo "  ablation set: $ABLATION_IDS_FILE ($(wc -l < "$ABLATION_IDS_FILE" 2>/dev/null) ids)"
+    else
+      echo "  WARNING: ABLATION_IDS_FILE=$ABLATION_IDS_FILE 不存在，回退为全量" >&2
+    fi
+  fi
+
   # CRITICAL FIX 2026-12-04: use setsid (not nohup) to fully detach from parent
   # process group. nohup only ignores SIGHUP; setsid creates a new session so
   # SIGTERM to the parent (cline agent timeout) does not kill background predicts.
   nice -n 19 setsid python3 "$VF_DIR/run_verified_full.py" predict \
-    --harness "$HARNESS_NAME" --workers "$PREDICT_WORKERS" \
+    --harness "$HARNESS_NAME" --workers "$PREDICT_WORKERS" "${IDS_ARG[@]}" \
     > "$LOG" 2>&1 &
   PID=$!
   PIDS+=($PID)

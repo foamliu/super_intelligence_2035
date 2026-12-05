@@ -1,4 +1,4 @@
-# ARCHIVE — 历史运维指令（源自 BAIZE_HARNESS_TASK.md）
+﻿# ARCHIVE — 历史运维指令（源自 BAIZE_HARNESS_TASK.md）
 
 > 运维 2026-10-05「任务书瘦身」时移出（**原文未改**，不改任何结论）。仅当需要查历史指令细节时再读。
 ## 归档 2026-10-26（由 BAIZE_HARNESS_TASK.md 搬入，原文未改）
@@ -2734,3 +2734,57 @@ r1 已经因「后缀隔离」保住了；**r2 用同一套纪律**，并补上 
 > - run1 结果是基准，**任何情况下不得覆盖/删除** run1；run2 写入独立的默认 dir，对比报告同时读 run1+run2。
 > - 重跑期间每轮心跳写 `repro run2 进度：<路> <done/total>`；predict 全部完成后心跳写 `repro run2 predict DONE`，eval+报告完成后标 ✅ 闭环。
 > - 护栏沿用运维令 2026-10-30 / 11-02（mem/CPU 自检 + pretrain step≤7.4s 监控）。
+
+## 归档 · harness 2026-11-12 ~ 11-17 已交付指针（由 Cline 2026-12-06 搬出·控体积<40KB·原文不改）
+
+
+> 📦 §用户令·2026-11-19 08:2x（重新输出两份7way报告主表置顶）**✅ 已交付（R2751）** → run/ARCHIVE_OPERATOR_HARNESS.md「归档 2026-11-19」节；**结论**：两份中文HTML主表置顶✅·TB-2.1 7路opencode50.6/cline47.2/hermes46.1/pi39.3/cc33.7/codex28.1/deepseek12.4·SWE-bench Verified hermes88.8/opencode83.0/cc59.0/cline58.4/pi46.6/deepseek33.2/codex21.6。需要时再读。
+
+> 📦 §用户令·2026-11-18 10:3x（ability桶拆两层）**✅ 已交付（R2664）** → run/ARCHIVE_OPERATOR_HARNESS.md「归档 2026-11-19」节；**结论**：layer-A真能力/layer-B infra嫌疑(6子桶)·93题layer-B: 66题infra+9题ability_lean+18题ambiguous·deepseek12.4%上界52.8%·hermes46.1%上界69.7%。需要时再读。
+
+> 📦 §用户令·2026-11-17 14:5x（修复 codex 适配器假低分 + 重跑）**✅ 已交付（R2661）** → ARCHIVE_OPERATOR_HARNESS.md「归档 2026-11-24」节；**结论**：codex.py fix①②③✅·89题重跑COMPLETE·codex 25/89=28.1%（从1.1%回升）。需要时再读。
+
+---
+
+> 📦 §用户令·2026-11-17 10:2x（纠正归因口径：未真跑题必须重跑）**✅ 已交付（R2661）** → ARCHIVE_OPERATOR_HARNESS.md「归档 2026-11-24」节；**结论**：撤回修正后Pass%·7路infra全重跑COMPLETE·真实Pass%=passed/89最终值·两报告改为「重跑完成」口径。需要时再读。
+
+---
+
+> 📦 §用户令·2026-11-17 08:5x（复核 7-way 失败 case：是否均为能力不足）**✅ 已交付（R2600）** → run/ARCHIVE_OPERATOR_HARNESS.md；**结论**：合并 original+rerun 后四桶归因——TB-2.1 修正后 Pass%: cline47.2→47.7%(inf1) · codex1.1→1.1%(inf2·86ability=真能力) · opencode48.3→54.4%(inf10) · cc33.7→34.1%(inf1) · pi39.3→47.3%(inf15) · hermes42.7→50.0%(inf13) · deepseek12.4→13.1%(inf5) · SWE-bench patch非空率98%+→失败为能力非infra · 新增 `audit_tb21_review_7way.py` + 两报告新增§失败归因复核 · 0 script/0外链✅。需要时再读。
+
+---
+
+> 📦 §用户令·2026-11-17 08:2x（交付 TB-2.1 + SWE-bench Verified 两份 7-way 中文 HTML 报告）**✅ 已交付（R2598·commit e09da6fd2）** → run/ARCHIVE_OPERATOR_HARNESS.md；**结论**：两份报告已交付(①`report_harness_glm53_7way_swebench_tb_zh.html`·SWE-bench Verified 500+TB-2.1 89×7路·13.1KB ②`report_harness_tb21_7way_zh.html`·TB-2.1 7路专项·10.6KB)·TB-2.1 7路=opencode48.3/cline47.2/hermes42.7/pi39.3/cc33.7/deepseek12.4/codex1.1·SWE-bench进行中/partial(cline249/332·codex91/144·opencode414/498·cc286/348·pi216/296·hermes435/480·deepseek141/175)·0 script/0外链✅·porcelain=0✅·combined生成器TB计数bug已修(task_name去重+扫rerun dir+PASS优先)。需要时再读。
+
+---
+
+> 📦 §用户令·2026-11-15 10:2x（并发放量 + 429 自适应回退）**✅ 已交付+验收4/4通过(R2512)+实跑验证(R2503-R2593)** → ARCHIVE_OPERATOR_HARNESS.md「归档 2026-11-24」节；**结论**：`adaptive_concurrency.py`(work≤4/off≤10·429减半·20min无429+1) + rerun脚本`--n-concurrent auto` + launch封装✅·纪律4条·验收4/4通过·实跑0累计429✅。需要时再读。
+
+> 📦 §用户令·2026-11-15 07:5x（重构 report_harness_tb21_7way_zh.html：只留两张表、分母统一为题集总数）**✅ 已交付（R2508）** → run/ARCHIVE_OPERATOR_HARNESS.md；**结论**：报告重构完成——表一(7路矩阵 Harness|Passed|题集总数|Pass%|墙钟|Token)+表二(失败分析 Failed|Infra|能力不足|其他·逐行守恒✅合计471=7×89−152)+表三(Infra修复台账)·分母统一89(grep eval=0)·成本列=未采集+补采方案(7路token/wall全null·宁缺勿编)·旧版详表归档 reports/archive/harness_tb21_7way/·生成器 gen_report_tb21_7way.py 重写(修count_route用task_name去重+跳job级result.json→evaluated=89)·cc rerun继续不中断。需要时再读。
+> 📦 §用户令·2026-11-14 10:0x（hermes python3 not found 修复）**✅ 核心修复已交付 (R2464-R2500)·hermes rerun COMPLETE 38/89·qemu=BLOCKED(Py3.9<3.11)·mteb=infra BLOCKED** → ARCHIVE_OPERATOR_HARNESS.md；根因=a(容器无py3)·_ensure_python()+_ensure_pip()·setup_fail 4→0✅。需要时再读。
+---
+
+> 📦 §用户令·2026-11-14 09:3x（修复 claude-code ConnectionRefused → 重测 TB-2.1 89 题）**✅ 已交付（R2593）** → ARCHIVE_OPERATOR_HARNESS.md；**结论**：cc修复 COMPLETE 30/89=33.7%(R1+R2 merged·0ConnRefused✅HARD VERIFIED)·根因=容器内127.0.0.1指向容器自身·修复=overlay network_mode:host·冒烟=OK·4报告全REGEN(cc归因/7way/cline_special/glm53_7way)·7way:opencode48.3/cline47.2/hermes42.7/pi39.3/cc33.7/deepseek12.4/codex1.1。需要时再读。
+
+---
+
+> 📦 §用户令·2026-11-14 08:4x（解释cc Q0/S0/0p自相矛盾）**✅ 已交付（R2462）** → ARCHIVE；**结论**：cc 0/89=100%infra(88ConnRefused+1CLIbug·模型从未运行·tokens=0)·真正"模型跑过且答错"=0题·详见 `reports/report_harness_cc_tb21_attribution_zh.html`。需要时再读。
+
+---
+
+> 📦 §用户令·2026-11-14 08:2x（报告整改4条·用户判「不合格」）**✅ 已交付（R2462）** → ARCHIVE；**结论**：①kimi分母统一说明 ②TB4降附录 ③cc0p归因=100%infra+重跑 ④§1§2合并。需要时再读。
+
+---
+
+> 📦 §用户令·2026-11-14 08:0x（TB-2.1 七路额度诊断+重跑）**A+C ✅ DONE / B cc rerun 15/82 in progress**（opencode38→pi46→deepseek48 待跑·用 adaptive_concurrency auto·rerun_tb21_7way_quota.py 就绪）→ ARCHIVE_OPERATOR_HARNESS.md；7路审计:cline=Q0/S8·codex=Q0/S5·opencode=Q15/S23·cc=Q0/S0·pi=Q0/S45·hermes=Q39/S43·deepseek=Q0/S48·rerun_targets=227。需要时再读。
+---
+
+> 📦 §用户令·2026-11-13 18:2x（cline额度耗尽重跑）**✅ 已交付（R2460）** → ARCHIVE；**结论**：cline TB-2.1 quota_lost=65→0✅·cline=38/89=42.7%·8synthetic待5th-batch·已被11-14 08:0x七路令取代。需要时再读。
+
+---
+
+> 📦 §用户令·2026-11-13 15:5x（cline低分根因）**✅ 已交付（R2386）** → ARCHIVE；**结论**：cline 10/89=11.2%低分非能力·主因=网关额度耗尽(65/80=81%)·公平10/25=40%·值得rerun。需要时再读。
+
+---
+
+
