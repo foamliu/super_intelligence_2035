@@ -2,18 +2,20 @@
 
 WAITING: 1
 
-> 🔧 **心跳 · 2026-12-06 (R1843, 03:54) — 训练已停(GPU全0%) · 5src TSV active(md5=2070b0✅) · D2 prolong(PID991572,.bin=22.2G,~4.04h,@3.33MB/s,ETA~7.2h)+wholebooks(PID991685,.bin=22.4G,~4.04h,@3.56MB/s,ETA~3.9h)分词中 · 4/6 D2 done · data merge/TSV全部DONE · D2异步运行中→WAITING:1**
+> 🔧 **心跳 · 2026-12-06 (R1844, 04:10) — 训练已停(GPU全0%) · 5src TSV active ✅ · D2 prolong(.bin=22.7G,~4.12h,@1.67MB/s,ETA~14h)+wholebooks(.bin=23.0G,~4.12h,@1.64MB/s,ETA~8.5h)分词中 · 4/6 D2 done · D2 blend TSV template创建(14行/prop=1.0✅) · AgentTrove .done修复 · data merge/TSV全部DONE · D2异步运行中→WAITING:1**
 
-> **R1843 (2026-12-06 03:54) — 巡检：D2分词速率回升（NFS I/O 恢复）**：
+> **R1844 (2026-12-06 04:10) — 巡检+D2 blend TSV template创建**：
 > - 训练已停：8GPU 全 0% / 4 MiB（pretrain 职责）
-> - D2 prolong: PID 991572 alive (elapsed 14531s≈4.04h, RSS 16.8GB), .bin=22.22GB growing @3.33MB/s(10s实测), input=64GB, est output~109GB, ETA~7.2h
-> - D2 wholebooks: PID 991685 alive (elapsed 14526s≈4.04h, RSS 5.6GB), .bin=22.44GB growing @3.56MB/s(10s实测), input=43GB, est output~73GB, ETA~3.9h
-> - 4/6 D2 done（全有 .bin/.idx/.json/.done ✅）: longalign(154M tok) · nextlong(4.3B tok) · synth_retrieval(636M tok) · mixcontext(9.2B tok)
-> - 5src TSV md5=2070b0c5... ✅（active=5src版, 50 shard / 5 source / 4:4:2, 未回退）
-> - Anon=39.9G/MemAvail=1.76T/Cached=1.17T · 磁盘正常
-> - 速率较 R1842 回升约 2.4x（1.39→3.33 / 1.59→3.56 MB/s），ETA 大幅缩短
-> - data 侧无阻塞；D2 完成后做 pre-blend + blend 生成
-> - **设 WAITING:1**：D2 异步分词 running（ETA~3.9-7.2h，30min 后再巡检）
+> - D2 prolong: PID 991572 alive (elapsed 14834s≈4.12h, RSS 16.8GB), .bin=22.69GB growing @1.67MB/s(10s实测), input=68GB, est output~109GB, ETA~14h
+> - D2 wholebooks: PID 991685 alive (elapsed 14829s≈4.12h, RSS 5.9GB), .bin=23.0GB growing @1.64MB/s(10s实测), input=45GB, est output~73GB, ETA~8.5h
+> - 4/6 D2 done（全有 .bin/.idx/.json/.done ✅）: longalign(153.7M tok) · nextlong(4.32B tok) · synth_retrieval(636.2M tok) · mixcontext(9.19B tok)
+> - **D2 blend TSV template 创建**：`configs/blend_d2_template.tsv`（14行, prop=1.000000 ✅）— 长文档45%/合成检索20%/D1保留20%/短PT10%/长指令5%；prolong+wholebooks token数待完成回填
+> - **AgentTrove .done 修复**：原 0 bytes → 写入 `2026-12-03 15:42:00 source=AgentTrove tokens=16345586108 bin=65382344432`
+> - 5src TSV active ✅（50 shard / 5 source / 4:4:2, 未回退）
+> - Anon=43.3G/MemAvail=1.84T/Cached=1.20T · SwapFree=460M（正常范围）· 磁盘正常
+> - 速率较 R1843 下降（3.33→1.67 / 3.56→1.64 MB/s），NFS I/O 波动
+> - data 侧无阻塞；D2 完成后回填 token 数 + gen_blend --verify + 部署
+> - **设 WAITING:1**：D2 异步分词 running（ETA~8.5-14h，30min 后再巡检）
 
 > 📦 R1810~R1839 心跳已归档 → `daily-memories-data/2026-12-06.md`（巡检全绿，无新信息；含 R1810 TSV discrepancy 修复 + R1798 code merge milestone）
 
@@ -69,10 +71,10 @@ WAITING: 1
 > 📦 R1192~R1193 心跳已归档 → `daily-memories-data/2026-11-30.md`
 
 ```
-PHASE:        训练已停(pretrain职责) · D2 tokenization 4/6 done + 2/6 running(prolong .bin=22.2G ETA~7.2h + wholebooks .bin=22.4G ETA~3.9h) · data merge/TSV全部DONE
-已完成:       math merge DONE(10shard/2.7T/730.3B tok) · code merge DONE(10shard/3.8T/1.03T tok) · 5src TSV ACTIVE(50shard/4:4:2) · D2 4/6 tokenized(全有bin/idx/json/done) · data已接管merge职责
-当前动作:     R1843: 巡检(D2 prolong+wholebooks分词中alive~4.04h/.bin=22.2G+22.4G增长@3.33+3.56MB/s/ETA~3.9-7.2h/速率回升2.4x/5src TSV未回退/内存磁盘正常/4done全文件齐备) · 设WAITING:1(D2异步running)
-下一步:       ①D2 prolong+wholebooks完成(~3.9-7.2h ETA) ②D2完成后pre-blend+blend生成 ③训练重启(pretrain侧) ④data侧无阻塞
+PHASE:        训练已停(pretrain职责) · D2 tokenization 4/6 done + 2/6 running(prolong .bin=22.7G ETA~14h + wholebooks .bin=23.0G ETA~8.5h) · data merge/TSV全部DONE · D2 blend TSV template创建
+已完成:       math merge DONE(10shard/2.7T/730.3B tok) · code merge DONE(10shard/3.8T/1.03T tok) · 5src TSV ACTIVE(50shard/4:4:2) · D2 4/6 tokenized(全有bin/idx/json/done) · D2 blend TSV template(14行/prop=1.0✅) · AgentTrove .done修复 · data已接管merge职责
+当前动作:     R1844: 巡检(D2 prolong+wholebooks分词中alive~4.12h/.bin=22.7G+23.0G增长@1.67+1.64MB/s/ETA~8.5-14h) + D2 blend TSV template创建(14行/prop=1.0/长文档45%+合成检索20%+D1保留20%+短PT10%+长指令5%) + AgentTrove .done修复 · 设WAITING:1(D2异步running)
+下一步:       ①D2 prolong+wholebooks完成(~8.5-14h ETA) ②回填token数+gen_blend --verify ③D2 blend部署 ④训练重启(pretrain侧) ⑤data侧无阻塞
 阻塞:         无(data侧)
 ERROR_COUNT:  0
 ```
