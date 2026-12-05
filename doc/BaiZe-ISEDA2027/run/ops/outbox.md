@@ -5544,3 +5544,120 @@ echo "=== DONE 321 | $(date '+%F %T') ==="
   log_mtime=
 === DONE 321 | 2026-12-05 16:51:54 ===
 ```
+
+---
+
+## RUN_ID 322 · 2026-12-05 19:36:40 · host=`whag0pgpuap12` · exit=0
+
+**命令**
+```bash
+set -u
+IS12=0; [ "$(hostname -I 2>/dev/null | grep -c '10.239.2.12')" -gt 0 ] && IS12=1
+echo "[0] host=$(hostname) is_.12=$IS12 date=$(date '+%F %T')"
+if [ "$IS12" -ne 1 ]; then
+  echo "SKIP: RUN 322 仅需在 .12 执行，本机非 .12，不动作"
+  exit 0
+fi
+REPO=/nas_train/app.e0031982/code/super_intelligence_2035
+RUN=$REPO/doc/BaiZe-ISEDA2027/run
+
+echo "== A. ops 中继健康 =="
+echo "  .12_last_run_id=$(cat "$RUN/ops/.last_run_id.12" 2>/dev/null || echo NA)"
+echo "  relay procs: $(pgrep -af 'baize_ops_relay|ops_relay' 2>/dev/null | cut -c1-100 | head -3 | tr '\n' '|')"
+
+echo "== B. pretrain 训练进程 =="
+T=$(pgrep -fc torchrun 2>/dev/null || true); T=${T:-0}
+TR=$(pgrep -fc 'train\.sh' 2>/dev/null || true); TR=${TR:-0}
+TP=$(pgrep -fc 'train\.py' 2>/dev/null || true); TP=${TP:-0}
+echo "  torchrun=$T train.sh=$TR train.py=$TP"
+echo "  --- matches ---"
+pgrep -af 'torchrun|train\.sh|train\.py|baize.*(worker|master)' 2>/dev/null | cut -c1-160 | head -8
+
+echo "== C. .12 本机 GPU（8×H100） =="
+timeout 20 nvidia-smi --query-gpu=index,utilization.gpu,memory.used,power.draw --format=csv,noheader 2>/dev/null || echo "  nvidia-smi 不可用"
+
+echo "== D. 5src auto_deploy / code merge =="
+AD=$(pgrep -af auto_deploy_5src 2>/dev/null | cut -c1-140 | head -1 || true)
+echo "  auto_deploy: ${AD:-none}"
+if [ -f /tmp/s2_auto_deploy_5src.log ]; then
+  ls -l --time-style=+%F_%T /tmp/s2_auto_deploy_5src.log | awk '{print "  auto_deploy.log mtime="$6" size="$5}'
+  tail -8 /tmp/s2_auto_deploy_5src.log | cut -c1-160
+else
+  echo "  auto_deploy.log MISS"
+fi
+echo "  --- code merge procs ---"
+pgrep -af 'crosssource_merge|code.*merge|pre_blend' 2>/dev/null | cut -c1-150 | head -5
+
+echo "== E. 训练日志新鲜度 =="
+for f in /tmp/baize_s1_baize2b_master.log /tmp/baize_s1_5src.log /tmp/baize_s1_7src.log; do
+  if [ -f "$f" ]; then ls -l --time-style=+%F_%T "$f" | awk '{print "  "$7" mtime="$6" size="$5}'; else echo "  MISS $f"; fi
+done
+echo "  --- master tail ---"
+tail -6 /tmp/baize_s1_baize2b_master.log 2>/dev/null | cut -c1-160
+echo "  --- 5src tail ---"
+tail -6 /tmp/baize_s1_5src.log 2>/dev/null | cut -c1-160
+
+echo "== F. MEMORY_PRETRAIN 头 =="
+head -1 "$RUN/MEMORY_PRETRAIN_2B.md" 2>/dev/null | cut -c1-240
+
+echo "== G. 判定提示 =="
+echo "  GPU 全 0% 且无 torchrun ⇒ 训练未跑（当前预期：等 code merge → auto_deploy 自动 resume）"
+echo "  auto_deploy 进程在 + 日志 mtime 在更新 ⇒ 等待链路活；日志停更 >30min ⇒ 可疑"
+echo "=== DONE 322 | $(date '+%F %T') ==="
+```
+
+**输出**
+```
+[0] host=whag0pgpuap12 is_.12=1 date=2026-12-05 19:36:40
+== A. ops 中继健康 ==
+  .12_last_run_id=321
+  relay procs: 1993530 bash /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/ops_relay_|3742120 bash /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/ops_relay_|
+== B. pretrain 训练进程 ==
+  torchrun=0 train.sh=2 train.py=0
+  --- matches ---
+3438036 timeout -k 15 2400 opencode run --auto -m agi-gateway/glm-5.2 ﻿# BAIZE_PRETRAIN_2B_TASK.md  > ## 🔴 用户令 · 2026-12-05 · **等 data merge �
+3438041 opencode run --auto -m agi-gateway/glm-5.2 ﻿# BAIZE_PRETRAIN_2B_TASK.md  > ## 🔴 用户令 · 2026-12-05 · **等 data merge 完成后从 402k res
+== C. .12 本机 GPU（8×H100） ==
+0, 0 %, 0 MiB, 70.34 W
+1, 0 %, 0 MiB, 72.98 W
+2, 0 %, 0 MiB, 70.39 W
+3, 0 %, 0 MiB, 72.15 W
+4, 0 %, 0 MiB, 71.56 W
+5, 0 %, 0 MiB, 71.92 W
+6, 0 %, 4 MiB, 71.17 W
+7, 0 %, 4 MiB, 70.58 W
+== D. 5src auto_deploy / code merge ==
+  auto_deploy: 3170500 bash /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/data/blendswitch/auto_deploy_5src.sh
+  auto_deploy.log mtime=2026-12-05_19:36:36 size=1580
+[Sat Dec  5 07:33:05 PM CST 2026] bins=1/10 idxs=0/10 merge_pid=2496000 elapsed=270s
+[Sat Dec  5 07:33:35 PM CST 2026] bins=1/10 idxs=0/10 merge_pid=2496000 elapsed=300s
+[Sat Dec  5 07:34:05 PM CST 2026] bins=1/10 idxs=0/10 merge_pid=2496000 elapsed=330s
+[Sat Dec  5 07:34:36 PM CST 2026] bins=0/10 idxs=0/10 merge_pid=2496000 elapsed=360s
+[Sat Dec  5 07:35:06 PM CST 2026] bins=1/10 idxs=0/10 merge_pid=2496000 elapsed=390s
+[Sat Dec  5 07:35:36 PM CST 2026] bins=1/10 idxs=0/10 merge_pid=2496000 elapsed=420s
+[Sat Dec  5 07:36:06 PM CST 2026] bins=1/10 idxs=0/10 merge_pid=2496000 elapsed=450s
+[Sat Dec  5 07:36:36 PM CST 2026] bins=1/10 idxs=0/10 merge_pid=2496000 elapsed=480s
+  --- code merge procs ---
+2495733 bash /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/data/blendswitch/s2_code_crosssource_merge.sh
+2496000 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python /nas_train/app.e0031982/code/baize-llm/scripts/pre_blend.py --src-dir /tmp/code_combi
+3438036 timeout -k 15 2400 opencode run --auto -m agi-gateway/glm-5.2 ﻿# BAIZE_PRETRAIN_2B_TASK.md  > ## 🔴 用户令 · 2026-12-05 · **等 dat
+3438041 opencode run --auto -m agi-gateway/glm-5.2 ﻿# BAIZE_PRETRAIN_2B_TASK.md  > ## 🔴 用户令 · 2026-12-05 · **等 data merge 完成后�
+== E. 训练日志新鲜度 ==
+  /tmp/baize_s1_baize2b_master.log mtime=2026-12-04_10:12:05 size=32487
+  MISS /tmp/baize_s1_5src.log
+  MISS /tmp/baize_s1_7src.log
+  --- master tail ---
+  rank      : 5 (local_rank: 5)
+  exitcode  : 1 (pid: 471762)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================
+[W1204 10:12:05.219575157 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+  --- 5src tail ---
+== F. MEMORY_PRETRAIN 头 ==
+WAITING: 1 — **code cross-source merge RESTARTED（PID 782498, setsid 19:34）→ auto_deploy_5src.sh RESTARTED（PID 782917）→ merge 完成后自动部署 5src TSV + 从 iter_402000 resume S2 重测 >600k tok/s**（用户令 2026-12-0
+== G. 判定提示 ==
+  GPU 全 0% 且无 torchrun ⇒ 训练未跑（当前预期：等 code merge → auto_deploy 自动 resume）
+  auto_deploy 进程在 + 日志 mtime 在更新 ⇒ 等待链路活；日志停更 >30min ⇒ 可疑
+=== DONE 322 | 2026-12-05 19:36:41 ===
+```
