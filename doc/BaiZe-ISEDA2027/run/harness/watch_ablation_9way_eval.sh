@@ -72,6 +72,21 @@ pred_files_exist() {
   [ -d "$d" ] && [ "$(ls "$d"/*.json 2>/dev/null | wc -l)" -gt 0 ]
 }
 
+# merged file = definitive signal that stop_arms_loop has stopped the arm
+# (created by stop_arms_at_100.sh after killing predict at done>=100).
+# Using this instead of arm_predict_alive eliminates the pgrep race condition
+# that caused premature eval triggers on partial predictions.
+merged_file_exists() {
+  local id="$1" hname="$2"
+  [ -f "$VF_DIR/predictions_ablate_${id}_${RUN_TAG}/predictions_${hname}.json" ]
+}
+
+arm_done_count() {
+  local id="$1" hname="$2"
+  local pf="$VF_DIR/reports/progress_ablate_${id}_${RUN_TAG}_${hname}.json"
+  [ -f "$pf" ] && python3 -c "import json; print(len(json.load(open('$pf')).get('results',[])))" 2>/dev/null || echo 0
+}
+
 run_eval_for_arm() {
   local id="$1" hname="$2"
   local evallog="$LOGDIR/eval_ablation_9way_${id}_${RUN_TAG}.log"
@@ -119,12 +134,18 @@ while [ $ALL_DONE -eq 0 ]; do
       continue
     fi
 
-    if ! arm_predict_alive "$id"; then
-      if pred_files_exist "$id"; then
-        log "arm=${id} (${hname}): predict done, pred files exist → triggering eval"
+    if merged_file_exists "$id" "$hname"; then
+      log "arm=${id} (${hname}): merged predictions exist → triggering eval"
+      run_eval_for_arm "$id" "$hname"
+    elif ! arm_predict_alive "$id"; then
+      # Predict dead but no merged file — crash recovery check
+      local done_n
+      done_n=$(arm_done_count "$id" "$hname")
+      if [ "${done_n:-0}" -ge 95 ]; then
+        log "arm=${id} (${hname}): predict dead, done=${done_n}>=95 (no merged file) → triggering eval"
         run_eval_for_arm "$id" "$hname"
       else
-        log "⚠️ arm=${id} (${hname}): predict PID gone but NO pred files — crashed?"
+        log "⚠️ arm=${id} (${hname}): predict dead, done=${done_n}<95, no merged file — crashed?"
         EVAL_DONE[$id]=1
       fi
     else
