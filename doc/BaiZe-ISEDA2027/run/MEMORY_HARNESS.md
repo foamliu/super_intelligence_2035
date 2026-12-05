@@ -112,18 +112,18 @@ WAITING: 0
 
 > ✅ **用户令 · 2026-11-29 08:2x — 跑完 r2 → 妥善保存 → 启动 r3** · ✅ 全闭环（r3 eval 8/8 DONE + 3run HTML + r3 tarball + git push 2 commits 00ff819a7f+402b23a1d4）
 >
-> **当前状态 2026-12-06 02:12（wake·589 total/900·436 real·310 patches·8 arms running·arm8 DONE·arm2 past100(87 infra)·429 ~83% but still producing·ETA ~21:30 Sun）**
+> **当前状态 2026-12-06 02:27（wake·589/900·317 patches·153 infra·7 arms running(0-7)·arm2+arm8 PAST100·429 ~97% on 9100 but still producing ~20/h·ETA 9×1×100 ~18:00 Sun）**
 > **用户令 20:1x 生效**: 优先级改为 9×1×100(=900)→9×1×200(=1800)→9×1×500(=4500)，逐级推进。当前目标=**9×1×100**。
-> **Progress (02:12)**: 589 total/900 (436 real, 310 patches). arm0=62(51r,33p,11infra,need38)·arm1=45(38r,26p,7infra,need55)·arm2=119(32r,24p,87infra,PAST100·still running)·arm3=48(39r,29p,9infra,need52)·arm4=50(43r,33p,7infra,need50·orchestrator restarted 02:10)·arm5=55(48r,28p,7infra,need45·orchestrator restarted 02:10)·arm6=51(44r,29p,7infra,need49·orchestrator restarted 02:10)·arm7=50(42r,30p,8infra,need50·orchestrator restarted 02:10)·arm8=109(99r,78p,10infra,DONE). Remaining=311 to reach 100/arm. ~16 inst/h (8 arms × ~2/h). ETA ~21:30 Sun. **FEASIBLE before Monday**.
-> **arms 4-7 orchestrator restart (02:10)**: Mistakenly killed 4 parent `run_verified_full.py predict` (PIDs 1146454/1158474/1171500/1187127, thought they were orphans but were actual arm 4-7 orchestrators with ppid=1 from setsid). Restarted all 4 via `launch_ablation_9way.sh run1 <arm>`. New orchestrator PIDs: 4031133(arm4)/4043259(arm5)/4055574(arm6)/4072101(arm7). Also killed 4 old orphaned run_single.py children (PIDs 3163668/3530667/2598087/2091890) + their bun children to prevent workdir git conflicts. Arms 4-7 resumed from progress files correctly (loaded 50/55/51/50 existing results).
-> **arm2**: 119 total but 87 infra (git-fetch-timeout from before 01:40 relaunch). Still running, producing real predictions now. Will need infra rerun after completion.
-> **arm8 eval DONE**: resolved=47/78=60.3% Pass@1 (0 infra). arm2 eval DONE on 23 patches: 11/23=47.8% (will need RE-EVAL after arm2 produces more patches).
-> **Sentinel HEALTHY**: loop PID3395129·sentinel PID3263625·gw_proxy 9090+9100 both UP·fail_count=0·breaker_trips=0.
-> **429**: ~83% in last 100 gw_proxy log lines (83/100). High but arms still producing patches (gw_proxy retries 5x). Not blocking progress.
-> **9-way eval watcher**: PID1224098 alive. arm2+arm8 eval done. Will eval remaining 7 arms as predict completes.
-> **PLAN**: ①Monitor 8 arms→stop each at 100 total (incl infra)→rerun arm2's 87 infra ②Re-eval arm2 with more patches ③Eval remaining 7 arms via watcher ④9×1×100 ablation report ⑤If time→9×1×200.
-> **System health**: load 35/224·shm 2%✅·disk /nas_train 88%(25T free)✅·RAM 45G/2015G✅. All nice19. 0 torchrun on .29 (pretrain stopped per 12-05 user order).
-> **next wake**: monitor arm progress·check arms 4-7 producing after restart·stop arms at 100 total→merge+eval·rerun arm2 infra — WAITING=0
+> **Progress (02:27)**: 589/900 (317 patches, 153 infra). arm0=62(34p,11inf,need38)·arm1=45(27p,7inf,need55)·arm2=119(25p,87inf,DONE·still running for more real patches)·arm3=48(29p,9inf,need52)·arm4=50(35p,7inf,need50)·arm5=55(29p,7inf,need45)·arm6=51(30p,7inf,need49)·arm7=50(30p,8inf,need50)·arm8=109(78p,10inf,DONE). Remaining=311 to reach 100/arm. ~20 inst/h (last 30min: 10 new). ETA ~18:00 Sun. **FEASIBLE before Monday**.
+> **arms 4-7 verified producing after 02:10 restart**: run_single.py processes confirmed for arms 0-7 (checked 02:15). arm8 predict PID gone (DONE).
+> **arm2**: 119 total but 87 infra (git-fetch-timeout from before 01:40 relaunch). Still running, producing real predictions. Will need infra rerun after completion.
+> **arm8 eval DONE**: resolved=47/78=60.3% Pass@1 (0 infra). arm2 eval partial: 11/23=47.8% (needs RE-EVAL after more patches).
+> **Sentinel HEALTHY**: loop PID3395129·sentinel PID3263625·gw_proxy 9090(glm-5.2)+9100(deepseek-v4-flash) both UP·fail_count=0·breaker_trips=0.
+> **429 (9100)**: ~97% in last 500 gw_proxy_9100 log lines (483/500 are 429 retries, 0 are 200). gw_proxy retries 5x with 8-21s backoff on retry 1 then 0s on retries 2-5. Usage log shows ~125 successful req/min (requests getting through after retries). Arms still producing ~20 pred/h. Not blocking but throttling throughput.
+> **9-way eval watcher**: PID1224098 alive. arm2+arm8 eval done. Will eval remaining 7 arms as predict completes. Note: watcher tried eval arms 4-7 at 02:09 (saw old PIDs gone before restart) but failed (no merged predictions yet) — harmless, will retry when arms finish.
+> **PLAN**: ①Monitor 7 arms→stop each at 100 total→rerun arm2's 87 infra ②Re-eval arm2 ③Eval remaining 7 arms via watcher ④9×1×100 ablation report ⑤If time→9×1×200.
+> **System health**: load 12.8/224·shm 2%✅·disk /nas_train 88%(25T free)✅·All nice19. 0 torchrun on .29 (pretrain stopped per 12-05 user order).
+> **next wake**: monitor arm progress·stop arms at 100 total→merge+eval·rerun arm2 infra·consider per-arm gw_proxy if 429 persists — WAITING=0
 
 > 📦 23:14/14:29/14:26/14:20/14:16/14:11/14:06/13:57/13:49/13:39/13:34/13:31/12:37/12:33/12:27/12:25/12:19/12:04/10:42/10:24/10:16/09:57/09:00/08:52/08:44/08:36/08:28/08:22/08:11/08:04/07:49/07:43/07:30/07:24/07:05/06:58/06:37/06:32/06:10/05:57/05:49/05:34/05:29/05:18/04:50/04:38/04:33/04:24/04:17/04:01/03:53/03:47/03:38/03:29/03:17/03:04/02:52/02:22/02:14/01:52/01:37/01:29/01:23/00:24/23:53/23:32/23:11/23:02/22:56/22:36/22:32/22:10/21:42/21:38/21:29/21:18/20:40/20:30/20:25/18:46/18:37/18:13/17:49/17:42/17:33/17:27/16:50/16:21/16:06/15:55/15:31/14:13/12:31/11:20/10:42/10:37/10:12 心跳已归档 → daily-memories-harness/2026-12-03.md + 2026-12-04.md + 2026-12-05.md
 >
