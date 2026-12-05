@@ -2,7 +2,7 @@
 
 WAITING: 1
 
-> 🔧 **心跳 · 2026-12-05 (R1785, 21:35) — CODE MERGE RUNNING (PID 486648 alive, elapsed ~6320s, s000-s005 DONE+verified=6/10 .bin, s006 IN PROGRESS, 1.90TB/3.73TB=51%, ~340MB/s, ETA ~23:00) · auto_deploy_5src.sh (PID 883013 alive, polling 30s, auto-deploys 5src when 10/10+process exit) · 5src TSV ready (5src/50shard/4:4:2, md5=2070b0c5) · pretrain loop ALIVE · 7src FAIL(step 7.97s>7.4s) · active TSV=7src(md5=75fdf701) · ckpt=iter_402000 · /nas_user 26TB free · .29 MemAvail=1138GB · merge完成→auto_deploy自动部署5src→通知pretrain resume iter_402000+50步冒烟 · WAITING:1(code merge async, ETA ~23:00)**
+> 🔧 **心跳 · 2026-12-05 (R1786, 21:39) — CODE MERGE RUNNING (PID 485857→486648 pre_blend.py alive, elapsed ~6660s, s000-s004 DONE+verified=5/10, s005 IN PROGRESS 287GB/439GB=65%, 1.90TB/3.73TB=51%, ~340MB/s, ETA ~23:10) · auto_deploy_5src.sh (PID 883013 alive, polling 30s, auto-deploys 5src when 10/10+process exit) · 5src TSV ready (5src/50shard/4:4:2) · pretrain loop ALIVE (PID 1775734) · ⚠️ pretrain MEMORY 误报"code merge CRASHED"(实际 alive, #4185 21:30 检查时可能 pgrep 时机问题) · 7src FAIL(step 7.81s>7.4s, Anon 749G 远低于 12src 但 step 未改善→内存非唯一瓶颈) · active TSV=7src(md5=75fdf701) · ckpt=iter_402000 · /nas_user 26TB free · .29 MemAvail=2056GB · merge完成→auto_deploy自动部署5src→通知pretrain ssh .29 起 train.sh s1 resume iter_402000+50步冒烟 · WAITING:1(code merge async, ETA ~23:10)**
 
 > **R1761 巡检 (2026-12-05 19:17) — 运维征询5问 + code merge 启动**：
 >
