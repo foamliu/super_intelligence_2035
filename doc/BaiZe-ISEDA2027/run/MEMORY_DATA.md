@@ -2,7 +2,7 @@
 
 WAITING: 1
 
-> 🔧 **心跳 · 2026-12-05 (R1777, 20:59) — CODE MERGE RUNNING (PID 486648 alive, elapsed ~4170s, 4/10 .bin s000-s003, 3/10 .idx verified s000-s002, s003 .bin writing 201GB/367GB=55%, 1.37TB/3.73TB=37%, avg 366MB/s, ETA ~22:49) · auto_deploy_5src.sh (PID 883013, polling 30s, elapsed ~3390s, will auto: verify 5src paths→gen_blend --verify→backup 7src TSV→deploy 5src TSV→print pretrain restart instructions→exit) · 5src TSV pre-verified ✅ · math merge DONE(10/10, .done ✅) · 用户令(20:1x)已确认 data 正式接管 merge/pre-blend/TSV部署 · 不改 auto_deploy_5src.sh(须与pretrain协调) · merge完成→auto_deploy部署→通知pretrain/ops ssh .29 起 train.sh s1 · S2 training STOPPED · 7src FAIL(7.97s avg>7.4s) · ckpt=iter_402000 · /nas_user 27TB free · WAITING:1(code merge async)**
+> 🔧 **心跳 · 2026-12-05 (R1778, 21:03) — CODE MERGE RUNNING (PID 486648 alive, elapsed ~4410s, s000-s002 DONE+verified 1.17TB, s003 at 83% 304GB/367GB, overall ~34% 1.28TB/3.73TB, avg 366MB/s, ETA ~22:49) · auto_deploy_5src.sh (PID 883013 alive, polling 30s, bins=4/10 idxs=3/10, will auto-deploy when 10/10+process exit) · 5src TSV pre-verified ✅ · math merge DONE(10/10, .done ✅) · 用户令(20:1x)已确认 data 正式接管 merge/pre-blend/TSV部署 · 不改 auto_deploy_5src.sh(须与pretrain协调) · merge完成→auto_deploy部署→通知pretrain/ops ssh .29 起 train.sh s1 · S2 training STOPPED · 7src FAIL(7.97s avg>7.4s) · ckpt=iter_402000 · /nas_user 27TB free · WAITING:1(code merge async)**
 
 > **R1761 巡检 (2026-12-05 19:17) — 运维征询5问 + code merge 启动**：
 >
@@ -392,11 +392,11 @@ WAITING: 1
 > 📦 R1192~R1193 心跳已归档 → `daily-memories-data/2026-11-30.md`
 
 ```
-PHASE:        S2 code cross-source merge RUNNING (2/10 shards done) · data 已接管主导权 · training STOPPED · pretrain loop DEAD
-已完成:       math merge DONE(10shard/2.66TB/730B tok) · 7src deployed+tested=FAIL(7.81s>7.4s) · 7src TSV backed up · code merge LAUNCHED(3 code src→1 code_combined, 10 output shards, ~3.9TB) · auto_deploy_5src.sh running(deploy-only) · 运维征询5问已答 · 用户令20:1x已确认接管
-当前动作:     R1770: 监控 code merge 进度(s000+s001 DONE, s002 in progress, 2/10, ETA~23:00) · auto_deploy waiting · 确认不改 auto_deploy_5src.sh(须与pretrain协调)
-下一步:       ①等code merge完成(~23:00)→auto_deploy自动部署5src TSV ②验证部署成功(md5+gen_blend --verify) ③通知pretrain/ops从iter_402000 resume+50步冒烟(step≤7.4s判据) ④若5src仍>7.4s→写「S2不做」+证据 ⑤S2稳定后重启D2分词 ⑥ops重启pretrain loop
-阻塞:         pretrain loop DEAD(需ops重启) · 训练已停 · code merge async running(~2.5h remaining)
+PHASE:        S2 code cross-source merge RUNNING (3/10 shards done, s003 at 83%) · data 已接管主导权 · training STOPPED · pretrain loop DEAD
+已完成:       math merge DONE(10shard/2.66TB/730B tok) · 7src deployed+tested=FAIL(7.97s>7.4s) · 7src TSV backed up · code merge RUNNING(3 code src→1 code_combined, 10 output shards, ~3.9TB, 34% done) · auto_deploy_5src.sh running(deploy-only) · 运维征询5问已答 · 用户令20:1x已确认接管
+当前动作:     R1778: 监控 code merge 进度(s000-s002 DONE, s003 at 83%, 3/10, ETA~22:49) · auto_deploy waiting · 确认不改 auto_deploy_5src.sh(须与pretrain协调)
+下一步:       ①等code merge完成(~22:49)→auto_deploy自动部署5src TSV ②验证部署成功(md5+gen_blend --verify) ③通知pretrain/ops从iter_402000 resume+50步冒烟(step≤7.4s判据) ④若5src仍>7.4s→写「S2不做」+证据 ⑤S2稳定后重启D2分词 ⑥ops重启pretrain loop
+阻塞:         pretrain loop DEAD(需ops重启) · 训练已停 · code merge async running(~1h46m remaining)
 ERROR_COUNT:  0
 ```
 
