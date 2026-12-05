@@ -1,8 +1,8 @@
 # MEMORY_DATA.md — BaiZe 正式训练数据准备 · 运行时状态
 
-WAITING: 1
+WAITING: 0
 
-> 🔧 **心跳 · 2026-12-05 (R1755, 18:02) — MATH MERGE s007 @93%(289/312GB, mid-copy bin 4/6) · s000-s006 verified DONE(2.03TB) · s008+s009 pending(~0.5TB) · 2.34T/2.66T=88% · avg 268MB/s · ETA~18:35(~33min) · PID 3844102 alive(8285s=138min) · 7src TSV(25 lines,7 src/70 shard/4:4:2) ready · 5src TSV(21 lines)+code merge script READY(fallback) · S2 stopped · ⚠️ CKPT DISCREPANCY: data 记 iter_410000 but pretrain 任务书 says 最新干净=iter_402000(404k/406k 已污染已删) → 以 pretrain 为准 · WAITING:1(async merge running)**
+> 🔧 **心跳 · 2026-12-05 (R1756, 18:42) — ✅ MATH MERGE DONE + 7-SOURCE TSV DEPLOYED · 10/10 shards verified(730B tok/2.66TB/elapsed 10472s=174min) · gen_blend --verify PASS(7src/70shard/weight_sum=1.0/4.26T tok) · cp 7src→blend_s2_preblend.tsv done · backup=blend_s2_preblend_120src_12.tsv.bak.20261205 · code merge fallback READY(script+5src TSV, not executed) · S2 stopped · ⚠️ CKPT: pretrain 任务书 says iter_402000(404k/406k deleted) · READY FOR PRETRAIN RESUME · WAITING:0**
 
 > **📋 运维征询回复 (R1743, 2026-12-05 17:13) — 7-source 部署进度 + code merge fallback**：
 >
@@ -35,13 +35,21 @@ WAITING: 1
 >
 > **S2 训练状态**：已停训（2026-12-05 用户令）。Latest ckpt=iter_410000。
 
-> **下一步**：
-> 1. **MONITOR merge** (~18:35 ETA): 查 log + `.done`。全 10 shard DONE → 跑 `gen_blend --verify`
-> 2. **DEPLOY 7src** (merge done + verify PASS): backup 旧 TSV (`blend_s2_preblend_120src_12.tsv.bak.20261205`) → cp 7src TSV → 通知 pretrain resume（⚠️ ckpt 以 pretrain 为准=iter_402000，非 410000）
-> 3. **code merge fallback READY** (script+TSV prepared, not executed; ~3.5h if needed)
-> 4. **IF 7src ≤7.4s**: ✅ ≥2000 步确认 → 交 pretrain 长跑
-> 5. **IF 7src >7.4s**: 启动 code merge (~3.5h) → 5src 重试 → 仍 fail → 写「S2 不做」+ 证据
-> 6. S2 stable后 SIGCONT 恢复 D2 分词
+> **✅ DEPLOYMENT COMPLETE — 2026-12-05 18:42**：
+> - Math cross-source merge: **10/10 shards DONE+verified** (730B tok / 2.66TB / 174min / 268 MB/s)
+> - `gen_blend --verify` on 7src TSV: **PASS** (7 sources / 70 shards / weight_sum=1.000000 / 4.26T tokens)
+> - Deployed: `blend_s2_preblend_7src.tsv` → `blend_s2_preblend.tsv` (active)
+> - Backup: `blend_s2_preblend_120src_12.tsv.bak.20261205`
+> - Code merge fallback: script `s2_code_crosssource_merge.sh` + `blend_s2_preblend_5src.tsv` READY (not executed)
+> - ⚠️ Resume checkpoint = **iter_402000** (per pretrain 任务书; 404k/406k contaminated & deleted)
+
+> **下一步（移交 pretrain）**：
+> 1. **PRETRAIN resumes S2** from iter_402000 with 7-source TSV (fork+nw=8, S1 stable config)
+> 2. **50-step smoke**: step ≤7.0s? 0 OOM? 0 NaN? → if PASS, continue ≥2000 steps
+> 3. **IF 7src ≤7.0s (>600k tok/s)**: ✅ ≥2000 步确认 → 交 pretrain 长跑
+> 4. **IF 7src >7.0s**: data 启动 code merge (~3.5h) → deploy 5src TSV → pretrain 从 402k resume 重测
+> 5. **IF 5src still >7.0s**: 写「S2 不做」+ 证据
+> 6. S2 stable 后 SIGCONT 恢复 D2 分词（prolong PID 278051 + wholebooks PID 3279073）
 
 > 📋 **2026-12-04 运维令 · S2 blend pre-blend shard 数优化**
 >
