@@ -6357,3 +6357,50 @@ ufw_l1_en_hq
   D 段旋钮 = mixed-FP8/CUDA-graph/recompute 的开关名候选；C 段=5src/7src 源数与权重；B 段=TE 对 mixed 的限制
 === DONE 324 | 2026-12-05 20:16:52 ===
 ```
+
+---
+
+## RUN_ID 325 · 2026-12-05 21:36:38 · host=`whag0pgpuap29` · exit=0
+
+**命令**
+```bash
+set -u
+IS17=0; [ "$(hostname -I 2>/dev/null | grep -c '10.252.32.17')" -gt 0 ] && IS17=1
+case "$(hostname)" in *p17*) IS17=1;; esac
+echo "[0] host=$(hostname) is_.17=$IS17 date=$(date '+%F %T')"
+if [ "$IS17" -ne 1 ]; then echo "SKIP: RUN 325 仅 .17 执行"; exit 0; fi
+
+echo "== A. 端口监听 =="
+ss -tlnp 2>/dev/null | grep -E ':(3333|18096|8666|18888|9003|8096|8097|8099|8090)\b' | cut -c1-130
+for p in 3333 18096 8666 18888 9003 8096 8097 8099; do
+  if timeout 3 bash -c "echo > /dev/tcp/127.0.0.1/$p" 2>/dev/null; then echo "  port $p OPEN"; else echo "  port $p closed"; fi
+done
+
+echo "== B. HTTP 探针 =="
+for u in http://127.0.0.1:18888/docs http://127.0.0.1:9003/ http://127.0.0.1:8096/v1/models http://127.0.0.1:8097/v1/models http://127.0.0.1:8099/v1/models; do
+  code=$(curl -m5 -sS -o /dev/null -w '%{http_code}' "$u" 2>/dev/null || echo ERR)
+  echo "  $u -> $code"
+done
+
+echo "== C. GPU / load =="
+timeout 15 nvidia-smi --query-gpu=index,utilization.gpu,memory.used --format=csv,noheader 2>/dev/null || echo "  nvidia-smi NA"
+uptime
+
+echo "== D. 关键进程 =="
+pgrep -af 'vllm|sglang' 2>/dev/null | cut -c1-140 | head -6
+pgrep -af 'baize_posttrain_loop|eda_fastmcp|Octen|chroma' 2>/dev/null | cut -c1-140 | head -6
+
+echo "== E. 日志尾 =="
+ls -lt /tmp/*posttrain* /tmp/*vllm* /tmp/*tunnel* 2>/dev/null | head -8
+tail -6 /tmp/baize_posttrain_loop.log 2>/dev/null | cut -c1-160
+
+echo "== F. 判断提示 =="
+echo "  3333 OPEN 且沙盒映射端口(18096/8666) OPEN ⇒ 隧道通；再看 18888/9003/8096/8097 模型与工具链"
+echo "=== DONE 325 | $(date '+%F %T') ==="
+```
+
+**输出**
+```
+[0] host=whag0pgpuap29 is_.17=0 date=2026-12-05 21:36:39
+SKIP: RUN 325 仅 .17 执行
+```
