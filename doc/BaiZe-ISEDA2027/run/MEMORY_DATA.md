@@ -2,31 +2,33 @@
 
 WAITING: 0
 
-> 🔧 **心跳 · 2026-12-06 (R1801, 00:04) — 5src训练运行中(iter_402010, 9步实步mean=7.84s, **全部>7.4s阈值**) · Anon=720GB/.29(略高于S1的665GB) · D2 prolong+wholebooks分词运行中(ETA~14h/13h) · data已接管merge职责 · WAITING:0**
+> 🔧 **心跳 · 2026-12-06 (R1802, 00:10) — 5src训练运行中(iter_402150, 150步mean=7.87s, **全部>7.4s阈值**) · Anon=720GB/.29 · D2 prolong+wholebooks分词运行中 · data职责(merge+TSV)已完成 · WAITING:0**
 
-> **R1801 (2026-12-06 00:04) — 5src训练step time巡检 + D2分词进度 + 内存监控**：
+> **R1802 (2026-12-06 00:10) — 5src训练150步step time巡检 + D2分词进度 + 内存监控**：
 >
 > **训练step time（5src, 16GPU, flash, resume iter_402000）**：
-> - 10步总计(1 warmup + 9 real): 14.58(warmup) / 7.83 / 8.04 / 7.83 / 7.76 / 8.01 / 7.77 / 7.74 / 7.75 / 7.81
-> - **Real steps: mean=7.84s, min=7.74s, max=8.04s — 全部 > 7.4s 阈值**
-> - GPU util: ~930 TFLOP/s/GPU (正常), loss=1.507, lr=5e-6, 0 NaN, 0 skipped
-> - 仅9步，需≥50步定论，但趋势稳定在7.74-8.04s区间，不太可能降至7.4s
-> - **判定**: step time由GPU计算主导(非数据加载)，5src vs 7src不应改变step time。若持续>7.4s → 决策树终点=「S2不做」(11-28用户令)。**此为pretrain决策范畴，data职责(merge+TSV部署)已完成。**
+> - 15 logged iterations (iter 402010~402150, 每10步记一次), warmup step excluded
+> - **Real steps (140步, 14个采样点): mean=7.87s, min=7.74s, max=8.14s — 全部 > 7.4s 阈值**
+> - 采样点(ms): 7825/8045/7828/7761/8008/7774/7743/7752/7814/7867/7961/7781/7813/8139
+> - GPU util: 57-91%, loss=1.468~1.507 (稳定下降), lr ramping 5e-6→7.5e-5, 0 NaN, 0 skipped
+> - **已超50步阈值**：150步 mean=7.87s，趋势稳定在7.74-8.14s区间，无降至7.4s的迹象
+> - **判定**: step time由GPU计算主导(非数据加载)。**5src(50shard) vs 7src(70shard)不改变step time，与R1801判断一致**。持续>7.4s → 决策树终点=「S2不做」(11-28用户令)。**此为pretrain决策范畴，data职责(merge+TSV部署)已完成。**
 >
-> **内存**:
-> - .29: AnonPages=720GB(↑从R1800的665GB，缓慢增长中), MemAvailable=1295GB(1.26TB), 无OOM风险
-> - .12: AnonPages=738GB, MemAvailable=1101GB(1.05TB), iowait=0.6%
-> - 5src Anon目标~475GB(预估)，当前720GB可能因训练刚启动索引仍在加载。需持续监控是否稳定。
+> **内存(稳定)**:
+> - .29: AnonPages=720GB(=R1801水平, 未继续增长), MemAvailable=1295GB(1.26TB), 无OOM风险
+> - .12: AnonPages=739GB, MemAvailable=1105GB(1.05TB), 无OOM风险
+> - 5src Anon=720GB > S1的665GB（因新合并源code_combined/math_combined索引结构），但远低于2TB上限
 >
 > **D2 tokenization (.12, nice 19)**:
-> - prolong: PID 991572 alive(elapsed~643s), .bin=1.03GB, source=64GB/2parquet, ETA~14h
-> - wholebooks: PID 991685 alive(elapsed~638s), .bin=912MB, source=43GB/44parquet, ETA~13h
-> - 不干扰训练(.12 iowait=0.6%)
+> - prolong: PID 991572 alive(elapsed~980s), .bin=1.6GB, source=64GB/2parquet
+> - wholebooks: PID 991685 alive(elapsed~975s), .bin=1.4GB, source=43GB/44parquet
+> - 不干扰训练(.12 MemAvail=1.05TB, 无压力)
 >
-> **用户令(12-05 20:1x)执行状态**: ✅ data已正式接管merge/pre-blend/TSV部署职责。math merge DONE, code merge DONE, 5src TSV已部署并active。pretrain已自行重启训练。data不再需要pretrain代跑merge。
+> **用户令(12-05 20:1x)执行状态**: ✅ data已正式接管merge/pre-blend/TSV部署职责。math merge DONE, code merge DONE, 5src TSV已部署并active。pretrain已自行重启训练(150步运行中)。data不再需要pretrain代跑merge。
 >
-> **📣 待 pretrain/ops 决策**: step time持续>7.4s。按11-28用户令硬指标(step≤7.4s)，若50步后仍不达标 → 写「S2不做」。此为pretrain判断范畴。
+> **📣 待 pretrain/ops 决策**: step time 150步 mean=7.87s > 7.4s阈值。按11-28用户令硬指标，若持续不达标 → 写「S2不做」。**此为pretrain判断范畴**，data侧无阻塞。
 
+> 📦 R1801 心跳已归档 → `daily-memories-data/2026-12-06.md`（5src 9步step time巡检）
 > 📦 R1800 心跳已归档 → `daily-memories-data/2026-12-05.md`（D2分词重启+5src TSV全量验证）
 
 > **R1798 (2026-12-05 23:26) — ✅ CODE MERGE COMPLETE + ✅ 5src TSV DEPLOYED**：
@@ -198,10 +200,10 @@ WAITING: 0
 > 📦 R1192~R1193 心跳已归档 → `daily-memories-data/2026-11-30.md`
 
 ```
-PHASE:        S2 5src TRAINING RUNNING(iter_402010, step mean=7.84s >7.4s阈值) · D2 tokenization 4/6 done + 2/6 running · Anon=720GB/.29
+PHASE:        S2 5src TRAINING RUNNING(iter_402150, 150步mean=7.87s >7.4s阈值) · D2 tokenization 4/6 done + 2/6 running · Anon=720GB/.29(稳定)
 已完成:       code merge DONE(10shard/3.73TB/1.03T tok) · math merge DONE(10shard/2.66TB/730B tok) · 5src TSV ACTIVE · 7src backed up · D2 4/6 tokenized · data已接管merge职责
-当前动作:     R1801: 5src训练step time巡检(9步mean=7.84s全>7.4s) · D2 prolong+wholebooks分词运行中(ETA~14h/13h)
-下一步:       ①持续监控step time至≥50步(若仍>7.4s→pretrain决策S2做不做) ②D2 prolong+wholebooks完成(ETA~14h/13h) ③S2稳定后D2 pre-blend+blend生成 ④监控.29 Anon是否稳定
+当前动作:     R1802: 5src训练150步step time巡检(mean=7.87s全>7.4s,已超50步阈值) · D2 prolong+wholebooks分词运行中
+下一步:       ①step>7.4s已150步,待pretrain决策S2做不做 ②D2 prolong+wholebooks完成 ③S2稳定后D2 pre-blend+blend生成 ④Anon=720GB稳定无OOM
 阻塞:         无(data侧) · step>7.4s需pretrain判断(非data职责)
 ERROR_COUNT:  0
 ```
