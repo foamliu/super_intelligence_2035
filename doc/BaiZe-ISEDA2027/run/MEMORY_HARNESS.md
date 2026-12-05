@@ -224,17 +224,18 @@ WAITING: 0
 
 ## 📊 进度快照
 
-PHASE:        9way消融 run1·9 arms running·429 saturated·L1 gate FAIL·9x1 feasible/9x3 NOT
-已完成:       22:30 deadline MET·sentinel+gw_proxy self-heal running·9 arms launched·61/4500 done 77% patch
-当前动作:     monitoring 9 arms at L1(1 worker/arm=9 total)·429 rate 100%·staying at L1(gate FAIL 2/5<3/5)
-下一步:       keep arms running at L1·recheck gate in 30min·if 429 drops tonight try L2·report 9x3 infeasibility
-阻塞:         429 saturation: 1288/1306 log lines=429(98.6%)·9 arms on 1 key via gw_proxy:9100·gate arm0 last5=2/5<3/5
+PHASE:        9way消融 run1·L2 STEPPED UP(2 workers/arm=18 concurrent)·429=0·ETA crisis→scope reduction needed
+已完成:       22:30 deadline MET·sentinel+gw_proxy self-heal running·L1 80/4500 done 79% patch·L2 relaunch 18:45
+当前动作:     L2 observation period(15min per 21:30令)·0 429 since relaunch·monitoring throughput
+下一步:       after 15min confirm L2 throughput~2x→if stable try L3·recompute ETA·propose scope reduction(9x3 NOT feasible)
+阻塞:         ETA: 9x3=376h NOT feasible·9x1x500=44h borderline(Monday=36h)·propose 9x1x300=26h feasible
 ERROR_COUNT:  0
  体积: TASK≈32KB / MEMORY≈29KB(archived 12-04 heartbeats)
   📦 2026-12-01 22:01 ~ 12-03 10:37 心跳已归档 → daily-memories-harness/2026-12-{02,03}.md
   📦 12-01~12-04 心跳已归档 → daily-memories-harness/2026-12-{02,03,04}.md
 
-  🔔 心跳 2026-12-05 18:10: **9way消融run1进行中·429饱和·L1 gate FAIL·维持L1** — 9 arms async predict(L1=1/arm=9 total)·61/4500 done·47 patch(77%)·12 infra(429-induced) — sentinel healthy(PID3395129·loop_count=1·health.jsonl每60s)·gw_proxy 9090+9100 up(200) — 429: 1288/1306 log lines=98.6%·all 9 arms share 1 key via gw_proxy:9100 — gate: arm0 last5=2/5 nonempty <3/5 ⇒ CANNOT升档(per 21:30令)·diagnosis=429饱和非坏数据 — ETA: per-arm~23 inst/h→9-arm~207 inst/h→9x1=21h(FEASIBLE·Monday=54h)·9x3=65h(NOT FEASIBLE) — health: load9.37/224=4.2%✅·mem1969G avail✅·shm1%✅·nas88%✅·无进程>8000%CPU✅ — self-heal: sentinel✅·gw_proxy pre-flight in sentinel(9090)✅·loop pre-flight NOT in loop script(delegated to sentinel)·crontab NOT set·22:20 verification A/B/C NOT formally run — **下一步**: keep L1·recheck gate 30min·if 429 drops tonight try L2·report 9x3 infeasibility — WAITING=0
+  📦 18:10 心跳已归档(见上)
+  🔔 心跳 2026-12-05 18:47: **L2 STEPPED UP(2 workers/arm=18 concurrent)·429=0·ETA crisis→scope reduction needed** — 429 dropped 18:20(98.6%→0.4/min)·L2 criteria MET(429/min≤1✅+patch79%≥60%✅)·killed 9 L1 predict+18 orphaned workers·relaunched 9 arms with PREDICT_WORKERS=2 at 18:45·0 429 since relaunch·36 ablation procs(9arm×2worker×2proc) — progress 80/4500(9x1)·63 patch(79%)·10 infra·arm8 fastest(29 done) — L1 throughput was 56 inst/h(last15min accelerating)·L2 expected ~100-112 inst/h(confirming in 15min) — ETA T-C recompute: 9x3=376h NOT FEASIBLE·9x1x500=44h borderline(Monday 36h)·**propose 9x1x300=26h feasible by Mon AM** — health: load17/224=7.7%✅·mem1815G avail✅·disk88%✅·shm1%✅·sentinel healthy(PID3395129·loop_count=1·fail=0·breaker=0)·gw_proxy 9090+9100 up(200) — **下一步**: 15min L2 obs→if 429=0 try L3(3/arm=27)·recompute ETA·propose scope reduction — WAITING=0
 
 
 
