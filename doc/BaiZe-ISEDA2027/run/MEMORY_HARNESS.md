@@ -226,17 +226,19 @@ WAITING: 0
 
 ## 📊 进度快照
 
-PHASE:        9way消融 run1·9×1×100 RUNNING·397/900 files(284 nonempty=71%)·arm2 restarted+eval fixed·ETA ~09:00 Sat
+PHASE:        9way消融 run1·9×1×100 RUNNING·437/900 files(289 nonempty=66%)·9 arms alive·ETA ~11:30 Sat
 已完成:       22:30 deadline MET·sentinel+gw_proxy self-heal running·datasets fix applied·arm2 predict restarted
-当前动作:     7 arms running L2(2/arm)+arm2 restarted(86 pending)+arm8(3 left)·arm2 eval running(datasets fixed)·429=100% first-attempt
-下一步:       arm2 eval result→arm8 done→watcher evals→all 9×100 predict done→eval all→ablation report→9×1×200
-阻塞:         429=100% on 9100(deepseek-v4-flash per-key limit)·retries mixed·throughput ~50/h·ETA before Monday✅
+当前动作:     9 arms predicting(arm0=51·arm1=38·arm2=33·arm3=39·arm4=43·arm5=48·arm6=44·arm7=42·arm8=98 files)·watcher PID1224098 alive·arm2 has 80 blocked(429 storm,skipped on resume)·0 429 in 44k reqs(retries working)
+下一步:       all 9 arms reach 100 files→stop+eval each→ablation report(9×1×100)→if time→9×1×200
+阻塞:         arms running toward 500 not 100·need to stop at 100 files each·arm2 blocked=80 reduces effective pool·ETA before Monday✅
 ERROR_COUNT:  0
-  体积: TASK≈32KB / MEMORY≈33KB(archived 21:54/22:13/22:29 heartbeats→daily-memories-harness/2026-12-05.md)
+  体积: TASK≈32KB / MEMORY≈33KB(archived 21:54/22:13/22:29/23:55 heartbeats→daily-memories-harness/2026-12-05.md)
   📦 2026-12-01 22:01 ~ 12-03 10:37 心跳已归档 → daily-memories-harness/2026-12-{02,03}.md
   📦 12-01~12-04 心跳已归档 → daily-memories-harness/2026-12-{02,03,04}.md
 
-  📦 21:54/22:13/22:29 心跳已归档 → daily-memories-harness/2026-12-05.md
+  📦 21:54/22:13/22:29/23:55 心跳已归档 → daily-memories-harness/2026-12-05.md
+  🔔 心跳 2026-12-06 01:01: **9×1×100 RUNNING** — 437/900 files(arm0=51·arm1=38·arm2=33·arm3=39·arm4=43·arm5=48·arm6=44·arm7=42·arm8=98) — 289 nonempty=66%✅ — 9 predict procs all alive(nice19,0-12% CPU) — 429: 0/44000=0%✅(gw_proxy 9100 retries absorbing all) — throughput ~45/h — **arm2 issue**: 80 blocked(429 storm from earlier)skipped on resume,effective pool=381,needs 67 more files for 100 — **ETA**: (900-437)/45≈10.3h→~11:30 Sat(before Monday✅) — sentinel: loop PID3395129·sentinel PID3263625·health loop_count=1·fail=0·breaker=0 — gw_proxy: 9090+9100 UP(curl 200) — watcher PID1224098 alive(poll90s,auto-eval on predict exit) — health: load 27/224✅·mem avail 1226G✅·shm 2%✅·disk 88%✅ — **NOTE**: arms running toward 500 not 100·when all reach 100 files→stop+eval+report for 9×1×100 level — WAITING=0
+
   🔔 心跳 2026-12-05 23:55: **9×1×100 RUNNING L2** — 397/900 files(arm0=43·arm1=34·arm2=32(restarted,86 pending)·arm3=33·arm4=38·arm5=43·arm6=39·arm7=38·arm8=97) — 284 nonempty=71%✅ — **FIX**: datasets模块缺失导致eval crash→已pip install --user✅·arm2 predict exited(429 storm,88/119 blocked)→已重启PID2477910✅ — 429: 100% first-attempt on 9100,retries mixed — throughput ~50/h — arm2 eval running(23:48,14 inst,docker swebench,datasets fixed) — **ETA**: (900-397)/50≈10h→~09:00 Sat(before Monday✅) — sentinel: loop PID3395129·sentinel PID3263625·health loop_count=1·fail=0·breaker=0 — gw_proxy: 9090+9100 UP — watcher PID3826143 alive — health: load 33/224(arm2 eval docker)·mem 1288G✅·shm 2%✅·disk 88%✅ — **HOLD L2** — **下一步**: arm2 eval result·arm8 done·monitor arm2 predict·if 429 worsens→L1 — WAITING=0
 
   🔔 心跳 2026-12-05 23:24: **9×1×100 RUNNING L2** — 341/900 files(arm0=34·arm1=28·arm2=26·arm3=28·arm4=31·arm5=34·arm6=32·arm7=32·arm8=96) — 278 patches nonempty=81.5%✅ — 429: 100% first-attempt on 9100 BUT retries 1-5 ALL succeed(0 retry failures·usage log shows successful reqs w/tokens) — throughput ~70/h — arm8=96/100→will finish soon→watcher auto-evals — **ETA**: (900-341)/70≈8h→~07:30 Dec6(before Monday✅) — sentinel: loop PID3395129·sentinel PID3263625(etimes 25892)·health loop_count=1·fail=0·breaker=0 — gw_proxy: 9090 UP+9100 UP(ss confirmed) — watcher PID3826143 alive(poll90s) — 9 predict procs all alive(nice19,0-5.6% CPU,waiting on 429 retries) — health: load 11/224✅·mem avail 1961G✅·shm 2%✅·disk 88%(25T free)✅ — **HOLD L2**(429=100%⇒no escalation per 20:1x令) — **下一步**: monitor·arm8→100→exit→watcher evals·when all 9×100→eval→ablation report→9×1×200 — WAITING=0
