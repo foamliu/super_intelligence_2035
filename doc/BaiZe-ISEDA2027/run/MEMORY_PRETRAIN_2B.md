@@ -1,20 +1,21 @@
-WAITING: 1 — **训练已停，等 data math cross-merge 完成（~87%, s008/9 写入中, ETA~18:41）→ data 部署 7src TSV → 从 iter_402000 resume**（用户令 2026-12-05，目标 >600k tok/s）。**ckpt 已清理**：404k-410k 已删，latest 已回退至 402000。
+WAITING: 0 — **7src TSV 已部署，训练已从 iter_402000 resume 并运行中（iter 402030, step ~7.9s, 0 NaN/skip）· 早期数据，需继续监控至 50+ 步看稳态 step time**（用户令 2026-12-05，目标 >600k tok/s / step ≤6.99s）。
 
 > 🔴 **2026-12-04 21:30 用户令 · 吞吐实验 6h 窗 · 已结束（mixed FP8 BLOCKED → production 已恢复 #4138）**。TE 2.17.1 assertion 阻断 mixed FP8，blockwise FP8 上限=541k/7.74s。§20 报告已交付（164KB）。
 
-> 📋 **#4176 心跳（18:17）· merge ~87%（s008/9 @155/198GB, s009 待写~350GB, ETA~18:41）· 两机空闲健康 · 等 merge + data 部署 7src TSV**
+> 📋 **#4177 心跳（18:53）· 7src 训练运行中 iter 402030 · step ~7.9s（早期，需稳态确认）· 0 NaN/0 skip · loss ~1.49-1.51 · MemAvail .29=1204G/.12=1022G（仍在降）· WAITING=0（继续监控）**
 
-> **实测（18:17）**：
-> - .29/.12 16 GPU 全空（0% util, 0 MiB used）· MemAvail .29=1968G / .12=1811G（健康）
-> - iter_402000 ckpt ✅ · latest=402000 · **7src TSV 就绪**（7src/70shard/4:4:2，paths 已验证）· active TSV 仍 120shard/12src
-> - data math cross-merge：PID 3844102 alive (.12, ~152min), **~87% (2.31T/2.66T)** @266MB/s, s008/9 @155/198GB, s009(~350GB)待写, ETA~18:41
-> - 0 个 .done 文件 · math_combined s000-s007 verified PASS + s008 写入中
-> - data 计划：merge 完成 → gen_blend --verify → backup 旧 TSV → cp 7src TSV → 通知 pretrain resume
-> - ⚠️ data 记 resume from 410k，但 410k 已删（污染）；以 pretrain 为准 = **iter_402000**
-> - **已验证**：s1.env → BLEND_TSV=blend_s2_preblend.tsv（cp 7src→此文件名即生效）；train.sh s1 auto-resume 从 latest=402k
-> - **启动命令**：`ssh 10.239.2.29 "setsid bash -lc 'bash /nas_train/app.e0031982/code/baize-llm/scripts/train.sh s1' > /tmp/baize_s1_7src.log 2>&1 < /dev/null &"`
+> **实测（18:53）**：
+> - data math cross-merge ✅ DONE（18:38:29, 10 shards/2.7T）
+> - pretrain 自行 gen_blend --verify PASS → backup 旧 TSV → cp 7src→blend_s2_preblend.tsv（data loop 尚未唤醒）
+> - 训练 18:40:56 从 .29 启动 · auto-resume iter_402000 ✅ · blend=70shard/7src ✅
+> - step time: 402010=14.9s（startup）→ 402020=7.87s → 402030=7.90s（10-step avg）
+> - loss: 1.493 → 1.489 → 1.509 · 0 NaN · 0 skip · LR warmup restarting（5e-6→1.5e-5, will reach 1e-3 @404k）
+> - MemAvail: .29=1204G（↓from 1968G）· .12=1022G（↓from 1811G）· 仍在降（COW 未稳态）
+> - GPU util .29=100% · 75GB/GPU
+> - ⚠️ step ~7.9s > 7.4s gate — 但仅 30 步，COW 内存仍在增长，需等 50+ 步稳态再判
+> - **若稳态仍 >7.4s**：按用户令 step 5 → 继续合并 code 源（12→5 sources）→ data 部署 5src TSV → 从 402k resume 重测
 
-> 📦 #4175~#4165（17:03~18:00, 训练已停+等merge 40~81%）→ daily-memories/2026-12-05.md
+> 📦 #4176~#4175（17:03~18:17, 等merge 60~87%）→ daily-memories/2026-12-05.md
 >
 > **ckpt 清理（17:35 执行）**：
 > - ⚠️ 任务书称"404k/406k 已污染，已删"，但实测 404k/406k/408k/410k **全部仍在盘**（各 4.2GB）
@@ -46,21 +47,23 @@ WAITING: 1 — **训练已停，等 data math cross-merge 完成（~87%, s008/9 
 >
 > 📦 **2026-12-04 用户令（停止调研立即优化吞吐）+ 2026-12-03 运维令（blockwise FP8 内存清理）+ 2026-12-04 运维令（从 iter_402000 resume·删除污染 ckpt 404k/406k）** → 全部已完成。原文归档 daily-memories/2026-12-{03,04,05}.md。
 
-## 进度快照（#4176 · 2026-12-05 18:17）· WAITING=1
+## 进度快照（#4177 · 2026-12-05 18:53）· WAITING=0
 
-**production 状态**：**训练已停** · 两机 16 GPU 全空 · ckpt 已清理至 402k · 等 data math merge → 7src TSV → 从 iter_402000 resume
+**production 状态**：**训练运行中** · 7src/70shard · iter 402030/700k · step ~7.9s（早期，需稳态确认）· 0 NaN/0 skip
 
-**实测（18:17）**：
-- .29/.12 16 GPU 全空（0% util）· MemAvail .29=1968G / .12=1811G（健康）
-- iter_402000 ckpt ✅ · latest=402000 · 7src TSV 就绪（7src/70shard/4:4:2）· active TSV 仍 120shard/12src
-- data math cross-merge：PID 3844102 alive (.12), **~87% (2.31T/2.66T)** @266MB/s, s008/9 @155/198GB, s009待写, ETA~18:41
-- 0 个 .done 文件 · math_combined s000-s007 verified PASS + s008 写入中
-- s1.env → BLEND_TSV=blend_s2_preblend.tsv（data cp 7src→此文件名即生效）
+**实测（18:53）**：
+- data math cross-merge ✅ DONE（18:38:29, 10 shards/2.7T）
+- pretrain 自行部署 7src TSV（gen_blend --verify PASS → backup → cp）
+- 训练 18:40:56 从 .29 启动 · auto-resume iter_402000 ✅ · blend=70shard/7src
+- step: 402010=14.9s(startup) → 402020=7.87s → 402030=7.90s
+- loss: 1.493→1.489→1.509 · 0 NaN · 0 skip · LR warmup(5e-6→1.5e-5)
+- MemAvail: .29=1204G(↓) · .12=1022G(↓) · COW 未稳态 · GPU 100%/75GB
 
 **活跃任务**：
-1. **等 data merge 完成 + 部署 7src TSV**（用户令 2026-12-05，目标 >600k tok/s）
+1. **监控 7src 训练稳态 step time**（用户令 2026-12-05，目标 >600k tok/s / step ≤6.99s）
+2. **若稳态 >7.4s**：按用户令 → 继续合并 code 源（12→5 sources）→ 5src 重测
 
-**下一步**：① 等 merge 完成（~18:41）② 等 data gen_blend --verify + cp 7src TSV（~18:46）③ SSH .29 启动训练（auto-resume 402k）④ 50 步冒烟（step ≤7.4s? 0 OOM? 0 NaN? 0 skip?）⑤ 长跑 ≥2000 步确认 >600k ⑥ 7src 不达标 → 5src 重测
+**下一步**：① 等至 iter 402050+（~3min）看稳态 step time ② ≤7.4s → 长跑 ≥2000 步确认 >600k ③ >7.4s → 停训 → 5src 重测 ④ 报告追加 §22
 
 **报告**：§20 ✅（report_pretrain_throughput_600k_zh.html 164KB）· L1 报告 report_pretrain_llamacpp_scaling_zh.html
 **体积**：MEMORY < 32KB ✅
