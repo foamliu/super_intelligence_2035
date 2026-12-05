@@ -1,6 +1,8 @@
-WAITING: 1 — **code merge running(PID 486648, s001 in progress, 2/10 bins, ETA ~21:45) · auto_deploy waiting(PID 883013, deploy-only) · Phase 0 完成：TE v2.19 unblocks mixed FP8（关键发现）· 600k 路径=TE 升级+mixed FP8，非 source 合并**
+WAITING: 1 — **code merge running(PID 485857, s001 292G/387G~75%, 2/10 bins, ETA ~21:45) · auto_deploy waiting(PID 883013, deploy-only) · Phase 0 完成：TE v2.19 unblocks mixed FP8（关键发现）· 600k 路径=TE 升级+mixed FP8，非 source 合并**
 
 > 🔴 **2026-12-04 21:30 用户令 · 吞吐实验 6h 窗 · 已结束（mixed FP8 BLOCKED → production 已恢复 #4138）**。TE 2.17.1 assertion 阻断 mixed FP8，blockwise FP8 上限=541k/7.74s。§20 报告已交付（164KB）。
+
+> 📋 **#4184 心跳（20:15）· code merge 健康 · s000✅(370G) s001 292G/387G(~75%) · 564MB/s · ETA~21:45 · auto_deploy deploy-only waiting(PID 883013) · 16 GPU 全空 · .29 MemAvail=1963G · ckpt 402000 intact · WAITING=1（等 merge 完成）**
 
 > 📋 **#4183 心跳（20:10）· Phase 0 吞吐实验完成 · 关键发现：TE v2.19 unblocks mixed FP8 via HybridQuantizer+CustomRecipe（save_original_input 断言从 raise→warn）· 600k 路径=TE v2.19 升级+mixed FP8（预期 7.0s/613k），非 source 合并 · code merge s001 进行中(2/10 bins, ETA~21:45) · auto_deploy waiting · 16 GPU 全空 · ckpt 402000 intact · WAITING=1（等 merge 完成）**
 
@@ -45,9 +47,9 @@ WAITING: 1 — **code merge running(PID 486648, s001 in progress, 2/10 bins, ETA
 >
 > 📦 **2026-12-04 用户令（停止调研立即优化吞吐）+ 2026-12-03 运维令（blockwise FP8 内存清理）+ 2026-12-04 运维令（从 iter_402000 resume·删除污染 ckpt 404k/406k）** → 全部已完成。原文归档 daily-memories/2026-12-{03,04,05}.md。
 
-## 进度快照（#4183 · 2026-12-05 20:10）· WAITING=1
+## 进度快照（#4184 · 2026-12-05 20:15）· WAITING=1
 
-**production 状态**：**训练已停** · 7src/70shard · iter 402000（干净 ckpt）· 两机 16 GPU 全空 · code merge s001 进行中(2/10 bins)
+**production 状态**：**训练已停** · 7src/70shard · iter 402000（干净 ckpt）· 两机 16 GPU 全空 · code merge s001 进行中(292G/387G~75%, 2/10 bins)
 
 **Phase 0 吞吐实验完成（关键发现）**：
 - **TE v2.19 unblocks mixed FP8**：HybridQuantizer+CustomRecipe（PR #2817），save_original_input 断言从 `raise ValueError` → `warnings.warn + disable`（使用 custom recipe 时）
@@ -55,10 +57,11 @@ WAITING: 1 — **code merge running(PID 486648, s001 in progress, 2/10 bins, ETA
 - **source 合并只降内存不降 step**：7src 实测 7.81s ≈ 12src 7.92s（噪声级），主因是 FP8 recipe 非 source 数
 - 详见 `run/pretrain/phase0_findings.md`
 
-**code merge 进度（20:08）**：
-- 脚本 PID 485857/486648 · --skip-existing · s000 ✅(369GB verified) · s001 进行中(62GB/387GB)
+**code merge 进度（20:15）**：
+- 脚本 PID 485857/486648 · --skip-existing · s000 ✅(370G verified) · s001 292G/387G(~75%)
 - 10 shards × ~370GB = 3.73TB · 564MB/s · ETA ~21:45
 - auto_deploy PID 883013 waiting（deploy-only: 部署 5src TSV + 退出，不启动训练）
+- .29 MemAvail=1963G（健康）· .12 MemAvail 充足
 
 **下一轮唤醒动作**：
 1. `tail /tmp/s2_code_cross_merge.log` — merge 完成？（10/10 bins+idxs）
