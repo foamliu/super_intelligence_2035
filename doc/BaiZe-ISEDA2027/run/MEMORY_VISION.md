@@ -1,9 +1,11 @@
 WAITING: 0
 
-> 🚀 wake#1783 2026-12-05 23:0x · **🔵 P2 eval 进展正常（76/120 run1·全 [ok]·0 ERR·ETA ~70min）**：
-> PID3298830 eval alive(1554s)·PID3288799 VQA server :30006 healthy(2259s·GPU6=4949MiB·37%util)。76/120 run1 全部 [ok]·0 ERR·0 FAIL·~18s/题。剩余 (120-76)+120×2=284 题 ×18s ≈ 85min。
+> 🚀 wake#1784 2026-12-05 22:5x · **🔵 P2 eval 进展正常（93/120 run1·全 [ok]·0 ERR·ETA ~75min）**：
+> PID3298830 eval alive(1882s)·PID3288799 VQA server :30006 healthy(2587s·GPU6=4949MiB·29%util·load_s=167.1)。93/120 run1 全部 [ok]·0 ERR·0 FAIL·~18s/题。剩余 (120-93)+120×2=267 题 ×18s ≈ 80min。
 > **下轮计划**：① 查 `/tmp/p2_r64_eval_run2.log` 进度；② eval 完成（3run）→ `python p2_vs_p0_mcnemar.py` → 记录结果（正/负）；③ 更新报告追加 P2 节。
 > **git**：本轮仅提交 MEMORY + daily。**WAITING: 0**（eval 后台跑·下轮查结果）。
+
+> 🚀 wake#1783 2026-12-05 23:0x · **🔵 P2 eval 进展正常（76/120 run1·全 [ok]·0 ERR·ETA ~70min）**：PID3298830 eval alive(1554s)·PID3288799 VQA server :30006 healthy(2259s·GPU6=4949MiB·37%util)。76/120 run1 全部 [ok]·0 ERR·0 FAIL·~18s/题。剩余 (120-76)+120×2=284 题 ×18s ≈ 85min。下轮查 eval 进度→3run 完成→McNemar。**WAITING: 0**。
 
 > 🚀 wake#1779 2026-12-05 20:1x · **🔵 P2 eval 后台启动中（NFS 缓慢但可用）**：
 > **NFS 状态**：`import torch` 耗时 109s（正常 <5s，wake#1778 时 >90s 超时）—— NFS 仍因 pretrain 双机16卡训练饱和，但**已可完成 import**（非完全挂死）。
@@ -79,10 +81,10 @@ WAITING: 0
 
 | 已完成 | wake#1769 三阶段(1+2+3-P0)✅ · 方法论报告(HSPICE/FineSim)✅ · wake#1765 计划书✅ · P0 SFT 71.94% p=9.67e-23 cheat=0✅ · P1 混合真实波形 SFT 负结果✅ · P5 +18.75pp p=0.0118✅ · WaveView全队列✅(p=0.008) |
 
-| 当前动作 | **P2 r=64 eval**：PID3298830 eval + PID3288799 VQA :30006·76/120 run1 全[ok]·ETA~70min。完成后跑 `p2_vs_p0_mcnemar.py`。 |
+| 当前动作 | **P2 r=64 eval**：PID3298830 eval + PID3288799 VQA :30006·93/120 run1 全[ok]·ETA~80min。完成后跑 `p2_vs_p0_mcnemar.py`。 |
 
 | 下一步 | ① P2 eval 完成 → McNemar A/B（P0 r=16 vs P2 r=64）→ 报告追加 P2 节。② P3: Tool-augmented VQA + 终评。每步同评测集+同check+配对检验+cheat=0。 |
 
 | 阻塞 | 无（GPU6 使用中·P2 eval 跑·GPU7 free）。远期：主线 SFT/RL 阻塞于 pretrain ckpt ETA≈2026-12-25 |
 
-| 更新 | **2026-12-05 (wake#1783)**：P2 r=64 eval 进行中(76/120 run1·全ok)·P0 SFT 71.94% p=9.67e-23·P1 负·GRPO 两负。**WAITING=0**。 |
+| 更新 | **2026-12-05 (wake#1784)**：P2 r=64 eval 进行中(93/120 run1·全ok)·P0 SFT 71.94% p=9.67e-23·P1 负·GRPO 两负。**WAITING=0**。 |
