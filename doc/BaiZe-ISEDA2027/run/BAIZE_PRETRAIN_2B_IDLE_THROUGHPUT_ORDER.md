@@ -35,18 +35,32 @@
 
 ---
 
+## 二·补、Phase 0 已完成（Cline RUN324 · 2026-12-05 20:16 · .12 只读盘点）
+
+- **现配置（common.env）**：`FP8_RECIPE=blockwise` · `CUDA_GRAPH_OFF=1` · `BAIZE_NUM_WORKERS=8` · `PERSISTENT_WORKERS=0` · `NO_MMAP=0`(mmap on) · `ATTENTION_BACKEND=fused`(cuDNN，因 flash-attn2.8.4 与 torch2.9 ABI 不兼容) · `TORCHINDUCTOR_COMPILE_THREADS=4`；`ACCUM=GBS/(MBS×16)`。
+- **可用旋钮（train.sh 已透传）**：`FP8_RECIPE`、`BAIZE_FP8_DPA`(=0)、`BAIZE_FP8_WGRAD`(=0)、`BAIZE_BIAS_ACT`(=0)、`BAIZE_OVERLAP_GATHER`(=0)、`BAIZE_FP8_AMAX_HIST`、`BAIZE_FP8_AMAX_ALGO`、`BAIZE_ATTENTION_BACKEND`。
+- **TE 是源码/editable 安装**：`/nas_train/app.e0031982/code/TransformerEngine`（TE 2.17.1+4329ff84 · torch 2.9.0+cu128 · CUDA 12.9）⇒ **mixed-FP8 的 assertion 可直接 patch 源码**（优于等版本升级）。用户已批口径 (A)。
+- **idx 格式 = `MMIDIDX`（Megatron）**：`math_combined_s000.idx` 1.03GB，magic `MMIDIDX` ⇒ **packing/长度直方图可解析**（P0-1 可行，非 BLOCKED）。
+- **历史已证伪（别再试）**：`nw=0`→308K；`nw=2+no_mmap+...`→8.0s/486K；`nw=4`→OOM；`nw=8+120shard`→OOM@38min；**CUDA Graph ON @16K → ~110K（#786/#788）**。S1 基线 `nw=8+fork+mmap` ≈7s/599K。
+- **merge 现状**：data 在跑（merge 485857 + pre_blend 486648 + auto_deploy 883013）；16 GPU 全 idle；5src TSV 就绪（21 行，注释称 ~475G / 预期 ≤7.0s，未证）。
+
 ## 三、Phase 1a（现在即可，GPU，**假数据微跑**，需按铁律 2 冻结 auto_deploy）
 
 目的：在**不读 NFS**的前提下测"纯计算天花板 + 计算旋钮"，不受 merge I/O 污染。固定 `GBS=256×16K`、从 402k resume、每项 50 步。
 
-| # | 实验 | 期望 |
+| # | 实验（env/改法） | 期望 / 备注 |
 |:--|:--|:--|
-| F0 | 假数据 + 当前 blockwise 配置（floor） | 得纯计算下限≈7.7s 即坐实 FP8 计算瓶颈 |
-| F1 | **混合 FP8**（attn blockwise + MLP tensorwise，或敏感层 tensorwise） | 回归 613k 主路径；盯 NaN/skip |
-| F2 | + **CUDA Graph ON**（历史 OFF） | 回收 0.3–0.5s（显存已够） |
-| F3 | + **activation recompute 关/仅 attention** | 省纯计算时间（内存已从 749G→可用） |
-| F4 | + **torch.compile** 热点模块 | 减 kernel 数 |
-| F5 | TE fused attention vs FA3、fused/chunked CE | 收尾优化 |
+| F0 | 假数据 + 现 blockwise 配置（floor） | 纯计算下限；≈7.7s 即坐实 FP8 计算瓶颈 |
+| **M1** | **mixed FP8**：patch TE 源码 assertion，attn blockwise + MLP tensorwise（或敏感层 tensorwise） | **主路径**（用户已批 A）；盯 NaN/skip，二分定位敏感层 |
+| **M2** | 加大 **MBS**（`ACCUM=GBS/(MBS×16)` 变小）；5src 内存有余 | 减每步 optimizer/通信开销 |
+| **M3** | `BAIZE_OVERLAP_GATHER=1` | 参数 gather 与 optimizer step overlap |
+| **M4** | `BAIZE_BIAS_ACT=1` | bias+activation 融合 |
+| **M5** | `BAIZE_FP8_DPA=1` / `BAIZE_FP8_WGRAD=1` | attention / 权梯度也走 FP8；先测数值 |
+| **M6** | `BAIZE_FP8_AMAX_ALGO` / `BAIZE_FP8_AMAX_HIST` 调 | 减 amax 计算开销 |
+| ~~F2~~ | ~~CUDA Graph ON~~ | **已证伪：16K 下 ~110K（#786/#788）⇒ 禁开** |
+| F3 | activation recompute 关 / 仅 attention | 内存已降，省纯计算 |
+| F4 | torch.compile 热点模块（inductor threads=4 已设） | 减 kernel 数 |
+| F5 | 修 flash-attn(2.8.3 与 TE 匹配) 或试 FA3；fused/chunked CE | 收尾 |
 
 > 判据：**任一组合稳定 50 步 ≤6.99s（≥600k）且 0 NaN/0 skip** ⇒ 记 MEMORY + 报用户，**经批准后**才上 production。
 
