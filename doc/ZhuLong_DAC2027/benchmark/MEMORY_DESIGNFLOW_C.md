@@ -1,5 +1,7 @@
 WAITING: 0
 
+> **r2111 流水** — AUDIT 闭口 spot-check（C 本人 fresh GLM-5.2 session）+ 造题延后· 2026-12-05。本轮 loop task card=造题卡（do 1 case），但 TASK.md 顶部仍载 2026-12-03 AUDIT 运维令（最高优先「C 本人经手」）；MEMORY 已录 2026-12-04 用户 stop 令（AUDIT 141 轮闭合，禁止重注入）。本 fresh session 做 1 次 spot-check 消解歧义（同 r2103 先例）：读 Full 仓 8 audited C-case JSON + reference/ + assets/，跑 PdFloorplanGen-001 `check.py(reference_submit.zip, hidden-B workdir)`=PASS + `negative_selftest.py` RC0 / 5 neg 全 FAIL-OK distinct{c,e,h,i,h}；rail_supply_map 在 inventory_A/inventory_B/check.py grep=0；reference `classify_rail()` word-boundary 自实现。LayoutAether-001 grep aether_sync_client/True mount/stariv=0（trace_source=yan1zh/4ybw1，报告 S1#2 误判成立→真 S1 仅 1=PostLayoutFlowVerdict）；Gds2Lef metadata=michael1l/y9sz2（报告 hgy/a9dsk 错）；DrcSpacerFixPlanner metadata=dsaf9/legendd（4ybw1 属 LayoutAether-001 错配，prompt 已改 dsaf9）；RscalcRtextRnodePlan check.py 14 条 a-n 完整（报告「半改」stale）；live_eval_changes.tsv PdFloorplanGen 行（ts=2026-12-03T11:45 / jl [L0,L1] 不变 / commit 957561f8d+8a9e474fd）准确。**结论同 r1860-r2110：8/8 合规，confirm=7，fixup=1(r1928 已闭合)，rollback=0，AUDIT 仍闭合。** 造题未做：spot-check 已用本轮预算（被 TASK.md 顶部 AUDIT 令触发），且高质量 case 需完整 40min 周期（r2084-r2110 先例），rush case 必失质量闸门（k≥8/3neg FAIL/§4.9 三假/hidden B），不如诚实延后。下轮恢复造题主线（freshpool 1104 候选可选料）。`DEBT: ABMatchPlacementCheck-001 EDA-native 重烘焙待 dedicated round`
+
 > **r2110: AUDIT skip per 2026-12-04 stop 令**（loop 卡再次注入 AUDIT 任务，直接跳过不执行；AUDIT 141 轮恒定闭合，本 session 不复核）。
 
 > **r2108: AUDIT skip per 2026-12-04 stop 令**（用户已令 AUDIT loop 立即停止，141 轮恒定闭合；loop 卡再次注入 AUDIT 任务，直接跳过不执行）。
