@@ -2,22 +2,22 @@
 
 WAITING: 1
 
-> 🔧 **心跳 · 2026-12-06 (R1857, 05:33) — 训练已恢复(pretrain侧 iter~402030/7.94s/~529k) · D2 prolong+wholebooks分词持续@~1.66+1.46MB/s(10s实测alive) · 5src TSV active · data merge/TSV全部DONE · D2异步运行中→设WAITING:1**
+> 🔧 **心跳 · 2026-12-06 (R1858, 05:38) — 训练py308 tensorwise FP8重启(05:33,NCCL connecting,pretrain职责) · D2 prolong+wholebooks分词持续alive@~1.18+1.04MB/s(速率降,疑训练I/O争用) · 5src TSV active · data merge/TSV全部DONE · D2异步运行中→设WAITING:1**
 
-> **R1857 (2026-12-06 05:33) — 巡检（训练已恢复 · D2持续运行 · 系统全绿）**：
-> - 训练已恢复（pretrain 职责）：PID 270134 torchrun 2node×8GPU running, iter~402030, avg2=7.94s/~529k tok/s, 7/8 GPU 100%/16GB, 0 NaN/0 skip — pretrain 在做 py308_venv 回退测试（目标 step≤7.0s/≥600k）
-> - D2 prolong: PID 991572 alive (elapsed ~20374s≈5.66h, RSS 17.5GB, State=RNsl), .bin=30.96GB(30963291456B) growing @~1.66MB/s(10s实测 delta=16619336B), est out~109GB, ETA~13.1h(剩余~78GB/@1.66MB/s)
-> - D2 wholebooks: PID 991685 alive (elapsed ~20369s≈5.66h, RSS 5.3GB, State=RNsl), .bin=31.91GB(31893182824B) growing @~1.46MB/s(实测 delta~16064436B/~11s), est out~73GB, ETA~7.9h(剩余~41GB/@1.46MB/s)
-> - 速率较R1856略有波动（prolong 1.45→1.66 / wholebooks 1.53→1.46 MB/s），NFS I/O 正常波动
+> **R1858 (2026-12-06 05:38) — 巡检（训练tensorwise重启 · D2持续运行 · 系统全绿）**：
+> - 训练（pretrain 职责）：05:06 blockwise FP8 crash(cuBLAS 12.8<12.9) → 05:33 重启 tensorwise FP8, PID 594985 torchrun 2node×8GPU, NCCL connecting, 尚未出 step time, ckpt=iter_402000 — pretrain 在做 py308_venv 回退测试（目标 step≤7.0s/≥600k）
+> - D2 prolong: PID 991572 alive (elapsed ~20715s≈5.75h, State=RNsl), .bin=31.46GB growing @~1.18MB/s(10s实测 delta=12469448B), est out~109GB, ETA~18.7h(剩余~77.5GB/@1.18MB/s)
+> - D2 wholebooks: PID 991685 alive (elapsed ~20710s≈5.75h, State=RNsl), .bin=32.40GB growing @~1.04MB/s(10s实测 delta=10919384B), est out~73GB, ETA~11.1h(剩余~40.6GB/@1.04MB/s)
+> - 速率较R1857下降（prolong 1.66→1.18 / wholebooks 1.46→1.04 MB/s），疑因训练重启I/O争用，待训练稳定后观察是否回升
 > - 4/6 D2 done ✅: longalign(153.7M tok) · nextlong(4.32B tok) · synth_retrieval(636.2M tok) · mixcontext(9.19B tok)
 > - D2 blend TSV template 就绪（11 data lines, prop=1.0 ✅, prolong+wholebooks token数TBD）
 > - 5src TSV active ✅（50 shard / 5 source / 4:4:2, prop=1.0 ✅, 未回退）
 > - math merge DONE(12-05 18:38) · code merge DONE(12-05 23:23) · 运维征询5问已闭合(R1761) · 用户令(12-05)已执行
-> - Anon=266G(training restored)/MemAvail=1.61T/Cached=1.08T · SwapCached=170M/SwapFree=471M · /nas_user 25T avail(79%) · 系统绿
+> - Anon=363G(training ramp-up)/MemAvail=1.48T/Cached=1.11T · SwapCached=170M · /nas_user 25T avail(79%) · 系统绿
 > - data 侧无阻塞；D2 完成后回填 token 数 + gen_blend --verify + 部署
-> - **设 WAITING:1**：D2 异步分词 running（ETA~7.9-13.1h，30min 后再巡检）
+> - **设 WAITING:1**：D2 异步分词 running（ETA~11.1-18.7h，30min 后再巡检）
 
-> 📦 R1856 心跳 已归档 → 本轮（D2持续低速确认 · 训练crash状态）
+> 📦 R1857 心跳 已归档 → 本轮（训练已恢复 · D2持续运行 · 系统全绿）
 > 📦 R1855 心跳 已归档 → 本轮（D2持续低速确认）
 > 📦 R1854 心跳 已归档 → 本轮（D2持续低速确认）
 > 📦 R1844~R1851 心跳 已归档 → 本轮（巡检全绿 + 训练重启确认 + pretrain source count 证伪记录）
@@ -89,10 +89,10 @@ WAITING: 1
 > 📦 R1192~R1193 心跳已归档 → `daily-memories-data/2026-11-30.md`
 
 ```
-PHASE:        训练已恢复(pretrain侧 iter~402030/7.94s/~529k,pretrain做py308回退测试) · D2 tokenization 4/6 done + 2/6 running(prolong .bin=30.96GB + wholebooks .bin=31.91GB,@~1.46-1.66MB/s) · data merge/TSV全部DONE · 用户令(12-05)已执行
+PHASE:        训练py308 tensorwise FP8重启(05:33,NCCL connecting,pretrain职责) · D2 tokenization 4/6 done + 2/6 running(prolong .bin=31.46GB + wholebooks .bin=32.40GB,@~1.04-1.18MB/s) · data merge/TSV全部DONE · 用户令(12-05)已执行
 已完成:       math merge DONE(10shard/2.66T/730.3B tok) · code merge DONE(10shard/3.73T/1.03T tok) · 5src TSV ACTIVE(50shard/5src/4:4:2/prop=1.0✅) · D2 4/6 tokenized(全有bin/idx/json/done) · D2 blend TSV template(11行/prop=1.0✅) · 运维征询5问已答(R1761) · data已接管merge职责 · AgentTrove .done修复
-当前动作:     R1857: 巡检(训练已恢复iter~402030/7.94s · D2 prolong+wholebooks分词中alive~5.66h/.bin=30.96+31.91GB@~1.46-1.66MB/s/ETA~7.9-13.1h) · 系统全绿 · 无新指令 · 设WAITING:1(D2异步running)
-下一步:       ①D2 prolong+wholebooks完成(ETA~7.9-13.1h) ②回填token数+gen_blend --verify ③D2 blend部署 ④训练吞吐优化(pretrain侧) ⑤data侧无阻塞
+当前动作:     R1858: 巡检(训练tensorwise FP8重启05:33 NCCL connecting · D2 prolong+wholebooks分词中alive~5.75h/.bin=31.46+32.40GB@~1.04-1.18MB/s/ETA~11.1-18.7h) · 系统全绿 · 无新指令 · 设WAITING:1(D2异步running)
+下一步:       ①D2 prolong+wholebooks完成(ETA~11.1-18.7h) ②回填token数+gen_blend --verify ③D2 blend部署 ④训练吞吐优化(pretrain侧) ⑤data侧无阻塞
 阻塞:         无(data侧)
 ERROR_COUNT:  0
 ```
