@@ -23,6 +23,40 @@
 >
 > **总约束**：**不追求一次达到 600k**（用户原话），但**每个有收益的旋钮必须保留**、且每条数字带六件套口径。**不把 tensorwise 7.0s 当 blockwise 结果。**
 
+---
+
+> ## 🔒 冻结配置区（用户令 · 2026-12-06 · **以下 7 项定死，未经用户书面批准一律不得改动**）
+>
+> **背景**：昨晚（12-05）production 还是 blockwise，今早却变回了 tensorwise —— 说明"实验后记得改回来"这个工作模式本身有漏洞。为杜绝此类无授权翻转，把以下"已审定的行之有效配置"焊死。**任何 agent 不得以"做吞吐实验"为由修改 production 的这 7 项。**
+>
+> | # | 冻结项 | 锁定值 | 落点（需快照 md5） |
+> |:--|:--|:--|:--|
+> | 1 | **FP8 配方** | `FP8_RECIPE=blockwise` | `common.env` |
+> | 2 | **精度口径** | **FP8**（🚫 不得回 bf16 / tensorwise 凑速度） | `common.env` |
+> | 3 | **GBS × seq** | `GBS=256 × seq=16384`（tok/step = **4,194,304**） | `train.sh` / 启动配置 |
+> | 4 | **torch 版本** | **`torch 2.8.0+cu129` · cp310**（wheel：`torch-2.8.0+cu129-cp310-cp310-manylinux_2_28_x86_64.whl`；`torch.version.cuda` 必须=**12.9**；🚫 不得升 2.9/2.10、🚫 不得回 cu128） | python env（须 `python -c "import torch;print(torch.__version__, torch.version.cuda)"` = `2.8.0+cu129 12.9`） |
+> | 5 | **attention backend** | `BAIZE_ATTENTION_BACKEND=flash` | `common.env` |
+> | 6 | **CUDA version** | `CUDA 12.9`（系统 toolkit + torch runtime `torch.version.cuda=12.9`，因 #4 用 cu129 wheel，两者天然一致） | `nvcc --version` + `torch.version.cuda` |
+> | 7 | **data blend + source** | **S2 code 比例 = 40%**、**5src**（50 shard） | active blend TSV（`blend_s2_preblend.tsv`） |
+>
+> ### 变更规矩（三件套，缺一不许动）
+> 凡确需改动上述任一项（例如未来要做 A/B 对照）：
+> 1. **先写 MEMORY 一行**：`拟改 <项>：<现值>→<新值>，原因 <…>，实验完还原点 <…>`；
+> 2. **不得在 production 文件上直接改着做实验** —— 用**独立副本**（如 `common.env.exp`），显式指定启动；production 的 `common.env` 保持只读不动；
+> 3. 实验结束**逐字节 diff**：`diff <(md5sum common.env) <冻结快照>` 必须为 0 才算还原，未还原不得切回 production。
+>
+> ### 启动前置校验（强制）
+> - **每次启动/重启训练前，必须先跑** `bash /nas_train/app.e0031982/code/baize-llm/scripts/verify_config.sh`（Cline 已起草，见 `run/pretrain/verify_config.sh`）；**校验不过 ⇒ 拒绝启动并报警**（exit≠0）。
+> - 该脚本核对：`FP8_RECIPE=blockwise` · 精度=FP8 · `GBS=256`/`seq=16384` · **`torch==2.8.0+cu129`（且 `torch.version.cuda==12.9`）** · `BAIZE_ATTENTION_BACKEND=flash` · active TSV code 比例=40%/5src · 并与 `common.env.FROZEN.bak` 做 md5 比对（若存在）。
+>
+> ### 首轮必做（冻结基线快照）
+> 本令下达后第一件事：**报当前真实值 + 生成冻结快照**——
+> - 报 `torch.__version__`、`torch.version.cuda`、`nvcc --version`、`common.env` 中 `FP8_RECIPE`/`BAIZE_ATTENTION_BACKEND`、active TSV 的 code 比例与 source 数；
+> - 生成 `common.env.FROZEN.bak` + `md5sum` 写入 `run/pretrain/FROZEN_MANIFEST.md`；
+> - **若当前值与上表锁定值不一致**（尤其 blockwise vs tensorwise、torch 2.8 vs 2.9）⇒ **先改回锁定值再从 402k resume**，并在 MEMORY 记录"纠正无授权变更"一行。
+>
+> ⚠️ **本冻结区优先级高于一切"吞吐实验"令**；若要解冻任一项，必须用户书面明确下令，agent 不得自行解冻。
+
 > ## 🔴 用户令（Cline 代录）· 2026-12-05 · **merge 等待窗做吞吐实验（详见独立子任务书）**
 >
 > **全文见 `BAIZE_PRETRAIN_2B_IDLE_THROUGHPUT_ORDER.md`**（本条**优先于**下方「等 merge→resume→长跑」令的**长跑**部分）。要点：① 开工先查 merge/auto_deploy 进程唯一性；② **现在可做** Phase 0（CPU-only 打包复算）+ Phase 1a（假数据 GPU 微跑：跑前 `kill -STOP` 冻结 auto_deploy、跑完 `-CONT`；flock + 内存红线 + 硬时长）；③ 真实数据 50 步 A/B **等 5src/merge 完成后**做；④ 关键结论：纯 blockwise 上限 541k，600k 需混合 FP8，最终是否放宽 FP8 口径待用户裁定。
