@@ -4220,3 +4220,10 @@ WAITING: 0 · DEBT: 0 · r2199 LIVE-UPGRADE eval 轮 3 候选评估(0 改造, �
 - **r2233** 止损复核: r2232 后 ~5min 无变化, 同 r2232 全项确认
 
 5 轮均为 r2228 (DominoPVTsweep-001 LIVE-UPGRADE 产出轮) 之后的外部无变化止损复核, 无 case/check/判分变更, 无 live_eval_changes 登记. 归档以释 MEMORY 体积回 32KB 软限内.
+
+## 归档批次 r2236-释体积（2026-12-06）
+
+- **r2234** 止损复核+清账: r2233 后 ~1h 无外部变化, scan 仍 20261204, forge 0 条, Lite pending=0; 账本清账 WvAcReportGen-001 stale OPT→NA, OPT池 1→0 对齐 r2208/r2228
+- **r2235** 止损复核+释体积: r2234 后 ~5min 无变化, scan 仍 20261204, forge 0 条, Lite pending=0(13 DONE/28 NA/2 NA_VISION/2 SKIP); 归档 r2229-r2233 5 行止损流水
+
+2 轮均为 r2228(DominoPVTsweep-001 LIVE-UPGRADE)之后的外部无变化止损复核, 无 case/check/判分变更, 无 live_eval_changes 登记. 归档以释 MEMORY 体积回 32KB 软限内.
