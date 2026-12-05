@@ -1,6 +1,15 @@
-WAITING: 1 — **训练已停，等 data math cross-merge 完成后部署 7src TSV → 从 iter_402000 resume**（用户令 2026-12-05，目标 >600k tok/s）。merge 进度 ~49%（shard 005/9 开始, ~1.31TB/2.66TB），ETA~18:31。
+WAITING: 1 — **训练已停，等 data math cross-merge 完成后部署 7src TSV → 从 iter_402000 resume**（用户令 2026-12-05，目标 >600k tok/s）。merge 进度 ~49.2%（shard 005/9 写入中, ~1.31TB/2.66TB @270MB/s），ETA~18:33。
 
 > 🔴 **2026-12-04 21:30 用户令 · 吞吐实验 6h 窗 · 已结束（mixed FP8 BLOCKED → production 已恢复 #4138）**。TE 2.17.1 assertion 阻断 mixed FP8，blockwise FP8 上限=541k/7.74s。§20 报告已交付（164KB）。
+
+> 📋 **#4169 心跳（17:15）· 训练已停 · 等 data merge ~49.2%（shard 005/9 写入中）· 7src resume 待命**
+>
+> **训练已停（17:15 实测）**：
+> - .29/.12 16 GPU 全空 · 无训练进程 · MemAvail .29=2.06TB / .12=1.90TB（健康）
+> - iter_402000 ckpt ✅ · 7src TSV 已就绪（`configs/blend_s2_preblend_7src.tsv` 25行/7src）· active TSV 仍 120shard/12src
+> - **data math cross-merge 进行中**：PID 3844102 alive (5488s), shard 005/9 写入中, **~49.2% (~1.31TB/2.66TB)** @270MB/s, ETA~18:33
+> - 0 个 .done 文件（merge 未结束）· math_combined s000-s004 verified + s005 写入中（101GB/363GB）
+> - **下一步**：merge 完成 + data 部署 7src TSV 后 → 从 iter_402000 resume S2 → 50 步冒烟（step ≤7.4s / 0 NaN / 0 skip）→ 长跑 ≥2000 步确认 >600k tok/s
 
 > 📋 **#4168 心跳（17:12）· 训练已停 · 等 data merge ~49%（shard 005/9 开始）· 7src resume 待命**
 >
@@ -37,17 +46,16 @@ WAITING: 1 — **训练已停，等 data math cross-merge 完成后部署 7src T
 >
 > 📦 **2026-12-04 用户令（停止调研立即优化吞吐）+ 2026-12-03 运维令（blockwise FP8 内存清理）+ 2026-12-04 运维令（从 iter_402000 resume·删除污染 ckpt 404k/406k）** → 全部已完成。原文归档 daily-memories/2026-12-{03,04,05}.md。
 
-## 进度快照（#4166 · 2026-12-05 17:03）· WAITING=1
+## 进度快照（#4169 · 2026-12-05 17:15）· WAITING=1
 
 **production 状态**：**训练已停** · 两机 16 GPU 全空 · 等 data math merge → 7src TSV → 从 iter_402000 resume
 
-**实测（17:03）**：
-- .12 8 GPU 0% / 0 MiB / ~70W idle · 无训练进程
+**实测（17:15）**：
+- .29/.12 16 GPU 全空 · 无训练进程 · MemAvail .29=2.06TB / .12=1.90TB（健康）
 - iter_402000 ckpt ✅（4.2GB）· 410k 也在盘（Dec 5 14:16，干净但用户令指定 402000）
-- .12 MemAvail ~1.9TB（训练停后全释放）
-- data math cross-merge：PID 3842076 alive (~4810s), shard 004/9 写入中, **~49% (~1.3TB/2.66TB)** @268MB/s, ETA~18:28
+- data math cross-merge：PID 3844102 alive (5488s), shard 005/9 写入中, **~49.2% (~1.31TB/2.66TB)** @270MB/s, ETA~18:33
 - **7src TSV 已就绪**（`baize-llm/configs/blend_s2_preblend_7src.tsv`, 7src/70shard）· 5src fallback 也在盘 · active TSV 仍 120shard/12src
-- math_combined/：s000-s003 完整(verified) + s004 写入中（~135GB/247GB）
+- math_combined/：s000-s004 完整(verified) + s005 写入中（101GB/363GB）
 
 **活跃任务**：
 1. **等 data merge 完成**（用户令 2026-12-05，目标 >600k tok/s）
