@@ -1,21 +1,20 @@
-WAITING: 1 — **训练已停，等 data math cross-merge 完成后部署 7src TSV → 从 iter_402000 resume**（用户令 2026-12-05，目标 >600k tok/s）。merge 进度 28.1%（shard 003/9），ETA~18:00。
+WAITING: 1 — **训练已停，等 data math cross-merge 完成后部署 7src TSV → 从 iter_402000 resume**（用户令 2026-12-05，目标 >600k tok/s）。merge 进度 ~35%（shard 003/9 写入中），ETA~18:20。
 
 > 🔴 **2026-12-04 21:30 用户令 · 吞吐实验 6h 窗 · 已结束（mixed FP8 BLOCKED → production 已恢复 #4138）**。TE 2.17.1 assertion 阻断 mixed FP8，blockwise FP8 上限=541k/7.74s。§20 报告已交付（164KB）。
 
-> 📋 **#4163 心跳（16:33）· 训练已停 · 等 data merge · 7src resume 待命**
+> 📋 **#4164 心跳（16:40）· 训练已停 · 等 data merge · 7src resume 待命**
 >
-> **训练已停（16:33 实测）**：
-> - 两机 16 GPU 全空（0% util / 0 MiB / ~70W idle）· 无 torchrun/train.sh 进程
-> - iter_402000 ckpt 存在 ✅（4.2GB, Dec 3 06:00）· 404k-410k 也在盘（最新训练 run 产出，非旧污染 ckpt）
-> - .29 MemAvailable=2.07TB（训练停后全释放）· .12 MemAvailable=1.88TB
-> - **data math cross-merge 进行中**：PID 3842076, shard 003/9, 28.1%, ~286MB/s, ETA~18:00-18:30
-> - 7src TSV 尚未部署（等 merge 完成）
-> - 589k 吞吐实验四答已回（#4161），但被 600k 用户令（7-source 路线）覆盖优先
+> **训练已停（16:40 实测）**：
+> - .12 8 GPU 全空（0% util / 0 MiB / ~70W idle）· 无 torchrun/train.sh 进程
+> - iter_402000 ckpt ✅（4.2GB, Dec 3 06:00）· 404k-410k 也在盘
+> - .12 MemAvailable=1.88TB（训练停后全释放）
+> - **data math cross-merge 进行中**：PID 3842076 alive (3394s), shard 003/9 写入中 (166GB/326GB), ~35% total, ~286MB/s, ETA~18:20
+> - 7src TSV 未部署 · math_combined/ 有 s000-s002 完整 + s003 部分
 >
-> **下一步**：① 等 merge 完成（监控 /tmp/s2_math_cross_merge.log + ls *.done）② data 部署 7src TSV ③ 从 iter_402000 resume S2 ④ 50 步冒烟（step≤7.4s? 0 OOM/NaN/skip?）⑤ 长跑 ≥2000 步确认 >600k tok/s
+> **下一步**：① 等 merge 完成（监控 /tmp/s2_math_cross_merge.log + ls *.done）② data 部署 7src TSV ③ 从 iter_402000 resume S2 ④ 50 步冒烟 ⑤ 长跑 ≥2000 步确认 >600k
 >
+> 📦 #4163（16:33, 训练已停+等merge）→ daily-memories/2026-12-05.md
 > 📦 #4162（16:20, 训练健康 iter410920 + 四答）→ daily-memories/2026-12-05.md
-> 📦 #4161（07:50, A0 生效性核查+四答 → daily-memories/2026-12-05.md）
 
 
 > 📦 **2026-12-03 用户令（安装 torch+TE+blockwise FP8 恢复训练）+ 2026-12-04 用户令（停止调研立即优化吞吐）+ 2026-12-03 运维令（blockwise FP8 内存清理+安全启动）** → 全部已完成，原文归档 daily-memories/2026-12-{03,04,05}.md。**结论**：torch 2.9.0+cu128 / TE 2.17.1+patched / CUDA 12.9 / blockwise FP8 / 从 iter_404000 resume / S2 blend(web40/code40/math20) / fork+nw=8+pw=0+mmap_on+120shard(12src)。production 稳定运行中。
@@ -24,16 +23,16 @@ WAITING: 1 — **训练已停，等 data math cross-merge 完成后部署 7src T
 >
 > 📦 **2026-12-04 用户令（停止调研立即优化吞吐）+ 2026-12-03 运维令（blockwise FP8 内存清理）+ 2026-12-04 运维令（从 iter_402000 resume·删除污染 ckpt 404k/406k）** → 全部已完成。原文归档 daily-memories/2026-12-{03,04,05}.md。
 
-## 进度快照（#4163 · 2026-12-05 16:33）· WAITING=1
+## 进度快照（#4164 · 2026-12-05 16:40）· WAITING=1
 
 **production 状态**：**训练已停** · 两机 16 GPU 全空 · 等 data math merge → 7src TSV → 从 iter_402000 resume
 
-**实测（16:33）**：
-- 两机 16 GPU 0% / 0 MiB / ~70W idle · 无训练进程
-- iter_402000 ckpt ✅（4.2GB）· 404k-410k 也在盘（最新 run 产出）
-- .29 MemAvail=2.07TB / .12 MemAvail=1.88TB（训练停后全释放）
-- data math cross-merge：PID 3842076, shard 003/9, 28.1%, ~286MB/s, ETA~18:00-18:30
-- 7src TSV 未部署
+**实测（16:40）**：
+- .12 8 GPU 0% / 0 MiB / ~70W idle · 无训练进程
+- iter_402000 ckpt ✅（4.2GB）· 404k-410k 也在盘
+- .12 MemAvail=1.88TB（训练停后全释放）
+- data math cross-merge：PID 3842076 alive (3394s), shard 003/9 写入中, ~35%, ~286MB/s, ETA~18:20
+- 7src TSV 未部署 · math_combined/ 有 s000-s002 完整 + s003 部分
 
 **活跃任务**：
 1. **等 data merge 完成**（用户令 2026-12-05，目标 >600k tok/s）
