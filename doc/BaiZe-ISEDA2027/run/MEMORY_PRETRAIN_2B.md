@@ -1,18 +1,25 @@
-WAITING: 1 — **训练已停，等 data math cross-merge 完成后部署 7src TSV → 从 iter_402000 resume**（用户令 2026-12-05，目标 >600k tok/s）。merge 进度 ~35%（shard 003/9 写入中），ETA~18:20。
+WAITING: 1 — **训练已停，等 data math cross-merge 完成后部署 7src TSV → 从 iter_402000 resume**（用户令 2026-12-05，目标 >600k tok/s）。merge 进度 ~41%（shard 004/9 写入中, 1.07TB/2.66TB），ETA~18:35。
 
 > 🔴 **2026-12-04 21:30 用户令 · 吞吐实验 6h 窗 · 已结束（mixed FP8 BLOCKED → production 已恢复 #4138）**。TE 2.17.1 assertion 阻断 mixed FP8，blockwise FP8 上限=541k/7.74s。§20 报告已交付（164KB）。
 
-> 📋 **#4164 心跳（16:40）· 训练已停 · 等 data merge · 7src resume 待命**
+> 📋 **#4165 心跳（16:55）· 训练已停 · 等 data merge · 7src resume 待命**
 >
-> **训练已停（16:40 实测）**：
+> **训练已停（16:55 实测）**：
 > - .12 8 GPU 全空（0% util / 0 MiB / ~70W idle）· 无 torchrun/train.sh 进程
-> - iter_402000 ckpt ✅（4.2GB, Dec 3 06:00）· 404k-410k 也在盘
-> - .12 MemAvailable=1.88TB（训练停后全释放）
-> - **data math cross-merge 进行中**：PID 3842076 alive (3394s), shard 003/9 写入中 (166GB/326GB), ~35% total, ~286MB/s, ETA~18:20
-> - 7src TSV 未部署 · math_combined/ 有 s000-s002 完整 + s003 部分
+> - iter_402000 ckpt ✅（4.2GB, Dec 3 06:00）· 注：404k-410k 仍在盘（含 Dec 5 14:16 的 410k），但用户令指定从 402000 resume
+> - .12 MemAvailable 充足（训练停后全释放）
+> - **data math cross-merge 进行中**：PID 3842076 alive (4202s), shard 004/9 写入中, **40.1% (1.07TB/2.66TB)** @268MB/s, ETA~18:35
+> - **7src TSV 已就绪**（未部署）：`baize-llm/configs/blend_s2_preblend_7src.tsv`（7 src / 70 shard / web40·code40·math20）· 5src fallback TSV 也在盘
+> - math_combined/ 有 s000-s003 完整(verified) + s004 写入中（4/10 bins so far）
+> - 当前 active TSV 仍是 120-shard/12src 版（`blend_s2_preblend.tsv`）
 >
-> **下一步**：① 等 merge 完成（监控 /tmp/s2_math_cross_merge.log + ls *.done）② data 部署 7src TSV ③ 从 iter_402000 resume S2 ④ 50 步冒烟 ⑤ 长跑 ≥2000 步确认 >600k
+> **部署链路（data 线负责，pretrain 只读）**：merge 完成 → `gen_blend --tsv 7src --verify` PASS → backup 旧 TSV → cp 7src → `blend_s2_preblend.tsv` → 通知 pretrain
 >
+> **⚠️ ckpt 选项**：用户令明令 iter_402000；盘上 410k（Dec 5 14:16）也干净，若用户允许可省 8k 步重算——按令默认 402000，待 merge 完后再确认。
+>
+> **下一步**：① 监控 merge（/tmp/s2_math_cross_merge.log + ls math_combined/*.done 全 10 个）② 等 data 部署 7src TSV（gen_blend --verify PASS）③ 从 iter_402000 resume S2：`setsid bash -lc 'bash /nas_train/app.e0031982/code/baize-llm/scripts/train.sh s1' > /tmp/baize_s1_7src.log 2>&1 < /dev/null &` ④ 50 步冒烟（step ≤7.4s? 0 OOM? 0 NaN? 0 skip?）⑤ 长跑 ≥2000 步确认 >600k tok/s ⑥ 若 7src 仍 >7.0s → data 合 code（12→5src）→ 5src TSV 重测
+>
+> 📦 #4164（16:40, 训练已停+等merge 35%）→ daily-memories/2026-12-05.md
 > 📦 #4163（16:33, 训练已停+等merge）→ daily-memories/2026-12-05.md
 > 📦 #4162（16:20, 训练健康 iter410920 + 四答）→ daily-memories/2026-12-05.md
 
@@ -23,26 +30,27 @@ WAITING: 1 — **训练已停，等 data math cross-merge 完成后部署 7src T
 >
 > 📦 **2026-12-04 用户令（停止调研立即优化吞吐）+ 2026-12-03 运维令（blockwise FP8 内存清理）+ 2026-12-04 运维令（从 iter_402000 resume·删除污染 ckpt 404k/406k）** → 全部已完成。原文归档 daily-memories/2026-12-{03,04,05}.md。
 
-## 进度快照（#4164 · 2026-12-05 16:40）· WAITING=1
+## 进度快照（#4165 · 2026-12-05 16:55）· WAITING=1
 
 **production 状态**：**训练已停** · 两机 16 GPU 全空 · 等 data math merge → 7src TSV → 从 iter_402000 resume
 
-**实测（16:40）**：
+**实测（16:55）**：
 - .12 8 GPU 0% / 0 MiB / ~70W idle · 无训练进程
-- iter_402000 ckpt ✅（4.2GB）· 404k-410k 也在盘
-- .12 MemAvail=1.88TB（训练停后全释放）
-- data math cross-merge：PID 3842076 alive (3394s), shard 003/9 写入中, ~35%, ~286MB/s, ETA~18:20
-- 7src TSV 未部署 · math_combined/ 有 s000-s002 完整 + s003 部分
+- iter_402000 ckpt ✅（4.2GB）· 410k 也在盘（Dec 5 14:16，干净但用户令指定 402000）
+- .12 MemAvail 充足（训练停后全释放）
+- data math cross-merge：PID 3842076 alive (4202s), shard 004/9 写入中, **40.1% (1.07TB/2.66TB)** @268MB/s, ETA~18:35
+- **7src TSV 已就绪**（`baize-llm/configs/blend_s2_preblend_7src.tsv`, 7src/70shard）· 5src fallback 也在盘 · active TSV 仍 120shard/12src
+- math_combined/：s000-s003 完整(verified) + s004 写入中
 
 **活跃任务**：
 1. **等 data merge 完成**（用户令 2026-12-05，目标 >600k tok/s）
 2. **589k 吞吐实验**：四答已回（#4161），被 600k 路线覆盖优先，待 7src 结果再定是否需调参
 3. **看护**：训练已停，监控 merge 进度
 
-**下一步**：① 监控 merge（/tmp/s2_math_cross_merge.log + ls *.done）② merge 完成后等 data 部署 7src TSV ③ 从 iter_402000 resume S2 ④ 50 步冒烟 ⑤ 长跑 ≥2000 步确认 >600k
+**下一步**：① 监控 merge（/tmp/s2_math_cross_merge.log + ls math_combined/*.done 全 10 个）② 等 data 部署 7src TSV（gen_blend --verify PASS）③ 从 iter_402000 resume S2 ④ 50 步冒烟（step ≤7.4s? 0 OOM? 0 NaN? 0 skip?）⑤ 长跑 ≥2000 步确认 >600k ⑥ 7src 仍 >7.0s → 5src 重测
 
 **报告**：§20 ✅（report_pretrain_throughput_600k_zh.html 164KB）· L1 报告 report_pretrain_llamacpp_scaling_zh.html
-**体积**：MEMORY 9.4KB < 32KB ✅（本轮归档 #4085~#4150 + 旧令块 + 600k 调研全文）
+**体积**：MEMORY < 32KB ✅
 
 ---
 
