@@ -15,11 +15,11 @@ OUT_DIR="$SRC_BASE/code_combined"
 LINK_DIR=/tmp/code_combined_links
 LOG=/tmp/s2_code_cross_merge.log
 
-# Code sources: "dir_name:prefix"
+# Code sources: "dir_name:prefix" (prefix = filename stem before _sNNN)
 SOURCES=(
-  "code_l2:code_l2"
-  "code_l3:code_l3"
-  "stackv3_filt:stackv3"
+  "code_l2:code_l2_pb"
+  "code_l3:code_l3_pb"
+  "stackv3_filt:stackv3_filt"
 )
 
 echo "===== Code cross-source merge START $(date '+%Y-%m-%d %H:%M:%S') =====" | tee "$LOG"
