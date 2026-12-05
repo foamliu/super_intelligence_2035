@@ -2,19 +2,24 @@
 
 WAITING: 0
 
-> 🔧 **心跳 · 2026-12-05 (R1758, 19:10) — 🔄 S2 RUNNING WITH 7-SOURCE TSV · step=7.72s@iter402040(trending down: 14.9→7.87→7.90→7.72, LR warmup phase, 0 OOM/0 NaN) · mem healthy(.29 Anon=749G/Avail=1.28TB · .12 Anon=742G/Avail=1.11TB) · math merge DONE(10/10/730B tok/2.66TB) · 7src TSV active(md5=75fdf7013de49e6399e6da283f9e17fb) · code merge fallback READY(not executed) · ⚠️ D2 procs DEAD(prolong PID 278051+wholebooks PID 3279073 gone, restart when S2 stable) · disk: /nas_user 85T/113T(76%) /nas_train 183T/207T(88%) · WAITING:0**
+> 🔧 **心跳 · 2026-12-05 (R1759, 19:16) — 🔄 S2 RUNNING WITH 7-SOURCE TSV · step~7.8s@iter402008(8 steps post-compile: 7.87/7.90/7.72/7.83/7.76/7.80/7.81/8.16, avg=7.86s, ⚠️ >7.4s threshold but LR warmup 0/2000) · mem healthy(.29 Anon=825G/Avail=1.10TB · .12 Anon=838G/Avail=923G) · 0 OOM/0 NaN · GPU util 97-100% · math merge DONE · 7src TSV active · code merge fallback READY · ⚠️ D2 procs DEAD(restart when S2 stable) · pretrain loop DEAD(needs ops restart) · disk: /nas_user 85T/113T(76%) /nas_train 183T/207T(88%) · WAITING:0**
 
-> **✅ R1758 巡检 (2026-12-05 19:10) — S2 7-SOURCE 训练实跑监控**：
+> **✅ R1759 巡检 (2026-12-05 19:16) — S2 7-SOURCE 训练实跑监控（更新 R1758）**：
 >
-> **S2 训练状态**（pretrain 启动 18:46, 7-source blend, fork+nw=8, resume from iter_402000）：
-> - Step time trend: 14.9s(iter402010,首步编译) → 7.87s(402020) → 7.90s(402030) → **7.72s(402040)**
-> - ⚠️ Step 仍 >7.4s 验收线，但仅 40 步（LR warmup 阶段 5e-6→2e-5→...→1e-3, 需 2000 步），page cache 仍在填充
-> - Loss: 1.493→1.489→1.509→1.487 (正常波动, 0 NaN, 0 skip)
-> - 内存实测: .29 AnonPages=749G/MemAvail=1.28TB · .12 AnonPages=742G/MemAvail=1.11TB (远低于 2TB, headroom 充裕)
-> - vs S1(7src/666G): 7-source Anon ~749G ≈ S1 level ✅ (vs 12-source 1.4TB ❌)
-> - **验收 pending**: step ≤7.4s (待 steady state ~200步) + ≥2000步 0 OOM
+> **S2 训练状态**（pretrain 启动 18:46, 7-source blend, fork+nw=8, resume from iter_402000, elapsed ~19min）：
+> - Step time (8 steps post-compile): 7.87 / 7.90 / 7.72 / 7.83 / 7.76 / 7.80 / 7.81 / **8.16**
+> - Avg of 8 steps = **7.86s** · Latest = 8.16s (NFS latency spike)
+> - ⚠️ Step 仍 >7.4s 验收线；但仅 8 步（LR warmup 0/2000），page cache 仍在填充，过早下结论
+> - Trend: 稳定在 ~7.8s，未见下降趋势；8.16s spike 疑似 NFS 抖动
+> - vs S1(~7.0s): 7src 慢 ~12%；vs 7.4s threshold: 高 ~6%
+> - 内存实测: .29 AnonPages=825G/MemAvail=1.10TB · .12 AnonPages=838G/MemAvail=923G (远低于 2TB ✅)
+> - vs S1(7src/666G): Anon 略高于 S1（825/838 vs 666），可能因 7src shard 更大（pre-blend 后每 shard token 更多）
+> - GPU: .29 8×H100 util 97-100%, mem 74.9GB/81.5GB per GPU ✅
+> - 0 OOM, 0 NaN, 0 skip
 >
-> **运维征询 5 问回复（R1743 已答, R1758 确认现状）**：
+> **验收 pending**: step ≤7.4s (待 steady state ~200步) + ≥2000步 0 OOM
+>
+> **运维征询 5 问回复（R1743 已答, R1758/R1759 确认现状）**：
 > 1. **Math merge**: ✅ DONE 18:38:29, 10/10 shards, 730B tok, 2.66TB, 174min, MANIFEST.json 存在
 > 2. **7-source TSV**: ✅ DEPLOYED (md5=75fdf7013de49e6399e6da283f9e17fb, 7src/70shard/4:4:2/weight_sum=1.0), backup=blend_s2_preblend_120src_12.tsv.bak.20261205
 > 3. **Code merge fallback**: ✅ READY (`s2_code_crosssource_merge.sh` + `blend_s2_preblend_5src.tsv` 5src/50shard, not executed, ~3.5h if needed)
@@ -23,9 +28,11 @@ WAITING: 0
 >
 > **D2 分词**: ⚠️ prolong(PID 278051) + wholebooks(PID 3279073) 已死亡(SIGSTOP'd 后被清理), 需在 S2 稳定后重启
 >
+> **pretrain loop**: DEAD（第 16 轮），需 ops 重启（训练本身在跑，是 loop 脚本死了）
+>
 > **决策树**:
-> - IF 7src steady state ≤7.0s (>600k tok/s): ✅ 交 pretrain 长跑
-> - IF 7src steady state >7.4s: data 启动 code merge (~3.5h) → deploy 5src → pretrain resume 重测
+> - IF 7src steady state ≤7.4s: ✅ 交 pretrain 长跑
+> - IF 7src steady state >7.4s (当前倾向): data 启动 code merge (~3.5h) → deploy 5src → pretrain resume 重测
 > - IF 5src still >7.4s: 写「S2 不做」+ 证据
 
 > **📋 运维征询回复 (R1743, 2026-12-05 17:13) — 7-source 部署进度 + code merge fallback**：
