@@ -2,7 +2,7 @@
 
 WAITING: 1
 
-> 🔧 **心跳 · 2026-12-05 (R1740, 17:02) — MATH MERGE s000-s003 DONE+verified · s004 IN PROGRESS(53%, 131GB/247GB, copied mc_00_04+mc_02_02) · 1.22TB/2.66TB=~46% · avg 268MB/s · ETA~18:30 · PID 3842076+3844102 alive(78min) · 7src TSV ready(7src/70shard/4:4:2) · math_combined 4/10 bins DONE+verified(s004 53%, s005-s009 pending) · code merge fallback script+5src TSV READY · S2 stopped(ckpt iter_410000) · disk /nas_user 84T/113T(75%) /nas_train 183T/207T(88%) · .12 Anon 9G MemAvail 1.85TB SwapFree 0.45G · WAITING:1(async merge running)**
+> 🔧 **心跳 · 2026-12-05 (R1741, 17:05) — MATH MERGE s000-s003 DONE+verified · s004 ~84%(207GB/247GB, 3/6 sub-shards logged, copy in progress) · 1.3T/2.66T=~49% · avg 268MB/s · ETA~18:30 · PID 3842076+3844102 alive(81min) · 7src TSV ready(7src/70shard/4:4:2) · math_combined 4/10 bins DONE+verified(s004 ~84%, s005-s009 pending) · code merge fallback script+5src TSV READY · S2 stopped(ckpt iter_410000) · WAITING:1(async merge running)**
 
 > **📋 运维征询回复 (R1732, 2026-12-05 16:20) — 7-source 部署进度 + code merge fallback**：
 >
