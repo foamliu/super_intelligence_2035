@@ -5779,3 +5779,8 @@
 | 2026-12-05 | 2612.06002 | RLVR Makes Agents Win More, but Not Necessarily Reason More Reliably | cs.AI | 收录 |
 | 2026-12-05 | 2612.06223 | Scaling Laws for End-to-End LeVJEPA Pretraining: Compute- and Data-Efficient Representation Learning | cs.LG | 收录 |
 | 2026-12-05 | 2612.06252 | Agentic Data Curation: Coding Agents Can Train Policies to Privileged-Code Success Rates | cs.RO | 收录 |
+| 2026-12-06 | 2612.05702 | A Survey for LLM Agent Trajectory Analysis: From Failure Attribution to Enhancement | cs.AI | 收录 |
+| 2026-12-06 | 2612.05127 | How to Create a Benchmark: Benchmark Best Practices in the Agentic Era | cs.AI | 收录 |
+| 2026-12-06 | 2612.00514 | LFM3 Technical Report | cs.LG | 收录 |
+| 2026-12-06 | 2612.06258 | PLAIDEval: A Prompt-Level Axis-controlled Instruction Dataset for Instruction Following with Uniform Evaluation Verifiers | cs.CL | 收录 |
+| 2026-12-06 | 2612.06137 | Signals, Not Verdicts: Stateful Runtime Protection for Tool-Using Agents | cs.CR | 收录 |

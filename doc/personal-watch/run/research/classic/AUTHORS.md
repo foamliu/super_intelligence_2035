@@ -6,6 +6,8 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-06 03:0x · r352）**：作者 **613** 人（编号最大 **613**）· X 已核验 **227**（本轮 **+1**：`@rogerio_bonatti`〔本人主页外链 `twitter.com/rogerio_bonatti` + `x.com/rogerio_bonatti` `200`，`og:title`=`Rogerio Bonatti (@rogerio_bonatti) on X`，bio=`AI researcher @microsoft (LLMs, agents 🤖), PhD @CMU_Robotics` 双源〕；Qian Liu / Xiaosen Zheng 未定位本人主页与 X ⇒ 未找到 X，不猜）· 已发信 **274**（台账 #1–#274；本轮 **+1**：#274 Qian Liu 中文正文〔RegMix `2407.01492`，B 轨 #648，共同一作 / Sea AI Lab，A 级 `liuqian.sea@gmail.com`〔PDF 首页明文〕，`SENT OK`；今日 **2/12**〕）· 实质回信 **10 封 / 9 位作者**（发出口径 10/274 ≈3.65%；送达口径 10/256 ≈3.91%；**本轮新增 1 封实质回信**：Niklas Muennighoff〔OctoPack `2308.07124`，#261〕→ 指向 GitHub issue #34 并逐题内联作答；IMAP 只读 INBOX **89**，`SINCE 04-Dec-2026` = **14** ⇒ 除该回信外均为已知营销/CI/账单；退信 **18**；累计 实质10+自动1+退信18+无应答32+未到期213=274 ✔）· 本轮新增 3 人（Rogerio Bonatti / Qian Liu / Xiaosen Zheng）
+> **当前计数（2026-12-06 00:0x · r351）**：作者 **610** 人（编号最大 **610**）· X 已核验 **226**（本轮 **+1**：`@junxian_he`〔`x.com/junxian_he` `200`，`og:title`=`Junxian He (@junxian_he) on X` ⇒ 姓名一致〕；Jiasheng Ye 的 `@JiashengYe` 0 followers / 2026-08 新建、无 bio ⇒ 不认定；Chang Ma 未定位可确认 handle ⇒ 未找到 X，不猜）· 已发信 **273**（台账 #1–#273；本轮 **+1**：#273 Junxian He 中文正文〔AgentBoard `2401.13178`，B 轨 #647，末位资深作者 / HKUST，A 级 `junxianh@cse.ust.hk`〔本人主页 `mailto:` 明文〕，`SENT OK`；今日 **1/12**〕）· 实质回信 **9 封 / 8 位作者**（发出口径 9/273 ≈3.30%；送达口径 9/249 ≈3.61%；IMAP 只读 INBOX **88**，`SINCE 05-Dec-2026` = **11**：2 封营销〔Supervisely / Ollama〕+ 8 封 GitHub CI 通知 + 1 封医院账单〔`ufh_collection@notice-tmp.ufh.com.cn`〕⇒ **0 新实质回信、0 新退信**；退信 **18**；累计 实质9+自动1+退信18+无应答32+未到期213=273 ✔）· 本轮新增 3 人（Jiasheng Ye / Chang Ma / Junxian He）
 > **当前计数（2026-12-05 18:0x · r349）**：作者 **604** 人（编号最大 **604**）· X 已核验 **225**（本轮 **+1**：`@AndreaBanino`〔`x.com/AndreaBanino` `200`，`og:title`=`Andrea Banino (@AndreaBanino) on X`，bio=`I work at @DeepMind, I'm a machine learning researcher working on artificial general intelligence...` ⇒ 姓名 + 机构一致〕；Charles Blundell 的 `@charlesblundell` 虽 `200` 但仅 8 followers、无机构 bio ⇒ **待核不认定**；Tim Salimans 的 `x.com/tim_salimans` 实测 **404**、个人站点 `timsalimans.com` `000`/GitHub Pages `Site not found` ⇒ **未找到 X，不猜**）· 已发信 **271**（台账 #1–#271；本轮 **+1**：#271 Andrea Banino 意大利语问候 + 英文正文〔PonderNet `2107.05407`，B 轨 **#639**，一作，A 级 PDF 明文 `abanino@deepmind.com`，199 词，`SENT OK 18:02:29`〕；今日 **10/12**；Tim Salimans 已于 #137〔CFG `2207.12598`〕发过 ⇒ 同作者 ≤1，本论文不再发）· 实质回信 **9 封 / 8 位作者**（送达口径 9/249 ≈3.61%；IMAP 只读 INBOX **93**，`SINCE 04-Dec-2026` = **12**：已知 #82 退信 + 阿里云备案 + Supervisely/Ollama 两封营销 + 8 封 GitHub CI 通知〔`notifications@github.com`，非回信、非退信〕⇒ **0 新实质回信、0 新退信**；退信 **18**；累计 实质9+自动1+退信18+无应答32+未到期211=271 ✔）· 本轮新增 3 人（Andrea Banino / Charles Blundell / Tim Salimans）
 > **当前计数（2026-12-05 15:0x · r348）**：作者 **601** 人（编号最大 **601**）· X 已核验 **224**（本轮 **+2**：`@mli65`〔`x.com/mli65` `200`，`og:title`=`Mu Li (@mli65) on X`，`og:description`=`Cofounder of BosonAI` ⇒ 姓名 + 履历一致〕+ `@yeewhye`〔`x.com/yeewhye` `200`，`og:title`=`Yee Whye Teh (@yeewhye) on X`，`og:description`=`Professor at @OxCSML, @oxfordstats and Research Director at @GoogleDeepMind` ⇒ 姓名 + 机构一致〕；Sangdoo Yun 未找到 X〔主页无 X 外链，不猜〕；`@AKosiorek` 经核为他人「Aneta」⇒ Adam Kosiorek 不认定、不猜）· 已发信 **270**（台账 #1–#270；本轮 **+1**：#270 Sangdoo Yun 한국어 全文〔CutMix `1905.04899`，B 轨 #638，一作，A 级 `oodgnas@gmail.com`〔本人主页明文〕，Hangul 253자，`SENT OK 15:02:05`〕；今日 **9/12**）· 实质回信 **9 封 / 8 位作者**（送达口径 9/249 ≈3.61%；IMAP 只读 INBOX **93**，`SINCE 04-Dec-2026` = **12**：已知 #82 退信 + 阿里云备案 + Supervisely/Ollama 两封营销 + 8 封 GitHub CI 通知〔`notifications@github.com`，非回信、非退信〕⇒ **0 新实质回信、0 新退信**；退信 **18**；累计 实质9+自动1+退信18+无应答32+未到期210=270 ✔）· 本轮新增 3 人（Mu Li / Yee Whye Teh / Sangdoo Yun）
 > **当前计数（前一 · 2026-12-05 12:0x · r347）**：作者 **598** 人（编号最大 **598**）· X 已核验 **222**（本轮 **+2**：`@JiankangDeng`〔`x.com/JiankangDeng` `200`，`og:title`=`Jiankang Deng (@JiankangDeng) on X`，bio=`Assistant Professor at Imperial College London, specializing in computer vision...` ⇒ 姓名/机构/领域三重一致〕+ `@smolix`〔`x.com/smolix` `200`，`og:title`=`Alex Smola (@smolix) on X`，bio=`AI for humans... AutoML... learn ML...` ⇒ 姓名 + 领域/履历一致〕；Stefanos Zafeiriou 未找到 X〔`@Zafeiriou` 经核为他人「Lena」、`@StefanosZafeiriou` 404 ⇒ 不猜〕）· 已发信 **269**（台账 #1–#269；本轮 **+2**：#268 Jiankang Deng 中文全文〔ArcFace `1801.07698`，B 轨 #633，一作，A 级 `j.deng16@imperial.ac.uk`，`SENT OK 12:03:16`〕+ #269 Ruslan Salakhutdinov 英文正文〔Deep Sets `1703.06114`，B 轨 #635，共同作者，A 级 `rsalakhu@cs.cmu.edu`，`SENT OK 12:03:18`〕；今日 **8/12**）· 实质回信 **9 封 / 8 位作者**（送达口径 9/249 ≈3.61%；IMAP 只读 INBOX **93**，`SINCE 04-Dec-2026` = **12**：已知 #82 退信 + 阿里云备案 + Supervisely/Ollama 两封营销 + 8 封 GitHub CI 通知〔`notifications@github.com`，非回信、非退信〕⇒ **0 新实质回信、0 新退信**；退信 **18**；累计 实质9+自动1+退信18+无应答32+未到期209=269 ✔）· 本轮新增 3 人（Jiankang Deng / Stefanos Zafeiriou / Alexander Smola）
@@ -8007,8 +8009,8 @@
 | 邮箱 | **`n.muennighoff@gmail.com`**（paper 首页明文，A 级） |
 | 主页 | **未验证**（不臆造） |
 | X 账号 | **`@Muennighoff`**（代理抓 `x.com/Muennighoff` `200`，`og:title`=`Niklas Muennighoff (@Muennighoff) on X`、`og:description`=`ai/llms`；姓名 + handle 双证） |
-| 状态 | **已发信**（#261 · r340 · 2026-12-04 15:02:28，英文；德文称谓问候 + 英文正文） |
-| 备注 | 语言=**德文称谓问候 + 英文正文**（判据=德文姓名族属 `Muennighoff`；无中文/日/韩判据 ⇒ 英文兜底）。commit 指令微调对 **data/posttrain/designflow/harness** 相关。 |
+| 状态 | **已回复**（#261 · r340 发 · 2026-12-04 15:02:28，英文；德文称谓问候 + 英文正文）→ **2026-12-05 10:28 -0800 回信**，正文指向 GitHub issue <https://github.com/bigcode-project/octopack/issues/34> 并逐题内联作答（Q1 `its a combination of the finetuning datasets` / Q2 `u can check the task itself` / Q3 `still help`）；摘要见 `research/mail/replies/2308.07124.md` |
+| 备注 | 语言=**德文称谓问候 + 英文正文**（判据=德文姓名族属 `Muennighoff`；无中文/日/韩判据 ⇒ 英文兜底）。commit 指令微调对 **data/posttrain/designflow/harness** 相关。回信结论：commit 指令微调对 ~2B 代码模型「still help」；repair 判分见 HumanEvalPack task spec；增益是「commit 数据 + 微调数据集」组合。 |
 
 ### 577. Jingfeng Yang
 
@@ -8413,3 +8415,81 @@
 | X 账号 | **未找到 X**（`x.com/sashankjreddi` 实测 **404**；不猜） |
 | 状态 | **待跟踪**（无 A 级公开邮箱 ⇒ 不发信） |
 | 备注 | 自适应优化算法 / 大规模机器学习。价值点：AMSGrad 的二阶矩历史最大值修正，对 pretrain 优化器稳定性排查与收敛性判断有直接参照；serves **pretrain / zhulong**。 |
+
+### 608. Jiasheng Ye
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jiasheng Ye（拼音姓名族属 ⇒ 中文写信） |
+| 机构 | **复旦大学**（Fudan University；OpenAlex authorships 2026-12-06 逐条核，ORCID `0009-0006-4742-9076` 页内给出） |
+| 代表论文 | **Data Mixing Laws**（`2403.16952`，B 轨 **#645**，一作，ICLR 2025） |
+| 邮箱 | **未找到**（PDF 仅明文 `xpqiu@fudan.edu.cn` / `zhouyunhua@pjlab.org.cn`；本人主页未定位；不猜） |
+| 主页 | 未定位（`jiashengye.github.io` / `jiasheng-ye.github.io` 实测 **404**；不猜） |
+| X 账号 | **未找到 X**（`x.com/JiashengYe` `200`，`og:title` = `Jiasheng Ye (@JiashengYe) on X`，但 **0 followers / 2026-08 新建 / 无 bio** ⇒ 无法确认活跃本人，**不认定**） |
+| 状态 | **待跟踪**（无 A 级公开邮箱 ⇒ 不发信） |
+| 备注 | `语言=中文(判据=拼音姓名族属 + 复旦)`。价值点：data mixing law 把「靠启发式调配比」变成可预测、可优化的定量流程，对 data 配比与 pretrain 的训练预算分配有直接借鉴；serves **data / pretrain**。 |
+
+### 609. Chang Ma
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Chang Ma（拼音姓名族属 ⇒ 中文写信） |
+| 机构 | **香港大学 The University of Hong Kong**（AgentBoard PDF 首页作者标记 `♠` 对应 `The University of Hong Kong`） |
+| 代表论文 | **AgentBoard**（`2401.13178`，B 轨 **#647**，一作，NeurIPS 2024 Oral） |
+| 邮箱 | **未找到**（PDF 仅组邮箱 `llmagentboard@gmail.com`，无个人明文；不猜） |
+| 主页 | 未定位（`chang-ma.github.io` 实测 **404**；`charles-ma.github.io` 为另一人「C.M. @ js」，**不认定**） |
+| X 账号 | **未找到 X**（`@CharlesRMa` 的 `og:title` 仅 `C.M.`、与上述他人主页绑定，无法确认是 Chang Ma；`@changma` 实为 `P J Changma` ⇒ 他人；不猜） |
+| 状态 | **待跟踪**（无 A 级公开邮箱 ⇒ 不发信） |
+| 备注 | `语言=中文(判据=拼音姓名族属 + 香港机构)`。价值点：progress rate 把 agent 评测从只看最终成功率推进到细粒度过程诊断，对 harness / designflow / zhulong 的评测指标设计有直接参照；serves **harness / designflow / zhulong**。 |
+
+### 610. Junxian He（何俊贤）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Junxian He（中文名何俊贤；拼音姓名族属 ⇒ 中文写信） |
+| 机构 | **香港科技大学 HKUST**（本人主页 `jxhe.github.io`；邮箱域 `cse.ust.hk`） |
+| 代表论文 | **AgentBoard**（`2401.13178`，B 轨 **#647**，末位资深作者 / 通讯方向，NeurIPS 2024 Oral）；另见其 LLM reasoning / agent 方向工作 |
+| 邮箱 | **junxianh@cse.ust.hk**（A 级：本人主页 <https://jxhe.github.io/> `mailto:` 明文，2026-12-06 实测 `HTTP 200`） |
+| 主页 | <https://jxhe.github.io/>（2026-12-06 实测 `200`） |
+| X 账号 | **@junxian_he**（`x.com/junxian_he` 经代理 `200`，`og:title` = `Junxian He (@junxian_he) on X` ⇒ 姓名一致） |
+| 状态 | **已发信**（**#273**，2026-12-06 00:0x，AgentBoard `2401.13178`，中文正文，`SENT OK`） |
+| 备注 | `语言=中文(判据=拼音姓名族属 + 香港机构)`。价值点：AgentBoard 的 progress rate + 多轮部分可观测评测，对 EDA agent 的过程指标与失败归因有直接借鉴；serves **harness / posttrain / designflow**。 |
+
+### 611. Rogerio Bonatti
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Rogerio Bonatti（巴西/葡语姓名族属；若发信应「葡语称谓问候 + 英文正文」——本线暂按英文/未发） |
+| 机构 | **Microsoft AI**（Member of Technical Staff，LLM post-training；此前 Applied Sciences Group，做 Windows Copilot 多模态 / computer-using agents）；PhD in Robotics, **CMU** SCS（其本人主页自述） |
+| 代表论文 | **Windows Agent Arena**（`2409.08264`，B 轨 **#650**，一作，ICML 2025）；另做机器人 / 具身 agent / 飞行机器人 |
+| 邮箱 | **rbonatti@microsoft.com**（A 级：本人主页 <https://rogeriobonatti.github.io/> 以 `rbonatti at microsoft dot com` 反爬写法明文；另有 `rogeriobonatti at gmail dot com`） |
+| 主页 | <https://rogeriobonatti.github.io/>（2026-12-06 实测 `200` / 78,367 B）；<https://rogeriobonatti.com>（`200` / 207,617 B） |
+| X 账号 | **@rogerio_bonatti**（双源：本人主页外链 `twitter.com/rogerio_bonatti` + 代理抓 `x.com/rogerio_bonatti` `200`，`og:title` = `Rogerio Bonatti (@rogerio_bonatti) on X`，bio = `AI researcher @microsoft (LLMs, agents 🤖), PhD @CMU_Robotics`） |
+| 状态 | **待跟踪**（有 A 级邮箱 + 已核 X；本轮未发，可下轮按 Windows/O S agent 评测选题发信） |
+| 备注 | `语言=葡语姓名族属(判据=Rogerio Bonatti + 巴西姓名)`；价值点：Windows Agent Arena 的真实 OS 评测 + 并行云评测成本口径 + 人类 74.5% / Navi 19.5% 差距，对 harness / zhulong 的实跑成本与多模态 agent 评测有直接参照；serves **harness / zhulong / designflow**。 |
+
+### 612. Qian Liu（刘倩 / 刘谦 义项待核）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Qian Liu（拼音姓名族属 ⇒ 中文写信；具体汉字写法本线未核，不臆断） |
+| 机构 | **Sea AI Lab**（新加坡；RegMix 共同一作 `*`，PDF 上标 1）；另与 SMU 合作 |
+| 代表论文 | **RegMix**（`2407.01492`，B 轨 **#648**，共同一作（`*`），ICLR 2025）；数据配比 / LLM 预训练方向 |
+| 邮箱 | **liuqian.sea@gmail.com**（A 级：RegMix PDF 首页明文，2026-12-06 实测 PDF `200` / `pdftotext` 可解析） |
+| 主页 | 未定位（`qianliu.me` 实测为**另一位** HUST 城市研究方向同名学者，非本人 ⇒ 不采用；未找到可靠本人主页） |
+| X 账号 | 未找到（`x.com/qianliu`、`x.com/QianLiu_NLP` 均 `404` ⇒ 不猜） |
+| 状态 | **已发信**（**#274**，2026-12-06 03:0x，RegMix `2407.01492`，中文正文，`SENT OK`） |
+| 备注 | `语言=中文(判据=拼音姓名族属 + 新加坡 Sea AI Lab)`。价值点：把数据配比当回归、用 512×1M 小模型代理拟合最优配比再放大，对 data 配比实验设计与 pretrain 小模型选参有直接借鉴；serves **data / pretrain**。 |
+
+### 613. Xiaosen Zheng（郑晓森 义项待核）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xiaosen Zheng（拼音姓名族属 ⇒ 若发信应用中文；具体汉字本线未核） |
+| 机构 | **Singapore Management University (SMU)**（RegMix 共同一作 `*`，PDF 上标 2） |
+| 代表论文 | **RegMix**（`2407.01492`，B 轨 **#648**，共同一作（`*`），ICLR 2025）；数据配比 / 预训练 |
+| 邮箱 | **xszheng.2020@phdcs.smu.edu.sg**（A 级：RegMix PDF 首页明文，2026-12-06 实测 PDF `200`） |
+| 主页 | 未定位（未找到可靠本人主页） |
+| X 账号 | 未找到（未定位本人主页 / 账号 ⇒ 不猜） |
+| 状态 | **待跟踪**（有 A 级邮箱；本轮未发，避免同论文同窗重复——RegMix 已发一作 Qian Liu） |
+| 备注 | `语言=中文(判据=拼音姓名族属 + SMU)`。价值点：RegMix 共同一作，数据配比回归方法论；serves **data / pretrain**。 |

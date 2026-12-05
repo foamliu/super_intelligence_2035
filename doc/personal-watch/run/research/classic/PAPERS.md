@@ -9,7 +9,9 @@
 > ⚠️ 首轮（11:3x）`api.semanticscholar.org` 连续返回 `HTTP 429 Too Many Requests`（两次实测）⇒ **S2 未查**，不写估算值；第二轮**未再请求 S2**（仍记为「未查」）。Google Scholar 本机不可达。**不同来源被引数口径不同，禁止跨源比较**。
 >
 > **元数据核验**：标题 / 首次提交日 均取自 arXiv 官方 API（`export.arxiv.org/api/query?id_list=...`，2026-11-11 两轮实测 `HTTP 200` + `application/atom+xml; charset=utf-8`，首轮 4/4、第二轮 4/4 = 累计 8/8）。
-**本轮快照**：累计 **644** 条（**第一百八十六轮 2026-12-05 21:0x +3 → 644**（承接 r349 的 #639–#641 = 641；B 轨补「生产级 NMT / 效率优先的 Inception-v3 架构 / Adam 收敛性与 AMSGrad」三处真空白）：Google's Neural Machine Translation System / GNMT `1609.08144`（**9,595**，2016 arXiv 预印本，Google；8 enc + 8 dec 深 LSTM + wordpiece 子词 + 残差 + 模型并行，WMT'14 英法/英德超此前 SOTA，pretrain/data/zhulong）/ Rethinking the Inception Architecture（Inception-v3）`1512.00567`（**3,006**，2015 arXiv 预印本〔学界通常记 CVPR 2016，本轮元数据未逐字核〕，Google/UCL；因式分解卷积 + 辅助分类器 + 标签平滑，控参数量/算力放大网络，vision/pretrain）/ On the Convergence of Adam and Beyond（AMSGrad）`1904.09237`（**3,054**，ICLR 2018，Google；指出 Adam 指数滑动平均二阶矩可致不收敛〔给凸反例〕，用二阶矩历史最大值 `v_t=max(v_{t-1},v̂_t)` 修正并恢复收敛保证，pretrain/zhulong）；abs 3/3 `200`（49,907 / 43,047 / 42,909 B）+ OpenAlex 3/3 `200`（9,595 / 3,006 / 3,054，查询日 2026-12-05）+ PDF 3/3 `200`（1,688,289 / 517,626 / 602,904 B，均 <5MB，`%PDF-`/`%%EOF`/`pdftotext` 12,368 / 6,663 / 14,506 词）；3 ID 与标题条目级查重 0 命中；作者网 +3 = #605 Jonathon Shlens / #606 Vincent Vanhoucke / #607 Sashank J. Reddi（另更新 #425 Mohammad Norouzi 补 GNMT）；发信 +1 = #272 Jonathon Shlens（Inception-v3，`shlens@google.com` A 级 PDF 明文，Google DeepMind 主页复核仍在职）；本轮归属：pretrain +2 · vision +1 · data +1 · zhulong +2 · posttrain +0 · harness +0 · designflow +0）
+**本轮快照**：累计 **650** 条（**第一百八十八轮 2026-12-06 03:0x +3 → 650**（承接 r351b 的 #645–#647 = 647；B 轨补「数据配比回归自动选参 / 网页 agent 统一评测生态 / Windows 多模态 OS agent 规模化评测」三处真空白）：RegMix `2407.01492`（**245**，<500 按「方法论常青 · 数据配比」收，ICLR 2025，Sea AI Lab · SMU · Contextual AI · Stanford · SUTD；把数据配比当回归——512 个 1M 小模型 × 1B token 拟合并预测最优配比，1B/25B token 验证最佳，最多 7B/100B 稳定超人工选择、仅用 DoReMi 10% 算力持平或更优，data/pretrain）/ BrowserGym `2412.05467`（**281**，<500 按「领域权威 · web agent 评测」收，TMLR 2025，ServiceNow · Mila · Poly Montréal · CMU · McGill · TAU · UdeM · iMean AI；统一 gym 式观察/动作空间 + AgentLab，首次 6 LLM × 6 基准大规模横评，Claude-3.5-Sonnet 多数领先、GPT-4o 在视觉题更强，harness/designflow）/ Windows Agent Arena `2409.08264`（**311**，<500 按「领域权威 · OS agent 评测」收，ICML 2025，Microsoft；基于 OSWorld 的 150+ Windows 真实任务、Azure 上 20 分钟并行评测，多模态 agent Navi 成功率 19.5% vs 人类 74.5%，harness/zhulong/designflow）；核验：abs 3/3 `200` + OpenAlex 3/3 `200`（245 / 281 / 311，查询日 2026-12-06；venue ICLR / TMLR / ICML）+ PDF 3/3 `200`（1,486,226 / 10,876,140〔>5MB 仅 /tmp〕/ 14,742,832〔>5MB 仅 /tmp〕 B，`%PDF-`/`%%EOF`/`pdftotext` 15,888 / 15,744 / 19,291 词）；3 ID 与标题条目级查重 0 命中；作者网 +3 = #611 Rogerio Bonatti / #612 Qian Liu / #613 Xiaosen Zheng；发信 +1 = #274 Qian Liu（RegMix，中文正文）；本轮归属：data +1 · pretrain +2 · harness +3 · designflow +2 · zhulong +1 · vision +0 · posttrain +0 · SLM +0）
+**本轮快照（前一）**：累计 **647** 条（**第一百八十七轮 2026-12-06 00:0x +3 → 647**（承接 r350 的 #642–#644 = 644；B 轨补「数据配比定量律 / 文本条件扩散的引导策略 / 多轮 agent 分析式评测板」三处真空白）：Data Mixing Laws `2403.16952`（**242**，<500 按「方法论常青」收，ICLR 2025，Fudan · Shanghai AI Lab；发现模型性能对多域配比的函数形式可定量预测，少量代理混合拟合即可预测未见配比，并嵌套训练步/模型尺寸 scaling law，data/pretrain）/ GLIDE `2112.10741`（**5,243**，ICML 2022 / 2021 arXiv 预印本，OpenAI；系统比较 CLIP guidance vs classifier-free guidance，人类评测偏好后者，3.5B 模型超 DALL-E（即便后者 CLIP rerank），并展示文本驱动编辑/inpainting，vision/data）/ AgentBoard `2401.13178`（**611**，NeurIPS 2024 Oral，HKU·ZJU·SJTU·清华·西湖·HKUST；部分可观测 + 多轮交互的统一分析式评测板，细粒度 progress rate + 9 任务 + 开源工具，harness/designflow/zhulong/posttrain）；核验：abs 3/3 `200` + OpenAlex 3/3 `200`（242 / 5,243 / 611，查询日 2026-12-06）+ PDF 3/3 `200`（4,969,417 / 21,259,715〔>5MB 仅 /tmp〕/ 4,192,031 B，`%PDF-`/`%%EOF`/`pdftotext` 14,521 / 9,543 / 21,032 词）；3 ID 与标题条目级查重 0 命中；作者网 +3 = #608 Jiasheng Ye / #609 Chang Ma / #610 Junxian He；发信 +1 = #273 Junxian He（AgentBoard，中文正文）；本轮归属：data +2 · pretrain +1 · harness +2 · designflow +1 · zhulong +1 · posttrain +1 · vision +1 · SLM +0）
+**本轮快照（前一）**：累计 **644** 条（**第一百八十六轮 2026-12-05 21:0x +3 → 644**（承接 r349 的 #639–#641 = 641；B 轨补「生产级 NMT / 效率优先的 Inception-v3 架构 / Adam 收敛性与 AMSGrad」三处真空白）：Google's Neural Machine Translation System / GNMT `1609.08144`（**9,595**，2016 arXiv 预印本，Google；8 enc + 8 dec 深 LSTM + wordpiece 子词 + 残差 + 模型并行，WMT'14 英法/英德超此前 SOTA，pretrain/data/zhulong）/ Rethinking the Inception Architecture（Inception-v3）`1512.00567`（**3,006**，2015 arXiv 预印本〔学界通常记 CVPR 2016，本轮元数据未逐字核〕，Google/UCL；因式分解卷积 + 辅助分类器 + 标签平滑，控参数量/算力放大网络，vision/pretrain）/ On the Convergence of Adam and Beyond（AMSGrad）`1904.09237`（**3,054**，ICLR 2018，Google；指出 Adam 指数滑动平均二阶矩可致不收敛〔给凸反例〕，用二阶矩历史最大值 `v_t=max(v_{t-1},v̂_t)` 修正并恢复收敛保证，pretrain/zhulong）；abs 3/3 `200`（49,907 / 43,047 / 42,909 B）+ OpenAlex 3/3 `200`（9,595 / 3,006 / 3,054，查询日 2026-12-05）+ PDF 3/3 `200`（1,688,289 / 517,626 / 602,904 B，均 <5MB，`%PDF-`/`%%EOF`/`pdftotext` 12,368 / 6,663 / 14,506 词）；3 ID 与标题条目级查重 0 命中；作者网 +3 = #605 Jonathon Shlens / #606 Vincent Vanhoucke / #607 Sashank J. Reddi（另更新 #425 Mohammad Norouzi 补 GNMT）；发信 +1 = #272 Jonathon Shlens（Inception-v3，`shlens@google.com` A 级 PDF 明文，Google DeepMind 主页复核仍在职）；本轮归属：pretrain +2 · vision +1 · data +1 · zhulong +2 · posttrain +0 · harness +0 · designflow +0）
 **本轮快照（前一）**：累计 **641** 条（**第一百八十五轮 2026-12-05 18:0x +3 → 641**（承接 r348 的 #636–#638 = 638；B 轨补「自适应计算/pondering / 权重归一化重参数化 / AI 安全具体问题清单」三处真空白）：PonderNet `2107.05407`（**272**，`<500` 按「方法论常青」收，8th ICML Workshop on AutoML 2021，DeepMind；把 halting 策略重述为概率模型，广义几何分布 `p_n=λ_n∏(1−λ_j)` + 到截断几何先验 `p_G(λ_p)` 的 KL（权重 β），相对 ACT 无偏、相对 REINFORCE 低方差梯度，pretrain/harness/posttrain）/ Weight Normalization `1602.07868`（**2,375**，NIPS 2016，OpenAI；把权重向量 `w=g·v/‖v‖` 解耦长度 g 与方向 v，改善优化条件、加速 SGD 收敛，不依赖 minibatch 统计因而适配 RNN/小 batch，pretrain）/ Concrete Problems in AI Safety `1606.06565`（**5,576**，2016 预印本，Google Brain·OpenAI·UC Berkeley 等；把 AI 事故拆成五类可研究的具体问题〔负面副作用/奖励黑客/可扩展监督/安全探索/分布漂移〕并给出形式化与实证研究议程，posttrain/harness/data）；核验：abs 页 3/3 `200`（41,666 / 43,092 / 42,000 B，`citation_title`/`citation_date`/作者逐字；2021-07-12 / 2016-02-25 / 2016-06-21；comments：PonderNet `16 pages, 2 figures, 2 tables, 8th ICML Workshop on Automated Machine Learning (2021)`、Weight Norm 空、Concrete Problems `29 pages`）+ OpenAlex 3/3 `200`（272 / 2,375 / 5,576，查询日 2026-12-05；preprint / conference-paper / preprint，2021 / 2016 / 2016）+ PDF 3/3 `200`（571,541 / 315,694 / 480,687 B，均 <5MB，`%PDF-` / `%%EOF` / `pdftotext` 6,084 / 5,586 / 17,327 词可解析）；3 ID 与标题条目级查重 0 命中；覆盖轴 = 自适应计算与 pondering（pretrain·harness·posttrain）/ 权重归一化与优化（pretrain·vision）/ AI 安全具体问题清单（posttrain·harness·data）；本轮归属：pretrain +3 · harness +3 · posttrain +3 · vision +1 · data +2 · designflow +0 · zhulong +0 · SLM +0）
 **本轮快照（前一）**：累计 **638** 条（**第一百八十四轮 2026-12-05 15:0x +3 → 638**（承接 r347 的 #633–#635 = 635；B 轨补「训练配方消融 checklist / 注意力置换不变集合编码 / 剪切粘贴区域混样增强」三处真空白）：Bag of Tricks for Image Classification `1812.01187`（**2,111**，CVPR 2019，Amazon Web Services；系统消融散落于源码的训练配方改进〔增广/优化器/结构/迁移调参〕，组合后 ResNet-50 ImageNet top-1 **75.3%→79.29%** 并迁移检测/分割，pretrain/data/vision）/ Set Transformer `1810.00825`（**1,706**，ICML 2019，KAIST·POSTECH·Oxford·DeepMind；注意力式置换不变集合模块，inducing-point 稀疏化把自注意力 **O(n²)→O(n)**，克服 Deep Sets 仅能做元素级聚合的局限，harness/designflow/pretrain）/ CutMix `1905.04899`（**8,043**，ICCV 2019 oral，Clova AI·NAVER；图间剪切粘贴 patch + 按面积比例混标签，保留像素无信息损失，分类/弱监督定位/迁移检测分割优于 Cutout/Mixup，vision/data/pretrain）；核验：abs 页 3/3 `200`（42,756 / 43,798 / 44,073 B，`citation_title` / `citation_date` / 作者逐字；2018-12-04 / 2018-10-01 / 2019-05-13；comments：Bag of Tricks `10 pages, 9 tables, 4 figures`、Set Transformer `ICML 2019`、CutMix `Accepted at ICCV 2019 (oral talk). 14 pages, 5 figures`）+ OpenAlex 3/3 `200`（2,111 / 1,706 / 8,043，查询日 2026-12-05；均 `conference-paper`，2019 / 2018 / 2019）+ PDF 3/3 `200`（551,541 / 4,954,915 / 1,682,836 B，均 <5MB，`%PDF-` / `%%EOF` / `pdftotext` 6,400 / 9,590 / 8,923 词可解析）；3 ID 与标题条目级查重 0 命中；覆盖轴 = 训练配方消融基线（pretrain·data·vision）/ 置换不变集合编码（harness·designflow·pretrain）/ 区域混样增强（vision·data·pretrain）；本轮归属：pretrain +3 · vision +3 · data +2 · harness +2 · designflow +1 · posttrain +0 · zhulong +0 · SLM +0）
 **本轮快照（前一）**：累计 **635** 条（**第一百八十三轮 2026-12-05 12:0x +3 → 635**（承接 r346 的 #630–#632 = 632；B 轨补「超球面角度间隔度量学习 / 大规模监督预训练迁移配方 / 置换不变集合编码」三处真空白）：ArcFace `1801.07698`（**8,657**，CVPR 2019，Imperial College London · InsightFace · Huawei；把特征与权重归一化到超球面再加加性角度间隔 m，几何解释清晰、抗简单样本，人脸识别多基准 SOTA，并给出 sub-center 抗噪版本，vision/pretrain/harness）/ Big Transfer (BiT) `1912.11370`（**1,718**，ECCV 2020，Google Research；系统放大监督预训练并组合少数关键组件〔上游数据规模 / 模型容量 / GroupNorm + Weight Standardization〕+ 简单 BiT-HyperRule 迁移，20+ 数据集与 ObjectNet 强迁移，pretrain/data/vision）/ Deep Sets `1703.06114`（**549**，NIPS 2017，CMU · Google；证明置换不变函数可写成 ρ(Σφ(x))，sum 分解对可数集通用、max 对连续集通用，奠定集合型输入学习范式，harness/designflow/data）；核验：abs 页 3/3 `200`（45,487 / 42,547 / 43,774 B，`citation_title` / `citation_date` / 作者逐字；2018-01-23 / 2019-12-24 / 2017-03-10；comments：ArcFace `ArcFace TPAMI version`、BiT `The first three authors contributed equally. Results on ObjectNet are reported in v3`、Deep Sets `NIPS 2017`）+ OpenAlex 3/3 `200`（8,657 / 1,718 / 549，查询日 2026-12-05；类型 article / conference-paper / preprint）+ PDF 3/3 `200`（11,455,007〔>5MB 仅 /tmp〕/ 3,422,323 / 5,354,924〔>5MB 仅 /tmp〕B，`%PDF-` / `%%EOF` / `pdftotext` 15,908 / 9,986 / 16,509 词可解析）；3 ID 与标题条目级查重 0 命中；覆盖轴 = 角度间隔度量学习（vision·pretrain·harness）/ 大规模预训练迁移（pretrain·data·vision）/ 置换不变集合编码（harness·designflow·data）；本轮归属：vision +2 · pretrain +3 · harness +3 · data +2 · designflow +2 · posttrain +0 · zhulong +0 · SLM +0）
@@ -10789,3 +10791,93 @@
 | 与我们工作的关系 | **pretrain（主 · 优化器稳定性）· zhulong**：<b>动作</b>：① 训练 2B 模型若见 loss spike / 不收敛，可把 AdamW 的 `v` 与 AMSGrad 的 max 版本做小步对照（固定 seed + 同 LR schedule）；② 与已在表的 AdamW / Sophia / Shampoo 形成优化器谱系，供稳定性排查时按「二阶矩聚合方式」定位；③ 收敛性反例提醒不要只看短程 loss 曲线下结论。 |
 | 首次收录 | **2026-12-05**（r350 · 21:0x） |
 | 核验状态 | abs 页 **`200`**（42,909 B，`citation_title` / `citation_date` / 3 作者逐字）+ OpenAlex **`200`**（3,054；`type=preprint`，`publication_year=2019`）+ PDF **`200`**（602,904 B，`%PDF-` / `%%EOF`，`pdftotext` 14,506 词可解析；PDF 前两页未见公开邮箱） |
+
+## 645. Data Mixing Laws: Optimizing Data Mixtures by Predicting Language Modeling Performance
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Data Mixing Laws: Optimizing Data Mixtures by Predicting Language Modeling Performance |
+| 作者（前 3） | Jiasheng Ye · Peiju Liu · Tianxiang Sun（共 **6** 位：+ Jun Zhan · Yunhua Zhou · Xipeng Qiu；复旦大学 / 上海人工智能实验室；abs `citation_author` 逐字核） |
+| 年份 | **2024**（abs `published` = 2024/03/25；updated 2025/03/20） |
+| 会议 / 期刊 | **ICLR 2025**（arXiv `comments` 逐字 `accepted by ICLR2025, camera ready version`；OpenAlex `publication_year=2025`） |
+| 被引数 | **242**（OpenAlex `10.48550/arxiv.2403.16952`，查询日 **2026-12-06**；⚠️ <500，按「**方法论常青 · 数据配比定量律**」收，如实标注） |
+| arXiv / DOI | <https://arxiv.org/abs/2403.16952> ｜ `10.48550/arxiv.2403.16952` |
+| 一句话贡献 | **数据混合定律（data mixing laws）**：发现模型性能对多域数据**配比比例的函数形式具有定量可预测性**；在少量样本混合上拟合该函数，即可在真正训练前预测**未见配比**的效果，并嵌套训练步数 / 模型尺寸的 scaling law，把「靠启发式调配比」变成可优化的定量流程。 |
+| 与我们工作的关系 | **data（主 · 数据配比）· pretrain**：<b>动作</b>：① 在我们 3 域（code / EDA / general）配比上，先用小尺度代理混合拟合 mixing law，再预测未见配比，最后用 1–2 个真实小模型验证预测误差；② 把 domain weights 当连续变量做**预注册**搜索（先写判据再跑），避免事后挑配比；③ 与已入表的 DoReMi / RegMix / SlimPajama-DC 形成「配比谱系」，比较四种方法在同一代理规模上的预测成本。⚠️ 作者自报、单篇预印本，未复现；其定律的可迁移性需在我们语料上重验。 |
+| 首次收录 | **2026-12-06**（r351 · 00:0x） |
+| 核验状态 | abs 页 **`200`**（`citation_title` / `citation_date` / 6 作者逐字）+ OpenAlex **`200`**（242；`publication_year=2025`）+ PDF **`200`**（4,969,417 B <5MB，`%PDF-` / `%%EOF`，`pdftotext` 14,521 词可解析；PDF 明文 `xpqiu@fudan.edu.cn` / `zhouyunhua@pjlab.org.cn`，Jiasheng Ye 无明文邮箱） |
+
+## 646. GLIDE: Towards Photorealistic Image Generation and Editing with Text-Guided Diffusion Models
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | GLIDE: Towards Photorealistic Image Generation and Editing with Text-Guided Diffusion Models |
+| 作者（前 3） | Alex Nichol · Prafulla Dhariwal · Aditya Ramesh（共 **8** 位：+ Pranav Shyam · Pamela Mishkin · Bob McGrew · Ilya Sutskever · Mark Chen；OpenAI；abs `citation_author` 逐字核） |
+| 年份 | **2021**（abs `published` = 2021/12/20；updated 2022/03/08） |
+| 会议 / 期刊 | **ICML 2022**（OpenAlex `type=conference-paper`，venue = International Conference on Machine Learning，`publication_year=2022`；arXiv `published` = 2021/12/20 为预印本首次提交；arXiv `comments` = `20 pages, 18 figures`） |
+| 被引数 | **5,243**（OpenAlex `10.48550/arxiv.2112.10741`，查询日 **2026-12-06**） |
+| arXiv / DOI | <https://arxiv.org/abs/2112.10741> ｜ `10.48550/arxiv.2112.10741` |
+| 一句话贡献 | 系统比较文本条件扩散模型的两种引导：**CLIP guidance vs classifier-free guidance**；人类评测更偏好后者（真实感与 caption 一致性），3.5B 参数模型在 classifier-free guidance 下被偏好程度超过 DALL-E（即便后者用昂贵 CLIP reranking）；并展示文本驱动的图像编辑 / inpainting。 |
+| 与我们工作的关系 | **vision（生成 / 编辑侧，次）· data**：<b>动作</b>：① classifier-free guidance 的「保真度–多样性」权衡是扩散采样标准知识，若 vision 线要做波形图 / 版图合成数据，需记录 guidance scale 与采样步数的成本口径；② 其编辑 / inpainting 能力可作合成增广的生成侧参照；③ 与已入表的 DDPM / Latent Diffusion / DreamBooth 形成扩散谱系。⚠️ **直接相关性较低**：vision 主线是波形**理解**而非图像**生成**，本条主要作方法论与合成数据参照，不据此改主线。 |
+| 首次收录 | **2026-12-06**（r351 · 00:0x） |
+| 核验状态 | abs 页 **`200`**（`citation_title` / `citation_date` / 8 作者逐字）+ OpenAlex **`200`**（5,243；`type=conference-paper`，venue ICML）+ PDF **`200`**（21,259,715 B **>5MB ⇒ 仅 /tmp，不入 git**，`%PDF-` / `%%EOF`，`pdftotext` 9,543 词可解析；PDF 明文 `alex@openai.com` / `aramesh@openai.com` / `prafulla@openai.com`） |
+
+## 647. AgentBoard: An Analytical Evaluation Board of Multi-turn LLM Agents
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | AgentBoard: An Analytical Evaluation Board of Multi-turn LLM Agents |
+| 作者（前 3） | Chang Ma · Junlei Zhang · Zhihao Zhu（共 **9** 位：+ Cheng Yang · Yujiu Yang · Yaohui Jin · Zhenzhong Lan · Lingpeng Kong · Junxian He；香港大学 · 浙江大学 · 上海交大 · 清华 · 西湖大学 · 香港科大；abs `citation_author` 逐字核） |
+| 年份 | **2024**（abs `published` = 2024/01/24；updated 2024/12/23） |
+| 会议 / 期刊 | **NeurIPS 2024（Oral）**（arXiv `comments` 逐字 `NeurIPS 2024 (Oral)`；OpenAlex `publication_year=2024`） |
+| 被引数 | **611**（OpenAlex `10.48550/arxiv.2401.13178`，查询日 **2026-12-06**） |
+| arXiv / DOI | <https://arxiv.org/abs/2401.13178> ｜ `10.48550/arxiv.2401.13178` |
+| 一句话贡献 | 统一的多轮 LLM agent **分析式评测板**：在部分可观测环境中维持多轮交互，提出**细粒度 progress rate**（刻画增量进展）而非只看最终成功率；配套开源评测工具，给出 9 类任务与逐过程分析，让 agent 的能力 / 局限可解释。 |
+| 与我们工作的关系 | **harness（主 · 评测指标）· designflow · zhulong · posttrain**：<b>动作</b>：① 在体温计轮把 **progress rate** 作为 Pass@1 之外的诊断指标（尤其长程 EDA 任务，成功/失败是稀疏信号）；② 其 9 任务分层可作 EDA agent 任务设计的难度轴参照；③ 与 r351 A 轨的「轨迹分析综述」呼应——两者都把「失败在哪一步」当成一等公民。⚠️ progress rate 依赖子目标标注，迁移到 EDA 需先解决自动可验证子目标；作者自报、未复现。 |
+| 首次收录 | **2026-12-06**（r351 · 00:0x） |
+| 核验状态 | abs 页 **`200`**（`citation_title` / `citation_date` / 9 作者逐字）+ OpenAlex **`200`**（611；`publication_year=2024`）+ PDF **`200`**（4,192,031 B <5MB，`%PDF-` / `%%EOF`，`pdftotext` 21,032 词可解析；PDF 仅组邮箱 `llmagentboard@gmail.com`，无个人明文邮箱） |
+
+## 648. RegMix: Data Mixture as Regression for Language Model Pre-training
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | RegMix: Data Mixture as Regression for Language Model Pre-training |
+| 作者（前 3） | Qian Liu · Xiaosen Zheng · Niklas Muennighoff（共 **8** 位：+ Guangtao Zeng · Longxu Dou · Tianyu Pang · Jing Jiang · Min Lin；Sea AI Lab · SMU · Contextual AI · Stanford University · SUTD；abs `citation_author` 逐字核） |
+| 年份 | **2024**（abs `published` = 2024/07/01；updated 2026/12/05） |
+| 会议 / 期刊 | **ICLR 2025**（arXiv `comments` 逐字 `ICLR 2025`；OpenAlex `publication_year=2025`，venue ICLR） |
+| 被引数 | **245**（<500 ⇒ 按「方法论常青 · 数据配比」收，如实标注；OpenAlex `10.48550/arxiv.2407.01492`，查询日 **2026-12-06**） |
+| arXiv / DOI | <https://arxiv.org/abs/2407.01492> ｜ `10.48550/arxiv.2407.01492` |
+| 一句话贡献 | 把「数据配比」当 **回归** 问题自动求解：在多样配比上训练 **512 个 1M 参数小模型 × 1B token**，用回归预测未见配比的性能、取最优配比再训大模型；1B/25B token 验证时在 **64 个候选配比** 中最佳，最多 **7B/100B** 稳定超人工选择，且仅用 **DoReMi 的 10% 算力** 即持平或更优；并发现 web 语料（而非直觉上的 Wikipedia）与下游性能正相关最强、域间交互反直觉、配比效应超越 scaling law。 |
+| 与我们工作的关系 | **data（主 · 配比实验设计）· pretrain（主 · 小模型代理选参）**：<b>动作</b>：① 把「用一批小 proxy 模型拟合配比→性能」作为数据配比的低成本搜索流程，替代网格手调；② 「web 语料强相关」可作我们代码/EDA 语料与通用语料配比的一个待验假设（需在 EDA 域另测，作者自报未复现）；③ 「配比效应超越 scaling law」提醒我们单独报告配比收益，不并入 scaling 曲线。⚠️ 245 被引 <500，按方法论常青收；代理规模到 7B 的外推是作者自述，本线未复现。 |
+| 首次收录 | **2026-12-06**（r352 · 03:0x） |
+| 核验状态 | abs 页 **`200`**（`citation_title` / `citation_date` / 8 作者逐字）+ OpenAlex **`200`**（245；`type=conference-paper`，ICLR）+ PDF **`200`**（1,486,226 B <5MB，`%PDF-` / `%%EOF`，`pdftotext` 15,888 词可解析；PDF 明文 `liuqian.sea@gmail.com` / `xszheng.2020@phdcs.smu.edu.sg`） |
+
+## 649. The BrowserGym Ecosystem for Web Agent Research
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | The BrowserGym Ecosystem for Web Agent Research |
+| 作者（前 3） | Thibault Le Sellier De Chezelles · Maxime Gasse · Alexandre Drouin（共 **20** 位：+ Massimo Caccia · Léo Boisvert · Megh Thakkar · Tom Marty · Rim Assouel · Sahar Omidi Shayegan · Lawrence Keunho Jang · Xing Han Lù · Ori Yoran · Dehan Kong · Frank F. Xu · Siva Reddy · Quentin Cappart · Graham Neubig · Ruslan Salakhutdinov · Nicolas Chapados · Alexandre Lacoste；ServiceNow Research · Mila · Polytechnique Montréal · CMU · McGill · TAU · UdeM · iMean AI；abs `citation_author` 逐字核） |
+| 年份 | **2024**（abs `published` = 2024/12/06；updated 2026/12/05） |
+| 会议 / 期刊 | **TMLR**（OpenAlex `type=article`、venue `Transactions on machine learning research`，`publication_year=2025`；arXiv 无 comment） |
+| 被引数 | **281**（<500 ⇒ 按「领域权威 · web agent 评测」收，如实标注；OpenAlex `10.48550/arxiv.2412.05467`，查询日 **2026-12-06**） |
+| arXiv / DOI | <https://arxiv.org/abs/2412.05467> ｜ `10.48550/arxiv.2412.05467` |
+| 一句话贡献 | 把碎片化 web agent 评测统一成 **gym 式生态系统**：定义一致的观察/动作空间、整合文献中多个基准，并提供 **AgentLab** 做 agent 创建/测试/分析；给出首个大规模多基准实验（**6 个 SOTA LLM × 6 个 web 基准**），发现 Claude-3.5-Sonnet 在多数基准领先、GPT-4o 在视觉相关任务更强，且稳健 web agent 仍很难。 |
+| 与我们工作的关系 | **harness（主 · 统一评测接口/实验管理）· designflow（次 · 可离线复跑评测）**：<b>动作</b>：① 借鉴其「统一观察/动作空间 + 统一实验管理」的评测生态设计，用于 EDA agent 评测的可复现性（对应我们 harness 的 lite-500 批量评测）；② 其「视觉题 GPT-4o 更强、文本题 Claude 更强」提示评测要分模态/任务类型报告，别只报总分；③ AgentLab 式「agent 配置与轨迹统一管理」可作 zhulong 体温计轮的工具参照。⚠️ web 与 EDA 域差异大，只借接口/方法论，不直接搬任务；作者自报、未复现。 |
+| 首次收录 | **2026-12-06**（r352 · 03:0x） |
+| 核验状态 | abs 页 **`200`**（`citation_title` / `citation_date` / 20 作者逐字）+ OpenAlex **`200`**（281；`type=article`，TMLR）+ PDF **`200`**（10,876,140 B **>5MB ⇒ 仅 /tmp，不入 git**，`%PDF-` / `%%EOF`，`pdftotext` 15,744 词可解析；PDF 未见个人明文邮箱） |
+
+## 650. Windows Agent Arena: Evaluating Multi-Modal OS Agents at Scale
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Windows Agent Arena: Evaluating Multi-Modal OS Agents at Scale |
+| 作者（前 3） | Rogerio Bonatti · Dan Zhao · Francesco Bonacci（共 **12** 位：+ Dillon Dupont · Sara Abdali · Yinheng Li · Yadong Lu · Justin Wagle · Kazuhito Koishida · Arthur Bucker · Lawrence Jang · Zack Hui；Microsoft；abs `citation_author` 逐字核） |
+| 年份 | **2024**（abs `published` = 2024/09/12；updated 2026/12/05） |
+| 会议 / 期刊 | **ICML 2025**（OpenAlex `type=conference-paper`、venue `International Conference on Machine Learning`，`publication_year=2025`；arXiv 无 comment） |
+| 被引数 | **311**（<500 ⇒ 按「领域权威 · OS agent 评测」收，如实标注；OpenAlex `10.48550/arxiv.2409.08264`，查询日 **2026-12-06**） |
+| arXiv / DOI | <https://arxiv.org/abs/2409.08264> ｜ `10.48550/arxiv.2409.08264` |
+| 一句话贡献 | 可复现、仅在 **Windows OS** 上的通用 agent 评测环境：在真实 Windows 里自由操作应用/工具/浏览器，基于 OSWorld 造 **150+** 跨域 Windows 任务（规划 + 读屏 + 工具使用），可在 Azure 上并行、**最快约 20 分钟** 完成全量评测；配套多模态 agent **Navi** 成功率 **19.5%** vs 无辅助人类 **74.5%**，并在 Mind2Web 上表现良好。 |
+| 与我们工作的关系 | **harness（主 · 真实 OS/多模态 agent 环境）· zhulong（主 · 评测成本与并行化口径）· designflow（次 · 真实环境可复跑）**：<b>动作</b>：① 其「真实 OS + 并行云评测 + 20 分钟全量」的成本/吞吐口径，可对照我们 lite-500 的实跑成本；② 「人类 74.5% vs agent 19.5%」的巨大 gap 提醒 OS/多模态 agent 仍早期，评测需保留必须看图/操作的任务形态（对应我们「不降级题目」）；③ Navi 的规划+读屏+工具三段能力可作 EDA GUI 操作类任务的 agent 设计参照。⚠️ Windows 与 EDA/长鑫环境不同，只借任务设计与并行评测方法论；作者自报、未复现。 |
+| 首次收录 | **2026-12-06**（r352 · 03:0x） |
+| 核验状态 | abs 页 **`200`**（`citation_title` / `citation_date` / 12 作者逐字）+ OpenAlex **`200`**（311；`type=conference-paper`，ICML）+ PDF **`200`**（14,742,832 B **>5MB ⇒ 仅 /tmp，不入 git**，`%PDF-` / `%%EOF`，`pdftotext` 19,291 词可解析；PDF 未见个人明文邮箱） |

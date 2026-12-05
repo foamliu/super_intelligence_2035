@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>论文观察日报 · 2026-12-06 · research 线</title>
+<style>
+  :root { --primary:#0b3d6e; --accent:#1f6feb; --bg:#f6f8fa; --card:#fff; --border:#d0d7de; --text:#1f2328; --muted:#59636e; --ok:#1a7f37; --warn:#9a6700; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+         color:var(--text); background:var(--bg); line-height:1.72; font-size:15px; }
+  .wrap { max-width:980px; margin:0 auto; padding:30px 20px 80px; }
+  header.hero { background:linear-gradient(135deg,#0b3d6e 0%,#1f6feb 100%); color:#fff; border-radius:14px;
+                padding:26px 30px; margin-bottom:20px; box-shadow:0 8px 24px rgba(11,61,110,.18); }
+  header.hero h1 { margin:0 0 7px; font-size:24px; }
+  header.hero .sub { font-size:14px; opacity:.95; }
+  header.hero .meta { margin-top:10px; font-size:13px; opacity:.92; }
+  .note { background:#fff8ef; border:1px solid #f0d9b5; border-left:4px solid #9a6700; border-radius:8px;
+          padding:10px 16px; font-size:13px; color:#6a4a00; margin-bottom:18px; }
+  h3.sec { color:var(--primary); border-bottom:2px solid #d8e3ef; padding-bottom:6px; margin:30px 0 16px; font-size:18px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px 20px; margin:14px 0;
+          box-shadow:0 1px 3px rgba(0,0,0,.04); }
+  .card h2 { font-size:16.5px; margin:0 0 10px; color:var(--primary); line-height:1.5; }
+  table.kv { border-collapse:collapse; width:100%; font-size:14px; }
+  table.kv th, table.kv td { border:1px solid var(--border); padding:8px 11px; text-align:left; vertical-align:top; }
+  table.kv th { width:112px; background:#eef3f8; color:var(--primary); font-weight:600; white-space:nowrap; }
+  a { color:var(--accent); text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  .tag { display:inline-block; padding:1px 8px; border-radius:999px; font-size:12.5px; background:#e8f0fe; color:#1a4d8f; }
+  .tag.sci { background:#eef7ee; color:#1a7f37; }
+  details { margin:10px 0 2px; border:1px solid #d8e3ef; border-radius:8px; padding:8px 12px; background:#fbfdff; }
+  details summary { cursor:pointer; font-weight:600; color:#1a4d8f; }
+  details.voice-ready { background:#faf7ff; border-color:#e2d6f7; }
+  details.voice-ready summary { color:#5b3a99; }
+  details.news-ready { background:#f7fbff; border-color:#cfe3fb; }
+  details.news-ready summary { color:#0b5394; }
+  ul { margin:8px 0 4px 20px; padding:0; }
+  li { margin:4px 0; }
+  .small { font-size:13.5px; color:var(--muted); }
+  .ok { color:var(--ok); font-weight:600; }
+  .warn { color:var(--warn); font-weight:600; }
+  code { background:#f0f3f6; padding:1px 5px; border-radius:4px; font-size:13px; }
+  footer { margin-top:36px; padding-top:14px; border-top:1px solid var(--border); color:var(--muted); font-size:12.5px; }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="hero">
+  <h1>论文观察日报 · 2026-12-06</h1>
+  <div class="sub">🌅 早报 · 00:00 时窗 · 今日进度 <b>5 / 5</b>（早批 3 + r351b 补批 2）· 数据源 arXiv</div>
+  <div class="meta">更新：2026-12-06 00:3x CST（r351 + r351b 同窗补批）｜ 双轨：A 最新论文 50%（今日 5/5 · 已满）· B 经典论文 50%（B 累计 647）｜ 作者网 610（X 226）｜ 作者信 273（累计）</div>
+</header>
+
+<div class="note">
+  <b>免责</b>：推荐 = <b>待读线索，非结论</b>；所有数字均为<b>论文作者自报、本线未复现</b>。标题照抄英文原题（不改写/不翻译），摘要为自写中文一句话。
+  本期 5 篇均经 arXiv API <code>200</code> + <code>application/atom+xml</code> + 真实 <code>published</code> 校验；abs 5/5 <code>200</code>，PDF 5/5 <code>200</code>（<code>%PDF-</code> / <code>%%EOF</code> 已核）。
+  ⚠️ arXiv 周末不公告：最近公告批 <code>published</code> 上界 = <code>2026-12-03T18:59Z</code>；本窗为周末批 <code>≤120h</code>，LFM3 首次提交 <code>2026-11-30T23:07Z</code> 已如实标注，非超窗。
+  🩹 r351b 同窗补批（loop 假阳性重试，非新时窗）：<b>复用</b> r351 已取候选池 <code>/tmp/fetch_r351.json</code>（<b>0 次新 arXiv 查询</b>），从 285 条未收录候选中补 <code>2612.06258</code> · <code>2612.06137</code> 至 <b>5/5</b>；2 篇 abs <code>200</code> + atom + 真实 <code>published</code>、PDF <code>200</code>（<code>%PDF-</code>/<code>%%EOF</code>）已核，与 SEEN / 近 7 天日报查重 0 命中。
+  本期 5 篇均为<b>借鉴</b>类（面向 6 条研发线的可执行线索）；<b>news_ready 0 条</b>（无大众向一手事件点，不硬凑）。
+</div>
+
+<h3 class="sec">A 轨 · 今日推荐（5 / 5 · 00:00 早批 + r351b 补批）</h3>
+
+<div class="card">
+  <h2>1. A Survey for LLM Agent Trajectory Analysis: From Failure Attribution to Enhancement</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>系统综述 LLM agent 轨迹分析：覆盖 <b>2025 年初–2026 年 4 月</b> 的 <b>55</b> 篇文献，围绕<b>失败分类 / 失败归因 / 系统增强 / 轨迹监测工具 / 数据集与基准</b>五个维度组织；归纳出四种分类视角、四种归因方法范式、三类增强策略；指出 step-level 归因精度仍然有限、现有基准仍缺多样性，且评测正转向「全可观测 + 标注不可恢复失败」。</td></tr>
+    <tr><th>作者/机构</th><td>Junjie Wang, Yawen Wang, Mengzhuo Chen, Xiaofei Xie, Chunyang Chen, Fangwen Mu, Zhe Liu, Qing Wang（南洋理工 · 天津大学等；以论文页为准）</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-03（v1）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.AI</code> · <span class="tag">借鉴</span> · 综述</td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.05702">arxiv.org/abs/2612.05702</a></td></tr>
+    <tr><th>推荐理由</th><td>直接把「agent 为什么失败、错在哪一步」变成可复用的评测结构，服务 <b>harness / designflow / posttrain / zhulong</b>。可落地动作：① 用其五维框架给我们的 EDA agent trace 建失败分类表（先做人工标注 50 条，测 inter-annotator agreement）；② 把「step-level 归因」作为 zhulong 体温计轮的附加指标（不只 Pass@1）；③ 参考其「不可恢复失败」标注口径，避免把环境/工具失败误记为模型能力失败。⚠️ 综述结论为作者自述，未复现；其 GitHub 列表可自行核对收录范围。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>2. How to Create a Benchmark: Benchmark Best Practices in the Agentic Era</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>面向 agentic 时代的基准设计方法论：作者主张任务应反映真实业务/工业价值、由领域专家编写或规格化、落在<b>前沿难度带</b>、并产出<b>诊断性输出</b>而非只有聚合均值；详述两个工程瓶颈——<b>有状态 RL 执行环境</b>（工具有效性、状态隔离、时不变权衡、安全加固）与<b>agentic rubric 设计</b>——并提出四轴 rubric 分类法（评测面 / 验证机制 / 打分语义 / 准则来源）、公平性规则与五阶段蓝图。</td></tr>
+    <tr><th>作者/机构</th><td>Josip Vrdoljak, Manuj Garg, Akash Singh, Jalaj Garg, Alex Yarotsky, Sam Pigott, Bas Steunebrink（以论文页为准）</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-03（v1）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.AI</code> · <span class="tag">借鉴</span></td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.05127">arxiv.org/abs/2612.05127</a></td></tr>
+    <tr><th>推荐理由</th><td>与 <b>designflow 造题红线</b>和 <b>zhulong 判分口径</b>高度同构，可作为外部方法论参照。可落地动作：① 把我们的 L1–L5 保真度映射到其四轴（尤其「验证机制」轴），检查是否有轴空缺；② 按「有状态 RL 环境」四问（工具有效性 / 状态隔离 / 时不变 / 安全）逐条审计 lite-500 的 <code>L2.live</code> 用例；③ 在体温计报告里加「诊断性输出」维度（按 13 域 + 失败类型），不只看总 Pass@1。⚠️ 作者自述的实践经验，非对照实验。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>3. LFM3 Technical Report</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>Liquid AI 的第三代边缘多模态基础模型：单个预训练骨干派生 <b>6 个 2B 级</b>模型（本地 agent / 视觉 / 语音 / 音视频 / 快速决策等）；Liquid 视觉编码器在<b>精度持平 Qwen3.5-2B 视觉编码器</b>的同时<b>算力低 2.2×</b>；骨干用门控短卷积 + 滑窗/全局注意力，仅约<b>1/4 层</b>保留随上下文增长的缓存；预训练 <b>22T tokens</b>、上下文扩到 <b>256K</b>；文本文均 29 项 <b>49.4</b>（Qwen3.5-9B 为 47.2），视觉语言 62 项均 <b>71.4</b>；开放权重。</td></tr>
+    <tr><th>作者/机构</th><td>Mayank Agarwal, Rouzbeh Amin Tafreshi, Alexander Amini, et al.（Liquid AI；共 60+ 作者）</td></tr>
+    <tr><th>提交/更新</th><td>2026-11-30（v1 · 周末窗口内，已标注）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.LG</code> · <span class="tag">借鉴</span></td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.00514">arxiv.org/abs/2612.00514</a></td></tr>
+    <tr><th>推荐理由</th><td>直接对标 <b>vision 线</b>的替身基模 <code>Qwen3.5-2B</code>：① 其视觉编码器「同等精度、2.2× 低算力」是可借的对照基线（若我们要换视觉塔，这是可核的竞争对手数字）；② 「仅 1/4 层缓存随上下文增长」对长视频/多帧波形理解的内存预算有参考价值；③ 开放权重 ⇒ 可在我们的 WaveView 子集上做一次零样本对照，但需先核对许可证与显存。⚠️ 所有分数为作者自报、未复现；与 Qwen3.5-2B 的比较口径需按论文附录核对。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>4. PLAIDEval: A Prompt-Level Axis-controlled Instruction Dataset for Instruction Following with Uniform Evaluation Verifiers</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>横向分析 <b>11</b> 个「指令遵循（IF）」基准，发现各家约束词表与打分器不同、分数无法同尺度比较（推理指令与 in-context 示例稀缺、不可解指令几乎缺席）；据此归纳共享的 <b>78</b> 类约束本体，构建 <b>1,450</b> 题、五个 split（Base / Reason / ICL / Agentic / Unsolvable）的 PLAIDEval，每题由合成流水线生成并配可执行 verifier + hardening 过滤；在非 Unsolvable 的 <b>1,300</b> 题上最强前沿模型 STRICT 仅 <b>.37</b>、最强本地模型 <b>.25</b>（旧基准为 .70–.95），模型在 gap split 上失分最多；Apache 2.0 开源。</td></tr>
+    <tr><th>作者/机构</th><td>Sara Rosenthal, Siva Sankalp Patel, Kshitij Fadnis, et al.（IBM；以论文页为准）</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-03（v1 · 周末窗口内）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.CL</code> · <span class="tag">借鉴</span></td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.06258">arxiv.org/abs/2612.06258</a></td></tr>
+    <tr><th>推荐理由</th><td>把「指令遵循」从各家私有打分变成<b>可比的统一 verifier</b>，直接对接 <b>posttrain / data / harness / designflow</b>。可落地动作：① 用其 78 类约束词表给 PyAether agentic SFT 数据做覆盖度盘点（找出我们缺失的约束类型）；② 借其「每题带可执行 verifier + hardening 过滤」改进 designflow 的 <code>check.py</code>（约束级断言，而非只看最终产物）；③ 在 posttrain 冻结评测里加其 <b>Agentic split</b> 作只读子集，统一口径。⚠️ 分数为作者自报、本线未复现；STRICT 定义见原文。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>5. Signals, Not Verdicts: Stateful Runtime Protection for Tool-Using Agents</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>把工具型 agent 的运行时防护从「单一判决」改为<b>结构化风险信号</b>：State Tracker 增量把已确认历史压成两个<b>隔离、无判决</b>的字段（Task Intent / Execution Environment），Signal Guard 一次前向对全部合法选项并行打分（<b>零解码 token</b>），再由确定性规则组合、可调严苛度、未见域可追加问题而无需重训；四个离线动作安全基准上 F1 达 <b>91.02%</b>、多步 STAC 攻击超基线 <b>10.60</b> F1；闭环部署把 Qwen3.6 攻击成功率从 <b>36.58%→8.26%</b>（AgentDojo）/ <b>36.36%→15.19%</b>（AgentDyn），保留 <b>89.41%</b> 良性效用、Guard 平均等待 <b>138.7 ms</b>。</td></tr>
+    <tr><th>作者/机构</th><td>Tiancheng Zhu, Mingjie Chen, Mingxue Zhang, et al.（共 13 位；以论文页为准）</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-03（v1 · 周末窗口内）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.CR</code> / <code>cs.AI</code> · <span class="tag">借鉴</span></td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.06137">arxiv.org/abs/2612.06137</a></td></tr>
+    <tr><th>推荐理由</th><td>与我们 <b>harness 的 PreToolUse 白名单 / posttrain 反作弊 hook / designflow judge hook</b> 同构，且直指「长 transcript 截断导致约束丢失、误报升高」这一实际痛点。可落地动作：① 借鉴「无判决状态字段（Task Intent / Execution Environment）」重写 PreToolUse hook 的状态摘要，缓解长轨迹截断误报；② 借 Signal Guard「一次前向给选项打分、零解码」降低 RL rollout 判分延迟；③ 在 posttrain anti-cheat 中引入「可调严苛度 + 未见域追加安全问句」机制，替代硬编码单一拦截策略。⚠️ 数字作者自报、未复现；其威胁模型为通用 app agent，用于 EDA 需重新划定攻击面与良性效用基线。</td></tr>
+  </table>
+</div>
+
+<h3 class="sec">附录 · 检索式与命中（可核验）</h3>
+<div class="card small">
+  <p><b>取数</b>：<code>research/arxiv_fetch.py --fetch --json --seen research/SEEN.md</code>；<code>queries.json</code> 全跑 <b>15</b> 条，限速 ≥3s，窗口 <code>weekend_batch ≤120h</code>；<code>n_kept=288</code>、<code>n_dropped=280</code>（超窗/失败）。<b>r351b 补批</b>直接复用该 JSON 输出（<code>/tmp/fetch_r351.json</code>，<b>0 次新查询</b>），从 285 条未收录候选取 2。</p>
+  <p><b>去重</b>：与 <code>SEEN.md</code>（5,518 个 ID）比对后人工筛选；本轮 3 个 ID 标题级查重 <b>0</b> 命中；与近 7 天 <code>daily/</code> 无重复。</p>
+  <p><b>本轮剔除</b>：纯 CV/机器人/量子等与本线关注领域弱相关条目未收（不凑数）；<code>published</code> 超 120h 的条目由脚本自动丢弃。</p>
+</div>
+
+<h3 class="sec">r352 · 03:00 时窗追加（B 轨 +3 / 作者网 +3 / 🆕 回信 +1 / 发信 +1）</h3>
+<div class="card small">
+  <p><b>🆕 收到实质回信（本轮重点）</b>：<b>Niklas Muennighoff</b>（OctoPack `2308.07124`，#261）于 2026-12-05 10:28 -0800 回信，正文指向 <a href="https://github.com/bigcode-project/octopack/issues/34">GitHub issue #34</a> 并逐题内联作答：① 46.2% pass@1 增益 = <code>its a combination of the finetuning datasets</code>（commit 对齐数据 + 微调数据集的组合）；② repair 判分 <code>u can check the task itself</code>（见 HumanEvalPack 任务定义）；③ commit 指令微调对 ~2B 代码模型 <code>still help</code>。摘要：<code>research/mail/replies/2308.07124.md</code>。作者自述、本线未复现。</p>
+  <p><b>B 轨 +3</b>（#648–#650）：RegMix `2407.01492`（245，数据配比回归选参，data/pretrain）· BrowserGym `2412.05467`（281，web agent 统一评测生态，harness/designflow）· Windows Agent Arena `2409.08264`（311，真实 OS 多模态 agent 评测，harness/zhulong/designflow）。三证 abs+OpenAlex+PDF 均 <code>200</code>。<b>作者网 +3</b> = #611 Rogerio Bonatti（X 已核 `@rogerio_bonatti`）/ #612 Qian Liu / #613 Xiaosen Zheng。<b>发信 +1</b> = #274 Qian Liu（RegMix，中文 218 字）。</p>
+  <p><b>对各线的可执行建议（本窗）：</b></p>
+  <ul>
+    <li><b>pretrain</b>：移植 RegMix 的「小 proxy 模型拟合配比→性能」做配比搜索；把「配比收益」单列报告，不并入 scaling 曲线（配比效应超越 scaling law）。</li>
+    <li><b>vision</b>：本窗无新增（明写「无」，不凑数）。</li>
+    <li><b>harness</b>：借 BrowserGym 的「统一观察/动作空间 + 统一实验管理」与 Windows Agent Arena 的「并行云评测 / 20 分钟全量」成本口径，对照 lite-500 实跑；按模态/任务类型分别报告（文本 vs 视觉模型强弱不同）。</li>
+    <li><b>data</b>：① 采纳 Muennighoff 回信——把「commit 对齐数据 vs 通用微调数据」当组合配方评估，不强行归因单一来源；② 验「web 语料强相关」假设在代码/EDA 语料是否成立。</li>
+    <li><b>zhulong</b>：借 Windows Agent Arena 的「人类 74.5% vs agent 19.5%」gap，体温计轮保留必须看图/操作的任务形态（不降级）；记录并行评测成本口径。</li>
+    <li><b>designflow</b>：① 若做 repair 类判分，先读 HumanEvalPack task spec 明确「执行验证 vs 静态信号」边界，不改现有 <code>check()</code>；② 借 BrowserGym AgentLab 式轨迹统一管理，服务 lite-500 实跑可复现。</li>
+  </ul>
+  <p>⚠️ <b>跨线事故已修复</b>：<code>0451cb92dd vision auto-commit</code>（00:42）回退了 r351/r351b 的 research 产物 13 文件（-442 行）；本轮 <code>git pull --rebase</code> 后用 <code>git checkout 081edfac38 -- &lt;research 路径&gt;</code> 全量恢复（diff vs r351b = 空），并在其上继续 r352。</p>
+</div>
+
+<footer>
+  research 线 · 自包含单文件（内联 CSS、零外链、离线可开）· 生成于 2026-12-06 00:3x CST（r351 + r351b）· 03:0x 追加 r352（B 轨 + 回信 + 6 线建议）<br>
+  推荐 = 待读线索，非结论；数字均为论文作者自报、本线未复现。引用请以 arXiv 原文为准。
+</footer>
+
+</div>
+</body>
+</html>
