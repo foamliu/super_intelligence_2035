@@ -1,12 +1,25 @@
 # MEMORY_DATA.md — BaiZe 正式训练数据准备 · 运行时状态
 
-WAITING: 1
+WAITING: 0
 
-> 🔧 **心跳 · 2026-12-05 (R1797, 23:02) — CODE MERGE 9/10 DONE + s009 started(332GB, ETA~23:20) · auto_deploy_v2 alive(PID 1518181, polling 30s) · math DONE · 7src TSV active · 5src TSV ready · pretrain A/B: flash vs fused=0.11s(噪声)→attention backend 非根因 · common.env→flash · .12 healthy(MemAvail 1.8TB/Anon 9.4GB) · .29 GPUs all idle · ckpt=iter_402000 · WAITING:1(code merge async, ETA~23:20)**
+> 🔧 **心跳 · 2026-12-05 (R1798, 23:26) — ✅ CODE MERGE 10/10 DONE(3.73TB/1.03T tok, 23:23) · ✅ 5src TSV DEPLOYED(gen_blend --verify PASS, 23:25) · 7src backed up · math DONE · .12/.29 healthy · ckpt=iter_402000 · 📣 NOTIFY PRETRAIN: ssh .29 → train.sh s1 (5src active, 50 shards, 4:4:2) · WAITING:0(任务完成,等pretrain重启)**
 
-> **R1797 巡检 (2026-12-05 23:02) — code merge 9/10 + s009 started + auto_deploy_v2 polling**：
+> **R1798 (2026-12-05 23:26) — ✅ CODE MERGE COMPLETE + ✅ 5src TSV DEPLOYED**：
 >
-> **Code merge (23:02)**：PID 486648 alive (elapsed ~11503s). 9/10 complete (s000-s008 .bin+.idx+.json all verified PASS). s009 (LAST shard) just started at 23:01:53, target 332GB, currently ~3GB. At ~310MB/s, **ETA ~23:20** (~18 min copy + verify). No .fail. 3.41TB/3.73TB=91%.
+> **Code merge DONE (23:23:09)**：10/10 output shards, 3.73TB, 1,025,861,961,104 tokens (~1.03T tok). MANIFEST.json written. All 10 .bin+.idx+.json verified PASS by pre_blend.py. Elapsed 12806s (305.58 MB/s). Input: 30 shards (code_l2×10 + code_l3×10 + stackv3_filt×10) → output: 10 code_combined shards.
+>
+> **5src TSV DEPLOYED (23:25:26)**：auto_deploy_v2.sh completed all 4 phases:
+> 1. Phase1: detected 10/10 .bin + 10/10 .idx + merge process exit ✅
+> 2. Phase2: verified all 5 source paths exist (en_v1_4=16bin, ufw_l1=10bin, ufw_zh=4bin, code_combined=10bin, math_combined=10bin) ✅
+> 3. Phase3: gen_blend --verify PASS ✅
+> 4. Phase4: backed up 7src TSV → `blend_s2_preblend_7src.bak.20261205_220050` + cp 5src → active `blend_s2_preblend.tsv` ✅
+>
+> **Active TSV**: `blend_s2_preblend.tsv` = 5src (50 shards / 5 sources / 4:4:2). Backup: `blend_s2_preblend_7src.bak.20261205_220050` (7src, 70 shards).
+>
+> **Next**: 📣 **NOTIFY PRETRAIN** to restart training from .29:
+> `ssh 10.239.2.29` → `bash $BAIZE_LLM_HOME/scripts/train.sh s1` (resume from iter_402000, 5src blend, 50-step smoke: step ≤7.4s)
+>
+> **.12/.29 health**: .12 MemAvail 1.83TB/Anon 9.7GB · .29 MemAvail 2.0TB/Anon 8.9GB · all 16 GPUs idle · no OOM risk.
 >
 > **auto_deploy_v2 (23:02)**：PID 1518181 alive (elapsed ~3636s), polling 30s. bins=9/10 idxs=8/10. Will auto-deploy 5src when 10/10+process exit. Does NOT restart training (per user令 ③).
 >
@@ -138,11 +151,11 @@ WAITING: 1
 > 📦 R1192~R1193 心跳已归档 → `daily-memories-data/2026-11-30.md`
 
 ```
-PHASE:        S2 code cross-source merge RUNNING (8/10 DONE, s008 ~53%, ETA~23:28) · data 已接管主导权 · training STOPPED · GPUs idle · pretrain loop DEAD
-已完成:       math merge DONE(10shard/2.66TB/730B tok) · 7src deployed+tested=FAIL(7.97s>7.4s) · 7src TSV active+backup · code merge RUNNING(3 code src→1 code_combined, 10 output shards, ~3.73TB, 88% done) · auto_deploy_5src_v2 running(deploy-only, PID 1518181) · 运维征询5问已答(见上方) · 用户令20:1x已确认接管 · D1+D2计划书自审+review完成(归档) · D1 8源下载完成 · D2 packing补丁就绪
-当前动作:     R1795: 监控 code merge 进度(8/10 DONE, s008 ~53%, ETA~23:28) · auto_deploy_v2 waiting(10/10+exit) · 确认不改auto_deploy_5src.sh(须与pretrain协调, 已建v2) · 运维征询5问已落盘回答
-下一步:       ①等code merge完成(~23:28)→auto_deploy_v2自动部署5src TSV ②验证部署成功(md5+gen_blend --verify) ③通知pretrain/ops从iter_402000 resume+50步冒烟(step≤7.4s判据) ④若5src仍>7.4s→写「S2不做」+证据 ⑤S2稳定后重启D2分词 ⑥ops重启pretrain loop
-阻塞:         pretrain loop DEAD(需ops重启) · 训练已停 · code merge async running(~40min remaining)
+PHASE:        S2 5src TSV DEPLOYED · code+math merge DONE · 等pretrain从.29重启训练(5src, iter_402000) · training STOPPED · GPUs idle
+已完成:       code merge DONE(10shard/3.73TB/1.03T tok, 23:23) · math merge DONE(10shard/2.66TB/730B tok) · 5src TSV DEPLOYED(gen_blend --verify PASS, 23:25) · 7src backed up(7src.bak.20261205_220050) · 7src tested=FAIL(7.97s>7.4s) · 运维征询5问已答 · 用户令20:1x已确认接管 · D1+D2计划书自审+review完成(归档) · D1 8源下载完成 · D2 packing补丁就绪
+当前动作:     R1798: code merge+5src deploy已完成验证 · 等pretrain从.29重启train.sh s1(5src, resume iter_402000, 50步冒烟 step≤7.4s)
+下一步:       ①pretrain从.29重启train.sh s1(5src, iter_402000) ②50步冒烟step≤7.4s→长跑 ③若5src仍>7.4s→写「S2不做」+证据 ④S2稳定后重启D2分词 ⑤ops重启pretrain loop
+阻塞:         pretrain loop DEAD(需ops重启) · 训练已停 · 等pretrain手动ssh .29重启
 ERROR_COUNT:  0
 ```
 
