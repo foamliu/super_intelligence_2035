@@ -112,19 +112,19 @@ WAITING: 0
 
 > ✅ **用户令 · 2026-11-29 08:2x — 跑完 r2 → 妥善保存 → 启动 r3** · ✅ 全闭环（r3 eval 8/8 DONE + 3run HTML + r3 tarball + git push 2 commits 00ff819a7f+402b23a1d4）
 >
-> **当前状态 2026-12-06 06:48（wake534·523 files/900(58.1%)·progress≈588/900(65.3%)·8 arms predicting·arm8 DONE+eval 48/80 resolved(60%)·429 storm 96.6%·throughput dropping·ETA ~16:30 Sun）**
+> **当前状态 2026-12-06 07:05（wake535·progress=604/900(67.1%)·8 arms predicting·arm8 DONE+eval 48/80 resolved(60%)·429 rate 98.8% but 5973 succ reqs/60min·throughput ~60/h·ETA ~12:00 Sun）**
 > **用户令 20:1x 生效**: 优先级改为 9×1×100(=900)→9×1×200(=1800)→9×1×500(=4500)，逐级推进。当前目标=**9×1×100**。
-> **Progress (06:48)**: JSON files on disk: arm0=57·arm1=48·arm2=45·arm3=45·arm4=65·arm5=53·arm6=54·arm7=56·arm8=100. Total files=523/900(58.1%). Progress per stop_arms_loop: arm0=69·arm1=56·arm2=41·arm3=54·arm4=73·arm5=60·arm6=62·arm7=64·arm8=109(stopped). Progress total≈588/900(65.3%).
+> **Progress (07:04)**: Per stop_arms_at_100: arm0=71·arm1=57·arm2=44·arm3=54·arm4=74·arm5=64·arm6=64·arm7=67·arm8=109(stopped). Total=604/900(67.1%). Remaining=296.
 > **arm8**: ✅DONE·eval 48 resolved/80 evaluated(60.0%)·0 infra. Eval JSON at reports/eval_ablate_8_run1_cline-patched.json.
-> **Throughput**: 39/h (last 60min)·18/h (last 30min)·11/h (last 10min) — **dropping trend**. Remaining≈377 files. ETA at 39/h→~9.7h→~16:30 Sun Dec 6. Monday deadline met.
-> **429 STORM**: gw_proxy 9100 last 500 lines: 483 are 429 (96.6%). Usage log shows ~200 successful req per 10min window (down from ~1000 before 23:10). Retries w/ 20-30s sleep (retry 1) then 0s (retries 2-5) eventually succeed. Per-key rate limit confirmed. All 8 arms share port 9100. Maintaining L1(8 arms×1 worker). Per-arm proxy (9100-9108) won't help (same key = same rate limit).
+> **Throughput**: ~60/h (16 instances in 16 min, 07:04 vs 06:48). Remaining=296. ETA ~5h→~12:00 Sun Dec 6. Monday deadline met.
+> **429 STORM**: gw_proxy 9100: 98.8% of log lines are 429, BUT usage log shows 5973 successful requests in last 60min (~100/min). Retries absorb 429s. Per-key rate limit confirmed. All 8 arms share port 9100. Maintaining L1(8 arms×1 worker).
 > **arm2 premature eval (FIXED)**: old watcher triggered eval at 23:07-23:16 (before 05:54 race fix). New watcher requires merged_file_exists → no false evals since 05:54 fix.
 > **watcher**: PID3285078 running (fixed; auto-evals stopped arms serially via merged-file signal).
 > **stop_arms_loop**: PID1959943 running (polls every 60s, auto-stops arms at 100 done + merges predictions).
 > **Sentinel HEALTHY**: loop PID3395129·gw_proxy 9090+9100 UP·health.jsonl every 60s·fail_count=0·breaker_trips=0·loop_count=1.
 > **PLAN**: ①stop_arms_loop auto-stops arms at 100 ②watcher auto-evals stopped arms ③9×1×100 ablation report when all done ④If time→9×1×200.
-> **System health**: load 38.85/224✅·mem avail 1375G✅·shm 2%✅·disk /nas_train 89%(25T free)⚠️monitor·All nice19. pretrain running on .12 (iter 410920, 58.7%).
-> **next wake**: monitor arm progress·check arms reaching 100→merged→watcher evals·monitor 429 rate & throughput trend & disk — WAITING=0
+> **System health**: load 25.55/224✅·mem avail 1220G✅·shm 2%✅·disk /nas_train 89%(25T free)⚠️monitor·All nice19.
+> **next wake**: monitor arm progress·check arms reaching 100→merged→watcher evals·monitor 429 rate & throughput & disk — WAITING=0
 
 > 📦 06:33+06:22心跳已归档 → daily-memories-harness/2026-12-06.md
 
