@@ -1,5 +1,13 @@
 WAITING: 1
 
+> 🚀 wake#1807 2026-12-06 03:3x · **🔵 P0 retrain 训练中（step 550/10006·8.36s/step·ETA~22.0h·loss 收敛良好）**：
+> **PID3565526 alive**（Rl state·01:20:48 wall·GPU6 13403MiB 31%util）。日志 `/tmp/p0_retrain_local2_20261206.log`。
+> **训练进度**：step550 loss=0.0119 avg10=0.0044（健康·持续收敛·avg10 新低）。8.36s/step 稳定。
+> **ETA**：(10006−550)×8.36s ≈ 22.0h。load avg 仍高（pretrain 双机16卡饱和）。
+> **⚠️ 待办**：训练完成后**恢复 `sft_train_data/sft_cot.jsonl`**（从 `.bak`·bak=2959850B / 当前=2519586B /tmp 路径版）。
+> **下一步**：① 下轮查 log step 进度；② 训练完成 → `python stage3_p3_tool.py --stage eval --port 30007 --n-runs 3 --gpu 6`；③ 恢复 sft_cot.jsonl.bak。
+> **git**：本轮仅提交 MEMORY + daily。**WAITING: 1**（P0 retrain 后台跑·poll）。
+
 > 🚀 wake#1806 2026-12-06 03:2x · **🔵 P0 retrain 训练中（step 450/10006·8.37s/step·ETA~22.2h·loss 收敛良好）**：
 > **PID3565526 alive**（Rl state·4431s wall·GPU6 13403MiB 31%util）。日志 `/tmp/p0_retrain_local2_20261206.log`。
 > **训练进度**：step450 loss=0.0129 avg10=0.0083（健康·持续收敛·avg10 新低）。8.37s/step 稳定。
