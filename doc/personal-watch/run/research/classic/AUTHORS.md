@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-05 18:0x · r349）**：作者 **604** 人（编号最大 **604**）· X 已核验 **225**（本轮 **+1**：`@AndreaBanino`〔`x.com/AndreaBanino` `200`，`og:title`=`Andrea Banino (@AndreaBanino) on X`，bio=`I work at @DeepMind, I'm a machine learning researcher working on artificial general intelligence...` ⇒ 姓名 + 机构一致〕；Charles Blundell 的 `@charlesblundell` 虽 `200` 但仅 8 followers、无机构 bio ⇒ **待核不认定**；Tim Salimans 的 `x.com/tim_salimans` 实测 **404**、个人站点 `timsalimans.com` `000`/GitHub Pages `Site not found` ⇒ **未找到 X，不猜**）· 已发信 **271**（台账 #1–#271；本轮 **+1**：#271 Andrea Banino 意大利语问候 + 英文正文〔PonderNet `2107.05407`，B 轨 **#639**，一作，A 级 PDF 明文 `abanino@deepmind.com`，199 词，`SENT OK 18:02:29`〕；今日 **10/12**；Tim Salimans 已于 #137〔CFG `2207.12598`〕发过 ⇒ 同作者 ≤1，本论文不再发）· 实质回信 **9 封 / 8 位作者**（送达口径 9/249 ≈3.61%；IMAP 只读 INBOX **93**，`SINCE 04-Dec-2026` = **12**：已知 #82 退信 + 阿里云备案 + Supervisely/Ollama 两封营销 + 8 封 GitHub CI 通知〔`notifications@github.com`，非回信、非退信〕⇒ **0 新实质回信、0 新退信**；退信 **18**；累计 实质9+自动1+退信18+无应答32+未到期211=271 ✔）· 本轮新增 3 人（Andrea Banino / Charles Blundell / Tim Salimans）
 > **当前计数（2026-12-05 15:0x · r348）**：作者 **601** 人（编号最大 **601**）· X 已核验 **224**（本轮 **+2**：`@mli65`〔`x.com/mli65` `200`，`og:title`=`Mu Li (@mli65) on X`，`og:description`=`Cofounder of BosonAI` ⇒ 姓名 + 履历一致〕+ `@yeewhye`〔`x.com/yeewhye` `200`，`og:title`=`Yee Whye Teh (@yeewhye) on X`，`og:description`=`Professor at @OxCSML, @oxfordstats and Research Director at @GoogleDeepMind` ⇒ 姓名 + 机构一致〕；Sangdoo Yun 未找到 X〔主页无 X 外链，不猜〕；`@AKosiorek` 经核为他人「Aneta」⇒ Adam Kosiorek 不认定、不猜）· 已发信 **270**（台账 #1–#270；本轮 **+1**：#270 Sangdoo Yun 한국어 全文〔CutMix `1905.04899`，B 轨 #638，一作，A 级 `oodgnas@gmail.com`〔本人主页明文〕，Hangul 253자，`SENT OK 15:02:05`〕；今日 **9/12**）· 实质回信 **9 封 / 8 位作者**（送达口径 9/249 ≈3.61%；IMAP 只读 INBOX **93**，`SINCE 04-Dec-2026` = **12**：已知 #82 退信 + 阿里云备案 + Supervisely/Ollama 两封营销 + 8 封 GitHub CI 通知〔`notifications@github.com`，非回信、非退信〕⇒ **0 新实质回信、0 新退信**；退信 **18**；累计 实质9+自动1+退信18+无应答32+未到期210=270 ✔）· 本轮新增 3 人（Mu Li / Yee Whye Teh / Sangdoo Yun）
 > **当前计数（前一 · 2026-12-05 12:0x · r347）**：作者 **598** 人（编号最大 **598**）· X 已核验 **222**（本轮 **+2**：`@JiankangDeng`〔`x.com/JiankangDeng` `200`，`og:title`=`Jiankang Deng (@JiankangDeng) on X`，bio=`Assistant Professor at Imperial College London, specializing in computer vision...` ⇒ 姓名/机构/领域三重一致〕+ `@smolix`〔`x.com/smolix` `200`，`og:title`=`Alex Smola (@smolix) on X`，bio=`AI for humans... AutoML... learn ML...` ⇒ 姓名 + 领域/履历一致〕；Stefanos Zafeiriou 未找到 X〔`@Zafeiriou` 经核为他人「Lena」、`@StefanosZafeiriou` 404 ⇒ 不猜〕）· 已发信 **269**（台账 #1–#269；本轮 **+2**：#268 Jiankang Deng 中文全文〔ArcFace `1801.07698`，B 轨 #633，一作，A 级 `j.deng16@imperial.ac.uk`，`SENT OK 12:03:16`〕+ #269 Ruslan Salakhutdinov 英文正文〔Deep Sets `1703.06114`，B 轨 #635，共同作者，A 级 `rsalakhu@cs.cmu.edu`，`SENT OK 12:03:18`〕；今日 **8/12**）· 实质回信 **9 封 / 8 位作者**（送达口径 9/249 ≈3.61%；IMAP 只读 INBOX **93**，`SINCE 04-Dec-2026` = **12**：已知 #82 退信 + 阿里云备案 + Supervisely/Ollama 两封营销 + 8 封 GitHub CI 通知〔`notifications@github.com`，非回信、非退信〕⇒ **0 新实质回信、0 新退信**；退信 **18**；累计 实质9+自动1+退信18+无应答32+未到期209=269 ✔）· 本轮新增 3 人（Jiankang Deng / Stefanos Zafeiriou / Alexander Smola）
 > **当前计数（2026-12-05 09:0x · r346）**：作者 **595** 人（编号最大 **595**）· X 已核验 **220**（本轮 **+0**：新入表 Kilian Weinberger / Rafael Müller / Simon Kornblith 均未读到强绑定本人 X 外链或 X 404 ⇒ 记「未找到 X」/「待核」，不猜；`@rafaelmuller_` 仅名称匹配 + bio `MS` 无机构佐证 ⇒ 待核不计入）· 已发信 **267**（台账 #1–#267；本轮 **+1**：#267 Kilian Weinberger 德文问候 + 英文正文〔Stochastic Depth `1603.09382`，B 轨 #630，末位资深作者 / Cornell，A 级 `kilian@cornell.edu`〔本人主页明文 `kilian () cornell.edu`〕，`SENT OK 09:02:49`〕；今日 **6/12**）· 实质回信 **9 封 / 8 位作者**（送达口径 9/249 ≈3.61%；IMAP 只读 INBOX **93**，`SINCE 04-Dec-2026` = **12**：已知 #82 退信 + 阿里云备案 + Supervisely/Ollama 两封营销 + 8 封 GitHub CI 通知〔`notifications@github.com`，非回信、非退信〕⇒ **0 新实质回信、0 新退信**；退信 **18**；累计 实质9+自动1+退信18+无应答32+未到期207=267 ✔）· 本轮新增 3 人（Kilian Weinberger / Rafael Müller / Simon Kornblith）
@@ -8334,3 +8335,42 @@
 | X 账号 | 未找到 X（主页无 X 外链；不猜） |
 | 状态 | **已发信**（#270，2026-12-05 15:02:05，한국어 全文 ≈ Hangul 253자，`SENT OK`） |
 | 备注 | 视觉数据增广 / 检测分割 / 高效视觉模型。价值点：区域混样增强对视觉塔小数据微调有直接借鉴；serves **vision / data / pretrain**。 |
+
+### 602. Andrea Banino
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Andrea Banino（意大利姓名族属 ⇒ 发信用**意大利语称谓问候 + 英文正文**） |
+| 机构 | **Google DeepMind**（London, UK；machine learning researcher） |
+| 代表论文 | **PonderNet: Learning to Ponder**（`2107.05407`，B 轨 **#639**，共同一作，8th ICML Workshop on AutoML 2021） |
+| 邮箱 | **abanino@deepmind.com**（A 级：论文 PDF 首页明文，2026-12-05 从 `p_2107.05407.pdf` 逐字提取；`@deepmind.com` 为 2021 域名） |
+| 主页 | 未定位个人主页（DeepMind 团队页无个人明文邮箱；不猜） |
+| X 账号 | **@AndreaBanino**（`x.com/AndreaBanino` 经代理 `200`；`og:title`=`Andrea Banino (@AndreaBanino) on X`；bio=`I work at @DeepMind, I'm a machine learning researcher working on artificial general intelligence. I also want to understand how our brain works.` ⇒ 姓名 + 机构一致） |
+| 状态 | **已发信**（#271，2026-12-05 18:02:29，意大利语问候 + 英文正文 199 词，`SENT OK`） |
+| 备注 | 自适应计算 / 记忆与海马体 / 神经科学启发 AI。价值点：PonderNet 的按难度调节计算对 EDA agent 的「步数分配」与弃权信号有直接借鉴；serves **pretrain / harness / posttrain**。 |
+
+### 603. Charles Blundell
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Charles Blundell（英文姓名族属 ⇒ 英文信） |
+| 机构 | **Google DeepMind**（London, UK） |
+| 代表论文 | **PonderNet: Learning to Ponder**（`2107.05407`，B 轨 **#639**，末位作者，8th ICML Workshop on AutoML 2021） |
+| 邮箱 | **cblundell@deepmind.com**（A 级：论文 PDF 首页明文，2026-12-05 提取；同论文已发一作 Banino ⇒ 本论文只建档不发） |
+| 主页 | 未定位个人主页（`charlesblundell.com` 经代理 `000`；不猜） |
+| X 账号 | **待核不认定**（`x.com/charlesblundell` 返回 `200`、`og:title`=`charles blundell (@charlesblundell) on X`，但仅 **8 followers**、无机构 bio ⇒ 无法强绑定 DeepMind 的 Charles Blundell，**不计数**） |
+| 状态 | **待跟踪**（X 待核；有 A 级邮箱但同论文 ≤1 ⇒ 本窗不发信） |
+| 备注 | 贝叶斯深度学习 / 记忆与持续学习 / 生成模型。价值点：与 PonderNet 同源，条件计算与记忆机制对 agent 长期任务有参考；serves **pretrain / posttrain**。 |
+
+### 604. Tim Salimans
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Tim Salimans（荷兰姓名族属 ⇒ 未来发信优先荷兰语称谓问候 + 英文正文） |
+| 机构 | **OpenAI**（Weight Normalization 发表时；CFG 论文时为 Google Brain / DeepMind） |
+| 代表论文 | **Weight Normalization**（`1602.07868`，B 轨 **#640**，一作，NIPS 2016）· 相关：Classifier-Free Guidance（`2207.12598`，B 轨 #335，二作） |
+| 邮箱 | `tim@openai.com`（论文 PDF 明文，2016 域名，**疑已过期、不据此重发**）；`salimans@google.com` 为 #137 发信旧址 |
+| 主页 | `timsalimans.com` 经代理 `000`、无公开邮箱页 ⇒ 未找到当前主页 |
+| X 账号 | **未找到 X**（`x.com/tim_salimans` 实测 **404**；不猜其他 handle） |
+| 状态 | **已发信**（**#137**，2026-12-05 09:05:29，CFG `2207.12598`，荷兰语问候 + 英文 189 词，`SENT OK`；同作者 ≤1 ⇒ 本论文不再发） |
+| 备注 | 生成模型 / 扩散与 CFG / 优化与参数化。价值点：weight norm 与 CFG 分别对预训练优化和多模态条件生成有借鉴；serves **pretrain / vision**。 |
