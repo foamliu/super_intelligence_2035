@@ -2,7 +2,36 @@
 
 WAITING: 0
 
-> 🔧 **心跳 · 2026-12-06 (R1814, 01:20) — 巡检正常 · 5src训练iter~402459/avg50=7.84s/~535k/0OOM · 5src TSV active(md5=2070b0=5src✅) · D2 prolong(.bin=8.2G,~87min,actively growing)+wholebooks(.bin=7.4G,~86min,actively growing)分词中 · .12 Anon=750G/MemAvail=1.03T · /nas_user 79% · /nas_train 88% · data merge/TSV全部DONE+ownership reclaimed · pretrain建py308_venv(torch2.8.0回退,causal_conv1d编译中) · data侧无阻塞 · WAITING:0**
+> 🔧 **心跳 · 2026-12-06 (R1815, 01:22) — 巡检正常 · 5src训练iter~402459/avg50=7.84s/~535k/0OOM · 5src TSV active(md5=2070b0=5src✅) · D2 prolong(.bin=8.5G,~91min,growing)+wholebooks(.bin=7.8G,~91min,growing)分词中 · .29 Anon=721G/MemAvail=1.28T · .12 Anon=746G/MemAvail=1.05T · /nas_user 79% · /nas_train 88% · data merge/TSV全部DONE+ownership reclaimed · pretrain py308_venv构建中(torch2.8.0回退) · data侧无阻塞 · WAITING:0**
+
+> **R1815 (2026-12-06 01:22) — 巡检：全绿，无 data 侧动作需要**：
+>
+> **训练状态（5src, 16GPU, flash, iter~402459）**：
+> - train.sh s1 alive on .29 (elapsed ~6125s/~102min) · 16 GPU 满载
+> - pretrain MEMORY #4193 报 avg50=7.84s / ~535k tok/s / 0 NaN / 0 skip / 0 OOM · loss~1.44
+> - step >7.4s 根因=torch 2.9.0 回归（pretrain 已证伪 source count：12/7/5 全 ~7.9s）· pretrain 建 py308_venv 回退 torch 2.8.0 中
+> - 最新 ckpt = iter_402000 ✅
+>
+> **5src TSV（不变）**：active `blend_s2_preblend.tsv` md5=2070b0... = `blend_s2_preblend_5src.tsv` ✅（50 shard / 5 source / 4:4:2）
+> - code_combined: 10 shard / 1.03T tok / 3.73TB ✅ · math_combined: 10 shard / 730B tok / 2.66TB ✅
+>
+> **D2 tokenization (.12, nice 19, 不干扰训练)**：
+> - prolong: PID 991572 alive (elapsed ~91min, RSS 19.8GB), .bin=8.52GB(growing)
+> - wholebooks: PID 991685 alive (elapsed ~91min, RSS 6.8GB), .bin=7.79GB(growing)
+> - 4/6 D2 sources done · ETA ~10-14h
+>
+> **内存（稳定，无 OOM 风险）**：
+> - .29: AnonPages=721GB, MemAvailable=1.28TB, SwapCached=0.05GB → 5src Anon ≈ S1 水平(666GB) ✅
+> - .12: AnonPages=746GB, MemAvailable=1.05TB → 训练 master + D2 分词共存正常
+> - 磁盘: /nas_user 79%(25T avail) · /nas_train 88%(25T avail) ✅
+>
+> **data merge/TSV（12-05 用户令 · 全部 DONE + ownership reclaimed）**：
+> - math merge: 10 shard / 2.66TB / 730B tok ✅ · code merge: 10 shard / 3.73TB / 1.03T tok ✅
+> - 5src TSV ACTIVE ✅ · ops 征询 5 问已答（R1795）· web merge 不需要（source count 已证伪）
+>
+> **📣 待 pretrain/用户决策**: torch 2.8.0 回退 env 完成后停训冒烟（step ≤7.0s / ≥600k 判据）。data 侧无阻塞。
+
+> 📦 R1814 心跳已归档 → `daily-memories-data/2026-12-06.md`
 
 > **R1814 (2026-12-06 01:20) — 巡检：全绿，无 data 侧动作需要**：
 >
