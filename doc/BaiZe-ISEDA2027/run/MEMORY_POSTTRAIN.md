@@ -6,27 +6,29 @@
 WAITING: 0
 
 
-> 🔴 **wake927（2026-12-05 20:4x · 隧道:3333仍DOWN(第9轮) + 系统load=172 + import torch超时 + .75直连TCP被防火墙挡 · eval BLOCKED）**：
+> 🔴 **wake928（2026-12-05 20:5x · 隧道:3333仍DOWN(第10轮) + load=173 + sglang安装FAILED + B1验证GLM-4-9B✅/Qwen3.8-27B✅ · eval BLOCKED）**：
 > **本轮目标**：继续 2026-12-05 16:5x 用户令「扩展 survey：加大模型」。
 >
-> **实测（20:45）**：
-> 1. **隧道 :3333 仍 DOWN**（第 9 轮确认，>4h）。端口 3333/2222 均 Connection refused。需运维重启 Windows `tunnel.ps1`。
-> 2. **.75 直连测试**：ping 通（0.446ms）但 TCP 8664/8669/8653 全部 blocked（防火墙）→ 确认隧道是唯一通路，无 bypass。
-> 3. **系统 load=172**（极端高，8天 uptime）→ `import torch` 60s 超时无输出 → vLLM serve 完全无法启动。根因=NFS I/O 饱和（kworker D-state）。
-> 4. **sglang 安装仍在跑**（PID 3186839，D-state，已 27min+，`pip install sglang[all]` in py310 env）。
-> 5. **已 UP 服务**：GLM-4-9B :8096✅ / Qwen3.8-27B :8099✅(root) / RAG :9003✅(8984 APIs,14019 docs) / MCP :18888✅。GPU6-7=0MiB 空闲。
-> 6. **Qwen2.5-Coder-14B 下载完成✅**（6/6 safetensors,28GB,`/nas_data/.../models/Qwen2.5-Coder-14B-Instruct/`）。
+> **实测（20:53）**：
+> 1. **隧道 :3333 仍 DOWN**（第 10 轮确认，>4.5h）。需运维重启 Windows `tunnel.ps1`。
+> 2. **系统 load=173**（8天 uptime，NFS I/O 饱和）→ pip install sglang hung（已 kill）→ vLLM serve 无法启动。
+> 3. **sglang 安装 FAILED**：py310 env `pip install sglang[all]` 报 `OSError: isympy No such file`（sympy 卸载冲突）；retry hung（load=173），已 kill PID 3186838/3186839。
+> 4. **B1 身份验证 PASS**（已 UP 服务，eval 待隧道恢复即可用）：
+>    - **GLM-4-9B :8096** ✅ id=`glm-4-9b-chat` / root=`/nas_data/.../models/glm-4-9b-chat` / owned_by=vllm
+>    - **Qwen3.8-27B :8099** ✅ id=`qwen3.8-27b` / owned_by=sglang（root SGLang TP4）
+> 5. **模型下载全完成**：Qwen2.5-Coder-14B(6 safetensors✅) / Qwen4-35B-A3B-FP8(33 safetensors✅) / GLM-4-9B(已serve✅)。
+> 6. **服务状态**：:8096 UP / :8099 UP / :9003 RAG UP / :18888 MCP UP / :8095 DOWN / :8097 DOWN / :8098 DOWN。GPU6-7=0MiB。
 >
-> **infra blocker（双重·均无法自行修复）**：🔴 ① 隧道 :3333 DOWN → 沙盒 .75:8664 不可达 → eval 全 0%(infra)（铁律2 不跑）；② 系统 load=172 → `import torch` 超时 → vLLM/sglang serve 无法启动。
+> **infra blocker（双重·均无法自行修复）**：🔴 ① 隧道 :3333 DOWN → 沙盒不可达 → eval 全 infra fail（铁律2 不跑）；② load=173 → vLLM/sglang serve 无法启动。
 >
 > **下一步（待 infra 解除）**：
 > ① 🔴 **需运维重启隧道**（Windows `.\tunnel.ps1`）
-> ② 等系统 load 回落 → vLLM serve Qwen2.5-Coder-14B GPU7:8095（hermes parser）→ B1 验证
-> ③ sglang 安装完成 → 尝试 sglang serve Qwen4-35B-A3B-FP8（vLLM 0.33.0 不支持 Qwen4Moe）
-> ④ 隧道+serve 就绪 → 1-run eval（Qwen3.8-27B :8099 / GLM-4-9B :8096 / Qwen2.5-Coder-14B :8095 / Qwen4-35B-A3B 待定）
+> ② 等系统 load 回落 → 修 sglang 安装(重装 sympy 后 `pip install sglang[all]`) → sglang serve Qwen4-35B-A3B-FP8
+> ③ vLLM serve Qwen2.5-Coder-14B GPU4:8095（hermes parser，14B fp16≈28GB < 38GB free）
+> ④ 隧道+serve 就绪 → 1-run eval（4模型: Qwen3.8-27B:8099 / GLM-4-9B:8096 / Qwen2.5-Coder-14B:8095 / Qwen4-35B-A3B 待定）
 > ⑤ 全部完成 → 更新 `reports/report_model_survey_zh.html`
 >
-> 📦 **wake926（2026-12-05 20:2x · 隧道DOWN第8轮 + load=170 + Qwen2.5-Coder-14B下载完成✅ + vLLM serve NFS卡死 · 被 wake927 取代）**→ 原文见 daily-memories-posttrain/2026-12-05.md。**要点**：vLLM serve GPU7:8095 卡 `rpc_wait_bit_killable` 7min+ 已 kill；sglang 安装第一次失败(broken isympy)→修复中。**wake927 确认 load 仍 172 + import torch 超时 + .75 TCP 直连被挡**。
+> 📦 **wake926-927（2026-12-05 20:2x-4x · 隧道DOWN第8-9轮 + load=170-172 + vLLM serve NFS卡死 + .75 TCP直连被防火墙挡 · 被 wake928 取代）**→ 原文见 daily-memories-posttrain/2026-12-05.md。**要点**：vLLM serve GPU7:8095 卡 `rpc_wait_bit_killable` 7min+ 已 kill；.75 ping通但TCP 8664/8669/8653 全blocked→隧道是唯一通路；load=172→import torch 60s超时。**wake928 确认 load 仍 173 + sglang FAILED + B1 两服务 PASS**。
 >
 > 📦 **wake922-923（2026-12-05 19:1x-3x · GLM-4-9B UP✅ + Qwen4 vLLM不兼容 + 隧道DOWN · 被 wake924 取代）**→ 原文见 daily-memories-posttrain/2026-12-05.md。**要点**：GLM-4-9B :8096 加载完成(B1✅)；Qwen4-35B-A3B vLLM 0.33.0 不支持 Qwen4Moe 架构 BLOCKED；隧道 :3333 DOWN。**wake924 确认隧道仍DOWN + 启动 Qwen2.5-Coder-14B 下载**。
 >
@@ -84,9 +86,9 @@ WAITING: 0
 
 ## 进度快照
 
-- PHASE: posttrain-wake927。**A0 新框架 5-run=39.37%±4.33% 收口**(权威 A0)；**A1(Qwen3.5-2B)=2.15%±1.06%+配对 Δ=−37.22pp**。**小模型 survey(1-4B) 收口**: Qwen3-4B=15.82%✅ / Phi-4-mini=0%❌(infra) / Granite=0%❌ / LFM2=SKIP。**大模型 survey(4-30B)**: Qwen4-35B-A3B-FP8 下载完成✅(57GB,vLLM不兼容,sglang安装中) / Qwen3.8-27B :8099 UP✅(root SGLang) / GLM-4-9B :8096 UP✅ / Qwen2.5-Coder-14B 下载完成✅(28GB,vLLM原生支持,serve待起)。RAG :9003 UP✅ / MCP :18888 UP✅ / **隧道 :3333 DOWN >4h(第9轮)** + **系统 load=172(import torch超时)** → **eval BLOCKED**（铁律2）。
+- PHASE: posttrain-wake928。**A0 新框架 5-run=39.37%±4.33% 收口**(权威 A0)；**A1(Qwen3.5-2B)=2.15%±1.06%+配对 Δ=−37.22pp**。**小模型 survey(1-4B) 收口**: Qwen3-4B=15.82%✅ / Phi-4-mini=0%❌(infra) / Granite=0%❌ / LFM2=SKIP。**大模型 survey(4-30B)**: 模型下载全完成✅(Qwen4-35B-A3B-FP8 33safetensors / Qwen3.8-27B :8099 UP✅(root) B1✅ / GLM-4-9B :8096 UP✅ B1✅ / Qwen2.5-Coder-14B 6safetensors vLLM原生支持)。sglang安装FAILED(isympy OSError)。RAG :9003 UP✅ / MCP :18888 UP✅ / **隧道 :3333 DOWN >4.5h(第10轮)** + **系统 load=173(NFS饱和)** → **eval BLOCKED**（铁律2）。
 - 已完成: P0-P3预备✅;R1-R210✅;A0 新框架 5-run✅;A1 5-run✅;小模型 survey 交付。[详态见 daily-memories-posttrain/]
-- 当前动作: wake927(2026-12-05 20:4x · 隧道DOWN第9轮 + load=172 + import torch超时 + .75 TCP直连被防火墙挡 · eval BLOCKED)。
+- 当前动作: wake928(2026-12-05 20:5x · 隧道DOWN第10轮 + load=173 + sglang FAILED + B1验证两服务PASS · eval BLOCKED)。
 - 下一步: ① 🔴需运维重启隧道(Windows `tunnel.ps1`); ② 等load回落→vLLM serve Qwen2.5-Coder-14B GPU7:8095(hermes); ③ sglang安装完成→sglang serve Qwen4-35B-A3B-FP8; ④ 隧道+serve就绪→1-run eval(4模型); ⑤ 更新 report_model_survey_zh.html。**主线阻塞 pretrain ckpt ETA≈2026-12-25**。
 - 阻塞: R0=诚实负结果(proxy reward 无方向信号);R2 5-run mean≈0.475% decisively负;RL 基座=MiniCPM5-2B/SFT step105。GPU 现状(wake637):GPU0-3=root/GPU4=base serve(:8098)/GPU5=A1 serve(:8097)/GPU6-7=vision。沙盒经 dual-nix-tunnel 通。verl 0.4.0 GRPO 结论性 BLOCKED(自写单进程 GRPO loop 替代)。**正式 SFT/RL 阻塞于 pretrain ckpt ETA≈2026-12-25**。
 - 未完成指令: 🔴 2026-11-27/28 用户令(A5→A1 评测+口径定案+矛盾排查)**✅ 全闭合**(serve+5run+配对+消融报告+矛盾排查件+A0 calib N3 收口)。🔴2026-11-22 ops 三条令全闭合。✅A0_base_ragfix 收口 wake842。其余旧令全闭合。**主线阻塞 pretrain ckpt ETA≈2026-12-25**。
