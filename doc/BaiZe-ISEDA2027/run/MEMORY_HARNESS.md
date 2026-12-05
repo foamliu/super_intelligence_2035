@@ -112,10 +112,10 @@ WAITING: 0
 
 > ✅ **用户令 · 2026-11-29 08:2x — 跑完 r2 → 妥善保存 → 启动 r3** · ✅ 全闭环（r3 eval 8/8 DONE + 3run HTML + r3 tarball + git push 2 commits 00ff819a7f+402b23a1d4）
 >
-> **当前状态 2026-12-05 16:43（wake·L5 running 6 arms·0% 429·escalating to full 9）**
+> **当前状态 2026-12-05 16:45（wake·ALL 9 ARMS RUNNING·0% 429·full concurrency achieved）**
 > **🔴 00:00 deadline missed**：原 arm0(PID3956856 22:33启动) 跑到 ~01:xx 后死亡，overnight 3323 API 请求但 0 prediction 存活。15:41 重启(当前 PID994313)。
-> **Step0 gate PASSED**: 4/4 patch non-empty(100%)·429=0% in 30min → L2@16:25→L3@16:35→L4@16:40→L5@16:43(arm4+5 with 20s stagger)
-> ①**6 ARMS RUNNING**: arm0(PID994313·basic·low·4/500)·arm1(PID4184693·basic·medium·0/500)·arm2(PID712340·agentic·low·0/500)·arm3(PID1050411·agentic·medium·0/500)·arm4(PID1162219·policy·basic·low·0/500)·arm5(PID1191460·policy·basic·medium·0/500) ②**429=0%** since L2(90 total·0 new in 30+min)·gw_proxy:9100 shared by 6 arms ③**sentinel HEALTHY** ④**next wake**: L5 obs→if 429=0→L6(arm6+7)→L7(arm8) ASAP·check arm1-5 first predictions·if 429 appears→per-arm gw_proxy 9100-9108 ⑤**ETA**: 9×500=4500@5min/9arms≈42h·Monday tight — WAITING=0(6 arms async running)
+> **Step0 gate PASSED**: 4/4 patch non-empty(100%)·429=0% → L2@16:25→L3@16:35→L4@16:40→L5@16:43→L6@16:44→L7-9@16:45 (all 9 arms launched with 20s stagger)
+> ①**ALL 9 ARMS RUNNING**: arm0(basic·low·4/500)·arm1(basic·medium)·arm2(agentic·low)·arm3(agentic·medium)·arm4(policy·basic·low)·arm5(policy·basic·medium)·arm6(policy·agentic·low)·arm7(policy·agentic·medium)·arm8(cline-patched·basic·medium) ②**429=0%** since L2(90 total·0 new in 30+min)·gw_proxy:9100 shared by 9 arms ③**sentinel HEALTHY** ④**next wake**: monitor 9-arm stability·check 429·check arm1-8 first predictions·if 429 appears→per-arm gw_proxy 9100-9108·assess throughput & ETA for Monday ⑤**ETA**: 4500@5min/9arms≈42h·Monday tight·if 429 stays 0 and median<5min then feasible — WAITING=0(9 arms async running)
 
 > 📦 14:29/14:26/14:20/14:16/14:11/14:06/13:57/13:49/13:39/13:34/13:31/12:37/12:33/12:27/12:25/12:19/12:04/10:42/10:24/10:16/09:57/09:00/08:52/08:44/08:36/08:28/08:22/08:11/08:04/07:49/07:43/07:30/07:24/07:05/06:58/06:37/06:32/06:10/05:57/05:49/05:34/05:29/05:18/04:50/04:38/04:33/04:24/04:17/04:01/03:53/03:47/03:38/03:29/03:17/03:04/02:52/02:22/02:14/01:52/01:37/01:29/01:23/00:24/23:53/23:32/23:11/23:02/22:56/22:36/22:32/22:10/21:42/21:38/21:29/21:18/20:40/20:30/20:25/18:46/18:37/18:13/17:49/17:42/17:33/17:27/16:50/16:21/16:06/15:55/15:31/14:13/12:31/11:20/10:42/10:37/10:12 心跳已归档 → daily-memories-harness/2026-12-03.md + 2026-12-04.md（14:29 no-op心跳已并入归档，14:49为9-way ablation失败状态行）
 >
