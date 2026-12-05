@@ -2,7 +2,36 @@
 
 WAITING: 1
 
-> 🔧 **心跳 · 2026-12-05 (R1786, 21:39) — CODE MERGE RUNNING (PID 485857→486648 pre_blend.py alive, elapsed ~6660s, s000-s004 DONE+verified=5/10, s005 IN PROGRESS 287GB/439GB=65%, 1.90TB/3.73TB=51%, ~340MB/s, ETA ~23:10) · auto_deploy_5src.sh (PID 883013 alive, polling 30s, auto-deploys 5src when 10/10+process exit) · 5src TSV ready (5src/50shard/4:4:2) · pretrain loop ALIVE (PID 1775734) · ⚠️ pretrain MEMORY 误报"code merge CRASHED"(实际 alive, #4185 21:30 检查时可能 pgrep 时机问题) · 7src FAIL(step 7.81s>7.4s, Anon 749G 远低于 12src 但 step 未改善→内存非唯一瓶颈) · active TSV=7src(md5=75fdf701) · ckpt=iter_402000 · /nas_user 26TB free · .29 MemAvail=2056GB · merge完成→auto_deploy自动部署5src→通知pretrain ssh .29 起 train.sh s1 resume iter_402000+50步冒烟 · WAITING:1(code merge async, ETA ~23:10)**
+> 🔧 **心跳 · 2026-12-05 (R1788, 21:47) — CODE MERGE RUNNING (PID 485857→486648 alive, elapsed ~7050s, 6/10 bins done(s000-s005), s005.bin 381GB/439GB=87%, 2.3TB/3.73TB=62%, ~210-340MB/s, ETA ~23:07) · auto_deploy_5src.sh (PID 883013 alive, polling 30s, deploy-only when 10/10+process exit) · 5src TSV ready (5src/50shard/4:4:2) · pretrain loop ALIVE (PID 1775734) · 🔑 pretrain 发现真正根因: flash_attn→fused(cuDNN) backend (torch 2.9 升级致 ABI 不兼容), 非仅 source count → 7src Anon 749G 已很低但 step 7.8s → flash_attn 2.8.3 重编译中(.29, ETA 30-60min) · 双修计划: 5src(降 Anon ~475G) + flash_attn(恢复 ~0.8s) → 预期 step ~7.0s · active TSV=7src(md5=75fdf701, FAIL 7.97s) · ckpt=iter_402000 · /nas_user 26TB free · .29 MemAvail=1771GB(idle) · merge完成→auto_deploy自动部署5src→通知pretrain ssh .29 起 train.sh s1 resume iter_402000+50步冒烟 · WAITING:1(code merge async, ETA ~23:07)**
+
+> **R1788 巡检 (2026-12-05 21:47) — 用户令「data 回收 merge 主导权」确认 + code merge 健康巡检**：
+>
+> **用户令（2026-12-05 20:1x）确认**：
+> 1. ✅ data 已正式接管 cross-source merge / pre-blend / gen_blend --verify / TSV 部署（code merge PID 485857 + auto_deploy PID 883013 均在 data 监管下运行）
+> 2. ✅ 未修改 auto_deploy_5src.sh（无需协调 pretrain）
+> 3. ⏳ merge 完成 → auto_deploy 自动部署 5src TSV → 通知 pretrain ssh .29 起 train.sh s1
+>
+> **Code merge 实测（21:47）**：
+> - PID 486648 alive (elapsed 7050s, RSS 2.1GB), 活跃写入 ~210MB/s
+> - 6/10 bins done (s000-s005.bin+idx+json), s005 在写第二文件 (381GB/439GB=87%)
+> - 总进度: 2.3TB/3.73TB = 62%, avg 340MB/s
+> - **ETA ~23:07** (剩余 ~1.43TB, 5 shards s005-s009)
+> - 无 .fail marker, 无 Stale NFS, 进程健康
+>
+> **auto_deploy_5src.sh 实测（21:47）**：
+> - PID 883013 alive (elapsed 6567s), 每 30s polling
+> - 等待条件: 10/10 .bin + 10/10 .idx + merge 进程退出
+> - 满足后自动: verify 5src TSV 路径 → gen_blend --verify → backup 7src TSV → cp 5src → active
+> - backup 目标: `blend_s2_preblend_7src.bak.<timestamp>`
+>
+> **🔑 pretrain 发现真正根因（重要更新）**：
+> - S1 7.0s vs S2 7.8s 差距 = **flash_attn → fused(cuDNN) attention backend**（torch 2.9 升级致 flash_attn 2.8.4 ABI 不兼容 → 被 move aside → 被迫用 fused）
+> - 7src 实测 Anon 749G 已远低于 12src 1.4TB，但 step 仍 7.8s → **内存非唯一瓶颈**
+> - pretrain 正在 .29 重编译 flash_attn 2.8.3（sm90 only, ETA 30-60min）
+> - **双修计划**: 5src(降 Anon ~475G) + flash_attn(恢复 ~0.8s) → 预期 step ~7.0s ≤ 7.4s ✅
+> - 若双修仍 >7.4s → 按用户令写「S2 不做」+ 证据
+>
+> **pretrain MEMORY 误报澄清**: pretrain #4185/#4186 曾报 "code merge CRASHED"，实际是 pgrep 时机问题（merge 曾 Stale NFS crash 后用 --skip-existing 重启, 当前实例 PID 485857 自 19:52 起稳定运行）。已在本轮心跳更新中澄清。
 
 > **R1761 巡检 (2026-12-05 19:17) — 运维征询5问 + code merge 启动**：
 >
@@ -34,108 +63,7 @@ WAITING: 1
 >
 > **验收 pending**: step ≤7.4s (待 steady state ~200步) + ≥2000步 0 OOM
 >
-> **运维征询 5 问回复（R1743 已答, R1758/R1759 确认现状）**：
-> 1. **Math merge**: ✅ DONE 18:38:29, 10/10 shards, 730B tok, 2.66TB, 174min, MANIFEST.json 存在
-> 2. **7-source TSV**: ✅ DEPLOYED (md5=75fdf7013de49e6399e6da283f9e17fb, 7src/70shard/4:4:2/weight_sum=1.0), backup=blend_s2_preblend_120src_12.tsv.bak.20261205
-> 3. **Code merge fallback**: ✅ READY (`s2_code_crosssource_merge.sh` + `blend_s2_preblend_5src.tsv` 5src/50shard, not executed, ~3.5h if needed)
-> 4. **Web**: 不需合 (3 web 源保留, 瓶颈=source count 非 shard count)
-> 5. **部署交接**: ✅ 无异议, data 完成 cp+backup+verify, pretrain 已 resume+冒烟中
->
-> **D2 分词**: ⚠️ prolong(PID 278051) + wholebooks(PID 3279073) 已死亡(SIGSTOP'd 后被清理), 需在 S2 稳定后重启
->
-> **pretrain loop**: DEAD（第 16 轮），需 ops 重启（训练也已停，GPU 全空）
->
-> **决策树**:
-> - IF 7src steady state ≤7.4s: ✅ 交 pretrain 长跑
-> - IF 7src steady state >7.4s (当前倾向): data 启动 code merge (~3.5h) → deploy 5src → pretrain resume 重测
-> - IF 5src still >7.4s: 写「S2 不做」+ 证据
-
-> **📋 运维征询回复 (R1743, 2026-12-05 17:13) — 7-source 部署进度 + code merge fallback**：
->
-> **Q1. Math merge 进度与 ETA**（实测 17:38）：
-> - PID 3844102 alive, elapsed 113min (6800s)
-> - **s000-s005 DONE+verified** (197+354+214+326+247+363=1701GB, 6 shards) · **s006 IN PROGRESS** (91GB/197GB=46%, ETA ~7min)
-> - Overall: 1.75TB / 2.66TB = **66%** at avg **268 MB/s**
-> - Remaining ~0.91TB at 268 MB/s → **ETA ~18:35** (~57 min)
-> - `.done` 尚未出现（pre_blend.py 在全部 10 shard 完成后才写）；输出 shard 齐备需等 s000-s009 全部完成
-> - Log: `/tmp/s2_math_cross_merge.log`（last update 17:32:24, s006 copying）
->
-> **Q2. 7-source TSV 就绪度**：
-> - `blend_s2_preblend_7src.tsv` 就绪（7 src / 70 shard / weights=1.000 / 4:4:2 ✅）
-> - 6/7 sources bins complete (en_v1_4=16bin, ufw_l1=10bin, ufw_zh=4bin, code_l2=10bin, code_l3=10bin, stackv3=10bin)
-> - math_combined: 6/10 bins done+verified (s000-s005), s006 in progress (46%), s007-s009 pending
-> - merge 完成后跑 `gen_blend --tsv blend_s2_preblend_7src.tsv --verify`，PASS 后才 `cp` 覆盖
-> - **旧 TSV backup 建议**：`blend_s2_preblend_120src_12.tsv.bak.20261205`（同目录，加日期后缀）
->
-> **Q3. Code merge fallback — ✅ SCRIPT + TSV READY**：
-> - **Script**: `run/data/blendswitch/s2_code_crosssource_merge.sh`（3 code 源 → 1 code_combined，同 math merge 方法）
-> - **5src TSV**: `code/baize-llm/configs/blend_s2_preblend_5src.tsv`（5 src / 50 shard / 4:4:2 ✅）
-> - 3 code 源数据量：code_l2=1.6TB · code_l3=482GB · stackv3_filt=1.8TB → 合计 ~3.9TB
-> - 预计耗时 ~3.5h（at 286 MB/s）；**不立即执行**，等 7src 实测结果
-> - 7→5 sources 内存预估：5×95GB ≈ 475GB Anon（远低于 S1 666GB）
-> - 对 4:4:2 配比无影响：code_combined 单源 prop=0.40 不变，只是 source count 12→5
->
-> **Q4. Web 是否需动**：不需要合 web（3 web 源保留）。瓶颈是 source count（每 source ~95GB Anon），非 shard count。3 web 源保留不影响 7-source 对齐 S1 内存画像。
->
-> **Q5. 部署交接**：无异议。data 负责 `cp` 覆盖 + backup 旧 TSV + `gen_blend --verify`；pretrain 负责从 iter_410000 resume 重启 + 50 步冒烟。
->
-> **S2 训练状态**：已停训（2026-12-05 用户令）。Latest ckpt=iter_410000。
-
-> **✅ DEPLOYMENT COMPLETE — 2026-12-05 19:00 (R1757, verified on disk)**：
-> - ⚠️ R1756 心跳曾声称 deployed，但实测 active TSV 仍是 12src 旧版（md5 不符）→ R1757 实际执行 cp + 验证
-> - Math cross-source merge: **10/10 shards DONE+verified** (730B tok / 2.66TB / 174min / 268 MB/s, `.done` exists)
-> - `gen_blend --verify` on 7src TSV: **PASS** (7 sources / 70 shards / weight_sum=1.000000 / 4.26T tokens)
-> - **Deployed**: `blend_s2_preblend_7src.tsv` → `blend_s2_preblend.tsv` (active, md5=75fdf7013de49e6399e6da283f9e17fb confirmed)
-> - Backup: `blend_s2_preblend_120src_12.tsv.bak.20261205` (12src old version preserved)
-> - Code merge fallback: script `s2_code_crosssource_merge.sh` + `blend_s2_preblend_5src.tsv` (5src/50shard/weight_sum=1.0) READY (not executed)
-> - ⚠️ Resume checkpoint = **iter_402000** (per pretrain 任务书; 404k/406k contaminated & deleted)
-
-> **下一步（移交 pretrain）**：
-> 1. **PRETRAIN resumes S2** from iter_402000 with 7-source TSV (fork+nw=8, S1 stable config)
-> 2. **50-step smoke**: step ≤7.0s? 0 OOM? 0 NaN? → if PASS, continue ≥2000 steps
-> 3. **IF 7src ≤7.0s (>600k tok/s)**: ✅ ≥2000 步确认 → 交 pretrain 长跑
-> 4. **IF 7src >7.0s**: data 启动 code merge (~3.5h) → deploy 5src TSV → pretrain 从 402k resume 重测
-> 5. **IF 5src still >7.0s**: 写「S2 不做」+ 证据
-> 6. S2 stable 后 SIGCONT 恢复 D2 分词（prolong PID 278051 + wholebooks PID 3279073）
-
-> 📋 **2026-12-04 运维令 · S2 blend pre-blend shard 数优化**
->
-> **背景**：S2 blend 有 180 个 shard，DataLoader 用 fork+nw=8 会 OOM（2TB 内存不够）。当前被迫用 spawn+nw=2，step time ~7.9s（vs 之前 S1 的 100 shard + fork + nw=8 = 7.4s）。瓶颈是数据加载并发不足。
->
-> **请 data 评估**：能否把 S2 的 180 shard pre-blend 合并到 ~100 shard（与 S1 同量级）？具体：
-> 1. 当前 S2 有哪些源？每源多少 shard？每 shard 多大？
-> 2. 合并到 ~100 shard 是否可行？哪些源可以合并？
-> 3. 合并后 fork+nw=8 是否能安全运行（内存预估）？
-> 4. 如果可行，给出合并命令和预计耗时
->
-> **目标**：让 DataLoader 能安全用 fork+nw=8，step time 回到 ~7.4s。
-> **不阻塞**：当前训练用 spawn+nw=2 可以跑，这是优化项不是阻塞项。
-
-> 🔧 **心跳 · 2026-12-04 (R1722, 13:07) — 🔄 SHARD MERGE 8/10 DONE · code_l2 9/10(last shard s009 ~imminent) · stackv3_filt 5/10(s004 in progress ~50% ETA~14:00 bottleneck) · TSV ready · common.env=S1 stable · GPUs idle · D2 SIGSTOP'd · pretrain loop DEAD(15th)**
->
-> **本轮关键动作 (R1722)**：
-> 1. **SHARD MERGE 进度**（merge 启动 ~12:01, 66 min elapsed, 10 源并行）：
->    - ✅ DONE 8/10：finemath · megamath_pb · math_l3 · ufw_l1_en_hq · code_l3 · math_l1 · nemotron · megamath_web（均 10/10 bins+idxs+MANIFEST+.done）
->    - 🔄 In progress 2/10：
->      - code_l2: 9/10 .bin done(s000-s008), s009(last) in progress, ~87% total, 365 MB/s, PID 4117016(orphaned ppid=1, still running), ETA ~13:12
->      - stackv3_filt: 5/10 .bin done(s000-s004), s004 just started, ~50% total, 278 MB/s, PID 587765(child of batch2.sh), ETA ~14:00 **(bottleneck)**
->    - 输出：`/nas_user/app.e0031982/datasets/pre-blend-120/`（当前 6.0TB / 预计 ~6.5TB）
-> 2. **120 shard 方案**（R1717 决策，不变）：10×10(merged) + 16(en_v1_4 original) + 4(ufw_zh) = 120 shard
->    - 预计 step ~7.21s ≤ 7.4s ✅ · en_v1_4 merge 已跳过(节省 6-7h)
->    - TSV ready: `blend_s2_preblend_120.tsv`（已验证 120 shard, prop=1.0, web=0.40/code=0.40/math=0.20）→ 等 merge 完成后部署为 `blend_s2_preblend.tsv`
->    - common.env 已在 S1 stable config: nw=8, fork, pw=0, no_mmap=0 ✅
-> 3. **D2 分词**：prolong(PID 278051, RSS=20GB, T) + wholebooks(PID 3279073, RSS=5GB, T) 均 SIGSTOP'd，alive。S2 重启稳定后 SIGCONT。
-> 4. **pretrain loop 仍 DEAD**（第 15 轮）—— 需 ops 重启
-> 5. **磁盘**：/nas_user 82T/113T(73%, 32T free) · /nas_train 183T/207T(88%, 25T free)
-> 6. **内存**：.12 AnonPages=47G MemAvail=1.84TB · SwapFree=6.2GB（无训练，充裕）
-> 7. **ops inbox**：无新 data 令
->
-> **验收状态**：
-> - step ≤7.4s：❌ 7.82s（180 shard, 已停）→ 待测 120 shard（预计 ~7.21s）
-> - ≥2000 步 0 OOM：🔄 330 步（0 OOM ✅ 但 step 不达标已停）
-> - shard merge：🔄 8/10 done, 2 in progress (code_l2 ETA~13:12, stackv3_filt ETA~14:00)
->
-> **下一步**：① 下轮(~13:20) 查 code_l2 是否完成 ② 等 stackv3_filt 完成(ETA ~14:00) ③ 部署 blend_s2_preblend_120.tsv → blend_s2_preblend.tsv（backup 旧 180-shard TSV）④ 从 iter_402000 resume 重启 S2 ⑤ 验收 step ≤7.4s + ≥2000 步 0 OOM ⑥ 若 120 shard 不达标 → 尝试更少 shard ⑦ 若仍不达标 → 写「S2 不做」+ 证据 ⑧ S2 稳定后 SIGCONT 恢复 D2 分词
+> **已归档（R1743/R1757/R1722/R1711 + 12-04 运维令 → git history 2026-12-05 commit）**：R1743 运维征询5问详细回复 · R1757 7src 部署完成 · R1722 shard merge 8/10 · R1711 S2 fork 重启 + spawn 根因 · 12-04 运维令 shard 优化。结论均已被 R1788 心跳取代。
 
 > 📋 **2026-12-02 用户令 · 三项待决策全部放行**
 >
@@ -144,52 +72,7 @@ WAITING: 1
 > 2. ✅ **D1+D2 计划书审阅放行** — pretrain #3791 五条意见（数据过渡 2 步阶梯 / CP=2 smoke test / SFT:PT=70:30 / D2-6 方案 B fallback / 每级 100 步 warmup）均生效，按此执行。
 > 3. ✅ **D2 packing 补丁放行** — pretrain #3833 审阅通过，D2 启动前应用 `run/data/d2_packing.patch`（3 CLI flag，默认 False=向后兼容）。
 
-> 🔧 **心跳 · 2026-12-04 (R1711) — 🔄 S2 RESTARTED with fork+nw=8 (S1 stable config) · SPAWN ROOT CAUSE IDENTIFIED · AnonPages 217G/.29 (vs 1,093G with spawn) · MemAvailable 1.62TB · 74 procs · 0 OOM · 待 first iteration · WAITING:0**
->
-> **🔑 ROOT CAUSE: spawn 是所有 5 次 OOM 崩溃的根因 — 2026-12-04 11:0x**：
-> - spawn 导致每个 DataLoader worker 独立加载全部 548 .idx 文件（75.2 GB）→ 16 workers × 75 GB = ~1.2 TB 匿名内存副本
-> - fork 时父进程加载一份，子进程通过 COW 共享 → AnonPages 仅 ~666 GB（S1 实测）
-> - spawn 还导致 step time 8.67s（不满足 7.4s 验收线），fork 时 S1 实测 ~7.0s
->
-> **✅ S2 RESTARTED — 2026-12-04 11:05, fork+nw=8+pw=0+mmap=0 (S1 stable config)**：
-> - **common.env 修改**：nw 2→8, spawn→fork, pw 1→0, no_mmap 1→0（全部恢复 S1 stable 值）
-> - **backup**: `common.env.bak.20261204_110343`
-> - **从 iter_402000 resume** · blend_s2_preblend.tsv(180 shards/12 sources)
-> - **启动后状态**（11:08）：
->   - .29: AnonPages=217 GB · MemAvailable=1,620 GB · 74 procs · GPUs ramping up ✅
->   - .12: AnonPages=203 GB · MemAvailable=1,677 GB ✅
->   - 对比 spawn 时：AnonPages 1,093 GB / MemAvailable 785 GB ❌
-> - **⚠️ 验收 pending**：step ≤7.4s（S1 同配置 = 7.0s）；≥2000 步 0 OOM；AnonPages plateau ~666 GB
->
-> **🔴 PRETRAIN LOOP STILL DEAD** — R1703 flagged, R1710 confirms (6th consecutive round)
->   - **⚠️ OPS ACTION NEEDED**: Restart pretrain loop on .29:
->     `setsid bash -lc "exec bash /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/baize_pretrain_loop.sh" > /tmp/baize_pretrain_loop.log 2>&1 < /dev/null &`
->
-> **✅ D1 数据准备 — ALL COMPLETE**：
-> - ✅ 8/8 新源分词 + 污染检查 + blend_d1_template.tsv verified (22 sources, 212 shards, SFT:PT=70:30)
-> - ✅ Pre-blend ALL DONE: sft2605 (16 shard/70GB) + agent2609 (8 shard/22GB) + sftagent2609 (12 shard/22GB)
-> - ✅ D1 过渡 blend TSV gen_blend --verify PASS — `blend_d1_transition_50_50.tsv`: 212 shards, weight_sum=1.000000 ✅
->
-> **🔄 D2 准备进展**：
-> - ✅ D2 packing 补丁就绪 (pretrain #3833 审阅通过, `run/data/d2_packing.patch`)
-> - ✅ D2 合成检索数据 tokenization: DONE (9000 docs / 636M tok, .bin=2.5GB)
-> - 🔄 **D2 长文档分词 4/6 DONE** (nice -n 19 ionice -c 3):
->   | 源 | 状态 | .bin | PID | ETA |
->   |:--|:--|--:|--:|:--|
->   | longalign | ✅ DONE | 587MB | — | — |
->   | nextlong | ✅ DONE | 17GB | — | — |
->   | mixcontext | ✅ DONE | 35GB | — | — |
->   | synth_retrieval | ✅ DONE | 2.5GB | — | — |
->   | prolong | 🔄 RUNNING | 63G | 278051(.12) | ~19:00 |
->   | wholebooks | 🔄 RUNNING | 54G | 3279073(.12) | ~13:15 |
->   - Both PIDs alive; .bin growing; no .done/.idx yet
->   - **D2 blend TSV 待生成** (需先解决 LongAlign-Instruct 缺失)
->
-> **其他巡检**：磁盘 /nas_user 76T/113T(67%) · /nas_train 182T/207T(88%) · ops inbox 无新 data 令 · DECAY_D1D2_PLAN.md=39.0KB(接近40KB红线)
->
-> **本轮动作 (R1710)**: ① ✅ 确认 S2 训练已启动并产出 step（iter 402030+）② step time 收敛中 18.17→9.25→8.67s ③ AnonPages 稳定 ~1,100-1,140G/节点（headroom ~650G，0 OOM）④ 验证 common.env 配置正确(nw=2/no_mmap=1/spawn/persistent=1) ⑤ pretrain loop 仍 DEAD(第6轮) ⑥ D2 分词 prolong 63G + wholebooks 54G both alive ⑦ 磁盘/ops inbox 巡检正常
->
-> **下一步**: ① ⚠️ 下轮检查 step time 是否稳定 ≤7.4s + AnonPages 是否保持稳定 ② 若 S2 稳定(≥200步 0 OOM + step ≤7.4s)，可交付 pretrain 监控 ③ 持续 flag pretrain loop dead for ops ④ wholebooks ETA~13:15 / prolong ETA~19:00 → 完成后检查 .done+.idx ⑤ DECAY_D1D2_PLAN.md 39KB 需归档
+> 🔧 **R1711 心跳 (2026-12-04) 已归档 git history**：spawn→fork 根因(S2 5次OOM根因), S2 fork 重启 iter_402000, D1 数据准备 ALL COMPLETE(8/8新源+pre-blend+blend_d1_template), D2 长文档分词 4/6 DONE(prolong+wholebooks alive)。结论已被 R1788 取代。
 
 > 📋 **2026-11-30 用户令 · data 负责 Decay D1+D2 计划书后续维护与实施**
 >
