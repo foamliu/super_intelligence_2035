@@ -4198,3 +4198,13 @@ WAITING: 0 · DEBT: 0 · r2199 LIVE-UPGRADE eval 轮 3 候选评估(0 改造, �
 ### > r2198 
 > r2198 流水原文见 daily_D_2026-12-05_r2198.md（r2198 造题轮 WvLauncherFixProduce-001 全green新case）
 
+
+
+### 归档批次 r2227-释体积
+
+> r2226 流水: LIVE-UPGRADE 复判轮(NA verdict 口径纠错, 详见 daily_D_2026-12-06_r2226.md). forge 空 + Lite-500 全收口 + 造题池枯竭 → 抽样复判 NA verdict. SpStimGen-001 措辞矛盾(引「同 SpiceDeckGen NA 模式」但 SpiceDeckGen=DONE r2202)触发复判. 关键差异: SpiceDeckGen assets 含完整晶体管网表(可注入 Level-1 模型真仿真), SpStimGen assets 仅 testbench wrapper(.inc 生产路径, 0 MOS)+byte-exact static(最严)→NA 确认. 修 TSV reason+round. .75 实测 OK(hfhds201+hspice+finesim), scan 仍 20261204(无新)→造题不可行. DEDUP 28 行闭合.
+
+> r2225 流水: LIVE-UPGRADE 实现轮 (PEND_IMPL 收口). r2224 probe 已证 feasible, 本轮实现 check_live + SPEC-FIX + live-neg + 3-way sync. 关键 debug: (1) .MODEL 注入位置——首版注入在 first X-call 处(落 .subckt invB 内), FineSim 不识别全局模型报"can't find model for mn2"; 修复=注入到文件顶部(top-level). (2) live-neg 首版 import ref gen_tb_stimulus_ref, 但 submit.zip 只含候选 .py, 提取后无法 import→static cond c FAIL; 修复=live-neg 改自包含(内联 parse/classify/emit 逻辑). (3) live-neg emit_tb 漏了 nibble/sel/other 的 .probe 循环, 致 FIFO_OVERFLOW(B-unique other 信号)不出现→static cond n FAIL; 修复=补齐 .probe 循环. (4) check.py __main__ CLI 旧版 check() 兼容包装吞掉 errors, 致 negative_selftest label 解析全 None; 修复=CLI 改调 check_static 打印 errs. A netlist 6 MOS 变体(nlvt/nrvt/nulvt/plvt/prvt/pulvt_ckt)全 4-pin, 同一 transform 注入成功, A deck FineSim Successfully Completed+iavg_vcc=-20.21 numeric(cond s PASS). live_upgrade_lite500_D.tsv 46 行 12 DONE/28 NA/2 NA_VISION/1 OPT/2 SKIP(原 EVAL_PEND_IMPL→DONE).
+
+> r2224 流水: LIVE-UPGRADE eval 轮. r2223 STOP-LOSS 结论"broader口径已复判完无遗漏"被本轮推翻——发现 78 条未评估 Lite-500 D case 中有漏网通病A候选 FifoTbStimGen-001. 逐条检查 38 条含 sim keyword 的未评估 case, 排除 Q&A/vision/pyAether/上游工具类, 锁定 FifoTbStimGen(deck 生成器, trace ran hspiceD sim, benchmark 简化成纯 regex). .75 probe: write_file 需 base64-encoded content(plain content 误判 base64 fail); X-call→M-call transform 处理 nlvt_ckt 6-pin(invB: D G B ? ? S) vs 4-pin(fbrBsub: D G S B) 变 pin-count; FineSim Successfully Completed + iavg_vcc numeric. SPEC-FIX: XI_ovf 7->6 net(remove Dout<15>). PEND_IMPL next round: check_live(job concluded+iavg_vcc numeric+cross-input A 6-model inject)+non-invasive wrap+live-neg+3-way sync. live_upgrade_lite500_D.tsv 45→46 行(11 DONE/28 NA/2 NA_VISION/1 OPT/2 SKIP/1 EVAL_PEND_IMPL/1 PEND_IMPL=FifoTbStimGen).
+
