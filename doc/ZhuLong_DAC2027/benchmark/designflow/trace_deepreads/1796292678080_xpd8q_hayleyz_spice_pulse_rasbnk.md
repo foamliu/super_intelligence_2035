@@ -24,3 +24,7 @@ SPICE netlist 语句分析 + schematic 联动（schematic kw 1589 说明大量�
 ## 备注
 - 该 session 在 eda_trace_20261206.log 出现但**不在任何 shard 台账**（r2007 cross-ref all-shard 验证）—— r2005/r2006 "0 fresh B-spice" 结论有误。
 - 路径坑：cline 新版 session 文件在子目录 `sessions/ID/ID.messages.json`（非扁平 `sessions/ID.messages.json`），trace 扫描记录的是扁平路径，peek 须用子目录形式。
+
+
+## r2008 合成收口 (DEBT resolved)
+full deepread done: 38msgs/22user/16assistant. 两意图: (1)PULSE 相位翻转(可造) (2)XOR debug(agent 未交付+生产路径不可达, 弃). 合成 EDA-Eval-DesignFlow-PulsePhaseFlipMeasProduce-001 (spice_sim L2.live, 12 conds, .75 HSPICE 端到端 PASS). ledger mark case 783rd.
