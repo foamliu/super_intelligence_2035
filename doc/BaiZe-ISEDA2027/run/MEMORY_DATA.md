@@ -2,9 +2,16 @@
 
 WAITING: 1
 
-> 🔧 **心跳 · 2026-12-05 (R1789, 22:02) — CODE MERGE RUNNING (PID 485857→486648 alive, 7/10 .bin done(s000-s006 writing 90GB), 2.42TB/3.73TB=65%, ~300MB/s, ETA ~23:28) · 🔧 FIXED auto_deploy bug: v1 missing --tok-root for gen_blend.py → killed v1(PID 883013) → launched v2(PID 1518181, fixed, polling 30s) · 5src TSV ready (5src/50shard/4:4:2) · pretrain 7src+flash_attn smoke RUNNING on .29 (PID 2353591 torchrun 8GPU, --attention-backend flash, 50 iters, still NCCL init at 22:02) · active TSV=7src(md5=75fdf701, FAIL 7.97s without flash_attn) · ckpt=iter_402000 · .29 MemAvail=1.87TB(idle, Anon 48GB) · merge完成→auto_deploy_v2自动部署5src→通知pretrain ssh .29 起 train.sh s1 resume iter_402000+50步冒烟 · WAITING:1(code merge async, ETA ~23:28)**
+> 🔧 **心跳 · 2026-12-05 (R1790, 22:08) — CODE MERGE RUNNING (PID 486648 alive, 7/10 .bin done, s006 writing 187GB/355GB≈53%, 2.42TB/3.73TB=65%, ~330MB/s, ETA ~23:26) · auto_deploy_v2 alive (PID 1518181, polling 30s, bins=7/10 idxs=6/10) · 5src TSV verified (5src/50shard/4:4:2, web=0.40/code=0.40/math=0.20) · pretrain flash_attn 2.8.3 recompiling on .29 (PID 1434894) · active TSV=7src · ckpt=iter_402000 · .12 MemAvail=1.9TB(healthy, Anon 9.5GB) · merge完成→auto_deploy_v2自动部署5src(backup 7src→cp 5src→gen_blend --verify)→通知pretrain ssh .29 起 train.sh s1 resume iter_402000+50步冒烟 · WAITING:1(code merge async, ETA ~23:26)**
 
-> **R1789 巡检 (2026-12-05 22:02) — 🔧 auto_deploy --tok-root bug FIX + code merge progress + pretrain smoke test observed**：
+> **R1790 巡检 (2026-12-05 22:08) — code merge healthy + auto_deploy v2 verified + 5src TSV verified**：
+>
+> **Code merge (22:08)**：PID 486648 alive (elapsed ~8280s, RSS 1.7GB), 7/10 .bin done (s000-s006), s006 writing at 187GB/355GB≈53%. avg ~330MB/s. Shard interval ~23min. **ETA ~23:26** (3 more shards). No .fail, process healthy.
+> **auto_deploy v2 (22:08)**：PID 1518181 alive (elapsed ~420s), polling 30s. Log shows bins=7/10 idxs=6/10. Script verified correct: Phase1 wait→Phase2 verify paths→Phase3 gen_blend --verify (--tok-root fixed)→Phase4 backup 7src→cp 5src→print pretrain instructions.
+> **5src TSV verified**：5 sources / 50 shards / 4:4:2 (web=0.40, code=0.40, math=0.20). code_combined path = pre-blend-120/code_combined (merging). math_combined path = pre-blend-120/math_combined (DONE, 10 shards, 2.66TB).
+> **Pretrain**：flash_attn 2.8.3 recompiling on .29 (PID 1434894). No active training. 16 GPU idle. ckpt iter_402000 intact.
+> **.12 memory**：MemAvailable 1.9TB, AnonPages 9.5GB, healthy.
+> **Next**：merge completes (~23:26) → auto_deploy_v2 auto-deploys 5src → notify pretrain ssh .29 restart train.sh s1.
 >
 > **🔧 CRITICAL FIX: auto_deploy_5src.sh v1 had bug (missing --tok-root for gen_blend.py)**：
 > - `auto_deploy_5src.sh:78` called `gen_blend.py --tsv ... --verify` but gen_blend.py requires `--tok-root` (argparse required=True)
