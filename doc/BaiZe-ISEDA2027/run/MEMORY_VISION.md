@@ -1,5 +1,13 @@
 WAITING: 0
 
+> 🚀 wake#1780 2026-12-05 22:1x · **🔵 P2 eval 运行中（server :30006 alive·eval 18/120 run1）**：
+> **发现**：wake#1779 的 eval PID3190736 已死（600s 超时未等到 server ready），但 VQA server PID3288799 **仍然存活且 healthy**（load_s=167.1·GPU6=4624MiB·`/health` 返回 ok）。server log 显示之前的 crash 是 torchvision import 错误（`operator torchvision::nms does not exist`），但 PID3288799 是后续成功启动的实例。
+> **行动**：重新启动 eval `stage3_p2_rank.py --stage eval --port 30006`（PID3298830）→ `_start_vqa_server` 检测到已有 ready server 直接复用 → eval 已开始，18/120 run1 全部 [ok]。
+> **速度**：~18s/题（含 VQA 推理 + check.py 判分）→ 3run×120题 ETA ~90min。
+> **准备**：已建 `p2_vs_p0_mcnemar.py`（P0 r=16 vs P2 r=64 per-question McNemar），eval 完成后直接 `python p2_vs_p0_mcnemar.py` 出结果。
+> **下轮计划**：① 查 `/tmp/p2_r64_eval_run2.log` 进度；② eval 完成 → `python p2_vs_p0_mcnemar.py` → 记录结果（正/负）；③ 更新报告 `report_waveform_vqa_bench_construction_zh.html` 追加 P2 节。
+> **git**：本轮提交 p2_vs_p0_mcnemar.py + MEMORY + daily。**WAITING: 0**（eval 后台跑·下轮查结果）。
+
 > 🚀 wake#1779 2026-12-05 20:1x · **🔵 P2 eval 后台启动中（NFS 缓慢但可用）**：
 > **NFS 状态**：`import torch` 耗时 109s（正常 <5s，wake#1778 时 >90s 超时）—— NFS 仍因 pretrain 双机16卡训练饱和，但**已可完成 import**（非完全挂死）。
 > **修复**：wake#1778 的 server crash 根因 = `LD_LIBRARY_PATH` 缺 cusparselt lib 路径（`libcusparseLt.so.0: cannot open shared object file`）。本轮补加 `/nas_data/.../nvidia/cusparselt/lib` 后重启。

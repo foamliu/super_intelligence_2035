@@ -393,7 +393,7 @@ def _stop_vqa_server(port):
         os.system(f"fuser -k {port}/tcp 2>/dev/null")
 
 
-def _vqa_query(server, image_path, question, max_tokens=256, timeout=120):
+def _vqa_query(server, image_path, question, max_tokens=256, timeout=300):
     with open(image_path, "rb") as f:
         b64 = base64.b64encode(f.read()).decode()
     body = json.dumps({
@@ -516,7 +516,7 @@ def stage_eval(port=30005, n_runs=3, gpu_id=6):
             print(f"\n{'='*60}")
             print(f"EVAL RUN {run_id}/{n_runs}")
             print(f"{'='*60}")
-            summary, scored = _run_eval(server_url, run_id, seed=42, n_workers=8)
+            summary, scored = _run_eval(server_url, run_id, seed=42, n_workers=1)
             all_summaries.append(summary)
             all_scored.append(scored)
             print(f"Run {run_id}: acc={summary['accuracy']} "
