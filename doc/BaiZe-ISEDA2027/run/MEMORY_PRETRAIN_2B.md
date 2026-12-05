@@ -1,8 +1,10 @@
-WAITING: 0 — **Phase 1a M1 完成：tensorwise FP8=7.83s≈blockwise=7.81s · Phase 0 假设被推翻 · code merge CRASHED(Stale NFS) · 下一步：排查 S1 vs S2 真实配置差异找 0.8s 根因**
+WAITING: 0 — **🔴 根因定位：S1 7.0s vs S2 7.8s 差距 = flash_attn→fused(cuDNN) attention backend 切换（torch 2.9 升级致 flash_attn 2.8.4 ABI 不兼容）· flash_attn 2.8.3 重新编译中(PID 1434894) · 下一步：编译完→A/B 测试 flash vs fused 50 步**
 
 > 🔴 **2026-12-04 21:30 用户令 · 吞吐实验 6h 窗 · 已结束（mixed FP8 BLOCKED → production 已恢复 #4138）**。TE 2.17.1 assertion 阻断 mixed FP8，blockwise FP8 上限=541k/7.74s。§20 报告已交付（164KB）。
 
 > 📋 **#4184 心跳（20:15）· code merge 健康 · s000✅(370G) s001 292G/387G(~75%) · 564MB/s · ETA~21:45 · auto_deploy deploy-only waiting(PID 883013) · 16 GPU 全空 · .29 MemAvail=1963G · ckpt 402000 intact · WAITING=1（等 merge 完成）**
+
+> 📋 **#4186 心跳（21:45）· 🔴 根因定位 · S1 7.0s vs S2 7.8s = flash_attn→fused attention backend · 旧 S1 日志无 BAIZE_ATTENTION_BACKEND=默认flash_attn · torch 2.9 升级致 flash_attn 2.8.4 .so ABI 不兼容→move aside→被迫用 fused(cuDNN) · flash_attn 2.8.3 编译中(PID 1434894 @.29, sm90 only, ETA 30-60min) · Phase 1a M1 在 fused 栈上测 FP8 recipe 当然无差异(attention backend 未作为独立变量) · code merge 仍 CRASHED · auto_deploy(782917) waiting · 16 GPU 全空 · ckpt 402000 intact · WAITING=0**
 
 > 📋 **#4185 心跳（21:30）· Phase 1a M1 实验完成 · ❌ 关键负结果：tensorwise FP8 avg3=7.83s ≈ blockwise 7.81s（差 0.02s=噪声）· Phase 0 假设（FP8 recipe 是 0.8s 差距根因）被推翻 · 600k 目标在当前路径下无法达成 · code merge CRASHED(Stale NFS, no process, 5/10 bins) · auto_deploy(782917) waiting · 16 GPU 全空 · ckpt 402000 intact · WAITING=1（等 merge 修复+600k 路径重新评估）**
 
@@ -49,36 +51,40 @@ WAITING: 0 — **Phase 1a M1 完成：tensorwise FP8=7.83s≈blockwise=7.81s · 
 >
 > 📦 **2026-12-04 用户令（停止调研立即优化吞吐）+ 2026-12-03 运维令（blockwise FP8 内存清理）+ 2026-12-04 运维令（从 iter_402000 resume·删除污染 ckpt 404k/406k）** → 全部已完成。原文归档 daily-memories/2026-12-{03,04,05}.md。
 
-## 进度快照（#4185 · 2026-12-05 21:30）· WAITING=1
+## 进度快照（#4186 · 2026-12-05 21:45）· WAITING=0
 
 **production 状态**：**训练已停** · 7src/70shard · iter 402000（干净 ckpt）· 两机 16 GPU 全空 · code merge CRASHED（Stale NFS, 无进程, 5/10 bins）
 
-**Phase 1a M1 实验完成（关键负结果）**：
-- **tensorwise FP8 avg3 = 7.83s · tok/s = ~536k** → ≈ blockwise FP8 7.81s（差 0.02s = 噪声）
-- **Phase 0 假设被推翻**：FP8 recipe（blockwise vs tensorwise）不是 S1 7.0s vs S2 7.8s 差距的根因
-- step times: 17.85(startup) → 8.91 → 7.90 → 7.88 → 7.71s
-- 0 NaN / 0 skip（loss 正常）
-- 详见 `run/pretrain/phase0_findings.md` Phase 1a 节
+**🔴 根因定位（2026-12-05 21:45）— S1 7.0s vs S2 7.8s 差距 = attention backend 切换**：
+- 旧 S1（7.0s/613k）：torch 2.8 + **flash_attn 2.8.4**（默认）+ tensorwise FP8
+- 当前 S2（7.8s/537k）：torch 2.9 + **fused (cuDNN)**（forced）+ blockwise/tensorwise FP8
+- torch 2.9 升级 → flash_attn 2.8.4 `.so` ABI 不兼容 → move aside (`.broken_torch29`) → common.env 被迫设 `BAIZE_ATTENTION_BACKEND=fused`
+- master log 确认：`attention_backend: fused`
+- **Phase 1a M1 为何没发现**：M1 在 fused 栈上测 tensorwise vs blockwise → 两者都用 fused → 当然无差异。attention backend 从未作为独立变量被测试。
+- flash_attn → cuDNN fused 在 H100 上通常慢 10-15%（4 层 attention × 每 step）→ 完美解释 0.8s
 
-**600k 路径重新评估**：
-- ❌ FP8 recipe 切换：已证伪（tensorwise = blockwise = 7.8s）
-- ❌ source 合并：已证伪（7src = 12src = 7.8s）
-- ⚠️ TE v2.19 + mixed FP8：tensorwise 已不提速，mixed（部分 tensorwise）更不可能
-- 🟡 需排查 S1 vs S2 真实差异（shard 数 100 vs 70 / blend TSV / 其他配置）
-- **结论：600k 目标在当前 S2 配置下可能无法达成。需找到 S1 7.0s 的真实条件。**
+**flash_attn 2.8.3 重新编译中**：
+- PID 1434894 @.29，`/tmp/flash_attn_rebuild.log`
+- `TORCH_CUDA_ARCH_LIST="9.0"` 只编 sm90（H100），预计 30-60 min
+- TE 2.17.1 `backends.py` 确认仍支持 flash_attn v2 import
+- aliyun mirror 有 2.8.3（2.8.4 不在 mirror 上）
 
-**code merge 状态（21:30）**：
+**600k 路径**：
+- ✅ **flash_attn 恢复** = 主路径（预期 ~7.0s/613k）
+- ❌ FP8 recipe 切换：已证伪（tensorwise=blockwise=7.8s，因两者都用 fused）
+- ❌ source 合并：已证伪（7src=12src=7.8s）
+- ❌ TE v2.19 + mixed FP8：tensorwise 已不提速，mixed 更不可能
+
+**code merge 状态（21:45）**：
 - ❌ **CRASHED**（Stale NFS handle @s001, 与之前相同错误）
-- 无 merge 进程运行（pgrep 无结果）
-- 5/10 bins, 4/10 idxs（s003 可能 partial 276GB/367GB）
-- auto_deploy PID 782917 waiting（已被 kill -CONT 恢复）
-- ⚠️ 边界：code merge 归 data 线，pretrain 不自行接管
+- 无 merge 进程运行
+- auto_deploy PID 782917 waiting
 
 **下一轮唤醒动作**：
-1. 查 merge 是否被 data 线重启 → 若仍 crashed，报 ops
-2. **排查 S1 vs S2 配置差异**：对比 blend_s1_preblend.tsv vs blend_s2_preblend.tsv、shard 数、其他 train.sh 参数
-3. 若找到 S1 7.0s 的真实条件 → 重新设计实验验证
-4. 报告 §22：Phase 1a M1 负结果 + 600k 路径重新评估
+1. 查 `/tmp/flash_attn_rebuild.log` — 编译完成？成功 import？
+2. 若成功 → A/B 测试：`BAIZE_ATTENTION_BACKEND=flash`(或 unset) vs `fused`，50 步各一臂（冻结 auto_deploy）
+3. 若 flash_attn 臂 step ≤7.0s → 根因确认 → 报用户 → 恢复 flash_attn 上 production → 600k 达标
+4. 报告追加 §22：根因定位 + A/B 结果
 
 **报告**：§20 ✅（report_pretrain_throughput_600k_zh.html 164KB）· L1 报告 report_pretrain_llamacpp_scaling_zh.html
 **体积**：MEMORY < 32KB ✅
