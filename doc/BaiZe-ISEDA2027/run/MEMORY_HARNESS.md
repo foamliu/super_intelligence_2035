@@ -112,16 +112,17 @@ WAITING: 0
 
 > ✅ **用户令 · 2026-11-29 08:2x — 跑完 r2 → 妥善保存 → 启动 r3** · ✅ 全闭环（r3 eval 8/8 DONE + 3run HTML + r3 tarball + git push 2 commits 00ff819a7f+402b23a1d4）
 >
-> **当前状态 2026-12-06 01:31（wake·589/900 done·329 patches·arm8 EVAL DONE 47/78=60.3%·arm2 EVAL RUNNING·7 arms predicting·ETA ~09:00 Sat）**
+> **当前状态 2026-12-06 01:43（wake·507/900 actual·306 patches·arm2+arm8 eval DONE·8 arms predicting·arm2 re-launched·ETA ~10:30 Sat）**
 > **用户令 20:1x 生效**: 优先级改为 9×1×100(=900)→9×1×200(=1800)→9×1×500(=4500)，逐级推进。当前目标=**9×1×100**。
-> **Progress (01:31)**: 589/900 done(329 patches). arm0=62(32p,11i)·arm1=45(25p,7i)·arm2=119(23p,87i)·arm3=48(27p,9i)·arm4=50(32p,7i)·arm5=55(26p,7i)·arm6=51(28p,7i)·arm7=50(29p,8i)·arm8=109(78p,10i). arm8+arm2 STOPPED. **arm8 eval DONE: 47 resolved/78=60.3% Pass@1** (0 infra). arm2 eval RUNNING(23 instances workers=8, started 01:30). 7 arms predicting, highest=arm0@62. Remaining for 9×1×100: 339 instances. ~45/h aggregate. ETA ~09:00 Sat. **FEASIBLE before Monday**.
-> **arm8 eval result**: eval_ablate_8_run1_cline-patched.json → resolved=47 failed=31 infra=0 n=78.
-> **Sentinel HEALTHY**: loop PID3395129 (ppid=1, single)·sentinel PID3263625 (ppid=1)·gw_proxy 9090+9100 both UP·health.jsonl every 60s·fail_count=0·breaker_trips=0.
-> **429**: 17/2000=0.85% in last 2000 requests (low). 46k+ total requests logged.
-> **9-way eval watcher**: PID1224098 alive (poll 90s). arm8 eval done 01:29. arm2 eval started 01:30. Will eval remaining 7 arms as they complete (serial).
-> **PLAN**: ①arm2 eval completes ②7 arms reach 100 done each→stop+merge+watcher evals ③9×1×100 ablation report ④If time→9×1×200.
-> **System health**: load 36/224·mem avail 1222G✅·shm 2%✅·disk 88%(25T free)✅. All nice19.
-> **next wake**: check arm2 eval result·monitor 7 arms progress·if arm reaches 100 done→stop+merge — WAITING=0
+> **Progress (01:43)**: 507/900 actual(306 patches). arm0=62(33p,0blk,rem38)·arm1=45(26p,0blk,rem55)·arm2=39(24p,80blk,rem61)·arm3=48(28p,0blk,rem52)·arm4=49(32p,1blk,rem51)·arm5=55(27p,0blk,rem45)·arm6=50(29p,1blk,rem50)·arm7=50(29p,0blk,rem50)·arm8=109(78p,0blk,rem0✅). Remaining=402. ~45/h. ETA ~10:30 Sat. **FEASIBLE before Monday**.
+> **arm2 RELAUNCHED (01:40)**: 80 blocked=git-fetch-timeout(transient proxy issue). Re-launched PID1904890. Proxy now healthy→git fetch should succeed. 477 pending but only need 61 more for 100 target.
+> **arm8 eval DONE**: resolved=47/78=60.3% Pass@1 (0 infra). arm2 eval DONE on 23 patches: 11/23=47.8% (will need RE-EVAL after arm2 produces more patches).
+> **Sentinel HEALTHY**: loop PID3395129·sentinel PID3263625·gw_proxy 9090+9100 both UP·fail_count=0·breaker_trips=0.
+> **429**: 0% in last 200 requests. Low.
+> **9-way eval watcher**: PID1224098 alive. arm2+arm8 eval done. Will eval remaining 7 arms as predict completes.
+> **PLAN**: ①Monitor 8 arms→stop each at 100 actual instances→manual merge_predictions ②Re-eval arm2 with more patches ③Eval remaining 7 arms via watcher ④9×1×100 ablation report ⑤If time→9×1×200.
+> **System health**: load 30/224·harness CPU ~103%·mem avail 1222G✅·shm 2%✅·disk 88%(25T free)✅. All nice19.
+> **next wake**: monitor arm progress·stop arms at 100 actual→merge+eval·check arm2 git-fetch success — WAITING=0
 
 > 📦 23:14/14:29/14:26/14:20/14:16/14:11/14:06/13:57/13:49/13:39/13:34/13:31/12:37/12:33/12:27/12:25/12:19/12:04/10:42/10:24/10:16/09:57/09:00/08:52/08:44/08:36/08:28/08:22/08:11/08:04/07:49/07:43/07:30/07:24/07:05/06:58/06:37/06:32/06:10/05:57/05:49/05:34/05:29/05:18/04:50/04:38/04:33/04:24/04:17/04:01/03:53/03:47/03:38/03:29/03:17/03:04/02:52/02:22/02:14/01:52/01:37/01:29/01:23/00:24/23:53/23:32/23:11/23:02/22:56/22:36/22:32/22:10/21:42/21:38/21:29/21:18/20:40/20:30/20:25/18:46/18:37/18:13/17:49/17:42/17:33/17:27/16:50/16:21/16:06/15:55/15:31/14:13/12:31/11:20/10:42/10:37/10:12 心跳已归档 → daily-memories-harness/2026-12-03.md + 2026-12-04.md + 2026-12-05.md
 >
