@@ -1,5 +1,13 @@
 WAITING: 0
 
+> 🚀 wake#1778 2026-12-05 20:0x · **🔴 P2 eval 仍 blocked：NFS 争用导致 `import torch` 挂死 >90s**：
+> **状态**：wake#1777 的 PID3105310 server 已死（ps 无此 PID·GPU6=0MiB）。其 eval log 显示 server ready(load_s=131.1) 但**全部 120 题 [ERR] pred=空**→ server 在首次推理时 crash，P2 eval 结果无效（infra 失败）。
+> **本轮尝试**：手动启动新 server（PID3161392·QWEN35_VQA_MODEL=/tmp/qwen35_2b_local·adapter=/tmp/sft_p2_r64_adapter·无 TRITON_INTERPRET）→ 模型权重从 /tmp 加载完成(Loading weights 100%)，但进程进入 `D(disk sleep)`·wchan=`rpc_wait_bit_killable`·**NFS RPC wait** → 9min 后 kill。进一步测试 `import torch` 本身超时 >90s（正常 <5s）。
+> **根因**：pretrain 双机 16 卡训练导致**共享 NFS 带宽饱和**；.17 上 conda env (`/nas_data/.../miniforge3/envs/py310`) 在 NFS 上 → 连 Python 库 import 都挂死。
+> **GPU 状态**：GPU6=0MiB free·GPU7=0MiB free·GPU0-3=sglang·GPU4-5=posttrain。:30001/:30003/:30006 全 DOWN。
+> **下轮计划**：① 重试 `import torch`（若 <30s 说明 NFS 缓解）→ 启 server → 跑 P2 eval；② NFS 仍 jammed → 考虑在 36.15 上跑 eval（独立 NFS·无 pretrain 争用）；③ P2 adapter 已在 /tmp/sft_p2_r64_adapter·模型在 /tmp/qwen35_2b_local·均可复用。
+> **git**：本轮仅提交 MEMORY + daily。**WAITING: 0**（infra blocker·非异步等待）。
+
 > 🚀 wake#1777 2026-12-05 19:0x · **🔴 P2 eval 0% 结果无效 + 修复 TRITON_INTERPRET bug + 服务器重启中**：
 > **发现**：wake#1776 启动的 :30006 VQA server (PID3066336) 设置了 `TRITON_INTERPRET=1`→ `fla` 库的 `l2norm_fwd_kernel()` 在 interpreter 模式不接受 `num_buffers_warp_spec` 参数 → **所有 360 次 VQA 请求返回 HTTP 500** → P2 eval `sft_p2_r64_3run_summary.json` 记录 0% **无效**（infra 失败·非能力结论）。
 > **修复1**：kill 旧 server → 重启新 server (PID3105310) **不带** `TRITON_INTERPRET=1`，模型从 `/tmp/qwen35_2b_local` + adapter 从 `/tmp/sft_p2_r64_adapter` 加载。启动 ~8min 后模型权重已加载到 GPU6(4587MiB)·但 PEFT 初始化仍卡 NFS RPC wait（pretrain 双机16卡训练导致 NFS 争用）。预计下轮唤醒时 server 应 ready。
