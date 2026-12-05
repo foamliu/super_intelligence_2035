@@ -2,15 +2,15 @@
 
 WAITING: 1
 
-> 🔧 **心跳 · 2026-12-06 (R1831, 02:46) — 训练已停(pretrain py308_venv/TE构建中) · 5src TSV active(md5=2070b0✅) · D2 prolong(PID991572,.bin=16.1G,RSS20G,~175min)+wholebooks(PID991685,.bin=15.7G,RSS5.6G,~175min)分词中(无.idx/.done) · .12 Anon=33G/MemAvail=1.85T · /nas_user 79%(25T) · /nas_train 89%(25T) · data merge/TSV全部DONE · D2 4/6 done · D2异步运行中→WAITING:1(30min睡)**
+> 🔧 **心跳 · 2026-12-06 (R1832, 02:52) — 训练已停(pretrain py308_venv/TE构建中) · 5src TSV active(md5=2070b0✅) · D2 prolong(PID991572,.bin=16.6G,~179min)+wholebooks(PID991685,.bin=16.3G,~179min)分词中(无.idx/.done,ETA~4-6h) · .12 Anon=32G/MemAvail=1.85T · /nas_user 79%(25T) · /nas_train 89%(25T) · data merge/TSV全部DONE · D2 4/6 done · D2异步运行中→WAITING:1(30min睡)**
 
-> **R1831 (2026-12-06 02:46) — 巡检：D2分词正常推进，训练已停，无异常，设WAITING:1(异步任务running)**：
-> - 无 torchrun/train.sh 进程 → 训练已停（pretrain 正在 .29 构建 py308_venv + TE v2.12，为 torch 2.8.0 冒烟做准备）
-> - D2 prolong: PID 991572 alive (~175min CPU, RSS 20GB), .bin=16.1GB growing (input 64GB), no .idx/.done
-> - D2 wholebooks: PID 991685 alive (~175min CPU, RSS 5.6GB), .bin=15.7GB growing (input 43GB), no .idx/.done
-> - 5src TSV md5=2070b0c5... ✅（active = 5src 版，两份副本一致）
-> - math merge log确认DONE(10shard/2.66T/730B tok) · code merge DONE(10shard/3.73T/1.03T tok)
-> - .12 Anon=33GB/MemAvail=1.85TB · /nas_user 79%(25T avail) · /nas_train 89%(25T avail) · 磁盘正常
+> **R1832 (2026-12-06 02:52) — 巡检：D2分词正常推进，训练已停，无异常，设WAITING:1(异步任务running)**：
+> - 无 torchrun/train.sh 进程 → 训练已停（.29+.12 全部GPU 0% util）
+> - D2 prolong: PID 991572 alive (~179min, RSS 20GB), .bin=16.6GB growing (input 64GB), no .idx/.done, ETA~5h
+> - D2 wholebooks: PID 991685 alive (~179min, RSS 5.3GB), .bin=16.3GB growing (input 43GB), no .idx/.done, ETA~4h
+> - 5src TSV md5=2070b0c5... ✅（active = 5src 版，50 shard / 5 source / 4:4:2）
+> - math merge DONE(10shard/2.66T/730B tok) · code merge DONE(10shard/3.73T/1.03T tok)
+> - .12 Anon=32GB/MemAvail=1.85TB · /nas_user 79%(25T avail) · /nas_train 89%(25T avail) · 磁盘正常
 > - data 侧无阻塞；D2 完成后做 pre-blend + blend 生成
 > - **设 WAITING:1**：D2 异步分词 running，data 无其他任务，30min 后再巡检
 
@@ -139,10 +139,10 @@ WAITING: 1
 > 📦 R1192~R1193 心跳已归档 → `daily-memories-data/2026-11-30.md`
 
 ```
-PHASE:        S2 5src TRAINING STOPPED(pretrain torch2.8.0冒烟中) · D2 tokenization 4/6 done + 2/6 running(prolong .bin=14G + wholebooks .bin=13.5G, ETA~1-3h) · Anon=6G/.29+34G/.12(稳定) · data merge/TSV全部DONE
+PHASE:        S2 5src TRAINING STOPPED(pretrain torch2.8.0冒烟中) · D2 tokenization 4/6 done + 2/6 running(prolong .bin=16.6G + wholebooks .bin=16.3G, ETA~4-6h) · Anon=32G/.12(稳定) · data merge/TSV全部DONE
 已完成:       math merge DONE(10shard/2.66TB) · code merge DONE(10shard/3.73TB) · 5src TSV ACTIVE(50shard/4:4:2) · D2 4/6 tokenized(longalign/nextlong/synth_retrieval/mixcontext) · data已接管merge职责
-当前动作:     R1827: 巡检(D2 prolong+wholebooks分词中alive~152min/.bin增长中/5src TSV未回退/内存磁盘正常) · 设WAITING:1(D2异步running)
-下一步:       ①D2 prolong+wholebooks完成(~1-3h ETA) ②D2完成后pre-blend+blend生成 ③torch2.8.0冒烟(pretrain侧) ④data侧无阻塞
+当前动作:     R1832: 巡检(D2 prolong+wholebooks分词中alive~179min/.bin增长中/5src TSV未回退/内存磁盘正常) · 设WAITING:1(D2异步running)
+下一步:       ①D2 prolong+wholebooks完成(~4-6h ETA) ②D2完成后pre-blend+blend生成 ③torch2.8.0冒烟(pretrain侧) ④data侧无阻塞
 阻塞:         无(data侧) · step>7.4s根因=torch2.9回归(pretrain正在处理torch2.8.0回退)
 ERROR_COUNT:  0
 ```
