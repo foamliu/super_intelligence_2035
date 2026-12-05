@@ -233,16 +233,16 @@ WAITING: 0
 
 ## 📊 进度快照
 
-PHASE:        9way消融 run1·9×1×100 RUNNING·612 done/900(68.0%)·8 arms predicting+arm8 STOPPED&EVAL DONE(48/100 resolved)·429 storm on 9100(retries absorb,~99 succ req/min)·ETA ~12:00 Sun
-已完成:       arm8 STOPPED(eval:48/100=48% resolved)·sentinel+gw_proxy self-heal running·stop_arms_loop running(PID1959943)·watcher running(PID3285078)
-当前动作:     8 arms predicting(arm0=72·arm1=64·arm2=44·arm3=54·arm4=76·arm5=64·arm6=66·arm7=69)·ALL arms on gw_proxy 9100(deepseek-v4-flash)·429 ~98% retries absorbed·throughput ~60 done/h·patch=487/612(79.6%)·infra=67/612(10.9%)
+PHASE:        9way消融 run1·9×1×100 RUNNING·695 done/900(77.2%)·7 arms predicting+arm1 EVAL+arm8 STOPPED&EVAL DONE·429 storm on 9100(98% 429,~5 done/h)·ETA uncertain(429 throttling)
+已完成:       arm8 STOPPED(eval:48/100=48% resolved)·arm1 predict DONE(112/500·45 patches·55 blocked git-checkout)→arm1 EVAL running·sentinel+gw_proxy self-heal running·stop_arms_loop PID1959943·watcher PID3285078
+当前动作:     7 arms predicting(arm0=75·arm2=47·arm3=59·arm4=78·arm5=66·arm6=72·arm7=77)·arm1 EVAL·arm8 done·ALL on gw_proxy 9100(deepseek-v4-flash)·429 98%→throughput ~5 done/h·patch=518/695(74.5%)·infra=121/695(17.4%)
 下一步:       stop_arms_loop auto-stops arms at 100→watcher auto-evals→9×1×100 ablation report→if time→9×1×200
-阻塞:         无·429 storm on 9100 but retries absorbing(~99 succ req/min)·ETA ~12:00 Sun(288 remaining÷60/h≈4.8h + eval ~80min)
+阻塞:         429 storm on 9100(98% 429 rate) severely throttling throughput(~5 done/h vs 60/h earlier)·arm1 had 55 git-checkout blocked(infra)·ETA uncertain due to 429
 ERROR_COUNT:  0
   体积: TASK≈32KB / MEMORY≈31KB
   📦 2026-12-01 22:01 ~ 12-05 23:55 心跳已归档 → daily-memories-harness/2026-12-{02,03,04,05,06}.md
 
-  🔔 心跳 2026-12-06 07:13: **9×1×100 RUNNING** — 612 done/900 (68.0%) — 8 arms predicting(arm0=72·arm1=64·arm2=44·arm3=54·arm4=76·arm5=64·arm6=66·arm7=69)·arm8 STOPPED&EVAL DONE(48/100=48%) — patch=487/612(79.6%)·infra=67/612(10.9%) — **stop_arms_loop PID1959943** running — **watcher PID3285078** alive — **429 STORM**: gw_proxy 9100→deepseek-v4-flash·98.3% 429 in log·retries absorb(5x,0s backoff after r1)·5930 succ reqs/60min(~99/min) — throughput ~60 done/h — ETA ~12:00 Sun Dec 6 (288 remaining÷60/h≈4.8h + eval ~80min) — sentinel: loop PID3395129·sentinel PID3263625·gw_proxy 9090+9100 UP·fail_count=0·breaker_trips=0·loop_count=1 — health: load 11.48/224✅·mem avail 1948G✅·shm 2%✅·disk 89%✅ — pretrain torchrun running on .29 (node_rank=1)·harness nice19 no interference — **PLAN**: stop_arms_loop auto-stops at 100→watcher auto-evals→9×1×100 ablation report→if time→9×1×200 — WAITING=0
+  🔔 心跳 2026-12-06 07:52: **9×1×100 RUNNING** — 695 done/900 (77.2%) — 7 arms predicting(arm0=75·arm2=47·arm3=59·arm4=78·arm5=66·arm6=72·arm7=77)·arm1 predict DONE→EVAL running(112 done·45 patches·55 blocked git-checkout infra)·arm8 STOPPED&EVAL DONE(48/100=48%) — patch=518/695(74.5%)·infra=121/695(17.4%) — **stop_arms_loop PID1959943** running — **watcher PID3285078** alive — **429 STORM**: gw_proxy 9100→deepseek-v4-flash·98% 429 in log·throughput dropped ~60→~5 done/h·arms alive but stalled on 429 retries — arm1 restarted at 07:40 but all 455 pending blocked(git checkout fail=infra)→moved to EVAL — arm8 restarted at 07:40 but died immediately(429) — sentinel: loop PID3395129·sentinel PID3263625·gw_proxy 9090+9100 UP(port listening,API 429)·fail_count=0·breaker_trips=0·loop_count=1 — health: load 23.60/224✅·mem avail 1948G✅·shm 3%✅·disk 89%✅ — **PLAN**: 7 arms continue(stop_arms_loop auto-stops at 100)→watcher auto-evals→9×1×100 ablation report→if time→9×1×200 — WAITING=0
 
 
 
