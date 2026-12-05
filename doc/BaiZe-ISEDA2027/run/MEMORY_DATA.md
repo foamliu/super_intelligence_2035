@@ -2,26 +2,26 @@
 
 WAITING: 0
 
-> 🔧 **心跳 · 2026-12-05 (R1730, 15:45) — 🔄 MATH CROSS-SOURCE MERGE IN PROGRESS (6→1, 12→7 sources) · root cause=source count not shard count · S2 LIVE step 410618 @7.92s(FAIL) 0 OOM · math merge ETA~2h · 7src TSV ready · WAITING:0**
+> 🔧 **心跳 · 2026-12-05 (R1731, 15:55) — 🔄 MATH MERGE shard0/10 DONE+verified · 7.2%@331MB/s ETA~17:47 · S2 LIVE step~410700 @7.88s(FAIL) 0 OOM · 7src TSV ready · pretrain loop ALIVE · WAITING:0**
 
-> **本轮关键发现+动作 (R1730)**：
-> 1. **ROOT CAUSE CONFIRMED**: 120-shard vs 180-shard = NO difference (7.91 vs 7.78-7.82s). Bottleneck = **12 sources × 64 workers COW** → 1.4TB Anon (2.1× S1 666GB) → swap thrash → +0.9s. Memory ∝ source count (~95GB/source). S1=7src/666GB/7.0s · S2=12src/1.4TB/7.9s.
-> 2. **LAST VIABLE EXPERIMENT STARTED**: Merge 6 math sources → 1 `math_combined` (**12→7 sources = match S1**). Math=2.66TB. Round-robin symlinks→10 balanced output shards (196-363GB). `s2_math_crosssource_merge.sh` running (ionice -c 3 nice -n 19, ETA ~2h). Log `/tmp/s2_math_cross_merge.log`.
-> 3. **7-SOURCE TSV READY**: `blend_s2_preblend_7src.tsv` (7 src, 70 shard, weights=1.000, 4:4:2 ✅). Deploy after merge.
-> 4. **S2 STILL LIVE**: fork+nw=8+120shard, step 410618, 7.92s (FAIL≤7.4s), 0 OOM ~23h, loss~1.45 stable. Keeping as fallback.
-> 5. **DECISION TREE**: 7src≤7.4s→✅S2 done. 7src>7.4s→merge code(12→5)retry. 5src fails→write"S2 不做"+evidence.
-> 6. **PRETRAIN LOOP STILL DEAD** — OPS needs restart.
-> 7. **latest ckpt**: iter_410000
+> **本轮关键发现+动作 (R1731)**：
+> 1. **MERGE PROGRESS**: s000 DONE+verified PASS (51.5M docs, 52.9B tok, .bin/.idx/.json created). s001 in progress (9GB/354GB). Overall 7.2% at 331 MB/s, 609s elapsed. ETA ~17:47 (~2h from start). Process PID 3842076 alive.
+> 2. **ROOT CAUSE CONFIRMED** (R1730, still valid): Bottleneck = **12 sources × 64 workers/node COW** → 1.4TB Anon (2.1× S1 666GB) → swap thrash (.12 SwapFree=4.9KB!) → +0.9s. Memory ∝ source count (~95GB/source). S1=7src/666GB/7.0s · S2=12src/1.4TB/7.9s.
+> 3. **7-SOURCE TSV READY**: `blend_s2_preblend_7src.tsv` (7 src, 70 shard, weights=1.000, 4:4:2 ✅). Verified content: en_v1_4(0.35)+ufw_l1(0.03)+ufw_zh(0.02)=web0.40 · code_l2(0.18)+code_l3(0.05)+stackv3(0.17)=code0.40 · math_combined(0.20)=math0.20. Deploy after merge.
+> 4. **S2 STILL LIVE**: fork+nw=8+pw=0+mmap_on+120shard, resumed from iter_404000, latest ckpt iter_410000, avg 7.88s (last 100: min7.57/max9.00), 0 OOM. Anon .29=1478G/.12=1487G stable. Keeping as fallback.
+> 5. **PRETRAIN LOOP ALIVE** ✅ (PID 816682 on .29, last active 15:54:24, cline exit 0, sleeping 60s). R1730 said dead — **CORRECTED: it's been restarted**.
+> 6. **WATCHDOG v2 ALIVE** (PID 2540601, threshold 1.7TB, 15s interval).
+> 7. **DECISION TREE**: 7src≤7.4s→✅S2 done. 7src>7.4s→merge code(12→5)retry. 5src fails→write"S2 不做"+evidence.
 
 > **验收状态**：
-> - step ≤7.4s：❌ FAIL — avg 7.92s (last 20: 7.87s), stable but consistently above 7.4s
-> - ≥2000 步 0 OOM：✅ PASS — 8600+ steps, 0 OOM in ~23h
+> - step ≤7.4s：❌ FAIL — avg 7.88s (last 100: min7.57/max9.00), stable but consistently above 7.4s
+> - ≥2000 步 0 OOM：✅ PASS — 6700+ steps since iter_404000 resume, 0 OOM
 > - shard merge (within-source)：✅ 10/10 DONE
-> - **cross-source merge (math 6→1)**：🔄 IN PROGRESS (ETA ~2h, started 15:43)
-> - 7-source TSV：✅ READY (`blend_s2_preblend_7src.tsv`)
+> - **cross-source merge (math 6→1)**：🔄 IN PROGRESS — s000 DONE, s001 started, 7.2% overall, ETA ~17:47
+> - 7-source TSV：✅ READY + verified (`blend_s2_preblend_7src.tsv`)
 
 > **下一步**：
-> 1. **MONITOR merge**: Check `/tmp/s2_math_cross_merge.log` next round. When `.done` appears → deploy 7src TSV
+> 1. **MONITOR merge**: Check `/tmp/s2_math_cross_merge.log` + `ls math_combined/*.done` next round. When `.done` appears → deploy 7src TSV
 > 2. **RESTART S2 with 7-source**: Stop current 120-shard run → `cp blend_s2_preblend_7src.tsv blend_s2_preblend.tsv` → resume from iter_410000 → 50-step smoke (step ≤7.4s? 0 OOM?)
 > 3. **IF 7src ≤7.4s**: ✅ Run ≥2000 steps confirm → hand to pretrain
 > 4. **IF 7src >7.4s**: Also merge 3 code sources (12→5 total) → retry. If still fails → write "S2 不做" + evidence
