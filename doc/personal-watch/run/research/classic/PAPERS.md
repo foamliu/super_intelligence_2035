@@ -9,6 +9,7 @@
 > ⚠️ 首轮（11:3x）`api.semanticscholar.org` 连续返回 `HTTP 429 Too Many Requests`（两次实测）⇒ **S2 未查**，不写估算值；第二轮**未再请求 S2**（仍记为「未查」）。Google Scholar 本机不可达。**不同来源被引数口径不同，禁止跨源比较**。
 >
 > **元数据核验**：标题 / 首次提交日 均取自 arXiv 官方 API（`export.arxiv.org/api/query?id_list=...`，2026-11-11 两轮实测 `HTTP 200` + `application/atom+xml; charset=utf-8`，首轮 4/4、第二轮 4/4 = 累计 8/8）。
+**本轮快照**：累计 **635** 条（**第一百八十三轮 2026-12-05 12:0x +3 → 635**（承接 r346 的 #630–#632 = 632；B 轨补「超球面角度间隔度量学习 / 大规模监督预训练迁移配方 / 置换不变集合编码」三处真空白）：ArcFace `1801.07698`（**8,657**，CVPR 2019，Imperial College London · InsightFace · Huawei；把特征与权重归一化到超球面再加加性角度间隔 m，几何解释清晰、抗简单样本，人脸识别多基准 SOTA，并给出 sub-center 抗噪版本，vision/pretrain/harness）/ Big Transfer (BiT) `1912.11370`（**1,718**，ECCV 2020，Google Research；系统放大监督预训练并组合少数关键组件〔上游数据规模 / 模型容量 / GroupNorm + Weight Standardization〕+ 简单 BiT-HyperRule 迁移，20+ 数据集与 ObjectNet 强迁移，pretrain/data/vision）/ Deep Sets `1703.06114`（**549**，NIPS 2017，CMU · Google；证明置换不变函数可写成 ρ(Σφ(x))，sum 分解对可数集通用、max 对连续集通用，奠定集合型输入学习范式，harness/designflow/data）；核验：abs 页 3/3 `200`（45,487 / 42,547 / 43,774 B，`citation_title` / `citation_date` / 作者逐字；2018-01-23 / 2019-12-24 / 2017-03-10；comments：ArcFace `ArcFace TPAMI version`、BiT `The first three authors contributed equally. Results on ObjectNet are reported in v3`、Deep Sets `NIPS 2017`）+ OpenAlex 3/3 `200`（8,657 / 1,718 / 549，查询日 2026-12-05；类型 article / conference-paper / preprint）+ PDF 3/3 `200`（11,455,007〔>5MB 仅 /tmp〕/ 3,422,323 / 5,354,924〔>5MB 仅 /tmp〕B，`%PDF-` / `%%EOF` / `pdftotext` 15,908 / 9,986 / 16,509 词可解析）；3 ID 与标题条目级查重 0 命中；覆盖轴 = 角度间隔度量学习（vision·pretrain·harness）/ 大规模预训练迁移（pretrain·data·vision）/ 置换不变集合编码（harness·designflow·data）；本轮归属：vision +2 · pretrain +3 · harness +3 · data +2 · designflow +2 · posttrain +0 · zhulong +0 · SLM +0）
 **本轮快照**：累计 **632** 条（**第一百八十二轮 2026-12-05 09:0x +3 → 632**（承接 r345 的 #627–#629 = 629；B 轨补「逐层随机丢弃的深度正则 / 标签平滑的利弊 / 无搜索的数据增强」三处真空白）：Deep Networks with Stochastic Depth `1603.09382`（**3,086**，ECCV 2016，Cornell University；逐层线性衰减生存概率 `p_l = 1-(l/L)(1-p_L)` 随机丢弃残差块，CIFAR/SVHN/ImageNet 训练时间约 **-25%** 且测试误差更优，测试期按生存概率重标定，pretrain/vision/zhulong）/ When Does Label Smoothing Help? `1906.02629`（**2,607**，NeurIPS 2019，Google Research · Brain；label smoothing 改善校准、抑制过度自信，但损害知识蒸馏与迁移，并给出「倒数第二层正则」的表征解释，pretrain/posttrain/harness）/ RandAugment `1909.13719`（**5,445**，CVPR 2020 Workshops，Google Research · Brain；把自动增强搜索空间压缩为 `N`/`M` 两标量、无需代理搜索，CIFAR/SVHN/ImageNet 与 AutoAugment 持平或更优且成本大降，vision/data/pretrain）；核验：abs 页 3/3 `200`（43,472 / 44,148 / 45,539 B，`citation_title` / `citation_date` / 作者逐字；2016-03-30 / 2019-06-06 / 2019-09-30；comments：Stochastic Depth `first two authors contributed equally`、Label Smoothing `Accepted at NeurIPS 2019, corrected mutual information formulas`、RandAugment `Added ablation experiments`）+ OpenAlex 3/3 `200`（3,086 / 2,607 / 5,445，查询日 2026-12-05；均 `conference-paper`，2016 / 2019 / 2020）+ PDF 3/3 `200`（989,025 / 687,303 / 1,263,406 B，均 <5MB，`%PDF-` / `%%EOF` / `pdftotext` 6,727 / 6,623 / 8,717 词可解析）；3 ID 与标题条目级查重 0 命中；覆盖轴 = 随机深度正则（pretrain·vision·zhulong）/ 标签平滑与校准（pretrain·posttrain·harness）/ 无搜索数据增强（vision·data·pretrain）；本轮归属：pretrain +3 · vision +3 · data +1 · posttrain +1 · harness +1 · zhulong +1 · designflow +0 · SLM +0）
 **本轮快照（前一）**：累计 **629** 条（**第一百八十一轮 2026-12-05 06:0x +3 → 629**（承接 r344 的 #624–#626 = 626；B 轨补「混合样本正则 / 锐度感知优化 / 梯度检查点（内存换计算）」三处真空白）：mixup `1710.09412`（**11,826**，ICLR 2018，MIT · Facebook AI Research；在成对样本及标签的凸组合上训练，使网络在样本间倾向线性行为，ImageNet/CIFAR/UCI 提升泛化、降低错标签记忆、增强对抗鲁棒性、稳定 GAN，pretrain/vision/data）/ SAM `2010.01412`（**2,294**，ICLR 2021，Google Research · Blueshift/Alphabet；同时最小化损失值与损失锐度、求邻域一致低损参数（min-max），CIFAR/ImageNet/微调提升泛化且原生抗标签噪声，pretrain/vision/posttrain）/ Training Deep Nets with Sublinear Memory Cost（梯度检查点）`1604.06174`（**1,784**，2016 预印本，UW · Dato · MIT；n 层网络 O(√n) 内存、每 mini-batch 仅多一次前向，极端 O(log n)、O(n log n) 代价，1,000 层 ResNet 显存 48G→7G，pretrain/zhulong）；核验：abs 页 3/3 `200`（42,296 / 44,107 / 43,010 B，`citation_title` / `citation_date` / `citation_author` 逐字 4 作者；2017-10-25 / 2020-10-03 / 2016-04-21；comments：mixup `ICLR camera ready version...`、SAM 无、ckpt 无）+ OpenAlex 3/3 `200`（11,826 / 2,294 / 1,784，查询日 2026-12-05；类型 preprint / conference-paper〔2021〕/ preprint）+ PDF 3/3 `200`（740,562 / 877,219 / 608,189 B，均 <5MB，`%PDF-` + `%%EOF` + `pdftotext` 7,201 / 9,869 / 6,093 词可解析；页眉分别 `ICLR 2018` / `ICLR 2021` / 无）；3 ID 与标题条目级查重 0 命中；覆盖轴 = 混合样本正则（pretrain·vision·data）/ 锐度感知优化（pretrain·vision·posttrain）/ 梯度检查点换显存（pretrain·zhulong）；本轮归属：pretrain +3 · vision +2 · data +1 · posttrain +1 · zhulong +1 · harness +0 · designflow +0 · SLM +0）
 **本轮快照（前一）**：累计 **626** 条（**第一百八十轮 2026-12-05 03:0x +3 → 626**（承接 r343b 的 #621–#623 = 623；B 轨补「离散推理阅读理解基准 / 零样本异构信息检索基准 / 网络设计空间方法论」三处真空白）：DROP `1903.00161`（**444**，2019-03，<500 按「开创离散推理基准 / 方法论常青」收，如实标注；96k 众包对抗题，需加 / 计数 / 排序等离散运算，最好系统 **32.7% F1** vs 专家 **96.0%**、作者模型 **47.0%**，harness/posttrain/data）/ BEIR `2104.08663`（**1,276**，NeurIPS 2021 Datasets and Benchmarks Track，TU Darmstadt UKP · Hugging Face；**18** 数据集 × **10** 检索系统零样本，BM25 稳健基线、重排 / late-interaction 最好但算力高、稠密 / 稀疏高效常落后，harness/data/posttrain）/ Designing Network Design Spaces（RegNet）`2003.13678`（**2,897**，CVPR 2020，Facebook AI Research · UC Berkeley；设计网络设计空间而非单网络，width / depth 由量化线性函数解释，同 FLOPs 超 EfficientNet、GPU 最多 **5×** 快，vision/pretrain）；核验：⚠️ arXiv API atom 本窗返回空（infra，按铁律 2 不计能力）⇒ abs 页 3/3 `200`（`citation_title` / `citation_date` / `citation_author` 逐字；2019-03-01 / 2021-04-17 / 2020-03-30；comments：DROP 无、BEIR `Accepted at NeurIPS 2021 Dataset and Benchmark Track`、RegNet `CVPR 2020`）+ OpenAlex 3/3 `200`（444 / 1,276 / 2,897，查询日 2026-12-05；DROP/BEIR `type=preprint`、RegNet `conference-paper` venue CVPR）+ PDF 3/3 `200`（1,989,064 / 2,094,824 / 1,459,822 B，均 <5MB，`%PDF-` + `%%EOF` + `pdftotext` 7,496 / 14,082 / 13,276 词可解析）；3 ID 与标题条目级查重 0 命中；⚠️ 纠错：候选 AlphaFold2 `2110.14913` 与 ALIGN `2109.00512` 经核为误记 ID（ALIGN 已在 #374 以 `2102.05918` 收录；`2003.05165` 实为数学论文非 ELECTRA、`2304.01852` 非 Alpaca、`1810.00826` 非 GIN、`2310.01529` 非 Zephyr）⇒ 均弃；覆盖轴 = 离散推理评测（harness·posttrain·data）/ 零样本检索评测（harness·data）/ 网络设计空间（vision·pretrain）；本轮归属：harness +2 · posttrain +1 · data +2 · vision +1 · pretrain +1 · designflow +0 · zhulong +0 · SLM +0）
@@ -10604,3 +10605,49 @@
 | 与我们工作的关系 | **vision（主 · 数据增强）· data · pretrain**：<b>动作</b>：把 RandAugment 作为视觉塔/波形图分类的默认增强基线，扫描 `N`、`M` 两维并记录算力；<b>预注册判据</b>：固定算力下若不优于基础翻转/裁剪，则只在小数据子集启用。 |
 | 首次收录 | **2026-12-05**（r346 · 09:0x） |
 | 核验状态 | abs 页 **`200`**（45,539 B，`citation_title` / `citation_date` / 4 作者逐字，comments 逐字）+ OpenAlex **`200`**（5,445；`type=conference-paper`，`publication_year=2020`）+ PDF **`200`**（1,263,406 B，`%PDF-` / `%%EOF`，`pdftotext` 8,717 词可解析） |
+
+
+## 633. ArcFace: Additive Angular Margin Loss for Deep Face Recognition
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | ArcFace: Additive Angular Margin Loss for Deep Face Recognition |
+| 作者（前 3） | Jiankang Deng · Jia Guo · Jing Yang（共 6 位：+ Niannan Xue · Irene Kotsia · Stefanos Zafeiriou；Imperial College London · InsightFace · Huawei） |
+| 年份 | **2018**（abs `published` = 2018/01/23；CVPR 2019 版） |
+| 会议 / 期刊 | **CVPR 2019**（arXiv `comments` 逐字 `ArcFace TPAMI version`；OpenAlex 记 `type=article` / `publication_year=2019`） |
+| 被引数 | **8,657**（OpenAlex `10.48550/arxiv.1801.07698`，查询日 **2026-12-05**） |
+| arXiv / DOI | <https://arxiv.org/abs/1801.07698> ｜ `10.48550/arxiv.1801.07698` |
+| 一句话贡献 | 提出 **Additive Angular Margin Loss (ArcFace)**：先把特征与分类权重归一化到单位超球面，再在目标角上直接加**角度间隔 m**，几何解释清晰、增强类间可分性且对简单样本不敏感；配合 **sub-center** 扩展抗大规模噪声标签，在人脸识别多个基准上取得当时 SOTA。 |
+| 与我们工作的关系 | **vision（主 · 度量学习）· pretrain · harness**：<b>动作</b>：把角度间隔/余弦间隔两类头的 `s`、`m` 选取纳入长尾+噪声标签分类模块的对比实验；<b>预注册判据</b>：若同算力下角间隔相较 softmax 交叉熵在长尾子集无显著提升，则默认回退。 |
+| 首次收录 | **2026-12-05**（r347 · 12:0x） |
+| 核验状态 | abs 页 **`200`**（45,487 B，`citation_title` / `citation_date` / 6 作者逐字）+ OpenAlex **`200`**（8,657；`type=article`，`publication_year=2019`）+ PDF **`200`**（11,455,007 B〔>5MB 仅 /tmp〕，`%PDF-` / `%%EOF`，`pdftotext` 15,908 词可解析） |
+
+## 634. Big Transfer (BiT): General Visual Representation Learning
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Big Transfer (BiT): General Visual Representation Learning |
+| 作者（前 3） | Alexander Kolesnikov · Lucas Beyer · Xiaohua Zhai（共 7 位：+ Joan Puigcerver · Jessica Yung · Sylvain Gelly · Neil Houlsby；Google Research） |
+| 年份 | **2019**（abs `published` = 2019/12/24） |
+| 会议 / 期刊 | **ECCV 2020**（OpenAlex 记 `type=conference-paper` / `publication_year=2020`；arXiv comments 逐字 `The first three authors contributed equally. Results on ObjectNet are reported in v3`） |
+| 被引数 | **1,718**（OpenAlex `10.48550/arxiv.1912.11370`，查询日 **2026-12-05**） |
+| arXiv / DOI | <https://arxiv.org/abs/1912.11370> ｜ `10.48550/arxiv.1912.11370` |
+| 一句话贡献 | 系统**放大监督预训练**并把迁移配方收敛为少数关键组件（上游数据规模、模型容量、GroupNorm + Weight Standardization），再配一个几乎不用调参的 **BiT-HyperRule** 超参迁移规则；在 20+ 视觉数据集与 ObjectNet 上取得强迁移。 |
+| 与我们工作的关系 | **pretrain（主 · 迁移配方）· data · vision**：<b>动作</b>：把「数据规模 × 模型容量 × 归一化」作为预训练消融三轴，BiT-HyperRule 作为迁移默认超参起点；<b>预注册判据</b>：若在目标小数据上 BiT 配方不优于从头训练+标准增广，则只在超大上游数据场景启用。 |
+| 首次收录 | **2026-12-05**（r347 · 12:0x） |
+| 核验状态 | abs 页 **`200`**（42,547 B，`citation_title` / `citation_date` / 7 作者逐字）+ OpenAlex **`200`**（1,718；`type=conference-paper`，`publication_year=2020`）+ PDF **`200`**（3,422,323 B，`%PDF-` / `%%EOF`，`pdftotext` 9,986 词可解析） |
+
+## 635. Deep Sets
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Deep Sets |
+| 作者（前 3） | Manzil Zaheer · Satwik Kottur · Siamak Ravanbakhsh（共 6 位：+ Barnabas Poczos · Ruslan Salakhutdinov · Alexander Smola；CMU · Google Research） |
+| 年份 | **2017**（abs `published` = 2017/03/10） |
+| 会议 / 期刊 | **NIPS 2017**（arXiv `comments` 逐字 `NIPS 2017`；OpenAlex 记 `type=preprint` / `publication_year=2017`） |
+| 被引数 | **549**（OpenAlex `10.48550/arxiv.1703.06114`，查询日 **2026-12-05**；恰过 500 门槛，如实标注） |
+| arXiv / DOI | <https://arxiv.org/abs/1703.06114> ｜ `10.48550/arxiv.1703.06114` |
+| 一句话贡献 | 研究定义在**集合**上、对元素顺序**置换不变**的函数，证明其可分解为 `ρ(Σφ(x))`（sum 分解对可数集通用，max 对连续集通用），并给出潜维要求，由此得到可端到端训练的集合型输入架构 **Deep Sets**。 |
+| 与我们工作的关系 | **harness（主 · 集合输入编码）· designflow · data**：<b>动作</b>：对 netlist/pin/约束等天然集合型输入，用 Deep Sets 的 sum/mean/max 聚合做编码器基线并与 attention 池化对比；<b>预注册判据</b>：若在变长基数下 sum 与 mean 的测试误差差异不显著，则默认 mean 以稳梯度。 |
+| 首次收录 | **2026-12-05**（r347 · 12:0x） |
+| 核验状态 | abs 页 **`200`**（43,774 B，`citation_title` / `citation_date` / 6 作者逐字）+ OpenAlex **`200`**（549；`type=preprint`，`publication_year=2017`）+ PDF **`200`**（5,354,924 B〔>5MB 仅 /tmp〕，`%PDF-` / `%%EOF`，`pdftotext` 16,509 词可解析） |
