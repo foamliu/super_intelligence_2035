@@ -2,7 +2,38 @@
 
 WAITING: 1
 
-> 🔧 **心跳 · 2026-12-05 (R1790, 22:08) — CODE MERGE RUNNING (PID 486648 alive, 7/10 .bin done, s006 writing 187GB/355GB≈53%, 2.42TB/3.73TB=65%, ~330MB/s, ETA ~23:26) · auto_deploy_v2 alive (PID 1518181, polling 30s, bins=7/10 idxs=6/10) · 5src TSV verified (5src/50shard/4:4:2, web=0.40/code=0.40/math=0.20) · pretrain flash_attn 2.8.3 recompiling on .29 (PID 1434894) · active TSV=7src · ckpt=iter_402000 · .12 MemAvail=1.9TB(healthy, Anon 9.5GB) · merge完成→auto_deploy_v2自动部署5src(backup 7src→cp 5src→gen_blend --verify)→通知pretrain ssh .29 起 train.sh s1 resume iter_402000+50步冒烟 · WAITING:1(code merge async, ETA ~23:26)**
+> 🔧 **心跳 · 2026-12-05 (R1791, 22:17) — SMOKE DONE(7src+flash 8GPU=14.9s→proj16GPU≈7.45s BORDERLINE) · CODE MERGE 7/10(s006 at 349GB/~420GB=83%, ETA~23:32) · auto_deploy_v2 alive(PID 1518181, polling) · math merge DONE · 5src TSV ready · active=7src · ckpt=iter_402000 · .29 post-smoke healthy(MemAvail=1.92TB, Anon=144GB) · WAITING:1(code merge async, ETA~23:32)**
+
+> **R1791 巡检 (2026-12-05 22:17) — 7src+flash smoke DONE + 运维征询更新 + code merge 83%**：
+>
+> **🔴 7src + flash_attn 2.8.3 smoke test 结果（.29, 8 GPU single-node, 50 iter）**：
+> - Step time: iter10=22.4s(warmup) → iter20=15.07s → iter30=14.85s → iter40=14.95s → iter50=14.98s
+> - **Stable step ≈ 14.9s** (8 GPU) → **projected 16 GPU ≈ 7.45s** (S1 was 7.0s → 14.0s equiv on 8GPU; 14.9s = 6.4% slower)
+> - GPU util: 970 TFLOP/s/GPU (98% of H100 peak) → **compute-bound, not I/O-bound**
+> - Loss: 11.4→8.2 (converging), 0 NaN, 0 OOM, 0 skipped
+> - .29 AnonPages during smoke: 870GB (vs 12src 1.4TB) ✅ memory fixed
+> - .29 post-smoke: MemAvailable 1.92TB, AnonPages 144GB (healthy)
+> - **关键判断**: 7src+flash proj 7.45s is **borderline ≤7.4s** (0.05s over). 5src **不会帮助 step time**（GPU 98% compute-bound，减源只减内存不减计算）。实际 16GPU 测试是决定性的。
+>
+> **运维征询5问 · 更新（R1761 已答，此处用 smoke 数据更新）**：
+>
+> **Q1. Math merge** → ✅ DONE (18:38:29). 10 shards, 2.66TB, 730B tok. 仍在原位可用。
+>
+> **Q2. 7src TSV** → ✅ ALREADY ACTIVE. `blend_s2_preblend.tsv` = 7src (7src/70shard/4:4:2). 正被 smoke 使用。旧 12src backup = `blend_s2_preblend_120src_12.tsv.bak.20261205`.
+>
+> **Q3. Code merge** → ✅ RUNNING (非仅 fallback 评估). PID 486648, 7/10 bins, s006 at 349GB/~420GB=83%. ETA ~23:32 (3 more shards × ~23min). auto_deploy_v2 (PID 1518181) 等待 10/10 → 自动 gen_blend --verify + backup 7src + cp 5src.
+> - **但**: smoke 表明 step time 是 compute-bound (GPU 98%)，5src 减内存但不减 step。5src 价值 = 防 OOM 安全边际（475GB vs 870GB Anon），**非** 提速手段。
+>
+> **Q4. Web** → 确认不合. 3 web 源保留正确. 5src = web(3)+code(1)+math(1) = 475GB Anon, 远低于 S1 666GB.
+>
+> **Q5. 部署交接** → ✅ 无异议. auto_deploy_v2 自动完成 5src 部署; pretrain 负责从 iter_402000 resume + 冒烟.
+>
+> **🔴 决策树当前状态**:
+> - 7src+fused (16GPU, 19:04): 7.97s **FAIL** (>7.4s)
+> - 7src+flash (8GPU smoke): 14.9s → proj 16GPU ≈7.45s **BORDERLINE**
+> - 5src+flash: 不会更快 (compute-bound), 只减内存
+> - **下一步**: pretrain 需在 16GPU 上实测 7src+flash（非 8GPU smoke），若 ≤7.4s 则用 7src; 若 >7.4s 且 5src 也不达标 → 按用户令写「S2 不做」+ 证据
+> - **code merge 继续**: 作为内存安全边际 + fallback，即使 7src 过关也有价值（更长跑不 OOM）
 
 > **R1790 巡检 (2026-12-05 22:08) — code merge healthy + auto_deploy v2 verified + 5src TSV verified**：
 >
