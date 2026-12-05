@@ -6,6 +6,12 @@
 WAITING: 0
 
 
+> 🔴 **wake913（2026-12-05 16:3x · Phi-4-mini parser 修复尝试受阻 · 系统负载过高 NFS I/O 瓶颈）**：
+> **本轮目标**：修复 Phi-4-mini parser 并重跑 1-run survey。**发现**：v3 日志确认之前用的是 `hermes` parser（非 `phi4_mini_json`），serve 本身正常(HTTP 200)但 158/158 全 timeout(completion="pass"占位, 0 scripts assembled)。根因=模型 tool call 格式与 parser 不匹配 → cline 收不到有效 tool_calls → 每题 2500s 超时。
+> **修复尝试**：用正确 parser `phi4_mini_json` 在 GPU7:8095 起 vLLM serve。**受阻**：系统负载极高(load avg 184, vision stage3_p2_rank.py 481% CPU + kworker NFS I/O)，vLLM 进程卡 D-state 2分40秒仍未加载模型(GPU7=0MiB, log=0 bytes)。已 kill 退出。
+> **结论**：Phi-4-mini rerun 需等系统负载降低(vision 训练完成)后重试。当前 survey 已实质完成(Qwen3-4B=15.82% 唯一竞争力模型, Phi4/Granite=infra-confounded 0%, LFM2=SKIP)。汇总报告 `reports/report_small_model_survey_zh.html` 已交付。
+> **状态**：全部 serve DOWN(GPU4-7空, 仅 GPU6 vision 15.8GB)。无异步任务。主线阻塞 pretrain ckpt ETA≈2026-12-25。未碰 GPU0-3/6 / 未 kill 别线。
+
 > 🔴 **wake912（2026-12-05 16:1x · 小模型 survey 状态盘点：Qwen3-4B=15.82%✅ / Phi-4-mini=全timeout❌ / Granite=0%❌ / LFM2未跑 / 全部 serve 已 DOWN）**：
 > **发现所有异步任务已停止**：GPU 4-7 全空(0 MiB)，端口 8095/8096/8097/8098/9003 全无 LISTEN。无 eval/run_cline 进程在跑。机器 uptime 8 天(无重启)。
 >
@@ -64,10 +70,10 @@ WAITING: 0
 
 ## 进度快照
 
-- PHASE: posttrain-wake912。**A0 新框架 5-run=39.37%±4.33% 收口**(权威 A0)；**A1(Qwen3.5-2B)=2.15%±1.06%+配对 Δ=−37.22pp**。**小模型 survey 收口**: Qwen3-4B=**15.82%**(25/158)✅ / Phi-4-mini=0%❌(158/158 timeout,phi4_mini_json parser→HTTP500,infra-confounded) / Granite=0.00%❌(81 gen success/0 correct,真实负结果) / LFM2=SKIP(未评测)。**survey 汇总报告 `reports/report_small_model_survey_zh.html` 已交付**+granite/phi4 pertask/summary JSON 已生成。全部 serve DOWN(GPU4-7空)。
+- PHASE: posttrain-wake913。**A0 新框架 5-run=39.37%±4.33% 收口**(权威 A0)；**A1(Qwen3.5-2B)=2.15%±1.06%+配对 Δ=−37.22pp**。**小模型 survey 收口**: Qwen3-4B=**15.82%**(25/158)✅ / Phi-4-mini=0%❌(infra-confounded: hermes parser 不匹配→全 timeout, 正确 parser phi4_mini_json 重试受阻于系统负载184) / Granite=0.00%❌(81 gen success/0 correct,真实负结果) / LFM2=SKIP(未评测)。**survey 汇总报告 `reports/report_small_model_survey_zh.html` 已交付**+granite/phi4 pertask/summary JSON 已生成。全部 serve DOWN(GPU4-7空, 仅 GPU6 vision 15.8GB)。
 - 已完成: P0-P3预备✅;R1-R210✅;A0 新框架 5-run✅;A1 5-run✅;小模型 survey 交付(report+pertask/summary for Qwen3-4B/Granite/Phi4)。[详态见 daily-memories-posttrain/]
-- 当前动作: wake912(2026-12-05 · survey 盘点+granite/phi4 pertask 生成+汇总报告交付)。全部 serve DOWN,无异步任务在跑。
-- 下一步: ① survey 令实质完成(Qwen3-4B 唯一竞争力模型 15.82%,建议后续补 5-run);② 可选:重启 serve 修 Phi4 parser(hermes/xml)复测+LFM2 补测;③ 主线阻塞 pretrain ckpt ETA≈2026-12-25(退火/SFT/RL)。
+- 当前动作: wake913(2026-12-05 · Phi-4-mini parser 修复尝试受阻于系统负载184,已kill退出)。全部 serve DOWN,无异步任务在跑。
+- 下一步: ① survey 已实质完成(Qwen3-4B 唯一竞争力模型 15.82%);② 可选:等系统负载降低后用正确 parser(phi4_mini_json)重跑 Phi-4-mini;③ 主线阻塞 pretrain ckpt ETA≈2026-12-25(退火/SFT/RL)。
 - 阻塞: R0=诚实负结果(proxy reward 无方向信号);R2 5-run mean≈0.475% decisively负;RL 基座=MiniCPM5-2B/SFT step105。GPU 现状(wake637):GPU0-3=root/GPU4=base serve(:8098)/GPU5=A1 serve(:8097)/GPU6-7=vision。沙盒经 dual-nix-tunnel 通。verl 0.4.0 GRPO 结论性 BLOCKED(自写单进程 GRPO loop 替代)。**正式 SFT/RL 阻塞于 pretrain ckpt ETA≈2026-12-25**。
 - 未完成指令: 🔴 2026-11-27/28 用户令(A5→A1 评测+口径定案+矛盾排查)**✅ 全闭合**(serve+5run+配对+消融报告+矛盾排查件+A0 calib N3 收口)。🔴2026-11-22 ops 三条令全闭合。✅A0_base_ragfix 收口 wake842。其余旧令全闭合。**主线阻塞 pretrain ckpt ETA≈2026-12-25**。
 - git 铁律(condensed):⚠ NFS stale-ref:`git fetch`后**绝不用符号 ref `origin/main` read-tree**,改用**显式 hash**(`git rev-parse FETCH_HEAD`),read-tree 带 `--reset <hash>`+verify `diff --cached <hash>` 为空;⚠ 工作树在 NFS 巨大,`pull --rebase`/`reset --mixed` hang D-state⇒**纯对象库提交法**:temp-index(`GIT_INDEX_FILE=/tmp/idx git read-tree --reset <显式hash>`→`hash-object -w`+`update-index --add --cacheinfo` 仅本线文件→`write-tree`→`commit-tree -p <显式hash>`→`update-ref`→`git push`)+verify diff 只含本线文件否则 abort;⚠ push 前重 fetch+用最新 origin 重建 tree(wake687 force-push 教训)。提交前缀 posttrain;不用 -A,用 `git add -- <本线路径>`。
