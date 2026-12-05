@@ -1,15 +1,14 @@
 WAITING: 0
 
-> 🚀 wake#1775 2026-12-05 18:0x · **🟡 P2 eval 排障轮2（5次尝试·NFS I/O 慢+triton bug）**：
-> **P2 r=64 训练已完成**：10006 steps·loss avg10=0.0573·42min·adapter saved to `sft_p2_r64_adapter/`。
-> **wake#1774 续：5次 VQA 冷启动尝试**（:30001/:30003 DOWN·必须冷启 :30006）：
-> - 尝试1-3（wake#1774）：无 env / FLA_DISABLE / USE_HUB_KERNELS+FLA_DISABLE → triton 3.2.0 autotuner crash 或 NFS hang
-> - 尝试4（wake#1775）：清 triton cache + `TRITON_INTERPRET=1` → 无法加载模型（更差）
-> - 尝试5（wake#1775）：清 triton cache + `USE_HUB_KERNELS=NO` + **改 server 代码 `device_map`→`low_cpu_mem_usage=True`+`.to(device)`** → PID3027776 运行中（D/R state 交替=NFS 慢但非死锁），模型权重已成功加载到 GPU6(4539MiB) 但 `from_pretrained` 后处理阶段卡 NFS RPC wait
-> **根因分析**：① triton 3.2.0 autotuner 在 FLA gated_delta_rule 的 config pruning 产生 None config → crash（`USE_HUB_KERNELS=NO` 可绕过）；② `device_map=device` 触发 `accelerate` 大量 NFS 文件检视 → NFS 争用（pretrain 双机 16 卡训练）下极慢/挂起；③ P0 eval 成功是因为 :30001 已 warm（模型在 NFS 争用前加载）
-> **server 代码已改**：`qwen35_vqa_server.py:52-54` 从 `device_map=device` 改为 `low_cpu_mem_usage=True`+`.to(device)`（避免 accelerate NFS 检视）
-> **下轮计划**：① 查 PID3027776/:30006 是否 ready（`curl localhost:30006/health`）→ 若 ready 直接跑 `python stage3_p2_rank.py --stage eval --port 30006 --n-runs 3 --gpu 6`（但需先 kill 已运行的 server 避免端口冲突）；② 若仍 stuck → 尝试 copy 模型到 `/tmp/qwen35_2b_local/` 再加载（绕过 NFS）；③ eval 成功后跑 McNemar A/B（P0 r=16 71.94% vs P2 r=64）；④ 若 server 代码改动有问题需回退 `device_map`
-> **git**：本轮提交 server 代码改动 + MEMORY + daily。**WAITING: 0**（server 后台运行·下轮查结果）。
+> 🚀 wake#1776 2026-12-05 18:4x · **🟡 P2 eval 排障轮3（NFS 争用致模型加载极慢·7次尝试）**：
+> **P2 r=64 训练已完成**：10006 steps·loss avg10=0.0573·42min·adapter saved to `sft_p2_r64_adapter/`+`/tmp/sft_p2_r64_adapter/`。
+> **wake#1775 续：尝试5-7 VQA 冷启动**（:30001/:30003 DOWN·必须冷启 :30006）：
+> - 尝试5（wake#1775）：`USE_HUB_KERNELS=NO`+改 server 代码 → PID3027776 权重已加载到 GPU6(4539MiB) 但 `from_pretrained` 后处理卡 NFS RPC wait → 被 wake#1776 发现已死
+> - 尝试6（wake#1776）：kill 旧进程→模型已 copy 到 `/tmp/qwen35_2b_local/`(4.3G)·adapter 已 copy 到 `/tmp/sft_p2_r64_adapter/`·设 `HF_HUB_OFFLINE=1`+`TRANSFORMERS_OFFLINE=1`+`QWEN35_VQA_MODEL=/tmp/qwen35_2b_local` → PID3059800 权重加载100%(GPU6 4587MiB) 但 `from_pretrained` 返回后 `.to(device)` 或 PEFT 初始化阶段卡 `rpc_wait_bit_killable` → 8min 无进展 → kill
+> - 尝试7（wake#1776·当前）：追加 `HF_HOME=/tmp/hf_cache`+`XDG_CACHE_HOME=/tmp/xdg_cache`+`TRITON_INTERPRET=1`+`cd /tmp` → PID3066336 运行中(Dsl state·3min·RSS 417MB·GPU6 4MiB·日志仅 `loading /tmp/qwen35_2b_local on cuda:0`·尚未开始权重加载)
+> **根因**：conda env(Python+transformers+torch)全在 NFS(`/nas_data/app.e0031982/miniforge3/`)→ pretrain 双机16卡训练导致 NFS 严重争用→ `import transformers` 需 57s·`from_pretrained` 内部 module 导入/初始化触发大量 NFS RPC wait→ 模型加载从 /tmp(local) 读取但 Python 包加载从 NFS 读取→瓶颈在后者
+> **下轮计划**：① 查 PID3066336/:30006 是否 ready→ 若 ready 直接跑 eval（`python stage3_p2_rank.py --stage eval --port 30006 --n-runs 3 --gpu 6`·需先 kill 已运行的 server）；② 若仍 stuck→ 可能需等 pretrain 训练结束（NFS 争用消除）或将 conda env copy 到 local；③ eval 成功后跑 McNemar A/B（P0 r=16 71.94% vs P2 r=64）；④ 备选：直接用 in-process eval（跳过 HTTP server）减少一次模型加载
+> **git**：本轮仅 MEMORY + daily。**WAITING: 0**（server 后台运行·下轮查结果）。
 
 > 🚀 wake#1773 2026-12-05 16:51 · **🔵 P2 训练监控轮**：PID2897077 alive·28min·GPU6 84%·step4250/10006·0.28s/step·ETA~27min。loss avg10~0.039（健康·偶有尖峰已回落）。GPU4/5/7 free·:30001/30003 DOWN。无新工作·训练完成后下轮跑 `python stage3_p2_rank.py --stage eval`（自启 :30006·3run·120题·check.py·cheat=0）→ McNemar A/B（P0 r=16 vs P2 r=64）。
 
