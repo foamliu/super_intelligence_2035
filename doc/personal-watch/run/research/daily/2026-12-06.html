@@ -49,18 +49,19 @@
 
 <header class="hero">
   <h1>论文观察日报 · 2026-12-06</h1>
-  <div class="sub">🌅 早报 · 00:00 早批 · 今日进度 <b>3 / 5</b> · 数据源 arXiv</div>
-  <div class="meta">更新：2026-12-06 00:1x CST（r351）｜ 双轨：A 最新论文 50%（今日 3/5 · 早批）· B 经典论文 50%（B 累计 647）｜ 作者网 610（X 226）｜ 作者信 273（累计）</div>
+  <div class="sub">🌅 早报 · 00:00 时窗 · 今日进度 <b>5 / 5</b>（早批 3 + r351b 补批 2）· 数据源 arXiv</div>
+  <div class="meta">更新：2026-12-06 00:3x CST（r351 + r351b 同窗补批）｜ 双轨：A 最新论文 50%（今日 5/5 · 已满）· B 经典论文 50%（B 累计 647）｜ 作者网 610（X 226）｜ 作者信 273（累计）</div>
 </header>
 
 <div class="note">
   <b>免责</b>：推荐 = <b>待读线索，非结论</b>；所有数字均为<b>论文作者自报、本线未复现</b>。标题照抄英文原题（不改写/不翻译），摘要为自写中文一句话。
-  本期 3 篇均经 arXiv API <code>200</code> + <code>application/atom+xml</code> + 真实 <code>published</code> 校验；abs 3/3 <code>200</code>，PDF 3/3 <code>200</code>（<code>%PDF-</code> / <code>%%EOF</code> 已核）。
+  本期 5 篇均经 arXiv API <code>200</code> + <code>application/atom+xml</code> + 真实 <code>published</code> 校验；abs 5/5 <code>200</code>，PDF 5/5 <code>200</code>（<code>%PDF-</code> / <code>%%EOF</code> 已核）。
   ⚠️ arXiv 周末不公告：最近公告批 <code>published</code> 上界 = <code>2026-12-03T18:59Z</code>；本窗为周末批 <code>≤120h</code>，LFM3 首次提交 <code>2026-11-30T23:07Z</code> 已如实标注，非超窗。
-  本期 3 篇均为<b>借鉴</b>类（面向 6 条研发线的可执行线索）；<b>news_ready 0 条</b>（无大众向一手事件点，不硬凑）。
+  🩹 r351b 同窗补批（loop 假阳性重试，非新时窗）：<b>复用</b> r351 已取候选池 <code>/tmp/fetch_r351.json</code>（<b>0 次新 arXiv 查询</b>），从 285 条未收录候选中补 <code>2612.06258</code> · <code>2612.06137</code> 至 <b>5/5</b>；2 篇 abs <code>200</code> + atom + 真实 <code>published</code>、PDF <code>200</code>（<code>%PDF-</code>/<code>%%EOF</code>）已核，与 SEEN / 近 7 天日报查重 0 命中。
+  本期 5 篇均为<b>借鉴</b>类（面向 6 条研发线的可执行线索）；<b>news_ready 0 条</b>（无大众向一手事件点，不硬凑）。
 </div>
 
-<h3 class="sec">A 轨 · 今日推荐（3 / 5 · 00:00 早批）</h3>
+<h3 class="sec">A 轨 · 今日推荐（5 / 5 · 00:00 早批 + r351b 补批）</h3>
 
 <div class="card">
   <h2>1. A Survey for LLM Agent Trajectory Analysis: From Failure Attribution to Enhancement</h2>
@@ -98,15 +99,39 @@
   </table>
 </div>
 
+<div class="card">
+  <h2>4. PLAIDEval: A Prompt-Level Axis-controlled Instruction Dataset for Instruction Following with Uniform Evaluation Verifiers</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>横向分析 <b>11</b> 个「指令遵循（IF）」基准，发现各家约束词表与打分器不同、分数无法同尺度比较（推理指令与 in-context 示例稀缺、不可解指令几乎缺席）；据此归纳共享的 <b>78</b> 类约束本体，构建 <b>1,450</b> 题、五个 split（Base / Reason / ICL / Agentic / Unsolvable）的 PLAIDEval，每题由合成流水线生成并配可执行 verifier + hardening 过滤；在非 Unsolvable 的 <b>1,300</b> 题上最强前沿模型 STRICT 仅 <b>.37</b>、最强本地模型 <b>.25</b>（旧基准为 .70–.95），模型在 gap split 上失分最多；Apache 2.0 开源。</td></tr>
+    <tr><th>作者/机构</th><td>Sara Rosenthal, Siva Sankalp Patel, Kshitij Fadnis, et al.（IBM；以论文页为准）</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-03（v1 · 周末窗口内）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.CL</code> · <span class="tag">借鉴</span></td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.06258">arxiv.org/abs/2612.06258</a></td></tr>
+    <tr><th>推荐理由</th><td>把「指令遵循」从各家私有打分变成<b>可比的统一 verifier</b>，直接对接 <b>posttrain / data / harness / designflow</b>。可落地动作：① 用其 78 类约束词表给 PyAether agentic SFT 数据做覆盖度盘点（找出我们缺失的约束类型）；② 借其「每题带可执行 verifier + hardening 过滤」改进 designflow 的 <code>check.py</code>（约束级断言，而非只看最终产物）；③ 在 posttrain 冻结评测里加其 <b>Agentic split</b> 作只读子集，统一口径。⚠️ 分数为作者自报、本线未复现；STRICT 定义见原文。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>5. Signals, Not Verdicts: Stateful Runtime Protection for Tool-Using Agents</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>把工具型 agent 的运行时防护从「单一判决」改为<b>结构化风险信号</b>：State Tracker 增量把已确认历史压成两个<b>隔离、无判决</b>的字段（Task Intent / Execution Environment），Signal Guard 一次前向对全部合法选项并行打分（<b>零解码 token</b>），再由确定性规则组合、可调严苛度、未见域可追加问题而无需重训；四个离线动作安全基准上 F1 达 <b>91.02%</b>、多步 STAC 攻击超基线 <b>10.60</b> F1；闭环部署把 Qwen3.6 攻击成功率从 <b>36.58%→8.26%</b>（AgentDojo）/ <b>36.36%→15.19%</b>（AgentDyn），保留 <b>89.41%</b> 良性效用、Guard 平均等待 <b>138.7 ms</b>。</td></tr>
+    <tr><th>作者/机构</th><td>Tiancheng Zhu, Mingjie Chen, Mingxue Zhang, et al.（共 13 位；以论文页为准）</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-03（v1 · 周末窗口内）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.CR</code> / <code>cs.AI</code> · <span class="tag">借鉴</span></td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.06137">arxiv.org/abs/2612.06137</a></td></tr>
+    <tr><th>推荐理由</th><td>与我们 <b>harness 的 PreToolUse 白名单 / posttrain 反作弊 hook / designflow judge hook</b> 同构，且直指「长 transcript 截断导致约束丢失、误报升高」这一实际痛点。可落地动作：① 借鉴「无判决状态字段（Task Intent / Execution Environment）」重写 PreToolUse hook 的状态摘要，缓解长轨迹截断误报；② 借 Signal Guard「一次前向给选项打分、零解码」降低 RL rollout 判分延迟；③ 在 posttrain anti-cheat 中引入「可调严苛度 + 未见域追加安全问句」机制，替代硬编码单一拦截策略。⚠️ 数字作者自报、未复现；其威胁模型为通用 app agent，用于 EDA 需重新划定攻击面与良性效用基线。</td></tr>
+  </table>
+</div>
+
 <h3 class="sec">附录 · 检索式与命中（可核验）</h3>
 <div class="card small">
-  <p><b>取数</b>：<code>research/arxiv_fetch.py --fetch --json --seen research/SEEN.md</code>；<code>queries.json</code> 全跑 <b>15</b> 条，限速 ≥3s，窗口 <code>weekend_batch ≤120h</code>；<code>n_kept=288</code>、<code>n_dropped=280</code>（超窗/失败）。</p>
+  <p><b>取数</b>：<code>research/arxiv_fetch.py --fetch --json --seen research/SEEN.md</code>；<code>queries.json</code> 全跑 <b>15</b> 条，限速 ≥3s，窗口 <code>weekend_batch ≤120h</code>；<code>n_kept=288</code>、<code>n_dropped=280</code>（超窗/失败）。<b>r351b 补批</b>直接复用该 JSON 输出（<code>/tmp/fetch_r351.json</code>，<b>0 次新查询</b>），从 285 条未收录候选取 2。</p>
   <p><b>去重</b>：与 <code>SEEN.md</code>（5,518 个 ID）比对后人工筛选；本轮 3 个 ID 标题级查重 <b>0</b> 命中；与近 7 天 <code>daily/</code> 无重复。</p>
   <p><b>本轮剔除</b>：纯 CV/机器人/量子等与本线关注领域弱相关条目未收（不凑数）；<code>published</code> 超 120h 的条目由脚本自动丢弃。</p>
 </div>
 
 <footer>
-  research 线 · 自包含单文件（内联 CSS、零外链、离线可开）· 生成于 2026-12-06 00:1x CST（r351）<br>
+  research 线 · 自包含单文件（内联 CSS、零外链、离线可开）· 生成于 2026-12-06 00:3x CST（r351 + r351b）<br>
   推荐 = 待读线索，非结论；数字均为论文作者自报、本线未复现。引用请以 arXiv 原文为准。
 </footer>
 
