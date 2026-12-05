@@ -1,5 +1,16 @@
 # S2 DataLoader OOM 内存崩溃 · 定量归因与方案书
 
+> **🔄 v22 更新（2026-12-05 15:44）· data 主导 · 🔄 MATH CROSS-SOURCE MERGE IN PROGRESS (6→1, 12→7 sources) · ROOT CAUSE = source count not shard count · step 7.92s (FAIL) · math merge ETA ~2h**：
+>
+> **🔑 v22 KEY DECISION — cross-source merge to reduce source count**：
+> 1. **ROOT CAUSE CONFIRMED**: 120-shard vs 180-shard makes NO difference (7.91s vs 7.78-7.82s). Bottleneck = **12 sources × 64 workers/node COW breakage** → 1.4TB Anon (2.1× S1's 666GB) → swap thrashing (.12 SwapFree=4KB) → +0.9s step time. S1 (7 sources) = 666GB/7.0s. S2 (12 sources) = 1.4TB/7.9s. Memory scales linearly with source count (~95GB/source + overhead).
+> 2. **ONLY REMAINING VIABLE EXPERIMENT**: Merge 6 math sources → 1 `math_combined` source (**12→7 sources = match S1 exactly**). Math total = 2.66TB (finemath 36G + megamath_pb 245G + math_l3 293G + math_l1 615G + nemotron 733G + megamath_web 816G). Expected: ~666GB mem / ~7.0s step. Does NOT change blend ratios (same data, same weights 0.20, just different physical packaging).
+> 3. **MERGE STARTED** (2026-12-05 15:43): `s2_math_crosssource_merge.sh`, ionice -c 3 + nice -n 19, round-robin symlinks for balanced output (196-363GB/shard), 10 output shards, ETA ~2h. Log: `/tmp/s2_math_cross_merge.log`. Output: `/nas_user/.../pre-blend-120/math_combined/`.
+> 4. **7-SOURCE TSV READY**: `blend_s2_preblend_7src.tsv` (7 sources, 70 shards, weights sum=1.000, web:code:math=4:4:2 ✅). Deploy after merge completes.
+> 5. **CURRENT TRAINING**: fork+nw=8+120shard still LIVE (step 410618, 7.92s, 0 OOM, loss ~1.45 stable). Keeping it running as fallback — will restart with 7-source config when merge completes.
+> 6. **DECISION TREE**: 7-source achieves ≤7.4s → ✅ S2 done, hand to pretrain. 7-source still >7.4s → also merge 3 code sources (12→5), retry. If 5-source still fails → write "S2 不做" with complete evidence.
+> 7. **HONEST ASSESSMENT**: This is the LAST promising experiment. All prior paths exhausted (spawn=OOM×5, fork 180shard=7.8s, fork 120shard=7.9s, nw=0=50% loss rejected). If 7-source fails, conclusion = "S2 不做".
+
 > **🔄 v21 更新（2026-12-05 15:25）· data 主导 · ✅ S2 120-shard fork+nw=8 LIVE: 8000 steps 0 OOM · step ~7.9s (≤7.4s ❌) · mem 1.4TB plateau · watchdog v2 restarted · FLAGGING FOR USER DECISION**：
 >
 > **🔑 120-SHARD EXPERIMENT RESULT (Dec-4 15:56 → Dec-5 15:25, ~23h)**：

@@ -2,29 +2,29 @@
 
 WAITING: 0
 
-> 🔧 **心跳 · 2026-12-05 (R1729, 15:25) — S2 fork+nw=8+120shard RUN #4 LIVE · 8000 steps 0 OOM · step ~7.9s (≤7.4s ❌) · Anon .29=1,424G .12=1,417G · swap nearly full · watchdog v2 restarted · iter_410000 · WAITING:0**
+> 🔧 **心跳 · 2026-12-05 (R1730, 15:45) — 🔄 MATH CROSS-SOURCE MERGE IN PROGRESS (6→1, 12→7 sources) · root cause=source count not shard count · S2 LIVE step 410618 @7.92s(FAIL) 0 OOM · math merge ETA~2h · 7src TSV ready · WAITING:0**
 
-> **本轮关键发现 (R1729)**：
-> 1. **S2 RUN #4 STILL ALIVE**: fork+nw=8+120shard, started Dec-4 15:56, now ~23h elapsed. Progressed iter_402000→410000 (**8000 steps, 0 OOM ✅**). Checkpoints every 2000 steps saved OK.
-> 2. **STEP TIME = ~7.9s (above 7.4s ❌)**: 651 logged steps, avg=7.91s, range 7.64–9.00s. Step time was 7.79s at step 2 and still ~7.9s at step 650 — **stable, NOT degrading**. Never below 7.4s. Root cause: memory pressure (1.4TB Anon vs S1's 666GB) → swap thrashing (.12 SwapFree=4KB!).
-> 3. **MEMORY = 1.4TB/node (2.1× S1)**: .29 AnonPages=1,424G MemAvail=449G SwapFree=3.5G · .12 AnonPages=1,417G MemAvail=299G SwapFree=4KB. Memory plateaued (hasn't crashed in 23h) but swap is essentially exhausted on .12.
-> 4. **WATCHDOG WAS DEAD** (died at 15:59, ~23h ago) → **restarted v2** (PID 2540601, threshold 1.7TB, checks every 15s, log `/tmp/s2_autokill_fork_nw8_v2.log`). Training continues safely.
-> 5. **VERDICT**: 0 OOM criterion ✅ PASS (8000 steps). Step ≤7.4s ❌ FAIL (avg 7.9s, consistently above threshold). Memory high but stable. **Flagging for user decision**: 7.9s is ~7% over 7.4s (not the 50% reduction the user feared from nw=0). Training is making progress — 8000 steps / 4 checkpoints saved.
-> 6. **PRETRAIN LOOP STILL DEAD** (19th+ crash) — data running S2 per user directive. OPS needs to restart pretrain loop.
+> **本轮关键发现+动作 (R1730)**：
+> 1. **ROOT CAUSE CONFIRMED**: 120-shard vs 180-shard = NO difference (7.91 vs 7.78-7.82s). Bottleneck = **12 sources × 64 workers COW** → 1.4TB Anon (2.1× S1 666GB) → swap thrash → +0.9s. Memory ∝ source count (~95GB/source). S1=7src/666GB/7.0s · S2=12src/1.4TB/7.9s.
+> 2. **LAST VIABLE EXPERIMENT STARTED**: Merge 6 math sources → 1 `math_combined` (**12→7 sources = match S1**). Math=2.66TB. Round-robin symlinks→10 balanced output shards (196-363GB). `s2_math_crosssource_merge.sh` running (ionice -c 3 nice -n 19, ETA ~2h). Log `/tmp/s2_math_cross_merge.log`.
+> 3. **7-SOURCE TSV READY**: `blend_s2_preblend_7src.tsv` (7 src, 70 shard, weights=1.000, 4:4:2 ✅). Deploy after merge.
+> 4. **S2 STILL LIVE**: fork+nw=8+120shard, step 410618, 7.92s (FAIL≤7.4s), 0 OOM ~23h, loss~1.45 stable. Keeping as fallback.
+> 5. **DECISION TREE**: 7src≤7.4s→✅S2 done. 7src>7.4s→merge code(12→5)retry. 5src fails→write"S2 不做"+evidence.
+> 6. **PRETRAIN LOOP STILL DEAD** — OPS needs restart.
 > 7. **latest ckpt**: iter_410000
 
 > **验收状态**：
-> - step ≤7.4s：❌ FAIL — avg 7.91s (range 7.64–9.00s), stable but consistently above 7.4s
-> - ≥2000 步 0 OOM：✅ PASS — 8000 steps, 0 OOM in ~23h
-> - shard merge：✅ 10/10 DONE
-> - TSV deployed：✅ 120 shard (blend_s2_preblend.tsv)
-> - **120-shard fork+nw=8 实验**：0 OOM ✅ / step 7.9s ❌ / mem 1.4TB (precarious but stable)
+> - step ≤7.4s：❌ FAIL — avg 7.92s (last 20: 7.87s), stable but consistently above 7.4s
+> - ≥2000 步 0 OOM：✅ PASS — 8600+ steps, 0 OOM in ~23h
+> - shard merge (within-source)：✅ 10/10 DONE
+> - **cross-source merge (math 6→1)**：🔄 IN PROGRESS (ETA ~2h, started 15:43)
+> - 7-source TSV：✅ READY (`blend_s2_preblend_7src.tsv`)
 
 > **下一步**：
-> 1. **MONITOR**: Let S2 continue running (making progress, saving checkpoints). Watchdog guards against OOM crash.
-> 2. **FLAG FOR USER**: Step time 7.9s > 7.4s threshold — is this acceptable (~7% over, not 50% like nw=0)? Or declare "S2 不做"?
-> 3. **IF USER REJECTS 7.9s**: Try reducing shard count to 100 (match S1) — would reduce COW pressure, expected mem ~700-800GB, step ~7.0-7.2s. But changes blend ratios.
-> 4. **IF USER ACCEPTS 7.9s**: Let it run to completion (700k iters). At 7.9s/step, remaining ~290k steps ≈ 23.7 days.
+> 1. **MONITOR merge**: Check `/tmp/s2_math_cross_merge.log` next round. When `.done` appears → deploy 7src TSV
+> 2. **RESTART S2 with 7-source**: Stop current 120-shard run → `cp blend_s2_preblend_7src.tsv blend_s2_preblend.tsv` → resume from iter_410000 → 50-step smoke (step ≤7.4s? 0 OOM?)
+> 3. **IF 7src ≤7.4s**: ✅ Run ≥2000 steps confirm → hand to pretrain
+> 4. **IF 7src >7.4s**: Also merge 3 code sources (12→5 total) → retry. If still fails → write "S2 不做" + evidence
 > 5. S2 stable后 SIGCONT 恢复 D2 分词 (prolong/wholebooks still SIGSTOP'd)
 
 > 📋 **2026-12-04 运维令 · S2 blend pre-blend shard 数优化**
