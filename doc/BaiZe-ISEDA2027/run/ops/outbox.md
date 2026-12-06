@@ -8081,3 +8081,71 @@ echo "=== DONE 338 | $(date '+%F %T') ==="
 ```
 SKIP: RUN 338 仅 .12
 ```
+
+---
+
+## RUN_ID 339 · 2026-12-06 14:34:45 · host=`whag0pgpuap12` · exit=0
+
+**命令**
+```bash
+set -u
+case "$(hostname)" in *ap12*) ;; *) echo "SKIP: RUN 339 仅 .12"; exit 0;; esac
+echo "[0] host=$(hostname) date=$(date '+%F %T')"
+cd /nas_train/app.e0031982/code/super_intelligence_2035 || exit 0
+echo "== A. run/reports 与顶层 reports 的未跟踪/改动 =="
+git status --short -- doc/BaiZe-ISEDA2027/run/reports doc/BaiZe-ISEDA2027/reports 2>/dev/null | head -20
+ls -lt doc/BaiZe-ISEDA2027/run/reports/*.html 2>/dev/null | head -5
+echo "== B. MEMORY 状态 =="
+ls -l doc/BaiZe-ISEDA2027/run/MEMORY_PRETRAIN_2B.md
+timeout 10 git status --short -- doc/BaiZe-ISEDA2027/run/MEMORY_PRETRAIN_2B.md 2>/dev/null
+echo "== C. 最后一次 agent 的工具痕迹 =="
+tail -800 /tmp/baize_pretrain_loop.log | grep -nE '\$ |→ |\[✓\]|Write|Edit|MEMORY_PRETRAIN|overlap_measured|report_s1s2' | tail -20 | cut -c1-200
+echo "== D. loop 最近返回/推送 =="
+grep -E 'opencode returned|nothing of ours|ahead=|committed' /tmp/baize_pretrain_loop.log | tail -8 | cut -c1-160
+echo "=== DONE 339 | $(date '+%F %T') ==="
+```
+
+**输出**
+```
+[0] host=whag0pgpuap12 date=2026-12-06 14:34:45
+== A. run/reports 与顶层 reports 的未跟踪/改动 ==
+ M doc/BaiZe-ISEDA2027/run/reports/report_pretrain_llamacpp_scaling_zh.html
+-rw-r----- 1 app.e0031982 app.adm  47252 Dec  6 14:34 doc/BaiZe-ISEDA2027/run/reports/report_pretrain_llamacpp_scaling_zh.html
+-rw-r----- 1 app.e0031982 app.adm  15319 Dec  6 14:08 doc/BaiZe-ISEDA2027/run/reports/report_s2_zero_overlap_plan_zh.html
+-rw-r----- 1 app.e0031982 app.adm   9427 Dec  6 10:57 doc/BaiZe-ISEDA2027/run/reports/report_infra_tunnel_portdrift_zh.html
+-rw-r----- 1 app.e0031982 app.adm  27260 Dec  6 00:41 doc/BaiZe-ISEDA2027/run/reports/report_waveform_vqa_bench_construction_zh.html
+-rw-r----- 1 app.e0031982 app.adm  10577 Dec  5 16:32 doc/BaiZe-ISEDA2027/run/reports/report_small_model_survey_zh.html
+== B. MEMORY 状态 ==
+-rw-r----- 1 app.e0031982 app.adm 23978 Dec  6 12:40 doc/BaiZe-ISEDA2027/run/MEMORY_PRETRAIN_2B.md
+== C. 最后一次 agent 的工具痕迹 ==
+573:[0m$ [0m# Check cached shuffle_index availability for all relevant sources
+605:[0m$ [0m# Fix: cache is in shard subdirectory, not next to .idx
+645:[0m→ [0mRead /nas_train/app.e0031982/code/baize-llm/scripts/gen_blend.py[90m [limit=100][0m
+646:[0m→ [0mRead /nas_train/app.e0031982/code/baize-llm/scripts/gen_blend.py[90m [offset=100][0m
+649:[0m$ [0m# Run gen_blend.py for S1 and S2 to get exact blend configs
+693:[0m← [0mWrite pretrain/measure_s1s2_overlap.py
+698:[0m→ [0mRead /nas_train/app.e0031982/miniforge3/envs/py310/lib/python3.10/site-packages/megatron/core/datasets/gpt_dataset.py[90m [offset=620, limit=80][0m
+701:[0m← [0mWrite pretrain/measure_s1s2_overlap.py
+723:[loop] 2026-12-06 14:30:27 WAITING=1 (async task running) → sleep 120s
+728:[0m→ [0mRead MEMORY_PRETRAIN_2B.md[90m [limit=100][0m
+731:[0m$ [0mcd /nas_train/app.e0031982/code/super_intelligence_2035 && git pull 2>&1 | tail -5
+734:[0m→ [0mRead MEMORY_PRETRAIN_2B.md[90m [offset=100][0m
+736:[0m$ [0mcd /nas_train/app.e0031982/code/super_intelligence_2035 && ssh 10.239.2.12 "nvidia-smi --query-gpu=index,utilization.gpu,memory.used --format=csv,noheader 2>/dev/null" 2>/dev/null; echo 
+746:app.e00+ 1754063  0.0  0.0   5792  1016 ?        S    14:32   0:00 timeout -k 15 2400 opencode run --auto -m agi-gateway/glm-5.2 # BAIZE_PRETRAIN_2B_TASK.md? ### ❓ 用户原话（2026-12-06 14:4
+747:app.e00+ 1754064 64.9  0.0 90087052 632140 ?     Sl   14:32   0:32 opencode run --auto -m agi-gateway/glm-5.2 # BAIZE_PRETRAIN_2B_TASK.md? ### ❓ 用户原话（2026-12-06 14:4x）· 要求实地
+755:[ ] Write script to replay S2's actual read samples and intersect with S1 consumed set
+757:[ ] Write report HTML + results JSON, update MEMORY
+759:[0m$ [0mssh 10.239.2.12 "ls /nas_train/app.e0031982/code/baize-llm/scripts/configs/ 2>/dev/null; echo '==='; ls /nas_train/app.e0031982/code/baize-llm/configs/blend*.tsv 2>/dev/null"
+774:[0m$ [0mssh 10.239.2.12 "ls /nas_train/app.e0031982/code/BaiZe-ISEDA2027/nemo_experiments/baize2b/ 2>/dev/null | head -20; echo '==='; ls /nas_train/app.e0031982/code/BaiZe-ISEDA2027/nemo_experi
+797:[0m$ [0mssh 10.239.2.12 "find /nas_train/app.e0031982/code/baize-llm -name 'cursor_offset*' -o -name 'consumed_per_source*' -o -name '*s1*offset*' 2>/dev/null | head -20; echo '==='; find /nas_u
+== D. loop 最近返回/推送 ==
+[push] nothing of ours to commit.
+[loop] 2026-12-06 13:35:19 opencode returned (exit 0), checking git sync ...
+[loop] 2026-12-06 13:48:19 opencode returned (exit 0), checking git sync ...
+[push] ahead=0 behind=0
+[push] nothing of ours to commit.
+[loop] 2026-12-06 14:30:22 opencode returned (exit 0), checking git sync ...
+[push] ahead=0 behind=2
+[push] nothing of ours to commit.
+=== DONE 339 | 2026-12-06 14:34:45 ===
+```
