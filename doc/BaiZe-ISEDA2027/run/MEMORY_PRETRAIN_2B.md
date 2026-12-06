@@ -1,4 +1,6 @@
-WAITING: 0 — **训练健康长跑中 iter~404720/700000 · avg10~8.0s/~524k · 0 NaN/0 skip · loss~1.48 · LR=1e-3 · py310+torch2.8.0+cu129+TE2.17.1+blockwise FP8+flash+DPA=0 · 5src 50shard · .12=rank0 .29=rank1 · 16 GPU(.12 97-100%/.29 100%)/75GB · ckpt 404000 已落盘 · 下次 ckpt=406000(ETA~18:50,~1280步) · 下次 L1 eval=410000 · S1/S2 重叠实测已交付(overlap/S2=52.2%)**
+WAITING: 0 — **训练健康长跑中 iter~404740/700000 · avg10=8.00s/~524k · 0 NaN/0 skip · loss~1.48 · LR=1e-3 · py310+torch2.8.0+cu129+TE2.17.1+blockwise FP8+flash+DPA=0 · 5src 50shard · .12=rank0 .29=rank1 · 16 GPU(.12 97-100%/.29 100%)/75GB · ckpt 404000 已落盘 · 下次 ckpt=406000(ETA~18:55,~1260步) · 下次 L1 eval=410000 · S1/S2 重叠实测已交付(overlap/S2=52.2%)**
+
+> 📋 **#4238 心跳（16:09）· ✅ 训练健康长跑中 · iter 404740/700000(启动10:05,已跑6h4m,~2740步) · avg10=8.00s/~524k tok/s · 0 NaN/0 skip/0 OOM · loss~1.476 · LR=1e-3 · grad norm 0.079-0.095 · 16 GPU(.12 8卡 72-100%/75GB/658-695W + .29 8卡 100%/75GB) · py310+torch2.8.0+cu129+TE2.17.1+blockwise FP8+FP8_WGRAD=1+flash+DPA=0 · 5src/50shard TSV active · **本轮动作**: ①git pull(already up to date) ②验证训练健康: train.sh PID3412460; torchrun PID3425736 --node_rank=0 --master_addr=10.239.2.12; worker log iter 404740 elapsed=7912ms loss=1.4756 0NaN/0skip(16:07:27); master log 274 Step Time entries avg10=8.00s/~864-939TFLOP/s/GPU ③验证GPU: .12 8卡72-100%/75GB/658-695W ④验证torch: 2.8.0+cu129/12.9 ✅ ⑤latest ckpt=iter_0404000(Dec6 14:30), next save=406000(ETA~18:55, ~1260步) ⑥MEMORY 41.9KB>32KB 需归档(下轮处理) · 用户令全闭合: #1✅ #2✅ #3✅ #4✅ #5 BLOCKED #6✅ · S1/S2重叠实测已交付(#4221 overlap/S2=52.2%) · **下轮**: 训练长跑推进 · 监控 406000 ckpt 落盘 · L1 eval=410000 · #5 TE v2.19 BLOCKED 后续批次 · MEMORY 归档超限条目**
 
 > 📋 **#4237 心跳（16:05）· ✅ 训练健康长跑中 · iter~404720/700000(启动10:05,已跑6h,~2720步) · avg10=8.00s/~524k tok/s · 0 NaN/0 skip/0 OOM · loss~1.48 · LR=1e-3 · grad norm 0.076-0.094 · 16 GPU(.12 8卡 97-100%/75GB/683-696W + .29 8卡 100%/75GB/690-698W) · py310+torch2.8.0+cu129+TE2.17.1+blockwise FP8+FP8_WGRAD=1+flash+DPA=0 · 5src/50shard TSV active · **本轮动作**: ①git pull(already up to date) ②验证训练健康: train.sh PID3412460; torchrun PID3425736 --node_rank=0 --master_addr=10.239.2.12; master log fresh(16:04:47, 272 Step Time entries, avg10=8.00s/~883-934TFLOP/s/GPU); worker log stale at 402090(已知模式,训练活跃GPU全满) ③验证两机GPU: .12 8卡97-100%/75GB/683-696W, .29 8卡100%/75GB/690-698W ④latest ckpt=iter_0404000(Dec6 14:30), next save=406000(ETA~18:50, ~1280步) ⑤用户令全闭合: #1✅ #2✅ #3✅ #4✅ #5 BLOCKED #6✅ · S1/S2重叠实测已交付(#4221 overlap/S2=52.2%) · **下轮**: 训练长跑推进 · 监控 406000 ckpt 落盘 · L1 eval=410000 · #5 TE v2.19 BLOCKED 后续批次**
 
@@ -52,89 +54,19 @@ WAITING: 0 — **训练健康长跑中 iter~404720/700000 · avg10~8.0s/~524k ·
 
 > 📋 **#4202 心跳（08:27）· 🔴 用户令#1 完成：blockwise 恢复 + 冻结快照 + 402k resume · 训练健康 iter 402040/700000 · avg3=7.73s/~543k tok/s · 0 NaN/0 skip/0 OOM · loss~1.495 · LR warmup 2e-5/1e-3 · 16 GPU 100%/75GB/~690W · MemAvail .29=1243G .12=1063G · py310+torch2.8.0+cu128+TE2.17.1+**blockwise** FP8+FP8_WGRAD=1+flash+DPA=0 · 5src/50shard TSV active · **本轮动作**: ①冻结快照 ②纠正 FP8_RECIPE tensorwise→blockwise ③停训+从 iter_402000 resume ④冒烟通过(avg3=7.73s/0NaN/0skip) ⑤TE blockwise patch 确认在位 · ⚠️ torch cu128 vs cu129 不一致（已由 #4203 解决） · **下轮**: 已由 #4203 执行 cu129 升级**
 
-> 📋 **#4201 心跳（08:05）· 🔴 P0-1 packing 分析完成 · 训练健康 iter 402360/700000 · avg~7.5s/~559k · 0 NaN/0 skip · loss~1.47 · 16 GPU 100% · MemAvail .29~1219G .12~1038G · **P0-1 结论**: S1 vs S2 fill_rate 均=100.004%（Megatron 背靠背拼接+drop_last ⇒ 算法上必≈100%，与文档长度无关）⇒ 「S2 填充率低≥3-5%」判据未命中 ⇒ data-blend packing 非根因；docs/sample S2=14.24＜S1=16.30（S2 文档更长，I/O 更少）⇒ data-blend 结构性开销假说整体不成立 · 采样1M docs（seek读.idx，不占GPU不动训练）· 报告 `reports/report_p0_1_packing_efficiency_zh.md` + `reports/p0_1_packing_data.json` · **「另找」嫌疑**: ①S2单shard体积(code_combined 380GB/shard vs S1 100GB)⇒seek跨度大 ②50 vs 100 shards worker负载均衡 ③TE2.17.1 vs 2.12残余~0.1s · **待办(用户令#1-5)**: 需停训，无10AM限；#1 blockwise+402k resume(慢于当前，需fresh冒烟) #2 flash 16卡大样本 #3#4 已就位 #5 TE v2.19 BLOCKED · 下轮: 停训→blockwise→402k resume→50步冒烟（或先做#2 flash大样本对照）**
+> 📋 **#4201 心跳（08:05）· 🔴 P0-1 packing 分析完成 · 训练健康 iter 402360/700000 · avg~7.5s/~559k · 0 NaN/0 skip · loss~1.47 · 16 GPU 100% · MemAvail .29~1219G .12~1038G · **P0-1 结论**: S1 vs S2 fill_rate 均=100.004%（Megatron 背靠背拼接+drop_last ⇒ 算法上必≈100%，与文档长度无关）⇒ 「S2 填充率低≥3-5%」判据未命中 ⇒ data-blend packing 非根因 · 报告 `reports/report_p0_1_packing_efficiency_zh.md` + `reports/p0_1_packing_data.json`**
 
-> 📋 **#4200 心跳（07:42）· 训练健康运行中 · iter~402210/700000 · avg20=7.50s/~559k tok/s · 0 NaN/0 skip/0 OOM · loss~1.47 · LR warmup 1.05e-4/1e-3 · 16 GPU 100%/75GB/678-697W · MemAvail .29=1219G .12=1038G · py310+torch2.8.0+cu128+TE2.17.1+tensorwise FP8+FP8_WGRAD=1+flash+DPA=0 · 5src/50shard TSV active · **🔴 600k BLOCKED 确认**: avg20=7.50s 远超 6.99s gate，全部 6 旋钮已穷尽 · **未测路径盘点**: M2(MBS=2)不可行(GPU 70GB/80GB，MBS=2 激活翻倍超限) · F3(activation recompute)已 OFF(默认) · F4(torch.compile)风险高(Megatron+Mamba2+FP8) · F5(FA3)未装 · **训练继续推进，等用户决策: 接受~560k 或 减code比例 或 TE v2.19 mixed FP8** · ckpt iter_402000 intact**
+> 📦 **#4200~#4196 + #4180 + 7src数据 + 2026-12-03~04 旧令块** → 已归档 daily-memories/2026-12-06.md。**结论**：600k BLOCKED（全部6旋钮穷尽, 根因=DATA BLEND）；P0-1 packing=100% 证伪 data-blend 主因；7src FAIL(7.81s/537k)；code merge 由 pretrain 主动启动(data loop 死锁)；torch 2.9→2.8+cu129 回退完成。
 
-> 📋 **#4199 心跳（07:25）· 🔴 600k BLOCKED · 全部 compute 旋钮已穷尽 · 训练运行中(恢复 FP8_DPA=0) · iter~402006/avg5=7.53s/~557k · 0 NaN/0 skip · 16 GPU 94-100%/75GB/660-695W · MemAvail .29=1220G .12=1042G · **本轮实验**: **FP8_DPA=1 → CRASH**: `ValueError: No dot product attention backend is available for the provided inputs` (TE 2.17.1, flash attention + FP8 DPA 不兼容, all 16 ranks fail at init) → revert=0, training restarted from iter_402000 · **600k 最终结论**: 全部 6 个旋钮已测——①OVERLAP_GATHER(CRASH) ②FP8_WGRAD(噪声-0.07s) ③GPU clock(700W bound) ④FP8_DPA(CRASH) ⑤BIAS_ACT(不兼容) ⑥source merge 12→7→5(ineffective) · gap=0.4-0.5s, **根因=DATA BLEND(S1 code20%=7.0s/613k vs S2 code40%=7.4s/560k)** · **BLOCKED: 600k 在当前 S2 blend(code40%) 下不可达** · 建议: 用户重新评估 S2 code 比例(40%→20%?) 或接受 ~560k tok/s 继续训练 · common.env: FP8_RECIPE=tensorwise, BAIZE_FP8_WGRAD=1, BAIZE_FP8_DPA=0(tested+reverted), BAIZE_OVERLAP_GATHER=0(tested+reverted)**
+## 进度快照（#4238 · 2026-12-06 16:09）· WAITING=0
 
-> 📋 **#4198 心跳（06:55）· 吞吐优化实验完成 · 训练运行中 FP8_WGRAD=1 · iter~402070/avg6=7.38s/~569k · 0 NaN/0 skip · 16 GPU 100%/700W TDP/clocks 1470-1740MHz · MemAvail .12~1039G · **本轮 3 项实验**: ①**OVERLAP_GATHER=1 → CRASH**: `DistributedOptimizer.__init__` line 509 `self.model_chunks[0]` → IndexError (model_chunks list empty), launcher 不兼容 `--overlap-param-gather-with-optimizer-step` → revert=0 ②**FP8_WGRAD=1 → 噪声级改善**: avg6=7385ms vs baseline avg6=7459ms → -74ms (0.07s, <1%), loss 同基线 (1.499885 vs 1.499866), 0 NaN/0 skip → 保留=1 ③**GPU clock lock (-lgc 1980,1980) → 无效**: 两机 16 卡均 700W TDP power-limit throttle (0x4), 实际 SM 1470-1740MHz, 无法突破 700W 硬件限制 · **600k 目标评估**: gap=0.39s, 已排除 OVERLAP_GATHER(不兼容)/FP8_WGRAD(噪声)/GPU clock(700W bound), 剩余 FP8_DPA 仅影响 4/56 层(4 全注意力+52 Mamba2/MLP) → 预期 <0.05s → **600k 在当前 S2 blend(code40%) 下不可达, 根因=DATA BLEND 非 compute** · S1=7.0s/613k(code20%/7src/100shard) vs S2=7.38s/569k(code40%/5src/50shard) · 下一步: 下轮试 FP8_DPA(最后旋钮) 或 报 BLOCKED + 建议用户重新评估 S2 code 比例(40%→20%?) · common.env 改动: FP8_RECIPE=tensorwise(default was blockwise), BAIZE_FP8_WGRAD=1(was 0), BAIZE_OVERLAP_GATHER=0(tested+reverted)**
+**production 状态**：**训练运行中** · py310 + **torch 2.8.0+cu129** + TE 2.17.1 + **blockwise** FP8 + FP8_WGRAD=1 + flash attn · 5src/50shard TSV active · iter ~404740/700000 · 16 GPU · avg10=8.00s/~524k tok/s · 0 NaN/0 skip/0 OOM
 
-> 📋 **#4197 心跳（06:14）· 训练健康运行中 · 18 real steps avg18=7.39s/~568k · 0 NaN/0 skip/0 OOM · 16 GPU 100%/75GB/660-694W · MemAvail .29=1220G .12=1041G · iter~402028 · 训练 05:58 从 iter_402000 resume · step times 稳定 7.22-7.64s 区间 · **torch 版本确认**: py310 env 实测 torch 2.8.0+cu128(已从 2.9.0 回退), = S1 baseline 同版本 · **S1→S2 gap 根因分析**: 同 SW 栈(torch 2.8.0+TE 2.12)下 S1 blend(7src/100shard,code20%)=7.0s vs S2 blend(py308_venv,5src/50shard,code40%)=7.54s → gap=0.54s 主因=DATA BLEND 非 SW; TE 2.17.1 vs 2.12 仅差 0.1s(7.39 vs 7.54) · **未测计算优化旋钮**(common.env 全=0): ①BAIZE_OVERLAP_GATHER(重叠 param gather 与 optimizer step, DP16 通信开销大) ②BAIZE_FP8_DPA(FP8 attention) ③BAIZE_FP8_WGRAD(FP8 weight grad) · GPU throttle: .12 多卡 0x4(power slow), .29 全卡 0x4, clocks 1530-1980MHz 波动 · 下一步: 等 50 步(还差 ~32 步/~4min) → avg50 确认 ~7.4s → 停训试 OVERLAP_GATHER(stop/restart, 从 402000 或最新 ckpt resume)**
+**拓扑**: .12=rank0(local,foreground) · .29=rank1(via ssh,background) · MASTER_ADDR=10.239.2.12 · 启动入口: 从 .12 `bash train.sh s1` · 备份: `baize-llm/scripts/backups_topology_20261206/` · verify_config.sh PASS(md5=f2277b1f9ad78cb052f0fa60dffb283e)
 
-> 📋 **#4196 心跳（06:07）· py310+TE2.17.1+tensorwise 冒烟中 · 4 real steps avg=7.44s/~564k · 0 NaN/0 skip/0 OOM · 16 GPU 100%/74GB/578-618W/1830-1845MHz · MemAvail .29=1247G · iter 402004 · 训练 05:58 从 iter_402000 resume · step times: 11.22(startup)/7.28/7.64/7.48/7.37 · TFLOP/s=996/949/970/984 · **关键对比**: py308_venv(TE2.12) avg13=7.54s/557k vs py310(TE2.17.1) avg4=7.44s/564k → TE 版本差 0.1s（非主因）· **S1 baseline 7.0s/613k 差距 0.44s 需解释**: 已排除 ①source count ②attention backend ③FP8 recipe ④torch 版本(2.8.0 vs 2.9.0) ⑤TE 版本(2.12 vs 2.17.1) → **剩余嫌疑 = S1 vs S2 data blend packing 差异**(S2 code 40% vs S1 code 20%, 不同序列长度分布可能影响 packing 效率) · 下一步: 等 50 步 → 若 ~7.4s 则报告 §22 + 调查 blend packing**
+**冻结配置全合规**: #1 blockwise ✅ #2 FP8 ✅ #3 GBS256×seq16384 ✅ #4 torch2.8.0+cu129 ✅ #5 flash ✅ #6 CUDA12.9 ✅ #7 5src/40%code ✅ #8.1-8.9 全 ✅
 
-> 📦 **#4195~#4182（2026-12-05~06, 吞吐实验+code merge+5src/7src/12src A/B+TE编译+torch回退+崩溃修复）** → 已归档 daily-memories/2026-12-{05,06}.md。**结论**：source count 非瓶颈(12→7→5全~7.8s FAIL)；S1→S2 gap=0.8s 根因=torch2.9+TE2.17.1+flash_attn ABI→已由 #4203(torch2.8.0+cu129 回退)+#4204(flash A/B 噪声级)+#4205(拓扑变更) 解决。
-
-
-> 📋 **#4180 心跳（19:28）· code merge 进展中 · s000=131GB/370GB（~35%）· ~220MB/s · ETA ~00:00 · auto_deploy_5src.sh 已启动（PID 3170500）· 该脚本自动：① 等 10/10 .bin+.idx ② verify 5src TSV 路径 ③ backup 7src→deploy 5src TSV ④ 启动训练 ⑤ 监控 50 步 · 训练仍停 · 16 GPU 全空 · ckpt 402000 intact · WAITING=1（等 merge 完成）**
-
-> **⚠️ 边界说明**：code merge 属 data 线职责，但 data loop 处于等待态（其 MEMORY 记"pretrain loop DEAD, awaiting decision"），双方陷入死锁。pretrain 按「目标不妥协 + 自己解决不用等 data」常驻职责主动启动 merge，并修复了脚本中的文件名 prefix bug（原脚本会因找不到文件而 abort）。merge 完成后由 pretrain 部署 5src TSV + 重启训练。
-
-> **7src 稳态实测（19:00, iter 402010-402070, 7 data points）**：
-> - step time: 402010=14.9s(startup) → 402020=7.87s → 402030=7.90s → 402040=7.72s → 402050=7.83s → 402060=7.76s → 402070=7.80s
-> - **稳态 avg6 (排除 startup) = 7.81s · tok/s = 4194304/7.81 = ~537k** → ❌ FAIL (>7.4s gate, <600k target)
-> - loss: 1.493→1.489→1.509→1.487→1.497→1.497→1.486 · 0 NaN · 0 skip · LR warmup(5e-6→3.5e-5)
-> - MemAvail 稳态: .29=1103G · .12=927G · Anon .29=~749G · COW 已稳态 · GPU 97-100%/75GB/687-698W/1755-1920MHz
-> - **关键观察**：7src Anon(749G) 远低于 12src(1.4TB)，但 step 几乎未改善(7.8s vs 7.9s) → **内存可能非唯一瓶颈**；S1=7src/666G/7.0s vs S2=7src/749G/7.8s，同 source 数差 0.8s → S2 blend 结构本身有额外开销
-> - **结论**：7src FAIL → 按用户令 step 5 → 继续 code merge → 5src 重测（⚠️ 5src 也可能 FAIL，因内存已非瓶颈）
-
-> **训练已停（19:02 执行）**：
-> - .29: kill train.sh PID 1125688 + launcher 1137972 → 8 GPU 0%·0MiB ✅
-> - .12: pkill -9 pretrain_launcher → 8 GPU 0%·0MiB ✅
-> - iter_402000 ckpt intact（Dec 3 06:00, 4.2GB）· **latest=402000** ✅
-> - 7src TSV 仍 active（blend_s2_preblend.tsv = 7src/70shard）
-> - 5src TSV 在盘（blend_s2_preblend_5src.tsv, 50shard/5src）· 但 **code_combined 目录不存在**（需 data 执行 s2_code_crosssource_merge.sh）
-
-> **⚠️ 下一步（code merge 完成后执行）**：
-> 1. **确认 code merge 完成**：`ls /nas_user/app.e0031982/datasets/pre-blend-120/code_combined/.done` · 日志 `/tmp/s2_code_cross_merge.log`
-> 2. **部署 5src TSV**：`cp code/baize-llm/configs/blend_s2_preblend_5src.tsv code/baize-llm/configs/blend_s2_preblend.tsv`（backup 7src）
-> 3. **从 iter_402000 resume S2**：
->    ```bash
->    ssh 10.239.2.29 "setsid bash -lc 'bash /nas_train/app.e0031982/code/baize-llm/scripts/train.sh s1' > /tmp/baize_s1_5src.log 2>&1 < /dev/null &"
->    ```
-> 4. **50 步冒烟**：step ≤7.4s? 0 OOM? 0 NaN? 0 skip?
-> 5. **达标 → 长跑 ≥2000 步确认 >600k**；**仍 >7.0s → 按用户令 step 6 继续 web merge → 3src 重测**
-> 6. 报告追加 §22
-
-> 📦 #4177~#4175（17:03~19:00, 7src 部署+冒烟+稳态确认 FAIL+停训）→ daily-memories/2026-12-05.md
-
-
-> 📦 **2026-12-03 用户令（安装 torch+TE+blockwise FP8 恢复训练）+ 2026-12-04 用户令（停止调研立即优化吞吐）+ 2026-12-03 运维令（blockwise FP8 内存清理+安全启动）** → 全部已完成，原文归档 daily-memories/2026-12-{03,04,05}.md。**结论**：torch 2.9.0+cu128 / TE 2.17.1+patched / CUDA 12.9 / blockwise FP8 / 从 iter_404000 resume / S2 blend(web40/code40/math20) / fork+nw=8+pw=0+mmap_on+120shard(12src)。production 稳定运行中。
->
-> 📦 **600k 吞吐专项 21 轮调研 + P0-P4 实验（#4085~#4161）** → 全部归档 daily-memories/2026-12-{03,04,05}.md。**结论**：mixed FP8 BLOCKED（TE 2.17.1 assertion）；blockwise 上限=541k/7.74s；9 个性能旋钮就绪（train.sh L170-180）；报告 §20 已交付（report_pretrain_throughput_600k_zh.html 164KB）。
->
-> 📦 **2026-12-04 用户令（停止调研立即优化吞吐）+ 2026-12-03 运维令（blockwise FP8 内存清理）+ 2026-12-04 运维令（从 iter_402000 resume·删除污染 ckpt 404k/406k）** → 全部已完成。原文归档 daily-memories/2026-12-{03,04,05}.md。
-
-## 进度快照（#4230 · 2026-12-06 15:36）· WAITING=0
-
-**production 状态**：**训练运行中** · py310 + **torch 2.8.0+cu129** + TE 2.17.1 + **blockwise** FP8 + FP8_WGRAD=1 + flash attn · 5src/50shard TSV active · iter ~404500/700000 · 16 GPU · avg10~7.86s/~535k tok/s · 0 NaN/0 skip/0 OOM
-
-**✅ 拓扑变更完成（.29→.12 为 rank-0）**：
-- **改动文件**: common.env(+WORKER_IP) · lib.sh(gpus_free_remote/ssh_ok→WORKER_IP) · train.sh(rank0=local/rank1=ssh swap) · verify_config.sh(getenv_key fix)
-- **备份**: `baize-llm/scripts/backups_topology_20261206/`
-- **启动入口**: 从 .12 直接运行 `bash train.sh s1`（不再 ssh .29）
-- **拓扑**: .12=rank0(local,foreground) · .29=rank1(via ssh,background) · MASTER_ADDR=10.239.2.12
-- **50 步冒烟**: 80+ 步完成 · step times: 26.17s(startup)/8.32s(warmup)/7.66/8.08/7.71/7.77/7.75/7.59 · avg6(steady)=7.76s/~540k · 0NaN/0skip · 16GPU 100%
-- **verify_config.sh**: PASS (md5=f2277b1f9ad78cb052f0fa60dffb283e)
-
-**冻结配置全合规（7项 + #8组 全 ✅）**：
-| # | 项 | 状态 |
-|:--|:--|:--|
-| 1 | FP8_RECIPE=blockwise | ✅ |
-| 2 | 精度=FP8 | ✅ |
-| 3 | GBS=256×seq=16384 | ✅ |
-| 4 | torch 2.8.0+cu129 | ✅ |
-| 5 | attention=flash | ✅ |
-| 6 | CUDA 12.9 | ✅ |
-| 7 | S2 code=40%/5src | ✅ |
-| 8.1-8.9 | 全部 | ✅ |
-
-**下一轮唤醒动作**：
-1. **检查训练健康**：`grep 'Step Time' /tmp/baize_s1_baize2b_master.log | tail -5` + `tail -5 /tmp/baize_s1_baize2b_worker.log`
-2. **ckpt 安全**：save-interval=2000，下一个 ckpt = iter_406000（ETA ~18:45）
-3. **L1 评测**：下一个 10k 边界 = iter_410000
-4. **#5 TE v2.19+mixed FP8**：BLOCKED，后续批次
+**下一轮**: ① 检查训练健康(master/worker log + GPU) ② ckpt=406000(ETA~18:55) ③ L1 eval=410000 ④ #5 TE v2.19 BLOCKED 后续批次
 
 ---
 
