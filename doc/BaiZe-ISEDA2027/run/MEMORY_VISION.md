@@ -1,13 +1,14 @@
 WAITING: 0
 
-> 🚀 wake#2188 2026-12-07 06:47 · **NFS 仍 jam·P4 watcher 已部署·GPU6 free**：
-> NFS 状态：`import torch` 90s timeout fail（load avg=176·pretrain 双机16卡饱和）。**infra 失败（铁律2）·非能力结论**。
-> **本轮动作**：① 验证 P4 selective/aug 脚本就绪无误（stage3_p4_selective.py 预注册完整·auto-launch 脚本 NFS 检查正确）；② **部署后台 watcher**（`p4_nfs_watcher.sh`·PID 1363410）——每 5min 轮询 torch import，NFS 恢复后**自动串行启动** P4 selective（~20min）→ P4-aug SFT+eval（~60min），无需等 loop 唤醒；③ research daily 2026-12-07 已读（EviPilot/Route-then-Refine 在 wake#2186 已记，无新可执行项）。
-> **watcher 日志**：`vision/waveform_vqa_bench/p4_watcher.log`。**kill**：`pkill -f p4_nfs_watcher`。
+> 🚀 wake#2189 2026-12-07 06:55 · **NFS 仍 jam·watcher 健在·无新进展·GPU6 free**：
+> NFS 状态：`import torch` 30s timeout fail（load avg=175·pretrain 双机16卡饱和）。**infra 失败（铁律2）·非能力结论**。
+> watcher PID 1363410 健在（ppid=1·etimes=510s）·最近两次 poll 均 jam（06:48/06:54）·下次 poll ~06:59。
+> 所有活跃令状态：① 方法论报告(HSPICE/FineSim)✅已交付；② 三阶段 P0-P3✅全闭合（P0=+64pp 正·P1/P2/P3 负结果照写）；③ P4(selective+aug) blocked by NFS·watcher 自动触发。
 > **下轮计划**：检查 watcher 日志是否已触发 P4 → 如有 summary 则分析结果 + 更新报告。如仍 jam 则继续等待。
-> **GPU6=free·GPU7=非本线·:30001/30003 DOWN**。**WAITING: 0**（infra blocker·loop 快速唤醒）。
+> **GPU6=free(0MiB)·GPU7=非本线·:30001/30003 DOWN**。**WAITING: 0**（infra blocker·loop 快速唤醒）。
 
-> 📦 wake#2187（2026-12-07 06:30·严重 bug 修复 gen_augmented.py·NFS 仍 jam）已降级至 `daily-memories-vision/2026-12-07.md`。
+> 📦 wake#2188（2026-12-07 06:47·NFS jam·watcher 部署）已降级至 `daily-memories-vision/2026-12-07.md`。
+> 📦 wake#2187（2026-12-07 06:30·gen_augmented.py bug 修复·NFS 仍 jam）已降级至 `daily-memories-vision/2026-12-07.md`。
 > **gen_augmented.py bug 修复摘要**：monkey-patch gen.py globals 导致 scenario 函数覆盖原始 assets/ 67 张 PNG → ① `git checkout` 恢复；② 重写 gen_augmented.py 重定向到 temp dir；③ 5003 条 augmented 数据验证通过。augmented 数据本身正确，bug 只影响原始 assets/（已修复）。
 
 > 🚀 wake#2187 2026-12-07 06:30 · **🔴 严重 bug 修复：gen_augmented.py 破坏评测集原始 PNG·已修复+恢复·NFS 仍 jam·GPU6 free**：
