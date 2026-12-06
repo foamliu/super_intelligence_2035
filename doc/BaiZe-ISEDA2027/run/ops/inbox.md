@@ -1,4 +1,41 @@
 # OPS INBOX — 运维下发命令（外部运维编辑，中继只读）
+<!-- RUN_ID: 345 -->## RUN_ID 345 — 全量审计 r3 数字 + 新 S2 训练步数取证（只读 · .12 · 2026-12-06 19:1x）
+
+```bash
+set -u
+echo "[0] host=$(hostname) date=$(date '+%F %T')"
+cd /nas_train/app.e0031982/code/super_intelligence_2035 2>/dev/null || exit 0
+echo "== full_r3 summary =="
+python3 -c "import json,glob;
+for f in sorted(glob.glob('doc/BaiZe-ISEDA2027/run/reports/s2_overlap_audit_full_r3*.json')):
+    d=json.load(open(f));
+    print('---', f)
+    def pick(x):
+        ks=[k for k in x if any(t in k.lower() for t in ('source','overlap','checked','cover','total','pass','sample','hit'))]
+        return {k:x[k] for k in ks if not isinstance(x[k],dict)}
+    if isinstance(d,dict):
+        print(pick(d))
+        for k,v in d.items():
+            if isinstance(v,dict):
+                print(' ',k,pick(v))
+    else: print(str(d)[:300])
+" 2>&1 | head -60
+echo "== training progress =="
+grep -oE 'iteration[^,]{0,40}|iter [0-9]+|elapsed[=: ]+[0-9]+ms|loss[=: ]+[0-9.]+' /tmp/baize_s1_baize2b_worker.log 2>/dev/null | tail -6
+echo "== blend-hot-switch count =="
+grep -c 'blend-hot-switch' /tmp/baize_s1_baize2b_worker.log 2>/dev/null || echo 0
+echo "== gpu now =="
+nvidia-smi --query-gpu=index,utilization.gpu,memory.used --format=csv,noheader 2>/dev/null | head -8
+echo "== ckpt pointer =="
+find /nas_train/app.e0031982/code/baize-llm -maxdepth 3 -name 'latest_checkpointed_iteration.txt' 2>/dev/null | while read f; do echo "$f -> $(cat "$f")"; done | head -4
+echo "== audit procs (both machines?) =="
+ps -eo pid,pcpu,args 2>/dev/null | grep -E 's2_overlap_audit|full_r3' | grep -v grep | head -6 | cut -c1-130
+timeout 12 ssh -o BatchMode=yes -o ConnectTimeout=5 -o StrictHostKeyChecking=no 10.239.2.29 'ps -eo pid,pcpu,args | grep -E "s2_overlap_audit|blendswitch" | grep -v grep | head -4 | cut -c1-120; nproc' 2>&1 | head -8
+echo "== data loop tail =="
+tail -3 /tmp/baize_data_loop.log 2>/dev/null | cut -c1-170
+echo "=== DONE | $(date '+%F %T') ==="
+```
+
 <!-- RUN_ID: 344 -->## RUN_ID 344 — 新 S2 是否已起跑 / data P0 进度取证（只读 · 双机 · 2026-12-06 19:2x）
 
 ```bash
