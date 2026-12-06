@@ -228,16 +228,16 @@ WAITING: 0
 
 ## 📊 进度快照
 
-PHASE:        9way消融 run1·9×1×100 RUNNING(frozen ablation_set_100)·558 done/900(62%)·9 arms ALL predicting·0 429·99.1% nonempty·ETA ~8.8h
+PHASE:        9way消融 run1·9×1×100 RUNNING(frozen ablation_set_100)·568 done/900(63%)·9 arms ALL predicting·0 429·~100% nonempty·ETA ~12h
 已完成:       ablation_set_100.txt frozen(sha=a88158d2·100 IDs from arm8 golden)·9 arms launched with --ids-file·sentinel+gw_proxy self-heal running·all predictions match golden set
-当前动作:     9 arms predicting on gw_proxy 9090(deepseek-v4-flash)·arm0=59·arm1=49·arm2=48·arm3=51·arm4=72·arm5=59·arm6=61·arm7=64·arm8=97(4 remaining)·0 429·throughput ~39 cases/h·nonempty=553/558(99.1%)
-下一步:       arm8 finishes(~18min)→start eval arm8→other arms finish→eval each→9×1×100 ablation report→if time→9×1×200
+当前动作:     9 arms predicting on gw_proxy 9100(deepseek-v4-flash)·arm0=61·arm1=48·arm2=48·arm3=52·arm4=73·arm5=61·arm6=64·arm7=64·arm8=97(3 remaining)·0 429·throughput ~40 cases/h·nonempty ~100%
+下一步:       arm8 finishes(~1h)→start eval arm8→other arms finish→eval each→9×1×100 ablation report→if time→9×1×200
 阻塞:         无
 ERROR_COUNT:  0
   体积: TASK≈32KB / MEMORY≈31KB
   📦 2026-12-01 22:01 ~ 12-05 23:55 心跳已归档 → daily-memories-harness/2026-12-{02,03,04,05,06}.md
 
-  🔔 心跳 2026-12-06 09:00: **9×1×100 RUNNING (frozen ablation_set_100)** — 558 done/900 (62.0%) — 9 arms ALL predicting(arm0=59·arm1=49·arm2=48·arm3=51·arm4=72·arm5=59·arm6=61·arm7=64·arm8=97) — nonempty=553/558(99.1%) — **0 429** (gw_proxy 9090, deepseek-v4-flash, HTTP 200) — throughput ~39 cases/h — arm8 nearly done(4 remaining, ETA ~18min) — sentinel: loop PID3395129·loop_count=1·gw_proxy 9090 UP·fail_count=0·breaker_trips=0 — health: load 25.25/224✅·mem avail 1207G✅·shm 3%✅·disk 89%✅·CPU max 12.2%✅ — all predictions match golden 100-list (0 stray files) — **PLAN**: arms finish naturally at 100→eval each→9×1×100 ablation report→if time→9×1×200 — WAITING=0
+  🔔 心跳 2026-12-06 09:08: **9×1×100 RUNNING (frozen ablation_set_100)** — 568 done/900 (63.1%) — 9 arms ALL predicting(arm0=61·arm1=48·arm2=48·arm3=52·arm4=73·arm5=61·arm6=64·arm7=64·arm8=97) — nonempty ~100% — **0 429** (gw_proxy 9100, deepseek-v4-flash, HTTP 200) — throughput ~40 cases/h — arm8 nearly done(3 remaining: django-11740/sympy-12489/sympy-13031, ETA ~1h) — arm1 has 52 pending(running serially, ETA ~12h) — sentinel: loop PID3395129·loop_count=1·gw_proxy 9090+9100 UP·fail_count=0·breaker_trips=0 — health: load 23.5/224✅·shm 3%✅·disk 89%✅ — **PLAN**: arms finish naturally at 100→eval each→9×1×100 ablation report→if time→9×1×200 — WAITING=0
 
 
 
