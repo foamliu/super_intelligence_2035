@@ -1,23 +1,11 @@
 ﻿# BAIZE_PRETRAIN_2B_TASK.md
 
-> ## 🚨 立即执行（最高优先 · 用户裁定）· 2026-12-06 Cline 代录
+> ## 🚨 立即执行 · 用户裁定（逐字）· 2026-12-06
 >
-> **用户裁定（逐字，2026-12-06）**：「既然pretrain说：待用户裁定。那用户的裁定就是：**立即停止训练，安装torch2.8.0+cu129**。如果"需重建全栈"，那就重建。如果pretrain干不了，那就换人。」
+> 「既然pretrain说：待用户裁定。那用户的裁定就是：**立即停止训练，安装torch2.8.0+cu129**。如果"需重建全栈"，那就重建。如果pretrain干不了，那就换人。」
 >
-> **这就是裁定。没有任何"待裁定/可选/风险权衡"的余地。现在就做：**
-> **① 停训 → ② 两台机（`.29`+`.12`）py310 env 装 `torch-2.8.0+cu129-cp310`（当前 +cu128）→ ③ 若 flash_attn / TE / mamba_ssm 因 torch 换 cu129 而不兼容 ⇒ 逐一套重建（重编 flash_attn、重编/重装 TE 2.17.1、重编 mamba_ssm），**全栈该重建就重建** → ④ `python -c "import torch;print(torch.__version__, torch.version.cuda)"` 两机都须=`2.8.0+cu129 12.9` → ⑤ `FP8_RECIPE=blockwise` + 从 `iter_402000` resume → ⑥ 50 步冒烟（step time / tok/s / 0 NaN / 0 skip）。**
->
-> **🚫 禁止再写"待用户裁定 / 需重建全栈所以暂缓 / 风险高"作为不做的理由** —— 用户已裁定重建全栈；重建有风险 = 重建的事，不是不做的理由。
-> **🚫 若确实物理上做不到（如 wheel 装不上、编译反复失败）⇒ 写 `BLOCKED: <具体失败证据>` + 已尝试的重建步骤，并**明确"需要换人/换机器"**，不许静默缓办。**
->
-> **torch 升 cu129 命令**（两机 py310 各执行一次；wheel `torch-2.8.0+cu129-cp310-cp310-manylinux_2_28_x86_64.whl` 已在 download.pytorch.org/whl/cu129 确认存在）：
-> ```bash
-> pip install --no-cache-dir "torch==2.8.0+cu129" --index-url https://download.pytorch.org/whl/cu129
-> # 若版本号匹配不上，退而用（同索引，wheel 自带 +cu129）：pip install --no-cache-dir torch==2.8.0 --index-url https://download.pytorch.org/whl/cu129
-> python -c "import torch;print(torch.__version__, torch.version.cuda)"   # 必须: 2.8.0+cu129 12.9
-> ```
-> **重建全栈顺序建议**：换 torch → 重编 flash_attn（TORCH_CUDA_ARCH_LIST=9.0，sm90）→ 重编/重装 TE 2.17.1（含 `_compute_fp8_block_scaling_support` patch）→ 重编 mamba_ssm → 冒烟。**两台机都换、都重建**（`.29` 与 `.12` 必须同版本，否则分布式 ABI 不一致）。
-> 完成 ①–⑥ 后再做「用户令 #2」flash 16卡大样本重测。
+> **动作**：停训 → 两机 py310 装 `torch-2.8.0+cu129-cp310`（`pip install "torch==2.8.0+cu129" --index-url https://download.pytorch.org/whl/cu129`；两机都须 `2.8.0+cu129 12.9`）→ flash_attn/TE/mamba_ssm 不兼容就重编（该重建就重建）→ `blockwise` + 从 `iter_402000` resume → 50 步冒烟。物理上做不到才写 `BLOCKED:<证据>` + 换人/换机器，不许缓办。
+
 
 >
 > **完成后**：再做「用户令 #2」flash 16卡大样本重测（#6 P0-1 已完成、无需再做）。
@@ -88,9 +76,9 @@
 > 2. **不得在 production 文件上直接改着做实验** —— 用**独立副本**（如 `common.env.exp`），显式指定启动；production 的 `common.env` 保持只读不动；
 > 3. 实验结束**逐字节 diff**：`diff <(md5sum common.env) <冻结快照>` 必须为 0 才算还原，未还原不得切回 production。
 >
-> ### 启动前置校验（强制）
-> - **每次启动/重启训练前，必须先跑** `bash /nas_train/app.e0031982/code/baize-llm/scripts/verify_config.sh`（Cline 已起草，见 `run/pretrain/verify_config.sh`）；**校验不过 ⇒ 拒绝启动并报警**（exit≠0）。
-> - 该脚本核对：`FP8_RECIPE=blockwise` · 精度=FP8 · `GBS=256`/`seq=16384` · **`torch==2.8.0+cu129`（且 `torch.version.cuda==12.9`）** · `BAIZE_ATTENTION_BACKEND=flash` · active TSV code 比例=40%/5src · **#8 组（OVERLAP_GATHER=0 · FP8_DPA=0 · BIAS_ACT=0 · CUDA_GRAPH_OFF=1 · MBS=1 · DP16/TP1/CP1 · recompute OFF · CE/ROPE_FUSION=1 · FP8_WGRAD=1）** · 并与 `common.env.FROZEN.bak` 做 md5 比对（若存在）。
+> ### 启动前置校验
+> 启动训练前跑 `verify_config.sh`（`run/pretrain/verify_config.sh`）；不过就修到过再起，起不来的写 `BLOCKED:<证据>`。
+
 >
 > ### 首轮必做（冻结基线快照）
 > 本令下达后第一件事：**报当前真实值 + 生成冻结快照**——
@@ -266,7 +254,9 @@
 >
 > - 每轮 MEMORY 记一行：`#<轮次> 四层评测 · L1=<avg> L2=<key> L3=<status> L4=<status> · 本轮动作：<一句话>`
 > - 新建/维护 `reports/report_pretrain_eval_4tier_zh.html`（中文 · 单文件自包含）—— **这是评测报告，不是论文建议**。
-> - 发现某层需配方调整 ⇒ 写进 MEMORY「待决策」区并给出你的建议方案（含预期收益与风险）；生产配置由用户拍板后改。
+> - 发现某层需配方调整 ⇒ 写进 MEMORY「待决策」区并给建议方案。
+
+
 
 
 ### 🧭 工作约定（常驻 · 中性表述，替代旧「收尾铁律／体积规程／归档纪律／报告纪律」四段）
@@ -285,6 +275,7 @@
 > 📦 **2026-11-06 ~ 11-25 的 14 条旧令已折叠**（论文回填 × 4 / 评测异常调查 × 3 / CPU 评测提速 × 2 / 日报 / 吞吐诊断四令 等）
 > → 全文见 `run/ARCHIVE_OPERATOR_PRETRAIN.md`。**2026-12-05 用户令「不再考虑论文」⇒ 其中与论文回填相关的全部失效。**
 > 仍有效的只有：**L1 评测节奏（每 10k 一评）** 与 **评测避免拖训练吞吐**（`-t 4` + `nice -n 19` + 单 ckpt 串行）。
+
 
 > 📦 **2026-11-18 吞吐诊断四令**（14:2x 告知重启 / 13:1x 立即重启 / 11:1x 授权重启 / 10:5x 排查吞吐腰斩）**✅ 均已完成** → 原文归档 `run/ARCHIVE_OPERATOR_PRETRAIN.md`「归档 2026-11-19」节。**结论**：根因=`.12` CPU 争抢（data 线 MegaMath 分词 `pc2_fast.py` 8925% CPU 占 89 核）；运维直接干预重启训练自 iter_244000；data 线释放 CPU 后 step time 从 ~13.3s 回落至 ~7.0s，吞吐闭环。截至 2026-11-19 06:36 训练健康 iter=252000/700000 step~7.0s/1030TFLOP/0NaN/0skip。需要时再读。
 
