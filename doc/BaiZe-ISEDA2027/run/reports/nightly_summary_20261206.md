@@ -150,6 +150,7 @@
 1. 若 03:00 前 AnonPages 仍持续增长，考虑提前（08:00 前）部署 corrected 方案并重启
 2. corrected 方案权重再分配后 shard 数不变，内存画像可能不变 → step time 超标问题需另行解决
 3. pretrain 需确认不再回退 s1.env 的 CURSOR JSON
+<<<<<<< HEAD
 
 ---
 
