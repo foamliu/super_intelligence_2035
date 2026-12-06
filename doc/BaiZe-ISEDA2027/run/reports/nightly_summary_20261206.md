@@ -178,3 +178,33 @@
 - 继续只读监控（每轮唤醒采样内存）
 - 若训练 OOM 崩溃：记录崩溃时 iter/step/内存状态，不自动重启
 - 等 08:30 用户到岗后决定：部署 corrected 方案 vs 其他内存修复
+
+---
+
+## 10. 持续监控更新（00:05 · R1929 唤醒）
+
+### 训练进度
+- iter **~404570+** / 700000（pretrain 23:56 心跳确认 404570；00:08 master log 仍活跃）
+- Step time: avg5 ≈ 7.75–7.8s（仍 >7.4s 目标）
+- 0 NaN / 0 OOM（训练进程 .12 PID 3094575 + .29 PID via ssh 均存活）
+- pretrain agent 仍在看护（最后心跳 23:56，每 30min 心跳）
+
+### 🚨 内存告警持续（下降率略有波动但趋势不变）
+- **.12**: MemAvailable = **200 GB**（23:59=208 → 00:05=200，下降率 ≈ **1.3 GB/min**，较 23:59 的 2.4 GB/min 略缓）
+- **.12**: AnonPages = **1.622 TB** / SwapFree = **480 MB**（几乎满）
+- **.29**: MemAvailable = **371 GB**（23:59=392 → 00:05=371，下降率 ≈ **4.2 GB/min**，较 .12 更快）
+- **.29**: AnonPages = **1.623 TB** / SwapFree = **8 bytes**（完全耗尽！）
+- **ETA 修正**：.12 按 1.3 GB/min → ~154 min → ~02:39；.29 按 4.2 GB/min → ~88 min → ~01:33
+- **.29 更可能先 OOM**（SwapFree 已归零，MemAvail 下降最快）
+- 前次 S2 OOM 在 920 步（旧 12src 配置）；当前 ~570+ 步
+
+### 判断
+- 夜间令明确禁止改 s1.env / cursor_offsets / shuffle_index / restart 训练
+- corrected 方案已就绪但**不部署**（遵守夜间令禁止项第 3 条）
+- 若训练在 08:00 前 OOM 崩溃：记录崩溃状态（iter/step/内存/GPU），不自动重启，等 08:30 用户到岗
+- pretrain agent 也在看护训练健康，若 OOM 发生 pretrain 应会记录
+
+### 下一步
+- 继续只读监控，每轮唤醒采样 .12/.29 内存
+- 若训练 OOM：记录崩溃时 iter/step/内存状态，不自动重启
+- 08:00 前交最终夜间摘要（含 OOM 是否发生、崩溃时状态、corrected 方案状态）

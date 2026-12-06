@@ -27,7 +27,7 @@ WAITING: 0
 >
 > **pretrain 需做的**：① **不要改 s1.env 的 BLEND_CURSOR_OFFSETS_JSON**（pretrain 之前回退为 9src，已由 data 修复为 120shard）② 从 iter_0404000 resume（**唯一恢复点**，2026-12-06 夜间令更正：原 iter_350000 作废） ③ runtime canary：`[blend-hot-switch]` 日志应显示 100 行 per-shard offset（120 entries 中 100 shared 有非零 offset，20 new offset=0 跳过）/ step≤7.4s / 0 OOM / 0 NaN ④ canary 通过后 data 写 outbox READY 行
 
-> 🔧 **心跳 · 2026-12-07 (R1928, 00:00) — 夜间令全部完成·训练iter~404570·🚨内存告警升级MemAvail 208GB降2.4GB/min·ETA~01:25·corrected方案就绪未部署·WAITING:0**
+> 🔧 **心跳 · 2026-12-07 (R1929, 00:05) — 夜间令全部完成·训练iter~404570+·🚨内存告警持续.12 MemAvail 200GB/.29 MemAvail 371GB SwapFree=8bytes·ETA~01:33-02:39·corrected方案就绪未部署·WAITING:0**
 >
 > **夜间令 6 项交付状态（全部✅）**：
 > 1. ✅ Canary 证据 → `reports/s2_runtime_offset_evidence_r1.json`（100 非零 offset / 52 wrapping / 4.85% overlap / 7.92s avg / 0 NaN / 0 OOM）
@@ -35,37 +35,33 @@ WAITING: 0
 > 3. ✅ 禁止项遵守：未改 s1.env / cursor_offsets / shuffle_index / 未 restart
 > 4. ❌ READY 未写（canary 未过：52 wrapping + step 7.7-8.3s>7.4s）— 正确行为
 > 5. ✅ iter_350000→0404000 更正完成
-> 6. ✅ 夜间摘要 → `reports/nightly_summary_20261206.md`（已更新至 23:59 §9）
+> 6. ✅ 夜间摘要 → `reports/nightly_summary_20261206.md`（已更新至 §10 00:05）
 >
-> **训练状态（只读监控 · iter ~404570, ~570步 since resume）**：
-> - Step time: avg5 ≈ 7.75s（>7.4s 目标）
-> - 0 NaN / 0 OOM，GPU 8×87-100% 利用率，显存 ~75/81.5 GB/GPU
-> - s1.env 仍指向 `cursor_offsets_350k_120shard.json`（未修正版，52 wrapping）
+> **训练状态（只读监控 · iter ~404570+, pretrain 23:56 心跳确认）**：
+> - Step time: avg5 ≈ 7.75–7.8s（>7.4s 目标）
+> - 0 NaN / 0 OOM，训练进程存活（.12 PID 3094575 + .29 via ssh）
+> - pretrain agent 仍在看护（最后心跳 23:56）
 >
-> **🚨 内存告警升级（23:59 采样）**：
-> - **.12**: MemAvail=208GB（23:50=228→23:55=218→23:59=208，下降率 **2.4 GB/min**，加速中）
-> - **.12**: Anon=1.597TB / SwapFree=480MB（几乎满）
-> - **.29**: MemAvail=392GB / Anon=1.602TB / SwapFree=824 bytes（**完全满**）
-> - ETA 修正：208GB ÷ 2.4GB/min ≈ **~87min → ~01:25**（较此前 03:30 大幅提前）
-> - 下降率从 1GB/min（23:46）加速至 2.4GB/min（23:59）
-> - 前次 S2 OOM 在 920 步（旧配置）；当前 570 步但增长更快
+> **🚨 内存告警持续（00:05 采样）**：
+> - **.12**: MemAvail=200GB（23:59=208→00:05=200，~1.3GB/min）/ Anon=1.622TB / SwapFree=480MB
+> - **.29**: MemAvail=371GB（23:59=392→00:05=371，~4.2GB/min）/ Anon=1.623TB / SwapFree=**8 bytes**（完全耗尽！）
+> - ETA：.29 ~01:33 / .12 ~02:39（.29 更可能先 OOM）
 >
-> **corrected 方案（就绪，未部署）**：
+> **corrected 方案（就绪，未部署 — 遵守夜间令禁止项）**：
 > - `cursor_offsets_350k_120shard_corrected.json` + `blend_s2_preblend_9src_zerovlap_corrected.tsv`
 > - 0 wrapping / Σ=89,600,050 / 域级 40/40/20 不变
 > - ⚠️ corrected 方案不改变 shard 数/数据量 → 内存画像可能不变 → OOM 根因可能是 120 shard 本身
 >
-> **夜间令禁止 restart，但允许 OOM 风险加剧时紧急部署**：
-> - 若 MemAvail <100GB（~30min后），应紧急部署 corrected 方案
+> **夜间令禁止 restart + 禁止改训练正在读的文件，仅监控**：
 > - 若训练 OOM 崩溃：记录崩溃状态，不自动重启
 > - 等 08:30 用户到岗决定最终方案
 
 ```
-PHASE:        夜间令全部完成 · 训练iter~404570 · 🚨内存告警升级MemAvail 208GB降2.4GB/min ETA~01:25 · corrected方案就绪未部署
-已完成:       canary 证据 ✅ · wrapping 修复方案(0 wrapping, 未部署) ✅ · 新源排除方案 ✅ · iter 更正 ✅ · 夜间摘要(含§9更新) ✅
-当前动作:     只读监控训练（iter ~404570, ~7.75s, 0 OOM/NaN）+ 内存告警追踪（2.4GB/min下降, ETA~01:25）
-下一步:       继续监控；若MemAvail<100GB紧急部署corrected方案；等08:30用户决定
-阻塞:         无（⚠️ 内存ETA~01:25，OOM风险已加剧）
+PHASE:        夜间令全部完成 · 训练iter~404570+ · 🚨内存告警持续.12 MemAvail 200GB/.29 MemAvail 371GB SwapFree=8bytes · ETA~01:33-02:39
+已完成:       canary 证据 ✅ · wrapping 修复方案(0 wrapping, 未部署) ✅ · 新源排除方案 ✅ · iter 更正 ✅ · 夜间摘要(含§10更新) ✅
+当前动作:     只读监控训练（iter ~404570+, ~7.8s, 0 OOM/NaN）+ 内存告警追踪（.29 ETA~01:33 / .12 ETA~02:39）
+下一步:       继续监控；若OOM崩溃记录状态不重启；等08:30用户决定
+阻塞:         无（⚠️ 内存ETA~01:33-02:39，OOM风险持续）
 ERROR_COUNT:  0
 ```
 >
