@@ -544,3 +544,58 @@
 3. **wrapping 决策**: corrected JSON (0 wrapping) 就绪未部署。用户决定: ① 接受 ~5% overlap 继续 ② 停训部署 corrected JSON 重启
 4. **step 7.4s**: avg 7.65s, 高于目标但与 S2 历史(~7.9s)一致
 5. **训练仍在运行**, 等用户决定
+
+---
+
+## §33 — 06:21 重大更正：Wall Clock ~70-80s/step（Step Time 7.6s 仅 GPU 计算时间）
+
+### 关键发现
+
+前轮 §32 ETA "~06:12 完成 200 步" **完全错误**：基于 Step Time 7.65s 估算，但 Step Time 仅测量 GPU forward+backward+optimizer 时间，**不含数据加载等待**。
+
+**实测 Wall Clock**（06:10–06:21, 11 min）：
+- 06:10: 44 步 → 06:21: 52 步 = 8 步 / 660s = **82.5s/step wall clock**
+- 06:19:44→06:21:04 (80s): 51→52 = **80s/step wall clock**
+- Step Time metric: 7.6s（GPU compute only）
+- **数据加载开销: ~75s/step**（NUM_WORKERS=4 OOM 修复的代价）
+
+### 根因
+
+- **OOM 修复**：NUM_WORKERS 8→4 + INDEX_CACHE_DIR=NFS + path_to_cache
+- OOM 解决了（AnonPages ~920GB stable, 0 OOM in 52 steps ✅）
+- 但 NUM_WORKERS=4 → 数据加载严重不足 → GPU 每 step 空等 ~75s
+- 120 shard × 256 batch × 16384 tokens = 4.2M tokens/step 需从 NFS 加载
+- GPU 利用率显示 100%（nvidia-smi 测量"至少一个 kernel 运行"的时间比，含小 kernel）
+
+### Canary 200 步 ETA 更正
+
+| 指标 | §32 (05:50, 错) | §33 (06:21, 正) |
+|:--|:--|:--|
+| Wall clock/step | 7.65s | **~75-80s** |
+| 当前步数 | 28/200 | **52/200** |
+| ETA 200 步 | ~06:12 | **~09:30** (52→200 = 148×75s = 185min) |
+| 能否 08:00 前完成 | "能" | **不能** |
+| 能否 08:30 前完成 | - | **不能** |
+
+### 判据状态（52 步）
+
+| 判据 | 目标 | 实测 | 状态 |
+|:--|:--|:--|:--|
+| 0 OOM | 0 | 0 (52步) | ✅ |
+| 0 NaN | 0 | 0 (52步) | ✅ |
+| Step Time (GPU) | ≤7.4s | 7.6s | ❌ (略超) |
+| Wall Clock/step | ≤7.4s | ~75-80s | ❌❌ (10x超标) |
+| Wrapping | 0 | 52 shards (4.85%) | ❌ |
+| AnonPages | <2TB | ~920GB stable | ✅ |
+
+### 08:30 到岗建议（§33 更正版）
+
+1. **Canary 200 步在 08:30 前无法完成**：当前 52/200，ETA ~09:30
+2. **Wall Clock 瓶颈**：NUM_WORKERS=4 导致数据加载 ~75s/step。训练稳定但极慢
+3. **决策建议**（供用户到岗后裁定）：
+   - **A**: 接受当前状态（52 步 0 OOM/0 NaN）作为 canary pass，写 READY，让训练继续跑（但 ~75s/step 意味着 700k 步需 ~608 天，不可行）
+   - **B**: 停训，恢复 NUM_WORKERS=8（但会 OOM）或找其他 OOM 缓解方案（defer_npy_index_mmap + 减半 blend size），再重启
+   - **C**: 部署 corrected JSON（0 wrapping）+ 尝试 NUM_WORKERS=6 或 8 + defer_npy_index_mmap=True，同时解决 wrapping + OOM + 吞吐
+   - **D**: 停训，等用户到岗后全面评估
+4. **夜间令遵守**：data 未改 s1.env / cursor_offsets / shuffle_index / 未 restart ✅
+5. **READY 未写** ✅（canary 未完成 + wall clock + wrapping 均不达标）
