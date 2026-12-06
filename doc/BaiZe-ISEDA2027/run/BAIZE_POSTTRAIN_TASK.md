@@ -6,12 +6,12 @@
 > **用户原话**：「我在 12/4-5 做了一个操作：把原来 VDI 启动的隧道关闭，在 PC 上重启了隧道。所以有一种可能：PC 起隧道时，看到 32.17 的 3333 端口被占据，选了其它端口比如 3334。让 posttrain 自己调研一下。」
 >
 > **立即执行**：`INFRA_TUNNEL_PORTDRIFT_SPEC.md`（同目录）。核心要求：
-> 1. **停止只探 3333**。在 `.17` 做**全量** `ss -tlnp`（不许 grep 过滤）+ `127.0.0.1:3300–3400` 逐个探活 + OPEN 端口的 banner/HTTP 指纹；查 `ps` 里 `ssh/autossh/socat` 的 `-L/-R` 端口、`journalctl -u sshd` 自 12-04 的 forward 记录；从 `.17` 反向探 `172.19.195.133` 与 `10.251.36.15` 的 3333/3334。
+> 1. **先做全量端口普查**：在 `.17` 跑完整 `ss -tlnp`（不做端口过滤）+ `127.0.0.1:3300–3400` 逐个探活 + OPEN 端口的 banner/HTTP 指纹；查 `ps` 里 `ssh/autossh/socat` 的 `-L/-R` 端口、`journalctl -u sshd` 自 12-04 的 forward 记录；从 `.17` 反向探 `172.19.195.133` 与 `10.251.36.15` 的 3333/3334。
 > 2. **≥3 条独立证据**才下结论；无证据写「未发现漂移端口」。
 > 3. **命中** ⇒ 全局 `grep -rn 3333` 列出引用 → 只改本线脚本/`.env` → `ssh -p <新端口>` 落到 36.15 → `run_code 2+2=4` → 沙盒 18096/8664 复测 → 恢复 158 题 eval；MEMORY 顶部记端口映射与 e2e 时间；出 `reports/report_infra_tunnel_portdrift_zh.html`。
 > 4. **未命中** ⇒ 报告附全量监听/PC 反向探测/sshd 日志/路由，并给用户 PC 侧命令（`Get-NetTCPConnection -State Listen` / `netstat -ano | findstr ":333"`）。
-> 5. `ops/inbox.md` 已下发 **RUN_ID 326**（同一套只读普查，`.17` relay 会自动执行，结果在 `ops/outbox.md`）——先读 outbox，再决定是否亲自登录补测。
-> 6. 纪律：`infra` 失败不得写成能力结论；不许猜、不许编时间点；不改别线文件。
+> 5. `ops/inbox.md` 已下发 **RUN_ID 326**（同一套只读普查，`.17` relay 会自动执行，结果在 `ops/outbox.md`）——先读 outbox；outbox 无结果就直接在 `.17` 跑同一套命令。
+> 6. 纪律：`infra` 失败记为 infra（不写成能力结论）；时间点与端口以实测为准；改配置只动本线文件。
 >
 > **WAITING: 0**（本专项为主动调研，不等异步）。
 

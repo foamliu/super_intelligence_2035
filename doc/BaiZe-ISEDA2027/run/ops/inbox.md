@@ -4,7 +4,7 @@
 
 > **用户令**：「我在 12/4-5 把 VDI 隧道关了、在 PC 上重启；PC 起隧道时 3333 可能被占，改用了 3334 等端口。让 posttrain 调研。」
 > **目的**：一次性做全量端口/进程/sshd 日志/反向探测，判定「隧道 DOWN」是否为假阴性。
-> 🚫 只读：不 kill、不重启、不改任何服务。规范：`doc/BaiZe-ISEDA2027/run/INFRA_TUNNEL_PORTDRIFT_SPEC.md`
+> 执行方式：只读（不 kill / 不重启 / 不改服务）。规范：`doc/BaiZe-ISEDA2027/run/INFRA_TUNNEL_PORTDRIFT_SPEC.md`
 
 ```bash
 set -u
