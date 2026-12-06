@@ -1,6 +1,6 @@
-WAITING: 0 — **训练健康长跑中 iter~405500/700000 · avg10=7.85s/~534k · 0 NaN/0 skip · py310+torch2.8.0+cu129+TE2.17.1+blockwise FP8+flash+DPA=0 · 5src 50shard · .12=rank0 .29=rank1 · 16 GPU(.12 96-100%/.29 79-100%)/75GB · ckpt 404000 已落盘 · 下次 ckpt=406000(ETA~18:52,~500步) · 下次 L1 eval=410000(ETA~03:35 Dec7) · S1/S2 重叠实测已交付(overlap/S2=52.2%) · MEMORY 已归档(#4234~#4223→daily)**
+WAITING: 0 — **训练健康长跑中 iter~405550/700000 · avg10=7.75s/~541k · 0 NaN/0 skip · py310+torch2.8.0+cu129+TE2.17.1+blockwise FP8+flash+DPA=0 · 5src 50shard · .12=rank0 .29=rank1 · 16 GPU(.12 97-100%/.29 97-100%)/75GB · ckpt 404000 已落盘 · 下次 ckpt=406000(ETA~18:51,~450步) · 下次 L1 eval=410000(ETA~03:30 Dec7) · S1/S2 重叠实测已交付(overlap/S2=52.2%) · MEMORY 已归档(#4234~#4223→daily)**
 
-> 📋 **#4257 心跳（17:47）· ✅ 训练健康长跑中 · iter 405500/700000(启动10:05,已跑7h42m,~3500步) · avg10=7.85s/~534k tok/s · 0 NaN/0 skip/0 OOM · loss~1.468 · grad norm 0.076 · 16 GPU(.12 8卡 96-100%/75GB + .29 8卡 79-100%/75GB) · py310+torch2.8.0+cu129/12.9(两机确认 ✅)+TE2.17.1+blockwise FP8+FP8_WGRAD=1+flash+DPA=0 · 5src/50shard TSV active · **本轮动作**: ①git pull(already up to date) ②验证训练健康: train.sh PID3412460; torchrun PID3425736 --node_rank=0 --master_addr=10.239.2.12; worker log iter 405500 elapsed=7671ms loss=1.4678 0NaN/0skip; master log Step Time 活跃(avg10≈7.85s, ~905-946TFLOP/s/GPU) ③验证两机GPU: .12 8卡96-100%/75GB, .29 8卡79-100%/75GB ④验证torch: 两机均 2.8.0+cu129/12.9 ✅(.29 via ssh 确认) ⑤latest ckpt=iter_0404000(Dec6 14:30), next save=406000(ETA~18:52,~500步) ⑥L1 eval@410000 已有旧结果(gguf_iter_410000_fixed_8set, Dec5): arc_c=0.34/arc_e=0.64/boolq=0.59/hellaswag=0.40/obqa=0.27/piqa=0.79/sciq=0.90/winogrande=0.63 · 当前run的410000 ckpt尚未生成(ETA~03:35 Dec7) · 用户令全闭合: #1✅ #2✅ #3✅ #4✅ #5 BLOCKED #6✅ · S1/S2重叠实测已交付(#4221 overlap/S2=52.2%) · **下轮**: 训练长跑推进 · 监控 406000 ckpt 落盘 · L1 eval=410000 · #5 TE v2.19 BLOCKED 后续批次**
+> 📋 **#4258 心跳（17:54）· ✅ 训练健康长跑中 · iter 405550/700000(启动10:05,已跑7h49m,~3550步) · avg10=7.75s/~541k tok/s · 0 NaN/0 skip/0 OOM · loss~1.475 · grad norm 0.081 · 16 GPU(.12 8卡 97-100%/75GB + .29 8卡 97-100%/75GB) · py310+torch2.8.0+cu129/12.9(两机确认 ✅)+TE2.17.1+blockwise FP8+FP8_WGRAD=1+flash+DPA=0 · 5src/50shard TSV active · **本轮动作**: ①git pull(fast-forward, vision MEMORY更新) ②验证训练健康: train.sh PID3412460; torchrun PID3425736 --node_rank=0 --master_addr=10.239.2.12; worker log iter 405550 elapsed=7895ms loss=1.4753 0NaN/0skip; master log Step Time 活跃(avg10=7.75s, ~918-950TFLOP/s/GPU) ③验证两机GPU: .12 8卡97-100%/75GB, .29 8卡97-100%/75GB ④验证torch: .12 2.8.0+cu129/12.9 ✅ ⑤latest ckpt=iter_0404000(Dec6 14:30), next save=406000(ETA~18:51,~450步) ⑥用户令全闭合: #1✅ #2✅ #3✅ #4✅ #5 BLOCKED #6✅ · S1/S2重叠实测已交付(#4221 overlap/S2=52.2%) · **下轮**: 训练长跑推进 · 监控 406000 ckpt 落盘 · L1 eval=410000 · #5 TE v2.19 BLOCKED 后续批次**
 
 > 📋 **#4255 心跳（17:39）· ✅ 训练健康长跑中 · iter 405440/700000 · avg10=7.89s/~531k · 0 NaN/0 skip · loss~1.472 · 16 GPU(.12 75-100% + .29 98-100%)/75GB · ckpt 404000 · next=406000(ETA~18:53) · 用户令全闭合 · S1/S2重叠已交付 · **下轮**: 长跑推进·监控406000·L1 eval=410000
 
@@ -37,9 +37,9 @@ WAITING: 0 — **训练健康长跑中 iter~405500/700000 · avg10=7.85s/~534k �
 
 > 📦 **#4200~#4196 + #4180 + 7src数据 + 2026-12-03~04 旧令块** → 已归档 daily-memories/2026-12-06.md。**结论**：600k BLOCKED（全部6旋钮穷尽, 根因=DATA BLEND）；P0-1 packing=100% 证伪 data-blend 主因；7src FAIL(7.81s/537k)；code merge 由 pretrain 主动启动(data loop 死锁)；torch 2.9→2.8+cu129 回退完成。
 
-## 进度快照（#4257 · 2026-12-06 17:47）· WAITING=0
+## 进度快照（#4258 · 2026-12-06 17:54）· WAITING=0
 
-**production 状态**：**训练运行中** · py310 + **torch 2.8.0+cu129** + TE 2.17.1 + **blockwise** FP8 + FP8_WGRAD=1 + flash attn · 5src/50shard TSV active · iter ~405500/700000 · 16 GPU · avg10≈7.85s/~534k tok/s · 0 NaN/0 skip/0 OOM
+**production 状态**：**训练运行中** · py310 + **torch 2.8.0+cu129** + TE 2.17.1 + **blockwise** FP8 + FP8_WGRAD=1 + flash attn · 5src/50shard TSV active · iter ~405550/700000 · 16 GPU · avg10≈7.75s/~541k tok/s · 0 NaN/0 skip/0 OOM
 
 **拓扑**: .12=rank0(local,foreground) · .29=rank1(via ssh,background) · MASTER_ADDR=10.239.2.12 · 启动入口: 从 .12 `bash train.sh s1` · 备份: `baize-llm/scripts/backups_topology_20261206/` · verify_config.sh PASS(md5=f2277b1f9ad78cb052f0fa60dffb283e)
 
