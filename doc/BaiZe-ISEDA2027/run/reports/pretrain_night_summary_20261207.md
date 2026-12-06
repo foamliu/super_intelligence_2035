@@ -1,4 +1,4 @@
-# 夜间运行摘要 · 2026-12-07（最终版 · 07:21）
+# 夜间运行摘要 · 2026-12-07（最终版 · 07:52）
 
 ## 1. 起跑点
 - **checkpoint**: `iter_0404000`（confirmed by log: `successfully loaded checkpoint at iteration 404000`）
@@ -18,25 +18,25 @@
 
 **结论**: 4 绿 + 1 黄（step 7.65s > 7.4s 理想值），用户首要目标=GPUs 不空转 → 自动转长跑。
 
-## 3. 当前状态（07:31 最终快照 · 08:00 前最终更新）
+## 3. 当前状态（07:52 最终快照 · 08:00 前最终更新）
 
 | 项 | 值 |
 |:--|:--|
-| iter | 405070 / 700000（1070 步已跑） |
-| step avg5 | 7.82s（master last5: 7.80/7.86/7.99/7.85/7.61s） |
-| TFLOP/s/GPU | 907-953 |
-| GPU 利用率 | .12 8卡 100% / .29 8卡 97-100% / ~75GB / 56-64°C |
-| loss | 1.456-1.473（稳定） |
-| grad norm | 0.069-0.113（稳定·偶发 spike 无影响） |
-| LR | 5.35e-4（warmup 535/2000） |
-| .12 AnonPages | 986GB |
-| .12 MemAvailable | 836GB（SwapFree=359MB≈0） |
-| .29 AnonPages | 984GB |
-| .29 MemAvailable | 1024GB |
-| 0 NaN / 0 skip | ✅（1070 iters 全 clean） |
-| ckpt | 404000（next save=406000，ETA ~09:30，~930 步） |
+| iter | 405230 / 700000（1230 步已跑） |
+| step avg5 | 7.72s（master last5: 7.95/7.59/7.72/7.68/7.68s） |
+| TFLOP/s/GPU | 912-955 |
+| GPU 利用率 | .12 8卡 100% / .29 8卡 98-100% / ~75GB |
+| loss | 1.459-1.477（稳定） |
+| grad norm | 0.074（稳定） |
+| LR | 6.15e-4（warmup 1230/2000） |
+| .12 AnonPages | 997GB |
+| .12 MemAvailable | 821GB（SwapFree=358MB≈0） |
+| .29 AnonPages | 991GB |
+| .29 MemAvailable | 1015GB |
+| 0 NaN / 0 skip | ✅（1230 iters 全 clean） |
+| ckpt | 404000（next save=406000，ETA ~09:30，~770 步） |
 | L1 eval | 410000（ETA ~13:00） |
-| 内存增速 | .12: Anon 07:27→07:31 = 983→986GB（~0.75GB/min·FLAT·稳态）·MemAvail 842→836GB · OOM ETA ~14:00+（远过 08:30） |
+| 内存增速 | .12: Anon 07:40→07:52 = 990→997GB（~0.58GB/min·FLAT·稳态）·MemAvail 831→821GB · OOM ETA ~14:00+（远过 08:30） |
 
 ## 4. 修复内容
 
@@ -49,17 +49,17 @@
 
 ## 5. 违规次数
 
-- **0 次违规**（canary gate PASS，shim 应用确认，990 iters 全 clean）
+- **0 次违规**（canary gate PASS，shim 应用确认，1230 iters 全 clean）
 
 ## 6. 是否仍在跑
 
 - **✅ 仍在跑**（长跑模式，目标 iter 700000）
-- `.12`: 4× pretrain_launcher PID 2183983-86 活跃，8 卡 89-100%
-- `.29`: torchrun PID 3337202 + worker PID 3355903 活跃，8 卡 97-100%
+- `.12`: 4× pretrain_launcher PID 2011677-81 活跃，8 卡 100%
+- `.29`: workers PID 3355911+ 活跃，8 卡 98-100%
 
 ## 7. 已知风险
 
-- **内存增长**: .12 AnonPages 从 05:10 起跑后持续增长（885→984GB），但 07:00 后增速显著放缓至 ~0.25GB/min（FLAT）。OOM ETA ~14:00+（远过 08:30 用户到岗）。如 OOM 崩溃，记录状态等用户到岗，不自动重启。
+- **内存增长**: .12 AnonPages 从 05:10 起跑后持续增长（885→997GB），但 07:00 后增速显著放缓至 ~0.58GB/min（FLAT）。OOM ETA ~14:00+（远过 08:30 用户到岗）。如 OOM 崩溃，记录状态等用户到岗，不自动重启。
 - **两个新源 offset=0**: stackv3_filt / math_new_combined 残留约 5% 重叠，夜间按"接受"处理。
 - **.29 旧错误日志**: `/tmp/baize_s1_baize2b_worker.log` 末尾有 04:49:54 的旧崩溃 traceback（PID 1842711，已死），属首次起跑失败残留，当前运行（PID 3337202/3355903）健康。
 
