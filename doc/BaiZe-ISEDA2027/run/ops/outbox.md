@@ -7933,3 +7933,30 @@ echo "=== DONE 336 | $(date '+%F %T') ==="
 3898994       00:03 timeout -k 15 2400 opencode run --auto -m agi-gateway/glm-5.2 # BAIZE_DATA_TASK.md? ### 🛑 用户令（2026-12-06 15:1
 === DONE 336 | 2026-12-06 14:03:41 ===
 ```
+
+---
+
+## RUN_ID 337 · 2026-12-06 14:30:31 · host=`whag0pgpuap29` · exit=0
+
+**命令**
+```bash
+set -u
+case "$(hostname)" in *ap12*) ;; *) echo "SKIP: RUN 337 仅 .12"; exit 0;; esac
+echo "[0] host=$(hostname) date=$(date '+%F %T')"
+echo "== A. data agent =="
+ps -eo pid,etime,cmd | grep 'opencode run' | grep 'BAIZE_DATA_TASK' | grep -v grep | cut -c1-120 || echo "  data agent gone"
+echo "== B. data 答案日志尾 =="
+for f in $(ls -t /tmp/data_answer_*.log 2>/dev/null | head -1); do echo "-- $f $(stat -c %s "$f")B mtime=$(date -r "$f" '+%F %T') --"; tail -20 "$f" | cut -c1-190; done
+echo "== C. pretrain agent =="
+ps -eo pid,etime,cmd | grep 'opencode run' | grep 'BAIZE_PRETRAIN_2B_TASK' | grep -v grep | cut -c1-120 || echo "  pretrain agent gone"
+echo "== D. pretrain loop 尾 =="
+tail -8 /tmp/baize_pretrain_loop.log | cut -c1-190
+echo "== E. 最新 MEMORY/git =="
+cd /nas_train/app.e0031982/code/super_intelligence_2035 && git log -1 --format='%h %ad %s' --date=iso
+echo "=== DONE 337 | $(date '+%F %T') ==="
+```
+
+**输出**
+```
+SKIP: RUN 337 仅 .12
+```
