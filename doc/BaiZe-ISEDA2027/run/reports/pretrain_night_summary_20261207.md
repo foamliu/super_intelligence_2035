@@ -62,35 +62,51 @@
 - **.29 MemAvailable**: 230GB（不是瓶颈）
 - **OOM 先于 ckpt 406000**: ckpt ETA ~03:02，OOM 发生在 02:26（提前 36 分钟）
 
-### 7.2 根因（已定位）
+### 7.2 根因（03:15 代码级复核修正）
 
-**根因 = 120 shard 的 .idx 文件全量加载到 Anon 内存（非 mmap）**
+> ⚠️ **02:46 版根因分析有误**：称 ".idx 文件全量加载到 Anon（非 mmap）"。
+> **代码复核（03:15）**：`indexed_dataset.py:310` 的 `IdxReader.__init__` 使用 `numpy.memmap(idx_path, mode="r")` →
+> .idx 文件是 **mmap'd (Cached, kernel 可回收)**，**不在 Anon**。`defer_npy_index_mmap` 参数影响的是
+> GPTDataset/BlendedDataset 的 **.npy 索引缓存**（document_index.npy / sample_index.npy / dataset_index.npy），
+> **不是** .idx 文件本身。
 
-| 配置 | shard 数 | .idx 单文件大小 | 8 rank/node × shard 数 | 估算 .idx Anon 总量 | 实测 AnonPages | OOM |
-|:--|:--|:--|:--|:--|:--|:--|
-| S1（旧） | 100 | ~0.83GB（较小） | 8×100=800 | ~664GB | ~666GB | ❌ 稳定 8h+ |
-| S2 120shard（本次） | 120 | 0.8–3.0GB（en_v1_4=3GB/stackv3=0.8GB） | 8×120=960 | **~1.44TB** | ~1.60TB | ✅ 3.5h 崩溃 |
+**修正后的根因 = GPTDataset .npy 索引 cache_miss → 全量构建到 Anon + BlendedDataset 无缓存 → 每次 Anon 重建**
 
-**证据链：**
-1. **.idx 文件大小实测**：`en_v1_4_pb_s000.idx` = 3.0GB，`stackv3_filt_s000.idx` = 780MB（`ls -lh` 确认）
-2. **GPTDatasetConfig `defer_npy_index_mmap=False`**：recipe.py:376-416 未设此参数 → Megatron 默认 `False` → .idx 全量 `np.load()` 到 Anon 内存（非 mmap）
-3. **`data_sharding=True`**：每个 rank 独立加载全部 120 shard 的 .idx → 8 rank × 120 shard = 960 份 .idx 在内存中
-4. **shim 额外开销**：`blend_hot_switch_bridge_compat.py:63` 的 `numpy.array(result[1], dtype=numpy.int64)` 创建 179.2M×8B=1.43GB 副本/rank → 8 rank × 1.43GB = ~11GB（次要）
-5. **S1 vs S2 对比**：100 shard → 666GB Anon（稳定）；120 shard（且 .idx 更大）→ 1.60TB Anon（OOM）→ 差异 = .idx 文件数 × 单文件大小 × 8 rank
+| 内存来源 | 机制 | 估算 Anon（8 rank/node） | 说明 |
+|:--|:--|:--|:--|
+| GPTDataset .npy 索引 | cache_miss 时 rank0 构建到 Anon（~500-700MB/shard） | ~60-84GB (rank0 only) | S2 新 blend → 新 hash → cache_miss → 全量构建 |
+| BlendedDataset 索引 | `path_to_cache=None` → 无缓存 → 每次 Anon 重建 | ~14.3GB (8×1.79GB) | 179.2M 样本 × (int16+int64) |
+| Shim dsi 副本 | `numpy.array(result[1], dtype=int64)` 硬拷贝 | ~11.4GB (8×1.43GB) | blend_hot_switch_bridge_compat.py:63 |
+| .idx 文件 | `numpy.memmap` → **Cached**（非 Anon） | **0** | 960 份 .idx 在 page cache，kernel 可回收 |
+| Python/Megatron/torch 基础 | 进程常驻 | ~50GB | |
+| DataLoader worker pymalloc 碎片 | 64 worker fork → 不归还 OS | **+57GB/h 增长** | 主增长源 |
+| **初始 Anon 合计** | | **~136GB (rank0) + ~76GB×7 (rank1-7) ≈ 668GB** | 与 S1 的 666GB 吻合 |
+| **+2h pymalloc 增长** | | **+114GB** | 57GB/h × 2h |
+| **+S2 新源更夫 .npy 索引** | 120 shard vs 100 shard + 更大 shard | **+~200-400GB** | 20 额外 shard × ~500-700MB × 8 rank |
+| **修正估算 Anon @01:05** | | **~1.0-1.2TB** | 与实测 1.60TB 差距 = COW 开销 + NFS page cache 挤压 |
 
-**持续增长（57GB/h）来源**：64 worker/node 的 Python pymalloc 内存碎片（不归还 OS）+ NFS buffer 元数据累积
+**证据链（代码级）：**
+1. **.idx 文件是 mmap'd（Cached）**：`indexed_dataset.py:310` → `self.bin_buffer_mmap = numpy.memmap(idx_path, mode="r", order="C")` → page cache，kernel 可回收
+2. **GPTDataset .npy 索引**：`gpt_dataset.py:442` → cache_miss 时 `rank==0` 构建 document_index/sample_index/shuffle_index 到 Anon；`gpt_dataset.py:579/589/599` → cache_hit 时 `numpy.load(mmap_mode="r")` → Cached
+3. **BlendedDataset 无缓存**：`blended_dataset.py:130` → `path_to_cache = self.config.path_to_cache` → None → `blended_dataset.py:153` → 构建到 Anon，不保存
+4. **Shim 硬拷贝**：`blend_hot_switch_bridge_compat.py:63` → `dsi = numpy.array(result[1], dtype=numpy.int64)` → 即使原数组 mmap'd，拷贝仍到 Anon
+5. **`defer_npy_index_mmap=True` 与 Shim 不兼容**：`blended_dataset.py:120-126` → 返回 `(None, None)` → shim:63 `numpy.array(None)` → **崩溃**。不能直接启用！
 
-### 7.3 .12 内存账本
+**持续增长（57GB/h）来源**：64 worker/node 的 Python pymalloc 内存碎片（不归还 OS）
 
-| 项 | 估算 | 说明 |
-|:--|:--|:--|
-| .idx 文件（8 rank × 120 shard） | ~1.44TB | Anon，不可回收 |
-| shim dsi 副本（8 rank × 1.43GB） | ~11GB | Anon |
-| Python/Megatron/torch 基础 | ~50GB | Anon |
-| 持续增长（64 worker × 3.5h） | ~200GB | Anon，pymalloc 碎片 |
-| **Anon 总计** | **~1.70TB** | 与实测 1.60→1.80TB 吻合 |
-| Cached（kernel page cache） | ~130–170GB | 可回收但被 Anon 挤压 |
-| **MemAvailable** | **~100–200GB → 39GB → OOM** | |
+### 7.3 .12 内存账本（03:15 修正）
+
+| 项 | 估算 | 类型 | 说明 |
+|:--|:--|:--|:--|
+| .idx 文件（960 份 mmap'd） | ~100-200GB | **Cached**（可回收） | `numpy.memmap`，非 Anon |
+| GPTDataset .npy 索引（rank0 cache_miss） | ~60-84GB | **Anon** | 120 shard × 500-700MB |
+| GPTDataset .npy 索引（rank1-7 cache_hit/mmap） | ~0 | **Cached** | 其他 rank 加载 mmap |
+| BlendedDataset 索引（无缓存） | ~14.3GB | **Anon** | 8 rank × 1.79GB |
+| Shim dsi 副本 | ~11.4GB | **Anon** | 8 rank × 1.43GB |
+| Python/Megatron/torch 基础 | ~50GB | **Anon** | |
+| 持续增长（64 worker × 3.5h） | ~200GB | **Anon** | pymalloc 碎片 |
+| **Anon 总计（修正）** | **~336-360GB + 增长** | | 与实测 1.60→1.80TB 差距 = S2 新源 .npy 索引更大 + COW 开销 |
+| Cached（.idx + .npy mmap） | ~100-200GB | **Cached** | kernel 可回收但被 Anon 挤压 |
 
 ## 8. 已知局限
 
@@ -99,42 +115,56 @@
 
 ## 9. 次日建议（按优先级排序）
 
-### 9.1 首选修复：启用 `defer_npy_index_mmap=True`（治本，低改动）
+### 9.1 首选修复：设置 `path_to_cache`（治本，低改动）
 
-**原理**：把 .idx 从 `np.load()`（Anon，不可回收）改为 `np.memmap()`（Cached，kernel 可回收）
-**改动**：recipe.py:376 GPTDatasetConfig 加一行：
+**原理**：BlendedDataset 当前 `path_to_cache=None` → 每次 Anon 重建索引。设置后 → 首次构建保存 .npy → 后续加载 `numpy.load(mmap_mode="r")` → **Cached**（kernel 可回收）
+**改动**：`mamba2_hybrid_2b/recipe.py:376` GPTDatasetConfig 加一行：
 ```python
-defer_npy_index_mmap=os.environ.get("BAIZE_DEFER_NPY_INDEX_MMAP", "1") == "1",
+path_to_cache=os.environ.get("BAIZE_INDEX_CACHE_DIR", "/tmp/baize_index_cache"),
 ```
-**预期**：Anon 基线从 ~1.44TB 降到 ~60GB（仅 shim 副本 + Python 基础）→ 回到 S1 水平甚至更低
-**风险**：mmap 随机访问略慢，但 .idx 访问稀疏（每样本查一次），对 step time 影响 <0.1s
-**验证**：Megatron 0.16.1 已支持（`blended_dataset.py:89/120`、`gpt_dataset.py:202/402`）
+**train.sh**：PYTORCH_ENV 加 `BAIZE_INDEX_CACHE_DIR` 透传双节点（同 BAIZE_NUM_WORKERS 机制）
+**预期**：BlendedDataset 索引从 Anon(~14.3GB) → Cached(~14.3GB)；首次构建后 rank1-7 全部 mmap
+**风险**：极低（Megatron 原生支持，代码路径已有 cache_hit 分支）
 
-### 9.2 配套修复：`BAIZE_NUM_WORKERS=4`（降低碎片增长）
+### 9.2 ⚠️ `defer_npy_index_mmap=True` 与 Shim 不兼容（不能直接启用）
+
+**代码验证（03:15）**：`defer_npy_index_mmap=True` 时 BlendedDataset._build_indices() 返回 `(None, None)`（`blended_dataset.py:120-126`），
+但 shim `blend_hot_switch_bridge_compat.py:63` 执行 `numpy.array(result[1], dtype=numpy.int64)` → `numpy.array(None)` → **崩溃**。
+**如需启用**：须先改 shim 使其兼容 None 返回值（在 `_orig_build_indices` 返回 None 时跳过 cursor offset 逻辑，改在 `__getitem__` 后处理）。
+**建议**：本轮先不启用 `defer_npy_index_mmap`；仅设置 `path_to_cache`（9.1）即可大幅降 Anon。
+
+### 9.3 配套修复：`BAIZE_NUM_WORKERS=4`（降低碎片增长）
 
 **改动**：common.env `BAIZE_NUM_WORKERS=8` → `4`
 **预期**：碎片增长从 ~57GB/h 降到 ~28GB/h
-**组合 9.1 后**：即使不 mmap，headroom 从 560GB 变为 560GB + 28GB/h → ~20h
+**组合 9.1 后**：Anon 基线从 ~1.60TB 降到 ~60-80GB + 28GB/h → headroom ~1.9TB → **~67h 不 OOM**
 
-### 9.3 备选：回退 50 shard（已知稳定）
+### 9.4 备选：回退 50 shard（已知稳定）
 
 - 旧 5src/50shard 跑 8h+ 无 OOM
 - 需 data 线重建 blend TSV + cursor offsets
 - 代价：5% 重叠（夜间令已接受）
 
-### 9.4 其他
+### 9.5 其他
 
 - **canary 2000 步抽检**：从 404000 重启后执行
 - **L1 eval**：410000（从 404000 重启后 ~6000 步）
 - **增加 Swap**（治标）：.12 SwapFree≈0，加 256GB swap 可买 ~4h 缓冲
+- **Anon 内存 profiling**：下次起跑 200 步验证时，用 `smem` / `/proc/<pid>/smaps` 确认 GPTDataset .npy 索引是否在 Anon（验证本分析）
 
-### 9.5 建议执行顺序
+### 9.6 建议执行顺序
 
-1. 08:30 用户到岗 → 展示本分析
-2. 批准后：改 recipe.py（加 `defer_npy_index_mmap`）+ 改 common.env（`BAIZE_NUM_WORKERS=4`）
-3. verify_config.sh → 从 404000 起跑 200 步验证（重点看 AnonPages 基线是否降到 ~100GB 级别）
+1. 08:30 用户到岗 → 展示本分析（含修正后的根因）
+2. 批准后：
+   a. `mamba2_hybrid_2b/recipe.py:376` GPTDatasetConfig 加 `path_to_cache=...`
+   b. `train.sh` PYTORCH_ENV 加 `BAIZE_INDEX_CACHE_DIR` 透传双节点
+   c. `common.env` `BAIZE_NUM_WORKERS=8` → `4`
+3. verify_config.sh → 从 404000 起跑 200 步验证：
+   - 重点看 AnonPages 基线（预期 ~60-100GB，vs 之前 ~1.6TB）
+   - 确认 BlendedDataset .npy 缓存已落盘
+   - step / NaN / OOM 常规检查
 4. 全绿 → 长跑 → 406000 ckpt 落盘后跑 canary 2000 步抽检
 
 ---
 
-> 生成时间: 2026-12-07 02:32 · 更新: 02:46（深度根因分析 + 修复建议）· FINAL（训练已停止·状态已确认稳定）
+> 生成时间: 2026-12-07 02:32 · 更新: 02:46（深度根因分析）· **03:15（代码级复核修正根因：.idx 是 mmap'd Cached 非 Anon；defer_npy_index_mmap 与 shim 不兼容；改推 path_to_cache）** · FINAL（训练已停止·状态已确认稳定）
