@@ -180,14 +180,15 @@ HTTP 429 time=72.4s               （5 次 retry 全失败后返回 429）
 
 > ✅ **用户令 · 2026-11-29 08:2x — 跑完 r2 → 妥善保存 → 启动 r3** · ✅ 全闭环（r3 eval 8/8 DONE + 3run HTML + r3 tarball + git push 2 commits 00ff819a7f+402b23a1d4）
 >
-> **当前状态 2026-12-06 09:16（wake542·9 arms ALL RUNNING on fixed 100-set·568/900 predictions done·429 severe on shared gw_proxy:9100·rate~40cases/h·ETA~8h）**
+> **当前状态 2026-12-06 09:49（wake543·9 arms ALL RUNNING on fixed 100-set·613/900 predictions done·589 non-empty patch·429 severe on gw_proxy:9100·rate~82cases/h·ETA~3.5h）**
 > **用户令 2026-12-06 生效**: 固定 ablation 清单=arm8 金标前 100 instance_id·9 臂同集同跑·🚫 交集。ablation_set_100.txt sha256=a88158d237824dfbd2fb780eabefe0fdc4c2a29862eb9fa38872b2a3e09c01ec.
-> **本轮动作 (wake542)**: ①确认 9 run_verified_full.py 进程全部活跃，各臂 PRED_SUBDIR 两两不同，无重复 ②progress 快照: arm0=59/100(59 patch)·arm1=49/100(49 patch)·arm2=48/100(48 patch)·arm3=52/100(52 patch)·arm4=72/100(72 patch)·arm5=62/100(62 patch)·arm6=64/100(64 patch)·arm7=64/100(64 patch)·arm8=98/100(91 patch,7 empty/infra) ③最近15min产出10 files→rate~40cases/h·remaining=332·ETA~8h(~17:30) ④429严重:gw_proxy:9100最近30行全是429 retry但arms仍通过retry缓慢推进(infra≠能力) ⑤系统健康:load 22.7/224✅·mem avail 1150G✅·shm 3%✅
-> **Progress (09:16)**: Total predictions=568/900·Total patch_nonempty=557·Remaining=332. All arms workers=1 sharing gw_proxy:9100.
-> **429**: gw_proxy:9100 严重429(30/30 last log lines=429 retry). 9 arms 共享同一 proxy+同一 key → 限流可能 per-key(per-arm proxy 不会改善). Arms仍在缓慢推进——infra问题不计入能力结论.
+> **Q1-Q4 已答（见上方 §❓）**: 429 来自上游网关 per-key 限流（直连测试 3/3 429），非共享代理自拥塞；切 per-arm proxy 无效；建议维持现状（arms 仍以 ~82 cases/h 推进）或加多 key。
+> **本轮动作 (wake543)**: ①Q1-Q4 排查完成并写入 MEMORY 顶部 ②progress 快照: arm0=66/100(64 patch)·arm1=54/100(53 patch)·arm2=53/100(52 patch)·arm3=55/100(53 patch)·arm4=79/100(77 patch)·arm5=67/100(65 patch)·arm6=70/100(67 patch)·arm7=68/100(65 patch)·arm8=101/100(93 patch) ③自09:16以来45 cases/33min→rate~82cases/h·remaining=287·ETA~3.5h(~13:20) ④429持续:gw_proxy:9100最近100行全是429 retry但arms仍通过retry推进(infra≠能力) ⑤系统健康:load 23.7/224✅·mem avail 1150G✅·shm 3%✅
+> **Progress (09:49)**: Total predictions=613/900·Total patch_nonempty=589·Remaining=287. All arms workers=1 sharing gw_proxy:9100.
+> **429**: gw_proxy:9100 持续429(100/100 last log lines=429 retry). 限流=上游网关 per-key（直连测试证实）. Arms仍在推进——infra问题不计入能力结论.
 > **Sentinel HEALTHY**: loop PID3395129·sentinel PID3263625·gw_proxy 9090(PID1610342)+9100(PID2902792) UP.
-> **PLAN**: ①继续等 9 arms 跑完 remaining 332 cases ②arms that exit→restart to re-run remaining blocked ③when all 9×100 patch≠0→eval ④出 9-way ablation 报告(分母=100, McNemar).
-> **System health**: load ~22.7/224✅·mem avail ~1150G✅·shm 3%✅·disk OK✅·All nice19.
+> **PLAN**: ①继续等 9 arms 跑完 remaining 287 cases ②arms that exit→restart to re-run remaining blocked ③when all 9×100 patch≠0→eval ④出 9-way ablation 报告(分母=100, McNemar).
+> **System health**: load ~23.7/224✅·mem avail ~1150G✅·shm 3%✅·disk OK✅·All nice19.
 > **next wake**: monitor arm progress·restart finished arms with remaining cases·check 429 trend — WAITING=0
 
 > 📦 06:33+06:22心跳已归档 → daily-memories-harness/2026-12-06.md
@@ -296,9 +297,9 @@ HTTP 429 time=72.4s               （5 次 retry 全失败后返回 429）
 
 ## 📊 进度快照
 
-PHASE:        9way消融 run1·9×1×100 RUNNING(frozen ablation_set_100)·594 done/900(66%)·9 arms ALL predicting·🔴上游网关 per-key 429(非gw_proxy自拥塞·直连上游3/3=429)·nonempty~98%·ETA~6h
+PHASE:        9way消融 run1·9×1×100 RUNNING(frozen ablation_set_100)·602 done/900(67%)·9 arms ALL predicting·🔴上游网关 per-key 429(非gw_proxy自拥塞·直连上游3/3=429)·nonempty~98%·ETA~5h
 已完成:       ablation_set_100.txt frozen(sha=a88158d2·100 IDs from arm8 golden)·9 arms launched with --ids-file·sentinel+gw_proxy self-heal running·429排查已回答用户询问
-当前动作:     9 arms predicting on gw_proxy 9100(deepseek-v4-flash)·arm0=64·arm1=52·arm2=51·arm3=53·arm4=77·arm5=64·arm6=68·arm7=65·arm8=100(done)·上游per-key限流·5655成功/h·68%的429经重试成功·nonempty~98%·429-infra空patch待补跑
+当前动作:     9 arms predicting on gw_proxy 9100(deepseek-v4-flash)·arm0=65·arm1=52·arm2=52·arm3=54·arm4=78·arm5=65·arm6=69·arm7=66·arm8=101(done)·上游per-key限流·5655成功/h·68%的429经重试成功·nonempty~98%·429-infra空patch待补跑
 下一步:       arms finish naturally at 100→eval each→9×1×100 ablation report→补跑429-infra缺格→if time→9×1×200
 阻塞:         无(429=上游per-key限流·infra≠能力·patches仍产出·不阻塞)
 ERROR_COUNT:  0
