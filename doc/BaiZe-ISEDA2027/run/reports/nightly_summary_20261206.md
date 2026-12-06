@@ -582,3 +582,33 @@
 **canary 状态**: 52 wrapping / 4.85% overlap（deployed cursor JSON 缺陷）/ corrected JSON（0 wrapping）已就绪未部署 / READY 未写（正确）
 
 **⏱ 下次唤醒重点**: ① ckpt 406,000 是否已落盘（~03:03）② Anon 是否继续回落 ③ .12 MemAvail=64GB 偏低，关注是否进一步下降 ④ 训练是否存活
+
+### §22 更新 · 02:02 · 训练存活 iter≈405,540 · ckpt 406k 未到(ETA~03:02) · .12 MemAvail=57GB 缓降 · canary 仍未过
+
+**02:02 实测**（master log + /proc/meminfo + ssh .29）：
+- **训练**: 存活 ✅ / master log 153 step lines（窗口式，非全量）/ step last6=7.87/7.86/7.92/7.67/8.34/8.00s → avg **~7.95s**（>7.4s 目标，稳定无 spike）/ 0 NaN / 0 OOM / 0 crash / 0 autokill 事件
+- **iter 估算**: resume 22:37:40 @ 404000 → 现 02:02 ≈ 3h25m ≈ 12,280s ÷ 7.9s ≈ **1,554 步 → iter ≈ 405,554**（与 §21 的 405,470@01:53 推进 ~84 步一致）
+- **ckpt**: 仍 **404,000**（406,000 未到）/ 剩 ~446 步 × 7.9s ≈ 59min → **ETA ~03:01**
+- **.12**: MemAvail=**57GB**（↓ 64→60→57，缓降 ~3.5GB/10min）/ Anon=**1,760GB**（≈稳定，§21 回落后持平）/ Cached=**182GB** / SwapFree=**481MB**（近耗尽但非零）
+- **.29**: MemAvail=**246GB** / Anon=**1,739GB**（≈稳定）/ Cached=**267GB** / SwapFree=**0**
+- **OOM 风险**: .12 MemAvail 缓降但 Anon 不再单调增长（epoch/GC 波动主导），无 OOM 事件；.29 充裕。ckpt 406k 极可能先于任何 OOM 落盘。
+
+**canary / READY 状态（不变）**:
+- deployed `cursor_offsets_350k_120shard.json` 缺陷：52 shard wrapping / **4.85% overlap**（4.34M/89.6M samples）/ avg step 7.92s > 7.4s ⇒ **CANARY NOT PASS**
+- corrected JSON `cursor_offsets_350k_120shard_corrected.json`（all_no_wrap=True，域级 40/40/20 保持，权重再分配）**已就绪未部署**（夜间令禁止部署）
+- **READY 未写** ✅（正确行为：canary 未过 + wrapping 违规）
+
+**夜间令 6 项状态（不变，全部已完成/正确未做）**:
+1. ✅ Canary 证据 → `reports/s2_runtime_offset_evidence_r1.json`
+2. ✅ 新源排除方案 → `data/blendswitch/new_src_exclusion_20261206/`（脚本+清单+哈希，未部署）
+3. ✅ 禁止项遵守：未改 s1.env/cursor_offsets/shuffle_index/未 restart
+4. ❌ READY 未写（canary 未过：52 wrapping + step 7.92>7.4）— 正确
+5. ✅ iter_350000→0404000 更正完成
+6. ✅ 夜间摘要本文（持续更新至 §22 02:02）
+
+**次日建议（供 08:30 用户决定）**:
+1. **wrapping 缺陷需修**：当前 deployed cursor JSON 导致 4.85% S1/S2 重叠（52 shard wrap）。corrected JSON 已就绪（0 wrap），但部署需同时换 TSV（权重再分配）+ restart from 404000。建议停训 → 部署 corrected JSON + 新 TSV → resume 404000 → 重跑 200 步 canary。
+2. **step 7.9s > 7.4s 目标**：即便 wrapping 修复，吞吐仍未达标。需 pretrain 侧排查（120 shard vs 9src 的 dataloader 开销）。
+3. **ckpt 406k**：预计 03:01 落盘，可作为安全 resume 点。
+
+**⏱ 下次唤醒重点**: ① ckpt 406,000 是否落盘 ② .12 MemAvail 是否跌破 50GB ③ 训练是否存活 ④ 08:00 前出最终摘要
