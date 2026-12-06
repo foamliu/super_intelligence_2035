@@ -112,19 +112,18 @@ WAITING: 0
 
 > ✅ **用户令 · 2026-11-29 08:2x — 跑完 r2 → 妥善保存 → 启动 r3** · ✅ 全闭环（r3 eval 8/8 DONE + 3run HTML + r3 tarball + git push 2 commits 00ff819a7f+402b23a1d4）
 >
-> **当前状态 2026-12-06 07:33（wake537·7 arms predicting·arm1+arm8 stopped@100+eval-done·arm2 slowest=47/100·intersection_all9=44·ETA 100-subset ~16:30 today·9×1×500 NOT feasible by Monday）**
+> **当前状态 2026-12-06 07:58（wake538·696/900=77.3%·7 arms predicting·arm2 slowest=48/100·ETA 100-subset ~17:00 today·9×1×500 NOT feasible by Monday）**
 > **用户令 20:1x 生效**: 优先级 9×1×100→9×1×200→9×1×500。当前目标=**9×1×100**。
-> **Progress (07:30)**: arm0=74·arm1=112(stopped,eval-done)·arm2=47·arm3=55·arm4=77·arm5=64·arm6=70·arm7=72·arm8=109(stopped,eval-done). 7 arms RUNNING, 2 stopped.
+> **Progress (07:57)**: arm0=75·arm1=112(stopped,eval-done)·arm2=48·arm3=59·arm4=78·arm5=66·arm6=72·arm7=77·arm8=109(stopped,eval-done). 7 arms RUNNING, 2 stopped. Total=696/900.
+> **Patch non-empty**: arm0=57/64·arm1=45/51·arm2=47/52·arm3=49/50·arm4=67/71·arm5=53/59·arm6=57/65·arm7=62/69·arm8=82/99. Overall ~89% non-empty✅.
 > **Eval done**: arm1(zhulong none basic medium)=23/45=51.1%·arm8(cline-patched none basic medium)=48/80=60.0%. ⚠️不同 instance 集，不可直接横比；最终报告需取 intersection.
-> **Intersection all 9 arms = 44 instances**（随 arm2 推进增长）。runner 按 repo 分组处理（非 enriched_500 顺序），各 arm 前 100 done 不完全相同 ⇒ 最终 100-subset 报告须用 intersection.
-> **Throughput**: arm2(slowest)=5.9/h（21 new pred in 3.58h）. 剩 53→100, ETA ~9h→~16:30. 9×1×500 ETA ~77h（Monday 不可达⇒仅做 100/200）.
-> **429**: gw_proxy 9100 仍高频 429（last 100 log lines 全 429 retry），但 /v1/models=200·retries 吸收·arms 仍出 patch. 8 arms 共享 9100 per-key.
-> **arm8 note**: 03:12 predict proc 死亡（silent，无 error in log），但已被 stop_arms_loop 正确 stop@100+merge+eval. wake537 误重启→已被 stop_arms_loop re-stop，无 harm.
-> **watcher**: PID3285078 running（merged-file signal → auto-eval stopped arms serially）.
+> **Throughput**: arm2(slowest)=5.9/h. 剩 52→100, ETA ~9h→~17:00. 9×1×500 ETA ~77h（Monday 不可达⇒仅做 100/200）.
+> **429**: gw_proxy 9100 累计22140次429·0直接200（retries 吸收后成功）·arms 仍出 patch @89% non-empty.
+> **watcher**: PID3285078 running（7434s·merged-file signal → auto-eval stopped arms serially）.
 > **stop_arms_loop**: PID1959943 running（60s poll, stop@100+merge）.
-> **Sentinel HEALTHY**: loop PID3395129·gw_proxy 9090+9100 UP·health.jsonl every 60s·fail_count=0·breaker_trips=0·loop_count=1.
+> **Sentinel HEALTHY**: loop PID3395129·sentinel PID3263625·gw_proxy 9090+9100 UP·health.jsonl every 60s·fail_count=0·breaker_trips=0·loop_count=1.
 > **PLAN**: ①等 7 arms 逐个到 100→stop_arms_loop auto-stop+merge ②watcher auto-eval ③全 9 arm eval-done 后取 intersection 出 100-subset ablation 报告 ④若 ETA 允许→9×1×200.
-> **System health**: load 26/224✅·mem avail 1219G✅·shm 3%✅·disk /nas_train 89%(25T free)⚠️monitor·All nice19.
+> **System health**: load 27.6/224✅·mem avail 1216G✅·shm 2%✅·disk /nas_train 89%(25T free)⚠️monitor·All nice19.
 > **next wake**: monitor arm progress·check arms reaching 100→merged→watcher evals·monitor 429 rate & throughput & disk — WAITING=0
 
 > 📦 06:33+06:22心跳已归档 → daily-memories-harness/2026-12-06.md
