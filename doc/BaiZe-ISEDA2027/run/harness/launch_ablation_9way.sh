@@ -30,9 +30,10 @@ unset http_proxy https_proxy HTTP_PROXY HTTPS_PROXY 2>/dev/null || true
 # /cloud, restarted by ops RUN_ID 313). The ablation must use a DEDICATED proxy
 # so it does not collide with / break the loop's cline. Default = 9100 (first of
 # the 9100-9108 per-arm range). Override with GW_PROXY_PORT env if needed.
-export GW_PROXY_PORT="${GW_PROXY_PORT:-9100}"
 export OPENAI_API_KEY="dummy-key-for-proxy"
 export PREDICT_WORKERS="${PREDICT_WORKERS:-1}"
+# Per-arm proxy: arm i uses port 9100+i with its own GW_USAGE_LOG.
+# GW_PROXY_PORT and GW_USAGE_LOG are set PER-ARM inside the launch loop below.
 
 # 9 configs: id:harness:policy:compaction:thinking
 CONFIGS=(
@@ -85,7 +86,11 @@ print(len(r), sum(1 for x in r if x.get('model_patch_len',0)>0), sum(1 for x in 
       "$id" "$h" "$pol" "$comp" "$think" "$done_n" "$patch_n" "$infra_n" "$running"
   done
   echo ""
-  echo "gw_proxy:${GW_PROXY_PORT} $(ss -tlnp 2>/dev/null | grep -q \":${GW_PROXY_PORT}\" && echo UP || echo DOWN)"
+  echo "Per-arm gw_proxy status:"
+  for i in $(seq 0 8); do
+    p=$((9100 + i))
+    echo "  arm$i gw_proxy:$p $(ss -tlnp 2>/dev/null | grep -q \":${p} \" && echo UP || echo DOWN)"
+  done
   exit 0
 fi
 
@@ -119,10 +124,19 @@ export WORKDIR_TAG="_ablate_${RUN_TAG}"
 
 echo "========================================"
 echo "SWE-bench Verified 500 × 9 configs | $RUN_TAG"
-echo "  Model: $HARNESS_MODEL  gw_proxy port: $GW_PROXY_PORT"
+echo "  Model: $HARNESS_MODEL  per-arm gw_proxy: 9100-9108"
+echo "  Token collection: GW_USAGE_LOG per arm (/tmp/gw_proxy_usage_arm{0-8}.jsonl)"
 echo "  Arm filter: ${ARM_FILTER:-all 9}"
 echo "  Start: $(date)"
 echo "========================================"
+
+# Verify per-arm proxies are up (start them if missing)
+for i in $(seq 0 8); do
+  port=$((9100 + i))
+  if ! ss -tlnp 2>/dev/null | grep -q ":${port} "; then
+    echo "WARNING: gw_proxy:$port (arm$i) not running — start with: bash /nas_train/app.e0031982/harness_work/start_per_arm_proxies.sh"
+  fi
+done
 
 PIDS=()
 for cfg in "${CONFIGS[@]}"; do
@@ -138,6 +152,12 @@ for cfg in "${CONFIGS[@]}"; do
   export ZHULONG_COMPACTION="$comp"
   export CLINE_THINKING="$think"
   export CLINE_COMPACTION="$comp"
+
+  # Per-arm proxy + token usage log (2026-12-06 user令: 采集token使用量)
+  # arm i → port 9100+i → usage log /tmp/gw_proxy_usage_arm{i}.jsonl
+  export GW_PROXY_PORT=$((9100 + id))
+  export GW_USAGE_LOG="/tmp/gw_proxy_usage_arm${id}.jsonl"
+  : > "$GW_USAGE_LOG"
 
   # Per-arm isolations
   arm_tag="ablate_${id}_${h}_${pol}_${comp}_${think}"

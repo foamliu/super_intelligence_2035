@@ -2,15 +2,16 @@
 
 WAITING: 0
 
-## 🚀 9×200 ablation 运行中 · wake573 20:08
+## 🚀 9×100 ablation run2 (token采集) 运行中 · wake574 20:39
 
-**ablation_set_200.txt**：sha256=77468ac1212e8e4ef3c245354cf224c2bdd37e473cc737456a2094d6bb02e5fb · 200 ids（金标100 + verified_500 追加100）
-- 9 臂全部运行中（PIDs 3990075-4086305 · etimes ~1173-1254s）· 100 SKIP(predicted) + 100 pending per arm
-- **进度（20:08 实测）**：新100中已完成 arm0=1/arm1=3/arm2=3/arm3=1/arm4=2/arm5=1/arm6=2/arm7=3/arm8=7 = **23/900 new** · ~1.15 cases/min
-- ETA：~877 remaining / 1.15 ≈ **~12.7h**（429 ~8.7% 上游限流拖累）
-- **金标100 sha256=a88158d2…09c01ec · 金标200 sha256=77468ac1…02e5fb**
-- 系统健康：load 9.9/224✅ · mem avail 1946G✅ · 无 CPU 爆表（最高单进程 13.2%）· 429=上游网关 per-key 限流（非自拥塞，已排查见下）
-- 下一步：等 9 臂满 200 → eval → 9×200 ablation 报告
+**用户令 2026-12-06 20:0x**：9×100数据保存 · 9×200停下 · 重跑9×100采集token · 不采token=白做
+- **9×200 已停**（kill 9 arm PIDs + gw_proxy:9100）
+- **9×100 run1 数据已保存**（predictions_ablate_*_run1/ + 报告 report_harness_9way_ablation_100_zh.html）
+- **根因**：launch_ablation_9way.sh 未设 GW_USAGE_LOG → run_single.py 读默认 /tmp/gw_proxy_usage.jsonl（旧文件）而非 9100 代理写的 /tmp/gw_proxy_usage_9100.jsonl · 且 9 臂共用 1 代理 → token 混淆
+- **修复**：① 9 per-arm gw_proxy（9100-9108），各带独立 GW_USAGE_LOG=/tmp/gw_proxy_usage_arm{i}.jsonl ② launch_ablation_9way.sh 每臂 export GW_PROXY_PORT=$((9100+id)) + GW_USAGE_LOG ③ start_per_arm_proxies.sh 读 deepseek-v4-flash key
+- **9×100 run2 已启动**（PIDs 75904-173806 · 20:37-20:39）· ablation_set_100.txt sha256=a88158d2…09c01ec · 100 ids × 9 臂
+- **Token 采集验证✅**：8/9 臂 usage log 已有数据（arm0-7 各 20-32 条 · arm8 cline-patched 启动慢待确认）· 格式：{ts, ts_epoch, model, prompt_tokens, completion_tokens, total_tokens}
+- 下一步：等 9×100 run2 完成 → eval → 出带 token 效率的 ablation 报告
 
 > 📦 9×100 ablation 结果（已完成，归档备查）：
 > arm4=60% · arm8=58%(金标) · arm0/6=52% · arm5=51% · arm7=50% · arm3=48% · arm1/2=46%
