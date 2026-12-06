@@ -1,6 +1,8 @@
-WAITING: 0 — **训练运行中 py310+torch2.8.0+cu128+TE2.17.1+tensorwise FP8+FP8_WGRAD=1+flash+DPA=0 · iter~402360/avg~7.5s/~559k · 0 NaN/0 skip · 5src 50shard · 🔴 **P0-1 packing 分析完成(2026-12-06 用户令#6·10AM前核心)**: fill_rate S1=100.004% vs S2=100.004% Δ=0.000pp ≪3-5%判据 ⇒ **data-blend packing 非根因，按令「另找」**；docs/sample S2=14.24 ＜ S1=16.30（S2 反更少 I/O）⇒ data-blend 结构性开销假说整体不成立 · 报告 `reports/report_p0_1_packing_efficiency_zh.md` + JSON · **待办(用户令#1-5，无10AM限，需停训)**: #1 blockwise+从402k resume(⚠️blockwise基线=541k 慢于当前tensorwise 559k；blockwise+TE2.17.1patched+torch2.8.0 组合需fresh冒烟) #2 flash vs fused 16卡≥50步大样本重测(flash已开) #3 5src合并保留(已) #4 torch2.8保留(已) #5 TE v2.19+mixedFP8 BLOCKED(10AM后批次) · 训练继续推进中**
+WAITING: 0 — **训练运行中 py310+torch2.8.0+cu128+TE2.17.1+blockwise FP8+FP8_WGRAD=1+flash+DPA=0 · iter~402040/avg3=7.73s/~543k · 0 NaN/0 skip · 5src 50shard · 🔴 **用户令#1 已完成**: FP8_RECIPE tensorwise→blockwise（纠正无授权变更）+ 冻结快照 `common.env.FROZEN.bak`(md5=686cd08) + `pretrain/FROZEN_MANIFEST.md` + 从 iter_402000 resume + 冒烟通过(avg3=7.73s/0NaN/0skip) · ⚠️ **torch cu128 vs cu129 不一致**: 冻结#4 要求 cu129，实际 cu128（S1 baseline 也是 cu128，TE patch 已 bypass version check，blockwise 可正常工作）；切换 cu129 需重建全栈（torch+flash_attn+TE+mamba_ssm），待用户裁定 · **P0-1 packing 分析完成**: data-blend packing 非根因 · **待办**: #2 flash vs fused 16卡≥50步大样本重测(下轮) #3 5src合并保留(已) #4 torch2.8保留(已) #5 TE v2.19+mixedFP8 BLOCKED(10AM后批次) · 训练继续推进中**
 
 > 🔴 **2026-12-04 21:30 用户令 · 吞吐实验 6h 窗 · 已结束（mixed FP8 BLOCKED → production 已恢复 #4138）**。TE 2.17.1 assertion 阻断 mixed FP8，blockwise FP8 上限=541k/7.74s。§20 报告已交付（164KB）。
+
+> 📋 **#4202 心跳（08:27）· 🔴 用户令#1 完成：blockwise 恢复 + 冻结快照 + 402k resume · 训练健康 iter 402040/700000 · avg3=7.73s/~543k tok/s · 0 NaN/0 skip/0 OOM · loss~1.495 · LR warmup 2e-5/1e-3 · 16 GPU 100%/75GB/~690W · MemAvail .29=1243G .12=1063G · py310+torch2.8.0+cu128+TE2.17.1+**blockwise** FP8+FP8_WGRAD=1+flash+DPA=0 · 5src/50shard TSV active · **本轮动作**: ①冻结快照 `common.env.FROZEN.bak`(md5=686cd08)+`pretrain/FROZEN_MANIFEST.md` ②纠正 FP8_RECIPE tensorwise→blockwise ③停训(tensorwise iter 402410)+从 iter_402000 resume(blockwise) ④冒烟通过(step times: 402020=7.62s/402030=7.79s/402040=7.79s, 0NaN/0skip) ⑤TE blockwise patch 确认在位(`_compute_fp8_block_scaling_support` 仅检查 CC>=9.0) · ⚠️ **torch cu128 vs cu129**: 冻结#4 要求 cu129，实际 cu128（version.py 确认），S1 baseline 也是 cu128，TE patch bypass version check ⇒ blockwise 可工作；pip show 报 2.9.0（dist-info 未更新，实际 2.8.0） · **blockwise baseline 确认**: avg3=7.73s/~543k（vs tensorwise avg~7.5s/~559k，vs S1 7.0s/613k） · **下轮**: #2 flash vs fused 16卡≥50步大样本重测（需停训做 A/B），或继续长跑 blockwise 确认稳态**
 
 > 📋 **#4201 心跳（08:05）· 🔴 P0-1 packing 分析完成 · 训练健康 iter 402360/700000 · avg~7.5s/~559k · 0 NaN/0 skip · loss~1.47 · 16 GPU 100% · MemAvail .29~1219G .12~1038G · **P0-1 结论**: S1 vs S2 fill_rate 均=100.004%（Megatron 背靠背拼接+drop_last ⇒ 算法上必≈100%，与文档长度无关）⇒ 「S2 填充率低≥3-5%」判据未命中 ⇒ data-blend packing 非根因；docs/sample S2=14.24＜S1=16.30（S2 文档更长，I/O 更少）⇒ data-blend 结构性开销假说整体不成立 · 采样1M docs（seek读.idx，不占GPU不动训练）· 报告 `reports/report_p0_1_packing_efficiency_zh.md` + `reports/p0_1_packing_data.json` · **「另找」嫌疑**: ①S2单shard体积(code_combined 380GB/shard vs S1 100GB)⇒seek跨度大 ②50 vs 100 shards worker负载均衡 ③TE2.17.1 vs 2.12残余~0.1s · **待办(用户令#1-5)**: 需停训，无10AM限；#1 blockwise+402k resume(慢于当前，需fresh冒烟) #2 flash 16卡大样本 #3#4 已就位 #5 TE v2.19 BLOCKED · 下轮: 停训→blockwise→402k resume→50步冒烟（或先做#2 flash大样本对照）**
 
@@ -89,35 +91,51 @@ WAITING: 0 — **训练运行中 py310+torch2.8.0+cu128+TE2.17.1+tensorwise FP8+
 >
 > 📦 **2026-12-04 用户令（停止调研立即优化吞吐）+ 2026-12-03 运维令（blockwise FP8 内存清理）+ 2026-12-04 运维令（从 iter_402000 resume·删除污染 ckpt 404k/406k）** → 全部已完成。原文归档 daily-memories/2026-12-{03,04,05}.md。
 
-## 进度快照（#4201 · 2026-12-06 08:05）· WAITING=0
+## 进度快照（#4202 · 2026-12-06 08:27）· WAITING=0
 
-**production 状态**：**训练运行中** · py310 + torch 2.8.0+cu128 + TE 2.17.1 + tensorwise FP8 + FP8_WGRAD=1 + flash attn · 5src/50shard TSV active · iter ~402360/700000 · 16 GPU 100%/75GB · avg~7.5s/~559k tok/s · 0 NaN/0 skip/0 OOM · loss~1.47 · LR warmup 1.8e-4/1e-3 · MemAvail .29=1219G .12=1038G
+**production 状态**：**训练运行中** · py310 + torch 2.8.0+cu128 + TE 2.17.1 + **blockwise** FP8 + FP8_WGRAD=1 + flash attn · 5src/50shard TSV active · iter ~402040/700000 · 16 GPU 100%/75GB · avg3=7.73s/~543k tok/s · 0 NaN/0 skip/0 OOM · loss~1.495 · LR warmup 2e-5/1e-3 · MemAvail .29=1243G .12=1063G
 
-**🔴 P0-1 packing 分析（用户令#6·10AM前核心）✅ 完成**：
-- fill_rate: S1=100.004% vs S2=100.004% · Δ=0.000pp ≪ 3-5% 判据 ⇒ **data-blend packing 非根因，按令「另找」**
-- 机制：Megatron `GPTDataset` 背靠背拼接 + `drop_last_partial_sequence=True` ⇒ fill_rate 算法上必≈100%，与文档长度分布无关
-- docs/sample: S2=14.24 ＜ S1=16.30（S2 code_combined/math_combined 文档更长，I/O 调用更少）⇒ data-blend 结构性开销假说整体不成立
-- 产物：`reports/report_p0_1_packing_efficiency_zh.md` + `reports/p0_1_packing_data.json` + 脚本 `run/p0_1_packing_analysis.py`
-- **「另找」嫌疑**：① S2 单 shard 体积(code_combined 380GB/shard vs S1 100GB)⇒ seek 跨度大 ② 50 vs 100 shards worker 负载均衡 ③ TE2.17.1 vs 2.12 残余 ~0.1s
+**🔴 用户令#1 已完成（blockwise 恢复 + 冻结快照 + 402k resume）**：
+- 冻结快照：`common.env.FROZEN.bak`（md5=686cd08）+ `pretrain/FROZEN_MANIFEST.md`
+- 纠正：FP8_RECIPE tensorwise→blockwise（common.env 注释原写「2026-12-06 blockwise→tensorwise」，违反冻结#1）
+- 停训：tensorwise 训练 iter 402410 停止，ckpt iter_402000 intact
+- Resume：08:19 从 iter_402000 blockwise FP8 重启，08:23 第一步出
+- 冒烟：402020=7.62s / 402030=7.79s / 402040=7.79s → avg3=7.73s/~543k · 0 NaN/0 skip
 
-**🔴 600k BLOCKED 结论（待 P0-1 后重新评估）**：
-- 全部 6 个 compute 旋钮已穷尽（详见 #4199-4200）
-- **原根因判定「DATA BLEND」已被 P0-1 证伪**（packing fill 与 docs/sample 均不指向 S2 变慢）
-- gap=0.4-0.5s vs S1 baseline(7.0s/613k) 的真正根因 **仍未定位**，需排查 shard 体积/worker 均衡/TE 版本
+**⚠️ torch cu128 vs cu129 不一致（待用户裁定）**：
+- 冻结#4 要求 torch 2.8.0+cu129，实际 torch 2.8.0+**cu128**（`torch/version.py` 确认）
+- S1 baseline（7.0s/613k）使用的也是 cu128
+- TE blockwise patch 已 bypass `float(torch.version.cuda)>=12.9` 检查 ⇒ blockwise FP8 在 cu128 上正常工作
+- 切换 cu129 需重建全栈（torch wheel + flash_attn + TE + mamba_ssm + causal_conv1d），预计数小时
+- pip show 报 2.9.0+cu128（dist-info 未更新，实际 version.py = 2.8.0+cu128）
 
-**source count 已证实非瓶颈**（决定性证据）：
-| Config | Sources | Shards | .29 used | avg step | tok/s | Verdict |
-|--------|---------|--------|----------|----------|-------|---------|
-| 12src  | 12      | 120    | ~1.4TB   | 7.92s    | 528k  | FAIL    |
-| 7src   | 7       | 70     | ~912G    | 7.81s    | 537k  | FAIL    |
-| 5src   | 5       | 50     | ~722G    | 7.89s    | 531k  | FAIL    |
-| S1 ref | 7       | 100    | ~666G    | 7.0s     | 613k  | TARGET  |
+**冻结配置合规（除 #4/#6 外全部 ✅）**：
+| # | 项 | 状态 |
+|:--|:--|:--|
+| 1 | FP8_RECIPE=blockwise | ✅ 已修正 |
+| 2 | 精度=FP8 | ✅ |
+| 3 | GBS=256×seq=16384 | ✅ |
+| 4 | torch 2.8.0+cu129 | ⚠️ 实际 cu128 |
+| 5 | attention=flash | ✅ |
+| 6 | CUDA 12.9 | ⚠️ 实际 12.8 |
+| 7 | S2 code=40%/5src | ✅ |
+| 8.1-8.9 | 全部 | ✅ |
+
+**P0-1 packing 分析（用户令#6·已完成）**：data-blend packing 非根因（fill_rate S1=S2=100.004%）
+
+**blockwise baseline 确认**：
+| Config | avg step | tok/s | 备注 |
+|:--|:--|:--|:--|
+| blockwise (本轮 #4202) | 7.73s | ~543k | 从 402k resume，avg3 |
+| tensorwise (#4201) | 7.50s | ~559k | 已停（违反冻结#1） |
+| S1 ref | 7.0s | 613k | 目标 |
 
 **下一轮唤醒动作**：
-1. **用户令#1-5（需停训，无10AM限）**：①#1 停训→common.env FP8_RECIPE=blockwise→从 iter_402000 resume→50步冒烟（⚠️ blockwise 基线=541k 慢于当前 tensorwise 559k；blockwise+TE2.17.1patched+torch2.8.0 组合需 fresh 冒烟确认不崩）②#2 flash vs fused 16卡≥50步大样本重测（flash 已开，#4187 是8卡0.11s样本不足）③#3 5src 合并保留(已就位) ④#4 torch2.8保留(已就位) ⑤#5 TE v2.19+mixedFP8 BLOCKED(10AM后批次)
+1. **用户令#2（需停训做 A/B）**：flash vs fused 16卡≥50步大样本重测（flash 已开，#4187 是8卡0.11s样本不足）—— 或继续长跑 blockwise 确认稳态后再做
 2. **检查训练健康**：`ssh .29 "grep 'iteration' /tmp/baize_s1_baize2b_worker.log | tail -5"`
 3. **ckpt 安全**：save-interval=2000，下一个 ckpt = iter_404000
 4. **L1 评测**：下一个 10k 边界 = iter_410000
+5. **#5 TE v2.19+mixed FP8**：BLOCKED，10AM 后批次
 
 ---
 
