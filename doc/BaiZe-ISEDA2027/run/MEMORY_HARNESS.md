@@ -68,26 +68,26 @@ HTTP 429 time=93.5s               （5 次 retry 全失败后返回 429）
 3. **若无多 key** → 维持现状
 4. **修正心跳口径**：今后 429 统计只看 gw_proxy_9100.log（9 臂代理），不看 9090（loop 代理）
 
-### 当前 arm 进度（10:38 实测）
+### 当前 arm 进度（10:42 实测）
 
 | arm | done/100 | 非空 patch | 非空率 | 备注 |
 |:--|:--|:--|:--|:--|
-| 0 | 74 | 64 | 86% | +1 |
-| 1 | 60 | 53 | 88% | |
-| 2 | 62 | 54 | 87% | +2 |
-| 3 | 63 | 54 | 85% | +1 |
-| 4 | 86 | 77 | 89% | |
-| 5 | 74 | 65 | 87% | |
-| 6 | 78 | 67 | 85% | |
-| 7 | 75 | 65 | 86% | |
-| 8 | 101 | 184(list) | 95% | ✅ 已完成 100 |
+| 0 | 75 | 65 | 87% | +1 |
+| 1 | 61 | 54 | 89% | +1 |
+| 2 | 62 | 54 | 87% | |
+| 3 | 63 | 54 | 86% | |
+| 4 | 86 | 77 | 90% | |
+| 5 | 74 | 65 | 88% | |
+| 6 | 78 | 67 | 86% | |
+| 7 | 75 | 65 | 87% | |
+| 8 | 101 | 93 | 92% | ✅ 已完成 100 |
 
-- **合计 673/800 done**（8 arms × 100，arm8 已完成）；剩余 128
-- **429 仍在持续**：9100.log 最后 20 行全 429 retry；但 usage_9100 自 10:00 起 572 次成功（~15/min），请求仍在穿透
+- **合计 675/900 done**（9 arms × 100，arm8 已完成）；8 arms 剩余 226
+- **429 仍在持续**：9100.log 最后 100 行全 429 retry；10:22 心跳称 last 30min 仅 1 success → 限流自 ~09:46 起恶化至接近 100%
 - **根因 = 上游 per-key 限流**（Q2 已证：直连上游 3/3 全 429）
-- **arms 仍在跑**（8 个 run_verified_full 进程 alive，arm8 已结束）；**不改在跑臂**（用户令：只读）
-- loop/sentinel/gw_proxy(9090+9100) 全部 up；health.jsonl 正常；/dev/shm 余 985G
-- **ETA**：+3 cases/4min ≈ 45 cases/h → 剩余 128 cases 预计 ~2.8h（~13:20）
+- **arms 仍在跑**（8 个 run_verified_full 进程 alive，etimes ~8700s，arm8 已结束）；**不改在跑臂**（用户令：只读）
+- loop/sentinel/gw_proxy(9090+9100) 全部 up；health.jsonl 正常（loop_count=1·fail_count=0·breaker=0）；/dev/shm 余 984G；/nas_train 89%（25T free）；load 23.5/224；mem avail 1213G
+- **ETA**：+2 cases/4min ≈ 30 cases/h（429 恶化后减速）→ 剩余 226 cases 预计 ~7.5h（~18:00）；若 429 缓解则加速
 - **infra ≠ 能力**：429 期间写的空 patch 全是 infra，后续补跑即可
 
 > 🔴 **2026-12-04 22:30 用户令（Cline 代理下发）· 「今晚必须开跑」硬时间盒（放宽到午夜）**
@@ -318,16 +318,16 @@ HTTP 429 time=93.5s               （5 次 retry 全失败后返回 429）
 
 ## 📊 进度快照
 
-PHASE:        9way消融 run1·9×1×100 RUNNING(frozen ablation_set_100)·673 done/800(84%·arm8 done)·8 arms predicting·429持续但请求穿透(~15/min)·nonempty~87%
-已完成:       ablation_set_100.txt frozen(sha=a88158d2·100 IDs from arm8 golden)·9 arms launched with --ids-file·sentinel+gw_proxy self-heal running·429排查已回答用户询问(Q1-Q4)·10:38复查:429持续但572成功/38min
-当前动作:     arms retry-loop on gw_proxy 9100·arm0=74·arm1=60·arm2=62·arm3=63·arm4=86·arm5=74·arm6=78·arm7=75·arm8=101(done)·429 retry中请求仍穿透
+PHASE:        9way消融 run1·9×1×100 RUNNING(frozen ablation_set_100)·675 done/900(75%·arm8 done)·8 arms predicting·429~100% since 09:46(上游per-key)·arms alive但减速·nonempty~87%
+已完成:       ablation_set_100.txt frozen(sha=a88158d2·100 IDs from arm8 golden)·9 arms launched with --ids-file·sentinel+gw_proxy self-heal running·429排查已回答用户询问(Q1-Q4)·10:42复查:8 arms alive·+2 cases/4min
+当前动作:     arms retry-loop on gw_proxy 9100·arm0=75·arm1=61·arm2=62·arm3=63·arm4=86·arm5=74·arm6=78·arm7=75·arm8=101(done)·429~100%但arms alive
 下一步:       arms自然续跑至100→eval each→9×1×100 ablation report→补跑429-infra缺格→if time→9×1×200
-阻塞:         无(429=上游per-key限流周期性·arms alive续跑中·ETA~2.8h)
+阻塞:         无(429=上游per-key限流周期性·arms alive续跑中·ETA~7.5h若429不缓解)
 ERROR_COUNT:  0
   体积: TASK≈32KB / MEMORY≈31KB
   📦 2026-12-01 22:01 ~ 12-05 23:55 心跳已归档 → daily-memories-harness/2026-12-{02,03,04,05,06}.md
 
-  🔔 心跳 2026-12-06 09:30: **9×1×100 RUNNING (frozen ablation_set_100 sha=a88158d2)** — 594 done/900 (66%) — arm0=64·arm1=52·arm2=51·arm3=53·arm4=77·arm5=64·arm6=68·arm7=65·arm8=100(done) — nonempty ~98% — 🔴 **上游网关 per-key 429**：直连 agi-gateway 3/3=429(bypass gw_proxy)·gw_proxy:9100 log 23514行429(98.8%)·5655成功/h·68%的429经重试成功·per-arm proxy无效(同key)·429-infra空patch待补跑 — **429排查已回答用户询问**(0 429错误=查了9090日志而非9100) — sentinel: loop PID3395129·gw_proxy 9090+9100 UP — health: load 22/224✅·shm 3%✅·disk 89%✅ — **PLAN**: arms自然跑完100→逐臂eval→9×1×100 ablation报告(分母=100·禁交集)→补跑429-infra缺格→if time→9×1×200 — WAITING=0
+  🔔 心跳 2026-12-06 10:42: **9×1×100 RUNNING (frozen ablation_set_100 sha=a88158d2)** — 675 done/900 (75%) — arm0=75·arm1=61·arm2=62·arm3=63·arm4=86·arm5=74·arm6=78·arm7=75·arm8=101(done) — nonempty ~87% — 🔴 **上游网关 per-key 429 ~100% since 09:46**：直连 agi-gateway 3/3=429(bypass gw_proxy)·gw_proxy:9100 log last 100行全429·首次429率=8.7%但09:46后恶化至接近100%·per-arm proxy无效(同key)·429-infra空patch待补跑 — **Q1-Q4已答**(0 429错误=查了9090日志而非9100) — sentinel: loop PID3395129·gw_proxy 9090+9100 UP·health loop_count=1/fail=0/breaker=0 — health: load 23.5/224✅·mem avail 1213G✅·shm 3%✅·disk 89%✅ — **PLAN**: arms自然跑完100→逐臂eval→9×1×100 ablation报告(分母=100·禁交集)→补跑429-infra缺格→if time→9×1×200 — WAITING=0
 
 
 
