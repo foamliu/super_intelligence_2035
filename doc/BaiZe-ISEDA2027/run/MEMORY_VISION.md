@@ -1,10 +1,15 @@
 WAITING: 0
 
-> 🚀 wake#2184 2026-12-07 04:58 · **🔵 NFS jam 持续·P4 仍 blocked·已完成 P4 auto-launch 脚本 + 渲染多样化增强 SFT 数据（proof-of-concept 500 条）**：
-> **NFS 状态**：`import torch` 60s+ timeout（load avg=174·pretrain 双机16卡饱和带宽）。**infra 失败（铁律2）·非能力结论**。
-> **P4 auto-launch**：`p4_auto_launch.sh` 已创建——检查 GPU 空闲 + torch import 健康 → 自动启动 `stage3_p4_selective.py`。NFS 缓解后下轮可直接 `bash p4_auto_launch.sh` 一键启动。
-> **渲染多样化增强数据（P4 方向②）**：`gen_augmented.py` 已创建——复用 gen.py 场景逻辑，随机化 7 色板/4 网格色/4 背景色/5 图尺寸/4 DPI/5 线宽。已生成 500 条 proof-of-concept（`augmented_sft_data/sft_augmented.jsonl`·170 PNGs·6.3M·L1=168/L2=198/L3=134）。目标：测试 P0 ±11.32% 高方差是否源于渲染风格过拟合。NFS 缓解后扩到 5003+ 条用于 P0 retrain。
+> 🚀 wake#2185 2026-12-07 05:22 · **✅ P4-aug 数据全量就绪·launcher + auto-launch 脚本就绪·NFS 仍 jam·GPU6 free**：
+> **P4 方向②（渲染多样化增强 SFT）全量数据生成完成**：`gen_augmented.py --n 5003 --seed 999` → 5003 条（L1:1605/L2:1885/L3:1513·18 技能全覆盖·1775 PNGs）。CoT 已添加（`sft_augmented_cot.jsonl`·5003 条）。
+> **launcher** `stage3_p4_aug.py` 已创建 + 预注册（臂 A=P0 71.94%±11.32% vs 臂 B=P4-aug·同 r=16/alpha=32/lr/epochs·唯一变量=渲染多样性·McNemar p<0.05 且 Δ>0 ⇒ P4-aug 胜）。
+> **auto-launch** `p4_aug_auto_launch.sh`：NFS 健康 → prep(skip) → SFT(~40min) → eval(3run) 全自动。
+> **P4 方向③（选择性工具）** 脚本 `stage3_p4_selective.py` + `p4_auto_launch.sh` 仍就绪（上轮 NFS jam 未跑成）。
+> **NFS 状态**：`import torch` 15s timeout fail（load avg=174·pretrain 双机16卡饱和）。**infra 失败（铁律2）·非能力结论**。
+> **下轮计划**：NFS 缓解 → ① `bash p4_auto_launch.sh`（P4 selective eval·~20min）→ ② `bash p4_aug_auto_launch.sh`（P4-aug SFT+eval·~60min）。两实验共享 GPU6 串行。
 > **GPU6=free·GPU7=非本线·:30001/30003 DOWN**。**WAITING: 0**（infra blocker·非异步等待·loop 快速唤醒）。
+
+> 📦 wake#2184（2026-12-07 04:58·P4 auto-launch 脚本 + 渲染多样化 proof-of-concept 500 条）已降级至 `daily-memories-vision/2026-12-07.md`。
 
 > 🚀 wake#2183 2026-12-07 04:46 · **🔴 P4 selective eval 启动失败·NFS jam·GPU6 freed·下轮重试**：
 > **P4 selective tool** 脚本已预注册（`stage3_p4_selective.py`：9 skills TOOL_ON / 9 skills TOOL_OFF·domain reasoning split·vs P0 McNemar）。
@@ -190,7 +195,7 @@ WAITING: 0
 | PHASE | ✅ 三阶段全闭合：P0=71.94%基线 → P1/P2/P3 全负结果照写 → 报告完整 → GPU6 freed → WAITING=0 |
 | WAITING | 0 |
 | 已完成 | 三阶段(1+2+3-P0/P1/P2/P3)✅ · 方法论报告(HSPICE/FineSim)✅ · 计划书✅ · P0 SFT 71.94% p=9.67e-23✅ · P1 −8.61pp p=0.902 负✅ · P2 r=64 −8.56pp p=2.4e-05 负✅ · P3 tool −6.11pp p=0.034 负✅ · P5 +18.75pp p=0.0118✅ · WaveView全队列 p=0.008✅ |
-| 当前动作 | 三阶段令全部闭合。GPU6=free。分析负结果，规划 P4 方向。 |
-| 下一步 | ① P4 候选分析：temp=0 greedy eval / 数据增强 / 选择性工具 / 扩大 SFT 数据；② 选定方向后预注册再跑。 |
+| 当前动作 | P4-aug 全量数据(5003)+CoT 就绪·launcher+auto-launch 就绪·NFS jam 阻塞 GPU 实验 |
+| 下一步 | NFS 缓解 → ① p4_auto_launch.sh(P4 selective eval) → ② p4_aug_auto_launch.sh(P4-aug SFT+eval) |
 | 阻塞 | 远期：主线 SFT/RL 阻塞于 pretrain ckpt ETA≈2026-12-25 |
-| 更新 | **2026-12-07 (wake#2182)**：三阶段全闭合·P3 负结果确认·报告 §5+§6 更新·GPU6 freed·WAITING=0。 |
+| 更新 | **2026-12-07 (wake#2185)**：P4-aug 5003 条全量数据+CoT 就绪·launcher+auto-launch 就绪·NFS 仍 jam·WAITING=0。 |
