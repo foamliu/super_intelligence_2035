@@ -37,15 +37,15 @@ WAITING: 0 — **训练健康长跑中 iter~405500/700000 · avg10=7.85s/~534k �
 
 > 📦 **#4200~#4196 + #4180 + 7src数据 + 2026-12-03~04 旧令块** → 已归档 daily-memories/2026-12-06.md。**结论**：600k BLOCKED（全部6旋钮穷尽, 根因=DATA BLEND）；P0-1 packing=100% 证伪 data-blend 主因；7src FAIL(7.81s/537k)；code merge 由 pretrain 主动启动(data loop 死锁)；torch 2.9→2.8+cu129 回退完成。
 
-## 进度快照（#4256 · 2026-12-06 17:43）· WAITING=0
+## 进度快照（#4257 · 2026-12-06 17:47）· WAITING=0
 
-**production 状态**：**训练运行中** · py310 + **torch 2.8.0+cu129** + TE 2.17.1 + **blockwise** FP8 + FP8_WGRAD=1 + flash attn · 5src/50shard TSV active · iter ~405470/700000 · 16 GPU · avg10≈7.92s/~528k tok/s · 0 NaN/0 skip/0 OOM
+**production 状态**：**训练运行中** · py310 + **torch 2.8.0+cu129** + TE 2.17.1 + **blockwise** FP8 + FP8_WGRAD=1 + flash attn · 5src/50shard TSV active · iter ~405500/700000 · 16 GPU · avg10≈7.85s/~534k tok/s · 0 NaN/0 skip/0 OOM
 
 **拓扑**: .12=rank0(local,foreground) · .29=rank1(via ssh,background) · MASTER_ADDR=10.239.2.12 · 启动入口: 从 .12 `bash train.sh s1` · 备份: `baize-llm/scripts/backups_topology_20261206/` · verify_config.sh PASS(md5=f2277b1f9ad78cb052f0fa60dffb283e)
 
 **冻结配置全合规**: #1 blockwise ✅ #2 FP8 ✅ #3 GBS256×seq16384 ✅ #4 torch2.8.0+cu129 ✅ #5 flash ✅ #6 CUDA12.9 ✅ #7 5src/40%code ✅ #8.1-8.9 全 ✅
 
-**下一轮**: ① 检查训练健康(master/worker log + GPU) ② ckpt=406000(ETA~18:53) ③ L1 eval=410000(ETA~03:30) ④ #5 TE v2.19 BLOCKED 后续批次
+**下一轮**: ① 检查训练健康(master/worker log + GPU) ② ckpt=406000(ETA~18:52) ③ L1 eval=410000(ETA~03:35 Dec7) ④ #5 TE v2.19 BLOCKED 后续批次
 
 ---
 
