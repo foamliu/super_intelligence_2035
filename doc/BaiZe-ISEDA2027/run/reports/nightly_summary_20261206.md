@@ -79,32 +79,52 @@
 
 ---
 
-## 5. 次日建议（供 08:30 到岗参考）
+## 5. ✅ wrapping 修复方案已准备（夜间新增，未部署）
 
-### P0：解决 wrapping 问题（阻塞零重叠目标）
-- **根因**: cursor JSON 的 offset 基于 `.idx` 序列数（`shard_seq_count`），但 shim 的 `ds_size` 是 GPTDataset 样本数（seq_length=16384 打包后）。两者单位不匹配。例如 en_v1_4_s014: JSON `shard_seq_count=141,637,452` vs runtime `ds_size=7,535,778`（差 18.8×）。
-- **修复方向**: ① 重算 offset 用 GPTDataset 样本数（从运行时 `ds_size` 取值）而非 `.idx` 序列数；② 或改 shim 用文档级 offset 映射。
-- **验证**: 修复后所有 100 个 shared shard 必须 `offset + samples ≤ ds_size`（0 wrapping）。
+### 根因（已定位，比此前分析更精确）
+
+**两个独立问题叠加**：
+1. **offset 单位不匹配**：cursor JSON 的 offset 基于 S1 blend 消费量（`weight_s1 × 89.6M / n_shards`），而 shim 运行时的 `ds_size` 是 GPTDataset 打包后样本数（seq_length=16384）。两者不是同一单位。
+2. **BlendedDataset 容量约束**：BlendedDataset 有 **179,200,000** 条目（700k steps × 256 GBS），每个源分到 `weight × 179.2M` 条 blend entry。约束是 `offset + blend_count ≤ ds_size`（而非 `offset + S2_demand ≤ ds_size`，因为 S2 只读 50% 但 blend 全量建索引）。对 4 个源，S1_consumed + blend_count > total_ds → wrapping。
+
+### 修复方案（已落盘，0 wrapping）
+
+**两部分**：
+1. **权重再分配**（域级 40/40/20 不变）：
+   - 降低容量不足源：ufw_l1_en_hq (0.030→0.021), ufw_zh (0.020→0.017), math_l1 (0.045→0.027), math_l3 (0.021→0.015)
+   - 增加容量充裕源：en_v1_4 (0.350→0.362), math_new_combined (0.134→0.158)
+   - 约束：`s1_fraction × min_ds + (weight/n_shards) × 179.2M ≤ min_ds`（用每源最小 shard 的 ds_size）
+2. **重算 offset**：`corrected_offset = s1_fraction × runtime_ds_size`（用运行时 GPTDataset 实际样本数）
+
+**结果**：52 wrapping → **0 wrapping**（零重叠可达成）
+
+### 交付物（新路径，未部署）
+- 修正 cursor JSON：`data/blendswitch/cursor_offsets_350k_120shard_corrected.json`
+- 修正 TSV：`data/blendswitch/blend_s2_preblend_9src_zerovlap_corrected.tsv`
+- 部署指南：`data/blendswitch/DEPLOY_CORRECTED_OFFSETS.md`
+
+## 6. 次日建议（供 08:30 到岗参考）
+
+### P0：部署修正 offsets + 重启 canary（方案已就绪）
+1. 停训练（.12 + .29）
+2. `cp blend_s2_preblend_9src_zerovlap_corrected.tsv → configs/blend_s2_preblend.tsv`
+3. s1.env 设 `BLEND_CURSOR_OFFSETS_JSON` → `cursor_offsets_350k_120shard_corrected.json`
+4. 从 iter_0404000 resume，跑 200 步 canary
+5. 判据：0 wrapping + step≤7.4s + 0 NaN + 0 OOM → 写 outbox READY
 
 ### P1：解决 step time 超标
-- 200 步均值 7.92s > 7.4s 目标。需排查是否为 S2 数据加载开销（120 shard vs S1 的 100 shard）或 Anon 内存增长。
-- 可能需要减少 source count 或优化 dataloader 配置。
+- 200 步均值 7.92s > 7.4s 目标。可能是 120 shard 数据加载开销或 Anon 内存增长。
+- 权重再分配后 shard 数不变，step time 可能不变。需在 canary 中观察。
 
-### P2：wrapping 修复后重跑 canary
-- 修复 offset 后需重启训练（从 iter_0404000 resume），重跑 200 步 canary。
-- canary 通过 + 0 wrapping + step≤7.4s → 写 outbox READY 行。
-
-### P3：新源排除方案（已就绪，按需部署）
-- 当前排除量=0（跨源不匹配）。若需内容级去重，可用 `rewrite_new_src_idx.py --deploy` 部署。
-
-### P4：pretrain loop 行为监控
-- pretrain loop 之前曾将 120shard JSON 回退为 9src JSON（R1919 已修复）。需确认 pretrain 不再改 s1.env。
+### P2：pretrain loop 行为监控
+- pretrain 之前曾回退 cursor JSON。部署修正版后需确认 pretrain 不再改 s1.env。
 
 ---
 
-## 6. 未执行的动作（遵守夜间令禁止项）
+## 7. 未执行的动作（遵守夜间令禁止项）
 
-- ❌ 未改 `s1.env` / `cursor_offsets_*.json` / `shuffle_index.npy` / 任何训练正在读的文件
+- ❌ 未改 `s1.env` / `cursor_offsets_*.json`（正在用的）/ `shuffle_index.npy` / 任何训练正在读的文件
 - ❌ 未 restart 训练
+- ❌ 未部署修正方案（只写新路径文件 + 部署指南）
 - ❌ 未部署新源排除方案（只准备脚本+清单）
-- ✅ 只做了只读监控 + 脚本准备 + 文档更正 + canary 证据更新
+- ✅ 只做了只读监控 + 脚本/JSON 准备（新路径）+ 文档更正 + canary 证据 + 修复方案准备
