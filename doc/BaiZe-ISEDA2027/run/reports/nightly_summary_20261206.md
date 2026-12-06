@@ -198,3 +198,37 @@
 4. ❌ READY 未写（52 wrapping + step 7.75s > 7.4s）— 正确
 5. ✅ iter 更正为 0404000
 6. ✅ 本摘要持续更新
+
+---
+
+## 11. 持续监控更新（00:28 · R1932 唤醒）
+
+### 训练进度
+- iter = **404800** / 700000（自 404000 resume 起约 800 步；pretrain log 确认）
+- Step time: 近 20 步 7.61–8.00s（均值 ~7.8s，仍 >7.4s 目标但稳定无 spike）
+- Loss: ~1.46（稳定），0 NaN / 0 skipped（worker log 80 行均报 0）
+- 进程存活（.12 etimes ~6692s ≈ 1.86h，4 个 pretrain_launcher 运行中）
+
+### 📊 内存：增速略有回落（vs §10 的 2.3GB/min）
+- **.12**: MemAvail=**147GB**（vs §10 00:23 的 154GB → −7GB/5min ≈ **1.4GB/min**，慢于 §10 的 2.3GB/min）
+  - AnonPages=1.665TB / SwapFree=481MB（稳定）
+- **.29**: MemAvail=**337GB** / Anon=1.654TB / SwapFree=**0kB**（swap 完全耗尽）
+- **趋势汇总**：
+  | 时间 | .12 MemAvail | Anon 增速 | OOM ETA |
+  |:--|:--|:--|:--|
+  | 23:46 | 232GB | ~1GB/min | ~03:30 |
+  | 00:20 | 161GB | ~0.9GB/min | 趋缓 |
+  | 00:23 | 154GB | ~2.3GB/min | ~01:40 |
+  | 00:28 | 147GB | ~1.4GB/min | ~02:13 |
+- **判定**：Anon 增速在 0.9–2.3GB/min 间波动（非单调），无法精确预测 OOM 时刻。当前 147GB 余量 + 1.4GB/min → 粗估 ETA ~02:00–02:30。OOM 风险仍在但非迫在眉睫。
+- **应对**：夜间令禁止 restart；若 OOM 崩溃则记录状态不重启，等 08:30 用户决定。
+
+### pretrain loop 状态
+- pretrain loop 活跃（#4290 心跳 00:27），每 ~5min 心跳，git push 正常
+- pretrain 已确认 shard offset check PASS（120/120, 0 neg），200 步启动门 PASS
+- pretrain 接受 52 wrapping（~4.85% overlap）作为夜间可接受状态
+
+### 现状小结（00:28）
+- 训练持续推进，未崩溃；step 仍超 7.4s；52 wrapping 零重叠违规未修复（corrected 方案待次日部署）
+- 内存增速波动中（0.9–2.3GB/min），.12 余量 147GB，.29 swap 已耗尽
+- 遵守夜间令：未 restart、未改训练正在读的文件、未部署修正方案。继续只读监控至 08:00
