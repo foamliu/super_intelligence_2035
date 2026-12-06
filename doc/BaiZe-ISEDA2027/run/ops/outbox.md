@@ -8414,3 +8414,128 @@ data loop absent -> starting
 1657312 opencode run --auto -m agi-gateway/glm-5.2 # BAIZE_DATA_TASK.md? ### ✅ 用户令（2026-12-06 18:30）· 重做「与 S1 零重叠
 === DONE | 2026-12-06 18:24:28 ===
 ```
+
+---
+
+## RUN_ID 341 · 2026-12-06 18:26:34 · host=`whag0pgpuap29` · exit=0
+
+**命令**
+```bash
+set -u
+echo "[0] host=$(hostname) date=$(date '+%F %T')"
+cd /nas_train/app.e0031982/code/super_intelligence_2035 2>/dev/null || exit 0
+echo "== last worker log =="
+tail -2 /tmp/baize_s1_baize2b_worker.log 2>/dev/null | cut -c1-160
+echo "== before (local) =="
+pgrep -af 'train\.sh|torchrun|pretrain_launcher\.py' 2>/dev/null | head -20 | cut -c1-140
+echo "== TERM local =="
+pkill -TERM -f 'pretrain_launcher\.py' 2>/dev/null; pkill -TERM -f 'torchrun' 2>/dev/null; pkill -TERM -f 'train\.sh' 2>/dev/null; echo term_sent
+echo "== TERM peer .29 =="
+timeout 15 ssh -o BatchMode=yes -o ConnectTimeout=5 -o StrictHostKeyChecking=no 10.239.2.29 "pkill -TERM -f 'pretrain_launcher.py'; pkill -TERM -f 'torchrun'; pkill -TERM -f 'train.sh'; echo peer_term_sent" 2>&1 | head -3
+i=1
+while [ "$i" -le 6 ]; do
+  sleep 5
+  n=$(pgrep -fc 'train\.sh|torchrun|pretrain_launcher\.py' 2>/dev/null || echo 0)
+  echo "poll $i local_remaining=$n"
+  [ "$n" -eq 0 ] && break
+  i=$((i + 1))
+done
+echo "== KILL local (if any left) =="
+pkill -KILL -f 'pretrain_launcher\.py' 2>/dev/null; pkill -KILL -f 'torchrun' 2>/dev/null; pkill -KILL -f 'train\.sh' 2>/dev/null
+echo "== KILL peer .29 =="
+timeout 15 ssh -o BatchMode=yes -o ConnectTimeout=5 -o StrictHostKeyChecking=no 10.239.2.29 "pkill -KILL -f 'pretrain_launcher.py'; pkill -KILL -f 'torchrun'; pkill -KILL -f 'train.sh'; echo peer_kill_sent" 2>&1 | head -3
+sleep 5
+echo "== after local procs =="
+pgrep -af 'train\.sh|torchrun|pretrain_launcher\.py' 2>/dev/null | head -10 | cut -c1-120 || echo none
+echo "== after local gpu =="
+nvidia-smi --query-gpu=index,utilization.gpu,memory.used --format=csv,noheader 2>/dev/null | head -8
+echo "== after peer .29 =="
+timeout 15 ssh -o BatchMode=yes -o ConnectTimeout=5 -o StrictHostKeyChecking=no 10.239.2.29 "pgrep -af 'train.sh|torchrun|pretrain_launcher.py' | head -5 | cut -c1-100; nvidia-smi --query-gpu=index,memory.used --format=csv,noheader | head -8" 2>&1 | head -14
+echo "== ckpt kept =="
+ls -dt /nas_train/app.e0031982/code/baize-llm/ckpt*/iter_* 2>/dev/null | head -3
+echo "=== DONE | $(date '+%F %T') ==="
+```
+
+**输出**
+```
+[0] host=whag0pgpuap29 date=2026-12-06 18:26:34
+== last worker log ==
+/nas_train/app.e0031982/miniforge3/envs/py310/lib/python3.10/multiprocessing/resource_tracker.py:224: UserWarning: resource_tracker: There appear to be 3 leaked
+  warnings.warn('resource_tracker: There appear to be %d '
+== before (local) ==
+324036 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 /nas_train/app.e0031982/miniforge3/envs/py310/bin/torchrun --nnodes=2 --
+347803 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --name baize2b --dir /nas_train/ap
+347804 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --name baize2b --dir /nas_train/ap
+347805 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --name baize2b --dir /nas_train/ap
+347806 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --name baize2b --dir /nas_train/ap
+347807 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --name baize2b --dir /nas_train/ap
+347808 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --name baize2b --dir /nas_train/ap
+347809 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --name baize2b --dir /nas_train/ap
+347810 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --name baize2b --dir /nas_train/ap
+454623 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --name baize2b --dir /nas_train/ap
+454624 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --name baize2b --dir /nas_train/ap
+454625 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --name baize2b --dir /nas_train/ap
+454626 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --name baize2b --dir /nas_train/ap
+454627 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --name baize2b --dir /nas_train/ap
+454628 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --name baize2b --dir /nas_train/ap
+454629 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --name baize2b --dir /nas_train/ap
+454630 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --name baize2b --dir /nas_train/ap
+454631 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --name baize2b --dir /nas_train/ap
+454632 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --name baize2b --dir /nas_train/ap
+454633 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --name baize2b --dir /nas_train/ap
+== TERM local ==
+term_sent
+== TERM peer .29 ==
+poll 1 local_remaining=0
+0
+/tmp/tmp.TSgM5IRUOB: line 17: [: 0
+0: integer expression expected
+poll 2 local_remaining=0
+0
+/tmp/tmp.TSgM5IRUOB: line 17: [: 0
+0: integer expression expected
+poll 3 local_remaining=0
+0
+/tmp/tmp.TSgM5IRUOB: line 17: [: 0
+0: integer expression expected
+poll 4 local_remaining=0
+0
+/tmp/tmp.TSgM5IRUOB: line 17: [: 0
+0: integer expression expected
+poll 5 local_remaining=0
+0
+/tmp/tmp.TSgM5IRUOB: line 17: [: 0
+0: integer expression expected
+poll 6 local_remaining=0
+0
+/tmp/tmp.TSgM5IRUOB: line 17: [: 0
+0: integer expression expected
+== KILL local (if any left) ==
+== KILL peer .29 ==
+== after local procs ==
+== after local gpu ==
+0, 0 %, 0 MiB
+1, 0 %, 0 MiB
+2, 0 %, 0 MiB
+3, 0 %, 0 MiB
+4, 0 %, 0 MiB
+5, 0 %, 0 MiB
+6, 0 %, 0 MiB
+7, 0 %, 0 MiB
+== after peer .29 ==
+3015146 timeout 15 ssh -o BatchMode=yes -o ConnectTimeout=5 -o StrictHostKeyChecking=no 10.239.2.29 
+3015148 ssh -o BatchMode=yes -o ConnectTimeout=5 -o StrictHostKeyChecking=no 10.239.2.29 pgrep -af '
+3015306 bash -c pgrep -af 'train.sh|torchrun|pretrain_launcher.py' | head -5 | cut -c1-100; nvidia-s
+3015310 bash -c pgrep -af 'train.sh|torchrun|pretrain_launcher.py' | head -5 | cut -c1-100; nvidia-s
+3015311 pgrep -af train.sh|torchrun|pretrain_launcher.py
+0, 0 MiB
+1, 0 MiB
+2, 0 MiB
+3, 0 MiB
+4, 0 MiB
+5, 0 MiB
+6, 0 MiB
+7, 0 MiB
+== ckpt kept ==
+=== DONE | 2026-12-06 18:27:13 ===
+```
