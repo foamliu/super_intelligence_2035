@@ -186,11 +186,11 @@ HTTP 429 time=93.5s               （5 次 retry 全失败后返回 429）
 - **金标清单 sha256**：`a88158d237824dfbd2fb780eabefe0fdc4c2a29862eb9fa38872b2a3e09c01ec`
 
 ```
-PHASE:        9×100 ablation run2 (token采集) — 9 runner全活(arm8=86/100·arms0-7=28-38/100)·token采集✅双源·429上游per-key限流持续·arms仍推进
+PHASE:        9×100 ablation run2 (token采集) — 9 runner全活(451/900=50.1%·arm8=96·arms0-7=38-48)·token采集✅双源·429上游per-key限流持续·arms缓慢推进
 已完成:       9×100 ablation run1全done+报告; 分母bug修复(04d584e); 429排查Q1-Q4已答; 金标100清单冻结; run2 token采集根因修复; run2启动+token采集验证; arm8 run2 eval(49/100含19 infra missing)
-当前动作:     05:31 — 9 runner全活(arm8=86·arms0-7=28-38)·token采集✅(pred JSON usage+gw_proxy usage jsonl双源)·load24.7/224✅·mem avail1096G✅·无CPU失控(本线最高bun13.8%=0.14核)·429持续(全臂gw_proxy log有retry·上游per-key限流·arms仍推进)·ETA arm8~1-2h·arms0-7~20h(~01:00 Dec-08)
-下一步:       arm8补跑完成→re-eval arm8→8 arms跑完100/臂→eval全臂→带token效率ablation报告
-阻塞:         API quota/429(上游网关per-key限流,间歇性~8.7%首次429率,重试吸收大部分,arms仍推进)
+当前动作:     06:33 wake662巡检 — 9 runner全活(arms0-7=75904/88085/105677/119444/132441/143098/152953/161820·arm8=2598174·全--ids-file✅)·9 per-arm gw_proxy全活(9100-9108)·token采集✅双源(8/9 arms usage jsonl fresh@06:33·arm4 frozen@05:11待429缓解)·进度451/900(arm0=38/1=48/2=48/3=47/4=46/5=40/6=48/7=40/8=96)·429持续(per-arm log last50全429 retry·上游per-key限流·arms仍推进 06:28→06:33+10cases)·load26.2/224✅·mem avail1049G✅·无CPU失控(本线最高bun27.7%=0.28核)
+下一步:       runner继续自然跑(429 retry自动重试)→arm8补跑完成→re-eval arm8→8 arms跑完100/臂→eval全臂→带token效率ablation报告
+阻塞:         API quota/429(上游网关per-key限流,arms仍缓慢推进,runner自动retry)
 ERROR_COUNT:  0
 ```
 
@@ -201,6 +201,8 @@ ERROR_COUNT:  0
 > ---
 
 > 📦 wake555-wake634 心跳（20:39 Dec-06 ~ 03:18 Dec-07）已归档 → daily-memories-harness/2026-12-07.md
+
+> **心跳 wake662 · 06:33** — 9×100 run2 token采集·9 runner全活(451/900=50.1%·arm8=96·arms0-7=38-48·06:28→06:33+10cases)·token采集✅双源(8/9 arms usage jsonl fresh@06:33·arm4 frozen@05:11待429缓解)·429持续(per-arm log last50全429 retry·上游per-key限流·arms仍缓慢推进)·load26.2/224✅·mem avail1049G✅·无CPU失控(本线最高bun27.7%=0.28核)·ETA arm8~1h·arms0-7~15-20h · 📦体积:TASK≈26KB/MEMORY≈31KB
 
 > **心跳 wake651 · 05:14** — 9×100 run2 token采集·9 runner全活(343/900 preds·281 with usage·token采集✅双源:pred JSON[0].usage+gw_proxy per-arm usage jsonl全fresh@05:12)·🔴429间歇(per-arm log 1083-1335行/臂·上游per-key限流·arms仍推进·最新pred文件05:08-05:10)·arm8领先(85/100·restarted@04:59补28 pending)·其余25-38/100·load33.9/224✅·mem avail1.6TB✅·无CPU失控(最高bun 21%=0.2核)·ETA arm8~1h·arms0-7~12-14h(~19:00-20:00 Dec-07) · 📦体积:TASK≈26KB/MEMORY≈31KB
 
