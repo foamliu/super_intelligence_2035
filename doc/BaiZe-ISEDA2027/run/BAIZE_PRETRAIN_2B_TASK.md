@@ -25,7 +25,7 @@
 > 3. 报两个口径：overlap / S2 已读、overlap / S1 已消费；并按 web / code / math 分类给结果；
 > 4. 抽样量写清（建议 >=1M samples 或最近 10k 步全覆盖），脚本落盘、结果 JSON、复现命令齐备。
 >
-> **交付**：MEMORY 顶部一行结论 + reports/report_s1s2_overlap_measured_zh.html（口径 / 样本量 / 逐源结果 / 复现命令）。若 infra 不可达，记 infra 并说明卡点，不猜。
+> **交付**：MEMORY 顶部一行结论（口径 / 样本量 / 逐源结果 / 复现命令）+ `run/pretrain/overlap_measured.json`。**不写 HTML 报告**。若 infra 不可达，记 infra 并说明卡点，不猜。
 
 ### ❓ 用户询问（2026-12-06 12:5x）· S1/S2 重叠
 
