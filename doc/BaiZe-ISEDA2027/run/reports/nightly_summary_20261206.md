@@ -232,3 +232,42 @@
 - 训练持续推进，未崩溃；step 仍超 7.4s；52 wrapping 零重叠违规未修复（corrected 方案待次日部署）
 - 内存增速波动中（0.9–2.3GB/min），.12 余量 147GB，.29 swap 已耗尽
 - 遵守夜间令：未 restart、未改训练正在读的文件、未部署修正方案。继续只读监控至 08:00
+
+---
+
+## 12. 持续监控更新（00:35 · R1933 唤醒）
+
+### 训练进度
+- iter = **404870** / 700000（自 404000 resume 起约 870 步；worker log 确认 00:35:07）
+- Step time: 7.57–7.73s（近 5 步，均值 ~7.65s，仍 >7.4s 目标但稳定无 spike）
+- Loss: 1.444–1.467（稳定），0 NaN / 0 skipped
+- LR warmup: 4.25e-4 → 4.35e-4（4250/20000 warmup steps toward 1e-3）
+
+### 📊 内存：增速维持 ~1.4GB/min
+- **.12**: MemAvail=**140GB**（vs §11 00:28 的 147GB → −7GB/7min ≈ **1.0GB/min**，略慢于 §11 的 1.4GB/min）
+  - AnonPages=**1.674TB** / SwapFree=481MB（稳定）
+- **.29**: MemAvail=**332GB**（vs §11 的 337GB → −5GB/7min ≈ 0.7GB/min）
+  - AnonPages=1.660TB / SwapFree=**0kB**（swap 完全耗尽）
+- **OOM ETA 估算**：
+  | 时间 | .12 MemAvail | 区间增速 | 线性 ETA |
+  |:--|:--|:--|:--|
+  | 23:46 | 232GB | — | ~03:30 |
+  | 00:20 | 161GB | ~0.9GB/min | 趋缓 |
+  | 00:23 | 154GB | ~2.3GB/min | ~01:40 |
+  | 00:28 | 147GB | ~1.4GB/min | ~02:13 |
+  | 00:35 | 140GB | ~1.0GB/min | ~02:33 |
+- **判定**：增速在 0.9–2.3GB/min 间波动，近期 ~1.0GB/min。140GB / 1.0GB/min ≈ 140min → **ETA ~02:55**（但波动大，02:00–03:30 区间均有可能）。
+- **⚠️ 关键风险**：下一个 checkpoint 在 iter 406000（ETA ~03:00），当前 404870。若 OOM 在 02:00–03:00 间发生，**404000→崩溃点的 ~870–1500 步训练进度将丢失**（无中间 checkpoint）。
+
+### 应对（遵守夜间令）
+- 夜间令禁止 restart + 禁止改训练正在读的文件 → **仅监控记录**
+- 若 OOM 崩溃：记录崩溃时 iter / 内存状态 / 日志尾行，不自动重启，等 08:30 用户决定
+- corrected 方案（0 wrapping）已就绪，次日 08:30 后由用户决定是否部署
+
+### 夜间令 6 项状态（不变）
+1. ✅ Canary 证据 → `s2_runtime_offset_evidence_r1.json`（100 非零 offset / 52 wrapping / 4.85% overlap / 7.92s avg）
+2. ✅ 新源排除方案 → `new_src_exclusion_20261206/`（脚本+清单+哈希，未部署）
+3. ✅ 禁止项遵守（未改 s1.env / cursor_offsets / shuffle_index / 未 restart）
+4. ❌ READY 未写（52 wrapping + step >7.4s）— 正确行为
+5. ✅ iter_350000→0404000 更正完成
+6. ✅ 本摘要持续更新（§12 · 00:35）
