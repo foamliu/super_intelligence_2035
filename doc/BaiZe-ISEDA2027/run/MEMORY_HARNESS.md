@@ -2,28 +2,28 @@
 
 WAITING: 0
 
-## 🚀 9×100 ablation run2 (token采集) 运行中 · wake607 00:10
+## 🚀 9×100 ablation run2 (token采集) 运行中 · wake608 00:16
 
 **用户令 2026-12-06 20:0x**：9×100数据保存 · 9×200停下 · 重跑9×100采集token · 不采token=白做
 - **9×200 已停** ✅ · **9×100 run1 数据已保存** ✅（predictions_ablate_*_run1/ 各 102-107 preds + 报告）
 - **run2 token 采集修复**（wake574-575）：per-arm gw_proxy + cline-patched globalState.json patch
 
-### 9×100 run2 状态（00:10 · wake607 巡检）
+### 9×100 run2 状态（00:16 · wake608 巡检）
 
-- 9 臂全活 · 9 runner 全运行中（etimes ~12661-12732s≈3.5h）· 无卡死 · 全部 --ids-file ablation_set_100.txt
+- 9 臂全活 · 9 runner 全运行中（etimes ~12900s≈3.6h）· 无卡死 · 全部 --ids-file ablation_set_100.txt
 - **predictions**：arm0=7 · arm1=7 · arm2=10 · arm3=9 · arm4=8 · arm5=9 · arm6=9 · arm7=9 · arm8=48（共 **116/900**）
-- **token 采集验证✅**：抽验 arm3 最新 pred（astropy-14182）含 `usage={input_tokens:5253786, output_tokens:223346, total_tokens:5477132, n_api_calls:160}`
+- **token 采集验证✅**：抽验 arm3 最新 pred（astropy-14182）含 `usage={input_tokens:5253786, output_tokens:223346, total_tokens:5477132, n_api_calls:160}` · gw_usage logs 每臂 2000+ 行有效请求记录
 - **token 统计（从 pred 文件汇总，wake606 基线）**：总 **463.4M tok** / 19,447 API calls
   - arm0=37.2M(1913) · arm1=47.4M(2327) · arm2=51.3M(2698) · arm3=42.2M(2212) · arm4=53.6M(1610)
   - arm5=65.8M(2523) · arm6=42.3M(2438) · arm7=43.4M(1762) · arm8=80.4M(1964)
   - avg 4.07M tok/pred · prompt:completion ≈ 34:1
-- **9 per-arm gw_proxy 活跃**（PID 3359721-3372408，etimes ~13250s）
-- **429**：per-arm gw_proxy logs 见 384-463 次 429 retry/臂（上游网关限流），retry 吸收后请求持续流入（详见下方 Q1-Q4 排查）
-- **系统健康**：load 28.4/224✅ · mem avail 348G✅ · 无 CPU 失控
+- **9 per-arm gw_proxy 活跃**（PID 3359721-3372408，etimes ~13880s）
+- **429**：arm4 gw_proxy log 415/416 行为 429 retry（上游网关限流严重）；retry 5/5 吸收后请求仍持续流入（gw_usage_arm4.jsonl 末条 00:09:30 正常返回）
+- **系统健康**：load 22.9/224✅ · mem avail 339G✅ · 无 CPU 失控
 - **9×200 确认已停**：无 ablation_set_200 相关进程 ✅
 - ablation_set_100.txt sha256=a88158d2…09c01ec · 100 ids ✅
-- **速率**：116 preds / 3.5h = ~33 preds/h → ETA ~21h（784 remaining）
-- **各臂最新 pred age**：arm0=142s · arm1=1071s · arm2=314s · arm3=98s · arm4=1439s · arm5=583s · arm6=801s · arm7=474s · arm8=343s（arm8 最快48/100，其余 7-10/100；429 限流致慢，非卡死）
+- **速率**：116 preds / 3.6h = ~32 preds/h → ETA ~22h（784 remaining）
+- **各臂最新 pred age**：arm0=424s · arm1=1353s · arm2=596s · arm3=380s · arm4=1721s · arm5=865s · arm6=1083s · arm7=756s · arm8=625s（arm8 最快48/100，其余 7-10/100；429 限流致慢，非卡死）
 - 下一步：等 9×100 run2 完成 → eval(n=100) → 出带 token 效率的 ablation 报告
 
 > 📦 run1 根因分析（wake574-575，已修复，归档备查）：
