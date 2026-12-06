@@ -2337,3 +2337,4 @@ iy39n	e0046952	hfeg0pkn002	423	schematic_netlist	case	EDA-Eval-DesignFlow-SimFai
 1794985557948_fhfl3	jason17w	hfeg0pbn16	642	schematic_netlist	parked		2026-12-06 09:08	flow-analysis: how xrun sim runs + pack-sim-project skill, analysis-dominant thin produce (119msgs)
 1795247541775_592po	dandans	hfeg0pbn14	593	schematic_netlist	parked		2026-12-06 09:48	r2261误判为已D-case实为未入台账; r2265复验: thin debug-Q&A(run_all.sh报错+gen_osc_case.py权限fix 3行, 36msgs/22users), 修复trivial无≥8独立断言空间, park
 1796203876166_y0ccg	anquanz	hfeg0pkn003	357	schematic_netlist	case	EDA-Eval-DesignFlow-IOSCSCellTypeAnalyzeProduce-001	2026-12-06 10:19	DEBT r2267: deepread done (y0ccg_netlist_ios_cs_analyze.md), pkn00x NOW REACHABLE breakthrough, 2033 fresh D sessions unlocked, synthesis next round IOSCSCellTypeAnalyzeProduce-001
+1796279017170_bz61p.messages.json	ryanren	hfeg0plg103	301	schematic_netlist	case	VccHierCurrentReportProduce-001	2026-12-06 12:42	
