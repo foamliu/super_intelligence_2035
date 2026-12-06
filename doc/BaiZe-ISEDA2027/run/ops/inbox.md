@@ -1,4 +1,27 @@
 # OPS INBOX — 运维下发命令（外部运维编辑，中继只读）
+<!-- RUN_ID: 350 -->## RUN_ID 350 — 重启点确认：从 350k 还是 404k 起（只读 · .12 · 2026-12-06 19:2x）
+
+```bash
+set -u
+echo "[0] host=$(hostname) date=$(date '+%F %T')"
+cd /nas_train/app.e0031982/code/super_intelligence_2035 2>/dev/null || exit 0
+echo "== A. launch log (resume target) =="
+grep -inE 'iter_0|checkpoint|resume|load' /tmp/baize_s1_baize2b_launch.log 2>/dev/null | head -12 | cut -c1-180
+echo "== B. master log resume lines =="
+grep -inE 'loading checkpoint|iter_0|resume|iteration +[0-9]+' /tmp/baize_s1_baize2b_master.log 2>/dev/null | head -10 | cut -c1-170
+echo "== C. ckpt dirs =="
+ls -dt /nas_train/app.e0031982/code/baize-llm/**/iter_0* 2>/dev/null | head -4
+find /nas_train/app.e0031982/code/baize-llm -maxdepth 4 -type d -name 'iter_0350000' -o -maxdepth 4 -type d -name 'iter_0404000' 2>/dev/null | head -4
+echo "== D. pointer files =="
+find /nas_train/app.e0031982/code/baize-llm -maxdepth 4 -name 'latest_checkpointed_iteration.txt' 2>/dev/null | head -4 | while read x; do echo "$x -> $(cat "$x")"; done
+echo "== E. launch log tail =="
+tail -8 /tmp/baize_s1_baize2b_launch.log 2>/dev/null | cut -c1-170
+echo "== F. build/index progress now =="
+grep -c 'Build and save the GPTDataset train indices' /tmp/baize_s1_baize2b_master.log 2>/dev/null
+tail -2 /tmp/baize_s1_baize2b_master.log 2>/dev/null | cut -c1-160
+echo "=== DONE | $(date '+%F %T') ==="
+```
+
 <!-- RUN_ID: 348 -->## RUN_ID 348 — 审计脚本是否施加 offsets + 运行时是否真偏移（只读 · .12 · 2026-12-06 19:2x）
 
 ```bash
