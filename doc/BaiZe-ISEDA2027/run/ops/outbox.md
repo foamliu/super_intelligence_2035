@@ -8177,3 +8177,120 @@ echo "=== DONE 339 | $(date '+%F %T') ==="
 ```
 SKIP: RUN 339 仅 .12
 ```
+
+---
+
+## RUN_ID 340 · 2026-12-06 18:24:15 · host=`whag0pgpuap29` · exit=0
+
+**命令**
+```bash
+set -u
+echo "[0] host=$(hostname) date=$(date '+%F %T')"
+cd /nas_train/app.e0031982/code/super_intelligence_2035 2>/dev/null || {
+  cd /nas_data/app.e0031982/code/super_intelligence_2035 2>/dev/null || { echo "NO_REPO"; exit 0; }
+}
+echo "REPO=$PWD"
+echo "== A. loops =="
+ps -eo pid,ppid,etimes,args | grep -E '[b]aize_(data|pretrain|harness|vision)_loop\.sh|[b]aize_ops_relay\.sh' | cut -c1-180
+echo "== B. data loop log =="
+ls -l /tmp/baize_data_loop.log 2>/dev/null || echo "no data loop log"
+tail -5 /tmp/baize_data_loop.log 2>/dev/null | cut -c1-200
+echo "== C. local training procs =="
+pgrep -af 'train\.sh|torchrun|baize2b' 2>/dev/null | head -20 | cut -c1-160 || echo none
+echo "== D. local gpu =="
+nvidia-smi --query-gpu=index,utilization.gpu,memory.used --format=csv,noheader 2>/dev/null | head -8
+echo "== E. peer .29 =="
+timeout 12 ssh -o BatchMode=yes -o ConnectTimeout=5 -o StrictHostKeyChecking=no 10.239.2.29 'pgrep -af "torchrun|train.sh" | head -5 | cut -c1-140; nvidia-smi --query-gpu=index,memory.used --format=csv,noheader | head -8' 2>&1 | head -20
+echo "== F. math_new_combined =="
+find /nas_train/app.e0031982/code -maxdepth 4 -type d -name 'math_new_combined' -printf '%p\n' 2>/dev/null | head -5
+find /nas_train/app.e0031982/code -maxdepth 5 -name '.done' -path '*math_new_combined*' -printf '%p %TY-%Tm-%Td %TH:%TM\n' 2>/dev/null | head -5
+echo "== G. disk =="
+df -h /nas_train /nas_user 2>/dev/null | tail -3
+echo "== H. task files =="
+ls -l doc/Baize-ISEDA2027/run/BAIZE_DATA_TASK.md 2>/dev/null || ls -l doc/BaiZe-ISEDA2027/run/BAIZE_DATA_TASK.md doc/BaiZe-ISEDA2027/run/MEMORY_DATA.md doc/BaiZe-ISEDA2027/run/MEMORY_PRETRAIN_2B.md 2>/dev/null
+echo "== I. restart data loop if absent =="
+if ps -eo args | grep -q '[b]aize_data_loop\.sh'; then
+  echo "data loop already running"
+else
+  case "$(hostname)" in
+    *ap12*)
+      echo "data loop absent -> starting"
+      setsid bash "$PWD/doc/BaiZe-ISEDA2027/run/baize_data_loop.sh" > /tmp/baize_data_loop.log 2>&1 < /dev/null &
+      sleep 4
+      ps -eo pid,args | grep '[b]aize_data_loop\.sh' | cut -c1-140
+      ;;
+    *) echo "skip start: host=$(hostname) not ap12" ;;
+  esac
+fi
+echo "=== DONE | $(date '+%F %T') ==="
+```
+
+**输出**
+```
+[0] host=whag0pgpuap29 date=2026-12-06 18:24:15
+REPO=/nas_train/app.e0031982/code/super_intelligence_2035
+== A. loops ==
+2395864 3395129     300 timeout -k 15 2400 nice -n 19 ionice -c 3 opencode run --auto -m agi/glm-5.2 ﻿# BAIZE_HARNESS_TASK.md? ### ❓ 用户询问（2026-12-06 11:0x）? ? > **�
+2395865 2395864     300 opencode run --auto -m agi/glm-5.2 ﻿# BAIZE_HARNESS_TASK.md? ### ❓ 用户询问（2026-12-06 11:0x）? ? > **用户原话**：「不是 9配置 900吗�
+2777012 3007041       0 bash /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/baize_ops_relay.sh
+3007041       1  176527 bash /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/baize_ops_relay.sh
+3395129       1   94173 bash /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/baize_harness_loop.sh
+== B. data loop log ==
+no data loop log
+== C. local training procs ==
+324036 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 /nas_train/app.e0031982/miniforge3/envs/py310/bin/torchrun --nnodes=2 --node_rank=1 --nproc_
+347803 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --name baize2b --dir /nas_train/app.e0031982/code/BaiZ
+347804 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --name baize2b --dir /nas_train/app.e0031982/code/BaiZ
+347805 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --name baize2b --dir /nas_train/app.e0031982/code/BaiZ
+347806 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --name baize2b --dir /nas_train/app.e0031982/code/BaiZ
+347807 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --name baize2b --dir /nas_train/app.e0031982/code/BaiZ
+347808 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --name baize2b --dir /nas_train/app.e0031982/code/BaiZ
+347809 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --name baize2b --dir /nas_train/app.e0031982/code/BaiZ
+347810 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --name baize2b --dir /nas_train/app.e0031982/code/BaiZ
+454623 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --name baize2b --dir /nas_train/app.e0031982/code/BaiZ
+454624 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --name baize2b --dir /nas_train/app.e0031982/code/BaiZ
+454625 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --name baize2b --dir /nas_train/app.e0031982/code/BaiZ
+454626 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --name baize2b --dir /nas_train/app.e0031982/code/BaiZ
+454627 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --name baize2b --dir /nas_train/app.e0031982/code/BaiZ
+454628 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --name baize2b --dir /nas_train/app.e0031982/code/BaiZ
+454629 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --name baize2b --dir /nas_train/app.e0031982/code/BaiZ
+454630 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --name baize2b --dir /nas_train/app.e0031982/code/BaiZ
+454631 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --name baize2b --dir /nas_train/app.e0031982/code/BaiZ
+454632 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --name baize2b --dir /nas_train/app.e0031982/code/BaiZ
+454633 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --name baize2b --dir /nas_train/app.e0031982/code/BaiZ
+== D. local gpu ==
+0, 100 %, 74861 MiB
+1, 100 %, 74851 MiB
+2, 95 %, 74917 MiB
+3, 100 %, 74853 MiB
+4, 96 %, 74977 MiB
+5, 100 %, 74851 MiB
+6, 100 %, 74835 MiB
+7, 100 %, 74837 MiB
+== E. peer .29 ==
+324036 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 /nas_train/app.e0031982/miniforge3/envs/py310/bin/torchrun --nnodes=2 --
+2778030 bash -c pgrep -af "torchrun|train.sh" | head -5 | cut -c1-140; nvidia-smi --query-gpu=index,memory.used --format=csv,noheader | head
+2778070 timeout 12 ssh -o BatchMode=yes -o ConnectTimeout=5 -o StrictHostKeyChecking=no 10.239.2.29 pgrep -af "torchrun|train.sh" | head -5 
+2778075 ssh -o BatchMode=yes -o ConnectTimeout=5 -o StrictHostKeyChecking=no 10.239.2.29 pgrep -af "torchrun|train.sh" | head -5 | cut -c1-1
+2778374 bash -c pgrep -af "torchrun|train.sh" | head -5 | cut -c1-140; nvidia-smi --query-gpu=index,memory.used --format=csv,noheader | head
+0, 74861 MiB
+1, 74851 MiB
+2, 74917 MiB
+3, 74853 MiB
+4, 74977 MiB
+5, 74851 MiB
+6, 74835 MiB
+7, 74837 MiB
+== F. math_new_combined ==
+== G. disk ==
+Filesystem                     Size  Used Avail Use% Mounted on
+10.239.23.31:/vol_CTE0_data01  207T  183T   25T  89% /nas_train
+10.239.23.32:/vol_CTE0_data02  113T   91T   23T  81% /nas_user
+== H. task files ==
+-rw-r----- 1 app.e0031982 app.adm 44263 Dec  6 18:24 doc/BaiZe-ISEDA2027/run/BAIZE_DATA_TASK.md
+-rw-r----- 1 app.e0031982 app.adm 34966 Dec  6 14:08 doc/BaiZe-ISEDA2027/run/MEMORY_DATA.md
+-rw-r----- 1 app.e0031982 app.adm 24334 Dec  6 18:24 doc/BaiZe-ISEDA2027/run/MEMORY_PRETRAIN_2B.md
+== I. restart data loop if absent ==
+skip start: host=whag0pgpuap29 not ap12
+=== DONE | 2026-12-06 18:24:25 ===
+```
