@@ -2,27 +2,27 @@
 
 WAITING: 0
 
-## 🚀 9×100 ablation run2 (token采集) 运行中 · wake598 23:20
+## 🚀 9×100 ablation run2 (token采集) 运行中 · wake599 23:25
 
 **用户令 2026-12-06 20:0x**：9×100数据保存 · 9×200停下 · 重跑9×100采集token · 不采token=白做
 - **9×200 已停** ✅ · **9×100 run1 数据已保存** ✅（predictions_ablate_*_run1/ 各 102-107 preds + 报告）
 - **run2 token 采集修复**（wake574-575）：per-arm gw_proxy 9100-9108 + GW_USAGE_LOG per arm + cline-patched globalState.json patch
 - **Q5 已答**：8-way 3-run 确实采了 token；ablation run1 没采是 launch_ablation_9way.sh 漏设 GW_USAGE_LOG（copy-paste 遗漏）
 
-### 9×100 run2 状态（23:20 · wake598 巡检）
+### 9×100 run2 状态（23:25 · wake599 巡检）
 
-- 9 臂全活 · 9 runner 全运行中（etimes ~9600s ≈ 2.7h）· 无卡死 · 全部 --ids-file ablation_set_100.txt
-- **predictions**：arm0=5 · arm1=5 · arm2=7 · arm3=6 · arm4=7 · arm5=6 · arm6=7 · arm7=7 · arm8=31（共 **81/900**）
-- **token 采集验证✅**（wake598 实测）：80/81 pred 文件含 `usage` 字段（98.8%，usage 在 `elem[0]['usage']`）；arm7/astropy-13398 缺 usage（1 个 edge case，待 run 结束后补查）
-- **per-arm gw_proxy usage log**（`/tmp/gw_proxy_usage_arm{0-8}.jsonl` 全 9 文件，总 **370.3M tok**）：
-  - arm0=34.1M · arm1=34.4M · arm2=38.8M · arm3=36.5M · arm4=43.2M
-  - arm5=57.4M · arm6=36.0M · arm7=31.7M · arm8=58.2M · 总≈**370.3M tok**（in=359.5M out=10.8M）
+- 9 臂全活 · 9 runner 全运行中（etimes 135-1694s 各臂轮次不同）· 无卡死 · 全部 --ids-file ablation_set_100.txt
+- **predictions**：arm0=5 · arm1=6 · arm2=8 · arm3=6 · arm4=7 · arm5=6 · arm6=7 · arm7=7 · arm8=34（共 **86/900**）
+- **token 采集验证✅**（wake599 实测）：85/86 pred 文件含 `usage` 字段（98.8%，usage 在 `elem[0]['usage']`，含 input/output/total_tokens + n_api_calls）
+- **per-arm gw_proxy usage log**（`/tmp/gw_proxy_usage_arm{0-8}.jsonl` 全 9 文件，总 **382.2M tok**）：
+  - arm0=35.2M · arm1=35.8M · arm2=39.9M · arm3=37.9M · arm4=44.0M
+  - arm5=59.3M · arm6=36.6M · arm7=33.2M · arm8=60.2M · 总≈**382.2M tok**（in=371.0M out=11.2M）
 - **9 per-arm gw_proxy 活跃**：ports 9100-9108 全部 listening ✅
-- **429**：per-arm gw_proxy_arm{0-8}.log 各 272-354 行 429（~2.7h 累计）；gw_proxy_9100.log 旧共享代理止于 20:09（已切 per-arm）
-- **系统健康**：load 26.8/224✅ · mem avail 500G✅ · shm 29G/1008G✅ · 无 CPU 失控（最高 harness 进程 0.9%·1 核）· pretrain 正常
+- **429**：per-arm gw_proxy_arm{0-8}.log 各 272-354 行 429（~2.8h 累计）；gw_proxy_9100.log 旧共享代理止于 20:09（已切 per-arm）
+- **系统健康**：load 25.6/224✅ · mem avail 456G✅ · shm 29G/1008G✅ · 无 CPU 失控（最高 harness 进程 10.3%·~1核）· pretrain 正常
 - **9×200 确认已停**：无 ablation_set_200 相关进程
 - ablation_set_100.txt sha256=a88158d2…09c01ec · 100 ids ✅
-- **速率**：~30.3 preds/h total（elapsed ~2.7h）→ ETA ~27h（819 remaining）
+- **速率**：~30.3 preds/h total（elapsed ~2.8h）→ ETA ~27h（814 remaining）
 - 下一步：等 9×100 run2 完成 → eval(n=100) → 出带 token 效率的 ablation 报告
 
 > 📦 run1 根因分析（wake574-575，已修复，归档备查）：
