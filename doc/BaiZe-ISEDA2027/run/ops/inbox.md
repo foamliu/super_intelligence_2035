@@ -1,4 +1,42 @@
 # OPS INBOX — 运维下发命令（外部运维编辑，中继只读）
+<!-- RUN_ID: 341 -->## RUN_ID 341 — 用户令执行：停止 S2 训练（.12+.29 双侧 · 2026-12-06 18:4x）
+
+```bash
+set -u
+echo "[0] host=$(hostname) date=$(date '+%F %T')"
+cd /nas_train/app.e0031982/code/super_intelligence_2035 2>/dev/null || exit 0
+echo "== last worker log =="
+tail -2 /tmp/baize_s1_baize2b_worker.log 2>/dev/null | cut -c1-160
+echo "== before (local) =="
+pgrep -af 'train\.sh|torchrun|pretrain_launcher\.py' 2>/dev/null | head -20 | cut -c1-140
+echo "== TERM local =="
+pkill -TERM -f 'pretrain_launcher\.py' 2>/dev/null; pkill -TERM -f 'torchrun' 2>/dev/null; pkill -TERM -f 'train\.sh' 2>/dev/null; echo term_sent
+echo "== TERM peer .29 =="
+timeout 15 ssh -o BatchMode=yes -o ConnectTimeout=5 -o StrictHostKeyChecking=no 10.239.2.29 "pkill -TERM -f 'pretrain_launcher.py'; pkill -TERM -f 'torchrun'; pkill -TERM -f 'train.sh'; echo peer_term_sent" 2>&1 | head -3
+i=1
+while [ "$i" -le 6 ]; do
+  sleep 5
+  n=$(pgrep -fc 'train\.sh|torchrun|pretrain_launcher\.py' 2>/dev/null || echo 0)
+  echo "poll $i local_remaining=$n"
+  [ "$n" -eq 0 ] && break
+  i=$((i + 1))
+done
+echo "== KILL local (if any left) =="
+pkill -KILL -f 'pretrain_launcher\.py' 2>/dev/null; pkill -KILL -f 'torchrun' 2>/dev/null; pkill -KILL -f 'train\.sh' 2>/dev/null
+echo "== KILL peer .29 =="
+timeout 15 ssh -o BatchMode=yes -o ConnectTimeout=5 -o StrictHostKeyChecking=no 10.239.2.29 "pkill -KILL -f 'pretrain_launcher.py'; pkill -KILL -f 'torchrun'; pkill -KILL -f 'train.sh'; echo peer_kill_sent" 2>&1 | head -3
+sleep 5
+echo "== after local procs =="
+pgrep -af 'train\.sh|torchrun|pretrain_launcher\.py' 2>/dev/null | head -10 | cut -c1-120 || echo none
+echo "== after local gpu =="
+nvidia-smi --query-gpu=index,utilization.gpu,memory.used --format=csv,noheader 2>/dev/null | head -8
+echo "== after peer .29 =="
+timeout 15 ssh -o BatchMode=yes -o ConnectTimeout=5 -o StrictHostKeyChecking=no 10.239.2.29 "pgrep -af 'train.sh|torchrun|pretrain_launcher.py' | head -5 | cut -c1-100; nvidia-smi --query-gpu=index,memory.used --format=csv,noheader | head -8" 2>&1 | head -14
+echo "== ckpt kept =="
+ls -dt /nas_train/app.e0031982/code/baize-llm/ckpt*/iter_* 2>/dev/null | head -3
+echo "=== DONE | $(date '+%F %T') ==="
+```
+
 <!-- RUN_ID: 340 -->## RUN_ID 340 — pretrain 停训 + data 重做零重叠 S2：状态取证与 data loop 拉起（.12 只读+受控启动 · 2026-12-06 18:3x）
 
 ```bash
