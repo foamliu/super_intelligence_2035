@@ -7499,3 +7499,40 @@ echo "=== DONE 331 | $(date '+%F %T') ==="
  [2026-12-06 13:57:08] iteration   403750/  700000 | consumed samples:    103360000 | elapsed time per iteration (ms): 7769.3 | learning rate: 8.750000E-04 | global batch size:   2
 === DONE 331 | 2026-12-06 13:58:05 ===
 ```
+
+---
+
+## RUN_ID 332 · 2026-12-06 13:59:11 · host=`whag0pgpuap29` · exit=0
+
+**命令**
+```bash
+set -u
+case "$(hostname)" in *ap12*) ;; *) echo "SKIP: RUN 332 仅 .12 执行"; exit 0;; esac
+echo "[0] host=$(hostname) date=$(date '+%F %T')"
+
+echo "== A. 停止前 =="
+pgrep -af 'tokenize|wholebooks|prolong|data_pipeline|gen_blend|s2_math|s2_code' | grep -v grep | cut -c1-200 | head -20 || echo "  none"
+ps -p 991572,991685 -o pid,etime,cmd --no-headers 2>/dev/null | cut -c1-200 || true
+
+echo "== B. 停止（只 kill，不删文件）=="
+kill 991572 991685 2>/dev/null && echo "  killed 991572/991685" || echo "  pids not running"
+pkill -f 'tokenize_.*parquet' 2>/dev/null && echo "  killed tokenize_parquet" || echo "  no tokenize_parquet"
+pkill -f 'baize_data_loop.sh' 2>/dev/null && echo "  killed data_loop(leftover)" || echo "  no data_loop"
+sleep 3
+
+echo "== C. 停止后 =="
+pgrep -af 'tokenize|wholebooks|prolong|data_pipeline|baize_data_loop' | grep -v grep | cut -c1-180 | head -10 || echo "  none"
+
+echo "== D. 已产出文件（保留，仅列大小）=="
+ls -lh /nas_user/app.e0031982/datasets/pre-blend-120/*/*.bin 2>/dev/null | tail -6 || true
+
+echo "== E. pretrain 未受影响 =="
+tail -1 /tmp/baize_s1_baize2b_worker.log 2>/dev/null | cut -c1-180
+
+echo "=== DONE 332 | $(date '+%F %T') ==="
+```
+
+**输出**
+```
+SKIP: RUN 332 仅 .12 执行
+```
