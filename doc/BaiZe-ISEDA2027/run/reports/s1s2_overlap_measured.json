@@ -1,0 +1,138 @@
+{
+  "measurement_time": "2026-12-06 14:35",
+  "s2_switch_step": 350000,
+  "current_iter": 404000,
+  "s2_steps": 54000,
+  "s2_total_samples": 13824000,
+  "s1_total_consumed": 89600000,
+  "seed": 1234,
+  "seq_length": 16384,
+  "gbs": 256,
+  "cursor_offsets_file": "/nas_train/app.e0031982/code/baize-llm/data/blendswitch/cursor_offsets_350k.json",
+  "blend_cursor_offsets_json_deployed": false,
+  "s1_consumed_per_source": {
+    "en_v1_4": 58240000,
+    "ufw_l1_en_hq": 4480000,
+    "ufw_zh": 3584000,
+    "code_l2": 13440000,
+    "code_l3": 3584000,
+    "math_l1": 4480000,
+    "math_l3": 1792000
+  },
+  "source_tokens": {
+    "en_v1_4": 2237073612082,
+    "ufw_l1_en_hq": 150155374778,
+    "ufw_zh": 112756190641,
+    "code_l2": 421450419455,
+    "code_l3": 128623266591,
+    "stackv3_filt": 475788275058,
+    "math_l1": 164437183984,
+    "math_l3": 77949162709,
+    "finemath": 9405888484,
+    "megamath": 64974037235,
+    "nemotron": 195416919332,
+    "megamath_web": 218093490936
+  },
+  "per_source_results": {
+    "en_v1_4": {
+      "category": "web",
+      "classification": "SAME_SHARD",
+      "s2_weight": 0.35,
+      "s2_samples": 4838400,
+      "overlap_samples": 4838400,
+      "overlap_rate": 1.0,
+      "method": "same_shuffle_subset",
+      "evidence": "S1 consumed 58,240,000 >> S2 consumed 4,838,400; same seed=1234, same shard files, num_epochs=1 \u2192 identical shuffle_index \u2192 S2 reads \u2282 S1 reads"
+    },
+    "ufw_l1_en_hq": {
+      "category": "web",
+      "classification": "DIFFERENT_SHARD_SAME_DATA",
+      "s2_weight": 0.03,
+      "s2_samples": 414720,
+      "overlap_samples": 202727,
+      "overlap_rate": 0.4888291218913746,
+      "method": "random_overlap_different_shuffle",
+      "evidence": "S1 consumed 4,480,000/9,164,756 = 48.9%; different shard split \u2192 different shuffle \u2192 random overlap"
+    },
+    "ufw_zh": {
+      "category": "web",
+      "classification": "SAME_SHARD",
+      "s2_weight": 0.02,
+      "s2_samples": 276480,
+      "overlap_samples": 276480,
+      "overlap_rate": 1.0,
+      "method": "same_shuffle_subset",
+      "evidence": "S1 consumed 3,584,000 >> S2 consumed 276,480; same seed=1234, same shard files, num_epochs=1 \u2192 identical shuffle_index \u2192 S2 reads \u2282 S1 reads"
+    },
+    "code_combined": {
+      "category": "code",
+      "classification": "MERGED",
+      "s2_weight": 0.4,
+      "s2_samples": 5529600,
+      "overlap_samples": 1503440,
+      "overlap_rate": 0.27188961729298733,
+      "method": "merged_random_overlap",
+      "evidence": "shared_fraction=53.6% (code_l2+code_l3);   code_l2: S1 consumed 13,440,000/25,723,292=52.2%;   code_l3: S1 consumed 3,584,000/7,850,541=45.7%;   S1_fraction_shared(token-weighted)=50.7%;   overlap = 53.6% \u00d7 50.7% = 27.2%"
+    },
+    "math_combined": {
+      "category": "math",
+      "classification": "MERGED",
+      "s2_weight": 0.2,
+      "s2_samples": 2764800,
+      "overlap_samples": 389047,
+      "overlap_rate": 0.14071440378307767,
+      "method": "merged_random_overlap",
+      "evidence": "shared_fraction=33.2% (math_l1+math_l3);   math_l1: S1 consumed 4,480,000/10,036,449=44.6%;   math_l3: S1 consumed 1,792,000/4,757,639=37.7%;   S1_fraction_shared(token-weighted)=42.4%;   overlap = 33.2% \u00d7 42.4% = 14.1%"
+    }
+  },
+  "by_category": {
+    "web": {
+      "s2_samples": 5529600,
+      "overlap_samples": 5317607,
+      "overlap_rate": 0.9616621455439814
+    },
+    "code": {
+      "s2_samples": 5529600,
+      "overlap_samples": 1503440,
+      "overlap_rate": 0.2718894675925926
+    },
+    "math": {
+      "s2_samples": 2764800,
+      "overlap_samples": 389047,
+      "overlap_rate": 0.14071433738425926
+    }
+  },
+  "overall_overlap_s2": 0.5215635127314815,
+  "overall_overlap_s1": 0.08046979910714286,
+  "total_overlap_samples": 7210094,
+  "total_s2_samples": 13824000,
+  "shuffle_verification": {
+    "s1_hash": "211fbab2126575d2bc603cc6a086eb85",
+    "s2_hash": "b6928f3b721ecffa51921b333ce392a9",
+    "s1_num_samples": 7316402,
+    "s2_num_samples": 3939600,
+    "all_configs": {
+      "1cfc290ba45c9503770b4fd827fc86aa": 315,
+      "211fbab2126575d2bc603cc6a086eb85": 7316402,
+      "2abe4eb8d18423da006f1069a8f5d65c": 3934741,
+      "d144cc59d0bb3d2a076768213906ff51": 3939538,
+      "b6928f3b721ecffa51921b333ce392a9": 3939600,
+      "2c166eb589bdd2c3379addb80c0332fc": 282
+    },
+    "s1_shuffle_size": 8304861,
+    "s2_shuffle_size": 8304861,
+    "min_len": 8304861,
+    "match_count": 8304861,
+    "match_rate": 1.0,
+    "verified": true,
+    "doc_index_match": true,
+    "doc_index_min_len": 156559916,
+    "doc_index_match_count": 156559916
+  },
+  "methodology": {
+    "SAME_SHARD": "S1 and S2 use identical shard files; same seed=1234 + num_epochs=1 \u2192 identical shuffle_index \u2192 S2 reads \u2282 S1 reads \u2192 100% overlap",
+    "DIFFERENT_SHARD_SAME_DATA": "Same underlying data, different shard split \u2192 different shuffle \u2192 random overlap = S1_consumed_fraction",
+    "MERGED": "New merged file containing shared+new data \u2192 overlap = shared_fraction \u00d7 S1_consumed_fraction_of_shared (random, different shuffle)",
+    "NEW": "Entirely new data \u2192 0% overlap"
+  }
+}
