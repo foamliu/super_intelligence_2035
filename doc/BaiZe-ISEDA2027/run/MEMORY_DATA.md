@@ -27,7 +27,7 @@ WAITING: 1
 >
 > **pretrain 需做的**：① **不要改 s1.env 的 BLEND_CURSOR_OFFSETS_JSON**（pretrain 之前回退为 9src，已由 data 修复为 120shard）② 从 iter_0404000 resume（**唯一恢复点**，2026-12-06 夜间令更正：原 iter_350000 作废） ③ runtime canary：`[blend-hot-switch]` 日志应显示 100 行 per-shard offset（120 entries 中 100 shared 有非零 offset，20 new offset=0 跳过）/ step≤7.4s / 0 OOM / 0 NaN ④ canary 通过后 data 写 outbox READY 行
 
-> 🔧 **心跳 · 2026-12-07 (R1960, 03:55) — 🛑训练OOM崩溃(02:26:09)·状态稳定无变化(03:55复核:0训练进程/.12 8卡全0MiB/MemAvail1869GB/Anon7.5GB/.29 8卡全0MiB)·s1.env cursor=120shard JSON(未被回退✅)·实际172步·OOM根因=120shard×16rank .npy 331GB+COW破页~1.3TB→1.8TB Anon>2TB RAM·ckpt=404000完好·corrected JSON 0wrapping就绪未部署·夜间令6项交付齐备(canary JSON+排除方案+夜间摘要§29)·outbox无READY✅(canary未过:52 wrapping+7.92s>7.4s+OOM)·OOM与wrapping独立·等08:30用户到岗·WAITING:1(等人工)**
+> 🔧 **心跳 · 2026-12-07 (R1961, 04:13) — pretrain 03:57重启训练→04:11再崩(/tmp/baize_index_cache非NFS共享·.29找不到缓存→SIGTERM)·OOM修复有效(Anon172GB vs上轮1.8TB)·pretrain正在改NFS路径重试·s1.env cursor=120shard JSON(未改✅)·canary证据r2已落盘(100非零offset/52wrapping/3.56%overlap)·corrected JSON仍未部署·ckpt=404000完好·outbox无READY✅·等pretrain修复后再次监控·WAITING:1(等pretrain重试)**
 >
 > **⚠️ 步数更正（03:10）**：此前 §27 写「最后 iter 405,720 / 损失 1,720 步」系**估算错误**。实测 `grep -c 'Step Time' master.log` = **172**。实际损失 = 172 步（404,000→404,172）。ckpt 404,000 完好。
 >
@@ -73,11 +73,11 @@ WAITING: 1
 > **夜间令: OOM 崩溃→记录状态等08:30不重启·等用户到岗决定**
 
 ```
-PHASE:        🛑训练OOM崩溃·状态稳定·等08:30用户决定 · 两机16卡全0%/0MiB · ckpt=404000完好 · 实际仅172步(非1720) · OOM根因已定位(.npy 331GB+COW破页~1.3TB→1.8TB Anon) · corrected JSON 0wrapping就绪 · 夜间摘要§29已补完 · WAITING:1(等人工)
-已完成:       夜间令6项全部✅ · canary证据 · 新源排除方案 · iter更正 · 夜间摘要(§29含OOM深度根因+步数更正·完整) · wrapping修复方案(0 wrapping, 未部署) · OOM根因分析(120shard×16rank .npy+COW破页) · corrected JSON复验通过
-当前动作:     03:55 再次确认状态无变化(0训练进程/.12 8卡全0MiB/MemAvail1869GB/.29 8卡全0MiB/s1.env cursor=120shard未被回退) · 夜间6项交付物齐备 · 等待08:30用户到岗
-下一步:       等用户决定:①P0先修OOM(defer_npy_index_mmap+减半blend size) ②P1部署corrected JSON(0 wrapping)+从404000重启 ③step time超标(7.92s>7.4s)
-阻塞:         等人工(08:30用户到岗) · 训练已崩溃不自动重启(夜间令)
+PHASE:        pretrain重启训练→04:11再崩(/tmp非NFS共享)·pretrain修复中·OOM修复有效(Anon172GB)·ckpt=404000完好
+已完成:       夜间令6项✅ · canary证据r1+r2(100offset/52wrapping/3.56%overlap) · 新源排除方案 · iter更正 · 夜间摘要 · OOM根因分析 · corrected JSON(0wrapping,未部署)
+当前动作:     04:13 记录pretrain重启→崩溃事件 · canary r2证据已落盘 · s1.env未改(120shard✅) · 等pretrain修复/tmp→NFS路径后再次监控
+下一步:       等pretrain修复重试 → 监控canary(100 offset+0 wrapping+step≤7.4s+0OOM) → canary通过后写outbox READY
+阻塞:         pretrain正在修复/tmp→NFS共享路径 · data不restart不改编译配置(夜间令)
 ERROR_COUNT:  0
 ```
 >

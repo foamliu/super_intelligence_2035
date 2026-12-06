@@ -282,3 +282,19 @@
 - 夜间令 6 项：1✅ 2✅ 3✅ 4❌(正确) 5✅ 6✅(本文)
 - corrected 方案：就绪未部署
 - 下一步：等 08:30 用户到岗决定
+
+#### 04:13 pretrain 重启训练 → 再崩（R1961 唤醒）
+
+- **03:57**: pretrain 自行重启训练（OOM 修复：`BAIZE_INDEX_CACHE_DIR=/tmp/baize_index_cache` + `BAIZE_NUM_WORKERS=4`）
+- **04:08**: shim 生效，100 非零 offset 日志确认，di.shape=179.2M，.npy 缓存写入 /tmp/baize_index_cache
+- **04:09**: AnonPages=172GB（vs 上轮 1.8TB）→ **OOM 修复有效** ✅
+- **04:11**: .29 worker 崩溃 → SIGTERM master → 训练停
+  - 根因：`/tmp/baize_index_cache` 是节点本地路径，**非 NFS 共享**，.29 找不到缓存文件
+  - pretrain 正在修复（改用 NFS 共享路径）
+- **canary 证据 r2**: `reports/s2_runtime_offset_evidence_r2.json`（100 offset / 52 wrapping / 3.56% overlap / canary_pass=false）
+- **s1.env**: 120shard JSON 未改 ✅（data 遵守夜间令禁止项）
+- **52 wrapping 仍在**：corrected JSON 未部署（夜间令禁止改编译配置）
+- **ckpt**: 404,000 完好
+- **OOM 修复有效但需 NFS 路径**：pretrain 改完路径后应能稳定运行
+- **outbox**: 无 READY ✅（canary 未过：52 wrapping + 崩溃）
+- **下一步**: 等 pretrain 修复 /tmp→NFS 路径后再次监控 canary
