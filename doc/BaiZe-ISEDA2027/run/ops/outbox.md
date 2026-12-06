@@ -10274,3 +10274,71 @@ INFO:megatron.core.datasets.indexed_dataset:> total number of documents: 4939258
 INFO:megatron.core.datasets.gpt_dataset:Build and save the GPTDataset train indices
 === DONE | 2026-12-06 19:13:45 ===
 ```
+
+---
+
+## RUN_ID 351 · 2026-12-06 19:26:42 · host=`whag0pgpuap29` · exit=0
+
+**命令**
+```bash
+set -u
+echo "[0] host=$(hostname) date=$(date '+%F %T')"
+cd /nas_train/app.e0031982/code/super_intelligence_2035 2>/dev/null || exit 0
+case "$(hostname)" in *ap12*) PEER=10.239.2.29;; *) PEER=10.239.2.12;; esac
+echo "PEER=$PEER"
+echo "== loaded iteration =="
+grep -E 'loading distributed checkpoint' /tmp/baize_s1_baize2b_master.log 2>/dev/null | tail -2 | cut -c1-170
+echo "== TERM local =="
+pkill -TERM -f 'pretrain_launcher\.py' 2>/dev/null; pkill -TERM -f 'torchrun' 2>/dev/null; pkill -TERM -f 'train\.sh' 2>/dev/null; echo term_local
+echo "== TERM peer =="
+timeout 15 ssh -o BatchMode=yes -o ConnectTimeout=5 -o StrictHostKeyChecking=no "$PEER" 'pkill -TERM -f "pretrain_launcher.py"; pkill -TERM -f "torchrun"; pkill -TERM -f "train.sh"; echo term_peer' 2>&1 | head -3
+sleep 15
+pkill -KILL -f 'pretrain_launcher\.py' 2>/dev/null; pkill -KILL -f 'torchrun' 2>/dev/null; pkill -KILL -f 'train\.sh' 2>/dev/null
+timeout 15 ssh -o BatchMode=yes -o ConnectTimeout=5 -o StrictHostKeyChecking=no "$PEER" 'pkill -KILL -f "pretrain_launcher.py"; pkill -KILL -f "torchrun"; pkill -KILL -f "train.sh"; echo kill_peer' 2>&1 | head -3
+sleep 5
+echo "== after local =="
+pgrep -af 'train|torchrun|pretrain_launcher' 2>/dev/null | head -5 | cut -c1-110 || echo none
+nvidia-smi --query-gpu=index,utilization.gpu,memory.used --format=csv,noheader 2>/dev/null | head -8
+echo "== after peer =="
+timeout 12 ssh -o BatchMode=yes -o ConnectTimeout=5 -o StrictHostKeyChecking=no "$PEER" 'pgrep -af "train|torchrun|pretrain_launcher" | head -4 | cut -c1-100; nvidia-smi --query-gpu=index,memory.used --format=csv,noheader | head -8' 2>&1 | head -12
+echo "=== DONE | $(date '+%F %T') ==="
+```
+
+**输出**
+```
+[0] host=whag0pgpuap29 date=2026-12-06 19:26:42
+PEER=10.239.2.12
+== loaded iteration ==
+ loading distributed checkpoint from /nas_train/app.e0031982/code/BaiZe-ISEDA2027/nemo_experiments/baize2b/checkpoints at iteration 402000
+== TERM local ==
+term_local
+== TERM peer ==
+== after local ==
+265784 /nas_train/app.e0016372/tools/.vscode-server/code-6d62b1d5dace93a33b3a6d3eca1317bd5e15bcb1 --cli-data-d
+266499 bash -c cd /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run && setsid bash 
+845619 /nas_train/app.e0031982/harness/cline/dist/cline-checkpoint-off --cline-hub-daemon --cwd /nas_train/app
+1174388 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 /nas_train/app.e0031982/miniforge3/envs/p
+1610342 python3 /nas_train/app.e0031982/harness_work/gw_proxy.py
+0, 0 %, 0 MiB
+1, 0 %, 0 MiB
+2, 0 %, 0 MiB
+3, 0 %, 0 MiB
+4, 0 %, 0 MiB
+5, 0 %, 0 MiB
+6, 0 %, 0 MiB
+7, 0 %, 0 MiB
+== after peer ==
+382022 /bin/bash /nas_train/app.e0030265/news_data/guba_changxin/run_hourly.sh
+697495 /nas_train/app.t0002965/miniforge3/envs/py310/bin/python3.10 /nas_train/app.t0002965/miniforg
+709505 /nas_train/app.t0002965/miniforge3/envs/py310/lib/python3.10/site-packages/tensorboard_data_s
+795825 python -m sglang.launch_server --model-path /nas_train/app.t0002965/model/MiniCPM5-1B --chat-
+0, 0 MiB
+1, 0 MiB
+2, 0 MiB
+3, 0 MiB
+4, 0 MiB
+5, 0 MiB
+6, 4 MiB
+7, 4 MiB
+=== DONE | 2026-12-06 19:27:05 ===
+```
