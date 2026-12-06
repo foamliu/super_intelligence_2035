@@ -8736,3 +8736,78 @@ kill_local
 1775734 bash /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/baize_pretrain_loop.sh
 === DONE | 2026-12-06 18:28:39 ===
 ```
+
+---
+
+## RUN_ID 342 · 2026-12-06 18:28:16 · host=`whag0pgpuap29` · exit=0
+
+**命令**
+```bash
+set -u
+echo "[0] host=$(hostname) date=$(date '+%F %T')"
+cd /nas_train/app.e0031982/code/super_intelligence_2035 2>/dev/null || exit 0
+case "$(hostname)" in *ap12*) PEER=10.239.2.29;; *) PEER=10.239.2.12;; esac
+echo "PEER=$PEER"
+echo "== local procs =="
+pgrep -af 'train\.sh|torchrun|pretrain_launcher\.py' 2>/dev/null | head -10 | cut -c1-130 || echo none
+echo "== peer procs =="
+timeout 12 ssh -o BatchMode=yes -o ConnectTimeout=5 -o StrictHostKeyChecking=no "$PEER" 'pgrep -af "train.sh|torchrun|pretrain_launcher.py" | head -10 | cut -c1-130' 2>&1 | head -12
+echo "== TERM local =="
+pkill -TERM -f 'pretrain_launcher\.py' 2>/dev/null; pkill -TERM -f 'torchrun' 2>/dev/null; pkill -TERM -f 'train\.sh' 2>/dev/null; echo term_local
+echo "== TERM peer =="
+timeout 15 ssh -o BatchMode=yes -o ConnectTimeout=5 -o StrictHostKeyChecking=no "$PEER" 'pkill -TERM -f "pretrain_launcher.py"; pkill -TERM -f torchrun; pkill -TERM -f "train.sh"; echo term_peer' 2>&1 | head -3
+sleep 15
+echo "== KILL local =="
+pkill -KILL -f 'pretrain_launcher\.py' 2>/dev/null; pkill -KILL -f 'torchrun' 2>/dev/null; pkill -KILL -f 'train\.sh' 2>/dev/null; echo kill_local
+echo "== KILL peer =="
+timeout 15 ssh -o BatchMode=yes -o ConnectTimeout=5 -o StrictHostKeyChecking=no "$PEER" 'pkill -KILL -f "pretrain_launcher.py"; pkill -KILL -f torchrun; pkill -KILL -f "train.sh"; echo kill_peer' 2>&1 | head -3
+sleep 5
+echo "== local gpu =="
+nvidia-smi --query-gpu=index,utilization.gpu,memory.used --format=csv,noheader 2>/dev/null | head -8
+echo "== peer gpu/procs =="
+timeout 12 ssh -o BatchMode=yes -o ConnectTimeout=5 -o StrictHostKeyChecking=no "$PEER" 'nvidia-smi --query-gpu=index,memory.used --format=csv,noheader | head -8; pgrep -af "train.sh|torchrun|pretrain_launcher.py" | head -5 | cut -c1-100' 2>&1 | head -14
+echo "== loops =="
+ps -eo pid,args | grep -E '[b]aize_(pretrain|data|harness|vision)_loop\.sh|[b]aize_ops_relay\.sh' | cut -c1-120
+echo "=== DONE | $(date '+%F %T') ==="
+```
+
+**输出**
+```
+[0] host=whag0pgpuap29 date=2026-12-06 18:28:16
+PEER=10.239.2.12
+== local procs ==
+== peer procs ==
+1943965 timeout 15 ssh -o BatchMode=yes -o ConnectTimeout=5 -o StrictHostKeyChecking=no 10.239.2.29 pkill -TERM -f "pretrain_launc
+1943968 ssh -o BatchMode=yes -o ConnectTimeout=5 -o StrictHostKeyChecking=no 10.239.2.29 pkill -TERM -f "pretrain_launcher.py"; pk
+1944112 bash -c pgrep -af "train.sh|torchrun|pretrain_launcher.py" | head -10 | cut -c1-130
+== TERM local ==
+term_local
+== TERM peer ==
+== KILL local ==
+kill_local
+== KILL peer ==
+== local gpu ==
+0, 0 %, 0 MiB
+1, 0 %, 0 MiB
+2, 0 %, 0 MiB
+3, 0 %, 0 MiB
+4, 0 %, 0 MiB
+5, 0 %, 0 MiB
+6, 0 %, 0 MiB
+7, 0 %, 0 MiB
+== peer gpu/procs ==
+0, 0 MiB
+1, 0 MiB
+2, 0 MiB
+3, 0 MiB
+4, 0 MiB
+5, 0 MiB
+6, 4 MiB
+7, 4 MiB
+1972458 bash -c nvidia-smi --query-gpu=index,memory.used --format=csv,noheader | head -8; pgrep -af 
+== loops ==
+3007041 bash /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/baize_ops_relay.sh
+3103449 bash /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/baize_ops_relay.sh
+3395129 bash /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/baize_harness_loop.sh
+=== DONE | 2026-12-06 18:28:40 ===
+```
