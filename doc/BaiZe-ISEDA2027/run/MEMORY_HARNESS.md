@@ -2,29 +2,30 @@
 
 WAITING: 0
 
-## 9 arms · 6臂已满100/3臂补跑中 · in100set=889/900 · wake566 17:51
+## 9 arms · 6臂done+eval中/3臂补跑中 · in100set=890/900 · wake567 18:11
 
-**覆盖矩阵（金标100 × 9臂，17:51 实测）**：
-| arm | in100set | nonempty | runner | 状态 |
-|:--|:--:|:--:|:--|:--|
-| 0 | 100 | 86 | done | ✅ |
-| 1 | 95 | 81 | 2769889(alive) sympy-12419@24min | 🔄缺5 |
-| 2 | 98 | 82 | 3535424(alive) sympy-13031@14min | 🔄缺2 |
-| 3 | 96 | 77 | 3814098(alive) sympy-12481@10min | 🔄缺4 |
-| 4 | 100 | 98 | done | ✅ |
-| 5 | 100 | 82 | done | ✅ |
-| 6 | 100 | 89 | done | ✅ |
-| 7 | 100 | 86 | done | ✅ |
-| 8 | 100 | 98 | done | ✅ |
+**覆盖矩阵（金标100 × 9臂，18:11 实测）**：
+| arm | in100set | runner | eval | 状态 |
+|:--|:--:|:--|:--|:--|
+| 0 | 100 | done | EVAL中(8 docker, PID 1735765) | 🔄eval |
+| 1 | 96 | 3013437(alive) sympy-12481@26min | - | 🔄缺4 |
+| 2 | 98 | 911193(alive) sympy-13031@27min | - | 🔄缺2 |
+| 3 | 96 | 922787(alive) sympy-12481@23min | - | 🔄缺4 |
+| 4 | 100 | done | queued(eval脚本) | ⏳eval |
+| 5 | 100 | done | queued | ⏳eval |
+| 6 | 100 | done | queued | ⏳eval |
+| 7 | 100 | done | queued | ⏳eval |
+| 8 | 100 | done | queued | ⏳eval |
 
-- **in100set = 889/900**（17:51 实测）；6 臂已达 100；3 臂(1,2,3)缺 11 case，3 runner 全活
-- **缺失 ID**：arm1缺5(django-11740·sympy-12419/12481/12489/13031) · arm2缺2(django-11740·sympy-13031) · arm3缺4(django-11740·sympy-12481/12489/13031)；全部 NO FILE（truly missing·429/timeout 未写出）
-- **is_predicted 修复**：L334 原 `return bool(preds) and bool(preds[0].get("model_patch","").strip())` 要求非空 patch → 空patch(能力失败)被误判"未跑"→ 重跑浪费算力；改为 `return bool(preds)`（有效JSON即视为已跑）。省49条无谓重跑
-- **gw_proxy:9100** UP（1 listener·3 procs）；9100.log 上游 per-key 限流 ~8.7%·非自拥塞
-- **sha256(ablation_set_100) = a88158d2…09c01ec** · **分母修复 commit 04d584eef6**（merge/eval/parse 不过滤空 patch→n=100/arm）
-- **系统健康**：load 23.7/224✅ · mem avail 1244G✅ · shm 24G/1008G✅ · harness 进程 CPU 0.0%(等API) · 无失控
-- **ETA**：3 臂缺 11 case，sympy ~30min/case（serial）→ ~2.5h → ~20:30
-- **下一步**：① 等 arm1/2/3 补满 100 → ② 9臂 merge+eval(分母=100) → ③ 出 9×100 ablation 报告
+- **in100set = 890/900**（18:11 实测）；6 臂 100/100；3 臂(1,2,3)缺 10 case，3 runner 全活
+- **缺失 ID**：arm1缺4(django-11740·sympy-12481/12489/13031) · arm2缺2(django-11740·sympy-13031) · arm3缺4(django-11740·sympy-12481/12489/13031)
+- **arm1 runner PID 修正**：MEMORY 旧记 2769889 已死；实际 runner=3013437(ablate_1_run1.log 确认)
+- **eval 启动**：6 完成臂 re-merge(分母修复后 n=100) + eval 已在后台启动（PID 1735748，arm0 正在 eval，8 docker containers）
+- **gw_proxy:9100** UP；上游 per-key 限流 ~8.7%
+- **sha256(ablation_set_100) = a88158d2…09c01ec** · **分母修复 commit 04d584eef6**
+- **系统健康**：load 24/224✅ · mem avail 1187G✅ · shm 24G/1008G✅ · 8 docker eval containers running · 无失控
+- **ETA**：arm1/3 各缺 4(含当前)，sympy ~30min/case → ~2h → ~20:00；arm2 缺 2 → ~1h → ~19:00
+- **下一步**：① 等 6 臂 eval 完成 → ② 等 arm1/2/3 补满 100 → eval → ③ 出 9×100 ablation 报告
 
 ## ❓ 用户询问 2026-12-06 11:0x · 「不是 9 配置 900 吗，怎么分母变成 800 了」· ✅ 已修复
 
@@ -145,11 +146,11 @@ HTTP 429 time=93.5s               （5 次 retry 全失败后返回 429）
 - **金标清单 sha256**：`a88158d237824dfbd2fb780eabefe0fdc4c2a29862eb9fa38872b2a3e09c01ec`
 
 ```
-PHASE:        9-way ablation predict (fixed 100-set) — 887/900 done, 3 arms 补跑中
-已完成:       分母bug修复(04d584e); 429排查(Q1-Q4已答); 金标100清单冻结(sha=a88158d2); 6臂满100; 二次dup清理(kill5); MEMORY归档(40.8KB→26KB); kill stray arm5孤儿(3323387)
-当前动作:     17:33 巡检 — 887/900 in100set; 3臂(1,2,3)缺13·3 runner全活(arm1 sympy-12419@6min/arm2 sympy-12489@47s/arm3 sympy-12419@22min near timeout); 429间歇(9100上游~8.7%); load22.8/224✅·mem1246G✅·shm25G/1008G✅
-下一步:       等3臂补满100(ETA~19:30) → 9臂merge+eval(分母=100) → 出9×100 ablation报告(McNemar); 下轮查dup二次发生原因+孤儿进程防范
-阻塞:         无(429上游per-key限流·arms持续推进)
+PHASE:        9-way ablation — 6臂done+eval中/3臂补跑中 — 890/900 predict, eval started for 6 completed arms
+已完成:       分母bug修复(04d584e); 429排查(Q1-Q4已答); 金标100清单冻结(sha=a88158d2); 6臂满100; 6臂re-merge(n=100)+eval启动(后台PID 1735748); arm1 runner PID修正(2769889→3013437)
+当前动作:     18:11 巡检 — 890/900 in100set; 3臂(1,2,3)缺10·3 runner全活(arm1 sympy-12481@26min/arm2 sympy-13031@27min/arm3 sympy-12481@23min); 6臂eval后台跑中(arm0 first, 8 docker containers); load24/224✅·mem1187G✅·shm24G/1008G✅
+下一步:       等6臂eval完 → 等3臂补满100 → eval → 出9×100 ablation报告(McNemar)
+阻塞:         无(429上游per-key限流~8.7%·arms+eval持续推进)
 ERROR_COUNT:  0
 ```
 
@@ -259,16 +260,16 @@ ERROR_COUNT:  0
 
 ## 📊 进度快照
 
-PHASE:        9way消融 run1·9×1×100 RUNNING(frozen ablation_set_100)·889/900 covered(98.8%)·3 arms running·6 arms done·is_predicted fix applied
-已完成:       ablation_set_100.txt frozen(sha=a88158d2)·分母bug修复(commit 04d584eef6)·429排查Q1-Q4已答·6臂满100·is_predicted修复(L334空patch不再误判未跑)
-当前动作:     17:51巡检·3 arms running(arm1=95/arm2=98/arm3=96)·3 runner全活(arm1 sympy-12419@24min/arm2 sympy-13031@14min/arm3 sympy-12481@10min)·429~8.7%(上游per-key)·load 23.7/224✅·mem avail 1244G✅
-下一步:       等3 arms跑完剩余11→merge+eval(分母=100/arm)→9×1×100 ablation报告(禁交集)→补跑infra缺格→if time→9×1×200
-阻塞:         无(429=上游per-key限流间歇性·arms alive续跑中·ETA~20:30)
+PHASE:        9way消融 run1·9×1×100·890/900 predict(6 done+eval中/3 running)·eval started for 6 completed arms(后台PID 1735748)
+已完成:       ablation_set_100.txt frozen(sha=a88158d2)·分母bug修复(commit 04d584eef6)·429排查Q1-Q4已答·6臂满100·6臂re-merge+eval启动·is_predicted修复·arm1 PID修正
+当前动作:     18:11巡检·890/900 in100set·3 arms running(arm1=96/arm2=98/arm3=96)·3 runner全活(arm1=3013437 sympy-12481@26min/arm2=911193 sympy-13031@27min/arm3=922787 sympy-12481@23min)·6臂eval后台跑中(arm0 first·8 docker containers)·load 24/224✅·mem avail 1187G✅
+下一步:       等6臂eval完→等3 arms跑完剩余10→eval→9×1×100 ablation报告(禁交集·分母=100)→if time→9×1×200
+阻塞:         无(429=上游per-key限流~8.7%·arms+eval alive续跑中·ETA predict~20:00·ETA eval 6臂~6-12h)
 ERROR_COUNT:  0
   体积: TASK≈32KB / MEMORY≈31KB
   📦 2026-12-01 22:01 ~ 12-05 23:55 心跳已归档 → daily-memories-harness/2026-12-{02,03,04,05,06}.md
 
-  🔔 心跳 2026-12-06 17:51: **9×1×100 RUNNING (frozen ablation_set_100 sha=a88158d2)** — 889/900 covered (98.8%) — arm0=100✅·arm1=95(81)·arm2=98(82)·arm3=96(77)·arm4=100✅·arm5=100✅·arm6=100✅·arm7=100✅·arm8=100✅ — 3 runner全活(arm1 sympy-12419@24min/arm2 sympy-13031@14min/arm3 sympy-12481@10min) — 429 ~8.7%(上游 per-key) — is_predicted修复(L334: 空patch不再误判未跑·省49条无谓重跑) — 分母bug已修(commit 04d584eef6·n=100/arm·分母=900) — load 23.7/224✅·mem avail 1244G✅·shm 24G/1008G✅ — **PLAN**: 3 arms跑完剩余11→逐臂eval→9×1×100 ablation报告(分母=100·禁交集)→补跑infra缺格→if time→9×1×200 — WAITING=0
+  🔔 心跳 2026-12-06 18:11: **9×1×100 predict 890/900 + 6臂eval后台启动** — arm0=100(eval中)·arm1=96(runner 3013437 alive)·arm2=98(911193 alive)·arm3=96(922787 alive)·arm4-8=100(eval queued) — 6臂re-merge(n=100·分母修复后)→eval后台PID 1735748(arm0 first·8 docker containers) — 3 runner alive(arm1 sympy-12481@26min/arm2 sympy-13031@27min/arm3 sympy-12481@23min) — load 24/224✅·mem avail 1187G✅·shm 24G/1008G✅ — **PLAN**: 等6臂eval完→等3臂补满100→eval→9×100 ablation报告 — WAITING=0
 
 
 
