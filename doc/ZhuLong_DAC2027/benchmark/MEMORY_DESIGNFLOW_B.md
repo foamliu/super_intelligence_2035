@@ -1,7 +1,7 @@
 WAITING: 0
 DEBT: 0 (TmVerifyTbGen-001 fixture repair + L2.live 落地 r2026, DEBT cleared)
 LIVE: B review=126/126 · REQ=48(done 48) · OPT=12(done 12, 全收口 0 余) · NA=60(r2042 PexStimulusBuild NA-DEFERRED 收口升 L2.live; r2040 余 11/11 genuine, 0 可升) · L2.live 0->60 (r2055 +1 UlvttDelvtoNetlistMod; 全闭合 0 pending: OPT 0 余 + NA reaudit 0 可升 + REQ 48 done + NA-DEFERRED 0)
-LIVE-UPGRADE: B scanned=47 · upgraded=29 · NA-audit=62/62 闭合 (r2040: 11 deck-gen NA 候选全审 11/11 genuine, 0 可升; r2042 PexStimulusBuild NA-DEFERRED 收口升 L2.live, 余 11 genuine; 50 log/analysis r1904/r2022 已审) · L2.live 58->59(r2055 +1 UlvttDelvtoNetlistMod non-lite fresh-pool 造题). r2042 NA-DEFERRED->L2.live 收口: PexStimulusBuild-001. Lite-500 LIVE-UPGRADE 全闭合: OPT 0 余 + NA reaudit 0 可升 + NA-DEFERRED 0 + REQ 48 done. 造题: r2055 证伪 r2045 "fresh 耗尽" — r2007 fresh pool 593 unclaimed, r2056 peek top qb11s(e0029308 mc826)=wrong-domain(GUI tooling Auto_Check.py debug, 非 spice_sim 物理) ⇒ 须多候选 peek, 下轮 peek 95zls(208).
+LIVE-UPGRADE: B scanned=47 · upgraded=29 · NA-audit=62/62 闭合 (r2040: 11 deck-gen NA 候选全审 11/11 genuine, 0 可升; r2042 PexStimulusBuild NA-DEFERRED 收口升 L2.live, 余 11 genuine; 50 log/analysis r1904/r2022 已审) · L2.live 58->59(r2055 +1 UlvttDelvtoNetlistMod non-lite fresh-pool 造题). r2042 NA-DEFERRED->L2.live 收口: PexStimulusBuild-001. Lite-500 LIVE-UPGRADE 全闭合: OPT 0 余 + NA reaudit 0 可升 + NA-DEFERRED 0 + REQ 48 done. 造题: r2055 证伪 r2045 "fresh 耗尽" — r2007 fresh pool 593 unclaimed, r2056 peek top qb11s(e0029308 mc826)=wrong-domain(GUI tooling Auto_Check.py debug, 非 spice_sim 物理). **r2057 peek 续**: e9m7f(e0029308 mc684 hspice:1672)=wrong-domain(同 Auto_Check.py GUI _browse_hspice/_find_hspice_ui, parked, 已在台账); 3123n(lvyy mc576)=genuine spice_sim CML sizing 分析 BUT 已是 case(CmlBwExtensionHandbook-001). 关键发现: 手动 summary.tsv×trace_ledger_B.tsv 交叉不可靠(漏 cross-shard 已覆盖), 须用 `trace_ledger.py --shard B next` 的 awk(含全 shard 排除表)在 .75 跑. stats: 剩余可做≈4542 / covered=789 / parked=1315 / claimed=0.
 FORGE-FIX: B queue=0 · fixed=0 · retired=0 · skipped=0 · pending=0
 TBSelfCheck: B 通病B/C/D shard-wide AST scan 793 check.py · B=18 broad/15 fp(cwd=workdir同基)/3 cwd=mkdtemp/2 genuine(SimLogCompareReport+TrimSkewIncrementProduce 已修 abspath) · C=82 broad(assets locator 多 cwd=workdir 安全, 未深验) · D=2(BistOscRccReorder repo-root + BridgeServerFix free-port 均合法 infra-error 非判分断言, 不改). **r2055 首个新 B case 在 10+ 止损轮后**: r2045 "fresh 耗尽"证伪 — r2007 fresh pool 594/609 unclaimed, 选 qkpmt (joeyl@hfeg0plg70 mc286 spice_sim) → UlvttDelvtoNetlistMod-001. forge 空 / 造题池 r2007 fresh 仍有 593 unclaimed / Lite-500 LIVE-UPGRADE 全闭合 0 pending.
 LEGACY-HYGIENE: B r2054 全仓 ref/check.py × metadata.judge_layers AST 扫描 (框架用 ref/<id>/check.py 非 JSON.test; run_one.sh:389/504/530). Lite-500 B CLEAN (60 effective-live/66 genuine-static/1 xshard/0 declared-live-but-static/0 no-ref, 无 pass-rate 泄漏). **r2056 legacy-pool (a) 4-case 精审 + 1 fix**: 仅 DqSampEdgeMeasDeckGenProduce 是真 stale declaration (check()->check_static()->deck-driven python MOCK hspice, _real_hspice_available 显式跳 mock; mock≠real L2.live) ⇒ demote judge_layers [L0,L1,L2.live]->[L0,L1] + test_md5 82d9f1b6 3-way sync + k_check/k_rationale None->15; REF 15/15 PASS + 3 neg FAIL distinct(C1/C2/C3); SKIP_RUN deploy clean. 另 3 (CornerCharSimProduce/LretuneSlewMatch/VdlEqTrimTableGen) **re-classify 非 stale**: 均 check() 内嵌真 HSPICE 执行 (conditions labeled [LIVE], 非 mock), judge_layers 准确 in spirit, 真正问题 = contract-structure violation (live 未拆 check_live) ⇒ deferred (非活跃, 拆分是 heavy LIVE-UPGRADE 非 hygiene 范畴). legacy 缺陷池余 11 case: (a') 3 contract-structure violation (real-HSPICE-in-check, deferred); (b) 2 dormant check_live+judge_layers=[L0,L1] (analysis 任务, 合理); (c) 6 无 ref/check.py (dangling). 详见 daily_B_2026-12-06.md.
@@ -10,23 +10,7 @@ LEGACY-HYGIENE: B r2054 全仓 ref/check.py × metadata.judge_layers AST 扫描 
 
 -> r2042 PexStimulusBuild NA-DEFERRED->L2.live 收口轮 (forge 空 / 造题池 exhausted 等 Dec7+ scan / Lite-500 LIVE-UPGRADE 0 pending). r2041 FineSim prototype 发现 deck parse-order 问题; r2042 改 HSPICE V-2023.12-SP1-1 + judge-side 归一化 (stub .LIB + .param VVDD 前置 + 弃 .DC/.alter). check_live 4 conds m-p. TOOTH: wrong-corner deck HSPICE job aborted (model not found); hardcoded_B 过静态 10 但 live cond p FAIL (A/B corner 同). .75 端到端 REF 14/14 PASS + TOOTH FAIL confirmed. k 10->14. (全文搬 ARCHIVE r2042).
 
--> r2043 止损轮 (forge 空 / Lite-500 闭合 / 造题池 exhausted 等 Dec7+ scan / .75 可达 hspice+finesim in PATH / Dec4 summary 已消费 / Dec5-6 仅 raw log). 0 改动. (全文搬 ARCHIVE r2043).
-
--> r2044 止损轮 + non-lite NA-pool 通病A lens re-audit (438 NA real_task_summary regex 扫 sim 关键词 0 hit ⇒ 全 text/file/analysis 任务, NA genuine 第 4 轮印证; 深读 WvCurPwlStimGen+SpiceParamSweepGen 印证 deliverable=file-generator 加 real HSPICE 超原 trace 意图). (全文搬 ARCHIVE r2044).
-
--> r2045 止损轮 + Dec6 raw-log fresh-pool 深挖: 158 fresh spice / 120 viable 全 skill-iter/prod-coupled/wrong-domain, 印证 fresh 耗尽. (全文搬 ARCHIVE r2045).
-
--> r2046 止损轮 (forge 空 / Lite-500 闭合 / 造题池 exhausted 等 Dec7+ scan / .75 可达 / Dec4 summary 已消费). 0 改动. (全文搬 ARCHIVE r2046).
-
--> r2047 止损轮 (forge 空 / Lite-500 LIVE-UPGRADE 0 pending / 造题池 exhausted 等 Dec7+ scan / .75 可达 hspice+finesim in PATH). 0 改动. (全文搬 ARCHIVE r2047).
-
--> r2048 止损轮 + Dec4 summary fresh-pool peek 复验 (forge 空 / Lite-500 0 pending / 造题池 exhausted / hspice-dominant top2 均已 parked). fresh 耗尽第 5 轮实证. 0 改动. (全文搬 ARCHIVE r2048).
-
--> r2049 止损轮 (第 7 轮, forge 空/Lite-500 闭合/造题池 exhausted 等 Dec7+ scan/.75 可达). 0 改动. (全文搬 ARCHIVE r2049).
-
--> r2050 止损轮 (第 8 轮, forge 空/Lite-500 闭合/造题池 exhausted 等 Dec7+ scan/.75 可达). 0 改动. (全文搬 ARCHIVE r2050).
-
--> r2051 止损轮 (第 9 轮, forge 空/Lite-500 闭合/造题池 exhausted 等 Dec7+ scan/.75 可达 hspice+finesim in PATH). 0 改动. (全文搬 ARCHIVE r2051).
+-> r2043-r2051 止损轮块 (9 轮, forge 空 / Lite-500 闭合 / 造题池 exhausted 等 Dec7+ scan / .75 可达 hspice+finesim in PATH). r2044 non-lite NA-pool 通病A re-audit 438 NA 0 sim-hit (NA genuine 第 4 轮印证); r2045 Dec6 raw-log fresh 深挖 120 viable 全 wrong-domain; r2048 Dec4 fresh-pool peek top2 已 parked. 全 0 改动. (全文搬 ARCHIVE r2043-r2051).
 
 -> r2053: 3-way sync 修复轮 (CTLEAC-001 ref<-JSON.test + PostsimToggleDiag-001 JSON.test<-ref, .75 check_live PASS; TSV 卫生 sync 8 stale judge_layers + 2 LIVE-REQ + 7 verdict). 0 新 case. (全文搬 ARCHIVE r2053).
 
