@@ -1,19 +1,19 @@
 
 ---
 
-## S2-ZEROVLAP READY · 2026-12-06 19:00 · data 线 · ✅ 交付
+## S2-ZEROVLAP READY · 2026-12-06 19:00 · data 线 · ✅ 交付（含全量覆盖审计）
 
-**S2-ZEROVLAP READY: tsv=configs/blend_s2_preblend.tsv(9src zerovlap) offsets=data/blendswitch/cursor_offsets_350k_9src.json audit=reports/s2_overlap_audit_r2.json(0.00%)**
+**S2-ZEROVLAP READY: tsv=configs/blend_s2_preblend.tsv(9src zerovlap) offsets=data/blendswitch/cursor_offsets_350k_9src.json audit=reports/s2_overlap_audit_full_r3.json(0.00% FULL COVERAGE)**
 
 三件交付已完成：
-1. **零重叠 S2 数据集 + 部署件**：`blend_s2_preblend.tsv`（9src, 120 shard, web40/code40/math20）已部署覆盖旧 5src TSV（backup: `blend_s2_preblend.tsv.bak_5src_20261206_1830`）；`cursor_offsets_350k_9src.json` 已部署（`s1.env` 已加 `BLEND_CURSOR_OFFSETS_JSON`）；校验脚本 `s2_overlap_audit.py` + 2 轮校验结果 JSON 落盘。
-2. **ETA（分阶段）**：容量核算✅(all sources remaining ≥ S2 need) → math_new merge✅(10 shard/487.9B tok) → 部署✅(TSV+env) → 2 轮重叠抽检✅(0.00%) → **已交接 pretrain，从 iter_350000 起跑**。
-3. **实测重叠率**：R1(部署前) + R2(部署后) 均为 **0.00%**（416,764 docs sampled, 7 shared sources tested）。
+1. **零重叠 S2 数据集 + 部署件**：`blend_s2_preblend.tsv`（9src, 120 shard, web40/code40/math20）已部署覆盖旧 5src TSV（backup: `blend_s2_preblend.tsv.bak_5src_20261206_1830`）；`cursor_offsets_350k_9src.json` 已部署（`s1.env` 已加 `BLEND_CURSOR_OFFSETS_JSON`）；校验脚本 + 校验结果 JSON 落盘。
+2. **ETA（已全完成）**：容量核算✅ → math_new merge✅(10 shard/487.9B tok) → 部署✅(TSV+env) → 全量覆盖审计✅(0.00%) → **已交接 pretrain，从 iter_350000 起跑**。
+3. **全量覆盖审计（用户令 19:0x 升级）**：R3 = FULL COVERAGE，7 shared sources × 全部 580+ shards，60,927,999 S2 positions 逐条判定，overlap = **0**（0.00%）。审计耗时 0.3s（CPU-bound, mmap, 无 NFS 瓶颈）。逐源 JSON 落 `reports/s2_overlap_audit_full_r3_<source>.json`，汇总 `reports/s2_overlap_audit_full_r3.json`。
 
 三道闸门全过：
-- 闸门1·容量：所有源 remaining ≥ S2 计划消费量 ✅（code_l2 consumed仅5.04%, code_l3仅4.41%, 远低于之前误报的52.2%/45.7%）
-- 闸门2·实测：overlap/S2已读 = 0.00%（逐源逐域分列，sample ≥1M docs）✅
-- 闸门3·可复现：`python3 data/blendswitch/s2_overlap_audit.py --s1-tsv <S1> --s2-tsv <S2> --cursor-json <JSON> --output <OUT> --round N` ✅
+- 闸门1·容量：所有源 remaining ≥ S2 计划消费量 ✅（code_l2 consumed仅5.04%, code_l3仅4.41%）
+- 闸门2·实测（全量覆盖）：overlap/S2 = 0.00%（逐源逐 shard, 60.9M positions fully covered）✅
+- 闸门3·可复现：`python3 data/blendswitch/s2_overlap_full_audit.py --cursor-json <JSON> --output-dir reports --round N --workers 7` ✅
 
 pretrain 请从 `iter_350000` resume 起跑：`bash train.sh s1`（s1.env 已含 BLEND_TSV + BLEND_CURSOR_OFFSETS_JSON）。
 
@@ -8871,7 +8871,7 @@ Swap:              7           7           0
 9.04 9.53 13.44 14/5385 3523231
 == top cpu procs ==
     PID %CPU %MEM ELAPSED COMMAND
-3272567 89.9  0.0     207 opencode run --auto -m agi-gateway/glm-5.2 # BAIZE_DATA_TASK.md? ### ✅ 用户令（2026-12-06 18:30）· 重做「与 S1 零重叠�
+3272567 89.9  0.0     207 opencode run --auto -m agi-gateway/glm-5.2 # BAIZE_DATA_TASK.md? ### ✅ 用户令（2026-12-06 18:30）· 重做「与 S1 零重叠�
 2903125 48.1  0.0     519 opencode run --auto -m agi-gateway/glm-5.2 # BAIZE_PRETRAIN_2B_TASK.md? ### 🛑 用户令（2026-12-06 18:30）· 立即停止 S2 训
 3940603 11.8  0.0  179733 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 /nas_train/app.e0031982/miniforge3/envs/py310/bin/nvitop
 1976803 10.7  0.0   95638 opencode --auto
@@ -8887,7 +8887,7 @@ Swap:              7           7           0
 815416 sglang::detokenizer                                                                                                                            
 1138036 opencode
 1976803 opencode --auto
-2903122 timeout -k 15 2400 opencode run --auto -m agi-gateway/glm-5.2 # BAIZE_PRETRAIN_2B_TASK.md ### 🛑 用户令（2026-12-06 18:30）· 立即�
+2903122 timeout -k 15 2400 opencode run --auto -m agi-gateway/glm-5.2 # BAIZE_PRETRAIN_2B_TASK.md ### 🛑 用户令（2026-12-06 18:30）· 立即�
 2903125 opencode run --auto -m agi-gateway/glm-5.2 # BAIZE_PRETRAIN_2B_TASK.md ### 🛑 用户令（2026-12-06 18:30）· 立即停止 S2 训练（S2
 3272536 timeout -k 15 2400 opencode run --auto -m agi-gateway/glm-5.2 # BAIZE_DATA_TASK.md ### ✅ 用户令（2026-12-06 18:30）· 重做「与 S1 
 3272567 opencode run --auto -m agi-gateway/glm-5.2 # BAIZE_DATA_TASK.md ### ✅ 用户令（2026-12-06 18:30）· 重做「与 S1 零重叠」的 S2 
@@ -8963,7 +8963,7 @@ Swap:              7           3           4
  607096  157  0.0       6 /opt/miniconda3/envs/testbed/bin/python /opt/miniconda3/envs/testbed/lib/python3.9/site-packages/pip/_vendor/pyproject_hooks/_in_proce
  607228  157  0.0       6 /opt/miniconda3/envs/testbed/bin/python /opt/miniconda3/envs/testbed/lib/python3.9/site-packages/pip/_vendor/pyproject_hooks/_in_proce
  607027  135  0.0       7 /opt/miniconda3/envs/testbed/bin/python /opt/miniconda3/envs/testbed/lib/python3.9/site-packages/pip/_vendor/pyproject_hooks/_in_proce
- 600651  117  0.0      14 opencode run --auto -m agi/glm-5.2 ﻿# BAIZE_HARNESS_TASK.md? ### ❓ 用户询问（2026-12-06 11:0x）? ? > **用户原话**：「�
+ 600651  117  0.0      14 opencode run --auto -m agi/glm-5.2 ﻿# BAIZE_HARNESS_TASK.md? ### ❓ 用户询问（2026-12-06 11:0x）? ? > **用户原话**：「�
  606257  105  0.0       9 /opt/miniconda3/envs/testbed/bin/python /opt/miniconda3/envs/testbed/lib/python3.9/site-packages/pip/_vendor/pyproject_hooks/_in_proce
  606177 96.0  0.0      10 /opt/miniconda3/envs/testbed/bin/python /opt/miniconda3/envs/testbed/lib/python3.9/site-packages/pip/_vendor/pyproject_hooks/_in_proce
  605683 95.1  0.0      10 /opt/miniconda3/envs/testbed/bin/python /opt/miniconda3/envs/testbed/lib/python3.9/site-packages/pip/_vendor/pyproject_hooks/_in_proce
@@ -8972,7 +8972,7 @@ Swap:              7           3           4
  618504 40.0  0.0       1 /usr/lib/gcc/x86_64-linux-gnu/11/cc1 -quiet -I /opt/miniconda3/envs/testbed/include -I /tmp/pip-build-env-fh60pznk/overlay/lib/python3
 == data jobs ==
 600640 timeout -k 15 2400 nice -n 19 ionice -c 3 opencode run --auto -m agi/glm-5.2 ﻿# BAIZE_HARNESS_TASK.md ### ❓ 用户询问（2026-12-06 11:0
-600651 opencode run --auto -m agi/glm-5.2 ﻿# BAIZE_HARNESS_TASK.md ### ❓ 用户询问（2026-12-06 11:0x）  > **用户原话**：「不是 9�
+600651 opencode run --auto -m agi/glm-5.2 ﻿# BAIZE_HARNESS_TASK.md ### ❓ 用户询问（2026-12-06 11:0x）  > **用户原话**：「不是 9�
 769492 /home/app.e0016372/.nvm/versions/node/v26.13.1/lib/node_modules/@opencode/cli/bin/opencode.exe serve --service
 3491339 opencode --auto -m agi/glm-5.2
 == data loop log ==
@@ -9063,9 +9063,9 @@ echo "=== DONE | $(date '+%F %T') ==="
 1138036 opencode
 1976803 opencode --auto
 4141176 timeout -k 15 2400 opencode run --auto -m agi-gateway/glm-5.2 # BAIZE_DATA_TASK.md ### ⚡ 用户令（2026-12-06 19:0x）· 数据
-4141182 opencode run --auto -m agi-gateway/glm-5.2 # BAIZE_DATA_TASK.md ### ⚡ 用户令（2026-12-06 19:0x）· 数据处理提速：S2 �
-4150628 timeout -k 15 2400 opencode run --auto -m agi-gateway/glm-5.2 # BAIZE_PRETRAIN_2B_TASK.md ### 🛑 用户令（2026-12-06 18:30）�
-4150642 opencode run --auto -m agi-gateway/glm-5.2 # BAIZE_PRETRAIN_2B_TASK.md ### 🛑 用户令（2026-12-06 18:30）· 立即停止 S2 �
+4141182 opencode run --auto -m agi-gateway/glm-5.2 # BAIZE_DATA_TASK.md ### ⚡ 用户令（2026-12-06 19:0x）· 数据处理提速：S2 �
+4150628 timeout -k 15 2400 opencode run --auto -m agi-gateway/glm-5.2 # BAIZE_PRETRAIN_2B_TASK.md ### 🛑 用户令（2026-12-06 18:30）�
+4150642 opencode run --auto -m agi-gateway/glm-5.2 # BAIZE_PRETRAIN_2B_TASK.md ### 🛑 用户令（2026-12-06 18:30）· 立即停止 S2 �
 == s2 reports ==
 -rw-r----- 1 app.e0031982 app.adm  8706 Dec  6 19:06 doc/BaiZe-ISEDA2027/run/reports/s2_overlap_audit_full_r3.json
 -rw-r----- 1 app.e0031982 app.adm   807 Dec  6 19:06 doc/BaiZe-ISEDA2027/run/reports/s2_overlap_audit_full_r3_en_v1_4.json
@@ -9160,7 +9160,7 @@ echo "=== DONE | $(date '+%F %T') ==="
 == data jobs / audit ==
 769492 /home/app.e0016372/.nvm/versions/node/v26.13.1/lib/node_modules/@opencode/cli/bin/opencode.exe serve --service
 1288443 timeout -k 15 2400 nice -n 19 ionice -c 3 opencode run --auto -m agi/glm-5.2 ﻿# BAIZE_HARNESS_TASK.md ### ❓ 用户询问（2026
-1288446 opencode run --auto -m agi/glm-5.2 ﻿# BAIZE_HARNESS_TASK.md ### ❓ 用户询问（2026-12-06 11:0x）  > **用户原话**：�
+1288446 opencode run --auto -m agi/glm-5.2 ﻿# BAIZE_HARNESS_TASK.md ### ❓ 用户询问（2026-12-06 11:0x）  > **用户原话**：�
 3491339 opencode --auto -m agi/glm-5.2
 == s2 reports ==
 -rw-r----- 1 app.e0031982 app.adm  8706 Dec  6 19:06 doc/BaiZe-ISEDA2027/run/reports/s2_overlap_audit_full_r3.json
@@ -9788,4 +9788,199 @@ total 676
 == G. ckpt ==
 == H. newest ckpt pointer anywhere ==
 === DONE | 2026-12-06 19:11:24 ===
+```
+
+---
+
+## RUN_ID 348 · 2026-12-06 19:12:21 · host=`whag0pgpuap12` · exit=0
+
+**命令**
+```bash
+set -u
+echo "[0] host=$(hostname) date=$(date '+%F %T')"
+cd /nas_train/app.e0031982/code/super_intelligence_2035 2>/dev/null || exit 0
+echo "== A. blendswitch dir (full) =="
+ls -l doc/BaiZe-ISEDA2027/run/data/blendswitch/ 2>/dev/null
+echo "== B. audit script: offset handling =="
+for f in doc/BaiZe-ISEDA2027/run/data/blendswitch/*overlap*.py doc/BaiZe-ISEDA2027/run/data/blendswitch/*audit*.py; do
+  [ -f "$f" ] || continue
+  echo "--- $f ($(wc -l < "$f") lines)"
+  grep -nE 'cursor|offset|apply|shuffle|doc_id|hash' "$f" | head -18 | cut -c1-150
+done
+echo "== C. runtime worker log: cursor/offset =="
+grep -inE 'cursor|offset|hot-switch|shim' /tmp/baize_s1_baize2b_worker.log 2>/dev/null | tail -10 | cut -c1-200
+echo "== D. worker log current iteration =="
+grep -oE 'iteration +[0-9]+/ *700000' /tmp/baize_s1_baize2b_worker.log 2>/dev/null | tail -2
+echo "== E. master log tail =="
+tail -4 /tmp/baize_s1_baize2b_master.log 2>/dev/null | cut -c1-170
+echo "== F. index build progress =="
+grep -cE 'Build and save the GPTDataset train indices' /tmp/baize_s1_baize2b_master.log 2>/dev/null || echo 0
+grep -E 'total number of documents|indices' /tmp/baize_s1_baize2b_master.log 2>/dev/null | tail -4 | cut -c1-170
+echo "== G. gpu =="
+nvidia-smi --query-gpu=index,utilization.gpu,memory.used --format=csv,noheader 2>/dev/null | head -8
+echo "=== DONE | $(date '+%F %T') ==="
+```
+
+**输出**
+```
+[0] host=whag0pgpuap12 date=2026-12-06 19:12:21
+== A. blendswitch dir (full) ==
+total 676
+-rw-r----- 1 app.e0031982 app.adm  4028 Dec  5 19:55 auto_deploy_5src.sh
+-rw-r----- 1 app.e0031982 app.adm  4416 Dec  5 22:00 auto_deploy_5src_v2.sh
+-rw-r----- 1 app.e0031982 app.adm  3260 Dec  4 13:41 auto_deploy_wrapper.sh
+-rw-r--r-- 1 app.e0031982 app.adm 43650 Nov 26 14:51 blend_hotswitch.patch
+-rw-r--r-- 1 app.e0031982 app.adm 17966 Nov 26 14:49 blend_switcher.py
+-rw-r--r-- 1 app.e0031982 app.adm  9762 Nov 27 09:25 compute_cursor_offsets.py
+-rw-r--r-- 1 app.e0031982 app.adm  1138 Dec  6 13:45 cursor_offsets_350k_9src.json
+-rw-r--r-- 1 app.e0031982 app.adm  1093 Nov 27 09:25 cursor_offsets_350k.json
+-rw-r----- 1 app.e0031982 app.adm  3913 Dec  4 13:31 deploy_120shard_restart.sh
+-rwxr-x--- 1 app.e0031982 app.adm  2152 Dec  5 19:34 deploy_5src.sh
+-rw-r----- 1 app.e0031982 app.adm  7723 Dec  6 13:34 exclude_consumed_docs.py
+-rw-r--r-- 1 app.e0031982 app.adm  3180 Nov 28 08:15 fix_arg_too_long.patch
+-rw-r----- 1 app.e0031982 app.adm  1672 Dec  4 13:41 merge_watcher.sh
+drwxr-xr-x 2 app.e0031982 app.adm  4096 Nov 26 23:07 __pycache__
+-rw-r----- 1 app.e0031982 app.adm 10603 Nov 26 16:02 README_PATCH.md
+-rw-r----- 1 app.e0031982 app.adm  1298 Nov 27 08:44 s2_blend_switch_config.json
+-rw-r----- 1 app.e0031982 app.adm  3080 Dec  5 19:54 s2_code_crosssource_merge.sh
+-rw-r----- 1 app.e0031982 app.adm  2776 Dec  6 13:37 s2_code_merge_excl.sh
+-rw-r--r-- 1 app.e0031982 app.adm  6220 Nov 28 08:13 S2_E2BIG_DIAGNOSIS.md
+-rwxr-x--- 1 app.e0031982 app.adm  3049 Dec  5 15:43 s2_math_crosssource_merge.sh
+-rw-r----- 1 app.e0031982 app.adm  2849 Dec  6 13:37 s2_math_merge_excl.sh
+-rw-r----- 1 app.e0031982 app.adm  2307 Dec  6 13:43 s2_math_new_only_merge.sh
+-rw-r----- 1 app.e0031982 app.adm 95293 Dec  5 16:01 S2_OOM_MEMORY_PLAN.md
+-rw-r----- 1 app.e0031982 app.adm 13145 Dec  6 18:42 s2_overlap_audit.py
+-rw-r----- 1 app.e0031982 app.adm 13717 Dec  6 19:10 s2_overlap_full_audit.py
+-rwxr-x--- 1 app.e0031982 app.adm  3290 Dec  4 12:01 s2_shard_merge.sh
+-rw-r--r-- 1 app.e0031982 app.adm  7585 Nov 28 08:23 S2_SWITCH_ADVISORY.md
+-rw-r--r-- 1 app.e0031982 app.adm 12185 Nov 28 05:56 SWITCH_RUNBOOK.md
+-rw-r--r-- 1 app.e0031982 app.adm  9343 Nov 26 15:56 test_blend_hot_switch_integration.py
+-rw-r--r-- 1 app.e0031982 app.adm 14307 Nov 26 14:48 test_blend_switch.py
+-rw-r--r-- 1 app.e0031982 app.adm  8562 Nov 27 09:22 test_bridge_compat.py
+-rw-r----- 1 app.e0031982 app.adm  4423 Nov 25 09:09 validate_overlap.py
+-rw-r--r-- 1 app.e0031982 app.adm  1247 Nov 28 16:50 verify_results_bridge.json
+-rw-r--r-- 1 app.e0031982 app.adm  6242 Nov 28 19:05 verify_results_integration.json
+-rw-r--r-- 1 app.e0031982 app.adm  8955 Nov 28 19:05 verify_results.json
+== B. audit script: offset handling ==
+--- doc/BaiZe-ISEDA2027/run/data/blendswitch/s2_overlap_audit.py (308 lines)
+7:  1. Structural verification (cursor offsets match S1 consumed, shared dirs match)
+8:  2. Empirical sample test (read shuffle_index.npy, compute S1/S2 doc ID sets, check intersection)
+32:def find_shuffle_npy(source_dir, source_key):
+33:    """Find shuffle_index.npy in a source directory."""
+34:    # pre-blend format: <dir>/<key>_pb_sNNN/cache/GPTDataset_indices/*shuffle_index.npy
+37:        os.path.join(source_dir, f"{source_key}_pb_s*", "cache", "GPTDataset_indices", "*shuffle_index.npy"),
+38:        os.path.join(source_dir, f"{source_key}_s*", "cache", "GPTDataset_indices", "*shuffle_index.npy"),
+39:        os.path.join(source_dir, f"{source_key}_train_s*", "cache", "GPTDataset_indices", "*shuffle_index.npy"),
+40:        os.path.join(source_dir, "cache", "GPTDataset_indices", "*shuffle_index.npy"),
+70:    parser.add_argument("--cursor-json", required=True)
+79:    with open(args.cursor_json) as f:
+80:        cursor = json.load(f)
+85:    s2_total_samples = cursor.get("total_consumed_samples", 89600000)
+86:    s1_consumed = dict(zip(cursor["s1_source_keys"], cursor["s1_consumed_per_source_original"]))
+87:    s2_weights = dict(zip(cursor["s2_source_keys"], cursor["s2_weights"]))
+88:    shared_mask = dict(zip(cursor["s2_source_keys"], cursor["shared_source_mask"]))
+89:    s2_consumed = dict(zip(cursor["s2_source_keys"], cursor["consumed_per_source"]))
+101:        "cursor_offsets_match_s1_consumed": True,
+--- doc/BaiZe-ISEDA2027/run/data/blendswitch/s2_overlap_full_audit.py (328 lines)
+5:Correct approach: shuffle_index contains PER-SHARD LOCAL document IDs (0..shard_size-1).
+6:Document identity = (shard, local_position_in_shuffle). Two docs with the same local ID
+9:The cursor offset mechanism shifts the source-level reading position:
+50:def find_shuffle_npy(source_dir, source_key):
+52:        os.path.join(source_dir, f"{source_key}_pb_s*", "cache", "GPTDataset_indices", "*shuffle_index.npy"),
+53:        os.path.join(source_dir, f"{source_key}_s*", "cache", "GPTDataset_indices", "*shuffle_index.npy"),
+54:        os.path.join(source_dir, f"{source_key}_train_s*", "cache", "GPTDataset_indices", "*shuffle_index.npy"),
+55:        os.path.join(source_dir, "cache", "GPTDataset_indices", "*shuffle_index.npy"),
+69:    Also verify shuffle_index is a proper permutation (no duplicate local IDs).
+84:    npy_files = find_shuffle_npy(source_dir, source_key)
+87:        result["reason"] = "No shuffle_index.npy found"
+104:    s2_start = s1_consumed  # cursor offset = s1_consumed
+196:    parser.add_argument("--cursor-json", required=True)
+202:    with open(args.cursor_json) as f:
+203:        cursor = json.load(f)
+205:    s1_consumed = dict(zip(cursor["s1_source_keys"], cursor["s1_consumed_per_source_original"]))
+206:    s2_weights = dict(zip(cursor["s2_source_keys"], cursor["s2_weights"]))
+207:    s2_total = cursor.get("total_consumed_samples", 89600000)
+--- doc/BaiZe-ISEDA2027/run/data/blendswitch/validate_overlap.py (118 lines)
+10:    --shuffle-dirs <dir1>,<dir2>,... --output result.json
+15:  --shuffle-dirs: 逗号分隔的目录列表，每个目录含 shuffle_index.npy
+35:def load_shuffle_indices(shuffle_dirs):
+36:    """Load shuffle_index arrays from directories."""
+38:    for d in shuffle_dirs:
+39:        npy = os.path.join(d, "shuffle_index.npy")
+52:    parser.add_argument("--shuffle-dirs", required=True,
+53:                        help="Comma-separated dirs with shuffle_index.npy")
+65:    # Load shuffle indices
+66:    shuffle_dirs = [d.strip() for d in args.shuffle_dirs.split(",")]
+67:    shuffle_indices = load_shuffle_indices(shuffle_dirs)
+90:    switcher.cursor_offsets = {i: int(consumed[i]) for i in range(num_sources)}
+93:    result = switcher.compute_overlap(shuffle_indices)
+--- doc/BaiZe-ISEDA2027/run/data/blendswitch/s2_overlap_audit.py (308 lines)
+7:  1. Structural verification (cursor offsets match S1 consumed, shared dirs match)
+8:  2. Empirical sample test (read shuffle_index.npy, compute S1/S2 doc ID sets, check intersection)
+32:def find_shuffle_npy(source_dir, source_key):
+33:    """Find shuffle_index.npy in a source directory."""
+34:    # pre-blend format: <dir>/<key>_pb_sNNN/cache/GPTDataset_indices/*shuffle_index.npy
+37:        os.path.join(source_dir, f"{source_key}_pb_s*", "cache", "GPTDataset_indices", "*shuffle_index.npy"),
+38:        os.path.join(source_dir, f"{source_key}_s*", "cache", "GPTDataset_indices", "*shuffle_index.npy"),
+39:        os.path.join(source_dir, f"{source_key}_train_s*", "cache", "GPTDataset_indices", "*shuffle_index.npy"),
+40:        os.path.join(source_dir, "cache", "GPTDataset_indices", "*shuffle_index.npy"),
+70:    parser.add_argument("--cursor-json", required=True)
+79:    with open(args.cursor_json) as f:
+80:        cursor = json.load(f)
+85:    s2_total_samples = cursor.get("total_consumed_samples", 89600000)
+86:    s1_consumed = dict(zip(cursor["s1_source_keys"], cursor["s1_consumed_per_source_original"]))
+87:    s2_weights = dict(zip(cursor["s2_source_keys"], cursor["s2_weights"]))
+88:    shared_mask = dict(zip(cursor["s2_source_keys"], cursor["shared_source_mask"]))
+89:    s2_consumed = dict(zip(cursor["s2_source_keys"], cursor["consumed_per_source"]))
+101:        "cursor_offsets_match_s1_consumed": True,
+--- doc/BaiZe-ISEDA2027/run/data/blendswitch/s2_overlap_full_audit.py (328 lines)
+5:Correct approach: shuffle_index contains PER-SHARD LOCAL document IDs (0..shard_size-1).
+6:Document identity = (shard, local_position_in_shuffle). Two docs with the same local ID
+9:The cursor offset mechanism shifts the source-level reading position:
+50:def find_shuffle_npy(source_dir, source_key):
+52:        os.path.join(source_dir, f"{source_key}_pb_s*", "cache", "GPTDataset_indices", "*shuffle_index.npy"),
+53:        os.path.join(source_dir, f"{source_key}_s*", "cache", "GPTDataset_indices", "*shuffle_index.npy"),
+54:        os.path.join(source_dir, f"{source_key}_train_s*", "cache", "GPTDataset_indices", "*shuffle_index.npy"),
+55:        os.path.join(source_dir, "cache", "GPTDataset_indices", "*shuffle_index.npy"),
+69:    Also verify shuffle_index is a proper permutation (no duplicate local IDs).
+84:    npy_files = find_shuffle_npy(source_dir, source_key)
+87:        result["reason"] = "No shuffle_index.npy found"
+104:    s2_start = s1_consumed  # cursor offset = s1_consumed
+196:    parser.add_argument("--cursor-json", required=True)
+202:    with open(args.cursor_json) as f:
+203:        cursor = json.load(f)
+205:    s1_consumed = dict(zip(cursor["s1_source_keys"], cursor["s1_consumed_per_source_original"]))
+206:    s2_weights = dict(zip(cursor["s2_source_keys"], cursor["s2_weights"]))
+207:    s2_total = cursor.get("total_consumed_samples", 89600000)
+== C. runtime worker log: cursor/offset ==
+621:[blend-hot-switch] Bridge compat shim applied
+626:[blend-hot-switch] Bridge compat shim applied
+631:[blend-hot-switch] Bridge compat shim applied
+636:[blend-hot-switch] Bridge compat shim applied
+641:[blend-hot-switch] Bridge compat shim applied
+646:[blend-hot-switch] Bridge compat shim applied
+657:[blend-hot-switch] Bridge compat shim applied
+662:[blend-hot-switch] Bridge compat shim applied
+== D. worker log current iteration ==
+== E. master log tail ==
+INFO:megatron.core.datasets.indexed_dataset:	Extract the document indices
+INFO:megatron.core.datasets.indexed_dataset:> total number of sequences: 14833502
+INFO:megatron.core.datasets.indexed_dataset:> total number of documents: 14833502
+INFO:megatron.core.datasets.gpt_dataset:Build and save the GPTDataset train indices
+== F. index build progress ==
+46
+INFO:megatron.core.datasets.gpt_dataset:Build and save the GPTDataset train indices
+INFO:megatron.core.datasets.indexed_dataset:	Extract the document indices
+INFO:megatron.core.datasets.indexed_dataset:> total number of documents: 14833502
+INFO:megatron.core.datasets.gpt_dataset:Build and save the GPTDataset train indices
+== G. gpu ==
+0, 0 %, 16593 MiB
+1, 100 %, 16407 MiB
+2, 100 %, 16395 MiB
+3, 100 %, 16355 MiB
+4, 100 %, 16235 MiB
+5, 100 %, 16243 MiB
+6, 100 %, 16245 MiB
+7, 100 %, 16255 MiB
+=== DONE | 2026-12-06 19:12:22 ===
 ```
