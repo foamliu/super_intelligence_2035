@@ -158,6 +158,15 @@ for cfg in "${CONFIGS[@]}"; do
   fi
 
   LOG="$LOGDIR/ablate_${id}_${RUN_TAG}.log"
+
+  # Guard against duplicate launches: skip if a runner for this arm is already alive.
+  # Check by pgrep for the exact pred subdir pattern in the process args.
+  EXISTING_PID=$(pgrep -f "predictions_ablate_${id}_${RUN_TAG}" 2>/dev/null || true)
+  if [ -n "$EXISTING_PID" ]; then
+    echo "SKIP [#$id] already running (PID=$EXISTING_PID) — predictions_ablate_${id}_${RUN_TAG}"
+    continue
+  fi
+
   echo "Starting [#$id] $HARNESS_NAME pol=$pol comp=$comp think=$think -> $LOG"
 
   # 用户令 2026-12-06: 9 臂跑同一固定 ablation 清单（禁止事后取交集）。

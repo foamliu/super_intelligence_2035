@@ -2,29 +2,28 @@
 
 WAITING: 0
 
-## 9 arms · 6臂已满100/3臂补跑中 · in100set=881/900 · wake558 16:42
+## 9 arms · 6臂已满100/3臂补跑中 · in100set=882/900 · wake559 16:46
 
-**覆盖矩阵（金标100 × 9臂，16:42 实测）**：
-| arm | in100set | runner | 状态 |
-|:--|:--:|:--|:--|
-| 0 | 100 | done | ✅ |
-| 1 | 93 | 3013437(alive,8h) | 🔄缺7 |
-| 2 | 95 | 911193(alive,8h) | 🔄缺5 |
-| 3 | 93 | 922787(alive,8h) | 🔄缺7 |
-| 4 | 100 | done | ✅ |
-| 5 | 100 | done | ✅ |
-| 6 | 100 | done | ✅ |
-| 7 | 100 | done | ✅ |
-| 8 | 100 | done | ✅ |
+**覆盖矩阵（金标100 × 9臂，16:46 实测）**：
+| arm | in100set | nonempty | runner | 状态 |
+|:--|:--:|:--:|:--|:--|
+| 0 | 100 | 86 | done | ✅ |
+| 1 | 93 | 79 | 3013437(alive,8h) | 🔄缺7 |
+| 2 | 95 | 79 | 911193(alive,8h) | 🔄缺5 |
+| 3 | 94 | 75 | 922787(alive,8h) | 🔄缺6 |
+| 4 | 100 | 97 | done | ✅ |
+| 5 | 100 | 81 | done | ✅ |
+| 6 | 100 | 88 | done | ✅ |
+| 7 | 100 | 85 | done | ✅ |
+| 8 | 100 | 97 | done | ✅ |
 
-- **in100set = 881/900**；6 臂已达 100；3 臂(1,2,3)缺 19 case，3 旧 runner 全活（sphinx-doc 题 serial 推进）
-- 🔴 **二次重复启动清理（16:42）**：发现 5 个新 runner（PID 612234/657454/664911/676487/688767，~39min old，写 arms 0/4/5/6/7——均已完成）= 重复启动（同 14:10 模式）。已 kill 5 dup，保留 3 旧 runner（arms 1,2,3）。dup 烧 API 配额+加剧 429+有覆盖非空 patch 风险。
+- **in100set = 882/900**（+1 since 16:42）；6 臂已达 100；3 臂(1,2,3)缺 18 case，3 旧 runner 全活（arm3 1min前刚写文件）
+- **dup 根因已查+修复**：`launch_ablation_9way.sh` 无重复启动守卫 → agent 误判 runner 死了就重启。已加 `pgrep` 守卫（L160-166），已有同 arm runner 存在则 SKIP。
 - **sha256(ablation_set_100) = a88158d2…09c01ec** · **分母修复 commit 04d584eef6**（merge/eval/parse 不过滤空 patch→n=100/arm）
-- **429**：9100.log 32508 行（+255 since 16:25；上游 per-key 限流 ~8.7%·非自拥塞·Q1-Q4 已答）；usage_9100 请求持续流入（16:41 仍有成功）→ arms 推进中
-- **系统健康**：load 24/224✅ · mem avail 1190G✅ · harness 进程 CPU 均<1% · 无失控
-- **ETA**：3 臂缺 19 case，sphinx-doc 题 ~20-30min/case（serial）→ ~3h → ~19:30-20:00
+- **429**：9100.log 32593 行（+85 since 16:42；上游 per-key 限流 ~8.7%·非自拥塞）；arms 仍推进
+- **系统健康**：load 23.7/224✅ · mem avail 1189G✅ · harness 进程 CPU 均<1% · 无失控
+- **ETA**：3 臂缺 18 case（arm1缺7/arm2缺5/arm3缺6），sphinx-doc+sympy 题 ~20-30min/case（serial）→ ~3h → ~19:30-20:00
 - **下一步**：① 等 arm1/2/3 补满 100 → ② 9臂 merge+eval(分母=100) → ③ 出 9×100 ablation 报告
-- **待查**：dup 为何二次发生（~15:58 启动）—— 下轮查 loop 日志 / launch_ablation_9way.sh 是否被重复调用
 
 ## ❓ 用户询问 2026-12-06 11:0x · 「不是 9 配置 900 吗，怎么分母变成 800 了」· ✅ 已修复
 
