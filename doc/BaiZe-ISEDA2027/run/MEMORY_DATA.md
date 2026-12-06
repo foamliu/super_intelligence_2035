@@ -165,11 +165,11 @@ WAITING: 0
 > **不修的后果**：S2 的 1.47T token 中 ~790B 是重复数据（S1 已见过），实际新数据仅 ~680B。S2 的 code/math 加重比例（40/40/20）被稀释——训练仍在跑，但 S2 的分布迁移效果打半折。
 
 ```
-PHASE:        S2 零重叠 P0-P3 全部完成，等待 P4 canary（pretrain 起跑后）
-已完成:       P0 容量重算✅ · P1 9src TSV 部署✅ · P2 全量覆盖审计✅(0.00%) · P3 双机交叉复核✅(三路一致 0 overlap) · 报告 HTML✅
-当前动作:     P3 交叉复核完成（.29 set-intersection + .12 set-intersection + R3 range-parse 三路互证 0 overlap）
-下一步:       P4 运行时 canary（待 pretrain 从 iter_350000 起跑后抓 [blend-hot-switch] 日志断言 dataset_index >= O_s）
-阻塞:         无（P4 依赖 pretrain 起跑，非 data 线阻塞）
+PHASE:        S2 零重叠整改中（结论待验证 · 零重叠结论已被推翻）
+已完成:       审核问题 #6（撤回 READY + 标记结论待验证）✅ · 根因定位（N_s 多算 + seq_len=16384 + code_l2/code_l3 wrap）✅
+当前动作:     整改 S2 零重叠计划书：已发现 code_l2/code_l3 WRAP（N_s 被多算 5-10×），需用正确 seq_len=16384 变体重算
+下一步:       ①用正确变体重算全部 N_s → ②对 wrap 源给出域内再平衡 → ③真实文档身份枚举审计 → ④出整改报告
+阻塞:         无
 ERROR_COUNT:  0
 ```
 

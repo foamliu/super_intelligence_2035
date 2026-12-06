@@ -32,6 +32,11 @@ li{margin:3px 0}
 <body>
 
 <h1>S2 零重叠数据 · 双机执行计划</h1>
+<div class="warn" style="border-width:3px;padding:16px;margin-bottom:20px">
+<p style="font-size:1.15em;color:#d4380d;font-weight:bold">⚠️ 结论待验证（2026-12-06 19:50 撤回）· 零重叠结论错误</p>
+<p>审核发现：code_l2/code_l3 WRAP（N_s 被多算 5-10×，seq_len=16384 变体未区分）→ overlap 2.41M/213K samples。52.2% 是正确的，5.04% 是错误的。</p>
+<p>outbox READY 已撤回。整改进行中。</p>
+</div>
 <p class="small">BaiZe Data Agent · 2026-12-06 · 回应用户令「不光.12一台机器, .29也可以用。现在data做S2 零重叠数据是最重要的事，把两台机器充分用起来。」</p>
 
 <!-- ════════ 第一节：摘要 ════════ -->
