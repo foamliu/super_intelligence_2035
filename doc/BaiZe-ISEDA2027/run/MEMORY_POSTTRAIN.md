@@ -6,7 +6,8 @@
 WAITING: 0
 
 
-> 🔴 **wake1172（2026-12-07 01:45 · 隧道DOWN第251轮(~24h) · 状态无变化 · :8097 A1 serve DOWN · eval BLOCKED · infra）**：fresh probe 01:45：:3333–3340 全 CLOSED；:8664/:8665/:8666/:18096 全 CLOSED；serves :8095/:8096/:8098/:8099 OPEN；RAG:9003✅/MCP:18888✅；**⚠ :8097(A1 Qwen3.5-2B) CLOSED**；PC 172.19.195.133:3333 closed；无 ssh/tunnel 进程。**结论不变：隧道确实DOWN(H3)**（7条证据+RUN_ID 326 relay+连续251轮复验+报告已交付`reports/report_infra_tunnel_portdrift_zh.html`）。**eval BLOCKED by infra(铁律2)·需用户在Windows PC重启tunnel.ps1**。standby——无自救路径，等用户。
+> 🔴 **wake1173（2026-12-07 01:48 · 隧道DOWN第252轮(~24h) · 状态无变化 · :8097 A1 serve DOWN · eval BLOCKED · infra）**：fresh probe 01:48：:3333–3340 全 CLOSED；:8664/:8665/:8666/:18096 全 CLOSED；serves :8095/:8096/:8098/:8099 OPEN；RAG:9003✅/MCP:18888✅；**⚠ :8097(A1 Qwen3.5-2B) CLOSED**；无 tunnel 进程。**结论不变：隧道确实DOWN(H3)**（7条证据+RUN_ID 326 relay+连续252轮复验+报告已交付`reports/report_infra_tunnel_portdrift_zh.html`）。**eval BLOCKED by infra(铁律2)·需用户在Windows PC重启tunnel.ps1**。standby——无自救路径，等用户。
+> 📦 wake1161-1172（2026-12-07 00:43-01:45 · 隧道DOWN第240-251轮 · 状态无变化 · 均已被取代）→ 详 daily-memories-posttrain/2026-12-07.md。
 > 📦 wake1161-1171（2026-12-07 00:43-01:41 · 隧道DOWN第240-250轮 · 状态无变化 · 均已被取代）→ 详 daily-memories-posttrain/2026-12-07.md。
 > 📦 wake1155-1159（2026-12-07 00:04-33 · 隧道DOWN第234-238轮 · 状态无变化 · 被wake1160取代）→ 详 daily-memories-posttrain/2026-12-{06,07}.md。
 > 📦 wake1145-1153（2026-12-06 23:11-55 · 隧道DOWN第224-232轮 · 状态无变化 · 均已被取代）→ 详 daily-memories-posttrain/2026-12-06.md。
@@ -47,7 +48,7 @@ WAITING: 0
 
 - PHASE: posttrain-wake1171。**A0 新框架 5-run=39.37%±4.33% 收口**(权威 A0)；**A1(Qwen3.5-2B)=2.15%±1.06%+配对 Δ=−37.22pp**。**小模型 survey(1-4B) 收口**: Qwen3-4B=15.82%✅ / Phi-4-mini=0%❌(infra) / Granite=0%❌ / LFM2=SKIP。**大模型 survey(4-30B)**: 3 serves UP B1✅ 待 eval(隧道恢复后即跑)。GLM-4-9B :8096 UP✅B1✅ / Qwen3.8-27B :8099 UP✅B1✅(root SGLang) / Qwen2.5-Coder-14B :8095 UP✅B1✅ / base:8098 UP✅B1✅ / **:8097 A1 Qwen3.5-2B CLOSED**(serve 退出,eval BLOCKED 暂不重启) / Mistral-Small-24B ❌无法serve(24B bf16>单A40 46GB,无相邻空卡TP=2) / Qwen4-35B-A3B ❌SKIP(qwen4_moe不支持)。RAG :9003✅ / MCP :18888✅ / **隧道 :3333 DOWN第250轮(~24h) · 沙盒端口全closed** → **eval BLOCKED**（铁律2·infra）。**编排脚本就绪** `baize_posttrain_large_survey_eval.sh`。
   - 已完成: P0-P3预备✅;R1-R211✅;A0 新框架 5-run✅;A1 5-run✅;小模型 survey 交付。[详态见 daily-memories-posttrain/]
-  - 当前动作: wake1172(2026-12-07 01:45 · 隧道DOWN第251轮(~24h) · fresh probe 3333-3340全CLOSED+:8664/:8665/:8666/:18096全CLOSED+serves :8095/:8096/:8098/:8099 OPEN+RAG✅+MCP✅+**:8097 CLOSED**+PC:3333 closed+无ssh/tunnel进程 · eval BLOCKED infra · 隧道确实DOWN H3 · standby)。
+  - 当前动作: wake1173(2026-12-07 01:48 · 隧道DOWN第252轮(~24h) · fresh probe 3333-3340全CLOSED+:8664/:8665/:8666/:18096全CLOSED+serves :8095/:8096/:8098/:8099 OPEN+RAG✅+MCP✅+**:8097 CLOSED**+无tunnel进程 · eval BLOCKED infra · 隧道确实DOWN H3 · standby)。
   - 下一步: ① 🔴需用户在Windows 11 PC重启`tunnel.ps1`并回报监听端口（端口漂移专项已排除假阴性：全量普查7条证据+RUN_ID 326 relay 2次确认+连续246轮复验+报告已交付）；② 隧道恢复→验证沙盒端口8664/8665可达→重启:8097 A1 serve(如需)→`bash baize_posttrain_large_survey_eval.sh all`(3已serve模型1-run)；③ 3模型eval完→kill GLM腾GPU5+GPU6→Mistral TP=2重启+eval；④ 全部完成→更新 `reports/report_model_survey_zh.html`。**主线阻塞 pretrain ckpt ETA≈2026-12-25**。
 - 阻塞: R0=诚实负结果(proxy reward 无方向信号);R2 5-run mean≈0.475% decisively负;RL 基座=MiniCPM5-2B/SFT step105。GPU 现状(wake637):GPU0-3=root/GPU4=base serve(:8098)/GPU5=A1 serve(:8097)/GPU6-7=vision。沙盒经 dual-nix-tunnel 通。verl 0.4.0 GRPO 结论性 BLOCKED(自写单进程 GRPO loop 替代)。**正式 SFT/RL 阻塞于 pretrain ckpt ETA≈2026-12-25**。
 - 未完成指令: 🔴 2026-11-27/28 用户令(A5→A1 评测+口径定案+矛盾排查)**✅ 全闭合**(serve+5run+配对+消融报告+矛盾排查件+A0 calib N3 收口)。🔴2026-11-22 ops 三条令全闭合。✅A0_base_ragfix 收口 wake842。其余旧令全闭合。**主线阻塞 pretrain ckpt ETA≈2026-12-25**。

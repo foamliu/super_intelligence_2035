@@ -510,3 +510,58 @@
 **应对**：夜间令禁止 restart / 改训练文件 → 仅记录。若 OOM 崩溃则记录崩溃状态，不重启，等 08:30 用户决定。
 
 **⏱ 下次唤醒重点**：① 训练是否存活 ② .12 Anon 增速是否维持 2.4GB/min ③ MemAvail 是否已 <30GB（临界） ④ ckpt 406,000 是否已落盘（若训练撑过 OOM 窗口）
+
+---
+
+## §20 — 01:40 监控更新 · Anon 增速降至 ~0 GB/min（§19 的 2.4GB/min 已停滞）· OOM ETA 后移至 ~02:55+ · ckpt 406k 可能赶上
+
+**训练状态**（/tmp/baize_s1_baize2b_master.log 137 step-time lines + autokill log 01:35→01:39 高频采样）：
+- iter ≈ **405,370**（404,000 + 137×10）
+- Step avg last3 = 7.76/7.72/7.93 → **7.80s**（仍 >7.4s 目标但稳定无 spike）
+- 0 NaN / 0 OOM / 0 crash / 0 skip（~1,370 iters clean from 404,000）
+- GPU: 870-960 TFLOP/s/GPU 稳定
+- 最新 ckpt: 仍 **404,000**（下一次 406,000，save-interval=2000）
+
+**内存**（/proc/meminfo 实测 01:40 + autokill log 01:35→01:39 15s 高频趋势）：
+- **.12**: MemAvail=**75GB**（01:31=84→01:37=80.5→01:38=77→01:40=75，↓~1GB/min）/ Anon=**1,743GB**（**关键更正**：§19 报 2.4GB/min，实际 01:35 后已**停滞**在 1740-1743GB 区间）/ Cached=**205GB**（↑ from 198GB，cache 实际在增长）/ SwapFree=481MB（稳定）
+- **.29**: MemAvail=**265GB** / Anon=**1,721GB**（01:37→01:40 +8GB，~2.7GB/min）/ SwapFree=**28KB**（耗尽）
+- **Anon 增速对比 §19**: .12 **0 GB/min**（§19=2.4GB/min，已停滞 ⬇️⬇️）/ .29 ~2.7GB/min（§19=1.2GB/min，加速 ⬆️）
+
+**⚠️ §19 预测修正**：
+- §19 基于 01:26→01:31 的 2.4GB/min 外推 OOM ETA 02:05-02:47
+- **实际**: 01:35:03 出现一次 Anon 脉冲至 1754GB（可能 DataLoader epoch 边界 / GC），随后**立即回落**至 1742GB 并**稳定**
+- 01:35→01:39（4 分钟）: Anon 1742→1743GB，**净增 ~1GB/4min = 0.25GB/min**（远低于 §19 的 2.4GB/min）
+- **§19 的 2.4GB/min 是脉冲期瞬时速率，不具外推性**
+
+**OOM ETA（修正 · Anon ~0.25GB/min）**：
+- .12: MemAvail=75GB，若 Anon 维持 ~0.25GB/min → 75÷0.25 = 300min → **~06:40**（极乐观）
+- .12: 若 MemAvail 继续以 ~1GB/min 下降（cache 不可再回收）→ 75÷1 = 75min → **~02:55**（悲观）
+- **区间 02:55–06:40**（较 §19 的 02:05–02:47 **大幅后移**；Anon 停滞是主因）
+- .29: MemAvail 265GB ÷ 2.7GB/min ≈ 98min → **~03:18**（.29 可能成为新瓶颈！）
+
+**ckpt 406k ETA**: 剩 630 步 × 7.80s ≈ 82min → **~03:02**
+
+**赛跑结论（修正）**: 
+- .12 OOM ETA(02:55–06:40) vs ckpt ETA(03:02) → **ckpt 可能赶上**（§19 预测 OOM 先到，现修正为 ckpt 可能先到）
+- ⚠️ **新风险**: .29 Anon 增速 2.7GB/min + SwapFree=0 → .29 可能在 ~03:18 OOM，恰好在 ckpt 406k 落盘后
+- 若 ckpt 406k 在 03:02 落盘，训练在 03:18 崩溃 → **ckpt 已保存，崩溃不影响数据安全**
+
+**应对**：夜间令禁止 restart / 改训练文件 → 继续只读监控。若 OOM 崩溃则记录崩溃状态，不重启，等 08:30 用户决定。
+
+**⏱ 下次唤醒重点**：① 训练是否存活 ② .12 Anon 是否维持停滞 ③ .29 Anon 增速是否维持 2.7GB/min（.29 可能成新瓶颈） ④ ckpt 406,000 是否已落盘 ⑤ MemAvail 趋势
+
+### §20 更新 · 01:50 · MemAvailable 回升至 93GB · Anon 两机均 ~0.33GB/min · OOM 风险显著消退
+
+**01:50 实测**（/proc/meminfo + autokill log）：
+- **.12**: MemAvail=**93GB**（↑from 75GB at 01:40 — cache 回收致回升 +18GB）/ Anon=**1,747GB**（+4GB in 10min = **0.4GB/min**）/ 144 step lines → iter ≈ 405,440
+- **.29**: Anon=**1,724GB**（+3GB in 10min = **0.3GB/min** — 较 §20 的 2.7GB/min **大幅减速**）
+- 训练存活 ✅ / 0 NaN / 0 OOM / step ~7.8s 稳定
+- 最新 ckpt: 仍 404,000（406,000 未到）
+
+**OOM ETA 最终修正**：
+- .12: MemAvail=93GB + Anon ~0.4GB/min → 93÷0.4 = 232min → **~05:42**（且 MemAvailable 在回升，实际可能更久）
+- .29: Anon ~0.3GB/min → 265÷0.3 = 883min → **~16:23**（.29 不再是瓶颈）
+- **结论**: OOM 风险**显著消退**。§19 的 2.4GB/min 是 01:26-01:35 脉冲期瞬时速率（可能 DataLoader epoch 边界/GC），不具外推性。两机 Anon 均已减速至 ~0.3-0.4GB/min。
+- **ckpt 406k ETA**: 剩 560 步 × 7.8s ≈ 73min → **~03:02** → **极可能成功落盘**
+
+**应对**：继续只读监控至 08:00。ckpt 406k 落盘后训练仍可能继续，但 wrapping 问题（52 shard / 4.85% overlap）未解决 → 次日需用户决定是否停训部署 corrected cursor JSON。

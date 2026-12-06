@@ -2,36 +2,35 @@
 
 WAITING: 0
 
-## 🚀 9×100 ablation run2 (token采集) 运行中 · wake616 01:33
+## 🚀 9×100 ablation run2 (token采集) 运行中 · wake617 01:45
 
 **用户令 2026-12-06 20:0x**：9×100数据保存 · 9×200停下 · 重跑9×100采集token · 不采token=白做
 - **9×200 已停** ✅ · **9×100 run1 数据已保存** ✅（predictions_ablate_*_run1/ 各 102-107 preds + 报告）
 - **run2 token 采集修复**（wake574-575）：per-arm gw_proxy + cline-patched globalState.json patch
 
-### 9×100 run2 状态（01:33 · wake616 巡检）
+### 9×100 run2 状态（01:45 · wake617 巡检）
 
-- **9 runner 全活**（9 × run_verified_full.py + 9 per-arm gw_proxy 9100-9108 全 listening ✅）
-- **429 已恢复**：arm0/arm8 最近 100 行日志 0 个 429；runner 现产 no-patch（模型跑完但未生成 patch=正常能力行为，非限流）
-- **进度（progress_ablate_*_run2_*.json · last_update ~01:29-01:33）**：
-  | arm | done/100 | patch | infra | no_patch |
-  |:--|:--|:--|:--|:--|
-  | 0 | 24 | 7 | 5 | 12 |
-  | 1 | 23 | 8 | 5 | 10 |
-  | 2 | 24 | 11 | 5 | 8 |
-  | 3 | 25 | 10 | 5 | 10 |
-  | 4 | 25 | 8 | 5 | 12 |
-  | 5 | 23 | 10 | 5 | 7 |
-  | 6 | 24 | 10 | 5 | 8 |
-  | 7 | 23 | 10 | 5 | 7 |
-  | 8 | 62 | 38 | 5 | 19 |
-  **合计 done=253/900(28.1%) · patch=112 · infra=45 · no_patch=93**
-- **token 采集✅**：111/165 preds 含 `usage` 字段 · 总 **480.5M tok**（in=466.6M · out=14.0M · calls=20426）
-  - 逐臂：arm8=78.5M(39) · arm5=66.4M(10) · arm2=50.0M(11) · arm4=48.3M(8) · arm1=47.6M(8) · arm3=46.1M(10) · arm0=45.6M(7) · arm7=43.3M(9) · arm6=40.8M(9)
-  - 54 preds 无 usage = infra/no-patch 失败（429/git-checkout），补跑时自然采集
+- **9 runner 全活**（9 × run_verified_full.py · etimes ~5h · 9 per-arm gw_proxy 9100-9108 全 listening ✅）
+- **quota/429 间歇**：上游网关 per-key 限流持续（9100.log 33607 行 429 retry）；arms 2,3,4,6,8 已恢复产 patch；arms 0,5,7 正在跑长 case（django-10880/10554，已 ~16min/30min timeout）
+  - ⚠️ 部分 no-patch 实为 quota-blocked（stdout_tail 含「本次Token额度已用完」），属 infra 非能力，补跑时自然修正
+- **进度（progress_ablate_*_run2_*.json · last_update ~01:29-01:42）**：
+  | arm | done/100 | patch | infra | no_patch | quota |
+  |:--|:--|:--|:--|:--|:--|
+  | 0 | 24 | 7 | 5 | 12 | 0 |
+  | 1 | 25 | 9 | 5 | 10 | 0 |
+  | 2 | 27 | 14 | 5 | 8 | 0 |
+  | 3 | 27 | 12 | 5 | 10 | 0 |
+  | 4 | 27 | 10 | 5 | 12 | 0 |
+  | 5 | 23 | 10 | 5 | 7 | 1 |
+  | 6 | 26 | 12 | 5 | 8 | 1 |
+  | 7 | 23 | 10 | 5 | 7 | 1 |
+  | 8 | 64 | 39 | 5 | 19 | 0 |
+  **合计 done=266/900(29.6%) · patch=123 · infra=45 · no_patch=93 · quota=3**
+- **token 采集✅**：9/9 臂均有 token 数据 · 总 **514.3M tok**（in=499.2M · out=15.1M · calls=135）
+  - 逐臂：arm8=86.9M(52) · arm4=62.3M(11) · arm5=67.9M(10) · arm2=58.0M(14) · arm3=51.0M(12) · arm1=50.6M(9) · arm0=47.5M(8) · arm6=45.3M(10) · arm7=44.9M(9)
 - ablation_set_100.txt sha256=a88158d2…09c01ec · 100 ids ✅
-- **系统健康**：load 26/224 ✅ · mem avail 255G ✅ · 无 CPU/mem 失控（max pcpu=9.5% · max RSS=534MB）
-- **429 根因**：上游网关 per-key 限流（Q2 已证：直连上游仍 429），非 gw_proxy 自拥塞；现已恢复
-- **计划**：runner 继续自然跑 → arm8 领先(62/100)先跑完 → 其余 arm 跟进 → 全部跑完后补跑 infra/no-patch case → eval(n=100) → 带token效率ablation报告
+- **系统健康**：load 27/224 ✅ · mem avail 264G ✅ · 无 CPU/mem 失控（max pcpu=14.5% · max RSS=310MB）
+- **计划**：runner 继续自然跑 → arm8 领先(64/100)先跑完 → 其余 arm 跟进 → 全部跑完后补跑 infra/quota-blocked case → eval(n=100) → 带token效率ablation报告
 - 下一步：监控 arm8 完成与其余 arm 跟进 · runner 自然结束
 
 > 📦 run1 根因分析（wake574-575，已修复，归档备查）：
@@ -184,11 +183,11 @@ HTTP 429 time=93.5s               （5 次 retry 全失败后返回 429）
 - **金标清单 sha256**：`a88158d237824dfbd2fb780eabefe0fdc4c2a29862eb9fa38872b2a3e09c01ec`
 
 ```
-PHASE:        9×100 ablation run2 (token采集) — 235/900 done, 112 patch, 429 ongoing since 00:15, 9 runner alive
-已完成:       9×100 ablation run1全done+报告; 分母bug修复(04d584e); 429排查Q1-Q4已答; 金标100清单冻结; run2 token采集根因1修复(per-arm gw_proxy); run2根因2修复(cline-patched globalState.json patch); run2启动+token采集验证(480.3M tok); is_predicted修复(空patch不再skip); 43个空patch pred已删除
-当前动作:     01:19 — 9 runner alive(235/900 done·112 patch·429自00:15起加剧)·token采集✅(480.3M tok/110 preds)·arm8领先(60/100)·等429缓解+runner自然结束
-下一步:       runner跑完100/臂→补跑infra/no-patch case→eval(n=100)→带token效率ablation报告
-阻塞:         API 429(上游网关per-key限流,非infra可控)
+PHASE:        9×100 ablation run2 (token采集) — 266/900 done, 123 patch, 9 runner alive, quota/429 间歇
+已完成:       9×100 ablation run1全done+报告; 分母bug修复(04d584e); 429排查Q1-Q4已答; 金标100清单冻结; run2 token采集根因1修复(per-arm gw_proxy); run2根因2修复(cline-patched globalState.json patch); run2启动+token采集验证(514.3M tok); is_predicted修复(空patch不再skip); 43个空patch pred已删除
+当前动作:     01:45 — 9 runner alive(266/900 done·123 patch·quota/429间歇)·token采集✅(514.3M tok/135 calls)·arm8领先(64/100)·等quota恢复+runner自然结束
+下一步:       runner跑完100/臂→补跑infra/quota-blocked case→eval(n=100)→带token效率ablation报告
+阻塞:         API quota/429(上游网关per-key限流,间歇性,非infra可控)
 ERROR_COUNT:  0
 ```
 
