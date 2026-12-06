@@ -9486,3 +9486,153 @@ BLEND_CURSOR_OFFSETS_JSON=/nas_train/app.e0031982/code/super_intelligence_2035/d
 == G. audit script size ==
 === DONE | 2026-12-06 19:10:20 ===
 ```
+
+---
+
+## RUN_ID 347 · 2026-12-06 19:11:13 · host=`whag0pgpuap12` · exit=0
+
+**命令**
+```bash
+set -u
+echo "[0] host=$(hostname) date=$(date '+%F %T')"
+cd /nas_train/app.e0031982/code/super_intelligence_2035 2>/dev/null || exit 0
+echo "== A. logs by mtime =="
+ls -lt /tmp/baize_s1*.log /tmp/baize_s1_baize2b_worker.log 2>/dev/null | head -5
+echo "== B. newest log tail =="
+f=$(ls -t /tmp/baize_s1*.log 2>/dev/null | head -1); echo "FILE=$f"
+grep -oE 'iteration +[0-9]+/ *700000' "$f" 2>/dev/null | tail -3
+tail -2 "$f" 2>/dev/null | cut -c1-170
+echo "== C. shim/cursor evidence in log =="
+grep -iE 'cursor|offset' "$f" 2>/dev/null | tail -8 | cut -c1-200
+echo "== D. cursor json (correct path) =="
+ls -l doc/BaiZe-ISEDA2027/run/data/blendswitch/ 2>/dev/null | head -8
+head -c 800 doc/BaiZe-ISEDA2027/run/data/blendswitch/cursor_offsets_350k_9src.json 2>/dev/null; echo
+echo "== E. audit script =="
+ls -l doc/BaiZe-ISEDA2027/run/data/blendswitch/s2_overlap_audit.py 2>/dev/null
+grep -nE 'def |doc_id|hash|dataset_sample_index|dataset_index|cursor|offset|shuffle|overlap' doc/BaiZe-ISEDA2027/run/data/blendswitch/s2_overlap_audit.py 2>/dev/null | head -30 | cut -c1-150
+echo "== F. audit run log =="
+ls -lt /tmp/*audit* /tmp/*r3* 2>/dev/null | head -4
+echo "== G. ckpt =="
+find /nas_train/app.e0031982/code/baize-llm -maxdepth 3 -name 'iter_0*' -type d 2>/dev/null | sort -t_ -k2 -n | tail -5
+echo "== H. newest ckpt pointer anywhere =="
+grep -rl '350000\|404000' --include='latest_checkpointed_iteration.txt' /nas_train/app.e0031982/code/baize-llm 2>/dev/null | head -3 | while read x; do echo "$x -> $(cat "$x")"; done
+echo "=== DONE | $(date '+%F %T') ==="
+```
+
+**输出**
+```
+[0] host=whag0pgpuap12 date=2026-12-06 19:11:13
+== A. logs by mtime ==
+-rw-r----- 1 app.e0031982 app.adm 182184 Dec  6 19:10 /tmp/baize_s1_baize2b_master.log
+-rw-r----- 1 app.e0031982 app.adm 119687 Dec  6 19:07 /tmp/baize_s1_baize2b_worker.log
+-rw-r----- 1 app.e0031982 app.adm 119687 Dec  6 19:07 /tmp/baize_s1_baize2b_worker.log
+-rw-r----- 1 app.e0031982 app.adm   3395 Dec  6 19:06 /tmp/baize_s1_baize2b_launch.log
+-rw-r----- 1 app.e0031982 app.adm   2196 Dec  6 19:06 /tmp/baize_s1_baize2b.log
+== B. newest log tail ==
+FILE=/tmp/baize_s1_baize2b_master.log
+INFO:megatron.core.datasets.indexed_dataset:> total number of documents: 146854844
+INFO:megatron.core.datasets.gpt_dataset:Build and save the GPTDataset train indices
+== C. shim/cursor evidence in log ==
+== D. cursor json (correct path) ==
+total 676
+-rw-r----- 1 app.e0031982 app.adm  4028 Dec  5 19:55 auto_deploy_5src.sh
+-rw-r----- 1 app.e0031982 app.adm  4416 Dec  5 22:00 auto_deploy_5src_v2.sh
+-rw-r----- 1 app.e0031982 app.adm  3260 Dec  4 13:41 auto_deploy_wrapper.sh
+-rw-r--r-- 1 app.e0031982 app.adm 43650 Nov 26 14:51 blend_hotswitch.patch
+-rw-r--r-- 1 app.e0031982 app.adm 17966 Nov 26 14:49 blend_switcher.py
+-rw-r--r-- 1 app.e0031982 app.adm  9762 Nov 27 09:25 compute_cursor_offsets.py
+-rw-r--r-- 1 app.e0031982 app.adm  1138 Dec  6 13:45 cursor_offsets_350k_9src.json
+{
+  "description": "S2 9-source zero-overlap cursor offsets (Option C: un-merge shared + cursor offsets)",
+  "s1_source_keys": [
+    "en_v1_4",
+    "ufw_l1_en_hq",
+    "ufw_zh",
+    "math_l1",
+    "math_l3",
+    "code_l2",
+    "code_l3"
+  ],
+  "s1_consumed_per_source_original": [
+    58240000,
+    4480000,
+    3584000,
+    4480000,
+    1792000,
+    13440000,
+    3584000
+  ],
+  "s1_weights": [
+    0.65,
+    0.05,
+    0.04,
+    0.05,
+    0.02,
+    0.15,
+    0.04
+  ],
+  "s2_source_keys": [
+    "en_v1_4",
+    "ufw_l1_en_hq",
+    "ufw_zh",
+    "code_l2",
+    "code_l3",
+    "stackv3_filt",
+    "math_l1",
+    "math_l3",
+    "math_new_combined"
+  ],
+  "s2_weights": [
+    0.35,
+    0.03,
+    0.02,
+    0.164,
+    0.05,
+    0.186,
+    0.045,
+    0.021,
+    0.134
+  ],
+  "shared_source_mask": [
+    tru
+== E. audit script ==
+-rw-r----- 1 app.e0031982 app.adm 13145 Dec  6 18:42 doc/BaiZe-ISEDA2027/run/data/blendswitch/s2_overlap_audit.py
+3:s2_overlap_audit.py — S2 vs S1 zero-overlap audit (Gate 2)
+5:Verifies that the 9-source zero-overlap S2 configuration has 0% document overlap
+7:  1. Structural verification (cursor offsets match S1 consumed, shared dirs match)
+8:  2. Empirical sample test (read shuffle_index.npy, compute S1/S2 doc ID sets, check intersection)
+11:Output: reports/s2_overlap_audit_r{N}.json
+16:def parse_tsv(tsv_path, tok_root="/nas_train/app.e0031982/datasets/baize-data/tokenized"):
+32:def find_shuffle_npy(source_dir, source_key):
+33:    """Find shuffle_index.npy in a source directory."""
+34:    # pre-blend format: <dir>/<key>_pb_sNNN/cache/GPTDataset_indices/*shuffle_index.npy
+37:        os.path.join(source_dir, f"{source_key}_pb_s*", "cache", "GPTDataset_indices", "*shuffle_index.npy"),
+38:        os.path.join(source_dir, f"{source_key}_s*", "cache", "GPTDataset_indices", "*shuffle_index.npy"),
+39:        os.path.join(source_dir, f"{source_key}_train_s*", "cache", "GPTDataset_indices", "*shuffle_index.npy"),
+40:        os.path.join(source_dir, "cache", "GPTDataset_indices", "*shuffle_index.npy"),
+48:def get_total_docs_from_json(source_dir, source_key):
+66:def main():
+67:    parser = argparse.ArgumentParser(description="S2 zero-overlap audit")
+70:    parser.add_argument("--cursor-json", required=True)
+79:    with open(args.cursor_json) as f:
+80:        cursor = json.load(f)
+85:    s2_total_samples = cursor.get("total_consumed_samples", 89600000)
+86:    s1_consumed = dict(zip(cursor["s1_source_keys"], cursor["s1_consumed_per_source_original"]))
+87:    s2_weights = dict(zip(cursor["s2_source_keys"], cursor["s2_weights"]))
+88:    shared_mask = dict(zip(cursor["s2_source_keys"], cursor["shared_source_mask"]))
+89:    s2_consumed = dict(zip(cursor["s2_source_keys"], cursor["consumed_per_source"]))
+101:        "cursor_offsets_match_s1_consumed": True,
+107:    for s in cursor["s2_source_keys"]:
+112:            # Check cursor offset matches S1 consumed
+113:            offset = s2_consumed[s]
+115:            offset_ok = (offset == s1_cons)
+116:            if not offset_ok:
+== F. audit run log ==
+-rw-r--r-- 1 app.e0031982 app.adm 4105 Nov 26 10:08 /tmp/merge_err3.txt
+-rw-r--r-- 1 app.e0031982 app.adm 5860 Nov 23 15:26 /tmp/data_heartbeat_r314.py
+
+/tmp/pymp-_r3ryps9:
+== G. ckpt ==
+== H. newest ckpt pointer anywhere ==
+=== DONE | 2026-12-06 19:11:13 ===
+```
