@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-07 06:0x · r361 · 06:00 时窗）**：作者 **642** 人（编号最大 **642**，本轮 **+3**：Yang You / Takeru Miyato / Yi Ren）· X 已核验 **236**（+0，三人均未读到可核验本人 X 外链，不猜）· 已发信 **292**（本轮 **+3**：#290 Keyulu Xu 补发〔`keyulux@csail.mit.edu`，中文 251 汉字〕/#291 Takeru Miyato〔`takeru.miyato@gmail.com`，日文 280 非空白字〕/#292 Yi Ren〔`rayeren613@gmail.com`，中文 236 汉字〕，`SENT OK 06:03:24 / 06:03:26 / 06:03:29`；今日 **8/12**）· **🆕 退信 +1**：#287 Jungil Kong `henry.k@kakaoenterprise.com`（r360 03:03 发出，收 `550 5.1.1 Mailbox unavailable`，INBOX [90]）⇒ 退信 **20 → 21**，状态改记 `退信` · 实质回信 **10 封 / 9 位作者**（10/292 ≈3.42%；IMAP 只读 INBOX **90**，`SINCE 05-Dec-2026`=18 均已知，**0 新实质回信**）· 未到期 **236 → 238** ⇒ 自动1+退信21+无应答32+未到期238=**292** ✔
 > **当前计数（2026-12-07 03:0x · r360 · 03:00 时窗）**：作者 **639** 人（编号最大 **639**，本轮 **+3**）· X 已核验 **236**（+0）· 已发信 **289**（本轮 **+3**：#287 Jungil Kong〔`henry.k@kakaoenterprise.com`，HiFi-GAN `2010.05646`，B 轨 #674，一作 / Kakao Enterprise，한국어 Hangul 268자，`SENT OK 03:02:59`〕· #288 Peter W. Battaglia〔`peterbattaglia@google.com`，`1806.01261`，B 轨 #675，一作 / DeepMind，英文 187 词，`SENT OK 03:03:02`〕· #289 Christopher Morris〔`christopher.morris@tu-dortmund.de`，`1810.02244`，B 轨 #676，一作 / TU Dortmund，德文问候+英文 159 词，`SENT OK 03:03:04`〕；今日 **5/12**）· 实质回信 **10 封 / 9 位作者**（发出口径 10/289 ≈3.46%；IMAP 只读 INBOX **89**，`SINCE 05-Dec-2026` = **15** 均已知〔[86] Muennighoff 回信 + 营销/CI/账单 + [88]/[89] #285/#286 退信〕⇒ **0 新实质回信、0 新退信**）· 自动 1 · 退信 **20** · 无应答 32 · **未到期 233 → 236** ⇒ 1+20+32+236=**289** ✔ · 本轮新增 3 人（Jungil Kong / Peter W. Battaglia / Christopher Morris）· #285/#286 现行邮箱本轮未查得可用替代（MIT 主页 404/403、DDG 无结果）⇒ 维持 `退信`，不向旧地址重发
 > **当前计数（2026-12-07 00:2x · r359b · 00:00 时窗伪重试 · 退信核对）**：作者 **636** 人（编号最大 **636**，本轮 **+0**）· X 已核验 **236**（+0）· 已发信 **286**（本轮 **+0**，不重发）· **🆕 退信 +2**：#285 `keyulu@mit.edu`（mit.edu 网关 `550 5.4.1 Access denied`）+ #286 `jiaoxiaoqi@hust.edu.cn`（cacter 网关退信），均为 r359 于 00:04 发出、数秒后被退回 ⇒ 状态由 `未到期` 改记 **`退信`** · 实质回信 **10 封 / 9 位作者**（10/286 ≈3.50%；IMAP 只读 INBOX **89**，新增 [88]/[89] 即两封退信，无新实质回信）· **退信 18 → 20** · 无应答 32 · **未到期 235 → 233** ⇒ 实质10+自动1+退信20+无应答32+未到期233=**286** ✔ · 后续：下一轮查 #285/#286 现行主页邮箱各补发 ≤1 次
 > **当前计数（2026-12-07 00:0x · r359 · 00:00 时窗）**：作者 **636** 人（编号最大 **636**）· X 已核验 **236**（本轮 **+0**：Keyulu Xu / Xiaoqi Jiao / Stefanie Jegelka 均未读到可核验本人 X 外链 ⇒ 记「未找到 X」，不猜）· 已发信 **286**（台账 #1–#286；本轮 **+2**：#285 Keyulu Xu 中文正文 280 汉字〔GIN `1810.00826`，B 轨 #671，一作 / MIT，A 级 `keyulu@mit.edu`〔PDF 首页明文〕，`SENT OK 00:04:06`〕· #286 Xiaoqi Jiao 中文正文 259 汉字〔TinyBERT `1909.10351`，B 轨 #673，共同一作 / HUST，A 级 `jiaoxiaoqi@hust.edu.cn`〔PDF 首页明文〕，`SENT OK 00:04:07`〕；今日 **2/12**）· 实质回信 **10 封 / 9 位作者**（发出口径 10/286 ≈3.50%；IMAP 只读 INBOX **87**，`SINCE 05-Dec-2026` = **13** 均已知〔[86] Muennighoff 已记 + 营销/CI/账单〕⇒ **0 新实质回信、0 新退信**；退信 **18**；累计 实质10+自动1+退信18+无应答32+未到期235=286 ✔）· 本轮新增 3 人（Keyulu Xu / Xiaoqi Jiao / Stefanie Jegelka）
@@ -8769,10 +8770,10 @@
 | 姓名 | Keyulu Xu（`语言=中文(判据=拼音姓名族属〔华人〕+ MIT)`） |
 | 机构 | **MIT CSAIL**（GIN 一作；PDF 首页机构与邮箱 `@mit.edu`） |
 | 代表论文 | **How Powerful are Graph Neural Networks?（GIN）**（`1810.00826`，B 轨 #671，一作，ICLR 2019） |
-| 邮箱 | **`keyulu@mit.edu`**（A 级：GIN PDF 首页明文，2026-12-07 实测） |
-| 主页 | 未可靠定位（本轮未抓到可确认主页，不猜） |
+| 邮箱 | **`keyulux@csail.mit.edu`**（A 级：本人主页 `people.csail.mit.edu/keyulux/` 页内明文，2026-12-07 06:0x 实测；⚠️ 旧地址 `keyulu@mit.edu` 于 r359 退信 `550 5.4.1`，r361 改用本地址补发） |
+| 主页 | <https://people.csail.mit.edu/keyulux/>（`HTTP 200` / 13,349 B） |
 | X 账号 | 未找到 X（不猜） |
-| 状态 | **已发信**（#285，中文正文 280 汉字，`SENT OK 2026-12-07 00:04:06`，未到期） |
+| 状态 | **已发信（补发）**（#285 旧址 `keyulu@mit.edu` 退信 → r361 #290 改寄 `keyulux@csail.mit.edu`，中文 251 汉字，`SENT OK 2026-12-07 06:03:24`，未到期） |
 | 备注 | 价值点：WL 表达力 / sum 聚合 / 图级 READOUT → serves **designflow / harness / data**；同论文另有 Weihua Hu / Jure Leskovec / Stefanie Jegelka |
 
 ### 635. Xiaoqi Jiao
@@ -8811,7 +8812,7 @@
 | 邮箱 | **`henry.k@kakaoenterprise.com`**（A 级：HiFi-GAN PDF 首页明文，2026-12-07 实测） |
 | 主页 | 未可靠定位（不猜） |
 | X 账号 | 未找到 X（不猜） |
-| 状态 | **已发信**（#287，한국어 全文 Hangul 268자，`SENT OK`，未到期） |
+| 状态 | **退信**（#287，한국어 268자；`SENT OK 03:03` 后收 `550 5.1.1 Mailbox unavailable henry.k@kakaoenterprise.com`〔r361 检出，INBOX [90]〕；不重发） |
 | 备注 | 价值点：GAN 声码器 / 高保真波形合成 / 逆自回归并行生成 → serves **video（TTS 旁白）/ data**；同论文另有 Jaehyeon Kim / Jaekyoung Bae（只建档不发）。 |
 
 ### 638. Peter W. Battaglia
@@ -8839,3 +8840,43 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **已发信**（#289，德文问候 + 英文正文 159 词，`SENT OK`，未到期） |
 | 备注 | 价值点：图核 / WL 表达力 / 高阶 GNN → serves **designflow / harness**；同论文另有 Ritzert / Fey / Hamilton / Lenssen / Rattan / Grohe（只建档不发）。 |
+
+
+### 640. Yang You
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yang You（`语言=中文(判据=拼音姓名族属〔华人〕+ UC Berkeley；本轮未发信)`） |
+| 机构 | **UC Berkeley**（LARS 一作；论文时；现为 NUS，主页 `comp.nus.edu.sg/~youy/` `200`） |
+| 代表论文 | **Large Batch Training of Convolutional Networks（LARS）**（`1708.03888`，B 轨 #677，一作，arXiv 2017，被引 1,400） |
+| 邮箱 | **`youyang@cs.berkeley.edu`**（B 级风险：LARS PDF 首页明文，⚠️ 论文时地址，现职 NUS 可能停用；未发信） |
+| 主页 | <https://www.comp.nus.edu.sg/~youy/>（`HTTP 200` / 3,767 B；页内未读到明文邮箱） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪**（本轮只建档，不发信；地址为论文时旧址，需先核现行邮箱） |
+| 备注 | 价值点：大 batch 训练 / 逐层自适应学习率缩放 / 训练稳定性 → serves **pretrain / harness**；同论文另有 Igor Gitman / Boris Ginsburg |
+
+### 641. Takeru Miyato
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Takeru Miyato（`语言=日本語(判据=日本姓名族属 Miyato + 日本机构 Preferred Networks)`） |
+| 机构 | **Preferred Networks, Inc.**（Spectral Normalization 一作；PDF 首页机构） |
+| 代表论文 | **Spectral Normalization for Generative Adversarial Networks**（`1802.05957`，B 轨 #678，一作，ICLR 2018，被引 5,975） |
+| 邮箱 | **`takeru.miyato@gmail.com`**（A 级：本人主页 `takerum.github.io` 页内明文，2026-12-07 实测；PDF 首页另有 `miyato@preferred.jp`） |
+| 主页 | <https://takerum.github.io/>（`HTTP 200` / 16,917 B） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **已发信**（#291，日文です・ます 全文 280 非空白字，`SENT OK 2026-12-07 06:03:26`，未到期） |
+| 备注 | 价值点：谱范数 / 判别器 Lipschitz 控制 / GAN 训练稳定化 → serves **vision / pretrain**；同论文另有 Kataoka / Koyama / Yoshida |
+
+### 642. Yi Ren
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yi Ren（`语言=中文(判据=拼音姓名族属〔华人〕+ 浙江大学)`） |
+| 机构 | **浙江大学**（FastSpeech 2 一作；PDF 首页机构） |
+| 代表论文 | **FastSpeech 2: Fast and High-Quality End-to-End Text to Speech**（`2006.04558`，B 轨 #679，一作，ICLR 2021，被引 1,961） |
+| 邮箱 | **`rayeren613@gmail.com`**（A 级：本人主页 `rayeren.github.io` 页内明文，2026-12-07 实测；PDF 首页另有 `rayeren@zju.edu.cn`） |
+| 主页 | <https://rayeren.github.io/>（`HTTP 200` / 39,968 B） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **已发信**（#292，中文 236 汉字，`SENT OK 2026-12-07 06:03:29`，未到期） |
+| 备注 | 价值点：非自回归 TTS / 方差适配器 / teacher-free → serves **video（TTS 旁白）/ data**；同论文另有 Chenxu Hu / Xu Tan / Tao Qin / Sheng Zhao / Zhou Zhao / Tie-Yan Liu |
