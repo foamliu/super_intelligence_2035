@@ -325,13 +325,16 @@ def predict_one(harness: str, inst: dict, workdir: Path, data_dir: Path | None =
 
 
 def is_predicted(harness: str, iid: str) -> bool:
-    """Check if instance already has a valid prediction (checkpoint resume)."""
+    """Check if instance already has a valid prediction (checkpoint resume).
+    Only skip if patch is non-empty — empty-patch predictions (429/infra) must be re-run."""
     f = PRED_DIR / f"{harness}__{iid}.json"
     if not f.exists() or f.stat().st_size < 30:
         return False
     try:
         preds = json.loads(f.read_text())
-        return bool(preds)
+        if not preds:
+            return False
+        return bool(preds[0].get("model_patch", "").strip())
     except Exception:
         return False
 
