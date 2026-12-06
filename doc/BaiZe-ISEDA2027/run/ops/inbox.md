@@ -1,5 +1,35 @@
 # OPS INBOX — 运维下发命令（外部运维编辑，中继只读）
-<!-- RUN_ID: 329 -->## RUN_ID 329 — pretrain loop 日志取证（只读 · .12 · 2026-12-06）
+<!-- RUN_ID: 330 -->## RUN_ID 330 — S2 数据游标取证（只读 · .12/.29 · 2026-12-06）
+
+> 关键问题：350k 切 S2 时 consumed_samples 是否被重置为 0。只读。
+
+```bash
+set -u
+H=$(hostname)
+case "$H" in *ap12*|*ap29*) ;; *) echo "SKIP: RUN 330 仅 .12/.29"; exit 0;; esac
+echo "[0] host=$H date=$(date '+%F %T')"
+for f in /tmp/baize_s1_baize2b_worker.log /tmp/baize_s1_baize2b_master.log; do
+  [ -f "$f" ] || continue
+  echo "== $f lines=$(wc -l < "$f") first_mtime=$(date -r "$f" '+%F %T') =="
+  head -2 "$f" | cut -c1-180
+  echo "-- iter 350001-350006 --"
+  grep -E 'iteration +35000[0-6]' "$f" | head -6 | cut -c1-200
+  echo "-- iter 403665-403670 --"
+  grep -E 'iteration +40366[5-9]|iteration +403670' "$f" | tail -3 | cut -c1-200
+done
+echo "== cursor offsets 日志计数 =="
+grep -c 'Applying cursor offsets' /tmp/baize_s1_baize2b_master.log /tmp/baize_s1_baize2b_worker.log 2>/dev/null || true
+echo "== 启动/resume 日志 =="
+for f in /tmp/baize_s1_baize2b.log /tmp/baize_s2_pure_launch.log /tmp/baize_s1_5src.log; do
+  [ -f "$f" ] || continue
+  echo "-- $f mtime=$(date -r "$f" '+%F %T') --"
+  grep -nE 'consumed|current_iteration|resume|rerun_state_machine' "$f" 2>/dev/null | tail -8 | cut -c1-200
+done
+echo "== 历史日志/备份 =="
+ls -lt /tmp/*350* /tmp/*s2* /tmp/*baize*.log 2>/dev/null | head -10
+echo "=== DONE 330 | $(date '+%F %T') ==="
+```
+## RUN_ID 329 — pretrain loop 日志取证（只读 · .12 · 2026-12-06）
 
 ```bash
 set -u
