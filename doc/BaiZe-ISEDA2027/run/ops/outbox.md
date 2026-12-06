@@ -7960,3 +7960,66 @@ echo "=== DONE 337 | $(date '+%F %T') ==="
 ```
 SKIP: RUN 337 仅 .12
 ```
+
+---
+
+## RUN_ID 337 · 2026-12-06 14:30:35 · host=`whag0pgpuap12` · exit=0
+
+**命令**
+```bash
+set -u
+case "$(hostname)" in *ap12*) ;; *) echo "SKIP: RUN 337 仅 .12"; exit 0;; esac
+echo "[0] host=$(hostname) date=$(date '+%F %T')"
+echo "== A. data agent =="
+ps -eo pid,etime,cmd | grep 'opencode run' | grep 'BAIZE_DATA_TASK' | grep -v grep | cut -c1-120 || echo "  data agent gone"
+echo "== B. data 答案日志尾 =="
+for f in $(ls -t /tmp/data_answer_*.log 2>/dev/null | head -1); do echo "-- $f $(stat -c %s "$f")B mtime=$(date -r "$f" '+%F %T') --"; tail -20 "$f" | cut -c1-190; done
+echo "== C. pretrain agent =="
+ps -eo pid,etime,cmd | grep 'opencode run' | grep 'BAIZE_PRETRAIN_2B_TASK' | grep -v grep | cut -c1-120 || echo "  pretrain agent gone"
+echo "== D. pretrain loop 尾 =="
+tail -8 /tmp/baize_pretrain_loop.log | cut -c1-190
+echo "== E. 最新 MEMORY/git =="
+cd /nas_train/app.e0031982/code/super_intelligence_2035 && git log -1 --format='%h %ad %s' --date=iso
+echo "=== DONE 337 | $(date '+%F %T') ==="
+```
+
+**输出**
+```
+[0] host=whag0pgpuap12 date=2026-12-06 14:30:35
+== A. data agent ==
+== B. data 答案日志尾 ==
+-- /tmp/data_answer_140338.log 31431B mtime=2026-12-06 14:09:28 --
+[✓] Write report_s2_zero_overlap_plan_zh.html (Chinese single-file, 0 external links)
+[✓] Update MEMORY_DATA.md top with answer summary
+[✓] Git commit + push
+[0m
+已完成。两个文件已落盘并 push：
+
+- `MEMORY_DATA.md` 顶部 — 用户令原文 + 方案回答摘要
+- `reports/report_s2_zero_overlap_plan_zh.html` — 中文单文件 HTML 报告（0 外链 0 script）
+
+**核心回答：能做。** 报告覆盖了：
+
+1. **「排除 S1 已训数据」难在哪** — S1 消费的是 shuffle 后的前 N 个文档（不是文件前 N 个），需读 `shuffle_index.npy` 缓存算出已消费文档 ID。两条
+
+2. **之前为什么没做到** — cursor offsets 从未在生产部署（env 为空）+ merge 破坏 key 匹配 → 53.7% 重叠。不是技术不可行，是部署失败。
+
+3. **方案** — 7 共享源用 `pre-blend/` 同目录（同 seed → 同 shuffle → cursor offset 跳过 S1 已消费 → 零重叠）+ 2 新源（天然零重叠）= 0% 重叠。
+
+4. **成本** — 重跑 52k 步（~4.5 天）+ data 侧 ~1 小时。**风险** — 9 源 ~856GB Anon（≤2TB ✅）、cursor offsets 生产首次使用（冒烟验证日志）。
+
+按用户令，merge/部署/改训练等一律暂停，等用户新令。
+== C. pretrain agent ==
+== D. pretrain loop 尾 ==
+ .../benchmark/designflow/live_eval_changes.tsv       |  1 +
+ 3 files changed, 23 insertions(+), 3 deletions(-)
+Applied autostash.
+[push] pull --rebase OK.
+[push] nothing of ours to commit.
+Everything up-to-date
+[push] push OK.
+[loop] 2026-12-06 14:30:27 WAITING=1 (async task running) → sleep 120s
+== E. 最新 MEMORY/git ==
+eeb1977456 2026-12-06 14:30:31 +0800 baize-ops-relay: result @ 2026-12-06 14:30:31
+=== DONE 337 | 2026-12-06 14:30:35 ===
+```
