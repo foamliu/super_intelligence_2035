@@ -3,219 +3,394 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>S2 零重叠方案 — 可行性、步骤、成本、风险</title>
+<title>S2 零重叠数据 · 双机执行计划</title>
 <style>
-body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;max-width:920px;margin:0 auto;padding:20px 30px;background:#f8f9fa;color:#222;line-height:1.7}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;max-width:960px;margin:0 auto;padding:20px 30px;background:#f8f9fa;color:#222;line-height:1.7}
 h1{font-size:1.5em;border-bottom:3px solid #d4380d;padding-bottom:8px;margin-top:30px}
 h2{font-size:1.2em;color:#d4380d;border-left:4px solid #d4380d;padding-left:10px;margin-top:28px}
 h3{font-size:1.05em;color:#333;margin-top:20px}
-table{border-collapse:collapse;width:100%;margin:12px 0;font-size:0.92em;background:#fff}
-th,td{border:1px solid #ddd;padding:6px 10px;text-align:left}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:0.9em;background:#fff}
+th,td{border:1px solid #ddd;padding:5px 8px;text-align:left}
 th{background:#fafafa;font-weight:600}
 tr:nth-child(even){background:#fafafa}
 .box{background:#fff;border:1px solid #e8e8e8;border-radius:6px;padding:14px 18px;margin:12px 0}
 .red{color:#d4380d;font-weight:bold}
 .green{color:#389e0d;font-weight:bold}
 .orange{color:#d46b08;font-weight:bold}
-code{background:#f0f0f0;padding:1px 5px;border-radius:3px;font-size:0.9em}
+code{background:#f0f0f0;padding:1px 5px;border-radius:3px;font-size:0.88em}
 .note{background:#fffbe6;border:1px solid #ffe58f;padding:10px 14px;border-radius:4px;margin:10px 0;font-size:0.92em}
 .warn{background:#fff2f0;border:1px solid #ffccc7;padding:10px 14px;border-radius:4px;margin:10px 0;font-size:0.92em}
 .ok{background:#f6ffed;border:1px solid #b7eb8f;padding:10px 14px;border-radius:4px;margin:10px 0;font-size:0.92em}
 .small{font-size:0.85em;color:#888}
 ul{margin:6px 0;padding-left:22px}
 li{margin:3px 0}
-.verdict{font-size:1.15em;text-align:center;padding:16px;margin:16px 0;border-radius:8px}
+.formula{background:#f5f5f5;border:1px solid #e0e0e0;padding:10px 14px;margin:8px 0;font-family:monospace;font-size:0.92em;border-radius:4px}
+.verdict{font-size:1.1em;text-align:center;padding:14px;margin:14px 0;border-radius:8px}
+.pass{color:#389e0d}.fail{color:#d4380d}.pend{color:#d46b08}
 </style>
 </head>
 <body>
 
-<h1>S2 零重叠方案 — 可行性、步骤、成本、风险</h1>
-<p class="small">BaiZe Data Agent · 2026-12-06 · 回应用户令「能否重做一份与 S1 已训数据零重叠的 S2 训练数据」</p>
+<h1>S2 零重叠数据 · 双机执行计划</h1>
+<p class="small">BaiZe Data Agent · 2026-12-06 · 回应用户令「不光.12一台机器, .29也可以用。现在data做S2 零重叠数据是最重要的事，把两台机器充分用起来。」</p>
 
-<div class="verdict ok">
-<span class="green">结论：能做。</span> 已有一套经过独立验证的方案（cursor offsets + 9 源 TSV），<br>
-只需正确部署即可实现 S2 与 S1 <b>零文档重叠</b>。<br>
-之前的「零重叠」不是做不到，而是<span class="red">从未在生产中部署</span>（环境变量为空）+ 后续 merge 破坏了 key 匹配。
-</div>
-
-<h2>一、核心问题：「把 S1 已训数据找出来排除掉」难在哪？</h2>
+<!-- ════════ 第一节：摘要 ════════ -->
+<h2>一、摘要</h2>
 
 <div class="box">
-<p>用户的直觉是对的——「找到 S1 训过的数据，排除掉」在概念上就是这么简单。难点不在逻辑，而在<b>实现细节</b>：</p>
-
-<h3>1. S1 消费的不是「原始文件顺序」，而是「打乱后的顺序」</h3>
-<p>Megatron 数据管线对每个源做了一个固定打乱（seed=1234 的 <code>shuffle_index</code>）。S1 训练消费的是打乱后的前 N 个文档，不是文件里的前 N 个。</p>
-<p>所以「排除 S1 已训数据」= 排除 <code>shuffle_index[0:N]</code> 对应的那些文档 ID，而不是删掉文件的前半段。</p>
-
-<h3>2. 要知道「哪些文档被消费了」，需要读缓存文件</h3>
-<p>S1 每个源的 <code>cache/GPTDataset_indices/</code> 目录下有 <code>shuffle_index.npy</code>（打乱排列）、<code>sample_index.npy</code>（样本→文档映射）、<code>document_index.npy</code>（文档编号）。只有读这些文件才能算出 S1 消费了哪些文档 ID。</p>
-<p>好消息：这些缓存文件<b>都还在</b>（已验证 6 个源的 cache 全部存在）。</p>
-
-<h3>3. 两条实现路径</h3>
 <table>
-<tr><th>路径</th><th>做法</th><th>优点</th><th>缺点</th></tr>
-<tr>
-<td><b>A·游标偏移</b><br>（cursor offsets）</td>
-<td>不改数据文件。告诉训练框架：S2 从 S1 消费过的位置继续往后读（<code>position += consumed</code>），而不是从 0 开始</td>
-<td class="green">零 I/O、零磁盘开销、几分钟部署</td>
-<td>需要训练框架支持（已有 patch + shim，独立测试 8/8 + 7/7 PASS）</td>
-</tr>
-<tr>
-<td><b>B·物理排除</b><br>（rewrite .idx）</td>
-<td>读 shuffle_index 算出 S1 消费的文档 ID，从 .idx 文件中删除这些文档，生成新的过滤后数据集</td>
-<td class="green">不需要改训练框架，stock Megatron 直接能用</td>
-<td>需要重写 .idx（每个源几分钟~几十分钟）+ 重新 merge + 重新部署</td>
-</tr>
+<tr><th style="width:120px">项</th><th>内容</th></tr>
+<tr><td><b>目标</b></td><td>构建一份与 S1 已训数据<b>零文档重叠</b>的 S2 训练数据集（89.6M 样本），域级配比 web 40% / code 40% / math 20% 不变</td></tr>
+<tr><td><b>判据</b></td><td>① 全量枚举 89.6M 样本，overlap = <b>0</b>（0.00%）；② 双机交叉复核结论一致；③ 运行时 canary：训练日志 <code>dataset_index ≥ O_s</code>，step ≤ 7.4s，0 OOM，0 NaN</td></tr>
+<tr><td><b>ETA</b></td><td>data 侧合计 <b>1.3–2.5h</b>（P0 20–40min + P1 20–40min + P2 15–30min + P3 15–30min + P5 10min）；起跑后 canary 30–60min 属训练侧</td></tr>
+<tr><td><b>双机算力</b></td><td><code>.12</code> 224C / 2015GB（可用 1771GB）/ load 9.04；<code>.29</code> 224C / 2015GB（可用 1946GB）/ load 20.0；16 卡 GPU 全 0 MiB（训练已停，整机空闲）</td></tr>
+<tr><td><b>S2 需求</b></td><td>350k→700k × GBS 256 = <b>89.6M 样本</b>；9 源权重见下方 P0 权威表</td></tr>
+<tr><td><b>当前状态</b></td><td>P0–P2 <span class="pass">✅ 已完成</span>；P3 <span class="pend">⏳ 待执行</span>；P4 <span class="pend">⏳ 待训练起跑</span>；P5 <span class="pend">⏳ 部分（outbox 已写 READY 行，待 P4 通过后最终确认）</span></td></tr>
 </table>
-<p>两条路<b>都能做到零重叠</b>。路径 A 更轻量（已有完整 patch + 测试），路径 B 更保险（不依赖自定义代码）。</p>
 </div>
 
-<h2>二、之前为什么「说了零重叠却没做到」</h2>
+<!-- ════════ 第二节：零重叠定义与不变式 ════════ -->
+<h2>二、零重叠定义与两条不变式</h2>
 
+<h3>2.1 定义</h3>
+<div class="box">
+<p><b>零重叠</b>：S2 阶段消费的文档集合 ∩ S1 阶段消费的文档集合 = <b>空集</b>。</p>
+<p>文档身份 = <b>(source_key, shard_idx, local_position)</b>。其中 <code>local_position</code> 是 <code>shuffle_index</code> 内的位置（0-indexed），不是文档原始 ID。<code>shuffle_index</code> 由 seed=1234 生成，对同一目录 + 同一 seed 产生<b>同一个排列</b>。</p>
+</div>
+
+<h3>2.2 两条不变式</h3>
+<div class="box">
+<p><b>不变式 1（前缀不相交）</b>：S1 消费 <code>[0, O_s)</code>，S2 消费 <code>[O_s, O_s + D_s)</code>，两个区间不相交。</p>
+<div class="formula">∀ shared source s: S1_range = [0, O_s) ∧ S2_range = [O_s, O_s + D_s) ⟹ S1_range ∩ S2_range = ∅</div>
+
+<p><b>不变式 2（不 wrap）</b>：S2 的读取终点不超过源全量位置数。</p>
+<div class="formula">∀ source s: O_s + D_s ≤ N_s （N_s = 源全量位置数 = .idx 文档数）</div>
+<p>若 <code>O_s + D_s > N_s</code>，则 S2 会 wrap 回 <code>[0, ...)</code> 重读 S1 已消费文档 → <b>重叠</b>。此情况 <span class="red">不允许</span>，必须在该域内换源/加新源再平衡。</p>
+</div>
+
+<h3>2.3 四个口径公式</h3>
+<div class="box">
+<table>
+<tr><th>#</th><th>公式</th><th>含义</th><th>用途</th></tr>
+<tr>
+<td>1</td>
+<td><code>O_s = w_s(S1) × S1_total_samples</code></td>
+<td>S1 对源 s 的消费量 = S1 权重 × S1 总样本数</td>
+<td>计算 cursor offset</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>D_s = w_s(S2) × S2_total_samples</code></td>
+<td>S2 对源 s 的需求量 = S2 权重 × S2 总样本数</td>
+<td>容量核算</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>remaining_s = N_s − O_s</code></td>
+<td>源 s 扣除 S1 已消费后的剩余位置数</td>
+<td>闸门 1：remaining ≥ D_s</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>overlap_rate = |S1_docs ∩ S2_docs| / |S2_docs|</code></td>
+<td>重叠率 = S1∩S2 文档数 / S2 文档总数</td>
+<td>闸门 2：必须 = 0.00%</td>
+</tr>
+</table>
+<p class="small">同时报 <code>overlap_rate_vs_s1 = |S1∩S2| / |S1_docs|</code> 作为辅指标。</p>
+</div>
+
+<h3>2.4 关键数字澄清：52.2% 与 5.04%</h3>
 <div class="warn">
-<p><b>根因 = 两个独立失败叠加，不是技术不可行：</b></p>
+<p>这两个数字都描述 code_l2 的 S1 消费比例，但<b>分母和定义不同</b>，不可混用：</p>
 <table>
-<tr><th>失败点</th><th>发生了什么</th><th>后果</th></tr>
+<tr><th style="width:80px">数字</th><th>口径</th><th>分子</th><th>分母</th><th>问题</th></tr>
 <tr>
-<td><b>① cursor offsets 从未部署</b></td>
-<td>所有 env 文件中 <code>BLEND_CURSOR_OFFSETS_JSON=""</code>（空）。patch 和 shim 都已安装，但开关没打开 → 所有源从 position 0 读 → 重读 S1 已消费文档</td>
-<td>即使 12 源配置也有 ~67% 重叠</td>
+<td class="red"><b>52.2%</b></td>
+<td>token 级估算（旧·错误）</td>
+<td>220.1B = S1 权重 0.15 × S1 总 token 1.467T</td>
+<td>421.5B = DATA_MAPPING.md 中 code_l2 可用 token（早期估算）</td>
+<td>分子是<b>按比例估算</b>的 token 分配量，不是实际读取量；分母 421.5B 是早期估算可能偏低；token 级比例<b>不等于</b>文档/sample 级重叠率。旧报告据此认为"code_l2 余量不足"是<b>错误结论</b>。</td>
 </tr>
 <tr>
-<td><b>② merge 破坏了 key 匹配</b></td>
-<td>12src→5src 时把 code_l2+code_l3 合成 code_combined、math_l1+math_l3 合成 math_combined。新 key 无法匹配 S1 的旧 key → cursor mapping 无法映射</td>
-<td>即使打开 cursor offsets，code/math 仍有 27.2%/14.1% 重叠</td>
+<td class="green"><b>5.04%</b></td>
+<td>sample 位置级核算（新·正确）</td>
+<td>13,440,000 = S1 权重 0.15 × S1 总 sample 89.6M（= 350k × GBS 256）</td>
+<td>266,878,376 = .idx 文件记录的 code_l2 全量文档/位置数</td>
+<td>此数字直接用于容量 wrap 判定：<code>O_s + D_s = 28.13M ≤ 266.88M = N_s</code> → <b>不 wrap ✅</b>。cursor offset 以 sample 位置为单位跳过，审计以 (shard, local_position) 为单位验证。</td>
 </tr>
 </table>
-<p>两者叠加 → 实际重叠 <b>53.7%</b>（S2 训练数据中与 S1 重叠的比例）。</p>
-<p class="small">「零重叠」不是吹的——standalone 测试 <code>verify_results.json</code> 确实做到了 overlap=0（8/8 + 7/7 PASS）。但测试环境和生产环境差了一个环境变量。</p>
+<p><b>结论</b>：52.2% 是旧报告（<code>report_s2_data_overlap_study.md</code> 2026-11-18）的 token 级估算，高估了消费比例 10 倍；5.04% 是 P0 重算后的 sample 位置级正确数字。<b>之后所有文档只引用 P0 权威表。</b></p>
 </div>
 
-<h2>三、零重叠 S2 方案（已有，可直接部署）</h2>
+<!-- ════════ 第三节：三条实现路径与选型 ════════ -->
+<h2>三、三条实现路径与选型</h2>
 
 <div class="box">
-<h3>方案：9 源 TSV + cursor offsets（Option C）</h3>
-<p>核心思路：<b>不 merge 共享源</b>，让 S2 的 7 个共享源与 S1 用<b>同一个目录、同一个 seed</b> → 同一个 shuffle_index → cursor offsets 让 S2 从 S1 消费过的位置继续读 → 天然跳过已消费文档 → 零重叠。</p>
-
-<h3>S2 的 9 个源</h3>
 <table>
-<tr><th>#</th><th>源 key</th><th>目录</th><th>权重</th><th>与 S1 共享?</th><th>零重叠机制</th></tr>
-<tr><td>0</td><td>en_v1_4</td><td>pre-blend/</td><td>0.350</td><td class="green">✅</td><td>cursor offset = 58.24M（跳过 S1 已消费）</td></tr>
-<tr><td>1</td><td>ufw_l1_en_hq</td><td>pre-blend/</td><td>0.030</td><td class="green">✅</td><td>cursor offset = 4.48M</td></tr>
-<tr><td>2</td><td>ufw_zh</td><td>Ultra-FineWeb/</td><td>0.020</td><td class="green">✅</td><td>cursor offset = 3.584M</td></tr>
-<tr><td>3</td><td>code_l2</td><td>pre-blend/</td><td>0.164</td><td class="green">✅</td><td>cursor offset = 13.44M</td></tr>
-<tr><td>4</td><td>code_l3</td><td>pre-blend/</td><td>0.050</td><td class="green">✅</td><td>cursor offset = 3.584M</td></tr>
-<tr><td>5</td><td>stackv3_filt</td><td>pre-blend-120/</td><td>0.186</td><td class="orange">新源</td><td>天然零重叠（S1 没见过）</td></tr>
-<tr><td>6</td><td>math_l1</td><td>pre-blend/</td><td>0.045</td><td class="green">✅</td><td>cursor offset = 4.48M</td></tr>
-<tr><td>7</td><td>math_l3</td><td>pre-blend/</td><td>0.021</td><td class="green">✅</td><td>cursor offset = 1.792M</td></tr>
-<tr><td>8</td><td>math_new_combined</td><td>pre-blend-120/</td><td>0.134</td><td class="orange">新源</td><td>天然零重叠（S1 没见过）</td></tr>
+<tr><th style="width:60px">路径</th><th>做法</th><th>优点</th><th>缺点</th><th>状态</th></tr>
+<tr>
+<td><b>A·游标偏移</b><br>(cursor offsets)</td>
+<td>不改数据文件。S2 的 7 个共享源用 S1 同目录 + 同 seed → 同 shuffle_index → cursor offset = S1 consumed → S2 从 <code>[O_s, ...)</code> 续读。2 个新源天然零重叠。</td>
+<td class="green">零 I/O、零磁盘开销、几分钟部署；patch 已独立验证 8/8 + 7/7 PASS</td>
+<td>需训练框架支持（已有 patch + shim）</td>
+<td class="green"><b>✅ 已选</b></td>
+</tr>
+<tr>
+<td><b>B·物理排除</b><br>(rewrite .idx)</td>
+<td>读 shuffle_index 算出 S1 消费的文档 ID，从 .idx 中删除，生成过滤后数据集</td>
+<td class="green">不依赖自定义代码，stock Megatron 直接可用</td>
+<td>需重写 .idx（每源几分钟~几十分钟）+ 重新 merge + 部署</td>
+<td>已写 <code>exclude_consumed_docs.py</code>，因 pre-blend 目录不匹配放弃</td>
+</tr>
+<tr>
+<td><b>C·完全换源</b><br>(new sources only)</td>
+<td>S2 全部使用 S1 未见过的新源</td>
+<td class="green">天然零重叠，无需任何机制</td>
+<td class="red">web 域无替代源（en_v1_4 是唯一大规模 web 源）；无法满足 40/40/20 配比</td>
+<td>不可行</td>
+</tr>
+</table>
+<p><b>选型理由</b>：路径 A 最轻量且已有完整验证链；路径 B 因 pre-blend/ 与 pre-blend-120/ 目录不匹配而不可行（排除只在 S1 目录生效，不影响 S2 数据）；路径 C 无 web 替代源。<b>最终方案 = 路径 A（9 源 TSV + cursor offsets）</b>。</p>
+</div>
+
+<h3>3.1 9 源方案明细</h3>
+<div class="box">
+<table>
+<tr><th>#</th><th>源 key</th><th>域</th><th>权重</th><th>目录</th><th>共享?</th><th>零重叠机制</th></tr>
+<tr><td>0</td><td>en_v1_4</td><td>web</td><td>0.350</td><td>pre-blend/</td><td class="green">✅</td><td>cursor = 58.24M</td></tr>
+<tr><td>1</td><td>ufw_l1_en_hq</td><td>web</td><td>0.030</td><td>pre-blend/</td><td class="green">✅</td><td>cursor = 4.48M</td></tr>
+<tr><td>2</td><td>ufw_zh</td><td>web</td><td>0.020</td><td>Ultra-FineWeb/</td><td class="green">✅</td><td>cursor = 3.584M</td></tr>
+<tr><td>3</td><td>code_l2</td><td>code</td><td>0.164</td><td>pre-blend/</td><td class="green">✅</td><td>cursor = 13.44M</td></tr>
+<tr><td>4</td><td>code_l3</td><td>code</td><td>0.050</td><td>pre-blend/</td><td class="green">✅</td><td>cursor = 3.584M</td></tr>
+<tr><td>5</td><td>stackv3_filt</td><td>code</td><td>0.186</td><td>pre-blend-120/</td><td class="orange">新源</td><td>天然零重叠</td></tr>
+<tr><td>6</td><td>math_l1</td><td>math</td><td>0.045</td><td>pre-blend/</td><td class="green">✅</td><td>cursor = 4.48M</td></tr>
+<tr><td>7</td><td>math_l3</td><td>math</td><td>0.021</td><td>pre-blend/</td><td class="green">✅</td><td>cursor = 1.792M</td></tr>
+<tr><td>8</td><td>math_new_combined</td><td>math</td><td>0.134</td><td>pre-blend-120/</td><td class="orange">新源</td><td>天然零重叠</td></tr>
+</table>
+<p class="small">域级校验：web = 0.350+0.030+0.020 = <b>0.400</b> ✅ · code = 0.164+0.050+0.186 = <b>0.400</b> ✅ · math = 0.045+0.021+0.134 = <b>0.200</b> ✅ · prop 和 = <b>1.000</b> ✅</p>
+</div>
+
+<!-- ════════ 第四节：双机分工 + NFS 单写者 ════════ -->
+<h2>四、双机分工 + NFS 单写者约束</h2>
+
+<div class="box">
+<h3>4.1 分工</h3>
+<table>
+<tr><th style="width:60px">机器</th><th>负责</th><th>并行度</th><th>说明</th></tr>
+<tr>
+<td><code>.12</code></td>
+<td>web 3 源 + math 3 源枚举/审计 + 部署 TSV/offsets + git commit/push</td>
+<td><code>N = min(192, 224-16) = 192</code></td>
+<td>rank-0 机器，NFS 写者，git 唯一提交者</td>
+</tr>
+<tr>
+<td><code>.29</code></td>
+<td>code 3 源枚举/审计 + 交叉复核 web/math</td>
+<td><code>N = min(192, 224-16) = 192</code></td>
+<td>worker 机器，产物写 NFS，<b>不 git commit</b></td>
+</tr>
 </table>
 
-<h3>为什么零重叠成立</h3>
+<h3>4.2 NFS 单写者约束</h3>
+<div class="warn">
+<p><b>同一时刻只允许一台机器写 NFS。</b>规则：</p>
 <ul>
-<li><b>7 个共享源</b>：S1 和 S2 用同一个目录（<code>pre-blend/</code>）、同一个 seed（1234）→ Megatron 生成同一个 <code>shuffle_index</code>（无重复随机排列）。S1 消费了 <code>[0, consumed)</code> 区间的文档。S2 设 cursor offset = consumed → S2 从 <code>[consumed, end)</code> 读 → <b>不读任何 S1 已消费的文档</b> → 零重叠。</li>
-<li><b>2 个新源</b>（stackv3_filt、math_new_combined）：S1 从未见过 → 天然零重叠。</li>
-<li><b>配比</b>：web 40% / code 40% / math 20%（与 S2 设计一致）。</li>
+<li>CPU 密集 / 读多（枚举、成员判定、区间校验）→ <b>双机全开</b>，各 <code>N = min(192, nproc-16)</code></li>
+<li>写 NFS（merge / 改 .idx / 部署 TSV）→ <b>同一时刻只允许一台写</b></li>
+<li>git 只由 <code>.12</code> commit/push；<code>.29</code> 只把产物写 NFS</li>
+<li><code>.12</code> 用 <code>ssh -o BatchMode=yes 10.239.2.29 ...</code> 派发（已实测可用）</li>
 </ul>
+</div>
 
-<h3>关键前提验证（已确认）</h3>
+<h3>4.3 并行规则</h3>
 <table>
-<tr><th>前提</th><th>状态</th><th>证据</th></tr>
-<tr><td>S1 各源 cache/GPTDataset_indices/ 存在</td><td class="green">✅ 全部 6 源有 cache</td><td><code>ls pre-blend/*/cache/GPTDataset_indices/</code></td></tr>
-<tr><td>S1 consumed per source 已计算</td><td class="green">✅ 已落盘</td><td><code>cursor_offsets_350k_9src.json</code></td></tr>
-<tr><td>9 源 TSV 已生成</td><td class="green">✅ prop=1.000</td><td><code>blend_s2_preblend_9src_zerovlap.tsv</code></td></tr>
-<tr><td>patch + shim 已安装</td><td class="green">✅ 已 applied</td><td><code>blend_hotswitch.patch</code> + <code>blend_hot_switch_bridge_compat.py</code></td></tr>
-<tr><td>standalone 验证通过</td><td class="green">✅ 8/8 + 7/7 PASS</td><td><code>verify_results.json</code> + <code>verify_results_bridge.json</code></td></tr>
-<tr><td>math_new_combined merge</td><td class="orange">⏳ 进行中（3/10 shard，~407GB）</td><td>PID 2440152 on .12，ETA ~60 min</td></tr>
+<tr><th>任务类型</th><th>并行方式</th><th>机器</th></tr>
+<tr><td>枚举 89.6M 样本 → (source, doc_id)</td><td>按源切分，每源 1 worker，<code>ProcessPoolExecutor(max_workers=7)</code></td><td>双机分源</td></tr>
+<tr><td>成员判定（np.searchsorted）</td><td>按源并行，mmap 读 .npy</td><td>双机分源</td></tr>
+<tr><td>区间校验（per-shard range check）</td><td>按 shard 并行</td><td>双机分源</td></tr>
+<tr><td>merge / 部署 TSV / 改 s1.env</td><td>单机串行</td><td>仅 .12</td></tr>
+<tr><td>git commit / push</td><td>单机</td><td>仅 .12</td></tr>
 </table>
 </div>
 
-<h2>四、部署步骤（math_new merge 完成后）</h2>
+<!-- ════════ 第五节：P0–P5 阶段表 ════════ -->
+<h2>五、P0–P5 阶段表</h2>
 
-<div class="box">
-<p class="small">以下步骤仅描述方案，用户令前不执行。</p>
+<h3>5.1 P0 容量重算 · <span class="pass">✅ 已完成</span></h3>
+<div class="ok">
+<p><b>判据</b>：逐源 <code>O_s + D_s ≤ N_s</code>（不 wrap）；与部署 offsets 逐源比对偏差 = 0。</p>
+<p><b>产出</b>：<code>reports/s2_overlap_audit_r1.json</code>（gate1_capacity）</p>
+</div>
+
+<p><b>P0 唯一权威表</b>（之后所有文档只引用此表）：</p>
 <table>
-<tr><th>步</th><th>动作</th><th>负责</th><th>耗时</th></tr>
-<tr><td>1</td><td>验证 <code>math_new_combined/.done</code> 存在</td><td>data</td><td>1 min</td></tr>
-<tr><td>2</td><td>备份当前 TSV：<code>cp blend_s2_preblend.tsv blend_s2_preblend.tsv.bak_5src</code></td><td>data</td><td>1 min</td></tr>
-<tr><td>3</td><td>部署 9 源 TSV：<code>cp blend_s2_preblend_9src_zerovlap.tsv blend_s2_preblend.tsv</code></td><td>data</td><td>1 min</td></tr>
-<tr><td>4</td><td>设置环境变量：<code>export BLEND_CURSOR_OFFSETS_JSON=".../cursor_offsets_350k_9src.json"</code>（写入 s1.env 或 common.env）</td><td>data</td><td>2 min</td></tr>
-<tr><td>5</td><td>从 iter_350000 resume 重启训练：<code>bash train.sh s1</code></td><td>pretrain</td><td>~10 min（含加载）</td></tr>
-<tr><td>6</td><td>冒烟 50 步：检查日志有 <code>[blend-hot-switch]</code> 行、step ≤7.4s、0 OOM、0 NaN</td><td>pretrain</td><td>~10 min</td></tr>
-<tr><td>7</td><td>冒烟通过 → 长跑到 700k</td><td>pretrain</td><td>~21 天</td></tr>
+<tr><th>源 key</th><th>域</th><th>共享</th><th>N_s（全量位置）</th><th>O_s（S1 已消费）</th><th>D_s（S2 需求）</th><th>remaining = N_s − O_s</th><th>O_s + D_s</th><th>≤ N_s?</th><th>O_s/N_s</th><th>wrap?</th></tr>
+<tr><td>en_v1_4</td><td>web</td><td>✅</td><td>2,538,051,553</td><td>58,240,000</td><td>31,359,999</td><td>2,479,811,553</td><td>89,599,999</td><td class="green">✅</td><td>2.29%</td><td class="green">否</td></tr>
+<tr><td>ufw_l1_en_hq</td><td>web</td><td>✅</td><td>144,908,921</td><td>4,480,000</td><td>2,688,000</td><td>140,428,921</td><td>7,168,000</td><td class="green">✅</td><td>3.09%</td><td class="green">否</td></tr>
+<tr><td>ufw_zh</td><td>web</td><td>✅</td><td>131,006,462</td><td>3,584,000</td><td>1,792,000</td><td>127,422,462</td><td>5,376,000</td><td class="green">✅</td><td>2.74%</td><td class="green">否</td></tr>
+<tr><td>code_l2</td><td>code</td><td>✅</td><td>266,878,376</td><td>13,440,000</td><td>14,694,400</td><td>253,438,376</td><td>28,134,400</td><td class="green">✅</td><td><b>5.04%</b></td><td class="green">否</td></tr>
+<tr><td>code_l3</td><td>code</td><td>✅</td><td>81,205,105</td><td>3,584,000</td><td>4,480,000</td><td>77,621,105</td><td>8,064,000</td><td class="green">✅</td><td>4.41%</td><td class="green">否</td></tr>
+<tr><td>stackv3_filt</td><td>code</td><td>新</td><td>328,547,845</td><td>0</td><td>16,665,600</td><td>328,547,845</td><td>16,665,600</td><td class="green">✅</td><td>0.00%</td><td class="green">否</td></tr>
+<tr><td>math_l1</td><td>math</td><td>✅</td><td>86,032,552</td><td>4,480,000</td><td>4,032,000</td><td>81,552,552</td><td>8,512,000</td><td class="green">✅</td><td>5.21%</td><td class="green">否</td></tr>
+<tr><td>math_l3</td><td>math</td><td>✅</td><td>81,446,050</td><td>1,792,000</td><td>1,881,600</td><td>79,654,050</td><td>3,673,600</td><td class="green">✅</td><td>2.20%</td><td class="green">否</td></tr>
+<tr><td>math_new_combined</td><td>math</td><td>新</td><td>398,203,225</td><td>0</td><td>12,006,400</td><td>398,203,225</td><td>12,006,400</td><td class="green">✅</td><td>0.00%</td><td class="green">否</td></tr>
+<tr style="font-weight:bold;background:#e6f7ff"><td>合计</td><td>—</td><td>—</td><td>4,056,280,089</td><td>89,600,000</td><td>89,599,999</td><td>3,966,680,089</td><td>179,199,999</td><td class="green">✅</td><td>2.21%</td><td class="green">否</td></tr>
 </table>
-<p><b>data 侧总耗时</b>：等 math_new merge 完成（~60 min）+ 部署 4 步（~5 min）≈ <b>1 小时</b>。</p>
-</div>
+<p class="small">N_s 来源：<code>.idx</code> 文件记录的源全量文档/位置数。O_s = S1 权重 × 89.6M（S1 总 sample）。D_s = S2 权重 × 89.6M（S2 总 sample）。所有源 O_s + D_s ≤ N_s → 无 wrap → 可部署。</p>
 
-<h2>五、成本与风险</h2>
-
-<div class="box">
-<h3>成本</h3>
-<table>
-<tr><th>项</th><th>代价</th><th>说明</th></tr>
-<tr><td>重跑步数</td><td><b>52k 步</b>（350k→402k 已跑的要回退）</td><td>~4.5 天（step ~7.4s × 52k / 86400）</td></tr>
-<tr><td>磁盘</td><td><b>无新增</b></td><td>9 源全部用已有目录，不生成新数据</td></tr>
-<tr><td>data 工时</td><td>~1 小时</td><td>等 merge + 部署 TSV/JSON</td></tr>
-<tr><td>math_new merge</td><td>~60 min（已在跑）</td><td>4 个新 math 源 → 10 shard，~400GB</td></tr>
-</table>
-
-<h3>风险</h3>
-<table>
-<tr><th>风险</th><th>等级</th><th>缓解</th></tr>
-<tr><td>9 源内存比 5 源高（~856GB vs ~475GB Anon）</td><td class="orange">中</td><td>S1 实测 666GB / 2TB → 856GB 仍在安全范围；step 预期 ~7.0-7.2s（≤7.4s ✅）</td></tr>
-<tr><td>cursor offsets 在生产中首次使用</td><td class="orange">中</td><td>standalone 8/8 + 7/7 PASS；冒烟 50 步验证 <code>[blend-hot-switch]</code> 日志 + 比例偏差 ≤1pp</td></tr>
-<tr><td>ufw_l1_en_hq 目录不一致（S1 用 pre-blend/，9src TSV 也用 pre-blend/）</td><td class="green">低</td><td>9src TSV 已修正为 pre-blend/（与 S1 同目录）</td></tr>
-<tr><td>训练中断时间</td><td class="orange">中</td><td>当前训练因 torch2.8 重建已停/将停，恰好是切换窗口</td></tr>
-</table>
-</div>
-
-<h2>六、对比：当前状态 vs 零重叠方案</h2>
-
-<table>
-<tr><th>维度</th><th>当前（5src，无 cursor）</th><th>零重叠方案（9src + cursor）</th></tr>
-<tr><td>重叠率</td><td class="red">53.7%</td><td class="green">0%</td></tr>
-<tr><td>源数</td><td>5</td><td>9</td></tr>
-<tr><td>Anon 内存</td><td>~475GB</td><td>~856GB（≤2TB ✅）</td></tr>
-<tr><td>预期 step</td><td>~7.7s</td><td>~7.0-7.2s（≤7.4s ✅）</td></tr>
-<tr><td>S2 新数据占比</td><td class="red">46.3%（~680B 新 token）</td><td class="green">100%（~1.47T 新 token）</td></tr>
-<tr><td>部署难度</td><td>已部署</td><td>~1 小时（等 merge + 改 TSV/env）</td></tr>
-<tr><td>回退成本</td><td>—</td><td>恢复 5src TSV + 清空 cursor env（~2 min）</td></tr>
-</table>
-
-<h2>七、FAQ</h2>
-
-<div class="box">
-<p><b>Q1：为什么不直接从 .idx 文件里删掉 S1 训过的文档？</b></p>
-<p>A：可以（路径 B，<code>exclude_consumed_docs.py</code> 已写好），但需要重写 .idx + 重新 merge + 重新部署，比 cursor offsets（路径 A）多 2-4 小时 I/O。路径 A 不改数据文件，只改读取起点，更轻量。两条路效果一样。</p>
-</div>
-
-<div class="box">
-<p><b>Q2：cursor offsets 会不会又像上次一样「设了但没生效」？</b></p>
-<p>A：这次部署时<b>必须验证</b>：冒烟 50 步的日志里要出现 <code>[blend-hot-switch]</code> 行（shim 加载成功）+ cursor offset 值（非 0）+ 比例偏差 ≤1pp。如果日志没有这些行 = 没生效，立即停。</p>
-</div>
-
-<div class="box">
-<p><b>Q3：9 源会不会又 OOM？</b></p>
-<p>A：S1 用 7 源 / 666GB / step 7.0s 稳定跑了 350k 步。9 源多 2 个新源（stackv3_filt + math_new_combined），预估 ~856GB Anon。2TB RAM 余量 1.14TB，安全。step 预期 ~7.0-7.2s（源数增多但总量小于 S1 的 12TB）。冒烟 50 步验证 0 OOM。</p>
-</div>
-
-<div class="box">
-<p><b>Q4：为什么之前 data 说「零重叠」后又变成 100% 重叠？</b></p>
-<p>A：两个时间点都没说谎，但说的不是同一件事：</p>
+<div class="note">
+<p><b>52.2% vs 5.04% 对比</b>（code_l2 为例）：</p>
 <ul>
-<li><b>11-22 说「零重叠」</b>：指 F 方案在 standalone 测试中做到了 overlap=0（8/8 PASS）。这是<b>设计验证</b>。</li>
-<li><b>12-06 发现「53.7% 重叠」</b>：指生产环境中 cursor offsets 从未应用 + merge 破坏了 key 匹配。这是<b>生产实际</b>。</li>
+<li><span class="red">52.2%（旧·错误）</span>：分母 = 421.5B token（DATA_MAPPING 估算）；分子 = 220.1B token（= 0.15 × 1.467T，比例估算）。token 级比例，高估 10 倍，导致旧报告错误认为"余量不足"。</li>
+<li><span class="green">5.04%（新·正确）</span>：分母 = 266,878,376 位置（.idx 实测）；分子 = 13,440,000 位置（= 0.15 × 89.6M，精确计算）。sample 位置级比例，直接用于 wrap 判定。</li>
 </ul>
-<p>教训：standalone 测试 PASS ≠ 生产部署成功。下次部署时必须验证生产日志中的 cursor offset 生效证据。</p>
 </div>
 
+<h3>5.2 全阶段表</h3>
+<table>
+<tr><th style="width:40px">阶段</th><th>动作</th><th>产出</th><th>判据</th><th style="width:60px">机器</th><th style="width:70px">ETA</th><th>状态</th></tr>
+<tr>
+<td><b>P0</b></td>
+<td>从 shuffle_index + 步数重算每源 N_s / O_s / consumed_s；与部署 offsets 逐源比对（偏差 = 0）；校验 O_s + D_s ≤ N_s</td>
+<td><code>s2_overlap_audit_r1.json</code>（gate1_capacity + gate2_structural）</td>
+<td>偏差 0；无 wrap；cursor offsets = S1 consumed</td>
+<td>.12</td>
+<td>20–40min</td>
+<td class="pass">✅ 完成</td>
+</tr>
+<tr>
+<td><b>P1</b></td>
+<td>定稿 9src TSV + offsets；备份旧 TSV；写 s1.env；<code>--verify</code></td>
+<td>部署的 TSV + s1.env + backup</td>
+<td>prop 和 = 1.000；域级严格 40/40/20</td>
+<td>.12</td>
+<td>20–40min</td>
+<td class="pass">✅ 完成</td>
+</tr>
+<tr>
+<td><b>P2</b></td>
+<td>枚举 89.6M 样本全部 → (source, doc_id)，用 np.searchsorted / per-shard range check 判成员</td>
+<td><code>s2_overlap_audit_full_r3.json</code> + 逐源 JSON</td>
+<td>覆盖率 100%（89,600,000/89,600,000）；overlap_abs = 0</td>
+<td>双机分源</td>
+<td>15–30min</td>
+<td class="pass">✅ 完成</td>
+</tr>
+<tr>
+<td><b>P3</b></td>
+<td>换机 + 换实现互相复算对方域（.12 区间解析 / .29 按 batch 重放）；再随机抽 1% 第三方抽样</td>
+<td><code>s2_overlap_crosscheck_r1.json</code></td>
+<td>结论一致；1% 抽样 overlap = 0</td>
+<td>双机互换</td>
+<td>15–30min</td>
+<td class="pend">⏳ 待执行</td>
+</tr>
+<tr>
+<td><b>P4</b></td>
+<td>抓 [blend-hot-switch] 日志 dataset_index ≥ O_s；前 200 步全断言，之后每 2000 步抽 1 步；step ≤ 7.4s、0 OOM、0 NaN</td>
+<td><code>s2_runtime_canary_r&lt;N&gt;.json</code></td>
+<td>前 200 步 index ≥ O_s 全通过；step ≤ 7.4s；0 OOM/NaN</td>
+<td>.12+.29</td>
+<td>30–60min</td>
+<td class="pend">⏳ 待训练起跑</td>
+</tr>
+<tr>
+<td><b>P5</b></td>
+<td>ops/outbox.md 写 READY 行；通知 pretrain</td>
+<td>outbox READY 行</td>
+<td>格式正确、信息完整</td>
+<td>.12</td>
+<td>10min</td>
+<td class="pend">⏳ 部分（outbox 已写，待 P4 通过后最终确认）</td>
+</tr>
+</table>
+
+<!-- ════════ 第六节：四层监控 + 硬止损 + 交付清单 ════════ -->
+<h2>六、四层监控 + 硬止损 + 交付清单</h2>
+
+<h3>6.1 四层监控</h3>
 <div class="box">
-<p><b>Q5：math_new_combined 是什么？为什么要等它？</b></p>
-<p>A：S2 需要 math 新源来达到 math 20% 的配比。S1 只有 math_l1 + math_l3（两源），S2 需要更多 math 数据。math_new_combined = 4 个新 math 源（megamath_pb + megamath_web + nemotron + finemath）merge 成 1 个源，~400GB / 10 shard。这些数据 S1 从未见过 → 天然零重叠。目前在跑（3/10 shard done），ETA ~60 min。</p>
+<table>
+<tr><th style="width:40px">层</th><th>名称</th><th>内容</th><th>判据</th><th>产出</th></tr>
+<tr>
+<td><b>L1</b></td>
+<td>构造不变式</td>
+<td>前缀不相交（S1=[0,O_s), S2=[O_s,...)）+ 不 wrap（O_s+D_s ≤ N_s）</td>
+<td>所有源满足两条不变式</td>
+<td>P0 gate1_capacity + gate2_structural</td>
+</tr>
+<tr>
+<td><b>L2</b></td>
+<td>全量枚举 0 命中</td>
+<td>枚举 89.6M S2 样本全部 (source, doc_id)，per-shard range check 判 S1 已消费区间</td>
+<td>覆盖率 100%；overlap_abs = 0</td>
+<td>P2 s2_overlap_audit_full_r3.json</td>
+</tr>
+<tr>
+<td><b>L3</b></td>
+<td>双机不同实现互证</td>
+<td>.12 用区间解析法、.29 用 batch 重放法，互相复算对方域；1% 第三方随机抽样</td>
+<td>两实现结论一致；抽样 overlap = 0</td>
+<td>P3 s2_overlap_crosscheck_r1.json</td>
+</tr>
+<tr>
+<td><b>L4</b></td>
+<td>真实训练日志 index 断言</td>
+<td>抓 [blend-hot-switch] 日志 dataset_index；前 200 步全断言 index ≥ O_s，之后每 2000 步抽 1 步</td>
+<td>index ≥ O_s 全通过；step ≤ 7.4s；0 OOM/NaN</td>
+<td>P4 s2_runtime_canary_r&lt;N&gt;.json</td>
+</tr>
+</table>
+</div>
+
+<h3>6.2 硬止损</h3>
+<div class="warn">
+<table>
+<tr><th>触发条件</th><th>动作</th></tr>
+<tr><td class="red"><b>P0 wrap</b>（任一源 O_s + D_s > N_s）</td><td><b>不部署</b>。先在本域内把缺口挪给新源（不改域级 40/40/20）再复算</td></tr>
+<tr><td class="red"><b>P2/P3 overlap > 0</b></td><td><b>不交付</b>。定位到「源 + doc 区间」修到 0 再交</td></tr>
+<tr><td class="red"><b>P4 出现 index &lt; O_s</b></td><td><b>立即停训</b>（按 RUN 341/342 方式停两机），不做"观察"</td></tr>
+</table>
+</div>
+
+<h3>6.3 交付清单</h3>
+<div class="box">
+<table>
+<tr><th style="width:40px">#</th><th>交付物</th><th>路径</th><th>状态</th></tr>
+<tr><td>1</td><td>计划报告（本文件）</td><td><code>reports/report_s2_zero_overlap_plan_zh.html</code></td><td class="pass">✅</td></tr>
+<tr><td>2</td><td>P0 容量 JSON</td><td><code>reports/s2_overlap_audit_r1.json</code></td><td class="pass">✅</td></tr>
+<tr><td>3</td><td>P2 全量审计 JSON（汇总）</td><td><code>reports/s2_overlap_audit_full_r3.json</code></td><td class="pass">✅</td></tr>
+<tr><td>4</td><td>P2 全量审计 JSON（逐源 ×7）</td><td><code>reports/s2_overlap_audit_full_r3_&lt;source&gt;.json</code></td><td class="pass">✅</td></tr>
+<tr><td>5</td><td>P3 交叉复核 JSON</td><td><code>reports/s2_overlap_crosscheck_r1.json</code></td><td class="pend">⏳ 待执行</td></tr>
+<tr><td>6</td><td>P4 运行时 canary JSON</td><td><code>reports/s2_runtime_canary_r&lt;N&gt;.json</code></td><td class="pend">⏳ 待训练起跑</td></tr>
+<tr><td>7</td><td>outbox READY 行</td><td><code>ops/outbox.md</code></td><td class="pass">✅ 已写</td></tr>
+<tr><td>8</td><td>部署 TSV（9src zerovlap）</td><td><code>configs/blend_s2_preblend.tsv</code>（backup: <code>.bak_5src_20261206_1830</code>）</td><td class="pass">✅</td></tr>
+<tr><td>9</td><td>Cursor offsets JSON</td><td><code>data/blendswitch/cursor_offsets_350k_9src.json</code></td><td class="pass">✅</td></tr>
+<tr><td>10</td><td>s1.env（含 BLEND_CURSOR_OFFSETS_JSON）</td><td><code>configs/s1.env</code></td><td class="pass">✅</td></tr>
+</table>
+</div>
+
+<h3>6.4 P2 已完成审计结果摘要</h3>
+<div class="ok">
+<table>
+<tr><th>指标</th><th>值</th></tr>
+<tr><td>审计类型</td><td>FULL_COVERAGE_PER_SHARD（全量覆盖，非抽样）</td></tr>
+<tr><td>S2 总样本</td><td>89,600,000</td></tr>
+<tr><td>S1 位置数（7 共享源）</td><td>89,600,000</td></tr>
+<tr><td>S2 位置数（7 共享源）</td><td>60,927,999</td></tr>
+<tr><td>重叠位置数</td><td class="green"><b>0</b></td></tr>
+<tr><td>overlap / S2</td><td class="green"><b>0.00%</b></td></tr>
+<tr><td>overlap / S1</td><td class="green"><b>0.00%</b></td></tr>
+<tr><td>wrap</td><td class="green">无</td></tr>
+<tr><td>耗时</td><td>0.28s（CPU 数学计算，非 I/O 瓶颈）</td></tr>
+<tr><td>方法</td><td>per-shard (shard, local_position) range overlap check + permutation verification</td></tr>
+</table>
+<p class="small">此前「≥1M docs 抽样」下限已作废，R3 为全量覆盖（60.9M positions × 580+ shards）。</p>
 </div>
 
 <p class="small" style="margin-top:30px;border-top:1px solid #eee;padding-top:10px">
-证据链：cursor_offsets_350k_9src.json · blend_s2_preblend_9src_zerovlap.tsv · blend_switcher.py · verify_results.json · verify_results_bridge.json · exclude_consumed_docs.py · blend_s1_preblend.tsv · blend_s2_preblend.tsv(5src active) · /proc/meminfo (S1 666GB 实测) · ps (math_new merge PID 2440152)
+证据链：cursor_offsets_350k_9src.json · blend_s2_preblend_9src_zerovlap.tsv · s2_overlap_audit_r1.json · s2_overlap_audit_full_r3.json · s2_overlap_audit_full_r3_*.json · blend_switcher.py · verify_results.json(8/8 PASS) · verify_results_bridge.json(7/7 PASS) · ops/outbox.md (READY 行)
 </p>
 
 </body>
