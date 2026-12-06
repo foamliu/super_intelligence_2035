@@ -11232,3 +11232,49 @@
 | 与我们工作的关系 | **SLM（主 · 端侧小模型）· pretrain（次 · 蒸馏结构）· posttrain（次 · 低资源策略）· data（次 · 增强口径）**：<b>动作</b>：① 蒸馏小模型时优先保留 **hidden 层对齐**，attention 蒸馏可作为第二阶段增量；② 层映射（学生层↔教师层）必须写清，均匀映射不是唯一选择；③ 对代码/EDA 文本，BERT/GloVe 的「近义词替换」增强可能破坏标识符语义，需改用保留 token 的增强（如结构保持的掩码）。 |
 | 首次收录 | **2026-12-07**（r359 · 00:0x） |
 | 核验状态 | abs（arXiv API `id_list`）**`200`**（8 作者逐字，`primary_category=cs.CL`，2019-09-23；comment=`Findings of EMNLP 2020...`）+ OpenAlex **`200`**（3,240；`type=conference-paper`，Findings of EMNLP）+ PDF **`200`**（1,262,616 B **<5MB**，`%PDF-` / `%%EOF`，`pdftotext` 7,878 词可解析；PDF 首页明文 `{jiaoxiaoqi,wangfang}@hust.edu.cn` 等） |
+
+
+## 674. HiFi-GAN: Generative Adversarial Networks for Efficient and High Fidelity Speech Synthesis（HiFi-GAN）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | HiFi-GAN: Generative Adversarial Networks for Efficient and High Fidelity Speech Synthesis |
+| 作者（前 3） | Jungil Kong · Jaehyeon Kim · Jaekyoung Bae（共 **3** 位，Kakao Enterprise；abs `citation_author` 逐字核） |
+| 年份 | **2020**（abs `published` = 2020-10-12） |
+| 会议 / 期刊 | **NeurIPS 2020**（abs comment=`NeurIPS 2020`；OpenAlex `type=conference-paper`、`source=Neural Information Processing Systems`） |
+| 被引数 | **2,957**（OpenAlex `10.48550/arxiv.2010.05646`，查询日 **2026-12-07**；≥500） |
+| arXiv / DOI | <https://arxiv.org/abs/2010.05646> ｜ `10.48550/arxiv.2010.05646` |
+| 一句话贡献 | 基于 GAN 的高效高保真**语音波形生成器**：生成器用**转置卷积上采样 + 多感受野融合（MRF）**，配**多周期判别器（MPD）+ 多尺度判别器（MSD）**；生成 22.05 kHz 音频，CPU 上 **13.44×** 实时、GPU 上 **1,186×** 实时，MOS 超过 WaveNet / MelGAN 等公开模型。 |
+| 与我们工作的关系 | **video（主 · 《论文两分钟》TTS 旁白声码器）· data（次 · 音频合成数据）**：<b>动作</b>：① 做视频旁白（V3 TTS）时，声码器可选 HiFi-GAN 类 GAN 方案，CPU 实时性足够离线批量渲染；② 评价 TTS 必须报 MOS + 测试集口径（本论文 crowd-sourced 5-scale MOS、95% CI），否则不可比；③ 若需更简单链路，可对比「mel + HiFi-GAN」两段式与 Tacotron（#672）端到端。 |
+| 首次收录 | **2026-12-07**（r360 · 03:0x） |
+| 核验状态 | abs（arXiv API `id_list`）**`200`**（3 作者逐字，`primary_category=cs.SD`，2020-10-12；comment=`NeurIPS 2020`）+ OpenAlex **`200`**（2,957；conference-paper，NeurIPS）+ PDF **`200`**（1,054,892 B **<5MB**，`%PDF-` / `%%EOF`，`pdftotext` 6,223 词可解析；PDF 首页明文 `henry.k@kakaoenterprise.com` 等） |
+
+## 675. Relational inductive biases, deep learning, and graph networks（Graph Networks）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Relational inductive biases, deep learning, and graph networks |
+| 作者（前 3） | Peter W. Battaglia · Jessica B. Hamrick · Victor Bapst（共 **27** 位：DeepMind / Google Brain / MIT / University of Edinburgh；abs `citation_author` 逐字核） |
+| 年份 | **2018**（abs `published` = 2018-06-04） |
+| 会议 / 期刊 | **arXiv 预印本**（OpenAlex `type=preprint`、`source=arXiv`；无正式会议，按高引+奠基收录） |
+| 被引数 | **4,996**（OpenAlex `10.48550/arxiv.1806.01261`，查询日 **2026-12-07**；≥500） |
+| arXiv / DOI | <https://arxiv.org/abs/1806.01261> ｜ `10.48550/arxiv.1806.01261` |
+| 一句话贡献 | 提出统一的 **图网络（Graph Network, GN）** 框架与**关系归纳偏置（relational inductive bias）**视角：把「节点/边/全局」块组合为**消息传递**原语，用同一个 GN「block」覆盖 MLP / CNN / RNN / GNN 等结构，强调**组合泛化（combinatorial generalization）**；并给出开放源码库与示例。 |
+| 与我们工作的关系 | **designflow（主 · 网表/电路图建模原语）· harness（次 · 结构化评测任务）· data（次 · 图结构数据 schema）**：<b>动作</b>：① 造 EDA 图题时用「节点/边/全局 + 消息传递」统一描述（器件=节点、连线=边、整图=全局），便于跨题复用；② 评测可设「同分布 vs 换图结构」对照，检验模型是否学到组合泛化；③ 数据 schema 显式区分 node/edge/global 三块，避免把结构信息塌成扁平特征。 |
+| 首次收录 | **2026-12-07**（r360 · 03:0x） |
+| 核验状态 | abs（arXiv API `id_list`）**`200`**（27 作者逐字，`primary_category=cs.LG`，2018-06-04）+ OpenAlex **`200`**（4,996；preprint，arXiv）+ PDF **`200`**（9,421,943 B **>5MB ⇒ 仅 /tmp 不入 git**，`%PDF-` / `%%EOF`，`pdftotext` 18,675 词可解析；PDF 首页明文 `peterbattaglia@google.com`） |
+
+## 676. Weisfeiler and Leman Go Neural: Higher-order Graph Neural Networks（k-GNN）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Weisfeiler and Leman Go Neural: Higher-order Graph Neural Networks |
+| 作者（前 3） | Christopher Morris · Martin Ritzert · Matthias Fey（共 **7** 位：+ William L. Hamilton / Jan Eric Lenssen / Gaurav Rattan / Martin Grohe；TU Dortmund · RWTH Aachen · McGill & MILA；abs `citation_author` 逐字核） |
+| 年份 | **2019**（abs `published` = 2018-10-04；AAAI 2019） |
+| 会议 / 期刊 | **AAAI 2019**（OpenAlex `type=conference-paper`、`source=Proceedings of the AAAI Conference on Artificial Intelligence`） |
+| 被引数 | **2,049**（OpenAlex `10.48550/arxiv.1810.02244`，查询日 **2026-12-07**；≥500） |
+| arXiv / DOI | <https://arxiv.org/abs/1810.02244> ｜ `10.48550/arxiv.1810.02244` |
+| 一句话贡献 | 从**图核**视角统一分析 GNN：证明标准消息传递 GNN 的判别力**至多等价 1-WL**（与 GIN #671 同结论、独立给出上界），并提出 **k 维 GNN（k-GNN）** 使其逼近 **k-WL**、表达力更强；图上给出理论证明 + 分类/回归实验验证。 |
+| 与我们工作的关系 | **designflow（主 · 网表高阶逻辑/时序判别）· harness（次 · 图级判分）**：<b>动作</b>：① 若某 EDA 题需要区分 1-WL 无法分辨的图（如某些逻辑等价/规则图），默认加深 GNN 无用，应评估 **k-GNN / k-WL**（代价随 k 上升）；② 出题时先判定该题所需判别力等级（1-WL 够 / 需 k-WL），写进题面判据；③ 与 GIN（#671）合看：sum 聚合给 1-WL 上界、k-GNN 给更高阶上界，按题需要选型。 |
+| 首次收录 | **2026-12-07**（r360 · 03:0x） |
+| 核验状态 | abs（arXiv API `id_list`）**`200`**（7 作者逐字，`primary_category=cs.LG`，2018-10-04；comment=`Extended version with proofs, accepted at AAAI 2019`）+ OpenAlex **`200`**（2,049；conference-paper，AAAI）+ PDF **`200`**（367,542 B **<5MB**，`%PDF-` / `%%EOF`，`pdftotext` 11,496 词可解析；PDF 首页明文 `christopher.morris@tu-dortmund.de` 等） |

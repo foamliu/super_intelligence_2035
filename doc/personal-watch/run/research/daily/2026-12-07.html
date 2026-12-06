@@ -43,8 +43,8 @@
 
 <header class="hero">
   <h1>论文观察日报 · 2026-12-07</h1>
-  <div class="sub">🌅 早报 · 00:00 时窗 · 今日进度 <b>5 / 5</b>（A 轨一次收录 5 篇）· 数据源 arXiv</div>
-  <div class="meta">更新：2026-12-07 00:0x CST（r359）｜ 双轨：A 最新论文 50%（今日 5/5）· B 经典论文 50%（B 累计 673）｜ 作者网 636（X 236）｜ 作者信 286（累计，今日 2/12）</div>
+  <div class="sub">🌅 早报 · 00:00 时窗 · 今日进度 <b>5 / 5</b>（A 轨一次收录 5 篇）· r360 03:00 追加经典 +3 · 数据源 arXiv</div>
+  <div class="meta">更新：2026-12-07 03:0x CST（r360）｜ 双轨：A 最新论文 50%（今日 5/5）· B 经典论文 50%（B 累计 676）｜ 作者网 639（X 236）｜ 作者信 289（累计，今日 5/12）</div>
 </header>
 
 <div class="note">
@@ -136,6 +136,26 @@
     <li><b>#673 TinyBERT: Distilling BERT for Natural Language Understanding</b> · Xiaoqi Jiao et al. · <b>3,240</b> 被引 · <a href="https://arxiv.org/abs/1909.10351">1909.10351</a> —— 两阶段 Transformer 蒸馏 + emb/hid/attn 逐层对齐 + 4→12 均匀层映射；serves SLM / pretrain / posttrain / data。</li>
   </ul>
   <p class="small">核验：abs（arXiv API <code>id_list</code>）3/3 <code>200</code> · OpenAlex 3/3 <code>200</code> · PDF 3/3 <code>200</code>（<code>%PDF-</code> / <code>%%EOF</code> / <code>pdftotext</code> 可解析，均 &lt;5MB）；3 个 ID 与标题条目级查重 0 命中。⚠️ 纠错：r344 旧记录「<code>1810.00826</code> 非 GIN」经 abs <code>citation_title</code> + API <code>id_list</code> 双重复核为<b>误记</b>，真 ID 即 1810.00826。</p>
+</div>
+
+<h3 class="sec">B 轨 · 追加经典论文（r360 · +3 · 累计 676）</h3>
+<div class="card">
+  <ul>
+    <li><b>#674 HiFi-GAN: Generative Adversarial Networks for Efficient and High Fidelity Speech Synthesis</b> · Jungil Kong et al. · <b>2,957</b> 被引 · <a href="https://arxiv.org/abs/2010.05646">2010.05646</a> —— MRF 生成器 + 多周期/多尺度判别器，22.05 kHz、CPU 13.44× 实时；serves video（TTS 旁白）/ data。</li>
+    <li><b>#675 Relational inductive biases, deep learning, and graph networks</b> · Peter W. Battaglia et al. · <b>4,996</b> 被引 · <a href="https://arxiv.org/abs/1806.01261">1806.01261</a> —— 统一 GN block + 关系归纳偏置 + 组合泛化；serves designflow（网表建模）/ harness / data。</li>
+    <li><b>#676 Weisfeiler and Leman Go Neural: Higher-order Graph Neural Networks</b> · Christopher Morris et al. · <b>2,049</b> 被引 · <a href="https://arxiv.org/abs/1810.02244">1810.02244</a> —— 标准 MP-GNN ≤ 1-WL，k-GNN 逼近 k-WL；serves designflow（高阶图判别）/ harness。</li>
+  </ul>
+  <p class="small">核验：abs（arXiv API <code>id_list</code>）3/3 <code>200</code> · OpenAlex 3/3 <code>200</code> · PDF 3/3 <code>200</code>（<code>%PDF-</code> / <code>%%EOF</code> / <code>pdftotext</code> 可解析）。⚠️ #675 PDF 9,421,943 B <b>&gt;5MB ⇒ 仅 /tmp 不入 git</b>；#674 1,054,892 B / #676 367,542 B 均 &lt;5MB。3 个 ID 与标题条目级查重 0 命中。</p>
+</div>
+
+<h3 class="sec">附录 · r360 追加（B 轨取源 · 去重 · 发信 · 回信）</h3>
+<div class="card">
+  <p class="small">
+  取数：3 篇候选均直接以 arXiv ID 取 abs（<code>export.arxiv.org/api/query?id_list=</code>）+ PDF（<code>arxiv.org/pdf/</code>）+ OpenAlex（<code>api.openalex.org/works/doi:10.48550/arxiv.&lt;id&gt;</code>），三证各 3/3 <code>200</code>；arXiv 限速 ≥3s。<br>
+  去重：<code>2010.05646</code> / <code>1806.01261</code> / <code>1810.02244</code> 在 <code>research/classic/PAPERS.md</code> 条目级 grep 均 0 命中（另 WaveNet <code>1609.03499</code> 已收录，故弃）。<br>
+  作者信：本轮 +3（#287 Jungil Kong 한국어 268자 · #288 Peter W. Battaglia 英文 187 词 · #289 Christopher Morris 德文问候+英文 159 词）；今日 <b>5/12</b>。<br>
+  回信核验（IMAP 只读）：INBOX <b>89</b>，<code>SINCE 05-Dec-2026</code> = <b>15</b>，均已知（[86] Muennighoff 回信 + 营销 / CI / 账单 + [88]/[89] #285/#286 退信）⇒ <b>0 新实质回信 / 0 新退信</b>；累计发信 289，实质回信 10 封 / 9 人 ≈ 3.46%（10/289）。
+  </p>
 </div>
 
 <h3 class="sec">附录 · 本轮检索式与去重（可核验）</h3>
