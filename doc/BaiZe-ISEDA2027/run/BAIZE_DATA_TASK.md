@@ -56,7 +56,7 @@
 > - **闸门 2 · 实测**：口径固定 `overlap / S2 已读`（同时报 `overlap / S1 已消费`），按 web/code/math 分列；样本 ≥1M docs 或前 10k 步全覆盖（取大者）；判据 **= 0.00%**，>0 即定位到「源 + doc 区间」修到 0 再交。
 > - **闸门 3 · 可复现**：脚本 + JSON + 一行复现命令落盘；禁止「应该零重叠 / 按理说」。
 >
-> **交付后**：`ops/outbox.md` 写一行 `S2-ZEROVLAP READY: tsv=... offsets=... audit=...(0.00%)`，并据此通知 pretrain 从 `iter_350000` 起跑。
+> **交付后**：`ops/outbox.md` 写一行 `S2-ZEROVLAP READY: tsv=... offsets=... audit=...(0.00%)`，**不通知、不触发 pretrain 起跑**（起跑由用户/运维决定）。
 
 ---
 
