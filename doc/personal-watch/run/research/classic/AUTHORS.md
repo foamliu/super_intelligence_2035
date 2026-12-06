@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-06 09:0x · r354 · 09:00 时窗）**：作者 **621** 人（编号最大 **621**）· X 已核验 **233**（本轮 **+3**：`@yaringal`〔本人主页 `https://www.cs.ox.ac.uk/people/yarin.gal/website/` 外链 `twitter.com/yaringal` + `x.com/yaringal` `200`，`og:title`=`Yarin (@yaringal) on X` ⇒ 双源〕；`@deviparikh`〔本人主页 `https://deviparikh.com/` 外链 `twitter.com/deviparikh` + `x.com/deviparikh` `200`，`og:title`=`Devi Parikh (@deviparikh) on X`、bio=`Co-CEO @yutori_ai ... Previously: ... Georgia Tech.` ⇒ 三重一致〕；`@DhruvBatra_`〔本人主页 `https://dhruvbatra.com/` 外链 `twitter.com/DhruvBatra_`（另 `@DhruvBatraDB` 实测 `404`）+ `x.com/DhruvBatra_` `200`、`og:title`=`Dhruv Batra (@DhruvBatra_) on X`、bio=`Co-founder & Chief Scientist @yutori_ai ... @GeorgiaTech.` ⇒ 双源〕）· 已发信 **279**（台账 #1–#279；本轮 **+2**：#278 Yarin Gal 英文正文 197 词〔Dropout as a Bayesian Approximation `1506.02142`，B 轨 #657，一作 / Oxford，A 级 `yarin@cs.ox.ac.uk`〔本人主页明文〕，`SENT OK 09:05:00`〕· #279 Devi Parikh 英文正文 198 词〔Grad-CAM `1610.02391`，B 轨 #658，共同作者 / Georgia Tech，A 级 `deviparikh.dp@gmail.com`〔本人主页 mailto 明文〕，`SENT OK 09:05:02`〕；今日 **7/12**）· 实质回信 **10 封 / 9 位作者**（发出口径 10/279 ≈3.58%；IMAP 只读 INBOX **90**，`SINCE 05-Dec-2026` = **13** 均已知〔新增 [90] 为 Facebook 营销「吉时星珠宝」〕⇒ **0 新实质回信、0 新退信**；退信 **18**；累计 实质10+自动1+退信18+无应答32+未到期218=279 ✔）· 本轮新增 3 人（Yarin Gal / Devi Parikh / Dhruv Batra）
 > **当前计数（2026-12-06 06:0x · r353 · 06:00 时窗）**：作者 **618** 人（编号最大 **618**）· X 已核验 **230**（本轮 **+1**：`@lintool`〔本人主页 `cs.uwaterloo.ca/~jimmylin/` 外链 `twitter.com/lintool` + `x.com/lintool` `200`，`og:title`=`Jimmy Lin (@lintool) on X` ⇒ 姓名一致〕；Jamie Callan 主页无 X 外链、Haofen Wang 的 `x.com/HaofenWang` 实测 `404` ⇒ 均「未找到 X」，不猜）· 已发信 **277**（台账 #1–#277；本轮 **+2**：#276 Jamie Callan 英文正文 183 词〔HyDE `2212.10496`，B 轨 #653，末位资深 / CMU，A 级 `callan@cs.cmu.edu`〔PDF 首页明文〕，`SENT OK 06:03:42`〕· #277 Haofen Wang 中文正文约 285 字〔RAG 综述 `2312.10997`，B 轨 #655，通讯 / 同济，A 级 `haofen.wang@tongji.edu.cn`〔PDF 首页明文〕，`SENT OK 06:03:44`〕；今日 **5/12**）· 实质回信 **10 封 / 9 位作者**（发出口径 10/277 ≈3.61%；IMAP 只读 INBOX **89**，`SINCE 04-Dec-2026` = **14** 均已知〔含 [89] Muennighoff 回信已记〕⇒ **0 新实质回信、0 新退信**；退信 **18**；累计 实质10+自动1+退信18+无应答32+未到期216=277 ✔）· 本轮新增 3 人（Jamie Callan / Jimmy Lin / Haofen Wang）
 > **当前计数（2026-12-06 03:1x · r352b · 03:00 时窗伪重试补充）**：作者 **615** 人（编号最大 **615**）· X 已核验 **229**（本轮 **+2**：`@ethanCaballero`〔`x.com/ethancaballero` `200`，`og:title`=`Ethan Caballero (@ethanCaballero) on X`，bio=`ML @Mila_Quebec ; previously @GoogleDeepMind` ⇒ 姓名+机构一致〕；`@yukangchen_`〔本人主页 `yukangchen.com` 外链 `twitter.com/yukangchen_` + `x.com/yukangchen_` `200`，`og:title`=`Yukang Chen (@yukangchen_) on X`；`@YukangChen`〔3 followers〕/`@yukang_chen`〔0 followers〕经核非本人不认定〕）· 已发信 **275**（台账 #1–#275；本轮 **+1**：#275 Ethan Caballero 英文正文 195 词〔BNSL `2210.14891`，B 轨 #651，一作 / Mila·McGill，A 级 `ethan.caballero@mila.quebec`〔PDF 首页明文〕，`SENT OK 03:13:27`；今日 **3/12**〕）· 实质回信 **10 封 / 9 位作者**（发出口径 10/275 ≈3.64%；IMAP 只读 INBOX **89**，`SINCE 05-Dec-2026` = **12** 均已知〔含 [89] Muennighoff 回信已记〕⇒ **0 新实质回信、0 新退信**；退信 **18**；累计 实质10+自动1+退信18+无应答32+未到期214=275 ✔）· 本轮新增 2 人（Ethan Caballero / Yukang Chen）
 > **当前计数（2026-12-06 03:0x · r352）**：作者 **613** 人（编号最大 **613**）· X 已核验 **227**（本轮 **+1**：`@rogerio_bonatti`〔本人主页外链 `twitter.com/rogerio_bonatti` + `x.com/rogerio_bonatti` `200`，`og:title`=`Rogerio Bonatti (@rogerio_bonatti) on X`，bio=`AI researcher @microsoft (LLMs, agents 🤖), PhD @CMU_Robotics` 双源〕；Qian Liu / Xiaosen Zheng 未定位本人主页与 X ⇒ 未找到 X，不猜）· 已发信 **274**（台账 #1–#274；本轮 **+1**：#274 Qian Liu 中文正文〔RegMix `2407.01492`，B 轨 #648，共同一作 / Sea AI Lab，A 级 `liuqian.sea@gmail.com`〔PDF 首页明文〕，`SENT OK`；今日 **2/12**〕）· 实质回信 **10 封 / 9 位作者**（发出口径 10/274 ≈3.65%；送达口径 10/256 ≈3.91%；**本轮新增 1 封实质回信**：Niklas Muennighoff〔OctoPack `2308.07124`，#261〕→ 指向 GitHub issue #34 并逐题内联作答；IMAP 只读 INBOX **89**，`SINCE 04-Dec-2026` = **14** ⇒ 除该回信外均为已知营销/CI/账单；退信 **18**；累计 实质10+自动1+退信18+无应答32+未到期213=274 ✔）· 本轮新增 3 人（Rogerio Bonatti / Qian Liu / Xiaosen Zheng）
@@ -8560,3 +8561,42 @@
 | X 账号 | **未找到 X**（`x.com/HaofenWang` 实测 `404`；主页无外链；未猜） |
 | 状态 | **已发信**（**#277**，2026-12-06 06:03:44，RAG 综述 `2312.10997`，中文正文约 285 字，`SENT OK`） |
 | 备注 | `语言=中文(判据=拼音姓名族属 Haofen Wang + 同济大学)`。价值点：RAG 综述（Naive→Advanced→Modular 三代范式 + 检索/生成/增强三分 + 评测框架）为 EDA 知识库落地提供地图；serves **data / posttrain / harness / designflow**。同论文一作 Yunfan Gao 等不发（已发通讯）。 |
+
+### 619. Yarin Gal
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yarin Gal（职业名全英文；族属以色列 / 英国，本线不臆断中文名） |
+| 机构 | **University of Oxford, Department of Computer Science（OATML group）**（Dropout as a Bayesian Approximation `1506.02142` 一作，PDF 上标 Oxford） |
+| 代表论文 | **Dropout as a Bayesian Approximation: Representing Model Uncertainty in Deep Learning**（`1506.02142`，B 轨 **#657**，一作，ICML 2016）；不确定性估计 / Bayesian deep learning 方向 |
+| 邮箱 | **yarin@cs.ox.ac.uk**（A 级：本人主页 <https://www.cs.ox.ac.uk/people/yarin.gal/website/> `200` 明文，2026-12-06 实测） |
+| 主页 | <https://www.cs.ox.ac.uk/people/yarin.gal/website/>（`200`；`yarin.co` 302 跳同一页） |
+| X 账号 | **@yaringal**（双源：本人主页外链 `twitter.com/yaringal` + 代理抓 `x.com/yaringal` `200`，`og:title`=`Yarin (@yaringal) on X`） |
+| 状态 | **已发信**（**#278**，2026-12-06 09:05:00，Dropout Bayesian `1506.02142`，英文正文 197 词，`SENT OK`） |
+| 备注 | `语言=英文(判据=英语姓名族属 Yarin Gal + 英国 Oxford)`。价值点：MC dropout 把 dropout 解释为变分推断，给 agent「弃答 / 升级」提供低成本不确定性信号；serves **harness / posttrain / pretrain**。 |
+
+### 620. Devi Parikh
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Devi Parikh（职业名；印度裔，本线不臆断汉字） |
+| 机构 | **Georgia Institute of Technology（Associate Professor）× Yutori AI（Co-CEO）**（Grad-CAM `1610.02391` 共同作者，PDF 上标 Georgia Tech；X bio 自述现 Yutori） |
+| 代表论文 | **Grad-CAM: Visual Explanations from Deep Networks via Gradient-based Localization**（`1610.02391`，B 轨 **#658**，共同作者，IJCV 2019）；视觉问答 / 视觉归因方向 |
+| 邮箱 | **deviparikh.dp@gmail.com**（A 级：本人主页 <https://deviparikh.com/> `mailto:` 明文，2026-12-06 实测） |
+| 主页 | <https://deviparikh.com/>（`200`） |
+| X 账号 | **@deviparikh**（三重：本人主页外链 `twitter.com/deviparikh` + `x.com/deviparikh` `200`，`og:title`=`Devi Parikh (@deviparikh) on X`，bio=`Co-CEO @yutori_ai ... Previously: ... Georgia Tech.`） |
+| 状态 | **已发信**（**#279**，2026-12-06 09:05:02，Grad-CAM `1610.02391`，英文正文 198 词，`SENT OK`） |
+| 备注 | `语言=英文(判据=姓名族属 Devi Parikh + 美国 Georgia Tech)`。价值点：Grad-CAM 视觉归因可直接用于诊断 VLM 看波形图时「到底看了哪块区域」，服务视觉理解可解释性；serves **vision / harness / designflow**。同论文共同作者 Dhruv Batra 同论文 ≤1 本轮不发。 |
+
+### 621. Dhruv Batra
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Dhruv Batra（职业名；印度裔，本线不臆断汉字） |
+| 机构 | **Georgia Institute of Technology × Yutori AI（Co-founder & Chief Scientist；前 Meta FAIR 具身 AI 负责人）**（Grad-CAM `1610.02391` 共同作者） |
+| 代表论文 | **Grad-CAM**（`1610.02391`，B 轨 **#658**，共同作者，IJCV 2019）；视觉与语言 / 具身 agent 方向 |
+| 邮箱 | `dbatra@gatech.edu`（B 级：2016 论文 PDF 首页明文；现机构为 Yutori，**可能失效、不据此发信**；主页未列明文邮箱） |
+| 主页 | <https://dhruvbatra.com/>（`200`；`dhruvbatra.github.io` 302 跳同一页） |
+| X 账号 | **@DhruvBatra_**（双源：本人主页外链 `twitter.com/DhruvBatra_`〔另 `@DhruvBatraDB` 实测 `404`〕+ `x.com/DhruvBatra_` `200`，`og:title`=`Dhruv Batra (@DhruvBatra_) on X`，bio=`Co-founder & Chief Scientist @yutori_ai ... @GeorgiaTech.`） |
+| 状态 | **待跟踪**（有已核 X；同论文已发 Devi Parikh〔#279〕⇒ 同论文 ≤1，本轮不发；邮箱为旧地址不据此发） |
+| 备注 | `语言=英文(判据=英语姓名族属 Dhruv Batra + 美国机构)`。价值点同 #620：视觉归因 / 视觉-语言 grounding 诊断；serves **vision / harness**。 |

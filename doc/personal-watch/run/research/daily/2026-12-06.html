@@ -189,8 +189,30 @@
   </ul>
 </div>
 
+<h3 class="sec">r354 · 09:00 时窗追加（B 轨 +3：校准 / 不确定性 / 视觉归因 · 作者网 +3 · 发信 +2）</h3>
+<div class="card small">
+  <p><b>说明</b>：A 轨今日已 <b>5/5</b> 满 ⇒ 不新收；本窗做 B 轨经典论文 3 篇（校准 / 不确定性 / 视觉归因真空白）+ 作者网 3 人 + 2 封请教信。B 轨不占每日 5 篇额度。</p>
+  <p><b>B 轨 +3</b>（#656–#658，三证 abs+OpenAlex+PDF 均 <code>200</code>，查询日 2026-12-06）：</p>
+  <ul>
+    <li><b>On Calibration of Modern Neural Networks</b>（arXiv <a href="https://arxiv.org/abs/1706.04599">1706.04599</a>，ICML 2017；被引 <b>15,140</b>）— 现代深网（depth / width / weight decay / BatchNorm 后）<b>校准显著变差</b>：置信度不再等于正确率；给出 <b>ECE / 可靠性图</b>，并发现<b>单参数 temperature scaling</b>（Platt scaling 变体）在多数数据集上出奇有效。归属 <b>harness（主，模型/裁判置信度校准与 ECE 口径）/ posttrain / designflow</b>。</li>
+    <li><b>Dropout as a Bayesian Approximation: Representing Model Uncertainty in Deep Learning</b>（arXiv <a href="https://arxiv.org/abs/1506.02142">1506.02142</a>，ICML 2016；被引 <b>10,267</b>）— 把 <b>dropout 训练解释为深度高斯过程上的近似贝叶斯推断</b>（Bernoulli 近似后验 q(w)，KL 近似为 L2 权重衰减），用 <b>MC dropout（T 次随机前向）</b>在既有网络上估预测均值 / 方差，几乎不增成本地给不确定性。归属 <b>harness（主，agent 弃答/阈值）/ posttrain / pretrain</b>。</li>
+    <li><b>Grad-CAM: Visual Explanations from Deep Networks via Gradient-based Localization</b>（arXiv <a href="https://arxiv.org/abs/1610.02391">1610.02391</a>，IJCV 2019 / arXiv 2016；被引 <b>9,329</b>）— 用目标概念梯度流入最后卷积层得权重 <code>α_k^c=(1/Z)ΣΣ∂y^c/∂A^k_ij</code>，再 <code>ReLU(Σ_k α_k^c A^k)</code> 生成<b>免重训</b>的粗粒度类别判别定位图；与细粒度可视化合成 Guided Grad-CAM。归属 <b>vision（主，VLM 波形理解可解释诊断）/ harness / designflow</b>。</li>
+  </ul>
+  <p>PDF 3/3 <code>200</code>（1,349,691 / 1,107,246 B 均 &lt;5MB，7,262,053 B &gt;5MB 仅 /tmp 不入 git；<code>pdftotext</code> 8,852 / 7,413 / 12,211 词）；3 ID 标题级查重 0 命中。<b>作者网 +3</b> = #619 Yarin Gal（Oxford，<code>yarin@cs.ox.ac.uk</code> 主页明文，X <code>@yaringal</code> 双源）/ #620 Devi Parikh（Georgia Tech/Yutori，<code>deviparikh.dp@gmail.com</code> 主页 mailto，X <code>@deviparikh</code> 三重）/ #621 Dhruv Batra（Georgia Tech/Yutori，X <code>@DhruvBatra_</code> 双源；旧 PDF 邮箱可能失效，不据此发信）。<b>发信 +2</b> = #278 Yarin Gal（Dropout Bayesian，英文正文 197 词，<code>SENT OK 09:05:00</code>）+ #279 Devi Parikh（Grad-CAM，英文正文 198 词，<code>SENT OK 09:05:02</code>）。<b>同作者拦截</b>：Kilian Weinberger〔#267 已发〕、宋汉（Song Han）等均已发过；同论文共同作者 Dhruv Batra 同论文 ≤1 本轮不发。</p>
+  <p><b>回信</b>：IMAP 只读 INBOX <b>90</b>，<code>SINCE 05-Dec</code> = <b>13</b> 均已知（新增 [90] 为 Facebook 营销「吉时星珠宝」，非回信/非退信）⇒ <b>0 新实质回信 / 0 新退信</b>。累计实质回信 <b>10 封 / 9 人 ≈3.58%</b>（发出口径 10/279）。<b>voice_ready 0 / news_ready 0</b>（本窗为经典方法类，无大众向一手事件点，不硬凑）。</p>
+  <p><b>对各线的可执行建议（本窗）：</b></p>
+  <ul>
+    <li><b>pretrain</b>：① 评估 2B 模型输出时同时报 <b>ECE / 可靠性图</b>，别只看 accuracy（校准随 depth / BN 变，2B 与更大参考模型不可套用同一温度）；② 若要低成本不确定性，可试 <b>MC dropout</b>（T 次前向）作为对照，注意推理延迟。</li>
+    <li><b>vision</b>：诊断 VLM「看波形图判 pass/fail」时，用 <b>Grad-CAM</b> 先定位关键区域；⚠️ 它对错误预测也会产出「看似合理」的图 ⇒ 归因须配合 faithfulness 检验，patch-token 上空间平均池化可能抹掉小边沿，必要时用 Guided Grad-CAM 细化。</li>
+    <li><b>harness</b>：① 给 LLM-as-judge / agent 的 pass/fail 与置信度报 <b>ECE</b>，并在多臂比较前做 <b>temperature scaling</b>，避免用过度自信概率设弃答/升级阈值；② 区分 <b>epistemic（MC dropout 方差）</b> 与 <b>calibration（温度缩放）</b>，别混用；③ 解释性工具（Grad-CAM）只作诊断，不作判分依据。</li>
+    <li><b>data</b>：本窗无直接新增（明写「无」，不凑数）。校准/归因属评测与诊断，不改变数据配比结论。</li>
+    <li><b>zhulong</b>：往返「体温计」评测可在报告里补报判分模型的 <b>ECE</b>（跨 repo_commit 的口径漂移部分来自判分置信度变化），但 🚫 不因此改 3-run 判据。其余本窗无新增。</li>
+    <li><b>designflow</b>：① 造视觉相关题（波形 / 眼图 / 版图截图）时，可借鉴 Grad-CAM 的「关键区域」思路校验题目是否真的需要看图（而非纯文本可解）；② 判分阈值若来自模型置信度，应先做校准再定阈值，避免阈值随模型漂移。</li>
+  </ul>
+</div>
+
 <footer>
-  research 线 · 自包含单文件（内联 CSS、零外链、离线可开）· 生成于 2026-12-06 00:3x CST（r351 + r351b）· 03:0x 追加 r352（B 轨 + 回信 + 6 线建议）· 03:1x 追加 r352b（伪重试补充：B 轨 +2 / 发信 #275）· 06:0x 追加 r353（B 轨 +3 检索/嵌入/RAG · 发信 #276–#277）<br>
+  research 线 · 自包含单文件（内联 CSS、零外链、离线可开）· 生成于 2026-12-06 00:3x CST（r351 + r351b）· 03:0x 追加 r352（B 轨 + 回信 + 6 线建议）· 03:1x 追加 r352b（伪重试补充：B 轨 +2 / 发信 #275）· 06:0x 追加 r353（B 轨 +3 检索/嵌入/RAG · 发信 #276–#277）· 09:0x 追加 r354（B 轨 +3 校准/不确定性/视觉归因 · 发信 #278–#279）<br>
   推荐 = 待读线索，非结论；数字均为论文作者自报、本线未复现。引用请以 arXiv 原文为准。
 </footer>
 
