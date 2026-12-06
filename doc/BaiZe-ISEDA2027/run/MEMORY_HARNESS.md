@@ -2,7 +2,7 @@
 
 WAITING: 0
 
-## 🔴 429 恶化（14:05 起）· 4 arms 仍在跑但 mostly 空 patch · wake551 14:59
+## 🔴 429 恶化（14:05 起）· 4 arms 仍在跑但 mostly 空 patch · wake551 15:04
 
 **实测**：usage_9100.jsonl 最后一条成功请求 = 14:05:13；之后 0 成功。9100.log 持续 429 retry 1-5/5（全失败）。
 - 4 running arms（1/2/3/5）since 14:05：仅 4 non-empty / 29 empty（~12% 成功率）
@@ -10,6 +10,8 @@ WAITING: 0
 - 5 arms done（0:100·85非空 / 4:99·94非空[缺pylint-4970] / 6:100·86非空 / 7:100·84非空 / 8:100·95非空）
 - 剩余：arm1=19 · arm2=18 · arm3=21 · arm5=6 · arm4=1（runner已退）= 65 cases
 - 429 来自上游 per-key 限流（Q2 已证直连也 429）；当前可能 key 配额耗尽或临时熔断
+- **补跑清单已生成**：`rerun_arm{0-8}_ids.txt`（共 166 cases = missing + empty patch）；arms 1/2/3/5 的清单待其跑完后重算（会增大）
+- **下一步**：等 4 arms 自然跑完 → 等 429 缓解 → 用 `--ids-file rerun_armN_ids.txt` 逐臂补跑 → merge+eval(n=100/arm) → ablation 报告
 
 ## ❓ 用户询问 2026-12-06 11:0x · 「不是 9 配置 900 吗，怎么分母变成 800 了」· ✅ 已修复
 
