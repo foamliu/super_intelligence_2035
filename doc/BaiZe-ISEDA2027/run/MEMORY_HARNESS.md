@@ -2,29 +2,27 @@
 
 WAITING: 0
 
-## 9 arms 在跑 · 6臂已满100/3臂补跑中 · in100set=873/900 · wake556 16:19
+## 9 arms · 6臂已满100/3臂补跑中 · in100set=883/900 · wake557 16:25
 
-**覆盖矩阵（金标100 × 9臂，16:19 实测，in100set=该臂在金标100清单中有result的iid数）**：
-| arm | in100set | nonempty | runner(etime) | 状态 |
+**覆盖矩阵（金标100 × 9臂，16:25 实测）**：
+| arm | in100set | nonempty | runner | 状态 |
 |:--|:--:|:--:|:--|:--|
-| 0 | 100 | 82 | 612234(20m) | 🔄收尾 |
-| 1 | 91 | 72 | 3013437(7.5h) | 🔄缺9 |
-| 2 | 92 | 72 | 911193(8h) | 🔄缺8 |
-| 3 | 92 | 69 | 922787(8h) | 🔄缺8 |
-| 4 | 100 | 94 | 657454(20m) | 🔄收尾 |
-| 5 | 100 | 78 | 664911(19m) | 🔄收尾 |
-| 6 | 100 | 85 | 676487(19m) | 🔄收尾 |
-| 7 | 100 | 82 | 688767(19m) | 🔄收尾 |
-| 8 | 100 | 95 | 702438(19m) | 🔄收尾 |
+| 0 | 100 | 85 | done | ✅ |
+| 1 | 91 | 77 | 3013437(alive) | 🔄缺9·working sphinx-10449(19min) |
+| 2 | 94 | 78 | 911193(alive) | 🔄缺6·working sphinx-10614(5min) |
+| 3 | 93 | 74 | 922787(alive) | 🔄缺7·working sphinx-10466(9min) |
+| 4 | 100 | 98 | done | ✅ |
+| 5 | 100 | 81 | done | ✅ |
+| 6 | 100 | 87 | done | ✅ |
+| 7 | 100 | 85 | done | ✅ |
+| 8 | 100 | 96 | done | ✅ |
 
-- **in100set = 873/900**；6 臂(0,4,5,6,7,8)已达 100/100；3 臂(1,2,3)各缺 8-9，runner 均活跃（日志 16:07-16:18 有新 patch 产出）
-- **sha256(ablation_set_100) = a88158d2…09c01ec**
-- **429 现状**：9100.log 仍有 429 retry（上游 agi-gateway 限流，已查证非自拥塞）；arms 持续推进
-- **代码修复已验证**：merge/eval/parse 三处不过滤空 patch → 分母=100/arm ✅（commit 04d584eef6）
-- **系统健康**：load 25/224✅ · mem avail 1189G✅ · harness 进程 CPU 均<15%/单进程 · 无失控进程
-- **ETA**：3 臂缺 25 case，serial ~150-1800s/case → ~1-3h → ~19:00
+- **in100set = 883/900**；6 臂已达 100；3 臂(1,2,3)缺 22 case，3 runner 全活（子进程 run_single.py 正在跑 sphinx-doc 题）
+- **sha256(ablation_set_100) = a88158d2…09c01ec** · **分母修复 commit 04d584eef6**（merge/eval/parse 不过滤空 patch→n=100/arm）
+- **429**：9100.log 32253 行（上游 per-key 限流 ~8.7%·非自拥塞·见下方 Q1-Q4 已答）；arms 持续推进
+- **系统健康**：load 24/224✅ · mem avail 1190G✅ · harness 进程 CPU 均<1% · 无失控
+- **ETA**：3 臂缺 22 case，sphinx-doc 题 ~20-30min/case（serial）→ ~3h → ~19:30
 - **下一步**：① 等 arm1/2/3 补满 100 → ② 9臂 merge+eval(分母=100) → ③ 出 9×100 ablation 报告
-- 用户令（12-06）：9臂同跑金标100清单(arm8前100)，禁止交集，分母=100
 
 ## ❓ 用户询问 2026-12-06 11:0x · 「不是 9 配置 900 吗，怎么分母变成 800 了」· ✅ 已修复
 
@@ -145,146 +143,21 @@ HTTP 429 time=93.5s               （5 次 retry 全失败后返回 429）
 - **金标清单 sha256**：`a88158d237824dfbd2fb780eabefe0fdc4c2a29862eb9fa38872b2a3e09c01ec`
 
 ```
-PHASE:        9-way ablation predict (fixed 100-set) — 9 arms 补跑 pending, valid=747/900
-已完成:       分母bug修复(04d584e); 429排查(Q1-Q4已答); 金标100清单冻结(sha=a88158d2); 9臂runner全部活跃(3 old+6 new补跑)
-当前动作:     16:11 巡检 — 747/900有效(83%); pending=153(30 missing+123 empty); 9 runners全活(均有run_single子进程); 429间歇(9100有retry但last1h 3337成功); load23.8/224✅·mem1.2TB✅
-下一步:       等9臂pending补完(ETA~20:00) → 9臂merge+eval(分母=100) → 出9×100 ablation报告(McNemar)
+PHASE:        9-way ablation predict (fixed 100-set) — 883/900 done, 3 arms 补跑中
+已完成:       分母bug修复(04d584e); 429排查(Q1-Q4已答); 金标100清单冻结(sha=a88158d2); 6臂满100; MEMORY归档(40.8KB→26KB)
+当前动作:     16:25 巡检 — 883/900 in100set; 3臂(1,2,3)缺22·3 runner全活(子进程run_single跑sphinx-doc题); 429间歇(上游per-key~8.7%); load24/224✅·mem1190G✅
+下一步:       等3臂补满100(ETA~19:30) → 9臂merge+eval(分母=100) → 出9×100 ablation报告(McNemar)
 阻塞:         无(429上游per-key限流·arms持续推进)
 ERROR_COUNT:  0
 ```
 
-> **心跳 wake555 · 16:11** — 747/900有效(83%)·pending=153·9 runners全活(3 old+6 new补跑)·429间歇(last1h 3337成功)·load23.8/224✅·mem1.2TB✅·ETA~20:00·下一步:pending补完→merge+eval(n=100/arm)→ablation报告
-
-> 🔴 **2026-12-04 22:30 用户令（Cline 代理下发）· 「今晚必须开跑」硬时间盒（放宽到午夜）**
-> **依据（用户原话）**：「把『今晚必须开跑』钉死，时间可以从 22:50 放宽到午夜」。
-> **「开跑」的客观判据（缺一不算）**：① ≥1 个臂在写 `predictions_*ablate_*/`；② 该臂 progress 里 **完成 ≥10 实例且 patch 非空 ≥6**；③ 0 真 FUSE；④ 有日志/时间戳可追。
-> **时间盒（硬）**：**12-05 00:00 前**，不管自愈/sentinel/并发档做到哪一步，**必须用当前能用的通路（优先共享 `9090`）让 arm0 先跑起来**；自愈与并发阶梯**全部让路**。
-> **未达标处置**：00:00 仍未开跑 ⇒ 立刻停基建，写 `BLOCKED: 原因` + 当晚缩范围方案（9×1 的 1/3，或 500→200 分层子集），并在 MEMORY 首行报告，🚫 不许无声拖到早上。
-> **开跑之后**：才允许回头补 sentinel（≤30 min），补完再按 21:30 令的阶梯升并发（L2→L3…）。
-> **节奏**：23:00 / 23:40 / 00:00 各报一行 `arm0 完成数 | 非空率 | 429 占比 | ETA`；00:00 那次必须含"是否达标"结论。
-> **禁止**：为等基建把 T-A 推到白天；🚫 手写并发命令；🚫 改判分/题面。
-
-
-> 🔴 **2026-12-04 22:20 用户令（Cline 代理下发）· harness 自接管 gw_proxy / loop 自愈（P0，≤30 min）**：今晚事故 = loop 16:12 被 SIGTERM 静默 6h + gw_proxy:9090 悄悄死（cline 每 60s `ConnectionRefused`）⇒ **禁止再依赖 ops 中继**。交付三件：① loop 每次 wake 先 pre-flight 探 9090，不通则用脚本内 `CLINE_KEY` + `GW_UPSTREAM=http://agi-gateway.cxmt.com/cloud` 拉起 gw_proxy ② 新增 `run/baize_harness_sentinel.sh`（60s、flock 单实例、loop_count=0 则拉起、≥2 只留 etimes 最大、写 `/tmp/baize_harness_health.jsonl`、可选 crontab @reboot + */5 兜底）③ 连续 3 次 `Cannot connect` 熔断重启一次，连续 2 次仍不通则停手写 `BLOCKED`。验收：kill gw_proxy ≤90s 自愈；kill loop ≤5min 自愈且恒单实例；30 min 浸泡无双实例。全文见 `BAIZE_HARNESS_TASK.md` 顶部 🔴 用户令 · 2026-12-04 22:20。
-
-
-> 🔴 **2026-12-04 21:30 用户令（Cline 代理下发）· 晚间空闲窗阶梯提并发**：21:30→12-05 08:00，**唯一自变量 = 并发**。L1→L2(2)→L3(3)→L4(4)→L5(6)→L6(8)，每档 15–20 min 观察；**429 占请求 >5% 且上升 ⇒ 降一档锁 30 min**；连续两次回退即该档为夜间稳态。**闸门**：arm0 近 5 实例 patch 非空 ≥3/5 才许升档。**T-A 保底 = 9 臂×1 轮（4500 实例）今晚必须启动**；T-B 增量 run2/run3；每 2 h 重算 ETA，周一不可达**当晚**上报缩范围。必须 `launch_ablation_9way.sh` + per-arm 隔离（EVAL_TAG/PRED_SUBDIR/WORKDIR_TAG/GW_USAGE_LOG），🚫 手写命令。产出「并发-吞吐-429」容量曲线。全文见 `BAIZE_HARNESS_TASK.md` 顶部 🔴 用户令 · 2026-12-04 21:30。
-
-
-> 🆕 **用户令 · 2026-12-04 — 9路消融实验（deepseek-v4-flash）· 3-run·下周一前完成**
+> 📦 wake555(16:11)+12:10心跳 + 2026-12-04 22:30/22:20/21:30 用户令 + 2026-12-04 9路消融配置 + 2026-12-02 bug修复令 + 2026-12-01 r3 eval令 + 2026-11-29 报告令 + 旧心跳归档指针 → ARCHIVE_OPERATOR_HARNESS.md「归档 2026-12-06」节 + daily-memories-harness/2026-12-{03,04,05,06}.md
 >
-> **实验配置（9组×3轮，SWE-bench Verified 500）**：
-> | # | harness | policy | compact | thinking |
-> |---|---------|--------|---------|----------|
-> | 0 | zhulong | 无 | basic | low |
-> | 1 | zhulong | 无 | basic | medium |
-> | 2 | zhulong | 无 | agentic | low |
-> | 3 | zhulong | 无 | agentic | medium |
-> | 4 | zhulong | 有 | basic | low |
-> | 5 | zhulong | 有 | basic | medium |
-> | 6 | zhulong | 有 | agentic | low |
-> | 7 | zhulong | 有 | agentic | medium |
-> | 8 | cline-patched 3.0.76 | 无 | basic | medium |
->
-> **API配置**：deepseek-v4-flash，key=02_088EE9051AAE4BF0ABFC7130331BF697_c43c1f4a-03c6-4148-b722-f4c8604c78d3，base=http://agi-gateway.cxmt.com/v1
-> **gw_proxy**：9090端口，已启动，需`cline auth -p openai -k <key> -b http://127.0.0.1:9090/v1 -m deepseek-v4-flash`配auth
->
-> **已完成适配**：
-> - eda_platform已切dev分支（含agent-policy-engine plugin）
-> - plugin已安装（`cline plugin install sdk/examples/plugins/agent-policy-engine`）
-> - run_single.py支持动态compaction/thinking（环境变量ZHULONG_COMPACTION/CLINE_THINKING/CLINE_COMPACTION）
-> - run_single.py新增zhulong-policy harness类型（动态生成policy文件，设CLINE_AGENT_POLICY_PATH）
-> - launch_ablation_9way.sh已编写（per-arm EVAL_TAG/PRED_SUBDIR/WORKDIR_TAG隔离）
-> - smoke test 9组全部通过（policy组token~10×无policy组，验证policy引擎生效）
->
-> **已知问题**：
-> - deepseek-v4-flash API 429限流严重，3路并发即持续429
-> - 必须降并发或等API空闲时段（5点半后）再跑
-> - cline auth已配（openai-compatible provider），但需确认dev分支CLI正确读取auth
->
-> **执行要求**：
-> 1. **优先9组各1轮完整跑完**，时间允许再跑run2/run3
-> 2. **动态调节并发**：429严重时降并发（1-3路），API空闲时（晚间/周末）加并发
-> 3. **infra失败自动rerun**
-> 4. 全程nice19/OMP≤8
-> 5. 全部完成后生成消融报告（Pass@1 + token + McNemar）
->
-> **进度**：smoke test通过·全量评测因429暂未成功启动·等API空闲后重试
->
-> ✅ **用户令 · 2026-12-02 22:3x（运维代录）— 消融评测链路有 bug：先修，再重启 5 组并发评测** · 已闭环（全5臂eval完成+报告已交付·commit dade642366·10:05心跳确认A-H全满足）
->
-> **一、已确证的问题（带证据行号，先复核再动手）**
-> 1. **五臂 eval 结果目录完全相同**：`swebench_verified_full/run_verified_full.py:476` `run_id=f"{RUN_ID_PREFIX}_{harness}"`、`:494` `model=f"{disp(harness)}-{MODEL_SUFFIX}"`；而 `launch_zhulong_thinking_ablation.sh:57` 的 `RUN_ID_PREFIX` 默认 `verified_full`，五臂一模一样 ⇒ 五臂读写同一个 `logs/evaluation/verified_full_zhulong/zhulong-doubao-.../<iid>/report.json`；SWE-bench 对已存在 report 是复用语义，`parse_eval:500` 还有 `glob(f"*/{iid}/report.json")` 兜底会捞到别臂/别模型结果。**（12-01 已踩过同类坑，见本文件 L198）**
-> 2. **workdir 共用 + 代理反复重启，正在污染 none 臂**：`launch_...:55` `WORKDIR_TAG` 默认 `_doubao_pro`（仅新 3 组手动传了独立 tag，none/low 共用）；`run_verified_full.py:69` `_repo_locks` 是**进程内**锁，跨臂无效；`run_single.py:178/233` 每实例 `git reset --hard`；`launch_...:154-181` 每启动一个臂就 pkill+重启 9090/9091/9092，`:186` 清空共享 usage 账本 ⇒ 在飞请求断连；`predict_one:277` 只在 `wall<10s` 才重试，其余记 `no-patch`，且 `:381` 把空 patch 算成能力失败。**旁证**：同一 `--thinking none` 在 8 路横评是 500 pred / 325 resolved，消融 none 却只有 38% 非空 ⇒ 不是能力问题。
-> 3. **自变量可能根本没变**：gw_proxy L154-161 被改为强制 `thinking{type:enabled}`（脚本不在仓库，无法审计）；若为无条件注入，五臂在 API 层完全一样（low/med/high/xhigh 非空率 96/100/96/100% 几乎无差异，符合该特征）。另 `ZHULONG_THINKING` 未显式 export，`run_single.py:137` 读不到就全部落到 default `none`。
->
-> **二、要求（逐条完成并在 MEMORY 回填实测证据，禁止用现有产物凑结论）**
-> - **A. 五臂彻底隔离**：每臂独立 `WORKDIR_TAG=_ablate_<arm>_r<N>`、`RUN_ID_PREFIX=verified_full_zhulong_thinking_<arm>_run<N>`、`GW_USAGE_LOG=/tmp/gw_proxy_usage_<arm>_r<N>.jsonl`；`ZHULONG_THINKING` 显式 `export`。改完先在同一台机打印五臂的 `run_id / PRED_SUBDIR / WORKDIRS / usage` 五项，确认两两不同。
-> - **B. gw_proxy 不再被反复重启**：端口已存在则复用，不 kill/restart；并审计 thinking 是否为「透传客户端参数」。用 `thinking:{"type":"disabled"}` 与不传两次请求对比 `reasoning_content` 与输出 token，贴实测结果。
-> - **C. 失败分类**：`_record_result` 中「空 patch 且 rc≠0」记 `infra`，不得记能力失败。
-> - **D. 全部 5 组清空旧产物重跑**：现 `none 323/500` 数据作废；其余臂也可能混入 race/断连产物，同样清空。删除各自 `predictions_zhulong_thinking_*`、`progress_*` 后重启。
-> - **E. 并发规格对齐刚结束的 8-way 3-run**：**5 臂同时跑；每臂 `PREDICT_WORKERS=1`；eval 每臂 `EVAL_MAX_WORKERS=8` + `OMP_NUM_THREADS=8`，跨臂串行**；全程 `nice -n19`；pretrain step avg10>7.5s 时降速、>7.6s 连续 2 轮暂停（沿用现行纪律）。
-> - **F. 全量前先跑 3 题 canary × 5 臂**：必须证明 ①`--thinking` 真的改变上游行为（reasoning/output token 或单题耗时随等级单调）；②patch 非空；③五臂 eval JSON 落在五个不同目录。canary 证据写进 MEMORY 后再放开 500 题。
-> - **G. eval 逐臂独立 run_id**；最终报告注明「旧 none 数据作废 + 本轮口径（workdir/代理/并发）」。
-> - **H. 先修后跑**：任何一条不满足（尤其是 thinking 未真正生效 / workdir 仍共用）不得启动全量。
->
-
-> 🆕 **用户令 · 2026-12-01 — r3 eval 后：补齐 r2 predict → infra 重跑 → 存档 → 3-run HTML 报告** · ✅ 全闭环（StageA/B/C/D 全完成·StageB 82 infra cases re-evaled @13:06·3run HTML+summary regenerated @13:08·本wake commit summary JSON+push）
->
-> **执行顺序（严格串行，r3 eval 完成后启动）**：
->
-> **阶段A：补齐 r2 predict**
-> 1. r2 之前有 12 题 quota_blocked/infra 失败未跑完（各路 1-7 题不等）。统计 `predictions_doubao_pro_run2/` 各 harness 缺失的 case_id。
-> 2. 用 `launch_doubao_7way.sh` 同参数（doubao-pro / nice19 / OMP8）对缺失 case 逐路补跑 predict。
-> 3. 补跑完成后重新 merge + eval r2，更新 `eval_doubao_pro_*_run2.json`。
-> 4. 存档：将更新后的 r2 eval JSON 妥善保存，**切勿覆盖或遗失** r2 原始 eval 结果（如有更新，旧值记入 commit message 供追溯）。
->
-> **阶段B：infra 失败 case 排查与重跑（r1+r2+r3 全三轮）**
-> 1. 逐路逐轮检查 eval 结果中 rc≠0 的 case（之前 r2 有 4 路 docker 404 失败）。
-> 2. 区分 `infra` 失败（docker/gw_proxy/quota/timeout）vs `能力` 失败（patch 不对/未解决）。
-> 3. 仅对 infra 失败的 case 重跑 eval（不重跑 predict，除非 predict 也因 infra 缺失）。
-> 4. 重跑后更新对应 eval JSON，旧值记入 commit message。
->
-> **阶段C：存档**
-> 1. 三轮 eval JSON 统一命名为 `eval_doubao_pro_{harness}_run{N}.json`（已有命名保持不变）。
-> 2. predictions 目录命名为 `predictions_doubao_pro_run{N}/`（已有命名保持不变）。
-> 3. 确认 r1/r2/r3 三轮的 predictions + eval JSON + progress JSON + eval log dirs 全部齐全且未被覆盖。
-> 4. tarball 落盘到 `/nas_train/app.e0031982/harness_work/`（附 sha256 + 文件数清单）。
->
-> **阶段D：生成 8-way 横评 3-run 中文 HTML 报告**
-> 1. 用 `gen_report_doubao_pro_8way_3run.py` 生成最终报告，输出到 `doc/BaiZe-ISEDA2027/reports/`。
-> 2. 报告内容：8 路 × 3 轮主表（run1/run2/run3 Pass@1 + mean±std）、McNemar 配对检验（r1vsr2 / r2vsr3 / r1vsr3）、token 汇总。
-> 3. 报告为中文、自包含 HTML（0 外链 0 script）。
-> 4. 生成 `harness_3run_summary.json` 供复核。
-> 5. commit + push：`harness: 3-run 8-way 横评完成（r2 补齐 + infra 重跑 + 存档 + HTML 报告）`
->
-> **纪律**：
-> - 严格串行：阶段A→B→C→D，不并行。
-> - r1/r2/r3 原始产物任何时候不得删除/覆盖；更新 eval JSON 时旧值记 commit message。
-> - nice19 + OMP≤8 + pretrain step≤7.4s 监控。
-> - 报告中各 harness 显示版本号（cline-patched 3.0.76 / opencode v1.19.6 / cc 2.1.332 / pi 1.6.1 / hermes git.e0dcc39 / codex 0.172.0 / dsh 0.2.2rc2 / zhulong 无policy）。
-
-> ✅ **用户令 · 2026-11-29 08:2x — 跑完 r2 → 妥善保存 → 启动 r3** · ✅ 全闭环（r3 eval 8/8 DONE + 3run HTML + r3 tarball + git push 2 commits 00ff819a7f+402b23a1d4）
->
-> **当前状态 2026-12-06 12:10（wake548·8 arms RUNNING on fixed 100-set·723/900 done·640 non-empty patch·429 intermittent ~37 cases/h）**
-> **用户令 2026-12-06 生效**: 固定 ablation 清单=arm8 金标前 100 instance_id·9 臂同集同跑·🚫 交集。ablation_set_100.txt sha256=a88158d237824dfbd2fb780eabefe0fdc4c2a29862eb9fa38872b2a3e09c01ec.
-> **分母 bug 已修复 (commit 04d584eef6)**: merge/eval 不再过滤空 patch→n=100/arm·分母=900=9×100·非~800。
-> **Q1-Q4 已答（见上方 §❓）**: 429 来自上游网关 per-key 限流（直连测试 3/3 429），非共享代理自拥塞；切 per-arm proxy 无效；建议维持现状或加多 key。
-> **本轮动作 (wake548·12:10)**: ①progress 快照(实测): arm0=81(71)·arm1=67(60)·arm2=66(57)·arm3=67(58)·arm4=94(85)·arm5=77(68)·arm6=83(72)·arm7=87(76)·arm8=101(93 done)·合计723/900(+22 since 11:34)·nonempty=640(88.5%) ②8 predict orchestrators 全活(run_verified_full.py predict per arm 0-7 alive·arm8 done) ③9100 429 间歇: usage_9100 12:10:40 有成功请求(3 req/s)·但 9100.log 仍有 retry 3-5/5 失败(backoff 0s) ④rate~37 cases/h(11:34→12:10 +22 in 36min)·剩177→ETA~4.8h(~17:00) ⑤系统健康:load 23.5/224✅·mem avail 1207G✅
-> **Progress (12:10)**: Total=723/900(80%)·nonempty=640(88.5%)·Remaining=177. arm8 done. Rate ~37 cases/h→ETA ~4.8h (~17:00).
-> **429 STATUS**: 间歇性·9100.log 仍有 retry(0s backoff·5/5 耗尽)但 usage_9100 12:10:40 有成功突发(多 req/s)·arms 持续推进。
-> **Sentinel HEALTHY**: loop+sentinel+gw_proxy 9090+9100 UP·8 predict orchestrators alive。
-> **PLAN**: ①arms 自然续跑至 100（429 间歇不阻塞，ETA~17:00） ②all 9×100 done→逐臂 eval（分母=100） ③出 9-way ablation 报告(McNemar) ④补跑 429-infra 缺格 ⑤if time→9×1×200。
-> **System health**: load 23.5/224✅·mem avail 1207G✅·All nice19。
-> **next wake**: check arm progress·429 status·arms done→eval — WAITING=0
-
-> 📦 06:33+06:22心跳已归档 → daily-memories-harness/2026-12-06.md
-
-> 📦 23:14/14:29/14:26/14:20/14:16/14:11/14:06/13:57/13:49/13:39/13:34/13:31/12:37/12:33/12:27/12:25/12:19/12:04/10:42/10:24/10:16/09:57/09:00/08:52/08:44/08:36/08:28/08:22/08:11/08:04/07:49/07:43/07:30/07:24/07:05/06:58/06:37/06:32/06:10/05:57/05:49/05:34/05:29/05:18/04:50/04:38/04:33/04:24/04:17/04:01/03:53/03:47/03:38/03:29/03:17/03:04/02:52/02:22/02:14/01:52/01:37/01:29/01:23/00:24/23:53/23:32/23:11/23:02/22:56/22:36/22:32/22:10/21:42/21:38/21:29/21:18/20:40/20:30/20:25/18:46/18:37/18:13/17:49/17:42/17:33/17:27/16:50/16:21/16:06/15:55/15:31/14:13/12:31/11:20/10:42/10:37/10:12 心跳已归档 → daily-memories-harness/2026-12-03.md + 2026-12-04.md + 2026-12-05.md
->
-> 📦 2026-12-02 23:11 canary全PASS→full run启动（详情见 ARCHIVE）
+> **9 路消融配置（2026-12-04 用户令，仍活跃）**：arm0-7=zhulong(policy×compact×thinking); arm8=cline-patched 3.0.76; model=deepseek-v4-flash; gw_proxy 9090/9100; ablation_set_100.txt(sha=a88158d2); 分母=100/arm(commit 04d584eef6 修复空 patch 过滤 bug)
 >
 > ---
+
+> **心跳 wake557 · 16:25** — 883/900 in100set·6臂满100·3臂(1,2,3)缺22·3 runner全活(run_single跑sphinx-doc)·429间歇(9100:32253行·上游~8.7%)·load24/224✅·mem1190G✅·ETA~19:30·下一步:3臂补满→merge+eval(n=100)→ablation报告 · 📦体积:TASK=14KB/MEMORY=26KB(归档14.8KB)
 
 > ✅ **用户令 · 2026-11-29 09:0x — 改进 run1 报告：改名 + 补配置注 + 加 token 效率分析** · ✅ 全闭环（08:36 初版 + checkpoint 修正）
 >
