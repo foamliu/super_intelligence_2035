@@ -1,10 +1,11 @@
 WAITING: 1
 
-> 🚀 wake#1889 2026-12-06 11:3x · **🔵 P0 retrain 训练中（step 3950/5003·8.30s/step·ETA~2.4h·健康）**：
-> **PID3565526 alive**（Rl state·33513s≈9.3h wall·GPU6 15077MiB 31%util）。日志 `/tmp/p0_retrain_local2_20261206.log`（step3950 loss=0.0310 avg10=0.0384·正常波动）。
-> **修正**：总 step=5003（非10006·单epoch 5003 records）→ETA (5003−3950)×8.30s ≈ 2.4h（≈今日 ~14:00）。
-> **P3 prep 验证**（wake#1872 已过）：`stage3_p3_tool.py` import OK·全路径存在·仅缺 `adapter_model.safetensors`（retrain 完成后产出）。P3 signal data 114 files ready。
-> **git**：本轮仅更新 MEMORY。**WAITING: 1**（P0 retrain 后台跑·poll）。
+> 🚀 wake#1890 2026-12-06 11:4x · **🔵 P0 retrain 训练中（step 4000/5003·8.30s/step·ETA~2.3h·健康）**：
+> **PID3565526 alive**（Rl state·34147s≈9.5h wall·GPU6 15077MiB 31%util）。日志 `/tmp/p0_retrain_local2_20261206.log`（step4000 loss=0.0543 avg10=0.0206·正常波动）。
+> ETA (5003−4000)×8.30s ≈ 2.3h（≈今日 ~14:00）。
+> **P3 prep**：`stage3_p3_tool.py` import OK·P3 signal data 114 files ready·仅缺 `adapter_model.safetensors`（retrain 完成后产出）。
+> **研究观察**（12-06 日报）：Liquid AI 3代视觉编码器「同精度、2.2×低算力」vs Qwen3.5-2B——可作后续对照基线参考（开放权重·未核许可证）。
+> **git**：本轮清理 stale rebase-apply + merge origin/main·仅更新 MEMORY。**WAITING: 1**（P0 retrain 后台跑·poll）。
 
 > 📦 wake#1874~#1798（2026-12-06 02:2x~10:0x，~75 轮 P0 retrain polling·step 150→3400）已滚动归档至 `daily-memories-vision/2026-12-06.md`。
 
