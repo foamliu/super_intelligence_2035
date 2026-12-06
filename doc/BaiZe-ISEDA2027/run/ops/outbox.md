@@ -7031,3 +7031,118 @@ d050fcd205 2026-12-06 13:47:24 +0800 baize-ops-relay: result @ 2026-12-06 13:47:
  m doc/BaiZe-ISEDA2027/run/harness/swebench_verified_full/sphinx-issue-examples
 === DONE 327 | 2026-12-06 13:47:39 ===
 ```
+
+---
+
+## RUN_ID 328 · 2026-12-06 13:48:44 · host=`whag0pgpuap12` · exit=0
+
+**命令**
+```bash
+set -u
+case "$(hostname)" in *ap12*) ;; *) echo "SKIP: RUN 328 仅 .12 执行"; exit 0;; esac
+echo "[0] host=$(hostname) date=$(date '+%F %T')"
+
+echo "== A. agent/loop 进程 =="
+pgrep -af 'pretrain_loop|opencode|cline' | cut -c1-200 | head -12 || echo "  NONE"
+
+echo "== B. loop 日志 =="
+ls -l /tmp/baize_pretrain_loop.log /tmp/*pretrain*loop*.log 2>/dev/null | head -5
+tail -25 /tmp/baize_pretrain_loop.log 2>/dev/null | cut -c1-220
+
+echo "== C. git 锁/状态 =="
+cd /nas_train/app.e0031982/code/super_intelligence_2035 || exit 0
+ls -l .git/index.lock 2>/dev/null || echo "  no index.lock"
+ls -d .git/rebase-* 2>/dev/null || echo "  no rebase in progress"
+timeout 10 git status --short 2>&1 | head -6
+
+echo "== D. 时间/负载 =="
+date; uptime
+
+echo "=== DONE 328 | $(date '+%F %T') ==="
+```
+
+**输出**
+```
+[0] host=whag0pgpuap12 date=2026-12-06 13:48:44
+== A. agent/loop 进程 ==
+1054176 timeout -k 15 2400 opencode run --auto -m agi-gateway/glm-5.2 # BAIZE_DATA_TASK.md ### ❓ 用户原话（2026-12-06 12:4x）  > **用户原话**：「跟 data 说，如果 s1s2 这个高比�
+1054177 opencode run --auto -m agi-gateway/glm-5.2 # BAIZE_DATA_TASK.md ### ❓ 用户原话（2026-12-06 12:4x）  > **用户原话**：「跟 data 说，如果 s1s2 这个高比例重叠，那我�
+1138036 opencode
+1775734 bash /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/baize_pretrain_loop.sh
+1976803 opencode --auto
+== B. loop 日志 ==
+-rw-r----- 1 app.e0031982 app.adm 7091515 Dec  6 13:48 /tmp/baize_pretrain_loop.log
+-rw-r----- 1 app.e0031982 app.adm 7091515 Dec  6 13:48 /tmp/baize_pretrain_loop.log
+| 证据 | 路径/字段 | 关键数字 |
+|:--|:--|:--|
+| 训练 loss（S1 末期） | `daily-memories/2026-11-28.md` #3556 | loss ≈ 1.993 @ 340k |
+| 训练 loss（S2 切换后） | `daily-memories/2026-11-29.md` #3668 | loss ≈ 1.501 @ 358k |
+| 训练 loss（S2 当前） | `/tmp/baize_s1_baize2b_worker.log` iter 403640 | lm loss: 1.479048E+00 |
+| L1 eval 340k | `daily-memories/2026-11-29.md` #3668 | 60.13% |
+| L1 eval 350k | `daily-memories/2026-11-29.md` #3689 | 58.25%（S2 首点，-1.88pp） |
+| L1 eval 360k | `daily-memories/2026-11-29.md` #3726 | 58.00% |
+| L1 eval 370k | `daily-memories/2026-12-01.md` | 60.38% |
+| L1 eval 380k | `daily-memories/2026-12-01.md` | 58.38% |
+| L1 eval 390k | `daily-memories/2026-12-02.md` | 60.62% |
+| L1 eval 400k | `daily-memories/2026-12-03.md` #4006 | 60.50% |
+| 重叠分析报告 | `run/reports/report_s2_data_overlap_study.md` | 同 seed → ~83-100% shard 级重叠 |
+| 重叠 53.7% 分解 | `run/MEMORY_DATA.md` Q4 回答 | Web 100% / Code 27.2% / Math 14.1% |
+| cursor offsets 未部署 | `train.sh:292` `${BLEND_CURSOR_OFFSETS_JSON:-}` | 空 = no-op |
+| merge 破坏 key 匹配 | `blend_s2_preblend.tsv` (5src) vs `blend_s1_preblend.tsv` (7src) | code_combined ≠ code_l2+code_l3 |
+
+**一句话**：53.7% 重叠是真的，L1 评测 60k 步零增长（60.12%→60.50%）证实它等于重复训练。建议趁 torch2.8 重建停训窗口，修复重叠后从 350k 重跑（代价 ~4.5 天），否则 S2
+[loop] 2026-12-06 13:48:19 opencode returned (exit 0), checking git sync ...
+[push] 2026-12-06 13:48:19 push interval reached, syncing ...
+[push] ahead=0 behind=0
+[push] nothing of ours to commit.
+Everything up-to-date
+[push] push OK.
+[loop] 2026-12-06 13:48:21 WAITING=1 (async task running) → sleep 120s
+== C. git 锁/状态 ==
+-rw-r----- 1 app.e0031982 app.adm 0 Dec  6 13:48 .git/index.lock
+.git/rebase-merge
+ m doc/BaiZe-ISEDA2027/run/harness/swebench_verified_full/alibi-detect
+ m doc/BaiZe-ISEDA2027/run/harness/swebench_verified_full/django
+ m doc/BaiZe-ISEDA2027/run/harness/swebench_verified_full/matplotlib
+ m doc/BaiZe-ISEDA2027/run/harness/swebench_verified_full/scikit_learn_repo
+ m doc/BaiZe-ISEDA2027/run/harness/swebench_verified_full/sphinx-issue-examples
+ m doc/BaiZe-ISEDA2027/run/harness/swebench_verified_full/sphinx-test-locale-override
+== D. 时间/负载 ==
+Sun Dec  6 01:48:45 PM CST 2026
+ 13:48:45 up 309 days, 22:31,  3 users,  load average: 31.80, 30.77, 30.90
+=== DONE 328 | 2026-12-06 13:48:45 ===
+```
+
+---
+
+## RUN_ID 328 · 2026-12-06 13:48:48 · host=`whag0pgpuap29` · exit=0
+
+**命令**
+```bash
+set -u
+case "$(hostname)" in *ap12*) ;; *) echo "SKIP: RUN 328 仅 .12 执行"; exit 0;; esac
+echo "[0] host=$(hostname) date=$(date '+%F %T')"
+
+echo "== A. agent/loop 进程 =="
+pgrep -af 'pretrain_loop|opencode|cline' | cut -c1-200 | head -12 || echo "  NONE"
+
+echo "== B. loop 日志 =="
+ls -l /tmp/baize_pretrain_loop.log /tmp/*pretrain*loop*.log 2>/dev/null | head -5
+tail -25 /tmp/baize_pretrain_loop.log 2>/dev/null | cut -c1-220
+
+echo "== C. git 锁/状态 =="
+cd /nas_train/app.e0031982/code/super_intelligence_2035 || exit 0
+ls -l .git/index.lock 2>/dev/null || echo "  no index.lock"
+ls -d .git/rebase-* 2>/dev/null || echo "  no rebase in progress"
+timeout 10 git status --short 2>&1 | head -6
+
+echo "== D. 时间/负载 =="
+date; uptime
+
+echo "=== DONE 328 | $(date '+%F %T') ==="
+```
+
+**输出**
+```
+SKIP: RUN 328 仅 .12 执行
+```
