@@ -1,12 +1,16 @@
 {
   "evidence_type": "s2_runtime_offset_evidence",
-  "timestamp": "2026-12-06 22:44:08",
+  "timestamp": "2026-12-06 23:08:17",
   "log_file": "/tmp/baize_s1_baize2b_master.log",
   "machine": "10.239.2.12 (rank-0/master)",
   "total_offset_lines_in_log": 799,
-  "unique_nonzero_offsets": 100,
-  "expected_nonzero": 100,
-  "expected_zero_new_sources": 20,
+  "unique_sources_logged": 100,
+  "expected_total_sources": 120,
+  "expected_shared_nonzero": 100,
+  "expected_new_zero": 20,
+  "actual_shared_nonzero": 100,
+  "actual_new_zero_logged": 0,
+  "note_on_missing": "Shim only logs non-zero offset sources. New sources (stackv3_filt 68-77, math_new_combined 110-119) loaded but not logged.",
   "first_offset_log_line": 3036,
   "first_3_samples": [
     {
@@ -38,6 +42,7 @@
     }
   ],
   "wrapping_shards": 52,
+  "no_wrap_shards": 48,
   "wrapping_detail": [
     {
       "source_name": "en_v1_4/en_v1_4_pb_s014",
@@ -404,31 +409,65 @@
       "deficit": 61819
     }
   ],
-  "zero_violations": 52,
-  "checkpoint_loaded": true,
-  "checkpoint_iteration": 404000,
-  "iterations_completed": 13,
-  "current_iteration": 404013,
-  "canary_target_steps": 200,
-  "canary_status": "IN_PROGRESS (13/200 steps)",
-  "step_times": [11.35, 7.85, 7.92, 8.27, 7.64, 7.74, 7.77, 7.94, 8.52, 7.97, 7.86, 7.81, 7.91],
-  "step_time_avg_excluding_warmup": 7.93,
-  "step_time_target": 7.4,
-  "step_time_meets_target": false,
+  "total_wrap_samples": 4344085,
+  "total_s2_samples": 89600000,
+  "overlap_pct": 4.8483,
+  "wrapping_by_domain": {
+    "en_v1_4": {
+      "count": 1,
+      "wrap_samples": 24225
+    },
+    "ufw_l1_en_hq": {
+      "count": 16,
+      "wrap_samples": 691266
+    },
+    "ufw_zh": {
+      "count": 4,
+      "wrap_samples": 285914
+    },
+    "code_l3": {
+      "count": 1,
+      "wrap_samples": 26297
+    },
+    "math_l1": {
+      "count": 16,
+      "wrap_samples": 2506148
+    },
+    "math_l3": {
+      "count": 14,
+      "wrap_samples": 810235
+    }
+  },
+  "canary_steps_completed": 200,
+  "canary_target": 200,
+  "step_times_s": [
+    7.85,
+    7.92,
+    8.27,
+    7.64,
+    7.74,
+    7.77,
+    7.94,
+    8.52,
+    7.97,
+    7.86,
+    7.81,
+    7.91,
+    7.88,
+    7.82,
+    7.78,
+    7.83,
+    8.51,
+    7.74,
+    7.68
+  ],
+  "avg_step_s": 7.92,
+  "step_target_s": 7.4,
+  "step_within_target": false,
   "nan_count": 0,
   "oom_count": 0,
-  "nccl_nvls_warnings": 27,
-  "total_overlap_samples": 4344085,
-  "total_s2_samples": 89600000,
-  "overlap_rate_pct": 4.85,
-  "overlap_by_source": {
-    "math_l1": {"overlap": 2506148, "samples": 8062576, "rate_pct": 31.1},
-    "math_l3": {"overlap": 810235, "samples": 3294060, "rate_pct": 24.6},
-    "ufw_l1_en_hq": {"overlap": 691266, "samples": 5376000, "rate_pct": 12.9},
-    "ufw_zh": {"overlap": 285914, "samples": 3584000, "rate_pct": 8.0},
-    "code_l3": {"overlap": 26297, "samples": 560000, "rate_pct": 4.7},
-    "en_v1_4": {"overlap": 24225, "samples": 3920002, "rate_pct": 0.6}
-  },
-  "runtime_update_timestamp": "2026-12-06 22:57:00",
-  "conclusion": "100 non-zero offsets confirmed (expected 100). Training running from iter_0404000, 13/200 canary steps completed. Step times avg 7.93s (above 7.4s target). 0 NaN, 0 OOM. BUT 52 shards show wrapping (offset+samples>ds_size) causing ~4.85% S1-S2 overlap (4.34M samples). Zero-overlap NOT achieved. Canary NOT complete. READY NOT written."
+  "current_iteration": 404200,
+  "resume_point": 404000,
+  "s1_env_cursor_json": "cursor_offsets_350k_120shard.json",
+  "conclusion": "CANARY NOT PASS: wrapping=52 overlap=4.85% avg_step=7.92s>7.4s steps=200/200"
 }
