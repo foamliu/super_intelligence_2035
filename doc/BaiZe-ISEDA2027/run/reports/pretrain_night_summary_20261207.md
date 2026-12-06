@@ -18,26 +18,25 @@
 
 **结论**: 4 绿 + 1 黄（step 7.65s > 7.4s 理想值），用户首要目标=GPUs 不空转 → 自动转长跑。
 
-## 3. 当前状态（07:21 最终快照）
+## 3. 当前状态（07:31 最终快照 · 08:00 前最终更新）
 
 | 项 | 值 |
 |:--|:--|
-| iter | 404990 / 700000（990 步已跑） |
-| step avg5 | 7.70s（master last5: 7.61/7.62/7.70/7.66/7.92s） |
-| TFLOP/s/GPU | 915-953 |
-| GPU 利用率 | .12 8卡 89-100% / .29 8卡 97-100% / ~75GB / 55-67°C |
-| loss | 1.445-1.470（稳定） |
-| grad norm | 0.069-0.075（稳定） |
-| LR | 4.95e-4（warmup 495/2000） |
-| .12 AnonPages | 984GB |
-| .12 MemAvailable | 842GB（SwapFree=358MB≈0） |
-| .29 AnonPages | 983GB |
+| iter | 405070 / 700000（1070 步已跑） |
+| step avg5 | 7.82s（master last5: 7.80/7.86/7.99/7.85/7.61s） |
+| TFLOP/s/GPU | 907-953 |
+| GPU 利用率 | .12 8卡 100% / .29 8卡 97-100% / ~75GB / 56-64°C |
+| loss | 1.456-1.473（稳定） |
+| grad norm | 0.069-0.113（稳定·偶发 spike 无影响） |
+| LR | 5.35e-4（warmup 535/2000） |
+| .12 AnonPages | 986GB |
+| .12 MemAvailable | 836GB（SwapFree=359MB≈0） |
+| .29 AnonPages | 984GB |
 | .29 MemAvailable | 1024GB |
-| Cached (.12) | ~484GB |
-| 0 NaN / 0 skip | ✅（990 iters 全 clean） |
-| ckpt | 404000（next save=406000，ETA ~09:30，~1010 步） |
+| 0 NaN / 0 skip | ✅（1070 iters 全 clean） |
+| ckpt | 404000（next save=406000，ETA ~09:30，~930 步） |
 | L1 eval | 410000（ETA ~13:00） |
-| 内存增速 | .12: Anon 07:17→07:21 = 983→984GB（~0.25GB/min·FLAT·稳态）·MemAvail 844→842GB · OOM ETA ~14:00+（远过 08:30） |
+| 内存增速 | .12: Anon 07:27→07:31 = 983→986GB（~0.75GB/min·FLAT·稳态）·MemAvail 842→836GB · OOM ETA ~14:00+（远过 08:30） |
 
 ## 4. 修复内容
 
