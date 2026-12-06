@@ -1,22 +1,24 @@
 ﻿# BAIZE_PRETRAIN_2B_TASK.md
 
-> ## 🚨 立即执行（最高优先）· 2026-12-06 Cline 代录（含用户追加令：torch 立即升 cu129）
+> ## 🚨 立即执行（最高优先 · 用户裁定）· 2026-12-06 Cline 代录
 >
-> **用户在 2026-12-06 追加明确令**：「两台服务器已经是 cuda-12.9 了，**必须立即**将 torch 2.8.0+cu128 升级为 torch 2.8.0+cu129」。
+> **用户裁定（逐字，2026-12-06）**：「既然pretrain说：待用户裁定。那用户的裁定就是：**立即停止训练，安装torch2.8.0+cu129**。如果"需重建全栈"，那就重建。如果pretrain干不了，那就换人。」
 >
-> **现在就做（该停训就停训，不停训之外无前置条件）：**
-> **① 停训 → ② 两台机（`.29`+`.12`）py310 env 都把 torch 换成 `torch-2.8.0+cu129-cp310`（当前=+cu128）→ ③ `FP8_RECIPE=blockwise`（当前 tensorwise，必须切回）→ ④ 跑 `verify_config.sh`（torch 项现在应=2.8.0+cu129/12.9 全绿）→ ⑤ 从 `iter_402000` resume → ⑥ 50 步冒烟（记 step time / tok/s / 0 NaN / 0 skip）。**
+> **这就是裁定。没有任何"待裁定/可选/风险权衡"的余地。现在就做：**
+> **① 停训 → ② 两台机（`.29`+`.12`）py310 env 装 `torch-2.8.0+cu129-cp310`（当前 +cu128）→ ③ 若 flash_attn / TE / mamba_ssm 因 torch 换 cu129 而不兼容 ⇒ 逐一套重建（重编 flash_attn、重编/重装 TE 2.17.1、重编 mamba_ssm），**全栈该重建就重建** → ④ `python -c "import torch;print(torch.__version__, torch.version.cuda)"` 两机都须=`2.8.0+cu129 12.9` → ⑤ `FP8_RECIPE=blockwise` + 从 `iter_402000` resume → ⑥ 50 步冒烟（step time / tok/s / 0 NaN / 0 skip）。**
 >
-> **torch 升 cu129 具体命令**（两机 py310 各执行一次，官方 wheel `torch-2.8.0+cu129-cp310-cp310-manylinux_2_28_x86_64.whl` 已确认存在于 download.pytorch.org/whl/cu129）：
+> **🚫 禁止再写"待用户裁定 / 需重建全栈所以暂缓 / 风险高"作为不做的理由** —— 用户已裁定重建全栈；重建有风险 = 重建的事，不是不做的理由。
+> **🚫 若确实物理上做不到（如 wheel 装不上、编译反复失败）⇒ 写 `BLOCKED: <具体失败证据>` + 已尝试的重建步骤，并**明确"需要换人/换机器"**，不许静默缓办。**
+>
+> **torch 升 cu129 命令**（两机 py310 各执行一次；wheel `torch-2.8.0+cu129-cp310-cp310-manylinux_2_28_x86_64.whl` 已在 download.pytorch.org/whl/cu129 确认存在）：
 > ```bash
 > pip install --no-cache-dir "torch==2.8.0+cu129" --index-url https://download.pytorch.org/whl/cu129
-> # 若上面 +++ 版本号匹配不上，退而用（同索引，wheel 自带 +cu129）：
-> # pip install --no-cache-dir torch==2.8.0 --index-url https://download.pytorch.org/whl/cu129
-> python -c "import torch;print(torch.__version__, torch.version.cuda)"   # 必须输出: 2.8.0+cu129 12.9
+> # 若版本号匹配不上，退而用（同索引，wheel 自带 +cu129）：pip install --no-cache-dir torch==2.8.0 --index-url https://download.pytorch.org/whl/cu129
+> python -c "import torch;print(torch.__version__, torch.version.cuda)"   # 必须: 2.8.0+cu129 12.9
 > ```
-> - ⚠️ **两台机都换**（`.29` 与 `.12` 必须同版本，否则分布式初始化 ABI 不一致）。
-> - ⚠️ 换完 torch 后**首次起训前**确认 flash_attn / TE 2.17.1 与该 torch 的 ABI 仍兼容（若不兼容按既有 patch 流程处理，记 MEMORY）；这是 cu129 升级的**唯一风险点**。
-> - cu129 升级**不是后置项**——它是本轮立即执行的第 ② 步，先于 blockwise resume。
+> **重建全栈顺序建议**：换 torch → 重编 flash_attn（TORCH_CUDA_ARCH_LIST=9.0，sm90）→ 重编/重装 TE 2.17.1（含 `_compute_fp8_block_scaling_support` patch）→ 重编 mamba_ssm → 冒烟。**两台机都换、都重建**（`.29` 与 `.12` 必须同版本，否则分布式 ABI 不一致）。
+> 完成 ①–⑥ 后再做「用户令 #2」flash 16卡大样本重测。
+
 >
 > **完成后**：再做「用户令 #2」flash 16卡大样本重测（#6 P0-1 已完成、无需再做）。
 
