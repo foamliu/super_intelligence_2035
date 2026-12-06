@@ -17,23 +17,23 @@
 
 **结论**: 5 条全绿 → 自动转长跑。
 
-## 3. 当前状态（05:44 快照）
+## 3. 当前状态（05:59 快照）
 
 | 项 | 值 |
 |:--|:--|
-| iter | 404240（240 步已跑） |
-| step avg | 7.65s（last 5: 7517/7644/7644/7847/7596 ms） |
-| TFLOP/s/GPU | 924-965 |
-| GPU 利用率 | .12 8卡 88-100% / .29 8卡 98-100% / ~75GB |
-| loss | 1.452-1.478（稳定，缓降） |
-| grad norm | 0.059-0.074 |
-| LR | 1.2e-4（warmup 120/2000） |
-| AnonPages | .12=896GB / .29=891GB |
-| MemAvailable | .12=945GB / .29=1127GB |
-| 0 NaN / 0 skip | ✅（240 iters 全 clean） |
-| ckpt | 404000（next save=406000，ETA ~09:20） |
-| L1 eval | 410000（ETA ~12:45） |
-| 内存增速 | ~0.5GB/min（burst 已收，OOM ETA ~13:30，远过 08:30） |
+| iter | 404350（350 步已跑） |
+| step avg | 7.65s（last 5: 7574/7498/7564/7655/7653 ms） |
+| TFLOP/s/GPU | 924-964 |
+| GPU 利用率 | .12 8卡 53-100% / .29 8卡 98-100% / ~75GB |
+| loss | 1.443-1.474（稳定，缓降） |
+| grad norm | 0.059-0.070 |
+| LR | 1.75e-4（warmup 175/2000） |
+| AnonPages | .12=913GB / .29=911GB |
+| MemAvailable | .12=929GB / .29=1104GB |
+| 0 NaN / 0 skip | ✅（350 iters 全 clean） |
+| ckpt | 404000（next save=406000，ETA ~09:30） |
+| L1 eval | 410000（ETA ~13:00） |
+| 内存增速 | ~1.3GB/min（05:53→05:59, Anon +8GB/6min, OOM ETA ~17:20, 远过 08:30） |
 
 ## 4. 修复内容
 
@@ -54,7 +54,7 @@
 
 ## 7. 已知风险
 
-- **pymalloc 内存增长**: 三采样实测（05:28-05:30，90s）：.12 AnonPages 854→867→869GB，增速从 25 GB/min 降至 ~2 GB/min（burst 减速，dataset cache-miss 收尾）。05:38 二次采样（5s）：AnonPages 885.95→885.99GB，增速仅 ~0.5 GB/min（burst 完全收尾）。稳态 ~0.5-2 GB/min → OOM ETA ~13:30（远过 08:30 用户到岗）。如 OOM 崩溃，记录状态等用户到岗，不自动重启。
+- **pymalloc 内存增长**: 三采样实测（05:28-05:30，90s）：.12 AnonPages 854→867→869GB，增速从 25 GB/min 降至 ~2 GB/min（burst 减速，dataset cache-miss 收尾）。05:38 二次采样（5s）：AnonPages 885.95→885.99GB，增速仅 ~0.5 GB/min（burst 完全收尾）。05:53→05:59（6min）：AnonPages 905→913GB，增速回升至 ~1.3 GB/min（稳态泄漏）。OOM ETA ~17:20（Anon~1.8TB 天花板 / 1.3GB/min，远过 08:30 用户到岗）。如 OOM 崩溃，记录状态等用户到岗，不自动重启。
 - **两个新源 offset=0**: stackv3_filt / math_new_combined 残留约 5% 重叠，夜间按"接受"处理。
 
 ## 8. 次日建议
