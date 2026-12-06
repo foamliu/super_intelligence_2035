@@ -109,8 +109,8 @@ HTTP 429 time=93.5s               （5 次 retry 全失败后返回 429）
 ```
 PHASE:        9-way ablation predict (fixed 100-set) — arms 0-7 running, arm8 done
 已完成:       arm8 done(101/100); 分母bug修复(04d584e); 429排查(Q1-Q4已答)
-当前动作:     13:45 巡检 — 9 arms(8 running + arm8 done), 768/900 done, 429 ~8.7%(上游限流), CPU≤1.6%·RSS≤700MB·load 23/224, ETA ~19:30
-下一步:       等 8 arms 跑完剩余 132 → merge+eval(分母=100/arm) → 出 ablation 报告
+当前动作:     13:36 巡检 — 8 arms running + arm8 done, 773/900 done(85.9%), nonempty=605(78.2%), 429~20.9% estimate(上游per-key), harness total CPU 76.3%·load 25.6/224·mem avail 1199G·shm 23G/1008G, ETA ~17:00
+下一步:       等 8 arms 跑完剩余 127 → merge+eval(分母=100/arm) → 出 ablation 报告
 阻塞:         无
 ERROR_COUNT:  0
 ```
@@ -344,16 +344,16 @@ ERROR_COUNT:  0
 
 ## 📊 进度快照
 
-PHASE:        9way消融 run1·9×1×100 RUNNING(frozen ablation_set_100)·701 done/900(78%·arm8 done)·8 arms predicting·429间歇(上游per-key)·arms alive推进中·nonempty~88%
-已完成:       ablation_set_100.txt frozen(sha=a88158d2·100 IDs from arm8 golden)·9 arms launched with --ids-file·sentinel+gw_proxy self-heal running·429排查已回答用户询问(Q1-Q4)·分母bug修复(commit 04d584eef6)·11:34复查:8 arms alive·+17cases/27min
-当前动作:     arms retry-loop on gw_proxy 9100·arm0=78(68)·arm1=66(59)·arm2=64(56)·arm3=65(56)·arm4=89(80)·arm5=76(67)·arm6=82(71)·arm7=80(69)·arm8=101(93,done)·429间歇但arms推进
+PHASE:        9way消融 run1·9×1×100 RUNNING(frozen ablation_set_100)·773 done/900(85.9%·arm8 done)·8 arms predicting·429~20.9% est(上游per-key)·arms alive推进中·nonempty 605(78.2%)
+已完成:       ablation_set_100.txt frozen(sha=a88158d2·100 IDs from arm8 golden)·9 arms launched with --ids-file·sentinel+gw_proxy self-heal running·429排查已回答用户询问(Q1-Q4)·分母bug修复(commit 04d584eef6)·13:36复查:8 arms alive·773/900·rate~36 cases/h
+当前动作:     arms retry-loop on gw_proxy 9100·arm0=87(79)·arm1=74(71)·arm2=75(69)·arm3=70(62)·arm4=98(90)·arm5=83(75)·arm6=94(84)·arm7=91(81)·arm8=101(94,done)·429间歇但arms推进
 下一步:       arms自然续跑至100→eval each→9×1×100 ablation report→补跑429-infra缺格→if time→9×1×200
-阻塞:         无(429=上游per-key限流间歇性·arms alive续跑中·ETA~16:45)
+阻塞:         无(429=上游per-key限流间歇性·arms alive续跑中·ETA~17:00)
 ERROR_COUNT:  0
   体积: TASK≈32KB / MEMORY≈31KB
   📦 2026-12-01 22:01 ~ 12-05 23:55 心跳已归档 → daily-memories-harness/2026-12-{02,03,04,05,06}.md
 
-  🔔 心跳 2026-12-06 11:34: **9×1×100 RUNNING (frozen ablation_set_100 sha=a88158d2)** — 701 done/900 (78%) — arm0=78(68)·arm1=66(59)·arm2=64(56)·arm3=65(56)·arm4=89(80)·arm5=76(67)·arm6=82(71)·arm7=80(69)·arm8=101(93,done) — nonempty 619/701=88.3% — 429 间歇(上游 per-key)：9100.log 有 retry(23-25s backoff)但 usage_9100 有 11:33 成功突发(多req/s)·arms 持续推进·rate~38 cases/h — 分母bug已修(commit 04d584eef6·n=100/arm·分母=900) — Q1-Q4已答(429=上游per-key限流·直连3/3=429·per-arm proxy无效) — sentinel: loop+gw_proxy 9090+9100 UP·8 predict orchestrators alive — health: load 24.8/224✅·mem avail 1209G✅·shm✅·disk✅ — **PLAN**: arms自然跑完100→逐臂eval→9×1×100 ablation报告(分母=100·禁交集)→补跑429-infra缺格→if time→9×1×200 — WAITING=0
+  🔔 心跳 2026-12-06 13:36: **9×1×100 RUNNING (frozen ablation_set_100 sha=a88158d2)** — 773 done/900 (85.9%) — arm0=87(79)·arm1=74(71)·arm2=75(69)·arm3=70(62)·arm4=98(90)·arm5=83(75)·arm6=94(84)·arm7=91(81)·arm8=101(94,done) — nonempty 605/773=78.2% — 429 ~20.9% est(上游 per-key)：9100.log 28732 429 lines / 108473 success+28732 429 = 137205 total·9100 usage last 1h=5987 success — 分母bug已修(commit 04d584eef6·n=100/arm·分母=900) — Q1-Q4已答(429=上游per-key限流·直连3/3=429·per-arm proxy无效) — sentinel: loop+gw_proxy 9090+9100 UP·8 predict orchestrators alive — health: load 25.6/224✅·mem avail 1199G✅·shm 23G/1008G✅·harness CPU 76.3% total✅ — **PLAN**: arms自然跑完100→逐臂eval→9×1×100 ablation报告(分母=100·禁交集)→补跑429-infra缺格→if time→9×1×200 — WAITING=0
 
 
 
