@@ -1,13 +1,14 @@
 WAITING: 0
 
-> 🚀 wake#2190 2026-12-07 07:11 · **NFS 仍 jam（93s·borderline）·watcher 健在·GPU6 free·下轮再查**：
-> NFS 状态：`import torch` 实测 **93s**（阈值 90s·load avg=178·pretrain 双机16卡饱和）。**infra 失败（铁律2）·非能力结论**。
-> watcher PID 1363410 健在（ppid=1·etimes=1490s）·最近 4 次 poll 均 jam（06:48/06:54/07:01/07:07）·下次 poll ~07:12。
+> 🚀 wake#2191 2026-12-07 07:17 · **NFS 仍 jam（30s timeout fail）·watcher 健在(1864s)·GPU6 free·P4 继续等**：
+> NFS 状态：`import torch` 30s timeout fail（load avg=171·pretrain 双机16卡饱和）。**infra 失败（铁律2）·非能力结论**。
+> watcher PID 1363410 健在（ppid=1·etimes=1864s）·最近 5 次 poll 均 jam（06:48~07:14）·下次 poll ~07:19。
 > 所有活跃令状态：① 方法论报告(HSPICE/FineSim)✅已交付；② 三阶段 P0-P3✅全闭合（P0=+64pp 正·P1/P2/P3 负结果照写）；③ P4(selective+aug) blocked by NFS·watcher 自动触发。
+> research daily 2026-12-07 输入：① EviPilot(2612.05163)「固定图像+Python工具工作区+证据回看」harness→P5候选（P3已测tool-aug为负结果·EviPilot的差异点=证据回看）；② Route-then-Refine(2612.03260) 多任务适配先冻结backbone routing→P5候选。
 > **下轮计划**：检查 watcher 日志是否已触发 P4 → 如有 summary 则分析结果 + 更新报告。如仍 jam 则继续等待。
 > **GPU6=free(0MiB)·GPU7=非本线·:30001/30003 DOWN**。**WAITING: 0**（infra blocker·loop 快速唤醒）。
 
-> 📦 wake#2189（2026-12-07 06:55·NFS 仍 jam·watcher 健在）已降级至 `daily-memories-vision/2026-12-07.md`。
+> 📦 wake#2190（2026-12-07 07:11·NFS 仍 jam·watcher 健在）已降级至 `daily-memories-vision/2026-12-07.md`。
 > 所有活跃令状态：① 方法论报告(HSPICE/FineSim)✅已交付；② 三阶段 P0-P3✅全闭合（P0=+64pp 正·P1/P2/P3 负结果照写）；③ P4(selective+aug) blocked by NFS·watcher 自动触发。
 > **下轮计划**：检查 watcher 日志是否已触发 P4 → 如有 summary 则分析结果 + 更新报告。如仍 jam 则继续等待。
 > **GPU6=free(0MiB)·GPU7=非本线·:30001/30003 DOWN**。**WAITING: 0**（infra blocker·loop 快速唤醒）。
