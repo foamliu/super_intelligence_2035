@@ -27,7 +27,7 @@ WAITING: 1
 >
 > **pretrain 需做的**：① **不要改 s1.env 的 BLEND_CURSOR_OFFSETS_JSON**（pretrain 之前回退为 9src，已由 data 修复为 120shard）② 从 iter_0404000 resume（**唯一恢复点**，2026-12-06 夜间令更正：原 iter_350000 作废） ③ runtime canary：`[blend-hot-switch]` 日志应显示 100 行 per-shard offset（120 entries 中 100 shared 有非零 offset，20 new offset=0 跳过）/ step≤7.4s / 0 OOM / 0 NaN ④ canary 通过后 data 写 outbox READY 行
 
-> 🔧 **心跳 · 2026-12-07 (R1958, 03:46) — 🛑训练OOM崩溃(02:26:09)·状态稳定无变化(03:46复核)·实际172步·OOM根因=120shard×16rank .npy 331GB+COW破页~1.3TB→1.8TB Anon>2TB RAM·ckpt=404000完好·corrected JSON 0wrapping就绪未部署·两机16卡全0%/0MiB·outbox无READY✅·夜间令6项全✅/❌·OOM与wrapping独立·夜间摘要§29完整·等08:30用户到岗·WAITING:1(等人工)**
+> 🔧 **心跳 · 2026-12-07 (R1959, 03:50) — 🛑训练OOM崩溃(02:26:09)·状态稳定无变化(03:50复核:0训练进程/.12 8卡全0MiB/MemAvail1869GB/Anon7.3GB)·实际172步·OOM根因=120shard×16rank .npy 331GB+COW破页~1.3TB→1.8TB Anon>2TB RAM·ckpt=404000完好·corrected JSON 0wrapping就绪未部署·两机16卡全0%/0MiB·outbox无READY✅·夜间令6项全✅/❌·OOM与wrapping独立·夜间摘要§29完整·等08:30用户到岗·WAITING:1(等人工)**
 >
 > **⚠️ 步数更正（03:10）**：此前 §27 写「最后 iter 405,720 / 损失 1,720 步」系**估算错误**。实测 `grep -c 'Step Time' master.log` = **172**。实际损失 = 172 步（404,000→404,172）。ckpt 404,000 完好。
 >
@@ -75,7 +75,7 @@ WAITING: 1
 ```
 PHASE:        🛑训练OOM崩溃·状态稳定·等08:30用户决定 · 两机16卡全0%/0MiB · ckpt=404000完好 · 实际仅172步(非1720) · OOM根因已定位(.npy 331GB+COW破页~1.3TB→1.8TB Anon) · corrected JSON 0wrapping就绪 · 夜间摘要§29已补完 · WAITING:1(等人工)
 已完成:       夜间令6项全部✅ · canary证据 · 新源排除方案 · iter更正 · 夜间摘要(§29含OOM深度根因+步数更正·完整) · wrapping修复方案(0 wrapping, 未部署) · OOM根因分析(120shard×16rank .npy+COW破页) · corrected JSON复验通过
-当前动作:     03:46 再次确认状态无变化(0训练进程/.12 8卡全0%/0MiB/.29 8卡全0MiB) · 夜间6项交付物齐备(canary JSON+排除方案+夜间摘要§29) · 等待08:30用户到岗
+当前动作:     03:50 再次确认状态无变化(0训练进程/.12 8卡全0MiB/MemAvail1869GB/Anon7.3GB) · 夜间6项交付物齐备(canary JSON+排除方案+夜间摘要§29) · 等待08:30用户到岗
 下一步:       等用户决定:①P0先修OOM(defer_npy_index_mmap+减半blend size) ②P1部署corrected JSON(0 wrapping)+从404000重启 ③step time超标(7.92s>7.4s)
 阻塞:         等人工(08:30用户到岗) · 训练已崩溃不自动重启(夜间令)
 ERROR_COUNT:  0
