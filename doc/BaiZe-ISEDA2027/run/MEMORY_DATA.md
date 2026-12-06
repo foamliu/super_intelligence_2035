@@ -2,18 +2,54 @@
 
 WAITING: 1
 
-> 🔧 **心跳 · 2026-12-06 (R1914, 12:15) — 巡检·训练全速·D2 wholebooks即将完成·系统全绿→设WAITING:1**
+> 🔧 **心跳 · 2026-12-06 (R1915, 12:32) — 回答用户Q3「该相信谁」·D2持续·训练全速·系统全绿→设WAITING:1**
 
 ```
 PHASE:        S2 5src 训练推进 + D2 长文档分词异步
-已完成:       math merge(10shard/2.66T) · code merge(10shard/3.73T) · 5src TSV部署 · S2-S1重叠估算
-当前动作:     巡检 D2 异步分词进度 + 训练监控
+已完成:       math merge(10shard/2.66T) · code merge(10shard/3.73T) · 5src TSV部署 · S2-S1重叠估算 · Q1/Q2/Q3三问全答
+当前动作:     回答用户Q3「之前的计划说零重叠该相信谁」+ 巡检 D2 异步分词进度
 下一步:       D2 wholebooks完成(~13:00)→回填token数→prolong完成(~19:00)→gen_blend --verify→部署 D2 blend TSV
-阻塞:         无（D2 异步 running，wholebooks ETA~0.7h, prolong ETA~6.6h）
+阻塞:         无（D2 异步 running，wholebooks ETA~0.5h, prolong ETA~6.3h）
 ERROR_COUNT:  0
 ```
 
+> ## ❓ 用户询问回答 · 2026-12-06 12:2x — 「之前的计划 data 说是零重叠，我到底该相信谁呢？」
+>
+> **一句话：相信 53.7%。「零重叠」是经独立验证的设计方案，但在生产中从未部署，且后续 merge 使其不可能实现。**
+>
+> ### 时间线与事实
+>
+> | 时间 | 事件 | 「零重叠」状态 |
+> |:--|:--|:--|
+> | 2026-11-22 | 用户选 F 方案（per-source cursor mapping），针对 12src S2 | **设计可行**：7 共享源 key 与 S1 一一匹配 → cursor mapping → overlap=0 |
+> | 2026-11-26/27 | `verify_results.json` 独立测试 8/8 + 7/7 PASS，7 共享源 overlap=0 | **独立验证通过**：但这是测试环境施加了 cursor offsets 的结果 |
+> | 2026-11-28 | S2 实际起跑 | **从未部署**：所有 env 文件中 `BLEND_CURSOR_OFFSETS_JSON=""` 空 → shim applied 但 no-op → 所有源从 position 0 读 → 实际有重叠 |
+> | 2026-12-04/05 | 为解决 OOM，code merge(3→1) + math merge(6→1) → 12src→5src | **彻底破坏**：code_combined/math_combined 新 key 无法匹配 S1 的 code_l2/code_l3/math_l1/math_l3 → cursor mapping 不可能 |
+> | 2026-12-06 | 用户三连问 | 当前实际重叠 = **53.7%**（S2 训练数据中与 S1 重叠占比） |
+>
+> ### 为什么两个说法都「对过」但不矛盾
+>
+> - **「零重叠」= 设计意图 + 独立验证**：F 方案 patch + cursor offsets 在 standalone 测试中确实做到了 overlap=0（`verify_results.json` 为证）。这是 12src 配置下、cursor offsets 被显式施加时的结果。
+> - **「53.7%」= 生产实际**：两个原因叠加使其成为现实：
+>   1. **cursor offsets 从未在生产中应用**（`BLEND_CURSOR_OFFSETS_JSON=""`，见 `train.sh:292` 的 `${BLEND_CURSOR_OFFSETS_JSON:-}` 默认空）→ 即使 12src 也有重叠
+>   2. **merge 破坏了 key 匹配**（12src→5src）→ code/math 即使施加 cursor offsets 也无法映射
+> - **pretrain 记录的 ~0.63%** 是另一个口径（overlap/S1_total），随 S2 进度线性增长，与本线的 53.7%（overlap/S2_total，固定值）不矛盾。
+>
+> ### 证据链
+> - `verify_results.json`：12src standalone 测试，7 共享源 overlap=0 ✅（设计验证）
+> - `cursor_offsets_350k.json`：`s2_source_keys` = 12 源 key（含 code_l2/code_l3/math_l1/math_l3），不含 code_combined/math_combined
+> - `train.sh:292`：`BLEND_CURSOR_OFFSETS_JSON=${BLEND_CURSOR_OFFSETS_JSON:-}` → 默认空 = no-op
+> - `s1.env`：无 `BLEND_CURSOR_OFFSETS_JSON` 赋值 → 生产从未施加
+> - `blend_s2_preblend.tsv`（5src active）：code_combined + math_combined = 新 key
+> - `blend_s1_preblend.tsv`（7src）：code_l2 + code_l3 + math_l1 + math_l3 = S1 原始 key
+
 > **R1914 (2026-12-06 12:15) — 巡检（训练全速·D2 wholebooks即将完成·系统全绿）**：
+> - 训练（pretrain 职责）：iter~403k/700000 · 8/8 GPU 100% · 5src TSV active ✅
+> - D2 prolong: PID 991572 alive (.12, elapsed 45532s≈12.6h, RSS 20.6GB, pcpu=100%), .bin=61G growing, ETA~6.3h(→~19:00 Dec6)
+> - D2 wholebooks: PID 991685 alive (.12, elapsed 45528s≈12.6h, RSS 6.3GB, pcpu=99.9%), .bin=65G growing, ETA~0.5h(→~13:00 Dec6)
+> - 4/6 D2 done ✅ · 5src TSV active ✅ · Anon=743G/MemAvail=1.01T/Cached=1.13T · /nas_user 24T(79%) · /nas_train 25T(89%) · 系统绿
+> - 用户三问已答(Q1零重叠=否 · Q2重叠占比=53.7% · Q3「该相信谁」= 相信53.7%，零重叠是验证过但从未部署的设计)
+> - **设 WAITING:1**：D2 异步分词 running（wholebooks ETA~0.5h, prolong ETA~6.3h，30min 后再巡检）
 > - 训练（pretrain 职责）：iter~403k/700000 · 8/8 GPU 100% · 5src TSV active ✅
 > - D2 prolong: PID 991572 alive (.12, elapsed 44642s≈12.4h, RSS 20.6GB, pcpu=100%), .bin=64.1GB growing @~1.9MB/s, est out~109GB, ETA~6.6h(→~19:00 Dec6)
 > - D2 wholebooks: PID 991685 alive (.12, elapsed 44637s≈12.4h, RSS 6.3GB, pcpu=99.9%), .bin=68.0GB growing @~2.1MB/s, est out~73GB, ETA~0.7h(→~13:00 Dec6)
