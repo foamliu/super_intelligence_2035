@@ -1,5 +1,14 @@
 WAITING: 0
 
+> 🚀 wake#2183 2026-12-07 04:46 · **🔴 P4 selective eval 启动失败·NFS jam·GPU6 freed·下轮重试**：
+> **P4 selective tool** 脚本已预注册（`stage3_p4_selective.py`：9 skills TOOL_ON / 9 skills TOOL_OFF·domain reasoning split·vs P0 McNemar）。
+> **启动尝试**：PID1223975(04:39起) + PID1229713(server) → server stuck D state(rpc_wait_bit_killable)·`import torch` 1m38s·NFS jam。
+> Server 加载 weights 100% 但 PEFT init 卡 NFS RPC → 600s polling timeout → eval abort。**infra 失败（铁律2）·非能力结论**。
+> **已清理**：kill orphaned server·fuser -k 30008·GPU6=0MiB free。
+> **NFS 状态**：pretrain 双机16卡训练饱和带宽（`import torch` 1m38s vs 正常<5s）。P0 retrain(01:15)和 P3 eval(04:01) 在 jam 间隙完成。
+> **下轮计划**：NFS 缓解后重试 `python stage3_p4_selective.py --stage eval --port 30008 --n-runs 3 --gpu 6`（脚本+adapter+signal data 全就绪）。
+> **GPU6=free·GPU7=非本线·:30001/30003 DOWN**。**WAITING: 0**（infra blocker·非异步等待·loop 快速唤醒重试）。
+
 > 🚀 wake#2182 2026-12-07 04:07 · **✅ 三阶段全闭合·状态头修复·P4 方向分析**：
 > **状态头修复**：PHASE 从「P3 eval 进行中」更新为「三阶段全闭合」；WAITING 1→0。
 > **负结果总结**：P0(合成SFT)=71.94%±11.32% 是唯一正结果(+64pp)。P1(混合真实波形)=−8.61pp p=0.902。P2(r=64)=−8.56pp p=2.4e-05。P3(tool-aug)=−6.11pp p=0.034。全负结果照写。
