@@ -2,15 +2,15 @@
 
 WAITING: 0
 
-## 🚀 9×100 ablation run2 (token采集) 运行中 · wake638 03:42
+## 🚀 9×100 ablation run2 (token采集) 运行中 · wake639 03:46
 
 **用户令 2026-12-06 20:0x**：9×100数据保存 · 9×200停下 · 重跑9×100采集token · 不采token=白做
 - **9×200 已停** ✅（无 run3 dirs / 无 200-set 运行）· **9×100 run1 数据已保存** ✅（predictions_ablate_*_run1/ 各 102-107 preds + 报告）
 - **run2 token 采集修复**（wake574-575）：per-arm gw_proxy + cline-patched globalState.json patch
 
-### 9×100 run2 状态（03:42 · wake638 巡检 · 实测 pred JSON[0].usage + gw_proxy usage jsonl 双源）
+### 9×100 run2 状态（03:46 · wake639 巡检 · 实测 pred JSON[0].usage + gw_proxy usage jsonl 双源）
 
-- **9 runner 全活**（9 distinct parent PIDs · 各有活跃 run_single.py 子进程 · etimes~24500s · 无重复）
+- **9 runner 全活**（9 distinct bun/cline processes · arms 0-8 all active · etimes~1800-24500s · 无重复）
 - **9 per-arm gw_proxy 9100-9108 全活**（全部 LISTEN ✅）
 - **token 采集✅（双源交叉验证）**：prediction JSON `usage`{input_tokens,output_tokens,n_api_calls} + gw_proxy per-arm `/tmp/gw_proxy_usage_arm{0-8}.jsonl`{prompt_tokens,completion_tokens}
 - **进度（实测 predictions_ablate_{0-8}_run2/*.json · d[0].usage）**：
@@ -26,10 +26,10 @@ WAITING: 0
   | 7 | 26 | 18 |
   | 8 | 76 | 72 |
   **合计 preds=280/900(31.1%) · 218/280 有usage · token 采集✅**
-- **token 总计✅（gw_proxy usage jsonl · per-call 粒度）**：in=280.86M · out=8.45M · calls=12393 · arm8 in=63.66M(最高) · arm6 in=13.58M(最低·慢臂)
-- **最新 pred 时间戳**：9/9 臂 fresh（最新 arm1/arm8 03:41 · 最旧 arm5 03:15 · 全部活跃）✅
+- **token 总计✅（gw_proxy usage jsonl · per-call 粒度 · 03:46 实测）**：calls合计=12792(arm0=1434/arm1=1038/arm2=1711/arm3=1696/arm4=2193/arm5=1342/arm6=732/arm7=1194/arm8=1452)
+- **最新 pred 时间戳**：9/9 臂 fresh（最新 arm5 03:45 · 最旧 arm3 03:18 · 全部活跃）✅
 - ablation_set_100.txt sha256=a88158d2…09c01ec · 100 ids ✅
-- **系统健康**：load 低 ✅ · mem avail 充足 ✅ · 无 CPU/mem 失控
+- **系统健康**：load 10/224✅ · mem avail 1949G✅ · 最高进程CPU=15.9%(arm5·远低8000%阈值) · 无 CPU/mem 失控
 - **429**：上游 agi-gateway per-key 限流（arm0 log 近 100 行全 429 重试）· gw_proxy 5次重试+backoff 缓解 · runners 持续推进
 - **ETA**：280 preds / ~6.9h = ~41/h · 剩余 620 preds → ETA ~15.1h（~18:48 Dec-07）
 - **计划**：runner 继续自然跑 → arm8 先跑完(76→100) → eval arm8 → 全臂完成后出带token效率ablation报告
