@@ -1,5 +1,19 @@
 # OPS INBOX — 运维下发命令（外部运维编辑，中继只读）
-<!-- RUN_ID: 337 -->## RUN_ID 337 — data 答案进度 / pretrain 实测进度（只读 · .12 · 2026-12-06）
+<!-- RUN_ID: 338 -->## RUN_ID 338 — pretrain 实测结论取证（只读 · .12 · 2026-12-06）
+
+```bash
+set -u
+case "$(hostname)" in *ap12*) ;; *) echo "SKIP: RUN 338 仅 .12"; exit 0;; esac
+echo "[0] host=$(hostname) date=$(date '+%F %T')"
+echo "== A. 最近一次 pretrain agent 结论（loop 日志）=="
+tail -400 /tmp/baize_pretrain_loop.log | grep -nE '实测|overlap|重叠率|doc.?id|结论|%' | tail -25 | cut -c1-200
+echo "== B. 训练当前 iter =="
+tail -1 /tmp/baize_s1_baize2b_worker.log | cut -c1-180
+echo "== C. data 报告 =="
+ls -l /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/reports/report_s2_zero_overlap_plan_zh.html 2>/dev/null || echo "  report missing"
+echo "=== DONE 338 | $(date '+%F %T') ==="
+```
+## RUN_ID 337 — data 答案进度 / pretrain 实测进度（只读 · .12 · 2026-12-06）
 
 ```bash
 set -u
