@@ -2,7 +2,39 @@
 
 WAITING: 1
 
-> 🔧 **心跳 · 2026-12-06 (R1893, 09:25) — 训练全速(8/8 GPU 51-100%) · D2 prolong(.bin=49.5G@1.4MB/s ETA~12h)+wholebooks(.bin=52.0G@1.4MB/s ETA~4.3h)分词alive · Anon=745G/MemAvail=1.02T · 5src TSV active · D2异步运行中→设WAITING:1**
+> 🔧 **心跳 · 2026-12-06 (R1911, 11:18) — 回答用户询问(12src→5src零重叠=否) · D2异步running→设WAITING:1**
+
+> ## ❓ 用户询问回答 · 2026-12-06 — 「12src→5src 后，S2 的训练数据跟 S1 是否仍然零重叠」
+>
+> **结论：不是。12src→5src 后，code 和 math 的零重叠被 merge 破坏；web 仍可零重叠（但实际也未应用 cursor offsets）。**
+>
+> ### 机制回顾
+> F 方案零重叠 = per-source cursor mapping：S1/S2 同一 source key + 同一 seed=1234 → 同一 shuffle_index → S2 从 S1 consumed 位置继续读 → 跳过已消费 docs → overlap=0。
+>
+> ### 12src S2（merge 前）
+> - **理论可实现**：7 共享源（en_v1_4, ufw_l1_en_hq, ufw_zh, math_l1, math_l3, code_l2, code_l3）key 与 S1 一一匹配 → cursor mapping 可行 → `verify_results.json` `real_s1_s2_source_mapping` 12 源全 overlap=0 ✅
+> - **实际未实现**：`BLEND_CURSOR_OFFSETS_JSON=""` 空（从未应用，见 daily-memories/2026-11-29 L445-447）→ 所有源从位置 0 读 → 实测重叠 ~0.63-1.04%（pretrain 记录，用户令"不重启"）
+>
+> ### 5src S2（merge 后，当前 active TSV）
+> | S2 source | S1 对应 | key 匹配? | 零重叠? | 说明 |
+> |:--|:--|:--|:--|:--|
+> | en_v1_4 | en_v1_4 | ✅ | ✅ 可实现 | 未 merge，key 不变 |
+> | ufw_l1_en_hq | ufw_l1_en_hq | ✅ | ✅ 可实现 | 未 merge，key 不变 |
+> | ufw_zh | ufw_zh | ✅ | ✅ 可实现 | 未 merge，key 不变 |
+> | **code_combined** | code_l2 + code_l3 | ❌ 新 key | ❌ **破坏** | BlendSwitcher 视为"新源"→ cursor_offset=0，但物理含 S1 已消费 code_l2(13.44M samples)+code_l3(3.584M samples) 文档 |
+> | **math_combined** | math_l1 + math_l3 | ❌ 新 key | ❌ **破坏** | 同上，含 S1 已消费 math_l1(4.48M)+math_l3(1.792M) 文档 |
+>
+> **根因**：per-source cursor mapping 依赖 source key 身份一致（`blend_switcher.py:121-125` `s1_key_to_idx.get(s2_key, -1)`）。merge 多源为单源 → 新 key 无法匹配 S1 任何单源 → `s2_to_s1_map[s]=-1` → `cursor_offset=0` → 从头读 → S1 已消费文档被重读。即使应用 `cursor_offsets_350k.json` 也无法修复：该 JSON 的 `s2_source_keys` 是 12 源 key（code_l2/code_l3/math_l1/math_l3），不含 code_combined/math_combined。
+>
+> ### 恢复零重叠的选项（供用户决策）
+> - **A｜merge 前做 document-level exclusion**：从 code_l2/code_l3/math_l1/math_l3 中删除 S1 已消费 docs，再 merge → merged source 只含未见 docs → 零重叠。代价：重跑 merge(~2-4h)+重新部署 TSV+重启训练
+> - **B｜扩展 BlendSwitcher 支持 merged source mapping**：map code_combined → {code_l2: 13.44M consumed, code_l3: 3.584M consumed}，在 merged shuffle_index 中跳过对应 docs。代价：开发量中等，需知 merge 时各源文档偏移范围
+> - **C｜不 merge 共享源**：只 merge 新源，保留 code_l2/code_l3/math_l1/math_l3 独立 → 无法降到 5 sources（最低 ~7-8）
+> - **D｜接受 overlap，实测并如实报告**：当前训练已在跑（iter 402k），overlap 已存在（12src 时就有 ~0.63%）；merge 改变 overlap 分布但不改变"有 overlap"这一事实
+>
+> **证据链**：`blend_s1_preblend.tsv`(7 src) · `blend_s2_preblend.tsv`(5 src, code_combined+math_combined) · `cursor_offsets_350k.json`(12 src keys) · `blend_switcher.py:121-125` · `verify_results.json`(`real_s1_s2_source_mapping` overlap=0 ✅) · daily-memories/2026-11-29(BLEND_CURSOR_OFFSETS_JSON="" 空)
+
+> 📦 R1893 心跳 已归档 → 本轮（训练全速·D2持续·系统全绿·无新指令）
 
 > **R1893 (2026-12-06 09:25) — 巡检（训练全速·D2持续·系统全绿·无新指令）**：
 > - 训练（pretrain 职责）：8/8 GPU 51-100% — 训练运行中，data 侧无 action
@@ -109,10 +141,10 @@ WAITING: 1
 > 📦 R1192~R1193 心跳已归档 → `daily-memories-data/2026-11-30.md`
 
 ```
-PHASE:        训练运行中(8/8 GPU 51-100%·pretrain域) · D2 tokenization 4/6 done + 2/6 running(prolong .bin=49.5G@1.4MB/s + wholebooks .bin=52.0G@1.4MB/s) · data merge/TSV全部DONE · 用户令(12-05)已执行
-已完成:       math merge DONE(10shard/2.66T/730.3B tok) · code merge DONE(10shard/3.73T/1.03T tok) · 5src TSV ACTIVE(50shard/5src/4:4:2/prop=1.0✅) · D2 4/6 tokenized(全有bin/idx/json/done) · D2 blend TSV template(14行/prop=1.0✅) · 运维征询5问已答(R1761) · data已接管merge职责 · AgentTrove .done修复
-当前动作:     R1893: 巡检(训练全速8/8·D2 prolong+wholebooks分词中alive~9.4h/.bin=49.5+52.0G@~1.4MB/s/ETA~12+4.3h) · 5src TSV active · 系统全绿 · 无新指令 · 设WAITING:1(D2异步running)
-下一步:       ①D2 wholebooks完成(ETA~4.3h→~13:45)→prolong完成(ETA~12h→~21:30 Dec6) ②回填token数+gen_blend --verify ③D2 blend部署 ④data侧无阻塞
+PHASE:        回答用户询问(12src→5src零重叠) · D2 tokenization 4/6 done + 2/6 running · 5src TSV active
+已完成:       用户询问回答(零重叠=否,code/math被merge破坏) · math merge DONE · code merge DONE · 5src TSV ACTIVE · D2 4/6 tokenized · D2 blend TSV template
+当前动作:     R1911: 回答用户询问「12src→5src后S2与S1是否零重叠」= 否(code_combined/math_combined新key无法cursor mapping) · D2异步running
+下一步:       ①等用户决策(选项A/B/C/D) ②D2 wholebooks+prolong完成→回填token数+gen_blend ③D2 blend部署
 阻塞:         无(data侧)
 ERROR_COUNT:  0
 ```
