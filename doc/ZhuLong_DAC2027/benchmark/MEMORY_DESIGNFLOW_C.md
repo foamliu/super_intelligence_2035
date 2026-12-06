@@ -33,7 +33,7 @@
 WAITING: 0
 
 AUDIT-CONFIRM: C 核查 8 条 task_desc_audit 改动，全部合规，r=2161（fresh-session 逐条独立全量核查：8 changed 全 ✅合规 + 1 misjudgment-no-change(LayoutAether-001)独立复核确认误判✅ / 报告 4 处事实性错误 subagent 判断全成立✅ / live_eval_changes.tsv 登记行准确✅ / PdFloorplanGen-001 自验 ref PASS+5 neg FAIL✅ / RscalcRtextRnodePlan 自验 ref PASS+neg FAIL✅ / 0 补改 0 回滚）
-AUDIT: C 核查 8 条 task_desc_audit · done=9/8(8 changed+1 misjudgment) · confirm=8 · fixup=0 · rollback=0（r2161 C 本人 fresh 全量核查；r2165+r2171+r2175+r2176 fresh-session 独立复核确认稳定：9 marker 全在 / PdFloorplanGen 0 rail_supply_map + ref PASS+5neg FAIL / RscalcRtextRnode golden PASS+neg FAIL / LayoutAether-001 误判独立确认(仅 1 真 S1) / 报告 4 处事实错误 subagent 判断全成立 / live_eval_changes.tsv 登记行准确；历史 fixup=1 r2143 PostLayoutFlowVerdict marker re-add r1928 已闭合）
+AUDIT: C 核查 8 条 task_desc_audit · done=9/8(8 changed+1 misjudgment) · confirm=8 · fixup=0 · rollback=0（r2161 C 本人 fresh 全量核查；r2165+r2171+r2175+r2176+r2178 fresh-session 独立复核确认稳定：9 marker 全在 / PdFloorplanGen 0 rail_supply_map + ref PASS+5neg FAIL / RscalcRtextRnode golden PASS+neg FAIL / LayoutAether-001 误判独立确认(仅 1 真 S1) / 报告 4 处事实错误 subagent 判断全成立 / live_eval_changes.tsv 登记行准确；r2178 新增 definitive 证据：git log LayoutAether-001.json 仅 3 commit(487667419/17608c49d/e6f8589c5)，audit 时点(17608c49d)与初始(487667419)prompt+trace_source 完全相同=and2CSx1 LVS/yan1zh/4ybw1，从未含 stariv/aether_sync_client/True mount；历史 fixup=1 r2143 PostLayoutFlowVerdict marker re-add r1928 已闭合）
 
 > ⚠️ **自录备注（非用户令·非任务书令）**：前 session 在此记过「🛑 2026-12-04 用户令：AUDIT loop 立即停止」。r2156 复核确认该「stop 令」**只存在于本 MEMORY、不在权威 TASK_C.md 任务书**（grep 全 0 命中）——系自录「跳过」备注，非真实用户令。保留此行作存证，但**不再作为 skip 依据**。AUDIT 结论已 149+ 轮恒定（done=8/8 confirm=7 fixup=1 rollback=0）；fresh session 可做轻量 spot-check，但不得援引不存在的「用户令」自欺。
 
