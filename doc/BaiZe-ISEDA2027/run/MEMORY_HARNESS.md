@@ -8,7 +8,7 @@ WAITING: 0
 - **9×200 已停** ✅ · **9×100 run1 数据已保存** ✅（predictions_ablate_*_run1/ 各 102-107 preds + 报告）
 - **run2 token 采集修复**（wake574-575）：per-arm gw_proxy + cline-patched globalState.json patch
 
-### 9×100 run2 状态（02:51 · wake629 巡检 · 实测 prediction JSON[0].usage 聚合）
+### 9×100 run2 状态（03:00 · wake630 巡检 · 实测 prediction JSON[0].usage 聚合）
 
 - **9 runner 全活**（9 × run_verified_full.py · PID 75904/88085/105677/119444/132441/143098/152953/161820/1169355 · etimes~22400s≈6.2h · ppid=1 setsid孤儿）
 - **9 per-arm gw_proxy 9100-9108 全活** · per-arm usage jsonl fresh（7393 total lines）
@@ -21,17 +21,17 @@ WAITING: 0
   | 2 | 24 | 18 | 76.2 | 2.59 | 3773 |
   | 3 | 26 | 20 | 66.9 | 2.38 | 3265 |
   | 4 | 19 | 13 | 75.9 | 2.96 | 3247 |
-  | 5 | 22 | 14 | 79.4 | 1.86 | 3257 |
+  | 5 | 23 | 15 | 80.6 | 1.91 | 3291 |
   | 6 | 23 | 14 | 47.3 | 2.00 | 2742 |
   | 7 | 20 | 12 | 52.7 | 1.85 | 2387 |
-  | 8 | 63 | 59 | 114.1 | 1.66 | 2695 |
-  **合计 preds=236/900(26.2%) · 175/236 有usage · token 采集✅**
-- **token 总计✅**：pred JSON 总 **620.5M tok**（in=620.5M · out=19.16M · calls=27039）· proxy log 7393 lines（per-call 粒度）
-- **最新 pred 时间戳**：arm8@02:50 · arm0@02:48 · arm2@02:47 · arm5@02:46 · arm4@02:42 · arm6@02:40 · arm3@02:39 · arm7@02:37 · arm1@02:32 → 全臂活跃，无卡死
+  | 8 | 64 | 60 | 115.6 | 1.68 | 2752 |
+  **合计 preds=238/900(26.4%) · 177/238 有usage · token 采集✅**
+- **token 总计✅**：pred JSON 总 **642.5M tok**（in=623.3M · out=19.22M · calls=27130）· proxy log 7781 lines（per-call 粒度）
+- **最新 pred 时间戳**：arm8@02:54 · arm5@02:53 · arm0@02:48 · arm2@02:47 · arm4@02:42 · arm6@02:40 · arm3@02:39 · arm7@02:37 · arm1@02:32 → 全臂活跃，无卡死
 - ablation_set_100.txt sha256=a88158d2…09c01ec · 100 ids ✅
 - **系统健康**：load 8.18/224 ✅ · mem avail 1949G ✅ · 无 CPU/mem 失控（max harness bun ~16%）
 - **429**：gw_proxy_9100.log 累计 33607 行（历史 429 retry 日志，成功不记日志）；per-arm 429 已缓解
-- **ETA**：236 preds / 6.2h = ~38/h · 剩余 664 preds → ETA ~17.5h（arm8 领先 63/100，慢臂 19-26/100）
+- **ETA**：238 preds / 6.3h = ~38/h · 剩余 662 preds → ETA ~17.5h（arm8 领先 64/100，慢臂 19-26/100）
 - **计划**：runner 继续自然跑 → arm8 先跑完(63→100) → eval arm8 → 全臂完成后出带token效率ablation报告
 - 下一步：监控各臂进度 · arm8 完成后 eval · 全臂完成后出报告
 
@@ -185,9 +185,9 @@ HTTP 429 time=93.5s               （5 次 retry 全失败后返回 429）
 - **金标清单 sha256**：`a88158d237824dfbd2fb780eabefe0fdc4c2a29862eb9fa38872b2a3e09c01ec`
 
 ```
-PHASE:        9×100 ablation run2 (token采集) — 236/900 preds, 175 with usage, 620.5M tok, 9 runner alive
+PHASE:        9×100 ablation run2 (token采集) — 238/900 preds, 177 with usage, 642.5M tok, 9 runner alive
 已完成:       9×100 ablation run1全done+报告; 分母bug修复(04d584e); 429排查Q1-Q4已答; 金标100清单冻结; run2 token采集根因1修复(per-arm gw_proxy); run2根因2修复(cline-patched globalState.json patch); run2启动+token采集验证; is_predicted修复(空patch不再skip); 43个空patch pred已删除
-当前动作:     02:51 — 9 runner alive(236/900 preds·175 with usage·620.5M tok/27039 calls)·token采集✅(双源:pred JSON[0].usage+gw_proxy per-arm jsonl 7393 lines)·arm8领先(63/100)·慢臂19-26/100·load8.18/224✅·mem1949G✅·无CPU失控·ETA~17.5h
+当前动作:     03:00 — 9 runner alive(238/900 preds·177 with usage·642.5M tok/27130 calls)·token采集✅(双源:pred JSON[0].usage+gw_proxy per-arm jsonl 7781 lines)·arm8领先(64/100)·慢臂19-26/100·load14/224✅·mem2040G✅·无CPU失控·ETA~17.5h
 下一步:       runner跑完100/臂→补跑infra/quota-blocked case→eval(n=100)→带token效率ablation报告
 阻塞:         API quota/429(上游网关per-key限流,间歇性,非infra可控)
 ERROR_COUNT:  0
@@ -198,6 +198,8 @@ ERROR_COUNT:  0
 > **9 路消融配置（2026-12-04 用户令，仍活跃）**：arm0-7=zhulong(policy×compact×thinking); arm8=cline-patched 3.0.76; model=deepseek-v4-flash; gw_proxy 9090/9100; ablation_set_100.txt(sha=a88158d2); 分母=100/arm(commit 04d584eef6 修复空 patch 过滤 bug)
 >
 > ---
+
+> **心跳 wake630 · 03:00** — 9×100 run2 token采集·9 runner全活(238/900 preds·177 with usage·642.5M tok/27130 calls)·token采集✅(双源:pred JSON[0].usage+gw_proxy per-arm jsonl 7781 lines全fresh)·429间歇(gw_proxy_9100.log 33607行·上游per-key限流)·arm8领先(64/100)·其余19-26/100·全臂活跃(最新pred<20min内)·load14/224✅·mem2040G✅·无CPU失控·ETA~17.5h · 📦体积:TASK=26KB/MEMORY=35KB(归档14.8KB)
 
 > **心跳 wake629 · 02:51** — 9×100 run2 token采集·9 runner全活(236/900 preds·175 with usage·620.5M tok/27039 calls)·token采集✅(双源:pred JSON[0].usage+gw_proxy per-arm jsonl 7393 lines全fresh)·429间歇(gw_proxy_9100.log 33607行·上游per-key限流)·arm8领先(63/100)·其余19-26/100·全臂活跃(最新pred<20min内)·load8.18/224✅·mem1949G✅·无CPU失控(max~16%)·ETA~17.5h · 📦体积:TASK=26KB/MEMORY=31KB(归档14.8KB)
 
