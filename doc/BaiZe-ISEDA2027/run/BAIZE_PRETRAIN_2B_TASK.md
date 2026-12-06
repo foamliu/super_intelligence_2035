@@ -89,8 +89,9 @@
 > 3. 实验结束**逐字节 diff**：`diff <(md5sum common.env) <冻结快照>` 必须为 0 才算还原，未还原不得切回 production。
 >
 > ### 启动前置校验（强制）
-> - **每次启动/重启训练前，必须先跑** `bash /nas_train/app.e0031982/code/baize-llm/scripts/verify_config.sh`（Cline 已起草，见 `run/pretrain/verify_config.sh`）；**校验不过 ⇒ 拒绝启动并报警**（exit≠0）。
-> - 该脚本核对：`FP8_RECIPE=blockwise` · 精度=FP8 · `GBS=256`/`seq=16384` · **`torch==2.8.0+cu129`（且 `torch.version.cuda==12.9`）** · `BAIZE_ATTENTION_BACKEND=flash` · active TSV code 比例=40%/5src · **#8 组（OVERLAP_GATHER=0 · FP8_DPA=0 · BIAS_ACT=0 · CUDA_GRAPH_OFF=1 · MBS=1 · DP16/TP1/CP1 · recompute OFF · CE/ROPE_FUSION=1 · FP8_WGRAD=1）** · 并与 `common.env.FROZEN.bak` 做 md5 比对（若存在）。
+> - **每次启动/重启训练前，必须先跑** `bash /nas_train/app.e0031982/code/baize-llm/scripts/verify_config.sh`（Cline 已起草，见 `run/pretrain/verify_config.sh`）。
+> - **校验不过 ⇒ 先修到通过再启动**（你有权且应当改正：装 cu129、切 blockwise、修 env 都是你的活）；**不要因为"校验不过"就停在原地**——把 FAIL 的具体项修好再起。只有**物理上修不了**（wheel 装不上/编译反复失败）才写 `BLOCKED:<证据>` + "需换人/换机器"。
+> - 该脚本核对：`FP8_RECIPE=blockwise` · 精度=FP8 · `GBS=256`/`seq=16384` · **`torch==2.8.0+cu129`（且 `torch.version.cuda==12.9`）** · `BAIZE_ATTENTION_BACKEND=flash` · active TSV code 比例=40%/5src · **#8 组** · 与 `common.env.FROZEN.bak` md5 比对（若存在）。
 >
 > ### 首轮必做（冻结基线快照）
 > 本令下达后第一件事：**报当前真实值 + 生成冻结快照**——
@@ -266,7 +267,8 @@
 >
 > - 每轮 MEMORY 记一行：`#<轮次> 四层评测 · L1=<avg> L2=<key> L3=<status> L4=<status> · 本轮动作：<一句话>`
 > - 新建/维护 `reports/report_pretrain_eval_4tier_zh.html`（中文 · 单文件自包含）—— **这是评测报告，不是论文建议**。
-> - 发现某层需配方调整 ⇒ 写进 MEMORY「待决策」区并给出你的建议方案（含预期收益与风险）；生产配置由用户拍板后改。
+> - 发现某层需配方调整 ⇒ 写进 MEMORY「待决策」区并给建议方案；**但注意**：属于「🔒 冻结配置区 #1–#8」的项，**一律不许动**（见顶部冻结区）；非冻结项若需改，按冻结区「变更三件套」执行（不覆盖 production、实验用副本）。**不要因\"需用户拍板\"而搁置用户已明确下令的动作。**
+
 
 
 ### 🧭 工作约定（常驻 · 中性表述，替代旧「收尾铁律／体积规程／归档纪律／报告纪律」四段）
@@ -284,7 +286,8 @@
 > 📦 §运维令·2026-11-10（刷新 ISEDA2027 论文预训练章节 · 详细指令）已归档 → `run/ARCHIVE_OPERATOR_PRETRAIN.md`「归档 2026-11-15」节。
 > 📦 **2026-11-06 ~ 11-25 的 14 条旧令已折叠**（论文回填 × 4 / 评测异常调查 × 3 / CPU 评测提速 × 2 / 日报 / 吞吐诊断四令 等）
 > → 全文见 `run/ARCHIVE_OPERATOR_PRETRAIN.md`。**2026-12-05 用户令「不再考虑论文」⇒ 其中与论文回填相关的全部失效。**
-> 仍有效的只有：**L1 评测节奏（每 10k 一评）** 与 **评测避免拖训练吞吐**（`-t 4` + `nice -n 19` + 单 ckpt 串行）。
+> 仍有效的只有：**L1 评测节奏（每 10k 一评）** 与 **评测避免拖训练吞吐**（`-t 4` + `nice -n 19` + 单 ckpt 串行，**仅指"训练在跑时，eval 负载别拖慢 step"**——**不适用于"用户令要求停训做配置变更/重装"时**；停训做 cu129/blockwise 等属用户明令，不受此约束）。
+
 
 > 📦 **2026-11-18 吞吐诊断四令**（14:2x 告知重启 / 13:1x 立即重启 / 11:1x 授权重启 / 10:5x 排查吞吐腰斩）**✅ 均已完成** → 原文归档 `run/ARCHIVE_OPERATOR_PRETRAIN.md`「归档 2026-11-19」节。**结论**：根因=`.12` CPU 争抢（data 线 MegaMath 分词 `pc2_fast.py` 8925% CPU 占 89 核）；运维直接干预重启训练自 iter_244000；data 线释放 CPU 后 step time 从 ~13.3s 回落至 ~7.0s，吞吐闭环。截至 2026-11-19 06:36 训练健康 iter=252000/700000 step~7.0s/1030TFLOP/0NaN/0skip。需要时再读。
 
