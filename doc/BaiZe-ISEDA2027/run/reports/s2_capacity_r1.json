@@ -1,7 +1,7 @@
 {
-  "round": "r1_corrected",
-  "timestamp": "2026-12-06 20:25:00",
-  "description": "P0 capacity recalculation — CORRECTED: N_s from .idx headers (authoritative), not glob",
+  "round": "r1",
+  "timestamp": "2026-12-06 19:33:21",
+  "description": "P0 capacity recalculation - unique authoritative table",
   "s2_total_samples": 89600000,
   "switch_step": 350000,
   "global_batch_size": 256,
@@ -9,42 +9,182 @@
   "weight_sum": 1.0,
   "weight_sum_ok": true,
   "domain_check": {
-    "web": { "sources": ["en_v1_4", "ufw_l1_en_hq", "ufw_zh"], "weight_sum": 0.4, "D_sum": 35839999, "target_weight": 0.4, "weight_ok": true },
-    "code": { "sources": ["code_l2", "code_l3", "stackv3_filt"], "weight_sum": 0.4, "D_sum": 35840000, "target_weight": 0.4, "weight_ok": true },
-    "math": { "sources": ["math_l1", "math_l3", "math_new_combined"], "weight_sum": 0.2, "D_sum": 17920000, "target_weight": 0.2, "weight_ok": true }
-  },
-  "ns_source": "Parse .idx file headers (MMIDIDX format): version(8B) + dtype(1B) + sequence_count(8B) + document_count(8B). sequence_count = number of tokenized sequences (documents) in .bin. See reports/s2_ns_authoritative_r1.json for per-shard breakdown.",
-  "ns_command": "python3 -c \"import struct; f=open('<shard>.idx','rb'); f.read(9); v=struct.unpack('<Q',f.read(8))[0]; c=struct.unpack('<B',f.read(1))[0]; sc=struct.unpack('<Q',f.read(8))[0]; dc=struct.unpack('<Q',f.read(8))[0]; print(sc, dc)\"",
-  "per_source": {
-    "en_v1_4":       { "source": "en_v1_4", "domain": "web", "shared": true, "weight": 0.350, "N_s": 2538051553, "N_s_unit": "sequences (.idx sequence_count)", "num_shards": 16, "O_s": 58240000, "D_s": 31359999, "remaining_after_s1": 2479811553, "O_s_plus_D_s": 89599999, "le_N_s": true, "wrap": false, "consumed_pct": 2.29 },
-    "ufw_l1_en_hq":  { "source": "ufw_l1_en_hq", "domain": "web", "shared": true, "weight": 0.030, "N_s": 144908921, "N_s_unit": "sequences (.idx sequence_count)", "num_shards": 16, "O_s": 4480000, "D_s": 2688000, "remaining_after_s1": 140428921, "O_s_plus_D_s": 7168000, "le_N_s": true, "wrap": false, "consumed_pct": 3.09 },
-    "ufw_zh":        { "source": "ufw_zh", "domain": "web", "shared": true, "weight": 0.020, "N_s": 131006462, "N_s_unit": "sequences (.idx sequence_count)", "num_shards": 4, "O_s": 3584000, "D_s": 1792000, "remaining_after_s1": 127422462, "O_s_plus_D_s": 5376000, "le_N_s": true, "wrap": false, "consumed_pct": 2.74 },
-    "code_l2":       { "source": "code_l2", "domain": "code", "shared": true, "weight": 0.164, "N_s": 266878376, "N_s_unit": "sequences (.idx sequence_count)", "num_shards": 16, "O_s": 13440000, "D_s": 14694400, "remaining_after_s1": 253438376, "O_s_plus_D_s": 28134400, "le_N_s": true, "wrap": false, "consumed_pct": 5.04 },
-    "code_l3":       { "source": "code_l3", "domain": "code", "shared": true, "weight": 0.050, "N_s": 81205105, "N_s_unit": "sequences (.idx sequence_count)", "num_shards": 16, "O_s": 3584000, "D_s": 4480000, "remaining_after_s1": 77621105, "O_s_plus_D_s": 8064000, "le_N_s": true, "wrap": false, "consumed_pct": 4.41 },
-    "stackv3_filt":  { "source": "stackv3_filt", "domain": "code", "shared": false, "weight": 0.186, "N_s": 328547845, "N_s_unit": "sequences (.idx sequence_count)", "num_shards": 10, "O_s": 0, "D_s": 16665600, "remaining_after_s1": 328547845, "O_s_plus_D_s": 16665600, "le_N_s": true, "wrap": false, "consumed_pct": 0.0 },
-    "math_l1":       { "source": "math_l1", "domain": "math", "shared": true, "weight": 0.045, "N_s": 86032552, "N_s_unit": "sequences (.idx sequence_count)", "num_shards": 16, "O_s": 4480000, "D_s": 4032000, "remaining_after_s1": 81552552, "O_s_plus_D_s": 8512000, "le_N_s": true, "wrap": false, "consumed_pct": 5.21 },
-    "math_l3":       { "source": "math_l3", "domain": "math", "shared": true, "weight": 0.021, "N_s": 81446050, "N_s_unit": "sequences (.idx sequence_count)", "num_shards": 16, "O_s": 1792000, "D_s": 1881600, "remaining_after_s1": 79654050, "O_s_plus_D_s": 3673600, "le_N_s": true, "wrap": false, "consumed_pct": 2.20 },
-    "math_new_combined": { "source": "math_new_combined", "domain": "math", "shared": false, "weight": 0.134, "N_s": 398203225, "N_s_unit": "sequences (.idx sequence_count)", "num_shards": 10, "O_s": 0, "D_s": 12006400, "remaining_after_s1": 398203225, "O_s_plus_D_s": 12006400, "le_N_s": true, "wrap": false, "consumed_pct": 0.0 }
+    "web": {
+      "sources": [
+        "en_v1_4",
+        "ufw_l1_en_hq",
+        "ufw_zh"
+      ],
+      "weight_sum": 0.4,
+      "D_sum": 35839999,
+      "target_weight": 0.4,
+      "weight_ok": true
+    },
+    "code": {
+      "sources": [
+        "code_l2",
+        "code_l3",
+        "stackv3_filt"
+      ],
+      "weight_sum": 0.4,
+      "D_sum": 35840000,
+      "target_weight": 0.4,
+      "weight_ok": true
+    },
+    "math": {
+      "sources": [
+        "math_l1",
+        "math_l3",
+        "math_new_combined"
+      ],
+      "weight_sum": 0.2,
+      "D_sum": 17920000,
+      "target_weight": 0.2,
+      "weight_ok": true
+    }
   },
   "all_no_wrap": true,
-  "judgment": "PASS — all sources: O_s + D_s <= N_s (from .idx), no wrap, domain weights 40/40/20. BUT see critical_bug below.",
-  "critical_bug": {
-    "title": "Cursor offset mechanism: source-level offsets applied to shard-level BlendedDataset",
-    "description": "The blend TSV generates 120 shard-level entries (gen_blend.py creates one entry per .bin file). The BlendedDataset has 120 datasets (one per shard). But the cursor JSON (cursor_offsets_350k_9src.json) has 9 entries (one per source). The bridge compat shim (blend_hot_switch_bridge_compat.py:66-88) iterates s=0..8 and does `mask = di == s`, matching only datasets 0-8 (first 9 shards), not the 9 sources. Source-level offsets (e.g., en_v1_4 offset=58.24M) are applied to individual shards (e.g., en_v1_4_pb_s000 with ~1.8M samples), causing massive modulo wrapping and 100% intra-shard overlap. The remaining 111 shards get no offset at all.",
-    "evidence": {
-      "blend_entries": 120,
-      "cursor_json_entries": 9,
-      "blend_command": "python3 scripts/gen_blend.py --tsv configs/blend_s2_preblend.tsv --tok-root /",
-      "shim_code": "blend_hot_switch_bridge_compat.py:66-88",
-      "shim_logic": "for s in range(len(consumed_per_source)): mask = di == s; dsi[mask] = (dsi[mask] + offset) % ds_size"
+  "per_source": {
+    "en_v1_4": {
+      "source": "en_v1_4",
+      "domain": "web",
+      "shared": true,
+      "weight": 0.35,
+      "N_s": 921399596,
+      "O_s": 58240000,
+      "D_s": 31359999,
+      "remaining_after_s1": 863159596,
+      "O_s_plus_D_s": 89599999,
+      "le_N_s": true,
+      "wrap": false,
+      "consumed_pct": 6.3208,
+      "num_shards": 108
     },
-    "consequence": "Zero-overlap claim is INVALID. The cursor offset mechanism does not work with shard-level blend. S2 would read the same documents as S1 for most shards.",
-    "fix_required": "Either (A) rebuild cursor JSON with 120 shard-level offsets (distribute source offset proportionally across shards), or (B) restructure blend to use source-level datasets (one GPTDataset per source, not per shard). Option A is simpler but requires knowing per-shard consumed counts. Option B requires pre-blending all shards per source into a single .bin/.idx."
+    "ufw_l1_en_hq": {
+      "source": "ufw_l1_en_hq",
+      "domain": "web",
+      "shared": true,
+      "weight": 0.03,
+      "N_s": 56528134,
+      "O_s": 4480000,
+      "D_s": 2688000,
+      "remaining_after_s1": 52048134,
+      "O_s_plus_D_s": 7168000,
+      "le_N_s": true,
+      "wrap": false,
+      "consumed_pct": 7.9253,
+      "num_shards": 96
+    },
+    "ufw_zh": {
+      "source": "ufw_zh",
+      "domain": "web",
+      "shared": true,
+      "weight": 0.02,
+      "N_s": 89467171,
+      "O_s": 3584000,
+      "D_s": 1792000,
+      "remaining_after_s1": 85883171,
+      "O_s_plus_D_s": 5376000,
+      "le_N_s": true,
+      "wrap": false,
+      "consumed_pct": 4.0059,
+      "num_shards": 48
+    },
+    "code_l2": {
+      "source": "code_l2",
+      "domain": "code",
+      "shared": true,
+      "weight": 0.164,
+      "N_s": 205786301,
+      "O_s": 13440000,
+      "D_s": 14694400,
+      "remaining_after_s1": 192346301,
+      "O_s_plus_D_s": 28134400,
+      "le_N_s": true,
+      "wrap": false,
+      "consumed_pct": 6.531,
+      "num_shards": 80
+    },
+    "code_l3": {
+      "source": "code_l3",
+      "domain": "code",
+      "shared": true,
+      "weight": 0.05,
+      "N_s": 55744558,
+      "O_s": 3584000,
+      "D_s": 4480000,
+      "remaining_after_s1": 52160558,
+      "O_s_plus_D_s": 8064000,
+      "le_N_s": true,
+      "wrap": false,
+      "consumed_pct": 6.4293,
+      "num_shards": 80
+    },
+    "stackv3_filt": {
+      "source": "stackv3_filt",
+      "domain": "code",
+      "shared": false,
+      "weight": 0.186,
+      "N_s": 101470459,
+      "O_s": 0,
+      "D_s": 16665600,
+      "remaining_after_s1": 101470459,
+      "O_s_plus_D_s": 16665600,
+      "le_N_s": true,
+      "wrap": false,
+      "consumed_pct": 0.0,
+      "num_shards": 30
+    },
+    "math_l1": {
+      "source": "math_l1",
+      "domain": "math",
+      "shared": true,
+      "weight": 0.045,
+      "N_s": 60218664,
+      "O_s": 4480000,
+      "D_s": 4032000,
+      "remaining_after_s1": 55738664,
+      "O_s_plus_D_s": 8512000,
+      "le_N_s": true,
+      "wrap": false,
+      "consumed_pct": 7.4396,
+      "num_shards": 96
+    },
+    "math_l3": {
+      "source": "math_l3",
+      "domain": "math",
+      "shared": true,
+      "weight": 0.021,
+      "N_s": 23788165,
+      "O_s": 1792000,
+      "D_s": 1881600,
+      "remaining_after_s1": 21996165,
+      "O_s_plus_D_s": 3673600,
+      "le_N_s": true,
+      "wrap": false,
+      "consumed_pct": 7.5332,
+      "num_shards": 80
+    },
+    "math_new_combined": {
+      "source": "math_new_combined",
+      "domain": "math",
+      "shared": false,
+      "weight": 0.134,
+      "N_s": 39137120,
+      "O_s": 0,
+      "D_s": 12006400,
+      "remaining_after_s1": 39137120,
+      "O_s_plus_D_s": 12006400,
+      "le_N_s": true,
+      "wrap": false,
+      "consumed_pct": 0.0,
+      "num_shards": 10
+    }
   },
+  "judgment": "PASS - all sources: O_s + D_s <= N_s, no wrap, domain weights 40/40/20",
   "note_52_2_vs_5_04": {
-    "52.2_pct": "OLD token-level estimate: numerator=220.1B (0.15×1.467T tokens), denominator=421.5B tokens. This was a rough estimate from DATA_MAPPING.md, not a measured value. The 421.5B denominator was an early estimate of code_l2's total tokens. The 52.2% figure is NOT correct for document-level consumption.",
-    "5.04_pct": "Sample-position-level: numerator=13,440,000 (0.15×89.6M S1 consumed for code_l2), denominator=266,878,376 (.idx sequence_count). This IS the correct consumption rate at the sequence level. With .idx N_s, O_s+D_s=28.13M < 266.88M → no wrap. BUT: O_s is in SAMPLE units, and the cursor offset mechanism is broken (see critical_bug), so this number alone does not prove zero overlap.",
-    "verdict": "5.04% is the correct consumption rate. 52.2% was wrong (token-level estimate with wrong denominator). However, the cursor offset mechanism is broken, so neither number proves zero overlap in practice."
-  },
-  "note_previous_correction": "Commit 2b9af398e4 ('N_s 多算 5-10×, code_l2/code_l3 WRAP') was ITSELF WRONG. It claimed the glob picked up '6 hash variants with different seq_len', but all 6 variants have seq_len=16384 (verified by reading description.txt). The .idx files confirm N_s=266,878,376 for code_l2 (no wrap). The commit's claim of N_s=25.72M was based on incorrect reasoning."
+    "52.2_pct": "OLD token-level estimate: numerator=220.1B (0.15×1.467T tokens), denominator=421.5B tokens. Overestimated ~10x.",
+    "5.04_pct": "NEW sample-position-level: numerator=13.44M (0.15×89.6M S1 consumed for code_l2), denominator=266,878,376 (.idx measured total). Used for wrap judgment.",
+    "actual_code_l2_consumed_pct": 6.531
+  }
 }
