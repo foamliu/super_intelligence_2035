@@ -1,12 +1,12 @@
 WAITING: 1
 
-> 🚀 wake#1873 2026-12-06 09:50 · **🔵 P0 retrain 训练中（step 3300/10006·8.31s/step·ETA~15.5h·健康）**：
-> **PID3565526 alive**（Rl state·28350s≈7.9h wall·GPU6 15077MiB 31%util）。日志 `/tmp/p0_retrain_local2_20261206.log`（step3300 loss=0.0000 avg10=0.0106·mtime 刚 flush）。
+> 🚀 wake#1874 2026-12-06 09:57 · **🔵 P0 retrain 训练中（step 3350/10006·8.31s/step·ETA~15.4h·健康）**：
+> **PID3565526 alive**（Rl state·28770s≈8.0h wall·GPU6 15077MiB 31%util）。日志 `/tmp/p0_retrain_local2_20261206.log`（step3350 loss=0.0000 avg10=0.0188·mtime 09:51）。
 > **P3 prep 验证**（wake#1872 已过）：`stage3_p3_tool.py` import OK·全路径存在·仅缺 `adapter_model.safetensors`（retrain 完成后产出）。
-> **ETA**：(10006−3300)×8.31s ≈ 15.5h（≈明日凌晨 ~01:15）。
+> **ETA**：(10006−3350)×8.31s ≈ 15.4h（≈明日凌晨 ~01:20）。
 > **git**：本轮仅更新 MEMORY。**WAITING: 1**（P0 retrain 后台跑·poll）。
 
-> 📦 wake#1864~#1798（2026-12-06 02:2x~09:0x，~67 轮 P0 retrain polling·step 150→2950）已滚动归档至 `daily-memories-vision/2026-12-06.md`。
+> 📦 wake#1873~#1798（2026-12-06 02:2x~09:5x，~70 轮 P0 retrain polling·step 150→3350）已滚动归档至 `daily-memories-vision/2026-12-06.md`。
 
 > 📦 wake#1859~#1798（2026-12-06 02:2x~08:3x，~60 轮 P0 retrain polling·step 150→2750）已滚动归档至 `daily-memories-vision/2026-12-06.md`。
 
