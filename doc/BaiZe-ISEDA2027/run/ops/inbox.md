@@ -1,4 +1,33 @@
 # OPS INBOX — 运维下发命令（外部运维编辑，中继只读）
+<!-- RUN_ID: 347 -->## RUN_ID 347 — 26% 重叠归因（正确路径）：日志/offsets/审计逻辑（只读 · .12 · 2026-12-06 19:2x）
+
+```bash
+set -u
+echo "[0] host=$(hostname) date=$(date '+%F %T')"
+cd /nas_train/app.e0031982/code/super_intelligence_2035 2>/dev/null || exit 0
+echo "== A. logs by mtime =="
+ls -lt /tmp/baize_s1*.log /tmp/baize_s1_baize2b_worker.log 2>/dev/null | head -5
+echo "== B. newest log tail =="
+f=$(ls -t /tmp/baize_s1*.log 2>/dev/null | head -1); echo "FILE=$f"
+grep -oE 'iteration +[0-9]+/ *700000' "$f" 2>/dev/null | tail -3
+tail -2 "$f" 2>/dev/null | cut -c1-170
+echo "== C. shim/cursor evidence in log =="
+grep -iE 'cursor|offset' "$f" 2>/dev/null | tail -8 | cut -c1-200
+echo "== D. cursor json (correct path) =="
+ls -l doc/BaiZe-ISEDA2027/run/data/blendswitch/ 2>/dev/null | head -8
+head -c 800 doc/BaiZe-ISEDA2027/run/data/blendswitch/cursor_offsets_350k_9src.json 2>/dev/null; echo
+echo "== E. audit script =="
+ls -l doc/BaiZe-ISEDA2027/run/data/blendswitch/s2_overlap_audit.py 2>/dev/null
+grep -nE 'def |doc_id|hash|dataset_sample_index|dataset_index|cursor|offset|shuffle|overlap' doc/BaiZe-ISEDA2027/run/data/blendswitch/s2_overlap_audit.py 2>/dev/null | head -30 | cut -c1-150
+echo "== F. audit run log =="
+ls -lt /tmp/*audit* /tmp/*r3* 2>/dev/null | head -4
+echo "== G. ckpt =="
+find /nas_train/app.e0031982/code/baize-llm -maxdepth 3 -name 'iter_0*' -type d 2>/dev/null | sort -t_ -k2 -n | tail -5
+echo "== H. newest ckpt pointer anywhere =="
+grep -rl '350000\|404000' --include='latest_checkpointed_iteration.txt' /nas_train/app.e0031982/code/baize-llm 2>/dev/null | head -3 | while read x; do echo "$x -> $(cat "$x")"; done
+echo "=== DONE | $(date '+%F %T') ==="
+```
+
 <!-- RUN_ID: 346 -->## RUN_ID 346 — 重叠 26% 归因取证：offsets 是否生效 / 审计 doc_id 口径 / 训到哪（只读 · .12 · 2026-12-06 19:1x）
 
 ```bash
