@@ -9433,3 +9433,56 @@ BLEND_CURSOR_OFFSETS_JSON=/nas_train/app.e0031982/code/super_intelligence_2035/d
 == G. audit script size ==
 === DONE | 2026-12-06 19:10:06 ===
 ```
+
+---
+
+## RUN_ID 346 · 2026-12-06 19:10:20 · host=`whag0pgpuap29` · exit=0
+
+**命令**
+```bash
+set -u
+echo "[0] host=$(hostname) date=$(date '+%F %T')"
+cd /nas_train/app.e0031982/code/super_intelligence_2035 2>/dev/null || exit 0
+echo "== A. current iteration =="
+grep -E 'iteration +[0-9]+/ *700000' /tmp/baize_s1_baize2b_worker.log 2>/dev/null | tail -3 | cut -c1-150
+echo "== B. ckpt pointers =="
+find /nas_train/app.e0031982/code/baize-llm -maxdepth 3 -name 'latest_checkpointed_iteration.txt' 2>/dev/null | while read f; do echo "$f -> $(cat "$f" 2>/dev/null)"; done
+ls -dt /nas_train/app.e0031982/code/baize-llm/*/iter_0* 2>/dev/null | head -5
+echo "== C. blend-hot-switch lines =="
+grep 'blend-hot-switch' /tmp/baize_s1_baize2b_worker.log 2>/dev/null | tail -6 | cut -c1-220
+echo "== D. env of running trainer =="
+p=$(pgrep -f 'pretrain_launcher.py' | head -1); echo "pid=$p"
+[ -n "${p:-}" ] && tr '\0' '\n' < "/proc/$p/environ" 2>/dev/null | grep -E 'BLEND|CURSOR' | cut -c1-200
+echo "== E. cursor json head =="
+head -c 900 data/blendswitch/cursor_offsets_350k_9src.json 2>/dev/null; echo
+echo "== F. audit script doc_id logic =="
+grep -nE 'doc_id|hash|dataset_sample_index|dataset_index|offset|shuffle' data/blendswitch/s2_overlap_audit.py 2>/dev/null | head -25 | cut -c1-160
+echo "== G. audit script size =="
+ls -l data/blendswitch/s2_overlap_audit.py 2>/dev/null
+echo "=== DONE | $(date '+%F %T') ==="
+```
+
+**输出**
+```
+[0] host=whag0pgpuap29 date=2026-12-06 19:10:20
+== A. current iteration ==
+ [2026-12-06 09:49:45] iteration   402070/  700000 | consumed samples:    102929920 | elapsed time per iteration (ms): 7608.1 | learning rate: 3.50000
+ [2026-12-06 09:51:01] iteration   402080/  700000 | consumed samples:    102932480 | elapsed time per iteration (ms): 7680.8 | learning rate: 4.00000
+ [2026-12-06 09:52:17] iteration   402090/  700000 | consumed samples:    102935040 | elapsed time per iteration (ms): 7613.9 | learning rate: 4.50000
+== B. ckpt pointers ==
+== C. blend-hot-switch lines ==
+[blend-hot-switch] Bridge compat shim applied[blend-hot-switch] Bridge compat shim applied[blend-hot-switch] Bridge compat shim applied
+[blend-hot-switch] Bridge compat shim applied
+[blend-hot-switch] Bridge compat shim applied
+[blend-hot-switch] Bridge compat shim applied
+[blend-hot-switch] Bridge compat shim applied
+[blend-hot-switch] Bridge compat shim applied
+== D. env of running trainer ==
+pid=1824434
+BLEND_CURSOR_OFFSETS_JSON=/nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/data/blendswitch/cursor_offsets_350k_9src.json
+== E. cursor json head ==
+
+== F. audit script doc_id logic ==
+== G. audit script size ==
+=== DONE | 2026-12-06 19:10:20 ===
+```
