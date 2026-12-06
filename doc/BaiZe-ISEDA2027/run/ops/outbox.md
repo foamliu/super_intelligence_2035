@@ -8023,3 +8023,61 @@ Everything up-to-date
 eeb1977456 2026-12-06 14:30:31 +0800 baize-ops-relay: result @ 2026-12-06 14:30:31
 === DONE 337 | 2026-12-06 14:30:35 ===
 ```
+
+---
+
+## RUN_ID 338 · 2026-12-06 14:31:38 · host=`whag0pgpuap12` · exit=0
+
+**命令**
+```bash
+set -u
+case "$(hostname)" in *ap12*) ;; *) echo "SKIP: RUN 338 仅 .12"; exit 0;; esac
+echo "[0] host=$(hostname) date=$(date '+%F %T')"
+echo "== A. 最近一次 pretrain agent 结论（loop 日志）=="
+tail -400 /tmp/baize_pretrain_loop.log | grep -nE '实测|overlap|重叠率|doc.?id|结论|%' | tail -25 | cut -c1-200
+echo "== B. 训练当前 iter =="
+tail -1 /tmp/baize_s1_baize2b_worker.log | cut -c1-180
+echo "== C. data 报告 =="
+ls -l /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/reports/report_s2_zero_overlap_plan_zh.html 2>/dev/null || echo "  report missing"
+echo "=== DONE 338 | $(date '+%F %T') ==="
+```
+
+**输出**
+```
+[0] host=whag0pgpuap12 date=2026-12-06 14:31:38
+== A. 最近一次 pretrain agent 结论（loop 日志）==
+95:[•] Write overlap measurement script (>=1M samples or last 10k steps full coverage)
+96:[ ] Compute overlap by source category (web/code/math)
+97:[ ] Generate report_s1s2_overlap_measured_zh.html + result JSON
+197:print(f'Sizes match: {match_count}/{sc_cc} ({100*match_count/sc_cc:.2f}%)')
+370:[0m← [0mWrite pretrain/measure_s1s2_overlap.py
+378:[0m← [0mWrite pretrain/measure_s1s2_overlap.py
+== B. 训练当前 iter ==
+ [2026-12-06 14:31:22] iteration   404010/  700000 | consumed samples:    103426560 | elapsed time per iteration (ms): 7933.7 | learning rate: 1.000000E-03 | global batch size:   2
+== C. data 报告 ==
+-rw-r----- 1 app.e0031982 app.adm 15319 Dec  6 14:08 /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/reports/report_s2_zero_overlap_plan_zh.html
+=== DONE 338 | 2026-12-06 14:31:38 ===
+```
+
+---
+
+## RUN_ID 338 · 2026-12-06 14:31:39 · host=`whag0pgpuap29` · exit=0
+
+**命令**
+```bash
+set -u
+case "$(hostname)" in *ap12*) ;; *) echo "SKIP: RUN 338 仅 .12"; exit 0;; esac
+echo "[0] host=$(hostname) date=$(date '+%F %T')"
+echo "== A. 最近一次 pretrain agent 结论（loop 日志）=="
+tail -400 /tmp/baize_pretrain_loop.log | grep -nE '实测|overlap|重叠率|doc.?id|结论|%' | tail -25 | cut -c1-200
+echo "== B. 训练当前 iter =="
+tail -1 /tmp/baize_s1_baize2b_worker.log | cut -c1-180
+echo "== C. data 报告 =="
+ls -l /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/reports/report_s2_zero_overlap_plan_zh.html 2>/dev/null || echo "  report missing"
+echo "=== DONE 338 | $(date '+%F %T') ==="
+```
+
+**输出**
+```
+SKIP: RUN 338 仅 .12
+```
