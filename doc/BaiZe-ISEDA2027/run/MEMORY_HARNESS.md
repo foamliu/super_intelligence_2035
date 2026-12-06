@@ -112,15 +112,14 @@ WAITING: 0
 
 > ✅ **用户令 · 2026-11-29 08:2x — 跑完 r2 → 妥善保存 → 启动 r3** · ✅ 全闭环（r3 eval 8/8 DONE + 3run HTML + r3 tarball + git push 2 commits 00ff819a7f+402b23a1d4）
 >
-> **当前状态 2026-12-06 08:48（wake540·9 arms ALL RUNNING on fixed 100-set·~353 instances to go·ETA ~16:00 today·0 429）**
+> **当前状态 2026-12-06 08:52（wake541·9 arms ALL RUNNING on fixed 100-set·553/900 predictions done·heavy 429 on gw_proxy:9100 but progress continues via retries）**
 > **用户令 2026-12-06 生效**: 固定 ablation 清单=arm8 金标前 100 instance_id·9 臂同集同跑·🚫 交集。ablation_set_100.txt sha256=a88158d237824dfbd2fb780eabefe0fdc4c2a29862eb9fa38872b2a3e09c01ec.
-> **本轮动作 (wake540)**: ①诊断 arm1 反复死亡根因=`/tmp/stop_arms_loop.sh`(PID1959943)每60s调`stop_arms_at_100.sh`，见 arm1 progress=100/100(含54 blocked)→判"done"→kill 新进程 ②kill stop_arms_loop.sh（用户令已令"不再依赖 stop_arms_at_100.sh"）③修复 arm1 django workdir corrupt git ref(refs/heads/master=0000…placeholder→rm) ④修复 arm4/6 matplotlib workdir 缺 commit(用 proxy git fetch --depth=1) ⑤重启 arm1(PID3013437, setsid bash /tmp/restart_arm1.sh)→52 pending·已处理2(1 infra+1 patch) ⑥清理 duplicate arm1 process(PID2841655 orphaned)
-> **Progress (08:48)**: arm0=61/100(39 pend,2 blocked)·arm1=100/100(52 pend re-run,48 patch)·arm2=48/100(52 pend)·arm3=50/100(50 pend)·arm4=72/100(28 pend,1 blocked)·arm5=58/100(42 pend)·arm6=61/100(39 pend,1 blocked)·arm7=63/100(37 pend)·arm8=99/100(1 pend,13 blocked). Total patch=493/900, ~353 to go (incl 69 blocked re-runs).
-> **⚠️ KEY FIX**: stop_arms_loop.sh was killing arms whose progress showed 100/100 including blocked entries. Now killed. Arms that finish their pending queue will EXIT NORMALLY — need manual restart to re-run blocked instances (runner's is_predicted() auto-detects blocked→pending).
-> **429**: 0 on gw_proxy:9100. API healthy.
-> **Sentinel HEALTHY**: loop PID3395129·sentinel PID3263625·gw_proxy 9090+9100 UP.
-> **PLAN**: ①等 9 arms 跑完 current pending ②arms that exit with blocked entries→restart to re-run ③when all 9×100 patch≠0→eval ④出 9-way ablation 报告(分母=100, McNemar).
-> **System health**: load ~28/224✅·mem avail ~1200G✅·shm 2%✅·All nice19.
+> **本轮动作 (wake541)**: ①检查 9 arms 全部活跃(各1个 run_single 在跑) ②progress 快照: arm0=61/100(59 patch,2 infra)·arm1=100→restart re-running blocked(49 pred files,48 patch)·arm2=48/100(48 patch)·arm3=51/100(51 patch)·arm4=73/100(72 patch,1 infra)·arm5=58/100(58 patch)·arm6=62/100(61 patch,1 infra)·arm7=63/100(63 patch)·arm8=101/100(87 patch,10 infra re-running) ③429 严重: gw_proxy:9100 最近300行几乎全是429 retry(23-29s sleep),但arms仍缓慢推进(infra≠能力) ④stop_arms_loop.sh 确认已kill ⑤系统健康:load 11/224✅·mem 959G avail✅·shm 2%✅·harness CPU max~19%✅
+> **Progress (08:52)**: Total predictions=553/900·Total patch_nonempty≈547·Remaining≈347(incl blocked re-runs). arm1+arm8 已完成首遍100/100正在重跑blocked entries.
+> **429**: gw_proxy:9100 严重429(几乎每个请求都被retry 1-5次,sleep 23-29s). gw_proxy:9090 有ConnectionResetError但仍在运行. Arms仍在缓慢推进——infra问题不计入能力结论.
+> **Sentinel HEALTHY**: loop PID3395129·sentinel PID3263625·gw_proxy 9090(PID1610342)+9100(PID2902792) UP.
+> **PLAN**: ①继续等 9 arms 跑完 pending+blocked re-runs ②arms that exit→restart to re-run remaining blocked ③when all 9×100 patch≠0→eval ④出 9-way ablation 报告(分母=100, McNemar).
+> **System health**: load ~11/224✅·mem avail ~959G✅·shm 2%✅·disk 89%✅·All nice19.
 > **next wake**: monitor arm progress·restart finished arms with blocked entries·check 429 — WAITING=0
 
 > 📦 06:33+06:22心跳已归档 → daily-memories-harness/2026-12-06.md
