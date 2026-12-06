@@ -2,28 +2,28 @@
 
 WAITING: 0
 
-## 9 arms 全部在跑(补跑pending) · valid=739/900 · 代码修复已验证 · wake554 16:00
+## 9 arms 全部在跑(补跑pending) · valid=747/900 · pending=153 · wake555 16:11
 
-**覆盖矩阵（金标100 × 9臂，16:00 实测，valid=有非空patch的iid数）**：
-| arm | valid | no_patch | missing | pending | runner | 状态 |
+**覆盖矩阵（金标100 × 9臂，16:11 实测，valid=有非空patch的iid数）**：
+| arm | valid | empty_patch | missing | pending | runner | 状态 |
 |:--|:--:|:--:|:--:|:--:|:--|:--|
 | 0 | 85 | 15 | 0 | 15 | new(612234) | 🔄补跑15 |
-| 1 | 73 | 14 | 13 | 27 | old(3013437) | 🔄跑中 |
-| 2 | 73 | 16 | 11 | 27 | old(911193) | 🔄跑中 |
-| 3 | 69 | 19 | 12 | 31 | old(922787) | 🔄跑中 |
+| 1 | 77 | 14 | 9 | 23 | old(3013437) | 🔄跑中 |
+| 2 | 75 | 16 | 9 | 25 | old(911193) | 🔄跑中 |
+| 3 | 71 | 19 | 10 | 29 | old(922787) | 🔄跑中 |
 | 4 | 94 | 5 | 1 | 6 | new(657454) | 🔄补跑6 |
 | 5 | 80 | 20 | 0 | 20 | new(664911) | 🔄补跑20 |
 | 6 | 86 | 14 | 0 | 14 | new(676487) | 🔄补跑14 |
 | 7 | 84 | 16 | 0 | 16 | new(688767) | 🔄补跑16 |
 | 8 | 95 | 5 | 0 | 5 | new(702438) | 🔄补跑5 |
 
-- **总 valid = 739/900**；9 臂全部有 runner 在跑（3 old + 6 new补跑），无重复 runner（已核 /proc/environ PRED_SUBDIR 一一对应）
-- **代码修复已验证**：`run_verified_full.py` L367(merge不过滤) + L506(pred_ids不过滤) + L532(n=len(all_ids)=100) + `stop_arms_at_100.sh` L56-65/L88-97(merge不过滤) → 分母=100/arm ✅
-- **"已结束"arms 实际有 pending**：旧心跳标 arm0/4/5/6/7/8=✅已结束 是误判（按 files 数=100 判的），实际有 5-20 个 <30B 空文件（429/git-checkout 失败），runner resume 逻辑正确识别为 pending 并补跑中
-- **429 现状**：上游 per-key 限流 ~8.7%（见下方 Q1-Q4 详答）；9 臂共打同一 key，429 retry 持续但 arms 在推进
+- **总 valid = 747/900（83%）**；pending=153（30 missing + 123 empty_patch）；9 臂全部有 runner 在跑（3 old ~7.8h + 6 new ~8min），均有 run_single.py 子进程活跃
+- **429 现状**：9100.log 仍有 429 retry-1（backoff 18-22s），但 last 1h usage_9100 有 3337 次成功请求（429 率不记入 usage 日志）；arms 持续推进
+- **代码修复已验证**：merge/eval/parse 三处不过滤空 patch → 分母=100/arm ✅（commit 04d584eef6）
+- **系统健康**：load 23.8/224✅ · mem avail 1.2TB✅ · harness CPU 67%/RSS 3.5GB · 无失控进程
+- **ETA**：153 pending / ~37 cases/h ≈ ~4h → ~20:00
 - **下一步**：① 等 9 臂 pending 全部补完 → ② 9臂 merge+eval(分母=100) → ③ 出 9×100 ablation 报告
 - 用户令（12-06）：9臂同跑金标100清单(arm8前100)，禁止交集，分母=100
-- CPU/内存自检：harness 无失控进程，无需 kill
 
 ## ❓ 用户询问 2026-12-06 11:0x · 「不是 9 配置 900 吗，怎么分母变成 800 了」· ✅ 已修复
 
@@ -144,15 +144,15 @@ HTTP 429 time=93.5s               （5 次 retry 全失败后返回 429）
 - **金标清单 sha256**：`a88158d237824dfbd2fb780eabefe0fdc4c2a29862eb9fa38872b2a3e09c01ec`
 
 ```
-PHASE:        9-way ablation predict (fixed 100-set) — 3 arms running(429缓解中), 6 arms done
-已完成:       arm0(85有效)·arm4(94)·arm5(80)·arm6(86)·arm7(84)·arm8(95) done+merged; 分母bug修复(04d584e); 429排查(Q1-Q4已答); 补跑清单生成(rerun_arm{0-8}_ids.txt·166行)
-当前动作:     15:36 巡检 — 738/900有效(82%); 6 arms done; 3 running(arm1:73·arm2:72·arm3:69); 429缓解信号(arm3 15:34-36连出3有效patch); 补跑清单已就绪
-下一步:       等 arm1/2/3 跑完 → 重算覆盖矩阵+补跑清单 → 补跑空/缺(162 cases) → merge+eval(n=100/arm) → ablation报告
-阻塞:         无(429上游per-key限流·正在缓解·arms继续跑)
+PHASE:        9-way ablation predict (fixed 100-set) — 9 arms 补跑 pending, valid=747/900
+已完成:       分母bug修复(04d584e); 429排查(Q1-Q4已答); 金标100清单冻结(sha=a88158d2); 9臂runner全部活跃(3 old+6 new补跑)
+当前动作:     16:11 巡检 — 747/900有效(83%); pending=153(30 missing+123 empty); 9 runners全活(均有run_single子进程); 429间歇(9100有retry但last1h 3337成功); load23.8/224✅·mem1.2TB✅
+下一步:       等9臂pending补完(ETA~20:00) → 9臂merge+eval(分母=100) → 出9×100 ablation报告(McNemar)
+阻塞:         无(429上游per-key限流·arms持续推进)
 ERROR_COUNT:  0
 ```
 
-> **心跳 wake552 · 15:36** — 738/900有效(82%)·6 done(0/4/5/6/7/8)·3 running(1:73·2:72·3:69)·429缓解(arm3连出3 patch)·补跑清单166行就绪·load待查·下一步:arms跑完→补跑162空/缺→eval+ablation报告
+> **心跳 wake555 · 16:11** — 747/900有效(83%)·pending=153·9 runners全活(3 old+6 new补跑)·429间歇(last1h 3337成功)·load23.8/224✅·mem1.2TB✅·ETA~20:00·下一步:pending补完→merge+eval(n=100/arm)→ablation报告
 
 > 🔴 **2026-12-04 22:30 用户令（Cline 代理下发）· 「今晚必须开跑」硬时间盒（放宽到午夜）**
 > **依据（用户原话）**：「把『今晚必须开跑』钉死，时间可以从 22:50 放宽到午夜」。
