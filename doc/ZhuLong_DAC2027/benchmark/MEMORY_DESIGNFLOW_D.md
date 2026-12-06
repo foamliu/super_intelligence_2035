@@ -1,4 +1,5 @@
-WAITING: 0 · DEBT: 0 · r2273 止损复核+judge_layers位置澄清轮: 独立验证 r2272 三轨收口结论. (1)forge queue=0 复核. (2)Lite-500 D 关键澄清: judge_layers 在 metadata 内非 top-level(框架 run_one.sh:504 读 cd.metadata.judge_layers); 准确 L2.live 计数=23(16 lite+7 non-lite), 此前「12 case check_live 实装但 judge_layers 丢失」系 top-level 扫描误判——实际 metadata.judge_layers=['L0','L1','L2.live'] 全在; WvSupHoldMeasGen-001 check_live 是 L1-only stub(正确不声明 L2.live). 105 NA 理由复核(预烘焙后处理/需ship生产fsdb-PDK/honest-offline/find-audit-catalog/GUI-tool/含.75 HSPICE-FineSim实证probe), r2241-r2244 broader-criteria recheck 已穷尽=真实天花板. (3)造题 fresh 池枯竭结论继承(无新 scan 到达). 0 case 改动. 详 daily_D_2026-12-06_r2273.md. 📊 trace 覆盖率: covered=854 / target=6504 = 13.1%(parked 1438, claimed 1). 📦 体积：TASK≈33KB(只读) / MEMORY≈32.5KB
+WAITING: 0 · DEBT: 0 · r2274 止损复核轮(三轨收口独立再验证 + .75 新 scan 探测): (1)forge queue=0 复核.(2).75 新 scan 探测(本轮新增): 经 eda_flow MCP 实测最新 ssh_eda_search 仍 20261204_132326(无新 summary.tsv), eda_trace_20261206.log mtime=00:01:51 冻结未增长(r2258 已挖); 独立 awk summary.tsv D-domain mc≥10 top-30 全是 r2272 已 touched 高 mc session(xxchen mc2872 drc→C / junxu mc2514 virtuoso→C / e0031668 mc1627 netlist+analog / haoyut mc1575 verilog+netlist), D-pure fresh 池枯竭独立再确认.(3)Lite-500 D: tsv 122 行 NA=101/DONE=14/SKIP=3/NA_VISION=3 pending=0, r2273 105 NA 复核结论继承, L2.live=23.(4)造题 fresh 池枯竭(无新 scan), 任务卡明示不硬刷. 0 case 改动. 释体积: r2095-r2148 旧指针 28 行→1 行. 详 daily_D_2026-12-06_r2274.md. 📊 trace 覆盖率: covered=854 / target=6504 = 13.1%(parked 1438, claimed 1). 📦 体积：TASK≈33KB(只读) / MEMORY≈30KB
+> r2273 止损复核+judge_layers位置澄清轮原文已归档(独立验证 r2272 三轨收口, judge_layers 在 metadata 内, L2.live=23, 105 NA 复核=真实天花板, 详见 daily_D_2026-12-06_r2273.md)
 > r2272 止损轮原文已归档(fresh-pool 全量复扫确认枯竭, 详见 daily_D_2026-12-06_r2272.md)
 > r2271 交付轮原文已归档(VccHierCurrentReportProduce-001, 详见 daily_D_2026-12-06_r2271.md)
 > r2270 交付轮原文已归档(VlogLibWeeklyReportProduce-001, 详见 daily_D_2026-12-06_r2270.md)
@@ -42,27 +43,7 @@ FORGE-FIX: D queue=0 · fixed=0 · retired=0 · pending=0 (r2206 forge_fix_queue
 > r2134-r2131 流水原文已归档 → ARCHIVE_OPERATOR_DESIGNFLOW_D.md「归档批次 r2138-释体积」（r2134 选料止损 VerilogLib parked / r2133 SpfCapDiffProduce / r2132 NetlistModelRewriteProduce / r2131 VintcoreZeroDomainDiagnoseProduce，详见各 daily_D_2026-12-04_r21*.md）
 > r2116-r2128 AUDIT-SELF 第31-44轮 verbose 流水原文已归档 → ARCHIVE_OPERATOR_DESIGNFLOW_D.md「归档批次 r2144-释体积」（AUDIT-SELF 128/128 已收口, 详见各 daily_D_2026-12-04_r21*.md 及 audit_self_D_findings.tsv）
 > r2124-r2130 流水原文已归档 → ARCHIVE_OPERATOR_DESIGNFLOW_D.md「归档批次 r2138-释体积」（r2130 选料 1u8jh vintcore DEBT / r2129 AUDIT-SELF 第44轮收口 / r2126 第41轮 / r2125 第40轮 / r2124 第39轮，详见各 daily_D_2026-12-04_r21*.md）
-> r2113 流水原文已归档 → ARCHIVE_OPERATOR_DESIGNFLOW_D.md「归档批次 r2115-释体积」（详见 daily_D_2026-12-04_r2113.md）
-> r2112 流水原文已归档 → ARCHIVE_OPERATOR_DESIGNFLOW_D.md「归档批次 r2115-释体积」（详见 daily_D_2026-12-04_r2112.md）
-> r2111 流水原文已归档 → ARCHIVE_OPERATOR_DESIGNFLOW_D.md「归档批次 r2115-释体积」（详见 daily_D_2026-12-04_r2111.md）
-> r2110 流水原文已归档 → ARCHIVE_OPERATOR_DESIGNFLOW_D.md「归档批次 r2115-释体积」（详见 daily_D_2026-12-04_r2110.md）
-> r2109 流水原文已归档 → ARCHIVE_OPERATOR_DESIGNFLOW_D.md「归档批次 r2115-释体积」（详见 daily_D_2026-12-04_r2109.md）
-> r2108 流水原文已归档 → ARCHIVE_OPERATOR_DESIGNFLOW_D.md「归档批次 r2109-释体积」（详见 daily_D_2026-12-04_r2108.md）
-> r2107 流水原文已归档 → ARCHIVE_OPERATOR_DESIGNFLOW_D.md「归档批次 r2109-释体积」（详见 daily_D_2026-12-04_r2107.md）
-> r2106 流水原文已归档 → ARCHIVE_OPERATOR_DESIGNFLOW_D.md「归档批次 r2109-释体积」（详见 daily_D_2026-12-04_r2106.md）
-> r2105 流水原文已归档 → ARCHIVE_OPERATOR_DESIGNFLOW_D.md「归档批次 r2109-释体积」（详见 daily_D_2026-12-04_r2105.md）
-> r2104 流水原文已归档 → ARCHIVE_OPERATOR_DESIGNFLOW_D.md「归档批次 r2106-释体积」（AUDIT-SELF 第20轮 schematic_netlist 3条: LatchListMatch-001 S3 / SubSecFilter-001 OK / NetlistCmp-001 S3，详见 daily_D_2026-12-04_r2104.md）
-> r2100 流水原文已归档 → ARCHIVE_OPERATOR_DESIGNFLOW_D.md「归档批次 r2106-释体积」（选料/止损轮 D-pure 新鲜池枯竭确认，详见 daily_D_2026-12-04_r2100.md）
-> r2099 流水原文已归档 → ARCHIVE_OPERATOR_DESIGNFLOW_D.md「归档批次 r2101-释体积」（CmpNetlistStructAuditProduce-001 OK，详见 daily_D_2026-12-04_r2099.md）
-> r2098 流水原文已归档 → ARCHIVE_OPERATOR_DESIGNFLOW_D.md「归档批次 r2101-释体积」（MinOfWinMaxDelayAnalyzeProduce-001 OK，详见 daily_D_2026-12-04_r2098.md）
-> r2097 流水原文已归档 → ARCHIVE_OPERATOR_DESIGNFLOW_D.md「归档批次 r2097-释体积」（AUDIT-SELF 第16轮 3条: CircWfReport-001 S3 / NetlistStructDiff-001 S3 / LDOCircuitIdentQA-001 OK, 详见 daily_D_2026-12-03_r2097.md）
-> r2096 流水原文已归档 → ARCHIVE_OPERATOR_DESIGNFLOW_D.md「归档批次 r2096-释体积」（Lp6AnalogCfgFieldAuditProduce-001 OK，详见 daily_D_2026-12-03_r2096.md）
-> r2095 流水原文已归档 → ARCHIVE_OPERATOR_DESIGNFLOW_D.md「归档批次 r2096-释体积」（waveform 眼图4相位时间测量Produce Eye4TimePhaseMeasureProduce-001 OK 12断言+3neg, 详见 daily_D_2026-12-03_r2095.md）
-> r2094 流水原文已归档 → ARCHIVE_OPERATOR_DESIGNFLOW_D.md「归档批次 r2095-释体积」（详见 daily_D_2026-12-03_r2094.md）
-> r2094 流水原文已归档 → ARCHIVE_OPERATOR_DESIGNFLOW_D.md「归档批次 r2095-释体积」（详见 daily_D_2026-12-03_r2094.md）
-> r2093 流水原文已归档 → ARCHIVE_OPERATOR_DESIGNFLOW_D.md「归档批次 r2095-释体积」（详见 daily_D_2026-12-03_r2093.md）
-> r2092 流水原文已归档 → ARCHIVE_OPERATOR_DESIGNFLOW_D.md「归档批次 r2095-释体积」（详见 daily_D_2026-12-03_r2092.md）
-> r2091 流水原文已归档 → ARCHIVE_OPERATOR_DESIGNFLOW_D.md「归档批次 r2095-释体积」（详见 daily_D_2026-12-03_r2091.md）
+> r2091-r2113 流水原文已归档 → ARCHIVE_OPERATOR_DESIGNFLOW_D.md（含 r2113/r2112/r2111/r2110/r2109→批次r2115 / r2108-r2105→批次r2109 / r2104 AUDIT-SELF第20轮 / r2100 选料止损 / r2099 CmpNetlistStructAuditProduce / r2098 MinOfWinMaxDelayAnalyzeProduce / r2097 AUDIT-SELF第16轮 / r2096 Lp6AnalogCfgFieldAuditProduce / r2095 Eye4TimePhaseMeasureProduce / r2094-r2091，详见各 daily_D_2026-12-03/04_r20*.md）
 AUDIT-SELF: D 自查 128/128 全完成 · S1=0 S2=5 S3=38 OK=83 · 修 25 (tsv-grounded, 逐条详情见 audit_self_D_findings.tsv; 收口详线 r2129 第44轮 4 case 全 OK/S3 已搬 ARCHIVE「归档批次 r2137-释体积」; 0 §7.4看图降级红线/0预喂[除已修]/0网表解析退化红线; Lite-500 D 128/128全审毕; D-pure FRESH池枯竭造题让位AUDIT-SELF)
 > r2071 流水原文已归档 → ARCHIVE_OPERATOR_DESIGNFLOW_D.md「归档批次 r2074-释体积」（r2071 造题轮，原文见 ARCHIVE 及 ARCHIVE）
 
