@@ -2,27 +2,28 @@
 
 WAITING: 0
 
-## 9 arms · 6臂已满100/3臂补跑中 · in100set≈883/900 · wake560 16:50
+## 9 arms · 6臂已满100/3臂补跑中 · in100set≈885/900 · wake561 17:02
 
-**覆盖矩阵（金标100 × 9臂，16:50 实测）**：
+**覆盖矩阵（金标100 × 9臂，17:02 实测）**：
 | arm | in100set | files | runner | 状态 |
 |:--|:--:|:--:|:--|:--|
 | 0 | 100 | 101 | done | ✅ |
-| 1 | 94 | 94 | 3013437(alive,8h) | 🔄缺6 |
-| 2 | 95 | 95 | 911193(alive,8.6h) | 🔄缺5 |
-| 3 | 94 | 94 | 922787(alive,8.6h) | 🔄缺6 |
+| 1 | 95 | 95 | 3013437(alive,8.3h) | 🔄缺5 |
+| 2 | 96 | 96 | 911193(alive,8.8h) | 🔄缺4 |
+| 3 | 94 | 94 | 922787(alive,8.8h) | 🔄缺6 |
 | 4 | 100 | 101 | done | ✅ |
 | 5 | 100 | 101 | done | ✅ |
 | 6 | 100 | 101 | done | ✅ |
 | 7 | 100 | 101 | done | ✅ |
 | 8 | 100 | 101 | done | ✅ |
 
-- **in100set ≈ 883/900**（arm1 +1 since 16:46）；6 臂已达 100；3 臂(1,2,3)缺 17 case，3 runner 全活（最新文件 arm1@16:38 / arm2@16:31 / arm3@16:41）
+- **in100set ≈ 885/900**（arm2 +1 since 16:50）；6 臂已达 100；3 臂(1,2,3)缺 15 case，3 runner 全活（arm1 on sympy-12096 6min in / arm2 on sympy-12481 1min in / arm3 on sphinx-10614 21min in·将超时）
+- **kill stray arm5**：发现 arm5 孤儿进程 PID3323387（14:10 dup清理时 runner 被杀但子进程存活·1538s·psf__requests-1724 已有 prediction）→ kill -9 3323387+3323390 → 释放 API quota
 - **无重复 runner**（3 个 runner，无 dup）；dup 守卫已落地（`launch_ablation_9way.sh` L160-166 pgrep）
 - **sha256(ablation_set_100) = a88158d2…09c01ec** · **分母修复 commit 04d584eef6**（merge/eval/parse 不过滤空 patch→n=100/arm）
-- **429**：9100.log 32675 行（+82 since 16:46；上游 per-key 限流 ~8.7%·非自拥塞）；arms 仍推进
-- **系统健康**：load 26.2/224✅ · mem avail 1189G✅ · harness 进程 CPU 均<1% · 无失控
-- **ETA**：3 臂缺 17 case（arm1缺6/arm2缺5/arm3缺6），sphinx-doc 题 ~20-30min/case（serial）→ ~3h → ~20:00
+- **429**：9100.log 32749 行（+74 since 16:50；上游 per-key 限流 ~8.7%·非自拥塞）；arms 仍推进
+- **系统健康**：load 23/224✅ · mem avail 1189G✅ · harness 进程 CPU max 12.9% · 无失控
+- **ETA**：3 臂缺 15 case（arm1缺5/arm2缺4/arm3缺6），sphinx-doc/sympy ~20-30min/case（serial）→ ~2.5h → ~19:30
 - **下一步**：① 等 arm1/2/3 补满 100 → ② 9臂 merge+eval(分母=100) → ③ 出 9×100 ablation 报告
 
 ## ❓ 用户询问 2026-12-06 11:0x · 「不是 9 配置 900 吗，怎么分母变成 800 了」· ✅ 已修复
@@ -144,10 +145,10 @@ HTTP 429 time=93.5s               （5 次 retry 全失败后返回 429）
 - **金标清单 sha256**：`a88158d237824dfbd2fb780eabefe0fdc4c2a29862eb9fa38872b2a3e09c01ec`
 
 ```
-PHASE:        9-way ablation predict (fixed 100-set) — 881/900 done, 3 arms 补跑中
-已完成:       分母bug修复(04d584e); 429排查(Q1-Q4已答); 金标100清单冻结(sha=a88158d2); 6臂满100; 二次dup清理(kill5); MEMORY归档(40.8KB→26KB)
-当前动作:     16:42 巡检 — 881/900 in100set; 3臂(1,2,3)缺19·3旧runner全活(sphinx-doc serial); kill5个二次dup runner(arms0/4/5/6/7已完成); 429间歇(9100:32508行·上游~8.7%); load24/224✅·mem1190G✅
-下一步:       等3臂补满100(ETA~19:30-20:00) → 9臂merge+eval(分母=100) → 出9×100 ablation报告(McNemar); 下轮查dup二次发生原因
+PHASE:        9-way ablation predict (fixed 100-set) — 885/900 done, 3 arms 补跑中
+已完成:       分母bug修复(04d584e); 429排查(Q1-Q4已答); 金标100清单冻结(sha=a88158d2); 6臂满100; 二次dup清理(kill5); MEMORY归档(40.8KB→26KB); kill stray arm5孤儿(3323387)
+当前动作:     17:02 巡检 — 885/900 in100set; 3臂(1,2,3)缺15·3旧runner全活(arm1 sympy-12096/arm2 sympy-12481/arm3 sphinx-10614 21min将超时); kill arm5孤儿进程(释放API quota); 429间歇(9100:32749行·上游~8.7%); load23/224✅·mem1189G✅
+下一步:       等3臂补满100(ETA~19:30) → 9臂merge+eval(分母=100) → 出9×100 ablation报告(McNemar); 下轮查dup二次发生原因+孤儿进程防范
 阻塞:         无(429上游per-key限流·arms持续推进)
 ERROR_COUNT:  0
 ```
@@ -158,7 +159,7 @@ ERROR_COUNT:  0
 >
 > ---
 
-> **心跳 wake558 · 16:42** — 881/900 in100set·6臂满100·3臂(1,2,3)缺19·3旧runner全活(sphinx-doc serial)·kill5个二次dup(arms0/4/5/6/7已完成)·429间歇(9100:32508行·上游~8.7%)·load24/224✅·mem1190G✅·ETA~19:30-20:00·下一步:3臂补满→merge+eval(n=100)→ablation报告;下轮查dup二次原因 · 📦体积:TASK=14KB/MEMORY=26KB(归档14.8KB)
+> **心跳 wake561 · 17:02** — 885/900 in100set·6臂满100·3臂(1,2,3)缺15·3旧runner全活(arm1 sympy-12096/arm2 sympy-12481/arm3 sphinx-10614 21min将超时)·kill arm5孤儿进程3323387(释放API quota)·429间歇(9100:32749行·上游~8.7%)·load23/224✅·mem1189G✅·ETA~19:30·下一步:3臂补满→merge+eval(n=100)→ablation报告;下轮查dup二次原因+孤儿防范 · 📦体积:TASK=14KB/MEMORY=26KB(归档14.8KB)
 
 > ✅ **用户令 · 2026-11-29 09:0x — 改进 run1 报告：改名 + 补配置注 + 加 token 效率分析** · ✅ 全闭环（08:36 初版 + checkpoint 修正）
 >
