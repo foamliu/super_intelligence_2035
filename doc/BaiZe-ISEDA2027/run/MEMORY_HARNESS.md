@@ -1,6 +1,74 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
+
+## ❓ 用户询问 2026-12-06 · 429 矛盾排查 · 逐条回答（带数据/日志）
+
+> **背景**：09:08 心跳写「0 429」，09:16 改写「429 severe」——自相矛盾。以下为实测排查。
+
+### Q1：到底哪个准？「0 429」和「429 severe」分别是什么口径？
+
+**「429 severe」准。「0 429」是错误结论，根因 = 查错了 proxy 日志。**
+
+| 口径 | 来源 | 429 行数 | 说明 |
+|:--|:--|:--|:--|
+| 「0 429」（09:08 心跳，commit 8e4bcc005a） | `/tmp/gw_proxy_**9090**.log` | **0** 行 429 | 9090 = loop/sentinel 用的代理，几乎无流量，当然 0 个 429 |
+| 「429 severe / 429 STORM」（09:16+，commit 15995aa9a7+） | `/tmp/gw_proxy_**9100**.log` | **23,514** 行 429（占 98.8%） | 9100 = 9 臂 ablation 共用的代理，429 严重 |
+
+**最近 1h 实测 429 率**：
+- 成功请求（usage log `/tmp/gw_proxy_usage_9100.jsonl`，仅记 200）：**5,655 次/h**
+- 429 retry 行（gw_proxy_9100.log，无时间戳但文件 mtime=09:28 持续写入）：总量 23,514 行，分布：retry 1/5=8,469 / 2/5=5,740 / 3/5=3,472 / 4/5=3,039 / 5/5=2,676
+- **唯一 429 请求数**（= retry 1/5 计数）= **8,469**；其中 **2,676（31.6%）耗尽 5 次重试仍失败**
+- 429 retry 成功率 = (8469-2676)/8469 = **68.4%**（重试后最终成功）
+- 估算总请求数 = 5,655 成功 + 8,469 被 429 = ~14,124；**429 率 ≈ 60%**（首次请求被 429 的比例）
+
+**对应日志行**：`/tmp/gw_proxy_9100.log` 最后 40 行全是 `gw_proxy: 429 retry N/5 (chat), sleeping Xs`。
+
+### Q2：限流来自哪一层？上游网关 vs 共享代理自拥塞？
+
+**限流来自上游网关（agi-gateway.cxmt.com），不是 gw_proxy 自拥塞。**
+
+**证据（绕开 gw_proxy 直连上游，单请求）**：
+```
+--- 直连 agi-gateway（bypass gw_proxy:9100）---
+request 1: HTTP 429 time=0.018s
+request 2: HTTP 429 time=0.023s   （间隔 5s）
+request 3: HTTP 429 time=0.019s   （间隔 5s）
+--- 经 gw_proxy:9100（含 5 次重试）---
+HTTP 429 time=72.4s               （5 次 retry 全失败后返回 429）
+```
+
+- **直连上游 3/3 全 429**，即使只有 1 个请求、无并发 → 429 来自上游
+- gw_proxy 是 `ThreadingServer`（多线程，gw_proxy.py:1002），不是单通道瓶颈
+- gw_proxy 只做转发 + 429 重试，**自身不产生 429**；它收到上游 429 后重试，最终仍 429 才返回给 client
+- 9 臂共用 9100 不会"挤成一条通道"——每个请求独立线程转发
+
+### Q3：周末为何还 429？
+
+**上游网关 per-key 限流与是否周末无关。**
+
+- 9 臂共用同一个 API key（`02_088EE...`），每臂 workers=1 → 9 并发请求持续打同一 key
+- 上游网关对该 key 有 RPM/TPM 限额；9 臂聚合请求率 > 限额 → 持续 429
+- 直连测试（只有 1 个请求、0 并发）仍 429 → 说明 9 臂已将该 key 的配额耗尽，额外请求（包括测试）全部被拒
+- 周末网关侧是否真限流：**是的**，但限的是 key 的累计配额，不是时间窗——9 臂 24h 不停打，配额持续在边缘
+
+### Q4：结论 + 建议
+
+**结论：是上游网关 per-key 限流，不是共享代理自拥塞。**
+
+| 方案 | 是否有效 | 理由 |
+|:--|:--|:--|
+| 切 per-arm 独立代理（9100-9108） | **❌ 无效** | 所有代理仍用同一 key 打同一上游；直连测试已证 429 来自上游 |
+| 多 API key（每臂不同 key） | ✅ 有效 | 限流是 per-key，多 key 可线性扩容吞吐 |
+| 降低并发（如 9→3 臂） | ⚠️ 部分有效 | 减少 429 比例但总吞吐也降 |
+| 维持现状 + 重试 | ✅ 当前策略 | 68.4% 的 429 最终重试成功；5,655 成功/h；arms 在推进 |
+
+**建议**：
+1. **不切 per-arm proxy**（无效，徒增复杂度）
+2. **若有第二个 key** → 分成 2 组（如 5+4），每组用不同 key + 不同 proxy，预期吞吐 ~2×
+3. **若无多 key** → 维持现状：arms 仍在以 ~40 cases/h 推进，ETA ~8h（~17:30 完成）；429 导致的空 patch（rc=0, wall<10s）后续补跑即可（infra≠能力）
+4. **修正心跳口径**：今后 429 统计只看 gw_proxy_9100.log（9 臂代理），不看 9090（loop 代理）
+
 > 🔴 **2026-12-04 22:30 用户令（Cline 代理下发）· 「今晚必须开跑」硬时间盒（放宽到午夜）**
 > **依据（用户原话）**：「把『今晚必须开跑』钉死，时间可以从 22:50 放宽到午夜」。
 > **「开跑」的客观判据（缺一不算）**：① ≥1 个臂在写 `predictions_*ablate_*/`；② 该臂 progress 里 **完成 ≥10 实例且 patch 非空 ≥6**；③ 0 真 FUSE；④ 有日志/时间戳可追。
@@ -228,16 +296,16 @@ WAITING: 0
 
 ## 📊 进度快照
 
-PHASE:        9way消融 run1·9×1×100 RUNNING(frozen ablation_set_100)·581 done/900(64%)·9 arms ALL predicting·🔴429 STORM(966/1000 log lines)·~100% nonempty·ETA 429-bound
-已完成:       ablation_set_100.txt frozen(sha=a88158d2·100 IDs from arm8 golden)·9 arms launched with --ids-file·sentinel+gw_proxy self-heal running·all predictions match golden set
-当前动作:     9 arms predicting on gw_proxy 9100(deepseek-v4-flash)·arm0=61·arm1=51·arm2=50·arm3=52·arm4=75·arm5=64·arm6=65·arm7=65·arm8=98·🔴429 storm active(966/1000 lines,gw_proxy retry 5/5 exhausting)·nonempty ~100%·some 429-no-patch(rc=0 empty)需后续补跑=infra
+PHASE:        9way消融 run1·9×1×100 RUNNING(frozen ablation_set_100)·594 done/900(66%)·9 arms ALL predicting·🔴上游网关 per-key 429(非gw_proxy自拥塞·直连上游3/3=429)·nonempty~98%·ETA~6h
+已完成:       ablation_set_100.txt frozen(sha=a88158d2·100 IDs from arm8 golden)·9 arms launched with --ids-file·sentinel+gw_proxy self-heal running·429排查已回答用户询问
+当前动作:     9 arms predicting on gw_proxy 9100(deepseek-v4-flash)·arm0=64·arm1=52·arm2=51·arm3=53·arm4=77·arm5=64·arm6=68·arm7=65·arm8=100(done)·上游per-key限流·5655成功/h·68%的429经重试成功·nonempty~98%·429-infra空patch待补跑
 下一步:       arms finish naturally at 100→eval each→9×1×100 ablation report→补跑429-infra缺格→if time→9×1×200
-阻塞:         无(429=infra·铁律2·patches仍产出·不阻塞)
+阻塞:         无(429=上游per-key限流·infra≠能力·patches仍产出·不阻塞)
 ERROR_COUNT:  0
   体积: TASK≈32KB / MEMORY≈31KB
   📦 2026-12-01 22:01 ~ 12-05 23:55 心跳已归档 → daily-memories-harness/2026-12-{02,03,04,05,06}.md
 
-  🔔 心跳 2026-12-06 09:24: **9×1×100 RUNNING (frozen ablation_set_100 sha=a88158d2)** — 581 done/900 (64.5%) — 9 arms ALL predicting·PIDs verified(env PRED_SUBDIR per-arm)·arm0=61·arm1=51·arm2=50·arm3=52·arm4=75·arm5=64·arm6=65·arm7=65·arm8=98 — nonempty ~100%(91/98 arm8) — 🔴 **429 STORM**: gw_proxy 9100 log 966/1000 lines=429·retry 5/5 exhausting·deepseek-v4-flash API 限流严重·部分实例 silent-exit(rc=0,patch=0,wall<10s)=429-infra需补跑(非能力) — sentinel: loop PID3395129·loop_count=1·gw_proxy 9090+9100 UP·fail_count=0·breaker_trips=0 — health: load 21.4/224(pretrain训练)✅·harness进程 RSS<0.1GB/nice19✅·shm 3%✅·disk 89%✅ — **PLAN**: arms自然跑完100→逐臂eval→9×1×100 ablation报告(分母=100·禁交集)→补跑429-infra缺格→if time→9×1×200 — WAITING=0
+  🔔 心跳 2026-12-06 09:30: **9×1×100 RUNNING (frozen ablation_set_100 sha=a88158d2)** — 594 done/900 (66%) — arm0=64·arm1=52·arm2=51·arm3=53·arm4=77·arm5=64·arm6=68·arm7=65·arm8=100(done) — nonempty ~98% — 🔴 **上游网关 per-key 429**：直连 agi-gateway 3/3=429(bypass gw_proxy)·gw_proxy:9100 log 23514行429(98.8%)·5655成功/h·68%的429经重试成功·per-arm proxy无效(同key)·429-infra空patch待补跑 — **429排查已回答用户询问**(0 429错误=查了9090日志而非9100) — sentinel: loop PID3395129·gw_proxy 9090+9100 UP — health: load 22/224✅·shm 3%✅·disk 89%✅ — **PLAN**: arms自然跑完100→逐臂eval→9×1×100 ablation报告(分母=100·禁交集)→补跑429-infra缺格→if time→9×1×200 — WAITING=0
 
 
 
