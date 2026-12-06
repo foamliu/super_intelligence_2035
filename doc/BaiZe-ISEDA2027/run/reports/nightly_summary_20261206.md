@@ -150,3 +150,31 @@
 1. 若 03:00 前 AnonPages 仍持续增长，考虑提前（08:00 前）部署 corrected 方案并重启
 2. corrected 方案权重再分配后 shard 数不变，内存画像可能不变 → step time 超标问题需另行解决
 3. pretrain 需确认不再回退 s1.env 的 CURSOR JSON
+
+---
+
+## 9. 持续监控更新（23:59 · R1928 唤醒）
+
+### 训练进度
+- iter **~404570** / 700000（~570 步 since resume from 404000）
+- Step time: avg5 ≈ 7.75s（仍 >7.4s 目标）
+- 0 NaN / 0 OOM / GPU 8×87-100% / 75GB/81.5GB
+
+### 🚨 内存告警升级（下降速率加快）
+- **.12**: MemAvailable = **208 GB**（23:50=228 → 23:55=218 → 23:59=208，下降率 ≈ **2.4 GB/min**）
+- **.12**: AnonPages = **1.597 TB** / SwapFree = **480 MB**（几乎满）
+- **.29**: MemAvailable = **392 GB** / AnonPages = **1.602 TB** / SwapFree = **824 bytes**（完全满！）
+- **ETA 修正**: 208 GB ÷ 2.4 GB/min ≈ **~87 min → ~01:25**（较此前 03:30 估计大幅提前）
+- 下降率从 1 GB/min（23:46）加速至 2.4 GB/min（23:59），趋势恶化
+- 前次 S2 OOM 在 920 步（旧 12src 配置）；当前 570 步但内存增长更快
+
+### 判断
+- 夜间令禁止 restart，但允许「若 08:00 前 OOM 风险加剧，corrected 方案可紧急部署」
+- 当前 OOM ETA ~01:25，**风险已加剧**；corrected 方案已就绪（`cursor_offsets_350k_120shard_corrected.json` + `blend_s2_preblend_9src_zerovlap_corrected.tsv`）
+- **建议**：若 MemAvail 降至 <100 GB（~30 min 后），应紧急部署 corrected 方案（停训→换 TSV/JSON→从 iter_0404000 resume）
+- 但 corrected 方案不改变 shard 数/数据量，**内存画像可能不变** → OOM 根因可能是 120 shard 数据加载本身，而非 offset 配置
+
+### 下一步
+- 继续只读监控（每轮唤醒采样内存）
+- 若训练 OOM 崩溃：记录崩溃时 iter/step/内存状态，不自动重启
+- 等 08:30 用户到岗后决定：部署 corrected 方案 vs 其他内存修复
