@@ -2,6 +2,15 @@
 
 WAITING: 0
 
+## 🔴 429 恶化（14:05 起）· 4 arms 仍在跑但 mostly 空 patch · wake551 14:59
+
+**实测**：usage_9100.jsonl 最后一条成功请求 = 14:05:13；之后 0 成功。9100.log 持续 429 retry 1-5/5（全失败）。
+- 4 running arms（1/2/3/5）since 14:05：仅 4 non-empty / 29 empty（~12% 成功率）
+- 空 patch = infra 失败（429-blocked），需后续补跑
+- 5 arms done（0:100·85非空 / 4:99·94非空[缺pylint-4970] / 6:100·86非空 / 7:100·84非空 / 8:100·95非空）
+- 剩余：arm1=19 · arm2=18 · arm3=21 · arm5=6 · arm4=1（runner已退）= 65 cases
+- 429 来自上游 per-key 限流（Q2 已证直连也 429）；当前可能 key 配额耗尽或临时熔断
+
 ## ❓ 用户询问 2026-12-06 11:0x · 「不是 9 配置 900 吗，怎么分母变成 800 了」· ✅ 已修复
 
 **根因**：`run_verified_full.py` 的 `merge_predictions()` (L367) 和 `phase_eval()` (L507) 两处都 `filter(p.get("model_patch","").strip())`，把空 patch 从合并文件和 eval 列表中丢掉。`parse_eval()` 的 `n = len(eval_ids)` 因此 = 非空 patch 数（~80-92/臂），而非固定清单的 100/臂。9 臂 × ~89 ≈ 800，不是 900。
@@ -121,15 +130,15 @@ HTTP 429 time=93.5s               （5 次 retry 全失败后返回 429）
 - **金标清单 sha256**：`a88158d237824dfbd2fb780eabefe0fdc4c2a29862eb9fa38872b2a3e09c01ec`
 
 ```
-PHASE:        9-way ablation predict (fixed 100-set) — 6 arms running, arm4+arm6+arm8 done
-已完成:       arm4 done(100/100·95非空); arm6 done(101/100·87非空); arm8 done(101/100·96非空); 分母bug修复(04d584e·已核代码L359-372/L506/L532); 429排查(Q1-Q4已答); 重复runner清理(17→6)
-当前动作:     14:50 巡检 — 830/900 covered(92.2%), 738非空, 6 arms running(0:99/1:80/2:81/3:77/5:92/7:99), 剩余70, rate~100/h·ETA~15:30; load 26/224·mem avail 1254G·gw_proxy 9090+9100 UP·6 runners alive(6 run_single children)
-下一步:       等 6 arms 跑完剩余 70 → merge+eval(分母=100/arm) → 出 ablation 报告
-阻塞:         无
+PHASE:        9-way ablation predict (fixed 100-set) — 4 arms running, 5 arms done
+已完成:       arm0 done(100/100·85非空); arm4 done(99/100·94非空·缺pylint-4970); arm6 done(100/100·86非空); arm7 done(100/100·84非空); arm8 done(100/100·95非空); 分母bug修复(04d584e); 429排查(Q1-Q4已答); 重复runner清理
+当前动作:     14:59 巡检 — 835/900 covered(93%), 734非空, 4 arms running(1:81/2:82/3:79/5:94), 剩65; 429恶化since14:05(0成功请求·mostly空patch); load24/224·mem avail1196G·gw_proxy 9090+9100 UP·4 runners alive
+下一步:       等 4 arms 自然跑完(空patch=infra·后续补跑) → 补跑arm4缺1+所有空patch → merge+eval(n=100/arm) → ablation报告
+阻塞:         无(429是上游per-key限流·arms仍在推进·空patch后续补跑)
 ERROR_COUNT:  0
 ```
 
-> **心跳 wake550 · 14:50** — 830/900(92.2%)·6 arms running(0:99/1:80/2:81/3:77/5:92/7:99)·3 done(4/6/8)·剩70·rate~100/h·ETA~15:30·load26/224·mem1254G·gw_proxy 9090+9100 UP·分母修复已核代码(merge L359-372无filter/phase_eval L506不过滤/parse_eval L532 n=len(all_ids)=100)·下一步:arms跑完→eval+ablation报告
+> **心跳 wake551 · 14:59** — 835/900(93%)·5 done(0/4/6/7/8)·4 running(1:81·2:82·3:79·5:94)·剩65·429恶化since14:05(0成功·~12%成功率)·load24/224·mem1196G·gw_proxy 9090+9100 UP·arm4缺pylint-4970(runner已退)·下一步:arms跑完→补跑空patch→eval+ablation报告
 
 > 🔴 **2026-12-04 22:30 用户令（Cline 代理下发）· 「今晚必须开跑」硬时间盒（放宽到午夜）**
 > **依据（用户原话）**：「把『今晚必须开跑』钉死，时间可以从 22:50 放宽到午夜」。
