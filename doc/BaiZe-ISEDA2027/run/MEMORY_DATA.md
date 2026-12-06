@@ -27,7 +27,7 @@ WAITING: 1
 >
 > **pretrain 需做的**：① **不要改 s1.env 的 BLEND_CURSOR_OFFSETS_JSON**（pretrain 之前回退为 9src，已由 data 修复为 120shard）② 从 iter_0404000 resume（**唯一恢复点**，2026-12-06 夜间令更正：原 iter_350000 作废） ③ runtime canary：`[blend-hot-switch]` 日志应显示 100 行 per-shard offset（120 entries 中 100 shared 有非零 offset，20 new offset=0 跳过）/ step≤7.4s / 0 OOM / 0 NaN ④ canary 通过后 data 写 outbox READY 行
 
-> 🔧 **心跳 · 2026-12-07 (R1952, 02:50) — 🛑训练OOM崩溃(02:26:09)·崩溃后24min复核状态稳定无变化·ckpt=404000完好·两机16卡全0%/0MiB·无训练进程·.12 MemAvail=1865GB/Anon=7.5GB·.29 MemAvail=2042GB/Anon=7.3GB·outbox无READY✅·corrected JSON就绪未部署·夜间令6项全✅/❌·pretrain线同步等08:30·等用户到岗·WAITING:1(等人工)**
+> 🔧 **心跳 · 2026-12-07 (R1953, 02:56) — 🛑训练OOM崩溃(02:26:09)·崩溃后30min复核状态稳定无变化·ckpt=404000完好·corrected JSON复验120shard/0wrapping/100nonzero+20zero✅·两机16卡全0%/0MiB·.12 MemAvail=1865GB/Anon=7.4GB·outbox无READY✅·夜间令6项全✅/❌·等08:30用户到岗·WAITING:1(等人工)**
 >
 > **夜间令 6 项交付状态（全部✅/❌，详见 nightly_summary_20261206.md §1-§27）**：
 > 1. ✅ Canary 证据 → `reports/s2_runtime_offset_evidence_r1.json`（100 非零 offset / 52 wrapping / 4.85% overlap / 7.92s avg / 0 NaN / 0 OOM）
@@ -53,9 +53,9 @@ WAITING: 1
 > **夜间令: OOM 崩溃→记录状态等08:30不重启·等用户到岗决定**
 
 ```
-PHASE:        🛑训练OOM崩溃·崩溃后状态稳定·等08:30用户决定 · 两机16卡全0%/0MiB · ckpt=404000完好 · corrected JSON就绪未部署 · WAITING:1(等人工)
-已完成:       夜间令6项全部✅ · canary证据 · 新源排除方案 · iter更正 · 夜间摘要(§28含崩溃后复核) · wrapping修复方案(0 wrapping, 未部署)
-当前动作:     02:50崩溃后24min复核(状态稳定无变化) · 等待08:30用户到岗
+PHASE:        🛑训练OOM崩溃·状态稳定·等08:30用户决定 · 两机16卡全0%/0MiB · ckpt=404000完好 · corrected JSON复验0wrapping✅ · WAITING:1(等人工)
+已完成:       夜间令6项全部✅ · canary证据 · 新源排除方案 · iter更正 · 夜间摘要(§28含崩溃后复核) · wrapping修复方案(0 wrapping, 未部署) · corrected JSON复验通过
+当前动作:     02:56崩溃后30min复核(corrected JSON 120shard/0wrapping复验通过) · 等待08:30用户到岗
 下一步:       等用户决定:①部署corrected cursor JSON(0 wrapping)+从404000重启 ②OOM根因排查(Anon 666GB→1.80TB) ③step time超标(7.92s>7.4s)
 阻塞:         等人工(08:30用户到岗) · 训练已崩溃不自动重启(夜间令)
 ERROR_COUNT:  0
