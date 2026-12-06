@@ -2,42 +2,33 @@
 
 WAITING: 0
 
-## 🚀 9×100 ablation run2 (token采集) 运行中 · wake579 21:27
+## 🚀 9×100 ablation run2 (token采集) 运行中 · wake580 21:30
 
 **用户令 2026-12-06 20:0x**：9×100数据保存 · 9×200停下 · 重跑9×100采集token · 不采token=白做
-- **9×200 已停**（kill 9 arm PIDs + gw_proxy:9100）
-- **9×100 run1 数据已保存**（predictions_ablate_*_run1/ + 报告 report_harness_9way_ablation_100_zh.html）
-- **run2 根因1**（wake574 修复）：launch_ablation_9way.sh 未设 GW_USAGE_LOG → 9 per-arm gw_proxy（9100-9108）+ GW_USAGE_LOG per arm
-- **run2 根因2**（wake575 修复）：`run_cline_patched()` (run_single.py:87) **未 patch globalState.json** → cline 读 stale `openAiBaseUrl=9105`（arm5 残留）→ arm8 API 走 gw_proxy:9105 → token 记入 arm5 日志 → arm8 usage log=0 行
-  - **修复**：给 `run_cline_patched()` 加 globalState.json/providers.json/models.json patch 逻辑（与 run_zhulong/run_zhulong_policy 一致），写 `openAiBaseUrl=http://127.0.0.1:{GW_PROXY_PORT}/v1`
-  - **验证✅**：globalState.json→9108 ✅ · cline→9108 ESTABLISHED ✅ · arm8 usage log 19 行（prompt/completion/total tokens 齐全）✅
-  - **影响**：arm5 usage log 前 ~15 min 混入 arm8 的 token（arm5 自身也在跑，无法分离；分析时按 arm5 predictions 数 vs usage 行数交叉校验）
+- **9×200 已停** ✅ · **9×100 run1 数据已保存** ✅（predictions_ablate_*_run1/ + 报告）
+- **run2 token 采集修复**（wake574-575）：per-arm gw_proxy 9100-9108 + GW_USAGE_LOG per arm + cline-patched globalState.json patch
+- **Q5 已答**：8-way 3-run 确实采了 token；ablation run1 没采是 launch_ablation_9way.sh 漏设 GW_USAGE_LOG（copy-paste 遗漏）
 
-### ❓ Q5 回答：为什么 ablation run1 没采 token（8-way 3-run 基础设施已搭好）
+### 9×100 run2 状态（21:30 · wake580 巡检）
 
-**结论：8-way 3-run 确实采了 token（prediction JSON 有 usage 字段 + 3-run 报告含 token 分析）；ablation run1 没采是因为 launch_ablation_9way.sh 漏设 GW_USAGE_LOG。**
-
-**证据**：
-1. **8-way 3-run 采了 token** ✅：predictions_doubao_pro_run1/run2/run3 的 prediction JSON 均有 `usage` 字段（input/output/total_tokens + n_api_calls）。3-run 报告 `report_harness_doubao_pro_8way_3run_zh.html` 含 token 分析（zhulong 706.0M vs opencode 642.5M vs cline 731.1M）。
-2. **ablation run1 没采** ❌：predictions_ablate_*_run1 的 prediction JSON 全部 `usage=None`。
-3. **根因**：`launch_doubao_7way.sh`（8-way 脚本）第 56 行 `export GW_USAGE_LOG="/tmp/gw_proxy_usage.jsonl"` ✅；`launch_ablation_9way.sh`（ablation 脚本，commit a3c50a39e5 版本）**完全没设 GW_USAGE_LOG** ❌。gw_proxy.py 和 run_single.py 都从 `os.environ.get("GW_USAGE_LOG", ...)` 读取，未设则默认 `/tmp/gw_proxy_usage.jsonl`——但 ablation 的 gw_proxy 在 9100 端口（非 8-way 的 9090/9092/9091），且共用单代理无 per-arm 隔离，导致 `_aggregate_usage(t_start, t_end)` 在默认路径找不到匹配记录 → 返回 None → prediction 不写 usage。
-4. **性质**：**copy-paste 遗漏**——ablation 启动脚本独立编写，未从 8-way 脚本继承 GW_USAGE_LOG 导出。
-5. **修复**（wake574+wake575 已落地）：per-arm gw_proxy（9100-9108）+ per-arm `GW_USAGE_LOG=/tmp/gw_proxy_usage_arm{0-8}.jsonl` + cline-patched globalState.json patch。
-
-### 9×100 run2 状态（21:27 · wake579 巡检）
-
-- 9 臂全活 · arms 0-7 从 20:37 起跑（~50 min）· arm8 从 20:53 起跑（~34 min）
-- **predictions**：arm0=1 · arm1=1 · arm2=3 · arm3=1 · arm4=3 · arm5=3 · arm6=3 · arm7=3 · arm8=6（共 24/900）
-- **token 采集验证✅**：全部 24 个 prediction JSON 均有 `usage` 字段（input_tokens/output_tokens/total_tokens/n_api_calls）
-  - per-arm usage log 行数：arm0=497 · arm1=611 · arm2=622 · arm3=520 · arm4=503 · arm5=698 · arm6=599 · arm7=507 · arm8=285
+- 9 臂全活 · arms 0-7 从 20:37 起跑（~53 min）· arm8 从 20:53 起跑（~37 min）
+- **predictions**：arm0=1 · arm1=2 · arm2=4 · arm3=1 · arm4=3 · arm5=3 · arm6=3 · arm7=3 · arm8=6（共 **26/900**）
+- **token 采集验证✅**：全部 26 个 prediction JSON 均有 `usage` 字段（input/output/total_tokens + n_api_calls）
+  - per-arm usage log 行数：arm0=590 · arm1=675 · arm2=690 · arm3=536 · arm4=529 · arm5=817 · arm6=648 · arm7=507 · arm8=331
   - 样例(arm0 first pred)：input=5,064,580 · output=264,692 · total=5,329,272 · n_api_calls=192
   - 样例(arm8 first pred)：input=43,481 · output=2,632 · total=46,113 · n_api_calls=5
-- **9 per-arm gw_proxy 活跃**：ports 9100-9108 · 429 retry 正常（上游 per-key，retry 1/5）
-- **系统健康**：load 9.14/224✅ · mem avail 1944G✅ · 无 CPU 失控
+- **429 率**（per-arm，success/(success+429)）：arm0=11.9% · arm1=14.8% · arm2=16.5% · arm3=20.6% · arm4=20.3% · arm5=15.7% · arm6=16.1% · arm7=17.7% · arm8=20.4%（上游 per-key 限流，retry 正常）
+- **9 per-arm gw_proxy 活跃**：ports 9100-9108（PIDs 3359721-3372408）
+- **系统健康**：load 8.73/224✅ · mem avail 1944G✅ · 无 CPU 失控 · 所有 arm 进程 CPU≈0%（等 API）
 - **9×200 确认已停**：无 ablation_set_200 相关进程
 - ablation_set_100.txt sha256=a88158d2…09c01ec
-- ETA ~32h（24 preds/50min = 0.48 preds/min）
+- ETA ~30h（26 preds/53min = 0.49 preds/min → 900/0.49 ≈ 1837 min）
 - 下一步：等 9×100 run2 完成 → eval(n=100) → 出带 token 效率的 ablation 报告
+
+> 📦 run1 根因分析（wake574-575，已修复，归档备查）：
+> 根因1=launch_ablation_9way.sh 漏设 GW_USAGE_LOG → per-arm gw_proxy+GW_USAGE_LOG 已修
+> 根因2=run_cline_patched() 未 patch globalState.json → cline 读 stale openAiBaseUrl=9105 → 加 patch 逻辑已修
+> 影响：arm5 usage log 前~15min 混入 arm8 token（无法分离，分析时交叉校验）
 
 > 📦 9×100 ablation 结果（已完成，归档备查）：
 > arm4=60% · arm8=58%(金标) · arm0/6=52% · arm5=51% · arm7=50% · arm3=48% · arm1/2=46%
