@@ -238,3 +238,47 @@
 - **corrected 方案**: 就绪未部署（`cursor_offsets_350k_120shard_corrected.json` + `blend_s2_preblend_9src_zerovlap_corrected.tsv`，0 wrapping）
 
 **结论**: 状态稳定无变化。夜间令全部执行完毕。等 08:30 用户到岗决定下一步。
+
+### §29 更新 · 03:10 · 步数更正 + OOM 深度根因分析 · 等 08:30 用户决定
+
+#### 步数更正
+
+§27 写「最后 iter 405,720 / 损失 1,720 步」系**估算错误**。实测 `grep -c 'Step Time' master.log` = **172**。实际损失 = **172 步**（404,000→404,172）。ckpt 404,000 完好，406k 未落盘。
+
+#### OOM 深度根因分析
+
+**配置**：`sizes=(179200000,0,0)` / nw=8 / fork / pw=0 / mmap_bin=True / **defer_npy_index_mmap=False**
+
+**内存账本**：
+| 组件 | 大小 | 说明 |
+|:--|:--|:--|
+| .npy cache（shuffle_index） | 20.72 GB × 16 rank = **331 GB** | `np.load` 非 mmap → 全部计入 Anon |
+| fork COW 破页 | **~1,263 GB** | Python GC 触碰页头 → COW 破页 → Anon 增长 |
+| 总 AnonPages | **~1,800 GB** | > 2 TB RAM → OOM |
+| S1 对照 | **~666 GB** | sizes=89.6M（半量）+ 100 shard → 不 OOM |
+
+**关键结论**：
+1. **S1 不 OOM**：sizes=89.6M（半量）+ 100 shard → AnonPages ~666 GB（稳定）
+2. **S2 OOM**：sizes=179.2M（全量）+ 120 shard → .npy 翻倍 + COW 破页 → Anon ~1.8 TB
+3. **corrected JSON 不解决 OOM**：权重再分配不改 shard 数和 .npy 总量 → 内存画像不变
+4. **若直接部署 corrected JSON + 重启，OOM 会再次发生**
+
+**推荐修复**（供 08:30 到岗参考）：
+1. **P0 先修 OOM**：`BAIZE_DEFER_NPY_INDEX_MMAP=1`（.npy 走 mmap → Cached 可回收）+ `sizes=(89600000,0,0)`（减半 blend size）→ 预期 Anon < 500 GB
+2. **P1 再部署 corrected JSON**（0 wrapping）+ 从 iter_0404000 重启
+3. **P2 监控**：200 步 canary → 0 wrapping + step≤7.4s + 0 OOM → 写 outbox READY
+
+**OOM 与 wrapping 是两个独立问题**：
+- Wrapping（52 shard, 4.85% overlap）→ corrected JSON 解决 ✅
+- OOM（1.8TB Anon > 2TB RAM）→ corrected JSON **不解决** ❌ → 需 defer_npy_index_mmap + 减半 blend size
+
+#### 03:32 状态复核（R1956 唤醒）
+
+- 训练：🛑 仍崩溃 · 两机无训练进程 · 16 卡全 0%/0MiB
+- ckpt：404,000 完好
+- .12：MemAvail=1,868 GB / Anon=7.6 GB / Cached=141 GB（全恢复）
+- .29：MemAvail=2,043 GB / Anon=5.4 GB / Cached=200 GB（全恢复）
+- outbox：无 READY ✅
+- 夜间令 6 项：1✅ 2✅ 3✅ 4❌(正确) 5✅ 6✅(本文)
+- corrected 方案：就绪未部署
+- 下一步：等 08:30 用户到岗决定
