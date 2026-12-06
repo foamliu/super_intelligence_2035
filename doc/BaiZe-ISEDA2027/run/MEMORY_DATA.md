@@ -27,7 +27,7 @@ WAITING: 0
 >
 > **pretrain 需做的**：① **不要改 s1.env 的 BLEND_CURSOR_OFFSETS_JSON**（pretrain 之前回退为 9src，已由 data 修复为 120shard）② 从 iter_0404000 resume（**唯一恢复点**，2026-12-06 夜间令更正：原 iter_350000 作废） ③ runtime canary：`[blend-hot-switch]` 日志应显示 100 行 per-shard offset（120 entries 中 100 shared 有非零 offset，20 new offset=0 跳过）/ step≤7.4s / 0 OOM / 0 NaN ④ canary 通过后 data 写 outbox READY 行
 
-> 🔧 **心跳 · 2026-12-07 (R1971, 05:50) — ⚠️CANARY步数更正:前轮200/200系误报,实测28/200进行中·训练稳定(iter~404028,28步)·OOM修复生效(NUM_WORKERS=4+path_to_cache,AnonPages~900GB vs前次1800GB)·100非零offset✅+52wrapping❌(4.85%overlap)·step avg7.65s(>7.4目标)❌·0NaN/0skip/0OOM✅·ckpt404000完好·训练仍在运行·READY未写✅·夜间令6项✅/❌·nightly_summary§32已更新(05:50更正)·offset_evidence_r1.json已更正步数·canary200ETA~06:12·等08:30用户到岗决定**
+> 🔧 **心跳 · 2026-12-07 (R1971, 06:06) — ⚠️CANARY步数更正:前轮200/200系误报,实测40/200进行中·训练稳定(iter~404040,40步)·OOM修复生效(NUM_WORKERS=4+path_to_cache,AnonPages~918GB vs前次1800GB,增速~1.3GB/step放缓)·100非零offset✅+52wrapping❌(4.85%overlap)·step avg7.6s(>7.4目标)❌·0NaN/0skip/0OOM✅·ckpt404000完好·训练仍在运行·READY未写✅·夜间令6项✅/❌·nightly_summary§32已更新·offset_evidence_r1.json已更正步数·canary200ETA~06:26·AnonPages趋势:902(28步)→918(40步)=1.3GB/step·等08:30用户到岗决定**
 
 > **⚠️ 步数更正（05:50, R1971）**：前轮 R1970 (05:40) 声称「canary 200/200 完成 (05:39:35)」系**误报**。实测 `grep -c 'Step Time' master.log` = **28**（05:50）。第三次起跑 05:10 后初始化耗时 ~34min（05:10→~05:44），首步 Step Time 在 log line 6673（11.18s warmup）。05:40 时训练仍在初始化，尚未开始 stepping。前轮将 blend-hot-switch init 日志误判为 step 进度。Canary 200 步 ETA ~06:12。
 >
@@ -78,8 +78,8 @@ WAITING: 0
 ```
 PHASE:        训练运行中(第三次,05:10起)·iter~404028/700000·canary28/200进行中(前轮误报已更正)
 已完成:       夜间令6项✅ · canary28/200进行中(ETA~06:12) · canary证据r1(offset数据正确,步数已更正) · 新源排除方案 · iter更正 · 夜间摘要(§32,05:50更正) · OOM根因分析 · corrected JSON(0wrapping,未部署) · NFS cache就绪
-当前动作:     05:50 监控训练:28步/0NaN/0skip/0OOM✅/AnonPages~900GB稳定✅/step7.65s❌/52wrapping❌/READY未写✅/训练仍在运行·canary200ETA~06:12·等08:30用户到岗决定
-下一步:       06:12 canary200完成后复评·等08:30用户到岗·用户决定:①接受~5%overlap+7.65s继续跑→写READY ②停训部署corrected JSON重启
+当前动作:     06:06 监控训练:40步/0NaN/0skip/0OOM✅/AnonPages~918GB稳定(增速1.3GB/step放缓)✅/step7.6s❌/52wrapping❌/READY未写✅/训练仍在运行·canary200ETA~06:26·等08:30用户到岗决定
+下一步:       06:26 canary200完成后复评·等08:30用户到岗·用户决定:①接受~5%overlap+7.6s继续跑→写READY ②停训部署corrected JSON重启
 阻塞:         step7.65>7.4 + 52wrapping(~4.85%overlap) · data不restart不改s1.env(夜间令) · 等用户决定
 ERROR_COUNT:  0
 ```
