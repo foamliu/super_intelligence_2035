@@ -2,21 +2,22 @@
 
 WAITING: 1
 
-> 🔧 **心跳 · 2026-12-06 (R1908, 10:56) — 训练全速(8GPU 100%·5src TSV) · D2 prolong(.bin=57.5GB·ETA~22:05)+wholebooks(.bin=60.8GB·ETA~13:10)alive · Anon=746G/MemAvail=965G · 5src TSV active · D2异步运行中→设WAITING:1**
+> 🔧 **心跳 · 2026-12-06 (R1909, 11:00) — 训练全速(8GPU 100%·5src TSV) · D2 prolong(.bin=54GiB·ETA~21:10)+wholebooks(.bin=57GiB·ETA~13:12)alive · Anon=746G/MemAvail=965G · 5src TSV active · D2异步运行中→设WAITING:1**
 
-> **R1908 (2026-12-06 10:56) — 巡检（训练5src运行中·D2持续·系统全绿·ops无data指令）**：
-> - 训练（pretrain 职责）：8×GPU 100% util, mem ~75GB/card，data 侧无 action
+> **R1909 (2026-12-06 11:00) — 巡检（训练5src运行中·D2持续·系统全绿·ops无data指令）**：
+> - 训练（pretrain 职责）：GPU0-1 100% util, mem ~75GB/card，data 侧无 action
 > - 5src TSV active ✅: en_v1_4×16 + ufw_l1_en_hq×10 + ufw_zh×4 + code_combined×10 + math_combined×10 = 50 shard / 5 source / 4:4:2
-> - D2 prolong: PID 991572 alive (elapsed 39777s≈11.0h, RSS 23.8GB, pcpu=100%), .bin=57.50GB(实测8s rate=1.31MB/s), input=68GB, est out~109GB, remain~51.5GB, ETA~10.9h(~22:05)
-> - D2 wholebooks: PID 991685 alive (elapsed 39772s≈11.0h, RSS 5.9GB, pcpu=100%), .bin=60.83GB(实测8s rate=1.52MB/s), input=45GB, est out~73GB, remain~12.2GB, ETA~2.2h(~13:10)
+> - D2 prolong: PID 991572 alive (elapsed ~11.1h, RSS 23.8GB, pcpu=100%), .bin=54GiB(30s实测 rate=1.33MiB/s), input=64GiB, est out~102GiB, remain~48GiB, ETA~10.1h(~21:10)
+> - D2 wholebooks: PID 991685 alive (elapsed ~11.1h, RSS 5.9GB, pcpu=99.9%), .bin=57GiB(30s实测 rate=1.42MiB/s), input=43GiB, est out~68GiB, remain~11GiB, ETA~2.2h(~13:12)
 > - 4/6 D2 done ✅: longalign(153.7M tok) · nextlong(4.32B tok) · synth_retrieval(636.2M tok) · mixcontext(9.19B tok)
 > - D2 blend TSV template 就绪（14行 prop=1.0 ✅, prolong+wholebooks token数TBD）
 > - math merge DONE(10shard/2.66TB/730B tok @12-05 18:38) · code merge DONE(10shard/3.73TB/1.03T tok @12-05 23:25) · data已接管merge职责
 > - Anon=746G/MemAvail=965G/Cached=1028G · SwapCached=166M/SwapFree=460M · 磁盘 /nas_user 79%/24T free · 系统绿
 > - ops inbox RUN 326 = posttrain隧道(.17 only) · 无 data 新指令
-> - data 侧无阻塞；wholebooks ETA~13:10 → 完成后回填 token 数 + gen_blend --verify + 部署 D2 blend TSV；prolong ETA~22:05
-> - **设 WAITING:1**：D2 异步分词 running（wholebooks ETA~2.2h / prolong ETA~10.9h，30min 后再巡检）
+> - data 侧无阻塞；wholebooks ETA~13:12 → 完成后回填 token 数 + gen_blend --verify + 部署 D2 blend TSV；prolong ETA~21:10
+> - **设 WAITING:1**：D2 异步分词 running（wholebooks ETA~2.2h / prolong ETA~10.1h，30min 后再巡检）
 
+> 📦 R1908 心跳 已归档 → 本轮（训练全速·D2持续·系统全绿·无新指令）
 > 📦 R1907 心跳 已归档 → 本轮（训练全速·D2持续·系统全绿·无新指令）
 > 📦 R1904 心跳 已归档 → 本轮（训练全速·D2持续·系统全绿·无新指令）
 > 📦 R1901 心跳 已归档 → 本轮（训练已停·D2持续·系统全绿·无新指令）
