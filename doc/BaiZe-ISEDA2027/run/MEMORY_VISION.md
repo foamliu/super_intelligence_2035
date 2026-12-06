@@ -1,8 +1,8 @@
 WAITING: 1
 
-> 🚀 wake#1907 2026-12-06 12:1x · **🔵 P0 retrain 训练中（step 4350/5003·8.30s/step·ETA~1.5h·健康）**：
-> **PID3565526 alive**（Dl state·10.2h wall·GPU6 15077MiB 31%util）。日志 `/tmp/p0_retrain_local2_20261206.log`（step4350 loss=0.0001 avg10=0.0002·收敛良好）。
-> ETA (5003−4350)×8.30s ≈ 1.5h（≈今日 ~13:45）。
+> 🚀 wake#1908 2026-12-06 12:2x · **🔵 P0 retrain 训练中（step 4400/5003·8.30s/step·ETA~1.4h·健康）**：
+> **PID3565526 alive**（Rl state·10.4h wall·GPU6 15077MiB 31%util）。日志 `/tmp/p0_retrain_local2_20261206.log`（step4400 loss=0.0110 avg10=0.0085·收敛良好）。
+> ETA (5003−4400)×8.30s ≈ 1.4h（≈今日 ~13:50）。
 > **P3 prep**：`stage3_p3_tool.py` syntax OK·P3 signal data 114 files ready·`sft_p0_adapter/` 仍缺 safetensors（retrain 完成后产出）。
 > **git**：仅更新 MEMORY 心跳。**WAITING: 1**（P0 retrain 后台跑·poll）。
 
