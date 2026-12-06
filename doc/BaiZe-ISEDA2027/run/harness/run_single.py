@@ -109,6 +109,43 @@ def run_cline_patched(instance, workdir, timeout):
         "CLINE_DATA_DIR", "/nas_train/app.e0031982/harness_work/cline_harness_data")
     _seed_cline_data_dir(data_dir)
 
+    # 2026-12-06 fix: cline reads openAiBaseUrl from globalState.json, NOT from
+    # OPENAI_BASE_URL env var.  Without patching, cline-patched uses whatever URL
+    # a previous arm left in the shared globalState.json — causing API calls to
+    # go to the wrong gw_proxy port and token usage to be logged to the wrong arm.
+    _gw_port = os.environ.get("GW_PROXY_PORT", "9090")
+    _arm_url = f"http://127.0.0.1:{_gw_port}/v1"
+    _arm_key = os.environ.get("OPENAI_API_KEY", DUMMY_KEY)
+    _gs = Path(data_dir) / "globalState.json"
+    if _gs.exists():
+        _gsd = json.loads(_gs.read_text())
+        _gsd["openAiBaseUrl"] = _arm_url
+        _gsd["openAiApiKey"] = _arm_key
+        _gsd["actModeOpenAiModelId"] = UNIFIED_MODEL
+        _gsd["planModeOpenAiModelId"] = UNIFIED_MODEL
+        _gs.write_text(json.dumps(_gsd, indent=2))
+    _pv = Path(data_dir) / "settings" / "providers.json"
+    if _pv.exists():
+        _pvd = json.loads(_pv.read_text())
+        for _prov_name, _prov in _pvd.get("providers", {}).items():
+            _s = _prov.get("settings", {})
+            if "baseUrl" in _s:
+                _s["baseUrl"] = _arm_url
+            if "apiKey" in _s:
+                _s["apiKey"] = _arm_key
+            if "model" in _s:
+                _s["model"] = UNIFIED_MODEL
+        _pvd["lastUsedProvider"] = "openai"
+        _pv.write_text(json.dumps(_pvd, indent=2))
+    _md = Path(data_dir) / "settings" / "models.json"
+    if _md.exists():
+        _mdd = json.loads(_md.read_text())
+        for _prov in _mdd.get("providers", {}).values():
+            _p = _prov.get("provider", {})
+            if "baseUrl" in _p:
+                _p["baseUrl"] = _arm_url
+        _md.write_text(json.dumps(_mdd, indent=2))
+
     _POLICY_TEMPLATE = "/nas_train/app.e0031982/code/super_intelligence_2035/doc/ZhuLong_DAC2027/policy/agent-policy-template.json"
     _policy_dir = f"/tmp/cline_policy_{os.getpid()}"
     os.makedirs(_policy_dir, exist_ok=True)
