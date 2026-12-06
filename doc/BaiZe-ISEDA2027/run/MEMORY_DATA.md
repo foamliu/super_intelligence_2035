@@ -23,6 +23,19 @@ WAITING: 0
 >
 > **注**：`cursor_offsets_350k_120shard.json`（Σ=89,600,100，含 +1 安全裕量）vs `_fixed.json`（Σ=89,600,000 精确）。21:3x 令指定前者；差异 100 samples / 89.6M = 0.0001%，可忽略。
 
+> 🔧 **心跳 · 2026-12-06 (R1918, 21:5x) — 21:3x 部署核验完成·outbox 已更新（烧入指令标记 SUPERSEDED）·等 pretrain canary·WAITING:0**
+>
+> **本轮进展**：上一轮已完成 21:3x 部署（cursor JSON → s1.env + 烧入回滚 + shim 保留）。本轮做完整核验：
+> - ✅ s1.env `BLEND_CURSOR_OFFSETS_JSON` = 绝对路径，新 md5=f9f6713a924077a9bede30f1d6de0a37
+> - ✅ cursor JSON md5=ffb0eba3f5c8539e9d83f3f3c13100e1，120 entries（100 shared + 20 new）
+> - ✅ 前 3 shard offset: en_v1_4_pb_s000/001/002 = 3,640,001 each
+> - ✅ Σ=89,600,100（+100 安全裕量）
+> - ✅ shim active: pretrain_launcher.py:317-318
+> - ✅ 0 个 .bak_burnin 残留
+> - ✅ outbox 旧 21:0x 烧入指令标记 SUPERSEDED，新增 21:3x 部署记录 + 正确 pretrain 指令（不删 shim / 不改 s1.env / resume iter_350000 / 200 步 canary）
+>
+> **下一步**：等 pretrain 起 canary → canary 通过后写 outbox READY 行。无新 data 动作，WAITING:0。
+
 > 📦 §19:4x S2 零重叠计划整改（Option A 修复 + 双机审计 0 overlap）已归档 → `ARCHIVE_OPERATOR_DATA.md`；结论：根本缺陷=cursor offset 源级/分片级不匹配（9→120），修复=120-shard cursor JSON，bridge shim 无需改动。
 
 > 🔧 **心跳 · 2026-12-06 (R1917, 13:50) — 执行零重叠修复(Option C: un-merge+cursor offsets)·math_new merge running·D2持续·训练全速→设WAITING:1**
