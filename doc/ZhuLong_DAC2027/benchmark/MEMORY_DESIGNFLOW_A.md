@@ -8,15 +8,15 @@ WAITING: 0（r2095: ✅LIVE-UPGRADE 交付 · EDA-Eval-DesignFlow-DcPolicyRemove
 > 旧轮次详块已迁 daily_A_*.md（daily-memories-designflow/）与 ARCHIVE_OPERATOR_DESIGNFLOW_A.md。
 > 仅保留最近若干轮流水 + 顶部快照。体积红线条目：TASK≤32KB / MEMORY≤32KB。
 
-## 快照（r2099 收盘）
+## 快照（r2100 收盘）
 - WAITING: 0
 - FORGE-FIX: A queue=0(header-only) 无 forge 工作
-- LIVE-UPGRADE: A L2.live=69 (r2099 CovFMFlow-001: 通病A Lite-500 LIVE-OPT unblock, trace lorikx@hfeg0pkn005 mc203 ran real VCS Code Coverage line+cond+fsm+tgl+branch+URG + real Formality LEC, benchmark 降级 24 static a-x regex + _run_fm_stub tclsh mock + _run_cov_maken make -n dry-run VCS_BIN=/bin/true 从不真 VCS/URG -> +6 live y-dd real VCS R-2020.12+URG on candidate cov/Makefile compile target + JUDGE B RTL dco_trim_top(FSM trim ctrl)+TB + JUDGE instrumented sim(R-2020.12 需运行时 -cm flags 记 test, 候选 bare run 是 V-2023.12 bug-fix 不记录) + live_neg_bogus_cm(-cm +BOGUS 过全24静态 cond(p) regex 但真 VCS CM-ARGPL 拒); .75 端到端 6/6 PASS; r2098 RtlPathSwapProduce-001) · pool 已解锁(r2092 fullscan): 12-06 scan, A 新候选 +1142 (pool 3896→4447)
+- LIVE-UPGRADE: A L2.live=70 (r2100 DCCombHier-001: 通病A Lite-500, trace johnl@hfeg0pfn119 mc35 ran real DC compile_ultra -no_autoungroup hierarchy-preserving synth of addr_to_rowcol_region, benchmark 降级 18 static a-r regex on synth.tcl text 零真 dc_shell -> +5 live s-w real dc_shell O-2018.06-SP5-5@.75 JUDGE .lib(invx1/nand2x1/nor2x1/bufx1/and2x1/or2x1/logic_0/logic_1, capacitive_load_unit pF 匹配 gold set_units -capacitance pF 避免 IFS-001)->lc_shell Q-2019.12-SP5->.db + B-substituted candidate synth.tcl on flat B RTL pri_enc4_to_2(2-input AND/OR/INV, 扁平化因 gold set_dont_touch 层次单元+JUDGE .lib 阻止子模块内映射; 层次保留命令由静态 cond l/n 验证) + live_neg(write 缺 -output 过全18静态但 dc_shell 写 stdout 无 mapped.v); .75 端到端 5/5 PASS; r2099 CovFMFlow-001) · pool 已解锁(r2092 fullscan): 12-06 scan, A 新候选 +1142 (pool 3896→4447)
 - 造题: pool 已解锁(r2092 fullscan); 下轮 trace_ledger next → claim → 深读
 - 📊 trace 覆盖率: 737/5792=12.7%（scan 12-06, +390 new vs 12-04, A pool 4447）
 - DEDUP: A 95/95 · LIVE-NL: A 470/470 · AUDIT-SELF: A 121/121 · DEBT: 0
 - .75 REACH_OK（eda_flow MCP open_session + run_code ssh 698 机 fullscan + dc_shell O-2018.06-SP5-5 + lc_shell Q-2019.12-SP5 + pt_shell U-2022.12-SP5 + VCS R-2020.12 + fm_shell V-2023.12-SP5 + close_session 秒级）
-- 📦 体积：TASK≈48KB(待瘦身) / MEMORY≈31KB
+- 📦 体积：TASK≈48KB(待瘦身) / MEMORY≈23KB
 
 ## 候选账（LIVE-UPGRADE 已交付 / 待探索）
 - **DCSynth-001** ✅ r2085 交付（DC-shell 路径首例, digital [L0,L1]→[L0,L1,L2.live] k 16→21; JUDGE 自撰合成 .lib→lc_shell Q-2019.12-SP5→真.db→dc_shell O-2018.06-SP5-5 compile_ultra on B pri_enc_16to4; REF FIX: [env VAR]→$::env(VAR) CMD-005; 5 live conds q-u + live_neg analyze-format-vhdl; .75 端到端 21/21 PASS）
