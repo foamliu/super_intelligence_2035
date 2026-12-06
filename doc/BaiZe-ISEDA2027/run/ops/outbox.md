@@ -7536,3 +7536,87 @@ echo "=== DONE 332 | $(date '+%F %T') ==="
 ```
 SKIP: RUN 332 仅 .12 执行
 ```
+
+---
+
+## RUN_ID 332 · 2026-12-06 13:59:10 · host=`whag0pgpuap12` · exit=0
+
+**命令**
+```bash
+set -u
+case "$(hostname)" in *ap12*) ;; *) echo "SKIP: RUN 332 仅 .12 执行"; exit 0;; esac
+echo "[0] host=$(hostname) date=$(date '+%F %T')"
+
+echo "== A. 停止前 =="
+pgrep -af 'tokenize|wholebooks|prolong|data_pipeline|gen_blend|s2_math|s2_code' | grep -v grep | cut -c1-200 | head -20 || echo "  none"
+ps -p 991572,991685 -o pid,etime,cmd --no-headers 2>/dev/null | cut -c1-200 || true
+
+echo "== B. 停止（只 kill，不删文件）=="
+kill 991572 991685 2>/dev/null && echo "  killed 991572/991685" || echo "  pids not running"
+pkill -f 'tokenize_.*parquet' 2>/dev/null && echo "  killed tokenize_parquet" || echo "  no tokenize_parquet"
+pkill -f 'baize_data_loop.sh' 2>/dev/null && echo "  killed data_loop(leftover)" || echo "  no data_loop"
+sleep 3
+
+echo "== C. 停止后 =="
+pgrep -af 'tokenize|wholebooks|prolong|data_pipeline|baize_data_loop' | grep -v grep | cut -c1-180 | head -10 || echo "  none"
+
+echo "== D. 已产出文件（保留，仅列大小）=="
+ls -lh /nas_user/app.e0031982/datasets/pre-blend-120/*/*.bin 2>/dev/null | tail -6 || true
+
+echo "== E. pretrain 未受影响 =="
+tail -1 /tmp/baize_s1_baize2b_worker.log 2>/dev/null | cut -c1-180
+
+echo "=== DONE 332 | $(date '+%F %T') ==="
+```
+
+**输出**
+```
+[0] host=whag0pgpuap12 date=2026-12-06 13:59:10
+== A. 停止前 ==
+815342 sglang::detokenizer                                                                                                                                            
+815416 sglang::detokenizer                                                                                                                                            
+991572 python3 /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/data_pipeline/preprocess_data_cm.py --input-dir /nas_user/app.e0031982/datasets/d2_longdoc_parquet/prolong -
+2438812 bash /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/data/blendswitch/s2_math_new_only_merge.sh
+3412954 ssh -n -o StrictHostKeyChecking=no -o ServerAliveInterval=30 -o BatchMode=yes 10.239.2.29 ulimit -n 1048576 && cd /nas_train/app.e0031982/code/BaiZe-ISEDA2027 && export PYTHONPATH=/nas_train/a
+3425736 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 /nas_train/app.e0031982/miniforge3/envs/py310/bin/torchrun --nnodes=2 --node_rank=0 --nproc_per_node=8 --master_addr=10.239.2.12 --
+3437678 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --name baize2b --dir /nas_train/app.e0031982/code/BaiZe-ISEDA2027/nemo_experiments --tokenize
+3437679 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --name baize2b --dir /nas_train/app.e0031982/code/BaiZe-ISEDA2027/nemo_experiments --tokenize
+3437680 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --name baize2b --dir /nas_train/app.e0031982/code/BaiZe-ISEDA2027/nemo_experiments --tokenize
+3437681 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --name baize2b --dir /nas_train/app.e0031982/code/BaiZe-ISEDA2027/nemo_experiments --tokenize
+3437682 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --name baize2b --dir /nas_train/app.e0031982/code/BaiZe-ISEDA2027/nemo_experiments --tokenize
+3437683 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --name baize2b --dir /nas_train/app.e0031982/code/BaiZe-ISEDA2027/nemo_experiments --tokenize
+3437684 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --name baize2b --dir /nas_train/app.e0031982/code/BaiZe-ISEDA2027/nemo_experiments --tokenize
+3437685 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --name baize2b --dir /nas_train/app.e0031982/code/BaiZe-ISEDA2027/nemo_experiments --tokenize
+3519536 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --name baize2b --dir /nas_train/app.e0031982/code/BaiZe-ISEDA2027/nemo_experiments --tokenize
+3519537 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --name baize2b --dir /nas_train/app.e0031982/code/BaiZe-ISEDA2027/nemo_experiments --tokenize
+3519538 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --name baize2b --dir /nas_train/app.e0031982/code/BaiZe-ISEDA2027/nemo_experiments --tokenize
+3519664 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --name baize2b --dir /nas_train/app.e0031982/code/BaiZe-ISEDA2027/nemo_experiments --tokenize
+3519741 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --name baize2b --dir /nas_train/app.e0031982/code/BaiZe-ISEDA2027/nemo_experiments --tokenize
+3520009 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --name baize2b --dir /nas_train/app.e0031982/code/BaiZe-ISEDA2027/nemo_experiments --tokenize
+ 991572    14:07:49 python3 /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/data_pipeline/preprocess_data_cm.py --input-dir /nas_user/app.e0031982/datasets/d2_longdoc_parq
+== B. 停止（只 kill，不删文件）==
+  killed 991572/991685
+  no tokenize_parquet
+  no data_loop
+== C. 停止后 ==
+815342 sglang::detokenizer                                                                                                                                            
+815416 sglang::detokenizer                                                                                                                                            
+3412954 ssh -n -o StrictHostKeyChecking=no -o ServerAliveInterval=30 -o BatchMode=yes 10.239.2.29 ulimit -n 1048576 && cd /nas_train/app.e0031982/code/BaiZe-ISEDA2027 && export PYT
+3425736 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 /nas_train/app.e0031982/miniforge3/envs/py310/bin/torchrun --nnodes=2 --node_rank=0 --nproc_per_node=8 --master
+3437678 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --name baize2b --dir /nas_train/app.e0031982/code/BaiZe-ISEDA2027/nemo_ex
+3437679 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --name baize2b --dir /nas_train/app.e0031982/code/BaiZe-ISEDA2027/nemo_ex
+3437680 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --name baize2b --dir /nas_train/app.e0031982/code/BaiZe-ISEDA2027/nemo_ex
+3437681 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --name baize2b --dir /nas_train/app.e0031982/code/BaiZe-ISEDA2027/nemo_ex
+3437682 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --name baize2b --dir /nas_train/app.e0031982/code/BaiZe-ISEDA2027/nemo_ex
+3437683 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --name baize2b --dir /nas_train/app.e0031982/code/BaiZe-ISEDA2027/nemo_ex
+== D. 已产出文件（保留，仅列大小）==
+-rw-r----- 1 app.e0031982 app.adm  66G Dec  4 12:23 /nas_user/app.e0031982/datasets/pre-blend-120/ufw_l1_en_hq/ufw_l1_en_hq_pb_s004.bin
+-rw-r----- 1 app.e0031982 app.adm  66G Dec  4 12:28 /nas_user/app.e0031982/datasets/pre-blend-120/ufw_l1_en_hq/ufw_l1_en_hq_pb_s005.bin
+-rw-r----- 1 app.e0031982 app.adm  36G Dec  4 12:30 /nas_user/app.e0031982/datasets/pre-blend-120/ufw_l1_en_hq/ufw_l1_en_hq_pb_s006.bin
+-rw-r----- 1 app.e0031982 app.adm  36G Dec  4 12:32 /nas_user/app.e0031982/datasets/pre-blend-120/ufw_l1_en_hq/ufw_l1_en_hq_pb_s007.bin
+-rw-r----- 1 app.e0031982 app.adm  36G Dec  4 12:34 /nas_user/app.e0031982/datasets/pre-blend-120/ufw_l1_en_hq/ufw_l1_en_hq_pb_s008.bin
+-rw-r----- 1 app.e0031982 app.adm  36G Dec  4 12:37 /nas_user/app.e0031982/datasets/pre-blend-120/ufw_l1_en_hq/ufw_l1_en_hq_pb_s009.bin
+== E. pretrain 未受影响 ==
+ [2026-12-06 13:58:26] iteration   403760/  700000 | consumed samples:    103362560 | elapsed time per iteration (ms): 7781.4 | learning rate: 8.800000E-04 | global batch size:   2
+=== DONE 332 | 2026-12-06 13:59:13 ===
+```
