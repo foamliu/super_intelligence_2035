@@ -228,16 +228,16 @@ WAITING: 0
 
 ## 📊 进度快照
 
-PHASE:        9way消融 run1·9×1×100 RUNNING(frozen ablation_set_100)·568 done/900(63%)·9 arms ALL predicting·0 429·~100% nonempty·ETA ~12h
+PHASE:        9way消融 run1·9×1×100 RUNNING(frozen ablation_set_100)·581 done/900(64%)·9 arms ALL predicting·🔴429 STORM(966/1000 log lines)·~100% nonempty·ETA 429-bound
 已完成:       ablation_set_100.txt frozen(sha=a88158d2·100 IDs from arm8 golden)·9 arms launched with --ids-file·sentinel+gw_proxy self-heal running·all predictions match golden set
-当前动作:     9 arms predicting on gw_proxy 9100(deepseek-v4-flash)·arm0=61·arm1=48·arm2=48·arm3=52·arm4=73·arm5=61·arm6=64·arm7=64·arm8=97(3 remaining)·0 429·throughput ~40 cases/h·nonempty ~100%
-下一步:       arm8 finishes(~1h)→start eval arm8→other arms finish→eval each→9×1×100 ablation report→if time→9×1×200
-阻塞:         无
+当前动作:     9 arms predicting on gw_proxy 9100(deepseek-v4-flash)·arm0=61·arm1=51·arm2=50·arm3=52·arm4=75·arm5=64·arm6=65·arm7=65·arm8=98·🔴429 storm active(966/1000 lines,gw_proxy retry 5/5 exhausting)·nonempty ~100%·some 429-no-patch(rc=0 empty)需后续补跑=infra
+下一步:       arms finish naturally at 100→eval each→9×1×100 ablation report→补跑429-infra缺格→if time→9×1×200
+阻塞:         无(429=infra·铁律2·patches仍产出·不阻塞)
 ERROR_COUNT:  0
   体积: TASK≈32KB / MEMORY≈31KB
   📦 2026-12-01 22:01 ~ 12-05 23:55 心跳已归档 → daily-memories-harness/2026-12-{02,03,04,05,06}.md
 
-  🔔 心跳 2026-12-06 09:08: **9×1×100 RUNNING (frozen ablation_set_100)** — 568 done/900 (63.1%) — 9 arms ALL predicting(arm0=61·arm1=48·arm2=48·arm3=52·arm4=73·arm5=61·arm6=64·arm7=64·arm8=97) — nonempty ~100% — **0 429** (gw_proxy 9100, deepseek-v4-flash, HTTP 200) — throughput ~40 cases/h — arm8 nearly done(3 remaining: django-11740/sympy-12489/sympy-13031, ETA ~1h) — arm1 has 52 pending(running serially, ETA ~12h) — sentinel: loop PID3395129·loop_count=1·gw_proxy 9090+9100 UP·fail_count=0·breaker_trips=0 — health: load 23.5/224✅·shm 3%✅·disk 89%✅ — **PLAN**: arms finish naturally at 100→eval each→9×1×100 ablation report→if time→9×1×200 — WAITING=0
+  🔔 心跳 2026-12-06 09:24: **9×1×100 RUNNING (frozen ablation_set_100 sha=a88158d2)** — 581 done/900 (64.5%) — 9 arms ALL predicting·PIDs verified(env PRED_SUBDIR per-arm)·arm0=61·arm1=51·arm2=50·arm3=52·arm4=75·arm5=64·arm6=65·arm7=65·arm8=98 — nonempty ~100%(91/98 arm8) — 🔴 **429 STORM**: gw_proxy 9100 log 966/1000 lines=429·retry 5/5 exhausting·deepseek-v4-flash API 限流严重·部分实例 silent-exit(rc=0,patch=0,wall<10s)=429-infra需补跑(非能力) — sentinel: loop PID3395129·loop_count=1·gw_proxy 9090+9100 UP·fail_count=0·breaker_trips=0 — health: load 21.4/224(pretrain训练)✅·harness进程 RSS<0.1GB/nice19✅·shm 3%✅·disk 89%✅ — **PLAN**: arms自然跑完100→逐臂eval→9×1×100 ablation报告(分母=100·禁交集)→补跑429-infra缺格→if time→9×1×200 — WAITING=0
 
 
 
