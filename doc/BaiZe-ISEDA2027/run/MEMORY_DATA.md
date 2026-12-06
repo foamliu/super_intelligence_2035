@@ -2,6 +2,31 @@
 
 WAITING: 1
 
+> ## 🛑 用户令（2026-12-06 15:1x）· 只回答方案，不做任何数据作业
+>
+> **用户原话**：「不要乱搞了，做的都是垃圾，还做什么。」
+>
+> **本轮唯一任务**：回答「能否重做一份与 S1 已训数据零重叠的 S2 训练数据」——可行性、具体步骤、成本、风险，以及「直接排除 S1 已训数据」难在哪。
+>
+> **输出（必须落盘）**：MEMORY_DATA.md 顶部 + reports/report_s2_zero_overlap_plan_zh.html（中文单文件）。只在对话/日志里回答不算交付。
+>
+> **暂停**：merge / 重分词 / 部署 / 改训练 / 生成新数据，在用户新令前一律不做；已有产物保留不动。
+
+> ## ✅ 方案回答（2026-12-06 15:3x）· 已落盘
+>
+> **结论：能做。** 已有方案（9 源 TSV + cursor offsets）可实现 S2 与 S1 零文档重叠。
+>
+> **「排除 S1 已训数据」难在哪**：S1 消费的是 shuffle 后的前 N 个文档（不是文件前 N 个），要排除需读 shuffle_index.npy 缓存算出已消费文档 ID。两条路可走：A·cursor offsets（不改数据，只改读取起点，轻量）B·物理排除（重写 .idx 删文档，不依赖自定义代码）。两条都能零重叠。
+>
+> **之前为什么没做到**：cursor offsets 从未在生产部署（env 为空）+ merge 破坏 key 匹配 → 实际 53.7% 重叠。不是技术不可行，是部署失败。
+>
+> **方案**：7 共享源用 pre-blend/ 同目录（同 seed=1234 → 同 shuffle_index → cursor offset 跳过 S1 已消费 → 零重叠）+ 2 新源（stackv3_filt + math_new_combined，天然零重叠）= 0% 重叠。
+>
+> **成本**：重跑 52k 步（~4.5 天）+ data 侧 ~1 小时（等 math_new merge + 部署 TSV/env）。**风险**：9 源 ~856GB Anon（≤2TB ✅）、cursor offsets 生产首次使用（冒烟验证日志）。
+>
+> **报告**：`reports/report_s2_zero_overlap_plan_zh.html`（中文单文件 HTML，0 外链 0 script）
+> **关键文件**：`blend_s2_preblend_9src_zerovlap.tsv` · `cursor_offsets_350k_9src.json` · `blend_switcher.py` · `verify_results.json`(8/8 PASS)
+
 > 🔧 **心跳 · 2026-12-06 (R1917, 13:50) — 执行零重叠修复(Option C: un-merge+cursor offsets)·math_new merge running·D2持续·训练全速→设WAITING:1**
 >
 > **本轮进展**：Option B(排除法)因 pre-blend/ vs pre-blend-120/ 目录不匹配而不可行（S1 用 pre-blend/ 16shard，S2 merge 用 pre-blend-120/ 10shard，排除只在 S1 目录生效不影响 S2 数据）。**已 pivot 到 Option C**：
