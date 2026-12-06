@@ -2,28 +2,29 @@
 
 WAITING: 0
 
-## 9 arms · 6臂已满100/3臂补跑中 · in100set≈885/900 · wake561 17:02
+## 9 arms · 6臂已满100/3臂补跑中 · in100set=885/900 · wake562 17:17
 
-**覆盖矩阵（金标100 × 9臂，17:02 实测）**：
+**覆盖矩阵（金标100 × 9臂，17:17 实测）**：
 | arm | in100set | files | runner | 状态 |
 |:--|:--:|:--:|:--|:--|
 | 0 | 100 | 101 | done | ✅ |
-| 1 | 95 | 95 | 3013437(alive,8.3h) | 🔄缺5 |
-| 2 | 96 | 96 | 911193(alive,8.8h) | 🔄缺4 |
-| 3 | 94 | 94 | 922787(alive,8.8h) | 🔄缺6 |
+| 1 | 94 | 95 | 3013437(alive,8.5h) | 🔄缺6 |
+| 2 | 96 | 96 | 911193(alive,8.5h) | 🔄缺4 |
+| 3 | 95 | 95 | 922787(alive,8.5h) | 🔄缺5 |
 | 4 | 100 | 101 | done | ✅ |
 | 5 | 100 | 101 | done | ✅ |
 | 6 | 100 | 101 | done | ✅ |
 | 7 | 100 | 101 | done | ✅ |
 | 8 | 100 | 101 | done | ✅ |
 
-- **in100set ≈ 885/900**（arm2 +1 since 16:50）；6 臂已达 100；3 臂(1,2,3)缺 15 case，3 runner 全活（arm1 on sympy-12096 6min in / arm2 on sympy-12481 1min in / arm3 on sphinx-10614 21min in·将超时）
+- **in100set = 885/900**（17:17 实测）；6 臂已达 100；3 臂(1,2,3)缺 15 case，3 runner 全活且在产出 patch（arm1 last 16:56 / arm2 last 17:01 / arm3 last 17:11）
+- **缺失 ID**：arm1缺6(sympy-12096/12419/12481/12489/13031·django-11740) · arm2缺4(sympy-12481/12489/13031·django-11740) · arm3缺5(sympy-12419/12481/12489/13031·django-11740)；sympy 题 ~1800s/case(超时边界)
 - **kill stray arm5**：发现 arm5 孤儿进程 PID3323387（14:10 dup清理时 runner 被杀但子进程存活·1538s·psf__requests-1724 已有 prediction）→ kill -9 3323387+3323390 → 释放 API quota
 - **无重复 runner**（3 个 runner，无 dup）；dup 守卫已落地（`launch_ablation_9way.sh` L160-166 pgrep）
 - **sha256(ablation_set_100) = a88158d2…09c01ec** · **分母修复 commit 04d584eef6**（merge/eval/parse 不过滤空 patch→n=100/arm）
-- **429**：9100.log 32749 行（+74 since 16:50；上游 per-key 限流 ~8.7%·非自拥塞）；arms 仍推进
+- **429**：9100.log 32749 行（上游 per-key 限流 ~8.7%·非自拥塞·成功不记日志）；arms 仍推进
 - **系统健康**：load 23/224✅ · mem avail 1189G✅ · harness 进程 CPU max 12.9% · 无失控
-- **ETA**：3 臂缺 15 case（arm1缺5/arm2缺4/arm3缺6），sphinx-doc/sympy ~20-30min/case（serial）→ ~2.5h → ~19:30
+- **ETA**：3 臂缺 15 case，sympy ~20-30min/case（serial）→ ~2.5h → ~19:30
 - **下一步**：① 等 arm1/2/3 补满 100 → ② 9臂 merge+eval(分母=100) → ③ 出 9×100 ablation 报告
 
 ## ❓ 用户询问 2026-12-06 11:0x · 「不是 9 配置 900 吗，怎么分母变成 800 了」· ✅ 已修复
