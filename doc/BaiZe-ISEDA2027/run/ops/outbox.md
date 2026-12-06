@@ -10223,3 +10223,54 @@ echo "=== DONE | $(date '+%F %T') ==="
   warnings.warn('resource_tracker: There appear to be %d '
 === DONE | 2026-12-06 19:13:36 ===
 ```
+
+---
+
+## RUN_ID 350 · 2026-12-06 19:13:45 · host=`whag0pgpuap12` · exit=0
+
+**命令**
+```bash
+set -u
+echo "[0] host=$(hostname) date=$(date '+%F %T')"
+cd /nas_train/app.e0031982/code/super_intelligence_2035 2>/dev/null || exit 0
+echo "== A. launch log (resume target) =="
+grep -inE 'iter_0|checkpoint|resume|load' /tmp/baize_s1_baize2b_launch.log 2>/dev/null | head -12 | cut -c1-180
+echo "== B. master log resume lines =="
+grep -inE 'loading checkpoint|iter_0|resume|iteration +[0-9]+' /tmp/baize_s1_baize2b_master.log 2>/dev/null | head -10 | cut -c1-170
+echo "== C. ckpt dirs =="
+ls -dt /nas_train/app.e0031982/code/baize-llm/**/iter_0* 2>/dev/null | head -4
+find /nas_train/app.e0031982/code/baize-llm -maxdepth 4 -type d -name 'iter_0350000' -o -maxdepth 4 -type d -name 'iter_0404000' 2>/dev/null | head -4
+echo "== D. pointer files =="
+find /nas_train/app.e0031982/code/baize-llm -maxdepth 4 -name 'latest_checkpointed_iteration.txt' 2>/dev/null | head -4 | while read x; do echo "$x -> $(cat "$x")"; done
+echo "== E. launch log tail =="
+tail -8 /tmp/baize_s1_baize2b_launch.log 2>/dev/null | cut -c1-170
+echo "== F. build/index progress now =="
+grep -c 'Build and save the GPTDataset train indices' /tmp/baize_s1_baize2b_master.log 2>/dev/null
+tail -2 /tmp/baize_s1_baize2b_master.log 2>/dev/null | cut -c1-160
+echo "=== DONE | $(date '+%F %T') ==="
+```
+
+**输出**
+```
+[0] host=whag0pgpuap12 date=2026-12-06 19:13:45
+== A. launch log (resume target) ==
+== B. master log resume lines ==
+1223: loading distributed checkpoint from /nas_train/app.e0031982/code/BaiZe-ISEDA2027/nemo_experiments/baize2b/checkpoints at iteration 404000
+1704:  successfully loaded checkpoint from /nas_train/app.e0031982/code/BaiZe-ISEDA2027/nemo_experiments/baize2b/checkpoints [ t 1/1, p 1/1 ] at iteration 404000
+== C. ckpt dirs ==
+== D. pointer files ==
+== E. launch log tail ==
+      2026-12-06 18:26     2120488  /nas_train/app.e0031982/code/BaiZe-ISEDA2027/nemo_experiments/baize2b/tb_logs/events.out.tfevents.1796522992.whag0pgpuap29.347810.0
+      2026-12-06 09:52       52540  /nas_train/app.e0031982/code/BaiZe-ISEDA2027/nemo_experiments/baize2b/tb_logs/events.out.tfevents.1796521251.whag0pgpuap29.2642740.0
+      2026-12-06 09:37       67048  /nas_train/app.e0031982/code/BaiZe-ISEDA2027/nemo_experiments/baize2b/tb_logs/events.out.tfevents.1796520147.whag0pgpuap29.1302239.0
+      2026-12-06 09:16       93832  /nas_train/app.e0031982/code/BaiZe-ISEDA2027/nemo_experiments/baize2b/tb_logs/events.out.tfevents.1796518497.whag0pgpuap29.3460409.0
+      2026-12-06 08:33       49750  /nas_train/app.e0031982/code/BaiZe-ISEDA2027/nemo_experiments/baize2b/tb_logs/events.out.tfevents.1796516508.whag0pgpuap29.1163231.0
+  log tail  :
+[2026-12-06 19:06:20] rank1 @ 10.239.2.29（后台 ssh）
+[2026-12-06 19:06:30] rank0 @ whag0pgpuap12（前台）
+== F. build/index progress now ==
+109
+INFO:megatron.core.datasets.indexed_dataset:> total number of documents: 49392580
+INFO:megatron.core.datasets.gpt_dataset:Build and save the GPTDataset train indices
+=== DONE | 2026-12-06 19:13:45 ===
+```
