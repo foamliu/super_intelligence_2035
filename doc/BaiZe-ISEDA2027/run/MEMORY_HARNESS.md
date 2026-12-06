@@ -82,26 +82,26 @@ HTTP 429 time=93.5s               （5 次 retry 全失败后返回 429）
 3. **若无多 key** → 维持现状
 4. **修正心跳口径**：今后 429 统计只看 gw_proxy_9100.log（9 臂代理），不看 9090（loop 代理）
 
-### 当前 arm 进度（12:00 实测）
+### 当前 arm 进度（12:22 实测）
 
 | arm | done/100 | 非空 patch | 非空率 | 备注 |
 |:--|:--|:--|:--|:--|
-| 0 | 81 | 71 | 88% | |
-| 1 | 67 | 60 | 90% | |
-| 2 | 65 | 57 | 88% | |
-| 3 | 66 | 57 | 86% | |
-| 4 | 94 | 85 | 90% | |
-| 5 | 77 | 68 | 88% | |
-| 6 | 83 | 72 | 87% | |
-| 7 | 83 | 72 | 87% | |
+| 0 | 81 | 71 | 88% | running |
+| 1 | 68 | 61 | 90% | running |
+| 2 | 68 | 59 | 87% | running (matplotlib-20676) |
+| 3 | 67 | 58 | 87% | running |
+| 4 | 95 | 86 | 91% | running |
+| 5 | 77 | 68 | 88% | running (pylint-4604) |
+| 6 | 83 | 72 | 87% | running (pytest-10356) |
+| 7 | 87 | 76 | 87% | running |
 | 8 | 101 | 93 | 92% | ✅ 已完成 100 |
 
-- **合计 717/900 done**（9 arms × 100，arm8 已完成）；8 arms 剩余 183
-- **429 仍在持续**：9100.log 25,830 行 429（全程）；最近 last success 11:59:36（1/min 级别）；上游 per-key 限流未缓解
+- **合计 727/900 done**（9 arms × 100，arm8 已完成）；8 arms 剩余 173
+- **predict 进程 12 个 alive**（run_verified_full ×9 + run_single 子进程）；arms 在推进
+- **429 仍在持续**：9100.log 尾部全 429 retry（成功不记日志）；上游 per-key 限流未缓解
 - **根因 = 上游 per-key 限流**（Q2 已证：直连上游 3/3 全 429）
-- **arms 仍在跑**（8 个 predict 进程 alive，arm8 已结束）；**不改在跑臂**（用户令：只读）
 - loop/sentinel/gw_proxy(9090+9100) 全部 up；health.jsonl 正常（loop_count=1·fail_count=0·breaker=0）
-- **ETA**：~30 cases/h → 剩余 183 cases 预计 ~6h（~18:00）
+- **ETA**：~30 cases/h → 剩余 173 cases 预计 ~6h（~18:00）
 - **分母修复已落地**（commit 04d584eef6）：旧 eval JSON（arm1 n=45, arm8 n=80）需重跑；其余 7 臂未 eval，修复后自然正确
 - **infra ≠ 能力**：429 期间写的空 patch 全是 infra，后续补跑即可
 
