@@ -11004,3 +11004,48 @@
 | 与我们工作的关系 | **vision（主 · VLM 波形理解的可解释诊断）· harness（次 · 解释忠实性审计）· designflow（次 · 造题时定位关键区域）**：<b>动作</b>：① 审计 VLM 判定「波形某边沿导致 fail」时先做 Grad-CAM 定位；② 注意其对**错误预测也会产出「看似合理」的图** ⇒ 解释可信度需与 faithfulness 检验配合；③ patch-token 特征上对空间位置平均池化可能抹掉小区域，需 Guided Grad-CAM 细化。 |
 | 首次收录 | **2026-12-06**（r354 · 09:0x） |
 | 核验状态 | abs 页 **`200`**（`citation_title` / `citation_date` / 6 作者逐字）+ OpenAlex **`200`**（9,329；`type=article`，IJCV 2019）+ PDF **`200`**（7,262,053 B **>5MB 仅 /tmp 不入 git**，`%PDF-` / `%%EOF`，`pdftotext` 12,211 词可解析；PDF 首页明文 `dbatra@gatech.edu` / `parikh@gatech.edu` / `ramprs@gatech.edu` 等） |
+
+## 659. AutoAugment: Learning Augmentation Policies from Data
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | AutoAugment: Learning Augmentation Policies from Data |
+| 作者（前 3） | Ekin D. Cubuk · Barret Zoph · Dandelion Mané（共 **5** 位：+ Vijay Vasudevan · Quoc V. Le；Google Brain；abs `citation_author` 逐字核 5 人；Cubuk / Zoph 为共同一作 `*`） |
+| 年份 | **2018**（abs `published` = 2018/05/24） |
+| 会议 / 期刊 | **CVPR 2019**（arXiv `comment` = `CVPR 2019`；OpenAlex `type=conference-paper`、`publication_year=2019`、venue IEEE/CVF CVPR） |
+| 被引数 | **5,386**（OpenAlex `10.48550/arxiv.1805.09501`，查询日 **2026-12-06**；≥500。注：OpenAlex 标题记为 “Learning Augmentation **Strategies** From Data”，arXiv 原题作 “**Policies**”，同一文） |
+| arXiv / DOI | <https://arxiv.org/abs/1805.09501> ｜ `10.48550/arxiv.1805.09501`；CVPR DOI `10.1109/cvpr.2019.00020` |
+| 一句话贡献 | 把**数据增强策略**放进可搜索空间：一个 policy = 多个 sub-policy（每个含两个操作、各带概率/强度），每张图每 mini-batch **随机选一个 sub-policy**；用搜索在目标集上调到验证精度最高的策略。CIFAR-10 误差 **2.1% → 1.5%**、CIFAR-100 12.2% → 10.7%、ImageNet Top-1 **83.5%**（较前 SOTA 83.1% +0.4%，无额外数据），且策略可跨数据集迁移（ImageNet 策略在 Flowers / Pets / Cars 等上仍有增益）。 |
+| 与我们工作的关系 | **data（主 · 增强即数据分布口径）· vision（次）· pretrain（次）**：<b>动作</b>：① 增强策略可搜索但成本高，**先用手工 / 更廉价的 RandAugment 两标量基线**再决定是否上 AutoAugment；② 关键启发是「增强是数据分布的一部分」⇒ 评测时必须固定增强口径，否则跨实验不可比；③ 策略可跨数据集迁移 ⇒ EDA 图像样本少时可借自然图像策略做冷启动。 |
+| 首次收录 | **2026-12-06**（r355 · 12:0x） |
+| 核验状态 | abs（arXiv API `id_list`）**`200`**（`citation_title` / `citation_date` / 5 作者逐字）+ OpenAlex **`200`**（5,386；`type=conference-paper`，CVPR 2019）+ PDF **`200`**（1,138,440 B **<5MB**，`%PDF-` / `%%EOF`，`pdftotext` 8,850 词可解析；PDF 首页无明文邮箱） |
+
+## 660. Supervised Contrastive Learning
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Supervised Contrastive Learning |
+| 作者（前 3） | Prannay Khosla · Piotr Teterwak · Chen Wang（共 **9** 位：+ Aaron Sarna · Yonglong Tian · Phillip Isola · Aaron Maschinot · Ce Liu · Dilip Krishnan；Google Research / Boston University / MIT / Snap；abs `citation_author` 逐字核 9 人；Khosla / Teterwak 共同一作，Sarna 通讯） |
+| 年份 | **2020**（abs `published` = 2020/04/23） |
+| 会议 / 期刊 | **NeurIPS 2020**（PDF 首页页脚明文 `34th Conference on Neural Information Processing Systems (NeurIPS 2020)`；OpenAlex `type=conference-paper`、`publication_year=2020`、venue NeurIPS） |
+| 被引数 | **7,489**（OpenAlex `10.48550/arxiv.2004.11362`，查询日 **2026-12-06**；≥500） |
+| arXiv / DOI | <https://arxiv.org/abs/2004.11362> ｜ `10.48550/arxiv.2004.11362` |
+| 一句话贡献 | 把**自监督的 batch 对比损失扩展到全监督**（SupCon）：同类样本在嵌入空间聚拢、异类推离；分析两种 SupCon 损失形式并选出最优；ResNet-200 上 ImageNet Top-1 **81.4%**（较该架构前最佳 +0.8%），并对自然扰动更鲁棒、对优化器 / 增强等超参更稳。 |
+| 与我们工作的关系 | **vision（主 · 视觉编码器预训练表征）· pretrain（次 · 对比式预训练损失）· harness（次 · 鲁棒性口径）**：<b>动作</b>：① 若视觉塔有标签（如波形类别 / pass-fail），SupCon 可作**有监督预训练损失**，表征比纯交叉熵更判别、更鲁棒；② 与自监督（SimCLR / MoCo / DINO）对照时，**统一「标签使用」这一变量**，别把有监督增益算进自监督结论；③ 鲁棒性提升对噪声波形 / 自然扰动可能有价值，但须在本域留出集验证。 |
+| 首次收录 | **2026-12-06**（r355 · 12:0x） |
+| 核验状态 | abs（arXiv API `id_list`）**`200`**（`citation_title` / `citation_date` / 9 作者逐字）+ OpenAlex **`200`**（7,489；`type=conference-paper`，NeurIPS 2020）+ PDF **`200`**（2,197,586 B **<5MB**，`%PDF-` / `%%EOF`，`pdftotext` 11,899 词可解析；PDF 首页明文 **通讯作者** `sarna@google.com`） |
+
+## 661. Reducing Activation Recomputation in Large Transformer Models
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Reducing Activation Recomputation in Large Transformer Models |
+| 作者（前 3） | Vijay Korthikanti · Jared Casper · Sangkug Lym（共 **7** 位：+ Lawrence McAfee · Michael Andersch · Mohammad Shoeybi · Bryan Catanzaro；NVIDIA；abs `citation_author` 逐字核 7 人） |
+| 年份 | **2022**（abs `published` = 2022/05/10） |
+| 会议 / 期刊 | arXiv 2022 技术报告（Megatron-LM / NeMo-Megatron；OpenAlex `type=preprint`、`publication_year=2022`；未核到正式会议，🚫 不臆断 venue） |
+| 被引数 | **595**（OpenAlex `10.48550/arxiv.2205.05198`，查询日 **2026-12-06**；≥500） |
+| arXiv / DOI | <https://arxiv.org/abs/2205.05198> ｜ `10.48550/arxiv.2205.05198` |
+| 一句话贡献 | 系统分析大 Transformer 的**激活内存 vs 重算**取舍，提出 **sequence parallelism + selective activation recomputation**：与 tensor parallel 配合几乎消除重算需要；在至多 1T 参数模型上把激活内存降 **5×**、重算开销降 **>90%**；530B GPT-3 型模型在 **2240×A100** 上达 **MFU 54.2%**（较重算方案的 42.1% 快 29%）。 |
+| 与我们工作的关系 | **pretrain（主 · 训练吞吐 / 激活内存 / 重算策略，直接服务 2026-12-05 起的吞吐实测专项）· zhulong（次 · 成本口径）**：<b>动作</b>：① 排查训练 step time / MFU 时先分清「重算换内存」是否必要——**选择性重算**（只重算注意力等便宜层、保留昂贵层激活）常能在同显存下提吞吐；② sequence parallelism 只对 LayerNorm / Dropout 等非张量并行区按序列维切分、通信量小，可作低成本改造；③ 报吞吐必须**同时报 MFU / 激活内存 / 重算策略**三项，否则数字不可比。 |
+| 首次收录 | **2026-12-06**（r355 · 12:0x） |
+| 核验状态 | abs（arXiv API `id_list`）**`200`**（`citation_title` / `citation_date` / 7 作者逐字）+ OpenAlex **`200`**（595；`type=preprint`，2022）+ PDF **`200`**（3,050,278 B **<5MB**，`%PDF-` / `%%EOF`，`pdftotext` 8,828 词可解析；PDF 首页无明文邮箱） |
