@@ -1,4 +1,29 @@
 # OPS INBOX — 运维下发命令（外部运维编辑，中继只读）
+<!-- RUN_ID: 346 -->## RUN_ID 346 — 重叠 26% 归因取证：offsets 是否生效 / 审计 doc_id 口径 / 训到哪（只读 · .12 · 2026-12-06 19:1x）
+
+```bash
+set -u
+echo "[0] host=$(hostname) date=$(date '+%F %T')"
+cd /nas_train/app.e0031982/code/super_intelligence_2035 2>/dev/null || exit 0
+echo "== A. current iteration =="
+grep -E 'iteration +[0-9]+/ *700000' /tmp/baize_s1_baize2b_worker.log 2>/dev/null | tail -3 | cut -c1-150
+echo "== B. ckpt pointers =="
+find /nas_train/app.e0031982/code/baize-llm -maxdepth 3 -name 'latest_checkpointed_iteration.txt' 2>/dev/null | while read f; do echo "$f -> $(cat "$f" 2>/dev/null)"; done
+ls -dt /nas_train/app.e0031982/code/baize-llm/*/iter_0* 2>/dev/null | head -5
+echo "== C. blend-hot-switch lines =="
+grep 'blend-hot-switch' /tmp/baize_s1_baize2b_worker.log 2>/dev/null | tail -6 | cut -c1-220
+echo "== D. env of running trainer =="
+p=$(pgrep -f 'pretrain_launcher.py' | head -1); echo "pid=$p"
+[ -n "${p:-}" ] && tr '\0' '\n' < "/proc/$p/environ" 2>/dev/null | grep -E 'BLEND|CURSOR' | cut -c1-200
+echo "== E. cursor json head =="
+head -c 900 data/blendswitch/cursor_offsets_350k_9src.json 2>/dev/null; echo
+echo "== F. audit script doc_id logic =="
+grep -nE 'doc_id|hash|dataset_sample_index|dataset_index|offset|shuffle' data/blendswitch/s2_overlap_audit.py 2>/dev/null | head -25 | cut -c1-160
+echo "== G. audit script size =="
+ls -l data/blendswitch/s2_overlap_audit.py 2>/dev/null
+echo "=== DONE | $(date '+%F %T') ==="
+```
+
 <!-- RUN_ID: 345 -->## RUN_ID 345 — 全量审计 r3 数字 + 新 S2 训练步数取证（只读 · .12 · 2026-12-06 19:1x）
 
 ```bash
