@@ -1,4 +1,11 @@
 # BAIZE_DATA_TASK.md
+### ❓ 用户补充（2026-12-06 12:3x）
+
+> **用户原话**：
+> 「doc/BaiZe-ISEDA2027/run/reports/report_s1s2_split_data_v4_zh.html
+> F 同 run 切换 blend 权重 0%(自定义改造) ✅ 自定义改造可行且已选 L1 stock 不可行 / L2 resume+新blend=D+E / L3 自定义改造=零重叠 已选(见 v5)
+> data 自己说F可以零重叠，于是我们走了F」
+
 ### ❓ 用户询问（2026-12-06 12:2x）
 
 > **用户原话**：「之前的计划 data 说是零重叠，我到底该相信谁呢？」
