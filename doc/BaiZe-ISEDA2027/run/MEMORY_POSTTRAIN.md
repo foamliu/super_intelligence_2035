@@ -6,7 +6,7 @@
 WAITING: 0
 
 
-> 🔴 **wake1142（2026-12-06 22:53 · 隧道DOWN第221轮(~22h) · 状态无变化 · eval BLOCKED · infra）**：fresh probe 22:53：3333-3336/8664-8669/18096全closed；无 tunnel process。serves B1✅ :8095=qwen2.5-coder-14b/:8096=glm-4-9b-chat/:8098=minicpm5-2b/:8099=qwen3.8-27b(root)/:8097=closed(A1旧,非survey所需)；RAG:9003✅/MCP:18888✅。eval脚本`baize_posttrain_large_survey_eval.sh`就绪。**结论不变：隧道确实DOWN(H3)，非端口漂移**（7条证据+RUN_ID 326 relay+连续221轮复验+报告已交付）。**eval BLOCKED by infra(铁律2)·需用户在Windows PC重启tunnel.ps1**。standby——无自救路径，等用户。
+> 🔴 **wake1144（2026-12-06 23:01 · 隧道DOWN第223轮(~23h) · 状态无变化 · eval BLOCKED · infra）**：fresh probe 23:01：3333 CLOSED(connection refused)；8664/8665/18096 全 CLOSED；无 tunnel process。serves B1✅ :8095=qwen2.5-coder-14b(GPU7 37837MiB)/:8096=glm-4-9b-chat(GPU5 38143MiB)/:8098=minicpm5-2b(GPU4 42632MiB)/:8099=qwen3.8-27b(root,GPU0-3)；RAG:9003✅/MCP:18888✅。**结论不变：隧道确实DOWN(H3)，非端口漂移**（7条证据+RUN_ID 326 relay+连续223轮复验+报告已交付）。**eval BLOCKED by infra(铁律2)·需用户在Windows PC重启tunnel.ps1**。standby——无自救路径，等用户。
 > 📦 wake1124-1140（2026-12-06 21:06-22:42 · 隧道DOWN第203-219轮 · 状态无变化 · 均已被wake1141取代）→ 详 daily-memories-posttrain/2026-12-06.md。
 > 📦 wake1066-1119（2026-12-06 15:33-20:37 · 隧道DOWN第148-198轮 · 状态无变化 · 均已被 wake1120 取代）→ 详 daily-memories-posttrain/2026-12-06.md。
 > 📦 wake1026-1058（2026-12-06 10:49-14:37 · 隧道DOWN第107-140轮 · 端口漂移专项闭合+心跳 · 均已被wake1059取代）→ 详 daily-memories-posttrain/2026-12-06.md。
@@ -44,9 +44,9 @@ WAITING: 0
 
 ## 进度快照
 
-- PHASE: posttrain-wake1142。**A0 新框架 5-run=39.37%±4.33% 收口**(权威 A0)；**A1(Qwen3.5-2B)=2.15%±1.06%+配对 Δ=−37.22pp**。**小模型 survey(1-4B) 收口**: Qwen3-4B=15.82%✅ / Phi-4-mini=0%❌(infra) / Granite=0%❌ / LFM2=SKIP。**大模型 survey(4-30B)**: 4 serves UP B1✅ 待 eval。GLM-4-9B :8096 UP✅B1✅ / Qwen3.8-27B :8099 UP✅B1✅(root SGLang) / Qwen2.5-Coder-14B :8095 UP✅B1✅ / base:8098 UP✅B1✅ / Mistral-Small-24B ❌无法serve(24B bf16>单A40 46GB,无相邻空卡TP=2) / Qwen4-35B-A3B ❌SKIP(qwen4_moe不支持)。RAG :9003✅ / MCP :18888✅ / **隧道 :3333 DOWN第221轮(~22h) · 沙盒端口全closed** → **eval BLOCKED**（铁律2·infra）。**编排脚本就绪** `baize_posttrain_large_survey_eval.sh`。
+- PHASE: posttrain-wake1144。**A0 新框架 5-run=39.37%±4.33% 收口**(权威 A0)；**A1(Qwen3.5-2B)=2.15%±1.06%+配对 Δ=−37.22pp**。**小模型 survey(1-4B) 收口**: Qwen3-4B=15.82%✅ / Phi-4-mini=0%❌(infra) / Granite=0%❌ / LFM2=SKIP。**大模型 survey(4-30B)**: 4 serves UP B1✅ 待 eval。GLM-4-9B :8096 UP✅B1✅ / Qwen3.8-27B :8099 UP✅B1✅(root SGLang) / Qwen2.5-Coder-14B :8095 UP✅B1✅ / base:8098 UP✅B1✅ / Mistral-Small-24B ❌无法serve(24B bf16>单A40 46GB,无相邻空卡TP=2) / Qwen4-35B-A3B ❌SKIP(qwen4_moe不支持)。RAG :9003✅ / MCP :18888✅ / **隧道 :3333 DOWN第223轮(~23h) · 沙盒端口全closed** → **eval BLOCKED**（铁律2·infra）。**编排脚本就绪** `baize_posttrain_large_survey_eval.sh`。
   - 已完成: P0-P3预备✅;R1-R211✅;A0 新框架 5-run✅;A1 5-run✅;小模型 survey 交付。[详态见 daily-memories-posttrain/]
-  - 当前动作: wake1142(2026-12-06 22:53 · 隧道DOWN第221轮(~22h) · fresh probe 全closed+serves B1✅ · eval BLOCKED infra · 隧道确实DOWN H3)。
+  - 当前动作: wake1144(2026-12-06 23:01 · 隧道DOWN第223轮(~23h) · fresh probe 3333 CLOSED+serves B1✅ · eval BLOCKED infra · 隧道确实DOWN H3)。
   - 下一步: ① 🔴需用户在Windows 11 PC重启`tunnel.ps1`并回报监听端口（端口漂移专项已排除假阴性：全量普查7条证据+RUN_ID 326 relay 2次确认+本轮fresh复验隧道未运行，PC所有TCP端口closed/filtered）；② 隧道恢复→验证沙盒端口8664/8665可达→`bash baize_posttrain_large_survey_eval.sh all`(3已serve模型1-run)；③ 3模型eval完→kill GLM腾GPU5+GPU6→Mistral TP=2重启+eval；④ 全部完成→更新 `reports/report_model_survey_zh.html`。**主线阻塞 pretrain ckpt ETA≈2026-12-25**。
 - 阻塞: R0=诚实负结果(proxy reward 无方向信号);R2 5-run mean≈0.475% decisively负;RL 基座=MiniCPM5-2B/SFT step105。GPU 现状(wake637):GPU0-3=root/GPU4=base serve(:8098)/GPU5=A1 serve(:8097)/GPU6-7=vision。沙盒经 dual-nix-tunnel 通。verl 0.4.0 GRPO 结论性 BLOCKED(自写单进程 GRPO loop 替代)。**正式 SFT/RL 阻塞于 pretrain ckpt ETA≈2026-12-25**。
 - 未完成指令: 🔴 2026-11-27/28 用户令(A5→A1 评测+口径定案+矛盾排查)**✅ 全闭合**(serve+5run+配对+消融报告+矛盾排查件+A0 calib N3 收口)。🔴2026-11-22 ops 三条令全闭合。✅A0_base_ragfix 收口 wake842。其余旧令全闭合。**主线阻塞 pretrain ckpt ETA≈2026-12-25**。
