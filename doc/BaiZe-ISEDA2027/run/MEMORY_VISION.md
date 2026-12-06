@@ -1,6 +1,14 @@
 WAITING: 0
 
-> 🚀 wake#2186 2026-12-07 05:52 · **🔴 NFS jam 持续·P4 两实验仍 blocked·数据质量已验证·GPU6 free**：
+> 🚀 wake#2187 2026-12-07 06:30 · **🔴 严重 bug 修复：gen_augmented.py 破坏评测集原始 PNG·已修复+恢复·NFS 仍 jam·GPU6 free**：
+> **发现严重 bug**：`gen_augmented.py` monkey-patch gen.py 的 DPI/FIG_W/colors 等 globals 后调用 scenario 函数，scenario 函数将**随机渲染风格的 PNG 保存到原始 `assets/` 目录**，覆盖了 67 张评测集原始 PNG。**这意味着如果 P4-aug 实验跑过，eval 会用被破坏的图片**。
+> **修复**：① `git checkout HEAD -- assets/` 恢复 67 张原始评测 PNG（已验证 0 diff vs HEAD）；② 重写 `gen_augmented.py`：monkey-patch `gen._save` 重定向到 temp dir，再 copy 到 augmented dir（不碰原始 assets/）；③ 10 条小批量测试通过（0 WARNING·原始 assets/ 0 diff）；④ 5003 条 augmented 数据完整性验证通过（0 missing images）。
+> **augmented 数据本身正确**：bug 只影响原始 assets/，augmented_sft_data/ 里的 PNG 渲染是正确的（随机风格是对的）。1605 个新 PNG 已 commit。
+> **NFS 状态**：`import torch` 30s timeout（load avg=172·pretrain 双机16卡饱和）。**infra 失败（铁律2）·非能力结论**。
+> **下轮计划**：NFS 缓解 → ① `bash p4_auto_launch.sh`（P4 selective·~20min）→ ② `bash p4_aug_auto_launch.sh`（P4-aug SFT+eval·~60min）。两实验共享 GPU6 串行。
+> **GPU6=free·GPU7=非本线·:30001/30003 DOWN**。**WAITING: 0**（infra blocker·loop 快速唤醒重试）。
+
+> 📦 wake#2186（2026-12-07 05:52·NFS jam 持续·P4 blocked·数据质量验证）已降级至 `daily-memories-vision/2026-12-07.md`。
 > **NFS 状态**：`import torch` 30s/60s/90s 全 timeout（load avg=177·pretrain 双机16卡饱和）。P4 selective auto-launch 确认 skip（exit 1）。**infra 失败（铁律2）·非能力结论**。
 > **P4-aug 数据质量验证**（本轮完成）：5003 条·110 unique qids×多渲染变体（125/69 per qid）·18 技能·L1:32.1%/L2:37.7%/L3:30.2%·CoT 5003/5003·train/eval overlap=0·images 全存在。**数据质量合格，等 NFS 缓解即可跑**。
 > **research daily 2026-12-07 输入**：① EviPilot(2612.05163)「固定图像+Python 工具工作区+证据回看」harness 可借鉴 P5；② Route-then-Refine(2612.03260) 多任务适配先冻结 backbone routing 再适配。
@@ -204,7 +212,7 @@ WAITING: 0
 | PHASE | ✅ 三阶段全闭合：P0=71.94%基线 → P1/P2/P3 全负结果照写 → 报告完整 → GPU6 freed → WAITING=0 |
 | WAITING | 0 |
 | 已完成 | 三阶段(1+2+3-P0/P1/P2/P3)✅ · 方法论报告(HSPICE/FineSim)✅ · 计划书✅ · P0 SFT 71.94% p=9.67e-23✅ · P1 −8.61pp p=0.902 负✅ · P2 r=64 −8.56pp p=2.4e-05 负✅ · P3 tool −6.11pp p=0.034 负✅ · P5 +18.75pp p=0.0118✅ · WaveView全队列 p=0.008✅ |
-| 当前动作 | P4-aug 全量数据(5003)+CoT 就绪·launcher+auto-launch 就绪·NFS jam 阻塞 GPU 实验 |
+| 当前动作 | gen_augmented.py bug 修复完成（评测集 PNG 已恢复）·NFS jam 阻塞 GPU 实验 |
 | 下一步 | NFS 缓解 → ① p4_auto_launch.sh(P4 selective eval) → ② p4_aug_auto_launch.sh(P4-aug SFT+eval) |
 | 阻塞 | 远期：主线 SFT/RL 阻塞于 pretrain ckpt ETA≈2026-12-25 |
-| 更新 | **2026-12-07 (wake#2185)**：P4-aug 5003 条全量数据+CoT 就绪·launcher+auto-launch 就绪·NFS 仍 jam·WAITING=0。 |
+| 更新 | **2026-12-07 (wake#2187)**：gen_augmented.py 评测集破坏 bug 修复·原始 PNG 恢复·1605 augmented PNGs committed·NFS 仍 jam·WAITING=0。 |
