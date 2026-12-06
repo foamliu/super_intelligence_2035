@@ -82,36 +82,35 @@ HTTP 429 time=93.5s               （5 次 retry 全失败后返回 429）
 3. **若无多 key** → 维持现状
 4. **修正心跳口径**：今后 429 统计只看 gw_proxy_9100.log（9 臂代理），不看 9090（loop 代理）
 
-### 当前 arm 进度（13:12 实测）
+### 当前 arm 进度（13:45 实测）
 
 | arm | done/100 | 非空 patch | 非空率 | 备注 |
 |:--|:--|:--|:--|:--|
-| 0 | 86 | 77 | 90% | running |
-| 1 | 70 | 64 | 91% | running |
-| 2 | 74 | 65 | 88% | running |
-| 3 | 69 | 60 | 87% | running |
-| 4 | 97 | 88 | 91% | running |
+| 0 | 86 | 77 | 90% | running（last file 20min ago） |
+| 1 | 72 | 66 | 92% | running |
+| 2 | 74 | 66 | 89% | running |
+| 3 | 70 | 62 | 89% | running |
+| 4 | 98 | 89 | 91% | running（近完成） |
 | 5 | 82 | 73 | 89% | running |
-| 6 | 93 | 82 | 88% | running |
-| 7 | 91 | 80 | 88% | running |
-| 8 | 101 | 93 | 92% | ✅ 已完成 100 |
+| 6 | 94 | 84 | 89% | running |
+| 7 | 91 | 81 | 89% | running |
+| 8 | 101 | 94 | 93% | ✅ 已完成 100 |
 
-- **合计 763/900 done**（9 arms × 100，arm8 已完成）；8 arms 剩余 137
-- **9 run_verified_full 进程 alive**（arms 0-8 各 1 个 + active bun 子进程）；arm8 process 仍在收尾
-- **429 仍在持续**：9100.log 累计 28,001 行 429；最近 1h 6,004 成功请求 → 429 率 ~8.7%（与 Q1 结论一致）
-- **根因 = 上游 per-key 限流**（Q2 已证：直连上游 3/3 全 429）
+- **合计 768/900 done**（9 arms × 100，arm8 已完成）；8 arms 剩余 132
+- **9 run_verified_full 进程 alive**；各臂最新文件 mtime 1-2min 前（arm0 偏慢 20min，仍在推进）
+- **429 仍在持续**：9100.log 累计 28,312 行 429；最近 1h 5,981 成功请求 → 429 率 ~8.7%（上游 per-key 限流，Q2 已证）
 - loop/sentinel/gw_proxy(9090+9100) 全部 up；health.jsonl 正常
-- **CPU/RSS 自检**：所有本线进程 cpu≤38%·rss≤357MB（无失控）；整机 load 24/224核
-- **ETA**：~23 cases/h → 剩余 137 cases 预计 ~6h（~19:30）
-- **分母修复已落地**（commit 04d584eef6）：merge_predictions/phase_eval/parse_eval 三处不再过滤空 patch → n=100/arm（非 ~89）；旧 eval JSON（arm1 n=45, arm8 n=80）需重跑；其余 7 臂未 eval，修复后自然正确
+- **CPU/RSS 自检**：所有本线进程 cpu≤1.6%·rss≤700MB（无失控）；整机 load 23/224核；MemAvailable 1.2TB
+- **ETA**：~23 cases/h → 剩余 132 cases 预计 ~5.7h（~19:30）
+- **分母修复已落地**（commit 04d584eef6）：merge_predictions/phase_eval/parse_eval 三处不再过滤空 patch → n=100/arm
 - **infra ≠ 能力**：429 期间写的空 patch 全是 infra，后续补跑即可
 - **金标清单 sha256**：`a88158d237824dfbd2fb780eabefe0fdc4c2a29862eb9fa38872b2a3e09c01ec`
 
 ```
 PHASE:        9-way ablation predict (fixed 100-set) — arms 0-7 running, arm8 done
 已完成:       arm8 done(101/100); 分母bug修复(04d584e); 429排查(Q1-Q4已答)
-当前动作:     13:12 巡检 — 9 arms(8 running + arm8 done), 763/900 done, 429 ~8.7%(上游限流), CPU≤38%·RSS≤357MB·load 24/224, ETA ~19:30
-下一步:       等 8 arms 跑完剩余 137 → merge+eval(分母=100/arm) → 出 ablation 报告
+当前动作:     13:45 巡检 — 9 arms(8 running + arm8 done), 768/900 done, 429 ~8.7%(上游限流), CPU≤1.6%·RSS≤700MB·load 23/224, ETA ~19:30
+下一步:       等 8 arms 跑完剩余 132 → merge+eval(分母=100/arm) → 出 ablation 报告
 阻塞:         无
 ERROR_COUNT:  0
 ```
