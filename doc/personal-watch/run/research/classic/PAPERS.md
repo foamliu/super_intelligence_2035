@@ -9,7 +9,8 @@
 > ⚠️ 首轮（11:3x）`api.semanticscholar.org` 连续返回 `HTTP 429 Too Many Requests`（两次实测）⇒ **S2 未查**，不写估算值；第二轮**未再请求 S2**（仍记为「未查」）。Google Scholar 本机不可达。**不同来源被引数口径不同，禁止跨源比较**。
 >
 > **元数据核验**：标题 / 首次提交日 均取自 arXiv 官方 API（`export.arxiv.org/api/query?id_list=...`，2026-11-11 两轮实测 `HTTP 200` + `application/atom+xml; charset=utf-8`，首轮 4/4、第二轮 4/4 = 累计 8/8）。
-**本轮快照**：累计 **655** 条（**第一百九十轮 2026-12-06 06:0x · r353 +3 → 655**（承接 r352b 的 #651–#652 = 652；B 轨补「检索 / 嵌入 / RAG 三件套」真空白）：HyDE `2212.10496`（**1,381**，ACL 2023，CMU LTI · Waterloo；无相关性标签，用指令模型生成假设文档 + 无监督对比编码器做零样本稠密检索，显著超 Contriever、逼近有监督检索器；harness/data/posttrain/designflow）/ MTEB `2210.07316`（**2,553**，EACL 2024，Hugging Face · Cohere；8 类嵌入任务 × 58 数据集 × 112 语 × 33 模型，发现无单一方法全任务占优，开源排行；harness/data/posttrain）/ RAG 综述 `2312.10997`（**9,305**，arXiv 2023，同济 · 复旦；Naive→Advanced→Modular 三代范式 + 检索/生成/增强三分 + 评测框架；data/posttrain/harness/designflow）；核验：abs 3/3 `200` + OpenAlex 3/3 `200`（1,381 / 2,553 / 9,305，查询日 2026-12-06）+ PDF 3/3 `200`（424,964 / 769,075 / 1,662,567 B 均 <5MB，`%PDF-`/`%%EOF`/`pdftotext` 6,057 / 18,137 / 15,449 词）；3 ID 与标题条目级查重 0 命中；作者网 +3 = #616 Jamie Callan / #617 Jimmy Lin / #618 Haofen Wang；发信 +2 = #276 Jamie Callan（HyDE，英文 183 词）+ #277 Haofen Wang（RAG 综述，中文约 285 字）；本轮归属：harness +3 · data +3 · posttrain +2 · designflow +2 · pretrain +0 · zhulong +0 · vision +0 · SLM +0）
+**本轮快照**：累计 **658** 条（**第一百九十一轮 2026-12-06 09:0x · r354 +3 → 658**（承接 r353 的 #653–#655 = 655；B 轨补「校准 / 不确定性 / 视觉归因」三处真空白）：On Calibration of Modern Neural Networks `1706.04599`（**15,140**，ICML 2017，Cornell；现代深度网络校准变差，ECE/可靠性图 + 单参数 temperature scaling 出奇有效，harness/posttrain/designflow）/ Dropout as a Bayesian Approximation `1506.02142`（**10,267**，ICML 2016，Cambridge；dropout≈Bernoulli 变分后验 + KL≈L2，MC dropout 用 T 次前向估预测方差，harness/pretrain/posttrain）/ Grad-CAM `1610.02391`（**9,329**，IJCV 2019 / arXiv 2016，Georgia Tech；`alpha_k^c=(1/Z)ΣΣ ∂y^c/∂A^k` + ReLU 生成免重训定位图 + Guided Grad-CAM，vision/harness/designflow）；核验：abs 3/3 `200` + OpenAlex 3/3 `200`（15,140 / 10,267 / 9,329，查询日 2026-12-06）+ PDF 3/3 `200`（1,349,691 / 1,107,246 B 均 <5MB，7,262,053 B >5MB 仅 /tmp；`%PDF-`/`%%EOF`/`pdftotext` 8,852 / 7,413 / 12,211 词）；3 ID 与标题条目级查重 0 命中；作者网 +3 = #619 Yarin Gal / #620 Devi Parikh / #621 Dhruv Batra；发信 +2 = #278 Yarin Gal（Dropout Bayesian，英文 197 词）+ #279 Devi Parikh（Grad-CAM，英文 198 词）；本轮归属：harness +3 · posttrain +2 · pretrain +1 · vision +1 · designflow +2 · data +0 · zhulong +0 · SLM +0）
+**本轮快照（前一）**：累计 **655** 条（**第一百九十轮 2026-12-06 06:0x · r353 +3 → 655**（承接 r352b 的 #651–#652 = 652；B 轨补「检索 / 嵌入 / RAG 三件套」真空白）：HyDE `2212.10496`（**1,381**，ACL 2023，CMU LTI · Waterloo；无相关性标签，用指令模型生成假设文档 + 无监督对比编码器做零样本稠密检索，显著超 Contriever、逼近有监督检索器；harness/data/posttrain/designflow）/ MTEB `2210.07316`（**2,553**，EACL 2024，Hugging Face · Cohere；8 类嵌入任务 × 58 数据集 × 112 语 × 33 模型，发现无单一方法全任务占优，开源排行；harness/data/posttrain）/ RAG 综述 `2312.10997`（**9,305**，arXiv 2023，同济 · 复旦；Naive→Advanced→Modular 三代范式 + 检索/生成/增强三分 + 评测框架；data/posttrain/harness/designflow）；核验：abs 3/3 `200` + OpenAlex 3/3 `200`（1,381 / 2,553 / 9,305，查询日 2026-12-06）+ PDF 3/3 `200`（424,964 / 769,075 / 1,662,567 B 均 <5MB，`%PDF-`/`%%EOF`/`pdftotext` 6,057 / 18,137 / 15,449 词）；3 ID 与标题条目级查重 0 命中；作者网 +3 = #616 Jamie Callan / #617 Jimmy Lin / #618 Haofen Wang；发信 +2 = #276 Jamie Callan（HyDE，英文 183 词）+ #277 Haofen Wang（RAG 综述，中文约 285 字）；本轮归属：harness +3 · data +3 · posttrain +2 · designflow +2 · pretrain +0 · zhulong +0 · vision +0 · SLM +0）
 **本轮快照（前一）**：累计 **652** 条（**第一百八十九轮 2026-12-06 03:1x · r352b +2 → 652**（承接 r352 的 #648–#650 = 650；B 轨补「scaling law 的平滑折断幂律函数形式 / 低成本长上下文微调」两处真空白；r352b 为 03:00 时窗内伪重试补充，A 今日已 5/5 满不新收）：Broken Neural Scaling Laws `2210.14891`（OpenAlex **139**〔如实标注，疑收录滞后，<500 按「奠基/方法论常青」收〕，ICLR 2023，Mila·McGill·UdeM·Cambridge；smoothly broken power law 拟合/外推 DNN scaling，能表达双下降非单调与算术「涌现」延迟拐点，pretrain/zhulong/data）/ LongLoRA `2309.12307`（**753**，ICLR 2024，CUHK·MIT·NVIDIA；S²-Attn 训练稀疏注意力 + 可训练 embedding/norm 的改进 LoRA，Llama2 7B 4k→100k / 70B→32k 单 8×A100，LongAlpaca，pretrain/vision/harness）；核验：abs 2/2 `200` + OpenAlex 2/2 `200`（139 / 753，查询日 2026-12-06；ICLR×2）+ PDF 2/2 `200`（3,644,353 / 1,168,784 B 均 <5MB，`%PDF-`/`%%EOF`/`pdftotext` 15,747 / 11,096 词）；2 ID 与标题条目级查重 0 命中；作者网 +2 = #614 Ethan Caballero / #615 Yukang Chen；发信 +1 = #275 Ethan Caballero（BNSL，英文正文 195 词）；本轮归属：pretrain +2 · zhulong +1 · data +1 · harness +1 · vision +1 · posttrain +0 · designflow +0 · SLM +0）
 **本轮快照（前一）**：累计 **650** 条（**第一百八十八轮 2026-12-06 03:0x +3 → 650**（承接 r351b 的 #645–#647 = 647；B 轨补「数据配比回归自动选参 / 网页 agent 统一评测生态 / Windows 多模态 OS agent 规模化评测」三处真空白）：RegMix `2407.01492`（**245**，<500 按「方法论常青 · 数据配比」收，ICLR 2025，Sea AI Lab · SMU · Contextual AI · Stanford · SUTD；把数据配比当回归——512 个 1M 小模型 × 1B token 拟合并预测最优配比，1B/25B token 验证最佳，最多 7B/100B 稳定超人工选择、仅用 DoReMi 10% 算力持平或更优，data/pretrain）/ BrowserGym `2412.05467`（**281**，<500 按「领域权威 · web agent 评测」收，TMLR 2025，ServiceNow · Mila · Poly Montréal · CMU · McGill · TAU · UdeM · iMean AI；统一 gym 式观察/动作空间 + AgentLab，首次 6 LLM × 6 基准大规模横评，Claude-3.5-Sonnet 多数领先、GPT-4o 在视觉题更强，harness/designflow）/ Windows Agent Arena `2409.08264`（**311**，<500 按「领域权威 · OS agent 评测」收，ICML 2025，Microsoft；基于 OSWorld 的 150+ Windows 真实任务、Azure 上 20 分钟并行评测，多模态 agent Navi 成功率 19.5% vs 人类 74.5%，harness/zhulong/designflow）；核验：abs 3/3 `200` + OpenAlex 3/3 `200`（245 / 281 / 311，查询日 2026-12-06；venue ICLR / TMLR / ICML）+ PDF 3/3 `200`（1,486,226 / 10,876,140〔>5MB 仅 /tmp〕/ 14,742,832〔>5MB 仅 /tmp〕 B，`%PDF-`/`%%EOF`/`pdftotext` 15,888 / 15,744 / 19,291 词）；3 ID 与标题条目级查重 0 命中；作者网 +3 = #611 Rogerio Bonatti / #612 Qian Liu / #613 Xiaosen Zheng；发信 +1 = #274 Qian Liu（RegMix，中文正文）；本轮归属：data +1 · pretrain +2 · harness +3 · designflow +2 · zhulong +1 · vision +0 · posttrain +0 · SLM +0）
 **本轮快照（前一）**：累计 **647** 条（**第一百八十七轮 2026-12-06 00:0x +3 → 647**（承接 r350 的 #642–#644 = 644；B 轨补「数据配比定量律 / 文本条件扩散的引导策略 / 多轮 agent 分析式评测板」三处真空白）：Data Mixing Laws `2403.16952`（**242**，<500 按「方法论常青」收，ICLR 2025，Fudan · Shanghai AI Lab；发现模型性能对多域配比的函数形式可定量预测，少量代理混合拟合即可预测未见配比，并嵌套训练步/模型尺寸 scaling law，data/pretrain）/ GLIDE `2112.10741`（**5,243**，ICML 2022 / 2021 arXiv 预印本，OpenAI；系统比较 CLIP guidance vs classifier-free guidance，人类评测偏好后者，3.5B 模型超 DALL-E（即便后者 CLIP rerank），并展示文本驱动编辑/inpainting，vision/data）/ AgentBoard `2401.13178`（**611**，NeurIPS 2024 Oral，HKU·ZJU·SJTU·清华·西湖·HKUST；部分可观测 + 多轮交互的统一分析式评测板，细粒度 progress rate + 9 任务 + 开源工具，harness/designflow/zhulong/posttrain）；核验：abs 3/3 `200` + OpenAlex 3/3 `200`（242 / 5,243 / 611，查询日 2026-12-06）+ PDF 3/3 `200`（4,969,417 / 21,259,715〔>5MB 仅 /tmp〕/ 4,192,031 B，`%PDF-`/`%%EOF`/`pdftotext` 14,521 / 9,543 / 21,032 词）；3 ID 与标题条目级查重 0 命中；作者网 +3 = #608 Jiasheng Ye / #609 Chang Ma / #610 Junxian He；发信 +1 = #273 Junxian He（AgentBoard，中文正文）；本轮归属：data +2 · pretrain +1 · harness +2 · designflow +1 · zhulong +1 · posttrain +1 · vision +1 · SLM +0）
@@ -10958,3 +10959,48 @@
 | 与我们工作的关系 | **data（主 · EDA 知识库 / 语料组织）· posttrain（次 · RAG 增强的领域适配）· harness（次 · RAG 评测）· designflow（次 · 造题时知识注入）**：<b>动作</b>：① 按 Modular RAG 的「检索 / 生成 / 增强」模块分层，规划 BaiZe 在 EDA 文档（工艺 / 设计规则 / 工具手册）上的 RAG 架构，明确哪层用现成、哪层需自训；② 用其评测框架选 RAG 评测指标（避免只看答案准确率、忽略检索质量与可溯源性）；③ 结合 HyDE（#653）与 MTEB（#654）形成「检索器—嵌入—评测」三件套落地。⚠️ 综述，非新方法，数字为他人工作汇总。 |
 | 首次收录 | **2026-12-06**（r353 · 06:0x） |
 | 核验状态 | abs 页 **`200`**（`citation_title` / `citation_date` / 10 作者逐字）+ OpenAlex **`200`**（9,305；`type=preprint`，arXiv 2023）+ PDF **`200`**（1,662,567 B **<5MB**，`%PDF-` / `%%EOF`，`pdftotext` 15,449 词可解析；PDF 首页明文通讯 `haofen.wang@tongji.edu.cn`） |
+
+## 656. On Calibration of Modern Neural Networks
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | On Calibration of Modern Neural Networks |
+| 作者（前 3） | Chuan Guo · Geoff Pleiss · Yu Sun（共 **4** 位：+ Kilian Q. Weinberger；Cornell University；abs `citation_author` 逐字核 4 人） |
+| 年份 | **2017**（abs `published` = 2017/06/14） |
+| 会议 / 期刊 | **ICML 2017**（OpenAlex `type=conference-paper`、venue `International Conference on Machine Learning`、`publication_year=2017`） |
+| 被引数 | **15,140**（OpenAlex `10.48550/arxiv.1706.04599`，查询日 **2026-12-06**；≥500） |
+| arXiv / DOI | <https://arxiv.org/abs/1706.04599> ｜ `10.48550/arxiv.1706.04599` |
+| 一句话贡献 | 系统证明现代深度网络（depth / width / weight decay / BatchNorm 之后）**校准显著变差**：置信度不再等于正确率；给出 **ECE / 可靠性图**，并发现**单参数 temperature scaling**（Platt scaling 变体）在多数数据集上出奇有效。 |
+| 与我们工作的关系 | **harness（主 · 模型 / LLM-as-judge 置信度校准与 ECE 口径）· posttrain（次 · 可验证奖励 / 置信度阈值）· designflow（次 · 判分阈值）**：<b>动作</b>：① 给 agent 的 pass/fail 与裁判分数报 **ECE / 可靠性图**，不只报 accuracy；② 多臂 / 多模型比较前先做 temperature scaling，避免用过度自信的原始概率设「弃答 / 升级」阈值；③ 校准随 depth / BN 变化 ⇒ 2B 与裁判模型**各自校准**，不跨模型套用。 |
+| 首次收录 | **2026-12-06**（r354 · 09:0x） |
+| 核验状态 | abs 页 **`200`**（`citation_title` / `citation_date` / 4 作者逐字）+ OpenAlex **`200`**（15,140；`type=conference-paper`，ICML 2017）+ PDF **`200`**（1,349,691 B **<5MB**，`%PDF-` / `%%EOF`，`pdftotext` 8,852 词可解析；PDF 首页明文 `cg563@cornell.edu` / `geoff@cs.cornell.edu` / `ys646@cornell.edu`） |
+
+## 657. Dropout as a Bayesian Approximation: Representing Model Uncertainty in Deep Learning
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Dropout as a Bayesian Approximation: Representing Model Uncertainty in Deep Learning |
+| 作者（前 3） | Yarin Gal · Zoubin Ghahramani（共 **2** 位；University of Cambridge；abs `citation_author` 逐字核 2 人） |
+| 年份 | **2015**（abs `published` = 2015/06/06） |
+| 会议 / 期刊 | **ICML 2016**（OpenAlex `type=conference-paper`、venue `International Conference on Machine Learning`、`publication_year=2016`） |
+| 被引数 | **10,267**（OpenAlex `10.48550/arxiv.1506.02142`，查询日 **2026-12-06**；≥500） |
+| arXiv / DOI | <https://arxiv.org/abs/1506.02142> ｜ `10.48550/arxiv.1506.02142` |
+| 一句话贡献 | 把 **dropout 训练解释为深度高斯过程上的近似贝叶斯推断**（Bernoulli 近似后验 q(w)，KL 项近似为 L2 权重衰减），由此用 **MC dropout（T 次随机前向）** 在既有网络上估计预测均值 / 方差，几乎不增成本地获得不确定性。 |
+| 与我们工作的关系 | **harness（主 · agent 弃答 / 不确定性阈值）· pretrain（次 · 变分近似与正则的联系）· posttrain（次）**：<b>动作</b>：① 用预测方差 / 熵做弃答或升级到更强模型；② 区分 **epistemic（dropout 方差）** 与 **calibration（temperature scaling）**，别混用；③ T 次前向的推理成本要计入延迟预算。 |
+| 首次收录 | **2026-12-06**（r354 · 09:0x） |
+| 核验状态 | abs 页 **`200`**（`citation_title` / `citation_date` / 2 作者逐字）+ OpenAlex **`200`**（10,267；`type=conference-paper`，ICML 2016）+ PDF **`200`**（1,107,246 B **<5MB**，`%PDF-` / `%%EOF`，`pdftotext` 7,413 词可解析；PDF 未见明文邮箱，作者邮箱取自本人主页 `yarin@cs.ox.ac.uk`） |
+
+## 658. Grad-CAM: Visual Explanations from Deep Networks via Gradient-based Localization
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Grad-CAM: Visual Explanations from Deep Networks via Gradient-based Localization |
+| 作者（前 3） | Ramprasaath R. Selvaraju · Michael Cogswell · Abhishek Das（共 **6** 位：+ Ramakrishna Vedantam · Devi Parikh · Dhruv Batra；Georgia Institute of Technology；abs `citation_author` 逐字核 6 人） |
+| 年份 | **2016**（abs `published` = 2016/10/07） |
+| 会议 / 期刊 | **IJCV 2019**（OpenAlex `type=article`、venue `International Journal of Computer Vision`、`publication_year=2019`；arXiv 2016 预印本） |
+| 被引数 | **9,329**（OpenAlex `10.48550/arxiv.1610.02391`，查询日 **2026-12-06**；≥500） |
+| arXiv / DOI | <https://arxiv.org/abs/1610.02391> ｜ `10.48550/arxiv.1610.02391` |
+| 一句话贡献 | **Grad-CAM**：用目标概念梯度流入最后卷积层得权重 `alpha_k^c=(1/Z) sum_{i,j} d y^c / d A^k_{ij}`，再 `ReLU(sum_k alpha_k^c A^k)` 生成**无需重训**的粗粒度类别判别定位图；与细粒度可视化合成 Guided Grad-CAM，适用于分类 / 描述 / VQA / RL。 |
+| 与我们工作的关系 | **vision（主 · VLM 波形理解的可解释诊断）· harness（次 · 解释忠实性审计）· designflow（次 · 造题时定位关键区域）**：<b>动作</b>：① 审计 VLM 判定「波形某边沿导致 fail」时先做 Grad-CAM 定位；② 注意其对**错误预测也会产出「看似合理」的图** ⇒ 解释可信度需与 faithfulness 检验配合；③ patch-token 特征上对空间位置平均池化可能抹掉小区域，需 Guided Grad-CAM 细化。 |
+| 首次收录 | **2026-12-06**（r354 · 09:0x） |
+| 核验状态 | abs 页 **`200`**（`citation_title` / `citation_date` / 6 作者逐字）+ OpenAlex **`200`**（9,329；`type=article`，IJCV 2019）+ PDF **`200`**（7,262,053 B **>5MB 仅 /tmp 不入 git**，`%PDF-` / `%%EOF`，`pdftotext` 12,211 词可解析；PDF 首页明文 `dbatra@gatech.edu` / `parikh@gatech.edu` / `ramprs@gatech.edu` 等） |
