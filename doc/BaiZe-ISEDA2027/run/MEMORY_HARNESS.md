@@ -82,36 +82,36 @@ HTTP 429 time=93.5s               （5 次 retry 全失败后返回 429）
 3. **若无多 key** → 维持现状
 4. **修正心跳口径**：今后 429 统计只看 gw_proxy_9100.log（9 臂代理），不看 9090（loop 代理）
 
-### 当前 arm 进度（12:41 实测）
+### 当前 arm 进度（12:54 实测）
 
 | arm | done/100 | 非空 patch | 非空率 | 备注 |
 |:--|:--|:--|:--|:--|
-| 0 | 84 | 74 | 88% | running |
-| 1 | 68 | 61 | 90% | running |
-| 2 | 69 | 60 | 87% | running |
+| 0 | 85 | 75 | 88% | running |
+| 1 | 70 | 63 | 90% | running |
+| 2 | 73 | 64 | 88% | running |
 | 3 | 68 | 59 | 87% | running |
-| 4 | 95 | 86 | 91% | running |
+| 4 | 97 | 87 | 90% | running |
 | 5 | 80 | 71 | 89% | running |
-| 6 | 91 | 80 | 88% | running |
+| 6 | 92 | 81 | 88% | running |
 | 7 | 90 | 79 | 88% | running |
 | 8 | 101 | 93 | 92% | ✅ 已完成 100 |
 
-- **合计 746/900 done**（9 arms × 100，arm8 已完成）；8 arms 剩余 154
+- **合计 756/900 done**（9 arms × 100，arm8 已完成）；8 arms 剩余 144
 - **8 run_verified_full 进程 alive**（arms 0-7 各 1 个 + 各 1 个 run_single 子进程）；arm8 已自然结束
-- **429 仍在持续**：9100.log 累计 26,703 行 429；usage_9100.jsonl 103,085 行成功请求 → 429 率 ~8.7%（与 Q1 结论一致）
+- **429 仍在持续**：9100.log 累计 27,064 行 429；12:00 起 5,287 成功请求 → 429 率 ~8.7%（与 Q1 结论一致）
 - **根因 = 上游 per-key 限流**（Q2 已证：直连上游 3/3 全 429）
-- loop/sentinel/gw_proxy(9090+9100) 全部 up；health.jsonl 正常（loop_count=1·fail_count=0·breaker=0）
-- **CPU/RSS 自检**：所有本线进程 cpu≤6.9%·rss≤0.3GB（无失控）；整机 load 22.9/224核·CPU idle 83.9%
-- **ETA**：~30 cases/h → 剩余 154 cases 预计 ~5h（~18:00）
+- loop/sentinel/gw_proxy(9090+9100) 全部 up；health.jsonl 正常
+- **CPU/RSS 自检**：所有本线进程 cpu≤0.1%·rss≤55MB（无失控）；整机 load 26/224核
+- **ETA**：~30 cases/h → 剩余 144 cases 预计 ~5h（~18:00）
 - **分母修复已落地**（commit 04d584eef6）：merge_predictions/phase_eval/parse_eval 三处不再过滤空 patch → n=100/arm（非 ~89）；旧 eval JSON（arm1 n=45, arm8 n=80）需重跑；其余 7 臂未 eval，修复后自然正确
 - **infra ≠ 能力**：429 期间写的空 patch 全是 infra，后续补跑即可
 - **金标清单 sha256**：`a88158d237824dfbd2fb780eabefe0fdc4c2a29862eb9fa38872b2a3e09c01ec`
 
 ```
-PHASE:        9-way ablation predict (fixed 100-set) — arms restarted after crash, resuming
+PHASE:        9-way ablation predict (fixed 100-set) — arms 0-7 running, arm8 done
 已完成:       arm8 done(101/100); 分母bug修复(04d584e); 429排查(Q1-Q4已答)
-当前动作:     12:50 巡检 — 发现 8 arms 全部 crash(进程消失,日志停在12:45),已用 launch_ablation_9way.sh run1 + ABLATION_IDS_FILE 重启,9 arms resuming(checkpoint skip 已跑成,补跑 infra-failed). CPU≤7.7%·RSS≤0.2GB·load 24/224. 750/900 done pre-restart
-下一步:       等 9 arms 跑完剩余 pending → merge+eval(分母=100/arm) → 出 ablation 报告
+当前动作:     12:54 巡检 — 9 arms(8 running + arm8 done), 756/900 done, 429 ~8.7%(上游限流), CPU≤0.1%·RSS≤55MB·load 26/224, ETA ~18:00
+下一步:       等 8 arms 跑完剩余 144 → merge+eval(分母=100/arm) → 出 ablation 报告
 阻塞:         无
 ERROR_COUNT:  0
 ```
