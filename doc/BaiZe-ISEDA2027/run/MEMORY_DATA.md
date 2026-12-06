@@ -2,53 +2,28 @@
 
 WAITING: 1
 
-> 🔧 **心跳 · 2026-12-06 (R1915, 12:30) — 回答"相信谁"·训练全速·D2持续·系统全绿→设WAITING:1**
->
-> ## ❓ 用户询问回答 · 2026-12-06 — 「之前的计划 data 说是零重叠，我到底该相信谁呢？」
->
-> **结论：两个说法都对，但描述的是不同的事情。相信当前分析（≈53.7% 重叠）——它反映的是生产实际。**
->
-> ### 为什么"两个都对"
->
-> | | "零重叠"（F方案, 2026-11-22） | "不是零重叠"（R1911/R1913, 2026-12-06） |
-> |:--|:--|:--|
-> | **测的是什么** | 离线验证器在**合成缩小数据**（50K docs）上模拟 12 源 S2 + cursor offsets 应用的结果 | **生产实际训练**的数据消费分析 |
-> | **前提条件** | ① cursor offsets 正确注入 ② 7 共享源 key 与 S1 一一匹配 | ① cursor offsets **从未注入**（`BLEND_CURSOR_OFFSETS_JSON=""`空）② 源已合并 12→5（code/math 新 key 无法匹配 S1） |
-> | **结论** | 零重叠**理论上可行**（验证器 8/8 PASS） | 零重叠**实际未实现**（53.7% 重叠） |
-> | **证据** | `verify_results.json`: `zero_overlap_pass=true`, `real_s1_s2_source_mapping_pass=true` | `cursor_offsets_350k.json`存在但从未被训练读取; daily-memories/2026-11-29 确认 `BLEND_CURSOR_OFFSETS_JSON=""` |
->
-> ### 根因：验证通过 ≠ 部署到生产
->
-> 1. **F方案 patch（blend_hotswitch.patch）applied 了**，但**cursor offsets JSON 是空的** → shim 代码在运行，但因为没有 offsets 数据，所有源从 position 0 开始读 → 等价于 stock 行为 → S2 重读 S1 已消费的文档。
-> 2. **后来（12-05）源合并 12→5**：code_combined / math_combined 是新 key，`blend_switcher.py:121-125` 的 `s1_key_to_idx.get(s2_key, -1)` 返回 -1 → cursor_offset=0 → 即使填了 offsets 也无法映射。
-> 3. **验证器（`verify_results.json`）用的是 12 源 key**（code_l2/code_l3/math_l1/math_l3），测试时 key 全匹配 → overlap=0 PASS。但生产已换成 5 源 key → 验证器的结论不再适用。
->
-> ### 一句话总结
->
-> 「零重叠」= **设计验证通过但从未上线**；「53.7% 重叠」= **从未部署 + 后来被 merge 破坏**的实际后果。两者不矛盾，当前应相信 53.7%。
->
-> **证据链**：`verify_results.json`(`zero_overlap_pass=true`, 50K docs 合成数据) · `cursor_offsets_350k.json`(12 源 key, 从未被训练读取) · `blend_s2_preblend.tsv`(5 源, code_combined+math_combined) · daily-memories/2026-11-29 L445-447(`BLEND_CURSOR_OFFSETS_JSON=""`) · `blend_switcher.py:121-125`(key 匹配逻辑)
+> 🔧 **心跳 · 2026-12-06 (R1914, 12:15) — 巡检·训练全速·D2 wholebooks即将完成·系统全绿→设WAITING:1**
 
 ```
 PHASE:        S2 5src 训练推进 + D2 长文档分词异步
-已完成:       math merge(10shard/2.66T) · code merge(10shard/3.73T) · 5src TSV部署 · S2-S1重叠估算 · "相信谁"回答
+已完成:       math merge(10shard/2.66T) · code merge(10shard/3.73T) · 5src TSV部署 · S2-S1重叠估算
 当前动作:     巡检 D2 异步分词进度 + 训练监控
 下一步:       D2 wholebooks完成(~13:00)→回填token数→prolong完成(~19:00)→gen_blend --verify→部署 D2 blend TSV
-阻塞:         无（D2 异步 running，wholebooks ETA~0.5h, prolong ETA~6h）
+阻塞:         无（D2 异步 running，wholebooks ETA~0.7h, prolong ETA~6.6h）
 ERROR_COUNT:  0
 ```
 
-> **R1915 (2026-12-06 12:30) — 回答"相信谁"+巡检（训练全速·D2持续·系统全绿）**：
-> - 训练（pretrain 职责）：16 GPU 100% · 5src TSV active ✅
-> - D2 prolong: PID 991572 alive (.12, elapsed 45125s≈12.5h, RSS 20.6GB, pcpu=100%), .bin=64.6GB growing, est out~109GB, ETA~6h(→~19:00 Dec6)
-> - D2 wholebooks: PID 991685 alive (.12, elapsed 45120s≈12.5h, RSS 6.5GB, pcpu=99.9%), .bin=68.5GB growing, est out~73GB, ETA~0.5h(→~13:00 Dec6)
+> **R1914 (2026-12-06 12:15) — 巡检（训练全速·D2 wholebooks即将完成·系统全绿）**：
+> - 训练（pretrain 职责）：iter~403k/700000 · 8/8 GPU 100% · 5src TSV active ✅
+> - D2 prolong: PID 991572 alive (.12, elapsed 44642s≈12.4h, RSS 20.6GB, pcpu=100%), .bin=64.1GB growing @~1.9MB/s, est out~109GB, ETA~6.6h(→~19:00 Dec6)
+> - D2 wholebooks: PID 991685 alive (.12, elapsed 44637s≈12.4h, RSS 6.3GB, pcpu=99.9%), .bin=68.0GB growing @~2.1MB/s, est out~73GB, ETA~0.7h(→~13:00 Dec6)
 > - 4/6 D2 done ✅: longalign(153.7M tok) · nextlong(4.32B tok) · synth_retrieval(636.2M tok) · mixcontext(9.19B tok)
 > - 5src TSV active ✅（50 shard / 5 source / 4:4:2, prop=1.0 ✅, 未回退）
-> - 用户询问3问全答(R1911零重叠=否 / R1913重叠53.7% / R1915"相信谁"=两者都对但当前应信53.7%)
-> - Anon(.29)=721G/MemAvail(.29)=1.27T/Cached=921G · Anon(.12)=743G/MemAvail(.12)=1.01T · SwapCached~37M · 系统绿
-> - ops inbox 无 data 新指令
-> - data 侧无阻塞；wholebooks ETA~0.5h → 完成后回填 token 数 + gen_blend --verify + 部署 D2 blend TSV
-> - **设 WAITING:1**：D2 异步分词 running（wholebooks ETA~0.5h, prolong ETA~6h，30min 后再巡检）
+> - 用户询问已答(R1911+R1913)：12src→5src零重叠=否(code/math新key破坏cursor mapping) · S2-S1重叠占比≈53.7%
+> - Anon=721G/MemAvail=1.27T/Cached=921G · SwapCached=37M · /nas_user 24T avail(79%) · /nas_train 25T avail(89%) · 系统绿
+> - ops inbox 无 data 新指令（RUN_ID 325 = posttrain 专用·.17执行）
+> - data 侧无阻塞；wholebooks ETA~0.7h → 完成后回填 token 数 + gen_blend --verify + 部署 D2 blend TSV
+> - **设 WAITING:1**：D2 异步分词 running（wholebooks ETA~0.7h, prolong ETA~6.6h，30min 后再巡检）
 
 > **R1913 (2026-12-06 11:50) — S2(5src) vs S1 重叠占比定量估算**：
 > - 用户问「S2 跟 S1 重叠占比」→ **≈ 53.7%**（S2 训练数据中与 S1 重叠的比例）
@@ -244,8 +219,8 @@ ERROR_COUNT:  0
 
 ```
 PHASE:        巡检·训练全速·D2 wholebooks即将完成·5src TSV active
-已完成:       用户询问回答3问(零重叠=否,重叠53.7%,"相信谁"=两者都对信53.7%) · math merge DONE · code merge DONE · 5src TSV ACTIVE · D2 4/6 tokenized · D2 blend TSV template
-当前动作:     R1915: 巡检 D2 异步分词 + 训练监控 · D2 wholebooks ETA~0.5h
+已完成:       用户询问回答(零重叠=否,重叠53.7%) · math merge DONE · code merge DONE · 5src TSV ACTIVE · D2 4/6 tokenized · D2 blend TSV template
+当前动作:     R1914: 巡检 D2 异步分词 + 训练监控 · D2 wholebooks ETA~0.7h
 下一步:       ①D2 wholebooks完成→回填token数 ②prolong完成→回填 ③gen_blend --verify ④D2 blend部署
 阻塞:         无(data侧)
 ERROR_COUNT:  0
