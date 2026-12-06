@@ -8600,3 +8600,42 @@
 | X 账号 | **@DhruvBatra_**（双源：本人主页外链 `twitter.com/DhruvBatra_`〔另 `@DhruvBatraDB` 实测 `404`〕+ `x.com/DhruvBatra_` `200`，`og:title`=`Dhruv Batra (@DhruvBatra_) on X`，bio=`Co-founder & Chief Scientist @yutori_ai ... @GeorgiaTech.`） |
 | 状态 | **待跟踪**（有已核 X；同论文已发 Devi Parikh〔#279〕⇒ 同论文 ≤1，本轮不发；邮箱为旧地址不据此发） |
 | 备注 | `语言=英文(判据=英语姓名族属 Dhruv Batra + 美国机构)`。价值点同 #620：视觉归因 / 视觉-语言 grounding 诊断；serves **vision / harness**。 |
+
+### 622. Barret Zoph
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Barret Zoph |
+| 机构 | **Thinking Machines（Co-founder & CTO）× 前 OpenAI（VP of Research, Post-Training）× 前 Google Brain**（AutoAugment `1805.09501` 共同一作 `*`；B 轨 #659） |
+| 代表论文 | **AutoAugment: Learning Augmentation Policies from Data**（`1805.09501`，B 轨 #659，共同一作，CVPR 2019）；ST-MoE（稀疏专家）；NAS / AutoML 方向 |
+| 邮箱 | **barretzoph@gmail.com**（A 级：本人主页 <https://barretzoph.github.io/> `mailto:` 明文，2026-12-06 实测；主页注 Last update Feb 2023） |
+| 主页 | <https://barretzoph.github.io/>（`200`） |
+| X 账号 | **@barret_zoph**（双源：本人主页外链 `twitter.com/barret_zoph` + `x.com/barret_zoph` `200`，`og:title`=`Barret Zoph (@barret_zoph) on X`） |
+| 状态 | **已发信**（**#280**，2026-12-06 12:04:07，AutoAugment `1805.09501`，英文正文 194 词，`SENT OK`） |
+| 备注 | `语言=英文(判据=英语姓名族属 Barret Zoph + 美国机构)`。价值点：AutoAugment 的增强策略搜索直接关系 data/vision 的「数据分布口径」；serves **data / vision / pretrain**。同论文共同一作 Ekin Cubuk 同论文 ≤1 本轮不发。 |
+
+### 623. Mohammad Shoeybi
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Mohammad Shoeybi |
+| 机构 | **NVIDIA（Senior Director of Applied Research）**（Activation Recomputation `2205.05198` 资深作者；B 轨 #661） |
+| 代表论文 | **Reducing Activation Recomputation in Large Transformer Models**（`2205.05198`，B 轨 #661，资深作者）；Megatron-LM 系列 |
+| 邮箱 | **未找到 A 级**（论文 PDF 首页无明文；NVIDIA 未公开明文邮箱 ⇒ 不据猜发信） |
+| 主页 | <https://developer.nvidia.com/blog/author/mshoeybi/>（NVIDIA 作者页）· OpenReview <https://openreview.net/profile?id=~Mohammad_Shoeybi1> |
+| X 账号 | **@MohammadShoeybi**（`x.com/MohammadShoeybi` `200`，`og:title`=`Mohammad Shoeybi (@MohammadShoeybi) on X`，bio=`Senior Director of Applied Research @NVIDIA`） |
+| 状态 | **待跟踪**（有已核 X；无 A 级邮箱，不据此发信；下一轮若查到现行邮箱再发） |
+| 备注 | `语言=英文(判据=波斯裔姓名 + 美国 NVIDIA)`。价值点：激活重算 / 序列并行 / MFU 口径，直接服务 2026-12-05 起的预训练吞吐实测专项；serves **pretrain / zhulong**。 |
+
+### 624. Aaron Sarna
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Aaron Sarna |
+| 机构 | **Google Research**（Supervised Contrastive Learning `2004.11362` **通讯作者**；B 轨 #660） |
+| 代表论文 | **Supervised Contrastive Learning**（`2004.11362`，B 轨 #660，通讯作者，NeurIPS 2020） |
+| 邮箱 | **sarna@google.com**（A 级：论文 PDF 首页页脚明文 `Corresponding author: sarna@google.com`，2026-12-06 实测） |
+| 主页 | 未找到（Google Research 个人页未定位） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **已发信**（**#281**，2026-12-06 12:04:08，SupCon `2004.11362`，英文正文 192 词，`SENT OK`） |
+| 备注 | `语言=英文(判据=英语姓名族属 + 美国 Google Research)`。价值点：SupCon 有监督对比损失可用于视觉编码器预训练；serves **vision / pretrain / harness**。同论文一作 Khosla/Teterwak、资深 Krishnan 同论文 ≤1 本轮只发通讯 Sarna。 |

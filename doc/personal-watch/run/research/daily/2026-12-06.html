@@ -50,7 +50,7 @@
 <header class="hero">
   <h1>论文观察日报 · 2026-12-06</h1>
   <div class="sub">🌅 早报 · 00:00 时窗 · 今日进度 <b>5 / 5</b>（早批 3 + r351b 补批 2）· 数据源 arXiv</div>
-  <div class="meta">更新：2026-12-06 00:3x CST（r351 + r351b 同窗补批）｜ 双轨：A 最新论文 50%（今日 5/5 · 已满）· B 经典论文 50%（B 累计 647）｜ 作者网 610（X 226）｜ 作者信 273（累计）</div>
+  <div class="meta">更新：2026-12-06 12:0x CST（r355）｜ 双轨：A 最新论文 50%（今日 5/5 · 已满）· B 经典论文 50%（B 累计 661）｜ 作者网 624（X 235）｜ 作者信 281（累计）</div>
 </header>
 
 <div class="note">
@@ -211,8 +211,30 @@
   </ul>
 </div>
 
+<h3 class="sec">r355 · 12:00 时窗追加（B 轨 +3：数据增强 / 有监督对比 / 激活重算 · 作者网 +3 · 发信 +2）</h3>
+<div class="card small">
+  <p><b>说明</b>：A 轨今日已 <b>5/5</b> 满 ⇒ 不新收；本窗做 B 轨经典论文 3 篇（数据增强 / 有监督对比表征 / 激活重算三处真空白）+ 作者网 3 人 + 2 封请教信。B 轨不占每日 5 篇额度。开工先按标题逐一核对真 ID（⚠️ 曾误把 `2304.04156` 当成 Orca，实为 CCLAP；Orca 真 ID 为 `2306.02707` 已在表 #86，故未重复收录）。</p>
+  <p><b>B 轨 +3</b>（#659–#661，三证 abs+OpenAlex+PDF 均 <code>200</code>，查询日 2026-12-06）：</p>
+  <ul>
+    <li><b>AutoAugment: Learning Augmentation Policies from Data</b>（arXiv <a href="https://arxiv.org/abs/1805.09501">1805.09501</a>，CVPR 2019；被引 <b>5,386</b>）— policy = 多个 sub-policy（每个两操作各带概率/强度），每图每 mini-batch <b>随机选一个</b>；搜索得策略使验证精度最高。CIFAR-10 误差 2.1%→1.5%，ImageNet Top-1 <b>83.5%</b>（较前 83.1% +0.4%），策略可跨数据集迁移。归属 <b>data（主，增强即数据分布口径）/ vision / pretrain</b>。</li>
+    <li><b>Supervised Contrastive Learning</b>（arXiv <a href="https://arxiv.org/abs/2004.11362">2004.11362</a>，NeurIPS 2020；被引 <b>7,489</b>）— 把自监督 batch 对比损失扩到<b>全监督</b>（同类聚拢异类推离），分析 L_out / L_in 两形式取最优；ResNet-200 ImageNet Top-1 <b>81.4%</b>（+0.8%），对自然扰动更鲁棒、对优化器/增强更稳。归属 <b>vision（主，视觉编码器有监督预训练表征）/ pretrain / harness</b>。</li>
+    <li><b>Reducing Activation Recomputation in Large Transformer Models</b>（arXiv <a href="https://arxiv.org/abs/2205.05198">2205.05198</a>，NVIDIA 2022；被引 <b>595</b>）— <b>sequence parallelism + selective activation recomputation</b>：至多 1T 参数上激活内存降 <b>5×</b>、重算开销降 <b>&gt;90%</b>；530B GPT-3 型在 2240×A100 达 <b>MFU 54.2%</b>（较重算 42.1% 快 29%）。归属 <b>pretrain（主，吞吐/激活内存/重算策略，直接服务吞吐实测专项）/ zhulong</b>。</li>
+  </ul>
+  <p>PDF 3/3 <code>200</code>（1,138,440 / 2,197,586 / 3,050,278 B 均 &lt;5MB；<code>pdftotext</code> 8,850 / 11,899 / 8,828 词）；3 ID 标题级查重 0 命中。<b>作者网 +3</b> = #622 Barret Zoph（Thinking Machines，<code>barretzoph@gmail.com</code> 主页 mailto，X <code>@barret_zoph</code> 双源）/ #623 Mohammad Shoeybi（NVIDIA，X <code>@MohammadShoeybi</code> 已核 bio，无 A 级邮箱不据此发）/ #624 Aaron Sarna（Google Research，<code>sarna@google.com</code> PDF 通讯作者明文）。<b>发信 +2</b> = #280 Barret Zoph（AutoAugment，英文正文 194 词，<code>SENT OK 12:04:07</code>）+ #281 Aaron Sarna（SupCon，英文正文 192 词，<code>SENT OK 12:04:08</code>）。<b>同作者拦截</b>：AutoAugment 共同一作 Ekin Cubuk 与 SupCon 一作/资深作者同论文 ≤1 本轮不发；Shoeybi 无 A 级邮箱只建档。</p>
+  <p><b>回信</b>：IMAP 只读 INBOX <b>90</b>，<code>SINCE 06-Dec</code> = <b>2</b>（[89] Muennighoff 回信〔已记〕+ [90] Facebook 营销）⇒ <b>0 新实质回信 / 0 新退信</b>。累计实质回信 <b>10 封 / 9 人 ≈3.56%</b>（发出口径 10/281）。<b>voice_ready 0 / news_ready 0</b>（本窗为经典方法类，无大众向一手事件点，不硬凑）。</p>
+  <p><b>对各线的可执行建议（本窗）：</b></p>
+  <ul>
+    <li><b>pretrain</b>：① 吞吐专项里先分清「重算换内存」是否必要——<b>选择性重算</b>（只重算便宜层，保留昂贵层激活）常能在同显存下提吞吐；② <b>sequence parallelism</b> 只对 LayerNorm/Dropout 等非张量并行区按序列维切分，通信量小，可作低成本改造；③ 报吞吐必须<b>同时报 MFU / 激活内存 / 重算策略</b>三项，否则与历史数字不可比。</li>
+    <li><b>vision</b>：① 若视觉塔有标签（波形类别 / pass-fail），可把 <b>SupCon</b> 作为有监督预训练损失，表征比纯交叉熵更判别、更鲁棒；② 与自监督（SimCLR/MoCo/DINO）对照时必须<b>统一「标签使用」这一变量</b>，别把有监督增益算进自监督结论；③ 数据增强（AutoAugment）是分布的一部分，评测须固定增强口径。</li>
+    <li><b>harness</b>：① SupCon 相对交叉熵的鲁棒性对噪声波形可能有价值，但须在本域留出集验证；② 若标签有噪声，先做「对比损失 vs 交叉熵」的小对照再决定；③ 跨实验比较前固定增强 / 预处理口径。</li>
+    <li><b>data</b>：① 增强策略可搜索但成本高，<b>先用手工 / RandAugment 两标量基线</b>再决定是否上 AutoAugment；② 策略可跨数据集迁移 ⇒ EDA 图像样本少时可借自然图像策略做冷启动；③ 「增强即数据分布」⇒ 配比实验须记录增强口径。</li>
+    <li><b>zhulong</b>：体温计与主评测的成本口径可补报 <b>MFU / 激活内存 / 重算策略</b>，便于跨 repo_commit 对照；但 🚫 不因此改 3-run 判据。其余本窗无新增。</li>
+    <li><b>designflow</b>：① 造视觉相关题（波形 / 眼图 / 版图截图）时固定增强 / 归一化口径，避免「题目本质需要看图」被预处理抹平；② 小样本域可借 AutoAugment 自然图像策略做数据冷启动，但须人审增强是否改变了判分本质。</li>
+  </ul>
+</div>
+
 <footer>
-  research 线 · 自包含单文件（内联 CSS、零外链、离线可开）· 生成于 2026-12-06 00:3x CST（r351 + r351b）· 03:0x 追加 r352（B 轨 + 回信 + 6 线建议）· 03:1x 追加 r352b（伪重试补充：B 轨 +2 / 发信 #275）· 06:0x 追加 r353（B 轨 +3 检索/嵌入/RAG · 发信 #276–#277）· 09:0x 追加 r354（B 轨 +3 校准/不确定性/视觉归因 · 发信 #278–#279）<br>
+  research 线 · 自包含单文件（内联 CSS、零外链、离线可开）· 生成于 2026-12-06 00:3x CST（r351 + r351b）· 03:0x 追加 r352（B 轨 + 回信 + 6 线建议）· 03:1x 追加 r352b（伪重试补充：B 轨 +2 / 发信 #275）· 06:0x 追加 r353（B 轨 +3 检索/嵌入/RAG · 发信 #276–#277）· 09:0x 追加 r354（B 轨 +3 校准/不确定性/视觉归因 · 发信 #278–#279）· 12:0x 追加 r355（B 轨 +3 数据增强/有监督对比/激活重算 · 发信 #280–#281）<br>
   推荐 = 待读线索，非结论；数字均为论文作者自报、本线未复现。引用请以 arXiv 原文为准。
 </footer>
 
