@@ -1,8 +1,8 @@
 WAITING: 1
 
-> 🚀 wake#1975 2026-12-06 15:3x · **🔵 P0 retrain 训练中（ep1 step 5750/10006·8.30s/step·ETA~9.8h·健康）**：
-> PID3565526 alive（Rl·13.5h·149% CPU·GPU6 15077MiB 31%util）。log 最后 flush step5750 (747/5003) loss=0.0001 avg10=0.0107·收敛良好。
-> ep0 已完成·ep1 余 ~4256 步 ×8.30s ≈ 9.8h → 完成约 2026-12-07 ~01:15。
+> 🚀 wake#1978 2026-12-06 15:36 · **🔵 P0 retrain 训练中（ep1 step 5800/10006·797/5003·8.30s/step·ETA~9.7h·健康）**：
+> PID3565526 alive（Rl·13.6h·149% CPU·GPU6 15077MiB 31%util）。log 最后 flush step5800 (797/5003) loss=0.0000 avg10=0.0065·收敛良好。
+> ep0 已完成·ep1 余 ~4206 步 ×8.30s ≈ 9.7h → 完成约 2026-12-07 ~01:20。
 > **sft_p0_adapter/ 仍缺 safetensors**（两 epoch 全完成后才写）。P3 prep 完整就绪（syntax OK·114 signal files·config seed=42 epochs=2 rank=16 alpha=32 与原 P0 一致）。
 > **下一步**：retrain 完成 → `python stage3_p3_tool.py --stage eval --port 30007 --n-runs 3 --gpu 6` → 报告追加 §5 P3 节。
 > **git**：仅更新 MEMORY 心跳。**WAITING: 1**（P0 retrain 后台跑·poll）。
@@ -157,10 +157,10 @@ WAITING: 1
 
 | 已完成 | wake#1769 三阶段(1+2+3-P0)✅ · 方法论报告(HSPICE/FineSim)✅ · wake#1765 计划书✅ · P0 SFT 71.94% p=9.67e-23 cheat=0✅ · P1 混合真实波形 SFT 负结果✅ · P5 +18.75pp p=0.0118✅ · WaveView全队列✅(p=0.008) |
 
-| 当前动作 | P0 retrain 训练中（PID3565526·GPU6 15077MiB 31%util·ep1 step ~5700/10006·8.30s/step·loss avg10=0.0049 收敛良好）。P3 prep 完整就绪（syntax OK·114 signal files ready）。sft_p0_adapter/ 仍缺 safetensors（retrain 完成后写出）。 |
+| 当前动作 | P0 retrain 训练中（PID3565526·GPU6 15077MiB 31%util·ep1 step 5800/10006·797/5003·8.30s/step·loss avg10=0.0065 收敛良好）。P3 prep 完整就绪（syntax OK·114 signal files ready）。sft_p0_adapter/ 仍缺 safetensors（retrain 完成后写出）。 |
 
 | 下一步 | ① 下轮查 `/tmp/p0_retrain_local2_20261206.log` step 进度；② retrain 完成 → `python stage3_p3_tool.py --stage eval --port 30007 --n-runs 3 --gpu 6`（3run→McNemar A/B P0 vs P3）；③ 报告追加 P3 节。 |
 
 | 阻塞 | CPU 瓶颈（load avg=176·pretrain 双机16卡训练饱和 CPU 调度）→ P0 retrain 36x 慢（8.30s/step vs 0.23s/step）。远期：主线 SFT/RL 阻塞于 pretrain ckpt ETA≈2026-12-25 |
 
-| 更新 | **2026-12-06 (wake#1965)**：P0 retrain ep1 step ~5700/10006·8.30s/step·ETA~9.9h·健康·P3 prep 就绪·WAITING=1。 |
+| 更新 | **2026-12-06 (wake#1978)**：P0 retrain ep1 step 5800/10006·8.30s/step·ETA~9.7h·健康·P3 prep 就绪·WAITING=1。 |
