@@ -73,7 +73,7 @@ def is_infra_blocked(p: Path) -> bool:
 def scan():
     """返回 {arm_id: {'dir':Path, 'files':{iid:path}, 'nonempty':set(iid), 'blocked':set(iid)}}"""
     arms = {}
-    for d in sorted(HERE.glob("predictions_ablate_*")):
+    for d in sorted(VF.glob("predictions_ablate_*")):
         if not d.is_dir():
             continue
         aid = arm_id_from_dir(d.name)

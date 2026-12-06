@@ -112,19 +112,16 @@ WAITING: 0
 
 > ✅ **用户令 · 2026-11-29 08:2x — 跑完 r2 → 妥善保存 → 启动 r3** · ✅ 全闭环（r3 eval 8/8 DONE + 3run HTML + r3 tarball + git push 2 commits 00ff819a7f+402b23a1d4）
 >
-> **当前状态 2026-12-06 07:58（wake538·696/900=77.3%·7 arms predicting·arm2 slowest=48/100·ETA 100-subset ~17:00 today·9×1×500 NOT feasible by Monday）**
-> **用户令 20:1x 生效**: 优先级 9×1×100→9×1×200→9×1×500。当前目标=**9×1×100**。
-> **Progress (07:57)**: arm0=75·arm1=112(stopped,eval-done)·arm2=48·arm3=59·arm4=78·arm5=66·arm6=72·arm7=77·arm8=109(stopped,eval-done). 7 arms RUNNING, 2 stopped. Total=696/900.
-> **Patch non-empty**: arm0=57/64·arm1=45/51·arm2=47/52·arm3=49/50·arm4=67/71·arm5=53/59·arm6=57/65·arm7=62/69·arm8=82/99. Overall ~89% non-empty✅.
-> **Eval done**: arm1(zhulong none basic medium)=23/45=51.1%·arm8(cline-patched none basic medium)=48/80=60.0%. ⚠️不同 instance 集，不可直接横比；最终报告需取 intersection.
-> **Throughput**: arm2(slowest)=5.9/h. 剩 52→100, ETA ~9h→~17:00. 9×1×500 ETA ~77h（Monday 不可达⇒仅做 100/200）.
-> **429**: gw_proxy 9100 累计22140次429·0直接200（retries 吸收后成功）·arms 仍出 patch @89% non-empty.
-> **watcher**: PID3285078 running（7434s·merged-file signal → auto-eval stopped arms serially）.
-> **stop_arms_loop**: PID1959943 running（60s poll, stop@100+merge）.
+> **当前状态 2026-12-06 08:20（wake539·9 arms ALL RUNNING on fixed 100-set·377 instances to go·ETA ~14:00 today·0 429）**
+> **用户令 2026-12-06 生效**: 固定 ablation 清单=arm8 金标前 100 instance_id·9 臂同集同跑·🚫 交集。ablation_set_100.txt sha256=a88158d237824dfbd2fb780eabefe0fdc4c2a29862eb9fa38872b2a3e09c01ec.
+> **本轮动作**: ①gen_ablation_set_from_golden_arm.py 修复 glob 路径(HERE→VF) + 生成 100-set(arm8 99 + django__django-11740) ②清除 9 臂 progress 中 patch_len=0 的 100-set 条目(129 entries) + 删除空 patch 预测文件(60 files) ③停旧 500-set predict → 用 ABLATION_IDS_FILE 重启 9 臂 on 100-set.
+> **Progress (08:17)**: arm0=57/100(43 pending)·arm1=45/100(55 pending)·arm2=47/100(53 pending)·arm3=49/100(51 pending)·arm4=69/100(31 pending)·arm5=53/100(47 pending)·arm6=59/100(41 pending)·arm7=62/100(38 pending)·arm8=82/100(18 pending). Total=523/900 done, 377 to go.
+> **Throughput**: ~5-6 inst/h per arm (1 worker). Slowest=arm1(55 pending)→ETA ~10h→~18:00. Fastest=arm8(18)→ETA ~3h→~11:30.
+> **429**: 0 in last 100 reqs on gw_proxy:9100. API healthy.
 > **Sentinel HEALTHY**: loop PID3395129·sentinel PID3263625·gw_proxy 9090+9100 UP·health.jsonl every 60s·fail_count=0·breaker_trips=0·loop_count=1.
-> **PLAN**: ①等 7 arms 逐个到 100→stop_arms_loop auto-stop+merge ②watcher auto-eval ③全 9 arm eval-done 后取 intersection 出 100-subset ablation 报告 ④若 ETA 允许→9×1×200.
-> **System health**: load 27.6/224✅·mem avail 1216G✅·shm 2%✅·disk /nas_train 89%(25T free)⚠️monitor·All nice19.
-> **next wake**: monitor arm progress·check arms reaching 100→merged→watcher evals·monitor 429 rate & throughput & disk — WAITING=0
+> **PLAN**: ①等 9 arms 跑完 100-set ②逐 arm eval (docker, EVAL_MAX_WORKERS=8) ③出 9-way ablation 报告(分母=100, McNemar) ④若 ETA 允许→9×1×200.
+> **System health**: load ~28/224✅·mem avail ~1200G✅·shm 2%✅·All nice19.
+> **next wake**: monitor arm progress·check 429 rate·when arms finish 100-set→start eval — WAITING=0
 
 > 📦 06:33+06:22心跳已归档 → daily-memories-harness/2026-12-06.md
 
