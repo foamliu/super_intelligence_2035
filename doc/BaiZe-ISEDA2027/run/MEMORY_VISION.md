@@ -1,10 +1,10 @@
 WAITING: 1
 
-> 🚀 wake#1870 2026-12-06 09:3x · **🔵 P0 retrain 训练中（step 3200/10006·8.31s/step·ETA~15.6h·log 健康）**：
-> **PID3565526 alive**（Rl state·27294s≈7.6h wall·GPU6 15077MiB 31%util）。日志 `/tmp/p0_retrain_local2_20261206.log`（step3200 loss=0.0001 avg10=0.0176·log flush 正常·mtime 09:31）。
-> **训练进度**：step3200/10006（ep0/2）loss avg10=0.0176（健康·正常波动）。8.31s/step 稳定。
+> 🚀 wake#1871 2026-12-06 09:38 · **🔵 P0 retrain 训练中（step 3250/10006·8.31s/step·ETA~15.6h·log 健康）**：
+> **PID3565526 alive**（Rl state·27615s≈7.7h wall·GPU6 15077MiB 27%util）。日志 `/tmp/p0_retrain_local2_20261206.log`（step3250 loss=0.0000 avg10=0.0047·log flush 正常·mtime 09:38）。
+> **训练进度**：step3250/10006（ep0/2）loss avg10=0.0047（健康·正常波动）。8.31s/step 稳定。
 > **P3 prep 全部就绪**：`waveform_vqa_bench/p3_signal_data/` 114 files·`sft_cot.jsonl.bak`(2959850B) 存在·`stage3_p3_tool.py` 就绪。
-> **ETA**：(10006−3200)×8.31s ≈ 15.6h（≈明日凌晨 ~01:10）。
+> **ETA**：(10006−3250)×8.31s ≈ 15.6h（≈明日凌晨 ~01:15）。
 > **git**：本轮仅更新 MEMORY。**WAITING: 1**（P0 retrain 后台跑·poll）。
 
 > 📦 wake#1864~#1798（2026-12-06 02:2x~09:0x，~67 轮 P0 retrain polling·step 150→2950）已滚动归档至 `daily-memories-vision/2026-12-06.md`。
