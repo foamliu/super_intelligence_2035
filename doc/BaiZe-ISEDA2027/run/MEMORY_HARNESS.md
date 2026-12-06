@@ -2,15 +2,17 @@
 
 WAITING: 0
 
-## 🚀 9×100 ablation run2 (token采集) 运行中 · wake574 20:39
+## 🚀 9×100 ablation run2 (token采集) 运行中 · wake575 20:55
 
 **用户令 2026-12-06 20:0x**：9×100数据保存 · 9×200停下 · 重跑9×100采集token · 不采token=白做
 - **9×200 已停**（kill 9 arm PIDs + gw_proxy:9100）
 - **9×100 run1 数据已保存**（predictions_ablate_*_run1/ + 报告 report_harness_9way_ablation_100_zh.html）
-- **根因**：launch_ablation_9way.sh 未设 GW_USAGE_LOG → run_single.py 读默认 /tmp/gw_proxy_usage.jsonl（旧文件）而非 9100 代理写的 /tmp/gw_proxy_usage_9100.jsonl · 且 9 臂共用 1 代理 → token 混淆
-- **修复**：① 9 per-arm gw_proxy（9100-9108），各带独立 GW_USAGE_LOG=/tmp/gw_proxy_usage_arm{i}.jsonl ② launch_ablation_9way.sh 每臂 export GW_PROXY_PORT=$((9100+id)) + GW_USAGE_LOG ③ start_per_arm_proxies.sh 读 deepseek-v4-flash key
-- **9×100 run2 已启动**（PIDs 75904-173806 · 20:37-20:39）· ablation_set_100.txt sha256=a88158d2…09c01ec · 100 ids × 9 臂
-- **Token 采集验证✅**：8/9 臂 usage log 已有数据（arm0-7 各 20-32 条 · arm8 cline-patched 启动慢待确认）· 格式：{ts, ts_epoch, model, prompt_tokens, completion_tokens, total_tokens}
+- **run2 根因1**（wake574 修复）：launch_ablation_9way.sh 未设 GW_USAGE_LOG → 9 per-arm gw_proxy（9100-9108）+ GW_USAGE_LOG per arm
+- **run2 根因2**（wake575 修复）：`run_cline_patched()` (run_single.py:87) **未 patch globalState.json** → cline 读 stale `openAiBaseUrl=9105`（arm5 残留）→ arm8 API 走 gw_proxy:9105 → token 记入 arm5 日志 → arm8 usage log=0 行
+  - **修复**：给 `run_cline_patched()` 加 globalState.json/providers.json/models.json patch 逻辑（与 run_zhulong/run_zhulong_policy 一致），写 `openAiBaseUrl=http://127.0.0.1:{GW_PROXY_PORT}/v1`
+  - **验证✅**：globalState.json→9108 ✅ · cline→9108 ESTABLISHED ✅ · arm8 usage log 19 行（prompt/completion/total tokens 齐全）✅
+  - **影响**：arm5 usage log 前 ~15 min 混入 arm8 的 token（arm5 自身也在跑，无法分离；分析时按 arm5 predictions 数 vs usage 行数交叉校验）
+- **9×100 run2 状态**（20:55）：9 臂全活 · arms 0-7 从 20:37 起跑（~18 min）· arm8 从 20:53 起跑（~2 min，因修复重启）· ablation_set_100.txt sha256=a88158d2…09c01ec
 - 下一步：等 9×100 run2 完成 → eval → 出带 token 效率的 ablation 报告
 
 > 📦 9×100 ablation 结果（已完成，归档备查）：
@@ -158,10 +160,10 @@ HTTP 429 time=93.5s               （5 次 retry 全失败后返回 429）
 - **金标清单 sha256**：`a88158d237824dfbd2fb780eabefe0fdc4c2a29862eb9fa38872b2a3e09c01ec`
 
 ```
-PHASE:        9-way ablation 200 — 9臂已启动，补跑新100 cases
-已完成:       9×100 ablation全done+报告; 分母bug修复(04d584e); 429排查(Q1-Q4); 金标100清单冻结; ablation_set_200.txt冻结(sha=77468ac1)
-当前动作:     19:35 — 9×200 ablation 启动（9臂PID 3990075-4086305），每臂跳过已跑100、补跑新100
-下一步:       等9臂满200 → eval(n=200) → 9×200 ablation报告 → 按用户令推进9×500
+PHASE:        9×100 ablation run2 (token采集) — 9臂运行中，arm8 修复重启
+已完成:       9×100 ablation run1全done+报告; 分母bug修复(04d584e); 429排查(Q1-Q4); 金标100清单冻结; run2 token采集根因1修复(per-arm gw_proxy); run2 token采集根因2修复(cline-patched globalState.json patch)
+当前动作:     20:55 — 9×100 run2 运行中，arm8 修复后重启(PID 1169355)，token采集验证✅(arm8 19行)
+下一步:       等9臂满100 → eval(n=100) → 带token效率的ablation报告
 阻塞:         无
 ERROR_COUNT:  0
 ```
@@ -172,7 +174,9 @@ ERROR_COUNT:  0
 >
 > ---
 
-> **心跳 wake571 · 19:35** — 9×200 ablation启动✅·ablation_set_200.txt冻结(sha=77468ac1,200ids=金标100+verified500追加100)·9臂PID3990075-4086305全活·每臂跳过已跑100补跑新100·arm0日志确认100SKIP+100pending·gw_proxy:9100 UP·load26/224✅·ETA~6-7h · 📦体积:TASK=14KB/MEMORY=27KB(归档14.8KB)
+> **心跳 wake575 · 20:55** — 9×100 run2 token采集运行中✅·arm8根因2修复(cline-patched未patch globalState.json→走9105→token记入arm5)·修复后arm8→9108✅·usage log 19行✅·9臂全活(arms0-7@18min/arm8@2min)·load11/224✅·mem2TB✅·无失控 · 📦体积:TASK=14KB/MEMORY=27KB(归档14.8KB)
+
+> **心跳 wake574 · 20:39** — 9×100 run2 token采集启动✅·9 per-arm gw_proxy(9100-9108)·GW_USAGE_LOG per arm·arms0-7 usage log有数据(20-32条)·arm8=0(待查)·9×200已停·9×100 run1数据已保存 · 📦体积:TASK=14KB/MEMORY=27KB(归档14.8KB)
 
 > **心跳 wake570 · 19:25** — 9×100 ablation全部完成✅·9臂n=100 eval全done(arm4=60%最高·arm8=58%金标·arm0/6=52%·arm5=51%·arm7=50%·arm3=48%·arm1/2=46%)·报告HTML 11320B已生成·McNemar: arm1/2/3 vs arm8显著(p<0.05)·arm4 vs arm8不显著(p=0.77)·policy效应趋势(arm0→4: 52→60%, p=0.077)·compaction/thinking不显著·load26/224✅·mem1930G✅·下一步: git push→推进9×200 · 📦体积:TASK=14KB/MEMORY=26KB(归档14.8KB)
 
