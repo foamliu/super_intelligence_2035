@@ -2,27 +2,27 @@
 
 WAITING: 0
 
-## 🚀 9×100 ablation run2 (token采集) 运行中 · wake592 22:43
+## 🚀 9×100 ablation run2 (token采集) 运行中 · wake593 22:48
 
 **用户令 2026-12-06 20:0x**：9×100数据保存 · 9×200停下 · 重跑9×100采集token · 不采token=白做
 - **9×200 已停** ✅ · **9×100 run1 数据已保存** ✅（predictions_ablate_*_run1/ 各 102-107 preds + 报告）
 - **run2 token 采集修复**（wake574-575）：per-arm gw_proxy 9100-9108 + GW_USAGE_LOG per arm + cline-patched globalState.json patch
 - **Q5 已答**：8-way 3-run 确实采了 token；ablation run1 没采是 launch_ablation_9way.sh 漏设 GW_USAGE_LOG（copy-paste 遗漏）
 
-### 9×100 run2 状态（22:43 · wake592 巡检）
+### 9×100 run2 状态（22:48 · wake593 巡检）
 
-- 9 臂全活 · 9 个 predict 进程运行中 · 无卡死（最近 pred 24s-27min 前）
-- **predictions**：arm0=4 · arm1=4 · arm2=6 · arm3=5 · arm4=5 · arm5=5 · arm6=5 · arm7=6 · arm8=15（共 **55/900**）
-- **token 采集验证✅**：arm8 latest pred (astropy-14598) usage={input=196,494 output=14,331 total=210,825 n_api_calls=10}
-- **per-arm gw_proxy usage log**（`/tmp/gw_proxy_usage_arm{0-8}.jsonl` 全 9 文件活跃，per-request JSONL）：
-  - arm0=22.5M tok · arm1=24.1M · arm2=29.5M · arm3=31.5M · arm4=36.6M
-  - arm5=39.8M · arm6=29.9M · arm7=26.4M · arm8=40.6M · 总≈**281.1M tok**
-- **429 情况**：各臂 213-304 次 429（2.1h 累计），run 仍持续推进
-- **9 per-arm gw_proxy 活跃**：ports 9100-9108 全部 listening ✅
-- **系统健康**：load 32.7/224✅ · mem avail 1588G✅ · 无 CPU 失控 · 9 predict procs CPU≈0%（等 API）
+- 9 臂全活 · 9 runner 全运行中（etimes ~7650-7720s ≈ 2.1h）· 无卡死
+- **predictions**：arm0=4 · arm1=4 · arm2=6 · arm3=5 · arm4=5 · arm5=5 · arm6=5 · arm7=6 · arm8=17（共 **57/900**）
+- **token 采集验证✅**：prediction JSON 含 usage 字段（input/output/total/n_api_calls）；per-arm gw_proxy usage log 全 9 臂活跃
+- **per-arm gw_proxy usage log**（`/tmp/gw_proxy_usage_arm{0-8}.jsonl` 全 9 文件 fresh@22:47）：
+  - arm0=24.4M · arm1=24.9M · arm2=30.3M · arm3=32.0M · arm4=39.7M
+  - arm5=41.1M · arm6=30.7M · arm7=26.8M · arm8=42.6M · 总≈**292.6M tok**（in=284.5M out=8.1M）
+- **429 情况**：9100.log 累计 33,266 行（含 run1 旧共享代理历史）；per-arm 9101-9108 无独立 429 日志文件；usage logs 持续增长=请求在成功
+- **9 per-arm gw_proxy 活跃**：ports 9100-9108 全部 listening ✅（9 gw_proxy.py PID 3359721-3372408 etimes~8460s）
+- **系统健康**：load 33/224✅ · 无 CPU 失控（harness 进程 CPU≈0% 等 API）· pretrain 正常
 - **9×200 确认已停**：无 ablation_set_200 相关进程
 - ablation_set_100.txt sha256=a88158d2…09c01ec · 100 ids
-- **速率**：~26.4 preds/h total（elapsed 2.1h）→ ETA ~32h（845 remaining）
+- **速率**：~27 preds/h total（elapsed 2.1h）→ ETA ~31h（843 remaining）
 - 下一步：等 9×100 run2 完成 → eval(n=100) → 出带 token 效率的 ablation 报告
 
 > 📦 run1 根因分析（wake574-575，已修复，归档备查）：
@@ -175,9 +175,9 @@ HTTP 429 time=93.5s               （5 次 retry 全失败后返回 429）
 - **金标清单 sha256**：`a88158d237824dfbd2fb780eabefe0fdc4c2a29862eb9fa38872b2a3e09c01ec`
 
 ```
-PHASE:        9×100 ablation run2 (token采集) — 28/900 predictions, 9臂运行中
-已完成:       9×100 ablation run1全done+报告; 分母bug修复(04d584e); 429排查(Q1-Q4); 金标100清单冻结; run2 token采集根因1修复(per-arm gw_proxy); run2根因2修复(cline-patched globalState.json patch); Q5回答(8-way采了token/ablation漏设GW_USAGE_LOG); run2启动+token采集验证(27/28 preds有usage)
-当前动作:     21:38 — 9×100 run2 运行中，9臂全活(arms0-7@58min/arm8@42min)，28/900 predictions，token采集✅(27/28有usage)，usage logs全部fresh@21:37
+PHASE:        9×100 ablation run2 (token采集) — 57/900 predictions, 9臂运行中
+已完成:       9×100 ablation run1全done+报告; 分母bug修复(04d584e); 429排查(Q1-Q4); 金标100清单冻结; run2 token采集根因1修复(per-arm gw_proxy); run2根因2修复(cline-patched globalState.json patch); Q5回答(8-way采了token/ablation漏设GW_USAGE_LOG); run2启动+token采集验证(全9臂prediction JSON含usage字段)
+当前动作:     22:48 — 9×100 run2 运行中，9臂全活(etimes~7700s)，57/900 predictions，token采集✅(292.6M tok累计)，usage logs全9臂fresh@22:47
 下一步:       等9臂满100 → eval(n=100) → 带token效率的ablation报告
 阻塞:         无
 ERROR_COUNT:  0
@@ -189,7 +189,9 @@ ERROR_COUNT:  0
 >
 > ---
 
-> **心跳 wake581 · 21:38** — 9×100 run2 token采集运行中✅·9臂全活(arms0-7@58min/arm8@42min)·28/900 predictions·token采集✅(27/28有usage,arm7有1个null)·usage logs全9臂fresh@21:37(540-884行)·429=9100.log冻结@33607(旧共享代理,per-arm无独立429日志)·load13.2/224✅·mem2039G✅·ETA~31h · 📦体积:TASK=14KB/MEMORY=29KB(归档14.8KB)
+> **心跳 wake593 · 22:48** — 9×100 run2 token采集运行中✅·9臂全活(etimes~7700s)·57/900 predictions·token采集✅(292.6M tok累计·全9臂prediction JSON含usage)·usage logs全9臂fresh@22:47·429=9100.log旧历史33266行(per-arm无新429日志)·load33/224✅·无CPU失控·ETA~31h · 📦体积:TASK=14KB/MEMORY=29KB(归档14.8KB)
+
+> **心跳 wake581 · 21:38** — 9×100 run2 token采集运行中✅·9臂全活·28/900 predictions·token采集✅·load13.2/224✅·ETA~31h
 
 > **心跳 wake580 · 21:30** — 9×100 run2 token采集运行中✅·9臂全活(arms0-7@53min/arm8@37min)·26/900 predictions·token采集✅(全9臂usage log有数据)·429率11-21%(per-arm)·load8.7/224✅·mem1944G✅ · 📦体积:TASK=14KB/MEMORY=29KB(归档14.8KB)
 
