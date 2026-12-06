@@ -122,14 +122,14 @@ HTTP 429 time=93.5s               （5 次 retry 全失败后返回 429）
 
 ```
 PHASE:        9-way ablation predict (fixed 100-set) — 6 arms running, arm4+arm6+arm8 done
-已完成:       arm4 done(100/100·95非空); arm6 done(101/100·87非空); arm8 done(101/100·96非空); 分母bug修复(04d584e·已核代码); 429排查(Q1-Q4已答); 重复runner清理(17→6)
-当前动作:     14:45 巡检 — 827/900 covered(91.9%), 738 nonempty(89.4%), 6 arms running(0:98/1:80/2:80/3:77/5:91/7:99), 剩余75, rate~100/h·ETA~15:30; load 25/224·mem avail 1255G·gw_proxy 9090+9100 UP(429间歇·上游per-key)
-下一步:       等 6 arms 跑完剩余 75 → merge+eval(分母=100/arm) → 出 ablation 报告
+已完成:       arm4 done(100/100·95非空); arm6 done(101/100·87非空); arm8 done(101/100·96非空); 分母bug修复(04d584e·已核代码L359-372/L506/L532); 429排查(Q1-Q4已答); 重复runner清理(17→6)
+当前动作:     14:50 巡检 — 830/900 covered(92.2%), 738非空, 6 arms running(0:99/1:80/2:81/3:77/5:92/7:99), 剩余70, rate~100/h·ETA~15:30; load 26/224·mem avail 1254G·gw_proxy 9090+9100 UP·6 runners alive(6 run_single children)
+下一步:       等 6 arms 跑完剩余 70 → merge+eval(分母=100/arm) → 出 ablation 报告
 阻塞:         无
 ERROR_COUNT:  0
 ```
 
-> **心跳 wake549 · 14:45** — 827/900(91.9%)·738非空(89.4%)·6 arms running(0:98/1:80/2:80/3:77/5:91/7:99)·3 done(4/6/8)·剩75·rate~100/h·ETA~15:30·load25/224·mem1255G·gw_proxy 9090+9100 UP·429间歇(上游per-key~8.7%)·无重复runner(6 PID)·分母修复已核代码(merge/parse_eval n=100)·下一步:arms跑完→eval+ablation报告
+> **心跳 wake550 · 14:50** — 830/900(92.2%)·6 arms running(0:99/1:80/2:81/3:77/5:92/7:99)·3 done(4/6/8)·剩70·rate~100/h·ETA~15:30·load26/224·mem1254G·gw_proxy 9090+9100 UP·分母修复已核代码(merge L359-372无filter/phase_eval L506不过滤/parse_eval L532 n=len(all_ids)=100)·下一步:arms跑完→eval+ablation报告
 
 > 🔴 **2026-12-04 22:30 用户令（Cline 代理下发）· 「今晚必须开跑」硬时间盒（放宽到午夜）**
 > **依据（用户原话）**：「把『今晚必须开跑』钉死，时间可以从 22:50 放宽到午夜」。
