@@ -224,3 +224,17 @@
 2. **OOM 根因排查**: AnonPages 从 S1 的 666GB 增长至 1.80TB（2.7×），64 data workers × ~47GB RSS，疑似内存泄漏或 mmap 未释放
 3. **step time 超标**: 7.92s > 7.4s 目标，需排查 120 shard 数据加载开销
 4. **corrected 方案不解决 OOM**（权重再分配不改 shard 数，内存画像不变）— OOM 需另行解决（如降 nw、改 spawn、合并 shard）
+
+### §28 更新 · 02:50 · 崩溃后状态稳定 · 无变化 · 等 08:30 用户到岗
+
+**02:50 实测**（崩溃后 24min 复核）：
+- **训练**: 🛑 仍崩溃 · 两机无训练进程 · .12 8卡全 0%/0MiB(6,7号4MiB残留) · .29 8卡全 0%/0MiB
+- **ckpt**: 404,000 完好（`latest_checkpointed_iteration.txt=404000` + `iter_0404000` 目录存在 + 无 iter_0406*）
+- **.12 内存**: MemAvail=1,865GB / AnonPages=7.5GB / Cached=132GB（崩溃后全回收，无变化）
+- **.29 内存**: MemAvail=2,042GB / AnonPages=7.3GB（全回收）
+- **pretrain 线**: WAITING:0 · 同步等 08:30 · 未尝试重启（遵守夜间令）
+- **outbox**: 无 READY ✅（正确 — canary 未通过：52 wrapping + 4.85% overlap + step 7.92s > 7.4s）
+- **夜间令 6 项**: 全部 ✅/❌(第4项正确未写) · 交付物齐备
+- **corrected 方案**: 就绪未部署（`cursor_offsets_350k_120shard_corrected.json` + `blend_s2_preblend_9src_zerovlap_corrected.tsv`，0 wrapping）
+
+**结论**: 状态稳定无变化。夜间令全部执行完毕。等 08:30 用户到岗决定下一步。
