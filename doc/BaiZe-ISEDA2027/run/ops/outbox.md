@@ -9094,3 +9094,95 @@ echo "=== DONE | $(date '+%F %T') ==="
 1843002 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --n
 === DONE | 2026-12-06 19:07:04 ===
 ```
+
+---
+
+## RUN_ID 344 · 2026-12-06 19:07:03 · host=`whag0pgpuap29` · exit=0
+
+**命令**
+```bash
+set -u
+echo "[0] host=$(hostname) date=$(date '+%F %T')"
+cd /nas_train/app.e0031982/code/super_intelligence_2035 2>/dev/null || exit 0
+case "$(hostname)" in *ap12*) PEER=10.239.2.29;; *) PEER=10.239.2.12;; esac
+echo "== local training procs =="
+pgrep -af 'train\.sh|torchrun|pretrain_launcher\.py' 2>/dev/null | head -8 | cut -c1-140 || echo none
+echo "== local gpu =="
+nvidia-smi --query-gpu=index,utilization.gpu,memory.used --format=csv,noheader 2>/dev/null | head -8
+echo "== latest ckpt pointer =="
+cat /nas_train/app.e0031982/code/baize-llm/*/latest_checkpointed_iteration.txt 2>/dev/null | head -2
+find /nas_train/app.e0031982/code/baize-llm -maxdepth 3 -name 'latest_checkpointed_iteration.txt' -printf '%p: ' -exec cat {} \; 2>/dev/null | head -4
+echo "== worker log tail =="
+ls -lt /tmp/baize_s1_baize2b_worker.log 2>/dev/null
+tail -3 /tmp/baize_s1_baize2b_worker.log 2>/dev/null | cut -c1-170
+echo "== blend switch evidence =="
+grep -c 'blend-hot-switch' /tmp/baize_s1_baize2b_worker.log 2>/dev/null || echo 0
+echo "== data jobs / audit =="
+pgrep -af 's2_overlap_audit|blendswitch|opencode' 2>/dev/null | head -8 | cut -c1-140 || echo none
+echo "== s2 reports =="
+ls -lt doc/BaiZe-ISEDA2027/run/reports/s2_* doc/BaiZe-ISEDA2027/run/reports/report_s2_zero_overlap_plan_zh.html 2>/dev/null | head -8
+echo "== data loop tail =="
+tail -4 /tmp/baize_data_loop.log 2>/dev/null | cut -c1-180
+echo "== peer gpu =="
+timeout 12 ssh -o BatchMode=yes -o ConnectTimeout=5 -o StrictHostKeyChecking=no "$PEER" 'nvidia-smi --query-gpu=index,memory.used --format=csv,noheader | head -8; pgrep -af "torchrun|pretrain_launcher.py" | head -3 | cut -c1-110' 2>&1 | head -12
+echo "=== DONE | $(date '+%F %T') ==="
+```
+
+**输出**
+```
+[0] host=whag0pgpuap29 date=2026-12-06 19:07:03
+== local training procs ==
+1824434 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 /nas_train/app.e0031982/miniforge3/envs/py310/bin/torchrun --nnodes=2 -
+1843000 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --name baize2b --dir /nas_train/a
+1843002 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --name baize2b --dir /nas_train/a
+1843008 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --name baize2b --dir /nas_train/a
+1843010 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --name baize2b --dir /nas_train/a
+1843011 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --name baize2b --dir /nas_train/a
+1843017 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --name baize2b --dir /nas_train/a
+1843019 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --name baize2b --dir /nas_train/a
+== local gpu ==
+0, 0 %, 1483 MiB
+1, 0 %, 1483 MiB
+2, 0 %, 1483 MiB
+3, 0 %, 1483 MiB
+4, 0 %, 1483 MiB
+5, 0 %, 1483 MiB
+6, 0 %, 1483 MiB
+7, 0 %, 1483 MiB
+== latest ckpt pointer ==
+== worker log tail ==
+-rw-r--r-- 1 app.e0031982 app.adm 289189 Dec  6 09:55 /tmp/baize_s1_baize2b_worker.log
+  warnings.warn('resource_tracker: There appear to be %d '
+/nas_train/app.e0031982/miniforge3/envs/py310/lib/python3.10/multiprocessing/resource_tracker.py:224: UserWarning: resource_tracker: There appear to be 3 leaked semaphore
+  warnings.warn('resource_tracker: There appear to be %d '
+== blend switch evidence ==
+6
+== data jobs / audit ==
+769492 /home/app.e0016372/.nvm/versions/node/v26.13.1/lib/node_modules/@opencode/cli/bin/opencode.exe serve --service
+1288443 timeout -k 15 2400 nice -n 19 ionice -c 3 opencode run --auto -m agi/glm-5.2 ﻿# BAIZE_HARNESS_TASK.md ### ❓ 用户询问（2026
+1288446 opencode run --auto -m agi/glm-5.2 ﻿# BAIZE_HARNESS_TASK.md ### ❓ 用户询问（2026-12-06 11:0x）  > **用户原话**：�
+3491339 opencode --auto -m agi/glm-5.2
+== s2 reports ==
+-rw-r----- 1 app.e0031982 app.adm  8706 Dec  6 19:06 doc/BaiZe-ISEDA2027/run/reports/s2_overlap_audit_full_r3.json
+-rw-r----- 1 app.e0031982 app.adm   807 Dec  6 19:06 doc/BaiZe-ISEDA2027/run/reports/s2_overlap_audit_full_r3_en_v1_4.json
+-rw-r----- 1 app.e0031982 app.adm   808 Dec  6 19:06 doc/BaiZe-ISEDA2027/run/reports/s2_overlap_audit_full_r3_code_l2.json
+-rw-r----- 1 app.e0031982 app.adm   799 Dec  6 19:06 doc/BaiZe-ISEDA2027/run/reports/s2_overlap_audit_full_r3_code_l3.json
+-rw-r----- 1 app.e0031982 app.adm   799 Dec  6 19:06 doc/BaiZe-ISEDA2027/run/reports/s2_overlap_audit_full_r3_math_l1.json
+-rw-r----- 1 app.e0031982 app.adm   803 Dec  6 19:06 doc/BaiZe-ISEDA2027/run/reports/s2_overlap_audit_full_r3_ufw_l1_en_hq.json
+-rw-r----- 1 app.e0031982 app.adm   796 Dec  6 19:06 doc/BaiZe-ISEDA2027/run/reports/s2_overlap_audit_full_r3_ufw_zh.json
+-rw-r----- 1 app.e0031982 app.adm   797 Dec  6 19:06 doc/BaiZe-ISEDA2027/run/reports/s2_overlap_audit_full_r3_math_l3.json
+== data loop tail ==
+== peer gpu ==
+0, 1561 MiB
+1, 1513 MiB
+2, 1513 MiB
+3, 1561 MiB
+4, 1481 MiB
+5, 1529 MiB
+6, 1529 MiB
+7, 1481 MiB
+473856 ssh -n -o StrictHostKeyChecking=no -o ServerAliveInterval=30 -o BatchMode=yes 10.239.2.29 ulimit -n 104
+484419 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 /nas_train/app.e0031982/miniforge3/envs/py
+488369 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --na
+=== DONE | 2026-12-06 19:07:05 ===
+```
