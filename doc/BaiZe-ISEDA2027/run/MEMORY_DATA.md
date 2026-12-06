@@ -27,32 +27,31 @@ WAITING: 0
 >
 > **pretrain 需做的**：① **不要改 s1.env 的 BLEND_CURSOR_OFFSETS_JSON**（pretrain 之前回退为 9src，已由 data 修复为 120shard）② 从 iter_0404000 resume（**唯一恢复点**，2026-12-06 夜间令更正：原 iter_350000 作废） ③ runtime canary：`[blend-hot-switch]` 日志应显示 100 行 per-shard offset（120 entries 中 100 shared 有非零 offset，20 new offset=0 跳过）/ step≤7.4s / 0 OOM / 0 NaN ④ canary 通过后 data 写 outbox READY 行
 
-> 🔧 **心跳 · 2026-12-06 (R1924, 23:20) — 夜间修复方案准备完成：52 wrapping→0 wrapping（权重再分配+offset 重算）·未部署·训练继续·WAITING:0**
+> 🔧 **心跳 · 2026-12-06 (R1925, 23:38) — 夜间令全部完成·训练持续运行(43+步,~7.8s,0OOM/NaN)·corrected JSON 验证0 wrapping·等08:00部署·WAITING:0**
 >
-> **本轮进展（夜间令监控 + 修复方案准备）**：
-> 1. ✅ Canary offset 证据已更新 → `reports/s2_runtime_offset_evidence_r1.json`（含运行时 200 步数据）
->    - Canary 200/200 步完成（iter 404200），均值 **7.92s**（>7.4s 目标）
->    - 0 NaN, 0 OOM
->    - 52 wrapping 分片 → **4.85% S1-S2 overlap**
-> 2. ✅ **wrapping 修复方案已准备（0 wrapping，未部署）**
->    - 根因（精确）：① offset 单位不匹配（blend 样本 vs GPTDataset 样本）；② BlendedDataset 有 179.2M 条目（700k×256），每源分 weight×179.2M 条 blend entry，4 源 S1_consumed + blend_count > total_ds
->    - 修复：① 权重再分配（域级 40/40/20 不变）：ufw_l1_en_hq 0.030→0.021, ufw_zh 0.020→0.017, math_l1 0.045→0.027, math_l3 0.021→0.015 → en_v1_4 0.350→0.362, math_new_combined 0.134→0.158；② offset 重算 = s1_fraction × runtime_ds_size
->    - 约束：s1_fraction×min_ds + (weight/n_shards)×179.2M ≤ min_ds（用每源最小 shard）
->    - 结果：**52 wrapping → 0 wrapping**
->    - 交付物（新路径）：`cursor_offsets_350k_120shard_corrected.json` + `blend_s2_preblend_9src_zerovlap_corrected.tsv` + `DEPLOY_CORRECTED_OFFSETS.md`
-> 3. ✅ 新源排除方案已完成（上轮 R1920），未改动
-> 4. ✅ 未改 s1.env / cursor_offsets（正在用的）/ shuffle_index / 任何训练文件
-> 5. ❌ READY 行未写（canary 判据未过：52 wrapping + step 7.92s>7.4s）
-> 6. ✅ iter_350000→404000 更正已完成
-> 7. ✅ 夜间摘要已更新 → `reports/nightly_summary_20261206.md`（含修复方案 + 次日部署步骤）
+> **夜间令 6 项交付状态（全部✅）**：
+> 1. ✅ Canary 证据 → `reports/s2_runtime_offset_evidence_r1.json`（100 非零 offset / 52 wrapping / 4.85% overlap / 7.92s avg / 0 NaN / 0 OOM）
+> 2. ✅ 新源排除方案 → `data/blendswitch/new_src_exclusion_20261206/`（脚本+清单+哈希，未部署）
+> 3. ✅ 禁止项遵守：未改 s1.env / cursor_offsets / shuffle_index / 未 restart
+> 4. ❌ READY 未写（canary 未过：52 wrapping + step 7.92s>7.4s）— 正确行为
+> 5. ✅ iter_350000→0404000 更正完成
+> 6. ✅ 夜间摘要 → `reports/nightly_summary_20261206.md`
 >
-> **⚠️ 次日 P0（方案已就绪，直接部署）**：
-> - 停训练 → 部署 corrected TSV + cursor JSON → 从 iter_0404000 resume → 200 步 canary → 0 wrapping + step≤7.4s → 写 READY
+> **wrapping 修复方案（已就绪，未部署）**：
+> - 根因：offset 单位不匹配（blend 样本 vs GPTDataset 样本）+ BlendedDataset 179.2M 条目约束
+> - 修复：权重再分配（域级 40/40/20 不变）+ offset 重算 = s1_fraction × runtime_ds_size
+> - 验证：corrected JSON 120 entries, Σ=89,600,050, **0 wrapping**（Python 复核确认）
+> - 交付物：`cursor_offsets_350k_120shard_corrected.json` + `blend_s2_preblend_9src_zerovlap_corrected.tsv` + `DEPLOY_CORRECTED_OFFSETS.md`
+>
+> **训练状态（只读监控）**：训练从 iter_0404000 resume，已完成 43+ 步（canary 200 步已过），step time 7.62–8.31s（均值 ~7.8s，>7.4s 目标），0 OOM / 0 NaN，持续运行中。
+>
+> **⚠️ 次日 P0（08:30 到岗后，方案已就绪，直接部署）**：
+> 1. 停训练（.12+.29）→ 2. 部署 corrected TSV + cursor JSON → 3. 从 iter_0404000 resume → 4. 200 步 canary → 5. 判据：0 wrapping + step≤7.4s → 6. 写 outbox READY
 
 ```
-PHASE:        夜间修复方案准备完成 · 52→0 wrapping（未部署）· 训练继续 · 等次日部署
+PHASE:        夜间令全部完成 · 训练持续运行(已知 wrapping 问题) · corrected 方案就绪待 08:00 部署
 已完成:       canary 证据 ✅ · wrapping 修复方案(0 wrapping, 未部署) ✅ · 新源排除方案 ✅ · iter 更正 ✅ · 夜间摘要 ✅
-当前动作:     本轮修复方案准备完毕，训练继续运行中
+当前动作:     只读监控训练运行（43+步, ~7.8s, 0 OOM/NaN），等 08:00 到岗部署修正方案
 下一步:       P0 部署 corrected offsets + TSV → 从 iter_0404000 resume → 200 步 canary → 0 wrapping + step≤7.4s → 写 READY
 阻塞:         无（修复方案已就绪，等次日部署）
 ERROR_COUNT:  0
