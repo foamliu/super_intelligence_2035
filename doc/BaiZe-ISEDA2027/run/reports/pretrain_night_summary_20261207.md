@@ -17,24 +17,24 @@
 
 **结论**: 5 条全绿 → 自动转长跑。
 
-## 3. 当前状态（07:07 快照）
+## 3. 当前状态（07:13 快照）
 
 | 项 | 值 |
 |:--|:--|
-| iter | 404880（880 步已跑） |
-| step avg | 7.69s（master last 5: 7630/7690/7750/7660/7720 ms） |
-| TFLOP/s/GPU | 909-960 |
+| iter | 404930（930 步已跑） |
+| step avg | 7.71s（worker last 5: 7611/7724/7764/7804/7656 ms） |
+| TFLOP/s/GPU | 909-958 |
 | GPU 利用率 | .12 8卡 100% / .29 8卡 97-100% / ~75GB |
-| loss | 1.445-1.469（稳定） |
-| grad norm | 0.065-0.075（稳定） |
-| LR | 4.40e-4（warmup 440/2000） |
-| AnonPages | .12=978GB / .29=979GB |
-| MemAvailable | .12=854GB / .29=1030GB |
-| Cached | .12=462GB |
-| 0 NaN / 0 skip | ✅（880 iters 全 clean·grep -cE 'nan iterations: +[1-9]'=0） |
-| ckpt | 404000（next save=406000，ETA ~09:30，~1120 步） |
+| loss | 1.451-1.463（稳定） |
+| grad norm | 0.067-0.080（稳定） |
+| LR | 4.65e-4（warmup 465/2000） |
+| AnonPages | .12=983GB / .29=980GB |
+| MemAvailable | .12=847GB / .29=1029GB |
+| Cached | .12=473GB |
+| 0 NaN / 0 skip | ✅（930 iters 全 clean·grep -cE 'nan iterations: +[1-9]'=0） |
+| ckpt | 404000（next save=406000，ETA ~09:30，~1070 步） |
 | L1 eval | 410000（ETA ~13:00） |
-| 内存增速 | .12: Anon 07:01=978→07:07=978GB（6min 零增长·burst 已收）·MemAvail 855→854GB（微降 1GB）·系统动态平衡 · OOM ETA ~14:00（远过 08:30） |
+| 内存增速 | .12: Anon 07:07=978→07:13=983GB（6min +5GB·0.83GB/min·稳态）·MemAvail 854→847GB · OOM ETA ~14:00（远过 08:30） |
 
 ## 4. 修复内容
 
