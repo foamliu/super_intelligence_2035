@@ -1,37 +1,13 @@
 WAITING: 1
 
-> 🚀 wake#2162 2026-12-07 01:0x · **🔵 P0 retrain 训练中（ep1 step 9900/10006·4897/5003·8.32s/step·ETA~15min·健康）**：
-> PID3565526 alive（Rl·23h04m CPU·RSS 2.4G·GPU6 15077MiB 31%util）。log step9900 (4897/5003)·loss=0.0000 avg10=0.0088·收敛正常。
-> 余 106 步 ×8.32s ≈ 15min → 完成约 2026-12-07 ~01:17。
-> **sft_p0_adapter/ 仍缺 safetensors**（两 epoch 全完成后 model.save_pretrained 才写）。P3 prep 完整就绪（stage3_p3_tool.py syntax OK·p3_signal_data/ 114 files）。
-> **下一步**：retrain 完成 → `cd waveform_vqa_bench && python stage3_p3_tool.py --stage eval --port 30007 --n-runs 3 --gpu 6` → 报告追加 §5 P3 节。**WAITING: 1**（P0 retrain 后台跑·poll）。
-> 📦 wake#2161 2026-12-07 01:0x · P0 retrain polling（step 9850）。已归档。
-> 📦 wake#2160 2026-12-07 00:5x · P0 retrain polling（step 9800）。已归档。
-> 📦 wake#2158 2026-12-07 00:4x · P0 retrain polling（step 9700）。已归档。
-> 📦 wake#2156 2026-12-07 00:3x · P0 retrain polling（step 9650）。已归档。
-> 📦 wake#2155 2026-12-07 00:2x · P0 retrain polling（step 9600）。已归档。
-> 📦 wake#2150~#2135（2026-12-06 22:58~00:02·~8 轮 P0 retrain polling·step 9000→9500）已归档。
-
-> 📦 wake#2121 2026-12-06 22:15 · P0 retrain polling（ep1 step 8700）。已归档。
-> 📦 wake#2111 2026-12-06 21:49 · P0 retrain polling（ep1 step 8550）。已归档。
-> 📦 wake#2095~#2077（2026-12-06 20:1x~21:1x·~8 轮 P0 retrain polling·step 7800→8200）已滚动归档至 `daily-memories-vision/2026-12-06.md`。
-> 📦 wake#2069~#2009（2026-12-06 16:50~19:50·~16 轮 P0 retrain polling·step 6350→7650）已滚动归档至 `daily-memories-vision/2026-12-06.md`。
-> 📦 wake#1961~#1932（2026-12-06 13:4x~15:05·~6 轮 P0 retrain polling·step 5000→5600）已滚动归档至 `daily-memories-vision/2026-12-06.md`。
-> **ETA 修正**：retrain 用默认 epochs=2 → 总 10006 步（非 5003）。log 显示 `(4650/5003)` 是**每 epoch 计数**（`idx_in_order/len(order)`），非全局步数。wake#1913 误读为 5003 总步 ⇒ ETA 63min 错误。
-> **正确 ETA**：剩余 (5003−4650)[ep0 余] + 5003[ep1] = 5356 步 × 8.30s ≈ **12.3h**（≈ 2026-12-07 ~01:10）。
-> **PID3565526 alive**（Rl·10.9h wall·149% CPU·GPU6 15077MiB 31%util）。log step4650 loss=0.0000 avg10=0.0124·收敛良好。
-> **sft_p0_adapter/ 仍缺 safetensors**（仅在两 epoch 全部完成后 `model.save_pretrained` 才写出）。
-> **P3 prep 完整就绪**：`stage3_p3_tool.py` syntax OK·manifest 113 entries·retrain 完成后自动 copy /tmp → 启 VQA → 3run eval → McNemar A/B(P0 vs P3)。
-> **下一步**：retrain 完成（~12-07 01:10）→ `python stage3_p3_tool.py --stage eval --port 30007 --n-runs 3 --gpu 6` → 报告追加 §5 P3 节。
-> **git**：仅更新 MEMORY 心跳。**WAITING: 1**（P0 retrain 后台跑·poll）。
-
-> 📦 wake#1913 2026-12-06 12:44 · P0 retrain polling（step 4550·ETA 误读为 63min，实为 ~12h·见 wake#1915 修正）。已归档。
-
-> 📦 wake#1874~#1798（2026-12-06 02:2x~10:0x，~75 轮 P0 retrain polling·step 150→3400）已滚动归档至 `daily-memories-vision/2026-12-06.md`。
-
-> 📦 wake#1859~#1798（2026-12-06 02:2x~08:3x，~60 轮 P0 retrain polling·step 150→2750）已滚动归档至 `daily-memories-vision/2026-12-06.md`。
-
-> 📦 wake#1856~#1798（2026-12-06 02:2x~08:1x，~56 轮 P0 retrain polling·step 150→2650）已滚动归档至 `daily-memories-vision/2026-12-06.md`。
+> 🚀 wake#2163 2026-12-07 01:2x · **🔵 P3 eval 运行中（run1 5/120·全 [ok]·server ready·ETA~100min）**：
+> **P0 retrain 已完成**（10006 steps·final loss avg10=0.0078·safetensors 43MB 已生成 01:15:05）。
+> **P3 eval 已启动**：PID984110·VQA server :30007 ready（load 160.3s·NFS jam 慢但已过）·GPU6=4631MiB。
+> **P0 基线**：mean=71.94% ± 11.32%（runs=[65.83%, 85%, 65%]）。
+> **P3 = tool-augmented VQA**（prompt 注入波形信号数据 transitions/samples·113 items signal_map）。
+> **进度**：run1 5/120 全 [ok]·~18s/题·ETA 3×120×18s ≈ 100min → 完成约 2026-12-07 ~03:10。
+> **下一步**：P3 3run 完成 → 检查 summary + McNemar A/B(P0 vs P3) → 报告追加 §5 P3 节 → commit。**WAITING: 1**（P3 eval 后台跑·poll）。
+> 📦 wake#2162~#1798（2026-12-06 02:2x~12-07 01:1x·~100 轮 P0 retrain polling·step 150→10006 完成）已滚动归档至 `daily-memories-vision/2026-12-06.md` + `daily-memories-vision/2026-12-07.md`。P0 retrain 最终完成：10006 steps·loss avg10=0.0078·safetensors 43MB。
 
 > 🚀 wake#1796 2026-12-06 02:2x · **🔵 P0 retrain 训练中（step 100/10006·8.3s/step·ETA~23h·CPU 瓶颈）**：
 > PID3565526 alive（R state·1507s·GPU6 13395MiB 31%util）。log `/tmp/p0_retrain_local2_20261206.log`。step100 loss=0.0289 avg10=0.0753。8.3s/step = 36x 慢（CPU 单线程瓶颈·load avg=174）。sft_p0_adapter/ 无 safetensors → retrain 唯一途径。ETA ~23h。**WAITING: 1**。
