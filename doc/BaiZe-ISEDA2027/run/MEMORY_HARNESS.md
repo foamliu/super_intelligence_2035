@@ -2,16 +2,26 @@
 
 WAITING: 0
 
-## 🔴 429 恶化（14:05 起）· 4 arms 仍在跑但 mostly 空 patch · wake551 15:04
+## 429 缓解中 · 6 arms 已结束 · 3 arms 继续跑（arm3 已恢复出 patch）· wake552 15:36
 
-**实测**：usage_9100.jsonl 最后一条成功请求 = 14:05:13；之后 0 成功。9100.log 持续 429 retry 1-5/5（全失败）。
-- 4 running arms（1/2/3/5）since 14:05：仅 4 non-empty / 29 empty（~12% 成功率）
-- 空 patch = infra 失败（429-blocked），需后续补跑
-- 5 arms done（0:100·85非空 / 4:99·94非空[缺pylint-4970] / 6:100·86非空 / 7:100·84非空 / 8:100·95非空）
-- 剩余：arm1=19 · arm2=18 · arm3=21 · arm5=6 · arm4=1（runner已退）= 65 cases
-- 429 来自上游 per-key 限流（Q2 已证直连也 429）；当前可能 key 配额耗尽或临时熔断
-- **补跑清单已生成**：`rerun_arm{0-8}_ids.txt`（共 166 cases = missing + empty patch）；arms 1/2/3/5 的清单待其跑完后重算（会增大）
-- **下一步**：等 4 arms 自然跑完 → 等 429 缓解 → 用 `--ids-file rerun_armN_ids.txt` 逐臂补跑 → merge+eval(n=100/arm) → ablation 报告
+**最新覆盖矩阵（金标100 × 9臂，15:36 实测）**：
+| arm | 有效patch | 空(429) | 缺(未触及) | 状态 |
+|:--|:--:|:--:|:--:|:--|
+| 0 | 85 | 15 | 0 | ✅已结束(14:52 merged) |
+| 1 | 73 | 14 | 13 | 🔄跑(429 no-patch since 14:27) |
+| 2 | 72 | 16 | 12 | 🔄跑(429 no-patch) |
+| 3 | 69 | 19 | 12 | 🔄跑(**429缓解**·15:34-36连出3有效patch) |
+| 4 | 94 | 5 | 1 | ✅已结束(14:10 merged) |
+| 5 | 80 | 20 | 0 | ✅已结束(15:34 merged) |
+| 6 | 86 | 14 | 0 | ✅已结束(14:37 merged) |
+| 7 | 84 | 16 | 0 | ✅已结束(14:51 merged) |
+| 8 | 95 | 5 | 0 | ✅已结束(13:53) |
+
+- **总有效 = 738/900**；需补跑 = 162 cases（补跑清单 `rerun_arm{0-8}_ids.txt` 已生成，共166行[含arms1/2/3跑完后新增空patch]）
+- **429 缓解信号**：arm3 在 15:34:57/15:35:38/15:36:36 连续产出 3 个有效 patch（730B/607B/627B）；9100.log 仍有 429 retry 但成功率回升
+- **决策**：不杀臂，让 arm1/2/3 继续跑（429 缓解中，arm3 已恢复有效产出）
+- **下一步**：① 等 arm1/2/3 自然跑完 → 重算覆盖矩阵+补跑清单 → 用 `--ids-file rerun_armN_ids.txt` 补跑空/缺 → ② merge+eval(分母=100/arm) → ③ 出 9×100 ablation 报告
+- 用户令（12-06）：9臂同跑金标100清单(arm8前100)，禁止交集，分母=100
 
 ## ❓ 用户询问 2026-12-06 11:0x · 「不是 9 配置 900 吗，怎么分母变成 800 了」· ✅ 已修复
 
@@ -132,15 +142,15 @@ HTTP 429 time=93.5s               （5 次 retry 全失败后返回 429）
 - **金标清单 sha256**：`a88158d237824dfbd2fb780eabefe0fdc4c2a29862eb9fa38872b2a3e09c01ec`
 
 ```
-PHASE:        9-way ablation predict (fixed 100-set) — 4 arms running, 5 arms done
-已完成:       arm0 done(100/100·85非空); arm4 done(99/100·94非空·缺pylint-4970); arm6 done(100/100·86非空); arm7 done(100/100·84非空); arm8 done(100/100·95非空); 分母bug修复(04d584e); 429排查(Q1-Q4已答); 重复runner清理
-当前动作:     14:59 巡检 — 835/900 covered(93%), 734非空, 4 arms running(1:81/2:82/3:79/5:94), 剩65; 429恶化since14:05(0成功请求·mostly空patch); load24/224·mem avail1196G·gw_proxy 9090+9100 UP·4 runners alive
-下一步:       等 4 arms 自然跑完(空patch=infra·后续补跑) → 补跑arm4缺1+所有空patch → merge+eval(n=100/arm) → ablation报告
-阻塞:         无(429是上游per-key限流·arms仍在推进·空patch后续补跑)
+PHASE:        9-way ablation predict (fixed 100-set) — 3 arms running(429缓解中), 6 arms done
+已完成:       arm0(85有效)·arm4(94)·arm5(80)·arm6(86)·arm7(84)·arm8(95) done+merged; 分母bug修复(04d584e); 429排查(Q1-Q4已答); 补跑清单生成(rerun_arm{0-8}_ids.txt·166行)
+当前动作:     15:36 巡检 — 738/900有效(82%); 6 arms done; 3 running(arm1:73·arm2:72·arm3:69); 429缓解信号(arm3 15:34-36连出3有效patch); 补跑清单已就绪
+下一步:       等 arm1/2/3 跑完 → 重算覆盖矩阵+补跑清单 → 补跑空/缺(162 cases) → merge+eval(n=100/arm) → ablation报告
+阻塞:         无(429上游per-key限流·正在缓解·arms继续跑)
 ERROR_COUNT:  0
 ```
 
-> **心跳 wake551 · 14:59** — 835/900(93%)·5 done(0/4/6/7/8)·4 running(1:81·2:82·3:79·5:94)·剩65·429恶化since14:05(0成功·~12%成功率)·load24/224·mem1196G·gw_proxy 9090+9100 UP·arm4缺pylint-4970(runner已退)·下一步:arms跑完→补跑空patch→eval+ablation报告
+> **心跳 wake552 · 15:36** — 738/900有效(82%)·6 done(0/4/5/6/7/8)·3 running(1:73·2:72·3:69)·429缓解(arm3连出3 patch)·补跑清单166行就绪·load待查·下一步:arms跑完→补跑162空/缺→eval+ablation报告
 
 > 🔴 **2026-12-04 22:30 用户令（Cline 代理下发）· 「今晚必须开跑」硬时间盒（放宽到午夜）**
 > **依据（用户原话）**：「把『今晚必须开跑』钉死，时间可以从 22:50 放宽到午夜」。
