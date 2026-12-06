@@ -1,4 +1,49 @@
 # OPS INBOX — 运维下发命令（外部运维编辑，中继只读）
+<!-- RUN_ID: 340 -->## RUN_ID 340 — pretrain 停训 + data 重做零重叠 S2：状态取证与 data loop 拉起（.12 只读+受控启动 · 2026-12-06 18:3x）
+
+```bash
+set -u
+echo "[0] host=$(hostname) date=$(date '+%F %T')"
+cd /nas_train/app.e0031982/code/super_intelligence_2035 2>/dev/null || {
+  cd /nas_data/app.e0031982/code/super_intelligence_2035 2>/dev/null || { echo "NO_REPO"; exit 0; }
+}
+echo "REPO=$PWD"
+echo "== A. loops =="
+ps -eo pid,ppid,etimes,args | grep -E '[b]aize_(data|pretrain|harness|vision)_loop\.sh|[b]aize_ops_relay\.sh' | cut -c1-180
+echo "== B. data loop log =="
+ls -l /tmp/baize_data_loop.log 2>/dev/null || echo "no data loop log"
+tail -5 /tmp/baize_data_loop.log 2>/dev/null | cut -c1-200
+echo "== C. local training procs =="
+pgrep -af 'train\.sh|torchrun|baize2b' 2>/dev/null | head -20 | cut -c1-160 || echo none
+echo "== D. local gpu =="
+nvidia-smi --query-gpu=index,utilization.gpu,memory.used --format=csv,noheader 2>/dev/null | head -8
+echo "== E. peer .29 =="
+timeout 12 ssh -o BatchMode=yes -o ConnectTimeout=5 -o StrictHostKeyChecking=no 10.239.2.29 'pgrep -af "torchrun|train.sh" | head -5 | cut -c1-140; nvidia-smi --query-gpu=index,memory.used --format=csv,noheader | head -8' 2>&1 | head -20
+echo "== F. math_new_combined =="
+find /nas_train/app.e0031982/code -maxdepth 4 -type d -name 'math_new_combined' -printf '%p\n' 2>/dev/null | head -5
+find /nas_train/app.e0031982/code -maxdepth 5 -name '.done' -path '*math_new_combined*' -printf '%p %TY-%Tm-%Td %TH:%TM\n' 2>/dev/null | head -5
+echo "== G. disk =="
+df -h /nas_train /nas_user 2>/dev/null | tail -3
+echo "== H. task files =="
+ls -l doc/Baize-ISEDA2027/run/BAIZE_DATA_TASK.md 2>/dev/null || ls -l doc/BaiZe-ISEDA2027/run/BAIZE_DATA_TASK.md doc/BaiZe-ISEDA2027/run/MEMORY_DATA.md doc/BaiZe-ISEDA2027/run/MEMORY_PRETRAIN_2B.md 2>/dev/null
+echo "== I. restart data loop if absent =="
+if ps -eo args | grep -q '[b]aize_data_loop\.sh'; then
+  echo "data loop already running"
+else
+  case "$(hostname)" in
+    *ap12*)
+      echo "data loop absent -> starting"
+      setsid bash "$PWD/doc/BaiZe-ISEDA2027/run/baize_data_loop.sh" > /tmp/baize_data_loop.log 2>&1 < /dev/null &
+      sleep 4
+      ps -eo pid,args | grep '[b]aize_data_loop\.sh' | cut -c1-140
+      ;;
+    *) echo "skip start: host=$(hostname) not ap12" ;;
+  esac
+fi
+echo "=== DONE | $(date '+%F %T') ==="
+```
+
+
 <!-- RUN_ID: 339 -->## RUN_ID 339 — pretrain 不落盘根因取证（只读 · .12 · 2026-12-06）
 
 ```bash
