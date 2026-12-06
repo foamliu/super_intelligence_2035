@@ -123,8 +123,8 @@ HTTP 429 time=93.5s               （5 次 retry 全失败后返回 429）
 ```
 PHASE:        9-way ablation predict (fixed 100-set) — 7 arms running, arm4+arm8 done
 已完成:       arm4 done(100/100); arm8 done(101/100); 分母bug修复(04d584e); 429排查(Q1-Q4已答); 重复runner清理(17→7)
-当前动作:     14:12 巡检 — killed 9 duplicate runners(17→7), 790/900 done(87.8%), nonempty=733, 7 arms running, CPU 36%·load 23/224·mem avail 1.2TB, ETA ~16:30-17:30
-下一步:       等 7 arms 跑完剩余 110 → merge+eval(分母=100/arm) → 出 ablation 报告
+当前动作:     14:22 巡检 — 797/900 done(88.6%), 7 arms running(0:94/1:75/2:76/3:73/5:87/6:97/7:94), load 24/224·max CPU 49%·RSS 273MB·mem avail 1.2TB, 429 ~8.7%(上游网关), ETA ~16:30-17:30
+下一步:       等 7 arms 跑完剩余 103 → merge+eval(分母=100/arm) → 出 ablation 报告
 阻塞:         无
 ERROR_COUNT:  0
 ```
