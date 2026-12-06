@@ -1,4 +1,20 @@
 # BAIZE_PRETRAIN_2B_TASK.md
+### 🔍 用户令（2026-12-06 19:4x）· 加入 data 计划书审核（独立复算，只出证据，不改他人稿）
+> **用户原话**：「让pretrain加入审核」
+> 审核对象：data 的 `reports/report_s2_zero_overlap_plan_zh.html` + `s2_overlap_audit_full_r3.json` + `cursor_offsets_350k_9src.json`。
+> **只做独立复算，不改 data 的文件、不改训练**（训练保持停止）。
+>
+> 必须用**训练侧自己的数据**回答（不引用 data 的推算）：
+> 1. S1 从 step 0 → 350k，**每个源实际读了多少篇文档**：从 dataloader 的 `dataset_index` + `sample_index` 采样统计（写清采样步数/样本量/脚本/JSON 路径）。
+> 2. 每源 **docs / sequence 倍率**（同批采样）；以及 S1 的 1.468T token 与各源 token 总量之比（判断是否接近 1 epoch）。
+> 3. 把部署的 `cursor_offsets_350k_9src.json` 的 7 个值，与你统计的「已读文档数」**逐源比对**：一致 / 差几倍。
+> 4. 结论：按真实已读量，S2 从该 offset 起读**是否真的落在未读区间**（逐源判定）。若不一致，直接写出部署 offset 错了多少倍。
+> 5. （获准起跑后）前 200 步抓 `dataset_index` 做 canary，断言 ≥ 真实已读量。
+>
+> **交付**：`reports/pretrain_s2_offset_audit_zh.html`（中文单文件）+ MEMORY 顶部一行结论（逐源：真实已读 / 部署 offset / 是否重叠）。
+> **禁止**：改 data 的稿、重启训练、用"按构造即成立"代替采样统计。
+
+
 ### 🛑 用户令（2026-12-06 18:30）· 立即停止 S2 训练（S2 训练已无必要）
 > ✅ **执行状态（2026-12-06 18:28 · ops 中继 RUN 341/342 已闭环）**：训练已停稳 —— `.29` 的 torchrun(324036)+pretrain_launcher workers 与 `.12` 全部训练进程已回收，两机 8+8 卡显存 **0 MiB**（仅 6/7 号卡 4 MiB 残留）。**本轮不要重复 kill、不要重启训练**，只做三件事：① 核对 ckpt（`iter_0404000` 及之前的全部保留、未删）；② 写 MEMORY 停止记录（最后 iter≈405,7xx / 停止时刻 18:26–18:28 / 复现见 `ops/outbox.md` RUN 341+342）；③ **不重启训练**（起跑须用户/运维另令）。
 > **用户原话**：「pretrain 既然已经测得：S1/S2 实测重叠 = S2 的 52.2%。那 S2 的训练已经没必要了。把训练停下。」
