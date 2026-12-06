@@ -2,33 +2,34 @@
 
 WAITING: 0
 
-## 🚀 9×100 ablation run2 (token采集) 运行中 · wake619 01:55
+## 🚀 9×100 ablation run2 (token采集) 运行中 · wake620 02:04
 
 **用户令 2026-12-06 20:0x**：9×100数据保存 · 9×200停下 · 重跑9×100采集token · 不采token=白做
 - **9×200 已停** ✅ · **9×100 run1 数据已保存** ✅（predictions_ablate_*_run1/ 各 102-107 preds + 报告）
 - **run2 token 采集修复**（wake574-575）：per-arm gw_proxy + cline-patched globalState.json patch
 
-### 9×100 run2 状态（01:55 · wake619 巡检 · 实测 prediction 文件）
+### 9×100 run2 状态（02:04 · wake620 巡检 · 实测 prediction 文件 usage 字段聚合）
 
-- **9 runner 全活**（9 × run_verified_full.py · etimes ~5.3h · 9 per-arm gw_proxy 9100-9108 全 listening ✅）
-- **429 持续**：上游网关 per-key 限流（arm0/5/7 retry 5/5 maxed sleeping 25s · arm8 retry 1/5）；runners 仍在产 patch
-- **进度（实测 predictions_ablate_*_run2/*.json 落盘文件）**：
+- **9 runner 全活**（9 × run_verified_full.py · etimes ~5.6h · 9 per-arm gw_proxy 9100-9108 全 listening ✅）
+- **token 采集✅（双源交叉验证）**：prediction JSON 内嵌 `usage` 字段（per-case 聚合，权威源）+ gw_proxy per-arm JSONL（per-request，交叉校验用）
+- **429 持续**：上游网关 per-key 限流（arm0/5/7/8 retry 5/5 maxed ~100-123 次 · sleeping ≤25s）；runners 仍在产 patch
+- **进度（实测 predictions_ablate_*_run2/*.json · usage 字段聚合）**：
   | arm | preds/100 | in_M | out_M | calls |
   |:--|:--|:--|:--|:--|
-  | 0 | 13 | 45.6 | 1.70 | 2217 |
+  | 0 | 15 | 47.0 | 1.72 | 2246 |
   | 1 | 17 | 50.1 | 1.63 | 2587 |
   | 2 | 20 | 56.2 | 1.83 | 2910 |
   | 3 | 18 | 49.2 | 1.82 | 2511 |
   | 4 | 16 | 53.3 | 1.79 | 1988 |
-  | 5 | 16 | 66.4 | 1.54 | 2643 |
-  | 6 | 18 | 43.7 | 1.55 | 2531 |
-  | 7 | 16 | 43.3 | 1.61 | 1847 |
-  | 8 | 51 | 86.1 | 1.33 | 2184 |
-  **合计 preds=185/900(20.6%) · token 采集✅**
-- **token 采集✅**：9/9 臂均有 token 数据 · 总 **508.7M tok**（in=493.9M · out=14.79M · API calls=21418）
+  | 5 | 18 | 66.4 | 1.54 | 2643 |
+  | 6 | 19 | 43.7 | 1.55 | 2531 |
+  | 7 | 18 | 43.6 | 1.61 | 1858 |
+  | 8 | 53 | 99.4 | 1.44 | 2359 |
+  **合计 preds=194/900(21.6%) · token 采集✅**
+- **token 总计✅**：总 **523.8M tok**（in=508.9M · out=14.93M · API calls=21633）
 - ablation_set_100.txt sha256=a88158d2…09c01ec · 100 ids ✅
-- **系统健康**：load 27/224 ✅ · mem avail 241G ✅ · 无 CPU/mem 失控
-- **ETA**：arm8 领先(51/100, ~9.6/h) · 慢臂(arm0: 13/100, ~2.5/h, 429 maxed) → 全完成约 30-35h
+- **系统健康**：load 27/224 ✅ · mem avail 235G ✅ · 无 CPU/mem 失控
+- **ETA**：arm8 领先(53/100, ~9.4/h) · 慢臂(arm0: 15/100, ~2.7/h, 429 maxed) → 全完成约 30-35h
 - **计划**：runner 继续自然跑 → arm8 先跑完 → 其余 arm 跟进 → 全部跑完后补跑 infra-blocked case → eval(n=100) → 带token效率ablation报告
 - 下一步：监控 arm8 完成与其余 arm 跟进 · runner 自然结束
 
