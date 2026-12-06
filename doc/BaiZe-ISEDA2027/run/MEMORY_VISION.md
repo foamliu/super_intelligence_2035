@@ -1,5 +1,21 @@
 WAITING: 1
 
+> 🚀 wake#2170 2026-12-07 02:02 · **🔵 P3 eval 运行中（run1 90/120·全 [ok]·server healthy·ETA~03:22）**：
+> **P0 retrain 已完成**（10006 steps·final loss avg10=0.0078·safetensors 43MB·01:15:05）。
+> **P3 eval 运行中**：PID984110(eval·2748s)+PID984301(VQA server :30007·2739s)·GPU6=4919MiB·37%util·server healthy(curl /health ok)。
+> **P0 基线**：mean=71.94% ± 11.32%（runs=[65.83%, 85%, 65%]）。
+> **P3 = tool-augmented VQA**（prompt 注入波形信号数据 transitions/samples·113 items signal_map）。
+> **进度**：run1 90/120 全 [ok]·0 ERR·~18s/题·剩余 30+120+120=270 题·ETA ~03:22。
+> **下一步**：P3 3run 完成 → 检查 summary + McNemar A/B(P0 vs P3) → 报告追加 §5 P3 节 → commit。**WAITING: 1**（P3 eval 后台跑·poll）。
+
+> 🚀 wake#2169 2026-12-07 01:58 · **🔵 P3 eval 运行中（run1 80/120·全 [ok]·server healthy·ETA~03:20）**：
+> **P0 retrain 已完成**（10006 steps·final loss avg10=0.0078·safetensors 43MB·01:15:05）。
+> **P3 eval 运行中**：PID984110(eval)+PID984301(VQA server :30007)·GPU6=4919MiB·37%util·server healthy(curl /health ok)。
+> **P0 基线**：mean=71.94% ± 11.32%（runs=[65.83%, 85%, 65%]）。
+> **P3 = tool-augmented VQA**（prompt 注入波形信号数据 transitions/samples·113 items signal_map）。
+> **进度**：run1 80/120 全 [ok]·0 ERR·~18s/题·3run×120=360题·ETA ~03:20。
+> **下一步**：P3 3run 完成 → 检查 summary + McNemar A/B(P0 vs P3) → 报告追加 §5 P3 节 → commit。**WAITING: 1**（P3 eval 后台跑·poll）。
+
 > 🚀 wake#2167 2026-12-07 01:48 · **🔵 P3 eval 运行中（run1 54/120·全 [ok]·server healthy·ETA~03:05）**：
 > **P0 retrain 已完成**（10006 steps·final loss avg10=0.0078·safetensors 43MB·01:15:05）。
 > **P3 eval 运行中**：PID984110(eval)+PID984301(VQA server :30007)·GPU6=4919MiB·37%util·server healthy(curl /health ok)。
