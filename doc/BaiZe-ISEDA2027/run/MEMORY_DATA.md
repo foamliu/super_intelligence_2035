@@ -1,6 +1,46 @@
 # MEMORY_DATA.md — BaiZe 正式训练数据准备 · 运行时状态
 
-WAITING: 0
+WAITING: 1
+
+> 🔧 **心跳 · 2026-12-06 (R1917, 13:50) — 执行零重叠修复(Option C: un-merge+cursor offsets)·math_new merge running·D2持续·训练全速→设WAITING:1**
+>
+> **本轮进展**：Option B(排除法)因 pre-blend/ vs pre-blend-120/ 目录不匹配而不可行（S1 用 pre-blend/ 16shard，S2 merge 用 pre-blend-120/ 10shard，排除只在 S1 目录生效不影响 S2 数据）。**已 pivot 到 Option C**：
+> - 7 共享源用 pre-blend/ 同目录（同 seed=1234 → 同 shuffle_index → cursor offsets 可跳过 S1 已消费 → 零重叠）
+> - 2 新源（stackv3_filt + math_new_combined）天然零重叠
+> - 9 sources ≈ 856GB Anon（within 2TB）→ step 预期 ~7.0-7.2s（≤7.4s ✅）
+>
+> **已完成**：
+> 1. ✅ exclude_consumed_docs.py 创建+dry run+actual run（排除 S1 consumed docs from code/math in pre-blend/）
+> 2. ✅ 发现 pre-blend/ vs pre-blend-120/ 不匹配 → Option B 不可行 → pivot to Option C
+> 3. ✅ s2_math_new_only_merge.sh 创建（merge 4 new math sources → math_new_combined, 10 shards）
+> 4. ✅ math_new merge running（PID 2438812 on .12, shard 0/9, ~100GB/1.77TB done, ETA ~90min）
+> 5. ✅ blend_s2_preblend_9src_zerovlap.tsv 创建（9 sources, prop sum = 1.000, web40/code40/math20）
+> 6. ✅ cursor_offsets_350k_9src.json 创建（9 S2 sources, 7 shared cursor offsets, 2 new offset=0）
+> 7. ✅ S1 caches verified (pre-blend/ all 6 sources + ufw_zh have cache/GPTDataset_indices/ ✅)
+>
+> **部署清单（math merge 完成后执行，data 部署 TSV+cursor JSON，pretrain 重启）**：
+> 1. Verify math_new_combined/.done exists
+> 2. Backup: `cp /nas_train/app.e0031982/code/baize-llm/configs/blend_s2_preblend.tsv /nas_train/app.e0031982/code/baize-llm/configs/blend_s2_preblend.tsv.bak_5src_20261206`
+> 3. Deploy: `cp /nas_train/app.e0031982/code/baize-llm/configs/blend_s2_preblend_9src_zerovlap.tsv /nas_train/app.e0031982/code/baize-llm/configs/blend_s2_preblend.tsv`
+> 4. Add to common.env: `export BLEND_CURSOR_OFFSETS_JSON="/nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/data/blendswitch/cursor_offsets_350k_9src.json"`
+> 5. pretrain restart from iter_350000: `bash train.sh s1` (s1.env has BLEND_TSV → blend_s2_preblend.tsv)
+> 6. Smoke 50 steps: check `[blend-hot-switch]` log lines appear, step ≤7.4s, 0 OOM, 0 NaN
+> 7. If smoke passes → continue long run to 700k
+>
+> **9src TSV source list**（key → dir → weight → shared?）：
+> | # | key | dir | weight | shared | cursor offset |
+> |:--|:--|:--|:--|:--|:--|
+> | 0 | en_v1_4 | pre-blend/ | 0.350 | ✅ | 58.24M |
+> | 1 | ufw_l1_en_hq | pre-blend/ | 0.030 | ✅ | 4.48M |
+> | 2 | ufw_zh | pre-blend/ | 0.020 | ✅ | 3.584M |
+> | 3 | code_l2 | pre-blend/ | 0.164 | ✅ | 13.44M |
+> | 4 | code_l3 | pre-blend/ | 0.050 | ✅ | 3.584M |
+> | 5 | stackv3_filt | pre-blend-120/ | 0.186 | ❌ new | 0 |
+> | 6 | math_l1 | pre-blend/ | 0.045 | ✅ | 4.48M |
+> | 7 | math_l3 | pre-blend/ | 0.021 | ✅ | 1.792M |
+> | 8 | math_new_combined | pre-blend-120/ | 0.134 | ❌ new | 0 |
+>
+> **零重叠机制**：shim (`blend_hot_switch_bridge_compat.py`) reads `BLEND_CURSOR_OFFSETS_JSON` → 对每个 shared source `s`，`dsi[di==s] = (dsi[di==s] + offset) % ds_size` → S2 从 S1 consumed 位置继续读 → 零重叠。pre-blend/ 同目录 = 同 shuffle_index（seed=1234）= cursor offset 正确跳过。
 
 > 🔧 **心跳 · 2026-12-06 (R1916, 12:50) — 回答用户Q4「高重叠就别干了」·给出修复方案·D2持续·训练即将停(torch2.8重建)→设WAITING:0**
 
@@ -299,11 +339,11 @@ ERROR_COUNT:  0
 > 📦 R1192~R1193 心跳已归档 → `daily-memories-data/2026-11-30.md`
 
 ```
-PHASE:        巡检·训练全速·D2 wholebooks即将完成·5src TSV active
-已完成:       用户询问回答(零重叠=否,重叠53.7%) · math merge DONE · code merge DONE · 5src TSV ACTIVE · D2 4/6 tokenized · D2 blend TSV template
-当前动作:     R1914: 巡检 D2 异步分词 + 训练监控 · D2 wholebooks ETA~0.7h
-下一步:       ①D2 wholebooks完成→回填token数 ②prolong完成→回填 ③gen_blend --verify ④D2 blend部署
-阻塞:         无(data侧)
+PHASE:        S1/S2 零重叠修复执行(Option C: un-merge+cursor offsets) + D2 分词异步
+已完成:       Option B 排除法(dry run+actual, 发现目录不匹配不可行) · pivot to Option C · 9src TSV 创建 · cursor_offsets_9src JSON 创建 · math_new merge 启动 · S1 cache 验证
+当前动作:     R1917: math_new_combined merge running (shard 0/9, ETA ~90min) + D2 异步分词 + 训练监控
+下一步:       math merge 完成→部署 9src TSV + cursor offsets JSON→通知 pretrain 从 iter_350000 重启→smoke 50 步验证零重叠+step≤7.4s
+阻塞:         无（等 math_new merge 完成 ~90min；D2 异步 running）
 ERROR_COUNT:  0
 ```
 
