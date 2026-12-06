@@ -648,11 +648,11 @@
 outbox.md 已写 READY 行，注明：120 条 offset（100 非零 + 20 零）、0 运行时违规（0 NaN/0 skip/0 OOM）、加载点 404000。
 **已知遗留**：52 wrapping shards（4.85% overlap），corrected JSON 就绪但夜间令禁止部署。
 
-### 08:30 到岗建议（§35 更新版, 07:14）
+### 08:30 到岗建议（§35 终版, 07:37）
 
-1. **训练健康**：iter 404940/700000，940 步 0 NaN/0 skip/0 OOM，Step Time ~7.73s/step（last 3=7656/7728/7804ms）
-2. **吞吐可接受**：7.67s/step → 700k 步需 ~56 天。与 S1 ~7.0s 差 10.7%，与目标 7.4s 差 3.7%
-3. **内存稳定**：.12 Anon=983GB / .29=981GB（07:14 实测），增速 ~0.8GB/min 稳态。OOM ETA ~14:00（远过 08:30）
+1. **训练健康**：iter 405120/700000，1120 步 0 NaN/0 skip/0 OOM，Step Time ~7.64s/step（last 3=7577/7698/7580ms），loss=1.47
+2. **吞吐可接受**：7.64s/step → 700k 步需 ~55 天。与 S1 ~7.0s 差 9.1%，与目标 7.4s 差 3.2%
+3. **内存稳定**：.12 Anon=986GB MemAvail=833GB SwapFree=359MB / .29 Anon=984GB MemAvail=1023GB SwapFree=2869MB（07:37 实测），增速趋缓，OOM ETA ~14:00+（远过 08:30）
 4. **Wrapping**：corrected JSON（0 wrapping）就绪，建议用户到岗后批准部署 + 重启
 5. **夜间令 6 项**：全部 ✅（canary 证据 / 排除方案 / 禁止项遵守 / READY 已写 / iter 更正 / 夜间摘要）
 6. **next ckpt**：iter 406000 ETA ~09:30
