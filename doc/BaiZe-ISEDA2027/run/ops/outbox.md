@@ -8994,3 +8994,103 @@ Swap:              7           3           4
 -rw-r----- 1 app.e0031982 app.adm 36166 Dec  6 18:42 doc/BaiZe-ISEDA2027/run/MEMORY_DATA.md
 === DONE | 2026-12-06 18:50:24 ===
 ```
+
+---
+
+## RUN_ID 344 · 2026-12-06 19:07:03 · host=`whag0pgpuap12` · exit=0
+
+**命令**
+```bash
+set -u
+echo "[0] host=$(hostname) date=$(date '+%F %T')"
+cd /nas_train/app.e0031982/code/super_intelligence_2035 2>/dev/null || exit 0
+case "$(hostname)" in *ap12*) PEER=10.239.2.29;; *) PEER=10.239.2.12;; esac
+echo "== local training procs =="
+pgrep -af 'train\.sh|torchrun|pretrain_launcher\.py' 2>/dev/null | head -8 | cut -c1-140 || echo none
+echo "== local gpu =="
+nvidia-smi --query-gpu=index,utilization.gpu,memory.used --format=csv,noheader 2>/dev/null | head -8
+echo "== latest ckpt pointer =="
+cat /nas_train/app.e0031982/code/baize-llm/*/latest_checkpointed_iteration.txt 2>/dev/null | head -2
+find /nas_train/app.e0031982/code/baize-llm -maxdepth 3 -name 'latest_checkpointed_iteration.txt' -printf '%p: ' -exec cat {} \; 2>/dev/null | head -4
+echo "== worker log tail =="
+ls -lt /tmp/baize_s1_baize2b_worker.log 2>/dev/null
+tail -3 /tmp/baize_s1_baize2b_worker.log 2>/dev/null | cut -c1-170
+echo "== blend switch evidence =="
+grep -c 'blend-hot-switch' /tmp/baize_s1_baize2b_worker.log 2>/dev/null || echo 0
+echo "== data jobs / audit =="
+pgrep -af 's2_overlap_audit|blendswitch|opencode' 2>/dev/null | head -8 | cut -c1-140 || echo none
+echo "== s2 reports =="
+ls -lt doc/BaiZe-ISEDA2027/run/reports/s2_* doc/BaiZe-ISEDA2027/run/reports/report_s2_zero_overlap_plan_zh.html 2>/dev/null | head -8
+echo "== data loop tail =="
+tail -4 /tmp/baize_data_loop.log 2>/dev/null | cut -c1-180
+echo "== peer gpu =="
+timeout 12 ssh -o BatchMode=yes -o ConnectTimeout=5 -o StrictHostKeyChecking=no "$PEER" 'nvidia-smi --query-gpu=index,memory.used --format=csv,noheader | head -8; pgrep -af "torchrun|pretrain_launcher.py" | head -3 | cut -c1-110' 2>&1 | head -12
+echo "=== DONE | $(date '+%F %T') ==="
+```
+
+**输出**
+```
+[0] host=whag0pgpuap12 date=2026-12-06 19:07:03
+== local training procs ==
+471027 bash /nas_train/app.e0031982/code/baize-llm/scripts/train.sh s1
+473856 ssh -n -o StrictHostKeyChecking=no -o ServerAliveInterval=30 -o BatchMode=yes 10.239.2.29 ulimit -n 1048576 && cd /nas_train/app.e003
+484419 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 /nas_train/app.e0031982/miniforge3/envs/py310/bin/torchrun --nnodes=2 --
+488369 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --name baize2b --dir /nas_train/ap
+488371 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --name baize2b --dir /nas_train/ap
+488372 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --name baize2b --dir /nas_train/ap
+488374 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --name baize2b --dir /nas_train/ap
+488376 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --name baize2b --dir /nas_train/ap
+== local gpu ==
+0, 0 %, 1561 MiB
+1, 0 %, 1513 MiB
+2, 0 %, 1513 MiB
+3, 0 %, 1561 MiB
+4, 0 %, 1481 MiB
+5, 0 %, 1529 MiB
+6, 0 %, 1529 MiB
+7, 0 %, 1481 MiB
+== latest ckpt pointer ==
+== worker log tail ==
+-rw-r----- 1 app.e0031982 app.adm 66181 Dec  6 19:06 /tmp/baize_s1_baize2b_worker.log
+  warnings.warn(
+/nas_train/app.e0031982/code/TransformerEngine/transformer_engine/__init__.py:103: RuntimeWarning: Detected a Jax installation but could not find the shared object file f
+  warnings.warn(
+== blend switch evidence ==
+0
+0
+== data jobs / audit ==
+473856 ssh -n -o StrictHostKeyChecking=no -o ServerAliveInterval=30 -o BatchMode=yes 10.239.2.29 ulimit -n 1048576 && cd /nas_train/app.e003
+1138036 opencode
+1976803 opencode --auto
+4141176 timeout -k 15 2400 opencode run --auto -m agi-gateway/glm-5.2 # BAIZE_DATA_TASK.md ### ⚡ 用户令（2026-12-06 19:0x）· 数据
+4141182 opencode run --auto -m agi-gateway/glm-5.2 # BAIZE_DATA_TASK.md ### ⚡ 用户令（2026-12-06 19:0x）· 数据处理提速：S2 �
+4150628 timeout -k 15 2400 opencode run --auto -m agi-gateway/glm-5.2 # BAIZE_PRETRAIN_2B_TASK.md ### 🛑 用户令（2026-12-06 18:30）�
+4150642 opencode run --auto -m agi-gateway/glm-5.2 # BAIZE_PRETRAIN_2B_TASK.md ### 🛑 用户令（2026-12-06 18:30）· 立即停止 S2 �
+== s2 reports ==
+-rw-r----- 1 app.e0031982 app.adm  8706 Dec  6 19:06 doc/BaiZe-ISEDA2027/run/reports/s2_overlap_audit_full_r3.json
+-rw-r----- 1 app.e0031982 app.adm   807 Dec  6 19:06 doc/BaiZe-ISEDA2027/run/reports/s2_overlap_audit_full_r3_en_v1_4.json
+-rw-r----- 1 app.e0031982 app.adm   808 Dec  6 19:06 doc/BaiZe-ISEDA2027/run/reports/s2_overlap_audit_full_r3_code_l2.json
+-rw-r----- 1 app.e0031982 app.adm   799 Dec  6 19:06 doc/BaiZe-ISEDA2027/run/reports/s2_overlap_audit_full_r3_code_l3.json
+-rw-r----- 1 app.e0031982 app.adm   799 Dec  6 19:06 doc/BaiZe-ISEDA2027/run/reports/s2_overlap_audit_full_r3_math_l1.json
+-rw-r----- 1 app.e0031982 app.adm   803 Dec  6 19:06 doc/BaiZe-ISEDA2027/run/reports/s2_overlap_audit_full_r3_ufw_l1_en_hq.json
+-rw-r----- 1 app.e0031982 app.adm   796 Dec  6 19:06 doc/BaiZe-ISEDA2027/run/reports/s2_overlap_audit_full_r3_ufw_zh.json
+-rw-r----- 1 app.e0031982 app.adm   797 Dec  6 19:06 doc/BaiZe-ISEDA2027/run/reports/s2_overlap_audit_full_r3_math_l3.json
+== data loop tail ==
+  Per-source JSON: reports/s2_overlap_audit_full_r3_<source>.json
+  Aggregated JSON: reports/s2_overlap_audit_full_r3.json
+======================================================================
+[0m
+== peer gpu ==
+0, 1483 MiB
+1, 1483 MiB
+2, 1483 MiB
+3, 1483 MiB
+4, 1483 MiB
+5, 1483 MiB
+6, 1483 MiB
+7, 1483 MiB
+1824434 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 /nas_train/app.e0031982/miniforge3/envs/p
+1843000 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --n
+1843002 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --n
+=== DONE | 2026-12-06 19:07:04 ===
+```
