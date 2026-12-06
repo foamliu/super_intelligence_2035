@@ -8539,3 +8539,200 @@ poll 6 local_remaining=0
 == ckpt kept ==
 === DONE | 2026-12-06 18:27:13 ===
 ```
+
+---
+
+## RUN_ID 341 · 2026-12-06 18:26:34 · host=`whag0pgpuap12` · exit=0
+
+**命令**
+```bash
+set -u
+echo "[0] host=$(hostname) date=$(date '+%F %T')"
+cd /nas_train/app.e0031982/code/super_intelligence_2035 2>/dev/null || exit 0
+echo "== last worker log =="
+tail -2 /tmp/baize_s1_baize2b_worker.log 2>/dev/null | cut -c1-160
+echo "== before (local) =="
+pgrep -af 'train\.sh|torchrun|pretrain_launcher\.py' 2>/dev/null | head -20 | cut -c1-140
+echo "== TERM local =="
+pkill -TERM -f 'pretrain_launcher\.py' 2>/dev/null; pkill -TERM -f 'torchrun' 2>/dev/null; pkill -TERM -f 'train\.sh' 2>/dev/null; echo term_sent
+echo "== TERM peer .29 =="
+timeout 15 ssh -o BatchMode=yes -o ConnectTimeout=5 -o StrictHostKeyChecking=no 10.239.2.29 "pkill -TERM -f 'pretrain_launcher.py'; pkill -TERM -f 'torchrun'; pkill -TERM -f 'train.sh'; echo peer_term_sent" 2>&1 | head -3
+i=1
+while [ "$i" -le 6 ]; do
+  sleep 5
+  n=$(pgrep -fc 'train\.sh|torchrun|pretrain_launcher\.py' 2>/dev/null || echo 0)
+  echo "poll $i local_remaining=$n"
+  [ "$n" -eq 0 ] && break
+  i=$((i + 1))
+done
+echo "== KILL local (if any left) =="
+pkill -KILL -f 'pretrain_launcher\.py' 2>/dev/null; pkill -KILL -f 'torchrun' 2>/dev/null; pkill -KILL -f 'train\.sh' 2>/dev/null
+echo "== KILL peer .29 =="
+timeout 15 ssh -o BatchMode=yes -o ConnectTimeout=5 -o StrictHostKeyChecking=no 10.239.2.29 "pkill -KILL -f 'pretrain_launcher.py'; pkill -KILL -f 'torchrun'; pkill -KILL -f 'train.sh'; echo peer_kill_sent" 2>&1 | head -3
+sleep 5
+echo "== after local procs =="
+pgrep -af 'train\.sh|torchrun|pretrain_launcher\.py' 2>/dev/null | head -10 | cut -c1-120 || echo none
+echo "== after local gpu =="
+nvidia-smi --query-gpu=index,utilization.gpu,memory.used --format=csv,noheader 2>/dev/null | head -8
+echo "== after peer .29 =="
+timeout 15 ssh -o BatchMode=yes -o ConnectTimeout=5 -o StrictHostKeyChecking=no 10.239.2.29 "pgrep -af 'train.sh|torchrun|pretrain_launcher.py' | head -5 | cut -c1-100; nvidia-smi --query-gpu=index,memory.used --format=csv,noheader | head -8" 2>&1 | head -14
+echo "== ckpt kept =="
+ls -dt /nas_train/app.e0031982/code/baize-llm/ckpt*/iter_* 2>/dev/null | head -3
+echo "=== DONE | $(date '+%F %T') ==="
+```
+
+**输出**
+```
+[0] host=whag0pgpuap12 date=2026-12-06 18:26:34
+== last worker log ==
+ [2026-12-06 18:25:12] iteration   405790/  700000 | consumed samples:    103882240 | elapsed time per iteration (ms): 7986.8 | learning rate: 1.000000E-03 | gl
+ [2026-12-06 18:26:31] iteration   405800/  700000 | consumed samples:    103884800 | elapsed time per iteration (ms): 7898.1 | learning rate: 1.000000E-03 | gl
+== before (local) ==
+1657311 timeout -k 15 2400 opencode run --auto -m agi-gateway/glm-5.2 # BAIZE_DATA_TASK.md ### ✅ 用户令（2026-12-06 18:30）· 重做
+1657312 opencode run --auto -m agi-gateway/glm-5.2 # BAIZE_DATA_TASK.md ### ✅ 用户令（2026-12-06 18:30）· 重做「与 S1 零重叠
+1755886 timeout -k 15 2400 opencode run --auto -m agi-gateway/glm-5.2 # BAIZE_PRETRAIN_2B_TASK.md ### 🛑 用户令（2026-12-06 18:30）�
+1755890 opencode run --auto -m agi-gateway/glm-5.2 # BAIZE_PRETRAIN_2B_TASK.md ### 🛑 用户令（2026-12-06 18:30）· 立即停止 S2 �
+3412460 bash /nas_train/app.e0031982/code/baize-llm/scripts/train.sh s1
+3412954 ssh -n -o StrictHostKeyChecking=no -o ServerAliveInterval=30 -o BatchMode=yes 10.239.2.29 ulimit -n 1048576 && cd /nas_train/app.e00
+3425736 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 /nas_train/app.e0031982/miniforge3/envs/py310/bin/torchrun --nnodes=2 -
+3437678 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --name baize2b --dir /nas_train/a
+3437679 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --name baize2b --dir /nas_train/a
+3437680 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --name baize2b --dir /nas_train/a
+3437681 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --name baize2b --dir /nas_train/a
+3437682 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --name baize2b --dir /nas_train/a
+3437683 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --name baize2b --dir /nas_train/a
+3437684 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --name baize2b --dir /nas_train/a
+3437685 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --name baize2b --dir /nas_train/a
+3519536 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --name baize2b --dir /nas_train/a
+3519537 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --name baize2b --dir /nas_train/a
+3519538 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --name baize2b --dir /nas_train/a
+3519664 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --name baize2b --dir /nas_train/a
+3519741 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --name baize2b --dir /nas_train/a
+== TERM local ==
+term_sent
+== TERM peer .29 ==
+poll 1 local_remaining=1
+poll 2 local_remaining=0
+0
+/nas_train/app.e0031982/tmp/tmp.272db14XNm: line 17: [: 0
+0: integer expression expected
+poll 3 local_remaining=0
+0
+/nas_train/app.e0031982/tmp/tmp.272db14XNm: line 17: [: 0
+0: integer expression expected
+poll 4 local_remaining=0
+0
+/nas_train/app.e0031982/tmp/tmp.272db14XNm: line 17: [: 0
+0: integer expression expected
+poll 5 local_remaining=0
+0
+/nas_train/app.e0031982/tmp/tmp.272db14XNm: line 17: [: 0
+0: integer expression expected
+poll 6 local_remaining=0
+0
+/nas_train/app.e0031982/tmp/tmp.272db14XNm: line 17: [: 0
+0: integer expression expected
+== KILL local (if any left) ==
+== KILL peer .29 ==
+== after local procs ==
+== after local gpu ==
+0, 0 %, 0 MiB
+1, 0 %, 0 MiB
+2, 0 %, 0 MiB
+3, 0 %, 0 MiB
+4, 0 %, 0 MiB
+5, 0 %, 0 MiB
+6, 0 %, 4 MiB
+7, 0 %, 4 MiB
+== after peer .29 ==
+3015146 timeout 15 ssh -o BatchMode=yes -o ConnectTimeout=5 -o StrictHostKeyChecking=no 10.239.2.29 
+3015148 ssh -o BatchMode=yes -o ConnectTimeout=5 -o StrictHostKeyChecking=no 10.239.2.29 pgrep -af '
+3015306 bash -c pgrep -af 'train.sh|torchrun|pretrain_launcher.py' | head -5 | cut -c1-100; nvidia-s
+3015310 bash -c pgrep -af 'train.sh|torchrun|pretrain_launcher.py' | head -5 | cut -c1-100; nvidia-s
+0, 0 MiB
+1, 0 MiB
+2, 0 MiB
+3, 0 MiB
+4, 0 MiB
+5, 0 MiB
+6, 0 MiB
+7, 0 MiB
+== ckpt kept ==
+=== DONE | 2026-12-06 18:27:13 ===
+```
+
+---
+
+## RUN_ID 342 · 2026-12-06 18:28:16 · host=`whag0pgpuap12` · exit=0
+
+**命令**
+```bash
+set -u
+echo "[0] host=$(hostname) date=$(date '+%F %T')"
+cd /nas_train/app.e0031982/code/super_intelligence_2035 2>/dev/null || exit 0
+case "$(hostname)" in *ap12*) PEER=10.239.2.29;; *) PEER=10.239.2.12;; esac
+echo "PEER=$PEER"
+echo "== local procs =="
+pgrep -af 'train\.sh|torchrun|pretrain_launcher\.py' 2>/dev/null | head -10 | cut -c1-130 || echo none
+echo "== peer procs =="
+timeout 12 ssh -o BatchMode=yes -o ConnectTimeout=5 -o StrictHostKeyChecking=no "$PEER" 'pgrep -af "train.sh|torchrun|pretrain_launcher.py" | head -10 | cut -c1-130' 2>&1 | head -12
+echo "== TERM local =="
+pkill -TERM -f 'pretrain_launcher\.py' 2>/dev/null; pkill -TERM -f 'torchrun' 2>/dev/null; pkill -TERM -f 'train\.sh' 2>/dev/null; echo term_local
+echo "== TERM peer =="
+timeout 15 ssh -o BatchMode=yes -o ConnectTimeout=5 -o StrictHostKeyChecking=no "$PEER" 'pkill -TERM -f "pretrain_launcher.py"; pkill -TERM -f torchrun; pkill -TERM -f "train.sh"; echo term_peer' 2>&1 | head -3
+sleep 15
+echo "== KILL local =="
+pkill -KILL -f 'pretrain_launcher\.py' 2>/dev/null; pkill -KILL -f 'torchrun' 2>/dev/null; pkill -KILL -f 'train\.sh' 2>/dev/null; echo kill_local
+echo "== KILL peer =="
+timeout 15 ssh -o BatchMode=yes -o ConnectTimeout=5 -o StrictHostKeyChecking=no "$PEER" 'pkill -KILL -f "pretrain_launcher.py"; pkill -KILL -f torchrun; pkill -KILL -f "train.sh"; echo kill_peer' 2>&1 | head -3
+sleep 5
+echo "== local gpu =="
+nvidia-smi --query-gpu=index,utilization.gpu,memory.used --format=csv,noheader 2>/dev/null | head -8
+echo "== peer gpu/procs =="
+timeout 12 ssh -o BatchMode=yes -o ConnectTimeout=5 -o StrictHostKeyChecking=no "$PEER" 'nvidia-smi --query-gpu=index,memory.used --format=csv,noheader | head -8; pgrep -af "train.sh|torchrun|pretrain_launcher.py" | head -5 | cut -c1-100' 2>&1 | head -14
+echo "== loops =="
+ps -eo pid,args | grep -E '[b]aize_(pretrain|data|harness|vision)_loop\.sh|[b]aize_ops_relay\.sh' | cut -c1-120
+echo "=== DONE | $(date '+%F %T') ==="
+```
+
+**输出**
+```
+[0] host=whag0pgpuap12 date=2026-12-06 18:28:16
+PEER=10.239.2.29
+== local procs ==
+1889419 timeout -k 15 2400 opencode run --auto -m agi-gateway/glm-5.2 # BAIZE_PRETRAIN_2B_TASK.md ### 🛑 用户令（2026-12-06
+1889420 opencode run --auto -m agi-gateway/glm-5.2 # BAIZE_PRETRAIN_2B_TASK.md ### 🛑 用户令（2026-12-06 18:30）· 立即�
+== peer procs ==
+3103784 timeout 12 ssh -o BatchMode=yes -o ConnectTimeout=5 -o StrictHostKeyChecking=no 10.239.2.12 pgrep -af "train.sh|torchrun|p
+3103796 ssh -o BatchMode=yes -o ConnectTimeout=5 -o StrictHostKeyChecking=no 10.239.2.12 pgrep -af "train.sh|torchrun|pretrain_lau
+3104194 bash -c pgrep -af "train.sh|torchrun|pretrain_launcher.py" | head -10 | cut -c1-130
+== TERM local ==
+term_local
+== TERM peer ==
+== KILL local ==
+kill_local
+== KILL peer ==
+== local gpu ==
+0, 0 %, 0 MiB
+1, 0 %, 0 MiB
+2, 0 %, 0 MiB
+3, 0 %, 0 MiB
+4, 0 %, 0 MiB
+5, 0 %, 0 MiB
+6, 0 %, 4 MiB
+7, 0 %, 4 MiB
+== peer gpu/procs ==
+0, 0 MiB
+1, 0 MiB
+2, 0 MiB
+3, 0 MiB
+4, 0 MiB
+5, 0 MiB
+6, 0 MiB
+7, 0 MiB
+3131593 bash -c nvidia-smi --query-gpu=index,memory.used --format=csv,noheader | head -8; pgrep -af 
+== loops ==
+1657300 bash /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/baize_data_loop.sh
+1775734 bash /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/baize_pretrain_loop.sh
+=== DONE | 2026-12-06 18:28:39 ===
+```
