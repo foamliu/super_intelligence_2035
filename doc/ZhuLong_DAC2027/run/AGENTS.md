@@ -5,7 +5,7 @@
 >
 > ⚠️ **运维记忆在项目根**（`doc/ZhuLong_DAC2027/MEMORY.md`）；**agent 线记忆在 `run/`**——两者不要混。
 >
-> 最后更新：2026-10-04
+> 最后更新：2026-12-06
 
 ---
 
@@ -13,7 +13,7 @@
 
 | 线 | loop 脚本 | 任务书 | 状态文件 | 流水目录 | 跑什么 | 状态 |
 |:---|:---|:---|:---|:---|:---|:---|
-| **合并消融线** | `zhulong_loop.sh` | `ZHULONG_TASK.md` | `MEMORY_ZHULONG.md` | `daily-memories/` | `S1` 保真度 → `C1` 组件 → `C2` S2-Φ → `B` 模型，**15 臂 × 5 轮 = 75 轮** | 🟠 `PHASE=init` / `WAITING=1`（**未启动**，等 infra 校验 + 起始点拍板） |
+| **体温计线**（2026-12-02 用户令收窄：只维护温度计） | `zhulong_loop.sh` | `ZHULONG_TASK.md` | `MEMORY_ZHULONG.md` | `daily-memories/` | EDA-Flow-Bench Lite-500「体温计」连续循环（doubao-pro · 500 cases · repo state 为唯一自变量）；旧「15 臂×75 轮」合并消融计划**已转为历史**（见 §3 legacy） | 🟢 运行中（体温计 r28 · ~400/500） |
 
 > **启动方式**（服务器侧，脱离进程组）：
 > ```bash
@@ -38,7 +38,7 @@
 
 | 线 | 脚本 | 通道 | 状态 |
 |:---|:---|:---|:---|
-| **ZhuLong ops relay** | `zhulong_ops_relay.sh` | `ops/{inbox,outbox,README}.md` + `ops/.last_run_id` | ❌ **未启动**（`outbox` 空 / `.last_run_id=0`）；RUN_ID 1（环境摸底）已预置 |
+| **ZhuLong ops relay** | `zhulong_ops_relay.sh` | `ops/{inbox,outbox,README}.md` + `ops/.last_run_id` | ✅ 已运行过（`.last_run_id=146`、outbox 已累积）；随需启停 |
 
 - **用途**：运维经 git 下发 shell 命令、回收结果（~20s 轮询 / ~60s fetch），**零 token**，不必等 45min cline 编排唤醒。
 - **启动**：`cd .../run && git pull --rebase && setsid bash zhulong_ops_relay.sh > /tmp/zhulong_ops_relay.log 2>&1 < /dev/null &`；**停止** `pkill -f zhulong_ops_relay.sh`。
