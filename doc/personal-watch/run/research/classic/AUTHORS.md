@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-07 00:0x · r359 · 00:00 时窗）**：作者 **636** 人（编号最大 **636**）· X 已核验 **236**（本轮 **+0**：Keyulu Xu / Xiaoqi Jiao / Stefanie Jegelka 均未读到可核验本人 X 外链 ⇒ 记「未找到 X」，不猜）· 已发信 **286**（台账 #1–#286；本轮 **+2**：#285 Keyulu Xu 中文正文 280 汉字〔GIN `1810.00826`，B 轨 #671，一作 / MIT，A 级 `keyulu@mit.edu`〔PDF 首页明文〕，`SENT OK 00:04:06`〕· #286 Xiaoqi Jiao 中文正文 259 汉字〔TinyBERT `1909.10351`，B 轨 #673，共同一作 / HUST，A 级 `jiaoxiaoqi@hust.edu.cn`〔PDF 首页明文〕，`SENT OK 00:04:07`〕；今日 **2/12**）· 实质回信 **10 封 / 9 位作者**（发出口径 10/286 ≈3.50%；IMAP 只读 INBOX **87**，`SINCE 05-Dec-2026` = **13** 均已知〔[86] Muennighoff 已记 + 营销/CI/账单〕⇒ **0 新实质回信、0 新退信**；退信 **18**；累计 实质10+自动1+退信18+无应答32+未到期235=286 ✔）· 本轮新增 3 人（Keyulu Xu / Xiaoqi Jiao / Stefanie Jegelka）
 > **当前计数（2026-12-06 18:0x · r357 · 18:00 时窗）**：作者 **630** 人（编号最大 **630**）· X 已核验 **236**（本轮 **+0**：Huaishao Luo / Tianrui Li / Sepp Hochreiter 均未读到可核验本人 X 外链 ⇒ 记「未找到 X」，不猜）· 已发信 **284**（台账 #1–#284；本轮 **+1**：#284 Huaishao Luo 中文正文 241 汉字〔CLIP4Clip `2104.08860`，B 轨 #665，一作 / 西南交通大学，A 级 `huaishaoluo@gmail.com`〔PDF 首页明文〕，`SENT OK 18:02:39`〕；今日 **12/12** 满）· 实质回信 **10 封 / 9 位作者**（发出口径 10/284 ≈3.52%；IMAP 只读 INBOX **90**，`SINCE 06-Dec-2026` = **2**〔[89] Muennighoff 已记 + [90] Facebook 营销〕⇒ **0 新实质回信、0 新退信**；退信 **18**；累计 实质10+自动1+退信18+无应答32+未到期233=284 ✔）· 本轮新增 3 人（Huaishao Luo / Tianrui Li / Sepp Hochreiter）
 > **当前计数（前一 · 2026-12-06 15:0x · r356 · 15:00 时窗）**：作者 **627** 人（编号最大 **627**）· X 已核验 **236**（本轮 **+1**：`@gberta227`〔本人主页 `https://www.gedasbertasius.com/` 外链 `x.com/gberta227` + 代理抓 `x.com/gberta227` `200`，`og:title`=`Gedas Bertasius (@gberta227) on X`、bio=`Assistant Professor at UNC, previously a postdoc at Meta AI, PhD from UPenn, video understanding...` ⇒ 姓名+机构+方向三重一致〕；Mingjie Sun / Lorenzo Torresani 未定位本人 X 外链 ⇒ 记「未找到 X」，不猜）· 已发信 **283**（台账 #1–#283；本轮 **+2**：#282 Gedas Bertasius 英文正文 196 词〔TimeSformer `2102.05095`，B 轨 #662，一作 / UNC 助理教授，A 级 `gedas@cs.unc.edu`〔本人主页 mailto 明文〕，`SENT OK 15:10:02`〕· #283 Mingjie Sun 中文正文 233 汉字〔Wanda `2306.11695`，B 轨 #663，共同一作 / CMU，A 级 `mingjies@cs.cmu.edu`〔Wanda PDF 首页作者块明文〕，`SENT OK 15:10:05`〕；今日 **11/12**）· 实质回信 **10 封 / 9 位作者**（发出口径 10/283 ≈3.53%；IMAP 只读 INBOX **90**，`SINCE 06-Dec-2026` = **2**〔[89] Muennighoff 已记 + [90] Facebook 营销〕⇒ **0 新实质回信、0 新退信**；退信 **18**；累计 实质10+自动1+退信18+无应答32+未到期232=283 ✔）· 本轮新增 3 人（Gedas Bertasius / Mingjie Sun / Lorenzo Torresani）
 > **当前计数（2026-12-06 09:0x · r354 · 09:00 时窗）**：作者 **621** 人（编号最大 **621**）· X 已核验 **233**（本轮 **+3**：`@yaringal`〔本人主页 `https://www.cs.ox.ac.uk/people/yarin.gal/website/` 外链 `twitter.com/yaringal` + `x.com/yaringal` `200`，`og:title`=`Yarin (@yaringal) on X` ⇒ 双源〕；`@deviparikh`〔本人主页 `https://deviparikh.com/` 外链 `twitter.com/deviparikh` + `x.com/deviparikh` `200`，`og:title`=`Devi Parikh (@deviparikh) on X`、bio=`Co-CEO @yutori_ai ... Previously: ... Georgia Tech.` ⇒ 三重一致〕；`@DhruvBatra_`〔本人主页 `https://dhruvbatra.com/` 外链 `twitter.com/DhruvBatra_`（另 `@DhruvBatraDB` 实测 `404`）+ `x.com/DhruvBatra_` `200`、`og:title`=`Dhruv Batra (@DhruvBatra_) on X`、bio=`Co-founder & Chief Scientist @yutori_ai ... @GeorgiaTech.` ⇒ 双源〕）· 已发信 **279**（台账 #1–#279；本轮 **+2**：#278 Yarin Gal 英文正文 197 词〔Dropout as a Bayesian Approximation `1506.02142`，B 轨 #657，一作 / Oxford，A 级 `yarin@cs.ox.ac.uk`〔本人主页明文〕，`SENT OK 09:05:00`〕· #279 Devi Parikh 英文正文 198 词〔Grad-CAM `1610.02391`，B 轨 #658，共同作者 / Georgia Tech，A 级 `deviparikh.dp@gmail.com`〔本人主页 mailto 明文〕，`SENT OK 09:05:02`〕；今日 **7/12**）· 实质回信 **10 封 / 9 位作者**（发出口径 10/279 ≈3.58%；IMAP 只读 INBOX **90**，`SINCE 05-Dec-2026` = **13** 均已知〔新增 [90] 为 Facebook 营销「吉时星珠宝」〕⇒ **0 新实质回信、0 新退信**；退信 **18**；累计 实质10+自动1+退信18+无应答32+未到期218=279 ✔）· 本轮新增 3 人（Yarin Gal / Devi Parikh / Dhruv Batra）
@@ -8758,3 +8759,42 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪**（无 A 级邮箱，暂不发信） |
 | 备注 | 价值点：SELU / 自归一化 → serves **pretrain（训练稳定性）**。与 #630 Sepp Hochreiter 同组（同论文 ≤1；如发信优先 Hochreiter，已有 A 级邮箱） |
+
+### 634. Keyulu Xu
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Keyulu Xu（`语言=中文(判据=拼音姓名族属〔华人〕+ MIT)`） |
+| 机构 | **MIT CSAIL**（GIN 一作；PDF 首页机构与邮箱 `@mit.edu`） |
+| 代表论文 | **How Powerful are Graph Neural Networks?（GIN）**（`1810.00826`，B 轨 #671，一作，ICLR 2019） |
+| 邮箱 | **`keyulu@mit.edu`**（A 级：GIN PDF 首页明文，2026-12-07 实测） |
+| 主页 | 未可靠定位（本轮未抓到可确认主页，不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **已发信**（#285，中文正文 280 汉字，`SENT OK 2026-12-07 00:04:06`，未到期） |
+| 备注 | 价值点：WL 表达力 / sum 聚合 / 图级 READOUT → serves **designflow / harness / data**；同论文另有 Weihua Hu / Jure Leskovec / Stefanie Jegelka |
+
+### 635. Xiaoqi Jiao
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xiaoqi Jiao（`语言=中文(判据=拼音姓名族属〔华人〕+ 华中科技大学)`） |
+| 机构 | **华中科技大学 HUST · 武汉光电国家研究中心**（TinyBERT 共同一作 `*†`；PDF 首页机构） |
+| 代表论文 | **TinyBERT: Distilling BERT for Natural Language Understanding**（`1909.10351`，B 轨 #673，共同一作，Findings of EMNLP 2020） |
+| 邮箱 | **`jiaoxiaoqi@hust.edu.cn`**（A 级：TinyBERT PDF 首页明文 `{jiaoxiaoqi,wangfang}@hust.edu.cn`，2026-12-07 实测） |
+| 主页 | 未可靠定位（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **已发信**（#286，中文正文 259 汉字，`SENT OK 2026-12-07 00:04:07`，未到期） |
+| 备注 | 价值点：Transformer 蒸馏 / 逐层对齐 / 端侧小模型 → serves **SLM / pretrain / posttrain / data**；同论文另有 Yichun Yin / Lifeng Shang / Qun Liu（只建档不发） |
+
+### 636. Stefanie Jegelka
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Stefanie Jegelka（`语言=德文问候+英文正文(判据=德语姓名族属 + MIT〔德国出身〕)`） |
+| 机构 | **MIT**（GIN 共同作者；PDF 邮箱 `stefje@mit.edu`） |
+| 代表论文 | **How Powerful are Graph Neural Networks?（GIN）**（`1810.00826`，B 轨 #671，末位作者，ICLR 2019） |
+| 邮箱 | **`stefje@mit.edu`**（A 级：GIN PDF 首页明文，2026-12-07 实测） |
+| 主页 | 未可靠定位（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪**（与 #634 Keyulu Xu 同论文 ≤1 ⇒ 本论文不再发信） |
+| 备注 | 价值点：图表示学习 / 次模优化 / 可解释性；同论文已发一作 Xu，Jegelka 仅建档 |

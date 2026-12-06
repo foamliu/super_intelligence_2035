@@ -11187,3 +11187,48 @@
 | 与我们工作的关系 | **pretrain（主 · attention 变体 / 解码器设计）· data（次 · NMT 数据预处理口径）· posttrain（次）**：<b>动作</b>：① 设计或解读 attention 时须区分 **global/local** 与 **dot/general/concat** 打分形式，报结论要注明具体配置；② 长序列生成可考虑 **input-feeding**（回喂上一步上下文）这一实用技巧；③ 报 NMT/生成结果必须给 **BLEU + 数据预处理 / 词表 / 分词口径**，否则不可比。 |
 | 首次收录 | **2026-12-06**（r358 · 21:0x） |
 | 核验状态 | abs（arXiv API `id_list`）**`200`**（`citation_title` / `citation_author` / `citation_date` 逐字，`primary_category=cs.CL`）+ OpenAlex **`200`**（2,686；`type=preprint`，venue=arXiv，⚠️ 通行记 EMNLP 2015）+ PDF **`200`**（249,825 B **<5MB**，`%PDF-` / `%%EOF`，`pdftotext` 6,710 词可解析；PDF 首页明文 `{lmthang,hyhieu,manning}@stanford.edu`） |
+
+## 671. How Powerful are Graph Neural Networks?（GIN）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | How Powerful are Graph Neural Networks? |
+| 作者（前 3） | Keyulu Xu · Weihua Hu · Jure Leskovec（共 **4** 位：+ Stefanie Jegelka；MIT CSAIL · Stanford University；abs `citation_author` 逐字核 4 人） |
+| 年份 | **2018**（abs `published` = 2018-10-01） |
+| 会议 / 期刊 | **ICLR 2019**（学界通行记法；⚠️ OpenAlex `type=preprint`、`primary_location.source=arXiv` ⇒ 该库未标会议，此处按通行标注并保留差异） |
+| 被引数 | **4,272**（OpenAlex `10.48550/arxiv.1810.00826`，查询日 **2026-12-07**；≥500） |
+| arXiv / DOI | <https://arxiv.org/abs/1810.00826> ｜ `10.48550/arxiv.1810.00826` |
+| 一句话贡献 | 借 **Weisfeiler-Lehman 图同构检验**刻画 GNN 的表达能力：**sum 聚合 + MLP** 可达到 **1-WL** 上界，而 **mean / max** 聚合无法区分若干多重集、表达力更弱；据此给出 **GIN** 更新式 `h_v^{(k)}=MLP^{(k)}((1+ε^{(k)})h_v^{(k-1)}+Σ_{u∈N(v)}h_u^{(k-1)})` 与保持单射性的图级 **READOUT**，并在图分类/回归基准上优于当时 GNN 变体。 |
+| 与我们工作的关系 | **designflow（主 · 网表/电路图表征）· harness（次 · 图级读出头）· data/pretrain（次）**：<b>动作</b>：① 给 EDA 网表建图（节点=器件类型、边=连线）时，聚合优先用 **sum+MLP** 而非 mean/max，后者会丢多重集区分度；② 报图分类结果必须写清聚合函数与 READOUT，否则不可比；③ 若任务需区分 1-WL 不可分的结构（逻辑等价、时序路径），需评估 **k-WL / 高阶结构**，不要默认加深 GNN 就够。 |
+| 首次收录 | **2026-12-07**（r359 · 00:0x） |
+| 核验状态 | abs（arXiv API `id_list` + abs `citation_title` 双重）**`200`**（4 作者逐字，`primary_category=cs.LG`，2018-10-01）+ OpenAlex **`200`**（4,272；`type=preprint`，venue=arXiv，⚠️ 通行记 ICLR 2019）+ PDF **`200`**（819,821 B **<5MB**，`%PDF-` / `%%EOF`，`pdftotext` 10,839 词可解析；PDF 首页明文 `keyulu@mit.edu` / `weihuahu@stanford.edu` / `jure@cs.stanford.edu` / `stefje@mit.edu`）｜⚠️ r344 旧记录「1810.00826 非 GIN」经双重复核确认有误，已更正 |
+
+## 672. Tacotron: Towards End-to-End Speech Synthesis（Tacotron）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Tacotron: Towards End-to-End Speech Synthesis |
+| 作者（前 3） | Yuxuan Wang · RJ Skerry-Ryan · Daisy Stanton（共 **14** 位：+ Yonghui Wu / Ron J. Weiss / Navdeep Jaitly / Zongheng Yang / Ying Xiao / Zhifeng Chen / Samy Bengio / Quoc Le / Yannis Agiomyrgiannakis / Rob Clark / Rif A. Saurous；Google Brain · Google Inc.；abs `citation_author` 逐字核 14 人） |
+| 年份 | **2017**（abs `published` = 2017-03-29） |
+| 会议 / 期刊 | **Interspeech 2017**（OpenAlex `type=conference-paper`、`primary_location.source=Interspeech (USB)`） |
+| 被引数 | **2,795**（OpenAlex `10.48550/arxiv.1703.10135`，查询日 **2026-12-07**；≥500） |
+| arXiv / DOI | <https://arxiv.org/abs/1703.10135> ｜ `10.48550/arxiv.1703.10135` |
+| 一句话贡献 | 端到端 **TTS** 系统：字符输入经 **seq2seq + 注意力** 直接预测 **mel 频谱**，再用 **CBHG** 后处理网络与 Griffin-Lim 声码器还原波形；去掉传统 TTS 的复杂前端（文本规整 / 音素 / 时长模型），在美式英语上（平均意见分）逼近当时生产系统。 |
+| 与我们工作的关系 | **video（主 · 《论文两分钟》TTS 旁白）· pretrain/data（次 · 序列到序列与对齐）**：<b>动作</b>：① 做视频旁白（V3）选 TTS 方案时，可参考「mel 频谱中间表示 + 声码器」两段式，便于换声码器提升音质；② seq2seq+attention 的单调对齐失败（漏字/重复）是 TTS 典型失败模式，评测需专门测长句与数字；③ 报 TTS 结果须给 MOS/自然度口径与测试集，否则不可比。 |
+| 首次收录 | **2026-12-07**（r359 · 00:0x） |
+| 核验状态 | abs（arXiv API `id_list`）**`200`**（14 作者逐字，`primary_category=cs.CL`，2017-03-29；comment=`Submitted to Interspeech 2017...`）+ OpenAlex **`200`**（2,795；`type=conference-paper`，Interspeech）+ PDF **`200`**（516,185 B **<5MB**，`%PDF-` / `%%EOF`，`pdftotext` 4,075 词可解析；PDF 无明文邮箱） |
+
+## 673. TinyBERT: Distilling BERT for Natural Language Understanding（TinyBERT）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | TinyBERT: Distilling BERT for Natural Language Understanding |
+| 作者（前 3） | Xiaoqi Jiao · Yichun Yin · Lifeng Shang（共 **8** 位：+ Xin Jiang / Xiao Chen / Linlin Li / Fang Wang / Qun Liu；华中科技大学 HUST · 武汉光电国家研究中心 · 华为诺亚方舟实验室；abs `citation_author` 逐字核 8 人） |
+| 年份 | **2020**（abs `published` = 2019-09-23；v5 更新 2020-10-16） |
+| 会议 / 期刊 | **Findings of EMNLP 2020**（OpenAlex `type=conference-paper`、`source=Findings of the Association for Computational Linguistics: EMNLP`；abs comment=`Findings of EMNLP 2020`） |
+| 被引数 | **3,240**（OpenAlex `10.48550/arxiv.1909.10351`，查询日 **2026-12-07**；≥500） |
+| arXiv / DOI | <https://arxiv.org/abs/1909.10351> ｜ `10.48550/arxiv.1909.10351` |
+| 一句话贡献 | 提出 **两阶段 Transformer 蒸馏**：**通用蒸馏**（在通用语料上从 BERT-base 教师学）+ **任务特定蒸馏**（在任务数据上再学）；对学生与教师的 **embedding / hidden states / attention 矩阵** 做逐层对齐（`L_emb / L_hid / L_attn`），并用 **均匀层映射**把 4 层学生对齐 12 层教师；TinyBERT 小 **7.5×**、推理快 **9.4×**，GLUE 达 BERT-base 的 **96.8%**。 |
+| 与我们工作的关系 | **SLM（主 · 端侧小模型）· pretrain（次 · 蒸馏结构）· posttrain（次 · 低资源策略）· data（次 · 增强口径）**：<b>动作</b>：① 蒸馏小模型时优先保留 **hidden 层对齐**，attention 蒸馏可作为第二阶段增量；② 层映射（学生层↔教师层）必须写清，均匀映射不是唯一选择；③ 对代码/EDA 文本，BERT/GloVe 的「近义词替换」增强可能破坏标识符语义，需改用保留 token 的增强（如结构保持的掩码）。 |
+| 首次收录 | **2026-12-07**（r359 · 00:0x） |
+| 核验状态 | abs（arXiv API `id_list`）**`200`**（8 作者逐字，`primary_category=cs.CL`，2019-09-23；comment=`Findings of EMNLP 2020...`）+ OpenAlex **`200`**（3,240；`type=conference-paper`，Findings of EMNLP）+ PDF **`200`**（1,262,616 B **<5MB**，`%PDF-` / `%%EOF`，`pdftotext` 7,878 词可解析；PDF 首页明文 `{jiaoxiaoqi,wangfang}@hust.edu.cn` 等） |

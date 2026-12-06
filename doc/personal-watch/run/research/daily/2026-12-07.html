@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>论文观察日报 · 2026-12-07 · research 线</title>
+<style>
+  :root { --primary:#0b3d6e; --accent:#1f6feb; --bg:#f6f8fa; --card:#fff; --border:#d0d7de; --text:#1f2328; --muted:#59636e; --ok:#1a7f37; --warn:#9a6700; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+         color:var(--text); background:var(--bg); line-height:1.72; font-size:15px; }
+  .wrap { max-width:980px; margin:0 auto; padding:30px 20px 80px; }
+  header.hero { background:linear-gradient(135deg,#0b3d6e 0%,#1f6feb 100%); color:#fff; border-radius:14px;
+                padding:26px 30px; margin-bottom:20px; box-shadow:0 8px 24px rgba(11,61,110,.18); }
+  header.hero h1 { margin:0 0 7px; font-size:24px; }
+  header.hero .sub { font-size:14px; opacity:.95; }
+  header.hero .meta { margin-top:10px; font-size:13px; opacity:.92; }
+  .note { background:#fff8ef; border:1px solid #f0d9b5; border-left:4px solid #9a6700; border-radius:8px;
+          padding:10px 16px; font-size:13px; color:#6a4a00; margin-bottom:18px; }
+  h3.sec { color:var(--primary); border-bottom:2px solid #d8e3ef; padding-bottom:6px; margin:30px 0 16px; font-size:18px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px 20px; margin:14px 0;
+          box-shadow:0 1px 3px rgba(0,0,0,.04); }
+  .card h2 { font-size:16.5px; margin:0 0 10px; color:var(--primary); line-height:1.5; }
+  table.kv { border-collapse:collapse; width:100%; font-size:14px; }
+  table.kv th, table.kv td { border:1px solid var(--border); padding:8px 11px; text-align:left; vertical-align:top; }
+  table.kv th { width:112px; background:#eef3f8; color:var(--primary); font-weight:600; white-space:nowrap; }
+  table.lines { border-collapse:collapse; width:100%; font-size:14px; }
+  table.lines th, table.lines td { border:1px solid var(--border); padding:8px 11px; text-align:left; vertical-align:top; }
+  table.lines th { background:#eef3f8; color:var(--primary); font-weight:600; }
+  a { color:var(--accent); text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  .tag { display:inline-block; padding:1px 8px; border-radius:999px; font-size:12.5px; background:#e8f0fe; color:#1a4d8f; }
+  .tag.sci { background:#eef7ee; color:#1a7f37; }
+  ul { margin:8px 0 4px 20px; padding:0; }
+  li { margin:4px 0; }
+  .small { font-size:13.5px; color:var(--muted); }
+  code { background:#f0f3f6; padding:1px 5px; border-radius:4px; font-size:13px; }
+  footer { margin-top:36px; padding-top:14px; border-top:1px solid var(--border); color:var(--muted); font-size:12.5px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <h1>论文观察日报 · 2026-12-07</h1>
+  <div class="sub">🌅 早报 · 00:00 时窗 · 今日进度 <b>5 / 5</b>（A 轨一次收录 5 篇）· 数据源 arXiv</div>
+  <div class="meta">更新：2026-12-07 00:0x CST（r359）｜ 双轨：A 最新论文 50%（今日 5/5）· B 经典论文 50%（B 累计 673）｜ 作者网 636（X 236）｜ 作者信 286（累计，今日 2/12）</div>
+</header>
+
+<div class="note">
+  <b>免责</b>：推荐 = <b>待读线索，非结论</b>；所有数字均为<b>论文作者自报、本线未复现</b>。标题照抄英文原题（不改写/不翻译），摘要为自写中文一句话。
+  本期 5 篇均经 arXiv API <code>200</code> + <code>application/atom+xml</code> + 真实 <code>published</code> 校验；abs 5/5 <code>200</code>，PDF 5/5 <code>200</code>（<code>%PDF-</code> / <code>%%EOF</code> / <code>pdftotext</code> 已核）。
+  ⚠️ 最近公告批 <code>published</code> 上界 = <code>2026-12-03T18:59Z</code>；本期为最近公告批 <code>≤120h</code>，实际首提日期逐条标注（2026-12-01～12-03），非超窗。
+  去重：与 <code>SEEN.md</code> / <code>papers.jsonl</code> / 近 7 天 <code>daily/</code> 比对，5 个 arXiv ID 均 <b>0 命中</b>。
+  本期 5 篇均为<b>借鉴</b>类；<b>news_ready 0 条 / voice_ready 0 条</b>（无大众向一手事件点，不硬凑）。
+</div>
+
+<h3 class="sec">A 轨 · 今日推荐（5 / 5）</h3>
+
+<div class="card">
+  <h2>1. Anchor: Amortized KV-Cache Compaction for Procedural Skills</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>针对 LLM agent 加载长流程技能（工具 schema + 调用说明）占用大量上下文的问题，提出 <b>ANCHOR</b>：用 on-policy 蒸馏训练 emitter 网络输出压缩 KV 前缀，并以<b>低权重重建目标</b>『锚住』已存知识，避免顺序训练中第二阶段抹掉第一阶段（<b>anchoring effect</b>）；同时提出 <b>DomainBench</b>（100 个流程技能、716 题，按工具名 / 参数键 / 参数值三级评分），4× 压缩下在两个主干上恢复 <b>65.1% / 58.9%</b> 的全上下文工具调用保真度，四个基线为 <b>5.5–45.0%</b>。</td></tr>
+    <tr><th>作者/机构</th><td>Weixing Wang, Kexin Wang, Benjamin Bergner, et al.（共 8 位；Amazon · Hasso Plattner Institute · University of Potsdam）</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-01（v1）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.AI</code> · <span class="tag">借鉴</span> · agent harness</td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.02283">arxiv.org/abs/2612.02283</a></td></tr>
+    <tr><th>推荐理由</th><td>直接服务 <b>harness / posttrain / pretrain</b>：① 把「技能压缩后还能不能正确调工具」拆成 <b>tool name / argument keys / argument values</b> 三级指标，可作为我们 harness 的附加评测口径（不只 Pass/Fail）；② 揭示「先重建、后指令微调」会互相擦除（anchoring effect），提示多阶段训练要保留低权重辅助目标；③ DomainBench 的 100 技能 × 716 题构造法可迁移到 EDA/工具调用数据。⚠️ 数字为作者自报，未复现。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>2. ProgramGen: Scalable Environment Construction for Long-Horizon Coding Agents</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>把真实代码仓库自动改造成<b>长程编程 agent 的训练环境</b>：<b>forward</b> 模式按规格实现仓库、<b>reverse</b> 模式在不看源码下重实现并由生成的测试判分；三步『建仓库 → 出题 → 验证』且<b>只重生成失败部分</b>以控成本。用 <b>2,585 条轨迹</b>把 Qwen3.8-27B 的 NL2Repo 从 <b>39.3%→46.6%</b>、ProgramBench <b>48.0%→61.0%</b>，并迁移到 DeepSWE <b>41.6%→60.2%</b>、Terminal-Bench 2.1 <b>60.7%→70.8%</b>、SWE-bench Pro V2 Hard <b>76.5%→84.3%</b>；开源任务 / 轨迹 / 模型 / 代码。</td></tr>
+    <tr><th>作者/机构</th><td>Conghao Xiong, Chaofan Tao, Jierun Chen, et al.（共 12 位；The Chinese University of Hong Kong · Huawei · NTU · HKUST）</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-02（v1）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.SE</code> · <span class="tag">借鉴</span> · agent harness</td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.03336">arxiv.org/abs/2612.03336</a></td></tr>
+    <tr><th>推荐理由</th><td>服务 <b>harness / designflow / zhulong</b>：① forward/reverse 双模式 + 仓库真实测试判分，是「长程 code agent 环境」的可复用构造法，可给 designflow 造题提供 <b>环境而非题面</b> 的思路；② 只重生成验证失败片段，直接降低造环境成本；③ 多基准迁移提示 zhulong 体温计可增测「forward/reverse 双模式」稳定性。⚠️ 不因它 `fail` 而降级我们自己的题；判分仍以真实产物为准。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>3. From Visual Questions to Execution: Learning Embodied Agents via Evidence-Grounded Agentic Post-Training</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>提出 <b>EviPilot</b>：让具身 VLM agent 在<b>持久 Python 工作区</b>里组合视觉工具、检查返回证据并据此决定下一步动作；训练 = 冷启动 SFT + 以<b>可验证答案奖励</b>驱动的 agentic RL，视觉输入固定但推理过程可交互。静态视觉问答训练即可迁移到 VIGIL / EmbodiedBench 的闭环执行，<b>无需针对环境再训练</b>（报告 harness +9.3～20.3 pts、训练再 +9.4～11.0 pts 量级增益）。</td></tr>
+    <tr><th>作者/机构</th><td>Zhe Hu, Rui Jiang, Ying Chen, et al.（共 10 位；The Hong Kong Polytechnic University · XPENG Robotics）</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-03（v1）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.RO</code> · <span class="tag">借鉴</span> · 多模态 / agent harness</td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.05163">arxiv.org/abs/2612.05163</a></td></tr>
+    <tr><th>推荐理由</th><td>服务 <b>vision / posttrain / harness</b>：① 「固定图像 + code harness 组合视觉工具 + 证据回看」范式，可直接映射到 vision 线的波形图/截图理解（WaveView），测「看图 + 调工具」的增益；② 用<b>可验证答案奖励</b>做 agentic RL，符合我们「真实环境 rollout + 可验证奖励」的口径；③ 强调反作弊式「证据落地」，可借鉴到 cheat-rate 检测。⚠️ 具身场景与 EDA 不同，迁移前需重测。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>4. Route-then-Refine: Decoupling Routing from Adaptation for Few-Shot Continual Learning of Vision-Language Models</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>研究 VLM（如 CLIP）的小样本持续学习，发现『<b>路由</b>（选任务模块）』与『<b>识别</b>（任务内分类）』可解耦：<b>适配视觉表征提升识别，但冻结表征的路由与适配后一样准</b>；据此提出先路由、再在选中模块内<b>重拟合分类器</b>，减少适配带来的路由漂移。</td></tr>
+    <tr><th>作者/机构</th><td>Sungho Jeon, Myeongjae Jeon（POSTECH）</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-02（v1）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.CV</code> · <span class="tag">借鉴</span> · SLM / 持续学习</td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.03260">arxiv.org/abs/2612.03260</a></td></tr>
+    <tr><th>推荐理由</th><td>服务 <b>vision / posttrain / SLM</b>：① 持续学习/多任务适配时，<b>先冻结 backbone 做任务路由、再对选中模块做适配与分类器重拟合</b>，可避免「适配后路由变差」；② 与我们 vision 线多任务（波形/截图/表格）适配直接相关；③ 提示评测要分开报 routing accuracy 与 within-task recognition，别混成一个总分。⚠️ 结论为 CLIP 类模型自报，未在 2B VLM 上复现。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>5. The Cross-Entropy Gap: Scaling Laws for Sign Descent and Gradient Descent</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>在 <b>Zipf 词频</b>的线性 bigram 模型上分析交叉熵损失下的<b>梯度下降 vs 符号下降</b>（Adam 的简化形式），用『梯度流 → 指数流』两步归约得到闭式轨迹；证明达到相对误差 ε 所需迭代数：梯度下降约 <b>d²</b>，符号下降对词表规模 d <b>仅对数依赖</b>，解释 Adam 在重尾语言数据上的优势，并在合成数据与 OpenWebText 上验证。</td></tr>
+    <tr><th>作者/机构</th><td>Adélie Benhaim, Francis Bach, Frederik Kunstner（INRIA · École Normale Supérieure / PSL · École Polytechnique）</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-01（v1）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.LG</code> · <span class="tag">借鉴</span> · 优化理论 / 规模律</td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.02334">arxiv.org/abs/2612.02334</a></td></tr>
+    <tr><th>推荐理由</th><td>服务 <b>pretrain / zhulong</b>：① 给出「为什么 sign-like（Adam）在重尾 token 分布上优于 GD」的可检验预测，可用作训练诊断：按 token 频次分桶记录 loss 下降速度，验证低频桶是否是 SGD 落后的主因；② 为调整优化器/学习率调度提供理论依据，而非盲试；③ 可设计小规模对照实验（同数据同步数 Adam vs SGD）观察 cross-entropy gap。⚠️ 结论限于线性 bigram 模型，非直接等价于大模型行为。</td></tr>
+  </table>
+</div>
+
+<h3 class="sec">对各线的可执行建议（6 线 · 无建议显式写「无」）</h3>
+<table class="lines">
+  <tr><th>线</th><th>可执行建议（命令 / 实验设计 / 预注册判据）</th></tr>
+  <tr><td><b>pretrain</b></td><td>据 Cross-Entropy Gap（<code>2612.02334</code>）：在小模型上做 <b>Adam vs SGD</b> 同数据同步数对照，按 token 频次分桶（如 top-1k / 1k–10k / 长尾）记录 cross-entropy 下降速度，<b>预注册判据</b>＝「低频桶 loss gap 显著大于高频桶」则支持重尾解释；同时检查 WSD 的 decay 阶段 sign-like 更新是否比 GD 更稳（记录 grad-norm 与 loss 抖动）。</td></tr>
+  <tr><td><b>vision</b></td><td>① 据 EviPilot（<code>2612.05163</code>）：给 WaveView 子集加一个「<b>固定图像 + Python 工具工作区 + 证据回看</b>」harness，测同一 VLM 在有/无 code harness 下的增益（唯一变量=harness），并逐题扫 trace 报 cheat rate；② 据 Route-then-Refine（<code>2612.03260</code>）：多任务适配时<b>先冻结 backbone 做 routing、再对选中任务适配并重拟合分类器</b>，分报 routing accuracy 与 within-task accuracy。判据：routing 不因适配下降，within-task 提升。</td></tr>
+  <tr><td><b>harness</b></td><td>据 Anchor（<code>2612.02283</code>）：给工具调用评测加<b>三级保真度</b>——tool name / argument keys / argument values，分别报分；并测「full-context vs compacted（4×）」两条臂，记录 anchoring effect（先重建后指令微调是否擦除知识）。预注册判据：三级指标须同向变动，否则说明总分掩盖了参数值错误。</td></tr>
+  <tr><td><b>data</b></td><td>据 TinyBERT（<code>1909.10351</code>）：代码/EDA 文本<b>禁用近义词替换式增强</b>（会破坏标识符语义），改用结构保持的掩码（只掩非标识符 token）并做 A/B；同时参考 Anchor 的 DomainBench 三级粒度（tool/arg key/arg value）设计工具调用数据的标注 schema。</td></tr>
+  <tr><td><b>zhulong</b></td><td>据 ProgramGen（<code>2612.03336</code>）：体温计轮在固定 <code>repo_commit</code> 下可增测 <b>forward / reverse 双模式</b> 的稳定性（同 repo、同 harness），并把 pass-rate 与「只重生成失败片段」前后的环境成本一并记账；⚠️ 新增指标单列，不改现有 3-run CLEAN 口径。</td></tr>
+  <tr><td><b>designflow</b></td><td>据 GIN（<code>1810.00826</code>）：给 EDA 网表类题建图时（节点=器件、边=连线）聚合用 <b>sum+MLP</b>、READOUT 保持单射性；若题需区分逻辑等价/时序路径，先评估 <b>k-WL</b> 是否必要，别默认加深 GNN 就够。造题仍以真实产物判分，<b>不因被测系统 fail 而降级看图题为文本题</b>。</td></tr>
+</table>
+
+<h3 class="sec">B 轨 · 本轮经典论文（+3 · 累计 673）</h3>
+<div class="card">
+  <ul>
+    <li><b>#671 How Powerful are Graph Neural Networks?（GIN）</b> · Keyulu Xu et al. · <b>4,272</b> 被引 · <a href="https://arxiv.org/abs/1810.00826">1810.00826</a> —— WL 表达力 / sum 聚合 / 图级 READOUT；serves designflow / harness / data。</li>
+    <li><b>#672 Tacotron: Towards End-to-End Speech Synthesis</b> · Yuxuan Wang et al. · <b>2,795</b> 被引 · <a href="https://arxiv.org/abs/1703.10135">1703.10135</a> —— seq2seq+注意力直接预测 mel 频谱；serves video（TTS 旁白）/ data。</li>
+    <li><b>#673 TinyBERT: Distilling BERT for Natural Language Understanding</b> · Xiaoqi Jiao et al. · <b>3,240</b> 被引 · <a href="https://arxiv.org/abs/1909.10351">1909.10351</a> —— 两阶段 Transformer 蒸馏 + emb/hid/attn 逐层对齐 + 4→12 均匀层映射；serves SLM / pretrain / posttrain / data。</li>
+  </ul>
+  <p class="small">核验：abs（arXiv API <code>id_list</code>）3/3 <code>200</code> · OpenAlex 3/3 <code>200</code> · PDF 3/3 <code>200</code>（<code>%PDF-</code> / <code>%%EOF</code> / <code>pdftotext</code> 可解析，均 &lt;5MB）；3 个 ID 与标题条目级查重 0 命中。⚠️ 纠错：r344 旧记录「<code>1810.00826</code> 非 GIN」经 abs <code>citation_title</code> + API <code>id_list</code> 双重复核为<b>误记</b>，真 ID 即 1810.00826。</p>
+</div>
+
+<h3 class="sec">附录 · 本轮检索式与去重（可核验）</h3>
+<div class="card">
+  <p class="small">
+  取数：<code>research/arxiv_fetch.py --fetch --json --seen research/SEEN.md</code>，15 条查询（§1 关注领域：LLM / SLM / 多模态 / agent harness / 邻域），窗口 <code>120h</code>（周末批），全部查询 <code>HTTP 200</code> + <code>application/atom+xml</code>。<br>
+  <code>n_queries=15</code> · <code>n_kept=232</code> · <code>n_dropped=341</code>（含 <code>already in SEEN</code> 与 <code>stale &gt;120h</code>）。<br>
+  本期 5 篇：<code>2612.02283</code>（cs.AI，2026-12-01）/ <code>2612.03336</code>（cs.SE，2026-12-02）/ <code>2612.05163</code>（cs.RO，2026-12-03）/ <code>2612.03260</code>（cs.CV，2026-12-02）/ <code>2612.02334</code>（cs.LG，2026-12-01）。<br>
+  去重：5 个 ID 均不在 <code>SEEN.md</code> / <code>papers.jsonl</code> / 近 7 天 <code>daily/*.html</code>（比对结果 0 命中）。<br>
+  回信核验（IMAP 只读）：INBOX <b>87</b>，<code>SINCE 05-Dec-2026</code> = <b>13</b>，均已知（[86] Muennighoff 回信 + 营销 / GitHub CI / 账单）⇒ <b>0 新实质回信 / 0 新退信</b>；累计实质 10 信 / 9 人 ≈ 3.50%（10/286）。<br>
+  作者信：本轮 +2（#285 Keyulu Xu 中文 280 汉字 · #286 Xiaoqi Jiao 中文 259 汉字）；今日 2/12。
+  </p>
+</div>
+
+<footer>
+  research 线 · <code>research/daily/2026-12-07.html</code> · 自包含单文件 · 离线可开 · 推荐 = 待读线索，非结论。
+</footer>
+
+</div>
+</body>
+</html>

@@ -5784,3 +5784,8 @@
 | 2026-12-06 | 2612.00514 | LFM3 Technical Report | cs.LG | 收录 |
 | 2026-12-06 | 2612.06258 | PLAIDEval: A Prompt-Level Axis-controlled Instruction Dataset for Instruction Following with Uniform Evaluation Verifiers | cs.CL | 收录 |
 | 2026-12-06 | 2612.06137 | Signals, Not Verdicts: Stateful Runtime Protection for Tool-Using Agents | cs.CR | 收录 |
+| 2026-12-07 | 2612.02283 | Anchor: Amortized KV-Cache Compaction for Procedural Skills | cs.AI | 收录 |
+| 2026-12-07 | 2612.03336 | ProgramGen: Scalable Environment Construction for Long-Horizon Coding Agents | cs.SE | 收录 |
+| 2026-12-07 | 2612.05163 | From Visual Questions to Execution: Learning Embodied Agents via Evidence-Grounded Agentic Post-Training | cs.RO | 收录 |
+| 2026-12-07 | 2612.03260 | Route-then-Refine: Decoupling Routing from Adaptation for Few-Shot Continual Learning of Vision-Language Models | cs.CV | 收录 |
+| 2026-12-07 | 2612.02334 | The Cross-Entropy Gap: Scaling Laws for Sign Descent and Gradient Descent | cs.LG | 收录 |
