@@ -1,5 +1,11 @@
 WAITING: 1
 
+> 🚀 wake#2177 2026-12-07 02:50 · **🔵 P3 eval run2 81/120 全[ok]·server healthy·ETA~03:54**：
+> PID984110(eval·94min)+PID984301(VQA :30007·94min)·GPU6=4919MiB·36%util·HTTP 200·~24s/题·log 活跃。
+> **P3 run1**：65.83%(79/120) L1=74.36%/L2=65.85%/L3=57.50%。
+> **run2 进度**：81/120 全部[ok]·0 ERR·0 FAIL。剩余 (120-81)+120=159题×24s≈64min→~03:54。
+> **下一步**：3run 完成 → summary + McNemar A/B(P0 vs P3) → 报告追加 §5 P3 节 → commit。**WAITING: 1**。
+
 > 🚀 wake#2176 2026-12-07 02:47 · **🔵 P3 eval run2 68/120 全[ok]·server healthy·ETA~04:00**：
 > PID984110(eval·91min)+PID984301(VQA :30007·91min)·GPU6=4919MiB·36%util·HTTP 200·~24s/题·log 活跃(315→316/30s)。
 > **P3 run1**：65.83%(79/120) L1=74.36%/L2=65.85%/L3=57.50%。
