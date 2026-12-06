@@ -17,24 +17,24 @@
 
 **结论**: 5 条全绿 → 自动转长跑。
 
-## 3. 当前状态（07:00 快照）
+## 3. 当前状态（07:07 快照）
 
 | 项 | 值 |
 |:--|:--|
-| iter | 404790（790 步已跑） |
-| step avg | 7.75s（master last 5: 7610/7630/7820/7870/7720 ms） |
-| TFLOP/s/GPU | 922-960 |
-| GPU 利用率 | .12 8卡 87-100% / .29 8卡 98-100% / ~75GB |
-| loss | 1.459-1.466（稳定） |
-| grad norm | 0.064-0.072（稳定） |
-| LR | 3.95e-4（warmup 395/2000） |
-| AnonPages | .12=972GB / .29≈973GB |
-| MemAvailable | .12=864GB / .29=1035GB |
-| Cached | .12=440GB（kernel 动态回收中） |
-| 0 NaN / 0 skip | ✅（790 iters 全 clean，grep count=80） |
-| ckpt | 404000（next save=406000，ETA ~09:20，~1210 步） |
+| iter | 404880（880 步已跑） |
+| step avg | 7.69s（master last 5: 7630/7690/7750/7660/7720 ms） |
+| TFLOP/s/GPU | 909-960 |
+| GPU 利用率 | .12 8卡 100% / .29 8卡 97-100% / ~75GB |
+| loss | 1.445-1.469（稳定） |
+| grad norm | 0.065-0.075（稳定） |
+| LR | 4.40e-4（warmup 440/2000） |
+| AnonPages | .12=978GB / .29=979GB |
+| MemAvailable | .12=854GB / .29=1030GB |
+| Cached | .12=462GB |
+| 0 NaN / 0 skip | ✅（880 iters 全 clean·grep -cE 'nan iterations: +[1-9]'=0） |
+| ckpt | 404000（next save=406000，ETA ~09:30，~1120 步） |
 | L1 eval | 410000（ETA ~13:00） |
-| 内存增速 | .12: Anon 06:49=924→07:00=972GB（+48GB/11min·burst）·但 Cached 同步回收（440GB）·MemAvail 不降反升（825→864GB）·系统动态平衡 · OOM ETA ~14:00（远过 08:30） |
+| 内存增速 | .12: Anon 07:01=978→07:07=978GB（6min 零增长·burst 已收）·MemAvail 855→854GB（微降 1GB）·系统动态平衡 · OOM ETA ~14:00（远过 08:30） |
 
 ## 4. 修复内容
 
@@ -62,5 +62,5 @@
 
 1. **内存泄漏**: 需排查 pymalloc 增长根因（PyTorch allocator fragmentation / DataLoader worker COW / 其他）。可尝试 `PYTORCH_NO_CUDA_MEMORY_CACHING=0` + `MALLOC_TRIM_THRESHOLD_` 调优，或减少 `BAIZE_NUM_WORKERS`。
 2. **step 7.4s 目标**: 当前 7.65s，与历史一致。如需进一步优化，考虑 TE v2.19 + mixed FP8（P2-TE19，此前 BLOCKED，需用户批准）。
-3. **ckpt 406000**: 预计 ~09:20 落盘，可用于 L1 评测。
+3. **ckpt 406000**: 预计 ~09:30 落盘，可用于 L1 评测。
 4. **OOM 应急**: 如 OOM 崩溃，不重启，记录 iter/PID/GPU 状态，等用户到岗决定。
