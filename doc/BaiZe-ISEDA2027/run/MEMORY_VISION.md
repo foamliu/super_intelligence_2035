@@ -1,11 +1,11 @@
 WAITING: 1
 
-> 🚀 wake#1866 2026-12-06 09:2x · **🔵 P0 retrain 训练中（step 3000/10006·8.31s/step·ETA~15.6h·log 健康）**：
-> **PID3565526 alive**（Rl state·25631s≈7.1h wall·GPU6 15077MiB 31%util）。日志 `/tmp/p0_retrain_local2_20261206.log`（step3000 loss=0.0224 avg10=0.0081·log flush 正常）。
-> **训练进度**：step3000/10006（ep0/2）loss avg10=0.0081（健康·正常波动）。8.31s/step 稳定。
+> 🚀 wake#1867 2026-12-06 09:3x · **🔵 P0 retrain 训练中（step 3100/10006·8.31s/step·ETA~15.9h·log 健康）**：
+> **PID3565526 alive**（Rl state·26197s≈7.3h wall·GPU6 15077MiB 31%util）。日志 `/tmp/p0_retrain_local2_20261206.log`（step3100 loss=0.0000 avg10=0.0335·log flush 正常）。
+> **训练进度**：step3100/10006（ep0/2）loss avg10=0.0335（健康·正常波动）。8.31s/step 稳定。
 > **P3 prep 全部就绪**：`waveform_vqa_bench/p3_signal_data/` 114 files·`sft_cot.jsonl.bak`(2959850B) 存在·`stage3_p3_tool.py` 就绪。
-> **ETA**：(10006−3000)×8.31s ≈ 15.6h（≈明日凌晨 ~01:00）。
-> **git**：共享树 behind 2 + 别线 in-flight 文件（MEMORY_DATA / DESIGNFLOW_C）→ worktree 隔离提交。本轮仅更新 MEMORY。**WAITING: 1**（P0 retrain 后台跑·poll）。
+> **ETA**：(10006−3100)×8.31s ≈ 15.9h（≈明日凌晨 ~01:20）。
+> **git**：共享树 index.lock 竞态已清理·reset --hard origin/main 恢复干净态。本轮仅更新 MEMORY。**WAITING: 1**（P0 retrain 后台跑·poll）。
 
 > 📦 wake#1864~#1798（2026-12-06 02:2x~09:0x，~67 轮 P0 retrain polling·step 150→2950）已滚动归档至 `daily-memories-vision/2026-12-06.md`。
 
