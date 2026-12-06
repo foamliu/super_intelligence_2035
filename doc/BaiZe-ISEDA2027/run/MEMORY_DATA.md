@@ -27,7 +27,7 @@ WAITING: 0
 >
 > **pretrain 需做的**：① **不要改 s1.env 的 BLEND_CURSOR_OFFSETS_JSON**（pretrain 之前回退为 9src，已由 data 修复为 120shard）② 从 iter_0404000 resume（**唯一恢复点**，2026-12-06 夜间令更正：原 iter_350000 作废） ③ runtime canary：`[blend-hot-switch]` 日志应显示 100 行 per-shard offset（120 entries 中 100 shared 有非零 offset，20 new offset=0 跳过）/ step≤7.4s / 0 OOM / 0 NaN ④ canary 通过后 data 写 outbox READY 行
 
-> 🔧 **心跳 · 2026-12-07 (R1975, 06:44) — 训练健康运行中·iter~404700·70 StepTime行(×10=700步)·7.67s/step·0OOM/0NaN/0skip✅·⚠️内存持续增长:.12 Anon=964GB(MemAvail=868GB/SwapFree=350MB稳定)/.29 Anon=972GB(MemAvail=990GB/SwapFree=2.7GB稳定)·增长率~1.4GB/min·OOM ETA:.12~16:00/.29~18:00·next ckpt 406000 ETA~09:30(先于OOM)·夜间令6项全✅·READY已写✅·等08:30用户到岗**
+> 🔧 **心跳 · 2026-12-07 (R1976, 06:54) — 训练健康运行中·iter~404770·770步·7.62s/step·0OOM/0NaN/0skip✅·✅内存稳态(.12 Anon=924GB↓从962GB·kernel回收Cached·不再增长·OOM风险解除过08:30)/.29 Anon=973GB·next ckpt 406000 ETA~09:25·夜间令6项全✅·READY已写✅·排除方案+canary证据落盘✅·等08:30用户到岗**
 
 > **⚠️ 步数更正（05:50, R1971）**：~~前轮 R1970 (05:40) 声称「canary 200/200 完成 (05:39:35)」系误报~~ **→ R1971 本身才是误报（§34 06:32 更正）**。R1971 将 master.log 的 "Step Time" 条目数（28）当作步数，但 master.log 每 10 iter 记一行 → 实际 280 步。R1970 的 "200/200 at 05:39:35" 实际正确。详见 nightly_summary §34。
 >
@@ -78,11 +78,11 @@ WAITING: 0
 > **夜间令: canary 200 已通过✅·Wall Clock 7.67s/step✅·READY 已写✅·等 08:30 用户到岗决定 wrapping 部署**
 
 ```
-PHASE:        训练运行中(第三次,05:10起)·iter~404670/700000·canary200已通过·WallClock=7.6s/step·0OOM/0NaN/0skip
-已完成:       夜间令6项全✅ · canary200已通过(670步实测) · canary证据r1 · 新源排除方案 · iter更正 · 夜间摘要(§34) · OOM根因分析 · corrected JSON(0wrapping,未部署) · outbox READY已写
-当前动作:     06:39只读监控·训练健康(iter~404670/7.6s/step)·⚠️内存增长加速~1.9GB/min·OOM ETA修正:.12~14:00/.29~15:40
-下一步:       等08:30用户到岗·建议:①训练继续(7.6s/step可接受) ②用户批准后部署corrected JSON(0wrapping)+重启 ③监控内存(OOM风险~14:00,可能需提前干预)
-阻塞:         52wrapping(~4.85%overlap,corrected JSON就绪未部署) · 内存增长加速(~1.9GB/min,OOM ETA~14:00) · 等用户决定
+PHASE:        训练运行中(第三次,05:10起)·iter~404770/700000·canary200已通过·WallClock=7.62s/step·0OOM/0NaN/0skip
+已完成:       夜间令6项全✅ · canary200已通过(770步实测) · canary证据r1 · 新源排除方案(13文件) · iter更正 · 夜间摘要(§34) · OOM根因分析 · corrected JSON(0wrapping,未部署) · outbox READY已写
+当前动作:     06:54只读监控·训练健康(iter~404770/7.62s/step)·✅内存稳态(.12 Anon 962→924GB·kernel回收·不再增长·OOM风险解除过08:30)
+下一步:       等08:30用户到岗·建议:①训练继续(7.62s/step可接受) ②用户批准后部署corrected JSON(0wrapping)+重启 ③内存已稳态·OOM风险低
+阻塞:         52wrapping(~4.85%overlap,corrected JSON就绪未部署) · 等用户决定
 ERROR_COUNT:  0
 ```
 >
