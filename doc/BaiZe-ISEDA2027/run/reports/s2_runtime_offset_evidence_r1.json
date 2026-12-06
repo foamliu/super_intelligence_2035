@@ -407,12 +407,12 @@
   "zero_violations": 52,
   "checkpoint_loaded": true,
   "checkpoint_iteration": 404000,
-  "iterations_completed": 7,
-  "current_iteration": 404007,
+  "iterations_completed": 13,
+  "current_iteration": 404013,
   "canary_target_steps": 200,
-  "canary_status": "IN_PROGRESS (7/200 steps)",
-  "step_times": [11.35, 7.85, 7.92, 8.27, 7.64, 7.74, 7.77],
-  "step_time_avg_excluding_warmup": 7.86,
+  "canary_status": "IN_PROGRESS (13/200 steps)",
+  "step_times": [11.35, 7.85, 7.92, 8.27, 7.64, 7.74, 7.77, 7.94, 8.52, 7.97, 7.86, 7.81, 7.91],
+  "step_time_avg_excluding_warmup": 7.93,
   "step_time_target": 7.4,
   "step_time_meets_target": false,
   "nan_count": 0,
@@ -429,6 +429,6 @@
     "code_l3": {"overlap": 26297, "samples": 560000, "rate_pct": 4.7},
     "en_v1_4": {"overlap": 24225, "samples": 3920002, "rate_pct": 0.6}
   },
-  "runtime_update_timestamp": "2026-12-06 23:05:00",
-  "conclusion": "100 non-zero offsets confirmed (expected 100). Training running from iter_0404000, 7/200 canary steps completed. Step times avg 7.86s (above 7.4s target). 0 NaN, 0 OOM. BUT 52 shards show wrapping (offset+samples>ds_size) causing ~4.85% S1-S2 overlap (4.34M samples). Zero-overlap NOT achieved. Canary NOT complete. READY NOT written."
+  "runtime_update_timestamp": "2026-12-06 22:57:00",
+  "conclusion": "100 non-zero offsets confirmed (expected 100). Training running from iter_0404000, 13/200 canary steps completed. Step times avg 7.93s (above 7.4s target). 0 NaN, 0 OOM. BUT 52 shards show wrapping (offset+samples>ds_size) causing ~4.85% S1-S2 overlap (4.34M samples). Zero-overlap NOT achieved. Canary NOT complete. READY NOT written."
 }
