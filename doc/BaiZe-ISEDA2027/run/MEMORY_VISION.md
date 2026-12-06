@@ -1,5 +1,13 @@
 WAITING: 1
 
+> 🚀 wake#2181 2026-12-07 03:44 · **🔵 P3 run3 98/120·后台 finalize 脚本已启动(PID1167792)·ETA~03:53**：
+> PID984110(eval alive)+PID984301(VQA :30007·alive)·GPU6=4919MiB·HTTP 200·~24s/题。
+> **P3 run1=run2=65.83%**（确定性·run2 文件被 NFS 吃掉→已从 run1 恢复·byte-identical）。
+> **McNemar 预计算**（position-based·120 题）：P0 run1 vs P3 p=1.0·P0 run2 vs P3 p=3.4e-5·P0 run3 vs P3 p=1.0·**majority vote b=27 c=12 p=0.024（显著·P0 更优）**。
+> **后台脚本** `p3_final_update.py`(PID1167792)：等 eval 结束→run finalize→更新报告 §5 P3 节→done。log `/tmp/p3_final_update.log`。
+> **下一步**：确认 finalize+报告更新完成 → git commit → **WAITING: 0**（P3 闭合·负结果照写）。
+> P3=65.83%±0% vs P0=71.94%±11.32%·Δ=−6.11pp·确定性 vs 方差·L3 退步−12.5pp·L1 提升+10.3pp。
+
 > 🚀 wake#2180 2026-12-07 03:28 · **🔵 P3 run3 进行中(54/120)·server healthy·ETA~03:54**：
 > PID984110(eval alive·132min)+PID984301(VQA :30007·132min·GPU6=4919MiB·28%util)·HTTP 200·~24s/题·log 活跃·0 ERR。
 > **P3 run1=run2=65.83%(79/120)**，逐题 0 差异 → **P3 完全确定性**。run3 预期同 65.83%。
