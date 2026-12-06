@@ -1,4 +1,6 @@
-WAITING: 0 — **🛑 S2 训练已停止（用户令 2026-12-06 18:30）· S1/S2 重叠=52.2% ⇒ S2 训练无必要 · 停止时刻=18:26:34 · 最后 iter=405800 · torchrun PID3425736 收 SIGTERM(15) 正常退出 · train.sh PID3412460 已退出 · .12 8卡 0%/0MiB · .29 8卡 0%/0MiB · 两机 pgrep 无 train.sh/torchrun · ckpt iter_0404000 保留(不删) · 日志/tb/配置快照全保留 · 不重启：等 data 交付零重叠 S2 数据后从 iter_350000 起跑新 S2 · 350k→405k 段在重叠数据上训的作废 · 404k ckpt 仅归档**
+WAITING: 0 — **🟢 data 线已交付零重叠 S2（outbox 19:00 · overlap=0.00%）· 正在从 iter_350000 起跑新 S2 · 新数据口径: TSV=configs/blend_s2_preblend.tsv(9src/120shard/web40/code40/math20) · cursor_offsets=data/blendswitch/cursor_offsets_350k_9src.json · audit=reports/s2_overlap_audit_r2.json(0.00%,416764 docs sampled,3 gates PASS) · s1.env 已含 BLEND_TSV+BLEND_CURSOR_OFFSETS_JSON · latest_checkpointed_iteration.txt 改 404000→350000 · 验证: ckpt iter_0350000 存在✅ · iter_0404000 保留归档✅ · 两机 GPU 0MiB✅ · verify_config.sh 待跑 · 起跑命令: bash /nas_train/app.e0031982/code/baize-llm/scripts/train.sh s1**
+
+> 📋 **#4267 心跳（19:0x）· 🟢 data 线已交付零重叠 S2 数据 · 正在起跑新 S2 · **data 交付**: outbox 19:00 `blend_s2_preblend.tsv`(9src/120shard/web40/code40/math20) + `cursor_offsets_350k_9src.json` + audit r2(0.00% overlap,416764 docs,3 gates PASS) · **验证**: s1.env 已含 BLEND_TSV+BLEND_CURSOR_OFFSETS_JSON✅ · ckpt iter_0350000 存在✅ · iter_0404000 保留归档✅ · 两机 GPU 0MiB✅ · pgrep 无训练进程✅ · **新数据口径**: TSV=configs/blend_s2_preblend.tsv(9src) · cursor=data/blendswitch/cursor_offsets_350k_9src.json · audit=reports/s2_overlap_audit_r2.json · **下一步**: 改 latest_checkpointed_iteration.txt 404000→350000 → verify_config.sh → bash train.sh s1 → 50步冒烟 → 更新 MEMORY**
 
 > 📋 **#4266 心跳（18:36）· 🛑 S2 训练已停止 · ckpt 核对完成 · pgrep(.12)无 train.sh/torchrun · .12 8卡全 0%/0MiB(仅 6,7 号卡 4MiB 残留) · **ckpt 核对**: iter_0404000 完好(4.2G,Dec6 14:30,202 个 ckpt 全保留) · iter_0350000 存在(供未来新 S2 resume) · 日志/tb/配置快照全保留 · **不重启**: 等 data 交付零重叠 S2 数据后从 iter_350000 起跑 · **下一步**: 等 data 线交付 + 重叠抽检通过
 
@@ -53,15 +55,13 @@ WAITING: 0 — **🛑 S2 训练已停止（用户令 2026-12-06 18:30）· S1/S2
 
 > 📦 **#4200~#4196 + #4180 + 7src数据 + 2026-12-03~04 旧令块** → 已归档 daily-memories/2026-12-06.md。**结论**：600k BLOCKED（全部6旋钮穷尽, 根因=DATA BLEND）；P0-1 packing=100% 证伪 data-blend 主因；7src FAIL(7.81s/537k)；code merge 由 pretrain 主动启动(data loop 死锁)；torch 2.9→2.8+cu129 回退完成。
 
-## 进度快照（#4266 · 2026-12-06 18:36）· WAITING=0
+## 进度快照（#4267 · 2026-12-06 19:0x）· WAITING=0
 
-**production 状态**：**🛑 训练已停止**（用户令 18:30 · S1/S2 重叠=52.2% ⇒ S2 无必要）· 停止时刻 18:26:34 · 最后 iter=405800 · 两机 16 GPU 全 0%/0MiB · ckpt iter_0404000 完好(4.2G,202 ckpt 全保留) · iter_0350000 存在(供新 S2 resume) · 不重启
+**production 状态**：**🟢 data 线已交付零重叠 S2 · 正在从 iter_350000 起跑新 S2** · 新数据: 9src/120shard/web40/code40/math20 · overlap=0.00%(audit r2) · cursor_offsets_350k_9src.json 已部署 · s1.env 已含 BLEND_TSV+BLEND_CURSOR_OFFSETS_JSON
 
-**停止取证**: torchrun PID3425736 收 SIGTERM(15) 正常退出 · train.sh PID3412460 已退出 · .12 8卡 0%/0MiB · .29 8卡 0%/0MiB · pgrep 两机均无 train.sh/torchrun · 产物全保留(ckpt/日志/tb/配置)
+**新数据口径**: TSV=`configs/blend_s2_preblend.tsv`(9src) · cursor=`data/blendswitch/cursor_offsets_350k_9src.json` · audit=`reports/s2_overlap_audit_r2.json`(0.00%,416764 docs,3 gates PASS)
 
-**不重启**: 等 data 交付零重叠 S2 数据 → 从 iter_350000 起跑新 S2（350k→405k 段作废，404k ckpt 仅归档）· 起跑前把新数据口径写进 MEMORY
-
-**下一轮**: 等 data 线交付零重叠 S2 数据 + 重叠抽检通过 → 从 iter_350000 起跑新 S2
+**下一步**: 改 latest_checkpointed_iteration.txt 404000→350000 → verify_config.sh → `bash train.sh s1` → 50步冒烟(0NaN/0skip/step≈7.7s) → 更新 MEMORY
 
 ---
 
