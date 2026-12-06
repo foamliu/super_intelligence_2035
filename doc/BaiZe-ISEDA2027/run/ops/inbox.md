@@ -1,5 +1,33 @@
 # OPS INBOX — 运维下发命令（外部运维编辑，中继只读）
-<!-- RUN_ID: 332 -->## RUN_ID 332 — 停止 data 剩余后台任务（D2 分词等 · 只停不删 · .12 · 2026-12-06）
+<!-- RUN_ID: 333 -->## RUN_ID 333 — 拉起 data agent 只答方案（.12 · 2026-12-06）
+
+> 用户令：只回答零重叠方案，不做任何数据作业。单次 opencode（40min），不重启 loop。
+
+```bash
+set -u
+case "$(hostname)" in *ap12*) ;; *) echo "SKIP: RUN 333 仅 .12 执行"; exit 0;; esac
+echo "[0] host=$(hostname) date=$(date '+%F %T')"
+export PATH="$HOME/.npm-global/bin:$PATH"
+cd /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run || exit 0
+echo "== 确认无旧 data loop/agent =="
+pgrep -af 'baize_data_loop|BAIZE_DATA_TASK' | grep -v grep | cut -c1-140 || echo "  none"
+PROMPT="$(cat BAIZE_DATA_TASK.md)"
+CARD="
+
+## 本轮任务卡（运维 2026-12-06）
+- 只回答「重做零重叠 S2 数据」的方案问题；不要启动 merge / 分词 / 部署 / 改训练。
+- 结果写入 MEMORY_DATA.md 顶部 + reports/report_s2_zero_overlap_plan_zh.html。
+- 40 分钟内完成；跑完把 MEMORY 首行 WAITING 置 0。
+"
+LOG="/tmp/data_answer_$(date +%H%M%S).log"
+setsid env -u http_proxy -u https_proxy -u HTTP_PROXY -u HTTPS_PROXY -u all_proxy -u ALL_PROXY -u ftp_proxy -u FTP_PROXY -u OPENAI_API_KEY -u OPENAI_API_URL -u API_TYPE timeout -k 15 2400 opencode run --auto -m agi-gateway/glm-5.2 "$PROMPT$CARD" < /dev/null > "$LOG" 2>&1 &
+PID=$!
+echo "  started pid=$PID log=$LOG"
+sleep 3
+ps -p "$PID" -o pid,etime,cmd --no-headers 2>/dev/null | cut -c1-180 || echo "  WARN: pid exited early"
+echo "=== DONE 333 | $(date '+%F %T') ==="
+```
+## RUN_ID 332 — 停止 data 剩余后台任务（D2 分词等 · 只停不删 · .12 · 2026-12-06）
 
 ```bash
 set -u
