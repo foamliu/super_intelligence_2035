@@ -1,6 +1,8 @@
-WAITING: 0 — **训练运行中 py310+torch2.8.0+cu129+TE2.17.1+blockwise FP8+FP8_WGRAD=1+flash+DPA=0 · iter~402030/avg2=7.66s/~547k · 0 NaN/0 skip · 5src 50shard · ✅ **用户令#2 flash vs fused 16卡 A/B 完成**: flash avg14=7699.7ms(7.70s)/~545k vs fused avg10=7614.1ms(7.61s)/~551k → diff=85.6ms(0.09s,1.1%) **噪声级**（<1 std, 确认#4187 8卡0.11s结论）· common.env md5验证未变 · 实验文件已清理 · flash训练已从402k resume恢复 · ✅ 冻结配置全合规 · **待办**: #5 TE v2.19+mixedFP8 BLOCKED(后续批次) · 训练继续推进中**
+WAITING: 1 — **训练运行中 py310+torch2.8.0+cu129+TE2.17.1+blockwise FP8+FP8_WGRAD=1+flash+DPA=0 · iter~402080+/avg6=7.76s/~540k · 0 NaN/0 skip · 5src 50shard · ✅ **拓扑变更完成(.29→.12 为 rank-0)**: train.sh/lib.sh/common.env 已改 · .12=rank0(local,foreground) .29=rank1(via ssh,background) · MASTER_ADDR=10.239.2.12 · 50步冒烟通过(80+步,avg=7.76s,0NaN,0skip,16GPU 100%) · verify_config.sh PASS · **待办**: #5 TE v2.19+mixedFP8 BLOCKED(后续批次) · 训练继续推进中**
 
 > 🔴 **2026-12-04 21:30 用户令 · 吞吐实验 6h 窗 · 已结束（mixed FP8 BLOCKED → production 已恢复 #4138）**。TE 2.17.1 assertion 阻断 mixed FP8，blockwise FP8 上限=541k/7.74s。§20 报告已交付（164KB）。
+
+> 📋 **#4205 心跳（10:18）· ✅ 用户令·拓扑变更完成(.29→.12 为 rank-0) · 训练健康 iter~402080/700000 · avg6=7.76s/~540k tok/s · 0 NaN/0 skip/0 OOM · 16 GPU 100%(.12 8卡 + .29 8卡) · py310+torch2.8.0+cu129+TE2.17.1+blockwise FP8+FP8_WGRAD=1+flash+DPA=0 · 5src/50shard TSV active · **本轮动作**: ①备份 train.sh/lib.sh/common.env → `backups_topology_20261206/` ②停训两机(iter~402030, GPU 全释放) ③改 common.env: 加 `WORKER_IP=10.239.2.29`(rank1=worker, via ssh) ④改 lib.sh: `gpus_free_remote`/`ssh_ok` 用 `WORKER_IP` 替代 `MASTER_IP` ⑤改 train.sh: rank0=local(.12,foreground) rank1=ssh(.29,background) · swap `node_rank` 0↔1 · swap `LOG_M`↔`LOG_W` · swap `MPID`→`WPID` ⑥修 verify_config.sh `getenv_key` 用 `source` 子shell 解析 `${KEY:-default}` 语法(原 grep+sed 无法解析 bash 展开) ⑦verify_config.sh: PASS(md5=f2277b1f9ad78cb052f0fa60dffb283e) ⑧从 .12 启动 `bash train.sh s1`(不再 ssh .29) ⑨50步冒烟: step times 26.17s(startup)/8.32s(warmup)/7.66/8.08/7.71/7.77/7.75/7.59 → avg6(steady)=7.76s/~540k · 0NaN/0skip · 16GPU 100% · topology 日志确认 `rank1 @ 10.239.2.29（后台 ssh）`+`rank0 @ whag0pgpuap12（前台）` · **拓扑变更 diff**: common.env +1行(WORKER_IP) · lib.sh 2处(MASTER_IP→WORKER_IP) · train.sh 多处(rank0↔rank1 swap, LOG_M↔LOG_W, MPID→WPID) · **冻结配置全合规**: #1 blockwise ✅ #2 FP8 ✅ #3 GBS256×seq16384 ✅ #4 torch2.8.0+cu129 ✅ #5 flash ✅ #6 CUDA12.9 ✅ #7 5src/40%code ✅ #8.1-8.9 全 ✅ · **下轮**: 训练长跑推进 · #5 TE v2.19 BLOCKED 后续批次**
 
 > 📋 **#4204 心跳（09:42）· ✅ 用户令#2 flash vs fused 16卡 A/B 完成 · 训练恢复中 iter 402030/700000 · avg2=7.66s/~547k · 0 NaN/0 skip · py310+torch2.8.0+cu129+TE2.17.1+blockwise FP8+FP8_WGRAD=1+flash+DPA=0 · 5src/50shard · **本轮动作**: ①收集 flash 基线(14样本/140步, avg=7699.7ms/7.70s/~545k, std=85.2ms) ②停训两机 ③创建 common.env.exp+fused（独立副本, 不动 production） ④从 402k resume fused, 跑 100 步(10样本, avg=7614.1ms/7.61s/~551k, std=72.6ms) ⑤停 fused ⑥验证 common.env md5=686cd08287fb22173e23a719d5776921==FROZEN.bak ✅ ⑦清理实验文件 ⑧从 402k resume flash, 402020=7688ms/402030=7638ms/0NaN ✅ · **A/B 结论**: flash vs fused diff=85.6ms(0.09s,1.1%) **噪声级**（<1 std, 确认#4187 8卡0.11s结论, flash 保留为冻结#5）· **证据**: `pretrain/flash_vs_fused_16gpu_ab_test.json` · **下轮**: 训练长跑推进 · #5 TE v2.19 BLOCKED 后续批次**
 
@@ -95,19 +97,17 @@ WAITING: 0 — **训练运行中 py310+torch2.8.0+cu129+TE2.17.1+blockwise FP8+F
 >
 > 📦 **2026-12-04 用户令（停止调研立即优化吞吐）+ 2026-12-03 运维令（blockwise FP8 内存清理）+ 2026-12-04 运维令（从 iter_402000 resume·删除污染 ckpt 404k/406k）** → 全部已完成。原文归档 daily-memories/2026-12-{03,04,05}.md。
 
-## 进度快照（#4204 · 2026-12-06 09:42）· WAITING=0
+## 进度快照（#4205 · 2026-12-06 10:18）· WAITING=1
 
-**production 状态**：**训练恢复中** · py310 + **torch 2.8.0+cu129** + TE 2.17.1 + **blockwise** FP8 + FP8_WGRAD=1 + flash attn · 5src/50shard TSV active · iter ~402030/700000 · 16 GPU · avg2=7.66s/~547k tok/s · 0 NaN/0 skip/0 OOM · loss~1.50 · LR warmup
+**production 状态**：**训练运行中** · py310 + **torch 2.8.0+cu129** + TE 2.17.1 + **blockwise** FP8 + FP8_WGRAD=1 + flash attn · 5src/50shard TSV active · iter ~402080/700000 · 16 GPU · avg6=7.76s/~540k tok/s · 0 NaN/0 skip/0 OOM
 
-**✅ 用户令#2 flash vs fused 16卡 A/B 测试完成**：
-- Flash（14样本/140步）: avg=7699.7ms (7.70s), std=85.2ms, ~545k tok/s
-- Fused（10样本/100步）: avg=7614.1ms (7.61s), std=72.6ms, ~551k tok/s
-- **差值=85.6ms (0.09s, 1.1%) — 噪声级（<1 std）**
-- 确认 #4187 的 8 卡 0.11s 结论，16 卡大样本同样噪声级
-- **flash 保留为冻结配置 #5**
-- 证据: `pretrain/flash_vs_fused_16gpu_ab_test.json`
-- common.env md5 验证未变 (686cd08287fb22173e23a719d5776921 == FROZEN.bak)
-- 实验文件已清理 (common.env.exp + train_exp.sh removed)
+**✅ 拓扑变更完成（.29→.12 为 rank-0）**：
+- **改动文件**: common.env(+WORKER_IP) · lib.sh(gpus_free_remote/ssh_ok→WORKER_IP) · train.sh(rank0=local/rank1=ssh swap) · verify_config.sh(getenv_key fix)
+- **备份**: `baize-llm/scripts/backups_topology_20261206/`
+- **启动入口**: 从 .12 直接运行 `bash train.sh s1`（不再 ssh .29）
+- **拓扑**: .12=rank0(local,foreground) · .29=rank1(via ssh,background) · MASTER_ADDR=10.239.2.12
+- **50 步冒烟**: 80+ 步完成 · step times: 26.17s(startup)/8.32s(warmup)/7.66/8.08/7.71/7.77/7.75/7.59 · avg6(steady)=7.76s/~540k · 0NaN/0skip · 16GPU 100%
+- **verify_config.sh**: PASS (md5=f2277b1f9ad78cb052f0fa60dffb283e)
 
 **冻结配置全合规（7项 + #8组 全 ✅）**：
 | # | 项 | 状态 |
@@ -116,20 +116,13 @@ WAITING: 0 — **训练运行中 py310+torch2.8.0+cu129+TE2.17.1+blockwise FP8+F
 | 2 | 精度=FP8 | ✅ |
 | 3 | GBS=256×seq=16384 | ✅ |
 | 4 | torch 2.8.0+cu129 | ✅ |
-| 5 | attention=flash | ✅ (A/B 确认噪声级, 保留) |
+| 5 | attention=flash | ✅ |
 | 6 | CUDA 12.9 | ✅ |
 | 7 | S2 code=40%/5src | ✅ |
 | 8.1-8.9 | 全部 | ✅ |
 
-**blockwise baseline（cu129）**：
-| Config | avg step | tok/s | 备注 |
-|:--|:--|:--|:--|
-| blockwise flash cu129 (#4203) | 7.70s | ~545k | flash 基线 (14样本) |
-| blockwise fused cu129 (#4204) | 7.61s | ~551k | fused A/B (10样本, 噪声级差) |
-| S1 ref | 7.0s | 613k | 目标 |
-
 **下一轮唤醒动作**：
-1. **检查训练健康**：`ssh .29 "grep 'iteration' /tmp/baize_s1_baize2b_worker.log | tail -5"`
+1. **检查训练健康**：`grep 'Step Time' /tmp/baize_s1_baize2b_master.log | tail -5`
 2. **ckpt 安全**：save-interval=2000，下一个 ckpt = iter_404000
 3. **L1 评测**：下一个 10k 边界 = iter_410000
 4. **#5 TE v2.19+mixed FP8**：BLOCKED，后续批次

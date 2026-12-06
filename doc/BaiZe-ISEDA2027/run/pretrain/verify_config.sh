@@ -50,10 +50,9 @@ if [ ! -f "$COMMON_ENV" ]; then
   echo "FATAL: common.env 不存在：$COMMON_ENV"; exit 2
 fi
 
-# 从 common.env 取键值（容忍 `export K=V` / `K = V` / 引号）
+# 从 common.env 取键值（source 子 shell 解析 bash 展开，兼容 ${KEY:-default} 语法）
 getenv_key(){
-  grep -E "^[[:space:]]*(export[[:space:]]+)?$1[[:space:]]*=" "$COMMON_ENV" 2>/dev/null \
-    | tail -n1 | sed -E "s/^[[:space:]]*(export[[:space:]]+)?$1[[:space:]]*=[[:space:]]*//; s/^[\"']//; s/[\"'][[:space:]]*$//; s/[[:space:]]+$//"
+  ( set +u; source "$COMMON_ENV" 2>/dev/null && source "$BAIZE_DIR/configs/s1.env" 2>/dev/null && eval "printf '%s' \"\${$1:-}\"" ) 2>/dev/null
 }
 
 # ---------- 1) FP8_RECIPE=blockwise ----------
