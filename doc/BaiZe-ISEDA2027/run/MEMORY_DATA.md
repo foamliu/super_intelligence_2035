@@ -2,16 +2,57 @@
 
 WAITING: 1
 
-> 🔧 **心跳 · 2026-12-06 (R1912, 11:44) — 巡检(用户问已答·D2异步running·训练全速·系统全绿)→设WAITING:1**
+> 🔧 **心跳 · 2026-12-06 (R1913, 11:50) — S2-S1重叠占比估算完成(53.7%)·D2异步running·训练全速·系统全绿→设WAITING:1**
 
 ```
 PHASE:        S2 5src 训练推进 + D2 长文档分词异步
-已完成:       math merge(10shard/2.66T) · code merge(10shard/3.73T) · 5src TSV部署 · 用户询问已答
-当前动作:     巡检 D2 异步分词进度 + 训练健康确认 + 系统资源
+已完成:       math merge(10shard/2.66T) · code merge(10shard/3.73T) · 5src TSV部署 · S2-S1重叠估算
+当前动作:     S2-S1 重叠占比定量估算 + 巡检 D2 异步分词进度
 下一步:       D2 prolong/wholebooks 完成→回填 token 数→gen_blend --verify→部署 D2 blend TSV
 阻塞:         无（D2 异步 running，prolong ETA~3h, wholebooks ETA~1h）
 ERROR_COUNT:  0
 ```
+
+> **R1913 (2026-12-06 11:50) — S2(5src) vs S1 重叠占比定量估算**：
+> - 用户问「S2 跟 S1 重叠占比」→ **≈ 53.7%**（S2 训练数据中与 S1 重叠的比例）
+> - 详见下方「S2-S1 重叠占比估算」节
+> - D2 异步分词持续（prolong ETA~3h, wholebooks ETA~1h）
+> - 训练全速·系统全绿（巡检同 R1912）
+> - **设 WAITING:1**：D2 异步分词 running
+
+> ## ❓ 用户询问回答 · 2026-12-06 — 「S2 跟 S1 重叠占比」
+>
+> **结论：S2(5src) 训练数据中约 53.7% 与 S1 重叠。**
+>
+> **前提**：`BLEND_CURSOR_OFFSETS_JSON=""`（空，从未应用）→ blend-hot-switch shim 已 applied 但 cursor offsets 为空 → 所有源从 position 0 读 → S2 重读 S1 已消费文档。
+>
+> ### 分类别重叠率
+> | 类别 | S2 权重 | 重叠率 | 加权贡献 | 机制 |
+> |:--|:--|:--|:--|:--|
+> | **Web** (en_v1_4+ufw_l1_en_hq+ufw_zh) | 40% | **100%** | +40.0pp | 同 key 同 path（en_v1_4/ufw_zh）或同 docs 重分片（ufw_l1_en_hq）→ 同 shuffle_index → S2<S1 → 100% 重读 |
+> | **Code** (code_combined) | 40% | **27.2%** | +10.9pp | merged 新 key → 新 shuffle → S1 consumed 的 code_l2(52.2%)+code_l3(45.7%) 子集与 S2 随机子集求交 = S1_frac×S2_frac |
+> | **Math** (math_combined) | 20% | **14.1%** | +2.8pp | 同上，math_l1(44.6%)+math_l3(37.7%) 子集求交 |
+> | **合计** | 100% | — | **53.7%** | |
+>
+> ### 关键数字
+> - S1 总消费：89.6M samples × 16384 tok = 1,468B tokens（step 0→350k）
+> - S1 各源消费比例：en_v1_4 42.7% · ufw_l1_en_hq 48.9% · ufw_zh 52.1% · math_l1 44.6% · math_l3 37.7% · code_l2 52.2% · code_l3 45.7%
+> - code_combined = code_l2(421.5B tok)+code_l3(128.6B tok)+stackv3_filt(475.8B tok) = 1,025.9B tok
+> - math_combined = math_l1(164.4B tok)+math_l3(77.9B tok)+新源(487.9B tok) = 730.3B tok
+> - 重叠率与 S2 进度无关（code/math 的 overlap rate = S1_frac × const，对 S2_frac 求导为 0）
+>
+> ### 与 12src 对比
+> | 阶段 | 共享源权重 | 重叠率 | 说明 |
+> |:--|:--|:--|:--|
+> | 12src S2 | 67%（7 共享源同 key） | **~67%** | 同 key → 同 shuffle → 100% 重读；cursor offsets 也未应用 |
+> | 5src S2 | 40%（3 未 merge）+ 60%（2 merged 部分重叠） | **~53.7%** | merge 反而降低了重叠率（67%→53.7%），因为 merged 源的新 shuffle 使 S1/S2 读不同子集 |
+> | 12src + cursor offsets | — | **0%**（理论） | 7 共享源 key 全匹配 → cursor mapping 可行 |
+> | 5src + cursor offsets | — | **13.7%**（理论） | 3 web 源可 cursor；code_combined/math_combined 新 key 无法 cursor → 仍 27.2%/14.1% |
+>
+> ### pretrain 记录的 ~0.63% 是不同口径
+> pretrain 日记记的「S1-S2 重叠 ~0.63%」= **overlap_samples / S1_total**（重叠占 S1 总消费的比例），随 S2 进度线性增长。本轮计算的是 **overlap / S2_total**（S2 训练数据中重叠占比），是固定值 53.7%。两者口径不同，不矛盾。
+>
+> **证据链**：`blend_s1_preblend.tsv`(7src) · `blend_s2_preblend.tsv`(5src) · `cursor_offsets_350k.json`(S1 consumed per source) · 各源 manifest JSON（total docs/tokens） · `common.env`(SEQ=16384, GBS=256) · daily-memories/2026-11-29(BLEND_CURSOR_OFFSETS_JSON="") · 计算脚本输出（本轮 inline）
 
 > **R1912 (2026-12-06 11:44) — 巡检（用户问已答 · D2持续 · 训练全速 · 系统全绿）**：
 > - 训练（pretrain 职责）：iter~402690/700000 · avg10=7.71s/~544k · 0NaN/0skip · 16GPU 96-100% · 5src/50shard TSV active ✅
