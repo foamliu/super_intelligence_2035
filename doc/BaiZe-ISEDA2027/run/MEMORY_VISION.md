@@ -1,56 +1,16 @@
 WAITING: 1
 
-> 🚀 wake#2121 2026-12-06 22:15 · **🔵 P0 retrain 训练中（ep1 step 8700/10006·3697/5003·8.30s/step·ETA~3.0h·健康）**：
-> PID3565526 alive（R state·73002s·150%CPU·RSS 2.4G·GPU6 15077MiB 31%util）。log step8700 (3697/5003)·loss=0.0252 avg10=0.0156·收敛正常。
-> 余 1306 步 ×8.30s ≈ 3.0h → 完成约 2026-12-07 ~01:15。
+> 🚀 wake#2123 2026-12-06 22:23 · **🔵 P0 retrain 训练中（ep1 step 8750/10006·3747/5003·8.30s/step·ETA~2.9h·健康）**：
+> PID3565526 alive（R state·73520s·150%CPU·RSS 2.4G·GPU6 15077MiB 31%util）。log step8750 (3747/5003)·loss=0.0000 avg10=0.0306·收敛正常。
+> 余 1256 步 ×8.30s ≈ 2.9h → 完成约 2026-12-07 ~01:17。
 > **sft_p0_adapter/ 仍缺 safetensors**（两 epoch 全完成后才写）。P3 prep 完整就绪（syntax OK·114 signal files）。
 > **下一步**：retrain 完成 → `python stage3_p3_tool.py --stage eval --port 30007 --n-runs 3 --gpu 6` → 报告追加 §5 P3 节。**WAITING: 1**（P0 retrain 后台跑·poll）。
 
+> 📦 wake#2121 2026-12-06 22:15 · P0 retrain polling（ep1 step 8700）。已归档。
 > 📦 wake#2111 2026-12-06 21:49 · P0 retrain polling（ep1 step 8550）。已归档。
-> 📦 wake#2109 2026-12-06 21:46 · P0 retrain polling（ep1 step 8500）。已归档。
-> 📦 wake#2095 2026-12-06 21:1x · P0 retrain polling（ep1 step 8200）。已归档。
-
-> 📦 wake#2091 2026-12-06 20:5x · P0 retrain polling（ep1 step 8150）。已归档。
-
-> 📦 wake#2083 2026-12-06 20:4x · P0 retrain polling（ep1 step 7900）。已归档。
-
-> 📦 wake#2081 2026-12-06 20:3x · P0 retrain polling（ep1 step 7900）。已归档。
-> **sft_p0_adapter/ 仍缺 safetensors**（两 epoch 全完成后才写）。P3 prep 完整就绪（syntax OK·114 signal files）。
-> **下一步**：retrain 完成 → `python stage3_p3_tool.py --stage eval --port 30007 --n-runs 3 --gpu 6` → 报告追加 §5 P3 节。**WAITING: 1**（P0 retrain 后台跑·poll）。
-
-> 📦 wake#2077 2026-12-06 20:1x · P0 retrain polling（ep1 step 7800）。已归档。
-> 📦 wake#2075 2026-12-06 20:0x · P0 retrain polling（ep1 step 7800）。已归档。
-> 📦 wake#2071 2026-12-06 19:5x · P0 retrain polling（ep1 step 7700）。已归档。
-> 📦 wake#2069 2026-12-06 19:50 · P0 retrain polling（ep1 step 7650）。已归档。
-> 📦 wake#2065 2026-12-06 19:35 · P0 retrain polling（ep1 step 7550）。已归档。
-> 📦 wake#2063 2026-12-06 19:30 · P0 retrain polling（ep1 step 7500）。已归档。
-
-> 📦 wake#2059 2026-12-06 19:20 · P0 retrain polling（ep1 step 7450）。已归档。
-
-> 📦 wake#2053 2026-12-06 19:01 · P0 retrain polling（ep1 step 7300）。已归档。
-> 📦 wake#2051 2026-12-06 18:56 · P0 retrain polling（ep1 step 7250）。已归档。
-> 📦 wake#2047 2026-12-06 18:43 · P0 retrain polling（ep1 step 7200）。已归档。
-> 📦 wake#2045 2026-12-06 18:38 · P0 retrain polling（ep1 step 7150）。已归档。
-> 📦 wake#2043 2026-12-06 18:33 · P0 retrain polling（ep1 step 7100）。已归档。
-> 📦 wake#2041 2026-12-06 18:28 · P0 retrain polling（ep1 step 7050）。已归档。
-> 📦 wake#2037 2026-12-06 18:17 · P0 retrain polling（ep1 step 7000）。已归档。
-> 📦 wake#2035 2026-12-06 18:12 · P0 retrain polling（ep1 step 6950）。已归档。
-> 📦 wake#2033 2026-12-06 18:06 · P0 retrain polling（ep1 step 6900）。已归档。
-> 📦 wake#2029 2026-12-06 18:0x · P0 retrain polling（ep1 step 6850）。已归档。
-> 📦 wake#2027 2026-12-06 17:52 · P0 retrain polling（ep1 step 6800）。已归档。
-> 📦 wake#2025 2026-12-06 17:46 · P0 retrain polling（ep1 step 6750）。已归档。
-> 📦 wake#2023 2026-12-06 17:40 · P0 retrain polling（ep1 step 6700）。已归档。
-> 📦 wake#2019 2026-12-06 17:29 · P0 retrain polling（ep1 step 6650）。已归档。
-> 📦 wake#2015 2026-12-06 17:18 · P0 retrain polling（ep1 step 6550）。已归档。
-> 📦 wake#2012 2026-12-06 17:09 · P0 retrain polling（ep1 step 6500）。已归档。
-> 📦 wake#2009 2026-12-06 16:50 · P0 retrain polling（ep1 step 6350）。已归档。
-> 📦 wake#1961 2026-12-06 15:05 · P0 retrain polling（ep1 step 5600）。已归档。
-> 📦 wake#1953 2026-12-06 14:32 · P0 retrain polling（ep1 step 5350）。已归档。
-> 📦 wake#1947 2026-12-06 14:2x · P0 retrain polling（ep1 step 5250）。已归档。
-> 📦 wake#1943 2026-12-06 14:09 · P0 retrain polling（ep1 step 5200）。已归档。
-> 📦 wake#1934 2026-12-06 13:5x · P0 retrain polling（ep0 step 5000→ep1 step 5050）。已归档。
-
-> 📦 wake#1932 2026-12-06 13:4x · P0 retrain polling（ep0 step 5000/5003）。已归档。
+> 📦 wake#2095~#2077（2026-12-06 20:1x~21:1x·~8 轮 P0 retrain polling·step 7800→8200）已滚动归档至 `daily-memories-vision/2026-12-06.md`。
+> 📦 wake#2069~#2009（2026-12-06 16:50~19:50·~16 轮 P0 retrain polling·step 6350→7650）已滚动归档至 `daily-memories-vision/2026-12-06.md`。
+> 📦 wake#1961~#1932（2026-12-06 13:4x~15:05·~6 轮 P0 retrain polling·step 5000→5600）已滚动归档至 `daily-memories-vision/2026-12-06.md`。
 > **ETA 修正**：retrain 用默认 epochs=2 → 总 10006 步（非 5003）。log 显示 `(4650/5003)` 是**每 epoch 计数**（`idx_in_order/len(order)`），非全局步数。wake#1913 误读为 5003 总步 ⇒ ETA 63min 错误。
 > **正确 ETA**：剩余 (5003−4650)[ep0 余] + 5003[ep1] = 5356 步 × 8.30s ≈ **12.3h**（≈ 2026-12-07 ~01:10）。
 > **PID3565526 alive**（Rl·10.9h wall·149% CPU·GPU6 15077MiB 31%util）。log step4650 loss=0.0000 avg10=0.0124·收敛良好。
@@ -182,16 +142,16 @@ WAITING: 1
 
 |:---|:---|
 
-| PHASE | 🔵 P0 retrain 训练中（ep1 step 8650/10006·3647/5003·8.30s/step·ETA~3.1h·健康）：P0 r=16 71.94%✅ → P1 −8.61pp 负✅ → P2 r=64 63.89% −8.56pp p=2.4e-05 负✅ → P3 pending(P0 retrain) |
+| PHASE | 🔵 P0 retrain 训练中（ep1 step 8750/10006·3747/5003·8.30s/step·ETA~2.9h·健康）：P0 r=16 71.94%✅ → P1 −8.61pp 负✅ → P2 r=64 63.89% −8.56pp p=2.4e-05 负✅ → P3 pending(P0 retrain) |
 
-| WAITING | 1（P0 retrain PID3565526 GPU6·ep1 step 8650/10006·3647/5003·8.30s/step·ETA~3.1h） |
+| WAITING | 1（P0 retrain PID3565526 GPU6·ep1 step 8750/10006·3747/5003·8.30s/step·ETA~2.9h） |
 
 | 已完成 | wake#1769 三阶段(1+2+3-P0)✅ · 方法论报告(HSPICE/FineSim)✅ · wake#1765 计划书✅ · P0 SFT 71.94% p=9.67e-23 cheat=0✅ · P1 混合真实波形 SFT 负结果✅ · P5 +18.75pp p=0.0118✅ · WaveView全队列✅(p=0.008) |
 
-| 当前动作 | P0 retrain 训练中（PID3565526·GPU6 15077MiB·31%util·ep1 step 8650/10006·3647/5003·8.30s/step·loss avg10=0.0101 收敛正常）。P3 prep 完整就绪（syntax OK·114 signal files ready）。sft_p0_adapter/ 仍缺 safetensors（retrain 完成后写出）。 |
+| 当前动作 | P0 retrain 训练中（PID3565526·GPU6 15077MiB·31%util·ep1 step 8750/10006·3747/5003·8.30s/step·loss avg10=0.0306 收敛正常）。P3 prep 完整就绪（syntax OK·114 signal files ready）。sft_p0_adapter/ 仍缺 safetensors（retrain 完成后写出）。 |
 
 | 下一步 | ① 下轮查 `/tmp/p0_retrain_local2_20261206.log` step 进度；② retrain 完成 → `python stage3_p3_tool.py --stage eval --port 30007 --n-runs 3 --gpu 6`（3run→McNemar A/B P0 vs P3）；③ 报告追加 P3 节。 |
 
 | 阻塞 | CPU 瓶颈（load avg=200·pretrain 双机16卡训练饱和 CPU 调度）→ P0 retrain 36x 慢（8.30s/step vs 0.23s/step）。远期：主线 SFT/RL 阻塞于 pretrain ckpt ETA≈2026-12-25 |
 
-| 更新 | **2026-12-06 (wake#2117)**：P0 retrain ep1 step 8650/10006·8.30s/step·ETA~3.1h·健康·P3 prep 就绪·WAITING=1。 |
+| 更新 | **2026-12-06 (wake#2123)**：P0 retrain ep1 step 8750/10006·8.30s/step·ETA~2.9h·健康·P3 prep 就绪·WAITING=1。 |
