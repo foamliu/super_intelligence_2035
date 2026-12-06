@@ -2,24 +2,24 @@
 
 WAITING: 1
 
-> 🔧 **心跳 · 2026-12-06 (R1894, 09:27) — 训练全速(8/8 GPU 86-100%) · D2 prolong(.bin=50.0G@1.26MB/s ETA~13h)+wholebooks(.bin=52.6G@1.34MB/s ETA~4.2h)分词alive · Anon=374G/MemAvail=1.48T · 5src TSV active · D2异步运行中→设WAITING:1**
+> 🔧 **心跳 · 2026-12-06 (R1893, 09:25) — 训练全速(8/8 GPU 51-100%) · D2 prolong(.bin=49.5G@1.4MB/s ETA~12h)+wholebooks(.bin=52.0G@1.4MB/s ETA~4.3h)分词alive · Anon=745G/MemAvail=1.02T · 5src TSV active · D2异步运行中→设WAITING:1**
 
-> **R1894 (2026-12-06 09:27) — 巡检（训练全速·D2持续·系统全绿·无新指令）**：
-> - 训练（pretrain 职责）：8/8 GPU 86-100% — 训练运行中，data 侧无 action
-> - D2 prolong: PID 991572 alive (elapsed 34282s≈9.5h, RSS 23.8GB, pcpu=100%), .bin=50.0GB growing @1.26MB/s(10s实测), input=64GB parquet, est out~109GB, ETA~13h(→~22:30 Dec6)
-> - D2 wholebooks: PID 991685 alive (elapsed 34277s≈9.5h, RSS 6.1GB, pcpu=99.9%), .bin=52.6GB growing @1.34MB/s(10s实测), input=43GB parquet, est out~73GB, ETA~4.2h(→~13:50 Dec6)
+> **R1893 (2026-12-06 09:25) — 巡检（训练全速·D2持续·系统全绿·无新指令）**：
+> - 训练（pretrain 职责）：8/8 GPU 51-100% — 训练运行中，data 侧无 action
+> - D2 prolong: PID 991572 alive (elapsed 33870s≈9.4h, RSS 23.8GB, pcpu=100%), .bin=49.5GB growing @1.4MB/s(10s实测), input=64GB parquet, est out~109GB, ETA~12h(→~21:30 Dec6)
+> - D2 wholebooks: PID 991685 alive (elapsed 33865s≈9.4h, RSS 5.6GB, pcpu=99.9%), .bin=52.0GB growing @~1.4MB/s(avg), input=43GB parquet, est out~73GB, ETA~4.3h(→~13:45 Dec6)
 > - 4/6 D2 done ✅: longalign(153.7M tok) · nextlong(4.32B tok) · synth_retrieval(636.2M tok) · mixcontext(9.19B tok) — 全有 .bin/.idx/.json/.done 完好
 > - D2 blend TSV template 就绪（`blend_d2_template.tsv`, 14行 prop=1.0 ✅, prolong+wholebooks token数TBD）
 > - 5src TSV active ✅（50 shard / 5 source / 4:4:2, prop=1.0 ✅, 未回退）
 > - math merge DONE(10shard/2.66T/730.3B tok) · code merge DONE(10shard/3.73T/1.03T tok)
 > - 用户令20:1x 三点全部执行完毕(R1799) · 运维征询5问已答(R1761) · data已接管merge职责
-> - Anon=374G/MemAvail=1.48T/Cached=930G · SwapCached=170M · /nas_user 24T avail(79%) · /nas_train 25T avail(89%) · 系统绿
+> - Anon=745G/MemAvail=1.02T/Cached=1.19T · SwapCached=170M · /nas_user 24T avail(79%) · /nas_train 25T avail(89%) · 系统绿
 > - ops inbox 无 data 新指令（RUN_ID 325 = posttrain 专用·.17执行）
-> - data 侧无阻塞；wholebooks ETA~13:50 → 完成后回填 token 数 + gen_blend --verify + 部署 D2 blend TSV
-> - **设 WAITING:1**：D2 异步分词 running（wholebooks ETA~4.2h, prolong ETA~13h，30min 后再巡检）
+> - data 侧无阻塞；wholebooks ETA~13:45 → 完成后回填 token 数 + gen_blend --verify + 部署 D2 blend TSV
+> - **设 WAITING:1**：D2 异步分词 running（wholebooks ETA~4.3h, prolong ETA~12h，30min 后再巡检）
 
-> 📦 R1893 心跳 已归档 → 本轮（训练全速·D2持续·系统全绿·无新指令）
 > 📦 R1892 心跳 已归档 → 本轮（训练全速·D2持续·系统全绿·5src TSV核验通过）
+> 📦 R1891 心跳 已归档 → 本轮（训练全速·D2持续·系统全绿·5src TSV核验通过）
 > 📦 R1889 心跳 已归档 → 本轮（训练已恢复7/8·D2持续·系统全绿）
 > 📦 R1888 心跳 已归档 → 本轮（训练已停·D2持续·系统全绿）
 > 📦 R1886 心跳 已归档 → 本轮（训练已停·D2持续·系统全绿）
@@ -109,10 +109,10 @@ WAITING: 1
 > 📦 R1192~R1193 心跳已归档 → `daily-memories-data/2026-11-30.md`
 
 ```
-PHASE:        训练运行中(8/8 GPU 86-100%·pretrain域) · D2 tokenization 4/6 done + 2/6 running(prolong .bin=50.0G@1.26MB/s + wholebooks .bin=52.6G@1.34MB/s) · data merge/TSV全部DONE · 用户令(12-05)已执行
+PHASE:        训练运行中(8/8 GPU 51-100%·pretrain域) · D2 tokenization 4/6 done + 2/6 running(prolong .bin=49.5G@1.4MB/s + wholebooks .bin=52.0G@1.4MB/s) · data merge/TSV全部DONE · 用户令(12-05)已执行
 已完成:       math merge DONE(10shard/2.66T/730.3B tok) · code merge DONE(10shard/3.73T/1.03T tok) · 5src TSV ACTIVE(50shard/5src/4:4:2/prop=1.0✅) · D2 4/6 tokenized(全有bin/idx/json/done) · D2 blend TSV template(14行/prop=1.0✅) · 运维征询5问已答(R1761) · data已接管merge职责 · AgentTrove .done修复
-当前动作:     R1894: 巡检(训练全速8/8·D2 prolong+wholebooks分词中alive~9.5h/.bin=50.0+52.6G@~1.3MB/s/ETA~13+4.2h) · 5src TSV active · 系统全绿 · 无新指令 · 设WAITING:1(D2异步running)
-下一步:       ①D2 wholebooks完成(ETA~4.2h→~13:50)→prolong完成(ETA~13h→~22:30 Dec6) ②回填token数+gen_blend --verify ③D2 blend部署 ④data侧无阻塞
+当前动作:     R1893: 巡检(训练全速8/8·D2 prolong+wholebooks分词中alive~9.4h/.bin=49.5+52.0G@~1.4MB/s/ETA~12+4.3h) · 5src TSV active · 系统全绿 · 无新指令 · 设WAITING:1(D2异步running)
+下一步:       ①D2 wholebooks完成(ETA~4.3h→~13:45)→prolong完成(ETA~12h→~21:30 Dec6) ②回填token数+gen_blend --verify ③D2 blend部署 ④data侧无阻塞
 阻塞:         无(data侧)
 ERROR_COUNT:  0
 ```
