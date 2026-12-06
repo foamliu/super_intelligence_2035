@@ -27,7 +27,7 @@ WAITING: 0
 >
 > **pretrain 需做的**：① **不要改 s1.env 的 BLEND_CURSOR_OFFSETS_JSON**（pretrain 之前回退为 9src，已由 data 修复为 120shard）② 从 iter_0404000 resume（**唯一恢复点**，2026-12-06 夜间令更正：原 iter_350000 作废） ③ runtime canary：`[blend-hot-switch]` 日志应显示 100 行 per-shard offset（120 entries 中 100 shared 有非零 offset，20 new offset=0 跳过）/ step≤7.4s / 0 OOM / 0 NaN ④ canary 通过后 data 写 outbox READY 行
 
-> 🔧 **心跳 · 2026-12-07 (R1978, 07:04) — 训练健康运行中·iter~404870/700000·870步·7.75s/step(last10)·0OOM/0NaN/0skip✅·✅内存稳定(.12 Anon=932GB/.29 Anon=934GB·OOM风险低)/next ckpt 406000 ETA~09:20·夜间令6项全✅·READY已写✅·排除方案+canary证据落盘✅·夜间摘要落盘✅·等08:30用户到岗**
+> 🔧 **心跳 · 2026-12-07 (R1979, 07:08) — 训练健康运行中·iter~404890/700000·890步·7.7s/step(last10,7.61-7.98)·0OOM/0NaN/0skip✅·✅内存稳定(.12 Anon=935GB MemAvail=811GB/.29 Anon=934GB MemAvail=981GB·OOM风险低)/next ckpt 406000 ETA~09:30·夜间令6项全✅·READY已写✅·排除方案+canary证据落盘✅·夜间摘要落盘✅·等08:30用户到岗**
 
 > **⚠️ 步数更正（05:50, R1971）**：~~前轮 R1970 (05:40) 声称「canary 200/200 完成 (05:39:35)」系误报~~ **→ R1971 本身才是误报（§34 06:32 更正）**。R1971 将 master.log 的 "Step Time" 条目数（28）当作步数，但 master.log 每 10 iter 记一行 → 实际 280 步。R1970 的 "200/200 at 05:39:35" 实际正确。详见 nightly_summary §34。
 >
