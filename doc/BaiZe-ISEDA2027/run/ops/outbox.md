@@ -9286,3 +9286,100 @@ iterations:   0 | number of nan iterations:   0 |
 == data loop tail ==
 === DONE | 2026-12-06 19:08:11 ===
 ```
+
+---
+
+## RUN_ID 345 · 2026-12-06 19:08:11 · host=`whag0pgpuap12` · exit=0
+
+**命令**
+```bash
+set -u
+echo "[0] host=$(hostname) date=$(date '+%F %T')"
+cd /nas_train/app.e0031982/code/super_intelligence_2035 2>/dev/null || exit 0
+echo "== full_r3 summary =="
+python3 -c "import json,glob;
+for f in sorted(glob.glob('doc/BaiZe-ISEDA2027/run/reports/s2_overlap_audit_full_r3*.json')):
+    d=json.load(open(f));
+    print('---', f)
+    def pick(x):
+        ks=[k for k in x if any(t in k.lower() for t in ('source','overlap','checked','cover','total','pass','sample','hit'))]
+        return {k:x[k] for k in ks if not isinstance(x[k],dict)}
+    if isinstance(d,dict):
+        print(pick(d))
+        for k,v in d.items():
+            if isinstance(v,dict):
+                print(' ',k,pick(v))
+    else: print(str(d)[:300])
+" 2>&1 | head -60
+echo "== training progress =="
+grep -oE 'iteration[^,]{0,40}|iter [0-9]+|elapsed[=: ]+[0-9]+ms|loss[=: ]+[0-9.]+' /tmp/baize_s1_baize2b_worker.log 2>/dev/null | tail -6
+echo "== blend-hot-switch count =="
+grep -c 'blend-hot-switch' /tmp/baize_s1_baize2b_worker.log 2>/dev/null || echo 0
+echo "== gpu now =="
+nvidia-smi --query-gpu=index,utilization.gpu,memory.used --format=csv,noheader 2>/dev/null | head -8
+echo "== ckpt pointer =="
+find /nas_train/app.e0031982/code/baize-llm -maxdepth 3 -name 'latest_checkpointed_iteration.txt' 2>/dev/null | while read f; do echo "$f -> $(cat "$f")"; done | head -4
+echo "== audit procs (both machines?) =="
+ps -eo pid,pcpu,args 2>/dev/null | grep -E 's2_overlap_audit|full_r3' | grep -v grep | head -6 | cut -c1-130
+timeout 12 ssh -o BatchMode=yes -o ConnectTimeout=5 -o StrictHostKeyChecking=no 10.239.2.29 'ps -eo pid,pcpu,args | grep -E "s2_overlap_audit|blendswitch" | grep -v grep | head -4 | cut -c1-120; nproc' 2>&1 | head -8
+echo "== data loop tail =="
+tail -3 /tmp/baize_data_loop.log 2>/dev/null | cut -c1-170
+echo "=== DONE | $(date '+%F %T') ==="
+```
+
+**输出**
+```
+[0] host=whag0pgpuap12 date=2026-12-06 19:08:11
+== full_r3 summary ==
+--- doc/BaiZe-ISEDA2027/run/reports/s2_overlap_audit_full_r3.json
+{'s2_total_samples': 89600000, 'total_sources_audited': 7, 'total_s1_docs_checked': 89600000, 'total_s2_docs_checked': 60927999, 'total_overlap': 15999224, 'overall_overlap_rate_vs_s2_pct': 26.259231, 'overall_overlap_rate_vs_s1_pct': 17.856277, 'all_pass': False, 'per_source': [{'source': 'math_l3', 'domain': 'math', 'shared': True, 's1_consumed': 1792000, 's2_need': 1881600, 'status': 'DONE', 'num_shards': 80, 'total_docs': 23788165, 'remaining_after_s1': 21996165, 'wrap': False, 's1_docs_loaded': 1792000, 's2_docs_loaded': 1881600, 's1_internal_duplicates': 1442585, 's2_internal_duplicates': 1523793, 'overlap_count': 349415, 'overlap_rate_vs_s2': 18.5701, 'overlap_rate_vs_s1': 19.498605, 'pass': False, 'overlap_sample': [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19], 's1_overlap_shard_hits': {'GPTDataset_indices': 16}, 's2_overlap_shard_hits': {'GPTDataset_indices': 34}, 'elapsed_sec': 1.98}, {'source': 'ufw_zh', 'domain': 'web', 'shared': True, 's1_consumed': 3584000, 's2_need': 1792000, 'status': 'DONE', 'num_shards': 48, 'total_docs': 89467171, 'remaining_after_s1': 85883171, 'wrap': False, 's1_docs_loaded': 3584000, 's2_docs_loaded': 1792000, 's1_internal_duplicates': 1863095, 's2_internal_duplicates': 71095, 'overlap_count': 1720905, 'overlap_rate_vs_s2': 96.032645, 'overlap_rate_vs_s1': 48.016323, 'pass': False, 'overlap_sample': [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19], 's1_overlap_shard_hits': {'GPTDataset_indices': 10}, 's2_overlap_shard_hits': {'GPTDataset_indices': 12}, 'elapsed_sec': 2.28}, {'source': 'ufw_l1_en_hq', 'domain': 'web', 'shared': True, 's1_consumed': 4480000, 's2_need': 2688000, 'status': 'DONE', 'num_shards': 96, 'total_docs': 56528134, 'remaining_after_s1': 52048134, 'wrap': False, 's1_docs_loaded': 4480000, 's2_docs_loaded': 2688000, 's1_internal_duplicates': 3893115, 's2_internal_duplicates': 2101160, 'overlap_count': 586840, 'overlap_rate_vs_s2': 21.831845, 'overlap_rate_vs_s1': 13.099107, 'pass': False, 'overlap_sample': [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19], 's1_overlap_shard_hits': {'GPTDataset_indices': 65}, 's2_overlap_shard_hits': {'GPTDataset_indices': 20}, 'elapsed_sec': 3.37}, {'source': 'math_l1', 'domain': 'math', 'shared': True, 's1_consumed': 4480000, 's2_need': 4032000, 'status': 'DONE', 'num_shards': 96, 'total_docs': 60218664, 'remaining_after_s1': 55738664, 'wrap': False, 's1_docs_loaded': 4480000, 's2_docs_loaded': 4032000, 's1_internal_duplicates': 3804757, 's2_internal_duplicates': 3348318, 'overlap_count': 675243, 'overlap_rate_vs_s2': 16.747098, 'overlap_rate_vs_s1': 15.072388, 'pass': False, 'overlap_sample': [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19], 's1_overlap_shard_hits': {'GPTDataset_indices': 68}, 's2_overlap_shard_hits': {'GPTDataset_indices': 60}, 'elapsed_sec': 3.73}, {'source': 'code_l3', 'domain': 'code', 'shared': True, 's1_consumed': 3584000, 's2_need': 4480000, 'status': 'DONE', 'num_shards': 80, 'total_docs': 55744558, 'remaining_after_s1': 52160558, 'wrap': False, 's1_docs_loaded': 3584000, 's2_docs_loaded': 4480000, 's1_internal_duplicates': 2566513, 's2_internal_duplicates': 3462755, 'overlap_count': 1017245, 'overlap_rate_vs_s2': 22.706362, 'overlap_rate_vs_s1': 28.382952, 'pass': False, 'overlap_sample': [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19], 's1_overlap_shard_hits': {'GPTDataset_indices': 3}, 's2_overlap_shard_hits': {'GPTDataset_indices': 82}, 'elapsed_sec': 4.04}, {'source': 'code_l2', 'domain': 'code', 'shared': True, 's1_consumed': 13440000, 's2_need': 14694400, 'status': 'DONE', 'num_shards': 80, 'total_docs': 205786301, 'remaining_after_s1': 192346301, 'wrap': False, 's1_docs_loaded': 13440000, 's2_docs_loaded': 14694400, 's1_internal_duplicates': 10098569, 's2_internal_duplicates': 11348623, 'overlap_count': 3341431, 'overlap_rate_vs_s2': 22.739486, 'overlap_rate_vs_s1': 24.861838, 'pass': False, 'overlap_sample': [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19], 's1_overlap_shard_hits': {'GPTDataset_indices': 6}, 's2_overlap_shard_hits': {'GPTDataset_indices': 89}, 'elapsed_sec': 10.96}, {'source': 'en_v1_4', 'domain': 'web', 'shared': True, 's1_consumed': 58240000, 's2_need': 31359999, 'status': 'DONE', 'num_shards': 100, 'total_docs': 851782145, 'remaining_after_s1': 793542145, 'wrap': False, 's1_docs_loaded': 58240000, 's2_docs_loaded': 31359999, 's1_internal_duplicates': 49931855, 's2_internal_duplicates': 22794345, 'overlap_count': 8308145, 'overlap_rate_vs_s2': 26.49281, 'overlap_rate_vs_s1': 14.265359, 'pass': False, 'overlap_sample': [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19], 's1_overlap_shard_hits': {'GPTDataset_indices': 3}, 's2_overlap_shard_hits': {'GPTDataset_indices': 54}, 'elapsed_sec': 31.11}], 'new_sources': [{'source': 'stackv3_filt', 'domain': 'code', 'shared': False, 'in_s1': False, 'overlap': 0, 'reason': 'New source not in S1, trivially zero overlap'}, {'source': 'math_new_combined', 'domain': 'math', 'shared': False, 'in_s1': False, 'overlap': 0, 'reason': 'New source not in S1, trivially zero overlap'}]}
+  domain_summary {}
+--- doc/BaiZe-ISEDA2027/run/reports/s2_overlap_audit_full_r3_code_l2.json
+{'source': 'code_l2', 'total_docs': 205786301, 'overlap_count': 3341431, 'overlap_rate_vs_s2': 22.739486, 'overlap_rate_vs_s1': 24.861838, 'pass': False, 'overlap_sample': [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]}
+  s1_overlap_shard_hits {}
+  s2_overlap_shard_hits {}
+--- doc/BaiZe-ISEDA2027/run/reports/s2_overlap_audit_full_r3_code_l3.json
+{'source': 'code_l3', 'total_docs': 55744558, 'overlap_count': 1017245, 'overlap_rate_vs_s2': 22.706362, 'overlap_rate_vs_s1': 28.382952, 'pass': False, 'overlap_sample': [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]}
+  s1_overlap_shard_hits {}
+  s2_overlap_shard_hits {}
+--- doc/BaiZe-ISEDA2027/run/reports/s2_overlap_audit_full_r3_en_v1_4.json
+{'source': 'en_v1_4', 'total_docs': 851782145, 'overlap_count': 8308145, 'overlap_rate_vs_s2': 26.49281, 'overlap_rate_vs_s1': 14.265359, 'pass': False, 'overlap_sample': [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]}
+  s1_overlap_shard_hits {}
+  s2_overlap_shard_hits {}
+--- doc/BaiZe-ISEDA2027/run/reports/s2_overlap_audit_full_r3_math_l1.json
+{'source': 'math_l1', 'total_docs': 60218664, 'overlap_count': 675243, 'overlap_rate_vs_s2': 16.747098, 'overlap_rate_vs_s1': 15.072388, 'pass': False, 'overlap_sample': [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]}
+  s1_overlap_shard_hits {}
+  s2_overlap_shard_hits {}
+--- doc/BaiZe-ISEDA2027/run/reports/s2_overlap_audit_full_r3_math_l3.json
+{'source': 'math_l3', 'total_docs': 23788165, 'overlap_count': 349415, 'overlap_rate_vs_s2': 18.5701, 'overlap_rate_vs_s1': 19.498605, 'pass': False, 'overlap_sample': [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]}
+  s1_overlap_shard_hits {}
+  s2_overlap_shard_hits {}
+--- doc/BaiZe-ISEDA2027/run/reports/s2_overlap_audit_full_r3_ufw_l1_en_hq.json
+{'source': 'ufw_l1_en_hq', 'total_docs': 56528134, 'overlap_count': 586840, 'overlap_rate_vs_s2': 21.831845, 'overlap_rate_vs_s1': 13.099107, 'pass': False, 'overlap_sample': [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]}
+  s1_overlap_shard_hits {}
+  s2_overlap_shard_hits {}
+--- doc/BaiZe-ISEDA2027/run/reports/s2_overlap_audit_full_r3_ufw_zh.json
+{'source': 'ufw_zh', 'total_docs': 89467171, 'overlap_count': 1720905, 'overlap_rate_vs_s2': 96.032645, 'overlap_rate_vs_s1': 48.016323, 'pass': False, 'overlap_sample': [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]}
+  s1_overlap_shard_hits {}
+  s2_overlap_shard_hits {}
+== training progress ==
+== blend-hot-switch count ==
+8
+== gpu now ==
+0, 0 %, 16593 MiB
+1, 100 %, 16407 MiB
+2, 100 %, 16395 MiB
+3, 100 %, 16355 MiB
+4, 100 %, 16235 MiB
+5, 100 %, 16243 MiB
+6, 100 %, 16245 MiB
+7, 100 %, 16255 MiB
+== ckpt pointer ==
+== audit procs (both machines?) ==
+224
+== data loop tail ==
+Shard 0 vs Shard 1 value overlap: 8,304,861 (out of 8,304,861 and 8,304,861)
+This means shuffle_index is PER-SHARD LOCAL (not global) IDs
+[0m
+=== DONE | 2026-12-06 19:08:12 ===
+```
