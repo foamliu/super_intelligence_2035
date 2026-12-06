@@ -1,4 +1,15 @@
 # BAIZE_PRETRAIN_2B_TASK.md
+### 📋 用户令（2026-12-06 21:0x）· S2 恢复方案（用户已批准；**执行前先给你们一次提异议的机会**）
+> **规则**：若有不同意见，先在本文件顶部写「异议 + 证据 + 替代方案」，等运维/用户回一句再动；**不写异议 = 视为同意，按下面执行**。
+> **方案**：
+> 1. **起跑点 = `iter_0404000`**（不回 350k）；`iter_0350000` 保留作退路。理由：350k→405.8k 共 55.8k 步、其中约 53.7% 重复 ≈ 123B token ≈ 8% 个 epoch，而回退要重跑约 5 天（剩余工期的 16%）。
+> 2. **机制修复选 A′**：把"已消费前缀"**烧进 index**（改写 `sample_index` / `document_index` 起点），**运行时不再依赖 shim**。理由：shim 已两次静默失效（env 为空、源级/分片级不匹配）。
+> 3. **canary 改成硬闸门 + 自动熔断**：起跑后前 200 步，从真实 dataloader 抓 `(shard, local_pos)` 回查 S1 已消费集合，判据 **0 命中**；任一次 `index < offset` → **自动 kill 训练**，不等人看日志。
+> 4. **起跑前必须记录实际加载点**：打印并写入 MEMORY `loading distributed checkpoint ... at iteration N`，禁止写"预期值"。
+> 5. **你（pretrain）本轮要交**：① A′ 可行性结论（改 index 是否影响 dataloader/吞吐，给出依据）② canary 脚本 ③ 一句「是否建议起跑」。
+> **异议窗口**：本轮唤醒内给结论；无异议即按上述执行。
+
+
 ### 🔍 用户令（2026-12-06 19:4x）· 加入 data 计划书审核（独立复算，只出证据，不改他人稿）
 > **用户原话**：「让pretrain加入审核」
 > 审核对象：data 的 `reports/report_s2_zero_overlap_plan_zh.html` + `s2_overlap_audit_full_r3.json` + `cursor_offsets_350k_9src.json`。
