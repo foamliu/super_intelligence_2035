@@ -1,4 +1,16 @@
 # BAIZE_PRETRAIN_2B_TASK.md
+### ❓ 用户令（2026-12-06 14:1x）· 实测 S1/S2 重叠率
+
+> **要求**：不用估算、不用单测结论；从**实际训练**取证，实测 S2 与 S1 的重叠率到底是多少。
+>
+> **做法（可自选，给出可复现路径即可）**：
+> 1. 取 S2 实际读过的样本：按 dataset_index / dataset_sample_index（或 dataloader 日志/采样记录）回放最近 N 个 global batch，得到 (source, doc_id) 列表；
+> 2. 与 S1 已消费集合求交：S1 各源已消费前缀（consumed_per_source / cursor_offsets_350k.json 同源数据）；
+> 3. 报两个口径：overlap / S2 已读、overlap / S1 已消费；并按 web / code / math 分类给结果；
+> 4. 抽样量写清（建议 >=1M samples 或最近 10k 步全覆盖），脚本落盘、结果 JSON、复现命令齐备。
+>
+> **交付**：MEMORY 顶部一行结论 + reports/report_s1s2_overlap_measured_zh.html（口径 / 样本量 / 逐源结果 / 复现命令）。若 infra 不可达，记 infra 并说明卡点，不猜。
+
 ### ❓ 用户询问（2026-12-06 12:5x）· S1/S2 重叠
 
 > **背景**：data 报 **S2 与 S1 重叠 ≈53.7%**（S2 训练数据中与 S1 重叠的占比；12src 时约 67%，code/math merge 后 53.7%；运行时 BLEND_CURSOR_OFFSETS_JSON 为空，从未部署）。
