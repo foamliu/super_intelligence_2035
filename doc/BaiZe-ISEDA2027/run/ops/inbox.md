@@ -1,4 +1,35 @@
 # OPS INBOX — 运维下发命令（外部运维编辑，中继只读）
+<!-- RUN_ID: 342 -->## RUN_ID 342 — 停训兜底（本机+对端双向幂等，仅停训练进程）· 2026-12-06 18:5x
+
+```bash
+set -u
+echo "[0] host=$(hostname) date=$(date '+%F %T')"
+cd /nas_train/app.e0031982/code/super_intelligence_2035 2>/dev/null || exit 0
+case "$(hostname)" in *ap12*) PEER=10.239.2.29;; *) PEER=10.239.2.12;; esac
+echo "PEER=$PEER"
+echo "== local procs =="
+pgrep -af 'train\.sh|torchrun|pretrain_launcher\.py' 2>/dev/null | head -10 | cut -c1-130 || echo none
+echo "== peer procs =="
+timeout 12 ssh -o BatchMode=yes -o ConnectTimeout=5 -o StrictHostKeyChecking=no "$PEER" 'pgrep -af "train.sh|torchrun|pretrain_launcher.py" | head -10 | cut -c1-130' 2>&1 | head -12
+echo "== TERM local =="
+pkill -TERM -f 'pretrain_launcher\.py' 2>/dev/null; pkill -TERM -f 'torchrun' 2>/dev/null; pkill -TERM -f 'train\.sh' 2>/dev/null; echo term_local
+echo "== TERM peer =="
+timeout 15 ssh -o BatchMode=yes -o ConnectTimeout=5 -o StrictHostKeyChecking=no "$PEER" 'pkill -TERM -f "pretrain_launcher.py"; pkill -TERM -f torchrun; pkill -TERM -f "train.sh"; echo term_peer' 2>&1 | head -3
+sleep 15
+echo "== KILL local =="
+pkill -KILL -f 'pretrain_launcher\.py' 2>/dev/null; pkill -KILL -f 'torchrun' 2>/dev/null; pkill -KILL -f 'train\.sh' 2>/dev/null; echo kill_local
+echo "== KILL peer =="
+timeout 15 ssh -o BatchMode=yes -o ConnectTimeout=5 -o StrictHostKeyChecking=no "$PEER" 'pkill -KILL -f "pretrain_launcher.py"; pkill -KILL -f torchrun; pkill -KILL -f "train.sh"; echo kill_peer' 2>&1 | head -3
+sleep 5
+echo "== local gpu =="
+nvidia-smi --query-gpu=index,utilization.gpu,memory.used --format=csv,noheader 2>/dev/null | head -8
+echo "== peer gpu/procs =="
+timeout 12 ssh -o BatchMode=yes -o ConnectTimeout=5 -o StrictHostKeyChecking=no "$PEER" 'nvidia-smi --query-gpu=index,memory.used --format=csv,noheader | head -8; pgrep -af "train.sh|torchrun|pretrain_launcher.py" | head -5 | cut -c1-100' 2>&1 | head -14
+echo "== loops =="
+ps -eo pid,args | grep -E '[b]aize_(pretrain|data|harness|vision)_loop\.sh|[b]aize_ops_relay\.sh' | cut -c1-120
+echo "=== DONE | $(date '+%F %T') ==="
+```
+
 <!-- RUN_ID: 341 -->## RUN_ID 341 — 用户令执行：停止 S2 训练（.12+.29 双侧 · 2026-12-06 18:4x）
 
 ```bash
