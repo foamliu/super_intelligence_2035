@@ -1,6 +1,8 @@
-WAITING: 0 — **训练运行中 py310+torch2.8.0+cu128+TE2.17.1+tensorwise FP8+FP8_WGRAD=1+flash+DPA=0 · iter~402210/avg20=7.50s/~559k · 0 NaN/0 skip · 5src 50shard · **🔴 600k BLOCKED（全部旋钮已穷尽）**: ①OVERLAP_GATHER=1→CRASH(IndexError) ②FP8_WGRAD=1→噪声级(-0.07s) ③GPU clock lock→无效(700W TDP bound) ④**FP8_DPA=1→CRASH**(`No dot product attention backend is available`, TE 2.17.1 flash+FP8 DPA 不兼容) ⑤BIAS_ACT=1→不兼容(gated=False+gelu) ⑥source merge 12→7→5→step time 不变(7.8-7.9s blockwise/7.4s tensorwise) · **根因=DATA BLEND**: S1 code20%=7.0s/613k vs S2 code40%=7.4-7.5s/~560k · gap=0.4-0.5s · **建议**: 用户重新评估 S2 code 比例(40%→20%?) 或接受 ~560k · 训练继续推进中**
+WAITING: 0 — **训练运行中 py310+torch2.8.0+cu128+TE2.17.1+tensorwise FP8+FP8_WGRAD=1+flash+DPA=0 · iter~402360/avg~7.5s/~559k · 0 NaN/0 skip · 5src 50shard · 🔴 **P0-1 packing 分析完成(2026-12-06 用户令#6·10AM前核心)**: fill_rate S1=100.004% vs S2=100.004% Δ=0.000pp ≪3-5%判据 ⇒ **data-blend packing 非根因，按令「另找」**；docs/sample S2=14.24 ＜ S1=16.30（S2 反更少 I/O）⇒ data-blend 结构性开销假说整体不成立 · 报告 `reports/report_p0_1_packing_efficiency_zh.md` + JSON · **待办(用户令#1-5，无10AM限，需停训)**: #1 blockwise+从402k resume(⚠️blockwise基线=541k 慢于当前tensorwise 559k；blockwise+TE2.17.1patched+torch2.8.0 组合需fresh冒烟) #2 flash vs fused 16卡≥50步大样本重测(flash已开) #3 5src合并保留(已) #4 torch2.8保留(已) #5 TE v2.19+mixedFP8 BLOCKED(10AM后批次) · 训练继续推进中**
 
 > 🔴 **2026-12-04 21:30 用户令 · 吞吐实验 6h 窗 · 已结束（mixed FP8 BLOCKED → production 已恢复 #4138）**。TE 2.17.1 assertion 阻断 mixed FP8，blockwise FP8 上限=541k/7.74s。§20 报告已交付（164KB）。
+
+> 📋 **#4201 心跳（08:05）· 🔴 P0-1 packing 分析完成 · 训练健康 iter 402360/700000 · avg~7.5s/~559k · 0 NaN/0 skip · loss~1.47 · 16 GPU 100% · MemAvail .29~1219G .12~1038G · **P0-1 结论**: S1 vs S2 fill_rate 均=100.004%（Megatron 背靠背拼接+drop_last ⇒ 算法上必≈100%，与文档长度无关）⇒ 「S2 填充率低≥3-5%」判据未命中 ⇒ data-blend packing 非根因；docs/sample S2=14.24＜S1=16.30（S2 文档更长，I/O 更少）⇒ data-blend 结构性开销假说整体不成立 · 采样1M docs（seek读.idx，不占GPU不动训练）· 报告 `reports/report_p0_1_packing_efficiency_zh.md` + `reports/p0_1_packing_data.json` · **「另找」嫌疑**: ①S2单shard体积(code_combined 380GB/shard vs S1 100GB)⇒seek跨度大 ②50 vs 100 shards worker负载均衡 ③TE2.17.1 vs 2.12残余~0.1s · **待办(用户令#1-5)**: 需停训，无10AM限；#1 blockwise+402k resume(慢于当前，需fresh冒烟) #2 flash 16卡大样本 #3#4 已就位 #5 TE v2.19 BLOCKED · 下轮: 停训→blockwise→402k resume→50步冒烟（或先做#2 flash大样本对照）**
 
 > 📋 **#4200 心跳（07:42）· 训练健康运行中 · iter~402210/700000 · avg20=7.50s/~559k tok/s · 0 NaN/0 skip/0 OOM · loss~1.47 · LR warmup 1.05e-4/1e-3 · 16 GPU 100%/75GB/678-697W · MemAvail .29=1219G .12=1038G · py310+torch2.8.0+cu128+TE2.17.1+tensorwise FP8+FP8_WGRAD=1+flash+DPA=0 · 5src/50shard TSV active · **🔴 600k BLOCKED 确认**: avg20=7.50s 远超 6.99s gate，全部 6 旋钮已穷尽 · **未测路径盘点**: M2(MBS=2)不可行(GPU 70GB/80GB，MBS=2 激活翻倍超限) · F3(activation recompute)已 OFF(默认) · F4(torch.compile)风险高(Megatron+Mamba2+FP8) · F5(FA3)未装 · **训练继续推进，等用户决策: 接受~560k 或 减code比例 或 TE v2.19 mixed FP8** · ckpt iter_402000 intact**
 
@@ -87,15 +89,21 @@ WAITING: 0 — **训练运行中 py310+torch2.8.0+cu128+TE2.17.1+tensorwise FP8+
 >
 > 📦 **2026-12-04 用户令（停止调研立即优化吞吐）+ 2026-12-03 运维令（blockwise FP8 内存清理）+ 2026-12-04 运维令（从 iter_402000 resume·删除污染 ckpt 404k/406k）** → 全部已完成。原文归档 daily-memories/2026-12-{03,04,05}.md。
 
-## 进度快照（#4200 · 2026-12-06 07:42）· WAITING=0
+## 进度快照（#4201 · 2026-12-06 08:05）· WAITING=0
 
-**production 状态**：**训练运行中** · py310 + torch 2.8.0+cu128 + TE 2.17.1 + tensorwise FP8 + FP8_WGRAD=1 + flash attn · 5src/50shard TSV active · iter ~402210/700000 · 16 GPU 100%/75GB · avg20=7.50s/~559k tok/s · 0 NaN/0 skip/0 OOM · loss~1.47 · LR warmup 1.05e-4/1e-3 · MemAvail .29=1219G .12=1038G
+**production 状态**：**训练运行中** · py310 + torch 2.8.0+cu128 + TE 2.17.1 + tensorwise FP8 + FP8_WGRAD=1 + flash attn · 5src/50shard TSV active · iter ~402360/700000 · 16 GPU 100%/75GB · avg~7.5s/~559k tok/s · 0 NaN/0 skip/0 OOM · loss~1.47 · LR warmup 1.8e-4/1e-3 · MemAvail .29=1219G .12=1038G
 
-**🔴 600k BLOCKED 最终结论**：
-- 全部 6 个 compute 旋钮已穷尽：①OVERLAP_GATHER(CRASH) ②FP8_WGRAD(噪声-0.07s) ③GPU clock(700W bound) ④FP8_DPA(CRASH) ⑤BIAS_ACT(不兼容) ⑥source merge 12→7→5(ineffective)
-- 未测路径盘点：M2(MBS=2)不可行(GPU 70GB/80GB，MBS=2激活翻倍超限) · F3(activation recompute)已OFF · F4(torch.compile)风险高 · F5(FA3)未装
-- gap=0.4-0.5s vs S1 baseline(7.0s/613k)，根因=DATA BLEND(S1 code20% vs S2 code40%)
-- **待用户决策**: ① 接受~560k 继续训练 ② 减 S2 code 比例(40%→20%?) ③ TE v2.19 升级+mixed FP8(P2-TE19)
+**🔴 P0-1 packing 分析（用户令#6·10AM前核心）✅ 完成**：
+- fill_rate: S1=100.004% vs S2=100.004% · Δ=0.000pp ≪ 3-5% 判据 ⇒ **data-blend packing 非根因，按令「另找」**
+- 机制：Megatron `GPTDataset` 背靠背拼接 + `drop_last_partial_sequence=True` ⇒ fill_rate 算法上必≈100%，与文档长度分布无关
+- docs/sample: S2=14.24 ＜ S1=16.30（S2 code_combined/math_combined 文档更长，I/O 调用更少）⇒ data-blend 结构性开销假说整体不成立
+- 产物：`reports/report_p0_1_packing_efficiency_zh.md` + `reports/p0_1_packing_data.json` + 脚本 `run/p0_1_packing_analysis.py`
+- **「另找」嫌疑**：① S2 单 shard 体积(code_combined 380GB/shard vs S1 100GB)⇒ seek 跨度大 ② 50 vs 100 shards worker 负载均衡 ③ TE2.17.1 vs 2.12 残余 ~0.1s
+
+**🔴 600k BLOCKED 结论（待 P0-1 后重新评估）**：
+- 全部 6 个 compute 旋钮已穷尽（详见 #4199-4200）
+- **原根因判定「DATA BLEND」已被 P0-1 证伪**（packing fill 与 docs/sample 均不指向 S2 变慢）
+- gap=0.4-0.5s vs S1 baseline(7.0s/613k) 的真正根因 **仍未定位**，需排查 shard 体积/worker 均衡/TE 版本
 
 **source count 已证实非瓶颈**（决定性证据）：
 | Config | Sources | Shards | .29 used | avg step | tok/s | Verdict |
@@ -106,10 +114,10 @@ WAITING: 0 — **训练运行中 py310+torch2.8.0+cu128+TE2.17.1+tensorwise FP8+
 | S1 ref | 7       | 100    | ~666G    | 7.0s     | 613k  | TARGET  |
 
 **下一轮唤醒动作**：
-1. **检查训练健康**：`ssh .29 "grep 'iteration' /tmp/baize_s1_baize2b_worker.log | tail -10"` — avg50? 0 NaN? iter 推进?
-2. **ckpt 安全**：save-interval=2000，下一个 ckpt = iter_404000（当前 402210，约需 ~370 步/~46min）
-3. **600k BLOCKED**：等用户决策，训练继续推进
-4. **L1 评测**：下一个 10k 边界 = iter_410000（距当前 ~780 步/~97min）
+1. **用户令#1-5（需停训，无10AM限）**：①#1 停训→common.env FP8_RECIPE=blockwise→从 iter_402000 resume→50步冒烟（⚠️ blockwise 基线=541k 慢于当前 tensorwise 559k；blockwise+TE2.17.1patched+torch2.8.0 组合需 fresh 冒烟确认不崩）②#2 flash vs fused 16卡≥50步大样本重测（flash 已开，#4187 是8卡0.11s样本不足）③#3 5src 合并保留(已就位) ④#4 torch2.8保留(已就位) ⑤#5 TE v2.19+mixedFP8 BLOCKED(10AM后批次)
+2. **检查训练健康**：`ssh .29 "grep 'iteration' /tmp/baize_s1_baize2b_worker.log | tail -5"`
+3. **ckpt 安全**：save-interval=2000，下一个 ckpt = iter_404000
+4. **L1 评测**：下一个 10k 边界 = iter_410000
 
 ---
 
