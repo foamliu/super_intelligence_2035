@@ -2,27 +2,29 @@
 
 WAITING: 0
 
-## 9 arms · 6臂已满100/3臂补跑中 · in100set=883/900 · wake557 16:25
+## 9 arms · 6臂已满100/3臂补跑中 · in100set=881/900 · wake558 16:42
 
-**覆盖矩阵（金标100 × 9臂，16:25 实测）**：
-| arm | in100set | nonempty | runner | 状态 |
-|:--|:--:|:--:|:--|:--|
-| 0 | 100 | 85 | done | ✅ |
-| 1 | 91 | 77 | 3013437(alive) | 🔄缺9·working sphinx-10449(19min) |
-| 2 | 94 | 78 | 911193(alive) | 🔄缺6·working sphinx-10614(5min) |
-| 3 | 93 | 74 | 922787(alive) | 🔄缺7·working sphinx-10466(9min) |
-| 4 | 100 | 98 | done | ✅ |
-| 5 | 100 | 81 | done | ✅ |
-| 6 | 100 | 87 | done | ✅ |
-| 7 | 100 | 85 | done | ✅ |
-| 8 | 100 | 96 | done | ✅ |
+**覆盖矩阵（金标100 × 9臂，16:42 实测）**：
+| arm | in100set | runner | 状态 |
+|:--|:--:|:--|:--|
+| 0 | 100 | done | ✅ |
+| 1 | 93 | 3013437(alive,8h) | 🔄缺7 |
+| 2 | 95 | 911193(alive,8h) | 🔄缺5 |
+| 3 | 93 | 922787(alive,8h) | 🔄缺7 |
+| 4 | 100 | done | ✅ |
+| 5 | 100 | done | ✅ |
+| 6 | 100 | done | ✅ |
+| 7 | 100 | done | ✅ |
+| 8 | 100 | done | ✅ |
 
-- **in100set = 883/900**；6 臂已达 100；3 臂(1,2,3)缺 22 case，3 runner 全活（子进程 run_single.py 正在跑 sphinx-doc 题）
+- **in100set = 881/900**；6 臂已达 100；3 臂(1,2,3)缺 19 case，3 旧 runner 全活（sphinx-doc 题 serial 推进）
+- 🔴 **二次重复启动清理（16:42）**：发现 5 个新 runner（PID 612234/657454/664911/676487/688767，~39min old，写 arms 0/4/5/6/7——均已完成）= 重复启动（同 14:10 模式）。已 kill 5 dup，保留 3 旧 runner（arms 1,2,3）。dup 烧 API 配额+加剧 429+有覆盖非空 patch 风险。
 - **sha256(ablation_set_100) = a88158d2…09c01ec** · **分母修复 commit 04d584eef6**（merge/eval/parse 不过滤空 patch→n=100/arm）
-- **429**：9100.log 32253 行（上游 per-key 限流 ~8.7%·非自拥塞·见下方 Q1-Q4 已答）；arms 持续推进
+- **429**：9100.log 32508 行（+255 since 16:25；上游 per-key 限流 ~8.7%·非自拥塞·Q1-Q4 已答）；usage_9100 请求持续流入（16:41 仍有成功）→ arms 推进中
 - **系统健康**：load 24/224✅ · mem avail 1190G✅ · harness 进程 CPU 均<1% · 无失控
-- **ETA**：3 臂缺 22 case，sphinx-doc 题 ~20-30min/case（serial）→ ~3h → ~19:30
+- **ETA**：3 臂缺 19 case，sphinx-doc 题 ~20-30min/case（serial）→ ~3h → ~19:30-20:00
 - **下一步**：① 等 arm1/2/3 补满 100 → ② 9臂 merge+eval(分母=100) → ③ 出 9×100 ablation 报告
+- **待查**：dup 为何二次发生（~15:58 启动）—— 下轮查 loop 日志 / launch_ablation_9way.sh 是否被重复调用
 
 ## ❓ 用户询问 2026-12-06 11:0x · 「不是 9 配置 900 吗，怎么分母变成 800 了」· ✅ 已修复
 
@@ -143,10 +145,10 @@ HTTP 429 time=93.5s               （5 次 retry 全失败后返回 429）
 - **金标清单 sha256**：`a88158d237824dfbd2fb780eabefe0fdc4c2a29862eb9fa38872b2a3e09c01ec`
 
 ```
-PHASE:        9-way ablation predict (fixed 100-set) — 883/900 done, 3 arms 补跑中
-已完成:       分母bug修复(04d584e); 429排查(Q1-Q4已答); 金标100清单冻结(sha=a88158d2); 6臂满100; MEMORY归档(40.8KB→26KB)
-当前动作:     16:25 巡检 — 883/900 in100set; 3臂(1,2,3)缺22·3 runner全活(子进程run_single跑sphinx-doc题); 429间歇(上游per-key~8.7%); load24/224✅·mem1190G✅
-下一步:       等3臂补满100(ETA~19:30) → 9臂merge+eval(分母=100) → 出9×100 ablation报告(McNemar)
+PHASE:        9-way ablation predict (fixed 100-set) — 881/900 done, 3 arms 补跑中
+已完成:       分母bug修复(04d584e); 429排查(Q1-Q4已答); 金标100清单冻结(sha=a88158d2); 6臂满100; 二次dup清理(kill5); MEMORY归档(40.8KB→26KB)
+当前动作:     16:42 巡检 — 881/900 in100set; 3臂(1,2,3)缺19·3旧runner全活(sphinx-doc serial); kill5个二次dup runner(arms0/4/5/6/7已完成); 429间歇(9100:32508行·上游~8.7%); load24/224✅·mem1190G✅
+下一步:       等3臂补满100(ETA~19:30-20:00) → 9臂merge+eval(分母=100) → 出9×100 ablation报告(McNemar); 下轮查dup二次发生原因
 阻塞:         无(429上游per-key限流·arms持续推进)
 ERROR_COUNT:  0
 ```
@@ -157,7 +159,7 @@ ERROR_COUNT:  0
 >
 > ---
 
-> **心跳 wake557 · 16:25** — 883/900 in100set·6臂满100·3臂(1,2,3)缺22·3 runner全活(run_single跑sphinx-doc)·429间歇(9100:32253行·上游~8.7%)·load24/224✅·mem1190G✅·ETA~19:30·下一步:3臂补满→merge+eval(n=100)→ablation报告 · 📦体积:TASK=14KB/MEMORY=26KB(归档14.8KB)
+> **心跳 wake558 · 16:42** — 881/900 in100set·6臂满100·3臂(1,2,3)缺19·3旧runner全活(sphinx-doc serial)·kill5个二次dup(arms0/4/5/6/7已完成)·429间歇(9100:32508行·上游~8.7%)·load24/224✅·mem1190G✅·ETA~19:30-20:00·下一步:3臂补满→merge+eval(n=100)→ablation报告;下轮查dup二次原因 · 📦体积:TASK=14KB/MEMORY=26KB(归档14.8KB)
 
 > ✅ **用户令 · 2026-11-29 09:0x — 改进 run1 报告：改名 + 补配置注 + 加 token 效率分析** · ✅ 全闭环（08:36 初版 + checkpoint 修正）
 >
