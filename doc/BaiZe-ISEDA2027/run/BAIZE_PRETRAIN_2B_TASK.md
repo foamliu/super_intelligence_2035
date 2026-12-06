@@ -1,12 +1,25 @@
 ﻿# BAIZE_PRETRAIN_2B_TASK.md
 
-> ## 🚨 立即执行（最高优先）· 2026-12-06 Cline 代录
+> ## 🚨 立即执行（最高优先）· 2026-12-06 Cline 代录（含用户追加令：torch 立即升 cu129）
 >
-> **现在就做，不停训之外无任何前置条件，该停训就停训：**
-> **① 停训 → ② `FP8_RECIPE=blockwise`（当前是 tensorwise，必须切回）→ ③ 从 `iter_402000` resume → ④ 50 步冒烟（记 step time / tok/s / 0 NaN / 0 skip）。**
+> **用户在 2026-12-06 追加明确令**：「两台服务器已经是 cuda-12.9 了，**必须立即**将 torch 2.8.0+cu128 升级为 torch 2.8.0+cu129」。
 >
-> **torch**：当前 `2.8.0+cu128`，冻结区 #4 目标是 `cu129`。**本次切 blockwise 不因 cu128 阻塞**（先跑起来，verify_config.sh 的 torch 项 cu128 报 WARN/FAIL 属已知）；cu129 升级是后续独立一步，排在本轮冒烟之后。
+> **现在就做（该停训就停训，不停训之外无前置条件）：**
+> **① 停训 → ② 两台机（`.29`+`.12`）py310 env 都把 torch 换成 `torch-2.8.0+cu129-cp310`（当前=+cu128）→ ③ `FP8_RECIPE=blockwise`（当前 tensorwise，必须切回）→ ④ 跑 `verify_config.sh`（torch 项现在应=2.8.0+cu129/12.9 全绿）→ ⑤ 从 `iter_402000` resume → ⑥ 50 步冒烟（记 step time / tok/s / 0 NaN / 0 skip）。**
+>
+> **torch 升 cu129 具体命令**（两机 py310 各执行一次，官方 wheel `torch-2.8.0+cu129-cp310-cp310-manylinux_2_28_x86_64.whl` 已确认存在于 download.pytorch.org/whl/cu129）：
+> ```bash
+> pip install --no-cache-dir "torch==2.8.0+cu129" --index-url https://download.pytorch.org/whl/cu129
+> # 若上面 +++ 版本号匹配不上，退而用（同索引，wheel 自带 +cu129）：
+> # pip install --no-cache-dir torch==2.8.0 --index-url https://download.pytorch.org/whl/cu129
+> python -c "import torch;print(torch.__version__, torch.version.cuda)"   # 必须输出: 2.8.0+cu129 12.9
+> ```
+> - ⚠️ **两台机都换**（`.29` 与 `.12` 必须同版本，否则分布式初始化 ABI 不一致）。
+> - ⚠️ 换完 torch 后**首次起训前**确认 flash_attn / TE 2.17.1 与该 torch 的 ABI 仍兼容（若不兼容按既有 patch 流程处理，记 MEMORY）；这是 cu129 升级的**唯一风险点**。
+> - cu129 升级**不是后置项**——它是本轮立即执行的第 ② 步，先于 blockwise resume。
+>
 > **完成后**：再做「用户令 #2」flash 16卡大样本重测（#6 P0-1 已完成、无需再做）。
+
 
 
 > ## 🔴 用户令（Cline 代录 · 原文下发）· 2026-12-06 晨 · **blockwise 口径 + 保留已有收益旋钮 + 10AM 前做 P0-1 packing 分析**
