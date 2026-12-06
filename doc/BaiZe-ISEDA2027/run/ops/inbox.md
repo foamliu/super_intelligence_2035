@@ -1,4 +1,31 @@
 # OPS INBOX — 运维下发命令（外部运维编辑，中继只读）
+<!-- RUN_ID: 343 -->## RUN_ID 343 — 数据处理提速：空闲算力/当前并行度取证（只读 · .12 · 2026-12-06 19:0x）
+
+```bash
+set -u
+echo "[0] host=$(hostname) date=$(date '+%F %T')"
+cd /nas_train/app.e0031982/code/super_intelligence_2035 2>/dev/null || exit 0
+echo "== cores/mem/load =="
+nproc
+free -g | head -3
+cat /proc/loadavg
+echo "== top cpu procs =="
+ps -eo pid,pcpu,pmem,etimes,args --sort=-pcpu 2>/dev/null | head -12 | cut -c1-160
+echo "== data jobs =="
+pgrep -af 'merge|tokeniz|blend|cursor|overlap|opencode' 2>/dev/null | head -15 | cut -c1-150 || echo none
+echo "== data loop log =="
+ls -l /tmp/baize_data_loop.log 2>/dev/null
+tail -6 /tmp/baize_data_loop.log 2>/dev/null | cut -c1-200
+echo "== gpu (should be idle) =="
+nvidia-smi --query-gpu=index,utilization.gpu,memory.used --format=csv,noheader 2>/dev/null | head -8
+echo "== io =="
+vmstat 1 3 2>/dev/null | tail -2
+df -h /nas_train 2>/dev/null | tail -1
+echo "== data task book mtime =="
+ls -l doc/BaiZe-ISEDA2027/run/BAIZE_DATA_TASK.md doc/BaiZe-ISEDA2027/run/MEMORY_DATA.md 2>/dev/null
+echo "=== DONE | $(date '+%F %T') ==="
+```
+
 <!-- RUN_ID: 342 -->## RUN_ID 342 — 停训兜底（本机+对端双向幂等，仅停训练进程）· 2026-12-06 18:5x
 
 ```bash
