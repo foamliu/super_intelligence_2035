@@ -7723,3 +7723,46 @@ echo "=== DONE 334 | $(date '+%F %T') ==="
 ```
 SKIP: RUN 334 仅 .12 执行
 ```
+
+---
+
+## RUN_ID 334 · 2026-12-06 14:01:27 · host=`whag0pgpuap12` · exit=0
+
+**命令**
+```bash
+set -u
+case "$(hostname)" in *ap12*) ;; *) echo "SKIP: RUN 334 仅 .12 执行"; exit 0;; esac
+echo "[0] host=$(hostname) date=$(date '+%F %T')"
+echo "== A. 残余 merge / 数据作业 =="
+ps -eo pid,etime,cmd | grep -E 's2_.*merge|merge.*\.sh|data_pipeline/.*\.py|preprocess_data_cm' | grep -v grep | cut -c1-200 | head -12
+echo "== B. 停止（不动 opencode 答案进程）=="
+pkill -f 's2_math_new_only_merge.sh' 2>/dev/null && echo "  killed math_only_merge" || echo "  no math_only_merge"
+pkill -f 'data/blendswitch/.*merge' 2>/dev/null && echo "  killed blendswitch merge" || echo "  no blendswitch merge"
+sleep 2
+echo "== C. 停止后 =="
+ps -eo pid,etime,cmd | grep -E 's2_.*merge|data_pipeline/.*\.py|preprocess_data_cm' | grep -v grep | cut -c1-180 | head -8 || echo "  none"
+echo "== D. data agent 答案进程（应保留）=="
+pgrep -af 'opencode run.*glm-5.2' | grep -i 'BAIZE_DATA_TASK' | cut -c1-150 | head -3 || echo "  no data agent"
+echo "== E. pretrain =="
+tail -1 /tmp/baize_s1_baize2b_worker.log 2>/dev/null | cut -c1-170
+echo "=== DONE 334 | $(date '+%F %T') ==="
+```
+
+**输出**
+```
+[0] host=whag0pgpuap12 date=2026-12-06 14:01:27
+== A. 残余 merge / 数据作业 ==
+2438812       18:03 bash /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/data/blendswitch/s2_math_new_only_merge.sh
+2939775       11:05 timeout -k 15 2400 opencode run --auto -m agi-gateway/glm-5.2 # BAIZE_PRETRAIN_2B_TASK.md? ### ❓ 用户令（2026-12-06 14:1x）· 实测 S1/S2 重叠率  > **要求**：不用�
+2939776       11:05 opencode run --auto -m agi-gateway/glm-5.2 # BAIZE_PRETRAIN_2B_TASK.md? ### ❓ 用户令（2026-12-06 14:1x）· 实测 S1/S2 重叠率  > **要求**：不用估算、不用单测
+== B. 停止（不动 opencode 答案进程）==
+  killed math_only_merge
+  killed blendswitch merge
+== C. 停止后 ==
+2939775       11:07 timeout -k 15 2400 opencode run --auto -m agi-gateway/glm-5.2 # BAIZE_PRETRAIN_2B_TASK.md? ### ❓ 用户令（2026-12-06 14:1x）· 实测 S1/S2 重叠率  > *
+2939776       11:07 opencode run --auto -m agi-gateway/glm-5.2 # BAIZE_PRETRAIN_2B_TASK.md? ### ❓ 用户令（2026-12-06 14:1x）· 实测 S1/S2 重叠率  > **要求**：不用�
+== D. data agent 答案进程（应保留）==
+== E. pretrain ==
+ [2026-12-06 14:01:04] iteration   403780/  700000 | consumed samples:    103367680 | elapsed time per iteration (ms): 7942.2 | learning rate: 8.900000E-04 | global batch
+=== DONE 334 | 2026-12-06 14:01:29 ===
+```
