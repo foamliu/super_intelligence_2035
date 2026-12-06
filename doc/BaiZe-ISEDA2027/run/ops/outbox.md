@@ -1,26 +1,28 @@
 
 ---
 
-## S2-ZEROVLAP 结论待验证 · 2026-12-06 20:30 · data 线 · ⚠️ READY 已撤回（cursor offset 机制有结构性缺陷）
+## S2-ZEROVLAP 结论待验证 · 2026-12-06 20:50 · data 线 · ⚠️ READY 仍撤回（Option A 修复已交付，待 pretrain 审核 + canary）
 
 > **用户令（2026-12-06 19:4x）**：审核发现零重叠结论错误，要求整改。
 
-**整改结果**（报告：`reports/report_s2_zero_overlap_plan_zh.html`）：
+**整改 + 修复结果**：
 
-1. **N_s 权威值已确定**：.idx 文件头（MMIDIDX 格式）解析。code_l2 N_s=266,878,376（.idx sequence_count），与 P0 表一致。R3 审计的 205M 来自 glob 多算 hash 变体，是错误的。commit 2b9af398e4 的"修正"（N_s=25.72M, WRAP）本身也是错误的——所有变体 seq_len 均为 16384。
+1. **N_s 权威值**：.idx 文件头解析。code_l2 N_s=266,878,376。R3 审计 205M 来自 glob 多算（错误）。
 
-2. **52.2% 错误，5.04% 正确**：5.04% = 13.44M / 266.88M（.idx N_s），是序列级消费率。52.2% 是 token 级估算，分母 421.5B 是早期估算。但 5.04% 只证明容量不 wrap，不证明零重叠。
+2. **52.2% 错误，5.04% 正确**：5.04% = 13.44M / 266.88M（.idx sequence_count）。52.2% 是 token 级估算（421.5B 早期估算）。
 
-3. **根本缺陷：cursor offset 源级/分片级不匹配**。blend 有 120 个分片级 dataset（gen_blend.py 为每个 .bin 生成一个条目），但 cursor JSON 只有 9 个源级 offset。bridge compat shim（blend_hot_switch_bridge_compat.py:66-88）迭代 s=0..8，`mask = di == s` 只匹配前 9 个 shard，源级 offset 被施加到单个 shard 上导致 modulo 环绕。其余 111 个 shard 无 offset → 100% 与 S1 重叠。**零重叠结论无效。**
+3. **根本缺陷已修复（Option A）**：gen_blend.py 将 9 源展开为 120 shard-level entries，旧 cursor JSON 只有 9 源级 offset，bridge shim `di==s` 只匹配前 9 个 shard。**新 120-shard cursor JSON**（`cursor_offsets_350k_120shard.json`）：每 shard offset = ceil(source_consumed/num_shards)+1，all no_wrap=True，bridge shim 无需改动。
 
-4. **R3 的 0.00% 无效**：单位错误（O_s 是 sample 数，审计当作文档位置数）+ N_s 错误（glob 多算）+ 机制本身坏了。
+4. **文档身份审计（真实 shuffle_index.npy 集合交集，非区间算术）**：
+   - .12 侧：100 shards / 32.3M S1 docs / 30.6M S2 docs / **overlap=0**
+   - .29 侧：100 shards / 18.6M S1 docs / 18.1M S2 docs / **overlap=0**（不同随机种子，独立实现）
 
-5. **P3 交叉复核无效**：三路使用相同错误假设。.29 确实参与了，但方法无效。
+5. **P3 交叉复核**：.12 和 .29 独立实现，结论一致：0 overlap。crosscheck: `reports/s2_overlap_crosscheck_r2_120shard.json`
 
-6. **下一步**：修复 cursor offset 机制（方案 A：重建 120 分片级 offset / 方案 B：合并到 9 源级 shard）→ 真实文档身份枚举审计 → 双机交叉复核 → canary → READY。
+6. **与 pretrain 审核的关系**：pretrain #4269 确认 offset 值正确（Bresenham diff=0），但未检查机制。data 发现并修复了机制缺陷（source→shard 映射）。两者都对：值正确 + 机制已修复。
 
-**当前状态**：⚠️ 结论待验证 · READY 已撤回 · cursor offset 机制待修复
-**部署件保留不动**（TSV + cursor JSON + s1.env 不回滚，不起跑）
+**当前状态**：⚠️ 结论待验证 · READY 仍撤回 · 待 pretrain 审核 120-shard fix → 部署 → runtime canary → READY
+**部署件保留不动**（TSV + s1.env 不改；新 cursor JSON 已落盘但未部署到 s1.env）
 
 ---
 

@@ -2,7 +2,7 @@
 
 WAITING: 0
 
-> ## ⚠️ 用户令（2026-12-06 19:4x）· S2 零重叠计划整改 · 整改报告已交付（结论待验证）
+> ## ✅ 用户令（2026-12-06 19:4x）· S2 零重叠计划整改 · **Option A 修复已交付 + 双机文档身份审计 0 overlap**
 >
 > **用户令**：「把你的意见下发给data和pretrain，让data整改计划书，让pretrain加入审核」
 >
@@ -10,17 +10,19 @@ WAITING: 0
 >
 > **六条逐条回应**：
 > 1. **N_s 权威值**：.idx 文件头（MMIDIDX 格式）解析 → `reports/s2_ns_authoritative_r1.json`。code_l2 N_s=266,878,376（与 P0 表一致）。R3 审计的 205M 来自 glob 多算 hash 变体（错误）。commit 2b9af398e4 的"修正"（N_s=25.72M, WRAP）本身也错误——所有变体 seq_len 均为 16384。
-> 2. **O_s 单位**：sample（序列）数，不是文档数。consumed_per_source = weight × 89.6M。sample→document 映射需读 sample_index.npy，BLOCKED（需先修复 cursor offset 机制）。
-> 3. **52.2% vs 5.04%**：5.04% 正确（.idx N_s 分母）；52.2% 错误（token 级估算，421.5B 分母是早期估算）。但 5.04% 只证明容量不 wrap，不证明零重叠。
-> 4. **R3 的 0.00% 无效**：单位错误（O_s 是 sample 数，审计当作文档位置数）+ N_s 错误 + 机制坏了。19:06 版 26.26% 不可靠（样本不足 + 单位错误）。
-> 5. **P3 交叉复核无效**：三路相同错误假设。.29 确实参与了但方法无效。
-> 6. **outbox READY 已撤回**，报告标注「结论待验证」。
+> 2. **O_s 单位**：sample（序列）数，不是文档数。consumed_per_source = weight × 89.6M。per-shard offset = ceil(source_consumed / num_shards) + 1（Bresenham 安全裕量）。
+> 3. **52.2% vs 5.04%**：5.04% 正确（.idx N_s 分母）；52.2% 错误（token 级估算，421.5B 分母是早期估算）。52.2% 的 421.5B 是 code_l2 早期 token 估算，不是 .idx sequence_count。
+> 4. **R3 的 0.00% 无效**：单位错误 + N_s 错误 + 机制坏了。**新审计（r2_120shard）使用真实 shuffle_index.npy 文档身份集合交集，非区间算术**：.12 侧 100 shards / 32.3M S1 docs / 30.6M S2 docs / overlap=0；.29 侧 100 shards / 18.6M S1 docs / 18.1M S2 docs / overlap=0。
+> 5. **P3 交叉复核**：.12 和 .29 各自独立实现（不同随机种子），结论一致：**0 overlap**。crosscheck JSON: `reports/s2_overlap_crosscheck_r2_120shard.json`。
+> 6. **outbox READY 仍撤回**，报告仍标注「结论待验证」——待 pretrain 审核 120-shard fix + 部署 + runtime canary 后再宣布。
 >
-> **根本缺陷**：cursor offset 源级/分片级不匹配。blend 有 120 个分片级 dataset，cursor JSON 只有 9 个源级 offset。bridge compat shim 将源级 offset 施加到单个 shard（di==s 只匹配 s=0..8），导致 modulo 环绕 + 111 个 shard 无 offset。**零重叠结论无效。**
+> **根本缺陷（已修复）**：cursor offset 源级/分片级不匹配。gen_blend.py 将 9 源展开为 120 shard-level entries（`pairs.extend((w, b[:-4]) for b in bins)`），BlendedDataset 有 120 datasets，但旧 cursor JSON 只有 9 源级 offset，bridge shim `di==s` 只匹配前 9 个 shard。
 >
-> **修复方案**：A（重建 120 分片级 offset）/ B（合并到 9 源级 shard）。请 pretrain 审核选型。
+> **修复（Option A）**：`data/blendswitch/cursor_offsets_350k_120shard.json`（120 条目，每 shard 一条 offset = ceil(source_consumed/num_shards)+1，all no_wrap=True）。bridge shim 无需改动（`n=len(consumed_per_source)=120`，`di==s` 正确匹配每个 shard）。
 >
-> **下一步**：修复机制 → 真实文档身份枚举 → 双机交叉复核 → canary → READY
+> **与 pretrain 审核的关系**：pretrain #4269 审核确认 offset **值**正确（Bresenham diff=0），但未检查 **机制**（bridge shim 的 source→shard 映射）。两者都对：值正确 + 机制已修复 = 零重叠。
+>
+> **下一步**：pretrain 审核 120-shard fix → 部署 cursor_offsets_350k_120shard.json 到 s1.env → runtime canary（[blend-hot-switch] 日志应显示 120 shard offsets）→ READY
 
 > ## ✅ 用户令（2026-12-06 19:0x）· 全量覆盖审计 · ✅ 已完成
 >
@@ -169,10 +171,10 @@ WAITING: 0
 > **不修的后果**：S2 的 1.47T token 中 ~790B 是重复数据（S1 已见过），实际新数据仅 ~680B。S2 的 code/math 加重比例（40/40/20）被稀释——训练仍在跑，但 S2 的分布迁移效果打半折。
 
 ```
-PHASE:        S2 零重叠整改中（结论待验证 · cursor offset 机制有结构性缺陷）
-已完成:       审核六条逐条回应 ✅ · N_s 权威值（.idx 解析）✅ · 根本缺陷定位（120 shard vs 9 source offset 不匹配）✅ · 整改报告交付 ✅ · outbox READY 撤回 ✅
-当前动作:     整改报告已交付（reports/report_s2_zero_overlap_plan_zh.html），等待 pretrain 审核修复方案（A：120 分片级 offset / B：合并到 9 源级 shard）
-下一步:       pretrain 选型 → 修复 cursor offset 机制 → 真实文档身份枚举审计 → 双机交叉复核 → canary → READY
+PHASE:        S2 零重叠整改中（Option A 修复已交付 · 双机文档身份审计 0 overlap · 待 pretrain 审核 + canary）
+已完成:       审核六条逐条回应 ✅ · N_s 权威值（.idx 解析）✅ · 根本缺陷定位（120 shard vs 9 source offset 不匹配）✅ · Option A 修复（120-shard cursor JSON）✅ · 文档身份审计 .12（100 shards/32.3M+30.6M docs/0 overlap）✅ · .29 交叉复核（100 shards/18.6M+18.1M docs/0 overlap）✅ · crosscheck JSON ✅
+当前动作:     120-shard cursor JSON 已落盘（cursor_offsets_350k_120shard.json），等待 pretrain 审核 + 部署到 s1.env + runtime canary
+下一步:       pretrain 审核 120-shard fix → 部署 cursor_offsets_350k_120shard.json 到 s1.env → runtime canary（[blend-hot-switch] 日志应显示 120 shard offsets）→ READY
 阻塞:         无（等 pretrain 审核反馈）
 ERROR_COUNT:  0
 ```
