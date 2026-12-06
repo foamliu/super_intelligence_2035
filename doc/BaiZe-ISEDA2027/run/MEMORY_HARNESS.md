@@ -2,35 +2,35 @@
 
 WAITING: 0
 
-## 🚀 9×100 ablation run2 (token采集) 运行中 · wake661 06:28
+## 🚀 9×100 ablation run2 (token采集) 运行中 · wake662 06:42
 
 **用户令 2026-12-06 20:0x**：9×100数据保存 · 9×200停下 · 重跑9×100采集token · 不采token=白做
 - **9×200 已停** ✅ · **9×100 run1 数据已保存** ✅ · **run2 token 采集✅**（gw_proxy per-arm /tmp/gw_proxy_usage_arm{0-8}.jsonl + pred JSON 内嵌 usage 字段：input_tokens/output_tokens/total_tokens/n_api_calls · 已抽样核验 arm4/arm8 ✅）
 
-### 9×100 run2 进度（06:28 · wake661 巡检 · 429 100% 全臂停滞持续 ~1h17min）
+### 9×100 run2 进度（06:42 · wake662 巡检 · 429 正在恢复）
 
-- **9 runner 全活**（PIDs: 75904/88085/105677/119444=arms0-3 · 132441/143098/152953/161820=arms4-7 · 2598174=arm8 · 全部 --ids-file ablation_set_100.txt ✅ · etimes arms0-7≈35300s(9.8h) arm8≈4900s(1.4h)）
-- **9 per-arm gw_proxy 全活**（ports 9100-9108 · PIDs 3359721-3372408 · etimes≈36200s(10h) · per-arm logs /tmp/gw_proxy_arm{0-8}.log 活跃）
-- **token 采集✅**：pred JSON 内嵌 `usage` 字段（input_tokens/output_tokens/total_tokens/n_api_calls · 抽样核验 arm8: input=1458941/output=19934/total=1478875/n_calls=41 · arm4: input=5219624/output=221979/total=5441603/n_calls=275）+ gw_proxy per-arm usage log
-- **进度（predictions · 06:28 实测 · files count）**：
+- **9 runner 全活**（PIDs: 75904/88085/105677/119444=arms0-3 · 132441/143098/152953/161820=arms4-7 · 2598174=arm8 · 全部 --ids-file ablation_set_100.txt ✅ · etimes arms0-7≈36100s(10h) arm8≈5960s(1.66h)）
+- **9 per-arm gw_proxy 全活**（ports 9100-9108 · PIDs 3359721-3372408 · etimes≈36750s(10.2h)）
+- **token 采集✅**：pred JSON 内嵌 `usage` + gw_proxy per-arm usage log（arm0 usage log 06:41:08-06:41:31 多笔成功 · tokens 2655-10640 ✅）
+- **进度（predictions · 06:37 实测 · files count）**：
   | arm | files/100 |
   |:--|:--|
-  | 0 | 36 |
-  | 1 | 47 |
-  | 2 | 47 |
-  | 3 | 46 |
-  | 4 | 45 |
-  | 5 | 40 |
-  | 6 | 47 |
-  | 7 | 39 |
-  | 8 | 94 |
-  **合计 files=441/900(49.0%)**
-- **🔴 429 100% 全臂停滞（05:11起 · 持续~1h17min · infra 铁律2）**：全部 9 个 per-arm usage log frozen 05:11-05:12（~4650s 前无成功请求）· 各 per-arm log 末 20 行全 429 retry · gw_proxy:9100 直测 12s timeout · **429 来自上游 agi-gateway.cxmt.com per-key 限流**（wake651 查证：直连上游仍 429）· runner 自动 retry，恢复后自动续跑 · no-patch 结果会被 re-run（runner L329: 只跳过非空 patch）。
+  | 0 | 39 |
+  | 1 | 48 |
+  | 2 | 48 |
+  | 3 | 47 |
+  | 4 | 46 |
+  | 5 | 41 |
+  | 6 | 48 |
+  | 7 | 40 |
+  | 8 | 100 |
+  **合计 files=457/900(50.8%)** · arm8 已满100并在 re-run no-patch cases（06:36:55/06:41:20 新出 patch ✅）
+- **🟡 429 恢复中（05:11起严重 · 06:41起恢复）**：直连上游 agi-gateway.cxmt.com/v1 curl 测试 = **200 OK**（0.15s）⇒ 上游已不限流；gw_proxy usage log 06:41:08+ 多笔成功请求流入 · 仍有间歇 429 retry（部分请求被限）· runner 自动 retry 续跑 · 429 期间 no-patch 结果会在 runner 单遍 pass 中被 re-run（runner L329: 只跳过非空 patch）。
 - ablation_set_100.txt sha256=a88158d2…09c01ec · 100 ids ✅
-- **系统健康**：load 24.48/224✅ · mem avail 1011G✅ · 无 CPU/mem 失控 · 最高 CPU 进程=opencode 自身 28.4%（正常）
-- **ETA**：429 未恢复前无法推进；429 恢复后 arms 0-7(~40/100 · ~3 cases/h/臂 · ~20h) · arm8(94→100 · ~1h)
-- **计划**：runner 继续自然跑（429 retry 自动重试）→ 全臂完成后 eval → 出带token效率ablation报告
-- **arm8 run2 eval**（04:53 已跑）: resolved=49/100（vs run1=58；含 infra missing，补跑受 429 阻塞）
+- **系统健康**：load ~24/224✅ · mem avail ~1011G✅ · 无 CPU/mem 失控
+- **ETA**：429 已恢复 ⇒ arms 0-7(~40-48/100 · 429 清除后 ~6 cases/h/臂 · ~10h) · arm8(100 已满 · re-run no-patch 中 · ~30min 完成)
+- **计划**：runner 继续自然跑 → arm8 完成后 eval run2 → 全臂完成后 eval → 出带token效率ablation报告
+- **arm8 run2 eval**（04:53 已跑 · 旧）: resolved=49/100（vs run1=58；含 infra missing，补跑后需重 eval）
 
 > 📦 arm8 run1 eval=58%（金标）· run2 eval=49%（含19 infra missing，补跑后重 eval）
 > 📦 run1 根因分析（wake574-575，已修复，归档备查）：
