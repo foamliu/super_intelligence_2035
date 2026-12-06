@@ -421,3 +421,67 @@
 2. **🔴 recipe.py path_to_cache** — pretrain 声称已改但 git diff 为空。需确认改动是否落地
 3. **🟡 corrected JSON** — 仍需部署以解决 52 wrapping（4.85% overlap）
 4. **NFS cache 已就绪** — 484 files / ~24GB 在 `/nas_train/app.e0031982/cache/baize_index_cache/`
+
+---
+
+## §31. 05:30 更新 — ✅ 训练已起跑（第三次, 05:10）· 120 步完成 · 监控 canary + OOM
+
+**重大变化**: pretrain 于 05:10 成功起跑训练（第三次尝试）。前两次均失败（22:37 OOM / 04:11 FileNotFoundError）。
+
+**起跑确认**:
+- PID 2011678+ (8 ranks on .12), PID on .29 (8 ranks)
+- 16 GPU 全满载: .12 85-100% / .29 99-100%, 各 ~75GB
+- checkpoint: iter_0404000 loaded ✅
+- blend: **9src/120shard** 确认（process cmdline 含 120 shard 路径 + 9 源权重）
+- BLEND_TSV: s1.env 默认仍为 5src，但 pretrain 通过环境变量覆盖为 9src_zerovlap ✅
+- cursor JSON: 120shard JSON (original, NOT corrected) ✅
+
+**OOM 修复确认（pretrain 已落地）**:
+- `BAIZE_NUM_WORKERS=4` ✅ (从 8 降至 4)
+- `BAIZE_INDEX_CACHE_DIR=/nas_train/app.e0031982/cache/baize_index_cache` ✅ (NFS, 非 /tmp)
+- `path_to_cache` 已设入 GPTDatasetConfig ✅ (日志可见 `path_to_cache='/nas_train/app.e0031982/cache/baize_index_cache'`)
+- `defer_npy_index_mmap=False` (仍为 false — 与 shim 不兼容，未改)
+- offset cache 已保存到 NFS: `[blend-hot-switch] Saved offset cache: .../dcca9294...-BlendedDataset-train-dataset_sample_index_offset.npy`
+
+**Offset 生效证据（夜间令任务 1 更新）**:
+- shim 日志: 831 行 `[blend-hot-switch]`，含 799 行 per-source offset
+- **100 个共享源有非零 offset** (Source 0-67, 78-109) ✅ 符合预期
+- **20 个新源 offset=0 被跳过** (Source 68-77=stackv3_filt, 110-119=math_new_combined) ✅ 符合预期
+- ⚠️ **100/100 源有 wrapping** (wrapped=offset) — 原 JSON 未 corrected，~4.85% overlap
+- 证据 JSON: `reports/s2_runtime_offset_evidence_r1.json` (已更新为第三次起跑数据)
+
+**训练健康指标 (iter 404120, 05:29)**:
+- step time: avg9=7.67s (range 7.60-7.82s, 含 11.18s warmup step)
+- loss: 1.478-1.500 (warmup phase, LR 5e-6→6e-5, warmup 120/2000)
+- grad norm: 0.059-0.079 (stable)
+- 0 NaN / 0 skip / 0 OOM ✅
+- step ≤7.4s: **FAIL** (7.67 > 7.4, 但与历史一致)
+
+**内存状态 (05:29)**:
+- .12: MemAvailable=945GB / AnonPages=816GB / Cached=247GB
+- .29: MemAvailable=1128GB / AnonPages=796GB
+- AnonPages 趋势: 初始化峰值 ~854GB(05:27) → 回落 816GB(05:29) → **可能在稳定**
+- 前次 OOM(02:26): AnonPages=1800GB → 当前 816GB，余量充足
+- `path_to_cache` + `NUM_WORKERS=4` 可能已缓解 OOM（待持续监控）
+
+**Canary 状态 (200 步门)**:
+- 进度: 120/200 步 (iter 404120, ETA ~05:40 完成 200 步)
+- step≤7.4s: FAIL (7.67s)
+- 0 wrapping: FAIL (100 wrapping, 原 JSON)
+- 0 OOM: PASS (so far)
+- 0 NaN: PASS
+- **READY 行: 未写** ✅ (canary 未全绿)
+
+**夜间令 6 项状态**:
+1. ✅ Canary 证据 → `reports/s2_runtime_offset_evidence_r1.json` (更新为第三次起跑: 100 非零 / 20 零 / 100 wrapping)
+2. ✅ 新源排除方案 → `data/blendswitch/new_src_exclusion_20261206/` (未部署)
+3. ✅ 禁止项遵守: 未改 s1.env / cursor_offsets / shuffle_index / 未 restart
+4. ❌ READY 未写 (canary 未过: step 7.67>7.4 + 100 wrapping) — 正确行为
+5. ✅ iter_350000→0404000 更正完成
+6. ✅ 夜间摘要 → 本文件 §31 (05:30 更新)
+
+**08:30 到岗建议（修正版）**:
+1. **监控 OOM**: AnonPages 已从 854GB 回落至 816GB，可能正在稳定。若持续 <1000GB → OOM 已解决。若回升 → 需 `defer_npy_index_mmap` 或减半 blend size
+2. **wrapping 决策**: 当前 100/100 源 wrapping (~4.85% overlap)。corrected JSON 就绪但未部署。用户需决定: ① 接受 ~5% overlap 继续跑 ② 停训部署 corrected JSON 后重启
+3. **step 7.4s**: 当前 7.67s，高于目标但与历史一致。pretrain 此前接受 ~7.9s 继续
+4. **200 步 canary**: 预计 05:40 完成。若 OOM 不发生且 loss 稳定 → 可视为"条件通过"（step + wrapping 不达标但训练可用）

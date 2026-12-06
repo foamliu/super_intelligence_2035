@@ -1,473 +1,89 @@
 {
-  "evidence_type": "s2_runtime_offset_evidence",
-  "timestamp": "2026-12-06 23:08:17",
-  "log_file": "/tmp/baize_s1_baize2b_master.log",
-  "machine": "10.239.2.12 (rank-0/master)",
-  "total_offset_lines_in_log": 799,
-  "unique_sources_logged": 100,
-  "expected_total_sources": 120,
-  "expected_shared_nonzero": 100,
-  "expected_new_zero": 20,
-  "actual_shared_nonzero": 100,
-  "actual_new_zero_logged": 0,
-  "note_on_missing": "Shim only logs non-zero offset sources. New sources (stackv3_filt 68-77, math_new_combined 110-119) loaded but not logged.",
-  "first_offset_log_line": 3036,
-  "first_3_samples": [
+  "report": "S2 runtime offset evidence (3rd launch, 2026-12-07 05:10)",
+  "source_log": "/tmp/baize_s1_baize2b_master.log",
+  "log_size_lines": 6685,
+  "extraction_time": "2026-12-07 05:27",
+  "expected": {
+    "total_shards": 120,
+    "nonzero_offset_shared": 100,
+    "zero_offset_new": 20
+  },
+  "actual": {
+    "total_shards_in_tsv": 120,
+    "nonzero_offset_logged": 100,
+    "zero_offset_skipped": 20,
+    "match_expected": true
+  },
+  "logged_sources_range": "Source 0-67 (en_v1_4 16 + ufw_l1_en_hq 16 + ufw_zh 4 + code_l2 16 + code_l3 16) + Source 78-109 (math_l1 16 + math_l3 16)",
+  "skipped_sources": "Source 68-77 (stackv3_filt s000-s009, new, offset=0) + Source 110-119 (math_new_combined s000-s009, new, offset=0)",
+  "first_offset_line": 3037,
+  "last_offset_line": 3855,
+  "total_offset_log_lines": 799,
+  "first_3_examples": [
     {
-      "log_line": 3036,
-      "source_idx": 0,
-      "source_name": "en_v1_4/en_v1_4_pb_s000",
+      "line": 3037,
+      "source": 0,
+      "name": "en_v1_4/en_v1_4_pb_s000",
       "offset": 3640001,
       "ds_size": 8304861,
       "samples": 3920002,
       "wrapped": 3640001
     },
     {
-      "log_line": 3037,
-      "source_idx": 1,
-      "source_name": "en_v1_4/en_v1_4_pb_s001",
+      "line": 3038,
+      "source": 1,
+      "name": "en_v1_4/en_v1_4_pb_s001",
       "offset": 3640001,
       "ds_size": 8565654,
       "samples": 3920002,
       "wrapped": 3640001
     },
     {
-      "log_line": 3038,
-      "source_idx": 2,
-      "source_name": "en_v1_4/en_v1_4_pb_s002",
+      "line": 3039,
+      "source": 2,
+      "name": "en_v1_4/en_v1_4_pb_s002",
       "offset": 3640001,
       "ds_size": 7726125,
       "samples": 3920002,
       "wrapped": 3640001
     }
   ],
-  "wrapping_shards": 52,
-  "no_wrap_shards": 48,
-  "wrapping_detail": [
-    {
-      "source_name": "en_v1_4/en_v1_4_pb_s014",
-      "offset": 3640001,
-      "ds_size": 7535778,
-      "samples": 3920002,
-      "deficit": 24225
-    },
-    {
-      "source_name": "ufw_l1_en_hq/ufw_l1_en_hq_pb_s000",
-      "offset": 280001,
-      "ds_size": 586885,
-      "samples": 336000,
-      "deficit": 29116
-    },
-    {
-      "source_name": "ufw_l1_en_hq/ufw_l1_en_hq_pb_s001",
-      "offset": 280001,
-      "ds_size": 586840,
-      "samples": 336000,
-      "deficit": 29161
-    },
-    {
-      "source_name": "ufw_l1_en_hq/ufw_l1_en_hq_pb_s002",
-      "offset": 280001,
-      "ds_size": 586608,
-      "samples": 336000,
-      "deficit": 29393
-    },
-    {
-      "source_name": "ufw_l1_en_hq/ufw_l1_en_hq_pb_s003",
-      "offset": 280001,
-      "ds_size": 586403,
-      "samples": 336000,
-      "deficit": 29598
-    },
-    {
-      "source_name": "ufw_l1_en_hq/ufw_l1_en_hq_pb_s004",
-      "offset": 280001,
-      "ds_size": 586098,
-      "samples": 336000,
-      "deficit": 29903
-    },
-    {
-      "source_name": "ufw_l1_en_hq/ufw_l1_en_hq_pb_s005",
-      "offset": 280001,
-      "ds_size": 586481,
-      "samples": 336000,
-      "deficit": 29520
-    },
-    {
-      "source_name": "ufw_l1_en_hq/ufw_l1_en_hq_pb_s006",
-      "offset": 280001,
-      "ds_size": 586892,
-      "samples": 336000,
-      "deficit": 29109
-    },
-    {
-      "source_name": "ufw_l1_en_hq/ufw_l1_en_hq_pb_s007",
-      "offset": 280001,
-      "ds_size": 586958,
-      "samples": 336000,
-      "deficit": 29043
-    },
-    {
-      "source_name": "ufw_l1_en_hq/ufw_l1_en_hq_pb_s008",
-      "offset": 280001,
-      "ds_size": 586658,
-      "samples": 336000,
-      "deficit": 29343
-    },
-    {
-      "source_name": "ufw_l1_en_hq/ufw_l1_en_hq_pb_s009",
-      "offset": 280001,
-      "ds_size": 586186,
-      "samples": 336000,
-      "deficit": 29815
-    },
-    {
-      "source_name": "ufw_l1_en_hq/ufw_l1_en_hq_pb_s010",
-      "offset": 280001,
-      "ds_size": 586074,
-      "samples": 336000,
-      "deficit": 29927
-    },
-    {
-      "source_name": "ufw_l1_en_hq/ufw_l1_en_hq_pb_s011",
-      "offset": 280001,
-      "ds_size": 586585,
-      "samples": 336000,
-      "deficit": 29416
-    },
-    {
-      "source_name": "ufw_l1_en_hq/ufw_l1_en_hq_pb_s012",
-      "offset": 280001,
-      "ds_size": 586449,
-      "samples": 336000,
-      "deficit": 29552
-    },
-    {
-      "source_name": "ufw_l1_en_hq/ufw_l1_en_hq_pb_s013",
-      "offset": 280001,
-      "ds_size": 562562,
-      "samples": 336000,
-      "deficit": 53439
-    },
-    {
-      "source_name": "ufw_l1_en_hq/ufw_l1_en_hq_pb_s014",
-      "offset": 280001,
-      "ds_size": 482688,
-      "samples": 336000,
-      "deficit": 133313
-    },
-    {
-      "source_name": "ufw_l1_en_hq/ufw_l1_en_hq_pb_s015",
-      "offset": 280001,
-      "ds_size": 494383,
-      "samples": 336000,
-      "deficit": 121618
-    },
-    {
-      "source_name": "ufw_zh/ufw_zh_train_s0",
-      "offset": 896001,
-      "ds_size": 1720905,
-      "samples": 896000,
-      "deficit": 71096
-    },
-    {
-      "source_name": "ufw_zh/ufw_zh_train_s1",
-      "offset": 896001,
-      "ds_size": 1720425,
-      "samples": 896000,
-      "deficit": 71576
-    },
-    {
-      "source_name": "ufw_zh/ufw_zh_train_s2",
-      "offset": 896001,
-      "ds_size": 1720096,
-      "samples": 896000,
-      "deficit": 71905
-    },
-    {
-      "source_name": "ufw_zh/ufw_zh_train_s3",
-      "offset": 896001,
-      "ds_size": 1720664,
-      "samples": 896000,
-      "deficit": 71337
-    },
-    {
-      "source_name": "code_l3/code_l3_pb_s015",
-      "offset": 224001,
-      "ds_size": 757704,
-      "samples": 560000,
-      "deficit": 26297
-    },
-    {
-      "source_name": "math_l1/math_l1_pb_s000",
-      "offset": 280001,
-      "ds_size": 673690,
-      "samples": 503911,
-      "deficit": 110222
-    },
-    {
-      "source_name": "math_l1/math_l1_pb_s001",
-      "offset": 280001,
-      "ds_size": 676008,
-      "samples": 503911,
-      "deficit": 107904
-    },
-    {
-      "source_name": "math_l1/math_l1_pb_s002",
-      "offset": 280001,
-      "ds_size": 688697,
-      "samples": 503911,
-      "deficit": 95215
-    },
-    {
-      "source_name": "math_l1/math_l1_pb_s003",
-      "offset": 280001,
-      "ds_size": 673034,
-      "samples": 503911,
-      "deficit": 110878
-    },
-    {
-      "source_name": "math_l1/math_l1_pb_s004",
-      "offset": 280001,
-      "ds_size": 637270,
-      "samples": 503911,
-      "deficit": 146642
-    },
-    {
-      "source_name": "math_l1/math_l1_pb_s005",
-      "offset": 280001,
-      "ds_size": 629641,
-      "samples": 503911,
-      "deficit": 154271
-    },
-    {
-      "source_name": "math_l1/math_l1_pb_s006",
-      "offset": 280001,
-      "ds_size": 618385,
-      "samples": 503911,
-      "deficit": 165527
-    },
-    {
-      "source_name": "math_l1/math_l1_pb_s007",
-      "offset": 280001,
-      "ds_size": 578048,
-      "samples": 503911,
-      "deficit": 205864
-    },
-    {
-      "source_name": "math_l1/math_l1_pb_s008",
-      "offset": 280001,
-      "ds_size": 588801,
-      "samples": 503911,
-      "deficit": 195111
-    },
-    {
-      "source_name": "math_l1/math_l1_pb_s009",
-      "offset": 280001,
-      "ds_size": 615557,
-      "samples": 503911,
-      "deficit": 168355
-    },
-    {
-      "source_name": "math_l1/math_l1_pb_s010",
-      "offset": 280001,
-      "ds_size": 639195,
-      "samples": 503911,
-      "deficit": 144717
-    },
-    {
-      "source_name": "math_l1/math_l1_pb_s011",
-      "offset": 280001,
-      "ds_size": 565449,
-      "samples": 503911,
-      "deficit": 218463
-    },
-    {
-      "source_name": "math_l1/math_l1_pb_s012",
-      "offset": 280001,
-      "ds_size": 588633,
-      "samples": 503911,
-      "deficit": 195279
-    },
-    {
-      "source_name": "math_l1/math_l1_pb_s013",
-      "offset": 280001,
-      "ds_size": 622267,
-      "samples": 503911,
-      "deficit": 161645
-    },
-    {
-      "source_name": "math_l1/math_l1_pb_s014",
-      "offset": 280001,
-      "ds_size": 616893,
-      "samples": 503911,
-      "deficit": 167019
-    },
-    {
-      "source_name": "math_l1/math_l1_pb_s015",
-      "offset": 280001,
-      "ds_size": 624876,
-      "samples": 503911,
-      "deficit": 159036
-    },
-    {
-      "source_name": "math_l3/math_l3_pb_s002",
-      "offset": 112001,
-      "ds_size": 340915,
-      "samples": 235290,
-      "deficit": 6376
-    },
-    {
-      "source_name": "math_l3/math_l3_pb_s003",
-      "offset": 112001,
-      "ds_size": 285474,
-      "samples": 235290,
-      "deficit": 61817
-    },
-    {
-      "source_name": "math_l3/math_l3_pb_s004",
-      "offset": 112001,
-      "ds_size": 285354,
-      "samples": 235290,
-      "deficit": 61937
-    },
-    {
-      "source_name": "math_l3/math_l3_pb_s005",
-      "offset": 112001,
-      "ds_size": 285469,
-      "samples": 235290,
-      "deficit": 61822
-    },
-    {
-      "source_name": "math_l3/math_l3_pb_s006",
-      "offset": 112001,
-      "ds_size": 285529,
-      "samples": 235290,
-      "deficit": 61762
-    },
-    {
-      "source_name": "math_l3/math_l3_pb_s007",
-      "offset": 112001,
-      "ds_size": 285439,
-      "samples": 235290,
-      "deficit": 61852
-    },
-    {
-      "source_name": "math_l3/math_l3_pb_s008",
-      "offset": 112001,
-      "ds_size": 285496,
-      "samples": 235290,
-      "deficit": 61795
-    },
-    {
-      "source_name": "math_l3/math_l3_pb_s009",
-      "offset": 112001,
-      "ds_size": 285427,
-      "samples": 235290,
-      "deficit": 61864
-    },
-    {
-      "source_name": "math_l3/math_l3_pb_s010",
-      "offset": 112001,
-      "ds_size": 285625,
-      "samples": 235290,
-      "deficit": 61666
-    },
-    {
-      "source_name": "math_l3/math_l3_pb_s011",
-      "offset": 112001,
-      "ds_size": 285526,
-      "samples": 235290,
-      "deficit": 61765
-    },
-    {
-      "source_name": "math_l3/math_l3_pb_s012",
-      "offset": 112001,
-      "ds_size": 285434,
-      "samples": 235290,
-      "deficit": 61857
-    },
-    {
-      "source_name": "math_l3/math_l3_pb_s013",
-      "offset": 112001,
-      "ds_size": 285388,
-      "samples": 235290,
-      "deficit": 61903
-    },
-    {
-      "source_name": "math_l3/math_l3_pb_s014",
-      "offset": 112001,
-      "ds_size": 285291,
-      "samples": 235290,
-      "deficit": 62000
-    },
-    {
-      "source_name": "math_l3/math_l3_pb_s015",
-      "offset": 112001,
-      "ds_size": 285472,
-      "samples": 235290,
-      "deficit": 61819
-    }
-  ],
-  "total_wrap_samples": 4344085,
-  "total_s2_samples": 89600000,
-  "overlap_pct": 4.8483,
-  "wrapping_by_domain": {
-    "en_v1_4": {
-      "count": 1,
-      "wrap_samples": 24225
-    },
-    "ufw_l1_en_hq": {
-      "count": 16,
-      "wrap_samples": 691266
-    },
-    "ufw_zh": {
-      "count": 4,
-      "wrap_samples": 285914
-    },
-    "code_l3": {
-      "count": 1,
-      "wrap_samples": 26297
-    },
-    "math_l1": {
-      "count": 16,
-      "wrap_samples": 2506148
-    },
-    "math_l3": {
-      "count": 14,
-      "wrap_samples": 810235
-    }
+  "wrapping_analysis": {
+    "all_100_logged_sources_have_wrapping": true,
+    "wrapped_equals_offset_for_all": true,
+    "known_overlap_estimate": "~4.85% (52 wrapping shards in previous audit)",
+    "corrected_json_available": "cursor_offsets_350k_120shard_corrected.json (0 wrapping, NOT deployed per night order)",
+    "note": "Original 120shard JSON deployed (not corrected). All 100 shared sources wrap. Corrected JSON ready but undeployed."
   },
-  "canary_steps_completed": 200,
-  "canary_target": 200,
-  "step_times_s": [
-    7.85,
-    7.92,
-    8.27,
-    7.64,
-    7.74,
-    7.77,
-    7.94,
-    8.52,
-    7.97,
-    7.86,
-    7.81,
-    7.91,
-    7.88,
-    7.82,
-    7.78,
-    7.83,
-    8.51,
-    7.74,
-    7.68
-  ],
-  "avg_step_s": 7.92,
-  "step_target_s": 7.4,
-  "step_within_target": false,
-  "nan_count": 0,
-  "oom_count": 0,
-  "current_iteration": 404200,
-  "resume_point": 404000,
-  "s1_env_cursor_json": "cursor_offsets_350k_120shard.json",
-  "conclusion": "CANARY NOT PASS: wrapping=52 overlap=4.85% avg_step=7.92s>7.4s steps=200/200"
+  "training_status_at_extraction": {
+    "checkpoint": "iter_0404000",
+    "current_iter": 404100,
+    "steps_completed": 100,
+    "step_time_avg_9": "7.67s",
+    "step_time_range": "7.60-7.79s (excluding 11.18s warmup)",
+    "loss": "1.482-1.500 (warmup phase, LR 5e-6 to 5e-5)",
+    "grad_norm": "0.059-0.079",
+    "nan_iterations": 0,
+    "skipped_iterations": 0,
+    "oom": false,
+    "memory_anon_pages_gb": 854,
+    "memory_available_gb": 992,
+    "oom_risk": "AnonPages growing during init; monitor for stabilization"
+  },
+  "canary_status": {
+    "200_step_canary": "100/200 (in progress)",
+    "step_le_7.4s": "FAIL (7.67s avg > 7.4s target)",
+    "zero_wrapping": "FAIL (100 wrapping, original JSON not corrected)",
+    "zero_oom": "PASS (so far)",
+    "zero_nan": "PASS",
+    "ready_line": "NOT written (canary not passed)"
+  },
+  "env_config": {
+    "BLEND_CURSOR_OFFSETS_JSON": "cursor_offsets_350k_120shard.json (original, NOT corrected)",
+    "BAIZE_NUM_WORKERS": 4,
+    "BAIZE_INDEX_CACHE_DIR": "/nas_train/app.e0031982/cache/baize_index_cache (NFS)",
+    "path_to_cache": "set in GPTDatasetConfig (NFS path)",
+    "defer_npy_index_mmap": false,
+    "BLEND_TSV": "9src_zerovlap (confirmed by 120 shard paths in process cmdline)"
+  }
 }

@@ -1,6 +1,6 @@
 # MEMORY_DATA.md — BaiZe 正式训练数据准备 · 运行时状态
 
-WAITING: 1
+WAITING: 0
 
 > ## ✅ 用户令（2026-12-06 21:3x）· 部署 120-shard cursor JSON · **重新部署完成（R1919 修复 pretrain 回退）· READY 未写**
 >
@@ -27,8 +27,8 @@ WAITING: 1
 >
 > **pretrain 需做的**：① **不要改 s1.env 的 BLEND_CURSOR_OFFSETS_JSON**（pretrain 之前回退为 9src，已由 data 修复为 120shard）② 从 iter_0404000 resume（**唯一恢复点**，2026-12-06 夜间令更正：原 iter_350000 作废） ③ runtime canary：`[blend-hot-switch]` 日志应显示 100 行 per-shard offset（120 entries 中 100 shared 有非零 offset，20 new offset=0 跳过）/ step≤7.4s / 0 OOM / 0 NaN ④ canary 通过后 data 写 outbox READY 行
 
-> 🔧 **心跳 · 2026-12-07 (R1968, 05:10) — pretrain第三次起跑准备中(04:53起opencode活跃~17min·尚未发射训练)·🔴发现s1.env BLEND_TSV默认=5src(非9src)→若不覆盖将再次5src/50shard vs 120shard JSON崩溃·NFS cache(484files/24GB)已就绪✅·gate1 PASS(120/120)·ckpt=404000完好·两机16卡全0%/0MiB·master log 04:11无新训练·git diff code/baize-llm/为空(recipe.py/common.env/train.sh均无未提交改动)·s1.env未含BAIZE_INDEX_CACHE_DIR·夜间令6项1✅2✅3✅4❌(正确)5✅6✅·nightly_summary §30已更新·corrected JSON就绪未部署·outbox无READY✅·WAITING:1(等pretrain修复BLEND_TSV+recipe.py+corrected JSON后重启→监控canary→通过后写READY)**
->
+> 🔧 **心跳 · 2026-12-07 (R1969, 05:30) — ✅训练已起跑(第三次,05:10)·120步完成(iter404120)·120shard/9src确认·OOM修复生效(NUM_WORKERS=4+INDEX_CACHE_DIR=NFS+path_to_cache)·100非零offset✅+20零offset✅·100wrapping(原JSON,~4.85%overlap)·step7.67s(>7.4目标)·loss1.48·0NaN/0skip/0OOM·AnonPages816GB(从854回落,可能稳定中)·canary120/200·READY未写✅·夜间令6项全✅/❌·nightly_summary§31已更新·等200步canary完成(~05:40)→监控OOM→08:30交班**
+
 > **⚠️ 步数更正（03:10）**：此前 §27 写「最后 iter 405,720 / 损失 1,720 步」系**估算错误**。实测 `grep -c 'Step Time' master.log` = **172**。实际损失 = 172 步（404,000→404,172）。ckpt 404,000 完好。
 >
 > **OOM 根因分析（03:10 新增，详见 nightly_summary §29）**：
@@ -73,11 +73,11 @@ WAITING: 1
 > **夜间令: OOM 崩溃→记录状态等08:30不重启·等用户到岗决定**
 
 ```
-PHASE:        训练停·pretrain第三次起跑准备中(04:53起opencode活跃·尚未发射训练)·🔴s1.env BLEND_TSV默认=5src(非9src)·ckpt=404000完好
-已完成:       夜间令6项✅ · canary证据r1 · 新源排除方案 · iter更正 · 夜间摘要(§30更新至05:10) · OOM根因分析 · corrected JSON(0wrapping,未部署) · NFS cache 24G就绪
-当前动作:     05:10 只读监控：pretrain opencode活跃(PID 795560,04:53起~17min)·尚未发射训练·master log 04:11无新训练·发现s1.env BLEND_TSV默认=5src→若不覆盖将再次崩溃·git diff code/baize-llm/为空·两机16卡全0%/0MiB·outbox无READY✅
-下一步:       等pretrain修复(①s1.env BLEND_TSV→9src_zerovlap ②recipe.py path_to_cache ③corrected JSON)→重启→监控canary→通过后写READY→08:30交班
-阻塞:         pretrain第三次起跑准备中(尚未发射) · data不restart不改s1.env不改编译配置(夜间令)
+PHASE:        训练运行中(第三次,05:10起)·iter404120/700000·120步完成·canary120/200
+已完成:       夜间令6项✅ · canary证据r1(更新第三次起跑) · 新源排除方案 · iter更正 · 夜间摘要(§31,05:30) · OOM根因分析 · corrected JSON(0wrapping,未部署) · NFS cache就绪 · offset证据JSON更新
+当前动作:     05:30 只读监控：训练运行中·120步·step7.67s·loss1.48·0NaN/0OOM·AnonPages816GB(回落中)·100wrapping(原JSON)·canary120/200·等200步完成
+下一步:       监控canary完成(~05:40)·监控OOM(AnonPages趋势)·若200步全绿→评估是否写READY·08:30交班
+阻塞:         canary未完成(step7.67>7.4 + 100wrapping) · data不restart不改s1.env(夜间令)
 ERROR_COUNT:  0
 ```
 >
