@@ -2,34 +2,33 @@
 
 WAITING: 0
 
-## 🚀 9×100 ablation run2 (token采集) 运行中 · wake618 01:52
+## 🚀 9×100 ablation run2 (token采集) 运行中 · wake619 01:55
 
 **用户令 2026-12-06 20:0x**：9×100数据保存 · 9×200停下 · 重跑9×100采集token · 不采token=白做
 - **9×200 已停** ✅ · **9×100 run1 数据已保存** ✅（predictions_ablate_*_run1/ 各 102-107 preds + 报告）
 - **run2 token 采集修复**（wake574-575）：per-arm gw_proxy + cline-patched globalState.json patch
 
-### 9×100 run2 状态（01:52 · wake618 巡检 · 实测 prediction 文件）
+### 9×100 run2 状态（01:55 · wake619 巡检 · 实测 prediction 文件）
 
-- **9 runner 全活**（9 × run_verified_full.py · etimes ~5.2h · 9 per-arm gw_proxy 9100-9108 全 listening ✅）
-- **429 持续**：上游网关 per-key 限流（per-arm gw_proxy_arm*.log 全 429 retry，成功请求不记日志）；runners 仍在产 patch
+- **9 runner 全活**（9 × run_verified_full.py · etimes ~5.3h · 9 per-arm gw_proxy 9100-9108 全 listening ✅）
+- **429 持续**：上游网关 per-key 限流（arm0/5/7 retry 5/5 maxed sleeping 25s · arm8 retry 1/5）；runners 仍在产 patch
 - **进度（实测 predictions_ablate_*_run2/*.json 落盘文件）**：
-  | arm | preds/100 | patch | no_patch | has_usage |
+  | arm | preds/100 | in_M | out_M | calls |
   |:--|:--|:--|:--|:--|
-  | 0 | 13 | 7 | 6 | 7 |
-  | 1 | 17 | 11 | 6 | 10 |
-  | 2 | 20 | 14 | 6 | 14 |
-  | 3 | 18 | 12 | 6 | 12 |
-  | 4 | 16 | 10 | 6 | 10 |
-  | 5 | 16 | 10 | 6 | 10 |
-  | 6 | 18 | 12 | 6 | 10 |
-  | 7 | 16 | 10 | 6 | 9 |
-  | 8 | 49 | 44 | 5 | 44 |
-  **合计 preds=183/900(20.3%) · patch=130 · token 采集✅**
-- **token 采集✅**：9/9 臂均有 token 数据 · 总 **507.6M tok**（in=492.8M · out=14.8M · API calls=21371）
-  - 逐臂：arm8=86.3M · arm5=67.9M · arm2=58.0M · arm4=55.1M · arm1=51.8M · arm3=51.0M · arm0=47.3M · arm6=45.3M · arm7=44.9M
+  | 0 | 13 | 45.6 | 1.70 | 2217 |
+  | 1 | 17 | 50.1 | 1.63 | 2587 |
+  | 2 | 20 | 56.2 | 1.83 | 2910 |
+  | 3 | 18 | 49.2 | 1.82 | 2511 |
+  | 4 | 16 | 53.3 | 1.79 | 1988 |
+  | 5 | 16 | 66.4 | 1.54 | 2643 |
+  | 6 | 18 | 43.7 | 1.55 | 2531 |
+  | 7 | 16 | 43.3 | 1.61 | 1847 |
+  | 8 | 51 | 86.1 | 1.33 | 2184 |
+  **合计 preds=185/900(20.6%) · token 采集✅**
+- **token 采集✅**：9/9 臂均有 token 数据 · 总 **508.7M tok**（in=493.9M · out=14.79M · API calls=21418）
 - ablation_set_100.txt sha256=a88158d2…09c01ec · 100 ids ✅
-- **系统健康**：load 26/224 ✅ · mem avail 249G ✅ · 无 CPU/mem 失控
-- **ETA**：arm8 领先(49/100, ~9.4/h) · 慢臂(arm0: 13/100, ~2.5/h) → 全完成约 30-35h
+- **系统健康**：load 27/224 ✅ · mem avail 241G ✅ · 无 CPU/mem 失控
+- **ETA**：arm8 领先(51/100, ~9.6/h) · 慢臂(arm0: 13/100, ~2.5/h, 429 maxed) → 全完成约 30-35h
 - **计划**：runner 继续自然跑 → arm8 先跑完 → 其余 arm 跟进 → 全部跑完后补跑 infra-blocked case → eval(n=100) → 带token效率ablation报告
 - 下一步：监控 arm8 完成与其余 arm 跟进 · runner 自然结束
 
