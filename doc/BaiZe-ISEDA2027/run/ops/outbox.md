@@ -7766,3 +7766,96 @@ echo "=== DONE 334 | $(date '+%F %T') ==="
  [2026-12-06 14:01:04] iteration   403780/  700000 | consumed samples:    103367680 | elapsed time per iteration (ms): 7942.2 | learning rate: 8.900000E-04 | global batch
 === DONE 334 | 2026-12-06 14:01:29 ===
 ```
+
+---
+
+## RUN_ID 335 · 2026-12-06 14:02:33 · host=`whag0pgpuap12` · exit=0
+
+**命令**
+```bash
+set -u
+case "$(hostname)" in *ap12*) ;; *) echo "SKIP: RUN 335 仅 .12"; exit 0;; esac
+echo "[0] host=$(hostname) date=$(date '+%F %T')"
+echo "== A. data agent 进程 =="
+pgrep -af 'BAIZE_DATA_TASK' | grep -v grep | cut -c1-160 | head -4 || echo "  none"
+ps -p 3661809 -o pid,etime,stat,cmd --no-headers 2>/dev/null | cut -c1-160 || echo "  3661809 gone"
+echo "== B. 答案日志 =="
+ls -l /tmp/data_answer_*.log 2>/dev/null | tail -3
+for f in $(ls -t /tmp/data_answer_*.log 2>/dev/null | head -1); do echo "-- $f --"; tail -25 "$f" | cut -c1-200; done
+echo "== C. opencode 全部 =="
+ps -eo pid,etime,cmd | grep -E 'opencode' | grep -v grep | cut -c1-150 | head -6
+echo "== D. 系统负载 =="
+uptime
+
+echo "=== DONE 335 | $(date '+%F %T') ==="
+```
+
+**输出**
+```
+[0] host=whag0pgpuap12 date=2026-12-06 14:02:33
+== A. data agent 进程 ==
+== B. 答案日志 ==
+-rw-r----- 1 app.e0031982 app.adm 2639 Dec  6 14:01 /tmp/data_answer_140020.log
+-- /tmp/data_answer_140020.log --
+16
+=== pre-blend/code_l2 ===
+16
+=== pre-blend/code_l3 ===
+16
+=== pre-blend/math_l1 ===
+16
+=== pre-blend/math_l3 ===
+16
+[0m
+[0m$ [0mfor d in code_combined math_combined; do echo "=== pre-blend-120/$d ==="; ls /nas_user/app.e0031982/datasets/pre-blend-120/$d/*.idx 2>/dev/null | wc -l; done; echo "=== math_new_combined ===
+=== pre-blend-120/code_combined ===
+10
+=== pre-blend-120/math_combined ===
+10
+=== math_new_combined ===
+math_new_combined_s000.bin
+math_new_combined_s000.idx
+math_new_combined_s000.json
+math_new_combined_s001.bin
+[0m
+[0m$ [0mls /nas_user/app.e0031982/datasets/pre-blend-120/math_new_combined/*.done 2>/dev/null; ls /nas_user/app.e0031982/datasets/pre-blend-120/math_new_combined/*.idx 2>/dev/null | wc -l
+1
+[0m
+[0m→ [0mRead data/blendswitch/verify_results.json
+== C. opencode 全部 ==
+1138036  3-17:00:34 opencode
+1976803    21:46:11 opencode --auto
+2939775       12:12 timeout -k 15 2400 opencode run --auto -m agi-gateway/glm-5.2 # BAIZE_PRETRAIN_2B_TASK.md? ### ❓ 用户令（2026-12-06 14:1x）
+2939776       12:12 opencode run --auto -m agi-gateway/glm-5.2 # BAIZE_PRETRAIN_2B_TASK.md? ### ❓ 用户令（2026-12-06 14:1x）· 实测 S1/S2 重
+== D. 系统负载 ==
+ 14:02:34 up 309 days, 22:45,  3 users,  load average: 29.90, 30.40, 30.75
+=== DONE 335 | 2026-12-06 14:02:34 ===
+```
+
+---
+
+## RUN_ID 335 · 2026-12-06 14:02:34 · host=`whag0pgpuap29` · exit=0
+
+**命令**
+```bash
+set -u
+case "$(hostname)" in *ap12*) ;; *) echo "SKIP: RUN 335 仅 .12"; exit 0;; esac
+echo "[0] host=$(hostname) date=$(date '+%F %T')"
+echo "== A. data agent 进程 =="
+pgrep -af 'BAIZE_DATA_TASK' | grep -v grep | cut -c1-160 | head -4 || echo "  none"
+ps -p 3661809 -o pid,etime,stat,cmd --no-headers 2>/dev/null | cut -c1-160 || echo "  3661809 gone"
+echo "== B. 答案日志 =="
+ls -l /tmp/data_answer_*.log 2>/dev/null | tail -3
+for f in $(ls -t /tmp/data_answer_*.log 2>/dev/null | head -1); do echo "-- $f --"; tail -25 "$f" | cut -c1-200; done
+echo "== C. opencode 全部 =="
+ps -eo pid,etime,cmd | grep -E 'opencode' | grep -v grep | cut -c1-150 | head -6
+echo "== D. 系统负载 =="
+uptime
+
+echo "=== DONE 335 | $(date '+%F %T') ==="
+```
+
+**输出**
+```
+SKIP: RUN 335 仅 .12
+```
