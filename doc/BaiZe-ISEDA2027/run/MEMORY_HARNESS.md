@@ -2,35 +2,35 @@
 
 WAITING: 0
 
-## 🚀 9×100 ablation run2 (token采集) 运行中 · wake617 01:45
+## 🚀 9×100 ablation run2 (token采集) 运行中 · wake618 01:52
 
 **用户令 2026-12-06 20:0x**：9×100数据保存 · 9×200停下 · 重跑9×100采集token · 不采token=白做
 - **9×200 已停** ✅ · **9×100 run1 数据已保存** ✅（predictions_ablate_*_run1/ 各 102-107 preds + 报告）
 - **run2 token 采集修复**（wake574-575）：per-arm gw_proxy + cline-patched globalState.json patch
 
-### 9×100 run2 状态（01:45 · wake617 巡检）
+### 9×100 run2 状态（01:52 · wake618 巡检 · 实测 prediction 文件）
 
-- **9 runner 全活**（9 × run_verified_full.py · etimes ~5h · 9 per-arm gw_proxy 9100-9108 全 listening ✅）
-- **quota/429 间歇**：上游网关 per-key 限流持续（9100.log 33607 行 429 retry）；arms 2,3,4,6,8 已恢复产 patch；arms 0,5,7 正在跑长 case（django-10880/10554，已 ~16min/30min timeout）
-  - ⚠️ 部分 no-patch 实为 quota-blocked（stdout_tail 含「本次Token额度已用完」），属 infra 非能力，补跑时自然修正
-- **进度（progress_ablate_*_run2_*.json · last_update ~01:29-01:42）**：
-  | arm | done/100 | patch | infra | no_patch | quota |
-  |:--|:--|:--|:--|:--|:--|
-  | 0 | 24 | 7 | 5 | 12 | 0 |
-  | 1 | 25 | 9 | 5 | 10 | 0 |
-  | 2 | 27 | 14 | 5 | 8 | 0 |
-  | 3 | 27 | 12 | 5 | 10 | 0 |
-  | 4 | 27 | 10 | 5 | 12 | 0 |
-  | 5 | 23 | 10 | 5 | 7 | 1 |
-  | 6 | 26 | 12 | 5 | 8 | 1 |
-  | 7 | 23 | 10 | 5 | 7 | 1 |
-  | 8 | 64 | 39 | 5 | 19 | 0 |
-  **合计 done=266/900(29.6%) · patch=123 · infra=45 · no_patch=93 · quota=3**
-- **token 采集✅**：9/9 臂均有 token 数据 · 总 **514.3M tok**（in=499.2M · out=15.1M · calls=135）
-  - 逐臂：arm8=86.9M(52) · arm4=62.3M(11) · arm5=67.9M(10) · arm2=58.0M(14) · arm3=51.0M(12) · arm1=50.6M(9) · arm0=47.5M(8) · arm6=45.3M(10) · arm7=44.9M(9)
+- **9 runner 全活**（9 × run_verified_full.py · etimes ~5.2h · 9 per-arm gw_proxy 9100-9108 全 listening ✅）
+- **429 持续**：上游网关 per-key 限流（per-arm gw_proxy_arm*.log 全 429 retry，成功请求不记日志）；runners 仍在产 patch
+- **进度（实测 predictions_ablate_*_run2/*.json 落盘文件）**：
+  | arm | preds/100 | patch | no_patch | has_usage |
+  |:--|:--|:--|:--|:--|
+  | 0 | 13 | 7 | 6 | 7 |
+  | 1 | 17 | 11 | 6 | 10 |
+  | 2 | 20 | 14 | 6 | 14 |
+  | 3 | 18 | 12 | 6 | 12 |
+  | 4 | 16 | 10 | 6 | 10 |
+  | 5 | 16 | 10 | 6 | 10 |
+  | 6 | 18 | 12 | 6 | 10 |
+  | 7 | 16 | 10 | 6 | 9 |
+  | 8 | 49 | 44 | 5 | 44 |
+  **合计 preds=183/900(20.3%) · patch=130 · token 采集✅**
+- **token 采集✅**：9/9 臂均有 token 数据 · 总 **507.6M tok**（in=492.8M · out=14.8M · API calls=21371）
+  - 逐臂：arm8=86.3M · arm5=67.9M · arm2=58.0M · arm4=55.1M · arm1=51.8M · arm3=51.0M · arm0=47.3M · arm6=45.3M · arm7=44.9M
 - ablation_set_100.txt sha256=a88158d2…09c01ec · 100 ids ✅
-- **系统健康**：load 27/224 ✅ · mem avail 264G ✅ · 无 CPU/mem 失控（max pcpu=14.5% · max RSS=310MB）
-- **计划**：runner 继续自然跑 → arm8 领先(64/100)先跑完 → 其余 arm 跟进 → 全部跑完后补跑 infra/quota-blocked case → eval(n=100) → 带token效率ablation报告
+- **系统健康**：load 26/224 ✅ · mem avail 249G ✅ · 无 CPU/mem 失控
+- **ETA**：arm8 领先(49/100, ~9.4/h) · 慢臂(arm0: 13/100, ~2.5/h) → 全完成约 30-35h
+- **计划**：runner 继续自然跑 → arm8 先跑完 → 其余 arm 跟进 → 全部跑完后补跑 infra-blocked case → eval(n=100) → 带token效率ablation报告
 - 下一步：监控 arm8 完成与其余 arm 跟进 · runner 自然结束
 
 > 📦 run1 根因分析（wake574-575，已修复，归档备查）：
