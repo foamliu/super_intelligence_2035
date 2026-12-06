@@ -7,16 +7,19 @@
 > 「算力本来就有限，这不是浪费吗？下令给 harness，先冻结一个固定的 ablation case 清单(instance_id 列表),9 臂只跑这份清单。禁止用交集，这也太愚蠢了，」
 >
 > 追加令（2026-12-06）：「**先冻结一个100清单，9配置同时跑这个清单。**」
+>
+> **追加令 · 方案B（用户 2026-12-06 拍板）**：「**看哪个配置跑的 case 最多，用它的 100/200 推广到其它 8 个配置。这个规则更简单。**」→ 定 **按"非空 patch 数最多"选金标臂 = arm8（82 非空）**，用 arm8 的前 100 当固定清单，其余 8 臂对着它补齐。
 
 > **执行要点（不改原话；Cline 已核实代码支持，见下）**：
-> 1. **冻结 100 清单**：复用已存在且确定性的 `run/harness/swebench_verified_full/verified_100_ids.txt`（= verified_500 的前 100，固定不变）。为可审计，**复制一份 `ablation_set_100.txt` 并记 `sha256`** 到 MEMORY/报告首行；该文件即"固定 ablation set N=100"，写进 git。
-> 2. **9 臂同一清单**：`launch_ablation_9way.sh` 第 166-168 行给 9 个臂**统一追加 `--ids-file "$ABLATION_IDS_FILE"`**（runner 已支持：`run_verified_full.py` L561 `--ids-file` → `load_ids()` L127-132；默认指向 `ablation_set_100.txt`）。**一改即可，9 臂必跑同一批 case**。
-> 3. **`interleave_by_repo` 只管顺序不管集合**：它按 repo 轮转只是并行打散，**集合由 ids-file 钉死**，各臂跑完的 case 集合完全相同（顺序可不同，不影响横比）。
-> 4. **禁止交集**：不得用 `intersection_all9`（当前 44 题）或任何"事后交集"当分母；**分母 = 固定 100 清单**。
-> 5. **现有进度**：当前在跑的（未带 ids-file）各臂 predictions **不在固定 100 清单内的不入统计**；**下一轮（r 新 run）必须带 `--ids-file ablation_set_100.txt` 重跑**，以该轮为消融主结果。
-> 6. **停臂逻辑**：带 100 清单后每臂恰好跑 100 会自然结束，**不再依赖 `stop_arms_at_100.sh` 按"完成数"截断**（那正是导致各臂集合不同的原因）。
-> 7. **报告口径**：消融表分母 = 100（9 臂同集，可直接横比）；首行写 `固定 ablation set N=100 · instance_id 清单 sha=__ · model/harness/workers/timeout`。
-> 8. 🔴 **理由（用户原话）**：算力有限，用交集补救 = 白烧算力 + 统计无效 + 选择偏差；**必须用预先固定的同集**。
+> 1. **金标清单（方案B）**：选**非空 patch 数最多的臂 = arm8（109 done / 82 非空）**，取其**前 100 个 instance_id**（优先非 infra-failed = 非 `blocked:git-*` 的）→ 写 `run/harness/swebench_verified_full/ablation_set_100.txt`，记 `sha256` 入 MEMORY/报告首行，写进 git。（**候补**：若 arm8 扣掉 infra-failed 后不足 100，用 arm4(67非空)/arm0(57) 顺次补，仍不足则用 verified_500 前 100 兜底——但**只补差集，不重跑已跑过的**。）
+> 2. **9 臂同一清单**：`launch_ablation_9way.sh` 已改：设 `ABLATION_IDS_FILE=<abs>/ablation_set_100.txt` → 9 臂统一追加 `--ids-file`（runner `run_verified_full.py` L561 早已支持）。**一设即 9 臂同集**。
+> 3. **复用已跑 predictions（不浪费算力）**：以"金标100 × 9臂"覆盖矩阵为准——**某臂某 case 已有 prediction → 直接复用，不重跑**；**只补差集**（金标100里还缺的 臂×case）直到 9 臂 × 金标100 全覆盖。这是用户"省算力"的核心。
+> 4. **`interleave_by_repo` 只管顺序不管集合**：集合由 ids-file 钉死，9 臂跑完集合完全相同（顺序可不同，不影响横比）。
+> 5. **禁止交集**：不得用 `intersection_all9`（~44）或任何"事后交集"当分母；**分母 = 金标固定 100 清单**。交集只用于"已就绪底"统计复用，**不作分母**。
+> 6. **停臂逻辑**：带 100 清单后每臂恰好跑 100 自然结束，**不再依赖 `stop_arms_at_100.sh` 按完成数截断**（那正是导致各臂集合不同的原因）。
+> 7. **报告口径**：消融表分母 = 100（9 臂同集，可直接横比）；首行写 `金标臂=arm8 · 固定 ablation set N=100 · 清单 sha=__ · model/harness/workers/timeout`。
+> 8. 🔴 **理由（用户原话）**：算力有限，用交集补救 = 白烧算力 + 统计无效 + 选择偏差；**必须用金标臂的固定同集 + 复用补差集**。
+
 >
 > ⚠️ 本令**优先于**下方 2026-12-05 20:1x「9×1×100→200→500 缩范围」令的数量部分（数量照旧逐级推进，但**每级都必须在固定清单上跑**：100 用 `ablation_set_100.txt`，200 用另冻的 `ablation_set_200.txt`）。
 
