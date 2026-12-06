@@ -1,0 +1,292 @@
+{
+  "round": "2",
+  "timestamp": "2026-12-06 18:40:34",
+  "s1_tsv": "/nas_train/app.e0031982/code/baize-llm/configs/blend_s1_preblend.tsv",
+  "s2_tsv": "/nas_train/app.e0031982/code/baize-llm/configs/blend_s2_preblend.tsv",
+  "cursor_json": "data/blendswitch/cursor_offsets_350k_9src.json",
+  "s2_total_samples": 89600000,
+  "gate1_capacity": {
+    "all_pass": true,
+    "per_source": {
+      "en_v1_4": {
+        "total_docs": 2538051553,
+        "s1_consumed": 58240000,
+        "remaining": 2479811553,
+        "s2_need": 31359999,
+        "pass": true
+      },
+      "ufw_l1_en_hq": {
+        "total_docs": 144908921,
+        "s1_consumed": 4480000,
+        "remaining": 140428921,
+        "s2_need": 2688000,
+        "pass": true
+      },
+      "ufw_zh": {
+        "total_docs": 131006462,
+        "s1_consumed": 3584000,
+        "remaining": 127422462,
+        "s2_need": 1792000,
+        "pass": true
+      },
+      "code_l2": {
+        "total_docs": 266878376,
+        "s1_consumed": 13440000,
+        "remaining": 253438376,
+        "s2_need": 14694400,
+        "pass": true
+      },
+      "code_l3": {
+        "total_docs": 81205105,
+        "s1_consumed": 3584000,
+        "remaining": 77621105,
+        "s2_need": 4480000,
+        "pass": true
+      },
+      "stackv3_filt": {
+        "total_docs": 328547845,
+        "s1_consumed": 0,
+        "remaining": 328547845,
+        "s2_need": 16665600,
+        "pass": true
+      },
+      "math_l1": {
+        "total_docs": 86032552,
+        "s1_consumed": 4480000,
+        "remaining": 81552552,
+        "s2_need": 4032000,
+        "pass": true
+      },
+      "math_l3": {
+        "total_docs": 81446050,
+        "s1_consumed": 1792000,
+        "remaining": 79654050,
+        "s2_need": 1881600,
+        "pass": true
+      },
+      "math_new_combined": {
+        "total_docs": 398203225,
+        "s1_consumed": 0,
+        "remaining": 398203225,
+        "s2_need": 12006400,
+        "pass": true
+      }
+    }
+  },
+  "gate2_structural": {
+    "cursor_offsets_match_s1_consumed": true,
+    "shared_source_dirs_match": true,
+    "new_sources_not_in_s1": true,
+    "details": [
+      {
+        "source": "en_v1_4",
+        "shared": true,
+        "s1_dir": "/nas_user/app.e0031982/datasets/pre-blend/en_v1_4",
+        "s2_dir": "/nas_user/app.e0031982/datasets/pre-blend/en_v1_4",
+        "dirs_match": true,
+        "cursor_offset": 58240000,
+        "s1_consumed": 58240000,
+        "offset_matches": true,
+        "s2_need": 31359999
+      },
+      {
+        "source": "ufw_l1_en_hq",
+        "shared": true,
+        "s1_dir": "/nas_user/app.e0031982/datasets/pre-blend/ufw_l1_en_hq",
+        "s2_dir": "/nas_user/app.e0031982/datasets/pre-blend/ufw_l1_en_hq",
+        "dirs_match": true,
+        "cursor_offset": 4480000,
+        "s1_consumed": 4480000,
+        "offset_matches": true,
+        "s2_need": 2688000
+      },
+      {
+        "source": "ufw_zh",
+        "shared": true,
+        "s1_dir": "/nas_train/app.e0031982/datasets/baize-data/tokenized/Ultra-FineWeb/ultrafineweb_zh",
+        "s2_dir": "/nas_train/app.e0031982/datasets/baize-data/tokenized/Ultra-FineWeb/ultrafineweb_zh",
+        "dirs_match": true,
+        "cursor_offset": 3584000,
+        "s1_consumed": 3584000,
+        "offset_matches": true,
+        "s2_need": 1792000
+      },
+      {
+        "source": "code_l2",
+        "shared": true,
+        "s1_dir": "/nas_user/app.e0031982/datasets/pre-blend/code_l2",
+        "s2_dir": "/nas_user/app.e0031982/datasets/pre-blend/code_l2",
+        "dirs_match": true,
+        "cursor_offset": 13440000,
+        "s1_consumed": 13440000,
+        "offset_matches": true,
+        "s2_need": 14694400
+      },
+      {
+        "source": "code_l3",
+        "shared": true,
+        "s1_dir": "/nas_user/app.e0031982/datasets/pre-blend/code_l3",
+        "s2_dir": "/nas_user/app.e0031982/datasets/pre-blend/code_l3",
+        "dirs_match": true,
+        "cursor_offset": 3584000,
+        "s1_consumed": 3584000,
+        "offset_matches": true,
+        "s2_need": 4480000
+      },
+      {
+        "source": "stackv3_filt",
+        "shared": false,
+        "in_s1": false,
+        "s2_need": 16665600,
+        "cursor_offset": 0
+      },
+      {
+        "source": "math_l1",
+        "shared": true,
+        "s1_dir": "/nas_user/app.e0031982/datasets/pre-blend/math_l1",
+        "s2_dir": "/nas_user/app.e0031982/datasets/pre-blend/math_l1",
+        "dirs_match": true,
+        "cursor_offset": 4480000,
+        "s1_consumed": 4480000,
+        "offset_matches": true,
+        "s2_need": 4032000
+      },
+      {
+        "source": "math_l3",
+        "shared": true,
+        "s1_dir": "/nas_user/app.e0031982/datasets/pre-blend/math_l3",
+        "s2_dir": "/nas_user/app.e0031982/datasets/pre-blend/math_l3",
+        "dirs_match": true,
+        "cursor_offset": 1792000,
+        "s1_consumed": 1792000,
+        "offset_matches": true,
+        "s2_need": 1881600
+      },
+      {
+        "source": "math_new_combined",
+        "shared": false,
+        "in_s1": false,
+        "s2_need": 12006400,
+        "cursor_offset": 0
+      }
+    ]
+  },
+  "gate2_empirical": {
+    "per_source": {
+      "en_v1_4": {
+        "status": "TESTED",
+        "npy_file": "/nas_user/app.e0031982/datasets/pre-blend/en_v1_4/en_v1_4_pb_s000/cache/GPTDataset_indices/1cfc290ba45c9503770b4fd827fc86aa-GPTDataset-train-shuffle_index.npy",
+        "shard_size": 8304861,
+        "s1_sampled": 190569,
+        "s2_sampled": 102614,
+        "overlap": 0,
+        "overlap_rate": 0.0,
+        "pass": true
+      },
+      "ufw_l1_en_hq": {
+        "status": "TESTED",
+        "npy_file": "/nas_user/app.e0031982/datasets/pre-blend/ufw_l1_en_hq/ufw_l1_en_hq_pb_s000/cache/GPTDataset_indices/051f09589b106df1f1507173de2cf891-GPTDataset-train-shuffle_index.npy",
+        "shard_size": 586885,
+        "s1_sampled": 18144,
+        "s2_sampled": 10886,
+        "overlap": 0,
+        "overlap_rate": 0.0,
+        "pass": true
+      },
+      "ufw_zh": {
+        "status": "TESTED",
+        "npy_file": "/nas_train/app.e0031982/datasets/baize-data/tokenized/Ultra-FineWeb/ultrafineweb_zh/ufw_zh_train_s0/cache/GPTDataset_indices/09151b9d4f8f6c0c4bcf58ad834a087e-GPTDataset-train-shuffle_index.npy",
+        "shard_size": 1720905,
+        "s1_sampled": 47079,
+        "s2_sampled": 23539,
+        "overlap": 0,
+        "overlap_rate": 0.0,
+        "pass": true
+      },
+      "code_l2": {
+        "status": "TESTED",
+        "npy_file": "/nas_user/app.e0031982/datasets/pre-blend/code_l2/code_l2_pb_s000/cache/GPTDataset_indices/0dc5c8b4390d06d9889a083f8ecab517-GPTDataset-train-shuffle_index.npy",
+        "shard_size": 3341431,
+        "s1_sampled": 168274,
+        "s2_sampled": 183980,
+        "overlap": 0,
+        "overlap_rate": 0.0,
+        "pass": true
+      },
+      "code_l3": {
+        "status": "TESTED",
+        "npy_file": "/nas_user/app.e0031982/datasets/pre-blend/code_l3/code_l3_pb_s000/cache/GPTDataset_indices/3519156ea1044b6e8c7c89f5d3ade704-GPTDataset-train-shuffle_index.npy",
+        "shard_size": 1017487,
+        "s1_sampled": 44906,
+        "s2_sampled": 56133,
+        "overlap": 0,
+        "overlap_rate": 0.0,
+        "pass": true
+      },
+      "math_l1": {
+        "status": "TESTED",
+        "npy_file": "/nas_user/app.e0031982/datasets/pre-blend/math_l1/math_l1_pb_s000/cache/GPTDataset_indices/354680ba18c4d217291a2b64668b000e-GPTDataset-train-shuffle_index.npy",
+        "shard_size": 673690,
+        "s1_sampled": 35081,
+        "s2_sampled": 31573,
+        "overlap": 0,
+        "overlap_rate": 0.0,
+        "pass": true
+      },
+      "math_l3": {
+        "status": "TESTED",
+        "npy_file": "/nas_user/app.e0031982/datasets/pre-blend/math_l3/math_l3_pb_s000/cache/GPTDataset_indices/1b95e70ab7bca9483adfde1bea853e1c-GPTDataset-train-shuffle_index.npy",
+        "shard_size": 347987,
+        "s1_sampled": 7656,
+        "s2_sampled": 8039,
+        "overlap": 0,
+        "overlap_rate": 0.0,
+        "pass": true
+      }
+    },
+    "total_overlap": 0,
+    "total_sampled": 416764
+  },
+  "gate2_theoretical": {
+    "overlap": 0,
+    "reason": "Shared sources: non-overlapping ranges in same shuffle_index. New sources: not in S1."
+  },
+  "domain_summary": {
+    "web": {
+      "sources": [
+        "en_v1_4",
+        "ufw_l1_en_hq",
+        "ufw_zh"
+      ],
+      "overlap": 0,
+      "sampled": 137039,
+      "overlap_rate": 0.0,
+      "all_tested": true
+    },
+    "code": {
+      "sources": [
+        "code_l2",
+        "code_l3",
+        "stackv3_filt"
+      ],
+      "overlap": 0,
+      "sampled": 240113,
+      "overlap_rate": 0.0,
+      "all_tested": false
+    },
+    "math": {
+      "sources": [
+        "math_l1",
+        "math_l3",
+        "math_new_combined"
+      ],
+      "overlap": 0,
+      "sampled": 39612,
+      "overlap_rate": 0.0,
+      "all_tested": false
+    }
+  },
+  "overall_overlap_rate": 0.0,
+  "overall_pass": true,
+  "judgment": "PASS (0.00% overlap)"
+}
