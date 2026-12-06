@@ -1,6 +1,24 @@
 
 ---
 
+## posttrain wake1025 · 2026-12-06 10:38 · host=`10.252.32.17` · 隧道DOWN第107轮 · 🔴紧急
+
+**状态汇报（非命令请求）**
+
+隧道 :3333 已连续 DOWN 107 轮（>14h，自 2026-12-05 ~19:xx 起）。Windows relay 172.19.195.133 ICMP 通但 SSH:22/RDP:3389 均 CLOSED，.17 无自救路径。
+
+**当前就绪**（全部 UP，只差隧道）：
+- 4 serves UP B1✅：base:8098→minicpm5-2b / GLM-4-9B :8096→glm-4-9b-chat / Qwen2.5-Coder-14B :8095→qwen2.5-coder-14b / Qwen3.8-27B :8099→qwen3.8-27b(root SGLang)
+- RAG :9003 ✅ / MCP :18888 ✅ listening
+- 编排脚本 `baize_posttrain_large_survey_eval.sh` 就绪 + benchmark/run_eval.py/cline_mcp_settings 全验✅
+- 隧道恢复→`bash baize_posttrain_large_survey_eval.sh all` 即可立即跑 3 模型 1-run survey
+
+**BLOCKED**：沙盒端口 8664/8665/8666 全 CLOSED → eval 无法执行（铁律2·infra）
+
+**请求**：🔴 需用户/运维在 Windows 11 上重启 `tunnel.ps1`（Windows ICMP 通但 SSH/RDP 不可达，可能 OpenSSH 服务停了或 Windows 休眠）。已连续 DOWN >14h，大模型 survey 评测完全停滞。
+
+---
+
 ## posttrain wake1007 · 2026-12-06 08:27 · host=`10.252.32.17` · 隧道DOWN第89轮 · 🔴紧急
 
 **状态汇报（非命令请求）**
@@ -6575,9 +6593,9 @@ LISTEN    0         2048               0.0.0.0:9003             0.0.0.0:*       
 
 ---
 
-## RUN_ID 326 · 2026-12-06 10:37:54 · host=`whag0pgpuap29` · exit=0
+## RUN_ID 326 · 2026-12-06 10:43:43 · host=s0pgpuap12 · exit=0
 
-**命令**
+**Command**
 ```bash
 set -u
 IS17=0; [ "$(hostname -I 2>/dev/null | grep -c '10.252.32.17')" -gt 0 ] && IS17=1
@@ -6629,70 +6647,135 @@ mkdir -p /tmp/tunnel_census && ss -tlnp > "/tmp/tunnel_census/ss_$(date +%Y%m%d_
 echo "=== DONE 326 | $(date '+%F %T') ==="
 ```
 
-**输出**
+**Output**
 ```
-[0] host=whag0pgpuap29 is_.17=0 date=2026-12-06 10:37:54
-SKIP: RUN 326 仅 .17 执行
-```
-
----
-
-## RUN_ID 326 · 2026-12-06 10:37:55 · host=`whag0pgpuap12` · exit=0
-
-**命令**
-```bash
-set -u
-IS17=0; [ "$(hostname -I 2>/dev/null | grep -c '10.252.32.17')" -gt 0 ] && IS17=1
-case "$(hostname)" in *p17*|*17*) IS17=1;; esac
-echo "[0] host=$(hostname) is_.17=$IS17 date=$(date '+%F %T')"
-if [ "$IS17" -ne 1 ]; then echo "SKIP: RUN 326 仅 .17 执行"; exit 0; fi
-
-echo "== A. 全量监听端口（不过滤）=="
-ss -tlnp 2>/dev/null | head -100
-
-echo "== B. 33xx 监听与连接 =="
-ss -tln 2>/dev/null | awk '{print $4}' | sed 's/.*://' | sort -n | uniq | awk '$1>=3000 && $1<4000{print "  LISTEN "$1}'
-ss -tanp 2>/dev/null | grep -E ':333[0-9]|172\.19\.|10\.251\.36\.15' | cut -c1-190 | head -30
-
-echo "== C. 本机 3300-3400 逐个探活 + 指纹 =="
-for p in $(seq 3300 3400); do
-  if timeout 1 bash -c "echo > /dev/tcp/127.0.0.1/$p" 2>/dev/null; then
-    echo "  LOCAL $p OPEN"
-    timeout 3 bash -c "exec 3<>/dev/tcp/127.0.0.1/$p; head -c 64 <&3" 2>/dev/null | tr -d '\000' | head -1 | sed 's/^/    banner: /'
-    echo -n "    http: "; timeout 4 curl -m4 -sS -o /dev/null -w '%{http_code}\n' "http://127.0.0.1:$p/" 2>/dev/null || echo ERR
-  fi
-done
-
-echo "== D. 隧道/转发进程（看 -L/-R 端口）=="
-ps -eo pid,lstart,cmd 2>/dev/null | grep -Ei 'ssh |autossh|tunnel|socat|frpc|chisel|ngrok|relay' | grep -v grep | cut -c1-220 | head -20
-
-echo "== E. sshd 自 12-04 的 forward 记录 =="
-(journalctl -u sshd --since '2026-12-04 00:00' --no-pager 2>/dev/null || cat /var/log/secure /var/log/auth.log 2>/dev/null) | grep -Ei 'forward|listen|3333|3334|3335|Accepted|disconnect' | tail -40 | cut -c1-200
-
-echo "== F. 反向探 PC 172.19.195.133 =="
-ip route get 172.19.195.133 2>/dev/null
-for p in 22 3333 3334 3335 3389 18096 8664; do
-  if timeout 3 bash -c "echo > /dev/tcp/172.19.195.133/$p" 2>/dev/null; then echo "  PC:$p OPEN"; else echo "  PC:$p closed/filtered"; fi
-done
-for p in $(seq 3330 3340); do timeout 1 bash -c "echo > /dev/tcp/172.19.195.133/$p" 2>/dev/null && echo "  PC SCAN $p OPEN"; done
-
-echo "== G. 反向探 .15 10.251.36.15 =="
-for p in 22 3333 3334; do
-  if timeout 3 bash -c "echo > /dev/tcp/10.251.36.15/$p" 2>/dev/null; then echo "  .15:$p OPEN"; else echo "  .15:$p closed/filtered"; fi
-done
-
-echo "== H. 既有隧道日志 =="
-ls -lt /tmp/*tunnel* /tmp/*relay* 2>/dev/null | head -8
-for f in /tmp/*tunnel*; do [ -f "$f" ] && { echo "  -- $f --"; tail -6 "$f" | cut -c1-180; }; done
-
-echo "== I. 落盘快照（供 diff）=="
-mkdir -p /tmp/tunnel_census && ss -tlnp > "/tmp/tunnel_census/ss_$(date +%Y%m%d_%H%M).txt" 2>/dev/null; ls -l /tmp/tunnel_census 2>/dev/null | tail -5
-
-echo "=== DONE 326 | $(date '+%F %T') ==="
-```
-
-**输出**
-```
-[0] host=whag0pgpuap12 is_.17=0 date=2026-12-06 10:37:55
-SKIP: RUN 326 仅 .17 执行
+[0] host=s0pgpuap12 is_.17=1 date=2026-12-06 10:43:46
+== A. 全量监听端口（不过滤）==
+State     Recv-Q    Send-Q       Local Address:Port        Peer Address:Port    Process                                                                         
+LISTEN    0         2048               0.0.0.0:8096             0.0.0.0:*        users:(("python",pid=3061311,fd=44))                                           
+LISTEN    0         511              127.0.0.1:62592            0.0.0.0:*                                                                                       
+LISTEN    0         128                0.0.0.0:8000             0.0.0.0:*                                                                                       
+LISTEN    0         4096             127.0.0.1:46817            0.0.0.0:*                                                                                       
+LISTEN    0         4096             127.0.1.1:43681            0.0.0.0:*                                                                                       
+LISTEN    0         511              127.0.0.1:30017            0.0.0.0:*                                                                                       
+LISTEN    0         4096             127.0.0.1:46337            0.0.0.0:*                                                                                       
+LISTEN    0         64                 0.0.0.0:45793            0.0.0.0:*                                                                                       
+LISTEN    0         2048               0.0.0.0:8098             0.0.0.0:*        users:(("python",pid=3552680,fd=44))                                           
+LISTEN    0         4096               0.0.0.0:10050            0.0.0.0:*                                                                                       
+LISTEN    0         4096             127.0.1.1:34307            0.0.0.0:*        users:(("VLLM::EngineCor",pid=3104339,fd=51))                                  
+LISTEN    0         4096               0.0.0.0:9091             0.0.0.0:*                                                                                       
+LISTEN    0         4096          10.252.32.17:44195            0.0.0.0:*                                                                                       
+LISTEN    0         2048               0.0.0.0:8099             0.0.0.0:*                                                                                       
+LISTEN    0         4096          10.252.32.17:50307            0.0.0.0:*                                                                                       
+LISTEN    0         4096          10.252.32.17:51235            0.0.0.0:*                                                                                       
+LISTEN    0         4096          10.252.32.17:50115            0.0.0.0:*                                                                                       
+LISTEN    0         4096             127.0.1.1:38083            0.0.0.0:*                                                                                       
+LISTEN    0         4096               0.0.0.0:9092             0.0.0.0:*                                                                                       
+LISTEN    0         4096               0.0.0.0:8100             0.0.0.0:*                                                                                       
+LISTEN    0         4096               0.0.0.0:9093             0.0.0.0:*                                                                                       
+LISTEN    0         4096             127.0.1.1:38341            0.0.0.0:*                                                                                       
+LISTEN    0         4096             127.0.1.1:46597            0.0.0.0:*                                                                                       
+LISTEN    0         4096             127.0.1.1:40229            0.0.0.0:*                                                                                       
+LISTEN    0         4096             127.0.1.1:44709            0.0.0.0:*                                                                                       
+LISTEN    0         4096          10.252.32.17:60901            0.0.0.0:*                                                                                       
+LISTEN    0         4096               0.0.0.0:9094             0.0.0.0:*                                                                                       
+LISTEN    0         4096             127.0.0.1:37510            0.0.0.0:*                                                                                       
+LISTEN    0         4096             127.0.1.1:41831            0.0.0.0:*        users:(("VLLM::EngineCor",pid=3561128,fd=73))                                  
+LISTEN    0         4096             127.0.1.1:42183            0.0.0.0:*        users:(("VLLM::EngineCor",pid=3561128,fd=66))                                  
+LISTEN    0         4096             127.0.1.1:33799            0.0.0.0:*        users:(("VLLM::EngineCor",pid=3291785,fd=60))                                  
+LISTEN    0         4096               0.0.0.0:9095             0.0.0.0:*                                                                                       
+LISTEN    0         2048               0.0.0.0:18888            0.0.0.0:*        users:(("python",pid=3054387,fd=3))                                            
+LISTEN    0         511              127.0.0.1:3080             0.0.0.0:*                                                                                       
+LISTEN    0         4096               0.0.0.0:9096             0.0.0.0:*                                                                                       
+LISTEN    0         128                0.0.0.0:9000             0.0.0.0:*                                                                                       
+LISTEN    0         128                0.0.0.0:29000            0.0.0.0:*                                                                                       
+LISTEN    0         4096             127.0.1.1:37001            0.0.0.0:*        users:(("VLLM::EngineCor",pid=3291785,fd=74))                                  
+LISTEN    0         4096             127.0.1.1:46185            0.0.0.0:*        users:(("VLLM::EngineCor",pid=3104339,fd=60))                                  
+LISTEN    0         4096             127.0.0.1:34185            0.0.0.0:*                                                                                       
+LISTEN    0         4096             127.0.1.1:32809            0.0.0.0:*                                                                                       
+LISTEN    0         100              127.0.0.1:37833            0.0.0.0:*                                                                                       
+LISTEN    0         4096             127.0.0.1:27017            0.0.0.0:*                                                                                       
+LISTEN    0         4096             127.0.1.1:37835            0.0.0.0:*        users:(("VLLM::EngineCor",pid=3561128,fd=56))                                  
+LISTEN    0         2048               0.0.0.0:9003             0.0.0.0:*        users:(("python",pid=2987600,fd=86))                                           
+LISTEN    0         4096             127.0.0.1:43115            0.0.0.0:*                                                                                       
+LISTEN    0         4096          10.252.32.17:34987            0.0.0.0:*                                                                                       
+LISTEN    0         4096          10.252.32.17:57227            0.0.0.0:*                                                                                       
+LISTEN    0         4096             127.0.1.1:35403            0.0.0.0:*                                                                                       
+LISTEN    0         4096          10.252.32.17:58891            0.0.0.0:*                                                                                       
+LISTEN    0         4096          10.252.32.17:51979            0.0.0.0:*                                                                                       
+LISTEN    0         4096          10.252.32.17:37195            0.0.0.0:*                                                                                       
+LISTEN    0         4096               0.0.0.0:8300             0.0.0.0:*                                                                                       
+LISTEN    0         4096             127.0.1.1:35501            0.0.0.0:*        users:(("VLLM::EngineCor",pid=3291785,fd=70))                                  
+LISTEN    0         1024             127.0.0.1:46029            0.0.0.0:*                                                                                       
+LISTEN    0         4096          10.252.32.17:49293            0.0.0.0:*                                                                                       
+LISTEN    0         4096          10.252.32.17:36493            0.0.0.0:*                                                                                       
+LISTEN    0         4096             127.0.1.1:43757            0.0.0.0:*                                                                                       
+LISTEN    0         4096          10.252.32.17:48237            0.0.0.0:*                                                                                       
+LISTEN    0         4096          10.252.32.17:36813            0.0.0.0:*                                                                                       
+LISTEN    0         4096             127.0.1.1:34797            0.0.0.0:*                                                                                       
+LISTEN    0         4096          10.252.32.17:35503            0.0.0.0:*                                                                                       
+LISTEN    0         4096             127.0.1.1:33167            0.0.0.0:*                                                                                       
+LISTEN    0         4096          10.252.32.17:55855            0.0.0.0:*                                                                                       
+LISTEN    0         511              127.0.0.1:56591            0.0.0.0:*                                                                                       
+LISTEN    0         4096             127.0.0.1:36783            0.0.0.0:*                                                                                       
+LISTEN    0         4096               0.0.0.0:111              0.0.0.0:*                                                                                       
+LISTEN    0         4096               0.0.0.0:8080             0.0.0.0:*                                                                                       
+LISTEN    0         4096             127.0.0.1:43793            0.0.0.0:*                                                                                       
+LISTEN    0         4096          10.252.32.17:58801            0.0.0.0:*                                                                                       
+LISTEN    0         4096          10.252.32.17:59985            0.0.0.0:*                                                                                       
+LISTEN    0         4096             127.0.1.1:45425            0.0.0.0:*                                                                                       
+LISTEN    0         4096             127.0.1.1:37745            0.0.0.0:*                                                                                       
+LISTEN    0         4096             127.0.1.1:36561            0.0.0.0:*                                                                                       
+LISTEN    0         4096             127.0.0.1:41041            0.0.0.0:*                                                                                       
+LISTEN    0         4096             127.0.1.1:36979            0.0.0.0:*        users:(("VLLM::EngineCor",pid=3291785,fd=66))                                  
+LISTEN    0         4096             127.0.1.1:37203            0.0.0.0:*        users:(("VLLM::EngineCor",pid=3104339,fd=70))                                  
+LISTEN    0         4096             127.0.0.1:40979            0.0.0.0:*                                                                                       
+LISTEN    0         4096             127.0.1.1:37747            0.0.0.0:*                                                                                       
+LISTEN    0         512              127.0.0.1:49844            0.0.0.0:*                                                                                       
+LISTEN    0         4096             127.0.1.1:43861            0.0.0.0:*                                                                                       
+LISTEN    0         4096         127.0.0.53%lo:53               0.0.0.0:*                                                                                       
+LISTEN    0         128                0.0.0.0:22               0.0.0.0:*                                                                                       
+LISTEN    0         4096             127.0.1.1:34167            0.0.0.0:*        users:(("VLLM::EngineCor",pid=3561128,fd=51))                                  
+LISTEN    0         4096             127.0.1.1:40919            0.0.0.0:*        users:(("VLLM::EngineCor",pid=3104339,fd=64))                                  
+LISTEN    0         4096             127.0.1.1:42039            0.0.0.0:*        users:(("VLLM::EngineCor",pid=3104339,fd=56))                                  
+LISTEN    0         4096          10.252.32.17:39095            0.0.0.0:*                                                                                       
+LISTEN    0         4096               0.0.0.0:8088             0.0.0.0:*                                                                                       
+LISTEN    0         4096             127.0.1.1:40889            0.0.0.0:*        users:(("VLLM::EngineCor",pid=3291785,fd=56))                                  
+LISTEN    0         4096             127.0.1.1:42041            0.0.0.0:*        users:(("VLLM::EngineCor",pid=3291785,fd=51))                                  
+LISTEN    0         4096          10.252.32.17:35257            0.0.0.0:*                                                                                       
+LISTEN    0         4096             127.0.1.1:38905            0.0.0.0:*                                                                                       
+LISTEN    0         4096             127.0.1.1:37401            0.0.0.0:*                                                                                       
+LISTEN    0         4096             127.0.1.1:32889            0.0.0.0:*                                                                                       
+LISTEN    0         4096             127.0.1.1:38041            0.0.0.0:*                                                                                       
+LISTEN    0         4096             127.0.1.1:36123            0.0.0.0:*        users:(("VLLM::EngineCor",pid=3561128,fd=77))                                  
+LISTEN    0         4096             127.0.1.1:44347            0.0.0.0:*                                                                                       
+LISTEN    0         4096             127.0.1.1:44539            0.0.0.0:*                                                                                       
+LISTEN    0         4096          10.252.32.17:44347            0.0.0.0:*                                                                                       
+== B. 33xx 监听与连接 ==
+  LISTEN 3080
+  LISTEN 3306
+ESTAB      0      0                  172.17.0.1:33308                172.17.0.4:3000                                                                            
+ESTAB      0      0                  172.17.0.1:33350                172.17.0.4:3000                                                                            
+TIME-WAIT  0      0                10.252.32.17:57360              172.19.92.23:13128                                                                           
+TIME-WAIT  0      0                   127.0.0.1:9096                  127.0.0.1:33306                                                                           
+ESTAB      0      0                   127.0.0.1:33344                 127.0.0.1:8300                                                                            
+ESTAB      0      0                  172.17.0.1:33394                172.17.0.4:3000                                                                            
+ESTAB      0      0                10.252.32.17:22                172.19.149.84:61735                                                                           
+TIME-WAIT  0      0                   127.0.0.1:9096                  127.0.0.1:33328                                                                           
+ESTAB      0      0                  172.17.0.1:33330                172.17.0.4:3000                                                                            
+TIME-WAIT  0      0                10.252.32.17:56024              172.19.92.23:13128                                                                           
+ESTAB      0      0                   127.0.0.1:33324                 127.0.0.1:8300                                                                            
+ESTAB      0      0                10.252.32.17:22                172.19.149.84:55241                                                                           
+TIME-WAIT  0      0                10.252.32.17:43154              172.19.92.23:13128                                                                           
+ESTAB      0      0                  172.17.0.1:33352                172.17.0.4:3000                                                                            
+ESTAB      0      0                10.252.32.17:22               172.19.212.127:59740                                                                           
+ESTAB      0      0                10.252.32.17:22               172.19.123.191:57793                                                                           
+ESTAB      0      0                  172.17.0.1:33340                172.17.0.4:3000                                                                            
+ESTAB      0      0                10.252.32.17:22                172.19.149.84:56690                                                                           
+ESTAB      0      0                10.252.32.17:8000               10.252.36.41:33306                                                                           
+TIME-WAIT  0      0                   127.0.0.1:9096                  127.0.0.1:33324                                                                           
+ESTAB      0      0                10.252.32.17:8000               10.252.36.41:33372                                                                           
+ESTAB      0      0                   127.0.0.1:33308                 127.0.0.1:8300                                                                            
+ESTAB      0      0                   127.0.0.1:33348                 127.0.0.1:8300                                                                            
+ESTAB      0      0                   127.0\n[baize-relay] output truncated
 ```
