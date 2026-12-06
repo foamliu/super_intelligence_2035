@@ -68,26 +68,26 @@ HTTP 429 time=93.5s               （5 次 retry 全失败后返回 429）
 3. **若无多 key** → 维持现状
 4. **修正心跳口径**：今后 429 统计只看 gw_proxy_9100.log（9 臂代理），不看 9090（loop 代理）
 
-### 当前 arm 进度（10:34 实测）
+### 当前 arm 进度（10:38 实测）
 
 | arm | done/100 | 非空 patch | 非空率 | 备注 |
 |:--|:--|:--|:--|:--|
-| 0 | 73 | 64 | 87.7% | |
-| 1 | 60 | 53 | 88.3% | +1 |
-| 2 | 60 | 52 | 86.7% | +1 |
-| 3 | 62 | 53 | 85.5% | +1 |
-| 4 | 86 | 77 | 89.5% | |
-| 5 | 74 | 65 | 87.8% | +2 |
-| 6 | 78 | 67 | 85.9% | +2 |
-| 7 | 75 | 65 | 86.7% | +1 |
-| 8 | 101 | 93 | 92.1% | ✅ 已完成 100 |
+| 0 | 74 | 64 | 86% | +1 |
+| 1 | 60 | 53 | 88% | |
+| 2 | 62 | 54 | 87% | +2 |
+| 3 | 63 | 54 | 85% | +1 |
+| 4 | 86 | 77 | 89% | |
+| 5 | 74 | 65 | 87% | |
+| 6 | 78 | 67 | 85% | |
+| 7 | 75 | 65 | 86% | |
+| 8 | 101 | 184(list) | 95% | ✅ 已完成 100 |
 
-- **合计 669/900 done**，剩余 231；arm8 已完成；8 arms running
-- **✅ 429 已恢复**：usage_9100 最后成功 = 10:33:38（10:01→10:33 阻塞 ~32min 后恢复，10:33 有 3 个成功请求）；9100.log 仍有 429 retry 但 retry 1/5 成功
-- **根因 = 上游 per-key 限流**（非 gw_proxy 自拥塞，Q2 已证）：9 臂持续打同一 key，配额周期性耗尽后恢复
+- **合计 673/800 done**（8 arms × 100，arm8 已完成）；剩余 128
+- **429 仍在持续**：9100.log 最后 20 行全 429 retry；但 usage_9100 自 10:00 起 572 次成功（~15/min），请求仍在穿透
+- **根因 = 上游 per-key 限流**（Q2 已证：直连上游 3/3 全 429）
 - **arms 仍在跑**（8 个 run_verified_full 进程 alive，arm8 已结束）；**不改在跑臂**（用户令：只读）
-- loop/sentinel/gw_proxy(9090+9100) 全部 up；health.jsonl 正常；/dev/shm 余 986G
-- **ETA**：429 恢复后按 ~8.7% 429 率 + 67% retry 成功率估算，剩余 231 cases 预计 ~3-4h（取决于限流窗口波动）
+- loop/sentinel/gw_proxy(9090+9100) 全部 up；health.jsonl 正常；/dev/shm 余 985G
+- **ETA**：+3 cases/4min ≈ 45 cases/h → 剩余 128 cases 预计 ~2.8h（~13:20）
 - **infra ≠ 能力**：429 期间写的空 patch 全是 infra，后续补跑即可
 
 > 🔴 **2026-12-04 22:30 用户令（Cline 代理下发）· 「今晚必须开跑」硬时间盒（放宽到午夜）**
@@ -318,11 +318,11 @@ HTTP 429 time=93.5s               （5 次 retry 全失败后返回 429）
 
 ## 📊 进度快照
 
-PHASE:        9way消融 run1·9×1×100 RUNNING(frozen ablation_set_100)·669 done/900(74%)·8 arms predicting(arm8=101 done)·✅429已恢复(10:33成功)·nonempty~88%
-已完成:       ablation_set_100.txt frozen(sha=a88158d2·100 IDs from arm8 golden)·9 arms launched with --ids-file·sentinel+gw_proxy self-heal running·429排查已回答用户询问·10:34复查:429阻塞~32min后恢复
-当前动作:     arms retry-loop on gw_proxy 9100·arm0=73·arm1=60·arm2=60·arm3=62·arm4=86·arm5=74·arm6=78·arm7=75·arm8=101(done)·429恢复后arms续跑
+PHASE:        9way消融 run1·9×1×100 RUNNING(frozen ablation_set_100)·673 done/800(84%·arm8 done)·8 arms predicting·429持续但请求穿透(~15/min)·nonempty~87%
+已完成:       ablation_set_100.txt frozen(sha=a88158d2·100 IDs from arm8 golden)·9 arms launched with --ids-file·sentinel+gw_proxy self-heal running·429排查已回答用户询问(Q1-Q4)·10:38复查:429持续但572成功/38min
+当前动作:     arms retry-loop on gw_proxy 9100·arm0=74·arm1=60·arm2=62·arm3=63·arm4=86·arm5=74·arm6=78·arm7=75·arm8=101(done)·429 retry中请求仍穿透
 下一步:       arms自然续跑至100→eval each→9×1×100 ablation report→补跑429-infra缺格→if time→9×1×200
-阻塞:         无(429已恢复·上游per-key限流周期性·arms alive续跑中)
+阻塞:         无(429=上游per-key限流周期性·arms alive续跑中·ETA~2.8h)
 ERROR_COUNT:  0
   体积: TASK≈32KB / MEMORY≈31KB
   📦 2026-12-01 22:01 ~ 12-05 23:55 心跳已归档 → daily-memories-harness/2026-12-{02,03,04,05,06}.md
