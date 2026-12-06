@@ -1,5 +1,48 @@
 # OPS INBOX — 运维下发命令（外部运维编辑，中继只读）
-<!-- RUN_ID: 326 -->
+<!-- RUN_ID: 327 -->## RUN_ID 327 — pretrain 存活体检（只读 · .12/.29 · 2026-12-06）
+
+> 用户问：pretrain 1.5h 无推送，是否死掉；.12 的 ops 中继是否在。只读，不改任何服务。
+
+```bash
+set -u
+H=$(hostname)
+case "$H" in *ap12*|*ap29*) ;; *) echo "SKIP: RUN 327 仅 .12/.29 执行"; exit 0;; esac
+echo "[0] host=$H date=$(date '+%F %T')"
+
+echo "== A. relay 自身 =="
+pgrep -af 'ops_relay' | cut -c1-160 || echo "  NO RELAY PROCESS"
+
+echo "== B. pretrain 进程 =="
+ps -eo pid,lstart,etime,cmd | grep -E 'pretrain_launcher|torchrun|train\.sh' | grep -v grep | cut -c1-220 | head -10
+
+echo "== C. GPU =="
+timeout 10 nvidia-smi --query-gpu=index,utilization.gpu,memory.used --format=csv,noheader 2>/dev/null || echo "  nvidia-smi NA"
+
+echo "== D. 日志（按 mtime）=="
+ls -lt /tmp/*baize* /tmp/*pretrain* 2>/dev/null | head -10
+for f in $(ls -t /tmp/*worker*.log /tmp/*master*.log /tmp/*pretrain*.log 2>/dev/null | head -3); do
+  echo "  -- $f mtime=$(date -r "$f" '+%F %T') --"
+  tail -4 "$f" | cut -c1-200
+done
+
+echo "== E. 最近 iter/step =="
+for f in $(ls -t /tmp/*worker*.log /tmp/*master*.log 2>/dev/null | head -2); do
+  echo "  -- $f --"
+  grep -E 'iteration|elapsed' "$f" 2>/dev/null | tail -2 | cut -c1-200
+done
+
+echo "== F. ckpt =="
+ls -lt /nas_train/app.e0031982/code/BaiZe-ISEDA2027/nemo_experiments/baize2b/checkpoints 2>/dev/null | head -5
+
+echo "== G. 系统 =="
+uptime; free -g | head -2; df -h /home /nas_train 2>/dev/null | tail -2
+
+echo "== H. git =="
+cd /nas_train/app.e0031982/code/super_intelligence_2035 2>/dev/null && { git log -1 --format='%h %ad %s' --date=iso; git status --short | head -5; }
+
+echo "=== DONE 327 | $(date '+%F %T') ==="
+```
+
 ## RUN_ID 326 — **posttrain 隧道「端口漂移」普查（只读 · 仅 .17 执行 · 2026-12-06）**
 
 > **用户令**：「我在 12/4-5 把 VDI 隧道关了、在 PC 上重启；PC 起隧道时 3333 可能被占，改用了 3334 等端口。让 posttrain 调研。」
