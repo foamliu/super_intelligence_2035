@@ -50,7 +50,7 @@
 <header class="hero">
   <h1>论文观察日报 · 2026-12-06</h1>
   <div class="sub">🌅 早报 · 00:00 时窗 · 今日进度 <b>5 / 5</b>（早批 3 + r351b 补批 2）· 数据源 arXiv</div>
-  <div class="meta">更新：2026-12-06 12:0x CST（r355）｜ 双轨：A 最新论文 50%（今日 5/5 · 已满）· B 经典论文 50%（B 累计 661）｜ 作者网 624（X 235）｜ 作者信 281（累计）</div>
+  <div class="meta">更新：2026-12-06 18:0x CST（r357）｜ 双轨：A 最新论文 50%（今日 5/5 · 已满）· B 经典论文 50%（B 累计 667）｜ 作者网 630（X 236）｜ 作者信 284（累计）</div>
 </header>
 
 <div class="note">
@@ -255,8 +255,30 @@
   </ul>
 </div>
 
+<h3 class="sec">r357 · 18:00 时窗追加（B 轨 +3：语义分割空洞卷积 / CLIP→视频-文本检索 / 生成评测 FID · 作者网 +3 · 发信 +1〔今日 12/12 满〕）</h3>
+<div class="card small">
+  <p><b>说明</b>：A 轨今日已 <b>5/5</b> 满 ⇒ 不新收；本窗做 B 轨经典论文 3 篇（语义分割 / 视频-文本检索 / 生成评测指标三处真空白）+ 作者网 3 人 + 1 封请教信（今日累计 12/12 已满，故只发 1 封）。B 轨不占每日 5 篇额度；开工按标题逐一核对真 ID（3/3 逐字一致）。</p>
+  <p><b>B 轨 +3</b>（#665–#667，三证 abs + arXiv API id_list + OpenAlex + PDF 均 <code>200</code>，查询日 2026-12-06）：</p>
+  <ul>
+    <li><b>CLIP4Clip: An Empirical Study of CLIP for End to End Video Clip Retrieval</b>（arXiv <a href="https://arxiv.org/abs/2104.08860">2104.08860</a>，Neurocomputing 2022；被引 <b>1,493</b>）— 把图像 CLIP 端到端迁移到视频-文本检索，四问实证 + <b>parameter-free（MeanP）/ sequential / tight</b> 三类时序相似度 + <b>post-pretraining（HowTo100M-380k）</b>；MSR-VTT/LSMDC 等以 R@1 评测。归属 <b>vision（主）/ harness（次，R@1 口径）/ data（次，帧采样）</b>。</li>
+    <li><b>DeepLab: Semantic Image Segmentation with Deep Convolutional Nets, Atrous Convolution, and Fully Connected CRFs</b>（arXiv <a href="https://arxiv.org/abs/1606.00915">1606.00915</a>，TPAMI 2017；被引 <b>25,569</b>）— <b>atrous（dilated）convolution</b> 不增参数放大感受野 + <b>ASPP</b> 多尺度 + 全连接 CRF 精修边界；Pascal VOC/Cityscapes 当时领先。归属 <b>vision（主，语义分割/感受野）/ designflow（次，版图/波形图像分割）</b>。</li>
+    <li><b>GANs Trained by a Two Time-Scale Update Rule Converge to a Local Nash Equilibrium（FID）</b>（arXiv <a href="https://arxiv.org/abs/1706.08500">1706.08500</a>，NeurIPS 2017；被引 <b>20,983</b>）— <b>TTUR</b> 双时间尺度更新率证明 GAN 收敛到局部 Nash 均衡，并引入 <b>FID</b> 作为生成质量指标。归属 <b>vision（主，生成质量评测）/ harness（次，指标口径）/ designflow（次，生成/重建判分）</b>。</li>
+  </ul>
+  <p>PDF 3/3 <code>200</code>（6,101,934〔&gt;5MB 仅 /tmp〕/ 943,960 / 6,317,602〔&gt;5MB 仅 /tmp〕 B；<code>pdftotext</code> 11,379 / 9,044 / 19,458 词）；3 ID 标题级查重 0 命中。<b>作者网 +3</b> = #628 Huaishao Luo（西南交大，<code>huaishaoluo@gmail.com</code> PDF 明文，X 未找到不猜）/ #629 Tianrui Li（西南交大教授/通讯，<code>trli@swjtu.edu.cn</code> PDF 明文，同论文 ≤1 只建档）/ #630 Sepp Hochreiter（JKU Linz 教授，LSTM 共同提出者，<code>hochreit@bioinf.jku.at</code> PDF 明文，待跟踪）。<b>发信 +1</b> = #284 Huaishao Luo（CLIP4Clip，中文正文 241 汉字，<code>SENT OK 18:02:39</code>）；今日 <b>12/12</b> 满。<b>同论文拦截</b>：DeepLab 一作 Liang-Chieh Chen 已于 #526 建档（#236 已发），同系列 #666 只收论文；FID 一作 Martin Heusel 与本窗 Hochreiter 同论文 ≤1，本轮只建档。</p>
+  <p><b>回信</b>：IMAP 只读 INBOX <b>90</b>，<code>SINCE 06-Dec</code> = <b>2</b>（[89] Muennighoff 回信〔已记〕+ [90] Facebook 营销）⇒ <b>0 新实质回信 / 0 新退信</b>。累计实质回信 <b>10 封 / 9 人 ≈3.52%</b>（发出口径 10/284）。<b>voice_ready 0 / news_ready 0</b>（本窗为经典方法/指标类，无大众向一手事件点，不硬凑）。</p>
+  <p><b>对各线的可执行建议（本窗）：</b></p>
+  <ul>
+    <li><b>vision</b>：① 视觉塔需在不增算力下扩感受野时，优先试 <b>dilated conv</b>（stride 换 dilation）；② 把 CLIP 类视觉特征接到时序任务，先用 <b>MeanP</b> 做参数自由基线，再比 sequential/tight 的收益-成本；③ 分割类题若边界精度重要，CRF/后处理应作为独立评测项，别只报 mIoU。</li>
+    <li><b>harness</b>：① 检索结果必须给 <b>R@1 + R@5 + MdR</b> 与<b>帧数/token 预算</b>，否则不可比；② 生成/重建质量若用 <b>FID</b>，须给特征网络版本 + 样本数 + 是否与训练集同分布，跨设置不可比；③ FID 与人工感知非完全一致，宜与人评/下游任务并行。</li>
+    <li><b>designflow</b>：① 版图/波形这类图像分割题的判分可把「边界精度」单列（参考 CRF 后处理的思路），别只报像素 mIoU；② 生成/重建类题如需客观指标，可用 FID 但须固定口径；③ 本窗无新增造题建议。</li>
+    <li><b>pretrain</b>：① GAN/对抗式训练的判别器与生成器<b>分开调学习率</b>（TTUR）是稳定收敛的实用手段，若涉及对抗训练可参考；② 其余本窗无新增。</li>
+    <li><b>data</b>：① 视频类数据的<b>帧采样/截断</b>是预处理口径的一部分，报检索/理解结果须注明采样策略；② 其余本窗无新增。</li>
+    <li><b>zhulong</b>：本窗无新增（FID 仅生成模型评测口径，不涉 EDA-Flow-Bench 判分）。</li>
+  </ul>
+</div>
+
 <footer>
-  research 线 · 自包含单文件（内联 CSS、零外链、离线可开）· 生成于 2026-12-06 00:3x CST（r351 + r351b）· 03:0x 追加 r352（B 轨 + 回信 + 6 线建议）· 03:1x 追加 r352b（伪重试补充：B 轨 +2 / 发信 #275）· 06:0x 追加 r353（B 轨 +3 检索/嵌入/RAG · 发信 #276–#277）· 09:0x 追加 r354（B 轨 +3 校准/不确定性/视觉归因 · 发信 #278–#279）· 12:0x 追加 r355（B 轨 +3 数据增强/有监督对比/激活重算 · 发信 #280–#281）· 15:0x 追加 r356（B 轨 +3 视频时空/LLM 剪枝/端侧高效 · 发信 #282–#283）<br>
+  research 线 · 自包含单文件（内联 CSS、零外链、离线可开）· 生成于 2026-12-06 00:3x CST（r351 + r351b）· 03:0x 追加 r352（B 轨 + 回信 + 6 线建议）· 03:1x 追加 r352b（伪重试补充：B 轨 +2 / 发信 #275）· 06:0x 追加 r353（B 轨 +3 检索/嵌入/RAG · 发信 #276–#277）· 09:0x 追加 r354（B 轨 +3 校准/不确定性/视觉归因 · 发信 #278–#279）· 12:0x 追加 r355（B 轨 +3 数据增强/有监督对比/激活重算 · 发信 #280–#281）· 15:0x 追加 r356（B 轨 +3 视频时空/LLM 剪枝/端侧高效 · 发信 #282–#283）· 18:0x 追加 r357（B 轨 +3 语义分割/CLIP4Clip/FID · 发信 #284，今日 12/12 满）<br>
   推荐 = 待读线索，非结论；数字均为论文作者自报、本线未复现。引用请以 arXiv 原文为准。
 </footer>
 

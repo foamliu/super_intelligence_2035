@@ -1,0 +1,16 @@
+Huaishao Luo 您好，
+
+我是刘杨，做 LLM agent 与多模态方向的研究，主页 https://foamliu.github.io/。
+
+我重读 CLIP4Clip 是因为它把「图像 CLIP 特征能否直接支撑视频-文本检索」拆成了干净的对照：parameter-free（MeanP）、sequential、tight 三类时序相似度，配合 MSR-VTT、LSMDC 上的 R@1 逐一排查。这正是我们在有限数据下选时序聚合方式时缺的实测依据。
+
+想请教三个具体问题：
+
+一、视频-文本对较少时，sequential 与 tight 相对 MeanP 的增益，会不会被帧数或 token 预算吃掉？您实测里收益与成本最稳的是哪一档？
+二、Table 7 的 post-pretraining（HowTo100M-380k）提升里，有多少来自视频域续训、多少来自 CLIP 图像特征本身？若目标域与自然视频差异较大，续训是否仍然必要？
+三、帧采样：均匀采样与增加帧数，在什么时候会因序列变长而反降？您有没有稳健的采样或截断经验？
+
+回一两句就足够，非常感谢。
+
+祝好，
+Yang Liu
