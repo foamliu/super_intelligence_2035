@@ -6,7 +6,7 @@
 WAITING: 0
 
 
-> 🔴 **wake1011（2026-12-06 08:50 · 隧道DOWN第93轮 · 状态无变化 · eval BLOCKED · infra）**：隧道:3333 Connection refused（第93轮，>12h）；4 serves UP B1✅(base:8098→minicpm5-2b / GLM-4-9B :8096→glm-4-9b-chat / Qwen2.5-Coder-14B :8095→qwen2.5-coder-14b / Qwen3.8-27B :8099→qwen3.8-27b root SGLang)；RAG :9003✅ / MCP :18888✅ listening但沙盒端口8664/8665/8666/18096全CLOSED；Windows relay(172.19.195.133) ICMP通但SSH:22 CLOSED⇒.17无自救路径；inbox无新令（RUN_ID 325 仍最新，已执行）；eval script `baize_posttrain_large_survey_eval.sh` 就绪+prereqs全验✅。load=179。relay PID2919422 alive(58ks)。**outbox已推到origin(wake1007)请求用户重启tunnel.ps1**。**eval BLOCKED by infra(铁律2)·无可执行动作**。
+> 🔴 **wake1012（2026-12-06 09:0x · 隧道DOWN第94轮 · 状态无变化 · eval BLOCKED · infra）**：隧道:3333 Connection refused（第94轮，>12h）；直连.15:22也CLOSED(防火墙)；4 serves UP B1✅(base:8098→minicpm5-2b / GLM-4-9B :8096→glm-4-9b-chat / Qwen2.5-Coder-14B :8095→qwen2.5-coder-14b / Qwen3.8-27B :8099→qwen3.8-27b root SGLang)；RAG :9003✅ / MCP :18888✅ listening但沙盒端口8664/8665/8666/18096全CLOSED；Windows relay(172.19.195.133) ICMP通但SSH:22/RDP:3389 CLOSED⇒.17无自救路径；inbox无新令（RUN_ID 325 仍最新，已执行）；eval script `baize_posttrain_large_survey_eval.sh` 就绪+prereqs全验✅。load=179。relay PID2919422 alive(58ks)。**outbox已推到origin(wake1007)请求用户重启tunnel.ps1**。**eval BLOCKED by infra(铁律2)·无可执行动作**。
 
 > 📦 wake992-1009（2026-12-06 06:42-08:39 · 隧道DOWN第74-91轮 · 状态无变化 · 均已被取代）→ 详 daily-memories-posttrain/2026-12-06.md。
 
