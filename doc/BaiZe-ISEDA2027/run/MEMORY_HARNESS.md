@@ -189,7 +189,7 @@ HTTP 429 time=93.5s               （5 次 retry 全失败后返回 429）
 ```
 PHASE:        9×100 ablation run2 (token采集) — arm8 eval done(49/100) + arm8 restarted(补28 cases) + 8 arms running(24-37 preds each), 9 runner alive
 已完成:       9×100 ablation run1全done+报告; 分母bug修复(04d584e); 429排查Q1-Q4已答; 金标100清单冻结; run2 token采集根因修复; run2启动+token采集验证; arm8 run2 eval完成(49/100); huggingface_hub installed(修复eval import); arm8 runner重启补跑28 cases
-当前动作:     05:00 — 9 runner alive(arm8 restarted PID=2598174 补跑28 pending cases; 8 arms 24-37 preds each)·arm8 run2 eval=49/100(9 missing=infra)·token采集✅(per-arm gw_proxy+usage jsonl全活)·load10.76/224✅·mem1947G✅·无CPU失控·429间歇(per-arm 1051-1303 retry lines)·ETA arms0-7~14-16h·arm8补跑~1-2h
+当前动作:     05:14 — 9 runner全活(arm8 restarted@04:59补28 pending,8 arms 25-38 preds each)·token采集✅(per-arm gw_proxy+usage jsonl全fresh@05:12)·load33.9/224✅·mem avail1.6TB✅·无CPU失控(最高bun21%)·429间歇(per-arm 1083-1335行·上游per-key限流·arms仍推进·最新pred 05:10)·ETA arm8~1h·arms0-7~12-14h
 下一步:       arm8补跑完成→re-eval arm8→8 arms跑完100/臂→eval全臂→带token效率ablation报告
 阻塞:         API quota/429(上游网关per-key限流,间歇性~8.7%首次429率,重试吸收大部分,arms仍推进)
 ERROR_COUNT:  0
@@ -203,7 +203,7 @@ ERROR_COUNT:  0
 
 > 📦 wake555-wake634 心跳（20:39 Dec-06 ~ 03:18 Dec-07）已归档 → daily-memories-harness/2026-12-07.md
 
-> **心跳 wake643 · 04:04** — 9×100 run2 token采集·9 runner全活(291/900 preds·229 with usage·780.0M tok in/23.2M out/33287 calls)·token采集✅(双源:pred JSON[0].usage+gw_proxy per-arm jsonl全fresh@04:03)·🔴429纠正(per-arm log 884-1168行/臂·上游per-key限流·前轮「429=0」错误=查了已冻结旧9100.log)·arm8领先(77/100)·其余22-32/100·load17.3/224✅·mem2026G✅·无CPU失控·ETA~15h(~19:30 Dec-07) · 📦体积:TASK=26KB/MEMORY=待测(归档中)
+> **心跳 wake651 · 05:14** — 9×100 run2 token采集·9 runner全活(343/900 preds·281 with usage·token采集✅双源:pred JSON[0].usage+gw_proxy per-arm usage jsonl全fresh@05:12)·🔴429间歇(per-arm log 1083-1335行/臂·上游per-key限流·arms仍推进·最新pred文件05:08-05:10)·arm8领先(85/100·restarted@04:59补28 pending)·其余25-38/100·load33.9/224✅·mem avail1.6TB✅·无CPU失控(最高bun 21%=0.2核)·ETA arm8~1h·arms0-7~12-14h(~19:00-20:00 Dec-07) · 📦体积:TASK≈26KB/MEMORY≈31KB
 
 > ✅ **用户令 · 2026-11-29 09:0x — 改进 run1 报告：改名 + 补配置注 + 加 token 效率分析** · ✅ 全闭环（08:36 初版 + checkpoint 修正）
 >
