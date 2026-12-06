@@ -68,26 +68,27 @@ HTTP 429 time=93.5s               （5 次 retry 全失败后返回 429）
 3. **若无多 key** → 维持现状
 4. **修正心跳口径**：今后 429 统计只看 gw_proxy_9100.log（9 臂代理），不看 9090（loop 代理）
 
-### 当前 arm 进度（10:20 实测）
+### 当前 arm 进度（10:22 实测 · 复核）
 
-| arm | done/100 | vs 10:02 | 非空 patch(10:02) | 非空率 |
+| arm | done/100 | 非空 patch | 非空率 | 备注 |
 |:--|:--|:--|:--|:--|
-| 0 | 71 | +2 | 64 | 92.8% |
-| 1 | 57 | +1 | 53 | 94.6% |
-| 2 | 58 | +2 | 52 | 92.9% |
-| 3 | 60 | +2 | 53 | 91.4% |
-| 4 | 84 | +2 | 77 | 93.9% |
-| 5 | 71 | +2 | 65 | 94.2% |
-| 6 | 75 | +2 | 67 | 91.8% |
-| 7 | 72 | +1 | 65 | 91.5% |
-| 8 | 101 | +0 | 93 | 92.1% |
+| 0 | 71 | 64 | 90.1% | 10:21 写空 patch（429） |
+| 1 | 57 | 53 | 93.0% | |
+| 2 | 58 | 52 | 89.7% | |
+| 3 | 60 | 53 | 88.3% | |
+| 4 | 84 | 77 | 91.7% | 10:21 写空 patch（429） |
+| 5 | 71 | 65 | 91.5% | |
+| 6 | 75 | 67 | 89.3% | |
+| 7 | 73 | 65 | 89.0% | |
+| 8 | 101 | 93 | 92.1% | ✅ 已完成 100 |
 
-- **合计 649/900 done**，剩余 251；arm8 已完成 100
-- **🔴 429 急剧恶化**：09:00 起吞吐骤降（2719→1 success/h），10:00 后 **~100% 429**（直连上游 3/3 429、0 并发）；gw_proxy:9100 重试全耗尽超时 60s
+- **合计 650/900 done**，剩余 250；arm8 已完成
+- **🔴 429 自 ~09:46 起恶化至 ~100%**：usage_9100.jsonl 最后成功 = 10:01:11；之后 arms 仍写文件但 **patch 全空**（429/infra）
+- 吞吐曲线（successes/h）：01:00-08:00 ≈ 5,500-5,900 → 09:00-10:00=2,720 → 10:00+=0（实测 last 30min 仅 1 success）
 - **根因 = 上游 per-key 限流加剧**（非 gw_proxy 自拥塞）：直连上游 3/3 全 429（0 并发），与 Q2 结论一致但程度从 ~8.7% → ~100%
-- **arms 仍在跑**（8 个 bun 进程 alive，arm8 已完成），retry loop 自然等待限流窗口恢复；**不改在跑臂**
-- 吞吐曲线（successes/h）：01:00-08:00 ≈ 5,500-5,900/h → 09:00=2,719 → 10:00=1 → 10:20=0
+- **arms 仍在跑**（9 个 run_verified_full 进程 alive），retry loop 自然等待限流窗口恢复；**不改在跑臂**（用户令：只读）
 - **ETA 不确定**：取决于上游限流窗口何时恢复；若持续 100% 429 → arms 停滞，需用户决定是否换 key / 降并发
+- **infra ≠ 能力**：09:46 后写的空 patch 全是 429/infra，后续补跑即可
 
 > 🔴 **2026-12-04 22:30 用户令（Cline 代理下发）· 「今晚必须开跑」硬时间盒（放宽到午夜）**
 > **依据（用户原话）**：「把『今晚必须开跑』钉死，时间可以从 22:50 放宽到午夜」。
@@ -200,12 +201,12 @@ HTTP 429 time=93.5s               （5 次 retry 全失败后返回 429）
 
 > ✅ **用户令 · 2026-11-29 08:2x — 跑完 r2 → 妥善保存 → 启动 r3** · ✅ 全闭环（r3 eval 8/8 DONE + 3run HTML + r3 tarball + git push 2 commits 00ff819a7f+402b23a1d4）
 >
-> **当前状态 2026-12-06 09:53（wake544·7 arms RUNNING on fixed 100-set·685/900 predictions done·587 non-empty patch·429 STORM 全堵 25min·ETA stalled）**
+> **当前状态 2026-12-06 10:22（wake545·8 arms RUNNING on fixed 100-set·650/900 done·589 non-empty patch·429 ~100% since 09:46·arms stalled but alive）**
 > **用户令 2026-12-06 生效**: 固定 ablation 清单=arm8 金标前 100 instance_id·9 臂同集同跑·🚫 交集。ablation_set_100.txt sha256=a88158d237824dfbd2fb780eabefe0fdc4c2a29862eb9fa38872b2a3e09c01ec.
-> **Q1-Q4 已答（见上方 §❓）**: 429 来自上游网关 per-key 限流（直连测试 3/3 429），非共享代理自拥塞；切 per-arm proxy 无效；建议维持现状或加多 key。
-> **本轮动作 (wake544)**: ①复验 Q1-Q4 答案准确性（直连上游刚测 429/0.02s，确认上游限流） ②progress 快照: arm0=70(64 patch)·arm1=100(52 patch)·arm2=55(52 patch)·arm3=57(53 patch)·arm4=82(77 patch)·arm5=68(65 patch)·arm6=73(67 patch)·arm7=70(65 patch)·arm8=110(92 patch) ③arm1=100/100 DONE·arm8=110/100 DONE（金标臂已超 100）·其余 7 臂在跑 ④429恶化: usage log 最后成功=09:28:09（25min 前），gw_proxy:9100 最近 20 行全是 429 retry 5/5（重试耗尽）·arms 当前完全无进展 ⑤系统健康:load ~24/224✅·mem avail ~1150G✅·shm 3%✅
-> **Progress (09:53)**: Total predictions=685/900·Total patch_nonempty=587(86%)·Remaining=215. arm1+arm8 finished; 7 arms still running but 429-blocked.
-> **429 STATUS WORSENED**: 自 09:28 起 0 成功请求. 直连上游 429/0.02s 确认=per-key 限流. gw_proxy:9100 retry 全失败(2779/2779 retry 5/5). Arms 在 retry 但无进展. infra≠能力.
+> **Q1-Q4 已答 + 复核（见上方 §❓）**: 429 来自上游网关 per-key 限流（直连测试 3/3 429），非共享代理自拥塞；切 per-arm proxy 无效；建议维持现状或加多 key。10:22 复核：9090 log=0 行 429✓·9100 log=24,685 行 429（8,669 unique 429'd req）✓·首次 429 率=8.7%✓·last 30min 仅 1 success（vs 09:00-10:00=2,720）⇒ 限流自 ~09:46 起恶化至 ~100%。
+> **本轮动作 (wake545)**: ①复核 Q1-Q4 答案准确性（9090=0 429✓·9100=8,669 unique 429✓·8.7% rate✓） ②progress 快照: arm0=71(64)·arm1=57(53)·arm2=58(52)·arm3=60(53)·arm4=84(77)·arm5=71(65)·arm6=75(67)·arm7=73(65)·arm8=101(93) ③arm8=101/100 DONE·其余 8 臂在跑但 429-blocked ④09:46 后新写文件 patch 全空（429/infra），需后续补跑 ⑤系统健康:load ~24/224✅·mem avail ~1150G✅·shm 3%✅
+> **Progress (10:22)**: Total predictions=650/900·Total patch_nonempty=589(90.6%)·Remaining=250. arm8 finished; 8 arms still running but 429-blocked since ~09:46.
+> **429 STATUS**: usage_9100 last success=10:01:11·last 30min=1 success·last 10min=0. gw_proxy:9100 仍活跃写入 429 retry. Arms alive but producing empty patches. infra≠能力.
 > **Sentinel HEALTHY**: loop PID3395129·sentinel PID3263625·gw_proxy 9090(PID1610342)+9100(PID2902792) UP.
 > **PLAN**: ①等 429 缓解（上游 key 配额恢复后 arms 自动续跑） ②arms that exit→restart remaining blocked cases ③when all 9×100→eval ④出 9-way ablation 报告(分母=100, McNemar).
 > **System health**: load ~24/224✅·mem avail ~1150G✅·shm 3%✅·disk OK✅·All nice19.
