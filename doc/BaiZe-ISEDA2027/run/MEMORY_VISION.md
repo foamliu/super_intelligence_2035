@@ -1,10 +1,14 @@
 WAITING: 1
 
-> 🚀 wake#2178 2026-12-07 02:57 · **🔵 P3 eval run2 98/120 全[ok]·server healthy·ETA~03:54**：
-> PID984110(eval·101min)+PID984301(VQA :30007·100min)·GPU6=4919MiB·28%util·HTTP 200·~24s/题·log 活跃(347行)。
-> **P3 run1**：65.83%(79/120) L1=74.36%/L2=65.85%/L3=57.50%。
-> **run2 进度**：98/120 全部[ok]·0 ERR·0 FAIL。剩余 (120-98)+120=142题×24s≈57min→~03:54。
-> **下一步**：3run 完成 → summary + McNemar A/B(P0 vs P3) → 报告追加 §5 P3 节 → commit。**WAITING: 1**。
+> 🚀 wake#2179 2026-12-07 03:08 · **🔵 P3 run2 完成=65.83%·run3 进行中(7/120)·🔴 关键发现：P3 完全确定性**：
+> PID984110(eval alive·108min)+PID984301(VQA :30007·108min)·GPU6=4919MiB·32%util·HTTP 200·~24s/题·log 活跃。
+> **P3 run1=run2=65.83%(79/120)**，逐题预测 **0/120 差异**（byte-identical）→ **P3 完全确定性**（工具提供精确信号数据→模型每次给相同答案）。
+> **P0 baseline**: 71.94%±11.32% (run1=65.83% run2=85% run3=65%)·P3=65.83% → **P3 比 P0 mean 低 ~6pp**（负结果趋势）。
+> **run3 进度**：7/120·ETA ~03:55。因确定性，run3 预期=65.83%。
+> **已完成**：`p3_finalize_analysis.py`（run3 完成后跑→3run summary + McNemar P0 vs P3 per-run + majority vote）。
+> **下一步**：run3 完成 → `python p3_finalize_analysis.py` → 报告追加 §5 P3 节（负结果照写：P3 tool-augmented 未提升反而略降·确定性 vs P0 方差）→ commit。**WAITING: 1**。
+
+> 📦 wake#2178~#2173（2026-12-07 02:18~02:57·P3 eval run1 完成 + run2 polling）已归档至 `daily-memories-vision/2026-12-07.md`。P3 run1=run2=65.83%·确定性确认。
 
 > 🚀 wake#2177 2026-12-07 02:50 · **🔵 P3 eval run2 81/120 全[ok]·server healthy·ETA~03:54**：
 > PID984110(eval·94min)+PID984301(VQA :30007·94min)·GPU6=4919MiB·36%util·HTTP 200·~24s/题·log 活跃。
