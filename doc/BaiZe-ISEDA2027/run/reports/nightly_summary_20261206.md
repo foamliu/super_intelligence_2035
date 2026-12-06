@@ -480,3 +480,33 @@
 **⏱ 下次唤醒重点**：检查训练是否存活 / 是否已 OOM 崩溃 / ckpt 406000 是否已落盘 / .12 cache 是否已耗尽
 
 **下一步**：下次唤醒检查训练是否存活 / 是否 OOM 崩溃 / ckpt 406,000 是否已落盘
+
+---
+
+## §19 — 01:31 监控更新 · Anon 增速加快至 2.4GB/min · OOM ETA 前移至 02:05-02:47 · ckpt 仍 03:01 · 赛跑更紧
+
+**训练状态**（/tmp/baize_s1_baize2b_master.log 131 step-time lines + autokill log）：
+- iter ≈ **405,310**（404,000 + 131×10）
+- Step avg last10 = **7.77s**（last10: 8.10/7.92/7.71/7.70/7.65/7.86/7.72/7.73/7.63/7.72）— 仍 >7.4s 目标但稳定无 spike
+- 0 NaN / 0 OOM / 0 crash / 0 skip（~1,310 iters clean from 404,000）
+- GPU: 870-960 TFLOP/s/GPU 稳定
+- 最新 ckpt: 仍 **404,000**（下一次 406,000，save-interval=2000）
+
+**内存**（/proc/meminfo 实测 01:30 + autokill log 01:26→01:31 趋势）：
+- **.12**: MemAvail=**84GB**（01:29=107GB → 01:30=84GB，↓23GB/min **急降**；cache 回收峰值已过）/ Anon=**1,738GB**（autokill: 01:26:48=1724.9GB → 01:31:42=1736.7GB，↑**2.4GB/min**，较 §18 的 1.5GB/min **显著加速**）/ Cached=**198GB**（↓ from 206GB）/ SwapFree=481MB
+- **.29**: MemAvail=**273GB** / Anon=**1,713GB**（autokill: 01:26=1706.9GB → 01:31=1712.8GB，↑~1.2GB/min）/ Cached=294GB / SwapFree=**0**（耗尽）
+- ⚠️ §18 心跳中 .12 Anon=1645GB 与 autokill log 01:26:48=1724.9GB 存在 80GB 偏差（心跳数据源时间差），以 autokill log 为准
+
+**OOM ETA（修正 · Anon 增速 2.4GB/min）**：
+- .12 悲观（cache 不可再回收）: 84GB ÷ 2.4GB/min = 35min → **~02:05**
+- .12 乐观（~100GB cache 可回收）: 184GB ÷ 2.4GB/min = 77min → **~02:47**
+- **区间 02:05–02:47**（较 §18 的 02:20–04:10 **前移**，Anon 增速从 1.5→2.4GB/min 是主因）
+- .29: 273GB ÷ 1.2GB/min ≈ 228min → ~05:19（.29 仍非瓶颈）
+
+**ckpt 406k ETA**: 剩 690 步 × 7.77s ≈ 90min → **~03:01**
+
+**赛跑结论**: OOM ETA（02:05–02:47）vs ckpt ETA（03:01）→ **OOM 极可能先于 ckpt 到达**。.12 cache 回收已从峰值回落（MemAvail 107→84GB 急降），剩余 198GB cached 中可回收量不确定。若 Anon 增速维持 2.4GB/min，训练极可能在 02:05–02:47 之间 OOM 崩溃，406k ckpt 无法落盘。
+
+**应对**：夜间令禁止 restart / 改训练文件 → 仅记录。若 OOM 崩溃则记录崩溃状态，不重启，等 08:30 用户决定。
+
+**⏱ 下次唤醒重点**：① 训练是否存活 ② .12 Anon 增速是否维持 2.4GB/min ③ MemAvail 是否已 <30GB（临界） ④ ckpt 406,000 是否已落盘（若训练撑过 OOM 窗口）
