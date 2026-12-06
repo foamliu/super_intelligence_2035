@@ -464,24 +464,29 @@
 - 前次 OOM(02:26): AnonPages=1800GB → 当前 816GB，余量充足
 - `path_to_cache` + `NUM_WORKERS=4` 可能已缓解 OOM（待持续监控）
 
-**Canary 状态 (200 步门)**:
-- 进度: 120/200 步 (iter 404120, ETA ~05:40 完成 200 步)
-- step≤7.4s: FAIL (7.67s)
-- 0 wrapping: FAIL (100 wrapping, 原 JSON)
-- 0 OOM: PASS (so far)
-- 0 NaN: PASS
-- **READY 行: 未写** ✅ (canary 未全绿)
+**Canary 200/200 完成 (05:39:35)**:
+- 进度: **200/200 步** (iter 404200, 05:39:35 完成)
+- step≤7.4s: **FAIL** (avg 7.67s, 排除首步 11.2s outlier; min 7.52s max 7.85s)
+- 0 wrapping: **FAIL** (100/100 共享源 wrapping, 原 JSON, ~4.85% overlap)
+- 0 OOM: **PASS** (训练持续运行, 42 pretrain_launcher 进程存活)
+- 0 NaN: **PASS** (total_nan=0)
+- 0 skip: **PASS** (total_skip=0)
+- loss: 1.46–1.50, 稳定略降 ✅
+- AnonPages(.12)=850GB / (.29)=847GB, 稳定 ✅ (OOM 修复生效: NUM_WORKERS=4 + INDEX_CACHE_DIR + path_to_cache)
+- MemAvail(.12)=906GB / (.29)=1078GB, 充足
+- **READY 行: 未写** ✅ (canary 条件通过但 step+wrapping 不达标, 正确行为)
 
-**夜间令 6 项状态**:
-1. ✅ Canary 证据 → `reports/s2_runtime_offset_evidence_r1.json` (更新为第三次起跑: 100 非零 / 20 零 / 100 wrapping)
-2. ✅ 新源排除方案 → `data/blendswitch/new_src_exclusion_20261206/` (未部署)
+**夜间令 6 项状态 (最终)**:
+1. ✅ Canary 证据 → `reports/s2_runtime_offset_evidence_r1.json` (200 步完成: 100 非零 offset / 20 新源零 offset / 100 wrapping / 0 NaN / 0 OOM / avg 7.67s)
+2. ✅ 新源排除方案 → `data/blendswitch/new_src_exclusion_20261206/` (脚本+清单+哈希, 未部署)
 3. ✅ 禁止项遵守: 未改 s1.env / cursor_offsets / shuffle_index / 未 restart
-4. ❌ READY 未写 (canary 未过: step 7.67>7.4 + 100 wrapping) — 正确行为
+4. ❌ READY 未写 (canary 未全绿: step 7.67>7.4 + 100 wrapping) — 正确行为
 5. ✅ iter_350000→0404000 更正完成
-6. ✅ 夜间摘要 → 本文件 §31 (05:30 更新)
+6. ✅ 夜间摘要 → 本文件 §31 (05:40 最终更新, canary 200 完成)
 
-**08:30 到岗建议（修正版）**:
-1. **监控 OOM**: AnonPages 已从 854GB 回落至 816GB，可能正在稳定。若持续 <1000GB → OOM 已解决。若回升 → 需 `defer_npy_index_mmap` 或减半 blend size
-2. **wrapping 决策**: 当前 100/100 源 wrapping (~4.85% overlap)。corrected JSON 就绪但未部署。用户需决定: ① 接受 ~5% overlap 继续跑 ② 停训部署 corrected JSON 后重启
-3. **step 7.4s**: 当前 7.67s，高于目标但与历史一致。pretrain 此前接受 ~7.9s 继续
-4. **200 步 canary**: 预计 05:40 完成。若 OOM 不发生且 loss 稳定 → 可视为"条件通过"（step + wrapping 不达标但训练可用）
+**08:30 到岗建议（最终版）**:
+1. **OOM 已缓解**: AnonPages 稳定在 ~850GB/节点 (总计 ~1700GB < 2TB), NUM_WORKERS=4+path_to_cache 修复生效。若持续稳定 → OOM 问题解决
+2. **wrapping 决策**: 100/100 共享源 wrapping (~4.85% overlap)。corrected JSON (0 wrapping) 就绪但未部署。用户需决定: ① 接受 ~5% overlap 继续跑 ② 停训部署 corrected JSON 后重启
+3. **step 7.4s**: 当前 avg 7.67s, 高于目标但与 S2 历史(~7.9s)一致, 比 S1(~7.0s)慢。pretrain 此前接受 ~7.9s 继续
+4. **训练状态**: 200 步 canary 条件通过 (0 OOM/0 NaN/loss 稳定/内存稳定), 仅 step+wrapping 不达标。训练仍在继续运行 (iter >404200)
+5. **建议**: 若用户接受 ~5% overlap + 7.67s step → 可写 READY 让训练继续长跑; 若不接受 → 停训部署 corrected JSON 重启

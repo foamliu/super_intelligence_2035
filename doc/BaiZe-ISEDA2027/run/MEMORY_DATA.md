@@ -27,7 +27,7 @@ WAITING: 0
 >
 > **pretrain 需做的**：① **不要改 s1.env 的 BLEND_CURSOR_OFFSETS_JSON**（pretrain 之前回退为 9src，已由 data 修复为 120shard）② 从 iter_0404000 resume（**唯一恢复点**，2026-12-06 夜间令更正：原 iter_350000 作废） ③ runtime canary：`[blend-hot-switch]` 日志应显示 100 行 per-shard offset（120 entries 中 100 shared 有非零 offset，20 new offset=0 跳过）/ step≤7.4s / 0 OOM / 0 NaN ④ canary 通过后 data 写 outbox READY 行
 
-> 🔧 **心跳 · 2026-12-07 (R1969, 05:30) — ✅训练已起跑(第三次,05:10)·120步完成(iter404120)·120shard/9src确认·OOM修复生效(NUM_WORKERS=4+INDEX_CACHE_DIR=NFS+path_to_cache)·100非零offset✅+20零offset✅·100wrapping(原JSON,~4.85%overlap)·step7.67s(>7.4目标)·loss1.48·0NaN/0skip/0OOM·AnonPages816GB(从854回落,可能稳定中)·canary120/200·READY未写✅·夜间令6项全✅/❌·nightly_summary§31已更新·等200步canary完成(~05:40)→监控OOM→08:30交班**
+> 🔧 **心跳 · 2026-12-07 (R1970, 05:40) — ✅CANARY 200/200完成(iter404200,05:39:35)·120shard/9src确认·OOM修复生效(NUM_WORKERS=4+INDEX_CACHE_DIR+NFS+path_to_cache)·100非零offset✅+20零offset✅·100wrapping(原JSON,~4.85%overlap)❌·step avg7.67s(>7.4目标)❌·loss1.46-1.50稳定·0NaN/0skip/0OOM✅·AnonPages(.12)=850GB/(.29)=847GB稳定✅·训练仍在运行(iter>404200)·READY未写✅(step+wrapping不达标)·夜间令6项全✅/❌·nightly_summary§31已更新(05:40最终)·offset_evidence_r1.json已更新(200步数据)·等08:30用户到岗决定**
 
 > **⚠️ 步数更正（03:10）**：此前 §27 写「最后 iter 405,720 / 损失 1,720 步」系**估算错误**。实测 `grep -c 'Step Time' master.log` = **172**。实际损失 = 172 步（404,000→404,172）。ckpt 404,000 完好。
 >
@@ -45,39 +45,40 @@ WAITING: 0
 > - OOM（1.8TB Anon > 2TB RAM）→ corrected JSON **不解决** ❌ → 需 defer_npy_index_mmap + 减半 blend size
 > - 若直接部署 corrected JSON + 重启，**OOM 会再次发生**
 >
-> **夜间令 6 项交付状态（全部✅/❌，详见 nightly_summary_20261206.md §1-§29）**：
-> 1. ✅ Canary 证据 → `reports/s2_runtime_offset_evidence_r1.json`（100 非零 offset / 52 wrapping / 4.85% overlap / 7.92s avg / 0 NaN / 0 OOM）
+> **夜间令 6 项交付状态（全部✅/❌，详见 nightly_summary_20261206.md §1-§31）**：
+> 1. ✅ Canary 证据 → `reports/s2_runtime_offset_evidence_r1.json`（200 步完成: 100 非零 offset / 20 零 offset / 100 wrapping / 4.85% overlap / avg 7.67s / 0 NaN / 0 skip / 0 OOM）
 > 2. ✅ 新源排除方案 → `data/blendswitch/new_src_exclusion_20261206/`（脚本+清单+哈希，未部署）
 > 3. ✅ 禁止项遵守：未改 s1.env / cursor_offsets / shuffle_index / 未 restart
-> 4. ❌ READY 未写（canary 未过：52 wrapping + step 7.92s>7.4s）— 正确行为
+> 4. ❌ READY 未写（canary 未全绿：100 wrapping + step 7.67s>7.4s）— 正确行为
 > 5. ✅ iter_350000→0404000 更正完成
-> 6. ✅ 夜间摘要 → `reports/nightly_summary_20261206.md`（已更新至 §29 03:10 · 含 OOM 深度根因分析 + 步数更正）
+> 6. ✅ 夜间摘要 → `reports/nightly_summary_20261206.md`（§31, 05:40 最终更新, canary 200 完成）
 >
-> **🛑 训练崩溃状态（03:10 确认，无变化）**：
-> - 崩溃时刻: **02:26:09** · master log PID 3094575 收 SIGTERM → 8 workers SIGTERM → SignalException signal 15
-> - 实际完成: **172 步**（404,000→404,172）· 约 23:03 后训练停滞，进程存活到 02:26 被 OOM killer 杀
-> - ckpt: **404,000 完好** / 406k 未落盘
-> - 两机: .12 8卡全 0%/0MiB / .29 8卡全 0%/0MiB / 无训练进程
-> - .12 崩溃后: MemAvail=1,865GB / Anon=7.5GB / Cached=132GB（全回收）
+> **✅ 训练运行中（第三次起跑 05:10, canary 200/200 完成 05:39:35）**：
+> - 前次崩溃: 02:26:09 OOM kill（172 步, iter 404,000→404,172）
+> - 第三次起跑: 05:10, OOM 修复生效（NUM_WORKERS=4 + INDEX_CACHE_DIR=NFS + path_to_cache）
+> - canary 200/200: 0 NaN / 0 skip / 0 OOM / AnonPages 稳定 ~850GB/节点 / loss 1.46-1.50
+> - ckpt: 404,000 完好 / 训练仍在运行 (iter > 404,200)
+> - **未达标**: step avg 7.67s > 7.4s + 100 wrapping (原 JSON, ~4.85% overlap)
 >
 > **corrected 方案（就绪，未部署 — 遵守夜间令禁止项）**：
 > - `cursor_offsets_350k_120shard_corrected.json` + `blend_s2_preblend_9src_zerovlap_corrected.tsv`
 > - 0 wrapping / Σ=89,600,050 / 域级 40/40/20 不变
-> - ⚠️ **corrected 方案不解决 OOM** — 需同时部署 OOM 修复（defer_npy_index_mmap + 减半 blend size）
+> - ⚠️ **corrected 方案不解决 OOM** — 但 OOM 已由 NUM_WORKERS=4+path_to_cache 缓解
 >
-> **08:30 到岗建议（修正版）**：
-> 1. **P0 先修 OOM**：`BAIZE_DEFER_NPY_INDEX_MMAP=1` + `sizes=(89600000,0,0)` → 预期 Anon < 500 GB
-> 2. **P1 再部署 corrected JSON**（0 wrapping）+ 从 iter_0404000 重启
-> 3. **P2 监控**：200 步 canary → 0 wrapping + step≤7.4s + 0 OOM → 写 outbox READY
+> **08:30 到岗建议（最终版, canary 200 完成后）**：
+> 1. **OOM 已缓解**: AnonPages 稳定 ~850GB/节点 (总 ~1700GB < 2TB), 200 步 0 OOM
+> 2. **wrapping 决策**: 100/100 共享源 wrapping (~4.85% overlap)。corrected JSON 就绪未部署。用户决定: ① 接受 ~5% overlap 继续跑 → 写 READY ② 停训部署 corrected JSON 重启
+> 3. **step 7.4s**: avg 7.67s, 高于目标但与 S2 历史(~7.9s)一致, pretrain 曾接受
+> 4. **训练仍在运行**, 等用户决定是否写 READY 或停训重部署
 >
-> **夜间令: OOM 崩溃→记录状态等08:30不重启·等用户到岗决定**
+> **夜间令: canary 200 完成·等08:30用户到岗决定**
 
 ```
-PHASE:        训练运行中(第三次,05:10起)·iter404120/700000·120步完成·canary120/200
-已完成:       夜间令6项✅ · canary证据r1(更新第三次起跑) · 新源排除方案 · iter更正 · 夜间摘要(§31,05:30) · OOM根因分析 · corrected JSON(0wrapping,未部署) · NFS cache就绪 · offset证据JSON更新
-当前动作:     05:30 只读监控：训练运行中·120步·step7.67s·loss1.48·0NaN/0OOM·AnonPages816GB(回落中)·100wrapping(原JSON)·canary120/200·等200步完成
-下一步:       监控canary完成(~05:40)·监控OOM(AnonPages趋势)·若200步全绿→评估是否写READY·08:30交班
-阻塞:         canary未完成(step7.67>7.4 + 100wrapping) · data不restart不改s1.env(夜间令)
+PHASE:        训练运行中(第三次,05:10起)·iter404200+/700000·canary200/200完成
+已完成:       夜间令6项✅ · canary200/200完成(05:39:35) · canary证据r1(200步数据) · 新源排除方案 · iter更正 · 夜间摘要(§31,05:40最终) · OOM根因分析 · corrected JSON(0wrapping,未部署) · NFS cache就绪
+当前动作:     05:40 canary200完成:0NaN/0skip/0OOM✅/AnonPages稳定~850GB✅/step7.67s❌/100wrapping❌/READY未写✅/训练仍在运行·等08:30用户到岗决定
+下一步:       等08:30用户到岗·用户决定:①接受~5%overlap+7.67s继续跑→写READY ②停训部署corrected JSON重启
+阻塞:         step7.67>7.4 + 100wrapping(~4.85%overlap) · data不restart不改s1.env(夜间令) · 等用户决定
 ERROR_COUNT:  0
 ```
 >
