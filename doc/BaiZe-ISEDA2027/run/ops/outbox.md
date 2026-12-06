@@ -9984,3 +9984,199 @@ INFO:megatron.core.datasets.gpt_dataset:Build and save the GPTDataset train indi
 7, 100 %, 16255 MiB
 === DONE | 2026-12-06 19:12:22 ===
 ```
+
+---
+
+## RUN_ID 348 · 2026-12-06 19:12:28 · host=`whag0pgpuap29` · exit=0
+
+**命令**
+```bash
+set -u
+echo "[0] host=$(hostname) date=$(date '+%F %T')"
+cd /nas_train/app.e0031982/code/super_intelligence_2035 2>/dev/null || exit 0
+echo "== A. blendswitch dir (full) =="
+ls -l doc/BaiZe-ISEDA2027/run/data/blendswitch/ 2>/dev/null
+echo "== B. audit script: offset handling =="
+for f in doc/BaiZe-ISEDA2027/run/data/blendswitch/*overlap*.py doc/BaiZe-ISEDA2027/run/data/blendswitch/*audit*.py; do
+  [ -f "$f" ] || continue
+  echo "--- $f ($(wc -l < "$f") lines)"
+  grep -nE 'cursor|offset|apply|shuffle|doc_id|hash' "$f" | head -18 | cut -c1-150
+done
+echo "== C. runtime worker log: cursor/offset =="
+grep -inE 'cursor|offset|hot-switch|shim' /tmp/baize_s1_baize2b_worker.log 2>/dev/null | tail -10 | cut -c1-200
+echo "== D. worker log current iteration =="
+grep -oE 'iteration +[0-9]+/ *700000' /tmp/baize_s1_baize2b_worker.log 2>/dev/null | tail -2
+echo "== E. master log tail =="
+tail -4 /tmp/baize_s1_baize2b_master.log 2>/dev/null | cut -c1-170
+echo "== F. index build progress =="
+grep -cE 'Build and save the GPTDataset train indices' /tmp/baize_s1_baize2b_master.log 2>/dev/null || echo 0
+grep -E 'total number of documents|indices' /tmp/baize_s1_baize2b_master.log 2>/dev/null | tail -4 | cut -c1-170
+echo "== G. gpu =="
+nvidia-smi --query-gpu=index,utilization.gpu,memory.used --format=csv,noheader 2>/dev/null | head -8
+echo "=== DONE | $(date '+%F %T') ==="
+```
+
+**输出**
+```
+[0] host=whag0pgpuap29 date=2026-12-06 19:12:28
+== A. blendswitch dir (full) ==
+total 676
+-rw-r----- 1 app.e0031982 app.adm  4028 Dec  5 19:55 auto_deploy_5src.sh
+-rw-r----- 1 app.e0031982 app.adm  4416 Dec  5 22:00 auto_deploy_5src_v2.sh
+-rw-r----- 1 app.e0031982 app.adm  3260 Dec  4 13:41 auto_deploy_wrapper.sh
+-rw-r--r-- 1 app.e0031982 app.adm 43650 Nov 26 14:51 blend_hotswitch.patch
+-rw-r--r-- 1 app.e0031982 app.adm 17966 Nov 26 14:49 blend_switcher.py
+-rw-r--r-- 1 app.e0031982 app.adm  9762 Nov 27 09:25 compute_cursor_offsets.py
+-rw-r--r-- 1 app.e0031982 app.adm  1138 Dec  6 13:45 cursor_offsets_350k_9src.json
+-rw-r--r-- 1 app.e0031982 app.adm  1093 Nov 27 09:25 cursor_offsets_350k.json
+-rw-r----- 1 app.e0031982 app.adm  3913 Dec  4 13:31 deploy_120shard_restart.sh
+-rwxr-x--- 1 app.e0031982 app.adm  2152 Dec  5 19:34 deploy_5src.sh
+-rw-r----- 1 app.e0031982 app.adm  7723 Dec  6 13:34 exclude_consumed_docs.py
+-rw-r--r-- 1 app.e0031982 app.adm  3180 Nov 28 08:15 fix_arg_too_long.patch
+-rw-r----- 1 app.e0031982 app.adm  1672 Dec  4 13:41 merge_watcher.sh
+drwxr-xr-x 2 app.e0031982 app.adm  4096 Nov 26 23:07 __pycache__
+-rw-r----- 1 app.e0031982 app.adm 10603 Nov 26 16:02 README_PATCH.md
+-rw-r----- 1 app.e0031982 app.adm  1298 Nov 27 08:44 s2_blend_switch_config.json
+-rw-r----- 1 app.e0031982 app.adm  3080 Dec  5 19:54 s2_code_crosssource_merge.sh
+-rw-r----- 1 app.e0031982 app.adm  2776 Dec  6 13:37 s2_code_merge_excl.sh
+-rw-r--r-- 1 app.e0031982 app.adm  6220 Nov 28 08:13 S2_E2BIG_DIAGNOSIS.md
+-rwxr-x--- 1 app.e0031982 app.adm  3049 Dec  5 15:43 s2_math_crosssource_merge.sh
+-rw-r----- 1 app.e0031982 app.adm  2849 Dec  6 13:37 s2_math_merge_excl.sh
+-rw-r----- 1 app.e0031982 app.adm  2307 Dec  6 13:43 s2_math_new_only_merge.sh
+-rw-r----- 1 app.e0031982 app.adm 95293 Dec  5 16:01 S2_OOM_MEMORY_PLAN.md
+-rw-r----- 1 app.e0031982 app.adm 13145 Dec  6 18:42 s2_overlap_audit.py
+-rw-r----- 1 app.e0031982 app.adm 13717 Dec  6 19:10 s2_overlap_full_audit.py
+-rwxr-x--- 1 app.e0031982 app.adm  3290 Dec  4 12:01 s2_shard_merge.sh
+-rw-r--r-- 1 app.e0031982 app.adm  7585 Nov 28 08:23 S2_SWITCH_ADVISORY.md
+-rw-r--r-- 1 app.e0031982 app.adm 12185 Nov 28 05:56 SWITCH_RUNBOOK.md
+-rw-r--r-- 1 app.e0031982 app.adm  9343 Nov 26 15:56 test_blend_hot_switch_integration.py
+-rw-r--r-- 1 app.e0031982 app.adm 14307 Nov 26 14:48 test_blend_switch.py
+-rw-r--r-- 1 app.e0031982 app.adm  8562 Nov 27 09:22 test_bridge_compat.py
+-rw-r----- 1 app.e0031982 app.adm  4423 Nov 25 09:09 validate_overlap.py
+-rw-r--r-- 1 app.e0031982 app.adm  1247 Nov 28 16:50 verify_results_bridge.json
+-rw-r--r-- 1 app.e0031982 app.adm  6242 Nov 28 19:05 verify_results_integration.json
+-rw-r--r-- 1 app.e0031982 app.adm  8955 Nov 28 19:05 verify_results.json
+== B. audit script: offset handling ==
+--- doc/BaiZe-ISEDA2027/run/data/blendswitch/s2_overlap_audit.py (308 lines)
+7:  1. Structural verification (cursor offsets match S1 consumed, shared dirs match)
+8:  2. Empirical sample test (read shuffle_index.npy, compute S1/S2 doc ID sets, check intersection)
+32:def find_shuffle_npy(source_dir, source_key):
+33:    """Find shuffle_index.npy in a source directory."""
+34:    # pre-blend format: <dir>/<key>_pb_sNNN/cache/GPTDataset_indices/*shuffle_index.npy
+37:        os.path.join(source_dir, f"{source_key}_pb_s*", "cache", "GPTDataset_indices", "*shuffle_index.npy"),
+38:        os.path.join(source_dir, f"{source_key}_s*", "cache", "GPTDataset_indices", "*shuffle_index.npy"),
+39:        os.path.join(source_dir, f"{source_key}_train_s*", "cache", "GPTDataset_indices", "*shuffle_index.npy"),
+40:        os.path.join(source_dir, "cache", "GPTDataset_indices", "*shuffle_index.npy"),
+70:    parser.add_argument("--cursor-json", required=True)
+79:    with open(args.cursor_json) as f:
+80:        cursor = json.load(f)
+85:    s2_total_samples = cursor.get("total_consumed_samples", 89600000)
+86:    s1_consumed = dict(zip(cursor["s1_source_keys"], cursor["s1_consumed_per_source_original"]))
+87:    s2_weights = dict(zip(cursor["s2_source_keys"], cursor["s2_weights"]))
+88:    shared_mask = dict(zip(cursor["s2_source_keys"], cursor["shared_source_mask"]))
+89:    s2_consumed = dict(zip(cursor["s2_source_keys"], cursor["consumed_per_source"]))
+101:        "cursor_offsets_match_s1_consumed": True,
+--- doc/BaiZe-ISEDA2027/run/data/blendswitch/s2_overlap_full_audit.py (328 lines)
+5:Correct approach: shuffle_index contains PER-SHARD LOCAL document IDs (0..shard_size-1).
+6:Document identity = (shard, local_position_in_shuffle). Two docs with the same local ID
+9:The cursor offset mechanism shifts the source-level reading position:
+50:def find_shuffle_npy(source_dir, source_key):
+52:        os.path.join(source_dir, f"{source_key}_pb_s*", "cache", "GPTDataset_indices", "*shuffle_index.npy"),
+53:        os.path.join(source_dir, f"{source_key}_s*", "cache", "GPTDataset_indices", "*shuffle_index.npy"),
+54:        os.path.join(source_dir, f"{source_key}_train_s*", "cache", "GPTDataset_indices", "*shuffle_index.npy"),
+55:        os.path.join(source_dir, "cache", "GPTDataset_indices", "*shuffle_index.npy"),
+69:    Also verify shuffle_index is a proper permutation (no duplicate local IDs).
+84:    npy_files = find_shuffle_npy(source_dir, source_key)
+87:        result["reason"] = "No shuffle_index.npy found"
+104:    s2_start = s1_consumed  # cursor offset = s1_consumed
+196:    parser.add_argument("--cursor-json", required=True)
+202:    with open(args.cursor_json) as f:
+203:        cursor = json.load(f)
+205:    s1_consumed = dict(zip(cursor["s1_source_keys"], cursor["s1_consumed_per_source_original"]))
+206:    s2_weights = dict(zip(cursor["s2_source_keys"], cursor["s2_weights"]))
+207:    s2_total = cursor.get("total_consumed_samples", 89600000)
+--- doc/BaiZe-ISEDA2027/run/data/blendswitch/validate_overlap.py (118 lines)
+10:    --shuffle-dirs <dir1>,<dir2>,... --output result.json
+15:  --shuffle-dirs: 逗号分隔的目录列表，每个目录含 shuffle_index.npy
+35:def load_shuffle_indices(shuffle_dirs):
+36:    """Load shuffle_index arrays from directories."""
+38:    for d in shuffle_dirs:
+39:        npy = os.path.join(d, "shuffle_index.npy")
+52:    parser.add_argument("--shuffle-dirs", required=True,
+53:                        help="Comma-separated dirs with shuffle_index.npy")
+65:    # Load shuffle indices
+66:    shuffle_dirs = [d.strip() for d in args.shuffle_dirs.split(",")]
+67:    shuffle_indices = load_shuffle_indices(shuffle_dirs)
+90:    switcher.cursor_offsets = {i: int(consumed[i]) for i in range(num_sources)}
+93:    result = switcher.compute_overlap(shuffle_indices)
+--- doc/BaiZe-ISEDA2027/run/data/blendswitch/s2_overlap_audit.py (308 lines)
+7:  1. Structural verification (cursor offsets match S1 consumed, shared dirs match)
+8:  2. Empirical sample test (read shuffle_index.npy, compute S1/S2 doc ID sets, check intersection)
+32:def find_shuffle_npy(source_dir, source_key):
+33:    """Find shuffle_index.npy in a source directory."""
+34:    # pre-blend format: <dir>/<key>_pb_sNNN/cache/GPTDataset_indices/*shuffle_index.npy
+37:        os.path.join(source_dir, f"{source_key}_pb_s*", "cache", "GPTDataset_indices", "*shuffle_index.npy"),
+38:        os.path.join(source_dir, f"{source_key}_s*", "cache", "GPTDataset_indices", "*shuffle_index.npy"),
+39:        os.path.join(source_dir, f"{source_key}_train_s*", "cache", "GPTDataset_indices", "*shuffle_index.npy"),
+40:        os.path.join(source_dir, "cache", "GPTDataset_indices", "*shuffle_index.npy"),
+70:    parser.add_argument("--cursor-json", required=True)
+79:    with open(args.cursor_json) as f:
+80:        cursor = json.load(f)
+85:    s2_total_samples = cursor.get("total_consumed_samples", 89600000)
+86:    s1_consumed = dict(zip(cursor["s1_source_keys"], cursor["s1_consumed_per_source_original"]))
+87:    s2_weights = dict(zip(cursor["s2_source_keys"], cursor["s2_weights"]))
+88:    shared_mask = dict(zip(cursor["s2_source_keys"], cursor["shared_source_mask"]))
+89:    s2_consumed = dict(zip(cursor["s2_source_keys"], cursor["consumed_per_source"]))
+101:        "cursor_offsets_match_s1_consumed": True,
+--- doc/BaiZe-ISEDA2027/run/data/blendswitch/s2_overlap_full_audit.py (328 lines)
+5:Correct approach: shuffle_index contains PER-SHARD LOCAL document IDs (0..shard_size-1).
+6:Document identity = (shard, local_position_in_shuffle). Two docs with the same local ID
+9:The cursor offset mechanism shifts the source-level reading position:
+50:def find_shuffle_npy(source_dir, source_key):
+52:        os.path.join(source_dir, f"{source_key}_pb_s*", "cache", "GPTDataset_indices", "*shuffle_index.npy"),
+53:        os.path.join(source_dir, f"{source_key}_s*", "cache", "GPTDataset_indices", "*shuffle_index.npy"),
+54:        os.path.join(source_dir, f"{source_key}_train_s*", "cache", "GPTDataset_indices", "*shuffle_index.npy"),
+55:        os.path.join(source_dir, "cache", "GPTDataset_indices", "*shuffle_index.npy"),
+69:    Also verify shuffle_index is a proper permutation (no duplicate local IDs).
+84:    npy_files = find_shuffle_npy(source_dir, source_key)
+87:        result["reason"] = "No shuffle_index.npy found"
+104:    s2_start = s1_consumed  # cursor offset = s1_consumed
+196:    parser.add_argument("--cursor-json", required=True)
+202:    with open(args.cursor_json) as f:
+203:        cursor = json.load(f)
+205:    s1_consumed = dict(zip(cursor["s1_source_keys"], cursor["s1_consumed_per_source_original"]))
+206:    s2_weights = dict(zip(cursor["s2_source_keys"], cursor["s2_weights"]))
+207:    s2_total = cursor.get("total_consumed_samples", 89600000)
+== C. runtime worker log: cursor/offset ==
+618:[blend-hot-switch] Bridge compat shim applied[blend-hot-switch] Bridge compat shim applied[blend-hot-switch] Bridge compat shim applied
+627:[blend-hot-switch] Bridge compat shim applied
+641:[blend-hot-switch] Bridge compat shim applied
+649:[blend-hot-switch] Bridge compat shim applied
+652:[blend-hot-switch] Bridge compat shim applied
+662:[blend-hot-switch] Bridge compat shim applied
+== D. worker log current iteration ==
+iteration   402080/  700000
+iteration   402090/  700000
+== E. master log tail ==
+/nas_train/app.e0031982/miniforge3/envs/py310/lib/python3.10/multiprocessing/resource_tracker.py:224: UserWarning: resource_tracker: There appear to be 3 leaked semaphore
+  warnings.warn('resource_tracker: There appear to be %d '
+/nas_train/app.e0031982/miniforge3/envs/py310/lib/python3.10/multiprocessing/resource_tracker.py:224: UserWarning: resource_tracker: There appear to be 3 leaked semaphore
+  warnings.warn('resource_tracker: There appear to be %d '
+== F. index build progress ==
+0
+0
+INFO:megatron.core.datasets.indexed_dataset:	Extract the document indices
+INFO:megatron.core.datasets.indexed_dataset:> total number of documents: 53980037
+INFO:megatron.core.datasets.gpt_dataset:Load the GPTDataset train indices
+INFO:megatron.core.datasets.blended_dataset:Build and save the BlendedDataset indices
+== G. gpu ==
+0, 100 %, 16185 MiB
+1, 100 %, 16151 MiB
+2, 100 %, 16125 MiB
+3, 100 %, 16135 MiB
+4, 100 %, 16163 MiB
+5, 100 %, 16151 MiB
+6, 100 %, 16063 MiB
+7, 100 %, 16127 MiB
+=== DONE | 2026-12-06 19:12:28 ===
+```
