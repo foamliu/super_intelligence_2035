@@ -1,4 +1,34 @@
 # OPS INBOX — 运维下发命令（外部运维编辑，中继只读）
+<!-- RUN_ID: 344 -->## RUN_ID 344 — 新 S2 是否已起跑 / data P0 进度取证（只读 · 双机 · 2026-12-06 19:2x）
+
+```bash
+set -u
+echo "[0] host=$(hostname) date=$(date '+%F %T')"
+cd /nas_train/app.e0031982/code/super_intelligence_2035 2>/dev/null || exit 0
+case "$(hostname)" in *ap12*) PEER=10.239.2.29;; *) PEER=10.239.2.12;; esac
+echo "== local training procs =="
+pgrep -af 'train\.sh|torchrun|pretrain_launcher\.py' 2>/dev/null | head -8 | cut -c1-140 || echo none
+echo "== local gpu =="
+nvidia-smi --query-gpu=index,utilization.gpu,memory.used --format=csv,noheader 2>/dev/null | head -8
+echo "== latest ckpt pointer =="
+cat /nas_train/app.e0031982/code/baize-llm/*/latest_checkpointed_iteration.txt 2>/dev/null | head -2
+find /nas_train/app.e0031982/code/baize-llm -maxdepth 3 -name 'latest_checkpointed_iteration.txt' -printf '%p: ' -exec cat {} \; 2>/dev/null | head -4
+echo "== worker log tail =="
+ls -lt /tmp/baize_s1_baize2b_worker.log 2>/dev/null
+tail -3 /tmp/baize_s1_baize2b_worker.log 2>/dev/null | cut -c1-170
+echo "== blend switch evidence =="
+grep -c 'blend-hot-switch' /tmp/baize_s1_baize2b_worker.log 2>/dev/null || echo 0
+echo "== data jobs / audit =="
+pgrep -af 's2_overlap_audit|blendswitch|opencode' 2>/dev/null | head -8 | cut -c1-140 || echo none
+echo "== s2 reports =="
+ls -lt doc/BaiZe-ISEDA2027/run/reports/s2_* doc/BaiZe-ISEDA2027/run/reports/report_s2_zero_overlap_plan_zh.html 2>/dev/null | head -8
+echo "== data loop tail =="
+tail -4 /tmp/baize_data_loop.log 2>/dev/null | cut -c1-180
+echo "== peer gpu =="
+timeout 12 ssh -o BatchMode=yes -o ConnectTimeout=5 -o StrictHostKeyChecking=no "$PEER" 'nvidia-smi --query-gpu=index,memory.used --format=csv,noheader | head -8; pgrep -af "torchrun|pretrain_launcher.py" | head -3 | cut -c1-110' 2>&1 | head -12
+echo "=== DONE | $(date '+%F %T') ==="
+```
+
 <!-- RUN_ID: 343 -->## RUN_ID 343 — 数据处理提速：空闲算力/当前并行度取证（只读 · .12 · 2026-12-06 19:0x）
 
 ```bash
