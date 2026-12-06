@@ -1,5 +1,35 @@
 # OPS INBOX — 运维下发命令（外部运维编辑，中继只读）
-<!-- RUN_ID: 330 -->## RUN_ID 330 — S2 数据游标取证（只读 · .12/.29 · 2026-12-06）
+<!-- RUN_ID: 331 -->## RUN_ID 331 — 停止 data 线（用户令 · .12/.29 · 2026-12-06）
+
+> 用户原话：「让data停下来啊。它做的都是垃圾，还做什么，浪费算力和磁盘。」
+> 停止 data loop / data agent / 新起的 merge；**不碰 pretrain 训练进程**。
+
+```bash
+set -u
+H=$(hostname)
+case "$H" in *ap12*|*ap29*) ;; *) echo "SKIP: RUN 331 仅 .12/.29"; exit 0;; esac
+echo "[0] host=$H date=$(date '+%F %T')"
+
+echo "== A. 停止前：data 相关进程 =="
+pgrep -af 'baize_data_loop|BAIZE_DATA_TASK|s2_math_new_merge|s2_code_crosssource_merge|s2_autokill' | grep -v grep | cut -c1-180 | head -20 || echo "  none"
+
+echo "== B. 执行停止 =="
+pkill -f 'baize_data_loop.sh' 2>/dev/null && echo "  killed data_loop" || echo "  no data_loop"
+pkill -f 'BAIZE_DATA_TASK' 2>/dev/null && echo "  killed data_agent" || echo "  no data_agent"
+pkill -f 's2_math_new_merge' 2>/dev/null && echo "  killed math_merge" || echo "  no math_merge"
+pkill -f 's2_code_crosssource_merge' 2>/dev/null && echo "  killed code_merge" || echo "  no code_merge"
+sleep 3
+
+echo "== C. 停止后：data 相关进程（应为空）=="
+pgrep -af 'baize_data_loop|BAIZE_DATA_TASK|s2_math_new_merge|s2_code_crosssource_merge' | grep -v grep | cut -c1-180 | head -10 || echo "  none"
+
+echo "== D. pretrain 未受影响核验 =="
+pgrep -c -f 'pretrain_launcher|torchrun' || echo 0
+tail -1 /tmp/baize_s1_baize2b_worker.log 2>/dev/null | cut -c1-180
+
+echo "=== DONE 331 | $(date '+%F %T') ==="
+```
+## RUN_ID 330 — S2 数据游标取证（只读 · .12/.29 · 2026-12-06）
 
 > 关键问题：350k 切 S2 时 consumed_samples 是否被重置为 0。只读。
 
