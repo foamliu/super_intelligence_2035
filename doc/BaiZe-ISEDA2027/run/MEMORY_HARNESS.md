@@ -2,6 +2,19 @@
 
 WAITING: 0
 
+## 🚀 9×200 ablation 已启动 · wake571 19:35
+
+**ablation_set_200.txt 已冻结**：sha256=77468ac1212e8e4ef3c245354cf224c2bdd37e473cc737456a2094d6bb02e5fb · 200 ids（金标100 + verified_500 追加100）
+- 9 臂全部启动（PIDs 3990075-4086305）· ABLATION_IDS_FILE=ablation_set_200.txt · runner 自动跳过已跑的100、只补跑新100
+- arm0 日志确认：200 ids 中 100 SKIP(predicted) + 100 pending · 9 臂并发跑 gw_proxy:9100
+- **金标100 清单 sha256=a88158d2…09c01ec（不变）** · **金标200 清单 sha256=77468ac1…02e5fb**
+- ETA：9臂 × 100 new cases × ~15 cases/h ≈ 6-7h（~02:00-03:00）
+- 下一步：等 9 臂满 200 → eval → 9×200 ablation 报告
+
+> 📦 9×100 ablation 结果（已完成，归档备查）：
+> arm4=60% · arm8=58%(金标) · arm0/6=52% · arm5=51% · arm7=50% · arm3=48% · arm1/2=46%
+> 报告 `reports/report_harness_9way_ablation_100_zh.html` · McNemar: arm1/2/3 vs arm8 显著(p<0.05)
+
 ## ✅ 9×100 ablation 全部完成 · 报告已出 · wake570 19:25
 
 **9 臂 eval 结果（金标100 × 9臂，全部 n=100）**：
@@ -143,10 +156,10 @@ HTTP 429 time=93.5s               （5 次 retry 全失败后返回 429）
 - **金标清单 sha256**：`a88158d237824dfbd2fb780eabefe0fdc4c2a29862eb9fa38872b2a3e09c01ec`
 
 ```
-PHASE:        9-way ablation 100 — ✅ 全部完成，报告已出
-已完成:       9臂×100 predict+eval 全done(arm0=52/arm1=46/arm2=46/arm3=48/arm4=60/arm5=51/arm6=52/arm7=50/arm8=58); 9way ablation报告HTML+JSON已生成; 分母bug修复(04d584e); 429排查(Q1-Q4); 金标100清单冻结(sha=a88158d2)
-当前动作:     19:25 — 9×100 ablation 全部完成，报告已生成(report_harness_9way_ablation_100_zh.html); 准备 git commit+push
-下一步:       git push 报告+生成器 → 按用户令推进 9×1×200（冻 ablation_set_200.txt）
+PHASE:        9-way ablation 200 — 9臂已启动，补跑新100 cases
+已完成:       9×100 ablation全done+报告; 分母bug修复(04d584e); 429排查(Q1-Q4); 金标100清单冻结; ablation_set_200.txt冻结(sha=77468ac1)
+当前动作:     19:35 — 9×200 ablation 启动（9臂PID 3990075-4086305），每臂跳过已跑100、补跑新100
+下一步:       等9臂满200 → eval(n=200) → 9×200 ablation报告 → 按用户令推进9×500
 阻塞:         无
 ERROR_COUNT:  0
 ```
@@ -156,6 +169,8 @@ ERROR_COUNT:  0
 > **9 路消融配置（2026-12-04 用户令，仍活跃）**：arm0-7=zhulong(policy×compact×thinking); arm8=cline-patched 3.0.76; model=deepseek-v4-flash; gw_proxy 9090/9100; ablation_set_100.txt(sha=a88158d2); 分母=100/arm(commit 04d584eef6 修复空 patch 过滤 bug)
 >
 > ---
+
+> **心跳 wake571 · 19:35** — 9×200 ablation启动✅·ablation_set_200.txt冻结(sha=77468ac1,200ids=金标100+verified500追加100)·9臂PID3990075-4086305全活·每臂跳过已跑100补跑新100·arm0日志确认100SKIP+100pending·gw_proxy:9100 UP·load26/224✅·ETA~6-7h · 📦体积:TASK=14KB/MEMORY=27KB(归档14.8KB)
 
 > **心跳 wake570 · 19:25** — 9×100 ablation全部完成✅·9臂n=100 eval全done(arm4=60%最高·arm8=58%金标·arm0/6=52%·arm5=51%·arm7=50%·arm3=48%·arm1/2=46%)·报告HTML 11320B已生成·McNemar: arm1/2/3 vs arm8显著(p<0.05)·arm4 vs arm8不显著(p=0.77)·policy效应趋势(arm0→4: 52→60%, p=0.077)·compaction/thinking不显著·load26/224✅·mem1930G✅·下一步: git push→推进9×200 · 📦体积:TASK=14KB/MEMORY=26KB(归档14.8KB)
 
