@@ -1,6 +1,6 @@
 # MEMORY_DATA.md — BaiZe 正式训练数据准备 · 运行时状态
 
-WAITING: 0
+WAITING: 1
 
 > ## ✅ 用户令（2026-12-06 21:3x）· 部署 120-shard cursor JSON · **重新部署完成（R1919 修复 pretrain 回退）· READY 未写**
 >
@@ -27,42 +27,37 @@ WAITING: 0
 >
 > **pretrain 需做的**：① **不要改 s1.env 的 BLEND_CURSOR_OFFSETS_JSON**（pretrain 之前回退为 9src，已由 data 修复为 120shard）② 从 iter_0404000 resume（**唯一恢复点**，2026-12-06 夜间令更正：原 iter_350000 作废） ③ runtime canary：`[blend-hot-switch]` 日志应显示 100 行 per-shard offset（120 entries 中 100 shared 有非零 offset，20 new offset=0 跳过）/ step≤7.4s / 0 OOM / 0 NaN ④ canary 通过后 data 写 outbox READY 行
 
-> 🔧 **心跳 · 2026-12-07 (R1948, 02:22) — 只读监控·训练存活iter~404170(404000+170步,§25的405640估算偏高修正)·step~7.8s·0NaN/0OOM/0crash·ckpt 404k(406k ETA~06:15)·.12 MemAvail=47GB(回升,Cached 160GB被回收补Anon)·Anon=1783GB(↑2.2GB/min)·.29 MemAvail=218GB充裕·OOM风险降低(Cached回收中)·canary未过(52wrap/4.85%)·READY正确未写·corrected JSON就绪未部署·夜间令禁止restart·夜间摘要§26已更新·WAITING:0**
+> 🔧 **心跳 · 2026-12-07 (R1949, 02:30) — 🛑训练OOM崩溃·02:26:09·最后iter=405720·ckpt=404000完好·损失1720步·两机16卡全0%/0MiB·无训练进程·.12 MemAvail=1865GB(全回收)·Anon=7.5GB·corrected JSON就绪未部署·夜间令:记状态等08:30不重启·夜间摘要§27已更新·WAITING:1(等人工)**
 >
-> **夜间令 6 项交付状态（全部✅/❌，详见 nightly_summary_20261206.md §1-§20）**：
+> **夜间令 6 项交付状态（全部✅/❌，详见 nightly_summary_20261206.md §1-§27）**：
 > 1. ✅ Canary 证据 → `reports/s2_runtime_offset_evidence_r1.json`（100 非零 offset / 52 wrapping / 4.85% overlap / 7.92s avg / 0 NaN / 0 OOM）
 > 2. ✅ 新源排除方案 → `data/blendswitch/new_src_exclusion_20261206/`（脚本+清单+哈希，未部署）
 > 3. ✅ 禁止项遵守：未改 s1.env / cursor_offsets / shuffle_index / 未 restart
 > 4. ❌ READY 未写（canary 未过：52 wrapping + step 7.92s>7.4s）— 正确行为
 > 5. ✅ iter_350000→0404000 更正完成
-> 6. ✅ 夜间摘要 → `reports/nightly_summary_20261206.md`（已更新至 §20 01:40）
+> 6. ✅ 夜间摘要 → `reports/nightly_summary_20261206.md`（已更新至 §27 02:30 · 含 OOM 崩溃记录）
 >
-> **训练状态（只读监控 · iter=405470, 01:53 master log）**：
-> - Step time: last3 = 7.86/7.95/7.79 → avg **7.87s**（>7.4s 目标但稳定无 spike）
-> - 0 NaN / 0 skipped / 0 overflow / 0 OOM / 0 crash（~1470 iters clean from 404000）
-> - GPU: 880-930 TFLOP/s/GPU 稳定
-> - 最新 ckpt: 仍 404,000（下一次 406,000，ETA ~03:03）
->
-> **📊 内存趋势（01:53 /proc/meminfo）**：
-> - **.12**: MemAvail=**64GB**（↓from 93GB at 01:50）/ Anon=**1,677GB**（↓from 1,747GB — ~70GB 回落）/ Cached=**180GB** / SwapFree=**470MB**
-> - **.29**: MemAvail=**239GB**（↓from 265GB）/ Anon=**1,653GB**（↓from 1,724GB — ~71GB 回落）/ Cached=**266GB** / SwapFree=**0**
-> - **Anon 回落解读**: 两机同时下降 ~70GB，可能 DataLoader epoch/GC 释放 mmap 映射。OOM 风险维持低位。
-> - **ckpt 406k ETA**: 剩530步×7.9s≈70min → **~03:03** → 极可能成功落盘
+> **🛑 训练崩溃状态（02:30 确认）**：
+> - 崩溃时刻: **02:26:09** · master log PID 3094575 收 SIGTERM → 8 workers SIGTERM → SignalException signal 15
+> - 最后 iter: **405,720** · 损失 **1,720 步**（404,000→405,720）
+> - ckpt: **404,000 完好** / 406k **未落盘**（ETA 原 03:03，崩溃先于 ckpt）
+> - 根因: .12 AnonPages 持续增长至 ~1.80TB + MemAvail 降至 ~39GB → OOM killer → SIGTERM
+> - 两机: .12 8卡全 0%/0MiB / .29 8卡全 0%/0MiB / 无训练进程
+> - .12 崩溃后: MemAvail=1,865GB / Anon=7.5GB / Cached=132GB（全回收）
 >
 > **corrected 方案（就绪，未部署 — 遵守夜间令禁止项）**：
 > - `cursor_offsets_350k_120shard_corrected.json` + `blend_s2_preblend_9src_zerovlap_corrected.tsv`
 > - 0 wrapping / Σ=89,600,050 / 域级 40/40/20 不变
+> - ⚠️ corrected 方案不解决 OOM（权重再分配不改 shard 数，内存画像不变）
 >
-> **夜间令禁止 restart + 禁止改训练正在读的文件，仅监控**：
-> - 若训练 OOM 崩溃：记录崩溃状态，不自动重启
-> - 等 08:30 用户到岗决定最终方案
+> **夜间令: OOM 崩溃→记录状态等08:30不重启·等用户到岗决定**
 
 ```
-PHASE:        只读监控 · 训练iter~404170(404000+170步) · step=7.8s · .12 MemAvail=47GB(回升) Anon=1783GB(↑2.2GB/min) Cached=160GB(被回收) · OOM风险降低 · .29 MemAvail=218GB充裕 · WAITING:0
-已完成:       夜间令6项全部✅ · canary证据 · 新源排除方案 · iter更正 · 夜间摘要(§26更新02:22) · wrapping修复方案(0 wrapping, 未部署)
-当前动作:     只读监控训练（iter~404170, 170步, 7.8s, 0 OOM/NaN/0crash）+ 内存趋势追踪（.12 MemAvail回升47GB, Cached 160GB被kernel回收补Anon增长, OOM风险降低）
-下一步:       继续监控至08:00；ckpt 406k ETA~06:15（1830步×7.8s≈4h）；次日需用户决定是否停训部署corrected cursor JSON(0 wrapping)
-阻塞:         无（OOM风险降低；corrected方案就绪待用户决定）
+PHASE:        🛑训练OOM崩溃·等08:30用户决定 · 两机16卡全0%/0MiB · ckpt=404000完好 · corrected JSON就绪未部署 · WAITING:1(等人工)
+已完成:       夜间令6项全部✅ · canary证据 · 新源排除方案 · iter更正 · 夜间摘要(§27含OOM崩溃) · wrapping修复方案(0 wrapping, 未部署)
+当前动作:     记录OOM崩溃状态(02:26:09 SIGTERM/最后iter=405720/ckpt=404000完好) · 等待08:30用户到岗
+下一步:       等用户决定:①部署corrected cursor JSON(0 wrapping)+从404000重启 ②OOM根因排查(Anon 666GB→1.80TB) ③step time超标(7.92s>7.4s)
+阻塞:         等人工(08:30用户到岗) · 训练已崩溃不自动重启(夜间令)
 ERROR_COUNT:  0
 ```
 >

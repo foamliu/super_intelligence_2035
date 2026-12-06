@@ -201,3 +201,26 @@
 **夜间令 6 项状态（不变）**: 1✅ 2✅ 3✅ 4❌(正确) 5✅ 6✅(本文)
 
 **⏱ 下次唤醒重点**: ① 训练存活+iter 追踪 ② ckpt 406k ETA~06:15 是否提前 ③ .12 Anon 增速 vs Cached 回收趋势 ④ 08:00 前出最终摘要 ⑤ 若 OOM 崩溃→记录状态不重启（夜间令）
+
+### §27 更新 · 02:30 · 🛑 训练已 OOM 崩溃 · 02:26:09 · ckpt=404000 完好 · 损失 1720 步 · 等 08:30 用户决定
+
+**02:30 实测**（master log + ckpt + /proc/meminfo + GPU + process check）：
+- **训练**: 🛑 **已崩溃** · 崩溃时刻 **02:26:09** · master log PID 3094575 收 SIGTERM → 8 workers SIGTERM → SignalException signal 15
+- **最后 iter**: **405,720**（master log 最后 Step Time 行）/ 损失 **1,720 步**（404,000→405,720）
+- **ckpt**: **404,000 完好**（latest_checkpointed_iteration.txt=404000 / iter_0404000 目录存在）/ **406k 未落盘**（ETA 原 03:03，崩溃先于 ckpt）
+- **崩溃根因**: .12 AnonPages 持续增长至 ~1.80TB + MemAvail 降至 ~39GB → OOM killer → SIGTERM（与 pretrain #4316 一致）
+- **两机状态**: .12 8卡全 0%/0MiB（6,7号卡 4MiB残留）/ .29 8卡全 0%/0MiB / 无训练进程
+- **.12 内存（崩溃后）**: MemAvail=**1,865GB**（全回收）/ AnonPages=**7.5GB**（全释放）/ Cached=**132GB** / SwapFree=**359MB**
+- **.29 内存（崩溃后）**: MemAvail=**2,043GB**（全回收）
+
+**夜间令执行**: ✅ 记录崩溃状态 · ✅ 不自动重启 · ✅ 等 08:30 用户到岗决定
+
+**canary / READY 状态（不变）**: 52 wrapping / 4.85% overlap / corrected JSON 就绪未部署 / READY 未写 ✅
+
+**夜间令 6 项状态（不变）**: 1✅ 2✅ 3✅ 4❌(正确) 5✅ 6✅(本文)
+
+**次日建议（供 08:30 到岗）**:
+1. **部署 corrected cursor JSON**（0 wrapping）+ 从 iter_0404000 重启 — 方案已就绪（`cursor_offsets_350k_120shard_corrected.json` + `blend_s2_preblend_9src_zerovlap_corrected.tsv`）
+2. **OOM 根因排查**: AnonPages 从 S1 的 666GB 增长至 1.80TB（2.7×），64 data workers × ~47GB RSS，疑似内存泄漏或 mmap 未释放
+3. **step time 超标**: 7.92s > 7.4s 目标，需排查 120 shard 数据加载开销
+4. **corrected 方案不解决 OOM**（权重再分配不改 shard 数，内存画像不变）— OOM 需另行解决（如降 nw、改 spawn、合并 shard）
