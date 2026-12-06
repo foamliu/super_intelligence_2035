@@ -11142,3 +11142,48 @@
 | 与我们工作的关系 | **vision（主 · 生成质量评测）· harness（次 · 指标口径）· designflow（次 · 生成/重建类判分）**：<b>动作</b>：① 报生成/重建质量若用 **FID**，必须给**特征网络版本 + 样本数 + 是否与训练集同分布**，跨设置不可比；② FID 与人工感知非完全一致，应与人评/下游任务并行；③ 训练 GAN/对抗式生成时，判别器与生成器**分开调学习率**（TTUR）是稳定收敛的实用手段。 |
 | 首次收录 | **2026-12-06**（r357 · 18:0x） |
 | 核验状态 | abs（arXiv API `id_list`）**`200`**（`citation_title` / `citation_author` / `citation_date` 逐字，comments = `Implementations are available at: https://github.com/bioinf-jku/TTUR`）+ OpenAlex **`200`**（20,983；`type=conference-paper`，2017，NeurIPS）+ PDF **`200`**（6,317,602 B **>5MB 仅 /tmp**，`%PDF-` / `%%EOF`，`pdftotext` 19,458 词可解析；PDF 首页明文 `LIT AI Lab & Institute of Bioinformatics, Johannes Kepler University Linz`，邮箱 `{mhe,ramsauer,unterthiner,nessler,hochreit}@bioinf.jku.at`） |
+
+## 668. SegFormer: Simple and Efficient Design for Semantic Segmentation with Transformers
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | SegFormer: Simple and Efficient Design for Semantic Segmentation with Transformers |
+| 作者（前 3） | Enze Xie · Wenhai Wang · Zhiding Yu（共 **6** 位：+ Anima Anandkumar · Jose M. Alvarez · Ping Luo；The University of Hong Kong · Nanjing University · NVIDIA · Caltech；abs `citation_author` 逐字核 6 人，PDF 首页机构逐字核） |
+| 年份 | **2021**（abs `published` = 2021-05-31） |
+| 会议 / 期刊 | **NeurIPS 2021**（OpenAlex `type=conference-paper`、`publication_year=2021`、`primary_location.source=Neural Information Processing Systems`；⚠️ arXiv comments 未逐字核到 NeurIPS，按 OpenAlex 标注） |
+| 被引数 | **12,291**（OpenAlex `10.48550/arxiv.2105.15203`，查询日 **2026-12-06**；≥500） |
+| arXiv / DOI | <https://arxiv.org/abs/2105.15203> ｜ `10.48550/arxiv.2105.15203` |
+| 一句话贡献 | 提出 **SegFormer**：**分层式 Transformer 编码器（MiT，输出多尺度特征）+ 轻量全 MLP 解码器**的分割框架；用 **Mix-FFN（在 FFN 中插入 3×3 卷积）** 注入位置信息，**不使用固定位置编码**，从而对不同输入分辨率更鲁棒；B0–B5 系列在 ADE20K / Cityscapes 等以更少参数与算力取得当时领先，兼顾效率与精度。 |
+| 与我们工作的关系 | **vision（主 · 语义分割 / 多尺度特征 / 高效视觉编码器）· designflow（次 · 版图/波形图像分割类题目）**：<b>动作</b>：① 做分割/密集预测时优先试 **hierarchical encoder + all-MLP decoder**，并用 **Mix-FFN 注入位置信息**替代固定位置编码以适配不同分辨率；② 报分割结果必须给 **mIoU + 参数量 + FLOPs** 三元组，否则不可比；③ 版图/波形这类多尺度目标可参考其**多尺度特征融合**思路，别只用单一分辨率。 |
+| 首次收录 | **2026-12-06**（r358 · 21:0x） |
+| 核验状态 | abs（arXiv API `id_list`）**`200`**（`citation_title` / `citation_author` / `citation_date` 逐字，`primary_category=cs.CV`）+ OpenAlex **`200`**（12,291；`type=conference-paper`，2021，NeurIPS）+ PDF **`200`**（5,780,677 B **>5MB 仅 /tmp**，`%PDF-` / `%%EOF`，`pdftotext` 8,819 词可解析；PDF 首页明文机构 `The University of Hong Kong / Nanjing University / NVIDIA / Caltech`，无明文邮箱） |
+
+## 669. Self-Normalizing Neural Networks（SELU）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Self-Normalizing Neural Networks |
+| 作者（前 3） | Günter Klambauer · Thomas Unterthiner · Andreas Mayr（共 **4** 位：+ Sepp Hochreiter；Johannes Kepler University Linz · LIT AI Lab & Institute of Bioinformatics；abs `citation_author` 逐字核 4 人） |
+| 年份 | **2017**（abs `published` = 2017-06-08） |
+| 会议 / 期刊 | **NeurIPS 2017**（OpenAlex `type=conference-paper`、`publication_year=2017`、`primary_location.source=Neural Information Processing Systems`） |
+| 被引数 | **3,367**（OpenAlex `10.48550/arxiv.1706.02515`，查询日 **2026-12-06**；≥500） |
+| arXiv / DOI | <https://arxiv.org/abs/1706.02515> ｜ `10.48550/arxiv.1706.02515` |
+| 一句话贡献 | 提出 **SELU（scaled exponential linear unit）** 及其**自归一化（self-normalizing）性质**：在温和假设下，神经元激活**收敛到零均值、单位方差的吸引不动点**，使深层全连接网络**无需显式归一化层**即可稳定训练。成立需配套：**LeCun-normal 初始化（方差 ≈ 1/n）**、`alpha≈1.6733`、`scale≈1.0507`，且用 **alpha-dropout** 替代普通 dropout。 |
+| 与我们工作的关系 | **pretrain（主 · 激活/归一化/训练稳定性）· harness（次 · 复现口径）· data（次）**：<b>动作</b>：① 归一化方案选型时把 SELU 作为对照，但须同时配套 **LeCun-normal init + alpha-dropout**，否则自归一化性质不成立、结论无效；② 报「无归一化也能稳定训练」类结论时，必须写明 init / 激活 / dropout 配置，否则不可复现；③ 现代 LLM 多用 **Pre-LN / RMSNorm**，SELU 主要作**原理参考**，不默认替换现有骨干。 |
+| 首次收录 | **2026-12-06**（r358 · 21:0x） |
+| 核验状态 | abs（arXiv API `id_list`）**`200`**（`citation_title` / `citation_author` / `citation_date` 逐字，`primary_category=cs.LG`）+ OpenAlex **`200`**（3,367；`type=conference-paper`，2017，NeurIPS）+ PDF **`200`**（1,376,916 B **<5MB**，`%PDF-` / `%%EOF`，`pdftotext` 49,106 词可解析；PDF 首页明文 `LIT AI Lab & Institute of Bioinformatics, Johannes Kepler University Linz`，无明文邮箱） |
+
+## 670. Effective Approaches to Attention-based Neural Machine Translation（Luong attention）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Effective Approaches to Attention-based Neural Machine Translation |
+| 作者（前 3） | Minh-Thang Luong · Hieu Pham · Christopher D. Manning（共 **3** 位；Computer Science Department, Stanford University；abs `citation_author` 逐字核 3 人） |
+| 年份 | **2015**（abs `published` = 2015-08-17） |
+| 会议 / 期刊 | **EMNLP 2015**（学界通行记法；⚠️ OpenAlex `type=preprint`、`primary_location.source=arXiv` ⇒ 该库未标会议，此处按学界通行标注并保留差异） |
+| 被引数 | **2,686**（OpenAlex `10.48550/arxiv.1508.04025`，查询日 **2026-12-06**；≥500） |
+| arXiv / DOI | <https://arxiv.org/abs/1508.04025> ｜ `10.48550/arxiv.1508.04025` |
+| 一句话贡献 | 系统比较 NMT 中的注意力设计：**global vs local attention**；多种打分函数 **dot / general / concat**（乘性 vs 加性）；并提出**把上一时刻注意力上下文回喂（input-feeding）**给下一解码步；在 WMT14 英德 / 英中上以集成取得当时强结果，成为后续注意力实现的常用参考。 |
+| 与我们工作的关系 | **pretrain（主 · attention 变体 / 解码器设计）· data（次 · NMT 数据预处理口径）· posttrain（次）**：<b>动作</b>：① 设计或解读 attention 时须区分 **global/local** 与 **dot/general/concat** 打分形式，报结论要注明具体配置；② 长序列生成可考虑 **input-feeding**（回喂上一步上下文）这一实用技巧；③ 报 NMT/生成结果必须给 **BLEU + 数据预处理 / 词表 / 分词口径**，否则不可比。 |
+| 首次收录 | **2026-12-06**（r358 · 21:0x） |
+| 核验状态 | abs（arXiv API `id_list`）**`200`**（`citation_title` / `citation_author` / `citation_date` 逐字，`primary_category=cs.CL`）+ OpenAlex **`200`**（2,686；`type=preprint`，venue=arXiv，⚠️ 通行记 EMNLP 2015）+ PDF **`200`**（249,825 B **<5MB**，`%PDF-` / `%%EOF`，`pdftotext` 6,710 词可解析；PDF 首页明文 `{lmthang,hyhieu,manning}@stanford.edu`） |

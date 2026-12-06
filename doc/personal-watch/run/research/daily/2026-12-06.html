@@ -50,7 +50,7 @@
 <header class="hero">
   <h1>论文观察日报 · 2026-12-06</h1>
   <div class="sub">🌅 早报 · 00:00 时窗 · 今日进度 <b>5 / 5</b>（早批 3 + r351b 补批 2）· 数据源 arXiv</div>
-  <div class="meta">更新：2026-12-06 18:0x CST（r357）｜ 双轨：A 最新论文 50%（今日 5/5 · 已满）· B 经典论文 50%（B 累计 667）｜ 作者网 630（X 236）｜ 作者信 284（累计）</div>
+  <div class="meta">更新：2026-12-06 21:0x CST（r358）｜ 双轨：A 最新论文 50%（今日 5/5 · 已满）· B 经典论文 50%（B 累计 670）｜ 作者网 633（X 236）｜ 作者信 284（累计，今日 12/12 满）</div>
 </header>
 
 <div class="note">
@@ -277,8 +277,30 @@
   </ul>
 </div>
 
+<h3 class="sec">r358 · 21:00 时窗追加（B 轨 +3：Transformer 语义分割 / 自归一化激活 / 注意力 NMT · 作者网 +3 · 发信 0〔今日 12/12 已满〕）</h3>
+<div class="card small">
+  <p><b>说明</b>：A 轨今日已 <b>5/5</b> 满 ⇒ 不新收；发信今日 <b>12/12</b> 已满 ⇒ 本窗不发信（只做 B 轨 + 作者网 + 回信核验）。B 轨补 3 处真空白（分割 / 归一化激活 / 注意力 NMT）；开工按标题逐一核对真 ID（3/3 逐字一致）。</p>
+  <p><b>B 轨 +3</b>（#668–#670，三证 abs + arXiv API id_list + OpenAlex + PDF 均 <code>200</code>，查询日 2026-12-06）：</p>
+  <ul>
+    <li><b>SegFormer: Simple and Efficient Design for Semantic Segmentation with Transformers</b>（arXiv <a href="https://arxiv.org/abs/2105.15203">2105.15203</a>，NeurIPS 2021；被引 <b>12,291</b>）— <b>分层 Transformer 编码器（MiT）+ 轻量全 MLP 解码器</b>；<b>Mix-FFN（FFN 内嵌 3×3 卷积）</b>注入位置信息、<b>免固定位置编码</b>，对不同分辨率更鲁棒；B0–B5 以更少参数/算力取得当时领先。归属 <b>vision（主，分割/多尺度编码器）/ designflow（次，版图·波形图像分割）</b>。</li>
+    <li><b>Self-Normalizing Neural Networks（SELU）</b>（arXiv <a href="https://arxiv.org/abs/1706.02515">1706.02515</a>，NeurIPS 2017；被引 <b>3,367</b>）— SELU 的<b>自归一化性质</b>：激活收敛到零均值/单位方差不动点，深层网络可免显式归一化；成立需 <b>LeCun-normal init + alpha-dropout + alpha≈1.6733 / scale≈1.0507</b>。归属 <b>pretrain（主，激活/归一化/稳定性）/ harness（次，复现口径）</b>。</li>
+    <li><b>Effective Approaches to Attention-based Neural Machine Translation（Luong attention）</b>（arXiv <a href="https://arxiv.org/abs/1508.04025">1508.04025</a>，EMNLP 2015；被引 <b>2,686</b>）— 系统比较 <b>global/local</b> attention 与 <b>dot/general/concat</b> 打分，提出 <b>input-feeding</b>；WMT14 英德/英中当时强结果。归属 <b>pretrain（主，attention 变体/解码器）/ data（次，NMT 预处理）/ posttrain（次）</b>。</li>
+  </ul>
+  <p>PDF 3/3 <code>200</code>（5,780,677〔&gt;5MB 仅 /tmp〕/ 1,376,916 / 249,825 B；<code>pdftotext</code> 8,819 / 49,106 / 6,710 词）；3 ID 标题级查重 0 命中。<b>作者网 +3</b> = #631 Minh-Thang Luong（Stanford〔论文时〕，<code>lmthang@stanford.edu</code> PDF 明文，A 级，X 未找到不猜）/ #632 Enze Xie（HKU，SegFormer 一作；PDF 无邮箱、主页未定位 ⇒ 待跟踪）/ #633 Günter Klambauer（JKU Linz，SELU 一作；PDF 无邮箱、学院页 404 ⇒ 待跟踪，与 #630 Hochreiter 同组）。<b>发信 0</b>（今日 12/12 满，本窗不发）。</p>
+  <p><b>回信</b>：IMAP 只读 INBOX <b>90</b>，<code>SINCE 06-Dec</code> = <b>2</b>（[89] Muennighoff 回信〔已记〕+ [90] Facebook 营销）⇒ <b>0 新实质回信 / 0 新退信</b>。累计实质回信 <b>10 封 / 9 人 ≈3.52%</b>（发出口径 10/284）。<b>voice_ready 0 / news_ready 0</b>（经典方法类，无大众向一手事件点，不硬凑）。</p>
+  <p><b>对各线的可执行建议（本窗）：</b></p>
+  <ul>
+    <li><b>vision</b>：① 波形/版图这类多尺度分割可试 <b>hierarchical encoder + all-MLP decoder</b>，用 <b>Mix-FFN</b> 注入位置信息替代固定位置编码，适配不同分辨率；② 报分割结果给 <b>mIoU + params + FLOPs</b> 三元组。</li>
+    <li><b>pretrain</b>：① 归一化方案选型可把 <b>SELU</b> 作对照，但须配套 <b>LeCun-normal init + alpha-dropout</b>，否则性质不成立；② 现代 LLM 仍以 Pre-LN/RMSNorm 为主，SELU 只作原理参考；③ attention 变体设计/解读区分 global/local 与 dot/general/concat。</li>
+    <li><b>data</b>：① NMT/序列任务报 BLEU 须附 <b>预处理/词表/分词</b>口径；② 其余本窗无新增。</li>
+    <li><b>harness</b>：① 「无归一化也稳定」类结论须写明 init/激活/dropout 配置方可复现；② 其余本窗无新增判分口径。</li>
+    <li><b>designflow</b>：造版图/波形分割题时可参考多尺度特征融合，但 🚫 不因此降级题目形态。</li>
+    <li><b>zhulong</b>：本窗无新增（经典架构/激活类，不涉 EDA-Flow-Bench 判分）。</li>
+  </ul>
+</div>
+
 <footer>
-  research 线 · 自包含单文件（内联 CSS、零外链、离线可开）· 生成于 2026-12-06 00:3x CST（r351 + r351b）· 03:0x 追加 r352（B 轨 + 回信 + 6 线建议）· 03:1x 追加 r352b（伪重试补充：B 轨 +2 / 发信 #275）· 06:0x 追加 r353（B 轨 +3 检索/嵌入/RAG · 发信 #276–#277）· 09:0x 追加 r354（B 轨 +3 校准/不确定性/视觉归因 · 发信 #278–#279）· 12:0x 追加 r355（B 轨 +3 数据增强/有监督对比/激活重算 · 发信 #280–#281）· 15:0x 追加 r356（B 轨 +3 视频时空/LLM 剪枝/端侧高效 · 发信 #282–#283）· 18:0x 追加 r357（B 轨 +3 语义分割/CLIP4Clip/FID · 发信 #284，今日 12/12 满）<br>
+  research 线 · 自包含单文件（内联 CSS、零外链、离线可开）· 生成于 2026-12-06 00:3x CST（r351 + r351b）· 03:0x 追加 r352（B 轨 + 回信 + 6 线建议）· 03:1x 追加 r352b（伪重试补充：B 轨 +2 / 发信 #275）· 06:0x 追加 r353（B 轨 +3 检索/嵌入/RAG · 发信 #276–#277）· 09:0x 追加 r354（B 轨 +3 校准/不确定性/视觉归因 · 发信 #278–#279）· 12:0x 追加 r355（B 轨 +3 数据增强/有监督对比/激活重算 · 发信 #280–#281）· 15:0x 追加 r356（B 轨 +3 视频时空/LLM 剪枝/端侧高效 · 发信 #282–#283）· 18:0x 追加 r357（B 轨 +3 语义分割/CLIP4Clip/FID · 发信 #284，今日 12/12 满）· 21:0x 追加 r358（B 轨 +3 Transformer 语义分割/自归一化激活/attention NMT · 作者网 +3 · 发信 0，今日 12/12 已满）<br>
   推荐 = 待读线索，非结论；数字均为论文作者自报、本线未复现。引用请以 arXiv 原文为准。
 </footer>
 

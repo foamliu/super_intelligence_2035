@@ -8719,3 +8719,42 @@
 | X 账号 | 未找到 X（未读到本人 X 外链，不猜） |
 | 状态 | **待跟踪**（有重要资历、A 级邮箱已核；本轮未发信，下一轮可优先考虑） |
 | 备注 | 价值点：FID 生成质量指标 + TTUR 训练稳定性 → 服务生成/重建类评测与 GAN 训练；serves **vision / harness / designflow**。同一论文 ≤1，如发信优先 Sepp Hochreiter 或一作 Martin Heusel（二选一） |
+
+### 631. Minh-Thang Luong
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Minh-Thang Luong（`语言=英文(判据=越南语姓名族属不在母语表 + 美国 Stanford 机构 ⇒ 英文兜底)`） |
+| 机构 | **Stanford University（论文时 · 计算机系）**；现职需另核（不据此宣称） |
+| 代表论文 | **Effective Approaches to Attention-based Neural Machine Translation（Luong attention）**（`1508.04025`，B 轨 #670，一作，EMNLP 2015） |
+| 邮箱 | **lmthang@stanford.edu**（A 级：论文 PDF 首页作者块明文 `{lmthang,hyhieu,manning}@stanford.edu`，2026-12-06 实测；⚠️ 论文时地址，现或已变更，发信前宜再核） |
+| 主页 | 未可靠定位（仅确认论文项目页 `nlp.stanford.edu/projects/nmt`；本人主页未确认，不猜） |
+| X 账号 | 未找到 X（未读到本人 X 外链，不猜） |
+| 状态 | **待跟踪**（A 级邮箱已核，可作候选） |
+| 备注 | 价值点：注意力变体（global/local、dot/general/concat、input-feeding）→ serves **pretrain / data / posttrain**。同论文 Christopher D. Manning 已在表中（同论文 ≤1，如发信二选一） |
+
+### 632. Enze Xie
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Enze Xie（`语言=中文(判据=华人姓名族属)`） |
+| 机构 | **The University of Hong Kong（SegFormer 一作；PDF 首页机构；现职需核）** |
+| 代表论文 | **SegFormer: Simple and Efficient Design for Semantic Segmentation with Transformers**（`2105.15203`，B 轨 #668，一作，NeurIPS 2021） |
+| 邮箱 | 未找到（SegFormer PDF 无明文邮箱；主页本轮 `enze-xie.github.io` / `enzexie.com` 均 404 / 不可达，不猜） |
+| 主页 | 未可靠定位（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪**（无 A 级邮箱，暂不发信） |
+| 备注 | 价值点：分层 Transformer 分割（MiT + all-MLP decoder + Mix-FFN）→ serves **vision / designflow**；CV 方向高产一作，后续多篇可追踪 |
+
+### 633. Günter Klambauer
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Günter Klambauer（`语言=德文问候+英文正文(判据=德语姓名族属 + 奥地利 JKU Linz)`） |
+| 机构 | **Johannes Kepler University Linz（SELU 一作；Institute for Machine Learning / LIT AI Lab）**；是否兼 Novartis 需核 |
+| 代表论文 | **Self-Normalizing Neural Networks（SELU）**（`1706.02515`，B 轨 #669，一作，NeurIPS 2017） |
+| 邮箱 | 未找到（SELU PDF 无明文邮箱；JKU 团队页本轮 `404`，不猜） |
+| 主页 | 未可靠定位（JKU 学院页本轮 `404`，不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪**（无 A 级邮箱，暂不发信） |
+| 备注 | 价值点：SELU / 自归一化 → serves **pretrain（训练稳定性）**。与 #630 Sepp Hochreiter 同组（同论文 ≤1；如发信优先 Hochreiter，已有 A 级邮箱） |
