@@ -1,5 +1,30 @@
 # OPS INBOX — 运维下发命令（外部运维编辑，中继只读）
-<!-- RUN_ID: 327 -->## RUN_ID 327 — pretrain 存活体检（只读 · .12/.29 · 2026-12-06）
+<!-- RUN_ID: 328 -->## RUN_ID 328 — pretrain agent/loop 体检（只读 · .12 · 2026-12-06）
+
+```bash
+set -u
+case "$(hostname)" in *ap12*) ;; *) echo "SKIP: RUN 328 仅 .12 执行"; exit 0;; esac
+echo "[0] host=$(hostname) date=$(date '+%F %T')"
+
+echo "== A. agent/loop 进程 =="
+pgrep -af 'pretrain_loop|opencode|cline' | cut -c1-200 | head -12 || echo "  NONE"
+
+echo "== B. loop 日志 =="
+ls -l /tmp/baize_pretrain_loop.log /tmp/*pretrain*loop*.log 2>/dev/null | head -5
+tail -25 /tmp/baize_pretrain_loop.log 2>/dev/null | cut -c1-220
+
+echo "== C. git 锁/状态 =="
+cd /nas_train/app.e0031982/code/super_intelligence_2035 || exit 0
+ls -l .git/index.lock 2>/dev/null || echo "  no index.lock"
+ls -d .git/rebase-* 2>/dev/null || echo "  no rebase in progress"
+timeout 10 git status --short 2>&1 | head -6
+
+echo "== D. 时间/负载 =="
+date; uptime
+
+echo "=== DONE 328 | $(date '+%F %T') ==="
+```
+## RUN_ID 327 — pretrain 存活体检（只读 · .12/.29 · 2026-12-06）
 
 > 用户问：pretrain 1.5h 无推送，是否死掉；.12 的 ops 中继是否在。只读，不改任何服务。
 
