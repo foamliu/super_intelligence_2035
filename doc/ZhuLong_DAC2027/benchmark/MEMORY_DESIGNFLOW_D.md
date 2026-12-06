@@ -1,4 +1,5 @@
-WAITING: 0 · DEBT: 0 · r2264 止损复核轮(三轨状态零变化再确认): forge 空(TSV header-only 12-06 09:31)/Lite-500 D 121-121 全覆盖 OPT池=0(全 101 NA 按 reason 桶已逐类验, 详见 r2263)/non-Lite 568-568 全收口/造题池枯竭(pkn00x automount 失效 113/120 不可达, 等新 scan 12-07+). 三轨无可行产出, 0 case 0 DEBT(不硬刷). 📊 trace 覆盖率: covered=851 / target=6504 = 13.1%(parked 1435, claimed 4). 📦 体积：TASK=39KB(只读) / MEMORY≈32.0KB
+WAITING: 0 · DEBT: 0 · r2265 止损+纠偏轮(独立验证 r2264 结论): forge 空/Lite-500 D 121-121 全覆盖 OPT池=0(NA 抽样复审 14 case 全 sound 含 .75 probe)/造题 fresh 池枯竭确认(新确认可达 pbn14/pbn02/hfhds228, 扫 eda_trace_20261206.log D-domain on unconfirmed hosts, 唯一未入台账候选 592po=r2261误判"已D-case"实为未入台账, claim+parked=thin debug-Q&A trivial fix). 三轨无可行产出, 0 case 0 DEBT. 📊 trace 覆盖率: covered=851 / target=6504 = 13.1%(parked 1436, claimed 3). 📦 体积：TASK=39KB(只读) / MEMORY≈32.0KB
+> r2264 止损复核轮原文已归档(三轨状态零变化再确认, 详见 daily_D_2026-12-06_r2264.md)
 > r2262 止损轮原文已归档(fresh-pool 全量扫描止损, 三常驻任务全收口, 详见 daily_D_2026-12-06_r2262.md)
 > r2261 止损轮原文已归档(fresh-pool 全量扫描止损, 三常驻任务全收口, 详见 daily_D_2026-12-06_r2261.md)
 > r2260 交付轮原文已归档(合成 CmdStrVcdAsciiDecodeProduce-001 waveform L1, 详见 daily_D_2026-12-06_r2260.md)
