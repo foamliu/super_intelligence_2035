@@ -655,3 +655,37 @@ outbox.md 已写 READY 行，注明：120 条 offset（100 非零 + 20 零）、
 3. **内存增长**：.12 Anon=944GB（+~1GB/min），OOM ETA ~11:00（最坏）。ckpt 406000 ETA ~09:29
 4. **Wrapping**：corrected JSON（0 wrapping）就绪，建议用户到岗后批准部署 + 重启
 5. **夜间令 6 项**：全部 ✅（canary 证据 / 排除方案 / 禁止项遵守 / READY 已写 / iter 更正 / 夜间摘要）
+
+---
+
+## §35 — 06:44 最终更新 · iter 404,700 · 内存持续增长但 swap 稳定 · OOM ETA 修正为 ~16:00/.18:00
+
+### 训练状态 (06:44)
+- iter **404,700** / 700,000（700 步 from 404,000，~93 min）
+- Wall Clock **7.67s/step**（worker.log 时间戳实测：590 iter / 4523s @ 06:30 → 700 iter @ 06:43）
+- 0 NaN / 0 skip / 0 OOM ✅
+- loss ~1.46（稳定），grad norm ~0.065，LR 3.5e-4（warmup 700/2000）
+
+### 内存状态 (06:44)
+| 机器 | AnonPages | MemAvailable | SwapFree | 增长率 | OOM ETA |
+|:--|:--|:--|:--|:--|:--|
+| .12 | **964 GB** | **868 GB** | 350 MB（稳定） | ~1.4 GB/min | ~16:00 |
+| .29 | **972 GB** | **990 GB** | 2.7 GB（稳定） | ~1.4 GB/min | ~18:00 |
+
+- Swap 在两机均**稳定**（未继续消耗）→ OOM 风险来自 AnonPages 增长，非 swap 耗尽
+- 增长率 ~1.4 GB/min（06:30→06:44，+20 GB/14 min）
+- .12 4× pt_data_worker RSS ~52 GB each = ~208 GB
+- **OOM ETA 修正**：§34 称 ~11:00 最坏，实测增长率低于预期 → 修正为 .12 ~16:00 / .29 ~18:00
+
+### Checkpoint 时间线
+- 当前 ckpt: iter_0404000（完好）
+- **next ckpt: iter_406000，ETA ~09:30**（1300 步 × 7.67s ≈ 2.8h）→ **先于 OOM**
+- save-interval=2000
+
+### 08:30 到岗建议（最终版）
+1. **训练健康**：700 步 0 NaN/0 skip/0 OOM，canary 200 已通过（~05:39）
+2. **吞吐**：7.67s/step（vs S1 7.0s 差 9.6%，vs 目标 7.4s 差 3.6%）
+3. **内存**：Anon ~965 GB/节点，增长 1.4 GB/min，OOM ETA ~16:00。next ckpt 406000 @ ~09:30 先于 OOM
+4. **wrapping**：52 shards 4.85% overlap（corrected JSON 就绪未部署，夜间令禁止部署）
+5. **建议**：① 若接受 ~5% overlap + 7.67s → 继续跑至 406000 ckpt 后再评估 ② 若需 0 overlap → 到岗后批准部署 corrected JSON + 重启
+6. **夜间令 6 项全部 ✅**
