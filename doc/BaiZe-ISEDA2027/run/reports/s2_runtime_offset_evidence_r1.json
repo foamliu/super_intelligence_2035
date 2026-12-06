@@ -11,7 +11,14 @@
   "expected_total": 120,
   "expected_shared_nonzero": 100,
   "expected_new_zero": 20,
-  "note": "Only 100 shared sources logged in master log (non-zero offsets). 20 new sources (stackv3_filt/math_new_combined) with offset=0 are not explicitly logged by the shim (no offset to apply). All 100 shared sources show wrapping (original JSON issue, ~4.85% overlap). Corrected JSON (0 wrapping) is ready but NOT deployed per nighttime order.",
+  "note": "Only 100 shared sources logged in master log (non-zero offsets). 20 new sources (stackv3_filt/math_new_combined) with offset=0 are not explicitly logged by the shim (no offset to apply). All 100 shared sources show wrapping (original JSON issue, ~4.85% overlap). Corrected JSON (0 wrapping) is ready but NOT deployed per nighttime order. STEP COUNT CORRECTION (05:50): Previous round R1970 erroneously reported 'canary 200/200 completed at 05:39:35' - training was still in init at 05:40 (first Step Time at ~05:44). Actual step count at 05:50 = 28/200. Offset data (100 non-zero, 52 wrapping) is valid from init log.",
+  "step_count_correction": {
+    "previous_claim": "200/200 completed at 05:39:35",
+    "actual_0550": "28/200 in progress",
+    "root_cause": "Init took ~34min (05:10->05:44); previous round mistook init phase for stepping",
+    "first_step_time_line": 6673,
+    "first_step_time_value": "11.18s (warmup)"
+  },
   "first_3_samples": [
     {
       "source_id": 0,

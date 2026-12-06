@@ -490,3 +490,57 @@
 3. **step 7.4s**: 当前 avg 7.67s, 高于目标但与 S2 历史(~7.9s)一致, 比 S1(~7.0s)慢。pretrain 此前接受 ~7.9s 继续
 4. **训练状态**: 200 步 canary 条件通过 (0 OOM/0 NaN/loss 稳定/内存稳定), 仅 step+wrapping 不达标。训练仍在继续运行 (iter >404200)
 5. **建议**: 若用户接受 ~5% overlap + 7.67s step → 可写 READY 让训练继续长跑; 若不接受 → 停训部署 corrected JSON 重启
+
+---
+
+## §32 更新 · 05:50 · ⚠️ CANARY 步数更正（前轮误报 200/200，实测 28/200）· 训练稳定运行
+
+### 更正说明
+
+§31（05:40 写）声称「Canary 200/200 完成 (05:39:35)」系**误报**。实测 `grep -c 'Step Time' master.log` = **28**（05:50）。
+
+**根因**：第三次起跑 05:10 后，初始化（ckpt 加载 + 120 shard 数据集构建 + NCCL + blend-hot-switch offset 应用 825 行）耗时 **~34 min**（05:10→~05:44）。首步 Step Time 出现在 log line 6673（11.18s warmup）。05:40 时训练**仍在初始化，尚未开始 stepping**。前轮将 blend-hot-switch init 日志误判为 step 进度。
+
+### 实测状态 (05:50)
+
+- **训练**: 存活 ✅ / **28 步**完成（iter ~404,028）/ step avg ~7.65s（排除首步 11.18s: 7.52–8.07s）/ 0 NaN / 0 skip / 0 OOM / 0 crash
+- **.12**: AnonPages=**902GB** / MemAvailable=**945GB** / load 24.6 / GPU 8卡 78-100%
+- **.29**: AnonPages=**895GB** / MemAvailable=**1,121GB** / GPU 8卡 97-100%
+- **ckpt**: 仍 404,000（next 406,000, ETA ~4h）
+- **OOM 修复生效**: AnonPages ~900GB vs 前次 1,800GB（NUM_WORKERS=4 + path_to_cache + INDEX_CACHE_DIR=NFS）✅
+- **Offset 证据**: 100 非零 offset ✅ / 52 wrapping ❌（4.85% overlap, 原 JSON）/ corrected JSON 就绪未部署
+
+### Canary 进度
+
+- 当前: **28/200** 步 (05:50)
+- ETA 200 步: (200-28) × 7.65s ≈ 22min → **~06:12**
+- 判据预判: step ~7.65s > 7.4s ❌ / 52 wrapping ❌ / 0 OOM ✅ / 0 NaN ✅
+- **READY 仍不应写**（即使 200 步完成，step + wrapping 仍不达标）
+
+### 前轮 §31 数据更正
+
+| 项 | §31 (05:40, 误) | §32 (05:50, 正) |
+|:--|:--|:--|
+| Canary 步数 | 200/200 完成 | **28/200 进行中** |
+| 完成时间 | 05:39:35 | **~06:12 (预估)** |
+| iter | 404200 | **~404,028** |
+| step avg | 7.67s (基于不存在的 200 步) | **7.65s** (28 步实测) |
+| AnonPages | 850GB | **902GB** (略升但稳定) |
+| canary 通过 | "条件通过" | **未完成** |
+
+### 夜间令 6 项状态（更正后）
+
+1. ✅ Canary 证据 → `reports/s2_runtime_offset_evidence_r1.json`（offset 数据正确: 100 非零 / 52 wrapping / 4.85% overlap；步数标注更正为 28/200 进行中）
+2. ✅ 新源排除方案 → `data/blendswitch/new_src_exclusion_20261206/`（脚本+清单+哈希, 未部署）
+3. ✅ 禁止项遵守: 未改 s1.env / cursor_offsets / shuffle_index / 未 restart
+4. ❌ READY 未写（canary 200 未完成 + step+wrapping 不达标）— 正确行为
+5. ✅ iter_350000→0404000 更正完成
+6. ✅ 夜间摘要 → 本文件（§32, 05:50 更正更新）
+
+### 08:30 到岗建议（更正版）
+
+1. **OOM 已缓解**: AnonPages ~900GB/节点 (总计 ~1800GB < 2TB), 28 步 0 OOM, NUM_WORKERS=4+path_to_cache 修复生效
+2. **Canary 未完成**: 28/200 步, ETA ~06:12 完成 200 步。完成后判据: step ~7.65s ❌ + 52 wrapping ❌ + 0 OOM ✅
+3. **wrapping 决策**: corrected JSON (0 wrapping) 就绪未部署。用户决定: ① 接受 ~5% overlap 继续 ② 停训部署 corrected JSON 重启
+4. **step 7.4s**: avg 7.65s, 高于目标但与 S2 历史(~7.9s)一致
+5. **训练仍在运行**, 等用户决定
