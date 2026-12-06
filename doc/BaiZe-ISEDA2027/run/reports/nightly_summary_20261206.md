@@ -356,3 +356,52 @@
 4. ❌ READY 未写（52 wrapping + step >7.4s）— 正确行为
 5. ✅ iter_350000→0404000 更正完成
 6. ✅ 本摘要持续更新（§14 · 00:49）
+
+---
+
+## 15. 持续监控更新（01:02 · R1936 唤醒）
+
+### 训练进度
+- iter = **405070** / 700000（自 404000 resume 起约 1070 步；worker log 01:01:09 确认）
+- Step time: last5 = 7797/7624/7939/8134/7757 ms → avg **7.85s**（仍 >7.4s 目标但稳定无 spike）
+- Loss: 1.455–1.473（稳定），0 NaN / 0 skipped / 0 overflow（1070 iters clean）
+- LR warmup: 5.35e-4（1070/2000 warmup steps），grad norm 0.071–0.115
+- GPU: .12 8卡 100%/75GB each；.29 8卡 97-100%/75GB each
+
+### 📊 内存：.12 降至 110GB，MemAvail 下降加速（含 cache 增长）
+- **.12**: MemAvail=**110GB**（vs §14 00:49 的 ~123GB → −13GB/13min ≈ **1.0GB/min** 均值，但 00:57→01:02 实测 140→110GB = **6GB/min** 短时突降）
+  - AnonPages=**1.620TB**（autokill log: 00:52=1.616TB → 01:00=1.619TB → Anon↑**~0.8GB/min**）
+  - SwapFree=470MB（趋尽，基本稳定）
+  - **关键**：MemAvail 下降速度（6GB/min 短时）远快于 Anon 增长（0.8GB/min），差额为 NFS page cache 增长。cache 理论可回收，但高压下回收可能不及时。
+- **.29**: MemAvail=**291GB** / Anon=1.606TB（↑~0.7GB/min）/ SwapFree=**4kB**（≈0，已耗尽）
+- **OOM ETA 趋势汇总**：
+  | 时间 | .12 MemAvail | Anon 增速 | MemAvail 降速 | 线性 ETA |
+  |:--|:--|:--|:--|:--|
+  | 23:46 | 232GB | ~1GB/min | — | ~03:30 |
+  | 00:20 | 161GB | ~0.9GB/min | — | 趋缓 |
+  | 00:28 | 147GB | ~1.4GB/min | — | ~02:13 |
+  | 00:35 | 140GB | ~1.0GB/min | — | ~02:33 |
+  | 00:45 | 129GB | ~1.1GB/min | — | ~02:42 |
+  | 00:49 | ~123GB | ~1.5GB/min | — | ~02:11 |
+  | 01:02 | 110GB | ~0.8GB/min | ~1.0GB/min(均) / 6GB/min(短时) | ~02:00-03:20 |
+- **判定**：Anon 增速稳定在 0.7–1.5GB/min（近期 ~0.8GB/min），但 MemAvail 降速因 cache 增长波动剧烈（1–6GB/min）。若仅 Anon 驱动，110GB / 0.8GB/min ≈ 138min → ETA ~03:20；若 cache 不可完全回收，ETA 可提前至 ~02:00。**OOM 在 02:00–03:20 间发生概率高。**
+- **⚠️ 关键风险（更新）**：距 ckpt 406000 还需 ~930 步 × 7.85s ≈ 7300s ≈ **2h → ckpt ETA ~03:00**。OOM ETA（02:00–03:20）与 ckpt ETA（~03:00）高度重叠。**若 OOM 发生在 ckpt 落盘前，404000→崩溃点的 ~1070+ 步进度将丢失。**
+
+### pretrain loop 状态
+- pretrain loop 活跃（#4297 心跳 00:56），iter 405030，step avg5=7.78s
+- pretrain 预期 ckpt 406000 ETA ~03:00，L1 eval 410000 ETA ~11:40
+- pretrain 接受 52 wrapping 作为夜间可接受状态
+
+### 应对（遵守夜间令）
+- 夜间令禁止 restart + 禁止改训练正在读的文件 → **仅监控记录**
+- 若 OOM 崩溃：记录崩溃时 iter / 内存状态 / 日志尾行，不自动重启，等 08:30 用户决定
+- corrected 方案（0 wrapping）已就绪，次日 08:30 后由用户决定是否部署
+- **⏱ 下次唤醒重点**：检查训练是否存活 / 是否已 OOM 崩溃 / ckpt 406000 是否已落盘
+
+### 夜间令 6 项状态（不变）
+1. ✅ Canary 证据 → `s2_runtime_offset_evidence_r1.json`（100 非零 offset / 52 wrapping / 4.85% overlap / 7.92s avg）
+2. ✅ 新源排除方案 → `new_src_exclusion_20261206/`（脚本+清单+哈希，未部署）
+3. ✅ 禁止项遵守（未改 s1.env / cursor_offsets / shuffle_index / 未 restart）
+4. ❌ READY 未写（52 wrapping + step 7.85s > 7.4s）— 正确行为
+5. ✅ iter_350000→0404000 更正完成
+6. ✅ 本摘要持续更新（§15 · 01:02）
