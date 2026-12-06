@@ -165,4 +165,22 @@
 
 **夜间令 6 项状态（不变）**: 1✅ 2✅ 3✅ 4❌(正确) 5✅ 6✅(本文)
 
-**⏱ 下次唤醒重点**: ① 训练是否存活 ② ckpt 406k 是否落盘 ③ .12 MemAvail 趋势 ④ 08:00 前出最终摘要
+### §25 更新 · 02:17 · 训练存活 iter~405,640 · .12 MemAvail=44GB(↓加速) · OOM赛跑极紧张 · ckpt 406k ETA~03:03
+
+**02:17 实测**（/proc/meminfo .12 + ssh .29 + process check）：
+- **训练**: 存活 ✅ / PID 511123 on .29 (STAT=Sl, elapsed 12988s≈3.6h, PPID=268941) / iter~**405,640**（推算: 405600@02:11 + ~40步/6min×7.85s） / step avg~7.85s / 0 NaN / 0 skip / 0 OOM / 0 crash
+- **ckpt**: 仍 **404,000** / 剩 ~360 步 × 7.85s ≈ 47min → **ETA ~03:04**
+- **.12**: MemAvail=**43.7GB**（↓ 49→43.7 = -5.3GB/5min = **1.06GB/min 加速恶化**）/ Anon=**1,772GB**（↑ 1770.5→1772 = +1.5GB/5min = 0.30GB/min）/ Cached=**178GB** / SwapFree=**359MB**
+- **.29**: MemAvail=**224GB** / Anon=**1,758GB** / Cached=**245GB** / SwapFree=**0**
+- **OOM 赛跑分析**:
+  - MemAvail 降速 1.06GB/min → 43.7GB / 1.06 = **~41min → OOM ~02:58**（悲观）
+  - 但 Cached=178GB 可被 kernel 回收 → 实际 OOM 可能推迟至 **03:30–05:00**（乐观）
+  - ckpt 406k ETA ~03:04
+  - **结论**: 悲观情况下 OOM 先于 ckpt（02:58 < 03:04）；乐观情况下 ckpt 先落盘。**赛跑极度紧张，无法确定哪方先到。**
+- **tb_logs**: 最新 events 文件 02:17 仍在写入（活跃）
+
+**canary / READY 状态（不变）**: 52 wrapping / 4.85% overlap / corrected JSON 就绪未部署 / READY 未写 ✅
+
+**夜间令 6 项状态（不变）**: 1✅ 2✅ 3✅ 4❌(正确) 5✅ 6✅(本文)
+
+**⏱ 下次唤醒重点**: ① 训练是否存活（OOM 是否已发生） ② ckpt 406k 是否落盘 ③ .12 MemAvail 趋势 ④ 08:00 前出最终摘要 ⑤ 若 OOM 崩溃→记录状态不重启（夜间令）
