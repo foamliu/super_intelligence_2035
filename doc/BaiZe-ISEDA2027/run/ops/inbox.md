@@ -1,4 +1,32 @@
 # OPS INBOX — 运维下发命令（外部运维编辑，中继只读）
+<!-- RUN_ID: 348 -->## RUN_ID 348 — 审计脚本是否施加 offsets + 运行时是否真偏移（只读 · .12 · 2026-12-06 19:2x）
+
+```bash
+set -u
+echo "[0] host=$(hostname) date=$(date '+%F %T')"
+cd /nas_train/app.e0031982/code/super_intelligence_2035 2>/dev/null || exit 0
+echo "== A. blendswitch dir (full) =="
+ls -l doc/BaiZe-ISEDA2027/run/data/blendswitch/ 2>/dev/null
+echo "== B. audit script: offset handling =="
+for f in doc/BaiZe-ISEDA2027/run/data/blendswitch/*overlap*.py doc/BaiZe-ISEDA2027/run/data/blendswitch/*audit*.py; do
+  [ -f "$f" ] || continue
+  echo "--- $f ($(wc -l < "$f") lines)"
+  grep -nE 'cursor|offset|apply|shuffle|doc_id|hash' "$f" | head -18 | cut -c1-150
+done
+echo "== C. runtime worker log: cursor/offset =="
+grep -inE 'cursor|offset|hot-switch|shim' /tmp/baize_s1_baize2b_worker.log 2>/dev/null | tail -10 | cut -c1-200
+echo "== D. worker log current iteration =="
+grep -oE 'iteration +[0-9]+/ *700000' /tmp/baize_s1_baize2b_worker.log 2>/dev/null | tail -2
+echo "== E. master log tail =="
+tail -4 /tmp/baize_s1_baize2b_master.log 2>/dev/null | cut -c1-170
+echo "== F. index build progress =="
+grep -cE 'Build and save the GPTDataset train indices' /tmp/baize_s1_baize2b_master.log 2>/dev/null || echo 0
+grep -E 'total number of documents|indices' /tmp/baize_s1_baize2b_master.log 2>/dev/null | tail -4 | cut -c1-170
+echo "== G. gpu =="
+nvidia-smi --query-gpu=index,utilization.gpu,memory.used --format=csv,noheader 2>/dev/null | head -8
+echo "=== DONE | $(date '+%F %T') ==="
+```
+
 <!-- RUN_ID: 347 -->## RUN_ID 347 — 26% 重叠归因（正确路径）：日志/offsets/审计逻辑（只读 · .12 · 2026-12-06 19:2x）
 
 ```bash
