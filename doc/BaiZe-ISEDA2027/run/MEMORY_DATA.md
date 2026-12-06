@@ -2,23 +2,23 @@
 
 WAITING: 1
 
-> 🔧 **心跳 · 2026-12-06 (R1899, 09:55) — 训练运行中(iter402k·step~7.66s·pretrain域) · D2 prolong(48.8GiB@1.5MB/s)+wholebooks(51.4GiB@0.8MB/s)分词alive · Anon=742G/MemAvail=1037G · 5src TSV active · D2异步运行中→设WAITING:1**
+> 🔧 **心跳 · 2026-12-06 (R1900, 10:00) — 训练已停(pretrain torch2.8+cu129重建+rank-0迁.12) · D2 prolong(49GiB@1MB/s)+wholebooks(52GiB@1MB/s)分词alive · Anon=35G/MemAvail=1.84T · 5src TSV active · D2异步运行中→设WAITING:1**
 
-> **R1899 (2026-12-06 09:55) — 巡检（训练运行中·D2持续·系统全绿·无新指令）**：
-> - 训练（pretrain 职责）：8 pretrain workers alive (RSS~28-29GB each), ckpt=iter_402000, pretrain flash 域 — data 侧无 action
-> - D2 prolong: PID 991572 alive (elapsed 36085s≈10.02h, RSS 22.1GB, pcpu=100%), .bin=52.4GB(48.8GiB) @1.5MB/s(4s实测), input=68.3GB parquet, est out~109GB, remaining~57GB, ETA~11h(→~21:00 Dec6)
-> - D2 wholebooks: PID 991685 alive (elapsed 36080s≈10.02h, RSS 5.7GB, pcpu=99.9%), .bin=55.2GB(51.4GiB) @0.8MB/s(4s实测), input=45.2GB parquet, est out~73GB, remaining~18GB, ETA~6.3h(→~16:15 Dec6)
+> **R1900 (2026-12-06 10:00) — 巡检（训练已停·D2持续·系统全绿·无新指令）**：
+> - 训练（pretrain 职责）：GPU 8卡全 0%/4MiB，pretrain 正在做 torch2.8.0+cu129 重建 + rank-0 从 .29 迁 .12 — data 侧无 action
+> - D2 prolong: PID 991572 alive (elapsed 36478s≈10.1h, RSS 22.1GB, pcpu=100%), .bin=52.96GB(49GiB) @1MB/s(8s实测), est out~109GB, remaining~56GB, ETA~16h(→~02:00 Dec7)
+> - D2 wholebooks: PID 991685 alive (elapsed 36473s≈10.1h, RSS 5.7GB, pcpu=99.9%), .bin=55.82GB(52GiB) @1MB/s(8s实测), est out~73GB, remaining~17GB, ETA~4.7h(→~14:40 Dec6)
 > - 4/6 D2 done ✅: longalign(153.7M tok) · nextlong(4.32B tok) · synth_retrieval(636.2M tok) · mixcontext(9.19B tok) — 全有 .bin/.idx/.json/.done 完好
 > - D2 blend TSV template 就绪（14行 prop=1.0 ✅, prolong+wholebooks token数TBD）
 > - 5src TSV active ✅（50 shard / 5 source / 4:4:2, 未回退）
 > - math merge DONE(10shard/2.66T/730.3B tok) · code merge DONE(10shard/3.73T/1.03T tok)
 > - 用户令20:1x 三点全部执行完毕(R1799) · 运维征询5问已答(R1761) · data已接管merge职责
-> - Anon=742G/MemAvail=1037G(1.01T)/Cached=898G · SwapCached=170M · /nas_user 24T avail(79%) · 系统绿
+> - Anon=35G/MemAvail=1.84T/Cached=909G · SwapCached=170M · /nas_user 24T avail(79%) · 系统绿
 > - ops inbox 无 data 新指令（RUN_ID 325 = posttrain 专用·.17执行）
-> - data 侧无阻塞；wholebooks ETA~16:15 → 完成后回填 token 数 + gen_blend --verify + 部署 D2 blend TSV；prolong ETA~21:00
-> - **设 WAITING:1**：D2 异步分词 running（wholebooks ETA~6.3h, prolong ETA~11h，30min 后再巡检）
+> - data 侧无阻塞；wholebooks ETA~14:40 → 完成后回填 token 数 + gen_blend --verify + 部署 D2 blend TSV；prolong ETA~02:00 Dec7
+> - **设 WAITING:1**：D2 异步分词 running（wholebooks ETA~4.7h, prolong ETA~16h，30min 后再巡检）
 
-> 📦 R1898 心跳 已归档 → 本轮（训练已恢复·D2持续·系统全绿·无新指令）
+> 📦 R1899 心跳 已归档 → 本轮（训练运行中·D2持续·系统全绿·无新指令）
 > 📦 R1897 心跳 已归档 → 本轮（训练已停·D2持续·系统全绿·无新指令）
 > 📦 R1895 心跳 已归档 → 本轮（训练全速·D2持续·系统全绿·5src TSV核验通过）
 
