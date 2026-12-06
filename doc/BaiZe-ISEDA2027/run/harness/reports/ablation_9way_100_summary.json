@@ -1,0 +1,557 @@
+{
+  "rows": [
+    {
+      "arm": 0,
+      "harness": "zhulong",
+      "policy": "none",
+      "compaction": "basic",
+      "thinking": "low",
+      "resolved": 52,
+      "failed": 48,
+      "infra": 0,
+      "eval_n": 100,
+      "pass_pct": 52.0,
+      "has_patch": 86,
+      "files": 100,
+      "total_tokens": 0,
+      "n_api_calls": 0,
+      "tok_per_solve": 0.0
+    },
+    {
+      "arm": 1,
+      "harness": "zhulong",
+      "policy": "none",
+      "compaction": "basic",
+      "thinking": "medium",
+      "resolved": 46,
+      "failed": 54,
+      "infra": 0,
+      "eval_n": 100,
+      "pass_pct": 46.0,
+      "has_patch": 85,
+      "files": 100,
+      "total_tokens": 0,
+      "n_api_calls": 0,
+      "tok_per_solve": 0.0
+    },
+    {
+      "arm": 2,
+      "harness": "zhulong",
+      "policy": "none",
+      "compaction": "agentic",
+      "thinking": "low",
+      "resolved": 46,
+      "failed": 54,
+      "infra": 0,
+      "eval_n": 100,
+      "pass_pct": 46.0,
+      "has_patch": 84,
+      "files": 100,
+      "total_tokens": 0,
+      "n_api_calls": 0,
+      "tok_per_solve": 0.0
+    },
+    {
+      "arm": 3,
+      "harness": "zhulong",
+      "policy": "none",
+      "compaction": "agentic",
+      "thinking": "medium",
+      "resolved": 48,
+      "failed": 52,
+      "infra": 0,
+      "eval_n": 100,
+      "pass_pct": 48.0,
+      "has_patch": 81,
+      "files": 100,
+      "total_tokens": 0,
+      "n_api_calls": 0,
+      "tok_per_solve": 0.0
+    },
+    {
+      "arm": 4,
+      "harness": "zhulong",
+      "policy": "policy",
+      "compaction": "basic",
+      "thinking": "low",
+      "resolved": 60,
+      "failed": 40,
+      "infra": 0,
+      "eval_n": 100,
+      "pass_pct": 60.0,
+      "has_patch": 97,
+      "files": 100,
+      "total_tokens": 0,
+      "n_api_calls": 0,
+      "tok_per_solve": 0.0
+    },
+    {
+      "arm": 5,
+      "harness": "zhulong",
+      "policy": "policy",
+      "compaction": "basic",
+      "thinking": "medium",
+      "resolved": 51,
+      "failed": 49,
+      "infra": 0,
+      "eval_n": 100,
+      "pass_pct": 51.0,
+      "has_patch": 81,
+      "files": 100,
+      "total_tokens": 0,
+      "n_api_calls": 0,
+      "tok_per_solve": 0.0
+    },
+    {
+      "arm": 6,
+      "harness": "zhulong",
+      "policy": "policy",
+      "compaction": "agentic",
+      "thinking": "low",
+      "resolved": 52,
+      "failed": 48,
+      "infra": 0,
+      "eval_n": 100,
+      "pass_pct": 52.0,
+      "has_patch": 88,
+      "files": 100,
+      "total_tokens": 0,
+      "n_api_calls": 0,
+      "tok_per_solve": 0.0
+    },
+    {
+      "arm": 7,
+      "harness": "zhulong",
+      "policy": "policy",
+      "compaction": "agentic",
+      "thinking": "medium",
+      "resolved": 50,
+      "failed": 50,
+      "infra": 0,
+      "eval_n": 100,
+      "pass_pct": 50.0,
+      "has_patch": 85,
+      "files": 100,
+      "total_tokens": 0,
+      "n_api_calls": 0,
+      "tok_per_solve": 0.0
+    },
+    {
+      "arm": 8,
+      "harness": "cline-patched",
+      "policy": "none",
+      "compaction": "basic",
+      "thinking": "medium",
+      "resolved": 58,
+      "failed": 42,
+      "infra": 0,
+      "eval_n": 100,
+      "pass_pct": 58.0,
+      "has_patch": 97,
+      "files": 100,
+      "total_tokens": 0,
+      "n_api_calls": 0,
+      "tok_per_solve": 0.0
+    }
+  ],
+  "key_mcnemar": [
+    {
+      "label": "arm0 vs arm8",
+      "b": 6,
+      "c": 12,
+      "chi2": 0.0,
+      "p": 0.237884521484375
+    },
+    {
+      "label": "arm1 vs arm8",
+      "b": 4,
+      "c": 16,
+      "chi2": 0.0,
+      "p": 0.01181793212890625
+    },
+    {
+      "label": "arm2 vs arm8",
+      "b": 4,
+      "c": 16,
+      "chi2": 0.0,
+      "p": 0.01181793212890625
+    },
+    {
+      "label": "arm3 vs arm8",
+      "b": 4,
+      "c": 14,
+      "chi2": 0.0,
+      "p": 0.0308837890625
+    },
+    {
+      "label": "arm4 vs arm8",
+      "b": 7,
+      "c": 5,
+      "chi2": 0.0,
+      "p": 0.7744140625
+    },
+    {
+      "label": "arm5 vs arm8",
+      "b": 7,
+      "c": 14,
+      "chi2": 0.0,
+      "p": 0.18924713134765625
+    },
+    {
+      "label": "arm6 vs arm8",
+      "b": 4,
+      "c": 10,
+      "chi2": 0.0,
+      "p": 0.1795654296875
+    },
+    {
+      "label": "arm7 vs arm8",
+      "b": 5,
+      "c": 13,
+      "chi2": 0.0,
+      "p": 0.09625244140625
+    },
+    {
+      "label": "arm0 vs arm4 (policy)",
+      "b": 4,
+      "c": 12,
+      "chi2": 0.0,
+      "p": 0.076812744140625
+    },
+    {
+      "label": "arm1 vs arm5 (policy)",
+      "b": 10,
+      "c": 15,
+      "chi2": 1.0,
+      "p": 0.3173
+    },
+    {
+      "label": "arm2 vs arm6 (policy)",
+      "b": 9,
+      "c": 15,
+      "chi2": 0.0,
+      "p": 0.30745625495910645
+    },
+    {
+      "label": "arm3 vs arm7 (policy)",
+      "b": 8,
+      "c": 10,
+      "chi2": 0.0,
+      "p": 0.8145294189453125
+    },
+    {
+      "label": "arm0 vs arm2 (compaction)",
+      "b": 13,
+      "c": 7,
+      "chi2": 0.0,
+      "p": 0.26317596435546875
+    },
+    {
+      "label": "arm1 vs arm3 (compaction)",
+      "b": 7,
+      "c": 9,
+      "chi2": 0.0,
+      "p": 0.803619384765625
+    },
+    {
+      "label": "arm4 vs arm6 (compaction)",
+      "b": 14,
+      "c": 6,
+      "chi2": 0.0,
+      "p": 0.11531829833984375
+    },
+    {
+      "label": "arm5 vs arm7 (compaction)",
+      "b": 11,
+      "c": 10,
+      "chi2": 0.0,
+      "p": 1.0
+    },
+    {
+      "label": "arm0 vs arm1 (thinking)",
+      "b": 13,
+      "c": 7,
+      "chi2": 0.0,
+      "p": 0.26317596435546875
+    },
+    {
+      "label": "arm2 vs arm3 (thinking)",
+      "b": 8,
+      "c": 10,
+      "chi2": 0.0,
+      "p": 0.8145294189453125
+    },
+    {
+      "label": "arm4 vs arm5 (thinking)",
+      "b": 14,
+      "c": 5,
+      "chi2": 0.0,
+      "p": 0.063568115234375
+    },
+    {
+      "label": "arm6 vs arm7 (thinking)",
+      "b": 8,
+      "c": 6,
+      "chi2": 0.0,
+      "p": 0.79052734375
+    }
+  ],
+  "all_mcnemar": [
+    {
+      "label": "arm0 vs arm1",
+      "b": 13,
+      "c": 7,
+      "chi2": 0.0,
+      "p": 0.26317596435546875
+    },
+    {
+      "label": "arm0 vs arm2",
+      "b": 13,
+      "c": 7,
+      "chi2": 0.0,
+      "p": 0.26317596435546875
+    },
+    {
+      "label": "arm0 vs arm3",
+      "b": 13,
+      "c": 9,
+      "chi2": 0.0,
+      "p": 0.5234670639038086
+    },
+    {
+      "label": "arm0 vs arm4",
+      "b": 4,
+      "c": 12,
+      "chi2": 0.0,
+      "p": 0.076812744140625
+    },
+    {
+      "label": "arm0 vs arm5",
+      "b": 10,
+      "c": 9,
+      "chi2": 0.0,
+      "p": 1.0
+    },
+    {
+      "label": "arm0 vs arm6",
+      "b": 9,
+      "c": 9,
+      "chi2": 0.0,
+      "p": 1.0
+    },
+    {
+      "label": "arm0 vs arm7",
+      "b": 9,
+      "c": 7,
+      "chi2": 0.0,
+      "p": 0.803619384765625
+    },
+    {
+      "label": "arm0 vs arm8",
+      "b": 6,
+      "c": 12,
+      "chi2": 0.0,
+      "p": 0.237884521484375
+    },
+    {
+      "label": "arm1 vs arm2",
+      "b": 5,
+      "c": 5,
+      "chi2": 0.0,
+      "p": 1.0
+    },
+    {
+      "label": "arm1 vs arm3",
+      "b": 7,
+      "c": 9,
+      "chi2": 0.0,
+      "p": 0.803619384765625
+    },
+    {
+      "label": "arm1 vs arm4",
+      "b": 1,
+      "c": 15,
+      "chi2": 0.0,
+      "p": 0.000518798828125
+    },
+    {
+      "label": "arm1 vs arm5",
+      "b": 10,
+      "c": 15,
+      "chi2": 1.0,
+      "p": 0.3173
+    },
+    {
+      "label": "arm1 vs arm6",
+      "b": 9,
+      "c": 15,
+      "chi2": 0.0,
+      "p": 0.30745625495910645
+    },
+    {
+      "label": "arm1 vs arm7",
+      "b": 8,
+      "c": 12,
+      "chi2": 0.0,
+      "p": 0.5034446716308594
+    },
+    {
+      "label": "arm1 vs arm8",
+      "b": 4,
+      "c": 16,
+      "chi2": 0.0,
+      "p": 0.01181793212890625
+    },
+    {
+      "label": "arm2 vs arm3",
+      "b": 8,
+      "c": 10,
+      "chi2": 0.0,
+      "p": 0.8145294189453125
+    },
+    {
+      "label": "arm2 vs arm4",
+      "b": 1,
+      "c": 15,
+      "chi2": 0.0,
+      "p": 0.000518798828125
+    },
+    {
+      "label": "arm2 vs arm5",
+      "b": 11,
+      "c": 16,
+      "chi2": 0.926,
+      "p": 0.3359
+    },
+    {
+      "label": "arm2 vs arm6",
+      "b": 9,
+      "c": 15,
+      "chi2": 0.0,
+      "p": 0.30745625495910645
+    },
+    {
+      "label": "arm2 vs arm7",
+      "b": 10,
+      "c": 14,
+      "chi2": 0.0,
+      "p": 0.5412561893463135
+    },
+    {
+      "label": "arm2 vs arm8",
+      "b": 4,
+      "c": 16,
+      "chi2": 0.0,
+      "p": 0.01181793212890625
+    },
+    {
+      "label": "arm3 vs arm4",
+      "b": 2,
+      "c": 14,
+      "chi2": 0.0,
+      "p": 0.004180908203125
+    },
+    {
+      "label": "arm3 vs arm5",
+      "b": 12,
+      "c": 15,
+      "chi2": 0.333,
+      "p": 0.5637
+    },
+    {
+      "label": "arm3 vs arm6",
+      "b": 7,
+      "c": 11,
+      "chi2": 0.0,
+      "p": 0.480682373046875
+    },
+    {
+      "label": "arm3 vs arm7",
+      "b": 8,
+      "c": 10,
+      "chi2": 0.0,
+      "p": 0.8145294189453125
+    },
+    {
+      "label": "arm3 vs arm8",
+      "b": 4,
+      "c": 14,
+      "chi2": 0.0,
+      "p": 0.0308837890625
+    },
+    {
+      "label": "arm4 vs arm5",
+      "b": 14,
+      "c": 5,
+      "chi2": 0.0,
+      "p": 0.063568115234375
+    },
+    {
+      "label": "arm4 vs arm6",
+      "b": 14,
+      "c": 6,
+      "chi2": 0.0,
+      "p": 0.11531829833984375
+    },
+    {
+      "label": "arm4 vs arm7",
+      "b": 12,
+      "c": 2,
+      "chi2": 0.0,
+      "p": 0.012939453125
+    },
+    {
+      "label": "arm4 vs arm8",
+      "b": 7,
+      "c": 5,
+      "chi2": 0.0,
+      "p": 0.7744140625
+    },
+    {
+      "label": "arm5 vs arm6",
+      "b": 12,
+      "c": 13,
+      "chi2": 0.04,
+      "p": 0.8415
+    },
+    {
+      "label": "arm5 vs arm7",
+      "b": 11,
+      "c": 10,
+      "chi2": 0.0,
+      "p": 1.0
+    },
+    {
+      "label": "arm5 vs arm8",
+      "b": 7,
+      "c": 14,
+      "chi2": 0.0,
+      "p": 0.18924713134765625
+    },
+    {
+      "label": "arm6 vs arm7",
+      "b": 8,
+      "c": 6,
+      "chi2": 0.0,
+      "p": 0.79052734375
+    },
+    {
+      "label": "arm6 vs arm8",
+      "b": 4,
+      "c": 10,
+      "chi2": 0.0,
+      "p": 0.1795654296875
+    },
+    {
+      "label": "arm7 vs arm8",
+      "b": 5,
+      "c": 13,
+      "chi2": 0.0,
+      "p": 0.09625244140625
+    }
+  ],
+  "model": "deepseek-v4-flash",
+  "denom": 100,
+  "sha256": "a88158d237824dfbd2fb780eabefe0fdc4c2a29862eb9fa38872b2a3e09c01ec",
+  "generated": "2026-12-06 19:26"
+}
