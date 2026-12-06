@@ -2,7 +2,7 @@
 
 WAITING: 0
 
-## 🚀 9×100 ablation run2 (token采集) 运行中 · wake575 20:55
+## 🚀 9×100 ablation run2 (token采集) 运行中 · wake576 21:09
 
 **用户令 2026-12-06 20:0x**：9×100数据保存 · 9×200停下 · 重跑9×100采集token · 不采token=白做
 - **9×200 已停**（kill 9 arm PIDs + gw_proxy:9100）
@@ -12,8 +12,26 @@ WAITING: 0
   - **修复**：给 `run_cline_patched()` 加 globalState.json/providers.json/models.json patch 逻辑（与 run_zhulong/run_zhulong_policy 一致），写 `openAiBaseUrl=http://127.0.0.1:{GW_PROXY_PORT}/v1`
   - **验证✅**：globalState.json→9108 ✅ · cline→9108 ESTABLISHED ✅ · arm8 usage log 19 行（prompt/completion/total tokens 齐全）✅
   - **影响**：arm5 usage log 前 ~15 min 混入 arm8 的 token（arm5 自身也在跑，无法分离；分析时按 arm5 predictions 数 vs usage 行数交叉校验）
-- **9×100 run2 状态**（20:55）：9 臂全活 · arms 0-7 从 20:37 起跑（~18 min）· arm8 从 20:53 起跑（~2 min，因修复重启）· ablation_set_100.txt sha256=a88158d2…09c01ec
-- 下一步：等 9×100 run2 完成 → eval → 出带 token 效率的 ablation 报告
+
+### ❓ Q5 回答：为什么 ablation run1 没采 token（8-way 3-run 基础设施已搭好）
+
+**结论：8-way 3-run 确实采了 token（prediction JSON 有 usage 字段 + 3-run 报告含 token 分析）；ablation run1 没采是因为 launch_ablation_9way.sh 漏设 GW_USAGE_LOG。**
+
+**证据**：
+1. **8-way 3-run 采了 token** ✅：predictions_doubao_pro_run1/run2/run3 的 prediction JSON 均有 `usage` 字段（input/output/total_tokens + n_api_calls）。3-run 报告 `report_harness_doubao_pro_8way_3run_zh.html` 含 token 分析（zhulong 706.0M vs opencode 642.5M vs cline 731.1M）。
+2. **ablation run1 没采** ❌：predictions_ablate_*_run1 的 prediction JSON 全部 `usage=None`。
+3. **根因**：`launch_doubao_7way.sh`（8-way 脚本）第 56 行 `export GW_USAGE_LOG="/tmp/gw_proxy_usage.jsonl"` ✅；`launch_ablation_9way.sh`（ablation 脚本，commit a3c50a39e5 版本）**完全没设 GW_USAGE_LOG** ❌。gw_proxy.py 和 run_single.py 都从 `os.environ.get("GW_USAGE_LOG", ...)` 读取，未设则默认 `/tmp/gw_proxy_usage.jsonl`——但 ablation 的 gw_proxy 在 9100 端口（非 8-way 的 9090/9092/9091），且共用单代理无 per-arm 隔离，导致 `_aggregate_usage(t_start, t_end)` 在默认路径找不到匹配记录 → 返回 None → prediction 不写 usage。
+4. **性质**：**copy-paste 遗漏**——ablation 启动脚本独立编写，未从 8-way 脚本继承 GW_USAGE_LOG 导出。
+5. **修复**（wake574+wake575 已落地）：per-arm gw_proxy（9100-9108）+ per-arm `GW_USAGE_LOG=/tmp/gw_proxy_usage_arm{0-8}.jsonl` + cline-patched globalState.json patch。
+
+### 9×100 run2 状态（21:09）
+
+- 9 臂全活 · arms 0-7 从 20:37 起跑（~32 min）· arm8 从 20:53 起跑（~16 min）
+- **0/100 predictions**（仍在第一批 case，timeout=1800s=30min，首预测预计 ~21:07-21:23）
+- **token 采集验证✅**：arm0=208行 · arm1=362 · arm2=393 · arm3=400 · arm4=281 · arm5=511 · arm6=435 · arm7=459 · arm8=116 行（全含 prompt/completion/total tokens）
+- **系统健康**：load 10.4/224✅ · mem avail 2.0TB✅ · 429 间歇~8.7%（上游 per-key，重试正常）
+- ablation_set_100.txt sha256=a88158d2…09c01ec
+- 下一步：等 9×100 run2 完成 → eval(n=100) → 出带 token 效率的 ablation 报告
 
 > 📦 9×100 ablation 结果（已完成，归档备查）：
 > arm4=60% · arm8=58%(金标) · arm0/6=52% · arm5=51% · arm7=50% · arm3=48% · arm1/2=46%
@@ -160,9 +178,9 @@ HTTP 429 time=93.5s               （5 次 retry 全失败后返回 429）
 - **金标清单 sha256**：`a88158d237824dfbd2fb780eabefe0fdc4c2a29862eb9fa38872b2a3e09c01ec`
 
 ```
-PHASE:        9×100 ablation run2 (token采集) — 9臂运行中，arm8 修复重启
-已完成:       9×100 ablation run1全done+报告; 分母bug修复(04d584e); 429排查(Q1-Q4); 金标100清单冻结; run2 token采集根因1修复(per-arm gw_proxy); run2 token采集根因2修复(cline-patched globalState.json patch)
-当前动作:     20:55 — 9×100 run2 运行中，arm8 修复后重启(PID 1169355)，token采集验证✅(arm8 19行)
+PHASE:        9×100 ablation run2 (token采集) — 9臂运行中，首预测待出
+已完成:       9×100 ablation run1全done+报告; 分母bug修复(04d584e); 429排查(Q1-Q4); 金标100清单冻结; run2 token采集根因1修复(per-arm gw_proxy); run2根因2修复(cline-patched globalState.json patch); Q5回答(8-way采了token/ablation漏设GW_USAGE_LOG)
+当前动作:     21:09 — 9×100 run2 运行中，9臂全活(arms0-7@32min/arm8@16min)，token采集验证✅(全9臂usage log有数据)，0/100 predictions(首批case仍在跑timeout=1800s)
 下一步:       等9臂满100 → eval(n=100) → 带token效率的ablation报告
 阻塞:         无
 ERROR_COUNT:  0
@@ -174,7 +192,7 @@ ERROR_COUNT:  0
 >
 > ---
 
-> **心跳 wake575 · 20:55** — 9×100 run2 token采集运行中✅·arm8根因2修复(cline-patched未patch globalState.json→走9105→token记入arm5)·修复后arm8→9108✅·usage log 19行✅·9臂全活(arms0-7@18min/arm8@2min)·load11/224✅·mem2TB✅·无失控 · 📦体积:TASK=14KB/MEMORY=27KB(归档14.8KB)
+> **心跳 wake576 · 21:09** — 9×100 run2 token采集运行中✅·Q5已答(8-way采了token/ablation漏设GW_USAGE_LOG=copy-paste遗漏)·9臂全活(arms0-7@32min/arm8@16min)·token log全9臂有数据(116-511行)·0/100 predictions(首批case timeout=1800s待出)·load10.4/224✅·mem2.0TB✅·429~8.7%间歇正常 · 📦体积:TASK=14KB/MEMORY=29KB(归档14.8KB)
 
 > **心跳 wake574 · 20:39** — 9×100 run2 token采集启动✅·9 per-arm gw_proxy(9100-9108)·GW_USAGE_LOG per arm·arms0-7 usage log有数据(20-32条)·arm8=0(待查)·9×200已停·9×100 run1数据已保存 · 📦体积:TASK=14KB/MEMORY=27KB(归档14.8KB)
 
