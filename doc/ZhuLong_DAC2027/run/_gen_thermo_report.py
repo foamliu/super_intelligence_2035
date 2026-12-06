@@ -47,6 +47,10 @@ ROUND_META = {
     24: ("12-05 04:40", "afbe8e3ed9"),
     25: ("12-05 14:58", "20e48451c"),
     26: ("12-06 00:31", "6b3da3b6b"),
+    27: ("12-06 00:50", "BLOCKED"),     # r27 BLOCKED 缺 deepseek-v4-pro-cloud key·无数据
+    28: ("12-06 09:58", "31734dc77393"),
+    29: ("12-06 19:42", "275322d3c1"),
+    30: ("12-07 05:28", "bdf149c55"),
 }
 
 def count_status(r):
@@ -131,19 +135,15 @@ def main():
             f'<td><code>{r["commit"]}</code></td></tr>'
         )
 
-    # 3-run section
+    # 3-run section — 2026-12-02 用户令：不再追求 3-run CLEAN / 不回填论文，仅保留 CLEAN 轮清单作单轮标签汇总
     if len(clean) >= 3:
-        import statistics
-        rates = [r["rate"] for r in clean]
-        mean = statistics.mean(rates)
-        std = statistics.stdev(rates) if len(rates) > 1 else 0.0
-        run3 = (f'<p><b>CLEAN 轮（Lite-only 口径）</b>：{len(clean)} 个（'
+        run3 = (f'<p><b>CLEAN 轮（Lite-only 口径 · 单轮状态标签）</b>：{len(clean)} 个（'
                 + ", ".join(f'r{r["r"]}={r["rate"]:.2f}%' for r in clean)
-                + f'）· <b>3-run mean±std = {mean:.2f}±{std:.2f}%</b>（入论文）。</p>')
+                + f'）。职责收窄后不再计算 3-run mean±std。</p>')
     else:
-        run3 = (f'<p><b>CLEAN 轮（Lite-only 口径）</b>：仅 {len(clean)} 个（'
+        run3 = (f'<p><b>CLEAN 轮（Lite-only 口径 · 单轮状态标签）</b>：仅 {len(clean)} 个（'
                 + ", ".join(f'r{r["r"]}={r["rate"]:.2f}%' for r in clean)
-                + f'）· <b>不足 3 轮，不入论文 3-run mean±std</b>· 继续体温计循环等凑齐第 3 个 CLEAN 轮。</p>')
+                + f'）。职责收窄后不再计算 3-run mean±std。</p>')
 
     # live_eval timeline
     live_html = []
@@ -174,14 +174,15 @@ code{{font-size:11px;color:#555}}
 <div class="box">
 <b>固定量</b>：model=<code>doubao-seed-2.0-pro-cloud</code>（thinking low / reasoning.enabled=false / maxTokens=16384）· workers=4 · 500 cases · 同一 harness<br>
 <b>唯一自变量</b> = EDA-Flow-Bench 的 repo state（designflow 的修复）。曲线变化即 designflow 改动的净效果。<br>
-<b>停止</b>：仅用户令「停体温计」才停。🚫 体温计轮入论文 3-run；论文数字取「同一 repo_commit 下 3 个 CLEAN 轮」mean±std。
+<b>职责收窄（2026-12-02 用户令）</b>：zhulong 只维护温度计，不追求 3-run CLEAN / 不回填论文。CLEAN/MIXED/VOID 仅作单轮状态标签。停止仅用户令。
 </div>
 
 <h2>滚动 Pass@1 曲线</h2>
 <div class="legend">
-<span><span class="sw" style="background:#2e7d32"></span>CLEAN（入 3-run）</span>
-<span><span class="sw" style="background:#f9a825"></span>MIXED（单列·不入 3-run）</span>
+<span><span class="sw" style="background:#2e7d32"></span>CLEAN</span>
+<span><span class="sw" style="background:#f9a825"></span>MIXED</span>
 <span><span class="sw" style="background:#c62828"></span>VOID（作废）</span>
+<span><span class="sw" style="background:#90a4ae"></span>BLOCKED（缺凭据/无数据）</span>
 </div>
 {svg}
 <p class="note">注：柱顶=Pass@1%，柱下=r 轮号 + repo_commit 前 12 位。VOID 轮按 0% 绘制。</p>
@@ -193,9 +194,9 @@ code{{font-size:11px;color:#555}}
 </table>
 <p class="note">状态判定（<b>Lite-only 口径 · 2026-11-30 用户令</b>）：CLEAN=0 FUSE 且本轮期间 Lite-500 判分文件无实质变化（git log 触及 Lite-500 case 目录 commit=0 且 live_eval_changes 中 Lite-500 行=0）；MIXED=本轮期间 Lite-500 判分文件有实质变化；VOID=FUSE/额度耗尽/熔断/harness bug（VOID 优先）。non-Lite 池活动不计入。回溯详见 <code>reports/thermo_clean_criteria_audit.md</code> §5 + <code>reports/thermo_clean_retro_summary.json</code>。</p>
 
-<h2>3-run 收敛</h2>
+<h2>CLEAN 轮汇总（单轮状态标签 · 不入论文）</h2>
 {run3}
-<p class="note">新判据（2026-11-30 用户令）：CLEAN = 0 FUSE 且本轮期间 Lite-500 判分文件无实质变化（git log 触及 Lite-500 case 目录的 commit = 0 且 live_eval_changes 中 Lite-500 行 = 0）。non-Lite 池活动不计入。</p>
+<p class="note">新判据（2026-11-30 用户令）：CLEAN = 0 FUSE 且本轮期间 Lite-500 判分文件无实质变化（git log 触及 Lite-500 case 目录的 commit = 0 且 live_eval_changes 中 Lite-500 行 = 0）。non-Lite 池活动不计入。2026-12-02 用户令：zhulong 职责收窄为只维护温度计，不再追求 3-run CLEAN / 不回填论文。</p>
 
 <h2>designflow live_eval_changes.tsv 时间线（最近 12 条）</h2>
 <table>
