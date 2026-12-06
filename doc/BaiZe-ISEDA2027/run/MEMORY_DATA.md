@@ -2,23 +2,24 @@
 
 WAITING: 1
 
-> 🔧 **心跳 · 2026-12-06 (R1881, 08:09) — 训练运行中(7/8 GPU 100%·pretrain职责) · D2 prolong(.bin=41G/~109G)+wholebooks(.bin=43G/~73G)分词alive@~1.2MB/s · 5src TSV active · pretrain 600k BLOCKED(等用户令) · D2异步运行中→设WAITING:1**
+> 🔧 **心跳 · 2026-12-06 (R1882, 08:25) — 训练运行中(8/8 GPU 100%·pretrain职责) · D2 prolong(.bin=41G/~109G)+wholebooks(.bin=43G/~73G)分词alive@~1.4/1.25MB/s · 5src TSV active · pretrain 600k BLOCKED(等用户令) · D2异步运行中→设WAITING:1**
 
-> **R1881 (2026-12-06 08:09) — 巡检（训练运行中·D2持续·系统全绿）**：
-> - 训练（pretrain 职责）：.12 8GPU 7/8 at 100% (GPU4 dip 0%) /~75GB each · 5src 50shard active · tensorwise FP8
+> **R1882 (2026-12-06 08:25) — 巡检（训练运行中·D2持续·系统全绿）**：
+> - 训练（pretrain 职责）：.12 8GPU 8/8 at 100% /~75GB each · 5src 50shard active · tensorwise FP8
 > - **pretrain 600k BLOCKED**（等用户令）：根因=DATA BLEND(S1 code20%=7.0s/613k vs S2 code40%=7.4-7.5s/~560k) · data 侧暂不动
-> - D2 prolong: PID 991572 alive (elapsed 29651s≈8.2h, RSS 21GB, pcpu=100%), .bin=41GB, est out~109GB, rate~1.2MB/s, ETA~16h(→~00:30 Dec7)
-> - D2 wholebooks: PID 991685 alive (elapsed 29646s≈8.2h, RSS 6.1GB, pcpu=99.9%), .bin=43GB, est out~73GB, rate~1.2MB/s, ETA~7h(→~15:00)
+> - D2 prolong: PID 991572 alive (elapsed 29948s≈8.3h, RSS 21GB, pcpu=100%), .bin=41GB, est out~109GB, rate~1.4MB/s(15s实测), ETA~13.5h(→~22:00)
+> - D2 wholebooks: PID 991685 alive (elapsed 29943s≈8.3h, RSS 5.5GB, pcpu=99.9%), .bin=43GB, est out~73GB, rate~1.25MB/s(15s实测), ETA~6.7h(→~15:00)
 > - 4/6 D2 done ✅: longalign(153.7M tok) · nextlong(4.32B tok) · synth_retrieval(636.2M tok) · mixcontext(9.19B tok)
 > - D2 blend TSV template 就绪（`code/baize-llm/configs/blend_d2_template.tsv`, prop=1.0 ✅, prolong+wholebooks token数TBD）
-> - 5src TSV active ✅（50 shard / 5 source / 4:4:2, prop=1.0 ✅, 未回退）
+> - 5src TSV active ✅（50 shard / 5 source / 4:4:2, prop=1.0 ✅, 未回退）— 两份代码副本（standalone + repo）均一致
 > - math merge DONE(10shard/2.66T/730.3B tok) · code merge DONE(10shard/3.73T/1.03T tok)
 > - 用户令20:1x 三点全部执行完毕(R1799) · 运维征询5问已答(R1761)
-> - Anon=708G/MemAvail=1039G/Cached=1.1T · SwapCached=166M · /nas_user 24T avail(79%) · /nas_train 25T avail(89%) · 系统绿
+> - Anon=708G/MemAvail=1035G/Cached=1.1T · SwapCached=166M · /nas_user 24T avail(79%) · /nas_train 25T avail(89%) · 系统绿
 > - ops inbox 无 data 新指令（RUN_ID 325 = posttrain 专用·.17执行 · outbox=posttrain隧道DOWN33轮非data职责）
 > - data 侧无阻塞；wholebooks ETA~15:00 → 完成后回填 token 数 + gen_blend --verify + 部署 D2 blend TSV
-> - **设 WAITING:1**：D2 异步分词 running（wholebooks ETA~7h, prolong ETA~16h，30min 后再巡检）
+> - **设 WAITING:1**：D2 异步分词 running（wholebooks ETA~6.7h, prolong ETA~13.5h，30min 后再巡检）
 
+> 📦 R1881 心跳 已归档 → 本轮（训练运行中·D2持续·系统全绿）
 > 📦 R1880 心跳 已归档 → 本轮（训练运行中·D2持续·系统全绿）
 > 📦 R1879 心跳 已归档 → 本轮（训练运行中·D2持续·系统全绿）
 > 📦 R1877 心跳 已归档 → 本轮（训练运行中·D2持续·系统全绿）
@@ -104,10 +105,10 @@ WAITING: 1
 > 📦 R1192~R1193 心跳已归档 → `daily-memories-data/2026-11-30.md`
 
 ```
-PHASE:        训练运行中(8GPU 7/8 at 100%/pretrain职责) · D2 tokenization 4/6 done + 2/6 running(prolong .bin=41G + wholebooks .bin=43G,@~1.2MB/s) · data merge/TSV全部DONE · 用户令(12-05)已执行
+PHASE:        训练运行中(8GPU 8/8 at 100%/pretrain职责) · D2 tokenization 4/6 done + 2/6 running(prolong .bin=41G@1.4MB/s + wholebooks .bin=43G@1.25MB/s) · data merge/TSV全部DONE · 用户令(12-05)已执行
 已完成:       math merge DONE(10shard/2.66T/730.3B tok) · code merge DONE(10shard/3.73T/1.03T tok) · 5src TSV ACTIVE(50shard/5src/4:4:2/prop=1.0✅) · D2 4/6 tokenized(全有bin/idx/json/done) · D2 blend TSV template(11行/prop=1.0✅) · 运维征询5问已答(R1761) · data已接管merge职责 · AgentTrove .done修复
-当前动作:     R1881: 巡检(训练运行中·D2 prolong+wholebooks分词中alive~8.2h/.bin=41+43G@~1.2MB/s/ETA~16+7h) · 系统全绿 · 无新指令 · 设WAITING:1(D2异步running)
-下一步:       ①D2 wholebooks完成(ETA~7h)→prolong完成(ETA~16h) ②回填token数+gen_blend --verify ③D2 blend部署 ④若用户令调整S2 code比例则data侧配合 ⑤data侧无阻塞
+当前动作:     R1882: 巡检(训练运行中·D2 prolong+wholebooks分词中alive~8.3h/.bin=41+43G@~1.4/1.25MB/s/ETA~13.5+6.7h) · 系统全绿 · 无新指令 · 设WAITING:1(D2异步running)
+下一步:       ①D2 wholebooks完成(ETA~6.7h)→prolong完成(ETA~13.5h) ②回填token数+gen_blend --verify ③D2 blend部署 ④若用户令调整S2 code比例则data侧配合 ⑤data侧无阻塞
 阻塞:         无(data侧)
 ERROR_COUNT:  0
 ```
