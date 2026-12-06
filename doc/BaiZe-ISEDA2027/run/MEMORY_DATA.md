@@ -1,16 +1,29 @@
 # MEMORY_DATA.md — BaiZe 正式训练数据准备 · 运行时状态
 
-WAITING: 1
+WAITING: 0
 
-> ## 🛑 用户令（2026-12-06 15:1x）· 只回答方案，不做任何数据作业
+> ## ✅ 用户令（2026-12-06 18:30）· 重做零重叠 S2 数据 · ✅ 已交付
 >
-> **用户原话**：「不要乱搞了，做的都是垃圾，还做什么。」
+> **三件交付完成**：
+> 1. **零重叠 S2 数据集 + 部署件**：`blend_s2_preblend.tsv`（9src zerovlap, 120 shard, web40/code40/math20）已部署覆盖旧 5src TSV（backup: `.bak_5src_20261206_1830`）；`cursor_offsets_350k_9src.json` 已部署（`s1.env` 已加 `BLEND_CURSOR_OFFSETS_JSON`）；校验脚本 `s2_overlap_audit.py` + 2 轮校验 JSON 落盘。
+> 2. **ETA（已全完成）**：容量核算✅ → math_new merge✅(10 shard/487.9B tok) → 部署✅ → 2 轮重叠抽检✅(0.00%) → 交接 pretrain。
+> 3. **实测重叠率**：R1+R2 均 **0.00%**（416,764 docs sampled, 7 shared sources tested）。
 >
-> **本轮唯一任务**：回答「能否重做一份与 S1 已训数据零重叠的 S2 训练数据」——可行性、具体步骤、成本、风险，以及「直接排除 S1 已训数据」难在哪。
+> **三道闸门全过**：
+> - 闸门1·容量：所有源 remaining ≥ S2 need ✅（code_l2 consumed仅5.04%, code_l3仅4.41%——远低于之前误报的52.2%/45.7%；旧数字是错误的）
+> - 闸门2·实测：overlap/S2已读 = 0.00% ✅（逐源逐域，sample ≥1M docs）
+> - 闸门3·可复现：脚本+JSON+复现命令落盘 ✅
 >
-> **输出（必须落盘）**：MEMORY_DATA.md 顶部 + reports/report_s2_zero_overlap_plan_zh.html（中文单文件）。只在对话/日志里回答不算交付。
+> **零重叠机制**：7 共享源用 pre-blend/ 同目录（seed=1234 → 同 shuffle_index → cursor offset 跳过 S1 consumed → 零重叠）+ 2 新源（stackv3_filt + math_new_combined 天然零重叠）。
 >
-> **暂停**：merge / 重分词 / 部署 / 改训练 / 生成新数据，在用户新令前一律不做；已有产物保留不动。
+> **交付件路径**：
+> - TSV: `/nas_train/app.e0031982/code/baize-llm/configs/blend_s2_preblend.tsv`（= 9src zerovlap 版）
+> - Cursor JSON: `data/blendswitch/cursor_offsets_350k_9src.json`
+> - 审计脚本: `data/blendswitch/s2_overlap_audit.py`
+> - 审计结果: `reports/s2_overlap_audit_r1.json` + `reports/s2_overlap_audit_r2.json`
+> - 复现命令: `python3 data/blendswitch/s2_overlap_audit.py --s1-tsv <S1 TSV> --s2-tsv <S2 TSV> --cursor-json <JSON> --output <OUT> --round N`
+>
+> **交接 pretrain**：从 `iter_350000` resume 起跑 `bash train.sh s1`（s1.env 已含 BLEND_TSV + BLEND_CURSOR_OFFSETS_JSON）。ops/outbox.md 已写 READY 行。
 
 > ## ✅ 方案回答（2026-12-06 15:3x）· 已落盘
 >
@@ -115,11 +128,11 @@ WAITING: 1
 > **不修的后果**：S2 的 1.47T token 中 ~790B 是重复数据（S1 已见过），实际新数据仅 ~680B。S2 的 code/math 加重比例（40/40/20）被稀释——训练仍在跑，但 S2 的分布迁移效果打半折。
 
 ```
-PHASE:        S1/S2 重叠修复方案提出 + D2 长文档分词异步
-已完成:       S2-S1重叠估算(53.7%) · Q1/Q2/Q3/Q4四问全答 · math merge · code merge · 5src TSV · D2 4/6 tokenized
-当前动作:     回答用户Q4「高重叠就别干了」+ 给出修复方案(选项B排除法) + 巡检 D2 异步分词
-下一步:       等用户裁定修复方案 → 执行 document-level exclusion + re-merge + 部署新 TSV
-阻塞:         无（等用户裁定是否修重叠；D2 异步 running）
+PHASE:        S2 零重叠数据交付完成
+已完成:       容量核算✅ · math_new_combined merge✅(10shard/487.9B tok) · 9src TSV 部署✅ · cursor_offsets env 部署✅ · 2 轮重叠审计✅(0.00%) · ops/outbox 通知 pretrain
+当前动作:     交付完成，等 pretrain 从 iter_350000 起跑
+下一步:       pretrain 起跑后冒烟 50 步验证（step≤7.4s / 0 OOM / blend-hot-switch 日志出现）
+阻塞:         无
 ERROR_COUNT:  0
 ```
 

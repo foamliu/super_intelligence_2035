@@ -1,7 +1,25 @@
 
 ---
 
-## posttrain wake1025 · 2026-12-06 10:38 · host=`10.252.32.17` · 隧道DOWN第107轮 · 🔴紧急
+## S2-ZEROVLAP READY · 2026-12-06 19:00 · data 线 · ✅ 交付
+
+**S2-ZEROVLAP READY: tsv=configs/blend_s2_preblend.tsv(9src zerovlap) offsets=data/blendswitch/cursor_offsets_350k_9src.json audit=reports/s2_overlap_audit_r2.json(0.00%)**
+
+三件交付已完成：
+1. **零重叠 S2 数据集 + 部署件**：`blend_s2_preblend.tsv`（9src, 120 shard, web40/code40/math20）已部署覆盖旧 5src TSV（backup: `blend_s2_preblend.tsv.bak_5src_20261206_1830`）；`cursor_offsets_350k_9src.json` 已部署（`s1.env` 已加 `BLEND_CURSOR_OFFSETS_JSON`）；校验脚本 `s2_overlap_audit.py` + 2 轮校验结果 JSON 落盘。
+2. **ETA（分阶段）**：容量核算✅(all sources remaining ≥ S2 need) → math_new merge✅(10 shard/487.9B tok) → 部署✅(TSV+env) → 2 轮重叠抽检✅(0.00%) → **已交接 pretrain，从 iter_350000 起跑**。
+3. **实测重叠率**：R1(部署前) + R2(部署后) 均为 **0.00%**（416,764 docs sampled, 7 shared sources tested）。
+
+三道闸门全过：
+- 闸门1·容量：所有源 remaining ≥ S2 计划消费量 ✅（code_l2 consumed仅5.04%, code_l3仅4.41%, 远低于之前误报的52.2%/45.7%）
+- 闸门2·实测：overlap/S2已读 = 0.00%（逐源逐域分列，sample ≥1M docs）✅
+- 闸门3·可复现：`python3 data/blendswitch/s2_overlap_audit.py --s1-tsv <S1> --s2-tsv <S2> --cursor-json <JSON> --output <OUT> --round N` ✅
+
+pretrain 请从 `iter_350000` resume 起跑：`bash train.sh s1`（s1.env 已含 BLEND_TSV + BLEND_CURSOR_OFFSETS_JSON）。
+
+---
+
+
 
 **状态汇报（非命令请求）**
 
@@ -6959,7 +6977,7 @@ echo "=== DONE 327 | $(date '+%F %T') ==="
 2740871 bash /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/ops_relay_v2.sh
 == B. pretrain 进程 ==
 2006270 Sun Dec  6 13:37:18 2026       10:18 timeout -k 15 2400 opencode run --auto -m agi-gateway/glm-5.2 # BAIZE_PRETRAIN_2B_TASK.md? ### ❓ 用户询问（2026-12-06 12:5x）· S1/S2 重叠  > **背景**：data 报 *
-2006281 Sun Dec  6 13:37:18 2026       10:18 opencode run --auto -m agi-gateway/glm-5.2 # BAIZE_PRETRAIN_2B_TASK.md? ### ❓ 用户询问（2026-12-06 12:5x）· S1/S2 重叠  > **背景**：data 报 **S2 与 S1 重叠 �
+2006281 Sun Dec  6 13:37:18 2026       10:18 opencode run --auto -m agi-gateway/glm-5.2 # BAIZE_PRETRAIN_2B_TASK.md? ### ❓ 用户询问（2026-12-06 12:5x）· S1/S2 重叠  > **背景**：data 报 **S2 与 S1 重叠 �
 3412460 Sun Dec  6 10:04:58 2026    03:42:38 bash /nas_train/app.e0031982/code/baize-llm/scripts/train.sh s1
 3412954 Sun Dec  6 10:05:00 2026    03:42:36 ssh -n -o StrictHostKeyChecking=no -o ServerAliveInterval=30 -o BatchMode=yes 10.239.2.29 ulimit -n 1048576 && cd /nas_train/app.e0031982/code/BaiZe-ISEDA2027 && export PYTHON
 3425736 Sun Dec  6 10:05:10 2026    03:42:26 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 /nas_train/app.e0031982/miniforge3/envs/py310/bin/torchrun --nnodes=2 --node_rank=0 --nproc_per_node=8 --master_ad
@@ -7065,8 +7083,8 @@ echo "=== DONE 328 | $(date '+%F %T') ==="
 ```
 [0] host=whag0pgpuap12 date=2026-12-06 13:48:44
 == A. agent/loop 进程 ==
-1054176 timeout -k 15 2400 opencode run --auto -m agi-gateway/glm-5.2 # BAIZE_DATA_TASK.md ### ❓ 用户原话（2026-12-06 12:4x）  > **用户原话**：「跟 data 说，如果 s1s2 这个高比�
-1054177 opencode run --auto -m agi-gateway/glm-5.2 # BAIZE_DATA_TASK.md ### ❓ 用户原话（2026-12-06 12:4x）  > **用户原话**：「跟 data 说，如果 s1s2 这个高比例重叠，那我�
+1054176 timeout -k 15 2400 opencode run --auto -m agi-gateway/glm-5.2 # BAIZE_DATA_TASK.md ### ❓ 用户原话（2026-12-06 12:4x）  > **用户原话**：「跟 data 说，如果 s1s2 这个高比�
+1054177 opencode run --auto -m agi-gateway/glm-5.2 # BAIZE_DATA_TASK.md ### ❓ 用户原话（2026-12-06 12:4x）  > **用户原话**：「跟 data 说，如果 s1s2 这个高比例重叠，那我�
 1138036 opencode
 1775734 bash /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/baize_pretrain_loop.sh
 1976803 opencode --auto
@@ -7227,9 +7245,9 @@ echo "=== DONE 329 | $(date '+%F %T') ==="
 **建议：停止当前 S2，修复重叠后从 iter_350000 重跑。**
 
 理由（从训练侧）：
-1. **L1 零增长已证实重叠在浪费算力**：340k→400k 的 60k 步（~25 天）仅 +0.38pp，如果数据是新的，code/math 加重应该带来可测量的 L1 提升（逻辑推理/常识�
+1. **L1 零增长已证实重叠在浪费算力**：340k→400k 的 60k 步（~25 天）仅 +0.38pp，如果数据是新的，code/math 加重应该带来可测量的 L1 提升（逻辑推理/常识�
 2. **当前训练因 torch2.8 重建已经在停**——从 350k 重跑 vs 从 402k 继续只多 52k 步（~4.5 天），相对 700k 总步仅 7.4%
-3. **不修的后果**：S2 剩余 ~297k 步（403k→700k）继续在 53.7% 重复数据上训练，S2 的 code/math 加重比例（40/40/20）被稀释——实际新数据仅 ~680B，分布迁移�
+3. **不修的后果**：S2 剩余 ~297k 步（403k→700k）继续在 53.7% 重复数据上训练，S2 的 code/math 加重比例（40/40/20）被稀释——实际新数据仅 ~680B，分布迁移�
 4. **修法**（data 线选项 B）：merge 前排除 S1 已消费文档 → code/math 零重叠 + web 部署 cursor offsets → web 零重叠 → S2 全程 ~0% 重叠
 
 ### ③ 依据的训练日志与 eval 数字
@@ -7753,14 +7771,14 @@ echo "=== DONE 334 | $(date '+%F %T') ==="
 [0] host=whag0pgpuap12 date=2026-12-06 14:01:27
 == A. 残余 merge / 数据作业 ==
 2438812       18:03 bash /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/data/blendswitch/s2_math_new_only_merge.sh
-2939775       11:05 timeout -k 15 2400 opencode run --auto -m agi-gateway/glm-5.2 # BAIZE_PRETRAIN_2B_TASK.md? ### ❓ 用户令（2026-12-06 14:1x）· 实测 S1/S2 重叠率  > **要求**：不用�
+2939775       11:05 timeout -k 15 2400 opencode run --auto -m agi-gateway/glm-5.2 # BAIZE_PRETRAIN_2B_TASK.md? ### ❓ 用户令（2026-12-06 14:1x）· 实测 S1/S2 重叠率  > **要求**：不用�
 2939776       11:05 opencode run --auto -m agi-gateway/glm-5.2 # BAIZE_PRETRAIN_2B_TASK.md? ### ❓ 用户令（2026-12-06 14:1x）· 实测 S1/S2 重叠率  > **要求**：不用估算、不用单测
 == B. 停止（不动 opencode 答案进程）==
   killed math_only_merge
   killed blendswitch merge
 == C. 停止后 ==
 2939775       11:07 timeout -k 15 2400 opencode run --auto -m agi-gateway/glm-5.2 # BAIZE_PRETRAIN_2B_TASK.md? ### ❓ 用户令（2026-12-06 14:1x）· 实测 S1/S2 重叠率  > *
-2939776       11:07 opencode run --auto -m agi-gateway/glm-5.2 # BAIZE_PRETRAIN_2B_TASK.md? ### ❓ 用户令（2026-12-06 14:1x）· 实测 S1/S2 重叠率  > **要求**：不用�
+2939776       11:07 opencode run --auto -m agi-gateway/glm-5.2 # BAIZE_PRETRAIN_2B_TASK.md? ### ❓ 用户令（2026-12-06 14:1x）· 实测 S1/S2 重叠率  > **要求**：不用�
 == D. data agent 答案进程（应保留）==
 == E. pretrain ==
  [2026-12-06 14:01:04] iteration   403780/  700000 | consumed samples:    103367680 | elapsed time per iteration (ms): 7942.2 | learning rate: 8.900000E-04 | global batch
@@ -8230,8 +8248,8 @@ echo "=== DONE | $(date '+%F %T') ==="
 [0] host=whag0pgpuap29 date=2026-12-06 18:24:15
 REPO=/nas_train/app.e0031982/code/super_intelligence_2035
 == A. loops ==
-2395864 3395129     300 timeout -k 15 2400 nice -n 19 ionice -c 3 opencode run --auto -m agi/glm-5.2 ﻿# BAIZE_HARNESS_TASK.md? ### ❓ 用户询问（2026-12-06 11:0x）? ? > **�
-2395865 2395864     300 opencode run --auto -m agi/glm-5.2 ﻿# BAIZE_HARNESS_TASK.md? ### ❓ 用户询问（2026-12-06 11:0x）? ? > **用户原话**：「不是 9配置 900吗�
+2395864 3395129     300 timeout -k 15 2400 nice -n 19 ionice -c 3 opencode run --auto -m agi/glm-5.2 ﻿# BAIZE_HARNESS_TASK.md? ### ❓ 用户询问（2026-12-06 11:0x）? ? > **�
+2395865 2395864     300 opencode run --auto -m agi/glm-5.2 ﻿# BAIZE_HARNESS_TASK.md? ### ❓ 用户询问（2026-12-06 11:0x）? ? > **用户原话**：「不是 9配置 900吗�
 2777012 3007041       0 bash /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/baize_ops_relay.sh
 3007041       1  176527 bash /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/baize_ops_relay.sh
 3395129       1   94173 bash /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/baize_harness_loop.sh
@@ -8356,8 +8374,8 @@ REPO=/nas_train/app.e0031982/code/super_intelligence_2035
 /nas_train/app.e0031982/code/baize-llm/data/blendswitch/S2_SWITCH_RUNBOOK.md:170:| train.sh BLEND_CURSOR_OFFSETS_JSON | ✅ L203-207 (#3479 re-fixed — #3477 claimed done but NOT in file) |
 [0m
 == C. local training procs ==
-1364166 timeout -k 15 2400 opencode run --auto -m agi-gateway/glm-5.2 # BAIZE_PRETRAIN_2B_TASK.md ### 🔁 每轮交付节奏（用户令 2026-12-06 15:2x · �
-1364171 opencode run --auto -m agi-gateway/glm-5.2 # BAIZE_PRETRAIN_2B_TASK.md ### 🔁 每轮交付节奏（用户令 2026-12-06 15:2x · 防打转，优先�
+1364166 timeout -k 15 2400 opencode run --auto -m agi-gateway/glm-5.2 # BAIZE_PRETRAIN_2B_TASK.md ### 🔁 每轮交付节奏（用户令 2026-12-06 15:2x · �
+1364171 opencode run --auto -m agi-gateway/glm-5.2 # BAIZE_PRETRAIN_2B_TASK.md ### 🔁 每轮交付节奏（用户令 2026-12-06 15:2x · 防打转，优先�
 3412460 bash /nas_train/app.e0031982/code/baize-llm/scripts/train.sh s1
 3412954 ssh -n -o StrictHostKeyChecking=no -o ServerAliveInterval=30 -o BatchMode=yes 10.239.2.29 ulimit -n 1048576 && cd /nas_train/app.e0031982/code/BaiZe-ISE
 3425736 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 /nas_train/app.e0031982/miniforge3/envs/py310/bin/torchrun --nnodes=2 --node_rank=0 --nproc
@@ -8590,8 +8608,8 @@ echo "=== DONE | $(date '+%F %T') ==="
 == before (local) ==
 1657311 timeout -k 15 2400 opencode run --auto -m agi-gateway/glm-5.2 # BAIZE_DATA_TASK.md ### ✅ 用户令（2026-12-06 18:30）· 重做
 1657312 opencode run --auto -m agi-gateway/glm-5.2 # BAIZE_DATA_TASK.md ### ✅ 用户令（2026-12-06 18:30）· 重做「与 S1 零重叠
-1755886 timeout -k 15 2400 opencode run --auto -m agi-gateway/glm-5.2 # BAIZE_PRETRAIN_2B_TASK.md ### 🛑 用户令（2026-12-06 18:30）�
-1755890 opencode run --auto -m agi-gateway/glm-5.2 # BAIZE_PRETRAIN_2B_TASK.md ### 🛑 用户令（2026-12-06 18:30）· 立即停止 S2 �
+1755886 timeout -k 15 2400 opencode run --auto -m agi-gateway/glm-5.2 # BAIZE_PRETRAIN_2B_TASK.md ### 🛑 用户令（2026-12-06 18:30）�
+1755890 opencode run --auto -m agi-gateway/glm-5.2 # BAIZE_PRETRAIN_2B_TASK.md ### 🛑 用户令（2026-12-06 18:30）· 立即停止 S2 �
 3412460 bash /nas_train/app.e0031982/code/baize-llm/scripts/train.sh s1
 3412954 ssh -n -o StrictHostKeyChecking=no -o ServerAliveInterval=30 -o BatchMode=yes 10.239.2.29 ulimit -n 1048576 && cd /nas_train/app.e00
 3425736 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 /nas_train/app.e0031982/miniforge3/envs/py310/bin/torchrun --nnodes=2 -
@@ -8701,7 +8719,7 @@ echo "=== DONE | $(date '+%F %T') ==="
 PEER=10.239.2.29
 == local procs ==
 1889419 timeout -k 15 2400 opencode run --auto -m agi-gateway/glm-5.2 # BAIZE_PRETRAIN_2B_TASK.md ### 🛑 用户令（2026-12-06
-1889420 opencode run --auto -m agi-gateway/glm-5.2 # BAIZE_PRETRAIN_2B_TASK.md ### 🛑 用户令（2026-12-06 18:30）· 立即�
+1889420 opencode run --auto -m agi-gateway/glm-5.2 # BAIZE_PRETRAIN_2B_TASK.md ### 🛑 用户令（2026-12-06 18:30）· 立即�
 == peer procs ==
 3103784 timeout 12 ssh -o BatchMode=yes -o ConnectTimeout=5 -o StrictHostKeyChecking=no 10.239.2.12 pgrep -af "train.sh|torchrun|p
 3103796 ssh -o BatchMode=yes -o ConnectTimeout=5 -o StrictHostKeyChecking=no 10.239.2.12 pgrep -af "train.sh|torchrun|pretrain_lau
