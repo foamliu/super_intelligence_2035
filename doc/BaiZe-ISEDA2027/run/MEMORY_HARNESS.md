@@ -82,28 +82,29 @@ HTTP 429 time=93.5s               （5 次 retry 全失败后返回 429）
 3. **若无多 key** → 维持现状
 4. **修正心跳口径**：今后 429 统计只看 gw_proxy_9100.log（9 臂代理），不看 9090（loop 代理）
 
-### 当前 arm 进度（12:22 实测）
+### 当前 arm 进度（12:27 实测）
 
 | arm | done/100 | 非空 patch | 非空率 | 备注 |
 |:--|:--|:--|:--|:--|
-| 0 | 81 | 71 | 88% | running |
+| 0 | 82 | 72 | 88% | running (pytest-10356) |
 | 1 | 68 | 61 | 90% | running |
-| 2 | 68 | 59 | 87% | running (matplotlib-20676) |
+| 2 | 68 | 59 | 87% | running |
 | 3 | 67 | 58 | 87% | running |
 | 4 | 95 | 86 | 91% | running |
-| 5 | 77 | 68 | 88% | running (pylint-4604) |
-| 6 | 83 | 72 | 87% | running (pytest-10356) |
+| 5 | 80 | 71 | 89% | running (pylint-4970) |
+| 6 | 86 | 75 | 87% | running |
 | 7 | 87 | 76 | 87% | running |
 | 8 | 101 | 93 | 92% | ✅ 已完成 100 |
 
-- **合计 727/900 done**（9 arms × 100，arm8 已完成）；8 arms 剩余 173
-- **predict 进程 12 个 alive**（run_verified_full ×9 + run_single 子进程）；arms 在推进
-- **429 仍在持续**：9100.log 尾部全 429 retry（成功不记日志）；上游 per-key 限流未缓解
+- **合计 734/900 done**（9 arms × 100，arm8 已完成）；8 arms 剩余 166
+- **8 run_verified_full 进程 alive**（arms 0-7 各 1 个 + 各 1 个 run_single 子进程）；arm8 已自然结束
+- **429 仍在持续**：9100.log 累计 26,228 行 429（3,100 次耗尽 5 retry）；最近 1h 成功 5,886 次 → 429 率 ~8.7%（与 Q1 结论一致）
 - **根因 = 上游 per-key 限流**（Q2 已证：直连上游 3/3 全 429）
 - loop/sentinel/gw_proxy(9090+9100) 全部 up；health.jsonl 正常（loop_count=1·fail_count=0·breaker=0）
-- **ETA**：~30 cases/h → 剩余 173 cases 预计 ~6h（~18:00）
+- **ETA**：~30 cases/h → 剩余 166 cases 预计 ~5.5h（~18:00）
 - **分母修复已落地**（commit 04d584eef6）：旧 eval JSON（arm1 n=45, arm8 n=80）需重跑；其余 7 臂未 eval，修复后自然正确
 - **infra ≠ 能力**：429 期间写的空 patch 全是 infra，后续补跑即可
+- **金标清单 sha256**：`a88158d237824dfbd2fb780eabefe0fdc4c2a29862eb9fa38872b2a3e09c01ec`
 
 > 🔴 **2026-12-04 22:30 用户令（Cline 代理下发）· 「今晚必须开跑」硬时间盒（放宽到午夜）**
 > **依据（用户原话）**：「把『今晚必须开跑』钉死，时间可以从 22:50 放宽到午夜」。
