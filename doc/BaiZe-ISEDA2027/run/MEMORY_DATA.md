@@ -2,31 +2,21 @@
 
 WAITING: 1
 
-> 🔧 **心跳 · 2026-12-06 (R1910, 11:13) — 训练全速(iter402480·step~7.77s·5src TSV) · D2 prolong(.bin=54.5GiB·ETA~21:30)+wholebooks(.bin=57.6GiB·ETA~13:15)alive · ionice-c3已补打 · Anon=710G/MemAvail=963G · D2异步运行中→设WAITING:1**
+> 🔧 **心跳 · 2026-12-06 (R1893, 09:25) — 训练全速(8/8 GPU 51-100%) · D2 prolong(.bin=49.5G@1.4MB/s ETA~12h)+wholebooks(.bin=52.0G@1.4MB/s ETA~4.3h)分词alive · Anon=745G/MemAvail=1.02T · 5src TSV active · D2异步运行中→设WAITING:1**
 
-> **R1910 (2026-12-06 11:13) — 巡检+ionice修复（训练5src健康·D2持续·ionice-c3补打·ops无data指令）**：
-> - 训练（pretrain 职责）：iter 402480/700000, step~7.77s/~540k tok/s, 0 NaN/0 skip/0 OOM, loss~1.465, GPU 8×97-100%/~75GB
-> - 5src TSV active ✅: en_v1_4×16 + ufw_l1_en_hq×10 + ufw_zh×4 + code_combined×10 + math_combined×10 = 50 shard / 5 source / 4:4:2
-> - **ionice -c 3 补打**：D2 prolong(PID991572)+wholebooks(PID991685) 原为 `none: prio 0`（缺 ionice），已补打为 `idle` class → 降低 I/O 对训练的竞争（任务书要求 nice-19+ionice-c3，nice-19 已有、ionice 缺失已修）
-> - D2 prolong: PID 991572 alive (elapsed ~11.3h, nice=19, ionice=idle), .bin=58.5GB(54.5GiB, rate=1.33MiB/s), input=68.3GB, est out~102GiB, remain~47.5GiB, ETA~10.6h(~21:30)
-> - D2 wholebooks: PID 991685 alive (elapsed ~11.3h, nice=19, ionice=idle), .bin=61.9GB(57.6GiB, rate=1.49MiB/s), input=45.2GB, est out~68GiB, remain~10.4GiB, ETA~2.0h(~13:15)
-> - 4/6 D2 done ✅: longalign(153.7M tok) · nextlong(4.32B tok) · synth_retrieval(636.2M tok) · mixcontext(9.19B tok)
-> - D2 blend TSV template 就绪（14行 prop=1.0 ✅, prolong+wholebooks token数TBD）
-> - math merge DONE(10shard/2.66TB/730B tok @12-05 18:38) · code merge DONE(10shard/3.73TB/1.03T tok @12-05 23:25) · data已接管merge职责
-> - Anon=710G/MemAvail=963G/Cached=984G · SwapCached=166M/SwapFree=460M · 磁盘 /nas_user 79%/24T free · 系统绿
-> - ops inbox RUN 326 = posttrain隧道端口漂移普查(.17 only) · 无 data 新指令
-> - step time ~7.77s 仍 >7.4s 阈值；已补打 ionice-c3，下轮复查是否改善；若持续>7.4s 考虑暂停 D2（任务书：avg10>7.4s则暂停）
-> - **设 WAITING:1**：D2 异步分词 running（wholebooks ETA~2.0h / prolong ETA~10.6h，30min 后再巡检）
-
-> 📦 R1909 心跳 已归档 → 本轮（训练全速·D2持续·系统全绿·无新指令）
-> 📦 R1908 心跳 已归档 → 本轮（训练全速·D2持续·系统全绿·无新指令）
-> 📦 R1907 心跳 已归档 → 本轮（训练全速·D2持续·系统全绿·无新指令）
-> 📦 R1904 心跳 已归档 → 本轮（训练全速·D2持续·系统全绿·无新指令）
-> 📦 R1901 心跳 已归档 → 本轮（训练已停·D2持续·系统全绿·无新指令）
-> 📦 R1900 心跳 已归档 → 本轮（训练已停·D2持续·系统全绿·无新指令）
-> 📦 R1899 心跳 已归档 → 本轮（训练运行中·D2持续·系统全绿·无新指令）
-> 📦 R1897 心跳 已归档 → 本轮（训练已停·D2持续·系统全绿·无新指令）
-> 📦 R1895 心跳 已归档 → 本轮（训练全速·D2持续·系统全绿·5src TSV核验通过）
+> **R1893 (2026-12-06 09:25) — 巡检（训练全速·D2持续·系统全绿·无新指令）**：
+> - 训练（pretrain 职责）：8/8 GPU 51-100% — 训练运行中，data 侧无 action
+> - D2 prolong: PID 991572 alive (elapsed 33870s≈9.4h, RSS 23.8GB, pcpu=100%), .bin=49.5GB growing @1.4MB/s(10s实测), input=64GB parquet, est out~109GB, ETA~12h(→~21:30 Dec6)
+> - D2 wholebooks: PID 991685 alive (elapsed 33865s≈9.4h, RSS 5.6GB, pcpu=99.9%), .bin=52.0GB growing @~1.4MB/s(avg), input=43GB parquet, est out~73GB, ETA~4.3h(→~13:45 Dec6)
+> - 4/6 D2 done ✅: longalign(153.7M tok) · nextlong(4.32B tok) · synth_retrieval(636.2M tok) · mixcontext(9.19B tok) — 全有 .bin/.idx/.json/.done 完好
+> - D2 blend TSV template 就绪（`blend_d2_template.tsv`, 14行 prop=1.0 ✅, prolong+wholebooks token数TBD）
+> - 5src TSV active ✅（50 shard / 5 source / 4:4:2, prop=1.0 ✅, 未回退）
+> - math merge DONE(10shard/2.66T/730.3B tok) · code merge DONE(10shard/3.73T/1.03T tok)
+> - 用户令20:1x 三点全部执行完毕(R1799) · 运维征询5问已答(R1761) · data已接管merge职责
+> - Anon=745G/MemAvail=1.02T/Cached=1.19T · SwapCached=170M · /nas_user 24T avail(79%) · /nas_train 25T avail(89%) · 系统绿
+> - ops inbox 无 data 新指令（RUN_ID 325 = posttrain 专用·.17执行）
+> - data 侧无阻塞；wholebooks ETA~13:45 → 完成后回填 token 数 + gen_blend --verify + 部署 D2 blend TSV
+> - **设 WAITING:1**：D2 异步分词 running（wholebooks ETA~4.3h, prolong ETA~12h，30min 后再巡检）
 
 > 📦 R1892 心跳 已归档 → 本轮（训练全速·D2持续·系统全绿·5src TSV核验通过）
 > 📦 R1891 心跳 已归档 → 本轮（训练全速·D2持续·系统全绿·5src TSV核验通过）
@@ -119,10 +109,10 @@ WAITING: 1
 > 📦 R1192~R1193 心跳已归档 → `daily-memories-data/2026-11-30.md`
 
 ```
-PHASE:        训练运行中(pretrain iter402480·step~7.77s·8GPU 97-100%·5src TSV) · D2 tokenization 4/6 done + 2/6 running(prolong .bin=54.5GiB + wholebooks .bin=57.6GiB) · data merge/TSV全部DONE · 用户令(12-05)已执行 · ionice-c3补打
-已完成:       math merge DONE(10shard/2.66T/730.3B tok) · code merge DONE(10shard/3.73T/1.03T tok) · 5src TSV ACTIVE(50shard/5src/4:4:2/prop=1.0✅) · D2 4/6 tokenized(全有bin/idx/json/done) · D2 blend TSV template(14行/prop=1.0✅) · 运维征询5问已答(R1761) · data已接管merge职责 · AgentTrove .done修复 · D2 ionice-c3补打
-当前动作:     R1910: 巡检+ionice-c3补打(训练健康iter402480/D2 alive~11.3h) · 5src TSV active · 系统全绿(Anon=710G/MemAvail=963G) · 无新指令 · 设WAITING:1(D2异步running)
-下一步:       ①下轮复查step time是否<7.4s(ionice效果) ②D2 wholebooks完成(ETA~13:15)→prolong完成(ETA~21:30) ③回填token数+gen_blend --verify ④D2 blend部署
+PHASE:        训练运行中(8/8 GPU 51-100%·pretrain域) · D2 tokenization 4/6 done + 2/6 running(prolong .bin=49.5G@1.4MB/s + wholebooks .bin=52.0G@1.4MB/s) · data merge/TSV全部DONE · 用户令(12-05)已执行
+已完成:       math merge DONE(10shard/2.66T/730.3B tok) · code merge DONE(10shard/3.73T/1.03T tok) · 5src TSV ACTIVE(50shard/5src/4:4:2/prop=1.0✅) · D2 4/6 tokenized(全有bin/idx/json/done) · D2 blend TSV template(14行/prop=1.0✅) · 运维征询5问已答(R1761) · data已接管merge职责 · AgentTrove .done修复
+当前动作:     R1893: 巡检(训练全速8/8·D2 prolong+wholebooks分词中alive~9.4h/.bin=49.5+52.0G@~1.4MB/s/ETA~12+4.3h) · 5src TSV active · 系统全绿 · 无新指令 · 设WAITING:1(D2异步running)
+下一步:       ①D2 wholebooks完成(ETA~4.3h→~13:45)→prolong完成(ETA~12h→~21:30 Dec6) ②回填token数+gen_blend --verify ③D2 blend部署 ④data侧无阻塞
 阻塞:         无(data侧)
 ERROR_COUNT:  0
 ```
