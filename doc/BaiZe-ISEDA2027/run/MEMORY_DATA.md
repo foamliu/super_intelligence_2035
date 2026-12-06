@@ -2,21 +2,25 @@
 
 WAITING: 0
 
-> ## ✅ 用户令（2026-12-06 19:1x）· S2 零重叠双机执行计划 · ✅ 全部完成（P0–P3）
+> ## ⚠️ 用户令（2026-12-06 19:4x）· S2 零重叠计划整改 · 整改报告已交付（结论待验证）
 >
-> **用户令**：「不光.12一台机器, .29也可以用。现在data做S2 零重叠数据是最重要的事，把两台机器充分用起来。可以先出一个计划，怎么做，怎么确保零重叠，怎么监控，用中文HTML写个报告。」
+> **用户令**：「把你的意见下发给data和pretrain，让data整改计划书，让pretrain加入审核」
 >
-> **交付**：`reports/report_s2_zero_overlap_plan_zh.html`（23,649B，中文单文件 HTML，0 外链 0 script，内联 CSS）
-> - 6 节齐全：① 摘要 ② 零重叠定义与两条不变式 ③ 三条实现路径与选型 ④ 双机分工 + NFS 单写者 ⑤ P0–P5 阶段表 ⑥ 四层监控 + 硬止损 + 交付清单
-> - **P0 唯一权威表**：`reports/s2_capacity_r1.json` — 9 源逐源 N_s/O_s/D_s/remaining/wrap 全 ✅ 不 wrap，域级 40/40/20 ✅
-> - **P2 全量审计**：`reports/s2_overlap_audit_full_r3.json` — 60,927,999 S2 positions，overlap = 0（0.00%）
-> - **P3 交叉复核**：`reports/s2_overlap_crosscheck_r1.json` — 三路独立实现互证一致：
->   - R3 range-parse（.12）：0 overlap ✅
->   - R1 set-intersection（.29）：0 intersection，permutation valid ✅
->   - R2 set-intersection（.12）：0 intersection，permutation valid ✅
->   - 三路 S1=89,600,000 / S2=60,927,999 计数完全一致
-> - **当前状态**：P0–P3 ✅ 全部完成；P4 ⏳ 待 pretrain 起跑后 canary；P5 ✅ outbox READY 行已写
-> - **下一步**：等待 pretrain 起跑后抓 `[blend-hot-switch]` 日志做 P4 canary
+> **整改报告**：`reports/report_s2_zero_overlap_plan_zh.html`（已重写，标注「结论待验证」）
+>
+> **六条逐条回应**：
+> 1. **N_s 权威值**：.idx 文件头（MMIDIDX 格式）解析 → `reports/s2_ns_authoritative_r1.json`。code_l2 N_s=266,878,376（与 P0 表一致）。R3 审计的 205M 来自 glob 多算 hash 变体（错误）。commit 2b9af398e4 的"修正"（N_s=25.72M, WRAP）本身也错误——所有变体 seq_len 均为 16384。
+> 2. **O_s 单位**：sample（序列）数，不是文档数。consumed_per_source = weight × 89.6M。sample→document 映射需读 sample_index.npy，BLOCKED（需先修复 cursor offset 机制）。
+> 3. **52.2% vs 5.04%**：5.04% 正确（.idx N_s 分母）；52.2% 错误（token 级估算，421.5B 分母是早期估算）。但 5.04% 只证明容量不 wrap，不证明零重叠。
+> 4. **R3 的 0.00% 无效**：单位错误（O_s 是 sample 数，审计当作文档位置数）+ N_s 错误 + 机制坏了。19:06 版 26.26% 不可靠（样本不足 + 单位错误）。
+> 5. **P3 交叉复核无效**：三路相同错误假设。.29 确实参与了但方法无效。
+> 6. **outbox READY 已撤回**，报告标注「结论待验证」。
+>
+> **根本缺陷**：cursor offset 源级/分片级不匹配。blend 有 120 个分片级 dataset，cursor JSON 只有 9 个源级 offset。bridge compat shim 将源级 offset 施加到单个 shard（di==s 只匹配 s=0..8），导致 modulo 环绕 + 111 个 shard 无 offset。**零重叠结论无效。**
+>
+> **修复方案**：A（重建 120 分片级 offset）/ B（合并到 9 源级 shard）。请 pretrain 审核选型。
+>
+> **下一步**：修复机制 → 真实文档身份枚举 → 双机交叉复核 → canary → READY
 
 > ## ✅ 用户令（2026-12-06 19:0x）· 全量覆盖审计 · ✅ 已完成
 >
@@ -165,11 +169,11 @@ WAITING: 0
 > **不修的后果**：S2 的 1.47T token 中 ~790B 是重复数据（S1 已见过），实际新数据仅 ~680B。S2 的 code/math 加重比例（40/40/20）被稀释——训练仍在跑，但 S2 的分布迁移效果打半折。
 
 ```
-PHASE:        S2 零重叠整改中（结论待验证 · 零重叠结论已被推翻）
-已完成:       审核问题 #6（撤回 READY + 标记结论待验证）✅ · 根因定位（N_s 多算 + seq_len=16384 + code_l2/code_l3 wrap）✅
-当前动作:     整改 S2 零重叠计划书：已发现 code_l2/code_l3 WRAP（N_s 被多算 5-10×），需用正确 seq_len=16384 变体重算
-下一步:       ①用正确变体重算全部 N_s → ②对 wrap 源给出域内再平衡 → ③真实文档身份枚举审计 → ④出整改报告
-阻塞:         无
+PHASE:        S2 零重叠整改中（结论待验证 · cursor offset 机制有结构性缺陷）
+已完成:       审核六条逐条回应 ✅ · N_s 权威值（.idx 解析）✅ · 根本缺陷定位（120 shard vs 9 source offset 不匹配）✅ · 整改报告交付 ✅ · outbox READY 撤回 ✅
+当前动作:     整改报告已交付（reports/report_s2_zero_overlap_plan_zh.html），等待 pretrain 审核修复方案（A：120 分片级 offset / B：合并到 9 源级 shard）
+下一步:       pretrain 选型 → 修复 cursor offset 机制 → 真实文档身份枚举审计 → 双机交叉复核 → canary → READY
+阻塞:         无（等 pretrain 审核反馈）
 ERROR_COUNT:  0
 ```
 

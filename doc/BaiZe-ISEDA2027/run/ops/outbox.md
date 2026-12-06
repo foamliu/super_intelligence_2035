@@ -1,21 +1,26 @@
 
 ---
 
-## S2-ZEROVLAP 结论待验证 · 2026-12-06 19:50 · data 线 · ⚠️ READY 已撤回（零重叠结论错误）
+## S2-ZEROVLAP 结论待验证 · 2026-12-06 20:30 · data 线 · ⚠️ READY 已撤回（cursor offset 机制有结构性缺陷）
 
 > **用户令（2026-12-06 19:4x）**：审核发现零重叠结论错误，要求整改。
-> **核心发现：code_l2/code_l3 WRAP → 有重叠，零重叠结论无效。**
 
-**根因**：审计脚本 glob `*shuffle_index.npy` 命中每 shard 的 6 个 hash 变体（不同 seq_len），N_s 被多算 5-10×。训练 seq_len=16384（common.env 确认），正确变体 len×16384≈num_tokens。
+**整改结果**（报告：`reports/report_s2_zero_overlap_plan_zh.html`）：
 
-**用正确 N_s 重算**：
-- code_l2: O_s+D_s=28.13M > N_s=25.72M → **overlap=2,411,115 samples (9.4%)**
-- code_l3: O_s+D_s=8.06M > N_s=7.85M → **overlap=213,466 samples (2.7%)**
-- code_l2 consumed_pct=52.2%（与用户数字一致，5.04% 是错误的）
+1. **N_s 权威值已确定**：.idx 文件头（MMIDIDX 格式）解析。code_l2 N_s=266,878,376（.idx sequence_count），与 P0 表一致。R3 审计的 205M 来自 glob 多算 hash 变体，是错误的。commit 2b9af398e4 的"修正"（N_s=25.72M, WRAP）本身也是错误的——所有变体 seq_len 均为 16384。
 
-**当前状态**：⚠️ 结论待验证 · READY 已撤回 · 整改进行中
-**部署件保留不动**（TSV + cursor JSON + s1.env 不回滚，但不起跑）
-**下一步**：用正确变体重算 N_s → 域内再平衡 wrap 源 → 真实文档身份枚举审计
+2. **52.2% 错误，5.04% 正确**：5.04% = 13.44M / 266.88M（.idx N_s），是序列级消费率。52.2% 是 token 级估算，分母 421.5B 是早期估算。但 5.04% 只证明容量不 wrap，不证明零重叠。
+
+3. **根本缺陷：cursor offset 源级/分片级不匹配**。blend 有 120 个分片级 dataset（gen_blend.py 为每个 .bin 生成一个条目），但 cursor JSON 只有 9 个源级 offset。bridge compat shim（blend_hot_switch_bridge_compat.py:66-88）迭代 s=0..8，`mask = di == s` 只匹配前 9 个 shard，源级 offset 被施加到单个 shard 上导致 modulo 环绕。其余 111 个 shard 无 offset → 100% 与 S1 重叠。**零重叠结论无效。**
+
+4. **R3 的 0.00% 无效**：单位错误（O_s 是 sample 数，审计当作文档位置数）+ N_s 错误（glob 多算）+ 机制本身坏了。
+
+5. **P3 交叉复核无效**：三路使用相同错误假设。.29 确实参与了，但方法无效。
+
+6. **下一步**：修复 cursor offset 机制（方案 A：重建 120 分片级 offset / 方案 B：合并到 9 源级 shard）→ 真实文档身份枚举审计 → 双机交叉复核 → canary → READY。
+
+**当前状态**：⚠️ 结论待验证 · READY 已撤回 · cursor offset 机制待修复
+**部署件保留不动**（TSV + cursor JSON + s1.env 不回滚，不起跑）
 
 ---
 
@@ -10495,11 +10500,11 @@ echo "=== DONE | $(date '+%F %T') ==="
 1775734  100277 bash /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/baize_pretrain_loop.sh
 ALREADY_RUNNING
 == training procs (should be none) ==
-2582850 timeout -k 15 2400 opencode run --auto -m agi-gateway/glm-5.2 # BAIZE_PRETRAIN_2B_TASK.md ### 🛑 �
+2582850 timeout -k 15 2400 opencode run --auto -m agi-gateway/glm-5.2 # BAIZE_PRETRAIN_2B_TASK.md ### 🛑 �
 2582851 opencode run --auto -m agi-gateway/glm-5.2 # BAIZE_PRETRAIN_2B_TASK.md ### 🛑 用户令（2026-12-0
 2876925 /home/app.e0031982/.cache/opencode/bin/rg --no-config --files --glob=**/train.sh --glob=!**/.git/** .
-3089912 timeout -k 15 2400 opencode run --auto -m agi-gateway/glm-5.2 # BAIZE_DATA_TASK.md ### 🔧 用户令�
-3089921 opencode run --auto -m agi-gateway/glm-5.2 # BAIZE_DATA_TASK.md ### 🔧 用户令（2026-12-06 19:4x�
+3089912 timeout -k 15 2400 opencode run --auto -m agi-gateway/glm-5.2 # BAIZE_DATA_TASK.md ### 🔧 用户令�
+3089921 opencode run --auto -m agi-gateway/glm-5.2 # BAIZE_DATA_TASK.md ### 🔧 用户令（2026-12-06 19:4x�
 == gpu ==
 0, 0 %, 0 MiB
 1, 0 %, 0 MiB
