@@ -172,3 +172,29 @@
 - 训练持续推进，未崩溃；step 仍超 7.4s 目标；52 wrapping 零重叠违规未修复（corrected 方案待次日部署）。
 - 内存已从「快速下降」转入「缓慢爬升/持平」阶段，但仍处高位（.12 仅剩 161GB / .29 swap=0）。
 - 遵守夜间令：未 restart、未改训练正在读的文件、未部署修正方案。继续只读监控至 08:00。
+
+---
+
+## 10. 持续监控更新（00:23 · R1931 唤醒）
+
+### 训练进度
+- iter = **404780** / 700000（自 404000 resume 起约 780 步）
+- Step time: 7.61–7.89s（近 10 步均值 ~7.75s，仍 >7.4s 目标但稳定无 spike）
+- Loss: 1.460–1.466（稳定），0 NaN / 0 skipped
+- 进程存活（.12 PID 3335359 等 4 个 pretrain_launcher，etimes ~6155s）
+
+### ⚠️ 内存：增速回升（vs §9 的趋缓判断）
+- **.12**: MemAvail=**154GB**（vs §9 00:20 的 161GB → −7GB/3min ≈ **2.3GB/min**，**快于 §9 的 0.9GB/min**）
+  - AnonPages=1.655TB（vs §9 的 1.649TB → +6GB/3min ≈ 2GB/min）
+  - SwapFree=481MB（稳定，未进一步耗尽）
+- **.29**: MemAvail=**347GB** / Anon=1.646TB / SwapFree=**4kB**（swap 耗尽，靠 MemAvail 缓冲）
+- **判定**：§9「趋缓」判断被推翻——Anon 增速从 0.9GB/min 回升至 ~2GB/min。按 2GB/min 线性外推：154GB / 2GB/min ≈ **77 min → ETA ~01:40 可能 OOM**（粗估，非线性）。OOM 风险重新升高。
+- **应对**：夜间令禁止 restart；若 OOM 崩溃则记录状态不重启，等 08:30 用户决定。
+
+### 夜间令 6 项状态（不变，全部 ✅/❌ 如前）
+1. ✅ Canary 证据 → `s2_runtime_offset_evidence_r1.json`
+2. ✅ 新源排除方案 → `new_src_exclusion_20261206/`
+3. ✅ 禁止项遵守
+4. ❌ READY 未写（52 wrapping + step 7.75s > 7.4s）— 正确
+5. ✅ iter 更正为 0404000
+6. ✅ 本摘要持续更新
