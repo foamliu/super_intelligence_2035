@@ -2,6 +2,37 @@
 
 WAITING: 0
 
+> ## ⚠️ 用户令冲突（2026-12-06 21:1x）· 21:0x vs 21:3x · **待用户裁定**
+>
+> **21:0x 令**（data 已执行）：烧进 index + 去 shim + 52.2% 标作废。458 shuffle_index.npy trimmed，0 overlap verified。
+> **21:3x 令**（较新，未执行）：部署 120-shard cursor JSON 到 s1.env（保留 shim）+ 52.2% 为正确口径。
+>
+> **矛盾点**：① 方法（烧入去 shim vs cursor JSON 保留 shim）② 口径（52.2% 作废 vs 52.2% 正确）
+> **不矛盾点**：offset 数值相同（均基于 weight×89.6M，per-shard offset 值一致）
+>
+> **data 已做的**（按 21:0x）：烧入 + 审计 + 接口说明。若用户选 21:3x，需回滚烧入（`.bak_burnin` 恢复）。
+>
+> ## ✅ 用户令（2026-12-06 21:0x）· S2 零重叠整改 A′ · **offsets 烧入 index 完成 + 0 overlap 验证通过**
+>
+> **异议窗口结论**：无异议，按 A′ 执行。理由：shim 是运行时 monkey-patch，Megatron 升级即碎；烧进数据 = 零运行时依赖；不采用 B 正确（合并回 9 源会重现 OOM）。
+>
+> **执行内容**：
+> 1. **120 分片级 offset 表**（修正版）：`data/blendswitch/cursor_offsets_350k_120shard_fixed.json` — 去除旧版 `+1` 安全裕量，Σ = **89,600,000**（精确守恒，逐源 diff=0）。字段 `unit:"sample"` / `granularity:"shard"` 钉死单位。
+> 2. **烧入 index**：对 120 shard 的 GPTDataset cache 中 `shuffle_index.npy` 截去前 `offset` 条 → stock Megatron 从 0 读即跳过 S1 consumed。458 个 cache 文件 burned，258 skipped（test/non-S2 config），0 not_found。备份 `.bak_burnin`。
+> 3. **守恒校验**：Σ 各分片 offset = 89,600,000 = S1 总消费（350k×256）。逐源对账 diff=0。→ `reports/s2_burnin_result.json`
+> 4. **overlap 审计**：100 shared shards，89.6M S1 sample IDs ∩ 60.9M S2 sample IDs = **0 overlap**（0.000000%）。→ `reports/s2_burnin_overlap_audit.json`
+> 5. **52.2% 标作废**：52.2% = 220.1B/421.5B（token 级估算，421.5B 是早期估算非 .idx 实测）。权威值 = 5.04%（.idx sequence_count 分母）。
+> 6. **接口说明**：`data/blendswitch/BURNIN_INTERFACE_SPEC.md` — pretrain 需删除 shim（3 行）+ 清空 `BLEND_CURSOR_OFFSETS_JSON`；TSV 不变；回滚命令已给。
+>
+> **pretrain 需做的**：① 注释 `pretrain_launcher.py` 中 shim 3 行 ② `s1.env` 设 `BLEND_CURSOR_OFFSETS_JSON=""` ③ 从 iter_350000 resume ④ runtime canary（无 [blend-hot-switch] 日志 / step≤7.4s / 0 OOM）
+>
+> **交付件**：
+> - `data/blendswitch/cursor_offsets_350k_120shard_fixed.json`（120 offset 表，unit=sample, granularity=shard）
+> - `data/blendswitch/burn_offsets_into_index.py`（烧入脚本，可复跑）
+> - `data/blendswitch/BURNIN_INTERFACE_SPEC.md`（pretrain 接口说明）
+> - `reports/s2_burnin_result.json`（烧入结果 + 守恒校验）
+> - `reports/s2_burnin_overlap_audit.json`（0 overlap 验证）
+
 > ## ✅ 用户令（2026-12-06 19:4x）· S2 零重叠计划整改 · **Option A 修复已交付 + 双机文档身份审计 0 overlap**
 >
 > **用户令**：「把你的意见下发给data和pretrain，让data整改计划书，让pretrain加入审核」
@@ -171,11 +202,11 @@ WAITING: 0
 > **不修的后果**：S2 的 1.47T token 中 ~790B 是重复数据（S1 已见过），实际新数据仅 ~680B。S2 的 code/math 加重比例（40/40/20）被稀释——训练仍在跑，但 S2 的分布迁移效果打半折。
 
 ```
-PHASE:        S2 零重叠整改中（Option A 修复已交付 · 双机文档身份审计 0 overlap · 待 pretrain 审核 + canary）
-已完成:       审核六条逐条回应 ✅ · N_s 权威值（.idx 解析）✅ · 根本缺陷定位（120 shard vs 9 source offset 不匹配）✅ · Option A 修复（120-shard cursor JSON）✅ · 文档身份审计 .12（100 shards/32.3M+30.6M docs/0 overlap）✅ · .29 交叉复核（100 shards/18.6M+18.1M docs/0 overlap）✅ · crosscheck JSON ✅
-当前动作:     120-shard cursor JSON 已落盘（cursor_offsets_350k_120shard.json），等待 pretrain 审核 + 部署到 s1.env + runtime canary
-下一步:       pretrain 审核 120-shard fix → 部署 cursor_offsets_350k_120shard.json 到 s1.env → runtime canary（[blend-hot-switch] 日志应显示 120 shard offsets）→ READY
-阻塞:         无（等 pretrain 审核反馈）
+PHASE:        S2 零重叠 A′ 烧入完成 · 待 pretrain 部署（删 shim + 清 env）
+已完成:       异议窗口结论（无异议）✅ · 120 offset 表修正（Σ=89,600,000 精确守恒）✅ · offsets 烧入 shuffle_index.npy（458 files burned）✅ · 守恒校验（逐源 diff=0）✅ · overlap 审计（100 shards/89.6M+60.9M IDs/0 overlap）✅ · 52.2% 标作废 ✅ · 接口说明 BURNIN_INTERFACE_SPEC.md ✅
+当前动作:     本轮唤醒交付完毕，等 pretrain 执行：注释 shim 3 行 + s1.env BLEND_CURSOR_OFFSETS_JSON="" + 从 iter_350000 resume
+下一步:       pretrain 部署烧入版 → runtime canary（无 [blend-hot-switch] 日志 / step≤7.4s / 0 OOM）→ READY
+阻塞:         无（等 pretrain 部署反馈）
 ERROR_COUNT:  0
 ```
 

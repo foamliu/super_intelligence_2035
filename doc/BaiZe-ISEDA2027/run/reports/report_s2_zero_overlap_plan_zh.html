@@ -30,6 +30,20 @@ li{margin:3px 0}
 </style>
 </head>
 <body>
+<div style="background:#d4edda;border:2px solid #28a745;padding:15px;margin:10px;border-radius:5px;">
+<h2 style="margin-top:0;color:#155724;">✅ A′ 烧入完成（2026-12-06 21:1x）</h2>
+<p><b>状态</b>：offsets 已烧入 shuffle_index.npy，shim 不再需要。待 pretrain 部署。</p>
+<table style="border-collapse:collapse;margin:5px 0;">
+<tr style="background:#28a745;color:white;"><th style="padding:5px;border:1px solid #ddd;">检查项</th><th style="padding:5px;border:1px solid #ddd;">结果</th></tr>
+<tr><td style="padding:5px;border:1px solid #ddd;">Σ 120 分片 offset</td><td style="padding:5px;border:1px solid #ddd;">89,600,000（精确守恒，逐源 diff=0）</td></tr>
+<tr><td style="padding:5px;border:1px solid #ddd;">烧入文件数</td><td style="padding:5px;border:1px solid #ddd;">458 burned / 258 skipped / 0 not_found</td></tr>
+<tr><td style="padding:5px;border:1px solid #ddd;">overlap 审计</td><td style="padding:5px;border:1px solid #ddd;">0 overlap（100 shards / 89.6M S1 IDs / 60.9M S2 IDs）</td></tr>
+<tr><td style="padding:5px;border:1px solid #ddd;">52.2% 结论</td><td style="padding:5px;border:1px solid #ddd;color:red;">作废（token 级估算，分母 421.5B 是早期估算非 .idx 实测）</td></tr>
+<tr><td style="padding:5px;border:1px solid #ddd;">接口说明</td><td style="padding:5px;border:1px solid #ddd;">data/blendswitch/BURNIN_INTERFACE_SPEC.md</td></tr>
+</table>
+<p><b>pretrain 需做</b>：注释 shim 3 行 + s1.env BLEND_CURSOR_OFFSETS_JSON="" + 从 iter_350000 resume</p>
+</div>
+
 
 <h1>S2 零重叠数据 · 双机执行计划</h1>
 <div class="warn" style="border-width:3px;padding:16px;margin-bottom:20px">

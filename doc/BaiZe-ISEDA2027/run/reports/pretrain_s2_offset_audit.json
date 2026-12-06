@@ -1,6 +1,6 @@
 {
   "audit_type": "pretrain_s2_offset_audit",
-  "timestamp": "2026-12-06 20:32:37",
+  "timestamp": "2026-12-06 20:57:16",
   "method": "exact C++ Bresenham (build_blending_indices)",
   "helpers_source": "/nas_train/app.e0031982/code/BaiZe-ISEDA2027/Xmodel-2.5-code",
   "config": {

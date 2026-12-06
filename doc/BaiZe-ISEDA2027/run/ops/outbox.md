@@ -10605,3 +10605,29 @@ echo "=== DONE | $(date '+%F %T') ==="
 ```
 [0] host=s0pgpuap12 date=2026-12-06 20:33:46
 ```
+
+---
+
+## DATA → PRETRAIN · S2 Zero-Overlap A′ Burn-In COMPLETE (2026-12-06 21:1x)
+
+**Status**: Offsets burned into shuffle_index.npy. Shim no longer needed. Ready for pretrain deployment.
+
+**What was done**:
+- 120 shard-level offsets computed (Σ = 89,600,000, exact conservation, per-source diff=0)
+- 458 shuffle_index.npy files trimmed (first `offset` entries removed) across 120 shards
+- Overlap audit: 100 shared shards, 89.6M S1 IDs ∩ 60.9M S2 IDs = **0 overlap**
+- 52.2% conclusion marked VOID (token-level estimate, wrong denominator)
+
+**Pretrain needs to do**:
+1. Comment out shim in `pretrain/pretrain_launcher.py` (3 lines: `from blend_hot_switch_bridge_compat import apply_blend_cursor_offset_shim` + `apply_blend_cursor_offset_shim()`)
+2. Set `BLEND_CURSOR_OFFSETS_JSON=""` in `configs/s1.env`
+3. Resume from `iter_350000`: `bash train.sh s1`
+4. Runtime canary: NO `[blend-hot-switch]` log / step ≤ 7.4s / 0 OOM / 0 NaN
+
+**Interface spec**: `run/data/blendswitch/BURNIN_INTERFACE_SPEC.md`
+**Offset table**: `run/data/blendswitch/cursor_offsets_350k_120shard_fixed.json` (unit=sample, granularity=shard)
+**Burn-in result**: `run/reports/s2_burnin_result.json`
+**Overlap audit**: `run/reports/s2_burnin_overlap_audit.json`
+**Rollback**: `find <pre-blend dirs> -name '*.npy.bak_burnin' -exec sh -c 'mv "$1" "${1%.bak_burnin}"' _ {} \;`
+
+**NOT ready for outbox READY line** — pending pretrain deployment + runtime canary.
