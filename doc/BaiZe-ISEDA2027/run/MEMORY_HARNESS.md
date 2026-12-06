@@ -11,16 +11,16 @@ WAITING: 0
 ### 9×100 run2 状态（00:50 · wake612 巡检）
 
 - **9 runner 全活**（ppid=1 setsid 孤儿进程，etimes ~15200s≈4.2h）· 全部 --ids-file ablation_set_100.txt
-- **API 100% 429**：上游网关 per-key 限流，gw_proxy 5 次重试全失败 → 所有新 case 返回 infra(patch=0B wall~126s)
+- **API 间歇恢复**：~50% 成功率（每臂每~10min 产出 1 非空 + 1 空 patch）· gw_proxy 5 次重试中部分成功
 - **is_predicted 修复**（wake612）：旧代码 `bool(preds)` 对空 patch 返回 True → 跳过 429 失败 case。
   修复为 `bool(preds[0].get("model_patch","").strip())` → 仅跳过非空 patch，空 patch case 会被补跑。
   **同时删除 43 个空 patch prediction**（来自 429/kill 导致的 infra 失败），确保 runner 重启后补跑。
-- **非空 patch pred**：arm0=7 · arm1=8 · arm2=11 · arm3=10 · arm4=8 · arm5=10 · arm6=10 · arm7=10 · arm8=38（共 **112/900**）
+- **非空 patch pred**：arm0=7 · arm1=8 · arm2=11 · arm3=10 · arm4=8 · arm5=10 · arm6=10 · arm7=10 · arm8=38（共 **120/900**，较上次 +8）
 - **token 采集验证✅**（wake611 数据）：121/131 preds 含 `usage` 字段 · 总 **488.6M tok** / 20,569 API calls
 - **9 per-arm gw_proxy(9100-9108) 全 listening** ✅
 - ablation_set_100.txt sha256=a88158d2…09c01ec · 100 ids ✅
 - **问题**：runner 用旧 is_predicted 代码运行中 → 新写空 patch pred 仍会被 skip（下次重启才用新代码）
-- **计划**：等 API 恢复 → 重启 9 runner（用新 is_predicted）→ 补跑所有空 patch case → eval → 报告
+- **计划**：让 runner 继续跑（API 间歇恢复 ~50%）→ 跑完 100 case 自然退出 → 重启（新 is_predicted）→ 补跑空 patch case → eval → 报告
 - 下一步：监控 429 恢复 · runner 跑完 100 case 自然退出后重启
 
 > 📦 run1 根因分析（wake574-575，已修复，归档备查）：
