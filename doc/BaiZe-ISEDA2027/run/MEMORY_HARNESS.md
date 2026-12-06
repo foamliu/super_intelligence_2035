@@ -2,29 +2,29 @@
 
 WAITING: 0
 
-## 9 arms · 6臂已满100/3臂补跑中 · in100set=887/900 · wake565 17:33
+## 9 arms · 6臂已满100/3臂补跑中 · in100set=888/900 · wake565 17:39
 
-**覆盖矩阵（金标100 × 9臂，17:33 实测）**：
-| arm | in100set | files | runner | 状态 |
+**覆盖矩阵（金标100 × 9臂，17:39 实测）**：
+| arm | in100set | nonempty | runner | 状态 |
 |:--|:--:|:--:|:--|:--|
-| 0 | 100 | 101 | done | ✅ |
-| 1 | 95 | 96 | 3013437(alive) | 🔄缺5 |
-| 2 | 97 | 97 | 911193(alive) | 🔄缺3 |
-| 3 | 95 | 95 | 922787(alive) | 🔄缺5 |
-| 4 | 100 | 101 | done | ✅ |
-| 5 | 100 | 101 | done | ✅ |
-| 6 | 100 | 101 | done | ✅ |
-| 7 | 100 | 101 | done | ✅ |
-| 8 | 100 | 101 | done | ✅ |
+| 0 | 100 | 86 | done | ✅ |
+| 1 | 95 | 81 | 2769889(alive) sympy-12419@13min | 🔄缺5 |
+| 2 | 98 | 82 | 3535424(alive) sympy-13031@2min | 🔄缺2 |
+| 3 | 95 | 76 | 1644007(alive) sympy-12419@28min(near timeout) | 🔄缺5 |
+| 4 | 100 | 97 | done | ✅ |
+| 5 | 100 | 81 | done | ✅ |
+| 6 | 100 | 88 | done | ✅ |
+| 7 | 100 | 85 | done | ✅ |
+| 8 | 100 | 97 | done | ✅ |
 
-- **in100set = 887/900**（17:33 实测）；6 臂已达 100；3 臂(1,2,3)缺 13 case，3 runner 全活（arm1 PID3013437 running sympy-12419@6min / arm2 PID911193 running sympy-12489@47s / arm3 PID922787 running sympy-12419@22min near 30min timeout）
-- **缺失 ID**：arm1缺5(sympy-12419/12481/12489/13031·django-11740) · arm2缺3(sympy-12489/13031·django-11740) · arm3缺5(sympy-12419/12481/12489/13031·django-11740)；sympy 题 ~1800s/case(超时边界)
-- **kill stray arm5**：发现 arm5 孤儿进程 PID3323387（14:10 dup清理时 runner 被杀但子进程存活·1538s·psf__requests-1724 已有 prediction）→ kill -9 3323387+3323390 → 释放 API quota
+- **in100set = 888/900**（17:39 实测）；6 臂已达 100；3 臂(1,2,3)缺 12 case，3 runner 全活
+- **缺失 ID**：arm1缺5(sympy-12419/12481/12489/13031·django-11740) · arm2缺2(sympy-13031[running]·django-11740) · arm3缺5(sympy-12419/12481/12489/13031·django-11740)；sympy 题 ~1800s/case(超时边界)
+- **gw_proxy:9100** UP（LISTEN 127.0.0.1:9100 pid=2902792）；status 脚本误报 DOWN（grep pattern 问题，不影响实际转发）
 - **无重复 runner**（3 个 runner，无 dup）；dup 守卫已落地（`launch_ablation_9way.sh` L160-166 pgrep）
 - **sha256(ablation_set_100) = a88158d2…09c01ec** · **分母修复 commit 04d584eef6**（merge/eval/parse 不过滤空 patch→n=100/arm）
 - **429**：9100.log 上游 per-key 限流 ~8.7%·非自拥塞；arms 仍推进
 - **系统健康**：load 24.8/224✅ · mem avail 1189G✅ · harness 进程 CPU max 13.6% · 无失控
-- **ETA**：3 臂缺 13 case，sympy ~20-30min/case（serial）→ ~2-3h → ~19:30-20:30
+- **ETA**：3 臂缺 12 case，sympy ~20-30min/case（serial）→ ~2h → ~19:30-20:00
 - **下一步**：① 等 arm1/2/3 补满 100 → ② 9臂 merge+eval(分母=100) → ③ 出 9×100 ablation 报告
 
 ## ❓ 用户询问 2026-12-06 11:0x · 「不是 9 配置 900 吗，怎么分母变成 800 了」· ✅ 已修复
