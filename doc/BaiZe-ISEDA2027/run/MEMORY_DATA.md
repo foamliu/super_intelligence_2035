@@ -1,15 +1,60 @@
 # MEMORY_DATA.md — BaiZe 正式训练数据准备 · 运行时状态
 
-WAITING: 1
+WAITING: 0
 
-> 🔧 **心跳 · 2026-12-06 (R1915, 12:32) — 回答用户Q3「该相信谁」·D2持续·训练全速·系统全绿→设WAITING:1**
+> 🔧 **心跳 · 2026-12-06 (R1916, 12:50) — 回答用户Q4「高重叠就别干了」·给出修复方案·D2持续·训练即将停(torch2.8重建)→设WAITING:0**
+
+> ## ❓ 用户询问回答 · 2026-12-06 12:4x — 「如果 s1s2 高比例重叠，那我训练个屁，干脆别干了」
+>
+> **一句话：53.7% 重叠是真的，但能修，而且现在正是修的时机（训练因 torch2.8 重建即将停止）。不修 = S2 一半白训；修了 = 损失 ~52k 步重跑（~4.5 天），换 S2 零重叠。**
+>
+> ### 事实确认（已验证，非估算）
+>
+> | 类别 | S2 权重 | 重叠率 | 加权贡献 | 机制 |
+> |:--|:--|:--|:--|:--|
+> | Web (en_v1_4+ufw_l1_en_hq+ufw_zh) | 40% | **100%** | +40.0pp | 同 key 同 shuffle，S2 从 position 0 读（cursor offsets 从未应用），S1 已消费 > S2 将消费 → 全部重读 |
+> | Code (code_combined) | 40% | **27.2%** | +10.9pp | merged 新 key → 新 shuffle → S1 消费过的 code_l2(52.2%)+code_l3(45.7%) 文档随机分布在新 shuffle 中 |
+> | Math (math_combined) | 20% | **14.1%** | +2.8pp | 同上，math_l1(44.6%)+math_l3(37.7%) |
+> | **合计** | 100% | — | **53.7%** | |
+>
+> **根因**（两个独立失败叠加）：
+> 1. **cursor offsets 从未在生产中应用**：`BLEND_CURSOR_OFFSETS_JSON=""`（空），所有 env 文件均无赋值，`train.sh:292` 默认空 = no-op。即使 12src 也有 100% web 重叠。
+> 2. **merge 破坏了 key 匹配**：12src→5src 时 code_combined/math_combined 是新 key，无法匹配 S1 的 code_l2/code_l3/math_l1/math_l3 → cursor mapping 不可能。
+>
+> **证据链**：`blend_s1_preblend.tsv`(7src, S1 keys) · `blend_s2_preblend.tsv`(5src, code_combined+math_combined) · `cursor_offsets_350k.json`(12src keys, 不含 combined) · `s1.env`(无 BLEND_CURSOR_OFFSETS_JSON) · `common.env`(无) · `s2.env`(无) · `train.sh:292`(${BLEND_CURSOR_OFFSETS_JSON:-} 默认空)
+>
+> ### 能不能修？能。三个选项：
+>
+> | 选项 | 做什么 | 重叠降到 | 代价 | OOM 风险 |
+> |:--|:--|:--|:--|:--|
+> | **A·仅修 Web** | 设置 `BLEND_CURSOR_OFFSETS_JSON=cursor_offsets_350k.json`（3 web 源 key 匹配）| 53.7%→**13.7%** | 几分钟配 env，从 350k 重跑 52k 步(~4.5天) | 无（5src 不变） |
+> | **B·全修（排除法）** | A + 对 code/math 在 merge 前删除 S1 已消费文档 → merged 只含未见文档 | 53.7%→**~0%** | 重跑 merge(~2-4h)+重部署 TSV+从 350k 重跑 52k 步 | 无（5src 不变） |
+> | **C·全修（un-merge）** | A + 拆回 code_l2/code_l3/math_l1/math_l3 独立源 + cursor offsets | 53.7%→**~0%** | 改 TSV 回 7-8src，从 350k 重跑 52k 步 | **有**（回到 OOM 问题） |
+>
+> ### 推荐：选项 B（排除法）
+>
+> **理由**：
+> 1. 训练因 torch2.8 重建**已经在停**，从 350k 重跑 vs 从 402k 重跑只多 52k 步（~4.5 天），相对 700k 总步是 7.4%
+> 2. 保留 5src 结构 → 不回 OOM 陷阱
+> 3. merge 前排除 S1 已消费文档 → merged 源只含未见文档 → code/math 零重叠
+> 4. web 用 cursor offsets → 零重叠
+> 5. 合计 ~0% 重叠，S2 全部是新数据
+>
+> **执行步骤**（data 负责①②③，pretrain 负责④⑤）：
+> 1. 用 `cursor_offsets_350k.json` 的 `s1_consumed_per_source_original` 算出各源已消费文档数
+> 2. 对 code_l2/code_l3/math_l1/math_l3 的 .idx 文件做 document-level exclusion（跳过前 N 个 shuffle 后的文档）
+> 3. 重新 merge（只含未见文档 + 新源）→ 新 code_combined/math_combined → 部署新 5src TSV
+> 4. 设置 `BLEND_CURSOR_OFFSETS_JSON` 指向 cursor_offsets_350k.json（web 源生效）
+> 5. 从 iter_350000 resume（不是 402k）→ S2 全程零重叠
+>
+> **不修的后果**：S2 的 1.47T token 中 ~790B 是重复数据（S1 已见过），实际新数据仅 ~680B。S2 的 code/math 加重比例（40/40/20）被稀释——训练仍在跑，但 S2 的分布迁移效果打半折。
 
 ```
-PHASE:        S2 5src 训练推进 + D2 长文档分词异步
-已完成:       math merge(10shard/2.66T) · code merge(10shard/3.73T) · 5src TSV部署 · S2-S1重叠估算 · Q1/Q2/Q3三问全答
-当前动作:     回答用户Q3「之前的计划说零重叠该相信谁」+ 巡检 D2 异步分词进度
-下一步:       D2 wholebooks完成(~13:00)→回填token数→prolong完成(~19:00)→gen_blend --verify→部署 D2 blend TSV
-阻塞:         无（D2 异步 running，wholebooks ETA~0.5h, prolong ETA~6.3h）
+PHASE:        S1/S2 重叠修复方案提出 + D2 长文档分词异步
+已完成:       S2-S1重叠估算(53.7%) · Q1/Q2/Q3/Q4四问全答 · math merge · code merge · 5src TSV · D2 4/6 tokenized
+当前动作:     回答用户Q4「高重叠就别干了」+ 给出修复方案(选项B排除法) + 巡检 D2 异步分词
+下一步:       等用户裁定修复方案 → 执行 document-level exclusion + re-merge + 部署新 TSV
+阻塞:         无（等用户裁定是否修重叠；D2 异步 running）
 ERROR_COUNT:  0
 ```
 
