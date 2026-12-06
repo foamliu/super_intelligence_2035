@@ -2,23 +2,22 @@
 
 WAITING: 1
 
-> 🔧 **心跳 · 2026-12-06 (R1902, 10:12) — 训练已恢复(pretrain 8GPU alive~4min) · D2 prolong(50.2GiB)+wholebooks(53.0GiB)分词alive · Anon=240G/MemAvail=1.45T · 5src TSV active · D2异步运行中→设WAITING:1**
+> 🔧 **心跳 · 2026-12-06 (R1903, 10:17) — 训练全速(8GPU 100%) · D2 prolong(.bin=54.3GB)+wholebooks(.bin=57.3GB)分词alive · Anon=707G/MemAvail=1.06T · 5src TSV active · D2异步运行中→设WAITING:1**
 
-> **R1902 (2026-12-06 10:12) — 巡检（训练已恢复·D2持续·系统全绿·无新指令）**：
-> - 训练（pretrain 职责）：pretrain 已重启，8×GPU alive (etime~4min, RSS~33GB each)，GPU0/4/6 100%util — data 侧无 action
-> - D2 prolong: PID 991572 alive (elapsed 37046s≈10.3h, RSS 23.8GB, pcpu=100%), .bin=53.92GB(50.2GiB), input=68.3GB, est out~109GB, ~49% done, ETA~10.7h(→~21:00 Dec6)
-> - D2 wholebooks: PID 991685 alive (elapsed 37041s≈10.3h, RSS 6.1GB, pcpu=99.9%), .bin=56.89GB(53.0GiB), input=45.2GB, est out~73GB, ~78% done, ETA~2.9h(→~13:05 Dec6)
-> - 4/6 D2 done ✅: longalign(153.7M tok) · nextlong(4.32B tok) · synth_retrieval(636.2M tok) · mixcontext(9.19B tok) — 全有 .bin/.idx/.json/.done 完好
+> **R1903 (2026-12-06 10:17) — 巡检（训练全速·D2持续·系统全绿·无新指令）**：
+> - 训练（pretrain 职责）：8×GPU 全 100% util（pretrain 全速），data 侧无 action
+> - D2 prolong: PID 991572 alive (elapsed 37046s≈10.3h, RSS 23.8GB, pcpu=100%), .bin=54.33GB @1.7MB/s, input=68.3GB, est out~109GB, ~50% done, ETA~10.3h(→~20:30 Dec6)
+> - D2 wholebooks: PID 991685 alive (elapsed 10.3h, RSS 6.1GB, pcpu=99.9%), .bin=57.34GB @1.9MB/s, input=45.2GB, est out~73GB, ~78% done, ETA~2.8h(→~13:05 Dec6)
+> - 4/6 D2 done ✅: longalign(153.7M tok) · nextlong(4.32B tok) · synth_retrieval(636.2M tok) · mixcontext(9.19B tok)
 > - D2 blend TSV template 就绪（14行 prop=1.0 ✅, prolong+wholebooks token数TBD）
 > - 5src TSV active ✅（50 shard / 5 source / 4:4:2, 未回退）
-> - math merge DONE(10shard/2.66T/730.3B tok) · code merge DONE(10shard/3.73T/1.03T tok)
-> - 用户令20:1x 三点全部执行完毕(R1799) · 运维征询5问已答(R1761) · data已接管merge职责
-> - Anon=240G/MemAvail=1.45T/Cached=965G · SwapCached=170M · /nas_user 24T avail(79%) · 系统绿
-> - ops inbox 无 data 新指令（RUN_ID 325 = posttrain 专用·.17执行）
-> - research 日报 12-06 data 建议：① Muennighoff 回信——commit对齐数据 vs 通用微调数据当组合配方评估；② BNSL 可用少量配比点外推比较候选配比（研究阶段参考，当前D2阶段暂不action）
-> - data 侧无阻塞；wholebooks ETA~13:05 → 完成后回填 token 数 + gen_blend --verify + 部署 D2 blend TSV；prolong ETA~21:00 Dec6
-> - **设 WAITING:1**：D2 异步分词 running（wholebooks ETA~2.9h, prolong ETA~10.7h，30min 后再巡检）
+> - math merge DONE · code merge DONE · 用户令20:1x(R1799)+运维征询5问(R1761)已交付 · data已接管merge职责
+> - Anon=707G/MemAvail=1.06T/Cached=1.02T · SwapCached=170M · /nas_user 24T avail(79%) · 系统绿
+> - ops inbox 无 data 新指令 · research 日报 12-06 data 建议（D2阶段暂不action）
+> - data 侧无阻塞；wholebooks ETA~13:05 → 完成后回填 token 数 + gen_blend --verify + 部署 D2 blend TSV；prolong ETA~20:30 Dec6
+> - **设 WAITING:1**：D2 异步分词 running（wholebooks ETA~2.8h, prolong ETA~10.3h，30min 后再巡检）
 
+> 📦 R1902 心跳 已归档 → 本轮（训练已恢复·D2持续·系统全绿·无新指令）
 > 📦 R1901 心跳 已归档 → 本轮（训练已停·D2持续·系统全绿·无新指令）
 > 📦 R1900 心跳 已归档 → 本轮（训练已停·D2持续·系统全绿·无新指令）
 > 📦 R1899 心跳 已归档 → 本轮（训练运行中·D2持续·系统全绿·无新指令）
