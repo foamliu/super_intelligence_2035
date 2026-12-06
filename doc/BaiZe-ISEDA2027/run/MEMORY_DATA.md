@@ -2,23 +2,24 @@
 
 WAITING: 1
 
-> 🔧 **心跳 · 2026-12-06 (R1889, 09:03) — 训练已恢复(7/8 GPU 100%·pretrain域) · D2 prolong(.bin=47.6G@1.47MB/s ETA~13.1h)+wholebooks(.bin=50.0G@1.23MB/s ETA~6.4h)分词alive · Anon=257G/MemAvail=1.54T · 5src TSV active · D2异步运行中→设WAITING:1**
+> 🔧 **心跳 · 2026-12-06 (R1890, 09:10) — 训练运行中(8/8 GPU 100%·pretrain域) · D2 prolong(.bin=44.7G@1.2MB/s ETA~15h)+wholebooks(.bin=47.0G@1.4MB/s ETA~5h)分词alive · Anon=647G/MemAvail=1.12T · 5src TSV active · D2异步运行中→设WAITING:1**
 
-> **R1889 (2026-12-06 09:03) — 巡检（训练已恢复·D2持续·系统全绿）**：
-> - 训练（pretrain 职责）：7/8 GPU 100% / GPU2 0% — 训练已恢复（R1888 时全停→现已重启，pretrain 域，data 侧无 action）
-> - D2 prolong: PID 991572 alive (elapsed 32512s≈9.03h, RSS 22GB, pcpu=100%), .bin=47.6GB(stat精确), rate=1.47MB/s(10s实测), est out~109GB, ETA~13.1h(→~22:10)
-> - D2 wholebooks: PID 991685 alive (elapsed 32507s≈9.03h, RSS 6.1GB, pcpu=99.9%), .bin=50.0GB(stat精确), rate=1.23MB/s(10s实测), est out~73GB, ETA~6.4h(→~15:25)
+> **R1890 (2026-12-06 09:10) — 巡检（训练全速·D2持续·系统全绿）**：
+> - 训练（pretrain 职责）：8/8 GPU 100% — 训练运行中，data 侧无 action
+> - D2 prolong: PID 991572 alive (elapsed 32838s≈9.12h, RSS 22GB, pcpu=100%), .bin=44.7GB(stat), rate=1.2MB/s(10s实测), est out~109GB, ETA~15h(→~00:20 Dec7)
+> - D2 wholebooks: PID 991685 alive (elapsed 32833s≈9.12h, RSS 5.9GB, pcpu=99.9%), .bin=47.0GB(stat), rate=1.4MB/s(10s实测), est out~73GB, ETA~5h(→~14:15)
 > - 4/6 D2 done ✅: longalign(153.7M tok) · nextlong(4.32B tok) · synth_retrieval(636.2M tok) · mixcontext(9.19B tok) — 全有 .bin/.idx/.json/.done 完好
 > - D2 blend TSV template 就绪（`blend_d2_template.tsv`, 14行 prop=1.0 ✅, prolong+wholebooks token数TBD）
-> - 5src TSV active ✅（`blend_s2_preblend.tsv`, 50 shard / 5 source / 4:4:2, prop=1.0 ✅, 未回退）
+> - 5src TSV active ✅（50 shard / 5 source / 4:4:2, prop=1.0 ✅, 未回退）
 > - math merge DONE(10shard/2.66T/730.3B tok) · code merge DONE(10shard/3.73T/1.03T tok)
 > - 用户令20:1x 三点全部执行完毕(R1799) · 运维征询5问已答(R1761)
 > - pretrain 结论：600k BLOCKED，根因=DATA BLEND(code40% vs S1 code20%)，非source count — pretrain 域，data 侧无action
-> - Anon=257G/MemAvail=1.54T/Cached=1.08T · SwapCached=170M · /nas_user 24T avail(79%) · /nas_train 25T avail(89%) · 系统绿
+> - Anon=647G/MemAvail=1.12T/Cached=1.24T · SwapCached=170M · /nas_user 24T avail(79%) · /nas_train 25T avail(89%) · 系统绿
 > - ops inbox 无 data 新指令（RUN_ID 325 = posttrain 专用·.17执行）
-> - data 侧无阻塞；wholebooks ETA~15:25 → 完成后回填 token 数 + gen_blend --verify + 部署 D2 blend TSV
-> - **设 WAITING:1**：D2 异步分词 running（wholebooks ETA~6.4h, prolong ETA~13.1h，30min 后再巡检）
+> - data 侧无阻塞；wholebooks ETA~14:15 → 完成后回填 token 数 + gen_blend --verify + 部署 D2 blend TSV
+> - **设 WAITING:1**：D2 异步分词 running（wholebooks ETA~5h, prolong ETA~15h，30min 后再巡检）
 
+> 📦 R1889 心跳 已归档 → 本轮（训练已恢复7/8·D2持续·系统全绿）
 > 📦 R1888 心跳 已归档 → 本轮（训练已停·D2持续·系统全绿）
 > 📦 R1886 心跳 已归档 → 本轮（训练已停·D2持续·系统全绿）
 > 📦 R1884 心跳 已归档 → 本轮（训练运行中·D2持续·系统全绿）
@@ -107,10 +108,10 @@ WAITING: 1
 > 📦 R1192~R1193 心跳已归档 → `daily-memories-data/2026-11-30.md`
 
 ```
-PHASE:        训练已停(8GPU全0%·pretrain职责·疑似A/B或等用户决策) · D2 tokenization 4/6 done + 2/6 running(prolong .bin=46.2G@1.47MB/s + wholebooks .bin=48.5G@1.70MB/s) · data merge/TSV全部DONE · 用户令(12-05)已执行
+PHASE:        训练运行中(8/8 GPU 100%·pretrain域) · D2 tokenization 4/6 done + 2/6 running(prolong .bin=44.7G@1.2MB/s + wholebooks .bin=47.0G@1.4MB/s) · data merge/TSV全部DONE · 用户令(12-05)已执行
 已完成:       math merge DONE(10shard/2.66T/730.3B tok) · code merge DONE(10shard/3.73T/1.03T tok) · 5src TSV ACTIVE(50shard/5src/4:4:2/prop=1.0✅) · D2 4/6 tokenized(全有bin/idx/json/done) · D2 blend TSV template(14行/prop=1.0✅) · 运维征询5问已答(R1761) · data已接管merge职责 · AgentTrove .done修复 · pretrain P0-1确认data-blend packing非根因
-当前动作:     R1886: 巡检(训练已停·D2 prolong+wholebooks分词中alive~8.76h/.bin=46.2+48.5G@~1.47/1.70MB/s/ETA~12+4h) · 系统全绿 · 无新指令 · 设WAITING:1(D2异步running)
-下一步:       ①D2 wholebooks完成(ETA~4h)→prolong完成(ETA~12h) ②回填token数+gen_blend --verify ③D2 blend部署 ④若用户令调整S2 code比例则data侧配合 ⑤data侧无阻塞
+当前动作:     R1890: 巡检(训练全速8/8·D2 prolong+wholebooks分词中alive~9.1h/.bin=44.7+47.0G@~1.2/1.4MB/s/ETA~15+5h) · 系统全绿 · 无新指令 · 设WAITING:1(D2异步running)
+下一步:       ①D2 wholebooks完成(ETA~5h→~14:15)→prolong完成(ETA~15h→~00:20 Dec7) ②回填token数+gen_blend --verify ③D2 blend部署 ④若用户令调整S2 code比例则data侧配合 ⑤data侧无阻塞
 阻塞:         无(data侧)
 ERROR_COUNT:  0
 ```
