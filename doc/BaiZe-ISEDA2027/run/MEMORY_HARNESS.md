@@ -2,28 +2,36 @@
 
 WAITING: 0
 
-## 🚀 9×100 ablation run2 (token采集) 运行中 · wake613 01:12
+## 🚀 9×100 ablation run2 (token采集) 运行中 · wake614 01:19
 
 **用户令 2026-12-06 20:0x**：9×100数据保存 · 9×200停下 · 重跑9×100采集token · 不采token=白做
 - **9×200 已停** ✅ · **9×100 run1 数据已保存** ✅（predictions_ablate_*_run1/ 各 102-107 preds + 报告）
 - **run2 token 采集修复**（wake574-575）：per-arm gw_proxy + cline-patched globalState.json patch
 
-### 9×100 run2 状态（01:12 · wake613 巡检）
+### 9×100 run2 状态（01:19 · wake614 巡检）
 
-- **9 runner 全活**（run_single.py 进程，9 × per-arm gw_proxy 9100-9108 全 listening ✅）
-- **429 严重（97-99%）**：9 个 per-arm proxy 全部高 429 率，非自拥塞（per-arm 已隔离），是上游网关限流
-  - arm0: 698/699=99.9% · arm1: 638/639=99.8% · arm2: 620/621=99.8% · arm3: 679/697=97.4%
-  - arm4: 577/578=99.8% · arm5: 622/623=99.8% · arm6: 532/550=96.7% · arm7: 638/639=99.8% · arm8: 776/794=97.7%
-  - gw_proxy 每次重试 sleep 25-30s，请求偶尔穿透即产出 patch
-- **进度（progress files）**：arm0=20 · arm1=19 · arm2=20 · arm3=21 · arm4=21 · arm5=19 · arm6=20 · arm7=19 · arm8=58（共 **217/900**）
-- **非空 patch pred**：arm0=7 · arm1=8 · arm2=11 · arm3=10 · arm4=8 · arm5=10 · arm6=9 · arm7=9 · arm8=38（共 **110/900**）
-- **token 采集✅**：110/129 preds 含 `usage` 字段（input_tokens/output_tokens/total_tokens/n_api_calls）· 总 **480.3M tok**
-  - 样本：{input_tokens:266877, output_tokens:6771, total_tokens:273648, n_api_calls:24}
-  - 19 preds 无 usage = infra 失败（429/git-checkout），需补跑时自然采集
-  - gw_proxy_usage_arm*.jsonl 仍为空（0 行），但 usage 通过 prediction 文件采集成功
+- **9 runner 全活**（9 × run_verified_full.py + 9 × run_single.py 子进程，9 per-arm gw_proxy 9100-9108 全 listening ✅）
+- **429 进展**：429 自 ~00:15 起加剧（runner log：00:15 前 patch-produced 正常，00:15 后大量 no-patch/infra）；9100.log 累计 33607 行 429；per-arm proxy env GW_USAGE_LOG 全设✅但 usage log 0 行（token 经 prediction 文件采集✅）
+- **进度（progress_ablate_*_run2_*.json）**：
+  | arm | done/100 | patch | infra | no_patch |
+  |:--|:--|:--|:--|:--|
+  | 0 | 22 | 7 | 5 | 10 |
+  | 1 | 21 | 8 | 5 | 8 |
+  | 2 | 22 | 11 | 5 | 6 |
+  | 3 | 23 | 10 | 5 | 8 |
+  | 4 | 23 | 8 | 5 | 10 |
+  | 5 | 21 | 10 | 5 | 5 |
+  | 6 | 22 | 10 | 5 | 6 |
+  | 7 | 21 | 10 | 5 | 5 |
+  | 8 | 60 | 38 | 5 | 17 |
+  **合计 done=235/900(26.1%) · patch=112 · infra=45 · no_patch=75**
+- **token 采集✅**：110/138 preds 含 `usage` 字段（input/output/total_tokens/n_api_calls）· 总 **480.3M tok**
+  - 样本：{input_tokens:5064580, output_tokens:264692, total_tokens:5329272, n_api_calls:24}
+  - 28 preds 无 usage = infra/no-patch 失败（429/git-checkout），需补跑时自然采集
 - ablation_set_100.txt sha256=a88158d2…09c01ec · 100 ids ✅
-- **系统健康**：load 24/224 ✅ · mem avail 284G ✅ · 无 CPU/mem 失控
-- **计划**：让 runner 继续（429 偶尔穿透产出 patch）→ arm8 领先(58/100)先跑完 → 其余 arm 跟进 → 全部跑完后 eval + token 报告
+- **系统健康**：load 25/224 ✅ · mem avail 295G ✅ · 无 CPU/mem 失控
+- **429 根因**：上游网关 per-key 限流（Q2 已证：直连上游仍 429），非 gw_proxy 自拥塞；9 臂共用同一 key
+- **计划**：让 runner 继续（429 偶尔穿透产出 patch）→ arm8 领先(60/100)先跑完 → 其余 arm 跟进 → 全部跑完后补跑 infra/no-patch case → eval(n=100) → 带token效率ablation报告
 - 下一步：监控 429 恢复与 arm8 完成 · runner 自然结束
 
 > 📦 run1 根因分析（wake574-575，已修复，归档备查）：
@@ -176,10 +184,10 @@ HTTP 429 time=93.5s               （5 次 retry 全失败后返回 429）
 - **金标清单 sha256**：`a88158d237824dfbd2fb780eabefe0fdc4c2a29862eb9fa38872b2a3e09c01ec`
 
 ```
-PHASE:        9×100 ablation run2 (token采集) — API 100% 429, 112/900 非空 patch, 9 runner alive
-已完成:       9×100 ablation run1全done+报告; 分母bug修复(04d584e); 429排查Q1-Q4已答; 金标100清单冻结; run2 token采集根因1修复(per-arm gw_proxy); run2根因2修复(cline-patched globalState.json patch); run2启动+token采集验证(488.6M tok); is_predicted修复(空patch不再skip); 43个空patch pred已删除
-当前动作:     00:50 — API 100% 429(上游per-key限流), 9 runner alive(ppid=1 setsid孤儿), 112/900 非空patch, is_predicted已修复(下次重启生效), 等API恢复
-下一步:       等API恢复→重启9 runner(新is_predicted)→补跑空patch case→eval(n=100)→带token效率ablation报告
+PHASE:        9×100 ablation run2 (token采集) — 235/900 done, 112 patch, 429 ongoing since 00:15, 9 runner alive
+已完成:       9×100 ablation run1全done+报告; 分母bug修复(04d584e); 429排查Q1-Q4已答; 金标100清单冻结; run2 token采集根因1修复(per-arm gw_proxy); run2根因2修复(cline-patched globalState.json patch); run2启动+token采集验证(480.3M tok); is_predicted修复(空patch不再skip); 43个空patch pred已删除
+当前动作:     01:19 — 9 runner alive(235/900 done·112 patch·429自00:15起加剧)·token采集✅(480.3M tok/110 preds)·arm8领先(60/100)·等429缓解+runner自然结束
+下一步:       runner跑完100/臂→补跑infra/no-patch case→eval(n=100)→带token效率ablation报告
 阻塞:         API 429(上游网关per-key限流,非infra可控)
 ERROR_COUNT:  0
 ```
@@ -189,6 +197,8 @@ ERROR_COUNT:  0
 > **9 路消融配置（2026-12-04 用户令，仍活跃）**：arm0-7=zhulong(policy×compact×thinking); arm8=cline-patched 3.0.76; model=deepseek-v4-flash; gw_proxy 9090/9100; ablation_set_100.txt(sha=a88158d2); 分母=100/arm(commit 04d584eef6 修复空 patch 过滤 bug)
 >
 > ---
+
+> **心跳 wake614 · 01:19** — 9×100 run2 token采集·9 runner全活(235/900 done·112 patch·480.3M tok/110 preds)·429自~00:15起加剧(runner log: 00:15前patch正常·后大量no-patch/infra)·9 per-arm gw_proxy(9100-9108)全listening·arm8领先(60/100)·其余21-23/100·load25/224✅·mem295G✅·无CPU失控·ETA待429缓解 · 📦体积:TASK=26KB/MEMORY=31KB(归档14.8KB)
 
 > **心跳 wake612 · 00:50** — 9×100 run2 token采集·API 100% 429(上游per-key限流)·9 runner alive(ppid=1 setsid孤儿,etimes~4.2h)·112/900 非空patch·is_predicted修复(空patch不再skip)+43空patch pred已删除·9 gw_proxy(9100-9108)全listening·load25/224✅·mem311G✅·等API恢复→重启runner补跑 · 📦体积:TASK=26KB/MEMORY=31KB(归档14.8KB)
 
