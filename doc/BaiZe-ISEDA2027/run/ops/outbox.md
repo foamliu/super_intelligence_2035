@@ -6905,3 +6905,129 @@ a9f21288e9 2026-12-06 13:47:14 +0800 ops: RUN 327 pretrain 存活体检（.12/.2
  m doc/BaiZe-ISEDA2027/run/harness/swebench_verified_full/sphinx-issue-examples
 === DONE 327 | 2026-12-06 13:47:24 ===
 ```
+
+---
+
+## RUN_ID 327 · 2026-12-06 13:47:37 · host=`whag0pgpuap12` · exit=0
+
+**命令**
+```bash
+set -u
+H=$(hostname)
+case "$H" in *ap12*|*ap29*) ;; *) echo "SKIP: RUN 327 仅 .12/.29 执行"; exit 0;; esac
+echo "[0] host=$H date=$(date '+%F %T')"
+
+echo "== A. relay 自身 =="
+pgrep -af 'ops_relay' | cut -c1-160 || echo "  NO RELAY PROCESS"
+
+echo "== B. pretrain 进程 =="
+ps -eo pid,lstart,etime,cmd | grep -E 'pretrain_launcher|torchrun|train\.sh' | grep -v grep | cut -c1-220 | head -10
+
+echo "== C. GPU =="
+timeout 10 nvidia-smi --query-gpu=index,utilization.gpu,memory.used --format=csv,noheader 2>/dev/null || echo "  nvidia-smi NA"
+
+echo "== D. 日志（按 mtime）=="
+ls -lt /tmp/*baize* /tmp/*pretrain* 2>/dev/null | head -10
+for f in $(ls -t /tmp/*worker*.log /tmp/*master*.log /tmp/*pretrain*.log 2>/dev/null | head -3); do
+  echo "  -- $f mtime=$(date -r "$f" '+%F %T') --"
+  tail -4 "$f" | cut -c1-200
+done
+
+echo "== E. 最近 iter/step =="
+for f in $(ls -t /tmp/*worker*.log /tmp/*master*.log 2>/dev/null | head -2); do
+  echo "  -- $f --"
+  grep -E 'iteration|elapsed' "$f" 2>/dev/null | tail -2 | cut -c1-200
+done
+
+echo "== F. ckpt =="
+ls -lt /nas_train/app.e0031982/code/BaiZe-ISEDA2027/nemo_experiments/baize2b/checkpoints 2>/dev/null | head -5
+
+echo "== G. 系统 =="
+uptime; free -g | head -2; df -h /home /nas_train 2>/dev/null | tail -2
+
+echo "== H. git =="
+cd /nas_train/app.e0031982/code/super_intelligence_2035 2>/dev/null && { git log -1 --format='%h %ad %s' --date=iso; git status --short | head -5; }
+
+echo "=== DONE 327 | $(date '+%F %T') ==="
+```
+
+**输出**
+```
+[0] host=whag0pgpuap12 date=2026-12-06 13:47:37
+== A. relay 自身 ==
+1993530 bash /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/ops_relay_v2.sh
+2740871 bash /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/ops_relay_v2.sh
+== B. pretrain 进程 ==
+2006270 Sun Dec  6 13:37:18 2026       10:18 timeout -k 15 2400 opencode run --auto -m agi-gateway/glm-5.2 # BAIZE_PRETRAIN_2B_TASK.md? ### ❓ 用户询问（2026-12-06 12:5x）· S1/S2 重叠  > **背景**：data 报 *
+2006281 Sun Dec  6 13:37:18 2026       10:18 opencode run --auto -m agi-gateway/glm-5.2 # BAIZE_PRETRAIN_2B_TASK.md? ### ❓ 用户询问（2026-12-06 12:5x）· S1/S2 重叠  > **背景**：data 报 **S2 与 S1 重叠 �
+3412460 Sun Dec  6 10:04:58 2026    03:42:38 bash /nas_train/app.e0031982/code/baize-llm/scripts/train.sh s1
+3412954 Sun Dec  6 10:05:00 2026    03:42:36 ssh -n -o StrictHostKeyChecking=no -o ServerAliveInterval=30 -o BatchMode=yes 10.239.2.29 ulimit -n 1048576 && cd /nas_train/app.e0031982/code/BaiZe-ISEDA2027 && export PYTHON
+3425736 Sun Dec  6 10:05:10 2026    03:42:26 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 /nas_train/app.e0031982/miniforge3/envs/py310/bin/torchrun --nnodes=2 --node_rank=0 --nproc_per_node=8 --master_ad
+3437678 Sun Dec  6 10:05:19 2026    03:42:17 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --name baize2b --dir /nas_train/app.e0031982/code/BaiZe-ISEDA2027/nemo_exper
+3437679 Sun Dec  6 10:05:19 2026    03:42:17 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --name baize2b --dir /nas_train/app.e0031982/code/BaiZe-ISEDA2027/nemo_exper
+3437680 Sun Dec  6 10:05:19 2026    03:42:17 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --name baize2b --dir /nas_train/app.e0031982/code/BaiZe-ISEDA2027/nemo_exper
+3437681 Sun Dec  6 10:05:19 2026    03:42:17 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --name baize2b --dir /nas_train/app.e0031982/code/BaiZe-ISEDA2027/nemo_exper
+3437682 Sun Dec  6 10:05:19 2026    03:42:17 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --name baize2b --dir /nas_train/app.e0031982/code/BaiZe-ISEDA2027/nemo_exper
+== C. GPU ==
+0, 100 %, 75497 MiB
+1, 100 %, 75053 MiB
+2, 100 %, 75213 MiB
+3, 100 %, 75237 MiB
+4, 100 %, 74981 MiB
+5, 100 %, 74965 MiB
+6, 97 %, 74991 MiB
+7, 65 %, 74981 MiB
+== D. 日志（按 mtime）==
+-rw-r--r-- 1 app.e0031982 app.adm   8633618 Dec  6 13:47 /tmp/baize_data_loop.log
+-rw-r----- 1 app.e0031982 app.adm   7086044 Dec  6 13:47 /tmp/baize_pretrain_loop.log
+-rw-r----- 1 app.e0031982 app.adm   7086044 Dec  6 13:47 /tmp/baize_pretrain_loop.log
+-rw-r----- 1 app.e0031982 app.adm    424260 Dec  6 13:46 /tmp/baize_s1_baize2b_master.log
+-rw-r----- 1 app.e0031982 app.adm    331190 Dec  6 13:46 /tmp/baize_s1_baize2b_worker.log
+-rw-r--r-- 1 app.e0031982 app.adm      8520 Dec  6 13:44 /tmp/baize_ops_relay.12.log
+-rw-r----- 1 app.e0031982 app.adm        11 Dec  6 13:27 /tmp/baize_pretrain_last_push
+-rw-r----- 1 app.e0031982 app.adm        11 Dec  6 13:27 /tmp/baize_pretrain_last_push
+-rw-r----- 1 app.e0031982 app.adm        11 Dec  6 13:23 /tmp/baize_data_last_push
+-rw-r----- 1 app.e0031982 app.adm      3048 Dec  6 10:05 /tmp/baize_s1_launch.log
+  -- /tmp/baize_pretrain_loop.log mtime=2026-12-06 13:47:13 --
+- eval_next=400k (ETA ~01:30 Dec 3) — autoqueue step gate BLOCKED (avg10 92ms above gate)
+**Assessment**：Training healthy, step time persistently above gate due to harness I/O. 400k eval likely BLOCKED when ckpt appears. Pretrain read-only per 11-28 exception. ⚠️ 若 step time 长期
+- loss ~1.489 (stable, range 1.467-1.501)
+[0m
+  -- /tmp/baize_s1_baize2b_master.log mtime=2026-12-06 13:46:49 --
+Step Time : 7.82s GPU utilization: 927.1TFLOP/s/GPU
+Step Time : 7.70s GPU utilization: 941.8TFLOP/s/GPU
+Step Time : 7.74s GPU utilization: 936.6TFLOP/s/GPU
+Step Time : 7.81s GPU utilization: 928.3TFLOP/s/GPU
+  -- /tmp/baize_s1_baize2b_worker.log mtime=2026-12-06 13:46:49 --
+ [2026-12-06 13:42:56] iteration   403640/  700000 | consumed samples:    103331840 | elapsed time per iteration (ms): 7821.2 | learning rate: 8.200000E-04 | global batch size:   256 | lm loss: 1.4790
+ [2026-12-06 13:44:13] iteration   403650/  700000 | consumed samples:    103334400 | elapsed time per iteration (ms): 7699.9 | learning rate: 8.250000E-04 | global batch size:   256 | lm loss: 1.4686
+ [2026-12-06 13:45:31] iteration   403660/  700000 | consumed samples:    103336960 | elapsed time per iteration (ms): 7742.4 | learning rate: 8.300000E-04 | global batch size:   256 | lm loss: 1.4739
+ [2026-12-06 13:46:49] iteration   403670/  700000 | consumed samples:    103339520 | elapsed time per iteration (ms): 7811.5 | learning rate: 8.350000E-04 | global batch size:   256 | lm loss: 1.4687
+== E. 最近 iter/step ==
+  -- /tmp/baize_s1_baize2b_master.log --
+Setting rerun_state_machine.current_iteration to 402000...
+[Rank 0] (after 402010 iterations) memory (MB) | allocated: 17611.404296875 | max allocated: 70371.9033203125 | reserved: 71024.0 | max reserved: 71024.0
+  -- /tmp/baize_s1_baize2b_worker.log --
+ [2026-12-06 13:45:31] iteration   403660/  700000 | consumed samples:    103336960 | elapsed time per iteration (ms): 7742.4 | learning rate: 8.300000E-04 | global batch size:   256 | lm loss: 1.4739
+ [2026-12-06 13:46:49] iteration   403670/  700000 | consumed samples:    103339520 | elapsed time per iteration (ms): 7811.5 | learning rate: 8.350000E-04 | global batch size:   256 | lm loss: 1.4687
+== F. ckpt ==
+total 1640
+-rw-r--r-- 1 app.e0031982 app.adm 3461 Dec  5 17:38 latest_train_state.pt
+-rw-r--r-- 1 app.e0031982 app.adm    7 Dec  5 17:38 latest_checkpointed_iteration.txt
+drwxr-xr-x 2 app.e0031982 app.adm 8192 Dec  3 06:00 iter_0402000
+drwxr-xr-x 2 app.e0031982 app.adm 8192 Dec  3 01:51 iter_0400000
+== G. 系统 ==
+ 13:47:38 up 309 days, 22:30,  3 users,  load average: 30.00, 30.41, 30.81
+               total        used        free      shared  buff/cache   available
+Mem:            2015         772          67         120        1175         966
+/dev/mapper/vgroot-lv_home     196G  162G   25G  87% /home
+10.239.22.31:/vol_CTE0_data01  207T  183T   25T  89% /nas_train
+== H. git ==
+d050fcd205 2026-12-06 13:47:24 +0800 baize-ops-relay: result @ 2026-12-06 13:47:24
+ m doc/BaiZe-ISEDA2027/run/harness/swebench_verified_full/alibi-detect
+ m doc/BaiZe-ISEDA2027/run/harness/swebench_verified_full/django
+ m doc/BaiZe-ISEDA2027/run/harness/swebench_verified_full/matplotlib
+ m doc/BaiZe-ISEDA2027/run/harness/swebench_verified_full/scikit_learn_repo
+ m doc/BaiZe-ISEDA2027/run/harness/swebench_verified_full/sphinx-issue-examples
+=== DONE 327 | 2026-12-06 13:47:39 ===
+```
