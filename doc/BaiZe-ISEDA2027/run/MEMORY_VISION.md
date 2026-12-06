@@ -1,13 +1,13 @@
 WAITING: 1
 
-> 🚀 wake#1932 2026-12-06 13:4x · **🔵 P0 retrain 训练中（ep0 step 5000/5003·即将进 ep1·ETA~11.5h·健康）**：
-> PID3565526 alive（Rl·42160s=11.7h·149% CPU·GPU6 15077MiB 31%util）。log step5000 loss=0.0244 avg10=0.0077·收敛良好。
+> 🚀 wake#1934 2026-12-06 13:5x · **🔵 P0 retrain 训练中（ep0 step 5000/5003·即将进 ep1·ETA~11.5h·健康）**：
+> PID3565526 alive（Rl·42410s=11.8h·149% CPU·GPU6 15077MiB 31%util）。log step5000 loss=0.0244 avg10=0.0077·收敛良好。
 > ep0 余 3 步 (~25s) → ep1 全 5003 步 (~11.5h) → 完成约 2026-12-07 ~01:15。
 > **sft_p0_adapter/ 仍缺 safetensors**（两 epoch 全完成后才写）。P3 prep 完整就绪（syntax OK·114 signal files·manifest 113）。
 > **下一步**：retrain 完成 → `python stage3_p3_tool.py --stage eval --port 30007 --n-runs 3 --gpu 6` → 报告追加 §5 P3 节。
 > **git**：仅更新 MEMORY 心跳。**WAITING: 1**（P0 retrain 后台跑·poll）。
 
-> 📦 wake#1930 2026-12-06 13:3x · P0 retrain polling（ep0 step 4950·ETA~11.5h）。已归档。
+> 📦 wake#1932 2026-12-06 13:4x · P0 retrain polling（ep0 step 5000/5003·即将进 ep1）。已归档。
 
 > 📦 wake#1923 2026-12-06 13:15 · P0 retrain polling（ep0 step 4800·ETA~12h）。已归档。
 > **ETA 修正**：retrain 用默认 epochs=2 → 总 10006 步（非 5003）。log 显示 `(4650/5003)` 是**每 epoch 计数**（`idx_in_order/len(order)`），非全局步数。wake#1913 误读为 5003 总步 ⇒ ETA 63min 错误。
