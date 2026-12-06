@@ -2,30 +2,32 @@
 
 WAITING: 0
 
-## 9 arms · 6臂done+eval中/3臂补跑中 · in100set=890/900 · wake567 18:11
+## 9 arms · 7臂done(arm0 eval✅52%)+arm2新满100+arm1/3补跑中 · in100set=894/900 · wake568 18:22
 
-**覆盖矩阵（金标100 × 9臂，18:11 实测）**：
-| arm | in100set | runner | eval | 状态 |
-|:--|:--:|:--|:--|:--|
-| 0 | 100 | done | EVAL中(8 docker, PID 1735765) | 🔄eval |
-| 1 | 96 | 3013437(alive) sympy-12481@26min | - | 🔄缺4 |
-| 2 | 98 | 911193(alive) sympy-13031@27min | - | 🔄缺2 |
-| 3 | 96 | 922787(alive) sympy-12481@23min | - | 🔄缺4 |
-| 4 | 100 | done | queued(eval脚本) | ⏳eval |
-| 5 | 100 | done | queued | ⏳eval |
-| 6 | 100 | done | queued | ⏳eval |
-| 7 | 100 | done | queued | ⏳eval |
-| 8 | 100 | done | queued | ⏳eval |
+**覆盖矩阵（金标100 × 9臂，18:22 实测）**：
+| arm | in100set | nonempty | runner | eval | 状态 |
+|:--|:--:|:--:|:--|:--|:--|
+| 0 | 100 | 86 | done | ✅n=100 resolved=52 | ✅done |
+| 1 | 96 | 82 | 3013437(alive) | - | 🔄缺4 |
+| 2 | 100 | 84 | done(新满!) | - | ⏳待eval |
+| 3 | 98 | 79 | 922787(alive) sympy-13031 | - | 🔄缺2 |
+| 4 | 100 | 97 | done | EVAL中(PID 2474261, 8 docker) | 🔄eval |
+| 5 | 100 | 81 | done | queued | ⏳eval |
+| 6 | 100 | 88 | done | queued | ⏳eval |
+| 7 | 100 | 85 | done | queued | ⏳eval |
+| 8 | 100 | 97 | done | queued | ⏳eval |
 
-- **in100set = 890/900**（18:11 实测）；6 臂 100/100；3 臂(1,2,3)缺 10 case，3 runner 全活
-- **缺失 ID**：arm1缺4(django-11740·sympy-12481/12489/13031) · arm2缺2(django-11740·sympy-13031) · arm3缺4(django-11740·sympy-12481/12489/13031)
-- **arm1 runner PID 修正**：MEMORY 旧记 2769889 已死；实际 runner=3013437(ablate_1_run1.log 确认)
-- **eval 启动**：6 完成臂 re-merge(分母修复后 n=100) + eval 已在后台启动（PID 1735748，arm0 正在 eval，8 docker containers）
-- **gw_proxy:9100** UP；上游 per-key 限流 ~8.7%
+- **in100set = 894/900**（18:22 实测）；7 臂 100/100；arm1 缺 4、arm3 缺 2；2 runner 全活
+- **arm0 eval ✅**：n=100 resolved=52 failed=48 infra=0 → **52% Pass@1**（zhulong/none/basic/low）
+- **arm2 新满 100**：自 18:11 的 98 → 101 json(100 in set)，runner 已自然退出；**未在 eval 脚本 COMPLETED_ARMS 中** → 当前 eval 批次(0,4,5,6,7,8)跑完后需补 arm2 eval
+- **arm4 eval 进行中**：18:20 启动，8 docker workers，ETA ~10min
+- **eval 脚本** `eval_ablation_completed_arms.sh`（PID 1735748）顺序处理 arms 0→4→5→6→7→8；arm2 需后续补跑
+- **缺失 ID**：arm1缺4(django-11740·sympy-12481/12489/13031) · arm3缺2(django-11740·sympy-13031)
+- **gw_proxy:9100** UP；上游 per-key 限流 ~8.7%（9100.log 32856 行 429 retries，仍在间歇）
 - **sha256(ablation_set_100) = a88158d2…09c01ec** · **分母修复 commit 04d584eef6**
-- **系统健康**：load 24/224✅ · mem avail 1187G✅ · shm 24G/1008G✅ · 8 docker eval containers running · 无失控
-- **ETA**：arm1/3 各缺 4(含当前)，sympy ~30min/case → ~2h → ~20:00；arm2 缺 2 → ~1h → ~19:00
-- **下一步**：① 等 6 臂 eval 完成 → ② 等 arm1/2/3 补满 100 → eval → ③ 出 9×100 ablation 报告
+- **系统健康**：load 47.5/224✅ · mem avail 1186G✅ · 8 docker eval containers running · 无失控
+- **ETA**：arm1 缺 4 → ~2h(~20:00)；arm3 缺 2 → ~1h(~19:00)；eval 批次(5臂剩余) ~50min
+- **下一步**：① 等 eval 批次(4,5,6,7,8)完成 → 补 arm2 eval → ② 等 arm1/3 补满 100 → eval → ③ 出 9×100 ablation 报告(McNemar)
 
 ## ❓ 用户询问 2026-12-06 11:0x · 「不是 9 配置 900 吗，怎么分母变成 800 了」· ✅ 已修复
 
@@ -146,10 +148,10 @@ HTTP 429 time=93.5s               （5 次 retry 全失败后返回 429）
 - **金标清单 sha256**：`a88158d237824dfbd2fb780eabefe0fdc4c2a29862eb9fa38872b2a3e09c01ec`
 
 ```
-PHASE:        9-way ablation — 6臂done+eval中/3臂补跑中 — 890/900 predict, eval started for 6 completed arms
-已完成:       分母bug修复(04d584e); 429排查(Q1-Q4已答); 金标100清单冻结(sha=a88158d2); 6臂满100; 6臂re-merge(n=100)+eval启动(后台PID 1735748); arm1 runner PID修正(2769889→3013437)
-当前动作:     18:11 巡检 — 890/900 in100set; 3臂(1,2,3)缺10·3 runner全活(arm1 sympy-12481@26min/arm2 sympy-13031@27min/arm3 sympy-12481@23min); 6臂eval后台跑中(arm0 first, 8 docker containers); load24/224✅·mem1187G✅·shm24G/1008G✅
-下一步:       等6臂eval完 → 等3臂补满100 → eval → 出9×100 ablation报告(McNemar)
+PHASE:        9-way ablation — 7臂done(arm0 eval✅52%)+arm2新满100+arm1/3补跑中 — 894/900 predict, eval batch running(arm4)
+已完成:       分母bug修复(04d584e); 429排查(Q1-Q4已答); 金标100清单冻结(sha=a88158d2); 7臂满100; arm0 eval✅(52/100=52%); arm2新满100; eval批次启动(arms0,4,5,6,7,8)
+当前动作:     18:22 巡检 — 894/900 in100set; arm0 eval✅52%; arm4 eval进行中(8 docker); arm1缺4(96)/arm3缺2(98)·2 runner全活; arm2新满100待补eval; load47.5/224✅·mem1186G✅
+下一步:       等 eval批次(4,5,6,7,8)完 → 补arm2 eval → 等 arm1/3 补满100 → eval → 出9×100 ablation报告(McNemar)
 阻塞:         无(429上游per-key限流~8.7%·arms+eval持续推进)
 ERROR_COUNT:  0
 ```
@@ -160,7 +162,9 @@ ERROR_COUNT:  0
 >
 > ---
 
-> **心跳 wake565 · 17:33** — 887/900 in100set·6臂满100·3臂(1,2,3)缺13·3 runner全活(arm1 sympy-12419@6min/arm2 sympy-12489@47s/arm3 sympy-12419@22min near timeout)·429间歇(9100上游~8.7%)·load22.8/224✅·mem1246G✅·shm25G/1008G✅·ETA~19:30·下一步:3臂补满→merge+eval(n=100)→ablation报告;下轮查dup二次原因+孤儿防范 · 📦体积:TASK=14KB/MEMORY=26KB(归档14.8KB)
+> **心跳 wake568 · 18:22** — 894/900 in100set·7臂满100(arm2新满!)·arm1缺4/arm3缺2·2 runner全活·arm0 eval✅52/100=52%·arm4 eval进行中(8 docker)·arms5,6,7,8 queued·load47.5/224✅·mem1186G✅·ETA~20:00·下一步:eval批次完→补arm2 eval→arm1/3满→9×100报告 · 📦体积:TASK=14KB/MEMORY=26KB(归档14.8KB)
+
+> **心跳 wake567 · 18:11** — 887/900 in100set·6臂满100·3臂(1,2,3)缺13·3 runner全活(arm1 sympy-12419@6min/arm2 sympy-12489@47s/arm3 sympy-12419@22min near timeout)·429间歇(9100上游~8.7%)·load22.8/224✅·mem1246G✅·shm25G/1008G✅·ETA~19:30·下一步:3臂补满→merge+eval(n=100)→ablation报告;下轮查dup二次原因+孤儿防范 · 📦体积:TASK=14KB/MEMORY=26KB(归档14.8KB)
 
 > ✅ **用户令 · 2026-11-29 09:0x — 改进 run1 报告：改名 + 补配置注 + 加 token 效率分析** · ✅ 全闭环（08:36 初版 + checkpoint 修正）
 >
