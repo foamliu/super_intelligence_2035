@@ -2342,3 +2342,6 @@ agent_69602cd2-d562-4e0a-b3bf-226120afa573.messages.json	wellesc	hfeg0pkn003	704
 1796353224093_kk09n	e0039102	hfeg0pkn005	447	schematic_netlist	case	VsimScriptAnnotateProduce-001	2026-12-06 14:52	
 1796286197107_ovycd	daiweilu	hfhds201	280	schematic_netlist	case	EDA-Eval-DesignFlow-TmNetlistTraceReportProduce-001	2026-12-06 15:45	
 1789119638096_o40xg.messages.json	wellesc	hfeg0pkn005	128	waveform	case	EDA-Eval-DesignFlow-AutoTraceLoopFixProduce-001	2026-12-06 17:42	
+1796278879975_52nwr					case	EDA-Eval-DesignFlow-DelvtoPulvtExtendProduce-001	2026-12-06 18:22	
+1789348714965_ufkrs	wellesc	hfeg0pkn005	60	schematic_netlist	parked		2026-12-06 18:25	doc/handoff task (write AutoDebug project design doc md), not EDA execution - no sim/deck deliverable
+1796346881267_ri2vc	jasminej	hfeg0pkn004	56	schematic_netlist	case	EDA-Eval-DesignFlow-DfeTrimWidthScanProduce-001	2026-12-06 18:40	
