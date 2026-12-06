@@ -2,10 +2,17 @@
 
 WAITING: 0
 
-## 🚀 9×100 ablation run2 (token采集) 运行中 · wake648 04:32
+## 🚀 9×100 ablation run2 (token采集) 运行中 · wake649 05:00
 
 **用户令 2026-12-06 20:0x**：9×100数据保存 · 9×200停下 · 重跑9×100采集token · 不采token=白做
 - **9×200 已停** ✅（无200-set runner/无200-set pred dirs）· **9×100 run1 数据已保存** ✅（predictions_ablate_{0-8}_run1/ · 102-107 preds/arm）· **run2 token 采集修复**（per-arm gw_proxy + cline-patched globalState.json patch）
+
+### ✅ arm8 run2 eval 完成 · wake649 04:53
+- **arm8 run2 eval**: n=100, resolved=**49**, failed=51, infra=0（eval log: `logs/eval_verified_full_ablate_8_run2_cline-patched.log`）
+- **vs run1**: run1=58/100, run2=49/100；both resolved=45, run1-only=13(9 missing pred=infra), run2-only=4(different patch)
+- **19 missing preds = infra失败**（429/git-checkout,非能力）→ arm8 runner 已重启(PID=2598174)补跑28 cases(19 missing+9 empty-patch), `is_predicted`跳过72 nonempty
+- **huggingface_hub installed**（修复 swebench eval `ModuleNotFoundError: No module named 'huggingface_hub'`）
+- **token data**: arm8 77/81 preds with usage, sum_in=164.7M tok, sum_out=2.2M tok, gw_proxy_arm8.jsonl=1825 entries
 
 ### 9×100 run2 状态（04:32 · wake648 巡检 · 实测 pred JSON[0].usage + gw_proxy usage jsonl 双源）
 
@@ -184,10 +191,10 @@ HTTP 429 time=93.5s               （5 次 retry 全失败后返回 429）
 - **金标清单 sha256**：`a88158d237824dfbd2fb780eabefe0fdc4c2a29862eb9fa38872b2a3e09c01ec`
 
 ```
-PHASE:        9×100 ablation run2 (token采集) — 322/900 preds, 260 with usage, 843.1M tok in/24.8M out/37456 calls, 9 runner alive
-已完成:       9×100 ablation run1全done+报告; 分母bug修复(04d584e); 429排查Q1-Q4已答; 金标100清单冻结; run2 token采集根因修复(per-arm gw_proxy+cline-patched globalState.json patch); run2启动+token采集验证; is_predicted修复; 429=0错误已纠正(per-arm logs实测884-1168行429/臂·上游per-key限流·5次重试吸收大部分)
-当前动作:     04:32 — 9 runner alive(322/900 preds·260 with usage·843.1M tok in/24.8M out/37456 calls)·token采集✅(双源:pred JSON[0].usage+gw_proxy per-arm jsonl全fresh@04:32)·arm8领先(81/100)·其余23-35/100·429间歇(gw_proxy_9100.log 33607行累计·上游per-key限流·5次重试吸收大部分)·load8.43/224✅·mem1949G✅·无CPU失控·ETA~16h(~20:00 Dec-07)
-下一步:       runner跑完100/臂→eval(n=100)→带token效率ablation报告
+PHASE:        9×100 ablation run2 (token采集) — arm8 eval done(49/100) + arm8 restarted(补28 cases) + 8 arms running(24-37 preds each), 9 runner alive
+已完成:       9×100 ablation run1全done+报告; 分母bug修复(04d584e); 429排查Q1-Q4已答; 金标100清单冻结; run2 token采集根因修复; run2启动+token采集验证; arm8 run2 eval完成(49/100); huggingface_hub installed(修复eval import); arm8 runner重启补跑28 cases
+当前动作:     05:00 — 9 runner alive(arm8 restarted PID=2598174 补跑28 pending cases; 8 arms 24-37 preds each)·arm8 run2 eval=49/100(9 missing=infra)·token采集✅(per-arm gw_proxy+usage jsonl全活)·load10.76/224✅·mem1947G✅·无CPU失控·429间歇(per-arm 1051-1303 retry lines)·ETA arms0-7~14-16h·arm8补跑~1-2h
+下一步:       arm8补跑完成→re-eval arm8→8 arms跑完100/臂→eval全臂→带token效率ablation报告
 阻塞:         API quota/429(上游网关per-key限流,间歇性~8.7%首次429率,重试吸收大部分,arms仍推进)
 ERROR_COUNT:  0
 ```
