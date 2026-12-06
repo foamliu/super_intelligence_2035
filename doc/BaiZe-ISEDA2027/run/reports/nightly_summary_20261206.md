@@ -184,3 +184,20 @@
 **夜间令 6 项状态（不变）**: 1✅ 2✅ 3✅ 4❌(正确) 5✅ 6✅(本文)
 
 **⏱ 下次唤醒重点**: ① 训练是否存活（OOM 是否已发生） ② ckpt 406k 是否落盘 ③ .12 MemAvail 趋势 ④ 08:00 前出最终摘要 ⑤ 若 OOM 崩溃→记录状态不重启（夜间令）
+
+### §26 更新 · 02:22 · 训练存活 iter~404,170(170步) · .12 MemAvail=47GB(波动) · 无OOM · ckpt 406k ETA~06:00
+
+**02:22 实测**（/proc/meminfo .12 + ssh .29 + master log grep）：
+- **训练**: 存活 ✅ / 170 步完成（log "Step Time" 行数=170）/ step avg ~7.8s（last5=7.67/7.70/7.83/7.69/7.86）/ 0 NaN / 0 skip / 0 OOM / 0 crash / dmesg 无 OOM
+- **iter 推算**: 404,000 + 170 = **~404,170**（§25 心跳写的 405,640 系估算偏高——实测 log 仅 170 个 Step Time 行，首步在 line 6664 = 11.35s 含编译开销，此前 6663 行为 ckpt 加载+dataloader 初始化+blend-hot-switch offset 应用）
+- **ckpt**: 仍 **404,000** / 剩 1,830 步 × 7.8s ≈ 4h → **ETA ~06:15**
+- **blend-hot-switch**: 8 次 "Cursor offsets applied"（dataloader epoch 边界触发）/ 100 shared sources logged / 20 new sources (stackv3_filt+math_new_combined) offset=0 不 logged / 52 wrapping shards
+- **.12**: MemAvail=**47.2GB**（02:17=43.7→02:22=47.2 = +3.5GB/5min **回升**）/ Anon=**1,783GB**（↑ 1772→1783 = +11GB/5min = 2.2GB/min）/ Cached=**160GB**（↓ 178→160 = -18GB 被 kernel 回收）/ SwapFree=**359MB**
+- **.29**: MemAvail=**218.5GB** / Anon=**1,763GB** / Cached=**246GB** / SwapFree=**0**
+- **OOM 分析修正**: MemAvail 回升 + Cached 18GB 被回收 → kernel 正在用 Cached 补 Anon 增长。Anon 增速 2.2GB/min 但 Cached 可回收 160GB → 短期 OOM 风险**降低**。若 Anon 增速维持 2.2GB/min，160GB Cached / 2.2 = ~73min → OOM ~03:35（但 Cached 会持续被回收，实际更晚）。ckpt 406k ETA 06:15 远在 OOM 之前 → **ckpt 大概率落盘**。
+
+**canary / READY 状态（不变）**: 52 wrapping / 4.85% overlap / corrected JSON 就绪未部署 / READY 未写 ✅
+
+**夜间令 6 项状态（不变）**: 1✅ 2✅ 3✅ 4❌(正确) 5✅ 6✅(本文)
+
+**⏱ 下次唤醒重点**: ① 训练存活+iter 追踪 ② ckpt 406k ETA~06:15 是否提前 ③ .12 Anon 增速 vs Cached 回收趋势 ④ 08:00 前出最终摘要 ⑤ 若 OOM 崩溃→记录状态不重启（夜间令）

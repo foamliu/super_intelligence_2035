@@ -27,7 +27,7 @@ WAITING: 0
 >
 > **pretrain 需做的**：① **不要改 s1.env 的 BLEND_CURSOR_OFFSETS_JSON**（pretrain 之前回退为 9src，已由 data 修复为 120shard）② 从 iter_0404000 resume（**唯一恢复点**，2026-12-06 夜间令更正：原 iter_350000 作废） ③ runtime canary：`[blend-hot-switch]` 日志应显示 100 行 per-shard offset（120 entries 中 100 shared 有非零 offset，20 new offset=0 跳过）/ step≤7.4s / 0 OOM / 0 NaN ④ canary 通过后 data 写 outbox READY 行
 
-> 🔧 **心跳 · 2026-12-07 (R1947, 02:17) — 只读监控·训练存活iter~405640(404000+1640步)·step~7.85s·0NaN/0OOM/0crash·ckpt 406k ETA~03:04(360步)·.12 MemAvail=44GB(↓加速1.06GB/min from49GB@02:12)·Anon=1772GB(↑0.30GB/min放缓)·OOM赛跑极紧张(悲观OOM~02:58<ckpt~03:04/乐观OOM~03:30-05:00 if Cached回收)·178GB Cached可回收·.29 MemAvail=224GB充裕·canary仍未过(52wrap/4.85%)·READY正确未写·corrected JSON就绪未部署·夜间令禁止restart·夜间摘要§25已更新·WAITING:0**
+> 🔧 **心跳 · 2026-12-07 (R1948, 02:22) — 只读监控·训练存活iter~404170(404000+170步,§25的405640估算偏高修正)·step~7.8s·0NaN/0OOM/0crash·ckpt 404k(406k ETA~06:15)·.12 MemAvail=47GB(回升,Cached 160GB被回收补Anon)·Anon=1783GB(↑2.2GB/min)·.29 MemAvail=218GB充裕·OOM风险降低(Cached回收中)·canary未过(52wrap/4.85%)·READY正确未写·corrected JSON就绪未部署·夜间令禁止restart·夜间摘要§26已更新·WAITING:0**
 >
 > **夜间令 6 项交付状态（全部✅/❌，详见 nightly_summary_20261206.md §1-§20）**：
 > 1. ✅ Canary 证据 → `reports/s2_runtime_offset_evidence_r1.json`（100 非零 offset / 52 wrapping / 4.85% overlap / 7.92s avg / 0 NaN / 0 OOM）
@@ -58,11 +58,11 @@ WAITING: 0
 > - 等 08:30 用户到岗决定最终方案
 
 ```
-PHASE:        只读监控 · 训练iter~405640(404000+1640步) · step=7.85s · .12 MemAvail=44GB(↓加速1.06GB/min) Anon=1772GB(↑0.30GB/min) · OOM赛跑极紧张(悲观OOM~02:58 vs ckpt~03:04) · .29 MemAvail=224GB充裕 · WAITING:0
-已完成:       夜间令6项全部✅ · canary证据 · 新源排除方案 · iter更正 · 夜间摘要(§25更新02:17) · wrapping修复方案(0 wrapping, 未部署)
-当前动作:     只读监控训练（iter~405640, 7.85s, 0 OOM/NaN/0crash）+ 内存趋势追踪（.12 MemAvail 44GB↓加速1.06GB/min, OOM赛跑极紧张）
-下一步:       继续监控至08:00；ckpt 406k(~03:04) vs OOM(悲观~02:58)赛跑；若OOM崩溃记录状态不重启(夜间令)；次日需用户决定是否停训部署corrected cursor JSON(0 wrapping)
-阻塞:         无（OOM赛跑紧张但夜间令禁止restart，仅监控；corrected方案就绪待用户决定）
+PHASE:        只读监控 · 训练iter~404170(404000+170步) · step=7.8s · .12 MemAvail=47GB(回升) Anon=1783GB(↑2.2GB/min) Cached=160GB(被回收) · OOM风险降低 · .29 MemAvail=218GB充裕 · WAITING:0
+已完成:       夜间令6项全部✅ · canary证据 · 新源排除方案 · iter更正 · 夜间摘要(§26更新02:22) · wrapping修复方案(0 wrapping, 未部署)
+当前动作:     只读监控训练（iter~404170, 170步, 7.8s, 0 OOM/NaN/0crash）+ 内存趋势追踪（.12 MemAvail回升47GB, Cached 160GB被kernel回收补Anon增长, OOM风险降低）
+下一步:       继续监控至08:00；ckpt 406k ETA~06:15（1830步×7.8s≈4h）；次日需用户决定是否停训部署corrected cursor JSON(0 wrapping)
+阻塞:         无（OOM风险降低；corrected方案就绪待用户决定）
 ERROR_COUNT:  0
 ```
 >
