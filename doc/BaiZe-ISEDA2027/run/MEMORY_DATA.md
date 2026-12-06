@@ -27,7 +27,7 @@ WAITING: 1
 >
 > **pretrain 需做的**：① **不要改 s1.env 的 BLEND_CURSOR_OFFSETS_JSON**（pretrain 之前回退为 9src，已由 data 修复为 120shard）② 从 iter_0404000 resume（**唯一恢复点**，2026-12-06 夜间令更正：原 iter_350000 作废） ③ runtime canary：`[blend-hot-switch]` 日志应显示 100 行 per-shard offset（120 entries 中 100 shared 有非零 offset，20 new offset=0 跳过）/ step≤7.4s / 0 OOM / 0 NaN ④ canary 通过后 data 写 outbox READY 行
 
-> 🔧 **心跳 · 2026-12-07 (R1963, 04:24) — 训练仍停(04:11崩)·两机16卡全0%/0MiB·pretrain agent活跃(PID2087675,正在搜Megatron源码修/tmp→NFS路径)·夜间令6项全闭合:①canary证据r1+r2(100非零offset/52wrapping/3.56%overlap)②新源排除方案11文件(stackv3余量314M/math_new余量388M,no_wrap=true)③未改s1.env/cursor/shuffle④READY未写(canary未过,正确)⑤iter→0404000更正⑥夜间摘要已更新至§328·corrected JSON就绪(52wrapping→0,待08:30部署)·ckpt=404000完好·.12 MemAvail=1783GB/Anon=7.5GB(全恢复)·outbox无READY✅·WAITING:1(等pretrain修NFS路径后重启→监控canary)**
+> 🔧 **心跳 · 2026-12-07 (R1965, 04:33) — 训练仍停·pretrain agent活跃(cline会话运行中,正在读train.sh理解多节点SSH)·NFS缓存已复制完成(24GB/484files→/nas_train/app.e0031982/code/BaiZe-ISEDA2027/cache/baize_index_cache/)·train.sh已加BAIZE_INDEX_CACHE_DIR·⚠️verify_config FAIL(common.env md5不匹配FROZEN.bak)·⚠️pretrain尝试SSH 10.239.8.29(应为10.239.2.29)失败·夜间令6项全闭合:①canary证据r1+r2②新源排除方案11文件③未改s1.env/cursor/shuffle④READY未写(正确)⑤iter→0404000更正⑥夜间摘要已更新至§30·corrected JSON就绪(52wrapping→0,待08:30部署)·ckpt=404000完好·.12 MemAvail=1869GB/Anon=7.5GB·outbox无READY✅·WAITING:1(等pretrain修复verify_config+SSH后重启→监控canary)**
 >
 > **⚠️ 步数更正（03:10）**：此前 §27 写「最后 iter 405,720 / 损失 1,720 步」系**估算错误**。实测 `grep -c 'Step Time' master.log` = **172**。实际损失 = 172 步（404,000→404,172）。ckpt 404,000 完好。
 >
@@ -73,11 +73,11 @@ WAITING: 1
 > **夜间令: OOM 崩溃→记录状态等08:30不重启·等用户到岗决定**
 
 ```
-PHASE:        pretrain重启训练→04:11再崩(/tmp非NFS共享)·pretrain agent修复中(搜Megatron源码)·OOM修复有效(Anon172GB)·ckpt=404000完好
-已完成:       夜间令6项✅ · canary证据r1+r2(100offset/52wrapping/3.56%overlap) · 新源排除方案 · iter更正 · 夜间摘要(328行) · OOM根因分析 · corrected JSON(0wrapping,未部署)
-当前动作:     04:24 状态复核：训练仍停·pretrain agent活跃(PID2087675)·两机0%/0MiB·.12 MemAvail=1783GB(全恢复)·s1.env未改(120shard✅)·无新训练进程
-下一步:       等pretrain修复/tmp→NFS路径后重启 → 监控canary(100 offset+0 wrapping+step≤7.4s+0OOM) → canary通过后写outbox READY → 08:30交班
-阻塞:         pretrain正在修复/tmp→NFS共享路径 · data不restart不改编译配置(夜间令)
+PHASE:        pretrain修复NFS缓存路径+verify_config FAIL+SSH IP错误·OOM修复有效(Anon172GB)·ckpt=404000完好
+已完成:       夜间令6项✅ · canary证据r1+r2(100offset/52wrapping/3.56%overlap) · 新源排除方案 · iter更正 · 夜间摘要(§30) · OOM根因分析 · corrected JSON(0wrapping,未部署)
+当前动作:     04:33 状态复核：训练仍停·pretrain agent活跃(cline运行中)·NFS缓存复制完成(24GB)·verify_config FAIL(common.env md5不匹配)·SSH IP错误(10.239.8.29应为10.239.2.29)·两机0%/0MiB·.12 MemAvail=1869GB·s1.env未改(120shard✅)
+下一步:       等pretrain修复verify_config+SSH后重启 → 监控canary(100 offset+0 wrapping+step≤7.4s+0OOM) → canary通过后写outbox READY → 08:30交班
+阻塞:         pretrain verify_config FAIL(common.env md5不匹配) + SSH IP错误(10.239.8.29) · data不restart不改编译配置(夜间令)
 ERROR_COUNT:  0
 ```
 >

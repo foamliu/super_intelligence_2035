@@ -326,3 +326,27 @@
 6. **两个独立问题的修复路径**：
    - Wrapping（52 shard, 3.56% overlap）→ corrected JSON ✅（就绪，待部署）
    - OOM（1.8TB Anon > 2TB RAM）→ BAIZE_INDEX_CACHE_DIR + NUM_WORKERS=4 ✅（已验证有效，Anon 172GB）+ NFS 路径（待 pretrain 修复）
+
+#### §30 更新 · 04:33 · pretrain agent 活跃修复中 · NFS 缓存已复制 · verify_config FAIL · SSH IP 错误
+
+**04:33 实测**（pretrain loop log + /proc/meminfo + GPU + cache dir check）：
+
+- **训练**: 🛑 仍停 · 两机 16 卡全 0%/0MiB · 无训练进程
+- **ckpt**: 404,000 完好
+- **pretrain agent**: ✅ 活跃（cline 会话运行中 · loop log 04:33 仍在写入 · 正在读 train.sh 理解多节点 SSH 机制）
+- **NFS 缓存复制**: ✅ 完成（24GB / 484 files · `/nas_train/app.e0031982/code/BaiZe-ISEDA2027/cache/baize_index_cache/` · 最后文件 04:31）
+- **train.sh 修改**: ✅ 已加 `BAIZE_INDEX_CACHE_DIR` 到 PYTORCH_ENV（train.sh:296）
+- **⚠️ verify_config FAIL**: common.env md5 不匹配 FROZEN.bak（now=303d781... vs bak=f2277b1...）— 可能因 NUM_WORKERS 改动或其他配置变更
+- **⚠️ SSH IP 错误**: pretrain agent 尝试 `ssh 10.239.8.29`（应为 `10.239.2.29`）→ Host key verification failed · 但 common.env MASTER_IP=10.239.2.12 正确
+- **s1.env**: 仍指向 `cursor_offsets_350k_120shard.json`（120shard 原版，52 wrapping）· 未改 ✅
+- **.12 内存**: MemAvail=1,869GB / Anon=7.5GB / Cached=198GB（全恢复）
+- **corrected JSON**: ✅ 就绪未部署（`cursor_offsets_350k_120shard_corrected.json`，0 wrapping）
+
+**夜间令 6 项状态（不变）**: 1✅ 2✅ 3✅ 4❌(正确) 5✅ 6✅(本文)
+**canary / READY 状态（不变）**: 52 wrapping / 3.56% overlap / corrected JSON 就绪未部署 / READY 未写 ✅
+
+**08:30 到岗需关注**:
+1. **pretrain verify_config FAIL** — common.env md5 不匹配，需确认哪些改动是预期的
+2. **SSH IP 错误** — pretrain 尝试 10.239.8.29（应为 10.239.2.29），可能导致无法启动 .29 rank1
+3. **NFS 缓存路径** — `/nas_train/app.e0031982/code/BaiZe-ISEDA2027/cache/baize_index_cache`（注意：不在 super_intelligence_2035 目录下，是另一个 BaiZe-ISEDA2027 目录）
+4. **corrected JSON 仍需部署** — 解决 52 wrapping，但需用户到岗后决定（夜间令禁止改 s1.env）
