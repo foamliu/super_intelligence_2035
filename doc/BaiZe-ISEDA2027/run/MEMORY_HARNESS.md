@@ -215,16 +215,17 @@ HTTP 429 time=93.5s               （5 次 retry 全失败后返回 429）
 
 > ✅ **用户令 · 2026-11-29 08:2x — 跑完 r2 → 妥善保存 → 启动 r3** · ✅ 全闭环（r3 eval 8/8 DONE + 3run HTML + r3 tarball + git push 2 commits 00ff819a7f+402b23a1d4）
 >
-> **当前状态 2026-12-06 10:22（wake545·8 arms RUNNING on fixed 100-set·650/900 done·589 non-empty patch·429 ~100% since 09:46·arms stalled but alive）**
+> **当前状态 2026-12-06 11:07（wake546·8 arms RUNNING on fixed 100-set·684/900 done·603 non-empty patch·429 easing ~24 cases/h）**
 > **用户令 2026-12-06 生效**: 固定 ablation 清单=arm8 金标前 100 instance_id·9 臂同集同跑·🚫 交集。ablation_set_100.txt sha256=a88158d237824dfbd2fb780eabefe0fdc4c2a29862eb9fa38872b2a3e09c01ec.
-> **Q1-Q4 已答 + 复核（见上方 §❓）**: 429 来自上游网关 per-key 限流（直连测试 3/3 429），非共享代理自拥塞；切 per-arm proxy 无效；建议维持现状或加多 key。10:22 复核：9090 log=0 行 429✓·9100 log=24,685 行 429（8,669 unique 429'd req）✓·首次 429 率=8.7%✓·last 30min 仅 1 success（vs 09:00-10:00=2,720）⇒ 限流自 ~09:46 起恶化至 ~100%。
-> **本轮动作 (wake545)**: ①复核 Q1-Q4 答案准确性（9090=0 429✓·9100=8,669 unique 429✓·8.7% rate✓） ②progress 快照: arm0=71(64)·arm1=57(53)·arm2=58(52)·arm3=60(53)·arm4=84(77)·arm5=71(65)·arm6=75(67)·arm7=73(65)·arm8=101(93) ③arm8=101/100 DONE·其余 8 臂在跑但 429-blocked ④09:46 后新写文件 patch 全空（429/infra），需后续补跑 ⑤系统健康:load ~24/224✅·mem avail ~1150G✅·shm 3%✅
-> **Progress (10:22)**: Total predictions=650/900·Total patch_nonempty=589(90.6%)·Remaining=250. arm8 finished; 8 arms still running but 429-blocked since ~09:46.
-> **429 STATUS**: usage_9100 last success=10:01:11·last 30min=1 success·last 10min=0. gw_proxy:9100 仍活跃写入 429 retry. Arms alive but producing empty patches. infra≠能力.
-> **Sentinel HEALTHY**: loop PID3395129·sentinel PID3263625·gw_proxy 9090(PID1610342)+9100(PID2902792) UP.
-> **PLAN**: ①等 429 缓解（上游 key 配额恢复后 arms 自动续跑） ②arms that exit→restart remaining blocked cases ③when all 9×100→eval ④出 9-way ablation 报告(分母=100, McNemar).
-> **System health**: load ~24/224✅·mem avail ~1150G✅·shm 3%✅·disk OK✅·All nice19.
-> **next wake**: check if 429 eased·monitor arm progress·restart finished arms — WAITING=0
+> **分母 bug 已修复 (commit 04d584eef6)**: merge/eval 不再过滤空 patch→n=100/arm·分母=900=9×100·非~800。
+> **Q1-Q4 已答（见上方 §❓）**: 429 来自上游网关 per-key 限流（直连测试 3/3 429），非共享代理自拥塞；切 per-arm proxy 无效；建议维持现状或加多 key。
+> **本轮动作 (wake546)**: ①确认分母 bug 修复已落地（commit 04d584eef6·run_verified_full.py L367/L506/L532+stop_arms_at_100.sh） ②progress 快照(11:07): arm0=75(65)·arm1=64(57)·arm2=63(55)·arm3=64(55)·arm4=87(78)·arm5=75(66)·arm6=79(68)·arm7=76(66)·arm8=101(93) ③arm8=101/100 DONE·8 arms 在跑 ④9100 仍有 429 retry 但 usage_9100.jsonl 显示 11:07 有成功请求→限流部分缓解 ⑤系统健康:load 24/224✅·mem avail 1212G✅·shm 3%✅·disk 89%✅
+> **Progress (11:07)**: Total=684/900(+34 since 10:22)·nonempty=603(88.2%)·Remaining=216. arm8 done. Rate ~24 cases/h→ETA ~9h (~20:00).
+> **429 STATUS**: 9100.log 仍有 429 retry 但 usage_9100.jsonl 有 11:07 成功请求→限流部分缓解（vs 10:22 last success=10:01）。
+> **Sentinel HEALTHY**: loop+sentinel+gw_proxy 9090+9100 UP.
+> **PLAN**: ①等 429 继续缓解（arms 自动续跑） ②arms exit→restart remaining ③all 9×100 done→eval(分母=100) ④出 9-way ablation 报告(McNemar).
+> **System health**: load 24/224✅·mem avail 1212G✅·shm 3%✅·disk 89%✅·All nice19.
+> **next wake**: check arm progress·429 status·restart finished arms — WAITING=0
 
 > 📦 06:33+06:22心跳已归档 → daily-memories-harness/2026-12-06.md
 
