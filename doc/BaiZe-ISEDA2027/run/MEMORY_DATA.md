@@ -27,7 +27,7 @@ WAITING: 0
 >
 > **pretrain 需做的**：① **不要改 s1.env 的 BLEND_CURSOR_OFFSETS_JSON**（pretrain 之前回退为 9src，已由 data 修复为 120shard）② 从 iter_0404000 resume（**唯一恢复点**，2026-12-06 夜间令更正：原 iter_350000 作废） ③ runtime canary：`[blend-hot-switch]` 日志应显示 100 行 per-shard offset（120 entries 中 100 shared 有非零 offset，20 new offset=0 跳过）/ step≤7.4s / 0 OOM / 0 NaN ④ canary 通过后 data 写 outbox READY 行
 
-> 🔧 **心跳 · 2026-12-06 (R1925, 23:38) — 夜间令全部完成·训练持续运行(43+步,~7.8s,0OOM/NaN)·corrected JSON 验证0 wrapping·等08:00部署·WAITING:0**
+> 🔧 **心跳 · 2026-12-06 (R1926, 23:46) — 夜间令全部完成·训练运行480步·⚠️内存告警AnonPages 1.56TB增~1GB/min·corrected方案待08:00部署·WAITING:0**
 >
 > **夜间令 6 项交付状态（全部✅）**：
 > 1. ✅ Canary 证据 → `reports/s2_runtime_offset_evidence_r1.json`（100 非零 offset / 52 wrapping / 4.85% overlap / 7.92s avg / 0 NaN / 0 OOM）
@@ -43,17 +43,27 @@ WAITING: 0
 > - 验证：corrected JSON 120 entries, Σ=89,600,050, **0 wrapping**（Python 复核确认）
 > - 交付物：`cursor_offsets_350k_120shard_corrected.json` + `blend_s2_preblend_9src_zerovlap_corrected.tsv` + `DEPLOY_CORRECTED_OFFSETS.md`
 >
-> **训练状态（只读监控）**：训练从 iter_0404000 resume，已完成 43+ 步（canary 200 步已过），step time 7.62–8.31s（均值 ~7.8s，>7.4s 目标），0 OOM / 0 NaN，持续运行中。
+> **训练状态（只读监控 · iter 404480, 480步 since resume）**：
+> - Step time: 7.62–8.31s（均值 ~7.8s，>7.4s 目标，与 canary 期一致未改善）
+> - 0 NaN / 0 OOM，GPU 8×100% 利用率
+> - s1.env 仍指向 `cursor_offsets_350k_120shard.json`（未修正版，52 wrapping）
+>
+> **⚠️ 内存告警（23:45 采样）**：
+> - AnonPages = **1.56 TB**（S1 时仅 666 GB，增长 2.3×）
+> - MemAvailable = **232 GB** / SwapFree = **469 MB**（swap 几乎满）
+> - 30s 采样：AnonPages +496 MB → 增长率 **~1 GB/min**
+> - 前次 S2 OOM 在 920 步；当前 480 步，按线性增长 ETA **~3.9h（step~2280）**
+> - 夜间令禁止 restart，仅监控；若 08:00 前 OOM，需提前部署 corrected 方案
 >
 > **⚠️ 次日 P0（08:30 到岗后，方案已就绪，直接部署）**：
 > 1. 停训练（.12+.29）→ 2. 部署 corrected TSV + cursor JSON → 3. 从 iter_0404000 resume → 4. 200 步 canary → 5. 判据：0 wrapping + step≤7.4s → 6. 写 outbox READY
 
 ```
-PHASE:        夜间令全部完成 · 训练持续运行(已知 wrapping 问题) · corrected 方案就绪待 08:00 部署
+PHASE:        夜间令全部完成 · 训练运行480步(已知wrapping 4.85%) · ⚠️内存告警AnonPages 1.56TB增1GB/min · corrected方案待08:00部署
 已完成:       canary 证据 ✅ · wrapping 修复方案(0 wrapping, 未部署) ✅ · 新源排除方案 ✅ · iter 更正 ✅ · 夜间摘要 ✅
-当前动作:     只读监控训练运行（43+步, ~7.8s, 0 OOM/NaN），等 08:00 到岗部署修正方案
+当前动作:     只读监控训练（iter 404480, ~7.8s, 0 OOM/NaN）+ 内存增长告警追踪
 下一步:       P0 部署 corrected offsets + TSV → 从 iter_0404000 resume → 200 步 canary → 0 wrapping + step≤7.4s → 写 READY
-阻塞:         无（修复方案已就绪，等次日部署）
+阻塞:         无（修复方案已就绪，等次日部署；⚠️ 内存增长若持续，08:00前可能OOM）
 ERROR_COUNT:  0
 ```
 >

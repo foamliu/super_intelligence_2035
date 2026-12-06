@@ -128,3 +128,25 @@
 - ❌ 未部署修正方案（只写新路径文件 + 部署指南）
 - ❌ 未部署新源排除方案（只准备脚本+清单）
 - ✅ 只做了只读监控 + 脚本/JSON 准备（新路径）+ 文档更正 + canary 证据 + 修复方案准备
+
+---
+
+## 8. 持续监控更新（23:46 · R1926 唤醒）
+
+### 训练进度
+- iter **404480** / 700000（480 步 since resume from 404000）
+- Step time: 7.62–8.31s（均值 ~7.8s，与 canary 期一致，仍 >7.4s 目标）
+- 0 NaN / 0 OOM / GPU 8×100%
+
+### ⚠️ 内存告警（新增）
+- AnonPages = **1.56 TB**（S1 时期仅 666 GB → 增长 2.3×）
+- MemAvailable = **232 GB** / SwapFree = **469 MB**（swap 几乎满）
+- 30s 双采样：AnonPages 增长 **~496 MB / 30s ≈ 1 GB/min**
+- 前次 S2 OOM 发生在 920 步；当前 480 步
+- 按线性增长估算：ETA ~3.9h → step ~2280 可能 OOM（即 ~03:30 左右）
+- 夜间令禁止 restart，仅监控记录；**若 08:00 前发生 OOM，corrected 方案需提前部署**
+
+### 建议
+1. 若 03:00 前 AnonPages 仍持续增长，考虑提前（08:00 前）部署 corrected 方案并重启
+2. corrected 方案权重再分配后 shard 数不变，内存画像可能不变 → step time 超标问题需另行解决
+3. pretrain 需确认不再回退 s1.env 的 CURSOR JSON
