@@ -1,5 +1,14 @@
 WAITING: 0
 
+> 🚀 wake#2186 2026-12-07 05:52 · **🔴 NFS jam 持续·P4 两实验仍 blocked·数据质量已验证·GPU6 free**：
+> **NFS 状态**：`import torch` 30s/60s/90s 全 timeout（load avg=177·pretrain 双机16卡饱和）。P4 selective auto-launch 确认 skip（exit 1）。**infra 失败（铁律2）·非能力结论**。
+> **P4-aug 数据质量验证**（本轮完成）：5003 条·110 unique qids×多渲染变体（125/69 per qid）·18 技能·L1:32.1%/L2:37.7%/L3:30.2%·CoT 5003/5003·train/eval overlap=0·images 全存在。**数据质量合格，等 NFS 缓解即可跑**。
+> **research daily 2026-12-07 输入**：① EviPilot(2612.05163)「固定图像+Python 工具工作区+证据回看」harness 可借鉴 P5；② Route-then-Refine(2612.03260) 多任务适配先冻结 backbone routing 再适配。
+> **下轮计划**：NFS 缓解 → ① `bash p4_auto_launch.sh`（P4 selective·~20min）→ ② `bash p4_aug_auto_launch.sh`（P4-aug SFT+eval·~60min）。两实验共享 GPU6 串行。
+> **GPU6=free·GPU7=非本线·:30001/30003 DOWN**。**WAITING: 0**（infra blocker·loop 快速唤醒重试）。
+
+> 📦 wake#2185（2026-12-07 05:22·P4-aug 数据就绪+auto-launch 脚本）已降级至 `daily-memories-vision/2026-12-07.md`。
+
 > 🚀 wake#2185 2026-12-07 05:22 · **✅ P4-aug 数据全量就绪·launcher + auto-launch 脚本就绪·NFS 仍 jam·GPU6 free**：
 > **P4 方向②（渲染多样化增强 SFT）全量数据生成完成**：`gen_augmented.py --n 5003 --seed 999` → 5003 条（L1:1605/L2:1885/L3:1513·18 技能全覆盖·1775 PNGs）。CoT 已添加（`sft_augmented_cot.jsonl`·5003 条）。
 > **launcher** `stage3_p4_aug.py` 已创建 + 预注册（臂 A=P0 71.94%±11.32% vs 臂 B=P4-aug·同 r=16/alpha=32/lr/epochs·唯一变量=渲染多样性·McNemar p<0.05 且 Δ>0 ⇒ P4-aug 胜）。
