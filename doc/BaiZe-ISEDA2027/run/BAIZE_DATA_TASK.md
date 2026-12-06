@@ -1,4 +1,20 @@
 # BAIZE_DATA_TASK.md
+### 🌙 夜间作业令（2026-12-06 22:0x → 12-07 08:00）· 只读监控 + 准备排除方案（不部署）
+> 用户 22:00 下班、**08:30 到岗**。夜间 actions 如下（**不改**正在被训练读取的任何文件）：
+>
+> **1. 守 canary（只读）**：pretrain 起跑后，从日志抽取 offset 生效证据——应见 **100 条非零 offset**（120 条中 20 条新源为 0）；落 `reports/s2_runtime_offset_evidence_r1.json`（含日志行号/条数/前 3 条样例）。
+>
+> **2. 准备「新源文档级排除」方案（只准备，不部署）**：`stackv3_filt` / `math_new_combined` 各产出 ① 旧 5src 已读 doc-id 排除表 ② 改写后的 `.idx`（**写新路径，禁止原地覆盖**）③ 守恒校验（排除量 vs 预计 4.6M samples）。落 `data/blendswitch/new_src_exclusion_20261206/`；**只提交脚本 + 清单 + 哈希，不提交大二进制**。
+>
+> **3. 禁止**：改 `s1.env` / `cursor_offsets_*.json` / `shuffle_index.npy` / 任何训练正在读的文件；不 restart 训练。
+>
+> **4. READY 行**：pretrain 的 200 步 canary 通过后，按此前令写 outbox READY（注明 120 条 offset、0 违规、实际加载点 404000）。
+>
+> **5. 更正一处**：你部署记录里写的「pretrain 需从 iter_350000 resume」改为 **`iter_0404000`**（唯一恢复点），避免次日混淆。
+>
+> **6. 08:00 前交一页《夜间摘要》**：canary 证据、排除方案进度（两源各完成到哪）、是否已写 READY、次日建议。
+
+
 
 ### 🚦 用户令（2026-12-06 21:3x）· 推进：部署 120-shard offsets（口径已确认：各源已消费 37%–52%，剩 48%–62%）
 > 用户已确认 pretrain FULL 审核的 37%–52% 口径；**52.2% 为正确口径，5.04% 作废**。
