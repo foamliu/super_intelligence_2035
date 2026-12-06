@@ -1,0 +1,1505 @@
+{
+  "source": "ufw_l1_en_hq",
+  "domain": "web",
+  "shared": true,
+  "s1_consumed": 4480000,
+  "s2_need": 2688000,
+  "status": "DONE",
+  "audit_type": "per-shard range + permutation check",
+  "num_shards": 96,
+  "total_docs": 56528134,
+  "remaining_after_s1": 52048134,
+  "wrap": false,
+  "total_s1_positions": 4480000,
+  "total_s2_positions": 2688000,
+  "total_overlap_positions": 0,
+  "overlap_rate_vs_s2_pct": 0.0,
+  "overlap_rate_vs_s1_pct": 0.0,
+  "permutation_failures": 0,
+  "shard_details": [
+    {
+      "shard_idx": 0,
+      "shard_name": "GPTDataset_indices",
+      "shard_size": 586885,
+      "global_range": [
+        0,
+        586885
+      ],
+      "s1_local_range": [
+        0,
+        586885
+      ],
+      "s2_local_range": null,
+      "s1_docs": 586885,
+      "s2_docs": 0,
+      "overlap_positions": 0,
+      "permutation_ok": true
+    },
+    {
+      "shard_idx": 1,
+      "shard_name": "GPTDataset_indices",
+      "shard_size": 586885,
+      "global_range": [
+        586885,
+        1173770
+      ],
+      "s1_local_range": [
+        0,
+        586885
+      ],
+      "s2_local_range": null,
+      "s1_docs": 586885,
+      "s2_docs": 0,
+      "overlap_positions": 0,
+      "permutation_ok": true
+    },
+    {
+      "shard_idx": 2,
+      "shard_name": "GPTDataset_indices",
+      "shard_size": 586885,
+      "global_range": [
+        1173770,
+        1760655
+      ],
+      "s1_local_range": [
+        0,
+        586885
+      ],
+      "s2_local_range": null,
+      "s1_docs": 586885,
+      "s2_docs": 0,
+      "overlap_positions": 0,
+      "permutation_ok": true
+    },
+    {
+      "shard_idx": 3,
+      "shard_name": "GPTDataset_indices",
+      "shard_size": 586885,
+      "global_range": [
+        1760655,
+        2347540
+      ],
+      "s1_local_range": [
+        0,
+        586885
+      ],
+      "s2_local_range": null,
+      "s1_docs": 586885,
+      "s2_docs": 0,
+      "overlap_positions": 0,
+      "permutation_ok": true
+    },
+    {
+      "shard_idx": 4,
+      "shard_name": "GPTDataset_indices",
+      "shard_size": 586885,
+      "global_range": [
+        2347540,
+        2934425
+      ],
+      "s1_local_range": [
+        0,
+        586885
+      ],
+      "s2_local_range": null,
+      "s1_docs": 586885,
+      "s2_docs": 0,
+      "overlap_positions": 0,
+      "permutation_ok": true
+    },
+    {
+      "shard_idx": 5,
+      "shard_name": "GPTDataset_indices",
+      "shard_size": 586885,
+      "global_range": [
+        2934425,
+        3521310
+      ],
+      "s1_local_range": [
+        0,
+        586885
+      ],
+      "s2_local_range": null,
+      "s1_docs": 586885,
+      "s2_docs": 0,
+      "overlap_positions": 0,
+      "permutation_ok": true
+    },
+    {
+      "shard_idx": 6,
+      "shard_name": "GPTDataset_indices",
+      "shard_size": 586840,
+      "global_range": [
+        3521310,
+        4108150
+      ],
+      "s1_local_range": [
+        0,
+        586840
+      ],
+      "s2_local_range": null,
+      "s1_docs": 586840,
+      "s2_docs": 0,
+      "overlap_positions": 0,
+      "permutation_ok": true
+    },
+    {
+      "shard_idx": 7,
+      "shard_name": "GPTDataset_indices",
+      "shard_size": 586840,
+      "global_range": [
+        4108150,
+        4694990
+      ],
+      "s1_local_range": [
+        0,
+        371850
+      ],
+      "s2_local_range": [
+        371850,
+        586840
+      ],
+      "s1_docs": 371850,
+      "s2_docs": 214990,
+      "overlap_positions": 0,
+      "permutation_ok": true
+    },
+    {
+      "shard_idx": 8,
+      "shard_name": "GPTDataset_indices",
+      "shard_size": 586840,
+      "global_range": [
+        4694990,
+        5281830
+      ],
+      "s1_local_range": null,
+      "s2_local_range": [
+        0,
+        586840
+      ],
+      "s1_docs": 0,
+      "s2_docs": 586840,
+      "overlap_positions": 0,
+      "permutation_ok": true
+    },
+    {
+      "shard_idx": 9,
+      "shard_name": "GPTDataset_indices",
+      "shard_size": 586840,
+      "global_range": [
+        5281830,
+        5868670
+      ],
+      "s1_local_range": null,
+      "s2_local_range": [
+        0,
+        586840
+      ],
+      "s1_docs": 0,
+      "s2_docs": 586840,
+      "overlap_positions": 0,
+      "permutation_ok": true
+    },
+    {
+      "shard_idx": 10,
+      "shard_name": "GPTDataset_indices",
+      "shard_size": 586840,
+      "global_range": [
+        5868670,
+        6455510
+      ],
+      "s1_local_range": null,
+      "s2_local_range": [
+        0,
+        586840
+      ],
+      "s1_docs": 0,
+      "s2_docs": 586840,
+      "overlap_positions": 0,
+      "permutation_ok": true
+    },
+    {
+      "shard_idx": 11,
+      "shard_name": "GPTDataset_indices",
+      "shard_size": 586840,
+      "global_range": [
+        6455510,
+        7042350
+      ],
+      "s1_local_range": null,
+      "s2_local_range": [
+        0,
+        586840
+      ],
+      "s1_docs": 0,
+      "s2_docs": 586840,
+      "overlap_positions": 0,
+      "permutation_ok": true
+    },
+    {
+      "shard_idx": 12,
+      "shard_name": "GPTDataset_indices",
+      "shard_size": 586608,
+      "global_range": [
+        7042350,
+        7628958
+      ],
+      "s1_local_range": null,
+      "s2_local_range": [
+        0,
+        125650
+      ],
+      "s1_docs": 0,
+      "s2_docs": 125650,
+      "overlap_positions": 0,
+      "permutation_ok": true
+    },
+    {
+      "shard_idx": 13,
+      "shard_name": "GPTDataset_indices",
+      "shard_size": 586608,
+      "global_range": [
+        7628958,
+        8215566
+      ],
+      "s1_local_range": null,
+      "s2_local_range": null,
+      "s1_docs": 0,
+      "s2_docs": 0,
+      "overlap_positions": 0,
+      "permutation_ok": true
+    },
+    {
+      "shard_idx": 14,
+      "shard_name": "GPTDataset_indices",
+      "shard_size": 586608,
+      "global_range": [
+        8215566,
+        8802174
+      ],
+      "s1_local_range": null,
+      "s2_local_range": null,
+      "s1_docs": 0,
+      "s2_docs": 0,
+      "overlap_positions": 0,
+      "permutation_ok": true
+    },
+    {
+      "shard_idx": 15,
+      "shard_name": "GPTDataset_indices",
+      "shard_size": 586608,
+      "global_range": [
+        8802174,
+        9388782
+      ],
+      "s1_local_range": null,
+      "s2_local_range": null,
+      "s1_docs": 0,
+      "s2_docs": 0,
+      "overlap_positions": 0,
+      "permutation_ok": true
+    },
+    {
+      "shard_idx": 16,
+      "shard_name": "GPTDataset_indices",
+      "shard_size": 586608,
+      "global_range": [
+        9388782,
+        9975390
+      ],
+      "s1_local_range": null,
+      "s2_local_range": null,
+      "s1_docs": 0,
+      "s2_docs": 0,
+      "overlap_positions": 0,
+      "permutation_ok": true
+    },
+    {
+      "shard_idx": 17,
+      "shard_name": "GPTDataset_indices",
+      "shard_size": 586608,
+      "global_range": [
+        9975390,
+        10561998
+      ],
+      "s1_local_range": null,
+      "s2_local_range": null,
+      "s1_docs": 0,
+      "s2_docs": 0,
+      "overlap_positions": 0,
+      "permutation_ok": true
+    },
+    {
+      "shard_idx": 18,
+      "shard_name": "GPTDataset_indices",
+      "shard_size": 586403,
+      "global_range": [
+        10561998,
+        11148401
+      ],
+      "s1_local_range": null,
+      "s2_local_range": null,
+      "s1_docs": 0,
+      "s2_docs": 0,
+      "overlap_positions": 0,
+      "permutation_ok": true
+    },
+    {
+      "shard_idx": 19,
+      "shard_name": "GPTDataset_indices",
+      "shard_size": 586403,
+      "global_range": [
+        11148401,
+        11734804
+      ],
+      "s1_local_range": null,
+      "s2_local_range": null,
+      "s1_docs": 0,
+      "s2_docs": 0,
+      "overlap_positions": 0,
+      "permutation_ok": true
+    },
+    {
+      "shard_idx": 20,
+      "shard_name": "GPTDataset_indices",
+      "shard_size": 586403,
+      "global_range": [
+        11734804,
+        12321207
+      ],
+      "s1_local_range": null,
+      "s2_local_range": null,
+      "s1_docs": 0,
+      "s2_docs": 0,
+      "overlap_positions": 0,
+      "permutation_ok": true
+    },
+    {
+      "shard_idx": 21,
+      "shard_name": "GPTDataset_indices",
+      "shard_size": 586403,
+      "global_range": [
+        12321207,
+        12907610
+      ],
+      "s1_local_range": null,
+      "s2_local_range": null,
+      "s1_docs": 0,
+      "s2_docs": 0,
+      "overlap_positions": 0,
+      "permutation_ok": true
+    },
+    {
+      "shard_idx": 22,
+      "shard_name": "GPTDataset_indices",
+      "shard_size": 586403,
+      "global_range": [
+        12907610,
+        13494013
+      ],
+      "s1_local_range": null,
+      "s2_local_range": null,
+      "s1_docs": 0,
+      "s2_docs": 0,
+      "overlap_positions": 0,
+      "permutation_ok": true
+    },
+    {
+      "shard_idx": 23,
+      "shard_name": "GPTDataset_indices",
+      "shard_size": 586403,
+      "global_range": [
+        13494013,
+        14080416
+      ],
+      "s1_local_range": null,
+      "s2_local_range": null,
+      "s1_docs": 0,
+      "s2_docs": 0,
+      "overlap_positions": 0,
+      "permutation_ok": true
+    },
+    {
+      "shard_idx": 24,
+      "shard_name": "GPTDataset_indices",
+      "shard_size": 586098,
+      "global_range": [
+        14080416,
+        14666514
+      ],
+      "s1_local_range": null,
+      "s2_local_range": null,
+      "s1_docs": 0,
+      "s2_docs": 0,
+      "overlap_positions": 0,
+      "permutation_ok": true
+    },
+    {
+      "shard_idx": 25,
+      "shard_name": "GPTDataset_indices",
+      "shard_size": 586098,
+      "global_range": [
+        14666514,
+        15252612
+      ],
+      "s1_local_range": null,
+      "s2_local_range": null,
+      "s1_docs": 0,
+      "s2_docs": 0,
+      "overlap_positions": 0,
+      "permutation_ok": true
+    },
+    {
+      "shard_idx": 26,
+      "shard_name": "GPTDataset_indices",
+      "shard_size": 586098,
+      "global_range": [
+        15252612,
+        15838710
+      ],
+      "s1_local_range": null,
+      "s2_local_range": null,
+      "s1_docs": 0,
+      "s2_docs": 0,
+      "overlap_positions": 0,
+      "permutation_ok": true
+    },
+    {
+      "shard_idx": 27,
+      "shard_name": "GPTDataset_indices",
+      "shard_size": 586098,
+      "global_range": [
+        15838710,
+        16424808
+      ],
+      "s1_local_range": null,
+      "s2_local_range": null,
+      "s1_docs": 0,
+      "s2_docs": 0,
+      "overlap_positions": 0,
+      "permutation_ok": true
+    },
+    {
+      "shard_idx": 28,
+      "shard_name": "GPTDataset_indices",
+      "shard_size": 586098,
+      "global_range": [
+        16424808,
+        17010906
+      ],
+      "s1_local_range": null,
+      "s2_local_range": null,
+      "s1_docs": 0,
+      "s2_docs": 0,
+      "overlap_positions": 0,
+      "permutation_ok": true
+    },
+    {
+      "shard_idx": 29,
+      "shard_name": "GPTDataset_indices",
+      "shard_size": 586098,
+      "global_range": [
+        17010906,
+        17597004
+      ],
+      "s1_local_range": null,
+      "s2_local_range": null,
+      "s1_docs": 0,
+      "s2_docs": 0,
+      "overlap_positions": 0,
+      "permutation_ok": true
+    },
+    {
+      "shard_idx": 30,
+      "shard_name": "GPTDataset_indices",
+      "shard_size": 586481,
+      "global_range": [
+        17597004,
+        18183485
+      ],
+      "s1_local_range": null,
+      "s2_local_range": null,
+      "s1_docs": 0,
+      "s2_docs": 0,
+      "overlap_positions": 0,
+      "permutation_ok": true
+    },
+    {
+      "shard_idx": 31,
+      "shard_name": "GPTDataset_indices",
+      "shard_size": 586481,
+      "global_range": [
+        18183485,
+        18769966
+      ],
+      "s1_local_range": null,
+      "s2_local_range": null,
+      "s1_docs": 0,
+      "s2_docs": 0,
+      "overlap_positions": 0,
+      "permutation_ok": true
+    },
+    {
+      "shard_idx": 32,
+      "shard_name": "GPTDataset_indices",
+      "shard_size": 586481,
+      "global_range": [
+        18769966,
+        19356447
+      ],
+      "s1_local_range": null,
+      "s2_local_range": null,
+      "s1_docs": 0,
+      "s2_docs": 0,
+      "overlap_positions": 0,
+      "permutation_ok": true
+    },
+    {
+      "shard_idx": 33,
+      "shard_name": "GPTDataset_indices",
+      "shard_size": 586481,
+      "global_range": [
+        19356447,
+        19942928
+      ],
+      "s1_local_range": null,
+      "s2_local_range": null,
+      "s1_docs": 0,
+      "s2_docs": 0,
+      "overlap_positions": 0,
+      "permutation_ok": true
+    },
+    {
+      "shard_idx": 34,
+      "shard_name": "GPTDataset_indices",
+      "shard_size": 586481,
+      "global_range": [
+        19942928,
+        20529409
+      ],
+      "s1_local_range": null,
+      "s2_local_range": null,
+      "s1_docs": 0,
+      "s2_docs": 0,
+      "overlap_positions": 0,
+      "permutation_ok": true
+    },
+    {
+      "shard_idx": 35,
+      "shard_name": "GPTDataset_indices",
+      "shard_size": 586481,
+      "global_range": [
+        20529409,
+        21115890
+      ],
+      "s1_local_range": null,
+      "s2_local_range": null,
+      "s1_docs": 0,
+      "s2_docs": 0,
+      "overlap_positions": 0,
+      "permutation_ok": true
+    },
+    {
+      "shard_idx": 36,
+      "shard_name": "GPTDataset_indices",
+      "shard_size": 586892,
+      "global_range": [
+        21115890,
+        21702782
+      ],
+      "s1_local_range": null,
+      "s2_local_range": null,
+      "s1_docs": 0,
+      "s2_docs": 0,
+      "overlap_positions": 0,
+      "permutation_ok": true
+    },
+    {
+      "shard_idx": 37,
+      "shard_name": "GPTDataset_indices",
+      "shard_size": 586892,
+      "global_range": [
+        21702782,
+        22289674
+      ],
+      "s1_local_range": null,
+      "s2_local_range": null,
+      "s1_docs": 0,
+      "s2_docs": 0,
+      "overlap_positions": 0,
+      "permutation_ok": true
+    },
+    {
+      "shard_idx": 38,
+      "shard_name": "GPTDataset_indices",
+      "shard_size": 586892,
+      "global_range": [
+        22289674,
+        22876566
+      ],
+      "s1_local_range": null,
+      "s2_local_range": null,
+      "s1_docs": 0,
+      "s2_docs": 0,
+      "overlap_positions": 0,
+      "permutation_ok": true
+    },
+    {
+      "shard_idx": 39,
+      "shard_name": "GPTDataset_indices",
+      "shard_size": 586892,
+      "global_range": [
+        22876566,
+        23463458
+      ],
+      "s1_local_range": null,
+      "s2_local_range": null,
+      "s1_docs": 0,
+      "s2_docs": 0,
+      "overlap_positions": 0,
+      "permutation_ok": true
+    },
+    {
+      "shard_idx": 40,
+      "shard_name": "GPTDataset_indices",
+      "shard_size": 586892,
+      "global_range": [
+        23463458,
+        24050350
+      ],
+      "s1_local_range": null,
+      "s2_local_range": null,
+      "s1_docs": 0,
+      "s2_docs": 0,
+      "overlap_positions": 0,
+      "permutation_ok": true
+    },
+    {
+      "shard_idx": 41,
+      "shard_name": "GPTDataset_indices",
+      "shard_size": 586892,
+      "global_range": [
+        24050350,
+        24637242
+      ],
+      "s1_local_range": null,
+      "s2_local_range": null,
+      "s1_docs": 0,
+      "s2_docs": 0,
+      "overlap_positions": 0,
+      "permutation_ok": true
+    },
+    {
+      "shard_idx": 42,
+      "shard_name": "GPTDataset_indices",
+      "shard_size": 586958,
+      "global_range": [
+        24637242,
+        25224200
+      ],
+      "s1_local_range": null,
+      "s2_local_range": null,
+      "s1_docs": 0,
+      "s2_docs": 0,
+      "overlap_positions": 0,
+      "permutation_ok": true
+    },
+    {
+      "shard_idx": 43,
+      "shard_name": "GPTDataset_indices",
+      "shard_size": 586958,
+      "global_range": [
+        25224200,
+        25811158
+      ],
+      "s1_local_range": null,
+      "s2_local_range": null,
+      "s1_docs": 0,
+      "s2_docs": 0,
+      "overlap_positions": 0,
+      "permutation_ok": true
+    },
+    {
+      "shard_idx": 44,
+      "shard_name": "GPTDataset_indices",
+      "shard_size": 586958,
+      "global_range": [
+        25811158,
+        26398116
+      ],
+      "s1_local_range": null,
+      "s2_local_range": null,
+      "s1_docs": 0,
+      "s2_docs": 0,
+      "overlap_positions": 0,
+      "permutation_ok": true
+    },
+    {
+      "shard_idx": 45,
+      "shard_name": "GPTDataset_indices",
+      "shard_size": 586958,
+      "global_range": [
+        26398116,
+        26985074
+      ],
+      "s1_local_range": null,
+      "s2_local_range": null,
+      "s1_docs": 0,
+      "s2_docs": 0,
+      "overlap_positions": 0,
+      "permutation_ok": true
+    },
+    {
+      "shard_idx": 46,
+      "shard_name": "GPTDataset_indices",
+      "shard_size": 586958,
+      "global_range": [
+        26985074,
+        27572032
+      ],
+      "s1_local_range": null,
+      "s2_local_range": null,
+      "s1_docs": 0,
+      "s2_docs": 0,
+      "overlap_positions": 0,
+      "permutation_ok": true
+    },
+    {
+      "shard_idx": 47,
+      "shard_name": "GPTDataset_indices",
+      "shard_size": 586958,
+      "global_range": [
+        27572032,
+        28158990
+      ],
+      "s1_local_range": null,
+      "s2_local_range": null,
+      "s1_docs": 0,
+      "s2_docs": 0,
+      "overlap_positions": 0,
+      "permutation_ok": true
+    },
+    {
+      "shard_idx": 48,
+      "shard_name": "GPTDataset_indices",
+      "shard_size": 586658,
+      "global_range": [
+        28158990,
+        28745648
+      ],
+      "s1_local_range": null,
+      "s2_local_range": null,
+      "s1_docs": 0,
+      "s2_docs": 0,
+      "overlap_positions": 0,
+      "permutation_ok": true
+    },
+    {
+      "shard_idx": 49,
+      "shard_name": "GPTDataset_indices",
+      "shard_size": 586658,
+      "global_range": [
+        28745648,
+        29332306
+      ],
+      "s1_local_range": null,
+      "s2_local_range": null,
+      "s1_docs": 0,
+      "s2_docs": 0,
+      "overlap_positions": 0,
+      "permutation_ok": true
+    },
+    {
+      "shard_idx": 50,
+      "shard_name": "GPTDataset_indices",
+      "shard_size": 586658,
+      "global_range": [
+        29332306,
+        29918964
+      ],
+      "s1_local_range": null,
+      "s2_local_range": null,
+      "s1_docs": 0,
+      "s2_docs": 0,
+      "overlap_positions": 0,
+      "permutation_ok": true
+    },
+    {
+      "shard_idx": 51,
+      "shard_name": "GPTDataset_indices",
+      "shard_size": 586658,
+      "global_range": [
+        29918964,
+        30505622
+      ],
+      "s1_local_range": null,
+      "s2_local_range": null,
+      "s1_docs": 0,
+      "s2_docs": 0,
+      "overlap_positions": 0,
+      "permutation_ok": true
+    },
+    {
+      "shard_idx": 52,
+      "shard_name": "GPTDataset_indices",
+      "shard_size": 586658,
+      "global_range": [
+        30505622,
+        31092280
+      ],
+      "s1_local_range": null,
+      "s2_local_range": null,
+      "s1_docs": 0,
+      "s2_docs": 0,
+      "overlap_positions": 0,
+      "permutation_ok": true
+    },
+    {
+      "shard_idx": 53,
+      "shard_name": "GPTDataset_indices",
+      "shard_size": 586658,
+      "global_range": [
+        31092280,
+        31678938
+      ],
+      "s1_local_range": null,
+      "s2_local_range": null,
+      "s1_docs": 0,
+      "s2_docs": 0,
+      "overlap_positions": 0,
+      "permutation_ok": true
+    },
+    {
+      "shard_idx": 54,
+      "shard_name": "GPTDataset_indices",
+      "shard_size": 586186,
+      "global_range": [
+        31678938,
+        32265124
+      ],
+      "s1_local_range": null,
+      "s2_local_range": null,
+      "s1_docs": 0,
+      "s2_docs": 0,
+      "overlap_positions": 0,
+      "permutation_ok": true
+    },
+    {
+      "shard_idx": 55,
+      "shard_name": "GPTDataset_indices",
+      "shard_size": 586186,
+      "global_range": [
+        32265124,
+        32851310
+      ],
+      "s1_local_range": null,
+      "s2_local_range": null,
+      "s1_docs": 0,
+      "s2_docs": 0,
+      "overlap_positions": 0,
+      "permutation_ok": true
+    },
+    {
+      "shard_idx": 56,
+      "shard_name": "GPTDataset_indices",
+      "shard_size": 586186,
+      "global_range": [
+        32851310,
+        33437496
+      ],
+      "s1_local_range": null,
+      "s2_local_range": null,
+      "s1_docs": 0,
+      "s2_docs": 0,
+      "overlap_positions": 0,
+      "permutation_ok": true
+    },
+    {
+      "shard_idx": 57,
+      "shard_name": "GPTDataset_indices",
+      "shard_size": 586186,
+      "global_range": [
+        33437496,
+        34023682
+      ],
+      "s1_local_range": null,
+      "s2_local_range": null,
+      "s1_docs": 0,
+      "s2_docs": 0,
+      "overlap_positions": 0,
+      "permutation_ok": true
+    },
+    {
+      "shard_idx": 58,
+      "shard_name": "GPTDataset_indices",
+      "shard_size": 586186,
+      "global_range": [
+        34023682,
+        34609868
+      ],
+      "s1_local_range": null,
+      "s2_local_range": null,
+      "s1_docs": 0,
+      "s2_docs": 0,
+      "overlap_positions": 0,
+      "permutation_ok": true
+    },
+    {
+      "shard_idx": 59,
+      "shard_name": "GPTDataset_indices",
+      "shard_size": 586186,
+      "global_range": [
+        34609868,
+        35196054
+      ],
+      "s1_local_range": null,
+      "s2_local_range": null,
+      "s1_docs": 0,
+      "s2_docs": 0,
+      "overlap_positions": 0,
+      "permutation_ok": true
+    },
+    {
+      "shard_idx": 60,
+      "shard_name": "GPTDataset_indices",
+      "shard_size": 586074,
+      "global_range": [
+        35196054,
+        35782128
+      ],
+      "s1_local_range": null,
+      "s2_local_range": null,
+      "s1_docs": 0,
+      "s2_docs": 0,
+      "overlap_positions": 0,
+      "permutation_ok": true
+    },
+    {
+      "shard_idx": 61,
+      "shard_name": "GPTDataset_indices",
+      "shard_size": 586074,
+      "global_range": [
+        35782128,
+        36368202
+      ],
+      "s1_local_range": null,
+      "s2_local_range": null,
+      "s1_docs": 0,
+      "s2_docs": 0,
+      "overlap_positions": 0,
+      "permutation_ok": true
+    },
+    {
+      "shard_idx": 62,
+      "shard_name": "GPTDataset_indices",
+      "shard_size": 586074,
+      "global_range": [
+        36368202,
+        36954276
+      ],
+      "s1_local_range": null,
+      "s2_local_range": null,
+      "s1_docs": 0,
+      "s2_docs": 0,
+      "overlap_positions": 0,
+      "permutation_ok": true
+    },
+    {
+      "shard_idx": 63,
+      "shard_name": "GPTDataset_indices",
+      "shard_size": 586074,
+      "global_range": [
+        36954276,
+        37540350
+      ],
+      "s1_local_range": null,
+      "s2_local_range": null,
+      "s1_docs": 0,
+      "s2_docs": 0,
+      "overlap_positions": 0,
+      "permutation_ok": true
+    },
+    {
+      "shard_idx": 64,
+      "shard_name": "GPTDataset_indices",
+      "shard_size": 586074,
+      "global_range": [
+        37540350,
+        38126424
+      ],
+      "s1_local_range": null,
+      "s2_local_range": null,
+      "s1_docs": 0,
+      "s2_docs": 0,
+      "overlap_positions": 0,
+      "permutation_ok": true
+    },
+    {
+      "shard_idx": 65,
+      "shard_name": "GPTDataset_indices",
+      "shard_size": 586074,
+      "global_range": [
+        38126424,
+        38712498
+      ],
+      "s1_local_range": null,
+      "s2_local_range": null,
+      "s1_docs": 0,
+      "s2_docs": 0,
+      "overlap_positions": 0,
+      "permutation_ok": true
+    },
+    {
+      "shard_idx": 66,
+      "shard_name": "GPTDataset_indices",
+      "shard_size": 586585,
+      "global_range": [
+        38712498,
+        39299083
+      ],
+      "s1_local_range": null,
+      "s2_local_range": null,
+      "s1_docs": 0,
+      "s2_docs": 0,
+      "overlap_positions": 0,
+      "permutation_ok": true
+    },
+    {
+      "shard_idx": 67,
+      "shard_name": "GPTDataset_indices",
+      "shard_size": 586585,
+      "global_range": [
+        39299083,
+        39885668
+      ],
+      "s1_local_range": null,
+      "s2_local_range": null,
+      "s1_docs": 0,
+      "s2_docs": 0,
+      "overlap_positions": 0,
+      "permutation_ok": true
+    },
+    {
+      "shard_idx": 68,
+      "shard_name": "GPTDataset_indices",
+      "shard_size": 586585,
+      "global_range": [
+        39885668,
+        40472253
+      ],
+      "s1_local_range": null,
+      "s2_local_range": null,
+      "s1_docs": 0,
+      "s2_docs": 0,
+      "overlap_positions": 0,
+      "permutation_ok": true
+    },
+    {
+      "shard_idx": 69,
+      "shard_name": "GPTDataset_indices",
+      "shard_size": 586585,
+      "global_range": [
+        40472253,
+        41058838
+      ],
+      "s1_local_range": null,
+      "s2_local_range": null,
+      "s1_docs": 0,
+      "s2_docs": 0,
+      "overlap_positions": 0,
+      "permutation_ok": true
+    },
+    {
+      "shard_idx": 70,
+      "shard_name": "GPTDataset_indices",
+      "shard_size": 586585,
+      "global_range": [
+        41058838,
+        41645423
+      ],
+      "s1_local_range": null,
+      "s2_local_range": null,
+      "s1_docs": 0,
+      "s2_docs": 0,
+      "overlap_positions": 0,
+      "permutation_ok": true
+    },
+    {
+      "shard_idx": 71,
+      "shard_name": "GPTDataset_indices",
+      "shard_size": 586585,
+      "global_range": [
+        41645423,
+        42232008
+      ],
+      "s1_local_range": null,
+      "s2_local_range": null,
+      "s1_docs": 0,
+      "s2_docs": 0,
+      "overlap_positions": 0,
+      "permutation_ok": true
+    },
+    {
+      "shard_idx": 72,
+      "shard_name": "GPTDataset_indices",
+      "shard_size": 586449,
+      "global_range": [
+        42232008,
+        42818457
+      ],
+      "s1_local_range": null,
+      "s2_local_range": null,
+      "s1_docs": 0,
+      "s2_docs": 0,
+      "overlap_positions": 0,
+      "permutation_ok": true
+    },
+    {
+      "shard_idx": 73,
+      "shard_name": "GPTDataset_indices",
+      "shard_size": 586449,
+      "global_range": [
+        42818457,
+        43404906
+      ],
+      "s1_local_range": null,
+      "s2_local_range": null,
+      "s1_docs": 0,
+      "s2_docs": 0,
+      "overlap_positions": 0,
+      "permutation_ok": true
+    },
+    {
+      "shard_idx": 74,
+      "shard_name": "GPTDataset_indices",
+      "shard_size": 586449,
+      "global_range": [
+        43404906,
+        43991355
+      ],
+      "s1_local_range": null,
+      "s2_local_range": null,
+      "s1_docs": 0,
+      "s2_docs": 0,
+      "overlap_positions": 0,
+      "permutation_ok": true
+    },
+    {
+      "shard_idx": 75,
+      "shard_name": "GPTDataset_indices",
+      "shard_size": 586449,
+      "global_range": [
+        43991355,
+        44577804
+      ],
+      "s1_local_range": null,
+      "s2_local_range": null,
+      "s1_docs": 0,
+      "s2_docs": 0,
+      "overlap_positions": 0,
+      "permutation_ok": true
+    },
+    {
+      "shard_idx": 76,
+      "shard_name": "GPTDataset_indices",
+      "shard_size": 586449,
+      "global_range": [
+        44577804,
+        45164253
+      ],
+      "s1_local_range": null,
+      "s2_local_range": null,
+      "s1_docs": 0,
+      "s2_docs": 0,
+      "overlap_positions": 0,
+      "permutation_ok": true
+    },
+    {
+      "shard_idx": 77,
+      "shard_name": "GPTDataset_indices",
+      "shard_size": 586449,
+      "global_range": [
+        45164253,
+        45750702
+      ],
+      "s1_local_range": null,
+      "s2_local_range": null,
+      "s1_docs": 0,
+      "s2_docs": 0,
+      "overlap_positions": 0,
+      "permutation_ok": true
+    },
+    {
+      "shard_idx": 78,
+      "shard_name": "GPTDataset_indices",
+      "shard_size": 562562,
+      "global_range": [
+        45750702,
+        46313264
+      ],
+      "s1_local_range": null,
+      "s2_local_range": null,
+      "s1_docs": 0,
+      "s2_docs": 0,
+      "overlap_positions": 0,
+      "permutation_ok": true
+    },
+    {
+      "shard_idx": 79,
+      "shard_name": "GPTDataset_indices",
+      "shard_size": 562562,
+      "global_range": [
+        46313264,
+        46875826
+      ],
+      "s1_local_range": null,
+      "s2_local_range": null,
+      "s1_docs": 0,
+      "s2_docs": 0,
+      "overlap_positions": 0,
+      "permutation_ok": true
+    },
+    {
+      "shard_idx": 80,
+      "shard_name": "GPTDataset_indices",
+      "shard_size": 562562,
+      "global_range": [
+        46875826,
+        47438388
+      ],
+      "s1_local_range": null,
+      "s2_local_range": null,
+      "s1_docs": 0,
+      "s2_docs": 0,
+      "overlap_positions": 0,
+      "permutation_ok": true
+    },
+    {
+      "shard_idx": 81,
+      "shard_name": "GPTDataset_indices",
+      "shard_size": 562562,
+      "global_range": [
+        47438388,
+        48000950
+      ],
+      "s1_local_range": null,
+      "s2_local_range": null,
+      "s1_docs": 0,
+      "s2_docs": 0,
+      "overlap_positions": 0,
+      "permutation_ok": true
+    },
+    {
+      "shard_idx": 82,
+      "shard_name": "GPTDataset_indices",
+      "shard_size": 1125124,
+      "global_range": [
+        48000950,
+        49126074
+      ],
+      "s1_local_range": null,
+      "s2_local_range": null,
+      "s1_docs": 0,
+      "s2_docs": 0,
+      "overlap_positions": 0,
+      "permutation_ok": true
+    },
+    {
+      "shard_idx": 83,
+      "shard_name": "GPTDataset_indices",
+      "shard_size": 562562,
+      "global_range": [
+        49126074,
+        49688636
+      ],
+      "s1_local_range": null,
+      "s2_local_range": null,
+      "s1_docs": 0,
+      "s2_docs": 0,
+      "overlap_positions": 0,
+      "permutation_ok": true
+    },
+    {
+      "shard_idx": 84,
+      "shard_name": "GPTDataset_indices",
+      "shard_size": 965377,
+      "global_range": [
+        49688636,
+        50654013
+      ],
+      "s1_local_range": null,
+      "s2_local_range": null,
+      "s1_docs": 0,
+      "s2_docs": 0,
+      "overlap_positions": 0,
+      "permutation_ok": true
+    },
+    {
+      "shard_idx": 85,
+      "shard_name": "GPTDataset_indices",
+      "shard_size": 482688,
+      "global_range": [
+        50654013,
+        51136701
+      ],
+      "s1_local_range": null,
+      "s2_local_range": null,
+      "s1_docs": 0,
+      "s2_docs": 0,
+      "overlap_positions": 0,
+      "permutation_ok": true
+    },
+    {
+      "shard_idx": 86,
+      "shard_name": "GPTDataset_indices",
+      "shard_size": 482688,
+      "global_range": [
+        51136701,
+        51619389
+      ],
+      "s1_local_range": null,
+      "s2_local_range": null,
+      "s1_docs": 0,
+      "s2_docs": 0,
+      "overlap_positions": 0,
+      "permutation_ok": true
+    },
+    {
+      "shard_idx": 87,
+      "shard_name": "GPTDataset_indices",
+      "shard_size": 482688,
+      "global_range": [
+        51619389,
+        52102077
+      ],
+      "s1_local_range": null,
+      "s2_local_range": null,
+      "s1_docs": 0,
+      "s2_docs": 0,
+      "overlap_positions": 0,
+      "permutation_ok": true
+    },
+    {
+      "shard_idx": 88,
+      "shard_name": "GPTDataset_indices",
+      "shard_size": 482688,
+      "global_range": [
+        52102077,
+        52584765
+      ],
+      "s1_local_range": null,
+      "s2_local_range": null,
+      "s1_docs": 0,
+      "s2_docs": 0,
+      "overlap_positions": 0,
+      "permutation_ok": true
+    },
+    {
+      "shard_idx": 89,
+      "shard_name": "GPTDataset_indices",
+      "shard_size": 482688,
+      "global_range": [
+        52584765,
+        53067453
+      ],
+      "s1_local_range": null,
+      "s2_local_range": null,
+      "s1_docs": 0,
+      "s2_docs": 0,
+      "overlap_positions": 0,
+      "permutation_ok": true
+    },
+    {
+      "shard_idx": 90,
+      "shard_name": "GPTDataset_indices",
+      "shard_size": 494383,
+      "global_range": [
+        53067453,
+        53561836
+      ],
+      "s1_local_range": null,
+      "s2_local_range": null,
+      "s1_docs": 0,
+      "s2_docs": 0,
+      "overlap_positions": 0,
+      "permutation_ok": true
+    },
+    {
+      "shard_idx": 91,
+      "shard_name": "GPTDataset_indices",
+      "shard_size": 494383,
+      "global_range": [
+        53561836,
+        54056219
+      ],
+      "s1_local_range": null,
+      "s2_local_range": null,
+      "s1_docs": 0,
+      "s2_docs": 0,
+      "overlap_positions": 0,
+      "permutation_ok": true
+    },
+    {
+      "shard_idx": 92,
+      "shard_name": "GPTDataset_indices",
+      "shard_size": 494383,
+      "global_range": [
+        54056219,
+        54550602
+      ],
+      "s1_local_range": null,
+      "s2_local_range": null,
+      "s1_docs": 0,
+      "s2_docs": 0,
+      "overlap_positions": 0,
+      "permutation_ok": true
+    },
+    {
+      "shard_idx": 93,
+      "shard_name": "GPTDataset_indices",
+      "shard_size": 494383,
+      "global_range": [
+        54550602,
+        55044985
+      ],
+      "s1_local_range": null,
+      "s2_local_range": null,
+      "s1_docs": 0,
+      "s2_docs": 0,
+      "overlap_positions": 0,
+      "permutation_ok": true
+    },
+    {
+      "shard_idx": 94,
+      "shard_name": "GPTDataset_indices",
+      "shard_size": 988766,
+      "global_range": [
+        55044985,
+        56033751
+      ],
+      "s1_local_range": null,
+      "s2_local_range": null,
+      "s1_docs": 0,
+      "s2_docs": 0,
+      "overlap_positions": 0,
+      "permutation_ok": true
+    },
+    {
+      "shard_idx": 95,
+      "shard_name": "GPTDataset_indices",
+      "shard_size": 494383,
+      "global_range": [
+        56033751,
+        56528134
+      ],
+      "s1_local_range": null,
+      "s2_local_range": null,
+      "s1_docs": 0,
+      "s2_docs": 0,
+      "overlap_positions": 0,
+      "permutation_ok": true
+    }
+  ],
+  "pass": true,
+  "elapsed_sec": 0.07
+}

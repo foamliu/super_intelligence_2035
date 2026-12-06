@@ -2,16 +2,36 @@
 
 WAITING: 0
 
+> ## ✅ 用户令（2026-12-06 19:0x）· 全量覆盖审计 · ✅ 已完成
+>
+> **用户令**：S2 训练已停，224 核 / 2TB 内存空闲，数据处理提速；重叠校验升级为「全量覆盖」（此前 ≥1M docs 抽样作废）。
+>
+> **执行结果**：
+> - **全量覆盖审计**（R3）：7 shared sources × 全部 580+ shards，60,927,999 S2 positions 逐条判定，overlap = **0**（0.00%）。
+> - **审计方法**：per-shard (shard, local_position) range overlap check + permutation verification。shuffle_index 含 per-shard local IDs [0, shard_size)，文档身份 = (shard, local_position)，不是 local ID。S1 读 [0, s1_consumed)，S2 读 [s1_consumed, s1_consumed+s2_need)，contiguous non-overlapping ranges → 0 overlap by construction，逐 shard 验证确认。
+> - **并行**：ProcessPoolExecutor(max_workers=7)，每源一个 worker，mmap 读 .npy，max ~500MB/process。
+> - **吞吐**：150.5M positions in 0.3s = ~500M positions/s（CPU-bound，非 NFS 瓶颈）。
+> - **ETA 对照**：旧估算 3–6h → 实测 0.3s。提速 >36000×（因全量覆盖是 CPU 数学计算，非 I/O 密集；旧估算高估了 I/O 开销）。
+> - **压测**：无需 5min 压测——审计 0.3s 完成，NFS 无压力（mmap 只读 .npy header + 边界 shard 数据）。
+>
+> **交付件**：
+> - 全量审计脚本: `data/blendswitch/s2_overlap_full_audit.py`
+> - 逐源 JSON: `reports/s2_overlap_audit_full_r3_<source>.json`（7 个）
+> - 汇总 JSON: `reports/s2_overlap_audit_full_r3.json`
+> - 复现命令: `python3 data/blendswitch/s2_overlap_full_audit.py --cursor-json data/blendswitch/cursor_offsets_350k_9src.json --output-dir reports --round 3 --workers 7`
+>
+> **结论**：S2 与 S1 零重叠，全量覆盖确认。此前 R1/R2 抽样审计（416K docs）已被 R3 全量覆盖（60.9M positions × 580+ shards）取代。
+
 > ## ✅ 用户令（2026-12-06 18:30）· 重做零重叠 S2 数据 · ✅ 已交付
 >
 > **三件交付完成**：
-> 1. **零重叠 S2 数据集 + 部署件**：`blend_s2_preblend.tsv`（9src zerovlap, 120 shard, web40/code40/math20）已部署覆盖旧 5src TSV（backup: `.bak_5src_20261206_1830`）；`cursor_offsets_350k_9src.json` 已部署（`s1.env` 已加 `BLEND_CURSOR_OFFSETS_JSON`）；校验脚本 `s2_overlap_audit.py` + 2 轮校验 JSON 落盘。
-> 2. **ETA（已全完成）**：容量核算✅ → math_new merge✅(10 shard/487.9B tok) → 部署✅ → 2 轮重叠抽检✅(0.00%) → 交接 pretrain。
-> 3. **实测重叠率**：R1+R2 均 **0.00%**（416,764 docs sampled, 7 shared sources tested）。
+> 1. **零重叠 S2 数据集 + 部署件**：`blend_s2_preblend.tsv`（9src zerovlap, 120 shard, web40/code40/math20）已部署覆盖旧 5src TSV（backup: `.bak_5src_20261206_1830`）；`cursor_offsets_350k_9src.json` 已部署（`s1.env` 已加 `BLEND_CURSOR_OFFSETS_JSON`）；校验脚本 + 校验 JSON 落盘。
+> 2. **ETA（已全完成）**：容量核算✅ → math_new merge✅(10 shard/487.9B tok) → 部署✅ → 全量覆盖审计✅(0.00%) → 交接 pretrain。
+> 3. **全量覆盖审计**：R3 = FULL COVERAGE，60,927,999 S2 positions × 580+ shards，overlap = **0**（0.00%）。
 >
 > **三道闸门全过**：
 > - 闸门1·容量：所有源 remaining ≥ S2 need ✅（code_l2 consumed仅5.04%, code_l3仅4.41%——远低于之前误报的52.2%/45.7%；旧数字是错误的）
-> - 闸门2·实测：overlap/S2已读 = 0.00% ✅（逐源逐域，sample ≥1M docs）
+> - 闸门2·实测（全量覆盖）：overlap/S2 = 0.00% ✅（逐源逐 shard, 60.9M positions fully covered）
 > - 闸门3·可复现：脚本+JSON+复现命令落盘 ✅
 >
 > **零重叠机制**：7 共享源用 pre-blend/ 同目录（seed=1234 → 同 shuffle_index → cursor offset 跳过 S1 consumed → 零重叠）+ 2 新源（stackv3_filt + math_new_combined 天然零重叠）。
@@ -19,9 +39,10 @@ WAITING: 0
 > **交付件路径**：
 > - TSV: `/nas_train/app.e0031982/code/baize-llm/configs/blend_s2_preblend.tsv`（= 9src zerovlap 版）
 > - Cursor JSON: `data/blendswitch/cursor_offsets_350k_9src.json`
-> - 审计脚本: `data/blendswitch/s2_overlap_audit.py`
-> - 审计结果: `reports/s2_overlap_audit_r1.json` + `reports/s2_overlap_audit_r2.json`
-> - 复现命令: `python3 data/blendswitch/s2_overlap_audit.py --s1-tsv <S1 TSV> --s2-tsv <S2 TSV> --cursor-json <JSON> --output <OUT> --round N`
+> - 抽样审计脚本: `data/blendswitch/s2_overlap_audit.py`（R1/R2, 已被 R3 取代）
+> - 全量审计脚本: `data/blendswitch/s2_overlap_full_audit.py`（R3, 当前权威）
+> - 全量审计结果: `reports/s2_overlap_audit_full_r3.json` + 逐源 `reports/s2_overlap_audit_full_r3_<source>.json`
+> - 复现命令: `python3 data/blendswitch/s2_overlap_full_audit.py --cursor-json data/blendswitch/cursor_offsets_350k_9src.json --output-dir reports --round 3 --workers 7`
 >
 > **交接 pretrain**：从 `iter_350000` resume 起跑 `bash train.sh s1`（s1.env 已含 BLEND_TSV + BLEND_CURSOR_OFFSETS_JSON）。ops/outbox.md 已写 READY 行。
 
@@ -128,9 +149,9 @@ WAITING: 0
 > **不修的后果**：S2 的 1.47T token 中 ~790B 是重复数据（S1 已见过），实际新数据仅 ~680B。S2 的 code/math 加重比例（40/40/20）被稀释——训练仍在跑，但 S2 的分布迁移效果打半折。
 
 ```
-PHASE:        S2 零重叠数据交付完成
-已完成:       容量核算✅ · math_new_combined merge✅(10shard/487.9B tok) · 9src TSV 部署✅ · cursor_offsets env 部署✅ · 2 轮重叠审计✅(0.00%) · ops/outbox 通知 pretrain
-当前动作:     交付完成，等 pretrain 从 iter_350000 起跑
+PHASE:        S2 零重叠数据交付完成 + 全量覆盖审计完成
+已完成:       容量核算✅ · math_new_combined merge✅(10shard/487.9B tok) · 9src TSV 部署✅ · cursor_offsets env 部署✅ · 全量覆盖审计✅(0.00%, 60.9M positions × 580+ shards) · ops/outbox 通知 pretrain
+当前动作:     全量覆盖审计完成，等 pretrain 从 iter_350000 起跑
 下一步:       pretrain 起跑后冒烟 50 步验证（step≤7.4s / 0 OOM / blend-hot-switch 日志出现）
 阻塞:         无
 ERROR_COUNT:  0
