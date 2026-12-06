@@ -2,17 +2,17 @@
 
 WAITING: 0
 
-## 🚀 9×100 ablation run2 (token采集) 运行中 · wake615 01:29
+## 🚀 9×100 ablation run2 (token采集) 运行中 · wake616 01:33
 
 **用户令 2026-12-06 20:0x**：9×100数据保存 · 9×200停下 · 重跑9×100采集token · 不采token=白做
 - **9×200 已停** ✅ · **9×100 run1 数据已保存** ✅（predictions_ablate_*_run1/ 各 102-107 preds + 报告）
 - **run2 token 采集修复**（wake574-575）：per-arm gw_proxy + cline-patched globalState.json patch
 
-### 9×100 run2 状态（01:29 · wake615 巡检）
+### 9×100 run2 状态（01:33 · wake616 巡检）
 
-- **9 runner 全活**（9 × run_verified_full.py + 9 × run_single.py 子进程，9 per-arm gw_proxy 9100-9108 全 listening ✅）
-- **429 严重**：429 自 ~00:15 起持续加剧至今未恢复；per-arm gw_proxy 日志 99%+ 为 429（arm0: 756/757 · arm8: 798/816）；runner log 00:15 后几乎全 no-patch/infra
-- **进度（progress_ablate_*_run2_*.json）**：
+- **9 runner 全活**（9 × run_verified_full.py + 9 per-arm gw_proxy 9100-9108 全 listening ✅）
+- **429 已恢复**：arm0/arm8 最近 100 行日志 0 个 429；runner 现产 no-patch（模型跑完但未生成 patch=正常能力行为，非限流）
+- **进度（progress_ablate_*_run2_*.json · last_update ~01:29-01:33）**：
   | arm | done/100 | patch | infra | no_patch |
   |:--|:--|:--|:--|:--|
   | 0 | 24 | 7 | 5 | 12 |
@@ -23,17 +23,16 @@ WAITING: 0
   | 5 | 23 | 10 | 5 | 7 |
   | 6 | 24 | 10 | 5 | 8 |
   | 7 | 23 | 10 | 5 | 7 |
-  | 8 | 61 | 38 | 5 | 18 |
-  **合计 done=252/900(28.0%) · patch=112 · infra=45 · no_patch=92**
-- **token 采集✅**：110/164 preds 含 `usage` 字段（input/output/total_tokens/n_api_calls）· 总 **480.3M tok**（in=466.4M · out=14.0M · calls=20419）
-  - 样本：{input_tokens:5064580, output_tokens:264692, total_tokens:5329272, n_api_calls:24}
-  - 54 preds 无 usage = infra/no-patch 失败（429/git-checkout），需补跑时自然采集
-  - 逐臂：arm8=79.5M(38preds) · arm5=67.9M(10) · arm2=51.7M(11) · arm4=49.7M(8) · arm1=49.2M(8)
+  | 8 | 62 | 38 | 5 | 19 |
+  **合计 done=253/900(28.1%) · patch=112 · infra=45 · no_patch=93**
+- **token 采集✅**：111/165 preds 含 `usage` 字段 · 总 **480.5M tok**（in=466.6M · out=14.0M · calls=20426）
+  - 逐臂：arm8=78.5M(39) · arm5=66.4M(10) · arm2=50.0M(11) · arm4=48.3M(8) · arm1=47.6M(8) · arm3=46.1M(10) · arm0=45.6M(7) · arm7=43.3M(9) · arm6=40.8M(9)
+  - 54 preds 无 usage = infra/no-patch 失败（429/git-checkout），补跑时自然采集
 - ablation_set_100.txt sha256=a88158d2…09c01ec · 100 ids ✅
-- **系统健康**：load 25/224 ✅ · mem avail 266G ✅ · 无 CPU/mem 失控
-- **429 根因**：上游网关 per-key 限流（Q2 已证：直连上游仍 429），非 gw_proxy 自拥塞；9 臂共用同一 key
-- **计划**：让 runner 继续（429 偶尔穿透产出 patch）→ arm8 领先(61/100)先跑完 → 其余 arm 跟进 → 全部跑完后补跑 infra/no-patch case → eval(n=100) → 带token效率ablation报告
-- 下一步：监控 429 恢复与 arm8 完成 · runner 自然结束
+- **系统健康**：load 26/224 ✅ · mem avail 255G ✅ · 无 CPU/mem 失控（max pcpu=9.5% · max RSS=534MB）
+- **429 根因**：上游网关 per-key 限流（Q2 已证：直连上游仍 429），非 gw_proxy 自拥塞；现已恢复
+- **计划**：runner 继续自然跑 → arm8 领先(62/100)先跑完 → 其余 arm 跟进 → 全部跑完后补跑 infra/no-patch case → eval(n=100) → 带token效率ablation报告
+- 下一步：监控 arm8 完成与其余 arm 跟进 · runner 自然结束
 
 > 📦 run1 根因分析（wake574-575，已修复，归档备查）：
 > 根因1=launch_ablation_9way.sh 漏设 GW_USAGE_LOG → per-arm gw_proxy+GW_USAGE_LOG 已修
