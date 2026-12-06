@@ -1,0 +1,234 @@
+{
+  "audit_type": "pretrain_s2_offset_audit",
+  "timestamp": "2026-12-06 20:32:37",
+  "method": "exact C++ Bresenham (build_blending_indices)",
+  "helpers_source": "/nas_train/app.e0031982/code/BaiZe-ISEDA2027/Xmodel-2.5-code",
+  "config": {
+    "train_iters": 700000,
+    "global_batch_size": 256,
+    "switch_step": 350000,
+    "seq_length": 16384,
+    "dp": 16,
+    "train_samples": 179200000,
+    "consumed_at_switch": 89600000,
+    "blend_size": 179200000
+  },
+  "s1_sources": [
+    {
+      "key": "en_v1_4",
+      "weight": 0.65
+    },
+    {
+      "key": "ufw_l1_en_hq",
+      "weight": 0.05
+    },
+    {
+      "key": "ufw_zh",
+      "weight": 0.04
+    },
+    {
+      "key": "math_l1",
+      "weight": 0.05
+    },
+    {
+      "key": "math_l3",
+      "weight": 0.02
+    },
+    {
+      "key": "code_l2",
+      "weight": 0.15
+    },
+    {
+      "key": "code_l3",
+      "weight": 0.04
+    }
+  ],
+  "actual_bresenham_counts": [
+    58240000,
+    4480000,
+    3584000,
+    4480000,
+    1792000,
+    13440000,
+    3584000
+  ],
+  "fast_method_counts": [
+    58240000,
+    4480000,
+    3584000,
+    4480000,
+    1792000,
+    13440000,
+    3584000
+  ],
+  "deployed_s1_consumed": [
+    58240000,
+    4480000,
+    3584000,
+    4480000,
+    1792000,
+    13440000,
+    3584000
+  ],
+  "deployed_s2_offsets": [
+    58240000,
+    4480000,
+    3584000,
+    13440000,
+    3584000,
+    0,
+    4480000,
+    1792000,
+    0
+  ],
+  "per_source": [
+    {
+      "source": "en_v1_4",
+      "weight": 0.65,
+      "actual_bresenham": 58240000,
+      "fast_method": 58240000,
+      "deployed_offset": 58240000,
+      "diff_actual_vs_deployed": 0,
+      "overlap": false
+    },
+    {
+      "source": "ufw_l1_en_hq",
+      "weight": 0.05,
+      "actual_bresenham": 4480000,
+      "fast_method": 4480000,
+      "deployed_offset": 4480000,
+      "diff_actual_vs_deployed": 0,
+      "overlap": false
+    },
+    {
+      "source": "ufw_zh",
+      "weight": 0.04,
+      "actual_bresenham": 3584000,
+      "fast_method": 3584000,
+      "deployed_offset": 3584000,
+      "diff_actual_vs_deployed": 0,
+      "overlap": false
+    },
+    {
+      "source": "math_l1",
+      "weight": 0.05,
+      "actual_bresenham": 4480000,
+      "fast_method": 4480000,
+      "deployed_offset": 4480000,
+      "diff_actual_vs_deployed": 0,
+      "overlap": false
+    },
+    {
+      "source": "math_l3",
+      "weight": 0.02,
+      "actual_bresenham": 1792000,
+      "fast_method": 1792000,
+      "deployed_offset": 1792000,
+      "diff_actual_vs_deployed": 0,
+      "overlap": false
+    },
+    {
+      "source": "code_l2",
+      "weight": 0.15,
+      "actual_bresenham": 13440000,
+      "fast_method": 13440000,
+      "deployed_offset": 13440000,
+      "diff_actual_vs_deployed": 0,
+      "overlap": false
+    },
+    {
+      "source": "code_l3",
+      "weight": 0.04,
+      "actual_bresenham": 3584000,
+      "fast_method": 3584000,
+      "deployed_offset": 3584000,
+      "diff_actual_vs_deployed": 0,
+      "overlap": false
+    }
+  ],
+  "s2_mapping": [
+    {
+      "s2_source": "en_v1_4",
+      "type": "SHARED",
+      "s1_index": 0,
+      "deployed_offset": 58240000,
+      "actual_consumed": 58240000,
+      "diff": 0,
+      "overlap": false
+    },
+    {
+      "s2_source": "ufw_l1_en_hq",
+      "type": "SHARED",
+      "s1_index": 1,
+      "deployed_offset": 4480000,
+      "actual_consumed": 4480000,
+      "diff": 0,
+      "overlap": false
+    },
+    {
+      "s2_source": "ufw_zh",
+      "type": "SHARED",
+      "s1_index": 2,
+      "deployed_offset": 3584000,
+      "actual_consumed": 3584000,
+      "diff": 0,
+      "overlap": false
+    },
+    {
+      "s2_source": "code_l2",
+      "type": "SHARED",
+      "s1_index": 5,
+      "deployed_offset": 13440000,
+      "actual_consumed": 13440000,
+      "diff": 0,
+      "overlap": false
+    },
+    {
+      "s2_source": "code_l3",
+      "type": "SHARED",
+      "s1_index": 6,
+      "deployed_offset": 3584000,
+      "actual_consumed": 3584000,
+      "diff": 0,
+      "overlap": false
+    },
+    {
+      "s2_source": "stackv3_filt",
+      "type": "NEW",
+      "deployed_offset": 0,
+      "actual_consumed": 0,
+      "diff": 0,
+      "overlap": false
+    },
+    {
+      "s2_source": "math_l1",
+      "type": "SHARED",
+      "s1_index": 3,
+      "deployed_offset": 4480000,
+      "actual_consumed": 4480000,
+      "diff": 0,
+      "overlap": false
+    },
+    {
+      "s2_source": "math_l3",
+      "type": "SHARED",
+      "s1_index": 4,
+      "deployed_offset": 1792000,
+      "actual_consumed": 1792000,
+      "diff": 0,
+      "overlap": false
+    },
+    {
+      "s2_source": "math_new_combined",
+      "type": "NEW",
+      "deployed_offset": 0,
+      "actual_consumed": 0,
+      "diff": 0,
+      "overlap": false
+    }
+  ],
+  "any_overlap": false,
+  "max_abs_diff": 0,
+  "conclusion": "NO_OVERLAP",
+  "elapsed_sec": 3.3
+}

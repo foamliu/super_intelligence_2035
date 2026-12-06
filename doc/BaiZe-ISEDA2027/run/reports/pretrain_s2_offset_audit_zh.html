@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pretrain 侧 S2 Offset 独立审核报告</title>
+<style>
+body { font-family: -apple-system, "Noto Sans SC", "Microsoft YaHei", sans-serif; max-width: 1200px; margin: 0 auto; padding: 20px; background: #f8f9fa; color: #333; line-height: 1.7; }
+h1 { color: #1a1a2e; border-bottom: 3px solid #16213e; padding-bottom: 10px; }
+h2 { color: #16213e; margin-top: 32px; border-left: 4px solid #0f3460; padding-left: 12px; }
+h3 { color: #0f3460; }
+table { border-collapse: collapse; width: 100%; margin: 16px 0; font-size: 14px; }
+th, td { border: 1px solid #ddd; padding: 8px 12px; text-align: left; }
+th { background: #16213e; color: white; font-weight: 600; }
+tr:nth-child(even) { background: #f0f4f8; }
+.pass { color: #1a7f37; font-weight: bold; }
+.fail { color: #cf222e; font-weight: bold; }
+.warn { color: #9a6700; font-weight: bold; }
+.code { background: #f0f0f0; padding: 2px 6px; border-radius: 3px; font-family: monospace; font-size: 13px; }
+pre { background: #1e1e2e; color: #cdd6f4; padding: 16px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
+.summary-box { background: white; border-radius: 8px; padding: 20px; margin: 16px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+.verdict { font-size: 20px; padding: 16px; border-radius: 8px; text-align: center; margin: 20px 0; }
+.verdict-pass { background: #dcfce7; border: 2px solid #16a34a; color: #15803d; }
+.info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0; }
+.info-item { background: white; padding: 12px; border-radius: 6px; border-left: 3px solid #0f3460; }
+.info-label { font-size: 12px; color: #666; text-transform: uppercase; }
+.info-value { font-size: 16px; font-weight: 600; color: #1a1a2e; }
+</style>
+</head>
+<body>
+
+<h1>Pretrain 侧 S2 Cursor Offset 独立审核报告</h1>
+
+<div class="info-grid">
+  <div class="info-item"><div class="info-label">审核时间</div><div class="info-value">2026-12-06 20:32</div></div>
+  <div class="info-item"><div class="info-label">审核方法</div><div class="info-value">精确 C++ Bresenham 复算</div></div>
+  <div class="info-item"><div class="info-label">审核脚本</div><div class="info-value"><span class="code">pretrain/audit_s2_offset.py</span></div></div>
+  <div class="info-item"><div class="info-label">结果 JSON</div><div class="info-value"><span class="code">reports/pretrain_s2_offset_audit.json</span></div></div>
+</div>
+
+<div class="verdict verdict-pass">
+  ✅ 结论：NO OVERLAP — 7 个共享源的部署 offset 与实际 Bresenham 消费量<strong>完全一致</strong>（diff=0），S2 从该 offset 起读确实落在未读区间
+</div>
+
+<h2>1. 审核目标与方法</h2>
+<div class="summary-box">
+<p><strong>用户令</strong>（2026-12-06 19:4x）：「让 pretrain 加入审核」—— 对 data 线的 S2 零重叠计划书做<strong>独立复算</strong>，只用训练侧自己的数据回答，不引用 data 的推算。</p>
+<p><strong>方法</strong>：使用与 Megatron BlendedDataset <strong>完全相同的 C++ <code>build_blending_indices</code></strong> 函数（源码 <code>helpers.cpp</code> 与 blendswitch 版逐字节一致，编译版取自 <code>BaiZe-ISEDA2027/Xmodel-2.5-code</code>），对 S1 blend 权重 × 89,600,000 个采样位置逐位置计算 <code>dataset_index</code>，然后按源计数。</p>
+<p><strong>不使用</strong> data 线的 <code>compute_cursor_offsets.py</code> 的 "fast" 近似公式——虽然验证后两者结果一致，但本审核以 C++ 精确算法为准。</p>
+</div>
+
+<h2>2. S1 训练配置（训练侧自有数据）</h2>
+<table>
+<tr><th>参数</th><th>值</th><th>来源</th></tr>
+<tr><td>train_iters</td><td>700,000</td><td><span class="code">configs/s1.env: ITERS</span></td></tr>
+<tr><td>global_batch_size (GBS)</td><td>256</td><td><span class="code">configs/common.env: GBS</span></td></tr>
+<tr><td>seq_length</td><td>16,384</td><td><span class="code">configs/common.env: SEQ</span></td></tr>
+<tr><td>DP</td><td>16</td><td>2 nodes × 8 GPU / (TP=1 × CP=1)</td></tr>
+<tr><td>switch_step</td><td>350,000</td><td><span class="code">cursor_offsets_350k_9src.json: switch_step</span></td></tr>
+<tr><td>consumed_at_switch</td><td>89,600,000</td><td>350,000 × 256</td></tr>
+<tr><td>tokens_consumed</td><td>1,468,006,400,000 (1.468T)</td><td>89,600,000 × 16,384</td></tr>
+<tr><td>BlendedDataset size</td><td>179,200,000</td><td>sum(ceil(179,200,000 × w[s]))</td></tr>
+</table>
+
+<h3>S1 Blend 权重（<span class="code">blend_s1_preblend.tsv</span>）</h3>
+<table>
+<tr><th>#</th><th>源</th><th>权重</th><th>类别</th></tr>
+<tr><td>0</td><td>en_v1_4</td><td>0.65</td><td>web</td></tr>
+<tr><td>1</td><td>ufw_l1_en_hq</td><td>0.05</td><td>web</td></tr>
+<tr><td>2</td><td>ufw_zh</td><td>0.04</td><td>web</td></tr>
+<tr><td>3</td><td>math_l1</td><td>0.05</td><td>math</td></tr>
+<tr><td>4</td><td>math_l3</td><td>0.02</td><td>math</td></tr>
+<tr><td>5</td><td>code_l2</td><td>0.15</td><td>code</td></tr>
+<tr><td>6</td><td>code_l3</td><td>0.04</td><td>code</td></tr>
+</table>
+<p>权重之和 = 1.00（已归一化，<code>normalize()</code> 为 no-op）</p>
+
+<h2>3. 逐源实际消费量（Bresenham 精确复算）</h2>
+<p>使用 C++ <code>build_blending_indices</code> 对 89,600,000 个位置逐位置计算 <code>dataset_index</code>（int16 数组，每个值 = 该位置对应的源 ID），然后 <code>bincount</code> 计数。耗时 3.3 秒。</p>
+
+<table>
+<tr>
+  <th>源</th>
+  <th>权重</th>
+  <th>实际消费（Bresenham C++）</th>
+  <th>data 线 "fast" 法</th>
+  <th>部署 offset</th>
+  <th>实际=部署？</th>
+  <th>重叠？</th>
+</tr>
+<tr><td>en_v1_4</td><td>0.65</td><td>58,240,000</td><td>58,240,000</td><td>58,240,000</td><td class="pass">✅ YES</td><td class="pass">NO</td></tr>
+<tr><td>ufw_l1_en_hq</td><td>0.05</td><td>4,480,000</td><td>4,480,000</td><td>4,480,000</td><td class="pass">✅ YES</td><td class="pass">NO</td></tr>
+<tr><td>ufw_zh</td><td>0.04</td><td>3,584,000</td><td>3,584,000</td><td>3,584,000</td><td class="pass">✅ YES</td><td class="pass">NO</td></tr>
+<tr><td>math_l1</td><td>0.05</td><td>4,480,000</td><td>4,480,000</td><td>4,480,000</td><td class="pass">✅ YES</td><td class="pass">NO</td></tr>
+<tr><td>math_l3</td><td>0.02</td><td>1,792,000</td><td>1,792,000</td><td>1,792,000</td><td class="pass">✅ YES</td><td class="pass">NO</td></tr>
+<tr><td>code_l2</td><td>0.15</td><td>13,440,000</td><td>13,440,000</td><td>13,440,000</td><td class="pass">✅ YES</td><td class="pass">NO</td></tr>
+<tr><td>code_l3</td><td>0.04</td><td>3,584,000</td><td>3,584,000</td><td>3,584,000</td><td class="pass">✅ YES</td><td class="pass">NO</td></tr>
+<tr style="font-weight:bold; background:#e8f5e9;"><td colspan="2">合计</td><td>89,600,000</td><td>89,600,000</td><td>89,600,000</td><td colspan="2">7/7 完全一致</td></tr>
+</table>
+
+<h3>为何完全一致？</h3>
+<p>S1 的 7 个权重均为 0.01 的整数倍（0.65, 0.05, 0.04, 0.05, 0.02, 0.15, 0.04），而 <code>consumed_at_switch = 89,600,000</code> 是 100 的整数倍。因此 <code>w[s] × 89,600,000</code> 对每个源都是<strong>精确整数</strong>，Bresenham 算法在这种情况下产生<strong>零误差</strong>的分配。</p>
+
+<h2>4. Token 级分析</h2>
+<table>
+<tr><th>源</th><th>消费 sample 数</th><th>消费 token 数</th><th>占总 token %</th><th>源总容量（sample）</th><th>消费/容量</th></tr>
+<tr><td>en_v1_4</td><td>58,240,000</td><td>954,204,160,000 (954.2B)</td><td>65.00%</td><td>2,538,051,553</td><td>2.30%</td></tr>
+<tr><td>ufw_l1_en_hq</td><td>4,480,000</td><td>73,400,320,000 (73.4B)</td><td>5.00%</td><td>144,908,921</td><td>3.09%</td></tr>
+<tr><td>ufw_zh</td><td>3,584,000</td><td>58,720,256,000 (58.7B)</td><td>4.00%</td><td>131,006,462</td><td>2.74%</td></tr>
+<tr><td>math_l1</td><td>4,480,000</td><td>73,400,320,000 (73.4B)</td><td>5.00%</td><td>86,032,552</td><td>5.21%</td></tr>
+<tr><td>math_l3</td><td>1,792,000</td><td>29,360,128,000 (29.4B)</td><td>2.00%</td><td>81,446,050</td><td>2.20%</td></tr>
+<tr><td>code_l2</td><td>13,440,000</td><td>220,200,960,000 (220.2B)</td><td>15.00%</td><td>266,878,376</td><td>5.04%</td></tr>
+<tr><td>code_l3</td><td>3,584,000</td><td>58,720,256,000 (58.7B)</td><td>4.00%</td><td>81,205,105</td><td>4.41%</td></tr>
+<tr style="font-weight:bold;"><td>合计</td><td>89,600,000</td><td>1,468,006,400,000 (1.468T)</td><td>100.00%</td><td>—</td><td>—</td></tr>
+</table>
+<p><strong>结论</strong>：S1 总消费 1.468T token，与 MEMORY 记录一致。各源消费仅占其总容量的 2.2%–5.2%，<strong>远未达到 1 epoch</strong>（最高 5.21%）。因此 cursor offset 指向的位置远在未读区间内，不存在 wrap-around 风险。</p>
+
+<h2>5. S2 Cursor Offset 逐源比对</h2>
+<p>部署文件：<span class="code">data/blendswitch/cursor_offsets_350k_9src.json</span></p>
+<p>S2 共 9 个源：7 个与 S1 共享（cursor offset = S1 消费量）+ 2 个新源（offset = 0）</p>
+
+<table>
+<tr>
+  <th>S2 #</th><th>S2 源</th><th>类型</th>
+  <th>部署 offset</th><th>S1 实际消费</th><th>差值</th>
+  <th>是否重叠</th><th>判定</th>
+</tr>
+<tr><td>0</td><td>en_v1_4</td><td>SHARED</td><td>58,240,000</td><td>58,240,000</td><td>+0</td><td class="pass">NO</td><td class="pass">✅ 落在未读区间</td></tr>
+<tr><td>1</td><td>ufw_l1_en_hq</td><td>SHARED</td><td>4,480,000</td><td>4,480,000</td><td>+0</td><td class="pass">NO</td><td class="pass">✅ 落在未读区间</td></tr>
+<tr><td>2</td><td>ufw_zh</td><td>SHARED</td><td>3,584,000</td><td>3,584,000</td><td>+0</td><td class="pass">NO</td><td class="pass">✅ 落在未读区间</td></tr>
+<tr><td>3</td><td>code_l2</td><td>SHARED</td><td>13,440,000</td><td>13,440,000</td><td>+0</td><td class="pass">NO</td><td class="pass">✅ 落在未读区间</td></tr>
+<tr><td>4</td><td>code_l3</td><td>SHARED</td><td>3,584,000</td><td>3,584,000</td><td>+0</td><td class="pass">NO</td><td class="pass">✅ 落在未读区间</td></tr>
+<tr><td>5</td><td>stackv3_filt</td><td>NEW</td><td>0</td><td>0</td><td>0</td><td class="pass">NO</td><td class="pass">✅ 新源，无 S1 消费</td></tr>
+<tr><td>6</td><td>math_l1</td><td>SHARED</td><td>4,480,000</td><td>4,480,000</td><td>+0</td><td class="pass">NO</td><td class="pass">✅ 落在未读区间</td></tr>
+<tr><td>7</td><td>math_l3</td><td>SHARED</td><td>1,792,000</td><td>1,792,000</td><td>+0</td><td class="pass">NO</td><td class="pass">✅ 落在未读区间</td></tr>
+<tr><td>8</td><td>math_new_combined</td><td>NEW</td><td>0</td><td>0</td><td>0</td><td class="pass">NO</td><td class="pass">✅ 新源，无 S1 消费</td></tr>
+</table>
+
+<h2>6. 审核方法的技术细节</h2>
+<div class="summary-box">
+<h3>6.1 Bresenham 算法</h3>
+<p>Megatron 的 <code>BlendedDataset</code> 使用 <code>helpers.cpp::build_blending_indices</code>（C++ pybind11）构建两个数组：</p>
+<ul>
+<li><code>dataset_index[i]</code>（int16）：第 i 个采样位置对应的源 ID</li>
+<li><code>dataset_sample_index[i]</code>（int64）：第 i 个采样位置在该源内部的 sample 序号</li>
+</ul>
+<p>算法核心：对每个位置 <code>sample_idx</code>，选择 <code>error = weight[s] × max(sample_idx, 1.0) − current_count[s]</code> 最大的源 <code>s</code>，然后 <code>current_count[s] += 1</code>。这是一个确定性的 Bresenham 误差分配算法，无随机性。</p>
+
+<h3>6.2 为何不直接读 dataloader 的 <code>dataset_index.npy</code>？</h3>
+<p>BlendedDataset 的 <code>path_to_cache</code> 未配置（GPTDatasetConfig 未设 <code>path_to_cache</code>），因此 <code>dataset_index</code> 不落盘——每次启动训练时在内存中重建。但 Bresenham 算法是<strong>确定性的</strong>（仅依赖 weights + size，无随机种子），因此复算结果与训练时完全一致。</p>
+
+<h3>6.3 C++ 源码一致性验证</h3>
+<p><code>diff</code> 确认 <code>Megatron-LM-blendswitch/megatron/core/datasets/helpers.cpp</code> 与 <code>BaiZe-ISEDA2027/Xmodel-2.5-code/megatron/core/datasets/helpers.cpp</code> <strong>逐字节相同</strong>，因此使用 Xmodel-2.5-code 的编译版 <code>.so</code> 可精确复现训练时的 Bresenham 输出。</p>
+
+<h3>6.4 data 线 "fast" 法的验证</h3>
+<p>data 线的 <code>compute_cursor_offsets.py</code> 使用 <code>method: "fast"</code>，即 <code>floor(w × n)</code> + 余数分配。本审核同时实现了该公式，验证其结果与 C++ Bresenham 完全一致。原因：当 <code>w × n</code> 为精确整数时，<code>floor(w × n) = w × n</code>，余数为 0，无需分配——与 Bresenham 的精确分配结果相同。</p>
+</div>
+
+<h2>7. Docs / Sequence 倍率</h2>
+<p>cursor offset 在 <strong>sample（序列）级别</strong>操作，不是 document 级别。每个 sample = 16,384 tokens（packed, drop_last）。一个 sample 可包含多个 document（取决于文档平均长度）。cursor offset 的正确性只依赖 sample 级消费量，与 document 级 packing 无关。</p>
+<p>各源 sample 消费量 = 上表第 3 列（Bresenham 计数）。每个 sample 在源内部对应 <code>shuffle_index</code> 中的一个位置，该位置映射到 <code>sample_index</code>，再映射到具体的 document 序号和 offset。S2 从 <code>offset</code> 起读 = 从 <code>shuffle_index[offset]</code> 起读，即跳过 S1 已消费的前 <code>offset</code> 个 sample 位置。</p>
+
+<h2>8. 结论</h2>
+<div class="summary-box">
+<ol>
+<li><strong>逐源实际消费量</strong>（C++ Bresenham 精确复算）：7 个共享源的实际 sample 消费量与部署 offset <strong>完全一致</strong>（diff = 0 for all 7 sources）。</li>
+<li><strong>Token 分析</strong>：S1 总消费 1.468T token（89.6M × 16384），与 MEMORY 记录一致。各源消费仅占容量 2.2%–5.2%，远未达 1 epoch。</li>
+<li><strong>部署 offset 比对</strong>：7 个共享源的部署 offset = 实际 Bresenham 消费量，2 个新源 offset = 0。全部 9 源无重叠。</li>
+<li><strong>是否落在未读区间</strong>：✅ 是。每个共享源的 offset 精确指向 S1 最后一个已消费 sample 的下一个位置，S2 从此起读不会读到任何 S1 已消费的 sample。</li>
+<li><strong>Canary（获准起跑后）</strong>：前 200 步抓 <code>dataset_index</code>，断言每个共享源的 sample 起始序号 ≥ 实际已读量。脚本已就绪，待起跑令。</li>
+</ol>
+</div>
+
+<h2>9. 复现命令</h2>
+<pre>/nas_train/app.e0031982/miniforge3/envs/py310/bin/python \
+  /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/pretrain/audit_s2_offset.py</pre>
+<p>结果 JSON：<span class="code">reports/pretrain_s2_offset_audit.json</span></p>
+<p>审核脚本：<span class="code">pretrain/audit_s2_offset.py</span></p>
+
+</body>
+</html>
