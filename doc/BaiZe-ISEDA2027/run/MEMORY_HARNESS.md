@@ -2,6 +2,20 @@
 
 WAITING: 0
 
+## ❓ 用户询问 2026-12-06 11:0x · 「不是 9 配置 900 吗，怎么分母变成 800 了」· ✅ 已修复
+
+**根因**：`run_verified_full.py` 的 `merge_predictions()` (L367) 和 `phase_eval()` (L507) 两处都 `filter(p.get("model_patch","").strip())`，把空 patch 从合并文件和 eval 列表中丢掉。`parse_eval()` 的 `n = len(eval_ids)` 因此 = 非空 patch 数（~80-92/臂），而非固定清单的 100/臂。9 臂 × ~89 ≈ 800，不是 900。
+
+**实测**：arm8 eval `n=80`（非 100）、arm1 eval `n=45`（非 100）。`stop_arms_at_100.sh:61` 合并时也过滤空 patch。
+
+**修复（3 处，已落地）**：
+1. `merge_predictions` L367: 删除 `preds = [p for p in preds if ...strip()]` → 保留全部预测
+2. `phase_eval` L506: `pred_ids = [p["instance_id"] for p in preds]`（不过滤）→ eval 全部 100 题
+3. `parse_eval` L532: `n = len(all_ids)` = 100（用完整 ids 列表，非 eval_ids）；无 report.json 的 iid → `failed`（非 `infra`）
+4. `stop_arms_at_100.sh:61+94`: 删除两处 `filter(...strip())` → 合并保留全部
+
+**影响**：arm1/arm8 已有 eval JSON 需重跑（旧 `n` 是过滤后的值）。其余 7 臂未 eval，修复后自然正确。运行中的 predict 不受影响。
+
 ## ❓ 用户询问 2026-12-06 · 429 矛盾排查 · 逐条回答（带数据/日志）· ✅ 已复核修正（10:02）
 
 > **背景**：09:08 心跳写「0 429」，09:16 改写「429 severe」——自相矛盾。以下为 10:02 实测复核（修正了上一版 Q1 的计算错误）。

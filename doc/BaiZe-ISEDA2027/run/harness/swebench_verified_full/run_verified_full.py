@@ -364,7 +364,6 @@ def merge_predictions(harness: str, ids: list[str]) -> Path:
         if f.exists() and f.stat().st_size > 30:
             try:
                 preds = json.loads(f.read_text())
-                preds = [p for p in preds if p.get("model_patch", "").strip()]
                 all_preds.extend(preds)
             except Exception:
                 pass
@@ -504,7 +503,7 @@ def phase_eval(harness: str, ids: list[str]) -> dict:
         log(f"no merged predictions for {harness}; run predict first")
         return {"error": "no predictions"}
     preds = json.loads(merged.read_text())
-    pred_ids = [p["instance_id"] for p in preds if p.get("model_patch", "").strip()]
+    pred_ids = [p["instance_id"] for p in preds]
     eval_ids = [i for i in ids if i in pred_ids]
     if not eval_ids:
         log(f"no patches to eval for {harness}")
@@ -524,20 +523,20 @@ def phase_eval(harness: str, ids: list[str]) -> dict:
                           timeout=TIMEOUT_EVAL * len(eval_ids) + 600)
     logf.write_text(proc.stdout + "\n[stderr]\n" + proc.stderr)
     log(f"  eval finished rc={proc.returncode}; log -> {logf}")
-    return parse_eval(run_id, eval_ids, harness)
+    return parse_eval(run_id, ids, harness)
 
 
-def parse_eval(run_id: str, eval_ids: list[str], harness: str) -> dict:
+def parse_eval(run_id: str, all_ids: list[str], harness: str) -> dict:
     model = f"{disp(harness)}-{MODEL_SUFFIX}"
     summary = {"harness": disp(harness), "harness_code": harness, "run_id": run_id,
-               "n": len(eval_ids), "resolved": [], "failed": [], "infra_or_quota": []}
-    for iid in eval_ids:
+               "n": len(all_ids), "resolved": [], "failed": [], "infra_or_quota": []}
+    for iid in all_ids:
         rj = EVAL_LOG_ROOT / run_id / model / iid / "report.json"
         if not rj.exists():
             cands = list((EVAL_LOG_ROOT / run_id).glob(f"*/{iid}/report.json"))
             rj = cands[0] if cands else None
         if rj is None or not rj.exists():
-            summary["infra_or_quota"].append(iid)
+            summary["failed"].append(iid)
             continue
         try:
             rep = json.loads(rj.read_text())

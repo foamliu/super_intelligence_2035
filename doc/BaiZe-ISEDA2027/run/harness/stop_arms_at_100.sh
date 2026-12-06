@@ -58,12 +58,11 @@ for f in sorted(glob.glob(os.path.join(pred_dir, '${hname}__*.json'))):
     if os.path.getsize(f) > 30:
         try:
             preds = json.loads(open(f).read())
-            preds = [p for p in preds if p.get('model_patch','').strip()]
             all_preds.extend(preds)
         except: pass
 with open('$merged', 'w') as fh:
     json.dump(all_preds, fh, indent=2)
-print(f'  merged {len(all_preds)} patches')
+print(f'  merged {len(all_preds)} predictions')
 "
     else
       echo "  merged file already exists"
@@ -91,12 +90,11 @@ for f in sorted(glob.glob(os.path.join(pred_dir, '${hname}__*.json'))):
     if os.path.getsize(f) > 30:
         try:
             preds = json.loads(open(f).read())
-            preds = [p for p in preds if p.get('model_patch','').strip()]
             all_preds.extend(preds)
         except: pass
 with open('$merged', 'w') as fh:
     json.dump(all_preds, fh, indent=2)
-print(f'  merged {len(all_preds)} patches')
+print(f'  merged {len(all_preds)} predictions')
 "
   echo "  done. Watcher should eval on next poll."
 done
