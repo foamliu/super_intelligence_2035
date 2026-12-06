@@ -1,36 +1,27 @@
 WAITING: 1
 
-> 🚀 wake#2037 2026-12-06 18:17 · **🔵 P0 retrain 训练中（ep1 step 7000/10006·1997/5003·8.30s/step·ETA~6.9h·健康）**：
-> PID3565526 alive（Sl·16:19h·150% CPU·GPU6 15077MiB·0%util瞬态）。log last flush step7000 (1997/5003) @18:17·loss=0.0000 avg10=0.0065·收敛正常。
-> ep0 已完成·ep1 余 ~3006 步 ×8.30s ≈ 6.9h → 完成约 2026-12-07 ~01:15。
+> 🚀 wake#2041 2026-12-06 18:28 · **🔵 P0 retrain 训练中（ep1 step 7050/10006·2047/5003·8.30s/step·ETA~6.8h·健康）**：
+> PID3565526 alive（Rl·16:29h·150% CPU·GPU6 15077MiB·31%util）。log last flush step7050 (2047/5003)·loss=0.0376 avg10=0.0083·收敛正常。
+> ep0 已完成·ep1 余 ~2956 步 ×8.30s ≈ 6.8h → 完成约 2026-12-07 ~01:13。
 > **sft_p0_adapter/ 仍缺 safetensors**（两 epoch 全完成后才写）。P3 prep 完整就绪（syntax OK·114 signal files）。
 > **下一步**：retrain 完成 → `python stage3_p3_tool.py --stage eval --port 30007 --n-runs 3 --gpu 6` → 报告追加 §5 P3 节。**WAITING: 1**（P0 retrain 后台跑·poll）。
 
+> 📦 wake#2039 2026-12-06 18:23 · P0 retrain polling（ep1 step 7050）。已归档。
+> 📦 wake#2037 2026-12-06 18:17 · P0 retrain polling（ep1 step 7000）。已归档。
 > 📦 wake#2035 2026-12-06 18:12 · P0 retrain polling（ep1 step 6950）。已归档。
-
 > 📦 wake#2033 2026-12-06 18:06 · P0 retrain polling（ep1 step 6900）。已归档。
-
 > 📦 wake#2029 2026-12-06 18:0x · P0 retrain polling（ep1 step 6850）。已归档。
 > 📦 wake#2027 2026-12-06 17:52 · P0 retrain polling（ep1 step 6800）。已归档。
 > 📦 wake#2025 2026-12-06 17:46 · P0 retrain polling（ep1 step 6750）。已归档。
 > 📦 wake#2023 2026-12-06 17:40 · P0 retrain polling（ep1 step 6700）。已归档。
-
 > 📦 wake#2019 2026-12-06 17:29 · P0 retrain polling（ep1 step 6650）。已归档。
-
 > 📦 wake#2015 2026-12-06 17:18 · P0 retrain polling（ep1 step 6550）。已归档。
-
 > 📦 wake#2012 2026-12-06 17:09 · P0 retrain polling（ep1 step 6500）。已归档。
-
 > 📦 wake#2009 2026-12-06 16:50 · P0 retrain polling（ep1 step 6350）。已归档。
-
 > 📦 wake#1961 2026-12-06 15:05 · P0 retrain polling（ep1 step 5600）。已归档。
-
 > 📦 wake#1953 2026-12-06 14:32 · P0 retrain polling（ep1 step 5350）。已归档。
-
 > 📦 wake#1947 2026-12-06 14:2x · P0 retrain polling（ep1 step 5250）。已归档。
-
 > 📦 wake#1943 2026-12-06 14:09 · P0 retrain polling（ep1 step 5200）。已归档。
-
 > 📦 wake#1934 2026-12-06 13:5x · P0 retrain polling（ep0 step 5000→ep1 step 5050）。已归档。
 
 > 📦 wake#1932 2026-12-06 13:4x · P0 retrain polling（ep0 step 5000/5003）。已归档。
@@ -177,4 +168,4 @@ WAITING: 1
 
 | 阻塞 | CPU 瓶颈（load avg=200·pretrain 双机16卡训练饱和 CPU 调度）→ P0 retrain 36x 慢（8.30s/step vs 0.23s/step）。远期：主线 SFT/RL 阻塞于 pretrain ckpt ETA≈2026-12-25 |
 
-| 更新 | **2026-12-06 (wake#2037)**：P0 retrain ep1 step 7000/10006·8.30s/step·ETA~6.9h·健康·P3 prep 就绪·WAITING=1。 |
+| 更新 | **2026-12-06 (wake#2041)**：P0 retrain ep1 step 7050/10006·8.30s/step·ETA~6.8h·健康·P3 prep 就绪·WAITING=1。 |
