@@ -1,5 +1,11 @@
 WAITING: 1
 
+> 🚀 wake#2174 2026-12-07 02:35 · **🔵 P3 eval run2 42/120 全[ok]·server healthy·ETA~03:54**：
+> PID984110(eval·77min)+PID984301(VQA :30007·77min)·GPU6=4919MiB·28%util·HTTP 200 正常·~24s/题。
+> **P3 run1**：65.83%(79/120) L1=74.36%/L2=65.85%/L3=57.50%。
+> **run2 进度**：42/120 全部[ok]·0 ERR·0 FAIL。剩余 (120-42)+120=198题×24s≈79min→~03:54。
+> **下一步**：3run 完成 → summary + McNemar A/B(P0 vs P3) → 报告追加 §5 P3 节 → commit。**WAITING: 1**。
+
 > 🚀 wake#2173 2026-12-07 02:18 · **🔵 P3 eval run1 完成 65.83%·run2 进行中（7/120）·server healthy·ETA~03:30**：
 > **P0 retrain 已完成**（10006 steps·final loss avg10=0.0078·safetensors 43MB·01:15:05）。
 > **P3 eval**：PID984110(eval·61min)+PID984301(VQA :30007·61min)·GPU6=4919MiB·28%util·server healthy。
@@ -126,16 +132,16 @@ WAITING: 1
 
 |:---|:---|
 
-| PHASE | 🔵 P3 eval run1 完成 65.83%·run2 进行中：P0 r=16 71.94%✅ → P1 −8.61pp 负✅ → P2 r=64 63.89% −8.56pp p=2.4e-05 负✅ → P3 run1=65.83%·待3run+McNemar |
+| PHASE | 🔵 P3 eval run1=65.83%·run2 42/120 全[ok]·ETA~03:54：P0 r=16 71.94%✅ → P1 −8.61pp 负✅ → P2 r=64 63.89% −8.56pp p=2.4e-05 负✅ → P3 待3run+McNemar |
 
-| WAITING | 1（P3 eval PID984110+PID984301 VQA :30007 GPU6·run2 7/120·ETA~03:30） |
+| WAITING | 1（P3 eval PID984110+PID984301 VQA :30007 GPU6·run2 42/120·ETA~03:54） |
 
 | 已完成 | wake#1769 三阶段(1+2+3-P0)✅ · 方法论报告(HSPICE/FineSim)✅ · wake#1765 计划书✅ · P0 SFT 71.94% p=9.67e-23 cheat=0✅ · P1 混合真实波形 SFT 负结果✅ · P5 +18.75pp p=0.0118✅ · WaveView全队列✅(p=0.008) · P2 r=64 负结果 p=2.4e-05✅ · P3 run1 65.83%✅ |
 
-| 当前动作 | P3 eval run2 进行中（PID984110 eval 61min + PID984301 VQA server :30007 61min·GPU6 4919MiB 28%util·run2 7/120·server healthy）。P3 run1=65.83%(79/120)：L1=74.36%/L2=65.85%/L3=57.50%。 |
+| 当前动作 | P3 eval run2 42/120 全[ok]（PID984110 eval 77min + PID984301 VQA server :30007 77min·GPU6 4919MiB 28%util·~24s/题·HTTP 200）。P3 run1=65.83%(79/120)：L1=74.36%/L2=65.85%/L3=57.50%。 |
 
 | 下一步 | ① poll PID984110 + /tmp/p3_eval_20261207.log；② 3run 完成 → summary + McNemar A/B(P0 vs P3)；③ 报告追加 P3 节 → commit。 |
 
 | 阻塞 | 远期：主线 SFT/RL 阻塞于 pretrain ckpt ETA≈2026-12-25 |
 
-| 更新 | **2026-12-07 (wake#2173)**：P3 run1=65.83%(79/120)·run2 7/120·server healthy·WAITING=1。 |
+| 更新 | **2026-12-07 (wake#2174)**：P3 run2 42/120 全[ok]·server healthy·ETA~03:54·WAITING=1。 |
