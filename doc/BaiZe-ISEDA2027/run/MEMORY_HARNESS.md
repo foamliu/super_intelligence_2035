@@ -2,15 +2,15 @@
 
 WAITING: 0
 
-## 🚀 9×100 ablation run2 (token采集) 运行中 · wake634 03:18
+## 🚀 9×100 ablation run2 (token采集) 运行中 · wake635 03:24
 
 **用户令 2026-12-06 20:0x**：9×100数据保存 · 9×200停下 · 重跑9×100采集token · 不采token=白做
 - **9×200 已停** ✅ · **9×100 run1 数据已保存** ✅（predictions_ablate_*_run1/ 各 102-107 preds + 报告）
 - **run2 token 采集修复**（wake574-575）：per-arm gw_proxy + cline-patched globalState.json patch
 
-### 9×100 run2 状态（03:18 · wake634 巡检 · 实测 pred JSON[0].usage + gw_proxy usage jsonl 双源）
+### 9×100 run2 状态（03:24 · wake635 巡检 · 实测 pred JSON[0].usage + gw_proxy usage jsonl 双源）
 
-- **9 runner 全活**（pgrep run_verified_full.py = 9 distinct runners · PID 75904/88085/105677/119444/132441/143098/152953/161820/1169355）
+- **9 runner 全活**（9 distinct runners · PID 75904/88085/105677/119444/132441/143098/152953/161820/1169355 · etimes~24400s · 无重复）
 - **9 per-arm gw_proxy 9100-9108 全活**（PID 3359721-3372408 · 全部 LISTEN ✅）
 - **token 采集✅（双源交叉验证）**：prediction JSON `usage`{input_tokens,output_tokens,n_api_calls} + gw_proxy per-arm `/tmp/gw_proxy_usage_arm{0-8}.jsonl`{prompt_tokens,completion_tokens}
 - **进度（实测 predictions_ablate_{0-8}_run2/*.json[0].usage）**：
@@ -18,21 +18,21 @@ WAITING: 0
   |:--|:--|:--|
   | 0 | 20 | 13 |
   | 1 | 24 | 17 |
-  | 2 | 25 | 19 |
-  | 3 | 29 | 23 |
-  | 4 | 22 | 16 |
+  | 2 | 27 | 21 |
+  | 3 | 30 | 24 |
+  | 4 | 23 | 17 |
   | 5 | 24 | 16 |
-  | 6 | 24 | 15 |
-  | 7 | 22 | 14 |
-  | 8 | 70 | 66 |
-  **合计 preds=260/900(28.9%) · 199/260 有usage · token 采集✅**
-- **token 总计✅（gw_proxy usage jsonl · per-call 粒度）**：in=229.83M · out=7.17M · calls=10093 · arm8 in=51.14M(最高) · arm6 in=8.42M(最低·429 backoff中)
-- **最新 pred 时间戳**：8/9 臂 gw_proxy log fresh@03:18 · arm6 @03:10（429 backoff·runner alive pcpu=0%·非卡死·将随配额恢复）
+  | 6 | 25 | 15 |
+  | 7 | 25 | 17 |
+  | 8 | 71 | 67 |
+  **合计 preds=269/900(29.9%) · 207/269 有usage · token 采集✅**
+- **token 总计✅（gw_proxy usage jsonl · per-call 粒度）**：in=241.22M · out=7.51M · calls=10793 · arm8 in=54.74M(最高) · arm0 in=18.35M(最低·慢臂)
+- **最新 pred 时间戳**：9/9 臂 fresh@03:11-03:22（全部活跃）✅
 - ablation_set_100.txt sha256=a88158d2…09c01ec · 100 ids ✅
-- **系统健康**：load 10.88/224 ✅ · mem avail 1949G ✅ · 无 CPU/mem 失控
-- **429**：per-arm gw_proxy 仍有上游 429（agi-gateway per-key 限流）· per-arm log 777-1063 行 · gw_proxy 5次重试+backoff 缓解 · 旧 9100.log 已冻结@20:09（run1 遗留·不再用）
-- **ETA**：260 preds / ~6.7h = ~39/h · 剩余 640 preds → ETA ~16.4h（~19:30 Dec-07）
-- **计划**：runner 继续自然跑 → arm8 先跑完(70→100) → eval arm8 → 全臂完成后出带token效率ablation报告
+- **系统健康**：load 9.05/224 ✅ · mem avail 2044G ✅ · 无 CPU/mem 失控
+- **429**：上游 agi-gateway per-key 限流（间歇性 ~8.7%首次429率）· gw_proxy 5次重试+backoff 缓解 · runners 持续推进
+- **ETA**：269 preds / ~6.75h = ~40/h · 剩余 631 preds → ETA ~15.8h（~19:10 Dec-07）
+- **计划**：runner 继续自然跑 → arm8 先跑完(71→100) → eval arm8 → 全臂完成后出带token效率ablation报告
 - 下一步：监控各臂进度 · arm8 完成后 eval · 全臂完成后出报告
 
 > 📦 run1 根因分析（wake574-575，已修复，归档备查）：
@@ -185,9 +185,9 @@ HTTP 429 time=93.5s               （5 次 retry 全失败后返回 429）
 - **金标清单 sha256**：`a88158d237824dfbd2fb780eabefe0fdc4c2a29862eb9fa38872b2a3e09c01ec`
 
 ```
-PHASE:        9×100 ablation run2 (token采集) — 260/900 preds, 199 with usage, 237.0M tok, 9 runner alive
+PHASE:        9×100 ablation run2 (token采集) — 269/900 preds, 207 with usage, 241.2M tok in/7.5M out/10793 calls, 9 runner alive
 已完成:       9×100 ablation run1全done+报告; 分母bug修复(04d584e); 429排查Q1-Q4已答; 金标100清单冻结; run2 token采集根因1修复(per-arm gw_proxy); run2根因2修复(cline-patched globalState.json patch); run2启动+token采集验证; is_predicted修复(空patch不再skip); 43个空patch pred已删除
-当前动作:     03:18 — 9 runner alive(260/900 preds·199 with usage·229.83M tok in/7.17M out/10093 calls)·token采集✅(双源:pred JSON[0].usage+gw_proxy per-arm jsonl fresh@03:18)·arm8领先(70/100)·慢臂20-29/100·arm6 429 backoff(非卡死)·load10.88/224✅·mem1949G✅·无CPU失控·ETA~16.4h(~19:30)
+当前动作:     03:24 — 9 runner alive(269/900 preds·207 with usage·241.22M tok in/7.51M out/10793 calls)·token采集✅(双源:pred JSON[0].usage+gw_proxy per-arm jsonl fresh@03:11-03:22)·arm8领先(71/100)·慢臂20-30/100·load9.05/224✅·mem2044G✅·无CPU失控·ETA~15.8h(~19:10)
 下一步:       runner跑完100/臂→补跑infra/quota-blocked case→eval(n=100)→带token效率ablation报告
 阻塞:         API quota/429(上游网关per-key限流,间歇性,非infra可控)
 ERROR_COUNT:  0
