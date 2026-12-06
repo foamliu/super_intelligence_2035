@@ -450,4 +450,33 @@
 
 **应对**：夜间令禁止 restart / 改训练文件 → 仅记录。corrected cursor JSON（0 wrapping）已就绪待次日部署。
 
+---
+
+### §18 · 01:25 监控快照 · 训练存活·iter≈405250·.12 MemAvail=95GB·cache加速回收·OOM ETA 02:30-04:00
+
+**训练**（master log + autokill log 实测 01:25）：
+- iter ≈ **405,250**（404,000 + 1,250 步；125 条 Step Time × 10）
+- step avg（last 10）= 7.71/7.76/7.62/7.82/7.94/7.76/8.03/7.72/7.83/7.84 → **7.80s**（仍 >7.4s 目标，稳定无 spike）
+- 0 NaN / 0 OOM / 0 crash / 0 skip（1,250 iters clean）
+- GPU 利用率稳定 870-960 TFLOP/s/GPU
+
+**内存**（/proc/meminfo 实测 01:25 + autokill log 01:19→01:24 趋势）：
+- **.12**: MemAvail=**95GB**（01:22=92GB → 01:25=95GB，cache 回收致小幅回升）/ Anon=**1,645GB**（01:19=1636GB → 01:24=1644GB，↑**1.5GB/min**）/ Cached=**199GB**（01:22=223GB → 01:25=199GB，↓8GB/min **加速回收中**）/ SwapFree=470MB
+- **.29**: MemAvail=**268GB** / Anon=**1,628GB**（01:19=1620GB → 01:24=1625GB，↑**1.0GB/min**）/ Cached=289GB / SwapFree=**0**（耗尽）
+- **Anon 增速对比 §17**: .12 1.5GB/min（§17=1.0GB/min，加速）/ .29 1.0GB/min（§17=0.7GB/min，加速）— **两机 Anon 增速均加快**
+
+**OOM ETA（修正）**：
+- .12: MemAvail=95GB + Cached 可回收 ~150GB（留 50GB 给系统）= 245GB headroom ÷ 1.5GB/min ≈ 163min → **~04:08**（乐观）
+- .12: 若 cache 不可继续回收 → MemAvail 95GB ÷ ~1.7GB/min（MemAvail 实际下降率）≈ 56min → **~02:21**（悲观）
+- **区间 02:20–04:10**（.12 为瓶颈；cache 回收速度是关键变量）
+- .29: MemAvail 268GB ÷ 1.0GB/min ≈ 268min → ~05:48（.29 不是瓶颈）
+
+**ckpt 406k ETA**: 剩 750 步 × 7.8s ≈ 97min → **~03:02**
+
+**赛跑结论**: OOM ETA(02:20-04:10) vs ckpt ETA(03:02) → **仍高度重叠**。.12 cache 正加速回收（8GB/min），若能持续回收 ~100GB 可撑到 ckpt；若回收停滞则 OOM 先到。
+
+**应对**：夜间令禁止 restart / 改训练文件 → 仅记录。corrected cursor JSON（0 wrapping）已就绪待次日部署。
+
+**⏱ 下次唤醒重点**：检查训练是否存活 / 是否已 OOM 崩溃 / ckpt 406000 是否已落盘 / .12 cache 是否已耗尽
+
 **下一步**：下次唤醒检查训练是否存活 / 是否 OOM 崩溃 / ckpt 406,000 是否已落盘

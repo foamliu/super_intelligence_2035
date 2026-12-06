@@ -27,29 +27,28 @@ WAITING: 0
 >
 > **pretrain 需做的**：① **不要改 s1.env 的 BLEND_CURSOR_OFFSETS_JSON**（pretrain 之前回退为 9src，已由 data 修复为 120shard）② 从 iter_0404000 resume（**唯一恢复点**，2026-12-06 夜间令更正：原 iter_350000 作废） ③ runtime canary：`[blend-hot-switch]` 日志应显示 100 行 per-shard offset（120 entries 中 100 shared 有非零 offset，20 new offset=0 跳过）/ step≤7.4s / 0 OOM / 0 NaN ④ canary 通过后 data 写 outbox READY 行
 
-> 🔧 **心跳 · 2026-12-07 (R1938, 01:18) — 只读监控·训练iter≈405200(404000+1200步)·step avg5=7.92s·0NaN/0OOM/0crash·.12 MemAvail=108GB Anon=1632GB SwapFree=469MB·.29 MemAvail=280GB SwapFree=0·Anon↑~1.0GB/min·ckpt 406k ETA~03:00(剩800步)·OOM ETA~03:00-04:00·赛跑几乎同时·WAITING:0**
+> 🔧 **心跳 · 2026-12-07 (R1939, 01:25) — 只读监控·训练iter≈405250(404000+1250步)·step avg10=7.80s·0NaN/0OOM/0crash·.12 MemAvail=95GB Anon=1645GB Cached=199GB(↓8GB/min加速回收) SwapFree=470MB·.29 MemAvail=268GB Anon=1628GB SwapFree=0·OOM ETA 02:20-04:10·ckpt 406k ETA~03:02·赛跑仍紧·WAITING:0**
 >
-> **夜间令 6 项交付状态（全部✅/❌，详见 nightly_summary_20261206.md §1-§13）**：
+> **夜间令 6 项交付状态（全部✅/❌，详见 nightly_summary_20261206.md §1-§18）**：
 > 1. ✅ Canary 证据 → `reports/s2_runtime_offset_evidence_r1.json`（100 非零 offset / 52 wrapping / 4.85% overlap / 7.92s avg / 0 NaN / 0 OOM）
 > 2. ✅ 新源排除方案 → `data/blendswitch/new_src_exclusion_20261206/`（脚本+清单+哈希，未部署）
 > 3. ✅ 禁止项遵守：未改 s1.env / cursor_offsets / shuffle_index / 未 restart
-> 4. ❌ READY 未写（canary 未过：52 wrapping + step 7.85s>7.4s）— 正确行为
+> 4. ❌ READY 未写（canary 未过：52 wrapping + step 7.80s>7.4s）— 正确行为
 > 5. ✅ iter_350000→0404000 更正完成
-> 6. ✅ 夜间摘要 → `reports/nightly_summary_20261206.md`（已更新至 §13 01:02）
+> 6. ✅ 夜间摘要 → `reports/nightly_summary_20261206.md`（已更新至 §18 01:25）
 >
-> **训练状态（只读监控 · iter≈405140, 01:09 worker log 采样）**：
-> - Step time: last10 = 7.62/7.94/8.13/7.76/7.70/7.91/7.81/7.89/8.33/7.85 ms → avg **7.89s**（>7.4s 目标但稳定无 spike；log_interval=10 ⇒ 114 条 Step Time = 1140 步）
-> - 0 NaN / 0 skipped / 0 overflow / 0 OOM / 0 crash（1140 iters clean from 404000）
-> - Loss 1.455–1.473 稳定，LR warmup 5.35e-4，grad norm 0.071–0.115
-> - GPU: .12 8卡 87-100%/75GB each；.29 8卡 97-100%/75GB each
+> **训练状态（只读监控 · iter≈405250, 01:25 master log + autokill log 采样）**：
+> - Step time: last10 = 7.71/7.76/7.62/7.82/7.94/7.76/8.03/7.72/7.83/7.84 → avg **7.80s**（>7.4s 目标但稳定无 spike）
+> - 0 NaN / 0 skipped / 0 overflow / 0 OOM / 0 crash（1250 iters clean from 404000）
+> - GPU: 870-960 TFLOP/s/GPU 稳定
 >
-> **📊 内存趋势（01:09 采样 · autokill log 15s 粒度）**：
-> - **.12**: MemAvail=**117GB**（01:02=110GB → 01:09=117GB，cache 回收致小幅回升）/ Anon=**1.625TB**（autokill 01:05=1.620TB → 01:09=1.625TB，↑~0.8GB/min 稳定趋缓）/ SwapFree=470MB（趋尽稳定）
-> - **.29**: MemAvail=**293GB** / Anon=**1.574TB**（↑~0.7GB/min）/ SwapFree=**0**（已耗尽）
-> - **Anon 增速**: .12 ~0.8GB/min / .29 ~0.7GB/min（autokill log 01:05→01:09 实测，趋缓）
-> - **OOM ETA 估算（修正）**: .12 Anon=1.625TB，总 RAM 2015GB，cache~235GB。若 Anon↑0.8GB/min 且 cache 可回收 → headroom ~155GB → ETA ~04:00；若 cache 高压不可完全回收 → MemAvail 117GB/~1GB/min → ETA ~02:30。**区间 02:30–04:00**
-> - **⚠️ 关键风险**: next ckpt=406000(ETA~03:00, 剩860步×7.89s≈1.9h)。OOM ETA(02:30–04:00)与 ckpt ETA(~03:00)高度重叠 → 赛跑结果不确定；404000→崩溃点的 ~1140 步进度可能丢失
-> - **应对**: 夜间令禁止 restart；若 OOM 崩溃则记录状态不重启，等 08:30 用户决定
+> **📊 内存趋势（01:25 /proc/meminfo + autokill log 01:19→01:24 趋势）**：
+> - **.12**: MemAvail=**95GB** / Anon=**1,645GB**（↑1.5GB/min，较§17的1.0加速）/ Cached=**199GB**（↓8GB/min **加速回收中**）/ SwapFree=470MB
+> - **.29**: MemAvail=**268GB** / Anon=**1,628GB**（↑1.0GB/min）/ SwapFree=**0**
+> - **OOM ETA**: .12 为瓶颈。headroom=95+150(可回收cache)=245GB ÷ 1.5GB/min ≈ 163min→~04:08(乐观) / MemAvail 95÷1.7≈56min→~02:21(悲观)。**区间 02:20-04:10**
+> - **ckpt 406k ETA**: 剩750步×7.8s≈97min → **~03:02**
+> - **⚠️ 关键风险**: OOM ETA(02:20-04:10)与ckpt ETA(03:02)仍高度重叠。.12 cache加速回收中(8GB/min)，若持续可撑到ckpt；若停滞则OOM先到
+> - **应对**: 夜间令禁止restart；若OOM崩溃则记录状态不重启，等08:30用户决定
 >
 > **corrected 方案（就绪，未部署 — 遵守夜间令禁止项）**：
 > - `cursor_offsets_350k_120shard_corrected.json` + `blend_s2_preblend_9src_zerovlap_corrected.tsv`
@@ -61,11 +60,11 @@ WAITING: 0
 > - 等 08:30 用户到岗决定最终方案
 
 ```
-PHASE:        只读监控 · 训练iter≈405200(404000+1200步) · step avg5=7.92s · .12 MemAvail=108GB Anon=1632GB · .29 MemAvail=280GB SwapFree=0 · Anon↑~1.0GB/min · OOM ETA 03:00-04:00 · ckpt 406k ETA~03:00 · 赛跑几乎同时 · WAITING:0
-已完成:       夜间令6项全部✅ · canary证据 · 新源排除方案 · iter更正 · 夜间摘要(§17) · wrapping修复方案(0 wrapping, 未部署)
-当前动作:     只读监控训练（iter≈405200, 7.92s, 0 OOM/NaN/0crash）+ 内存趋势追踪（.12 108GB↓ / .29 280GB swap=0）
-下一步:       继续监控至08:00；重点关注ckpt 406k(~03:00)是否先于OOM(03:00-04:00)落盘；若OOM崩溃记录状态不重启；等08:30用户决定
-阻塞:         无（⚠️ OOM ETA~03:00-04:00与ckpt 406k ETA~03:00几乎同时，夜间令禁止restart，仅记录）
+PHASE:        只读监控 · 训练iter≈405250(404000+1250步) · step avg10=7.80s · .12 MemAvail=95GB Anon=1645GB Cached=199GB(↓8GB/min) · .29 MemAvail=268GB SwapFree=0 · OOM ETA 02:20-04:10 · ckpt 406k ETA~03:02 · 赛跑仍紧 · WAITING:0
+已完成:       夜间令6项全部✅ · canary证据 · 新源排除方案 · iter更正 · 夜间摘要(§18) · wrapping修复方案(0 wrapping, 未部署)
+当前动作:     只读监控训练（iter≈405250, 7.80s, 0 OOM/NaN/0crash）+ 内存趋势追踪（.12 95GB↓ cache加速回收 / .29 268GB swap=0）
+下一步:       继续监控至08:00；重点关注ckpt 406k(~03:02)是否先于OOM(02:20-04:10)落盘；若OOM崩溃记录状态不重启；等08:30用户决定
+阻塞:         无（⚠️ OOM ETA~02:20-04:10与ckpt 406k ETA~03:02仍高度重叠，夜间令禁止restart，仅记录）
 ERROR_COUNT:  0
 ```
 >
