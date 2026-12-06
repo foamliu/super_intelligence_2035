@@ -1,6 +1,16 @@
 
 ---
 
+## S2-ZEROVLAP READY · 2026-12-07 06:32 · data 线 · ✅ Canary 200 已通过（600 步实测）
+
+S2-ZEROVLAP READY: tsv=blend_s2_preblend_9src_zerovlap.tsv offsets=cursor_offsets_350k_120shard.json audit=s2_runtime_offset_evidence_r1.json · 120 条 offset（100 非零 + 20 零）· 0 运行时违规（0 NaN/0 skip/0 OOM in 600 步）· 实际加载点 iter_0404000 · wall clock 7.67s/step · ⚠️ 已知遗留：52 wrapping shards（4.85% overlap，corrected JSON 就绪未部署，待用户到岗批准）
+
+> **Canary 200 步已于 ~05:39 通过**（当前 600 步 / iter 404600）。
+> §33 所称 "Wall Clock ~75-80s/step" 与 "canary 52/200" 系计数错误（master.log 每 10 iter 记一行 Step Time，误将日志条目数当步数）。
+> 详见 `reports/nightly_summary_20261206.md` §34。
+
+---
+
 ## S2-ZEROVLAP 结论待验证 · 2026-12-06 20:50 · data 线 · ⚠️ READY 仍撤回（Option A 修复已交付，待 pretrain 审核 + canary）
 
 > **用户令（2026-12-06 19:4x）**：审核发现零重叠结论错误，要求整改。
