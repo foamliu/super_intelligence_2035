@@ -82,35 +82,49 @@ HTTP 429 time=93.5s               （5 次 retry 全失败后返回 429）
 3. **若无多 key** → 维持现状
 4. **修正心跳口径**：今后 429 统计只看 gw_proxy_9100.log（9 臂代理），不看 9090（loop 代理）
 
-### 当前 arm 进度（13:45 实测）
+### 🔴 重大发现：17 个重复 runner（已清理）· 14:10
+
+**发现**：巡检发现 **17 个 `run_verified_full.py` runner 进程**而非 9 个：
+- **旧 runner（8 个，~5.8h old）**：PIDs 895369/3013437/911193/922787/935030/949926/963800/975833 → arms 0-7
+- **新 runner（9 个，~1.3h old）**：PIDs 3678736-3773600 → arms 0-8（重复 arms 0-7 + arm8）
+- 两组都写同一 `predictions_ablate_N_run1/` 目录、同一 `ablation_set_100.txt`、同一 API key
+- **根因**：约 1.3h 前有一次重复启动（launch_ablation_9way.sh 二次执行），旧 runner 未被 kill
+- **影响**：17 个并发臂打同一 key（而非 9），**直接加剧 429**（Q2 所述"上游 per-key 限流"的实际负载比预期高 ~89%）
+
+**处置**：kill 9 个新 runner 进程组（`kill -KILL -- -PGID`）→ 剩余 7 个旧 runner（arm4 runner 935030 已自然完成 100 退出）
+- arm4 = 100/100 ✅ 自然结束
+- arm8 = 101/100 ✅ 早已完成（新 runner 被杀，不影响已写文件）
+- arms 0,1,2,3,5,6,7 仍由旧 runner 推进
+
+### 当前 arm 进度（14:12 实测 · 清理重复 runner 后）
 
 | arm | done/100 | 非空 patch | 非空率 | 备注 |
 |:--|:--|:--|:--|:--|
-| 0 | 86 | 77 | 90% | running（last file 20min ago） |
-| 1 | 72 | 66 | 92% | running |
-| 2 | 74 | 66 | 89% | running |
-| 3 | 70 | 62 | 89% | running |
-| 4 | 98 | 89 | 91% | running（近完成） |
-| 5 | 82 | 73 | 89% | running |
-| 6 | 94 | 84 | 89% | running |
-| 7 | 91 | 81 | 89% | running |
-| 8 | 101 | 94 | 93% | ✅ 已完成 100 |
+| 0 | 93 | 85 | 91% | running（旧 runner 895369） |
+| 1 | 75 | 73 | 97% | running（旧 runner 3013437） |
+| 2 | 76 | 71 | 93% | running（旧 runner 911193） |
+| 3 | 71 | 65 | 92% | running（旧 runner 922787） |
+| 4 | 100 | 95 | 95% | ✅ done（runner 自然退出） |
+| 5 | 86 | 79 | 92% | running（旧 runner 949926） |
+| 6 | 95 | 85 | 89% | running（旧 runner 963800） |
+| 7 | 93 | 84 | 90% | running（旧 runner 975833） |
+| 8 | 101 | 96 | 95% | ✅ done |
 
-- **合计 768/900 done**（9 arms × 100，arm8 已完成）；8 arms 剩余 132
-- **9 run_verified_full 进程 alive**；各臂最新文件 mtime 1-2min 前（arm0 偏慢 20min，仍在推进）
-- **429 仍在持续**：9100.log 累计 28,312 行 429；最近 1h 5,981 成功请求 → 429 率 ~8.7%（上游 per-key 限流，Q2 已证）
+- **合计 790/900 done**（87.8%）；7 arms 剩余 110 cases
+- **7 runner alive**（旧 runner，arms 0,1,2,3,5,6,7）；arm4+arm8 已完成
+- **429**：9100.log 累计 30,780 行（清理重复 runner 后新请求已减少，待下轮验证 429 率下降）
 - loop/sentinel/gw_proxy(9090+9100) 全部 up；health.jsonl 正常
-- **CPU/RSS 自检**：所有本线进程 cpu≤1.6%·rss≤700MB（无失控）；整机 load 23/224核；MemAvailable 1.2TB
-- **ETA**：~23 cases/h → 剩余 132 cases 预计 ~5.7h（~19:30）
+- **CPU/RSS 自检**：7 run_single + 7 bun/cline 子进程，total CPU ~36%·rss ~1.3GB（无失控）；整机 load 23/224核；MemAvailable 1.2TB
+- **ETA**：7 arms × ~15 cases/h → 剩余 110 cases 预计 ~2-3h（~16:30-17:30）
 - **分母修复已落地**（commit 04d584eef6）：merge_predictions/phase_eval/parse_eval 三处不再过滤空 patch → n=100/arm
 - **infra ≠ 能力**：429 期间写的空 patch 全是 infra，后续补跑即可
 - **金标清单 sha256**：`a88158d237824dfbd2fb780eabefe0fdc4c2a29862eb9fa38872b2a3e09c01ec`
 
 ```
-PHASE:        9-way ablation predict (fixed 100-set) — arms 0-7 running, arm8 done
-已完成:       arm8 done(101/100); 分母bug修复(04d584e); 429排查(Q1-Q4已答)
-当前动作:     13:36 巡检 — 8 arms running + arm8 done, 773/900 done(85.9%), nonempty=605(78.2%), 429~20.9% estimate(上游per-key), harness total CPU 76.3%·load 25.6/224·mem avail 1199G·shm 23G/1008G, ETA ~17:00
-下一步:       等 8 arms 跑完剩余 127 → merge+eval(分母=100/arm) → 出 ablation 报告
+PHASE:        9-way ablation predict (fixed 100-set) — 7 arms running, arm4+arm8 done
+已完成:       arm4 done(100/100); arm8 done(101/100); 分母bug修复(04d584e); 429排查(Q1-Q4已答); 重复runner清理(17→7)
+当前动作:     14:12 巡检 — killed 9 duplicate runners(17→7), 790/900 done(87.8%), nonempty=733, 7 arms running, CPU 36%·load 23/224·mem avail 1.2TB, ETA ~16:30-17:30
+下一步:       等 7 arms 跑完剩余 110 → merge+eval(分母=100/arm) → 出 ablation 报告
 阻塞:         无
 ERROR_COUNT:  0
 ```
