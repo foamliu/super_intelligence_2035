@@ -2,32 +2,32 @@
 
 WAITING: 0
 
-## 9 arms · 7臂done(arm0 eval✅52%)+arm2新满100+arm1/3补跑中 · in100set=894/900 · wake568 18:22
+## 9 arms · 7臂100+arm1/3各缺2(running) · eval批0✅4✅5✅6🔄7⏳8⏳2⏳ · wake568 18:45
 
-**覆盖矩阵（金标100 × 9臂，18:22 实测）**：
+**覆盖矩阵（金标100 × 9臂，18:45 实测）**：
 | arm | in100set | nonempty | runner | eval | 状态 |
 |:--|:--:|:--:|:--|:--|:--|
 | 0 | 100 | 86 | done | ✅n=100 resolved=52 | ✅done |
-| 1 | 96 | 82 | 3013437(alive) | - | 🔄缺4 |
-| 2 | 100 | 84 | done(新满!) | - | ⏳待eval |
+| 1 | 98 | 84 | 3013437(alive) sympy-13031 | - | 🔄缺2 |
+| 2 | 100 | 84 | done | queued(followup) | ⏳eval |
 | 3 | 98 | 79 | 922787(alive) sympy-13031 | - | 🔄缺2 |
-| 4 | 100 | 97 | done | EVAL中(PID 2474261, 8 docker) | 🔄eval |
-| 5 | 100 | 81 | done | queued | ⏳eval |
-| 6 | 100 | 88 | done | queued | ⏳eval |
+| 4 | 100 | 97 | done | ✅n=100 resolved=60 | ✅done |
+| 5 | 100 | 81 | done | ✅n=100 resolved=51 | ✅done |
+| 6 | 100 | 88 | done | 🔄EVAL中(arm6) | 🔄eval |
 | 7 | 100 | 85 | done | queued | ⏳eval |
-| 8 | 100 | 97 | done | queued | ⏳eval |
+| 8 | 100 | 97 | done | queued(rerun旧n=80) | ⏳eval |
 
-- **in100set = 894/900**（18:22 实测）；7 臂 100/100；arm1 缺 4、arm3 缺 2；2 runner 全活
-- **arm0 eval ✅**：n=100 resolved=52 failed=48 infra=0 → **52% Pass@1**（zhulong/none/basic/low）
-- **arm2 新满 100**：自 18:11 的 98 → 101 json(100 in set)，runner 已自然退出；**未在 eval 脚本 COMPLETED_ARMS 中** → 当前 eval 批次(0,4,5,6,7,8)跑完后需补 arm2 eval
-- **arm4 eval 进行中**：18:20 启动，8 docker workers，ETA ~10min
-- **eval 脚本** `eval_ablation_completed_arms.sh`（PID 1735748）顺序处理 arms 0→4→5→6→7→8；arm2 需后续补跑
-- **缺失 ID**：arm1缺4(django-11740·sympy-12481/12489/13031) · arm3缺2(django-11740·sympy-13031)
-- **gw_proxy:9100** UP；上游 per-key 限流 ~8.7%（9100.log 32856 行 429 retries，仍在间歇）
+- **in100set = 896/900**（18:45 实测）；7 臂 100/100；arm1 缺 2、arm3 缺 2（均=django-11740+sympy-13031）
+- **eval 已出（n=100 fresh）**：arm0=52% · arm4=60% · arm5=51%；arm6🔄(18:38起) → arm7 → arm8(rerun)
+- **eval 脚本** `eval_ablation_completed_arms.sh`（PID 1735748, alive）顺序 0→4→5→6→7→8；COMPLETED_ARMS 不含 arm2
+- **followup 脚本** `eval_followup_arms.sh`（PID 268647, alive）等主批完 → eval arm2 → 轮询 arm1/3 满 100 → eval
+- **arm1/3 runner**：均在跑 sympy-13031（arm3 PID2186939 已 28min/1800s timeout；arm1 PID3942498 已 5min）；之后还需 django-11740
+- **缺失 ID**：arm1+arm3 同缺 django__django-11740 · sympy__sympy-13031
+- **gw_proxy:9100** UP；上游 per-key 限流 ~8.7%（间歇 429）
 - **sha256(ablation_set_100) = a88158d2…09c01ec** · **分母修复 commit 04d584eef6**
-- **系统健康**：load 47.5/224✅ · mem avail 1186G✅ · 8 docker eval containers running · 无失控
-- **ETA**：arm1 缺 4 → ~2h(~20:00)；arm3 缺 2 → ~1h(~19:00)；eval 批次(5臂剩余) ~50min
-- **下一步**：① 等 eval 批次(4,5,6,7,8)完成 → 补 arm2 eval → ② 等 arm1/3 补满 100 → eval → ③ 出 9×100 ablation 报告(McNemar)
+- **系统健康**：load 24.9/224✅ · mem avail 1946G✅ · 无失控 · 无 CPU 爆表
+- **ETA**：eval 主批(arm6,7,8) ~30min(~19:15) → followup eval arm2 ~10min → arm1/3 满100 后 eval
+- **下一步**：① 等主批+followup eval 全完成 → ② 等 arm1/3 满 100 → eval → ③ 出 9×100 ablation 报告(McNemar)
 
 ## ❓ 用户询问 2026-12-06 11:0x · 「不是 9 配置 900 吗，怎么分母变成 800 了」· ✅ 已修复
 
