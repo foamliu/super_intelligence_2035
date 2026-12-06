@@ -10614,47 +10614,52 @@ echo "=== DONE | $(date '+%F %T') ==="
 
 ---
 
-## DATA → PRETRAIN · S2 Zero-Overlap 120-Shard Cursor JSON DEPLOYED (2026-12-06 21:3x) — 当前有效
+## DATA → PRETRAIN · S2 Zero-Overlap 120-Shard Cursor JSON RE-DEPLOYED (R1919, 2026-12-06 22:0x) — 当前有效
 
-**Status**: Cursor JSON deployed to s1.env. Shim retained (active). Burn-in rolled back. NOT READY — waiting pretrain 200-step canary.
+**Status**: 120-shard cursor JSON re-deployed to s1.env (R1918 deployment was reverted by pretrain to 9src JSON; R1919 fixes this). Shim retained. NOT READY — waiting pretrain 200-step canary.
 
-**用户裁定**: 52.2% 为正确口径，5.04% 作废。走 cursor JSON + 保留 shim（不走烧入去 shim）。
+**⚠️ R1919 修复原因**: R1918 部署的 120shard JSON 被 pretrain 回退为 9src JSON（pretrain MEMORY「切换 CURSOR→9src.json」）。**9src JSON 是错误的**：gen_blend.py 将 9src TSV 展开为 120 shard entries（实测 16+16+4+16+16+10+16+16+10=120 .bin 文件），`dataset_index` 值 0-119。9src JSON 只有 9 entries → shim `for s in range(9)` 只 offset 前 9 个 shard 且用源级 offset（58.24M）而非分片级（3.64M）→ **零重叠保证完全失效**。120shard JSON（120 entries）正确：每 shard 独立 offset，di==s 逐 shard 匹配。
 
-**部署记录**:
+**部署记录 (R1919)**:
 
 | 项 | 值 |
 |:--|:--|
-| 部署时间 | 2026-12-06 21:35:55 |
+| 重新部署时间 | 2026-12-06 22:07:59 |
 | cursor JSON 路径 | `doc/BaiZe-ISEDA2027/run/data/blendswitch/cursor_offsets_350k_120shard.json` |
 | cursor JSON md5 | `ffb0eba3f5c8539e9d83f3f3c13100e1` |
 | cursor JSON size | 53,630 bytes |
 | s1.env 路径 | `code/baize-llm/configs/s1.env` |
-| s1.env 备份 | `code/baize-llm/configs/s1.env.bak_cursor_deploy_20261206_213555` |
-| s1.env 旧 md5 (备份) | `a0a107c64d3e5c60f01e68db6a60ab5c` |
-| s1.env 新 md5 | `f9f6713a924077a9bede30f1d6de0a37` |
-| 旧 s1.env 是否有 BLEND_CURSOR_OFFSETS_JSON | ❌ 无（新增行） |
-| .bak_burnin 残留 | 0（烧入已全部回滚） |
+| s1.env 备份 (R1919) | `code/baize-llm/configs/s1.env.bak_redeploy_120shard_20261206_220759` |
+| s1.env 旧 md5 (R1919 备份, 含 9src) | `64b033fad9d7b82258b799b2f6478dc3` |
+| s1.env 新 md5 (R1919) | `1f4a9a1ccf0139fe5b3726ffce21442f` |
+| BLEND_TSV (未改) | `blend_s2_preblend_9src_zerovlap.tsv`（gen_blend 展开为 120 shard entries） |
+| .bak_burnin 残留 | 0 |
 
-**核验结果**:
+**核验结果 (R1919)**:
 
-1. ✅ s1.env `BLEND_CURSOR_OFFSETS_JSON` = 绝对路径指向 cursor JSON
-2. ✅ cursor JSON `consumed_per_source` 有 **120 条**（不是 9）
-3. ✅ `shared_source_mask` 120 条（100 shared + 20 new）
-4. ✅ 前 3 个分片 offset: shard[0-2] = en_v1_4_pb_s000/001/002, offset=3,640,001 each
-5. ✅ Σ consumed_per_source = 89,600,100（+100 安全裕量，vs 精确 89,600,000）
-6. ✅ shim 仍 active: `pretrain_launcher.py:317-318`（`from blend_hot_switch_bridge_compat import apply_blend_cursor_offset_shim` + `apply_blend_cursor_offset_shim()`）
+1. ✅ s1.env `BLEND_CURSOR_OFFSETS_JSON` = `cursor_offsets_350k_120shard.json` 绝对路径
+2. ✅ cursor JSON `consumed_per_source` 有 **120 条**（100 shared + 20 new），Σ=89,600,100
+3. ✅ 前 3 个分片 offset: shard[0-2] = en_v1_4_pb_s000/001/002, offset=3,640,001 each
+4. ✅ shim 仍 active: `pretrain_launcher.py:317-318`
+5. ✅ gen_blend 兼容性验证: 9src TSV 目录实测 120 .bin 文件 → 120 shard entries → di 0-119 → 120shard JSON 匹配
+6. ⏳ shim 启动日志 120 条 offset → 待 runtime canary 验证（训练未起）
+
+**🔴 CRITICAL — Pretrain 不得再改 s1.env 的 BLEND_CURSOR_OFFSETS_JSON 行**:
+- pretrain 之前将其改为 9src JSON，已被 data 修复为 120shard JSON
+- 9src JSON 与 9src TSV 不兼容（gen_blend 展开为 120 shard entries，9src JSON 只有 9 entries）
+- 120shard JSON 才是正确的（120 entries = 120 shard entries）
 
 **Pretrain needs to do**:
-1. **不删 shim**（shim 保留，cursor JSON 在运行时应用 per-shard offset）
-2. **不改 s1.env**（已部署完成）
+1. **🔴 不要改 s1.env 的 BLEND_CURSOR_OFFSETS_JSON**（已由 data 部署为 120shard JSON）
+2. **不删 shim**（shim 保留，cursor JSON 在运行时应用 per-shard offset）
 3. 从 `iter_350000` resume: `bash train.sh s1`
 4. Runtime canary (200 步):
-   - `[blend-hot-switch]` 日志应显示 ~100 行 per-source offset（120 entries 中 100 shared 有非零 offset，20 new source offset=0 跳过）
+   - `[blend-hot-switch]` 日志应显示 **100 行** per-shard offset（120 entries 中 100 shared 有非零 offset，20 new offset=0 跳过）— **不是 9 行**
    - step ≤ 7.4s
    - 0 OOM / 0 NaN
    - 前 200 步 loss 无异常突跳
 5. Canary 通过后通知 data → data 写 outbox READY 行
 
-**零重叠机制**: shim reads `BLEND_CURSOR_OFFSETS_JSON` → 对每个 shared shard `s`，`dsi[di==s] = (dsi[di==s] + offset) % ds_size` → S2 从 S1 consumed 位置续读 → 零重叠。
+**零重叠机制**: gen_blend.py 将 9src TSV 展开为 120 shard entries（di 0-119）→ shim reads `BLEND_CURSOR_OFFSETS_JSON`（120 entries）→ 对每个 shared shard `s`，`dsi[di==s] += offset` → S2 从 S1 consumed 位置续读 → 零重叠。
 
 **NOT ready for outbox READY line** — pending pretrain 200-step canary.
