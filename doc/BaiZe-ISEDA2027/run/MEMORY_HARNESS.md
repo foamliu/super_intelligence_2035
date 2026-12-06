@@ -228,16 +228,16 @@ WAITING: 0
 
 ## 📊 进度快照
 
-PHASE:        9way消融 run1·9×1×100 RUNNING·695 done/900(77.2%)·7 arms predicting+arm1 EVAL+arm8 STOPPED&EVAL DONE·429 storm on 9100(98% 429,~5 done/h)·ETA uncertain(429 throttling)
-已完成:       arm8 STOPPED(eval:48/100=48% resolved)·arm1 predict DONE(112/500·45 patches·55 blocked git-checkout)→arm1 EVAL running·sentinel+gw_proxy self-heal running·stop_arms_loop PID1959943·watcher PID3285078
-当前动作:     7 arms predicting(arm0=75·arm2=47·arm3=59·arm4=78·arm5=66·arm6=72·arm7=77)·arm1 EVAL·arm8 done·ALL on gw_proxy 9100(deepseek-v4-flash)·429 98%→throughput ~5 done/h·patch=518/695(74.5%)·infra=121/695(17.4%)
-下一步:       stop_arms_loop auto-stops arms at 100→watcher auto-evals→9×1×100 ablation report→if time→9×1×200
-阻塞:         429 storm on 9100(98% 429 rate) severely throttling throughput(~5 done/h vs 60/h earlier)·arm1 had 55 git-checkout blocked(infra)·ETA uncertain due to 429
+PHASE:        9way消融 run1·9×1×100 RUNNING(frozen ablation_set_100)·558 done/900(62%)·9 arms ALL predicting·0 429·99.1% nonempty·ETA ~8.8h
+已完成:       ablation_set_100.txt frozen(sha=a88158d2·100 IDs from arm8 golden)·9 arms launched with --ids-file·sentinel+gw_proxy self-heal running·all predictions match golden set
+当前动作:     9 arms predicting on gw_proxy 9090(deepseek-v4-flash)·arm0=59·arm1=49·arm2=48·arm3=51·arm4=72·arm5=59·arm6=61·arm7=64·arm8=97(4 remaining)·0 429·throughput ~39 cases/h·nonempty=553/558(99.1%)
+下一步:       arm8 finishes(~18min)→start eval arm8→other arms finish→eval each→9×1×100 ablation report→if time→9×1×200
+阻塞:         无
 ERROR_COUNT:  0
   体积: TASK≈32KB / MEMORY≈31KB
   📦 2026-12-01 22:01 ~ 12-05 23:55 心跳已归档 → daily-memories-harness/2026-12-{02,03,04,05,06}.md
 
-  🔔 心跳 2026-12-06 07:52: **9×1×100 RUNNING** — 695 done/900 (77.2%) — 7 arms predicting(arm0=75·arm2=47·arm3=59·arm4=78·arm5=66·arm6=72·arm7=77)·arm1 predict DONE→EVAL running(112 done·45 patches·55 blocked git-checkout infra)·arm8 STOPPED&EVAL DONE(48/100=48%) — patch=518/695(74.5%)·infra=121/695(17.4%) — **stop_arms_loop PID1959943** running — **watcher PID3285078** alive — **429 STORM**: gw_proxy 9100→deepseek-v4-flash·98% 429 in log·throughput dropped ~60→~5 done/h·arms alive but stalled on 429 retries — arm1 restarted at 07:40 but all 455 pending blocked(git checkout fail=infra)→moved to EVAL — arm8 restarted at 07:40 but died immediately(429) — sentinel: loop PID3395129·sentinel PID3263625·gw_proxy 9090+9100 UP(port listening,API 429)·fail_count=0·breaker_trips=0·loop_count=1 — health: load 23.60/224✅·mem avail 1948G✅·shm 3%✅·disk 89%✅ — **PLAN**: 7 arms continue(stop_arms_loop auto-stops at 100)→watcher auto-evals→9×1×100 ablation report→if time→9×1×200 — WAITING=0
+  🔔 心跳 2026-12-06 09:00: **9×1×100 RUNNING (frozen ablation_set_100)** — 558 done/900 (62.0%) — 9 arms ALL predicting(arm0=59·arm1=49·arm2=48·arm3=51·arm4=72·arm5=59·arm6=61·arm7=64·arm8=97) — nonempty=553/558(99.1%) — **0 429** (gw_proxy 9090, deepseek-v4-flash, HTTP 200) — throughput ~39 cases/h — arm8 nearly done(4 remaining, ETA ~18min) — sentinel: loop PID3395129·loop_count=1·gw_proxy 9090 UP·fail_count=0·breaker_trips=0 — health: load 25.25/224✅·mem avail 1207G✅·shm 3%✅·disk 89%✅·CPU max 12.2%✅ — all predictions match golden 100-list (0 stray files) — **PLAN**: arms finish naturally at 100→eval each→9×1×100 ablation report→if time→9×1×200 — WAITING=0
 
 
 
