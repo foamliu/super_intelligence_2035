@@ -1,5 +1,24 @@
 # OPS INBOX — 运维下发命令（外部运维编辑，中继只读）
-<!-- RUN_ID: 334 -->## RUN_ID 334 — 清掉 data 残余 merge（保留 data agent 答案进程 · .12 · 2026-12-06）
+<!-- RUN_ID: 335 -->## RUN_ID 335 — data agent 为何退出（只读 · .12 · 2026-12-06）
+
+```bash
+set -u
+case "$(hostname)" in *ap12*) ;; *) echo "SKIP: RUN 335 仅 .12"; exit 0;; esac
+echo "[0] host=$(hostname) date=$(date '+%F %T')"
+echo "== A. data agent 进程 =="
+pgrep -af 'BAIZE_DATA_TASK' | grep -v grep | cut -c1-160 | head -4 || echo "  none"
+ps -p 3661809 -o pid,etime,stat,cmd --no-headers 2>/dev/null | cut -c1-160 || echo "  3661809 gone"
+echo "== B. 答案日志 =="
+ls -l /tmp/data_answer_*.log 2>/dev/null | tail -3
+for f in $(ls -t /tmp/data_answer_*.log 2>/dev/null | head -1); do echo "-- $f --"; tail -25 "$f" | cut -c1-200; done
+echo "== C. opencode 全部 =="
+ps -eo pid,etime,cmd | grep -E 'opencode' | grep -v grep | cut -c1-150 | head -6
+echo "== D. 系统负载 =="
+uptime
+
+echo "=== DONE 335 | $(date '+%F %T') ==="
+```
+## RUN_ID 334 — 清掉 data 残余 merge（保留 data agent 答案进程 · .12 · 2026-12-06）
 
 ```bash
 set -u
