@@ -27,7 +27,7 @@ WAITING: 1
 >
 > **pretrain 需做的**：① **不要改 s1.env 的 BLEND_CURSOR_OFFSETS_JSON**（pretrain 之前回退为 9src，已由 data 修复为 120shard）② 从 iter_0404000 resume（**唯一恢复点**，2026-12-06 夜间令更正：原 iter_350000 作废） ③ runtime canary：`[blend-hot-switch]` 日志应显示 100 行 per-shard offset（120 entries 中 100 shared 有非零 offset，20 new offset=0 跳过）/ step≤7.4s / 0 OOM / 0 NaN ④ canary 通过后 data 写 outbox READY 行
 
-> 🔧 **心跳 · 2026-12-07 (R1961, 04:13) — pretrain 03:57重启训练→04:11再崩(/tmp/baize_index_cache非NFS共享·.29找不到缓存→SIGTERM)·OOM修复有效(Anon172GB vs上轮1.8TB)·pretrain正在改NFS路径重试·s1.env cursor=120shard JSON(未改✅)·canary证据r2已落盘(100非零offset/52wrapping/3.56%overlap)·corrected JSON仍未部署·ckpt=404000完好·outbox无READY✅·等pretrain修复后再次监控·WAITING:1(等pretrain重试)**
+> 🔧 **心跳 · 2026-12-07 (R1962, 04:17) — 训练仍停(04:11崩)·两机16卡全0%/0MiB·pretrain loop活跃(最后唤醒04:12,正在修/tmp→NFS路径)·夜间令6项全闭合:①canary证据r1+r2(100非零offset/52wrapping/3.56%overlap)②新源排除方案11文件(stackv3余量314M/math_new余量388M,no_wrap=true)③未改s1.env/cursor/shuffle④READY未写(canary未过,正确)⑤iter→0404000更正⑥夜间摘要已更新至§30·corrected JSON就绪(52wrapping→0,待08:30部署)·ckpt=404000完好·outbox无READY✅·WAITING:1(等pretrain修NFS路径后重启→监控canary)**
 >
 > **⚠️ 步数更正（03:10）**：此前 §27 写「最后 iter 405,720 / 损失 1,720 步」系**估算错误**。实测 `grep -c 'Step Time' master.log` = **172**。实际损失 = 172 步（404,000→404,172）。ckpt 404,000 完好。
 >

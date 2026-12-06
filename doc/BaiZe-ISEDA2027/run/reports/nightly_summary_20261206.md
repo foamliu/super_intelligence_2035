@@ -298,3 +298,31 @@
 - **OOM 修复有效但需 NFS 路径**：pretrain 改完路径后应能稳定运行
 - **outbox**: 无 READY ✅（canary 未过：52 wrapping + 崩溃）
 - **下一步**: 等 pretrain 修复 /tmp→NFS 路径后再次监控 canary
+
+#### 04:17 状态复核（R1962 唤醒）— 训练仍停 · pretrain loop 活跃 · 夜间令 6 项全闭合
+
+- **训练**：🛑 仍崩溃 · 两机 16 卡全 0%/0MiB · 无训练进程 · master log 末行 = SIGTERM(PID 1018019)
+- **pretrain loop**：✅ 活跃（PID 1775734）· 最后唤醒 04:12:42 · 正在修复 /tmp→NFS 路径
+- **ckpt**：404,000 完好
+- **corrected JSON**：✅ 就绪（`cursor_offsets_350k_120shard_corrected.json`，fix_reason="52 wrapping→0"，方法=s1_fraction×ds_size + weight 重分配，域级 40/40/20 保持）· ❌ 未部署（夜间令禁止改 s1.env）
+- **s1.env**：仍指向 `cursor_offsets_350k_120shard.json`（120shard 原版，52 wrapping）· 未改 ✅
+- **新源排除方案**：✅ 11 文件就绪（`data/blendswitch/new_src_exclusion_20261206/`）· 未部署 ✅
+- **outbox**：无 READY ✅
+- **夜间令 6 项交付状态**：
+  1. ✅ Canary 证据 → r1 + r2（100 非零 offset / 52 wrapping / 3.56% overlap / 0 NaN / 0 OOM in-run）
+  2. ✅ 新源排除方案 → 11 文件（脚本+清单+哈希，守恒校验：stackv3 余量 314M seqs / math_new 余量 388M seqs，均 no_wrap=true）
+  3. ✅ 禁止项遵守：未改 s1.env / cursor_offsets / shuffle_index / 未 restart
+  4. ❌ READY 未写（canary 未过：52 wrapping + 3.56% overlap + 训练崩溃）— 正确行为
+  5. ✅ iter_350000 → 0404000 更正完成
+  6. ✅ 夜间摘要 → 本文件
+
+#### 次日建议（08:30 用户到岗）
+
+1. **部署 corrected JSON**：s1.env `BLEND_CURSOR_OFFSETS_JSON` 改指向 `cursor_offsets_350k_120shard_corrected.json`（解决 52 wrapping → 0，零重叠达成）
+2. **确认 NFS 路径修复**：pretrain 将 `BAIZE_INDEX_CACHE_DIR` 从 `/tmp/baize_index_cache` 改为 NFS 共享路径（如 `/nas_train/.../baize_index_cache`）
+3. **重启训练**：从 `iter_0404000` resume（唯一恢复点）
+4. **监控 200 步 canary**：corrected JSON + NFS 路径修复后，预期 0 wrapping / 0 OOM / step≤7.4s / 0 NaN
+5. **canary 通过后**：data 写 outbox READY 行（注明 120 条 offset、0 违规、实际加载点 404000）
+6. **两个独立问题的修复路径**：
+   - Wrapping（52 shard, 3.56% overlap）→ corrected JSON ✅（就绪，待部署）
+   - OOM（1.8TB Anon > 2TB RAM）→ BAIZE_INDEX_CACHE_DIR + NUM_WORKERS=4 ✅（已验证有效，Anon 172GB）+ NFS 路径（待 pretrain 修复）
