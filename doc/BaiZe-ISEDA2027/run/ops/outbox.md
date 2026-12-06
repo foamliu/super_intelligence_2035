@@ -8149,3 +8149,31 @@ echo "=== DONE 339 | $(date '+%F %T') ==="
 [push] nothing of ours to commit.
 === DONE 339 | 2026-12-06 14:34:45 ===
 ```
+
+---
+
+## RUN_ID 339 · 2026-12-06 14:34:46 · host=`whag0pgpuap29` · exit=0
+
+**命令**
+```bash
+set -u
+case "$(hostname)" in *ap12*) ;; *) echo "SKIP: RUN 339 仅 .12"; exit 0;; esac
+echo "[0] host=$(hostname) date=$(date '+%F %T')"
+cd /nas_train/app.e0031982/code/super_intelligence_2035 || exit 0
+echo "== A. run/reports 与顶层 reports 的未跟踪/改动 =="
+git status --short -- doc/BaiZe-ISEDA2027/run/reports doc/BaiZe-ISEDA2027/reports 2>/dev/null | head -20
+ls -lt doc/BaiZe-ISEDA2027/run/reports/*.html 2>/dev/null | head -5
+echo "== B. MEMORY 状态 =="
+ls -l doc/BaiZe-ISEDA2027/run/MEMORY_PRETRAIN_2B.md
+timeout 10 git status --short -- doc/BaiZe-ISEDA2027/run/MEMORY_PRETRAIN_2B.md 2>/dev/null
+echo "== C. 最后一次 agent 的工具痕迹 =="
+tail -800 /tmp/baize_pretrain_loop.log | grep -nE '\$ |→ |\[✓\]|Write|Edit|MEMORY_PRETRAIN|overlap_measured|report_s1s2' | tail -20 | cut -c1-200
+echo "== D. loop 最近返回/推送 =="
+grep -E 'opencode returned|nothing of ours|ahead=|committed' /tmp/baize_pretrain_loop.log | tail -8 | cut -c1-160
+echo "=== DONE 339 | $(date '+%F %T') ==="
+```
+
+**输出**
+```
+SKIP: RUN 339 仅 .12
+```
