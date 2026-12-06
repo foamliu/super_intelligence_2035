@@ -7146,3 +7146,28 @@ echo "=== DONE 328 | $(date '+%F %T') ==="
 ```
 SKIP: RUN 328 仅 .12 执行
 ```
+
+---
+
+## RUN_ID 329 · 2026-12-06 13:49:35 · host=`whag0pgpuap29` · exit=0
+
+**命令**
+```bash
+set -u
+case "$(hostname)" in *ap12*) ;; *) echo "SKIP: RUN 329 仅 .12 执行"; exit 0;; esac
+echo "[0] host=$(hostname) date=$(date '+%F %T')"
+echo "== A. opencode 进程 =="
+ps -eo pid,lstart,etime,cmd | grep -E 'opencode' | grep -v grep | cut -c1-200 | head -8
+echo "== B. 最近 60 行 =="
+tail -60 /tmp/baize_pretrain_loop.log | cut -c1-200
+echo "== C. 近 300 行错误 =="
+tail -300 /tmp/baize_pretrain_loop.log | grep -Ei 'error|429|timeout|failed|exception|panic' | tail -12 | cut -c1-200
+echo "== D. 最近返回/推送 =="
+grep -E 'opencode returned|nothing of ours|push OK|ahead=' /tmp/baize_pretrain_loop.log | tail -10 | cut -c1-200
+echo "=== DONE 329 | $(date '+%F %T') ==="
+```
+
+**输出**
+```
+SKIP: RUN 329 仅 .12 执行
+```
