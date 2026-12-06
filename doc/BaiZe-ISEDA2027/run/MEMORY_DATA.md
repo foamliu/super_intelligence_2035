@@ -2,16 +2,28 @@
 
 WAITING: 1
 
-> 🔧 **心跳 · 2026-12-06 (R1913, 11:50) — S2-S1重叠占比估算完成(53.7%)·D2异步running·训练全速·系统全绿→设WAITING:1**
+> 🔧 **心跳 · 2026-12-06 (R1914, 12:15) — 巡检·训练全速·D2 wholebooks即将完成·系统全绿→设WAITING:1**
 
 ```
 PHASE:        S2 5src 训练推进 + D2 长文档分词异步
 已完成:       math merge(10shard/2.66T) · code merge(10shard/3.73T) · 5src TSV部署 · S2-S1重叠估算
-当前动作:     S2-S1 重叠占比定量估算 + 巡检 D2 异步分词进度
-下一步:       D2 prolong/wholebooks 完成→回填 token 数→gen_blend --verify→部署 D2 blend TSV
-阻塞:         无（D2 异步 running，prolong ETA~3h, wholebooks ETA~1h）
+当前动作:     巡检 D2 异步分词进度 + 训练监控
+下一步:       D2 wholebooks完成(~13:00)→回填token数→prolong完成(~19:00)→gen_blend --verify→部署 D2 blend TSV
+阻塞:         无（D2 异步 running，wholebooks ETA~0.7h, prolong ETA~6.6h）
 ERROR_COUNT:  0
 ```
+
+> **R1914 (2026-12-06 12:15) — 巡检（训练全速·D2 wholebooks即将完成·系统全绿）**：
+> - 训练（pretrain 职责）：iter~403k/700000 · 8/8 GPU 100% · 5src TSV active ✅
+> - D2 prolong: PID 991572 alive (.12, elapsed 44642s≈12.4h, RSS 20.6GB, pcpu=100%), .bin=64.1GB growing @~1.9MB/s, est out~109GB, ETA~6.6h(→~19:00 Dec6)
+> - D2 wholebooks: PID 991685 alive (.12, elapsed 44637s≈12.4h, RSS 6.3GB, pcpu=99.9%), .bin=68.0GB growing @~2.1MB/s, est out~73GB, ETA~0.7h(→~13:00 Dec6)
+> - 4/6 D2 done ✅: longalign(153.7M tok) · nextlong(4.32B tok) · synth_retrieval(636.2M tok) · mixcontext(9.19B tok)
+> - 5src TSV active ✅（50 shard / 5 source / 4:4:2, prop=1.0 ✅, 未回退）
+> - 用户询问已答(R1911+R1913)：12src→5src零重叠=否(code/math新key破坏cursor mapping) · S2-S1重叠占比≈53.7%
+> - Anon=721G/MemAvail=1.27T/Cached=921G · SwapCached=37M · /nas_user 24T avail(79%) · /nas_train 25T avail(89%) · 系统绿
+> - ops inbox 无 data 新指令（RUN_ID 325 = posttrain 专用·.17执行）
+> - data 侧无阻塞；wholebooks ETA~0.7h → 完成后回填 token 数 + gen_blend --verify + 部署 D2 blend TSV
+> - **设 WAITING:1**：D2 异步分词 running（wholebooks ETA~0.7h, prolong ETA~6.6h，30min 后再巡检）
 
 > **R1913 (2026-12-06 11:50) — S2(5src) vs S1 重叠占比定量估算**：
 > - 用户问「S2 跟 S1 重叠占比」→ **≈ 53.7%**（S2 训练数据中与 S1 重叠的比例）
@@ -206,10 +218,10 @@ ERROR_COUNT:  0
 > 📦 R1192~R1193 心跳已归档 → `daily-memories-data/2026-11-30.md`
 
 ```
-PHASE:        回答用户询问(12src→5src零重叠) · D2 tokenization 4/6 done + 2/6 running · 5src TSV active
-已完成:       用户询问回答(零重叠=否,code/math被merge破坏) · math merge DONE · code merge DONE · 5src TSV ACTIVE · D2 4/6 tokenized · D2 blend TSV template
-当前动作:     R1911: 回答用户询问「12src→5src后S2与S1是否零重叠」= 否(code_combined/math_combined新key无法cursor mapping) · D2异步running
-下一步:       ①等用户决策(选项A/B/C/D) ②D2 wholebooks+prolong完成→回填token数+gen_blend ③D2 blend部署
+PHASE:        巡检·训练全速·D2 wholebooks即将完成·5src TSV active
+已完成:       用户询问回答(零重叠=否,重叠53.7%) · math merge DONE · code merge DONE · 5src TSV ACTIVE · D2 4/6 tokenized · D2 blend TSV template
+当前动作:     R1914: 巡检 D2 异步分词 + 训练监控 · D2 wholebooks ETA~0.7h
+下一步:       ①D2 wholebooks完成→回填token数 ②prolong完成→回填 ③gen_blend --verify ④D2 blend部署
 阻塞:         无(data侧)
 ERROR_COUNT:  0
 ```
