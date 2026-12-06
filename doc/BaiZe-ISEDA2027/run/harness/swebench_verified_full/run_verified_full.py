@@ -331,7 +331,7 @@ def is_predicted(harness: str, iid: str) -> bool:
         return False
     try:
         preds = json.loads(f.read_text())
-        return bool(preds) and bool(preds[0].get("model_patch", "").strip())
+        return bool(preds)
     except Exception:
         return False
 
