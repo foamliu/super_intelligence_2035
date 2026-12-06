@@ -2,14 +2,14 @@
 
 WAITING: 0
 
-## 🚀 9×200 ablation 运行中 · wake572 19:50
+## 🚀 9×200 ablation 运行中 · wake573 20:08
 
 **ablation_set_200.txt**：sha256=77468ac1212e8e4ef3c245354cf224c2bdd37e473cc737456a2094d6bb02e5fb · 200 ids（金标100 + verified_500 追加100）
-- 9 臂全部运行中（PIDs 3990075-4086305 · etimes ~750-820s）· 100 SKIP(predicted) + 100 pending per arm
-- **进度（19:50 实测）**：新100中已完成 arm0=0/arm1=2/arm2=2/arm3=0/arm4=1/arm5=0/arm6=1/arm7=2/arm8=6 = **14/900 new** · ~1.08 cases/min
-- ETA：~886 remaining / 1.08 ≈ **~14h**（偏慢，429 ~8.7% 上游限流拖累；比原估 6-7h 慢）
+- 9 臂全部运行中（PIDs 3990075-4086305 · etimes ~1173-1254s）· 100 SKIP(predicted) + 100 pending per arm
+- **进度（20:08 实测）**：新100中已完成 arm0=1/arm1=3/arm2=3/arm3=1/arm4=2/arm5=1/arm6=2/arm7=3/arm8=7 = **23/900 new** · ~1.15 cases/min
+- ETA：~877 remaining / 1.15 ≈ **~12.7h**（429 ~8.7% 上游限流拖累）
 - **金标100 sha256=a88158d2…09c01ec · 金标200 sha256=77468ac1…02e5fb**
-- 系统健康：load 7.7/224✅ · mem avail 1946G✅ · 无 CPU 爆表 · 429=上游网关 per-key 限流（非自拥塞，已排查见下）
+- 系统健康：load 9.9/224✅ · mem avail 1946G✅ · 无 CPU 爆表（最高单进程 13.2%）· 429=上游网关 per-key 限流（非自拥塞，已排查见下）
 - 下一步：等 9 臂满 200 → eval → 9×200 ablation 报告
 
 > 📦 9×100 ablation 结果（已完成，归档备查）：
