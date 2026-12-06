@@ -8829,3 +8829,91 @@ kill_local
 3395129 bash /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/baize_harness_loop.sh
 === DONE | 2026-12-06 18:28:40 ===
 ```
+
+---
+
+## RUN_ID 343 · 2026-12-06 18:50:21 · host=`whag0pgpuap12` · exit=0
+
+**命令**
+```bash
+set -u
+echo "[0] host=$(hostname) date=$(date '+%F %T')"
+cd /nas_train/app.e0031982/code/super_intelligence_2035 2>/dev/null || exit 0
+echo "== cores/mem/load =="
+nproc
+free -g | head -3
+cat /proc/loadavg
+echo "== top cpu procs =="
+ps -eo pid,pcpu,pmem,etimes,args --sort=-pcpu 2>/dev/null | head -12 | cut -c1-160
+echo "== data jobs =="
+pgrep -af 'merge|tokeniz|blend|cursor|overlap|opencode' 2>/dev/null | head -15 | cut -c1-150 || echo none
+echo "== data loop log =="
+ls -l /tmp/baize_data_loop.log 2>/dev/null
+tail -6 /tmp/baize_data_loop.log 2>/dev/null | cut -c1-200
+echo "== gpu (should be idle) =="
+nvidia-smi --query-gpu=index,utilization.gpu,memory.used --format=csv,noheader 2>/dev/null | head -8
+echo "== io =="
+vmstat 1 3 2>/dev/null | tail -2
+df -h /nas_train 2>/dev/null | tail -1
+echo "== data task book mtime =="
+ls -l doc/BaiZe-ISEDA2027/run/BAIZE_DATA_TASK.md doc/BaiZe-ISEDA2027/run/MEMORY_DATA.md 2>/dev/null
+echo "=== DONE | $(date '+%F %T') ==="
+```
+
+**输出**
+```
+[0] host=whag0pgpuap12 date=2026-12-06 18:50:21
+== cores/mem/load ==
+224
+               total        used        free      shared  buff/cache   available
+Mem:            2015          69         992          22         953        1771
+Swap:              7           7           0
+9.04 9.53 13.44 14/5385 3523231
+== top cpu procs ==
+    PID %CPU %MEM ELAPSED COMMAND
+3272567 89.9  0.0     207 opencode run --auto -m agi-gateway/glm-5.2 # BAIZE_DATA_TASK.md? ### ✅ 用户令（2026-12-06 18:30）· 重做「与 S1 零重叠�
+2903125 48.1  0.0     519 opencode run --auto -m agi-gateway/glm-5.2 # BAIZE_PRETRAIN_2B_TASK.md? ### 🛑 用户令（2026-12-06 18:30）· 立即停止 S2 训
+3940603 11.8  0.0  179733 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 /nas_train/app.e0031982/miniforge3/envs/py310/bin/nvitop
+1976803 10.7  0.0   95638 opencode --auto
+   1368  7.5  0.0 26796766 [kcompactd1]
+   1367  6.6  0.0 26796766 [kcompactd0]
+1138036  6.1  0.0  337701 opencode
+ 815334  3.2  0.0 5903237 [sglang::schedul] <defunct>
+ 815402  3.2  0.0 5903237 [sglang::schedul] <defunct>
+4041799  1.2  0.0 3508042 java -jar -Xmx512m -XX:+HeapDumpOnOutOfMemoryError -XX:HeapDumpPath=./log/ -Dserver.port=7008 -Djava.library.path=lib dc-agent-1.0.0.j
+   1650  0.8  0.0 26796764 [kswapd0]
+== data jobs ==
+815342 sglang::detokenizer                                                                                                                            
+815416 sglang::detokenizer                                                                                                                            
+1138036 opencode
+1976803 opencode --auto
+2903122 timeout -k 15 2400 opencode run --auto -m agi-gateway/glm-5.2 # BAIZE_PRETRAIN_2B_TASK.md ### 🛑 用户令（2026-12-06 18:30）· 立即�
+2903125 opencode run --auto -m agi-gateway/glm-5.2 # BAIZE_PRETRAIN_2B_TASK.md ### 🛑 用户令（2026-12-06 18:30）· 立即停止 S2 训练（S2
+3272536 timeout -k 15 2400 opencode run --auto -m agi-gateway/glm-5.2 # BAIZE_DATA_TASK.md ### ✅ 用户令（2026-12-06 18:30）· 重做「与 S1 
+3272567 opencode run --auto -m agi-gateway/glm-5.2 # BAIZE_DATA_TASK.md ### ✅ 用户令（2026-12-06 18:30）· 重做「与 S1 零重叠」的 S2 
+== data loop log ==
+-rw-r--r-- 1 app.e0031982 app.adm 165742 Dec  6 18:49 /tmp/baize_data_loop.log
+stackv3_filt_s000.bin
+=== math_new_combined in pre-blend-120 ===
+MANIFEST.json
+math_new_combined_s000.bin
+math_new_combined_s000.idx
+[0m
+== gpu (should be idle) ==
+0, 0 %, 0 MiB
+1, 0 %, 0 MiB
+2, 0 %, 0 MiB
+3, 0 %, 0 MiB
+4, 0 %, 0 MiB
+5, 0 %, 0 MiB
+6, 0 %, 4 MiB
+7, 0 %, 4 MiB
+== io ==
+ 0  0 7910488 1041186112 205884 999304064    0    0     0    20 16066 25789  1  0 99  0  0
+ 2  0 7910488 1041193280 205884 999304064    0    0     0     8 10041 17003  1  0 99  0  0
+10.239.22.31:/vol_CTE0_data01  207T  183T   25T  89% /nas_train
+== data task book mtime ==
+-rw-r----- 1 app.e0031982 app.adm 45960 Dec  6 18:50 doc/BaiZe-ISEDA2027/run/BAIZE_DATA_TASK.md
+-rw-r----- 1 app.e0031982 app.adm 36166 Dec  6 18:42 doc/BaiZe-ISEDA2027/run/MEMORY_DATA.md
+=== DONE | 2026-12-06 18:50:24 ===
+```
