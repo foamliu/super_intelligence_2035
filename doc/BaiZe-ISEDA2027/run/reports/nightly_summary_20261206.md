@@ -427,4 +427,27 @@
 
 **应对**：夜间令禁止 restart / 禁止改训练正在读的文件 → 仅记录。若 OOM 崩溃：记录崩溃 iter + 内存 + 日志尾行，不自动重启，等 08:30 用户决定。corrected 方案（0 wrapping）已就绪待次日部署。
 
-**夜间令 6 项状态**：1✅canary证据 / 2✅新源排除方案 / 3✅禁止项遵守 / 4❌READY未写(canary未过) / 5✅iter更正 / 6✅本摘要(§16·01:09)
+**夜间令 6 项状态**：1✅canary证据 / 2✅新源排除方案 / 3✅禁止项遵守 / 4❌READY未写(canary未过) / 5✅iter更正 / 6✅本摘要(§17·01:18)
+
+---
+
+### §17 · 01:18 监控快照 · 训练存活·iter≈405200·内存持续增长·赛跑仍紧
+
+**训练**（worker log 实测）：
+- iter ≈ **405,200**（404,000 + 1,200 步）
+- step avg（last 5）= 7.73/7.81/7.89/8.33/7.85 → **7.92s**（仍 >7.4s 目标，稳定无 spike）
+- consumed_samples = **103,731,200**
+- 0 NaN / 0 OOM / 0 crash / 0 skip（1,200 iters clean）
+- Loss 1.459–1.469 稳定；LR warmup 6.0e-4
+
+**内存**（/proc/meminfo 实测 01:16）：
+- **.12**: MemAvail=**108GB**（↓ from 117GB @01:09）/ Anon=**1,632GB**（↑ from 1,625GB，+7GB/7min ≈ **1.0GB/min**）/ SwapFree=469MB
+- **.29**: MemAvail=**280GB** / Anon=**1,615GB**（↑ from 1,574GB[heartbeat]）/ SwapFree=**0**
+- **OOM ETA**: .12 MemAvail 108GB ÷ 1.0GB/min ≈ 108min → **~03:04**；若 cache(208GB) 可回收 → 最晚 ~06:00。**区间 03:00–04:00**（.12 为瓶颈）
+- **ckpt 406k ETA**: 剩 800 步 × 7.7s ≈ 102min → **~03:00**
+
+**赛跑结论**: ckpt 406k(~03:00) vs OOM(~03:00–04:00) → **几乎同时**。若 OOM 先到 → 404,000→崩溃点 ~1,200 步进度丢失。
+
+**应对**：夜间令禁止 restart / 改训练文件 → 仅记录。corrected cursor JSON（0 wrapping）已就绪待次日部署。
+
+**下一步**：下次唤醒检查训练是否存活 / 是否 OOM 崩溃 / ckpt 406,000 是否已落盘
