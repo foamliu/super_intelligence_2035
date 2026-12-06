@@ -1,8 +1,11 @@
 WAITING: 1
 
-> 🚀 wake#1910 2026-12-06 12:2x · **🔵 P0 retrain 训练中（step 4450/5003·8.30s/step·ETA~1.3h·健康）**：
-> **PID3565526 alive**（Rl state·10.5h wall·GPU6 15077MiB 31%util）。日志 `/tmp/p0_retrain_local2_20261206.log`（step4450 loss=0.0525 avg10=0.0289·收敛良好）。
-> ETA (5003−4450)×8.30s ≈ 76min（≈今日 ~13:43）。
+> 🚀 wake#1912 2026-12-06 12:3x · **🔵 P0 retrain 训练中（step 4550/5003·8.30s/step·ETA~63min·健康）**：
+> **PID3565526 alive**（Rl state·10.6h wall·GPU6 15077MiB 31%util）。日志 `/tmp/p0_retrain_local2_20261206.log`（step4550 loss=0.0251 avg10=0.0122·收敛良好）。
+> ETA (5003−4550)×8.30s ≈ 63min（≈今日 ~13:43）。
+> **P3 prep 完整就绪**：`stage3_p3_tool.py` syntax OK·manifest 113 entries·`_ensure_adapter_local()` 会自动检测 safetensors（retrain 完成后产出）→ copy /tmp → 启 VQA server → 3run eval → McNemar A/B(P0 vs P3)。
+> **下一步**：retrain 完成（~13:43）→ 跑 `python stage3_p3_tool.py --stage eval --port 30007 --n-runs 3 --gpu 6` → 报告追加 §5 P3 节。
+> **git**：仅更新 MEMORY 心跳。**WAITING: 1**（P0 retrain 后台跑·poll）。
 > **P3 prep 完整就绪**：`stage3_p3_tool.py` syntax OK·manifest 113 entries = 全部 113 bench qids 0 missing·`sft_p0_adapter/` 仍缺 safetensors（retrain 完成后产出）。
 > **sft_cot.jsonl.bak 已恢复**（image path 从 /tmp 改回 NFS path·训练已加载数据不受影响）。
 > **git**：仅更新 MEMORY 心跳。**WAITING: 1**（P0 retrain 后台跑·poll）。
