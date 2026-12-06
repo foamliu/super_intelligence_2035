@@ -1,0 +1,162 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>隧道端口漂移调研报告 — posttrain · 2026-12-06</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#f5f5f5;color:#222;line-height:1.6;padding:20px;max-width:1100px;margin:0 auto}
+h1{font-size:1.5em;color:#1a1a2e;margin-bottom:8px}
+h2{font-size:1.2em;color:#1a1a2e;border-bottom:2px solid #ddd;padding-bottom:4px;margin:20px 0 10px}
+h3{font-size:1.05em;color:#333;margin:12px 0 6px}
+.card{background:#fff;border-radius:8px;padding:16px;margin:10px 0;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.verdict{font-size:1.15em;font-weight:700;padding:12px 16px;border-radius:8px;margin:10px 0}
+.red{background:#fee;border-left:4px solid #c00;color:#800}
+.green{background:#efe;border-left:4px solid #080;color:#040}
+.yellow{background:#fffbe6;border-left:4px solid #fa0;color:#640}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:.9em}
+th,td{border:1px solid #ddd;padding:6px 10px;text-align:left}
+th{background:#f0f0f0;font-weight:600}
+code{background:#f4f4f4;padding:1px 5px;border-radius:3px;font-size:.88em}
+pre{background:#1e1e2e;color:#d4d4d4;padding:12px;border-radius:6px;overflow-x:auto;font-size:.82em;line-height:1.4;margin:8px 0}
+.ok{color:#080;font-weight:600}.bad{color:#c00;font-weight:600}.warn{color:#fa0;font-weight:600}
+ul{margin:6px 0 6px 20px}li{margin:3px 0}
+.small{font-size:.82em;color:#666}
+</style></head><body>
+
+<h1>隧道「端口漂移」专项调研报告</h1>
+<p class="small">posttrain 执行 · 2026-12-06 10:49–10:55 · 主机 s0pgpuap12 (10.252.32.17) · 规范 INFRA_TUNNEL_PORTDRIFT_SPEC.md</p>
+
+<div class="verdict red">
+<b>结论：未发现端口漂移。隧道确为未运行（H3 成立）。</b><br>
+用户假设（PC 重启隧道时 3333 被占→改用 3334 等端口）<b>不成立</b>。<br>
+PC 中继 172.19.195.133 ICMP 可达但<b>所有 TCP 端口 closed/filtered</b>（22/3333/3334/3335/3389/18096/8664/3330–3340 全不通）→ tunnel.ps1 未在运行或 PC 防火墙阻断全部入站 TCP。<br>
+<b>需用户在 Windows 11 PC 上重启 tunnel.ps1 并回报监听端口。</b>
+</div>
+
+<h2>一、调研背景</h2>
+<div class="card">
+<p>用户 12/4–5 关闭 VDI 隧道、在 PC 上重启隧道。posttrain 自 12-05 起连续 107 轮判定「隧道 :3333 DOWN」，判据仅 <code>127.0.0.1:3333</code> 不通。本专项做<b>全量端口普查</b>，排查「端口漂移致假阴性」可能。</p>
+<p>拓扑：<code>.17 127.0.0.1:3333 → (SSH 隧道) → 36.15 → EDA 沙盒</code>，中继 = Windows PC 172.19.195.133 跑 tunnel.ps1。</p>
+</div>
+
+<h2>二、证据（≥3 条独立证据 · 全部只读）</h2>
+
+<h3>证据 1：全量监听端口（<code>ss -tlnp</code>，不过滤）</h3>
+<div class="card">
+<p>完整 <code>ss -tlnp</code> 落盘 <code>/tmp/tunnel_census/ss_20261206_1051.txt</code>（22KB）。3000–4000 区间监听端口仅：</p>
+<table><tr><th>端口</th><th>服务</th><th>是否隧道</th></tr>
+<tr><td>3080</td><td>未知本地服务 (127.0.0.1)</td><td>否</td></tr>
+<tr><td>3306</td><td>MySQL (banner "J")</td><td>否</td></tr>
+</table>
+<p><b>无 3333、无 3334、无任何 33xx 隧道端口。</b> grep <code>3333</code> 在全量 dump 中命中数 = <b>0</b>。</p>
+</div>
+
+<h3>证据 2：3300–3400 逐个 TCP 探活 + 指纹</h3>
+<div class="card">
+<p>对 <code>127.0.0.1:3300–3400</code> 逐个 <code>/dev/tcp</code> 探测（1s 超时），OPEN 的端口：</p>
+<table><tr><th>端口</th><th>状态</th><th>banner</th><th>HTTP</th></tr>
+<tr><td>3306</td><td>OPEN</td><td>J (MySQL)</td><td>000 (非HTTP)</td></tr>
+</table>
+<p><b>仅 3306（MySQL）。无 3333/3334/任何隧道端口 OPEN。</b></p>
+</div>
+
+<h3>证据 3：隧道/转发进程扫描（<code>ps</code>）</h3>
+<div class="card">
+<p><code>ps -eo pid,lstart,cmd | grep -Ei 'ssh|autossh|tunnel|socat|frpc|chisel|ngrok|relay'</code> 结果：</p>
+<ul>
+<li><b>无</b> <code>ssh -L</code> / <code>ssh -R</code> / <code>autossh</code> / <code>chisel</code> / <code>frpc</code> 隧道进程</li>
+<li>唯一 socat = <code> socat TCP-LISTEN:8080,fork,reuseaddr TCP:172.17.0.1:8081</code>（docker 桥接，与隧道无关）</li>
+<li>其余 = vscode-server / ops_relay / opencode agent 进程</li>
+</ul>
+<p><b>无任何持有 3333/3334 端口的隧道进程。</b></p>
+</div>
+
+<h3>证据 4：PC 反向探测（172.19.195.133）</h3>
+<div class="card">
+<p>ICMP 通（0% loss，rtt 0.68ms）。<b>所有 TCP 端口 closed/filtered：</b></p>
+<table><tr><th>端口</th><th>状态</th></tr>
+<tr><td>22 (SSH)</td><td class="bad">closed/filtered</td></tr>
+<tr><td>3333</td><td class="bad">closed/filtered</td></tr>
+<tr><td>3334</td><td class="bad">closed/filtered</td></tr>
+<tr><td>3335</td><td class="bad">closed/filtered</td></tr>
+<tr><td>3389 (RDP)</td><td class="bad">closed/filtered</td></tr>
+<tr><td>18096</td><td class="bad">closed/filtered</td></tr>
+<tr><td>8664</td><td class="bad">closed/filtered</td></tr>
+<tr><td>3330–3340 scan</td><td class="bad">全部 closed</td></tr>
+</table>
+<p>路由：<code>172.19.195.133 via 10.252.32.1 dev bond0 src 10.252.32.17</code>。PC 网络层可达（ICMP），但传输层全不通 → tunnel.ps1 未运行或 PC 防火墙阻断全部入站 TCP。</p>
+</div>
+
+<h3>证据 5：.15 反向探测（10.251.36.15）</h3>
+<div class="card">
+<p>ICMP 通（0% loss，rtt 0.30ms）。TCP 22/3333/3334 全 closed/filtered。<br><b>注</b>：.15 直连不通是<b>预期行为</b>（防火墙挡 22，正是隧道存在的原因）→ 非独立证据，仅交叉印证。</p>
+</div>
+
+<h3>证据 6：sshd 日志</h3>
+<div class="card">
+<p><code>/var/log/auth.log</code> 权限 <code>-rw-r----- syslog:adm</code>，当前用户不可读。<br>
+<code>journalctl -u sshd</code> 无输出（无 sudo）。<br>
+<b>无法获取 sshd forward 记录</b>（权限不足），但不影响结论——前 4 条证据已充分。</p>
+</div>
+
+<h3>证据 7：/tmp 隧道日志</h3>
+<div class="card">
+<p><code>/tmp/*tunnel*</code> 无文件。仅有 ops_relay 日志（与隧道无关）。</p>
+</div>
+
+<h2>三、判定</h2>
+<div class="card">
+<table><tr><th>假设</th><th>判定</th><th>依据</th></tr>
+<tr><td>H1 端口漂移（3333→3334 等）</td><td class="bad">❌ 排除</td><td>证据 1+2：全量监听无 33xx，3300–3400 探活仅 3306</td></tr>
+<tr><td>H2 3333 绑定但被隔离</td><td class="bad">❌ 排除</td><td>证据 1：ss -tlnp 无 3333 条目</td></tr>
+<tr><td>H3 隧道进程未运行</td><td class="ok">✅ 成立</td><td>证据 1+2+3+4：无监听+无进程+PC TCP 全不通</td></tr>
+<tr><td>H4 隧道在 .15 或其它主机</td><td>⚠️ 不可判</td><td>.15 TCP 不通是预期（防火墙），无法区分「隧道在 .15 但防火墙挡」与「隧道不在」</td></tr>
+</table>
+<p><b>≥3 条独立证据支持 H3</b>（证据 1/2/3/4），满足判定判据。</p>
+</div>
+
+<h2>四、用户侧操作建议</h2>
+<div class="card">
+<p><b>需用户在 Windows 11 PC（172.19.195.133）上执行以下操作：</b></p>
+<ol>
+<li><b>确认 tunnel.ps1 是否在运行</b>。若未运行，重启它。</li>
+<li><b>确认监听端口</b>。在 PowerShell 中执行：</li>
+</ol>
+<pre>Get-NetTCPConnection -State Listen | Where-Object LocalPort -ge 3000 | Sort-Object LocalPort
+netstat -ano | findstr ":333"
+Get-Process -Id &lt;PID&gt; | Select-Object Id,ProcessName,Path</pre>
+<ol start="3">
+<li><b>确认 PC 防火墙未阻断 .17 → PC 的入站 TCP</b>。若 tunnel.ps1 用 <code>ssh -R</code>（远程转发，监听在 .17 侧），则 PC 防火墙不需开端口；若用 <code>ssh -L</code>（本地转发，监听在 PC 侧），则需确保 .17 可连 PC 对应端口。</li>
+<li><b>重启 tunnel.ps1 后</b>，在 .17 上验证：<code>ssh -p 3333 app.e0031982@localhost</code> 应落到 36.15 (hostname hfeg0tedaap02)。若 tunnel.ps1 改用了其它端口，回报端口号，posttrain 将更新脚本配置。</li>
+</ol>
+</div>
+
+<h2>五、若隧道恢复后的后续</h2>
+<div class="card">
+<ul>
+<li>验证沙盒端口 8664/8665 可达</li>
+<li>执行 <code>bash baize_posttrain_large_survey_eval.sh all</code>（3 已 serve 模型 1-run survey eval）</li>
+<li>eval 完成后更新 <code>reports/report_model_survey_zh.html</code></li>
+</ul>
+</div>
+
+<h2>六、纪律声明</h2>
+<div class="card">
+<ul>
+<li>全部检查为<b>只读</b>（不 kill / 不重启 / 不改服务）</li>
+<li>隧道/端口不可达 = <code>infra</code> 失败（铁律 2），<b>不</b>写成模型能力结论</li>
+<li>时间点与端口以实测为准（2026-12-06 10:49–10:55 CST）</li>
+<li>sshd 日志因权限不可读，已如实标注「无记录」</li>
+</ul>
+</div>
+
+<h2>七、证据索引</h2>
+<div class="card">
+<table><tr><th>产物</th><th>路径</th></tr>
+<tr><td>全量监听快照</td><td><code>/tmp/tunnel_census/ss_20261206_1051.txt</code></td></tr>
+<tr><td>relay RUN 326 输出（Section A-B）</td><td><code>ops/outbox.md</code> (RUN_ID 326, 2026-12-06 10:43:43)</td></tr>
+<tr><td>本报告</td><td><code>reports/report_infra_tunnel_portdrift_zh.html</code></td></tr>
+<tr><td>调研规范</td><td><code>INFRA_TUNNEL_PORTDRIFT_SPEC.md</code></td></tr>
+</table>
+</div>
+
+<p class="small">— posttrain wake1026 · 2026-12-06 10:55 —</p>
+</body></html>
