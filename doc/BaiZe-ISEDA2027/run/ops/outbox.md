@@ -8917,3 +8917,80 @@ math_new_combined_s000.idx
 -rw-r----- 1 app.e0031982 app.adm 36166 Dec  6 18:42 doc/BaiZe-ISEDA2027/run/MEMORY_DATA.md
 === DONE | 2026-12-06 18:50:24 ===
 ```
+
+---
+
+## RUN_ID 343 · 2026-12-06 18:50:22 · host=`whag0pgpuap29` · exit=0
+
+**命令**
+```bash
+set -u
+echo "[0] host=$(hostname) date=$(date '+%F %T')"
+cd /nas_train/app.e0031982/code/super_intelligence_2035 2>/dev/null || exit 0
+echo "== cores/mem/load =="
+nproc
+free -g | head -3
+cat /proc/loadavg
+echo "== top cpu procs =="
+ps -eo pid,pcpu,pmem,etimes,args --sort=-pcpu 2>/dev/null | head -12 | cut -c1-160
+echo "== data jobs =="
+pgrep -af 'merge|tokeniz|blend|cursor|overlap|opencode' 2>/dev/null | head -15 | cut -c1-150 || echo none
+echo "== data loop log =="
+ls -l /tmp/baize_data_loop.log 2>/dev/null
+tail -6 /tmp/baize_data_loop.log 2>/dev/null | cut -c1-200
+echo "== gpu (should be idle) =="
+nvidia-smi --query-gpu=index,utilization.gpu,memory.used --format=csv,noheader 2>/dev/null | head -8
+echo "== io =="
+vmstat 1 3 2>/dev/null | tail -2
+df -h /nas_train 2>/dev/null | tail -1
+echo "== data task book mtime =="
+ls -l doc/BaiZe-ISEDA2027/run/BAIZE_DATA_TASK.md doc/BaiZe-ISEDA2027/run/MEMORY_DATA.md 2>/dev/null
+echo "=== DONE | $(date '+%F %T') ==="
+```
+
+**输出**
+```
+[0] host=whag0pgpuap29 date=2026-12-06 18:50:22
+== cores/mem/load ==
+224
+               total        used        free      shared  buff/cache   available
+Mem:            2015          38         804          19        1172        1946
+Swap:              7           3           4
+19.99 20.10 25.08 11/4699 618587
+== top cpu procs ==
+    PID %CPU %MEM ELAPSED COMMAND
+ 609864  187  0.0       5 /opt/miniconda3/envs/testbed/bin/python /opt/miniconda3/envs/testbed/lib/python3.9/site-packages/pip/_vendor/pyproject_hooks/_in_proce
+ 607096  157  0.0       6 /opt/miniconda3/envs/testbed/bin/python /opt/miniconda3/envs/testbed/lib/python3.9/site-packages/pip/_vendor/pyproject_hooks/_in_proce
+ 607228  157  0.0       6 /opt/miniconda3/envs/testbed/bin/python /opt/miniconda3/envs/testbed/lib/python3.9/site-packages/pip/_vendor/pyproject_hooks/_in_proce
+ 607027  135  0.0       7 /opt/miniconda3/envs/testbed/bin/python /opt/miniconda3/envs/testbed/lib/python3.9/site-packages/pip/_vendor/pyproject_hooks/_in_proce
+ 600651  117  0.0      14 opencode run --auto -m agi/glm-5.2 ﻿# BAIZE_HARNESS_TASK.md? ### ❓ 用户询问（2026-12-06 11:0x）? ? > **用户原话**：「�
+ 606257  105  0.0       9 /opt/miniconda3/envs/testbed/bin/python /opt/miniconda3/envs/testbed/lib/python3.9/site-packages/pip/_vendor/pyproject_hooks/_in_proce
+ 606177 96.0  0.0      10 /opt/miniconda3/envs/testbed/bin/python /opt/miniconda3/envs/testbed/lib/python3.9/site-packages/pip/_vendor/pyproject_hooks/_in_proce
+ 605683 95.1  0.0      10 /opt/miniconda3/envs/testbed/bin/python /opt/miniconda3/envs/testbed/lib/python3.9/site-packages/pip/_vendor/pyproject_hooks/_in_proce
+ 605919 94.7  0.0      10 /opt/miniconda3/envs/testbed/bin/python /opt/miniconda3/envs/testbed/lib/python3.9/site-packages/pip/_vendor/pyproject_hooks/_in_proce
+ 618465 82.0  0.0       1 /usr/lib/gcc/x86_64-linux-gnu/11/cc1 -quiet -I /opt/miniconda3/envs/testbed/include -I /tmp/pip-build-env-x3odhjv9/overlay/lib/python3
+ 618504 40.0  0.0       1 /usr/lib/gcc/x86_64-linux-gnu/11/cc1 -quiet -I /opt/miniconda3/envs/testbed/include -I /tmp/pip-build-env-fh60pznk/overlay/lib/python3
+== data jobs ==
+600640 timeout -k 15 2400 nice -n 19 ionice -c 3 opencode run --auto -m agi/glm-5.2 ﻿# BAIZE_HARNESS_TASK.md ### ❓ 用户询问（2026-12-06 11:0
+600651 opencode run --auto -m agi/glm-5.2 ﻿# BAIZE_HARNESS_TASK.md ### ❓ 用户询问（2026-12-06 11:0x）  > **用户原话**：「不是 9�
+769492 /home/app.e0016372/.nvm/versions/node/v26.13.1/lib/node_modules/@opencode/cli/bin/opencode.exe serve --service
+3491339 opencode --auto -m agi/glm-5.2
+== data loop log ==
+== gpu (should be idle) ==
+0, 0 %, 0 MiB
+1, 0 %, 0 MiB
+2, 0 %, 0 MiB
+3, 0 %, 0 MiB
+4, 0 %, 0 MiB
+5, 0 %, 0 MiB
+6, 0 %, 0 MiB
+7, 0 %, 0 MiB
+== io ==
+23  0 3173440 843936896 1769500 1227169024    0    0     0    20 39353 37804  4  3 92  0  0
+21  0 3173440 843960128 1769500 1227174016    0    0     0  4832 64712 59497  4  3 93  0  0
+10.239.23.31:/vol_CTE0_data01  207T  183T   25T  89% /nas_train
+== data task book mtime ==
+-rw-r----- 1 app.e0031982 app.adm 45960 Dec  6 18:50 doc/BaiZe-ISEDA2027/run/BAIZE_DATA_TASK.md
+-rw-r----- 1 app.e0031982 app.adm 36166 Dec  6 18:42 doc/BaiZe-ISEDA2027/run/MEMORY_DATA.md
+=== DONE | 2026-12-06 18:50:24 ===
+```
