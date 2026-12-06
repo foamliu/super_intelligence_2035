@@ -1,0 +1,43 @@
+{
+  "source": "code_l2",
+  "domain": "code",
+  "method": "set-intersection (read actual shuffle_index values, build doc-ID sets, check intersection)",
+  "s1_consumed": 13440000,
+  "s2_need": 14694400,
+  "status": "DONE",
+  "num_shards": 96,
+  "total_docs": 257232878,
+  "remaining_after_s1": 243792878,
+  "wrap": false,
+  "s1_ids_count": 13440000,
+  "s2_ids_count": 14694400,
+  "s1_unique_composite_keys": 13440000,
+  "s2_unique_composite_keys": 14694400,
+  "s1_permutation_valid": true,
+  "s2_permutation_valid": true,
+  "intersection_count": 0,
+  "overlap_rate_vs_s2_pct": 0.0,
+  "overlap_rate_vs_s1_pct": 0.0,
+  "boundary_shards": [
+    {
+      "shard_idx": 4,
+      "s1_local_range": [
+        0,
+        1744992
+      ],
+      "s2_local_range": [
+        1744992,
+        3341431
+      ],
+      "s1_count": 1744992,
+      "s2_count": 1596439
+    }
+  ],
+  "random_sample_1pct": {
+    "sample_size": 146944,
+    "overlap_in_sample": 0,
+    "sample_rate_pct": 1.0
+  },
+  "pass": true,
+  "elapsed_sec": 6.88
+}

@@ -1,0 +1,190 @@
+{
+  "round": "r1",
+  "timestamp": "2026-12-06 19:33:21",
+  "description": "P0 capacity recalculation - unique authoritative table",
+  "s2_total_samples": 89600000,
+  "switch_step": 350000,
+  "global_batch_size": 256,
+  "s2_total_steps": 350000,
+  "weight_sum": 1.0,
+  "weight_sum_ok": true,
+  "domain_check": {
+    "web": {
+      "sources": [
+        "en_v1_4",
+        "ufw_l1_en_hq",
+        "ufw_zh"
+      ],
+      "weight_sum": 0.4,
+      "D_sum": 35839999,
+      "target_weight": 0.4,
+      "weight_ok": true
+    },
+    "code": {
+      "sources": [
+        "code_l2",
+        "code_l3",
+        "stackv3_filt"
+      ],
+      "weight_sum": 0.4,
+      "D_sum": 35840000,
+      "target_weight": 0.4,
+      "weight_ok": true
+    },
+    "math": {
+      "sources": [
+        "math_l1",
+        "math_l3",
+        "math_new_combined"
+      ],
+      "weight_sum": 0.2,
+      "D_sum": 17920000,
+      "target_weight": 0.2,
+      "weight_ok": true
+    }
+  },
+  "all_no_wrap": true,
+  "per_source": {
+    "en_v1_4": {
+      "source": "en_v1_4",
+      "domain": "web",
+      "shared": true,
+      "weight": 0.35,
+      "N_s": 921399596,
+      "O_s": 58240000,
+      "D_s": 31359999,
+      "remaining_after_s1": 863159596,
+      "O_s_plus_D_s": 89599999,
+      "le_N_s": true,
+      "wrap": false,
+      "consumed_pct": 6.3208,
+      "num_shards": 108
+    },
+    "ufw_l1_en_hq": {
+      "source": "ufw_l1_en_hq",
+      "domain": "web",
+      "shared": true,
+      "weight": 0.03,
+      "N_s": 56528134,
+      "O_s": 4480000,
+      "D_s": 2688000,
+      "remaining_after_s1": 52048134,
+      "O_s_plus_D_s": 7168000,
+      "le_N_s": true,
+      "wrap": false,
+      "consumed_pct": 7.9253,
+      "num_shards": 96
+    },
+    "ufw_zh": {
+      "source": "ufw_zh",
+      "domain": "web",
+      "shared": true,
+      "weight": 0.02,
+      "N_s": 89467171,
+      "O_s": 3584000,
+      "D_s": 1792000,
+      "remaining_after_s1": 85883171,
+      "O_s_plus_D_s": 5376000,
+      "le_N_s": true,
+      "wrap": false,
+      "consumed_pct": 4.0059,
+      "num_shards": 48
+    },
+    "code_l2": {
+      "source": "code_l2",
+      "domain": "code",
+      "shared": true,
+      "weight": 0.164,
+      "N_s": 205786301,
+      "O_s": 13440000,
+      "D_s": 14694400,
+      "remaining_after_s1": 192346301,
+      "O_s_plus_D_s": 28134400,
+      "le_N_s": true,
+      "wrap": false,
+      "consumed_pct": 6.531,
+      "num_shards": 80
+    },
+    "code_l3": {
+      "source": "code_l3",
+      "domain": "code",
+      "shared": true,
+      "weight": 0.05,
+      "N_s": 55744558,
+      "O_s": 3584000,
+      "D_s": 4480000,
+      "remaining_after_s1": 52160558,
+      "O_s_plus_D_s": 8064000,
+      "le_N_s": true,
+      "wrap": false,
+      "consumed_pct": 6.4293,
+      "num_shards": 80
+    },
+    "stackv3_filt": {
+      "source": "stackv3_filt",
+      "domain": "code",
+      "shared": false,
+      "weight": 0.186,
+      "N_s": 101470459,
+      "O_s": 0,
+      "D_s": 16665600,
+      "remaining_after_s1": 101470459,
+      "O_s_plus_D_s": 16665600,
+      "le_N_s": true,
+      "wrap": false,
+      "consumed_pct": 0.0,
+      "num_shards": 30
+    },
+    "math_l1": {
+      "source": "math_l1",
+      "domain": "math",
+      "shared": true,
+      "weight": 0.045,
+      "N_s": 60218664,
+      "O_s": 4480000,
+      "D_s": 4032000,
+      "remaining_after_s1": 55738664,
+      "O_s_plus_D_s": 8512000,
+      "le_N_s": true,
+      "wrap": false,
+      "consumed_pct": 7.4396,
+      "num_shards": 96
+    },
+    "math_l3": {
+      "source": "math_l3",
+      "domain": "math",
+      "shared": true,
+      "weight": 0.021,
+      "N_s": 23788165,
+      "O_s": 1792000,
+      "D_s": 1881600,
+      "remaining_after_s1": 21996165,
+      "O_s_plus_D_s": 3673600,
+      "le_N_s": true,
+      "wrap": false,
+      "consumed_pct": 7.5332,
+      "num_shards": 80
+    },
+    "math_new_combined": {
+      "source": "math_new_combined",
+      "domain": "math",
+      "shared": false,
+      "weight": 0.134,
+      "N_s": 39137120,
+      "O_s": 0,
+      "D_s": 12006400,
+      "remaining_after_s1": 39137120,
+      "O_s_plus_D_s": 12006400,
+      "le_N_s": true,
+      "wrap": false,
+      "consumed_pct": 0.0,
+      "num_shards": 10
+    }
+  },
+  "judgment": "PASS - all sources: O_s + D_s <= N_s, no wrap, domain weights 40/40/20",
+  "note_52_2_vs_5_04": {
+    "52.2_pct": "OLD token-level estimate: numerator=220.1B (0.15×1.467T tokens), denominator=421.5B tokens. Overestimated ~10x.",
+    "5.04_pct": "NEW sample-position-level: numerator=13.44M (0.15×89.6M S1 consumed for code_l2), denominator=266,878,376 (.idx measured total). Used for wrap judgment.",
+    "actual_code_l2_consumed_pct": 6.531
+  }
+}

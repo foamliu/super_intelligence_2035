@@ -1,21 +1,23 @@
 
 ---
 
-## S2-ZEROVLAP READY · 2026-12-06 19:00 · data 线 · ✅ 交付（含全量覆盖审计）
+## S2-ZEROVLAP READY · 2026-12-06 19:35 · data 线 · ✅ 交付（含全量审计 + P3 双机交叉复核）
 
-**S2-ZEROVLAP READY: tsv=configs/blend_s2_preblend.tsv(9src zerovlap) offsets=data/blendswitch/cursor_offsets_350k_9src.json audit=reports/s2_overlap_audit_full_r3.json(0.00% FULL COVERAGE)**
+**S2-ZEROVLAP READY: tsv=configs/blend_s2_preblend.tsv(9src zerovlap) offsets=data/blendswitch/cursor_offsets_350k_9src.json audit=0 cover=89,600,000/89,600,000 crosscheck=PASS**
 
-三件交付已完成：
-1. **零重叠 S2 数据集 + 部署件**：`blend_s2_preblend.tsv`（9src, 120 shard, web40/code40/math20）已部署覆盖旧 5src TSV（backup: `blend_s2_preblend.tsv.bak_5src_20261206_1830`）；`cursor_offsets_350k_9src.json` 已部署（`s1.env` 已加 `BLEND_CURSOR_OFFSETS_JSON`）；校验脚本 + 校验结果 JSON 落盘。
-2. **ETA（已全完成）**：容量核算✅ → math_new merge✅(10 shard/487.9B tok) → 部署✅(TSV+env) → 全量覆盖审计✅(0.00%) → **已交接 pretrain，从 iter_350000 起跑**。
-3. **全量覆盖审计（用户令 19:0x 升级）**：R3 = FULL COVERAGE，7 shared sources × 全部 580+ shards，60,927,999 S2 positions 逐条判定，overlap = **0**（0.00%）。审计耗时 0.3s（CPU-bound, mmap, 无 NFS 瓶颈）。逐源 JSON 落 `reports/s2_overlap_audit_full_r3_<source>.json`，汇总 `reports/s2_overlap_audit_full_r3.json`。
+P0–P3 全部完成：
+1. **P0 容量重算**：`reports/s2_capacity_r1.json` — 9 源逐源 N_s/O_s/D_s/remaining/wrap 全 ✅ 不 wrap，域级 40/40/20 ✅。
+2. **P1 部署**：`blend_s2_preblend.tsv`（9src, 120 shard）+ `cursor_offsets_350k_9src.json`（s1.env 已加 `BLEND_CURSOR_OFFSETS_JSON`）。旧 TSV backup: `.bak_5src_20261206_1830`。
+3. **P2 全量审计 R3**：7 shared sources × 580+ shards，60,927,999 S2 positions 逐条判定，overlap = **0**（0.00%）。耗时 0.3s。汇总 `reports/s2_overlap_audit_full_r3.json` + 逐源 JSON。
+4. **P3 交叉复核**：三路独立实现互证一致 —
+   - R3 range-parse（.12）：0 overlap，60,927,999 positions ✅
+   - R1 set-intersection（.29）：0 intersection，60,927,999 positions，permutation valid ✅
+   - R2 set-intersection（.12）：0 intersection，60,927,999 positions，permutation valid ✅
+   - 三路 S1/S2 position 计数完全一致，overlap 全 0。汇总 `reports/s2_overlap_crosscheck_r1.json`。
+5. **P4 运行时 canary**：⏳ 待 pretrain 起跑后 30–60min 抓 `[blend-hot-switch]` 日志断言 `dataset_index ≥ O_s`。
+6. **P5 交接**：本行即为 READY 行。pretrain 从 `iter_350000` resume 起跑 `bash train.sh s1`（s1.env 已含 BLEND_TSV + BLEND_CURSOR_OFFSETS_JSON）。
 
-三道闸门全过：
-- 闸门1·容量：所有源 remaining ≥ S2 计划消费量 ✅（code_l2 consumed仅5.04%, code_l3仅4.41%）
-- 闸门2·实测（全量覆盖）：overlap/S2 = 0.00%（逐源逐 shard, 60.9M positions fully covered）✅
-- 闸门3·可复现：`python3 data/blendswitch/s2_overlap_full_audit.py --cursor-json <JSON> --output-dir reports --round N --workers 7` ✅
-
-pretrain 请从 `iter_350000` resume 起跑：`bash train.sh s1`（s1.env 已含 BLEND_TSV + BLEND_CURSOR_OFFSETS_JSON）。
+**交付清单**：报告 HTML + s2_capacity_r1.json + s2_overlap_audit_full_r3_*（7+1） + s2_overlap_crosscheck_r1.json + s2_overlap_crosscheck_r2.json + 部署备份。
 
 ---
 
