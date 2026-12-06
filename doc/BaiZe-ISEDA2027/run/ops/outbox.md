@@ -8294,3 +8294,123 @@ Filesystem                     Size  Used Avail Use% Mounted on
 skip start: host=whag0pgpuap29 not ap12
 === DONE | 2026-12-06 18:24:25 ===
 ```
+
+---
+
+## RUN_ID 340 · 2026-12-06 18:24:15 · host=`whag0pgpuap12` · exit=0
+
+**命令**
+```bash
+set -u
+echo "[0] host=$(hostname) date=$(date '+%F %T')"
+cd /nas_train/app.e0031982/code/super_intelligence_2035 2>/dev/null || {
+  cd /nas_data/app.e0031982/code/super_intelligence_2035 2>/dev/null || { echo "NO_REPO"; exit 0; }
+}
+echo "REPO=$PWD"
+echo "== A. loops =="
+ps -eo pid,ppid,etimes,args | grep -E '[b]aize_(data|pretrain|harness|vision)_loop\.sh|[b]aize_ops_relay\.sh' | cut -c1-180
+echo "== B. data loop log =="
+ls -l /tmp/baize_data_loop.log 2>/dev/null || echo "no data loop log"
+tail -5 /tmp/baize_data_loop.log 2>/dev/null | cut -c1-200
+echo "== C. local training procs =="
+pgrep -af 'train\.sh|torchrun|baize2b' 2>/dev/null | head -20 | cut -c1-160 || echo none
+echo "== D. local gpu =="
+nvidia-smi --query-gpu=index,utilization.gpu,memory.used --format=csv,noheader 2>/dev/null | head -8
+echo "== E. peer .29 =="
+timeout 12 ssh -o BatchMode=yes -o ConnectTimeout=5 -o StrictHostKeyChecking=no 10.239.2.29 'pgrep -af "torchrun|train.sh" | head -5 | cut -c1-140; nvidia-smi --query-gpu=index,memory.used --format=csv,noheader | head -8' 2>&1 | head -20
+echo "== F. math_new_combined =="
+find /nas_train/app.e0031982/code -maxdepth 4 -type d -name 'math_new_combined' -printf '%p\n' 2>/dev/null | head -5
+find /nas_train/app.e0031982/code -maxdepth 5 -name '.done' -path '*math_new_combined*' -printf '%p %TY-%Tm-%Td %TH:%TM\n' 2>/dev/null | head -5
+echo "== G. disk =="
+df -h /nas_train /nas_user 2>/dev/null | tail -3
+echo "== H. task files =="
+ls -l doc/Baize-ISEDA2027/run/BAIZE_DATA_TASK.md 2>/dev/null || ls -l doc/BaiZe-ISEDA2027/run/BAIZE_DATA_TASK.md doc/BaiZe-ISEDA2027/run/MEMORY_DATA.md doc/BaiZe-ISEDA2027/run/MEMORY_PRETRAIN_2B.md 2>/dev/null
+echo "== I. restart data loop if absent =="
+if ps -eo args | grep -q '[b]aize_data_loop\.sh'; then
+  echo "data loop already running"
+else
+  case "$(hostname)" in
+    *ap12*)
+      echo "data loop absent -> starting"
+      setsid bash "$PWD/doc/BaiZe-ISEDA2027/run/baize_data_loop.sh" > /tmp/baize_data_loop.log 2>&1 < /dev/null &
+      sleep 4
+      ps -eo pid,args | grep '[b]aize_data_loop\.sh' | cut -c1-140
+      ;;
+    *) echo "skip start: host=$(hostname) not ap12" ;;
+  esac
+fi
+echo "=== DONE | $(date '+%F %T') ==="
+```
+
+**输出**
+```
+[0] host=whag0pgpuap12 date=2026-12-06 18:24:15
+REPO=/nas_train/app.e0031982/code/super_intelligence_2035
+== A. loops ==
+1775734       1   94235 bash /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/baize_pretrain_loop.sh
+== B. data loop log ==
+-rw-r--r-- 1 app.e0031982 app.adm 8695841 Dec  6 13:57 /tmp/baize_data_loop.log
+/nas_train/app.e0031982/code/baize-llm/data/blendswitch/S2_SWITCH_RUNBOOK.md:110:grep -n 'BLEND_CURSOR_OFFSETS_JSON' .../baize-llm/scripts/train.sh
+/nas_train/app.e0031982/code/baize-llm/data/blendswitch/S2_SWITCH_RUNBOOK.md:121:  export BLEND_CURSOR_OFFSETS_JSON=/nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/data/bl
+/nas_train/app.e0031982/code/baize-llm/data/blendswitch/S2_SWITCH_RUNBOOK.md:150:unset BLEND_CURSOR_OFFSETS_JSON
+/nas_train/app.e0031982/code/baize-llm/data/blendswitch/S2_SWITCH_RUNBOOK.md:170:| train.sh BLEND_CURSOR_OFFSETS_JSON | ✅ L203-207 (#3479 re-fixed — #3477 claimed done but NOT in file) |
+[0m
+== C. local training procs ==
+1364166 timeout -k 15 2400 opencode run --auto -m agi-gateway/glm-5.2 # BAIZE_PRETRAIN_2B_TASK.md ### 🔁 每轮交付节奏（用户令 2026-12-06 15:2x · �
+1364171 opencode run --auto -m agi-gateway/glm-5.2 # BAIZE_PRETRAIN_2B_TASK.md ### 🔁 每轮交付节奏（用户令 2026-12-06 15:2x · 防打转，优先�
+3412460 bash /nas_train/app.e0031982/code/baize-llm/scripts/train.sh s1
+3412954 ssh -n -o StrictHostKeyChecking=no -o ServerAliveInterval=30 -o BatchMode=yes 10.239.2.29 ulimit -n 1048576 && cd /nas_train/app.e0031982/code/BaiZe-ISE
+3425736 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 /nas_train/app.e0031982/miniforge3/envs/py310/bin/torchrun --nnodes=2 --node_rank=0 --nproc
+3437678 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --name baize2b --dir /nas_train/app.e0031982/code/Bai
+3437679 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --name baize2b --dir /nas_train/app.e0031982/code/Bai
+3437680 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --name baize2b --dir /nas_train/app.e0031982/code/Bai
+3437681 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --name baize2b --dir /nas_train/app.e0031982/code/Bai
+3437682 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --name baize2b --dir /nas_train/app.e0031982/code/Bai
+3437683 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --name baize2b --dir /nas_train/app.e0031982/code/Bai
+3437684 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --name baize2b --dir /nas_train/app.e0031982/code/Bai
+3437685 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --name baize2b --dir /nas_train/app.e0031982/code/Bai
+3519536 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --name baize2b --dir /nas_train/app.e0031982/code/Bai
+3519537 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --name baize2b --dir /nas_train/app.e0031982/code/Bai
+3519538 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --name baize2b --dir /nas_train/app.e0031982/code/Bai
+3519664 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --name baize2b --dir /nas_train/app.e0031982/code/Bai
+3519741 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --name baize2b --dir /nas_train/app.e0031982/code/Bai
+3520009 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --name baize2b --dir /nas_train/app.e0031982/code/Bai
+3520306 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --name baize2b --dir /nas_train/app.e0031982/code/Bai
+== D. local gpu ==
+0, 93 %, 75499 MiB
+1, 100 %, 75055 MiB
+2, 100 %, 75213 MiB
+3, 100 %, 75237 MiB
+4, 100 %, 74981 MiB
+5, 100 %, 74965 MiB
+6, 100 %, 74991 MiB
+7, 100 %, 74981 MiB
+== E. peer .29 ==
+324036 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 /nas_train/app.e0031982/miniforge3/envs/py310/bin/torchrun --nnodes=2 --
+2778030 bash -c pgrep -af "torchrun|train.sh" | head -5 | cut -c1-140; nvidia-smi --query-gpu=index,memory.used --format=csv,noheader | head
+2778070 timeout 12 ssh -o BatchMode=yes -o ConnectTimeout=5 -o StrictHostKeyChecking=no 10.239.2.29 pgrep -af "torchrun|train.sh" | head -5 
+2778075 ssh -o BatchMode=yes -o ConnectTimeout=5 -o StrictHostKeyChecking=no 10.239.2.29 pgrep -af "torchrun|train.sh" | head -5 | cut -c1-1
+0, 74861 MiB
+1, 74851 MiB
+2, 74917 MiB
+3, 74853 MiB
+4, 74977 MiB
+5, 74851 MiB
+6, 74835 MiB
+7, 74837 MiB
+== F. math_new_combined ==
+== G. disk ==
+Filesystem                     Size  Used Avail Use% Mounted on
+10.239.22.31:/vol_CTE0_data01  207T  183T   25T  89% /nas_train
+10.239.22.32:/vol_CTE0_data02  113T   91T   23T  81% /nas_user
+== H. task files ==
+-rw-r----- 1 app.e0031982 app.adm 44263 Dec  6 18:24 doc/BaiZe-ISEDA2027/run/BAIZE_DATA_TASK.md
+-rw-r----- 1 app.e0031982 app.adm 34966 Dec  6 14:08 doc/BaiZe-ISEDA2027/run/MEMORY_DATA.md
+-rw-r----- 1 app.e0031982 app.adm 24334 Dec  6 18:24 doc/BaiZe-ISEDA2027/run/MEMORY_PRETRAIN_2B.md
+== I. restart data loop if absent ==
+data loop absent -> starting
+1657300 bash /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/baize_data_loop.sh
+1657311 timeout -k 15 2400 opencode run --auto -m agi-gateway/glm-5.2 # BAIZE_DATA_TASK.md? ### ✅ 用户令（2026-12-06 18:30）· 重做
+1657312 opencode run --auto -m agi-gateway/glm-5.2 # BAIZE_DATA_TASK.md? ### ✅ 用户令（2026-12-06 18:30）· 重做「与 S1 零重叠
+=== DONE | 2026-12-06 18:24:28 ===
+```
