@@ -1,50 +1,15 @@
 WAITING: 1
 
-> 🚀 wake#2172 2026-12-07 02:11 · **🔵 P3 eval 运行中（run1 113/120·全 [ok]·server healthy·ETA~03:25）**：
-> P3 eval PID984110(55min)+PID984301(VQA :30007·55min) alive·GPU6=4919MiB 36%util·curl /health ok。
-> run1 113/120 全 [ok]·0 ERR·~18s/题·剩 7+120+120=247题·ETA ~03:25。
-> **下一步**：3run 完成 → summary + McNemar A/B(P0 vs P3) → 报告追加 §5 P3 节 → commit。**WAITING: 1**（P3 eval 后台跑·poll）。
-
-> 🚀 wake#2171 2026-12-07 02:07 · **🔵 P3 eval 运行中（run1 102/120·全 [ok]·server healthy·ETA~03:35）**：
+> 🚀 wake#2173 2026-12-07 02:18 · **🔵 P3 eval run1 完成 65.83%·run2 进行中（7/120）·server healthy·ETA~03:30**：
 > **P0 retrain 已完成**（10006 steps·final loss avg10=0.0078·safetensors 43MB·01:15:05）。
-> **P3 eval 运行中**：PID984110(eval·50min)+PID984301(VQA server :30007·50min)·GPU6=4919MiB·36%util·server healthy(curl /health ok)。
-> **P0 基线**：mean=71.94% ± 11.32%（runs=[65.83%, 85%, 65%]）。
-> **P3 = tool-augmented VQA**（prompt 注入波形信号数据 transitions/samples·113 items signal_map）。
-> **进度**：run1 102/120 全 [ok]·0 ERR·~18s/题·run1 剩 18题~5min·run2+run3~72min·ETA ~03:35。
-> **下一步**：P3 3run 完成 → 检查 summary + McNemar A/B(P0 vs P3) → 报告追加 §5 P3 节 → commit。**WAITING: 1**（P3 eval 后台跑·poll）。
+> **P3 eval**：PID984110(eval·61min)+PID984301(VQA :30007·61min)·GPU6=4919MiB·28%util·server healthy。
+> **P3 run1 结果**：**65.83% (79/120)** — L1=74.36% / L2=65.85% / L3=57.50%。vs P0 run1=65.83%（巧合同分·但 P0 mean=71.94%±11.32%）。
+> **P3 by_skill 亮点**：cycle_count/rise_edge/freq_compare/freq_ratio/period_compare/setup_violation/counter_hex/glitch_detect/period_read 全 100%。**弱点**：high_time_fraction 0%·counter_final_value 0%·amplitude_read 0%·protocol_ack 14.3%·duty_cycle 25%。
+> **进度**：run2 7/120·ETA ~(113+120)×18s≈63min→~03:21。
+> **下一步**：3run 完成 → summary + McNemar A/B(P0 vs P3) → 报告追加 §5 P3 节 → commit。**WAITING: 1**。
 
-> 🚀 wake#2170 2026-12-07 02:02 · **🔵 P3 eval 运行中（run1 90/120·全 [ok]·server healthy·ETA~03:22）**：
-> **P0 retrain 已完成**（10006 steps·final loss avg10=0.0078·safetensors 43MB·01:15:05）。
-> **P3 eval 运行中**：PID984110(eval·2748s)+PID984301(VQA server :30007·2739s)·GPU6=4919MiB·37%util·server healthy(curl /health ok)。
-> **P0 基线**：mean=71.94% ± 11.32%（runs=[65.83%, 85%, 65%]）。
-> **P3 = tool-augmented VQA**（prompt 注入波形信号数据 transitions/samples·113 items signal_map）。
-> **进度**：run1 90/120 全 [ok]·0 ERR·~18s/题·剩余 30+120+120=270 题·ETA ~03:22。
-> **下一步**：P3 3run 完成 → 检查 summary + McNemar A/B(P0 vs P3) → 报告追加 §5 P3 节 → commit。**WAITING: 1**（P3 eval 后台跑·poll）。
-
-> 🚀 wake#2169 2026-12-07 01:58 · **🔵 P3 eval 运行中（run1 80/120·全 [ok]·server healthy·ETA~03:20）**：
-> **P0 retrain 已完成**（10006 steps·final loss avg10=0.0078·safetensors 43MB·01:15:05）。
-> **P3 eval 运行中**：PID984110(eval)+PID984301(VQA server :30007)·GPU6=4919MiB·37%util·server healthy(curl /health ok)。
-> **P0 基线**：mean=71.94% ± 11.32%（runs=[65.83%, 85%, 65%]）。
-> **P3 = tool-augmented VQA**（prompt 注入波形信号数据 transitions/samples·113 items signal_map）。
-> **进度**：run1 80/120 全 [ok]·0 ERR·~18s/题·3run×120=360题·ETA ~03:20。
-> **下一步**：P3 3run 完成 → 检查 summary + McNemar A/B(P0 vs P3) → 报告追加 §5 P3 节 → commit。**WAITING: 1**（P3 eval 后台跑·poll）。
-
-> 🚀 wake#2167 2026-12-07 01:48 · **🔵 P3 eval 运行中（run1 54/120·全 [ok]·server healthy·ETA~03:05）**：
-> **P0 retrain 已完成**（10006 steps·final loss avg10=0.0078·safetensors 43MB·01:15:05）。
-> **P3 eval 运行中**：PID984110(eval)+PID984301(VQA server :30007)·GPU6=4919MiB·37%util·server healthy(curl /health ok)。
-> **P0 基线**：mean=71.94% ± 11.32%（runs=[65.83%, 85%, 65%]）。
-> **P3 = tool-augmented VQA**（prompt 注入波形信号数据 transitions/samples·113 items signal_map）。
-> **进度**：run1 54/120 全 [ok]·0 ERR·~18s/题·3run×120=360题·ETA ~03:05。
-> **下一步**：P3 3run 完成 → 检查 summary + McNemar A/B(P0 vs P3) → 报告追加 §5 P3 节 → commit。**WAITING: 1**（P3 eval 后台跑·poll）。
-
-> 🚀 wake#2166 2026-12-07 01:43 · **🔵 P3 eval 运行中（run1 42/120·全 [ok]·server healthy·ETA~03:05）**：
-> **P0 retrain 已完成**（10006 steps·final loss avg10=0.0078·safetensors 43MB·01:15:05）。
-> **P3 eval 运行中**：PID984110(eval)+PID984301(VQA server :30007)·GPU6=4919MiB·38%util·server healthy(curl /health ok)。
-> **P0 基线**：mean=71.94% ± 11.32%（runs=[65.83%, 85%, 65%]）。
-> **P3 = tool-augmented VQA**（prompt 注入波形信号数据 transitions/samples·113 items signal_map）。
-> **进度**：run1 42/120 全 [ok]·0 ERR·~18s/题·3run×120=360题·ETA ~03:05。
-> **下一步**：P3 3run 完成 → 检查 summary + McNemar A/B(P0 vs P3) → 报告追加 §5 P3 节 → commit。**WAITING: 1**（P3 eval 后台跑·poll）。
-> 📦 wake#2162~#1798（2026-12-06 02:2x~12-07 01:1x·~100 轮 P0 retrain polling·step 150→10006 完成）已滚动归档至 `daily-memories-vision/2026-12-06.md` + `daily-memories-vision/2026-12-07.md`。P0 retrain 最终完成：10006 steps·loss avg10=0.0078·safetensors 43MB。
+> 📦 wake#2172~#2166（2026-12-07 01:43~02:11·P3 eval run1 polling 42→120）已归档至 `daily-memories-vision/2026-12-07.md`。P3 run1=65.83%(79/120)。
+> 📦 wake#2162~#1798（2026-12-06 02:2x~12-07 01:1x·~100 轮 P0 retrain polling·step 150→10006 完成）已归档至 `daily-memories-vision/2026-12-{06,07}.md`。
 
 > 🚀 wake#1796 2026-12-06 02:2x · **🔵 P0 retrain 训练中（step 100/10006·8.3s/step·ETA~23h·CPU 瓶颈）**：
 > PID3565526 alive（R state·1507s·GPU6 13395MiB 31%util）。log `/tmp/p0_retrain_local2_20261206.log`。step100 loss=0.0289 avg10=0.0753。8.3s/step = 36x 慢（CPU 单线程瓶颈·load avg=174）。sft_p0_adapter/ 无 safetensors → retrain 唯一途径。ETA ~23h。**WAITING: 1**。
@@ -161,16 +126,16 @@ WAITING: 1
 
 |:---|:---|
 
-| PHASE | 🔵 P3 eval 运行中（run1 113/120·全 ok·~18s/题·ETA~03:25）：P0 r=16 71.94%✅ → P1 −8.61pp 负✅ → P2 r=64 63.89% −8.56pp p=2.4e-05 负✅ → P3 pending(eval) |
+| PHASE | 🔵 P3 eval run1 完成 65.83%·run2 进行中：P0 r=16 71.94%✅ → P1 −8.61pp 负✅ → P2 r=64 63.89% −8.56pp p=2.4e-05 负✅ → P3 run1=65.83%·待3run+McNemar |
 
-| WAITING | 1（P3 eval PID984110+PID984301 VQA :30007 GPU6·run1 113/120·ETA~03:25） |
+| WAITING | 1（P3 eval PID984110+PID984301 VQA :30007 GPU6·run2 7/120·ETA~03:30） |
 
-| 已完成 | wake#1769 三阶段(1+2+3-P0)✅ · 方法论报告(HSPICE/FineSim)✅ · wake#1765 计划书✅ · P0 SFT 71.94% p=9.67e-23 cheat=0✅ · P1 混合真实波形 SFT 负结果✅ · P5 +18.75pp p=0.0118✅ · WaveView全队列✅(p=0.008) |
+| 已完成 | wake#1769 三阶段(1+2+3-P0)✅ · 方法论报告(HSPICE/FineSim)✅ · wake#1765 计划书✅ · P0 SFT 71.94% p=9.67e-23 cheat=0✅ · P1 混合真实波形 SFT 负结果✅ · P5 +18.75pp p=0.0118✅ · WaveView全队列✅(p=0.008) · P2 r=64 负结果 p=2.4e-05✅ · P3 run1 65.83%✅ |
 
-| 当前动作 | P3 eval 运行中（PID984110 eval 55min + PID984301 VQA server :30007 55min·GPU6 4919MiB 36%util·run1 113/120 全 ok·~18s/题·server healthy curl ok）。 |
+| 当前动作 | P3 eval run2 进行中（PID984110 eval 61min + PID984301 VQA server :30007 61min·GPU6 4919MiB 28%util·run2 7/120·server healthy）。P3 run1=65.83%(79/120)：L1=74.36%/L2=65.85%/L3=57.50%。 |
 
-| 下一步 | ① 下轮 poll PID984110 + /tmp/p3_eval_20261207.log；② 3run 完成 → 检查 summary + McNemar A/B(P0 vs P3)；③ 报告追加 P3 节。 |
+| 下一步 | ① poll PID984110 + /tmp/p3_eval_20261207.log；② 3run 完成 → summary + McNemar A/B(P0 vs P3)；③ 报告追加 P3 节 → commit。 |
 
-| 阻塞 | CPU 瓶颈（load avg=200·pretrain 双机16卡训练饱和 CPU 调度）→ P0 retrain 36x 慢（8.30s/step vs 0.23s/step）。远期：主线 SFT/RL 阻塞于 pretrain ckpt ETA≈2026-12-25 |
+| 阻塞 | 远期：主线 SFT/RL 阻塞于 pretrain ckpt ETA≈2026-12-25 |
 
-| 更新 | **2026-12-07 (wake#2172)**：P3 eval run1 113/120 全 ok·~18s/题·server healthy·ETA~03:25·WAITING=1。 |
+| 更新 | **2026-12-07 (wake#2173)**：P3 run1=65.83%(79/120)·run2 7/120·server healthy·WAITING=1。 |
