@@ -10180,3 +10180,46 @@ INFO:megatron.core.datasets.blended_dataset:Build and save the BlendedDataset in
 7, 100 %, 16127 MiB
 === DONE | 2026-12-06 19:12:28 ===
 ```
+
+---
+
+## RUN_ID 350 · 2026-12-06 19:13:36 · host=`whag0pgpuap29` · exit=0
+
+**命令**
+```bash
+set -u
+echo "[0] host=$(hostname) date=$(date '+%F %T')"
+cd /nas_train/app.e0031982/code/super_intelligence_2035 2>/dev/null || exit 0
+echo "== A. launch log (resume target) =="
+grep -inE 'iter_0|checkpoint|resume|load' /tmp/baize_s1_baize2b_launch.log 2>/dev/null | head -12 | cut -c1-180
+echo "== B. master log resume lines =="
+grep -inE 'loading checkpoint|iter_0|resume|iteration +[0-9]+' /tmp/baize_s1_baize2b_master.log 2>/dev/null | head -10 | cut -c1-170
+echo "== C. ckpt dirs =="
+ls -dt /nas_train/app.e0031982/code/baize-llm/**/iter_0* 2>/dev/null | head -4
+find /nas_train/app.e0031982/code/baize-llm -maxdepth 4 -type d -name 'iter_0350000' -o -maxdepth 4 -type d -name 'iter_0404000' 2>/dev/null | head -4
+echo "== D. pointer files =="
+find /nas_train/app.e0031982/code/baize-llm -maxdepth 4 -name 'latest_checkpointed_iteration.txt' 2>/dev/null | head -4 | while read x; do echo "$x -> $(cat "$x")"; done
+echo "== E. launch log tail =="
+tail -8 /tmp/baize_s1_baize2b_launch.log 2>/dev/null | cut -c1-170
+echo "== F. build/index progress now =="
+grep -c 'Build and save the GPTDataset train indices' /tmp/baize_s1_baize2b_master.log 2>/dev/null
+tail -2 /tmp/baize_s1_baize2b_master.log 2>/dev/null | cut -c1-160
+echo "=== DONE | $(date '+%F %T') ==="
+```
+
+**输出**
+```
+[0] host=whag0pgpuap29 date=2026-12-06 19:13:36
+== A. launch log (resume target) ==
+== B. master log resume lines ==
+1223: loading distributed checkpoint from /nas_train/app.e0031982/code/BaiZe-ISEDA2027/nemo_experiments/baize2b/checkpoints at iteration 402000
+1704:  successfully loaded checkpoint from /nas_train/app.e0031982/code/BaiZe-ISEDA2027/nemo_experiments/baize2b/checkpoints [ t 1/1, p 1/1 ] at iteration 402000
+== C. ckpt dirs ==
+== D. pointer files ==
+== E. launch log tail ==
+== F. build/index progress now ==
+0
+/nas_train/app.e0031982/miniforge3/envs/py310/lib/python3.10/multiprocessing/resource_tracker.py:224: UserWarning: resource_tracker: There appear to be 3 leaked
+  warnings.warn('resource_tracker: There appear to be %d '
+=== DONE | 2026-12-06 19:13:36 ===
+```
