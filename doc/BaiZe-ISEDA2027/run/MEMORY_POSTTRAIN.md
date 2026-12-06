@@ -6,7 +6,7 @@
 WAITING: 0
 
 
-> 🔴 **wake1135（2026-12-06 22:08 · 隧道DOWN第214轮(~22h) · 状态无变化 · eval BLOCKED · infra）**：fresh probe 22:08：3333/3334/8664/8665/18096全closed；无 tunnel process。serves B1✅ :8095=qwen2.5-coder-14b/:8096=glm-4-9b-chat/:8098=minicpm5-2b/:8099=qwen3.8-27b(root)；RAG:9003✅/MCP:18888✅。**结论不变：隧道确实DOWN(H3)，非端口漂移**（7条证据+RUN_ID 326 relay+连续214轮复验+报告已交付）。**eval BLOCKED by infra(铁律2)·需用户在Windows PC重启tunnel.ps1**。编排脚本就绪，隧道恢复即可 `bash baize_posttrain_large_survey_eval.sh all`。standby——无自救路径，等用户。
+> 🔴 **wake1136（2026-12-06 22:11 · 隧道DOWN第215轮(~22h) · 状态无变化 · eval BLOCKED · infra）**：fresh probe 22:11：3333/3334/8664/8665/18096全closed；无 tunnel process。serves B1✅ :8095=qwen2.5-coder-14b/:8096=glm-4-9b-chat/:8098=minicpm5-2b/:8099=qwen3.8-27b(root)；RAG:9003✅/MCP:18888✅。**结论不变：隧道确实DOWN(H3)，非端口漂移**（7条证据+RUN_ID 326 relay+连续215轮复验+报告已交付）。**eval BLOCKED by infra(铁律2)·需用户在Windows PC重启tunnel.ps1**。编排脚本就绪，隧道恢复即可 `bash baize_posttrain_large_survey_eval.sh all`。standby——无自救路径，等用户。
 > 📦 wake1124-1132（2026-12-06 21:06-21:48 · 隧道DOWN第203-211轮 · 状态无变化 · 均已被wake1133取代）→ 详 daily-memories-posttrain/2026-12-06.md。
 > 📦 wake1066-1119（2026-12-06 15:33-20:37 · 隧道DOWN第148-198轮 · 状态无变化 · 均已被 wake1120 取代）→ 详 daily-memories-posttrain/2026-12-06.md。
 > 📦 wake1026-1058（2026-12-06 10:49-14:37 · 隧道DOWN第107-140轮 · 端口漂移专项闭合+心跳 · 均已被wake1059取代）→ 详 daily-memories-posttrain/2026-12-06.md。
