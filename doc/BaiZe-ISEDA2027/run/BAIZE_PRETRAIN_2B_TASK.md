@@ -8,14 +8,23 @@
 
 > 用户原话（逐字）：「既然pretrain说：待用户裁定。那用户的裁定就是：**立即停止训练，安装torch2.8.0+cu129**。如果"需重建全栈"，那就重建。如果pretrain干不了，那就换人。」
 
-**动作顺序**：
-1. **停训**。
-2. **两机**（`.29`+`.12`）py310 装 `torch==2.8.0+cu129`（`pip install "torch==2.8.0+cu129" --index-url https://download.pytorch.org/whl/cu129`），两机都须 `torch.__version__=2.8.0+cu129` / `torch.version.cuda=12.9`。
-3. flash_attn / TE 2.17.1 / mamba_ssm 不兼容就**重编重建**（该重建就重建）。
-4. `FP8_RECIPE=blockwise` + 从 `iter_402000` resume。
-5. 50 步冒烟（step/tok/s/0NaN/0skip），记 MEMORY。
+> 用户追加令（逐字）：「关于pretrain 说的全链【重做的话】，既然重做就一次性做对。现在pretrain agent已经迁移到 .12 服务器。要求它在修改 train 脚本，在.12启动，把.12 作为rank-0。」
 
-**只有物理上做不到（wheel 装不上、编译反复失败）才算 BLOCKED**：写 `BLOCKED:<证据>` + 明确「需换人/换机器」。其余一律自己搞定，不要回来问、不要标"待裁定"。
+**既然 cu129 要重建全栈 = 一次性重做，就一次把拓扑也做对。完整动作：**
+1. **停训**。
+2. **两机**（`.12`+`.29`）py310 装 `torch==2.8.0+cu129`（`pip install "torch==2.8.0+cu129" --index-url https://download.pytorch.org/whl/cu129`），两机都须 `torch.__version__=2.8.0+cu129` / `torch.version.cuda=12.9`。
+3. flash_attn / TE 2.17.1 / mamba_ssm 不兼容就**重编重建**。
+4. **改 train 启动脚本 / launcher：把 rank-0（master）从 `.29` 改成 `.12`** ——
+   - `MASTER_ADDR` = `.12` 的地址（`10.239.2.12`），**`.12` 上 node-rank=0 / rank-0**，`.29` 作为 worker(node-rank=1)；
+   - 启动入口也从 **在 `.12` 上跑**（不再 `ssh .29` 启动）；
+   - 改之前先备份 `train.sh` / launcher，改完在 MEMORY 记「拓扑变更:.29→.12 为 rank-0」+ diff。
+5. `FP8_RECIPE=blockwise` + 从 `iter_402000` resume。
+6. 50 步冒烟（step/tok/s/0NaN/0skip），确认 16 卡都在、rank 拓扑对，记 MEMORY。
+
+**自检（做完必须亮证据）**：`.12` 上 `nvidia-smi` 16 卡（两机各 8）全 100%、`torch.version.cuda=12.9`、launcher 日志显示 `MASTER_ADDR=10.239.2.12` / `.12`=rank0 / `.29`=rank1、50 步 step≈blockwise 基线。
+
+**只有物理上做不到才算 BLOCKED**：写 `BLOCKED:<证据>` + 明确「需换人/换机器」。其余一律自己搞定，不要回来问、不要标"待裁定"。
+
 
 ---
 
