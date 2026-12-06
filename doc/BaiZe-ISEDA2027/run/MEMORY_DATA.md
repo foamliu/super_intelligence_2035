@@ -27,36 +27,56 @@ WAITING: 1
 >
 > **pretrain 需做的**：① **不要改 s1.env 的 BLEND_CURSOR_OFFSETS_JSON**（pretrain 之前回退为 9src，已由 data 修复为 120shard）② 从 iter_0404000 resume（**唯一恢复点**，2026-12-06 夜间令更正：原 iter_350000 作废） ③ runtime canary：`[blend-hot-switch]` 日志应显示 100 行 per-shard offset（120 entries 中 100 shared 有非零 offset，20 new offset=0 跳过）/ step≤7.4s / 0 OOM / 0 NaN ④ canary 通过后 data 写 outbox READY 行
 
-> 🔧 **心跳 · 2026-12-07 (R1953, 02:56) — 🛑训练OOM崩溃(02:26:09)·崩溃后30min复核状态稳定无变化·ckpt=404000完好·corrected JSON复验120shard/0wrapping/100nonzero+20zero✅·两机16卡全0%/0MiB·.12 MemAvail=1865GB/Anon=7.4GB·outbox无READY✅·夜间令6项全✅/❌·等08:30用户到岗·WAITING:1(等人工)**
+> 🔧 **心跳 · 2026-12-07 (R1954, 03:10) — 🛑训练OOM崩溃(02:26:09)·实际仅172步(非此前估算1720)·OOM根因=120shard×16rank .npy 331GB+COW破页~1.3TB→1.8TB Anon>2TB RAM·ckpt=404000完好·corrected JSON 0wrapping就绪未部署·两机16卡全0%/0MiB·outbox无READY✅·夜间令6项全✅/❌·OOM与wrapping独立·等08:30用户到岗·WAITING:1(等人工)**
 >
-> **夜间令 6 项交付状态（全部✅/❌，详见 nightly_summary_20261206.md §1-§27）**：
+> **⚠️ 步数更正（03:10）**：此前 §27 写「最后 iter 405,720 / 损失 1,720 步」系**估算错误**。实测 `grep -c 'Step Time' master.log` = **172**。实际损失 = 172 步（404,000→404,172）。ckpt 404,000 完好。
+>
+> **OOM 根因分析（03:10 新增，详见 nightly_summary §29）**：
+> - 配置：`sizes=(179200000,0,0)` / nw=8 / fork / pw=0 / mmap_bin=True / **defer_npy_index_mmap=False**
+> - .npy cache 每 rank 20.72 GB × 16 = 331 GB（np.load 非 mmap → Anon）
+> - fork COW 破页（Python GC 触碰页头）→ 额外 ~1,263 GB Anon
+> - 总 AnonPages ~1,800 GB > 2 TB RAM → OOM
+> - **S1 不 OOM**：sizes=89.6M（半量）+ 100 shard → AnonPages ~666 GB
+> - **corrected JSON 不解决 OOM**（权重再分配不改 shard 数和 .npy 总量）
+> - **推荐修复**：`defer_npy_index_mmap=True`（.npy 走 mmap）+ 减半 blend size → 预期 Anon < 500 GB
+>
+> **OOM 与 wrapping 是两个独立问题**：
+> - Wrapping（52 shard, 4.85% overlap）→ corrected JSON 解决 ✅
+> - OOM（1.8TB Anon > 2TB RAM）→ corrected JSON **不解决** ❌ → 需 defer_npy_index_mmap + 减半 blend size
+> - 若直接部署 corrected JSON + 重启，**OOM 会再次发生**
+>
+> **夜间令 6 项交付状态（全部✅/❌，详见 nightly_summary_20261206.md §1-§29）**：
 > 1. ✅ Canary 证据 → `reports/s2_runtime_offset_evidence_r1.json`（100 非零 offset / 52 wrapping / 4.85% overlap / 7.92s avg / 0 NaN / 0 OOM）
 > 2. ✅ 新源排除方案 → `data/blendswitch/new_src_exclusion_20261206/`（脚本+清单+哈希，未部署）
 > 3. ✅ 禁止项遵守：未改 s1.env / cursor_offsets / shuffle_index / 未 restart
 > 4. ❌ READY 未写（canary 未过：52 wrapping + step 7.92s>7.4s）— 正确行为
 > 5. ✅ iter_350000→0404000 更正完成
-> 6. ✅ 夜间摘要 → `reports/nightly_summary_20261206.md`（已更新至 §27 02:30 · 含 OOM 崩溃记录）
+> 6. ✅ 夜间摘要 → `reports/nightly_summary_20261206.md`（已更新至 §29 03:10 · 含 OOM 深度根因分析 + 步数更正）
 >
-> **🛑 训练崩溃状态（02:30 确认）**：
+> **🛑 训练崩溃状态（03:10 确认，无变化）**：
 > - 崩溃时刻: **02:26:09** · master log PID 3094575 收 SIGTERM → 8 workers SIGTERM → SignalException signal 15
-> - 最后 iter: **405,720** · 损失 **1,720 步**（404,000→405,720）
-> - ckpt: **404,000 完好** / 406k **未落盘**（ETA 原 03:03，崩溃先于 ckpt）
-> - 根因: .12 AnonPages 持续增长至 ~1.80TB + MemAvail 降至 ~39GB → OOM killer → SIGTERM
+> - 实际完成: **172 步**（404,000→404,172）· 约 23:03 后训练停滞，进程存活到 02:26 被 OOM killer 杀
+> - ckpt: **404,000 完好** / 406k 未落盘
 > - 两机: .12 8卡全 0%/0MiB / .29 8卡全 0%/0MiB / 无训练进程
 > - .12 崩溃后: MemAvail=1,865GB / Anon=7.5GB / Cached=132GB（全回收）
 >
 > **corrected 方案（就绪，未部署 — 遵守夜间令禁止项）**：
 > - `cursor_offsets_350k_120shard_corrected.json` + `blend_s2_preblend_9src_zerovlap_corrected.tsv`
 > - 0 wrapping / Σ=89,600,050 / 域级 40/40/20 不变
-> - ⚠️ corrected 方案不解决 OOM（权重再分配不改 shard 数，内存画像不变）
+> - ⚠️ **corrected 方案不解决 OOM** — 需同时部署 OOM 修复（defer_npy_index_mmap + 减半 blend size）
+>
+> **08:30 到岗建议（修正版）**：
+> 1. **P0 先修 OOM**：`BAIZE_DEFER_NPY_INDEX_MMAP=1` + `sizes=(89600000,0,0)` → 预期 Anon < 500 GB
+> 2. **P1 再部署 corrected JSON**（0 wrapping）+ 从 iter_0404000 重启
+> 3. **P2 监控**：200 步 canary → 0 wrapping + step≤7.4s + 0 OOM → 写 outbox READY
 >
 > **夜间令: OOM 崩溃→记录状态等08:30不重启·等用户到岗决定**
 
 ```
-PHASE:        🛑训练OOM崩溃·状态稳定·等08:30用户决定 · 两机16卡全0%/0MiB · ckpt=404000完好 · corrected JSON复验0wrapping✅ · WAITING:1(等人工)
-已完成:       夜间令6项全部✅ · canary证据 · 新源排除方案 · iter更正 · 夜间摘要(§28含崩溃后复核) · wrapping修复方案(0 wrapping, 未部署) · corrected JSON复验通过
-当前动作:     02:56崩溃后30min复核(corrected JSON 120shard/0wrapping复验通过) · 等待08:30用户到岗
-下一步:       等用户决定:①部署corrected cursor JSON(0 wrapping)+从404000重启 ②OOM根因排查(Anon 666GB→1.80TB) ③step time超标(7.92s>7.4s)
+PHASE:        🛑训练OOM崩溃·状态稳定·等08:30用户决定 · 两机16卡全0%/0MiB · ckpt=404000完好 · 实际仅172步(非1720) · OOM根因已定位(.npy 331GB+COW破页~1.3TB→1.8TB Anon) · corrected JSON 0wrapping就绪 · WAITING:1(等人工)
+已完成:       夜间令6项全部✅ · canary证据 · 新源排除方案 · iter更正 · 夜间摘要(§29含OOM深度根因+步数更正) · wrapping修复方案(0 wrapping, 未部署) · OOM根因分析(120shard×16rank .npy+COW破页) · corrected JSON复验通过
+当前动作:     03:10 OOM深度根因分析完成(步数更正172/1720+内存构成表+修复建议) · 等待08:30用户到岗
+下一步:       等用户决定:①P0先修OOM(defer_npy_index_mmap+减半blend size) ②P1部署corrected JSON(0 wrapping)+从404000重启 ③step time超标(7.92s>7.4s)
 阻塞:         等人工(08:30用户到岗) · 训练已崩溃不自动重启(夜间令)
 ERROR_COUNT:  0
 ```

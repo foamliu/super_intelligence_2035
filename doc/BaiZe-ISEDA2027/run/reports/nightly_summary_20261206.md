@@ -238,3 +238,101 @@
 - **corrected 方案**: 就绪未部署（`cursor_offsets_350k_120shard_corrected.json` + `blend_s2_preblend_9src_zerovlap_corrected.tsv`，0 wrapping）
 
 **结论**: 状态稳定无变化。夜间令全部执行完毕。等 08:30 用户到岗决定下一步。
+
+---
+
+### §29 更新 · 03:10 · 📊 OOM 深度根因分析 + 步数更正 + 交付物完整性确认
+
+**03:10 实测**（崩溃后 ~44min，机器空闲，深入分析 master log + 数据文件 + 配置）：
+
+#### ⚠️ 步数更正：实际仅 172 步（非此前估算的 1,720 步）
+
+此前 §27 写「最后 iter 405,720 / 损失 1,720 步」系**估算错误**。实测：
+- `grep -c 'Step Time' /tmp/baize_s1_baize2b_master.log` = **172**
+- 内存日志行：`[Rank 0] (after 404010 iterations)` — 仅在第 10 步打印一次
+- 训练起于 22:41:10（dataloaders built），172 步 × ~7.8s = ~22 min → 约 23:03 后训练实际停滞
+- 进程一直存活到 02:26:09 才被 OOM killer SIGTERM（停滞 ~3.4h，期间 AnonPages 持续增长）
+- **实际损失 = 172 步**（404,000 → 404,172），ckpt 404,000 完好
+
+#### OOM 根因：120 shard × 16 rank 的 .npy 匿名内存超过 2TB RAM
+
+**配置**（从 master log 直接提取）：
+- `sizes=(179200000, 0, 0)` — BlendedDataset 全量 700k steps（S1 是 89.6M / 350k steps）
+- `num_workers=8`, `persistent_workers=False`, `start_method=fork`, `mmap_bin_files=True`, `defer_npy_index_mmap=False`
+- 120 shard 目录（9 源展开为 120 BlendedDataset entries）
+
+**内存构成**（实测文件大小 × 16 rank）：
+
+| 组件 | 单 rank | ×16 rank | 类型 | 备注 |
+|:--|:--|:--|:--|:--|
+| .npy cache（document+sample+shuffle_index） | **20.72 GB** | **331 GB** | Anon（np.load 非 mmap） | 120 shard 各加载 1 套 cache |
+| BlendedDataset `dataset_index` + `dataset_sample_index` | 2.87 GB | 46 GB | Anon | 179.2M × 8B × 2 |
+| .idx 文件 | 73 GB（共享） | ~0（page cache） | mmap | `np.memmap` 共享 |
+| .bin 文件 | 15.4 TB（共享） | ~0（page cache） | mmap | 按需 page-in |
+| Python/PyTorch 运行时 | ~10 GB | ~160 GB | Anon | 模型/优化器/通信 buffer |
+| **已知小计** | **~34 GB** | **~537 GB** | | |
+| **实测 AnonPages（崩溃时）** | | **~1,800 GB** | | |
+| **未解释 gap** | | **~1,263 GB** | | COW 破页 + 页表 + 碎片 |
+
+**gap ~1,263 GB 的最可能解释：fork COW 破页**
+
+- fork 时 8 个 worker 继承父进程的 20.72 GB .npy 匿名页（COW 共享）
+- Python GC / 引用计数 / numpy 内部操作会触碰页头 → COW 破页 → 页变匿名
+- 若 50% .npy 页被破：331 GB × 0.5 × 8 worker × 16 rank / 16 = ~1,324 GB
+- 331 + 1,324 + 46 + 160 ≈ **1,861 GB** ≈ 实测 1,800 GB ✅
+
+**S1 不 OOM 的原因**：
+- S1 `sizes=(89600000, 0, 0)` → .npy cache 更小（每 shard 文档数相同但 blend 分配更小 → 不同 hash → 不同 cache）
+- S1 有 100 shard（vs S2 120）→ .npy 总量更小
+- S1 实测 AnonPages ~666 GB → 同模型估算 ~500-600 GB ✅
+
+#### 关键结论：OOM 与 wrapping 是两个独立问题
+
+| 问题 | 根因 | corrected JSON 是否解决 |
+|:--|:--|:--|
+| **Wrapping**（52 shard, 4.85% overlap） | offset 单位不匹配 + 容量不足 | ✅ 解决（0 wrapping） |
+| **OOM**（AnonPages 1.80 TB > 2 TB） | 120 shard × 16 rank .npy + COW 破页 | ❌ **不解决**（权重再分配不改 shard 数和 .npy 总量） |
+| **step time**（7.92s > 7.4s） | 可能是 120 shard 数据加载开销或内存压力 | ❌ 不解决 |
+
+**若直接部署 corrected JSON + 重启，OOM 会再次发生。**
+
+#### 08:30 到岗建议（修正版，按优先级排序）
+
+**P0：先解决 OOM，再部署 corrected JSON**
+
+OOM 修复候选方案（需用户裁定）：
+
+| 方案 | 做法 | 预期 AnonPages | 吞吐影响 | 复杂度 |
+|:--|:--|:--|:--|:--|
+| **A: 减半 blend size** | `sizes=(89600000, 0, 0)` → 与 S1 同（350k 步 blend） | ~666-800 GB | 无 | 需确认代码是否支持中途改 size |
+| **B: `defer_npy_index_mmap=True`** | .npy 走 mmap（page cache）而非 np.load（Anon） | ~200-300 GB | 可能略降（mmap 缺页中断） | 改 1 个环境变量 |
+| **C: 降 nw 8→4** | 减半 worker 数 → 减半 COW 破页 | ~900-1,000 GB | 可能降 10-20% | 改 1 个环境变量 |
+| **D: 清理旧 cache** | 每 shard 有 8 套 cache，只用 1 套 → 删其余 7 套 | 不减 RAM（只减磁盘） | 无 | 释放磁盘空间 |
+| **E: 合并 shard 120→9** | 每源 1 shard → 大幅减 .npy 总量 | ~200-400 GB | 可能升（更少文件句柄） | 需重跑 pre-blend merge |
+
+**推荐组合**：**B（defer_npy_index_mmap）+ A（减半 blend size）**——两者都是改环境变量/配置，不改数据，预期 AnonPages < 500 GB，吞吐不变。
+
+**P1：部署 corrected JSON（0 wrapping）+ 从 iter_0404000 重启**
+
+在 P0 修复部署后：
+1. `cp blend_s2_preblend_9src_zerovlap_corrected.tsv → configs/blend_s2_preblend.tsv`
+2. s1.env 设 `BLEND_CURSOR_OFFSETS_JSON` → `cursor_offsets_350k_120shard_corrected.json`
+3. 从 iter_0404000 resume，跑 200 步 canary
+4. 判据：0 wrapping + step≤7.4s + 0 NaN + 0 OOM → 写 outbox READY
+
+**P2：pretrain loop 行为监控**
+- pretrain 之前曾回退 cursor JSON → 部署后需确认 pretrain 不再改 s1.env
+
+#### 交付物完整性确认（03:10）
+
+| 交付物 | 路径 | 状态 |
+|:--|:--|:--|
+| Canary 证据 | `reports/s2_runtime_offset_evidence_r1.json` | ✅ |
+| 新源排除方案 | `data/blendswitch/new_src_exclusion_20261206/` | ✅ |
+| corrected cursor JSON | `data/blendswitch/cursor_offsets_350k_120shard_corrected.json` | ✅ 0 wrapping |
+| corrected TSV | `data/blendswitch/blend_s2_preblend_9src_zerovlap_corrected.tsv` | ✅ |
+| 部署指南 | `data/blendswitch/DEPLOY_CORRECTED_OFFSETS.md` | ✅ |
+| iter 更正 | 350000 → 0404000 | ✅ |
+| 夜间摘要 | `reports/nightly_summary_20261206.md`（本文） | ✅ |
+| outbox READY | 未写（正确） | ✅ |
+| OOM 根因分析 | 本文 §29 | ✅ 新增 |
