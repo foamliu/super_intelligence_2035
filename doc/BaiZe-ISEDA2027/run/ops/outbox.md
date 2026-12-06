@@ -6779,3 +6779,129 @@ ESTAB      0      0                   127.0.0.1:33308                 127.0.0.1:
 ESTAB      0      0                   127.0.0.1:33348                 127.0.0.1:8300                                                                            
 ESTAB      0      0                   127.0\n[baize-relay] output truncated
 ```
+
+---
+
+## RUN_ID 327 · 2026-12-06 13:47:22 · host=`whag0pgpuap29` · exit=0
+
+**命令**
+```bash
+set -u
+H=$(hostname)
+case "$H" in *ap12*|*ap29*) ;; *) echo "SKIP: RUN 327 仅 .12/.29 执行"; exit 0;; esac
+echo "[0] host=$H date=$(date '+%F %T')"
+
+echo "== A. relay 自身 =="
+pgrep -af 'ops_relay' | cut -c1-160 || echo "  NO RELAY PROCESS"
+
+echo "== B. pretrain 进程 =="
+ps -eo pid,lstart,etime,cmd | grep -E 'pretrain_launcher|torchrun|train\.sh' | grep -v grep | cut -c1-220 | head -10
+
+echo "== C. GPU =="
+timeout 10 nvidia-smi --query-gpu=index,utilization.gpu,memory.used --format=csv,noheader 2>/dev/null || echo "  nvidia-smi NA"
+
+echo "== D. 日志（按 mtime）=="
+ls -lt /tmp/*baize* /tmp/*pretrain* 2>/dev/null | head -10
+for f in $(ls -t /tmp/*worker*.log /tmp/*master*.log /tmp/*pretrain*.log 2>/dev/null | head -3); do
+  echo "  -- $f mtime=$(date -r "$f" '+%F %T') --"
+  tail -4 "$f" | cut -c1-200
+done
+
+echo "== E. 最近 iter/step =="
+for f in $(ls -t /tmp/*worker*.log /tmp/*master*.log 2>/dev/null | head -2); do
+  echo "  -- $f --"
+  grep -E 'iteration|elapsed' "$f" 2>/dev/null | tail -2 | cut -c1-200
+done
+
+echo "== F. ckpt =="
+ls -lt /nas_train/app.e0031982/code/BaiZe-ISEDA2027/nemo_experiments/baize2b/checkpoints 2>/dev/null | head -5
+
+echo "== G. 系统 =="
+uptime; free -g | head -2; df -h /home /nas_train 2>/dev/null | tail -2
+
+echo "== H. git =="
+cd /nas_train/app.e0031982/code/super_intelligence_2035 2>/dev/null && { git log -1 --format='%h %ad %s' --date=iso; git status --short | head -5; }
+
+echo "=== DONE 327 | $(date '+%F %T') ==="
+```
+
+**输出**
+```
+[0] host=whag0pgpuap29 date=2026-12-06 13:47:22
+== A. relay 自身 ==
+3007041 bash /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/baize_ops_relay.sh
+3758041 bash /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/baize_ops_relay.sh
+== B. pretrain 进程 ==
+ 324036 Sun Dec  6 10:05:00 2026    03:42:21 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 /nas_train/app.e0031982/miniforge3/envs/py310/bin/torchrun --nnodes=2 --node_rank=1 --nproc_per_node=8 --master_ad
+ 347803 Sun Dec  6 10:05:19 2026    03:42:02 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --name baize2b --dir /nas_train/app.e0031982/code/BaiZe-ISEDA2027/nemo_exper
+ 347804 Sun Dec  6 10:05:19 2026    03:42:02 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --name baize2b --dir /nas_train/app.e0031982/code/BaiZe-ISEDA2027/nemo_exper
+ 347805 Sun Dec  6 10:05:19 2026    03:42:02 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --name baize2b --dir /nas_train/app.e0031982/code/BaiZe-ISEDA2027/nemo_exper
+ 347806 Sun Dec  6 10:05:19 2026    03:42:02 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --name baize2b --dir /nas_train/app.e0031982/code/BaiZe-ISEDA2027/nemo_exper
+ 347807 Sun Dec  6 10:05:19 2026    03:42:02 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --name baize2b --dir /nas_train/app.e0031982/code/BaiZe-ISEDA2027/nemo_exper
+ 347808 Sun Dec  6 10:05:19 2026    03:42:02 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --name baize2b --dir /nas_train/app.e0031982/code/BaiZe-ISEDA2027/nemo_exper
+ 347809 Sun Dec  6 10:05:19 2026    03:42:02 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --name baize2b --dir /nas_train/app.e0031982/code/BaiZe-ISEDA2027/nemo_exper
+ 347810 Sun Dec  6 10:05:19 2026    03:42:02 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --name baize2b --dir /nas_train/app.e0031982/code/BaiZe-ISEDA2027/nemo_exper
+ 454623 Sun Dec  6 10:06:47 2026    03:40:34 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 -u pretrain_launcher.py --arch mamba2 --name baize2b --dir /nas_train/app.e0031982/code/BaiZe-ISEDA2027/nemo_exper
+== C. GPU ==
+0, 100 %, 74859 MiB
+1, 100 %, 74851 MiB
+2, 98 %, 74917 MiB
+3, 97 %, 74851 MiB
+4, 98 %, 74975 MiB
+5, 100 %, 74851 MiB
+6, 100 %, 74835 MiB
+7, 98 %, 74835 MiB
+== D. 日志（按 mtime）==
+-rw-r----- 1 app.e0031982 app.adm   128205 Dec  6 13:47 /tmp/baize_harness_health.jsonl
+-rw-r----- 1 app.e0031982 app.adm        4 Dec  6 13:47 /tmp/baize_harness_sentinel_state
+-rw-r----- 1 app.e0031982 app.adm 12789937 Dec  6 13:46 /tmp/baize_harness_loop.log
+-rw-r----- 1 app.e0031982 app.adm  2982456 Dec  6 13:45 /tmp/baize_l1_autoqueue_continuous.log
+-rw-r----- 1 app.e0031982 app.adm       11 Dec  6 13:32 /tmp/baize_harness_last_push
+-rw-r----- 1 app.e0031982 app.adm     1954 Dec  6 11:51 /tmp/baize_ops_relay.log
+-rw-r--r-- 1 app.e0031982 app.adm   289189 Dec  6 09:55 /tmp/baize_s1_baize2b_worker.log
+-rw-r--r-- 1 app.e0031982 app.adm   418138 Dec  6 09:52 /tmp/baize_s1_baize2b_master.log
+-rw-r--r-- 1 app.e0031982 app.adm     3339 Dec  6 09:38 /tmp/baize_s1_flash_resume.log
+-rw-r--r-- 1 app.e0031982 app.adm    35542 Dec  6 09:38 /tmp/baize_s1_baize2b.log
+  -- /tmp/baize_s1_baize2b_worker.log mtime=2026-12-06 09:55:14 --
+/nas_train/app.e0031982/miniforge3/envs/py310/lib/python3.10/multiprocessing/resource_tracker.py:224: UserWarning: resource_tracker: There appear to be 3 leaked semaphore objects to clean up at shutdo
+  warnings.warn('resource_tracker: There appear to be %d '
+/nas_train/app.e0031982/miniforge3/envs/py310/lib/python3.10/multiprocessing/resource_tracker.py:224: UserWarning: resource_tracker: There appear to be 3 leaked semaphore objects to clean up at shutdo
+  warnings.warn('resource_tracker: There appear to be %d '
+  -- /tmp/baize_s1_baize2b_master.log mtime=2026-12-06 09:52:59 --
+/nas_train/app.e0031982/miniforge3/envs/py310/lib/python3.10/multiprocessing/resource_tracker.py:224: UserWarning: resource_tracker: There appear to be 3 leaked semaphore objects to clean up at shutdo
+  warnings.warn('resource_tracker: There appear to be %d '
+/nas_train/app.e0031982/miniforge3/envs/py310/lib/python3.10/multiprocessing/resource_tracker.py:224: UserWarning: resource_tracker: There appear to be 3 leaked semaphore objects to clean up at shutdo
+  warnings.warn('resource_tracker: There appear to be %d '
+  -- /tmp/baize_s1_baize2b_smoke_worker.log mtime=2026-12-06 02:07:57 --
+  exitcode  : 1 (pid: 3827075)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================
+== E. 最近 iter/step ==
+  -- /tmp/baize_s1_baize2b_worker.log --
+ [2026-12-06 09:51:01] iteration   402080/  700000 | consumed samples:    102932480 | elapsed time per iteration (ms): 7680.8 | learning rate: 4.000000E-05 | global batch size:   256 | lm loss: 1.4862
+ [2026-12-06 09:52:17] iteration   402090/  700000 | consumed samples:    102935040 | elapsed time per iteration (ms): 7613.9 | learning rate: 4.500000E-05 | global batch size:   256 | lm loss: 1.4881
+  -- /tmp/baize_s1_baize2b_master.log --
+Setting rerun_state_machine.current_iteration to 402000...
+[Rank 0] (after 402010 iterations) memory (MB) | allocated: 17611.404296875 | max allocated: 70371.9033203125 | reserved: 71024.0 | max reserved: 71024.0
+== F. ckpt ==
+total 1640
+-rw-r--r-- 1 app.e0031982 app.adm 3461 Dec  5 17:38 latest_train_state.pt
+-rw-r--r-- 1 app.e0031982 app.adm    7 Dec  5 17:38 latest_checkpointed_iteration.txt
+drwxr-xr-x 2 app.e0031982 app.adm 8192 Dec  3 06:00 iter_0402000
+drwxr-xr-x 2 app.e0031982 app.adm 8192 Dec  3 01:51 iter_0400000
+== G. 系统 ==
+ 13:47:23 up 15 days, 23:43,  6 users,  load average: 24.45, 24.77, 25.01
+               total        used        free      shared  buff/cache   available
+Mem:            2015         752          39          55        1223        1198
+/dev/mapper/vgroot-lv_home     196G   94G   93G  51% /home
+10.239.23.31:/vol_CTE0_data01  207T  183T   25T  89% /nas_train
+== H. git ==
+a9f21288e9 2026-12-06 13:47:14 +0800 ops: RUN 327 pretrain 存活体检（.12/.29 只读）
+ m doc/BaiZe-ISEDA2027/run/harness/swebench_verified_full/alibi-detect
+ m doc/BaiZe-ISEDA2027/run/harness/swebench_verified_full/django
+ m doc/BaiZe-ISEDA2027/run/harness/swebench_verified_full/matplotlib
+ m doc/BaiZe-ISEDA2027/run/harness/swebench_verified_full/scikit_learn_repo
+ m doc/BaiZe-ISEDA2027/run/harness/swebench_verified_full/sphinx-issue-examples
+=== DONE 327 | 2026-12-06 13:47:24 ===
+```
