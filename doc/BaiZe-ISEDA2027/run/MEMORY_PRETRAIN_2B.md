@@ -1,4 +1,6 @@
-WAITING: 1 — **训练健康长跑中 py310+torch2.8.0+cu129+TE2.17.1+blockwise FP8+FP8_WGRAD=1+flash+DPA=0 · iter~403080/700000 · avg10=7.80s/~538k · 0 NaN/0 skip · loss~1.46 · LR warmup 5.4e-4/1e-3 · 5src 50shard · ✅ 拓扑变更完成(.29→.12 为 rank-0) · .12=rank0 .29=rank1 · MASTER_ADDR=10.239.2.12 · torch2.8.0+cu129 两机确认 ✅ · 16 GPU 100% · 待办: #5 TE v2.19+mixedFP8 BLOCKED(后续批次) · 下次 ckpt=404000(ETA~14:30) · 下次 L1 eval=410000**
+WAITING: 1 — **训练健康长跑中 py310+torch2.8.0+cu129+TE2.17.1+blockwise FP8+FP8_WGRAD=1+flash+DPA=0 · iter~403140/700000 · avg10=7.75s/~541k · 0 NaN/0 skip · loss~1.46 · LR warmup 5.7e-4/1e-3 · 5src 50shard · ✅ 拓扑变更完成(.29→.12 为 rank-0) · .12=rank0 .29=rank1 · MASTER_ADDR=10.239.2.12 · torch2.8.0+cu129 两机确认 ✅ · 16 GPU 100% · 待办: #5 TE v2.19+mixedFP8 BLOCKED(后续批次) · 下次 ckpt=404000(ETA~14:30) · 下次 L1 eval=410000**
+
+> 📋 **#4220 心跳（12:37）· ✅ 训练健康长跑中 · iter 403140/700000(启动10:05,已跑152min,~1140步) · avg10=7.75s/~541k tok/s · 0 NaN/0 skip/0 OOM · loss~1.466 · LR warmup 5.7e-4/1e-3 · grad norm 0.065-0.070 · 16 GPU 100%(.12 8卡 86-100% + .29 8卡 100%)/~75GB · py310+torch2.8.0+cu129(两机确认)+TE2.17.1+blockwise FP8+FP8_WGRAD=1+flash+DPA=0 · 5src/50shard TSV active · **本轮动作**: ①git pull(already up to date) ②验证训练健康: .12 torchrun PID3425736 --node_rank=0 --master_addr=10.239.2.12; worker log iter 403140 elapsed=7709ms loss=1.4658 0NaN/0skip; master log Step Time 活跃(最后10步 avg10=7.75s, ~888-955TFLOP/s/GPU) ③验证两机GPU: .12 8卡86-100%/75GB, .29 8卡100%/75GB ④验证torch: 两机均 2.8.0+cu129/12.9 ✅ ⑤latest ckpt=iter_0402000, next save=404000(ETA~14:30, ~860步) ⑥用户令6条全闭合: #1✅ #2✅(#4204 flash A/B噪声级) #3✅ #4✅ #5 BLOCKED(TE2.19从未测过) #6✅(packing填充率100%) · **下轮**: 训练长跑推进 · 监控 404000 ckpt 落盘 · #5 TE v2.19 BLOCKED 后续批次**
 
 > 📋 **#4219 心跳（12:30）· ✅ 训练健康长跑中 · iter 403080/700000(启动10:05,已跑145min,~1080步) · avg10=7.80s/~538k tok/s · 0 NaN/0 skip/0 OOM · loss~1.460 · LR warmup 5.4e-4/1e-3 · grad norm 0.067 · 16 GPU 100%(.12 8卡 100% + .29 8卡 100%)/~75GB · py310+torch2.8.0+cu129(两机确认)+TE2.17.1+blockwise FP8+FP8_WGRAD=1+flash+DPA=0 · 5src/50shard TSV active · **本轮动作**: ①git pull(already up to date) ②验证训练健康: .12 torchrun PID3425736 --node_rank=0 --master_addr=10.239.2.12; worker log iter 403080 elapsed=7609ms loss=1.4595 0NaN/0skip; master log Step Time 活跃(108 entries, 最后10步 avg10=7.80s, ~920-955TFLOP/s/GPU) ③验证两机GPU: .12 8卡100%/75GB, .29 8卡100%/75GB ④验证torch: 两机均 2.8.0+cu129/12.9 ✅ ⑤latest ckpt=iter_0402000, next save=404000(ETA~14:30, ~920步) ⑥grad norm spike at 402960(0.459) 一过性, 后续恢复0.067, 训练未受影响 · **下轮**: 训练长跑推进 · 监控 404000 ckpt 落盘 · #5 TE v2.19 BLOCKED 后续批次**
 
@@ -72,9 +74,9 @@ WAITING: 1 — **训练健康长跑中 py310+torch2.8.0+cu129+TE2.17.1+blockwise
 >
 > 📦 **2026-12-04 用户令（停止调研立即优化吞吐）+ 2026-12-03 运维令（blockwise FP8 内存清理）+ 2026-12-04 运维令（从 iter_402000 resume·删除污染 ckpt 404k/406k）** → 全部已完成。原文归档 daily-memories/2026-12-{03,04,05}.md。
 
-## 进度快照（#4219 · 2026-12-06 12:30）· WAITING=1
+## 进度快照（#4220 · 2026-12-06 12:37）· WAITING=1
 
-**production 状态**：**训练运行中** · py310 + **torch 2.8.0+cu129** + TE 2.17.1 + **blockwise** FP8 + FP8_WGRAD=1 + flash attn · 5src/50shard TSV active · iter ~403080/700000 · 16 GPU · avg10=7.80s/~538k tok/s · 0 NaN/0 skip/0 OOM
+**production 状态**：**训练运行中** · py310 + **torch 2.8.0+cu129** + TE 2.17.1 + **blockwise** FP8 + FP8_WGRAD=1 + flash attn · 5src/50shard TSV active · iter ~403140/700000 · 16 GPU · avg10=7.75s/~541k tok/s · 0 NaN/0 skip/0 OOM
 
 **✅ 拓扑变更完成（.29→.12 为 rank-0）**：
 - **改动文件**: common.env(+WORKER_IP) · lib.sh(gpus_free_remote/ssh_ok→WORKER_IP) · train.sh(rank0=local/rank1=ssh swap) · verify_config.sh(getenv_key fix)
