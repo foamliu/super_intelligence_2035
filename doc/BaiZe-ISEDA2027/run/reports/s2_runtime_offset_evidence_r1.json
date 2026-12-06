@@ -1,0 +1,412 @@
+{
+  "evidence_type": "s2_runtime_offset_evidence",
+  "timestamp": "2026-12-06 22:44:08",
+  "log_file": "/tmp/baize_s1_baize2b_master.log",
+  "machine": "10.239.2.12 (rank-0/master)",
+  "total_offset_lines_in_log": 799,
+  "unique_nonzero_offsets": 100,
+  "expected_nonzero": 100,
+  "expected_zero_new_sources": 20,
+  "first_offset_log_line": 3036,
+  "first_3_samples": [
+    {
+      "log_line": 3036,
+      "source_idx": 0,
+      "source_name": "en_v1_4/en_v1_4_pb_s000",
+      "offset": 3640001,
+      "ds_size": 8304861,
+      "samples": 3920002,
+      "wrapped": 3640001
+    },
+    {
+      "log_line": 3037,
+      "source_idx": 1,
+      "source_name": "en_v1_4/en_v1_4_pb_s001",
+      "offset": 3640001,
+      "ds_size": 8565654,
+      "samples": 3920002,
+      "wrapped": 3640001
+    },
+    {
+      "log_line": 3038,
+      "source_idx": 2,
+      "source_name": "en_v1_4/en_v1_4_pb_s002",
+      "offset": 3640001,
+      "ds_size": 7726125,
+      "samples": 3920002,
+      "wrapped": 3640001
+    }
+  ],
+  "wrapping_shards": 52,
+  "wrapping_detail": [
+    {
+      "source_name": "en_v1_4/en_v1_4_pb_s014",
+      "offset": 3640001,
+      "ds_size": 7535778,
+      "samples": 3920002,
+      "deficit": 24225
+    },
+    {
+      "source_name": "ufw_l1_en_hq/ufw_l1_en_hq_pb_s000",
+      "offset": 280001,
+      "ds_size": 586885,
+      "samples": 336000,
+      "deficit": 29116
+    },
+    {
+      "source_name": "ufw_l1_en_hq/ufw_l1_en_hq_pb_s001",
+      "offset": 280001,
+      "ds_size": 586840,
+      "samples": 336000,
+      "deficit": 29161
+    },
+    {
+      "source_name": "ufw_l1_en_hq/ufw_l1_en_hq_pb_s002",
+      "offset": 280001,
+      "ds_size": 586608,
+      "samples": 336000,
+      "deficit": 29393
+    },
+    {
+      "source_name": "ufw_l1_en_hq/ufw_l1_en_hq_pb_s003",
+      "offset": 280001,
+      "ds_size": 586403,
+      "samples": 336000,
+      "deficit": 29598
+    },
+    {
+      "source_name": "ufw_l1_en_hq/ufw_l1_en_hq_pb_s004",
+      "offset": 280001,
+      "ds_size": 586098,
+      "samples": 336000,
+      "deficit": 29903
+    },
+    {
+      "source_name": "ufw_l1_en_hq/ufw_l1_en_hq_pb_s005",
+      "offset": 280001,
+      "ds_size": 586481,
+      "samples": 336000,
+      "deficit": 29520
+    },
+    {
+      "source_name": "ufw_l1_en_hq/ufw_l1_en_hq_pb_s006",
+      "offset": 280001,
+      "ds_size": 586892,
+      "samples": 336000,
+      "deficit": 29109
+    },
+    {
+      "source_name": "ufw_l1_en_hq/ufw_l1_en_hq_pb_s007",
+      "offset": 280001,
+      "ds_size": 586958,
+      "samples": 336000,
+      "deficit": 29043
+    },
+    {
+      "source_name": "ufw_l1_en_hq/ufw_l1_en_hq_pb_s008",
+      "offset": 280001,
+      "ds_size": 586658,
+      "samples": 336000,
+      "deficit": 29343
+    },
+    {
+      "source_name": "ufw_l1_en_hq/ufw_l1_en_hq_pb_s009",
+      "offset": 280001,
+      "ds_size": 586186,
+      "samples": 336000,
+      "deficit": 29815
+    },
+    {
+      "source_name": "ufw_l1_en_hq/ufw_l1_en_hq_pb_s010",
+      "offset": 280001,
+      "ds_size": 586074,
+      "samples": 336000,
+      "deficit": 29927
+    },
+    {
+      "source_name": "ufw_l1_en_hq/ufw_l1_en_hq_pb_s011",
+      "offset": 280001,
+      "ds_size": 586585,
+      "samples": 336000,
+      "deficit": 29416
+    },
+    {
+      "source_name": "ufw_l1_en_hq/ufw_l1_en_hq_pb_s012",
+      "offset": 280001,
+      "ds_size": 586449,
+      "samples": 336000,
+      "deficit": 29552
+    },
+    {
+      "source_name": "ufw_l1_en_hq/ufw_l1_en_hq_pb_s013",
+      "offset": 280001,
+      "ds_size": 562562,
+      "samples": 336000,
+      "deficit": 53439
+    },
+    {
+      "source_name": "ufw_l1_en_hq/ufw_l1_en_hq_pb_s014",
+      "offset": 280001,
+      "ds_size": 482688,
+      "samples": 336000,
+      "deficit": 133313
+    },
+    {
+      "source_name": "ufw_l1_en_hq/ufw_l1_en_hq_pb_s015",
+      "offset": 280001,
+      "ds_size": 494383,
+      "samples": 336000,
+      "deficit": 121618
+    },
+    {
+      "source_name": "ufw_zh/ufw_zh_train_s0",
+      "offset": 896001,
+      "ds_size": 1720905,
+      "samples": 896000,
+      "deficit": 71096
+    },
+    {
+      "source_name": "ufw_zh/ufw_zh_train_s1",
+      "offset": 896001,
+      "ds_size": 1720425,
+      "samples": 896000,
+      "deficit": 71576
+    },
+    {
+      "source_name": "ufw_zh/ufw_zh_train_s2",
+      "offset": 896001,
+      "ds_size": 1720096,
+      "samples": 896000,
+      "deficit": 71905
+    },
+    {
+      "source_name": "ufw_zh/ufw_zh_train_s3",
+      "offset": 896001,
+      "ds_size": 1720664,
+      "samples": 896000,
+      "deficit": 71337
+    },
+    {
+      "source_name": "code_l3/code_l3_pb_s015",
+      "offset": 224001,
+      "ds_size": 757704,
+      "samples": 560000,
+      "deficit": 26297
+    },
+    {
+      "source_name": "math_l1/math_l1_pb_s000",
+      "offset": 280001,
+      "ds_size": 673690,
+      "samples": 503911,
+      "deficit": 110222
+    },
+    {
+      "source_name": "math_l1/math_l1_pb_s001",
+      "offset": 280001,
+      "ds_size": 676008,
+      "samples": 503911,
+      "deficit": 107904
+    },
+    {
+      "source_name": "math_l1/math_l1_pb_s002",
+      "offset": 280001,
+      "ds_size": 688697,
+      "samples": 503911,
+      "deficit": 95215
+    },
+    {
+      "source_name": "math_l1/math_l1_pb_s003",
+      "offset": 280001,
+      "ds_size": 673034,
+      "samples": 503911,
+      "deficit": 110878
+    },
+    {
+      "source_name": "math_l1/math_l1_pb_s004",
+      "offset": 280001,
+      "ds_size": 637270,
+      "samples": 503911,
+      "deficit": 146642
+    },
+    {
+      "source_name": "math_l1/math_l1_pb_s005",
+      "offset": 280001,
+      "ds_size": 629641,
+      "samples": 503911,
+      "deficit": 154271
+    },
+    {
+      "source_name": "math_l1/math_l1_pb_s006",
+      "offset": 280001,
+      "ds_size": 618385,
+      "samples": 503911,
+      "deficit": 165527
+    },
+    {
+      "source_name": "math_l1/math_l1_pb_s007",
+      "offset": 280001,
+      "ds_size": 578048,
+      "samples": 503911,
+      "deficit": 205864
+    },
+    {
+      "source_name": "math_l1/math_l1_pb_s008",
+      "offset": 280001,
+      "ds_size": 588801,
+      "samples": 503911,
+      "deficit": 195111
+    },
+    {
+      "source_name": "math_l1/math_l1_pb_s009",
+      "offset": 280001,
+      "ds_size": 615557,
+      "samples": 503911,
+      "deficit": 168355
+    },
+    {
+      "source_name": "math_l1/math_l1_pb_s010",
+      "offset": 280001,
+      "ds_size": 639195,
+      "samples": 503911,
+      "deficit": 144717
+    },
+    {
+      "source_name": "math_l1/math_l1_pb_s011",
+      "offset": 280001,
+      "ds_size": 565449,
+      "samples": 503911,
+      "deficit": 218463
+    },
+    {
+      "source_name": "math_l1/math_l1_pb_s012",
+      "offset": 280001,
+      "ds_size": 588633,
+      "samples": 503911,
+      "deficit": 195279
+    },
+    {
+      "source_name": "math_l1/math_l1_pb_s013",
+      "offset": 280001,
+      "ds_size": 622267,
+      "samples": 503911,
+      "deficit": 161645
+    },
+    {
+      "source_name": "math_l1/math_l1_pb_s014",
+      "offset": 280001,
+      "ds_size": 616893,
+      "samples": 503911,
+      "deficit": 167019
+    },
+    {
+      "source_name": "math_l1/math_l1_pb_s015",
+      "offset": 280001,
+      "ds_size": 624876,
+      "samples": 503911,
+      "deficit": 159036
+    },
+    {
+      "source_name": "math_l3/math_l3_pb_s002",
+      "offset": 112001,
+      "ds_size": 340915,
+      "samples": 235290,
+      "deficit": 6376
+    },
+    {
+      "source_name": "math_l3/math_l3_pb_s003",
+      "offset": 112001,
+      "ds_size": 285474,
+      "samples": 235290,
+      "deficit": 61817
+    },
+    {
+      "source_name": "math_l3/math_l3_pb_s004",
+      "offset": 112001,
+      "ds_size": 285354,
+      "samples": 235290,
+      "deficit": 61937
+    },
+    {
+      "source_name": "math_l3/math_l3_pb_s005",
+      "offset": 112001,
+      "ds_size": 285469,
+      "samples": 235290,
+      "deficit": 61822
+    },
+    {
+      "source_name": "math_l3/math_l3_pb_s006",
+      "offset": 112001,
+      "ds_size": 285529,
+      "samples": 235290,
+      "deficit": 61762
+    },
+    {
+      "source_name": "math_l3/math_l3_pb_s007",
+      "offset": 112001,
+      "ds_size": 285439,
+      "samples": 235290,
+      "deficit": 61852
+    },
+    {
+      "source_name": "math_l3/math_l3_pb_s008",
+      "offset": 112001,
+      "ds_size": 285496,
+      "samples": 235290,
+      "deficit": 61795
+    },
+    {
+      "source_name": "math_l3/math_l3_pb_s009",
+      "offset": 112001,
+      "ds_size": 285427,
+      "samples": 235290,
+      "deficit": 61864
+    },
+    {
+      "source_name": "math_l3/math_l3_pb_s010",
+      "offset": 112001,
+      "ds_size": 285625,
+      "samples": 235290,
+      "deficit": 61666
+    },
+    {
+      "source_name": "math_l3/math_l3_pb_s011",
+      "offset": 112001,
+      "ds_size": 285526,
+      "samples": 235290,
+      "deficit": 61765
+    },
+    {
+      "source_name": "math_l3/math_l3_pb_s012",
+      "offset": 112001,
+      "ds_size": 285434,
+      "samples": 235290,
+      "deficit": 61857
+    },
+    {
+      "source_name": "math_l3/math_l3_pb_s013",
+      "offset": 112001,
+      "ds_size": 285388,
+      "samples": 235290,
+      "deficit": 61903
+    },
+    {
+      "source_name": "math_l3/math_l3_pb_s014",
+      "offset": 112001,
+      "ds_size": 285291,
+      "samples": 235290,
+      "deficit": 62000
+    },
+    {
+      "source_name": "math_l3/math_l3_pb_s015",
+      "offset": 112001,
+      "ds_size": 285472,
+      "samples": 235290,
+      "deficit": 61819
+    }
+  ],
+  "zero_violations": 52,
+  "checkpoint_loaded": false,
+  "iterations_completed": 0,
+  "canary_status": "NOT_STARTED",
+  "conclusion": "100 non-zero offsets confirmed (expected 100). BUT 52 shards show wrapping (offset+samples>ds_size), meaning S2 will re-read S1-consumed data from those shards. Training loaded ckpt at iter 404000 but no iterations completed yet."
+}

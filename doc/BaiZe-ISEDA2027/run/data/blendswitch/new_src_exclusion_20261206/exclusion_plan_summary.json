@@ -1,0 +1,98 @@
+{
+  "task": "new_src_doc_level_exclusion_preparation",
+  "timestamp": "2026-12-06 22:38:14",
+  "machine": "whag0pgpuap12",
+  "status": "prepared_not_deployed",
+  "s2_total_samples": 89600000,
+  "s2_resume_step": 404000,
+  "s2_end_step": 700000,
+  "s2_remaining_samples": 75776000,
+  "sources": {
+    "stackv3_filt": {
+      "n_shards": 10,
+      "total_seqs": 328547845,
+      "s1_consumed_detail": {
+        "code_l2": {
+          "total_consumed_samples": 13440000,
+          "per_shard_estimate": 840001,
+          "n_shards": 16,
+          "consumed_doc_ids_count": 8853728,
+          "cache_total_samples": 51446577
+        },
+        "code_l3": {
+          "total_consumed_samples": 3584000,
+          "per_shard_estimate": 224001,
+          "n_shards": 16,
+          "consumed_doc_ids_count": 2615440,
+          "cache_total_samples": 15701074
+        }
+      },
+      "s1_total_consumed_doc_ids": 10281380,
+      "cross_source_overlap": 0,
+      "conservation": {
+        "new_source_total_seqs": 328547845,
+        "s2_full_need_89_6M": 16665600,
+        "s2_remaining_need_404k_to_700k": 14094336,
+        "capacity_vs_remaining_need_pct": 2331.06,
+        "no_wrap": true,
+        "margin_seqs": 314453509
+      },
+      "exclusion_table": "/nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/data/blendswitch/new_src_exclusion_20261206/exclusion_table_stackv3_filt.json",
+      "shard_inventory": "/nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/data/blendswitch/new_src_exclusion_20261206/shard_inventory_stackv3_filt.json",
+      "rewrite_plan": "/nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/data/blendswitch/new_src_exclusion_20261206/idx_rewrite_plan_stackv3_filt.json"
+    },
+    "math_new_combined": {
+      "n_shards": 10,
+      "total_seqs": 398203225,
+      "s1_consumed_detail": {
+        "math_l1": {
+          "total_consumed_samples": 4480000,
+          "per_shard_estimate": 280001,
+          "n_shards": 16,
+          "consumed_doc_ids_count": 2977196,
+          "cache_total_samples": 10036444
+        },
+        "math_l3": {
+          "total_consumed_samples": 1792000,
+          "per_shard_estimate": 112001,
+          "n_shards": 16,
+          "consumed_doc_ids_count": 1520984,
+          "cache_total_samples": 4757633
+        }
+      },
+      "s1_total_consumed_doc_ids": 3691535,
+      "cross_source_overlap": 0,
+      "conservation": {
+        "new_source_total_seqs": 398203225,
+        "s2_full_need_89_6M": 12006400,
+        "s2_remaining_need_404k_to_700k": 10153984,
+        "capacity_vs_remaining_need_pct": 3921.65,
+        "no_wrap": true,
+        "margin_seqs": 388049241
+      },
+      "exclusion_table": "/nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/data/blendswitch/new_src_exclusion_20261206/exclusion_table_math_new_combined.json",
+      "shard_inventory": "/nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/data/blendswitch/new_src_exclusion_20261206/shard_inventory_math_new_combined.json",
+      "rewrite_plan": "/nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/data/blendswitch/new_src_exclusion_20261206/idx_rewrite_plan_math_new_combined.json"
+    }
+  },
+  "conservation_summary": {
+    "stackv3_filt": {
+      "new_source_total_seqs": 328547845,
+      "s2_full_need_89_6M": 16665600,
+      "s2_remaining_need_404k_to_700k": 14094336,
+      "capacity_vs_remaining_need_pct": 2331.06,
+      "no_wrap": true,
+      "margin_seqs": 314453509
+    },
+    "math_new_combined": {
+      "new_source_total_seqs": 398203225,
+      "s2_full_need_89_6M": 12006400,
+      "s2_remaining_need_404k_to_700k": 10153984,
+      "capacity_vs_remaining_need_pct": 3921.65,
+      "no_wrap": true,
+      "margin_seqs": 388049241
+    }
+  },
+  "note": "New sources (stackv3_filt, math_new_combined) are from different data origins than S1 shared sources. Cross-source doc-id matching is not applicable. Expected overlap = 0. Scripts prepared for deployment if content-level overlap is later detected.",
+  "elapsed_sec": 11.97
+}

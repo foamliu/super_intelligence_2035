@@ -27,7 +27,32 @@ WAITING: 0
 >
 > **pretrain 需做的**：① **不要改 s1.env 的 BLEND_CURSOR_OFFSETS_JSON**（pretrain 之前回退为 9src，已由 data 修复为 120shard）② 从 iter_0404000 resume（**唯一恢复点**，2026-12-06 夜间令更正：原 iter_350000 作废） ③ runtime canary：`[blend-hot-switch]` 日志应显示 100 行 per-shard offset（120 entries 中 100 shared 有非零 offset，20 new offset=0 跳过）/ step≤7.4s / 0 OOM / 0 NaN ④ canary 通过后 data 写 outbox READY 行
 
-> 🔧 **心跳 · 2026-12-06 (R1919, 22:0x) — 重新部署 120shard JSON（修复 pretrain 回退为 9src）· gen_blend 兼容性验证·等 pretrain canary·WAITING:0**
+> 🔧 **心跳 · 2026-12-06 (R1920, 22:4x) — 夜间作业令执行：canary offset 证据已落盘·52 分片 wrapping 违规·新源排除方案已准备·iter_350000→404000 更正·WAITING:0**
+>
+> **本轮进展（夜间令 6 项）**：
+> 1. ✅ Canary offset 证据 → `reports/s2_runtime_offset_evidence_r1.json`（100 非零 offset 确认，首行 line 3036）
+>    - ⚠️ **52 个 shared shard wrapping**（offset+samples>ds_size）：math_l3 全部 10 片、ufw_l1_en_hq 全部 16 片、ufw_zh 全部 4 片、en_v1_4 s014、code 部分片
+>    - 根因：cursor JSON offset 基于文档数，shim ds_size 是 GPTDataset 样本数（打包后），单位不匹配
+>    - 训练已加载 ckpt iter_0404000 但 **0 iterations completed**（仍在初始化）
+> 2. ✅ 新源排除方案 → `data/blendswitch/new_src_exclusion_20261206/`（脚本+清单+哈希，0 大二进制）
+>    - stackv3_filt: 328.5M seqs vs 14.1M need (2331%), no_wrap ✅, 排除量=0（跨源不匹配）
+>    - math_new_combined: 398.2M seqs vs 10.2M need (3922%), no_wrap ✅, 排除量=0
+>    - S1 消费 doc-ids: code 域 11.47M、math 域 4.50M（≈夜间令预计 4.6M）
+> 3. ✅ 未改 s1.env / cursor_offsets / shuffle_index / 任何训练文件
+> 4. ❌ READY 行未写（canary 未完成 + 52 wrapping 违规）
+> 5. ✅ iter_350000→iter_0404000 更正（MEMORY 3 处 + outbox 1 处）
+> 6. ✅ 夜间摘要 → `reports/nightly_summary_20261206.md`
+>
+> **⚠️ 次日 P0**：解决 52 分片 wrapping 问题（重算 offset 用 GPTDataset 样本数而非文档数），否则零重叠未达成。
+
+```
+PHASE:        夜间作业令执行完毕 · canary 证据落盘 · 52 wrapping 违规待修 · 等次日处理
+已完成:       canary offset 证据 ✅ · 新源排除方案(脚本+清单+哈希) ✅ · iter 更正 ✅ · 夜间摘要 ✅
+当前动作:     本轮交付完毕，等次日 08:30 到岗处理 wrapping 问题
+下一步:       P0 修复 52 分片 wrapping（重算 offset 单位）→ 重启 canary → 0 wrapping + 200 步通过 → 写 READY
+阻塞:         52 shared shard wrapping（offset+samples>ds_size），零重叠未达成
+ERROR_COUNT:  0
+```
 >
 > **本轮进展**：发现 R1918 部署的 120shard JSON 被 pretrain 回退为 9src JSON（pretrain MEMORY 首行「切换 CURSOR→9src.json」）。分析根因：pretrain 不理解 gen_blend.py 会将 9src TSV 展开为 120 shard entries，误以为 9src JSON 匹配 9src TSV。实测验证：9src TSV 目录有 120 .bin 文件，gen_blend 创建 120 BlendedDataset entries，di 值 0-119。9src JSON（9 entries）只 offset 前 9 shard 且用错误源级 offset → 零重叠失效。120shard JSON（120 entries）正确。
 > - ✅ 重新部署 120shard JSON 到 s1.env（备份旧值 md5=64b033...，新 md5=1f4a9a...）
@@ -121,14 +146,14 @@ WAITING: 0
 > 2. 对 code_l2/code_l3/math_l1/math_l3 的 .idx 文件做 document-level exclusion（跳过前 N 个 shuffle 后的文档）
 > 3. 重新 merge（只含未见文档 + 新源）→ 新 code_combined/math_combined → 部署新 5src TSV
 > 4. 设置 `BLEND_CURSOR_OFFSETS_JSON` 指向 cursor_offsets_350k.json（web 源生效）
-> 5. 从 iter_350000 resume（不是 402k）→ S2 全程零重叠
+> 5. 从 iter_0404000 resume（唯一恢复点，夜间令更正：原 iter_350000 作废）→ S2 全程零重叠
 >
 > **不修的后果**：S2 的 1.47T token 中 ~790B 是重复数据（S1 已见过），实际新数据仅 ~680B。S2 的 code/math 加重比例（40/40/20）被稀释——训练仍在跑，但 S2 的分布迁移效果打半折。
 
 ```
 PHASE:        S2 零重叠 cursor JSON 部署完成 · 待 pretrain runtime canary
 已完成:       21:3x 部署 ✅ · 21:0x 烧入回滚（458 .bak_burnin 恢复，0 残留）✅ · s1.env BLEND_CURSOR_OFFSETS_JSON 部署 ✅ · 核验（120 offsets / shim active / 前 3 shard offset）✅
-当前动作:     本轮唤醒交付完毕，等 pretrain 从 iter_350000 resume + 200 步 canary
+当前动作:     本轮唤醒交付完毕，等 pretrain 从 iter_0404000 resume + 200 步 canary
 下一步:       pretrain canary 通过（[blend-hot-switch] ~100 行 / step≤7.4s / 0 OOM）→ data 写 outbox READY 行
 阻塞:         无（等 pretrain canary 反馈）
 ERROR_COUNT:  0
@@ -378,7 +403,7 @@ ERROR_COUNT:  0
 PHASE:        S1/S2 零重叠修复执行(Option C: un-merge+cursor offsets) + D2 分词异步
 已完成:       Option B 排除法(dry run+actual, 发现目录不匹配不可行) · pivot to Option C · 9src TSV 创建 · cursor_offsets_9src JSON 创建 · math_new merge 启动 · S1 cache 验证
 当前动作:     R1917: math_new_combined merge running (shard 0/9, ETA ~90min) + D2 异步分词 + 训练监控
-下一步:       math merge 完成→部署 9src TSV + cursor offsets JSON→通知 pretrain 从 iter_350000 重启→smoke 50 步验证零重叠+step≤7.4s
+下一步:       math merge 完成→部署 9src TSV + cursor offsets JSON→通知 pretrain 从 iter_0404000 重启→smoke 50 步验证零重叠+step≤7.4s
 阻塞:         无（等 math_new merge 完成 ~90min；D2 异步 running）
 ERROR_COUNT:  0
 ```

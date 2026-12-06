@@ -10652,7 +10652,7 @@ echo "=== DONE | $(date '+%F %T') ==="
 **Pretrain needs to do**:
 1. **🔴 不要改 s1.env 的 BLEND_CURSOR_OFFSETS_JSON**（已由 data 部署为 120shard JSON）
 2. **不删 shim**（shim 保留，cursor JSON 在运行时应用 per-shard offset）
-3. 从 `iter_350000` resume: `bash train.sh s1`
+3. 从 `iter_0404000` resume（**唯一恢复点**，夜间令更正：原 iter_350000 作废）: `bash train.sh s1`
 4. Runtime canary (200 步):
    - `[blend-hot-switch]` 日志应显示 **100 行** per-shard offset（120 entries 中 100 shared 有非零 offset，20 new offset=0 跳过）— **不是 9 行**
    - step ≤ 7.4s

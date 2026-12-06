@@ -1,0 +1,122 @@
+{
+  "source": "stackv3_filt",
+  "mode": "dry-run",
+  "original_dir": "/nas_user/app.e0031982/datasets/pre-blend-120/stackv3_filt",
+  "output_dir": "/nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/data/blendswitch/new_src_exclusion_20261206/rewritten_idx_stackv3_filt",
+  "excluded_doc_ids_count": 0,
+  "total_original_seqs": 328547845,
+  "total_remaining_seqs": 328547845,
+  "total_excluded": 0,
+  "shards": [
+    {
+      "shard": "stackv3_filt_s000",
+      "original_idx": "/nas_user/app.e0031982/datasets/pre-blend-120/stackv3_filt/stackv3_filt_s000.idx",
+      "original_md5_prefix": "c814e38d1a81bbcc1b646764a892c588",
+      "orig_seqs": 40890151,
+      "excluded": 0,
+      "remaining": 40890151,
+      "output_idx": "(dry-run)",
+      "output_md5_prefix": "(dry-run)",
+      "elapsed_sec": 0.75
+    },
+    {
+      "shard": "stackv3_filt_s001",
+      "original_idx": "/nas_user/app.e0031982/datasets/pre-blend-120/stackv3_filt/stackv3_filt_s001.idx",
+      "original_md5_prefix": "b512a3ed359c40e57e151b60656d76b3",
+      "orig_seqs": 41500933,
+      "excluded": 0,
+      "remaining": 41500933,
+      "output_idx": "(dry-run)",
+      "output_md5_prefix": "(dry-run)",
+      "elapsed_sec": 0.76
+    },
+    {
+      "shard": "stackv3_filt_s002",
+      "original_idx": "/nas_user/app.e0031982/datasets/pre-blend-120/stackv3_filt/stackv3_filt_s002.idx",
+      "original_md5_prefix": "beea2b9542803c3246ed67d46ebee741",
+      "orig_seqs": 40743337,
+      "excluded": 0,
+      "remaining": 40743337,
+      "output_idx": "(dry-run)",
+      "output_md5_prefix": "(dry-run)",
+      "elapsed_sec": 0.75
+    },
+    {
+      "shard": "stackv3_filt_s003",
+      "original_idx": "/nas_user/app.e0031982/datasets/pre-blend-120/stackv3_filt/stackv3_filt_s003.idx",
+      "original_md5_prefix": "52ebe54b738fe8443b1a2937acf46877",
+      "orig_seqs": 41213616,
+      "excluded": 0,
+      "remaining": 41213616,
+      "output_idx": "(dry-run)",
+      "output_md5_prefix": "(dry-run)",
+      "elapsed_sec": 0.86
+    },
+    {
+      "shard": "stackv3_filt_s004",
+      "original_idx": "/nas_user/app.e0031982/datasets/pre-blend-120/stackv3_filt/stackv3_filt_s004.idx",
+      "original_md5_prefix": "76bf28857f04c3df35de5f386b9a57ef",
+      "orig_seqs": 40883851,
+      "excluded": 0,
+      "remaining": 40883851,
+      "output_idx": "(dry-run)",
+      "output_md5_prefix": "(dry-run)",
+      "elapsed_sec": 0.75
+    },
+    {
+      "shard": "stackv3_filt_s005",
+      "original_idx": "/nas_user/app.e0031982/datasets/pre-blend-120/stackv3_filt/stackv3_filt_s005.idx",
+      "original_md5_prefix": "f80779c436196b9343c6827280943626",
+      "orig_seqs": 41310681,
+      "excluded": 0,
+      "remaining": 41310681,
+      "output_idx": "(dry-run)",
+      "output_md5_prefix": "(dry-run)",
+      "elapsed_sec": 0.76
+    },
+    {
+      "shard": "stackv3_filt_s006",
+      "original_idx": "/nas_user/app.e0031982/datasets/pre-blend-120/stackv3_filt/stackv3_filt_s006.idx",
+      "original_md5_prefix": "2c560cfe9163a9f213becb3800c203cb",
+      "orig_seqs": 20174957,
+      "excluded": 0,
+      "remaining": 20174957,
+      "output_idx": "(dry-run)",
+      "output_md5_prefix": "(dry-run)",
+      "elapsed_sec": 0.43
+    },
+    {
+      "shard": "stackv3_filt_s007",
+      "original_idx": "/nas_user/app.e0031982/datasets/pre-blend-120/stackv3_filt/stackv3_filt_s007.idx",
+      "original_md5_prefix": "f653d114c14686c63da9166d034c5e00",
+      "orig_seqs": 21510071,
+      "excluded": 0,
+      "remaining": 21510071,
+      "output_idx": "(dry-run)",
+      "output_md5_prefix": "(dry-run)",
+      "elapsed_sec": 0.57
+    },
+    {
+      "shard": "stackv3_filt_s008",
+      "original_idx": "/nas_user/app.e0031982/datasets/pre-blend-120/stackv3_filt/stackv3_filt_s008.idx",
+      "original_md5_prefix": "19face7327212790b20fad9ad4f49ea2",
+      "orig_seqs": 20126157,
+      "excluded": 0,
+      "remaining": 20126157,
+      "output_idx": "(dry-run)",
+      "output_md5_prefix": "(dry-run)",
+      "elapsed_sec": 0.4
+    },
+    {
+      "shard": "stackv3_filt_s009",
+      "original_idx": "/nas_user/app.e0031982/datasets/pre-blend-120/stackv3_filt/stackv3_filt_s009.idx",
+      "original_md5_prefix": "832148ca8a6ccb448c74f3a54037fa66",
+      "orig_seqs": 20194091,
+      "excluded": 0,
+      "remaining": 20194091,
+      "output_idx": "(dry-run)",
+      "output_md5_prefix": "(dry-run)",
+      "elapsed_sec": 0.38
+    }
+  ]
+}
