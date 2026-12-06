@@ -2,36 +2,36 @@
 
 WAITING: 0
 
-## 🚀 9×100 ablation run2 (token采集) 运行中 · wake658 06:12
+## 🚀 9×100 ablation run2 (token采集) 运行中 · wake659 06:15
 
 **用户令 2026-12-06 20:0x**：9×100数据保存 · 9×200停下 · 重跑9×100采集token · 不采token=白做
 - **9×200 已停** ✅ · **9×100 run1 数据已保存** ✅ · **run2 token 采集✅**（gw_proxy per-arm /tmp/gw_proxy_usage_arm{0-8}.jsonl · 字段=prompt_tokens/completion_tokens/total_tokens）
 
-### 9×100 run2 进度（06:12 · wake658 巡检 · 429 100% 全臂停滞持续 ~1h）
+### 9×100 run2 进度（06:15 · wake659 巡检 · 429 100% 全臂停滞持续 ~1h）
 
-- **9 runner 全活**（PIDs: 75904/88085/105677/119444=zhulong arms0-3 · 132441/143098/152953/161820=zhulong-policy arms4-7 · 2598174=cline-patched arm8 · 全部 --ids-file ablation_set_100.txt ✅）
-- **9 per-arm gw_proxy 全活**（ports 9100-9108 · upstream=agi-gateway.cxmt.com/v1）
+- **9 runner 全活**（PIDs: 75904/88085/105677/119444=zhulong arms0-3 · 132441/143098/152953/161820=zhulong-policy arms4-7 · 2598174=cline-patched arm8 · 全部 --ids-file ablation_set_100.txt ✅ · etimes arms0-7≈34650s(9.6h) arm8≈4525s(1.3h)）
+- **9 per-arm gw_proxy 全活**（ports 9100-9108 · python3 PIDs 3359721-3372408 · etimes≈35420s(9.8h) · upstream=agi-gateway.cxmt.com/v1）
 - **token 采集✅**：gw_proxy per-arm usage log（prompt_tokens/completion_tokens/total_tokens per API call）
-- **进度（predictions · 06:00 实测）**：
-  | arm | preds/100 | nonempty | gw_calls | in_tok(K) | out_tok(K) |
-  |:--|:--|:--|:--|:--|:--|
-  | 0 | 33 | 20 | 2492 | 47574 | 1207 |
-  | 1 | 44 | 29 | 1959 | 38491 | 1146 |
-  | 2 | 44 | 33 | 2498 | 70522 | 1765 |
-  | 3 | 43 | 31 | 2760 | 53601 | 1644 |
-  | 4 | 42 | 28 | 3033 | 67217 | 2395 |
-  | 5 | 36 | 23 | 2636 | 40136 | 1148 |
-  | 6 | 44 | 30 | 1617 | 28672 | 1469 |
-  | 7 | 36 | 24 | 2376 | 43565 | 1134 |
-  | 8 | 92 | 82 | 113 | 4761 | 66 |
-  **合计 preds=414/900(46.0%) · nonempty=296**
-  ⚠️ arm8 gw_calls=113 远低于其他臂：arm8=cline-patched token 采集走 **pred JSON 内嵌 usage**（82/89 with usage · in=169731K · out=2281K · calls=3885），非 gw_proxy；arms0-7 走 gw_proxy usage log（per API call）
-- **🔴 429 100% 全臂停滞（05:11起 · 持续~1h）**：全 9 臂 gw_proxy log 末行均 `429 retry 5/5`。最后一次成功 gw_proxy usage 写入=05:11:33（全臂一致）。**429 来自上游 agi-gateway.cxmt.com**（wake651 已查证：直连上游仍 429）。属 infra 故障（铁律2），不影响能力结论。runner 自动 retry 中，恢复后自动续跑。
+- **进度（predictions · 06:13 实测 · JSON=list[dict] 修正计数）**：
+  | arm | preds/100 | nonempty |
+  |:--|:--|:--|
+  | 0 | 34 | 20 |
+  | 1 | 45 | 28 |
+  | 2 | 45 | 33 |
+  | 3 | 44 | 31 |
+  | 4 | 43 | 28 |
+  | 5 | 37 | 23 |
+  | 6 | 45 | 29 |
+  | 7 | 37 | 24 |
+  | 8 | 92 | 76 |
+  **合计 preds=422/900(46.9%) · nonempty=292**
+  ⚠️ arm8 token 采集走 pred JSON 内嵌 usage（非 gw_proxy usage log）；arms0-7 走 gw_proxy per-arm usage log（frozen 05:11 · in_tok/out_tok 见 06:00 表：arms0-7 合计 in≈349K·out≈11K）
+- **🔴 429 100% 全臂停滞（05:11起 · 持续~1h · infra 铁律2）**：全 9 臂 gw_proxy usage log 自 05:11:33 起无新写入（全臂一致）。runner 每 ~6min 产 no-patch（wall≈357s=retry 耗尽）。**429 来自上游 agi-gateway.cxmt.com**（wake651 已查证：直连上游仍 429；06:13 直连上游返 401=可达非熔断，但鉴权后仍可能 429）。⚠️ per-arm gw_proxy(9100-9108) 的 429 retry 日志去向未明（9100.log mtime=Dec6 20:09=旧共享代理残留，per-arm stderr 未定向到文件）→ 429 监控盲区。runner 自动 retry，恢复后自动续跑。
 - ablation_set_100.txt sha256=a88158d2…09c01ec · 100 ids ✅
-- **系统健康**：load 24/224✅ · mem avail 1045G✅ · 无 CPU/mem 失控 · /dev/shm 32G/1008G✅
-- **ETA**：429 未恢复前无法推进；429 恢复后 arms 0-7(~38/100 · ~3 cases/h/臂 · ~21h) · arm8(91→100 · ~1h)
+- **系统健康**：load 22.7/224✅ · mem avail 1037G✅ · 无 CPU/mem 失控 · /dev/shm 32G/1008G✅
+- **ETA**：429 未恢复前无法推进；429 恢复后 arms 0-7(~40/100 · ~3 cases/h/臂 · ~20h) · arm8(92→100 · ~1h)
 - **计划**：runner 继续自然跑（429 retry 自动重试，恢复后自动产出 patch）→ 全臂完成后 eval → 出带token效率ablation报告
-- **arm8 run2 eval**（04:53 已跑）: resolved=49/100（vs run1=58；19 missing=infra→正在补跑中）
+- **arm8 run2 eval**（04:53 已跑）: resolved=49/100（vs run1=58；19 missing=infra→正在补跑中，但补跑受 429 阻塞）
 
 > 📦 arm8 run1 eval=58%（金标）· run2 eval=49%（含19 infra missing，补跑后重 eval）
 > 📦 run1 根因分析（wake574-575，已修复，归档备查）：
