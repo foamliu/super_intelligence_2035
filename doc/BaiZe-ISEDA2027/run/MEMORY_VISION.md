@@ -1,5 +1,15 @@
 WAITING: 0
 
+> 🚀 wake#2188 2026-12-07 06:47 · **NFS 仍 jam·P4 watcher 已部署·GPU6 free**：
+> NFS 状态：`import torch` 90s timeout fail（load avg=176·pretrain 双机16卡饱和）。**infra 失败（铁律2）·非能力结论**。
+> **本轮动作**：① 验证 P4 selective/aug 脚本就绪无误（stage3_p4_selective.py 预注册完整·auto-launch 脚本 NFS 检查正确）；② **部署后台 watcher**（`p4_nfs_watcher.sh`·PID 1363410）——每 5min 轮询 torch import，NFS 恢复后**自动串行启动** P4 selective（~20min）→ P4-aug SFT+eval（~60min），无需等 loop 唤醒；③ research daily 2026-12-07 已读（EviPilot/Route-then-Refine 在 wake#2186 已记，无新可执行项）。
+> **watcher 日志**：`vision/waveform_vqa_bench/p4_watcher.log`。**kill**：`pkill -f p4_nfs_watcher`。
+> **下轮计划**：检查 watcher 日志是否已触发 P4 → 如有 summary 则分析结果 + 更新报告。如仍 jam 则继续等待。
+> **GPU6=free·GPU7=非本线·:30001/30003 DOWN**。**WAITING: 0**（infra blocker·loop 快速唤醒）。
+
+> 📦 wake#2187（2026-12-07 06:30·严重 bug 修复 gen_augmented.py·NFS 仍 jam）已降级至 `daily-memories-vision/2026-12-07.md`。
+> **gen_augmented.py bug 修复摘要**：monkey-patch gen.py globals 导致 scenario 函数覆盖原始 assets/ 67 张 PNG → ① `git checkout` 恢复；② 重写 gen_augmented.py 重定向到 temp dir；③ 5003 条 augmented 数据验证通过。augmented 数据本身正确，bug 只影响原始 assets/（已修复）。
+
 > 🚀 wake#2187 2026-12-07 06:30 · **🔴 严重 bug 修复：gen_augmented.py 破坏评测集原始 PNG·已修复+恢复·NFS 仍 jam·GPU6 free**：
 > **发现严重 bug**：`gen_augmented.py` monkey-patch gen.py 的 DPI/FIG_W/colors 等 globals 后调用 scenario 函数，scenario 函数将**随机渲染风格的 PNG 保存到原始 `assets/` 目录**，覆盖了 67 张评测集原始 PNG。**这意味着如果 P4-aug 实验跑过，eval 会用被破坏的图片**。
 > **修复**：① `git checkout HEAD -- assets/` 恢复 67 张原始评测 PNG（已验证 0 diff vs HEAD）；② 重写 `gen_augmented.py`：monkey-patch `gen._save` 重定向到 temp dir，再 copy 到 augmented dir（不碰原始 assets/）；③ 10 条小批量测试通过（0 WARNING·原始 assets/ 0 diff）；④ 5003 条 augmented 数据完整性验证通过（0 missing images）。
