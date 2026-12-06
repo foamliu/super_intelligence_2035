@@ -1,4 +1,4 @@
-
+﻿
 ## 归档 §运维征询·2026-12-05（7-source 意见征询）— 2026-12-06 由 Cline 搬出（控体积，原文不改）
 
 > 📦 §运维征询·2026-12-05（7-source 意见征询）→ **已被用户令取代**（从征询变为指令，目标 600k 不妥协）。
@@ -4437,3 +4437,54 @@ commit `pretrain 项目:`。✅ 已完成：commit e1c6be4 pushed, 28 files（�
 > 4. **停训随便停（21:1x 令：不需请示、直接停）**，守四条：①停前备份 `common.env`/`train.sh`/`recipe.py` + 确认 ckpt 落盘 ②**单变量 A/B**（对照组同批次重测，每臂 ≥2 次重复，差异 <1% 视为噪声；单臂 ≤25 min）③**单轮停训 ≤6 h** ④**结束必须恢复 production 并验收五件**。只有 `step ≤6.99 s 且 0 NaN/0 skip 且 loss 不劣化` 才准改进正式配置。
 > 5. **交付**：`reports/report_pretrain_throughput_600k_zh.html`（中文/0 外链/0 script）+ MEMORY 一行结论 + 论文可用数字带口径。**未达标写 `TODO(BLOCKED: 上限 X k)` + 归因**，🚫 不许拿 tensorwise 的 613K 当现口径汇报。
 > 6. **边界**：不改 data 线产物（是 DataLoader/CPU 问题 ⇒ 记一行报 data）；不碰 `.17`；实验期间暂停 L1 评测/autoqueue 以免污染 step time。
+
+## 归档 · 2026-12-05 附加令（查 data pre-blend 降内存）—— 由 Cline 2026-12-06 搬出·控体积<40KB·原文不改。结论：merge 已完成、现 5src，内存问题闭环。
+
+> ## 📋 用户令 · 2026-12-05（附加）· **查 data 昨天 pre-blend 结果，能否降低内存占用**
+>
+> **用户原话**：「安排 pretrain 看看 data 昨天 pre-blend 的结果，可否降低内存占用。」
+>
+> **为什么找你**：`.29` MemAvail 已跌到 **493G（低于 500G 红线）**，且已见实证后果 ——
+> `ops/RUN_ID 316` 探查发现 harness 的 `cline` 进程 **07:39/07:41 连续被 Killed**（`baize_harness_loop.sh line 160`），arm0 **12h 零产出**。
+> 嫌疑根因 = `.29` 内存被训练 + DataLoader 挤压，**红线正在杀人**。所以这是内存专项，不是顺便看看。
+>
+> **先读现成证据（勿重做）**：`run/MEMORY_DATA.md` L5–83（R1728/R1722）+ `run/daily-memories-data/2026-12-04.md`
+>
+> | 已知事实（data 线 12-04 实测） | 值 |
+> |:--|:--|
+> | pre-blend 输出 | `/nas_user/app.e0031982/datasets/pre-blend-120/`（~6.5TB，120 shard） |
+> | TSV | `blend_s2_preblend_120.tsv`（web .40 / code .40 / math .20） |
+> | **fork+nw=8+120shard** | ❌ **OOM**：`.29=1.05TB / .12=1.17TB`，28min 涨满，**未到第 1 步** |
+> | S1 对照（100 shard） | 稳定 **666GB** |
+> | **spawn+nw=2** | 能跑，step **7.9s**（vs S1 7.4s） |
+> | spawn+nw=8 | ❌ 立即 OOM（每 worker 独立载 82GB index） |
+> | ROOT CAUSE | 每 rank 独立载全量 120-shard index（82GB×8=656GB/node）+ **fork COW 随 worker 触碰不同页持续增长** |
+>
+> ### 要回答的四问（每问需落盘证据，不许估）
+>
+> 1. **昨天 pre-blend 最终结论？** data 停在 RUN#4（fork+nw=8+120shard, auto-kill@1.8TB）**VERDICT PENDING** 后无记录。
+>    查 `/tmp/s2_train_fork_nw8_v3.log`(.29)、`/tmp/s2_autokill_fork_nw8.log`、`/tmp/s2_mem_monitor_fork_nw8_v2.log` ⇒
+>    **最后跑到哪步 / 内存峰值 / 是否被 auto-kill / 之后有无重启**。
+> 2. **shard 能否再降？**（12-04 运维令问 180→100，data 做到 120）**120→80 / 60 会怎样？**
+>    给每 shard 大小、per-rank index 预计占用、COW 增长预估。**关键：降到 N 能让 fork+nw=8 稳在 1.2TB 以下。**
+> 3. **除降 shard 外还有别的手段？**（标明猜想/已验证）`nw=4` / `persistent_workers` / `no_mmap` 反向 /
+>    mmap MAP_SHARED 共享 index / torchdata 换实现 / 仅 S2 用 nw=2 双机错峰。
+> 4. **⚠️ production 当前到底哪个配置？** 从进程实测（`ps eww <master_pid>` 看 `--num-workers`、config dump 看 fork/spawn），
+>    **不要从 common.env 推断**（data 线记录过 common.env 被 tampered 两次）。
+>
+> ### 与吞吐专项的关系（重要）
+>
+> - **若当前是 fork+nw=8** ⇒ 528k 已是 nw=8 下的值，内存代价已付，**A3 不必为内存让步**；
+> - **若当前是 spawn+nw=2** ⇒ step 含 ~0.3–0.5s 数据欠载，**这本身是独立提速项**（回 nw=8 即可），
+>    应作为 **A3.5 臂**插在 A4 之前；同时也意味着 harness 被杀**不是训练造成**，需另找凶手并回报。
+>
+> ### 交付与边界
+>
+> - **只读 + 只分析**，为此停训需先报运维；
+> - 结论写 `run/reports/` 短报告（可并入 §21 内存小节）+ MEMORY 一行；
+> - 若判断"必须改 production 的 DataLoader 参数"⇒ **先报我，不自行改**（属稳定性变更）；
+> - **不归你**：真跑 pre-blend merge 是 data 线的事 ⇒ 你只给「降到 N shard」建议与预估。
+>
+> **请与 A0–A4 意见一起回报**（即上方「七」那四条之外，加这一条）。
+>
+

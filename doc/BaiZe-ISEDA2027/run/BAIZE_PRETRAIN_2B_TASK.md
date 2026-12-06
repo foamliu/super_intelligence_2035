@@ -1,5 +1,14 @@
 ﻿# BAIZE_PRETRAIN_2B_TASK.md
 
+> ## 🚨 立即执行（最高优先）· 2026-12-06 Cline 代录
+>
+> **现在就做，不停训之外无任何前置条件，该停训就停训：**
+> **① 停训 → ② `FP8_RECIPE=blockwise`（当前是 tensorwise，必须切回）→ ③ 从 `iter_402000` resume → ④ 50 步冒烟（记 step time / tok/s / 0 NaN / 0 skip）。**
+>
+> **torch**：当前 `2.8.0+cu128`，冻结区 #4 目标是 `cu129`。**本次切 blockwise 不因 cu128 阻塞**（先跑起来，verify_config.sh 的 torch 项 cu128 报 WARN/FAIL 属已知）；cu129 升级是后续独立一步，排在本轮冒烟之后。
+> **完成后**：再做「用户令 #2」flash 16卡大样本重测（#6 P0-1 已完成、无需再做）。
+
+
 > ## 🔴 用户令（Cline 代录 · 原文下发）· 2026-12-06 晨 · **blockwise 口径 + 保留已有收益旋钮 + 10AM 前做 P0-1 packing 分析**
 >
 > **用户原话（逐字，不许改写/不许加解释）**：
@@ -76,39 +85,8 @@
 >
 > ⚠️ **本冻结区优先级高于一切"吞吐实验"令**；若要解冻任一项，必须用户书面明确下令，agent 不得自行解冻。
 
-> ## 🔴 用户令（Cline 代录）· 2026-12-05 · **merge 等待窗做吞吐实验（详见独立子任务书）**
->
-> **全文见 `BAIZE_PRETRAIN_2B_IDLE_THROUGHPUT_ORDER.md`**（本条**优先于**下方「等 merge→resume→长跑」令的**长跑**部分）。要点：① 开工先查 merge/auto_deploy 进程唯一性；② **现在可做** Phase 0（CPU-only 打包复算）+ Phase 1a（假数据 GPU 微跑：跑前 `kill -STOP` 冻结 auto_deploy、跑完 `-CONT`；flock + 内存红线 + 硬时长）；③ 真实数据 50 步 A/B **等 5src/merge 完成后**做；④ 关键结论：纯 blockwise 上限 541k，600k 需混合 FP8，最终是否放宽 FP8 口径待用户裁定。
+> 📦 §2026-12-05 两条旧吞吐令（merge 等待窗吞吐实验 / 等 data merge 600k 硬指标）**已作废** → 全文见 `BAIZE_PRETRAIN_2B_IDLE_THROUGHPUT_ORDER.md` 与 `run/ARCHIVE_OPERATOR_PRETRAIN.md`。**不再"等 merge"、不再以"逐级合并 source 凑 600k"为行为依据**（600k 见当前用户令：不追求一次达到）。
 
-> ## 🔴 用户令 · 2026-12-05 · **等 data merge 完成后从 402k resume S2，吞吐必须 >600k tok/s**
->
-> **目标（一句话）**：data 线 math cross-source merge 完成后，部署 7-source TSV，从 **iter_402000** resume S2 训练，**吞吐必须 >600k tok/s（step ≤6.99s）**。
->
-> **背景**：
-> - 训练已于 2026-12-05 停止，两机 16 卡全空，最新干净 ckpt = **iter_402000**（404k/406k 已污染，已删）。
-> - data 线正在做 math 6→1 cross-source merge（PID 3842076，ETA~17:47），完成后 12→7 sources。
-> - 根因已确认：内存 ∝ ~95GB/source，S1=7src/666GB/7.0s 是对照。7 sources 预期 step ~7.0s / ~600k tok/s。
->
-> **执行步骤**：
-> 1. **等 data merge 完成**：监控 `/tmp/s2_math_cross_merge.log` + `ls math_combined/*.done`。全部 `.done` 出现后，data 会部署 `blend_s2_preblend_7src.tsv` → `blend_s2_preblend.tsv`。
-> 2. **从 iter_402000 resume S2**：`setsid bash -lc 'bash /nas_train/app.e0031982/code/baize-llm/scripts/train.sh s1' > /tmp/baize_s1_7src.log 2>&1 < /dev/null &`
-> 3. **50 步冒烟**：step ≤7.4s? 0 OOM? 0 NaN? 0 skip?
-> 4. **达标则长跑 ≥2000 步确认**，报 avg50 step / tok/s / MemAvail。
-> 5. **若 7src 仍 >7.0s（<600k）**：继续合并 code 源（3 源→1，12→5 sources）→ data 部署 5-source TSV → 从 402k resume 重测。
-> 6. **若 5src 仍不达标**：继续合并 web 源 → 重测。
-> 7. **目标不妥协**：>600k tok/s 是硬指标。source 合并是手段，逐级合并直到达标。
->
-> **权限**：
-> - pretrain 有 sudo（密码见下方 §三）。
-> - pretrain 负责：停训/改配置/起训/采数/落盘。data 负责 pre-blend 与 merge，pretrain 只读引用 + 执行重启与冒烟。
-> - 改 production 的 DataLoader/blend 配置属稳定性变更，先在 MEMORY 记一行再改。
->
-> **验收**：
-> - avg50 step ≤6.99s / >600k tok/s · 0 NaN / 0 skip · MemAvail >500G（.29）/ >250G（.12）
-> - 六件套齐报：step time / tok/s / SM 时钟 / 功耗 / NaN·skip / MemAvail
-> - 报告追加 `reports/report_pretrain_throughput_600k_zh.html` §22
->
-> **WAITING=1**：等 data merge 完成后开工。
 
 > 📦 §运维征询·2026-12-05（7-source 意见征询）→ **已被上方用户令取代**（从征询变为指令）；全文搬 `run/ARCHIVE_OPERATOR_PRETRAIN.md`（归档 §运维征询·2026-12-05）。原文不改。
 
@@ -118,53 +96,7 @@
 
 > 📦 §用户令·2026-12-05（吞吐实测重启 · 目标降级 589k · 6h 实验窗）→ `run/ARCHIVE_OPERATOR_PRETRAIN.md`「归档 2026-12-05」。**已被顶部新令取代**（目标恢复 600k，source 合并为主项）。sudo 密码仍有效，见归档原文。
 
-> ## 📋 用户令 · 2026-12-05（附加）· **查 data 昨天 pre-blend 结果，能否降低内存占用**
->
-> **用户原话**：「安排 pretrain 看看 data 昨天 pre-blend 的结果，可否降低内存占用。」
->
-> **为什么找你**：`.29` MemAvail 已跌到 **493G（低于 500G 红线）**，且已见实证后果 ——
-> `ops/RUN_ID 316` 探查发现 harness 的 `cline` 进程 **07:39/07:41 连续被 Killed**（`baize_harness_loop.sh line 160`），arm0 **12h 零产出**。
-> 嫌疑根因 = `.29` 内存被训练 + DataLoader 挤压，**红线正在杀人**。所以这是内存专项，不是顺便看看。
->
-> **先读现成证据（勿重做）**：`run/MEMORY_DATA.md` L5–83（R1728/R1722）+ `run/daily-memories-data/2026-12-04.md`
->
-> | 已知事实（data 线 12-04 实测） | 值 |
-> |:--|:--|
-> | pre-blend 输出 | `/nas_user/app.e0031982/datasets/pre-blend-120/`（~6.5TB，120 shard） |
-> | TSV | `blend_s2_preblend_120.tsv`（web .40 / code .40 / math .20） |
-> | **fork+nw=8+120shard** | ❌ **OOM**：`.29=1.05TB / .12=1.17TB`，28min 涨满，**未到第 1 步** |
-> | S1 对照（100 shard） | 稳定 **666GB** |
-> | **spawn+nw=2** | 能跑，step **7.9s**（vs S1 7.4s） |
-> | spawn+nw=8 | ❌ 立即 OOM（每 worker 独立载 82GB index） |
-> | ROOT CAUSE | 每 rank 独立载全量 120-shard index（82GB×8=656GB/node）+ **fork COW 随 worker 触碰不同页持续增长** |
->
-> ### 要回答的四问（每问需落盘证据，不许估）
->
-> 1. **昨天 pre-blend 最终结论？** data 停在 RUN#4（fork+nw=8+120shard, auto-kill@1.8TB）**VERDICT PENDING** 后无记录。
->    查 `/tmp/s2_train_fork_nw8_v3.log`(.29)、`/tmp/s2_autokill_fork_nw8.log`、`/tmp/s2_mem_monitor_fork_nw8_v2.log` ⇒
->    **最后跑到哪步 / 内存峰值 / 是否被 auto-kill / 之后有无重启**。
-> 2. **shard 能否再降？**（12-04 运维令问 180→100，data 做到 120）**120→80 / 60 会怎样？**
->    给每 shard 大小、per-rank index 预计占用、COW 增长预估。**关键：降到 N 能让 fork+nw=8 稳在 1.2TB 以下。**
-> 3. **除降 shard 外还有别的手段？**（标明猜想/已验证）`nw=4` / `persistent_workers` / `no_mmap` 反向 /
->    mmap MAP_SHARED 共享 index / torchdata 换实现 / 仅 S2 用 nw=2 双机错峰。
-> 4. **⚠️ production 当前到底哪个配置？** 从进程实测（`ps eww <master_pid>` 看 `--num-workers`、config dump 看 fork/spawn），
->    **不要从 common.env 推断**（data 线记录过 common.env 被 tampered 两次）。
->
-> ### 与吞吐专项的关系（重要）
->
-> - **若当前是 fork+nw=8** ⇒ 528k 已是 nw=8 下的值，内存代价已付，**A3 不必为内存让步**；
-> - **若当前是 spawn+nw=2** ⇒ step 含 ~0.3–0.5s 数据欠载，**这本身是独立提速项**（回 nw=8 即可），
->    应作为 **A3.5 臂**插在 A4 之前；同时也意味着 harness 被杀**不是训练造成**，需另找凶手并回报。
->
-> ### 交付与边界
->
-> - **只读 + 只分析**，为此停训需先报运维；
-> - 结论写 `run/reports/` 短报告（可并入 §21 内存小节）+ MEMORY 一行；
-> - 若判断"必须改 production 的 DataLoader 参数"⇒ **先报我，不自行改**（属稳定性变更）；
-> - **不归你**：真跑 pre-blend merge 是 data 线的事 ⇒ 你只给「降到 N shard」建议与预估。
->
-> **请与 A0–A4 意见一起回报**（即上方「七」那四条之外，加这一条）。
->
+> 📦 §2026-12-05 附加令（查 data pre-blend 降内存 / 120 shard OOM 调查）→ 全文搬 `run/ARCHIVE_OPERATOR_PRETRAIN.md`「归档 · 2026-12-05 附加令」；**结论**：merge 已完成、现 5src，内存问题闭环。原文不改。
 
 
 > ## 🔑 sudo 权限（用户 2026-12-05 明确授权 · **密码入库** · 仍有效）
