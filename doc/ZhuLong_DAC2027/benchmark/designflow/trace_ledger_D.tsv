@@ -2207,7 +2207,7 @@ xiqxa	junxu	hfeg0pjn200	430	waveform	parked	skip:design-doc-only	2026-12-02 00:5
 1795680279114_hg0rh	laryu	hfeg0plg92	10	analog_context	parked		2026-12-02 06:32	aborted: user pasted skill-not-found error then cancelled ask_question, no real task/deliverable
 1795745695840_yimuu					case	EDA-Eval-DesignFlow-TotemGuiTriggerFindProduce-001	2026-12-02 06:47	
 1795522430183_4y5n9	colinxu	hfeg0plg81	10	analog_context	case	EDA-Eval-DesignFlow-VirtuosoLibListParseProduce-001	2026-12-02 07:09	
-1792746286581_ihwon	wellesc	hfeg0plg17	60	schematic_netlist	claimed		2026-12-02 07:29	
+1792746286581_ihwon	wellesc	hfeg0plg17	60	schematic_netlist	case	VlogLibWeeklyReportProduce-001	2026-12-06 11:36	
 1795420783255_a3ubf					case	EDA-Eval-DesignFlow-ChanLeftSkewMeasGenProduce-001	2026-12-02 07:45	
 1794983225347_n9wba.messages.json	lynn1y	hfeg0plg16	10	waveform	parked		2026-12-02 08:11	false-positive waveview kw from skills list; actual task=failed /anasimpro-gui-start command lookup, no EDA work, no deliverable, C-domain calibre hints
 1795743399714_mpxww.messages.json	probe	probe	0	analog_context	claimed		2026-12-02 08:12	re-claim boyangma/hfeg0plg53 mc10 cmos+schematic
