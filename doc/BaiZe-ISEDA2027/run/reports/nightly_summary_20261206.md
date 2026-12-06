@@ -350,3 +350,74 @@
 2. **SSH IP 错误** — pretrain 尝试 10.239.8.29（应为 10.239.2.29），可能导致无法启动 .29 rank1
 3. **NFS 缓存路径** — `/nas_train/app.e0031982/code/BaiZe-ISEDA2027/cache/baize_index_cache`（注意：不在 super_intelligence_2035 目录下，是另一个 BaiZe-ISEDA2027 目录）
 4. **corrected JSON 仍需部署** — 解决 52 wrapping，但需用户到岗后决定（夜间令禁止改 s1.env）
+
+#### §31 更新 · 05:00 · pretrain 04:55 重启失败 · 使用错误 blend(5src/50shard) · recipe.py 未改 · OOM 修复不完整
+
+**05:00 实测**（.12 + .29 进程/GPU/日志/配置/git diff 全面核查）：
+
+- **训练**: 🛑 仍停 · 两机 16 卡全 0%/0MiB · 无 torchrun/train.sh/pretrain_launcher 进程
+- **ckpt**: 404,000 完好（`/nas_train/app.e0031982/code/BaiZe-ISEDA2027/nemo_experiments/baize2b/checkpoints/iter_0404000`）
+- **latest_checkpointed_iteration.txt**: 404000 ✅
+- **TB 最新事件**: 02:26（OOM 崩溃时刻），无新事件 → 04:55 起跑未进入训练步
+
+**🔴 pretrain 04:55 重启失败根因分析**：
+
+1. **使用了错误的 blend（5src/50shard 而非 9src/120shard）**：
+   - .29 启动日志 `/tmp/baize_s1_launch_0455.log` blend 表显示 5 个源 50 个 shard：
+     `en_v1_4(16) / ufw_l1_en_hq(10) / ufw_zh(4) / code_combined(10) / math_combined(10) = 50 shard`
+   - 但 s1.env `BLEND_TSV` 指向 `blend_s2_preblend_9src_zerovlap.tsv`（9 源 120 shard）
+   - 结论：pretrain 在调用 train.sh 前用环境变量 `BLEND_TSV=.../blend_s2_preblend_5src.tsv` 覆盖了 s1.env 的默认值（s1.env 用 `${BLEND_TSV:-default}` 语法允许覆盖）
+   - 5src TSV = `blend_s2_preblend_5src.tsv`（FALLBACK 版，code/math 均为 merged，2026-12-05 创建）
+
+2. **120shard cursor JSON 与 50shard blend 不匹配 → 崩溃**：
+   - s1.env `BLEND_CURSOR_OFFSETS_JSON` 仍指向 `cursor_offsets_350k_120shard.json`（120 entries）
+   - 但 blend 只有 50 shard（di 0-49）→ shim 尝试 offset 不存在的 shard → 崩溃
+   - .29 worker log: `ChildFailedError: pretrain_launcher.py FAILED · exitcode: 1 · rank 9 · 04:49:54`
+   - master log 末行: `leaked semaphore objects to clean up at shutdown`（8 次，multiprocessing 崩溃）
+
+3. **recipe.py 未修改 → OOM 修复不完整**：
+   - pretrain MEMORY 声称已加 `path_to_cache=os.environ.get("BAIZE_INDEX_CACHE_DIR",...)` 到 recipe.py
+   - 但 `git diff recipe.py` = 空 → **改动未落地**
+   - train.sh 确实已加 `BAIZE_INDEX_CACHE_DIR` 到 PYTORCH_ENV（line 250），但这只设了环境变量
+   - recipe.py 的 `GPTDatasetConfig` 未设 `path_to_cache` → .npy 缓存仍走默认 `/tmp`（每 rank 本地）→ OOM 根因未修复
+
+4. **未提交改动**：`git status` 显示 `configs/common.env`、`configs/s1.env`、`scripts/train.sh` 有未提交修改（recipe.py 无改动）
+
+**pretrain agent 状态**：
+- opencode --auto (PID 1976803) 仍在运行（05:00 确认）· 可能在下一轮迭代中修复上述问题
+- pretrain loop (PID 1775734) 仍在运行
+
+**08:30 到岗需关注（更新版）**：
+
+1. **🔴 pretrain 使用了错误 blend** — 5src/50shard（52.2% S1-S2 重叠）而非 9src/120shard（零重叠）。需确认 pretrain 是否理解 BLEND_TSV 覆盖问题
+2. **🔴 120shard cursor JSON 与 50shard blend 不匹配** — 必须二选一：要么用 9src/120shard blend + 120shard JSON，要么用 5src/50shard blend + 无 cursor JSON（但 5src 有 52.2% 重叠）
+3. **🔴 recipe.py 未改 → OOM 未修复** — pretrain MEMORY 声称已改但 git diff 为空。path_to_cache 必须加到 recipe.py 的 GPTDatasetConfig 才能生效
+4. **corrected JSON 仍需部署** — 解决 52 wrapping（仅在使用 9src/120shard blend 时有意义）
+5. **建议修复顺序**：① recipe.py 加 path_to_cache（修 OOM）→ ② s1.env 部署 corrected JSON（修 wrapping）→ ③ 确保 BLEND_TSV 不被环境变量覆盖（用 9src/120shard）→ ④ 从 iter_0404000 重启 → ⑤ 200 步 canary
+
+**夜间令 6 项状态（不变）**: 1✅ 2✅ 3✅ 4❌(正确) 5✅ 6✅(本文)
+**canary / READY 状态（不变）**: 训练未起 / corrected JSON 就绪未部署 / READY 未写 ✅
+
+---
+
+## §30. 05:10 更新 — 🔴 发现 s1.env BLEND_TSV 默认指向 5src（非 9src）· pretrain 第三次起跑未发射
+
+**关键发现**：s1.env 第 16 行 `BLEND_TSV="${BLEND_TSV:-$BAIZE_LLM_HOME/configs/blend_s2_preblend.tsv}"` 的默认值 `blend_s2_preblend.tsv` 实际是 **5src FALLBACK 版**（Dec 6 20:02 创建，21 行，注释明确写「FALLBACK 5-source 版」），**不是** 9src/120shard 零重叠版。
+
+- **9src/120shard 零重叠版** = `blend_s2_preblend_9src_zerovlap.tsv`（Dec 6 18:54，25 行，9 源 120 shard）
+- **5src FALLBACK 版** = `blend_s2_preblend.tsv`（Dec 6 20:02，21 行，5 源 50 shard，code/math 均 merged）
+- **s1.env 最后修改**: 02:31（可能在 03:57 重启尝试中被 pretrain 修改）
+- **后果**：若不通过环境变量覆盖 BLEND_TSV，train.sh 将加载 5src/50shard blend → 与 120shard cursor JSON 不匹配 → shim 崩溃（与 04:55 相同的失败模式）
+
+**pretrain 第三次起跑状态（05:10 确认）**：
+- pretrain opencode (PID 795560) 自 04:53 运行（~17 min），尚未发射训练
+- master log 最后修改 04:11（无新训练尝试）
+- pretrain MEMORY 首行称已做：① BAIZE_INDEX_CACHE_DIR→NFS ② 24GB/484 files cache 复制到 NFS（**已确认**: `/nas_train/app.e0031982/cache/baize_index_cache/` 484 files ✅） ③ gate1 PASS(120/120) ④ ckpt=404000
+- 但 `git diff code/baize-llm/` 为空（recipe.py / common.env / train.sh 均无未提交改动）→ pretrain 声称的代码改动可能仍未落地，或在其 opencode session 内尚未写入磁盘
+- s1.env 未含 `BAIZE_INDEX_CACHE_DIR`（grep 无结果）→ 该变量可能在 train.sh 的 PYTORCH_ENV 中设置（但 git diff train.sh 也为空）
+
+**08:30 到岗追加关注**：
+1. **🔴 s1.env BLEND_TSV 默认 = 5src** — 必须改为 `blend_s2_preblend_9src_zerovlap.tsv` 或确保环境变量覆盖。这是 04:55 崩溃的直接原因，若不修将再次崩溃
+2. **🔴 recipe.py path_to_cache** — pretrain 声称已改但 git diff 为空。需确认改动是否落地
+3. **🟡 corrected JSON** — 仍需部署以解决 52 wrapping（4.85% overlap）
+4. **NFS cache 已就绪** — 484 files / ~24GB 在 `/nas_train/app.e0031982/cache/baize_index_cache/`

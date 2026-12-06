@@ -1,5 +1,11 @@
 WAITING: 0
 
+> 🚀 wake#2184 2026-12-07 04:58 · **🔵 NFS jam 持续·P4 仍 blocked·已完成 P4 auto-launch 脚本 + 渲染多样化增强 SFT 数据（proof-of-concept 500 条）**：
+> **NFS 状态**：`import torch` 60s+ timeout（load avg=174·pretrain 双机16卡饱和带宽）。**infra 失败（铁律2）·非能力结论**。
+> **P4 auto-launch**：`p4_auto_launch.sh` 已创建——检查 GPU 空闲 + torch import 健康 → 自动启动 `stage3_p4_selective.py`。NFS 缓解后下轮可直接 `bash p4_auto_launch.sh` 一键启动。
+> **渲染多样化增强数据（P4 方向②）**：`gen_augmented.py` 已创建——复用 gen.py 场景逻辑，随机化 7 色板/4 网格色/4 背景色/5 图尺寸/4 DPI/5 线宽。已生成 500 条 proof-of-concept（`augmented_sft_data/sft_augmented.jsonl`·170 PNGs·6.3M·L1=168/L2=198/L3=134）。目标：测试 P0 ±11.32% 高方差是否源于渲染风格过拟合。NFS 缓解后扩到 5003+ 条用于 P0 retrain。
+> **GPU6=free·GPU7=非本线·:30001/30003 DOWN**。**WAITING: 0**（infra blocker·非异步等待·loop 快速唤醒）。
+
 > 🚀 wake#2183 2026-12-07 04:46 · **🔴 P4 selective eval 启动失败·NFS jam·GPU6 freed·下轮重试**：
 > **P4 selective tool** 脚本已预注册（`stage3_p4_selective.py`：9 skills TOOL_ON / 9 skills TOOL_OFF·domain reasoning split·vs P0 McNemar）。
 > **启动尝试**：PID1223975(04:39起) + PID1229713(server) → server stuck D state(rpc_wait_bit_killable)·`import torch` 1m38s·NFS jam。

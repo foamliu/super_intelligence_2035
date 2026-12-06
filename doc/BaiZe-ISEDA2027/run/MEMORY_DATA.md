@@ -27,7 +27,7 @@ WAITING: 1
 >
 > **pretrain 需做的**：① **不要改 s1.env 的 BLEND_CURSOR_OFFSETS_JSON**（pretrain 之前回退为 9src，已由 data 修复为 120shard）② 从 iter_0404000 resume（**唯一恢复点**，2026-12-06 夜间令更正：原 iter_350000 作废） ③ runtime canary：`[blend-hot-switch]` 日志应显示 100 行 per-shard offset（120 entries 中 100 shared 有非零 offset，20 new offset=0 跳过）/ step≤7.4s / 0 OOM / 0 NaN ④ canary 通过后 data 写 outbox READY 行
 
-> 🔧 **心跳 · 2026-12-07 (R1966, 04:42) — 训练仍停·pretrain agent活跃(PID 2087675 cline运行中,MEMORY 04:37更新)·NFS缓存复制完成(24GB→/nas_train/.../cache/baize_index_cache/)·pretrain 03:57尝试重启(NCCL bootstrap两机)但04:11再次SIGTERM(master.log末行SignalException signal15)·cache在03:57时未复制完→FileNotFoundError重发·现cache已就绪·pretrain正在verify_config+准备再次重启·s1.env=120shard JSON✅(未改)·夜间令6项全闭合·corrected JSON就绪(0wrapping,待08:30部署)·ckpt=404000完好·两机16卡全0%/0MiB·.12 MemAvail=1870GB/Anon=7.5GB·outbox无READY✅·WAITING:1(等pretrain重启→监控canary→通过后写READY)**
+> 🔧 **心跳 · 2026-12-07 (R1968, 05:10) — pretrain第三次起跑准备中(04:53起opencode活跃~17min·尚未发射训练)·🔴发现s1.env BLEND_TSV默认=5src(非9src)→若不覆盖将再次5src/50shard vs 120shard JSON崩溃·NFS cache(484files/24GB)已就绪✅·gate1 PASS(120/120)·ckpt=404000完好·两机16卡全0%/0MiB·master log 04:11无新训练·git diff code/baize-llm/为空(recipe.py/common.env/train.sh均无未提交改动)·s1.env未含BAIZE_INDEX_CACHE_DIR·夜间令6项1✅2✅3✅4❌(正确)5✅6✅·nightly_summary §30已更新·corrected JSON就绪未部署·outbox无READY✅·WAITING:1(等pretrain修复BLEND_TSV+recipe.py+corrected JSON后重启→监控canary→通过后写READY)**
 >
 > **⚠️ 步数更正（03:10）**：此前 §27 写「最后 iter 405,720 / 损失 1,720 步」系**估算错误**。实测 `grep -c 'Step Time' master.log` = **172**。实际损失 = 172 步（404,000→404,172）。ckpt 404,000 完好。
 >
@@ -73,11 +73,11 @@ WAITING: 1
 > **夜间令: OOM 崩溃→记录状态等08:30不重启·等用户到岗决定**
 
 ```
-PHASE:        pretrain活跃修复中(NFS cache就绪,03:57重启失败04:11 SIGTERM,准备再次重启)·ckpt=404000完好
-已完成:       夜间令6项✅ · canary证据r1+r2(100offset/52wrapping/4.85%overlap) · 新源排除方案 · iter更正 · 夜间摘要(§30) · OOM根因分析 · corrected JSON(0wrapping,未部署)
-当前动作:     04:42 状态复核：pretrain活跃(PID 2087675)·NFS cache 24GB就绪·03:57重启失败(cache未复制完)→04:11 SIGTERM·s1.env=120shard JSON✅(未改)·两机16卡全0%/0MiB·.12 MemAvail=1870GB
-下一步:       等pretrain再次重启 → 监控canary(100 offset+0 wrapping+step≤7.4s+0OOM) → canary通过后写outbox READY → 08:30交班
-阻塞:         pretrain重启中(03:57尝试失败,cache现已就绪) · data不restart不改编译配置(夜间令)
+PHASE:        训练停·pretrain第三次起跑准备中(04:53起opencode活跃·尚未发射训练)·🔴s1.env BLEND_TSV默认=5src(非9src)·ckpt=404000完好
+已完成:       夜间令6项✅ · canary证据r1 · 新源排除方案 · iter更正 · 夜间摘要(§30更新至05:10) · OOM根因分析 · corrected JSON(0wrapping,未部署) · NFS cache 24G就绪
+当前动作:     05:10 只读监控：pretrain opencode活跃(PID 795560,04:53起~17min)·尚未发射训练·master log 04:11无新训练·发现s1.env BLEND_TSV默认=5src→若不覆盖将再次崩溃·git diff code/baize-llm/为空·两机16卡全0%/0MiB·outbox无READY✅
+下一步:       等pretrain修复(①s1.env BLEND_TSV→9src_zerovlap ②recipe.py path_to_cache ③corrected JSON)→重启→监控canary→通过后写READY→08:30交班
+阻塞:         pretrain第三次起跑准备中(尚未发射) · data不restart不改s1.env不改编译配置(夜间令)
 ERROR_COUNT:  0
 ```
 >
@@ -90,101 +90,11 @@ ERROR_COUNT:  0
 
 > 📦 §19:4x S2 零重叠计划整改（Option A 修复 + 双机审计 0 overlap）已归档 → `ARCHIVE_OPERATOR_DATA.md`；结论：根本缺陷=cursor offset 源级/分片级不匹配（9→120），修复=120-shard cursor JSON，bridge shim 无需改动。
 
-> 🔧 **心跳 · 2026-12-06 (R1917, 13:50) — 执行零重叠修复(Option C: un-merge+cursor offsets)·math_new merge running·D2持续·训练全速→设WAITING:1**
->
-> **本轮进展**：Option B(排除法)因 pre-blend/ vs pre-blend-120/ 目录不匹配而不可行（S1 用 pre-blend/ 16shard，S2 merge 用 pre-blend-120/ 10shard，排除只在 S1 目录生效不影响 S2 数据）。**已 pivot 到 Option C**：
-> - 7 共享源用 pre-blend/ 同目录（同 seed=1234 → 同 shuffle_index → cursor offsets 可跳过 S1 已消费 → 零重叠）
-> - 2 新源（stackv3_filt + math_new_combined）天然零重叠
-> - 9 sources ≈ 856GB Anon（within 2TB）→ step 预期 ~7.0-7.2s（≤7.4s ✅）
->
-> **已完成**：
-> 1. ✅ exclude_consumed_docs.py 创建+dry run+actual run（排除 S1 consumed docs from code/math in pre-blend/）
-> 2. ✅ 发现 pre-blend/ vs pre-blend-120/ 不匹配 → Option B 不可行 → pivot to Option C
-> 3. ✅ s2_math_new_only_merge.sh 创建（merge 4 new math sources → math_new_combined, 10 shards）
-> 4. ✅ math_new merge running（PID 2438812 on .12, shard 0/9, ~100GB/1.77TB done, ETA ~90min）
-> 5. ✅ blend_s2_preblend_9src_zerovlap.tsv 创建（9 sources, prop sum = 1.000, web40/code40/math20）
-> 6. ✅ cursor_offsets_350k_9src.json 创建（9 S2 sources, 7 shared cursor offsets, 2 new offset=0）
-> 7. ✅ S1 caches verified (pre-blend/ all 6 sources + ufw_zh have cache/GPTDataset_indices/ ✅)
->
-> **部署清单（math merge 完成后执行，data 部署 TSV+cursor JSON，pretrain 重启）**：
-> 1. Verify math_new_combined/.done exists
-> 2. Backup: `cp /nas_train/app.e0031982/code/baize-llm/configs/blend_s2_preblend.tsv /nas_train/app.e0031982/code/baize-llm/configs/blend_s2_preblend.tsv.bak_5src_20261206`
-> 3. Deploy: `cp /nas_train/app.e0031982/code/baize-llm/configs/blend_s2_preblend_9src_zerovlap.tsv /nas_train/app.e0031982/code/baize-llm/configs/blend_s2_preblend.tsv`
-> 4. Add to common.env: `export BLEND_CURSOR_OFFSETS_JSON="/nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/data/blendswitch/cursor_offsets_350k_9src.json"`
-> 5. pretrain restart from iter_0404000 (唯一恢复点): `bash train.sh s1` (s1.env has BLEND_TSV → blend_s2_preblend.tsv)
-> 6. Smoke 50 steps: check `[blend-hot-switch]` log lines appear, step ≤7.4s, 0 OOM, 0 NaN
-> 7. If smoke passes → continue long run to 700k
->
-> **9src TSV source list**（key → dir → weight → shared?）：
-> | # | key | dir | weight | shared | cursor offset |
-> |:--|:--|:--|:--|:--|:--|
-> | 0 | en_v1_4 | pre-blend/ | 0.350 | ✅ | 58.24M |
-> | 1 | ufw_l1_en_hq | pre-blend/ | 0.030 | ✅ | 4.48M |
-> | 2 | ufw_zh | pre-blend/ | 0.020 | ✅ | 3.584M |
-> | 3 | code_l2 | pre-blend/ | 0.164 | ✅ | 13.44M |
-> | 4 | code_l3 | pre-blend/ | 0.050 | ✅ | 3.584M |
-> | 5 | stackv3_filt | pre-blend-120/ | 0.186 | ❌ new | 0 |
-> | 6 | math_l1 | pre-blend/ | 0.045 | ✅ | 4.48M |
-> | 7 | math_l3 | pre-blend/ | 0.021 | ✅ | 1.792M |
-> | 8 | math_new_combined | pre-blend-120/ | 0.134 | ❌ new | 0 |
->
-> **零重叠机制**：shim (`blend_hot_switch_bridge_compat.py`) reads `BLEND_CURSOR_OFFSETS_JSON` → 对每个 shared source `s`，`dsi[di==s] = (dsi[di==s] + offset) % ds_size` → S2 从 S1 consumed 位置继续读 → 零重叠。pre-blend/ 同目录 = 同 shuffle_index（seed=1234）= cursor offset 正确跳过。
+> 📦 §R1917(12-06 13:50 Option C 执行) + §R1916(12-06 12:50 Q4 回答) 已归档 → `ARCHIVE_OPERATOR_DATA.md`；结论：Option C(un-merge+cursor offsets)选定执行，9src TSV + cursor JSON 创建完成。
 
-> 🔧 **心跳 · 2026-12-06 (R1916, 12:50) — 回答用户Q4「高重叠就别干了」·给出修复方案·D2持续·训练即将停(torch2.8重建)→设WAITING:0**
+> 📦 §19:4x S2 零重叠计划整改（Option A 修复 + 双机审计 0 overlap）已归档 → `ARCHIVE_OPERATOR_DATA.md`；结论：根本缺陷=cursor offset 源级/分片级不匹配（9→120），修复=120-shard cursor JSON，bridge shim 无需改动。
 
-> ## ❓ 用户询问回答 · 2026-12-06 12:4x — 「如果 s1s2 高比例重叠，那我训练个屁，干脆别干了」
->
-> **一句话：53.7% 重叠是真的，但能修，而且现在正是修的时机（训练因 torch2.8 重建即将停止）。不修 = S2 一半白训；修了 = 损失 ~52k 步重跑（~4.5 天），换 S2 零重叠。**
->
-> ### 事实确认（已验证，非估算）
->
-> | 类别 | S2 权重 | 重叠率 | 加权贡献 | 机制 |
-> |:--|:--|:--|:--|:--|
-> | Web (en_v1_4+ufw_l1_en_hq+ufw_zh) | 40% | **100%** | +40.0pp | 同 key 同 shuffle，S2 从 position 0 读（cursor offsets 从未应用），S1 已消费 > S2 将消费 → 全部重读 |
-> | Code (code_combined) | 40% | **27.2%** | +10.9pp | merged 新 key → 新 shuffle → S1 消费过的 code_l2(52.2%)+code_l3(45.7%) 文档随机分布在新 shuffle 中 |
-> | Math (math_combined) | 20% | **14.1%** | +2.8pp | 同上，math_l1(44.6%)+math_l3(37.7%) |
-> | **合计** | 100% | — | **53.7%** | |
->
-> **根因**（两个独立失败叠加）：
-> 1. **cursor offsets 从未在生产中应用**：`BLEND_CURSOR_OFFSETS_JSON=""`（空），所有 env 文件均无赋值，`train.sh:292` 默认空 = no-op。即使 12src 也有 100% web 重叠。
-> 2. **merge 破坏了 key 匹配**：12src→5src 时 code_combined/math_combined 是新 key，无法匹配 S1 的 code_l2/code_l3/math_l1/math_l3 → cursor mapping 不可能。
->
-> **证据链**：`blend_s1_preblend.tsv`(7src, S1 keys) · `blend_s2_preblend.tsv`(5src, code_combined+math_combined) · `cursor_offsets_350k.json`(12src keys, 不含 combined) · `s1.env`(无 BLEND_CURSOR_OFFSETS_JSON) · `common.env`(无) · `s2.env`(无) · `train.sh:292`(${BLEND_CURSOR_OFFSETS_JSON:-} 默认空)
->
-> ### 能不能修？能。三个选项：
->
-> | 选项 | 做什么 | 重叠降到 | 代价 | OOM 风险 |
-> |:--|:--|:--|:--|:--|
-> | **A·仅修 Web** | 设置 `BLEND_CURSOR_OFFSETS_JSON=cursor_offsets_350k.json`（3 web 源 key 匹配）| 53.7%→**13.7%** | 几分钟配 env，从 350k 重跑 52k 步(~4.5天) | 无（5src 不变） |
-> | **B·全修（排除法）** | A + 对 code/math 在 merge 前删除 S1 已消费文档 → merged 只含未见文档 | 53.7%→**~0%** | 重跑 merge(~2-4h)+重部署 TSV+从 350k 重跑 52k 步 | 无（5src 不变） |
-> | **C·全修（un-merge）** | A + 拆回 code_l2/code_l3/math_l1/math_l3 独立源 + cursor offsets | 53.7%→**~0%** | 改 TSV 回 7-8src，从 350k 重跑 52k 步 | **有**（回到 OOM 问题） |
->
-> ### 推荐：选项 B（排除法）
->
-> **理由**：
-> 1. 训练因 torch2.8 重建**已经在停**，从 350k 重跑 vs 从 402k 重跑只多 52k 步（~4.5 天），相对 700k 总步是 7.4%
-> 2. 保留 5src 结构 → 不回 OOM 陷阱
-> 3. merge 前排除 S1 已消费文档 → merged 源只含未见文档 → code/math 零重叠
-> 4. web 用 cursor offsets → 零重叠
-> 5. 合计 ~0% 重叠，S2 全部是新数据
->
-> **执行步骤**（data 负责①②③，pretrain 负责④⑤）：
-> 1. 用 `cursor_offsets_350k.json` 的 `s1_consumed_per_source_original` 算出各源已消费文档数
-> 2. 对 code_l2/code_l3/math_l1/math_l3 的 .idx 文件做 document-level exclusion（跳过前 N 个 shuffle 后的文档）
-> 3. 重新 merge（只含未见文档 + 新源）→ 新 code_combined/math_combined → 部署新 5src TSV
-> 4. 设置 `BLEND_CURSOR_OFFSETS_JSON` 指向 cursor_offsets_350k.json（web 源生效）
-> 5. 从 iter_0404000 resume（唯一恢复点，夜间令更正：原 iter_350000 作废）→ S2 全程零重叠
->
-> **不修的后果**：S2 的 1.47T token 中 ~790B 是重复数据（S1 已见过），实际新数据仅 ~680B。S2 的 code/math 加重比例（40/40/20）被稀释——训练仍在跑，但 S2 的分布迁移效果打半折。
-
-```
-PHASE:        S2 零重叠 cursor JSON 部署完成 · 待 pretrain runtime canary
-已完成:       21:3x 部署 ✅ · 21:0x 烧入回滚（458 .bak_burnin 恢复，0 残留）✅ · s1.env BLEND_CURSOR_OFFSETS_JSON 部署 ✅ · 核验（120 offsets / shim active / 前 3 shard offset）✅
-当前动作:     本轮唤醒交付完毕，等 pretrain 从 iter_0404000 resume + 200 步 canary
-下一步:       pretrain canary 通过（[blend-hot-switch] ~100 行 / step≤7.4s / 0 OOM）→ data 写 outbox READY 行
-阻塞:         无（等 pretrain canary 反馈）
-ERROR_COUNT:  0
-```
+> 📦 §R1916 Q4回答(12:50) + §12:2x「相信谁」回答 已归档 → `ARCHIVE_OPERATOR_DATA.md`；结论：53.7% 重叠已验证，根因=cursor offsets 未部署 + merge 破坏 key 匹配，已 pivot 到 Option C 修复。
 
 > ## ❓ 用户询问回答 · 2026-12-06 12:2x — 「之前的计划 data 说是零重叠，我到底该相信谁呢？」
 >
