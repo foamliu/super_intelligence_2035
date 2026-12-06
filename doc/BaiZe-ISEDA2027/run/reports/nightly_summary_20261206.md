@@ -612,3 +612,19 @@
 3. **ckpt 406k**：预计 03:01 落盘，可作为安全 resume 点。
 
 **⏱ 下次唤醒重点**: ① ckpt 406,000 是否落盘 ② .12 MemAvail 是否跌破 50GB ③ 训练是否存活 ④ 08:00 前出最终摘要
+
+### §23 更新 · 02:07 · 训练存活 iter=405,580 · .12 MemAvail=46GB(↓加速) · Anon=1768GB(↑加速) · OOM 风险升高 · ckpt 406k ETA~03:03
+
+**02:07 实测**（worker log + /proc/meminfo + ssh .29）：
+- **训练**: 存活 ✅ / iter=**405,580**（worker log 02:07:43）/ step last3=7716/8090/7718ms → avg **~7.84s** / 0 NaN / 0 skip / 0 OOM / 0 crash
+- **loss**: 1.459–1.472（stable ~1.47）/ grad norm 0.074–0.083 / LR warmup 7.9e-4/1e-3（1580/2000）
+- **ckpt**: 仍 **404,000** / 剩 420 步 × 7.9s ≈ 55min → **ETA ~03:03**
+- **.12**: MemAvail=**46GB**（↓ 57→46 = -11GB/5min = **-2.2GB/min 加速下降**）/ Anon=**1,768GB**（↑ 1760→1768 = +8GB/5min = **+1.6GB/min 加速增长**）/ Cached=**173GB** / SwapFree=**359MB**（近耗尽）
+- **.29**: MemAvail=**233GB** / Anon=**1,750GB** / Cached=**259GB** / SwapFree=**0**
+- **OOM 风险**: ⚠️ **升高** — .12 Anon 恢复增长（§21-§22 的回落趋势已反转），MemAvail 下降加速。若 Anon 维持 +1.6GB/min，55min 后 +88GB → MemAvail 可能跌至 0（但 kernel 会回收 173GB Cached）。**ckpt 406k vs OOM = 赛跑**，ckpt 仍略占优但不确定。若 OOM 崩溃：记录 iter/PID/GPU 状态，不重启（夜间令），等 08:30 用户决定。
+
+**canary / READY 状态（不变）**: 52 wrapping / 4.85% overlap / corrected JSON 就绪未部署 / READY 未写 ✅
+
+**夜间令 6 项状态（不变，全部已完成/正确未做）**: 1✅ 2✅ 3✅ 4❌(正确) 5✅ 6✅(本文)
+
+**⏱ 下次唤醒重点**: ① 训练是否存活（OOM 风险升高）② ckpt 406k 是否落盘 ③ .12 MemAvail 是否跌破 30GB ④ 08:00 前出最终摘要
