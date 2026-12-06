@@ -7171,3 +7171,106 @@ echo "=== DONE 329 | $(date '+%F %T') ==="
 ```
 SKIP: RUN 329 仅 .12 执行
 ```
+
+---
+
+## RUN_ID 329 · 2026-12-06 13:49:46 · host=`whag0pgpuap12` · exit=0
+
+**命令**
+```bash
+set -u
+case "$(hostname)" in *ap12*) ;; *) echo "SKIP: RUN 329 仅 .12 执行"; exit 0;; esac
+echo "[0] host=$(hostname) date=$(date '+%F %T')"
+echo "== A. opencode 进程 =="
+ps -eo pid,lstart,etime,cmd | grep -E 'opencode' | grep -v grep | cut -c1-200 | head -8
+echo "== B. 最近 60 行 =="
+tail -60 /tmp/baize_pretrain_loop.log | cut -c1-200
+echo "== C. 近 300 行错误 =="
+tail -300 /tmp/baize_pretrain_loop.log | grep -Ei 'error|429|timeout|failed|exception|panic' | tail -12 | cut -c1-200
+echo "== D. 最近返回/推送 =="
+grep -E 'opencode returned|nothing of ours|push OK|ahead=' /tmp/baize_pretrain_loop.log | tail -10 | cut -c1-200
+echo "=== DONE 329 | $(date '+%F %T') ==="
+```
+
+**输出**
+```
+[0] host=whag0pgpuap12 date=2026-12-06 13:49:46
+== A. opencode 进程 ==
+1138036 Wed Dec  2 21:01:59 2026  3-16:47:46 opencode
+1976803 Sat Dec  5 16:16:22 2026    21:33:23 opencode --auto
+== B. 最近 60 行 ==
+| 340k | S1 末期 | **60.12%** | 基线 |
+| 350k | S2 首点 | **58.25%** | -1.88pp（blend 切换分布突变） |
+| 360k | S2 | **58.00%** | -0.25pp |
+| 370k | S2 | **60.38%** | +2.38pp（波动） |
+| 380k | S2 | **58.38%** | -2.00pp（波动） |
+| 390k | S2 | **60.62%** | +2.24pp |
+| 400k | S2 | **60.50%** | -0.12pp |
+
+**340k → 400k：+0.38pp（60.12% → 60.50%），60k 步（~25 天算力）几乎零增长，全在噪声范围内波动。** 这与 53.7% 重叠直接吻合——S2 的 1.47T token 中约 790B 是 
+
+**重叠机制分解（来自 `MEMORY_DATA.md` + `report_s2_data_overlap_study.md`）**：
+
+| 类别 | S2 权重 | 重叠率 | 加权贡献 | 机制 |
+|:--|:--|:--|:--|:--|
+| Web (en_v1_4+ufw_l1_en_hq+ufw_zh) | 40% | **100%** | +40.0pp | 同 key 同 seed=1234 同 shuffle，cursor offsets 从未部署（`BLEND_CURSOR_OFFSETS_JSON=""`），S2 从 position 0 重读 |
+| Code (code_combined) | 40% | **27.2%** | +10.9pp | merge 后新 key，S1 消费过的 code_l2/l3 文档随机分布在新 shuffle 中 |
+| Math (math_combined) | 20% | **14.1%** | +2.8pp | 同上 |
+| **合计** | 100% | — | **53.7%** | |
+
+**根因**（两个独立失败叠加）：
+1. `BLEND_CURSOR_OFFSETS_JSON=""`（空）——所有 env 文件均无赋值，`train.sh:292` 默认空 = no-op → 所有源从 position 0 读
+2. 12src→5src merge 破坏了 key 匹配——code_combined/math_combined 是新 key，无法映射回 S1 的 code_l2/code_l3/math_l1/math_l3
+
+### ② 是否建议继续、补偿或重跑
+
+**建议：停止当前 S2，修复重叠后从 iter_350000 重跑。**
+
+理由（从训练侧）：
+1. **L1 零增长已证实重叠在浪费算力**：340k→400k 的 60k 步（~25 天）仅 +0.38pp，如果数据是新的，code/math 加重应该带来可测量的 L1 提升（逻辑推理/常识�
+2. **当前训练因 torch2.8 重建已经在停**——从 350k 重跑 vs 从 402k 继续只多 52k 步（~4.5 天），相对 700k 总步仅 7.4%
+3. **不修的后果**：S2 剩余 ~297k 步（403k→700k）继续在 53.7% 重复数据上训练，S2 的 code/math 加重比例（40/40/20）被稀释——实际新数据仅 ~680B，分布迁移�
+4. **修法**（data 线选项 B）：merge 前排除 S1 已消费文档 → code/math 零重叠 + web 部署 cursor offsets → web 零重叠 → S2 全程 ~0% 重叠
+
+### ③ 依据的训练日志与 eval 数字
+
+| 证据 | 路径/字段 | 关键数字 |
+|:--|:--|:--|
+| 训练 loss（S1 末期） | `daily-memories/2026-11-28.md` #3556 | loss ≈ 1.993 @ 340k |
+| 训练 loss（S2 切换后） | `daily-memories/2026-11-29.md` #3668 | loss ≈ 1.501 @ 358k |
+| 训练 loss（S2 当前） | `/tmp/baize_s1_baize2b_worker.log` iter 403640 | lm loss: 1.479048E+00 |
+| L1 eval 340k | `daily-memories/2026-11-29.md` #3668 | 60.13% |
+| L1 eval 350k | `daily-memories/2026-11-29.md` #3689 | 58.25%（S2 首点，-1.88pp） |
+| L1 eval 360k | `daily-memories/2026-11-29.md` #3726 | 58.00% |
+| L1 eval 370k | `daily-memories/2026-12-01.md` | 60.38% |
+| L1 eval 380k | `daily-memories/2026-12-01.md` | 58.38% |
+| L1 eval 390k | `daily-memories/2026-12-02.md` | 60.62% |
+| L1 eval 400k | `daily-memories/2026-12-03.md` #4006 | 60.50% |
+| 重叠分析报告 | `run/reports/report_s2_data_overlap_study.md` | 同 seed → ~83-100% shard 级重叠 |
+| 重叠 53.7% 分解 | `run/MEMORY_DATA.md` Q4 回答 | Web 100% / Code 27.2% / Math 14.1% |
+| cursor offsets 未部署 | `train.sh:292` `${BLEND_CURSOR_OFFSETS_JSON:-}` | 空 = no-op |
+| merge 破坏 key 匹配 | `blend_s2_preblend.tsv` (5src) vs `blend_s1_preblend.tsv` (7src) | code_combined ≠ code_l2+code_l3 |
+
+**一句话**：53.7% 重叠是真的，L1 评测 60k 步零增长（60.12%→60.50%）证实它等于重复训练。建议趁 torch2.8 重建停训窗口，修复重叠后从 350k 重跑（代价 ~4.
+[loop] 2026-12-06 13:48:19 opencode returned (exit 0), checking git sync ...
+[push] 2026-12-06 13:48:19 push interval reached, syncing ...
+[push] ahead=0 behind=0
+[push] nothing of ours to commit.
+Everything up-to-date
+[push] push OK.
+[loop] 2026-12-06 13:48:21 WAITING=1 (async task running) → sleep 120s
+== C. 近 300 行错误 ==
+**Assessment**：Training healthy, step time persistently above gate due to harness I/O. 400k eval likely BLOCKED when ckpt appears. Pretrain read-only per 11-28 exception. ⚠️ 若 step time 长期
+== D. 最近返回/推送 ==
+[push] push OK.
+[loop] 2026-12-06 13:27:38 opencode returned (exit 0), checking git sync ...
+[push] ahead=0 behind=1
+[push] nothing of ours to commit.
+[push] push OK.
+[loop] 2026-12-06 13:35:19 opencode returned (exit 0), checking git sync ...
+[loop] 2026-12-06 13:48:19 opencode returned (exit 0), checking git sync ...
+[push] ahead=0 behind=0
+[push] nothing of ours to commit.
+[push] push OK.
+=== DONE 329 | 2026-12-06 13:49:46 ===
+```
