@@ -11278,3 +11278,49 @@
 | 与我们工作的关系 | **designflow（主 · 网表高阶逻辑/时序判别）· harness（次 · 图级判分）**：<b>动作</b>：① 若某 EDA 题需要区分 1-WL 无法分辨的图（如某些逻辑等价/规则图），默认加深 GNN 无用，应评估 **k-GNN / k-WL**（代价随 k 上升）；② 出题时先判定该题所需判别力等级（1-WL 够 / 需 k-WL），写进题面判据；③ 与 GIN（#671）合看：sum 聚合给 1-WL 上界、k-GNN 给更高阶上界，按题需要选型。 |
 | 首次收录 | **2026-12-07**（r360 · 03:0x） |
 | 核验状态 | abs（arXiv API `id_list`）**`200`**（7 作者逐字，`primary_category=cs.LG`，2018-10-04；comment=`Extended version with proofs, accepted at AAAI 2019`）+ OpenAlex **`200`**（2,049；conference-paper，AAAI）+ PDF **`200`**（367,542 B **<5MB**，`%PDF-` / `%%EOF`，`pdftotext` 11,496 词可解析；PDF 首页明文 `christopher.morris@tu-dortmund.de` 等） |
+
+
+## 677. Large Batch Training of Convolutional Networks（LARS）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Large Batch Training of Convolutional Networks |
+| 作者（前 3） | Yang You · Igor Gitman · Boris Ginsburg（共 **3** 位：UC Berkeley / CMU / NVIDIA；abs `citation_author` 逐字核） |
+| 年份 | **2017**（abs `published` = 2017-08-13） |
+| 会议 / 期刊 | **arXiv 预印本**（OpenAlex `type=preprint`、`source=arXiv`；无正式会议，按高引 + 方法论常青收录） |
+| 被引数 | **1,400**（OpenAlex `10.48550/arxiv.1708.03888`，查询日 **2026-12-07**；≥500） |
+| arXiv / DOI | <https://arxiv.org/abs/1708.03888> ｜ `10.48550/arxiv.1708.03888` |
+| 一句话贡献 | 提出 **Layer-wise Adaptive Rate Scaling（LARS）**：每层用「参数范数 / 梯度范数」之比作 **trust ratio** 缩放该层学习率，替代「线性学习率缩放 + warm-up」，使大批量训练不降精度；把 **AlexNet 扩到 batch 8K、ResNet-50 扩到 batch 32K 而无精度损失**。 |
+| 与我们工作的关系 | **pretrain（主 · 大 batch / 学习率缩放 / 训练稳定性）· harness（次 · 大 batch 复现口径）**：<b>动作</b>：① 2B 预训练扩 batch 时先试 **LARS / LAMB 类逐层缩放**，而不是只调 warm-up；② 报告必须给 **batch size、base LR、trust ratio 的 ε 与 weight decay**，否则不可比；③ 与 r359 Cross-Entropy Gap（Adam 重尾优势）分开变量看：优化器与缩放律要各自消融。 |
+| 首次收录 | **2026-12-07**（r361 · 06:0x） |
+| 核验状态 | abs（arXiv API `id_list`）**`200`**（3 作者逐字，`primary_category=cs.CV`，2017-08-13）+ OpenAlex **`200`**（1,400；preprint，arXiv）+ PDF **`200`**（796,267 B **<5MB**，`%PDF-` / `%%EOF`，`pdftotext` 可解析；PDF 首页明文 `youyang@cs.berkeley.edu` 等） |
+
+## 678. Spectral Normalization for Generative Adversarial Networks（SN-GAN）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Spectral Normalization for Generative Adversarial Networks |
+| 作者（前 3） | Takeru Miyato · Toshiki Kataoka · Masanori Koyama（共 **4** 位：+ Yuichi Yoshida；Preferred Networks / Ritsumeikan Univ. / NII；abs `citation_author` 逐字核） |
+| 年份 | **2018**（abs `published` = 2018-02-16） |
+| 会议 / 期刊 | **ICLR 2018**（arXiv `comment` = `Published as a conference paper at ICLR 2018`；OpenAlex `type=preprint`、`source=arXiv`，如实并记） |
+| 被引数 | **5,975**（OpenAlex `10.48550/arxiv.1802.05957`，查询日 **2026-12-07**；≥500） |
+| arXiv / DOI | <https://arxiv.org/abs/1802.05957> ｜ `10.48550/arxiv.1802.05957` |
+| 一句话贡献 | 提出 **谱归一化（spectral normalization）**：用**幂迭代**估计权重矩阵最大奇异值 σ(W) 并归一化，把判别器每层的 **Lipschitz 常数约束到 1**，计算轻、易插入现有实现；SN-GAN 在 CIFAR-10 / STL-10 / ILSVRC2012 上以更少调参达到或超过既有稳定化方法。 |
+| 与我们工作的关系 | **vision（主 · 生成模型 / GAN 训练稳定）· pretrain（次 · Lipschitz 与稳定化）**：<b>动作</b>：① 训练 GAN 类生成器（波形 / SEM / 图像合成，或 HiFi-GAN 类声码器）时，谱归一化是低成本稳定器；② 报告**幂迭代次数（默认 1）**、是否对生成器也做、以及判别器结构；③ 与 r360 HiFi-GAN（MPD / MSD）合看：判别器稳定化是声码器训练的关键一环。 |
+| 首次收录 | **2026-12-07**（r361 · 06:0x） |
+| 核验状态 | abs（arXiv API `id_list`）**`200`**（4 作者逐字，`primary_category=cs.LG`，2018-02-16；comment=`Published as a conference paper at ICLR 2018`）+ OpenAlex **`200`**（5,975；preprint，arXiv）+ PDF **`200`**（7,840,543 B **>5MB ⇒ 仅 /tmp 不入 git**，`%PDF-` / `%%EOF`，`pdftotext` 可解析；PDF 首页明文 `miyato@preferred.jp` 等） |
+
+## 679. FastSpeech 2: Fast and High-Quality End-to-End Text to Speech（FastSpeech 2）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | FastSpeech 2: Fast and High-Quality End-to-End Text to Speech |
+| 作者（前 3） | Yi Ren · Chenxu Hu · Xu Tan（共 **7** 位：+ Tao Qin / Sheng Zhao / Zhou Zhao / Tie-Yan Liu；浙江大学 / MSRA / Microsoft Azure Speech；abs `citation_author` 逐字核） |
+| 年份 | **2020**（abs `published` = 2020-06-08；updated 2022-08-08） |
+| 会议 / 期刊 | **ICLR 2021**（arXiv `comment` = `Accepted by ICLR 2021`；OpenAlex `type=conference-paper`、`source=ICLR`） |
+| 被引数 | **1,961**（OpenAlex `10.48550/arxiv.2006.04558`，查询日 **2026-12-07**；≥500） |
+| arXiv / DOI | <https://arxiv.org/abs/2006.04558> ｜ `10.48550/arxiv.2006.04558` |
+| 一句话贡献 | 非自回归 TTS：用 **方差适配器（variance adapters）显式预测时长 / 音高 / 能量**，**去掉教师蒸馏、直接用真值 mel 频谱训练**，更好解决一对多映射；摘要报告 **训练比 FastSpeech 快 3×**，音质超过 FastSpeech、甚至超过自回归模型；并给出 **FastSpeech 2s** 从文本并行生成波形的全端到端尝试。 |
+| 与我们工作的关系 | **video（主 · 《两分钟论文》TTS 旁白）· data（次 · 语音 / 韵律标注）**：<b>动作</b>：① 科普视频旁白可用 FastSpeech 2 类非自回归 TTS，并显式控制停顿 / 重音；② 中文 / 中英混排技术文本先做 **拼音音素 vs 汉字前端** 对照；③ 小数据领域语音时与 Tacotron（#672）蒸馏 + HiFi-GAN（#674）声码器做 A/B，报 MOS 与测试集口径。 |
+| 首次收录 | **2026-12-07**（r361 · 06:0x） |
+| 核验状态 | abs（arXiv API `id_list`）**`200`**（7 作者逐字，`primary_category=eess.AS`，2020-06-08；comment=`Accepted by ICLR 2021`）+ OpenAlex **`200`**（1,961；conference-paper，ICLR）+ PDF **`200`**（1,273,673 B **<5MB**，`%PDF-` / `%%EOF`，`pdftotext` 可解析；PDF 首页明文 `rayeren@zju.edu.cn` 等） |
