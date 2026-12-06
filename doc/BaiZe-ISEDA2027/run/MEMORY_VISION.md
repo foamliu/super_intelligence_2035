@@ -1,5 +1,15 @@
 WAITING: 0
 
+> 🚀 wake#2182 2026-12-07 04:07 · **✅ 三阶段全闭合·状态头修复·P4 方向分析**：
+> **状态头修复**：PHASE 从「P3 eval 进行中」更新为「三阶段全闭合」；WAITING 1→0。
+> **负结果总结**：P0(合成SFT)=71.94%±11.32% 是唯一正结果(+64pp)。P1(混合真实波形)=−8.61pp p=0.902。P2(r=64)=−8.56pp p=2.4e-05。P3(tool-aug)=−6.11pp p=0.034。全负结果照写。
+> **P4 候选方向**（下轮选定后预注册再跑）：
+> ① **temp=0 greedy eval**：P0 高方差(±11.32%·runs=65.83%/85%/65%) 部分来自 VQA server 采样噪声；greedy 可揭示「真实 P0 性能」并解释 P0 vs P3 gap。
+> ② **数据增强**：P0 过拟合合成渲染风格 → 增加颜色/网格/尺度多样性。
+> ③ **选择性工具**：P3 L1+10.3pp / L3−12.5pp → 仅对计数/测量类启用工具、推理类纯 VQA。
+> ④ **扩大 SFT 数据**：5003→10K+ + hard example mining。
+> **GPU6=free·GPU7=非本线·:30001/30003 DOWN**。**WAITING: 0**。
+
 > 🚀 wake#2181 2026-12-07 03:55 · **✅ P3 eval 3run 完成·负结果确认·报告已更新·VQA server killed·GPU6 freed**：
 > **P3 run3**=65.83%(79/120)·3run 全部一致 → **P3=65.83%±0%（完全确定性）**。
 > **McNemar**（113 共同 scored qid）：majority vote b=26/c=12/**p=0.034（显著·P0 更优）**。per-run: r1 p=1.0·r2 p=5.9e-5·r3 p=0.88。
@@ -161,19 +171,11 @@ WAITING: 0
 ## 状态头
 
 | 字段 | 值 |
-
 |:---|:---|
-
-| PHASE | 🔵 P3 eval run1=65.83%·run2 98/120 全[ok]·ETA~03:54：P0 r=16 71.94%✅ → P1 −8.61pp 负✅ → P2 r=64 63.89% −8.56pp p=2.4e-05 负✅ → P3 待3run+McNemar |
-
-| WAITING | 1（P3 eval PID984110+PID984301 VQA :30007 GPU6·run2 98/120·ETA~03:54） |
-
-| 已完成 | wake#1769 三阶段(1+2+3-P0)✅ · 方法论报告(HSPICE/FineSim)✅ · wake#1765 计划书✅ · P0 SFT 71.94% p=9.67e-23 cheat=0✅ · P1 混合真实波形 SFT 负结果✅ · P5 +18.75pp p=0.0118✅ · WaveView全队列✅(p=0.008) · P2 r=64 负结果 p=2.4e-05✅ · P3 run1 65.83%✅ |
-
-| 当前动作 | P3 eval run2 98/120 全[ok]（PID984110 eval 101min + PID984301 VQA server :30007 100min·GPU6 4919MiB 28%util·~24s/题·HTTP 200·log 347行活跃）。P3 run1=65.83%(79/120)：L1=74.36%/L2=65.85%/L3=57.50%。 |
-
-| 下一步 | ① poll PID984110 + /tmp/p3_eval_20261207.log；② 3run 完成 → summary + McNemar A/B(P0 vs P3)；③ 报告追加 P3 节 → commit。 |
-
+| PHASE | ✅ 三阶段全闭合：P0=71.94%基线 → P1/P2/P3 全负结果照写 → 报告完整 → GPU6 freed → WAITING=0 |
+| WAITING | 0 |
+| 已完成 | 三阶段(1+2+3-P0/P1/P2/P3)✅ · 方法论报告(HSPICE/FineSim)✅ · 计划书✅ · P0 SFT 71.94% p=9.67e-23✅ · P1 −8.61pp p=0.902 负✅ · P2 r=64 −8.56pp p=2.4e-05 负✅ · P3 tool −6.11pp p=0.034 负✅ · P5 +18.75pp p=0.0118✅ · WaveView全队列 p=0.008✅ |
+| 当前动作 | 三阶段令全部闭合。GPU6=free。分析负结果，规划 P4 方向。 |
+| 下一步 | ① P4 候选分析：temp=0 greedy eval / 数据增强 / 选择性工具 / 扩大 SFT 数据；② 选定方向后预注册再跑。 |
 | 阻塞 | 远期：主线 SFT/RL 阻塞于 pretrain ckpt ETA≈2026-12-25 |
-
-| 更新 | **2026-12-07 (wake#2178)**：P3 run2 98/120 全[ok]·server healthy·ETA~03:54·WAITING=1。 |
+| 更新 | **2026-12-07 (wake#2182)**：三阶段全闭合·P3 负结果确认·报告 §5+§6 更新·GPU6 freed·WAITING=0。 |
