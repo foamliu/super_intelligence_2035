@@ -406,3 +406,25 @@
 4. ❌ READY 未写（52 wrapping + step 7.85s > 7.4s）— 正确行为
 5. ✅ iter_350000→0404000 更正完成
 6. ✅ 本摘要持续更新（§15 · 01:02）
+
+---
+
+### §16 · 01:09 监控快照 · 训练存活·iter≈405140·内存趋缓·赛跑持续
+
+**训练**（master log + autokill log 实测）：
+- iter ≈ **405140**（404000 + 1140 步；log_interval=10 ⇒ 114 条 Step Time × 10）
+- step avg10 = **7.89s**（7.62/7.94/8.13/7.76/7.70/7.91/7.81/7.89/8.33/7.85）— 稳定无 spike，仍 >7.4s 目标
+- 0 NaN / 0 OOM / 0 crash / 0 skip（1140 iters clean）
+- Loss 1.455–1.473 稳定；LR warmup 5.35e-4；grad norm 0.071–0.115
+- GPU：.12 8卡 87-100%/75GB；.29 8卡 97-100%/75GB
+
+**内存**（autokill log 15s 粒度，01:05→01:09）：
+- **.12**: MemAvail=**117GB**（较 §15 的 110GB 小幅回升，cache 回收）/ Anon=**1.625TB**（↑~0.8GB/min 稳定趋缓）/ SwapFree=470MB
+- **.29**: MemAvail=**293GB** / Anon=**1.574TB**（↑~0.7GB/min）/ SwapFree=**0**（耗尽）
+- **OOM ETA（修正）**: Anon headroom ~155GB @ 0.8GB/min → ~04:00；若 cache 不可回收 → MemAvail 117GB → ~02:30。**区间 02:30–04:00**（较 §15 的 02:00–03:20 略放宽，因 Anon 增速趋缓 + MemAvail 回升）
+
+**赛跑**：ckpt 406k ETA ~03:00（剩 860 步 × 7.89s ≈ 1.9h）vs OOM ETA 02:30–04:00 → **高度重叠，结果不确定**。若 OOM 先于 ckpt → 404000→崩溃点 ~1140 步进度丢失。
+
+**应对**：夜间令禁止 restart / 禁止改训练正在读的文件 → 仅记录。若 OOM 崩溃：记录崩溃 iter + 内存 + 日志尾行，不自动重启，等 08:30 用户决定。corrected 方案（0 wrapping）已就绪待次日部署。
+
+**夜间令 6 项状态**：1✅canary证据 / 2✅新源排除方案 / 3✅禁止项遵守 / 4❌READY未写(canary未过) / 5✅iter更正 / 6✅本摘要(§16·01:09)
