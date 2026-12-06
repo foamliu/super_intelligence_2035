@@ -565,3 +565,20 @@
 - **ckpt 406k ETA**: 剩 560 步 × 7.8s ≈ 73min → **~03:02** → **极可能成功落盘**
 
 **应对**：继续只读监控至 08:00。ckpt 406k 落盘后训练仍可能继续，但 wrapping 问题（52 shard / 4.85% overlap）未解决 → 次日需用户决定是否停训部署 corrected cursor JSON。
+
+### §21 更新 · 01:53 · 训练 iter=405470 · Anon 两机均回落 · MemAvail .12=64GB/.29=239GB · ckpt 406k ETA ~03:03
+
+**01:53 实测**（/proc/meminfo + worker log）：
+- **训练**: iter=**405470**（+30 steps since §20）/ consumed=103,800,320 / step last3=7.86/7.95/7.79s → avg **~7.9s**（>7.4s 目标但稳定）/ loss=1.47 / 0 NaN / 0 OOM / 0 crash
+- **.12**: MemAvail=**64GB**（↓from 93GB at §20）/ Anon=**1,677GB**（↓from 1,747GB — ~70GB 回落，可能 DataLoader epoch 边界释放）/ Cached=**180GB** / SwapFree=**470MB**（swap 近耗尽但非零）
+- **.29**: MemAvail=**239GB**（↓from 265GB）/ Anon=**1,653GB**（↓from 1,724GB — ~71GB 回落）/ Cached=**266GB** / SwapFree=**0**
+- **Anon 回落解读**: 两机同时下降 ~70GB，与训练步进无直接关联，可能是 DataLoader 内部 epoch/GC 释放 mmap 映射。MemAvail 下降是因为 Cached 也在波动。整体 OOM 风险 **维持低位**（Anon 不再单调上升）。
+- 最新 ckpt: 仍 **404,000**（406,000 未到）
+
+**ckpt 406k ETA（修正）**: 剩 530 步 × 7.9s ≈ 70min → **~03:03** → **极可能成功落盘**
+
+**OOM ETA**: .12 MemAvail=64GB（偏低但 Anon 在回落，不再单调增长）→ 难以线性外推；若 Anon 维持回落趋势则 OOM 风险继续消退。.29 MemAvail=239GB 充裕。
+
+**canary 状态**: 52 wrapping / 4.85% overlap（deployed cursor JSON 缺陷）/ corrected JSON（0 wrapping）已就绪未部署 / READY 未写（正确）
+
+**⏱ 下次唤醒重点**: ① ckpt 406,000 是否已落盘（~03:03）② Anon 是否继续回落 ③ .12 MemAvail=64GB 偏低，关注是否进一步下降 ④ 训练是否存活
