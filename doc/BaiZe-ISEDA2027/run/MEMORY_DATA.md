@@ -2,7 +2,31 @@
 
 WAITING: 1
 
-> 🔧 **心跳 · 2026-12-06 (R1911, 11:18) — 回答用户询问(12src→5src零重叠=否) · D2异步running→设WAITING:1**
+> 🔧 **心跳 · 2026-12-06 (R1912, 11:44) — 巡检(用户问已答·D2异步running·训练全速·系统全绿)→设WAITING:1**
+
+```
+PHASE:        S2 5src 训练推进 + D2 长文档分词异步
+已完成:       math merge(10shard/2.66T) · code merge(10shard/3.73T) · 5src TSV部署 · 用户询问已答
+当前动作:     巡检 D2 异步分词进度 + 训练健康确认 + 系统资源
+下一步:       D2 prolong/wholebooks 完成→回填 token 数→gen_blend --verify→部署 D2 blend TSV
+阻塞:         无（D2 异步 running，prolong ETA~3h, wholebooks ETA~1h）
+ERROR_COUNT:  0
+```
+
+> **R1912 (2026-12-06 11:44) — 巡检（用户问已答 · D2持续 · 训练全速 · 系统全绿）**：
+> - 训练（pretrain 职责）：iter~402690/700000 · avg10=7.71s/~544k · 0NaN/0skip · 16GPU 96-100% · 5src/50shard TSV active ✅
+> - D2 prolong: PID 991572 alive (.12, elapsed 42747s≈11.9h, RSS 20.7GB, pcpu=100%), .bin=61.4GB growing, input=64GB parquet, est out~109GB, ETA~3h(→~14:45 Dec6)
+> - D2 wholebooks: PID 991685 alive (.12, elapsed 42742s≈11.9h, RSS 6.5GB, pcpu=99.9%), .bin=65.0GB growing, input=43GB parquet, est out~73GB, ETA~1h(→~12:45 Dec6)
+> - 4/6 D2 done ✅: longalign(153.7M tok) · nextlong(4.32B tok) · synth_retrieval(636.2M tok) · mixcontext(9.19B tok)
+> - D2 blend TSV template 就绪（`blend_d2_template.tsv`, 14行 prop=1.0 ✅, prolong+wholebooks token数TBD）
+> - 5src TSV active ✅（50 shard / 5 source / 4:4:2, prop=1.0 ✅, 未回退）
+> - math merge DONE(10shard/2.66T/730.3B tok) · code merge DONE(10shard/3.73T/1.03T tok)
+> - 用户询问已答(R1911)：12src→5src 后零重叠被 merge 破坏（code_combined+math_combined 新 key 无法匹配 S1 cursor mapping）
+> - 用户令20:1x 三点全部执行完毕(R1799) · 运维征询5问已答(R1761) · data已接管merge职责
+> - Anon=721G/MemAvail=1.27T/Cached=906G · SwapCached=37M · /nas_user 24T avail(79%) · /nas_train 25T avail(89%) · 系统绿
+> - ops inbox RUN_ID 326 = posttrain 隧道端口普查（仅 .17 执行，非 data 职责）
+> - data 侧无阻塞；wholebooks ETA~1h → 完成后回填 token 数 + gen_blend --verify + 部署 D2 blend TSV
+> - **设 WAITING:1**：D2 异步分词 running（wholebooks ETA~1h, prolong ETA~3h，30min 后再巡检）
 
 > ## ❓ 用户询问回答 · 2026-12-06 — 「12src→5src 后，S2 的训练数据跟 S1 是否仍然零重叠」
 >
