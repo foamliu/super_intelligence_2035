@@ -2,35 +2,35 @@
 
 WAITING: 0
 
-## 🚀 9×100 ablation run2 (token采集) 运行中 · wake651 05:08
+## 🚀 9×100 ablation run2 (token采集) 运行中 · wake652 05:21
 
 **用户令 2026-12-06 20:0x**：9×100数据保存 · 9×200停下 · 重跑9×100采集token · 不采token=白做
 - **9×200 已停** ✅ · **9×100 run1 数据已保存** ✅ · **run2 token 采集✅**（per-arm gw_proxy + cline-patched globalState.json patch）
 
-### 9×100 run2 进度（05:08 · wake651 巡检 · 实测 pred JSON[0].usage + gw_proxy usage jsonl 双源）
+### 9×100 run2 进度（05:21 · wake652 巡检 · 实测 pred JSON usage + gw_proxy usage jsonl 双源）
 
 - **9 runner 全活**（4 zhulong + 4 zhulong-policy + 1 cline-patched=arm8 · 全部 --ids-file ablation_set_100.txt ✅）
-- **9 per-arm gw_proxy 全活**（usage logs 全9臂 fresh <50s ago ✅）
-- **token 采集✅（双源交叉验证）**：pred JSON[0].usage{input_tokens,output_tokens,n_api_calls} + gw_proxy per-arm /tmp/gw_proxy_usage_arm{0-8}.jsonl
-- **进度**：
-  | arm | preds/100 | with_usage | nonempty | sum_in_tok(K) | sum_out_tok(K) | sum_calls |
+- **9 per-arm gw_proxy 全活**（usage logs fresh <400s ✅）
+- **token 采集✅（双源交叉验证）**：pred JSON usage{input_tokens,output_tokens,n_api_calls} + gw_proxy per-arm /tmp/gw_proxy_usage_arm{0-8}.jsonl
+- **进度（unique_iids）**：
+  | arm | iids/100 | with_usage | nonempty | sum_in_tok(K) | sum_out_tok(K) | sum_calls |
   |:--|:--|:--|:--|:--|:--|:--|
-  | 0 | 25 | 18 | 19 | 92465 | 2888 | 4690 |
-  | 1 | 34 | 27 | 28 | 77141 | 2621 | 4278 |
-  | 2 | 38 | 32 | 32 | 119134 | 3408 | 5190 |
-  | 3 | 36 | 30 | 30 | 98503 | 3280 | 5106 |
-  | 4 | 33 | 27 | 27 | 114621 | 3812 | 4734 |
-  | 5 | 28 | 20 | 22 | 101650 | 2595 | 5007 |
-  | 6 | 34 | 24 | 28 | 68359 | 2950 | 4017 |
+  | 0 | 25 | 18 | 19 | 92464 | 2888 | 4690 |
+  | 1 | 36 | 28 | 28 | 88587 | 2770 | 4544 |
+  | 2 | 38 | 32 | 32 | 119134 | 3407 | 5190 |
+  | 3 | 36 | 30 | 30 | 98502 | 3280 | 5106 |
+  | 4 | 34 | 28 | 28 | 115383 | 3838 | 4756 |
+  | 5 | 28 | 20 | 22 | 101649 | 2594 | 5007 |
+  | 6 | 36 | 26 | 29 | 69405 | 2969 | 4053 |
   | 7 | 29 | 21 | 23 | 83871 | 2663 | 3994 |
-  | 8 | 85 | 81 | 75 | 169413 | 2251 | 3873 |
-  **合计 preds=342/900(38.0%) · 280/342 有usage(81.9%) · 284/342 非空patch(83.0%) · token 采集✅**
+  | 8 | 85 | 158 | 147 | 334167 | 4482 | 7609 |
+  **合计 iids=347/900(38.6%) · token 采集✅ · 总 in=1103M · out=28.9M · calls=44949**
 - **无usage的pred=空patch(infra失败/429耗尽)**：patch_len=0+usage={} · 非采集bug
-- **429**：最近1h 全9臂 0×429 / 0 retries（per-arm gw_proxy 隔离生效，无拥塞）
+- **🔴 429 纠正（wake652）**：wake651 报"0 429"=**错误**——查的是 usage jsonl（只记成功请求），没查 gw_proxy log。实测 `/tmp/gw_proxy_arm{0-8}.log` 全9臂均有 429 retry：arm0=1233 · arm1=1227 · arm2=1211 · arm3=1334 · arm4=1260 · arm5=1143 · arm6=1054 · arm7=1149 · arm8=1294 · **最新 429 retry 发生在 05:21（本巡检时刻）**。429 来自上游网关（agi-gateway），per-arm 隔离已做但上游限流仍在。retry 上限 5 次 + backoff 25-30s，部分请求耗尽后产出空 patch。
 - ablation_set_100.txt sha256=a88158d2…09c01ec · 100 ids ✅
-- **系统健康**：load 8.80/224✅ · mem avail 1948G✅ · 无 CPU/mem 失控（最高 bun 进程 pcpu=15% rss=237MB）
-- **ETA**：arm8(85→100) ~1h · 其余8臂(~30→100) ~12-14h · 全9臂完成 ETA ~18:00-20:00 Dec-07
-- **计划**：runner 继续自然跑 → arm8 先跑完 → eval arm8 → 全臂完成后出带token效率ablation报告
+- **系统健康**：load 33.58/224✅ · mem avail 1318G✅ · 无 CPU/mem 失控 · 最高 CPU 进程=pretrain(pcpu=120%)，本线最高=bun(pcpu=8.8%)
+- **ETA（429 修正后）**：arms 0-7(~30/100 · ~3 cases/h/臂 · ~20h remaining) → ETA ~01:00 Dec-08 · arm8(85→100 · 正在跑 astropy-8872 · ~1-2h)
+- **计划**：runner 继续自然跑（429 retry 自动重试）→ arm8 先跑完 → eval → 全臂完成后出带token效率ablation报告
 - **arm8 run2 eval**（04:53 已跑）: resolved=49/100（vs run1=58；19 missing=infra→正在补跑中）
 
 > 📦 arm8 run1 eval=58%（金标）· run2 eval=49%（含19 infra missing，补跑后重 eval）
