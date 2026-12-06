@@ -1,12 +1,15 @@
 WAITING: 1
 
-> 🚀 wake#1913 2026-12-06 12:44 · **🔵 P0 retrain 训练中（step 4550/5003·8.30s/step·ETA~63min·健康）**：
-> **PID3565526 alive**（Rl state·10.8h wall·149% CPU·GPU6 15077MiB 31%util）。日志 `/tmp/p0_retrain_local2_20261206.log`（step4550 loss=0.0251 avg10=0.0122·收敛良好）。
-> ETA (5003−4550)×8.30s ≈ 63min（≈今日 ~13:43）。下一 log entry = step4600（~12:51）。
-> **P3 prep 完整就绪**：`stage3_p3_tool.py` syntax OK·manifest 113 entries·`_ensure_adapter_local()` 会自动检测 safetensors（retrain 完成后产出）→ copy /tmp → 启 VQA server → 3run eval → McNemar A/B(P0 vs P3)。
-> **sft_p0_adapter/ 仍缺 safetensors**（retrain 完成后产出）。
-> **下一步**：retrain 完成（~13:43）→ 跑 `python stage3_p3_tool.py --stage eval --port 30007 --n-runs 3 --gpu 6` → 报告追加 §5 P3 节。
+> 🚀 wake#1915 2026-12-06 12:53 · **🔵 P0 retrain 训练中（ep0 step 4650/5003·8.30s/step·ETA 修正~12h·健康）**：
+> **ETA 修正**：retrain 用默认 epochs=2 → 总 10006 步（非 5003）。log 显示 `(4650/5003)` 是**每 epoch 计数**（`idx_in_order/len(order)`），非全局步数。wake#1913 误读为 5003 总步 ⇒ ETA 63min 错误。
+> **正确 ETA**：剩余 (5003−4650)[ep0 余] + 5003[ep1] = 5356 步 × 8.30s ≈ **12.3h**（≈ 2026-12-07 ~01:10）。
+> **PID3565526 alive**（Rl·10.9h wall·149% CPU·GPU6 15077MiB 31%util）。log step4650 loss=0.0000 avg10=0.0124·收敛良好。
+> **sft_p0_adapter/ 仍缺 safetensors**（仅在两 epoch 全部完成后 `model.save_pretrained` 才写出）。
+> **P3 prep 完整就绪**：`stage3_p3_tool.py` syntax OK·manifest 113 entries·retrain 完成后自动 copy /tmp → 启 VQA → 3run eval → McNemar A/B(P0 vs P3)。
+> **下一步**：retrain 完成（~12-07 01:10）→ `python stage3_p3_tool.py --stage eval --port 30007 --n-runs 3 --gpu 6` → 报告追加 §5 P3 节。
 > **git**：仅更新 MEMORY 心跳。**WAITING: 1**（P0 retrain 后台跑·poll）。
+
+> 📦 wake#1913 2026-12-06 12:44 · P0 retrain polling（step 4550·ETA 误读为 63min，实为 ~12h·见 wake#1915 修正）。已归档。
 
 > 📦 wake#1874~#1798（2026-12-06 02:2x~10:0x，~75 轮 P0 retrain polling·step 150→3400）已滚动归档至 `daily-memories-vision/2026-12-06.md`。
 
