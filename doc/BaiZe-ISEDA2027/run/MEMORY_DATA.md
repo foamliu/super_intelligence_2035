@@ -27,30 +27,31 @@ WAITING: 0
 >
 > **pretrain 需做的**：① **不要改 s1.env 的 BLEND_CURSOR_OFFSETS_JSON**（pretrain 之前回退为 9src，已由 data 修复为 120shard）② 从 iter_0404000 resume（**唯一恢复点**，2026-12-06 夜间令更正：原 iter_350000 作废） ③ runtime canary：`[blend-hot-switch]` 日志应显示 100 行 per-shard offset（120 entries 中 100 shared 有非零 offset，20 new offset=0 跳过）/ step≤7.4s / 0 OOM / 0 NaN ④ canary 通过后 data 写 outbox READY 行
 
-> 🔧 **心跳 · 2026-12-06 (R1920, 22:4x) — 夜间作业令执行：canary offset 证据已落盘·52 分片 wrapping 违规·新源排除方案已准备·iter_350000→404000 更正·WAITING:0**
+> 🔧 **心跳 · 2026-12-06 (R1921, 23:0x) — 夜间监控续跑：训练 7 步完成·step 均值 7.86s>7.4s·52 wrapping→4.85% overlap·canary 7/200·READY 未写·WAITING:0**
 >
-> **本轮进展（夜间令 6 项）**：
-> 1. ✅ Canary offset 证据 → `reports/s2_runtime_offset_evidence_r1.json`（100 非零 offset 确认，首行 line 3036）
->    - ⚠️ **52 个 shared shard wrapping**（offset+samples>ds_size）：math_l3 全部 10 片、ufw_l1_en_hq 全部 16 片、ufw_zh 全部 4 片、en_v1_4 s014、code 部分片
->    - 根因：cursor JSON offset 基于文档数，shim ds_size 是 GPTDataset 样本数（打包后），单位不匹配
->    - 训练已加载 ckpt iter_0404000 但 **0 iterations completed**（仍在初始化）
-> 2. ✅ 新源排除方案 → `data/blendswitch/new_src_exclusion_20261206/`（脚本+清单+哈希，0 大二进制）
->    - stackv3_filt: 328.5M seqs vs 14.1M need (2331%), no_wrap ✅, 排除量=0（跨源不匹配）
->    - math_new_combined: 398.2M seqs vs 10.2M need (3922%), no_wrap ✅, 排除量=0
->    - S1 消费 doc-ids: code 域 11.47M、math 域 4.50M（≈夜间令预计 4.6M）
+> **本轮进展（夜间令监控续跑）**：
+> 1. ✅ Canary offset 证据已更新 → `reports/s2_runtime_offset_evidence_r1.json`（含运行时 step 数据）
+>    - 训练已起跑：7 步完成（iter 404007），step times: 11.35/7.85/7.92/8.27/7.64/7.74/7.77s
+>    - 排除 warmup 后均值 **7.86s**（高于 7.4s 目标，需更多步确认是否 warmup 效应）
+>    - 0 NaN, 0 OOM（27 条 NCCL NVLS 警告为已知非致命）
+>    - 52 wrapping 分片 → **~4.85% S1-S2 overlap**（4.34M samples / 89.6M total）
+>    - 最严重域: math_l1 31.1% > math_l3 24.6% > ufw_l1_en_hq 12.9%
+> 2. ✅ 新源排除方案已完成（上轮 R1920），未改动
 > 3. ✅ 未改 s1.env / cursor_offsets / shuffle_index / 任何训练文件
-> 4. ❌ READY 行未写（canary 未完成 + 52 wrapping 违规）
-> 5. ✅ iter_350000→iter_0404000 更正（MEMORY 3 处 + outbox 1 处）
-> 6. ✅ 夜间摘要 → `reports/nightly_summary_20261206.md`
+> 4. ❌ READY 行未写（canary 7/200 未完成 + 52 wrapping 违规 + step>7.4s）
+> 5. ✅ iter_350000→404000 更正已完成（上轮）
+> 6. ✅ 夜间摘要已更新 → `reports/nightly_summary_20261206.md`（含运行时 step 数据 + overlap 量化）
 >
-> **⚠️ 次日 P0**：解决 52 分片 wrapping 问题（重算 offset 用 GPTDataset 样本数而非文档数），否则零重叠未达成。
+> **⚠️ 次日 P0**：
+> - ① 解决 52 分片 wrapping（重算 offset 用 GPTDataset 样本数而非文档数），否则零重叠未达成
+> - ② 确认 step time 是否稳定 >7.4s（当前 7 步均值 7.86s，需 200 步确认）
 
 ```
-PHASE:        夜间作业令执行完毕 · canary 证据落盘 · 52 wrapping 违规待修 · 等次日处理
-已完成:       canary offset 证据 ✅ · 新源排除方案(脚本+清单+哈希) ✅ · iter 更正 ✅ · 夜间摘要 ✅
-当前动作:     本轮交付完毕，等次日 08:30 到岗处理 wrapping 问题
-下一步:       P0 修复 52 分片 wrapping（重算 offset 单位）→ 重启 canary → 0 wrapping + 200 步通过 → 写 READY
-阻塞:         52 shared shard wrapping（offset+samples>ds_size），零重叠未达成
+PHASE:        夜间监控续跑 · 训练 7 步完成 · 52 wrapping→4.85% overlap · canary 7/200 · 等次日处理
+已完成:       canary offset 证据(含运行时 step 数据) ✅ · 新源排除方案 ✅ · iter 更正 ✅ · 夜间摘要(已更新) ✅
+当前动作:     训练在跑(7/200 步)，本轮监控更新完毕
+下一步:       P0 修复 52 分片 wrapping（重算 offset 单位）→ 确认 step≤7.4s → 200 步 canary → 0 wrapping → 写 READY
+阻塞:         52 shared shard wrapping（offset+samples>ds_size），~4.85% S1-S2 overlap，零重叠未达成
 ERROR_COUNT:  0
 ```
 >

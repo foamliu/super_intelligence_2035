@@ -1,6 +1,6 @@
 # 夜间摘要 · 2026-12-06 22:0x → 12-07 08:00
 
-**生成时间**: 2026-12-06 ~22:40
+**生成时间**: 2026-12-06 ~22:40（更新: 23:05 — 训练已起跑 7 步）
 **值班线**: data
 **机器**: 10.239.2.12
 
@@ -8,7 +8,7 @@
 
 ## 1. Canary 证据（只读监控）
 
-**训练状态**: pretrain loop 已启动训练（.12 rank0 + .29 rank1），从 `iter_0404000` resume。Checkpoint 加载成功（`successfully loaded checkpoint ... at iteration 404000`）。**但尚未产出任何训练 iteration**（仍在初始化/数据集构建阶段）。
+**训练状态**: pretrain loop 已启动训练（.12 rank0 + .29 rank1），从 `iter_0404000` resume。Checkpoint 加载成功。**训练已起跑 7 步**（iter 404007），step times: 11.35s (warmup) → 7.85, 7.92, 8.27, 7.64, 7.74, 7.77s（排除 warmup 后均值 7.86s，**高于 7.4s 目标**）。0 NaN, 0 OOM（27 条 NCCL NVLS 警告为已知非致命）。
 
 **Offset 生效证据**: ✅ 已落 `reports/s2_runtime_offset_evidence_r1.json`
 - 日志文件: `/tmp/baize_s1_baize2b_master.log`
@@ -26,11 +26,15 @@
 
 | 源 | wrapping 分片数 | 每分片 deficit | 说明 |
 |:--|:--|:--|:--|
-| math_l3 | 10/16 | ~62K samples/shard | 全部 wrap，总 deficit ~618K |
-| ufw_l1_en_hq | 16/16 | 29K–133K samples/shard | 全部 wrap |
-| ufw_zh | 4/4 | ~71K samples/shard | 全部 wrap |
+| math_l3 | 14/16 | ~62K samples/shard | 大部分 wrap，总 deficit ~810K |
+| math_l1 | 16/16 | 95K–218K samples/shard | 全部 wrap，总 deficit ~2.5M |
+| ufw_l1_en_hq | 16/16 | 29K–133K samples/shard | 全部 wrap，总 deficit ~691K |
+| ufw_zh | 4/4 | ~71K samples/shard | 全部 wrap，总 deficit ~286K |
 | en_v1_4 | 1/16 (s014) | 24K samples | 部分 wrap |
-| code_l2 | ~21/16? | varies | 需进一步核查 |
+| code_l3 | 1/16 (s015) | 26K samples | 部分 wrap |
+
+**总重叠量**: ~4.34M samples / 89.6M total = **4.85% S1-S2 overlap**（零重叠未达成）。
+最严重域: math_l1 (31.1%) > math_l3 (24.6%) > ufw_l1_en_hq (12.9%) > ufw_zh (8.0%) > code_l3 (4.7%) > en_v1_4 (0.6%)。
 
 **根因分析**：cursor JSON 的 `per_shard_offset` 基于文档数（`.idx` seq_count），但 shim 运行时的 `ds_size` 是 GPTDataset 打包后的样本数（seq_length=16384 打包后远小于文档数）。两者单位不匹配导致 offset 占比过高，剩余容量不足以满足 S2 需求。
 
@@ -63,8 +67,9 @@
 ## 3. READY 行状态
 
 **未写入**。原因:
-1. 训练尚未完成 200 步 canary（0 iterations completed）
-2. **52 个分片 wrapping 违规**（零重叠未达成，不满足 "0 违规" 要求）
+1. 训练仅完成 7/200 步 canary（未达标）
+2. **52 个分片 wrapping 违规**（零重叠未达成，~4.85% overlap，不满足 "0 违规" 要求）
+3. Step time 均值 7.86s > 7.4s 目标（需观察更多步确认是否为 warmup 效应）
 
 ---
 
