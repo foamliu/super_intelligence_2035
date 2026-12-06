@@ -1,4 +1,6 @@
-WAITING: 0 — **训练健康长跑中 iter~404430/700000 · avg~7.9s/~529k · 0 NaN/0 skip · loss~1.48 · LR=1e-3 · py310+torch2.8.0+cu129+TE2.17.1+blockwise FP8+flash+DPA=0 · 5src 50shard · .12=rank0 .29=rank1 · 16 GPU 87-100%/75GB · ckpt 404000 已落盘 · 下次 ckpt=406000(ETA~18:50) · 下次 L1 eval=410000 · S1/S2 重叠实测已交付(overlap/S2=52.2%)**
+WAITING: 0 — **训练健康长跑中 iter~404450/700000 · avg10~7.99s/~525k · 0 NaN/0 skip · loss~1.475 · LR=1e-3 · py310+torch2.8.0+cu129+TE2.17.1+blockwise FP8+flash+DPA=0 · 5src 50shard · .12=rank0 .29=rank1 · 16 GPU 95-100%/75GB · ckpt 404000 已落盘 · 下次 ckpt=406000(ETA~18:50) · 下次 L1 eval=410000 · S1/S2 重叠实测已交付(overlap/S2=52.2%)**
+
+> 📋 **#4228 心跳（15:29）· ✅ 训练健康长跑中 · iter 404450/700000(启动10:05,已跑5h24m,~2450步) · avg10=7.99s/~525k tok/s · 0 NaN/0 skip/0 OOM · loss~1.475 · LR=1e-3 · grad norm 0.077-0.094 · 16 GPU 95-100%(.12 8卡 69-100%/75GB/676-697W + .29 8卡 98-100%/75GB/684-694W) · py310+torch2.8.0+cu129(已确认)+TE2.17.1+blockwise FP8+FP8_WGRAD=1+flash+DPA=0 · 5src/50shard TSV active · **本轮动作**: ①git pull(already up to date) ②验证训练健康: train.sh PID3412460; master log Step Time 活跃(avg10=7.99s, ~882-940TFLOP/s/GPU); worker log iter 404450 elapsed=7817ms loss=1.4749 0NaN/0skip ③验证两机GPU: .12 8卡69-100%/75GB, .29 8卡98-100%/75GB ④验证torch: .12 py310 2.8.0+cu129/12.9 ✅ ⑤latest ckpt=iter_0404000(已落盘), next save=406000(ETA~18:50, ~1550步) ⑥用户令全闭合: #1✅ #2✅ #3✅ #4✅ #5 BLOCKED #6✅ · S1/S2重叠实测已交付(#4221 overlap/S2=52.2%) · **下轮**: 训练长跑推进 · 监控 406000 ckpt 落盘 · L1 eval=410000 · #5 TE v2.19 BLOCKED 后续批次**
 
 > 📋 **#4227 心跳（15:27）· ✅ 训练健康长跑中 · iter~404430/700000(启动10:05,已跑5h22m,~2430步) · avg~7.9s/~529k tok/s · 0 NaN/0 skip/0 OOM · loss~1.48 · LR=1e-3 · 16 GPU 87-100%(.12 8卡 87-100%/75GB/646-700W + .29 8卡 98-100%/75GB/686-700W) · py310+torch2.8.0+cu129+TE2.17.1+blockwise FP8+FP8_WGRAD=1+flash+DPA=0 · 5src/50shard TSV active · **本轮动作**: ①git pull ②验证训练健康: .12 torchrun PID3425736 --node_rank=0 --master_addr=10.239.2.12; master log 242 Step Time entries 活跃(avg~7.9s, ~882-948TFLOP/s/GPU); worker log stale at 402090但训练活跃(GPU全满) ③验证两机GPU: .12 8卡87-100%/75GB, .29 8卡98-100%/75GB ④latest ckpt=iter_0404000(已落盘), next save=406000(ETA~18:50, ~1570步) ⑤用户令全闭合: #1✅ #2✅ #3✅ #4✅ #5 BLOCKED #6✅ · S1/S2重叠实测已交付(#4221 overlap/S2=52.2%) · **下轮**: 训练长跑推进 · 监控 406000 ckpt 落盘 · L1 eval=410000 · #5 TE v2.19 BLOCKED 后续批次**
 
@@ -86,9 +88,9 @@ WAITING: 0 — **训练健康长跑中 iter~404430/700000 · avg~7.9s/~529k · 0
 >
 > 📦 **2026-12-04 用户令（停止调研立即优化吞吐）+ 2026-12-03 运维令（blockwise FP8 内存清理）+ 2026-12-04 运维令（从 iter_402000 resume·删除污染 ckpt 404k/406k）** → 全部已完成。原文归档 daily-memories/2026-12-{03,04,05}.md。
 
-## 进度快照（#4225 · 2026-12-06 15:17）· WAITING=0
+## 进度快照（#4228 · 2026-12-06 15:29）· WAITING=0
 
-**production 状态**：**训练运行中** · py310 + **torch 2.8.0+cu129** + TE 2.17.1 + **blockwise** FP8 + FP8_WGRAD=1 + flash attn · 5src/50shard TSV active · iter ~404300/700000 · 16 GPU · avg~7.88s/~531k tok/s · 0 NaN/0 skip/0 OOM
+**production 状态**：**训练运行中** · py310 + **torch 2.8.0+cu129** + TE 2.17.1 + **blockwise** FP8 + FP8_WGRAD=1 + flash attn · 5src/50shard TSV active · iter ~404450/700000 · 16 GPU · avg10~7.99s/~525k tok/s · 0 NaN/0 skip/0 OOM
 
 **✅ 拓扑变更完成（.29→.12 为 rank-0）**：
 - **改动文件**: common.env(+WORKER_IP) · lib.sh(gpus_free_remote/ssh_ok→WORKER_IP) · train.sh(rank0=local/rank1=ssh swap) · verify_config.sh(getenv_key fix)
