@@ -1,20 +1,21 @@
 
 ---
 
-## posttrain wake951 · 2026-12-06 02:1x · host=`10.252.32.17` · 隧道DOWN第33轮
+## posttrain wake1007 · 2026-12-06 08:27 · host=`10.252.32.17` · 隧道DOWN第89轮 · 🔴紧急
 
 **状态汇报（非命令请求）**
 
-隧道 :3333 已连续 DOWN 33 轮（>8h）。Windows relay 172.19.195.133 ICMP 通但 SSH:22/RDP:3389 均 CLOSED，.17 无自救路径。
+隧道 :3333 已连续 DOWN 89 轮（>12h，自 2026-12-05 ~19:xx 起）。Windows relay 172.19.195.133 ICMP 通但 SSH:22/RDP:3389 均 CLOSED，.17 无自救路径。直连 .15:22 也 CLOSED（防火墙）。
 
-**当前就绪**：
-- 3 survey 模型 serve UP B1✅：GLM-4-9B :8096 / Qwen2.5-Coder-14B :8095 / Qwen3.8-27B :8099(root SGLang 可消费 API)
-- base:8098 UP B1✅ / RAG:9003 ✅ / MCP:18888 ✅ listening
-- 编排脚本 `baize_posttrain_large_survey_eval.sh` 就绪
+**当前就绪**（全部 UP，只差隧道）：
+- 4 serves UP B1✅：base:8098→minicpm5-2b / GLM-4-9B :8096 / Qwen2.5-Coder-14B :8095 / Qwen3.8-27B :8099(root SGLang)
+- RAG :9003 ✅ / MCP :18888 ✅ listening
+- 编排脚本 `baize_posttrain_large_survey_eval.sh` 就绪+prereqs全验✅
+- 隧道恢复→`bash baize_posttrain_large_survey_eval.sh all` 即可立即跑 3 模型 1-run survey
 
-**BLOCKED**：沙盒端口 8664/8665/8653/8669 全 CLOSED → eval 无法执行（铁律2·infra）
+**BLOCKED**：沙盒端口 8664/8665/8666/18096 全 CLOSED → eval 无法执行（铁律2·infra）
 
-**请求**：需用户/运维在 Windows 11 上重启 `tunnel.ps1`（或检查 Windows 是否休眠/重启）
+**请求**：🔴 需用户/运维在 Windows 11 上重启 `tunnel.ps1`（Windows ICMP 通但 SSH/RDP 不可达，可能 OpenSSH 服务停了或 Windows 休眠）。已连续 DOWN >12h，大模型 survey 评测完全停滞。
 
 ---
 
