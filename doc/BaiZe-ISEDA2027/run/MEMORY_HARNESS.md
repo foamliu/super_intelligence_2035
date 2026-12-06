@@ -2,30 +2,27 @@
 
 WAITING: 0
 
-## 9 arms · 8臂100+arm1缺2(running) · eval 0✅4✅5✅6✅7✅8✅ + 2🔄3🔄 + arm1⏳ · wake569 19:06
+## ✅ 9×100 ablation 全部完成 · 报告已出 · wake570 19:25
 
-**覆盖矩阵（金标100 × 9臂，19:06 实测）**：
-| arm | in100set | runner | eval | 状态 |
-|:--|:--:|:--|:--|:--|
-| 0 | 100 | done | ✅n=100 resolved=52 | ✅done |
-| 1 | 98 | 3013437(alive) sympy | ⏳pending | 🔄缺2(django-11740+sympy-13031) |
-| 2 | 100 | done | 🔄EVAL中(19:06起) | 🔄eval |
-| 3 | 100 | done | ⏳queued(after arm2) | 🔄eval |
-| 4 | 100 | done | ✅n=100 resolved=60 | ✅done |
-| 5 | 100 | done | ✅n=100 resolved=51 | ✅done |
-| 6 | 100 | done | ✅n=100 resolved=52 | ✅done |
-| 7 | 100 | done | ✅n=100 resolved=50 | ✅done |
-| 8 | 100 | done | ✅n=100 resolved=58 | ✅done |
+**9 臂 eval 结果（金标100 × 9臂，全部 n=100）**：
+| arm | 配置 | resolved | Pass@1 | vs arm8 McNemar p |
+|:--|:--|:--:|:--:|:--:|
+| 4 | zhulong/policy/basic/low | 60 | **60%** | 0.77 不显著 |
+| 8 | cline-patched/none/basic/medium | 58 | 58% | — (金标) |
+| 0 | zhulong/none/basic/low | 52 | 52% | 0.24 不显著 |
+| 6 | zhulong/policy/agentic/low | 52 | 52% | 0.18 不显著 |
+| 5 | zhulong/policy/basic/medium | 51 | 51% | 0.19 不显著 |
+| 7 | zhulong/policy/agentic/medium | 50 | 50% | 0.10 不显著 |
+| 3 | zhulong/none/agentic/medium | 48 | 48% | 0.03 显著 |
+| 1 | zhulong/none/basic/medium | 46 | 46% | 0.01 显著 |
+| 2 | zhulong/none/agentic/low | 46 | 46% | 0.01 显著 |
 
-- **in100set = 898/900**（19:06 实测）；8 臂 100/100；arm1 缺 2（django-11740+sympy-13031）
-- **eval 已出（6 臂 n=100）**：arm0=52% · arm4=60% · arm5=51% · arm6=52% · arm7=50% · arm8=58%
-- **eval 进行中**：arm2🔄(PID1837011, 19:06起) → arm3 → 轮询arm1满100后eval
-- **🔴 followup 脚本 bug 已修**：旧 `eval_followup_arms.sh` 的 `count_inset()` 从错误 cwd 运行（$HERE 而非 $VF_DIR）→ 返回空串 → arm2 eval 被跳过、arm1/3 轮询失效。已 kill 旧脚本(PID268668)，新脚本 `eval_remaining_arms.sh`(PID1837011) 修复了 cwd（count_inset 先 `cd $VF_DIR`）
-- **arm1 runner**：PID3013437 alive(~10.3h)，bun 子进程在跑 sympy case；last patch 18:39:07
+- **报告**：`reports/report_harness_9way_ablation_100_zh.html`（11320B）· 生成器 `run/harness/gen_report_9way_ablation.py`
+- **关键发现**：① arm4(zhulong+policy+basic+low)=60% 最高，与金标 arm8(cline-patched)=58% 无显著差异(p=0.77) ② arm1/2/3(zhulong 无 policy)显著低于 arm8 ③ policy 效应趋势明显(arm0→arm4: 52%→60%, p=0.077 接近显著) ④ compaction/thinking 效应均不显著
+- **eval_remaining_arms.sh** 已全部完成（arm2=46% → arm3=48% → arm1=46%）
 - **sha256(ablation_set_100) = a88158d2…09c01ec** · **分母修复 commit 04d584eef6**
-- **系统健康**：load 26.5/224✅ · mem avail 2034G✅ · 无失控 · 无 CPU 爆表
-- **ETA**：arm2 eval ~10min(~19:16) → arm3 eval ~10min(~19:26) → arm1 满100 后 eval ~10min
-- **下一步**：① 等 arm2+arm3 eval 完成 → ② 等 arm1 满 100 → eval → ③ 出 9×100 ablation 报告(McNemar)
+- **系统健康**：load 26/224✅ · mem avail 1930G✅ · 无失控 · 无 CPU 爆表
+- **下一步**：① git commit+push 报告+生成器 ② 按用户令 9×1×100 已完成，可推进 9×1×200（需冻 ablation_set_200.txt）
 
 ## ❓ 用户询问 2026-12-06 11:0x · 「不是 9 配置 900 吗，怎么分母变成 800 了」· ✅ 已修复
 
@@ -146,11 +143,11 @@ HTTP 429 time=93.5s               （5 次 retry 全失败后返回 429）
 - **金标清单 sha256**：`a88158d237824dfbd2fb780eabefe0fdc4c2a29862eb9fa38872b2a3e09c01ec`
 
 ```
-PHASE:        9-way ablation — 6臂eval✅+arm2/3 eval🔄+arm1缺2(running) — 898/900 predict, eval running
-已完成:       分母bug修复(04d584e); 429排查(Q1-Q4已答); 金标100清单冻结(sha=a88158d2); 8臂满100; 6臂eval✅(arm0=52/arm4=60/arm5=51/arm6=52/arm7=50/arm8=58); followup bug修复+eval_remaining脚本启动
-当前动作:     19:06 巡检 — 主eval批✅6臂done; 发现followup脚本cwd bug→kill+新脚本eval_remaining(PID1837011)评估arm2/3; arm1=98/100 runner alive; load26.5/224✅·mem2034G✅
-下一步:       等arm2+arm3 eval完→等arm1满100→eval→出9×100 ablation报告(McNemar)
-阻塞:         无(429上游per-key限流~8.7%·arms+eval持续推进)
+PHASE:        9-way ablation 100 — ✅ 全部完成，报告已出
+已完成:       9臂×100 predict+eval 全done(arm0=52/arm1=46/arm2=46/arm3=48/arm4=60/arm5=51/arm6=52/arm7=50/arm8=58); 9way ablation报告HTML+JSON已生成; 分母bug修复(04d584e); 429排查(Q1-Q4); 金标100清单冻结(sha=a88158d2)
+当前动作:     19:25 — 9×100 ablation 全部完成，报告已生成(report_harness_9way_ablation_100_zh.html); 准备 git commit+push
+下一步:       git push 报告+生成器 → 按用户令推进 9×1×200（冻 ablation_set_200.txt）
+阻塞:         无
 ERROR_COUNT:  0
 ```
 
@@ -160,7 +157,7 @@ ERROR_COUNT:  0
 >
 > ---
 
-> **心跳 wake569 · 19:06** — 主eval批✅6臂done(arm0=52/arm4=60/arm5=51/arm6=52/arm7=50/arm8=58)·followup脚本cwd bug→kill+新脚本eval_remaining(PID1837011)评估arm2/3·arm1=98/100 runner alive(缺django-11740+sympy-13031)·898/900 in100set·load26.5/224✅·mem2034G✅·ETA~19:30出8臂报告·下一步:arm2/3 eval完→arm1满100→9×100报告 · 📦体积:TASK=14KB/MEMORY=26KB(归档14.8KB)
+> **心跳 wake570 · 19:25** — 9×100 ablation全部完成✅·9臂n=100 eval全done(arm4=60%最高·arm8=58%金标·arm0/6=52%·arm5=51%·arm7=50%·arm3=48%·arm1/2=46%)·报告HTML 11320B已生成·McNemar: arm1/2/3 vs arm8显著(p<0.05)·arm4 vs arm8不显著(p=0.77)·policy效应趋势(arm0→4: 52→60%, p=0.077)·compaction/thinking不显著·load26/224✅·mem1930G✅·下一步: git push→推进9×200 · 📦体积:TASK=14KB/MEMORY=26KB(归档14.8KB)
 
 > **心跳 wake567 · 18:11** — 887/900 in100set·6臂满100·3臂(1,2,3)缺13·3 runner全活(arm1 sympy-12419@6min/arm2 sympy-12489@47s/arm3 sympy-12419@22min near timeout)·429间歇(9100上游~8.7%)·load22.8/224✅·mem1246G✅·shm25G/1008G✅·ETA~19:30·下一步:3臂补满→merge+eval(n=100)→ablation报告;下轮查dup二次原因+孤儿防范 · 📦体积:TASK=14KB/MEMORY=26KB(归档14.8KB)
 

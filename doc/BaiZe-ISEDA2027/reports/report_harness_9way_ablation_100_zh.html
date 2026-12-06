@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>9-way 消融实验报告（固定 100 清单）</title>
+<style>
+body { font-family: -apple-system, "Segoe UI", Roboto, "Noto Sans SC", sans-serif;
+       max-width: 1200px; margin: 0 auto; padding: 20px; color: #222; line-height: 1.6; }
+h1 { color: #1a3a5c; border-bottom: 3px solid #1a3a5c; padding-bottom: 8px; font-size: 1.5em; }
+h2 { color: #1a3a5c; margin-top: 32px; font-size: 1.2em; border-left: 4px solid #4a90d9; padding-left: 10px; }
+h3 { color: #333; margin-top: 20px; font-size: 1.05em; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 0.88em; }
+th, td { border: 1px solid #ccc; padding: 5px 8px; text-align: center; }
+th { background: #1a3a5c; color: #fff; font-weight: 600; }
+tr:nth-child(even) { background: #f4f7fa; }
+.note { background: #fff3cd; border-left: 4px solid #ffc107; padding: 10px 14px; margin: 12px 0; font-size: 0.9em; }
+.obs { background: #e8f5e9; border-left: 4px solid #4caf50; padding: 10px 14px; margin: 10px 0; font-size: 0.9em; }
+.meta { color: #666; font-size: 0.85em; margin-bottom: 16px; }
+</style></head><body>
+<h1>9-way 消融实验报告（固定 100 清单）</h1>
+<div class="meta">
+  生成时间：2026-12-06 19:26 ｜ 模型：deepseek-v4-flash<br>
+  金标臂：arm8（cline-patched 3.0.76）｜ 固定 ablation set N=100 ｜ 清单 sha256：a88158d237824dfb…<br>
+  消融变量：harness（zhulong vs cline-patched）× policy（none vs policy）× compaction（basic vs agentic）× thinking（low vs medium）<br>
+  9 臂同一清单，分母=100，可直接横比
+</div>
+<div class="note">
+  <strong>口径说明</strong>：金标清单取自 arm8（非空 patch 最多）触及的前 100 个 instance_id，
+  9 臂统一跑此清单（<code>--ids-file</code>）。
+  空 patch 仍入 eval（分母修复 commit 04d584eef6），无 report.json 的 iid 记 failed。
+  infra≠能力：429/git-checkout 导致的空 patch 不计入能力结论。
+</div>
+
+<h2>核心结论</h2>
+<div class="obs" style="background:#e6f7ff;border-left-color:#1890ff">
+<p><strong>1. 最高通过率：arm4 = 60%（60/100）</strong>
+— 配置：zhulong/policy/basic/low</p>
+<p><strong>2. 最低通过率：arm1 = 46%（46/100）</strong>
+— 配置：zhulong/none/basic/medium</p>
+<p><strong>3. 金标臂 arm8（cline-patched）= 58%</strong>
+— 作为基准对照，其余 8 臂（zhulong 变体）与其比较可评估配置差异。</p>
+</div>
+
+<h2>主表：9 臂 Pass@1 与 Token 成本</h2>
+<table>
+<thead><tr><th>臂</th><th>配置（harness/policy/compaction/thinking）</th>
+<th>Resolved</th><th>Pass@1</th><th>Eval N</th><th>Infra</th><th>非空 patch</th>
+<th>Total tok</th><th>API calls</th><th>tok/解题</th></tr></thead>
+<tbody><tr><td>arm4</td><td>zhulong/policy/basic/low</td><td>60/100</td><td><strong>60%</strong></td><td>100</td><td>0</td><td>97</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>arm8</td><td>cline-patched/none/basic/medium</td><td>58/100</td><td><strong>58%</strong></td><td>100</td><td>0</td><td>97</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>arm0</td><td>zhulong/none/basic/low</td><td>52/100</td><td><strong>52%</strong></td><td>100</td><td>0</td><td>86</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>arm6</td><td>zhulong/policy/agentic/low</td><td>52/100</td><td><strong>52%</strong></td><td>100</td><td>0</td><td>88</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>arm5</td><td>zhulong/policy/basic/medium</td><td>51/100</td><td><strong>51%</strong></td><td>100</td><td>0</td><td>81</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>arm7</td><td>zhulong/policy/agentic/medium</td><td>50/100</td><td><strong>50%</strong></td><td>100</td><td>0</td><td>85</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>arm3</td><td>zhulong/none/agentic/medium</td><td>48/100</td><td><strong>48%</strong></td><td>100</td><td>0</td><td>81</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>arm1</td><td>zhulong/none/basic/medium</td><td>46/100</td><td><strong>46%</strong></td><td>100</td><td>0</td><td>85</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>arm2</td><td>zhulong/none/agentic/low</td><td>46/100</td><td><strong>46%</strong></td><td>100</td><td>0</td><td>84</td><td>0</td><td>0</td><td>0</td></tr>
+</tbody></table>
+
+<h2>关键对比 McNemar 检验</h2>
+<table>
+<thead><tr><th>对比</th><th>b (A✓B✗)</th><th>c (A✗B✓)</th><th>χ²</th><th>p</th>
+<th>显著性 (α=0.05)</th></tr></thead>
+<tbody><tr><td>arm0 vs arm8</td><td>6</td><td>12</td><td>0.000</td><td>0.2379</td><td>不显著</td></tr>
+<tr><td>arm1 vs arm8</td><td>4</td><td>16</td><td>0.000</td><td>0.0118</td><td>显著</td></tr>
+<tr><td>arm2 vs arm8</td><td>4</td><td>16</td><td>0.000</td><td>0.0118</td><td>显著</td></tr>
+<tr><td>arm3 vs arm8</td><td>4</td><td>14</td><td>0.000</td><td>0.0309</td><td>显著</td></tr>
+<tr><td>arm4 vs arm8</td><td>7</td><td>5</td><td>0.000</td><td>0.7744</td><td>不显著</td></tr>
+<tr><td>arm5 vs arm8</td><td>7</td><td>14</td><td>0.000</td><td>0.1892</td><td>不显著</td></tr>
+<tr><td>arm6 vs arm8</td><td>4</td><td>10</td><td>0.000</td><td>0.1796</td><td>不显著</td></tr>
+<tr><td>arm7 vs arm8</td><td>5</td><td>13</td><td>0.000</td><td>0.0963</td><td>不显著</td></tr>
+<tr><td>arm0 vs arm4 (policy)</td><td>4</td><td>12</td><td>0.000</td><td>0.0768</td><td>不显著</td></tr>
+<tr><td>arm1 vs arm5 (policy)</td><td>10</td><td>15</td><td>1.000</td><td>0.3173</td><td>不显著</td></tr>
+<tr><td>arm2 vs arm6 (policy)</td><td>9</td><td>15</td><td>0.000</td><td>0.3075</td><td>不显著</td></tr>
+<tr><td>arm3 vs arm7 (policy)</td><td>8</td><td>10</td><td>0.000</td><td>0.8145</td><td>不显著</td></tr>
+<tr><td>arm0 vs arm2 (compaction)</td><td>13</td><td>7</td><td>0.000</td><td>0.2632</td><td>不显著</td></tr>
+<tr><td>arm1 vs arm3 (compaction)</td><td>7</td><td>9</td><td>0.000</td><td>0.8036</td><td>不显著</td></tr>
+<tr><td>arm4 vs arm6 (compaction)</td><td>14</td><td>6</td><td>0.000</td><td>0.1153</td><td>不显著</td></tr>
+<tr><td>arm5 vs arm7 (compaction)</td><td>11</td><td>10</td><td>0.000</td><td>1.0000</td><td>不显著</td></tr>
+<tr><td>arm0 vs arm1 (thinking)</td><td>13</td><td>7</td><td>0.000</td><td>0.2632</td><td>不显著</td></tr>
+<tr><td>arm2 vs arm3 (thinking)</td><td>8</td><td>10</td><td>0.000</td><td>0.8145</td><td>不显著</td></tr>
+<tr><td>arm4 vs arm5 (thinking)</td><td>14</td><td>5</td><td>0.000</td><td>0.0636</td><td>不显著</td></tr>
+<tr><td>arm6 vs arm7 (thinking)</td><td>8</td><td>6</td><td>0.000</td><td>0.7905</td><td>不显著</td></tr>
+</tbody></table>
+
+<h2>全配对 McNemar 检验（36 对）</h2>
+<table>
+<thead><tr><th>对比</th><th>b</th><th>c</th><th>χ²</th><th>p</th>
+<th>显著性</th></tr></thead>
+<tbody><tr><td>arm0 vs arm1</td><td>13</td><td>7</td><td>0.000</td><td>0.2632</td><td>不显著</td></tr>
+<tr><td>arm0 vs arm2</td><td>13</td><td>7</td><td>0.000</td><td>0.2632</td><td>不显著</td></tr>
+<tr><td>arm0 vs arm3</td><td>13</td><td>9</td><td>0.000</td><td>0.5235</td><td>不显著</td></tr>
+<tr><td>arm0 vs arm4</td><td>4</td><td>12</td><td>0.000</td><td>0.0768</td><td>不显著</td></tr>
+<tr><td>arm0 vs arm5</td><td>10</td><td>9</td><td>0.000</td><td>1.0000</td><td>不显著</td></tr>
+<tr><td>arm0 vs arm6</td><td>9</td><td>9</td><td>0.000</td><td>1.0000</td><td>不显著</td></tr>
+<tr><td>arm0 vs arm7</td><td>9</td><td>7</td><td>0.000</td><td>0.8036</td><td>不显著</td></tr>
+<tr><td>arm0 vs arm8</td><td>6</td><td>12</td><td>0.000</td><td>0.2379</td><td>不显著</td></tr>
+<tr><td>arm1 vs arm2</td><td>5</td><td>5</td><td>0.000</td><td>1.0000</td><td>不显著</td></tr>
+<tr><td>arm1 vs arm3</td><td>7</td><td>9</td><td>0.000</td><td>0.8036</td><td>不显著</td></tr>
+<tr><td>arm1 vs arm4</td><td>1</td><td>15</td><td>0.000</td><td>0.0005</td><td>显著</td></tr>
+<tr><td>arm1 vs arm5</td><td>10</td><td>15</td><td>1.000</td><td>0.3173</td><td>不显著</td></tr>
+<tr><td>arm1 vs arm6</td><td>9</td><td>15</td><td>0.000</td><td>0.3075</td><td>不显著</td></tr>
+<tr><td>arm1 vs arm7</td><td>8</td><td>12</td><td>0.000</td><td>0.5034</td><td>不显著</td></tr>
+<tr><td>arm1 vs arm8</td><td>4</td><td>16</td><td>0.000</td><td>0.0118</td><td>显著</td></tr>
+<tr><td>arm2 vs arm3</td><td>8</td><td>10</td><td>0.000</td><td>0.8145</td><td>不显著</td></tr>
+<tr><td>arm2 vs arm4</td><td>1</td><td>15</td><td>0.000</td><td>0.0005</td><td>显著</td></tr>
+<tr><td>arm2 vs arm5</td><td>11</td><td>16</td><td>0.926</td><td>0.3359</td><td>不显著</td></tr>
+<tr><td>arm2 vs arm6</td><td>9</td><td>15</td><td>0.000</td><td>0.3075</td><td>不显著</td></tr>
+<tr><td>arm2 vs arm7</td><td>10</td><td>14</td><td>0.000</td><td>0.5413</td><td>不显著</td></tr>
+<tr><td>arm2 vs arm8</td><td>4</td><td>16</td><td>0.000</td><td>0.0118</td><td>显著</td></tr>
+<tr><td>arm3 vs arm4</td><td>2</td><td>14</td><td>0.000</td><td>0.0042</td><td>显著</td></tr>
+<tr><td>arm3 vs arm5</td><td>12</td><td>15</td><td>0.333</td><td>0.5637</td><td>不显著</td></tr>
+<tr><td>arm3 vs arm6</td><td>7</td><td>11</td><td>0.000</td><td>0.4807</td><td>不显著</td></tr>
+<tr><td>arm3 vs arm7</td><td>8</td><td>10</td><td>0.000</td><td>0.8145</td><td>不显著</td></tr>
+<tr><td>arm3 vs arm8</td><td>4</td><td>14</td><td>0.000</td><td>0.0309</td><td>显著</td></tr>
+<tr><td>arm4 vs arm5</td><td>14</td><td>5</td><td>0.000</td><td>0.0636</td><td>不显著</td></tr>
+<tr><td>arm4 vs arm6</td><td>14</td><td>6</td><td>0.000</td><td>0.1153</td><td>不显著</td></tr>
+<tr><td>arm4 vs arm7</td><td>12</td><td>2</td><td>0.000</td><td>0.0129</td><td>显著</td></tr>
+<tr><td>arm4 vs arm8</td><td>7</td><td>5</td><td>0.000</td><td>0.7744</td><td>不显著</td></tr>
+<tr><td>arm5 vs arm6</td><td>12</td><td>13</td><td>0.040</td><td>0.8415</td><td>不显著</td></tr>
+<tr><td>arm5 vs arm7</td><td>11</td><td>10</td><td>0.000</td><td>1.0000</td><td>不显著</td></tr>
+<tr><td>arm5 vs arm8</td><td>7</td><td>14</td><td>0.000</td><td>0.1892</td><td>不显著</td></tr>
+<tr><td>arm6 vs arm7</td><td>8</td><td>6</td><td>0.000</td><td>0.7905</td><td>不显著</td></tr>
+<tr><td>arm6 vs arm8</td><td>4</td><td>10</td><td>0.000</td><td>0.1796</td><td>不显著</td></tr>
+<tr><td>arm7 vs arm8</td><td>5</td><td>13</td><td>0.000</td><td>0.0963</td><td>不显著</td></tr>
+</tbody></table>
+
+<h2>实验配置</h2>
+<table>
+<thead><tr><th>项目</th><th>值</th></tr></thead>
+<tbody>
+<tr><td>模型</td><td>deepseek-v4-flash</td></tr>
+<tr><td>金标臂</td><td>arm8（cline-patched 3.0.76）</td></tr>
+<tr><td>固定清单</td><td>ablation_set_100.txt（N=100）</td></tr>
+<tr><td>清单 sha256</td><td>a88158d237824dfbd2fb780eabefe0fdc4c2a29862eb9fa38872b2a3e09c01ec</td></tr>
+<tr><td>消融维度</td><td>harness × policy × compaction × thinking</td></tr>
+<tr><td>9 臂配置</td><td>arm0-7 = zhulong(policy×compact×thinking 2³=8); arm8 = cline-patched</td></tr>
+<tr><td>分母</td><td>100（固定，9 臂同集）</td></tr>
+<tr><td>Predict 并发</td><td>每臂 workers=1</td></tr>
+<tr><td>Eval 并发</td><td>workers=8</td></tr>
+<tr><td>gw_proxy</td><td>9090（loop）/ 9100（9 臂共用）</td></tr>
+<tr><td>429 限流</td><td>上游 per-key ~8.7%（非共享代理自拥塞）</td></tr>
+</tbody></table>
+
+</body></html>
