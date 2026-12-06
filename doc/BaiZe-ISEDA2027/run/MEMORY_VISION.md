@@ -1,13 +1,12 @@
 WAITING: 1
 
-> 🚀 wake#2007 2026-12-06 16:44 · **🔵 P0 retrain 训练中（ep1 step 6300/10006·1297/5003·8.30s/step·ETA~8.5h·健康）**：
-> PID3565526 alive（Rl·14.8h·149% CPU·GPU6 15077MiB 31%util）。log flush step6300 (1297/5003) loss=0.0139 avg10=0.0231·收敛正常。
-> ep0 已完成·ep1 余 ~3706 步 ×8.30s ≈ 8.5h → 完成约 2026-12-07 ~01:15。
+> 🚀 wake#2009 2026-12-06 16:50 · **🔵 P0 retrain 训练中（ep1 step 6350/10006·1347/5003·8.30s/step·ETA~8.4h·健康）**：
+> PID3565526 alive（Rl·14.9h·150% CPU·GPU6 15077MiB 31%util）。log flush step6350 (1347/5003) loss=0.0220 avg10=0.0180·收敛正常。
+> ep0 已完成·ep1 余 ~3656 步 ×8.30s ≈ 8.4h → 完成约 2026-12-07 ~01:15。
 > **sft_p0_adapter/ 仍缺 safetensors**（两 epoch 全完成后才写）。P3 prep 完整就绪。
 > **下一步**：retrain 完成 → `python stage3_p3_tool.py --stage eval --port 30007 --n-runs 3 --gpu 6` → 报告追加 §5 P3 节。**WAITING: 1**（P0 retrain 后台跑·poll）。
 
-> 📦 wake#2003 2026-12-06 16:33 · P0 retrain polling（ep1 step 6250）。已归档。
-> 📦 wake#1997 2026-12-06 16:27 · P0 retrain polling（ep1 step 6200）。已归档。
+> 📦 wake#2007 2026-12-06 16:44 · P0 retrain polling（ep1 step 6300）。已归档。
 
 > 📦 wake#1961 2026-12-06 15:05 · P0 retrain polling（ep1 step 5600）。已归档。
 
@@ -151,16 +150,16 @@ WAITING: 1
 
 |:---|:---|
 
-| PHASE | 🔵 P0 retrain 训练中（ep1 step 6300/10006·1297/5003·8.30s/step·ETA~8.5h·健康）：P0 r=16 71.94%✅ → P1 −8.61pp 负✅ → P2 r=64 63.89% −8.56pp p=2.4e-05 负✅ → P3 pending(P0 retrain) |
+| PHASE | 🔵 P0 retrain 训练中（ep1 step 6350/10006·1347/5003·8.30s/step·ETA~8.4h·健康）：P0 r=16 71.94%✅ → P1 −8.61pp 负✅ → P2 r=64 63.89% −8.56pp p=2.4e-05 负✅ → P3 pending(P0 retrain) |
 
-| WAITING | 1（P0 retrain PID3565526 GPU6·ep1 step 6300/10006·1297/5003·8.30s/step·ETA~8.5h） |
+| WAITING | 1（P0 retrain PID3565526 GPU6·ep1 step 6350/10006·1347/5003·8.30s/step·ETA~8.4h） |
 
 | 已完成 | wake#1769 三阶段(1+2+3-P0)✅ · 方法论报告(HSPICE/FineSim)✅ · wake#1765 计划书✅ · P0 SFT 71.94% p=9.67e-23 cheat=0✅ · P1 混合真实波形 SFT 负结果✅ · P5 +18.75pp p=0.0118✅ · WaveView全队列✅(p=0.008) |
 
-| 当前动作 | P0 retrain 训练中（PID3565526·GPU6 15077MiB 31%util·ep1 step 6300/10006·1297/5003·8.30s/step·loss avg10=0.0231 收敛正常）。P3 prep 完整就绪（syntax OK·114 signal files ready）。sft_p0_adapter/ 仍缺 safetensors（retrain 完成后写出）。 |
+| 当前动作 | P0 retrain 训练中（PID3565526·GPU6 15077MiB 31%util·ep1 step 6350/10006·1347/5003·8.30s/step·loss avg10=0.0180 收敛正常）。P3 prep 完整就绪（syntax OK·114 signal files ready）。sft_p0_adapter/ 仍缺 safetensors（retrain 完成后写出）。 |
 
 | 下一步 | ① 下轮查 `/tmp/p0_retrain_local2_20261206.log` step 进度；② retrain 完成 → `python stage3_p3_tool.py --stage eval --port 30007 --n-runs 3 --gpu 6`（3run→McNemar A/B P0 vs P3）；③ 报告追加 P3 节。 |
 
 | 阻塞 | CPU 瓶颈（load avg=200·pretrain 双机16卡训练饱和 CPU 调度）→ P0 retrain 36x 慢（8.30s/step vs 0.23s/step）。远期：主线 SFT/RL 阻塞于 pretrain ckpt ETA≈2026-12-25 |
 
-| 更新 | **2026-12-06 (wake#2007)**：P0 retrain ep1 step 6300/10006·8.30s/step·ETA~8.5h·健康·P3 prep 就绪·WAITING=1。 |
+| 更新 | **2026-12-06 (wake#2009)**：P0 retrain ep1 step 6350/10006·8.30s/step·ETA~8.4h·健康·P3 prep 就绪·WAITING=1。 |
