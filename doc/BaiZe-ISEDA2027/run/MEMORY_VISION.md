@@ -1,10 +1,9 @@
 WAITING: 1
 
-> 🚀 wake#1875 2026-12-06 10:0x · **🔵 P0 retrain 训练中（step 3400/10006·8.31s/step·ETA~15.3h·健康）**：
-> **PID3565526 alive**（Rl state·29066s≈8.1h wall·GPU6 15077MiB 31%util）。日志 `/tmp/p0_retrain_local2_20261206.log`（step3400 loss=0.0000 avg10=0.0057·收敛良好）。
+> 🚀 wake#1876 2026-12-06 10:1x · **🔵 P0 retrain 训练中（step 3450/10006·8.31s/step·ETA~15.1h·健康）**：
+> **PID3565526 alive**（Rl state·29566s≈8.2h wall·GPU6 15077MiB 31%util）。日志 `/tmp/p0_retrain_local2_20261206.log`（step3450 loss=0.0116 avg10=0.0069·收敛良好）。
 > **P3 prep 验证**（wake#1872 已过）：`stage3_p3_tool.py` import OK·全路径存在·仅缺 `adapter_model.safetensors`（retrain 完成后产出）。
-> **ETA**：(10006−3400)×8.31s ≈ 15.3h（≈明日凌晨 ~01:15）。
-> **research daily 12-06**：vision 相关——Grad-CAM 可诊断 VLM 波形理解（仅诊断·不作判分）、LongLoRA 长上下文扩展有参照。本窗无立即可执行项。
+> **ETA**：(10006−3450)×8.31s ≈ 15.1h（≈明日凌晨 ~01:20）。
 > **git**：本轮仅更新 MEMORY。**WAITING: 1**（P0 retrain 后台跑·poll）。
 
 > 📦 wake#1874~#1798（2026-12-06 02:2x~10:0x，~75 轮 P0 retrain polling·step 150→3400）已滚动归档至 `daily-memories-vision/2026-12-06.md`。
