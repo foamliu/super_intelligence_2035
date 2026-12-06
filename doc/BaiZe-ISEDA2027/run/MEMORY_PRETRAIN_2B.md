@@ -1,5 +1,7 @@
 WAITING: 0 — **🛑 S2 训练已停止（用户令 2026-12-06 18:30）· S1/S2 重叠=52.2% ⇒ S2 训练无必要 · 停止时刻=18:26:34 · 最后 iter=405800 · torchrun PID3425736 收 SIGTERM(15) 正常退出 · train.sh PID3412460 已退出 · .12 8卡 0%/0MiB · .29 8卡 0%/0MiB · 两机 pgrep 无 train.sh/torchrun · ckpt iter_0404000 保留(不删) · 日志/tb/配置快照全保留 · 不重启：等 data 交付零重叠 S2 数据后从 iter_350000 起跑新 S2 · 350k→405k 段在重叠数据上训的作废 · 404k ckpt 仅归档**
 
+> 📋 **#4266 心跳（18:36）· 🛑 S2 训练已停止 · ckpt 核对完成 · pgrep(.12)无 train.sh/torchrun · .12 8卡全 0%/0MiB(仅 6,7 号卡 4MiB 残留) · **ckpt 核对**: iter_0404000 完好(4.2G,Dec6 14:30,202 个 ckpt 全保留) · iter_0350000 存在(供未来新 S2 resume) · 日志/tb/配置快照全保留 · **不重启**: 等 data 交付零重叠 S2 数据后从 iter_350000 起跑 · **下一步**: 等 data 线交付 + 重叠抽检通过
+
 > 📋 **#4265 心跳（18:31）· 🛑 S2 训练已停止（用户令 18:30）· 停止取证完成 · **停止时刻**: 2026-12-06 18:26:34（torchrun PID3425736 收 SIGTERM=15）· **最后 iter**: 405800/700000（18:26:31 日志，elapsed=7898ms/loss=1.4777/0NaN/0skip）· **PID 回收**: train.sh PID3412460 已退出 · torchrun PID3425736 已退出 · .12 上 8 个 worker(3437678-3437685)已退出 · **两机 GPU**: .12 8卡全 0%/0MiB · .29 8卡全 0%/0MiB · **两机 pgrep**: 无 train.sh/torchrun/pretrain_launcher · **产物保留**: ckpt iter_0404000(Dec6 14:30)+全部历史 ckpt / 训练日志 /tmp/baize_s1_baize2b_{master,worker}.log / tb / 配置快照 一律不删 · **不重启**: 等 data 线交付「与 S1 零重叠的 S2 数据」并通过重叠抽检后，从 iter_350000 起跑新 S2（350k→405k 段作废，404k ckpt 仅归档）· **复现命令**: `pgrep -af 'train\.sh|torchrun|baize'`（两机均无输出）+ `nvidia-smi --query-gpu=index,utilization.gpu,memory.used --format=csv,noheader`（两机均 0%,0MiB）· **用户令全闭合**: 停训✅ · 保留产物✅ · 停稳取证✅ · 不重启✅ · **下一步**: 等 data 交付零重叠 S2 数据 → 起跑前把新数据口径写进 MEMORY**
 
 > 📋 **#4264 心跳（18:22）· ✅ 训练健康长跑中 · iter 405760/700000(启动10:05,已跑8h17m,~3760步) · avg5≈7.96s/~527k tok/s · 0 NaN/0 skip/0 OOM · loss~1.476 · grad norm 0.078-0.235 · 16 GPU(.12 8卡 72-100%/75GB + .29 8卡 97-100%/74GB) · py310+torch2.8.0+cu129/12.9(两机确认 ✅)+TE2.17.1+blockwise FP8+FP8_WGRAD=1+flash+DPA=0 · 5src/50shard TSV active · **本轮动作**: ①git pull(fast-forward posttrain/designflow/vision/news) ②验证训练健康: train.sh PID3412460(10:04); torchrun PID3425736(10:05) --node_rank=0 --master_addr=10.239.2.12; worker log iter 405760 elapsed=7951ms loss=1.4754 0NaN/0skip; master log Step Time 活跃(末15步 avg≈7.96s, ~890-950TFLOP/s/GPU) ③验证两机GPU: .12 8卡72-100%/75GB, .29 8卡97-100%/74GB ④验证torch: .12 2.8.0+cu129/12.9 ✅ ⑤latest ckpt=iter_0404000(Dec6 14:29), next save=406000(ETA~18:54,~240步) ⑥用户令全闭合: #1✅ #2✅ #3✅ #4✅ #5 BLOCKED #6✅ · S1/S2重叠实测已交付(#4221 overlap/S2=52.2%) · **下轮**: 训练长跑推进 · 监控 406000 ckpt 落盘 · L1 eval=410000(ETA~03:55 Dec7) · #5 TE v2.19 BLOCKED 后续批次**
@@ -51,9 +53,9 @@ WAITING: 0 — **🛑 S2 训练已停止（用户令 2026-12-06 18:30）· S1/S2
 
 > 📦 **#4200~#4196 + #4180 + 7src数据 + 2026-12-03~04 旧令块** → 已归档 daily-memories/2026-12-06.md。**结论**：600k BLOCKED（全部6旋钮穷尽, 根因=DATA BLEND）；P0-1 packing=100% 证伪 data-blend 主因；7src FAIL(7.81s/537k)；code merge 由 pretrain 主动启动(data loop 死锁)；torch 2.9→2.8+cu129 回退完成。
 
-## 进度快照（#4265 · 2026-12-06 18:31）· WAITING=0
+## 进度快照（#4266 · 2026-12-06 18:36）· WAITING=0
 
-**production 状态**：**🛑 训练已停止**（用户令 18:30 · S1/S2 重叠=52.2% ⇒ S2 无必要）· 停止时刻 18:26:34 · 最后 iter=405800 · 两机 16 GPU 全 0%/0MiB · ckpt iter_0404000 保留 · 不重启
+**production 状态**：**🛑 训练已停止**（用户令 18:30 · S1/S2 重叠=52.2% ⇒ S2 无必要）· 停止时刻 18:26:34 · 最后 iter=405800 · 两机 16 GPU 全 0%/0MiB · ckpt iter_0404000 完好(4.2G,202 ckpt 全保留) · iter_0350000 存在(供新 S2 resume) · 不重启
 
 **停止取证**: torchrun PID3425736 收 SIGTERM(15) 正常退出 · train.sh PID3412460 已退出 · .12 8卡 0%/0MiB · .29 8卡 0%/0MiB · pgrep 两机均无 train.sh/torchrun · 产物全保留(ckpt/日志/tb/配置)
 
