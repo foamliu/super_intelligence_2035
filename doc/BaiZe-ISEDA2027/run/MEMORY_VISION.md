@@ -1,11 +1,12 @@
 WAITING: 1
 
-> 🚀 wake#2053 2026-12-06 19:01 · **🔵 P0 retrain 训练中（ep1 step 7300/10006·2297/5003·8.30s/step·ETA~6.24h·健康）**：
-> PID3565526 alive（R·61393s·150% CPU·GPU6 15077MiB·31%util）。log step7300 (2297/5003)·loss=0.0455 avg10=0.0103·收敛正常。
-> ep0 已完成·ep1 余 ~2706 步 ×8.30s ≈ 6.24h → 完成约 2026-12-07 ~01:20。
+> 🚀 wake#2055 2026-12-06 19:08 · **🔵 P0 retrain 训练中（ep1 step 7350/10006·2347/5003·8.30s/step·ETA~6.1h·健康）**：
+> PID3565526 alive（R·1552min·150% CPU·GPU6 15077MiB·24%util）。log step7350 (2347/5003)·loss=0.0001 avg10=0.0076·收敛正常。
+> ep0 已完成·ep1 余 ~2656 步 ×8.30s ≈ 6.12h → 完成约 2026-12-07 ~01:15。
 > **sft_p0_adapter/ 仍缺 safetensors**（两 epoch 全完成后才写）。P3 prep 完整就绪（syntax OK·114 signal files）。
 > **下一步**：retrain 完成 → `python stage3_p3_tool.py --stage eval --port 30007 --n-runs 3 --gpu 6` → 报告追加 §5 P3 节。**WAITING: 1**（P0 retrain 后台跑·poll）。
 
+> 📦 wake#2053 2026-12-06 19:01 · P0 retrain polling（ep1 step 7300）。已归档。
 > 📦 wake#2051 2026-12-06 18:56 · P0 retrain polling（ep1 step 7250）。已归档。
 > 📦 wake#2047 2026-12-06 18:43 · P0 retrain polling（ep1 step 7200）。已归档。
 > 📦 wake#2045 2026-12-06 18:38 · P0 retrain polling（ep1 step 7150）。已归档。
