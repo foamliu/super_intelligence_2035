@@ -1,4 +1,6 @@
-WAITING: 0 — **训练健康长跑中 iter~405680/700000 · avg10≈7.84s/~535k · 0 NaN/0 skip · py310+torch2.8.0+cu129/12.9+TE2.17.1+blockwise FP8+flash+DPA=0 · 5src 50shard · .12=rank0 .29=rank1 · 16 GPU(.12 57-90%/.29 82-100%)/75GB · ckpt 404000 已落盘 · 下次 ckpt=406000(ETA~18:53,~320步) · 下次 L1 eval=410000(ETA~03:35 Dec7) · S1/S2 重叠实测已交付(overlap/S2=52.2%) · 用户令全闭合(#1-6) · #5 TE v2.19 BLOCKED 后续批次**
+WAITING: 0 — **训练健康长跑中 iter~405710/700000 · avg10≈7.83s/~535k · 0 NaN/0 skip · py310+torch2.8.0+cu129/12.9+TE2.17.1+blockwise FP8+flash+DPA=0 · 5src 50shard · .12=rank0 .29=rank1 · 16 GPU(.12 79-100%/.29 97-100%)/75GB · ckpt 404000 已落盘 · 下次 ckpt=406000(ETA~18:52,~290步) · 下次 L1 eval=410000(ETA~03:33 Dec7) · S1/S2 重叠实测已交付(overlap/S2=52.2%) · 用户令全闭合(#1-6) · #5 TE v2.19 BLOCKED 后续批次**
+
+> 📋 **#4263 心跳（18:15）· ✅ 训练健康长跑中 · iter 405710/700000(启动10:05,已跑8h10m,~3710步) · avg10≈7.83s/~535k tok/s · 0 NaN/0 skip/0 OOM · loss~1.481 · grad norm 0.079 · 16 GPU(.12 8卡 79-100%/75GB + .29 8卡 97-100%/75GB) · py310+torch2.8.0+cu129/12.9(两机确认 ✅)+TE2.17.1+blockwise FP8+FP8_WGRAD=1+flash+DPA=0 · 5src/50shard TSV active · **本轮动作**: ①git pull(already up to date) ②验证训练健康: train.sh PID3412460(10:04); torchrun PID3425736(10:05) --node_rank=0 --master_addr=10.239.2.12; worker log iter 405710 elapsed=7944ms loss=1.4810 0NaN/0skip; master log Step Time 活跃(末5步 avg≈7.83s, ~913-946TFLOP/s/GPU) ③验证两机GPU: .12 8卡79-100%/75GB, .29 8卡97-100%/75GB ④验证torch: .12 2.8.0+cu129/12.9 ✅ ⑤latest ckpt=iter_0404000(Dec6 14:29), next save=406000(ETA~18:52,~290步) ⑥用户令全闭合: #1✅ #2✅ #3✅ #4✅ #5 BLOCKED #6✅ · S1/S2重叠实测已交付(#4221 overlap/S2=52.2%) · **下轮**: 训练长跑推进 · 监控 406000 ckpt 落盘 · L1 eval=410000(ETA~03:33 Dec7) · #5 TE v2.19 BLOCKED 后续批次**
 
 > 📋 **#4262 心跳（18:11）· ✅ 训练健康长跑中 · iter 405680/700000(启动10:05,已跑8h6m,~3680步) · avg10≈7.84s/~535k tok/s · 0 NaN/0 skip/0 OOM · loss~1.483 · grad norm 0.083 · 16 GPU(.12 8卡 57-90%/75GB + .29 8卡 82-100%/75GB) · py310+torch2.8.0+cu129/12.9(两机确认 ✅)+TE2.17.1+blockwise FP8+FP8_WGRAD=1+flash+DPA=0 · 5src/50shard TSV active · **本轮动作**: ①git pull(fast-forward designflow_B) ②验证训练健康: train.sh PID3412460(08:05:15); torchrun PID3425736(08:05:03) --node_rank=0 --master_addr=10.239.2.12; worker log iter 405680 elapsed=7667ms loss=1.4827 0NaN/0skip; master log Step Time 活跃(末10步 avg≈7.84s, ~897-951TFLOP/s/GPU) ③验证两机GPU: .12 8卡57-90%/75GB, .29 8卡82-100%/75GB ④latest ckpt=iter_0404000(Dec6 14:30), next save=406000(ETA~18:53,~320步) ⑤用户令全闭合: #1✅ #2✅ #3✅ #4✅ #5 BLOCKED #6✅ · S1/S2重叠实测已交付(#4221 overlap/S2=52.2%) · **下轮**: 训练长跑推进 · 监控 406000 ckpt 落盘 · L1 eval=410000(ETA~03:35 Dec7) · #5 TE v2.19 BLOCKED 后续批次**
 
@@ -45,15 +47,15 @@ WAITING: 0 — **训练健康长跑中 iter~405680/700000 · avg10≈7.84s/~535k
 
 > 📦 **#4200~#4196 + #4180 + 7src数据 + 2026-12-03~04 旧令块** → 已归档 daily-memories/2026-12-06.md。**结论**：600k BLOCKED（全部6旋钮穷尽, 根因=DATA BLEND）；P0-1 packing=100% 证伪 data-blend 主因；7src FAIL(7.81s/537k)；code merge 由 pretrain 主动启动(data loop 死锁)；torch 2.9→2.8+cu129 回退完成。
 
-## 进度快照（#4262 · 2026-12-06 18:11）· WAITING=0
+## 进度快照（#4263 · 2026-12-06 18:15）· WAITING=0
 
-**production 状态**：**训练运行中** · py310 + **torch 2.8.0+cu129** + TE 2.17.1 + **blockwise** FP8 + FP8_WGRAD=1 + flash attn · 5src/50shard TSV active · iter ~405680/700000 · 16 GPU · avg≈7.84s/~535k tok/s · 0 NaN/0 skip/0 OOM
+**production 状态**：**训练运行中** · py310 + **torch 2.8.0+cu129** + TE 2.17.1 + **blockwise** FP8 + FP8_WGRAD=1 + flash attn · 5src/50shard TSV active · iter ~405710/700000 · 16 GPU · avg≈7.83s/~535k tok/s · 0 NaN/0 skip/0 OOM
 
 **拓扑**: .12=rank0(local,foreground) · .29=rank1(via ssh,background) · MASTER_ADDR=10.239.2.12 · 启动入口: 从 .12 `bash train.sh s1` · 备份: `baize-llm/scripts/backups_topology_20261206/` · verify_config.sh PASS(md5=f2277b1f9ad78cb052f0fa60dffb283e)
 
 **冻结配置全合规**: #1 blockwise ✅ #2 FP8 ✅ #3 GBS256×seq16384 ✅ #4 torch2.8.0+cu129 ✅ #5 flash ✅ #6 CUDA12.9 ✅ #7 5src/40%code ✅ #8.1-8.9 全 ✅
 
-**下一轮**: ① 检查训练健康(master/worker log + GPU) ② ckpt=406000(ETA~18:53,~320步) ③ L1 eval=410000(ETA~03:35 Dec7) ④ #5 TE v2.19 BLOCKED 后续批次
+**下一轮**: ① 检查训练健康(master/worker log + GPU) ② ckpt=406000(ETA~18:52,~290步) ③ L1 eval=410000(ETA~03:33 Dec7) ④ #5 TE v2.19 BLOCKED 后续批次
 
 ---
 
