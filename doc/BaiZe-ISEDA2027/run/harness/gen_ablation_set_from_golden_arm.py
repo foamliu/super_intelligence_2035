@@ -121,29 +121,31 @@ def main():
     ga = arms[g]
     print(f"\n>>> 金标臂 = arm{g}（nonempty={len(ga['nonempty'])} done={len(ga['files'])}）")
 
-    # 金标候选：非空 patch 且非 infra-blocked；按 iid 排序保持确定性
-    golden_ids = sorted(iid for iid in ga["nonempty"] if iid not in ga["blocked"])
-    print(f"    金标可用（非空且非blocked）={len(golden_ids)}，需 N={args.n}")
+    # 金标候选（用户令 2026-12-06）：**arm8 触及过的全部 id**（含 infra-blocked / 429 / 空 patch）。
+    # 理由：所有 case 都来自 verified_500，没有废题；429/git-checkout 只是那次没跑成，重跑即可。
+    # 绝不因"那次 infra 失败"把 id 排除出清单 —— 那会把 infra 误当废题（违反 infra≠能力）。
+    golden_ids = sorted(ga["files"].keys())
+    print(f"    金标可用（arm8 触及的全部 id，含 infra失败）={len(golden_ids)}，需 N={args.n}")
     if len(golden_ids) < args.n:
-        print(f"    ⚠️ 金标臂非空不足 {args.n}（仅 {len(golden_ids)}）；候补规则仍未覆盖时，可降低 N 或并入其它臂。")
-        n_use = len(golden_ids)
-    else:
-        n_use = args.n
+        print(f"    ⚠️ arm8 触及不足 {args.n}（仅 {len(golden_ids)}），且它已 stopped；可让 arm8 再跑补触及，或并入其它臂的 id 兜底。")
+    n_use = min(args.n, len(golden_ids))
     selected = golden_ids[:n_use]
 
-    # 覆盖矩阵：每个 selected case 在 9 臂里"已有可用预测"的臂
+    # 覆盖矩阵：某臂某 case 算"已可用"= 有预测文件 且 该次非 infra-blocked（429/git-checkout 视为没跑成，需补跑）。
     print(f"\n==== 金标 {len(selected)} × 9 臂 覆盖矩阵 ====")
     total_gap = 0
     per_arm_gap = {aid: [] for aid in sorted(arms)}
     for iid in selected:
-        have = [aid for aid in sorted(arms) if iid in arms[aid]["files"] and iid not in arms[aid]["blocked"]]
+        have = [aid for aid in sorted(arms)
+                if iid in arms[aid]["files"] and iid not in arms[aid]["blocked"]]
         miss = [aid for aid in sorted(arms) if aid not in have]
         total_gap += len(miss)
         for aid in miss:
             per_arm_gap[aid].append(iid)
     for aid in sorted(arms):
-        print(f"  arm{aid}: 缺 {len(per_arm_gap[aid])} / {len(selected)}（需补跑）")
-    print(f"\n总补差集工作量 = {total_gap} 次 臂×case（复用已跑的，无需重跑）")
+        print(f"  arm{aid}: 缺 {len(per_arm_gap[aid])} / {len(selected)}（需补跑,含该臂 infra 失败的 case）")
+    print(f"\n总补差集工作量 = {total_gap} 次 臂×case（复用已跑成的；429/infra 失败的按'缺'补跑）")
+
 
     if args.dry_run:
         print("\n[dry-run] 不写文件。")

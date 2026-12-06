@@ -11,9 +11,12 @@
 > **追加令 · 方案B（用户 2026-12-06 拍板）**：「**看哪个配置跑的 case 最多，用它的 100/200 推广到其它 8 个配置。这个规则更简单。**」→ 定 **按"非空 patch 数最多"选金标臂 = arm8（82 非空）**，用 arm8 的前 100 当固定清单，其余 8 臂对着它补齐。
 
 > **执行要点（不改原话；Cline 已核实代码支持，见下）**：
-> 1. **金标清单（方案B）**：选**非空 patch 数最多的臂 = arm8（109 done / 82 非空）**，取其**前 100 个 instance_id**（优先非 infra-failed = 非 `blocked:git-*` 的）→ 写 `run/harness/swebench_verified_full/ablation_set_100.txt`，记 `sha256` 入 MEMORY/报告首行，写进 git。（**候补**：若 arm8 扣掉 infra-failed 后不足 100，用 arm4(67非空)/arm0(57) 顺次补，仍不足则用 verified_500 前 100 兜底——但**只补差集，不重跑已跑过的**。）
+> 1. **金标清单（方案B）**：选**非空 patch 数最多的臂 = arm8（109 done / 82 非空）**，取其**已触及的前 100 个 instance_id**（🚫 **不排除任何 id** —— 429/git-checkout 只是"那次没跑成"，case 来自 verified_500 无废题，重跑即可，见 infra≠能力铁律）。arm8 触及 109≥100 ⇒ **必凑满 100**。写 `run/harness/swebench_verified_full/ablation_set_100.txt`，记 `sha256` 入 MEMORY/报告首行，写进 git。
+>   （生成器 `gen_ablation_set_from_golden_arm.py` 已按此实现：golden 候选 = arm8 触及的全部 id，含 infra 失败；覆盖矩阵把"该臂那次 429/infra 失败"记为'缺'，需补跑。）
+
 > 2. **9 臂同一清单**：`launch_ablation_9way.sh` 已改：设 `ABLATION_IDS_FILE=<abs>/ablation_set_100.txt` → 9 臂统一追加 `--ids-file`（runner `run_verified_full.py` L561 早已支持）。**一设即 9 臂同集**。
-> 3. **复用已跑 predictions（不浪费算力）**：以"金标100 × 9臂"覆盖矩阵为准——**某臂某 case 已有 prediction → 直接复用，不重跑**；**只补差集**（金标100里还缺的 臂×case）直到 9 臂 × 金标100 全覆盖。这是用户"省算力"的核心。
+> 3. **复用已跑成、补跑失败的（不浪费算力）**：以"金标100 × 9臂"覆盖矩阵为准——**某臂某 case 有"跑成"的 prediction（非 429/infra-blocked）→ 复用**；**某臂某 case 那次是 429/git-checkout（没跑成）→ 算"缺"，补跑**；**某臂某 case 从没触及 → 补跑**。只补差集，直到 9 臂 × 金标100 全覆盖。这是用户"省算力"的核心。
+
 > 4. **`interleave_by_repo` 只管顺序不管集合**：集合由 ids-file 钉死，9 臂跑完集合完全相同（顺序可不同，不影响横比）。
 > 5. **禁止交集**：不得用 `intersection_all9`（~44）或任何"事后交集"当分母；**分母 = 金标固定 100 清单**。交集只用于"已就绪底"统计复用，**不作分母**。
 > 6. **停臂逻辑**：带 100 清单后每臂恰好跑 100 自然结束，**不再依赖 `stop_arms_at_100.sh` 按完成数截断**（那正是导致各臂集合不同的原因）。
