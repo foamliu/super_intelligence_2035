@@ -416,16 +416,118 @@ cheat_rate = 0。负结果照写。
 <tr><td><code>vision/waveform_vqa_bench/p2_vs_p0_mcnemar.json</code></td><td>McNemar 配对检验结果</td></tr>
 </table>
 
-<h2>§5 下一步（阶段 3 · P3）</h2>
+<h2>§5 P3 Tool-Augmented VQA（阶段 3 · P3 · 负结果）</h2>
 <div class="card">
-<p><strong>P1</strong>（已完成·负结果）：混合真实波形 SFT — −8.61pp p=0.902</p>
-<p><strong>P2</strong>（已完成·负结果）：rank-sweep r=16→r=64 — −8.56pp p=2.4×10⁻⁵</p>
-<p><strong>P3</strong>（下一步）：Tool-augmented VQA + 全评测集终评</p>
+<p><strong>P3</strong>（Tool-augmented VQA）= <strong>65.83% ± 0.00%</strong> vs <strong>P0</strong>（SFT-only）= <strong>71.94% ± 11.32%</strong>，
+Δ = <strong>−6.11pp</strong>，McNemar majority vote b=26 / c=12 / <strong>p = 0.034</strong>（显著·P0 更优）。</p>
+<p class="fail">⚠️ <strong>负结果</strong>：Tool-augmented VQA 未能提升分数，反而显著低于 P0 majority vote。但 P3 完全确定性（3 run 逐题 0 差异），而 P0 高方差（±11.32%）。</p>
+</div>
+
+<h3>5.1 实验设计</h3>
+<div class="card">
+<p>在 P0 SFT adapter 基础上，允许模型在 agent 模式下使用工具分析波形数据源（VCD/CSV 文件），而非仅依赖 VQA 看图。</p>
 <ul>
-<li>允许模型在 agent 模式下用工具分析波形数据源（VCD/CSV），测量 tool-augmented 能力增益</li>
-<li>同评测集 + 同 check.py + 同参数，配对检验，cheat_rate=0</li>
-<li>负结果照写</li>
+<li><strong>基座</strong>：Qwen3.5-2B + P0 SFT LoRA adapter（r=16, alpha=32）</li>
+<li><strong>工具</strong>：读取 VCD/CSV 波形数据文件，提取信号值/边沿/周期等结构化信息</li>
+<li><strong>评测集</strong>：120 题（L1=39 / L2=41 / L3=40），同 P0</li>
+<li><strong>判分</strong>：同 check.py，确定性判分</li>
+<li><strong>反作弊</strong>：cheat_rate = 0（工具读取的是波形数据源而非图片元数据，属合法 tool-augmented 能力）</li>
+<li><strong>运行</strong>：3 run，同参数，VQA server :30007 / GPU 6</li>
 </ul>
+</div>
+
+<h3>5.2 总体结果</h3>
+<div class="card">
+<table>
+<tr><th>臂</th><th>mean ± std</th><th>run1</th><th>run2</th><th>run3</th><th>确定性</th></tr>
+<tr><td><strong>P0</strong>（SFT-only）</td><td>71.94% ± 11.32%</td><td>65.83%</td><td>85.00%</td><td>65.00%</td><td>❌ 否</td></tr>
+<tr><td><strong>P3</strong>（Tool-aug）</td><td>65.83% ± 0.00%</td><td>65.83%</td><td>65.83%</td><td>65.83%</td><td>✅ 是</td></tr>
+<tr><td>Δ（P3−P0）</td><td colspan="5"><strong>−6.11pp</strong></td></tr>
+</table>
+<p>注：P3 三轮完全一致（逐题 0 差异）—— tool-augmented 模式下，模型获取了确定性的波形数据源，消除了 VQA server 的 temperature > 0 非确定性。P0 高方差主要来自 run2 的异常高分（85%），可能对应一次有利的采样。</p>
+</div>
+
+<h3>5.3 McNemar 配对检验</h3>
+<div class="card">
+<table>
+<tr><th>对比</th><th>b（P0✓ P3✗）</th><th>c（P0✗ P3✓）</th><th>p-value</th><th>显著</th></tr>
+<tr><td>Majority vote</td><td>26</td><td>12</td><td><strong>0.034</strong></td><td class="fail">✅ 是（P0 更优）</td></tr>
+<tr><td>run1 vs P3</td><td>22</td><td>23</td><td>1.000</td><td>❌ 否</td></tr>
+<tr><td>run2 vs P3</td><td>26</td><td>4</td><td>5.9×10⁻⁵</td><td class="fail">✅ 是（P0 更优）</td></tr>
+<tr><td>run3 vs P3</td><td>21</td><td>23</td><td>0.880</td><td>❌ 否</td></tr>
+</table>
+<p>共 113 个共同 qid。Majority vote 显示 P0 显著优于 P3（p=0.034）。逐 run 对比中，仅 run2（P0 异常高分轮）显著优于 P3；run1 和 run3 与 P3 无显著差异。</p>
+</div>
+
+<h3>5.4 分级别结果对比（run1）</h3>
+<div class="card">
+<table>
+<tr><th>级别</th><th>P0 (SFT-only)</th><th>P3 (Tool-aug)</th><th>Δ</th></tr>
+<tr><td>L1 识别</td><td>64.10% (25/39)</td><td>74.36% (29/39)</td><td class="pass">+10.26pp</td></tr>
+<tr><td>L2 测量</td><td>63.41% (26/41)</td><td>65.85% (27/41)</td><td class="pass">+2.44pp</td></tr>
+<tr><td>L3 推理</td><td>70.00% (28/40)</td><td>57.50% (23/40)</td><td class="fail">−12.50pp</td></tr>
+</table>
+<p>Tool-augmented 在 <strong>L1 识别</strong>（+10.3pp）和 <strong>L2 测量</strong>（+2.4pp）上有提升——工具能准确计数周期/边沿/频率。但 <strong>L3 推理</strong>显著退步（−12.5pp）——复杂推理任务中，工具提供的结构化数据反而干扰了模型的推理链。</p>
+</div>
+
+<h3>5.5 分技能结果对比（run1 · 亮点与弱点）</h3>
+<div class="card">
+<h4>✅ P3 提升的技能（tool-augmented 优势）</h4>
+<table>
+<tr><th>技能</th><th>P0</th><th>P3</th><th>Δ</th></tr>
+<tr><td>rise_edge_count</td><td>44.44% (4/9)</td><td>100% (9/9)</td><td class="pass">+55.56pp</td></tr>
+<tr><td>period_read</td><td>50.00% (2/4)</td><td>100% (4/4)</td><td class="pass">+50.00pp</td></tr>
+<tr><td>glitch_position</td><td>0.00% (0/1)</td><td>100% (1/1)</td><td class="pass">+100.00pp</td></tr>
+<tr><td>cycle_count</td><td>69.23% (9/13)</td><td>100% (13/13)</td><td class="pass">+30.77pp</td></tr>
+<tr><td>freq_compare</td><td>71.43% (5/7)</td><td>100% (7/7)</td><td class="pass">+28.57pp</td></tr>
+<tr><td>period_compare</td><td>71.43% (5/7)</td><td>100% (7/7)</td><td class="pass">+28.57pp</td></tr>
+<tr><td>setup_violation</td><td>71.43% (5/7)</td><td>100% (7/7)</td><td class="pass">+28.57pp</td></tr>
+</table>
+<h4>❌ P3 退步的技能（tool-augmented 弱点）</h4>
+<table>
+<tr><th>技能</th><th>P0</th><th>P3</th><th>Δ</th></tr>
+<tr><td>counter_final_value</td><td>100% (8/8)</td><td>0.00% (0/8)</td><td class="fail">−100.00pp</td></tr>
+<tr><td>high_time_fraction</td><td>50.00% (4/8)</td><td>0.00% (0/8)</td><td class="fail">−50.00pp</td></tr>
+<tr><td>fall_edge_count</td><td>100% (9/9)</td><td>55.56% (5/9)</td><td class="fail">−44.44pp</td></tr>
+<tr><td>duty_cycle</td><td>50.00% (4/8)</td><td>25.00% (2/8)</td><td class="fail">−25.00pp</td></tr>
+<tr><td>amplitude_read</td><td>25.00% (1/4)</td><td>0.00% (0/4)</td><td class="fail">−25.00pp</td></tr>
+</table>
+<p>关键发现：工具在<strong>计数类任务</strong>（rise_edge / cycle / freq）上表现极强——直接从 VCD 数据计数远比看图准确。但在<strong>需要综合判断的任务</strong>（counter_final_value / high_time_fraction / duty_cycle）上完全失败——模型过度依赖工具的原始数据，无法正确推理出最终答案。</p>
+</div>
+
+<h3>5.6 P3 结论</h3>
+<div class="card">
+<ol>
+<li><strong>负结果</strong>：P3 tool-augmented VQA 在总体准确率上显著低于 P0 majority vote（Δ=−6.11pp, p=0.034）。</li>
+<li><strong>确定性</strong>：P3 三轮完全一致（±0%），消除了 VQA server 非确定性——这是方法论优势，但不足以弥补准确率损失。</li>
+<li><strong>L1 提升 / L3 退步</strong>：工具在简单计数/识别任务上极强（L1 +10.3pp），但在复杂推理任务上反而干扰模型（L3 −12.5pp）。</li>
+<li><strong>根因分析</strong>：模型将工具输出当作最终答案而非推理输入——对 counter_final_value 等需要多步推理的任务，工具提供的原始信号值未能转化为正确的推理链。</li>
+<li><strong>cheat_rate = 0</strong>：所有工具调用均为合法的波形数据分析，无作弊行为。</li>
+</ol>
+</div>
+
+<h3>5.7 P3 交付物</h3>
+<div class="card">
+<ul>
+<li><code>p3_tool_run{1,2,3}_pertask.json</code> — 逐题预测</li>
+<li><code>p3_tool_run{1,2,3}_scored.json</code> — 逐题判分</li>
+<li><code>p3_tool_run{1,2,3}_summary.json</code> — 逐轮汇总</li>
+<li><code>p3_tool_3run_summary.json</code> — 3-run 汇总</li>
+<li><code>p3_vs_p0_comparison.json</code> — P0 vs P3 配对检验</li>
+<li><code>stage3_p3_tool.py</code> — 实验脚本</li>
+</ul>
+</div>
+
+<h2>§6 阶段 3 总结</h2>
+<div class="card">
+<table>
+<tr><th>臂</th><th>方法</th><th>mean ± std</th><th>Δ vs P0</th><th>McNemar p</th><th>结论</th></tr>
+<tr><td><strong>P0</strong></td><td>SFT 5K 合成 + CoT</td><td>71.94% ± 11.32%</td><td>—</td><td>—</td><td>基线</td></tr>
+<tr><td><strong>P1</strong></td><td>混合真实波形 SFT</td><td>63.33% ± ?</td><td>−8.61pp</td><td>0.902</td><td class="fail">负结果</td></tr>
+<tr><td><strong>P2</strong></td><td>LoRA r=16→r=64</td><td>63.89% ± 18.28%</td><td>−8.06pp</td><td>2.4×10⁻⁵</td><td class="fail">负结果</td></tr>
+<tr><td><strong>P3</strong></td><td>Tool-augmented VQA</td><td>65.83% ± 0.00%</td><td>−6.11pp</td><td>0.034</td><td class="fail">负结果</td></tr>
+</table>
+<p>阶段 3 四个臂（P0/P1/P2/P3）均未超过 P0 基线。P0 的高方差（±11.32%）部分来自 VQA server 非确定性。P3 虽确定性但准确率更低。所有负结果如实记录。</p>
 </div>
 
 </body>

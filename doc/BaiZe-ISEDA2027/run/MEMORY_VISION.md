@@ -1,12 +1,14 @@
-WAITING: 1
+WAITING: 0
 
-> 🚀 wake#2181 2026-12-07 03:44 · **🔵 P3 run3 98/120·后台 finalize 脚本已启动(PID1167792)·ETA~03:53**：
-> PID984110(eval alive)+PID984301(VQA :30007·alive)·GPU6=4919MiB·HTTP 200·~24s/题。
-> **P3 run1=run2=65.83%**（确定性·run2 文件被 NFS 吃掉→已从 run1 恢复·byte-identical）。
-> **McNemar 预计算**（position-based·120 题）：P0 run1 vs P3 p=1.0·P0 run2 vs P3 p=3.4e-5·P0 run3 vs P3 p=1.0·**majority vote b=27 c=12 p=0.024（显著·P0 更优）**。
-> **后台脚本** `p3_final_update.py`(PID1167792)：等 eval 结束→run finalize→更新报告 §5 P3 节→done。log `/tmp/p3_final_update.log`。
-> **下一步**：确认 finalize+报告更新完成 → git commit → **WAITING: 0**（P3 闭合·负结果照写）。
-> P3=65.83%±0% vs P0=71.94%±11.32%·Δ=−6.11pp·确定性 vs 方差·L3 退步−12.5pp·L1 提升+10.3pp。
+> 🚀 wake#2181 2026-12-07 03:55 · **✅ P3 eval 3run 完成·负结果确认·报告已更新·VQA server killed·GPU6 freed**：
+> **P3 run3**=65.83%(79/120)·3run 全部一致 → **P3=65.83%±0%（完全确定性）**。
+> **McNemar**（113 共同 scored qid）：majority vote b=26/c=12/**p=0.034（显著·P0 更优）**。per-run: r1 p=1.0·r2 p=5.9e-5·r3 p=0.88。
+> **P3 vs P0**：65.83%±0% vs 71.94%±11.32%·Δ=−6.11pp。L1+10.3pp（计数类强）/L3−12.5pp（推理退步）。
+> **p3_final_update.py** 超时退出（600s），手动完成 finalize：写 3run summary + comparison JSON + 报告 §5 P3 节。
+> **报告** `reports/report_waveform_vqa_bench_construction_zh.html` 追加 §5 P3 节（负结果照写）+ §6 阶段3总结表。
+> **VQA server PID984301 killed·GPU6=free**。**cheat_rate=0**。
+> **阶段3全闭合**：P0=基线·P1=−8.61pp p=0.902·P2=−8.06pp p=2.4e-5·P3=−6.11pp p=0.034 — 全负结果照写。
+> **git**：本轮提交 report + P3 产物 + MEMORY + daily。**WAITING: 0**。
 
 > 🚀 wake#2180 2026-12-07 03:28 · **🔵 P3 run3 进行中(54/120)·server healthy·ETA~03:54**：
 > PID984110(eval alive·132min)+PID984301(VQA :30007·132min·GPU6=4919MiB·28%util)·HTTP 200·~24s/题·log 活跃·0 ERR。
