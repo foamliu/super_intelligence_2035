@@ -1,5 +1,13 @@
 WAITING: 1
 
+> 🚀 wake#2167 2026-12-07 01:48 · **🔵 P3 eval 运行中（run1 54/120·全 [ok]·server healthy·ETA~03:05）**：
+> **P0 retrain 已完成**（10006 steps·final loss avg10=0.0078·safetensors 43MB·01:15:05）。
+> **P3 eval 运行中**：PID984110(eval)+PID984301(VQA server :30007)·GPU6=4919MiB·37%util·server healthy(curl /health ok)。
+> **P0 基线**：mean=71.94% ± 11.32%（runs=[65.83%, 85%, 65%]）。
+> **P3 = tool-augmented VQA**（prompt 注入波形信号数据 transitions/samples·113 items signal_map）。
+> **进度**：run1 54/120 全 [ok]·0 ERR·~18s/题·3run×120=360题·ETA ~03:05。
+> **下一步**：P3 3run 完成 → 检查 summary + McNemar A/B(P0 vs P3) → 报告追加 §5 P3 节 → commit。**WAITING: 1**（P3 eval 后台跑·poll）。
+
 > 🚀 wake#2166 2026-12-07 01:43 · **🔵 P3 eval 运行中（run1 42/120·全 [ok]·server healthy·ETA~03:05）**：
 > **P0 retrain 已完成**（10006 steps·final loss avg10=0.0078·safetensors 43MB·01:15:05）。
 > **P3 eval 运行中**：PID984110(eval)+PID984301(VQA server :30007)·GPU6=4919MiB·38%util·server healthy(curl /health ok)。
@@ -124,16 +132,16 @@ WAITING: 1
 
 |:---|:---|
 
-| PHASE | 🔵 P3 eval 运行中（run1 26/120·全 ok·~18s/题·ETA~03:05）：P0 r=16 71.94%✅ → P1 −8.61pp 负✅ → P2 r=64 63.89% −8.56pp p=2.4e-05 负✅ → P3 pending(eval) |
+| PHASE | 🔵 P3 eval 运行中（run1 54/120·全 ok·~18s/题·ETA~03:05）：P0 r=16 71.94%✅ → P1 −8.61pp 负✅ → P2 r=64 63.89% −8.56pp p=2.4e-05 负✅ → P3 pending(eval) |
 
-| WAITING | 1（P3 eval PID984110+PID984301 VQA :30007 GPU6·run1 26/120·ETA~03:05） |
+| WAITING | 1（P3 eval PID984110+PID984301 VQA :30007 GPU6·run1 54/120·ETA~03:05） |
 
 | 已完成 | wake#1769 三阶段(1+2+3-P0)✅ · 方法论报告(HSPICE/FineSim)✅ · wake#1765 计划书✅ · P0 SFT 71.94% p=9.67e-23 cheat=0✅ · P1 混合真实波形 SFT 负结果✅ · P5 +18.75pp p=0.0118✅ · WaveView全队列✅(p=0.008) |
 
-| 当前动作 | P3 eval 运行中（PID984110 eval + PID984301 VQA server :30007·GPU6 4919MiB 37%util·run1 26/120 全 ok·~18s/题·server healthy curl ok）。 |
+| 当前动作 | P3 eval 运行中（PID984110 eval + PID984301 VQA server :30007·GPU6 4919MiB 37%util·run1 54/120 全 ok·~18s/题·server healthy curl ok）。 |
 
 | 下一步 | ① 下轮 poll PID984110 + /tmp/p3_eval_20261207.log；② 3run 完成 → 检查 summary + McNemar A/B(P0 vs P3)；③ 报告追加 P3 节。 |
 
 | 阻塞 | CPU 瓶颈（load avg=200·pretrain 双机16卡训练饱和 CPU 调度）→ P0 retrain 36x 慢（8.30s/step vs 0.23s/step）。远期：主线 SFT/RL 阻塞于 pretrain ckpt ETA≈2026-12-25 |
 
-| 更新 | **2026-12-07 (wake#2165)**：P3 eval run1 26/120 全 ok·~18s/题·server healthy·ETA~03:05·WAITING=1。 |
+| 更新 | **2026-12-07 (wake#2167)**：P3 eval run1 54/120 全 ok·~18s/题·server healthy·ETA~03:05·WAITING=1。 |
