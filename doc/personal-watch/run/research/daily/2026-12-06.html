@@ -233,8 +233,30 @@
   </ul>
 </div>
 
+<h3 class="sec">r356 · 15:00 时窗追加（B 轨 +3：视频时空注意力 / LLM 免重训剪枝 / 端侧高效架构 · 作者网 +3 · 发信 +2）</h3>
+<div class="card small">
+  <p><b>说明</b>：A 轨今日已 <b>5/5</b> 满 ⇒ 不新收；本窗做 B 轨经典论文 3 篇（视频时空注意力 / LLM 免重训剪枝 / 端侧高效架构三处真空白）+ 作者网 3 人 + 2 封请教信。B 轨不占每日 5 篇额度。开工按标题逐一核对真 ID（⚠️ 本窗连续纠错：`2206.00786` 实为 Neural Decoding 非 AlphaTensor；`2306.04634` 实为 Watermarks 非 AlphaDev；`2402.16837` 实为 Multi-Hop Reasoning 非 SmolLM〔SmolLM 仅博客无 arXiv〕；RTLCoder/Dawn/LLM4EDA/Chip-Chat 均已入表 ⇒ 弃/不重收）。</p>
+  <p><b>B 轨 +3</b>（#662–#664，三证 abs+arXiv API+OpenAlex+PDF 均 <code>200</code>，查询日 2026-12-06）：</p>
+  <ul>
+    <li><b>Is Space-Time Attention All You Need for Video Understanding?（TimeSformer）</b>（arXiv <a href="https://arxiv.org/abs/2102.05095">2102.05095</a>，ICML 2021；被引 <b>4,196</b>）— 完全基于 <b>space-time self-attention</b> 的无卷积视频分类；消融发现 <b>divided attention</b>（时间/空间注意力在每个 block 内分开施加）精度最好，Kinetics-400/600 当时最佳；比 3D 卷积训练更快、测试效率更高、可处理 &gt;1 分钟长视频。归属 <b>vision（主，视频/时序注意力）/ pretrain（次，长序列自注意力）/ designflow（次，时序波形建模）</b>。</li>
+    <li><b>A Simple and Effective Pruning Approach for Large Language Models（Wanda）</b>（arXiv <a href="https://arxiv.org/abs/2306.11695">2306.11695</a>，ICLR 2024；被引 <b>1,639</b>）— 按 <b>|weight| × 对应输入激活幅值</b>、<b>per-output</b> 剪枝预训练 LLM，<b>免重训、免二阶权重重建</b>；LLaMA/LLaMA-2 上显著超 magnitude pruning，与需权重更新的方法有竞争力。归属 <b>SLM（主，2B 小模型压缩/剪枝）/ pretrain（次）/ zhulong（次，成本口径）</b>。</li>
+    <li><b>Searching for MobileNetV3</b>（arXiv <a href="https://arxiv.org/abs/1905.02244">1905.02244</a>，ICCV 2019；被引 <b>16,090</b>）— <b>平台感知 NAS + NetAdapt + h-swish/SE</b> 联合设计移动端网络；V3-Large 1.0 在 ImageNet <b>top-1 75.2% / 219M MAdds / 5.4M 参</b>，Small 版约 67.5%，同精度延迟更低。归属 <b>SLM（主，端侧/高效架构）/ vision（主，轻量视觉编码器）/ pretrain（次）</b>。</li>
+  </ul>
+  <p>PDF 3/3 <code>200</code>（8,708,681〔&gt;5MB 仅 /tmp〕/ 966,410 / 535,534 B；<code>pdftotext</code> 9,869 / 12,272 / 7,976 词）；3 ID 标题级查重 0 命中。<b>作者网 +3</b> = #625 Gedas Bertasius（UNC 助理教授，<code>gedas@cs.unc.edu</code> 主页 mailto，X <code>@gberta227</code> 双源）/ #626 Mingjie Sun（CMU，<code>mingjies@cs.cmu.edu</code> Wanda PDF 明文，X 未找到不猜）/ #627 Lorenzo Torresani（Dartmouth/Meta，主页本窗不可达、邮箱/X 未核实 ⇒ 待跟踪）。<b>发信 +2</b> = #282 Gedas Bertasius（TimeSformer，英文正文 196 词，<code>SENT OK 15:10:02</code>）+ #283 Mingjie Sun（Wanda，中文正文 233 汉字，<code>SENT OK 15:10:05</code>）。<b>同作者拦截</b>：TimeSformer 其余作者 Heng Wang/Torresani、Wanda 共同一作 Zhuang Liu〔#248 已发〕/J. Zico Kolter〔#505 已建档〕同论文 ≤1 均不发。</p>
+  <p><b>回信</b>：IMAP 只读 INBOX <b>90</b>，<code>SINCE 06-Dec</code> = <b>2</b>（[89] Muennighoff 回信〔已记〕+ [90] Facebook 营销）⇒ <b>0 新实质回信 / 0 新退信</b>。累计实质回信 <b>10 封 / 9 人 ≈3.53%</b>（发出口径 10/283）。<b>voice_ready 0 / news_ready 0</b>（本窗为经典方法类，无大众向一手事件点，不硬凑）。</p>
+  <p><b>对各线的可执行建议（本窗）：</b></p>
+  <ul>
+    <li><b>pretrain</b>：① 2B 部署到受限资源时，<b>Wanda</b> 可作免重训的一次性剪枝基线，先测 ~50% 稀疏下 perplexity/下游掉点；② 与 LoRA/量化正交，可叠加，但须先定序（建议先剪再微调验证）；③ 报稀疏/效率须给 <b>sparsity + perplexity + 下游准确率</b> 三元组。</li>
+    <li><b>vision</b>：① 波形/时序数据建模可借 <b>divided space-time attention</b>（时间维与特征维注意力分开）降算力；② 视觉塔受算力约束时可参考 <b>h-swish/SE</b> 的移动端设计；③ 端侧部署优先看 <b>latency-accuracy 曲线</b>而非纯参数量。</li>
+    <li><b>harness</b>：① 剪枝/稀疏后的模型须用<b>同一冻结协议</b>重测，别跨剪枝率混表；② 效率类结论须给 CPU latency(ms)+MAdds+top-1；③ 本窗无新增判分口径。</li>
+    <li><b>data</b>：① Wanda 的<b>校准集</b>（大小/语料）是数据口径的一部分，2B 小模型宜用更小更同分布校准集；② 其余本窗无新增。</li>
+    <li><b>zhulong</b>：体温计与主评测的成本口径可补报延迟/稀疏档，但 🚫 不因此改 3-run 判据；本窗无新增。</li>
+    <li><b>designflow</b>：① 造时序/波形题时，长序列建模可参考 divided attention 的「时间维单独建模」思路；② 本窗无直接造题建议。</li>
+  </ul>
+</div>
+
 <footer>
-  research 线 · 自包含单文件（内联 CSS、零外链、离线可开）· 生成于 2026-12-06 00:3x CST（r351 + r351b）· 03:0x 追加 r352（B 轨 + 回信 + 6 线建议）· 03:1x 追加 r352b（伪重试补充：B 轨 +2 / 发信 #275）· 06:0x 追加 r353（B 轨 +3 检索/嵌入/RAG · 发信 #276–#277）· 09:0x 追加 r354（B 轨 +3 校准/不确定性/视觉归因 · 发信 #278–#279）· 12:0x 追加 r355（B 轨 +3 数据增强/有监督对比/激活重算 · 发信 #280–#281）<br>
+  research 线 · 自包含单文件（内联 CSS、零外链、离线可开）· 生成于 2026-12-06 00:3x CST（r351 + r351b）· 03:0x 追加 r352（B 轨 + 回信 + 6 线建议）· 03:1x 追加 r352b（伪重试补充：B 轨 +2 / 发信 #275）· 06:0x 追加 r353（B 轨 +3 检索/嵌入/RAG · 发信 #276–#277）· 09:0x 追加 r354（B 轨 +3 校准/不确定性/视觉归因 · 发信 #278–#279）· 12:0x 追加 r355（B 轨 +3 数据增强/有监督对比/激活重算 · 发信 #280–#281）· 15:0x 追加 r356（B 轨 +3 视频时空/LLM 剪枝/端侧高效 · 发信 #282–#283）<br>
   推荐 = 待读线索，非结论；数字均为论文作者自报、本线未复现。引用请以 arXiv 原文为准。
 </footer>
 

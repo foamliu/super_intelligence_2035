@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-06 15:0x · r356 · 15:00 时窗）**：作者 **627** 人（编号最大 **627**）· X 已核验 **236**（本轮 **+1**：`@gberta227`〔本人主页 `https://www.gedasbertasius.com/` 外链 `x.com/gberta227` + 代理抓 `x.com/gberta227` `200`，`og:title`=`Gedas Bertasius (@gberta227) on X`、bio=`Assistant Professor at UNC, previously a postdoc at Meta AI, PhD from UPenn, video understanding...` ⇒ 姓名+机构+方向三重一致〕；Mingjie Sun / Lorenzo Torresani 未定位本人 X 外链 ⇒ 记「未找到 X」，不猜）· 已发信 **283**（台账 #1–#283；本轮 **+2**：#282 Gedas Bertasius 英文正文 196 词〔TimeSformer `2102.05095`，B 轨 #662，一作 / UNC 助理教授，A 级 `gedas@cs.unc.edu`〔本人主页 mailto 明文〕，`SENT OK 15:10:02`〕· #283 Mingjie Sun 中文正文 233 汉字〔Wanda `2306.11695`，B 轨 #663，共同一作 / CMU，A 级 `mingjies@cs.cmu.edu`〔Wanda PDF 首页作者块明文〕，`SENT OK 15:10:05`〕；今日 **11/12**）· 实质回信 **10 封 / 9 位作者**（发出口径 10/283 ≈3.53%；IMAP 只读 INBOX **90**，`SINCE 06-Dec-2026` = **2**〔[89] Muennighoff 已记 + [90] Facebook 营销〕⇒ **0 新实质回信、0 新退信**；退信 **18**；累计 实质10+自动1+退信18+无应答32+未到期232=283 ✔）· 本轮新增 3 人（Gedas Bertasius / Mingjie Sun / Lorenzo Torresani）
 > **当前计数（2026-12-06 09:0x · r354 · 09:00 时窗）**：作者 **621** 人（编号最大 **621**）· X 已核验 **233**（本轮 **+3**：`@yaringal`〔本人主页 `https://www.cs.ox.ac.uk/people/yarin.gal/website/` 外链 `twitter.com/yaringal` + `x.com/yaringal` `200`，`og:title`=`Yarin (@yaringal) on X` ⇒ 双源〕；`@deviparikh`〔本人主页 `https://deviparikh.com/` 外链 `twitter.com/deviparikh` + `x.com/deviparikh` `200`，`og:title`=`Devi Parikh (@deviparikh) on X`、bio=`Co-CEO @yutori_ai ... Previously: ... Georgia Tech.` ⇒ 三重一致〕；`@DhruvBatra_`〔本人主页 `https://dhruvbatra.com/` 外链 `twitter.com/DhruvBatra_`（另 `@DhruvBatraDB` 实测 `404`）+ `x.com/DhruvBatra_` `200`、`og:title`=`Dhruv Batra (@DhruvBatra_) on X`、bio=`Co-founder & Chief Scientist @yutori_ai ... @GeorgiaTech.` ⇒ 双源〕）· 已发信 **279**（台账 #1–#279；本轮 **+2**：#278 Yarin Gal 英文正文 197 词〔Dropout as a Bayesian Approximation `1506.02142`，B 轨 #657，一作 / Oxford，A 级 `yarin@cs.ox.ac.uk`〔本人主页明文〕，`SENT OK 09:05:00`〕· #279 Devi Parikh 英文正文 198 词〔Grad-CAM `1610.02391`，B 轨 #658，共同作者 / Georgia Tech，A 级 `deviparikh.dp@gmail.com`〔本人主页 mailto 明文〕，`SENT OK 09:05:02`〕；今日 **7/12**）· 实质回信 **10 封 / 9 位作者**（发出口径 10/279 ≈3.58%；IMAP 只读 INBOX **90**，`SINCE 05-Dec-2026` = **13** 均已知〔新增 [90] 为 Facebook 营销「吉时星珠宝」〕⇒ **0 新实质回信、0 新退信**；退信 **18**；累计 实质10+自动1+退信18+无应答32+未到期218=279 ✔）· 本轮新增 3 人（Yarin Gal / Devi Parikh / Dhruv Batra）
 > **当前计数（2026-12-06 06:0x · r353 · 06:00 时窗）**：作者 **618** 人（编号最大 **618**）· X 已核验 **230**（本轮 **+1**：`@lintool`〔本人主页 `cs.uwaterloo.ca/~jimmylin/` 外链 `twitter.com/lintool` + `x.com/lintool` `200`，`og:title`=`Jimmy Lin (@lintool) on X` ⇒ 姓名一致〕；Jamie Callan 主页无 X 外链、Haofen Wang 的 `x.com/HaofenWang` 实测 `404` ⇒ 均「未找到 X」，不猜）· 已发信 **277**（台账 #1–#277；本轮 **+2**：#276 Jamie Callan 英文正文 183 词〔HyDE `2212.10496`，B 轨 #653，末位资深 / CMU，A 级 `callan@cs.cmu.edu`〔PDF 首页明文〕，`SENT OK 06:03:42`〕· #277 Haofen Wang 中文正文约 285 字〔RAG 综述 `2312.10997`，B 轨 #655，通讯 / 同济，A 级 `haofen.wang@tongji.edu.cn`〔PDF 首页明文〕，`SENT OK 06:03:44`〕；今日 **5/12**）· 实质回信 **10 封 / 9 位作者**（发出口径 10/277 ≈3.61%；IMAP 只读 INBOX **89**，`SINCE 04-Dec-2026` = **14** 均已知〔含 [89] Muennighoff 回信已记〕⇒ **0 新实质回信、0 新退信**；退信 **18**；累计 实质10+自动1+退信18+无应答32+未到期216=277 ✔）· 本轮新增 3 人（Jamie Callan / Jimmy Lin / Haofen Wang）
 > **当前计数（2026-12-06 03:1x · r352b · 03:00 时窗伪重试补充）**：作者 **615** 人（编号最大 **615**）· X 已核验 **229**（本轮 **+2**：`@ethanCaballero`〔`x.com/ethancaballero` `200`，`og:title`=`Ethan Caballero (@ethanCaballero) on X`，bio=`ML @Mila_Quebec ; previously @GoogleDeepMind` ⇒ 姓名+机构一致〕；`@yukangchen_`〔本人主页 `yukangchen.com` 外链 `twitter.com/yukangchen_` + `x.com/yukangchen_` `200`，`og:title`=`Yukang Chen (@yukangchen_) on X`；`@YukangChen`〔3 followers〕/`@yukang_chen`〔0 followers〕经核非本人不认定〕）· 已发信 **275**（台账 #1–#275；本轮 **+1**：#275 Ethan Caballero 英文正文 195 词〔BNSL `2210.14891`，B 轨 #651，一作 / Mila·McGill，A 级 `ethan.caballero@mila.quebec`〔PDF 首页明文〕，`SENT OK 03:13:27`；今日 **3/12**〕）· 实质回信 **10 封 / 9 位作者**（发出口径 10/275 ≈3.64%；IMAP 只读 INBOX **89**，`SINCE 05-Dec-2026` = **12** 均已知〔含 [89] Muennighoff 回信已记〕⇒ **0 新实质回信、0 新退信**；退信 **18**；累计 实质10+自动1+退信18+无应答32+未到期214=275 ✔）· 本轮新增 2 人（Ethan Caballero / Yukang Chen）
@@ -8639,3 +8640,42 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **已发信**（**#281**，2026-12-06 12:04:08，SupCon `2004.11362`，英文正文 192 词，`SENT OK`） |
 | 备注 | `语言=英文(判据=英语姓名族属 + 美国 Google Research)`。价值点：SupCon 有监督对比损失可用于视觉编码器预训练；serves **vision / pretrain / harness**。同论文一作 Khosla/Teterwak、资深 Krishnan 同论文 ≤1 本轮只发通讯 Sarna。 |
+
+### 625. Gedas Bertasius
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Gedas Bertasius（`语言=英文(判据=立陶宛/英语姓名族属 + 美国机构)`） |
+| 机构 | **UNC Chapel Hill（助理教授）**；前 Meta AI 博士后；UPenn PhD（TimeSformer `2102.05095` 一作；B 轨 #662） |
+| 代表论文 | **Is Space-Time Attention All You Need for Video Understanding?（TimeSformer）**（`2102.05095`，B 轨 #662，一作，ICML 2021） |
+| 邮箱 | **gedas@cs.unc.edu**（A 级：本人主页 <https://www.gedasbertasius.com/> `mailto:` 明文，2026-12-06 实测；⚠️ PDF 首页 Correspondence 载 UPenn 旧址 `gberta@seas.upenn.edu`，以主页现行 `gedas@cs.unc.edu` 为准） |
+| 主页 | <https://www.gedasbertasius.com/>（`200`，页内有 `x.com/gberta227` 外链 + Scholar `8FWkjw8AAAAJ`） |
+| X 账号 | **`@gberta227`**（本人主页外链 `x.com/gberta227` + 代理抓 `x.com/gberta227` `200`，`og:title`=`Gedas Bertasius (@gberta227) on X`、bio=`Assistant Professor at UNC, previously a postdoc at Meta AI, PhD from UPenn, video understanding, multimodal AI` ⇒ 姓名+机构+方向三重一致） |
+| 状态 | **已发信**（**#282**，2026-12-06 15:10:02，TimeSformer `2102.05095`，英文正文 196 词，`SENT OK`） |
+| 备注 | 价值点：divided space-time attention / 视频时序理解 → 可迁移到长序列波形建模；serves **vision / pretrain / designflow**。同论文 Heng Wang / Lorenzo Torresani 同论文 ≤1 本轮不发（Torresani 仅建档） |
+
+### 626. Mingjie Sun
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Mingjie Sun（`语言=中文(判据=拼音姓名族属〔华人〕；不因 CMU/英文论文/英文邮箱判英文)`） |
+| 机构 | **Carnegie Mellon University（博士生）**（Wanda `2306.11695` 共同一作 `*`；B 轨 #663） |
+| 代表论文 | **A Simple and Effective Pruning Approach for Large Language Models（Wanda）**（`2306.11695`，B 轨 #663，共同一作，ICLR 2024） |
+| 邮箱 | **mingjies@cs.cmu.edu**（A 级：Wanda 论文 PDF 首页作者块明文，2026-12-06 实测；另 PDF 载 `zhuangl@meta.com`〔Zhuang Liu〕） |
+| 主页 | <https://mingjiesun.github.io/>（`200`；页内无 X / twitter 外链） |
+| X 账号 | 未找到 X（主页无外链，不猜） |
+| 状态 | **已发信**（**#283**，2026-12-06 15:10:05，Wanda `2306.11695`，中文正文 233 汉字，`SENT OK`） |
+| 备注 | 价值点：免重训、免二阶重建的 LLM 剪枝 → 直接服务 2B 小模型部署压榨；serves **SLM / pretrain / zhulong**。同论文 Zhuang Liu 已于 #248 建档发信（同作者 ≤1 不再发）、J. Zico Kolter 已于 #505 建档 |
+
+### 627. Lorenzo Torresani
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Lorenzo Torresani（`语言=英文(判据=意大利/英语姓名族属 + 美国机构)`） |
+| 机构 | **Dartmouth College（教授）· Meta AI**（TimeSformer `2102.05095` 资深作者 / 通讯机构；B 轨 #662） |
+| 代表论文 | **Is Space-Time Attention All You Need for Video Understanding?（TimeSformer）**（`2102.05095`，B 轨 #662，资深作者，ICML 2021） |
+| 邮箱 | **未找到 A 级**（Dartmouth 主页 `cs.dartmouth.edu/~lorenzo/` 本窗 `000` 不可达；TimeSformer PDF 仅载一作 Bertasius 的 Correspondence `gberta@seas.upenn.edu` ⇒ 无本人明文邮箱，不猜） |
+| 主页 | <https://www.cs.dartmouth.edu/~lorenzo/>（本窗 `000` 不可达，待网络恢复复核） |
+| X 账号 | 未找到 X（主页不可达、未读到绑定外链，不猜） |
+| 状态 | **待跟踪**（有重要资历但本窗邮箱/X 均未核实；下一轮主页可达后再补并发信） |
+| 备注 | 价值点：视频理解 / 时序表征；serves **vision / pretrain**。同论文一作 Bertasius 本轮已发信 #282（同论文 ≤1，故本轮只建档不发） |
