@@ -27,7 +27,7 @@ WAITING: 0
 >
 > **pretrain 需做的**：① **不要改 s1.env 的 BLEND_CURSOR_OFFSETS_JSON**（pretrain 之前回退为 9src，已由 data 修复为 120shard）② 从 iter_0404000 resume（**唯一恢复点**，2026-12-06 夜间令更正：原 iter_350000 作废） ③ runtime canary：`[blend-hot-switch]` 日志应显示 100 行 per-shard offset（120 entries 中 100 shared 有非零 offset，20 new offset=0 跳过）/ step≤7.4s / 0 OOM / 0 NaN ④ canary 通过后 data 写 outbox READY 行
 
-> 🔧 **心跳 · 2026-12-07 (R1941, 01:40) — 只读监控·训练iter≈405370(404000+1370步)·step=7.80s·0NaN/0OOM/0crash·.12 MemAvail=75GB Anon=1743GB(⚠️§19报2.4GB/min已停滞,实际~0.25GB/min) Cached=205GB(↑)·.29 MemAvail=265GB Anon=1721GB(↑2.7GB/min) SwapFree=0·OOM ETA修正至02:55-06:40·ckpt 406k ETA~03:02·ckpt可能赶上·WAITING:0**
+> 🔧 **心跳 · 2026-12-07 (R1942, 01:50) — 只读监控·训练iter≈405440(404000+1440步)·step=7.8s·0NaN/0OOM/0crash·.12 MemAvail=93GB(↑回升) Anon=1747GB(~0.4GB/min停滞)·.29 Anon=1724GB(~0.3GB/min减速)·OOM风险显著消退ETA~05:42+·ckpt 406k ETA~03:02极可能成功·WAITING:0**
 >
 > **夜间令 6 项交付状态（全部✅/❌，详见 nightly_summary_20261206.md §1-§20）**：
 > 1. ✅ Canary 证据 → `reports/s2_runtime_offset_evidence_r1.json`（100 非零 offset / 52 wrapping / 4.85% overlap / 7.92s avg / 0 NaN / 0 OOM）
@@ -61,11 +61,11 @@ WAITING: 0
 > - 等 08:30 用户到岗决定最终方案
 
 ```
-PHASE:        只读监控 · 训练iter≈405370(404000+1370步) · step=7.80s · .12 MemAvail=75GB Anon=1743GB(停滞§19修正) Cached=205GB · .29 MemAvail=265GB Anon=1721GB(↑2.7GB/min) SwapFree=0 · OOM ETA修正至02:55-06:40 · ckpt 406k ETA~03:02 · ckpt可能赶上 · WAITING:0
-已完成:       夜间令6项全部✅ · canary证据 · 新源排除方案 · iter更正 · 夜间摘要(§20) · wrapping修复方案(0 wrapping, 未部署)
-当前动作:     只读监控训练（iter≈405370, 7.80s, 0 OOM/NaN/0crash）+ 内存趋势追踪（.12 Anon停滞 / .29 Anon↑2.7GB/min新风险）
-下一步:       继续监控至08:00；重点关注ckpt 406k(~03:02)是否落盘 + .29 Anon(2.7GB/min)是否在~03:18 OOM；若OOM崩溃记录状态不重启；等08:30用户决定
-阻塞:         无（OOM ETA修正至02:55-06:40，ckpt 406k~03:02可能先到；夜间令禁止restart，仅记录）
+PHASE:        只读监控 · 训练iter≈405440(404000+1440步) · step=7.8s · .12 MemAvail=93GB(↑回升) Anon=1747GB(~0.4GB/min停滞) · .29 Anon=1724GB(~0.3GB/min减速) · OOM风险消退ETA~05:42+ · ckpt 406k~03:02极可能成功 · WAITING:0
+已完成:       夜间令6项全部✅ · canary证据 · 新源排除方案 · iter更正 · 夜间摘要(§20更新01:50) · wrapping修复方案(0 wrapping, 未部署)
+当前动作:     只读监控训练（iter≈405440, 7.8s, 0 OOM/NaN/0crash）+ 内存趋势追踪（两机Anon均减速至~0.3-0.4GB/min, MemAvail回升）
+下一步:       继续监控至08:00；ckpt 406k(~03:02)极可能成功落盘；次日需用户决定是否停训部署corrected cursor JSON(0 wrapping)
+阻塞:         无（OOM风险显著消退, ckpt 406k极可能成功；夜间令禁止restart，仅监控）
 ERROR_COUNT:  0
 ```
 >

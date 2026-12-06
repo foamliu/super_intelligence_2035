@@ -549,3 +549,19 @@
 **应对**：夜间令禁止 restart / 改训练文件 → 继续只读监控。若 OOM 崩溃则记录崩溃状态，不重启，等 08:30 用户决定。
 
 **⏱ 下次唤醒重点**：① 训练是否存活 ② .12 Anon 是否维持停滞 ③ .29 Anon 增速是否维持 2.7GB/min（.29 可能成新瓶颈） ④ ckpt 406,000 是否已落盘 ⑤ MemAvail 趋势
+
+### §20 更新 · 01:50 · MemAvailable 回升至 93GB · Anon 两机均 ~0.33GB/min · OOM 风险显著消退
+
+**01:50 实测**（/proc/meminfo + autokill log）：
+- **.12**: MemAvail=**93GB**（↑from 75GB at 01:40 — cache 回收致回升 +18GB）/ Anon=**1,747GB**（+4GB in 10min = **0.4GB/min**）/ 144 step lines → iter ≈ 405,440
+- **.29**: Anon=**1,724GB**（+3GB in 10min = **0.3GB/min** — 较 §20 的 2.7GB/min **大幅减速**）
+- 训练存活 ✅ / 0 NaN / 0 OOM / step ~7.8s 稳定
+- 最新 ckpt: 仍 404,000（406,000 未到）
+
+**OOM ETA 最终修正**：
+- .12: MemAvail=93GB + Anon ~0.4GB/min → 93÷0.4 = 232min → **~05:42**（且 MemAvailable 在回升，实际可能更久）
+- .29: Anon ~0.3GB/min → 265÷0.3 = 883min → **~16:23**（.29 不再是瓶颈）
+- **结论**: OOM 风险**显著消退**。§19 的 2.4GB/min 是 01:26-01:35 脉冲期瞬时速率（可能 DataLoader epoch 边界/GC），不具外推性。两机 Anon 均已减速至 ~0.3-0.4GB/min。
+- **ckpt 406k ETA**: 剩 560 步 × 7.8s ≈ 73min → **~03:02** → **极可能成功落盘**
+
+**应对**：继续只读监控至 08:00。ckpt 406k 落盘后训练仍可能继续，但 wrapping 问题（52 shard / 4.85% overlap）未解决 → 次日需用户决定是否停训部署 corrected cursor JSON。
