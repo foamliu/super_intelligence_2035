@@ -6634,3 +6634,65 @@ echo "=== DONE 326 | $(date '+%F %T') ==="
 [0] host=whag0pgpuap29 is_.17=0 date=2026-12-06 10:37:54
 SKIP: RUN 326 仅 .17 执行
 ```
+
+---
+
+## RUN_ID 326 · 2026-12-06 10:37:55 · host=`whag0pgpuap12` · exit=0
+
+**命令**
+```bash
+set -u
+IS17=0; [ "$(hostname -I 2>/dev/null | grep -c '10.252.32.17')" -gt 0 ] && IS17=1
+case "$(hostname)" in *p17*|*17*) IS17=1;; esac
+echo "[0] host=$(hostname) is_.17=$IS17 date=$(date '+%F %T')"
+if [ "$IS17" -ne 1 ]; then echo "SKIP: RUN 326 仅 .17 执行"; exit 0; fi
+
+echo "== A. 全量监听端口（不过滤）=="
+ss -tlnp 2>/dev/null | head -100
+
+echo "== B. 33xx 监听与连接 =="
+ss -tln 2>/dev/null | awk '{print $4}' | sed 's/.*://' | sort -n | uniq | awk '$1>=3000 && $1<4000{print "  LISTEN "$1}'
+ss -tanp 2>/dev/null | grep -E ':333[0-9]|172\.19\.|10\.251\.36\.15' | cut -c1-190 | head -30
+
+echo "== C. 本机 3300-3400 逐个探活 + 指纹 =="
+for p in $(seq 3300 3400); do
+  if timeout 1 bash -c "echo > /dev/tcp/127.0.0.1/$p" 2>/dev/null; then
+    echo "  LOCAL $p OPEN"
+    timeout 3 bash -c "exec 3<>/dev/tcp/127.0.0.1/$p; head -c 64 <&3" 2>/dev/null | tr -d '\000' | head -1 | sed 's/^/    banner: /'
+    echo -n "    http: "; timeout 4 curl -m4 -sS -o /dev/null -w '%{http_code}\n' "http://127.0.0.1:$p/" 2>/dev/null || echo ERR
+  fi
+done
+
+echo "== D. 隧道/转发进程（看 -L/-R 端口）=="
+ps -eo pid,lstart,cmd 2>/dev/null | grep -Ei 'ssh |autossh|tunnel|socat|frpc|chisel|ngrok|relay' | grep -v grep | cut -c1-220 | head -20
+
+echo "== E. sshd 自 12-04 的 forward 记录 =="
+(journalctl -u sshd --since '2026-12-04 00:00' --no-pager 2>/dev/null || cat /var/log/secure /var/log/auth.log 2>/dev/null) | grep -Ei 'forward|listen|3333|3334|3335|Accepted|disconnect' | tail -40 | cut -c1-200
+
+echo "== F. 反向探 PC 172.19.195.133 =="
+ip route get 172.19.195.133 2>/dev/null
+for p in 22 3333 3334 3335 3389 18096 8664; do
+  if timeout 3 bash -c "echo > /dev/tcp/172.19.195.133/$p" 2>/dev/null; then echo "  PC:$p OPEN"; else echo "  PC:$p closed/filtered"; fi
+done
+for p in $(seq 3330 3340); do timeout 1 bash -c "echo > /dev/tcp/172.19.195.133/$p" 2>/dev/null && echo "  PC SCAN $p OPEN"; done
+
+echo "== G. 反向探 .15 10.251.36.15 =="
+for p in 22 3333 3334; do
+  if timeout 3 bash -c "echo > /dev/tcp/10.251.36.15/$p" 2>/dev/null; then echo "  .15:$p OPEN"; else echo "  .15:$p closed/filtered"; fi
+done
+
+echo "== H. 既有隧道日志 =="
+ls -lt /tmp/*tunnel* /tmp/*relay* 2>/dev/null | head -8
+for f in /tmp/*tunnel*; do [ -f "$f" ] && { echo "  -- $f --"; tail -6 "$f" | cut -c1-180; }; done
+
+echo "== I. 落盘快照（供 diff）=="
+mkdir -p /tmp/tunnel_census && ss -tlnp > "/tmp/tunnel_census/ss_$(date +%Y%m%d_%H%M).txt" 2>/dev/null; ls -l /tmp/tunnel_census 2>/dev/null | tail -5
+
+echo "=== DONE 326 | $(date '+%F %T') ==="
+```
+
+**输出**
+```
+[0] host=whag0pgpuap12 is_.17=0 date=2026-12-06 10:37:55
+SKIP: RUN 326 仅 .17 执行
+```
