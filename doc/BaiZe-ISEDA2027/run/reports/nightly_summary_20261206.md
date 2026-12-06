@@ -150,3 +150,19 @@
 1. 若 03:00 前 AnonPages 仍持续增长，考虑提前（08:00 前）部署 corrected 方案并重启
 2. corrected 方案权重再分配后 shard 数不变，内存画像可能不变 → step time 超标问题需另行解决
 3. pretrain 需确认不再回退 s1.env 的 CURSOR JSON
+
+### §24 更新 · 02:12 · 训练存活 iter=405,600 · .12 MemAvail=49GB(↑微回升) · Anon=1770GB · OOM 风险维持 · ckpt 406k ETA~03:03
+
+**02:12 实测**（worker log 02:10:20 + /proc/meminfo + ssh .29）：
+- **训练**: 存活 ✅ / iter=**405,600**（worker log 02:10:20）/ step last3=7718/8090/7929ms → avg **~7.91s** / 0 NaN / 0 skip / 0 OOM / 0 crash
+- **loss**: 1.463–1.470（stable ~1.47）/ grad norm 0.081–0.093 / LR warmup 8.0e-4/1e-3（1600/2000）
+- **ckpt**: 仍 **404,000** / 剩 400 步 × 7.9s ≈ 53min → **ETA ~03:03**
+- **.12**: MemAvail=**49GB**（↑ 46→49 = +3GB/5min 微回升）/ Anon=**1,770GB**（↑ 1768→1770 = +2GB/5min 增速放缓）/ Cached=**167GB** / SwapFree=**359MB**
+- **.29**: MemAvail=**229GB** / Anon=**1,754GB** / Cached=**259GB** / SwapFree=**0**
+- **OOM 风险**: ⚠️ **中高** — Anon 增速从 +1.6GB/min 降至 +0.4GB/min，MemAvail 微回升。167GB Cached 可被 kernel 回收作 buffer。ckpt 406k 仍大概率先于 OOM 落盘。
+
+**canary / READY 状态（不变）**: 52 wrapping / 4.85% overlap / corrected JSON 就绪未部署 / READY 未写 ✅
+
+**夜间令 6 项状态（不变）**: 1✅ 2✅ 3✅ 4❌(正确) 5✅ 6✅(本文)
+
+**⏱ 下次唤醒重点**: ① 训练是否存活 ② ckpt 406k 是否落盘 ③ .12 MemAvail 趋势 ④ 08:00 前出最终摘要

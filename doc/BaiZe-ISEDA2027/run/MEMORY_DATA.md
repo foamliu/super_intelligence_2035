@@ -27,7 +27,7 @@ WAITING: 0
 >
 > **pretrain 需做的**：① **不要改 s1.env 的 BLEND_CURSOR_OFFSETS_JSON**（pretrain 之前回退为 9src，已由 data 修复为 120shard）② 从 iter_0404000 resume（**唯一恢复点**，2026-12-06 夜间令更正：原 iter_350000 作废） ③ runtime canary：`[blend-hot-switch]` 日志应显示 100 行 per-shard offset（120 entries 中 100 shared 有非零 offset，20 new offset=0 跳过）/ step≤7.4s / 0 OOM / 0 NaN ④ canary 通过后 data 写 outbox READY 行
 
-> 🔧 **心跳 · 2026-12-07 (R1945, 02:08) — 只读监控·训练存活iter=405580(404000+1580步)·step~7.84s·0NaN/0OOM/0crash·ckpt 406k ETA~03:03(420步)·.12 MemAvail=46GB(↓加速-2.2GB/min)·Anon=1768GB(↑加速+1.6GB/min·回落趋势已反转)·OOM风险升高·ckpt vs OOM赛跑·.29 MemAvail=233GB充裕·canary仍未过(52wrap/4.85%)·READY正确未写·corrected JSON就绪未部署·夜间令禁止restart·WAITING:0**
+> 🔧 **心跳 · 2026-12-07 (R1946, 02:12) — 只读监控·训练存活iter=405600(404000+1600步)·step~7.91s·0NaN/0OOM/0crash·ckpt 406k ETA~03:03(400步)·.12 MemAvail=49GB(微回升from46)·Anon=1770GB(增速放缓+0.4GB/min)·OOM风险中高·167GB Cached可回收·ckpt大概率先于OOM·.29 MemAvail=229GB充裕·canary仍未过(52wrap/4.85%)·READY正确未写·corrected JSON就绪未部署·夜间令禁止restart·夜间摘要§24已更新·WAITING:0**
 >
 > **夜间令 6 项交付状态（全部✅/❌，详见 nightly_summary_20261206.md §1-§20）**：
 > 1. ✅ Canary 证据 → `reports/s2_runtime_offset_evidence_r1.json`（100 非零 offset / 52 wrapping / 4.85% overlap / 7.92s avg / 0 NaN / 0 OOM）
