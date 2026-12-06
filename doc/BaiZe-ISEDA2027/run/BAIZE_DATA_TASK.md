@@ -1,4 +1,8 @@
 # BAIZE_DATA_TASK.md
+### ❓ 用户询问（2026-12-06 11:1x）
+
+> **用户原话**：「12src->5src 后，S2 的训练数据跟 S1 是否仍然零重叠」
+
 
 > ## 🔴 用户令（Cline 代录）· 2026-12-05 20:1x · **code/math merge & pre-blend & TSV 部署归 data 线，请回收长期主导权**
 >
