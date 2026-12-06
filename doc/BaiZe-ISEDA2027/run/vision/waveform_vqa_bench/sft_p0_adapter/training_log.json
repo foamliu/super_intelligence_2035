@@ -7,7 +7,7 @@
   "n_records": 5003,
   "n_steps": 10006,
   "final_loss_avg10": 0.0078,
-  "total_time_s": 2335.3,
+  "total_time_s": 83219.0,
   "adapter_dir": "/nas_data/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/vision/waveform_vqa_bench/sft_p0_adapter",
-  "ts": "2026-12-01T23:41:45"
+  "ts": "2026-12-07T01:15:05"
 }

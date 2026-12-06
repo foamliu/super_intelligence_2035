@@ -1,9 +1,9 @@
 ---
-base_model: /nas_data/app.e0031982/models/Qwen3.5-2B
+base_model: /tmp/qwen35_2b_local
 library_name: peft
 pipeline_tag: text-generation
 tags:
-- base_model:adapter:/nas_data/app.e0031982/models/Qwen3.5-2B
+- base_model:adapter:/tmp/qwen35_2b_local
 - lora
 - transformers
 ---

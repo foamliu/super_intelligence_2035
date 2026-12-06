@@ -3,7 +3,7 @@
   "alpha_pattern": {},
   "arrow_config": null,
   "auto_mapping": null,
-  "base_model_name_or_path": "/nas_data/app.e0031982/models/Qwen3.5-2B",
+  "base_model_name_or_path": "/tmp/qwen35_2b_local",
   "bias": "none",
   "corda_config": null,
   "ensure_weight_tying": false,
@@ -32,13 +32,13 @@
   "rank_pattern": {},
   "revision": null,
   "target_modules": [
-    "down_proj",
-    "k_proj",
-    "up_proj",
     "v_proj",
-    "q_proj",
+    "up_proj",
     "o_proj",
-    "gate_proj"
+    "q_proj",
+    "k_proj",
+    "gate_proj",
+    "down_proj"
   ],
   "target_parameters": null,
   "task_type": "CAUSAL_LM",
