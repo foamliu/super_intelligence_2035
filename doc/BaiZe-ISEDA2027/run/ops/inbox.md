@@ -1,4 +1,31 @@
 # OPS INBOX — 运维下发命令（外部运维编辑，中继只读）
+<!-- RUN_ID: 351 -->## RUN_ID 351 — 🛑 立即停训（用户令 19:2x）
+
+```bash
+set -u
+echo "[0] host=$(hostname) date=$(date '+%F %T')"
+cd /nas_train/app.e0031982/code/super_intelligence_2035 2>/dev/null || exit 0
+case "$(hostname)" in *ap12*) PEER=10.239.2.29;; *) PEER=10.239.2.12;; esac
+echo "PEER=$PEER"
+echo "== loaded iteration =="
+grep -E 'loading distributed checkpoint' /tmp/baize_s1_baize2b_master.log 2>/dev/null | tail -2 | cut -c1-170
+echo "== TERM local =="
+pkill -TERM -f 'pretrain_launcher\.py' 2>/dev/null; pkill -TERM -f 'torchrun' 2>/dev/null; pkill -TERM -f 'train\.sh' 2>/dev/null; echo term_local
+echo "== TERM peer =="
+timeout 15 ssh -o BatchMode=yes -o ConnectTimeout=5 -o StrictHostKeyChecking=no "$PEER" 'pkill -TERM -f "pretrain_launcher.py"; pkill -TERM -f "torchrun"; pkill -TERM -f "train.sh"; echo term_peer' 2>&1 | head -3
+sleep 15
+pkill -KILL -f 'pretrain_launcher\.py' 2>/dev/null; pkill -KILL -f 'torchrun' 2>/dev/null; pkill -KILL -f 'train\.sh' 2>/dev/null
+timeout 15 ssh -o BatchMode=yes -o ConnectTimeout=5 -o StrictHostKeyChecking=no "$PEER" 'pkill -KILL -f "pretrain_launcher.py"; pkill -KILL -f "torchrun"; pkill -KILL -f "train.sh"; echo kill_peer' 2>&1 | head -3
+sleep 5
+echo "== after local =="
+pgrep -af 'train|torchrun|pretrain_launcher' 2>/dev/null | head -5 | cut -c1-110 || echo none
+nvidia-smi --query-gpu=index,utilization.gpu,memory.used --format=csv,noheader 2>/dev/null | head -8
+echo "== after peer =="
+timeout 12 ssh -o BatchMode=yes -o ConnectTimeout=5 -o StrictHostKeyChecking=no "$PEER" 'pgrep -af "train|torchrun|pretrain_launcher" | head -4 | cut -c1-100; nvidia-smi --query-gpu=index,memory.used --format=csv,noheader | head -8' 2>&1 | head -12
+echo "=== DONE | $(date '+%F %T') ==="
+```
+
+
 <!-- RUN_ID: 350 -->## RUN_ID 350 — 重启点确认：从 350k 还是 404k 起（只读 · .12 · 2026-12-06 19:2x）
 
 ```bash
