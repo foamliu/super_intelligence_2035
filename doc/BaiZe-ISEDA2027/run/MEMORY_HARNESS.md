@@ -108,10 +108,10 @@ HTTP 429 time=93.5s               （5 次 retry 全失败后返回 429）
 - **金标清单 sha256**：`a88158d237824dfbd2fb780eabefe0fdc4c2a29862eb9fa38872b2a3e09c01ec`
 
 ```
-PHASE:        9-way ablation predict (fixed 100-set) — arms running
+PHASE:        9-way ablation predict (fixed 100-set) — arms restarted after crash, resuming
 已完成:       arm8 done(101/100); 分母bug修复(04d584e); 429排查(Q1-Q4已答)
-当前动作:     12:41 巡检 — 8 arms alive, 746/900 done, 429~8.7% (上游限流), CPU/RSS 正常
-下一步:       等 8 arms 跑完 → merge+eval(分母=100/arm) → 出 ablation 报告
+当前动作:     12:50 巡检 — 发现 8 arms 全部 crash(进程消失,日志停在12:45),已用 launch_ablation_9way.sh run1 + ABLATION_IDS_FILE 重启,9 arms resuming(checkpoint skip 已跑成,补跑 infra-failed). CPU≤7.7%·RSS≤0.2GB·load 24/224. 750/900 done pre-restart
+下一步:       等 9 arms 跑完剩余 pending → merge+eval(分母=100/arm) → 出 ablation 报告
 阻塞:         无
 ERROR_COUNT:  0
 ```
