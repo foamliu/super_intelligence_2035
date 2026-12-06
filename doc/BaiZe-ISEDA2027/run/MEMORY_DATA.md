@@ -25,7 +25,7 @@ WAITING: 0
 >
 > **READY 行未写**——等 pretrain 的 200 步 canary 通过后再写。
 >
-> **pretrain 需做的**：① **不要改 s1.env 的 BLEND_CURSOR_OFFSETS_JSON**（pretrain 之前回退为 9src，已由 data 修复为 120shard）② 从 iter_350000 resume ③ runtime canary：`[blend-hot-switch]` 日志应显示 100 行 per-shard offset（120 entries 中 100 shared 有非零 offset，20 new offset=0 跳过）/ step≤7.4s / 0 OOM / 0 NaN ④ canary 通过后 data 写 outbox READY 行
+> **pretrain 需做的**：① **不要改 s1.env 的 BLEND_CURSOR_OFFSETS_JSON**（pretrain 之前回退为 9src，已由 data 修复为 120shard）② 从 iter_0404000 resume（**唯一恢复点**，2026-12-06 夜间令更正：原 iter_350000 作废） ③ runtime canary：`[blend-hot-switch]` 日志应显示 100 行 per-shard offset（120 entries 中 100 shared 有非零 offset，20 new offset=0 跳过）/ step≤7.4s / 0 OOM / 0 NaN ④ canary 通过后 data 写 outbox READY 行
 
 > 🔧 **心跳 · 2026-12-06 (R1919, 22:0x) — 重新部署 120shard JSON（修复 pretrain 回退为 9src）· gen_blend 兼容性验证·等 pretrain canary·WAITING:0**
 >
@@ -59,7 +59,7 @@ WAITING: 0
 > 2. Backup: `cp /nas_train/app.e0031982/code/baize-llm/configs/blend_s2_preblend.tsv /nas_train/app.e0031982/code/baize-llm/configs/blend_s2_preblend.tsv.bak_5src_20261206`
 > 3. Deploy: `cp /nas_train/app.e0031982/code/baize-llm/configs/blend_s2_preblend_9src_zerovlap.tsv /nas_train/app.e0031982/code/baize-llm/configs/blend_s2_preblend.tsv`
 > 4. Add to common.env: `export BLEND_CURSOR_OFFSETS_JSON="/nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/data/blendswitch/cursor_offsets_350k_9src.json"`
-> 5. pretrain restart from iter_350000: `bash train.sh s1` (s1.env has BLEND_TSV → blend_s2_preblend.tsv)
+> 5. pretrain restart from iter_0404000 (唯一恢复点): `bash train.sh s1` (s1.env has BLEND_TSV → blend_s2_preblend.tsv)
 > 6. Smoke 50 steps: check `[blend-hot-switch]` log lines appear, step ≤7.4s, 0 OOM, 0 NaN
 > 7. If smoke passes → continue long run to 700k
 >
