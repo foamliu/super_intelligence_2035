@@ -1,0 +1,13 @@
+안녕하세요, Kong 박사님.
+
+저는 Yang Liu라고 하며, LLM agent 연구를 하고 있습니다. 홈페이지는 https://foamliu.github.io/ 입니다. 논문 "HiFi-GAN"을 읽고, 멜 스펙트로그램을 고품질 파형으로 복원하는 구조—특히 multi-period discriminator(MPD)와 multi-scale discriminator(MSD)의 조합—가 저희가 만드는 짧은 논문 해설 영상의 TTS 나레이션 파이프라인에 잘 맞을 것 같아 연락드립니다.
+
+세 가지를 여쭙고 싶습니다.
+1) MPD의 period 집합과 MSD의 scale 집합은 샘플레이트·화자·언어에 얼마나 민감한가요? 소량(수 시간)의 중국어/한국어 나레이션 데이터에서는 어떤 기준으로 고르면 좋을까요?
+2) MRF(multi-receptive field fusion)의 커널 크기·dilation 조합을 정할 때 MOS와 실시간성(CPU 13.44x) 사이 trade-off를 어떻게 보셨는지요?
+3) 사전학습 모델을 도메인 특화 소량 데이터로 파인튜닝할 때 과적합이나 금속성 아티팩트를 줄이는 실무 팁이 있을까요?
+
+바쁘신 중에 읽어주셔서 감사합니다.
+
+감사합니다.
+Yang Liu

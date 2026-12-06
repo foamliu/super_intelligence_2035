@@ -1,0 +1,14 @@
+Sehr geehrter Herr Dr. Morris,
+
+I am Yang Liu, a researcher working on LLM agents (https://foamliu.github.io/). Your AAAI 2019 paper clarified for us the exact gap between what standard message-passing GNNs can and cannot distinguish, which matters because we build graph tasks from real circuit netlists where two designs may differ only by local rewrites.
+
+Three questions:
+
+1. For graph pairs that differ by small local edits (as in netlist rewrites), is there a cheap pre-check to decide whether 1-WL already separates them, before computing a k-GNN?
+2. How does k-GNN cost scale with k and graph size in practice; for graphs of a few thousand nodes, which k is the practical ceiling?
+3. When does higher-order (k≥2) information actually help generalization rather than just fitting, compared with adding more message-passing layers or richer node features?
+
+Your answer will directly inform whether we need k-WL-level discriminators in our task design. Thank you for your time.
+
+Best regards,
+Yang Liu
