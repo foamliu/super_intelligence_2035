@@ -7859,3 +7859,38 @@ echo "=== DONE 335 | $(date '+%F %T') ==="
 ```
 SKIP: RUN 335 仅 .12
 ```
+
+---
+
+## RUN_ID 336 · 2026-12-06 14:03:39 · host=`whag0pgpuap29` · exit=0
+
+**命令**
+```bash
+set -u
+case "$(hostname)" in *ap12*) ;; *) echo "SKIP: RUN 336 仅 .12"; exit 0;; esac
+echo "[0] host=$(hostname) date=$(date '+%F %T')"
+export PATH="$HOME/.npm-global/bin:$PATH"
+cd /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run || exit 0
+echo "== 确认无旧 data agent（只看 opencode）=="
+ps -eo pid,cmd | grep 'opencode run' | grep 'BAIZE_DATA_TASK' | grep -v grep | cut -c1-120 || echo "  none"
+PROMPT="$(cat BAIZE_DATA_TASK.md)"
+CARD="
+
+## 本轮任务卡（运维 2026-12-06）
+- 只回答「重做零重叠 S2 数据」的方案问题；不要启动 merge / 分词 / 部署 / 改训练。
+- 结果写入 MEMORY_DATA.md 顶部 + reports/report_s2_zero_overlap_plan_zh.html。
+- 40 分钟内完成。
+"
+LOG="/tmp/data_answer_$(date +%H%M%S).log"
+setsid env -u http_proxy -u https_proxy -u HTTP_PROXY -u HTTPS_PROXY -u all_proxy -u ALL_PROXY -u ftp_proxy -u FTP_PROXY -u OPENAI_API_KEY -u OPENAI_API_URL -u API_TYPE timeout -k 15 2400 opencode run --auto -m agi-gateway/glm-5.2 "$PROMPT$CARD" < /dev/null > "$LOG" 2>&1 &
+PID=$!
+echo "  started pid=$PID log=$LOG"
+sleep 3
+ps -p "$PID" -o pid,etime,cmd --no-headers 2>/dev/null | cut -c1-140 || echo "  WARN: exited early"
+echo "=== DONE 336 | $(date '+%F %T') ==="
+```
+
+**输出**
+```
+SKIP: RUN 336 仅 .12
+```
