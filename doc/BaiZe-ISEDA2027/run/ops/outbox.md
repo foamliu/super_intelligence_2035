@@ -7274,3 +7274,133 @@ Everything up-to-date
 [push] push OK.
 === DONE 329 | 2026-12-06 13:49:46 ===
 ```
+
+---
+
+## RUN_ID 330 · 2026-12-06 13:53:53 · host=`whag0pgpuap12` · exit=0
+
+**命令**
+```bash
+set -u
+H=$(hostname)
+case "$H" in *ap12*|*ap29*) ;; *) echo "SKIP: RUN 330 仅 .12/.29"; exit 0;; esac
+echo "[0] host=$H date=$(date '+%F %T')"
+for f in /tmp/baize_s1_baize2b_worker.log /tmp/baize_s1_baize2b_master.log; do
+  [ -f "$f" ] || continue
+  echo "== $f lines=$(wc -l < "$f") first_mtime=$(date -r "$f" '+%F %T') =="
+  head -2 "$f" | cut -c1-180
+  echo "-- iter 350001-350006 --"
+  grep -E 'iteration +35000[0-6]' "$f" | head -6 | cut -c1-200
+  echo "-- iter 403665-403670 --"
+  grep -E 'iteration +40366[5-9]|iteration +403670' "$f" | tail -3 | cut -c1-200
+done
+echo "== cursor offsets 日志计数 =="
+grep -c 'Applying cursor offsets' /tmp/baize_s1_baize2b_master.log /tmp/baize_s1_baize2b_worker.log 2>/dev/null || true
+echo "== 启动/resume 日志 =="
+for f in /tmp/baize_s1_baize2b.log /tmp/baize_s2_pure_launch.log /tmp/baize_s1_5src.log; do
+  [ -f "$f" ] || continue
+  echo "-- $f mtime=$(date -r "$f" '+%F %T') --"
+  grep -nE 'consumed|current_iteration|resume|rerun_state_machine' "$f" 2>/dev/null | tail -8 | cut -c1-200
+done
+echo "== 历史日志/备份 =="
+ls -lt /tmp/*350* /tmp/*s2* /tmp/*baize*.log 2>/dev/null | head -10
+echo "=== DONE 330 | $(date '+%F %T') ==="
+```
+
+**输出**
+```
+[0] host=whag0pgpuap12 date=2026-12-06 13:53:53
+== /tmp/baize_s1_baize2b_worker.log lines=3138 first_mtime=2026-12-06 13:53:16 ==
+/nas_train/app.e0031982/miniforge3/envs/py310/lib/python3.10/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py i
+  import pynvml  # type: ignore[import]
+-- iter 350001-350006 --
+-- iter 403665-403670 --
+ [2026-12-06 13:46:49] iteration   403670/  700000 | consumed samples:    103339520 | elapsed time per iteration (ms): 7811.5 | learning rate: 8.350000E-04 | global batch size:   256 | lm loss: 1.4687
+== /tmp/baize_s1_baize2b_master.log lines=5107 first_mtime=2026-12-06 13:53:16 ==
+/nas_train/app.e0031982/miniforge3/envs/py310/lib/python3.10/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py i
+  import pynvml  # type: ignore[import]
+-- iter 350001-350006 --
+-- iter 403665-403670 --
+== cursor offsets 日志计数 ==
+/tmp/baize_s1_baize2b_master.log:0
+/tmp/baize_s1_baize2b_worker.log:0
+== 启动/resume 日志 ==
+-- /tmp/baize_s1_baize2b.log mtime=2026-12-06 10:05:01 --
+== 历史日志/备份 ==
+-rw-r----- 1 app.e0031982 app.adm   268421 Dec  6 13:53 /tmp/s2_autokill_fork_nw8_v2.log
+-rw-r----- 1 app.e0031982 app.adm  7125279 Dec  6 13:53 /tmp/baize_pretrain_loop.log
+-rw-r----- 1 app.e0031982 app.adm   424520 Dec  6 13:53 /tmp/baize_s1_baize2b_master.log
+-rw-r----- 1 app.e0031982 app.adm   332760 Dec  6 13:53 /tmp/baize_s1_baize2b_worker.log
+-rw-r--r-- 1 app.e0031982 app.adm  8653131 Dec  6 13:52 /tmp/baize_data_loop.log
+-rw-r--r-- 1 app.e0031982 app.adm     1853 Dec  6 13:52 /tmp/s2_math_new_merge.log
+-rw-r--r-- 1 app.e0031982 app.adm     8770 Dec  6 13:49 /tmp/baize_ops_relay.12.log
+-rw-r--r-- 1 app.e0031982 app.adm      185 Dec  6 13:43 /tmp/s2_math_new_merge_wrap.log
+-rw-r----- 1 app.e0031982 app.adm     3048 Dec  6 10:05 /tmp/baize_s1_launch.log
+-rw-r----- 1 app.e0031982 app.adm     1640 Dec  6 10:05 /tmp/baize_s1_baize2b.log
+=== DONE 330 | 2026-12-06 13:53:53 ===
+```
+
+---
+
+## RUN_ID 330 · 2026-12-06 13:53:54 · host=`whag0pgpuap29` · exit=0
+
+**命令**
+```bash
+set -u
+H=$(hostname)
+case "$H" in *ap12*|*ap29*) ;; *) echo "SKIP: RUN 330 仅 .12/.29"; exit 0;; esac
+echo "[0] host=$H date=$(date '+%F %T')"
+for f in /tmp/baize_s1_baize2b_worker.log /tmp/baize_s1_baize2b_master.log; do
+  [ -f "$f" ] || continue
+  echo "== $f lines=$(wc -l < "$f") first_mtime=$(date -r "$f" '+%F %T') =="
+  head -2 "$f" | cut -c1-180
+  echo "-- iter 350001-350006 --"
+  grep -E 'iteration +35000[0-6]' "$f" | head -6 | cut -c1-200
+  echo "-- iter 403665-403670 --"
+  grep -E 'iteration +40366[5-9]|iteration +403670' "$f" | tail -3 | cut -c1-200
+done
+echo "== cursor offsets 日志计数 =="
+grep -c 'Applying cursor offsets' /tmp/baize_s1_baize2b_master.log /tmp/baize_s1_baize2b_worker.log 2>/dev/null || true
+echo "== 启动/resume 日志 =="
+for f in /tmp/baize_s1_baize2b.log /tmp/baize_s2_pure_launch.log /tmp/baize_s1_5src.log; do
+  [ -f "$f" ] || continue
+  echo "-- $f mtime=$(date -r "$f" '+%F %T') --"
+  grep -nE 'consumed|current_iteration|resume|rerun_state_machine' "$f" 2>/dev/null | tail -8 | cut -c1-200
+done
+echo "== 历史日志/备份 =="
+ls -lt /tmp/*350* /tmp/*s2* /tmp/*baize*.log 2>/dev/null | head -10
+echo "=== DONE 330 | $(date '+%F %T') ==="
+```
+
+**输出**
+```
+[0] host=whag0pgpuap29 date=2026-12-06 13:53:54
+== /tmp/baize_s1_baize2b_worker.log lines=2991 first_mtime=2026-12-06 09:55:14 ==
+/nas_train/app.e0031982/miniforge3/envs/py310/lib/python3.10/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py i
+  import pynvml  # type: ignore[import]
+-- iter 350001-350006 --
+-- iter 403665-403670 --
+== /tmp/baize_s1_baize2b_master.log lines=4960 first_mtime=2026-12-06 09:52:59 ==
+/nas_train/app.e0031982/miniforge3/envs/py310/lib/python3.10/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py i
+  import pynvml  # type: ignore[import]
+-- iter 350001-350006 --
+-- iter 403665-403670 --
+== cursor offsets 日志计数 ==
+/tmp/baize_s1_baize2b_master.log:0
+/tmp/baize_s1_baize2b_worker.log:0
+== 启动/resume 日志 ==
+-- /tmp/baize_s1_baize2b.log mtime=2026-12-06 09:38:29 --
+-- /tmp/baize_s1_5src.log mtime=2026-12-05 23:40:23 --
+== 历史日志/备份 ==
+-rw-r----- 1 app.e0031982 app.adm 12852185 Dec  6 13:53 /tmp/baize_harness_loop.log
+-rw-r----- 1 app.e0031982 app.adm  2990274 Dec  6 13:50 /tmp/baize_l1_autoqueue_continuous.log
+-rw-r----- 1 app.e0031982 app.adm     2143 Dec  6 13:49 /tmp/baize_ops_relay.log
+-rw-r----- 1 app.e0031982 app.adm     3804 Dec  6 13:06 /tmp/explore_fs2.py
+-rw-r--r-- 1 app.e0031982 app.adm   289189 Dec  6 09:55 /tmp/baize_s1_baize2b_worker.log
+-rw-r--r-- 1 app.e0031982 app.adm   418138 Dec  6 09:52 /tmp/baize_s1_baize2b_master.log
+-rw-r--r-- 1 app.e0031982 app.adm     3339 Dec  6 09:38 /tmp/baize_s1_flash_resume.log
+-rw-r--r-- 1 app.e0031982 app.adm    35542 Dec  6 09:38 /tmp/baize_s1_baize2b.log
+-rw-r--r-- 1 app.e0031982 app.adm     6271 Dec  6 09:37 /tmp/baize_s1_fused_exp.log
+-rw-r----- 1 app.e0031982 app.adm      708 Dec  6 09:18 /tmp/all_cmds2.sh
+=== DONE 330 | 2026-12-06 13:53:54 ===
+```
