@@ -7404,3 +7404,98 @@ echo "=== DONE 330 | $(date '+%F %T') ==="
 -rw-r----- 1 app.e0031982 app.adm      708 Dec  6 09:18 /tmp/all_cmds2.sh
 === DONE 330 | 2026-12-06 13:53:54 ===
 ```
+
+---
+
+## RUN_ID 331 · 2026-12-06 13:58:01 · host=`whag0pgpuap29` · exit=0
+
+**命令**
+```bash
+set -u
+H=$(hostname)
+case "$H" in *ap12*|*ap29*) ;; *) echo "SKIP: RUN 331 仅 .12/.29"; exit 0;; esac
+echo "[0] host=$H date=$(date '+%F %T')"
+
+echo "== A. 停止前：data 相关进程 =="
+pgrep -af 'baize_data_loop|BAIZE_DATA_TASK|s2_math_new_merge|s2_code_crosssource_merge|s2_autokill' | grep -v grep | cut -c1-180 | head -20 || echo "  none"
+
+echo "== B. 执行停止 =="
+pkill -f 'baize_data_loop.sh' 2>/dev/null && echo "  killed data_loop" || echo "  no data_loop"
+pkill -f 'BAIZE_DATA_TASK' 2>/dev/null && echo "  killed data_agent" || echo "  no data_agent"
+pkill -f 's2_math_new_merge' 2>/dev/null && echo "  killed math_merge" || echo "  no math_merge"
+pkill -f 's2_code_crosssource_merge' 2>/dev/null && echo "  killed code_merge" || echo "  no code_merge"
+sleep 3
+
+echo "== C. 停止后：data 相关进程（应为空）=="
+pgrep -af 'baize_data_loop|BAIZE_DATA_TASK|s2_math_new_merge|s2_code_crosssource_merge' | grep -v grep | cut -c1-180 | head -10 || echo "  none"
+
+echo "== D. pretrain 未受影响核验 =="
+pgrep -c -f 'pretrain_launcher|torchrun' || echo 0
+tail -1 /tmp/baize_s1_baize2b_worker.log 2>/dev/null | cut -c1-180
+
+echo "=== DONE 331 | $(date '+%F %T') ==="
+```
+
+**输出**
+```
+[0] host=whag0pgpuap29 date=2026-12-06 13:58:01
+== A. 停止前：data 相关进程 ==
+== B. 执行停止 ==
+  no data_loop
+  no data_agent
+  no math_merge
+  no code_merge
+== C. 停止后：data 相关进程（应为空）==
+== D. pretrain 未受影响核验 ==
+73
+  warnings.warn('resource_tracker: There appear to be %d '
+=== DONE 331 | 2026-12-06 13:58:05 ===
+```
+
+---
+
+## RUN_ID 331 · 2026-12-06 13:58:01 · host=`whag0pgpuap12` · exit=0
+
+**命令**
+```bash
+set -u
+H=$(hostname)
+case "$H" in *ap12*|*ap29*) ;; *) echo "SKIP: RUN 331 仅 .12/.29"; exit 0;; esac
+echo "[0] host=$H date=$(date '+%F %T')"
+
+echo "== A. 停止前：data 相关进程 =="
+pgrep -af 'baize_data_loop|BAIZE_DATA_TASK|s2_math_new_merge|s2_code_crosssource_merge|s2_autokill' | grep -v grep | cut -c1-180 | head -20 || echo "  none"
+
+echo "== B. 执行停止 =="
+pkill -f 'baize_data_loop.sh' 2>/dev/null && echo "  killed data_loop" || echo "  no data_loop"
+pkill -f 'BAIZE_DATA_TASK' 2>/dev/null && echo "  killed data_agent" || echo "  no data_agent"
+pkill -f 's2_math_new_merge' 2>/dev/null && echo "  killed math_merge" || echo "  no math_merge"
+pkill -f 's2_code_crosssource_merge' 2>/dev/null && echo "  killed code_merge" || echo "  no code_merge"
+sleep 3
+
+echo "== C. 停止后：data 相关进程（应为空）=="
+pgrep -af 'baize_data_loop|BAIZE_DATA_TASK|s2_math_new_merge|s2_code_crosssource_merge' | grep -v grep | cut -c1-180 | head -10 || echo "  none"
+
+echo "== D. pretrain 未受影响核验 =="
+pgrep -c -f 'pretrain_launcher|torchrun' || echo 0
+tail -1 /tmp/baize_s1_baize2b_worker.log 2>/dev/null | cut -c1-180
+
+echo "=== DONE 331 | $(date '+%F %T') ==="
+```
+
+**输出**
+```
+[0] host=whag0pgpuap12 date=2026-12-06 13:58:01
+== A. 停止前：data 相关进程 ==
+1775735 bash /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/baize_data_loop.sh
+== B. 执行停止 ==
+  killed data_loop
+  killed data_agent
+  no math_merge
+  no code_merge
+== C. 停止后：data 相关进程（应为空）==
+== D. pretrain 未受影响核验 ==
+74
+ [2026-12-06 13:57:08] iteration   403750/  700000 | consumed samples:    103360000 | elapsed time per iteration (ms): 7769.3 | learning rate: 8.750000E-04 | global batch size:   2
+=== DONE 331 | 2026-12-06 13:58:05 ===
+```
