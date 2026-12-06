@@ -10561,3 +10561,40 @@ SKIP: not ap12
 7, 0 %, 0 MiB
 === DONE | 2026-12-06 20:04:57 ===
 ```
+
+---
+
+## RUN_ID 352 · 2026-12-06 20:33:43 · host=s0pgpuap12 · exit=0
+
+**Command**
+```bash
+set -u
+echo "[0] host=$(hostname) date=$(date '+%F %T')"
+cd /nas_train/app.e0031982/code/super_intelligence_2035 2>/dev/null || exit 0
+echo "== existing pretrain loop =="
+ps -eo pid,etimes,args | grep '[b]aize_pretrain_loop.sh' | cut -c1-140
+if ps -eo args | grep -q '[b]aize_pretrain_loop.sh'; then
+  echo "ALREADY_RUNNING"
+else
+  case "$(hostname)" in
+    *ap12*)
+      setsid bash doc/BaiZe-ISEDA2027/run/baize_pretrain_loop.sh > /tmp/baize_pretrain_loop.log 2>&1 < /dev/null &
+      sleep 6
+      echo "== after start =="
+      ps -eo pid,etimes,args | grep '[b]aize_pretrain_loop.sh' | cut -c1-140
+      tail -5 /tmp/baize_pretrain_loop.log 2>/dev/null | cut -c1-160
+      ;;
+    *) echo "SKIP: not ap12" ;;
+  esac
+fi
+echo "== training procs (should be none) =="
+pgrep -af 'train\.sh|torchrun|pretrain_launcher\.py' 2>/dev/null | head -5 | cut -c1-110 || echo none
+echo "== gpu =="
+nvidia-smi --query-gpu=index,utilization.gpu,memory.used --format=csv,noheader 2>/dev/null | head -8
+echo "=== DONE | $(date '+%F %T') ==="
+```
+
+**Output**
+```
+[0] host=s0pgpuap12 date=2026-12-06 20:33:46
+```
