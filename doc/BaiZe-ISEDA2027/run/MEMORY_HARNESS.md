@@ -3,45 +3,49 @@
 WAITING: 0
 
 ```
-PHASE:        9×200 run3 (ablation_set_200.txt) · both keys dead · waiting for personal key recovery ~09:46
+PHASE:        9×200 run3 (ablation_set_200.txt) · both keys dead · waiting for personal key recovery ~09:47
 已完成:       9×100 run1+run2 (含 token 采集) · 报告已出 · 9×200 run3 进行中 (974/1800)
-当前动作:     wake834 07:33 · personal key 429(exhausted, recovery ~09:46) · project key 403(dead) · killed stuck arm2(170/200 saved) · watcher canary-guard added (PID 3280250) · no arms running
-下一步:       watcher auto-resumes when personal key OK (~09:46) · 09:30 day mode (1 arm serial) · need new project key for night parallel
-阻塞:         personal key 429 exhausted until ~09:46 · project key 403 Forbidden · no API access until personal key recovers
+当前动作:     wake835 07:41 · personal key 429(exhausted, recovery ~09:47) · project key 403(dead) · watcher running (PID 3280250) · 5min滑动窗口全0 · no arms running
+下一步:       watcher auto-resumes when personal key OK (~09:47) · 09:30 day mode (1 arm serial) · need new project key for night parallel
+阻塞:         personal key 429 exhausted until ~09:47 · project key 403 Forbidden · no API access until personal key recovers
 ERROR_COUNT:  0
 ```
 
-## 🚀 9×200 run3 · wake834 07:33 · both keys dead · arm2 killed(170/200 saved) · watcher canary-guard added
+## 🚀 9×200 run3 · wake835 07:41 · both keys dead · 5min滑动窗口全0 · watcher running
 
-- **时间**: 2026-12-08 07:33 CST（night mode 18:30~09:30，剩余 ~2h）
+- **时间**: 2026-12-08 07:41 CST（night mode 18:30~09:30，剩余 ~1.8h）
 - **personal key (port 9106)**: **429 — token budget exhausted**
-  - Gateway message: "API Key Token总额度已用完，请等待2小时17分钟55秒后重试" (at 07:28 → recovery ~09:46)
-  - 5h rolling window: earliest tokens from ~04:21 expire at ~09:21, but gateway says ~09:46
-  - gw_proxy PID 2773387 still running (forwarding 429s)
+  - Gateway direct check (07:41): "API Key Token总额度已用完，请等待2小时5分钟43秒后重试" → recovery ~09:47
+  - gw_proxy PID 2773387 still running (timing out on 429)
 - **project key (port 9090)**: **403 Forbidden** (dead since 12-07, still dead)
   - gw_proxy PID 2960166 still running but returning 403
   - **需用户/运维提供新 project key** 恢复 night mode 并行
-- **arm2**: 170/200 saved ✅ · killed PID 4114306 (stuck on 429, no progress for 6+ min)
-  - last successful prediction: 07:27 (django-13807)
-  - 30 remaining cases will be picked up when key recovers
-- **watcher_run3** (PID 3280250): running ✅ · **NEW: personal_key_ok() canary added**
-  - Before starting any arm, canaries personal key → if 429, skips and waits 30s
-  - Will auto-resume when personal key recovers (~09:46)
-  - Log: `/tmp/auto_arm_watcher_run3.log` — confirms "Personal key 429 (exhausted), skipping arm start"
-- **进度**（07:33）:
+- **5min滑动窗口** (07:41): ALL 9 arms = 0 successful requests
+  - Last success: arm6 at 07:21:56 (personal key exhausted ~07:28)
+  - arm0-5,7: last success 05:08 · arm2: 14:02(yesterday) · arm8: usage in JSON not gw_proxy log
+- **watcher_run3** (PID 3280250): running ✅ · canary-guard active
+  - Checks personal key every 30s → if 429, skips and waits
+  - Will auto-resume when personal key recovers (~09:47)
+  - At 09:30 → day mode (kill project arms if any, personal 1 arm only)
+  - Log: `/tmp/auto_arm_watcher_run3.log`
+- **进度**（07:41）:
   - arm0: 100/200 · arm1: 100/200 · arm2: 170/200
   - arm3: 100/200 · arm4: 101/200 · arm5: 103/200
   - arm6: 100/200 · arm7: 100/200 · arm8: 100/200
   - 总 done: 974/1800 · 总 remaining: 826
-- **ETA** (吞吐=0, both keys dead): **∞** until ~09:46
-  - After recovery: 826 remaining / 27 cases/h (personal key 1 arm) = ~30.6h
-  - If new project key arrives: night 7 arms → ~162 cases/5h → ~25.4h total
-  - Day mode 09:30~18:30: ~54 cases (personal 1 arm) · Night 18:30~09:30: ~485 cases (7 arms)
-- **系统健康**: load ~25/224 ✅ · mem avail ~825G ✅ · no CPU/mem issues · pretrain 正常
+- **Token采集 run3**: ✅ working (usage in prediction JSONs)
+  - arm0: 38/100 · arm1: 52/100 · arm2: 53/170 · arm3: 49/100 · arm4: 47/101
+  - arm5: 64/103 · arm6: 77/100 · arm7: 58/100 · arm8: 91/100
+  - 低覆盖=429/infra失败无usage + run1复用无usage
+- **ETA** (吞吐=0, both keys dead): **∞** until ~09:47
+  - After recovery (day mode 1 arm): 826 / 27 cases/5h ≈ 153h ≈ 6.4 days
+  - If new project key arrives (night 7 arms): 826 / 162 cases/5h ≈ 25.5h ≈ ~1 day
+- **系统健康**: load ~25/224 ✅ · mem avail ~822G ✅ · no CPU/mem issues · pretrain 正常
+- **Run2 数据**: ✅ safe (9×101/100) · report 14020B · ablation_set_200.txt 200 lines
 - **research 日报 2026-12-08**: 无 harness 相关建议
 - **📦 体积**: TASK≈32KB / MEMORY≈12KB
 
-> 📦 wake808~832 心跳 (05:02~07:21, project key 429→401→403 演变, arm2 139→170, usage_log stopped, pgrep bug fix) → daily-memories-harness/2026-12-08.md
+> 📦 wake808~834 心跳 (05:02~07:33, project key 429→401→403 演变, arm2 139→170, usage_log stopped, pgrep bug fix) → daily-memories-harness/2026-12-08.md
 
 ### 每轮唤醒必检
 
