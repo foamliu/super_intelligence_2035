@@ -2,7 +2,7 @@
 
 WAITING: 1
 
-> ## 🔧 D2 分词进度（2026-12-07 11:20）· prolong 分词中(.29 PID 1594282 alive 95min, .bin=9.2GB growing, %cpu=99.7, nice=19 ✅, rate~90MB/min 15s实测)·5/6 DONE · D1 8/8 DONE + gen_blend PASS
+> ## 🔧 D2 分词进度（2026-12-07 11:25）· prolong 分词中(.29 PID 1594282 alive 103min, .bin=9.93GB growing, %cpu=99.7, nice=19 ✅, rate~90MB/min 15s实测=22.6MB/15s)·5/6 DONE · D1 8/8 DONE + gen_blend PASS
 >
 > **D2 长文档分词状态**：
 > | 源 | tokens | 状态 |
@@ -12,11 +12,11 @@ WAITING: 1
 > | mixcontext | 9.19B | ✅ DONE |
 > | synth_retrieval | 636.2M | ✅ DONE |
 > | wholebooks | 18.44B | ✅ DONE（.bin 73.8GB/.idx 4.0MB/.json/.done 齐备，2026-12-07 09:37 确认） |
-> | **prolong** | ~27.3B (est, ~109GB .bin) | ⏳ 分词中（.29 PID 1594282 alive 95min, %cpu=99.7, .bin=9.2GB growing, rate~90MB/min 15s实测=22.6MB/15s, nice=19 ✅, single-threaded preprocess_data.py 无--workers, 输入=单个64GB parquet 无法拆分并行, ETA~18.6h → ~05:50 Dec 8） |
+> | **prolong** | ~27.3B (est, ~109GB .bin) | ⏳ 分词中（.29 PID 1594282 alive 103min etimes=6198s, %cpu=99.7, .bin=9.93GB growing, rate~90MB/min 15s实测=22.6MB/15s, nice=19 ✅, single-threaded preprocess_data.py 无--workers, 输入=单个68.3GB parquet 无法拆分并行, ETA~18.5h → ~05:55 Dec 8） |
 >
-> **本轮动作（R2016, 11:20）**：① 巡检 prolong 进程存活（.29 PID 1594282 alive 95min, %cpu=99.7, nice=19, .bin=9.2GB growing, rate~90MB/min 15s实测=22.6MB/15s）；② 确认 5/6 D2 源 DONE（longalign/nextlong/mixcontext/synth_retrieval/wholebooks 全 .done 齐备 — wholebooks .done 09:37 确认）；③ D2 blend TSV (blend_d2_template.tsv) 11 源 prop=1.000 正确；④ D2 gen_blend --verify 仍 FAIL（仅 prolong .idx 缺失，预期行为）；⑤ pretrain 运行正常（.12 step 7.52-8.00s avg~7.7s <8.0s 阈值 ✅, GPU util 907-964 TFLOP/s/GPU）；⑥ .29 load avg 25.09 / .12 load avg 26.33（正常）；⑦ 确认 preprocess_data.py 无 --workers 参数（单线程），输入=单个64GB parquet 无法拆分并行 → 无法加速 prolong。
+> **本轮动作（R2017, 11:25）**：① 巡检 prolong 进程存活（.29 PID 1594282 alive 103min etimes=6198s, %cpu=99.7, nice=19, .bin=9.93GB growing, rate~90MB/min 15s实测=22.6MB/15s）；② 确认 5/6 D2 源 DONE（全 .done 齐备）；③ D2 blend TSV (blend_d2_template.tsv) 11 源 prop=1.000 正确；④ D2 gen_blend --verify 仍 FAIL（仅 prolong .idx 缺失，预期行为）；⑤ **验证 D2 TSV 引用的 5 个 D1 共享源全部就绪**（agent2609 8/8、opencode 1/1、openmath 1/1、numinamath 1/1、en_v1_4 16/16 .bin/.idx 对齐 ✅）；⑥ pretrain 运行正常（.12 iter 406k, step 7.62-8.00s avg~7.7s <8.0s 阈值 ✅, GPU 935-952 TFLOP/s/GPU）；⑦ .12/.29 load avg ~27（正常）。
 > **阻塞**：prolong 分词完成前 D2 gen_blend --verify 无法 PASS（.idx 缺失，预期行为）。下次唤醒检查 prolong .idx/.json 是否产出 → 补 .done → gen_blend --verify PASS → MEMORY 收尾「D2 6/6 DONE + 总 token 量」→ 更新 DECAY_D1D2_PLAN.md D2 token 量。
-> **pretrain 影响**：step 7.52-8.00s avg~7.7s（<8.0s 阈值 ✅），分词无影响。
+> **pretrain 影响**：step 7.62-8.00s avg~7.7s（<8.0s 阈值 ✅），分词无影响。
 
 > ## 🔧 修复方案就绪（2026-12-07 09:28）· CLAMP shim v2 可实现 0% 重叠 · 待用户批准部署
 >
@@ -134,11 +134,11 @@ WAITING: 1
 > **夜间令: canary 200 已通过✅·READY 已写✅·用户08:30已到岗·训练运行中(iter 405540)·内存持续增长⚠️(.12 Anon=969GB SwapFree=380MB / .29 Anon=961GB SwapFree=2.8GB)·待用户决定corrected JSON部署**
 
 ```
-PHASE:        🔧 D2 prolong 分词中（.29 PID 1594282 alive 95min, .bin=9.2GB→~109GB, rate~90MB/min, ETA~18.6h→~05:50 Dec 8）· 5/6 D2 DONE · gen_blend --verify 仅 prolong .idx 缺失
-已完成:       D2 5/6 源分词(longalign/nextlong/mixcontext/synth_retrieval/wholebooks) · D2 blend TSV(11源/prop=1.000) · DECAY_D1D2_PLAN §4.4 更新 · D1 8/8 源 DONE · D1 gen_blend --verify PASS
-当前动作:     11:20 巡检 prolong 分词进度（PID alive 95min, nice=19 ✅, .bin=9.2GB growing, rate~90MB/min 15s实测=22.6MB/15s, single-threaded 无--workers, 输入=单个64GB parquet 无法拆分并行）+ gen_blend --verify FAIL（仅 prolong .idx 缺失）+ pretrain step 7.52-8.00s avg~7.7s <8.0s ✅
+PHASE:        🔧 D2 prolong 分词中（.29 PID 1594282 alive 103min, .bin=9.93GB→~109GB, rate~90MB/min, ETA~18.5h→~05:55 Dec 8）· 5/6 D2 DONE · gen_blend --verify 仅 prolong .idx 缺失 · D1 共享源 5/5 就绪
+已完成:       D2 5/6 源分词(longalign/nextlong/mixcontext/synth_retrieval/wholebooks) · D2 blend TSV(11源/prop=1.000) · D2 TSV 引用 D1 共享源验证就绪(agent2609 8/8·opencode 1/1·openmath 1/1·numinamath 1/1·en_v1_4 16/16) · DECAY_D1D2_PLAN §4.4 更新 · D1 8/8 源 DONE · D1 gen_blend --verify PASS
+当前动作:     11:25 巡检 prolong 分词进度（PID alive 103min etimes=6198s, nice=19 ✅, .bin=9.93GB growing, rate~90MB/min 15s实测=22.6MB/15s, single-threaded 无--workers, 输入=单个68.3GB parquet 无法拆分并行）+ gen_blend --verify FAIL（仅 prolong .idx 缺失，预期）+ pretrain iter 406k step 7.62-8.00s avg~7.7s <8.0s ✅ GPU 935-952 TFLOP/s
 下一步:       prolong 完成后 → 补 .done → gen_blend --verify PASS → MEMORY 收尾「D2 6/6 DONE + 总 token 量」→ 更新 DECAY_D1D2_PLAN.md D2 token 量
-阻塞:         prolong 异步分词中（ETA~18.6h → ~05:50 Dec 8），无外部阻塞
+阻塞:         prolong 异步分词中（ETA~18.5h → ~05:55 Dec 8），无外部阻塞
 ERROR_COUNT:  0
 ```
 >
