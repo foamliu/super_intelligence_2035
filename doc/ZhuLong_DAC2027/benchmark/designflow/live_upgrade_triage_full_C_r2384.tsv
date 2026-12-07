@@ -16,7 +16,7 @@ ts	case_id	domain	mcc	verdict	category	reason
 2026-12-08T05:30	EDA-Eval-DesignFlow-AutoCellClassify-001	pg_layout	0	NEEDS-PROBE	SKILL-.il	SKILL auto cell classify (.il). tclsh N/A. 多轮BUILD.
 2026-12-08T05:30	EDA-Eval-DesignFlow-AutoCellKitMap-001	pg_layout	0	NA	purePython-parser	netlist 相关 kit map. 纯Python. NA.
 2026-12-08T05:30	EDA-Eval-DesignFlow-AutoViaPFAudit-001	pg_layout	0	NEEDS-PROBE	SKILL-.il	SKILL via PF audit (.il). tclsh N/A. 多轮BUILD.
-2026-12-08T05:30	EDA-Eval-DesignFlow-AutoViaSelAnalyze-001	pg_layout	0	NEEDS-PROBE	SKILL-.il	或 purePython. 需读check 确认. 暂 NEEDS-PROBE.
+2026-12-08T05:30	EDA-Eval-DesignFlow-AutoViaSelAnalyze-001	layout_aether	0	NA	purePython-replica	r2386 spot-check: check.py FORBIDS import pyAether (in forbidden list), candidate must be stdlib-only, processes pre-extracted JSON selections. Pure-Python replica of pyAether via-selection logic. No EDA tool to run. NA confirmed (was NEEDS-PROBE uncertain).
 2026-12-08T05:30	EDA-Eval-DesignFlow-CTLEAether-001	layout_aether	691	NA	purePython-analysis	"总结目前状态" analysis. NA.
 2026-12-08T05:30	EDA-Eval-DesignFlow-CalibreDrcRunsetPatch-001	physical_verify	399	NA	offline-by-design	prompt 显式"不真跑calibre"; deliverable=runset 字段 patch. NA.
 2026-12-08T05:30	EDA-Eval-DesignFlow-CalibreLvsRepDiag-001	physical_verify	0	NA	purePython-parser	deliverable=离线Python解析器 解析 LVS 运行日志→JSON. NA.
