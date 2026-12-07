@@ -256,11 +256,11 @@ WSD Schedule:
 
 ### 4.4 D2 数据源清单
 
-#### D2 分词状态（2026-12-07 10:02 更新）
+#### D2 分词状态（2026-12-07 10:50 更新）
 
 | 分词源 | parquet 输入 | 分词输出 (.bin) | tokens | 状态 |
 |:--|:--|:--|:--|:--|
-| prolong | 64GB (58275 docs) | 5.48GB→~109GB (est, rate ~98MB/min 实测) | ~29.3B (est) | ⏳ 分词中(.29 PID 1594282 alive 55min, nice=19/ionice=idle ✅, ETA ~17.6h → ~04:10 Dec 8) |
+| prolong | 64GB (58275 docs) | 6.92GB→~109GB (est, rate ~93.6MB/min 5s实测) | ~27.3B (est) | ⏳ 分词中(.29 PID 1594282 alive 69min, nice=19/ionice=idle ✅, ETA ~18.2h → ~05:00 Dec 8) |
 | wholebooks | 43GB (201994 docs) | 68.7GiB | 18.44B | ✅ DONE |
 | nextlong | 22GB (20500 docs) | 16.1GiB | 4.32B | ✅ DONE |
 | mixcontext | 35GB (72000 docs) | 34.3GiB | 9.19B | ✅ DONE |
