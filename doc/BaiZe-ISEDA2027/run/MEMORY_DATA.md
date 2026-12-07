@@ -2,7 +2,7 @@
 
 WAITING: 1
 
-> ## 🔧 D2 分词进度（2026-12-07 13:18 R2028）· prolong 8x 并行分词中（42G/109G=38%, rate ~0.57G/min, ETA ~15:15）· 5/6 DONE · D1 8/8 DONE + gen_blend PASS
+> ## 🔧 D2 分词进度（2026-12-07 13:22 R2029）· prolong .29 4chunks DONE / .12 4chunks running(4.3-5.4G, ETA~14:00) → merge~14:15 · 5/6 DONE · D1 8/8 DONE + gen_blend PASS
 >
 > **D2 长文档分词状态**：
 > | 源 | tokens | 状态 |
@@ -11,12 +11,12 @@ WAITING: 1
 > | nextlong | 4.32B | ✅ DONE |
 > | mixcontext | 9.19B | ✅ DONE |
 > | synth_retrieval | 636.2M | ✅ DONE |
-> | wholebooks | 18.44B | ✅ DONE（.bin 73.7G/.done 已确认 13:18） |
-> | **prolong** | ~27.3B (est, ~109GB .bin) | ⏳ **8x 并行分词中**（.29 chunks 0/2/5/6 PID 3096541/559/583/591 etimes 4791s @6.8/5.8/6.4/7.5G=26.5G ~50% + .12 chunks 1/3/4/7 PID 3793881/884/886/888 etimes 3026s @3.8/3.6/3.6/4.4G=15.4G ~28%；total 42G/109G=38%；rate ~0.57G/min, ETA ~15:15 Dec 7；merge followup PID 3904394 alive, auto-merge 8 chunks→prolong_text_document.bin/.idx/.json/.done at TSV path） |
+> | wholebooks | 18.44B | ✅ DONE（.bin 69G/.done 已确认） |
+> | **prolong** | est ~15B tok (~60G .bin) | ⏳ **.29 chunks 0/2/5/6 DONE** (7.8/6.8/7.4/8.7G=30.7G, 进程已退出) + **.12 chunks 1/3/4/7 running** (PID 3793881/884/886/888, .bin 4.7/4.3/4.4/5.4G=18.8G, rate~0.1G/min/chunk, ETA~14:00；merge followup PID 3904394 alive, auto-merge 8 chunks→prolong_text_document.bin/.idx/.json/.done at TSV path, merge~10-15min → COMPLETE~14:15) |
 >
-> **本轮动作（R2028, 13:18）**：巡检 prolong 8x 分词——.12 4 chunks alive (etimes 3026s, nice=19, .bin 3.6-4.4G) ✅；.29 4 chunks alive (etimes 4791s, .bin 5.8-7.5G) ✅；merge followup PID 3904394 alive ✅。wholebooks .done 确认（.bin 73.7GB）✅。pretrain step 7.59-7.81s < 8.0s 阈值 ✅（训练健康，分词未干扰）。D2 blend TSV (blend_d2_template.tsv, 11 源 prop=1.00) 就绪，gen_blend --verify 上轮确认 10/11 源就绪仅 prolong 缺失。
-> **阻塞**：prolong 分词完成前 D2 gen_blend --verify 无法 PASS。下次唤醒检查 `$OUT_BASE/parallel_tokenize.log`（= `/nas_user/.../d2_sources/prolong/parallel_tokenize.log`）出现 `=== COMPLETE` → 确认 prolong .bin/.idx/.json/.done → `cd /nas_train/app.e0031982/code/baize-llm && python scripts/gen_blend.py --tsv configs/blend_d2_template.tsv --tok-root / --verify` PASS → 创建 DECAY_D1D2_PLAN.md（尚不存在）并填 D2 token 量 → MEMORY 收尾「D2 6/6 DONE + 总 token 量」。
-> **pretrain 影响**：8x 分词并行，训练 step 7.6-7.8s 正常 < 8.0s 阈值 ✅。
+> **本轮动作（R2029, 13:22）**：巡检 prolong 8x 分词——.29 4 chunks DONE (.bin 7.8/6.8/7.4/8.7G, 进程已退出) ✅；.12 4 chunks alive (PID 3793881/884/886/888, etimes 3413s, nice=19, .bin 4.3-5.4G, growing ~0.1G/min) ✅；merge followup PID 3904394 alive (等待 8 chunks .bin+.idx 齐备后自动 merge) ✅。5/6 D2 源文件结构验证通过 (each 1 .bin/.idx/.done) ✅。D1 retention 源验证: agent2609=8bin, OpenCodeReasoning=1, OpenMathInstruct-2=1, NuminaMath-CoT=1, en_v1_4=16 ✅。pretrain step 7.58-7.92s avg~7.8s < 8.0s 阈值 ✅。D2 blend TSV (blend_d2_template.tsv, 11 源 prop=1.00, 33 shards 预期) 就绪。DECAY_D1D2_PLAN.md 已存在(41KB, 12:29创建)，prolong 完成后需更新 D2 token 量。磁盘 /nas_user 23TB avail 充足。
+> **阻塞**：prolong 分词完成前 D2 gen_blend --verify 无法 PASS。下次唤醒检查 `/nas_user/app.e0031982/datasets/baize-data/tokenized/d2_sources/prolong/parallel_tokenize.log` 出现 `=== COMPLETE` → 确认 prolong .bin/.idx/.json/.done → `cd /nas_train/app.e0031982/code/baize-llm && python scripts/gen_blend.py --tsv configs/blend_d2_template.tsv --tok-root / --verify` PASS → 更新 DECAY_D1D2_PLAN.md 中 D2 token 量 → MEMORY 收尾「D2 6/6 DONE + 总 token 量」。
+> **pretrain 影响**：8x 分词并行，训练 step 7.6-7.9s 正常 < 8.0s 阈值 ✅。
 
 > ## 🔧 修复方案就绪（2026-12-07 09:28）· CLAMP shim v2 可实现 0% 重叠 · 待用户批准部署
 >
