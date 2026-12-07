@@ -2,7 +2,7 @@
 
 WAITING: 1
 
-> ## ✅ D2 全部完成（2026-12-07 17:46 R2042 · R2044 复验 · R2071 20:50 实盘复验 · R2075 20:47 再次复验 · R2079 21:0x 文件级复验 · R2090 21:2x 再复验 · R2095 21:3x gen_blend --verify 复验）· 6/6 D2 源 DONE · prolong 8/8 chunks merged 30.83B tok · gen_blend --verify PASS · D1 8/8 DONE + gen_blend PASS
+> ## ✅ D2 全部完成（2026-12-07 17:46 R2042 · R2044 复验 · R2071 20:50 实盘复验 · R2075 20:47 再次复验 · R2079 21:0x 文件级复验 · R2090 21:2x 再复验 · R2095 21:3x gen_blend --verify 复验 · R2100 21:4x 再复验）· 6/6 D2 源 DONE · prolong 8/8 chunks merged 30.83B tok · gen_blend --verify PASS · D1 8/8 DONE + gen_blend PASS
 >
 > **D2 长文档分词最终状态**：
 > | 源 | tokens | 状态 |
@@ -22,6 +22,7 @@ WAITING: 1
 > **前轮（R2042-R2071, 17:46-20:50）**：prolong c5/c6 Stale NFS crash 修复（.bin 完整→regen_idx 从 .bin 重建 .idx）→ 8/8 chunks merge → 30.83B tok → gen_blend --verify PASS → TSV 注释清理 + token 数回填 + DECAY_D1D2_PLAN.md 更新 → 多轮复验通过。
 > **下一步**：D1+D2 数据准备全部完成，无活跃任务。等 S2 训练完成(ETA~2027-01-02)后启动 Decay。CLAMP shim v2(0% 重叠) 待用户批准部署。设 WAITING: 1（等人工）。
 > **R2095 心跳(21:35)**：复验 D2 6/6 源 .done/.bin/.idx 全齐（prolong 115G 8chunks-merged 30.83B tok / wholebooks 69G 18.44B / nextlong 17G 4.32B / mixcontext 35G 9.19B / synth_retrieval 2.4G 636M / longalign 587M 154M）+ `gen_blend --verify` PASS（33 shard 全解析，weight_sum=1.000000，source_tokens=2,321,329,193,798）+ DECAY_D1D2_PLAN.md D2=63.57B/6/6 DONE 已回填（行269）。prolong c5/c6 Stale NFS crash 已根治（regen_idx 重建 .idx → 8/8 merge → cleanup done）。训练在跑（iter 410k+，step 7.7-7.8s，925-940 TFLOP/s/GPU，v1 shim，CLAMP v2 待用户批准部署）。两条 2026-12-07 用户令（prolong c5/c6 修复 + Decay D1+D2 数据准备）均已交付完毕。无活跃任务，WAITING: 1（等人工批准 CLAMP v2 部署 / 等 S2 完成 ETA~2027-01-02）。
+> **R2100 心跳(21:42)**：再复验 D2 6/6 源 .done 文件全齐（prolong 30.83B tok parallel_chunks=8 / wholebooks 18.44B / nextlong 4.32B / mixcontext 9.19B / synth_retrieval 636M / longalign 154M）+ `gen_blend --verify --tsv configs/blend_d2_template.tsv --tok-root /` PASS（33 shard，weight_sum=1.000000，source_tokens=2,321,329,193,798，无 missing）。prolong_text_document.bin=123.3GB/.idx/.json/.done 完整。所有用户令已交付，无活跃任务。WAITING: 1（等人工批准 CLAMP v2 部署 / 等 S2 完成 ETA~2027-01-02）。
 
 > ## 🔧 修复方案就绪（2026-12-07 09:28）· CLAMP shim v2 可实现 0% 重叠 · 待用户批准部署
 >
