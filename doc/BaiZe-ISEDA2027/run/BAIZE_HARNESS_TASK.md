@@ -36,6 +36,7 @@
 >      - **1 天总产能 ~539 cases，剩余 297 cases 预计 ~0.6 天跑完**
 >      - **不要再报「1.1 天」「12-08」之类的 ETA，今晚下班窗口就能跑完。**
 >      - **当前问题**：arm6 已完成 101/100，但其余 7 臂都被 kill 了。上班时间 1 臂串行，arm6 完成后必须立即启动下一个臂（按 pending 数最少的优先），不要停在那里等。每轮唤醒必须确认有 1 臂在活跃跑，如果当前臂已完成而下一臂未启动 = 你的 bug。
+>      - **retry 规则**：只有 **infra 失败**（429/timeout/git-checkout/网络断连）的 case 才 retry。**能力不足导致的 empty patch 不许 retry**——模型做不出就是做不出，retry 只能浪费 token。判断依据：如果 prediction JSON 的 `model_patch` 为空但 `rc=0`（cline 正常退出无报错），说明是能力问题，不许 retry；只有 `rc≠0` 或有明确 infra 错误（429/connection refused/git checkout fail）才 retry。**arm6 已 101/100，立即停止给它 retry，切换到下一个 pending 臂。**
 > 6. **🚫 不许把 API Key 写进 MEMORY / 日志 / git commit message**。key 只存在 gw_proxy 启动命令里。
 
 ### 🛑 用户令（2026-12-06 20:0x）· harness
