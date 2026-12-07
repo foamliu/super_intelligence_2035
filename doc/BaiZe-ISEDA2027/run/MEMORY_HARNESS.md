@@ -2,49 +2,48 @@
 
 WAITING: 0
 
-## 🔴 9×100 run2 · 4 ARMS RUNNING (arm3/4/5/7 on project key) · all active in 5min sliding window · 835/900 done · 65 pending · wake766 21:57
+## 🔴 9×100 run2 · 4 ARMS RUNNING (arm3/4/5/7 on project key) · all active in 5min sliding window · 839/900 done · 61 pending · wake767 22:08
 
-### Token 预算（21:57 实测 · 5h rolling window · gw_proxy usage JSONL 求和）
+### Token 预算（22:08 实测 · 5h rolling window · gw_proxy usage JSONL 求和）
 
 | key | 5h 已用 | 预算 | 占比 | 429 |
 |:--|:--|:--|:--|:--|
-| project（02_·ports 9100-9105） | 116.9M | 500M | 23.4% ✅ | 0 ✅ HTTP 200 |
-| personal（11_·port 9106） | 88.4M | 100M | **88.4%** 🔴 >80% | 0 ✅ 不启用 |
+| project（02_·ports 9100-9105） | 126.3M | 500M | 25.3% ✅ | 0 ✅ HTTP 200 |
+| personal（11_·ports 9106-9108） | 87.7M | 100M | **87.7%** 🔴 >80% | 0 ✅ 不启用 |
 
-### 9×100 run2 进度（21:57 · wake766 · file count）
+### 9×100 run2 进度（22:08 · wake767 · file count）
 
-| arm | done/100 | pending | 状态 | port | key | 5min API reqs | last API |
+| arm | done/100 | pending | 状态 | port | key | 5min API reqs | last case |
 |:--|:--|:--|:--|:--|:--|:--|:--|
 | 0 | 101 | 0 | ✅ DONE | — | — | — | — |
 | 1 | 101 | 0 | ✅ DONE | — | — | — | — |
 | 2 | 101 | 0 | ✅ DONE | — | — | — | — |
-| 3 | 81 | 19 | 🟢 RUNNING | 9101 | project | 6 | 0s ago |
-| 4 | 90 | 10 | 🟢 RUNNING | 9100 | project | 17 | 4s ago |
-| 5 | 79 | 21 | 🟢 RUNNING | 9104 | project | 109 | 0s ago |
+| 3 | 82 | 18 | 🟢 RUNNING | 9101 | project | 48 | 242s ago |
+| 4 | 90 | 10 | 🟢 RUNNING | 9100 | project | 5 | 1720s ago(长case) |
+| 5 | 80 | 20 | 🟢 RUNNING | 9104 | project | 74 | 235s ago |
 | 6 | 101 | 0 | ✅ DONE | — | — | — | — |
-| 7 | 80 | 20 | 🟢 RUNNING | 9105→9102 ⚠️ | project | 135 | 0s ago |
+| 7 | 82 | 18 | 🟢 RUNNING | 9105 | project | 27 | 182s ago |
 | 8 | 101 | 0 | ✅ DONE | — | — | — | — |
 
-- **total done=835 / pending=65** · sha256(ablation_set_100)=a88158d2…09c01ec
-- **5min 滑动窗口**：4 臂全部有 API 请求（arm3=6, arm4=17, arm5=109, arm7=135）→ 无卡死 ✅
-- **10min case completion**：0 cases（4 臂均在跑长 case 如 astropy__astropy-14995）→ API 活跃=在推进
-- **ETA**：10min throughput=0 cases（长 case），30min throughput=~8 cases（arm4 84→90）=16 cases/h → 65/16 ≈ 4h → ETA ~02:00（保守，长 case 完成后会加速）
-- **⚠️ arm7 port mismatch**：env=9105 但实际连接 9102（ss 确认），usage 记入 arm3 log 而非 arm7 log。不影响功能（仍走 project key），但 token 归因不准。待 arm7 完成当前 case 后修复
-- **personal key 88.4%** > 80% threshold → 不启动 personal arm
-- **CPU/内存自检**：load ~24/224 ✅ · mem avail ~847G ✅ · 最高 CPU = pretrain 143%（非本线）· 本线全 nice19 <1% CPU ✅（满足 10-30/11-02 硬判据）
+- **total done=839 / pending=61** · sha256(ablation_set_100)=a88158d2…09c01ec
+- **5min 滑动窗口**：4 臂全部有 API 请求（arm3=48, arm4=5, arm5=74, arm7=27）→ 无卡死 ✅
+- **10min case completion**：4 cases（arm3=1, arm5=1, arm7=2, arm4=0 正在跑长 case）→ throughput=24 cases/h
+- **ETA**：61 / 24 ≈ 2.5h → ETA ~00:40
+- **arm4 长case**：last file 1720s ago(29min) 但 5min API=5 → 正在跑长 case（API 活跃=在推进），非卡死
+- **personal key 87.7%** > 80% threshold → 不启动 personal arm
+- **CPU/内存自检**：load 24.5/224 ✅ · mem avail 847G ✅ · 最高 CPU = pretrain 143%（非本线）· 本线最高 opencode 8.6% <80核 ✅（满足 10-30/11-02 硬判据）
 - **retry 规则**：仅 infra 失败（rc≠0/429/timeout/git-checkout）retry；空 patch + rc=0 = 能力，不 retry
 
-### wake766 本轮动作（21:57）· 确认 4 臂运行 + 5min 滑动窗口 + token 预算 + ETA
+### wake767 本轮动作（22:08）· 5min 滑动窗口 + token 预算 + ETA + CPU 自检
 
-1. project key canary port 9100：HTTP 200 ✅（429 已 reset）
-2. night_mode_switch.sh status：arm3/4/5/7 RUNNING ✅
-3. 5min 滑动窗口（corrected: 用 ts_epoch 而非 timestamp，按实际 port→log 映射）：4 臂全部活跃
-4. token 预算：project 23.4% ✅ · personal 88.4% 🔴 >80% 不启
-5. 10min case completion=0（长 case），30min=8 cases → ETA ~02:00
-6. arm7 port mismatch 发现（9105→9102）→ 记录待修，不打断运行中 case
-7. 系统资源：load 24/224、mem 847G、无失控 → 满足硬判据
+1. git pull → Already up to date
+2. 4 arms running：arm3(pid 2594929 port9101) / arm4(pid 3310201 port9100) / arm5(pid 2606916 port9104) / arm7(pid 2607042 port9105)
+3. 5min 滑动窗口（按实际 port→usage log 映射）：arm3=48, arm4=5, arm5=74, arm7=27 → 全部活跃 ✅
+4. token 预算：project 25.3% ✅ · personal 87.7% 🔴 >80% 不启
+5. 10min case completion=4 cases → throughput=24/h → ETA 61/24≈2.5h ~00:40
+6. CPU 自检：load 24.5/224、mem 847G、本线最高 8.6% <80核 → 满足硬判据
 
-**下一步**：① 4 臂继续跑 65 pending；② 每轮唤醒查 5min 滑动窗口 + token 预算；③ arm4(10 pending) 最快完成 → 完成后 eval；④ 全部完成 → eval → 出 run2 报告（含 token 使用量）；⑤ personal key 降至 <80% 后可启 5th arm 加速
+**下一步**：① 4 臂继续跑 61 pending；② 每轮唤醒查 5min 滑动窗口 + token 预算；③ arm4(10 pending) 最快完成 → 完成后 eval；④ 全部完成 → eval → 出 run2 报告（含 token 使用量）；⑤ personal key 降至 <80% 后可启 5th arm 加速
 
 ### 每轮唤醒必检
 
