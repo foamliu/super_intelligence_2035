@@ -117,7 +117,7 @@ WAITING: 1
 ```
 PHASE:        ✅ D1+D2 数据准备全部完成 · 6/6 D2 源 DONE · 8/8 D1 源 DONE · gen_blend --verify PASS · DECAY_D1D2_PLAN.md 已回填 · 等 S2 完成(ETA~2027-01-02)后启动 Decay
 已完成:       D2 6/6 源分词(longalign/nextlong/mixcontext/synth_retrieval/wholebooks/prolong) · prolong 8/8 chunks merged(30.83B tok) · c5/c6 .idx 从 .bin 重建(regen_idx.py) · D2 blend TSV(14源/prop=1.000) · D2 gen_blend --verify PASS(81 shard, weight_sum=1.000000) · D1 8/8 源 DONE · D1 gen_blend --verify PASS · DECAY_D1D2_PLAN.md D2 token 数已回填(63.57B)
-当前动作:     R2064 20:09：复验全部用户令已完成(c5/c6 Stale handle 修复 + D2 6/6 DONE + gen_blend --verify PASS) · MEMORY 落盘一致 · git 无本线未提交文件 · pretrain iter~410750/step 7.69-7.87s 健康 · 无阻塞
+当前动作:     R2079 21:01：文件级复验全部用户令已完成(c5/c6 Stale handle 修复→prolong 8/8 merge 30.83B tok + D2 6/6 DONE + gen_blend --verify PASS 33shard/weight_sum=1.000000/source_tokens=2,321B) · 无活跃异步任务 · 无阻塞
 下一步:       无（D1+D2 数据准备全部完成，prolong c5/c6 + D2 收尾已交付）。等 S2 训练完成(ETA~2027-01-02)后启动 Decay 训练。CLAMP shim v2(0% 重叠) 未部署；S1/S2 重叠已定稿 4.1850%。
 阻塞:         无
 ERROR_COUNT:  0
