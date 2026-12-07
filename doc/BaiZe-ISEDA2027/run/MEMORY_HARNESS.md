@@ -2,34 +2,34 @@
 
 WAITING: 0
 
-## 🚀 9×100 ablation run2 (token采集) 运行中 · wake676 08:10
+## 🚀 9×100 ablation run2 (token采集) 运行中 · wake677 08:14
 
 **用户令 2026-12-06 20:0x**：9×100数据保存 · 9×200停下 · 重跑9×100采集token · 不采token=白做
 - **9×200 已停** ✅ · **9×100 run1 数据已保存** ✅ · **run2 token 采集✅**（gw_proxy per-arm /tmp/gw_proxy_usage_arm{0-8}.jsonl + pred JSON 内嵌 usage 字段：input_tokens/output_tokens/total_tokens/n_api_calls · 已抽样核验 arm0/4/8 ✅）
 
-### 9×100 run2 进度（08:09 · wake676 巡检 · 429仅arm0）
+### 9×100 run2 进度（08:14 · wake677 巡检 · 0 x429 全臂）
 
-- **9 runner 全活**（全部 --ids-file ablation_set_100.txt ✅ · arms0-3=zhulong etimes≈41380s(11.5h) · arms4-7=zhulong-policy etimes≈41340s(11.5h) · arm8=cline-patched etimes≈11255s(3.1h)）
-- **9 gw_proxy per-arm 全活**（9100-9108 · 12 proc · usage logs fresh@08:08）
-- **token 采集✅ 双源**：① pred JSON 含 `usage`{input_tokens/output_tokens/total_tokens/n_api_calls} · ② gw_proxy per-arm usage log · 全活
-- **进度（predictions · 08:09 实测 · total_files / non-empty patch / with usage / sum_input_tok / sum_output_tok / n_api_calls）**：
+- **8 runner 活**（arms0-3=zhulong etimes≈41700s(11.6h) · arms4-7=zhulong-policy etimes≈41650s(11.6h)）· **arm8=cline-patched 已完成 100/100 自然退出** ✅（08:09:45 merged 100/100）
+- **8 gw_proxy per-arm 活**（9100-9107 · usage logs fresh@08:14 · arm8 9108 idle 290s 已停）
+- **token 采集✅ 双源**：① pred JSON 含 `usage`{input_tokens/output_tokens/total_tokens/n_api_calls} · ② gw_proxy per-arm usage log · arms0-7 全活
+- **进度（predictions · 08:14 实测 · total_files / non-empty patch / with usage / sum_input_tok / sum_output_tok / n_api_calls）**：
   | arm | total/100 | nonempty | withusage | sum_in_tok | sum_out_tok | calls |
   |:--|:--|:--|:--|:--|:--|:--|
-  | 0 | 43 | 25 | 24 | 110.0M | 3.48M | 5720 |
+  | 0 | 44 | 26 | 25 | 118.1M | 3.73M | 6107 |
   | 1 | 52 | 32 | 32 | 105.3M | 3.55M | 5625 |
   | 2 | 52 | 37 | 37 | 138.7M | 4.14M | 6300 |
   | 3 | 50 | 34 | 34 | 110.9M | 4.05M | 5838 |
-  | 4 | 49 | 30 | 29 | 129.1M | 4.39M | 5173 |
-  | 5 | 45 | 28 | 26 | 124.1M | 3.51M | 6217 |
+  | 4 | 50 | 31 | 29 | 129.1M | 4.39M | 5173 |
+  | 5 | 47 | 30 | 28 | 125.3M | 3.54M | 6303 |
   | 6 | 51 | 32 | 28 | 89.8M | 4.01M | 4996 |
-  | 7 | 45 | 29 | 27 | 113.2M | 3.43M | 5390 |
-  | 8 | 101 | 85 | 92 | 215.3M | 2.88M | 4640 |
-  **合计 arms0-7=387/800(48.4%)** · arm8=101 files（re-running no-patch cases，nonempty 85）
-- **429 修正（非全9臂）**：per-arm 9101-9108 的 429 行数全=0；仅 9100(arm0) 有 1569 行 429 retry。arm0 以外的 8 臂无 429。arm0 仍在产出（last 60min=3 files）。
-- **throughput**：last 60min=21 files(arms0-7) + 8 files(arm8) ⇒ ~29 files/h 总
+  | 7 | 46 | 30 | 28 | 119.2M | 3.50M | 5520 |
+  | 8 | 100 | 85 | 91 | 215.6M | 2.88M | 4654 |
+  **合计 arms0-7=392/800(49.0%)** · arm8=100/100 DONE ✅
+- **429 全清**：9100-9108 全部 0 x429（per-arm proxy 已彻底解决拥塞）
+- **throughput**：最近4min=5 files(arms0-7) ⇒ ~75 files/h · arm8 已完成
 - ablation_set_100.txt sha256=a88158d2…09c01ec · 100 ids ✅
-- **系统健康**：load 24.9/224✅ · mem avail 959G✅ · 无 CPU/mem 失控（本线最高 CPU = opencode自身21% · bun workers 3-10% 各单核 · runner python ~0%）
-- **ETA**：arms 0-7 剩 ~413 case · 当前 ~21 files/h ⇒ ~19.7h（~04:00 Dec-08）· arm8 re-run 推进中
+- **系统健康**：load 24.9/224✅ · mem avail 959G✅ · /dev/shm 33G/1008G✅ · 无 CPU/mem 失控（本线最高 CPU=57% bun arm7 · 均单核级 · runner python ~0%）
+- **ETA**：arms 0-7 剩 408 case · 当前 ~75 files/h ⇒ ~5.4h（~13:40 Dec-07）
 - **计划**：runner 继续自然跑 → 全臂完成后 eval → 出带token效率ablation报告
 
 > 📦 arm8 run1 eval=58%（金标）· run2 eval=49%（含19 infra missing，补跑后重 eval）
