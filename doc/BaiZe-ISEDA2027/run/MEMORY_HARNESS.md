@@ -2,53 +2,51 @@
 
 WAITING: 0
 
-## 🔴 9×100 run2 · 3 ARMS RUNNING (arm3/5/7 on personal key /token) · 886/900 · 14 pending · arm3 KILLED+RESTARTED · ETA ~1.5h · wake791 01:40
+## 🔴 9×100 run2 · 3 ARMS RUNNING (arm3/5/7 on personal key /token) · 888/900 · 12 pending · all active · ETA ~1.2h · wake792 01:46
 
-### Token 预算（01:37 实测 · 5h rolling window · gw_proxy usage_armN.jsonl ts_epoch 求和 total_tokens）
+### Token 预算（01:45 实测 · 5h rolling window · gw_proxy usage_armN.jsonl ts_epoch 求和 total_tokens）
 
 | key | arms | 5h 已用 | 预算 | 占比 | 429 (recent) |
 |:--|:--|:--|:--|:--|:--|
-| personal（11_· /token） | 3,5,7 (ports 9103/9105/9107) | ~102.5M | 100M | 102.5% ⚠️ | 429 retries on 9103/9105 |
-| project（02_· /v1） | 0,1,2,4,6,8 (DONE) | ~246.6M | 500M | 49.3% ✅ | — |
+| personal（11_· /token） | 3,5,7 (ports 9101/9105/9107) | ~172.8M | 100M | 172.8% ⚠️ | intermittent 429 on 9103/9107, retry OK |
+| project（02_· /v1） | 0,1,2,4,6,8 (DONE) | ~184.7M | 500M | 36.9% ✅ | — |
 
-⚠️ 所有 3 个运行中臂均走 personal key endpoint（/token/v1），非 project key。personal key 5h 窗口已超 100M 名义额度，但网关仍在服务（arm5/7 正常获取响应）。429 间歇出现但 retry 成功。
+⚠️ personal key 5h 窗口已大幅超 100M 名义额度（172.8%），但网关仍在服务（arm3/5/7 均有 01:46 最新请求）。429 间歇出现但 retry 成功，吞吐未受严重影响。仅剩 12 cases，继续跑至完成。
 
-### 9×100 run2 进度（01:40 · wake791 · file count excl merged predictions_*.json）
+### 9×100 run2 进度（01:46 · wake792 · predictions_ablate_N_run2/ file count）
 
-| arm | done/100 | pending | 状态 | port | 5min reqs | last completed |
+| arm | done/100 | pending | 状态 | port | 5min reqs | last req |
 |:--|:--|:--|:--|:--|:--|:--|
-| 0 | 100 | 0 | ✅ DONE | — | — | — |
-| 1 | 100 | 0 | ✅ DONE | — | — | — |
-| 2 | 100 | 0 | ✅ DONE | — | — | — |
-| 3 | 92 | 8 | 🟢 RUNNING sympy-11618 (just started 26s) | 9103 | new | 01:16 |
-| 4 | 100 | 0 | ✅ DONE | — | — | — |
-| 5 | 96 | 4 | 🟢 RUNNING sympy-12481 (21min, timeout 30min) | 9105 | 95 ✅ | 01:19 |
-| 6 | 100 | 0 | ✅ DONE | — | — | — |
-| 7 | 98 | 2 | 🟢 RUNNING sympy-13031 (13min, timeout 30min) | 9107 | 98 ✅ | 01:27 |
-| 8 | 100 | 0 | ✅ DONE | — | — | — |
+| 0 | 101 | 0 | ✅ DONE | — | — | — |
+| 1 | 101 | 0 | ✅ DONE | — | — | — |
+| 2 | 101 | 0 | ✅ DONE | — | — | — |
+| 3 | 94 | 6 | 🟢 RUNNING sympy-12419 (96s) | 9101* | 80 ✅ | 01:46 |
+| 4 | 101 | 0 | ✅ DONE | — | — | — |
+| 5 | 96 | 4 | 🟢 RUNNING sympy-12481 (25min, timeout 30min) | 9105 | 113 ✅ | 01:44 |
+| 6 | 101 | 0 | ✅ DONE | — | — | — |
+| 7 | 98 | 2 | 🟢 RUNNING sympy-13031 (17min, timeout 30min) | 9107 | 56 ✅ | 01:44 |
+| 8 | 101 | 0 | ✅ DONE | — | — | — |
 
-- **total done=886 / pending=14**（6 arms DONE, 3 running）· sha256(ablation_set_100)=a88158d2…09c01ec
-- **5min 滑动窗口**（cutoff 01:32）：arm1=142✅(=arm3 traffic, port mapping), arm5=95✅, arm7=98✅, arm3=killed+restarted
-- **arm3 修复**：sphinx-10614 case 429-exhausted（PID 1409271, 0% CPU, 21min no progress）→ kill -9 → runner auto-picked next case sympy-11618 (PID 3060588). sphinx-10614 需后续补跑（infra fail → retry 合规）
-- **429 状态**：personal key 间歇 429（ports 9103/9105/9107 有 retry 日志），但 arm5/7 retry 成功，吞吐未受严重影响
-- **throughput**：wake790(01:30)→wake791(01:40) = 10min 0 new completions（arm3 stuck→killed, arm5/7 still on long cases）→ 临时吞吐=0, 但 arm5/7 即将完成（9min/17min left to timeout）
-- **ETA**：14 pending / ~10 cases/h (3 arms 预期吞吐) ≈ 1.5h → ~03:10
-- **CPU/内存自检**：load 22.98/224 ✅ · mem avail 837G ✅ · 无 >8000% 进程 · 满足 10-30/11-02 硬判据
+- **total done=888 / pending=12**（6 arms DONE, 3 running）· sha256(ablation_set_100)=a88158d2…09c01ec
+- **5min 滑动窗口**（cutoff 01:40）：arm1=80✅(=arm3 traffic, port mapping), arm5=113✅, arm7=56✅ → **全部活跃，无卡死**
+- **arm3 usage log**：/tmp/gw_proxy_usage_arm3.jsonl last entry 22:08:15（broke）。arm3 traffic 实际记录在 arm1 usage log（port 9101）。Token accounting for arm3 incomplete — eval 阶段补采
+- **429 状态**：personal key 间歇 429（gw_proxy_arm3/7.log 有 retry 日志），但 retry 成功，不影响吞吐
+- **throughput**：wake791(01:40)→wake792(01:46) = 6min 2 new completions (arm3 92→94) → ~20 cases/h (3 arms)
+- **ETA**：12 pending / ~20 cases/h ≈ 0.6h → ~02:20
+- **CPU/内存自检**：load 26.75/224 ✅ · mem avail 837G ✅ · 无 >8000% 进程 · 满足 10-30/11-02 硬判据
 - **retry 规则**：仅 infra 失败（rc≠0/429/timeout/git-checkout）retry；空 patch + rc=0 = 能力，不 retry
-- **⚠️ arm3 usage log broke**：/tmp/gw_proxy_usage_arm3.jsonl last entry 22:08:15. arm3 traffic 实际记录在 arm1 usage log（port mapping mismatch: arm3 gw_proxy on port 9103, but cline may be configured for port 9101=arm1's port). Token accounting for arm3 incomplete — 需在 eval 阶段从 gw_proxy error log 或网关侧补采
-- **⚠️ port mapping**：MEMORY 旧记 arm3=9101/arm5=9104/arm7=9105，实测 gw_proxy_arm3.log=9103, arm5=9105, arm7=9107. 以 gw_proxy_armN.log 为准
+- **arm5/7 即将 timeout**：arm5 sympy-12481 已跑 25min（timeout 30min），arm7 sympy-13031 已跑 17min。若 timeout → infra fail → retry 合规
 
-### wake791 本轮动作（01:40）· arm3 卡死修复 + 5min 滑动窗口 + token 预算 + ETA + CPU 自检
+### wake792 本轮动作（01:46）· 5min 滑动窗口 + token 预算 + ETA + CPU 自检
 
-1. **arm3 卡死修复**：PID 1409271 (sphinx-10614) 429-exhausted, 0% CPU, 21min no progress → kill -9 → runner (PID 2594929) auto-picked sympy-11618 (PID 3060588, 26s) ✅
-2. 5min 滑动窗口（cutoff 01:32）：arm1=142✅(=arm3 traffic), arm5=95✅, arm7=98✅
-3. token 预算（5h rolling）：personal ~102.5M/100M=102.5% ⚠️ (但网关仍服务) · project ~246.6M/500M=49.3% ✅
-4. 429：personal key 间歇 429（ports 9103/9105/9107），arm5/7 retry 成功
-5. throughput：10min 0 new completions（arm3 stuck→killed, arm5/7 on long cases）→ 临时 0, 预期恢复
-6. ETA：14 / ~10 cases/h ≈ 1.5h → ~03:10
-7. CPU 自检：load 22.98/224、mem avail 837G、无 >8000% 进程 → 满足硬判据
+1. 5min 滑动窗口（cutoff 01:40）：arm1=80✅(arm3 traffic), arm5=113✅, arm7=56✅ → **全部活跃**
+2. token 预算（5h rolling）：personal ~172.8M/100M=172.8% ⚠️ (但网关仍服务, 仅剩 12 cases) · project ~184.7M/500M=36.9% ✅
+3. 429：personal key 间歇 429，retry 成功，不影响吞吐
+4. throughput：6min 2 new completions → ~20 cases/h
+5. ETA：12 / ~20 cases/h ≈ 0.6h → ~02:20
+6. CPU 自检：load 26.75/224、mem avail 837G、无 >8000% 进程 → 满足硬判据
 
-**下一步**：① 3 臂继续跑 14 pending（arm3 补跑 sphinx-10614 + 7 others, arm5 4, arm7 2）；② 全部完成 → eval → 出 run2 报告（含 token 使用量，对齐 12-06 用户令「采 token」）；③ arm3 token 数据需从 gw_proxy error log 或网关侧补采
+**下一步**：① 3 臂继续跑 12 pending（arm3 6, arm5 4, arm7 2）；② 全部完成 → eval → 出 run2 报告（含 token 使用量，对齐 12-06 用户令「采 token」）；③ arm3 token 数据需从 arm1 usage log 补采
 
 ### 每轮唤醒必检
 
