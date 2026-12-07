@@ -2,48 +2,50 @@
 
 WAITING: 0
 
-## 🔴 9×100 run2 · arm1 RUNNING（81/100 · token 35.8% < 80% ✅ · 5min=27req 非卡死 · last API 17:56:51） · wake748 17:57 · arm2/6/8 DONE · 上班时段 1 臂串行 · all watchers alive · 18:30 nightmode 自动启 7 臂
+## 🔴 9×100 run2 · arm1 RUNNING（85/100 · token 23.3% < 80% ✅ · 5min=27req 非卡死 · last API 18:11:59） · wake749 18:12 · arm2/6/8 DONE · 🔧 nightmode watcher+switch 已修复 3 bug · 18:30 自动启 7 臂 · 09:30 自动停
 
-### Token 预算（17:57 实测 · 5h rolling window · personal key 11_）
+### Token 预算（18:12 实测 · 5h rolling window · personal key 11_）
 
 | 项 | 值 |
 |:--|:--|
 | 预算 | 100M tok / 5h 滚动窗口（个人 key 11_） |
-| 5h 已用 | **35.8M (35.8%)** ✅ < 80%（620 req） |
-| 最近 API 调用 | 17:56:51（0s 前 · arm1·astropy__astropy 执行中 · bun PID=3594189 · 活跃 · 10.7% CPU） |
-| 5min 滑动窗口 | **27 成功请求** ✅ 非卡死（>0；17:52-17:57 窗口内） |
+| 5h 已用 | **23.3M (23.3%)** ✅ < 80%（465 req） |
+| 最近 API 调用 | 18:11:59（0s 前 · arm1·活跃） |
+| 5min 滑动窗口 | **27 成功请求** ✅ 非卡死（>0；18:07-18:12 窗口内） |
 
-### 9×100 run2 进度（17:57 · wake748 · prediction 文件实测）
+### 9×100 run2 进度（18:12 · wake749 · prediction 文件实测）
 
-| arm | done/100 | pending | last_pred_mtime | 状态 |
-|:--|:--|:--|:--|:--|
-| 0 | 69 | 31 | 11:04 | ⏸ idle |
-| **1** | **81** | **19** | **17:55** | 🟢 **RUNNING** · bun PID=3594189（astropy__astropy · 活跃 · 10.7% CPU · etime 1m27s） |
-| 2 | 101 | 0 | 17:55 | ✅ DONE（17:55 刚完成） |
-| 3 | 77 | 23 | 11:06 | ⏸ idle |
-| 4 | 80 | 20 | 11:06 | ⏸ idle |
-| 5 | 71 | 29 | 11:06 | ⏸ idle |
-| 6 | 101 | 0 | 13:18 | ✅ DONE |
-| 7 | 75 | 25 | 11:05 | ⏸ idle |
-| 8 | 101 | 0 | 08:09 | ✅ DONE |
+| arm | done/100 | pending | 状态 |
+|:--|:--|:--|:--|
+| 0 | 69 | 31 | ⏸ idle |
+| **1** | **85** | **15** | 🟢 **RUNNING**（port 9106 personal · bun PID=441523 · 6.1% CPU · 活跃） |
+| 2 | 101 | 0 | ✅ DONE |
+| 3 | 77 | 23 | ⏸ idle |
+| 4 | 80 | 20 | ⏸ idle |
+| 5 | 71 | 29 | ⏸ idle |
+| 6 | 101 | 0 | ✅ DONE |
+| 7 | 75 | 25 | ⏸ idle |
+| 8 | 101 | 0 | ✅ DONE |
 
-- **total pending = 147 cases**（arm1:19 + arm4:20 + arm3:23 + arm7:25 + arm5:29 + arm0:31） · **429 = 0** · sha256=a88158d2…09c01ec
-- **5min 滑动窗口**：27 成功请求 ✅ 非卡死（last 17:56:51）；其余臂 idle（预期，白天 1 臂串行）
-- **串行顺序**（chain 自动）：arm1(19) → arm4(20) → arm3(23) → arm7(25) → arm5(29) → arm0(31)
-- **watchers**：nightmode PID=608850 alive(41min) · chain PID=595760 alive(41min) · start_nightmode_at_1830 PID=1682698 alive(2h24m)
-- **gw_proxy**：9106(personal,UP) · 9100-9105 DOWN（白天停项目级，18:30 由 nightmode 启动）
-- **ETA（实时吞吐）**：上班 1 臂 ~27 cases/5h；18:30 后 7 臂 ~32 cases/h → 剩余 147 cases ≈ 4.5h → **~23:30 跑完**
-- **CPU/内存自检**：max pcpu=10.7%（bun arm1）· load 26/224 ✅ · mem avail 813G ✅ · 无失控进程
+- **total pending = 143 cases** · **429 = 0** · sha256=a88158d2…09c01ec
+- **5min 滑动窗口**：27 成功请求 ✅ 非卡死（last 18:11:59）
+- **watchers**：start_nightmode PID=324515 alive · stop_nightmode PID=775561 alive · chain PID=595760 alive
+- **gw_proxy**：9106(personal,UP) · 9100-9105 DOWN（18:30 由 nightmode 启动）
+- **ETA（实时吞吐）**：18:30 后 7 臂并行 → 143 cases ÷ ~32 cases/h ≈ **~4.5h → ~23:00 跑完**
+- **CPU/内存**：max pcpu=6.1%（bun arm1）· load 27/224 ✅ · mem avail 820G ✅ · 无失控
 
-### wake748 本轮动作（17:57）
+### wake749 本轮动作（18:12）· 🔧 修复 nightmode 3 个 bug
 
-- **arm2 已完成**（101/100，17:55）→ chain 自动续启 arm1（PID=3594189，astropy__astropy，10.7% CPU，活跃）
-- **5min 盲区检测**（用户令 2026-12-07 修）：5min 窗口=27 成功请求，last API=17:56:51 → ✅ 非卡死
-- **token 35.8% ✅**：5h 窗口 35.8M/100M（620 req），无超限风险
-- **429 检测**：/tmp/gw_proxy_arm1.log 无 429 ✅
-- **nightmode watcher alive**：PID=608850 · 18:30 自动 night start（6 项目级臂 9100-9105 + personal 9106 = 7 臂）/ 09:30 day stop
-- **CPU/内存**：max pcpu=10.7%（bun）✅ · load 26/224 ✅ · mem avail 813G ✅ · 无失控
-- **下一步**：① arm1 续跑（personal 9106）；② 18:30 nightmode 自动启 6 项目级臂 → 7 臂并行；③ 每 wake 查活跃臂+token+5min 窗口+watchers；④ 夜间项目级臂若 429 → nightmode stop 回退 personal 1 臂
+**发现并修复 3 个 nightmode bug（若不修 → 18:30 night mode 完全不会启动）：**
+
+1. **`start_nightmode_at_1830.sh` 守卫误判**（致命 bug）：旧守卫 `pgrep -f "predictions_ablate_0_run2\|predictions_ablate_1_run2\|predictions_ablate_3_run2"` 会在白天串行臂（arm1 在 9106 personal）运行时匹配到其 `run_single.py` 子进程 → 误判「project-key arms already running」→ **跳过 night mode start，直接 exit 0**。修复：改为检查 gw_proxy:9100 是否已 UP（`ss -tlnp | grep :9100`），不再检查 arm PID。旧 watcher PID=1682698 已 kill，新 watcher PID=324515 用修复版脚本。
+2. **`night_mode_switch.sh start` 重复启动 arm1**：`PROJECT_ARMS=(0 1 3 4 5 7)` 包含 arm1，但 arm1 正在 9106 personal 上跑。旧代码直接 `start_arm 1 9101` → serial_arm_runner guard 虽能 SKIP（pgrep 匹配 run_single.py），但 port 9101 空转浪费。修复：start 函数中先 `pgrep` 检测该 arm 是否已运行，若已运行则 `find_next_pending_arm` 找替代臂（exclude 已分配的）。
+3. **`night_mode_switch.sh stop` 误杀 personal 臂**：旧 stop 用 `pkill -f "predictions_ablate_{arm}_run2"` 按 arm ID 杀，若 arm1 正在 9106 personal 上跑 → 09:30 stop 会误杀它。修复：改为按 port 杀（只杀 GW_PROXY_PORT=910[0-5] 的进程，保留 9106）。
+
+**其他：**
+- 新增 `/tmp/stop_nightmode_at_0930.sh` watcher（PID=775561）：09:30 自动触发 night_mode_switch.sh stop
+- arm1 健康：85/100，5min=27 req，token 23.3%，无 429
+- **下一步**：① 18:30 nightmode 自动启动（7 臂并行）；② 每 wake 查活跃臂+token+5min 窗口+watchers+429；③ 夜间项目级臂若 429 → nightmode stop 回退 personal 1 臂；④ 全部 done 后出 run2 报告
 ### 🔜 夜间 7 臂切换（18:30 自动执行）
 
 **脚本** `run/harness/night_mode_switch.sh`（已验证 status ✅）：

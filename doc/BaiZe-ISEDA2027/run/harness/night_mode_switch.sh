@@ -148,12 +148,28 @@ start)
   fi
 
   echo "Launching project key arms (ports 9100-9105)..."
+  ASSIGNED=""
   for i in "${!PROJECT_ARMS[@]}"; do
     arm=${PROJECT_ARMS[$i]}
     port=$((9100 + i))
-    echo "  arm$arm -> port $port"
-    start_arm "$arm" "$port"
-    sleep 10
+    # Check if this arm is already running (e.g. on personal key 9106)
+    if pgrep -f "predictions_ablate_${arm}_run2" >/dev/null 2>&1; then
+      echo "  arm$arm already running, finding replacement for port $port..."
+      NEXT=$(find_next_pending_arm "$ASSIGNED $arm")
+      if [ -n "$NEXT" ]; then
+        echo "  arm$NEXT -> port $port (replacement)"
+        ASSIGNED="$ASSIGNED $NEXT"
+        start_arm "$NEXT" "$port"
+        sleep 10
+      else
+        echo "  no pending replacement for port $port, skipping"
+      fi
+    else
+      echo "  arm$arm -> port $port"
+      ASSIGNED="$ASSIGNED $arm"
+      start_arm "$arm" "$port"
+      sleep 10
+    fi
   done
 
   echo "Launching personal key arm (port 9106)..."
@@ -174,9 +190,13 @@ start)
 
 stop)
   echo "=== Night mode STOP $(date) ==="
-  echo "Killing project key arm runners (arms 0,1,3,4,5,7)..."
-  for arm in "${PROJECT_ARMS[@]}"; do
-    pkill -f "predictions_ablate_${arm}_run2" 2>/dev/null || true
+  echo "Killing project key arm runners (on ports 9100-9105 only, NOT 9106)..."
+  for pid in $(pgrep -f "predictions_ablate_.*_run2" 2>/dev/null); do
+    p=$(tr '\0' '\n' < /proc/$pid/environ 2>/dev/null | grep "^GW_PROXY_PORT=" | cut -d= -f2)
+    if [[ "$p" =~ ^910[0-5]$ ]]; then
+      echo "  killing PID=$pid (port=$p)"
+      kill $pid 2>/dev/null || true
+    fi
   done
 
   echo "Killing project key gw_proxy (ports 9100-9105)..."
