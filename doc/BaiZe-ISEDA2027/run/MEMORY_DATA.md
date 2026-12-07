@@ -2,7 +2,7 @@
 
 WAITING: 1
 
-> ## ✅ D2 全部完成（2026-12-07 17:46 R2042 · R2044 复验 · R2071 20:50 实盘复验 · R2075 20:47 再次复验）· 6/6 D2 源 DONE · prolong 8/8 chunks merged 30.83B tok · gen_blend --verify PASS · D1 8/8 DONE + gen_blend PASS
+> ## ✅ D2 全部完成（2026-12-07 17:46 R2042 · R2044 复验 · R2071 20:50 实盘复验 · R2075 20:47 再次复验 · R2079 21:0x 文件级复验）· 6/6 D2 源 DONE · prolong 8/8 chunks merged 30.83B tok · gen_blend --verify PASS · D1 8/8 DONE + gen_blend PASS
 >
 > **D2 长文档分词最终状态**：
 > | 源 | tokens | 状态 |
