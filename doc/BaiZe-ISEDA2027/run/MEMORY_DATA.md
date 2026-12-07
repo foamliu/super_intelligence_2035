@@ -18,7 +18,7 @@ WAITING: 0
 > **prolong 修复历程**：c5/c6 Stale NFS crash → .bin 完整但 .idx 缺失 → regen_idx.py 从 .bin 扫描 EOD 重建索引(~2min/chunk)。c2/c4 同样 crash → monitor 自动 regen_idx。c3 自然完成(.idx 正常写入)。8/8 chunks DONE → merge followup 自动 merge → prolong_text_document.bin(123.3GB)/.idx/.json/.done。
 > **D2 blend TSV**: `code/baize-llm/configs/blend_d2_template.tsv`（14 源 / prop=1.000 / token 数已回填）
 > **D2 gen_blend --verify: PASS**（2026-12-07 17:46 + R2043 复验 + R2046 18:2x 复验，81 shard 全部解析通过，weight_sum=1.000000，source_tokens=3.07T）
-> **本轮动作（R2058, 19:36）**：git pull(up-to-date) · 复验用户令 c5/c6 Stale file handle 修复——prolong 交付物完好(.bin=115G/.idx=1.2M/.done Dec7 17:45, regen_idx 重建成功) · wholebooks 完好(.bin=69G/.idx=3.9M/.done Dec6 13:25) · 6/6 d2_sources 目录齐(prolong/wholebooks/nextlong/mixcontext/synth_retrieval/longalign) · gen_blend --verify PASS(33 shards, weight_sum=1.000000, source_tokens=2.32T, all 11 sources resolved) · 无残留 prolong/wholebooks tokenize 进程(仅 pretrain 训练 4 worker 在跑) · c5/c6 早已 kill+regen_idx 修复，用户令全部 5 步已完成。
+> **本轮动作（R2059, 19:38）**：git pull(up-to-date) · 快速复验——无 prolong/wholebooks tokenize 进程残留 · pretrain 训练正常运行(step 7.7-7.9s, <8.0s 阈值健康) · D2 blend TSV 存在(Dec7 17:46, 4994B) · MEMORY 39.3KB(<40KB 硬上限) · 全部用户令(c5/c6 Stale handle 修复 + D2 6/6 DONE)已完成，无阻塞。
 > **前轮（R2042-R2056, 17:46-19:19）**：prolong c5/c6 Stale NFS crash 修复（.bin 完整→regen_idx 从 .bin 重建 .idx）→ 8/8 chunks merge → 30.83B tok → gen_blend --verify PASS → TSV 注释清理 + token 数回填 + DECAY_D1D2_PLAN.md 更新。
 > **下一步**：D1+D2 数据准备全部完成。等 D1 在 S2 完成(ETA~2027-01-02)后启动 Decay 训练。无阻塞。CLAMP shim v2(0% 重叠) 待用户批准部署。
 
