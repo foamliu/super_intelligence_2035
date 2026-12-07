@@ -180,6 +180,25 @@
   </ul>
 </div>
 
+<h3 class="sec">r368 追加 · 03:00 时窗（B 轨 +3 → 700 · 作者网 +3 → 663 · 发信 0 · 回信 0 新）</h3>
+<div class="card">
+  <p style="margin:0 0 10px;color:#57606a;font-size:13.5px">A 轨今日已 5/5 满（见上），本窗不新收；重点补 <b>B 轨经典</b>（存储 / EDA 形式化 / 学习型索引三处真空白）与作者网。</p>
+  <ul>
+    <li><b>B 轨 +3 → 700</b>（均非 arXiv，OpenAlex+Crossref 双源被引 + DOI，标题条目级查重 0 命中）：
+      <ul>
+        <li><b>#698 The log-structured merge-tree（LSM-tree）</b> <code>10.1007/s002360050048</code> — OpenAlex <b>1,671</b> / Crossref 1,108；Acta Informatica 1996，UMass Boston。内存组件 C0 + 分层磁盘组件 C1… 的 rolling merge，写/删频繁大文件的低成本索引 → <b>data / harness</b>（存储写路径，补长鑫存储方向）。</li>
+        <li><b>#699 Graph-Based Algorithms for Boolean Function Manipulation（ROBDD）</b> <code>10.1109/TC.1986.1676819</code> — OpenAlex <b>9,775</b> / Crossref 6,120；IEEE Trans. Computers 1986，CMU。DAG + 变量序 ⇒ 规范唯一、apply/restrict 随图规模，逻辑设计验证的表示层奠基 → <b>designflow / harness / zhulong</b>。</li>
+        <li><b>#700 The Case for Learned Index Structures</b> <code>10.1145/3183713.3196909</code> — OpenAlex <b>1,497</b> / Crossref 732；SIGMOD 2018，MIT/Google。「索引即模型」+ 学习 CDF 的 RM-Index + 何时优于传统索引 → <b>data / harness</b>（存储 / 学习型索引）。</li>
+      </ul>
+    </li>
+    <li><b>作者网 +3 → 663</b>（X 已核验 <b>239</b>）：#661 Tim Kraska〔MIT，Learned Index 一作；<code>@TimKraska</code> 经核为<b>同名他人</b>〔13 followers·Pawcatuck, CT〕不采用〕/ #662 Randal E. Bryant〔CMU，BDD 唯一作者；无邮箱无 X〕/ #663 Ed H. Chi〔Google DeepMind，Learned Index 三作；X <code>@edchi</code> 200，bio「Research VP @ GoogleDeepMind. ACM Fellow.」〕。</li>
+    <li><b>发信 +0 → 297</b>：三篇新经典作者主页均未核到<b>明文</b>邮箱 ⇒ 只建档不发（不猜旧地址）；今日 <b>1/12</b>。</li>
+    <li><b>回信（IMAP 只读）</b>：INBOX <b>92</b>，<code>SINCE 05-Dec-2026</code> = <b>22</b> 均已知（[82] Muennighoff + [87] Miyato + [91] Chengxi Li + 营销/CI/账单/退信）⇒ <b>0 新实质回信、0 新退信</b>；累实 <b>11 信 / 10 人 ≈ 3.70%</b>（11/297）。</li>
+    <li><b>6 线建议（本窗 · 存储/EDA 方向补充）</b>：<b>data</b>：LSM-tree 的写放大 / compaction 成本模型可作存储数据集装载与引擎讨论的口径来源；learned index 作「学习组件替换传统模块」的评估范式参照。<b>designflow / zhulong / harness</b>：ROBDD 可作「等价检查 / 形式化验证」类题目的判分参照（须固定变量序口径），补此前「布线 / 制造」之外的「形式化表示」空白。<b>pretrain / vision / posttrain</b>：本窗无（🚫 不凑数）。</li>
+  </ul>
+  <p style="margin:10px 0 0;color:#57606a;font-size:13px">口径：被引数 OpenAlex（查询日 2026-12-08）+ Crossref 交叉；三篇均付费墙未取 PDF、LSM 无 abstract 索引，已在 <code>classic/PAPERS.md</code> 如实标注；数字为文献计量口径，非本线复现。</p>
+</div>
+
 <footer>
   论文观察日报 · 2026-12-08 · research 线（观察哨）｜ 自包含单文件（内联 CSS、零外链、离线可开）｜ 数据源 arXiv（一手预印本）
   <br>推荐 = 待读线索，非结论；数字均「论文作者自报，未复现」。引用/转载须标出处（见任务书「引用 vs 盗用」判据）。

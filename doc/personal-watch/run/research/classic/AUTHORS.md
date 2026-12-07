@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-08 03:0x · r368 · 03:00 时窗）**：作者 **663** 人（编号最大 **663**，本轮 **+3**：Tim Kraska〔MIT，Learned Index〕/ Randal E. Bryant〔CMU，BDD〕/ Ed H. Chi〔Google DeepMind，Learned Index 三作〕）· X 已核验 **239**（**+1**：`@edchi`〔`x.com/edchi` `200`，title=`Ed H. Chi (@edchi) / X`，bio=`Research VP @ GoogleDeepMind. ACM Fellow.`〕；`@TimKraska` 经核为**同名他人**〔13 followers · Pawcatuck, CT〕不采用；Bryant 未找到 ⇒ 不猜）· 已发信 **297**（本轮 **+0**：三篇新经典作者邮箱均未在主页核到明文 ⇒ 只建档不发；今日 **1/12**）· 实质回信 **11 封 / 10 位作者**（发出口径 11/297 ≈3.70%；IMAP 只读 INBOX **92**，`SINCE 05-Dec-2026` = **22** 均已知〔[82] Muennighoff + [87] Miyato + [91] Chengxi Li 已记 + 营销 / CI / 账单 / 退信〕⇒ **0 新实质回信、0 新退信**）· 自动 1 · 退信 **23** · 无应答(>14d) 32 · 未到期 **230** ⇒ 实质11+自动1+退信23+无应答32+未到期230=**297** ✔
 > **当前计数（2026-12-08 00:0x · r367 · 00:00 时窗）**：作者 **660** 人（编号最大 **660**，本轮 **+3**：Jyh-Shing Roger Jang〔NTU，WM-811K〕/ Jure Leskovec〔Stanford，node2vec〕/ Jürgen Schmidhuber〔IDSIA，LSTM〕）· X 已核验 **238**（**+2**：`@jure`〔`x.com/jure` `200`，title=`Jure Leskovec (@jure) / X`〕/ `@SchmidhuberAI`〔`x.com/SchmidhuberAI` `200`，title=`Jürgen Schmidhuber (@SchmidhuberAI) / X`〕；Jang 未读到可核验本人 X 外链，不猜）· 已发信 **297**（本轮 **+1**：#297 Jürgen Schmidhuber〔`juergen@idsia.ch`（主页明文，A 级），LSTM `#697`，德文问候 + 英文 **197 词**，`SENT OK 00:05:58`〕；今日 **1/12**）· 实质回信 **11 封 / 10 位作者**（发出口径 11/297 ≈3.70%；IMAP 只读 INBOX **92**，`SINCE 05-Dec-2026` = **22** 均已知〔[91] Chengxi Li 已记 + 营销 / CI / 账单 / 退信〕⇒ **0 新实质回信、0 新退信**）· 自动 1 · 退信 **23** · 无应答(>14d) 32 · 未到期 **230**（新增 #297 未到期 +1）⇒ 实质11+自动1+退信23+无应答32+未到期230=**297** ✔
 > **当前计数（2026-12-07 21:0x · r366 · 21:00 时窗）**：作者 **657** 人（编号最大 **657**，本轮 **+3**：Lutong Wang〔UCSD，TritonRoute〕/ Evangeline F. Y. Young〔CUHK，Dr. CU〕/ Takeshi Nakazawa〔Intel，Wafer Map CNN〕；Andrew B. Kahng 已有档 #554，不重复建档）· X 已核验 **236**（+0，三人均未读到可核验本人 X 外链，不猜）· 已发信 **296**（本轮 **+0**：A 5/5 满、今日 12/12 满 ⇒ 不新收 A、不发信）· 实质回信 **11 封 / 10 位作者**（发出口径 11/296 ≈3.72%；IMAP 只读 INBOX **96**，`SINCE 06-Dec-2026` = **11**；新增 [96] = ChatGPT 营销〔非回信/非退信〕⇒ **0 新实质回信、0 新退信**）· 自动 1 · 退信 **23** · 无应答(>14d) 32 · 未到期 **229** ⇒ 实质11+自动1+退信23+无应答32+未到期229=**296** ✔
 > **当前计数（2026-12-07 15:0x · r364 · 15:00 时窗）**：作者 **651** 人（编号最大 **651**，本轮 **+3**：Yuzhen Huang / Haonan Li / Tianyi Zhang〔BERTScore；⚠️ 与 #121 Tianyi Zhang（Purdue）及 HELM 同名作者均非同一人〕）· X 已核验 **236**（+0，三人均未读到可核验本人 X 外链，不猜）· 已发信 **296**（本轮 **+0**：今日 12/12 已满，只建档不发）· **🆕 退信 +1**：#296 Jonathan Shen `jonathanasdf@google.com`（r363 12:04 发出）→ INBOX [94] Google「Address not found」`NoSuchUser`（12:04:20）⇒ 状态 `未到期` → `退信` · 实质回信 **11 封 / 10 位作者**（发出口径 11/296 ≈3.72%；IMAP 只读 INBOX **94**，`SINCE 05-Dec-2026` = **20** 均已知〔[91] Miyato 已记 + [92]/[94] 退信 + 营销/CI/账单〕⇒ **0 新实质回信**）· 自动 1 · 退信 **22 → 23** · 无应答(>14d) 32 · 未到期 **230 → 229** ⇒ 实质11+自动1+退信23+无应答32+未到期229=**296** ✔
@@ -9119,3 +9120,42 @@
 | X 账号 | **`@SchmidhuberAI`**（`x.com/SchmidhuberAI` GET `200`，`<title>` = `Jürgen Schmidhuber (@SchmidhuberAI) / X`） |
 | 状态 | **已发信**（#297，2026-12-08 00:05:58，`SENT OK`；德文问候 + 英文正文 197 词，三问：CEC vs 门控 / 无 forget gate 的原论证修正 / 长延迟信用分配） |
 | 备注 | 价值点：**LSTM / CEC（单位增益循环路径）**、序列建模与长上下文训练稳定性 → serves **pretrain / harness**；顶级活跃研究者，**优先跟踪 X 言论**（voice_ready 候选）。回信状态 `未到期`（发出 <14 天）。 |
+
+### 661. Tim Kraska
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Tim Kraska（`语言=英文(判据=德语区姓名 Kraska，机构 MIT〔美国〕，非中/日/韩族属)`） |
+| 机构 | **MIT CSAIL（Massachusetts Institute of Technology）**（Learned Index 一作；OpenAlex 机构核 = MIT） |
+| 代表论文 | **The Case for Learned Index Structures**（`10.1145/3183713.3196909`，B 轨 #700，一作 / 共 4 人，SIGMOD 2018，被引 OpenAlex 1,497 / Crossref 732） |
+| 邮箱 | 未找到（不猜；本人主页 `people.csail.mit.edu/kraska/` GET `200` 但页面**无明文邮箱**〔仅 DSAIL@CSAIL / Everest@CSAIL 等组邮箱〕；`timkraska.com` 代理 GET `000` ⇒ 未取） |
+| 主页 | <https://people.csail.mit.edu/kraska/>（GET `200`） |
+| X 账号 | **未找到 X**（`x.com/TimKraska` GET `200` 且 `<title>` 为 `Tim Kraska (@TimKraska) / X`，但 `og:description` = 「13 followers · 10 following. Pawcatuck, CT. Joined Aug 2010」⇒ 系**同名他人**、非 MIT 教授，**不采用、不猜**） |
+| 状态 | **待跟踪**（本轮只建档不发；邮箱未核） |
+| 备注 | 价值点：**学习型索引 / learned index（索引即模型）** → serves **data（存储 / 索引）/ harness（学习组件替换传统模块的评估口径）**；与长鑫**存储方向**直接相关。与 #698 LSM-tree 一写一读互补。⚠️ 同名陷阱：`@TimKraska` 非本人。 |
+
+### 662. Randal E. Bryant
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Randal E. Bryant（`语言=英文(判据=美国 CMU 姓名/机构)`） |
+| 机构 | **Carnegie Mellon University（CMU；emeritus / 荣休）**（BDD 唯一作者；OpenAlex 机构核 = CMU） |
+| 代表论文 | **Graph-Based Algorithms for Boolean Function Manipulation**（`10.1109/TC.1986.1676819`，B 轨 #699，**唯一作者**，IEEE Trans. Computers C-35(8) 1986，被引 OpenAlex 9,775 / Crossref 6,120） |
+| 邮箱 | 未找到（不猜；本人主页 `cs.cmu.edu/~bryant/` GET `200`，页面仅见**行政助理** `sawako@cs.cmu.edu`，**非本人邮箱**） |
+| 主页 | <https://www.cs.cmu.edu/~bryant/>（GET `200`） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪**（本轮只建档不发；荣休、邮箱未核） |
+| 备注 | 价值点：**ROBDD / 布尔函数规范表示 / 形式验证** → serves **designflow（等价检查与可满足性造题）/ harness（形式化验证判分）/ zhulong（EDA 流程消融）**；长鑫 EDA 域形式化验证的**表示层奠基工作**。⚠️ BDD 规模对变量序敏感，造题须固定变量序口径。 |
+
+### 663. Ed H. Chi
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ed H. Chi（`语言=英文(判据=Ed H. Chi 长期在 Google〔美国〕、以英文发表；姓名虽为华人姓氏族属，但无中文主页/明文中文名，发信前如需中文须再核其偏好)`） |
+| 机构 | **Google（Google DeepMind / Google Research）**（Learned Index 三作；X bio 自述 `Research VP @ GoogleDeepMind. ACM Fellow.`） |
+| 代表论文 | **The Case for Learned Index Structures**（`10.1145/3183713.3196909`，B 轨 #700，第三作者 / 共 4 人，SIGMOD 2018，被引 OpenAlex 1,497） |
+| 邮箱 | 未核（不猜；本轮未定位可读主页明文邮箱） |
+| 主页 | 未单独核（以 X bio + OpenAlex 机构为据） |
+| X 账号 | **`@edchi`**（`x.com/edchi` GET `200`，`<title>` = `Ed H. Chi (@edchi) / X`，`og:description` = `Research VP @ GoogleDeepMind. ACM Fellow.` ⇒ 姓名 + 机构 + 头衔三重一致） |
+| 状态 | **待跟踪**（X 已核验，可跟踪言论；未发信） |
+| 备注 | 价值点：**学习型数据结构 / 人机交互 + ML 系统** → serves **data / harness**；Google DeepMind Research VP，**优先跟踪 X 言论**（voice_ready 候选）。 |
