@@ -2,7 +2,7 @@
 
 WAITING: 1
 
-> ## 🔧 D2 分词进度（2026-12-07 16:58 R2039）· prolong c7 DONE + c5/c6 .idx 再生中(.29) + c0-c4 运行中 · merge followup PID 3090239 alive · 5/6 DONE · D1 8/8 DONE + gen_blend PASS
+> ## 🔧 D2 分词进度（2026-12-07 17:06 R2040）· prolong c0+c7 DONE + c5/c6 .idx 再生中(.29,14min) + c1-c4 tokenizing(.12/.29,3h14m) · merge followup PID 3090239 alive · 5/6 DONE · D1 8/8 DONE + gen_blend PASS
 >
 > **D2 长文档分词状态**：
 > | 源 | tokens | 状态 |
@@ -13,12 +13,12 @@ WAITING: 1
 > | synth_retrieval | 636,215,500 (636.2M) | ✅ DONE |
 > | wholebooks | 18,441,052,087 (18.44B) | ✅ DONE (Dec7 09:37) |
 > | **5/6 subtotal** | **32,744,121,600 (32.74B)** | ✅ |
-> | **prolong** | ⏳ c7 DONE(2.81B tok) + c5/c6 .bin DONE(.idx 再生中) + c0-c4 运行中 | c7: .bin 11.2G + .idx ✅ 已验证(5027 docs / 2.81B tok) · **c5: .bin 13.17G DONE(num_tokens=3.29B 验证 bin_size=3.29B×4=13.17G ✅) + .idx 再生中 on .29 PID 3521145** · **c6: .bin 13.83G DONE(num_tokens=3.46B 验证 ✅) + .idx 再生中 on .29 PID 3521146** · c0: 16.2G(运行中,.29,parquet 8.6G) · c1: 15.2G(运行中,.12,parquet 11G) · c2: 14.4G(运行中,.29,parquet 12G) · c3: 13.8G(运行中,.12,parquet 12G) · c4: 14.4G(运行中,.12,parquet 12G) · **ETA: c5/c6 .idx ~19:20(再tokenize ~2.4h), c0-c4 ~21:00-22:00(parquet 8.6-12G 比 c7的3.1G 大3-4x)** |
+> | **prolong** | ⏳ c0+c7 DONE + c5/c6 .idx 再生中 + c1-c4 tokenizing | **c0: .bin 15.53G + .idx ✅(163882B,8192 docs / 4.17B tok, idx size 验证通过) + .json ✅** · **c7: .bin 10.47G + .idx ✅(100582B,5027 docs / 2.81B tok) + .json ✅** · **c5: .bin 12.27G + .idx 再生中 on .29 PID 3521145(14min,101%CPU,RSS42G,stdout block-buffered 无进度输出) + .json ✅(6144 docs/3.29B tok)** · **c6: .bin 12.88G + .idx 再生中 on .29 PID 3521146(14min,101%CPU,RSS11G) + .json ✅(6144 docs/3.46B tok)** · c1: .bin 15.30G growing(.12 PID 1619572,3h14m,parquet 11G) · c2: .bin 14.53G growing(.29 PID 2974755,3h14m,parquet 12G) · c3: .bin 13.77G growing(.12 PID 1619577,3h14m) · c4: .bin 14.55G growing(.12 PID 1619582,3h14m) · **ETA: c5/c6 .idx ~17:20-17:40(6144 docs re-tokenize,~20-30min total), c1-c4 ~17:30-18:00(c0 took 11199s=3.1h, c1-c4 started 3h14m ago, larger parquet → ~3.5-4h total)** |
 >
-> **⚠️ c5/c6 .idx 再生方案**：finalize() 在 `data_file.close()` 时 Stale NFS file handle crash，.idx 从未写入（`_IndexWriter` 在 close 之后才调用）。.bin 完整（bin_size = num_tokens × 4 验证通过）。EOD 扫描不可行（doc 内含 EOD token，6164≠6144）。方案：**重新 tokenize parquet 输入仅计算 sequence_lengths → 写 .idx**（不重写 .bin）。脚本 `run/data/regen_idx_from_parquet.py`，c5/c6 并行跑在 .29（nice19 ionice3），ETA ~19:20。
-> **本轮动作（R2039, 16:58）**：① 检查 prolong 8 chunks → c7 DONE(.idx✅) ② c5/c6 进程已退出(.bin 写完但 crash 无 .idx) → 验证 .bin 完整(bin_size=num_tokens×4 ✅) ③ EOD 扫描失败(6164≠6144, doc 内含 EOD token) → 写 `regen_idx_from_parquet.py` 重新 tokenize 仅生成 .idx ④ c5/c6 并行启动 on .29(PID 3521145/3521146, nice19) ⑤ c0-c4 仍运行中(.12: c1/c3/c4, .29: c0/c2), .bin 增长 ~1.5MB/s/chunk ⑥ merge followup PID 3090239 alive 等待 8/8 .bin+.idx ⑦ pretrain step time ~7.7s < 8.0s ✅
-> **阻塞**：prolong c0-c4 分词完成 + c5/c6 .idx 再生完成前，D2 gen_blend --verify 无法 PASS。下次唤醒：① 检查 c5/c6 .idx 是否完成（`ls chunk_000{5,6}/chunk_text_document.idx`） ② 检查 c0-c4 是否完成（.idx 出现 = DONE） ③ 全部 8/8 .bin+.idx → merge followup 自动 merge → gen_blend --verify → 更新 DECAY_D1D2_PLAN.md → MEMORY 收尾
-> **pretrain 影响**：step time avg~7.7s(7.51-7.95) < 8.0s ✅；iter ~410k/700k。
+> **⚠️ c1-c4 finalize 风险**：c5/c6 在 finalize() 的 `data_file.close()` 时 Stale NFS file handle crash，.idx 未写入。c0/c7 成功（间歇性）。c1-c4 完成遍历后可能同样 crash。若 crash：.json 应已写入（finalize 顺序=bin→json→idx），可用 `regen_idx_from_parquet.py` 补 .idx。下次唤醒优先检查 c1-c4 是否有 .idx，无则启动 regen_idx。
+> **本轮动作（R2040, 17:06）**：① 检查 prolong 8 chunks → **c0 DONE**(bin15.53G+idx163882B验证✅+json 4.17B tok/8192 docs) **c7 DONE**(bin10.47G+idx100582B验证✅+json 2.81B tok/5027 docs) ② c5/c6 regen_idx 仍运行(PID 3521145/3521146, 14min, 101% CPU, stdout block-buffered) ③ c1-c4 仍 tokenizing(.12:c1/c3/c4, .29:c2), bin growing ✅(c0 耗时 11199s=3.1h, c1-c4 已跑 3h14m, parquet 更大 → ETA ~30-60min) ④ merge followup PID 3090239 alive 等待 8/8 .bin+.idx ⑤ pretrain 8 GPU 99% CPU 运行中
+> **阻塞**：prolong c1-c4 分词完成 + c5/c6 .idx 再生完成前，D2 gen_blend --verify 无法 PASS。下次唤醒：① 检查 c5/c6 .idx 是否完成 ② 检查 c1-c4 是否完成（.idx 出现=DONE；若 crash 无 .idx → 启动 regen_idx_from_parquet.py） ③ 全部 8/8 .bin+.idx → merge followup 自动 merge → gen_blend --verify → 更新 DECAY_D1D2_PLAN.md → MEMORY 收尾
+> **pretrain 影响**：8 GPU 满载运行中；iter ~410k/700k。
 
 > ## 🔧 修复方案就绪（2026-12-07 09:28）· CLAMP shim v2 可实现 0% 重叠 · 待用户批准部署
 >
