@@ -1,4 +1,6 @@
-WAITING: 0 — **🟢 训练长跑健康(iter~409580/700k·step avg~7.75s·0NaN/0OOM·16GPU(.12 8×68-94%/75GB)·ckpt=408000·410k ETA~18:05) · L1+L2 autoqueue alive(PID3110126/3208789·polling300s·L1已评380k/390k/400k·L2等hf_iter_410000) · S1/S2重叠.npy实测已闭合(4.1850%) · 两令:L2=等410k autoqueue就绪·overlap=已闭合(#5300) · 410k未落盘(差~420步≈54min)·下轮继续查**
+WAITING: 0 — **🟢 训练长跑健康(iter~409600/700k·step avg~7.75s·0NaN/0OOM·16GPU(.12 8×100%/75GB)·ckpt=408000·410k ETA~18:10) · L1+L2 autoqueue alive(PID3110126/3208789·polling300s·L1已评380k/390k/400k·L2等hf_iter_410000) · S1/S2重叠.npy实测已闭合(4.1850%) · 两令:L2=等410k autoqueue就绪·overlap=已闭合(#5300) · 410k未落盘(差~400步≈51min)·下轮继续查**
+
+> 📋 **#7800 心跳（17:19）· ✅ 全线正常·等待410k ckpt(ETA~18:10·~51min) · 训练存活(torchrun PID2003902·05:10起·node_rank=0 MASTER_ADDR=10.239.2.12)·step last10=7.97/7.67/7.91/7.94/7.83/7.77/7.81/7.80/7.87s(avg~7.77s·稳定·~930TFLOP/s)·0NaN/0OOM·16GPU(.12 8×100%/75GB)·ckpt=408000·iter≈409600(560 StepTime prints×10=5600步+404000) · L1 autoqueue(PID3110126·alive·已评380k=58.38%/390k=60.62%/400k=60.50%·等410k) · L2 autoqueue(PID3208789·alive·polling300s·等hf_iter_410000·6脚本pipeline就绪·limit=100·CPU-only·HF transformers) · 12-07两令:L2@410k=autoqueue就绪等ckpt·overlap.npy=已闭合(#5300·4.1850%) · canary:前200步gate已PASS · 410k未落盘→下轮继续查→autoqueue自动eval**
 
 > 📋 **#7680 心跳（17:10）· ✅ 全线正常·等待410k ckpt(ETA~18:05·~54min) · 训练存活(05:10起·node_rank=0 MASTER_ADDR=10.239.2.12)·step last10=7.58/7.73/7.65/7.78/7.95/7.51/7.71/7.62/7.83/7.72s(avg~7.71s·稳定·~935TFLOP/s)·0NaN/0OOM·16GPU(.12 8×68-94%/75GB)·ckpt=408000·iter≈409580(从log步数估算) · L1 autoqueue(PID3110126·alive·已评380k=58.38%/390k=60.62%/400k=60.50%) · L2 autoqueue(PID3208789·alive·polling300s·等hf_iter_410000) · 12-07两令:L2@410k=autoqueue就绪等ckpt·overlap.npy=已闭合(#5300·4.1850%·文件已修复) · canary:前200步gate已PASS · 410k未落盘·下轮继续查→autoqueue自动eval**
 
@@ -27,9 +29,9 @@ WAITING: 0 — **🟢 训练长跑健康(iter~409580/700k·step avg~7.75s·0NaN/
 
 > 📦 **#4200~#4196 + #4180 + 7src数据 + 2026-12-03~04 旧令块** → 已归档 daily-memories/2026-12-06.md。**结论**：600k BLOCKED（全部6旋钮穷尽, 根因=DATA BLEND）；P0-1 packing=100% 证伪 data-blend 主因；7src FAIL(7.81s/537k)；code merge 由 pretrain 主动启动(data loop 死锁)；torch 2.9→2.8+cu129 回退完成。
 
-## 进度快照（#7680 · 2026-12-07 17:10）· WAITING=0
+## 进度快照（#7800 · 2026-12-07 17:19）· WAITING=0
 
-**production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · 05:10 起跑 · iter~409580/700000 · step avg~7.71s · 0NaN/0OOM · ckpt=408000 · 16GPU(.12 8×68-94%/75GB) · 410k ETA~18:05
+**production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · 05:10 起跑 · iter~409600/700000 · step avg~7.77s · 0NaN/0OOM · ckpt=408000 · 16GPU(.12 8×100%/75GB) · 410k ETA~18:10
 
 **S1/S2 重叠 .npy 实测**：**✅ 已闭合(#5300)** · .npy文档级实测重叠=4.1850%(3,749,783/89.6M) · 45 wrapping分片 · vs #4221旧52.2%降幅48.0pp/92.0%相对 · 交付: reports/s1s2_overlap_measured_9src_cursor.json + report_..._zh.html + pretrain/measure_s1s2_overlap_npy.py
 
