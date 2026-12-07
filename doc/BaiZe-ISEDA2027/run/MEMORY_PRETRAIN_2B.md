@@ -1,4 +1,6 @@
-WAITING: 0 — **🟢 训练长跑健康(iter408240/700k·step7.85s·loss1.487·0NaN/0skip·16GPU100%) · L1+L2 autoqueue运行中(PID3110126/3208789·等410k ckpt落盘~18:10) · S1/S2重叠.npy实测已闭合(4.1850%) · 下轮查410k是否落盘**
+WAITING: 0 — **🟢 训练长跑健康(iter408280/700k·step7.88s·loss1.490·0NaN/0skip·16GPU100%) · L1+L2 autoqueue运行中(PID3110126/3208789·等410k ckpt落盘~18:10) · S1/S2重叠.npy实测已闭合(4.1850%) · 下轮查410k是否落盘**
+
+> 📋 **#5520 心跳（14:27）· ✅ 全线正常·等待410k ckpt · **训练**：iter408280/700k·step last5=7919/7709/7810/7803/8138ms(avg~7876ms)·loss1.490·grad_norm0.089·0NaN/0skip·16GPU(.12 8×89-100%/75GB+.29 8×100%/75GB)·ckpt=408000·410k ETA=(410000-408280)×7.88s≈3.8h≈18:10 · **L1 autoqueue**(PID3110126·14:12起)：polling 300s·已评380k(58.38%)/390k(60.62%)/400k(60.50%)·等410k ckpt落盘后自动mcore→HF→GGUF→L1eval(8集limit=100) · **L2 autoqueue**(PID3208789·14:13起)：polling 300s·等hf_iter_410000(由L1 autoqueue产出)后自动跑L2六集(GSM8K/MATH/HumanEval/MBPP/BBH/MMLU·limit=100·CPU-only·HF transformers) · **S1/S2重叠**：✅闭合(#5300·.npy文档级实测4.1850%·45 wrapping分片·vs旧52.2%降幅48pp/92%相对) · **canary**：s2_canary_gate.py存在·initial 200步PASS·index确定性→单次检查足矣 · **下一步**：410k ckpt落盘→L1 autoqueue自动eval→L2 autoqueue自动eval→收集L2六集结果→MEMORY一行`L2=<gsm8k>/<math>/<humaneval>/<mbpp>/<bbh>/<mmlu> Avg=<x>%`
 
 > 📋 **#5500 心跳（14:21）· ✅ 全线正常·等待410k ckpt · **训练**：iter408240/700k·step last5=7962/7759/7828/7771/7919ms(avg~7848ms)·loss1.487·grad_norm0.084·0NaN/0skip·16GPU(.12 8×96-100%/75GB+.29 8×100%)·ckpt=408000·410k ETA=(410000-408240)×7.85s≈3.8h≈18:10 · **L1 autoqueue**(PID3110126·14:12起)：polling 300s·已评380k/390k/400k·等410k ckpt落盘后自动mcore→HF→GGUF→L1eval(8集limit=100) · **L2 autoqueue**(PID3208789·14:13起)：polling 300s·等hf_iter_410000(由L1 autoqueue产出)后自动跑L2六集(GSM8K/MATH/HumanEval/MBPP/BBH/MMLU·limit=100·CPU-only·HF transformers) · **S1/S2重叠**：✅闭合(#5300·.npy文档级实测4.1850%·45 wrapping分片·vs旧52.2%降幅48pp/92%相对) · **下一步**：410k ckpt落盘→L1 autoqueue自动eval→L2 autoqueue自动eval→收集L2六集结果→MEMORY一行`L2=<gsm8k>/<math>/<humaneval>/<mbpp>/<bbh>/<mmlu> Avg=<x>%`
 
@@ -19,9 +21,9 @@ WAITING: 0 — **🟢 训练长跑健康(iter408240/700k·step7.85s·loss1.487·
 
 > 📦 **#4200~#4196 + #4180 + 7src数据 + 2026-12-03~04 旧令块** → 已归档 daily-memories/2026-12-06.md。**结论**：600k BLOCKED（全部6旋钮穷尽, 根因=DATA BLEND）；P0-1 packing=100% 证伪 data-blend 主因；7src FAIL(7.81s/537k)；code merge 由 pretrain 主动启动(data loop 死锁)；torch 2.9→2.8+cu129 回退完成。
 
-## 进度快照（#5440 · 2026-12-07 14:14）· WAITING=0
+## 进度快照（#5520 · 2026-12-07 14:27）· WAITING=0
 
-**production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · 05:10 起跑 · iter~408190/700000 · step~7.8s · 0NaN/0skip · ckpt=408000 · 16GPU(.12 8×97-100%/75GB + .29 8×100%)
+**production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · 05:10 起跑 · iter~408280/700000 · step~7.88s · 0NaN/0skip · ckpt=408000 · 16GPU(.12 8×89-100%/75GB + .29 8×100%/75GB)
 
 **S1/S2 重叠 .npy 实测**：**✅ 已闭合(#5300)** · .npy文档级实测重叠=4.1850%(3,749,783/89.6M) · 45 wrapping分片 · vs #4221旧52.2%降幅48.0pp/92.0%相对 · 交付: reports/s1s2_overlap_measured_9src_cursor.json + report_..._zh.html + pretrain/measure_s1s2_overlap_npy.py
 
