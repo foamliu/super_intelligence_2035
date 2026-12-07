@@ -2,24 +2,24 @@
 
 WAITING: 0
 
-## 🔴 9×100 run2 · arm2 RUNNING（95/100 · token 39.1% < 80% ✅ · 5min=14req 非卡死 · last API 17:20:26） · wake744 17:23 · 上班时段 1 臂串行 · all watchers alive
+## 🔴 9×100 run2 · arm2 RUNNING（95/100 · token 35.6% < 80% ✅ · 5min=2req 非卡死 · last API 17:30:24） · wake745 17:31 · 上班时段 1 臂串行 · all watchers alive
 
-### Token 预算（17:23 实测 · 5h rolling window · personal key port9106→arm6.jsonl）
+### Token 预算（17:30 实测 · 5h rolling window · personal key port9106→/tmp/gw_proxy_usage_arm6.jsonl）
 
 | 项 | 值 |
 |:--|:--|
 | 预算 | 100M tok / 5h 滚动窗口（个人 key 11_） |
-| 5h 已用 | **39.1M (39.1%)** ✅ < 80%（755 req，旧高用量条目持续滚出窗口） |
-| 最近 API 调用 | 17:20:26（arm2·sympy__sympy-12419 执行中，run_single PID=768311 · bun PID=768635） |
-| 5min 滑动窗口 | **14 成功请求** ✅ 非卡死（>0；17:18-17:23 调用中） |
+| 5h 已用 | **35.6M (35.6%)** ✅ < 80%（680 req，旧高用量条目持续滚出窗口） |
+| 最近 API 调用 | 17:30:24（17s 前 · arm2·sympy__sympy-12419 执行中，run_single PID=768311 · bun PID=768635） |
+| 5min 滑动窗口 | **2 成功请求** ✅ 非卡死（>0；17:25:42-17:30:42 窗口内） |
 
-### 9×100 run2 进度（17:23 · wake744 · prediction 文件实测）
+### 9×100 run2 进度（17:30 · wake745 · prediction 文件实测）
 
 | arm | done/100 | pending | last_pred_mtime | 状态 |
 |:--|:--|:--|:--|:--|
 | 0 | 69 | 31 | 11:04 | ⏸ idle |
 | 1 | 81 | 19 | 11:05 | ⏸ idle |
-| **2** | **95** | **5** | **17:16** | 🟢 **RUNNING** PID=200585（sympy__sympy-12419 · run_single PID=768311 · bun PID=768635 · 活跃） |
+| **2** | **95** | **5** | **17:16** | 🟢 **RUNNING** PID=200585（sympy__sympy-12419 · run_single PID=768311 · bun PID=768635 · 活跃 · case 已跑 12min/timeout 30min） |
 | 3 | 77 | 23 | 11:06 | ⏸ idle |
 | 4 | 80 | 20 | 11:06 | ⏸ idle |
 | 5 | 71 | 29 | 11:06 | ⏸ idle |
@@ -28,21 +28,21 @@ WAITING: 0
 | 8 | 101 | 0 | 08:09 | ✅ DONE |
 
 - **total pending = 152 cases** · **429 = 0** · sha256=a88158d2…09c01ec
-- **5min 滑动窗口**：personal(9106) 14 成功请求 ✅ 非卡死；其余臂 idle（预期，白天 1 臂串行）
+- **5min 滑动窗口**：personal(9106) 2 成功请求 ✅ 非卡死（>0；当前 case 长上下文，prompt 已涨至 110k tok，单 case 内吞吐偏低属正常）；其余臂 idle（预期，白天 1 臂串行）
 - **串行顺序**：arm2(5) → arm1(19) → arm4(20) → arm3(23) → arm7(25) → arm5(29) → arm0(31)
-- **watchers**：nightmode PID=608850 alive · chain PID=595760 alive · start_nightmode_at_1830 PID=1682698 alive
+- **watchers**：nightmode PID=608850 alive(14:19) · chain PID=595760 alive(14:51) · start_nightmode_at_1830 PID=1682698 alive
 - **gw_proxy**：9106(personal,UP,LISTEN pid=2773387) · 9107/9108(personal,UP idle) · 9100-9105 DOWN（白天停项目级，18:30 由 nightmode 启动）
-- **ETA（实时吞吐）**：arm2 剩 5 cases · 白天 1 臂近期 ~6 cases/h → ~18:10 完成 · 18:30 后 7 臂 ~32 cases/h → 剩余 147 cases ≈ 4.6h → **~23:00 跑完**
-- **CPU/内存自检**：max pcpu=9.1%（opencode自身）· bun 3.2% · load 29.1/224 ✅ · 无失控进程
+- **ETA（实时吞吐）**：arm2 剩 5 cases · 当前 case sympy-12419 已跑 12min/timeout 30min，预计 ~17:43 完成 · 18:30 后 7 臂 ~32 cases/h → 剩余 147 cases ≈ 4.6h → **~23:00 跑完**
+- **CPU/内存自检**：max pcpu=2.0%（bun）· load 27.4/224 ✅ · 无失控进程
 
-### wake744 本轮动作（17:23）
+### wake745 本轮动作（17:31）
 
-- **arm2 确认活跃**：PID 200585 → run_single PID=768311 → bun PID=768635 · 当前 case sympy__sympy-12419 · 95/100 done
-- **5min 盲区检测**：17:23 查得 5min 窗口=14 成功请求，last API=17:20:26 → ✅ 非卡死
-- **token 39.1% ✅**：5h 窗口 39.1M/100M（755 req），无超限风险
-- **429 检测**：arm6.jsonl 无 429 ✅
-- **nightmode watcher alive**：PID=608850（17:14 重启后运行 590s）· 18:30 自动 night start / 09:30 day stop
-- **CPU/内存**：max pcpu=9.1% ✅ · load 29.1/224 ✅ · 无失控
+- **arm2 确认活跃**：PID 200585 → run_single PID=768311 → bun PID=768635 · 当前 case sympy__sympy-12419 · 95/100 done · case 已跑 12min（timeout 30min，prompt 涨至 110k tok）
+- **5min 盲区检测**（用户令 2026-12-07 修）：17:30:42 查 /tmp/gw_proxy_usage_arm6.jsonl，5min 窗口(17:25:42-17:30:42)=2 成功请求，last API=17:30:24(17s 前) → ✅ 非卡死（>0）
+- **token 35.6% ✅**：5h 窗口 35.6M/100M（680 req），无超限风险
+- **429 检测**：/tmp/gw_proxy_arm6.log 无 429 ✅
+- **nightmode watcher alive**：PID=608850 · 18:30 自动 night start / 09:30 day stop
+- **CPU/内存**：max pcpu=2.0%（bun）✅ · load 27.4/224 ✅ · 无失控
 - **下一步**：① arm2 完成后 chain 自动续启 arm1；② 18:30 nightmode 自动启 7 臂；③ 每 wake 查 arm2 活跃+token+5min 窗口+watchers；④ 若某臂 5min=0 且 ≥4 臂同卡 → 降并发
 ### 🔜 夜间 7 臂切换（18:30 自动执行）
 
