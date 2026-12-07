@@ -1,11 +1,11 @@
 WAITING: 0
 
-> 🚀 wake#2261 2026-12-07 14:00 · **P4-aug SFT 训练中（step=1300/5003 ep0·loss avg10=0.0119·9.24s/step·总10006步·ETA≈2026-12-08 12:15）· 三进程链全健在**：
-> **P4-aug SFT**：PID 1660674（Rl·etimes=~338min·GPU6=32%util/19GB）。日志=`vision/waveform_vqa_bench/p4_watcher.log`。最后 step=1300 loss=0.0001 avg10=0.0119 (1300/5003 ep0)。剩余~8706步·ETA≈2026-12-08 12:15。loss 收敛良好(step1=1.47→step1300 avg10=0.0119)。本地模型缓存 /tmp/Qwen3.5-2B 就绪。
+> 🚀 wake#2262 2026-12-07 14:06 · **P4-aug SFT 训练中（step=1350/5003 ep0·loss avg10=0.0081·9.25s/step·总10006步·ETA≈2026-12-07 23:30）· 三进程链全健在**：
+> **P4-aug SFT**：PID 1660674（Rl·etimes=~221min·GPU6=31%util/19GB）。日志=`vision/waveform_vqa_bench/p4_watcher.log`。最后 step=1350 loss=0.0003 avg10=0.0081 (1350/5003 ep0)。剩余~3653步·ETA≈2026-12-07 23:30。loss 收敛良好(step1=1.47→step1350 avg10=0.0081)。本地模型缓存 /tmp/Qwen3.5-2B 就绪。
 > **p4_aug_auto_launch**：PID 1656413（S·等SFT完→自动跑3-run eval on :30008）。
 > **watcher v2**：PID 1704317（Ss·等auto_launch完→P4 selective+P5）。日志只有 start 行，正常等待。
-> 所有活跃令：① 方法论✅；② P0-P3✅全闭合；③ P4 selective 待重跑(watcher v2)；④ P4-aug SFT step=1300/5003 ep0；⑤ P5 待跑(watcher v2)。
-> **GPU6=SFT(32%/19GB)·GPU7=空闲(38GB残留)**。loop PID 2892011 健在。共享树 behind 2·别线在途文件未碰。**WAITING: 0**。
+> 所有活跃令：① 方法论✅；② P0-P3✅全闭合；③ P4 selective 待重跑(watcher v2)；④ P4-aug SFT step=1350/5003 ep0；⑤ P5 待跑(watcher v2)。
+> **GPU6=SFT(31%/19GB)·GPU7=空闲(38GB残留)**。loop PID 2892011 健在。共享树 behind 4·别线在途文件未碰。**WAITING: 0**。
 
 > 📦 wake#2205（2026-12-07 10:00·P4-aug 启动后慢·NFS 间歇）已降级至 `daily-memories-vision/2026-12-07.md`。
 > 📦 wake#2201（2026-12-07 09:17·NFS jam heartbeat）已降级至 `daily-memories-vision/2026-12-07.md`。
@@ -30,10 +30,10 @@ WAITING: 0
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | P4-aug SFT 训练中(step=1300/5003 ep0·9.24s/step·总10006步·ETA≈2026-12-08 12:15) · 三阶段(P0-P3)全闭合 ✅ |
+| PHASE | P4-aug SFT 训练中(step=1350/5003 ep0·9.25s/step·总10006步·ETA≈2026-12-07 23:30) · 三阶段(P0-P3)全闭合 ✅ |
 | WAITING | 0 |
 | 已完成 | 三阶段(1+2+3-P0/P1/P2/P3)✅ · 方法论报告✅ · P0 SFT 71.94% p=9.67e-23✅ · P1 −8.61pp p=0.902 负✅ · P2 r=64 −8.56pp p=2.4e-05 负✅ · P3 tool −6.11pp p=0.034 负✅ · P5 +18.75pp p=0.0118✅ · WaveView p=0.008✅ · 本地模型缓存✅ · VQA超时1200s✅ |
-| 当前动作 | P4-aug SFT PID 1660674 (step=1300/5003 ep0·GPU6 32%util/19GB·loss avg10=0.0119) · p4_aug_auto_launch PID 1656413 (等SFT完→自动eval) · watcher v2 PID 1704317 (等auto_launch完→P4 selective+P5) |
+| 当前动作 | P4-aug SFT PID 1660674 (step=1350/5003 ep0·GPU6 31%util/19GB·loss avg10=0.0081) · p4_aug_auto_launch PID 1656413 (等SFT完→自动eval) · watcher v2 PID 1704317 (等auto_launch完→P4 selective+P5) |
 | 下一步 | SFT完成→p4_aug_auto_launch自动跑P4-aug eval→watcher v2跑P4 selective重跑+P5→分析+报告 |
-| 阻塞 | NFS load avg高（pretrain双机16卡·ETA≈12-25）· 共享树behind 1·远期：pretrain ckpt ETA≈2026-12-25 |
-| 更新 | **2026-12-07 (wake#2261)**：step=1300/5003 ep0·loss avg10=0.0119·ETA 12-08 12:15。三进程链全健在。本地模型缓存就绪。pipeline全自动(SFT→eval→P4sel→P5)。 |
+| 阻塞 | NFS load avg高（pretrain双机16卡·ETA≈12-25）· 共享树behind 4·远期：pretrain ckpt ETA≈2026-12-25 |
+| 更新 | **2026-12-07 (wake#2262)**：step=1350/5003 ep0·loss avg10=0.0081·ETA 12-07 23:30。三进程链全健在。本地模型缓存就绪。pipeline全自动(SFT→eval→P4sel→P5)。 |
