@@ -1,6 +1,33 @@
 # BAIZE_POSTTRAIN_TASK.md
 
 
+> ## 🔴🔴🔴 用户令 · 2026-12-07 11:0x（**serve LLM 优先用 SGLang 而非 vLLM**）
+>
+> **用户原话**：「serve LLM 最好使用最新的 sglang 而非 vllm，他们是同一家做的，但是 SGLang 得到更多支持」
+>
+> **背景**：vLLM 反复出问题（GLM-4-9B `trust-remote-code` 崩、Coder-14B NFS 冷加载卡死）。SGLang 与 vLLM 同源（UC Berkeley / LMSYS），但 SGLang 在以下方面更优：
+> - **RadixAttention**：对 agentic 负载（共享 system prompt、多轮工具调用、RAG 前缀复用）有结构性优势，prefix cache 命中率远高于 vLLM 的 block-level APC
+> - **中小模型（≤30B）吞吐领先 ~29-33%**（2026 年多份独立基准一致）
+> - **新模型 day-one 支持**更好（DeepSeek R1 等）
+> - .17 上 root 已装 SGLang（GPU 0-3 跑 Qwen3.8-27B），可直接复用同一安装
+>
+> **立即执行**：
+> 1. **后续所有 survey 模型 serve 一律用 SGLang**（`python -m sglang.launch_server`），不再用 vLLM（`vllm.entrypoints.openai.api_server`）。
+> 2. SGLang 基本启动模板（单卡）：
+>    ```bash
+>    CUDA_VISIBLE_DEVICES=<N> python -m sglang.launch_server \
+>      --model-path <model_dir> \
+>      --port <port> --host 0.0.0.0 \
+>      --trust-remote-code \
+>      --mem-fraction-static 0.88
+>    ```
+> 3. 当前待 serve 的模型：GLM-4-9B-Chat（GPU 5）、Mistral-Small-3.1-24B（GPU 7）—— 均改用 SGLang。
+> 4. 已用 vLLM 跑完的 survey 结果（MiniCPM5-2B A0、Qwen3-4B 等）**不需要重跑**；只影响后续新模型。
+> 5. 若 SGLang 对某模型有兼容问题（报错/不支持的架构），记 infra 问题并报回，不要静默回退 vLLM。
+>
+> **WAITING: 0**（本令为执行指令，不等异步）。
+
+
 > ## 🔴🔴🔴 用户令 · 2026-12-06 10:4x（**「隧道 DOWN」可能是假阴性：PC 侧隧道可能漂移到 3334 等端口**）
 >
 > **用户原话**：「我在 12/4-5 做了一个操作：把原来 VDI 启动的隧道关闭，在 PC 上重启了隧道。所以有一种可能：PC 起隧道时，看到 32.17 的 3333 端口被占据，选了其它端口比如 3334。让 posttrain 自己调研一下。」
