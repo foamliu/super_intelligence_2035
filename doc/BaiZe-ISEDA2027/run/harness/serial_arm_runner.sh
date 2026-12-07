@@ -55,7 +55,11 @@ export ZHULONG_COMPACTION="$comp"
 export CLINE_THINKING="$think"
 export CLINE_COMPACTION="$comp"
 
-export GW_PROXY_PORT=$((9100 + ARM_ID))
+if [ -n "${GW_PROXY_PORT_OVERRIDE:-}" ]; then
+  export GW_PROXY_PORT="$GW_PROXY_PORT_OVERRIDE"
+else
+  export GW_PROXY_PORT=$((9100 + ARM_ID))
+fi
 export GW_USAGE_LOG="/tmp/gw_proxy_usage_arm${ARM_ID}.jsonl"
 # DO NOT truncate GW_USAGE_LOG — preserve existing token data
 

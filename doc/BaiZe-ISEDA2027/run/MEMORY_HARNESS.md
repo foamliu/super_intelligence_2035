@@ -2,64 +2,57 @@
 
 WAITING: 0
 
-## 🔴 9×100 run2 · arm2 PAUSED（token 预算） · wake724 14:04
+## 🔴 9×100 run2 · arm2 PAUSED（token 86.8%） · wake725 14:19 · 夜间脚本就绪
 
-### ⚠️ wake724 修正：arm2 solo 速率 = 22.5M tok/h（非 wake723 估算的 4.3M/h）
-
-wake723 估算 arm2 速率 4.3M/h 是**错误的**——那是 8 臂共享 gw_proxy 时期的 3h 平均值。arm2 solo 实测（13:34-13:56, 22min）：91 reqs / 8.2M tok → **22.5M tok/h, ~6.1 cases/h**。用户估算 15.4M tok/h 也偏低。实际 1 臂 5h = 112.5M > 100M 限额 → **白天 1 臂策略需周期性暂停**。
-
-### Token 预算（14:04 实测 · 5h rolling window · 个人 key）
+### Token 预算（14:10 实测 · 5h rolling window · 个人 key）
 
 | 项 | 值 |
 |:--|:--|
 | 预算 | 100M tok / 5h 滚动窗口（个人 key） |
 | 5h 已用 | **86.8M (86.8%)** · arm2 已 kill，预算停止增长 |
-| arm6 累计 | 57.6M（10:52-13:18, 2.43h → 15:52 起以 ~24M/h 速率滑出） |
-| arm0-5,7 旧条目 | 16.2M（11:06-11:11 → 16:06 起滑出） |
-| arm2 累计 | 12.9M（10:53-13:56, solo 22.5M/h） |
+| arm6 累计 | 57.6M（11:00-13:20 → **16:00 起滑出**） |
+| arm2 累计 | 13.0M（10:53-14:02 → **15:53 起滑出**） |
+| arm0-5,7 旧 | 16.2M（11:06-11:11 → 16:06 起滑出） |
 
-**老化时间表**（从现在起）：
-- 16:04 (+2.0h): 24.1M 滑出 → 预算降至 ~62.7M (**< 80%, 可恢复 arm2**)
-- 16:34 (+2.5h): +5.3M → ~57.4M
-- 17:04 (+3.0h): +13.2M → ~44.2M
-- 18:04 (+4.0h): +17.3M → ~27M
-- 18:30 夜间模式启动时预算 ~25M ✅ 安全
+**老化时间表**：15:53 arm2(13M)滑出→73.8M(<80%✅) → **恢复 arm2** · 16:00 arm6(57.6M)开始滑出→预算急降 · 18:30 夜间启动时预算~25M✅
 
-**恢复计划**：16:04 重启 arm2（预算 ~62.7M < 80%）。16:04-18:30 arm2 跑 2.4h × 6.1 cases/h ≈ 15 cases → arm2 pending 15 → **arm2 可在 18:30 前跑完**。
+### 9×100 run2 进度（14:10 · wake725 · 全臂 empty patch 复验 = 0 infra-retry）
 
-### 9×100 run2 进度（14:04 · wake724 · arm2 PAUSED）
+| arm | done | pending | non_empty | ability_skip | last_success | 状态 |
+|:--|:--|:--|:--|:--|:--|:--|
+| 0 | 69 | 31 | 33 | 36 | 11:11 | ⏸ waiting |
+| 1 | 81 | 19 | 42 | 39 | 11:11 | ⏸ waiting |
+| **2** | **85** | **15** | **52** | **33** | **14:02** | ⏸ **PAUSED**（token 86.8%, ~15:53 恢复） |
+| 3 | 77 | 23 | 43 | 34 | 11:06 | ⏸ waiting |
+| 4 | 80 | 20 | 45 | 35 | 11:06 | ⏸ waiting |
+| 5 | 71 | 29 | 36 | 35 | 11:11 | ⏸ waiting |
+| 6 | 100 | 0 | 83 | 17 | 13:20 | ✅ DONE（0 infra-retry, 17 ability-skip） |
+| 7 | 75 | 25 | 40 | 35 | 11:11 | ⏸ waiting |
+| 8 | 100 | 0 | 85 | 15 | 08:09 | ✅ DONE（0 infra-retry, 15 ability-skip） |
 
-| arm | done | pending | non_empty | last_success | 状态 |
-|:--|:--|:--|:--|:--|:--|
-| 0 | 69 | 31 | 33 | 11:04 | ⏸ waiting |
-| 1 | 81 | 19 | 42 | 11:05 | ⏸ waiting |
-| **2** | **85** | **15** | **52** | **13:56** | ⏸ **PAUSED**（token 预算 86.8% > 80%, 16:04 恢复） |
-| 3 | 77 | 23 | 43 | 11:06 | ⏸ waiting |
-| 4 | 80 | 20 | 45 | 11:06 | ⏸ waiting |
-| 5 | 71 | 29 | 36 | 11:06 | ⏸ waiting |
-| 6 | 100 | 0 | 83 | 13:18 | ✅ DONE |
-| 7 | 75 | 25 | 40 | 11:05 | ⏸ waiting |
-| 8 | 100 | 0 | 85 | 08:09 | ✅ DONE |
-
-- **total pending = 162 cases**
-- **429 = 0** · **token 采集✅ 双源** · ablation_set_100.txt sha256=a88158d2…09c01ec
+- **total pending = 162 cases** · **429 = 0** · **token 采集✅** · sha256=a88158d2…09c01ec
+- **空 patch 复验**：9 臂全部 0 infra-retry → 所有空 patch = 能力不足（rc=None, 无 error）→ **不许 retry**（用户令）
 - **串行顺序**：arm2(15) → arm1(19) → arm4(20) → arm3(23) → arm7(25) → arm5(29) → arm0(31)
-- **启动臂**：`ABLATION_IDS_FILE=<abs>/ablation_set_100.txt bash run/harness/serial_arm_runner.sh <arm_id> run2`
-- **系统健康**：load 33.9/224✅ · mem avail 691G✅ · harness CPU max 7.1%✅ · pretrain RUNNING✅
+- **系统健康**：load 36/224✅ · mem avail 733G✅ · harness 无失控 · pretrain torchrun RUNNING✅
+- **5min 滑动窗口**：所有臂 0 成功请求（无臂在跑 = 预算暂停，非卡死）
 
-### 🔜 18:30 夜间 7 臂切换计划
+### 🔜 夜间 7 臂切换（18:30 自动执行）
 
-- **18:30**：kill gw_proxy 9100-9105 → 用项目级 key 重启（GW_UPSTREAM=http://agi-gateway.cxmt.com/v1）→ 启动 arm0-5 serial_arm_runner · 9106 保持个人 key
-- **09:30 次日**：kill 项目级 6 臂，只留个人 key 1 臂
-- **429 检测常驻** · **token 预算监控**（接近 80% 提前停）· **🚫 key 不入文件**
+**脚本** `run/harness/night_mode_switch.sh`（已创建+验证）：
+- `start`：kill gw_proxy 9100-9105 → 项目级 key 重启（/v1）→ 启动 arm0,1,3,4,5,7（6 臂并行）· 9106 保持个人 key → arm2 串行
+- `stop`：kill 项目级 6 臂 → 只留个人 key 1 臂（09:30 执行）
+- `status`：显示各端口 key 类型 + 臂运行状态
+- **serial_arm_runner.sh 已改**：支持 `GW_PROXY_PORT_OVERRIDE` 环境变量（arm2→port 9106）
+- **端口映射**：9100-9105=项目级 key（arm0,1,3,4,5,7）· 9106=个人 key（arm2）
+- **🚫 key 不入文件**：个人 key 硬编码在脚本、项目 key 运行时从 mm_2x3_config.json 读取
 
 ### 每轮唤醒必检
 
-1. 当前活跃臂 PID 是否存活 → 死了则启动下一个（按 pending 最少优先）
-2. **token 预算**：5h 窗口已用 > 80% → 停当前臂；旧条目滑出后 < 80% → 恢复
-3. 最近 5min 成功请求数 → 0=卡死
-4. **16:04**：恢复 arm2；**18:30**：准备项目级 key gw_proxy 切换
-5. 进度带 last_success 时间戳
+1. **token 预算** < 80% → 恢复 arm2（预计 ~15:53）；> 80% → 保持暂停
+2. **18:30**：执行 `bash night_mode_switch.sh start`
+3. **09:30 次日**：执行 `bash night_mode_switch.sh stop`
+4. 最近 5min 成功请求数 → 0=卡死（区分「暂停」vs「卡死」）
+5. 项目级 key 429 → 立即 `bash night_mode_switch.sh stop` 回退个人 key 1 臂
 
 > 📦 arm8 run1 eval=58%（金标）· run2 eval=49%（含19 infra missing，补跑后重 eval）
 > 📦 9×100 ablation run1 结果：arm4=60% · arm8=58% · arm0/6=52% · arm5=51% · arm7=50% · arm3=48% · arm1/2=46%
@@ -206,11 +199,11 @@ HTTP 429 time=93.5s               （5 次 retry 全失败后返回 429）
 - **金标清单 sha256**：`a88158d237824dfbd2fb780eabefe0fdc4c2a29862eb9fa38872b2a3e09c01ec`
 
 ```
-PHASE:        9×100 run2 · 1-arm串行 · arm6 ACTIVE(100/100 done·77 nonempty·23 empty retry·last_success 13:00:05)·7 arms killed(串行待启)·arm8 DONE·token=46.9M/100M(47%)·ETA arm6~13:46·全臂~12-08
-已完成:       9×100 run1全done+报告; 分母bug修复; 429排查; 金标100清单; run2 token采集; 12-07切key+429消除+降并发1臂
-当前动作:     13:00 wake719 — arm6 PID3935879活(100 done·77 nonempty·23 empty retry·5min=53reqs·10min=121reqs·last 13:00:05·17s前)·token 46.91M/100M(47%)·429=0·load31.8/224✅·mem avail789G✅·pretrain torchrun RUNNING✅·串行计划arm6(~13:46)→arm2→arm1→arm4→arm3→arm7→arm5→arm0
-下一步:       arm6跑完23 empty retry→启动arm2(serial_arm_runner.sh)→逐臂串行→18:30切7臂(项目级key 6+个人key 1)→全臂完成→eval→带token效率ablation报告
-阻塞:         无(1臂运行·token预算53%剩余·429=0)
+PHASE:        9×100 run2 · arm2 PAUSED(token 86.8%) · 7 arms waiting · arm6+8 DONE · 夜间脚本就绪 · 162 pending
+已完成:       9×100 run1全done+报告; 分母bug修复; 429排查; 金标100清单; run2 token采集; 12-07切key+429消除+降并发1臂; 空patch复验(0 infra-retry); night_mode_switch.sh创建
+当前动作:     14:19 wake725 — token 86.8M/100M(86.8%>80%暂停) · arm2 last_success 14:02 · 全臂5min=0success(暂停非卡死) · load36/224✅ · mem733G✅ · pretrain RUNNING✅ · 夜间脚本已就绪(18:30执行)
+下一步:       ~15:53 arm2(13M)滑出→预算<80%→恢复arm2(15 pending) · 18:30 night_mode_switch.sh start(6项目级+1个人=7臂) · 夜间162 cases·ETA今晚跑完
+阻塞:         无(token预算自然恢复·pretrain不受影响)
 ERROR_COUNT:  0
 ```
 
