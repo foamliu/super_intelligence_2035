@@ -2,44 +2,43 @@
 
 WAITING: 0
 
-## 🔴 9×100 run2 · 1 ARM RUNNING (arm3) · 896/900 · 4 remaining · arm3 ACTIVE · wake801 03:01
+## 🔴 9×100 run2 · arm3 PREDICTING (4 left) + run2 EVAL RUNNING (8 arms) · wake802 03:10
 
-### 9×100 run2 进度（03:01 · wake801 · file count + 5min sliding window）
+### 9×100 run2 进度（03:10 · wake802 · file count + 5min sliding window）
 
 | arm | done | pending | 状态 | 5min reqs | last API call |
 |:--|:--|:--|:--|:--|:--|
-| 0 | 100 | 0 | ✅ DONE | — | — |
-| 1 | 100 | 0 | ✅ DONE | — | — |
-| 2 | 100 | 0 | ✅ DONE | — | — |
-| 3 | 96 | 4 | 🟢 RUNNING | ✅ 81 (via arm1.jsonl) | 03:00:54 |
-| 4 | 100 | 0 | ✅ DONE | — | — |
-| 5 | 100 | 0 | ✅ DONE | — | — |
-| 6 | 100 | 0 | ✅ DONE | — | — |
-| 7 | 100 | 0 | ✅ DONE | — | — |
-| 8 | 100 | 0 | ✅ DONE | — | — |
+| 0 | 100 | 0 | ✅ DONE → EVAL RUNNING | — | — |
+| 1 | 100 | 0 | ✅ DONE → EVAL QUEUED | — | — |
+| 2 | 100 | 0 | ✅ DONE → EVAL QUEUED | — | — |
+| 3 | 96 | 4 | 🟢 PREDICTING | ✅ 36 (port 9101) | 03:06:17 |
+| 4 | 100 | 0 | ✅ DONE → EVAL QUEUED | — | — |
+| 5 | 100 | 0 | ✅ DONE → EVAL QUEUED | — | — |
+| 6 | 100 | 0 | ✅ DONE → EVAL QUEUED | — | — |
+| 7 | 100 | 0 | ✅ DONE → EVAL QUEUED | — | — |
+| 8 | 100 | 0 | ✅ DONE → EVAL QUEUED | — | — |
 
-- **total done=896 / remaining=4**（8 arms DONE, arm3=96）· sha256(ablation_set_100)=a88158d2…09c01ec
-- **arm3 missing cases**：sphinx-doc__sphinx-10614 · sympy__sympy-12489 · sympy__sympy-13031 · django__django-11740
-- **arm3**：ACTIVE — 81 reqs in 5min (gw_proxy:9101 → usage_arm1.jsonl). Last completed case at 02:42:50 (patch=3236B). Runner restarted at 02:56 via night_mode_switch.sh start. PID=2594929. avg wall~30min/case → ETA ~120min → ~05:00
-- **arm5**：completed 100th case at 02:52:49 (was 99 at wake800, finished 1 more then exited). Runner exited naturally.
-- **429**：none (off-hours) · port logs 0×429
-- **token budget**：project key 266.6M/500M = 53.3% (5h rolling) ✅ under 80% · personal key 0M ✅
-- **ETA**：4 remaining (arm3 only). Throughput: ~1 case/30min. ETA ~120min → ~05:00
-- **CPU/内存**：load 22/224 ✅ · mem avail 836G ✅ · 无 >8000% harness 进程 · 满足硬判据
-- **gw_proxy**：ports 9100-9106 UP (7 instances). Only 9101 actively serving arm3.
+- **total done=896/900 · arm3=96 (4 remaining)** · sha256(ablation_set_100)=a88158d2…09c01ec
+- **arm3 missing**：sphinx-doc__sphinx-10614 · sympy__sympy-12489 (IN PROGRESS) · sympy__sympy-13031 · django__django-11740
+- **arm3**：ACTIVE — 36 reqs in 5min (usage_arm1.jsonl, last 03:06:17). PID=2594929. ETA ~120min → ~05:00
+- **run2 EVAL**：started background eval of 8 completed arms (0,1,2,4,5,6,7,8) via `eval_run2_completed.sh` (PID=1084966). arm0 eval running now (swebench docker, workers=8). Fixed missing `huggingface_hub` dep first.
+- **429**：none (off-hours)
+- **token budget**：project key 338.0M/500M = 67.6% (5h rolling) ✅ · personal key 0M ✅
+- **ETA**：arm3 predict ~05:00 · eval ~30-60min/arm × 8 arms (background, parallel with predict)
+- **CPU/内存**：load 22/224 ✅ · mem avail 834G ✅ · 无 >8000% harness 进程 · 满足硬判据
 - **retry 规则**：仅 infra 失败 retry；空 patch + rc=0 = 能力，不 retry
 
-### wake801 本轮动作（03:01）
+### wake802 本轮动作（03:10）
 
-1. 发现 arm3/arm5 runners 全部死亡（gw_proxy ConnectionResetError）→ arm5 已完成 100th case at 02:52:49 后自然退出；arm3 死于 02:42:50 后无 runner
-2. `night_mode_switch.sh start` 重启 → arm3 自动分配到 port 9101 (project key)，PID=2594929
-3. 5min 滑动窗口：arm3=✅ 81 reqs (usage_arm1.jsonl, last 03:00:54) → ACTIVE
-4. CPU/mem：load 22/224, avail 836G, 无 harness >8000% → 满足硬判据
-5. 429: none (port logs clean)
-6. token budget: project 266.6M/500M=53.3% ✅, personal 0M ✅
-7. gw_proxy: ports 9100-9106 all UP
+1. 5min 滑动窗口：arm3=✅ 36 reqs (port 9101, last 03:06:17) → ACTIVE, not stuck
+2. CPU/mem：load 22/224, avail 834G, 无 harness >8000% → 满足硬判据
+3. 429: none (port logs clean)
+4. token budget: project 338.0M/500M=67.6% ✅, personal 0M ✅
+5. **Fixed `huggingface_hub` missing** (pip install via aliyun mirror + proxy) — run2 eval was failing with ModuleNotFoundError
+6. **Started run2 eval** for 8 completed arms (eval_run2_completed.sh, PID=1084966, background) — arm0 eval running via docker swebench
+7. arm3 predict continues independently (PID=2594929)
 
-**下一步**：① arm3 继续跑 4 remaining cases（ETA ~05:00）；② 全部 900 完成 → eval → 出 run2 报告（含 token 使用量，对齐 12-06 用户令）
+**下一步**：① arm3 跑完 4 remaining → eval arm3 → 全 900 done；② eval 8 arms 完成 → 收集 token usage → 出 run2 ablation 报告（含 token，对齐 12-06 用户令）
 
 ### 每轮唤醒必检
 
