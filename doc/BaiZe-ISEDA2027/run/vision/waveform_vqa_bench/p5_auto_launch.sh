@@ -12,8 +12,8 @@ DIR="$(cd "$(dirname "$0")" && pwd)"
 echo "[p5_auto] $(date) Starting P5 code-augmented eval (port=$PORT n_runs=$N_RUNS gpu=$GPU)"
 
 # Quick NFS health check
-if ! timeout 30 $PY -c "import torch" 2>/dev/null; then
-  echo "[p5_auto] $(date) NFS still jammed (torch>30s). Aborting."
+if ! timeout 180 $PY -c "import torch" 2>/dev/null; then
+  echo "[p5_auto] $(date) NFS still jammed (torch>180s). Aborting."
   exit 1
 fi
 echo "[p5_auto] $(date) NFS healthy. Launching P5 eval."
