@@ -1,13 +1,11 @@
 WAITING: 0
 
-> 🚀 wake#2208 2026-12-07 10:2x · **P4-aug SFT 训练中（NFS 仍慢但可工作）· 本地模型缓存已就位·VQA 超时 600→1200s**：
-> **本轮改进**：① 模型本地缓存 `/tmp/Qwen3.5-2B`(4.3G) 已复制完成；② 所有 launch 脚本（p4_auto/p4_aug_auto/p5_auto）更新为检测到本地副本时自动设 `QWEN35_VQA_MODEL=/tmp/Qwen3.5-2B`；③ `stage3_p3_tool.py:_start_vqa_server` 超时 600s→1200s + 本地模型路径注入。
-> **P4 selective 本轮失败**：VQA server 在 600s 内未就绪（NFS jam 导致模型初始化极慢，state=D）→ 已 kill 僵尸 VQA 进程（PID 1639374）释放 GPU6。
-> **P4-aug SFT 进行中**：PID 1660674（state=D·NFS I/O wait·从 NFS 加载模型中·GPU6 仍 0MiB）。watcher PID 1635668 健在。
-> **预期**：当前 SFT 从 NFS 加载（慢但最终会完成）；后续 eval/P5/下轮 P4 均会用本地缓存（快）。
-> 所有活跃令状态：① 方法论报告✅；② 三阶段 P0-P3✅全闭合；③ P4 selective 首次失败(VQA timeout)·待重试；④ P4-aug SFT 进行中；⑤ P5 待跑。
-> **infra**：NFS 仍 jam（load avg≈185·pretrain 双机16卡）· **infra 失败（铁律2）**。
-> **GPU6=free(0MiB·SFT 加载中)·GPU7=被占(Qwen2.5-Coder :8095)·:30001/30003 DOWN**。loop PID 2892011 健在。**WAITING: 0**。
+> 🚀 wake#2209 2026-12-07 10:4x · **P4-aug SFT 正常训练中（step≥50·loss=0.17·8.6s/step·ETA≈24h）**：
+> **P4-aug SFT**：PID 1660674（R state·GPU6=14.6GB/31%util·模型本地缓存23s加载完成）。step=50 loss=0.1705 avg10=0.2914 8.60s/step (50/5003)。总10006步·ETA≈2026-12-08 10:00。
+> **P4 selective 失败→已修复**：VQA server 600s 超时（stage3_p3_tool.py 当时仍是 600s）。文件已于 10:26 更新为 1200s + 本地模型路径。watcher 已跑完 P4 selective(exit=0但无结果)→P4-aug(进行中)→P5(待跑)。**P4 selective 需在当前 pipeline 完成后手动重跑**（p4_selective_3run_summary.json 不存在，p4_auto_launch.sh 会自动重跑）。
+> **watcher**：PID 1635668 健在，等 P4-aug SFT 完成后自动跑 P4-aug eval → P5 → exit。
+> 所有活跃令状态：① 方法论报告✅；② 三阶段 P0-P3✅全闭合；③ P4 selective 失败(已修复1200s+local model)·待 pipeline 完成后重跑；④ P4-aug SFT 进行中(step50/10006)；⑤ P5 待跑。
+> **GPU6=SFT训练中(14.6GB)·GPU7=被占(Qwen2.5-Coder :8095)·:30001/30003 DOWN**。loop PID 2892011 健在。**WAITING: 0**。
 
 > 📦 wake#2205（2026-12-07 10:00·P4-aug 启动后慢·NFS 间歇）已降级至 `daily-memories-vision/2026-12-07.md`。
 > 📦 wake#2201（2026-12-07 09:17·NFS jam heartbeat）已降级至 `daily-memories-vision/2026-12-07.md`。
@@ -32,10 +30,10 @@ WAITING: 0
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | P4-aug SFT 训练中(NFS慢但可工作) · 本地模型缓存就位 · VQA 超时 600→1200s · 三阶段(P0-P3)全闭合 ✅ |
+| PHASE | P4-aug SFT 训练中(step50/10006·8.6s/step·ETA≈24h) · 三阶段(P0-P3)全闭合 ✅ |
 | WAITING | 0 |
-| 已完成 | 三阶段(1+2+3-P0/P1/P2/P3)✅ · 方法论报告✅ · P0 SFT 71.94% p=9.67e-23✅ · P1 −8.61pp p=0.902 负✅ · P2 r=64 −8.56pp p=2.4e-05 负✅ · P3 tool −6.11pp p=0.034 负✅ · P5 +18.75pp p=0.0118✅ · WaveView p=0.008✅ · P5(code-aug)脚本+预注册✅ · 本地模型缓存✅ |
-| 当前动作 | P4-aug SFT PID 1660674 (NFS慢加载中) · watcher PID 1635668 · 后续 eval/P5/下轮 P4 均用本地缓存 |
-| 下一步 | SFT 完成 → watcher 自动跑 P4-aug eval → P5 → 下轮 P4 selective(本地缓存+1200s超时) → 分析+更新报告 |
-| 阻塞 | NFS 仍 jam（load avg≈185·pretrain 双机16卡饱和·ETA≈12-25）· 远期：pretrain ckpt ETA≈2026-12-25 |
-| 更新 | **2026-12-07 (wake#2208)**：本地模型缓存4.3G✅·launch脚本全更新(local model)·VQA超时600→1200s·P4 selective失败(VQA timeout)待重试·P4-aug SFT进行中。 |
+| 已完成 | 三阶段(1+2+3-P0/P1/P2/P3)✅ · 方法论报告✅ · P0 SFT 71.94% p=9.67e-23✅ · P1 −8.61pp p=0.902 负✅ · P2 r=64 −8.56pp p=2.4e-05 负✅ · P3 tool −6.11pp p=0.034 负✅ · P5 +18.75pp p=0.0118✅ · WaveView p=0.008✅ · 本地模型缓存✅ · VQA超时1200s✅ |
+| 当前动作 | P4-aug SFT PID 1660674 (step50/10006·GPU6) · watcher PID 1635668 · 自动接 eval→P5 |
+| 下一步 | SFT完成→watcher自动跑P4-aug eval→P5→重跑P4 selective(1200s+local model)→分析+报告 |
+| 阻塞 | NFS load avg≈177（pretrain双机16卡·ETA≈12-25）· 远期：pretrain ckpt ETA≈2026-12-25 |
+| 更新 | **2026-12-07 (wake#2209)**：P4-aug SFT正常训练(step50·loss0.17·8.6s/step·ETA≈24h)·P4 selective修复(1200s+local model)待重跑。 |

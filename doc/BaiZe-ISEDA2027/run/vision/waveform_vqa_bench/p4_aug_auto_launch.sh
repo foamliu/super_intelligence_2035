@@ -31,6 +31,7 @@ if [ "$GPU_USED" -gt 1000 ]; then
 fi
 echo "[p4_aug] GPU $GPU is free (${GPU_USED}MiB)."
 
+export CUDA_VISIBLE_DEVICES=$GPU
 cd "$DIR"
 
 # 2. Prep: add CoT to augmented data (skip if done)
