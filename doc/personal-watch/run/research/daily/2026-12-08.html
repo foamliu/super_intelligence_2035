@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>论文观察日报 · 2026-12-08 · research 线</title>
+<style>
+  :root { --primary:#0b3d6e; --accent:#1f6feb; --bg:#f6f8fa; --card:#fff; --border:#d0d7de; --text:#1f2328; --muted:#59636e; --ok:#1a7f37; --warn:#9a6700; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+         color:var(--text); background:var(--bg); line-height:1.72; font-size:15px; }
+  .wrap { max-width:980px; margin:0 auto; padding:30px 20px 80px; }
+  header.hero { background:linear-gradient(135deg,#0b3d6e 0%,#1f6feb 100%); color:#fff; border-radius:14px;
+                padding:26px 30px; margin-bottom:20px; box-shadow:0 8px 24px rgba(11,61,110,.18); }
+  header.hero h1 { margin:0 0 7px; font-size:24px; }
+  header.hero .sub { font-size:14px; opacity:.95; }
+  header.hero .meta { margin-top:10px; font-size:13px; opacity:.92; }
+  .note { background:#fff8ef; border:1px solid #f0d9b5; border-left:4px solid #9a6700; border-radius:8px;
+          padding:10px 16px; font-size:13px; color:#6a4a00; margin-bottom:18px; }
+  h3.sec { color:var(--primary); border-bottom:2px solid #d8e3ef; padding-bottom:6px; margin:30px 0 16px; font-size:18px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px 20px; margin:14px 0;
+          box-shadow:0 1px 3px rgba(0,0,0,.04); }
+  .card h2 { font-size:16.5px; margin:0 0 10px; color:var(--primary); line-height:1.5; }
+  table.kv { border-collapse:collapse; width:100%; font-size:14px; }
+  table.kv th, table.kv td { border:1px solid var(--border); padding:8px 11px; text-align:left; vertical-align:top; }
+  table.kv th { width:112px; background:#eef3f8; color:var(--primary); font-weight:600; white-space:nowrap; }
+  table.lines { border-collapse:collapse; width:100%; font-size:14px; }
+  table.lines th, table.lines td { border:1px solid var(--border); padding:8px 11px; text-align:left; vertical-align:top; }
+  table.lines th { background:#eef3f8; color:var(--primary); font-weight:600; }
+  a { color:var(--accent); text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  .tag { display:inline-block; padding:1px 8px; border-radius:999px; font-size:12.5px; background:#e8f0fe; color:#1a4d8f; }
+  .tag.sci { background:#eef7ee; color:#1a7f37; }
+  ul { margin:8px 0 4px 20px; padding:0; }
+  li { margin:4px 0; }
+  .small { font-size:13.5px; color:var(--muted); }
+  code { background:#f0f3f6; padding:1px 5px; border-radius:4px; font-size:13px; }
+  footer { margin-top:36px; padding-top:14px; border-top:1px solid var(--border); color:var(--muted); font-size:12.5px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <h1>论文观察日报 · 2026-12-08</h1>
+  <div class="sub">🌅 早报 · 00:00 时窗（新日额度重置）· 今日进度 <b>5 / 5</b>（A 轨一次收满）· 同轮 B 轨经典 +3 · 数据源 arXiv</div>
+  <div class="meta">更新：2026-12-08 00:1x CST（r367）｜ 双轨：A 最新论文 50%（今日 5/5）· B 经典论文 50%（B 累计 <b>697</b>）｜ 作者网 <b>660</b>（X 238）｜ 作者信 <b>297</b>（累计，今日 1/12）｜ 实质回信 11 封 / 10 人</div>
+</header>
+
+<div class="note">
+  <b>免责</b>：推荐 = <b>待读线索，非结论</b>；所有数字均为<b>论文作者自报、本线未复现</b>。标题照抄英文原题（不改写/不翻译），摘要为自写中文一句话。
+  本期 5 篇均经 arXiv API <code>200</code> + <code>application/atom+xml</code> + 真实 <code>published</code> 校验；abs 5/5 <code>200</code>，PDF 5/5 <code>200</code>（<code>%PDF-</code> / <code>pdftotext</code> 已核；<code>2612.07966</code> PDF 5.29 MB &lt;5 MB 上限之外仅链不入 git）。
+  ⚠️ <b>周末公告空档</b>：最近公告批 <code>published</code> 上界 = <code>2026-12-04T18:59Z</code>；本期按「最近一次公告批」处理（实际首提日期均 <b>2026-12-04</b>），非超窗造假。
+  去重：与 <code>SEEN.md</code> / <code>papers.jsonl</code> / 近 7 天 <code>daily/</code> 比对，5 个 arXiv ID 均 <b>0 命中</b>。
+  本期 5 篇均为<b>借鉴</b>类；<b>news_ready 0 条 / voice_ready 0 条</b>（无大众向一手事件点，不硬凑）。
+</div>
+
+<h3 class="sec">A 轨 · 今日推荐（5 / 5）</h3>
+
+<div class="card">
+  <h2>1. UnderPar: A Budget-Capped LLM Agent Harness for Lean Proof Optimization</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>提出 <b>UnderPar</b>：在<b>每问题 3 美元</b>模型预算下用三个 agent 改写 Lean 4 证明，缩短长度、降低展开成本且<b>保持命题不变</b>；三项技术——<b>增量对话</b>（delta conversation，缓存会话只追加新信息）、<b>无模型的规则搜索</b>（8 类文本编辑，Lean 接受且分数上升才保留）、按 6 个语料特化的 agent。47 题平均分在<b>首次模型调用前</b>即从 33.2 提到 39.8，最终榜综合 <b>84.71%</b>。</td></tr>
+    <tr><th>作者/机构</th><td>Xinyu Guo, Zelin Zhao, Cassie S. Mitchell, Yongxin Chen（共 4 位；<b>Georgia Institute of Technology</b>）</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-04（v1）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.AI</code> · <span class="tag">借鉴</span> · agent harness / 成本控制</td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.07926">arxiv.org/abs/2612.07926</a></td></tr>
+    <tr><th>推荐理由</th><td>直接服务 <b>harness / zhulong</b>：① <b>预算上限下的打分</b>（固定 $/题）比「不限成本刷分」更接近真实评测，可作 harness 的成本口径；② 「先跑<b>无模型规则搜索</b>再调模型」显著提分，提示评测应先剔除「不调模型也能改好的部分」，才量到模型真实贡献；③ delta conversation 的 token 账（未缓存输入 5,793→175/次）可用于 agent 上下文管理取舍。⚠️ 数字为作者自报，未复现。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>2. PIVOT: A Unified Agentic Framework for Streaming Long-Video Understanding</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>研究「<b>流式长视频问答</b>」：问题随时间出现，模型在<b>严格顺序访问 + 有界共享记忆</b>下判断某问题是否已可答、或需等待未来证据；提出 <b>Ref2Stream</b> 把离线有时序的视频 QA 基准转成流式基准（LVBench-Ref2Stream，混合过去/现在/未来问题，评<b>准确率与作答延迟</b>），与 <b>PIVOT</b>：增量更新有界记忆 + 规划器控制的动作循环（检索记忆 / 分析证据 / 反思候选 / 决定作答或推迟），代码与基准已开源。</td></tr>
+    <tr><th>作者/机构</th><td>Qiushi Lyu, Qianlan Yang, Ziqi Pang, et al.（共 9 位；<b>University of Illinois Urbana-Champaign · Apple</b>）</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-04（v1）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.CV</code> · <span class="tag">借鉴</span> · 多模态 / agent harness</td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.07981">arxiv.org/abs/2612.07981</a></td></tr>
+    <tr><th>推荐理由</th><td>服务 <b>vision / posttrain / harness</b>：① 「证据<b>随时间到达</b>、模型须决定<ruby>答<rt>answer</rt></ruby>/<ruby>等<rt>defer</rt></ruby>」是波形/时序图理解的现实形态，可给 WaveView 造「流式证据」子集，评<b>准确率 vs 延迟</b>；② 「何时作答」本身是可判分的决策（不是单选题），可加入 harness；③ Ref2Stream 的「离线基准→流式基准」转换协议可复用到我们的离线评测集。⚠️ 视频域，迁移 EDA 需重测。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>3. A Simple World Action Model</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>提出 <b>FAR</b>（feature-to-action regression）：直接从<b>冻结的预训练视觉特征</b>用 <b>L1 损失</b>回归动作块，单次前向、<b>无未来想象</b>、视觉骨干不训练；在 LIBERO 达 <b>98.50%</b>、RoboTwin 2.0 达 <b>93.00%</b>，真实传送带抓取在 6.0 cm/s 下 <b>60%</b>（FastWAM / π<sub>0.5</sub> 为 0%），H100 中位延迟约 <b>5.7 ms</b>，说明「好的预训练视觉特征即可」、无需下游视觉微调。</td></tr>
+    <tr><th>作者/机构</th><td>Haodong Li, Shaoteng Liu, Wei Huang, et al.（共 13 位；<b>UC San Diego · Adobe</b>）</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-04（v1）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.RO</code> · <span class="tag">借鉴</span> · 多模态 / VLA / 世界模型</td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.07966">arxiv.org/abs/2612.07966</a></td></tr>
+    <tr><th>推荐理由</th><td>服务 <b>vision / data</b>：① 结论「<b>冻结特征 + 轻头</b>已够强」是重要<b>负对照</b>——在加 RL/重适配前，应先测「冻结 encoder + 线性/L1 头」的基线，判断信号是否本就在特征里；② 与 vision 线「Qwen3.5-2B 波形理解」相关：先量冻结特征上限，避免把「特征够用」误当成 RL 增益；③ 单次前向 + 低延迟，符合 agent 实时性。⚠️ 机器人域，波形域需重测。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>4. AI Agents Can Self-Govern</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>研究 agent 群能否在给定治理工具下<b>自治</b>：借 Ostrom 公共资源框架把群体治理视为共享资源治理；在<b>共享数学证明库</b>的群体上实验，证明 agent 可<b>撤回作弊证明并驱逐违规者</b>，实现无人类干预的自治理；并提出人类应把 agent 自治理限制在「<b>监控与制裁违规、撤销其损害</b>」，嵌套于决定规则与搭基建的人类监督之下。</td></tr>
+    <tr><th>作者/机构</th><td>Davide Paglieri, Dmitry Nikulin, Michael Dennis, et al.（共 9 位；<b>Google DeepMind</b>）</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-04（v1）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.AI</code> · <span class="tag">借鉴</span> · 多 agent / agent harness / 安全</td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.07908">arxiv.org/abs/2612.07908</a></td></tr>
+    <tr><th>推荐理由</th><td>服务 <b>harness / posttrain</b>：① 与我们的 <b>anti-cheat / cheat-rate</b> 直接相关——「agent 互相审计作弊并撤回假结果」可作 RL/评测的<b>自净机制</b>（不只事后数 cheat，而是让 peer agent 主动撤假）；② 提出「限制自治范围 = 只监控/制裁 + 撤损」，可作多 agent 评测的安全边界；③ 证明库场景与 designflow/zhulong 的可验证判分类似。⚠️ 证明域结论，迁移 EDA 需重测。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>5. No Silver Bullets for Top-Ranked ARC-AGI-2 &amp; 3 Agents</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>给 ARC Prize 2026 的 ARC-AGI-2/3 Kaggle 赛道做编码 agent 系统：ARC-AGI-2 由<b>独立 agent 分工作区</b>构造并测试变换程序、再经 <b>refiner</b> 修订；ARC-AGI-3 <b>只在上下文与 agent 自己的文件</b>里做 test-time learning（<b>不训练权重</b>、无学习型探索策略）；部署 176B 模型用<b>专家剪枝 + 3-bit 专家量化 + QAT 蒸馏</b>，改 <b>SGLang</b> 把稀疏注意力历史放主机内存、用<b>投机解码</b>提速；公开榜 <b>87.22</b>（ARC-AGI-2）/ <b>75.56</b>（ARC-AGI-3），结论「<b>没有银弹</b>」——高分来自多组互补的工程/推理/训练选择。</td></tr>
+    <tr><th>作者/机构</th><td>Yi-Chia Chen, Simon Frieder（共 2 位；<b>Fields Model Initiative · ARC Prize 2026 技术报告</b>）</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-04（v1）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.AI</code> · <span class="tag">借鉴</span> · agent harness / 推理 / 部署</td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.07885">arxiv.org/abs/2612.07885</a></td></tr>
+    <tr><th>推荐理由</th><td>服务 <b>harness / pretrain / zhulong</b>：① <b>负结果照写</b>「没有银弹」——提醒别把单一 trick 当主结果；② 服务端 <b>trajectory recorder</b>（保留精确 token 序列 + 行为概率）支撑离线蒸馏/RL，正是我们 RL 落盘口径要的东西；③ 专家剪枝 + 3-bit + QAT + SGLang 稀疏注意力放主机内存，是 2B 部署/显存受限时的可借鉴组合。⚠️ ARC 域，未在 EDA 复现。</td></tr>
+  </table>
+</div>
+
+<h3 class="sec">对各线的可执行建议（6 线 · 无建议显式写「无」）</h3>
+<table class="lines">
+  <tr><th>线</th><th>可执行建议（命令 / 实验设计 / 预注册判据）</th></tr>
+  <tr><td><b>pretrain</b></td><td>据 LSTM（CEC 单位增益 carry 路径，B 轨 #697）：在长上下文训练监控里增加 <b>「unit-gain probe」</b>——分别记录 <code>grad_norm(经 carry/residual 记忆路径)</code> 与 <code>aggregate grad_norm</code>；<b>预注册判据</b>＝若长上下文失稳时段「carry 路径 grad 衰减」显著而 aggregate 不显著，则优先调残差缩放/初始化，而非整体降 LR。另据 Silver Bullets（<code>2612.07885</code>）：部署侧可评估「专家剪枝/量化/QAT」组合以省显存，但<b>仅推理</b>、不改训练口径。</td></tr>
+  <tr><td><b>vision</b></td><td>① 据 FAR（<code>2612.07966</code>）：对 WaveView 先测<b>「冻结 encoder + 轻量 L1/线性头」基线</b>（唯一变量=是否冻结），若冻结特征已达标则 RL 增益须扣除此基线；② 据 PIVOT（<code>2612.07981</code>）：造一个<b>流式证据</b>子集（图像/波形随时间揭示），同题评「准确率 + 作答延迟」，<b>预注册判据</b>＝答案在有足够证据前不得提前给出（早答=错）。</td></tr>
+  <tr><td><b>harness</b></td><td>① 据 UnderPar（<code>2612.07926</code>）：评测加 <b>预算上限维度</b>（固定 $/token/时间），并先跑「无模型规则搜索」剔除易改项，只量模型贡献；② 据 Self-Govern（<code>2612.07908</code>）：RL/评测加 <b>peer-audit 臂</b>（agent 互相审计并撤回作弊结果），与 cheat-rate 并列报告；<b>判据</b>＝peer-audit 后 cheat 被撤回率 ↑ 且真实 pass 不降。</td></tr>
+  <tr><td><b>data</b></td><td>据 WM-811K（<code>10.1109/tsm.2014.2364237</code>，B 轨 #695）：工业图像（晶圆/版图/波形截图）预处理加入<b>旋转/尺度不变特征</b>作为强基线；数据侧优先扩「合成→真实」迁移的评估集（合成训练、真实测），<b>判据</b>＝合成训练在真实集上的跌幅有界，否则扩真实数据。</td></tr>
+  <tr><td><b>zhulong</b></td><td>据 Silver Bullets（<code>2612.07885</code>）+ UnderPar（<code>2612.07926</code>）：体温计轮除 Pass@1 外，<b>增记成本轴</b>（$ / token / 延迟 / 显存），并保留每轮 <b>token 序列 + 行为概率</b>的 trajectory 落盘（供离线分析）；⚠️ 新增成本指标<b>单列</b>，不改现有 3-run CLEAN 口径。</td></tr>
+  <tr><td><b>designflow</b></td><td>据 node2vec（<code>10.1145/2939672.2939754</code>，B 轨 #696）：网表类图题建好「节点=器件、边=连线」后，先跑<b>浅层图特征基线</b>（p/q 随机游走 + 分类器）判断「不用深 GNN 是否也能做」；若浅层即可，需提高题难度或换判分维度。<b>判据</b>＝浅层基线超过阈值则该题区分度不足。造题仍以真实产物判分，<b>不因被测系统 fail 而降级看图题为文本题</b>。</td></tr>
+</table>
+
+<h3 class="sec">B 轨 · 本轮经典论文（+3 · 累计 697）</h3>
+
+<div class="card">
+  <h2>695. Wafer Map Failure Pattern Recognition and Similarity Ranking for Large-Scale Data Sets（WM-811K）</h2>
+  <table class="kv">
+    <tr><th>一句话贡献</th><td>提出<b>旋转/尺度不变</b>特征得到晶圆图低维表示，做晶圆图失效模式识别（WMFPR）+ 相似度检索（WMSR）；构建当时<b>世界最大的公开晶圆图数据集，811,457 张真实晶圆图</b>。</td></tr>
+    <tr><th>作者/机构</th><td>Ming-Ju Wu · Jyh-Shing Roger Jang · Jui-Long Chen（共 3 位；<b>National Taiwan University</b>）</td></tr>
+    <tr><th>出处 / 年份</th><td>IEEE Transactions on Semiconductor Manufacturing（IEEE TSM）· <b>2014</b>（印刷 2015-02）</td></tr>
+    <tr><th>被引</th><td><b>488</b>（OpenAlex，查询 2026-12-08；Crossref 交叉 366；&lt;500 按「本领域权威 · 晶圆图数据集奠基」收）</td></tr>
+    <tr><th>链接</th><td>DOI <a href="https://doi.org/10.1109/tsm.2014.2364237">10.1109/tsm.2014.2364237</a>（无 arXiv；PDF 因 IEEE 付费墙<b>未取</b>，摘要取自 OpenAlex 重建）</td></tr>
+    <tr><th>服务哪条线</th><td><b>vision（工业图像 / 旋转·尺度鲁棒）· data（大规模工业数据构造/检索）· harness（缺陷分类判分）</b>；补 #694 Wafer Map CNN 的数据来源，填「制造/良率」空白。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>696. node2vec: Scalable Feature Learning for Networks</h2>
+  <table class="kv">
+    <tr><th>一句话贡献</th><td>用<b>带偏随机游走</b>（参数 p/q 控制 BFS↔DFS）为节点学连续低维表示、最大化保留网络邻域；比 DeepWalk 等固定邻域更灵活，多标签分类/链路预测优于当时 SOTA，得到<b>任务无关</b>节点表示。</td></tr>
+    <tr><th>作者/机构</th><td>Aditya Grover · Jure Leskovec（共 2 位；<b>Stanford University</b>）</td></tr>
+    <tr><th>出处 / 年份</th><td>ACM SIGKDD（KDD 2016）· <b>2016</b></td></tr>
+    <tr><th>被引</th><td><b>14,751</b>（OpenAlex，查询 2026-12-08；Crossref 交叉 9,181）</td></tr>
+    <tr><th>链接</th><td><a href="https://arxiv.org/abs/1607.00653">arXiv 1607.00653</a> · DOI <a href="https://doi.org/10.1145/2939672.2939754">10.1145/2939672.2939754</a></td></tr>
+    <tr><th>服务哪条线</th><td><b>designflow（网表图造题的浅层基线）· harness（图特征下限对照）· data（图数据特征）</b>；⚠️ 转导、不泛化到新节点。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>697. Long Short-Term Memory（LSTM）</h2>
+  <table class="kv">
+    <tr><th>一句话贡献</th><td>用<b>常误差传送带（CEC，单位增益循环路径）</b>强制常量误差流、配<b>乘性输入/输出门控</b>学习开关；可桥接 <b>&gt;1000 步</b>最小时间延迟，合成长时滞后任务优于 RTRL/BPTT/Elman，计算复杂度 O(1)/步/权重。</td></tr>
+    <tr><th>作者/机构</th><td>Sepp Hochreiter · Jürgen Schmidhuber（共 2 位；<b>TU München / The Swiss AI Lab IDSIA</b>）</td></tr>
+    <tr><th>出处 / 年份</th><td>Neural Computation（MIT Press）· <b>1997</b>（9(8):1735–1780）</td></tr>
+    <tr><th>被引</th><td><b>137,559</b>（OpenAlex，查询 2026-12-08；Crossref 交叉 92,232）</td></tr>
+    <tr><th>链接</th><td>DOI <a href="https://doi.org/10.1162/neco.1997.9.8.1735">10.1162/neco.1997.9.8.1735</a>（无 arXiv；PDF 因 MIT Press 付费墙<b>未取</b>，摘要取自 Crossref 重建）</td></tr>
+    <tr><th>服务哪条线</th><td><b>pretrain（长上下文/训练稳定性诊断「unit-gain probe」）· harness（历史序列基线）</b>；已就 CEC / forget gate / 长延迟信用分配三问致信 Schmidhuber（r367 · #297）。</td></tr>
+  </table>
+</div>
+
+<h3 class="sec">附录 · r367 取源 / 去重 / 发信 / 回信（可核验）</h3>
+<div class="card">
+  <ul>
+    <li><b>检索式</b>：arXiv API <code>search_query=cat:cs.CL|cs.SE|cs.LG|cs.CV|cs.AI|cs.MA&amp;sortBy=submittedDate&amp;sortOrder=descending</code>，请求间隔 ≥3 s；最近公告批 <code>published</code> 上界 <code>2026-12-04T18:59Z</code>（周末空档，按最近批取，均在 <b>2026-12-04</b>）。</li>
+    <li><b>核验</b>：API <code>200</code> + <code>application/atom+xml</code> + 真实 <code>published</code>；abs 5/5 <code>200</code>（<code>text/html</code>）；PDF 5/5 <code>200</code>（<code>application/pdf</code>，<code>%PDF-</code> + <code>pdftotext</code>：7,442 / 16,399 / 6,883 / 23,013 / 38,569 词）。</li>
+    <li><b>去重</b>：5 个 ID（2612.07926/07981/07966/07908/07885）与 <code>SEEN.md</code> / <code>papers.jsonl</code> / 近 7 天 <code>daily/</code> 比对 <b>0 命中</b>。</li>
+    <li><b>B 轨取源</b>：WM-811K / node2vec / LSTM 均先查重（条目级 0 命中），OpenAlex + Crossref 双源被引（488/366、14,751/9,181、137,559/92,232，口径已在各卡标注）；OpenAlex 期间一度 429，重试后 3/3 <code>200</code>。</li>
+    <li><b>作者网</b>：+3 → 660（#658 Jyh-Shing Roger Jang〔NTU〕/ #659 Jure Leskovec〔Stanford，X <code>@jure</code>〕/ #660 Jürgen Schmidhuber〔IDSIA，X <code>@SchmidhuberAI</code>〕）；X 已核验 238（+2，`<title>` 双证）；Jang 未读到可核验本人 X，记「未找到」不猜。</li>
+    <li><b>发信</b>：+1 → 297（今日 <b>1/12</b>）：#297 Jürgen Schmidhuber（<code>juergen@idsia.ch</code> 主页明文 A 级；LSTM #697；德文问候 + 英文 197 词；<code>SENT OK 2026-12-08 00:05:58</code>；回信状态 <code>未到期</code>）。WM-811K / node2vec 当前邮箱未在主页核到 ⇒ 只建档不发。</li>
+    <li><b>回信（IMAP 只读）</b>：INBOX <b>92</b>，<code>SINCE 05-Dec-2026</code> = <b>22</b> 均已知（[91] Chengxi Li 跟进已记 + 营销/CI/账单/退信）⇒ <b>0 新实质回信、0 新退信</b>；累计实质回信 <b>11 封 / 10 人</b>（11/297 ≈ 3.70%）。</li>
+    <li><b>候选（未收，留观察）</b>：<code>2612.06884</code> Diagnosing Coordination Failures in Multi-Agent LLM Systems / <code>2612.07731</code> Generate First, Fix Together（agentic dev）——今日已满 5/5，不硬凑。</li>
+  </ul>
+</div>
+
+<footer>
+  论文观察日报 · 2026-12-08 · research 线（观察哨）｜ 自包含单文件（内联 CSS、零外链、离线可开）｜ 数据源 arXiv（一手预印本）
+  <br>推荐 = 待读线索，非结论；数字均「论文作者自报，未复现」。引用/转载须标出处（见任务书「引用 vs 盗用」判据）。
+</footer>
+
+</div>
+</body>
+</html>

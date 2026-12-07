@@ -5789,3 +5789,8 @@
 | 2026-12-07 | 2612.05163 | From Visual Questions to Execution: Learning Embodied Agents via Evidence-Grounded Agentic Post-Training | cs.RO | 收录 |
 | 2026-12-07 | 2612.03260 | Route-then-Refine: Decoupling Routing from Adaptation for Few-Shot Continual Learning of Vision-Language Models | cs.CV | 收录 |
 | 2026-12-07 | 2612.02334 | The Cross-Entropy Gap: Scaling Laws for Sign Descent and Gradient Descent | cs.LG | 收录 |
+| 2026-12-08 | 2612.07926 | UnderPar: A Budget-Capped LLM Agent Harness for Lean Proof Optimization | cs.AI | 收录 |
+| 2026-12-08 | 2612.07981 | PIVOT: A Unified Agentic Framework for Streaming Long-Video Understanding | cs.CV | 收录 |
+| 2026-12-08 | 2612.07966 | A Simple World Action Model | cs.RO | 收录 |
+| 2026-12-08 | 2612.07908 | AI Agents Can Self-Govern | cs.AI | 收录 |
+| 2026-12-08 | 2612.07885 | No Silver Bullets for Top-Ranked ARC-AGI-2 & 3 Agents | cs.AI | 收录 |

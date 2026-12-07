@@ -11552,3 +11552,48 @@
 | 与我们工作的关系 | **vision（主 · 工业图像分类 + 合成→真实迁移）· data（主 · 合成数据生成与真实迁移评估）· harness（次 · 缺陷分类判分口径）**；**域相关**：直接对应**存储/半导体制造**（长鑫 = DRAM 制造）的**晶圆图缺陷分析**。<b>动作</b>：① 「合成数据训练 → 真实数据评估」的**迁移口径**可借鉴到 vision 的波形图/版图截图合成数据（但不得用来绕开「看图」要求）；② 缺陷分类的**按类准确率 / 混淆**可作 harness 判分模板；③ 属**制造/良率 ML** 经典，补本线此前「wafer/defect/semiconductor/yield 全空」的空白。 |
 | 首次收录 | **2026-12-07**（r366 · 21:0x） |
 | 核验状态 | OpenAlex **`200`**（454；article，IEEE TSM；2018-01-18；2 作者机构 Intel）+ DOI **`302`** → `https://ieeexplore.ieee.org/document/8263132/`；无 arXiv；PDF 未下载（IEEE 付费墙，**如实标注未取**）；摘要素述取自 OpenAlex `abstract_inverted_index` 重建 |
+
+## 695. Wafer Map Failure Pattern Recognition and Similarity Ranking for Large-Scale Data Sets（WM-811K）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Wafer Map Failure Pattern Recognition and Similarity Ranking for Large-Scale Data Sets |
+| 作者（前 3） | Ming-Ju Wu · Jyh-Shing Roger Jang · Jui-Long Chen（共 **3** 位；National Taiwan University〔台湾大学〕；OpenAlex `authorships` 机构核） |
+| 年份 | **2014**（OpenAlex `publication_year` = 2014；IEEE TSM 印刷版 2015-02〔Crossref `published-print`〕） |
+| 会议 / 期刊 | **IEEE Transactions on Semiconductor Manufacturing（IEEE TSM）**（OpenAlex `type=article`，source = IEEE TSM） |
+| 被引数 | **488**（OpenAlex `10.1109/tsm.2014.2364237`，查询日 **2026-12-08**；Crossref 交叉核对 `is-referenced-by-count` = 366；<500，按「本领域权威 · 晶圆图缺陷数据集奠基」收） |
+| arXiv / DOI | 无 arXiv｜DOI <https://doi.org/10.1109/tsm.2014.2364237>（OpenAlex `200`） |
+| 一句话贡献 | 针对半导体制造中越来越大的晶圆图（wafer map）数据量，提出一组**旋转 / 尺度不变**的特征得到晶圆图的低维表示，据此做晶圆图失效模式识别（WMFPR）与相似度检索（WMSR）；并构建了当时**世界最大的公开晶圆图数据集，含 811,457 张真实晶圆图**，验证特征与系统可高效处理大规模数据。 |
+| 与我们工作的关系 | **vision（主 · 工业图像分类 / 旋转·尺度鲁棒）/ data（主 · 大规模工业数据构造与检索）/ harness（次 · 缺陷分类判分口径）**；**域相关**：DRAM/半导体制造良率分析（长鑫域）。<b>动作</b>：① 811,457 张真实晶圆图 + 旋转/尺度不变特征是「图像预处理鲁棒性」的参照；② WMFPR + WMSR 的「分类 + 检索」双任务口径可作 harness 判分模板；③ 补 #694（Wafer Map CNN）的「制造 / 良率」空白，并给出其数据来源（WM-811K）。 |
+| 首次收录 | **2026-12-08**（r367 · 00:0x） |
+| 核验状态 | OpenAlex **`200`**（488；article，IEEE TSM；2014；3 作者均 NTU）+ DOI `10.1109/tsm.2014.2364237`；无 arXiv（`ti:` 空）；PDF 未下载（IEEE 付费墙，**如实标注未取**）；摘要素述取自 OpenAlex `abstract_inverted_index` 重建；Crossref 交叉核对被引 366 |
+
+## 696. node2vec: Scalable Feature Learning for Networks
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | node2vec: Scalable Feature Learning for Networks |
+| 作者（前 3） | Aditya Grover · Jure Leskovec（共 **2** 位；Stanford University；arXiv 作者 + OpenAlex 机构） |
+| 年份 | **2016**（KDD 2016） |
+| 会议 / 期刊 | **Proceedings of the 22nd ACM SIGKDD（KDD 2016）**（OpenAlex source = KDD） |
+| 被引数 | **14,751**（OpenAlex `10.1145/2939672.2939754`，查询日 **2026-12-08**；Crossref 交叉核对 `is-referenced-by-count` = 9,181） |
+| arXiv / DOI | arXiv <https://arxiv.org/abs/1607.00653>｜DOI <https://doi.org/10.1145/2939672.2939754> |
+| 一句话贡献 | 提出 **node2vec**：用**带偏随机游走**（两个参数 p/q 控制 BFS↔DFS 倾向）为网络节点学习连续低维表示，最大化保留节点网络邻域；相比 DeepWalk 等固定邻域定义更灵活，在多标签分类与链路预测上优于当时 SOTA，得到**任务无关**的节点表示。 |
+| 与我们工作的关系 | **designflow（主 · 网表/图结构造题，节点=器件、边=连线）/ harness（次 · 图任务表示与下限对照）/ data（次 · 图数据特征）**。<b>动作</b>：① 对 EDA 网表类图分类/链接预测，可用 node2vec 的 p/q 随机游走作**轻量图特征基线**，快速判断题目「不用深 GNN 也能做」；② 与 GIN/GAT（已在表）互补：node2vec 是**浅层转导表示**，可作 harness 的「图特征下限」对照；③ ⚠️ node2vec **转导、不泛化到新节点** ⇒ 造题若考归纳泛化须另设 GNN 基线。 |
+| 首次收录 | **2026-12-08**（r367 · 00:0x） |
+| 核验状态 | arXiv API `id_list` **`200`**（1607.00653，cs.SI，pub 2016-07-03）+ OpenAlex **`200`**（14,751；KDD 2016）+ Crossref 交叉 9,181；DOI `10.1145/2939672.2939754`；摘要取自 arXiv `summary` 原文；条目级查重 0 命中 |
+
+## 697. Long Short-Term Memory（LSTM）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Long Short-Term Memory |
+| 作者（前 3） | Sepp Hochreiter · Jürgen Schmidhuber（共 **2** 位；Technische Universität München / The Swiss AI Lab IDSIA〔瑞士〕；Crossref 作者 + OpenAlex） |
+| 年份 | **1997**（Neural Computation 9(8):1735–1780，1997-11） |
+| 会议 / 期刊 | **Neural Computation**（MIT Press；OpenAlex source = Neural Computation） |
+| 被引数 | **137,559**（OpenAlex `10.1162/neco.1997.9.8.1735`，查询日 **2026-12-08**；Crossref 交叉核对 `is-referenced-by-count` = 92,232） |
+| arXiv / DOI | 无 arXiv（1997 年先于当前 arXiv 惯例）｜DOI <https://doi.org/10.1162/neco.1997.9.8.1735> |
+| 一句话贡献 | 针对 RNN 长时依赖「误差回流指数衰减」，提出 **LSTM**：用**常误差传送带（CEC，constant error carousel）**在特殊单元内强制**常量误差流**，配**乘性输入/输出门控**学习开关；可桥接 **>1000 步**的最小时间延迟，在合成长时滞后任务上优于 RTRL / BPTT / Elman 等，且每步每权重计算复杂度 **O(1)**。 |
+| 与我们工作的关系 | **pretrain（主 · 长上下文 / 序列建模与训练稳定性诊断）/ harness（次 · 历史序列基线）**。<b>动作</b>：① CEC「**单位增益 carry 路径**」是「长上下文为何能稳定回传梯度」的经典可测直觉 ⇒ 可在 pretrain 做「**记忆/carry 路径单位增益探针**（grad-norm 经 carry 路径）」诊断长上下文失稳；② 1997 原 cell **无 forget gate**（Gers 2000 补），提示门控是「逐步补出来的工程」，与「残差单元也能训、梯度大小不预测可训性」合看 ⇒ 做 **gate-specific init vs 通用归一化**对照；③ Transformer 之前的**必读序列模型基线**；已就 CEC / forget gate / 长延迟信用分配三问致信 Schmidhuber（r367）。 |
+| 首次收录 | **2026-12-08**（r367 · 00:0x） |
+| 核验状态 | OpenAlex **`200`**（137,559；Neural Computation；1997）+ Crossref 交叉 92,232 + DOI `10.1162/neco.1997.9.8.1735`；无 arXiv；PDF 未下载（MIT Press 付费墙，**如实标注未取**）；摘要取自 Crossref `abstract` 重建；作者邮箱 `juergen@idsia.ch`（主页明文，A 级），X `@SchmidhuberAI`（`x.com` GET `200`） |

@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-08 00:0x · r367 · 00:00 时窗）**：作者 **660** 人（编号最大 **660**，本轮 **+3**：Jyh-Shing Roger Jang〔NTU，WM-811K〕/ Jure Leskovec〔Stanford，node2vec〕/ Jürgen Schmidhuber〔IDSIA，LSTM〕）· X 已核验 **238**（**+2**：`@jure`〔`x.com/jure` `200`，title=`Jure Leskovec (@jure) / X`〕/ `@SchmidhuberAI`〔`x.com/SchmidhuberAI` `200`，title=`Jürgen Schmidhuber (@SchmidhuberAI) / X`〕；Jang 未读到可核验本人 X 外链，不猜）· 已发信 **297**（本轮 **+1**：#297 Jürgen Schmidhuber〔`juergen@idsia.ch`（主页明文，A 级），LSTM `#697`，德文问候 + 英文 **197 词**，`SENT OK 00:05:58`〕；今日 **1/12**）· 实质回信 **11 封 / 10 位作者**（发出口径 11/297 ≈3.70%；IMAP 只读 INBOX **92**，`SINCE 05-Dec-2026` = **22** 均已知〔[91] Chengxi Li 已记 + 营销 / CI / 账单 / 退信〕⇒ **0 新实质回信、0 新退信**）· 自动 1 · 退信 **23** · 无应答(>14d) 32 · 未到期 **230**（新增 #297 未到期 +1）⇒ 实质11+自动1+退信23+无应答32+未到期230=**297** ✔
 > **当前计数（2026-12-07 21:0x · r366 · 21:00 时窗）**：作者 **657** 人（编号最大 **657**，本轮 **+3**：Lutong Wang〔UCSD，TritonRoute〕/ Evangeline F. Y. Young〔CUHK，Dr. CU〕/ Takeshi Nakazawa〔Intel，Wafer Map CNN〕；Andrew B. Kahng 已有档 #554，不重复建档）· X 已核验 **236**（+0，三人均未读到可核验本人 X 外链，不猜）· 已发信 **296**（本轮 **+0**：A 5/5 满、今日 12/12 满 ⇒ 不新收 A、不发信）· 实质回信 **11 封 / 10 位作者**（发出口径 11/296 ≈3.72%；IMAP 只读 INBOX **96**，`SINCE 06-Dec-2026` = **11**；新增 [96] = ChatGPT 营销〔非回信/非退信〕⇒ **0 新实质回信、0 新退信**）· 自动 1 · 退信 **23** · 无应答(>14d) 32 · 未到期 **229** ⇒ 实质11+自动1+退信23+无应答32+未到期229=**296** ✔
 > **当前计数（2026-12-07 15:0x · r364 · 15:00 时窗）**：作者 **651** 人（编号最大 **651**，本轮 **+3**：Yuzhen Huang / Haonan Li / Tianyi Zhang〔BERTScore；⚠️ 与 #121 Tianyi Zhang（Purdue）及 HELM 同名作者均非同一人〕）· X 已核验 **236**（+0，三人均未读到可核验本人 X 外链，不猜）· 已发信 **296**（本轮 **+0**：今日 12/12 已满，只建档不发）· **🆕 退信 +1**：#296 Jonathan Shen `jonathanasdf@google.com`（r363 12:04 发出）→ INBOX [94] Google「Address not found」`NoSuchUser`（12:04:20）⇒ 状态 `未到期` → `退信` · 实质回信 **11 封 / 10 位作者**（发出口径 11/296 ≈3.72%；IMAP 只读 INBOX **94**，`SINCE 05-Dec-2026` = **20** 均已知〔[91] Miyato 已记 + [92]/[94] 退信 + 营销/CI/账单〕⇒ **0 新实质回信**）· 自动 1 · 退信 **22 → 23** · 无应答(>14d) 32 · 未到期 **230 → 229** ⇒ 实质11+自动1+退信23+无应答32+未到期229=**296** ✔
 > **当前计数（2026-12-07 12:0x · r363 · 12:00 时窗）**：作者 **648** 人（编号最大 **648**，本轮 **+3**：Ryan Prenger / Dario Amodei / Jonathan Shen）· X 已核验 **236**（+0，三人均未读到可核验本人 X 外链，不猜）· 已发信 **296**（本轮 **+1**：#296 Jonathan Shen〔`jonathanasdf@google.com`，Tacotron 2 `1712.05884`，B 轨 #685，一作 / Google，中文 188 汉字，`SENT OK 12:04:11`〕；今日 **12/12** 满）· **🆕 退信 +1**：#293 Awni Hannun `awnihannun@baidu.com`（r362 09:04 发出）→ INBOX [92] `550 5.7.1 User not found`（09:04:38）⇒ 状态 `未到期` → `退信` · 实质回信 **11 封 / 10 位作者**（发出口径 11/296 ≈3.72%；IMAP 只读 INBOX **93**，`SINCE 05-Dec-2026` = **19** 均已知〔[91] Miyato 已记 + [92] 退信 + 营销/CI/账单〕⇒ **0 新实质回信**）· 自动 1 · 退信 **21 → 22** · 无应答(>14d) 32 · 未到期 **230**（#293 转退信 −1、新增 #296 未到期 +1，净 230）⇒ 实质11+自动1+退信22+无应答32+未到期230=**296** ✔
@@ -9079,3 +9080,42 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪**（今日发信 12/12 已满；本轮只建档不发；如需发信须先确认当前在职与地址） |
 | 备注 | 价值点：**晶圆图缺陷分类 + 合成→真实迁移**（存储/半导体制造）→ serves **vision / data / harness**；与长鑫 DRAM 制造域直接相关，是「良率/缺陷 ML」入口作者。 |
+
+### 658. Jyh-Shing Roger Jang（張智星）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jyh-Shing Roger Jang（張智星；`语言=中文(判据=中文姓名「張智星」+ 台湾大学机构)`） |
+| 机构 | **National Taiwan University（台湾大学，CSIE / MIR Lab）**（WM-811K 二作；OpenAlex `authorships` 机构核） |
+| 代表论文 | **Wafer Map Failure Pattern Recognition and Similarity Ranking for Large-Scale Data Sets**（`10.1109/tsm.2014.2364237`，B 轨 #695，第二作者 / 共 3 人，IEEE TSM 2014，被引 OpenAlex 488） |
+| 邮箱 | 未核（不猜；本人主页 http://mirlab.org/jang/ GET `200` 但未读到明文邮箱；`csie.ntu.edu.tw/~jang/` 返回 `403`；如需发信先查 NTU CSIE 官方人员页当前邮箱） |
+| 主页 | <http://mirlab.org/jang/>（GET `200`） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪**（本轮只建档不发；未核到邮箱） |
+| 备注 | 价值点：**晶圆图缺陷识别 + 大规模工业数据**（数据构造 / 旋转·尺度鲁棒特征）→ serves **vision / data / harness**；与 #657 Takeshi Nakazawa（Intel，Wafer Map CNN #694）同域互补，是「良率 / 缺陷 ML」数据侧入口。语言按中文（台湾），发信前须先核当前邮箱。 |
+
+### 659. Jure Leskovec
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jure Leskovec（`语言=英文(判据=斯洛文尼亚姓名，机构 Stanford〔美国〕，非中文/日/韩 ⇒ 英语兜底)`） |
+| 机构 | **Stanford University（CS）**（node2vec 作者；arXiv + OpenAlex 机构） |
+| 代表论文 | **node2vec: Scalable Feature Learning for Networks**（`10.1145/2939672.2939754`，B 轨 #696，二作 / 共 2 人，KDD 2016，被引 OpenAlex 14,751） |
+| 邮箱 | 未核（不猜；主页 `cs.stanford.edu/people/jure/` GET `200` 但**未读到本人邮箱**〔页面已隐藏 / 表单联系〕；Stanford profile 仅见他人地址；如需发信须另查当前公开邮箱） |
+| 主页 | <https://cs.stanford.edu/people/jure/>（GET `200`） |
+| X 账号 | **`@jure`**（`x.com/jure` GET `200`，`<title>` = `Jure Leskovec (@jure) / X`） |
+| 状态 | **待跟踪**（未发信：邮箱未核；X 已核验，可跟踪言论） |
+| 备注 | 价值点：**图表示学习 / 网络科学**（node2vec）→ serves **designflow（网表图造题）/ harness（图特征下限对照）/ data**；顶级活跃研究者，**优先跟踪 X 言论**（voice_ready 候选）。⚠️ node2vec 为转导表示、不泛化到新节点，引用时注明。 |
+
+### 660. Jürgen Schmidhuber
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jürgen Schmidhuber（`语言=德文称谓问候 + 英文正文(判据=德语区姓名 Schmidhuber + IDSIA〔瑞士〕)`） |
+| 机构 | **The Swiss AI Lab IDSIA（瑞士）/ TU München**（LSTM 作者；Crossref + OpenAlex） |
+| 代表论文 | **Long Short-Term Memory**（`10.1162/neco.1997.9.8.1735`，B 轨 #697，第二作者 / 共 2 人〔与 Sepp Hochreiter〕，Neural Computation 1997，被引 OpenAlex 137,559） |
+| 邮箱 | **`juergen@idsia.ch`**（来源 = 本人主页 <https://people.idsia.ch/~juergen/> 明文；A 级当前地址） |
+| 主页 | <https://people.idsia.ch/~juergen/>（GET `200`） |
+| X 账号 | **`@SchmidhuberAI`**（`x.com/SchmidhuberAI` GET `200`，`<title>` = `Jürgen Schmidhuber (@SchmidhuberAI) / X`） |
+| 状态 | **已发信**（#297，2026-12-08 00:05:58，`SENT OK`；德文问候 + 英文正文 197 词，三问：CEC vs 门控 / 无 forget gate 的原论证修正 / 长延迟信用分配） |
+| 备注 | 价值点：**LSTM / CEC（单位增益循环路径）**、序列建模与长上下文训练稳定性 → serves **pretrain / harness**；顶级活跃研究者，**优先跟踪 X 言论**（voice_ready 候选）。回信状态 `未到期`（发出 <14 天）。 |
