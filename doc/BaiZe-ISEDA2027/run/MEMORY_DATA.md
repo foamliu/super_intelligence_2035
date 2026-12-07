@@ -2,7 +2,7 @@
 
 WAITING: 1
 
-> ## 🔧 D2 分词进度（2026-12-07 14:57 R2035）· prolong 8x 运行中(7/8 running c7 DONE, ~44G/~127G=35%, rate~450-590MB/min/chunk, ETA~15:35) · merge followup PID 777981 alive · 5/6 DONE · D1 8/8 DONE + gen_blend PASS
+> ## 🔧 D2 分词进度（2026-12-07 15:10 R2036）· prolong 8x 运行中(c7 DONE, c6 near-done, c0-5 running, 51GiB/est~156GiB=33%, rate~114MB/min/chunk, ETA~17:30) · merge followup PID 3090239 alive · 5/6 DONE · D1 8/8 DONE + gen_blend PASS
 >
 > **D2 长文档分词状态**：
 > | 源 | tokens | 状态 |
@@ -13,11 +13,11 @@ WAITING: 1
 > | synth_retrieval | 636,215,500 (636.2M) | ✅ DONE |
 > | wholebooks | 18,441,052,087 (18.44B) | ✅ DONE (Dec7 09:37) |
 > | **5/6 subtotal** | **32,744,121,600 (32.74B)** | ✅ |
-> | **prolong** | est ~32B tok (~127G .bin, ratio 1.95x) | ⏳ **8 chunks: c7 DONE(.idx+.json), c0/1/2/3/4/5/6 running** (.29 PID 2974752-61 c0/2/5/6 + .12 PID 1619572-87 c1/3/4/7, ~44G/~127G=35%, rate~450-590MB/min/chunk, ETA~15:35 Dec7；merge followup PID 777981 alive, auto: wait 8/8 .bin+.idx→merge→.done) |
+> | **prolong** | ~13.7B tok so far (est total ~37B, ratio 2.29x from c7) | ⏳ **8 chunks: c7 DONE(.idx+.json), c6~7.7G near-done, c0-5 running** (.29 PID 2974754/55/59/61 c0/2/5/6 + .12 PID 1619572/77/82/87 c1/3/4/7, 51GiB/est~156GiB=33%, rate~114MB/min/chunk, ETA~17:30 Dec7；merge followup PID 3090239 alive, auto: wait 8/8 .bin+.idx→merge→.done) |
 >
-> **本轮动作（R2035, 14:57）**：巡检 prolong 8x 并行 → 确认 .29 进程 PID 2974752-61 alive(etime 1h07m, setsid 远程进程存活即使 SSH tunnel PID 已死) + .12 进程 PID 1619572-87 alive → c7 DONE(.idx+.json 14:21) 其余 .bin-only 增长中(~450-590MB/min/chunk) → 5/6 源 .done 确认 ✅ → D2 blend TSV 已就绪(11源/prop=1.000) → pretrain step time ~7.7s(ckpt 408000@13:49, 2000iter/259min=7.77s/step, <8.0s ✅) → 更新 DECAY_D1D2_PLAN.md + TSV 注释 → iter ~409k。
+> **本轮动作（R2036, 15:10）**：巡检 prolong 8x 并行 → 确认 .29 PID 2974754/55/59/61 alive(99-100% CPU, etime 78min) + .12 PID 1619572/77/82/87 alive(nice 19, etime 1h17m) → .bin 增长中(51GiB total, ~114MB/min/chunk, c7 DONE, c6 near-done) → 旧 merge followup PID 777981 已死 → 重启 PID 3090239(setsid) → 5/6 源 .done 确认 ✅ → 其余 10 源 .bin/.idx 齐备 ✅ → D2 blend TSV 已就绪(11源/prop=1.000) → pretrain step time ~7.83s(last 10 steps 7.76-7.91s, <8.0s ✅) → 更新 DECAY_D1D2_PLAN.md + TSV 注释 → iter ~409k, ckpt 408000。
 > **阻塞**：prolong 分词完成前 D2 gen_blend --verify 无法 PASS。下次唤醒检查 `parallel_tokenize.log` 出现 `=== COMPLETE` 或 prolong/*.done → 确认 prolong .bin/.idx/.json/.done → `cd /nas_train/app.e0031982/code/baize-llm && python scripts/gen_blend.py --tsv configs/blend_d2_template.tsv --tok-root / --verify` PASS → 更新 DECAY_D1D2_PLAN.md D2 token 量 → MEMORY 收尾「D2 6/6 DONE + 总 token 量」。
-> **pretrain 影响**：step time ~7.77s < 8.0s ✅（8x 并行分词 I/O 争用可控）；iter ~409k/700k。
+> **pretrain 影响**：step time ~7.83s < 8.0s ✅（8x 并行分词 I/O 争用可控）；iter ~409k/700k。
 
 > ## 🔧 修复方案就绪（2026-12-07 09:28）· CLAMP shim v2 可实现 0% 重叠 · 待用户批准部署
 >
