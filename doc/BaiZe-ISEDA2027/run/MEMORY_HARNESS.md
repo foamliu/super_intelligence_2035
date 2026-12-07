@@ -2,48 +2,47 @@
 
 WAITING: 0
 
-## 🔴 9×100 run2 · arm0 RUNNING（personal key, 89/100, healthy 36reqs/5min）· project key 429 "额度用完,等40min" → reset ~21:35 · wake763 20:55 · arm1/2/6/8 DONE · total done=817/900 pending=83
+## 🔴 9×100 run2 · arm0 RUNNING（personal key, 94/100, healthy 45reqs/5min last=21:03）· project key 429 "额度用完,等31min" → reset ~21:35 · wake764 21:04 · arm1/2/6/8 DONE · total done=818/900 pending=82
 
-### Token 预算（20:55 实测 · 5h rolling window · usage JSONL 求和）
+### Token 预算（21:04 实测 · 5h rolling window · usage JSONL 求和）
 
 | key | 5h 已用 | 预算 | 占比 | 429 |
 |:--|:--|:--|:--|:--|
-| project（02_·ports 9100-9105） | 86.9M | 500M | **17.4%** ✅ | 🔴 429 "本次Token额度已用完，请等待40分钟25秒后重试" → reset ~21:35 |
-| personal（11_·port 9106） | 65.2M | 100M | **65.2%** ✅ | 0 ✅ HTTP 200 |
+| project（02_·ports 9100-9105） | — | 500M | — | 🔴 429 "本次Token额度已用完，请等待30分钟55秒后重试" → reset ~21:35 |
+| personal（11_·port 9106） | 71.4M | 100M | **71.4%** ✅ | 0 ✅ HTTP 200 |
 
-### 9×100 run2 进度（20:55 · wake763 · file count + 5min 滑动窗口 usage_arm6.jsonl）
+### 9×100 run2 进度（21:04 · wake764 · file count + 5min 滑动窗口 usage_arm6.jsonl）
 
 | arm | done/100 | pending | 状态 | port | key | last success | 5min reqs |
 |:--|:--|:--|:--|:--|:--|:--|:--|
-| 0 | 89 | 11 | 🟢 RUNNING | 9106 | personal | 20:54(now) | 36 ✅ |
+| 0 | 94 | 6 | 🟢 RUNNING | 9106 | personal | 21:03(now) | 45 ✅ |
 | 1 | 101 | 0 | ✅ DONE | — | — | — | — |
 | 2 | 101 | 0 | ✅ DONE | — | — | — | — |
-| 3 | 81 | 19 | 🔴 KILLED(429) | 9102 | project | 19:57(58min ago) | 0 |
-| 4 | 84 | 16 | 🔴 KILLED(429) | 9103 | project | 19:57(58min ago) | 0 |
-| 5 | 79 | 21 | 🔴 KILLED(429) | 9104 | project | 19:57(58min ago) | 0 |
+| 3 | 81 | 19 | 🔴 KILLED(429) | 9102 | project | 19:57(67min ago) | 0 |
+| 4 | 84 | 16 | 🔴 KILLED(429) | 9103 | project | 19:57(67min ago) | 0 |
+| 5 | 79 | 21 | 🔴 KILLED(429) | 9104 | project | 19:57(67min ago) | 0 |
 | 6 | 101 | 0 | ✅ DONE | — | — | — | — |
-| 7 | 80 | 20 | 🔴 KILLED(429) | 9105 | project | 19:57(58min ago) | 0 |
+| 7 | 80 | 20 | 🔴 KILLED(429) | 9105 | project | 19:57(67min ago) | 0 |
 | 8 | 101 | 0 | ✅ DONE | — | — | — | — |
 
-- **total done=817 / pending=83** · sha256(ablation_set_100)=a88158d2…09c01ec
-- **arm0 健康**：89/100, PID 3904154 (etimes=3276s), 5min=36 reqs ✅, last=20:54:09
-- **project key 429 根因确认**：直连上游 `agi-gateway.cxmt.com/v1`（bypass gw_proxy）→ HTTP 429 "本次Token额度已用完，请等待40分钟25秒后重试"。非 per-key RPM 限流，是 **token 额度耗尽**（gateway 侧配额窗口）。reset ~21:35
-- **personal key 直连确认**：HTTP 200, 0.61s ✅
+- **total done=818 / pending=82** · sha256(ablation_set_100)=a88158d2…09c01ec
+- **arm0 健康**：94/100, PID 3904154, 5min=45 reqs ✅, last=21:03:21
+- **arm0 throughput**：94-89=5 cases in 9min (since wake763 20:55) = ~33 cases/h
+- **project key 429**：canary via gw_proxy:9100 → HTTP 429 "请等待30分钟55秒后重试" → reset ~21:35
 - **port→usage_log 映射**（gw_proxy /proc/PID/environ 实测）：port9106(PID2773387)→usage_arm6.jsonl, port9100(PID3495629)→usage_arm0.jsonl, port9101→usage_arm1, port9102→usage_arm3, port9103→usage_arm4, port9104→usage_arm5, port9105→usage_arm7
-- **ETA**：arm0 11 pending / ~22 cases/h ≈ ~30min → finish ~21:25；project key reset ~21:35 → 重启 arm3/4/5/7（4 project arms parallel）；剩余 72 pending / 4 arms × ~22 cases/h = ~88 cases/h → ~49min → 全部完成 ~22:25
-- **CPU/内存自检**：load 3.53/224 ✅ · arm0 bun RSS=213MB CPU=8.7% · gw_proxy 全 <0.1% CPU · 无失控（满足 10-30/11-02 硬判据）
+- **ETA（实时吞吐）**：arm0 6 pending / 33 cases/h ≈ ~11min → finish ~21:15；project key reset ~21:35 → 重启 arm3/4/5/7（4 project arms parallel）；剩余 76 pending / 4 arms × ~33 cases/h = ~132 cases/h → ~35min → 全部完成 ~22:10
+- **CPU/内存自检**：load 26.7/224 ✅ · mem avail 850G ✅ · arm0 run_single CPU=0.5% · gw_proxy 全 <0.1% CPU · 无失控（满足 10-30/11-02 硬判据）
 - **retry 规则**：仅 infra 失败（rc≠0/429/timeout/git-checkout）retry；空 patch + rc=0 = 能力，不 retry
 
-### wake763 本轮动作（20:55）· project key 直连 canary + arm0 健康确认
+### wake764 本轮动作（21:04）· arm0 健康确认 + project key canary + token budget check
 
-1. arm0 5min 滑动窗口（usage_arm6.jsonl）：36 reqs ✅（healthy, last=20:54:09）
-2. project key 直连 canary（bypass gw_proxy）：HTTP 429 "本次Token额度已用完，请等待40分钟25秒后重试" → reset ~21:35
-3. personal key 直连 canary：HTTP 200 ✅
-4. token 预算：project 17.4% ✅（非预算问题，是 gateway 侧配额窗口）· personal 65.2% ✅
-5. 系统资源：load 3.53/224、无失控 → 满足硬判据
-6. 不重启 project arms（429 未消退，等 ~21:35 reset）
+1. arm0 5min 滑动窗口（usage_arm6.jsonl）：45 reqs ✅（healthy, last=21:03:21）
+2. project key canary via gw_proxy:9100：HTTP 429 "请等待30分钟55秒后重试" → reset ~21:35
+3. token 预算：personal 71.4M/100M = 71.4% ✅（< 80% threshold）
+4. 系统资源：load 26.7/224、mem avail 850G、无失控 → 满足硬判据
+5. 不重启 project arms（429 未消退，等 ~21:35 reset）
 
-**下一步**：① arm0 继续跑（~30min 完成 100, ~21:25）；② arm0 完成后立即启动 arm4（pending 最少 16）on personal key port 9106；③ ~21:35 project key reset → canary 确认后重启 arm3/4/5/7 on project key ports 9100-9103；④ 全部 9×100 完成→eval→出 run2 报告（含 token 使用量）
+**下一步**：① arm0 继续跑（~11min 完成 100, ~21:15）；② arm0 完成后立即启动 arm4（pending 最少 16）on personal key port 9106；③ ~21:35 project key reset → canary 确认后重启 arm3/5/7 on project key ports 9100-9102；④ 全部 9×100 完成→eval→出 run2 报告（含 token 使用量）
 
 ### 每轮唤醒必检
 
@@ -200,10 +199,10 @@ HTTP 429 time=93.5s               （5 次 retry 全失败后返回 429）
 - **金标清单 sha256**：`a88158d237824dfbd2fb780eabefe0fdc4c2a29862eb9fa38872b2a3e09c01ec`
 
 ```
-PHASE:        9×100 run2 · arm0 RUNNING(personal key 89/100) · project key 429 "额度用完等40min" reset~21:35 · 4 arm KILLED(3/4/5/7) · 83 pending · ETA~22:25
+PHASE:        9×100 run2 · arm0 RUNNING(personal key 94/100) · project key 429 "额度用完等31min" reset~21:35 · 4 arm KILLED(3/4/5/7) · 82 pending · ETA~22:10
 已完成:       9×100 run1全done+报告; 分母bug修复; 429排查; 金标100清单; run2 token采集; 12-07切key+双key分时段; night_mode_switch.sh
-当前动作:     20:55 wake763 — arm0=89/100 healthy(36reqs/5min last=20:54) · project key直连429"额度用完等40min"reset~21:35 · personal key直连200✅ · token proj 86.9M/500M(17.4%) pers 65.2M/100M(65.2%) · load3.53/224✅
-下一步:       arm0完成~21:25→启动arm4 on personal · ~21:35 project key reset→canary→重启arm3/4/5/7 · 全部done→eval→run2报告(含token)
+当前动作:     21:04 wake764 — arm0=94/100 healthy(45reqs/5min last=21:03) · project key canary 429"等待30分55秒"reset~21:35 · personal key 71.4M/100M(71.4%) · load26.7/224✅ · mem850G✅
+下一步:       arm0完成~21:15→启动arm4 on personal · ~21:35 project key reset→canary→重启arm3/5/7 · 全部done→eval→run2报告(含token)
 阻塞:         无
 ERROR_COUNT:  0
 ```
