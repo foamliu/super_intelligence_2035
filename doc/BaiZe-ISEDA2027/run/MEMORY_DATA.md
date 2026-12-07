@@ -58,32 +58,9 @@ WAITING: 1
 > **内存**：.12 MemAvail=730GB SwapFree=390MB（偏低⚠️）/ .29 MemAvail=976GB SwapFree=2.8GB
 > **待用户决定**：① 继续训练（接受 3.56% 重叠）② 停训→部署 CLAMP shim v2→重启（0% 重叠）③ 内存 OOM 风险持续
 
-> ## ✅ 用户令（2026-12-06 21:3x）· 部署 120-shard cursor JSON · **重新部署完成（R1919 修复 pretrain 回退）· READY 未写**
->
-> **用户裁定**：52.2% 为正确口径，5.04% 作废。走 21:3x 路线（cursor JSON + 保留 shim），不走 21:0x（烧入去 shim）。
->
-> **⚠️ R1919 修复（2026-12-06 22:0x）**：R1918 部署的 120shard JSON 被 pretrain 回退为 9src JSON。pretrain MEMORY 首行显示其正在「切换s1.env(CURSOR→9src.json)」，直接覆盖了 data 的部署。**9src JSON 是错误的**：gen_blend.py 将 9src TSV 展开为 120 shard entries（实测 16+16+4+16+16+10+16+16+10=120 .bin），di 值 0-119；9src JSON 只有 9 entries，shim `for s in range(9)` 只会 offset 前 9 个 shard 且用源级 offset（58.24M）而非分片级（3.64M），零重叠保证完全失效。**120shard JSON（120 entries）才正确**：每个 shard 独立 offset，di==s 逐 shard 匹配。
->
-> **R1919 重新部署记录**：
-> - s1.env 备份：`configs/s1.env.bak_redeploy_120shard_20261206_220759`（旧 md5=64b033fad9d7b82258b799b2f6478dc3，含 9src JSON）
-> - s1.env 新 md5=1f4a9a1ccf0139fe5b3726ffce21442f
-> - `BLEND_CURSOR_OFFSETS_JSON` → `cursor_offsets_350k_120shard.json`（md5=ffb0eba3f5c8539e9d83f3f3c13100e1）
-> - `BLEND_TSV` 未改（保持 9src_zerovlap.tsv — gen_blend 展开为 120 shard entries）
->
-> **核验（R1919）**：
-> - ① s1.env `BLEND_CURSOR_OFFSETS_JSON` = 120shard JSON 绝对路径 ✅
-> - ② cursor JSON 120 entries（100 shared + 20 new），Σ=89,600,100 ✅
-> - ③ 前 3 shard offset: en_v1_4_pb_s000/001/002 = 3,640,001 each ✅
-> - ④ shim active: pretrain_launcher.py:317-318 ✅
-> - ⑤ 0 个 .bak_burnin 残留 ✅
-> - ⑥ gen_blend shard 展开验证：9src TSV 目录实测 120 .bin 文件 → di 0-119 → 120shard JSON 匹配 ✅
-> - ② shim 启动日志 120 条 offset → **待 runtime canary 验证**（训练未起）
->
-> **READY 行未写**——等 pretrain 的 200 步 canary 通过后再写。
->
-> **pretrain 需做的**：① **不要改 s1.env 的 BLEND_CURSOR_OFFSETS_JSON**（pretrain 之前回退为 9src，已由 data 修复为 120shard）② 从 iter_0404000 resume（**唯一恢复点**，2026-12-06 夜间令更正：原 iter_350000 作废） ③ runtime canary：`[blend-hot-switch]` 日志应显示 100 行 per-shard offset（120 entries 中 100 shared 有非零 offset，20 new offset=0 跳过）/ step≤7.4s / 0 OOM / 0 NaN ④ canary 通过后 data 写 outbox READY 行
+> 📦 §用户令 2026-12-06 21:3x（部署 120-shard cursor JSON）· ✅ 已完成 → R1919 重新部署 120shard JSON（修复 pretrain 回退为 9src）· s1.env `BLEND_CURSOR_OFFSETS_JSON`=cursor_offsets_350k_120shard.json(md5=ffb0eba3) · BLEND_TSV=9src_zerovlap.tsv(展开120 shard) · 6 项核验全✅ · resume 自 iter_0404000 · canary 200/200 通过。**⚠️ 运行时实测 3.56% S1/S2 重叠**（见上方 §37-59，CLAMP shim v2 待批）。原文见 git history。
 
-> 🔧 **心跳 · 2026-12-07 (R2007, 09:01) — 训练运行中·iter 405770/700000(05:10起跑~3h51m)·~1870步·step 7.6-8.0s/iter(最新5步7595/7714/7648/7567/8039ms)·loss~1.47·0NaN/0skip/0OOM✅·GPU 16卡100%util·blend-hot-switch 823 offset行✅·内存增长中(.12 Anon=1026GB MemAvail=774GB SwapFree=380MB · .29 Anon=1018GB MemAvail=982GB SwapFree=2.8GB)·ckpt=404000完好·next ckpt 406000 ETA~09:30·夜间令6项全✅·READY已写✅·corrected JSON(0wrapping)就绪待批✅·用户08:30已到岗·待决:①corrected JSON部署+重启(解决52 wrapping/4.85%overlap) ②step 7.6-8.0s超7.4s目标3-8% ③.12 SwapFree=380MB偏低+Anon持续增长,OOM风险真实**
+> 📦 R2007 心跳(09:01)已归档：iter 405770/step 7.6-8.0s/loss~1.47/0NaN✅/blend-hot-switch 823 offset行✅/ckpt=404000·corrected JSON就绪待批。blendswitch overlap 详情见上方 §21-59。
 
 > **⚠️ 步数更正（05:50, R1971）**：~~前轮 R1970 (05:40) 声称「canary 200/200 完成 (05:39:35)」系误报~~ **→ R1971 本身才是误报（§34 06:32 更正）**。R1971 将 master.log 的 "Step Time" 条目数（28）当作步数，但 master.log 每 10 iter 记一行 → 实际 280 步。R1970 的 "200/200 at 05:39:35" 实际正确。详见 nightly_summary §34。
 >
