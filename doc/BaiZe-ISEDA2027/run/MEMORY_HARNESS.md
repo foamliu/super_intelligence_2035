@@ -2,78 +2,68 @@
 
 WAITING: 0
 
-## 🔴 9×100 run2 · 1-arm 串行模式 · wake723 13:47
+## 🔴 9×100 run2 · arm2 PAUSED（token 预算） · wake724 14:04
 
-### ✅ 用户令 2026-12-07 10:3x · 全部已执行 + retry 规则修复
+### ⚠️ wake724 修正：arm2 solo 速率 = 22.5M tok/h（非 wake723 估算的 4.3M/h）
 
-1. **canary+切key+429消除** ✅：9 gw_proxy 全切个人 token key，429=0
-2. **429 检测盲区修复** ✅：5min 滑动窗口检查常驻
-3. **降并发到 1 臂** ✅：白天 1 臂串行
-4. **ETA 改实时吞吐** ✅ · **进度带时间戳** ✅
-5. **retry 规则修复** ✅（wake721）：`is_predicted()` 改为跳过 ability-issue empty patches（rc=0 无 error 字段），只 retry infra 失败（rc≠0 / classification=infra）。**全 9 臂 279 个 empty patches 均为 bare（无 error 字段）= 能力问题，全部不再 retry**。arm6 已 kill（101/100，停止 retry 能力问题 empty patches）。
-6. **arm2 已启动**（PID=1524662 · 13:30:47 · pending=18 never-touched cases）
+wake723 估算 arm2 速率 4.3M/h 是**错误的**——那是 8 臂共享 gw_proxy 时期的 3h 平均值。arm2 solo 实测（13:34-13:56, 22min）：91 reqs / 8.2M tok → **22.5M tok/h, ~6.1 cases/h**。用户估算 15.4M tok/h 也偏低。实际 1 臂 5h = 112.5M > 100M 限额 → **白天 1 臂策略需周期性暂停**。
 
-### Token 预算（13:47 实测 · 5h rolling window · 个人 key）
+### Token 预算（14:04 实测 · 5h rolling window · 个人 key）
 
 | 项 | 值 |
 |:--|:--|
-| 预算 | 100M tok / 5h 滚动窗口（个人 key 独立额度池） |
-| 5h 已用 | **82.0M (82.0%)** / 1367 reqs · last=13:46:14 |
-| 窗口剩余 | 18.0M (18.0%) · 超 80% 阈值但**趋势下降**：arm6 旧条目(57.6M)以 ~14.8M/h 速率滑出，arm2 仅消耗 ~4.3M/h → 净降 ~10.5M/h → 1h 后 ~71.5M |
-| arm6 累计 | 57.6M（已 kill，5h 窗口内逐步滑出，~18:20 完全清除）|
-| arm2 当前 | 8.2M（13:30 起，17 min）· 18 reqs/5min ✅ 活跃 · 4.3M/h |
-| arm0-5,7 旧条目 | 16.2M（8 臂时期的残留，也在滑出） |
-| 判定 | 超 80% 但趋势下降 → **不停 arm2**，继续跑（停了反而浪费等待时间） |
+| 预算 | 100M tok / 5h 滚动窗口（个人 key） |
+| 5h 已用 | **86.8M (86.8%)** · arm2 已 kill，预算停止增长 |
+| arm6 累计 | 57.6M（10:52-13:18, 2.43h → 15:52 起以 ~24M/h 速率滑出） |
+| arm0-5,7 旧条目 | 16.2M（11:06-11:11 → 16:06 起滑出） |
+| arm2 累计 | 12.9M（10:53-13:56, solo 22.5M/h） |
 
-### 9×100 run2 进度（13:47 · wake723 · 1-arm 串行 · arm2 活跃）
+**老化时间表**（从现在起）：
+- 16:04 (+2.0h): 24.1M 滑出 → 预算降至 ~62.7M (**< 80%, 可恢复 arm2**)
+- 16:34 (+2.5h): +5.3M → ~57.4M
+- 17:04 (+3.0h): +13.2M → ~44.2M
+- 18:04 (+4.0h): +17.3M → ~27M
+- 18:30 夜间模式启动时预算 ~25M ✅ 安全
 
-> ✅ **pending 口径已修正**：pending = 仅从未触及的 case（100 - done_ids）。empty patches = 能力问题，不再 retry。
+**恢复计划**：16:04 重启 arm2（预算 ~62.7M < 80%）。16:04-18:30 arm2 跑 2.4h × 6.1 cases/h ≈ 15 cases → arm2 pending 15 → **arm2 可在 18:30 前跑完**。
 
-| arm | done_ids | pending | non_empty | last_success | 状态 |
+### 9×100 run2 进度（14:04 · wake724 · arm2 PAUSED）
+
+| arm | done | pending | non_empty | last_success | 状态 |
 |:--|:--|:--|:--|:--|:--|
-| 0 | 69 | 31 | 33 | 11:04:16 | ⏸ waiting |
-| 1 | 81 | 19 | 42 | 11:05:54 | ⏸ waiting |
-| **2** | **83** | **17** | **50** | **13:46:14** | ▶️ **ACTIVE**（PID=1524662 · 5min=18 success · 17 pending · astropy__astropy-14369 进行中） |
-| 3 | 77 | 23 | 43 | 11:06:06 | ⏸ waiting |
-| 4 | 80 | 20 | 45 | 11:06:50 | ⏸ waiting |
-| 5 | 71 | 29 | 36 | 11:06:18 | ⏸ waiting |
-| 6 | 101 | 0 | 84 | 13:18:49 | ✅ DONE（killed at 101/100，停止 retry） |
-| 7 | 75 | 25 | 40 | 11:05:28 | ⏸ waiting |
-| 8 | 101 | 0 | 86 | 08:09:45 | ✅ DONE |
+| 0 | 69 | 31 | 33 | 11:04 | ⏸ waiting |
+| 1 | 81 | 19 | 42 | 11:05 | ⏸ waiting |
+| **2** | **85** | **15** | **52** | **13:56** | ⏸ **PAUSED**（token 预算 86.8% > 80%, 16:04 恢复） |
+| 3 | 77 | 23 | 43 | 11:06 | ⏸ waiting |
+| 4 | 80 | 20 | 45 | 11:06 | ⏸ waiting |
+| 5 | 71 | 29 | 36 | 11:06 | ⏸ waiting |
+| 6 | 100 | 0 | 83 | 13:18 | ✅ DONE |
+| 7 | 75 | 25 | 40 | 11:05 | ⏸ waiting |
+| 8 | 100 | 0 | 85 | 08:09 | ✅ DONE |
 
-- **total pending = 164 cases**（仅 never-touched，不含 empty-patch retries）
-- **429 = 0**（新 key 独立额度池）
-- **arm2 5min 滑动窗口**：18 成功请求（last=13:46:14）✅ 活跃
-- **ETA（实时吞吐）**：164 cases / 539 cases/天 = **今晚下班窗口跑完**
-  - 白天 13:31→18:30（~5h, 1 arm）：~27 cases → arm2(17) + arm1 部分(10)
-  - 夜间 18:30→09:30（15h, 7 arms）：~485 capacity → 剩余 ~137 cases → **今晚完成**
-- **串行顺序**：arm2(17) → arm1(19) → arm4(20) → arm3(23) → arm7(25) → arm5(29) → arm0(31)
-- **启动下一臂**：`ABLATION_IDS_FILE=<abs>/ablation_set_100.txt bash run/harness/serial_arm_runner.sh <arm_id> run2`
-- **token 采集✅ 双源**：pred JSON[0].usage + gw_proxy per-arm usage log
-- ablation_set_100.txt sha256=a88158d2…09c01ec
-- **is_predicted() 修复**：`run_verified_full.py:327-355` — empty patch 无 error 字段 = ability issue → skip（不 retry）
-- **系统健康**：load 30.5/224✅ · mem avail 778G✅ · top harness CPU=8.9%(opencode)✅ · pretrain torchrun RUNNING✅
+- **total pending = 162 cases**
+- **429 = 0** · **token 采集✅ 双源** · ablation_set_100.txt sha256=a88158d2…09c01ec
+- **串行顺序**：arm2(15) → arm1(19) → arm4(20) → arm3(23) → arm7(25) → arm5(29) → arm0(31)
+- **启动臂**：`ABLATION_IDS_FILE=<abs>/ablation_set_100.txt bash run/harness/serial_arm_runner.sh <arm_id> run2`
+- **系统健康**：load 33.9/224✅ · mem avail 691G✅ · harness CPU max 7.1%✅ · pretrain RUNNING✅
 
-### 🔜 18:30 夜间 7 臂切换计划（用户令 2026-12-07）
+### 🔜 18:30 夜间 7 臂切换计划
 
-- **18:30**：kill gw_proxy 9100-9105 → 用项目级 key 重启（GW_UPSTREAM=http://agi-gateway.cxmt.com/v1）→ 启动 arm0-5 serial_arm_runner · 9106 保持个人 key 继续跑当前臂
+- **18:30**：kill gw_proxy 9100-9105 → 用项目级 key 重启（GW_UPSTREAM=http://agi-gateway.cxmt.com/v1）→ 启动 arm0-5 serial_arm_runner · 9106 保持个人 key
 - **09:30 次日**：kill 项目级 6 臂，只留个人 key 1 臂
-- **429 检测常驻**：项目级 key 白天若 429（同事抢额度）→ 立即停项目级臂、只跑个人 key 1 臂
-- **token 预算监控**：每轮报各 key 5h 窗口已用/剩余，接近 80% 提前停
-- **🚫 key 不入文件**：项目级 key 只存在 gw_proxy 启动命令环境变量中
+- **429 检测常驻** · **token 预算监控**（接近 80% 提前停）· **🚫 key 不入文件**
 
-### 每轮唤醒必检（用户令 2026-12-07 常驻）
+### 每轮唤醒必检
 
-1. 当前活跃臂 PID 是否存活 → 死了则启动串行顺序中下一个臂
-2. 最近 5min 成功请求数（gw_proxy usage log）→ 0=卡死
-3. 本 5h 窗口已用 token → 接近 80M(80%) 则停当前臂等窗口刷新
-4. 进度带 last_success 时间戳
-5. **18:30 前**：准备项目级 key gw_proxy 切换；**09:30 前**：准备停项目级臂
+1. 当前活跃臂 PID 是否存活 → 死了则启动下一个（按 pending 最少优先）
+2. **token 预算**：5h 窗口已用 > 80% → 停当前臂；旧条目滑出后 < 80% → 恢复
+3. 最近 5min 成功请求数 → 0=卡死
+4. **16:04**：恢复 arm2；**18:30**：准备项目级 key gw_proxy 切换
+5. 进度带 last_success 时间戳
 
 > 📦 arm8 run1 eval=58%（金标）· run2 eval=49%（含19 infra missing，补跑后重 eval）
-> 📦 9×100 ablation run1 结果（归档备查）：arm4=60% · arm8=58% · arm0/6=52% · arm5=51% · arm7=50% · arm3=48% · arm1/2=46%
+> 📦 9×100 ablation run1 结果：arm4=60% · arm8=58% · arm0/6=52% · arm5=51% · arm7=50% · arm3=48% · arm1/2=46%
 > 📦 报告 `reports/report_harness_9way_ablation_100_zh.html` · McNemar: arm1/2/3 vs arm8 显著(p<0.05)
-> 📦 run2 token 采集根因修复（wake574-575）：GW_USAGE_LOG 漏设 + globalState.json stale baseUrl → 已修
 
 ## ✅ 9×100 ablation 全部完成 · 报告已出 · wake570 19:25
 
