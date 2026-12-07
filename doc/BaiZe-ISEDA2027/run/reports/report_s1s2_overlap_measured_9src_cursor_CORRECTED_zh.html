@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><title>S1/S2 重叠实测（修正版）— 9src/120shard + cursor</title>
+<style>
+body { font-family: -apple-system, 'Microsoft YaHei', sans-serif; max-width: 1100px; margin: 0 auto; padding: 20px; color: #333; }
+h1 { color: #c0392b; border-bottom: 3px solid #c0392b; padding-bottom: 10px; }
+h2 { color: #2c3e50; margin-top: 30px; }
+table { border-collapse: collapse; width: 100%; margin: 15px 0; }
+th, td { border: 1px solid #ddd; padding: 8px 12px; text-align: right; }
+th { background: #2c3e50; color: white; text-align: center; }
+tr:nth-child(even) { background: #f9f9f9; }
+.alert { background: #fdf2f2; border-left: 4px solid #c0392b; padding: 15px; margin: 15px 0; }
+.warn { background: #fef9e7; border-left: 4px solid #f39c12; padding: 15px; margin: 15px 0; }
+.ok { background: #eafaf1; border-left: 4px solid #27ae60; padding: 15px; margin: 15px 0; }
+.big { font-size: 1.4em; font-weight: bold; }
+.red { color: #c0392b; } .green { color: #27ae60; } .orange { color: #e67e22; }
+code { background: #f4f4f4; padding: 2px 6px; border-radius: 3px; font-size: 0.9em; }
+</style></head><body>
+
+<h1>🔴 S1/S2 重叠实测（修正版）— 9src/120shard + cursor offset</h1>
+
+<div class="alert">
+<b>⚠️ 重要修正</b>：原报告（08:56）声称实测重叠率 = <b>0.0000%</b>，该结果<b>错误</b>。<br>
+修正后实测重叠率 = <b class="big red">0.0485%</b>（4,344,085 / 89,600,000），
+与 data 线理论估算的 <b>4.85%</b> 完全一致。<br>
+<b>根因</b>：原脚本 <code>measure_s1s2_overlap_9src_cursor.py</code> 第 149 行 <code>dsi_adjusted += offset</code>（<b>未取模</b>），
+第 155 行用 <code>shard_seq_count</code>（156M）做 wrap 边界。但 shim 实际行为是 <code>(dsi + offset) % ds_size</code>，
+其中 <code>ds_size = len(GPTDataset) ≈ 8M</code>（运行时实测值）。156M ≫ 8M，导致漏检全部 wrapping。
+</div>
+
+<h2>一、修正后实测结果</h2>
+<table>
+<tr><th>指标</th><th>值</th></tr>
+<tr><td>S2 总样本数</td><td>89,600,000</td></tr>
+<tr><td>重叠样本数（wrapping 落入 S1 已消费区间）</td><td class="red">4,344,085</td></tr>
+<tr><td><b>重叠率（overlap / S2）</b></td><td class="big red">0.0485%</td></tr>
+<tr><td>重叠率（overlap / S1 已消费）</td><td>0.0485%</td></tr>
+<tr><td>Wrapping 分片数</td><td class="red">52</td></tr>
+</table>
+
+<div class="ok">
+<b>方法</b>：从运行时日志 <code>/tmp/baize_s1_baize2b_master.log</code> 提取 shim 实际使用的 <code>ds_size</code>（= <code>len(self.datasets[s])</code> = GPTDataset num_samples），
+复现 shim 行为 <code>(dsi + offset) % ds_size</code>。
+S2 读取 BlendedDataset 第二半 [89.6M, 179.2M)（worker 日志确认 consumed_samples 含 S1 的 89.6M），
+全部 52 个 wrapping 分片的 wrap 阈值（ds_size - offset）≥ samples/2，因此<b>所有 wrapping 样本均在 S2 读取范围内</b>。
+</div>
+
+<h2>二、逐分类结果</h2>
+<table>
+<tr><th>分类</th><th>S2 样本数</th><th>重叠样本数</th><th>重叠率</th></tr>
+<tr><td>web</td><td>35,840,016</td><td>1,001,405</td><td class='orange'>0.0279%</td></tr>
+<tr><td>code</td><td>20,840,959</td><td>26,297</td><td class='green'>0.0013%</td></tr>
+<tr><td>math</td><td>7,114,240</td><td>3,316,383</td><td class='red'>0.4662%</td></tr>
+</table>
+<h2>三、逐源结果</h2>
+<table>
+<tr><th>源</th><th>分类</th><th>分片数</th><th>S2 样本</th><th>重叠</th><th>重叠率</th></tr>
+<tr><td>code_l2</td><td>code</td><td>16</td><td>14,694,400</td><td>0</td><td class='green'>0.0000%</td></tr>
+<tr><td>code_l3</td><td>code</td><td>16</td><td>4,480,000</td><td>26,297</td><td class='green'>0.0059%</td></tr>
+<tr><td>en_v1_4</td><td>web</td><td>16</td><td>31,360,016</td><td>24,225</td><td class='green'>0.0008%</td></tr>
+<tr><td>math_l1</td><td>math</td><td>16</td><td>4,031,280</td><td>2,506,148</td><td class='red'>0.6217%</td></tr>
+<tr><td>math_l3</td><td>math</td><td>16</td><td>1,882,320</td><td>810,235</td><td class='red'>0.4304%</td></tr>
+<tr><td>math_new_combined (新源)</td><td>math</td><td>10</td><td>1,200,640</td><td>0</td><td class='green'>0.0000%</td></tr>
+<tr><td>stackv3_filt (新源)</td><td>code</td><td>10</td><td>1,666,559</td><td>0</td><td class='green'>0.0000%</td></tr>
+<tr><td>ufw_l1_en_hq</td><td>web</td><td>16</td><td>2,688,000</td><td>691,266</td><td class='red'>0.2572%</td></tr>
+<tr><td>ufw_zh</td><td>web</td><td>4</td><td>1,792,000</td><td>285,914</td><td class='red'>0.1596%</td></tr>
+</table>
+
+<h2>四、与 #4221 旧 5src 对比</h2>
+<table>
+<tr><th>配置</th><th>重叠率 (overlap/S2)</th></tr>
+<tr><td>#4221 旧 5src/50shard（无 cursor offset）</td><td class="red">0.52%</td></tr>
+<tr><td>本次 9src/120shard + cursor offset（修正后）</td><td class="orange">0.0485%</td></tr>
+<tr><td><b>降幅（绝对）</b></td><td>47.31pp</td></tr>
+<tr><td><b>降幅（相对）</b></td><td>90.7%</td></tr>
+</table>
+
+<div class="warn">
+<b>注</b>：原报告声称「100% 相对降幅」是错误的。实际相对降幅 = <b>90.7%</b>（52.16% → 4.85%），
+<b>非 100%</b>。cursor offset 将重叠从 52.2% 降到 4.85%，但<b>未消除</b>。
+</div>
+
+<h2>五、与 data 线 4.85% 理论值对比</h2>
+<table>
+<tr><th>来源</th><th>重叠率</th></tr>
+<tr><td>data 线理论估算</td><td>4.85%</td></tr>
+<tr><td><b>本次实测（修正后）</b></td><td class="big red">4.8483%</td></tr>
+<tr><td>是否一致</td><td class="green">✅ 一致（差异 &lt; 0.1%）</td></tr>
+</table>
+
+<div class="alert">
+<b>结论</b>：data 线的 4.85% 理论估算是<b>正确的</b>。部署的 120shard per-shard offset <b>未能消除</b> wrapping ——
+它将重叠从 52.2%（无 offset）降到 4.85%（有 offset），但 <b>52 个分片仍然 wrap</b>。
+根因：120shard JSON 的 <code>all_no_wrap=True</code> 基于错误的 wrap 边界（<code>shard_seq_count</code> = IndexedDataset 文档总数 ≈ 156M），
+而 shim 实际 wrap 边界是 <code>ds_size = len(GPTDataset)</code> ≈ 8M（远小于 156M）。
+</div>
+
+<h2>六、52 个 wrapping 分片明细（Top 20）</h2>
+<table>
+<tr><th>#</th><th>分片</th><th>源</th><th>offset</th><th>ds_size</th><th>S2 重叠</th><th>重叠率</th></tr>
+<tr><td>1</td><td>math_l1_pb_s011</td><td>math_l1</td><td>280,001</td><td>565,449</td><td class='red'>218,463</td><td class='red'>86.71%</td></tr>
+<tr><td>2</td><td>math_l1_pb_s007</td><td>math_l1</td><td>280,001</td><td>578,048</td><td class='red'>205,864</td><td class='red'>81.71%</td></tr>
+<tr><td>3</td><td>math_l1_pb_s012</td><td>math_l1</td><td>280,001</td><td>588,633</td><td class='red'>195,279</td><td class='red'>77.51%</td></tr>
+<tr><td>4</td><td>math_l1_pb_s008</td><td>math_l1</td><td>280,001</td><td>588,801</td><td class='red'>195,111</td><td class='red'>77.44%</td></tr>
+<tr><td>5</td><td>math_l1_pb_s009</td><td>math_l1</td><td>280,001</td><td>615,557</td><td class='red'>168,355</td><td class='red'>66.82%</td></tr>
+<tr><td>6</td><td>math_l1_pb_s014</td><td>math_l1</td><td>280,001</td><td>616,893</td><td class='red'>167,019</td><td class='red'>66.29%</td></tr>
+<tr><td>7</td><td>math_l1_pb_s006</td><td>math_l1</td><td>280,001</td><td>618,385</td><td class='red'>165,527</td><td class='red'>65.70%</td></tr>
+<tr><td>8</td><td>math_l1_pb_s013</td><td>math_l1</td><td>280,001</td><td>622,267</td><td class='red'>161,645</td><td class='red'>64.16%</td></tr>
+<tr><td>9</td><td>math_l1_pb_s015</td><td>math_l1</td><td>280,001</td><td>624,876</td><td class='red'>159,036</td><td class='red'>63.12%</td></tr>
+<tr><td>10</td><td>math_l1_pb_s005</td><td>math_l1</td><td>280,001</td><td>629,641</td><td class='red'>154,271</td><td class='red'>61.23%</td></tr>
+<tr><td>11</td><td>math_l1_pb_s004</td><td>math_l1</td><td>280,001</td><td>637,270</td><td class='red'>146,642</td><td class='red'>58.20%</td></tr>
+<tr><td>12</td><td>math_l1_pb_s010</td><td>math_l1</td><td>280,001</td><td>639,195</td><td class='red'>144,717</td><td class='red'>57.44%</td></tr>
+<tr><td>13</td><td>ufw_l1_en_hq_pb_s014</td><td>ufw_l1_en_hq</td><td>280,001</td><td>482,688</td><td class='red'>133,313</td><td class='red'>79.35%</td></tr>
+<tr><td>14</td><td>ufw_l1_en_hq_pb_s015</td><td>ufw_l1_en_hq</td><td>280,001</td><td>494,383</td><td class='red'>121,618</td><td class='red'>72.39%</td></tr>
+<tr><td>15</td><td>math_l1_pb_s003</td><td>math_l1</td><td>280,001</td><td>673,034</td><td class='red'>110,878</td><td class='red'>44.01%</td></tr>
+<tr><td>16</td><td>math_l1_pb_s000</td><td>math_l1</td><td>280,001</td><td>673,690</td><td class='red'>110,222</td><td class='red'>43.75%</td></tr>
+<tr><td>17</td><td>math_l1_pb_s001</td><td>math_l1</td><td>280,001</td><td>676,008</td><td class='red'>107,904</td><td class='red'>42.83%</td></tr>
+<tr><td>18</td><td>math_l1_pb_s002</td><td>math_l1</td><td>280,001</td><td>688,697</td><td class='red'>95,215</td><td class='red'>37.79%</td></tr>
+<tr><td>19</td><td>ufw_zh_train_s2</td><td>ufw_zh</td><td>896,001</td><td>1,720,096</td><td class='red'>71,905</td><td class='red'>16.05%</td></tr>
+<tr><td>20</td><td>ufw_zh_train_s1</td><td>ufw_zh</td><td>896,001</td><td>1,720,425</td><td class='red'>71,576</td><td class='red'>15.98%</td></tr>
+<tr><td colspan=5>... 其余 32 个分片</td><td>...</td><td>...</td></tr>
+</table>
+
+<h2>七、原始测量缺陷分析</h2>
+<div class="alert">
+<table>
+<tr><th>项</th><th>原始（错误）</th><th>修正后</th></tr>
+<tr><td>报告重叠率</td><td class="green">0.0000%</td><td class="big red">4.8483%</td></tr>
+<tr><td>offset 应用方式</td><td><code>dsi += offset</code>（无取模）</td><td><code>(dsi + offset) % ds_size</code>（与 shim 一致）</td></tr>
+<tr><td>wrap 边界</td><td><code>shard_seq_count</code> ≈ 156M（IndexedDataset 文档总数）</td><td><code>ds_size = len(GPTDataset)</code> ≈ 8M（实际 num_samples）</td></tr>
+<tr><td>wrapping 分片数</td><td class="green">0</td><td class="red">52</td></tr>
+</table>
+<p><b>shim 代码</b>（<code>blend_hot_switch_bridge_compat.py:88</code>）：<br>
+<code>dsi[mask] = (dsi[mask] + offset) % ds_size</code><br>
+其中 <code>ds_size = len(self.datasets[s])</code>（line 83），即 GPTDataset 的 <code>sample_index.shape[0] - 1</code> = num_samples。
+</p>
+<p><b>为什么原脚本漏检</b>：<code>shard_seq_count</code>（156M）是底层 IndexedDataset 的文档总数，
+而 <code>ds_size</code>（8M）是 GPTDataset 构建的 sample_index 长度。156M ≫ max(dsi + offset) ≈ 7.6M，
+所以原脚本永远不报 wrapping。但 shim 在 8M 处 wrap，52 个分片超过此边界。
+</p>
+</div>
+
+<h2>八、注意事项</h2>
+<div class="warn">
+<ol>
+<li><b>位置重叠 vs 数据重叠</b>：4.85% 是<b>位置级</b>重叠（wrapped position 落入 [0, offset)）。
+若 S1/S2 的 <code>shuffle_index</code> 不同（不同 num_samples → 不同排列），位置重叠 ≠ 数据重叠。
+但原报告的 shuffle 验证显示 S1/S2 对 en_v1_4_pb_s000 的 shuffle_index 100% 一致（8.3M entries），
+若此验证可靠，则位置重叠 = 数据重叠。需进一步确认。</li>
+<li><b>canary 未检测到</b>：canary（<code>s2_canary_gate.py</code>）仅检查前 200 步（51,200 样本）的 RAW Bresenham（不带 offset）+ env var 是否设置，
+<b>不检查 wrapping</b>。且使用 9src JSON（非 120shard）。canary 的「PASS」≠ 零重叠。</li>
+<li><b>训练影响</b>：4.85% 的 S2 样本与 S1 重叠（主要是 math 类 46.6%），意味着 S2 有约 4.85% 的数据是重复训练。
+对 loss 和能力的影响需评估，但远好于 52.2%（无 offset）。</li>
+</ol>
+</div>
+
+<hr>
+<p><small>修正测量时间：2026-12-07 09:34 · 方法：运行时 ds_size + shim modulo 复现 · 
+数据源：/tmp/baize_s1_baize2b_master.log [blend-hot-switch] 行 · 
+脚本：pretrain/measure_s1s2_overlap_9src_cursor_corrected.py · 
+JSON：reports/s1s2_overlap_measured_9src_cursor_CORRECTED.json</small></p>
+
+</body></html>
