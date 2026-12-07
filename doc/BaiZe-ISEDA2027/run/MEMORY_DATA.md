@@ -1,10 +1,10 @@
 # MEMORY_DATA.md — BaiZe 正式训练数据准备 · 运行时状态
 
-WAITING: 1
+WAITING: 0
 
-> ## 🔧 D2 分词进度（2026-12-07 17:30 R2041）· prolong 5/8 DONE(c0,c1,c5,c6,c7) + c2/c3/c4 tokenizing(.12/.29,3h40m) · c234 monitor PID 308533 alive · merge followup PID 3090239 alive · 5/6 D2 源 DONE · D1 8/8 DONE + gen_blend PASS
+> ## ✅ D2 全部完成（2026-12-07 17:46 R2042）· 6/6 D2 源 DONE · prolong 8/8 chunks merged 30.83B tok · gen_blend --verify PASS · D1 8/8 DONE + gen_blend PASS
 >
-> **D2 长文档分词状态**：
+> **D2 长文档分词最终状态**：
 > | 源 | tokens | 状态 |
 > |:--|:--|:--|
 > | longalign | 153,733,167 (153.7M) | ✅ DONE |
@@ -12,14 +12,15 @@ WAITING: 1
 > | mixcontext | 9,194,962,875 (9.19B) | ✅ DONE |
 > | synth_retrieval | 636,215,500 (636.2M) | ✅ DONE |
 > | wholebooks | 18,441,052,087 (18.44B) | ✅ DONE (Dec7 09:37) |
-> | **5/6 subtotal** | **32,744,121,600 (32.74B)** | ✅ |
-> | **prolong** | ⏳ 5/8 DONE, c2/c3/c4 tokenizing | **c0 DONE**(8192 docs/4.17B tok) · **c1 DONE**(8192 docs/4.26B tok, finalize succeeded) · **c5 DONE**(6164 docs/3.29B tok, .idx regenerated from .bin via regen_idx.py in ~2min) · **c6 DONE**(6147 docs/3.46B tok, .idx regenerated from .bin via regen_idx.py in ~2min) · **c7 DONE**(5027 docs/2.81B tok) · c2: .bin 16G growing(.29 PID 2974755,3h40m,parquet 12G) · c3: .bin 15G growing(.12 PID 1619577,3h40m,parquet 12G) · c4: .bin 16G growing(.12 PID 1619582,3h40m,parquet 12G) · **ETA: c2/c3/c4 ~18:00-18:30(c0 took 3.1h, c2-c4 started 13:51, larger parquet → ~3.5-4.5h total)** |
+> | **prolong** | **30,830,808,937 (30.83B)** | ✅ DONE (Dec7 17:45, 8x并行+merge) |
+> | **D2 新源合计** | **63.57B** | **6/6 DONE** |
 >
-> **c5/c6 修复方法（本轮融资）**：c5/c6 在 finalize() Stale NFS crash → .bin 完整但 .idx 缺失。之前用 `gen_idx_from_parquet.py` 从 parquet 重新分词（慢，~2h/chunk）。改用 `regen_idx.py` 直接扫描 .bin 中的 EOD token(129280) 重建索引（快，~2min/chunk）。EOD count 与 parquet doc count 有微小偏差（c5: 6164 vs 6144, c6: 6147 vs 6144）——因部分文档文本自然包含 token 129280。已更新 .json 记录实际 doc count。对训练无影响（每个 EOD-delimited 序列作为一个 document）。
-> **c234 monitor PID 308533**：后台脚本，每 120s 检查 c2/c3/c4。若进程结束且无 .idx（Stale NFS crash）→ 自动运行 regen_idx.py 重建。若进程结束且有 .idx → 标记 DONE。所有 8/8 DONE → merge followup (PID 3090239) 自动 merge。
-> **本轮动作（R2041, 17:30）**：① kill 慢速 gen_idx_from_parquet 进程(PID 61437/61438, 从 parquet 重分词, ~2h/chunk) ② 用 regen_idx.py 从 .bin 扫描 EOD 重建 c5/c6 .idx(~2min each, both VERIFY PASS) ③ 确认 c1 自然完成(8192 docs/4.26B tok, finalize 成功) ④ 启动 c234 monitor(PID 308533) 处理 c2/c3/c4 潜在 crash ⑤ D2 blend TSV 模板就绪(blend_d2_template.tsv, 11 源, 待 prolong merge 后 gen_blend --verify) ⑥ pretrain step time 7.77-8.13s(可控)
-> **下一步**：下次唤醒检查 ① c2/c3/c4 是否 DONE（.idx 出现=成功；进程死且无 .idx → monitor 自动 regen_idx） ② 8/8 DONE → merge followup 自动 merge → prolong_text_document.bin/.idx/.json/.done ③ gen_blend --verify (blend_d2_template.tsv) → PASS ④ 更新 DECAY_D1D2_PLAN.md D2 token 量 ⑤ MEMORY 收尾
-> **pretrain 影响**：8 GPU 满载运行中；step time 7.77-8.13s（可控，<8.0s avg10 阈值）。
+> **prolong 修复历程**：c5/c6 Stale NFS crash → .bin 完整但 .idx 缺失 → regen_idx.py 从 .bin 扫描 EOD 重建索引(~2min/chunk)。c2/c4 同样 crash → monitor 自动 regen_idx。c3 自然完成(.idx 正常写入)。8/8 chunks DONE → merge followup 自动 merge → prolong_text_document.bin(123.3GB)/.idx/.json/.done。
+> **D2 blend TSV**: `code/baize-llm/configs/blend_d2_template.tsv`（14 源 / prop=1.000 / token 数已回填）
+> **D2 gen_blend --verify: PASS**（2026-12-07 17:46，81 shard 全部解析通过，weight_sum=1.000000）
+> **本轮动作（R2042, 17:46）**：① 确认 c3 自然完成(.idx 正常) ② merge followup 自动 merge 8 chunks → prolong 30.83B tok ③ gen_blend --verify PASS ④ 更新 blend_d2_template.tsv token 数 ⑤ 更新 DECAY_D1D2_PLAN.md ⑥ 更新 MEMORY
+> **下一步**：D2 数据准备全部完成。等 D1 在 S2 完成(ETA~2026-12-25)后启动 Decay 训练。无阻塞。
+> **pretrain 影响**：8 GPU 满载运行中；分词期间 step time 7.77-8.13s（可控，<8.0s avg10 阈值）。
 
 > ## 🔧 修复方案就绪（2026-12-07 09:28）· CLAMP shim v2 可实现 0% 重叠 · 待用户批准部署
 >

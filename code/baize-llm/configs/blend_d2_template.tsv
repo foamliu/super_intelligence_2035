@@ -1,10 +1,10 @@
-# D2 配比模板（2026-12-06 data 预研 · token 数待 prolong+wholebooks 完成后回填）
+# D2 配比模板（2026-12-07 data · 全部 token 数已回填 · gen_blend --verify PASS）
 # 列：key <TAB> tokenized 子目录（绝对路径） <TAB> prop <TAB> 预估 epoch
 # prop 之和 = 1.000；类别校验：long_doc=0.45, synth_retrieval=0.20, d1_retention=0.20, short_pt=0.10, long_instr=0.05
 #
-# 📊 2026-12-06 进度：
-#   D2 分词 4/6 DONE：longalign(153.7M tok) · nextlong(4.32B tok) · synth_retrieval(636.2M tok) · mixcontext(9.19B tok)
-#   D2 分词 2/6 RUNNING：prolong(.bin=22.7G/~109G est, ~5.68B/~27.25B tok, ETA~14h) · wholebooks(.bin=23.0G/~73G est, ~5.76B/~18.25B tok, ETA~8.5h)
+# 📊 2026-12-07 进度：
+#   D2 分词 6/6 DONE：longalign(153.7M) · nextlong(4.32B) · synth_retrieval(636.2M) · mixcontext(9.19B) · wholebooks(18.44B) · prolong(30.83B)
+#   D2 新源总 token = 63.57B tok
 #   D1 数据全就绪：8/8 新源 + 5 旧源 pre-blend DONE
 #   污染检查：D1 8/8 源 0 命中 ✅
 #
@@ -17,11 +17,9 @@
 # ═══════════════════════════════════════════════════════════
 # 长文档 (0.45) — 按预估 token 数比例分配
 # ═══════════════════════════════════════════════════════════
-# prolong: ~27.25B tok (est) → prop 0.208 → epoch ≈ 0.29
-# TODO(pending tokenization): token 数待 .done 后回填
+# prolong: 30.83B tok → prop 0.208 → epoch ≈ 0.25
 prolong_longdoc	/nas_user/app.e0031982/datasets/baize-data/tokenized/d2_sources/prolong	0.208	0
-# wholebooks: ~18.25B tok (est) → prop 0.139 → epoch ≈ 0.29
-# TODO(pending tokenization): token 数待 .done 后回填
+# wholebooks: 18.44B tok → prop 0.139 → epoch ≈ 0.28
 wholebooks_longdoc	/nas_user/app.e0031982/datasets/baize-data/tokenized/d2_sources/wholebooks	0.139	0
 # mixcontext: 9.19B tok → prop 0.070 → epoch ≈ 0.29
 mixcontext_longdoc	/nas_user/app.e0031982/datasets/baize-data/tokenized/d2_sources/mixcontext	0.070	0
