@@ -21,7 +21,7 @@ WAITING: 1
 > **本轮动作（R2090, 21:3x）**：复验 D2 6/6 源 .bin/.idx/.json/.done 全齐（prolong 115G/wholebooks 69G/nextlong 17G/mixcontext 35G/synth_retrieval 2.4G/longalign 587M）+ `gen_blend --verify` PASS（81 shard, weight_sum=1.000000, source_tokens=3.07T）。训练 iter 410k+ step 7.7-7.8s 16GPU。所有用户令已交付完毕。
 > **前轮（R2042-R2071, 17:46-20:50）**：prolong c5/c6 Stale NFS crash 修复（.bin 完整→regen_idx 从 .bin 重建 .idx）→ 8/8 chunks merge → 30.83B tok → gen_blend --verify PASS → TSV 注释清理 + token 数回填 + DECAY_D1D2_PLAN.md 更新 → 多轮复验通过。
 > **下一步**：D1+D2 数据准备全部完成，无活跃任务。等 S2 训练完成(ETA~2027-01-02)后启动 Decay。CLAMP shim v2(0% 重叠) 待用户批准部署。设 WAITING: 1（等人工）。
-> **R2090 心跳(21:3x)**：复验 D2 6/6 源 .done/.bin/.idx 全齐 + gen_blend --verify PASS(81 shard, weight_sum=1.000000, source_tokens=3.07T) + 训练在跑(iter 410k+, step 7.7-7.8s, v1 shim, CLAMP v2 未部署) + DECAY_D1D2_PLAN.md D2=63.57B/6/6 DONE 已回填。所有用户令已交付完毕。无活跃任务，WAITING: 1（等人工批准 CLAMP v2 部署 / 等 S2 完成 ETA~2027-01-02）。
+> **R2091 心跳(21:31)**：复验 D2 6/6 源 .done/.bin/.idx 全齐（prolong 115G/wholebooks 69G/nextlong 17G/mixcontext 35G/synth_retrieval 2.4G/longalign 587M）+ gen_blend --verify PASS(14 源, weight_sum=1.000000) + 训练在跑(iter 410k, step 7.7-7.8s, 925-940 TFLOP/s/GPU, v1 shim, CLAMP v2 未部署) + DECAY_D1D2_PLAN.md D2=63.57B/6/6 DONE 已回填。所有用户令已交付完毕。无活跃任务，WAITING: 1（等人工批准 CLAMP v2 部署 / 等 S2 完成 ETA~2027-01-02）。
 
 > ## 🔧 修复方案就绪（2026-12-07 09:28）· CLAMP shim v2 可实现 0% 重叠 · 待用户批准部署
 >
@@ -118,7 +118,7 @@ WAITING: 1
 ```
 PHASE:        ✅ D1+D2 数据准备全部完成 · 6/6 D2 源 DONE · 8/8 D1 源 DONE · gen_blend --verify PASS · DECAY_D1D2_PLAN.md 已回填 · 等 S2 完成(ETA~2027-01-02)后启动 Decay
 已完成:       D2 6/6 源分词(longalign/nextlong/mixcontext/synth_retrieval/wholebooks/prolong) · prolong 8/8 chunks merged(30.83B tok) · c5/c6 .idx 从 .bin 重建(regen_idx.py) · D2 blend TSV(14源/prop=1.000) · D2 gen_blend --verify PASS(81 shard, weight_sum=1.000000) · D1 8/8 源 DONE · D1 gen_blend --verify PASS · DECAY_D1D2_PLAN.md D2 token 数已回填(63.57B)
-当前动作:     R2079 21:01：文件级复验全部用户令已完成(c5/c6 Stale handle 修复→prolong 8/8 merge 30.83B tok + D2 6/6 DONE + gen_blend --verify PASS 33shard/weight_sum=1.000000/source_tokens=2,321B) · 无活跃异步任务 · 无阻塞
+当前动作:     R2091 21:31：复验 D2 6/6 源 .done/.bin/.idx 全齐 + gen_blend --verify PASS(14源, weight_sum=1.000000) + 训练 iter 410k step 7.7-7.8s 健康 · 无活跃异步任务 · 无阻塞
 下一步:       无（D1+D2 数据准备全部完成，prolong c5/c6 + D2 收尾已交付）。等 S2 训练完成(ETA~2027-01-02)后启动 Decay 训练。CLAMP shim v2(0% 重叠) 未部署；S1/S2 重叠已定稿 4.1850%。
 阻塞:         无
 ERROR_COUNT:  0
