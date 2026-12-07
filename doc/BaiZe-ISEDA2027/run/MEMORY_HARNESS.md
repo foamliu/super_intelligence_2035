@@ -2,7 +2,7 @@
 
 WAITING: 0
 
-## 🔴 9×100 run2 · 1-arm 串行模式 · wake710 11:54
+## 🔴 9×100 run2 · 1-arm 串行模式 · wake711 11:58
 
 ### ✅ 用户令 2026-12-07 10:3x · 切个人 token plan + 修 429 + 降并发到 1 臂 · 已执行
 
@@ -11,16 +11,16 @@ WAITING: 0
 3. **降并发到 1 臂** ✅：仅保留 arm6 串行跑
 4. **ETA 改实时吞吐** ✅ · **进度带时间戳** ✅
 
-### Token 预算（11:54 实测 · 5h rolling window · 个人 key）
+### Token 预算（11:58 实测 · 5h rolling window · 个人 key）
 
 | 项 | 值 |
 |:--|:--|
 | 预算 | 100M tok / 5h 滚动窗口（个人 key 独立额度池） |
-| arm6 5h 用量 | **9.52M (9.5%)** / 181 reqs · last=11:53:56 |
-| 窗口剩余 | 90.48M (90.5%) ✅ 远未到 80% |
+| arm6 5h 用量 | **11.38M (11.4%)** / 200 reqs · last=11:56:55 |
+| 窗口剩余 | 88.62M (88.6%) ✅ 远未到 80% |
 | 接近 80% 即停当前臂等窗口刷新 | 80M tok |
 
-### 9×100 run2 进度（11:54 · wake710 · 1-arm 串行 · arm6 活跃）
+### 9×100 run2 进度（11:58 · wake711 · 1-arm 串行 · arm6 活跃）
 
 | arm | done/100 | remaining | last_success | 状态 |
 |:--|:--|:--|:--|:--|
@@ -30,20 +30,20 @@ WAITING: 0
 | 3 | 77 | 23 | 11:06:06 | ⏸ killed(串行待启) |
 | 4 | 80 | 20 | 11:06:50 | ⏸ killed(串行待启) |
 | 5 | 71 | 29 | 11:06:18 | ⏸ killed(串行待启) |
-| **6** | **90** | **10** | **11:53:56** | ▶️ **ACTIVE**（PID=2923316 · 10 reqs in 5min ✅ NOT stuck） |
+| **6** | **91** | **9** | **11:56:55** | ▶️ **ACTIVE**（PID=152953 predict / 3420577 bun-agent · 16 reqs in 5min ✅ NOT stuck） |
 | 7 | 75 | 25 | 11:05:28 | ⏸ killed(串行待启) |
 | 8 | 101 | 0 | 08:09:45 | ✅ DONE |
 
-- **合计 arms0-7=625/800(78.1%)** · arm8=DONE · total=726/900(80.7%)
+- **合计 arms0-7=626/800(78.3%)** · arm8=DONE · total=727/900(80.8%)
 - **429 = 0**（新 key 独立额度池 · arm6 gw_proxy log grep 429 = 0）
-- **arm6 5min 滑动窗口**：10 成功请求 · last_success=11:53:56 · ✅ **正常推进**
-- **实时吞吐**（arm6 only · last 1h ≈ 15 cases）：~15 cases/h
-- **ETA**（实时）：175 remaining · arm6剩10(~40min→~12:34完成) → 串行arm2(18)+arm1(19)+arm4(20)+arm3(23)+arm7(25)+arm5(29)+arm0(31)=165 cases · 白天1臂(剩~5.9h到18:30)可跑~89 cases → 余~76 cases；今晚18:30切7臂(项目key 6臂+个人key 1臂) → 夜间~4h可跑完剩余76 → **预计今晚~22:30完成**
-- **串行顺序**（按 remaining 升序）：arm6(10) → arm2(18) → arm1(19) → arm4(20) → arm3(23) → arm7(25) → arm5(29) → arm0(31)
+- **arm6 5min 滑动窗口**：16 成功请求 · last_success=11:56:55 · ✅ **正常推进**
+- **实时吞吐**（arm6 only · last 10min ≈ 30 reqs / 2.12M tok）：~15 cases/h
+- **ETA**（实时）：174 remaining · arm6剩9(~36min→~12:34完成) → 串行arm2(18)+arm1(19)+arm4(20)+arm3(23)+arm7(25)+arm5(29)+arm0(31)=165 cases · 白天1臂(剩~5.5h到18:30)可跑~82 cases → 余~83 cases；今晚18:30切7臂(项目key 6臂+个人key 1臂) → 夜间~4.5h可跑完剩余83 → **预计今晚~23:00完成**
+- **串行顺序**（按 remaining 升序）：arm6(9) → arm2(18) → arm1(19) → arm4(20) → arm3(23) → arm7(25) → arm5(29) → arm0(31)
 - **启动下一臂**：`ABLATION_IDS_FILE=<abs>/ablation_set_100.txt bash run/harness/serial_arm_runner.sh <arm_id> run2`
 - **token 采集✅ 双源**：pred JSON[0].usage + gw_proxy per-arm usage log
 - ablation_set_100.txt sha256=a88158d2…09c01ec
-- **系统健康**：load 28/224✅ · mem avail 875G✅ · arm6 predict CPU=0.2%/RSS=15MB✅ · 无 CPU/mem 失控
+- **系统健康**：load 34/224✅ · mem avail 811G✅ · arm6 predict CPU=0.0%/RSS=30MB✅ · bun-agent CPU=47%/RSS=215MB✅ · 无 CPU/mem 失控
 
 ### 每轮唤醒必检（用户令 2026-12-07 常驻）
 
