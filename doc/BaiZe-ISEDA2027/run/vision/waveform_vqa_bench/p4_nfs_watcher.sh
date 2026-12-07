@@ -46,6 +46,11 @@ while true; do
   P4AUG_EXIT=$?
   echo "[watcher] $(date) P4-aug exit=$P4AUG_EXIT" >> "$LOG"
 
-  echo "[watcher] $(date) All P4 done. Exiting." >> "$LOG"
+  echo "[watcher] $(date) Launching P5 code-augmented..." >> "$LOG"
+  bash p5_auto_launch.sh 30009 3 "$GPU" >> "$LOG" 2>&1
+  P5_EXIT=$?
+  echo "[watcher] $(date) P5 exit=$P5_EXIT" >> "$LOG"
+
+  echo "[watcher] $(date) All P4+P5 done. Exiting." >> "$LOG"
   exit 0
 done
