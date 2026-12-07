@@ -2,24 +2,24 @@
 
 WAITING: 0
 
-## 🔴 9×100 run2 · arm2 RUNNING（94/100 · token 43.6% < 80% ✅ · 5min=67req 非卡死 · last API 17:14:15） · wake743 17:14 · 上班时段 1 臂串行 · killed duplicate runner + restarted watchers
+## 🔴 9×100 run2 · arm2 RUNNING（95/100 · token 39.1% < 80% ✅ · 5min=14req 非卡死 · last API 17:20:26） · wake744 17:23 · 上班时段 1 臂串行 · all watchers alive
 
-### Token 预算（17:14 实测 · 5h rolling window · personal key port9106→arm6.jsonl）
+### Token 预算（17:23 实测 · 5h rolling window · personal key port9106→arm6.jsonl）
 
 | 项 | 值 |
 |:--|:--|
 | 预算 | 100M tok / 5h 滚动窗口（个人 key 11_） |
-| 5h 已用 | **43.6M (43.6%)** ✅ < 80%（797 req，旧高用量条目持续滚出窗口） |
-| 最近 API 调用 | 17:14:15（arm2·sympy__sympy-12096 执行中，run_single PID=505817 · bun PID=505822） |
-| 5min 滑动窗口 | **67 成功请求** ✅ 非卡死（>0；17:09-17:14 密集调用中） |
+| 5h 已用 | **39.1M (39.1%)** ✅ < 80%（755 req，旧高用量条目持续滚出窗口） |
+| 最近 API 调用 | 17:20:26（arm2·sympy__sympy-12419 执行中，run_single PID=768311 · bun PID=768635） |
+| 5min 滑动窗口 | **14 成功请求** ✅ 非卡死（>0；17:18-17:23 调用中） |
 
-### 9×100 run2 进度（17:14 · wake743 · prediction 文件实测）
+### 9×100 run2 进度（17:23 · wake744 · prediction 文件实测）
 
 | arm | done/100 | pending | last_pred_mtime | 状态 |
 |:--|:--|:--|:--|:--|
 | 0 | 69 | 31 | 11:04 | ⏸ idle |
 | 1 | 81 | 19 | 11:05 | ⏸ idle |
-| **2** | **94** | **6** | **17:14** | 🟢 **RUNNING** PID=200585（sympy__sympy-12096 · run_single PID=505817 · bun PID=505822 · 活跃） |
+| **2** | **95** | **5** | **17:16** | 🟢 **RUNNING** PID=200585（sympy__sympy-12419 · run_single PID=768311 · bun PID=768635 · 活跃） |
 | 3 | 77 | 23 | 11:06 | ⏸ idle |
 | 4 | 80 | 20 | 11:06 | ⏸ idle |
 | 5 | 71 | 29 | 11:06 | ⏸ idle |
@@ -27,23 +27,22 @@ WAITING: 0
 | 7 | 75 | 25 | 11:05 | ⏸ idle |
 | 8 | 101 | 0 | 08:09 | ✅ DONE |
 
-- **total pending = 153 cases** · **429 = 0**（arm6.log grep 429 = 0）· sha256=a88158d2…09c01ec
-- **5min 滑动窗口**：personal(9106) 67 成功请求 ✅ 非卡死；其余臂 idle（预期，白天 1 臂串行）
-- **串行顺序**：arm2(6) → arm1(19) → arm4(20) → arm3(23) → arm7(25) → arm5(29) → arm0(31)
-- **watchers**：nightmode PID=608850 (etime 00:02, RESTARTED) alive · chain PID=595760 (etime 00:02, RESTARTED + detection bug FIXED) alive
+- **total pending = 152 cases** · **429 = 0** · sha256=a88158d2…09c01ec
+- **5min 滑动窗口**：personal(9106) 14 成功请求 ✅ 非卡死；其余臂 idle（预期，白天 1 臂串行）
+- **串行顺序**：arm2(5) → arm1(19) → arm4(20) → arm3(23) → arm7(25) → arm5(29) → arm0(31)
+- **watchers**：nightmode PID=608850 alive · chain PID=595760 alive · start_nightmode_at_1830 PID=1682698 alive
 - **gw_proxy**：9106(personal,UP,LISTEN pid=2773387) · 9107/9108(personal,UP idle) · 9100-9105 DOWN（白天停项目级，18:30 由 nightmode 启动）
-- **ETA（实时吞吐）**：arm2 剩 6 cases · 白天 1 臂近期 ~8 cases/h → ~18:00 完成 · 18:30 后 7 臂 ~32 cases/h → 剩余 147 cases ≈ 4.6h → **~23:00 跑完**
-- **CPU/内存自检**：max pcpu=7.2%（bun）· load 29.9/224 ✅ · 无失控进程
+- **ETA（实时吞吐）**：arm2 剩 5 cases · 白天 1 臂近期 ~6 cases/h → ~18:10 完成 · 18:30 后 7 臂 ~32 cases/h → 剩余 147 cases ≈ 4.6h → **~23:00 跑完**
+- **CPU/内存自检**：max pcpu=9.1%（opencode自身）· bun 3.2% · load 29.1/224 ✅ · 无失控进程
 
-### wake743 本轮动作（17:14）
+### wake744 本轮动作（17:23）
 
-- **🔴 发现并修复重复 runner**：arm2 有两个 run_verified_full.py predict 同时跑（PID 200585 etime 5h15m + PID 3749515 etime 1h12m），都在 port 9106 上跑同一 ablation_set_100，双倍烧 token。根因：chain_personal_arm.sh 的 pgrep 模式 `predictions_ablate_.*_run2` 只匹配 run_single 子进程，case 切换间隙误判无 runner → 启动重复。已 kill 3749515+其子 283010（重复者），保留 200585（原始，已进展到 sympy-12096）。**修复 chain pgrep 模式** → `run_verified_full.py predict`（匹配 runner 主进程，无间隙）。重启 chain PID=595760。
-- **🔴 nightmode watcher 已死重启**：原 PID 1196425 已不存在 → 重启 PID=608850（18:30 自动 night start / 09:30 day stop）
-- **arm2 确认活跃**：PID 200585 · 当前 case sympy__sympy-12096（run_single PID=505817）· 94/100 done
-- **5min 盲区检测**：17:14 查得 5min 窗口=67 成功请求，last API=17:14:15 → ✅ 非卡死
-- **token 43.6% ✅**：5h 窗口 43.6M/100M（797 req），无超限风险
-- **429 检测**：arm6.log grep 429 = 0 ✅
-- **CPU/内存**：max pcpu=7.2% ✅ · load 29.9/224 ✅ · 无失控
+- **arm2 确认活跃**：PID 200585 → run_single PID=768311 → bun PID=768635 · 当前 case sympy__sympy-12419 · 95/100 done
+- **5min 盲区检测**：17:23 查得 5min 窗口=14 成功请求，last API=17:20:26 → ✅ 非卡死
+- **token 39.1% ✅**：5h 窗口 39.1M/100M（755 req），无超限风险
+- **429 检测**：arm6.jsonl 无 429 ✅
+- **nightmode watcher alive**：PID=608850（17:14 重启后运行 590s）· 18:30 自动 night start / 09:30 day stop
+- **CPU/内存**：max pcpu=9.1% ✅ · load 29.1/224 ✅ · 无失控
 - **下一步**：① arm2 完成后 chain 自动续启 arm1；② 18:30 nightmode 自动启 7 臂；③ 每 wake 查 arm2 活跃+token+5min 窗口+watchers；④ 若某臂 5min=0 且 ≥4 臂同卡 → 降并发
 ### 🔜 夜间 7 臂切换（18:30 自动执行）
 
