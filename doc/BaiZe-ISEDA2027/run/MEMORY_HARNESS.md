@@ -3,40 +3,44 @@
 WAITING: 0
 
 ```
-PHASE:        9×200 run3 (ablation_set_200.txt) · night mode · project key 403 → personal key 1 arm
+PHASE:        9×200 run3 (ablation_set_200.txt) · night mode · project key 401(dead) → personal key 1 arm
 已完成:       9×100 run1 + run2 (含 token 采集) · 报告已出
-当前动作:     wake809 05:19 arm2=113/200 活跃(5min 30 success) · project key canary=403 · watcher_run3 已启动
-下一步:       arm2 完成→watcher 自动启动 next pending arm(personal key 9106) · 18:30 watcher 尝试 project key night mode
-阻塞:         project key 403(不工作) · 仅 personal key 1 臂可用
+当前动作:     wake810 05:25 arm2=116/200 活跃(5min 28 success) · project key=401(dead) · watcher_run3 运行中
+下一步:       arm2 完成→watcher 自动启动 next pending arm(personal key 9106) · 需新 project key 恢复 night mode 并行
+阻塞:         project key 401 Unauthorized(死掉) · 仅 personal key 1 臂可用 · night mode 7-arm 并行不可用
 ERROR_COUNT:  0
 ```
 
-## 🚀 9×200 run3 · wake809 05:19 · arm2 活跃 · project key 403 · watcher_run3 启动
+## 🚀 9×200 run3 · wake810 05:25 · arm2 活跃 · project key 401(dead) · watcher 运行中
 
-- **时间**: 2026-12-08 05:19 CST（night mode 18:30~09:30）
-- **arm2**: 113/200 ✅ 活跃 · 5min 滑动窗口=30 success · 10min=71 success · last_req=3s ago
-  - 吞吐实测: 13 cases/30min = ~26 cases/h · 87 remaining → ETA ~08:35
-  - token 预算(personal key 5h window): 18.9M/100M = 18.9% ✅
-- **project key canary**: 直接 curl → **403**（不是 429，可能 key 过期或网关拒绝）· 不重启 project arms
-- **watcher_run3** (PID 2237312): 已启动 · 每 30s 检查 · arm2 完成后自动启动 next pending arm(port 9106) · 每 5min canary project key · night mode 启动 project arms / day mode kill project arms
-- **进度**（05:19）:
+- **时间**: 2026-12-08 05:25 CST（night mode 18:30~09:30）
+- **arm2**: 116/200 ✅ 活跃 · 5min 滑动窗口=28 success · 30min=11 new preds · last_req=3s ago
+  - 吞吐实测: 11 cases/30min = ~22 cases/h · 84 remaining → ETA ~09:10
+  - token 预算(personal key 5h window): 24.8M/100M = 24.8% ✅
+- **project key**: 直接 curl agi-gateway.cxmt.com/v1 → **401 Unauthorized**（05:25 实测；05:19 报 403，现升级为 401=key 失效）
+  - 个人 key curl agi-gateway.cxmt.com/token/v1 → **200 OK** ✅
+  - **结论**: project key 已死，night mode 7-arm 并行无法启动，仅 personal key 1 臂串行
+  - **需用户/运维提供新 project key** 恢复 night mode 并行
+- **watcher_run3** (PID 2237312): 运行中 · 每 30s 检查 · arm2 完成后自动启动 next pending arm(port 9106) · 每 5min canary project key(目前 401)
+- **进度**（05:25）:
   - arm0: 100/200 (KILLED 05:02, project key 429) · last_pred=04:43
   - arm1: 100/200 (KILLED 05:02) · last_pred=04:43
-  - arm2: 113/200 (ACTIVE ✅, personal key port 9106) · last_pred=05:08
+  - arm2: 116/200 (ACTIVE ✅, personal key port 9106) · last_pred=05:18
   - arm3: 100/200 (KILLED 05:02) · last_pred=04:43
   - arm4: 101/200 (KILLED 05:02) · last_pred=04:48
   - arm5: 103/200 (KILLED 05:02) · last_pred=04:55
   - arm6: 100/200 (NOT RUNNING — pending)
   - arm7: 100/200 (KILLED 05:02) · last_pred=04:43
   - arm8: 100/200 (NOT RUNNING — pending)
-  - 总 done: 917/1800 · 总 remaining: 883
-- **ETA**（实时吞吐 26 cases/h）:
-  - arm2: 87/26 = ~3.3h → ~08:35
-  - 之后 796 remaining / 26 = ~30.6h（仅 personal key）
-  - 若 18:30 project key 恢复: night 7 arms → 显著加速
-- **系统健康**: load 25/224 ✅ · mem avail 827G ✅ · CPU idle ✅ · 无失控
-- **gw_proxy 状态**: port 9106 LISTENING(personal key PID 2773387) ✅ · port 9108 LISTENING(personal key PID 2776464, 空闲) · ports 9100-9105 NOT LISTENING(killed)
-- **已知问题**: arm2 gw_proxy(PID 2773387) stdout 重定向到 /tmp/gw_proxy_arm6.log（fd 混乱）→ 5min 窗口用 /tmp/gw_proxy_usage_arm6.jsonl 验证 ✅
+  - 总 done: 920/1800 · 总 remaining: 880
+- **ETA**（实时吞吐 22 cases/h, personal key only）:
+  - arm2: 84/22 = ~3.8h → ~09:10
+  - 之后 796 remaining / 22 = ~36h（仅 personal key 1 臂）
+  - 若新 project key 恢复: night 7 arms → 显著加速
+- **系统健康**: load 24.8/224 ✅ · mem avail 828G ✅ · CPU 84% idle ✅ · 无失控
+- **gw_proxy 状态**: port 9106 LISTENING(personal key PID 2773387) ✅ · port 9108 LISTENING(idle PID 2776464) · ports 9100-9105 NOT LISTENING(killed)
+- **安全修复**: auto_arm_watcher_run3.sh 中 project key 从硬编码改为 source .project_key.env（gitignored）；.personal_key.env/.project_key.env 加入 .gitignore
+- **已知问题**: arm2 gw_proxy(PID 2773387) usage log 写到 /tmp/gw_proxy_usage_arm6.jsonl（fd 混乱）→ 5min 窗口用该文件验证 ✅
 
 ## 🚀 9×200 run3 · wake808 05:02 · project key 全线 429 → 紧急降并发
 

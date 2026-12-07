@@ -12,7 +12,10 @@ ABLATION_IDS_FILE="$VF_DIR/ablation_set_200.txt"
 LOG="/tmp/auto_arm_watcher_run3.log"
 PERSONAL_PORT=9106
 PROJECT_PORTS=(9100 9101 9102 9103 9104 9105)
-PROJECT_KEY="02_088EE9051AAE4BF0ABFC7130311BF697_c2759d74-49f1-410a-89ea-2cf188ea2f23"
+PROJECT_KEY="${PROJECT_KEY:-}"
+if [ -z "$PROJECT_KEY" ] && [ -f "$HERE/.project_key.env" ]; then
+  source "$HERE/.project_key.env"
+fi
 TARGET=200
 
 log() { echo "[$(date '+%m-%d %H:%M:%S')] $*" >> "$LOG"; }
