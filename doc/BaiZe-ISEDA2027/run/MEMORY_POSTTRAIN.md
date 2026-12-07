@@ -5,8 +5,8 @@
 
 WAITING: 0
 
-> 🟢 **wake1246（2026-12-07 12:0x · NFS hang持续·rsync venv→/tmp绕过·Qwen38 eval 127/158 RUNNING）**：wake1244 两 serve(GLM/Mistral)+base:8098 **NFS hang 死锁**——vLLM import 卡在 `rpc_wait_bit_killable`(D state),110s+零 I/O 进展(rchar 不变),已 `kill -9` 清除,GPU4/5/7 freed(0 MiB)。**改用 rsync 策略**：`nohup rsync -a --partial /nas_data/.../venvs/vllm_serve/ /tmp/vllm_local_venv/` 后台运行(PID1854394),223MB 已拷(ETA ~10-15min)。**Qwen38 eval 进展**:127/158(31 remaining),110 .py outputs,9 cline workers active(tasks 119-127,etimes 890-1432s/2500s timeout),:8099 SGLang responsive(model=qwen3.8-27b),eval PID1514917。**CLINE_DATA_DIR 隔离已备**:/tmp/cline_survey_glm(providers→:8096)+/tmp/cline_survey_mistral(providers→:8095)。**eval启动脚本已备**:`/tmp/start_survey_evals.sh`。**下轮动作**:①检查 rsync 完成→从 /tmp/vllm_local_venv 起 GLM/Mistral/base serve(local import 无 NFS hang)②Qwen38 eval 收口(ETA~30-60min)→评分→落盘`baseline_qwen38_27b_survey_run1_*`③全部完成→更新`reports/report_model_survey_zh.html`。
-> 📦 **wake1244（2026-12-07 11:16 · 用户令GPU分配重排·GLM→GPU5:8096/Mistral→GPU7:8095·双serve启动中）**→ 被 wake1246 取代。要点：3 serve 全 NFS hang 死锁；Qwen38 eval 118→127/158。
+> 🟢 **wake1247（2026-12-07 12:2x · rsync DONE·3 serve UP from /tmp venv·3 eval RUNNING）**：rsync venv→/tmp/vllm_local_venv(7122 vllm files,~10G)**COMPLETE**(29min),vllm import OK from local。**3 serve 全部 UP**(from /tmp/vllm_local_venv,local import 无 NFS hang)：base:8098 GPU4(minicpm5-2b,gpu_mem_util=0.70 因 RAG:9003 占8GB)✅ / glm:8096 GPU5(glm-4-9b-chat,--trust-remote-code)✅ / mistral:8095 GPU7(mistral-small-24b,fp8 quant)✅。**3 eval 并行 RUNNING**：Qwen38(PID1514917,127/158=114success+13timeout) / GLM(PID1887096,刚启动,formatting) / Mistral(PID1887171,刚启动,formatting)。CLINE_DATA_DIR 隔离：/tmp/cline_survey_qwen38_27b_survey(:8099) + /tmp/cline_survey_glm_4_9b_survey(:8096) + /tmp/cline_survey_mistral(:8095)。**下轮动作**:①监测3 eval 进度②Qwen38 先收口→评分→落盘 `baseline_qwen38_27b_survey_run1_*`③GLM/Mistral 收口→评分→落盘④全部完成→更新 `reports/report_model_survey_zh.html`。
+> 📦 **wake1246（2026-12-07 12:0x · NFS hang持续·rsync venv→/tmp绕过·Qwen38 eval 127/158 RUNNING）**→ 被 wake1247 取代。要点：3 serve NFS hang 死锁;rsync venv→/tmp 绕过;Qwen38 eval 127/158。
 > 📦 **wake1241（2026-12-07 10:02 · GLM serve实际UP(旧进程1576884成功)+GLM eval启动+3 eval并行）**→ 已被 wake1242 取代。要点：旧GLM进程PID1576884(带--trust-remote-code)实际已UP;GLM eval v2启动(PID1632775);3 eval并行(Qwen38 95/158/Coder 8/158/GLM formatting)。**wake1242 进度监测+Coder全timeout告警**。
 > 📦 **wake1240（2026-12-07 09:44 · GLM第三次重启+eval进度监测）**→ 已被 wake1241 取代。要点：GLM PID1612488(去trust-remote-code)D state卡死;但旧PID1576884(带trust-remote-code)实际成功UP(wake1241发现);Qwen38 eval 79→95/158;Coder eval 8/158。**wake1241 启动GLM eval+3 eval并行**。
 > 📦 **wake1238（2026-12-07 09:18 · Qwen3.8-27B eval进展23/158+GLM-4-9B重启trust-remote-code+Coder仍NFS冷加载）**→ 已被 wake1239 取代。要点：GLM(PID1562563)重启加trust-remote-code但再次silent crash;Coder serve已READY;Qwen3.8-27B eval 23/158。**wake1239 已启动Coder eval+第二次重启GLM**。
@@ -47,10 +47,10 @@ WAITING: 0
 
 ## 进度快照
 
-- PHASE: posttrain-wake1246。**A0 新框架 5-run=39.37%±4.33% 收口**(权威 A0)；**A1(Qwen3.5-2B)=2.15%±1.06%+配对 Δ=−37.22pp**。**小模型 survey(1-4B) 收口**: Qwen3-4B=15.82%✅ / Phi-4-mini=0%❌(infra) / Granite=0%❌ / LFM2=SKIP。**大模型 survey(4-30B) 进行中**: Qwen3.8-27B eval 127/158(RUNNING,9 workers,:8099 responsive) / Qwen2.5-Coder-14B=0%❌(8/8 timeout,KILLED,wake1243) / GLM-4-9B=NFS hang(killed,rsync venv→/tmp 进行中) / Qwen4-35B-A3B ❌SKIP(vLLM不兼容) / **Mistral-Small-24B=NFS hang(killed,rsync venv→/tmp 进行中)**。**隧道 :3333 恢复 · 沙盒/RAG/MCP 全UP**。
-  - 已完成: P0-P3预备✅;R1-R211✅;A0 新框架 5-run✅;A1 5-run✅;小模型 survey 交付;A0深度报告✅;隧道端口漂移报告✅;Coder-14B 0%记录✅。[详态见 daily-memories-posttrain/]
-  - 当前动作: wake1246(2026-12-07 12:0x · NFS hang持续·rsync venv→/tmp绕过·Qwen38 eval 127/158 RUNNING)。
-  - 下一步: ①检查rsync完成→从/tmp/vllm_local_venv起GLM/Mistral/base serve(local import无NFS hang)②Qwen38 eval收口(ETA~30-60min)→评分→落盘`baseline_qwen38_27b_survey_run1_*`③全部完成→更新`reports/report_model_survey_zh.html`。**主线阻塞 pretrain ckpt ETA≈2026-12-25**。
+- PHASE: posttrain-wake1247。**A0 新框架 5-run=39.37%±4.33% 收口**(权威 A0)；**A1(Qwen3.5-2B)=2.15%±1.06%+配对 Δ=−37.22pp**。**小模型 survey(1-4B) 收口**: Qwen3-4B=15.82%✅ / Phi-4-mini=0%❌(infra) / Granite=0%❌ / LFM2=SKIP。**大模型 survey(4-30B) 进行中**: Qwen3.8-27B eval 127/158(RUNNING) / Qwen2.5-Coder-14B=0%❌(8/8 timeout,KILLED) / GLM-4-9B eval STARTED(RUNNING) / Qwen4-35B-A3B ❌SKIP(vLLM不兼容) / **Mistral-Small-24B eval STARTED(RUNNING)**。**3 serve UP from /tmp/vllm_local_venv**(local,无NFS hang)。**隧道 :3333 恢复 · 沙盒/RAG/MCP 全UP**。
+  - 已完成: P0-P3预备✅;R1-R211✅;A0 新框架 5-run✅;A1 5-run✅;小模型 survey 交付;A0深度报告✅;隧道端口漂移报告✅;Coder-14B 0%记录✅;rsync venv→/tmp✅;3 serve UP✅。[详态见 daily-memories-posttrain/]
+  - 当前动作: wake1247(2026-12-07 12:2x · 3 serve UP from /tmp venv · 3 eval 并行 RUNNING)。
+  - 下一步: ①监测3 eval 进度(Qwen38 ETA~30min / GLM&Mistral ETA~2h)②收口→评分→落盘③更新 `reports/report_model_survey_zh.html`。**主线阻塞 pretrain ckpt ETA≈2026-12-25**。
 - 阻塞: R0=诚实负结果(proxy reward 无方向信号);R2 5-run mean≈0.475% decisively负;RL 基座=MiniCPM5-2B/SFT step105。GPU 现状(wake637):GPU0-3=root/GPU4=base serve(:8098)/GPU5=A1 serve(:8097)/GPU6-7=vision。沙盒经 dual-nix-tunnel 通。verl 0.4.0 GRPO 结论性 BLOCKED(自写单进程 GRPO loop 替代)。**正式 SFT/RL 阻塞于 pretrain ckpt ETA≈2026-12-25**。
 - 未完成指令: 🔴 2026-11-27/28 用户令(A5→A1 评测+口径定案+矛盾排查)**✅ 全闭合**(serve+5run+配对+消融报告+矛盾排查件+A0 calib N3 收口)。🔴2026-11-22 ops 三条令全闭合。✅A0_base_ragfix 收口 wake842。其余旧令全闭合。**主线阻塞 pretrain ckpt ETA≈2026-12-25**。
 - git 铁律(condensed):⚠ NFS stale-ref:`git fetch`后**绝不用符号 ref `origin/main` read-tree**,改用**显式 hash**(`git rev-parse FETCH_HEAD`),read-tree 带 `--reset <hash>`+verify `diff --cached <hash>` 为空;⚠ 工作树在 NFS 巨大,`pull --rebase`/`reset --mixed` hang D-state⇒**纯对象库提交法**:temp-index(`GIT_INDEX_FILE=/tmp/idx git read-tree --reset <显式hash>`→`hash-object -w`+`update-index --add --cacheinfo` 仅本线文件→`write-tree`→`commit-tree -p <显式hash>`→`update-ref`→`git push`)+verify diff 只含本线文件否则 abort;⚠ push 前重 fetch+用最新 origin 重建 tree(wake687 force-push 教训)。提交前缀 posttrain;不用 -A,用 `git add -- <本线路径>`。
@@ -64,10 +64,10 @@ WAITING: 0
 | GPU | 端口 | served-model-name | 用途 | VRAM | 状态 |
 |:--:|:--:|:--|:--|:--:|:--|
 | 0-3 | 8099 | qwen3.8-27b | root SGLang Qwen3.8-27B TP4 | ~44GB/卡 | ✅ root 占用，**可消费 API 做评测**（Qwen38 eval 在用） |
-| 4 | 8098 | minicpm5-2b | base MiniCPM5-2B (A0) + RAG :9003 | 0 | ❌ DOWN(NFS hang killed,rsync venv→/tmp 进行中) |
-| 5 | 8096 | glm-4-9b | GLM-4-9B-Chat (vLLM, hermes parser) | 0 | ❌ DOWN(NFS hang killed,rsync venv→/tmp 进行中) |
+| 4 | 8098 | minicpm5-2b | base MiniCPM5-2B (A0) + RAG :9003 | ~40GB | ✅ UP(from /tmp/vllm_local_venv, gpu_mem_util=0.70) |
+| 5 | 8096 | glm-4-9b-chat | GLM-4-9B-Chat (vLLM, hermes parser, --trust-remote-code) | ~39GB | ✅ UP(from /tmp/vllm_local_venv) |
 | 6 | — | — | vision SFT 训练 | ~31GB | 🚫 不碰 |
-| 7 | 8095 | mistral-small-24b | Mistral-Small-3.1-24B-Instruct (vLLM, fp8 quantization) | 0 | ❌ DOWN(NFS hang killed,rsync venv→/tmp 进行中) |
+| 7 | 8095 | mistral-small-24b | Mistral-Small-3.1-24B-Instruct (vLLM, fp8 quantization) | ~26GB | ✅ UP(from /tmp/vllm_local_venv) |
 
 > **GLM-4-9B-Chat**：`/nas_data/app.e0031982/models/glm-4-9b-chat`（model_type=chatglm, vLLM 0.33.0 原生支持）。⚠ vLLM 无 GLM-4-9B 专用 tool parser（仅 glm47_moe for GLM-4.7 MoE），用 hermes parser 可能不匹配→若 fail 记 infra(parser mismatch) 非能力结论。
 > **Mistral-Small-3.1-24B-Instruct**：48GB bf16 > A40 46GB 单卡 ⇒ **--quantization fp8**（≈24GB，可装下）。下载 COMPLETE。multimodal(Mistral3ForConditionalGeneration+Pixtral vision)，text-only 评测。
