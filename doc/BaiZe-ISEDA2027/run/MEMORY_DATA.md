@@ -2,7 +2,7 @@
 
 WAITING: 1
 
-> ## 🔧 D2 分词进度（2026-12-07 14:55 R2033）· prolong 8x 运行中(~29G/~108G=27%, rate~18G/h, ETA~18:00-19:00) · merge followup restarted · 5/6 DONE · D1 8/8 DONE + gen_blend PASS
+> ## 🔧 D2 分词进度（2026-12-07 14:47 R2034）· prolong 8x 运行中(~36G/~108G=33%, c7 .idx DONE, rate~18G/h, ETA~18:00-19:00) · merge followup PID 777981 alive · 5/6 DONE · D1 8/8 DONE + gen_blend PASS
 >
 > **D2 长文档分词状态**：
 > | 源 | tokens | 状态 |
@@ -13,11 +13,11 @@ WAITING: 1
 > | synth_retrieval | 636,215,500 (636.2M) | ✅ DONE |
 > | wholebooks | 18,441,052,087 (18.44B) | ✅ DONE (Dec7 09:37) |
 > | **5/6 subtotal** | **32,744,121,600 (32.74B)** | ✅ |
-> | **prolong** | est ~27B tok (~108G .bin) | ⏳ **8 chunks ALL RUNNING** (.29 PID 2974752-61 c0/2/5/6 + .12 PID 1619572-87 c1/3/4/7, total .bin ~29G/~108G=27%, rate~18G/h, ETA~18:00-19:00；merge followup PID 777973 restarted 14:50, auto: wait 8/8→merge→.done) |
+> | **prolong** | est ~27B tok (~108G .bin) | ⏳ **8 chunks ALL RUNNING** (.29 PID 2974752-61 c0/2/5/6 + .12 PID 1619572-87 c1/3/4/7, total .bin ~36G/~108G=33%, c7 has .idx(DONE) others .bin-only, rate~18G/h, ETA~18:00-19:00；merge followup PID 777981 alive, auto: wait 8/8 .bin+.idx→merge→.done) |
 >
-> **本轮动作（R2033, 14:55）**：检查 prolong 进度(8 chunks alive, ~29G/108G=27%) → 发现 merge followup PID 1619614 已死 → 重启 prolong_merge_followup.sh (PID 777973) ✅ → 确认 5/6 D2 .done + 精确 token 量 → gen_blend --verify: 仅 prolong BLOCKED(其余全 PASS) → 更新 DECAY_D1D2_PLAN.md D2 token 量 → pretrain step 7.78-8.02s(borderline <8.0s) → /nas_user 23TB avail。
+> **本轮动作（R2034, 14:47）**：巡检 prolong 8x 并行(全活, ~36G/108G=33%, c7 .idx DONE其余 .bin-only) → merge followup PID 777981 alive ✅ → wholebooks 已确认 DONE(18.44B tok, .done Dec7 09:37) → gen_blend --verify: 仅 prolong BLOCKED(其余全 PASS) → pretrain avg30=7.87s(17% over 8.0s, avg<threshold ✅) → iter ~408k。
 > **阻塞**：prolong 分词完成前 D2 gen_blend --verify 无法 PASS。下次唤醒检查 `/nas_user/app.e0031982/datasets/baize-data/tokenized/d2_sources/prolong/parallel_tokenize.log` 出现 `=== COMPLETE` → 确认 prolong .bin/.idx/.json/.done → `cd /nas_train/app.e0031982/code/baize-llm && python scripts/gen_blend.py --tsv configs/blend_d2_template.tsv --tok-root / --verify` PASS → 更新 DECAY_D1D2_PLAN.md → MEMORY 收尾「D2 6/6 DONE + 总 token 量」。
-> **pretrain 影响**：step 7.78-8.02s borderline <8.0s ✅；8x 并行分词 I/O 争用可控。
+> **pretrain 影响**：avg30=7.87s < 8.0s ✅（17% readings over 8.0s but avg below threshold）；8x 并行分词 I/O 争用可控。
 
 > ## 🔧 修复方案就绪（2026-12-07 09:28）· CLAMP shim v2 可实现 0% 重叠 · 待用户批准部署
 >
@@ -112,11 +112,11 @@ WAITING: 1
 > **夜间令: canary 200 已通过✅·READY 已写✅·用户08:30已到岗·训练运行中(iter 405540)·内存持续增长⚠️(.12 Anon=969GB SwapFree=380MB / .29 Anon=961GB SwapFree=2.8GB)·待用户决定corrected JSON部署**
 
 ```
-PHASE:        🔧 D2 prolong 8x 并行分词健康运行中（RESTART 13:51 后从 0 重跑, .29 c0/2/5/6 + .12 c1/3/4/7, total .bin ~23G/~108G=21%, nice=19/ionice=3, 5 旧僵尸已清, ETA~16:30 Dec 7）· 5/6 D2 DONE · gen_blend --verify 仅 prolong 缺失 · D1 8/8 DONE + gen_blend PASS
-已完成:       D2 5/6 源分词(longalign/nextlong/mixcontext/synth_retrieval/wholebooks) · D2 blend TSV(11源/prop=1.000) · D1 8/8 源 DONE · D1 gen_blend --verify PASS · prolong 64GB parquet 拆 8 chunks + 8 路并行 tokenize 运行中(.29 4 + .12 4) · 清除 5 旧僵尸进程
-当前动作:     14:29 R2032 巡检：发现 13:51 RESTART(清旧 .bin 重跑) + 5 旧僵尸残留 → kill -9 清除 → 8 新进程全活 ✅ · .bin total ~23G/~108G=21% · rate~43G/h · pretrain step 7.8s(清僵尸后) <8.0s ✅ · iter 408k
+PHASE:        🔧 D2 prolong 8x 并行分词健康运行中（RESTART 13:51 从 0 重跑, .29 c0/2/5/6 + .12 c1/3/4/7, total .bin ~36G/~108G=33%, c7 .idx DONE其余 .bin-only, nice=19/ionice=3, merge followup PID 777981 alive, ETA~18:00-19:00 Dec 7）· 5/6 D2 DONE · gen_blend --verify 仅 prolong 缺失 · D1 8/8 DONE + gen_blend PASS
+已完成:       D2 5/6 源分词(longalign/nextlong/mixcontext/synth_retrieval/wholebooks) · D2 blend TSV(11源/prop=1.000) · D1 8/8 源 DONE · D1 gen_blend --verify PASS · prolong 64GB parquet 拆 8 chunks + 8 路并行 tokenize 运行中(.29 4 + .12 4)
+当前动作:     14:47 R2034 巡检：8/8 chunks 全活 ✅ · .bin total ~36G/108G=33% · c7 .idx DONE其余 .bin-only · merge followup PID 777981 alive(wait 8/8 .bin+.idx→auto merge→.done) · wholebooks DONE(18.44B) · gen_blend --verify 仅 prolong BLOCKED · pretrain avg30=7.87s <8.0s ✅ · iter ~408k
 下一步:       检查 parallel_tokenize.log 出现 === COMPLETE → 确认 prolong .bin/.idx/.json/.done → gen_blend.py --tsv blend_d2_template.tsv --verify PASS → MEMORY 收尾「D2 6/6 DONE + 总 token 量」→ 更新 DECAY_D1D2_PLAN.md D2 token 量
-阻塞:         prolong 8x 异步分词中（ETA~16:30 Dec 7），无外部阻塞
+阻塞:         prolong 8x 异步分词中（ETA~18:00-19:00 Dec 7），无外部阻塞
 ERROR_COUNT:  0
 ```
 >
