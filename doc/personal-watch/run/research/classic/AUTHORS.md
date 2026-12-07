@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-07 12:0x · r363 · 12:00 时窗）**：作者 **648** 人（编号最大 **648**，本轮 **+3**：Ryan Prenger / Dario Amodei / Jonathan Shen）· X 已核验 **236**（+0，三人均未读到可核验本人 X 外链，不猜）· 已发信 **296**（本轮 **+1**：#296 Jonathan Shen〔`jonathanasdf@google.com`，Tacotron 2 `1712.05884`，B 轨 #685，一作 / Google，中文 188 汉字，`SENT OK 12:04:11`〕；今日 **12/12** 满）· **🆕 退信 +1**：#293 Awni Hannun `awnihannun@baidu.com`（r362 09:04 发出）→ INBOX [92] `550 5.7.1 User not found`（09:04:38）⇒ 状态 `未到期` → `退信` · 实质回信 **11 封 / 10 位作者**（发出口径 11/296 ≈3.72%；IMAP 只读 INBOX **93**，`SINCE 05-Dec-2026` = **19** 均已知〔[91] Miyato 已记 + [92] 退信 + 营销/CI/账单〕⇒ **0 新实质回信**）· 自动 1 · 退信 **21 → 22** · 无应答(>14d) 32 · 未到期 **230**（#293 转退信 −1、新增 #296 未到期 +1，净 230）⇒ 实质11+自动1+退信22+无应答32+未到期230=**296** ✔
 > **当前计数（2026-12-07 09:0x · r362 · 09:00 时窗）**：作者 **645** 人（编号最大 **645**，本轮 **+3**：Awni Hannun / Liyuan Liu / Leslie N. Smith）· X 已核验 **236**（+0，三人均未读到可核验本人 X 外链，不猜）· 已发信 **295**（本轮 **+3**：#293 Awni Hannun〔`awnihannun@baidu.com`，Deep Speech `1412.5567`，B 轨 #680，一作 / Baidu SVAIL，英文 184 词，`SENT OK 09:04:38`〕· #294 Liyuan Liu〔`ll2@illinois.edu`，RAdam `1908.03265`，B 轨 #681，一作 / UIUC，中文 187 汉字，`SENT OK 09:04:40`〕· #295 Leslie N. Smith〔`leslie.smith@nrl.navy.mil`，CLR `1506.01186`，B 轨 #682，独著 / NRL，英文 179 词，`SENT OK 09:04:43`〕；今日 **11/12**）· **🆕 实质回信 +1**：Takeru Miyato（Spectral Norm `1802.05957` #291）于 2026-12-07 06:38（约 35 分钟）日文回信，摘录落盘 `replies/1802.05957.md` ⇒ 状态 `已回复` · 实质回信 **11 封 / 10 位作者**（11/295 ≈3.73%）· 自动 1 · **退信 21** · 无应答(>14d) 32 · **未到期 230**（本轮校正口径：按「发出 − 实质回信 − 自动 − 退信 − 无应答」重算；此前 r360/r361 的未到期未扣除累计实质回信，多计 10）⇒ 实质11+自动1+退信21+无应答32+未到期230=**295** ✔ · IMAP 只读 INBOX **91**，`SINCE 05-Dec-2026` = **17**（[86] Muennighoff 已记 + [91] Miyato 实质回信 + 营销 / CI / 账单 / 三封退信）⇒ **新实质回信 +1、新退信 0**
 > **当前计数（2026-12-07 06:0x · r361 · 06:00 时窗）**：作者 **642** 人（编号最大 **642**，本轮 **+3**：Yang You / Takeru Miyato / Yi Ren）· X 已核验 **236**（+0，三人均未读到可核验本人 X 外链，不猜）· 已发信 **292**（本轮 **+3**：#290 Keyulu Xu 补发〔`keyulux@csail.mit.edu`，中文 251 汉字〕/#291 Takeru Miyato〔`takeru.miyato@gmail.com`，日文 280 非空白字〕/#292 Yi Ren〔`rayeren613@gmail.com`，中文 236 汉字〕，`SENT OK 06:03:24 / 06:03:26 / 06:03:29`；今日 **8/12**）· **🆕 退信 +1**：#287 Jungil Kong `henry.k@kakaoenterprise.com`（r360 03:03 发出，收 `550 5.1.1 Mailbox unavailable`，INBOX [90]）⇒ 退信 **20 → 21**，状态改记 `退信` · 实质回信 **10 封 / 9 位作者**（10/292 ≈3.42%；IMAP 只读 INBOX **90**，`SINCE 05-Dec-2026`=18 均已知，**0 新实质回信**）· 未到期 **236 → 238** ⇒ 自动1+退信21+无应答32+未到期238=**292** ✔
 > **当前计数（2026-12-07 03:0x · r360 · 03:00 时窗）**：作者 **639** 人（编号最大 **639**，本轮 **+3**）· X 已核验 **236**（+0）· 已发信 **289**（本轮 **+3**：#287 Jungil Kong〔`henry.k@kakaoenterprise.com`，HiFi-GAN `2010.05646`，B 轨 #674，一作 / Kakao Enterprise，한국어 Hangul 268자，`SENT OK 03:02:59`〕· #288 Peter W. Battaglia〔`peterbattaglia@google.com`，`1806.01261`，B 轨 #675，一作 / DeepMind，英文 187 词，`SENT OK 03:03:02`〕· #289 Christopher Morris〔`christopher.morris@tu-dortmund.de`，`1810.02244`，B 轨 #676，一作 / TU Dortmund，德文问候+英文 159 词，`SENT OK 03:03:04`〕；今日 **5/12**）· 实质回信 **10 封 / 9 位作者**（发出口径 10/289 ≈3.46%；IMAP 只读 INBOX **89**，`SINCE 05-Dec-2026` = **15** 均已知〔[86] Muennighoff 回信 + 营销/CI/账单 + [88]/[89] #285/#286 退信〕⇒ **0 新实质回信、0 新退信**）· 自动 1 · 退信 **20** · 无应答 32 · **未到期 233 → 236** ⇒ 1+20+32+236=**289** ✔ · 本轮新增 3 人（Jungil Kong / Peter W. Battaglia / Christopher Morris）· #285/#286 现行邮箱本轮未查得可用替代（MIT 主页 404/403、DDG 无结果）⇒ 维持 `退信`，不向旧地址重发
@@ -8920,3 +8921,42 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **已发信**（#295，英文正文，`SENT OK`，未到期） |
 | 备注 | 价值点：学习率 schedule / CLR / LR range test → serves **pretrain / zhulong**；独著，无同论文其他作者。 |
+
+### 646. Ryan Prenger
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ryan Prenger（`语言=英文(判据=英语姓名族属 + 美国机构 NVIDIA)`） |
+| 机构 | **NVIDIA Corporation**（WaveGlow 论文时；PDF 首页机构） |
+| 代表论文 | **WaveGlow: A Flow-based Generative Network for Speech Synthesis**（`1811.00002`，B 轨 #683，一作，ICASSP 2019，被引 1,423） |
+| 邮箱 | 论文未公开邮箱（未找到；不猜） |
+| 主页 | 未可靠定位（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪**（论文无公开邮箱，未发信） |
+| 备注 | 价值点：非自回归 flow 声码器 / TTS → serves **video / data**；同论文另有 Rafael Valle / Bryan Catanzaro（只建档不发）。 |
+
+### 647. Dario Amodei
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Dario Amodei（`语言=英文(判据=姓名族属 + 美国机构)`） |
+| 机构 | **Baidu Research – Silicon Valley AI Lab**（Deep Speech 2 论文时；现 Anthropic，公开信息，未在论文中核） |
+| 代表论文 | **Deep Speech 2: End-to-End Speech Recognition in English and Mandarin**（`1512.02595`，B 轨 #684，一作 / 共 34 人，ICML 2016，被引 2,824） |
+| 邮箱 | 论文未公开邮箱（未找到；不猜） |
+| 主页 | 论文未给出 |
+| X 账号 | 未找到 X（不猜；`@DarioAmodei` 未作核验，不认定） |
+| 状态 | **待跟踪**（论文无公开邮箱，未发信） |
+| 备注 | 价值点：端到端中英双语 ASR / Batch Dispatch → serves **video / data**；34 位作者仅建一作档。 |
+
+### 648. Jonathan Shen
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jonathan Shen（`语言=中文(判据=姓名族属 Shen〔沈/申〕为华人姓氏 + 论文一作；按 2026-11-14 令名字族属优先于机构)`） |
+| 机构 | **Google, Inc.**（Tacotron 2 论文时；另合作方 University of California, Berkeley） |
+| 代表论文 | **Natural TTS Synthesis by Conditioning WaveNet on Mel Spectrogram Predictions（Tacotron 2）**（`1712.05884`，B 轨 #685，一作 / 共 13 人，ICASSP 2018，被引 3,855） |
+| 邮箱 | **`jonathanasdf@google.com`**（PDF 首页明文 `{jonathanasdf,rpang,yonghui}@google.com`；论文时地址，B 级） |
+| 主页 | 未可靠定位（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **已发信**（#296，中文正文 188 汉字，`SENT OK 2026-12-07 12:04:11`，未到期） |
+| 备注 | 价值点：端到端 TTS（字符→mel→声码器）/ 文本前端 → serves **video / data**；同论文另有 Ruoming Pang / Ron J. Weiss / Mike Schuster 等（只建档不发）。 |

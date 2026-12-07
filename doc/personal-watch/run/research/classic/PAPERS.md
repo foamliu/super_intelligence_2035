@@ -11370,3 +11370,48 @@
 | 与我们工作的关系 | **pretrain（主 · LR schedule 替代 WSD/cosine）· zhulong（次 · 迭代/成本口径）**：<b>动作</b>：① 在短代理训练上对比 **CLR triangular** vs 现有 WSD / cosine，判据 = 到目标 loss 的 **iter 数**与稳定性；② 用 **LR range test** 在代理规模上估边界，再迁移到 2B（记录迁移是否失效）；③ 报「schedule × 优化器（Adam/AdamW/RAdam）」的交互，不只报单一曲线。 |
 | 首次收录 | **2026-12-07**（r362 · 09:0x） |
 | 核验状态 | abs（arXiv API `id_list`）**`200`**（1 作者逐字，`primary_category=cs.CV`，2015-06-03；comment=`Presented at WACV 2017...`）+ OpenAlex **`200`**（4,150；conference-paper，WACV）+ PDF **`200`**（988,236 B **<5MB**，`%PDF-` / `%%EOF`，`pdftotext` 6,735 词可解析；PDF 首页明文 `leslie.smith@nrl.navy.mil`） |
+
+## 683. WaveGlow: A Flow-based Generative Network for Speech Synthesis（WaveGlow）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | WaveGlow: A Flow-based Generative Network for Speech Synthesis |
+| 作者（前 3） | Ryan Prenger · Rafael Valle · Bryan Catanzaro（共 **3** 位；NVIDIA Corporation；abs `citation_author` 逐字核） |
+| 年份 | **2018**（abs `published` = 2018-10-31；updated 2019-02-22，ICASSP 2019 版） |
+| 会议 / 期刊 | **ICASSP 2019**（OpenAlex `type=conference-paper`、`source=IEEE International Conference on Acoustics Speech and Signal Processing`） |
+| 被引数 | **1,423**（OpenAlex `10.48550/arxiv.1811.00002`，查询日 **2026-12-07**；≥500） |
+| arXiv / DOI | <https://arxiv.org/abs/1811.00002> ｜ `10.48550/arxiv.1811.00002` |
+| 一句话贡献 | 提出 **WaveGlow**：把 **Glow（可逆 flow）与 WaveNet** 结合，从 mel 频谱**非自回归**地生成高质量语音；**单网络、单损失**（最大化训练数据似然），训练简单稳定；PyTorch 实现在 **NVIDIA V100** 上采样率 **>500 kHz**，MOS 与当时最佳公开 WaveNet 相当。 |
+| 与我们工作的关系 | **video（主 · 旁白 / 语音合成声码器）· data（次 · 音频合成与扩增）**：<b>动作</b>：① 视频旁白批量合成时，用**非自回归 flow 声码器**做快速批量推理，报 **RTF / 采样率 / MOS** 三口径；② 与 Tacotron 2（#685）/ HiFi-GAN（#674）串成「文本 → mel → 波形」链路做 A/B；③ 领域 TTS 数据少时，用其合成旁白扩增语料并如实标「合成 / 未复现」。 |
+| 首次收录 | **2026-12-07**（r363 · 12:0x） |
+| 核验状态 | abs（arXiv API `id_list`）**`200`**（3 作者逐字，`primary_category=cs.SD`，2018-10-31；comment=`5 pages, 1 figure, 1 table, 13 equations`）+ OpenAlex **`200`**（1,423；conference-paper，ICASSP）+ PDF **`200`**（246,813 B **<5MB**，`%PDF-`，`pdftotext` 3,579 词可解析；PDF 未见公开作者邮箱，仅机构 NVIDIA） |
+
+## 684. Deep Speech 2: End-to-End Speech Recognition in English and Mandarin（Deep Speech 2）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Deep Speech 2: End-to-End Speech Recognition in English and Mandarin |
+| 作者（前 3） | Dario Amodei · Rishita Anubhai · Eric Battenberg（共 **34** 位：+ Carl Case / Jared Casper / Bryan Catanzaro / Jingdong Chen / Mike Chrzanowski / Adam Coates / … / Zhenyao Zhu；Baidu Research – Silicon Valley AI Lab；abs `citation_author` 逐字核） |
+| 年份 | **2015**（abs `published` = 2015-12-08；updated 2016-05-17，ICML 2016 版） |
+| 会议 / 期刊 | **ICML 2016**（OpenAlex `type=conference-paper`、`source=International Conference on Machine Learning`） |
+| 被引数 | **2,824**（OpenAlex `10.48550/arxiv.1512.02595`，查询日 **2026-12-07**；≥500） |
+| arXiv / DOI | <https://arxiv.org/abs/1512.02595> ｜ `10.48550/arxiv.1512.02595` |
+| 一句话贡献 | 端到端深度 ASR 的**第二代**：同一套网络**同时识别英文与中文**两种差异极大的语言，用**HPC 技巧获 7× 提速**以支撑快速迭代；在若干标准基准上**接近或超过人类转写**，并用 **Batch Dispatch**（GPU 批调度）实现低延迟在线部署。 |
+| 与我们工作的关系 | **video（主 · 字幕 / 语音转写）· data（次 · 中英双语与前端口径）**：<b>动作</b>：① 视频字幕 / 旁白转写用端到端 CTC 式 ASR 作基线，**分语种（中 / 英）报 WER**，并注明测试语料；② 批量离线转写可借鉴 **Batch Dispatch** 的「攒批 + 低延迟回填」思路，报吞吐 / P99 延迟；③ 与 Deep Speech（#680）/ Tacotron 2（#685）合看，形成「识别 → TTS」链路。 |
+| 首次收录 | **2026-12-07**（r363 · 12:0x） |
+| 核验状态 | abs（arXiv API `id_list`）**`200`**（34 作者逐字，`primary_category=cs.CL`，2015-12-08）+ OpenAlex **`200`**（2,824；conference-paper，ICML）+ PDF **`200`**（877,645 B **<5MB**，`%PDF-` / `%%EOF`，`pdftotext` 16,432 词可解析；PDF 仅见机构 `Baidu Research – Silicon Valley AI Lab`，未见公开作者邮箱） |
+
+## 685. Natural TTS Synthesis by Conditioning WaveNet on Mel Spectrogram Predictions（Tacotron 2）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Natural TTS Synthesis by Conditioning WaveNet on Mel Spectrogram Predictions |
+| 作者（前 3） | Jonathan Shen · Ruoming Pang · Ron J. Weiss（共 **13** 位：+ Mike Schuster / Navdeep Jaitly / Zongheng Yang / Zhifeng Chen / Yu Zhang / Yuxuan Wang / RJ Skerry-Ryan / Rif A. Saurous / Yonghui Wu；Google, Inc. / University of California, Berkeley；abs `citation_author` 逐字核） |
+| 年份 | **2017**（abs `published` = 2017-12-16；updated 2018-02-16，ICASSP 2018 版） |
+| 会议 / 期刊 | **ICASSP 2018**（arXiv `comment` = `Accepted to ICASSP 2018`；OpenAlex `type=conference-paper`、`source=IEEE ICASSP`） |
+| 被引数 | **3,855**（OpenAlex `10.48550/arxiv.1712.05884`，查询日 **2026-12-07**；≥500） |
+| arXiv / DOI | <https://arxiv.org/abs/1712.05884> ｜ `10.48550/arxiv.1712.05884` |
+| 一句话贡献 | 提出 **Tacotron 2**：**seq2seq 特征预测网络**把字符 embedding 映射到 **mel 频谱**，再由**改进的 WaveNet** 作声码器合成时域波形；在内部美式英语测试集上 **MOS 4.53**，接近专业录音 **4.58**；并**消融**了用 mel 频谱 vs 语言学特征（duration / F0）作为 WaveNet 条件的差异。 |
+| 与我们工作的关系 | **video（主 · 端到端 TTS 旁白）· data（次 · 文本前端 / 多音字）**：<b>动作</b>：① 视频旁白 TTS 走 **字符 → mel → 声码器** 流水线，报 **MOS + 测试文本**口径，注明是否沿用论文的 WaveNet 声码器或换 HiFi-GAN（#674）；② 中文场景需补**文本正则化 / 多音字 / 分词**前端，单列消融，不改冻结判分；③ 与 WaveGlow（#683）对照「自回归 WaveNet vs 非自回归 flow」的延迟 / 质量权衡。 |
+| 首次收录 | **2026-12-07**（r363 · 12:0x） |
+| 核验状态 | abs（arXiv API `id_list`）**`200`**（13 作者逐字，`primary_category=cs.CL`，2017-12-16；comment=`Accepted to ICASSP 2018`）+ OpenAlex **`200`**（3,855；conference-paper，ICASSP）+ PDF **`200`**（339,384 B **<5MB**，`%PDF-` / `%%EOF`，`pdftotext` 4,619 词可解析；PDF 首页明文 `{jonathanasdf,rpang,yonghui}@google.com`） |

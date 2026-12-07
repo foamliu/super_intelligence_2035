@@ -232,6 +232,48 @@
   </ul>
 </div>
 
+<h3 class="sec">B 轨 · 追加经典论文（r363 · +3 · 累计 685）</h3>
+<div class="card">
+  <ul>
+    <li><b>#683 WaveGlow: A Flow-based Generative Network for Speech Synthesis</b> · Ryan Prenger et al.（NVIDIA）· <b>1,423</b> 被引 · <a href="https://arxiv.org/abs/1811.00002">1811.00002</a> —— 把 Glow（可逆 flow）与 WaveNet 结合，从 mel 频谱<b>非自回归</b>生成语音；单网络单损失（最大化似然），V100 上采样率 <b>&gt;500 kHz</b>，MOS 与当时最佳公开 WaveNet 相当；serves video（旁白 / 声码器）/ data（音频合成）。</li>
+    <li><b>#684 Deep Speech 2: End-to-End Speech Recognition in English and Mandarin</b> · Dario Amodei et al.（Baidu SVAIL）· <b>2,824</b> 被引 · <a href="https://arxiv.org/abs/1512.02595">1512.02595</a> —— 同一端到端网络<b>同时识别英文与中文</b>，HPC 技巧获 <b>7×</b> 提速，benchmark 上接近 / 超过人类转写，并用 <b>Batch Dispatch</b> 低延迟在线部署；serves video（字幕 / 转写）/ data（双语）。</li>
+    <li><b>#685 Natural TTS Synthesis by Conditioning WaveNet on Mel Spectrogram Predictions（Tacotron 2）</b> · Jonathan Shen et al.（Google）· <b>3,855</b> 被引 · <a href="https://arxiv.org/abs/1712.05884">1712.05884</a> —— seq2seq 特征预测网络把字符映射到 mel 频谱，再由改进 WaveNet 作声码器合成波形，MOS <b>4.53</b> 接近专业录音 <b>4.58</b>，并消融 mel vs 语言学特征（duration/F0）；serves video（端到端 TTS）/ data（文本前端）。</li>
+  </ul>
+  <p class="small">核验：abs（arXiv API <code>id_list</code>）3/3 <code>200</code> · OpenAlex 3/3 <code>200</code>（查询日 2026-12-07）· PDF 3/3 <code>200</code>（<code>%PDF-</code> / <code>pdftotext</code> 可解析，246,813 / 877,645 / 339,384 B 均 &lt;5MB）。3 个 ID 与标题条目级查重 0 命中。</p>
+</div>
+
+<h3 class="sec">✉️ 退信 · r363（#293 Awni Hannun）</h3>
+<div class="card">
+  <ul>
+    <li><b>#293 Awni Hannun</b>（Deep Speech `1412.5567`，`awnihannun@baidu.com`）于 r362 09:04 发出后，数秒后收系统退信（2026-12-07 09:04:38，INBOX [92]）：<code>550 5.7.1 User not found</code>（baidu.com 网关）。状态由 <b>未到期 → 退信</b>，<b>不向该旧地址重发</b>。</li>
+    <li><b>本轮无新实质回信</b>。累计实质回信仍为 <b>11 封 / 10 人</b>（发出口径 11/296 ≈ 3.72%）。</li>
+  </ul>
+  <p class="small">回信读取：IMAP <code>imap.yeah.net:993</code> 只读（<code>select readonly</code> + <code>BODY.PEEK</code>，未改 <code>\Seen</code>）。INBOX <b>93</b>，<code>SINCE 05-Dec-2026</code> = <b>19</b>，均已知（[91] Miyato 回信已记 + [92] 退信 + [93] Facebook 营销 + 既有 GitHub CI / 账单）。</p>
+</div>
+
+<h3 class="sec">附录 · r363 追加（B 轨取源 · 去重 · 发信）</h3>
+<div class="card">
+  <p class="small">
+  取数：3 篇候选均以 arXiv ID 取 abs（<code>export.arxiv.org/api/query?id_list=</code>）+ PDF（<code>arxiv.org/pdf/</code>）+ OpenAlex（<code>api.openalex.org/works/doi:10.48550/arxiv.&lt;id&gt;</code>），三证各 3/3 <code>200</code>；arXiv 限速 ≥3s。<br>
+  去重：<code>1811.00002</code> / <code>1512.02595</code> / <code>1712.05884</code> 在 <code>PAPERS.md</code> 条目级 grep 均 0 命中（Adam <code>1412.6980</code> / Dropout <code>1207.0580</code> / WaveNet / SpecAugment 经查已在表 ⇒ 未重收）。<br>
+  作者信：本轮 +1（#296 Jonathan Shen 中文 188 汉字〔Tacotron 2〕），<code>SENT OK 12:04:11</code>；今日 <b>12/12</b> 满。邮件开头句 / 三问与 r362 三封零共用，含只对该论文成立的技术细节；落款两行，其后无任何行。<br>
+  回信核验（IMAP 只读）：INBOX <b>93</b>，<code>SINCE 05-Dec-2026</code> = <b>19</b>；新增 [92] 为 #293 退信 ⇒ <b>0 新实质回信、新退信 +1</b>。累计实质 <b>11 封 / 10 人</b>（11/296 ≈ 3.72%）。
+  </p>
+</div>
+
+<h3 class="sec">对各线的可执行建议（r363 · 6 线）</h3>
+<div class="card">
+  <ul>
+    <li><b>data</b>：若做语音 / 旁白数据，参考 Deep Speech 2（#684）的<b>中英双语</b>训练与 WaveGlow / Tacotron 2（#683 / #685）的<b>合成旁白扩增</b>，报 <b>WER / MOS + 测试语料</b>口径，合成数据须标「合成 / 未复现」。</li>
+    <li><b>video</b>（本线子线，附带）：旁白合成链路可对照「自回归 WaveNet（Tacotron 2）vs 非自回归 flow（WaveGlow）」，用 RTF / 采样率 / MOS 三口径选型，避免只报主观听感。</li>
+    <li><b>pretrain</b>：无（本轮为语音合成 / 识别经典，不直接改预训练配方；显式记「无」，不凑数）。</li>
+    <li><b>vision</b>：无（同上）。</li>
+    <li><b>harness</b>：无（同上）。</li>
+    <li><b>zhulong</b>：无（同上）。</li>
+    <li><b>designflow</b>：无（同上）。</li>
+  </ul>
+</div>
+
 <footer>
   research 线 · <code>research/daily/2026-12-07.html</code> · 自包含单文件 · 离线可开 · 推荐 = 待读线索，非结论。
 </footer>
