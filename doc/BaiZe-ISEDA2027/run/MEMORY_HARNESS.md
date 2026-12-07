@@ -2,57 +2,49 @@
 
 WAITING: 0
 
-## 🔴 9×100 run2 · arm1 RUNNING（87/100 · token 25.0% < 80% ✅ · 5min=31/31 success 非卡死 · last API 18:23:28） · wake750 18:24 · arm2/6/8 DONE · 18:30 nightmode 自动启 5 项目臂+1 个人臂=6 臂 · 09:30 自动停
+## 🔴 9×100 run2 · 6 arms RUNNING（nightmode ✅ 18:30 触发 · 5 project + 1 personal · 全部 5min 活跃 · 429=0） · wake751 18:35 · arm2/6/8 DONE · total pending=136
 
-### Token 预算（18:24 实测 · 5h rolling window · personal key 11_）
+### Token 预算（18:35 实测 · 5h rolling window）
 
-| 项 | 值 |
-|:--|:--|
-| 预算 | 100M tok / 5h 滚动窗口（个人 key 11_） |
-| 5h 已用 | **25.0M (25.0%)** ✅ < 80% |
-| 最近 API 调用 | 18:23:28（1s 前 · arm1·活跃） |
-| 5min 滑动窗口 | **31 成功请求** ✅ 非卡死（18:18-18:24 窗口） |
-| 10min 滑动窗口 | 74 成功请求 |
-| 429 累计 | 0 |
-
-### 9×100 run2 进度（18:24 · wake750 · prediction 文件实测）
-
-| arm | done/100 | pending | 状态 |
+| key | 5h 已用 | 预算 | 占比 |
 |:--|:--|:--|:--|
-| 0 | 69 | 31 | ⏸ idle（18:30 → port 9100 project） |
-| **1** | **87** | **13** | 🟢 **RUNNING**（port 9106 personal · PID=1456222 · 活跃） |
-| 2 | 101 | 0 | ✅ DONE |
-| 3 | 77 | 23 | ⏸ idle（18:30 → port 9102 project） |
-| 4 | 80 | 20 | ⏸ idle（18:30 → port 9101 project, replacement for arm1） |
-| 5 | 71 | 29 | ⏸ idle（18:30 → port 9104 project） |
-| 6 | 101 | 0 | ✅ DONE |
-| 7 | 75 | 25 | ⏸ idle（18:30 → port 9103 project, replacement for arm4） |
-| 8 | 101 | 0 | ✅ DONE |
+| personal（11_·port 9106） | **30.9M** | 100M | **30.9%** ✅ < 80% |
+| project（02_·port 9100-9105） | **9.0M** | 500M | **1.8%** ✅ < 80% |
 
-- **total pending = 141 cases** · **429 = 0** · sha256=a88158d2…09c01ec
-- **5min 滑动窗口**：31/31 成功 ✅ 非卡死（last 18:23:28）
-- **watchers**：start_nightmode PID=324515 alive · stop_nightmode PID=775561 alive · chain PID=595760 alive
-- **gw_proxy**：9106(personal,UP,key=11_) · 9107(personal,UP,备用) · 9100-9105 DOWN（18:30 nightmode 启动 project key）
-- **ETA（实时吞吐）**：18:30 后 6 臂并行（5 project + 1 personal）→ 141 cases ÷ ~32 cases/h ≈ **~4.4h → ~23:00 跑完**
-- **CPU/内存**：max pcpu=143% ✅ · load 28/224 ✅ · mem avail 764G ✅ · 无失控
+### 9×100 run2 进度（18:35 · wake751 · prediction 文件实测）
 
-### wake750 本轮动作（18:24）· 健康巡检 + 夜间模式就绪确认
+| arm | done/100 | pending | 状态 | port | last API |
+|:--|:--|:--|:--|:--|:--|
+| 0 | 69 | 31 | 🟢 RUNNING（project） | 9100 | 18:32:55 |
+| 1 | 92 | 8 | 🟢 RUNNING（personal） | 9106 | 18:33:08 |
+| 2 | 100 | 0 | ✅ DONE | — | — |
+| 3 | 77 | 23 | 🟢 RUNNING（project·刚启动） | 9102 | 刚启动待首请求 |
+| 4 | 80 | 20 | 🟢 RUNNING（project） | 9101 | 18:33:09 |
+| 5 | 71 | 29 | 🟢 RUNNING（project） | 9104 | 18:33:03 |
+| 6 | 100 | 0 | ✅ DONE | — | — |
+| 7 | 75 | 25 | 🟢 RUNNING（project） | 9103 | 18:32:51 |
+| 8 | 100 | 0 | ✅ DONE | — | — |
+
+- **total pending = 136 cases** · **429 = 0** · sha256=a88158d2…09c01ec
+- **5min 滑动窗口**：port 9100=6reqs · 9101=5 · 9102=0(刚启动) · 9103=9 · 9104=27 · 9106=44 → 全部活跃 ✅
+- **10min 实际吞吐**：7 prediction files created（含 day-mode arm1 产出 + project 臂首批）
+- **ETA（实时吞吐）**：136 cases ÷ ~32 cases/h ≈ **~4.2h → ~23:00 跑完**
+- **CPU/内存**：load 26/224 ✅ · mem avail 747G ✅ · CPU ~14% ✅ · 无失控
+
+### wake751 本轮动作（18:35）· nightmode 验证 + 健康巡检
 
 **巡检结果（全部 ✅）：**
-1. **arm1 活跃**：87/100（+2 since wake749），PID=1456222，bun 进程运行中
-2. **5min 滑动窗口**：31/31 success ✅ 非卡死（last API 18:23:28，1s 前）
-3. **token 预算**：25.0M/100M = 25% ✅ < 80%
-4. **429 = 0**（gw_proxy_usage_arm6.jsonl 全量扫描）
-5. **nightmode watchers alive**：start PID=324515(773s) · stop PID=775561(396s) · chain PID=595760(4075s)
-6. **night_mode_switch.sh status ✅**：9106 UP personal · 9100-9105 DOWN（预期）
-7. **系统健康**：load 28/224 · mem 764G avail · max pcpu 143% — 全部正常
+1. **nightmode 18:30 触发成功**：night_mode_switch.sh start 完成 · 9100-9105 全部 UP（project key）· 9106 保持 UP（personal key）
+2. **6 arms RUNNING**：arm0(9100) · arm1(9106 personal) · arm3(9102) · arm4(9101) · arm5(9104) · arm7(9103) — 全部 pending arm 已启动
+3. **arm1 进展**：92/100（+5 since wake750）· port 9106 personal · 活跃
+4. **5min 滑动窗口**：5/6 ports 有请求 ✅（port 9102/arm3 刚启动 3s，首请求待发——预期非卡死）
+5. **token 预算**：personal 30.9M/100M=30.9% ✅ · project 9.0M/500M=1.8% ✅
+6. **429 = 0**（全量 usage log 扫描）
+7. **arm6 未在跑**（已 DONE 100/100，无 retry）✅
+8. **系统健康**：load 26/224 · mem 747G avail · CPU 14% — 全部正常
+9. **nightmode watchers**：start_nightmode PID=324515(exited after trigger) · stop_nightmode PID=775561 alive（09:30 触发）
 
-**18:30 nightmode 触发预测（脚本逻辑分析）：**
-- start_nightmode watcher 在 18:30 触发 `night_mode_switch.sh start`
-- PROJECT_ARMS=(0 1 3 4 5 7)，arm1 已在 9106 运行 → 检测到后找替代臂
-- 预期分配：9100=arm0 · 9101=arm4(替代arm1) · 9102=arm3 · 9103=arm7(替代arm4) · 9104=arm5 · 9105=skip(无更多pending) · 9106=arm1(personal继续)
-- 结果：5 project 臂 + 1 personal 臂 = **6 臂并行**（只有 6 个 pending arm，第 7 槽空）
-- **下一步**：① 18:30 后验证 nightmode 是否成功启动 6 臂；② 每 wake 查各臂 5min 窗口+token+429；③ 项目级臂若 429 → nightmode stop 回退 personal 1 臂；④ 全部 done 后出 run2 报告
+**下一步**：① 下轮 wake 查各臂 5min 窗口（port 9102/arm3 应已有首请求）；② 监控 token 预算；③ 项目级 key 若 429 → nightmode stop 回退；④ 全部 done 后出 run2 报告
 
 ### 每轮唤醒必检
 
