@@ -2,24 +2,24 @@
 
 WAITING: 0
 
-## 🔴 9×100 run2 · arm2 RUNNING（97/100 · token 30.3% < 80% ✅ · 5min=39req 非卡死 · last API 17:43:40） · wake746 17:44 · 上班时段 1 臂串行 · all watchers alive
+## 🔴 9×100 run2 · arm2 RUNNING（98/100 · token 28.4% < 80% ✅ · 5min=38req 非卡死 · last API 17:48:06） · wake747 17:48 · 上班时段 1 臂串行 · all watchers alive · 18:30 nightmode 自动启 7 臂
 
-### Token 预算（17:43 实测 · 5h rolling window · personal key port9106→/tmp/gw_proxy_usage_arm6.jsonl）
+### Token 预算（17:48 实测 · 5h rolling window · personal key port9106→/tmp/gw_proxy_usage_arm6.jsonl）
 
 | 项 | 值 |
 |:--|:--|
 | 预算 | 100M tok / 5h 滚动窗口（个人 key 11_） |
-| 5h 已用 | **30.3M (30.3%)** ✅ < 80%（614 req，旧高用量条目持续滚出窗口） |
-| 最近 API 调用 | 17:43:40（3s 前 · arm2·sympy__sympy-12419 执行中，run_single PID=768311 · bun PID=768635 · 活跃 · iteration 5） |
-| 5min 滑动窗口 | **39 成功请求** ✅ 非卡死（>0；17:38:48-17:43:48 窗口内） |
+| 5h 已用 | **28.4M (28.4%)** ✅ < 80%（579 req） |
+| 最近 API 调用 | 17:48:06（0s 前 · arm2·django__django 执行中 · bun PID=2789157 · 活跃） |
+| 5min 滑动窗口 | **38 成功请求** ✅ 非卡死（>0；17:43:07-17:48:07 窗口内） |
 
-### 9×100 run2 进度（17:43 · wake746 · prediction 文件实测）
+### 9×100 run2 进度（17:48 · wake747 · prediction 文件实测）
 
 | arm | done/100 | pending | last_pred_mtime | 状态 |
 |:--|:--|:--|:--|:--|
 | 0 | 69 | 31 | 11:04 | ⏸ idle |
 | 1 | 81 | 19 | 11:05 | ⏸ idle |
-| **2** | **97** | **3** | **17:41** | 🟢 **RUNNING** PID=200585（sympy__sympy-12419 · run_single PID=768311 · bun PID=768635 · 活跃 · iteration 5 · cline.log 17:39 有活动） |
+| **2** | **98** | **2** | **17:44** | 🟢 **RUNNING** · bun PID=2789157（django__django · 活跃 · 18% CPU） |
 | 3 | 77 | 23 | 11:06 | ⏸ idle |
 | 4 | 80 | 20 | 11:06 | ⏸ idle |
 | 5 | 71 | 29 | 11:06 | ⏸ idle |
@@ -27,23 +27,23 @@ WAITING: 0
 | 7 | 75 | 25 | 11:05 | ⏸ idle |
 | 8 | 101 | 0 | 08:09 | ✅ DONE |
 
-- **total pending = 150 cases** · **429 = 0** · sha256=a88158d2…09c01ec
-- **5min 滑动窗口**：personal(9106) 39 成功请求 ✅ 非卡死（>0）；其余臂 idle（预期，白天 1 臂串行）
-- **串行顺序**：arm2(3) → arm1(19) → arm4(20) → arm3(23) → arm7(25) → arm5(29) → arm0(31)
+- **total pending = 149 cases** · **429 = 0** · sha256=a88158d2…09c01ec
+- **5min 滑动窗口**：personal(9106) 38 成功请求 ✅ 非卡死（>0）；其余臂 idle（预期，白天 1 臂串行）
+- **串行顺序**：arm2(2) → arm1(19) → arm4(20) → arm3(23) → arm7(25) → arm5(29) → arm0(31)
 - **watchers**：nightmode PID=608850 alive · chain PID=595760 alive · start_nightmode_at_1830 PID=1682698 alive
-- **gw_proxy**：9106(personal,UP,LISTEN pid=2773387) · 9107/9108(personal,UP idle) · 9100-9105 DOWN（白天停项目级，18:30 由 nightmode 启动）
-- **ETA（实时吞吐）**：arm2 剩 3 cases · 18:30 后 7 臂 ~32 cases/h → 剩余 150 cases ≈ 4.6h → **~23:00 跑完**
-- **CPU/内存自检**：max pcpu=1.5%（bun）· load 27.9/224 ✅ · 无失控进程
+- **gw_proxy**：9106(personal,UP) · 9100-9105 DOWN（白天停项目级，18:30 由 nightmode 启动）
+- **ETA（实时吞吐）**：arm2 剩 2 cases(~18:10 完) · 18:30 后 7 臂 ~32 cases/h → 剩余 149 cases ≈ 4.6h → **~23:00 跑完**
+- **CPU/内存自检**：max pcpu=18%（bun）· load 26/224 ✅ · mem 1143G/2015G(813G avail) ✅ · 无失控进程
 
-### wake746 本轮动作（17:44）
+### wake747 本轮动作（17:48）
 
-- **arm2 确认活跃**：PID 200585 → run_single PID=768311 → bun PID=768635 · 当前 case sympy__sympy-12419 · 97/100 done · cline.log 17:39:33 有新 API 请求（iteration 5, http_request_sent）
-- **5min 盲区检测**（用户令 2026-12-07 修）：17:43:48 查 /tmp/gw_proxy_usage_arm6.jsonl，5min 窗口(17:38:48-17:43:48)=39 成功请求，last API=17:43:40(3s 前) → ✅ 非卡死（>0）
-- **token 30.3% ✅**：5h 窗口 30.3M/100M（614 req），无超限风险
+- **arm2 确认活跃**：bun PID=2789157 · 当前 case django__django · 98/100 done · 18% CPU · last API 17:48:06(0s前)
+- **5min 盲区检测**（用户令 2026-12-07 修）：17:48:07 查 /tmp/gw_proxy_usage_arm6.jsonl，5min 窗口=38 成功请求，last API=17:48:06 → ✅ 非卡死
+- **token 28.4% ✅**：5h 窗口 28.4M/100M（579 req），无超限风险
 - **429 检测**：/tmp/gw_proxy_arm6.log 无 429 ✅
 - **nightmode watcher alive**：PID=608850 · 18:30 自动 night start / 09:30 day stop
-- **CPU/内存**：max pcpu=1.5%（bun）✅ · load 27.9/224 ✅ · 无失控
-- **下一步**：① arm2 完成后 chain 自动续启 arm1；② 18:30 nightmode 自动启 7 臂；③ 每 wake 查 arm2 活跃+token+5min 窗口+watchers；④ 若某臂 5min=0 且 ≥4 臂同卡 → 降并发
+- **CPU/内存**：max pcpu=18%（bun）✅ · load 26/224 ✅ · mem avail 813G ✅ · 无失控
+- **下一步**：① arm2(~18:10完) 后 chain 自动续启 arm1(personal key)；② 18:30 nightmode 自动启 6 项目级臂(9100-9105) + personal 9106 续跑 → 7 臂并行；③ 每 wake 查活跃臂+token+5min 窗口+watchers；④ 夜间项目级臂若 429 → nightmode stop 回退 personal 1 臂
 ### 🔜 夜间 7 臂切换（18:30 自动执行）
 
 **脚本** `run/harness/night_mode_switch.sh`（已验证 status ✅）：
