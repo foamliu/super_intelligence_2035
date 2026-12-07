@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-07 21:0x · r366 · 21:00 时窗）**：作者 **657** 人（编号最大 **657**，本轮 **+3**：Lutong Wang〔UCSD，TritonRoute〕/ Evangeline F. Y. Young〔CUHK，Dr. CU〕/ Takeshi Nakazawa〔Intel，Wafer Map CNN〕；Andrew B. Kahng 已有档 #554，不重复建档）· X 已核验 **236**（+0，三人均未读到可核验本人 X 外链，不猜）· 已发信 **296**（本轮 **+0**：A 5/5 满、今日 12/12 满 ⇒ 不新收 A、不发信）· 实质回信 **11 封 / 10 位作者**（发出口径 11/296 ≈3.72%；IMAP 只读 INBOX **96**，`SINCE 06-Dec-2026` = **11**；新增 [96] = ChatGPT 营销〔非回信/非退信〕⇒ **0 新实质回信、0 新退信**）· 自动 1 · 退信 **23** · 无应答(>14d) 32 · 未到期 **229** ⇒ 实质11+自动1+退信23+无应答32+未到期229=**296** ✔
 > **当前计数（2026-12-07 15:0x · r364 · 15:00 时窗）**：作者 **651** 人（编号最大 **651**，本轮 **+3**：Yuzhen Huang / Haonan Li / Tianyi Zhang〔BERTScore；⚠️ 与 #121 Tianyi Zhang（Purdue）及 HELM 同名作者均非同一人〕）· X 已核验 **236**（+0，三人均未读到可核验本人 X 外链，不猜）· 已发信 **296**（本轮 **+0**：今日 12/12 已满，只建档不发）· **🆕 退信 +1**：#296 Jonathan Shen `jonathanasdf@google.com`（r363 12:04 发出）→ INBOX [94] Google「Address not found」`NoSuchUser`（12:04:20）⇒ 状态 `未到期` → `退信` · 实质回信 **11 封 / 10 位作者**（发出口径 11/296 ≈3.72%；IMAP 只读 INBOX **94**，`SINCE 05-Dec-2026` = **20** 均已知〔[91] Miyato 已记 + [92]/[94] 退信 + 营销/CI/账单〕⇒ **0 新实质回信**）· 自动 1 · 退信 **22 → 23** · 无应答(>14d) 32 · 未到期 **230 → 229** ⇒ 实质11+自动1+退信23+无应答32+未到期229=**296** ✔
 > **当前计数（2026-12-07 12:0x · r363 · 12:00 时窗）**：作者 **648** 人（编号最大 **648**，本轮 **+3**：Ryan Prenger / Dario Amodei / Jonathan Shen）· X 已核验 **236**（+0，三人均未读到可核验本人 X 外链，不猜）· 已发信 **296**（本轮 **+1**：#296 Jonathan Shen〔`jonathanasdf@google.com`，Tacotron 2 `1712.05884`，B 轨 #685，一作 / Google，中文 188 汉字，`SENT OK 12:04:11`〕；今日 **12/12** 满）· **🆕 退信 +1**：#293 Awni Hannun `awnihannun@baidu.com`（r362 09:04 发出）→ INBOX [92] `550 5.7.1 User not found`（09:04:38）⇒ 状态 `未到期` → `退信` · 实质回信 **11 封 / 10 位作者**（发出口径 11/296 ≈3.72%；IMAP 只读 INBOX **93**，`SINCE 05-Dec-2026` = **19** 均已知〔[91] Miyato 已记 + [92] 退信 + 营销/CI/账单〕⇒ **0 新实质回信**）· 自动 1 · 退信 **21 → 22** · 无应答(>14d) 32 · 未到期 **230**（#293 转退信 −1、新增 #296 未到期 +1，净 230）⇒ 实质11+自动1+退信22+无应答32+未到期230=**296** ✔
 > **当前计数（2026-12-07 09:0x · r362 · 09:00 时窗）**：作者 **645** 人（编号最大 **645**，本轮 **+3**：Awni Hannun / Liyuan Liu / Leslie N. Smith）· X 已核验 **236**（+0，三人均未读到可核验本人 X 外链，不猜）· 已发信 **295**（本轮 **+3**：#293 Awni Hannun〔`awnihannun@baidu.com`，Deep Speech `1412.5567`，B 轨 #680，一作 / Baidu SVAIL，英文 184 词，`SENT OK 09:04:38`〕· #294 Liyuan Liu〔`ll2@illinois.edu`，RAdam `1908.03265`，B 轨 #681，一作 / UIUC，中文 187 汉字，`SENT OK 09:04:40`〕· #295 Leslie N. Smith〔`leslie.smith@nrl.navy.mil`，CLR `1506.01186`，B 轨 #682，独著 / NRL，英文 179 词，`SENT OK 09:04:43`〕；今日 **11/12**）· **🆕 实质回信 +1**：Takeru Miyato（Spectral Norm `1802.05957` #291）于 2026-12-07 06:38（约 35 分钟）日文回信，摘录落盘 `replies/1802.05957.md` ⇒ 状态 `已回复` · 实质回信 **11 封 / 10 位作者**（11/295 ≈3.73%）· 自动 1 · **退信 21** · 无应答(>14d) 32 · **未到期 230**（本轮校正口径：按「发出 − 实质回信 − 自动 − 退信 − 无应答」重算；此前 r360/r361 的未到期未扣除累计实质回信，多计 10）⇒ 实质11+自动1+退信21+无应答32+未到期230=**295** ✔ · IMAP 只读 INBOX **91**，`SINCE 05-Dec-2026` = **17**（[86] Muennighoff 已记 + [91] Miyato 实质回信 + 营销 / CI / 账单 / 三封退信）⇒ **新实质回信 +1、新退信 0**
@@ -9039,3 +9040,42 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪**（今日发信 12/12 已满；本轮只建档不发） |
 | 备注 | 价值点：**模拟版图自动化**（网表 → 参数化版图，开源）→ serves **designflow / zhulong / harness / vision**；模拟域工具链重，扩题须先解决可离线复跑与许可。 |
+
+### 655. Lutong Wang
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Lutong Wang（`语言=中文(判据=拼音姓名族属 + 美国机构 UC San Diego)`） |
+| 机构 | **University of California San Diego（UCSD）**（TritonRoute 共同作者；OpenAlex `authorships` 机构） |
+| 代表论文 | **TritonRoute: The Open-Source Detailed Router**（`10.1109/tcad.2020.3003234`，B 轨 #692，共同作者 / 共 3 人，IEEE TCAD 2020，被引 69） |
+| 邮箱 | 未核（不猜；论文为 IEEE 付费墙，PDF 未取；如需发信先查 UCSD 主页） |
+| 主页 | 未可靠定位（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪**（今日发信 12/12 已满；本轮只建档不发） |
+| 备注 | 价值点：**开源 detailed routing**（ISPD-2018 DRC-clean + 内存路由库）→ serves **designflow / zhulong / harness**；同组资深作者 Andrew B. Kahng 已在档（#554，`abk@ucsd.edu` 已核、已发信），按「同论文 ≤1」本论文不另发。 |
+
+### 656. Evangeline F. Y. Young
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Evangeline F. Y. Young（`语言=英文(判据=英文姓名 + 香港中文大学〔英文授课/英文名〕；不用中文)`） |
+| 机构 | **The Chinese University of Hong Kong（CUHK，CSE）**（Dr. CU 资深作者；OpenAlex `authorships` 机构） |
+| 代表论文 | **Dr. CU: Detailed Routing by Sparse Grid Graph and Minimum-Area-Captured Path Search**（`10.1109/tcad.2019.2927542`，B 轨 #693，资深作者 / 共 4 人，IEEE TCAD 2019，被引 52） |
+| 邮箱 | 未核（不猜；IEEE 付费墙 PDF 未取；如需发信先查 CUHK CSE 官方人员页） |
+| 主页 | 未可靠定位（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪**（今日发信 12/12 已满；本轮只建档不发） |
+| 备注 | 价值点：**detailed routing / EDA 算法权威**（稀疏网格图 + min-area 正确构造路径 + 并行）→ serves **designflow / zhulong / harness**；与 #652 Zhengyuan Shi / #653 Min Li（CUHK CSE 电路表示）同校不同组，注意消歧。 |
+
+### 657. Takeshi Nakazawa
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Takeshi Nakazawa（`语言=日本語(判据=日本姓名族属；机构 Intel 为美国，但姓名族属优先)`） |
+| 机构 | **Intel**（Wafer Map CNN 一作；OpenAlex `authorships` 记 Intel〔United States〕） |
+| 代表论文 | **Wafer Map Defect Pattern Classification and Image Retrieval Using Convolutional Neural Network**（`10.1109/tsm.2018.2795466`，B 轨 #694，一作 / 共 2 人，IEEE TSM 2018，被引 454） |
+| 邮箱 | 未找到（不猜；论文为 IEEE 付费墙，PDF 未取；企业邮箱不公开） |
+| 主页 | 未可靠定位（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪**（今日发信 12/12 已满；本轮只建档不发；如需发信须先确认当前在职与地址） |
+| 备注 | 价值点：**晶圆图缺陷分类 + 合成→真实迁移**（存储/半导体制造）→ serves **vision / data / harness**；与长鑫 DRAM 制造域直接相关，是「良率/缺陷 ML」入口作者。 |

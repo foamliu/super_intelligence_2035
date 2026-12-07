@@ -359,6 +359,48 @@
   </ul>
 </div>
 
+<h3 class="sec">B 轨 · 追加经典论文（r366 · +3 · 累计 694 · 全部 DOI 核验 / 无 arXiv）</h3>
+<div class="card">
+  <ul>
+    <li><b>#692 TritonRoute: The Open-Source Detailed Router</b> · Andrew B. Kahng et al.（UC San Diego）· <b>69</b> 被引〔&lt;500 按「本领域权威 / 开源 detailed routing」收〕· DOI <a href="https://doi.org/10.1109/tcad.2020.3003234">10.1109/tcad.2020.3003234</a> —— 开源 detailed router：内存路由数据库 + 端到端理解连通性/设计规则，ISPD-2018 工业基准给出 <b>DRC-clean</b> 布线解，宽松开源；IEEE TCAD 2020；serves designflow / zhulong / harness。</li>
+    <li><b>#693 Dr. CU: Detailed Routing by Sparse Grid Graph and Minimum-Area-Captured Path Search</b> · Gengjie Chen et al.（CUHK）· <b>52</b> 被引 · DOI <a href="https://doi.org/10.1109/tcad.2019.2927542">10.1109/tcad.2019.2927542</a> —— 两级稀疏数据结构压缩 3-D 布线网格 + <b>min-area correct-by-construction</b> 路径搜索 + BSP 并行，DRC 违例较同类学术 detailed router 降 <b>1–2 个数量级</b>；IEEE TCAD 2019；serves designflow / zhulong / harness。</li>
+    <li><b>#694 Wafer Map Defect Pattern Classification and Image Retrieval Using Convolutional Neural Network</b> · Takeshi Nakazawa &amp; Deepak V. Kulkarni（Intel）· <b>454</b> 被引〔&lt;500，按「本领域权威 · 晶圆图缺陷分类奠基」收〕· DOI <a href="https://doi.org/10.1109/tsm.2018.2795466">10.1109/tsm.2018.2795466</a> —— CNN 做晶圆图缺陷分类 + 检索：<b>22</b> 类 <b>28,600</b> 张合成晶圆图训练，<b>6,600</b> 测试 <b>98.2%</b>；<b>1,191</b> 张真实晶圆图验证「仅合成数据训练也能高精度分类真实」；IEEE TSM 2018；serves vision / data / harness（半导体/存储制造域）。</li>
+  </ul>
+  <p class="small">核验：三篇均<b>无 arXiv 预印本</b>（arXiv <code>ti:"TritonRoute"</code> 实测空 feed）⇒ 改用 OpenAlex 一手元数据 3/3 <code>200</code>（69 / 52 / 454，查询日 2026-12-07）+ DOI 3/3 <code>302</code>（→ IEEE Xplore doc 9120211 / 8758352 / 8263132）；<b>PDF 因 IEEE 付费墙未下载</b>（如实标注未取）；标题 / 作者 / 年份 / venue / 机构均取 OpenAlex <code>authorships</code>。三篇标题 + DOI 条目级查重 0 命中；补此前 <code>wafer/defect/semiconductor/yield</code> 全空的<b>制造/良率 ML</b>空白。</p>
+</div>
+
+<h3 class="sec">✉️ 回信 · r366（IMAP 只读复核：0 新实质回信、0 新退信）</h3>
+<div class="card">
+  <ul>
+    <li>IMAP 只读（<code>imap.yeah.net:993</code>，<code>select readonly</code> + <code>BODY.PEEK</code>，未改 <code>\Seen</code>）：INBOX <b>96</b>（r365 后 95 → 96），<code>SINCE 06-Dec-2026</code> = <b>11</b>。</li>
+    <li>新增 [96] = <b>ChatGPT 营销</b>（「有 4 种新图像风格…」）⇒ <b>非回信、非退信</b>。已有回信人 Chengxi Li（[95]）无新跟进。</li>
+    <li><b>本轮 0 新首发实质回信、0 新退信</b>；累计实质 <b>11 封 / 10 人 ≈3.72%</b>（11/296）不变。</li>
+  </ul>
+</div>
+
+<h3 class="sec">附录 · r366 追加（B 轨取源 · 去重 · 变更说明）</h3>
+<div class="card">
+  <p class="small">
+  取数：三篇经典均<b>不在 arXiv</b> ⇒ 以 OpenAlex <code>api.openalex.org/works?search=…</code> 定位真记录并取 <code>cited_by_count</code> / 作者 / 机构 / venue，再以 <code>doi.org/&lt;DOI&gt;</code> 验 <code>302</code> 跳转 IEEE Xplore；<b>不臆造 arXiv ID</b>。<br>
+  去重：<code>10.1109/tcad.2020.3003234</code> / <code>10.1109/tcad.2019.2927542</code> / <code>10.1109/tsm.2018.2795466</code> 及标题在 <code>PAPERS.md</code> 条目级 grep 均 0 命中；TritonRoute / Dr. CU / FastRoute / CUGR / ABCDPlace / SoftMC 此前亦 0 命中 ⇒ 补「布线 / 制造」空白。<br>
+  作者信：本轮 <b>0</b>（A 5/5、今日 12/12 均满；只建档不发）。<br>
+  回信核验（IMAP 只读）：INBOX <b>96</b>，新增 [96] 为 ChatGPT 营销 ⇒ <b>0 新实质回信、0 新退信</b>；累计实质 <b>11 封 / 10 人</b>（11/296 ≈ 3.72%）。<br>
+  <b>晚报复核说明（r365 → r366）</b>：① A 今日 5/5 仍满 ⇒ 不新收 A；② 发信今日 12/12 仍满 ⇒ 0 发信；③ B 经典 691 → <b>694</b>（+3，布线×2 + 晶圆图缺陷×1）；④ 作者网 654 → <b>657</b>；⑤ 回信 / 退信累计不变（0 新）；所有零结果与原口径如实列。
+  </p>
+</div>
+
+<h3 class="sec">对各线的可执行建议（r366 · 6 线）</h3>
+<div class="card">
+  <ul>
+    <li><b>designflow</b>：① 若扩<b>布线 / DRC</b> 域，用 <b>TritonRoute</b>（ISPD-2018 DRC-clean，开源）与 <b>Dr. CU</b>（min-area 正确构造路径 + 稀疏网格）做<b>可离线复跑</b>的布线判分基线（以 DRC 违例数 / open·short / routed 完整性为断言），而非只判文本；② 晶圆图缺陷（#694）可作<b>制造域看图题</b>素材（保持「不看图做不对」）。<code>3. 论文作者自报，本线未复现</code>。</li>
+    <li><b>zhulong</b>：布线类任务纳入评测前，先确认 <code>.75</code> 是否有可用 detailed router / DRC 工具链（或 TritonRoute+OpenROAD 可离线复现）；缺工具按铁律记 <code>infra</code>，不降级为文本题、不据此下能力结论。</li>
+    <li><b>harness</b>：把布线判分统一为「DRC 违例 + 连通性」可执行指标；把缺陷分类的<b>按类准确率 / 混淆</b>作判分模板；两类都须报 <code>cheat rate</code>（不许绕开看图 / 工具执行）。</li>
+    <li><b>vision</b>：<b>晶圆图缺陷</b>（#694）的「合成→真实」迁移口径可借鉴到波形图 / 版图截图合成数据，但<b>不得</b>用合成捷径绕开「看图」要求；工业图像分类（缺陷/异常）是新增看图题型来源。</li>
+    <li><b>data</b>：#694 的「合成数据生成（22 类 / 28,600 张）+ 真实数据迁移评估（1,191 张）」是可复用的<b>合成→真实</b>数据工厂范式（重点在<b>真实留出集评估</b>，不只看合成测试集）。</li>
+    <li><b>pretrain / posttrain</b>：无（本轮为布线 / 制造图像方法类，不直接改预训练或后训练配方；显式记「无」，不凑数）。</li>
+  </ul>
+</div>
+
 <footer>
   research 线 · <code>research/daily/2026-12-07.html</code> · 自包含单文件 · 离线可开 · 推荐 = 待读线索，非结论。
 </footer>
