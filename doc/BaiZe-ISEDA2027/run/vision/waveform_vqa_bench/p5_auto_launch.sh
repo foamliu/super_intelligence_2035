@@ -19,7 +19,9 @@ fi
 echo "[p5_auto] $(date) NFS healthy. Launching P5 eval."
 
 cd "$DIR"
-$PY stage3_p5_code.py --stage eval --port "$PORT" --n-runs "$N_RUNS" --gpu "$GPU"
+LOCAL_MODEL=""
+[ -d /tmp/Qwen3.5-2B ] && LOCAL_MODEL="QWEN35_VQA_MODEL=/tmp/Qwen3.5-2B"
+$LOCAL_MODEL $PY stage3_p5_code.py --stage eval --port "$PORT" --n-runs "$N_RUNS" --gpu "$GPU"
 EXIT=$?
 echo "[p5_auto] $(date) P5 eval exit=$EXIT"
 exit $EXIT
