@@ -15,9 +15,14 @@ HERE="$(cd "$(dirname "$0")" && pwd)"
 VF_DIR="$HERE/swebench_verified_full"
 GW_PROXY_DIR="/nas_train/app.e0031982/harness_work"
 
-# Personal key (from task spec — NOT written to git/MEMORY/logs)
-PERSONAL_KEY="11_54973_c687c8be-0f99-4c3a-8897-53f43dbdf452"
-PERSONAL_UPSTREAM="http://agi-gateway.cxmt.com/token"
+# Personal key (read from gitignored .personal_key.env — NOT in git/MEMORY/logs)
+PERSONAL_KEY_FILE="$HERE/.personal_key.env"
+if [ -f "$PERSONAL_KEY_FILE" ]; then
+  source "$PERSONAL_KEY_FILE"
+else
+  echo "ERROR: $PERSONAL_KEY_FILE not found" >&2
+  exit 1
+fi
 
 # Project key (read from mm_2x3_config.json — NOT written to git/MEMORY/logs)
 KEY_FILE="$HERE/swebench_mm/mm_2x3_config.json"

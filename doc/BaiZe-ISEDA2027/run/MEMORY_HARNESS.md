@@ -2,57 +2,64 @@
 
 WAITING: 0
 
-## 🔴 9×100 run2 · arm2 PAUSED（token 86.8%） · wake725 14:19 · 夜间脚本就绪
+## 🔴 9×100 run2 · ALL ARMS IDLE（token 86.8% > 80%） · wake726 14:32 · 预算恢复 ~16:02
 
-### Token 预算（14:10 实测 · 5h rolling window · 个人 key）
+### Token 预算（14:32 实测 · 5h rolling window · 个人 key · 精确计算）
 
 | 项 | 值 |
 |:--|:--|
 | 预算 | 100M tok / 5h 滚动窗口（个人 key） |
-| 5h 已用 | **86.8M (86.8%)** · arm2 已 kill，预算停止增长 |
+| 5h 已用 | **86.8M (86.8%)** · 无臂在跑，预算停止增长 |
 | arm6 累计 | 57.6M（11:00-13:20 → **16:00 起滑出**） |
 | arm2 累计 | 13.0M（10:53-14:02 → **15:53 起滑出**） |
-| arm0-5,7 旧 | 16.2M（11:06-11:11 → 16:06 起滑出） |
+| arm0-5,7 旧 | 18.3M（11:06-11:11 → **16:06 起滑出**） |
 
-**老化时间表**：15:53 arm2(13M)滑出→73.8M(<80%✅) → **恢复 arm2** · 16:00 arm6(57.6M)开始滑出→预算急降 · 18:30 夜间启动时预算~25M✅
+**精确老化（1431 条实测 token 计算）**：
+- 15:57 → 83.3M（83.3%）仍 >80% ❌
+- **16:02 → 76.1M（76.1%）< 80% ✅ → 恢复 arm2**
+- 18:30 夜间启动时预算 ~25M ✅
 
-### 9×100 run2 进度（14:10 · wake725 · 全臂 empty patch 复验 = 0 infra-retry）
+### 9×100 run2 进度（14:32 · wake726 · ablation set 100 重算）
 
-| arm | done | pending | non_empty | ability_skip | last_success | 状态 |
-|:--|:--|:--|:--|:--|:--|:--|
-| 0 | 69 | 31 | 33 | 36 | 11:11 | ⏸ waiting |
-| 1 | 81 | 19 | 42 | 39 | 11:11 | ⏸ waiting |
-| **2** | **85** | **15** | **52** | **33** | **14:02** | ⏸ **PAUSED**（token 86.8%, ~15:53 恢复） |
-| 3 | 77 | 23 | 43 | 34 | 11:06 | ⏸ waiting |
-| 4 | 80 | 20 | 45 | 35 | 11:06 | ⏸ waiting |
-| 5 | 71 | 29 | 36 | 35 | 11:11 | ⏸ waiting |
-| 6 | 100 | 0 | 83 | 17 | 13:20 | ✅ DONE（0 infra-retry, 17 ability-skip） |
-| 7 | 75 | 25 | 40 | 35 | 11:11 | ⏸ waiting |
-| 8 | 100 | 0 | 85 | 15 | 08:09 | ✅ DONE（0 infra-retry, 15 ability-skip） |
+| arm | done/100 | pending | non_empty | last_success | 状态 |
+|:--|:--|:--|:--|:--|:--|
+| 0 | 69 | 31 | 33 | 11:11 | ⏸ idle |
+| 1 | 81 | 19 | 42 | 11:11 | ⏸ idle |
+| **2** | **85** | **15** | **52** | **14:02** | ⏸ **PAUSED**（token 86.8%, ~16:02 恢复） |
+| 3 | 77 | 23 | 43 | 11:06 | ⏸ idle |
+| 4 | 80 | 20 | 45 | 11:06 | ⏸ idle |
+| 5 | 71 | 29 | 36 | 11:11 | ⏸ idle |
+| 6 | 100 | 0 | 64 | 13:20 | ✅ DONE |
+| 7 | 75 | 25 | 40 | 11:11 | ⏸ idle |
+| 8 | 100 | 0 | 85 | 08:09 | ✅ DONE |
 
 - **total pending = 162 cases** · **429 = 0** · **token 采集✅** · sha256=a88158d2…09c01ec
-- **空 patch 复验**：9 臂全部 0 infra-retry → 所有空 patch = 能力不足（rc=None, 无 error）→ **不许 retry**（用户令）
+- **空 patch = 能力不足**（0 infra-retry）→ **不许 retry**（用户令）
 - **串行顺序**：arm2(15) → arm1(19) → arm4(20) → arm3(23) → arm7(25) → arm5(29) → arm0(31)
-- **系统健康**：load 36/224✅ · mem avail 733G✅ · harness 无失控 · pretrain torchrun RUNNING✅
+- **系统健康**：load 36/224✅ · harness 无失控 · 9 gw_proxy idle on ports 9100-9108 (all personal key)
 - **5min 滑动窗口**：所有臂 0 成功请求（无臂在跑 = 预算暂停，非卡死）
+
+### wake726 本轮修复
+
+- **API key 泄漏修复**：night_mode_switch.sh 原硬编码个人 key（commit a0ab1402af 已入库）→ 改为读 gitignored `.personal_key.env`；.gitignore 已加规则
+- **预算老化精确计算**：用 1431 条 token 记录计算，16:02 降至 76.1%（< 80%）
 
 ### 🔜 夜间 7 臂切换（18:30 自动执行）
 
-**脚本** `run/harness/night_mode_switch.sh`（已创建+验证）：
+**脚本** `run/harness/night_mode_switch.sh`（已验证 status ✅）：
 - `start`：kill gw_proxy 9100-9105 → 项目级 key 重启（/v1）→ 启动 arm0,1,3,4,5,7（6 臂并行）· 9106 保持个人 key → arm2 串行
 - `stop`：kill 项目级 6 臂 → 只留个人 key 1 臂（09:30 执行）
-- `status`：显示各端口 key 类型 + 臂运行状态
-- **serial_arm_runner.sh 已改**：支持 `GW_PROXY_PORT_OVERRIDE` 环境变量（arm2→port 9106）
 - **端口映射**：9100-9105=项目级 key（arm0,1,3,4,5,7）· 9106=个人 key（arm2）
-- **🚫 key 不入文件**：个人 key 硬编码在脚本、项目 key 运行时从 mm_2x3_config.json 读取
+- **🚫 key 不入文件**：个人 key 从 `.personal_key.env`（gitignored）读取、项目 key 从 `mm_2x3_config.json`（gitignored）读取
 
 ### 每轮唤醒必检
 
-1. **token 预算** < 80% → 恢复 arm2（预计 ~15:53）；> 80% → 保持暂停
-2. **18:30**：执行 `bash night_mode_switch.sh start`
-3. **09:30 次日**：执行 `bash night_mode_switch.sh stop`
-4. 最近 5min 成功请求数 → 0=卡死（区分「暂停」vs「卡死」）
-5. 项目级 key 429 → 立即 `bash night_mode_switch.sh stop` 回退个人 key 1 臂
+1. **token 预算** < 80% → 恢复 arm2（预计 **~16:02**）；> 80% → 保持暂停，不报卡死
+2. **16:02 后**：`ABLATION_IDS_FILE=<abs>/ablation_set_100.txt GW_PROXY_PORT_OVERRIDE=9106 bash serial_arm_runner.sh 2 run2`
+3. **18:30**：执行 `bash night_mode_switch.sh start`
+4. **09:30 次日**：执行 `bash night_mode_switch.sh stop`
+5. 最近 5min 成功请求数 → 0=卡死（区分「暂停」vs「卡死」）
+6. 项目级 key 429 → 立即 `bash night_mode_switch.sh stop` 回退个人 key 1 臂
 
 > 📦 arm8 run1 eval=58%（金标）· run2 eval=49%（含19 infra missing，补跑后重 eval）
 > 📦 9×100 ablation run1 结果：arm4=60% · arm8=58% · arm0/6=52% · arm5=51% · arm7=50% · arm3=48% · arm1/2=46%

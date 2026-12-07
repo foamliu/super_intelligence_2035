@@ -34,6 +34,7 @@ doc/BaiZe-ISEDA2027/run/harness/terminalbench/manifests/
 doc/BaiZe-ISEDA2027/run/harness/terminalbench/traces/
 # SWE-bench Multimodal 2x3 eval machine products (config w/ keys, predictions, logs)
 doc/BaiZe-ISEDA2027/run/harness/swebench_mm/mm_2x3_config.json
+doc/BaiZe-ISEDA2027/run/harness/.personal_key.env
 doc/BaiZe-ISEDA2027/run/harness/swebench_mm/predictions_2x3/
 doc/BaiZe-ISEDA2027/run/harness/swebench_mm/logs_2x3/
 doc/BaiZe-ISEDA2027/run/harness/swebench_mm/reports_2x3/
