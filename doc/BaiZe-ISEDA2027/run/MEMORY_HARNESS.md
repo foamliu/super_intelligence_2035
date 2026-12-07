@@ -5,48 +5,42 @@ WAITING: 0
 ```
 PHASE:        9×200 run3 (ablation_set_200.txt) · both keys dead · waiting for personal key recovery ~09:47
 已完成:       9×100 run1+run2 (含 token 采集) · 报告已出 · 9×200 run3 进行中 (974/1800)
-当前动作:     wake835 07:41 · personal key 429(exhausted, recovery ~09:47) · project key 403(dead) · watcher running (PID 3280250) · 5min滑动窗口全0 · no arms running
+当前动作:     wake837 07:53 · personal key 429(exhausted, recovery ~09:47) · project key 403(dead) · watcher PID 3280250 running · 5min滑动窗口全0 · no arms running · health OK
 下一步:       watcher auto-resumes when personal key OK (~09:47) · 09:30 day mode (1 arm serial) · need new project key for night parallel
 阻塞:         personal key 429 exhausted until ~09:47 · project key 403 Forbidden · no API access until personal key recovers
 ERROR_COUNT:  0
 ```
 
-## 🚀 9×200 run3 · wake835 07:41 · both keys dead · 5min滑动窗口全0 · watcher running
+## 🚀 9×200 run3 · wake837 07:53 · both keys dead · 5min滑动窗口全0 · watcher running
 
-- **时间**: 2026-12-08 07:41 CST（night mode 18:30~09:30，剩余 ~1.8h）
+- **时间**: 2026-12-08 07:53 CST（night mode 18:30~09:30，剩余 ~1.6h）
 - **personal key (port 9106)**: **429 — token budget exhausted**
-  - Gateway direct check (07:41): "API Key Token总额度已用完，请等待2小时5分钟43秒后重试" → recovery ~09:47
+  - Gateway direct check (07:49): "请等待1小时58分钟18秒后重试" → recovery ~09:47
   - gw_proxy PID 2773387 still running (timing out on 429)
-- **project key (port 9090)**: **403 Forbidden** (dead since 12-07, still dead)
-  - gw_proxy PID 2960166 still running but returning 403
+- **project key (port 9090)**: **403 Forbidden** (dead since 12-07, still dead at 07:49)
+  - Direct gateway test: HTTP 403 Forbidden · gw_proxy PID 2960166 running but useless
   - **需用户/运维提供新 project key** 恢复 night mode 并行
-- **5min滑动窗口** (07:41): ALL 9 arms = 0 successful requests
-  - Last success: arm6 at 07:21:56 (personal key exhausted ~07:28)
-  - arm0-5,7: last success 05:08 · arm2: 14:02(yesterday) · arm8: usage in JSON not gw_proxy log
-- **watcher_run3** (PID 3280250): running ✅ · canary-guard active
-  - Checks personal key every 30s → if 429, skips and waits
+- **5min滑动窗口** (07:53): ALL arms = 0 successful requests (no arms running, expected)
+- **watcher_run3** (PID 3280250, etime 18min): running ✅
+  - Checks personal key every 30s → 429 → skips and waits
   - Will auto-resume when personal key recovers (~09:47)
   - At 09:30 → day mode (kill project arms if any, personal 1 arm only)
   - Log: `/tmp/auto_arm_watcher_run3.log`
-- **进度**（07:41）:
+- **进度**（07:53, 实测 `ls predictions_ablate_*_run3/*.json`）:
   - arm0: 100/200 · arm1: 100/200 · arm2: 170/200
   - arm3: 100/200 · arm4: 101/200 · arm5: 103/200
   - arm6: 100/200 · arm7: 100/200 · arm8: 100/200
   - 总 done: 974/1800 · 总 remaining: 826
-- **Token采集 run3**: ✅ working (usage in prediction JSONs)
-  - arm0: 38/100 · arm1: 52/100 · arm2: 53/170 · arm3: 49/100 · arm4: 47/101
-  - arm5: 64/103 · arm6: 77/100 · arm7: 58/100 · arm8: 91/100
-  - 低覆盖=429/infra失败无usage + run1复用无usage
 - **ETA** (吞吐=0, both keys dead): **∞** until ~09:47
   - After recovery (day mode 1 arm): 826 / 27 cases/5h ≈ 153h ≈ 6.4 days
   - If new project key arrives (night 7 arms): 826 / 162 cases/5h ≈ 25.5h ≈ ~1 day
-- **系统健康**: load ~25/224 ✅ · mem avail ~822G ✅ · no CPU/mem issues · pretrain 正常
+- **系统健康**: load 25.8/224 ✅ · mem avail 822G ✅ · no CPU/mem issues
 - **Run2 数据**: ✅ safe (9×101/100) · report 14020B · ablation_set_200.txt 200 lines
 - **research 日报 2026-12-08**: 无 harness 相关建议
 - **📦 体积**: TASK≈32KB / MEMORY≈12KB
 
 > 📦 wake808~835 心跳 (05:02~07:33, project key 429→401→403 演变, arm2 139→170, usage_log stopped, pgrep bug fix) → daily-memories-harness/2026-12-08.md
-> 📦 wake836 07:46 心跳: both keys dead · personal 429 recovery ~09:48 · watcher PID 3280250 running · 974/1800 · no arms running · health OK
+> 📦 wake836~837 心跳 (07:46~07:53, both keys dead, personal 429 recovery ~09:47, watcher running, 974/1800, health OK) → daily-memories-harness/2026-12-08.md
 
 ### 每轮唤醒必检
 
