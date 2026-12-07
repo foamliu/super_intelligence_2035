@@ -2,47 +2,49 @@
 
 WAITING: 0
 
-## 🔴 9×100 run2 · 4 ARMS RUNNING (arm3/4/5/7 on project key) · all active in 5min sliding window · 840/900 done · 60 pending · wake768 22:18
+## 🔴 9×100 run2 · 4 ARMS RUNNING (arm3/4/5/7 on project key) · all active in 5min sliding window · 843/900 done · 57 pending · wake769 22:25
 
-### Token 预算（22:17 实测 · 5h rolling window · gw_proxy usage JSONL 求和）
+### Token 预算（22:25 实测 · 5h rolling window · gw_proxy usage JSONL 求和）
 
 | key | 5h 已用 | 预算 | 占比 | 429 |
 |:--|:--|:--|:--|:--|
-| project（02_·ports 9100-9105） | 132.7M | 500M | 26.5% ✅ | 0 ✅ HTTP 200 |
-| personal（11_·ports 9106-9108） | 85.9M | 100M | **85.9%** 🔴 >80% | 0 ✅ 不启用 |
+| project（02_·ports 9100-9105） | 144.0M | 500M | 28.8% ✅ | 0 ✅ HTTP 200 |
+| personal（11_·ports 9106-9108） | 85.4M | 100M | **85.4%** 🔴 >80% | 0 ✅ 不启用 |
 
-### 9×100 run2 进度（22:17 · wake768 · file count）
+### 9×100 run2 进度（22:25 · wake769 · file count）
 
 | arm | done/100 | pending | 状态 | port | key | 5min API reqs | last req |
 |:--|:--|:--|:--|:--|:--|:--|:--|
 | 0 | 101 | 0 | ✅ DONE | — | — | — | — |
 | 1 | 101 | 0 | ✅ DONE | — | — | — | — |
 | 2 | 101 | 0 | ✅ DONE | — | — | — | — |
-| 3 | 82 | 18 | 🟢 RUNNING | 9101 | project | 127 | 6s ago |
-| 4 | 91 | 9 | 🟢 RUNNING | 9100 | project | 40 | 1s ago |
-| 5 | 80 | 20 | 🟢 RUNNING | 9104 | project | 31 | 1s ago |
+| 3 | 82 | 18 | 🟢 RUNNING | 9101 | project | 114 | 22:22:25 |
+| 4 | 93 | 7 | 🟢 RUNNING | 9100 | project | 97 | 22:22:25 |
+| 5 | 80 | 20 | 🟢 RUNNING | 9104 | project | 85 | 22:21:58 |
 | 6 | 101 | 0 | ✅ DONE | — | — | — | — |
-| 7 | 82 | 18 | 🟢 RUNNING | 9105 | project | 9 | 23s ago |
+| 7 | 83 | 17 | 🟢 RUNNING | 9105 | project | 118 | 22:22:23 |
 | 8 | 101 | 0 | ✅ DONE | — | — | — | — |
 
-- **total done=840 / pending=60** · sha256(ablation_set_100)=a88158d2…09c01ec
-- **5min 滑动窗口**（按 port→gw_proxy log 映射：arm3→arm1.jsonl=127, arm4→arm0.jsonl=40, arm5→arm5.jsonl=31, arm7→arm7.jsonl=9）：4 臂全部活跃 ✅ 无卡死
-- **10min case completion**：5 cases（arm3=1, arm4=1, arm5=1, arm7=2）→ throughput=30 cases/h
-- **ETA**：60 / 30 = 2.0h → ETA ~00:17
-- **personal key 85.9%** > 80% threshold → 不启动 personal arm
-- **CPU/内存自检**：load 26.5/224 ✅ · mem avail 847G ✅ · 本线最高 opencode 16.1% <80核 ✅（满足 10-30/11-02 硬判据）
+- **total done=843 / pending=57** · sha256(ablation_set_100)=a88158d2…09c01ec
+- **port→usage_log 映射**（gw_proxy 按 port 写 log，非按 arm）：arm3→port9101→arm1.jsonl=114, arm4→port9100→arm0.jsonl=97, arm5→port9104→arm5.jsonl=85, arm7→port9105→arm7.jsonl=118
+- **5min 滑动窗口**：4 臂全部活跃 ✅ 无卡死
+- **10min case completion**：3 cases（arm4=2, arm7=1, arm3=0, arm5=0）→ throughput=18 cases/h
+- **ETA**：57 / 18 = 3.2h → ETA ~01:35
+- **personal key 85.4%** > 80% threshold → 不启动 personal arm
+- **CPU/内存自检**：load 26.9/224 ✅ · mem avail 847G ✅ · 本线最高 opencode 11.4% <80核 ✅（满足 10-30/11-02 硬判据）
 - **retry 规则**：仅 infra 失败（rc≠0/429/timeout/git-checkout）retry；空 patch + rc=0 = 能力，不 retry
+- ⚠️ **已知 bug**：PID 2774789（port 9107 personal key）与 PID 3508495（port 9105 project key）都写 arm7.jsonl，数据混写；当前 arm7 predict 用 port 9105（project），personal port 9107 空闲故不影响功能
 
-### wake768 本轮动作（22:18）· 5min 滑动窗口 + token 预算 + ETA + CPU 自检
+### wake769 本轮动作（22:25）· 5min 滑动窗口 + token 预算 + ETA + CPU 自检
 
 1. git pull → Already up to date
 2. 4 arms running：arm3(pid 2594929 port9101) / arm4(pid 3310201 port9100) / arm5(pid 2606916 port9104) / arm7(pid 2607042 port9105)
-3. 5min 滑动窗口（按实际 port→gw_proxy log 映射）：arm3=127, arm4=40, arm5=31, arm7=9 → 全部活跃 ✅
-4. token 预算：project 26.5% ✅ · personal 85.9% 🔴 >80% 不启
-5. 10min case completion=5 cases → throughput=30/h → ETA 60/30=2.0h ~00:17
-6. CPU 自检：load 26.5/224、mem 847G、本线最高 16.1% <80核 → 满足硬判据
+3. 5min 滑动窗口（按 port→gw_proxy log 映射）：arm3=114, arm4=97, arm5=85, arm7=118 → 全部活跃 ✅
+4. token 预算：project 28.8% ✅ · personal 85.4% 🔴 >80% 不启
+5. 10min case completion=3 cases → throughput=18/h → ETA 57/18=3.2h ~01:35
+6. CPU 自检：load 26.9/224、mem 847G、本线最高 11.4% <80核 → 满足硬判据
 
-**下一步**：① 4 臂继续跑 60 pending；② 每轮唤醒查 5min 滑动窗口 + token 预算；③ arm4(9 pending) 最快完成 → 完成后 eval；④ 全部完成 → eval → 出 run2 报告（含 token 使用量）；⑤ personal key 降至 <80% 后可启 5th arm 加速
+**下一步**：① 4 臂继续跑 57 pending；② 每轮唤醒查 5min 滑动窗口 + token 预算；③ arm4(7 pending) 最快完成 → 完成后 eval；④ 全部完成 → eval → 出 run2 报告（含 token 使用量）；⑤ personal key 降至 <80% 后可启 5th arm 加速
 
 ### 每轮唤醒必检
 
