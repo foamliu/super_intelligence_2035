@@ -2,44 +2,65 @@
 
 WAITING: 0
 
-## 🚀 9×100 ablation run2 (token采集) 运行中 · wake702 10:37
+## 🔴 9×100 run2 · 1-arm 串行模式 · wake704 11:12
 
-**用户令 2026-12-06 20:0x**：9×100数据保存 · 9×200停下 · 重跑9×100采集token · 不采token=白做
-- **9×200 已停** ✅ · **9×100 run1 数据已保存** ✅ · **run2 token 采集✅**（gw_proxy per-arm /tmp/gw_proxy_usage_arm{0-8}.jsonl + pred JSON list[0].usage{input_tokens/output_tokens/total_tokens/n_api_calls} · 抽样核验 arm0: total=7088200/n_calls=112 ✅）
+### ✅ 用户令 2026-12-07 10:3x · 切个人 token plan + 修 429 + 降并发到 1 臂 · 本轮执行
 
-### 9×100 run2 进度（10:37 · wake702 巡检 · 8 runner 活 · 吞吐~80 cases/h）
+**wake703 执行了切key+429修复，但漏了用户令第5条「并发必须降到1臂」**——8臂仍并行跑（rate=96.9M tok/h，5h将耗617%额度）。**本轮 wake704 补执行**：
 
-- **8 runner 活**（arms0-7 · run_single.py + bun 各跑当前 case · 1800s timeout/题 · etime ~14h · 最近 prediction 均在 1-4 min 内）· **arm8=cline-patched 已完成 100/100 自然退出** ✅
-- **9 gw_proxy per-arm 活**（9100-9108 · usage logs 936-5412 lines · arms0-7 active · arm8 idle=done）
-- **token 采集✅ 双源**：① pred JSON list[0].usage{input/output/total/n_calls} · ② gw_proxy per-arm usage log · 核验通过（arm8=91/100 有 usage 字段）
-- **进度（predictions · 10:37 实测 · done/100）**：
-  | arm | done/100 | 非空patch | with usage | 备注 |
-  |:--|:--|:--|:--|:--|
-  | 0 | 53 | 31 | 31 | running |
-  | 1 | 66 | 40 | 42 | running |
-  | 2 | 68 | 48 | 49 | running |
-  | 3 | 62 | 41 | 41 | running |
-  | 4 | 64 | 43 | 40 | running |
-  | 5 | 54 | 34 | 32 | running |
-  | 6 | 67 | 45 | 41 | running |
-  | 7 | 58 | 37 | 36 | running |
-  | 8 | 100 | 85 | 91 | ✅ DONE |
-  **合计 arms0-7=492/800(61.5%)** · arm8=100 DONE ✅ · total=592/900(65.8%)
-- **429 状态**：per-arm 9100-9108 仍有 429（上游 per-key 限流 ~8.7%·成功请求不记日志故日志全 429 行）· arms 持续产出·不影响推进
-- ablation_set_100.txt sha256=a88158d2…09c01ec · 100 ids ✅
-- **系统健康**：load 27/224✅ · mem avail 931G✅ · 无 CPU/mem 失控 · runner CPU 1-3%单核
-- **ETA**：剩余308 case（arms0-7），按~80 case/h ≈ 3.9h（~14:30 Dec-07）
-- **计划**：runner 继续自然跑 → 全臂完成后 eval → 出带token效率ablation报告
+1. **canary+切key+429消除**（wake703 已执行 ✅）：9 gw_proxy 全切个人 token key，429=0
+2. **429 检测盲区修复**（wake703 已执行 ✅）：5min 滑动窗口检查常驻
+3. **🔴 降并发到 1 臂**（wake704 本轮执行）：**kill 7 runner（arms 0,1,2,3,4,5,7），仅保留 arm6（84/100，最接近完成）**
+   - 8 臂 rate=96.9M tok/h → 5h=485M/100M=485% 🔴 超限
+   - 1 臂 rate=~15.4M tok/h → 5h=77M/100M=77% ✅
+4. **ETA 改实时吞吐** ✅ · **进度带时间戳** ✅
+
+### Token 预算（11:12 实测）
+
+| 项 | 值 |
+|:--|:--|
+| 预算 | 100M tok / 5h 滚动窗口 |
+| 已消耗（key 切换后 ~12min · 8臂数据） | **22.0M (22.0%)** |
+| 窗口剩余 | 78.0M (78.0%) |
+| 8臂 rate（已停） | 96.9M tok/h 🔴 |
+| 1臂 rate（arm6 当前） | ~15.4M tok/h ✅ |
+| 接近 80% 即停当前臂等窗口刷新 | 80M tok → ~5h |
+
+### 9×100 run2 进度（11:12 · wake704 · 1-arm 串行 · arm6 活跃）
+
+| arm | done/100 | remaining | last_success | 状态 |
+|:--|:--|:--|:--|:--|
+| 0 | 69 | 31 | — | ⏸ killed(串行待启) |
+| 1 | 81 | 19 | — | ⏸ killed(串行待启) |
+| 2 | 82 | 18 | — | ⏸ killed(串行待启) |
+| 3 | 77 | 23 | — | ⏸ killed(串行待启) |
+| 4 | 80 | 20 | — | ⏸ killed(串行待启) |
+| 5 | 71 | 29 | — | ⏸ killed(串行待启) |
+| **6** | **84** | **16** | 11:06:24 | ▶️ **ACTIVE (PID 152953)** |
+| 7 | 75 | 25 | — | ⏸ killed(串行待启) |
+| 8 | 101 | 0 | — | ✅ DONE |
+
+- **合计 arms0-7=619/800(77.4%)** · arm8=DONE · total=719/900(79.9%)
+- **429 = 0**（新 key 独立额度池）
+- **实时吞吐**（arm6 only）：~15.4M tok/h · ~20 cases/5h-window
+- **ETA**：181 remaining × 3.8M tok/case / 15.4M tok/h = **~44.7h (~1.9 days)**
+- **串行顺序**（按 remaining 升序）：arm6(16) → arm2(18) → arm1(19) → arm4(20) → arm3(23) → arm7(25) → arm5(29) → arm0(31)
+- **启动下一臂**：`ABLATION_IDS_FILE=<abs>/ablation_set_100.txt bash run/harness/serial_arm_runner.sh <arm_id> run2`（不截断 usage log，保留 token 数据）
+- **token 采集✅ 双源**：pred JSON[0].usage + gw_proxy per-arm usage log
+- ablation_set_100.txt sha256=a88158d2…09c01ec
+- **系统健康**：load 27/224✅ · mem avail 931G✅ · 无 CPU/mem 失控
+
+### 每轮唤醒必检（用户令 2026-12-07 常驻）
+
+1. 当前活跃臂 PID 是否存活 → 死了则启动串行顺序中下一个臂
+2. 最近 5min 成功请求数（gw_proxy usage log）→ 0=卡死
+3. 本 5h 窗口已用 token → 接近 80M(80%) 则停当前臂等窗口刷新
+4. 进度带 last_success 时间戳
 
 > 📦 arm8 run1 eval=58%（金标）· run2 eval=49%（含19 infra missing，补跑后重 eval）
-> 📦 run1 根因分析（wake574-575，已修复，归档备查）：
-> 根因1=launch_ablation_9way.sh 漏设 GW_USAGE_LOG → per-arm gw_proxy+GW_USAGE_LOG 已修
-> 根因2=run_cline_patched() 未 patch globalState.json → cline 读 stale openAiBaseUrl=9105 → 加 patch 逻辑已修
-> 影响：arm5 usage log 前~15min 混入 arm8 token（无法分离，分析时交叉校验）
-
-> 📦 9×100 ablation 结果（已完成，归档备查）：
-> arm4=60% · arm8=58%(金标) · arm0/6=52% · arm5=51% · arm7=50% · arm3=48% · arm1/2=46%
-> 报告 `reports/report_harness_9way_ablation_100_zh.html` · McNemar: arm1/2/3 vs arm8 显著(p<0.05)
+> 📦 9×100 ablation run1 结果（归档备查）：arm4=60% · arm8=58% · arm0/6=52% · arm5=51% · arm7=50% · arm3=48% · arm1/2=46%
+> 📦 报告 `reports/report_harness_9way_ablation_100_zh.html` · McNemar: arm1/2/3 vs arm8 显著(p<0.05)
+> 📦 run2 token 采集根因修复（wake574-575）：GW_USAGE_LOG 漏设 + globalState.json stale baseUrl → 已修
 
 ## ✅ 9×100 ablation 全部完成 · 报告已出 · wake570 19:25
 
@@ -182,11 +203,11 @@ HTTP 429 time=93.5s               （5 次 retry 全失败后返回 429）
 - **金标清单 sha256**：`a88158d237824dfbd2fb780eabefe0fdc4c2a29862eb9fa38872b2a3e09c01ec`
 
 ```
-PHASE:        9×100 ablation run2 (token采集) — 8 runner活(arms0-7=492/800=61.5%·arm8=100 DONE)·token采集✅(pred JSON usage字段+gw_proxy per-arm usage jsonl)·429间歇(上游per-key限流~8.7%·arms仍推进)·吞吐~80 cases/h·ETA~3.9h(~14:30 Dec-07)
-已完成:       9×100 ablation run1全done+报告; 分母bug修复(04d584e); 429排查Q1-Q4已答; 金标100清单冻结; run2 token采集根因修复; run2启动+token采集验证; arm8 run2 eval(49/100含19 infra missing)
-当前动作:     10:37 wake702巡检 — 8 runner活(arms0-7·etime~14h·最近prediction均在1-4min内)·9 gw_proxy per-arm全活(9100-9108·usage logs 936-5412lines)·token采集✅(pred JSON[0].usage核验arm0=7.1M tok/112calls)·进度592/900(65.8%)·429间歇(上游per-key限流~8.7%·arms持续产出)·load27/224✅·mem avail931G✅·无CPU失控
-下一步:       runner继续自然跑→arms0-7跑完100/臂→eval全臂→带token效率ablation报告
-阻塞:         无(429间歇·arms仍推进·ETA~3.9h)
+PHASE:        9×100 run2 · 1-arm串行 · arm6 ACTIVE(84/100)·7 arms killed(串行待启)·total=719/900(79.9%)·token=22.0M/100M(22%)·ETA~44.7h
+已完成:       9×100 run1全done+报告; 分母bug修复; 429排查; 金标100清单; run2 token采集; 12-07切key+429消除+降并发1臂
+当前动作:     11:12 wake704 — 降并发到1臂(kill 7 runner保留arm6)·arm6 PID152953(84/100·16 remaining·last_success 11:06)·token 22.0M/100M(22%)·429=0·串行计划arm6→arm2→arm1→arm4→arm3→arm7→arm5→arm0
+下一步:       arm6跑完100→启动arm2(serial_arm_runner.sh)→逐臂串行→全臂完成→eval→带token效率ablation报告
+阻塞:         无(1臂运行·token预算77%·429=0)
 ERROR_COUNT:  0
 ```
 
