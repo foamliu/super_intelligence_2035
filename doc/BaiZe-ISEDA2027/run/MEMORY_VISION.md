@@ -1,13 +1,14 @@
 WAITING: 0
 
-> 🚀 wake#2200 2026-12-07 09:07 · **NFS 仍 jam·watcher 健在·心跳更新·无新可执行项**：
-> NFS 状态：`import torch` >90s timeout（load avg=187·pretrain 双机16卡饱和·ETA≈12-25）。**infra 失败（铁律2）**。
-> watcher PID 1470245 健在（ppid=1·elapsed=1856s·MAX_WAIT=7天·最近 poll 09:02 仍 jam·下次 ~09:07）。
-> git fetch OK（behind 4·别线 dirty 无法 merge）。
-> research 日报 12-07 已复核：EviPilot→P5已实现·Route-then-Refine→待NFS恢复评估。无新可执行项。
+> 🚀 wake#2201 2026-12-07 09:17 · **NFS 仍 jam·watcher 健在·心跳更新·无新可执行项**：
+> NFS 状态：`import torch` >90s timeout（load avg=182·pretrain 双机16卡饱和·ETA≈12-25）。**infra 失败（铁律2）**。
+> watcher PID 1470245 健在（ppid=1·elapsed=43min·MAX_WAIT=7天·最近 poll 09:15 仍 jam·下次 ~09:20）。
+> git fetch OK（ahead 1·behind 5·别线 dirty 无法 merge）。
+> research 日报 12-07 复核：agentic RL+visual tools 论文(arXiv:2612.05163)→映射WaveView「看图+调工具」范式·待NFS恢复评估。无新可执行项。
 > 所有活跃令状态：① 方法论报告✅；② 三阶段 P0-P3✅全闭合；③ P4+P5 blocked by NFS·watcher自动触发。
 > **GPU6/7=free(0MiB)·:30001/30003 DOWN**。loop PID 2892011 健在。**WAITING: 0**。
 
+> 📦 wake#2200（2026-12-07 09:07·NFS jam polling）已降级至 `daily-memories-vision/2026-12-07.md`。
 > 📦 wake#2199（2026-12-07 08:58·NFS jam polling·P4/P5就绪态全量复核）已降级至 `daily-memories-vision/2026-12-07.md`。
 > 📦 wake#2198（2026-12-07 08:50·NFS jam polling·脚本校验）已降级至 `daily-memories-vision/2026-12-07.md`。
 > 📦 wake#2194~#2183（2026-12-07 04:46~07:47·NFS jam polling·P4 blocked·gen_augmented bug修复·P3闭合）已降级至 `daily-memories-vision/2026-12-07.md`。
