@@ -2,7 +2,7 @@
 
 WAITING: 0
 
-## 🔴 9×100 run2 · 4 ARMS RUNNING (arm3/4/5/7 on project key) · 876/900 done · 24 pending · ETA ~0.8h · wake784 00:35
+## 🔴 9×100 run2 · 3 ARMS RUNNING (arm3/5/7 on project key) · 877/900 done · 22 pending · ETA ~0.9h · wake784 00:37
 
 ### Token 预算（00:35 实测 · 5h rolling window · gw_proxy usage JSONL ts_epoch 求和 total_tokens）
 
@@ -19,13 +19,13 @@ WAITING: 0
 | 1 | 101 | 0 | ✅ DONE | — | — | — | — |
 | 2 | 101 | 0 | ✅ DONE | — | — | — | — |
 | 3 | 89 | 11 | 🟢 RUNNING (restarted) | 9101 | arm1.jsonl | 14/30s ✅ | 00:35:15 ✅ |
-| 4 | 99 | 1 | 🟢 RUNNING | 9100 | arm0.jsonl | 110 | 00:33:18 ✅ |
-| 5 | 93 | 7 | 🟢 RUNNING | 9104 | arm5.jsonl | 106 | 00:33:32 ✅ |
+| 4 | 101 | 0 | ✅ DONE (completed during wake784) | — | — | — | — |
+| 5 | 94 | 6 | 🟢 RUNNING | 9104 | arm5.jsonl | 106 | 00:33:32 ✅ |
 | 6 | 101 | 0 | ✅ DONE | — | — | — | — |
 | 7 | 95 | 5 | 🟢 RUNNING | 9105 | arm7.jsonl | 70 | 00:33:23 ✅ |
 | 8 | 101 | 0 | ✅ DONE | — | — | — | — |
 
-- **total done=876 / pending=24** · sha256(ablation_set_100)=a88158d2…09c01ec
+- **total done=877 / pending=22**（arm4 completed during wake784 → 6 arms DONE, 3 running）· sha256(ablation_set_100)=a88158d2…09c01ec
 - **5min 滑动窗口**（cutoff 00:30）：arm4=110 ✅, arm5=106 ✅, arm7=70 ✅, arm3=0 ⚠️→KILLED&RESTARTED（sphinx-10323 stalled 18min, 0 API reqs/5min, killed bun 1307051; case had non-empty patch 1843B saved by run_single → counted as done; new case sphinx-10435 started, 14 reqs/30s ✅）
 - **throughput**：wake783→wake784 = 11min 完成 3 cases（arm5+2, arm3+1 killed-case-patch）→ ~16 cases/h（arm3 stalled 大部分时间）；4 arms 恢复后预估 ~30-36 cases/h
 - **ETA**：24 / 30 ≈ 0.8h → ~01:25
