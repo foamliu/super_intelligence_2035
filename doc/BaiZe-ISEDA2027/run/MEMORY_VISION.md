@@ -1,14 +1,14 @@
 WAITING: 0
 
-> 🚀 wake#2199 2026-12-07 08:58 · **NFS 仍 jam·watcher 健在·P4/P5就绪态全量复核·心跳更新**：
-> NFS 状态：`import torch` 25s timeout（load avg=186·pretrain 双机16卡饱和·ETA≈12-25）。**infra 失败（铁律2）**。
-> watcher PID 1470245 健在（ppid=1·elapsed=1413s·MAX_WAIT=7天·最近 poll 08:56 仍 jam·下次 ~09:01）。
-> git fetch OK（behind 4·别线 dirty 无法 merge·worktree 提交）。
-> **P4/P5 就绪态复核**：① P4-selective 正确瞄准 9 弱技能（tool OFF for amplitude_read/counter_final/high_time/protocol_ack/duty_cycle/fall_edge/delay/amplitude_pp/glitch）；② P4-aug 数据 5003 条覆盖全 18 技能（弱技能 169-315 条/技能）；③ P3 scored 验证 79/120=65.8% 与 MEMORY 一致；④ 三个 auto-launch 脚本链式 P4→P4-aug→P5 就绪。
-> **research 日报 12-07 vision 建议**：① EviPilot(2612.05163)→P5已实现·参考；② Route-then-Refine(2612.03260)→待NFS恢复评估。
+> 🚀 wake#2200 2026-12-07 09:07 · **NFS 仍 jam·watcher 健在·心跳更新·无新可执行项**：
+> NFS 状态：`import torch` >90s timeout（load avg=187·pretrain 双机16卡饱和·ETA≈12-25）。**infra 失败（铁律2）**。
+> watcher PID 1470245 健在（ppid=1·elapsed=1856s·MAX_WAIT=7天·最近 poll 09:02 仍 jam·下次 ~09:07）。
+> git fetch OK（behind 4·别线 dirty 无法 merge）。
+> research 日报 12-07 已复核：EviPilot→P5已实现·Route-then-Refine→待NFS恢复评估。无新可执行项。
 > 所有活跃令状态：① 方法论报告✅；② 三阶段 P0-P3✅全闭合；③ P4+P5 blocked by NFS·watcher自动触发。
-> **GPU6/7=free(0MiB)·:30001/30003 DOWN**。**WAITING: 0**。
+> **GPU6/7=free(0MiB)·:30001/30003 DOWN**。loop PID 2892011 健在。**WAITING: 0**。
 
+> 📦 wake#2199（2026-12-07 08:58·NFS jam polling·P4/P5就绪态全量复核）已降级至 `daily-memories-vision/2026-12-07.md`。
 > 📦 wake#2198（2026-12-07 08:50·NFS jam polling·脚本校验）已降级至 `daily-memories-vision/2026-12-07.md`。
 > 📦 wake#2194~#2183（2026-12-07 04:46~07:47·NFS jam polling·P4 blocked·gen_augmented bug修复·P3闭合）已降级至 `daily-memories-vision/2026-12-07.md`。
 > **关键摘要**：P3=65.83%±0%·Δ=−6.11pp p=0.034 负结果照写。P0 retrain完成(10006 steps·loss=0.0078)。gen_augmented.py bug修复(原始PNG已恢复)。P4-aug数据5003条就绪。P4-selective脚本+预注册就绪。
@@ -35,4 +35,4 @@ WAITING: 0
 | 当前动作 | NFS jam 阻塞 GPU 实验 · watcher PID 1470245 (MAX_WAIT=7d) 自动轮询 · P5 stats bug 已修 |
 | 下一步 | NFS 缓解 → watcher 自动跑 ① P4 selective eval → ② P4-aug SFT+eval → ③ P5 code-aug eval → 分析+更新报告 |
 | 阻塞 | NFS jam（load avg=171·pretrain 双机16卡饱和·ETA≈12-25）· 远期：pretrain ckpt ETA≈2026-12-25 |
-| 更新 | **2026-12-07 (wake#2199)**：NFS 仍 jam·watcher 健在·P4/P5就绪态全量复核（弱技能瞄准/数据覆盖/脚本链式）。 |
+| 更新 | **2026-12-07 (wake#2200)**：NFS 仍 jam·watcher PID 1470245 健在·无新可执行项·P4/P5 就绪待 NFS 恢复自动触发。 |
