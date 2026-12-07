@@ -12,9 +12,9 @@ DIR="$(cd "$(dirname "$0")" && pwd)"
 echo "[p4_aug] === P4 Augmented SFT Auto-Launch $(date '+%H:%M:%S') ==="
 
 # 0. Check NFS health
-echo "[p4_aug] Checking NFS health (torch import, 90s timeout)..."
-if ! timeout 90 $PY -c "import torch; print('torch OK')" 2>/dev/null; then
-  echo "[p4_aug] NFS jam (torch import >90s). Skipping."
+echo "[p4_aug] Checking NFS health (torch import, 180s timeout)..."
+if ! timeout 180 $PY -c "import torch; print('torch OK')" 2>/dev/null; then
+  echo "[p4_aug] NFS jam (torch import >180s). Skipping."
   exit 1
 fi
 echo "[p4_aug] NFS healthy."
@@ -46,7 +46,7 @@ fi
 ADAPTER="$DIR/sft_p4_aug_adapter/adapter_model.safetensors"
 if [ ! -f "$ADAPTER" ]; then
   echo "[p4_aug] Step 2/3: training SFT adapter (~40min)..."
-  $PY stage3_p4_aug.py --stage sft --gpu "$GPU"
+  CUDA_VISIBLE_DEVICES=$GPU $PY stage3_p4_aug.py --stage sft --gpu "$GPU"
 else
   echo "[p4_aug] Step 2/3: adapter already exists, skipping training."
 fi

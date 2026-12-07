@@ -1,15 +1,14 @@
 WAITING: 0
 
-> 🚀 wake#2205 2026-12-07 10:00 · **NFS 间歇可用·P4-aug SFT 训练已启动(慢)·P4 selective 被跳过需补跑**：
-> **重大进展**：watcher PID 1609834 在 09:49 探测到 NFS 短暂恢复（torch OK），启动 P4 管线。
-> - **P4 selective**：09:49 启动→NFS 再 jam（torch>90s）→ exit=1 **被跳过**。⚠️ 需后续手动补跑（`bash p4_auto_launch.sh 30008 3 6`）。
-> - **P4-aug SFT**：09:50 启动→NFS OK（torch OK at 09:50:42）→ prep 跳过（CoT 已存在）→ **SFT 训练中**（PID 1615897·state=D·NFS I/O wait·已读 153MB/~2MB per 30s·GPU6 仍 0% util 未上卡）。
-> - 训练进度：模型加载阶段，受 NFS jam 严重影响（预估加载需数小时）。watcher 在 P4-aug 完成后自动跑 P5。
+> 🚀 wake#2206 2026-12-07 10:10 · **P4-aug SFT 因 GPU OOM 失败(已修)·watcher 已重启·等 NFS 恢复自动重跑**：
+> **P4-aug SFT 训练失败根因**：`stage_sft()` 用 `device="cuda"`(=cuda:0) 加载模型到 GPU0，而非 `--gpu 6` 指定的 GPU6 → `CUDA OOM`（GPU0 被别线占满 42.87GiB）。
+> **修复**：① `p4_aug_auto_launch.sh` SFT 步骤加 `CUDA_VISIBLE_DEVICES=$GPU` 前缀 → `cuda:0` 映射到物理 GPU6；② `p5_auto_launch.sh` NFS 检查 timeout 30s→180s（与 watcher 一致）。
+> **watcher 已重启**：PID 1635668（ppid=1·10:10 起）·每 5min 轮询 NFS·恢复后自动跑 P4 selective→P4-aug SFT+eval→P5。
+> 所有活跃令状态：① 方法论报告✅；② 三阶段 P0-P3✅全闭合；③ P4+P5 等 NFS 恢复·watcher 自动触发（已修 GPU bug）。
 > NFS 当前仍 jam（`timeout 30 torch import` → EXIT=124·load avg=188）。**infra 失败（铁律2）**。
-> research 日报 2026-12-07 对 vision 建议：① EviPilot(2612.05163) code harness+证据回考→WaveView 增益测；② Route-then-Refine(2612.03260) 多任务先路由再适配→分报 routing/within-task acc。**记为未来方向，本轮不动**。
-> **GPU6=4MiB(被P4-aug训练占用但未上卡)·GPU7=被占(Qwen2.5-Coder-14B :8095)·:30001/30003 DOWN**。loop PID 2892011 健在。**WAITING: 0**。
+> **GPU6=free(0MiB)·GPU7=被占(Qwen2.5-Coder-14B :8095)·:30001/30003 DOWN**。loop PID 2892011 健在。**WAITING: 0**。
 
-> 📦 wake#2204（2026-12-07 09:51·NFS jam·新watcher自启）已降级至 `daily-memories-vision/2026-12-07.md`。
+> 📦 wake#2205（2026-12-07 10:00·P4-aug 启动后慢·NFS 间歇）已降级至 `daily-memories-vision/2026-12-07.md`。
 > 📦 wake#2201（2026-12-07 09:17·NFS jam heartbeat）已降级至 `daily-memories-vision/2026-12-07.md`。
 > 📦 wake#2199（2026-12-07 08:58·NFS jam polling·P4/P5就绪态全量复核）已降级至 `daily-memories-vision/2026-12-07.md`。
 > 📦 wake#2198（2026-12-07 08:50·NFS jam polling·脚本校验）已降级至 `daily-memories-vision/2026-12-07.md`。
@@ -32,10 +31,10 @@ WAITING: 0
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | P4-aug SFT 训练中(NFS慢) · P4 selective 被跳过需补跑 · watcher PID 1609834 监控中 · 三阶段(P0-P3)全闭合 ✅ |
+| PHASE | P4-aug GPU bug 已修 · watcher PID 1635668 等 NFS 恢复自动重跑 · 三阶段(P0-P3)全闭合 ✅ |
 | WAITING | 0 |
 | 已完成 | 三阶段(1+2+3-P0/P1/P2/P3)✅ · 方法论报告✅ · P0 SFT 71.94% p=9.67e-23✅ · P1 −8.61pp p=0.902 负✅ · P2 r=64 −8.56pp p=2.4e-05 负✅ · P3 tool −6.11pp p=0.034 负✅ · P5 +18.75pp p=0.0118✅ · WaveView p=0.008✅ · P5(code-aug)脚本+预注册✅ |
-| 当前动作 | P4-aug SFT 训练 PID 1615897 (state=D·NFS I/O wait·09:52起·模型加载中) · watcher 等其完成后自动跑 P5 |
-| 下一步 | ① 等 P4-aug SFT 完成→自动 eval ② watcher 自动跑 P5 ③ 手动补跑 P4 selective ④ 分析+更新报告 |
-| 阻塞 | NFS jam（load avg=188·pretrain 双机16卡饱和·ETA≈12-25）致模型加载极慢 · 远期：pretrain ckpt ETA≈2026-12-25 |
-| 更新 | **2026-12-07 (wake#2205)**：NFS 间歇可用·watcher 09:49 探测恢复→P4 selective 跳过(NFS再jam)→P4-aug SFT 启动(09:52·PID 1615897·state=D·慢)·GPU6 4MiB未上卡·GPU7 被占·:30001/30003 DOWN。 |
+| 当前动作 | watcher PID 1635668 (ppid=1·10:10起) 每 5min 轮询 NFS · 恢复后自动 P4 selective→P4-aug(已修CUDA_VISIBLE_DEVICES)→P5 |
+| 下一步 | NFS 恢复 → watcher 自动跑 ① P4 selective eval ② P4-aug SFT+eval ③ P5 code-aug eval → 分析+更新报告 |
+| 阻塞 | NFS jam（load avg=188·pretrain 双机16卡饱和·ETA≈12-25）· 远期：pretrain ckpt ETA≈2026-12-25 |
+| 更新 | **2026-12-07 (wake#2206)**：P4-aug SFT 因 GPU OOM 失败(device=cuda→GPU0)→已修(CUDA_VISIBLE_DEVICES)·P5 timeout 30→180s·watcher 重启 PID 1635668·NFS 仍 jam。 |
