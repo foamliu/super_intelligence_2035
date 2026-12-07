@@ -3,28 +3,42 @@
 WAITING: 0
 
 ```
-PHASE:        9×200 run3 (ablation_set_200.txt) · night mode 7 arms
+PHASE:        9×200 run3 (ablation_set_200.txt) · night mode 7 arms active
 已完成:       9×100 run1 + run2 (含 token 采集) · 报告已出
-当前动作:     wake806 启动 9×200 run3 night mode（7 臂：project key 6 + personal key 1）
-下一步:       监控 run3 进度 · arm7 run2 eval django__django-10999 仍在跑（~1353s/1800s）
+当前动作:     wake807 监控 run3 night mode · 7 臂活跃(0,1,2,3,4,5,7) · arm6/arm8 pending
+下一步:       等 7 臂中任一完成 200/200 → 立即启动 arm6 → 再启动 arm8 · 09:30 切 day mode
 阻塞:         无
 ERROR_COUNT:  0
 ```
 
-## 🚀 9×200 run3 启动 · wake806 04:45 · night mode 7 arms
+## 🚀 9×200 run3 · wake807 04:58 · night mode 监控
 
 - **ablation_set_200.txt** = 200 cases（100 ⊇ run2 的 ablation_set_100.txt + 100 新增）
 - **复用策略**：run2 的 100 个 prediction 已 copy 到 run3 目录 → runner 自动 SKIP → 只需跑 100 新 case/臂
-- **night mode**（04:39 CST = 下班时段 18:30~09:30）：
-  - project key（02_）ports 9100-9105 = arms 0,1,3,4,5,7（6 臂并行）
-  - personal key（11_）port 9106 = arm2（1 臂）
-  - arm6/arm8 暂未启动（night mode 只跑 7 臂，完成一个再补下一个 pending）
-- **5min 滑动窗口**（04:49 实测）：6/7 臂活跃（arm0:94req, arm1:64, arm3:74, arm4:53, arm5:70, arm7:45）· arm2 刚完成首 case
-- **429**：project key 有间歇 429（3-16/端口）· retry 正常 · personal key 无 429
-- **token 预算**（5h rolling）：project 237.6M/500M=47.5% ✅ · personal 2.4M/100M=2.4% ✅
-- **ETA**：7 臂 × 100 new cases/臂 = 700 cases · 估 ~3.71M tok/case · 下班窗口 162 cases/5h → ~4-5h 跑完
+- **night mode**（04:39 CST 启动，下班时段 18:30~09:30）：
+  - project key ports 9100-9105 = arms 0,1,3,4,5,7（6 臂并行）
+  - personal key port 9106 = arm2（1 臂）
+  - arm6/arm8 未启动（等 7 臂中任一完成 200/200 → 立即补下一个 pending）
+- **5min 滑动窗口**（04:56 实测）：
+  - arm0: 43 success ✅ · arm1: 120 ✅ · arm3: 64 ✅ · arm4: 50 ✅ · arm5: 81 ✅ · arm7: 103 ✅
+  - arm2: usage log mislabeled（PID 2773387 on port 9106 logs to arm6 files）→ 用 prediction 文件时间戳验证：arm2 在 04:52-04:55 产出 6 个新 prediction ✅ **非卡死**
+  - 0 429 across all arms ✅ · 无卡死臂
+- **进度**（04:58, night mode 启动 19min）：
+  - arm0: 100/200 (0 new, working on django-11749) · last_req=1s ago
+  - arm1: 100/200 (0 new, working on django-11749) · last_req=1s ago
+  - arm2: 105/200 (5 new, working on django-11885) · last_pred=04:55
+  - arm3: 100/200 (0 new, working on django-11749) · last_req=1s ago
+  - arm4: 101/200 (1 new, working on django-11790) · last_req=4s ago
+  - arm5: 102/200 (2 new, working on django-11815) · last_req=1s ago
+  - arm6: 100/200 (0 new, NOT RUNNING — pending)
+  - arm7: 100/200 (0 new, working on django-11749) · last_req=0s ago
+  - arm8: 100/200 (0 new, NOT RUNNING — pending)
+  - 总新 case 产出：8/900（7 arm × 100 + 2 pending arm × 100）
+- **token 预算**（5h rolling）：project 244M/500M=48.8% ✅ · personal 6.3M/100M=6.3% ✅
+- **ETA**：7 active arms × ~32 cases/h（用户公式）→ 892 remaining / 32 = ~28h · 今晚下班窗口 ~145 cases + 明天 day ~54 + 明晚 ~485 = ~684 → ETA ~1.5 天
 - **sha256(ablation_set_200)** = 待补
-- **night_mode_switch.sh 已更新**：run2→run3 · ablation_set_100→200 · find_next_pending_arm 修了 Python 缩进
+- **系统健康**：load 26/224 ✅ · mem avail 825G ✅ · CPU 84.9% idle ✅ · 无失控
+- **已知问题**：arm2 的 gw_proxy（port 9106, PID 2773387）usage 日志写到 arm6 文件（fd 指向 gw_proxy_arm6.log）→ arm2 的 5min 滑动窗口需用 prediction 文件时间戳验证，不能用 usage log
 
 ### 每轮唤醒必检
 
