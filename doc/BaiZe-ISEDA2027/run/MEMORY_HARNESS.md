@@ -2,42 +2,45 @@
 
 WAITING: 0
 
-## 🔴 9×100 run2 · 2 ARMS RUNNING (arm3/5 personal key) · 891/900 · 9 pending · all active · ETA ~1.5h · wake794 02:00
+## 🔴 9×100 run2 · 2 ARMS RUNNING (arm3/5 project key) · 891/900 · 9 pending · arm3 active · arm5 stalled(timeout~10min) · wake795 02:08
 
-### 9×100 run2 进度（02:00 · wake794 · file count + 5min sliding window）
+### 9×100 run2 进度（02:08 · wake795 · file count + 5min sliding window）
 
 | arm | done/100 | pending | 状态 | 5min reqs | last req |
 |:--|:--|:--|:--|:--|:--|
-| 0 | 100 | 0 | ✅ DONE | — | — |
-| 1 | 100 | 0 | ✅ DONE | — | — |
-| 2 | 100 | 0 | ✅ DONE | — | — |
-| 3 | 94 | 6 | 🟢 RUNNING sympy-12419 (17min in, timeout 30min) | 60✅ via port9101 | 02:00 |
-| 4 | 100 | 0 | ✅ DONE | — | — |
-| 5 | 97 | 3 | 🟢 RUNNING sympy-12489 (12min in, editing permutations.py) | 0 API but workdir active | 01:56 |
-| 6 | 100 | 0 | ✅ DONE | — | — |
-| 7 | 100 | 0 | ✅ DONE (runner exited) | — | — |
-| 8 | 100 | 0 | ✅ DONE | — | — |
+| 0 | 101 | 0 | ✅ DONE | — | — |
+| 1 | 101 | 0 | ✅ DONE | — | — |
+| 2 | 101 | 0 | ✅ DONE | — | — |
+| 3 | 94 | 6 | 🟢 RUNNING sympy-12419 (25min in, timeout 30min, ~5min left) | ✅ via port9101 (logged in arm1 file) | 02:07 |
+| 4 | 101 | 0 | ✅ DONE | — | — |
+| 5 | 97 | 3 | 🟡 RUNNING sympy-12489 (20min in, timeout 30min, ~10min left) · NO API calls 16min · NO gw_proxy connection · NO file mods 10min | ⚠️ 0 (stalled?) | 01:52 |
+| 6 | 101 | 0 | ✅ DONE | — | — |
+| 7 | 101 | 0 | ✅ DONE | — | — |
+| 8 | 101 | 0 | ✅ DONE | — | — |
 
 - **total done=891 / pending=9**（7 arms DONE, 2 running）· sha256(ablation_set_100)=a88158d2…09c01ec
-- **arm7 完成于 wake793~794 之间**（98→100，runner PID 2607042 已退出，sympy-13031 跑完未 timeout）
-- **5min 滑动窗口**（cutoff 01:55）：arm3=60✅(via port9101, last 5s ago), arm5=0 API reqs but workdir active（permutations.py 编辑+git checkpoint @01:56）→ **无卡死**
-- **arm3 usage log broke**（last 22:08:15）：traffic 记录在 arm1 usage log（port 9101）。token accounting eval 阶段补采
-- **429**：port 9101 无 429（personal key 独立额度池）
-- **throughput**：wake793(01:51)→wake794(02:00) = 9min, arm7 98→100 = 2 completions → ~13 cases/h
-- **ETA**：arm3=6 pending is bottleneck · 6 / ~4 cases/h per arm ≈ 1.5h → ~03:30
-- **CPU/内存**：load 22.48/224 ✅ · mem avail 879G ✅ · 无 >8000% 进程 · 满足硬判据
+- **arm3**：actively progressing — last API call 02:07:55 (2min ago, via port 9101 logged in arm1 usage log), active ESTAB connection to gw_proxy, files modified <5min ago (script1.py/script2.py/matexpr.py) → NOT stuck
+- **arm5**：⚠️ possibly stalled — last API call 01:52:34 (16min ago), NO active connection to gw_proxy:9104, NO file mods in 10+ min, NO child processes (no pytest), 2% CPU (bun event loop only) → will timeout in ~10min naturally, runner will move to next case
+- **arm3 usage log broke**（last 22:08:15 on own file）：traffic 记录在 arm1 usage log（port 9101 gw_proxy logs to arm1's file). token accounting eval 阶段补采
+- **429**：none (off-hours, project key `02_088EE9051…` on both ports 9101+9104)
+- **gw_proxy keys**：both arm3(port9101) and arm5(port9104) using **project key**, NOT personal key — task book says off-hours should mix, but working without 429 at 2AM
+- **throughput**：wake794(02:00)→wake795(02:08) = 8min, 0 completions → 0 cases/h (arm3 near timeout, arm5 stalled)
+- **ETA**：arm3=6 pending + arm5=3 pending = 9 total · if arm3 completes current case in ~5min then ~5 cases/h per arm → ~2h → ~04:00. If arm5 keeps stalling, its 3 pending may take longer.
+- **CPU/内存**：load 23.78/224 ✅ · mem avail 836G ✅ · 无 >8000% 进程 (top CPU = pretrain at ~143%) · 满足硬判据
 - **retry 规则**：仅 infra 失败 retry；空 patch + rc=0 = 能力，不 retry
-- **token 预算**：personal key 独立额度池，仅 2 臂使用，无 429
+- **token 预算**：project key used (off-hours), ~605M tokens total across all arms this run2
+- **token per arm**（from gw_proxy usage logs）：arm0=77M · arm1+arm3=127M(combined log) · arm2=13M · arm4=16M · arm5=112M · arm6=149M · arm7=75M · arm8=0(cline-patched logs differently)
 
-### wake794 本轮动作（02:00）
+### wake795 本轮动作（02:08）
 
-1. 5min 滑动窗口：arm3=60✅(port9101, 5s ago), arm5=0 API but workdir active（permutations.py + git checkpoint @01:56）→ 无卡死
-2. CPU/mem：load 22.48/224, avail 879G, 无 >8000% 进程 → 满足硬判据
-3. 进度：891/900, 9 pending (arm3=6, arm5=3)；arm7 完成（100/100, runner exited）
-4. ETA：~1.5h（arm3 bottleneck 6 cases, ~03:30）
-5. arm5 在编辑代码阶段（permutations.py 已修改），非卡死
+1. 5min 滑动窗口：arm3=✅(port9101, last 02:07:55, active ESTAB conn), arm5=⚠️ 0 API calls in 16min, no gw_proxy connection, no file mods → arm5 likely stalled, will timeout in ~10min
+2. CPU/mem：load 23.78/224, avail 836G, top CPU=pretrain 143%, 无 >8000% harness 进程 → 满足硬判据
+3. 进度：891/900, 9 pending (arm3=6, arm5=3)；无变化 since wake794
+4. arm3: 25min into 30min timeout, actively making API calls + editing files → will complete or timeout in ~5min
+5. arm5: 20min into 30min timeout, stalled since 01:52 → will timeout in ~10min, runner moves to next case
+6. 429: none (project key, off-hours)
 
-**下一步**：① 2 臂继续跑 9 pending；② 全部完成 → eval → 出 run2 报告（含 token 使用量，对齐 12-06 用户令）
+**下一步**：① arm3/arm5 继续跑（arm5 将 timeout 后自动切下一 case）；② 全部完成 → eval → 出 run2 报告（含 token 使用量，对齐 12-06 用户令）
 
 ### 每轮唤醒必检
 
