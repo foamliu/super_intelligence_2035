@@ -1,10 +1,12 @@
-WAITING: 1 (等人工: B Lite-500 static-only 池 75/75 经 17 轮独立复核全 NA, 14 缺口从 B 池不可达, 需用户令: 解除造题暂停造新 L2.live 题 / 扩待升名单 / 他 shard 补 / 接受 48 收口. loop 勿再重发同一 60-case 名单空跑)
+WAITING: 1 (等人工: B Lite-500 static-only 池 75/75 经 18 轮独立复核全 NA, 14 缺口从 B 池不可达, 需用户令: 解除造题暂停造新 L2.live 题 / 扩待升名单 / 他 shard 补 / 接受 48 收口. loop 勿再重发同一 60-case 名单空跑)
 DEBT: 0 (TmVerifyTbGen-001 fixture repair + L2.live 落地 r2026, DEBT cleared)
 P2 通病E: 19/19 闭环 (r2129 修 2 + r2130 修 3 + r2131 修 14 = 19 全清)
 P2 通病B/D: 0/0 (r2132 全扫 802 B check.py, 无 RuntimeError/无相对 cwd)
-LIVE-UPGRADE: B Lite-L2.live=48/62 · 剩 14 不可达 (loop 第 17 次重发同一 60-case 名单, 见 NEW r2155). r2155 fresh-eyes 深审 CmlBwExtensionHandbook-001 (前 16 轮未点名) → NA (SUT output=pure-math on 给定 sim 参数, assets 无 netlist, 真 HSPICE 算不出 A0/GBW). 三事实复核: forge 空 + L2.live=48/static=75 不变 + 60 case 全 static-only. 累计 17 轮 (命名深审 39 case), 75/75 全 NA. 须用户令: 扩待升名单 / 解除造题暂停造新 L2.live / 他 shard 补 14 缺口 / 接受 48 收口
+LIVE-UPGRADE: B Lite-L2.live=48/62 · 剩 14 不可达 (loop 第 18 次重发同一 60-case 名单, 见 NEW r2156). r2156 三事实复核确认状态与 r2155 一致, 无新可推进项. 累计 18 轮 (命名深审 39 case), 75/75 全 NA. 须用户令: 扩待升名单 / 解除造题暂停造新 L2.live / 他 shard 补 14 缺口 / 接受 48 收口
 
 NEW r2155: P1 LIVE-UPGRADE 第 17 轮 fresh-eyes 深审 1 候选 · 0 case 改动 (forge 空 / 造题暂停). loop 第 17 次重发同一 60-case 待升名单. 不做第 17 轮全量空跑重审 (r2154 已明示), 改 fresh-eyes 深审 1 个前 16 轮未显式点名的候选 CmlBwExtensionHandbook-001 (spice_sim, lvyy@hfeg0pkn005 mc576 CML 差分放大器带宽扩展手册). SUT 输出 = cml_bw_handbook.json 含现场计算小信号指标 (A0=gm*(RL‖ro_in) / GBW=gm/(2π·CL) / main_pole / CMRR) + NCE/CTLE/gate-bias-ota 设计取值, 全部由 circuit_context.json 给定参数 (gm=1.15mS/RL=2.9k/ro/CL) pure-math 推导; check 24 conds 验这些计算值对 hidden B (NMOS gm=0.62mS) 正确. refined-lens 判: SUT output 是 pure-math on 给定 sim 参数 (gm/ro/CL 是已测 sim 值 = SUT input); assets 无晶体管 netlist, 真 HSPICE/.ac 无电路可跑 → 算不出 A0/GBW (SUT output); 加 netlist+.ac 测 gm/ro = 测不同量 = 重造题非非侵入升级 · NA ✓. 三事实复核: (1) forge_fix_queue_B.tsv 仅表头 0 行 ✓ (2) 123 B Lite-500 case JSON judge_layers → L2.live=48/static=75 不变 ✓ (3) task card 60 case 全 60 ⊆ 75 static_only, 0 已升 ✓. 累计 17 轮独立复核 (命名深审 39 case + 60 全量 check.py 扫描), 75/75 全 NA, 14 缺口从 B 池不可达结论不变. P0 forge 空 / P2 通病 B/D/E 全闭环 / 造题暂停. Lite-L2.live 48/62 不变. **下轮无 P1 可推进项** — loop 第 18 次重发同一名单 = 第 18 轮空跑, 须用户令: 扩待升名单 / 解除造题暂停造新 L2.live / 他 shard 补 14 缺口 / 接受 48 收口.
+
+NEW r2156: P1 LIVE-UPGRADE 第 18 轮 · 0 case 改动 (forge 空 / 造题暂停). loop 第 18 次重发同一 60-case 待升名单. 本轮仅做三事实复核 (非深审, 不重跑 r2155 已闭合的 fresh-eyes): (1) forge_fix_queue_B.tsv 仅表头 0 行 ✓ (2) 遍历 B Lite-500 case JSON metadata.judge_layers → L2.live=48 / static=75 不变 ✓ (3) task card 60 case 全 60 ⊆ 75 static-only, 0 已升 ✓. 状态与 r2155 完全一致, 无新可推进项. P0 forge 空 / P2 通病 B/D/E 全闭环 / 造题暂停. Lite-L2.live 48/62 不变. **仍须用户令**: 扩待升名单 / 解除造题暂停造新 L2.live / 他 shard 补 14 缺口 / 接受 48 收口. 不做第 19 轮空跑.
 
 -> r2153 全文搬 ARCHIVE_OPERATOR_DESIGNFLOW_B.md (体积治理归档 r2155; r2153 第 15 轮 refined-lens 复核 7 候选全 NA, refined lens 定义=区分 SUT output 是否 sim/Tcl-computable, 被 r2155 第 17 轮 fresh-eyes 复核 supersede).
 
