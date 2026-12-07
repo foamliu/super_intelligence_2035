@@ -4,45 +4,40 @@ WAITING: 0
 
 ```
 PHASE:        9×200 run3 (ablation_set_200.txt) · night mode · project key 401(dead) → personal key 1 arm
-已完成:       9×100 run1+run2 (含 token 采集) · 报告已出 · 9×200 run3 进行中 (938/1800)
-当前动作:     wake816 06:01 arm2=134/200 活跃(5min 39 ok req, last_ok=06:01:13, 24 cases/h) · project key=401(dead) · watcher 运行中 · tok 51.4%
+已完成:       9×100 run1+run2 (含 token 采集) · 报告已出 · 9×200 run3 进行中 (943/1800)
+当前动作:     wake817 06:11 arm2=139/200 活跃(5min 67 ok req, last_ok=06:11:10, 26 cases/h) · 修 watcher pgrep bug · project key=401(dead) · tok 59.2%
 下一步:       arm2 完成(~08:45)→watcher 自动启动 next pending arm(personal key 9106) · 需新 project key 恢复 night mode 并行
 阻塞:         project key 401 Unauthorized(chat completion) · 仅 personal key 1 臂可用 · night mode 7-arm 并行不可用
 ERROR_COUNT:  0
 ```
 
-## 🚀 9×200 run3 · wake816 06:01 · arm2 活跃(134/200) · project key 401(dead) · watcher 运行中
+## 🚀 9×200 run3 · wake817 06:11 · arm2 活跃(139/200) · 修 watcher pgrep bug · project key 401(dead)
 
-- **时间**: 2026-12-08 06:01 CST（night mode 18:30~09:30，剩余 ~3.5h）
-- **arm2**: 134/200 ✅ 活跃 · 5min 滑动窗口=39 ok requests · 10min=101 ok requests · last_ok=06:01:13(3s ago)
-  - 吞吐实测: 24 cases/h (4 preds in last 10min, 24 preds in last 60min) · 66 remaining → ETA ~08:45
-  - token 预算(personal key 5h window): 51.4M/100M = 51.4% ✅
-- **project key**: chat completion=**401 Unauthorized**（06:01 实测，仍然 dead）
+- **时间**: 2026-12-08 06:11 CST（night mode 18:30~09:30，剩余 ~3.3h）
+- **arm2**: 139/200 ✅ 活跃 · 5min 滑动窗口=67 ok requests · last_ok=06:11:10(1s ago)
+  - 吞吐实测: 26 cases/h (4 preds in last 10min, 26 preds in last 60min) · 61 remaining → ETA ~08:45
+  - token 预算(personal key 5h window): 59.2M/100M = 59.2% ✅
+- **watcher pgrep bug 修复**: `auto_arm_watcher_run3.sh` + `serial_arm_runner.sh` 的 pgrep pattern 从 `predictions_ablate_.*_run3`（不匹配实际 cmdline `run_verified_full.py predict`）改为 `pgrep -f "run_verified_full.py predict"` + 检查 `/proc/$pid/environ` 中 `PRED_SUBDIR`。修复前 watcher 每 30s 误报 "No personal arm running" 并尝试启动重复 arm2（被 SKIP guard 拦截但产生噪声）；修复后 watcher 正确检测 arm2 运行中，无冗余启动。watcher 已重启(PID 1676156)。
+- **project key**: chat completion=**401 Unauthorized**（06:10 watcher 实测，仍然 dead）
   - 个人 key gw_proxy(port 9106) 正常产出 ✅
-  - **结论**: project key 无法做 chat completion，night mode 7-arm 并行无法启动，仅 personal key 1 臂串行
   - **需用户/运维提供新 project key** 恢复 night mode 并行
-- **watcher_run3** (PID 2237312): 运行中(2527s) · 每 30s 检查 · arm2 完成后自动启动 next pending arm(port 9106) · 每 5min canary project key(目前 401)
-- **进度**（06:01）:
+- **watcher_run3** (PID 1676156): 运行中 · 每 30s 检查 · arm2 完成后自动启动 next pending arm(port 9106) · 每 5min canary project key(目前 401)
+- **进度**（06:11）:
   - arm0: 100/200 (KILLED 05:02, project key 429) · last_pred=04:43
   - arm1: 100/200 (KILLED 05:02) · last_pred=04:43
-  - arm2: 134/200 (ACTIVE ✅, personal key port 9106, PID 4114306) · last_pred=06:00
+  - arm2: 139/200 (ACTIVE ✅, personal key port 9106, PID 4114306) · last_pred=06:11
   - arm3: 100/200 (KILLED 05:02) · last_pred=04:43
   - arm4: 101/200 (KILLED 05:02) · last_pred=04:48
   - arm5: 103/200 (KILLED 05:02) · last_pred=04:55
   - arm6: 100/200 (NOT RUNNING — pending)
   - arm7: 100/200 (KILLED 05:02) · last_pred=04:43
   - arm8: 100/200 (NOT RUNNING — pending)
-  - 总 done: 938/1800 · 总 remaining: 862
-- **ETA**（实时吞吐 24 cases/h, personal key only）:
-  - arm2: 66/24 = ~2.8h → ~08:45
-  - 之后 796 remaining / 24 = ~33h（仅 personal key 1 臂）
+  - 总 done: 943/1800 · 总 remaining: 857
+- **ETA**（实时吞吐 26 cases/h, personal key only）:
+  - arm2: 61/26 = ~2.3h → ~08:45
+  - 之后 796 remaining / 26 = ~30.6h（仅 personal key 1 臂）
   - 若新 project key 恢复: night 7 arms → 显著加速（~1天内可完成）
 - **系统健康**: load 25.1/224 ✅ · mem avail 827G ✅ · /dev/shm 4% ✅ · 无失控
-- **gw_proxy 状态**: port 9106 LISTENING(personal key PID 2773387) ✅ · port 9108 LISTENING(idle PID 2776464) · ports 9100-9105 NOT LISTENING(killed)
-- **安全修复**: auto_arm_watcher_run3.sh 中 project key 从硬编码改为 source .project_key.env（gitignored）；.personal_key.env/.project_key.env 加入 .gitignore
-- **已知问题**: 
-  1. arm2 gw_proxy(PID 2773387) usage log 写到 /tmp/gw_proxy_usage_arm6.jsonl（fd 混乱）→ 5min 窗口用该文件验证 ✅
-  2. watcher is_personal_arm_running() 的 pgrep pattern "predictions_ablate_.*_run3" 不匹配实际进程 cmdline → 总是返回 false → watcher 每 30s 尝试启动 arm2 但 serial_arm_runner 自带 SKIP 守卫拦截 → 功能正确但有冗余调用（不影响运行）
 
 ## 🚀 9×200 run3 · wake808 05:02 · project key 全线 429 → 紧急降并发
 

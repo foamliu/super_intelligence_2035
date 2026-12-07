@@ -77,7 +77,14 @@ else
 fi
 
 # Guard against duplicate
-EXISTING_PID=$(pgrep -f "predictions_ablate_${ARM_ID}_${RUN_TAG}" 2>/dev/null || true)
+EXISTING_PID=""
+for pid in $(pgrep -f "run_verified_full.py predict" 2>/dev/null); do
+  subdir=$(tr '\0' '\n' < /proc/$pid/environ 2>/dev/null | grep "^PRED_SUBDIR=" | cut -d= -f2)
+  if [ "$subdir" = "predictions_ablate_${ARM_ID}_${RUN_TAG}" ]; then
+    EXISTING_PID=$pid
+    break
+  fi
+done
 if [ -n "$EXISTING_PID" ]; then
   echo "SKIP [#$ARM_ID] already running (PID=$EXISTING_PID)"
   exit 0

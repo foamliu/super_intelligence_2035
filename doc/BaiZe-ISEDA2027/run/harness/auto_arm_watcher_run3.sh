@@ -21,21 +21,25 @@ TARGET=200
 log() { echo "[$(date '+%m-%d %H:%M:%S')] $*" >> "$LOG"; }
 
 is_arm_running() {
-  pgrep -f "predictions_ablate_${1}_run3" >/dev/null 2>&1
+  local arm=$1
+  for pid in $(pgrep -f "run_verified_full.py predict" 2>/dev/null); do
+    local subdir=$(tr '\0' '\n' < /proc/$pid/environ 2>/dev/null | grep "^PRED_SUBDIR=" | cut -d= -f2)
+    if [ "$subdir" = "predictions_ablate_${arm}_run3" ]; then return 0; fi
+  done
+  return 1
 }
 
 is_personal_arm_running() {
-  for pid in $(pgrep -f "predictions_ablate_.*_run3" 2>/dev/null); do
-    p=$(tr '\0' '\n' < /proc/$pid/environ 2>/dev/null | grep "^GW_PROXY_PORT=" | cut -d= -f2)
+  for pid in $(pgrep -f "run_verified_full.py predict" 2>/dev/null); do
+    local p=$(tr '\0' '\n' < /proc/$pid/environ 2>/dev/null | grep "^GW_PROXY_PORT=" | cut -d= -f2)
     if [ "$p" = "$PERSONAL_PORT" ]; then return 0; fi
   done
   return 1
 }
 
 is_project_arm_running() {
-  pgrep -f "predictions_ablate_.*_run3" >/dev/null 2>&1 || return 1
-  for pid in $(pgrep -f "predictions_ablate_.*_run3" 2>/dev/null); do
-    p=$(tr '\0' '\n' < /proc/$pid/environ 2>/dev/null | grep "^GW_PROXY_PORT=" | cut -d= -f2)
+  for pid in $(pgrep -f "run_verified_full.py predict" 2>/dev/null); do
+    local p=$(tr '\0' '\n' < /proc/$pid/environ 2>/dev/null | grep "^GW_PROXY_PORT=" | cut -d= -f2)
     for pp in "${PROJECT_PORTS[@]}"; do
       if [ "$p" = "$pp" ]; then return 0; fi
     done
@@ -63,8 +67,17 @@ for arm in range(9):
             except: pass
     pending = len(ablation - done)
     if pending == 0: continue
-    r = subprocess.run(['pgrep', '-f', f'predictions_ablate_{arm}_run3'], capture_output=True)
-    if r.stdout.strip(): continue
+    r = subprocess.run(['pgrep', '-f', 'run_verified_full.py predict'], capture_output=True)
+    running_pids = [p for p in r.stdout.decode().split() if p]
+    arm_running = False
+    for pid in running_pids:
+        try:
+            env = open(f'/proc/{pid}/environ', 'rb').read().decode('utf-8', errors='replace')
+            if f'PRED_SUBDIR=predictions_ablate_{arm}_run3' in env:
+                arm_running = True
+                break
+        except: pass
+    if arm_running: continue
     if pending < best_pending:
         best_pending = pending
         best_arm = arm
@@ -102,7 +115,7 @@ is_night_mode() {
 }
 
 kill_project_arms() {
-  for pid in $(pgrep -f "predictions_ablate_.*_run3" 2>/dev/null); do
+  for pid in $(pgrep -f "run_verified_full.py predict" 2>/dev/null); do
     p=$(tr '\0' '\n' < /proc/$pid/environ 2>/dev/null | grep "^GW_PROXY_PORT=" | cut -d= -f2)
     for pp in "${PROJECT_PORTS[@]}"; do
       if [ "$p" = "$pp" ]; then
