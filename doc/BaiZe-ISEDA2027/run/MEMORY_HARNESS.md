@@ -2,66 +2,67 @@
 
 WAITING: 0
 
-## 🔴 9×100 run2 · arm1 RUNNING（85/100 · token 23.3% < 80% ✅ · 5min=27req 非卡死 · last API 18:11:59） · wake749 18:12 · arm2/6/8 DONE · 🔧 nightmode watcher+switch 已修复 3 bug · 18:30 自动启 7 臂 · 09:30 自动停
+## 🔴 9×100 run2 · arm1 RUNNING（87/100 · token 25.0% < 80% ✅ · 5min=31/31 success 非卡死 · last API 18:23:28） · wake750 18:24 · arm2/6/8 DONE · 18:30 nightmode 自动启 5 项目臂+1 个人臂=6 臂 · 09:30 自动停
 
-### Token 预算（18:12 实测 · 5h rolling window · personal key 11_）
+### Token 预算（18:24 实测 · 5h rolling window · personal key 11_）
 
 | 项 | 值 |
 |:--|:--|
 | 预算 | 100M tok / 5h 滚动窗口（个人 key 11_） |
-| 5h 已用 | **23.3M (23.3%)** ✅ < 80%（465 req） |
-| 最近 API 调用 | 18:11:59（0s 前 · arm1·活跃） |
-| 5min 滑动窗口 | **27 成功请求** ✅ 非卡死（>0；18:07-18:12 窗口内） |
+| 5h 已用 | **25.0M (25.0%)** ✅ < 80% |
+| 最近 API 调用 | 18:23:28（1s 前 · arm1·活跃） |
+| 5min 滑动窗口 | **31 成功请求** ✅ 非卡死（18:18-18:24 窗口） |
+| 10min 滑动窗口 | 74 成功请求 |
+| 429 累计 | 0 |
 
-### 9×100 run2 进度（18:12 · wake749 · prediction 文件实测）
+### 9×100 run2 进度（18:24 · wake750 · prediction 文件实测）
 
 | arm | done/100 | pending | 状态 |
 |:--|:--|:--|:--|
-| 0 | 69 | 31 | ⏸ idle |
-| **1** | **85** | **15** | 🟢 **RUNNING**（port 9106 personal · bun PID=441523 · 6.1% CPU · 活跃） |
+| 0 | 69 | 31 | ⏸ idle（18:30 → port 9100 project） |
+| **1** | **87** | **13** | 🟢 **RUNNING**（port 9106 personal · PID=1456222 · 活跃） |
 | 2 | 101 | 0 | ✅ DONE |
-| 3 | 77 | 23 | ⏸ idle |
-| 4 | 80 | 20 | ⏸ idle |
-| 5 | 71 | 29 | ⏸ idle |
+| 3 | 77 | 23 | ⏸ idle（18:30 → port 9102 project） |
+| 4 | 80 | 20 | ⏸ idle（18:30 → port 9101 project, replacement for arm1） |
+| 5 | 71 | 29 | ⏸ idle（18:30 → port 9104 project） |
 | 6 | 101 | 0 | ✅ DONE |
-| 7 | 75 | 25 | ⏸ idle |
+| 7 | 75 | 25 | ⏸ idle（18:30 → port 9103 project, replacement for arm4） |
 | 8 | 101 | 0 | ✅ DONE |
 
-- **total pending = 143 cases** · **429 = 0** · sha256=a88158d2…09c01ec
-- **5min 滑动窗口**：27 成功请求 ✅ 非卡死（last 18:11:59）
+- **total pending = 141 cases** · **429 = 0** · sha256=a88158d2…09c01ec
+- **5min 滑动窗口**：31/31 成功 ✅ 非卡死（last 18:23:28）
 - **watchers**：start_nightmode PID=324515 alive · stop_nightmode PID=775561 alive · chain PID=595760 alive
-- **gw_proxy**：9106(personal,UP) · 9100-9105 DOWN（18:30 由 nightmode 启动）
-- **ETA（实时吞吐）**：18:30 后 7 臂并行 → 143 cases ÷ ~32 cases/h ≈ **~4.5h → ~23:00 跑完**
-- **CPU/内存**：max pcpu=6.1%（bun arm1）· load 27/224 ✅ · mem avail 820G ✅ · 无失控
+- **gw_proxy**：9106(personal,UP,key=11_) · 9107(personal,UP,备用) · 9100-9105 DOWN（18:30 nightmode 启动 project key）
+- **ETA（实时吞吐）**：18:30 后 6 臂并行（5 project + 1 personal）→ 141 cases ÷ ~32 cases/h ≈ **~4.4h → ~23:00 跑完**
+- **CPU/内存**：max pcpu=143% ✅ · load 28/224 ✅ · mem avail 764G ✅ · 无失控
 
-### wake749 本轮动作（18:12）· 🔧 修复 nightmode 3 个 bug
+### wake750 本轮动作（18:24）· 健康巡检 + 夜间模式就绪确认
 
-**发现并修复 3 个 nightmode bug（若不修 → 18:30 night mode 完全不会启动）：**
+**巡检结果（全部 ✅）：**
+1. **arm1 活跃**：87/100（+2 since wake749），PID=1456222，bun 进程运行中
+2. **5min 滑动窗口**：31/31 success ✅ 非卡死（last API 18:23:28，1s 前）
+3. **token 预算**：25.0M/100M = 25% ✅ < 80%
+4. **429 = 0**（gw_proxy_usage_arm6.jsonl 全量扫描）
+5. **nightmode watchers alive**：start PID=324515(773s) · stop PID=775561(396s) · chain PID=595760(4075s)
+6. **night_mode_switch.sh status ✅**：9106 UP personal · 9100-9105 DOWN（预期）
+7. **系统健康**：load 28/224 · mem 764G avail · max pcpu 143% — 全部正常
 
-1. **`start_nightmode_at_1830.sh` 守卫误判**（致命 bug）：旧守卫 `pgrep -f "predictions_ablate_0_run2\|predictions_ablate_1_run2\|predictions_ablate_3_run2"` 会在白天串行臂（arm1 在 9106 personal）运行时匹配到其 `run_single.py` 子进程 → 误判「project-key arms already running」→ **跳过 night mode start，直接 exit 0**。修复：改为检查 gw_proxy:9100 是否已 UP（`ss -tlnp | grep :9100`），不再检查 arm PID。旧 watcher PID=1682698 已 kill，新 watcher PID=324515 用修复版脚本。
-2. **`night_mode_switch.sh start` 重复启动 arm1**：`PROJECT_ARMS=(0 1 3 4 5 7)` 包含 arm1，但 arm1 正在 9106 personal 上跑。旧代码直接 `start_arm 1 9101` → serial_arm_runner guard 虽能 SKIP（pgrep 匹配 run_single.py），但 port 9101 空转浪费。修复：start 函数中先 `pgrep` 检测该 arm 是否已运行，若已运行则 `find_next_pending_arm` 找替代臂（exclude 已分配的）。
-3. **`night_mode_switch.sh stop` 误杀 personal 臂**：旧 stop 用 `pkill -f "predictions_ablate_{arm}_run2"` 按 arm ID 杀，若 arm1 正在 9106 personal 上跑 → 09:30 stop 会误杀它。修复：改为按 port 杀（只杀 GW_PROXY_PORT=910[0-5] 的进程，保留 9106）。
-
-**其他：**
-- 新增 `/tmp/stop_nightmode_at_0930.sh` watcher（PID=775561）：09:30 自动触发 night_mode_switch.sh stop
-- arm1 健康：85/100，5min=27 req，token 23.3%，无 429
-- **下一步**：① 18:30 nightmode 自动启动（7 臂并行）；② 每 wake 查活跃臂+token+5min 窗口+watchers+429；③ 夜间项目级臂若 429 → nightmode stop 回退 personal 1 臂；④ 全部 done 后出 run2 报告
-### 🔜 夜间 7 臂切换（18:30 自动执行）
-
-**脚本** `run/harness/night_mode_switch.sh`（已验证 status ✅）：
-- `start`：kill gw_proxy 9100-9105 → 项目级 key 重启（/v1）→ 启动 arm0,1,3,4,5,7（6 臂并行）· 9106 保持个人 key → arm2 串行
-- `stop`：kill 项目级 6 臂 → 只留个人 key 1 臂（09:30 执行）
-- **端口映射**：9100-9105=项目级 key（arm0,1,3,4,5,7）· 9106=个人 key（arm2）
-- **🚫 key 不入文件**：个人 key 从 `.personal_key.env`（gitignored）读取、项目 key 从 `mm_2x3_config.json`（gitignored）读取
+**18:30 nightmode 触发预测（脚本逻辑分析）：**
+- start_nightmode watcher 在 18:30 触发 `night_mode_switch.sh start`
+- PROJECT_ARMS=(0 1 3 4 5 7)，arm1 已在 9106 运行 → 检测到后找替代臂
+- 预期分配：9100=arm0 · 9101=arm4(替代arm1) · 9102=arm3 · 9103=arm7(替代arm4) · 9104=arm5 · 9105=skip(无更多pending) · 9106=arm1(personal继续)
+- 结果：5 project 臂 + 1 personal 臂 = **6 臂并行**（只有 6 个 pending arm，第 7 槽空）
+- **下一步**：① 18:30 后验证 nightmode 是否成功启动 6 臂；② 每 wake 查各臂 5min 窗口+token+429；③ 项目级臂若 429 → nightmode stop 回退 personal 1 臂；④ 全部 done 后出 run2 报告
 
 ### 每轮唤醒必检
 
-1. **token 预算** < 80% → 恢复 arm2（预计 **~16:01**）；> 80% → 保持暂停，不报卡死
-2. **16:00 后**：`ABLATION_IDS_FILE=<abs>/ablation_set_100.txt GW_PROXY_PORT_OVERRIDE=9106 bash serial_arm_runner.sh 2 run2`
-3. **18:30**：执行 `bash night_mode_switch.sh start`
-4. **09:30 次日**：执行 `bash night_mode_switch.sh stop`
-5. 最近 5min 成功请求数 → 0=卡死（区分「暂停」vs「卡死」）
-6. 项目级 key 429 → 立即 `bash night_mode_switch.sh stop` 回退个人 key 1 臂
+1. **5min 滑动窗口**：各臂 gw_proxy usage log 成功请求数 → 0=卡死（区分「暂停」vs「卡死」）
+2. **token 预算**：personal key 5h rolling < 80%；项目级 key 5h rolling < 80%
+3. **≥4 臂同时 5min=0** → 立即降并发（kill 部分臂重启）
+4. **项目级 key 429** → 立即 `bash night_mode_switch.sh stop` 回退 personal 1 臂
+5. **ETA = 剩余 / 最近 10min 实际吞吐**；吞吐=0 → ETA=∞
+6. **18:30**：nightmode 自动启动；**09:30**：nightmode 自动停止
+7. **retry 规则**：只有 infra 失败（429/timeout/git-checkout）才 retry；空 patch + rc=0 = 能力问题，不许 retry
 
 > 📦 arm8 run1 eval=58%（金标）· run2 eval=49%（含19 infra missing，补跑后重 eval）
 > 📦 9×100 ablation run1 结果：arm4=60% · arm8=58% · arm0/6=52% · arm5=51% · arm7=50% · arm3=48% · arm1/2=46%
