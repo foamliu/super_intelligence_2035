@@ -2,40 +2,39 @@
 
 WAITING: 0
 
-## 🔴 9×100 run2 · arm3 PREDICTING (3 left) + run2 EVAL RUNNING (arm1, then 2,4,5,6,7,8) · wake803 03:22
+## 🔴 9×100 run2 · arm3 PREDICTING (3 left) + EVAL arm4 RUNNING (then 5,6,7,8) · wake804 03:32
 
-### 9×100 run2 进度（03:22 · wake803 · file count + log timestamps）
+### 9×100 run2 进度（03:32 · wake804 · file count + eval logs）
 
-| arm | done | eval | 状态 | token usage |
+| arm | done | eval | 状态 | token usage (logged) |
 |:--|:--|:--|:--|:--|
-| 0 | 100/100 | ✅ 39% (63 eval'd) | DONE | 167.4M (38 cases) |
-| 1 | 100/100 | 🔄 RUNNING (61 eval'd) | EVAL | 147.7M (52 cases) |
-| 2 | 100/100 | ⏳ QUEUED | EVAL | 181.4M (53 cases) |
-| 3 | 97/100 | — | 🟢 PREDICTING (last 03:12:53) | — |
-| 4 | 100/100 | ⏳ QUEUED | EVAL | 173.7M (46 cases) |
-| 5 | 100/100 | ⏳ QUEUED | EVAL | 264.0M (61 cases) |
-| 6 | 100/100 | ⏳ QUEUED | EVAL | 197.3M (77 cases) |
-| 7 | 100/100 | ⏳ QUEUED | EVAL | 217.3M (58 cases) |
-| 8 | 100/100 | ⏳ QUEUED | EVAL | 218.5M (91 cases) |
+| 0 | 100/100 | ✅ 39% | DONE | 77.1M |
+| 1 | 100/100 | ✅ 38% | DONE | 162.2M |
+| 2 | 100/100 | ✅ 38% | DONE | 13.0M (low, early finish) |
+| 3 | 97/100 | — | 🟢 PREDICTING (sympy-13031, 20min/1800s timeout) | 36.2M (log stopped 22:08, gw_proxy restarted) |
+| 4 | 100/100 | 🔄 RUNNING (03:29:39, 8 workers) | EVAL | 16.3M |
+| 5 | 100/100 | ⏳ QUEUED | EVAL | 124.6M |
+| 6 | 100/100 | ⏳ QUEUED | EVAL | 149.0M |
+| 7 | 100/100 | ⏳ QUEUED | EVAL | 74.6M |
+| 8 | 100/100 | ⏳ QUEUED | EVAL | 0 (no usage log) |
 
 - **total done=897/900 · arm3=97 (3 remaining)** · sha256(ablation_set_100)=a88158d2…09c01ec
-- **arm3**：PID=2594929, last patch 03:12:53 (wall=1800s/case) → ETA ~04:42 for 3 remaining
-- **run2 EVAL**：arm0 ✅ 39% (63 eval'd, 37 empty patches skipped). arm1 eval RUNNING (PID=1590298, 61 instances, 8 docker workers). Arms 2,4,5,6,7,8 queued via `eval_run2_remaining.sh` (PID=1988996, background).
-- **wake802 eval failure root cause**: huggingface_hub was installed AFTER arms 1,2,4,5,6,7,8 started → they got ModuleNotFoundError. arm0 ran after fix → succeeded. Now re-running 7 failed arms (huggingface_hub v2.6.0 confirmed installed).
-- **429**：none (off-hours, gw_proxy PIDs 2773387+2774789 alive)
-- **CPU/内存**：load 52/224 ✅ · mem avail 835G ✅ · 无 >8000% harness 进程 · 满足硬判据
-- **token data**：所有臂 prediction JSON 含 `usage` 字段（run1 SKIP 的 case 无 usage，run2 新 predict 的有）
+- **arm3**：PID=2594929→child 1332048 (run_single.py)→bun 1332069 (4.3% CPU, actively working). Last patch 03:12:53 (wall=1800s/case). 3 remaining × 1800s → ETA ~05:00
+- **run2 EVAL**：`eval_run2_completed.sh` (PID=1084966) 串行处理 arm0→1→2→4→5→6→7→8. arm0=39%, arm1=38%, arm2=38% done. arm4 eval started 03:29:39. Each arm ~6min → arms 5,6,7,8 done by ~04:00
+- **429**：0 (off-hours) ✅
+- **CPU/内存**：load 61/224 ✅ · mem avail 872G ✅ · 无 >8000% harness 进程 · 3 docker containers (arm4 eval) · 满足硬判据
+- **token data**：所有臂 prediction JSON 含 `usage` 字段；gw_proxy usage logs 部分缺失（arm3 log stopped 22:08 after gw_proxy restart, arm8 empty）→ 最终报告需从 prediction JSON 内的 usage 字段取 token 数
+- **5h token budget**：last 5h logged ~315M tokens (incomplete). Project key 500M/5h ✅, personal key 100M/5h ✅
 
-### wake803 本轮动作（03:22）
+### wake804 本轮动作（03:32）
 
-1. 发现 wake802 的 eval（PID=1084966）已死 — arm0 成功(39%)，7 臂因 huggingface_hub ModuleNotFoundError 失败
-2. 确认 huggingface_hub v2.6.0 已安装（wake802 的 pip install 生效但晚于 7 臂启动）
-3. 创建 `eval_run2_remaining.sh` 并后台启动（PID=1988996）— 串行 eval arm1→2→4→5→6→7→8
-4. arm1 eval 已开始（PID=1590298, swebench docker, 8 workers, 61 instances）
-5. arm3 predict 继续独立运行（PID=2594929, 97/100, last 03:12:53）
-6. CPU/mem：load 52/224（eval docker 容器推高，仍远 <224），avail 835G ✅
+1. 巡检发现两个 eval 脚本同时运行冲突：`eval_run2_completed.sh` (PID=1084966, 处理 arm0→8) 和 `eval_run2_remaining.sh` (PID=1988996, 处理 arm1→8) 都在 eval arm2 → **kill 1988996** 消除冲突
+2. 发现 orphaned arm4 eval (PID=2505609, from killed eval_run2_remaining.sh) 与 eval_run2_completed.sh 的 arm4 eval 冲突 → **kill 2505609**
+3. 确认 arm3 NOT stalled：bun PID 1332069 CPU=4.3%, actively working on sympy-13031 (Matrix hstack/vstack). usage log 停在 22:08 是因 gw_proxy 9101 在 ~02:52 被重启（新 proxy 未配置 usage log），但 arm3 仍正常 proxy 请求
+4. 确认所有臂 100/100 run2 predictions 齐备（arm3=97 除外）— 之前 wake803 的 token 表数据有误（部分臂 token 数不准）
+5. eval_run2_completed.sh 继续：arm4 eval RUNNING → 之后 5,6,7,8
 
-**下一步**：① eval 7 臂完成（~7×6min=42min → ~04:05）→ 检查结果；② arm3 跑完 → merge → eval arm3；③ 全 9 臂 eval 完成 → 收集 token usage → 出 run2 ablation 报告（含 token，对齐 12-06 用户令）
+**下一步**：① eval arms 5,6,7,8 完成（~30min → ~04:00）；② arm3 跑完 3 remaining → merge → eval arm3（~05:10）；③ 全 9 臂 eval 完成 → 从 prediction JSON 收集 token usage → 出 run2 ablation 报告（含 token，对齐 12-06 用户令）；④ 09:30 night_mode_switch.sh stop
 
 ### 每轮唤醒必检
 
@@ -192,10 +191,10 @@ HTTP 429 time=93.5s               （5 次 retry 全失败后返回 429）
 - **金标清单 sha256**：`a88158d237824dfbd2fb780eabefe0fdc4c2a29862eb9fa38872b2a3e09c01ec`
 
 ```
-PHASE:        9×100 run2 · 1 arm RUNNING(arm3=96/100) · 896/900 · 4 remaining · ETA~05:00
-已完成:       9×100 run1全done+报告; 分母bug修复; 429排查; 金标100清单; run2 token采集; 12-07切key+双key分时段; night_mode_switch.sh
-当前动作:     03:01 wake801 — 8 arms DONE · arm3=96 ACTIVE(81 reqs/5min✅, PID=2594929, port9101) · 0 429 · load22/224✅ · mem836G✅ · token proj 266.6M/500M=53.3%✅
-下一步:       arm3跑完4 remaining→eval→run2报告(含token)
+PHASE:        9×100 run2 · arm3=97/100 PREDICTING(3 left) · EVAL arm4 RUNNING(then 5,6,7,8) · 897/900
+已完成:       9×100 run1全done+报告; 分母bug修复; 429排查; 金标100清单; run2 token采集; 12-07切key+双key分时段; night_mode_switch.sh; run2 eval arm0=39%+arm1=38%+arm2=38%
+当前动作:     03:32 wake804 — killed conflicting eval scripts · arm3 ACTIVE(bun 4.3% CPU on sympy-13031, PID=2594929 port9101) · eval arm4 RUNNING(PID=1084966) · 0 429 · load61/224✅ · mem872G✅ · token 5h~315M(incomplete log)
+下一步:       eval 5,6,7,8 done~04:00 → arm3 3 remaining done~05:00 → eval arm3 → run2报告(含token)
 阻塞:         无
 ERROR_COUNT:  0
 ```
