@@ -1,6 +1,60 @@
 # BAIZE_POSTTRAIN_TASK.md
 
 
+> ## 🔴🔴🔴 用户令 · 2026-12-07 14:3x（**GPU 4 释放给 SGLang + Qwen4-35B-A3B — 立即 serve + eval**）
+>
+> **用户原话**：「安排 posttrain 把 GPU-4 释放给 SGLang+Qwen4-35B-A3B」
+>
+> **背景**：GPU 4 上的 MiniCPM5-2B :8098（vLLM）**已被运维 kill**（A0 5-run 已收口，不再需要该 serve）。GPU 4 现已空出（剩余 ~8GB 是 RAG :9003，不动）。模型已在 `/nas_data/app.e0031982/models/Qwen4-35B-A3B-FP8/`。
+>
+> **立即执行**：
+> 1. **用 SGLang serve Qwen4-35B-A3B-FP8**（GPU 4, port 8098）：
+>    ```bash
+>    CUDA_VISIBLE_DEVICES=4 python -m sglang.launch_server \
+>      --model-path /nas_data/app.e0031982/models/Qwen4-35B-A3B-FP8 \
+>      --port 8098 --host 0.0.0.0 \
+>      --trust-remote-code \
+>      --mem-fraction-static 0.88
+>    ```
+>    - FP8 量化 35B 模型约需 ~35GB 显存，A40 46GB 可装下。
+>    - 若 SGLang 报不兼容（MoE 架构 / FP8），记 infra 问题并报回，不要静默回退。
+> 2. **serve 就绪后立即跑 eval**（158 题, 8 workers, 1-run）—— 注意 **providers.json BUG 修复令**（上方 14:0x 令）：eval 启动前必须验证 providers.json 的 model/baseUrl 指向本地 serve，加 pre-flight check。
+> 3. Qwen4-35B-A3B 之前因「vLLM 不兼容」被 SKIP，现在换 SGLang 重试。
+>
+> **WAITING: 0**（本令为执行指令，不等异步）。
+
+> ## 🔴🔴🔴 用户令 · 2026-12-07 14:0x（**providers.json BUG：GLM-4-9B / Mistral-24B eval 打到 cloud glm-5.2 而非本地 serve — 立即修 + 重跑**）
+>
+> **用户原话**：「这个 BUG 太低级了。下用户令让 posttrain 去修，评估一下影响范围，哪些模型需要重跑。」
+>
+> **BUG 描述**：`2026_1207_124159`（GLM-4-9B eval）和 `2026_1207_124201`（Mistral-24B eval）两个 batch 的 `providers.json` 写的是 `model=glm-5.2 / baseUrl=http://agi-gateway.cxmt.com/cloud/v1`（cloud API），而非本地 serve `:8096`/`:8095`。cline worker 实际打的是 **cloud glm-5.2**，不是 GLM-4-9B / Mistral-24B。GPU 5/7 的 serve 空跑无人调。
+>
+> **根因**：`/tmp/start_survey_evals.sh` 因 `langchain` 缺失失败后，手动重启 eval 时**未设 `CLINE_DATA_DIR`**（或设了但 `/tmp/cline_survey_glm` 里没 providers.json），eval 框架从默认 `~/.cline/data/settings/providers.json`（= loop `llm_rotate.sh` 选中的 glm-5.2 cloud）复制配置到各 worker data-dir。
+>
+> **运维已执行**：两个错误 batch（124159/124201）的 cline worker **已被运维 kill**。
+>
+> **影响范围评估（运维已审计全部 `/home/app.e0031982/eda_code_eval/2026_*/` batch）**：
+>
+> | 状态 | Batch | 期望模型 | 实际 providers.json model/baseUrl | 结论 |
+> |:--|:--|:--|:--|:--|
+> | ⛔ **CLOUD-NOT-LOCAL** | 2026_1207_124159 | GLM-4-9B @ :8096 | glm-5.2 @ cloud | **作废，需重跑** |
+> | ⛔ **CLOUD-NOT-LOCAL** | 2026_1207_124201 | Mistral-24B @ :8095 | glm-5.2 @ cloud | **作废，需重跑** |
+> | ⚠️ model 字段错误 | 2026_1130_160554 | MiniCPM5-2B @ :8098 | model=glm-5.2, base=:8098 | **结果有效**（vLLM 忽略 model 名，serve 的是 MiniCPM5-2B；元数据需修正） |
+> | ⚠️ model 字段错误 | 2026_1201_081703 | MiniCPM5-2B @ :8098 | model=glm-5.2, base=:8098 | **结果有效**（同上） |
+> | ✅ 正确 | 其余所有 batch | — | model+baseUrl 匹配 | **有效** |
+>
+> **需重跑的模型**：
+> 1. **GLM-4-9B**（GPU 5, :8096）—— 从未有过成功 eval（083253/100722 因 serve 未就绪全 158 fail，124159 打错 endpoint）
+> 2. **Mistral-Small-24B**（GPU 7, :8095）—— 124201 打错 endpoint
+>
+> **立即执行**：
+> 1. **修 BUG**：eval 启动前必须验证 `providers.json` 的 `model` 和 `baseUrl` 指向正确的本地 serve；加 **pre-flight check**（`curl <baseUrl>/v1/models` 返回的 model 名与 providers.json 的 model 字段一致才放行）。
+> 2. **重跑 GLM-4-9B + Mistral-24B eval**（各 1-run，158 题，8 workers）。
+> 3. **修元数据**：`2026_1130_160554` 和 `2026_1201_081703` 的报告/记录里 model 名标注为 `minicpm5-2b`（非 glm-5.2），注明「providers.json model 字段误写，实际 serve = MiniCPM5-2B @ :8098」。
+> 4. **审计报告**：出一份 `reports/report_eval_providers_audit_zh.html`，列出所有 batch 的 providers.json 审计结果（上面表格）。
+>
+> **WAITING: 0**（本令为执行指令，不等异步）。
+
 > ## 🔴🔴🔴 用户令 · 2026-12-07 11:0x（**serve LLM 优先用 SGLang 而非 vLLM**）
 >
 > **用户原话**：「serve LLM 最好使用最新的 sglang 而非 vllm，他们是同一家做的，但是 SGLang 得到更多支持」
