@@ -2,7 +2,7 @@
 
 WAITING: 0
 
-## 🔴 9×100 run2 · 1-arm 串行模式 · wake715 12:30
+## 🔴 9×100 run2 · 1-arm 串行模式 · wake716 12:37
 
 ### ✅ 用户令 2026-12-07 10:3x · 切个人 token plan + 修 429 + 降并发到 1 臂 · 已执行
 
@@ -11,19 +11,19 @@ WAITING: 0
 3. **降并发到 1 臂** ✅：仅保留 arm6 串行跑
 4. **ETA 改实时吞吐** ✅ · **进度带时间戳** ✅
 
-### Token 预算（12:30 实测 · 5h rolling window · 个人 key）
+### Token 预算（12:37 实测 · 5h rolling window · 个人 key）
 
 | 项 | 值 |
 |:--|:--|
 | 预算 | 100M tok / 5h 滚动窗口（个人 key 独立额度池） |
-| arm6 5h 用量 | **28.36M (28.4%)** / 419 reqs · last=12:30:05 |
-| 窗口剩余 | 71.64M (71.6%) ✅ 远未到 80% |
+| arm6 5h 用量 | **32.41M (32.4%)** / 485 reqs · last=12:36:55 |
+| 窗口剩余 | 67.59M (67.6%) ✅ 远未到 80% |
 | 接近 80% 即停当前臂等窗口刷新 | 80M tok |
 
-### 9×100 run2 进度（12:30 · wake715 · 1-arm 串行 · arm6 活跃）
+### 9×100 run2 进度（12:37 · wake716 · 1-arm 串行 · arm6 活跃）
 
 > ⚠️ **pending 口径修正**：runner 的 `pending` = empty-patch 重试 + 从未触及，**非** `100-done`。
-> arm6 done=101 files（67 非空 patch），仍跑 empty-patch 重试（runner pending ~33）。
+> arm6 done=101 files（69 非空 patch），仍跑 empty-patch 重试（runner pending ~32）。
 
 | arm | done/100 | non_empty_patch | last_success | 状态 |
 |:--|:--|:--|:--|:--|
@@ -33,19 +33,28 @@ WAITING: 0
 | 3 | 77 | 43 | 11:06:06 | ⏸ killed(串行待启) |
 | 4 | 80 | 45 | 11:06:50 | ⏸ killed(串行待启) |
 | 5 | 71 | 36 | 11:06:18 | ⏸ killed(串行待启) |
-| **6** | **101** | **67** | **12:30:05** | ▶️ **ACTIVE**（PID=3935879 predict · restarted 12:07:21 · 跑 empty-patch 重试） |
+| **6** | **101** | **69** | **12:36:55** | ▶️ **ACTIVE**（PID=3935879 predict · restarted 12:07:21 · 跑 empty-patch 重试 · 12:35 有 1 例 quota-blocked 但已继续） |
 | 7 | 75 | 40 | 11:05:28 | ⏸ killed(串行待启) |
 | 8 | 101 | 86 | 08:09:45 | ✅ DONE |
 
-- **429 = 0**（新 key 独立额度池 · arm6 gw_proxy log 419 reqs 0 429）
-- **arm6 5min 滑动窗口**：46 reqs · 0 fail · last_success=12:30:05（0s 前）· ✅ **正常推进，非卡死**
-- **实时吞吐**（arm6 only · last 10min）：~24 cases/h（4 cases in 10min · ~150s/case）
-- **ETA**（实时 · arm6 pending≈33 → ~1.4h → arm6 完成约 14:00）→ 其余臂按 done 口径剩余 ~165 → 白天 1 臂到 18:30 可跑 ~45 cases → 夜间 18:30 切 7 臂 → **预计明早完成**
-- **串行顺序**：arm6(~33 pending) → arm2(18) → arm1(19) → arm4(20) → arm3(23) → arm7(25) → arm5(29) → arm0(31)
+- **429 = 0**（新 key 独立额度池 · arm6 gw_proxy log 485 reqs 0 429）
+- **arm6 5min 滑动窗口**：46 reqs · 0 fail · last_success=12:36:55（2s 前）· ✅ **正常推进，非卡死**
+- **实时吞吐**（arm6 only · 12:08~12:36）：~26 cases/h（12 cases in 27.5min · ~137s/case）
+- **ETA**（实时 · arm6 pending≈32 → ~1.2h → arm6 完成约 14:00）→ 其余臂按 non_empty 口径剩余 total ~412 cases → 白天 1 臂到 18:30 可跑 ~150 cases → 夜间 18:30 切 7 臂 → **预计明早完成**
+- **串行顺序**：arm6(~32 pending) → arm2 → arm1 → arm4 → arm3 → arm7 → arm5 → arm0
 - **启动下一臂**：`ABLATION_IDS_FILE=<abs>/ablation_set_100.txt bash run/harness/serial_arm_runner.sh <arm_id> run2`
 - **token 采集✅ 双源**：pred JSON[0].usage + gw_proxy per-arm usage log
 - ablation_set_100.txt sha256=a88158d2…09c01ec
-- **系统健康**：load 30.7/224✅ · mem avail 792G✅ · 无 CPU/mem 失控
+- **系统健康**：load 28.9/224✅ · mem avail 792G✅ · 无 CPU/mem 失控 · top harness CPU=11.6%(bun)✅
+- **stray gw_proxy**：PID 2960166 port 9090 旧项目 key 残留，无臂使用，不影响
+
+### 🔜 18:30 夜间 7 臂切换计划（用户令 2026-12-07）
+
+- **18:30**：kill gw_proxy 9100-9105 → 用项目级 key 重启（GW_UPSTREAM=http://agi-gateway.cxmt.com/v1）→ 启动 arm0-5 serial_arm_runner · 9106 保持个人 key 继续跑当前臂
+- **09:30 次日**：kill 项目级 6 臂，只留个人 key 1 臂
+- **429 检测常驻**：项目级 key 白天若 429（同事抢额度）→ 立即停项目级臂、只跑个人 key 1 臂
+- **token 预算监控**：每轮报各 key 5h 窗口已用/剩余，接近 80% 提前停
+- **🚫 key 不入文件**：项目级 key 只存在 gw_proxy 启动命令环境变量中
 
 ### 每轮唤醒必检（用户令 2026-12-07 常驻）
 
@@ -53,6 +62,7 @@ WAITING: 0
 2. 最近 5min 成功请求数（gw_proxy usage log）→ 0=卡死
 3. 本 5h 窗口已用 token → 接近 80M(80%) 则停当前臂等窗口刷新
 4. 进度带 last_success 时间戳
+5. **18:30 前**：准备项目级 key gw_proxy 切换；**09:30 前**：准备停项目级臂
 
 > 📦 arm8 run1 eval=58%（金标）· run2 eval=49%（含19 infra missing，补跑后重 eval）
 > 📦 9×100 ablation run1 结果（归档备查）：arm4=60% · arm8=58% · arm0/6=52% · arm5=51% · arm7=50% · arm3=48% · arm1/2=46%
