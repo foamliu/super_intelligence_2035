@@ -1,4 +1,4 @@
-WAITING: 0
+WAITING: 1 (等人工: B Lite-500 static-only 池 75/75 经 8 轮独立复核全 NA, 14 缺口从 B 池不可达, 需用户令: 解除造题暂停造新 L2.live 题 / 扩待升名单 / 他 shard 补 / 接受 48 收口. loop 勿再重发同一 60-case 名单空跑)
 DEBT: 0 (TmVerifyTbGen-001 fixture repair + L2.live 落地 r2026, DEBT cleared)
 P2 通病E: 19/19 闭环 (r2129 修 2 + r2130 修 3 + r2131 修 14 = 19 全清)
 P2 通病B/D: 0/0 (r2132 全扫 802 B check.py, 无 RuntimeError/无相对 cwd)
