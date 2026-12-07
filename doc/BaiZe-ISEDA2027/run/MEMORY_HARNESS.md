@@ -4,35 +4,35 @@ WAITING: 0
 
 ```
 PHASE:        9×200 run3 (ablation_set_200.txt) · night mode · project key 401(dead) → personal key 1 arm
-已完成:       9×100 run1+run2 (含 token 采集) · 报告已出 · 9×200 run3 进行中 (930/1800)
-当前动作:     wake813 05:46 arm2=126/200 活跃(5min 41 ok req, 10min 100 ok req, last_ok=2s ago) · project key=401(dead) · watcher 运行中
-下一步:       arm2 完成→watcher 自动启动 next pending arm(personal key 9106) · 需新 project key 恢复 night mode 并行
+已完成:       9×100 run1+run2 (含 token 采集) · 报告已出 · 9×200 run3 进行中 (934/1800)
+当前动作:     wake814 05:52 arm2=130/200 活跃(5min 90 ok req, last_ok=1s ago, 24 cases/h) · project key=401(dead) · watcher 运行中 · tok 45.9%
+下一步:       arm2 完成(~08:47)→watcher 自动启动 next pending arm(personal key 9106) · 需新 project key 恢复 night mode 并行
 阻塞:         project key 401 Unauthorized(chat completion) · 仅 personal key 1 臂可用 · night mode 7-arm 并行不可用
 ERROR_COUNT:  0
 ```
 
-## 🚀 9×200 run3 · wake813 05:46 · arm2 活跃(126/200) · project key 401(dead) · watcher 运行中
+## 🚀 9×200 run3 · wake814 05:52 · arm2 活跃(130/200) · project key 401(dead) · watcher 运行中
 
-- **时间**: 2026-12-08 05:46 CST（night mode 18:30~09:30，剩余 ~3.7h）
-- **arm2**: 126/200 ✅ 活跃 · 5min 滑动窗口=41 ok requests · 10min=100 ok requests · last_ok=2s ago(05:45:17)
-  - 吞吐实测: ~24 cases/h · 74 remaining → ETA ~08:50
-  - token 预算(personal key 5h window): 41.3M/100M = 41.3% ✅
-- **project key**: chat completion=**401 Unauthorized**（05:45 实测，仍然 dead）
+- **时间**: 2026-12-08 05:52 CST（night mode 18:30~09:30，剩余 ~3.6h）
+- **arm2**: 130/200 ✅ 活跃 · 5min 滑动窗口=90 ok requests · 10min=140 ok requests · last_ok=1s ago(05:52:33)
+  - 吞吐实测: ~24 cases/h · 70 remaining → ETA ~08:47
+  - token 预算(personal key 5h window): 45.9M/100M = 45.9% ✅
+- **project key**: chat completion=**401 Unauthorized**（05:52 实测，仍然 dead）
   - 个人 key gw_proxy(port 9106) 正常产出 ✅
   - **结论**: project key 无法做 chat completion，night mode 7-arm 并行无法启动，仅 personal key 1 臂串行
   - **需用户/运维提供新 project key** 恢复 night mode 并行
 - **watcher_run3** (PID 2237312): 运行中(1547s) · 每 30s 检查 · arm2 完成后自动启动 next pending arm(port 9106) · 每 5min canary project key(目前 401)
-- **进度**（05:46）:
+- **进度**（05:52）:
   - arm0: 100/200 (KILLED 05:02, project key 429) · last_pred=04:43
   - arm1: 100/200 (KILLED 05:02) · last_pred=04:43
-  - arm2: 126/200 (ACTIVE ✅, personal key port 9106, PID 4114306) · last_pred=05:45
+  - arm2: 130/200 (ACTIVE ✅, personal key port 9106, PID 4114306) · last_pred=05:52
   - arm3: 100/200 (KILLED 05:02) · last_pred=04:43
   - arm4: 101/200 (KILLED 05:02) · last_pred=04:48
   - arm5: 103/200 (KILLED 05:02) · last_pred=04:55
   - arm6: 100/200 (NOT RUNNING — pending)
   - arm7: 100/200 (KILLED 05:02) · last_pred=04:43
   - arm8: 100/200 (NOT RUNNING — pending)
-  - 总 done: 930/1800 · 总 remaining: 870
+  - 总 done: 934/1800 · 总 remaining: 866
 - **ETA**（实时吞吐 24 cases/h, personal key only）:
   - arm2: 74/24 = ~3.1h → ~08:50
   - 之后 796 remaining / 24 = ~33h（仅 personal key 1 臂）
