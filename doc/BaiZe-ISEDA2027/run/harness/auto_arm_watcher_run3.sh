@@ -109,6 +109,13 @@ project_key_ok() {
   if [ "$code" = "200" ]; then return 0; else return 1; fi
 }
 
+personal_key_ok() {
+  code=$(timeout 10 curl -s -o /dev/null -w '%{http_code}' -X POST http://127.0.0.1:$PERSONAL_PORT/v1/chat/completions \
+    -H "Content-Type: application/json" \
+    -d '{"model":"deepseek-v4-flash","messages":[{"role":"user","content":"hi"}],"max_tokens":1}' 2>/dev/null)
+  if [ "$code" = "200" ]; then return 0; else return 1; fi
+}
+
 is_night_mode() {
   local h=$(date '+%H%M')
   if [ "$h" -ge "1830" ] || [ "$h" -lt "0930" ]; then return 0; else return 1; fi
@@ -161,31 +168,35 @@ log "ABLATION_IDS_FILE=$ABLATION_IDS_FILE TARGET=$TARGET"
 while true; do
   # 1. Check if personal key arm is running; if not, start next pending
   if ! is_personal_arm_running; then
-    NEXT=$(find_next_pending)
-    if [ -n "$NEXT" ]; then
-      log "No personal arm running. Starting arm$NEXT on personal key."
-      start_arm_personal "$NEXT"
-      sleep 10
-    else
-      total_pending=0
-      for arm in 0 1 2 3 4 5 6 7 8; do
-        if ! is_arm_running "$arm"; then
-          pred_dir="$VF_DIR/predictions_ablate_${arm}_run3"
-          if [ -d "$pred_dir" ]; then
-            n=$(ls "$pred_dir"/*.json 2>/dev/null | wc -l)
-            if [ "$n" -lt "$TARGET" ]; then
-              total_pending=$((total_pending + TARGET - n))
+    if personal_key_ok; then
+      NEXT=$(find_next_pending)
+      if [ -n "$NEXT" ]; then
+        log "No personal arm running, personal key OK. Starting arm$NEXT on personal key."
+        start_arm_personal "$NEXT"
+        sleep 10
+      else
+        total_pending=0
+        for arm in 0 1 2 3 4 5 6 7 8; do
+          if ! is_arm_running "$arm"; then
+            pred_dir="$VF_DIR/predictions_ablate_${arm}_run3"
+            if [ -d "$pred_dir" ]; then
+              n=$(ls "$pred_dir"/*.json 2>/dev/null | wc -l)
+              if [ "$n" -lt "$TARGET" ]; then
+                total_pending=$((total_pending + TARGET - n))
+              fi
+            else
+              total_pending=$((total_pending + TARGET))
             fi
-          else
-            total_pending=$((total_pending + TARGET))
           fi
+        done
+        if [ "$total_pending" -eq 0 ]; then
+          log "All 9 arms complete! Exiting watcher."
+          exit 0
         fi
-      done
-      if [ "$total_pending" -eq 0 ]; then
-        log "All 9 arms complete! Exiting watcher."
-        exit 0
+        log "No personal arm running but total_pending=$total_pending"
       fi
-      log "No personal arm running but total_pending=$total_pending"
+    else
+      log "Personal key 429 (exhausted), skipping arm start. Will retry next cycle."
     fi
   fi
 
