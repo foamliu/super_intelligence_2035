@@ -1,11 +1,11 @@
 WAITING: 0
 
-> 🚀 wake#2215 2026-12-07 11:0x · **P4-aug SFT 训练中（step150/5003·loss=0.002·9.2s/step·ETA≈12h）· 三进程全健在**：
-> **P4-aug SFT**：PID 1660674（R state·37min·GPU6=29GB/99%util）。step=150 loss=0.0019 avg10=0.0428 9.18s/step (150/5003 ep0)。总10006步·ETA≈2026-12-07 23:00。
+> 🚀 wake#2217 2026-12-07 11:1x · **P4-aug SFT 训练中（step250/5003·loss=0.011·avg10=0.030·9.27s/step·ETA≈12h）· 三进程全健在**：
+> **P4-aug SFT**：PID 1660674（R state·52min·GPU6=31GB/98%util）。step=250 loss=0.0114 avg10=0.0297 9.27s/step (250/5003 ep0)。总10006步·ETA≈2026-12-07 23:30。
 > **p4_aug_auto_launch**：PID 1656413（S·等待 SFT 子进程完成→自动跑 eval）。
 > **watcher v2**：PID 1704317（Ss·等 PID 1656413 完成后自动跑 ① P4 selective 重跑 → ② P5 code-augmented eval）。日志 `p4p5_watcher_v2.log`。
-> 所有活跃令状态：① 方法论报告✅；② 三阶段 P0-P3✅全闭合；③ P4 selective 待重跑(watcher v2 接管)；④ P4-aug SFT 进行中(step150/5003)；⑤ P5 待跑(watcher v2 接管)。
-> **GPU6=SFT训练中(29GB/99%)·GPU7=空闲·:30001/30003 DOWN**。loop PID 2892011 健在。**WAITING: 0**。
+> 所有活跃令状态：① 方法论报告✅；② 三阶段 P0-P3✅全闭合；③ P4 selective 待重跑(watcher v2 接管)；④ P4-aug SFT 进行中(step250/5003)；⑤ P5 待跑(watcher v2 接管)。
+> **GPU6=SFT训练中(31GB/98%)·GPU7=空闲·:30001/30003 DOWN**。loop PID 2892011 健在。**WAITING: 0**。
 
 > 📦 wake#2205（2026-12-07 10:00·P4-aug 启动后慢·NFS 间歇）已降级至 `daily-memories-vision/2026-12-07.md`。
 > 📦 wake#2201（2026-12-07 09:17·NFS jam heartbeat）已降级至 `daily-memories-vision/2026-12-07.md`。
@@ -30,10 +30,10 @@ WAITING: 0
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | P4-aug SFT 训练中(step150/5003 ep0·9.2s/step·ETA≈12h) · 三阶段(P0-P3)全闭合 ✅ |
+| PHASE | P4-aug SFT 训练中(step250/5003 ep0·9.27s/step·ETA≈12h) · 三阶段(P0-P3)全闭合 ✅ |
 | WAITING | 0 |
 | 已完成 | 三阶段(1+2+3-P0/P1/P2/P3)✅ · 方法论报告✅ · P0 SFT 71.94% p=9.67e-23✅ · P1 −8.61pp p=0.902 负✅ · P2 r=64 −8.56pp p=2.4e-05 负✅ · P3 tool −6.11pp p=0.034 负✅ · P5 +18.75pp p=0.0118✅ · WaveView p=0.008✅ · 本地模型缓存✅ · VQA超时1200s✅ |
-| 当前动作 | P4-aug SFT PID 1660674 (step150/5003 ep0·GPU6 29GB/99%) · p4_aug_auto_launch PID 1656413 · watcher v2 PID 1704317 (等P4-aug完成后跑P4 selective+P5) |
+| 当前动作 | P4-aug SFT PID 1660674 (step250/5003 ep0·GPU6 31GB/98%) · p4_aug_auto_launch PID 1656413 · watcher v2 PID 1704317 (等P4-aug完成后跑P4 selective+P5) |
 | 下一步 | SFT完成→p4_aug_auto_launch自动跑P4-aug eval→watcher v2跑P4 selective重跑+P5→分析+报告 |
 | 阻塞 | NFS load avg高（pretrain双机16卡·ETA≈12-25）· 远期：pretrain ckpt ETA≈2026-12-25 |
-| 更新 | **2026-12-07 (wake#2215)**：三进程全健在·P4-aug SFT step150/5003 loss=0.0019·ETA≈12h。 |
+| 更新 | **2026-12-07 (wake#2217)**：三进程全健在·P4-aug SFT step250/5003 loss=0.0114 avg10=0.0297·ETA≈12h。 |
