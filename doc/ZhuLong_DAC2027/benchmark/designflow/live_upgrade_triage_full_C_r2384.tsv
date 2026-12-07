@@ -1,0 +1,61 @@
+ts	case_id	domain	mcc	verdict	category	reason
+2026-12-08T05:30	CalibreDrcRunsetConfigValidator-001	physical_verify	399	NA	offline-by-design	prompt 显式"不真跑calibre/不真跑asOut,只处理runset文件本身"; deliverable=runset 配置器+验证器(离线静态). NA.
+2026-12-08T05:30	CdlXtractSkillMerge-001	physical_verify	0	NA	purePython-skill-doc	deliverable=SKILL.md+detect_platform.py(平台检测逻辑+skill文档); check 验 CLI 参数路由+env 检测, 非 deck 正确性. NA.
+2026-12-08T05:30	DrcCwdRaceEvidence-001	physical_verify	0	NA	purePython-parser	deliverable=纯Python scanner 扫 issue 目录 CWD 竞争证据. NA.
+2026-12-08T05:30	DrcDensityParseJudge-001	physical_verify	400	NA	purePython-parser	deliverable=Calibre DRC density-rule results parser & judge. 纯Python 解析 density report. NA.
+2026-12-08T05:30	DrcPcellBatchConvert-v2	layout_aether	0	NEEDS-PROBE	SKILL-.il	pcell batch convert SKILL (.il). tclsh N/A per r2345. Virtuoso-headless load 需 OA fixture 多轮BUILD.
+2026-12-08T05:30	EDA-Eval-DesignFlow-ABMatchPlacementCheck-001	layout_aether	3890	NEEDS-PROBE	Virtuoso-OA-BUILD	DEBT r2121: 需 DM license(过期2026-11-30)或人工预建 OA fixture. case 本身 functional L1. 多轮BUILD.
+2026-12-08T05:30	EDA-Eval-DesignFlow-AdjacentRectMergeColor-001	physical_verify	0	NEEDS-PROBE	SKILL-.il	.il SKILL. tclsh N/A. Virtuoso-headless 多轮BUILD.
+2026-12-08T05:30	EDA-Eval-DesignFlow-AetherBridgeClient-001	layout_aether	0	NEEDS-PROBE	Aether-client-BUILD	Aether bridge client. pyAether BUILD 多轮.
+2026-12-08T05:30	EDA-Eval-DesignFlow-AetherCellInstPatternBuild-001	layout_aether	0	NEEDS-PROBE	Aether-client-BUILD	pyAether cell inst pattern build. BUILD 多轮.
+2026-12-08T05:30	EDA-Eval-DesignFlow-AetherFastChannelClient-001	layout_aether	0	NEEDS-PROBE	Aether-client-BUILD	Aether fast channel client. BUILD 多轮.
+2026-12-08T05:30	EDA-Eval-DesignFlow-AetherLauncherSkill-001	layout_aether	0	NEEDS-PROBE	SKILL-.il	launcher skill (.il). tclsh N/A. 多轮BUILD.
+2026-12-08T05:30	EDA-Eval-DesignFlow-AnalogCircuitAnalysis-001	layout_aether	620	NA	purePython-analysis	deliverable=模拟电路分析方法/分析. analysis-only. NA.
+2026-12-08T05:30	EDA-Eval-DesignFlow-AntPatternConfigAudit-001	physical_verify	0	NEEDS-PROBE	SKILL-.il	deck+SKILL config audit (.il). tclsh N/A. 多轮BUILD.
+2026-12-08T05:30	EDA-Eval-DesignFlow-ArgusDrcCompareSort-001	physical_verify	0	NEEDS-PROBE	SKILL-.il	SKILL+argus. .il tclsh N/A. 多轮BUILD.
+2026-12-08T05:30	EDA-Eval-DesignFlow-AutoCellClassify-001	pg_layout	0	NEEDS-PROBE	SKILL-.il	SKILL auto cell classify (.il). tclsh N/A. 多轮BUILD.
+2026-12-08T05:30	EDA-Eval-DesignFlow-AutoCellKitMap-001	pg_layout	0	NA	purePython-parser	netlist 相关 kit map. 纯Python. NA.
+2026-12-08T05:30	EDA-Eval-DesignFlow-AutoViaPFAudit-001	pg_layout	0	NEEDS-PROBE	SKILL-.il	SKILL via PF audit (.il). tclsh N/A. 多轮BUILD.
+2026-12-08T05:30	EDA-Eval-DesignFlow-AutoViaSelAnalyze-001	pg_layout	0	NEEDS-PROBE	SKILL-.il	或 purePython. 需读check 确认. 暂 NEEDS-PROBE.
+2026-12-08T05:30	EDA-Eval-DesignFlow-CTLEAether-001	layout_aether	691	NA	purePython-analysis	"总结目前状态" analysis. NA.
+2026-12-08T05:30	EDA-Eval-DesignFlow-CalibreDrcRunsetPatch-001	physical_verify	399	NA	offline-by-design	prompt 显式"不真跑calibre"; deliverable=runset 字段 patch. NA.
+2026-12-08T05:30	EDA-Eval-DesignFlow-CalibreLvsRepDiag-001	physical_verify	0	NA	purePython-parser	deliverable=离线Python解析器 解析 LVS 运行日志→JSON. NA.
+2026-12-08T05:30	EDA-Eval-DesignFlow-ChkSaveHistDedup-001	layout_virtuoso	0	NEEDS-PROBE	SKILL-.il	check&save history dedup (.il). tclsh N/A. 多轮BUILD.
+2026-12-08T05:30	EDA-Eval-DesignFlow-CmMaOpTableGen-001	layout_aether	0	NEEDS-PROBE	SKILL-.il	.il SKILL table gen. tclsh N/A. forge deferred(optional). 多轮BUILD.
+2026-12-08T05:30	EDA-Eval-DesignFlow-ConnPriorityDupCheck-001	physical_verify	0	NA	purePython-parser	conn priority dup check. 纯Python. NA.
+2026-12-08T05:30	EDA-Eval-DesignFlow-ConvexEnclosePcellGen-001	layout_aether	0	NEEDS-PROBE	SKILL-.il	.il SKILL pcell gen. tclsh N/A. 多轮BUILD.
+2026-12-08T05:30	EDA-Eval-DesignFlow-DbusMetalFlowReport-001	physical_verify	0	NA	purePython-parser	netlist/verilog report. 纯Python parser. NA.
+2026-12-08T05:30	EDA-Eval-DesignFlow-DrcKgBuilder-001	physical_verify	478	NA	purePython-RAG	DRC 规则文档(PDF/HTML) RAG 知识图谱构建. 纯Python. NA.
+2026-12-08T05:30	EDA-Eval-DesignFlow-DrcPatternPkgGen-001	layout_aether	455	NA	purePython-gen	显式"不需要启动Aether运行时"; deliverable=pattern_package.json 几何描述. 纯Python. NA.
+2026-12-08T05:30	EDA-Eval-DesignFlow-DrcPipelineRunner-001	physical_verify	603	NA	purePython-mock	pipeline 串 render_json.py+mock_calibre_drc.py(假工具). 纯Python mock. NA.
+2026-12-08T05:30	EDA-Eval-DesignFlow-DrcResultsItemCollect-001	physical_verify	703	NA	purePython-parser	DRC results item 收集器(report parsing). 纯Python. NA.
+2026-12-08T05:30	EDA-Eval-DesignFlow-DrcRuleCellMatch-001	physical_verify	366	NA	purePython-parser	DRC rule→GDS cell 匹配器. 纯Python matching. NA.
+2026-12-08T05:30	EDA-Eval-DesignFlow-DrcRuleCellMatch-002	physical_verify	366	NA	purePython-parser	同 -001 v2. NA.
+2026-12-08T05:30	EDA-Eval-DesignFlow-DrcSpacerFixPlanner-001	physical_verify	628	NA	offline-by-design	显式"不调pyAether/calibre"; JSON-driven 纯Python planner. NA.
+2026-12-08T05:30	EDA-Eval-DesignFlow-DrcUnusedVarClassify-001	physical_verify	389	NA	purePython-parser	DRC unused variable 分类(report parsing). 纯Python. NA.
+2026-12-08T05:30	EDA-Eval-DesignFlow-DummyQaCliNoConfig-001	physical_verify	0	NA	offline-by-design	deliverable=DummyQa.py CLI 参数路由(config-optional); check 验参数路由逻辑 非 deck 正确性. NA.
+2026-12-08T05:30	EDA-Eval-DesignFlow-ERCFlowAether-001	layout_aether	704	NEEDS-PROBE	Virtuoso-OA-BUILD	ERC flow virtuoso→aether 改写. 需 Aether ERC env. 多轮BUILD.
+2026-12-08T05:30	EDA-Eval-DesignFlow-EccDsaLocate-001	layout_aether	1032348	NA	purePython-parser	deliverable=locate_ecc_dsa.py 读 spine_inventory.json. 纯Python JSON. NA.
+2026-12-08T05:30	EDA-Eval-DesignFlow-ErcWesignReportGen-001	physical_verify	0	NA	forge-fixed-pathbug	forge-fixed path-bug r2363, 仍 L1, deliverable=report gen 纯Python. NA for live.
+2026-12-08T05:30	EDA-Eval-DesignFlow-Gds2Lef-001	layout_aether	0	NA	calibredrv-refuted	r2352 实测 calibredrv invalid format on synth GDS. NA.
+2026-12-08T05:30	EDA-Eval-DesignFlow-GdsHierarchyTransformResolver-001	physical_verify	0	NA	forge-fixed-pathbug	forge-fixed r2363, 仍 L1, deliverable=hierarchy resolver 纯Python. NA for live.
+2026-12-08T05:30	EDA-Eval-DesignFlow-HeadlessLatchSkillGen-001	layout_virtuoso	0	NA	SKILL-.il-refuted	r2345: wrap-transform 对 imperative .il 不可行(Virtuoso reader 自动补全缺失) 仅 WARNING 非 ERROR. NA.
+2026-12-08T05:30	EDA-Eval-DesignFlow-LVSDiag-001	physical_verify	0	NA	purePython-parser	LVS diag. 纯Python parser. NA.
+2026-12-08T05:30	EDA-Eval-DesignFlow-LVSLogFilter-001	physical_verify	0	NA	purePython-parser	LVS log filter. 纯Python. NA.
+2026-12-08T05:30	EDA-Eval-DesignFlow-LabelOrientAutoResolve-001	layout_aether	0	NEEDS-PROBE	SKILL-.il	SKILL label orient (.il). tclsh N/A. 多轮BUILD.
+2026-12-08T05:30	EDA-Eval-DesignFlow-LayoutAnalyzeReport-001	physical_verify	0	NA	purePython-analysis	layout analyze report. 纯Python. NA.
+2026-12-08T05:30	EDA-Eval-DesignFlow-LayoutElementAttribution-001	layout_aether	0	NA	purePython-analysis	layout element attribution. 纯Python. NA.
+2026-12-08T05:30	EDA-Eval-DesignFlow-LayoutNonUniformScale-001	layout_virtuoso	0	NEEDS-PROBE	SKILL-.il	.il SKILL non-uniform scale. tclsh N/A. 多轮BUILD.
+2026-12-08T05:30	EDA-Eval-DesignFlow-LayoutVirtuoso-001	layout_virtuoso	0	NA	purePython-analysis	layout virtuoso analyze. 纯Python. NA.
+2026-12-08T05:30	EDA-Eval-DesignFlow-LefPostprocessFix-001	layout_aether	0	NA	offline-by-design	LEF 后处理; Innovus NOT on PATH; prompt 显式"真实Innovus/OA在判分机不可达". NA.
+2026-12-08T05:30	EDA-Eval-DesignFlow-LibCellList-001	physical_verify	0	NA	purePython-parser	.sp netlist lib cell list. 纯Python parser. NA.
+2026-12-08T05:30	EDA-Eval-DesignFlow-LvlshftNameParseAudit-001	physical_verify	0	NA	purePython-parser	level shifter name parse audit. 纯Python. NA.
+2026-12-08T05:30	EDA-Eval-DesignFlow-LvsDeepReportAnalyzer-001	physical_verify	0	NA	purePython-parser	deliverable=lvs_debug_report.py 解析 LVS run 目录→JSON+md. 纯Python parser(argus -lvs 仅注释). NA.
+2026-12-08T05:30	EDA-Eval-DesignFlow-LvsDiagReportGen-001	physical_verify	0	NA	purePython-parser	LVS diag report gen. 纯Python. NA.
+2026-12-08T05:30	EDA-Eval-DesignFlow-LvsSeedPromoDetect-001	physical_verify	0	NA	purePython-parser	.sp netlist seed promotion detect. 纯Python parser. NA.
+2026-12-08T30	EDA-Eval-DesignFlow-M0uReservedTrackMark-001	pg_layout	0	NA	purePython-parser	M0u reserved track mark. 纯Python. NA.
+2026-12-08T05:30	EDA-Eval-DesignFlow-M4M5PowerOverlapPatch-001	pg_layout	0	NEEDS-PROBE	Virtuoso-OA-BUILD	M4M5 power overlap patch. 需 OA fixture. 多轮BUILD.
+2026-12-08T05:30	EDA-Eval-DesignFlow-MarkSNShieldReport-001	physical_verify	0	NA	purePython-parser	mark SN shield report. 纯Python. NA.
+2026-12-08T05:30	EDA-Eval-DesignFlow-NetHierTrace-001	physical_verify	764	NA	purePython-parser	PrimeTime SPEF net hierarchy trace. 纯Python SPEF parser(pt_shell 在.75 但 deliverable=parse report 非跑PT). NA.
+2026-12-08T05:30	EDA-Eval-DesignFlow-NicapBlockPlanner-001	layout_aether	0	NEEDS-PROBE	pyAether-BUILD	nicapblock-create pyAether skill. BUILD 多轮. forge deferred(has -002 design spec).
+2026-12-08T05:30	EDA-Eval-DesignFlow-NicapCreatePlan-001	layout_aether	0	NEEDS-PROBE	pyAether-BUILD	nicap-create pyAether skill. BUILD 多轮. forge deferred.
