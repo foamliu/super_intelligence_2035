@@ -1,7 +1,7 @@
 WAITING: 0
 
-> 🚀 wake#2307 2026-12-07 16:32 · **P4-aug SFT 训练中（step=2250/5003 ep0·loss avg10=0.0056·9.40s/step·总10006步(2ep)·ETA≈2026-12-08 12:45）· 三进程链全健在**：
-> **P4-aug SFT**：PID 1660674（Rl·etimes=367min·GPU6=48%util/19GB）。最后 step=2250 loss=0.0001 avg10=0.0056 (2250/5003 ep0)。剩余~7756步(全10006)·ETA≈2026-12-08 12:45。loss 收敛良好(avg10 0.004~0.075波动，整体下降趋稳)。日志写入 p4_watcher.log。本地模型缓存 /tmp/Qwen3.5-2B 就绪。
+> 🚀 wake#2312 2026-12-07 16:39 · **P4-aug SFT 训练中（step=2300/5003 ep0·loss avg10=0.0081·9.39s/step·总10006步(2ep)·ETA≈2026-12-08 12:45）· 三进程链全健在**：
+> **P4-aug SFT**：PID 1660674（Rl·etimes=374min·GPU6=32%util/19GB）。最后 step=2300 loss=0.0000 avg10=0.0081 (2300/5003 ep0)。剩余~7706步(全10006)·ETA≈2026-12-08 12:45。loss 收敛良好(avg10 0.004~0.075波动，整体下降趋稳)。日志写入 p4_watcher.log。本地模型缓存 /tmp/Qwen3.5-2B 就绪。
 > **p4_aug_auto_launch**：PID 1656413（S·etimes=369min·等SFT完→自动跑3-run eval on :30008）。
 > **watcher v2**：PID 1704317（Ss·etimes=339min·等auto_launch完→P4 selective+P5）。正常等待。
 > 所有活跃令：① 方法论✅；② P0-P3✅全闭合；③ P4 selective 待重跑(watcher v2)；④ P4-aug SFT step=2250/5003 ep0；⑤ P5 待跑(watcher v2)。
@@ -30,10 +30,10 @@ WAITING: 0
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | P4-aug SFT 训练中(step=2250/5003 ep0·9.40s/step·总10006步2ep·ETA≈2026-12-08 12:45) · 三阶段(P0-P3)全闭合 ✅ |
+| PHASE | P4-aug SFT 训练中(step=2300/5003 ep0·9.39s/step·总10006步2ep·ETA≈2026-12-08 12:45) · 三阶段(P0-P3)全闭合 ✅ |
 | WAITING | 0 |
 | 已完成 | 三阶段(1+2+3-P0/P1/P2/P3)✅ · 方法论报告✅ · P0 SFT 71.94% p=9.67e-23✅ · P1 −8.61pp p=0.902 负✅ · P2 r=64 −8.56pp p=2.4e-05 负✅ · P3 tool −6.11pp p=0.034 负✅ · P5 +18.75pp p=0.0118✅ · WaveView p=0.008✅ · 本地模型缓存✅ · VQA超时1200s✅ |
-| 当前动作 | P4-aug SFT PID 1660674 (step=2250/5003 ep0·GPU6 48%util/19GB·loss avg10=0.0056) · p4_aug_auto_launch PID 1656413 (等SFT完→自动eval) · watcher v2 PID 1704317 (等auto_launch完→P4 selective+P5) |
+| 当前动作 | P4-aug SFT PID 1660674 (step=2300/5003 ep0·GPU6 32%util/19GB·loss avg10=0.0081) · p4_aug_auto_launch PID 1656413 (等SFT完→自动eval) · watcher v2 PID 1704317 (等auto_launch完→P4 selective+P5) |
 | 下一步 | SFT完成→p4_aug_auto_launch自动跑P4-aug eval→watcher v2跑P4 selective重跑+P5→分析+报告 |
 | 阻塞 | NFS load avg高（pretrain双机16卡·ETA≈12-25）· git behind 1(pretrain MEMORY冲突·不影响vision) · 远期：pretrain ckpt ETA≈2026-12-25 |
-| 更新 | **2026-12-07 (wake#2307)**：step=2250/5003 ep0·loss avg10=0.0056·ETA≈12-08 12:45。三进程链全健在。git fetch OK(behind 2·harness/designflow·不影响vision)。pipeline全自动(SFT→eval→P4sel→P5)。GPU7空闲。 |
+| 更新 | **2026-12-07 (wake#2312)**：step=2300/5003 ep0·loss avg10=0.0081·ETA≈12-08 12:45。三进程链全健在。git fetch OK(behind 1·harness提交·不影响vision)。research 日报 12-07 含 EviPilot(2612.05163·固定图+code harness+证据回看→WaveView P6+)/Route-then-Refine(2612.03260·多任务路由适配)+SN作者回信(1802.05957·1次幂迭代足够) 可作 P6+ 参考。pipeline全自动(SFT→eval→P4sel→P5)。GPU7空闲。 |
