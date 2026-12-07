@@ -2,39 +2,42 @@
 
 WAITING: 0
 
-## 🔴 9×100 run2 · arm3 PREDICTING (3 left) + EVAL arm4 RUNNING (then 5,6,7,8) · wake804 03:32
+## ✅ 9×100 run2 完成 · 报告已出 · wake805 04:45
 
-### 9×100 run2 进度（03:32 · wake804 · file count + eval logs）
+### 9×100 run2 结果（金标100 × 9臂，全部 n=100，含 token 采集）
 
-| arm | done | eval | 状态 | token usage (logged) |
-|:--|:--|:--|:--|:--|
-| 0 | 100/100 | ✅ 39% | DONE | 77.1M |
-| 1 | 100/100 | ✅ 38% | DONE | 162.2M |
-| 2 | 100/100 | ✅ 38% | DONE | 13.0M (low, early finish) |
-| 3 | 97/100 | — | 🟢 PREDICTING (sympy-13031, 20min/1800s timeout) | 36.2M (log stopped 22:08, gw_proxy restarted) |
-| 4 | 100/100 | 🔄 RUNNING (03:29:39, 8 workers) | EVAL | 16.3M |
-| 5 | 100/100 | ⏳ QUEUED | EVAL | 124.6M |
-| 6 | 100/100 | ⏳ QUEUED | EVAL | 149.0M |
-| 7 | 100/100 | ⏳ QUEUED | EVAL | 74.6M |
-| 8 | 100/100 | ⏳ QUEUED | EVAL | 0 (no usage log) |
+| arm | 配置 | Pass@1 | run1 | Δ | 非空patch | Total Tok | tok/解题 | API calls | Token覆盖 |
+|:--|:--|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
+| 8 | cline-patched/none/basic/medium | **55%** | 58% | -3pp | 85 | 218.5M | 4.0M | 4,654 | 91/100 |
+| 6 | zhulong/policy/agentic/low | **51%** | 52% | -1pp | 83 | 197.3M | 3.9M | 8,004 | 77/100 |
+| 5 | zhulong/policy/basic/medium | 41% | 51% | -10pp | 62 | 264.0M | 6.4M | 13,823 | 61/100 |
+| 7 | zhulong/policy/agentic/medium | 41% | 50% | -9pp | 65 | 217.3M | 5.3M | 10,462 | 58/100 |
+| 0 | zhulong/none/basic/low | 39% | 52% | -13pp | 63 | 167.4M | 4.3M | 7,817 | 38/100 |
+| 4 | zhulong/policy/basic/low | 39% | 60% | -21pp | 65 | 173.7M | 4.5M | 6,890 | 46/100 |
+| 1 | zhulong/none/basic/medium | 38% | 46% | -8pp | 61 | 147.7M | 3.9M | 7,467 | 52/100 |
+| 2 | zhulong/none/agentic/low | 38% | 46% | -8pp | 64 | 181.4M | 4.8M | 7,580 | 53/100 |
+| 3 | zhulong/none/agentic/medium | 36% | 48% | -12pp | 65 | 183.5M | 5.1M | 9,286 | 49/100 |
 
-- **total done=897/900 · arm3=97 (3 remaining)** · sha256(ablation_set_100)=a88158d2…09c01ec
-- **arm3**：PID=2594929→child 1332048 (run_single.py)→bun 1332069 (4.3% CPU, actively working). Last patch 03:12:53 (wall=1800s/case). 3 remaining × 1800s → ETA ~05:00
-- **run2 EVAL**：`eval_run2_completed.sh` (PID=1084966) 串行处理 arm0→1→2→4→5→6→7→8. arm0=39%, arm1=38%, arm2=38% done. arm4 eval started 03:29:39. Each arm ~6min → arms 5,6,7,8 done by ~04:00
-- **429**：0 (off-hours) ✅
-- **CPU/内存**：load 61/224 ✅ · mem avail 872G ✅ · 无 >8000% harness 进程 · 3 docker containers (arm4 eval) · 满足硬判据
-- **token data**：所有臂 prediction JSON 含 `usage` 字段；gw_proxy usage logs 部分缺失（arm3 log stopped 22:08 after gw_proxy restart, arm8 empty）→ 最终报告需从 prediction JSON 内的 usage 字段取 token 数
-- **5h token budget**：last 5h logged ~315M tokens (incomplete). Project key 500M/5h ✅, personal key 100M/5h ✅
+- **报告**：`reports/report_harness_9way_ablation_100_run2_zh.html`（14020B）· 生成器 `run/harness/gen_report_9way_ablation_run2.py`
+- **关键发现**：
+  1. arm8(cline-patched)=55% 最高，arm6(zhulong+policy+agentic+low)=51% 第二，两者无显著差异(p=0.45)
+  2. arm6 token 效率最高（3.9M/解题，197.3M total），接近 arm1(3.9M/解题，147.7M total)
+  3. 所有臂 run2 比 run1 下降（-3pp ~ -21pp），可能因 run2 用个人 key/deepseek-v4-flash + 429 影响 + 部分 case 复用 run1 无 usage
+  4. policy 效应：arm2 vs arm6 p=0.0072 显著（policy+agentic+low 帮助大）
+  5. compaction 效应：arm4 vs arm6 p=0.0266 显著（agentic 帮助 policy+low）
+  6. thinking 效应：均不显著
+- **arm7**：django__django-10999 eval 仍在跑（1 instance），结果可能微调
+- **sha256(ablation_set_100)** = a88158d2…09c01ec
 
-### wake804 本轮动作（03:32）
+### wake805 本轮动作（04:20-04:45）
 
-1. 巡检发现两个 eval 脚本同时运行冲突：`eval_run2_completed.sh` (PID=1084966, 处理 arm0→8) 和 `eval_run2_remaining.sh` (PID=1988996, 处理 arm1→8) 都在 eval arm2 → **kill 1988996** 消除冲突
-2. 发现 orphaned arm4 eval (PID=2505609, from killed eval_run2_remaining.sh) 与 eval_run2_completed.sh 的 arm4 eval 冲突 → **kill 2505609**
-3. 确认 arm3 NOT stalled：bun PID 1332069 CPU=4.3%, actively working on sympy-13031 (Matrix hstack/vstack). usage log 停在 22:08 是因 gw_proxy 9101 在 ~02:52 被重启（新 proxy 未配置 usage log），但 arm3 仍正常 proxy 请求
-4. 确认所有臂 100/100 run2 predictions 齐备（arm3=97 除外）— 之前 wake803 的 token 表数据有误（部分臂 token 数不准）
-5. eval_run2_completed.sh 继续：arm4 eval RUNNING → 之后 5,6,7,8
-
-**下一步**：① eval arms 5,6,7,8 完成（~30min → ~04:00）；② arm3 跑完 3 remaining → merge → eval arm3（~05:10）；③ 全 9 臂 eval 完成 → 从 prediction JSON 收集 token usage → 出 run2 ablation 报告（含 token，对齐 12-06 用户令）；④ 09:30 night_mode_switch.sh stop
+1. 发现 arm3 已完成 100/100 predictions（进程已退出），但 merged file 只有 1 条 → **重新 merge arm3 predictions**（100 preds, 65 non-empty）
+2. 发现 arm7/arm8 eval 有 missing instances（arm7=1 missing, arm8=4 missing）→ **启动 arm7+arm8 补充 eval**
+3. **arm3 eval**：65 non-empty patches, 8 workers, ~7min 完成 → 36 resolved/100
+4. **arm8 rerun**：4 missing instances 补充 eval 完成
+5. 重新生成所有 9 臂 eval summary（从 report.json 解析 → `reports/eval_ablate_*_run2_*.json`）
+6. **生成 run2 ablation 报告**（含 token 数据，对齐 2026-12-06 用户令）
+- **系统健康**：load 26/224✅ · mem avail 829G✅ · 无失控 · 无 CPU 爆表
 
 ### 每轮唤醒必检
 
