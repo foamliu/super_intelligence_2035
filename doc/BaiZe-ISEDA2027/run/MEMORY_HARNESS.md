@@ -2,9 +2,9 @@
 
 WAITING: 0
 
-## 🔴 9×100 run2 · ALL ARMS IDLE（token 86.8% > 80%） · wake729 15:02 · 预算恢复 ~16:00
+## 🔴 9×100 run2 · ALL ARMS IDLE（token 86.8% > 80%） · wake730 15:08 · 预算恢复 ~16:03
 
-### Token 预算（15:02 实测 · 5h rolling window · /tmp/gw_proxy_usage_arm*.jsonl）
+### Token 预算（15:08 实测 · 5h rolling window · /tmp/gw_proxy_usage_arm*.jsonl）
 
 | 项 | 值 |
 |:--|:--|
@@ -14,43 +14,39 @@ WAITING: 0
 | arm2 累计 | 13.00M（10:53-14:02 → 15:53 起滑出） |
 | arm0-5,7 旧 | 16.23M（11:06-11:11 → 16:06 起滑出） |
 
-**精确老化（前向模拟 · ts_epoch 精确计算）**：
-- 15:30 → 86.8M（86.8%）仍 >80% ❌
-- **16:00 → 79.6M（79.6%）< 80% ✅ → 恢复 arm2**
-- 16:30 → 62.1M ✅ · 18:30 夜间启动 → 8.3M ✅（充足头空间）
+**精确老化（前向模拟 · ts_epoch 精确计算 · 15:08 实测）**：
+- 15:30 → 86.8M ❌ · **16:03 → 75.5M ✅ → watcher 自动启动 arm2** · 16:39 → 59.5M ✅ · 18:09 → 13.6M ✅
 
-### 9×100 run2 进度（15:02 · wake729 · ablation set 100 实测）
+### 9×100 run2 进度（15:08 · wake730 · ablation set 100 实测）
 
 | arm | done/100 | pending | non_empty | last_success | 状态 |
 |:--|:--|:--|:--|:--|:--|
 | 0 | 69 | 31 | 33 | 11:11 | ⏸ idle |
 | 1 | 81 | 19 | 42 | 11:11 | ⏸ idle |
-| **2** | **85** | **15** | **52** | **14:02** | ⏸ **PAUSED**（token 86.8%, ~16:00 恢复） |
+| **2** | **85** | **15** | **52** | **14:02** | ⏸ **PAUSED**（token 86.8%, ~16:03 恢复） |
 | 3 | 77 | 23 | 43 | 11:06 | ⏸ idle |
 | 4 | 80 | 20 | 45 | 11:06 | ⏸ idle |
 | 5 | 71 | 29 | 36 | 11:11 | ⏸ idle |
-| 6 | 100 | 0 | 83 | 13:20 | ✅ DONE |
+| 6 | 101 | 0 | 84 | 13:20 | ✅ DONE |
 | 7 | 75 | 25 | 40 | 11:11 | ⏸ idle |
-| 8 | 100 | 0 | 85 | 08:09 | ✅ DONE |
+| 8 | 101 | 0 | 86 | 08:09 | ✅ DONE |
 
 - **total pending = 162 cases** · **429 = 0** · **token 采集✅** · sha256=a88158d2…09c01ec
 - **空 patch = 能力不足**（0 infra-retry）→ **不许 retry**（用户令）
 - **串行顺序**：arm2(15) → arm1(19) → arm4(20) → arm3(23) → arm7(25) → arm5(29) → arm0(31)
-- **系统健康**：load 28/224✅ · harness 无失控 · 9 gw_proxy idle on ports 9100-9107 (all personal key 11_)
-- **5min 滑动窗口**：所有臂 0 成功请求（无臂在跑 = 预算暂停，非卡死）
+- **系统健康**：load 31/224✅ · mem avail 812G✅ · harness 无失控 · 8 gw_proxy on ports 9100-9107 (all personal key 11_/token upstream)
+- **5min 滑动窗口**：所有臂 0 成功请求（无臂在跑 = 预算暂停，非卡死）✅
 - **CPU 自检**：无 harness 进程 >8000% CPU；最高 harness 进程 = 0%（全 idle）✅
-- **内存 自检**：无 harness 进程 >50GB RSS；pretrain 占 ~75GB/进程（非本线）✅
+- **内存 自检**：无 harness 进程 >50GB RSS；pretrain 占 ~23GB/进程（非本线）✅
 - **ETA**：162 pending · 夜间 162 cases/5h → **今晚下班窗口跑完**（~23:00）
 
-### wake729 本轮动作（15:02）
+### wake730 本轮动作（15:08）
 
-- **预算实测**：86.82M（86.8%）· 与 wake728 一致，无新消耗（无臂在跑）
-- **前向模拟**：16:00 → 79.6M（<80% ✅）· 18:30 → 8.3M ✅
-- **pending 实测重算**：arm6=100 files/83 non_empty · arm8=100 files/85 non_empty（修正 wake728 的 101/84/86）
-- **background watcher 已启动**（PID 3812249 / /tmp/start_arm2_when_budget_ok.sh）：每 2min 查预算，<80% 自动 `serial_arm_runner.sh 2 run2`（port 9106）
-- **night_mode_switch.sh status ✅** · 待 18:30 执行 `start`（key 从 .personal_key.env + mm_2x3_config.json 读取，不入库）
-- **CPU/内存自检**：load 28/224 ✅ · 无 harness 失控进程 ✅
-- **下一步**：① watcher 在 ~16:00 自动启动 arm2；② 18:30 → `bash night_mode_switch.sh start`；③ 09:30 → `bash night_mode_switch.sh stop`；④ 每 wake 查 5min 滑动窗口 + token 预算
+- **预算实测**：86.82M（86.8%）· 前向模拟确认 16:03 → 75.5M < 80% ✅
+- **watcher 活跃确认**：PID 3812249 alive · log 每 2min 输出 budget=86.8% · 将在 ~16:03 自动启动 arm2
+- **night_mode_switch.sh status ✅**：8 gw_proxy 全 UP（all personal key 11_）· 待 18:30 执行 `start`
+- **CPU/内存自检**：load 31/224 ✅ · mem avail 812G ✅ · 无 harness 失控进程 ✅ · pretrain 正常运行（非本线）
+- **下一步**：① watcher 在 ~16:03 自动启动 arm2（15 pending）；② arm2 完成后 watcher 不自动续臂，需下轮唤醒确认并启动 arm1(19 pending)；③ 18:30 → `bash night_mode_switch.sh start`（6 项目级 + 1 个人 = 7 臂）；④ 09:30 → `bash night_mode_switch.sh stop`；⑤ 每 wake 查 5min 滑动窗口 + token 预算
 
 ### 🔜 夜间 7 臂切换（18:30 自动执行）
 
@@ -214,11 +210,11 @@ HTTP 429 time=93.5s               （5 次 retry 全失败后返回 429）
 - **金标清单 sha256**：`a88158d237824dfbd2fb780eabefe0fdc4c2a29862eb9fa38872b2a3e09c01ec`
 
 ```
-PHASE:        9×100 run2 · arm2 PAUSED(token 86.8%) · 7 arms waiting · arm6+8 DONE · 夜间脚本就绪 · 162 pending
-已完成:       9×100 run1全done+报告; 分母bug修复; 429排查; 金标100清单; run2 token采集; 12-07切key+429消除+降并发1臂; 空patch复验(0 infra-retry); night_mode_switch.sh创建
-当前动作:     14:19 wake725 — token 86.8M/100M(86.8%>80%暂停) · arm2 last_success 14:02 · 全臂5min=0success(暂停非卡死) · load36/224✅ · mem733G✅ · pretrain RUNNING✅ · 夜间脚本已就绪(18:30执行)
-下一步:       ~15:53 arm2(13M)滑出→预算<80%→恢复arm2(15 pending) · 18:30 night_mode_switch.sh start(6项目级+1个人=7臂) · 夜间162 cases·ETA今晚跑完
-阻塞:         无(token预算自然恢复·pretrain不受影响)
+PHASE:        9×100 run2 · arm2 PAUSED(token 86.8%) · 7 arms waiting · arm6+8 DONE · watcher alive(PID 3812249) · 162 pending
+已完成:       9×100 run1全done+报告; 分母bug修复; 429排查; 金标100清单; run2 token采集; 12-07切key+429消除+降并发1臂; 空patch复验(0 infra-retry); night_mode_switch.sh创建; watcher(PID 3812249)每2min查预算
+当前动作:     15:08 wake730 — token 86.8M/100M(86.8%>80%暂停) · arm2 last_success 14:02 · 全臂5min=0success(暂停非卡死) · load31/224✅ · mem812G✅ · pretrain RUNNING✅ · watcher alive(log每2min输出) · 8 gw_proxy全UP(personal key 11_) · night_mode_switch.sh status✅
+下一步:       ~16:03 budget<80%→watcher自动启动arm2(15 pending) · arm2完成后下轮唤醒启动arm1(19) · 18:30 night_mode_switch.sh start(6项目级+1个人=7臂) · 夜间162 cases·ETA今晚跑完
+阻塞:         无(token预算自然恢复·watcher自动续跑·pretrain不受影响)
 ERROR_COUNT:  0
 ```
 
