@@ -260,7 +260,7 @@ WSD Schedule:
 
 | 分词源 | parquet 输入 | 分词输出 (.bin) | tokens | 状态 |
 |:--|:--|:--|:--|:--|
-| prolong | 68.3GB (58275 docs) | 2.1GB→~109GB (est, rate ~108MB/min 实测) | ~29.3B (est) | ⏳ 分词中(.29 PID 1594282, ETA ~16h → ~02:30 Dec 8) |
+| prolong | 68.3GB (58275 docs) | 3.97GB→~109GB (est, rate ~107MB/min 实测) | ~29.3B (est) | ⏳ 分词中(.29 PID 1594282 alive 37min, nice=19/ionice=idle ✅, ETA ~16h → ~02:30 Dec 8) |
 | wholebooks | 43GB (201994 docs) | 68.7GiB | 18.44B | ✅ DONE |
 | nextlong | 22GB (20500 docs) | 16.1GiB | 4.32B | ✅ DONE |
 | mixcontext | 35GB (72000 docs) | 34.3GiB | 9.19B | ✅ DONE |
