@@ -260,7 +260,7 @@ WSD Schedule:
 
 | 分词源 | parquet 输入 | 分词输出 (.bin) | tokens | 状态 |
 |:--|:--|:--|:--|:--|
-| prolong | 68.3GB (58275 docs) | 3.97GB→~109GB (est, rate ~107MB/min 实测) | ~29.3B (est) | ⏳ 分词中(.29 PID 1594282 alive 37min, nice=19/ionice=idle ✅, ETA ~16h → ~02:30 Dec 8) |
+| prolong | 64GB (58275 docs) | 5.48GB→~109GB (est, rate ~98MB/min 实测) | ~29.3B (est) | ⏳ 分词中(.29 PID 1594282 alive 55min, nice=19/ionice=idle ✅, ETA ~17.6h → ~04:10 Dec 8) |
 | wholebooks | 43GB (201994 docs) | 68.7GiB | 18.44B | ✅ DONE |
 | nextlong | 22GB (20500 docs) | 16.1GiB | 4.32B | ✅ DONE |
 | mixcontext | 35GB (72000 docs) | 34.3GiB | 9.19B | ✅ DONE |
@@ -272,7 +272,7 @@ WSD Schedule:
 > D2 gen_blend --verify: FAIL（prolong .idx 缺失，待分词完成后 PASS）
 > D1 blend TSV: `code/baize-llm/configs/blend_d1_template.tsv`（22 源 / prop=1.000）
 > **D1 gen_blend --verify: PASS**（2026-12-07 10:00，D1 全部 8/8 新源 + 5 已有源全 shard 解析通过）
-> pretrain step time: ~7.7-8.0s avg（<8.0s 阈值，分词不影响训练）
+> pretrain step time: avg10=7.74s（<8.0s 阈值，分词不影响训练）
 
 #### 长文档来源
 
