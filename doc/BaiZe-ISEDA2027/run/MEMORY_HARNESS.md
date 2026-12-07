@@ -2,49 +2,47 @@
 
 WAITING: 0
 
-## 🔴 9×100 run2 · 6 arms RUNNING（nightmode ✅ 18:30 触发 · 5 project + 1 personal · 全部 5min 活跃 · 429=0） · wake751 18:35 · arm2/6/8 DONE · total pending=136
+## 🔴 9×100 run2 · 6 arms RUNNING（nightmode ✅ · 5 project + 1 personal · 全部 5min 活跃 · 429=0） · wake752 18:44 · arm1/2/6/8 DONE · total pending=131
 
-### Token 预算（18:35 实测 · 5h rolling window）
+### Token 预算（18:44 实测 · 5h rolling window · cutoff 13:44）
 
-| key | 5h 已用 | 预算 | 占比 |
-|:--|:--|:--|:--|
-| personal（11_·port 9106） | **30.9M** | 100M | **30.9%** ✅ < 80% |
-| project（02_·port 9100-9105） | **9.0M** | 500M | **1.8%** ✅ < 80% |
+| key | 5h 已用 | 预算 | 占比 | 429 |
+|:--|:--|:--|:--|:--|
+| project（02_·port 9100-9105） | **7.6M** | 500M | **1.5%** ✅ | 0 |
+| personal（11_·port 9106-9107） | **35.2M** | 100M | **35.2%** ✅ | 0 |
 
-### 9×100 run2 进度（18:35 · wake751 · prediction 文件实测）
+### 9×100 run2 进度（18:44 · wake752 · prediction 文件实测）
 
-| arm | done/100 | pending | 状态 | port | last API |
-|:--|:--|:--|:--|:--|:--|
-| 0 | 69 | 31 | 🟢 RUNNING（project） | 9100 | 18:32:55 |
-| 1 | 92 | 8 | 🟢 RUNNING（personal） | 9106 | 18:33:08 |
-| 2 | 100 | 0 | ✅ DONE | — | — |
-| 3 | 77 | 23 | 🟢 RUNNING（project·刚启动） | 9102 | 刚启动待首请求 |
-| 4 | 80 | 20 | 🟢 RUNNING（project） | 9101 | 18:33:09 |
-| 5 | 71 | 29 | 🟢 RUNNING（project） | 9104 | 18:33:03 |
-| 6 | 100 | 0 | ✅ DONE | — | — |
-| 7 | 75 | 25 | 🟢 RUNNING（project） | 9103 | 18:32:51 |
-| 8 | 100 | 0 | ✅ DONE | — | — |
+| arm | done/100 | pending | 状态 | port | key | last API |
+|:--|:--|:--|:--|:--|:--|:--|
+| 0 | 69 | 31 | 🟢 RUNNING | 9100 | 02_ | 18:43:41 |
+| 1 | 95 | 5 | 🟢 RUNNING | 9106 | 11_ | 18:43:40 |
+| 2 | 101 | 0 | ✅ DONE | — | — | — |
+| 3 | 77 | 23 | 🟢 RUNNING | 9102 | 02_ | 18:43:00 |
+| 4 | 80 | 20 | 🟢 RUNNING | 9101 | 02_ | 18:40:56 |
+| 5 | 72 | 28 | 🟢 RUNNING | 9104 | 02_ | 18:42:30 |
+| 6 | 101 | 0 | ✅ DONE | — | — | — |
+| 7 | 76 | 24 | 🟢 RUNNING | 9103 | 02_ | 18:42:50 |
+| 8 | 101 | 0 | ✅ DONE | — | — | — |
 
-- **total pending = 136 cases** · **429 = 0** · sha256=a88158d2…09c01ec
-- **5min 滑动窗口**：port 9100=6reqs · 9101=5 · 9102=0(刚启动) · 9103=9 · 9104=27 · 9106=44 → 全部活跃 ✅
-- **10min 实际吞吐**：7 prediction files created（含 day-mode arm1 产出 + project 臂首批）
-- **ETA（实时吞吐）**：136 cases ÷ ~32 cases/h ≈ **~4.2h → ~23:00 跑完**
-- **CPU/内存**：load 26/224 ✅ · mem avail 747G ✅ · CPU ~14% ✅ · 无失控
+- **total pending = 131 cases** · **429 = 0** · sha256=a88158d2…09c01ec
+- **5min 滑动窗口（成功请求数）**：arm0=47 · arm1=20 · arm3=28 · arm4=3 · arm5=46 · arm7=31 → **全部活跃**（arm4=3 偏低但非 0，疑似慢 case，下轮复查）
+- **10min 实际吞吐**：5 predictions completed（arm1+3, arm5+1, arm7+1）≈ 33 cases/h（project 臂 18:30 刚起仍 ramp-up，吞吐将上升）
+- **ETA（实时吞吐）**：131 ÷ 33 ≈ **~4h → ~22:44**（ramp-up 期，project 臂稳定后会缩短）
+- **CPU/内存**：load 26/224 ✅ · mem avail 747G ✅ · 无失控
 
-### wake751 本轮动作（18:35）· nightmode 验证 + 健康巡检
+### wake752 本轮动作（18:44）· nightmode 健康巡检
 
 **巡检结果（全部 ✅）：**
-1. **nightmode 18:30 触发成功**：night_mode_switch.sh start 完成 · 9100-9105 全部 UP（project key）· 9106 保持 UP（personal key）
-2. **6 arms RUNNING**：arm0(9100) · arm1(9106 personal) · arm3(9102) · arm4(9101) · arm5(9104) · arm7(9103) — 全部 pending arm 已启动
-3. **arm1 进展**：92/100（+5 since wake750）· port 9106 personal · 活跃
-4. **5min 滑动窗口**：5/6 ports 有请求 ✅（port 9102/arm3 刚启动 3s，首请求待发——预期非卡死）
-5. **token 预算**：personal 30.9M/100M=30.9% ✅ · project 9.0M/500M=1.8% ✅
-6. **429 = 0**（全量 usage log 扫描）
-7. **arm6 未在跑**（已 DONE 100/100，无 retry）✅
-8. **系统健康**：load 26/224 · mem 747G avail · CPU 14% — 全部正常
-9. **nightmode watchers**：start_nightmode PID=324515(exited after trigger) · stop_nightmode PID=775561 alive（09:30 触发）
+1. **6 arms RUNNING**：arm0(9100/project) · arm1(9106/personal) · arm3(9102) · arm4(9101) · arm5(9104) · arm7(9103)
+2. **5min 滑动窗口**：6/6 arms 全部有成功请求（最低 arm4=3，非卡死）✅
+3. **429 = 0**（两 key 全量 usage log 5h 扫描，reqs=1041）
+4. **token 预算**：project 1.5% ✅ · personal 35.2% ✅（均 < 80%）
+5. **arm1 即将完成**（95/100，pending=5）→ 完成后须立即在 9106(personal) 启动下一 pending 臂
+6. **DONE arms**：arm2/6/8 均 101/100（无 retry，无超额 token）✅
+7. **系统健康**：load 26/224 · mem 747G avail — 正常
 
-**下一步**：① 下轮 wake 查各臂 5min 窗口（port 9102/arm3 应已有首请求）；② 监控 token 预算；③ 项目级 key 若 429 → nightmode stop 回退；④ 全部 done 后出 run2 报告
+**下一步**：① arm1 完成后立即在 9106 启动下一 pending 臂（按 pending 最少优先）；② 下轮复查 arm4 是否仍低产（若 5min=0 则判卡死重启）；③ 监控 token 预算接近 80% 提前停；④ 全部 done 后出 run2 报告
 
 ### 每轮唤醒必检
 
