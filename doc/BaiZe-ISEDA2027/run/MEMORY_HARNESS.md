@@ -2,7 +2,7 @@
 
 WAITING: 0
 
-## 🔴 9×100 run2 · 1-arm 串行模式 · wake712 12:08
+## 🔴 9×100 run2 · 1-arm 串行模式 · wake713 12:17
 
 ### ✅ 用户令 2026-12-07 10:3x · 切个人 token plan + 修 429 + 降并发到 1 臂 · 已执行
 
@@ -11,38 +11,37 @@ WAITING: 0
 3. **降并发到 1 臂** ✅：仅保留 arm6 串行跑
 4. **ETA 改实时吞吐** ✅ · **进度带时间戳** ✅
 
-### Token 预算（12:08 实测 · 5h rolling window · 个人 key）
+### Token 预算（12:17 实测 · 5h rolling window · 个人 key）
 
 | 项 | 值 |
 |:--|:--|
 | 预算 | 100M tok / 5h 滚动窗口（个人 key 独立额度池） |
-| arm6 5h 用量 | **14.14M (14.1%)** / 243 reqs · last=12:08:01 |
-| 窗口剩余 | 85.86M (85.9%) ✅ 远未到 80% |
+| arm6 5h 用量 | **21.72M (21.7%)** / 316 reqs · last=12:17:28 |
+| 窗口剩余 | 78.28M (78.3%) ✅ 远未到 80% |
 | 接近 80% 即停当前臂等窗口刷新 | 80M tok |
 
-### 9×100 run2 进度（12:08 · wake712 · 1-arm 串行 · arm6 活跃）
+### 9×100 run2 进度（12:17 · wake713 · 1-arm 串行 · arm6 活跃）
 
 > ⚠️ **pending 口径修正**：runner 的 `pending` = empty-patch 重试 + 从未触及，**非** `100-done`。
-> arm6 done=92（含 36 empty-patch），runner 报 pending=44（36 重试 + 8 新）。其余臂 done 仅为粗估，
-> 实际 pending 待 runner 启动时复测。
+> arm6 done=96（60 非空 patch），runner 12:07:21 报 pending=44，已处理 3（12:08/12:14/12:17），剩 ~41。
 
-| arm | done/100 | runner_pending | last_success | 状态 |
+| arm | done/100 | non_empty_patch | last_success | 状态 |
 |:--|:--|:--|:--|:--|
-| 0 | 69 | TBD | 11:04:16 | ⏸ killed(串行待启) |
-| 1 | 81 | TBD | 11:05:54 | ⏸ killed(串行待启) |
-| 2 | 82 | TBD | 11:01:43 | ⏸ killed(串行待启) |
-| 3 | 77 | TBD | 11:06:06 | ⏸ killed(串行待启) |
-| 4 | 80 | TBD | 11:06:50 | ⏸ killed(串行待启) |
-| 5 | 71 | TBD | 11:06:18 | ⏸ killed(串行待启) |
-| **6** | **92**(56非空patch) | **44** | **12:08:01** | ▶️ **ACTIVE**（PID=3935879 predict · restarted 12:07:21 after clean exit at 12:02:58） |
-| 7 | 75 | TBD | 11:05:28 | ⏸ killed(串行待启) |
-| 8 | 101 | 0 | 08:09:45 | ✅ DONE |
+| 0 | 69 | 33 | 11:04:16 | ⏸ killed(串行待启) |
+| 1 | 81 | 42 | 11:05:54 | ⏸ killed(串行待启) |
+| 2 | 82 | 49 | 11:01:43 | ⏸ killed(串行待启) |
+| 3 | 77 | 43 | 11:06:06 | ⏸ killed(串行待启) |
+| 4 | 80 | 45 | 11:06:50 | ⏸ killed(串行待启) |
+| 5 | 71 | 36 | 11:06:18 | ⏸ killed(串行待启) |
+| **6** | **96** | **60** | **12:17:28** | ▶️ **ACTIVE**（PID=3935879 predict · restarted 12:07:21 · 正跑 astropy__astropy-14539） |
+| 7 | 75 | 40 | 11:05:28 | ⏸ killed(串行待启) |
+| 8 | 101 | 86 | 08:09:45 | ✅ DONE |
 
 - **429 = 0**（新 key 独立额度池 · arm6 gw_proxy log grep 429 = 0）
-- **arm6 5min 滑动窗口**：last_success=12:08:01 · ✅ **正常推进**（runner 刚重启，正处理 44 pending）
-- **实时吞吐**（arm6 only · last 10min）：~15 cases/h（~240s/case）
-- **ETA**（实时 · 基于 runner pending）：arm6 pending=44(~3h→~15:10完成) → 其余臂 pending 待复测（done 口径下剩余 ~174，但 runner pending 会更高因含 empty-patch 重试）· 白天1臂到18:30可跑~45 cases → 夜间18:30切7臂 → **预计明早完成**（pending 复测后细化）
-- **串行顺序**：arm6(44 pending) → 按复测 pending 升序排其余臂
+- **arm6 5min 滑动窗口**：44 reqs · last_success=12:17:28（8s 前）· ✅ **正常推进，非卡死**
+- **实时吞吐**（arm6 only · last 10min）：~18 cases/h（~200s/case · 3 patches in 10min）
+- **ETA**（实时 · arm6 pending≈41 → ~2.3h → arm6 完成约 14:30）→ 其余臂按 done 口径剩余 ~174（runner pending 含 empty-patch 重试会更高）· 白天 1 臂到 18:30 可跑 ~45 cases → 夜间 18:30 切 7 臂 → **预计明早完成**
+- **串行顺序**：arm6(~41 pending) → 按复测 pending 升序排其余臂
 - **启动下一臂**：`ABLATION_IDS_FILE=<abs>/ablation_set_100.txt bash run/harness/serial_arm_runner.sh <arm_id> run2`
 - **token 采集✅ 双源**：pred JSON[0].usage + gw_proxy per-arm usage log
 - ablation_set_100.txt sha256=a88158d2…09c01ec
