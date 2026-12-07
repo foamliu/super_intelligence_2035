@@ -2,6 +2,11 @@
 
 WAITING: 1
 
+> ## ✅ D1+D2 数据准备全部完成 · 健康复验通过（R2164, Dec8 01:30）
+>
+> **本轮复验**：11/11 D2 blend 源全部在盘（.bin/.idx 齐备），weight_sum=1.000000 PASS。6/6 D2 源 + 4 D1 保留源 + en_v1_4 短PT源全部 OK。S2 训练在跑（iter=412k/700k, ckpt saved Dec7 22:30, ETA~2027-01-02）。无分词/merge 进程。两条 2026-12-07 用户令均已交付完毕，状态无变化。
+> **下一步**：无（D1+D2 数据准备全部完成）。等 S2 训练完成(ETA~2027-01-02)后启动 Decay。CLAMP shim v2(0% 重叠) 待用户批准部署。
+
 > ## ✅ D2 全部完成（2026-12-07）· 6/6 D2 源 DONE · prolong 8/8 chunks merged 30.83B tok · gen_blend --verify PASS · D1 8/8 DONE + gen_blend PASS
 >
 > **D2 长文档分词最终状态**：
@@ -41,8 +46,8 @@ WAITING: 1
 
 ```
 PHASE:        ✅ D1+D2 数据准备全部完成 · 6/6 D2 源 DONE · 8/8 D1 源 DONE · gen_blend --verify PASS · DECAY_D1D2_PLAN.md 已回填 · 等 S2 完成(ETA~2027-01-02)后启动 Decay
-已完成:       D2 6/6 源分词 · prolong 8/8 chunks merged(30.83B tok) · c5/c6 .idx 从 .bin 重建 · D2 blend TSV(14源/prop=1.000) · D2 gen_blend --verify PASS · D1 8/8 DONE · D1 gen_blend --verify PASS · DECAY_D1D2_PLAN.md D2 token 数已回填(63.57B)
-当前动作:     R2163 Dec8 01:24：唤醒复验 — S2 训练在跑(torchrun .12+.29 16GPU)。无分词进程。D2 gen_blend --verify 复跑 PASS(11源/33shard/weight_sum=1.000000/source_tokens=2.32T)。6/6 D2 源 .bin/.idx/.done 全部确认在盘(prolong=115G/wholebooks=69G/longalign=587M/nextlong=17G/mixcontext=35G/synth_retrieval=2.4G)。无新增变化。
+已完成:       D2 6/6 源分词 · prolong 8/8 chunks merged(30.83B tok) · c5/c6 .idx 从 .bin 重建 · D2 blend TSV(11源/prop=1.000) · D2 gen_blend --verify PASS · D1 8/8 DONE · D1 gen_blend --verify PASS · DECAY_D1D2_PLAN.md D2 token 数已回填(63.57B)
+当前动作:     R2164 Dec8 01:30：唤醒复验 — S2 训练在跑(iter=412k/700k, ckpt Dec7 22:30)。11/11 D2 blend 源全在盘(.bin/.idx齐), weight_sum=1.000000 PASS。无分词进程。无新增变化。
 下一步:       无（D1+D2 数据准备全部完成）。等 S2 训练完成(ETA~2027-01-02)后启动 Decay 训练。CLAMP shim v2(0% 重叠) 待用户批准部署；S1/S2 重叠已定稿 4.1850%。
 阻塞:         真外部阻塞：等 pretrain S2 训练完成(ETA~2027-01-02)才能启动 Decay，data 线无独立可推进任务
 ERROR_COUNT:  0
