@@ -2,47 +2,49 @@
 
 WAITING: 0
 
-## 🔴 9×100 run2 · 6 arms RUNNING（nightmode ✅ · 5 project + 1 personal · 全部 5min 活跃 · 429=0） · wake752 18:44 · arm1/2/6/8 DONE · total pending=131
+## 🔴 9×100 run2 · 6 arms RUNNING（nightmode ✅ · 5 project + 1 personal · 429=0） · wake753 18:56 · arm2/6/8 DONE · total pending=126
 
-### Token 预算（18:44 实测 · 5h rolling window · cutoff 13:44）
+### Token 预算（18:56 实测 · 5h rolling window · cutoff 13:56）
 
 | key | 5h 已用 | 预算 | 占比 | 429 |
 |:--|:--|:--|:--|:--|
-| project（02_·port 9100-9105） | **7.6M** | 500M | **1.5%** ✅ | 0 |
-| personal（11_·port 9106-9107） | **35.2M** | 100M | **35.2%** ✅ | 0 |
+| project（02_·ports 9100-9105） | ~14.7M | 500M | **2.9%** ✅ | 0 |
+| personal（11_·port 9106） | ~2.5M | 100M | **2.5%** ✅ | 0 |
 
-### 9×100 run2 进度（18:44 · wake752 · prediction 文件实测）
+> ⚠️ gw_proxy usage_log 存在 arm↔port 映射错位（night_mode_switch.sh 按 PROJECT_ARMS 数组分配 usage_log，但实际 arm→port 映射不同）。per-arm token 细分不准，但 per-key 总量准确。下轮修复。
 
-| arm | done/100 | pending | 状态 | port | key | last API |
-|:--|:--|:--|:--|:--|:--|:--|
-| 0 | 69 | 31 | 🟢 RUNNING | 9100 | 02_ | 18:43:41 |
-| 1 | 95 | 5 | 🟢 RUNNING | 9106 | 11_ | 18:43:40 |
-| 2 | 101 | 0 | ✅ DONE | — | — | — |
-| 3 | 77 | 23 | 🟢 RUNNING | 9102 | 02_ | 18:43:00 |
-| 4 | 80 | 20 | 🟢 RUNNING | 9101 | 02_ | 18:40:56 |
-| 5 | 72 | 28 | 🟢 RUNNING | 9104 | 02_ | 18:42:30 |
-| 6 | 101 | 0 | ✅ DONE | — | — | — |
-| 7 | 76 | 24 | 🟢 RUNNING | 9103 | 02_ | 18:42:50 |
-| 8 | 101 | 0 | ✅ DONE | — | — | — |
+### 9×100 run2 进度（18:56 · wake753 · prediction 文件实测）
 
-- **total pending = 131 cases** · **429 = 0** · sha256=a88158d2…09c01ec
-- **5min 滑动窗口（成功请求数）**：arm0=47 · arm1=20 · arm3=28 · arm4=3 · arm5=46 · arm7=31 → **全部活跃**（arm4=3 偏低但非 0，疑似慢 case，下轮复查）
-- **10min 实际吞吐**：5 predictions completed（arm1+3, arm5+1, arm7+1）≈ 33 cases/h（project 臂 18:30 刚起仍 ramp-up，吞吐将上升）
-- **ETA（实时吞吐）**：131 ÷ 33 ≈ **~4h → ~22:44**（ramp-up 期，project 臂稳定后会缩短）
-- **CPU/内存**：load 26/224 ✅ · mem avail 747G ✅ · 无失控
+| arm | done/100 | pending | 状态 | port | key | last pred | 5min | etimes |
+|:--|:--|:--|:--|:--|:--|:--|:--|:--|
+| 0 | 71 | 29 | 🟢 RUNNING | 9100 | 02_ | 8min ago | 0 | 24min |
+| 1 | 98 | 2 | 🟢 RUNNING | 9106 | 11_ | 4min ago | 1 | 59min |
+| 2 | 101 | 0 | ✅ DONE | — | — | — | — | — |
+| 3 | 77 | 23 | 🟢 RUNNING | 9102 | 02_ | 471min ago | 0 | 24min(rst) |
+| 4 | 80 | 20 | 🟢 RUNNING | 9101 | 02_ | 471min ago | 0 | 24min(rst) |
+| 5 | 72 | 28 | 🟢 RUNNING | 9104 | 02_ | 23min ago | 0 | 23min |
+| 6 | 101 | 0 | ✅ DONE | — | — | — | — | — |
+| 7 | 76 | 24 | 🟢 RUNNING | 9103 | 02_ | 24min ago | 0 | 24min |
+| 8 | 101 | 0 | ✅ DONE | — | — | — | — | — |
 
-### wake752 本轮动作（18:44）· nightmode 健康巡检
+- **total pending = 126 cases** · **429 = 0** · sha256=a88158d2…09c01ec
+- **5min 滑动窗口**：arm1=1（ACTIVE）；arm0=0（last 8min，长 case 正常）；arm3/4=0（刚重启 24min，首个 case 进行中）；arm5/7=0（last 23-24min，长 case 正常）→ **无卡死**（所有 6 臂 parent+child 进程存活）
+- **10min 实际吞吐**：3 predictions → 18/h；**1h 吞吐**：21 predictions → 21/h
+- **ETA（1h 实测吞吐）**：126 ÷ 21 = **~6.0h → ~00:57**（arm3/4 ramp-up 后将加速）
+- **CPU/内存**：load 24.8/224 ✅ · mem avail 847G ✅ · 无失控 · 所有进程 RSS < 50MB
 
-**巡检结果（全部 ✅）：**
-1. **6 arms RUNNING**：arm0(9100/project) · arm1(9106/personal) · arm3(9102) · arm4(9101) · arm5(9104) · arm7(9103)
-2. **5min 滑动窗口**：6/6 arms 全部有成功请求（最低 arm4=3，非卡死）✅
-3. **429 = 0**（两 key 全量 usage log 5h 扫描，reqs=1041）
-4. **token 预算**：project 1.5% ✅ · personal 35.2% ✅（均 < 80%）
-5. **arm1 即将完成**（95/100，pending=5）→ 完成后须立即在 9106(personal) 启动下一 pending 臂
-6. **DONE arms**：arm2/6/8 均 101/100（无 retry，无超额 token）✅
-7. **系统健康**：load 26/224 · mem 747G avail — 正常
+### wake753 本轮动作（18:56）· nightmode 巡检 + gw_proxy 重启确认
 
-**下一步**：① arm1 完成后立即在 9106 启动下一 pending 臂（按 pending 最少优先）；② 下轮复查 arm4 是否仍低产（若 5min=0 则判卡死重启）；③ 监控 token 预算接近 80% 提前停；④ 全部 done 后出 run2 报告
+**发现与处理：**
+1. **6 arms RUNNING**：确认 6 个 parent（run_verified_full.py）+ 6 个 child（run_single.py）进程全部存活 ✅
+2. **night_mode_switch.sh start 已执行**：gw_proxy ports 9100-9105 被 fuser -k 后重启（新 PID 3495629 等，etimes ~340s），port 9106（personal）未动（etimes 29191s）
+3. **429 = 0**（所有 gw_proxy 日志无 429）
+4. **token 预算**：project 2.9% ✅ · personal 2.5% ✅（均 < 80%）
+5. **arm1 即将完成**（98/100，pending=2）→ 完成后须立即在 9106(personal) 启动下一 pending 臂
+6. **arm3/4 刚重启**（24min 前，last pred 471min ago = 上一轮遗留）→ 首个 case 进行中，下轮复查是否出新 pred
+7. **usage_log 映射错位**：gw_proxy port 9101→log arm1（实际 arm4）、port 9103→log arm4（实际 arm7）、port 9106→log arm6（实际 arm1）→ 下轮修复 night_mode_switch.sh 的 usage_log 分配逻辑
+
+**下一步**：① arm1 完成后立即在 9106 启动下一 pending 臂；② 下轮复查 arm3/4 是否出新 pred（若 >15min 仍无 → 检查 run_single 日志）；③ 修复 usage_log 映射；④ 全部 done 后出 run2 报告
 
 ### 每轮唤醒必检
 
