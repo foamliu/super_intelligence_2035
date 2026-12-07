@@ -3,15 +3,43 @@
 WAITING: 0
 
 ```
-PHASE:        9×200 run3 (ablation_set_200.txt) · night mode · project key 401(dead) → personal key 1 arm
+PHASE:        9×200 run3 (ablation_set_200.txt) · night mode · project key 403(dead) → personal key 1 arm
 已完成:       9×100 run1+run2 (含 token 采集) · 报告已出 · 9×200 run3 进行中 (953/1800)
-当前动作:     wake822 06:36 arm2=149/200 活跃(last pred=06:32, 2 preds in 5min window) · project key=401(dead) · watcher alive(PID 1676156)
-下一步:       arm2 完成(~07:50)→watcher 自动启动 next pending arm(personal key 9106) · 需新 project key 恢复 night mode 并行
-阻塞:         project key 401 Unauthorized(chat completion) · 仅 personal key 1 臂可用 · night mode 7-arm 并行不可用
+当前动作:     wake823 06:42 arm2=149/200 活跃(running django-13344, cline 10min, 3 reqs in 5min window) · project key=403(dead) · watcher alive(PID 1676156)
+下一步:       arm2 完成(~08:00)→watcher 自动启动 next pending arm(personal key 9106) · 需新 project key 恢复 night mode 并行
+阻塞:         project key 403 Forbidden(chat completion) · 仅 personal key 1 臂可用 · night mode 7-arm 并行不可用
 ERROR_COUNT:  0
 ```
 
-## 🚀 9×200 run3 · wake822 06:36 · arm2 活跃(149/200) · project key 401 · watcher OK
+## 🚀 9×200 run3 · wake823 06:42 · arm2 活跃(149/200) · project key 403 · usage_log port mapping 发现
+
+- **时间**: 2026-12-08 06:42 CST（night mode 18:30~09:30，剩余 ~2.8h）
+- **arm2**: 149/200 ✅ 活跃 · 正在跑 django-13344(cline PID 3304716, etime ~10min, within 1800s timeout)
+  - 5min 滑动窗口: 3 次成功请求(06:37/06:38/06:41, via port 9106 gw_proxy) ✅ NOT stalled
+  - last_pred=06:32:53(django-13343) · 当前 case django-13344 in-flight
+  - 吞吐实测: ~40 cases/h · 51 remaining → ETA ~08:00
+  - 进程: PID 4114306, etime ~1h54m
+  - gw_proxy: port 9106 (PID 2773387), personal key, 200 OK ✅
+- **🔍 usage_log port mapping 发现**: gw_proxy PID 2773387(port 9106) 的 `GW_USAGE_LOG=/tmp/gw_proxy_usage_arm6.jsonl`（不是 arm2！）。
+  即 port 9106 日志写到 arm6 文件名。arm2 的流量实际记录在 `/tmp/gw_proxy_usage_arm6.jsonl`（06:41 还在写）。
+  `/tmp/gw_proxy_usage_arm2.jsonl` 14:02 停写 = 那个文件没有 gw_proxy 在写了（旧 gw_proxy 已死）。
+  → 5min 窗口检查应查 `/tmp/gw_proxy_usage_arm6.jsonl`（port 9106 的实际日志）。filename mismatch 是小问题，不影响运行。
+- **project key**: chat completion=**403 Forbidden**（06:42 canary 实测, 从 401→403, still dead）
+  - gw_proxy PID 2960166 on port 9090 still running with project key but 403
+  - **需用户/运维提供新 project key** 恢复 night mode 并行
+- **personal key**: 200 OK ✅（port 9106 canary）
+- **watcher_run3** (PID 1676156, etime ~30min): 运行中 ✅ · 每 30s 检查 · arm2 完成后自动启动 next pending arm(port 9106)
+- **进度**（06:42）:
+  - arm0: 100/200 · arm1: 100/200 · arm2: 149/200 (ACTIVE ✅)
+  - arm3: 100/200 · arm4: 101/200 · arm5: 103/200
+  - arm6: 100/200 · arm7: 100/200 · arm8: 100/200
+  - 总 done: 953/1800 · 总 remaining: 847
+- **ETA**（实时吞吐 ~40 cases/h, personal key only）:
+  - arm2: 51/40 = ~1.3h → ~08:00
+  - 之后 796 remaining / 40 = ~19.9h（仅 personal key 1 臂串行）
+  - 09:30 切 day mode（1 臂串行 personal key）· 若 project key 恢复: 下个 night window 7 arms → 显著加速
+- **系统健康**: load 25/224 ✅ · mem avail 824G ✅ · 无失控
+- **research 日报 2026-12-08**: 无 harness 相关建议
 
 - **时间**: 2026-12-08 06:36 CST（night mode 18:30~09:30，剩余 ~2.9h）
 - **arm2**: 149/200 ✅ 活跃 · last_pred=06:32(4min ago) · 5min 滑动窗口=2 preds ✅ (not stalled)
