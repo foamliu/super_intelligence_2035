@@ -1,4 +1,6 @@
-WAITING: 0 — **🟢 训练长跑健康(iter≈410270/700k·step avg~7.7s·0NaN/0OOM·16GPU全~100%/75GB·.12 rank0 PID2003902+.29 worker PID3355903 alive·ckpt=410000) · L1 autoqueue(PID3110126):410k eval运行中(step5/6·gguf_lmeval_run.py PID3766452·8tasks limit=100·llama-server PID3754735 port8191·since 18:14·无results.json yet) · L2 autoqueue(PID3208789):gsm8k 20/100(acc=2/20=10.0%)·~90-107s/problem·CPU bfloat16 mamba ref fallback·ETA gsm8k~2.5h·全6集~13h(过夜完成) · eval未拖训练(step 7.52-8.11s vs pre-eval 8.11s) · S1/S2重叠已闭合(4.1850%) · 12-07两令执行中:L2@每10k=autoqueue运行(410k gsm8k进行中·420k+自动续)·overlap.npy=已交付 · 下轮:查L1 410k results.json+L2 gsm8k进度·收集已完成L2集→MEMORY一行`L2=...`**
+WAITING: 0 — **🟢 训练长跑健康(iter≈410300+/700k·step avg~7.8s·0NaN/0OOM·16GPU(.12 8×93-100%/75GB)·.12 rank0 PID2003902+.29 worker alive·ckpt=410000) · L1 autoqueue(PID3110126):410k eval运行中(gguf_lmeval_run.py PID3766452·8tasks limit=100·llama-server PID3754735 port8191·since 18:14·35min·无results.json yet) · L2 autoqueue(PID3208789):gsm8k 22/100(acc=2/22=9.1%)·~107s/problem·CPU bfloat16 mamba ref fallback·ETA gsm8k~2.3h·全6集~13h(过夜完成) · eval未拖训练(step 7.88-8.04s vs pre-eval 8.11s) · S1/S2重叠已闭合(4.1850%) · 12-07两令执行中:L2@每10k=autoqueue运行(410k gsm8k进行中·420k+自动续)·overlap.npy=已交付 · 下轮:查L1 410k results.json+L2 gsm8k进度·收集已完成L2集→MEMORY一行`L2=...`**
+
+> 📋 **#9700 心跳（18:50）· ✅ 训练健康·L1+L2 eval运行中·12-07两令执行中** · 训练:torchrun PID2003902·iter≈410300+(29 StepTime×10+404000)·step last20=7.55-8.04s(avg~7.8s·~930TFLOP/s)·0NaN/0OOM·16GPU(.12 8×93-100%/75GB·GPU0=93%/GPU4=69%)·ckpt=410000(18:10落盘) · L1 autoqueue(PID3110126·4h38m):eval运行中(gguf_lmeval_run.py PID3766452·8tasks arc/boolq/hellaswag/obqa/piqa/sciq/winogrande·limit=100·llama-server PID3754735·bz2b-410000-f16.gguf·-t4 nice19·since 18:14·36min·gguf_iter_410000_fixed_8set目录空=无results.json yet) · L2 autoqueue(PID3208789·4h37m):gsm8k 22/100(acc=2/22=9.1%)·~107s/problem·CPU bfloat16·mamba_ssm未装→ref fallback·ETA gsm8k~2.3h(→~21:15)·全6集~13h→过夜完成 · step 7.88-8.04s→eval未拖训练✅(pre-eval=8.11s) · S1/S2重叠=已闭合(#5300·4.1850%) · **12-07两令状态**:L2@每10k ckpt=autoqueue运行(START_ITER=410000·poll 300s·自动续420k+)·overlap.npy实测=已交付(reports/s1s2_overlap_measured_9src_cursor.json+HTML·4.1850%·vs旧52.2%降幅48pp) · **下轮**:查L1 410k results.json·查L2 gsm8k进度·若L1完成→记录410k L1分数·训练看护
 
 > 📋 **#9550 心跳（18:48）· ✅ 训练健康·L1+L2 eval运行中·12-07两令执行中** · 训练:torchrun PID2003902·iter≈410270(27 StepTime×10+404000)·step last10=7.77/7.75/7.77/7.97/7.74/7.69/7.77/7.72/7.92/8.04s(avg~7.8s)·0NaN/0OOM·16GPU(.12 8×100%/75GB·.29 8×97-100%/75GB)·ckpt=410000(18:10落盘) · L1 autoqueue(PID3110126·4h33m):step5/6 eval运行中(gguf_lmeval_run.py PID3766452·8tasks arc/boolq/hellaswag/obqa/piqa/sciq/winogrande·limit=100·llama-server PID3754735·bz2b-410000-f16.gguf·-t4 nice19·since 18:14·34min·无results.json yet) · L2 autoqueue(PID3208789·4h32m):gsm8k 20/100(acc=2/20=10.0%)·~90-107s/problem·CPU bfloat16·mamba_ssm未装→ref fallback·ETA gsm8k~2.5h(→~21:30)·全6集~13h→过夜完成 · step 7.52-8.11s→eval未拖训练✅(pre-eval=8.11s) · S1/S2重叠=已闭合(#5300·4.1850%) · **12-07两令状态**:L2@每10k ckpt=autoqueue运行(START_ITER=410000·poll 300s·自动续420k+)·overlap.npy实测=已交付(reports/s1s2_overlap_measured_9src_cursor.json+HTML·4.1850%·vs旧52.2%降幅48pp) · **下轮**:查L1 410k results.json·查L2 gsm8k进度·若L1完成→记录410k L1分数·训练看护
 
@@ -39,17 +41,17 @@ WAITING: 0 — **🟢 训练长跑健康(iter≈410270/700k·step avg~7.7s·0NaN
 
 > 📦 **#4200~#4196 + #4180 + 7src数据 + 2026-12-03~04 旧令块** → 已归档 daily-memories/2026-12-06.md。**结论**：600k BLOCKED（全部6旋钮穷尽, 根因=DATA BLEND）；P0-1 packing=100% 证伪 data-blend 主因；7src FAIL(7.81s/537k)；code merge 由 pretrain 主动启动(data loop 死锁)；torch 2.9→2.8+cu129 回退完成。
 
-## 进度快照（#9550 · 2026-12-07 18:48）· WAITING=0
-**production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · 05:10 起跑 · iter≈410270/700000 · step avg~7.8s · 0NaN/0OOM · ckpt=410000(18:10落盘) · 16GPU(.12 8×100%/.29 8×97-100%/75GB) · eval未拖训练(step 7.52-8.11s vs pre-flight 8.11s)
+## 进度快照（#9700 · 2026-12-07 18:50）· WAITING=0
+**production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · 05:10 起跑 · iter≈410300/700000 · step avg~7.8s · 0NaN/0OOM · ckpt=410000(18:10落盘) · 16GPU(.12 8×93-100%/.29 8×97-100%/75GB) · eval未拖训练(step 7.88-8.04s vs pre-flight 8.11s)
 **S1/S2 重叠 .npy 实测**：**✅ 已闭合(#5300·12-07令)** · .npy文档级实测重叠=4.1850%(3,749,783/89.6M) · 45 wrapping分片 · vs #4221旧52.2%降幅48.0pp/92.0%相对 · 交付: reports/s1s2_overlap_measured_9src_cursor.json + report_..._zh.html
 
-**L2 六集 eval @410k（12-07令）**：**🟡 运行中(ETA~13h·过夜完成)** · L2 autoqueue(PID3208789):gsm8k 20/100(acc=2/20=10.0%)·~90-107s/problem·CPU bfloat16 mamba ref fallback · pipeline: gsm8k→math→humaneval→mbpp→bbh→mmlu→l2_summary.json · 结果落 lm_eval_results/hf_iter_410000_l2/ · autoqueue自动续420k+
+**L2 六集 eval @410k（12-07令）**：**🟡 运行中(ETA~13h·过夜完成)** · L2 autoqueue(PID3208789):gsm8k 22/100(acc=2/22=9.1%)·~107s/problem·CPU bfloat16 mamba ref fallback · pipeline: gsm8k→math→humaneval→mbpp→bbh→mmlu→l2_summary.json · 结果落 lm_eval_results/hf_iter_410000_l2/ · autoqueue自动续420k+
 
 **L1 eval**：L1 autoqueue(PID3110126) · 410k L1 eval运行中(step5/6·gguf_lmeval_run.py PID3766452·8tasks·llama-server PID3754735 port8191·since 18:14) · 已评380k=58.38%/390k=60.62%/400k=60.50%
 
 **当前数据口径**: TSV=`configs/blend_s2_preblend.tsv`(9src) · cursor=`cursor_offsets_350k_120shard.json` · 9src/120shard/web40/code40/math20
 
-**下一步**: 查L1 410k结果·查L2 gsm8k进度(ETA~21:30)·收集已完成L2集→MEMORY一行`L2=<gsm8k>/<math>/<humaneval>/<mbpp>/<bbh>/<mmlu> Avg=<x>%` · 训练长跑看护 · 420k ckpt ETA≈明天15:00
+**下一步**: 查L1 410k结果·查L2 gsm8k进度(ETA~21:15)·收集已完成L2集→MEMORY一行`L2=<gsm8k>/<math>/<humaneval>/<mbpp>/<bbh>/<mmlu> Avg=<x>%` · 训练长跑看护 · 420k ckpt ETA≈明天15:00
 
 ---
 
