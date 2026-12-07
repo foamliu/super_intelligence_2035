@@ -56,21 +56,21 @@ S2 读取 BlendedDataset 第二半 [89.6M, 179.2M)（worker 日志确认 consume
 <table>
 <tr><th>源</th><th>分类</th><th>分片数</th><th>S2 样本</th><th>重叠</th><th>重叠率</th></tr>
 <tr><td>code_l2</td><td>code</td><td>16</td><td>14,694,400</td><td>0</td><td class='green'>0.0000%</td></tr>
-<tr><td>code_l3</td><td>code</td><td>16</td><td>4,480,000</td><td>26,297</td><td class='green'>0.0059%</td></tr>
-<tr><td>en_v1_4</td><td>web</td><td>16</td><td>31,360,016</td><td>24,225</td><td class='green'>0.0008%</td></tr>
-<tr><td>math_l1</td><td>math</td><td>16</td><td>4,031,280</td><td>2,506,148</td><td class='red'>0.6217%</td></tr>
-<tr><td>math_l3</td><td>math</td><td>16</td><td>1,882,320</td><td>810,235</td><td class='red'>0.4304%</td></tr>
+<tr><td>code_l3</td><td>code</td><td>16</td><td>4,480,000</td><td>26,297</td><td class='green'>0.59%</td></tr>
+<tr><td>en_v1_4</td><td>web</td><td>16</td><td>31,360,016</td><td>24,225</td><td class='green'>0.08%</td></tr>
+<tr><td>math_l1</td><td>math</td><td>16</td><td>4,031,280</td><td>2,506,148</td><td class='red'>62.17%</td></tr>
+<tr><td>math_l3</td><td>math</td><td>16</td><td>1,882,320</td><td>810,235</td><td class='red'>43.04%</td></tr>
 <tr><td>math_new_combined (新源)</td><td>math</td><td>10</td><td>1,200,640</td><td>0</td><td class='green'>0.0000%</td></tr>
 <tr><td>stackv3_filt (新源)</td><td>code</td><td>10</td><td>1,666,559</td><td>0</td><td class='green'>0.0000%</td></tr>
-<tr><td>ufw_l1_en_hq</td><td>web</td><td>16</td><td>2,688,000</td><td>691,266</td><td class='red'>0.2572%</td></tr>
-<tr><td>ufw_zh</td><td>web</td><td>4</td><td>1,792,000</td><td>285,914</td><td class='red'>0.1596%</td></tr>
+<tr><td>ufw_l1_en_hq</td><td>web</td><td>16</td><td>2,688,000</td><td>691,266</td><td class='red'>25.72%</td></tr>
+<tr><td>ufw_zh</td><td>web</td><td>4</td><td>1,792,000</td><td>285,914</td><td class='red'>15.96%</td></tr>
 </table>
 
 <h2>四、与 #4221 旧 5src 对比</h2>
 <table>
 <tr><th>配置</th><th>重叠率 (overlap/S2)</th></tr>
-<tr><td>#4221 旧 5src/50shard（无 cursor offset）</td><td class="red">0.52%</td></tr>
-<tr><td>本次 9src/120shard + cursor offset（修正后）</td><td class="orange">0.0485%</td></tr>
+<tr><td>#4221 旧 5src/50shard（无 cursor offset）</td><td class="red">52.16%</td></tr>
+<tr><td>本次 9src/120shard + cursor offset（修正后）</td><td class="orange">4.8483%</td></tr>
 <tr><td><b>降幅（绝对）</b></td><td>47.31pp</td></tr>
 <tr><td><b>降幅（相对）</b></td><td>90.7%</td></tr>
 </table>
