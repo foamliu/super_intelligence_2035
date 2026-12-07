@@ -42,7 +42,7 @@ WAITING: 1
 ```
 PHASE:        ✅ D1+D2 数据准备全部完成 · 6/6 D2 源 DONE · 8/8 D1 源 DONE · gen_blend --verify PASS · DECAY_D1D2_PLAN.md 已回填 · 等 S2 完成(ETA~2027-01-02)后启动 Decay
 已完成:       D2 6/6 源分词 · prolong 8/8 chunks merged(30.83B tok) · c5/c6 .idx 从 .bin 重建 · D2 blend TSV(14源/prop=1.000) · D2 gen_blend --verify PASS · D1 8/8 DONE · D1 gen_blend --verify PASS · DECAY_D1D2_PLAN.md D2 token 数已回填(63.57B)
-当前动作:     R2158 Dec8 00:55：唤醒复验 — ps 仅见 pretrain S2 训练(8卡 mamba2 PID 2011677+ Dec7 起) + humaneval eval，无分词/regen/merge 进程。D2 6/6 源 .bin/.idx/.done 全齐备。gen_blend --verify 复跑：D2 81sh/1.000000/3.07T PASS。无新增变化，无活跃异步任务。两条 2026-12-07 用户令均已交付。
+当前动作:     R2159 Dec8 01:01：唤醒复验 — ps 仅见 pretrain S2 训练(8卡 mamba2 PID 2183976+ Dec7 起) + humaneval eval，无分词/regen/merge 进程。D2 6/6 源 .bin/.idx/.done 全齐备(prolong 115G/wholebooks 69G)。gen_blend --verify 复跑：D2 33sh/weight_sum=1.000000/source_tokens=2.32T PASS。无新增变化，无活跃异步任务。两条 2026-12-07 用户令均已交付。
 下一步:       无（D1+D2 数据准备全部完成）。等 S2 训练完成(ETA~2027-01-02)后启动 Decay 训练。CLAMP shim v2(0% 重叠) 待用户批准部署；S1/S2 重叠已定稿 4.1850%。
 阻塞:         真外部阻塞：等 pretrain S2 训练完成(ETA~2027-01-02)才能启动 Decay，data 线无独立可推进任务
 ERROR_COUNT:  0
