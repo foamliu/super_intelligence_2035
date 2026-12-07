@@ -2,9 +2,9 @@
 
 WAITING: 1
 
-> ## ✅ D1+D2 数据准备全部完成 · 健康复验通过（R2245, Dec8 06:50）
+> ## ✅ D1+D2 数据准备全部完成 · 健康复验通过（R2246, Dec8 07:00）
 >
-> **本轮复验**（R2245, Dec8 06:50）：D2 6/6 源 .done 逐个确认在盘（/nas_user/.../d2_sources/{longalign(597M)/nextlong(17G)/mixcontext(35G)/synth_retrieval(2.4G)/prolong(115G)/wholebooks(69G)}，prolong .bin=115G/.idx/.done Dec7 17:45，wholebooks .bin=69G/.idx/.done Dec7 09:37）。D1 8/8 源 .done 全部确认在盘。S2 训练在跑（iter 415741, step 7.77s, 8 GPU 79-94% util ~75GB/卡）。无分词进程。/nas_user 23T free(81%), /nas_train 25T free(89%)。origin/main HEAD=2bffca62d8（pretrain #28600 heartbeat），无 data 新指令。两条 2026-12-07 用户令均已交付完毕，状态无变化。
+> **本轮复验**（R2246, Dec8 07:00）：D2 6/6 源 .done/.bin/.idx/.json 逐个确认在盘（/nas_user/.../d2_sources/{longalign(587M)/nextlong(17G)/mixcontext(35G)/synth_retrieval(2.4G)/prolong(115G Dec7 17:45)/wholebooks(69G Dec7 09:37)}）。S2 训练在跑（4× pretrain_launcher PID 2183974-77, 8 GPU ~75GB/卡, iter~415797 step~7.82s）。无分词/regen/merge 进程。/nas_user 23T free(81%), /nas_train 25T free(89%)。origin/main HEAD=2544af248e（pretrain #28800 heartbeat），无 data 新指令。两条 2026-12-07 用户令均已交付完毕，状态无变化。
 > **下一步**：无（D1+D2 数据准备全部完成）。等 S2 训练完成(ETA~2027-01-02)后启动 Decay。CLAMP shim v2(0% 重叠) 待用户批准部署。
 
 > ## ✅ D2 全部完成（2026-12-07）· 6/6 D2 源 DONE · prolong 8/8 chunks merged 30.83B tok · gen_blend --verify PASS · D1 8/8 DONE + gen_blend PASS
@@ -47,6 +47,6 @@ WAITING: 1
 ```
 PHASE:        ✅ D1+D2 数据准备全部完成 · 6/6 D2 源 DONE · 8/8 D1 源 DONE · gen_blend --verify PASS · DECAY_D1D2_PLAN.md 已回填 · 等 S2 完成(ETA~2027-01-02)后启动 Decay
 已完成:       D2 6/6 源分词 · prolong 8/8 chunks merged(30.83B tok) · c5/c6 .idx 从 .bin 重建 · D2 blend TSV(11源/prop=1.000) · D2 gen_blend --verify PASS(33 shard) · D1 8/8 DONE · D1 gen_blend --verify PASS(212 shard) · DECAY_D1D2_PLAN.md D2 token 数已回填(63.57B)
-当前动作:     R2245 Dec8 06:50：唤醒复验 — D2 6/6 源 .done 逐个确认在盘(/nas_user/.../d2_sources/，prolong .bin=115G Dec7 17:45, wholebooks .bin=69G Dec7 09:37)。D1 8/8 源 .done 全部确认在盘。S2 训练在跑(iter 415741, step 7.77s, 8 GPU 79-94%)。无分词进程。/nas_user 81% /nas_train 89%。origin/main HEAD=2bffca62d8，无 data 新指令。两条 2026-12-07 用户令均已交付完毕，状态无变化。
+当前动作:     R2246 Dec8 07:00：唤醒复验 — D2 6/6 源 .bin/.idx/.done 逐个确认在盘(prolong 115G Dec7 17:45, wholebooks 69G Dec7 09:37)。D1 8/8 源 .done 全部确认在盘。S2 训练在跑(iter~415797, step~7.82s, 8 GPU ~75GB/卡)。无分词进程。/nas_user 81% /nas_train 89%。origin/main HEAD=2544af248e，无 data 新指令。两条 2026-12-07 用户令均已交付完毕，状态无变化。
 下一步:       无（D1+D2 数据准备全部完成）。等 S2 训练完成(ETA~2027-01-02)后启动 Decay 训练。CLAMP shim v2(0% 重叠) 待用户批准部署；S1/S2 重叠已定稿 4.1850%。
 阻塞:         真外部阻塞：等 S2 训练完成(ETA~2027-01-02)
