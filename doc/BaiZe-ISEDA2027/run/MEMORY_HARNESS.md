@@ -4,37 +4,37 @@ WAITING: 0
 
 ```
 PHASE:        9×200 run3 (ablation_set_200.txt) · night mode · project key 403(dead) → personal key 1 arm
-已完成:       9×100 run1+run2 (含 token 采集) · 报告已出 · 9×200 run3 进行中 (955/1800)
-当前动作:     wake826 06:56 arm2=151/200 活跃(PID 4114306 etime 2h09m, 47 reqs in 5min window, last req 06:55:33) · project key=403(dead) · personal key 86.1% 5h budget ⚠️(still 200 OK) · watcher alive(PID 1676156)
-下一步:       arm2 完成(~49 cases remaining @ ~11.5 cases/h → ~11:15)→watcher 自动启动 next pending arm(personal key 9106) · 需新 project key 恢复 night mode 并行
+已完成:       9×100 run1+run2 (含 token 采集) · 报告已出 · 9×200 run3 进行中 (957/1800)
+当前动作:     wake827 07:00 arm2=153/200 活跃(PID 4114306 etime 2h13m, 56 reqs in 5min window, last req 07:00:03) · project key=403(dead) · personal key 89.9% 5h budget ⚠️(still 200 OK) · watcher alive(PID 1676156)
+下一步:       arm2 完成(~47 cases remaining @ ~15 cases/h → ~10:00)→watcher 自动启动 next pending arm(personal key 9106) · 需新 project key 恢复 night mode 并行
 阻塞:         project key 403 Forbidden(chat completion) · 仅 personal key 1 臂可用 · night mode 7-arm 并行不可用
 ERROR_COUNT:  0
 ```
 
-## 🚀 9×200 run3 · wake826 06:56 · arm2 活跃(151/200) · project key 403 · personal key 86.1% budget ⚠️(200 OK) · 47 reqs/5min ✅
+## 🚀 9×200 run3 · wake827 07:00 · arm2 活跃(153/200) · project key 403 · personal key 89.9% budget ⚠️(200 OK) · 56 reqs/5min ✅
 
-- **时间**: 2026-12-08 06:56 CST（night mode 18:30~09:30，剩余 ~2.6h）
-- **arm2**: 151/200 ✅ 活跃 · PID 4114306 etime 2h09m · last gw_proxy request 06:55:33
-  - 5min 滑动窗口: 47 次成功请求(06:50~06:55, via port 9106 gw_proxy) ✅ NOT stalled
-  - 吞吐实测: 06:29→06:55 = 5 cases/26min = ~11.5 cases/h · 49 remaining → ETA ~11:15
-  - current case: django-13363 (PID 706808, started 06:55, within 1800s timeout)
+- **时间**: 2026-12-08 07:00 CST（night mode 18:30~09:30，剩余 ~2.5h）
+- **arm2**: 153/200 ✅ 活跃 · PID 4114306 etime 2h13m · last gw_proxy request 07:00:03
+  - 5min 滑动窗口: 56 次成功请求(06:55~07:00, via port 9106 gw_proxy) ✅ NOT stalled
+  - 吞吐实测: 6 preds in last 30min = ~12 cases/h; 3 preds in last 10min = ~18 cases/h · 47 remaining → ETA ~10:00
+  - last pred: 06:58:28 (django-13401) · current case in-flight
   - gw_proxy: port 9106 (PID 2773387), personal key, 200 OK ✅
-- **⚠️ personal key token budget**: 5h 窗口已用 86.1M/100M = **86.1%**（超 80% 阈值）
+- **⚠️ personal key token budget**: 5h 窗口已用 89.9M/100M = **89.9%**（超 80% 阈值）
   - gw_proxy 仍返回 200（网关未截断）· 滚动窗口旧 token 会过期释放额度
   - 若开始 429 → run_verified_full.py 内部 retry；watcher 检测臂进程存活
-- **project key**: chat completion=**403 Forbidden**（06:56 canary port 9090, still dead）
+- **project key**: chat completion=**403 Forbidden**（07:00 canary port 9090, still dead）
   - **需用户/运维提供新 project key** 恢复 night mode 并行
-- **watcher_run3** (PID 1676156, etime ~46min): 运行中 ✅ · 每 30s 检查 · arm2 完成后自动启动 next pending arm(port 9106) · 每 5min canary project key(目前 403)
-- **进度**（06:56）:
-  - arm0: 100/200 · arm1: 100/200 · arm2: 151/200 (ACTIVE ✅)
+- **watcher_run3** (PID 1676156, etime ~50min): 运行中 ✅ · 每 30s 检查 · arm2 完成后自动启动 next pending arm(port 9106) · 每 5min canary project key(目前 403)
+- **进度**（07:00）:
+  - arm0: 100/200 · arm1: 100/200 · arm2: 153/200 (ACTIVE ✅)
   - arm3: 100/200 · arm4: 101/200 · arm5: 103/200
   - arm6: 100/200 · arm7: 100/200 · arm8: 100/200
-  - 总 done: 955/1800 · 总 remaining: 845
-- **ETA**（实时吞吐 ~11.5 cases/h, personal key only）:
-  - arm2: 49/11.5 = ~4.3h → ~11:15（超出 night mode 09:30，day mode 继续 1 臂串行）
-  - 之后 796 remaining / 11.5 = ~69h（仅 personal key 1 臂串行，~2.9 天）
+  - 总 done: 957/1800 · 总 remaining: 843
+- **ETA**（实时吞吐 ~15 cases/h avg, personal key only）:
+  - arm2: 47/15 = ~3.1h → ~10:00
+  - 之后 796 remaining / 15 = ~53h（仅 personal key 1 臂串行，~2.2 天）
   - 若新 project key 恢复: night 7 arms → 显著加速（~1天内可完成）
-- **系统健康**: load 25.2/224 ✅ · mem avail 823G/2015G ✅ · 无 CPU/mem 失控
+- **系统健康**: load 25/224 ✅ · mem avail 825G/2015G ✅ · 无 CPU/mem 失控
 - **research 日报 2026-12-08**: 无 harness 相关建议
 
 ## 🚀 9×200 run3 · wake823 06:42 · arm2 活跃(149/200) · project key 403 · usage_log port mapping 发现
