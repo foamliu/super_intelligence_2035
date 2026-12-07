@@ -11,15 +11,15 @@ WAITING: 0
 | 0 | 100 | 0 | ✅ DONE → EVAL RUNNING | — | — |
 | 1 | 100 | 0 | ✅ DONE → EVAL QUEUED | — | — |
 | 2 | 100 | 0 | ✅ DONE → EVAL QUEUED | — | — |
-| 3 | 96 | 4 | 🟢 PREDICTING | ✅ 36 (port 9101) | 03:06:17 |
+| 3 | 97 | 3 | 🟢 PREDICTING | ✅ 75 (port 9101) | 03:12:48 |
 | 4 | 100 | 0 | ✅ DONE → EVAL QUEUED | — | — |
 | 5 | 100 | 0 | ✅ DONE → EVAL QUEUED | — | — |
 | 6 | 100 | 0 | ✅ DONE → EVAL QUEUED | — | — |
 | 7 | 100 | 0 | ✅ DONE → EVAL QUEUED | — | — |
 | 8 | 100 | 0 | ✅ DONE → EVAL QUEUED | — | — |
 
-- **total done=896/900 · arm3=96 (4 remaining)** · sha256(ablation_set_100)=a88158d2…09c01ec
-- **arm3 missing**：sphinx-doc__sphinx-10614 · sympy__sympy-12489 (IN PROGRESS) · sympy__sympy-13031 · django__django-11740
+- **total done=897/900 · arm3=97 (3 remaining)** · sha256(ablation_set_100)=a88158d2…09c01ec
+- **arm3 missing**：sphinx-doc__sphinx-10614 · sympy__sympy-13031 · django__django-11740
 - **arm3**：ACTIVE — 36 reqs in 5min (usage_arm1.jsonl, last 03:06:17). PID=2594929. ETA ~120min → ~05:00
 - **run2 EVAL**：started background eval of 8 completed arms (0,1,2,4,5,6,7,8) via `eval_run2_completed.sh` (PID=1084966). arm0 eval running now (swebench docker, workers=8). Fixed missing `huggingface_hub` dep first.
 - **429**：none (off-hours)
