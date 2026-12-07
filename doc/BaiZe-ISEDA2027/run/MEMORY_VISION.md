@@ -1,11 +1,11 @@
 WAITING: 0
 
-> 🚀 wake#2615 2026-12-07 20:28 · **P4-aug SFT 训练中（step=3800/5003 ep0·76%·9.25s/step·ETA≈2026-12-07 23:30）· 三进程链全健在**：
-> **P4-aug SFT**：PID 1660674（Rl·GPU6=61%util/19GB/109W·etimes≈10.0h）。日志末行 step=3800 @20:23·avg10=0.0096·loss=0.0001。剩余≈1203步×9.25s≈3.1h→ETA≈23:30。磁盘21T(85%)。load avg=178。
+> 🚀 wake#2617 2026-12-07 20:35 · **P4-aug SFT 训练中（step≈3882/5003 ep0·78%·9.25s/step·ETA≈2026-12-07 23:28）· 三进程链全健在**：
+> **P4-aug SFT**：PID 1660674（Rl·GPU6=32%util/19GB/84W·etimes≈10.2h）。日志末行 step=3850 @20:30·avg10=0.0533·loss=0.0002。当前估计step≈3882。剩余≈1121步×9.25s≈2.9h→ETA≈23:28。磁盘21T(85%)。
 > **p4_aug_auto_launch**：PID 1656413（S·等SFT完→自动跑3-run eval on :30008）。
 > **watcher v2**：PID 1704317（Ss·等auto_launch完→P4 selective+P5）。正常等待。
-> 所有活跃令：① 方法论✅；② P0-P3✅全闭合；③ P4 selective 待重跑(watcher v2)；④ P4-aug SFT step=3800/5003(76%)；⑤ P5 待跑(watcher v2)。
-> **GPU6=SFT(61%/19GB/109W)·GPU7=空闲**。loop PID 2892011 健在。pipeline全自动(SFT→eval→P4sel→P5)。**WAITING: 0**。
+> 所有活跃令：① 方法论✅；② P0-P3✅全闭合；③ P4 selective 待重跑(watcher v2)；④ P4-aug SFT step≈3882/5003(78%)；⑤ P5 待跑(watcher v2)。
+> **GPU6=SFT(32%/19GB/84W)·GPU7=空闲**。loop PID 2892011 健在。pipeline全自动(SFT→eval→P4sel→P5)。**WAITING: 0**。
 > **research 12-07 建议**（归档供后续迭代）：① EviPilot(2612.05163)「固定图像+code harness+证据回看」可映射到 WaveView tool-aug 增强（P5 已在跑类似）；② Route-then-Refine(2612.03260) 多任务适配先冻结 backbone 路由再适配，可借鉴到多技能(18 skill)适配分报 routing/within-task；③ SN(1802.05957) 可作 RL 稳定性消融臂。均待当前 P4-aug/P4-sel/P5 结果出来后评估是否纳入。
 
 > 📦 wake#2205（2026-12-07 10:00·P4-aug 启动后慢·NFS 间歇）已降级至 `daily-memories-vision/2026-12-07.md`。
@@ -31,10 +31,10 @@ WAITING: 0
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | P4-aug SFT 训练中(step=3800/5003 ep0·76%·ETA≈2026-12-07 23:30) · 三阶段(P0-P3)全闭合 ✅ |
+| PHASE | P4-aug SFT 训练中(step≈3882/5003 ep0·78%·ETA≈2026-12-07 23:28) · 三阶段(P0-P3)全闭合 ✅ |
 | WAITING | 0 |
 | 已完成 | 三阶段(1+2+3-P0/P1/P2/P3)✅ · 方法论报告✅ · P0 SFT 71.94% p=9.67e-23✅ · P1 −8.61pp p=0.902 负✅ · P2 r=64 −8.56pp p=2.4e-05 负✅ · P3 tool −6.11pp p=0.034 负✅ · P5 +18.75pp p=0.0118✅ · WaveView p=0.008✅ · 本地模型缓存✅ · VQA超时1200s✅ |
-| 当前动作 | P4-aug SFT PID 1660674 (step=3800/5003(76%) ep0·GPU6 61%util/19GB/109W·日志正常刷新step=3800 avg10=0.0096) · p4_aug_auto_launch PID 1656413 (等SFT完→自动eval) · watcher v2 PID 1704317 (等auto_launch完→P4 selective重跑+P5) |
+| 当前动作 | P4-aug SFT PID 1660674 (step≈3882/5003(78%) ep0·GPU6 32%util/19GB/84W·日志正常刷新step=3850 avg10=0.0533) · p4_aug_auto_launch PID 1656413 (等SFT完→自动eval) · watcher v2 PID 1704317 (等auto_launch完→P4 selective重跑+P5) |
 | 下一步 | SFT完成→p4_aug_auto_launch自动跑P4-aug eval→watcher v2跑P4 selective重跑+P5→分析+报告 |
 | 阻塞 | NFS load avg高（pretrain双机16卡·ETA≈12-25）· 远期：pretrain ckpt ETA≈2026-12-25 |
-| 更新 | **2026-12-07 (wake#2615)**：step=3800/5003(76%)·ETA≈12-07 23:30。三进程链全健在(验证PID+GPU6 61%/109W+R态+日志step=3800 avg10=0.0096)。pipeline全自动(SFT→eval→P4sel→P5)。GPU7空闲。磁盘21T(85%)。load avg=178。research 12-07建议已归档(EviPilot/Route-then-Refine/SN)，待P4-aug/P4-sel/P5结果后评估。 |
+| 更新 | **2026-12-07 (wake#2617)**：step≈3882/5003(78%)·ETA≈12-07 23:28。三进程链全健在(验证PID+GPU6 32%/84W+R态+日志step=3850 avg10=0.0533)。pipeline全自动(SFT→eval→P4sel→P5)。GPU7空闲。磁盘21T(85%)。research 12-07建议已归档(EviPilot/Route-then-Refine/SN)，待P4-aug/P4-sel/P5结果后评估。 |
