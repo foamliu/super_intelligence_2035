@@ -8,7 +8,7 @@ PY=/nas_data/app.e0031982/miniforge3/envs/py310/bin/python
 DIR="$(cd "$(dirname "$0")" && pwd)"
 LOG="$DIR/p4_watcher.log"
 GPU=6
-MAX_WAIT=14400  # 4 hours max
+MAX_WAIT=604800  # 7 days max (pretrain ETA ~12-25, NFS may stay jammed for weeks)
 
 echo "[watcher] $(date) Start. Polling NFS every 5min. GPU=$GPU" >> "$LOG"
 START_TS=$(date +%s)
