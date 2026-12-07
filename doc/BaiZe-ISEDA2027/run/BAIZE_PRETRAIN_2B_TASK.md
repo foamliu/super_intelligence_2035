@@ -1,4 +1,27 @@
 # BAIZE_PRETRAIN_2B_TASK.md
+
+> ## 🔴 用户令 · 2026-12-07 · **实测 05:10 重启后的 S2/S1 重叠率**
+>
+> **背景**：05:10 第三次起跑用了 9src/120shard + `cursor_offsets_350k_120shard.json`，canary gate PASS 证明 offset 生效了。但 canary 只验证前 200 步样本不违规，**没有人做过运行时实测重叠率**。所谓"从 53.7% 降到 4.85%"都是理论估算，不是实测。
+>
+> **任务**：用 **#4221 同样的方法**（`pretrain/measure_s1s2_overlap.py`），实测当前 9src + cursor offset 配置下的 S2/S1 实际重叠率。
+>
+> **具体要求**：
+> 1. 复用 `pretrain/measure_s1s2_overlap.py` 脚本，适配当前配置（9src/120shard + cursor offset 生效后的实际数据路径）。
+> 2. 方法不变：加载实际 `.npy` 缓存，比对 S1/S2 的 `shuffle_index` 和 `document_index`，计算真实交集。
+> 3. 对比 #4221 的旧 5src 实测结果（52.2%），给出**实测降幅**。
+> 4. 逐源报重叠率（web / code / math 分类），不只给总数。
+> 5. 对 52 wrapping shard 的 4.85% 理论值做**实测验证**——实际 wrapping 产生的重叠是多少。
+>
+> **交付**：
+> - `reports/s1s2_overlap_measured_9src_cursor.json`（实测数据）
+> - `reports/report_s1s2_overlap_measured_9src_cursor_zh.html`（中文报告，含与 #4221 旧 5src 的对比表）
+> - MEMORY 一行：实测重叠率 + vs 旧 52.2% 的降幅
+>
+> **注意**：训练在跑，实测是只读操作（加载缓存 .npy 比对），不影响训练。
+>
+> **WAITING=0**：立即执行，不等其他事。
+
 ### 🌙 夜间作业令（2026-12-06 22:0x → 12-07 08:00）· 200 步验证，通过即长跑
 > 用户 22:00 下班、**08:30 到岗**。夜间授权如下，**覆盖此前"200 步后停下等决定"**（GPUs 不空转是首要目标）。
 >
