@@ -4749,3 +4749,16 @@
 | 2026-12-07 | 蓝色起源首次引入外部资本英伟达OpenAI等参投投后估值约1400亿美元 | IT之家 `1/038/249` | news（第 421 轮 · §5 · 正文全读） | https://www.ithome.com/1/038/249.htm |
 | 2026-12-07 | imec联合三星ASML用High-NA EUV单次曝光实现18nm间距钌布线 | IT之家 `1/038/214` | news（第 421 轮 · §6 · 正文全读） | https://www.ithome.com/1/038/214.htm |
 | 2026-12-07 | 微信11月十大功能更新视频号内测文章转视频企微大圆接入MCP | IT之家 `1/038/254` | news（第 421 轮 · §6 · 正文全读） | https://www.ithome.com/1/038/254.htm |
+| 2026-12-08 | MiniMax开源MFlashKV用国产SSD将KVCache成本降低约99%已适配华为昇腾950DT | IT之家 `1/038/307` | news（第 422 轮 · §1 · 正文全读） | https://www.ithome.com/1/038/307.htm |
+| 2026-12-08 | 华为计算8张Atlas150加速卡让视频生成快于播放MiniMax-H3端到端实时率小于1 | IT之家 `1/038/297` | news（第 422 轮 · §1 · 正文全读） | https://www.ithome.com/1/038/297.htm |
+| 2026-12-08 | 中科院自动化所多模态大模型不用人教情绪标签可自发形成类人情绪地图 | 央视网 | news（第 422 轮 · §1 · 正文全读） | https://news.cctv.com/2026/12/08/ARTIw7UsBFFoJaPvIp7kCeF9261208.shtml |
+| 2026-12-08 | SQLite发布最后一个纯人工编写版本项目将引入AI协作 | IT之家 `1/038/289` | news（第 422 轮 · §1 · 正文全读） | https://www.ithome.com/1/038/289.htm |
+| 2026-12-08 | 持续监听引发隐私顾虑新罕布什尔州审查苹果AppleWatch新AI功能 | IT之家 `1/038/314` | news（第 422 轮 · §2 · 正文全读） | https://www.ithome.com/1/038/314.htm |
+| 2026-12-08 | 国家超算互联网国际节点在海南正式启动 | 央视网 | news（第 422 轮 · §3 · 正文全读） | https://news.cctv.com/2026/12/08/ARTItyD8LmdLEO8hUTyp88Vq261208.shtml |
+| 2026-12-08 | 哈佛研究美国仅2.9%消费者为AI付费OpenAIChatGPT谷歌Gemini等付费转化偏低 | IT之家 `1/038/300` | news（第 422 轮 · §4 · 正文全读） | https://www.ithome.com/1/038/300.htm |
+| 2026-12-08 | EpicCEO斯威尼回怼堡垒之夜使用AI素材争议我们全面拥抱AI | IT之家 `1/038/295` | news（第 422 轮 · §4 · 正文全读） | https://www.ithome.com/1/038/295.htm |
+| 2026-12-08 | 漫威影业总裁凯文费奇复仇者联盟5未使用AI对AI生成剧本与表演没兴趣 | IT之家 `1/038/303` | news（第 422 轮 · §4 · 正文全读） | https://www.ithome.com/1/038/303.htm |
+| 2026-12-08 | Meta旗下AI智能体应用Muse登陆欧盟地区AppStore | IT之家 `1/038/299` | news（第 422 轮 · §5 · 正文全读） | https://www.ithome.com/1/038/299.htm |
+| 2026-12-08 | CoreWeave拟以每股60美元组合价发行股票及认股权证计划募资约30亿美元 | IT之家 `1/038/291` | news（第 422 轮 · §5 · 正文全读） | https://www.ithome.com/1/038/291.htm |
+| 2026-12-08 | 韩国经济研究院AI推动半导体景气上行预计2027年韩国经济增长3.9% | 中新网 `10744590` | news（第 422 轮 · §6 · 正文全读） | https://www.chinanews.com.cn/gj/2026/12-08/10744590.shtml |
+| 2026-12-08 | 小米手表6预热支持连续手势操控新增每日状态评估12月10日发布 | IT之家 `1/038/294` | news（第 422 轮 · §6 · 正文全读） | https://www.ithome.com/1/038/294.htm |
