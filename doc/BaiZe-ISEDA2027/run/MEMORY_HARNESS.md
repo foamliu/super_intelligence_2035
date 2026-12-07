@@ -2,33 +2,33 @@
 
 WAITING: 0
 
-## 🚀 9×100 ablation run2 (token采集) 运行中 · wake701 10:30
+## 🚀 9×100 ablation run2 (token采集) 运行中 · wake702 10:37
 
 **用户令 2026-12-06 20:0x**：9×100数据保存 · 9×200停下 · 重跑9×100采集token · 不采token=白做
-- **9×200 已停** ✅ · **9×100 run1 数据已保存** ✅ · **run2 token 采集✅**（gw_proxy per-arm /tmp/gw_proxy_usage_arm{0-8}.jsonl + pred JSON list[0].usage{input_tokens/output_tokens/total_tokens/n_api_calls} · 抽样核验 arm0: total=5329272/n_calls=192 ✅）
+- **9×200 已停** ✅ · **9×100 run1 数据已保存** ✅ · **run2 token 采集✅**（gw_proxy per-arm /tmp/gw_proxy_usage_arm{0-8}.jsonl + pred JSON list[0].usage{input_tokens/output_tokens/total_tokens/n_api_calls} · 抽样核验 arm0: total=7088200/n_calls=112 ✅）
 
-### 9×100 run2 进度（10:30 · wake701 巡检 · 8 runner 活 · 吞吐~108 cases/h）
+### 9×100 run2 进度（10:37 · wake702 巡检 · 8 runner 活 · 吞吐~80 cases/h）
 
-- **8 runner 活**（arms0-7 · run_single.py + bun 各跑当前 case · 1800s timeout/题 · CPU 1.6-3.3%/臂 · etime ~14h）· **arm8=cline-patched 已完成 101/100 自然退出** ✅
-- **9 gw_proxy per-arm 活**（9100-9108 · usage logs 4469-4845 lines · arms0-7 active · arm8 idle=done）
-- **token 采集✅ 双源**：① pred JSON list[0].usage{input/output/total/n_calls} · ② gw_proxy per-arm usage log · 核验通过
-- **进度（predictions · 10:30 实测 · done/100）**：
-  | arm | done/100 | 非空patch | 备注 |
-  |:--|:--|:--|:--|
-  | 0 | 52 | 31 | running |
-  | 1 | 65 | 40 | running |
-  | 2 | 67 | 48 | running |
-  | 3 | 61 | 41 | running |
-  | 4 | 63 | 43 | running |
-  | 5 | 54 | 34 | running |
-  | 6 | 66 | 45 | running |
-  | 7 | 57 | 37 | running |
-  | 8 | 101 | 86 | ✅ DONE |
-  **合计 arms0-7=485/800(60.6%)** · arm8=101 DONE ✅ · total=586/900(65.1%)
-- **429 状态**：9100.log 累计33607行（旧共享代理·863min未更新=已停用）；per-arm 9101-9108 无集中429日志·arms持续产出·不影响推进
+- **8 runner 活**（arms0-7 · run_single.py + bun 各跑当前 case · 1800s timeout/题 · etime ~14h · 最近 prediction 均在 1-4 min 内）· **arm8=cline-patched 已完成 100/100 自然退出** ✅
+- **9 gw_proxy per-arm 活**（9100-9108 · usage logs 936-5412 lines · arms0-7 active · arm8 idle=done）
+- **token 采集✅ 双源**：① pred JSON list[0].usage{input/output/total/n_calls} · ② gw_proxy per-arm usage log · 核验通过（arm8=91/100 有 usage 字段）
+- **进度（predictions · 10:37 实测 · done/100）**：
+  | arm | done/100 | 非空patch | with usage | 备注 |
+  |:--|:--|:--|:--|:--|
+  | 0 | 53 | 31 | 31 | running |
+  | 1 | 66 | 40 | 42 | running |
+  | 2 | 68 | 48 | 49 | running |
+  | 3 | 62 | 41 | 41 | running |
+  | 4 | 64 | 43 | 40 | running |
+  | 5 | 54 | 34 | 32 | running |
+  | 6 | 67 | 45 | 41 | running |
+  | 7 | 58 | 37 | 36 | running |
+  | 8 | 100 | 85 | 91 | ✅ DONE |
+  **合计 arms0-7=492/800(61.5%)** · arm8=100 DONE ✅ · total=592/900(65.8%)
+- **429 状态**：per-arm 9100-9108 仍有 429（上游 per-key 限流 ~8.7%·成功请求不记日志故日志全 429 行）· arms 持续产出·不影响推进
 - ablation_set_100.txt sha256=a88158d2…09c01ec · 100 ids ✅
-- **系统健康**：load 25/224✅ · mem avail 889G✅ · 无 CPU/mem 失控（max bun 3.3%单核）· /dev/shm 32G/1008G✅
-- **ETA**：剩余315 case（arms0-7），按~108 case/h ≈ 2.9h（~13:25 Dec-07）
+- **系统健康**：load 27/224✅ · mem avail 931G✅ · 无 CPU/mem 失控 · runner CPU 1-3%单核
+- **ETA**：剩余308 case（arms0-7），按~80 case/h ≈ 3.9h（~14:30 Dec-07）
 - **计划**：runner 继续自然跑 → 全臂完成后 eval → 出带token效率ablation报告
 
 > 📦 arm8 run1 eval=58%（金标）· run2 eval=49%（含19 infra missing，补跑后重 eval）
@@ -182,11 +182,11 @@ HTTP 429 time=93.5s               （5 次 retry 全失败后返回 429）
 - **金标清单 sha256**：`a88158d237824dfbd2fb780eabefe0fdc4c2a29862eb9fa38872b2a3e09c01ec`
 
 ```
-PHASE:        9×100 ablation run2 (token采集) — 8 runner活(arms0-7=476/800=59.5%·arm8=101 DONE)·token采集✅(pred JSON usage字段+gw_proxy per-arm usage jsonl)·429间歇(上游per-key限流~8.7%·arms仍推进)·吞吐~85 cases/h·ETA~3.8h(~14:10 Dec-07)
+PHASE:        9×100 ablation run2 (token采集) — 8 runner活(arms0-7=492/800=61.5%·arm8=100 DONE)·token采集✅(pred JSON usage字段+gw_proxy per-arm usage jsonl)·429间歇(上游per-key限流~8.7%·arms仍推进)·吞吐~80 cases/h·ETA~3.9h(~14:30 Dec-07)
 已完成:       9×100 ablation run1全done+报告; 分母bug修复(04d584e); 429排查Q1-Q4已答; 金标100清单冻结; run2 token采集根因修复; run2启动+token采集验证; arm8 run2 eval(49/100含19 infra missing)
-当前动作:     10:25 wake700巡检 — 8 runner活(arms0-7·etime~13.8h·CPU 0-11%单核无失控)·8 bun+8 run_single全活·9 gw_proxy per-arm全活(9100-9108·usage logs 4469-5412lines)·token采集✅(pred JSON[0].usage{in/out/total/calls}核验arm0=5.3M tok/192calls)·进度577/900(64.1%)·429间歇(9100.log 33607行·上游per-key限流~8.7%·arms持续产出)·load27/224✅·mem avail931G✅·无CPU失控(max bun 11%)
+当前动作:     10:37 wake702巡检 — 8 runner活(arms0-7·etime~14h·最近prediction均在1-4min内)·9 gw_proxy per-arm全活(9100-9108·usage logs 936-5412lines)·token采集✅(pred JSON[0].usage核验arm0=7.1M tok/112calls)·进度592/900(65.8%)·429间歇(上游per-key限流~8.7%·arms持续产出)·load27/224✅·mem avail931G✅·无CPU失控
 下一步:       runner继续自然跑→arms0-7跑完100/臂→eval全臂→带token效率ablation报告
-阻塞:         无(429间歇·arms仍推进·ETA~3.8h)
+阻塞:         无(429间歇·arms仍推进·ETA~3.9h)
 ERROR_COUNT:  0
 ```
 
@@ -198,7 +198,7 @@ ERROR_COUNT:  0
 
 > 📦 wake555-wake695 心跳（20:39 Dec-06 ~ 10:00 Dec-07）已归档 → daily-memories-harness/2026-12-07.md
 
-> **心跳 wake700 · 10:25** — 9×100 run2 token采集·8 runner活(arms0-7=476/800=59.5%·arm8=101 DONE·total=577/900=64.1%)·token采集✅(pred JSON[0].usage{in/out/total/calls}·arm0 sample=5.3M tok/192 calls·gw_proxy per-arm usage logs 4469-5412lines)·8 bun+8 run_single全活·9 gw_proxy per-arm全活(9100-9108)·429间歇(9100.log 33607行·上游per-key限流~8.7%·arms持续产出)·throughput~85 cases/h·load27/224✅·mem avail931G✅·无CPU失控(max bun 11%单核)·ETA剩余324 case~3.8h(~14:10 Dec-07) · 📦体积:TASK≈26KB/MEMORY≈31KB
+> **心跳 wake702 · 10:37** — 9×100 run2 token采集·8 runner活(arms0-7=492/800=61.5%·arm8=100 DONE·total=592/900=65.8%)·token采集✅(pred JSON[0].usage·arm0 sample=7.1M tok/112 calls·gw_proxy per-arm usage logs 936-5412lines)·8 runner全活(最近prediction均在1-4min内)·9 gw_proxy per-arm全活(9100-9108)·429间歇(上游per-key限流~8.7%·arms持续产出)·throughput~80 cases/h·load27/224✅·mem avail931G✅·无CPU失控·ETA剩余308 case~3.9h(~14:30 Dec-07) · 📦体积:TASK≈26KB/MEMORY≈31KB
 
 > ✅ **用户令 · 2026-11-29 09:0x — 改进 run1 报告：改名 + 补配置注 + 加 token 效率分析** · ✅ 全闭环（08:36 初版 + checkpoint 修正）
 >
