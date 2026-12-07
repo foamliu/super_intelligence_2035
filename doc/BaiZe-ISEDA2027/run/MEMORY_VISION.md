@@ -1,7 +1,7 @@
 WAITING: 0
 
-> 🚀 wake#2806 2026-12-08 02:30 · **P4-aug SFT ep1训练中（step=6250=ep1·1247/5003·9.13s/step·ETA≈12-08 12:10）· 三进程全健在·无异常**：
-> **P4-aug SFT**：PID 1660674（Rl·150%CPU·etime 16h04m·0.3%MEM·GPU6=31%util/19.3GB）。ep0(5003步)已完成·ep1 step=1247/5003·avg10=0.0132·loss=0.0030。剩余≈3756步×9.13s≈9.52h→ETA≈2026-12-08 12:05。log最新确认=step6250（p4_watcher.log·02:29写入·正常节奏）。
+> 🚀 wake#2807 2026-12-08 02:35 · **P4-aug SFT ep1训练中（step=6250=ep1·1247/5003·9.13s/step·ETA≈12-08 12:10）· 三进程全健在·无异常**：
+> **P4-aug SFT**：PID 1660674（Rl·150%CPU·etime 16h09m·0.3%MEM·GPU6=32%util/19.3GB）。ep0(5003步)已完成·ep1 step=1247/5003·avg10=0.0132·loss=0.0030。剩余≈3756步×9.13s≈9.52h→ETA≈2026-12-08 12:05。log最新确认=step6250（p4_watcher.log·02:28写入·间隔~7.6min正常）。
 > **p4_aug_auto_launch**：PID 1656413（S·etime 16h06m·等SFT 2ep完→自动跑3-run eval on :30008）。
 > **watcher v2**：PID 1704317（Ss·etime 15h36m·等auto_launch完→P4 selective+P5）。正常等待。
 > 所有活跃令：① 方法论✅；② P0-P3✅全闭合；③ P4 selective 待重跑(watcher v2)；④ P4-aug SFT ep1 step=1247/5003(25%)；⑤ P5 待跑(watcher v2)。
@@ -37,4 +37,4 @@ WAITING: 0
 | 当前动作 | P4-aug SFT PID 1660674 (ep1 step=1247/5003·GPU6 31%util/19.3GB·CPU 150%·log p4_watcher.log step6250) · p4_aug_auto_launch PID 1656413 (等SFT 2ep完→自动eval) · watcher v2 PID 1704317 (等auto_launch完→P4 selective重跑+P5) |
 | 下一步 | SFT 2ep完成(ETA≈12-08 12:10)→p4_aug_auto_launch自动跑P4-aug eval→watcher v2跑P4 selective重跑+P5→分析+报告 |
 | 阻塞 | NFS load avg高（pretrain双机16卡·ETA≈12-25）· 远期：pretrain ckpt ETA≈2026-12-25 |
-| 更新 | **2026-12-08 (wake#2806)**：ep1 step=1247/5003(25%)·ETA≈12-08 12:05。三进程链全健在(PID 1660674 Rl·150%CPU·etime 16h04m·1656413 S·etime 16h06m·1704317 Ss·etime 15h36m+GPU6 31%/19.3GB)。log=p4_watcher.log·step6250·02:29写入·正常节奏。pipeline全自动(SFT 2ep→eval→P4sel→P5)。GPU7空闲。 |
+| 更新 | **2026-12-08 (wake#2807)**：ep1 step=1247/5003(25%)·ETA≈12-08 12:05。三进程链全健在(PID 1660674 Rl·150%CPU·etime 16h09m·1656413 S·etime 16h11m·1704317 Ss·etime 15h41m+GPU6 32%/19.3GB)。log=p4_watcher.log·step6250·02:28写入·间隔正常。pipeline全自动(SFT 2ep→eval→P4sel→P5)。GPU7空闲。 |
