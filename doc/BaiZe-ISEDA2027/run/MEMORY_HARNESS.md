@@ -45,7 +45,8 @@ ERROR_COUNT:  0
 - **research 日报 2026-12-08**: 无 harness 相关建议
 - **📦 体积**: TASK≈32KB / MEMORY≈12KB
 
-> 📦 wake808~834 心跳 (05:02~07:33, project key 429→401→403 演变, arm2 139→170, usage_log stopped, pgrep bug fix) → daily-memories-harness/2026-12-08.md
+> 📦 wake808~835 心跳 (05:02~07:33, project key 429→401→403 演变, arm2 139→170, usage_log stopped, pgrep bug fix) → daily-memories-harness/2026-12-08.md
+> 📦 wake836 07:46 心跳: both keys dead · personal 429 recovery ~09:48 · watcher PID 3280250 running · 974/1800 · no arms running · health OK
 
 ### 每轮唤醒必检
 
