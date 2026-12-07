@@ -18,7 +18,7 @@ WAITING: 1
 > **prolong 修复历程**：c5/c6 Stale NFS crash → .bin 完整但 .idx 缺失 → regen_idx.py 从 .bin 扫描 EOD 重建索引(~2min/chunk)。c2/c4 同样 crash → monitor 自动 regen_idx。c3 自然完成(.idx 正常写入)。8/8 chunks DONE → merge followup 自动 merge → prolong_text_document.bin(123.3GB)/.idx/.json/.done。
 > **D2 blend TSV**: `code/baize-llm/configs/blend_d2_template.tsv`（14 源 / prop=1.000 / token 数已回填）
 > **D2 gen_blend --verify: PASS**（2026-12-07 17:46 起，多轮复验；81/33 shard 全部解析通过，weight_sum=1.000000，source_tokens=3.07T）
-> **本轮动作（R2142, 23:08）**：唤醒复验 — ps 确认无分词进程(仅 pretrain 4 rank 在跑) · D2 6/6 源 .bin/.idx/.done 齐备(longalign 587M / nextlong 17G / mixcontext 35G / synth_retrieval 2.4G / wholebooks 69G / prolong 115G) · D2 gen_blend --verify PASS(81sh/weight_sum=1.000000/source_tokens=3.07T) · DECAY_D1D2_PLAN.md D2 token 数已回填(63.57B) · 无活跃异步任务。两条 2026-12-07 用户令均已交付完毕。
+> **本轮动作（R2143, 23:15）**：唤醒复验 — ps 无分词进程(仅 pretrain 在跑) · D2 6/6 源 .bin/.idx/.done 齐备(longalign 587M / nextlong 16G / mixcontext 35G / synth_retrieval 2.4G / wholebooks 69G / prolong 115G) · D2 gen_blend --verify 复跑 PASS(81sh/weight_sum=1.000000/source_tokens=3.07T) · DECAY_D1D2_PLAN.md D2=63.57B 已回填 · git 本线无未提交改动 · 无活跃异步任务。两条 2026-12-07 用户令均已交付完毕。
 > **下一步**：D1+D2 数据准备全部完成，无活跃任务。等 S2 训练完成(ETA~2027-01-02)后启动 Decay。CLAMP shim v2(0% 重叠) 待用户批准部署。设 WAITING: 1（等 S2 训练完成，真外部阻塞）。
 
 > ## 🔧 CLAMP shim v2 就绪（待用户批准部署）· S1/S2 重叠定稿 4.1850%
@@ -42,9 +42,9 @@ WAITING: 1
 ```
 PHASE:        ✅ D1+D2 数据准备全部完成 · 6/6 D2 源 DONE · 8/8 D1 源 DONE · gen_blend --verify PASS · DECAY_D1D2_PLAN.md 已回填 · 等 S2 完成(ETA~2027-01-02)后启动 Decay
 已完成:       D2 6/6 源分词 · prolong 8/8 chunks merged(30.83B tok) · c5/c6 .idx 从 .bin 重建 · D2 blend TSV(14源/prop=1.000) · D2 gen_blend --verify PASS · D1 8/8 DONE · D1 gen_blend --verify PASS · DECAY_D1D2_PLAN.md D2 token 数已回填(63.57B)
-当前动作:     R2142 23:08：唤醒复验 — ps 确认无分词进程(仅 pretrain) + D2 6/6 源 .bin/.idx/.done 齐备 + D2 gen_blend --verify PASS(81sh/1.000000/3.07T) + DECAY_D1D2_PLAN.md 已回填(63.57B)。无活跃异步任务。两条 2026-12-07 用户令均已交付。
-下一步:       无（D1+D2 数据准备全部完成）。等 S2 训练完成(ETA~2027-01-02)后启动 Decay 训练。CLAMP shim v2(0% 重叠) 未部署；S1/S2 重叠已定稿 4.1850%。
-阻塞:         无
+当前动作:     R2143 23:15：唤醒复验 — ps 无分词进程(仅 pretrain 在跑) + D2 6/6 源 .bin/.idx/.done 齐备(prolong 115G/wholebooks 69G/nextlong 16G/mixcontext 35G/synth_retrieval 2.4G/longalign 587M) + D2 gen_blend --verify 复跑 PASS(81sh/weight_sum=1.000000/source_tokens=3.07T) + DECAY_D1D2_PLAN.md D2=63.57B 已回填。git status 本线无未提交改动。无活跃异步任务。两条 2026-12-07 用户令均已交付。
+下一步:       无（D1+D2 数据准备全部完成）。等 S2 训练完成(ETA~2027-01-02)后启动 Decay 训练。CLAMP shim v2(0% 重叠) 待用户批准部署；S1/S2 重叠已定稿 4.1850%。
+阻塞:         真外部阻塞：等 pretrain S2 训练完成(ETA~2027-01-02)才能启动 Decay，data 线无独立可推进任务
 ERROR_COUNT:  0
 ```
 
