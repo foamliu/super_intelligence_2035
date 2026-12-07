@@ -5189,3 +5189,36 @@ NEW r2184: P1 LIVE-UPGRADE 第 45 轮 · 1 case 升 L2.live (forge 空 forge_fix
 **结论**: r2182 "TrimMarginSpec NA" 经本轮独立 fresh-eyes 推翻——.lis 是 invented 格式而非 real HSPICE 输出, 真 HSPICE 重产 .lis 格式完全不同 → format-robustness tooth. 60-case 待升名单经本轮第 10 轮 fresh-eyes(25 候选 9 lens), 仅 TrimMarginSpec 可升(已闭合 57→58). gap 4 须用户令(四选一, 第五次独立确认): ①扩 Lite 集 ②解除造题暂停 ③他 shard 补 4 缺口 ④接受 58 收口. P0 forge 空 / P2 通病 B/D/E 全闭环 / 造题暂停. .75 hfhds201 HSPICE V-2023.12-SP1-1 e2e GREEN. 📦 体积: MEMORY 未显著增长.
 LIVE-UPGRADE: B Lite-L2.live=58/62 · 剩 4 (r2184 TrimMarginSpec 升 L2.live hspice-lis-format-oracle — 推翻 r2182 "TrimMarginSpec diagnostic-JSON 无 oracle" 结论: .lis 是 INVENTED format 非 real HSPICE, 真 HSPICE 重产 .lis 格式完全不同(delay_eq_XX=val+SI vs delay_eqN gap valN) → format-robustness tooth; r2183 fresh-eyes 7 候选全 NA; r2182 fresh-eyes 审 ~20 候选全 NA 但 TrimMarginSpec 误判; r2181 VsimFinesimAdapt; r2180 WvDiff; r2179 WvTrtf). r2184 核心发现: r2182 将 TrimMarginSpec 归入 "diagnostic-JSON 无 oracle" 是**事实性误判** — .lis 是手搓 INVENTED 格式(.measurements table + explicit gap column + n suffix)非 real HSPICE .lis(.measure result lines delay_eq_XX=val+SI suffix+targ/trig). 真 HSPICE V-2023.12-SP1-1@.75 跑自包含 4-tap delay-chain deck(level-1 MOS+DELAYBUF+.measure tran delay_eq_00/01/10/11+.tran)→ real .lis, 候选 fixture-only parser(delay_eq\d+\s+\d+\s+[01]+\s+val n)不匹配 real 格式(delay_eq_[01]+ = val SI)→ empty delays → FAIL. gap 4 须用户令(扩 Lite 集 / 解除造题暂停 / 他 shard 补 / 接受 58 收口). .75 工具实测: hspice/finesim/tclsh/perl/matrixrun 可用, sentaurus/verdi/fsdb 不可用.
 
+
+-> r2183 full text moved to ARCHIVE_OPERATOR_DESIGNFLOW_B.md (r2188 size治理; r2183 round 44 0-case static-audit, Tr0FoldedAsciiParse NA later overturned by r2185, closed/superseded).
+
+NEW r2183: P1 LIVE-UPGRADE 第 44 轮 · 0 case 改动 (forge 空 forge_fix_queue_B.tsv 仅表头 / 造题暂停). 本轮换**两条新 lens** 对 60-case 待升名单做 fresh-eyes, 选 r2182 显式 NA 名单**未单列**的 7 候选审:
+- **lens-1 = real-HSPICE-output-format oracle** (候选 parse EDA 输出文件, static 用手搓 stand-in — 真 HSPICE 重产该格式是否多一层 tooth?): **Tr0FoldedAsciiParse** (新审, r2177/r2182 均未单列): deliverable=tr0_parse.py 解析 HSPICE folded-ASCII .tr0. 审 tr0_A.tr0 实物: 手搓文件**已忠实重现全部 6 gotcha** (G3 marker `$&%#`+bogus `-9.992007E-204` / G4 form-feed `^L` 分页 / G2 数据跨多行 / G5 time 末列 / G1 行尾 strip / G6 变量名跨行). static 15 cond a-q 逐 gotcha 独立验 (cond i 验无 bogus 值 / cond j 验无 form-feed / cond f 验 time 首列+正确 t_min/t_max / cond l 验每行 9 字段无错位 / cond k spot-check 值 / cond sa 验源码含 field-width/marker/formfeed/reorder 逻辑) + cond o anti-hardcode B-only literal + cond q 空输入必 FAIL. 手搓 B 已 exercise 全 6 gotcha → 真 HSPICE .tr0 只是同格式另一实例, 零增量 tooth. NA.
+- **lens-2 = real-EDA-execution oracle for script/wrapper/.il-producing 候选** (候选产 script/wrapper/.il, static 只结构验, 真 EDA 工具/解释器实跑是否多一层 tooth?): 审 6 候选 (r2177 已审 NA, 本轮独立复核确认):
+  - **SimSavedCornerComplete**: 纯文本 PVT corner 补全 (group lines + 找缺 corner + 输出补全行), 无 EDA 工具独立判 '哪个 corner 缺'. NA.
+  - **BankLogicCellMapAnalyze**: 纯前缀分类 cell 名 + 推断信号 role, 无 EDA 工具独立分类. NA.
+  - **ReadsigAddrTbl**: static check 已**独立重实现** gold_B.csv 提取 (judge 自己算期望地址表) = 已是独立 oracle; HSPICE 不报告 'fnReadSigGrpSel10 选中地址表'. NA.
+  - **RsCalcAutoVia**: 产 Virtuoso SKILL .il 生成器; static 已真跑 Python 生成器 on B 验 .il 结构; .il 实跑需 Virtuoso+真 layout/PDK (.75 无 Virtuoso) → 环境性失败=假阴性. NA.
+  - **BridgeServerFix**: static 已**真跑** Python bridge (subprocess + TCP connect + ip_port.json, cond h-k) = 已 L2-adjacent; 唯一未测是 SKILL .il 需 Virtuoso (.75 无). 非 EDA 工具 tooth. NA.
+  - **Mt0Reorg**: .mt0.csv 表重组器; static cond g 已 re-parse 原始数据验 tpd=(tpr+tpf)/2; HSPICE 不重组表. NA.
+**结论**: r2182 'gap 5 须用户令' 经本轮两条新 lens + 7 候选 fresh-eyes (1 新审 Tr0FoldedAsciiParse + 6 复核 r2177) 第四次独立确认. 60-case 待升名单已 9 轮 fresh-eyes 跨 5 lens 穷尽, 仅 r2172/r2173/r2169/r2179/r2180/r2181 6 case 可升(已闭合 52->57). gap 5 须用户令(四选一, 第四次独立确认): ①扩 Lite 集(82 non-Lite B L2.live 直接 swap-in 替等量 static Lite case) ②解除造题暂停造新 L2.live case ③他 shard 补 5 缺口 ④接受 57 收口. P0 forge 空 / P2 通病 B/D/E 全闭环 / 造题暂停. 本轮纯静态审计 NA 无需 .75 实跑. 📦 体积: MEMORY 42KB→归档 r2176/r2175 全文搬 ARCHIVE 后 ~38KB.
+
+-> r2182 full text moved to ARCHIVE_OPERATOR_DESIGNFLOW_B.md (r2188 size治理; r2182 round 43 0-case static-audit, NA conclusions overturned by r2184/r2185/r2187/r2188, closed/superseded).
+
+NEW r2182: P1 LIVE-UPGRADE 第 43 轮 · 0 case 改动 (forge 空 forge_fix_queue_B.tsv 仅表头 / 造题暂停). 本轮对任务卡 60-case 待升名单做 fresh-eyes 审计, 重点查两类 lens: (1) "candidate produces EDA-executable artifact" (deck/script 候选, 真工具实跑验结构); (2) "independent diagnostic oracle" (SUT 诊断 + EDA 工具独立确认同缺陷). 审 ~20 候选, 全 NA:
+- **TranStimSync**: deliverable=tran_sync.py 改 si.inp 的 .tran stop. static cond(i) 要求 diff 恰好 1 行(.tran 行)+canonical form, cond(g/h) 验 stop/start 值 → 过 static 必产合法 FineSim deck (si.inp 本身真 trace 合法, 仅改 stop 数值), live 零 tooth. NA.
+- **DelvtoNetlistShift**: deliverable=delvto_shift.py 加/换 _delvto=. static cond(j) out_lines==exp_lines 精确行级等于内嵌参考算法 → 候选必产参考网表, HSPICE 行为同参考, live 零 tooth. NA.
+- **DspfSubcktComment**: deliverable=comment_subckt.py 注释 2 行(.SUBCKT/.ENDS). static 验恰好 2 行改+行号+`*` 注释符 → `*` 是合法 HSPICE 注释, 注释 2 行不能破坏解析, live 零 tooth. NA.
+- **StackedMOSOpAnalysis**: 输入 op_data_A.json 是合成 JSON (region 字段预填), 无真 netlist/deck 可跑; reframe 成"跑 sim" 违背 trace 意图(用户已有 op 数据问如何解读). NA.
+- **FineSimMetricCornerDiag**: 诊断"无 .alter 只跑 TT". 需跑 SRAM bitcell PEX sim 但 netlist 未随附件 ship, 无法跑; 且 SUT 交付=诊断 JSON 非可跑 deck. NA.
+- **GaaFetDeckAugment**: deliverable=Sentaurus AC_des.cmd. .75 无 sdevice/svisual; 且附件仅 ship .cmd 无 device mesh/structure 文件, sdevice 无法跑. NA.
+- **FinesimMatrixrunAgent/FinesimLaunchAgent**: deliverable=CLI 建 matrixrun 命令串. .75 有 matrixrun (/apps/cad/bin/matrixrun→cxmt_runMatrixSim.pl) 但**lenient**: 对 `matrixrun --BOGUS_FLAG` 亦 exit 0 静默无输出, Getopt::Long 不拒未知 flag → 非 command-validation oracle; --no-dry-run 实跑需真 project/stim/netlist 环境, dummy 路径下环境性失败(非命令结构失败)=假阴性. NA.
+- **FsdbPulseFilter/FsdbScopeSignalLocate**: 需 verdi/fsdb, .75 不可用. NA.
+- **diagnostic-JSON 家族** (RonMonoDiag/SiOutDiag/DeckConsistencyCheck/CovMissBinExtract/Ddr6RptCmdExtract/DQSEHFlagNoEffectDiag/SpfNtsvMissingDiag/NoStimulusVecDiag/MBistTopAnalyze/BridgeCfgDiag/ModelLibVerDiff/TrimMarginSpec/ActLdoR5ReportGen/HspiceSweepWatchRender/ShBisecCrossSolve/SimBenchTableProduce/SimRuntimeRank/SimDirDepAuditGen/HierFlattenCSV/VlibXtolCmp/SiInpTokenRm): 交付=Python 文本/日志/网表解析器→诊断 JSON/report, 无可用 EDA 工具独立确认这些解析诊断(HSPICE 不报告"单调性违例/trim margin/模型版本 diff/子模块 role/桥接 IP 错配"等). NA.
+**.75 工具实测** (session default_liveupg-b-r2182, hfhds201): hspice/hspice64/finesim ✓ (/apps/synopsys/SRB/...), tclsh ✓ (/apps/cdsmgr/.../tclsh), perl ✓ (/usr/bin/perl), matrixrun ✓ 但 lenient, sdevice/svisual ✗, verdi/fsdb ✗.
+**结论**: r2181 "剩 5 gap" 经本轮 fresh-eyes 60-case 名单审计再次确认——候选池已穷尽, 待升名单内无可造 live tooth 的 case. gap 5 须用户令: ①扩 Lite 集(swap-in non-Lite B L2.live=82 条) ②解除造题暂停造新 L2.live case ③他 shard 补 5 缺口 ④接受 57 收口. P0 forge 空 / P2 通病 B/D/E 全闭环 / 造题暂停. 本轮纯静态审计 NA + .75 工具可用性探测, 无 case 改动无需 .75 sim 实跑. 📦 体积: MEMORY 未显著增长.
+
+-> r2181 全文搬 ARCHIVE_OPERATOR_DESIGNFLOW_B.md (r2183 体积治理归档; r2181 第 42 轮 VsimFinesimAdapt-001 升 L2.live dead-code-liveness-oracle, Lite-B 56->57, 已闭合; 要点见 MEMORY 心跳 LIVE-UPGRADE 行).
+
+-> r2180 全文搬 ARCHIVE_OPERATOR_DESIGNFLOW_B.md (r2183 体积治理归档; r2180 第 41 轮 WvDiffManifestProduce-001 升 L2.live stub-augmented-tclsh-execution-oracle, Lite-B 55->56, 已闭合; 要点见 MEMORY 心跳 LIVE-UPGRADE 行).
+
