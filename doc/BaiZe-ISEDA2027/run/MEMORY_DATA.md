@@ -2,7 +2,7 @@
 
 WAITING: 1
 
-> ## 🔧 D2 分词进度（2026-12-07 10:33）· prolong 分词中(.29 PID 1594282 alive 55min, .bin=5.48GB growing, nice=19/ionice=idle ✅, rate~98MB/min)·5/6 DONE · D1 8/8 DONE + gen_blend PASS
+> ## 🔧 D2 分词进度（2026-12-07 10:40）· prolong 分词中(.29 PID 1594282 alive 61min, .bin=6.35GB growing, nice=19/ionice=idle ✅, rate~93MB/min 实测)·5/6 DONE · D1 8/8 DONE + gen_blend PASS
 >
 > **D2 长文档分词状态**：
 > | 源 | tokens | 状态 |
@@ -12,11 +12,11 @@ WAITING: 1
 > | mixcontext | 9.19B | ✅ DONE |
 > | synth_retrieval | 636.2M | ✅ DONE |
 > | wholebooks | 18.44B | ✅ DONE（.bin 69G/.idx 3.9M/.json/.done 齐备，2026-12-07 09:37 确认） |
-> | **prolong** | ~29.3B (est, ~109GB .bin) | ⏳ 分词中（.29 PID 1594282 alive 55min, .bin=5.48GB growing, rate~98MB/min 实测, nice=19/ionice=idle ✅, ETA~17.6h → ~04:10 Dec 8） |
+> | **prolong** | ~27.3B (est, ~109GB .bin) | ⏳ 分词中（.29 PID 1594282 alive 61min, .bin=6.35GB growing, rate~93MB/min 实测(30s采样), nice=19/ionice=idle ✅, ETA~18.3h → ~04:55 Dec 8） |
 >
-> **本轮动作（R2011, 10:33）**：① 巡检 prolong 进程存活（PID 1594282 alive 55min, nice=19, ionice=idle, .bin=5.48GB growing, rate~98MB/min 实测）；② 确认 wholebooks DONE（.bin 73.8GB/.idx 4.0MB/.done/.json 齐备）；③ D2 blend TSV (blend_d2_template.tsv) 11 源 prop=1.000 正确；④ D2 gen_blend --verify FAIL（仅 prolong .idx 缺失，其余 10 源全 PASS，预期行为）；⑤ pretrain 运行正常（.12 master.log, iter 406k+, step avg10=7.74s <8.0s 阈值 ✅, 单步峰值 8.14s 但 avg10 正常）；⑥ .29 load avg 28.06（pretrain workers+prolong, 正常）；⑦ .12 load avg 29.69（pretrain workers, 正常）；⑧ 内存 .12 Avail=698GB/.29 Avail=888GB（正常）。
+> **本轮动作（R2012, 10:40）**：① 巡检 prolong 进程存活（.29 PID 1594282 alive 61min, nice=19, ionice=idle, .bin=6.35GB growing, rate~93MB/min 实测 30s 采样）；② 确认 wholebooks DONE（.bin 73.8GB/.idx 4.0MB/.done/.json 齐备）；③ D2 blend TSV (blend_d2_template.tsv) 11 源 prop=1.000 正确，D1 retention+short PT 源（agent2609/opencode/openmath/numinamath/en_v1_4）.bin/.idx/.json 齐备；④ D2 gen_blend --verify FAIL（仅 prolong .idx 缺失，其余 10 源全 PASS，预期行为）；⑤ pretrain 运行正常（.12 /tmp/baize_s1_baize2b_master.log, step 7.61-7.83s <8.0s 阈值 ✅）；⑥ .29 load avg 26.26（pretrain workers+prolong, 正常）；⑦ .12 load avg 27.47（pretrain workers, 正常）；⑧ 内存 .12 Avail=724GB/.29 Avail 充足（正常）。
 > **阻塞**：prolong 分词完成前 D2 gen_blend --verify 无法 PASS（.idx 缺失，预期行为）。下次唤醒检查 prolong .idx/.json 是否产出 → 补 .done → gen_blend --verify PASS → MEMORY 收尾「D2 6/6 DONE + 总 token 量」→ 更新 DECAY_D1D2_PLAN.md D2 token 量。
-> **pretrain 影响**：step avg10=7.74s（<8.0s 阈值 ✅），分词无影响。
+> **pretrain 影响**：step 7.61-7.83s（<8.0s 阈值 ✅），分词无影响。
 
 > ## 🔧 修复方案就绪（2026-12-07 09:28）· CLAMP shim v2 可实现 0% 重叠 · 待用户批准部署
 >
