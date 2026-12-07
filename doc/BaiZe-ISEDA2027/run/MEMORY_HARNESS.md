@@ -2,46 +2,45 @@
 
 WAITING: 0
 
-## 🔴 9×100 run2 · arm2 RUNNING（token 62% < 80% ✅） · wake738 16:22 · 上班时段 1 臂串行 · nightmode watcher 已重启
+## 🔴 9×100 run2 · arm2 RUNNING（token 53% < 80% ✅） · wake739 16:29 · 上班时段 1 臂串行 · watchers alive
 
-### Token 预算（16:21 实测 · 5h rolling window · personal key）
+### Token 预算（16:29 实测 · 5h rolling window · personal key port9106→arm6.jsonl）
 
 | 项 | 值 |
 |:--|:--|
 | 预算 | 100M tok / 5h 滚动窗口（个人 key 11_） |
-| 5h 已用 | **62.5M (62%)** ✅ < 80% |
-| 明细 | arm6.jsonl(port9106)=62.5M（含 arm2 当前会话）· 其余臂 0M（idle） |
-| ⚠️ usage log 命名 | port 9106 的 GW_USAGE_LOG=arm6.jsonl，arm2 使用 port 9106 ⇒ arm2 的 API 调用写入 arm6.jsonl。最近 API 调用 16:20:46（arm2 活跃✅） |
+| 5h 已用 | **53.0M (53%)** ✅ < 80%（旧高用量条目已滚出窗口，较 wake738 的 62% 下降） |
+| 最近 API 调用 | 16:20:46（arm2·8.5min 前，case astropy-7166 执行中，bun 3.2% CPU 活跃，非卡死） |
 
-### 9×100 run2 进度（16:22 · wake738 · prediction 文件实测）
+### 9×100 run2 进度（16:29 · wake739 · prediction 文件实测）
 
-| arm | done/100 | pending | non_empty | last_pred_mtime | 最近 API 调用 | 状态 |
-|:--|:--|:--|:--|:--|:--|:--|
-| 0 | 69 | 31 | 33 | 11:04 | — | ⏸ idle |
-| 1 | 81 | 19 | 42 | 11:05 | — | ⏸ idle |
-| **2** | **86** | **14** | **52** | **16:17** | **16:20:46** | 🟢 **RUNNING** PID=3749515（astropy__astropy-14995 · bun→9106 ESTAB · CPU 0%） |
-| 3 | 77 | 23 | 43 | 11:06 | — | ⏸ idle |
-| 4 | 80 | 20 | 45 | 11:06 | — | ⏸ idle |
-| 5 | 71 | 29 | 36 | 11:06 | — | ⏸ idle |
-| 6 | 100 | 0 | — | 12:28 | — | ✅ DONE |
-| 7 | 75 | 25 | 40 | 11:05 | — | ⏸ idle |
-| 8 | 100 | 0 | — | — | — | ✅ DONE |
+| arm | done/100 | pending | last_pred_mtime | 状态 |
+|:--|:--|:--|:--|:--|
+| 0 | 69 | 31 | 11:04 | ⏸ idle |
+| 1 | 81 | 19 | 11:05 | ⏸ idle |
+| **2** | **87** | **13** | **16:27** | 🟢 **RUNNING** PID=3749515（astropy__astropy-7166 · bun 3.2% CPU / 221MB RSS · 活跃） |
+| 3 | 77 | 23 | 11:06 | ⏸ idle |
+| 4 | 80 | 20 | 11:06 | ⏸ idle |
+| 5 | 71 | 29 | 11:06 | ⏸ idle |
+| 6 | 101 | 0 | 12:28 | ✅ DONE |
+| 7 | 75 | 25 | 11:05 | ⏸ idle |
+| 8 | 101 | 0 | 08:09 | ✅ DONE |
 
-- **total pending = 161 cases** · **429 = 0** · sha256=a88158d2…09c01ec
-- **5min 滑动窗口**：arm2 最近 API=16:20:46（2min 前）✅ 活跃；其余臂 idle（预期）
-- **串行顺序**：arm2(14) → arm1(19) → arm4(20) → arm3(23) → arm7(25) → arm5(29) → arm0(31)
-- **系统健康**：bun agent 0% CPU / 299MB RSS ✅ · 无 >8000% CPU · 无 >50GB RSS
-- **ETA（实时吞吐）**：16:22→18:30 (~2h) 1 臂 ~10 cases · 18:30 后 7 臂 ~161 cases/5h → 剩余 ~151 cases ≈ 4.5h → **~23:00 跑完**
+- **total pending = 160 cases** · **429 = 0**（arm6.log 无 429）· sha256=a88158d2…09c01ec
+- **5min 滑动窗口**：arm2 最近 API=16:20:46（>5min，但 last_pred 16:27=2min 前刚完成一 case，当前 case 7166 在工具执行中，bun 持续 3.2% CPU → 非卡死）；其余臂 idle（预期）
+- **串行顺序**：arm2(13) → arm1(19) → arm4(20) → arm3(23) → arm7(25) → arm5(29) → arm0(31)
+- **系统健康**：load 25.85/224 ✅ · mem avail 850G ✅ · 无 >8000% CPU · 无 >50GB RSS
+- **watchers**：nightmode PID=1196425 (etime 05:52) alive · chain PID=3329648 (etime 35:35) alive
+- **gw_proxy**：9106(personal,UP 403=alive) · 9107/9108(personal,UP) · 9100-9105 DOWN（白天停项目级，18:30 由 nightmode 启动）
+- **ETA（实时吞吐）**：16:29→18:30 (~2h) 1 臂 ~10 cases → arm2 剩 13 ≈ 18:30 前后完成 · 18:30 后 7 臂 ~160 cases/5h → 剩余 ~150 cases ≈ 4.5h → **~23:00 跑完**
 
-### wake738 本轮动作（16:22）
+### wake739 本轮动作（16:29）
 
-- **arm2 确认活跃**：PID 3749515 etime~23min · 子进程 bun(770531) ESTAB→9106 · 最近 API 16:20:46（2min 前）· 处理 astropy__astropy-14995 · 86/100 done（+1 since wake737）
-- **gw_proxy health ✅**：8 ports 200 (9100-9107)，全部 personal key 11_ / token upstream
-- **nightmode watcher 重启**：旧 watcher PID 1682698 已死 · 新建 `/tmp/nightmode_watcher.sh` PID=1196425 alive（每 2min 查时钟，18:30 触发 `night_mode_switch.sh start`）
-- **chain watcher 确认存活**：PID 3329648 etime~29min alive（每 2min 查 port 9106 有无 arm 运行，arm2 完成后自动续启下一 pending 臂）
-- **API canary ✅**：curl POST 9106 → HTTP 200 / 7s（personal key 不 429）
-- **429 检测**：无 429 ✅
-- **下一步**：① arm2 完成后 chain watcher 自动续启 arm1(19)；② 18:30 nightmode watcher 自动启动 7 臂（项目级 key 6 臂 + 个人 key 1 臂）；③ 每 wake 查 arm2 活跃 + token 预算 + 两个 watcher 存活
+- **arm2 确认活跃**：PID 3749515 etime 27:50 · run_single PID 1492888 · bun PID 1493222 3.2% CPU / 221MB RSS · 处理 astropy__astropy-7166 · 87/100 done（+1 since wake738）
+- **token 53% ✅**：5h 窗口 53.0M/100M，较 wake738 下降（旧条目滚出），无超限风险
+- **429 检测**：arm6.log 无 429 ✅
+- **watchers 存活**：nightmode(1196425)+chain(3329648) 均 alive
+- **下一步**：① arm2 完成后 chain 自动续启 arm1；② 18:30 nightmode 自动启 7 臂；③ 每 wake 查 arm2 活跃+token+watchers
 ### 🔜 夜间 7 臂切换（18:30 自动执行）
 
 **脚本** `run/harness/night_mode_switch.sh`（已验证 status ✅）：
@@ -204,11 +203,11 @@ HTTP 429 time=93.5s               （5 次 retry 全失败后返回 429）
 - **金标清单 sha256**：`a88158d237824dfbd2fb780eabefe0fdc4c2a29862eb9fa38872b2a3e09c01ec`
 
 ```
-PHASE:        9×100 run2 · arm2 PAUSED(token 86.8%) · 7 arms waiting · arm6+8 DONE · watcher alive(PID 3812249) · 162 pending
-已完成:       9×100 run1全done+报告; 分母bug修复; 429排查; 金标100清单; run2 token采集; 12-07切key+429消除+降并发1臂; 空patch复验(0 infra-retry); night_mode_switch.sh创建; watcher(PID 3812249)每2min查预算
-当前动作:     15:08 wake730 — token 86.8M/100M(86.8%>80%暂停) · arm2 last_success 14:02 · 全臂5min=0success(暂停非卡死) · load31/224✅ · mem812G✅ · pretrain RUNNING✅ · watcher alive(log每2min输出) · 8 gw_proxy全UP(personal key 11_) · night_mode_switch.sh status✅
-下一步:       ~16:03 budget<80%→watcher自动启动arm2(15 pending) · arm2完成后下轮唤醒启动arm1(19) · 18:30 night_mode_switch.sh start(6项目级+1个人=7臂) · 夜间162 cases·ETA今晚跑完
-阻塞:         无(token预算自然恢复·watcher自动续跑·pretrain不受影响)
+PHASE:        9×100 run2 · arm2 RUNNING(87/100) · 上班1臂串行 · token 53% · 0×429 · watchers alive · 160 pending
+已完成:       9×100 run1全done+报告; 分母bug修复; 429排查; 金标100清单; run2 token采集; 12-07切key+429消除+降并发1臂; 空patch复验(0 infra-retry); night_mode_switch.sh+chain watcher+nightmode watcher
+当前动作:     16:29 wake739 — arm2 87/100(+1) PID3749515活跃(astropy-7166·bun3.2%CPU) · token 53.0M/100M(53%<80%✅) · 0×429 · nightmode(1196425)+chain(3329648)alive · gw_proxy 9106 UP(personal) · load25.85/224✅·mem850G✅
+下一步:       arm2完成后chain自动续启arm1(19) · 18:30 nightmode启动7臂(项目级6+个人1) · 夜间160 cases·ETA~23:00跑完 · 次日09:30 nightmode stop回1臂
+阻塞:         无
 ERROR_COUNT:  0
 ```
 
