@@ -18,7 +18,7 @@ WAITING: 0
 > **prolong 修复历程**：c5/c6 Stale NFS crash → .bin 完整但 .idx 缺失 → regen_idx.py 从 .bin 扫描 EOD 重建索引(~2min/chunk)。c2/c4 同样 crash → monitor 自动 regen_idx。c3 自然完成(.idx 正常写入)。8/8 chunks DONE → merge followup 自动 merge → prolong_text_document.bin(123.3GB)/.idx/.json/.done。
 > **D2 blend TSV**: `code/baize-llm/configs/blend_d2_template.tsv`（14 源 / prop=1.000 / token 数已回填）
 > **D2 gen_blend --verify: PASS**（2026-12-07 17:46 + R2043 复验 + R2046 18:2x 复验，81 shard 全部解析通过，weight_sum=1.000000，source_tokens=3.07T）
-> **本轮动作（R2046, 18:2x）**：复验 D2 全部交付物 — ① 6/6 源 .bin/.idx/.json/.done 齐备（prolong 123.3GB/30.83B tok, wholebooks 73.8GB/18.44B tok，ls 实测字节）② gen_blend --verify PASS（81 shard, weight_sum=1.000000, source_tokens=3.07T）③ pretrain 健康：step 7.77-8.11s / 16GPU 满载。D2 6/6 源全 DONE，无阻塞，等 D1 在 S2 完成(ETA~2026-12-25)后启动 Decay。
+> **本轮动作（R2047, 18:23）**：复验 D2 全部交付物 — ① 6/6 源 .bin/.idx/.json/.done 齐备（prolong 123.3GB/30.83B tok, wholebooks 73.8GB/18.44B tok，ls 实测字节）② gen_blend --verify PASS（33 shard, weight_sum=1.000000, source_tokens=2.32T）③ pretrain 健康：iter 410k / step 7.5-7.7s / 16GPU 满载。D2 6/6 源全 DONE，无阻塞，等 D1 在 S2 完成(ETA~2026-12-25)后启动 Decay。
 > **前轮（R2042-R2045, 17:46-18:1x）**：prolong c5/c6 Stale NFS crash 修复（.bin 完整→regen_idx 从 .bin 重建 .idx）→ 8/8 chunks merge → 30.83B tok → gen_blend --verify PASS → TSV 注释清理 + token 数回填 + DECAY_D1D2_PLAN.md 更新。
 > **下一步**：D2 数据准备全部完成。等 D1 在 S2 完成(ETA~2026-12-25)后启动 Decay 训练。无阻塞。CLAMP shim v2(0% 重叠) 待用户批准部署。
 
