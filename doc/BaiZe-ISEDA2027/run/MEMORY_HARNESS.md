@@ -2,47 +2,47 @@
 
 WAITING: 0
 
-## 🔴 9×100 run2 · 5 arms RUNNING（all alive · 5min sliding window ≥1 success each） · wake759 20:10 · arm1/2/6/8 DONE · total pending=104 · ETA~4.5h（→~00:45）
+## 🔴 9×100 run2 · 5 arms RUNNING（all alive · 5min sliding window ≥1 success each） · wake760 20:19 · arm1/2/6/8 DONE · total pending=101 · ETA~5h（→~01:15）
 
-### Token 预算（20:09 实测 · 5h rolling window · usage JSONL 求和）
+### Token 预算（20:19 实测 · 5h rolling window · usage JSONL 求和）
 
 | key | 5h 已用 | 预算 | 占比 | 429 |
 |:--|:--|:--|:--|:--|
-| project（02_·ports 9100-9105） | 82.2M | 500M | **16.4%** ✅ | 轻度间歇（2-9/300 tail lines，retry 后 200） |
-| personal（11_·port 9106） | 46.4M | 100M | **46.4%** ✅ | 0 |
+| project（02_·ports 9100-9105） | 86.9M | 500M | **17.4%** ✅ | 无（夜间无 429） |
+| personal（11_·port 9106） | 49.9M | 100M | **49.9%** ✅ | 0 |
 
-### 9×100 run2 进度（20:10 · wake759 · prediction 文件实测 + 5.5min 滑动窗口 usage JSONL）
+### 9×100 run2 进度（20:19 · wake760 · prediction 文件实测 + 5.5min 滑动窗口 usage JSONL）
 
-| arm | done/100 | pending | 状态 | port | key | last success req | 5.5min 成功 reqs |
-|:--|:--|:--|:--|:--|:--|:--|:--|
-| 0 | 75 | 25 | 🟢 RUNNING | 9106 | personal | 20:08:30 | 27 ✅ |
-| 1 | 101 | 0 | ✅ DONE | — | — | — | — |
-| 2 | 101 | 0 | ✅ DONE | — | — | — | — |
-| 3 | 80 | 20 | 🟢 RUNNING | 9102 | project | 20:08:30 | 53 ✅ |
-| 4 | 83 | 17 | 🟢 RUNNING | 9101 | project | 20:08:29 | 36 ✅ |
-| 5 | 75 | 25 | 🟢 RUNNING | 9104 | project | 20:07:14 | 4 ⚠️slow（case near 1800s timeout，将自动翻篇） |
-| 6 | 101 | 0 | ✅ DONE | — | — | — | — |
-| 7 | 79 | 21 | 🟢 RUNNING | 9103⚠️ | project | 20:08:29 | 61 ✅ |
-| 8 | 101 | 0 | ✅ DONE | — | — | — | — |
+| arm | done/100 | pending | 状态 | port | usage_log | key | last success req | 5.5min 成功 reqs |
+|:--|:--|:--|:--|:--|:--|:--|:--|:--|
+| 0 | 77 | 23 | 🟢 RUNNING | 9106 | usage_arm6.jsonl | personal | 20:18:49 | 36 ✅ |
+| 1 | 101 | 0 | ✅ DONE | — | — | — | — | — |
+| 2 | 101 | 0 | ✅ DONE | — | — | — | — | — |
+| 3 | 80 | 20 | 🟢 RUNNING | 9102 | usage_arm3.jsonl | project | 20:14:53 | 16 ✅ |
+| 4 | 83 | 17 | 🟢 RUNNING | 9101 | usage_arm1.jsonl | project | 20:15:50 | 4 ✅(hard case) |
+| 5 | 76 | 24 | 🟢 RUNNING | 9104 | usage_arm5.jsonl | project | 20:15:05 | 5 ✅ |
+| 6 | 101 | 0 | ✅ DONE | — | — | — | — | — |
+| 7 | 79 | 21 | 🟢 RUNNING | 9103 | usage_arm4.jsonl | project | 20:14:06 | 1 ⚠️(astropy-14598 wall=17min,timeout=30min) |
+| 8 | 101 | 0 | ✅ DONE | — | — | — | — | — |
 
-- **total done=796 / pending=104** · sha256(ablation_set_100)=a88158d2…09c01ec
-- **5min 滑动窗口判定**：5 臂全部 ≥1 成功请求 ⇒ **无卡死**（区分「间歇慢」vs「卡死」）。arm5 最少（4 reqs，case wall=29min 逼近 1800s timeout，属难题非 429 死锁）
-- **429 状态**：project ports 9100-9104 轻度间歇 429（tail 300 行内 2-9 条 retry，retry 1-5/5 后 200）；port 9105 idle（无 runner）；personal port 9106 = 0 429。**夜间非阻塞**
-- **⚠️ arm7 port 归因 bug 仍在**：arm7 实际在 port 9103（usage 记入 usage_arm4.jsonl），arm4 在 port 9101（usage_arm1.jsonl）。**预测功能正常，仅 token 归因错位** → 报告阶段按 port 时间线重映射，不中断在跑 case
-- **ETA（实测吞吐）**：wake758(20:02,done=793)→wake759(20:10,done=796) = 3 cases/8min ≈ **22.5 cases/h** → 104/22.5 ≈ **~4.6h → ~00:50**（arm5 timeout 翻篇后会回升；如实报偏保守值，不报「3.5h」）
-- **CPU/内存自检**：load 24.14/224 ✅ · mem avail 852G ✅ · 本线进程 RSS<800MB · %cpu<11% · 无失控（满足 10-30/11-02 内存+CPU 硬判据）
+- **total done=799 / pending=101** · sha256(ablation_set_100)=a88158d2…09c01ec
+- **5min 滑动窗口判定**：5 臂全部 ≥1 成功请求 ⇒ **无卡死**。arm7 最少（1 req，astropy-14598 已跑 17min/30min timeout，属难题非死锁）
+- **port→usage_log 映射（wake760 实测确认）**：port9106→usage_arm6, port9102→usage_arm3, port9101→usage_arm1, port9104→usage_arm5, port9103→usage_arm4。**gw_proxy 的 GW_USAGE_LOG 文件名与 arm 编号不一致**（是 proxy 启动时按 port 顺序命名），报告阶段按 port 时间线重映射
+- **429 状态**：夜间无 429。project ports + personal port 均无 429
+- **ETA（实测吞吐）**：wake759(20:10,done=796)→wake760(20:19,done=799) = 3 cases/9min ≈ **20 cases/h** → 101/20 ≈ **~5h → ~01:15**（部分臂在难题上，吞吐偏低；如实报）
+- **CPU/内存自检**：load 25.42/224 ✅ · mem avail 852G ✅ · 本线进程 RSS<800MB · %cpu<11% · 无失控（满足 10-30/11-02 内存+CPU 硬判据）
 - **infra 失败（待全 done 后 retry）**：arm3 astropy-14369 timeout · arm7 两 1800s timeout · arm5 一 quota-blocked · **retry 规则**：仅 rc≠0/429/timeout/git-checkout；空 patch + rc=0 = 能力，不 retry
 
-### wake759 本轮动作（20:10）· 常规健康巡检
+### wake760 本轮动作（20:19）· 常规健康巡检
 
 **5min 滑动窗口核验（用户令 12-07 要求）：**
-1. 逐臂查 gw_proxy usage JSONL 最近 5.5min 成功请求数 → 5 臂全部 ≥1（27/36/53/61/4），**无卡死**，不触发「≥4 臂 0 成功→降并发」
-2. token 预算 5h rolling：personal 46.4% ✅ · project 16.4% ✅（均 <80%，不提前停）
-3. 429：project 轻度间歇非阻塞 · personal 0 · 夜间（20:10 属下班窗口）按令保持 7 臂配置（实际仅 5 臂有 pending，2 port idle 正常）
-4. 系统资源：load 24/224、mem avail 852G、无 RSS/CPU 失控 → 满足 10-30+11-02 硬判据
-5. **不干预在跑 case**：arm7 port bug 与 arm5 near-timeout 均不 kill（避免浪费已花 token + 中断进度）
+1. 逐臂查 gw_proxy usage JSONL（ts_epoch 字段）最近 5.5min 成功请求数 → 5 臂全部 ≥1（36/16/4/5/1），**无卡死**，不触发「≥4 臂 0 成功→降并发」
+2. token 预算 5h rolling：personal 49.9% ✅ · project 17.4% ✅（均 <80%，不提前停）
+3. 429：夜间无 429 · 下班窗口（18:30~09:30）保持 7 臂配置（实际 5 臂有 pending，2 port idle 正常）
+4. 系统资源：load 25/224、mem avail 852G、无 RSS/CPU 失控 → 满足 10-30+11-02 硬判据
+5. **不干预在跑 case**：arm7 在 astropy-14598（17min/30min），arm4 在 astropy-14369（hard case），均不 kill
 
-**下一步**：① 继续监控 5 臂（下轮 wake 再查 5min 窗口）；② arm5 timeout 翻篇后确认恢复吞吐；③ 5 臂全 done 后→retry infra 失败 case（仅 infra）→出 run2 报告（含 token 采集 + arm7 port 重映射归因）
+**下一步**：① 继续监控 5 臂（下轮 wake 再查 5min 窗口）；② arm7 astropy-14598 timeout 翻篇后确认恢复吞吐；③ 5 臂全 done 后→retry infra 失败 case（仅 infra）→出 run2 报告（含 token 采集 + port 重映射归因）
 
 ### 每轮唤醒必检
 
