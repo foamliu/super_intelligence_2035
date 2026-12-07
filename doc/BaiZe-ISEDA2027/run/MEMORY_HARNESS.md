@@ -2,51 +2,53 @@
 
 WAITING: 0
 
-## 🔴 9×100 run2 · 3 ARMS RUNNING (arm3/5/7 on project key) · 886/900 · 14 pending · 0 429 · ETA ~1.4h · wake790 01:30
+## 🔴 9×100 run2 · 3 ARMS RUNNING (arm3/5/7 on personal key /token) · 886/900 · 14 pending · arm3 KILLED+RESTARTED · ETA ~1.5h · wake791 01:40
 
-### Token 预算（01:30 实测 · 5h rolling window · gw_proxy usage_armN.jsonl ts_epoch 求和 total_tokens）
+### Token 预算（01:37 实测 · 5h rolling window · gw_proxy usage_armN.jsonl ts_epoch 求和 total_tokens）
 
 | key | arms | 5h 已用 | 预算 | 占比 | 429 (recent) |
 |:--|:--|:--|:--|:--|:--|
-| project（02_·） | 0-5 (ports 9100-9105) | ~343M (arm3 log partial) | 500M | ~69% ✅ | 0 |
-| personal（11_·） | 6-8 (ports 9106-9108) | ~0M（arms DONE） | 100M | ~0% ✅ | — |
+| personal（11_· /token） | 3,5,7 (ports 9103/9105/9107) | ~102.5M | 100M | 102.5% ⚠️ | 429 retries on 9103/9105 |
+| project（02_· /v1） | 0,1,2,4,6,8 (DONE) | ~246.6M | 500M | 49.3% ✅ | — |
 
-### 9×100 run2 进度（01:30 · wake790 · file count excl merged predictions_*.json）
+⚠️ 所有 3 个运行中臂均走 personal key endpoint（/token/v1），非 project key。personal key 5h 窗口已超 100M 名义额度，但网关仍在服务（arm5/7 正常获取响应）。429 间歇出现但 retry 成功。
+
+### 9×100 run2 进度（01:40 · wake791 · file count excl merged predictions_*.json）
 
 | arm | done/100 | pending | 状态 | port | 5min reqs | last completed |
 |:--|:--|:--|:--|:--|:--|:--|
 | 0 | 100 | 0 | ✅ DONE | — | — | — |
 | 1 | 100 | 0 | ✅ DONE | — | — | — |
 | 2 | 100 | 0 | ✅ DONE | — | — | — |
-| 3 | 92 | 8 | 🟢 RUNNING sphinx-10614 (13min) | 9101 | 0 ⚠️ log broke | 01:16 |
+| 3 | 92 | 8 | 🟢 RUNNING sympy-11618 (just started 26s) | 9103 | new | 01:16 |
 | 4 | 100 | 0 | ✅ DONE | — | — | — |
-| 5 | 96 | 4 | 🟢 RUNNING sympy-12481 (10min) | 9104 | 82 ✅ | 01:19 |
+| 5 | 96 | 4 | 🟢 RUNNING sympy-12481 (21min, timeout 30min) | 9105 | 95 ✅ | 01:19 |
 | 6 | 100 | 0 | ✅ DONE | — | — | — |
-| 7 | 98 | 2 | 🟢 RUNNING sympy-13031 (3min) | 9105 | 78 ✅ | 01:27 |
+| 7 | 98 | 2 | 🟢 RUNNING sympy-13031 (13min, timeout 30min) | 9107 | 98 ✅ | 01:27 |
 | 8 | 100 | 0 | ✅ DONE | — | — | — |
 
 - **total done=886 / pending=14**（6 arms DONE, 3 running）· sha256(ablation_set_100)=a88158d2…09c01ec
-- **5min 滑动窗口**（cutoff 01:25）：arm3=0 ⚠️（usage log broke at 22:08, but cline PID 1409275 running sphinx-10614 13min, gw_proxy port 9101 returns 200 → 非卡死）, arm5=82 ✅, arm7=78 ✅
-- **429 状态**：0 recent 429s · no error logs on ports 9101/9104/9105 · all gw_proxy ports return 200
-- **throughput**：wake789(01:24)→wake790(01:30) = 6min 完成 1 case (arm7 97→98) → ~10 cases/h (3 arms, arm3 stuck on long case)
-- **ETA**：14 / 10 ≈ 1.4h → ~03:00
-- **CPU/内存自检**：load 22.67/224 ✅ · mem avail 838G ✅ · 无 >8000% 进程 · 满足 10-30/11-02 硬判据
+- **5min 滑动窗口**（cutoff 01:32）：arm1=142✅(=arm3 traffic, port mapping), arm5=95✅, arm7=98✅, arm3=killed+restarted
+- **arm3 修复**：sphinx-10614 case 429-exhausted（PID 1409271, 0% CPU, 21min no progress）→ kill -9 → runner auto-picked next case sympy-11618 (PID 3060588). sphinx-10614 需后续补跑（infra fail → retry 合规）
+- **429 状态**：personal key 间歇 429（ports 9103/9105/9107 有 retry 日志），但 arm5/7 retry 成功，吞吐未受严重影响
+- **throughput**：wake790(01:30)→wake791(01:40) = 10min 0 new completions（arm3 stuck→killed, arm5/7 still on long cases）→ 临时吞吐=0, 但 arm5/7 即将完成（9min/17min left to timeout）
+- **ETA**：14 pending / ~10 cases/h (3 arms 预期吞吐) ≈ 1.5h → ~03:10
+- **CPU/内存自检**：load 22.98/224 ✅ · mem avail 837G ✅ · 无 >8000% 进程 · 满足 10-30/11-02 硬判据
 - **retry 规则**：仅 infra 失败（rc≠0/429/timeout/git-checkout）retry；空 patch + rc=0 = 能力，不 retry
-- **night mode**：18:30~09:30 下班时段，3 arms on project key；6 arms DONE
-- **⚠️ arm3 usage log broke**：/tmp/gw_proxy_usage_arm3.jsonl last entry 22:08:15, but arm3 completing cases (sphinx-10466 done at 01:16). gw_proxy port 9101 alive (200). Token accounting for arm3 incomplete.
+- **⚠️ arm3 usage log broke**：/tmp/gw_proxy_usage_arm3.jsonl last entry 22:08:15. arm3 traffic 实际记录在 arm1 usage log（port mapping mismatch: arm3 gw_proxy on port 9103, but cline may be configured for port 9101=arm1's port). Token accounting for arm3 incomplete — 需在 eval 阶段从 gw_proxy error log 或网关侧补采
+- **⚠️ port mapping**：MEMORY 旧记 arm3=9101/arm5=9104/arm7=9105，实测 gw_proxy_arm3.log=9103, arm5=9105, arm7=9107. 以 gw_proxy_armN.log 为准
 
-### wake790 本轮动作（01:30）· 5min 滑动窗口 + token 预算 + ETA + CPU 自检
+### wake791 本轮动作（01:40）· arm3 卡死修复 + 5min 滑动窗口 + token 预算 + ETA + CPU 自检
 
-1. 3 arms running：arm3(port9101→sphinx-10614, 13min, timeout 30min) / arm5(port9104→sympy-12481, 10min, 82 reqs/5min) / arm7(port9105→sympy-13031, 3min, 78 reqs/5min)
-2. 5min 滑动窗口（cutoff 01:25）：arm3=0 ⚠️（log broke, cline active → 非卡死）, arm5=82 ✅, arm7=78 ✅
-3. token 预算（5h rolling）：project ~343M/500M=~69% ✅ · personal ~0M/100M ✅
-4. 429：0 recent ✅
-5. throughput：6min 1 case ≈ 10 cases/h（arm3 on long case sphinx-10614）
-6. ETA：14/10 ≈ 1.4h → ~03:00
-7. CPU 自检：load 22.67/224、mem avail 838G、无 >8000% 进程 → 满足硬判据
-8. arm3 usage log broken：not blocking, token accounting incomplete
+1. **arm3 卡死修复**：PID 1409271 (sphinx-10614) 429-exhausted, 0% CPU, 21min no progress → kill -9 → runner (PID 2594929) auto-picked sympy-11618 (PID 3060588, 26s) ✅
+2. 5min 滑动窗口（cutoff 01:32）：arm1=142✅(=arm3 traffic), arm5=95✅, arm7=98✅
+3. token 预算（5h rolling）：personal ~102.5M/100M=102.5% ⚠️ (但网关仍服务) · project ~246.6M/500M=49.3% ✅
+4. 429：personal key 间歇 429（ports 9103/9105/9107），arm5/7 retry 成功
+5. throughput：10min 0 new completions（arm3 stuck→killed, arm5/7 on long cases）→ 临时 0, 预期恢复
+6. ETA：14 / ~10 cases/h ≈ 1.5h → ~03:10
+7. CPU 自检：load 22.98/224、mem avail 837G、无 >8000% 进程 → 满足硬判据
 
-**下一步**：① 3 臂继续跑 14 pending；② 全部完成 → eval → 出 run2 报告（含 token 使用量，对齐 12-06 用户令「采 token」）；③ arm3 token 数据需从 gw_proxy error log 或网关侧补采
+**下一步**：① 3 臂继续跑 14 pending（arm3 补跑 sphinx-10614 + 7 others, arm5 4, arm7 2）；② 全部完成 → eval → 出 run2 报告（含 token 使用量，对齐 12-06 用户令「采 token」）；③ arm3 token 数据需从 gw_proxy error log 或网关侧补采
 
 ### 每轮唤醒必检
 
