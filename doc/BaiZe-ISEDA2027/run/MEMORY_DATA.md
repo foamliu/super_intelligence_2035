@@ -18,7 +18,7 @@ WAITING: 0
 > **prolong 修复历程**：c5/c6 Stale NFS crash → .bin 完整但 .idx 缺失 → regen_idx.py 从 .bin 扫描 EOD 重建索引(~2min/chunk)。c2/c4 同样 crash → monitor 自动 regen_idx。c3 自然完成(.idx 正常写入)。8/8 chunks DONE → merge followup 自动 merge → prolong_text_document.bin(123.3GB)/.idx/.json/.done。
 > **D2 blend TSV**: `code/baize-llm/configs/blend_d2_template.tsv`（14 源 / prop=1.000 / token 数已回填）
 > **D2 gen_blend --verify: PASS**（2026-12-07 17:46 + R2043 复验 + R2046 18:2x 复验，81 shard 全部解析通过，weight_sum=1.000000，source_tokens=3.07T）
-> **本轮动作（R2054, 19:08）**：git pull 同步 ops 口径定稿(a1196a7: ETA→2027-01-02 / 重叠定稿4.1850%) · 复验 D1+D2 交付物完好(prolong/wholebooks .bin/.idx/.json/.done 齐) · pretrain iter 410k / step 7.65-7.82s avg~7.7s(<8.0s✅) / GPU 91-100% · 训练健康无阻塞。
+> **本轮动作（R2055, 19:14）**：git pull(e82d209ab7 fast-forward designflow) · 复验 D2 prolong 交付物完好(prolong_text_document.bin=123.3GB/.idx=1.16MB/.json/.done 齐 Dec7 17:45; wholebooks .bin=73.8GB/.idx=4MB/.json/.done 齐 Dec6 13:25) · blend_d2_template.tsv 存在(4211B) · pretrain iter 410k / ckpt=410000 saved / step 7.65-8.02s avg~7.75s(<8.0s✅) / 0 OOM/0 NaN / GPU util ~940 TFLOP/s(97-100%) · 训练健康无阻塞。c5/c6 Stale file handle 早已修复(regen_idx 从 .bin 重建 .idx)，D2 6/6 DONE + gen_blend --verify PASS。
 > **前轮（R2042-R2051, 17:46-18:57）**：prolong c5/c6 Stale NFS crash 修复（.bin 完整→regen_idx 从 .bin 重建 .idx）→ 8/8 chunks merge → 30.83B tok → gen_blend --verify PASS → TSV 注释清理 + token 数回填 + DECAY_D1D2_PLAN.md 更新。
 > **下一步**：D1+D2 数据准备全部完成。等 D1 在 S2 完成(ETA~2027-01-02)后启动 Decay 训练。无阻塞。CLAMP shim v2(0% 重叠) 待用户批准部署。
 
@@ -117,8 +117,8 @@ WAITING: 0
 ```
 PHASE:        ✅ D1+D2 数据准备全部完成 · 6/6 D2 源 DONE · 8/8 D1 源 DONE · gen_blend --verify PASS · DECAY_D1D2_PLAN.md 已回填 · 等 S2 完成(ETA~2027-01-02)后启动 Decay
 已完成:       D2 6/6 源分词(longalign/nextlong/mixcontext/synth_retrieval/wholebooks/prolong) · prolong 8/8 chunks merged(30.83B tok) · c5/c6 .idx 从 .bin 重建(regen_idx.py) · D2 blend TSV(14源/prop=1.000) · D2 gen_blend --verify PASS(81 shard, weight_sum=1.000000) · D1 8/8 源 DONE · D1 gen_blend --verify PASS · DECAY_D1D2_PLAN.md D2 token 数已回填(63.57B)
-当前动作:     R2054 19:08：git pull(ops 口径定稿 a1196a7 已同步) · 复验 D1+D2 交付物完好(prolong/wholebooks .bin/.idx/.json/.done 齐) · pretrain iter 410k / step 7.65-7.82s avg~7.7s(<8.0s✅) / GPU 91-100% · 训练健康
-下一步:       无（D1+D2 数据准备全部完成，用户令 prolong c5/c6 + D2 收尾已交付）。等 S2 训练完成(ETA~2027-01-02)后启动 Decay 训练。CLAMP shim v2(0% 重叠) 未部署；S1/S2 重叠已定稿 4.1850%。
+当前动作:     R2055 19:14：git pull(e82d209 designflow) · 复验 D2 prolong/wholebooks 交付物完好(.bin/.idx/.json/.done 齐) · blend_d2_template.tsv 存在 · pretrain iter 410k / ckpt=410000 / step 7.65-8.02s avg~7.75s(<8.0s✅) / 0 OOM/0 NaN / GPU 97-100% / 训练健康
+下一步:       无（D1+D2 数据准备全部完成，prolong c5/c6 + D2 收尾已交付）。等 S2 训练完成(ETA~2027-01-02)后启动 Decay 训练。CLAMP shim v2(0% 重叠) 未部署；S1/S2 重叠已定稿 4.1850%。
 阻塞:         无
 ERROR_COUNT:  0
 ```
