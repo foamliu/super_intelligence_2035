@@ -1,14 +1,12 @@
 WAITING: 0
 
-> 🚀 wake#2196 2026-12-07 08:36 · **NFS 仍 jam·watcher 已延期至7天·P5 stats bug 已修·全部脚本就绪**：
-> NFS 状态：`import torch` 90s timeout（load avg=171·pretrain 双机16卡饱和·ETA≈12-25）。**infra 失败（铁律2）·非能力结论**。
-> watcher PID 1470245 健在（ppid=1·MAX_WAIT=604800s=7天·到期≈12-14 08:35）·最近 poll 08:36 仍 jam·下次 ~08:42。
-> **本轮完成**：① 验证 P5 stats bug 修复（stage3_p5_code.py lines 251-268·py_compile 通过）；② 旧 watcher(1363410, MAX_WAIT=4h, ~10:46到期) 已 kill；③ 重启 watcher MAX_WAIT=7天（pretrain 持续数周·4h 不够）；④ 确认 P4/P4-aug/P5 auto-launch 脚本全部就绪。
-> **P5 预注册（不变）**：臂A=P0 71.94%±11.32% vs 臂B=P5(code-augmented)·同adapter/bench/check·McNemar p<0.05 且 Δ>0⇒P5胜·cheat=0。
-> 所有活跃令状态：① 方法论报告✅；② 三阶段 P0-P3✅全闭合；③ P4(selective+aug)+P5(code) blocked by NFS·watcher自动触发。
-> **下轮计划**：检查 watcher 日志→NFS恢复则P4+P5自动跑→有summary则分析+更新报告。
-> **research 日报 12-07**：EviPilot(arXiv:2612.05163)「固定图像+code harness组合视觉工具+证据回看+可验证奖励agentic RL」与P5 code-augmented思路吻合·仅作输入参考。
-> **GPU6=free(0MiB)·GPU7=非本线·:30001/30003 DOWN**。**WAITING: 0**。
+> 🚀 wake#2197 2026-12-07 08:41 · **NFS 仍 jam·watcher 健在·无GPU可做·心跳更新**：
+> NFS 状态：`import torch` 15s timeout（load avg=176·pretrain 双机16卡饱和·ETA≈12-25）。**infra 失败（铁律2）**。
+> watcher PID 1470245 健在（ppid=1·MAX_WAIT=7天·最近 poll 08:36 仍 jam·下次 ~08:42）。
+> git pull 被 posttrain 未提交 MEMORY 阻塞（别线文件·不碰）。
+> **research 日报 12-07 vision 建议**：① EviPilot(2612.05163)「固定图像+code harness+证据回看+可验证奖励RL」=P5 code-augmented 已实现·仅作参考；② Route-then-Refine(2612.03260)「先冻结backbone路由再适配」多任务思路·待NFS恢复后评估。
+> 所有活跃令状态：① 方法论报告✅；② 三阶段 P0-P3✅全闭合；③ P4+P5 blocked by NFS·watcher自动触发。
+> **GPU6=free(0MiB)·:30001/30003 DOWN**。**WAITING: 0**。
 
 > 📦 wake#2194~#2183（2026-12-07 04:46~07:47·NFS jam polling·P4 blocked·gen_augmented bug修复·P3闭合）已降级至 `daily-memories-vision/2026-12-07.md`。
 > **关键摘要**：P3=65.83%±0%·Δ=−6.11pp p=0.034 负结果照写。P0 retrain完成(10006 steps·loss=0.0078)。gen_augmented.py bug修复(原始PNG已恢复)。P4-aug数据5003条就绪。P4-selective脚本+预注册就绪。
@@ -35,4 +33,4 @@ WAITING: 0
 | 当前动作 | NFS jam 阻塞 GPU 实验 · watcher PID 1470245 (MAX_WAIT=7d) 自动轮询 · P5 stats bug 已修 |
 | 下一步 | NFS 缓解 → watcher 自动跑 ① P4 selective eval → ② P4-aug SFT+eval → ③ P5 code-aug eval → 分析+更新报告 |
 | 阻塞 | NFS jam（load avg=171·pretrain 双机16卡饱和·ETA≈12-25）· 远期：pretrain ckpt ETA≈2026-12-25 |
-| 更新 | **2026-12-07 (wake#2196)**：watcher MAX_WAIT 4h→7d · P5 stats bug 验证通过 · NFS 仍 jam · WAITING=0。 |
+| 更新 | **2026-12-07 (wake#2197)**：NFS 仍 jam·watcher 健在·无 GPU 可做·心跳更新。 |
