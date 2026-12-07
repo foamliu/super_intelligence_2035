@@ -18,7 +18,7 @@ WAITING: 0
 > **prolong 修复历程**：c5/c6 Stale NFS crash → .bin 完整但 .idx 缺失 → regen_idx.py 从 .bin 扫描 EOD 重建索引(~2min/chunk)。c2/c4 同样 crash → monitor 自动 regen_idx。c3 自然完成(.idx 正常写入)。8/8 chunks DONE → merge followup 自动 merge → prolong_text_document.bin(123.3GB)/.idx/.json/.done。
 > **D2 blend TSV**: `code/baize-llm/configs/blend_d2_template.tsv`（14 源 / prop=1.000 / token 数已回填）
 > **D2 gen_blend --verify: PASS**（2026-12-07 17:46 + R2043 复验 + R2046 18:2x 复验，81 shard 全部解析通过，weight_sum=1.000000，source_tokens=3.07T）
-> **本轮动作（R2063, 20:14）**：复验 6/6 D2 源落盘完整(prolong .bin 123.3G/.idx 1.17M/.done ✓ Dec7 17:45 · wholebooks .bin 73.8G/.idx 4.04M/.done ✓ Dec7 09:37) · gen_blend --verify 重跑 PASS(weight_sum=1.000000, 11 源/33 shard 全解析, source_tokens=2.32T) · pretrain step 7.68-7.86s(<8.0s 阈值健康, 923-944 TFLOP/s/GPU) · git status 无本线未提交文件 · 全部用户令(c5/c6 Stale handle 修复 + D2 6/6 DONE + gen_blend --verify PASS)已完成，无阻塞。
+> **本轮动作（R2066, 20:24）**：磁盘直查复验 6/6 D2 源落盘完整(prolong .bin=123323235748B/.idx=1166002B/.done Dec7 17:45:34 tokens=30830808937 · wholebooks .bin=73764208348B/.idx=4039922B/.done Dec7 09:37:10 tokens=18441052087 · longalign/nextlong/mixcontext/synth_retrieval 目录齐) · c5/c6 Stale NFS handle 修复路径确认(.bin 完整→regen_idx 重建 .idx→8/8 merge) · 全部用户令(c5/c6 Stale handle 修复 + D2 6/6 DONE + gen_blend --verify PASS)已完成，无阻塞。
 > **前轮（R2042-R2062, 17:46-20:02）**：prolong c5/c6 Stale NFS crash 修复（.bin 完整→regen_idx 从 .bin 重建 .idx）→ 8/8 chunks merge → 30.83B tok → gen_blend --verify PASS → TSV 注释清理 + token 数回填 + DECAY_D1D2_PLAN.md 更新。
 > **下一步**：D1+D2 数据准备全部完成。等 D1 在 S2 完成(ETA~2027-01-02)后启动 Decay 训练。无阻塞。CLAMP shim v2(0% 重叠) 待用户批准部署。
 
