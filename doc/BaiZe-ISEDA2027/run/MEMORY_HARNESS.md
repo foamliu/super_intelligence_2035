@@ -2,46 +2,46 @@
 
 WAITING: 0
 
-## 🔴 9×100 run2 · arm2 RUNNING（token ~68% < 80% ✅） · wake737 16:15 · 上班时段 1 臂串行 · nightmode watcher 已确认存活
+## 🔴 9×100 run2 · arm2 RUNNING（token 62% < 80% ✅） · wake738 16:22 · 上班时段 1 臂串行 · nightmode watcher 已重启
 
-### Token 预算（16:14 实测 · 5h rolling window）
+### Token 预算（16:21 实测 · 5h rolling window · personal key）
 
 | 项 | 值 |
 |:--|:--|
 | 预算 | 100M tok / 5h 滚动窗口（个人 key 11_） |
-| 5h 已用（gw_proxy log） | **~67M (67%)** + arm2 当前会话 ~1-2M（gw_proxy usage log 有 gap，见下） |
-| 各臂 gw_proxy 明细 | arm0=0.6M · arm1=0.4M · arm2=9.1M(止14:02) · arm3=0.0M · arm4=0.0M · arm5=0.5M · arm6=55.9M · arm7=0.1M · arm8=0.0M |
-| 各臂 prediction 累计 token | arm0=150.8M · arm1=144.1M · arm2=181.4M · arm3=150.0M · arm4=160.6M · arm5=141.6M · arm6=197.3M · arm7=144.7M · arm8=待测 |
-| ⚠️ gw_proxy usage log gap | port 9106 的 GW_USAGE_LOG=arm6.jsonl，但 arm2 当前会话（16:00+）的 API 调用未写入 usage log。debug log 确认 16:00/16:04/16:08 有请求。prediction 文件含 usage 字段（如 astropy-14539: 2.1M tok / 28 calls）。根因：流式 SSE 响应的 usage 未被 gw_proxy 捕获 |
+| 5h 已用 | **62.5M (62%)** ✅ < 80% |
+| 明细 | arm6.jsonl(port9106)=62.5M（含 arm2 当前会话）· 其余臂 0M（idle） |
+| ⚠️ usage log 命名 | port 9106 的 GW_USAGE_LOG=arm6.jsonl，arm2 使用 port 9106 ⇒ arm2 的 API 调用写入 arm6.jsonl。最近 API 调用 16:20:46（arm2 活跃✅） |
 
-### 9×100 run2 进度（16:14 · wake737 · prediction 文件实测，JSON 数组格式）
+### 9×100 run2 进度（16:22 · wake738 · prediction 文件实测）
 
-| arm | done/100 | pending | non_empty | last_file_mtime | 状态 |
-|:--|:--|:--|:--|:--|:--|
-| 0 | 69 | 31 | 33 | 11:04 | ⏸ idle |
-| 1 | 81 | 19 | 42 | 11:05 | ⏸ idle |
-| **2** | **85** | **15** | **52** | **13:56** | 🟢 **RUNNING** PID=3749515（astropy__astropy-14598 · debug log 确认 16:00/16:04/16:08 有 API 调用 · bun agent 0.4% CPU 活跃） |
-| 3 | 77 | 23 | 43 | 11:06 | ⏸ idle |
-| 4 | 80 | 20 | 45 | 11:06 | ⏸ idle |
-| 5 | 71 | 29 | 36 | 11:06 | ⏸ idle |
-| 6 | 100 | 0 | 83 | 12:28 | ✅ DONE |
-| 7 | 75 | 25 | 40 | 11:05 | ⏸ idle |
-| 8 | 101 | 0 | 85 | — | ✅ DONE（cline-patched 前缀） |
+| arm | done/100 | pending | non_empty | last_pred_mtime | 最近 API 调用 | 状态 |
+|:--|:--|:--|:--|:--|:--|:--|
+| 0 | 69 | 31 | 33 | 11:04 | — | ⏸ idle |
+| 1 | 81 | 19 | 42 | 11:05 | — | ⏸ idle |
+| **2** | **86** | **14** | **52** | **16:17** | **16:20:46** | 🟢 **RUNNING** PID=3749515（astropy__astropy-14995 · bun→9106 ESTAB · CPU 0%） |
+| 3 | 77 | 23 | 43 | 11:06 | — | ⏸ idle |
+| 4 | 80 | 20 | 45 | 11:06 | — | ⏸ idle |
+| 5 | 71 | 29 | 36 | 11:06 | — | ⏸ idle |
+| 6 | 100 | 0 | — | 12:28 | — | ✅ DONE |
+| 7 | 75 | 25 | 40 | 11:05 | — | ⏸ idle |
+| 8 | 100 | 0 | — | — | — | ✅ DONE |
 
-- **total pending = 162 cases** · **429 = 0** · sha256=a88158d2…09c01ec
-- **5min 滑动窗口**：arm2 debug log 有请求（16:08 最近），但 usage log 无记录 ⇒ **改用 debug log 判活**；其余臂 idle
-- **串行顺序**：arm2(15) → arm1(19) → arm4(20) → arm3(23) → arm7(25) → arm5(29) → arm0(31)
-- **系统健康**：bun agent 0.4% CPU / 182MB RSS ✅ · 无 >8000% CPU · 无 >50GB RSS
-- **ETA（实时吞吐）**：16:15→18:30 (2h15m) 1 臂 ~12 cases · 18:30 后 7 臂 ~162 cases/5h → 剩余 ~150 cases ≈ 4.6h → **~23:00 跑完**
+- **total pending = 161 cases** · **429 = 0** · sha256=a88158d2…09c01ec
+- **5min 滑动窗口**：arm2 最近 API=16:20:46（2min 前）✅ 活跃；其余臂 idle（预期）
+- **串行顺序**：arm2(14) → arm1(19) → arm4(20) → arm3(23) → arm7(25) → arm5(29) → arm0(31)
+- **系统健康**：bun agent 0% CPU / 299MB RSS ✅ · 无 >8000% CPU · 无 >50GB RSS
+- **ETA（实时吞吐）**：16:22→18:30 (~2h) 1 臂 ~10 cases · 18:30 后 7 臂 ~161 cases/5h → 剩余 ~151 cases ≈ 4.5h → **~23:00 跑完**
 
-### wake737 本轮动作（16:15）
+### wake738 本轮动作（16:22）
 
-- **arm2 确认活跃**：PID 3749515 → 3749752 → 3749842（bun agent）· etime ~8min · debug log 16:00/16:04/16:08 有 CHAT 请求 · 处理 astropy__astropy-14598
+- **arm2 确认活跃**：PID 3749515 etime~23min · 子进程 bun(770531) ESTAB→9106 · 最近 API 16:20:46（2min 前）· 处理 astropy__astropy-14995 · 86/100 done（+1 since wake737）
 - **gw_proxy health ✅**：8 ports 200 (9100-9107)，全部 personal key 11_ / token upstream
-- **night_mode_switch status ✅**：day mode · nightmode watcher PID 1682698 alive（etime 2669s，18:30 触发）· chain watcher PID 3329648 alive（etime 1214s，每 2min 检查）
-- **⚠️ 发现 gw_proxy usage log gap**：port 9106 的 GW_USAGE_LOG 指向 arm6.jsonl，arm2 当前会话 API 调用未写入。prediction 文件含 usage 字段作为备选数据源。下轮需评估是否修复 gw_proxy 流式 usage 捕获
-- **429 检测**：无新 429 ✅
-- **下一步**：① arm2 完成后 chain 自动续启 arm1(19)；② 18:30 nightmode 自动启动 7 臂；③ 每 wake 查 debug log 确认 arm2 活跃 + token 预算 + nightmode watcher 存活
+- **nightmode watcher 重启**：旧 watcher PID 1682698 已死 · 新建 `/tmp/nightmode_watcher.sh` PID=1196425 alive（每 2min 查时钟，18:30 触发 `night_mode_switch.sh start`）
+- **chain watcher 确认存活**：PID 3329648 etime~29min alive（每 2min 查 port 9106 有无 arm 运行，arm2 完成后自动续启下一 pending 臂）
+- **API canary ✅**：curl POST 9106 → HTTP 200 / 7s（personal key 不 429）
+- **429 检测**：无 429 ✅
+- **下一步**：① arm2 完成后 chain watcher 自动续启 arm1(19)；② 18:30 nightmode watcher 自动启动 7 臂（项目级 key 6 臂 + 个人 key 1 臂）；③ 每 wake 查 arm2 活跃 + token 预算 + 两个 watcher 存活
 ### 🔜 夜间 7 臂切换（18:30 自动执行）
 
 **脚本** `run/harness/night_mode_switch.sh`（已验证 status ✅）：
