@@ -1,6 +1,6 @@
-WAITING: 0 — **🟢 训练长跑健康(iter~409300/700k·step avg~7.8s·0NaN/0OOM·16GPU(.12)·ckpt=408000(13:49)·410k ETA~18:10) · L1+L2 autoqueue alive(PID3110126/3208789·polling300s·L1已评380k/390k/400k) · S1/S2重叠.npy实测已闭合(4.1850%) · 两令:L2=等410k autoqueue就绪·overlap=已闭合(#5300) · 下轮查410k是否落盘**
+WAITING: 0 — **🟢 训练长跑健康(iter~409490/700k·step avg~7.70s·0NaN/0OOM·16GPU(.12 8×100%/.29 8×97-100%)·ckpt=408000·410k ETA~18:06) · L1+L2 autoqueue alive(PID3110126/3208789·polling300s·L1已评380k/390k/400k·L2等hf_iter_410000) · S1/S2重叠.npy实测已闭合(4.1850%) · 两令:L2=等410k autoqueue就绪·overlap=已闭合(#5300) · 下轮查410k是否落盘**
 
-> 📋 **#7400 心跳（16:40）· ✅ 全线正常·等待410k ckpt(ETA~18:10·~1.5h) · 训练存活(torchrun node_rank=0 MASTER_ADDR=10.239.2.12+8workers(.12)+8workers(.29)·05:10起·~11.5h)·step last5=7.93/7.75/7.70/7.74/7.90s(avg~7.80s·稳定·~930TFLOP/s)·0NaN/0OOM·16GPU(.12 8×79-100%/75GB)·ckpt=408000(13:49)·iter≈408000+1300≈409300 · L1 autoqueue(PID3110126·alive·etime2h28m·已评380k=58.38%/390k=60.62%/400k=60.50%) · L2 autoqueue(PID3208789·alive·etime2h27m·polling300s·等hf_iter_410000·6脚本_direct.py已验·limit=100·CPU-only·nice19·sglang-env) · pre-eval step avg5=7.80s(基线·验L2未拖训练) · 410k ETA≈(410000-409300)×7.8≈5460s≈91min≈18:11 · 12-07两令状态:L2@410k=autoqueue就绪等ckpt·overlap.npy=已闭合(#5300·4.1850%) · git fetch+merge=up-to-date · 无异常·无动作需做·下轮继续查410k是否落盘→L1+L2 autoqueue自动eval**
+> 📋 **#7560 心跳（17:00）· ✅ 全线正常·等待410k ckpt(ETA~18:06·~66min) · 训练存活(torchrun node_rank=0 MASTER_ADDR=10.239.2.12+8workers(.12)+8workers(.29)·05:10起·~11.8h)·step last10=7.81/7.65/7.58/7.73/7.65/7.78/7.95/7.51/7.71/7.62s(avg~7.70s·稳定·~935TFLOP/s)·0NaN/0OOM·16GPU(.12 8×100%/75GB·.29 8×97-100%/75GB)·ckpt=408000(13:49)·iter≈409490 · L1 autoqueue(PID3110126·alive·etime2h50m·已评380k=58.38%/390k=60.62%/400k=60.50%) · L2 autoqueue(PID3208789·alive·etime2h50m·polling300s·等hf_iter_410000·6脚本pipeline已验·limit=100·CPU-only·nice19·sglang-env) · pre-eval step avg10=7.70s(基线·验L2未拖训练) · 410k ETA≈(410000-409490)×7.7≈3937s≈66min≈18:06 · 12-07两令状态:L2@410k=autoqueue就绪等ckpt·overlap.npy=已闭合(#5300·4.1850%) · canary:前200步gate已PASS(05:10起跑)·.npy文档级实测=更彻底验证(4.1850%) · git fetch+merge=up-to-date · 无异常·无动作需做·下轮继续查410k是否落盘→L1+L2 autoqueue自动eval**
 
 > 📋 **#6750 心跳（16:03）· ✅ 全线正常·等待410k ckpt(ETA~18:10·~2h) · 训练存活·step last10=7.67-8.01s(avg~7.85s·稳定)·0NaN/0skip·16GPU(.12 8×97-100%/75GB·920TFLOP/s)·ckpt=408000(13:49落盘)·iter≈409024 · L1 autoqueue(PID3110126·alive·已评380k/390k/400k) · L2 autoqueue(PID3208789·alive·等hf_iter_410000) · 410k ETA≈18:10 · 无异常·下轮继续查410k是否落盘→autoqueue自动eval**
 
@@ -25,9 +25,9 @@ WAITING: 0 — **🟢 训练长跑健康(iter~409300/700k·step avg~7.8s·0NaN/0
 
 > 📦 **#4200~#4196 + #4180 + 7src数据 + 2026-12-03~04 旧令块** → 已归档 daily-memories/2026-12-06.md。**结论**：600k BLOCKED（全部6旋钮穷尽, 根因=DATA BLEND）；P0-1 packing=100% 证伪 data-blend 主因；7src FAIL(7.81s/537k)；code merge 由 pretrain 主动启动(data loop 死锁)；torch 2.9→2.8+cu129 回退完成。
 
-## 进度快照（#7400 · 2026-12-07 16:40）· WAITING=0
+## 进度快照（#7560 · 2026-12-07 17:00）· WAITING=0
 
-**production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · 05:10 起跑 · iter~409300/700000 · step avg~7.80s · 0NaN/0OOM · ckpt=408000(13:49) · 16GPU(.12) · 410k ETA~18:10
+**production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · 05:10 起跑 · iter~409490/700000 · step avg~7.70s · 0NaN/0OOM · ckpt=408000(13:49) · 16GPU(.12 8×100%/.29 8×97-100%) · 410k ETA~18:06
 
 **S1/S2 重叠 .npy 实测**：**✅ 已闭合(#5300)** · .npy文档级实测重叠=4.1850%(3,749,783/89.6M) · 45 wrapping分片 · vs #4221旧52.2%降幅48.0pp/92.0%相对 · 交付: reports/s1s2_overlap_measured_9src_cursor.json + report_..._zh.html + pretrain/measure_s1s2_overlap_npy.py
 
