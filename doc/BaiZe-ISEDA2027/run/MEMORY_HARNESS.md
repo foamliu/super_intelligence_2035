@@ -2,52 +2,56 @@
 
 WAITING: 0
 
-## 🔴 9×100 run2 · 5 arms RUNNING（nightmode ✅ · 5 project · 429=0） · wake754 19:10 · arm1/2/6/8 DONE · total pending=120
+## 🔴 9×100 run2 · 5 arms RUNNING（nightmode · 5 project · 429=0） · wake755 19:20 · arm1/2/6/8 DONE · total pending=119 · arm3 stalled
 
-### Token 预算（19:10 实测 · 5h rolling window · cutoff 14:10）
+### Token 预算（19:19 实测 · 5h rolling window · cutoff 14:19）
 
 | key | 5h 已用 | 预算 | 占比 | 429 |
 |:--|:--|:--|:--|:--|
-| project（02_·ports 9100-9105） | 28.5M | 500M | **5.7%** ✅ | 0 |
+| project（02_·ports 9100-9105） | 40.8M | 500M | **8.2%** ✅ | 0 |
 | personal（11_·port 9106） | 42.2M | 100M | **42.2%** ✅ | 0 |
 
-> personal key 不再增长（arm1 已完成，port 9106 idle）。所有 5 个 running arm 均用 project key。
+> personal key 不再增长（arm1 已完成，port 9106 idle）。所有 5 个 running arm 均用 project key。Ports 9105+9106 idle（无更多 pending arm 可启动）。
 
-### 9×100 run2 进度（19:10 · wake754 · prediction 文件实测）
+### 9×100 run2 进度（19:19 · wake755 · prediction 文件实测 + env 核实 port 映射）
 
-| arm | done/100 | pending | 状态 | port | key | last pred | 5min reqs | nonempty/empty |
+| arm | done/100 | pending | 状态 | port | key | last API req | 5min reqs | nonempty/empty |
 |:--|:--|:--|:--|:--|:--|:--|:--|:--|
-| 0 | 71 | 29 | 🟢 RUNNING | 9100 | 02_ | 19min ago | 39 | 35/36 |
+| 0 | 72 | 28 | 🟢 RUNNING | 9100 | 02_ | 19:15:49 | 45 | 36/36 |
 | 1 | 101 | 0 | ✅ DONE | — | — | — | — | — |
 | 2 | 101 | 0 | ✅ DONE | — | — | — | — | — |
-| 3 | 78 | 22 | 🟢 RUNNING | 9102 | 02_ | 7min ago | 12 | 44/34 |
-| 4 | 81 | 19 | 🟢 RUNNING | 9101 | 02_ | 9min ago | 79 | 46/35 |
-| 5 | 73 | 27 | 🟢 RUNNING | 9104 | 02_ | 2min ago | 88 | 38/35 |
+| 3 | 78 | 22 | 🟡 STALLED | 9102 | 02_ | 19:05:45 | **0** | 44/34 |
+| 4 | 81 | 19 | 🟢 RUNNING | 9101 | 02_ | 19:15:49 | 82 | 46/35 |
+| 5 | 73 | 27 | 🟢 RUNNING | 9104 | 02_ | 19:15:47 | 127 | 38/35 |
 | 6 | 101 | 0 | ✅ DONE | — | — | — | — | — |
-| 7 | 77 | 23 | 🟢 RUNNING | 9103 | 02_ | 0min ago | 65 | 42/35 |
+| 7 | 77 | 23 | 🟢 RUNNING | 9103 | 02_ | 19:15:49 | 40 | 42/35 |
 | 8 | 101 | 0 | ✅ DONE | — | — | — | — | — |
 
-- **total pending = 120 cases** · **429 = 0** · sha256=a88158d2…09c01ec
-- **5min 滑动窗口（gw_proxy usage log 实测）**：arm0=39 · arm3=12 · arm4=79 · arm5=88 · arm7=65 → **全部 >0，无卡死** ✅
-- **arm1 本轮完成**（98→101）：personal key port 9106 现已 idle，所有 5 running arm 在 project key 上
-- **arm5 恢复**：上轮 case 超时（etimes 1757s/1800s），新 child（PID 76642）已启动，5min=88 reqs ✅
-- **10min 实际吞吐**：7 predictions（含 arm1 完成的 3）→ 42/h；**1h 吞吐**：25 predictions → 25/h
-- **ETA（1h 实测吞吐，5 arm）**：120 ÷ 25 = **~4.8h → ~23:55**（arm1 done 后 5 arm 吞吐略降，实际 ~5h → ~00:10）
-- **CPU/内存**：load 27.5/224 ✅ · mem avail 830G ✅ · 无失控 · 所有进程 RSS < 50MB
-- **infra 失败**：0（所有 prediction JSON 解析正常，无 parse error）；空 patch = 能力问题，不 retry
+- **total pending = 119 cases** · **429 = 0** · sha256=a88158d2…09c01ec
+- **5min 滑动窗口（gw_proxy usage log 实测，env 核实 port→arm 映射）**：
+  - port 9100→arm0=45 ✅ · port 9101→arm4=82 ✅ · port 9102→arm3=**0** ⚠️ · port 9103→arm7=40 ✅ · port 9104→arm5=127 ✅
+  - **arm3 卡死**：port 9102 gw_proxy 有 ConnectionResetError，最后 API 请求 19:05:45（14min 前），bun PID 4049299 @76% CPU 但无文件修改/无 API 调用 → 等 1800s timeout（~19:31）自然恢复
+  - **<4 臂卡死 → 不降并发**（用户令规则：≥4 臂同时卡死才降）
+- **port 映射**（env GW_PROXY_PORT_OVERRIDE 实测）：9100→arm0 · 9101→arm4 · 9102→arm3 · 9103→arm7 · 9104→arm5
+- **ports 9105+9106 idle**：所有 9 arm 已 DONE 或 RUNNING，无更多 arm 可启动（chain watcher 19:04 退出正确）
+- **1h 吞吐**：23 predictions → 23/h（arm3 stalled 拖低）
+- **ETA（1h 实测吞吐，5 arm）**：119 ÷ 23 = **~5.2h → ~00:30**（arm3 timeout 恢复后会提速）
+- **CPU/内存**：load 27.8/224 ✅ · mem avail 830G ✅ · shm 33G/1008G ✅ · 无失控 · 所有进程 RSS < 50MB
+- **infra 失败**：0；空 patch = 能力问题，不 retry
+- **nightmode stop watcher**：PID 775561 alive（09:30 自动停 project key 6 臂，保留 personal 1 臂）
 
-### wake754 本轮动作（19:10）· nightmode 巡检 + arm1 完成确认
+### wake755 本轮动作（19:20）· nightmode 巡检 + arm3 stalled 确认
 
 **发现与处理：**
-1. **arm1 完成**（101/100）：personal key port 9106 idle。所有 5 remaining arm（0,3,4,5,7）已在 project key 上运行，无需切臂
-2. **5 arms 全部活跃**：5min 滑动窗口 arm0=39/arm3=12/arm4=79/arm5=88/arm7=65 reqs → 无卡死
-3. **arm5 恢复**：上轮超时 case（1757s/1800s）已结束，新 child PID 76642 启动，88 reqs in 5min ✅
-4. **429 = 0**（gw_proxy debug log 无 HTTP 429）
-5. **token 预算**：project 5.7% ✅ · personal 42.2% ✅（personal 不再增长）
-6. **infra 失败 = 0**：所有 prediction JSON 正常解析，空 patch = 能力问题不 retry
-7. **usage_log 映射错位**：port 9101→log arm1（实际 arm4）、port 9103→log arm4（实际 arm7）、port 9106→log arm6（实际 arm1/personal）→ 不影响 per-key 总量准确性，低优先级
+1. **arm3 stalled**：port 9102 gw_proxy ConnectionResetError → 最后 API 请求 19:05:45（14min 前），bun PID 4049299 @76% CPU 但无文件修改 → **不 kill**（<4 臂卡死不降并发），等 1800s timeout（~19:31）自然恢复
+2. **4 arms 活跃**：5min 滑动窗口 arm0=45/arm4=82/arm5=127/arm7=40 reqs → ✅
+3. **429 = 0**（所有 7 port log 无 429）
+4. **token 预算**：project 8.2% ✅ · personal 42.2% ✅
+5. **ports 9105+9106 idle**：9 arm 全部 DONE 或 RUNNING，无更多 arm 可启动
+6. **chain watcher 19:04 退出正确**：所有 pending arm 已在跑，无 arm 可链
+7. **port→arm 映射**（env 核实）：usage_log 名按原 PROJECT_ARMS 分配，实际 arm 已因替换变动（port 9101→arm4 非 arm1；port 9103→arm7 非 arm4）
 
-**下一步**：① 继续监控 5 arm 运行至全部完成；② 全部 done 后出 run2 报告（含 token 采集）；③ 09:30 nightmode stop 时确保正确回退
+**下一步**：① arm3 timeout 恢复后确认重启；② 继续监控 5 arm 至完成；③ 全部 done 后出 run2 报告（含 token 采集）；④ 09:30 nightmode stop 自动回退
 
 ### 每轮唤醒必检
 
@@ -204,10 +208,10 @@ HTTP 429 time=93.5s               （5 次 retry 全失败后返回 429）
 - **金标清单 sha256**：`a88158d237824dfbd2fb780eabefe0fdc4c2a29862eb9fa38872b2a3e09c01ec`
 
 ```
-PHASE:        9×100 run2 · arm2 RUNNING(87/100) · 上班1臂串行 · token 53% · 0×429 · watchers alive · 160 pending
+PHASE:        9×100 run2 · 5 arm RUNNING(arm0/3/4/5/7) · arm3 stalled(timeout~19:31) · nightmode 5 project · 429=0 · 119 pending · ETA~00:30
 已完成:       9×100 run1全done+报告; 分母bug修复; 429排查; 金标100清单; run2 token采集; 12-07切key+429消除+降并发1臂; 空patch复验(0 infra-retry); night_mode_switch.sh+chain watcher+nightmode watcher
-当前动作:     16:29 wake739 — arm2 87/100(+1) PID3749515活跃(astropy-7166·bun3.2%CPU) · token 53.0M/100M(53%<80%✅) · 0×429 · nightmode(1196425)+chain(3329648)alive · gw_proxy 9106 UP(personal) · load25.85/224✅·mem850G✅
-下一步:       arm2完成后chain自动续启arm1(19) · 18:30 nightmode启动7臂(项目级6+个人1) · 夜间160 cases·ETA~23:00跑完 · 次日09:30 nightmode stop回1臂
+当前动作:     19:20 wake755 — 5 arm run(arm0=72/arm3=78/arm4=81/arm5=73/arm7=77) · arm3 stalled(port9102 ConnectionReset·last API 19:05·bun@76%CPU无IO·等timeout~19:31) · 4 arm active(5min:arm0=45/arm4=82/arm5=127/arm7=40) · token proj 8.2M/500M(8.2%<80%✅) · 0×429 · ports 9105+9106 idle(无更多arm可启动) · load27.8/224✅·mem830G✅
+下一步:       arm3 timeout恢复确认 · 监控5 arm至完成 · 全部done后出run2报告(含token) · 09:30 nightmode stop自动回退1臂
 阻塞:         无
 ERROR_COUNT:  0
 ```
