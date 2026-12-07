@@ -2404,3 +2404,91 @@ export HF_PROXY=http://172.19.92.23:13128; export HF_ENDPOINT=https://hf-mirror.
 > 下一步P0/P2/P3暂不执行：whole-books / SWE-smith / Nemotron-Terminal-Corpus / SWE-rebench / mix-ctx-128k / terminal-bench-2.1 仍待运维另行批准后再下。
 
 ---
+
+## 归档 2026-12-07 22:2x（由 MEMORY_DATA.md 搬入 · 体积治理 · 原文未改）
+
+### 🔧 修复方案就绪（2026-12-07 09:28）· CLAMP shim v2 可实现 0% 重叠 · 待用户批准部署
+
+> **修复原理**：v1 shim 的 `dsi[mask] += offset` 会让 index 超出 ds_size，Megatron modulo wrap 回到 [0, offset) = S1 已消费数据 → 3.56% 重叠。v2 CLAMP shim 改为 `dsi[mask] = offset + (dsi[mask] % (ds_size - offset))`，wrap 只在 [offset, ds_size) = 未消费范围内 → **0% S1/S2 重叠**。
+>
+> **代价**：per-shard demand > available 时，少量 S2 样本在未消费范围内重复（不是 S1 重叠）。估算：math_l1 ~31% 重复、math_l3 ~21%、ufw_l1_en_hq ~13%、ufw_zh ~8%，整体约 3.5% 的 S2 样本重复。这比 S1 重叠好得多（S1 重叠=训练数据泄漏，S2 重复=轻微过采样）。
+>
+> **v2 shim 已写**：`data/blendswitch/blend_hot_switch_bridge_compat_clamp.py`（**未部署**，不改动运行中训练）
+>
+> **域级容量验证**：三个域的**总剩余容量**均 > 需求（web 86.3M > 71.7M, code 86.5M > 71.7M, math 52.6M > 35.8M），但个别 source 不足（math_l1、math_l3、ufw_l1_en_hq、ufw_zh）。CLAMP shim 在 source 级别解决，不需要改 TSV 权重或域级比例。
+>
+> **部署步骤**（用户批准后执行）：
+> 1. 停训（ops inbox RUN_ID 351 方式）
+> 2. `cp data/blendswitch/blend_hot_switch_bridge_compat_clamp.py /nas_train/app.e0031982/code/baize-llm/pretrain/blend_hot_switch_bridge_compat.py`（覆盖 v1）
+> 3. 从 iter_0404000 resume
+> 4. canary 200 步：shim 日志应显示 `CLAMP v2` + per-shard `repeats=N` + 0 S1 overlap
+
+### 🚨 重大发现（2026-12-07 09:10）· S1/S2 重叠：raw 口径 3.56% → 最终定稿 4.1850%（`.npy` 文档级，权威）
+
+> **结论**：S1/S2 重叠**最终定稿 = 4.1850%**（`.npy` 文档级 3,749,783 / 89.6M samples，45 wrapping 分片，pretrain #5300 闭合，2026-12-07 用户令）。本节 raw Bresenham 口径 3.56%（4,344,085 / 121,856,064）与早期理论 4.85% 均被其取代；三者共同结论是**不是此前声称的 0%**。
+>
+> **证据来源**：训练运行时 shim 日志 `/tmp/baize_s1_baize2b_master.log` 的 `[blend-hot-switch]` 行，逐 shard 解析 `offset / ds_size / samples` 字段。分析脚本输出见 `reports/s2_runtime_wrapping_analysis_r2.json`。
+>
+> **根因分析**（两个独立 bug 叠加）：
+> 1. **JSON 的 `shard_seq_count` 用错了单位**：取自 .idx 文件头（document-level sequence count，如 en_v1_4_pb_s000 = 156,559,916），但运行时 shim 用 `len(self.datasets[s])`（GPTDataset training-sequence count = 8,304,861）做 modulo。两者差 8-19 倍。JSON 的 `no_wrap=True` 静态计算基于错误的大分母，误判为不 wrap。
+> 2. **JSON 的 `s2_per_shard_estimate` 小了 2 倍**：用了 89.6M（S2 样本数）做分母，但 BlendedDataset 实际大小 = 179.2M（700k steps × 256 GBS）。运行时每 shard 实际 samples = weight × 179.2M / n_shards，是 JSON 估计值的 2 倍。
+>
+> **运行时实测**（从 shim 日志逐 shard 解析，去重后 100 unique shared shard）：
+> - **52 个 wrap**（offset + samples > ds_size）
+> - 总重叠 = 4,344,085 samples / 121,856,064 shared samples = **3.56%**
+> - 最严重：math_l1（31.1% overlap）、math_l3（21.5%）、ufw_l1_en_hq（12.9%）、ufw_zh（8.0%）
+> - en_v1_4 仅 0.0% overlap、code_l2 0.0%、code_l3 0.3%
+>
+> **corrected JSON 未实际修复**：`cursor_offsets_350k_120shard_corrected.json` 与 original 对比，120 个 shard 的 `per_shard_offset` 和 `s2_per_shard_estimate` **完全相同**（0/120 不同）。
+>
+> **权重再分配单独不够**：尝试在域内重分配权重（减少 wrapping source，增加 spare source），最佳结果仍有 1.75% overlap（因为 per-shard min capacity 限制）。需要 CLAMP shim 才能到 0%。
+>
+> **当前训练状态**（09:25）：iter ~405,910 / step 7.6-7.7s / 0 NaN / 0 skip / 0 OOM / 16 GPU 97-100% / ckpt=404000
+> **内存**：.12 MemAvail=730GB SwapFree=390MB（偏低⚠️）/ .29 MemAvail=976GB SwapFree=2.8GB
+> **待用户决定**：① 继续训练（接受 3.56% 重叠）② 停训→部署 CLAMP shim v2→重启（0% 重叠）③ 内存 OOM 风险持续
+
+### 📦 §用户令 2026-12-06 21:3x（部署 120-shard cursor JSON）· ✅ 已完成
+R1919 重新部署 120shard JSON（修复 pretrain 回退为 9src）· s1.env `BLEND_CURSOR_OFFSETS_JSON`=cursor_offsets_350k_120shard.json(md5=ffb0eba3) · BLEND_TSV=9src_zerovlap.tsv(展开120 shard) · 6 项核验全✅ · resume 自 iter_0404000 · canary 200/200 通过。**⚠️ 运行时实测 3.56% S1/S2 重叠**（CLAMP shim v2 待批）。
+
+### 夜间令摘要（2026-12-06，6 项交付）
+1. ✅ Canary 证据 → `reports/s2_runtime_offset_evidence_r1.json`（100 非零 offset / 120 total / 52 wrapping / 4.85% overlap；canary 200 已于 ~05:39 通过）
+2. ✅ 新源排除方案 → `data/blendswitch/new_src_exclusion_20261206/`（脚本+清单+哈希，未部署）
+3. ✅ 禁止项遵守：未改 s1.env / cursor_offsets / shuffle_index / 未 restart
+4. ✅ READY 已写（canary 200 通过 @ ~05:39 / 600 步 0 NaN/0 skip/0 OOM / 120 offset / 加载点 404000）
+5. ✅ iter_350000→0404000 更正完成
+6. ✅ 夜间摘要 → `reports/nightly_summary_20261206.md`
+- 训练运行中（第三次起跑 05:10, OOM 修复 NUM_WORKERS=4 + INDEX_CACHE_DIR=NFS + path_to_cache, Wall Clock 7.67s/step）
+- corrected 方案就绪未部署（0 wrapping / Σ=89,600,050 / 域级 40/40/20 不变）；corrected 不解决 OOM 但当前 OOM 已缓解 Anon~950GB 稳定
+
+### R1918 部署 120shard JSON（2026-12-06）
+R1918 部署的 120shard JSON 被 pretrain 回退为 9src JSON（pretrain 误以为 9src JSON 匹配 9src TSV，实际 gen_blend 展开 120 shard）。实测：9src TSV 目录有 120 .bin，gen_blend 创建 120 BlendedDataset entries，di 值 0-119。9src JSON（9 entries）只 offset 前 9 shard 且用错误源级 offset → 零重叠失效。重新部署 120shard JSON（md5 64b033→1f4a9a），全部核验通过。
+
+### ❓ 用户询问回答 · 2026-12-06 12:2x — 「之前的计划 data 说是零重叠，我到底该相信谁呢？」
+**一句话：相信 53.7%。**「零重叠」是经独立验证的设计方案（2026-11-22 用户选 F 方案 per-source cursor mapping；2026-11-26/27 verify_results.json 8/8+7/7 PASS，7 共享源 overlap=0），但在生产中从未部署（所有 env 文件 BLEND_CURSOR_OFFSETS_JSON="" 空 → shim no-op → 所有源从 position 0 读 → 实际有重叠），且后续 merge（12src→5src，code_combined/math_combined 新 key）使其不可能实现。两个说法都「对过」但不矛盾：「零重叠」=设计意图+独立验证（测试环境施加 cursor offsets）；「53.7%」=生产实际（cursor offsets 从未应用 + merge 破坏 key 匹配）。pretrain 记录的 ~0.63% 是另一口径（overlap/S1_total，随 S2 进度线性增长）。
+
+### ❓ 用户询问回答 · 2026-12-06 — 「S2 跟 S1 重叠占比」
+**结论：S2(5src) 训练数据中约 53.7% 与 S1 重叠。** 前提：BLEND_CURSOR_OFFSETS_JSON="" 空 → 所有源从 position 0 读 → S2 重读 S1 已消费文档。
+| 类别 | S2 权重 | 重叠率 | 加权贡献 | 机制 |
+|:--|:--|:--|:--|:--|
+| Web (en_v1_4+ufw_l1_en_hq+ufw_zh) | 40% | 100% | +40.0pp | 同 key 同 path → 同 shuffle_index → 100% 重读 |
+| Code (code_combined) | 40% | 27.2% | +10.9pp | merged 新 key → 新 shuffle → S1_frac×S2_frac |
+| Math (math_combined) | 20% | 14.1% | +2.8pp | 同上 |
+| 合计 | 100% | — | 53.7% | |
+- S1 总消费：89.6M samples × 16384 tok = 1,468B tokens
+- S1 各源消费比例：en_v1_4 42.7% · ufw_l1_en_hq 48.9% · ufw_zh 52.1% · math_l1 44.6% · math_l3 37.7% · code_l2 52.2% · code_l3 45.7%
+- 重叠率与 S2 进度无关（code/math overlap rate = S1_frac × const）
+
+### ❓ 用户询问回答 · 2026-12-06 — 「12src→5src 后，S2 的训练数据跟 S1 是否仍然零重叠」
+**结论：不是。** code 和 math 的零重叠被 merge 破坏；web 仍可零重叠（但实际也未应用 cursor offsets）。F 方案零重叠 = per-source cursor mapping：S1/S2 同一 source key + 同一 seed=1234 → 同一 shuffle_index → S2 从 S1 consumed 位置继续读。
+- 12src S2：理论可实现（7 共享源 key 匹配），实际未实现（cursor offsets 空）
+- 5src S2：code_combined/math_combined 新 key 无法匹配 S1 cursor mapping → BlendSwitcher 视为"新源"→ cursor_offset=0 → 从头读
+- 恢复零重叠选项：A｜merge 前做 document-level exclusion；B｜扩展 BlendSwitcher 支持 merged source mapping；C｜不 merge 共享源；D｜接受 overlap 实测并如实报告
+
+### 旧心跳（R1893 ~ R2130，已归档）
+- R2130(本轮)：复验 D2 6/6 源 .done 全齐 + gen_blend --verify PASS（33 shard, weight_sum=1.000000, source_tokens=2,321,329,193,798）。两条 2026-12-07 用户令均已完成交付。WAITING: 1。
+- R2125~R2090：多次复验 D2 6/6 源 .done/.bin/.idx 全齐 + gen_blend --verify PASS + pretrain 健康（iter 410k+, step 7.7-7.8s, 911-937 TFLOP/s/GPU）。prolong c5/c6 Stale NFS crash 已根治（regen_idx 重建 .idx → 8/8 merge）。
+- R1914/R1913/R1912(12-06)：巡检 D2 prolong/wholebooks 异步分词 running + 训练全速 + 系统全绿 + 用户三问已答。
+- R1893(12-06 09:25)：D2 prolong PID 991572 alive ETA~12h / wholebooks PID 991685 alive ETA~4.3h / 4/6 D2 done / 5src TSV active / Anon=745G 系统绿。
+- R1844(12-06 04:10)：D2 blend TSV template 创建（14行 prop=1.000000）；prolong+wholebooks alive；4/6 D2 done。
+- R1800(12-05 23:55)：D2 prolong+wholebooks tokenization 重启（TE .so 损坏修复后）。
+- R1798(12-05 23:26)：MILESTONE code merge DONE(10 shard/3.73TB/1.03T tok) + 5src TSV DEPLOYED。
