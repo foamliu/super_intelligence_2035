@@ -59,3 +59,27 @@ ts	case_id	domain	mcc	verdict	category	reason
 2026-12-08T05:30	EDA-Eval-DesignFlow-NetHierTrace-001	physical_verify	764	NA	purePython-parser	PrimeTime SPEF net hierarchy trace. 纯Python SPEF parser(pt_shell 在.75 但 deliverable=parse report 非跑PT). NA.
 2026-12-08T05:30	EDA-Eval-DesignFlow-NicapBlockPlanner-001	layout_aether	0	NEEDS-PROBE	pyAether-BUILD	nicapblock-create pyAether skill. BUILD 多轮. forge deferred(has -002 design spec).
 2026-12-08T05:30	EDA-Eval-DesignFlow-NicapCreatePlan-001	layout_aether	0	NEEDS-PROBE	pyAether-BUILD	nicap-create pyAether skill. BUILD 多轮. forge deferred.
+
+# r2389 (2026-12-08) 4th-confirm fresh-eyes NA re-review batch (10 cases not covered by r2387's 7-case re-review):
+#   DrcCwdRaceEvidence-001 (parses issue_dir_B files - purePython) NA-confirmed
+#   AutoCellKitMap-001 (AutoCell orchestrator logic on hidden inputs; real AutoCell=multi-round BUILD needs PDK+license) NA-confirmed
+#   DrcKgBuilder-001 (DRC rule KG builder - purePython RAG) NA-confirmed
+#   CTLEAether-001 (check.py author explicitly: "No live Aether needed... L1-boundary"; no spice_agent_test OA lib / no TECHLIB PDK reachable) NA-confirmed
+#   AnalogCircuitAnalysis-001 (parses circuit.json - purePython analysis) NA-confirmed
+#   EccDsaLocate-001 (cell-name regex classify on inventory - purePython) NA-confirmed
+#   LibCellList-001 (parses cell_list.txt + netlist.sp - purePython) NA-confirmed
+#   LvlshftNameParseAudit-001 (netlist level-shifter classifier - purePython) NA-confirmed
+#   LvsDiagReportGen-001 (parses lvs_input_B.json structured JSON, not raw LVS rep - purePython) NA-confirmed
+#   M0uReservedTrackMark-001 (parses config_b.json - purePython) NA-confirmed
+#   MarkSNShieldReport-001 (parses scan_records_B.json - purePython) NA-confirmed
+#   DrcRuleCellMatch-001/002 (embedded gzip+b64 rule/cell sets, matching engine - purePython) NA-confirmed
+#   DrcPatternPkgGen-001 (DRC rules spec JSON + text deck generator - purePython) NA-confirmed
+#   DrcPipelineRunner-001 (explicit MOCK render+calibre env; candidate judged on orchestration logic, not real DRC - purePython-mock) NA-confirmed
+#   ConnPriorityDupCheck-001 (parses config_B.cfg - purePython) NA-confirmed
+#   DbusMetalFlowReport-001 (parses DEF+netlist, user-authored design files not tool output - purePython) NA-confirmed
+#   LvsSeedPromoDetect-001 (embedded gzip+b64 LVS run output; regen needs PDK LVS deck - not self-contained) NA-confirmed (r2387 also)
+#   NetHierTrace-001 (Verilog netlist hierarchy tracer - purePython) NA-confirmed
+# Conclusion: bounded single-round upgrades 4th-confirm exhausted. Remaining 33 gap all multi-round BUILD
+#   (pyAether-BUILD / Virtuoso-OA-BUILD [DM license expired 2026-11-30] / SKILL-.il [Virtuoso headless+OA] / Aether-client-BUILD).
+#   r2387 DrcResultsItemCollect overturn was unique confluence (Calibre RVE drc.results fixture + r2385 calibre path proven).
+#   No new bounded overturnable case found in this batch. Forcing downgrade to meet numbers violates 只增不减铁律.
