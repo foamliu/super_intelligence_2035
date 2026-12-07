@@ -1,6 +1,6 @@
-WAITING: 0 — **🟢 训练长跑健康(iter≈410090/700k·step avg~7.8s·0NaN/0OOM·16GPU全~100%/75GB) · ✅410k mcore ckpt已落盘(18:10) · L1 autoqueue(PID3110126):mcore→HF→GGUF done→L1 eval运行中(step5/6) · L2 autoqueue(PID3208789):gsm8k运行中(set1/6·CPU bfloat16·reference mamba fallback慢但正常) · pre-eval step基线~7.8s(pre-flight=8.11s·验收eval未拖训练) · S1/S2重叠.npy实测已闭合(4.1850%) · 两令:L2=六集eval运行中(下轮收集结果)·overlap=已闭合(#5300) · 下轮:查L2各集results.json→l2_summary.json→MEMORY一行`L2=<gsm8k>/<math>/<humaneval>/<mbpp>/<bbh>/<mmlu> Avg=<x>%`+post-flight step对比**
+WAITING: 0 — **🟢 训练长跑健康(iter≈410060/700k·step avg~7.7s·0NaN/0OOM·16GPU全100%/75GB) · ✅410k ckpt已落盘 · L1 autoqueue(PID3110126):L1 eval运行中(step5/6·llama.cpp -t4 nice19) · L2 autoqueue(PID3208789):gsm8k 4/100·~85s/problem·CPU bfloat16 mamba ref fallback·ETA全6集~14h(过夜完成) · eval未拖训练(step 7.52-8.11s vs pre-flight 8.11s) · S1/S2重叠已闭合(4.1850%) · 下轮:查L1 410k结果+L2 gsm8k进度·收集已完成的L2集→MEMORY一行`L2=...`**
 
-> 📋 **#8650 心跳（18:15）· ✅ 410k ckpt已落盘·L1+L2 eval已自动触发·训练健康** · 410k mcore ckpt 18:10落盘 · L1 autoqueue(PID3110126)检测→mcore→HF(hf_iter_410000 18:13)→GGUF(18:14)→L1 eval运行中(step5/6·limit=100·-t4·nice19) · L2 autoqueue(PID3208789)检测hf_iter_410000→L2 eval START(18:13:39)→gsm8k运行中(set1/6·CPU bfloat16·reference mamba fallback·慢但正常) · 训练:iter≈410090/700k·step last=7.68/8.11s(avg~7.8s)·0NaN/0OOM·16GPU(.12 8×100%/75GB·.29 8×100%/75GB) · pre-eval step基线~7.8s(pre-flight=8.11s·验收:eval未拖训练) · S1/S2重叠=已闭合(#5300·4.1850%) · **下轮**:查L2各集results.json→l2_summary.json→MEMORY一行`L2=<gsm8k>/<math>/<humaneval>/<mbpp>/<bbh>/<mmlu> Avg=<x>%`+post-flight step对比·训练看护
+> 📋 **#8800 心跳（18:19）· ✅ 训练健康·L1+L2 eval运行中·L2慢但正常(ETA~14h过夜)** · 训练:torchrun PID2003902·iter≈410060(606 StepTime×10+404000)·step last3=7.77/7.66/7.52s(avg~7.7s)·0NaN/0OOM·16GPU(.12 8×97-100%/75GB) · L1 autoqueue(PID3110126·4h07m):step5/6 eval运行中(GGUF 18:14 done·llama.cpp -t4 nice19 limit=100) · L2 autoqueue(PID3208789·4h06m):gsm8k 4/100(acc=1/4=25%)·~85s/problem·CPU bfloat16·mamba_ssm未装→ref fallback·ETA gsm8k~2h·全6集~14h→过夜完成 · post-flight step=7.52-8.11s(vs pre-flight 8.11s)→eval未拖训练✅ · S1/S2重叠=已闭合(#5300·4.1850%) · **下轮**:查L1 410k results.json·查L2 gsm8k进度(预计~20:15完成)·若L1完成→记录410k L1分数·训练看护
 
 > 📋 **#8350 心跳（17:59）· ✅ 全线正常·等待410k ckpt(ETA~18:10·~12min) · 训练存活(torchrun PID2003902·05:10起·node_rank=0 MASTER_ADDR=10.239.2.12·.29 worker alive)·step last10=7.75/7.99/8.12/7.74/8.11/8.18/7.96/8.40/7.95/7.71s(avg~8.0s·稳定)·0NaN/0OOM·16GPU(.12 GPU0=27%波动/1-7=100%/75GB)·ckpt=408000·iter≈409910 · L1 autoqueue(PID3110126·alive·已评380k=58.38%/390k=60.62%/400k=60.50%·等410k mcore ckpt·pipeline:mcore→HF→GGUF→L1eval) · L2 autoqueue(PID3208789·alive·等hf_iter_410000/model.safetensors=L1 Phase1产物·6脚本pipeline已验·limit=100·CPU-only·HF transformers·nice19) · **pre-eval step基线avg~8.0s**(验收:410k eval后step不应显著上升) · 12-07两令:L2@410k=autoqueue就绪等ckpt·overlap.npy=已闭合(#5300·4.1850%) · 410k ETA=(410000-409910)×8.0≈720s≈12min≈18:10 · 下轮:410k mcore落盘→L1autoq mcore→HF(~10min)→L2autoq自动eval六集→收集L2结果→MEMORY一行`L2=...`+前后step对比**
 
@@ -31,17 +31,17 @@ WAITING: 0 — **🟢 训练长跑健康(iter≈410090/700k·step avg~7.8s·0NaN
 
 > 📦 **#4200~#4196 + #4180 + 7src数据 + 2026-12-03~04 旧令块** → 已归档 daily-memories/2026-12-06.md。**结论**：600k BLOCKED（全部6旋钮穷尽, 根因=DATA BLEND）；P0-1 packing=100% 证伪 data-blend 主因；7src FAIL(7.81s/537k)；code merge 由 pretrain 主动启动(data loop 死锁)；torch 2.9→2.8+cu129 回退完成。
 
-## 进度快照（#8650 · 2026-12-07 18:15）· WAITING=0
-**production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · 05:10 起跑 · iter≈410090/700000 · step avg~7.8s · 0NaN/0OOM · ckpt=410000(18:10落盘) · 16GPU(.12 8×100%/75GB·.29 8×100%/75GB) · **pre-eval step基线~7.8s**(pre-flight=8.11s·验收eval未拖训练)
+## 进度快照（#8800 · 2026-12-07 18:19）· WAITING=0
+**production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · 05:10 起跑 · iter≈410060/700000 · step avg~7.7s · 0NaN/0OOM · ckpt=410000(18:10落盘) · 16GPU(.12 8×97-100%/75GB) · eval未拖训练(step 7.52-8.11s vs pre-flight 8.11s)
 **S1/S2 重叠 .npy 实测**：**✅ 已闭合(#5300)** · .npy文档级实测重叠=4.1850%(3,749,783/89.6M) · 45 wrapping分片 · vs #4221旧52.2%降幅48.0pp/92.0%相对 · 交付: reports/s1s2_overlap_measured_9src_cursor.json + report_..._zh.html
 
-**L2 六集 eval @410k**：**🟡 运行中** · 410k mcore ckpt 18:10落盘 · L1 autoqueue(PID3110126):mcore→HF(hf_iter_410000 18:13)→GGUF(18:14)→L1 eval运行中(step5/6) · L2 autoqueue(PID3208789):L2 eval START 18:13:39→gsm8k运行中(set1/6·CPU bfloat16·reference mamba fallback慢但正常) · pre-flight step=8.11s · 结果将落 lm_eval_results/hf_iter_410000_l2/l2_summary.json
+**L2 六集 eval @410k**：**🟡 运行中(ETA~14h·过夜完成)** · L2 autoqueue(PID3208789):gsm8k 4/100·~85s/problem·CPU bfloat16 mamba ref fallback · pipeline: gsm8k→math→humaneval→mbpp→bbh→mmlu→l2_summary.json · 结果落 lm_eval_results/hf_iter_410000_l2/
 
-**L1 eval**：L1 autoqueue continuous · 410k L1 eval运行中 · 已评380k=58.38%/390k=60.62%/400k=60.50%
+**L1 eval**：L1 autoqueue(PID3110126) · 410k L1 eval运行中(step5/6·llama.cpp -t4 nice19) · 已评380k=58.38%/390k=60.62%/400k=60.50%
 
 **当前数据口径**: TSV=`configs/blend_s2_preblend.tsv`(9src) · cursor=`cursor_offsets_350k_120shard.json` · 9src/120shard/web40/code40/math20
 
-**下一步**: 查L2各集results.json→l2_summary.json→MEMORY一行`L2=<gsm8k>/<math>/<humaneval>/<mbpp>/<bbh>/<mmlu> Avg=<x>%`+post-flight step对比 · 训练长跑看护
+**下一步**: 查L1 410k结果·查L2 gsm8k进度(ETA~20:15)·收集已完成L2集→MEMORY一行`L2=<gsm8k>/<math>/<humaneval>/<mbpp>/<bbh>/<mmlu> Avg=<x>%` · 训练长跑看护
 
 ---
 
