@@ -57,9 +57,33 @@ echo "  protocol: 158 tasks, Pass@1, 2500s, 1-run, -p 8 -n"
 echo "  caliber: A0_base_ragfix (has-RAG :9003 + sandbox reachable + no_sandbox prompt + cline harness + PreToolUse hook)"
 echo "===== End ====="
 
-# B1 identity check
+# B1 identity check + PRE-FLIGHT providers.json verification (14:0x BUG fix)
+# BUG root cause: eval framework sometimes copies default ~/.cline/providers.json (cloud glm-5.2)
+# instead of the isolated one. Pre-flight check verifies providers.json model+baseUrl match local serve.
 echo "[B1] curl $ENDPOINT/models ..."
-curl -s -m 8 "$ENDPOINT/models" | python3 -c "import json,sys;d=json.load(sys.stdin);print('  served id:',d['data'][0]['id']);print('  root:',d['data'][0]['root'])" 2>/dev/null || { echo "[B1] FATAL: serve down"; exit 3; }
+SERVED_INFO=$(curl -s -m 8 "$ENDPOINT/models" 2>/dev/null) || { echo "[B1] FATAL: serve down at $ENDPOINT"; exit 3; }
+SERVED_ID=$(echo "$SERVED_INFO" | python3 -c "import json,sys;d=json.load(sys.stdin);print(d['data'][0]['id'])" 2>/dev/null)
+SERVED_ROOT=$(echo "$SERVED_INFO" | python3 -c "import json,sys;d=json.load(sys.stdin);print(d['data'][0].get('root',''))" 2>/dev/null)
+echo "[B1] served id: $SERVED_ID"
+echo "[B1] root: $SERVED_ROOT"
+
+# Pre-flight: verify providers.json on disk points to LOCAL serve (not cloud API)
+PF_MODEL=$(python3 -c "import json;d=json.load(open('$ISO_DATA_DIR/settings/providers.json'));print(d['providers']['openai-compatible']['settings']['model'])" 2>/dev/null)
+PF_BASE=$(python3 -c "import json;d=json.load(open('$ISO_DATA_DIR/settings/providers.json'));print(d['providers']['openai-compatible']['settings']['baseUrl'])" 2>/dev/null)
+echo "[preflight] providers.json model=$PF_MODEL baseUrl=$PF_BASE"
+
+# Check 1: baseUrl must be local (not cloud)
+case "$PF_BASE" in
+  *localhost*|*127.0.0.1*) : ;;  # OK
+  *) echo "[PREFLIGHT FATAL] baseUrl=$PF_BASE is NOT local — providers.json BUG (cloud API leak)! Aborting."; exit 4 ;;
+esac
+
+# Check 2: providers.json model must match served model id
+if [ "$PF_MODEL" != "$SERVED_ID" ]; then
+  echo "[PREFLIGHT FATAL] providers.json model='$PF_MODEL' != served model id='$SERVED_ID' — mismatch! Aborting."
+  exit 4
+fi
+echo "[PREFLIGHT] PASS — providers.json matches local serve."
 
 # Prechecks
 curl -s -m 5 http://127.0.0.1:9003/health >/dev/null 2>&1 || { echo "[WARN] RAG :9003 down"; }
