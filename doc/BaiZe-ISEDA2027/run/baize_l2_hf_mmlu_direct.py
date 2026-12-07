@@ -64,7 +64,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model_path", default="/nas_train/app.e0031982/code/BaiZe-ISEDA2027/nemo_experiments/baize2b/hf_iter_410000")
     ap.add_argument("--limit", type=int, default=100)
-    ap.add_argument("--max_new_tokens", type=int, default=8)
+    ap.add_argument("--max_new_tokens", type=int, default=32)
     ap.add_argument("--outdir", default="/nas_train/app.e0031982/code/BaiZe-ISEDA2027/nemo_experiments/baize2b/lm_eval_results/hf_iter_410000_l2_hf_mmlu_direct")
     args = ap.parse_args()
     os.makedirs(args.outdir, exist_ok=True)
@@ -97,7 +97,7 @@ def main():
             correct += 1
         results.append({"idx": i, "subject": row.get("subject", ""), "gt": gt_letter, "pred": pred, "ok": ok, "dt": round(dt, 2), "gen": gen[:80]})
         st = "OK" if ok else "FAIL"
-        print(f"  [{i+1}/{total}] {st} gt={gt_letter} pred={pred} ({dt:.1f}s) | acc={correct}/{i+1}={correct/(i+1)*100:.1f}%")
+        print(f"  [{i+1}/{total}] {st} gt={gt_letter} pred={pred} gen={repr(gen[:40])} ({dt:.1f}s) | acc={correct}/{i+1}={correct/(i+1)*100:.1f}%")
 
     acc = correct / total if total else 0
     print(f"\n{'='*60}")
