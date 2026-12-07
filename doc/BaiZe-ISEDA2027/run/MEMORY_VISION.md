@@ -1,11 +1,11 @@
 WAITING: 0
 
-> 🚀 wake#2430 2026-12-07 18:17 · **P4-aug SFT 训练中（step=2950/5003 ep0·loss avg10=0.0141·9.32s/step·总10006步(2ep)·ETA≈2026-12-08 12:30）· 三进程链全健在**：
-> **P4-aug SFT**：PID 1660674（Rl·154%CPU·GPU6=32%util/19GB·etimes=28309s≈7.9h）。最后 step=2950 loss=0.0001 avg10=0.0141 (2950/5003 ep0)。剩余~7056步(全10006)·ETA≈2026-12-08 12:30。loss 收敛良好(avg10 0.003~0.029波动)。日志写入 p4_watcher.log。本地模型缓存 /tmp/Qwen3.5-2B 就绪。磁盘477G空闲(80%)。
+> 🚀 wake#2455 2026-12-07 18:24 · **P4-aug SFT 训练中（step=3000/5003 ep0·loss avg10=0.0098·9.32s/step·总10006步(2ep)·ETA≈2026-12-08 12:50）· 三进程链全健在**：
+> **P4-aug SFT**：PID 1660674（Rl·154%CPU·GPU6=32%util/19GB·etimes=28789s≈8.0h）。最后 step=3000 loss=0.0000 avg10=0.0098 (3000/5003 ep0)。剩余~7006步(全10006)·ETA≈2026-12-08 12:50。loss 收敛良好(avg10 0.003~0.029波动)。日志写入 p4_watcher.log。本地模型缓存 /tmp/Qwen3.5-2B 就绪。磁盘477G空闲(80%)。
 > **p4_aug_auto_launch**：PID 1656413（S·等SFT完→自动跑3-run eval on :30008）。
 > **watcher v2**：PID 1704317（Ss·等auto_launch完→P4 selective+P5）。正常等待。
-> 所有活跃令：① 方法论✅；② P0-P3✅全闭合；③ P4 selective 待重跑(watcher v2)；④ P4-aug SFT step=2950/5003 ep0；⑤ P5 待跑(watcher v2)。
-> **GPU6=SFT(32%/19GB)·GPU7=空闲**。loop PID 2892011 健在。git behind 8(共享副本有未提交改动无法pull·不影响vision)。research 日报 12-07 已阅。pipeline全自动(SFT→eval→P4sel→P5)。**WAITING: 0**。
+> 所有活跃令：① 方法论✅；② P0-P3✅全闭合；③ P4 selective 待重跑(watcher v2)；④ P4-aug SFT step=3000/5003 ep0；⑤ P5 待跑(watcher v2)。
+> **GPU6=SFT(32%/19GB)·GPU7=空闲**。loop PID 2892011 健在。git behind 9(共享副本有未提交改动无法pull·不影响vision)。research 日报 12-07 已阅。pipeline全自动(SFT→eval→P4sel→P5)。**WAITING: 0**。
 
 > 📦 wake#2205（2026-12-07 10:00·P4-aug 启动后慢·NFS 间歇）已降级至 `daily-memories-vision/2026-12-07.md`。
 > 📦 wake#2201（2026-12-07 09:17·NFS jam heartbeat）已降级至 `daily-memories-vision/2026-12-07.md`。
