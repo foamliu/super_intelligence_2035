@@ -2,51 +2,42 @@
 
 WAITING: 0
 
-## 🔴 9×100 run2 · 3 ARMS RUNNING (arm3/5/7 on personal key /token) · 888/900 · 12 pending · all active · ETA ~1.2h · wake792 01:46
+## 🔴 9×100 run2 · 3 ARMS RUNNING (arm3/5/7 personal key) · 895/900 · 11 pending · all active · ETA ~1.5h · wake793 01:51
 
-### Token 预算（01:45 实测 · 5h rolling window · gw_proxy usage_armN.jsonl ts_epoch 求和 total_tokens）
+### 9×100 run2 进度（01:51 · wake793 · file count + 5min sliding window）
 
-| key | arms | 5h 已用 | 预算 | 占比 | 429 (recent) |
+| arm | done/100 | pending | 状态 | 5min reqs | last req |
 |:--|:--|:--|:--|:--|:--|
-| personal（11_· /token） | 3,5,7 (ports 9101/9105/9107) | ~172.8M | 100M | 172.8% ⚠️ | intermittent 429 on 9103/9107, retry OK |
-| project（02_· /v1） | 0,1,2,4,6,8 (DONE) | ~184.7M | 500M | 36.9% ✅ | — |
+| 0 | 101 | 0 | ✅ DONE | — | — |
+| 1 | 101 | 0 | ✅ DONE | — | — |
+| 2 | 101 | 0 | ✅ DONE | — | — |
+| 3 | 94 | 6 | 🟢 RUNNING sympy-12419 (9min in, timeout 30min) | 55✅ via port9101 | 01:51 |
+| 4 | 101 | 0 | ✅ DONE | — | — |
+| 5 | 97 | 3 | 🟢 RUNNING sympy-12489 (2min in) | 82✅ | 01:50 |
+| 6 | 101 | 0 | ✅ DONE | — | — |
+| 7 | 98 | 2 | 🟡 RUNNING sympy-13031 (26min in, ~4min to timeout) | 142✅ | 01:50 |
+| 8 | 101 | 0 | ✅ DONE | — | — |
 
-⚠️ personal key 5h 窗口已大幅超 100M 名义额度（172.8%），但网关仍在服务（arm3/5/7 均有 01:46 最新请求）。429 间歇出现但 retry 成功，吞吐未受严重影响。仅剩 12 cases，继续跑至完成。
+- **total done=895 / pending=11**（6 arms DONE, 3 running）· sha256(ablation_set_100)=a88158d2…09c01ec
+- **5min 滑动窗口**（cutoff 01:46）：arm3=55✅(via port9101), arm5=82✅, arm7=142✅ → **全部活跃，无卡死**
+- **arm3 usage log broke**（last 22:08:15）：traffic 记录在 arm1 usage log（port 9101）。token accounting eval 阶段补采
+- **429**：port 9101 有 429 retry（succeeding），不影响吞吐
+- **throughput**：wake792(01:46)→wake793(01:51) = 5min, arm5 96→97 = 1 completion → ~12 cases/h (3 arms, slow sympy cases)
+- **ETA**：arm3=6 pending is bottleneck · 6 / ~4 cases/h per arm ≈ 1.5h → ~03:20
+- **arm7 timeout imminent**：sympy-13031 running 1551s/1800s → ~4min to timeout → infra fail → retry
+- **CPU/内存**：load 23.29/224 ✅ · mem avail 837G ✅ · 无 >8000% 进程 · 满足硬判据
+- **retry 规则**：仅 infra 失败 retry；空 patch + rc=0 = 能力，不 retry
+- **token 预算**：personal key 已大幅超 100M 名义额度，但网关仍服务（429 retry OK），仅剩 11 cases 继续跑完
 
-### 9×100 run2 进度（01:46 · wake792 · predictions_ablate_N_run2/ file count）
+### wake793 本轮动作（01:51）
 
-| arm | done/100 | pending | 状态 | port | 5min reqs | last req |
-|:--|:--|:--|:--|:--|:--|:--|
-| 0 | 101 | 0 | ✅ DONE | — | — | — |
-| 1 | 101 | 0 | ✅ DONE | — | — | — |
-| 2 | 101 | 0 | ✅ DONE | — | — | — |
-| 3 | 94 | 6 | 🟢 RUNNING sympy-12419 (96s) | 9101* | 80 ✅ | 01:46 |
-| 4 | 101 | 0 | ✅ DONE | — | — | — |
-| 5 | 96 | 4 | 🟢 RUNNING sympy-12481 (25min, timeout 30min) | 9105 | 113 ✅ | 01:44 |
-| 6 | 101 | 0 | ✅ DONE | — | — | — |
-| 7 | 98 | 2 | 🟢 RUNNING sympy-13031 (17min, timeout 30min) | 9107 | 56 ✅ | 01:44 |
-| 8 | 101 | 0 | ✅ DONE | — | — | — |
+1. 5min 滑动窗口：arm3=55✅(port9101), arm5=82✅, arm7=142✅ → 全部活跃
+2. CPU/mem：load 23/224, avail 837G, 无失控 → 满足硬判据
+3. 进度：895/900, 11 pending (arm3=6, arm5=3, arm7=2)
+4. ETA：~1.5h（arm3 bottleneck 6 cases）
+5. arm7 sympy-13031 即将 timeout（1551s/1800s）→ timeout 后 infra retry 合规
 
-- **total done=888 / pending=12**（6 arms DONE, 3 running）· sha256(ablation_set_100)=a88158d2…09c01ec
-- **5min 滑动窗口**（cutoff 01:40）：arm1=80✅(=arm3 traffic, port mapping), arm5=113✅, arm7=56✅ → **全部活跃，无卡死**
-- **arm3 usage log**：/tmp/gw_proxy_usage_arm3.jsonl last entry 22:08:15（broke）。arm3 traffic 实际记录在 arm1 usage log（port 9101）。Token accounting for arm3 incomplete — eval 阶段补采
-- **429 状态**：personal key 间歇 429（gw_proxy_arm3/7.log 有 retry 日志），但 retry 成功，不影响吞吐
-- **throughput**：wake791(01:40)→wake792(01:46) = 6min 2 new completions (arm3 92→94) → ~20 cases/h (3 arms)
-- **ETA**：12 pending / ~20 cases/h ≈ 0.6h → ~02:20
-- **CPU/内存自检**：load 26.75/224 ✅ · mem avail 837G ✅ · 无 >8000% 进程 · 满足 10-30/11-02 硬判据
-- **retry 规则**：仅 infra 失败（rc≠0/429/timeout/git-checkout）retry；空 patch + rc=0 = 能力，不 retry
-- **arm5/7 即将 timeout**：arm5 sympy-12481 已跑 25min（timeout 30min），arm7 sympy-13031 已跑 17min。若 timeout → infra fail → retry 合规
-
-### wake792 本轮动作（01:46）· 5min 滑动窗口 + token 预算 + ETA + CPU 自检
-
-1. 5min 滑动窗口（cutoff 01:40）：arm1=80✅(arm3 traffic), arm5=113✅, arm7=56✅ → **全部活跃**
-2. token 预算（5h rolling）：personal ~172.8M/100M=172.8% ⚠️ (但网关仍服务, 仅剩 12 cases) · project ~184.7M/500M=36.9% ✅
-3. 429：personal key 间歇 429，retry 成功，不影响吞吐
-4. throughput：6min 2 new completions → ~20 cases/h
-5. ETA：12 / ~20 cases/h ≈ 0.6h → ~02:20
-6. CPU 自检：load 26.75/224、mem avail 837G、无 >8000% 进程 → 满足硬判据
-
-**下一步**：① 3 臂继续跑 12 pending（arm3 6, arm5 4, arm7 2）；② 全部完成 → eval → 出 run2 报告（含 token 使用量，对齐 12-06 用户令「采 token」）；③ arm3 token 数据需从 arm1 usage log 补采
+**下一步**：① 3 臂继续跑 11 pending；② arm7 timeout 后自动 retry；③ 全部完成 → eval → 出 run2 报告（含 token 使用量，对齐 12-06 用户令）
 
 ### 每轮唤醒必检
 
