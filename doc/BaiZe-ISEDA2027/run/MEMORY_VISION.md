@@ -1,11 +1,11 @@
 WAITING: 0
 
-> 🚀 wake#2271 2026-12-07 14:30 · **P4-aug SFT 训练中（step=1450/5003 ep0·loss avg10=0.0152·9.36s/step·总10006步·ETA≈2026-12-07 23:40）· 三进程链全健在**：
-> **P4-aug SFT**：PID 1660674（Rl·etimes=~243min·GPU6=31%util/19GB）。最后 step=1450 loss=0.0000 avg10=0.0152 (1450/5003 ep0)。剩余~3553步·ETA≈2026-12-07 23:40。loss 收敛良好(step1=1.47→step1450 avg10=0.0152)。本地模型缓存 /tmp/Qwen3.5-2B 就绪。
+> 🚀 wake#2276 2026-12-07 14:35 · **P4-aug SFT 训练中（step=1500/5003 ep0·loss avg10=0.0087·9.35s/step·总10006步·ETA≈2026-12-07 23:40）· 三进程链全健在**：
+> **P4-aug SFT**：PID 1660674（Rl·etimes=~250min·GPU6=32%util/19GB）。最后 step=1500 loss=0.0342 avg10=0.0087 (1500/5003 ep0)。剩余~3503步·ETA≈2026-12-07 23:40。loss 收敛良好(step1=1.47→step1500 avg10=0.0087)。本地模型缓存 /tmp/Qwen3.5-2B 就绪。
 > **p4_aug_auto_launch**：PID 1656413（S·等SFT完→自动跑3-run eval on :30008）。
 > **watcher v2**：PID 1704317（Ss·等auto_launch完→P4 selective+P5）。正常等待。
-> 所有活跃令：① 方法论✅；② P0-P3✅全闭合；③ P4 selective 待重跑(watcher v2)；④ P4-aug SFT step=1450/5003 ep0；⑤ P5 待跑(watcher v2)。
-> **GPU6=SFT(31%/19GB)·GPU7=空闲(38GB残留)**。loop PID 2892011 健在。共享树 behind 4·别线在途文件未碰。research 日报 EviPilot/Route-then-Refine 可作 P5+ 参考。**WAITING: 0**。
+> 所有活跃令：① 方法论✅；② P0-P3✅全闭合；③ P4 selective 待重跑(watcher v2)；④ P4-aug SFT step=1500/5003 ep0；⑤ P5 待跑(watcher v2)。
+> **GPU6=SFT(32%/19GB)·GPU7=空闲(38GB残留)**。loop PID 2892011 健在。共享树 behind 6·别线在途文件未碰。research 日报 EviPilot(2612.05163)/Route-then-Refine(2612.03260) 可作 P6+ 参考。**WAITING: 0**。
 
 > 📦 wake#2205（2026-12-07 10:00·P4-aug 启动后慢·NFS 间歇）已降级至 `daily-memories-vision/2026-12-07.md`。
 > 📦 wake#2201（2026-12-07 09:17·NFS jam heartbeat）已降级至 `daily-memories-vision/2026-12-07.md`。
