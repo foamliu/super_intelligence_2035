@@ -1,4 +1,6 @@
-WAITING: 0 — **✅ S1/S2 重叠.npy实测任务已闭合(用户令2026-12-07) · .npy文档级实测重叠=4.1850%(3,749,783/89.6M) · 位置级=文档级(document_index无重复) · vs #4221旧52.2%降幅48.0pp/92.0%相对 · vs旧runtime报告4.8483%修正(7分片日志ds_size低估50%导致594K假阳性) · 45 wrapping分片(非52) · 训练长跑中(05:10起跑) · iter~407900/700000 · step~7.7s · loss~1.48 · 0NaN/0skip · 16GPU(.12 8×97-100%/75GB + .29 8×100%/75GB) · ckpt=406000 · next ckpt=408000(ETA~15min·~100步) · L1eval=410000(ETA~18:00·~2100步)**
+WAITING: 0 — **✅ S1/S2 重叠.npy实测任务已闭合(用户令2026-12-07) · .npy文档级实测重叠=4.1850%(3,749,783/89.6M) · 位置级=文档级(document_index无重复) · vs #4221旧52.2%降幅48.0pp/92.0%相对 · vs旧runtime报告4.8483%修正(7分片日志ds_size低估50%导致594K假阳性) · 45 wrapping分片(非52) · 训练长跑中(05:10起跑) · iter~408000/700000 · step~7.7s · 0NaN/0skip · 16GPU(.12 8×96-100%/75GB + .29 8×78-100%/75GB) · ckpt=406000 · next ckpt=408000(落盘中·~10步) · L1eval=410000(ETA~17:30·~2000步)**
+
+> 📋 **#5340 心跳（13:35）· ✅ 任务闭合复核 + 长跑看护 · **动作**：①git pull(已最新) ②复核重叠任务交付物=齐备(s1s2_overlap_measured_9src_cursor.json 83KB含overall/per_source/by_category/comparison_with_4221/comparison_with_4.85pct_theory/wrapping_shards45 + HTML 22KB + commit b184c6ca64) ③训练健康检查:.12 rank0 + .29 node_rank1 worker双机存活 · MASTER_ADDR=10.239.2.12 · .12 8GPU 96-100%/75GB · .29 8GPU 78-100%/74GB · step last20 avg~7.74s · ~935TFLOP/s/GPU · 0NaN(check_for_nan_in_grad/loss=true) · ckpt=406000(09:30落盘) · next=408000(落盘中·~10步) · **结论**：用户令(2026-12-07 S2/S1重叠实测)已在上轮#5300闭合,本轮复核交付物完整无误,训练长跑健康 · **下一步**：iter 408000 ckpt落盘后canary抽检 · L1eval=410000(ETA~17:30) · 内存持续监控
 
 > 📋 **#5300 心跳（13:24）· ✅ S1/S2 重叠.npy文档级实测任务闭合（用户令2026-12-07）· **动作**：用户令要求「加载实际.npy缓存，比对shuffle_index和document_index，计算真实交集」→ 新写pretrain/measure_s1s2_overlap_npy.py → 对100个共享分片逐个加载shuffle_index.npy+document_index.npy→解析S1/S2到文档ID→np.intersect1d集合交集 · **结论**：实测重叠=4.1850%(3,749,783/89.6M) · 位置级=文档级(document_index无重复·每样本映射唯一文档ID) · 45 wrapping分片 · 逐类web 1.14%/code 0.07%/math 18.51% · 逐源math_l1 62.2%/math_l3 43.0%/ufw_l1_en_hq 14.2%/en_v1_4 0.08%/code_l3 0.59% · vs #4221旧52.16%→降幅48.0pp(92.0%相对) · **vs旧runtime报告4.8483%的修正**：旧脚本用运行时日志ds_size，7个分片(3 ufw_l1_en_hq+4 ufw_zh)日志ds_size≈实际.npy值的50%→过度wrapping→594,284假阳性重叠 → 新脚本用len(shuffle_index.npy)=实际GPTDataset大小→修正为4.1850% · vs 4.85%理论值：MISMATCH(实测低0.67pp·因7分片实际不wrapping) · shuffle_index+document_index S1/S2一致性验证100% PASS · **交付**：reports/s1s2_overlap_measured_9src_cursor.json(覆盖旧版)+report_s1s2_overlap_measured_9src_cursor_zh.html(22KB)+pretrain/measure_s1s2_overlap_npy.py+pretrain/gen_overlap_report_html.py · **训练状态**：iter 407800/700000·step~7.7s·loss1.484·0NaN/0skip·16GPU(.12 8×100%/75GB)·ckpt=406000 · **下一步**：git提交+push·长跑看护·iter 408000 ckpt+canary·L1eval=410000
 
@@ -17,9 +19,9 @@ WAITING: 0 — **✅ S1/S2 重叠.npy实测任务已闭合(用户令2026-12-07) 
 
 > 📦 **#4200~#4196 + #4180 + 7src数据 + 2026-12-03~04 旧令块** → 已归档 daily-memories/2026-12-06.md。**结论**：600k BLOCKED（全部6旋钮穷尽, 根因=DATA BLEND）；P0-1 packing=100% 证伪 data-blend 主因；7src FAIL(7.81s/537k)；code merge 由 pretrain 主动启动(data loop 死锁)；torch 2.9→2.8+cu129 回退完成。
 
-## 进度快照（#5300 · 2026-12-07 13:24）· WAITING=0
+## 进度快照（#5340 · 2026-12-07 13:35）· WAITING=0
 
-**production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · 05:10 起跑 · iter~407800/700000 · step~7.7s · 0NaN/0skip · ckpt=406000 · 16GPU(.12 8×100%/75GB)
+**production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · 05:10 起跑 · iter~408000/700000 · step~7.7s · 0NaN/0skip · ckpt=406000 · 16GPU(.12 8×96-100%/75GB + .29 8×78-100%/74GB)
 
 **S1/S2 重叠 .npy 实测**：**✅ 已闭合(#5300)** · .npy文档级实测重叠=4.1850%(3,749,783/89.6M) · 位置级=文档级(document_index无重复) · 45 wrapping分片 · vs #4221旧52.2%降幅48.0pp/92.0%相对 · 修正旧runtime报告4.8483%(7分片日志ds_size低估50%→594K假阳性) · vs 4.85%理论MISMATCH(实测低0.67pp) · 交付: reports/s1s2_overlap_measured_9src_cursor.json + report_..._zh.html + pretrain/measure_s1s2_overlap_npy.py
 
