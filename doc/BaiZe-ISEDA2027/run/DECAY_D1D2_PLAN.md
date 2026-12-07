@@ -256,17 +256,32 @@ WSD Schedule:
 
 ### 4.4 D2 数据源清单
 
+#### D2 分词状态（2026-12-07 更新）
+
+| 分词源 | parquet 输入 | 分词输出 (.bin) | tokens | 状态 |
+|:--|:--|:--|:--|:--|
+| prolong | 64GB (58275 docs) | ~109GB (est) | ~27B (est) | ⏳ 分词中(.29 PID 1594282) |
+| wholebooks | 43GB (201994 docs) | 73GB | 18.44B | ✅ DONE |
+| nextlong | 22GB (20500 docs) | 17GB | 4.32B | ✅ DONE |
+| mixcontext | 35GB (72000 docs) | 35GB | 9.19B | ✅ DONE |
+| synth_retrieval | — | 2.5GB | 636.2M | ✅ DONE |
+| longalign | 768MB (9888 docs) | 587MB | 153.7M | ✅ DONE |
+| **D2 长文档合计** | | | **~32.3B + prolong** | **5/6 DONE** |
+
+> D2 blend TSV: `code/baize-llm/configs/blend_d2_template.tsv`（11 源 / prop=1.000）
+> gen_blend --verify 待 prolong .idx 产出后 PASS
+
 #### 长文档来源
 
 | 来源 | HF Repo | 内容 | 最大文档长度 | 状态 | 实测大小 |
 |:--|:--|:--|:--|:--|:--|
-| ProLong 数据 | princeton-nlp/prolong-data-512K | 书籍 / 代码仓库 / 论文 | ~512K tokens | ✅ 已下载 | 122.4 GB / 10,062 files |
-| LongAlign | THUDM/LongAlign-10k | 长文本指令 + 长文档 | ~128K+ | ✅ 已下载 | 655 MB / 9 files |
-| Whole-Books | ysngkil/whole-books | 完整书籍 | ~500K+ | ✅ 已下载 | 27.2 GB / 147 files |
+| ProLong 数据 | princeton-nlp/prolong-data-512K | 书籍 / 代码仓库 / 论文 | ~512K tokens | ✅ 已下载·⏳分词中 | 64 GB parquet / 58275 docs |
+| LongAlign | THUDM/LongAlign-10k | 长文本指令 + 长文档 | ~128K+ | ✅ 已分词 | 153.7M tok |
+| Whole-Books | ysngkil/whole-books | 完整书籍 | ~500K+ | ✅ 已分词 | 18.44B tok |
 | InfLLM-V2 | openbmb/InfLLM-V2-data-5B | 长上下文训练数据 | ~128K+ | ✅ 已下载 | 16.1 GB / 66 files |
-| NExtLong | caskcsg/NExtLong-128K-dataset | 128K 长文本 | ~128K | ✅ 已下载 | 22.0 GB / 627 files |
+| NExtLong | caskcsg/NExtLong-128K-dataset | 128K 长文本 | ~128K | ✅ 已分词 | 4.32B tok |
 | LongData-Corpus | yuyijiong/LongData-Corpus | 长文本语料 | ~128K+ | ✅ 已下载 | 36.1 GB / 235 files |
-| mix-context-128k | ghostcc3/mix-context-post-training-128k | 128K 后训练 | ~128K | ✅ 已下载 | 34.8 GB / 690 files |
+| mix-context-128k | ghostcc3/mix-context-post-training-128k | 128K 后训练 | ~128K | ✅ 已分词 | 9.19B tok |
 | RULER-1M | self-long/RULER-llama3-1M | 1M 评测/合成 haystack | ~1M | ✅ 已下载 | 5.5 GB / 360 files |
 | oellm-pilot | birgermoell/oellm-longctx-tokenized-128k-256k-pilot-v1 | 已分词长上下文 | ~256K | ✅ 已下载 | 3.1 GB / 69 files |
 | PG-19 | deepmind/pg19 | 古登堡长文 | ~100K+ | ✅ 已下载 | 495 KB / 18 files |

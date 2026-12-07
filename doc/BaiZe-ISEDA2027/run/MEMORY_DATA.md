@@ -1,6 +1,22 @@
 # MEMORY_DATA.md — BaiZe 正式训练数据准备 · 运行时状态
 
-WAITING: 0
+WAITING: 1
+
+> ## 🔧 D2 分词进度（2026-12-07 09:42）· prolong 分词中·wholebooks 已完成·5/6 DONE
+>
+> **D2 长文档分词状态**：
+> | 源 | tokens | 状态 |
+> |:--|:--|:--|
+> | longalign | 153.7M | ✅ DONE |
+> | nextlong | 4.32B | ✅ DONE |
+> | mixcontext | 9.19B | ✅ DONE |
+> | synth_retrieval | 636.2M | ✅ DONE |
+> | wholebooks | 18.44B | ✅ DONE（本轮补 .done 标记） |
+> | **prolong** | ~27B (est) | ⏳ 分词中（.29 PID 1594282, ETA ~13-16h） |
+>
+> **本轮动作**：wholebooks 已完成（.bin/.idx/.json 齐备，补 .done）；prolong 删除 partial .bin 后在 .29 重新分词；D2 blend TSV 已更新 token 数 + epoch；DECAY_D1D2_PLAN.md §4.4 已更新。
+> **阻塞**：prolong 分词完成前 gen_blend --verify 无法 PASS（.idx 缺失）。下次唤醒检查 .idx/.json 是否产出 → 补 .done → gen_blend --verify → MEMORY 收尾。
+> **pretrain 影响**：step time 7.54-7.74s（<8.0s 阈值），无影响。
 
 > ## 🔧 修复方案就绪（2026-12-07 09:28）· CLAMP shim v2 可实现 0% 重叠 · 待用户批准部署
 >
