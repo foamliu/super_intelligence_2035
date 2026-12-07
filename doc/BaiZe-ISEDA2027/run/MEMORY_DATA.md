@@ -17,8 +17,9 @@ WAITING: 0
 >
 > **prolong 修复历程**：c5/c6 Stale NFS crash → .bin 完整但 .idx 缺失 → regen_idx.py 从 .bin 扫描 EOD 重建索引(~2min/chunk)。c2/c4 同样 crash → monitor 自动 regen_idx。c3 自然完成(.idx 正常写入)。8/8 chunks DONE → merge followup 自动 merge → prolong_text_document.bin(123.3GB)/.idx/.json/.done。
 > **D2 blend TSV**: `code/baize-llm/configs/blend_d2_template.tsv`（14 源 / prop=1.000 / token 数已回填）
-> **D2 gen_blend --verify: PASS**（2026-12-07 17:46，81 shard 全部解析通过，weight_sum=1.000000）
-> **本轮动作（R2042, 17:46）**：① 确认 c3 自然完成(.idx 正常) ② merge followup 自动 merge 8 chunks → prolong 30.83B tok ③ gen_blend --verify PASS ④ 更新 blend_d2_template.tsv token 数 ⑤ 更新 DECAY_D1D2_PLAN.md ⑥ 更新 MEMORY
+> **D2 gen_blend --verify: PASS**（2026-12-07 17:46 + R2043 复验，33 shard 全部解析通过，weight_sum=1.000000）
+> **本轮动作（R2043, 17:55）**：复验 D2 全部交付物 — ① 6/6 源 .bin/.idx/.json/.done 齐备（prolong 123.3GB/30.83B tok, wholebooks 73.8GB/18.44B tok）② D1 8/8 源 .done 齐备 ③ gen_blend --verify PASS（weight_sum=1.000000）④ 清理 TSV 过期注释（"分词中"→"DONE"）⑤ DECAY_D1D2_PLAN.md D2 token 数已回填
+> **上轮动作（R2042, 17:46）**：① 确认 c3 自然完成(.idx 正常) ② merge followup 自动 merge 8 chunks → prolong 30.83B tok ③ gen_blend --verify PASS ④ 更新 blend_d2_template.tsv token 数 ⑤ 更新 DECAY_D1D2_PLAN.md ⑥ 更新 MEMORY
 > **下一步**：D2 数据准备全部完成。等 D1 在 S2 完成(ETA~2026-12-25)后启动 Decay 训练。无阻塞。
 > **pretrain 影响**：8 GPU 满载运行中；分词期间 step time 7.77-8.13s（可控，<8.0s avg10 阈值）。
 
@@ -115,11 +116,11 @@ WAITING: 0
 > **夜间令: canary 200 已通过✅·READY 已写✅·用户08:30已到岗·训练运行中(iter 405540)·内存持续增长⚠️(.12 Anon=969GB SwapFree=380MB / .29 Anon=961GB SwapFree=2.8GB)·待用户决定corrected JSON部署**
 
 ```
-PHASE:        🔧 D2 prolong 分词 5/8 DONE(c0,c1,c5,c6,c7) + c2/c3/c4 tokenizing(ETA~18:00-18:30) · c234 monitor PID 308533 alive · merge followup PID 3090239 alive · 5/6 D2 DONE · gen_blend --verify 仅 prolong 缺失 · D1 8/8 DONE + gen_blend PASS
-已完成:       D2 5/6 源分词(longalign/nextlong/mixcontext/synth_retrieval/wholebooks) · prolong 5/8 chunks DONE(c0,c1,c5,c6,c7) · c5/c6 .idx 从 .bin 重建(regen_idx.py,~2min each) · D2 blend TSV(11源/prop=1.000) · D1 8/8 源 DONE · D1 gen_blend --verify PASS
-当前动作:     17:30 R2041：c2/c3/c4 仍 tokenizing(.29:c2 PID 2974755, .12:c3 PID 1619577/c4 PID 1619582, 3h40m, .bin 15-16G growing) · c234 monitor PID 308533 每 120s 检查(若 crash → 自动 regen_idx) · merge followup PID 3090239 等待 8/8 → auto merge · pretrain step 7.77-8.13s
-下一步:       检查 8/8 .bin+.idx → merge followup auto merge → prolong_text_document.{bin,idx,json,done} → gen_blend.py --tsv blend_d2_template.tsv --verify PASS → 更新 DECAY_D1D2_PLAN.md D2 token 量 → MEMORY「D2 6/6 DONE + 总 token 量」
-阻塞:         prolong c2/c3/c4 异步分词中（ETA~18:00-18:30 Dec 7），无外部阻塞
+PHASE:        ✅ D1+D2 数据准备全部完成 · 6/6 D2 源 DONE · 8/8 D1 源 DONE · gen_blend --verify PASS · DECAY_D1D2_PLAN.md 已回填 · 等 S2 完成(ETA~2026-12-25)后启动 Decay
+已完成:       D2 6/6 源分词(longalign/nextlong/mixcontext/synth_retrieval/wholebooks/prolong) · prolong 8/8 chunks merged(30.83B tok) · c5/c6 .idx 从 .bin 重建(regen_idx.py) · D2 blend TSV(11源/prop=1.000) · D2 gen_blend --verify PASS(33 shard) · D1 8/8 源 DONE · D1 gen_blend --verify PASS · DECAY_D1D2_PLAN.md D2 token 数已回填(63.57B)
+当前动作:     R2043 17:55：复验 D2 全部交付物 — 6/6 源 .bin/.idx/.json/.done 齐备 · gen_blend --verify PASS · 清理 TSV 过期注释
+下一步:       无（D1+D2 数据准备全部完成）。等 S2 训练完成(ETA~2026-12-25)后启动 Decay 训练。CLAMP shim v2(0% 重叠) 待用户批准部署。
+阻塞:         无
 ERROR_COUNT:  0
 ```
 >
