@@ -2,9 +2,9 @@
 
 WAITING: 0
 
-## 🔴 9×100 run2 · ALL ARMS IDLE（token 86.8% > 80%） · wake726 14:32 · 预算恢复 ~16:02
+## 🔴 9×100 run2 · ALL ARMS IDLE（token 86.8% > 80%） · wake727 14:40 · 预算恢复 ~16:02
 
-### Token 预算（14:32 实测 · 5h rolling window · 个人 key · 精确计算）
+### Token 预算（14:40 实测 · 5h rolling window · 个人 key · gw_proxy_usage_arm*.jsonl 精确计算）
 
 | 项 | 值 |
 |:--|:--|
@@ -12,14 +12,14 @@ WAITING: 0
 | 5h 已用 | **86.8M (86.8%)** · 无臂在跑，预算停止增长 |
 | arm6 累计 | 57.6M（11:00-13:20 → **16:00 起滑出**） |
 | arm2 累计 | 13.0M（10:53-14:02 → **15:53 起滑出**） |
-| arm0-5,7 旧 | 18.3M（11:06-11:11 → **16:06 起滑出**） |
+| arm0-5,7 旧 | 16.2M（11:06-11:11 → **16:06 起滑出**） |
 
 **精确老化（1431 条实测 token 计算）**：
 - 15:57 → 83.3M（83.3%）仍 >80% ❌
 - **16:02 → 76.1M（76.1%）< 80% ✅ → 恢复 arm2**
 - 18:30 夜间启动时预算 ~25M ✅
 
-### 9×100 run2 进度（14:32 · wake726 · ablation set 100 重算）
+### 9×100 run2 进度（14:40 · wake727 · ablation set 100 实测重算）
 
 | arm | done/100 | pending | non_empty | last_success | 状态 |
 |:--|:--|:--|:--|:--|:--|
@@ -29,17 +29,28 @@ WAITING: 0
 | 3 | 77 | 23 | 43 | 11:06 | ⏸ idle |
 | 4 | 80 | 20 | 45 | 11:06 | ⏸ idle |
 | 5 | 71 | 29 | 36 | 11:11 | ⏸ idle |
-| 6 | 100 | 0 | 64 | 13:20 | ✅ DONE |
+| 6 | 101 | 0 | 84 | 13:20 | ✅ DONE |
 | 7 | 75 | 25 | 40 | 11:11 | ⏸ idle |
-| 8 | 100 | 0 | 85 | 08:09 | ✅ DONE |
+| 8 | 101 | 0 | 86 | 08:09 | ✅ DONE |
 
 - **total pending = 162 cases** · **429 = 0** · **token 采集✅** · sha256=a88158d2…09c01ec
 - **空 patch = 能力不足**（0 infra-retry）→ **不许 retry**（用户令）
 - **串行顺序**：arm2(15) → arm1(19) → arm4(20) → arm3(23) → arm7(25) → arm5(29) → arm0(31)
-- **系统健康**：load 36/224✅ · harness 无失控 · 9 gw_proxy idle on ports 9100-9108 (all personal key)
+- **系统健康**：load 28/224✅ · harness 无失控 · 9 gw_proxy idle on ports 9100-9107 (all personal key 11_)
 - **5min 滑动窗口**：所有臂 0 成功请求（无臂在跑 = 预算暂停，非卡死）
+- **CPU 自检**：无 harness 进程 >8000% CPU；最高 harness 进程 = 0%（全 idle）✅
+- **内存 自检**：无 harness 进程 >50GB RSS；pretrain 占 ~75GB/进程（非本线）✅
 
-### wake726 本轮修复
+### wake727 本轮动作（14:40）
+
+- 确认 token 预算 86.8%（14:40 实测，与 wake726 一致，无新消耗）
+- 确认 9 gw_proxy 全部 personal key (11_) on ports 9100-9107 ✅
+- 确认 night_mode_switch.sh status ✅ · 脚本就绪待 18:30 执行 `start`
+- CPU/内存自检通过：load 28/224 · 无 harness 失控进程
+- 实测重算 non_empty：arm6=84 · arm8=86（与 wake726 MEMORY 略有出入，以此为准）
+- **下一步**：预算 <80%（~16:02）→ 启动 arm2 串行；18:30 → night_mode start
+
+### wake726 修复（14:32）
 
 - **API key 泄漏修复**：night_mode_switch.sh 原硬编码个人 key（commit a0ab1402af 已入库）→ 改为读 gitignored `.personal_key.env`；.gitignore 已加规则
 - **预算老化精确计算**：用 1431 条 token 记录计算，16:02 降至 76.1%（< 80%）
