@@ -1,7 +1,7 @@
 WAITING: 0
 
-> 🚀 wake#2876 2026-12-08 05:06 · **P4-aug SFT ep1训练中（step=7300=ep1·2297/5003·9.10s/step·ETA≈12-08 12:00）· 三进程全健在·无异常**：
-> **P4-aug SFT**：PID 1660674（Rl·149%CPU·etime 18h41m·GPU6=31%util/19.3GB）。ep0(5003步)已完成·ep1 step=2297/5003(46%)·avg10=0.0052·loss=0.0001。剩余≈2706步×9.10s≈6.84h→ETA≈2026-12-08 12:00。log最新确认=step7300（p4_watcher.log·05:06写入·间隔正常）。
+> 🚀 wake#2879 2026-12-08 05:10 · **P4-aug SFT ep1训练中（step=7300=ep1·2297/5003·9.10s/step·ETA≈12-08 12:00）· 三进程全健在·无异常**：
+> **P4-aug SFT**：PID 1660674（Rl·149%CPU·etime 18h45m·GPU6=31%util/19.3GB）。ep0(5003步)已完成·ep1 step=2297/5003(46%)·avg10=0.0052·loss=0.0001。剩余≈2706步×9.10s≈6.84h→ETA≈2026-12-08 12:00。log最新确认=step7300（p4_watcher.log·05:04写入·间隔正常）。
 > **p4_aug_auto_launch**：PID 1656413（S·etime 18h43m·等SFT 2ep完→自动跑3-run eval on :30008/GPU6）。
 > **watcher v2**：PID 1704317（Ss·etime 18h13m·等auto_launch完→P4 selective+P5）。正常等待。
 > 所有活跃令：① 方法论✅；② P0-P3✅全闭合；③ P4 selective 待重跑(watcher v2)；④ P4-aug SFT ep1 step=2297/5003(46%)；⑤ P5 待跑(watcher v2)。
