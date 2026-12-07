@@ -2,52 +2,55 @@
 
 WAITING: 0
 
-## 🔴 9×100 run2 · 1-arm 串行模式 · wake720 13:11
+## 🔴 9×100 run2 · 1-arm 串行模式 · wake721 13:31
 
-### ✅ 用户令 2026-12-07 10:3x · 切个人 token plan + 修 429 + 降并发到 1 臂 · 已执行
+### ✅ 用户令 2026-12-07 10:3x · 全部已执行 + retry 规则修复
 
 1. **canary+切key+429消除** ✅：9 gw_proxy 全切个人 token key，429=0
 2. **429 检测盲区修复** ✅：5min 滑动窗口检查常驻
-3. **降并发到 1 臂** ✅：仅保留 arm6 串行跑
+3. **降并发到 1 臂** ✅：白天 1 臂串行
 4. **ETA 改实时吞吐** ✅ · **进度带时间戳** ✅
+5. **retry 规则修复** ✅（wake721）：`is_predicted()` 改为跳过 ability-issue empty patches（rc=0 无 error 字段），只 retry infra 失败（rc≠0 / classification=infra）。**全 9 臂 279 个 empty patches 均为 bare（无 error 字段）= 能力问题，全部不再 retry**。arm6 已 kill（101/100，停止 retry 能力问题 empty patches）。
+6. **arm2 已启动**（PID=1524662 · 13:30:47 · pending=18 never-touched cases）
 
-### Token 预算（13:11 实测 · 5h rolling window · 个人 key）
+### Token 预算（13:31 实测 · 5h rolling window · 个人 key）
 
 | 项 | 值 |
 |:--|:--|
 | 预算 | 100M tok / 5h 滚动窗口（个人 key 独立额度池） |
-| arm6 5h 用量 | **54.3M (54.3%)** / 852 reqs · last=13:11:23 |
-| 窗口剩余 | 45.7M (45.7%) ✅ 远未到 80% |
-| 速率 | ~25M/h（retry pass 重 token 阶段，arm6 完成后会降） |
+| 5h 已用 | **78.5M (78.5%)** / 902+ reqs · last=13:18:49 |
+| 窗口剩余 | 21.5M (21.5%) · 接近 80% 阈值，持续监控 |
+| arm6 累计 | 56.9M（已 kill，不再消耗）|
 | 接近 80% 即停当前臂等窗口刷新 | 80M tok |
 
-### 9×100 run2 进度（13:11 · wake720 · 1-arm 串行 · arm6 活跃）
+### 9×100 run2 进度（13:31 · wake721 · 1-arm 串行 · arm2 活跃）
 
-> ⚠️ **pending 口径**：runner 的 `pending` = empty-patch 重试 + 从未触及。arm6 100 ids 全覆盖，retry pass 已完成 25/44，剩余 19 empty × ~2.6min → ETA ~14:00。
+> ✅ **pending 口径已修正**：pending = 仅从未触及的 case（100 - done_ids）。empty patches = 能力问题，不再 retry。
 
-| arm | done_ids/100 | empty(retry) | non_empty | last_success | 状态 |
+| arm | done_ids | pending | non_empty | last_success | 状态 |
 |:--|:--|:--|:--|:--|:--|
-| 0 | 69 | 31 | 33 | 11:04:16 | ⏸ killed(串行待启) |
-| 1 | 81 | 19 | 42 | 11:05:54 | ⏸ killed(串行待启) |
-| 2 | 82 | 18 | 49 | 11:01:43 | ⏸ killed(串行待启) |
-| 3 | 77 | 23 | 43 | 11:06:06 | ⏸ killed(串行待启) |
-| 4 | 80 | 20 | 45 | 11:06:50 | ⏸ killed(串行待启) |
-| 5 | 71 | 29 | 36 | 11:06:18 | ⏸ killed(串行待启) |
-| **6** | **100** | **20** | **80** | **13:11:09** | ▶️ **ACTIVE**（PID=3935879 · retry pass 19 empty · ETA ~14:00） |
-| 7 | 75 | 25 | 40 | 11:05:28 | ⏸ killed(串行待启) |
-| 8 | 100 | 0 | 85 | 08:09:45 | ✅ DONE |
+| 0 | 69 | 31 | 33 | 11:04:16 | ⏸ waiting |
+| 1 | 81 | 19 | 42 | 11:05:54 | ⏸ waiting |
+| **2** | **82** | **18** | **49** | **13:30:47** | ▶️ **ACTIVE**（PID=1524662 · 18 pending） |
+| 3 | 77 | 23 | 43 | 11:06:06 | ⏸ waiting |
+| 4 | 80 | 20 | 45 | 11:06:50 | ⏸ waiting |
+| 5 | 71 | 29 | 36 | 11:06:18 | ⏸ waiting |
+| 6 | 101 | 0 | 83 | 13:18:49 | ✅ DONE（killed at 101/100，停止 retry） |
+| 7 | 75 | 25 | 40 | 11:05:28 | ⏸ waiting |
+| 8 | 101 | 0 | 85 | 08:09:45 | ✅ DONE |
 
-- **total empty (arms 0-5,7)** = 165 cases
-- **429 = 0**（新 key 独立额度池 · arm6 gw_proxy 852 reqs 0 429）
-- **arm6 5min 滑动窗口**：34 reqs · last_success=13:11:23（2s前）· ✅ **正常推进，非卡死**
-- **arm6 10min 窗口**：87 reqs（实时吞吐 ✅）
-- **实时吞吐**（arm6 retry pass · 25 cases / 64min = ~2.6min/case）：~23 cases/h
-- **ETA**：arm6 retry ~14:00 完成 → 串行 arm2(18)→arm1(19)→arm4(20)→arm3(23)→arm7(25)→arm5(29)→arm0(31) · 白天 1 臂到 18:30 可跑 ~20 cases → 夜间 18:30 切 7 臂 ~92 cases/5h → **预计 12-08 完成全部 9×100 run2**
-- **串行顺序**：arm6(~14:00) → arm2 → arm1 → arm4 → arm3 → arm7 → arm5 → arm0
+- **total pending = 165 cases**（仅 never-touched，不含 empty-patch retries）
+- **429 = 0**（新 key 独立额度池）
+- **arm2 5min 滑动窗口**：刚启动，首 case 进行中（astropy__astropy-14369）
+- **ETA（实时吞吐）**：165 cases / 539 cases/天 = **今晚下班窗口跑完**
+  - 白天 13:31→18:30（~5h, 1 arm）：~27 cases → arm2(18) + arm1 部分(9)
+  - 夜间 18:30→09:30（15h, 7 arms）：~485 capacity → 剩余 ~138 cases → **今晚完成**
+- **串行顺序**：arm2(18) → arm1(19) → arm4(20) → arm3(23) → arm7(25) → arm5(29) → arm0(31)
 - **启动下一臂**：`ABLATION_IDS_FILE=<abs>/ablation_set_100.txt bash run/harness/serial_arm_runner.sh <arm_id> run2`
 - **token 采集✅ 双源**：pred JSON[0].usage + gw_proxy per-arm usage log
 - ablation_set_100.txt sha256=a88158d2…09c01ec
-- **系统健康**：load 29.6/224✅ · mem avail 785G✅ · 无 CPU/mem 失控 · top harness CPU=12.4%(bun)✅ · pretrain torchrun RUNNING✅
+- **is_predicted() 修复**：`run_verified_full.py:327-355` — empty patch 无 error 字段 = ability issue → skip（不 retry）
+- **系统健康**：load 30.6/224✅ · mem avail 780G✅ · top harness CPU=5.2%(bun)✅ · pretrain torchrun RUNNING✅
 
 ### 🔜 18:30 夜间 7 臂切换计划（用户令 2026-12-07）
 

@@ -326,7 +326,9 @@ def predict_one(harness: str, inst: dict, workdir: Path, data_dir: Path | None =
 
 def is_predicted(harness: str, iid: str) -> bool:
     """Check if instance already has a valid prediction (checkpoint resume).
-    Only skip if patch is non-empty — empty-patch predictions (429/infra) must be re-run."""
+    Skip if patch is non-empty, OR if patch is empty but it's an ability issue
+    (no infra error indicators). Only retry empty patches that have infra error
+    fields (rc/returncode/error/classification=infra)."""
     f = PRED_DIR / f"{harness}__{iid}.json"
     if not f.exists() or f.stat().st_size < 30:
         return False
@@ -334,7 +336,20 @@ def is_predicted(harness: str, iid: str) -> bool:
         preds = json.loads(f.read_text())
         if not preds:
             return False
-        return bool(preds[0].get("model_patch", "").strip())
+        rec = preds[0]
+        patch = rec.get("model_patch", "").strip()
+        if patch:
+            return True
+        # Empty patch — distinguish ability issue from infra failure
+        infra_keys = {"rc", "returncode", "error", "classification", "timeout"}
+        has_infra_indicator = any(k in rec for k in infra_keys)
+        if has_infra_indicator:
+            rc = rec.get("rc", rec.get("returncode", 0))
+            cls = rec.get("classification", "")
+            if rc != 0 or cls in ("infra", "blocked") or rec.get("error"):
+                return False
+        # No infra indicator or rc=0 with no error = ability issue → skip
+        return True
     except Exception:
         return False
 
