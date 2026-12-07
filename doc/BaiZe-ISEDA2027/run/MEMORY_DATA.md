@@ -2,7 +2,7 @@
 
 WAITING: 1
 
-> ## 🔧 D2 分词进度（2026-12-07 10:50）· prolong 分词中(.29 PID 1594282 alive 69min, .bin=6.92GB growing, nice=19/ionice=idle ✅, rate~93.6MB/min 5s实测)·5/6 DONE · D1 8/8 DONE + gen_blend PASS
+> ## 🔧 D2 分词进度（2026-12-07 10:58）· prolong 分词中(.29 PID 1594282 alive 75min, .bin=7.39GB growing, nice=19/ionice=idle ✅, rate~93.6MB/min 10s实测)·5/6 DONE · D1 8/8 DONE + gen_blend PASS
 >
 > **D2 长文档分词状态**：
 > | 源 | tokens | 状态 |
@@ -12,11 +12,11 @@ WAITING: 1
 > | mixcontext | 9.19B | ✅ DONE |
 > | synth_retrieval | 636.2M | ✅ DONE |
 > | wholebooks | 18.44B | ✅ DONE（.bin 73.8GB/.idx 4.0MB/.json/.done 齐备，2026-12-07 09:37 确认） |
-> | **prolong** | ~27.3B (est, ~109GB .bin) | ⏳ 分词中（.29 PID 1594282 alive 69min, .bin=6.92GB growing, rate~93.6MB/min 5s实测, nice=19/ionice=idle ✅, ETA~18.2h → ~05:00 Dec 8） |
+> | **prolong** | ~27.3B (est, ~109GB .bin) | ⏳ 分词中（.29 PID 1594282 alive 75min, .bin=7.39GB growing, rate~93.6MB/min 10s实测, nice=19/ionice=idle ✅, ETA~19.3h → ~06:00 Dec 8） |
 >
-> **本轮动作（R2013, 10:50）**：① 巡检 prolong 进程存活（.29 PID 1594282 alive 69min, nice=19, ionice=idle, .bin=6.92GB growing, rate~93.6MB/min 5s实测）；② 确认 wholebooks DONE（.bin 73.8GB/.idx 4.0MB/.done/.json 齐备）；③ D2 blend TSV (blend_d2_template.tsv) 11 源 prop=1.000 正确（long_doc=0.45/synth=0.20/d1_retention=0.20/short_pt=0.10/long_instr=0.05）；④ D2 gen_blend --verify FAIL（仅 prolong .idx 缺失，其余 10 源全 PASS，预期行为）；⑤ pretrain 运行正常（.12 iter~406k, step 7.61-7.91s <8.0s 阈值 ✅, ckpt=406000 已保存）；⑥ .29 load avg 27.20（pretrain workers+prolong, 正常）；⑦ .12 load avg 27.70（pretrain workers, 正常）；⑧ 内存 .12 MemAvail=749GB SwapFree=495MB / .29 MemAvail=933GB SwapFree=890MB（正常）；⑨ 更新 DECAY_D1D2_PLAN.md prolong 进度。
+> **本轮动作（R2014, 10:58）**：① 巡检 prolong 进程存活（.29 PID 1594282 alive 75min, nice=19, ionice=idle, .bin=7.39GB growing, rate~93.6MB/min 10s实测）；② 确认 wholebooks DONE（.bin 73.8GB/.idx 4.0MB/.done/.json 齐备, tokens=18,441,052,087）；③ D2 blend TSV (blend_d2_template.tsv) 11 源 prop=1.000 正确；④ D2 gen_blend --verify FAIL（仅 prolong .idx 缺失，其余 10 源全 PASS，预期行为）；⑤ pretrain 运行正常（.12 step 7.52-7.71s avg~7.64s <8.0s 阈值 ✅）；⑥ .29 load avg 25.21 / .12 load avg 25.12（正常）；⑦ 内存 .12 MemAvail=748GB SwapFree=495MB / .29 MemAvail=932GB SwapFree=885MB（正常）；⑧ 更新 DECAY_D1D2_PLAN.md prolong 进度。
 > **阻塞**：prolong 分词完成前 D2 gen_blend --verify 无法 PASS（.idx 缺失，预期行为）。下次唤醒检查 prolong .idx/.json 是否产出 → 补 .done → gen_blend --verify PASS → MEMORY 收尾「D2 6/6 DONE + 总 token 量」→ 更新 DECAY_D1D2_PLAN.md D2 token 量。
-> **pretrain 影响**：step 7.61-7.91s（<8.0s 阈值 ✅），分词无影响。
+> **pretrain 影响**：step 7.52-7.71s avg~7.64s（<8.0s 阈值 ✅），分词无影响。
 
 > ## 🔧 修复方案就绪（2026-12-07 09:28）· CLAMP shim v2 可实现 0% 重叠 · 待用户批准部署
 >
@@ -134,11 +134,11 @@ WAITING: 1
 > **夜间令: canary 200 已通过✅·READY 已写✅·用户08:30已到岗·训练运行中(iter 405540)·内存持续增长⚠️(.12 Anon=969GB SwapFree=380MB / .29 Anon=961GB SwapFree=2.8GB)·待用户决定corrected JSON部署**
 
 ```
-PHASE:        🔧 D2 prolong 分词中（.29 PID 1594282 alive 55min, .bin=5.48GB→~109GB, rate~98MB/min, ETA~17.6h→~04:10 Dec 8）· 5/6 D2 DONE · gen_blend --verify 仅 prolong .idx 缺失
+PHASE:        🔧 D2 prolong 分词中（.29 PID 1594282 alive 75min, .bin=7.39GB→~109GB, rate~93.6MB/min, ETA~19.3h→~06:00 Dec 8）· 5/6 D2 DONE · gen_blend --verify 仅 prolong .idx 缺失
 已完成:       D2 5/6 源分词(longalign/nextlong/mixcontext/synth_retrieval/wholebooks) · D2 blend TSV(11源/prop=1.000) · DECAY_D1D2_PLAN §4.4 更新 · D1 8/8 源 DONE · D1 gen_blend --verify PASS
-当前动作:     10:33 巡检 prolong 分词进度（PID alive 55min, nice=19/ionice=idle ✅, .bin=5.48GB growing, rate~98MB/min 实测）+ gen_blend --verify FAIL（仅 prolong .idx 缺失）+ pretrain step avg10=7.74s <8.0s ✅
+当前动作:     10:58 巡检 prolong 分词进度（PID alive 75min, nice=19/ionice=idle ✅, .bin=7.39GB growing, rate~93.6MB/min 10s实测）+ gen_blend --verify FAIL（仅 prolong .idx 缺失）+ pretrain step avg~7.64s <8.0s ✅
 下一步:       prolong 完成后 → 补 .done → gen_blend --verify PASS → MEMORY 收尾「D2 6/6 DONE + 总 token 量」→ 更新 DECAY_D1D2_PLAN.md D2 token 量
-阻塞:         prolong 异步分词中（ETA~17.6h → ~04:10 Dec 8），无外部阻塞
+阻塞:         prolong 异步分词中（ETA~19.3h → ~06:00 Dec 8），无外部阻塞
 ERROR_COUNT:  0
 ```
 >
