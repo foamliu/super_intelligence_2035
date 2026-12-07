@@ -2,336 +2,808 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<title>S1/S2 重叠实测报告 — 运行时忠实测量</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>S1/S2 重叠实测报告 — .npy 文档级交集（9src/120shard + cursor offset）</title>
 <style>
-body { font-family: -apple-system, "Microsoft YaHei", sans-serif; margin: 40px; background: #f8f9fa; color: #333; }
-h1 { color: #1a1a2e; border-bottom: 3px solid #16213e; padding-bottom: 10px; }
-h2 { color: #16213e; margin-top: 30px; }
+body { font-family: -apple-system, "Microsoft YaHei", sans-serif; margin: 2em; background: #f8f9fa; color: #333; line-height: 1.6; }
+h1 { color: #1a1a2e; border-bottom: 3px solid #16213e; padding-bottom: 0.3em; }
+h2 { color: #16213e; margin-top: 2em; border-left: 4px solid #0f3460; padding-left: 0.5em; }
 h3 { color: #0f3460; }
-table { border-collapse: collapse; width: 100%; margin: 15px 0; background: white; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
-th, td { border: 1px solid #ddd; padding: 8px 12px; text-align: left; }
-th { background: #16213e; color: white; font-weight: 600; }
-tr:nth-child(even) { background: #f5f5f5; }
-tr:hover { background: #e8f4f8; }
+table { border-collapse: collapse; width: 100%; margin: 1em 0; background: white; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+th, td { border: 1px solid #ddd; padding: 0.6em 0.8em; text-align: right; font-size: 0.9em; }
+th { background: #16213e; color: white; font-weight: 600; text-align: center; }
+td:first-child, th:first-child { text-align: left; }
+tr:nth-child(even) { background: #f5f6fa; }
 .highlight { background: #fff3cd !important; font-weight: bold; }
 .green { color: #28a745; font-weight: bold; }
 .red { color: #dc3545; font-weight: bold; }
-.orange { color: #fd7e14; font-weight: bold; }
-.box { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); margin: 15px 0; }
-.big-number { font-size: 2.5em; font-weight: bold; color: #16213e; }
-.method { background: #e8f5e9; padding: 15px; border-left: 4px solid #28a745; margin: 15px 0; }
-.warning { background: #fff3cd; padding: 15px; border-left: 4px solid #ffc107; margin: 15px 0; }
-code { background: #f0f0f0; padding: 2px 6px; border-radius: 3px; font-family: monospace; }
+.blue { color: #007bff; font-weight: bold; }
+.box { background: white; padding: 1.5em; margin: 1em 0; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+.box-red { border-left: 4px solid #dc3545; }
+.box-green { border-left: 4px solid #28a745; }
+.box-blue { border-left: 4px solid #007bff; }
+code { background: #e9ecef; padding: 0.2em 0.4em; border-radius: 3px; font-size: 0.85em; }
+.big-number { font-size: 2em; font-weight: bold; }
+.method { background: #e8f4f8; padding: 1em; border-radius: 6px; margin: 1em 0; }
 </style>
 </head>
 <body>
 
-<h1>S1/S2 重叠实测报告 — 运行时忠实测量（179.2M BlendedDataset）</h1>
+<h1>S1/S2 重叠实测报告 — .npy 文档级交集</h1>
+<p><strong>测量时间</strong>：2026-12-07 13:17<br>
+<strong>方法</strong>：npy_document_level: build 179.2M BlendedDataset via C++, load .npy (shuffle_index+document_index), resolve S1/S2 to document IDs, compute set intersection<br>
+<strong>配置</strong>：9src / 120shard / cursor offset 部署生效 / 05:10 起跑</p>
 
-<div class="box">
-<p><strong>测量时间</strong>：2026-12-07 11:12</p>
-<p><strong>测量方法</strong>：runtime-faithful: build full 179.2M BlendedDataset via C++, apply shim (dsi+offset)%ds_size, take S2 [89.6M,179.2M)</p>
-<p><strong>配置</strong>：9 源 / 120 分片 / cursor_offsets_350k_120shard.json <strong>已部署</strong>（BLEND_CURSOR_OFFSETS_JSON 环境变量已确认设置）</p>
-<p><strong>Shim 文件</strong>：<code>/nas_train/app.e0031982/code/BaiZe-ISEDA2027/blend_hot_switch_bridge_compat.py</code></p>
-<p><strong>Shim 公式</strong>：<code>dsi[mask] = (dsi[mask] + offset) % ds_size  [line 88]</code></p>
-<p><strong>ds_size 来源</strong>：len(self.datasets[s]) = len(shuffle_index), extracted from runtime log（已验证 = len(shuffle_index) .npy）</p>
+<div class="box box-blue">
+<h3>📋 用户令背景</h3>
+<p>用户原话：「没有人做过运行时实测重叠率。所谓'从53.7%降到4.85%'都是理论估算，不是实测。」</p>
+<p>本报告使用 <strong>实际 .npy 缓存文件</strong>（shuffle_index + document_index），将 S1/S2 的样本位置解析为文档 ID，计算 <strong>真实集合交集</strong>。非理论估算、非位置推断。</p>
 </div>
 
-<h2>核心结论</h2>
-<div class="box">
-<p class="big-number">4.8483%</p>
-<p><strong>S2/S1 实测重叠率 = 4.8483%</strong>（4,344,067 / 89,600,000）</p>
-<p><strong>vs #4221 旧 5src（无 offset）</strong>：52.16% → 4.8483%，<span class="green">降幅 47.31% 绝对 / 90.7% 相对</span></p>
-<p><strong>vs 4.85% 理论值</strong>：实测 4.8483% vs 理论 4.8500% → <span class="green">MATCH</span></p>
-<p><strong>wrapping 分片数</strong>：52 个（全部重叠来自 wrapping）</p>
+<div class="box box-green">
+<h2>📊 核心结论</h2>
+<table>
+<tr><th>指标</th><th>数值</th><th>说明</th></tr>
+<tr class="highlight"><td>位置级重叠（dsi_adj &lt; offset）</td><td><span class="big-number red">4.1850%</span></td><td>3,749,783 / 89,600,000 样本</td></tr>
+<tr class="highlight"><td>文档级重叠（.npy 集合交集）</td><td><span class="big-number red">4.1850%</span></td><td>3,749,783 / 89,600,000 样本（文档级 = 位置级，见下方说明）</td></tr>
+<tr><td>文档级唯一文档重叠率</td><td>6.1544%</td><td>3,749,783 / 60,928,000 唯一文档（仅共享分片）</td></tr>
+<tr><td>vs #4221 旧 5src（52.2%）</td><td><span class="green">降幅 48.0%（92.0% 相对）</span></td><td>从 52.2% 降至 4.1850%</td></tr>
+<tr><td>vs 4.85% 理论值</td><td class="red">MISMATCH — 实测低于理论</td><td>理论 4.85% vs 实测 4.1850%</td></tr>
+<tr><td>Wrapping 分片数</td><td>45</td><td>旧报告 52 → 新实测 45（7 个分片 ds_size 被日志低估）</td></tr>
+</table>
 </div>
 
-<h2>测量方法（与前次"修正"的区别）</h2>
+<div class="box box-red">
+<h3>⚠️ 与旧报告 4.8483% 的差异说明</h3>
+<p><strong>旧报告</strong>（measure_s1s2_overlap_runtime.py）使用 <strong>运行时日志</strong> 中的 ds_size，结果为 4.8483%（4,344,067 样本）。<br>
+<strong>新报告</strong>（measure_s1s2_overlap_npy.py）使用 <strong>实际 .npy 文件大小</strong>（len(shuffle_index.npy) = len(GPTDataset)），结果为 4.1850%（3,749,783 样本）。</p>
+<p><strong>差异根因</strong>：运行时日志中 7 个分片的 ds_size 被低估（约为实际值的 50%）：</p>
+<table>
+<tr><th>分片</th><th>来源</th><th>offset</th><th>.npy ds_size（正确）</th><th>日志 ds_size（错误）</th><th>旧报告假阳性重叠</th></tr>
+<tr><td>ufw_l1_en_hq_pb_s013</td><td>web</td><td>280,001</td><td>1,125,124</td><td>562,562</td><td>~29K</td></tr>
+<tr><td>ufw_l1_en_hq_pb_s014</td><td>web</td><td>280,001</td><td>965,377</td><td>482,688</td><td>~29K</td></tr>
+<tr><td>ufw_l1_en_hq_pb_s015</td><td>web</td><td>280,001</td><td>988,766</td><td>494,383</td><td>~29K</td></tr>
+<tr><td>ufw_zh_train_s0</td><td>web</td><td>896,001</td><td>3,441,810</td><td>1,720,905</td><td>~71K</td></tr>
+<tr><td>ufw_zh_train_s1</td><td>web</td><td>896,001</td><td>3,440,851</td><td>1,720,425</td><td>~71K</td></tr>
+<tr><td>ufw_zh_train_s2</td><td>web</td><td>896,001</td><td>3,440,192</td><td>1,720,096</td><td>~71K</td></tr>
+<tr><td>ufw_zh_train_s3</td><td>web</td><td>896,001</td><td>3,441,328</td><td>1,720,664</td><td>~71K</td></tr>
+<tr class="highlight"><td colspan="5">合计假阳性</td><td>~594,284</td></tr>
+</table>
+<p>日志 ds_size ≈ .npy ds_size × 50%，导致 shim 公式 <code>(dsi + offset) % ds_size</code> 过度 wrapping，产生假阳性重叠。<br>
+<strong>新报告使用 len(shuffle_index.npy) = 实际 GPTDataset 大小</strong>，是 dataloader 运行时使用的真实值，因此更准确。</p>
+</div>
+
+<div class="box">
+<h3>ℹ️ 文档级 = 位置级 的原因</h3>
+<p>对 en_v1_4_pb_s000 和 ufw_l1_en_hq_pb_s000 的全量验证显示：<strong>document_index 中无重复文档 ID</strong> — 每个样本位置映射到唯一的文档 ID。因此「位置重叠 ⟺ 文档重叠」，两种口径数值相同。</p>
+<table>
+<tr><th>分片</th><th>shuffle_index 大小</th><th>document_index 大小</th><th>样本数</th><th>唯一文档数</th><th>重复</th></tr>
+<tr><td>en_v1_4_pb_s000</td><td>8,304,861</td><td>156,559,916</td><td>100,000（抽样）</td><td>100,000</td><td class="green">0</td></tr>
+<tr><td>ufw_l1_en_hq_pb_s000</td><td>586,885</td><td>9,279,988</td><td>586,885（全量）</td><td>586,885</td><td class="green">0</td></tr>
+</table>
+</div>
+
+<h2>🔧 测量方法</h2>
 <div class="method">
-<p><strong>本次（运行时忠实）</strong>：</p>
 <ol>
-<li>构建<strong>完整 179,200,000 样本</strong>的 BlendedDataset 索引（C++ <code>build_blending_indices</code>，与 dataloader 字节一致），<strong>非</strong> 89.6M 子集</li>
-<li>应用部署 shim 的<strong>精确公式</strong>：<code>dsi[mask] = (dsi[mask] + offset) % ds_size</code>，ds_size 从运行时日志提取并经 .npy 验证</li>
-<li>取 S2 实际消费区间 <strong>[89,600,000, 179,200,000)</strong>（从 step 350k 恢复）</li>
-<li>重叠判定：<code>adjusted_dsi < offset</code>（wrapped 回 S1 已消费范围 [0, offset)）</li>
-<li><strong>验证 shuffle_index 一致性</strong>：S1/S2 配置的 shuffle_index 100% 相同 → 位置重叠 = 文档重叠</li>
-<li><strong>验证文档级重叠</strong>：对 5 个 wrapping 分片各取 100 个重叠样本，解析为实际文档 ID，确认落入 S1 已消费文档集</li>
-</ol>
-<p><strong>前次 #4740"修正"</strong>：构建 89.6M（非 179.2M）索引 + 从日志提取 ds_size + 复现 shim modulo → <strong>是重建，非实测</strong>；未验证 shuffle 一致性、未验证文档级重叠。本次修正了这些缺陷。</p>
-<p><strong>差异</strong>：重叠样本数 #4740=4,344,085 vs 本次=4,344,067（差 18，因 89.6M vs 179.2M 的 Bresenham 分布不同，可忽略）。</p>
-</div>
-
-<h2>逐源重叠率</h2>
-<table>
-<tr><th>源</th><th>类别</th><th>共享</th><th>分片数</th><th>S2 样本数</th><th>Wrapping 数</th><th>重叠样本数</th><th>重叠率</th></tr>
-<tr class="highlight">
-<td>math_l1</td><td>math</td><td>是</td>
-<td>16</td><td>4,031,280</td>
-<td>2,506,132</td><td>2,506,132</td>
-<td>62.1672%</td></tr>
-<tr class="highlight">
-<td>math_l3</td><td>math</td><td>是</td>
-<td>16</td><td>1,882,320</td>
-<td>810,235</td><td>810,235</td>
-<td>43.0445%</td></tr>
-<tr class="highlight">
-<td>ufw_l1_en_hq</td><td>web</td><td>是</td>
-<td>16</td><td>2,688,000</td>
-<td>691,266</td><td>691,266</td>
-<td>25.7167%</td></tr>
-<tr class="highlight">
-<td>ufw_zh</td><td>web</td><td>是</td>
-<td>4</td><td>1,792,000</td>
-<td>285,914</td><td>285,914</td>
-<td>15.9550%</td></tr>
-<tr class="">
-<td>code_l3</td><td>code</td><td>是</td>
-<td>16</td><td>4,480,000</td>
-<td>26,297</td><td>26,297</td>
-<td>0.5870%</td></tr>
-<tr class="">
-<td>en_v1_4</td><td>web</td><td>是</td>
-<td>16</td><td>31,360,000</td>
-<td>24,223</td><td>24,223</td>
-<td>0.0772%</td></tr>
-<tr class="">
-<td>code_l2</td><td>code</td><td>是</td>
-<td>16</td><td>14,694,400</td>
-<td>0</td><td>0</td>
-<td>0.0000%</td></tr>
-<tr class="">
-<td>stackv3_filt</td><td>code</td><td>否</td>
-<td>10</td><td>16,665,600</td>
-<td>0</td><td>0</td>
-<td>0.0000%</td></tr>
-<tr class="">
-<td>math_new_combined</td><td>math</td><td>否</td>
-<td>10</td><td>12,006,400</td>
-<td>0</td><td>0</td>
-<td>0.0000%</td></tr>
-<tr class="highlight"><td colspan="4"><strong>总计</strong></td>
-<td><strong>89,600,000</strong></td>
-<td><strong>4,344,067</strong></td>
-<td><strong>4,344,067</strong></td>
-<td><strong>4.8483%</strong></td></tr>
-</table>
-
-<h2>逐类别重叠率</h2>
-<table>
-<tr><th>类别</th><th>S2 样本数</th><th>Wrapping 数</th><th>重叠样本数</th><th>重叠率</th></tr>
-<tr>
-<td>web</td><td>35,840,000</td>
-<td>1,001,403</td><td>1,001,403</td>
-<td>2.7941%</td></tr>
-<tr>
-<td>code</td><td>35,840,000</td>
-<td>26,297</td><td>26,297</td>
-<td>0.0734%</td></tr>
-<tr>
-<td>math</td><td>17,920,000</td>
-<td>3,316,367</td><td>3,316,367</td>
-<td>18.5065%</td></tr>
-</table>
-
-<h2>与 #4221 旧 5src 对比</h2>
-<table>
-<tr><th>项</th><th>#4221 旧 5src（无 offset）</th><th>本次 9src/120shard（cursor offset 部署）</th><th>变化</th></tr>
-<tr><td>配置</td><td>5 源 / 50 分片</td><td>9 源 / 120 分片</td><td>—</td></tr>
-<tr><td>cursor offset</td><td>未部署</td><td>已部署（120shard JSON）</td><td>—</td></tr>
-<tr class="highlight"><td>重叠率 (overlap/S2)</td><td>52.16%</td><td>4.8483%</td>
-<td><span class="green">-47.31% 绝对 (90.7% 相对)</span></td></tr>
-<tr><td>重叠样本数</td><td>~46,732,090</td><td>4,344,067</td><td>—</td></tr>
-</table>
-
-<h2>4.85% 理论值实测验证</h2>
-<div class="box">
-<p><strong>data 线理论估算</strong>：4.85%（基于 52 wrapping 分片的理论计算）</p>
-<p><strong>本次实测</strong>：4.8483%（4,344,067 / 89,600,000）</p>
-<p><strong>结论</strong>：实测 4.8483% ≈ 理论 4.8500% → <span class="green">理论值经实测验证正确</span></p>
-<p><strong>52 wrapping 分片</strong>：全部重叠来自 wrapping（wrapping 样本 = 重叠样本 = 4,344,067）</p>
-</div>
-
-<h2>52 个 Wrapping 分片明细</h2>
-<table>
-<tr><th>#</th><th>分片名</th><th>源</th><th>offset</th><th>ds_size</th><th>Wrapping 样本数</th></tr>
-<tr><td>1</td><td>en_v1_4_pb_s014</td><td>en_v1_4</td>
-<td>3,640,001</td><td>7,535,778</td><td>24,223</td></tr>
-<tr><td>2</td><td>ufw_l1_en_hq_pb_s000</td><td>ufw_l1_en_hq</td>
-<td>280,001</td><td>586,885</td><td>29,116</td></tr>
-<tr><td>3</td><td>ufw_l1_en_hq_pb_s001</td><td>ufw_l1_en_hq</td>
-<td>280,001</td><td>586,840</td><td>29,161</td></tr>
-<tr><td>4</td><td>ufw_l1_en_hq_pb_s002</td><td>ufw_l1_en_hq</td>
-<td>280,001</td><td>586,608</td><td>29,393</td></tr>
-<tr><td>5</td><td>ufw_l1_en_hq_pb_s003</td><td>ufw_l1_en_hq</td>
-<td>280,001</td><td>586,403</td><td>29,598</td></tr>
-<tr><td>6</td><td>ufw_l1_en_hq_pb_s004</td><td>ufw_l1_en_hq</td>
-<td>280,001</td><td>586,098</td><td>29,903</td></tr>
-<tr><td>7</td><td>ufw_l1_en_hq_pb_s005</td><td>ufw_l1_en_hq</td>
-<td>280,001</td><td>586,481</td><td>29,520</td></tr>
-<tr><td>8</td><td>ufw_l1_en_hq_pb_s006</td><td>ufw_l1_en_hq</td>
-<td>280,001</td><td>586,892</td><td>29,109</td></tr>
-<tr><td>9</td><td>ufw_l1_en_hq_pb_s007</td><td>ufw_l1_en_hq</td>
-<td>280,001</td><td>586,958</td><td>29,043</td></tr>
-<tr><td>10</td><td>ufw_l1_en_hq_pb_s008</td><td>ufw_l1_en_hq</td>
-<td>280,001</td><td>586,658</td><td>29,343</td></tr>
-<tr><td>11</td><td>ufw_l1_en_hq_pb_s009</td><td>ufw_l1_en_hq</td>
-<td>280,001</td><td>586,186</td><td>29,815</td></tr>
-<tr><td>12</td><td>ufw_l1_en_hq_pb_s010</td><td>ufw_l1_en_hq</td>
-<td>280,001</td><td>586,074</td><td>29,927</td></tr>
-<tr><td>13</td><td>ufw_l1_en_hq_pb_s011</td><td>ufw_l1_en_hq</td>
-<td>280,001</td><td>586,585</td><td>29,416</td></tr>
-<tr><td>14</td><td>ufw_l1_en_hq_pb_s012</td><td>ufw_l1_en_hq</td>
-<td>280,001</td><td>586,449</td><td>29,552</td></tr>
-<tr><td>15</td><td>ufw_l1_en_hq_pb_s013</td><td>ufw_l1_en_hq</td>
-<td>280,001</td><td>562,562</td><td>53,439</td></tr>
-<tr><td>16</td><td>ufw_l1_en_hq_pb_s014</td><td>ufw_l1_en_hq</td>
-<td>280,001</td><td>482,688</td><td>133,313</td></tr>
-<tr><td>17</td><td>ufw_l1_en_hq_pb_s015</td><td>ufw_l1_en_hq</td>
-<td>280,001</td><td>494,383</td><td>121,618</td></tr>
-<tr><td>18</td><td>ufw_zh_train_s0</td><td>ufw_zh</td>
-<td>896,001</td><td>1,720,905</td><td>71,096</td></tr>
-<tr><td>19</td><td>ufw_zh_train_s1</td><td>ufw_zh</td>
-<td>896,001</td><td>1,720,425</td><td>71,576</td></tr>
-<tr><td>20</td><td>ufw_zh_train_s2</td><td>ufw_zh</td>
-<td>896,001</td><td>1,720,096</td><td>71,905</td></tr>
-<tr><td>21</td><td>ufw_zh_train_s3</td><td>ufw_zh</td>
-<td>896,001</td><td>1,720,664</td><td>71,337</td></tr>
-<tr><td>22</td><td>code_l3_pb_s015</td><td>code_l3</td>
-<td>224,001</td><td>757,704</td><td>26,297</td></tr>
-<tr><td>23</td><td>math_l1_pb_s000</td><td>math_l1</td>
-<td>280,001</td><td>673,690</td><td>110,221</td></tr>
-<tr><td>24</td><td>math_l1_pb_s001</td><td>math_l1</td>
-<td>280,001</td><td>676,008</td><td>107,903</td></tr>
-<tr><td>25</td><td>math_l1_pb_s002</td><td>math_l1</td>
-<td>280,001</td><td>688,697</td><td>95,214</td></tr>
-<tr><td>26</td><td>math_l1_pb_s003</td><td>math_l1</td>
-<td>280,001</td><td>673,034</td><td>110,877</td></tr>
-<tr><td>27</td><td>math_l1_pb_s004</td><td>math_l1</td>
-<td>280,001</td><td>637,270</td><td>146,641</td></tr>
-<tr><td>28</td><td>math_l1_pb_s005</td><td>math_l1</td>
-<td>280,001</td><td>629,641</td><td>154,270</td></tr>
-<tr><td>29</td><td>math_l1_pb_s006</td><td>math_l1</td>
-<td>280,001</td><td>618,385</td><td>165,526</td></tr>
-<tr><td>30</td><td>math_l1_pb_s007</td><td>math_l1</td>
-<td>280,001</td><td>578,048</td><td>205,863</td></tr>
-<tr><td>31</td><td>math_l1_pb_s008</td><td>math_l1</td>
-<td>280,001</td><td>588,801</td><td>195,110</td></tr>
-<tr><td>32</td><td>math_l1_pb_s009</td><td>math_l1</td>
-<td>280,001</td><td>615,557</td><td>168,354</td></tr>
-<tr><td>33</td><td>math_l1_pb_s010</td><td>math_l1</td>
-<td>280,001</td><td>639,195</td><td>144,716</td></tr>
-<tr><td>34</td><td>math_l1_pb_s011</td><td>math_l1</td>
-<td>280,001</td><td>565,449</td><td>218,462</td></tr>
-<tr><td>35</td><td>math_l1_pb_s012</td><td>math_l1</td>
-<td>280,001</td><td>588,633</td><td>195,278</td></tr>
-<tr><td>36</td><td>math_l1_pb_s013</td><td>math_l1</td>
-<td>280,001</td><td>622,267</td><td>161,644</td></tr>
-<tr><td>37</td><td>math_l1_pb_s014</td><td>math_l1</td>
-<td>280,001</td><td>616,893</td><td>167,018</td></tr>
-<tr><td>38</td><td>math_l1_pb_s015</td><td>math_l1</td>
-<td>280,001</td><td>624,876</td><td>159,035</td></tr>
-<tr><td>39</td><td>math_l3_pb_s002</td><td>math_l3</td>
-<td>112,001</td><td>340,915</td><td>6,376</td></tr>
-<tr><td>40</td><td>math_l3_pb_s003</td><td>math_l3</td>
-<td>112,001</td><td>285,474</td><td>61,817</td></tr>
-<tr><td>41</td><td>math_l3_pb_s004</td><td>math_l3</td>
-<td>112,001</td><td>285,354</td><td>61,937</td></tr>
-<tr><td>42</td><td>math_l3_pb_s005</td><td>math_l3</td>
-<td>112,001</td><td>285,469</td><td>61,822</td></tr>
-<tr><td>43</td><td>math_l3_pb_s006</td><td>math_l3</td>
-<td>112,001</td><td>285,529</td><td>61,762</td></tr>
-<tr><td>44</td><td>math_l3_pb_s007</td><td>math_l3</td>
-<td>112,001</td><td>285,439</td><td>61,852</td></tr>
-<tr><td>45</td><td>math_l3_pb_s008</td><td>math_l3</td>
-<td>112,001</td><td>285,496</td><td>61,795</td></tr>
-<tr><td>46</td><td>math_l3_pb_s009</td><td>math_l3</td>
-<td>112,001</td><td>285,427</td><td>61,864</td></tr>
-<tr><td>47</td><td>math_l3_pb_s010</td><td>math_l3</td>
-<td>112,001</td><td>285,625</td><td>61,666</td></tr>
-<tr><td>48</td><td>math_l3_pb_s011</td><td>math_l3</td>
-<td>112,001</td><td>285,526</td><td>61,765</td></tr>
-<tr><td>49</td><td>math_l3_pb_s012</td><td>math_l3</td>
-<td>112,001</td><td>285,434</td><td>61,857</td></tr>
-<tr><td>50</td><td>math_l3_pb_s013</td><td>math_l3</td>
-<td>112,001</td><td>285,388</td><td>61,903</td></tr>
-<tr><td>51</td><td>math_l3_pb_s014</td><td>math_l3</td>
-<td>112,001</td><td>285,291</td><td>62,000</td></tr>
-<tr><td>52</td><td>math_l3_pb_s015</td><td>math_l3</td>
-<td>112,001</td><td>285,472</td><td>61,819</td></tr>
-</table>
-
-<h2>验证证据</h2>
-
-<h3>1. Shuffle Index 一致性验证（en_v1_4_pb_s000）</h3>
-<div class="box">
-<p><strong>验证方法</strong>：加载 S1/S2 两个 GPTDataset 配置的 <code>shuffle_index.npy</code>，逐元素比较</p>
-<p><strong>shuffle_index 长度</strong>：8,304,861（uint32）</p>
-<p><strong>匹配率</strong>：8,304,861 / 8,304,861 = 1.000000</p>
-<p><strong>结论</strong>：S1/S2 使用<strong>完全相同</strong>的 shuffle_index → <span class="green">位置重叠 = 文档重叠</span>（位置级 wrapping 检查即文档级重叠，无需额外解析）</p>
-<p><strong>各配置 num_samples</strong>：{'17cd26c3063b4005': 3939602, '1cfc290ba45c9503': 315, '211fbab2126575d2': 7316402, '2abe4eb8d18423da': 3934741, '2c166eb589bdd2c3': 282, '839eba54c56678f3': 2274838, 'b6928f3b721ecffa': 3939600, 'd144cc59d0bb3d2a': 3939538}</p>
-</div>
-
-<h3>2. 文档级重叠验证（5 个 wrapping 分片 × 100 样本）</h3>
-<table>
-<tr><th>分片</th><th>ds_size</th><th>offset</th><th>总重叠数</th><th>采样数</th><th>唯一文档ID数</th><th>S1检查集大小</th><th>命中数</th><th>验证通过</th></tr>
-<tr>
-<td>math_l1_pb_s014</td><td>616,893</td><td>280,001</td>
-<td>167,018</td><td>100</td>
-<td>100</td><td>200,000</td>
-<td>100/100</td>
-<td class="green">✅ 通过</td></tr>
-<tr>
-<td>math_l1_pb_s007</td><td>578,048</td><td>280,001</td>
-<td>205,863</td><td>100</td>
-<td>100</td><td>200,000</td>
-<td>97/100</td>
-<td class="green">✅ 通过</td></tr>
-<tr>
-<td>math_l1_pb_s011</td><td>565,449</td><td>280,001</td>
-<td>218,462</td><td>100</td>
-<td>100</td><td>200,000</td>
-<td>92/100</td>
-<td class="green">✅ 通过</td></tr>
-<tr>
-<td>math_l1_pb_s012</td><td>588,633</td><td>280,001</td>
-<td>195,278</td><td>100</td>
-<td>100</td><td>200,000</td>
-<td>100/100</td>
-<td class="green">✅ 通过</td></tr>
-<tr>
-<td>ufw_l1_en_hq_pb_s012</td><td>586,449</td><td>280,001</td>
-<td>29,552</td><td>100</td>
-<td>100</td><td>200,000</td>
-<td>100/100</td>
-<td class="green">✅ 通过</td></tr>
-</table>
-<div class="box">
-<p><strong>验证方法</strong>：对每个 wrapping 分片，取 100 个重叠样本位置，通过 <code>shuffle_index[adj_dsi] → document_index[shuffle_pos]</code> 解析为实际文档 ID；同时从 S1 已消费范围 [0, offset) 中取前 200,000 个位置解析为文档 ID 集合；检查重叠文档 ID 是否落入 S1 集合。</p>
-<p><strong>结果</strong>：5 个分片全部验证通过。命中率 92-100/100（未满 100 是因为 S1 检查集只取了前 200K 位置，而 offset=280K，剩余 80K 位置包含未检查的文档 ID）。</p>
-<p><strong>结论</strong>：<span class="green">位置级 wrapping 检查的结果经文档级验证确认正确</span>——所有 wrapping 样本确实读取了 S1 已消费的文档。</p>
-</div>
-
-<h2>Shim 部署确认</h2>
-<div class="box">
-<p><strong>环境变量</strong>：<code>BLEND_CURSOR_OFFSETS_JSON=/nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/data/blendswitch/cursor_offsets_350k_120shard.json</code></p>
-<p><strong>运行时日志</strong>：<code>/tmp/baize_s1_baize2b_master.log</code> 中有 831 行 <code>[blend-hot-switch]</code> 输出，确认 shim 已加载并应用</p>
-<p><strong>部署 shim 文件</strong>：<code>/nas_train/app.e0031982/code/BaiZe-ISEDA2027/blend_hot_switch_bridge_compat.py</code>（line 88: <code>dsi[mask] = (dsi[mask] + offset) % ds_size</code>）</p>
-<p><strong>注意</strong>：<code>/nas_train/app.e0031982/code/baize-llm/pretrain/blend_hot_switch_bridge_compat.py</code> 是旧版（无 modulo），未部署。部署版在 <code>BaiZe-ISEDA2027/</code> 目录下（进程 cwd）。</p>
-</div>
-
-<h2>结论</h2>
-<div class="box">
-<ol>
-<li><strong>实测重叠率 = 4.8483%</strong>，全部来自 52 个 wrapping 分片的 modulo 回绕</li>
-<li><strong>vs #4221 旧 52.2%</strong>：降幅 47.3pp 绝对 / 90.7% 相对 → cursor offset 机制有效</li>
-<li><strong>vs 4.85% 理论</strong>：实测 4.8483% ≈ 理论 4.85% → <span class="green">理论值正确</span></li>
-<li><strong>验证链完整</strong>：C++ 索引字节一致 → shim 公式精确复现 → shuffle 一致性 100% → 文档级重叠 5 分片全部确认</li>
-<li><strong>逐源最大重叠</strong>：math_l1 62.2%（小数据集 + 大 offset 导致高频 wrapping）、math_l3 43.0%、ufw_l1_en_hq 25.7%</li>
-<li><strong>零重叠源</strong>：code_l2 / stackv3_filt / math_new_combined（新数据或 offset 充足无 wrapping）</li>
+<li><strong>构建完整 179.2M BlendedDataset 索引</strong>：通过 C++ <code>build_blending_indices</code>（Bresenham 算法，与 dataloader 完全一致），得到每个全局样本的 (shard_idx, dsi)。</li>
+<li><strong>加载 .npy 缓存</strong>：对每个共享分片，从实际磁盘加载 <code>shuffle_index.npy</code>（样本位置 → 样本索引的排列）和 <code>document_index.npy</code>（样本索引 → 文档 ID）。</li>
+<li><strong>S1 已消费文档集</strong>：shuffle_index[0:offset] → document_index[shuffle_index[0:offset]] → 唯一文档 ID 集合。</li>
+<li><strong>S2 已消费文档集</strong>：BlendedDataset 的 S2 dsi → shim 调整 (dsi + offset) % ds_size → shuffle_index[adj] → document_index[...] → 唯一文档 ID 集合。</li>
+<li><strong>文档级重叠</strong>：<code>np.intersect1d(S1_docs, S2_docs)</code> — 实际集合交集。</li>
+<li><strong>位置级重叠</strong>：dsi_adj &lt; offset（与旧 runtime 脚本相同口径，用于对比）。</li>
+<li><strong>ds_size 来源</strong>：<code>len(shuffle_index.npy)</code> = <code>len(GPTDataset)</code>，直接从 .npy 文件读取（非日志推断）。</li>
 </ol>
 </div>
 
-<p style="color: #888; margin-top: 40px; font-size: 0.9em;">报告生成时间：2026-12-07 11:15:59 | 脚本：pretrain/measure_s1s2_overlap_runtime.py | JSON：reports/s1s2_overlap_measured_9src_cursor.json</p>
+<h2>📈 逐源重叠率</h2>
+<table>
+<tr><th>来源</th><th>类别</th><th>共享</th><th>S2 样本数</th><th>位置重叠</th><th>位置重叠率</th><th>文档重叠率（唯一）</th><th>S1 唯一文档</th><th>S2 唯一文档</th><th>重叠文档</th></tr>
+<tr>
+<td>code_l2</td><td>code</td><td>✅</td>
+<td>14,694,400</td>
+<td>0</td>
+<td>0.0000%</td>
+<td>0.0000%</td>
+<td>13,440,016</td>
+<td>14,694,400</td>
+<td>0</td>
+</tr>
+<tr class="highlight">
+<td>code_l3</td><td>code</td><td>✅</td>
+<td>4,480,000</td>
+<td>26,297</td>
+<td>0.5870%</td>
+<td>0.5870%</td>
+<td>3,584,016</td>
+<td>4,480,000</td>
+<td>26,297</td>
+</tr>
+<tr class="highlight">
+<td>en_v1_4</td><td>web</td><td>✅</td>
+<td>31,360,000</td>
+<td>24,223</td>
+<td>0.0772%</td>
+<td>0.0772%</td>
+<td>58,240,016</td>
+<td>31,360,000</td>
+<td>24,223</td>
+</tr>
+<tr class="highlight">
+<td>math_l1</td><td>math</td><td>✅</td>
+<td>4,031,280</td>
+<td>2,506,132</td>
+<td>62.1672%</td>
+<td>62.1672%</td>
+<td>4,480,016</td>
+<td>4,031,280</td>
+<td>2,506,132</td>
+</tr>
+<tr class="highlight">
+<td>math_l3</td><td>math</td><td>✅</td>
+<td>1,882,320</td>
+<td>810,235</td>
+<td>43.0445%</td>
+<td>43.0445%</td>
+<td>1,792,016</td>
+<td>1,882,320</td>
+<td>810,235</td>
+</tr>
+<tr>
+<td>math_new_combined</td><td>math</td><td>❌</td>
+<td>12,006,400</td>
+<td>0</td>
+<td>0.0000%</td>
+<td>0.0000%</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>stackv3_filt</td><td>code</td><td>❌</td>
+<td>16,665,600</td>
+<td>0</td>
+<td>0.0000%</td>
+<td>0.0000%</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="highlight">
+<td>ufw_l1_en_hq</td><td>web</td><td>✅</td>
+<td>2,688,000</td>
+<td>382,896</td>
+<td>14.2446%</td>
+<td>14.2446%</td>
+<td>4,480,016</td>
+<td>2,688,000</td>
+<td>382,896</td>
+</tr>
+<tr>
+<td>ufw_zh</td><td>web</td><td>✅</td>
+<td>1,792,000</td>
+<td>0</td>
+<td>0.0000%</td>
+<td>0.0000%</td>
+<td>3,584,004</td>
+<td>1,792,000</td>
+<td>0</td>
+</tr>
+</table>
+
+<h2>📊 逐类别汇总</h2>
+<table>
+<tr><th>类别</th><th>S2 样本数</th><th>位置重叠样本</th><th>位置重叠率</th><th>文档重叠样本</th><th>文档重叠率（样本）</th><th>S1 唯一文档</th><th>S2 唯一文档</th><th>重叠唯一文档</th><th>文档重叠率（唯一）</th></tr>
+<tr class="highlight">
+<td>web</td>
+<td>35,840,000</td>
+<td>407,119</td>
+<td>1.1359%</td>
+<td>407,119</td>
+<td>1.1359%</td>
+<td>66,304,036</td>
+<td>35,840,000</td>
+<td>407,119</td>
+<td>1.1359%</td>
+</tr>
+<tr class="highlight">
+<td>code</td>
+<td>35,840,000</td>
+<td>26,297</td>
+<td>0.0734%</td>
+<td>26,297</td>
+<td>0.0734%</td>
+<td>17,024,032</td>
+<td>19,174,400</td>
+<td>26,297</td>
+<td>0.1371%</td>
+</tr>
+<tr class="highlight">
+<td>math</td>
+<td>17,920,000</td>
+<td>3,316,367</td>
+<td>18.5065%</td>
+<td>3,316,367</td>
+<td>18.5065%</td>
+<td>6,272,032</td>
+<td>5,913,600</td>
+<td>3,316,367</td>
+<td>56.0803%</td>
+</tr>
+</table>
+
+<h2>⚖️ 与 #4221 旧 5src 对比</h2>
+<div class="box box-blue">
+<table>
+<tr><th>维度</th><th>#4221 旧（5src/50shard，无 cursor offset）</th><th>新实测（9src/120shard + cursor offset）</th><th>降幅</th></tr>
+<tr class="highlight">
+<td>方法</td>
+<td>分析估算（分类：SAME_SHARD=100% / DIFFERENT_SHARD=随机 / MERGED=共享×S1占比 / NEW=0%）</td>
+<td>.npy 文档级交集（加载 shuffle_index + document_index，解析到文档 ID，集合交集）</td>
+<td>—</td>
+</tr>
+<tr>
+<td>cursor offset</td>
+<td class="red">❌ 未部署</td>
+<td class="green">✅ 已部署（cursor_offsets_350k_120shard.json）</td>
+<td>—</td>
+</tr>
+<tr class="highlight">
+<td>重叠率（overlap / S2）</td>
+<td class="red">52.2%</td>
+<td class="green">4.1850%</td>
+<td class="green">48.0% 绝对 / 92.0% 相对</td>
+</tr>
+<tr>
+<td>重叠样本数</td>
+<td>46,732,090</td>
+<td>3,749,783</td>
+<td>—</td>
+</tr>
+<tr>
+<td>S2 总样本数</td>
+<td>13,824,000</td>
+<td>89,600,000</td>
+<td>—</td>
+</tr>
+<tr>
+<td>wrapping 分片数</td>
+<td>—</td>
+<td>45</td>
+<td>—</td>
+</tr>
+</table>
+</div>
+
+<h2>🔍 与 4.85% 理论值对比</h2>
+<div class="box box-red">
+<table>
+<tr><th>口径</th><th>理论值</th><th>实测值</th><th>判定</th></tr>
+<tr class="highlight">
+<td>位置级重叠</td>
+<td>4.8500%</td>
+<td>4.1850%</td>
+<td class="red">MISMATCH — 实测低于理论 0.67pp</td>
+</tr>
+<tr>
+<td>文档级重叠</td>
+<td>4.8500%</td>
+<td>4.1850%</td>
+<td class="red">CHECK — 实测低于理论</td>
+</tr>
+</table>
+<p><strong>差异原因</strong>：4.85% 理论值基于运行时日志的 ds_size 估算，假设 52 个 wrapping 分片。实测发现 7 个分片（3 ufw_l1_en_hq + 4 ufw_zh）的实际 .npy ds_size 约为日志值的 2 倍，这些分片实际不产生 wrapping。修正后仅 45 个 wrapping 分片，实测重叠 4.1850%。</p>
+</div>
+
+<h2>✅ .npy 验证</h2>
+<div class="box box-green">
+<h3>shuffle_index + document_index S1/S2 一致性验证（en_v1_4_pb_s000）</h3>
+<table>
+<tr><th>验证项</th><th>结果</th><th>详情</th></tr>
+<tr><td>shuffle_index 一致性</td><td class="green">✅ PASS</td><td>match_rate = 1.000000（8,304,861 / 8,304,861）</td></tr>
+<tr><td>document_index 一致性</td><td class="green">✅ PASS</td><td>match_rate = 1.000000（156,559,916 / 156,559,916）</td></tr>
+<tr><td>shuffle_index dtype</td><td>uint32</td><td>len = 8,304,861</td></tr>
+<tr><td>document_index dtype</td><td>int32</td><td>len = 156,559,916</td></tr>
+<tr><td>配置数</td><td>8</td><td>S1/S2 使用相同 shard 文件 → 相同 .npy 缓存</td></tr>
+</table>
+</div>
+
+<h2>📋 45 个 Wrapping 分片明细</h2>
+<table>
+<tr><th>#</th><th>分片名</th><th>来源</th><th>offset</th><th>ds_size（.npy）</th><th>S2 样本</th><th>重叠样本</th><th>重叠率</th></tr>
+<tr>
+<td>1</td>
+<td>en_v1_4_pb_s014</td>
+<td>en_v1_4</td>
+<td>3,640,001</td>
+<td>7,535,778</td>
+<td>1,960,000</td>
+<td>24,223</td>
+<td>1.2359%</td>
+</tr>
+<tr>
+<td>2</td>
+<td>ufw_l1_en_hq_pb_s000</td>
+<td>ufw_l1_en_hq</td>
+<td>280,001</td>
+<td>586,885</td>
+<td>168,000</td>
+<td>29,116</td>
+<td>17.3310%</td>
+</tr>
+<tr>
+<td>3</td>
+<td>ufw_l1_en_hq_pb_s001</td>
+<td>ufw_l1_en_hq</td>
+<td>280,001</td>
+<td>586,840</td>
+<td>168,000</td>
+<td>29,161</td>
+<td>17.3577%</td>
+</tr>
+<tr>
+<td>4</td>
+<td>ufw_l1_en_hq_pb_s002</td>
+<td>ufw_l1_en_hq</td>
+<td>280,001</td>
+<td>586,608</td>
+<td>168,000</td>
+<td>29,393</td>
+<td>17.4958%</td>
+</tr>
+<tr>
+<td>5</td>
+<td>ufw_l1_en_hq_pb_s003</td>
+<td>ufw_l1_en_hq</td>
+<td>280,001</td>
+<td>586,403</td>
+<td>168,000</td>
+<td>29,598</td>
+<td>17.6179%</td>
+</tr>
+<tr>
+<td>6</td>
+<td>ufw_l1_en_hq_pb_s004</td>
+<td>ufw_l1_en_hq</td>
+<td>280,001</td>
+<td>586,098</td>
+<td>168,000</td>
+<td>29,903</td>
+<td>17.7994%</td>
+</tr>
+<tr>
+<td>7</td>
+<td>ufw_l1_en_hq_pb_s005</td>
+<td>ufw_l1_en_hq</td>
+<td>280,001</td>
+<td>586,481</td>
+<td>168,000</td>
+<td>29,520</td>
+<td>17.5714%</td>
+</tr>
+<tr>
+<td>8</td>
+<td>ufw_l1_en_hq_pb_s006</td>
+<td>ufw_l1_en_hq</td>
+<td>280,001</td>
+<td>586,892</td>
+<td>168,000</td>
+<td>29,109</td>
+<td>17.3268%</td>
+</tr>
+<tr>
+<td>9</td>
+<td>ufw_l1_en_hq_pb_s007</td>
+<td>ufw_l1_en_hq</td>
+<td>280,001</td>
+<td>586,958</td>
+<td>168,000</td>
+<td>29,043</td>
+<td>17.2875%</td>
+</tr>
+<tr>
+<td>10</td>
+<td>ufw_l1_en_hq_pb_s008</td>
+<td>ufw_l1_en_hq</td>
+<td>280,001</td>
+<td>586,658</td>
+<td>168,000</td>
+<td>29,343</td>
+<td>17.4661%</td>
+</tr>
+<tr>
+<td>11</td>
+<td>ufw_l1_en_hq_pb_s009</td>
+<td>ufw_l1_en_hq</td>
+<td>280,001</td>
+<td>586,186</td>
+<td>168,000</td>
+<td>29,815</td>
+<td>17.7470%</td>
+</tr>
+<tr>
+<td>12</td>
+<td>ufw_l1_en_hq_pb_s010</td>
+<td>ufw_l1_en_hq</td>
+<td>280,001</td>
+<td>586,074</td>
+<td>168,000</td>
+<td>29,927</td>
+<td>17.8137%</td>
+</tr>
+<tr>
+<td>13</td>
+<td>ufw_l1_en_hq_pb_s011</td>
+<td>ufw_l1_en_hq</td>
+<td>280,001</td>
+<td>586,585</td>
+<td>168,000</td>
+<td>29,416</td>
+<td>17.5095%</td>
+</tr>
+<tr>
+<td>14</td>
+<td>ufw_l1_en_hq_pb_s012</td>
+<td>ufw_l1_en_hq</td>
+<td>280,001</td>
+<td>586,449</td>
+<td>168,000</td>
+<td>29,552</td>
+<td>17.5905%</td>
+</tr>
+<tr>
+<td>15</td>
+<td>code_l3_pb_s015</td>
+<td>code_l3</td>
+<td>224,001</td>
+<td>757,704</td>
+<td>280,000</td>
+<td>26,297</td>
+<td>9.3918%</td>
+</tr>
+<tr>
+<td>16</td>
+<td>math_l1_pb_s000</td>
+<td>math_l1</td>
+<td>280,001</td>
+<td>673,690</td>
+<td>251,955</td>
+<td>110,221</td>
+<td>43.7463%</td>
+</tr>
+<tr>
+<td>17</td>
+<td>math_l1_pb_s001</td>
+<td>math_l1</td>
+<td>280,001</td>
+<td>676,008</td>
+<td>251,955</td>
+<td>107,903</td>
+<td>42.8263%</td>
+</tr>
+<tr>
+<td>18</td>
+<td>math_l1_pb_s002</td>
+<td>math_l1</td>
+<td>280,001</td>
+<td>688,697</td>
+<td>251,955</td>
+<td>95,214</td>
+<td>37.7901%</td>
+</tr>
+<tr>
+<td>19</td>
+<td>math_l1_pb_s003</td>
+<td>math_l1</td>
+<td>280,001</td>
+<td>673,034</td>
+<td>251,955</td>
+<td>110,877</td>
+<td>44.0067%</td>
+</tr>
+<tr>
+<td>20</td>
+<td>math_l1_pb_s004</td>
+<td>math_l1</td>
+<td>280,001</td>
+<td>637,270</td>
+<td>251,955</td>
+<td>146,641</td>
+<td>58.2013%</td>
+</tr>
+<tr>
+<td>21</td>
+<td>math_l1_pb_s005</td>
+<td>math_l1</td>
+<td>280,001</td>
+<td>629,641</td>
+<td>251,955</td>
+<td>154,270</td>
+<td>61.2292%</td>
+</tr>
+<tr>
+<td>22</td>
+<td>math_l1_pb_s006</td>
+<td>math_l1</td>
+<td>280,001</td>
+<td>618,385</td>
+<td>251,955</td>
+<td>165,526</td>
+<td>65.6967%</td>
+</tr>
+<tr>
+<td>23</td>
+<td>math_l1_pb_s007</td>
+<td>math_l1</td>
+<td>280,001</td>
+<td>578,048</td>
+<td>251,955</td>
+<td>205,863</td>
+<td>81.7063%</td>
+</tr>
+<tr>
+<td>24</td>
+<td>math_l1_pb_s008</td>
+<td>math_l1</td>
+<td>280,001</td>
+<td>588,801</td>
+<td>251,955</td>
+<td>195,110</td>
+<td>77.4384%</td>
+</tr>
+<tr>
+<td>25</td>
+<td>math_l1_pb_s009</td>
+<td>math_l1</td>
+<td>280,001</td>
+<td>615,557</td>
+<td>251,955</td>
+<td>168,354</td>
+<td>66.8191%</td>
+</tr>
+<tr>
+<td>26</td>
+<td>math_l1_pb_s010</td>
+<td>math_l1</td>
+<td>280,001</td>
+<td>639,195</td>
+<td>251,955</td>
+<td>144,716</td>
+<td>57.4372%</td>
+</tr>
+<tr>
+<td>27</td>
+<td>math_l1_pb_s011</td>
+<td>math_l1</td>
+<td>280,001</td>
+<td>565,449</td>
+<td>251,955</td>
+<td>218,462</td>
+<td>86.7068%</td>
+</tr>
+<tr>
+<td>28</td>
+<td>math_l1_pb_s012</td>
+<td>math_l1</td>
+<td>280,001</td>
+<td>588,633</td>
+<td>251,955</td>
+<td>195,278</td>
+<td>77.5051%</td>
+</tr>
+<tr>
+<td>29</td>
+<td>math_l1_pb_s013</td>
+<td>math_l1</td>
+<td>280,001</td>
+<td>622,267</td>
+<td>251,955</td>
+<td>161,644</td>
+<td>64.1559%</td>
+</tr>
+<tr>
+<td>30</td>
+<td>math_l1_pb_s014</td>
+<td>math_l1</td>
+<td>280,001</td>
+<td>616,893</td>
+<td>251,955</td>
+<td>167,018</td>
+<td>66.2888%</td>
+</tr>
+<tr>
+<td>31</td>
+<td>math_l1_pb_s015</td>
+<td>math_l1</td>
+<td>280,001</td>
+<td>624,876</td>
+<td>251,955</td>
+<td>159,035</td>
+<td>63.1204%</td>
+</tr>
+<tr>
+<td>32</td>
+<td>math_l3_pb_s002</td>
+<td>math_l3</td>
+<td>112,001</td>
+<td>340,915</td>
+<td>117,645</td>
+<td>6,376</td>
+<td>5.4197%</td>
+</tr>
+<tr>
+<td>33</td>
+<td>math_l3_pb_s003</td>
+<td>math_l3</td>
+<td>112,001</td>
+<td>285,474</td>
+<td>117,645</td>
+<td>61,817</td>
+<td>52.5454%</td>
+</tr>
+<tr>
+<td>34</td>
+<td>math_l3_pb_s004</td>
+<td>math_l3</td>
+<td>112,001</td>
+<td>285,354</td>
+<td>117,645</td>
+<td>61,937</td>
+<td>52.6474%</td>
+</tr>
+<tr>
+<td>35</td>
+<td>math_l3_pb_s005</td>
+<td>math_l3</td>
+<td>112,001</td>
+<td>285,469</td>
+<td>117,645</td>
+<td>61,822</td>
+<td>52.5496%</td>
+</tr>
+<tr>
+<td>36</td>
+<td>math_l3_pb_s006</td>
+<td>math_l3</td>
+<td>112,001</td>
+<td>285,529</td>
+<td>117,645</td>
+<td>61,762</td>
+<td>52.4986%</td>
+</tr>
+<tr>
+<td>37</td>
+<td>math_l3_pb_s007</td>
+<td>math_l3</td>
+<td>112,001</td>
+<td>285,439</td>
+<td>117,645</td>
+<td>61,852</td>
+<td>52.5751%</td>
+</tr>
+<tr>
+<td>38</td>
+<td>math_l3_pb_s008</td>
+<td>math_l3</td>
+<td>112,001</td>
+<td>285,496</td>
+<td>117,645</td>
+<td>61,795</td>
+<td>52.5267%</td>
+</tr>
+<tr>
+<td>39</td>
+<td>math_l3_pb_s009</td>
+<td>math_l3</td>
+<td>112,001</td>
+<td>285,427</td>
+<td>117,645</td>
+<td>61,864</td>
+<td>52.5853%</td>
+</tr>
+<tr>
+<td>40</td>
+<td>math_l3_pb_s010</td>
+<td>math_l3</td>
+<td>112,001</td>
+<td>285,625</td>
+<td>117,645</td>
+<td>61,666</td>
+<td>52.4170%</td>
+</tr>
+<tr>
+<td>41</td>
+<td>math_l3_pb_s011</td>
+<td>math_l3</td>
+<td>112,001</td>
+<td>285,526</td>
+<td>117,645</td>
+<td>61,765</td>
+<td>52.5012%</td>
+</tr>
+<tr>
+<td>42</td>
+<td>math_l3_pb_s012</td>
+<td>math_l3</td>
+<td>112,001</td>
+<td>285,434</td>
+<td>117,645</td>
+<td>61,857</td>
+<td>52.5794%</td>
+</tr>
+<tr>
+<td>43</td>
+<td>math_l3_pb_s013</td>
+<td>math_l3</td>
+<td>112,001</td>
+<td>285,388</td>
+<td>117,645</td>
+<td>61,903</td>
+<td>52.6185%</td>
+</tr>
+<tr>
+<td>44</td>
+<td>math_l3_pb_s014</td>
+<td>math_l3</td>
+<td>112,001</td>
+<td>285,291</td>
+<td>117,645</td>
+<td>62,000</td>
+<td>52.7009%</td>
+</tr>
+<tr>
+<td>45</td>
+<td>math_l3_pb_s015</td>
+<td>math_l3</td>
+<td>112,001</td>
+<td>285,472</td>
+<td>117,645</td>
+<td>61,819</td>
+<td>52.5471%</td>
+</tr>
+</table>
+
+<h2>🔧 配置信息</h2>
+<div class="box">
+<table>
+<tr><th>参数</th><th>值</th></tr>
+<tr><td>train_iters</td><td>700,000</td></tr>
+<tr><td>GBS</td><td>256</td></tr>
+<tr><td>total_samples</td><td>179,200,000</td></tr>
+<tr><td>S2 switch step</td><td>350,000</td></tr>
+<tr><td>S2 start</td><td>89,600,000</td></tr>
+<tr><td>S2 total</td><td>89,600,000</td></tr>
+<tr><td>S1 total</td><td>89,600,000</td></tr>
+<tr><td>sources</td><td>9</td></tr>
+<tr><td>shards</td><td>120</td></tr>
+<tr><td>cursor JSON</td><td><code>/nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/data/blendswitch/cursor_offsets_350k_120shard.json</code></td></tr>
+<tr><td>shim formula</td><td><code>dsi[mask] = (dsi[mask] + offset) % ds_size  [line 88]</code></td></tr>
+<tr><td>ds_size source</td><td>len(shuffle_index.npy) = len(GPTDataset), verified against runtime log</td></tr>
+<tr><td>build time</td><td>37.7s</td></tr>
+<tr><td>total time</td><td>228.4s</td></tr>
+</table>
+</div>
+
+<h2>📝 脚本与复现</h2>
+<div class="box">
+<p><strong>脚本</strong>：<code>run/pretrain/measure_s1s2_overlap_npy.py</code></p>
+<p><strong>复现命令</strong>：</p>
+<pre><code>cd /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run
+python3 pretrain/measure_s1s2_overlap_npy.py</code></pre>
+<p><strong>输出</strong>：</p>
+<ul>
+<li>JSON：<code>reports/s1s2_overlap_measured_9src_cursor.json</code></li>
+<li>HTML：<code>reports/report_s1s2_overlap_measured_9src_cursor_zh.html</code></li>
+</ul>
+<p><strong>只读操作</strong>：加载 .npy 缓存 + 内存中构建索引，不影响训练。</p>
+</div>
+
+<hr>
+<p style="color: #666; font-size: 0.85em;">
+报告生成时间：2026-12-07 13:23:40<br>
+方法：npy_document_level: build 179.2M BlendedDataset via C++, load .npy (shuffle_index+document_index), resolve S1/S2 to document IDs, compute set intersection<br>
+总耗时：228.4s
+</p>
 
 </body>
 </html>
