@@ -2,7 +2,7 @@
 
 WAITING: 1
 
-> ## 🔧 D2 分词进度（2026-12-07 15:43 R2038）· prolong 7/8 运行中 + c7 DONE · ⚠️ c5/c6 日志有 Stale file handle crash 但进程仍活且 .bin 在长 · merge followup PID 3090239 alive · 5/6 DONE · D1 8/8 DONE + gen_blend PASS
+> ## 🔧 D2 分词进度（2026-12-07 16:58 R2039）· prolong c7 DONE + c5/c6 .idx 再生中(.29) + c0-c4 运行中 · merge followup PID 3090239 alive · 5/6 DONE · D1 8/8 DONE + gen_blend PASS
 >
 > **D2 长文档分词状态**：
 > | 源 | tokens | 状态 |
@@ -13,12 +13,12 @@ WAITING: 1
 > | synth_retrieval | 636,215,500 (636.2M) | ✅ DONE |
 > | wholebooks | 18,441,052,087 (18.44B) | ✅ DONE (Dec7 09:37) |
 > | **5/6 subtotal** | **32,744,121,600 (32.74B)** | ✅ |
-> | **prolong** | ⏳ 7/8 alive + c7 DONE(2.81B tok 已验证) | c7: .bin 11.24G + .idx ✅ **_IndexReader 验证：5027 docs / 2,809,367,856 tok / bin match=True**（进程已退出, .idx@15:45 新写, 非旧残留） · c0: 8.4G(无crash, 运行中) · c1: 7.8G(无crash) · c2: 7.1G(无crash) · c3: 7.2G(无crash) · c4: 7.2G(无crash) · **c5: 8.9G(⚠️ log 有 Stale file handle crash @14:20 但 PID 2974759 alive 100%CPU, /proc/io rchar 静态 wchar 增长, fd76→.bin)** · **c6: 11.2G(⚠️ 同上 @14:11, PID 2974761 alive)** · 总 .bin ~70G → 按 c7 ratio(0.906B tok/G parquet) 估总 ~61B tok → ETA ~17:00-17:30 |
+> | **prolong** | ⏳ c7 DONE(2.81B tok) + c5/c6 .bin DONE(.idx 再生中) + c0-c4 运行中 | c7: .bin 11.2G + .idx ✅ 已验证(5027 docs / 2.81B tok) · **c5: .bin 13.17G DONE(num_tokens=3.29B 验证 bin_size=3.29B×4=13.17G ✅) + .idx 再生中 on .29 PID 3521145** · **c6: .bin 13.83G DONE(num_tokens=3.46B 验证 ✅) + .idx 再生中 on .29 PID 3521146** · c0: 16.2G(运行中,.29,parquet 8.6G) · c1: 15.2G(运行中,.12,parquet 11G) · c2: 14.4G(运行中,.29,parquet 12G) · c3: 13.8G(运行中,.12,parquet 12G) · c4: 14.4G(运行中,.12,parquet 12G) · **ETA: c5/c6 .idx ~19:20(再tokenize ~2.4h), c0-c4 ~21:00-22:00(parquet 8.6-12G 比 c7的3.1G 大3-4x)** |
 >
-> **⚠️ c5/c6 crash 分析**：tokenize.log 显示 `[data] 遍历完成，共 6144 条文档` 后 `builder.finalize()` → `self.data_file.close()` → `OSError: [Errno 116] Stale file handle`（NFS v3 文件句柄失效）。但进程未退出（372 线程，含 CUDA/torch 非守护线程阻止退出），且 /proc/PID/io 确认 wchar 持续增长 → .bin 仍在写入。推测 BufferedWriter 缓冲数据在 gc/__del__ 阶段逐步 flush。**风险**：若 .bin 写完后进程退出但不产生 .idx，需手动生成 .idx（用 _IndexWriter + sequence_lengths/document_indices）。
-> **本轮动作（R2038, 15:52）**：巡检 prolong 8x → c7 DONE + **_IndexReader 验证通过**(5027 docs / 2.81B tok / bin match=True) → c0-c4 + c5/c6 共 7 个 alive(100%CPU nice19 etime~2h) → c5/c6 tokenize.log 有 finalize crash(Stale file handle) 但 /proc/PID/io 确认 wchar 仍增长(.bin 在写) → .12 c1/c3/c4 alive, .29 c0/c2/c5/c6 alive → 总 .bin 77.6GiB(23min 增长 14.2GiB = ~633MB/min) → pretrain iter ~408.9k, step time avg~7.85s(7.66-8.02), ckpt=408000 → 5/6 源 .done ✅
-> **阻塞**：prolong 分词完成前 D2 gen_blend --verify 无法 PASS。下次唤醒：① 检查哪些 chunk 完成了 .idx（c7 已完成，逐个用 _IndexReader 验证 bin match） ② c5/c6 若 .bin 停止增长但无 .idx → kill 进程 + 重跑该 chunk（~20-30min/chunk） ③ 全部 8/8 .bin+.idx 就绪 → merge followup 自动 merge → `cd /nas_train/app.e0031982/code/baize-llm && python scripts/gen_blend.py --tsv configs/blend_d2_template.tsv --tok-root / --verify` PASS → 更新 DECAY_D1D2_PLAN.md D2 token 量 → MEMORY 收尾
-> **pretrain 影响**：step time avg~7.85s < 8.0s ✅（8x 并行分词 I/O 争用可控，个别 step 偶触 8.02s）；iter ~408.9k/700k。
+> **⚠️ c5/c6 .idx 再生方案**：finalize() 在 `data_file.close()` 时 Stale NFS file handle crash，.idx 从未写入（`_IndexWriter` 在 close 之后才调用）。.bin 完整（bin_size = num_tokens × 4 验证通过）。EOD 扫描不可行（doc 内含 EOD token，6164≠6144）。方案：**重新 tokenize parquet 输入仅计算 sequence_lengths → 写 .idx**（不重写 .bin）。脚本 `run/data/regen_idx_from_parquet.py`，c5/c6 并行跑在 .29（nice19 ionice3），ETA ~19:20。
+> **本轮动作（R2039, 16:58）**：① 检查 prolong 8 chunks → c7 DONE(.idx✅) ② c5/c6 进程已退出(.bin 写完但 crash 无 .idx) → 验证 .bin 完整(bin_size=num_tokens×4 ✅) ③ EOD 扫描失败(6164≠6144, doc 内含 EOD token) → 写 `regen_idx_from_parquet.py` 重新 tokenize 仅生成 .idx ④ c5/c6 并行启动 on .29(PID 3521145/3521146, nice19) ⑤ c0-c4 仍运行中(.12: c1/c3/c4, .29: c0/c2), .bin 增长 ~1.5MB/s/chunk ⑥ merge followup PID 3090239 alive 等待 8/8 .bin+.idx ⑦ pretrain step time ~7.7s < 8.0s ✅
+> **阻塞**：prolong c0-c4 分词完成 + c5/c6 .idx 再生完成前，D2 gen_blend --verify 无法 PASS。下次唤醒：① 检查 c5/c6 .idx 是否完成（`ls chunk_000{5,6}/chunk_text_document.idx`） ② 检查 c0-c4 是否完成（.idx 出现 = DONE） ③ 全部 8/8 .bin+.idx → merge followup 自动 merge → gen_blend --verify → 更新 DECAY_D1D2_PLAN.md → MEMORY 收尾
+> **pretrain 影响**：step time avg~7.7s(7.51-7.95) < 8.0s ✅；iter ~410k/700k。
 
 > ## 🔧 修复方案就绪（2026-12-07 09:28）· CLAMP shim v2 可实现 0% 重叠 · 待用户批准部署
 >
