@@ -1,6 +1,6 @@
 WAITING: 0
 
-> 🚀 wake#2687 2026-12-07 22:17 · **P4-aug SFT 训练中（step=4550/5003 ep0·91%·9.22s/step·ETA≈2026-12-07 23:32）· 三进程链全健在**：
+> 🚀 wake#2688 2026-12-07 22:22 · **P4-aug SFT 训练中（step=4550/5003 ep0·91%·9.22s/step·ETA≈2026-12-07 23:32）· 三进程链全健在**：
 > **P4-aug SFT**：PID 1660674（Rl·151%CPU·GPU6=32%util/19GB·etimes≈11.9h）。日志末行 step=4550 @22:16·avg10=0.0047·loss=0.0012。剩余≈453步×9.22s≈1.16h→ETA≈23:32。
 > **p4_aug_auto_launch**：PID 1656413（S·等SFT完→自动跑3-run eval on :30008）。
 > **watcher v2**：PID 1704317（Ss·等auto_launch完→P4 selective+P5）。正常等待。
