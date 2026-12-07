@@ -2,7 +2,7 @@
 
 WAITING: 1
 
-> ## 🔧 D2 分词进度（2026-12-07 12:05）· prolong 4x 并行分词中(.29 4 PIDs alive, nice=19/ionice=3 ✅)·5/6 DONE · D1 8/8 DONE + gen_blend PASS
+> ## 🔧 D2 分词进度（2026-12-07 12:18 R2019）· prolong 4x 并行分词健康运行中 · 5/6 DONE · D1 8/8 DONE + gen_blend PASS
 >
 > **D2 长文档分词状态**：
 > | 源 | tokens | 状态 |
@@ -11,12 +11,12 @@ WAITING: 1
 > | nextlong | 4.32B | ✅ DONE |
 > | mixcontext | 9.19B | ✅ DONE |
 > | synth_retrieval | 636.2M | ✅ DONE |
-> | wholebooks | 18.44B | ✅ DONE（.bin 73.8GB/.idx 4.0MB/.json/.done 齐备，2026-12-07 09:37 确认） |
-> | **prolong** | ~27.3B (est, ~109GB .bin) | ⏳ **4x 并行分词中**（.29 4 processes chunks 0/2/5/6 running, nice=19/ionice=3 ✅; chunks 1/3/4/7 待 follow-up 脚本 2-batch 重跑; ETA~5-6h → ~17:00-18:00 Dec 7） |
+> | wholebooks | 18.44B | ✅ DONE（.bin 73.8GB/.idx 4.0MB/.json/.done 齐备） |
+> | **prolong** | ~27.3B (est, ~109GB .bin) | ⏳ **4x 并行分词中**（.29 4 PIDs chunks 0/2/5/6 alive ~13min, nice=19/ionice=3 ✅; .bin 987M-1.4G growing @~3.3GB/h/chunk; follow-up PID 3727037 auto: wait→rerun 1/3/4/7(2-batch)→merge 8→.done; ETA ~17:00-18:00 Dec 7） |
 >
-> **本轮动作（R2018, 12:05）**：① **prolong 并行化加速**：原单线程(ETA~18.5h)→8 路并行→**pretrain step 飙至 10.46s**→**立即降至 4 路**(kill 4/8, chunks 0/2/5/6 继续, 1/3/4/7 待重跑)→step 回落 7.67s ✅；② 64GB parquet(29 row groups) 拆 8 chunks(3.3-12GB each)；③ follow-up 脚本(PID 3727037 on .29, log `/tmp/prolong_followup.log`)自动：等 4 running → 重跑 4 killed(2-batch) → merge 8 → .done + cleanup；④ pretrain step 7.67s <8.0s ✅ GPU 945 TFLOP/s；⑤ D2 blend TSV 11 源 prop=1.000 正确；⑥ gen_blend --verify 仍 FAIL（仅 prolong .idx 缺失，预期）。
-> **阻塞**：prolong 分词完成前 D2 gen_blend --verify 无法 PASS。下次唤醒检查 `/tmp/prolong_followup.log` 是否出现 `=== COMPLETE` → 确认 prolong .bin/.idx/.json/.done → gen_blend --verify PASS → MEMORY 收尾「D2 6/6 DONE + 总 token 量」→ 更新 DECAY_D1D2_PLAN.md。
-> **pretrain 影响**：8 路并行致 step 飙至 10.46s → 降至 4 路后 step 7.67s ✅（<8.0s 阈值）。**教训：.29 上并行分词 ≤4 路**。
+> **本轮动作（R2019, 12:18）**：巡检确认 ① prolong 4x 分词健康（4 PIDs alive, .bin growing 987M→1.2G in ~4min, rate ~3.3GB/h/chunk）；② follow-up 脚本逻辑完备（Phase1 wait→Phase2 rerun 4 killed 2-batch→Phase3 verify→Phase4 merge .bin/.idx/.json/.done→Phase5 cleanup，写入 `=== COMPLETE`）；③ pretrain step 7.55-7.79s <8.0s ✅ GPU 930-960 TFLOP/s；④ wholebooks .done 确认（18.44B tok）；⑤ D2 blend TSV 11 源 prop=1.000 就绪；⑥ gen_blend --verify 仅 prolong .idx 缺失（预期）；⑦ DECAY_D1D2_PLAN §4.4 已更新 prolong 行。
+> **阻塞**：prolong 分词完成前 D2 gen_blend --verify 无法 PASS。下次唤醒检查 `/tmp/prolong_followup.log` 出现 `=== COMPLETE` → 确认 prolong .bin/.idx/.json/.done → gen_blend --verify PASS → MEMORY 收尾「D2 6/6 DONE + 总 token 量」→ 更新 DECAY_D1D2_PLAN.md D2 token 量。
+> **pretrain 影响**：4 路并行 step 7.7s ✅（<8.0s 阈值）。教训已记：.29 上并行分词 ≤4 路。
 
 > ## 🔧 修复方案就绪（2026-12-07 09:28）· CLAMP shim v2 可实现 0% 重叠 · 待用户批准部署
 >
@@ -111,11 +111,11 @@ WAITING: 1
 > **夜间令: canary 200 已通过✅·READY 已写✅·用户08:30已到岗·训练运行中(iter 405540)·内存持续增长⚠️(.12 Anon=969GB SwapFree=380MB / .29 Anon=961GB SwapFree=2.8GB)·待用户决定corrected JSON部署**
 
 ```
-PHASE:        🔧 D2 prolong 4x 并行分词中（.29 4 PIDs alive chunks 0/2/5/6, nice=19/ionice=3, follow-up PID 3727037, ETA~5-6h→~17:00 Dec 7）· 5/6 D2 DONE · gen_blend --verify 仅 prolong .idx 缺失 · D1 共享源 5/5 就绪
-已完成:       D2 5/6 源分词(longalign/nextlong/mixcontext/synth_retrieval/wholebooks) · D2 blend TSV(11源/prop=1.000) · D2 TSV 引用 D1 共享源验证就绪(agent2609 8/8·opencode 1/1·openmath 1/1·numinamath 1/1·en_v1_4 16/16) · DECAY_D1D2_PLAN §4.4 更新 · D1 8/8 源 DONE · D1 gen_blend --verify PASS · prolong 64GB parquet 拆 8 chunks 完成 · 4 路并行 tokenize 运行中(chunks 0/2/5/6)
-当前动作:     12:05 prolong 8x→4x 降并发（8 路致 step 10.46s → 降至 4 路 step 7.67s ✅）+ follow-up 脚本自动管理剩余 4 chunks(1/3/4/7 2-batch 重跑)+merge · pretrain step 7.67s <8.0s ✅
-下一步:       检查 /tmp/prolong_followup.log 出现 COMPLETE → 确认 prolong .bin/.idx/.json/.done → gen_blend --verify PASS → MEMORY 收尾「D2 6/6 DONE + 总 token 量」→ 更新 DECAY_D1D2_PLAN.md
-阻塞:         prolong 4x 异步分词中（ETA~5-6h → ~17:00 Dec 7），无外部阻塞
+PHASE:        🔧 D2 prolong 4x 并行分词健康运行中（.29 4 PIDs chunks 0/2/5/6, nice=19/ionice=3, follow-up PID 3727037 auto-merge, ETA~17:00-18:00 Dec 7）· 5/6 D2 DONE · gen_blend --verify 仅 prolong .idx 缺失 · D1 8/8 DONE + gen_blend PASS
+已完成:       D2 5/6 源分词(longalign/nextlong/mixcontext/synth_retrieval/wholebooks) · D2 blend TSV(11源/prop=1.000) · DECAY_D1D2_PLAN §4.4 更新 · D1 8/8 源 DONE · D1 gen_blend --verify PASS · prolong 64GB parquet 拆 8 chunks + 4 路并行 tokenize 运行中(chunks 0/2/5/6)
+当前动作:     12:18 R2019 巡检：prolong 4x .bin growing(987M-1.4G, ~3.3GB/h/chunk) · follow-up 脚本逻辑完备(Phase1-5 auto) · pretrain step 7.55-7.79s <8.0s ✅ · wholebooks .done 确认
+下一步:       检查 /tmp/prolong_followup.log 出现 === COMPLETE → 确认 prolong .bin/.idx/.json/.done → gen_blend --verify PASS → MEMORY 收尾「D2 6/6 DONE + 总 token 量」→ 更新 DECAY_D1D2_PLAN.md D2 token 量
+阻塞:         prolong 4x 异步分词中（ETA~5-6h → ~17:00-18:00 Dec 7），无外部阻塞
 ERROR_COUNT:  0
 ```
 >
