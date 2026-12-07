@@ -1,12 +1,14 @@
 WAITING: 0
 
-> 🚀 wake#2197 2026-12-07 08:41 · **NFS 仍 jam·watcher 健在·无GPU可做·心跳更新**：
-> NFS 状态：`import torch` 15s timeout（load avg=176·pretrain 双机16卡饱和·ETA≈12-25）。**infra 失败（铁律2）**。
-> watcher PID 1470245 健在（ppid=1·MAX_WAIT=7天·最近 poll 08:36 仍 jam·下次 ~08:42）。
-> git pull 被 posttrain 未提交 MEMORY 阻塞（别线文件·不碰）。
-> **research 日报 12-07 vision 建议**：① EviPilot(2612.05163)「固定图像+code harness+证据回看+可验证奖励RL」=P5 code-augmented 已实现·仅作参考；② Route-then-Refine(2612.03260)「先冻结backbone路由再适配」多任务思路·待NFS恢复后评估。
+> 🚀 wake#2198 2026-12-07 08:50 · **NFS 仍 jam·watcher 健在·脚本全量语法校验通过·心跳更新**：
+> NFS 状态：`import torch` 20s timeout（load avg=181·pretrain 双机16卡饱和·ETA≈12-25）。**infra 失败（铁律2）**。
+> watcher PID 1470245 健在（ppid=1·MAX_WAIT=7天·最近 poll 08:43 仍 jam·下次 ~08:48）。
+> git pull ff-only OK（Already up to date）。
+> 脚本语法校验：stage3_p5_code.py / stage3_p4_selective.py / stage3_p4_aug.py 全部 py_compile 通过。
+> P4-aug数据 5003 条就绪。P4/P5 auto-launch 脚本就绪。watcher 恢复即自动触发 P4→P4-aug→P5。
+> **research 日报 12-07 vision 建议**：① EviPilot(2612.05163)→P5已实现·参考；② Route-then-Refine(2612.03260)→待NFS恢复评估。
 > 所有活跃令状态：① 方法论报告✅；② 三阶段 P0-P3✅全闭合；③ P4+P5 blocked by NFS·watcher自动触发。
-> **GPU6=free(0MiB)·:30001/30003 DOWN**。**WAITING: 0**。
+> **GPU6/7=free(0MiB)·:30001/30003 DOWN**。**WAITING: 0**。
 
 > 📦 wake#2194~#2183（2026-12-07 04:46~07:47·NFS jam polling·P4 blocked·gen_augmented bug修复·P3闭合）已降级至 `daily-memories-vision/2026-12-07.md`。
 > **关键摘要**：P3=65.83%±0%·Δ=−6.11pp p=0.034 负结果照写。P0 retrain完成(10006 steps·loss=0.0078)。gen_augmented.py bug修复(原始PNG已恢复)。P4-aug数据5003条就绪。P4-selective脚本+预注册就绪。
@@ -33,4 +35,4 @@ WAITING: 0
 | 当前动作 | NFS jam 阻塞 GPU 实验 · watcher PID 1470245 (MAX_WAIT=7d) 自动轮询 · P5 stats bug 已修 |
 | 下一步 | NFS 缓解 → watcher 自动跑 ① P4 selective eval → ② P4-aug SFT+eval → ③ P5 code-aug eval → 分析+更新报告 |
 | 阻塞 | NFS jam（load avg=171·pretrain 双机16卡饱和·ETA≈12-25）· 远期：pretrain ckpt ETA≈2026-12-25 |
-| 更新 | **2026-12-07 (wake#2197)**：NFS 仍 jam·watcher 健在·无 GPU 可做·心跳更新。 |
+| 更新 | **2026-12-07 (wake#2198)**：NFS 仍 jam·watcher 健在·脚本语法校验通过·心跳更新。 |
