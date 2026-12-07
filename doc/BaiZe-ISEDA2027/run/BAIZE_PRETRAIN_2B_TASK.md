@@ -1,5 +1,26 @@
 # BAIZE_PRETRAIN_2B_TASK.md
 
+> ## 🔴 用户令 · 2026-12-07 · **整万 ckpt 跑 L2 评测（limit=100），与 L1 同节奏**
+>
+> **背景**：S2 大幅增加了 code/math 数据（code 40% + math 20%），而 L2 六集（GSM8K/MATH/MMLU/BBH/HumanEval/MBPP）正是 code/math 能力。160k 时 L2 只有 HF 五重验证（HumanEval=15%/GSM8K=10%/MBPP=5%/BBH=3.3%/MATH=0%），此后再没跑过。现在训练已到 407k（58%），需要跟踪 L2 趋势。
+>
+> **任务**：在整万 ckpt（410k/420k/.../700k）上跑 L2 六集评测，每集 limit=100，与 L1 同节奏、同口径。
+>
+> **具体要求**：
+> 1. **复用已有脚本**：`baize_l2_eval_160k_v6.sh`（CPU HF 直跑，limit=100，CUDA_VISIBLE_DEVICES=""）或 `baize_l2_hf_*_direct.py` 系列。适配当前 ckpt 路径即可。
+> 2. **六集**：GSM8K / MATH(hendrycks_math_algebra) / HumanEval / MBPP / BBH(boolean_expressions) / MMLU。每集 limit=100。
+> 3. **CPU only**：`CUDA_VISIBLE_DEVICES=""` + `nice -n 19` + 串行单 ckpt，与 L1 同纪律，避免影响训练吞吐。
+> 4. **节奏**：与 L1 同步，每整万 ckpt 评一次（410k/420k/.../700k）。先评 410k（即将落盘）。
+> 5. **报告**：结果追加到 L1 报告 `report_pretrain_llamacpp_scaling_zh.html` 或新建 L2 报告（你定），含六集表格 + Avg 折线。
+> 6. **已知坑**：llama.cpp 有 SSM 生成 bug（全 0%），**必须用 HF transformers 直跑**。160k 时 HF 直跑能出合理结果。
+>
+> **验收**：
+> - 410k ckpt 落盘后跑一次 L2 六集 limit=100，报每集分数 + L2 Avg
+> - 前后各记一次 step time，确认 eval 未拖训练
+> - MEMORY 一行：`L2=<gsm8k>/<math>/<humaneval>/<mbpp>/<bbh>/<mmlu> Avg=<x>%`
+>
+> **WAITING=0**：410k 落盘后立即执行。
+
 > ## 🔴 用户令 · 2026-12-07 · **实测 05:10 重启后的 S2/S1 重叠率**
 >
 > **背景**：05:10 第三次起跑用了 9src/120shard + `cursor_offsets_350k_120shard.json`，canary gate PASS 证明 offset 生效了。但 canary 只验证前 200 步样本不违规，**没有人做过运行时实测重叠率**。所谓"从 53.7% 降到 4.85%"都是理论估算，不是实测。
