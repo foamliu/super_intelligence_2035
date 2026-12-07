@@ -21,7 +21,7 @@ WAITING: 1
 > **本轮动作（R2080, 21:0x）**：复验 D2 6/6 源 .done 齐备 + `gen_blend --verify` PASS（33 shard, weight_sum=1.000000, source_tokens=2,321,329,193,798）。所有用户令已交付完毕。
 > **前轮（R2042-R2071, 17:46-20:50）**：prolong c5/c6 Stale NFS crash 修复（.bin 完整→regen_idx 从 .bin 重建 .idx）→ 8/8 chunks merge → 30.83B tok → gen_blend --verify PASS → TSV 注释清理 + token 数回填 + DECAY_D1D2_PLAN.md 更新 → 多轮复验通过。
 > **下一步**：D1+D2 数据准备全部完成，无活跃任务。等 S2 训练完成(ETA~2027-01-02)后启动 Decay。CLAMP shim v2(0% 重叠) 待用户批准部署。设 WAITING: 1（等人工）。
-> **R2081 心跳(21:14)**：复验 D2 6/6 源 .done 齐备（prolong .bin/.idx/.json/.done 全在）+ D2 TSV 11 源完好 + 训练在跑(step 7.78-7.91s, v1 shim, CLAMP v2 未部署) + CLAMP shim v2 就绪待批。无活跃任务，WAITING: 1（等人工批准 CLAMP v2 部署 / 等 S2 完成）。
+> **R2082 心跳(21:14)**：复验 D2 6/6 源 .done/.bin/.idx 全齐 + gen_blend --verify PASS(33 shard, weight_sum=1.000000, source_tokens=2.32T) + 训练在跑(iter 410k, step 7.73-8.10s, 0 NaN/OOM, v1 shim, CLAMP v2 未部署) + DECAY_D1D2_PLAN.md D2=63.57B/6/6 DONE 已回填。所有用户令已交付完毕。无活跃任务，WAITING: 1（等人工批准 CLAMP v2 部署 / 等 S2 完成 ETA~2027-01-02）。
 
 > ## 🔧 修复方案就绪（2026-12-07 09:28）· CLAMP shim v2 可实现 0% 重叠 · 待用户批准部署
 >
