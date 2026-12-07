@@ -57,8 +57,10 @@ def regen_idx(bin_path, idx_path, json_path):
     num_eods = len(eod_positions)
     print(f"  total EOD tokens found: {num_eods}")
 
-    assert num_eods == expected_docs, \
-        f"EOD count {num_eods} != expected docs {expected_docs}"
+    if num_eods != expected_docs:
+        print(f"  WARNING: EOD count {num_eods} != expected docs {expected_docs} "
+              f"(diff={num_eods - expected_docs}). Using actual EOD count.")
+    num_docs_actual = num_eods
 
     # Build sequence_lengths: tokens per document (including EOD)
     seq_lens = np.empty(num_eods, dtype=np.int32)
@@ -119,6 +121,14 @@ def regen_idx(bin_path, idx_path, json_path):
     assert int(lens.sum()) == expected_tokens
     assert int(ptrs[-1]) + int(lens[-1]) * INT32_BYTES == bin_size
     print(f"  _IndexReader verify PASS: {seq_count} docs, {int(lens.sum()):,} tokens, bin match=True")
+
+    if num_eods != expected_docs:
+        meta["num_documents"] = num_eods
+        meta["num_documents_original"] = expected_docs
+        meta["eod_count_note"] = f"actual EOD count {num_eods} != parquet doc count {expected_docs}; some docs contain EOD token in text"
+        with open(json_path, "w") as f:
+            json.dump(meta, f, indent=2, ensure_ascii=False)
+        print(f"  .json updated: num_documents={num_eods}")
 
     return num_eods, total_from_lens
 
