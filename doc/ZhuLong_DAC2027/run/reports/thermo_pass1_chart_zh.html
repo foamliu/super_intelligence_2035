@@ -3,30 +3,24 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>烛龙温度计 · Pass@1 波动与 designflow 改动事件</title>
+<title>烛龙温度计 · Pass@1 波动与 designflow 改动事件（r1~r31）</title>
 <style>
-  body {
-    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
-    background: #f7f8fa;
-    color: #2c3e50;
-    margin: 0;
-    padding: 32px 24px;
-    line-height: 1.6;
-  }
-  .container { max-width: 1320px; margin: 0 auto; }
+  body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; background: #f7f8fa; color: #2c3e50; margin: 0; padding: 32px 24px; line-height: 1.6; }
+  .container { max-width: 1380px; margin: 0 auto; }
   h1 { font-size: 24px; margin: 0 0 4px 0; color: #1a2a3a; }
   .meta { color: #7a8794; font-size: 13px; margin-bottom: 24px; }
-  .legend { display: flex; gap: 20px; flex-wrap: wrap; margin: 16px 0 8px; font-size: 13px; }
+  .legend { display: flex; gap: 18px; flex-wrap: wrap; margin: 16px 0 8px; font-size: 13px; }
   .legend-item { display: flex; align-items: center; gap: 6px; }
   .dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
   .dot.clean { background: #2ecc71; }
   .dot.mixed { background: #f39c12; }
   .dot.void  { background: #e74c3c; }
   .dot.run   { background: #3498db; }
-  .summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 20px 0 28px; }
+  .dot.block { background: #95a5a6; }
+  .summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 20px 0 28px; }
   .card { background: #fff; border-radius: 8px; padding: 14px 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
   .card .label { font-size: 12px; color: #7a8794; }
-  .card .value { font-size: 22px; font-weight: 600; color: #1a2a3a; margin-top: 4px; }
+  .card .value { font-size: 20px; font-weight: 600; color: #1a2a3a; margin-top: 4px; }
   .chart-wrap { background: #fff; border-radius: 8px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); overflow-x: auto; }
   .events { margin-top: 28px; background: #fff; border-radius: 8px; padding: 20px 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
   .events h2 { font-size: 18px; margin: 0 0 12px; }
@@ -38,22 +32,25 @@
   .tag.mixed { background: #fef5e7; color: #b9770e; }
   .tag.void  { background: #fdedec; color: #c0392b; }
   .tag.run   { background: #ebf5fb; color: #2471a3; }
+  .tag.block { background: #eee; color: #7a8794; }
   .tag.l2live { background: #eafaf1; color: #1e8449; border: 1px solid #abebc6; }
   .tag.p3 { background: #fef9e7; color: #b9770e; border: 1px solid #fad7a0; }
   .tag.contract { background: #f4ecf7; color: #7d3c98; border: 1px solid #d2b4de; }
   .tag.dedup { background: #ebf5fb; color: #2471a3; border: 1px solid #aed6f1; }
   .tag.anti { background: #fdedec; color: #c0392b; border: 1px solid #f5b7b1; }
   .tag.prefeed { background: #fef5e7; color: #d35400; border: 1px solid #f8c471; }
+  .tag.liveup { background: #fdedec; color: #c0392b; border: 1px solid #f5b7b1; }
+  .tag.deepseek { background: #d6eaf8; color: #1a5276; border: 1px solid #aed6f1; }
   .note { color: #7a8794; font-size: 12px; margin-top: 16px; }
 </style>
 </head>
 <body>
 <div class="container">
-  <h1>🌡️ 烛龙温度计 · Pass@1 波动与 designflow 改动事件</h1>
+  <h1>🌡️ 烛龙温度计 · Pass@1 波动与 designflow 改动事件（r1~r31）</h1>
   <div class="meta">
-    数据来源：EDA-Flow-Bench 体温计循环（doubao-seed-2.0-pro-cloud · thinking low · workers=4 · 500 cases · roster 锁定 sha 11a4e1d14f）<br>
-    事件来源：designflow <code>live_eval_changes.tsv</code>（279 行）+ <code>case_dedup_verdict_{A,B,C,D}.tsv</code> + 各轮 <code>thermo_feedback_r*.md</code><br>
-    生成时间：2026-12-04 · 覆盖 r1 ~ r23 · 唯一自变量 = EDA-Flow-Bench repo state（designflow 改动 Lite-500 评测集）
+    数据来源：EDA-Flow-Bench 体温计循环（doubao-seed-2.0-pro-cloud · thinking low · workers=4 · 500 cases · roster 锁定 sha 11a4e1d14f51）<br>
+    事件来源：designflow <code>live_eval_changes.tsv</code>（160 行）+ <code>case_dedup_verdict_{A,B,C,D}.tsv</code>（132 条 RETIRE_ONE）+ 各轮 <code>thermo_feedback_r*.md</code><br>
+    生成时间：2026-12-07 · 覆盖 r1 ~ r31 · 唯一自变量 = EDA-Flow-Bench repo state（designflow 改动 Lite-500 评测集）
   </div>
 
   <div class="legend">
@@ -61,235 +58,273 @@
     <span class="legend-item"><span class="dot mixed"></span> MIXED（Lite-500 判分有变化）</span>
     <span class="legend-item"><span class="dot void"></span> VOID（FUSE/额度/熔断，作废）</span>
     <span class="legend-item"><span class="dot run"></span> 跑动中</span>
+    <span class="legend-item"><span class="dot block"></span> BLOCKED（缺 key·跳过）</span>
   </div>
 
   <div class="summary">
-    <div class="card"><div class="label">已完成轮次</div><div class="value">22</div></div>
+    <div class="card"><div class="label">已完成轮次</div><div class="value">29（r27 BLOCKED 跳过）</div></div>
     <div class="card"><div class="label">CLEAN 轮数</div><div class="value">4（r3/r4/r17/r20）</div></div>
-    <div class="card"><div class="label">最高 Pass@1</div><div class="value">20.78%（r22）</div></div>
-    <div class="card"><div class="label">designflow 改动总数</div><div class="value">279 条登记</div></div>
+    <div class="card"><div class="label">最高 Pass@1</div><div class="value">23.41%（r28）</div></div>
+    <div class="card"><div class="label">designflow 改动登记</div><div class="value">160 条</div></div>
     <div class="card"><div class="label">去重 RETIRE_ONE</div><div class="value">132 条</div></div>
-    <div class="card"><div class="label">L2.live 实跑改造</div><div class="value">52 条</div></div>
+    <div class="card"><div class="label">LIVE-UPGRADE 升级</div><div class="value">96 条（12-06 起）</div></div>
   </div>
 
   <div class="chart-wrap">
-    <svg width="1300" height="640" viewBox="0 0 1300 640" xmlns="http://www.w3.org/2000/svg">
-      <rect x="0" y="0" width="1300" height="640" fill="#ffffff"/>
+    <svg width="1380" height="680" viewBox="0 0 1380 680" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="1380" height="680" fill="#ffffff"/>
 
       <text x="40" y="30" font-size="15" font-weight="600" fill="#1a2a3a">各轮 Pass@1（%）· 颜色 = 收口状态 · 标注 = designflow 对 Lite-500 的改动事件</text>
 
-      <!-- 坐标系: x 80..1240 (1160宽, 23轮, 间距=52.7), y 70..470 (400高, 10~22%) -->
-      <!-- y(p) = 470 - (p-10)/12 * 400 -->
+      <!-- 坐标系: x 90..1340 (1250宽, 31轮, 间距≈41.7), y 70..490 (420高, 10~25%) -->
+      <!-- y(p) = 490 - (p-10)/15 * 420 -->
       <g stroke="#eef0f3" stroke-width="1">
-        <line x1="80" y1="70"  x2="1240" y2="70"/>
-        <line x1="80" y1="137" x2="1240" y2="137"/>
-        <line x1="80" y1="203" x2="1240" y2="203"/>
-        <line x1="80" y1="270" x2="1240" y2="270"/>
-        <line x1="80" y1="337" x2="1240" y2="337"/>
-        <line x1="80" y1="403" x2="1240" y2="403"/>
-        <line x1="80" y1="470" x2="1240" y2="470"/>
+        <line x1="90" y1="70"  x2="1340" y2="70"/>
+        <line x1="90" y1="154" x2="1340" y2="154"/>
+        <line x1="90" y1="238" x2="1340" y2="238"/>
+        <line x1="90" y1="322" x2="1340" y2="322"/>
+        <line x1="90" y1="406" x2="1340" y2="406"/>
+        <line x1="90" y1="490" x2="1340" y2="490"/>
       </g>
       <g font-size="11" fill="#7a8794" text-anchor="end">
-        <text x="74" y="74">22</text>
-        <text x="74" y="141">20</text>
-        <text x="74" y="207">18</text>
-        <text x="74" y="274">16</text>
-        <text x="74" y="341">14</text>
-        <text x="74" y="407">12</text>
-        <text x="74" y="474">10</text>
+        <text x="84" y="74">25</text>
+        <text x="84" y="158">22</text>
+        <text x="84" y="242">19</text>
+        <text x="84" y="326">16</text>
+        <text x="84" y="410">13</text>
+        <text x="84" y="494">10</text>
       </g>
-      <text x="30" y="270" font-size="11" fill="#7a8794" transform="rotate(-90 30 270)" text-anchor="middle">Pass@1 (%)</text>
+      <text x="30" y="280" font-size="11" fill="#7a8794" transform="rotate(-90 30 280)" text-anchor="middle">Pass@1 (%)</text>
 
-      <!-- x(i) = 80 + (i-1)*52.7 -->
-      <!-- y(p) = 470 - (p-10)/12*400 -->
+      <!-- x(i) = 90 + (i-1)*41.7 -->
 
-      <!-- 事件背景带（按时间段着色） -->
-      <!-- 11-26~11-27: L2.live首批 + P3大批 + 判分契约修复 (r1~r4窗口) -->
-      <rect x="80" y="70" width="158" height="400" fill="#eafaf1" opacity="0.3"/>
-      <!-- 11-28~11-29: always-FAIL bug 影响 (r5~r7窗口) -->
-      <rect x="238" y="70" width="158" height="400" fill="#fdedec" opacity="0.3"/>
-      <!-- 11-29~12-01: VOID频发 + P3持续 (r8~r15) -->
-      <rect x="396" y="70" width="369" height="400" fill="#fef5e7" opacity="0.2"/>
-      <!-- 12-01: L2.live 41条 + P3 34条 收敛 (r16~r17 跳升) -->
-      <rect x="765" y="70" width="106" height="400" fill="#eaf2f8" opacity="0.4"/>
-      <!-- 12-02: build_lite BLOCKED + 用户令 (r18~r19) -->
-      <rect x="871" y="70" width="106" height="400" fill="#f4ecf7" opacity="0.3"/>
-      <!-- 12-03~12-04: 持续修题 + 预喂修复 (r20~r23) -->
-      <rect x="977" y="70" width="263" height="400" fill="#fef9e7" opacity="0.2"/>
+      <!-- 事件背景带 -->
+      <!-- 11-26~11-27: L2.live首批 + 判分契约修复 (r1~r4) -->
+      <rect x="90" y="70" width="167" height="420" fill="#eafaf1" opacity="0.3"/>
+      <!-- 11-28~11-29: always-FAIL bug (r5~r7) -->
+      <rect x="257" y="70" width="125" height="420" fill="#fdedec" opacity="0.3"/>
+      <!-- 11-29~12-01: VOID频发+P3 (r8~r15) -->
+      <rect x="382" y="70" width="334" height="420" fill="#fef5e7" opacity="0.2"/>
+      <!-- 12-01~12-02: L2.live 41条+判分契约收敛 (r16~r17 跳升) -->
+      <rect x="716" y="70" width="84" height="420" fill="#eaf2f8" opacity="0.4"/>
+      <!-- 12-02~12-05: 持续修题+预喂修复 (r18~r25) -->
+      <rect x="800" y="70" width="334" height="420" fill="#fef9e7" opacity="0.2"/>
+      <!-- 12-06~12-07: LIVE-UPGRADE 大批 (r26~r30) -->
+      <rect x="1134" y="70" width="167" height="420" fill="#fdedec" opacity="0.15"/>
 
-      <!-- 事件标注线 + 文字 -->
-      <!-- E1: 11-26~27 L2.live首批 + 判分契约修复 -->
-      <line x1="106" y1="470" x2="106" y2="100" stroke="#27ae60" stroke-width="1" stroke-dasharray="3 2" opacity="0.6"/>
-      <text x="159" y="92" font-size="10" fill="#1e8449" text-anchor="middle" font-weight="500">L2.live 首批改造</text>
-      <text x="159" y="105" font-size="9" fill="#1e8449" text-anchor="middle">hspice/finesim/vcs-mock check_live</text>
+      <!-- 事件标注 -->
+      <!-- E1: 11-26~27 L2.live首批 -->
+      <line x1="111" y1="490" x2="111" y2="100" stroke="#27ae60" stroke-width="1" stroke-dasharray="3 2" opacity="0.6"/>
+      <text x="152" y="92" font-size="10" fill="#1e8449" text-anchor="middle" font-weight="500">L2.live 首批改造</text>
+      <text x="152" y="105" font-size="9" fill="#1e8449" text-anchor="middle">hspice/finesim/vcs-mock check_live</text>
 
-      <!-- E2: 11-27 判分契约修复 always-FAIL bug -->
-      <line x1="238" y1="470" x2="238" y2="120" stroke="#8e44ad" stroke-width="1" stroke-dasharray="3 2" opacity="0.6"/>
-      <text x="238" y="112" font-size="10" fill="#7d3c98" text-anchor="middle" font-weight="500">判分契约修复</text>
-      <text x="238" y="125" font-size="9" fill="#7d3c98" text-anchor="middle">stale test field always-FAIL bug</text>
+      <!-- E2: 11-27 判分契约修复 -->
+      <line x1="236" y1="490" x2="236" y2="120" stroke="#8e44ad" stroke-width="1" stroke-dasharray="3 2" opacity="0.6"/>
+      <text x="236" y="112" font-size="10" fill="#7d3c98" text-anchor="middle" font-weight="500">判分契约修复</text>
+      <text x="236" y="125" font-size="9" fill="#7d3c98" text-anchor="middle">stale test field always-FAIL bug</text>
 
-      <!-- E3: r5 低位 12.35% -->
-      <text x="291" y="455" font-size="9" fill="#c0392b" text-anchor="middle">↓ always-FAIL bug 致 r5 下探 12.35%</text>
+      <!-- E3: r5 低位 -->
+      <text x="278" y="475" font-size="9" fill="#c0392b" text-anchor="middle">↓ r5 下探 12.35%</text>
 
-      <!-- E4: 11-29~12-01 P3 judge_layers 大批 -->
-      <line x1="549" y1="470" x2="549" y2="140" stroke="#b9770e" stroke-width="1" stroke-dasharray="3 2" opacity="0.6"/>
-      <text x="549" y="132" font-size="10" fill="#b9770e" text-anchor="middle" font-weight="500">P3 judge_layers 大批 reconcile</text>
-      <text x="549" y="145" font-size="9" fill="#b9770e" text-anchor="middle">11-30: 37条 · 12-01: 34条</text>
+      <!-- E4: 去重 RETIRE_ONE -->
+      <line x1="611" y1="490" x2="611" y2="140" stroke="#2471a3" stroke-width="1" stroke-dasharray="4 2" opacity="0.5"/>
+      <text x="611" y="132" font-size="10" fill="#2471a3" text-anchor="middle" font-weight="500">去重 RETIRE_ONE 132 条</text>
+      <text x="611" y="145" font-size="9" fill="#2471a3" text-anchor="middle">A67/B39/C19/D7（持续进行）</text>
 
       <!-- E5: 12-01 L2.live 41条 -->
-      <line x1="818" y1="470" x2="818" y2="160" stroke="#27ae60" stroke-width="1" stroke-dasharray="3 2" opacity="0.6"/>
-      <text x="818" y="152" font-size="10" fill="#1e8449" text-anchor="middle" font-weight="500">L2.live 改造 41 条</text>
-      <text x="818" y="165" font-size="9" fill="#1e8449" text-anchor="middle">判分契约收敛 → r16 跳升 +5.5pp</text>
+      <line x1="737" y1="490" x2="737" y2="160" stroke="#27ae60" stroke-width="1" stroke-dasharray="3 2" opacity="0.6"/>
+      <text x="737" y="152" font-size="10" fill="#1e8449" text-anchor="middle" font-weight="500">L2.live 改造 41 条</text>
+      <text x="737" y="165" font-size="9" fill="#1e8449" text-anchor="middle">判分契约收敛 → r16 跳升 +5.5pp</text>
 
-      <!-- E6: 去重 RETIRE_ONE 持续进行 -->
-      <line x1="655" y1="470" x2="655" y2="180" stroke="#2471a3" stroke-width="1" stroke-dasharray="4 2" opacity="0.5"/>
-      <text x="655" y="172" font-size="10" fill="#2471a3" text-anchor="middle" font-weight="500">去重 RETIRE_ONE 132 条</text>
-      <text x="655" y="185" font-size="9" fill="#2471a3" text-anchor="middle">A67 / B39 / C19 / D7（持续进行）</text>
+      <!-- E6: 12-03 预喂答案修复 -->
+      <line x1="946" y1="490" x2="946" y2="180" stroke="#d35400" stroke-width="1" stroke-dasharray="3 2" opacity="0.7"/>
+      <text x="946" y="172" font-size="10" fill="#d35400" text-anchor="middle" font-weight="500">AutoPR-001 预喂答案修复</text>
+      <text x="946" y="185" font-size="9" fill="#d35400" text-anchor="middle">S2-prefeed-fix</text>
 
-      <!-- E7: 12-02 build_lite BLOCKED -->
-      <line x1="924" y1="470" x2="924" y2="200" stroke="#e67e22" stroke-width="1" stroke-dasharray="3 2" opacity="0.7"/>
-      <text x="924" y="192" font-size="10" fill="#b9770e" text-anchor="middle" font-weight="500">build_lite.py BLOCKED</text>
-      <text x="924" y="205" font-size="9" fill="#b9770e" text-anchor="middle">dict test schema → 09:52 修复</text>
+      <!-- E7: r27 BLOCKED -->
+      <line x1="1113" y1="490" x2="1113" y2="200" stroke="#95a5a6" stroke-width="1.5" stroke-dasharray="3 2" opacity="0.7"/>
+      <text x="1113" y="192" font-size="10" fill="#7a8794" text-anchor="middle" font-weight="500">r27 BLOCKED</text>
+      <text x="1113" y="205" font-size="9" fill="#7a8794" text-anchor="middle">缺 deepseek key·跳过</text>
 
-      <!-- E8: r20 CLEAN roster锁定 -->
-      <line x1="1030" y1="470" x2="1030" y2="220" stroke="#27ae60" stroke-width="1" stroke-dasharray="3 2" opacity="0.6"/>
-      <text x="1030" y="212" font-size="10" fill="#1e8449" text-anchor="middle" font-weight="500">roster 锁定 + 零实质变化</text>
-      <text x="1030" y="225" font-size="9" fill="#1e8449" text-anchor="middle">r20 CLEAN</text>
+      <!-- E8: 12-06 LIVE-UPGRADE 大批 -->
+      <line x1="1197" y1="490" x2="1197" y2="220" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="3 2" opacity="0.7"/>
+      <text x="1197" y="212" font-size="10" fill="#c0392b" text-anchor="middle" font-weight="500">LIVE-UPGRADE 96 条</text>
+      <text x="1197" y="225" font-size="9" fill="#c0392b" text-anchor="middle">12-06: 56 · 12-07: 39</text>
 
-      <!-- E9: 12-04 AutoPR 预喂答案修复 -->
-      <line x1="1140" y1="470" x2="1140" y2="240" stroke="#d35400" stroke-width="1" stroke-dasharray="3 2" opacity="0.7"/>
-      <text x="1140" y="232" font-size="10" fill="#d35400" text-anchor="middle" font-weight="500">AutoPR-001 预喂答案修复</text>
-      <text x="1140" y="245" font-size="9" fill="#d35400" text-anchor="middle">S2-prefeed-fix + r22 最高 20.78%</text>
+      <!-- E9: 12-07 deepseek key 就位 -->
+      <line x1="1280" y1="490" x2="1280" y2="240" stroke="#1a5276" stroke-width="1" stroke-dasharray="3 2" opacity="0.7"/>
+      <text x="1280" y="232" font-size="10" fill="#1a5276" text-anchor="middle" font-weight="500">deepseek key 就位</text>
+      <text x="1280" y="245" font-size="9" fill="#1a5276" text-anchor="middle">r32 将插入 deepseek 临时轮</text>
 
-      <!-- 折线（完整轮 r1,r3,r4,r5,r7,r13-r22） -->
-      <!-- r1=15.23 y=391; r3=16.29 y=356; r4=14.78 y=406; r5=12.35 y=487(超界截到470); 
-           r7=13.76 y=438; r13=15.64 y=376; r14=13.79 y=437; r15=14.20 y=423;
-           r16=19.71 y=224; r17=19.10 y=243; r18=18.75 y=255; r19=19.88 y=217;
-           r20=18.93 y=249; r21=19.71 y=224; r22=20.78 y=188 -->
+      <!-- 折线（完整轮 500/500: r1,r3,r4,r5,r7,r13-r26,r28-r30） -->
+      <!-- y(p) = 490 - (p-10)/15*420 = 490 - (p-10)*28 -->
+      <!-- r1=15.23→348; r3=16.29→314; r4=14.78→356; r5=12.35→424;
+           r7=13.76→400; r13=15.64→336; r14=13.79→399; r15=14.20→388;
+           r16=19.71→236; r17=19.10→253; r18=18.75→263; r19=19.88→231;
+           r20=18.93→258; r21=19.71→236; r22=20.78→206; r23=20.49→214;
+           r24=22.22→166; r25=22.06→171; r26=22.02→172; r28=23.41→133; r29=21.36→190; r30=21.63→182 -->
       <polyline fill="none" stroke="#5b6c7d" stroke-width="2" points="
-        80,391
-        185,356
-        238,406
-        291,470
-        396,438
-        707,376
-        760,437
-        812,423
-        865,224
-        918,243
-        970,255
-        1023,217
-        1075,249
-        1128,224
-        1180,188
+        90,348
+        173,314
+        215,356
+        257,424
+        340,400
+        685,336
+        727,399
+        768,388
+        810,236
+        852,253
+        894,263
+        935,231
+        977,258
+        1019,236
+        1061,206
+        1103,214
+        1144,166
+        1186,171
+        1228,172
+        1311,133
+        1353,190
+        1395,182
       "/>
 
-      <!-- 数据点 -->
-      <!-- r1 MIXED 15.23 y=391 -->
-      <circle cx="80" cy="391" r="6" fill="#f39c12" stroke="#fff" stroke-width="1.5"/>
-      <text x="80" y="406" font-size="9" fill="#7a8794" text-anchor="middle">15.2</text>
-      <!-- r2 VOID 16.46 (半轮) y=333 -->
-      <circle cx="133" cy="333" r="5" fill="#e74c3c" stroke="#fff" stroke-width="1.5" opacity="0.7"/>
-      <!-- r3 CLEAN 16.29 y=357 -->
-      <circle cx="185" cy="357" r="7" fill="#2ecc71" stroke="#fff" stroke-width="1.5"/>
-      <text x="185" y="372" font-size="9" fill="#7a8794" text-anchor="middle">16.3</text>
-      <!-- r4 CLEAN 14.78 y=406 -->
-      <circle cx="238" cy="406" r="7" fill="#2ecc71" stroke="#fff" stroke-width="1.5"/>
-      <text x="238" y="421" font-size="9" fill="#7a8794" text-anchor="middle">14.8</text>
-      <!-- r5 MIXED 12.35 y=470(截) -->
-      <circle cx="291" cy="470" r="6" fill="#f39c12" stroke="#fff" stroke-width="1.5"/>
-      <text x="291" y="485" font-size="9" fill="#c0392b" text-anchor="middle">12.4</text>
-      <!-- r6 VOID 无数据 -->
-      <text x="343" y="475" font-size="11" fill="#c0392b" text-anchor="middle">×</text>
-      <!-- r7 MIXED 13.76 y=438 -->
-      <circle cx="396" cy="438" r="6" fill="#f39c12" stroke="#fff" stroke-width="1.5"/>
-      <text x="396" y="453" font-size="9" fill="#7a8794" text-anchor="middle">13.8</text>
+      <!-- 数据点（31个） -->
+      <!-- r1 MIXED 15.23 -->
+      <circle cx="90" cy="348" r="6" fill="#f39c12" stroke="#fff" stroke-width="1.5"/>
+      <text x="90" y="363" font-size="8" fill="#7a8794" text-anchor="middle">15.2</text>
+      <!-- r2 VOID 16.46 (半轮) -->
+      <circle cx="132" cy="324" r="5" fill="#e74c3c" stroke="#fff" stroke-width="1.5" opacity="0.7"/>
+      <!-- r3 CLEAN 16.29 -->
+      <circle cx="173" cy="314" r="7" fill="#2ecc71" stroke="#fff" stroke-width="1.5"/>
+      <text x="173" y="329" font-size="8" fill="#7a8794" text-anchor="middle">16.3</text>
+      <!-- r4 CLEAN 14.78 -->
+      <circle cx="215" cy="356" r="7" fill="#2ecc71" stroke="#fff" stroke-width="1.5"/>
+      <text x="215" y="371" font-size="8" fill="#7a8794" text-anchor="middle">14.8</text>
+      <!-- r5 MIXED 12.35 -->
+      <circle cx="257" cy="424" r="6" fill="#f39c12" stroke="#fff" stroke-width="1.5"/>
+      <text x="257" y="439" font-size="8" fill="#c0392b" text-anchor="middle">12.4</text>
+      <!-- r6 VOID 无 -->
+      <text x="298" y="495" font-size="11" fill="#c0392b" text-anchor="middle">×</text>
+      <!-- r7 MIXED 13.76 -->
+      <circle cx="340" cy="400" r="6" fill="#f39c12" stroke="#fff" stroke-width="1.5"/>
+      <text x="340" y="415" font-size="8" fill="#7a8794" text-anchor="middle">13.8</text>
       <!-- r8 VOID 16.67 (61) -->
-      <circle cx="449" cy="343" r="4" fill="#e74c3c" stroke="#fff" stroke-width="1.5" opacity="0.6"/>
+      <circle cx="382" cy="310" r="4" fill="#e74c3c" stroke="#fff" stroke-width="1.5" opacity="0.6"/>
       <!-- r9 VOID 无 -->
-      <text x="501" y="475" font-size="11" fill="#c0392b" text-anchor="middle">×</text>
+      <text x="424" y="495" font-size="11" fill="#c0392b" text-anchor="middle">×</text>
       <!-- r10 VOID 18.18 (22) -->
-      <circle cx="554" cy="293" r="4" fill="#e74c3c" stroke="#fff" stroke-width="1.5" opacity="0.6"/>
+      <circle cx="465" cy="242" r="4" fill="#e74c3c" stroke="#fff" stroke-width="1.5" opacity="0.6"/>
       <!-- r11 VOID 20.00 (10) -->
-      <circle cx="607" cy="237" r="4" fill="#e74c3c" stroke="#fff" stroke-width="1.5" opacity="0.6"/>
+      <circle cx="507" cy="190" r="4" fill="#e74c3c" stroke="#fff" stroke-width="1.5" opacity="0.6"/>
       <!-- r12 VOID 18.18 (11) -->
-      <circle cx="660" cy="293" r="4" fill="#e74c3c" stroke="#fff" stroke-width="1.5" opacity="0.6"/>
-      <!-- r13 MIXED 15.64 y=375 -->
-      <circle cx="712" cy="375" r="6" fill="#f39c12" stroke="#fff" stroke-width="1.5"/>
-      <text x="712" y="390" font-size="9" fill="#7a8794" text-anchor="middle">15.6</text>
-      <!-- r14 MIXED 13.79 y=437 -->
-      <circle cx="765" cy="437" r="6" fill="#f39c12" stroke="#fff" stroke-width="1.5"/>
-      <text x="765" y="452" font-size="9" fill="#7a8794" text-anchor="middle">13.8</text>
-      <!-- r15 MIXED 14.20 y=423 -->
-      <circle cx="818" cy="423" r="6" fill="#f39c12" stroke="#fff" stroke-width="1.5"/>
-      <text x="818" y="438" font-size="9" fill="#7a8794" text-anchor="middle">14.2</text>
-      <!-- r16 MIXED 19.71 y=224 -->
-      <circle cx="871" cy="224" r="6" fill="#f39c12" stroke="#fff" stroke-width="1.5"/>
-      <text x="871" y="239" font-size="9" fill="#1e8449" text-anchor="middle" font-weight="600">19.7 ↑</text>
-      <!-- r17 CLEAN 19.10 y=243 -->
-      <circle cx="924" cy="243" r="7" fill="#2ecc71" stroke="#fff" stroke-width="1.5"/>
-      <text x="924" y="258" font-size="9" fill="#7a8794" text-anchor="middle">19.1</text>
-      <!-- r18 MIXED 18.75 y=255 -->
-      <circle cx="977" cy="255" r="6" fill="#f39c12" stroke="#fff" stroke-width="1.5"/>
-      <text x="977" y="270" font-size="9" fill="#7a8794" text-anchor="middle">18.8</text>
-      <!-- r19 MIXED 19.88 y=217 -->
-      <circle cx="1030" cy="217" r="6" fill="#f39c12" stroke="#fff" stroke-width="1.5"/>
-      <text x="1030" y="232" font-size="9" fill="#7a8794" text-anchor="middle">19.9</text>
-      <!-- r20 CLEAN 18.93 y=249 -->
-      <circle cx="1083" cy="249" r="7" fill="#2ecc71" stroke="#fff" stroke-width="1.5"/>
-      <text x="1083" y="264" font-size="9" fill="#7a8794" text-anchor="middle">18.9</text>
-      <!-- r21 MIXED 19.71 y=224 -->
-      <circle cx="1136" cy="224" r="6" fill="#f39c12" stroke="#fff" stroke-width="1.5"/>
-      <text x="1136" y="239" font-size="9" fill="#7a8794" text-anchor="middle">19.7</text>
-      <!-- r22 MIXED 20.78 y=188 (最高) -->
-      <circle cx="1189" cy="188" r="7" fill="#f39c12" stroke="#1a2a3a" stroke-width="2"/>
-      <text x="1189" y="183" font-size="9" fill="#1a2a3a" text-anchor="middle" font-weight="600">20.8 ★</text>
-      <!-- r23 RUN 19.86 y=214 -->
-      <circle cx="1242" cy="214" r="6" fill="#3498db" stroke="#fff" stroke-width="1.5"/>
-      <text x="1242" y="229" font-size="9" fill="#2471a3" text-anchor="middle">19.9</text>
+      <circle cx="549" cy="242" r="4" fill="#e74c3c" stroke="#fff" stroke-width="1.5" opacity="0.6"/>
+      <!-- r13 MIXED 15.64 -->
+      <circle cx="591" cy="336" r="6" fill="#f39c12" stroke="#fff" stroke-width="1.5"/>
+      <text x="591" y="351" font-size="8" fill="#7a8794" text-anchor="middle">15.6</text>
+      <!-- r14 MIXED 13.79 -->
+      <circle cx="632" cy="399" r="6" fill="#f39c12" stroke="#fff" stroke-width="1.5"/>
+      <text x="632" y="414" font-size="8" fill="#7a8794" text-anchor="middle">13.8</text>
+      <!-- r15 MIXED 14.20 -->
+      <circle cx="674" cy="388" r="6" fill="#f39c12" stroke="#fff" stroke-width="1.5"/>
+      <text x="674" y="403" font-size="8" fill="#7a8794" text-anchor="middle">14.2</text>
+      <!-- r16 MIXED 19.71 -->
+      <circle cx="716" cy="236" r="6" fill="#f39c12" stroke="#fff" stroke-width="1.5"/>
+      <text x="716" y="251" font-size="8" fill="#1e8449" text-anchor="middle" font-weight="600">19.7↑</text>
+      <!-- r17 CLEAN 19.10 -->
+      <circle cx="758" cy="253" r="7" fill="#2ecc71" stroke="#fff" stroke-width="1.5"/>
+      <text x="758" y="268" font-size="8" fill="#7a8794" text-anchor="middle">19.1</text>
+      <!-- r18 MIXED 18.75 -->
+      <circle cx="800" cy="263" r="6" fill="#f39c12" stroke="#fff" stroke-width="1.5"/>
+      <text x="800" y="278" font-size="8" fill="#7a8794" text-anchor="middle">18.8</text>
+      <!-- r19 MIXED 19.88 -->
+      <circle cx="842" cy="231" r="6" fill="#f39c12" stroke="#fff" stroke-width="1.5"/>
+      <text x="842" y="246" font-size="8" fill="#7a8794" text-anchor="middle">19.9</text>
+      <!-- r20 CLEAN 18.93 -->
+      <circle cx="884" cy="258" r="7" fill="#2ecc71" stroke="#fff" stroke-width="1.5"/>
+      <text x="884" y="273" font-size="8" fill="#7a8794" text-anchor="middle">18.9</text>
+      <!-- r21 MIXED 19.71 -->
+      <circle cx="926" cy="236" r="6" fill="#f39c12" stroke="#fff" stroke-width="1.5"/>
+      <text x="926" y="251" font-size="8" fill="#7a8794" text-anchor="middle">19.7</text>
+      <!-- r22 MIXED 20.78 -->
+      <circle cx="968" cy="206" r="6" fill="#f39c12" stroke="#fff" stroke-width="1.5"/>
+      <text x="968" y="201" font-size="8" fill="#7a8794" text-anchor="middle">20.8</text>
+      <!-- r23 MIXED 20.49 -->
+      <circle cx="1010" cy="214" r="6" fill="#f39c12" stroke="#fff" stroke-width="1.5"/>
+      <text x="1010" y="229" font-size="8" fill="#7a8794" text-anchor="middle">20.5</text>
+      <!-- r24 MIXED 22.22 -->
+      <circle cx="1052" cy="166" r="6" fill="#f39c12" stroke="#fff" stroke-width="1.5"/>
+      <text x="1052" y="161" font-size="8" fill="#7a8794" text-anchor="middle">22.2</text>
+      <!-- r25 MIXED 22.06 -->
+      <circle cx="1094" cy="171" r="6" fill="#f39c12" stroke="#fff" stroke-width="1.5"/>
+      <text x="1094" y="166" font-size="8" fill="#7a8794" text-anchor="middle">22.1</text>
+      <!-- r26 MIXED 22.02 -->
+      <circle cx="1136" cy="172" r="6" fill="#f39c12" stroke="#fff" stroke-width="1.5"/>
+      <text x="1136" y="167" font-size="8" fill="#7a8794" text-anchor="middle">22.0</text>
+      <!-- r27 BLOCKED -->
+      <rect x="1159" y="482" width="26" height="16" fill="#95a5a6" opacity="0.5"/>
+      <text x="1172" y="494" font-size="9" fill="#fff" text-anchor="middle" font-weight="600">B</text>
+      <text x="1172" y="476" font-size="8" fill="#7a8794" text-anchor="middle">BLOCKED</text>
+      <!-- r28 MIXED 23.41 (最高) -->
+      <circle cx="1214" cy="133" r="7" fill="#f39c12" stroke="#1a2a3a" stroke-width="2"/>
+      <text x="1214" y="128" font-size="8" fill="#1a2a3a" text-anchor="middle" font-weight="600">23.4★</text>
+      <!-- r29 MIXED 21.36 -->
+      <circle cx="1256" cy="190" r="6" fill="#f39c12" stroke="#fff" stroke-width="1.5"/>
+      <text x="1256" y="185" font-size="8" fill="#7a8794" text-anchor="middle">21.4</text>
+      <!-- r30 MIXED 21.63 -->
+      <circle cx="1298" cy="182" r="6" fill="#f39c12" stroke="#fff" stroke-width="1.5"/>
+      <text x="1298" y="177" font-size="8" fill="#7a8794" text-anchor="middle">21.6</text>
+      <!-- r31 RUN 18.03 (早段·跑动中) -->
+      <circle cx="1340" cy="265" r="6" fill="#3498db" stroke="#fff" stroke-width="1.5"/>
+      <text x="1340" y="260" font-size="8" fill="#2471a3" text-anchor="middle">18.0</text>
+      <text x="1340" y="280" font-size="8" fill="#2471a3" text-anchor="middle">跑动中</text>
 
       <!-- x 轴标签 -->
-      <g font-size="10" fill="#7a8794" text-anchor="middle">
-        <text x="80" y="490">r1</text><text x="133" y="490">r2</text><text x="185" y="490">r3</text>
-        <text x="238" y="490">r4</text><text x="291" y="490">r5</text><text x="343" y="490">r6</text>
-        <text x="396" y="490">r7</text><text x="449" y="490">r8</text><text x="501" y="490">r9</text>
-        <text x="554" y="490">r10</text><text x="607" y="490">r11</text><text x="660" y="490">r12</text>
-        <text x="712" y="490">r13</text><text x="765" y="490">r14</text><text x="818" y="490">r15</text>
-        <text x="871" y="490">r16</text><text x="924" y="490">r17</text><text x="977" y="490">r18</text>
-        <text x="1030" y="490">r19</text><text x="1083" y="490">r20</text><text x="1136" y="490">r21</text>
-        <text x="1189" y="490">r22</text><text x="1242" y="490">r23</text>
+      <g font-size="9" fill="#7a8794" text-anchor="middle">
+        <text x="90" y="510">r1</text><text x="132" y="510">r2</text><text x="173" y="510">r3</text>
+        <text x="215" y="510">r4</text><text x="257" y="510">r5</text><text x="298" y="510">r6</text>
+        <text x="340" y="510">r7</text><text x="382" y="510">r8</text><text x="424" y="510">r9</text>
+        <text x="465" y="510">r10</text><text x="507" y="510">r11</text><text x="549" y="510">r12</text>
+        <text x="591" y="510">r13</text><text x="632" y="510">r14</text><text x="674" y="510">r15</text>
+        <text x="716" y="510">r16</text><text x="758" y="510">r17</text><text x="800" y="510">r18</text>
+        <text x="842" y="510">r19</text><text x="884" y="510">r20</text><text x="926" y="510">r21</text>
+        <text x="968" y="510">r22</text><text x="1010" y="510">r23</text><text x="1052" y="510">r24</text>
+        <text x="1094" y="510">r25</text><text x="1136" y="510">r26</text><text x="1178" y="510">r27</text>
+        <text x="1214" y="510">r28</text><text x="1256" y="510">r29</text><text x="1298" y="510">r30</text>
+        <text x="1340" y="510">r31</text>
       </g>
 
       <!-- 日期轴 -->
       <g font-size="9" fill="#aab4bd" text-anchor="middle">
-        <text x="133" y="508">11-27</text>
-        <text x="291" y="508">11-28</text>
-        <text x="449" y="508">11-29</text>
-        <text x="660" y="508">11-30</text>
-        <text x="818" y="508">12-01</text>
-        <text x="977" y="508">12-02</text>
-        <text x="1136" y="508">12-03</text>
-        <text x="1242" y="508">12-04</text>
+        <text x="132" y="528">11-27</text>
+        <text x="257" y="528">11-28</text>
+        <text x="382" y="528">11-29</text>
+        <text x="549" y="528">11-30</text>
+        <text x="716" y="528">12-01</text>
+        <text x="884" y="528">12-02</text>
+        <text x="1052" y="528">12-03</text>
+        <text x="1214" y="528">12-06</text>
+        <text x="1340" y="528">12-07</text>
       </g>
 
-      <!-- 趋势参考线: 近6轮均值 ~19.6% y=230 -->
-      <line x1="871" y1="230" x2="1242" y2="230" stroke="#95a5a6" stroke-width="1" stroke-dasharray="6 3" opacity="0.6"/>
-      <text x="1056" y="226" font-size="10" fill="#7a8794" text-anchor="middle">近 6 轮均值 ≈ 19.6%</text>
+      <!-- 趋势参考线: 近6轮(r24~r30)均值 ≈ 21.8% y=181 -->
+      <line x1="1052" y1="181" x2="1311" y2="181" stroke="#95a5a6" stroke-width="1" stroke-dasharray="6 3" opacity="0.6"/>
+      <text x="1180" y="177" font-size="10" fill="#7a8794" text-anchor="middle">近 7 轮均值 ≈ 21.8%</text>
 
       <!-- 注释 -->
-      <g transform="translate(80,540)" font-size="11" fill="#7a8794">
+      <g transform="translate(90,560)" font-size="11" fill="#7a8794">
         <text x="0" y="0">📌 事件类型说明：</text>
         <text x="0" y="18">
-          <tspan fill="#1e8449" font-weight="500">▌L2.live 实跑改造</tspan>（52 条）：mock 桩 case 升级为真实 EDA 工具判分（check_live）·
-          <tspan fill="#b9770e" font-weight="500">▌P3 judge_layers</tspan>（193 条）：metadata 补 judge_layers 声明（metadata-only）·
-          <tspan fill="#7d3c98" font-weight="500">▌判分契约修复</tspan>（3 条）：stale test field 致 always-FAIL bug 修复
+          <tspan fill="#1e8449" font-weight="500">▌L2.live 实跑改造</tspan>（mock 桩 case 升级为真实 EDA 工具判分）·
+          <tspan fill="#c0392b" font-weight="500">▌LIVE-UPGRADE 升级</tspan>（12-06 起 96 条：虚构 reference → 真实工具产物）·
+          <tspan fill="#b9770e" font-weight="500">▌P3 judge_layers</tspan>（metadata 补 judge_layers 声明）
         </text>
         <text x="0" y="36">
-          <tspan fill="#2471a3" font-weight="500">▌去重 RETIRE_ONE</tspan>（132 条）：A67/B39/C19/D7，同 trace 重复 case retire·
-          <tspan fill="#c0392b" font-weight="500">▌anti-hardcode</tspan>（2 条）·
-          <tspan fill="#d35400" font-weight="500">▌预喂答案修复</tspan>（1 条：AutoPR-001 S2-prefeed-fix）
+          <tspan fill="#7d3c98" font-weight="500">▌判分契约修复</tspan>（stale test field always-FAIL bug）·
+          <tspan fill="#2471a3" font-weight="500">▌去重 RETIRE_ONE</tspan>（132 条：A67/B39/C19/D7）·
+          <tspan fill="#d35400" font-weight="500">▌预喂答案修复</tspan>（AutoPR-001 S2-prefeed-fix）·
+          <tspan fill="#7a8794" font-weight="500">▌BLOCKED</tspan>（r27 缺 deepseek key·已跳过）
         </text>
-        <text x="0" y="54">注：r2/r8/r10/r11/r12 为 VOID 早终止轮（判分数 &lt; 500），点用小圆+半透明；r6/r9 无落盘 status 用 × 标记。Pass@1 = PASS / (judged - ERROR - ABSENT)。</text>
+        <text x="0" y="54">注：r2/r8/r10/r11/r12 为 VOID 早终止轮（判分数 &lt; 500），点用小圆+半透明；r6/r9 无落盘 status 用 × 标记。r27 BLOCKED（缺 deepseek-v4-pro-cloud key）用灰块「B」标。r31 跑动中（187/500·早段值不代表终值）。Pass@1 = PASS / (judged - ERROR - ABSENT)。</text>
       </g>
     </svg>
   </div>
@@ -302,119 +337,89 @@
       </thead>
       <tbody>
         <tr>
-          <td>r1~r4</td>
-          <td>11-26~11-28</td>
+          <td>r1~r4</td><td>11-26~11-28</td>
           <td><span class="tag mixed">MIXED</span>→<span class="tag clean">CLEAN</span></td>
           <td>15.2~16.3%</td>
-          <td>
-            <span class="tag l2live">L2.live 首批改造</span> 11-26 起 designflow 4 shard 启动 R2 改造样板：hspice-mock / finesim-mock / vcs-mock case 升级 check_live 非侵入包装（<code>_check_static_impl</code> + <code>check_live(sess)</code>）。同期 <span class="tag p3">P3 judge_layers</span> 9 条首批 reconcile。
-          </td>
+          <td><span class="tag l2live">L2.live 首批改造</span> 11-26 起 4 shard 启动 R2 改造样板：hspice-mock / finesim-mock / vcs-mock case 升级 check_live 非侵入包装。同期 <span class="tag p3">P3 judge_layers</span> 9 条首批 reconcile。</td>
         </tr>
         <tr>
-          <td>r5~r7</td>
-          <td>11-28~11-29</td>
+          <td>r5~r7</td><td>11-28~11-29</td>
           <td><span class="tag mixed">MIXED</span></td>
           <td>12.4~13.8%</td>
-          <td>
-            <span class="tag contract">判分契约修复</span> 11-27 designflow shard D 发现 3 条 case 的 stale test field（<code>return results, details</code> tuple / <code>return results</code> list）在新契约下 always-FAIL，参考解也 FAIL → <strong>r5 Pass@1 下探 12.35%（全程最低）</strong>。修复后 r7 回升至 13.76%。同期 <span class="tag p3">P3</span> 34 条持续 reconcile。
-          </td>
+          <td><span class="tag contract">判分契约修复</span> 11-27 shard D 发现 3 条 case 的 stale test field（<code>return results, details</code> tuple）在新契约下 always-FAIL → <strong>r5 Pass@1 下探 12.35%（全程最低）</strong>。修复后 r7 回升。</td>
         </tr>
         <tr>
-          <td>r8~r12</td>
-          <td>11-29~11-30</td>
+          <td>r8~r12</td><td>11-29~11-30</td>
           <td><span class="tag void">VOID 频发</span></td>
           <td>—</td>
-          <td>
-            连续 5 轮 VOID（额度耗尽 / harness bug），无有效 Pass@1。<span class="tag p3">P3</span> 20 条 + <span class="tag anti">anti-hardcode</span> 1 条在窗口内登记但无法验证影响。
-          </td>
+          <td>连续 5 轮 VOID（额度耗尽 / harness bug），无有效 Pass@1。</td>
         </tr>
         <tr>
-          <td>r13~r15</td>
-          <td>11-30~12-01</td>
+          <td>r13~r15</td><td>11-30~12-01</td>
           <td><span class="tag mixed">MIXED</span></td>
           <td>13.8~15.6%</td>
-          <td>
-            <span class="tag p3">P3 judge_layers 大批 reconcile</span> 11-30: 37 条 + 12-01: 34 条。Pass@1 在 14~16% 低位徘徊。同期 <span class="tag dedup">去重 RETIRE_ONE</span> 持续进行（全仓 132 条：A67/B39/C19/D7，同 trace 重复 case retire，含 <code>SiOutDiag-001</code> 跨 shard 重复、<code>PTStaFlowBuild-001</code> 跨 trace 重复等）。
-          </td>
+          <td><span class="tag p3">P3 judge_layers 大批 reconcile</span> 11-30: 37 条 + 12-01: 34 条。Pass@1 在 14~16% 低位徘徊。同期 <span class="tag dedup">去重 RETIRE_ONE</span> 持续进行（全仓 132 条：A67/B39/C19/D7）。</td>
         </tr>
         <tr>
-          <td>r16</td>
-          <td>12-01</td>
+          <td>r16</td><td>12-01</td>
           <td><span class="tag mixed">MIXED</span></td>
           <td><strong>19.71% ↑</strong></td>
-          <td>
-            <span class="tag l2live">L2.live 改造 41 条</span> 12-01 集中落地 + <span class="tag p3">P3</span> 34 条收敛。<strong>Pass@1 跳升 +5.5pp</strong>（14.20% → 19.71%）：判分契约修复完成 + L2.live 实跑判分上线，此前 always-FAIL 的 case 恢复正常判分。这是全程最大单轮涨幅。
-          </td>
+          <td><span class="tag l2live">L2.live 改造 41 条</span> 12-01 集中落地 + P3 收敛。<strong>Pass@1 跳升 +5.5pp</strong>（14.20% → 19.71%）：判分契约修复完成 + L2.live 实跑判分上线。全程最大单轮涨幅。</td>
         </tr>
         <tr>
-          <td>r17</td>
-          <td>12-01</td>
+          <td>r17</td><td>12-01</td>
           <td><span class="tag clean">CLEAN</span></td>
           <td>19.10%</td>
-          <td>
-            窗口内 Lite-500 判分文件实质零变化（83 commit 全 non-Lite / 0 case 目录触及）。改动收敛后的稳定轮。
-          </td>
+          <td>窗口内 Lite-500 判分文件实质零变化（83 commit 全 non-Lite）。改动收敛后的稳定轮。</td>
         </tr>
         <tr>
-          <td>r18</td>
-          <td>12-01~12-02</td>
+          <td>r18~r19</td><td>12-01~12-02</td>
           <td><span class="tag mixed">MIXED</span></td>
-          <td>18.75%</td>
-          <td>
-            designflow shard C 4 个 check.py 实质变化：<code>ERCFilter-001</code> / <code>LayoutAnalyzeReport-001</code> / <code>PGLayout-001</code> / <code>StarrcReleaseNoteGen-001</code>。Pass@1 微降 -0.35pp。
-          </td>
+          <td>18.8~19.9%</td>
+          <td>shard C 4 个 check.py 实质变化（ERCFilter/LayoutAnalyzeReport/PGLayout/StarrcReleaseNoteGen）。12-02 build_lite.py BLOCKED（dict test schema）→ 09:52 修复。</td>
         </tr>
         <tr>
-          <td>r19</td>
-          <td>12-02</td>
+          <td>r20~r23</td><td>12-02~12-04</td>
+          <td><span class="tag clean">CLEAN</span>+<span class="tag mixed">MIXED</span></td>
+          <td>18.9~20.5%</td>
+          <td>r20 CLEAN（roster 锁定后零实质变化）。12-02 用户令「zhulong 职责收窄为只维护温度计」。r22 新高 20.78%（AutoPR-001 预喂答案修复同期）。</td>
+        </tr>
+        <tr>
+          <td>r24~r26</td><td>12-04~12-06</td>
           <td><span class="tag mixed">MIXED</span></td>
-          <td>19.88%</td>
-          <td>
-            <span class="tag prefeed">build_lite.py BLOCKED</span> designflow shard D 新 case <code>OcCtrlOptLogicProduce-001</code> 的 <code>test</code> 字段是 dict 新 schema（7 keys），<code>build_lite.py:74</code> 假定 str → <code>AttributeError</code>。06:57 BLOCKED → 09:52 designflow 提交 <code>ef96f62da</code> 修复。roster 锁定 sha 11a4e1d14f（未跑 build_lite.py）。
-          </td>
+          <td>22.0~22.2%</td>
+          <td>体温稳定上 22% 平台。r24=22.22%（+1.73pp·improve 30 vs regress 22）。r26 status 路径 bug 复现（相对路径写进 judge dir），已合并重建。</td>
         </tr>
         <tr>
-          <td>r20</td>
-          <td>12-02~12-03</td>
-          <td><span class="tag clean">CLEAN</span></td>
-          <td>18.93%</td>
-          <td>
-            roster 锁定后首个 CLEAN 轮。唯一触及 Lite-500 的 commit <code>119bed3e4</code> 只做 test_sha256 metadata sync，未改 judge_layers / check.py / test 字段。499 个 check.py 字节不变。同期 12-02 用户令「zhulong 职责收窄为只维护温度计」。
-          </td>
+          <td>r27</td><td>12-06</td>
+          <td><span class="tag block">BLOCKED</span></td>
+          <td>—</td>
+          <td><span class="tag deepseek">缺 deepseek-v4-pro-cloud key</span> 12-05 用户令 r27 切 deepseek，canary 全 403（doubao key 不 serve deepseek·flash key 429·历史 key 末8=8aa0785e 未持久化）。agent 按纪律跳过 r27 直接进 r28 保持循环。<strong>12-07 用户已补 key</strong>（canary ✅），r32 将插入 deepseek 临时轮。</td>
         </tr>
         <tr>
-          <td>r21</td>
-          <td>12-03</td>
+          <td>r28</td><td>12-06</td>
           <td><span class="tag mixed">MIXED</span></td>
-          <td>19.71%</td>
-          <td>
-            17 commit 触及 Lite-500 case 目录，21 个 case 被触及（test 字段 / reference_submit 等修改）。improve 23 vs regress 19，净 +4 题，与 +0.78pp 量级一致。regress 19 题含 <code>DrcDensityParseJudge-001</code> / <code>SkillM1ShapeDeleteAudit-001</code>（判分收紧或 test 字段调整后预期回退）。
-          </td>
+          <td><strong>23.41% ★新高</strong></td>
+          <td><span class="tag liveup">LIVE-UPGRADE 56 条</span> 12-06 集中落地（虚构 reference → 真实工具产物·通病A修复）+ <span class="tag p3">P3</span> 14 条 + <span class="tag l2live">L2.live</span> 2 条 + <span class="tag dedup">RETIRE</span> 2 条。<strong>Pass@1 创新高 23.41%</strong>（+1.39pp·LIVE-UPGRADE 升级 case improve 集中：NetlistDCE-001 / SpiceNetlistReportProduce-001 等）。zhulong_loop 曾死过一次，已恢复（PID 换）。</td>
         </tr>
         <tr>
-          <td>r22</td>
-          <td>12-03~12-04</td>
+          <td>r29~r30</td><td>12-06~12-07</td>
           <td><span class="tag mixed">MIXED</span></td>
-          <td><strong>20.78% ★</strong></td>
-          <td>
-            26 commit 触及 Lite-500 case 目录，38 个 case 被触及（0 check.py 触及）。同期 <span class="tag anti">AutoPR-001 S2-prefeed-fix</span>：shard D 修复预喂答案 bug（config_A/B 移除 route_mode/trunk_mode 预喂 routing-fix 答案 + check.py 强化精确枚举校验 + 3 negatives 更新）。<strong>Pass@1 创新高 20.78%</strong>。
-          </td>
+          <td>21.4~21.6%</td>
+          <td><span class="tag liveup">LIVE-UPGRADE 持续</span> 12-06: 56 条 + 12-07: 39 条 = 96 条。r29 回落 −2.05pp（LIVE-UPGRADE 门槛抬高致原 PASS 回退·regress 29 > improve 20）。r30 微升 +0.27pp（判分调整密集正负相抵）。shard B 回落最明显（−6.71pp）。</td>
         </tr>
         <tr>
-          <td>r23</td>
-          <td>12-04</td>
+          <td>r31</td><td>12-07</td>
           <td><span class="tag run">跑动中</span></td>
-          <td>19.9%（早段）</td>
-          <td>
-            12-04 P3 judge_layers 19 条 + AutoPR-001 预喂修复 1 条在窗口内登记。r23 起跑出过相对 --status 路径 bug，wake#2331 kill 重起。截至 08:15 跑动 94/500。
-          </td>
+          <td>18.0%（早段）</td>
+          <td>187/500 judged（早段值不代表终值）。<span class="tag deepseek">deepseek key 已就位</span>（12-07 用户补 key·canary ✅），r32 将插入 deepseek-v4-pro-cloud 临时轮，r33 起回 doubao-pro。</td>
         </tr>
       </tbody>
     </table>
     <div class="note">
-      <strong>改动类型统计</strong>（live_eval_changes.tsv 共 279 行）：<br>
-      P3 judge_layers reconcile: 193 条 · L2.live 实跑改造: 52 条 · 造题/修题: 22 条 · 去重 RETIRE_ONE: 6 条（另 case_dedup_verdict 共 132 条）· 判分契约修复: 3 条 · anti-hardcode: 2 条 · 预喂答案修复: 1 条<br>
-      <strong>关键发现</strong>：Pass@1 的两次显著波动均由 designflow 改动驱动——① r5 下探 12.35% = stale test field always-FAIL bug；② r16 跳升 +5.5pp = L2.live 改造 41 条 + 判分契约收敛。r20 后稳定在 19~21% 区间，波动来自 designflow 持续修题（improve vs regress 净差）。
+      <strong>改动类型统计</strong>（live_eval_changes.tsv 共 160 行）：<br>
+      LIVE-UPGRADE 实跑升级: 96 条（12-06 起）· P3 judge_layers: 58 条 · L2.live 实跑改造: 3 条 · 去重 RETIRE_ONE: 3 条（另 case_dedup_verdict 共 132 条历史）<br>
+      <strong>关键发现</strong>：Pass@1 三次显著波动均由 designflow 改动驱动——① r5 下探 12.35% = stale test field always-FAIL bug；② r16 跳升 +5.5pp = L2.live 改造 41 条 + 判分契约收敛；③ r28 创新高 23.41% = LIVE-UPGRADE 96 条（虚构 reference → 真实工具产物）。r20 后稳定在 19~23% 区间，波动来自 designflow 持续修题的 improve vs regress 净差。
     </div>
   </div>
 </div>
