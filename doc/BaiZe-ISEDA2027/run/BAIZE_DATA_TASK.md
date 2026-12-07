@@ -1,5 +1,18 @@
 # BAIZE_DATA_TASK.md
 
+> ## 🔴 用户令 · 2026-12-07（补充）· **处理 prolong c5/c6 Stale file handle**
+>
+> **问题**：prolong 分词的 chunk 5/6 遇到 `OSError: [Errno 116] Stale file handle`（NFS v3 文件句柄失效）。遍历已完成（6144 docs），但 `builder.finalize()` 写 `.idx` 时 `data_file.close()` 失败。进程卡住没退出（CUDA/torch 非守护线程阻止），`.bin` 可能已写完但 `.idx` 没写成。
+>
+> **处理步骤**：
+> 1. **kill c5/c6**：进程已无意义，卡在 close 失败上。`kill -9 <PID>` 即可。
+> 2. **检查 .bin 是否完整**：对比 c5/c6 的 .bin 大小与其他 chunk（c7=11.24G，c0-c4 各 7-9G）。如果 c5/c6 .bin 大小接近其他 chunk，说明数据写完了。
+> 3. **如果 .bin 完整**：单独补写 `.idx`（从 `.bin` 重建索引），不需要重跑分词。用 `MMapIndexedDatasetBuilder` 或 `build_tokenized_mirror.py` 的 finalize 逻辑。
+> 4. **如果 .bin 不完整**：重跑 c5/c6（从 parquet 重新分词，~1-2h）。建议输出先写 `/tmp` 再 rsync 到 NFS，避免 Stale file handle 再现。
+> 5. **完成后**：8/8 chunks 齐（.bin/.idx/.json/.done）→ merge followup 自动触发 → D2 blend TSV + `gen_blend --verify`。
+>
+> **根治建议**（不阻塞当前）：分词输出写本地 `/tmp` 再 rsync 到 NFS，避免 NFS v3 句柄过期。当前先修复 c5/c6。
+
 > ## 🔴 用户令 · 2026-12-07 · **继续做 Decay（D1+D2）数据准备，处理压力 .12/.29 平分**
 >
 > **背景**：S2 训练长跑中（iter 405k+，9src/120shard + cursor offset，零重叠已实测确认），pretrain 吞吐 ~530k tok/s。Decay 数据准备不能再等了——D1 已全部就绪，D2 还差 prolong + wholebooks 分词未完成（之前 SIGSTOP 暂停了，进程已不在）。
