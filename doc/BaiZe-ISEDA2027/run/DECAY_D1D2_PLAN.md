@@ -260,7 +260,7 @@ WSD Schedule:
 
 | 分词源 | parquet 输入 | 分词输出 (.bin) | tokens | 状态 |
 |:--|:--|:--|:--|:--|
-| prolong | 64GB (58275 docs) | ~109GB (est) | ~27.3B (est) | ⏳ 4x 并行分词中(.29 chunks 0/2/5/6 alive, nice=19/ionice=3 ✅, follow-up PID 3727037 auto: rerun 1/3/4/7→merge→.done, ETA ~17:00-18:00 Dec 7) |
+| prolong | 64GB (58275 docs) | ~109GB (est) | ~27.3B (est) | ⏳ 8x 并行分词中(.29 chunks 0/2/5/6 + .12 chunks 1/3/4/7, nice=19/ionice=3 ✅, merge follow-up PID 3904394 auto: wait 8/8→merge→.done, ETA ~17:00-18:00 Dec 7) |
 | wholebooks | 43GB (201994 docs) | 68.7GiB | 18.44B | ✅ DONE |
 | nextlong | 22GB (20500 docs) | 16.1GiB | 4.32B | ✅ DONE |
 | mixcontext | 35GB (72000 docs) | 34.3GiB | 9.19B | ✅ DONE |
@@ -269,7 +269,7 @@ WSD Schedule:
 | **D2 长文档合计** | | | **32.74B + prolong(~27.3B est) ≈ 60B** | **5/6 DONE** |
 
 > D2 blend TSV: `code/baize-llm/configs/blend_d2_template.tsv`（11 源 / prop=1.000）
-> D2 gen_blend --verify: FAIL（prolong .idx 缺失，待 4x 并行分词 + merge 完成后 PASS，ETA ~17:00-18:00 Dec 7）
+> D2 gen_blend --verify: FAIL（prolong .idx 缺失，待 8x 并行分词 + merge 完成后 PASS，ETA ~17:00-18:00 Dec 7）
 > D1 blend TSV: `code/baize-llm/configs/blend_d1_template.tsv`（22 源 / prop=1.000）
 > **D1 gen_blend --verify: PASS**（2026-12-07 10:00，D1 全部 8/8 新源 + 5 已有源全 shard 解析通过）
 > pretrain step time: 7.55-7.79s（<8.0s 阈值 ✅，4x 并行分词不影响训练）

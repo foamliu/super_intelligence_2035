@@ -2,7 +2,7 @@
 
 WAITING: 1
 
-> ## 🔧 D2 分词进度（2026-12-07 12:18 R2019）· prolong 4x 并行分词健康运行中 · 5/6 DONE · D1 8/8 DONE + gen_blend PASS
+> ## 🔧 D2 分词进度（2026-12-07 12:28 R2020）· prolong 8x 并行分词（.29 4 + .12 4）· 5/6 DONE · D1 8/8 DONE + gen_blend PASS
 >
 > **D2 长文档分词状态**：
 > | 源 | tokens | 状态 |
@@ -12,11 +12,11 @@ WAITING: 1
 > | mixcontext | 9.19B | ✅ DONE |
 > | synth_retrieval | 636.2M | ✅ DONE |
 > | wholebooks | 18.44B | ✅ DONE（.bin 73.8GB/.idx 4.0MB/.json/.done 齐备） |
-> | **prolong** | ~27.3B (est, ~109GB .bin) | ⏳ **4x 并行分词中**（.29 4 PIDs chunks 0/2/5/6 alive ~13min, nice=19/ionice=3 ✅; .bin 987M-1.4G growing @~3.3GB/h/chunk; follow-up PID 3727037 auto: wait→rerun 1/3/4/7(2-batch)→merge 8→.done; ETA ~17:00-18:00 Dec 7） |
+> | **prolong** | ~27.3B (est, ~109GB .bin) | ⏳ **8x 并行分词中**（.29 chunks 0/2/5/6 @2.1-2.8G + .12 chunks 1/3/4/7 刚启动；merge follow-up PID 3904394 auto: wait 8/8→verify→merge→.done→cleanup；ETA ~17:00-18:00 Dec 7） |
 >
-> **本轮动作（R2019, 12:18）**：巡检确认 ① prolong 4x 分词健康（4 PIDs alive, .bin growing 987M→1.2G in ~4min, rate ~3.3GB/h/chunk）；② follow-up 脚本逻辑完备（Phase1 wait→Phase2 rerun 4 killed 2-batch→Phase3 verify→Phase4 merge .bin/.idx/.json/.done→Phase5 cleanup，写入 `=== COMPLETE`）；③ pretrain step 7.55-7.79s <8.0s ✅ GPU 930-960 TFLOP/s；④ wholebooks .done 确认（18.44B tok）；⑤ D2 blend TSV 11 源 prop=1.000 就绪；⑥ gen_blend --verify 仅 prolong .idx 缺失（预期）；⑦ DECAY_D1D2_PLAN §4.4 已更新 prolong 行。
-> **阻塞**：prolong 分词完成前 D2 gen_blend --verify 无法 PASS。下次唤醒检查 `/tmp/prolong_followup.log` 出现 `=== COMPLETE` → 确认 prolong .bin/.idx/.json/.done → gen_blend --verify PASS → MEMORY 收尾「D2 6/6 DONE + 总 token 量」→ 更新 DECAY_D1D2_PLAN.md D2 token 量。
-> **pretrain 影响**：4 路并行 step 7.7s ✅（<8.0s 阈值）。教训已记：.29 上并行分词 ≤4 路。
+> **本轮动作（R2020, 12:28）**：优化 prolong 分词——杀掉 .29 follow-up（原 Phase1 串行等 4 running→Phase2 rerun 4 killed 2-batch，ETA ~04:00 Dec 8），改为 .12 并行跑 4 killed chunks（1/3/4/7 nice=19/ionice=3），.29 4 running chunks 不动。merge follow-up 脚本 `data/prolong_merge_followup.sh` PID 3904394 已起，每 10min 轮询 8/8 .bin+.idx 齐备后自动 merge。pretrain iter 407,374 / step ~7.8s <8.0s ✅ / loss ~1.48 / 0 NaN。
+> **阻塞**：prolong 分词完成前 D2 gen_blend --verify 无法 PASS。下次唤醒检查 `/tmp/prolong_merge_followup.log` 出现 `=== COMPLETE` → 确认 prolong .bin/.idx/.json/.done → gen_blend --verify PASS → MEMORY 收尾「D2 6/6 DONE + 总 token 量」→ 更新 DECAY_D1D2_PLAN.md D2 token 量。
+> **pretrain 影响**：.12 加 4 路分词后 step ~7.8s ✅（<8.0s 阈值），持续监控。
 
 > ## 🔧 修复方案就绪（2026-12-07 09:28）· CLAMP shim v2 可实现 0% 重叠 · 待用户批准部署
 >
