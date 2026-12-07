@@ -2,7 +2,7 @@
 
 WAITING: 1
 
-> ## 🔧 D2 分词进度（2026-12-07 13:01 R2025）· prolong 8x 并行分词中（.29 4 @4.5-5.8G + .12 4 @2.3-2.9G, total 30.6G/109G=28%）· 5/6 DONE · D1 8/8 DONE + gen_blend PASS
+> ## 🔧 D2 分词进度（2026-12-07 13:05 R2026）· prolong 8x 并行分词中（.29 4 @5.1-6.6G + .12 4 @2.9-3.6G, total 36G/109G=33%）· 5/6 DONE · D1 8/8 DONE + gen_blend PASS
 >
 > **D2 长文档分词状态**：
 > | 源 | tokens | 状态 |
@@ -12,10 +12,10 @@ WAITING: 1
 > | mixcontext | 9.19B | ✅ DONE |
 > | synth_retrieval | 636.2M | ✅ DONE |
 > | wholebooks | 18.44B | ✅ DONE（.bin 69G/.done 齐备） |
-> | **prolong** | ~27.3B (est, ~109GB .bin) | ⏳ **8x 并行分词中**（.29 chunks 0/2/5/6 @5.4/4.5/4.9/5.8G=20.6G + .12 chunks 1/3/4/7 @2.5/2.3/2.3/2.9G=10.0G；total 30.6G/109G=28%；rate ~0.65G/min, ETA ~15:00-15:30 Dec 7；merge followup PID 3904394 alive polling 10min, auto-merge→.done） |
+> | **prolong** | ~27.3B (est, ~109GB .bin) | ⏳ **8x 并行分词中**（.29 chunks 0/2/5/6 PID 3096541/559/583/591 @6.0/5.1/5.6/6.6G=23.3G 69min + .12 chunks 1/3/4/7 PID 3793881/884/886/888 @3.1/2.9/2.9/3.6G=12.5G 39min；total 36G/109G=33%；rate ~0.66G/min, ETA ~15:00-15:20 Dec 7；merge followup PID 3904394 alive polling 10min, auto-merge→.done） |
 >
-> **本轮动作（R2025, 13:01）**：巡检 prolong 8x 分词——.12 4 chunks (PID 3793881/3793884/3793886/3793888, 37min in, nice=19/ionice=3, .bin 2.3-2.9G) healthy；.29 4 chunks .bin 4.5-5.8G actively growing (mod@13:00:11) ✅；merge followup PID 3904394 alive。pretrain step 7.71-7.90s <8.0s ✅ / iter ~406k / ckpt=406000。gen_blend --verify 确认：10/11 源就绪，仅 prolong 缺失（预期）。wholebooks 18,441,052,087 tok ✅。
-> **阻塞**：prolong 分词完成前 D2 gen_blend --verify 无法 PASS。下次唤醒检查 `/tmp/prolong_merge_followup.log` 出现 `=== COMPLETE` → 确认 prolong .bin/.idx/.json/.done → `cd /nas_train/app.e0031982/code/baize-llm && python scripts/gen_blend.py --tsv configs/blend_d2_template.tsv --tok-root / --verify` PASS → MEMORY 收尾「D2 6/6 DONE + 总 token 量」→ 更新 DECAY_D1D2_PLAN.md D2 token 量。
+> **本轮动作（R2026, 13:05）**：巡检 prolong 8x 分词——.12 4 chunks (PID 3793881/884/886/888, 39min, nice=19/ionice=3, .bin 2.9-3.6G) healthy；.29 4 chunks (PID 3096541/559/583/591, 69min, .bin 5.1-6.6G) healthy ✅；merge followup PID 3904394 alive。pretrain step 7.62-7.90s <8.0s ✅ / iter 406k / ckpt=406000。gen_blend --verify 确认：10/11 源就绪，仅 prolong 缺失（预期）。wholebooks 18,441,052,087 tok ✅。
+> **阻塞**：prolong 分词完成前 D2 gen_blend --verify 无法 PASS。下次唤醒检查 `/tmp/prolong_merge_followup.log`（或 `$OUT_BASE/parallel_tokenize.log`）出现 `=== COMPLETE` → 确认 prolong .bin/.idx/.json/.done → `cd /nas_train/app.e0031982/code/baize-llm && python scripts/gen_blend.py --tsv configs/blend_d2_template.tsv --tok-root / --verify` PASS → MEMORY 收尾「D2 6/6 DONE + 总 token 量」→ 更新 DECAY_D1D2_PLAN.md D2 token 量。
 > **pretrain 影响**：8x 分词并行 step 7.71-7.90s ✅（<8.0s 阈值），持续监控。
 
 > ## 🔧 修复方案就绪（2026-12-07 09:28）· CLAMP shim v2 可实现 0% 重叠 · 待用户批准部署
