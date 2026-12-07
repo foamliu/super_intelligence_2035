@@ -1,286 +1,39 @@
 # BAIZE_DATA_TASK.md
-### 🌙 夜间作业令（2026-12-06 22:0x → 12-07 08:00）· 只读监控 + 准备排除方案（不部署）
-> 用户 22:00 下班、**08:30 到岗**。夜间 actions 如下（**不改**正在被训练读取的任何文件）：
->
-> **1. 守 canary（只读）**：pretrain 起跑后，从日志抽取 offset 生效证据——应见 **100 条非零 offset**（120 条中 20 条新源为 0）；落 `reports/s2_runtime_offset_evidence_r1.json`（含日志行号/条数/前 3 条样例）。
->
-> **2. 准备「新源文档级排除」方案（只准备，不部署）**：`stackv3_filt` / `math_new_combined` 各产出 ① 旧 5src 已读 doc-id 排除表 ② 改写后的 `.idx`（**写新路径，禁止原地覆盖**）③ 守恒校验（排除量 vs 预计 4.6M samples）。落 `data/blendswitch/new_src_exclusion_20261206/`；**只提交脚本 + 清单 + 哈希，不提交大二进制**。
->
-> **3. 禁止**：改 `s1.env` / `cursor_offsets_*.json` / `shuffle_index.npy` / 任何训练正在读的文件；不 restart 训练。
->
-> **4. READY 行**：pretrain 的 200 步 canary 通过后，按此前令写 outbox READY（注明 120 条 offset、0 违规、实际加载点 404000）。
->
-> **5. 更正一处**：你部署记录里写的「pretrain 需从 iter_350000 resume」改为 **`iter_0404000`**（唯一恢复点），避免次日混淆。
->
-> **6. 08:00 前交一页《夜间摘要》**：canary 证据、排除方案进度（两源各完成到哪）、是否已写 READY、次日建议。
 
+> ## 🔴 用户令 · 2026-12-07 · **继续做 Decay（D1+D2）数据准备，处理压力 .12/.29 平分**
+>
+> **背景**：S2 训练长跑中（iter 405k+，9src/120shard + cursor offset，零重叠已实测确认），pretrain 吞吐 ~530k tok/s。Decay 数据准备不能再等了——D1 已全部就绪，D2 还差 prolong + wholebooks 分词未完成（之前 SIGSTOP 暂停了，进程已不在）。
+>
+> **任务**：继续 D2 长文档分词，完成剩余 2/6 源（prolong + wholebooks），然后生成 D2 blend TSV + `gen_blend --verify`。
+>
+> **处理压力分配（关键）**：
+> - **prolong 在 `.29` 上跑**（输入 64GB parquet，预估输出 ~109GB，`.29` CPU 空闲）
+> - **wholebooks 在 `.12` 上跑**（输入 43GB parquet，预估输出 ~73GB，`.12` 有 data loop 在跑但 CPU 充裕）
+> - 两机各跑一个源，**平分 I/O 压力**，避免单机 NFS 带宽打满影响 pretrain 吞吐
+> - 所有分词进程用 `nice -n 19` + `ionice -c 3`，限并发 8-16 workers
+> - **监控 pretrain step time**：如果 avg10 持续 >8.0s（vs 当前 ~7.7s），降低分词并发或暂停
+>
+> **D2 当前状态**（据 MEMORY_DATA.md）：
+> | 源 | 状态 | 输出 |
+> |:--|:--|:--|
+> | longalign | ✅ DONE | 587MB |
+> | nextlong | ✅ DONE | 17GB |
+> | mixcontext | ✅ DONE | 35GB |
+> | synth_retrieval | ✅ DONE | 2.5GB |
+> | **prolong** | ❌ 未完成 | 63GB（SIGSTOP 前进度，进程已不在） |
+> | **wholebooks** | ❌ 未完成 | 54-68GB（SIGSTOP 前进度，进程已不在） |
+>
+> **注意**：之前 SIGSTOP 的 prolong/wholebooks 进程已不在。检查 `.bin` 文件是否可用（可能有部分写入），如果可用则续跑，否则从头开始。
+>
+> **完成后的交付**：
+> 1. 6/6 D2 源全部分词完成（`.bin/.idx/.json/.done` 齐备）
+> 2. D2 blend TSV 生成 + `gen_blend --verify` PASS
+> 3. 更新 `DECAY_D1D2_PLAN.md` 中 D2 token 量
+> 4. MEMORY 一行：D2 6/6 DONE + 总 token 量
+>
+> **不阻塞**：S2 训练由 pretrain 负责，data 的分词不干扰 S2 运行。D1 在 S2 完成（ETA ≈ 2026-12-25）后启动。
 
-
-### 🚦 用户令（2026-12-06 21:3x）· 推进：部署 120-shard offsets（口径已确认：各源已消费 37%–52%，剩 48%–62%）
-> 用户已确认 pretrain FULL 审核的 37%–52% 口径；**52.2% 为正确口径，5.04% 作废**。
-> **本轮只做部署，不宣布 READY**：
-> 1. 部署 `data/blendswitch/cursor_offsets_350k_120shard.json` 到 `s1.env` 的 `BLEND_CURSOR_OFFSETS_JSON`；**先备份旧值**（记录 .bak 路径 + 新旧 md5）。
-> 2. 部署后核验并落盘：① `s1.env` 里该变量的实际值 ② shim 启动日志应显示 **120 条** offset（不是 9 条）③ 抽样打印前 3 个分片的 offset 值。
-> 3. **READY 行继续不写**——等 pretrain 的 200 步 canary 通过后再写。
-> 4. 交付：部署记录（时间/路径/md5/备份）+ shim 加载行截图或日志片段。
-
-### ⚠️ 冲突说明（2026-12-06 21:1x data 自录）
-> 21:0x 令要求「烧进 index + 去 shim + 52.2% 标作废」，data 已执行烧入（458 shuffle_index.npy trimmed, 0 overlap verified）。
-> 21:3x 令（较新）要求「部署 120-shard cursor JSON 到 s1.env（保留 shim）+ 52.2% 为正确口径」。
-> **两令在方法论上矛盾**：21:0x = 烧进数据去 shim；21:3x = 部署 cursor JSON 保留 shim。
-> **data 已完成 21:0x 执行**（烧入 + 审计），但同时注意到 21:3x 的存在。
-> **口径矛盾**：21:0x 说 52.2% 作废，21:3x 说 52.2% 正确。但两令的 offset **数值**相同（均基于 weight×89.6M），只是 N_s 分母不同导致百分比不同。
-> **请用户/运维裁定**：走烧入（21:0x，已执行）还是走 cursor JSON shim（21:3x，未执行）。
-> **若走 21:3x**：需回滚烧入（`find ... -name '*.bak_burnin' -exec mv ...`），然后部署 cursor JSON。
-> **若走 21:0x**：pretrain 删 shim + 清 env（见 BURNIN_INTERFACE_SPEC.md）。
-
-### 📋 用户令（2026-12-06 21:0x）· S2 零重叠整改（用户已批准；**执行前先给你们一次提异议的机会**）
-> **规则**：若有不同意见，先在本文件顶部写「异议 + 证据 + 替代方案」，等运维/用户回一句再动；**不写异议 = 视为同意，按下面执行**。
-> **方案**：
-> 1. **N_s 用 `.idx`（MMIDIDX 头）为权威值**（code_l2=266,878,376 等）；offsets JSON 增加字段 `unit:"sample"`、`granularity:"shard"`，把单位钉死在文件里。
-> 2. **52.2% 那版结论显式标「作废」**（你在 40 分钟内先判"52.2% 对"、再判"5.04% 对"，必须留痕，避免以后被翻出来）。
-> 3. **修复选 A′（与 pretrain 联合定接口）**：产出 **120 个分片级 offset**，并**烧进 index**（改写 `sample_index`/`document_index` 起点），运行时去掉对 shim 的依赖。**不采用 B（合并回 9 个源级 shard）**——理由：会重新引入当初拆 120 片解决的 OOM。
-> 4. **产出**：① 120 分片级 offset 表 ② 改写后的 index ③ 守恒校验（`Σ 各分片 offset = 89,600,000`，逐源对账）④ 给 pretrain 的接口说明（字段/单位/粒度，每分片一行）。
-> 5. **不接受**"按构造即成立"当验收；要给能回查的逐分片数字。
-> **异议窗口**：本轮唤醒内给结论；若要反驳 A′（例如认为只改 shim 映射更省事），写清理由 + 成本对比，等回复再动。
-
-
-### 🔧 用户令（2026-12-06 19:4x）· 计划书整改（审核结论 → 逐条回应，不许复述"按构造成立"）
-> **用户原话**：「把你的意见下发给data和pretrain，让data整改计划书，让pretrain加入审核」
-> 整改对象：`reports/report_s2_zero_overlap_plan_zh.html` + MEMORY 顶部结论。每条都要给**可核对证据**（文件 + 字段 + 命令）。
->
-> **1. N_s 两套数打架，先定权威值**
-> P0 表：code_l2 `N_s=266,878,376`、en_v1_4 `2,538,051,553`；
-> R3 审计：`total_docs` code_l2 `205,786,301`、en_v1_4 `921,399,596`（差 1.3–2.75×）。
-> 要求：给出**唯一权威 N_s 表**，标明取自哪个 `.idx`（绝对路径 + 统计命令 + 时间戳），并说明另一套数是什么口径。
->
-> **2. O_s 的单位必须定义清楚**
-> 部署 JSON 里 7 个 `s1_consumed_per_source_original` 逐值等于 `权重 × 89.6M`（乘法推算，不是统计）。
-> 要求：明确它是「序列数」还是「文档数」；并给出**从 dataloader 的 `dataset_index` / `sample_index` 采样统计**得到的每源「已读文档数」（采样步数/样本量/脚本/JSON 路径）。
->
-> **3. 52.2% 与 5.04% 必须对账，不许一句"高估 10 倍"带过**
-> 52.2% = 220.1B / 421.5B，自洽且是 token 级消费比例。若 421.5B 成立 ⇒ code_l2 已读 ≈1.07 亿篇，而部署 offset 13.44M 仅 6.5%，S2 区间 `[13.4M, 28.1M)` 整个落在 S1 的 `[0, ~107M)` 内 ⇒ **重叠接近 100%**。
-> 二选一交证据：① 证明 421.5B 错在哪、正确值多少、来源；② 按 52.2% 重算 offsets 并重跑审计。
->
-> **4. R3 的 0.00% 是区间算术，不是实测**
-> 必须补一次**文档身份空间**的真实枚举/高覆盖抽样（≥1M docs，按 shard 并行，给命中样例可回查），并明确 19:06 那版 `26.26% / all_pass=false` 是「作废的 bug 版」还是「更接近真实」，给出判定依据——**不许只换身份口径就宣布归零**。
->
-> **5. P3 必须真跑，且 `.29` 真参与**
-> `.12` 区间解析 / `.29` batch 重放互换复算，`s2_overlap_crosscheck_r1.json` 里标明每步由哪台机、什么命令产出。
->
-> **6. 在 1–5 闭合前**：撤回/改写 `ops/outbox.md` 的 READY 行，报告顶部标「结论待验证」，不得再宣称"零重叠已达成"。
->
-> **交付**：整改后的报告 + `s2_capacity_r1.json` + 三问答案（每源 N_s / 已读文档数 / docs·seq⁻¹）+ crosscheck JSON。
-
-
-### 🔧 用户令（2026-12-06 19:4x）· 计划书整改（审核结论 → 逐条回应，不许复述"按构造成立"）
-> **用户原话**：「把你的意见下发给data和pretrain，让data整改计划书，让pretrain加入审核」
-> 整改对象：`reports/report_s2_zero_overlap_plan_zh.html` + MEMORY 顶部结论。每条都要给**可核对证据**（文件 + 字段 + 命令）。
->
-> **1. N_s 两套数打架，先定权威值**
-> P0 表：code_l2 `N_s=266,878,376`、en_v1_4 `2,538,051,553`；
-> R3 审计：`total_docs` code_l2 `205,786,301`、en_v1_4 `921,399,596`（差 1.3–2.75×）。
-> 要求：给出**唯一权威 N_s 表**，标明取自哪个 `.idx`（绝对路径 + 统计命令 + 时间戳），并说明另一套数是什么口径。
->
-> **2. O_s 的单位必须定义清楚**
-> 部署 JSON 里 7 个 `s1_consumed_per_source_original` 逐值等于 `权重 × 89.6M`（乘法推算，不是统计）。
-> 要求：明确它是「序列数」还是「文档数」；并给出**从 dataloader 的 `dataset_index` / `sample_index` 采样统计**得到的每源「已读文档数」（采样步数/样本量/脚本/JSON 路径）。
->
-> **3. 52.2% 与 5.04% 必须对账，不许一句"高估 10 倍"带过**
-> 52.2% = 220.1B / 421.5B，自洽且是 token 级消费比例。若 421.5B 成立 ⇒ code_l2 已读 ≈1.07 亿篇，而部署 offset 13.44M 仅 6.5%，S2 区间 `[13.4M, 28.1M)` 整个落在 S1 的 `[0, ~107M)` 内 ⇒ **重叠接近 100%**。
-> 二选一交证据：① 证明 421.5B 错在哪、正确值多少、来源；② 按 52.2% 重算 offsets 并重跑审计。
->
-> **4. R3 的 0.00% 是区间算术，不是实测**
-> 必须补一次**文档身份空间**的真实枚举/高覆盖抽样（≥1M docs，按 shard 并行，给命中样例可回查），并明确 19:06 那版 `26.26% / all_pass=false` 是「作废的 bug 版」还是「更接近真实」，给出判定依据——**不许只换身份口径就宣布归零**。
->
-> **5. P3 必须真跑，且 `.29` 真参与**
-> `.12` 区间解析 / `.29` batch 重放互换复算，`s2_overlap_crosscheck_r1.json` 里标明每步由哪台机、什么命令产出。
->
-> **6. 在 1–5 闭合前**：撤回/改写 `ops/outbox.md` 的 READY 行，报告顶部标「结论待验证」，不得再宣称"零重叠已达成"。
->
-> **交付**：整改后的报告 + `s2_capacity_r1.json` + 三问答案（每源 N_s / 已读文档数 / docs·seq⁻¹）+ crosscheck JSON。
-
-
-### 🚀 用户令（2026-12-06 19:1x）· S2 零重叠：双机执行计划（data 自己写报告 + 自己执行）
-> **用户原话**：「不光.12一台机器, .29也可以用。现在data做S2 零重叠数据是最重要的事，把两台机器充分用起来。可以先出一个计划，怎么做，怎么确保零重叠，怎么监控，用中文HTML写个报告。」「这个计划下发给data去写。」
->
-> **第一步（先写报告，再动手）**：写 `doc/BaiZe-ISEDA2027/run/reports/report_s2_zero_overlap_plan_zh.html`（中文单文件，0 外链、0 script、内联 CSS），必须含 6 节：
-> ① 摘要（目标/判据/ETA/双机算力）；② 零重叠定义与两条不变式（含 4 个口径公式）；③ 三条实现路径与选型；④ 双机分工 + NFS 单写者约束；⑤ P0–P5 阶段表（动作/产出/判据/机器/ETA）；⑥ 四层监控 + 硬止损 + 交付清单。
-> 报告必须写清 **52.2% 与 5.04% 两个数字的分母与定义**，并给出 P0 重算后的**唯一权威表**；之后所有文档只引用这张表。
->
-> **双机规格（实测 18:50）**：`.12` 224C / 2015GB（可用 1771GB）/ load 9.04；`.29` 224C / 2015GB（可用 1946GB）/ load 20.0；两机 16 卡 GPU 全 **0 MiB**（训练已停，整机空闲）。
-> **并行规则**：CPU 密集/读多（枚举、成员判定、区间校验）→ **双机全开**，各 `N = min(192, nproc-16)`；写 NFS（merge / 改 .idx / 部署 TSV）→ **同一时刻只允许一台写**；**git 只由 `.12` commit/push**，`.29` 只把产物写 NFS；`.12` 用 `ssh -o BatchMode=yes 10.239.2.29 ...` 派发（已实测可用）。
-> **分工**：`.12` = web 3 源 + math 3 源 + 部署 + git；`.29` = code 3 源（code_l2 / code_l3 / stackv3_filt）+ 交叉复核 web/math。
->
-> **S2 需求基准**：350k→700k × GBS 256 = **89.6M 样本**；域级 **web 0.400 / code 0.400 / math 0.200**；
-> 9 源权重与需求 D_s：en_v1_4 0.350(31.36M) · ufw_l1_en_hq 0.030(2.688M) · ufw_zh 0.020(1.792M) · code_l2 0.164(14.694M) · code_l3 0.050(4.480M) · **stackv3_filt 0.186(16.666M, 新源)** · math_l1 0.045(4.032M) · math_l3 0.021(1.882M) · **math_new_combined 0.134(12.006M, 新源)**。
->
-> **P0–P5（判据写死，不过就不许往下走）**
-> - **P0 容量重算（20–40min）**：从 `shuffle_index` + 步数重算每个源 `N_s / O_s / consumed_s`；与部署中的 offsets 逐源比对（偏差必须 0）；校验 `O_s + D_s ≤ N_s`。**任一源 wrap ⇒ 不得部署**，先在本域内把缺口挪给新源（不改域级 40/40/20）再复算。产出 `reports/s2_capacity_r1.json`。
-> - **P1 构建部署（20–40min，NFS 写，仅 `.12`）**：定稿 9src TSV + offsets；备份旧 TSV；写 `s1.env`；`--verify` 要求 prop 和 = 1.000、域级严格 40/40/20。
-> - **P2 全量审计 R1（15–30min，双机分源）**：枚举 **89.6M 样本全部** → (source, doc_id)，用 `np.searchsorted` 在 S1 已消费有序数组判成员；要求覆盖率 **100%（89,600,000/89,600,000）**、`overlap_abs = 0`；分片落 `reports/s2_overlap_audit_r1_<source>.json` + 汇总。**此前「≥1M 抽样」下限作废**。
-> - **P3 交叉复核（15–30min）**：换机 + **换实现**（`.12` 区间解析 / `.29` 按 batch 重放）互相复算对方的域，结论必须一致；再随机抽 1% 第三方抽样。产出 `reports/s2_overlap_crosscheck_r1.json`。
-> - **P4 运行时 canary（起跑后 30–60min）**：抓 `[blend-hot-switch]` 日志里的 `dataset_index`，必须 **≥ O_s**；前 200 步全断言，之后每 2000 步抽 1 步；同时 step ≤ 7.4s、0 OOM、0 NaN。产出 `reports/s2_runtime_canary_r<N>.json`。
-> - **P5 交接（10min）**：`ops/outbox.md` 写一行 `S2-ZEROVLAP READY: tsv=... offsets=... audit=0 cover=89,600,000/89,600,000`。
->
-> **四层监控（报告里展开，执行时逐层留证）**：① 构造不变式（前缀不相交 + 不 wrap）；② 全量枚举 0 命中；③ 双机不同实现互证一致；④ 真实训练日志 index 断言。
-> **硬止损**：P0 wrap ⇒ 不部署；P2/P3 `overlap>0` ⇒ 不交付；P4 出现 `index < O_s` ⇒ **立即停训**（按 RUN 341/342 方式停两机），不做"观察"。
-> **ETA**：报告 ≤20min；data 侧合计 **1.3–2.5h**（P0 20–40 + P1 20–40 + P2 15–30 + P3 15–30 + P5 10）；起跑后 canary 30–60min 属训练侧。
-> **交付清单**：报告 HTML + `s2_capacity_r1.json` + `s2_overlap_audit_r1_*` + 汇总 + `s2_overlap_crosscheck_r1.json` + `s2_runtime_canary_r*.json` + outbox READY 行 + 部署备份文件。
-
-### ⚡ 用户令（2026-12-06 19:0x）· 数据处理提速：S2 训练已停，整机 224 核 / 2TB 内存空闲
-> **用户原话**：「data 的数据处理可以更快一点吗 这台服务器训练已停 有224CPU内核 2TB 2TB内存」
-> **前提（已核实）**：S2 训练 18:26–18:28 已全部停掉，`.12`+`.29` 共 16 卡显存 0 MiB ⇒ `.12` 的 **224 核 CPU + 2TB 内存现在全部空闲**。
-> **直接做（不是建议，做完再报）**：
-> 1. **全流程高并行**：merge / 分词 / 过滤 / 重叠校验，一律按 **shard 或按源**切分，用 `xargs -P` 或 `ProcessPoolExecutor(max_workers=N)`；**N 起步取 `min(192, nproc-16)`**（留 16 核给 agent 与系统），I/O 打满后按实测回调。
-> 2. **内存**：单进程 buffer ≤8–12GB，2TB 是上限不是目标；优先 mmap / 流式读写，**禁止一次性把全量读进内存**。
-> 3. **重叠校验升级为「全量覆盖」**（此前「≥1M docs 抽样」的下限**作废**）：S2 计划消费的**全部** (source, doc_id) 都做 S1-consumed 判定；按源并行，分片落 `reports/s2_overlap_audit_r{N}_<source>.json` 再汇总。判据仍是 **0.00%**。
-> 4. **ETA 用实测吞吐重估**并落盘（MEMORY 顶部 + `ops/outbox.md` 一行），与旧估算（3–6h）对照，写清提速倍数；**若某步是 NFS 带宽/元数据瓶颈，就直接说瓶颈在 I/O 不在 CPU**，不许虚报加速。
-> 5. 调并行度后**先跑 5 分钟压测**（`vmstat 1` / `iostat -x 1` / NFS 吞吐），确认没把 NFS 或元数据服务打挂再全量铺开。
-> **判据**：全量重叠审计 = 0.00% + 交付物齐（TSV/offsets/脚本/JSON）+ ETA 有实测吞吐支撑。
-
-### ✅ 用户令（2026-12-06 18:30）· 重做「与 S1 零重叠」的 S2 数据（按 S2 配比）· 立即开工
-> **用户原话**：「data 重新做一份跟 S1 零重叠的 S2 数据（按照 S2 的配比）。1）给出 ETA；2）做的过程中，经常性的测试跟 S1 的重叠率。」
-> 本令**解除 15:1x「只回答方案、不做数据作业」的暂停**，立即开工（data loop 若已停，由 ops 中继按本脚本自带启动方式拉起）。
->
-> **三件交付**
-> 1. **零重叠 S2 数据集 + 部署件**：`blend_s2_*_zerovlap.tsv` + `cursor_offsets_*.json` + 重叠校验脚本 + 校验结果 JSON。**域级配比保持 S2 不变：web 0.400 / code 0.400 / math 0.200**（域内子权重可调，域级比例不许动）。
-> 2. **ETA（必须给，分阶段）**：容量核算 → merge/验证 → 部署件 → 3 轮重叠抽检 → 交接 pretrain。落在 MEMORY 顶部 + `ops/outbox.md` 一行。
-> 3. **过程中反复实测重叠率**（实测，不是估算）：每完成一个阶段就跑一次，结果入 `reports/s2_overlap_audit_r{N}.json`（含样本量、逐源、逐域）。
->
-> **实现口径（按你 MEMORY 里已验的 Option C，照此执行）**
-> - 7 共享源用 `pre-blend/` 同目录 + seed=1234 ⇒ 同 shuffle_index ⇒ cursor offsets 从 S1 已消费位置续读；
-> - 2 新源（`stackv3_filt`、`math_new_combined`）天然零重叠；
-> - 域级权重 40/40/20 不变。
->
-> **三道必过闸门（不过就不交付）**
-> - **闸门 1 · 容量**：逐源核算 `remaining = total_docs − S1_consumed`，必须 ≥ S2 计划消费量；**不足则在该域内换源/加新源，禁止 wrap 回读**（wrap 就是重叠）。按 S1 已消费比例与 offsets 粗算，`code_l2`(≈52.2%)、`code_l3`(≈45.7%) 余量可能不足 —— **必须逐源给数**，并给出域内再平衡方案（例如提高 `stackv3_filt` 在 code 域内占比）。
-> - **闸门 2 · 实测**：口径固定 `overlap / S2 已读`（同时报 `overlap / S1 已消费`），按 web/code/math 分列；样本 ≥1M docs 或前 10k 步全覆盖（取大者）；判据 **= 0.00%**，>0 即定位到「源 + doc 区间」修到 0 再交。
-> - **闸门 3 · 可复现**：脚本 + JSON + 一行复现命令落盘；禁止「应该零重叠 / 按理说」。
->
-> **交付后**：`ops/outbox.md` 写一行 `S2-ZEROVLAP READY: tsv=... offsets=... audit=...(0.00%)`，**不通知、不触发 pretrain 起跑**（起跑由用户/运维决定）。
-
----
-
-
-### 🛑 用户令（2026-12-06 15:1x）· 只回答方案，不做任何数据作业
-
-> **用户原话**：「不要乱搞了，做的都是垃圾，还做什么。」
->
-> **本轮唯一任务**：回答「能否重做一份与 S1 已训数据零重叠的 S2 训练数据」——可行性、具体步骤、成本、风险，以及「直接排除 S1 已训数据」难在哪。
->
-> **输出（必须落盘）**：MEMORY_DATA.md 顶部（结论 + 路径）。不写 HTML 报告；只在对话/日志里回答不算交付。
->
-> **暂停**：merge / 重分词 / 部署 / 改训练 / 生成新数据，在用户新令前一律不做；已有产物保留不动。
-
-### 🛑 用户令（2026-12-06 15:0x）· data 全线停止
-
-> **用户原话**：「让data停下来啊。它做的都是垃圾，还做什么，浪费算力和磁盘。」
->
-> **立即执行**：停 data loop 与所有 data 后台任务（含 merge / 重分词 / agent 唤醒），不再启动新的数据作业；保留已有产物与台账，只做只读状态汇报，等用户新令。
-
-### ❓ 用户询问（2026-12-06 14:3x）· 只咨询方案：重做一份零重叠的 S2 数据
-
-> **用户原话**：「有没有可能重新做一份S2训练数据，跟S1已训数据零重叠。如果做不到我很诧异：只需要把S1已训数据找出来，排除掉不就行了吗？」
-
-### ❓ 用户原话（2026-12-06 13:5x）
-
-> **用户原话**：「我怎么敢相信data呢，他之前还说零重叠。这次修好训练了，过几天又说100%重叠，我该怎么办呢」
->
-> **用户原话**：「pretrain起训S2之后，data还验证过，说没问题。」
-
-### ❓ 用户原话（2026-12-06 12:4x）
-
-> **用户原话**：「跟 data 说，如果 s1s2 这个高比例重叠，那我训练个屁，干脆别干了」
-
-### ❓ 用户补充（2026-12-06 12:3x）
-
-> **用户原话**：
-> 「doc/BaiZe-ISEDA2027/run/reports/report_s1s2_split_data_v4_zh.html
-> F 同 run 切换 blend 权重 0%(自定义改造) ✅ 自定义改造可行且已选 L1 stock 不可行 / L2 resume+新blend=D+E / L3 自定义改造=零重叠 已选(见 v5)
-> data 自己说F可以零重叠，于是我们走了F」
-
-### ❓ 用户询问（2026-12-06 12:2x）
-
-> **用户原话**：「之前的计划 data 说是零重叠，我到底该相信谁呢？」
-
-### ❓ 用户询问（2026-12-06 11:4x）
-
-> **用户原话**：「安排 data 估计一下：S2 跟 S1 重叠占比」
-
-### ❓ 用户询问（2026-12-06 11:1x）
-
-> **用户原话**：「12src->5src 后，S2 的训练数据跟 S1 是否仍然零重叠」
-
-
-> ## 🔴 用户令（Cline 代录）· 2026-12-05 20:1x · **code/math merge & pre-blend & TSV 部署归 data 线，请回收长期主导权**
->
-> 按 AGENTS：`cross-source merge`、`pre-blend`、`gen_blend --verify`、`TSV 部署`属 **data 职责**，pretrain 只读引用。今日因 data loop 等待态 + 死锁，pretrain 临时越界代跑 code merge。**现请 data 正式接管**：① 不要 pretrain 长期代跑 merge；② 改 `auto_deploy_5src.sh` 前须与 pretrain 协调（上次改写致其端 bash 增量读 crash）；③ merge 完成→data 部署 5src TSV→通知 pretrain 手动 `ssh .29` 起 `train.sh s1`。
-
-> ## 📋 运维征询 · 2026-12-05 · **7-source 部署进度 + 是否预备 code merge fallback**（只读征询）
->
-> **背景**：当前 S2 production = fork+nw=8+120shard(12 sources)，step 7.92s/~528k，Anon 1.4TB/节点，`.29` MemAvail 一度跌破 500G 红线并 OOM-kill harness cline。你线已确认根因 = source count（~95GB/source），并启动 math cross-source merge（6→1，12→7 sources）以对齐 S1（7src/666GB/7.0s）。
->
-> **请你回答（每条带依据，落盘 MEMORY_DATA.md）**：
-> 1. **math merge 进度与 ETA**：`/tmp/s2_math_cross_merge.log` 现状？是否已出 `.done`？输出 shard 是否齐备可部署？若仍在跑，给个 ETA。
-> 2. **7-source TSV 就绪度**：`blend_s2_preblend_7src.tsv`（7 src / 70 shard / 4:4:2）是否已 `gen_blend --verify` PASS？可直接 `cp` 覆盖 `blend_s2_preblend.tsv` 吗？旧 120-shard TSV 的 backup 路径建议？
-> 3. **code merge fallback 预备**：若 7-source 实跑 step 仍 >7.4s，决策树下一步是合 code（3→1，12→5 sources）。你是否已评估 code 3 源合并的可行性（数据量、round-robin 重排耗时、对 4:4:2 配比的影响）？能否在 math merge 完成后**并行预备** code merge 脚本/计划（不立即执行），以便 7src 不达标时快速跟进？
-> 4. **web 是否需动**：决策树未列入 web 合并。确认 web 3 源保留不影响 7-source 对齐 S1 的内存画像？还是你认为 web 也应合？
-> 5. **部署交接**：7-source TSV 就绪后，你负责 `cp` 覆盖 + backup 旧 TSV；pretrain 负责从 iter_410000 resume 重启 + 50 步冒烟。这个分工有无异议？
->
-> **边界**：本令只征询意见与进度。**你负责 pre-blend 与 merge；pretrain 负责重启与冒烟。** 不阻塞——若 math merge 尚未完成，先报进度与 ETA 即可。
-
-# BAIZE_DATA_TASK.md
-> ## 🔴 2026-11-28 20:0x 用户令 · **data 主导 S2 内存实验与重启；驳回方案 D（不接受吞吐减半）**
->
-> **用户原话**（逐字）：「那就把这些信息给到data，让data去实验和重启」「驳回data的建议D，不接受吞吐减半，S2吞吐需要维持跟S1一样的水平，否则宁可不做了。」
->
-> **硬指标（高于一切方案）**：
-> - **吞吐必须与 S1 同级**：step ≤ **7.4s**（S1 实测 ~7.0s / ~600K tok/s）。**任何低于此的实现一律否决**；若唯一可行解是 `nw=0`（−50%），结论就写「**S2 不做**」，**不许降级上线**。
-> - **不崩**：同一配置连续 ≥2000 步 0 OOM。
->
-> **已核对的实测事实（你的模型没考虑，必须用）**：
-> 1. **S1 实测内存 = 665–666G / 2015G**（ops 探针 `run/ops/outbox.md` L87 / L282，2026-11-25 08:37 起）；另有 `MemAvailable 1.34 TiB / 2.0 TiB`（`daily-memories/2026-11-02.md`）与 `719G/2TB`（`ARCHIVE_OPERATOR_PRETRAIN.md:3736`）。
->    ⇒ **S1 不是你模型里的 1,039GB**，实际 ≈666GB，模型高估 1.6 倍；「S2 = 1,214GB / 920 步撞顶」只能当假设，不能当结论。
-> 2. **S2 的 "1.5TB" 是用户现场观察，不是落盘实测**（18:09 崩前 review 只拍了 `nvidia-smi`，没拍内存）。
-> 3. **10-27 先例**：崩溃后 RAM 回到 free 1.9TB，但 **swap 仍是满的**（`ARCHIVE_OPERATOR_PRETRAIN.md:3591`）⇒ 是匿名内存涨到顶，不是 cache 自己涨。
->
-> **你要做的**：
-> 1. **先测再改**：S2 起跑后每 5s 采 `grep -E 'AnonPages|Cached|Mapped|Shmem|Slab|SwapCached|Committed_AS' /proc/meminfo` + `ps -eo rss,args --sort=-rss | head -5`；用 Anon / Cached 占比定性：翻倍是「索引第二份」还是「page cache」还是两者叠加。
-> 2. **重做定量模型**：内存 ∝ 文档数 / 索引副本数（`.idx×1.5×8 rank = 974GB` 已被 S1 实测 666GB 证伪）。
-> 3. **只在保住吞吐的前提下出方案**：消除第二份索引 / 索引走 mmap 交给内核回收 / 按 rank 分片索引 / 改 pre-blend 结构 等；`nw` 可调，但**验收线就是 step ≤7.4s**。
-> 4. **做实验**：在 `.29` / `.12` 跑 50 步 smoke，每轮记「配置 · step · Anon · Cached · 是否 OOM」；不合格就换，别停在纸面。
-> 5. **达标后重启 S2**：从 `iter_0350000` resume，跑 ≥2000 步确认 0 OOM 且 step ≤7.4s，再交 pretrain 长跑监控。
-> 6. **做不到就如实写「S2 不做」** + 证据（哪条路都撞 7.4s 或都 OOM），🚫 不许偷偷降速上线。
-> 7. **分工**：本轮 S2 的实验与重启由 **data 执行**（用户 20:0x 指定）；pretrain 侧只读监控、不重复启停；交付后交接回 pretrain。
-> 8. **交付**：更新 `S2_OOM_MEMORY_PLAN.md`（实验记录表 + 新结论）+ `MEMORY_DATA.md` 顶部。
-
-> ## 🔴 2026-11-28 19:0x 用户令 · **data 想 S2 的 DataLoader 内存/崩溃怎么办（最高优先）**
->
-> **用户原话**（逐字）：「让data想想怎么办」
->
-> **背景**：S2 16:06 起跑、**18:09 崩**，`.29` rank13 的 DataLoader worker 被 **SIGKILL**（OOM 嫌疑）。配置 `code/baize-llm/configs/common.env:72-79` = `nw=8` / `fork` / `persistent_workers=0` / `mmap enabled`；S2 blend = **12 源 180 shard**（S1 是 7 源 100 shard，当年「pre-blend 后 fork 安全」只在 S1 规模验过），仅 **920 步（≈1.8h）** 后崩。
->
-> **你要做的**：
->
-> **1. 定量归因（必须有数字）**：实测现 TSV 每个源的 shard 数/单 shard 字节/总字节 → 估 page cache 与每 worker 的索引+RSS 占用 → 建一个「跑到第几步会撞上 2TB RAM / 8G swap」的粗模型，看是否落在 920 步附近。假设要写清（workers/rank、每 rank 继承内存、page cache 回收行为），结论给区间不给单点。
->
-> **2. 给 ≥3 个候选方案，每个都要有代价与可验证判据**：
-> - **A｜再 pre-blend 合并**：180 → N（给 N、每 shard token 量、预计索引/page-cache 规模、耗时、对吞吐影响）
-> - **B｜`BAIZE_DATALOADER_START_METHOD=spawn` + `BAIZE_PERSISTENT_WORKERS=1`**：引用 10-27 #806 实测（spawn 每 worker RSS −79%），给启动开销、NCCL 风险、50 步 smoke 判据
-> - **C｜降 nw**（8→4→2→0）：给吞吐代价（历史 nw=0 ≈ 308K tok/s vs nw=8 ≈ 613K）
-> - **D（可选）**：blend 层限流（小 shard 合并 / 收窄 mmap 面 / `BAIZE_NO_MMAP_BIN_FILES=1`）
->
-> **3. 推荐顺序 + 验收标准**：例如「B 先 50 步 smoke（0 OOM / 0 NaN / step ≤7.4s / 吞吐 ≥500K）→ 16 卡 resume 跑 5k 步（0 OOM / step ≤7.4s / 零重叠与 SEED=1234 不回归）」，并给回滚路径。
->
-> **4. 交接块**：给 pretrain 可直接复制执行的环境变量/命令（谁执行、判据、失败回滚）。
->
-> **5. 交付**：`run/data/blendswitch/S2_OOM_MEMORY_PLAN.md`（估算表 + 方案对比表 + 推荐 + 复现命令）+ `MEMORY_DATA.md` 顶部一条。⏱ 本轮唤醒内给出，不挂后台。
-
-
-> 📌 **纠错（2026-11-28 用户指正）：不换 SEED 才能保证零重叠**
-
-> 共享源（en_v1_4 等）用**同一个 seed=1234** → 同一个 `shuffle_index` 排列 → S2 从 S1 消费过的位置继续往后读 → 天然跳过已消费样本 → 零重叠。**换 SEED 反而会生成全新排列，从头读时可能读到 S1 已消费的样本，破坏零重叠。** data 之前建议的"换 SEED=5678"是错误的，请从文档/报告/记忆中删除该建议。当前训练 seed=1234 是正确的，不要改。
+> 📦 §2026-12-06/07 零重叠全线令（夜间令 + 21:0x/21:3x 整改 + 18:30 重做 + 15:1x/15:0x 停止 + 19:4x 计划书整改 + 14:0x merge + seed 讨论）→ 全部已完成，归档 `ARCHIVE_OPERATOR_DATA.md`「归档 2026-12-06/07」。**结论**：9src/120shard + cursor offset 部署成功，pretrain 实测重叠 = 0.0000%，canary 200 PASS，训练长跑中。
 
 ---
 
