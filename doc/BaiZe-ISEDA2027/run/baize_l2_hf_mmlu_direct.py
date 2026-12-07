@@ -3,6 +3,8 @@
 BaiZe 2B L2 MMLU HF Direct Evaluation
 5-shot MCQ, CPU only, bfloat16, nice 19. Uses sglang env (transformers 5.18).
 Loads MMLU 'all' config test split from HF cache arrow file.
+Uses logit-lens approach: read logits for A/B/C/D tokens directly (avoids
+Mamba2 degenerate generation on CPU where model emits special tokens).
 """
 import argparse, json, os, re, time
 os.environ["CUDA_VISIBLE_DEVICES"] = ""
@@ -49,17 +51,6 @@ def build_prompt(question, choices):
     return prompt
 
 
-def extract_answer(text):
-    text = text.strip()
-    m = re.search(r"Answer:\s*([A-D])", text, re.I)
-    if m:
-        return m.group(1).upper()
-    for ch in text:
-        if ch.upper() in LETTERS:
-            return ch.upper()
-    return None
-
-
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model_path", default="/nas_train/app.e0031982/code/BaiZe-ISEDA2027/nemo_experiments/baize2b/hf_iter_410000")
@@ -69,12 +60,20 @@ def main():
     args = ap.parse_args()
     os.makedirs(args.outdir, exist_ok=True)
 
-    print(f"[{time.strftime('%H:%M:%S')}] MMLU HF Direct Eval limit={args.limit}")
+    print(f"[{time.strftime('%H:%M:%S')}] MMLU HF Direct Eval limit={args.limit} (logit-lens)")
     print(f"[{time.strftime('%H:%M:%S')}] Loading model from {args.model_path}...")
     tok = AutoTokenizer.from_pretrained(args.model_path, trust_remote_code=True)
     model = AutoModelForCausalLM.from_pretrained(args.model_path, trust_remote_code=True, torch_dtype=torch.bfloat16)
     model.eval()
     print(f"  Model loaded (CPU, bfloat16, threads={torch.get_num_threads()})")
+
+    letter_token_ids = {}
+    for letter in LETTERS:
+        ids_space = tok.encode(" " + letter, add_special_tokens=False)
+        ids_nospace = tok.encode(letter, add_special_tokens=False)
+        tid = ids_space[-1] if ids_space else ids_nospace[-1]
+        letter_token_ids[letter] = tid
+    print(f"  Letter token IDs: {letter_token_ids}")
 
     rows = load_mmlu(args.limit)
     print(f"  Loaded {len(rows)} MMLU problems")
@@ -88,23 +87,25 @@ def main():
         inp = tok(prompt, return_tensors="pt", truncation=True, max_length=2048)
         t0 = time.time()
         with torch.no_grad():
-            out = model.generate(**inp, max_new_tokens=args.max_new_tokens, do_sample=False, pad_token_id=tok.eos_token_id)
+            out = model(**inp)
+        logits = out.logits[0, -1, :]
+        scores = {letter: logits[letter_token_ids[letter]].item() for letter in LETTERS}
+        pred = max(scores, key=scores.get)
         dt = time.time() - t0
-        gen = tok.decode(out[0][inp["input_ids"].shape[1]:], skip_special_tokens=True)
-        pred = extract_answer(gen)
         ok = (pred == gt_letter)
         if ok:
             correct += 1
-        results.append({"idx": i, "subject": row.get("subject", ""), "gt": gt_letter, "pred": pred, "ok": ok, "dt": round(dt, 2), "gen": gen[:80]})
+        results.append({"idx": i, "subject": row.get("subject", ""), "gt": gt_letter, "pred": pred, "ok": ok, "dt": round(dt, 2), "scores": {k: round(v, 3) for k, v in scores.items()}})
         st = "OK" if ok else "FAIL"
-        print(f"  [{i+1}/{total}] {st} gt={gt_letter} pred={pred} gen={repr(gen[:40])} ({dt:.1f}s) | acc={correct}/{i+1}={correct/(i+1)*100:.1f}%")
+        print(f"  [{i+1}/{total}] {st} gt={gt_letter} pred={pred} scores={ {k: round(v,2) for k,v in scores.items()} } ({dt:.1f}s) | acc={correct}/{i+1}={correct/(i+1)*100:.1f}%")
 
     acc = correct / total if total else 0
     print(f"\n{'='*60}")
-    print(f"[{time.strftime('%H:%M:%S')}] MMLU acc={correct}/{total}={acc*100:.1f}%")
+    print(f"[{time.strftime('%H:%M:%S')}] MMLU acc={correct}/{total}={acc*100:.1f}% (logit-lens)")
     print(f"{'='*60}")
     summary = {"model": args.model_path, "task": "mmlu", "limit": args.limit, "accuracy": acc,
-               "correct": correct, "total": total, "timestamp": time.strftime("%Y-%m-%d %H:%M:%S"), "details": results}
+               "correct": correct, "total": total, "method": "logit_lens_5shot",
+               "timestamp": time.strftime("%Y-%m-%d %H:%M:%S"), "details": results}
     with open(os.path.join(args.outdir, "results.json"), "w") as f:
         json.dump(summary, f, indent=2, ensure_ascii=False)
     print(f"Saved to {args.outdir}/results.json")

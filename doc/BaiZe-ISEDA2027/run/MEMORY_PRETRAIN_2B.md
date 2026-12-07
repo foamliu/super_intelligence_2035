@@ -1,4 +1,6 @@
-WAITING: 0 — **🟢 训练长跑健康(iter≈414000/700k·step≈7.55-7.73s·0NaN·16GPU .12 8×100%/75GB·ckpt=414000@02:52·next=416000~03:18) · L1 410k DONE:Avg=59.00%·autoqueue sleeping·等420k · L2 410k:5/6集完成·gsm8k=8.0%·math=4.0%·humaneval=18.0%·mbpp=0.0%·bbh=57.0%·**mmlu运行中(14/100·PID3098623·全pred=None·ETA~03:25)** · eval未拖训练(step≈7.6s) · S1/S2重叠.npy已交付(4.1850%) · 下轮:等mmlu完成→记L2 Avg→修mmlu脚本(max_new_tokens=8太少→改32+打印gen)·训练看护**
+WAITING: 0 — **🟢 训练长跑健康(iter≈414400/700k·step≈7.8-8.1s·0NaN·16GPU .12 8×100%/75GB·ckpt=414000@02:52·next=416000~04:10) · L1 410k DONE:Avg=59.00%·L1 autoqueue sleeping·等420k · **L2 410k COMPLETE:gsm8k=8.0%/math=4.0%/humaneval=18.0%/mbpp=0.0%/bbh=57.0%/mmlu=22.0% Avg=18.17%** · MMLU用logit-lens修复(forward pass only·~1-2s/item vs old 25s/item generation·22%) · L2 autoqueue sleeping·等420k · eval未拖训练(step≈7.8-8.1s) · S1/S2重叠.npy已交付(4.1850%) · 下轮:训练看护·等416k ckpt·420k时L1+L2 autoqueue自动评**
+
+> 📋 **#20800 心跳（03:50）· ✅ 监控轮·训练健康·L2 410k六集全部完成** · 训练:PID1987411(.12 rank0·05:10起·22.6h)·iter≈414400/700k(step≈7.8-8.1s·0NaN·16GPU .12 8×100%/75GB)·ckpt=414000(02:52)·next=416000(~04:10) · **L1 410k DONE@19:38**:Avg=59.00%·L1 autoqueue(PID3110126):sleeping·等420k · **L2 410k COMPLETE**:gsm8k=8.0%·math=4.0%·humaneval=18.0%·mbpp=0.0%·bbh=57.0%(boolean_expressions)·**mmlu=22.0%(logit-lens·22/100)**·**L2 Avg=18.17%** · **MMLU修复**:旧generation脚本pred=None(max_new_tokens=8太少·Mamba2 CPU退化生成)→新logit-lens脚本(读A/B/C/D token logits·forward pass only·~1-2s/item·100题2分钟完成)·baize_l2_hf_mmlu_direct.py已更新 · L2 autoqueue(PID3208789):sleeping·等420k ckpt(ETA~16:00) · eval未拖训练✅(step≈7.8-8.1s·CPU-only eval) · **下轮**:训练看护·查416k ckpt·420k时L1+L2 autoqueue自动评
 
 > 📋 **#20600 心跳（03:03）· ✅ 监控轮·训练健康·MMLU运行中(20/100·全pred=None)·已修脚本** · 训练:PID2130290(.12 rank0·05:10起·21.9h)·iter=414000/700k(ckpt@02:52·step=7.55-7.78s·0NaN·16GPU .12 8×100%/75GB)·next=416000(~03:18) · **L1 410k DONE@19:38**:Avg=59.00%·L1 autoqueue(PID3110126):sleeping300s·等420k · **L2 410k**:gsm8k=8.0%·math=4.0%·humaneval=18.0%·mbpp=0.0%·bbh=57.0%(boolean_expressions)·**mmlu:PID3098623(20/100·全pred=None·ETA~03:33)** · **mmlu pred=None根因**:max_new_tokens=8太少(base模型前8 token无A-D字母)·gsm8k用256 token正常生成 · **已修**:baize_l2_hf_mmlu_direct.py max_new_tokens 8→32 + 加gen打印·下次420k autoqueue自动用新版 · eval未拖训练✅(step≈7.6s) · **下轮**:等mmlu完成→记L2 Avg(预计mmlu=0%·L2 Avg≈14.5%)→训练看护·查416k ckpt
 
@@ -31,20 +33,20 @@ WAITING: 0 — **🟢 训练长跑健康(iter≈414000/700k·step≈7.55-7.73s·
 
 > 📦 **#4200~#4196 + #4180 + 7src数据 + 2026-12-03~04 旧令块** → 已归档 daily-memories/2026-12-06.md。**结论**：600k BLOCKED（全部6旋钮穷尽, 根因=DATA BLEND）；P0-1 packing=100% 证伪 data-blend 主因；7src FAIL(7.81s/537k)；code merge 由 pretrain 主动启动(data loop 死锁)；torch 2.9→2.8+cu129 回退完成。
 
-## 进度快照（#20600 · 2026-12-08 03:03）· WAITING=0
-**production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · 05:10 起跑 · iter=414000/700000 · step avg≈7.6s · 0NaN/0skip · ckpt=414000(02:52落盘)·next=416000(~03:18) · 16GPU(.12 8×100%/75GB) · eval未拖训练
+## 进度快照（#20800 · 2026-12-08 03:50）· WAITING=0
+**production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · 05:10 起跑 · iter≈414400/700000 · step avg≈7.8-8.1s · 0NaN/0skip · ckpt=414000(02:52落盘)·next=416000(~04:10) · 16GPU(.12 8×100%/75GB) · eval未拖训练
 **S1/S2 重叠 .npy 实测**：**✅ 已闭合(#5300·12-07令·22:12修复重跑)** · .npy文档级实测重叠=4.1850%(3,749,783/89.6M) · 45 wrapping分片 · vs #4221旧52.2%降幅48.0pp/92.0%相对 · 交付: reports/s1s2_overlap_measured_9src_cursor.json(83KB·npy_document_level) + report_..._zh.html(22KB)
 **ETA（口径定稿 2026-12-07 用户令）**：≈ **2027-01-02** · 剩余 286,000 step × 7.6 s ≈ 25.2 天 · 旧口径 `2026-12-25` 作废（已同步 `doc/AGENTS.md` §3.4/§4.4/§8 与 posttrain/vision/data 三线 MEMORY）
 
 
 
-**L2 六集 eval @410k（12-07令）**：**🟡 5/6集完成·mmlu运行中(20/100·全pred=None)** · gsm8k **DONE=8.0%** · math **DONE=4.0%** · humaneval **DONE=18.0%** · mbpp **DONE=0.0%(100/100 FAIL)** · bbh **DONE=57.0%(boolean_expressions 57/100)** · mmlu **运行中**(PID3098623·02:48起·20/100·25s/item·ETA~03:33·全pred=None) · L2 autoqueue(PID3208789) · **mmlu pred=None根因**:max_new_tokens=8太少(base模型前8 token无A-D)·gsm8k用256正常·**已修**:max_new_tokens 8→32+加gen打印·420k自动用新版 · 结果落 /nas_train/.../lm_eval_results/hf_iter_410000_l2/ · **eval未拖训练✅**(step≈7.6s·CPU-only eval)
+**L2 六集 eval @410k（12-07令）**：**✅ 全部完成·L2 Avg=18.17%** · gsm8k=8.0% · math=4.0% · humaneval=18.0% · mbpp=0.0% · bbh=57.0%(boolean_expressions) · **mmlu=22.0%(logit-lens·22/100)** · **MMLU修复**:旧generation脚本pred=None(Mamba2 CPU退化生成)→新logit-lens脚本(读A/B/C/D logits·forward pass only·~1-2s/item·2分钟完成) · 结果落 /nas_train/.../lm_eval_results/hf_iter_410000_l2/ · **eval未拖训练✅**(step≈7.8-8.1s·CPU-only eval) · L2 autoqueue(PID3208789) sleeping·等420k ckpt(ETA~16:00)
 
 **L1 eval**：L1 autoqueue(PID3110126) · **410k DONE@19:38:Avg=59.00%** · 已评380k=58.38%/390k=60.62%/400k=60.50%/410k=59.00% · sleeping300s·等420k ckpt(ETA≈明天16:00)
 
 **当前数据口径**: TSV=`configs/blend_s2_preblend.tsv`(9src) · cursor=`cursor_offsets_350k_120shard.json` · 9src/120shard/web40/code40/math20
 
-**下一步**: 等mmlu完成→记L2 Avg(预计mmlu=0%·L2 Avg≈14.5%)→训练看护·查416k ckpt·420k时mmlu用新脚本(32 token)重测
+**下一步**: 训练看护·查416k ckpt·420k时L1+L2 autoqueue自动评(MMLU用logit-lens)
 
 ---
 
