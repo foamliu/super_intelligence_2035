@@ -3,13 +3,40 @@
 WAITING: 0
 
 ```
-PHASE:        9×200 run3 (ablation_set_200.txt) · night mode 7 arms active
+PHASE:        9×200 run3 (ablation_set_200.txt) · project key 429 → day mode 1 arm (personal key)
 已完成:       9×100 run1 + run2 (含 token 采集) · 报告已出
-当前动作:     wake807 监控 run3 night mode · 7 臂活跃(0,1,2,3,4,5,7) · arm6/arm8 pending
-下一步:       等 7 臂中任一完成 200/200 → 立即启动 arm6 → 再启动 arm8 · 09:30 切 day mode
-阻塞:         无
+当前动作:     wake808 05:02 发现 project key 全线 429(6 臂 0 成功) → 已 kill 6 臂+gw_proxy 9100-9105 · 仅 arm2(personal key) 活跃 112/200
+下一步:       arm2 完成 200/200 → 立即启动下一个 pending 臂(personal key 9106) · 18:30 尝试重启 project key night mode
+阻塞:         project key 429(同事抢额度) · 仅 personal key 1 臂可用
 ERROR_COUNT:  0
 ```
+
+## 🚀 9×200 run3 · wake808 05:02 · project key 全线 429 → 紧急降并发
+
+- **发现**：05:02 检查 5min 滑动窗口 → 6 个 project key 臂(0,1,3,4,5,7)全部 0 新 prediction
+  - gw_proxy 日志(ports 9100-9105)最后一条全部是 "429 retry" · **0 个 200 OK**
+  - 429 counts: port9100=32 · port9101=24 · port9102=35 · port9103=36 · port9104=35 · port9105=51
+  - arm2(personal key port 9106) 正常产出：112/200, 2 new in 5min ✅
+- **处理**：按用户令「≥4 臂卡死→立即降并发」+「project key 429→停 project 臂只跑 personal 1 臂」
+  - kill 6 个 project key run_verified_full 进程 + 子进程(run_single/bun) + gw_proxy(ports 9100-9105)
+  - kill 无用 port 9107 gw_proxy(PID 2774789, 18h 前旧进程)
+  - 保留 arm2(personal key port 9106, PID 2773387) ✅
+- **进度**（05:02, 降并发后）：
+  - arm0: 100/200 (KILLED, project key 429) · last_pred=04:43
+  - arm1: 100/200 (KILLED, project key 429) · last_pred=04:43
+  - arm2: 112/200 (ACTIVE ✅, personal key) · last_pred=05:02 · ~31 cases/h
+  - arm3: 100/200 (KILLED, project key 429) · last_pred=04:43
+  - arm4: 101/200 (KILLED, project key 429) · last_pred=04:48
+  - arm5: 103/200 (KILLED, project key 429) · last_pred=04:55
+  - arm6: 100/200 (NOT RUNNING — pending)
+  - arm7: 100/200 (KILLED, project key 429) · last_pred=04:43
+  - arm8: 100/200 (NOT RUNNING — pending)
+  - 总新 case 产出：16/900（arm2=12 + arm4=1 + arm5=3）
+- **ETA**（实时吞吐）：arm2 ~31 cases/h · remaining 88 cases → arm2 ETA ~2.8h(~07:50)
+  - 之后 8 pending arms × ~100 remaining = ~800 cases · personal key 31/h → ~25.8h
+  - 若 18:30 project key 恢复：night 486 + day 54 = 540/day → 886 remaining / 540 ≈ 1.6 天
+- **系统健康**：load 25/224 ✅ · mem avail 827G ✅ · 仅 1 arm 运行
+- **下一步**：① arm2 完成 → 立即启动下一个 pending 臂(personal key 9106, 按 pending 最少优先) ② 18:30 尝试重启 project key night mode ③ 每轮唤醒查 5min 滑动窗口
 
 ## 🚀 9×200 run3 · wake807 04:58 · night mode 监控
 
