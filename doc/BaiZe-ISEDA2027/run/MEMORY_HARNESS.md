@@ -2,9 +2,9 @@
 
 WAITING: 0
 
-## 🔴 9×100 run2 · ALL ARMS IDLE（token 86.8% > 80%） · wake733 15:29 · 预算恢复 ~16:01 · night-mode watcher 已设 18:30
+## 🔴 9×100 run2 · ALL ARMS IDLE（token 86.8% > 80%） · wake734 15:35 · 预算恢复 ~16:01 · night-mode watcher 已设 18:30
 
-### Token 预算（15:29 实测 · 5h rolling window · /tmp/gw_proxy_usage_arm*.jsonl）
+### Token 预算（15:35 实测 · 5h rolling window · /tmp/gw_proxy_usage_arm*.jsonl）
 
 | 项 | 值 |
 |:--|:--|
@@ -14,16 +14,16 @@ WAITING: 0
 | arm2 累计 | 13.00M（10:53-14:02 → 15:53 起滑出） |
 | arm0-5,7 旧 | 16.23M（11:06-11:11 → 16:06 起滑出） |
 
-**精确老化（前向模拟 · ts_epoch 精确计算 · 15:16 实测）**：
+**精确老化（前向模拟 · ts_epoch 精确计算）**：
 - 15:46 → 86.8M ❌ · **16:01 → 77.0M ✅ → watcher 自动启动 arm2** · 16:31 → 59.5M ✅ · 18:01 → 13.6M ✅
 
-### 9×100 run2 进度（15:08 · wake730 · ablation set 100 实测）
+### 9×100 run2 进度（15:35 · wake734 · ablation set 100 实测复核）
 
 | arm | done/100 | pending | non_empty | last_success | 状态 |
 |:--|:--|:--|:--|:--|:--|
 | 0 | 69 | 31 | 33 | 11:11 | ⏸ idle |
 | 1 | 81 | 19 | 42 | 11:11 | ⏸ idle |
-| **2** | **85** | **15** | **52** | **14:02** | ⏸ **PAUSED**（token 86.8%, ~16:03 恢复） |
+| **2** | **85** | **15** | **52** | **14:02** | ⏸ **PAUSED**（token 86.8%, ~16:01 恢复） |
 | 3 | 77 | 23 | 43 | 11:06 | ⏸ idle |
 | 4 | 80 | 20 | 45 | 11:06 | ⏸ idle |
 | 5 | 71 | 29 | 36 | 11:11 | ⏸ idle |
@@ -34,49 +34,24 @@ WAITING: 0
 - **total pending = 162 cases** · **429 = 0** · **token 采集✅** · sha256=a88158d2…09c01ec
 - **空 patch = 能力不足**（0 infra-retry）→ **不许 retry**（用户令）
 - **串行顺序**：arm2(15) → arm1(19) → arm4(20) → arm3(23) → arm7(25) → arm5(29) → arm0(31)
-- **系统健康**：load 31/224✅ · mem avail 812G✅ · harness 无失控 · 8 gw_proxy on ports 9100-9107 (all personal key 11_/token upstream)
+- **系统健康**：load 31/224✅ · mem avail 771G✅ · 8 gw_proxy 200✅ (9100-9107, all personal key 11_/token upstream)
 - **5min 滑动窗口**：所有臂 0 成功请求（无臂在跑 = 预算暂停，非卡死）✅
 - **CPU 自检**：无 harness 进程 >8000% CPU；最高 harness 进程 = 0%（全 idle）✅
-- **内存 自检**：无 harness 进程 >50GB RSS；pretrain 占 ~23GB/进程（非本线）✅
-- **ETA**：162 pending · 夜间 162 cases/5h → **今晚下班窗口跑完**（~23:00）
+- **内存 自检**：无 harness 进程 >50GB RSS ✅
+- **ETA**：162 pending · 夜间 7 臂 162 cases/5h → **今晚下班窗口跑完**（~23:00）
 
-### wake733 本轮动作（15:29）
+### wake734 本轮动作（15:35）
 
-- **预算实测**：86.82M（86.8%）· arm6 的 11:00 批次（~29M）将在 **16:00:52 滑出** → budget 降至 ~57.6M < 80% ✅
-- **watcher 活跃确认**：PID 3812249 alive (etime 1642s) · `/tmp/start_arm2_when_budget_ok.sh` · 每 2min 轮询 · 将在 ~16:01 自动启动 arm2
-- **night-mode watcher 已设**：PID 1682698 · `/tmp/start_nightmode_at_1830.sh` · 到 18:30 自动执行 `night_mode_switch.sh start`（6 项目级 + 1 个人 = 7 臂）· 有 pgrep guard 防重复
-- **gw_proxy status ✅**：8 ports UP (9100-9107)，全部 personal key 11_ / token upstream
-- **arm pending 复核**：arm2=85(15) · arm1=81(19) · arm4=80(20) · arm3=77(23) · arm7=75(25) · arm5=71(29) · arm0=69(31) · arm6/8=101(DONE) · **total=162** ✅
-- **CPU/内存自检**：load 30/224 ✅ · mem avail 771G ✅ · 无 harness 进程 >8000% CPU（最高=本 agent 33.7%）· 无 >50GB RSS
+- **预算实测**：86.82M（86.8%）· 无臂在跑，预算停止增长 · arm6 的 11:00 批次将在 **16:00 滑出** → budget < 80% ✅
+- **watcher 活跃确认**：PID 3812249 alive (etime 2016s) · `/tmp/start_arm2_when_budget_ok.sh` · 每 2min 轮询 budget < 80% → 自动启动 arm2
+- **night-mode watcher 已设**：PID 1682698 alive (etime 280s) · `/tmp/start_nightmode_at_1830.sh` · 到 18:30 自动执行 `night_mode_switch.sh start`（6 项目级 + 1 个人 = 7 臂）· 有 pgrep guard 防重复
+- **gw_proxy health ✅**：8 ports 200 (9100-9107)，全部 personal key 11_ / token upstream
+- **night_mode_switch.sh status ✅**：8 ports UP + all arms idle · `.personal_key.env`(gitignored) + `mm_2x3_config.json`(tracked, 无 API key) 均存在
+- **arm pending 实测复核**（逐臂 JSON 解析 model_patch）：arm0=69(31) · arm1=81(19) · arm2=85(15) · arm3=77(23) · arm4=80(20) · arm5=71(29) · arm6=101(DONE) · arm7=75(25) · arm8=101(DONE) · **total=162** ✅
+- **CPU/内存自检**：load 31/224 ✅ · mem avail 771G ✅ · 无 harness 进程 >8000% CPU · 无 >50GB RSS
 - **5min 滑动窗口**：所有臂 0 成功请求（无臂在跑 = 预算暂停，非卡死）✅
 - **429 检测**：无臂在跑 → 无新 429 ✅
 - **下一步**：① watcher ~16:01 自动启动 arm2（15 pending）；② arm2 完成后下轮唤醒启动 arm1(19)；③ 18:30 → night-mode watcher 自动执行 `night_mode_switch.sh start`；④ 09:30 → `stop`；⑤ 每 wake 查 5min 滑动窗口 + token 预算 + 确认 ≥1 臂活跃
-
-### wake732 本轮动作（15:25）
-
-- **预算实测**：86.82M（86.8%）· 无臂在跑，预算停止增长 · 前向模拟精修：**15:59 → 79.7M < 80% ✅**（watcher 2min 轮询 → ~16:00 启动 arm2）
-- **watcher 活跃确认**：PID 3812249 alive (etime 1325s) · `/tmp/start_arm2_when_budget_ok.sh` · pgrep guard 防 arm2 重复 · 将在 ~16:00 自动启动 arm2
-- **gw_proxy status ✅**：8 ports UP (9100-9107)，全部 personal key 11_ / token upstream · etime ~16247s
-- **night_mode_switch.sh 就绪 ✅**：`status` 8 ports UP + all arms idle · `.personal_key.env`(gitignored) + `swebench_mm/mm_2x3_config.json`(tracked, **无 API key**，security scan pass) 均存在 · 18:30 执行 `start`
-- **arm pending 复核**：arm2=85(15) · arm1=81(19) · arm4=80(20) · arm3=77(23) · arm7=75(25) · arm5=71(29) · arm0=69(31) · arm6/8=101(DONE) · **total=162** ✅
-- **CPU/内存自检**：load 28/224 ✅ · mem avail 770G ✅ · 无 harness 进程 >8000% CPU · 无 >50GB RSS
-- **5min 滑动窗口**：所有臂 0 成功请求（无臂在跑 = 预算暂停，非卡死）✅
-- **security 自检**：`mm_2x3_config.json` tracked 但 scan 无 key/token/secret · `.personal_key.env` gitignored ✅
-- **下一步**：① watcher ~16:00 自动启动 arm2（15 pending）；② arm2 完成后下轮唤醒启动 arm1(19)；③ 18:30 → `bash night_mode_switch.sh start`（6 项目级 + 1 个人 = 7 臂）；④ 09:30 → `stop`；⑤ 每 wake 查 5min 滑动窗口 + token 预算 + 确认 ≥1 臂活跃
-
-### wake731 本轮动作（15:16）
-
-- **预算实测**：86.82M（87%）· 前向模拟确认 16:01 → 77.0M < 80% ✅
-- **watcher 活跃确认**：PID 3812249 alive (etime 13h01m) · 脚本 `/tmp/start_arm2_when_budget_ok.sh` · 每 2min 检查 · 将在 ~16:01 自动启动 arm2
-- **gw_proxy status ✅**：8 ports UP (9100-9107)，全部 personal key 11_ / token upstream
-- **night_mode_switch.sh status ✅**：`.personal_key.env` + `mm_2x3_config.json` 均存在 · `start`/`stop`/`status` 就绪 · 18:30 执行 `start`
-- **arm2 pending 验证**：85 done / 52 non-empty / 15 pending（与 wake730 一致）
-- **CPU/内存自检**：load 28/224 ✅ · mem avail 774G ✅ · 无 harness 进程 >8000% CPU · 无 >50GB RSS · pretrain 正常（非本线）
-- **5min 滑动窗口**：所有臂 0 成功请求（无臂在跑 = 预算暂停，非卡死）✅
-- **429 检测**：无臂在跑 → 无新 429 · port 9100 历史 33266 429（旧 key 时代残留，不涉及当前）
-- **serial_arm_runner.sh 重复保护**：L79-84 `pgrep` guard → night mode `start` 不会重复启动正在跑的 arm2 ✅
-- **下一步**：① watcher 在 ~16:01 自动启动 arm2（15 pending）；② arm2 完成后 watcher 退出，下轮唤醒确认并启动 arm1(19 pending)；③ 18:30 → `bash night_mode_switch.sh start`（6 项目级 + 1 个人 = 7 臂）；④ 09:30 → `bash night_mode_switch.sh stop`；⑤ 每 wake 查 5min 滑动窗口 + token 预算 + 确认有 1 臂活跃
-
 ### 🔜 夜间 7 臂切换（18:30 自动执行）
 
 **脚本** `run/harness/night_mode_switch.sh`（已验证 status ✅）：
