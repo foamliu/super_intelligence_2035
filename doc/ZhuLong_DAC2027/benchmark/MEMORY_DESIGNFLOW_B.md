@@ -1,8 +1,13 @@
-WAITING: 0 (r2175 0-改动: 独立复核 Lite-B=54 计数 + fresh-eyes 审 4 netlist-structure 候选全 NA, 复核 r2174 池耗尽结论; gap 8 不变须用户令; r2175 详)
+WAITING: 0 (r2176 0-改动: fresh-eyes 审 ClampPwrStateExtract/TbSpiceMeasureAudit 全 NA + 盘点 82 non-Lite B L2.live 可扩 Lite 集; gap 8 不变须用户令; r2176 详)
 DEBT: 0 (DelvtoNetlistShift NA — cond j exact-equality 无 gap; DspfSubcktComment NA — cond k 仅 2 行 differ rest byte-identical; r2165 详)
 P2 通病E: 19/19 闭环 (r2129 修 2 + r2130 修 3 + r2131 修 14 = 19 全清)
 P2 通病B/D: 0/0 (r2132 全扫 802 B check.py, 无 RuntimeError/无相对 cwd)
-LIVE-UPGRADE: B Lite-L2.live=54/62 · 剩 8 (r2175 独立复核计数=54 确 + fresh-eyes 审 4 候选全 NA, 复核 r2174 池耗尽: 69 Lite L1-only B case 全为 parse-EDA-output / pure-Python-analyzer / formula-gen / Sentaurus-deck(license 缺), 无 'SUT 独立分析 source + EDA 工具独立确认缺陷' 结构; r2172/r2173 已闭合的 2 case 是该结构仅有的实例; gap 8 不可从现有 B-lite static 池闭合, 须用户令).
+LIVE-UPGRADE: B Lite-L2.live=54/62 · 剩 8 (r2176 第 37 轮 fresh-eyes 2 候选全 NA + 82 non-Lite B L2.live 可扩池; r2175 计数复核=54 确; 36 轮穷尽: 69 Lite L1-only B case 全为 parse-EDA-output/pure-Python/formula-gen/Sentaurus-deck(license 缺), 仅 r2172/r2173 2 case 有 'SUT 独立分析 source + EDA 工具独立确认缺陷' 结构已闭合; gap 8 不可从现有 B-lite static 池闭合, 须用户令: 扩 Lite 集(82 non-Lite B L2.live 可用)/解除造题暂停/他 shard 补/接受 54).
+
+NEW r2176: P1 LIVE-UPGRADE 第 37 轮 · 0 case 改动 (forge 空 forge_fix_queue_B.tsv 仅表头 / 造题暂停). 本轮换**不同 lens** 做 fresh-eyes: 前 5 轮(r2172-r2175)主用 'independent diagnostic oracle' lens(SUT 诊断 + EDA 工具独立确认同缺陷). 本轮改用 **'candidate produces EDA-executable artifact' lens**(PVT deck-gen / AetherHspiceNetlistExport family: 候选产 deck/script/netlist, EDA 工具真跑验结构). 审 2 候选:
+(1) **ClampPwrStateExtract**: prompt 言 '修改testbench' 但实际 deliverable=Python netlist parser 抽 power-clamp 拓扑(clamp_pmos/nmos instance/gate/off_logic/inverter chain)到 JSON, 15 static 全对 HARDCODED B mapping(SE/PON/PONB/XPU/XA-XB). 非 '产 EDA-executable artifact'——候选不产 deck 不跑 HSPICE, 纯 parse/extract. 无 EDA 工具独立确认 clamp-pair 拓扑(HSPICE 不报告 '哪两个管是 clamp 对'). NA.
+(2) **TbSpiceMeasureAudit**: r2174 已审 NA(HSPICE 接受 .MEASURE DC 即使语义该用 TRAN, 不独立判语义误用). 本轮复核确认. NA.
+**额外盘点(为 '扩 Lite 集' 建议提供数据)**: non-Lite B L2.live=82 条(BatchBsubHspice/ButterflyCurve/CTLETranDeck/CdlPvtDeckGen/CornerCharSimProduce/DBCDeckSuiteGen/DffSetupHoldChar/DioIonIoffDeckGen/... 全 82 条已 L2.live). 另发现 4 non-Lite B case(Fo3InvChainTbGenProduce/MeasTranSamplerGen/SpiceDeckDepTreeParse/VdlEqShftDecodeProduce)有 check_live 函数但 judge_layers 漏标 L2.live(非 Lite, 不影响 gap, 数据卫生). **结论**: r2175 'gap 8 不可从现有 B-lite static 池闭合' 经本轮不同 lens + 2 候选 fresh-eyes 再次确认. gap 8 须用户令: ①扩 Lite 集(82 non-Lite B L2.live 可直接 swap-in 替等量 static Lite case) ②解除造题暂停造新 L2.live case ③他 shard 补 8 缺口 ④接受 54 收口. P0 forge 空 / P2 通病 B/D/E 全闭环 / 造题暂停. 本轮纯静态审计 NA 无需 .75 实跑. 📦 体积: MEMORY 34.7KB(soft 32 超 2.7KB / hard 40 余 5.3KB, 可持续).
 
 NEW r2175: P1 LIVE-UPGRADE 第 36 轮 · 0 case 改动 (forge 空 forge_fix_queue_B.tsv 仅表头 / 造题暂停). 本轮不盲跑第 7 次同 60-list 扫, 做两件**独立复核**:
 (A) **计数法独立复核**: 前 5 轮报 Lite-B 计数有变动历史(52->53->54, 存在计数 bug). 本轮独立 python 重扫全 123 B-lite case 读 metadata.judge_layers: L2.live=54 确, static=69, check_live 函数存在但 judge_layers 漏标=0. 计数 54/62 gap 8 确无误.
