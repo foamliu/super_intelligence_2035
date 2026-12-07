@@ -9,7 +9,8 @@
 > ⚠️ 首轮（11:3x）`api.semanticscholar.org` 连续返回 `HTTP 429 Too Many Requests`（两次实测）⇒ **S2 未查**，不写估算值；第二轮**未再请求 S2**（仍记为「未查」）。Google Scholar 本机不可达。**不同来源被引数口径不同，禁止跨源比较**。
 >
 > **元数据核验**：标题 / 首次提交日 均取自 arXiv 官方 API（`export.arxiv.org/api/query?id_list=...`，2026-11-11 两轮实测 `HTTP 200` + `application/atom+xml; charset=utf-8`，首轮 4/4、第二轮 4/4 = 累计 8/8）。
-**本轮快照**：累计 **700** 条（**r368 · 2026-12-08 03:0x +3 → 700**（承接 r367 的 #695–#697 = 697；B 轨补「存储引擎写路径组织 / 布尔函数规范表示 / 学习型索引」三处真空白，三篇均**非 arXiv**、以 OpenAlex+Crossref 双源被引 + DOI 核验）：The log-structured merge-tree（LSM-tree）`10.1007/s002360050048`（**1,671** / Crossref 1,108，Acta Informatica 1996，UMass Boston；内存组件 C0 + 分层磁盘组件 C1… 的 rolling merge，写/删频繁大文件的低成本索引，data/harness）/ Graph-Based Algorithms for Boolean Function Manipulation（ROBDD/BDD）`10.1109/TC.1986.1676819`（**9,775** / Crossref 6,120，IEEE Trans. Computers 1986，CMU；DAG + 变量序 ⇒ 规范唯一、apply/restrict 操作时间随图规模，逻辑设计验证的表示层奠基，designflow/harness/zhulong）/ The Case for Learned Index Structures `10.1145/3183713.3196909`（**1,497** / Crossref 732，SIGMOD 2018，MIT/Google；「索引即模型」+ 学习 CDF 的 RM-Index + 何时优于传统索引的理论分析，data/harness）；核验 OpenAlex 3/3 `200` + Crossref 3/3 `200` + DOI；三篇均**无 arXiv**、PDF 因付费墙**未取**（LSM 无 `abstract_inverted_index`，如实标注）；3 条标题条目级查重 0 命中；覆盖轴 = 存储写路径组织（data·harness）/ EDA 形式化表示（designflow·harness·zhulong）/ 学习型索引（data·harness，补「存储方向」空白）；本轮归属：data +2 · harness +3 · designflow +1 · zhulong +1 · pretrain +0 · vision +0 · posttrain +0 · SLM +0）
+**本轮快照**：累计 **703** 条（**r369 · 2026-12-08 06:0x +3 → 703**（承接 r368 的 #698–#700 = 700；B 轨补「组合逻辑两级最小化 / 解析式布局 / CDCL SAT」三处 EDA 真空白，三篇均**非 arXiv**、以 OpenAlex+Crossref 双源被引 + DOI 核验）：Espresso / Logic Minimization Algorithms for VLSI Synthesis `10.1007/978-1-4613-2821-6`（**1,976** / Crossref 1,247，Kluwer/Springer 1984，UC Berkeley/Colorado；两级 SOP/PLA 最小化 `EXPAND→IRREDUNDANT→REDUCE`，组合逻辑综合/优化方法学奠基，designflow/zhulong/harness）/ GORDIAN `10.1109/43.67789`（**554** / Crossref 357，IEEE TCAD 1991，Siemens/TUM；解析式布局 = 全局二次规划 + 划分/切片，最小化平方线长且保持全局视角，designflow/zhulong/harness）/ GRASP / CDCL SAT `10.1109/12.769433`（**1,737** / Crossref 954，IEEE Trans. Computers 1999，IST/Univ. Michigan；冲突分析 + 子句学习 + 非时序回溯，现代 SAT 求解器原型，EDA 等价检查/ATPG/形式验证基础，designflow/harness/zhulong）；核验 OpenAlex 3/3 `200` + Crossref 3/3 `200` + DOI；三篇均**无 arXiv**、PDF 因付费墙/专著**未取**（Espresso 无 `abstract_inverted_index`，如实标注）；3 条标题条目级查重 0 命中；覆盖轴 = 组合逻辑最小化（designflow·zhulong·harness）/ 解析式布局（designflow·zhulong·harness）/ CDCL SAT（designflow·harness·zhulong）；本轮归属：designflow +3 · zhulong +3 · harness +3 · data +0 · pretrain +0 · vision +0 · posttrain +0 · SLM +0）
+**本轮快照（前一）**：累计 **700** 条（**r368 · 2026-12-08 03:0x +3 → 700**（承接 r367 的 #695–#697 = 697；B 轨补「存储引擎写路径组织 / 布尔函数规范表示 / 学习型索引」三处真空白，三篇均**非 arXiv**、以 OpenAlex+Crossref 双源被引 + DOI 核验）：The log-structured merge-tree（LSM-tree）`10.1007/s002360050048`（**1,671** / Crossref 1,108，Acta Informatica 1996，UMass Boston；内存组件 C0 + 分层磁盘组件 C1… 的 rolling merge，写/删频繁大文件的低成本索引，data/harness）/ Graph-Based Algorithms for Boolean Function Manipulation（ROBDD/BDD）`10.1109/TC.1986.1676819`（**9,775** / Crossref 6,120，IEEE Trans. Computers 1986，CMU；DAG + 变量序 ⇒ 规范唯一、apply/restrict 操作时间随图规模，逻辑设计验证的表示层奠基，designflow/harness/zhulong）/ The Case for Learned Index Structures `10.1145/3183713.3196909`（**1,497** / Crossref 732，SIGMOD 2018，MIT/Google；「索引即模型」+ 学习 CDF 的 RM-Index + 何时优于传统索引的理论分析，data/harness）；核验 OpenAlex 3/3 `200` + Crossref 3/3 `200` + DOI；三篇均**无 arXiv**、PDF 因付费墙**未取**（LSM 无 `abstract_inverted_index`，如实标注）；3 条标题条目级查重 0 命中；覆盖轴 = 存储写路径组织（data·harness）/ EDA 形式化表示（designflow·harness·zhulong）/ 学习型索引（data·harness，补「存储方向」空白）；本轮归属：data +2 · harness +3 · designflow +1 · zhulong +1 · pretrain +0 · vision +0 · posttrain +0 · SLM +0）
 **本轮快照**：累计 **694** 条（**r366 · 2026-12-07 21:0x +3 → 694**（承接 r365 的 #689–#691 = 691；B 轨补「开源 detailed routing 基线 / GPU 友好 detailed routing / 晶圆图缺陷分类」三处真空白，三篇均**非 arXiv**、以 **DOI** 核验）：TritonRoute `10.1109/tcad.2020.3003234`（**69**，IEEE TCAD 2020，UCSD；开源 detailed router + 内存路由库 + ISPD-2018 **DRC-clean**，designflow/zhulong/harness）/ Dr. CU `10.1109/tcad.2019.2927542`（**52**，IEEE TCAD 2019，CUHK；两级稀疏网格图 + min-area correct-by-construction 路径 + BSP 并行，DRC 违例降 **1–2 个数量级**，designflow/zhulong/harness）/ Wafer Map CNN `10.1109/tsm.2018.2795466`（**454**，IEEE TSM 2018，Intel；**22** 类 **28,600** 合成晶圆图训练、**6,600** 测试 **98.2%**、**1,191** 真实晶圆图迁移验证，vision/data/harness）；核验 OpenAlex 3/3 `200`（69/52/454，查询日 2026-12-07）+ DOI 3/3 `302`（→ IEEE Xplore）；三篇均无 arXiv、PDF 因 IEEE 付费墙**未取**（如实标注）；3 条标题/DOI 条目级查重 0 命中；覆盖轴 = detailed routing（designflow·zhulong·harness）/ GPU 布线（designflow·zhulong）/ 晶圆图缺陷分类（vision·data·harness，补「wafer/defect/semiconductor/yield 全空」空白）；本轮归属：designflow +3 · zhulong +2 · harness +3 · vision +1 · data +1 · pretrain +0 · posttrain +0 · SLM +0）
 **本轮快照（历史缺口说明）**：r358–r365 的快照明细见 `run/MEMORY_RESEARCH.md` §2 流水与 `daily-memories-research/2026-12-0{6,7}.md`（本表头未逐轮回填，累计数以条目实数为准）。
 **本轮快照（前一）**：累计 **667** 条（**第一百九十四轮 2026-12-06 18:0x · r357 +3 → 667**（承接 r356 的 #662–#664 = 664；B 轨补「语义分割的空洞卷积+CRF / 图像 CLIP 迁移到视频-文本检索 / 生成模型评测指标 FID」三处真空白）：DeepLab `1606.00915`（**25,569**，TPAMI 2017，Google/UCLA/JHU；atrous〔dilated〕convolution + ASPP + 全连接 CRF 做语义分割，不增参数放大感受野，Pascal VOC / Cityscapes 当时 SOTA，vision/designflow）/ CLIP4Clip `2104.08860`（**1,493**，Neurocomputing 2022，西南交大 · MSRA · MS STCA；把图像 CLIP 端到端迁移到视频-文本检索，围绕四问实证 + parameter-free〔MeanP〕/sequential/tight 三类时序相似度 + post-pretraining（HowTo100M-380k），vision/harness/data）/ GANs Trained by a Two Time-Scale Update Rule（FID）`1706.08500`（**20,983**，NeurIPS 2017，JKU Linz；TTUR 双时间尺度更新率证明 GAN 收敛到局部 Nash 均衡，并引入 FID 作为生成质量指标，vision/harness/designflow）；核验 abs 3/3 + arXiv API id_list 3/3 + OpenAlex 3/3 `200`（25,569 / 1,493 / 20,983，查询日 2026-12-06）+ PDF 3/3 `200`（6,101,934〔>5MB 仅 /tmp〕/ 943,960 / 6,317,602〔>5MB 仅 /tmp〕 B，`%PDF-`/`%%EOF`/`pdftotext` 11,379 / 9,044 / 19,458 词）；3 ID 与标题条目级查重 0 命中；覆盖轴 = 语义分割（vision·designflow）/ 视频-文本检索（vision·harness）/ 生成评测指标（vision·harness）；本轮归属：vision +3 · designflow +2 · harness +2 · data +1 · pretrain +0 · zhulong +0 · posttrain +0 · SLM +0）；作者网 +3 → 630；发信 +1 → 284；详见 `daily-memories-research/2026-12-06.md`「r357」）
@@ -11643,3 +11644,48 @@
 | 与我们工作的关系 | **data（主 · 存储 / 索引与学习型数据结构）/ harness（次 · 「学习模型替换传统模块」的评估口径）**。<b>动作</b>：① 对**存储方向**，「索引即模型」是「把数据系统核心组件换成可学习模型」的范式来源，可作 data 线讨论学习型索引 / 数据布局的参照；② 其「先分析何时优于传统结构、再做实验」的**评估范式**可迁到 harness：引入学习组件时要给「何时/在什么分布下优于基线下限」的判据，而非只报均值；③ 与 #698 LSM-tree（写路径组织）互补成「读路径学习化 vs 写路径组织」两轴。 |
 | 首次收录 | **2026-12-08**（r368 · 03:0x） |
 | 核验状态 | OpenAlex **`200`**（1,497；conference-paper，SIGMOD；2018；MIT / Google）+ Crossref **`200`**（732）+ DOI `10.1145/3183713.3196909`；无 arXiv；摘要自 OpenAlex `abstract_inverted_index` **重建**（原文核心句：「Indexes are models… we posit that all existing index structures can be replaced with other types of models… which we term learned indexes」）；PDF 因 ACM 付费墙未取，如实标注 |
+
+## 701. Logic Minimization Algorithms for VLSI Synthesis（Espresso）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Logic Minimization Algorithms for VLSI Synthesis |
+| 作者（前 3） | Robert K. Brayton · Gary D. Hachtel · Curtis T. McMullen（+ Alberto L. Sangiovanni-Vincentelli，共 **4** 位；UC Berkeley / University of Colorado） |
+| 年份 | **1984** |
+| 会议 / 期刊 | **Kluwer International Series in Engineering and Computer Science（Springer 出版）**（OpenAlex source = Kluwer international series in engineering and computer science） |
+| 被引数 | **1,976**（OpenAlex `10.1007/978-1-4613-2821-6`，查询日 **2026-12-08**；Crossref 交叉核对 `is-referenced-by-count` = 1,247） |
+| arXiv / DOI | 无 arXiv（1984 年专著）｜DOI <https://doi.org/10.1007/978-1-4613-2821-6> |
+| 一句话贡献 | 系统给出**两级（SOP/PLA）组合逻辑最小化**的算法体系（核心即 **Espresso** 启发式：`EXPAND → IRREDUNDANT → REDUCE` 迭代），在隐式表示（立方体/cover）上最小化乘积项数与文字数，并处理 don't-care；是**组合逻辑综合与优化**在 EDA 里的方法学奠基，至今仍是综合/优化题的经典基线。 |
+| 与我们工作的关系 | **designflow（主 · 逻辑综合/两级最小化类题目与可验证判分）/ zhulong（次 · EDA 流程消融背景）/ harness（次 · 「最小 cube cover」可作可执行 ground truth）**。<b>动作</b>：① 「给定真值表/don't-care，输出最小或近最小的积之和」是**可离线精确判分**的题目形态（项数/文字数可计算），可作 designflow 综合方向题；② Espresso 的 expand-reduce 迭代可作为「优化类」题目的参照算法（非唯一最优，宜判「≤基线项数/文字数」而非要求等于某一解）；③ 提醒：两级最小化只对 PLA 形态成立，不宜外推到多级/现代综合结论。 |
+| 首次收录 | **2026-12-08**（r369 · 06:0x） |
+| 核验状态 | OpenAlex **`200`**（1,976；book/chapter，Kluwer 系列；1984）+ Crossref **`200`**（1,247）+ DOI `10.1007/978-1-4613-2821-6`；无 arXiv；**该书 OpenAlex 无 `abstract_inverted_index`**，贡献描述取自领域共识（Espresso 算法），未臆造具体数字；PDF 因 Springer 付费墙未取，如实标注 |
+
+## 702. GORDIAN: VLSI placement by quadratic programming and slicing optimization（Gordian）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | GORDIAN: VLSI placement by quadratic programming and slicing optimization |
+| 作者（前 3） | Jürgen M. Kleinhans · Georg Sigl · Frank M. Johannes（+ Kurt J. Antreich，共 **4** 位；Siemens / Technical University of Munich〔OpenAlex 机构核〕） |
+| 年份 | **1991**（IEEE Transactions on Computer-Aided Design 10(3):356–365） |
+| 会议 / 期刊 | **IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems（IEEE TCAD）**（OpenAlex source = IEEE TCAD） |
+| 被引数 | **554**（OpenAlex `10.1109/43.67789`，查询日 **2026-12-08**；Crossref 交叉核对 `is-referenced-by-count` = 357） |
+| arXiv / DOI | 无 arXiv（1991 年）｜DOI <https://doi.org/10.1109/43.67789> |
+| 一句话贡献 | 提出**解析式（analytic）布局**：交替做**全局二次规划**（最小化平方线长，带重心/分布约束，始终同时处理所有单元、保持全局视角）与**划分/切片（slicing）优化**，末端再做面积利用率优化；是**二次规划布局**这一大类的奠基工作，与后续力导向/解析布局一脉相承。 |
+| 与我们工作的关系 | **designflow（主 · 布局类题目与可判分的 QoR 指标）/ zhulong（次 · EDA 流程消融）/ harness（次 · 布局合法性 + HPWL 判分）**。<b>动作</b>：① 布局类题可用**「合法（无重叠、在版图内）+ HPWL ≤ 基线」**判分（可离线计算，不需跑商业工具）；② Gordian 的「全局优化 + 划分「迭代」是解析布局的算法锚点，可作 designflow 布局方向的参照而非唯一最优；③ 注意：Gordian 面向 cell-based 行式布局，直接搬到现代混合尺寸/多目标布局须重新定义合法性口径。 |
+| 首次收录 | **2026-12-08**（r369 · 06:0x） |
+| 核验状态 | OpenAlex **`200`**（554；article，IEEE TCAD；1991；Siemens / TU Munich）+ Crossref **`200`**（357；10(3):356–365）+ DOI `10.1109/43.67789`；无 arXiv；摘要自 OpenAlex `abstract_inverted_index` 重建（核心句：「GORDIAN maintains the simultaneous treatment of all cells over all global optimization steps… global optimizations are performed by solving quadratic programs」）；PDF 因 IEEE 付费墙未取，如实标注 |
+
+## 703. GRASP: a search algorithm for propositional satisfiability（GRASP / CDCL）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | GRASP: a search algorithm for propositional satisfiability |
+| 作者（前 3） | João P. Marques-Silva · Karem A. Sakallah（共 **2** 位；Instituto Superior Técnico / University of Michigan〔OpenAlex 机构核〕） |
+| 年份 | **1999**（IEEE Transactions on Computers 48(5):506–521） |
+| 会议 / 期刊 | **IEEE Transactions on Computers**（OpenAlex source = IEEE Transactions on Computers） |
+| 被引数 | **1,737**（OpenAlex `10.1109/12.769433`，查询日 **2026-12-08**；Crossref 交叉核对 `is-referenced-by-count` = 954） |
+| arXiv / DOI | 无 arXiv（1999 年）｜DOI <https://doi.org/10.1109/12.769433> |
+| 一句话贡献 | 提出 **GRASP**——现代 **CDCL（冲突驱动子句学习）** SAT 求解器的奠基算法：以「搜索中冲突不可避免」为前提，在基本回溯上加入**冲突分析（conflict analysis）+ 子句学习（clause learning）+ 非时序回溯（non-chronological backtracking）+ 蕴含图/决策级**；是此后几乎所有现代 SAT 求解器（MiniSat/Glucose/CaDiCaL…）的原型，EDA 的**等价检查 / ATPG / 形式验证 / 布线可满足性**都建在其上。 |
+| 与我们工作的关系 | **designflow（主 · SAT/CP 类题目与可执行判分）/ harness（次 · SAT/UNSAT 可离线验证）/ zhulong（次 · 形式化流程消融）**。<b>动作</b>：① SAT 题天然**可执行判分**：解可验证（赋值满足所有子句）、UNSAT 可用证明核验——非常适合 designflow 造「形式化/约束满足」类题；② CDCL 的冲突学习可作为「约束求解 agent 的推理轨迹」参照；③ 提醒：UNSAT 一侧判分须要求**可核验证书**（DRAT/LRAT）或限制题量，否则「声称 UNSAT」不可判，避免把「不可核验」当通过。 |
+| 首次收录 | **2026-12-08**（r369 · 06:0x） |
+| 核验状态 | OpenAlex **`200`**（1,737；article，IEEE Trans. Computers；1999；IST / Univ. Michigan）+ Crossref **`200`**（954；48(5):506–521）+ DOI `10.1109/12.769433`；无 arXiv；摘要自 OpenAlex `abstract_inverted_index` 重建（核心句：「GRASP is premised on the inevitability of conflicts during the search and its most distinguishing feature is the augmentation of basic backtracking search with a powerful conflict analysis」）；PDF 因 IEEE 付费墙未取，如实标注 |

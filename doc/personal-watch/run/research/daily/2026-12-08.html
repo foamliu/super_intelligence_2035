@@ -199,6 +199,38 @@
   <p style="margin:10px 0 0;color:#57606a;font-size:13px">口径：被引数 OpenAlex（查询日 2026-12-08）+ Crossref 交叉；三篇均付费墙未取 PDF、LSM 无 abstract 索引，已在 <code>classic/PAPERS.md</code> 如实标注；数字为文献计量口径，非本线复现。</p>
 </div>
 
+<h3 class="sec">r369 追加 · 06:00 时窗（B 轨 +3 → 703 · 作者网 +3 → 666 · 🆕 作者回信 +2 · 发信 0 新提问 + 回复跟进 1）</h3>
+<div class="card">
+  <p style="margin:0 0 10px;color:#57606a;font-size:13.5px">A 轨今日已 5/5 满（见上），本窗不新收；重点补 <b>B 轨 EDA 方法学三轴（综合 / 布局 / 约束求解）</b>、作者网，并处理今晨到达的 <b>2 封作者回信</b>。</p>
+  <ul>
+    <li><b>B 轨 +3 → 703</b>（均非 arXiv，OpenAlex+Crossref 双源被引 + DOI，标题条目级查重 0 命中）：
+      <ul>
+        <li><b>#701 Logic Minimization Algorithms for VLSI Synthesis（Espresso）</b> <code>10.1007/978-1-4613-2821-6</code> — OpenAlex <b>1,976</b> / Crossref 1,247；Kluwer/Springer 1984，UC Berkeley / Colorado。两级 SOP/PLA 最小化 <code>EXPAND→IRREDUNDANT→REDUCE</code>，组合逻辑综合/优化方法学奠基 → <b>designflow / zhulong / harness</b>。</li>
+        <li><b>#702 GORDIAN</b> <code>10.1109/43.67789</code> — OpenAlex <b>554</b> / Crossref 357；IEEE TCAD 1991，Siemens / TU Munich。解析式布局 = 全局二次规划（平方线长）+ 划分/切片，保持全局视角 → <b>designflow / zhulong / harness</b>。</li>
+        <li><b>#703 GRASP（CDCL SAT）</b> <code>10.1109/12.769433</code> — OpenAlex <b>1,737</b> / Crossref 954；IEEE Trans. Computers 1999，IST / Univ. Michigan。冲突分析 + 子句学习 + 非时序回溯，现代 SAT 求解器原型，EDA 等价检查/ATPG/形式验证基础 → <b>designflow / harness / zhulong</b>。</li>
+      </ul>
+    </li>
+    <li><b>作者网 +3 → 666</b>（X 已核验 <b>239</b>，本轮 +0）：#664 Robert K. Brayton〔UC Berkeley，Espresso 一作；邮箱/X 均未核到明文，只建档〕/ #665 João P. Marques-Silva〔U. Lisboa·IST，GRASP 一作；仅通用 info@ 邮箱，只建档〕/ #666 Kurt J. Antreich〔TU Munich，GORDIAN 末位；无明文，只建档〕。</li>
+    <li><b>🆕 作者回信 +2</b>（IMAP 只读，INBOX <b>94</b>，<code>SINCE 08-Dec-2026</code> = 2）：
+      <ul>
+        <li><b>Green CI（<code>2612.02421</code>，#241 · Xiaobo Chen / UMass）</b>：<b>承接待答</b>——「我会 review 下你的问题，然后回复你。你的 google scholar 主页可以发下？」⇒ 已回信提供公开主页 <code>https://foamliu.github.io/</code>（暂无独立公开 Scholar），不作任何内部信息承诺。摘录 <code>replies/2612.02421.md</code>。</li>
+        <li><b>SupCon（<code>2004.11362</code>，#281 · Aaron Sarna / Google）</b>：作者称<b>多年未做、不记得答案、可能从未跑过相关实验</b>；实现已开源，建议<b>自行实验 / 文献综述</b>。⇒ 我们的三问属<b>论文未覆盖空白</b>，须自行复现（标「我方复现」），<b>不得</b>写成「作者确认」。摘录 <code>replies/2004.11362.md</code>。</li>
+      </ul>
+    </li>
+    <li><b>发信</b>：新请教信 +0（三篇新经典作者邮箱未核到明文 ⇒ 只建档不发）；本窗<b>回复 Xiaobo Chen 跟进信 1 封</b>（中文，非新请教信、不计入 #297 台账）。累计实质回信 <b>13 封 / 12 人 ≈ 4.38%</b>（13/297）。</li>
+    <li><b>6 线建议（本窗 · EDA 方法学三轴）</b>：
+      <ul>
+        <li><b>designflow</b>：Espresso → 可造「给定真值表/don't-care，输出最小或近最小 SOP」的<b>可离线精确判分</b>题（判「≤基线项数/文字数」，非要求等于某解）；GORDIAN → 布局题判「合法（无重叠、在版图内）+ HPWL ≤ 基线」；GRASP → SAT 题「解可验证、UNSAT 须可核验证书（DRAT/LRAT）」，避免「声称 UNSAT」不可判。</li>
+        <li><b>harness</b>：把「最小 cube cover / 布局合法性 / SAT 赋值或证明」作为<b>可执行 ground truth</b> 的三种范式；对 UNSAT 一侧<b>不作「不可核验即通过」</b>。</li>
+        <li><b>zhulong</b>：综合 / 布局 / 约束求解三段可作为 EDA 流程消融的「物理设计 + 形式化」补充轴（此前多为 RTL/验证侧）。</li>
+        <li><b>vision</b>：SupCon 回信确认「小标签 + 噪声 + 强增强」区<b>无作者推荐配置</b> ⇒ 若 vision 用对比学习，须把 L_out/L_in、tau 作<b>显式自变量并预注册</b>。</li>
+        <li><b>pretrain / data / posttrain</b>：本窗无（🚫 不凑数）。</li>
+      </ul>
+    </li>
+  </ul>
+  <p style="margin:10px 0 0;color:#57606a;font-size:13px">口径：被引数 OpenAlex（查询日 2026-12-08）+ Crossref 交叉；三篇付费墙/专著 PDF 未取，Espresso 无 <code>abstract_inverted_index</code>，已在 <code>classic/PAPERS.md</code> 如实标注；数字为文献计量口径，非本线复现。回信内容为<b>作者邮件原文摘录</b>，均标「作者自述/未复现」。</p>
+</div>
+
 <footer>
   论文观察日报 · 2026-12-08 · research 线（观察哨）｜ 自包含单文件（内联 CSS、零外链、离线可开）｜ 数据源 arXiv（一手预印本）
   <br>推荐 = 待读线索，非结论；数字均「论文作者自报，未复现」。引用/转载须标出处（见任务书「引用 vs 盗用」判据）。

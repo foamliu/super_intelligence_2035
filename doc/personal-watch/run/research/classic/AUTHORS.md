@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-08 06:0x · r369 · 06:00 时窗）**：作者 **666** 人（编号最大 **666**，本轮 **+3**：Robert K. Brayton〔UC Berkeley，Espresso〕/ João P. Marques-Silva〔U. Lisboa·IST，GRASP〕/ Kurt J. Antreich〔TU Munich，GORDIAN〕）· X 已核验 **239**（**+0**：三人均未读到可核验本人 X 外链，不猜）· 已发信 **297**（本轮 **+0 新请教信**；三篇新经典作者主页均未核到明文邮箱 ⇒ 只建档不发；另本窗**回复 Xiaobo Chen 跟进信 1 封**，非新请教信、不计入 #297 台账）· 实质回信 **13 封 / 12 位作者**（发出口径 13/297 ≈**4.38%**；IMAP 只读 INBOX **94**，`SINCE 08-Dec-2026` = **2**：`[93]` Xiaobo Chen〔Green CI，承接待答〕+ `[94]` Aaron Sarna〔SupCon，称未做相关实验〕⇒ **🆕 新实质回信 +2、0 新退信**，摘录 `replies/2612.02421.md` / `replies/2004.11362.md`）· 自动 1 · 退信 **23** · 无应答(>14d) 32 · 未到期 **228**（#241、#281 由「未到期」迁出）⇒ 实质13+自动1+退信23+无应答32+未到期228=**297** ✔
 > **当前计数（2026-12-08 03:0x · r368 · 03:00 时窗）**：作者 **663** 人（编号最大 **663**，本轮 **+3**：Tim Kraska〔MIT，Learned Index〕/ Randal E. Bryant〔CMU，BDD〕/ Ed H. Chi〔Google DeepMind，Learned Index 三作〕）· X 已核验 **239**（**+1**：`@edchi`〔`x.com/edchi` `200`，title=`Ed H. Chi (@edchi) / X`，bio=`Research VP @ GoogleDeepMind. ACM Fellow.`〕；`@TimKraska` 经核为**同名他人**〔13 followers · Pawcatuck, CT〕不采用；Bryant 未找到 ⇒ 不猜）· 已发信 **297**（本轮 **+0**：三篇新经典作者邮箱均未在主页核到明文 ⇒ 只建档不发；今日 **1/12**）· 实质回信 **11 封 / 10 位作者**（发出口径 11/297 ≈3.70%；IMAP 只读 INBOX **92**，`SINCE 05-Dec-2026` = **22** 均已知〔[82] Muennighoff + [87] Miyato + [91] Chengxi Li 已记 + 营销 / CI / 账单 / 退信〕⇒ **0 新实质回信、0 新退信**）· 自动 1 · 退信 **23** · 无应答(>14d) 32 · 未到期 **230** ⇒ 实质11+自动1+退信23+无应答32+未到期230=**297** ✔
 > **当前计数（2026-12-08 00:0x · r367 · 00:00 时窗）**：作者 **660** 人（编号最大 **660**，本轮 **+3**：Jyh-Shing Roger Jang〔NTU，WM-811K〕/ Jure Leskovec〔Stanford，node2vec〕/ Jürgen Schmidhuber〔IDSIA，LSTM〕）· X 已核验 **238**（**+2**：`@jure`〔`x.com/jure` `200`，title=`Jure Leskovec (@jure) / X`〕/ `@SchmidhuberAI`〔`x.com/SchmidhuberAI` `200`，title=`Jürgen Schmidhuber (@SchmidhuberAI) / X`〕；Jang 未读到可核验本人 X 外链，不猜）· 已发信 **297**（本轮 **+1**：#297 Jürgen Schmidhuber〔`juergen@idsia.ch`（主页明文，A 级），LSTM `#697`，德文问候 + 英文 **197 词**，`SENT OK 00:05:58`〕；今日 **1/12**）· 实质回信 **11 封 / 10 位作者**（发出口径 11/297 ≈3.70%；IMAP 只读 INBOX **92**，`SINCE 05-Dec-2026` = **22** 均已知〔[91] Chengxi Li 已记 + 营销 / CI / 账单 / 退信〕⇒ **0 新实质回信、0 新退信**）· 自动 1 · 退信 **23** · 无应答(>14d) 32 · 未到期 **230**（新增 #297 未到期 +1）⇒ 实质11+自动1+退信23+无应答32+未到期230=**297** ✔
 > **当前计数（2026-12-07 21:0x · r366 · 21:00 时窗）**：作者 **657** 人（编号最大 **657**，本轮 **+3**：Lutong Wang〔UCSD，TritonRoute〕/ Evangeline F. Y. Young〔CUHK，Dr. CU〕/ Takeshi Nakazawa〔Intel，Wafer Map CNN〕；Andrew B. Kahng 已有档 #554，不重复建档）· X 已核验 **236**（+0，三人均未读到可核验本人 X 外链，不猜）· 已发信 **296**（本轮 **+0**：A 5/5 满、今日 12/12 满 ⇒ 不新收 A、不发信）· 实质回信 **11 封 / 10 位作者**（发出口径 11/296 ≈3.72%；IMAP 只读 INBOX **96**，`SINCE 06-Dec-2026` = **11**；新增 [96] = ChatGPT 营销〔非回信/非退信〕⇒ **0 新实质回信、0 新退信**）· 自动 1 · 退信 **23** · 无应答(>14d) 32 · 未到期 **229** ⇒ 实质11+自动1+退信23+无应答32+未到期229=**296** ✔
@@ -9159,3 +9160,42 @@
 | X 账号 | **`@edchi`**（`x.com/edchi` GET `200`，`<title>` = `Ed H. Chi (@edchi) / X`，`og:description` = `Research VP @ GoogleDeepMind. ACM Fellow.` ⇒ 姓名 + 机构 + 头衔三重一致） |
 | 状态 | **待跟踪**（X 已核验，可跟踪言论；未发信） |
 | 备注 | 价值点：**学习型数据结构 / 人机交互 + ML 系统** → serves **data / harness**；Google DeepMind Research VP，**优先跟踪 X 言论**（voice_ready 候选）。 |
+
+### 664. Robert K. Brayton
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Robert K. Brayton（`语言=英文(判据=英文姓名族属 + 美国机构 UC Berkeley；无中文/日韩/欧洲母语信号)`） |
+| 机构 | **University of California, Berkeley（EECS；emeritus / 荣休）**（Espresso 一作；OpenAlex/Crossref 机构核） |
+| 代表论文 | **Logic Minimization Algorithms for VLSI Synthesis**（Espresso，`10.1007/978-1-4613-2821-6`，B 轨 #701，**一作**，Kluwer 1984，被引 OpenAlex 1,976 / Crossref 1,247）；长期贡献：逻辑综合、BDD（与 #699 Randal Bryant 同域）、ABC/ SIS 综合工具链 |
+| 邮箱 | 未找到明文（不猜；`people.eecs.berkeley.edu/~brayton/` GET `404`；`www2.eecs.berkeley.edu/Faculty/Homepages/brayton.html` GET `200` 但未读到 `mailto:` 明文） |
+| 主页 | <https://www2.eecs.berkeley.edu/Faculty/Homepages/brayton.html>（GET `200`） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪**（本轮只建档不发；邮箱未核） |
+| 备注 | 价值点：**组合逻辑综合 / 两级最小化 / BDD 综合工具链** → serves **designflow（综合/优化题与可执行判分）/ zhulong（EDA 流程消融）/ harness（最小 cube cover 作 ground truth）**；与 #699 Randal Bryant（BDD）、#554 Andrew Kahng 共同构成「EDA 方法学奠基」作者群。 |
+
+### 665. João P. Marques-Silva
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | João P. Marques-Silva（`语言=英文(判据=葡萄牙姓族属 + 葡萄牙/澳洲机构；欧洲语言不全文母语，落款用英文；如需母语仅加葡语问候一句)`） |
+| 机构 | **Universidade de Lisboa（IST / Instituto Superior Técnico）**（GRASP 一作；曾任 Monash University；OpenAlex/Crossref 机构核 = IST） |
+| 代表论文 | **GRASP: a search algorithm for propositional satisfiability**（`10.1109/12.769433`，B 轨 #703，**一作**，IEEE Trans. Computers 1999，被引 OpenAlex 1,737 / Crossref 954）；长期贡献：SAT / MaxSAT / CDCL / 约束求解与可解释性 |
+| 邮箱 | 未核（不猜；`ciencias.ulisboa.pt/en/perfil/jpms` GET `200` 但页面仅见通用 `info@ciencias.ulisboa.pt`，未读到本人明文邮箱；`di.fc.ul.pt/~jpms/` 404/200 变动） |
+| 主页 | <https://ciencias.ulisboa.pt/en/perfil/jpms>（GET `200`） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪**（本轮只建档不发；邮箱未核） |
+| 备注 | 价值点：**SAT/CDCL/约束求解** → serves **designflow（SAT/CP 类题与可验证判分）/ harness（SAT/UNSAT 可离线核验证书）/ zhulong（形式化流程消融）**；若后续发信，问题宜聚焦「UNSAT 侧可核验证书（DRAT/LRAT）作为 agent 判分门槛」。 |
+
+### 666. Kurt J. Antreich
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Kurt J. Antreich（`语言=英文(判据=德语姓名族属 + 德国机构 TU Munich；欧洲语言不全文母语，发信时仅加德文问候一句)`） |
+| 机构 | **Technical University of Munich（TU München；emeritus / 荣休）**（Gordian 资深/末位作者；OpenAlex/Crossref 机构核 = TUM） |
+| 代表论文 | **GORDIAN: VLSI placement by quadratic programming and slicing optimization**（`10.1109/43.67789`，B 轨 #702，末位作者 / 共 4 人，IEEE TCAD 1991，被引 OpenAlex 554 / Crossref 357）；长期贡献：VLSI 布局/布线、模拟电路设计自动化 |
+| 邮箱 | 未核（不猜；本轮未定位可读主页明文邮箱） |
+| 主页 | 未单独核（以 OpenAlex 机构 + 论文作者块为据） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪**（本轮只建档不发；荣休、邮箱未核） |
+| 备注 | 价值点：**解析式布局 / VLSI 物理设计** → serves **designflow（布局题与 QoR 判分）/ zhulong（EDA 流程消融）/ harness（布局合法性 + HPWL 判分）**；与 #665 Marques-Silva（SAT）、#664 Brayton（综合）互补成「综合 / 布局 / 约束求解」三轴 EDA 方法学作者群。 |
