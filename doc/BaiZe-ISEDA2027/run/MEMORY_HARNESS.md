@@ -2,42 +2,42 @@
 
 WAITING: 0
 
-## 🔴 9×100 run2 · 3 ARMS RUNNING (arm3/5/7 personal key) · 895/900 · 11 pending · all active · ETA ~1.5h · wake793 01:51
+## 🔴 9×100 run2 · 2 ARMS RUNNING (arm3/5 personal key) · 891/900 · 9 pending · all active · ETA ~1.5h · wake794 02:00
 
-### 9×100 run2 进度（01:51 · wake793 · file count + 5min sliding window）
+### 9×100 run2 进度（02:00 · wake794 · file count + 5min sliding window）
 
 | arm | done/100 | pending | 状态 | 5min reqs | last req |
 |:--|:--|:--|:--|:--|:--|
-| 0 | 101 | 0 | ✅ DONE | — | — |
-| 1 | 101 | 0 | ✅ DONE | — | — |
-| 2 | 101 | 0 | ✅ DONE | — | — |
-| 3 | 94 | 6 | 🟢 RUNNING sympy-12419 (9min in, timeout 30min) | 55✅ via port9101 | 01:51 |
-| 4 | 101 | 0 | ✅ DONE | — | — |
-| 5 | 97 | 3 | 🟢 RUNNING sympy-12489 (2min in) | 82✅ | 01:50 |
-| 6 | 101 | 0 | ✅ DONE | — | — |
-| 7 | 98 | 2 | 🟡 RUNNING sympy-13031 (26min in, ~4min to timeout) | 142✅ | 01:50 |
-| 8 | 101 | 0 | ✅ DONE | — | — |
+| 0 | 100 | 0 | ✅ DONE | — | — |
+| 1 | 100 | 0 | ✅ DONE | — | — |
+| 2 | 100 | 0 | ✅ DONE | — | — |
+| 3 | 94 | 6 | 🟢 RUNNING sympy-12419 (17min in, timeout 30min) | 60✅ via port9101 | 02:00 |
+| 4 | 100 | 0 | ✅ DONE | — | — |
+| 5 | 97 | 3 | 🟢 RUNNING sympy-12489 (12min in, editing permutations.py) | 0 API but workdir active | 01:56 |
+| 6 | 100 | 0 | ✅ DONE | — | — |
+| 7 | 100 | 0 | ✅ DONE (runner exited) | — | — |
+| 8 | 100 | 0 | ✅ DONE | — | — |
 
-- **total done=895 / pending=11**（6 arms DONE, 3 running）· sha256(ablation_set_100)=a88158d2…09c01ec
-- **5min 滑动窗口**（cutoff 01:46）：arm3=55✅(via port9101), arm5=82✅, arm7=142✅ → **全部活跃，无卡死**
+- **total done=891 / pending=9**（7 arms DONE, 2 running）· sha256(ablation_set_100)=a88158d2…09c01ec
+- **arm7 完成于 wake793~794 之间**（98→100，runner PID 2607042 已退出，sympy-13031 跑完未 timeout）
+- **5min 滑动窗口**（cutoff 01:55）：arm3=60✅(via port9101, last 5s ago), arm5=0 API reqs but workdir active（permutations.py 编辑+git checkpoint @01:56）→ **无卡死**
 - **arm3 usage log broke**（last 22:08:15）：traffic 记录在 arm1 usage log（port 9101）。token accounting eval 阶段补采
-- **429**：port 9101 有 429 retry（succeeding），不影响吞吐
-- **throughput**：wake792(01:46)→wake793(01:51) = 5min, arm5 96→97 = 1 completion → ~12 cases/h (3 arms, slow sympy cases)
-- **ETA**：arm3=6 pending is bottleneck · 6 / ~4 cases/h per arm ≈ 1.5h → ~03:20
-- **arm7 timeout imminent**：sympy-13031 running 1551s/1800s → ~4min to timeout → infra fail → retry
-- **CPU/内存**：load 23.29/224 ✅ · mem avail 837G ✅ · 无 >8000% 进程 · 满足硬判据
+- **429**：port 9101 无 429（personal key 独立额度池）
+- **throughput**：wake793(01:51)→wake794(02:00) = 9min, arm7 98→100 = 2 completions → ~13 cases/h
+- **ETA**：arm3=6 pending is bottleneck · 6 / ~4 cases/h per arm ≈ 1.5h → ~03:30
+- **CPU/内存**：load 22.48/224 ✅ · mem avail 879G ✅ · 无 >8000% 进程 · 满足硬判据
 - **retry 规则**：仅 infra 失败 retry；空 patch + rc=0 = 能力，不 retry
-- **token 预算**：personal key 已大幅超 100M 名义额度，但网关仍服务（429 retry OK），仅剩 11 cases 继续跑完
+- **token 预算**：personal key 独立额度池，仅 2 臂使用，无 429
 
-### wake793 本轮动作（01:51）
+### wake794 本轮动作（02:00）
 
-1. 5min 滑动窗口：arm3=55✅(port9101), arm5=82✅, arm7=142✅ → 全部活跃
-2. CPU/mem：load 23/224, avail 837G, 无失控 → 满足硬判据
-3. 进度：895/900, 11 pending (arm3=6, arm5=3, arm7=2)
-4. ETA：~1.5h（arm3 bottleneck 6 cases）
-5. arm7 sympy-13031 即将 timeout（1551s/1800s）→ timeout 后 infra retry 合规
+1. 5min 滑动窗口：arm3=60✅(port9101, 5s ago), arm5=0 API but workdir active（permutations.py + git checkpoint @01:56）→ 无卡死
+2. CPU/mem：load 22.48/224, avail 879G, 无 >8000% 进程 → 满足硬判据
+3. 进度：891/900, 9 pending (arm3=6, arm5=3)；arm7 完成（100/100, runner exited）
+4. ETA：~1.5h（arm3 bottleneck 6 cases, ~03:30）
+5. arm5 在编辑代码阶段（permutations.py 已修改），非卡死
 
-**下一步**：① 3 臂继续跑 11 pending；② arm7 timeout 后自动 retry；③ 全部完成 → eval → 出 run2 报告（含 token 使用量，对齐 12-06 用户令）
+**下一步**：① 2 臂继续跑 9 pending；② 全部完成 → eval → 出 run2 报告（含 token 使用量，对齐 12-06 用户令）
 
 ### 每轮唤醒必检
 
@@ -194,10 +194,10 @@ HTTP 429 time=93.5s               （5 次 retry 全失败后返回 429）
 - **金标清单 sha256**：`a88158d237824dfbd2fb780eabefe0fdc4c2a29862eb9fa38872b2a3e09c01ec`
 
 ```
-PHASE:        9×100 run2 · 4 arms RUNNING(arm3=86/arm4=98/arm5=86/arm7=89) · 859/900 · 41 pending · ETA~03:00
+PHASE:        9×100 run2 · 2 arms RUNNING(arm3=94/arm5=97) · 891/900 · 9 pending · ETA~03:30
 已完成:       9×100 run1全done+报告; 分母bug修复; 429排查; 金标100清单; run2 token采集; 12-07切key+双key分时段; night_mode_switch.sh
-当前动作:     23:44 wake778 — 4 arms on project key(9100/9101/9104/9105) · arm5=43reqs/5min✅ arm7=179reqs/5min✅ arm3/4=0(新case setup阶段3-4min) · project 238.9M/500M=47.8%✅ · personal 56.2M/100M=56.2%✅ · 0 429 · load24.79/224✅ · mem844G✅
-下一步:       4臂跑完41 pending→eval→run2报告(含token) · arm4(2 pending)最快完成
+当前动作:     02:00 wake794 — 7 arms DONE(0,1,2,4,6,7,8) · arm3=60reqs/5min✅(port9101) arm5=0API但workdir活跃(permutations.py编辑+git@01:56) · 0 429 · load22.48/224✅ · mem879G✅ · 无>8000%CPU
+下一步:       2臂跑完9 pending→eval→run2报告(含token)
 阻塞:         无
 ERROR_COUNT:  0
 ```
