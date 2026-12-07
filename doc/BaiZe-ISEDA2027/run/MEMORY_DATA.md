@@ -2,9 +2,9 @@
 
 WAITING: 1
 
-> ## ✅ D1+D2 数据准备全部完成 · 健康复验通过（R2180, Dec8 02:55）
+> ## ✅ D1+D2 数据准备全部完成 · 健康复验通过（R2181, Dec8 03:05）
 >
-> **本轮复验**（R2180, Dec8 02:55）：S2 训练在跑（pretrain_launcher PID 2011680-2011683 on .12, 8 GPU ~100% util, latest ckpt iter_0414000 saved 02:52）。D2 6/6 源 .done/.bin/.idx/.json 全部确认在盘（prolong 115G/wholebooks 69G/nextlong 17G/mixcontext 35G/synth_retrieval 2.4G/longalign 587M）。D1 8/8 源 .done/.bin 全 YES。D2 gen_blend --verify PASS(33 shard, weight_sum=1.000000, source_tokens=2.32T)。D1 gen_blend --verify PASS(212 shard, weight_sum=1.000000, source_tokens=4.31T)。无分词/regen/merge 进程。/nas_user 91T/23T free(81%), /nas_train 183T/25T free(89%)。两条 2026-12-07 用户令均已交付完毕，状态无变化。
+> **本轮复验**（R2181, Dec8 03:05）：S2 训练在跑（pretrain_launcher PID 2011680-2011684 on .12, 4×GPU ~135% CPU, torchrun 2-node .12+.29, latest ckpt iter_0414000 saved Dec8 02:52）。D2 6/6 源 .done/.bin/.idx/.json 全部确认在盘（prolong 115G/wholebooks 69G/nextlong 17G/mixcontext 35G/synth_retrieval 2.4G/longalign 587M，路径 `/nas_user/app.e0031982/datasets/baize-data/tokenized/d2_sources/`）。D1 8/8 源 .done 全 YES。D2 gen_blend --verify PASS(33 shard)。D1 gen_blend --verify PASS(212 shard)。无分词/regen/merge 进程。/nas_user 91T/23T free(81%), /nas_train 183T/25T free(89%)。两条 2026-12-07 用户令均已交付完毕，状态无变化。
 > **下一步**：无（D1+D2 数据准备全部完成）。等 S2 训练完成(ETA~2027-01-02)后启动 Decay。CLAMP shim v2(0% 重叠) 待用户批准部署。
 
 > ## ✅ D2 全部完成（2026-12-07）· 6/6 D2 源 DONE · prolong 8/8 chunks merged 30.83B tok · gen_blend --verify PASS · D1 8/8 DONE + gen_blend PASS
@@ -47,7 +47,7 @@ WAITING: 1
 ```
 PHASE:        ✅ D1+D2 数据准备全部完成 · 6/6 D2 源 DONE · 8/8 D1 源 DONE · gen_blend --verify PASS · DECAY_D1D2_PLAN.md 已回填 · 等 S2 完成(ETA~2027-01-02)后启动 Decay
 已完成:       D2 6/6 源分词 · prolong 8/8 chunks merged(30.83B tok) · c5/c6 .idx 从 .bin 重建 · D2 blend TSV(11源/prop=1.000) · D2 gen_blend --verify PASS(33 shard) · D1 8/8 DONE · D1 gen_blend --verify PASS(212 shard) · DECAY_D1D2_PLAN.md D2 token 数已回填(63.57B)
-当前动作:     R2180 Dec8 02:55：唤醒复验 — S2 训练在跑(pretrain_launcher PID 2011680-83, 8 GPU ~100%, latest ckpt iter_0414000)。D2 6/6 源 .done/.bin/.idx 全部确认在盘。D1 8 源 .done 全 YES。D2+D1 gen_blend --verify 均 PASS。/nas_user 23T free(81%), /nas_train 25T free(89%)。无分词进程。无新增变化。
+当前动作:     R2181 Dec8 03:05：唤醒复验 — S2 训练在跑(pretrain_launcher PID 2011680-84, latest ckpt iter_0414000 Dec8 02:52)。D2 6/6 源 .bin/.idx/.done 全部确认在盘。D1 8 源 .done 全 YES。D2+D1 gen_blend --verify 均 PASS。/nas_user 23T free(81%), /nas_train 25T free(89%)。无分词进程。无新增变化。
 下一步:       无（D1+D2 数据准备全部完成）。等 S2 训练完成(ETA~2027-01-02)后启动 Decay 训练。CLAMP shim v2(0% 重叠) 待用户批准部署；S1/S2 重叠已定稿 4.1850%。
 阻塞:         真外部阻塞：等 pretrain S2 训练完成(ETA~2027-01-02)才能启动 Decay，data 线无独立可推进任务
 ERROR_COUNT:  0
