@@ -49,6 +49,59 @@ ABLATION_IDS_FILE="$VF_DIR/ablation_set_100.txt"
 PROJECT_ARMS=(0 1 3 4 5 7)
 PERSONAL_ARM=2
 
+# Find next pending arm: fewest pending, not DONE (100/100), not already running.
+# Optional arg: exclude list (space-separated arm IDs to skip).
+find_next_pending_arm() {
+  local exclude="${1:-}"
+  python3 -c "
+import json, os, glob, subprocess
+ablation = set(l.strip() for l in open('$VF_DIR/ablation_set_100.txt') if l.strip())
+best_arm = -1
+best_pending = 999
+exclude = set('$exclude'.split())
+for arm in range(9):
+    if str(arm) in exclude:
+        continue
+    pred_dir = f'$VF_DIR/predictions_ablate_{arm}_run2'
+    done = set()
+    if os.path.isdir(pred_dir):
+        for pf in glob.glob(f'{pred_dir}/*.json'):
+            bn = os.path.basename(pf)
+            if bn.startswith('predictions_') and '__' not in bn:
+                continue
+            try:
+                d = json.load(open(pf))
+                items = d if isinstance(d, list) else [d]
+                for item in items:
+                    done.add(item.get('instance_id',''))
+            except: pass
+    pending = len(ablation - done)
+    if pending == 0:
+        continue
+    # Check if already running
+    r = subprocess.run(['pgrep', '-f', f'predictions_ablate_{arm}_run2'], capture_output=True)
+    if r.stdout.strip():
+        continue
+    if pending < best_pending:
+        best_pending = pending
+        best_arm = arm
+if best_arm >= 0:
+    print(best_arm)
+"
+}
+
+# Check if any arm is running on a specific gw_proxy port (via process env)
+is_arm_on_port() {
+  local port=$1
+  for pid in $(pgrep -f "predictions_ablate_.*_run2" 2>/dev/null); do
+    p=$(tr '\0' '\n' < /proc/$pid/environ 2>/dev/null | grep "^GW_PROXY_PORT=" | cut -d= -f2)
+    if [ "$p" = "$port" ]; then
+      return 0
+    fi
+  done
+  return 1
+}
+
 start_gw_proxy() {
   local port=$1 key=$2 upstream=$3 usage_log=$4
   fuser -k ${port}/tcp 2>/dev/null || true
@@ -104,7 +157,17 @@ start)
   done
 
   echo "Launching personal key arm (port 9106)..."
-  start_arm "$PERSONAL_ARM" 9106
+  if is_arm_on_port 9106; then
+    echo "  arm already running on 9106, keeping it"
+  else
+    NEXT_ARM=$(find_next_pending_arm)
+    if [ -n "$NEXT_ARM" ]; then
+      echo "  next pending arm=$NEXT_ARM -> port 9106"
+      start_arm "$NEXT_ARM" 9106
+    else
+      echo "  no pending arms left"
+    fi
+  fi
 
   echo "=== Night mode started $(date) ==="
   ;;
@@ -129,8 +192,18 @@ stop)
     echo "  gw_proxy:9106 already UP (personal key)"
   fi
 
-  echo "Launching personal key arm (port 9106, arm2 or next pending)..."
-  start_arm "$PERSONAL_ARM" 9106
+  echo "Launching personal key arm (port 9106, next pending)..."
+  if is_arm_on_port 9106; then
+    echo "  arm already running on 9106, keeping it"
+  else
+    NEXT_ARM=$(find_next_pending_arm)
+    if [ -n "$NEXT_ARM" ]; then
+      echo "  next pending arm=$NEXT_ARM -> port 9106"
+      start_arm "$NEXT_ARM" 9106
+    else
+      echo "  no pending arms left"
+    fi
+  fi
 
   echo "=== Day mode resumed $(date) ==="
   ;;
