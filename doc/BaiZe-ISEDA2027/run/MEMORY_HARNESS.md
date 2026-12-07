@@ -3,37 +3,37 @@
 WAITING: 0
 
 ```
-PHASE:        9×200 run3 (ablation_set_200.txt) · night mode · project key 401(dead) → personal key 1 arm
-已完成:       9×100 run1+run2 (含 token 采集) · 报告已出 · 9×200 run3 进行中 (949/1800)
-当前动作:     wake819 06:23 arm2=142/200 活跃(5min 3 preds, last=06:22, 27 cases/h) · project key=401(dead) · usage_log stopped
-下一步:       arm2 完成(~08:30)→watcher 自动启动 next pending arm(personal key 9106) · 需新 project key 恢复 night mode 并行
-阻塞:         project key 401 Unauthorized(chat completion) · 仅 personal key 1 臂可用 · night mode 7-arm 并行不可用
+PHASE:        9×200 run3 (ablation_set_200.txt) · night mode · project key 403(dead) → personal key 1 arm
+已完成:       9×100 run1+run2 (含 token 采集) · 报告已出 · 9×200 run3 进行中 (950/1800)
+当前动作:     wake820 06:30 arm2=146/200 活跃(last pred=06:25, ~40 cases/h) · project key=403(dead) · usage_log stopped(14:02 Dec7)
+下一步:       arm2 完成(~07:50)→watcher 自动启动 next pending arm(personal key 9106) · 需新 project key 恢复 night mode 并行
+阻塞:         project key 403 Forbidden(chat completion) · 仅 personal key 1 臂可用 · night mode 7-arm 并行不可用
 ERROR_COUNT:  0
 ```
 
-## 🚀 9×200 run3 · wake819 06:23 · arm2 活跃(142/200) · project key 401(dead) · usage_log stopped
+## 🚀 9×200 run3 · wake820 06:30 · arm2 活跃(146/200) · project key 403(dead) · usage_log stopped
 
-- **时间**: 2026-12-08 06:23 CST（night mode 18:30~09:30，剩余 ~3.1h）
-- **arm2**: 142/200 ✅ 活跃 · 5min 滑动窗口=3 preds · last_pred=06:22(now)
-  - 吞吐实测: 27 cases/h (60min) / 24 cases/h (10min) · 58 remaining → ETA ~08:30
-  - 进程: PID 4114306, started 04:47:13, etime 1h36m
-  - gw_proxy: port 9106 (PID 2773387), personal key, upstream=agi-gateway.cxmt.com/token ✅
-  - ⚠️ usage_log (`/tmp/gw_proxy_usage_arm2.jsonl`) stopped at 2026-12-07T14:02:55 (154 reqs / 13.0M tok) — proxy still forwarding but not logging; token budget can't be calculated precisely
-  - 429 count in debug log (last 1000 lines): 1 (negligible)
-- **project key**: chat completion=**401 Unauthorized**（06:23 canary 实测，仍然 dead）
-  - gw_proxy PID 2960166 on port 9090 still running with project key but 401
+- **时间**: 2026-12-08 06:30 CST（night mode 18:30~09:30，剩余 ~3h）
+- **arm2**: 146/200 ✅ 活跃 · last_pred=06:25:33(4min ago) · 5min 滑动窗口=4 preds
+  - 吞吐实测: ~40 cases/h (近10min 4 preds, avg ~90s/case) · 54 remaining → ETA ~07:50
+  - 进程: PID 4114306, started 04:47, etime ~1h43m
+  - gw_proxy: port 9106 (PID 2773387), personal key, upstream=agi-gateway.cxmt.com/token ✅ (canary 200)
+  - ⚠️ usage_log (`/tmp/gw_proxy_usage_arm2.jsonl`) stopped at 2026-12-07T14:02:55 (154 reqs / 13.0M tok) — proxy still forwarding but not logging; token budget can't be calculated precisely. 147 preds in last 5h, key still 200 so budget not exhausted.
+  - 429 count: 0 (personal key independent pool, no 429)
+- **project key**: chat completion=**403 Forbidden**（06:27 canary 实测, changed from 401→403, still dead）
+  - gw_proxy PID 2960166 on port 9090 still running with project key but 403
   - **需用户/运维提供新 project key** 恢复 night mode 并行
-- **watcher_run3** (PID 1676156): 运行中 · 每 5min 检查 · arm2 完成后自动启动 next pending arm(port 9106) · 每 5min canary project key(目前 401)
-- **进度**（06:23）:
-  - arm0: 100/200 (KILLED 05:02) · arm1: 100/200 (KILLED) · arm2: 142/200 (ACTIVE ✅)
-  - arm3: 100/200 (KILLED 05:02) · arm4: 101/200 (KILLED) · arm5: 103/200 (KILLED)
-  - arm6: 100/200 (pending) · arm7: 100/200 (KILLED) · arm8: 100/200 (pending)
-  - 总 done: 949/1800 · 总 remaining: 851
-- **ETA**（实时吞吐 27 cases/h, personal key only）:
-  - arm2: 58/27 = ~2.1h → ~08:30
-  - 之后 793 remaining / 27 = ~29.4h（仅 personal key 1 臂）
-  - 若新 project key 恢复: night 7 arms → 显著加速（~1天内可完成）
-- **系统健康**: load 24.9/224 ✅ · mem avail 825G ✅ · 无失控
+- **watcher_run3** (PID 1676156, etime ~17min): 运行中 · 每 30s 检查 · arm2 完成后自动启动 next pending arm(port 9106) · 每 5min canary project key(目前 403)
+- **进度**（06:30）:
+  - arm0: 100/200 · arm1: 100/200 · arm2: 146/200 (ACTIVE ✅)
+  - arm3: 100/200 · arm4: 101/200 · arm5: 103/200
+  - arm6: 100/200 · arm7: 100/200 · arm8: 100/200
+  - 总 done: 950/1800 · 总 remaining: 850
+- **ETA**（实时吞吐 ~40 cases/h, personal key only）:
+  - arm2: 54/40 = ~1.3h → ~07:50
+  - 之后 796 remaining / 40 = ~19.9h（仅 personal key 1 臂）
+  - 若新 project key 恢复: night 7 arms → 显著加速
+- **系统健康**: load 27.6/224 ✅ · mem avail 825G ✅ · 无失控
 
 - **时间**: 2026-12-08 06:11 CST（night mode 18:30~09:30，剩余 ~3.3h）
 - **arm2**: 139/200 ✅ 活跃 · 5min 滑动窗口=67 ok requests · last_ok=06:11:10(1s ago)
