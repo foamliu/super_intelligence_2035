@@ -27,7 +27,7 @@ WAITING: 0
 >
 > **pretrain 需做的**：① **不要改 s1.env 的 BLEND_CURSOR_OFFSETS_JSON**（pretrain 之前回退为 9src，已由 data 修复为 120shard）② 从 iter_0404000 resume（**唯一恢复点**，2026-12-06 夜间令更正：原 iter_350000 作废） ③ runtime canary：`[blend-hot-switch]` 日志应显示 100 行 per-shard offset（120 entries 中 100 shared 有非零 offset，20 new offset=0 跳过）/ step≤7.4s / 0 OOM / 0 NaN ④ canary 通过后 data 写 outbox READY 行
 
-> 🔧 **心跳 · 2026-12-07 (R2002, 08:31) — 训练健康运行中·iter 405540/700000(05:10起跑~3h21m)·1540步·step ~7.6s/iter·loss~1.47·0OOM/0NaN/0skip✅·GPU 16卡(.12+.29)100%util·blend-hot-switch cursor已加载✅·内存⚠️(.12 Anon=969GB MemAvail=789GB SwapFree=380MB / .29 Anon=961GB MemAvail=995GB SwapFree=2.8GB)·Anon增长率~50GB/h·MemAvail尚余789GB→OOM ETA~16h(线性外推)·.29 worker.log stale(02:26 crash,04:49 mtime)·next ckpt 406000 ETA~09:30·夜间令6项全✅·READY已写✅·corrected JSON(0wrapping)就绪待批✅·用户08:30已到岗·待决:①corrected JSON部署+重启(解决52 wrapping/4.85%overlap) ②内存持续增长监控 ③step 7.6s微超7.4s目标**
+> 🔧 **心跳 · 2026-12-07 (R2003, 08:40) — 训练运行中·iter 405600/700000(05:10起跑~3h30m)·1600步·step 7.6-8.6s/iter(最新2步8.58s/8.02s spike⚠️)·loss~1.47·0NaN/0OOM✅·GPU 16卡100%util·blend-hot-switch 824行cursor已加载✅·内存⚠️(.12 Anon=970GB MemAvail=750GB SwapFree=380MB·.29 Anon=966GB MemAvail=943GB SwapFree=2.8GB)·Anon增长~29GB/h·.12 swap近满(380MB)是主要OOM风险·ckpt=404000完好·next ckpt 406000 ETA~09:20·夜间令6项全✅·READY已写✅·corrected JSON(0wrapping)就绪待批✅·用户08:30已到岗·待决:①corrected JSON部署+重启(解决52 wrapping/4.85%overlap) ②.12 swap近满+step spike=内存压力加剧 ③step 7.7-8.6s超7.4s目标3-16%**
 
 > **⚠️ 步数更正（05:50, R1971）**：~~前轮 R1970 (05:40) 声称「canary 200/200 完成 (05:39:35)」系误报~~ **→ R1971 本身才是误报（§34 06:32 更正）**。R1971 将 master.log 的 "Step Time" 条目数（28）当作步数，但 master.log 每 10 iter 记一行 → 实际 280 步。R1970 的 "200/200 at 05:39:35" 实际正确。详见 nightly_summary §34。
 >
