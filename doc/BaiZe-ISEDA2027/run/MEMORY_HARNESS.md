@@ -2,45 +2,43 @@
 
 WAITING: 0
 
-## 🔴 9×100 run2 · 2 ARMS RUNNING (arm3/5 project key) · 892/900 · 8 remaining · arm3 ACTIVE · arm5 stalled(timeout~5min) · wake796 02:15
+## 🔴 9×100 run2 · 2 ARMS RUNNING (arm3/5) · 893/900 · 7 remaining · both ACTIVE · wake797 02:22
 
-### 9×100 run2 进度（02:15 · wake796 · file count + 5min sliding window）
+### 9×100 run2 进度（02:22 · wake797 · file count + 5min sliding window）
 
-| arm | done/100 | pending | 状态 | 5min reqs | last API call |
+| arm | files | pending | 状态 | 5min reqs | last API call |
 |:--|:--|:--|:--|:--|:--|
-| 0 | 100 | 0 | ✅ DONE | — | — |
-| 1 | 100 | 0 | ✅ DONE | — | — |
-| 2 | 100 | 0 | ✅ DONE | — | — |
-| 3 | 95 | 4 | 🟢 RUNNING sympy-12481 (82s in, timeout 30min) · 27 API calls in 5min · files modified 02:12:49 | ✅ 27 | 02:15:01 |
-| 4 | 100 | 0 | ✅ DONE | — | — |
-| 5 | 97 | 2 | 🟡 RUNNING sympy-12489 (25min in, timeout 30min, ~5min to timeout) · 0 API calls 22min · 0 file mods 24min · bun alive but idle (1.6% CPU) | ⚠️ 0 (STALLED) | 01:52:34 |
-| 6 | 100 | 0 | ✅ DONE | — | — |
-| 7 | 100 | 0 | ✅ DONE | — | — |
-| 8 | 100 | 0 | ✅ DONE | — | — |
+| 0 | 101 | 0 | ✅ DONE | — | — |
+| 1 | 101 | 0 | ✅ DONE | — | — |
+| 2 | 101 | 0 | ✅ DONE | — | — |
+| 3 | 95 | 5 | 🟢 RUNNING sympy-12481 (540s/1800s, editing test_perm.py) | ✅ 117 | 02:22:07 |
+| 4 | 101 | 0 | ✅ DONE | — | — |
+| 5 | 98 | 2 | 🟢 RUNNING sympy-13031 (145s/1800s, git checkout done, ramping up) | ✅ 19 | 02:22:09 |
+| 6 | 101 | 0 | ✅ DONE | — | — |
+| 7 | 101 | 0 | ✅ DONE | — | — |
+| 8 | 101 | 0 | ✅ DONE | — | — |
 
-- **total done=892 / remaining=8**（7 arms DONE, arm3=95+1running, arm5=97+1running）· sha256(ablation_set_100)=a88158d2…09c01ec
-- **arm3**：ACTIVE — 27 API calls in 5min, last 02:15:01, files modified 02:12:49, running sympy-12481 (just started 82s ago). 4 pending after current.
-- **arm5**：STALLED — 0 API calls in 22min, last 01:52:34, 0 file mods since 01:49:21, bun process alive (PID 3732096, 1.6% CPU) but idle. Will timeout in ~5min naturally → runner moves to next case. 2 pending after current.
-- **429**：none (off-hours, project key on ports 9101+9104)
-- **token budget**：project key 356M/500M = 71.2% in current 5h window (under 80% ✅)
-- **throughput**：wake795(02:08)→wake796(02:15) = 7min, 1 completion (arm3 finished sympy-12419 at 02:12:47)
-- **ETA**：8 cases remaining (arm3: 1 running + 4 pending, arm5: 1 running + 2 pending). At ~25-30 min/case, 2 arms parallel → ~2h → ~04:15
-- **CPU/内存**：load 23.78/224 ✅ · mem avail 836G ✅ · 无 >8000% 进程 (top harness = arm3 bun 7%) · 满足硬判据
+- **total done=893 / remaining=7**（7 arms DONE, arm3=95, arm5=98）· sha256(ablation_set_100)=a88158d2…09c01ec
+- **arm3**：ACTIVE — 117 API calls in 5min (via arm1 usage log), last 02:22:07, files modified (test_perm.py/test_perm2.py in last 5min). Running sympy-12481 (9min in, 21min left). 4 pending after current.
+- **arm5**：ACTIVE — 19 API calls in 5min (via arm5 usage log), last 02:22:09, just started sympy-13031 (2.4min in). Previous case sympy-12489 timed out → runner moved on (97→98). 1 pending after current.
+- **429**：none (off-hours)
+- **token budget**：352M/500M = 70.5% in current 5h window (21:30-02:22) ✅ under 80%
+- **ETA**：7 remaining (arm3: 1 running + 4 pending, arm5: 1 running + 1 pending). At ~15-30 min/case, 2 arms parallel → ~1-2h → ~03:30-04:30
+- **CPU/内存**：load 22.86/224 ✅ · mem avail 836G ✅ · 无 >8000% 进程 (top = opencode 16%, bun 9.1%) · 满足硬判据
 - **retry 规则**：仅 infra 失败 retry；空 patch + rc=0 = 能力，不 retry
-- **arm3 usage log**：traffic logged in arm1's usage file (port 9101 → arm1 log). token accounting eval 阶段补采
-- **token per arm**（from gw_proxy usage logs, last 5h）：arm0=57M · arm1(=arm3 traffic)=102M · arm3 own=15M(stale) · arm5=94M · arm6=15M · arm7=73M · arm2=0 · arm4=0 · arm8=0
+- **off-hours note**：02:22 = off-hours (18:30-09:30). User wants 7 arms but only 2 arms have remaining work (7 arms already DONE). Cannot start more arms — no pending cases for them.
 
-### wake796 本轮动作（02:15）
+### wake797 本轮动作（02:22）
 
-1. 5min 滑动窗口：arm3=✅ 27 reqs (last 02:15:01, active), arm5=⚠️ 0 reqs (stalled 22min, will timeout ~5min)
-2. CPU/mem：load 23.78/224, avail 836G, top harness CPU=arm3 bun 7%, 无 >8000% → 满足硬判据
-3. 进度：892/900 (+1 since wake795: arm3 completed sympy-12419 at 02:12:47)
-4. arm3: just started sympy-12481 (82s in), actively making API calls + editing files → ~28min left
-5. arm5: 25min into 30min timeout, stalled since 01:52 → will timeout in ~5min, runner moves to next case automatically
-6. 429: none (project key, off-hours)
-7. token budget: 356M/500M = 71.2% (under 80% ✅)
+1. 5min 滑动窗口：arm3=✅ 117 reqs (last 02:22:07), arm5=✅ 19 reqs (last 02:22:09, just started)
+2. CPU/mem：load 22.86/224, avail 836G, top harness CPU=opencode 16%/bun 9.1%, 无 >8000% → 满足硬判据
+3. 进度：893/900 (+1 since wake796: arm5 completed/timed-out sympy-12489 → 98)
+4. arm3: 9min into sympy-12481, actively editing files + API calls → ~21min left on this case
+5. arm5: 2.4min into sympy-13031, just started, ramping up API calls
+6. 429: none
+7. token budget: 352M/500M = 70.5% ✅
 
-**下一步**：① arm3/arm5 继续跑（arm5 将 timeout 后自动切下一 case）；② 全部 900 完成 → eval → 出 run2 报告（含 token 使用量，对齐 12-06 用户令）
+**下一步**：① arm3/arm5 继续跑 7 remaining cases；② 全部 900 完成 → eval → 出 run2 报告（含 token 使用量，对齐 12-06 用户令）
 
 ### 每轮唤醒必检
 
