@@ -1,15 +1,13 @@
 WAITING: 0
 
-> 🚀 wake#2203 2026-12-07 09:42 · **NFS 仍 jam·watcher 健在·无新可执行项**：
-> NFS 状态：`timeout 90 py310 -c "import torch"` → EXIT=124（real 1m30s·load avg=189·pretrain 双机16卡饱和·ETA≈12-25）。**infra 失败（铁律2）**。
-> watcher PID 1470245 健在（ppid=1·elapsed≈64min·MAX_WAIT=7天·最近 poll 09:39 仍 jam·下次 ~09:44）。
-> P4/P5 auto-launch 脚本就绪（p4_auto_launch.sh/p4_aug_auto_launch.sh/p5_auto_launch.sh）·watcher 检测 NFS 恢复后自动跑 P4→P4-aug→P5。
-> research 日报 12-07 已复核（2条 vision 相关·已入库待 P6）：
-> ① EviPilot(arXiv:2612.05163)·agentic VLM+持久Python工作区+可验证奖励RL→映射WaveView「看图+调工具」范式·待NFS恢复评估为P6候选；
-> ② Route-then-Refine(arXiv:2612.03260)·解耦routing与适配→多任务(波形/截图/表格)适配参考·先冻结backbone做routing再适配。
+> 🚀 wake#2204 2026-12-07 09:51 · **NFS 仍 jam·旧watcher已死·新watcher已自启·无新可执行项**：
+> NFS 状态：`timeout 30 python3 -c "import torch"` → EXIT=124（load avg=186·pretrain 双机16卡饱和·ETA≈12-25）。**infra 失败（铁律2）**。
+> 旧 watcher PID 1470245 已死；**新 watcher PID 1609834 健在**（ppid=1·`p4_nfs_watcher.sh`·09:47 启动·已尝试 P4 selective→NFS jam skip→P4-aug 正在 NFS 检查）。
+> P4/P5 auto-launch 脚本就绪·watcher 每 5min 轮询 NFS·恢复后自动跑 P4→P4-aug→P5。
 > 所有活跃令状态：① 方法论报告✅；② 三阶段 P0-P3✅全闭合；③ P4+P5 blocked by NFS·watcher自动触发。
 > **GPU6=free(0MiB)·GPU7=被非vision vllm占用(Qwen2.5-Coder-14B :8095·39259MiB·100%util)·:30001/30003 DOWN**。loop PID 2892011 健在。**WAITING: 0**。
 
+> 📦 wake#2203（2026-12-07 09:42·NFS jam heartbeat·旧watcher 1470245）已降级至 `daily-memories-vision/2026-12-07.md`。
 > 📦 wake#2201（2026-12-07 09:17·NFS jam heartbeat）已降级至 `daily-memories-vision/2026-12-07.md`。
 > 📦 wake#2199（2026-12-07 08:58·NFS jam polling·P4/P5就绪态全量复核）已降级至 `daily-memories-vision/2026-12-07.md`。
 > 📦 wake#2198（2026-12-07 08:50·NFS jam polling·脚本校验）已降级至 `daily-memories-vision/2026-12-07.md`。
@@ -35,7 +33,7 @@ WAITING: 0
 | PHASE | P4+P5 blocked by NFS jam · watcher 自动触发 P4→P5 (MAX_WAIT=7d) · 三阶段(P0-P3)全闭合 ✅ |
 | WAITING | 0 |
 | 已完成 | 三阶段(1+2+3-P0/P1/P2/P3)✅ · 方法论报告✅ · P0 SFT 71.94% p=9.67e-23✅ · P1 −8.61pp p=0.902 负✅ · P2 r=64 −8.56pp p=2.4e-05 负✅ · P3 tool −6.11pp p=0.034 负✅ · P5 +18.75pp p=0.0118✅ · WaveView p=0.008✅ · P5(code-aug)脚本+预注册✅ |
-| 当前动作 | NFS jam 阻塞 GPU 实验 · watcher PID 1470245 (MAX_WAIT=7d) 自动轮询 · P5 stats bug 已修 |
+| 当前动作 | NFS jam 阻塞 GPU 实验 · watcher PID 1609834 (ppid=1·09:47自启) 自动轮询 · P5 stats bug 已修 |
 | 下一步 | NFS 缓解 → watcher 自动跑 ① P4 selective eval → ② P4-aug SFT+eval → ③ P5 code-aug eval → 分析+更新报告 |
-| 阻塞 | NFS jam（load avg=171·pretrain 双机16卡饱和·ETA≈12-25）· 远期：pretrain ckpt ETA≈2026-12-25 |
-| 更新 | **2026-12-07 (wake#2203)**：NFS 仍 jam(torch>90s·load189)·watcher PID 1470245 健在(elapsed64min)·P4/P5 脚本就绪待 NFS 恢复自动触发·GPU6 free/GPU7 被占·无新可执行项。 |
+| 阻塞 | NFS jam（load avg=186·pretrain 双机16卡饱和·ETA≈12-25）· 远期：pretrain ckpt ETA≈2026-12-25 |
+| 更新 | **2026-12-07 (wake#2204)**：NFS 仍 jam(torch>30s·load186)·旧watcher 1470245 已死·新watcher 1609834 健在(已尝试P4→jam skip→P4-aug checking)·GPU6 free/GPU7 被占·无新可执行项。 |
