@@ -5,7 +5,8 @@
 
 WAITING: 0
 
-> 🟢 **wake1254（2026-12-07 13:46 · 3 eval RUNNING·全部正常推进·Qwen38 152/158·GLM 88/158·Mistral 90/158）**：**3 serve 全 UP**(base:8098/glm:8096/mistral:8095/sglang:8099,all from /tmp/vllm_local_venv);**B1 全 PASS**;**隧道:3333 OPEN / RAG:9003 UP / MCP:18888 OPEN / 沙盒:8664 OPEN**(全 infra OK)。**Qwen38 eval**(PID1514917,batchdir=2026_1207_090108)：**152/158 task dirs**(latest task 152 at 13:45,~3min/task,6 left),ETA ~18min。**GLM v2 eval**(PID1890196,batchdir=2026_1207_124159)：**88/158 task dirs**(latest 88 at 13:44,~3min/task),ETA ~3.5h。**Mistral v2 eval**(PID1890217,batchdir=2026_1207_124201)：**90/158 task dirs**(latest 90 at 13:45,~2-3min/task),ETA ~3h。**下轮动作**:①Qwen38 收口→评分→落盘 `baseline_qwen38_27b_survey_run1_*`②GLM/Mistral 继续监测③全部完成→更新 `reports/report_model_survey_zh.html`。
+> 🟢 **wake1255（2026-12-07 14:0x · SGLang 用户令接收+决策+脚本就绪 · 3 eval RUNNING 64-99%）**：🔴**2026-12-07 11:0x 用户令**：后续所有 survey serve 用 SGLang 而非 vLLM。**决策**：当前 GLM(vLLM:8096) eval 127/158(80%) + Mistral(vLLM:8095) eval 119/158(75%) + Qwen38(root SGLang:8099) eval 157/158(99%) 均在跑且 vLLM serve 稳定(B1 PASS,无 crash)⇒**不 kill 当前 eval**(kill 浪费 ~3h 算力且部分结果不可用)；**当前 vLLM 结果标注 serving_engine=vLLM caveat 保留**；**后续所有新 serve 一律 SGLang**。**SGLang 环境**=conda py310(`/nas_data/app.e0031982/miniforge3/envs/py310`,sglang 0.5.10.post1)；**SGLang serve 脚本**=`baize_posttrain_sglang_serve.sh`(已创建,语法 OK)；SGLang 支持 tool-call-parser:hermes/glm45/mistral/qwen3_coder 等(已验证 `function_call_parser.py` ToolCallParserEnum)。**下轮动作**:①Qwen38 收口→评分→落盘 ②GLM/Mistral 继续监测 ③eval 完成后若需 rerun 或新模型→用 `baize_posttrain_sglang_serve.sh` ④全部完成→更新 `reports/report_model_survey_zh.html`。
+> 📦 **wake1254（2026-12-07 13:46 · 3 eval RUNNING·全部正常推进·Qwen38 152/158·GLM 88/158·Mistral 90/158）**→ 被 wake1255 取代。要点：3 serve UP；Qwen38 152/158；GLM 88/158；Mistral 90/158。
 > 📦 **wake1253（2026-12-07 13:20 · 3 eval RUNNING·Qwen38 147/158·GLM 50/158·Mistral 66/158）**→ 被 wake1254 取代。要点：3 serve UP；Qwen38 147/158；GLM 50/158；Mistral 66/158；全部正常推进。
 > 📦 **wake1248（2026-12-07 12:44 · 3 eval RUNNING·Qwen38 114/158·GLM/Mistral v2 formatting）**→ 被 wake1249 取代。要点：3 serve UP；Qwen38 114/158；GLM/Mistral v2 formatting RUNNING(v1 crashed langchain)。
 > 📦 **wake1247（2026-12-07 12:2x · rsync DONE·3 serve UP from /tmp venv·3 eval RUNNING）**→ 被 wake1248 取代。要点：rsync venv→/tmp/vllm_local_venv(7122 files,~10G)COMPLETE;3 serve UP from local venv 无 NFS hang;Qwen38 eval 127/158;GLM/Mistral v1 crashed(langchain,错误python)。
@@ -61,6 +62,7 @@ WAITING: 0
 ## GPU 端口映射表（2026-12-07 wake1244 · **用户令 GPU 分配重排**）
 
 > 🔴 **2026-12-07 11:0x 用户令**：GPU5=GLM-4-9B :8096(重启,去trust-remote-code) / GPU7=Mistral-Small-24B :8095(新启)。覆盖旧 GPU 分配。
+> 🔴 **2026-12-07 11:0x SGLang 令**：后续所有 survey serve 用 SGLang（conda py310 env, sglang 0.5.10.post1）。当前 vLLM serve(GLM:8096/Mistral:8095) eval 64-80% 进行中→**不 kill**，结果标注 serving_engine=vLLM。新 serve 用 `baize_posttrain_sglang_serve.sh`。SGLang tool-call-parser 支持:hermes/glm45/mistral/qwen3_coder。
 > 🔴 **wake862（2026-11-27）**：ops 驱动升级 550.54.14→595.91.07（CUDA 13.2/nvcc 13.1）；存活 venv=`/nas_data/app.e0031982/venvs/vllm_serve`（vLLM 0.33.0+torch2.14+cu130+transformers5.20.2,Python3.13）。
 
 | GPU | 端口 | served-model-name | 用途 | VRAM | 状态 |
