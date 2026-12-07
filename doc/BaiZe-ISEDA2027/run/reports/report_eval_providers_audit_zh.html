@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>providers.json 审计报告 — 2026-12-07</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, "Microsoft YaHei", sans-serif; background: #f5f5f5; color: #333; line-height: 1.6; padding: 20px; }
+.container { max-width: 1200px; margin: 0 auto; background: #fff; border-radius: 8px; padding: 30px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+h1 { color: #1a1a2e; margin-bottom: 8px; font-size: 24px; }
+h2 { color: #1a1a2e; margin: 24px 0 12px; font-size: 20px; border-bottom: 2px solid #e0e0e0; padding-bottom: 6px; }
+h3 { color: #333; margin: 16px 0 8px; font-size: 16px; }
+.meta { color: #666; font-size: 13px; margin-bottom: 20px; }
+.summary-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 16px 0 24px; }
+.card { padding: 16px; border-radius: 6px; text-align: center; }
+.card-red { background: #fee; border: 1px solid #fcc; }
+.card-yellow { background: #fff9e6; border: 1px solid #ffe0a3; }
+.card-green { background: #e6ffe6; border: 1px solid #b3ffb3; }
+.card-blue { background: #e6f3ff; border: 1px solid #b3d9ff; }
+.card-num { font-size: 28px; font-weight: bold; }
+.card-label { font-size: 13px; color: #555; margin-top: 4px; }
+table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13px; }
+th { background: #1a1a2e; color: #fff; padding: 8px 10px; text-align: left; }
+td { padding: 6px 10px; border-bottom: 1px solid #e0e0e0; }
+tr:hover { background: #f9f9f9; }
+.status-void { color: #c00; font-weight: bold; }
+.status-fix { color: #c80; font-weight: bold; }
+.status-ok { color: #080; }
+.status-blocked { color: #c00; font-weight: bold; }
+.code { background: #f4f4f4; padding: 2px 6px; border-radius: 3px; font-family: monospace; font-size: 12px; }
+pre { background: #1a1a2e; color: #d4d4d4; padding: 12px; border-radius: 6px; overflow-x: auto; font-size: 12px; margin: 8px 0; }
+.note { background: #fffde6; border-left: 4px solid #ffe0a3; padding: 10px 14px; margin: 12px 0; font-size: 14px; }
+.alert { background: #fee; border-left: 4px solid #c00; padding: 10px 14px; margin: 12px 0; font-size: 14px; }
+.ok-box { background: #e6ffe6; border-left: 4px solid #080; padding: 10px 14px; margin: 12px 0; font-size: 14px; }
+ul { margin: 8px 0 8px 20px; }
+li { margin: 4px 0; }
+.evidence { font-size: 12px; color: #666; font-family: monospace; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>providers.json 审计报告</h1>
+<div class="meta">
+  报告日期: 2026-12-07 | 执行: posttrain agent | 用户令: 2026-12-07 14:0x + 14:3x<br>
+  范围: /home/app.e0031982/eda_code_eval/2026_* 全部 batch
+</div>
+
+<div class="alert">
+  <strong>BUG 概述</strong>：2026-12-07 batch <code>2026_1207_124159</code>（GLM-4-9B eval）和
+  <code>2026_1207_124201</code>（Mistral-24B eval）的 providers.json 写的是
+  <code>model=glm-5.2 / baseUrl=http://agi-gateway.cxmt.com/cloud/v1</code>（cloud API），
+  而非本地 serve <code>:8096</code>/<code>:8095</code>。cline worker 实际打的是 cloud glm-5.2，
+  不是 GLM-4-9B / Mistral-24B。
+</div>
+
+<div class="summary-cards">
+  <div class="card card-red"><div class="card-num">2</div><div class="card-label">VOID (cloud-not-local)<br>需重跑</div></div>
+  <div class="card card-yellow"><div class="card-num">2</div><div class="card-label">model 字段误写<br>结果有效</div></div>
+  <div class="card card-green"><div class="card-num">25</div><div class="card-label">正确 batch</div></div>
+  <div class="card card-blue"><div class="card-num">5</div><div class="card-label">无 providers.json<br>(非评测 batch)</div></div>
+</div>
+
+<h2>1. 全量 Batch 审计结果</h2>
+<table>
+<tr><th>Batch ID</th><th>providers.json model</th><th>providers.json baseUrl</th><th>期望模型</th><th>结论</th></tr>
+<tr><td>2026_1128_182112</td><td>—</td><td>—</td><td>—</td><td class="status-ok">无 providers.json（非评测 batch）</td></tr>
+<tr><td>2026_1128_183414</td><td>qwen3.5-2b-a5</td><td>http://127.0.0.1:8097/v1</td><td>Qwen3.5-2B A1</td><td class="status-ok">✅ 正确</td></tr>
+<tr><td>2026_1128_231033</td><td>qwen3.5-2b-a5</td><td>http://127.0.0.1:8097/v1</td><td>Qwen3.5-2B A1</td><td class="status-ok">✅ 正确</td></tr>
+<tr><td>2026_1128_232113</td><td>qwen3.5-2b-a5</td><td>http://127.0.0.1:8097/v1</td><td>Qwen3.5-2B A1</td><td class="status-ok">✅ 正确</td></tr>
+<tr><td>2026_1129_015034</td><td>qwen3.5-2b-a5</td><td>http://127.0.0.1:8097/v1</td><td>Qwen3.5-2B A1</td><td class="status-ok">✅ 正确</td></tr>
+<tr><td>2026_1129_040935</td><td>qwen3.5-2b-a5</td><td>http://127.0.0.1:8097/v1</td><td>Qwen3.5-2B A1</td><td class="status-ok">✅ 正确</td></tr>
+<tr><td>2026_1129_064112</td><td>qwen3.5-2b-a5</td><td>http://127.0.0.1:8097/v1</td><td>Qwen3.5-2B A1</td><td class="status-ok">✅ 正确</td></tr>
+<tr><td>2026_1129_091130</td><td>qwen3.5-2b-a5</td><td>http://127.0.0.1:8097/v1</td><td>Qwen3.5-2B A1</td><td class="status-ok">✅ 正确</td></tr>
+<tr><td>2026_1129_142943</td><td>minicpm5-2b</td><td>http://127.0.0.1:8098/v1</td><td>MiniCPM5-2B A0</td><td class="status-ok">✅ 正确</td></tr>
+<tr><td>2026_1130_090141</td><td>minicpm5-2b</td><td>http://127.0.0.1:8098/v1</td><td>MiniCPM5-2B A0</td><td class="status-ok">✅ 正确</td></tr>
+<tr><td>2026_1130_142837</td><td>minicpm5-2b</td><td>http://127.0.0.1:8098/v1</td><td>MiniCPM5-2B A0</td><td class="status-ok">✅ 正确</td></tr>
+<tr><td>2026_1130_160554</td><td>glm-5.2</td><td>http://127.0.0.1:8098/v1</td><td>MiniCPM5-2B A0</td><td class="status-fix">⚠️ model 字段误写（serve 正确）</td></tr>
+<tr><td>2026_1130_162332</td><td>—</td><td>—</td><td>—</td><td class="status-ok">无 providers.json</td></tr>
+<tr><td>2026_1130_162402</td><td>minicpm5-2b</td><td>http://127.0.0.1:8098/v1</td><td>MiniCPM5-2B A0</td><td class="status-ok">✅ 正确</td></tr>
+<tr><td>2026_1201_081703</td><td>glm-5.2</td><td>http://127.0.0.1:8098/v1</td><td>MiniCPM5-2B A0</td><td class="status-fix">⚠️ model 字段误写（serve 正确）</td></tr>
+<tr><td>2026_1201_100007</td><td>minicpm5-2b</td><td>http://127.0.0.1:8098/v1</td><td>MiniCPM5-2B A0</td><td class="status-ok">✅ 正确</td></tr>
+<tr><td>2026_1201_140923</td><td>minicpm5-2b</td><td>http://127.0.0.1:8098/v1</td><td>MiniCPM5-2B A0</td><td class="status-ok">✅ 正确</td></tr>
+<tr><td>2026_1201_143558</td><td>minicpm5-2b</td><td>http://127.0.0.1:8098/v1</td><td>MiniCPM5-2B A0</td><td class="status-ok">✅ 正确</td></tr>
+<tr><td>2026_1201_182233</td><td>minicpm5-2b</td><td>http://127.0.0.1:8098/v1</td><td>MiniCPM5-2B A0</td><td class="status-ok">✅ 正确</td></tr>
+<tr><td>2026_1201_202833</td><td>phi-4-mini</td><td>http://127.0.0.1:8095/v1</td><td>Phi-4-mini survey</td><td class="status-ok">✅ 正确</td></tr>
+<tr><td>2026_1201_202834</td><td>qwen3-4b</td><td>http://127.0.0.1:8096/v1</td><td>Qwen3-4B survey</td><td class="status-ok">✅ 正确</td></tr>
+<tr><td>2026_1202_034716</td><td>phi-4-mini</td><td>http://127.0.0.1:8095/v1</td><td>Phi-4-mini survey</td><td class="status-ok">✅ 正确</td></tr>
+<tr><td>2026_1202_035234</td><td>qwen3-4b</td><td>http://127.0.0.1:8096/v1</td><td>Qwen3-4B survey</td><td class="status-ok">✅ 正确</td></tr>
+<tr><td>2026_1203_100302</td><td>qwen3-4b</td><td>http://127.0.0.1:8096/v1</td><td>Qwen3-4B survey</td><td class="status-ok">✅ 正确</td></tr>
+<tr><td>2026_1203_101353</td><td>phi-4-mini</td><td>http://127.0.0.1:8095/v1</td><td>Phi-4-mini survey</td><td class="status-ok">✅ 正确</td></tr>
+<tr><td>2026_1204_110412</td><td>granite-4.1-3b</td><td>http://127.0.0.1:8097/v1</td><td>Granite survey</td><td class="status-ok">✅ 正确</td></tr>
+<tr><td>2026_1207_083253</td><td>glm-4-9b-chat</td><td>http://127.0.0.1:8096/v1</td><td>GLM-4-9B survey</td><td class="status-ok">✅ 正确（但 serve 未就绪，全 158 fail）</td></tr>
+<tr><td>2026_1207_090108</td><td>qwen3.8-27b</td><td>http://127.0.0.1:8099/v1</td><td>Qwen3.8-27B survey</td><td class="status-ok">✅ 正确</td></tr>
+<tr><td>2026_1207_092348</td><td>qwen2.5-coder-14b</td><td>http://127.0.0.1:8095/v1</td><td>Qwen2.5-Coder survey</td><td class="status-ok">✅ 正确</td></tr>
+<tr><td>2026_1207_092558</td><td>qwen2.5-coder-14b</td><td>http://127.0.0.1:8095/v1</td><td>Qwen2.5-Coder survey</td><td class="status-ok">✅ 正确</td></tr>
+<tr><td>2026_1207_100228</td><td>—</td><td>—</td><td>—</td><td class="status-ok">无 providers.json</td></tr>
+<tr><td>2026_1207_100722</td><td>glm-4-9b-chat</td><td>http://127.0.0.1:8096/v1</td><td>GLM-4-9B survey</td><td class="status-ok">✅ 正确（但 serve 未就绪，全 158 fail）</td></tr>
+<tr><td>2026_1207_123608</td><td>—</td><td>—</td><td>—</td><td class="status-ok">无 providers.json</td></tr>
+<tr><td>2026_1207_123618</td><td>—</td><td>—</td><td>—</td><td class="status-ok">无 providers.json</td></tr>
+<tr><td><strong>2026_1207_124159</strong></td><td><strong>glm-5.2</strong></td><td><strong>http://agi-gateway.cxmt.com/cloud/v1</strong></td><td>GLM-4-9B @ :8096</td><td class="status-void">⛔ CLOUD-NOT-LOCAL — 作废，需重跑</td></tr>
+<tr><td><strong>2026_1207_124201</strong></td><td><strong>glm-5.2</strong></td><td><strong>http://agi-gateway.cxmt.com/cloud/v1</strong></td><td>Mistral-24B @ :8095</td><td class="status-void">⛔ CLOUD-NOT-LOCAL — 作废，需重跑</td></tr>
+<tr><td>2026_1207_194046</td><td>—</td><td>—</td><td>—</td><td class="status-ok">无 providers.json</td></tr>
+</table>
+
+<h2>2. BUG 根因分析</h2>
+<div class="note">
+  <strong>根因</strong>：<code>/tmp/start_survey_evals.sh</code> 因 <code>langchain</code> 缺失失败后，手动重启 eval 时
+  <strong>未设 <code>CLINE_DATA_DIR</code></strong>（或设了但 <code>/tmp/cline_survey_glm</code> 里没 providers.json），
+  eval 框架从默认 <code>~/.cline/data/settings/providers.json</code>（= loop <code>llm_rotate.sh</code> 选中的 glm-5.2 cloud）
+  复制配置到各 worker data-dir。
+</div>
+<p>影响链路：</p>
+<pre>~/.cline/data/settings/providers.json (glm-5.2 @ cloud)
+  → eval 框架复制到 worker data-dir
+    → cline worker 打 cloud API 而非本地 serve
+      → GPU 5/7 的 serve 空跑无人调</pre>
+
+<h2>3. 修复措施</h2>
+
+<h3>3.1 Pre-flight Check（已实现）</h3>
+<p>在 <code>baize_posttrain_survey_eval.sh</code> 中已嵌入 pre-flight check（L60-86），包含 4 项检查：</p>
+<ul>
+  <li><strong>Check 1</strong>：baseUrl 必须是 localhost/127.0.0.1（非 cloud API）→ 否则 FATAL exit 4</li>
+  <li><strong>Check 2</strong>：providers.json model == serve /v1/models 返回的 id → 否则 FATAL exit 4</li>
+  <li><strong>Check 3</strong>：B1 身份四证 — curl /v1/models 获取 served id + root</li>
+  <li><strong>Check 4</strong>：独立 <code>baize_posttrain_eval_preflight_check.sh</code> 可复用（含 smoke test）</li>
+</ul>
+<p>文件路径：</p>
+<div class="evidence">
+  <code>baize_posttrain_survey_eval.sh</code> L60-86 (embedded pre-flight)<br>
+  <code>baize_posttrain_eval_preflight_check.sh</code> (standalone, 133 lines)
+</div>
+
+<h3>3.2 隔离 CLINE_DATA_DIR</h3>
+<p>每个 survey eval 使用独立的 <code>CLINE_DATA_DIR=/tmp/cline_survey_&lt;label&gt;</code>，内含：</p>
+<ul>
+  <li><code>settings/providers.json</code> — 指向本地 serve（model + baseUrl 精确匹配）</li>
+  <li><code>settings/cline_mcp_settings.json</code> — MCP 工具配置（:18888/sse）</li>
+</ul>
+<p>不触碰共享 <code>~/.cline/data/settings/providers.json</code>（A0 5-run 链使用）。</p>
+
+<h2>4. 作废 Batch 处理</h2>
+<table>
+<tr><th>Batch</th><th>期望模型</th><th>实际打到</th><th>处理</th></tr>
+<tr><td>2026_1207_124159</td><td>GLM-4-9B-Chat @ :8096</td><td>cloud glm-5.2</td><td class="status-void">作废，用 SGLang 重跑</td></tr>
+<tr><td>2026_1207_124201</td><td>Mistral-Small-24B @ :8095</td><td>cloud glm-5.2</td><td class="status-void">作废，用 SGLang 重跑</td></tr>
+</table>
+<p>另：batch <code>2026_1207_083253</code> 和 <code>2026_1207_100722</code> 的 providers.json 正确（glm-4-9b-chat @ :8096），但 serve 未就绪导致全 158 fail，也需重跑。</p>
+
+<h2>5. 元数据修正</h2>
+<table>
+<tr><th>Batch</th><th>providers.json model</th><th>实际 serve</th><th>结论</th></tr>
+<tr><td>2026_1130_160554</td><td>glm-5.2（误写）</td><td>MiniCPM5-2B @ :8098</td><td class="status-fix">结果有效，元数据已修正</td></tr>
+<tr><td>2026_1201_081703</td><td>glm-5.2（误写）</td><td>MiniCPM5-2B @ :8098</td><td class="status-fix">结果有效，元数据已修正</td></tr>
+</table>
+<p>vLLM 忽略 model 名字段，serve 的是实际加载的模型。修正记录落盘：</p>
+<div class="evidence"><code>/nas_data/app.e0031982/posttrain_5run_eval/providers_metadata_corrections.json</code></div>
+
+<h2>6. Qwen4-35B-A3B-FP8 评测状态</h2>
+<div class="alert">
+  <strong>状态：BLOCKED（infra 不兼容）</strong><br>
+  用户令（14:3x）要求用 SGLang serve Qwen4-35B-A3B-FP8 on GPU 4 (:8098)。实测结果：
+</div>
+<table>
+<tr><th>检查项</th><th>结果</th></tr>
+<tr><td>SGLang 版本</td><td>0.5.10.post1（conda py310 env）</td></tr>
+<tr><td>模型架构</td><td>Qwen4MoeForConditionalGeneration (model_type: qwen4_moe)</td></tr>
+<tr><td>SGLang 支持</td><td class="status-blocked">❌ 不支持 — 模型列表无 qwen4_moe（有 qwen3_moe 但无 qwen4）</td></tr>
+<tr><td>vLLM 支持</td><td class="status-blocked">❌ 不支持（此前 wake922-923 已 SKIP）</td></tr>
+<tr><td>Transformers 支持</td><td class="status-blocked">❌ "model type qwen4_moe but Transformers does not recognize this architecture"</td></tr>
+<tr><td>模型大小</td><td>57GB（FP8 量化，含未量化的 attn/shared_expert/vision 模块）</td></tr>
+<tr><td>单卡 A40 显存</td><td>46GB < 57GB → 单卡无法装下</td></tr>
+</table>
+<p>错误日志：</p>
+<pre>ValueError: The checkpoint you are trying to load has model type `qwen4_moe`
+but Transformers does not recognize this architecture.
+This could be because of an issue with the checkpoint, or because
+your version of Transformers is out of date.</pre>
+<div class="note">
+  <strong>结论</strong>：Qwen4-35B-A3B-FP8 在当前环境（SGLang 0.5.10.post1 / vLLM 0.33.0 / transformers 5.20.2）
+  下均不兼容。模型架构 <code>qwen4_moe</code> 太新，需要更新 transformers/sglang/vllm 版本。
+  按用户令「若 SGLang 报不兼容，记 infra 问题并报回，不要静默回退」执行。
+</div>
+
+<h2>7. 重跑计划</h2>
+<table>
+<tr><th>模型</th><th>Serve 引擎</th><th>GPU</th><th>端口</th><th>tool-parser</th><th>状态</th></tr>
+<tr><td>GLM-4-9B-Chat</td><td>SGLang 0.5.10.post1</td><td>GPU 5</td><td>:8096</td><td>glm</td><td>🔄 serve 启动中（NFS 冷加载）</td></tr>
+<tr><td>Mistral-Small-3.1-24B</td><td>SGLang 0.5.10.post1</td><td>GPU 7</td><td>:8095</td><td>mistral</td><td>🔄 serve 启动中（FP8 量化 + NFS 冷加载）</td></tr>
+</table>
+<p>serve 就绪后立即跑 eval（158 题, 8 workers, 1-run, pre-flight check 开启）。</p>
+
+<h2>8. 证据索引</h2>
+<table>
+<tr><th>产物</th><th>路径</th></tr>
+<tr><td>审计数据源</td><td><code>/home/app.e0031982/eda_code_eval/2026_*/cli_data/worker_*/data/settings/providers.json</code></td></tr>
+<tr><td>元数据修正记录</td><td><code>/nas_data/app.e0031982/posttrain_5run_eval/providers_metadata_corrections.json</code></td></tr>
+<tr><td>Pre-flight check 脚本</td><td><code>baize_posttrain_eval_preflight_check.sh</code></td></tr>
+<tr><td>Survey eval 脚本（含 pre-flight）</td><td><code>baize_posttrain_survey_eval.sh</code></td></tr>
+<tr><td>SGLang serve 脚本</td><td><code>baize_posttrain_sglang_serve.sh</code></td></tr>
+<tr><td>Qwen4-35B-A3B 错误日志</td><td><code>/tmp/sglang_survey_qwen4-35b-a3b_gpu4_8098.log</code></td></tr>
+<tr><td>GLM-4-9B serve 日志</td><td><code>/tmp/sglang_survey_glm-4-9b-chat_gpu5_8096.log</code></td></tr>
+<tr><td>Mistral-24B serve 日志</td><td><code>/tmp/sglang_survey_mistral-small-24b_gpu7_8095.log</code></td></tr>
+</table>
+
+</div>
+</body>
+</html>
