@@ -2,7 +2,7 @@
 
 WAITING: 0
 
-## 🔴 9×100 run2 · 1-arm 串行模式 · wake721 13:31
+## 🔴 9×100 run2 · 1-arm 串行模式 · wake722 13:38
 
 ### ✅ 用户令 2026-12-07 10:3x · 全部已执行 + retry 规则修复
 
@@ -13,17 +13,18 @@ WAITING: 0
 5. **retry 规则修复** ✅（wake721）：`is_predicted()` 改为跳过 ability-issue empty patches（rc=0 无 error 字段），只 retry infra 失败（rc≠0 / classification=infra）。**全 9 臂 279 个 empty patches 均为 bare（无 error 字段）= 能力问题，全部不再 retry**。arm6 已 kill（101/100，停止 retry 能力问题 empty patches）。
 6. **arm2 已启动**（PID=1524662 · 13:30:47 · pending=18 never-touched cases）
 
-### Token 预算（13:31 实测 · 5h rolling window · 个人 key）
+### Token 预算（13:38 实测 · 5h rolling window · 个人 key）
 
 | 项 | 值 |
 |:--|:--|
 | 预算 | 100M tok / 5h 滚动窗口（个人 key 独立额度池） |
-| 5h 已用 | **78.5M (78.5%)** / 902+ reqs · last=13:18:49 |
-| 窗口剩余 | 21.5M (21.5%) · 接近 80% 阈值，持续监控 |
-| arm6 累计 | 56.9M（已 kill，不再消耗）|
+| 5h 已用 | **79.0M (79.0%)** / 1342 reqs · last=13:38:19 |
+| 窗口剩余 | 21.0M (21.0%) · 接近 80% 阈值，但 arm6 旧条目（08:38-13:20）正逐步滑出窗口，预算将释放 |
+| arm6 累计 | 57.6M（已 kill，5h 窗口内逐步滑出，~18:20 完全清除）|
+| arm2 当前 | 5.1M（13:30 起，6 min）· 6 reqs/5min ✅ 活跃 |
 | 接近 80% 即停当前臂等窗口刷新 | 80M tok |
 
-### 9×100 run2 进度（13:31 · wake721 · 1-arm 串行 · arm2 活跃）
+### 9×100 run2 进度（13:38 · wake722 · 1-arm 串行 · arm2 活跃）
 
 > ✅ **pending 口径已修正**：pending = 仅从未触及的 case（100 - done_ids）。empty patches = 能力问题，不再 retry。
 
@@ -31,7 +32,7 @@ WAITING: 0
 |:--|:--|:--|:--|:--|:--|
 | 0 | 69 | 31 | 33 | 11:04:16 | ⏸ waiting |
 | 1 | 81 | 19 | 42 | 11:05:54 | ⏸ waiting |
-| **2** | **82** | **18** | **49** | **13:30:47** | ▶️ **ACTIVE**（PID=1524662 · 18 pending） |
+| **2** | **82** | **18** | **49** | **13:35:38** | ▶️ **ACTIVE**（PID=1524662 · 5min=6 success · 18 pending · 首 case astropy__astropy-14369 进行中） |
 | 3 | 77 | 23 | 43 | 11:06:06 | ⏸ waiting |
 | 4 | 80 | 20 | 45 | 11:06:50 | ⏸ waiting |
 | 5 | 71 | 29 | 36 | 11:06:18 | ⏸ waiting |
@@ -41,7 +42,7 @@ WAITING: 0
 
 - **total pending = 165 cases**（仅 never-touched，不含 empty-patch retries）
 - **429 = 0**（新 key 独立额度池）
-- **arm2 5min 滑动窗口**：刚启动，首 case 进行中（astropy__astropy-14369）
+- **arm2 5min 滑动窗口**：6 成功请求（last=13:35:38）✅ 活跃，首 case astropy__astropy-14369 进行中
 - **ETA（实时吞吐）**：165 cases / 539 cases/天 = **今晚下班窗口跑完**
   - 白天 13:31→18:30（~5h, 1 arm）：~27 cases → arm2(18) + arm1 部分(9)
   - 夜间 18:30→09:30（15h, 7 arms）：~485 capacity → 剩余 ~138 cases → **今晚完成**
@@ -50,7 +51,7 @@ WAITING: 0
 - **token 采集✅ 双源**：pred JSON[0].usage + gw_proxy per-arm usage log
 - ablation_set_100.txt sha256=a88158d2…09c01ec
 - **is_predicted() 修复**：`run_verified_full.py:327-355` — empty patch 无 error 字段 = ability issue → skip（不 retry）
-- **系统健康**：load 30.6/224✅ · mem avail 780G✅ · top harness CPU=5.2%(bun)✅ · pretrain torchrun RUNNING✅
+- **系统健康**：load 30.6/224✅ · mem avail 780G✅ · top harness CPU=2.1%(bun)✅ · pretrain torchrun RUNNING✅
 
 ### 🔜 18:30 夜间 7 臂切换计划（用户令 2026-12-07）
 
