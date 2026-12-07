@@ -20,6 +20,7 @@ WAITING: 0
 > **D2 gen_blend --verify: PASS**（2026-12-07 17:46 + R2043 复验，33 shard 全部解析通过，weight_sum=1.000000）
 > **本轮动作（R2043, 17:55）**：复验 D2 全部交付物 — ① 6/6 源 .bin/.idx/.json/.done 齐备（prolong 123.3GB/30.83B tok, wholebooks 73.8GB/18.44B tok）② D1 8/8 源 .done 齐备 ③ gen_blend --verify PASS（weight_sum=1.000000）④ 清理 TSV 过期注释（"分词中"→"DONE"）⑤ DECAY_D1D2_PLAN.md D2 token 数已回填
 > **R2044 复验（18:0x）**：① prolong .bin(123.3GB)/.idx/.json/.done 齐备 ✅ ② wholebooks .bin(73.8GB)/.idx/.json/.done 齐备 ✅ ③ gen_blend --verify PASS（33 shard, weight_sum=1.000000）④ DECAY_D1D2_PLAN.md D2=63.57B tok 已回填 ⑤ 提交 prolong 修复脚本（gen_idx_from_parquet.py / prolong_restart_tokenize.sh）
+> **R2045 复验（18:1x）**：① prolong_text_document .bin(123,323,235,748B)/.idx/.json/.done 齐备（ls 实测）② wholebooks_text_document .bin(73,764,208,348B)/.idx/.json/.done 齐备 ③ `gen_blend --verify` PASS（33 shard, weight_sum=1.000000, source_tokens=2.32T）④ pretrain 健康：step 7.60-8.15s / 16GPU 满载 / iter≈405.9k。D2 6/6 源全 DONE，无阻塞，等 D1 在 S2 完成(ETA~2026-12-25)后启动 Decay。
 > **上轮动作（R2042, 17:46）**：① 确认 c3 自然完成(.idx 正常) ② merge followup 自动 merge 8 chunks → prolong 30.83B tok ③ gen_blend --verify PASS ④ 更新 blend_d2_template.tsv token 数 ⑤ 更新 DECAY_D1D2_PLAN.md ⑥ 更新 MEMORY
 > **下一步**：D2 数据准备全部完成。等 D1 在 S2 完成(ETA~2026-12-25)后启动 Decay 训练。无阻塞。
 > **pretrain 影响**：8 GPU 满载运行中；分词期间 step time 7.77-8.13s（可控，<8.0s avg10 阈值）。
@@ -408,4 +409,4 @@ ERROR_COUNT:  0
 > 📦 R1541 心跳已归档 → `daily-memories-data/2026-12-03.md`
 > 📦 R1532 心跳已归档 → `daily-memories-data/2026-12-03.md`
 > 📦 R1528 心跳已归档 → `daily-memories-data/2026-12-03.md`
-> 📦 R1523 心跳�
+> 📦 R1523 心跳�
