@@ -2,41 +2,42 @@
 
 WAITING: 0
 
-## 🔴 9×100 run2 · 2 ARMS RUNNING (arm3/5) · 893/900 · 7 remaining · both ACTIVE · wake797 02:22
+## 🔴 9×100 run2 · 2 ARMS RUNNING (arm3/5) · 893/900 · 7 remaining · both ACTIVE · wake798 02:33
 
-### 9×100 run2 进度（02:22 · wake797 · file count + 5min sliding window）
+### 9×100 run2 进度（02:33 · wake798 · file count + 5min sliding window）
 
 | arm | files | pending | 状态 | 5min reqs | last API call |
 |:--|:--|:--|:--|:--|:--|
 | 0 | 101 | 0 | ✅ DONE | — | — |
 | 1 | 101 | 0 | ✅ DONE | — | — |
 | 2 | 101 | 0 | ✅ DONE | — | — |
-| 3 | 95 | 5 | 🟢 RUNNING sympy-12481 (540s/1800s, editing test_perm.py) | ✅ 117 | 02:22:07 |
+| 3 | 95 | 5 | 🟢 RUNNING sympy-12481 (~19min/1800s) | ✅ 15 | 02:32:28 |
 | 4 | 101 | 0 | ✅ DONE | — | — |
-| 5 | 98 | 2 | 🟢 RUNNING sympy-13031 (145s/1800s, git checkout done, ramping up) | ✅ 19 | 02:22:09 |
+| 5 | 98 | 2 | 🟢 RUNNING sympy-13031 (~13min/1800s) | ✅ 182 | 02:32:33 |
 | 6 | 101 | 0 | ✅ DONE | — | — |
 | 7 | 101 | 0 | ✅ DONE | — | — |
 | 8 | 101 | 0 | ✅ DONE | — | — |
 
 - **total done=893 / remaining=7**（7 arms DONE, arm3=95, arm5=98）· sha256(ablation_set_100)=a88158d2…09c01ec
-- **arm3**：ACTIVE — 117 API calls in 5min (via arm1 usage log), last 02:22:07, files modified (test_perm.py/test_perm2.py in last 5min). Running sympy-12481 (9min in, 21min left). 4 pending after current.
-- **arm5**：ACTIVE — 19 API calls in 5min (via arm5 usage log), last 02:22:09, just started sympy-13031 (2.4min in). Previous case sympy-12489 timed out → runner moved on (97→98). 1 pending after current.
-- **429**：none (off-hours)
-- **token budget**：352M/500M = 70.5% in current 5h window (21:30-02:22) ✅ under 80%
-- **ETA**：7 remaining (arm3: 1 running + 4 pending, arm5: 1 running + 1 pending). At ~15-30 min/case, 2 arms parallel → ~1-2h → ~03:30-04:30
-- **CPU/内存**：load 22.86/224 ✅ · mem avail 836G ✅ · 无 >8000% 进程 (top = opencode 16%, bun 9.1%) · 满足硬判据
+- **arm3**：ACTIVE — 15 API calls in 5min (port 9101→arm1.jsonl), last 02:32:28. Running sympy-12481 (~19min in, ~11min left). 4 pending after current. avg wall=18.3min/case → ETA ~84min.
+- **arm5**：ACTIVE — 182 API calls in 5min (port 9104→arm5.jsonl), last 02:32:33. Running sympy-13031 (~13min in, ~17min left). 1 pending after current. ETA ~47min.
+- **429**：none (off-hours, night mode)
+- **token budget**：project key 350.8M/500M = 70.2% (5h window 21:32-02:32) ✅ under 80% · personal key 5.9M/100M = 5.9% ✅
+- **ETA**：7 remaining (arm3: 1 running + 4 pending, arm5: 1 running + 1 pending). Parallel → max(84min, 47min) ≈ 1.4h → ~04:00
+- **CPU/内存**：load 24.34/224 ✅ · mem avail 836G ✅ · 无 >8000% 进程 · 满足硬判据
 - **retry 规则**：仅 infra 失败 retry；空 patch + rc=0 = 能力，不 retry
-- **off-hours note**：02:22 = off-hours (18:30-09:30). User wants 7 arms but only 2 arms have remaining work (7 arms already DONE). Cannot start more arms — no pending cases for them.
+- **off-hours note**：02:33 = off-hours (18:30-09:30). 7 arms have no pending work (DONE). Only arm3/5 have remaining cases.
 
-### wake797 本轮动作（02:22）
+### wake798 本轮动作（02:33）
 
-1. 5min 滑动窗口：arm3=✅ 117 reqs (last 02:22:07), arm5=✅ 19 reqs (last 02:22:09, just started)
-2. CPU/mem：load 22.86/224, avail 836G, top harness CPU=opencode 16%/bun 9.1%, 无 >8000% → 满足硬判据
-3. 进度：893/900 (+1 since wake796: arm5 completed/timed-out sympy-12489 → 98)
-4. arm3: 9min into sympy-12481, actively editing files + API calls → ~21min left on this case
-5. arm5: 2.4min into sympy-13031, just started, ramping up API calls
+1. 5min 滑动窗口：arm3=✅ 15 reqs (port 9101→arm1.jsonl, last 02:32:28), arm5=✅ 182 reqs (port 9104→arm5.jsonl, last 02:32:33)
+2. CPU/mem：load 24.34/224, avail 836G, 无 >8000% → 满足硬判据
+3. 进度：893/900 (unchanged since wake797: arm3/arm5 still on same cases)
+4. arm3: ~19min into sympy-12481, 15 API calls in 5min → ACTIVE, ~11min left on 30min timeout
+5. arm5: ~13min into sympy-13031, 182 API calls in 5min → very ACTIVE, ~17min left
 6. 429: none
-7. token budget: 352M/500M = 70.5% ✅
+7. token budget: project 350.8M/500M=70.2% ✅, personal 5.9M/100M=5.9% ✅
+8. gw_proxy port mapping verified: arm3→9101(project), arm5→9104(project); 9100-9105=project key, 9106-9108=personal key
 
 **下一步**：① arm3/arm5 继续跑 7 remaining cases；② 全部 900 完成 → eval → 出 run2 报告（含 token 使用量，对齐 12-06 用户令）
 
