@@ -1,1647 +1,584 @@
 {
-  "measurement_time": "2026-12-07 08:44",
-  "config": {
-    "sources": 9,
-    "shards": 120,
-    "cursor_json": "/nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/data/blendswitch/cursor_offsets_350k_120shard.json",
-    "cursor_json_deployed": true,
-    "tsv": "/nas_train/app.e0031982/code/baize-llm/configs/blend_s2_preblend.tsv",
-    "s2_switch_step": 350000,
-    "target_iter": 700000,
-    "gbs": 256,
-    "s2_total_samples": 89600000
-  },
+  "measurement_time": "2026-12-07 09:34",
+  "correction": "CORRECTED measurement \u2014 original 0.0000% was WRONG due to using shard_seq_count (156M) instead of ds_size (~8M, actual GPTDataset len) as wrap boundary. The shim applies (dsi + offset) % ds_size, not dsi + offset unchecked.",
   "methodology": {
-    "description": "Build S2 BlendedDataset indices via C++ build_blending_indices (byte-identical to dataloader) for full S2 training (89.6M samples). Apply per-shard cursor offsets (same as shim). Check wrapping: if dsi+offset >= shard_seq_count, the GPTDataset wraps around (modulo) and may re-read S1's consumed range. Count overlaps per-shard, per-source, per-category.",
-    "build_blending_indices": "C++ helper from megatron.core.datasets.helpers_cpp, same as dataloader",
-    "offset_application": "dsi[di==shard] += consumed_per_shard[shard] for shared shards (same as shim)",
-    "overlap_check": "wrapping: dsi_adjusted >= shard_seq_count \u2192 wrapped_pos = dsi_adjusted % shard_seq_count; overlap if wrapped_pos < offset",
-    "read_only": "Does not touch training. Only reads .npy caches and builds indices in memory."
+    "shim_behavior": "blend_hot_switch_bridge_compat.py line 88: dsi[mask] = (dsi[mask] + offset) % ds_size where ds_size = len(self.datasets[s]) = GPTDataset num_samples",
+    "ds_size_source": "Runtime log /tmp/baize_s1_baize2b_master.log [blend-hot-switch] lines (actual training values)",
+    "s2_read_range": "[89600000, 179200000) = second half of 179.2M BlendedDataset (consumed_samples includes S1 89.6M)",
+    "wrapping_check": "(dsi + offset) % ds_size < offset \u2192 wrapped into S1 consumed range",
+    "all_wrapping_in_s2": true,
+    "all_wrapping_in_s2_reason": "For all 52 wrapping shards, ds_size - offset >= samples/2, so wrapping threshold falls in second half = S2 read range"
   },
   "overall_results": {
     "s2_total_samples": 89600000,
-    "wrapping_samples": 0,
-    "overlap_samples": 0,
-    "overlap_rate_s2": 0.0,
-    "overlap_rate_s1": 0.0,
-    "build_time_sec": 18.246747732162476
+    "overlap_samples": 4344085,
+    "wrapping_shards": 52,
+    "overlap_rate_s2": 0.048483091517857145,
+    "overlap_rate_s1": 0.048483091517857145
+  },
+  "by_category": {
+    "web": {
+      "s2_samples": 35840016,
+      "overlap_samples": 1001405,
+      "overlap_rate": 0.027940975249564622
+    },
+    "code": {
+      "s2_samples": 20840959,
+      "overlap_samples": 26297,
+      "overlap_rate": 0.0012617941429662618
+    },
+    "math": {
+      "s2_samples": 7114240,
+      "overlap_samples": 3316383,
+      "overlap_rate": 0.4661612484256927
+    }
   },
   "per_source": {
     "en_v1_4": {
       "category": "web",
-      "is_shared": true,
-      "n_shards": 16,
-      "s2_samples": 31360000,
-      "wrapping_samples": 0,
-      "overlap_samples": 0,
-      "overlap_rate": 0.0,
-      "per_shard": [
-        {
-          "shard_idx": 0,
-          "shard_name": "en_v1_4_pb_s000",
-          "count": 1960000,
-          "max_raw_dsi": 1959999,
-          "max_adjusted_dsi": 5600000,
-          "offset": 3640001,
-          "shard_seq_count": 156559916,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": true
-        },
-        {
-          "shard_idx": 1,
-          "shard_name": "en_v1_4_pb_s001",
-          "count": 1960000,
-          "max_raw_dsi": 1959999,
-          "max_adjusted_dsi": 5600000,
-          "offset": 3640001,
-          "shard_seq_count": 159944792,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": true
-        },
-        {
-          "shard_idx": 2,
-          "shard_name": "en_v1_4_pb_s002",
-          "count": 1960000,
-          "max_raw_dsi": 1959999,
-          "max_adjusted_dsi": 5600000,
-          "offset": 3640001,
-          "shard_seq_count": 143597840,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": true
-        },
-        {
-          "shard_idx": 3,
-          "shard_name": "en_v1_4_pb_s003",
-          "count": 1960000,
-          "max_raw_dsi": 1959999,
-          "max_adjusted_dsi": 5600000,
-          "offset": 3640001,
-          "shard_seq_count": 147863052,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": true
-        },
-        {
-          "shard_idx": 4,
-          "shard_name": "en_v1_4_pb_s004",
-          "count": 1960000,
-          "max_raw_dsi": 1959999,
-          "max_adjusted_dsi": 5600000,
-          "offset": 3640001,
-          "shard_seq_count": 165375753,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": true
-        },
-        {
-          "shard_idx": 5,
-          "shard_name": "en_v1_4_pb_s005",
-          "count": 1960000,
-          "max_raw_dsi": 1959999,
-          "max_adjusted_dsi": 5600000,
-          "offset": 3640001,
-          "shard_seq_count": 154245177,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": true
-        },
-        {
-          "shard_idx": 6,
-          "shard_name": "en_v1_4_pb_s006",
-          "count": 1960000,
-          "max_raw_dsi": 1959999,
-          "max_adjusted_dsi": 5600000,
-          "offset": 3640001,
-          "shard_seq_count": 151369829,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": true
-        },
-        {
-          "shard_idx": 7,
-          "shard_name": "en_v1_4_pb_s007",
-          "count": 1960000,
-          "max_raw_dsi": 1959999,
-          "max_adjusted_dsi": 5600000,
-          "offset": 3640001,
-          "shard_seq_count": 152289100,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": true
-        },
-        {
-          "shard_idx": 8,
-          "shard_name": "en_v1_4_pb_s008",
-          "count": 1960000,
-          "max_raw_dsi": 1959999,
-          "max_adjusted_dsi": 5600000,
-          "offset": 3640001,
-          "shard_seq_count": 162674670,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": true
-        },
-        {
-          "shard_idx": 9,
-          "shard_name": "en_v1_4_pb_s009",
-          "count": 1960000,
-          "max_raw_dsi": 1959999,
-          "max_adjusted_dsi": 5600000,
-          "offset": 3640001,
-          "shard_seq_count": 162548436,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": true
-        },
-        {
-          "shard_idx": 10,
-          "shard_name": "en_v1_4_pb_s010",
-          "count": 1960000,
-          "max_raw_dsi": 1959999,
-          "max_adjusted_dsi": 5600000,
-          "offset": 3640001,
-          "shard_seq_count": 169720189,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": true
-        },
-        {
-          "shard_idx": 11,
-          "shard_name": "en_v1_4_pb_s011",
-          "count": 1960000,
-          "max_raw_dsi": 1959999,
-          "max_adjusted_dsi": 5600000,
-          "offset": 3640001,
-          "shard_seq_count": 172403691,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": true
-        },
-        {
-          "shard_idx": 12,
-          "shard_name": "en_v1_4_pb_s012",
-          "count": 1960000,
-          "max_raw_dsi": 1959999,
-          "max_adjusted_dsi": 5600000,
-          "offset": 3640001,
-          "shard_seq_count": 180227158,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": true
-        },
-        {
-          "shard_idx": 13,
-          "shard_name": "en_v1_4_pb_s013",
-          "count": 1960000,
-          "max_raw_dsi": 1959999,
-          "max_adjusted_dsi": 5600000,
-          "offset": 3640001,
-          "shard_seq_count": 170739654,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": true
-        },
-        {
-          "shard_idx": 14,
-          "shard_name": "en_v1_4_pb_s014",
-          "count": 1960000,
-          "max_raw_dsi": 1959999,
-          "max_adjusted_dsi": 5600000,
-          "offset": 3640001,
-          "shard_seq_count": 141637452,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": true
-        },
-        {
-          "shard_idx": 15,
-          "shard_name": "en_v1_4_pb_s015",
-          "count": 1960000,
-          "max_raw_dsi": 1959999,
-          "max_adjusted_dsi": 5600000,
-          "offset": 3640001,
-          "shard_seq_count": 146854844,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": true
-        }
-      ]
+      "total_s2_samples": 31360016,
+      "total_s2_wrap": 24225,
+      "n_shards": 16
     },
     "ufw_l1_en_hq": {
       "category": "web",
-      "is_shared": true,
-      "n_shards": 16,
-      "s2_samples": 2688000,
-      "wrapping_samples": 0,
-      "overlap_samples": 0,
-      "overlap_rate": 0.0,
-      "per_shard": [
-        {
-          "shard_idx": 16,
-          "shard_name": "ufw_l1_en_hq_pb_s000",
-          "count": 168000,
-          "max_raw_dsi": 167999,
-          "max_adjusted_dsi": 448000,
-          "offset": 280001,
-          "shard_seq_count": 9279988,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": true
-        },
-        {
-          "shard_idx": 17,
-          "shard_name": "ufw_l1_en_hq_pb_s001",
-          "count": 168000,
-          "max_raw_dsi": 167999,
-          "max_adjusted_dsi": 448000,
-          "offset": 280001,
-          "shard_seq_count": 9276578,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": true
-        },
-        {
-          "shard_idx": 18,
-          "shard_name": "ufw_l1_en_hq_pb_s002",
-          "count": 168000,
-          "max_raw_dsi": 167999,
-          "max_adjusted_dsi": 448000,
-          "offset": 280001,
-          "shard_seq_count": 9270781,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": true
-        },
-        {
-          "shard_idx": 19,
-          "shard_name": "ufw_l1_en_hq_pb_s003",
-          "count": 168000,
-          "max_raw_dsi": 167999,
-          "max_adjusted_dsi": 448000,
-          "offset": 280001,
-          "shard_seq_count": 9273240,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": true
-        },
-        {
-          "shard_idx": 20,
-          "shard_name": "ufw_l1_en_hq_pb_s004",
-          "count": 168000,
-          "max_raw_dsi": 167999,
-          "max_adjusted_dsi": 448000,
-          "offset": 280001,
-          "shard_seq_count": 9271967,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": true
-        },
-        {
-          "shard_idx": 21,
-          "shard_name": "ufw_l1_en_hq_pb_s005",
-          "count": 168000,
-          "max_raw_dsi": 167999,
-          "max_adjusted_dsi": 448000,
-          "offset": 280001,
-          "shard_seq_count": 9276711,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": true
-        },
-        {
-          "shard_idx": 22,
-          "shard_name": "ufw_l1_en_hq_pb_s006",
-          "count": 168000,
-          "max_raw_dsi": 167999,
-          "max_adjusted_dsi": 448000,
-          "offset": 280001,
-          "shard_seq_count": 9276829,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": true
-        },
-        {
-          "shard_idx": 23,
-          "shard_name": "ufw_l1_en_hq_pb_s007",
-          "count": 168000,
-          "max_raw_dsi": 167999,
-          "max_adjusted_dsi": 448000,
-          "offset": 280001,
-          "shard_seq_count": 9273629,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": true
-        },
-        {
-          "shard_idx": 24,
-          "shard_name": "ufw_l1_en_hq_pb_s008",
-          "count": 168000,
-          "max_raw_dsi": 167999,
-          "max_adjusted_dsi": 448000,
-          "offset": 280001,
-          "shard_seq_count": 9276471,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": true
-        },
-        {
-          "shard_idx": 25,
-          "shard_name": "ufw_l1_en_hq_pb_s009",
-          "count": 168000,
-          "max_raw_dsi": 167999,
-          "max_adjusted_dsi": 448000,
-          "offset": 280001,
-          "shard_seq_count": 9268408,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": true
-        },
-        {
-          "shard_idx": 26,
-          "shard_name": "ufw_l1_en_hq_pb_s010",
-          "count": 168000,
-          "max_raw_dsi": 167999,
-          "max_adjusted_dsi": 448000,
-          "offset": 280001,
-          "shard_seq_count": 9272514,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": true
-        },
-        {
-          "shard_idx": 27,
-          "shard_name": "ufw_l1_en_hq_pb_s011",
-          "count": 168000,
-          "max_raw_dsi": 167999,
-          "max_adjusted_dsi": 448000,
-          "offset": 280001,
-          "shard_seq_count": 9274783,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": true
-        },
-        {
-          "shard_idx": 28,
-          "shard_name": "ufw_l1_en_hq_pb_s012",
-          "count": 168000,
-          "max_raw_dsi": 167999,
-          "max_adjusted_dsi": 448000,
-          "offset": 280001,
-          "shard_seq_count": 9271760,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": true
-        },
-        {
-          "shard_idx": 29,
-          "shard_name": "ufw_l1_en_hq_pb_s013",
-          "count": 168000,
-          "max_raw_dsi": 167999,
-          "max_adjusted_dsi": 448000,
-          "offset": 280001,
-          "shard_seq_count": 8904860,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": true
-        },
-        {
-          "shard_idx": 30,
-          "shard_name": "ufw_l1_en_hq_pb_s014",
-          "count": 168000,
-          "max_raw_dsi": 167999,
-          "max_adjusted_dsi": 448000,
-          "offset": 280001,
-          "shard_seq_count": 7657972,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": true
-        },
-        {
-          "shard_idx": 31,
-          "shard_name": "ufw_l1_en_hq_pb_s015",
-          "count": 168000,
-          "max_raw_dsi": 167999,
-          "max_adjusted_dsi": 448000,
-          "offset": 280001,
-          "shard_seq_count": 7782430,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": true
-        }
-      ]
+      "total_s2_samples": 2688000,
+      "total_s2_wrap": 691266,
+      "n_shards": 16
     },
     "ufw_zh": {
       "category": "web",
-      "is_shared": true,
-      "n_shards": 4,
-      "s2_samples": 1792000,
-      "wrapping_samples": 0,
-      "overlap_samples": 0,
-      "overlap_rate": 0.0,
-      "per_shard": [
-        {
-          "shard_idx": 32,
-          "shard_name": "ufw_zh_train_s0",
-          "count": 448000,
-          "max_raw_dsi": 447999,
-          "max_adjusted_dsi": 1344000,
-          "offset": 896001,
-          "shard_seq_count": 32750939,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": true
-        },
-        {
-          "shard_idx": 33,
-          "shard_name": "ufw_zh_train_s1",
-          "count": 448000,
-          "max_raw_dsi": 447999,
-          "max_adjusted_dsi": 1344000,
-          "offset": 896001,
-          "shard_seq_count": 32752874,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": true
-        },
-        {
-          "shard_idx": 34,
-          "shard_name": "ufw_zh_train_s2",
-          "count": 448000,
-          "max_raw_dsi": 447999,
-          "max_adjusted_dsi": 1344000,
-          "offset": 896001,
-          "shard_seq_count": 32751801,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": true
-        },
-        {
-          "shard_idx": 35,
-          "shard_name": "ufw_zh_train_s3",
-          "count": 448000,
-          "max_raw_dsi": 447999,
-          "max_adjusted_dsi": 1344000,
-          "offset": 896001,
-          "shard_seq_count": 32750848,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": true
-        }
-      ]
+      "total_s2_samples": 1792000,
+      "total_s2_wrap": 285914,
+      "n_shards": 4
     },
     "code_l2": {
       "category": "code",
-      "is_shared": true,
-      "n_shards": 16,
-      "s2_samples": 14694400,
-      "wrapping_samples": 0,
-      "overlap_samples": 0,
-      "overlap_rate": 0.0,
-      "per_shard": [
-        {
-          "shard_idx": 36,
-          "shard_name": "code_l2_pb_s000",
-          "count": 918400,
-          "max_raw_dsi": 918399,
-          "max_adjusted_dsi": 1758400,
-          "offset": 840001,
-          "shard_seq_count": 17511012,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": true
-        },
-        {
-          "shard_idx": 37,
-          "shard_name": "code_l2_pb_s001",
-          "count": 918400,
-          "max_raw_dsi": 918399,
-          "max_adjusted_dsi": 1758400,
-          "offset": 840001,
-          "shard_seq_count": 17510967,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": true
-        },
-        {
-          "shard_idx": 38,
-          "shard_name": "code_l2_pb_s002",
-          "count": 918400,
-          "max_raw_dsi": 918399,
-          "max_adjusted_dsi": 1758400,
-          "offset": 840001,
-          "shard_seq_count": 17510927,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": true
-        },
-        {
-          "shard_idx": 39,
-          "shard_name": "code_l2_pb_s003",
-          "count": 918400,
-          "max_raw_dsi": 918399,
-          "max_adjusted_dsi": 1758400,
-          "offset": 840001,
-          "shard_seq_count": 17510912,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": true
-        },
-        {
-          "shard_idx": 40,
-          "shard_name": "code_l2_pb_s004",
-          "count": 918400,
-          "max_raw_dsi": 918399,
-          "max_adjusted_dsi": 1758400,
-          "offset": 840001,
-          "shard_seq_count": 17853530,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": true
-        },
-        {
-          "shard_idx": 41,
-          "shard_name": "code_l2_pb_s005",
-          "count": 918400,
-          "max_raw_dsi": 918399,
-          "max_adjusted_dsi": 1758400,
-          "offset": 840001,
-          "shard_seq_count": 18006954,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": true
-        },
-        {
-          "shard_idx": 42,
-          "shard_name": "code_l2_pb_s006",
-          "count": 918400,
-          "max_raw_dsi": 918399,
-          "max_adjusted_dsi": 1758400,
-          "offset": 840001,
-          "shard_seq_count": 16884767,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": true
-        },
-        {
-          "shard_idx": 43,
-          "shard_name": "code_l2_pb_s007",
-          "count": 918400,
-          "max_raw_dsi": 918399,
-          "max_adjusted_dsi": 1758400,
-          "offset": 840001,
-          "shard_seq_count": 17440903,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": true
-        },
-        {
-          "shard_idx": 44,
-          "shard_name": "code_l2_pb_s008",
-          "count": 918400,
-          "max_raw_dsi": 918399,
-          "max_adjusted_dsi": 1758400,
-          "offset": 840001,
-          "shard_seq_count": 16733817,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": true
-        },
-        {
-          "shard_idx": 45,
-          "shard_name": "code_l2_pb_s009",
-          "count": 918400,
-          "max_raw_dsi": 918399,
-          "max_adjusted_dsi": 1758400,
-          "offset": 840001,
-          "shard_seq_count": 16339990,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": true
-        },
-        {
-          "shard_idx": 46,
-          "shard_name": "code_l2_pb_s010",
-          "count": 918400,
-          "max_raw_dsi": 918399,
-          "max_adjusted_dsi": 1758400,
-          "offset": 840001,
-          "shard_seq_count": 16773789,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": true
-        },
-        {
-          "shard_idx": 47,
-          "shard_name": "code_l2_pb_s011",
-          "count": 918400,
-          "max_raw_dsi": 918399,
-          "max_adjusted_dsi": 1758400,
-          "offset": 840001,
-          "shard_seq_count": 17398912,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": true
-        },
-        {
-          "shard_idx": 48,
-          "shard_name": "code_l2_pb_s012",
-          "count": 918400,
-          "max_raw_dsi": 918399,
-          "max_adjusted_dsi": 1758400,
-          "offset": 840001,
-          "shard_seq_count": 15556795,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": true
-        },
-        {
-          "shard_idx": 49,
-          "shard_name": "code_l2_pb_s013",
-          "count": 918400,
-          "max_raw_dsi": 918399,
-          "max_adjusted_dsi": 1758400,
-          "offset": 840001,
-          "shard_seq_count": 14833502,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": true
-        },
-        {
-          "shard_idx": 50,
-          "shard_name": "code_l2_pb_s014",
-          "count": 918400,
-          "max_raw_dsi": 918399,
-          "max_adjusted_dsi": 1758400,
-          "offset": 840001,
-          "shard_seq_count": 14505823,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": true
-        },
-        {
-          "shard_idx": 51,
-          "shard_name": "code_l2_pb_s015",
-          "count": 918400,
-          "max_raw_dsi": 918399,
-          "max_adjusted_dsi": 1758400,
-          "offset": 840001,
-          "shard_seq_count": 14505776,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": true
-        }
-      ]
+      "total_s2_samples": 14694400,
+      "total_s2_wrap": 0,
+      "n_shards": 16
     },
     "code_l3": {
       "category": "code",
-      "is_shared": true,
-      "n_shards": 16,
-      "s2_samples": 4480000,
-      "wrapping_samples": 0,
-      "overlap_samples": 0,
-      "overlap_rate": 0.0,
-      "per_shard": [
-        {
-          "shard_idx": 52,
-          "shard_name": "code_l3_pb_s000",
-          "count": 280000,
-          "max_raw_dsi": 279999,
-          "max_adjusted_dsi": 504000,
-          "offset": 224001,
-          "shard_seq_count": 5113511,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": true
-        },
-        {
-          "shard_idx": 53,
-          "shard_name": "code_l3_pb_s001",
-          "count": 280000,
-          "max_raw_dsi": 279999,
-          "max_adjusted_dsi": 504000,
-          "offset": 224001,
-          "shard_seq_count": 5113448,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": true
-        },
-        {
-          "shard_idx": 54,
-          "shard_name": "code_l3_pb_s002",
-          "count": 280000,
-          "max_raw_dsi": 279999,
-          "max_adjusted_dsi": 504000,
-          "offset": 224001,
-          "shard_seq_count": 5088247,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": true
-        },
-        {
-          "shard_idx": 55,
-          "shard_name": "code_l3_pb_s003",
-          "count": 280000,
-          "max_raw_dsi": 279999,
-          "max_adjusted_dsi": 504000,
-          "offset": 224001,
-          "shard_seq_count": 5056944,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": true
-        },
-        {
-          "shard_idx": 56,
-          "shard_name": "code_l3_pb_s004",
-          "count": 280000,
-          "max_raw_dsi": 279999,
-          "max_adjusted_dsi": 504000,
-          "offset": 224001,
-          "shard_seq_count": 5057004,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": true
-        },
-        {
-          "shard_idx": 57,
-          "shard_name": "code_l3_pb_s005",
-          "count": 280000,
-          "max_raw_dsi": 279999,
-          "max_adjusted_dsi": 504000,
-          "offset": 224001,
-          "shard_seq_count": 5156739,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": true
-        },
-        {
-          "shard_idx": 58,
-          "shard_name": "code_l3_pb_s006",
-          "count": 280000,
-          "max_raw_dsi": 279999,
-          "max_adjusted_dsi": 504000,
-          "offset": 224001,
-          "shard_seq_count": 5742152,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": true
-        },
-        {
-          "shard_idx": 59,
-          "shard_name": "code_l3_pb_s007",
-          "count": 280000,
-          "max_raw_dsi": 279999,
-          "max_adjusted_dsi": 504000,
-          "offset": 224001,
-          "shard_seq_count": 5798106,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": true
-        },
-        {
-          "shard_idx": 60,
-          "shard_name": "code_l3_pb_s008",
-          "count": 280000,
-          "max_raw_dsi": 279999,
-          "max_adjusted_dsi": 504000,
-          "offset": 224001,
-          "shard_seq_count": 5798193,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": true
-        },
-        {
-          "shard_idx": 61,
-          "shard_name": "code_l3_pb_s009",
-          "count": 280000,
-          "max_raw_dsi": 279999,
-          "max_adjusted_dsi": 504000,
-          "offset": 224001,
-          "shard_seq_count": 5221427,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": true
-        },
-        {
-          "shard_idx": 62,
-          "shard_name": "code_l3_pb_s010",
-          "count": 280000,
-          "max_raw_dsi": 279999,
-          "max_adjusted_dsi": 504000,
-          "offset": 224001,
-          "shard_seq_count": 4759933,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": true
-        },
-        {
-          "shard_idx": 63,
-          "shard_name": "code_l3_pb_s011",
-          "count": 280000,
-          "max_raw_dsi": 279999,
-          "max_adjusted_dsi": 504000,
-          "offset": 224001,
-          "shard_seq_count": 4759960,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": true
-        },
-        {
-          "shard_idx": 64,
-          "shard_name": "code_l3_pb_s012",
-          "count": 280000,
-          "max_raw_dsi": 279999,
-          "max_adjusted_dsi": 504000,
-          "offset": 224001,
-          "shard_seq_count": 5393426,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": true
-        },
-        {
-          "shard_idx": 65,
-          "shard_name": "code_l3_pb_s013",
-          "count": 280000,
-          "max_raw_dsi": 279999,
-          "max_adjusted_dsi": 504000,
-          "offset": 224001,
-          "shard_seq_count": 4989970,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": true
-        },
-        {
-          "shard_idx": 66,
-          "shard_name": "code_l3_pb_s014",
-          "count": 280000,
-          "max_raw_dsi": 279999,
-          "max_adjusted_dsi": 504000,
-          "offset": 224001,
-          "shard_seq_count": 4260561,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": true
-        },
-        {
-          "shard_idx": 67,
-          "shard_name": "code_l3_pb_s015",
-          "count": 280000,
-          "max_raw_dsi": 279999,
-          "max_adjusted_dsi": 504000,
-          "offset": 224001,
-          "shard_seq_count": 3895484,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": true
-        }
-      ]
-    },
-    "stackv3_filt": {
-      "category": "code",
-      "is_shared": false,
-      "n_shards": 10,
-      "s2_samples": 16665600,
-      "wrapping_samples": 0,
-      "overlap_samples": 0,
-      "overlap_rate": 0.0,
-      "per_shard": [
-        {
-          "shard_idx": 68,
-          "shard_name": "stackv3_filt_s000",
-          "count": 1666560,
-          "max_raw_dsi": 1666559,
-          "max_adjusted_dsi": 1666559,
-          "offset": 0,
-          "shard_seq_count": 40890151,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": false
-        },
-        {
-          "shard_idx": 69,
-          "shard_name": "stackv3_filt_s001",
-          "count": 1666560,
-          "max_raw_dsi": 1666559,
-          "max_adjusted_dsi": 1666559,
-          "offset": 0,
-          "shard_seq_count": 41500933,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": false
-        },
-        {
-          "shard_idx": 70,
-          "shard_name": "stackv3_filt_s002",
-          "count": 1666560,
-          "max_raw_dsi": 1666559,
-          "max_adjusted_dsi": 1666559,
-          "offset": 0,
-          "shard_seq_count": 40743337,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": false
-        },
-        {
-          "shard_idx": 71,
-          "shard_name": "stackv3_filt_s003",
-          "count": 1666560,
-          "max_raw_dsi": 1666559,
-          "max_adjusted_dsi": 1666559,
-          "offset": 0,
-          "shard_seq_count": 41213616,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": false
-        },
-        {
-          "shard_idx": 72,
-          "shard_name": "stackv3_filt_s004",
-          "count": 1666560,
-          "max_raw_dsi": 1666559,
-          "max_adjusted_dsi": 1666559,
-          "offset": 0,
-          "shard_seq_count": 40883851,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": false
-        },
-        {
-          "shard_idx": 73,
-          "shard_name": "stackv3_filt_s005",
-          "count": 1666560,
-          "max_raw_dsi": 1666559,
-          "max_adjusted_dsi": 1666559,
-          "offset": 0,
-          "shard_seq_count": 41310681,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": false
-        },
-        {
-          "shard_idx": 74,
-          "shard_name": "stackv3_filt_s006",
-          "count": 1666560,
-          "max_raw_dsi": 1666559,
-          "max_adjusted_dsi": 1666559,
-          "offset": 0,
-          "shard_seq_count": 20174957,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": false
-        },
-        {
-          "shard_idx": 75,
-          "shard_name": "stackv3_filt_s007",
-          "count": 1666560,
-          "max_raw_dsi": 1666559,
-          "max_adjusted_dsi": 1666559,
-          "offset": 0,
-          "shard_seq_count": 21510071,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": false
-        },
-        {
-          "shard_idx": 76,
-          "shard_name": "stackv3_filt_s008",
-          "count": 1666560,
-          "max_raw_dsi": 1666559,
-          "max_adjusted_dsi": 1666559,
-          "offset": 0,
-          "shard_seq_count": 20126157,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": false
-        },
-        {
-          "shard_idx": 77,
-          "shard_name": "stackv3_filt_s009",
-          "count": 1666560,
-          "max_raw_dsi": 1666559,
-          "max_adjusted_dsi": 1666559,
-          "offset": 0,
-          "shard_seq_count": 20194091,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": false
-        }
-      ]
+      "total_s2_samples": 4480000,
+      "total_s2_wrap": 26297,
+      "n_shards": 16
     },
     "math_l1": {
       "category": "math",
-      "is_shared": true,
-      "n_shards": 16,
-      "s2_samples": 4031280,
-      "wrapping_samples": 0,
-      "overlap_samples": 0,
-      "overlap_rate": 0.0,
-      "per_shard": [
-        {
-          "shard_idx": 78,
-          "shard_name": "math_l1_pb_s000",
-          "count": 251955,
-          "max_raw_dsi": 251954,
-          "max_adjusted_dsi": 531955,
-          "offset": 280001,
-          "shard_seq_count": 5872369,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": true
-        },
-        {
-          "shard_idx": 79,
-          "shard_name": "math_l1_pb_s001",
-          "count": 251955,
-          "max_raw_dsi": 251954,
-          "max_adjusted_dsi": 531955,
-          "offset": 280001,
-          "shard_seq_count": 5817406,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": true
-        },
-        {
-          "shard_idx": 80,
-          "shard_name": "math_l1_pb_s002",
-          "count": 251955,
-          "max_raw_dsi": 251954,
-          "max_adjusted_dsi": 531955,
-          "offset": 280001,
-          "shard_seq_count": 5872964,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": true
-        },
-        {
-          "shard_idx": 81,
-          "shard_name": "math_l1_pb_s003",
-          "count": 251955,
-          "max_raw_dsi": 251954,
-          "max_adjusted_dsi": 531955,
-          "offset": 280001,
-          "shard_seq_count": 5719412,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": true
-        },
-        {
-          "shard_idx": 82,
-          "shard_name": "math_l1_pb_s004",
-          "count": 251955,
-          "max_raw_dsi": 251954,
-          "max_adjusted_dsi": 531955,
-          "offset": 280001,
-          "shard_seq_count": 5530787,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": true
-        },
-        {
-          "shard_idx": 83,
-          "shard_name": "math_l1_pb_s005",
-          "count": 251955,
-          "max_raw_dsi": 251954,
-          "max_adjusted_dsi": 531955,
-          "offset": 280001,
-          "shard_seq_count": 5417607,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": true
-        },
-        {
-          "shard_idx": 84,
-          "shard_name": "math_l1_pb_s006",
-          "count": 251955,
-          "max_raw_dsi": 251954,
-          "max_adjusted_dsi": 531955,
-          "offset": 280001,
-          "shard_seq_count": 5369278,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": true
-        },
-        {
-          "shard_idx": 85,
-          "shard_name": "math_l1_pb_s007",
-          "count": 251955,
-          "max_raw_dsi": 251954,
-          "max_adjusted_dsi": 531955,
-          "offset": 280001,
-          "shard_seq_count": 4989852,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": true
-        },
-        {
-          "shard_idx": 86,
-          "shard_name": "math_l1_pb_s008",
-          "count": 251955,
-          "max_raw_dsi": 251954,
-          "max_adjusted_dsi": 531955,
-          "offset": 280001,
-          "shard_seq_count": 5115154,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": true
-        },
-        {
-          "shard_idx": 87,
-          "shard_name": "math_l1_pb_s009",
-          "count": 251955,
-          "max_raw_dsi": 251954,
-          "max_adjusted_dsi": 531955,
-          "offset": 280001,
-          "shard_seq_count": 5268500,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": true
-        },
-        {
-          "shard_idx": 88,
-          "shard_name": "math_l1_pb_s010",
-          "count": 251955,
-          "max_raw_dsi": 251954,
-          "max_adjusted_dsi": 531955,
-          "offset": 280001,
-          "shard_seq_count": 5408514,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": true
-        },
-        {
-          "shard_idx": 89,
-          "shard_name": "math_l1_pb_s011",
-          "count": 251955,
-          "max_raw_dsi": 251954,
-          "max_adjusted_dsi": 531955,
-          "offset": 280001,
-          "shard_seq_count": 4850752,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": true
-        },
-        {
-          "shard_idx": 90,
-          "shard_name": "math_l1_pb_s012",
-          "count": 251955,
-          "max_raw_dsi": 251954,
-          "max_adjusted_dsi": 531955,
-          "offset": 280001,
-          "shard_seq_count": 4978177,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": true
-        },
-        {
-          "shard_idx": 91,
-          "shard_name": "math_l1_pb_s013",
-          "count": 251955,
-          "max_raw_dsi": 251954,
-          "max_adjusted_dsi": 531955,
-          "offset": 280001,
-          "shard_seq_count": 5273948,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": true
-        },
-        {
-          "shard_idx": 92,
-          "shard_name": "math_l1_pb_s014",
-          "count": 251955,
-          "max_raw_dsi": 251954,
-          "max_adjusted_dsi": 531955,
-          "offset": 280001,
-          "shard_seq_count": 5194950,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": true
-        },
-        {
-          "shard_idx": 93,
-          "shard_name": "math_l1_pb_s015",
-          "count": 251955,
-          "max_raw_dsi": 251954,
-          "max_adjusted_dsi": 531955,
-          "offset": 280001,
-          "shard_seq_count": 5352882,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": true
-        }
-      ]
+      "total_s2_samples": 4031280,
+      "total_s2_wrap": 2506148,
+      "n_shards": 16
     },
     "math_l3": {
       "category": "math",
-      "is_shared": true,
-      "n_shards": 16,
-      "s2_samples": 1882320,
-      "wrapping_samples": 0,
-      "overlap_samples": 0,
-      "overlap_rate": 0.0,
-      "per_shard": [
-        {
-          "shard_idx": 94,
-          "shard_name": "math_l3_pb_s000",
-          "count": 117645,
-          "max_raw_dsi": 117644,
-          "max_adjusted_dsi": 229645,
-          "offset": 112001,
-          "shard_seq_count": 5790827,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": true
-        },
-        {
-          "shard_idx": 95,
-          "shard_name": "math_l3_pb_s001",
-          "count": 117645,
-          "max_raw_dsi": 117644,
-          "max_adjusted_dsi": 229645,
-          "offset": 112001,
-          "shard_seq_count": 6200233,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": true
-        },
-        {
-          "shard_idx": 96,
-          "shard_name": "math_l3_pb_s002",
-          "count": 117645,
-          "max_raw_dsi": 117644,
-          "max_adjusted_dsi": 229645,
-          "offset": 112001,
-          "shard_seq_count": 5927005,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": true
-        },
-        {
-          "shard_idx": 97,
-          "shard_name": "math_l3_pb_s003",
-          "count": 117645,
-          "max_raw_dsi": 117644,
-          "max_adjusted_dsi": 229645,
-          "offset": 112001,
-          "shard_seq_count": 4886805,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": true
-        },
-        {
-          "shard_idx": 98,
-          "shard_name": "math_l3_pb_s004",
-          "count": 117645,
-          "max_raw_dsi": 117644,
-          "max_adjusted_dsi": 229645,
-          "offset": 112001,
-          "shard_seq_count": 4886764,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": true
-        },
-        {
-          "shard_idx": 99,
-          "shard_name": "math_l3_pb_s005",
-          "count": 117645,
-          "max_raw_dsi": 117644,
-          "max_adjusted_dsi": 229645,
-          "offset": 112001,
-          "shard_seq_count": 4886840,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": true
-        },
-        {
-          "shard_idx": 100,
-          "shard_name": "math_l3_pb_s006",
-          "count": 117645,
-          "max_raw_dsi": 117644,
-          "max_adjusted_dsi": 229645,
-          "offset": 112001,
-          "shard_seq_count": 4886867,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": true
-        },
-        {
-          "shard_idx": 101,
-          "shard_name": "math_l3_pb_s007",
-          "count": 117645,
-          "max_raw_dsi": 117644,
-          "max_adjusted_dsi": 229645,
-          "offset": 112001,
-          "shard_seq_count": 4886811,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": true
-        },
-        {
-          "shard_idx": 102,
-          "shard_name": "math_l3_pb_s008",
-          "count": 117645,
-          "max_raw_dsi": 117644,
-          "max_adjusted_dsi": 229645,
-          "offset": 112001,
-          "shard_seq_count": 4886806,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": true
-        },
-        {
-          "shard_idx": 103,
-          "shard_name": "math_l3_pb_s009",
-          "count": 117645,
-          "max_raw_dsi": 117644,
-          "max_adjusted_dsi": 229645,
-          "offset": 112001,
-          "shard_seq_count": 4886840,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": true
-        },
-        {
-          "shard_idx": 104,
-          "shard_name": "math_l3_pb_s010",
-          "count": 117645,
-          "max_raw_dsi": 117644,
-          "max_adjusted_dsi": 229645,
-          "offset": 112001,
-          "shard_seq_count": 4886822,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": true
-        },
-        {
-          "shard_idx": 105,
-          "shard_name": "math_l3_pb_s011",
-          "count": 117645,
-          "max_raw_dsi": 117644,
-          "max_adjusted_dsi": 229645,
-          "offset": 112001,
-          "shard_seq_count": 4886717,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": true
-        },
-        {
-          "shard_idx": 106,
-          "shard_name": "math_l3_pb_s012",
-          "count": 117645,
-          "max_raw_dsi": 117644,
-          "max_adjusted_dsi": 229645,
-          "offset": 112001,
-          "shard_seq_count": 4886661,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": true
-        },
-        {
-          "shard_idx": 107,
-          "shard_name": "math_l3_pb_s013",
-          "count": 117645,
-          "max_raw_dsi": 117644,
-          "max_adjusted_dsi": 229645,
-          "offset": 112001,
-          "shard_seq_count": 4886690,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": true
-        },
-        {
-          "shard_idx": 108,
-          "shard_name": "math_l3_pb_s014",
-          "count": 117645,
-          "max_raw_dsi": 117644,
-          "max_adjusted_dsi": 229645,
-          "offset": 112001,
-          "shard_seq_count": 4886675,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": true
-        },
-        {
-          "shard_idx": 109,
-          "shard_name": "math_l3_pb_s015",
-          "count": 117645,
-          "max_raw_dsi": 117644,
-          "max_adjusted_dsi": 229645,
-          "offset": 112001,
-          "shard_seq_count": 4886687,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": true
-        }
-      ]
+      "total_s2_samples": 1882320,
+      "total_s2_wrap": 810235,
+      "n_shards": 16
+    },
+    "stackv3_filt": {
+      "category": "code",
+      "total_s2_samples": 1666559,
+      "total_s2_wrap": 0,
+      "n_shards": 10,
+      "is_new": true
     },
     "math_new_combined": {
       "category": "math",
-      "is_shared": false,
+      "total_s2_samples": 1200640,
+      "total_s2_wrap": 0,
       "n_shards": 10,
-      "s2_samples": 12006400,
-      "wrapping_samples": 0,
-      "overlap_samples": 0,
-      "overlap_rate": 0.0,
-      "per_shard": [
-        {
-          "shard_idx": 110,
-          "shard_name": "math_new_combined_s000",
-          "count": 1200640,
-          "max_raw_dsi": 1200639,
-          "max_adjusted_dsi": 1200639,
-          "offset": 0,
-          "shard_seq_count": 37441706,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": false
-        },
-        {
-          "shard_idx": 111,
-          "shard_name": "math_new_combined_s001",
-          "count": 1200640,
-          "max_raw_dsi": 1200639,
-          "max_adjusted_dsi": 1200639,
-          "offset": 0,
-          "shard_seq_count": 43500675,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": false
-        },
-        {
-          "shard_idx": 112,
-          "shard_name": "math_new_combined_s002",
-          "count": 1200640,
-          "max_raw_dsi": 1200639,
-          "max_adjusted_dsi": 1200639,
-          "offset": 0,
-          "shard_seq_count": 49392580,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": false
-        },
-        {
-          "shard_idx": 113,
-          "shard_name": "math_new_combined_s003",
-          "count": 1200640,
-          "max_raw_dsi": 1200639,
-          "max_adjusted_dsi": 1200639,
-          "offset": 0,
-          "shard_seq_count": 44310989,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": false
-        },
-        {
-          "shard_idx": 114,
-          "shard_name": "math_new_combined_s004",
-          "count": 1200640,
-          "max_raw_dsi": 1200639,
-          "max_adjusted_dsi": 1200639,
-          "offset": 0,
-          "shard_seq_count": 36296159,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": false
-        },
-        {
-          "shard_idx": 115,
-          "shard_name": "math_new_combined_s005",
-          "count": 1200640,
-          "max_raw_dsi": 1200639,
-          "max_adjusted_dsi": 1200639,
-          "offset": 0,
-          "shard_seq_count": 37903676,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": false
-        },
-        {
-          "shard_idx": 116,
-          "shard_name": "math_new_combined_s006",
-          "count": 1200640,
-          "max_raw_dsi": 1200639,
-          "max_adjusted_dsi": 1200639,
-          "offset": 0,
-          "shard_seq_count": 36461553,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": false
-        },
-        {
-          "shard_idx": 117,
-          "shard_name": "math_new_combined_s007",
-          "count": 1200640,
-          "max_raw_dsi": 1200639,
-          "max_adjusted_dsi": 1200639,
-          "offset": 0,
-          "shard_seq_count": 38013102,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": false
-        },
-        {
-          "shard_idx": 118,
-          "shard_name": "math_new_combined_s008",
-          "count": 1200640,
-          "max_raw_dsi": 1200639,
-          "max_adjusted_dsi": 1200639,
-          "offset": 0,
-          "shard_seq_count": 36983206,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": false
-        },
-        {
-          "shard_idx": 119,
-          "shard_name": "math_new_combined_s009",
-          "count": 1200640,
-          "max_raw_dsi": 1200639,
-          "max_adjusted_dsi": 1200639,
-          "offset": 0,
-          "shard_seq_count": 37899579,
-          "wrapping": 0,
-          "overlap": 0,
-          "is_shared": false
-        }
-      ]
+      "is_new": true
     }
   },
-  "by_category": {
-    "web": {
-      "s2_samples": 35840000,
-      "wrapping_samples": 0,
-      "overlap_samples": 0,
-      "overlap_rate": 0.0
+  "wrapping_shards": [
+    {
+      "shard_name": "math_l1_pb_s011",
+      "source": "math_l1",
+      "offset": 280001,
+      "ds_size": 565449,
+      "samples_full": 503911,
+      "s2_wrap": 218463,
+      "wrap_pct": 86.70715008632493
     },
-    "code": {
-      "s2_samples": 35840000,
-      "wrapping_samples": 0,
-      "overlap_samples": 0,
-      "overlap_rate": 0.0
+    {
+      "shard_name": "math_l1_pb_s007",
+      "source": "math_l1",
+      "offset": 280001,
+      "ds_size": 578048,
+      "samples_full": 503911,
+      "s2_wrap": 205864,
+      "wrap_pct": 81.70665396598599
     },
-    "math": {
-      "s2_samples": 17920000,
-      "wrapping_samples": 0,
-      "overlap_samples": 0,
-      "overlap_rate": 0.0
+    {
+      "shard_name": "math_l1_pb_s012",
+      "source": "math_l1",
+      "offset": 280001,
+      "ds_size": 588633,
+      "samples_full": 503911,
+      "s2_wrap": 195279,
+      "wrap_pct": 77.50550693576234
+    },
+    {
+      "shard_name": "math_l1_pb_s008",
+      "source": "math_l1",
+      "offset": 280001,
+      "ds_size": 588801,
+      "samples_full": 503911,
+      "s2_wrap": 195111,
+      "wrap_pct": 77.43882836220753
+    },
+    {
+      "shard_name": "math_l1_pb_s009",
+      "source": "math_l1",
+      "offset": 280001,
+      "ds_size": 615557,
+      "samples_full": 503911,
+      "s2_wrap": 168355,
+      "wrap_pct": 66.81947173106309
+    },
+    {
+      "shard_name": "math_l1_pb_s014",
+      "source": "math_l1",
+      "offset": 280001,
+      "ds_size": 616893,
+      "samples_full": 503911,
+      "s2_wrap": 167019,
+      "wrap_pct": 66.28921831279395
+    },
+    {
+      "shard_name": "math_l1_pb_s006",
+      "source": "math_l1",
+      "offset": 280001,
+      "ds_size": 618385,
+      "samples_full": 503911,
+      "s2_wrap": 165527,
+      "wrap_pct": 65.69704907622392
+    },
+    {
+      "shard_name": "math_l1_pb_s013",
+      "source": "math_l1",
+      "offset": 280001,
+      "ds_size": 622267,
+      "samples_full": 503911,
+      "s2_wrap": 161645,
+      "wrap_pct": 64.15629775158263
+    },
+    {
+      "shard_name": "math_l1_pb_s015",
+      "source": "math_l1",
+      "offset": 280001,
+      "ds_size": 624876,
+      "samples_full": 503911,
+      "s2_wrap": 159036,
+      "wrap_pct": 63.120795380127404
+    },
+    {
+      "shard_name": "math_l1_pb_s005",
+      "source": "math_l1",
+      "offset": 280001,
+      "ds_size": 629641,
+      "samples_full": 503911,
+      "s2_wrap": 154271,
+      "wrap_pct": 61.229584648052224
+    },
+    {
+      "shard_name": "math_l1_pb_s004",
+      "source": "math_l1",
+      "offset": 280001,
+      "ds_size": 637270,
+      "samples_full": 503911,
+      "s2_wrap": 146642,
+      "wrap_pct": 58.20166299537616
+    },
+    {
+      "shard_name": "math_l1_pb_s010",
+      "source": "math_l1",
+      "offset": 280001,
+      "ds_size": 639195,
+      "samples_full": 503911,
+      "s2_wrap": 144717,
+      "wrap_pct": 57.43763767339406
+    },
+    {
+      "shard_name": "ufw_l1_en_hq_pb_s014",
+      "source": "ufw_l1_en_hq",
+      "offset": 280001,
+      "ds_size": 482688,
+      "samples_full": 336000,
+      "s2_wrap": 133313,
+      "wrap_pct": 79.35297619047618
+    },
+    {
+      "shard_name": "ufw_l1_en_hq_pb_s015",
+      "source": "ufw_l1_en_hq",
+      "offset": 280001,
+      "ds_size": 494383,
+      "samples_full": 336000,
+      "s2_wrap": 121618,
+      "wrap_pct": 72.39166666666667
+    },
+    {
+      "shard_name": "math_l1_pb_s003",
+      "source": "math_l1",
+      "offset": 280001,
+      "ds_size": 673034,
+      "samples_full": 503911,
+      "s2_wrap": 110878,
+      "wrap_pct": 44.00706475362664
+    },
+    {
+      "shard_name": "math_l1_pb_s000",
+      "source": "math_l1",
+      "offset": 280001,
+      "ds_size": 673690,
+      "samples_full": 503911,
+      "s2_wrap": 110222,
+      "wrap_pct": 43.74670079974599
+    },
+    {
+      "shard_name": "math_l1_pb_s001",
+      "source": "math_l1",
+      "offset": 280001,
+      "ds_size": 676008,
+      "samples_full": 503911,
+      "s2_wrap": 107904,
+      "wrap_pct": 42.826695243198195
+    },
+    {
+      "shard_name": "math_l1_pb_s002",
+      "source": "math_l1",
+      "offset": 280001,
+      "ds_size": 688697,
+      "samples_full": 503911,
+      "s2_wrap": 95215,
+      "wrap_pct": 37.790478458454885
+    },
+    {
+      "shard_name": "ufw_zh_train_s2",
+      "source": "ufw_zh",
+      "offset": 896001,
+      "ds_size": 1720096,
+      "samples_full": 896000,
+      "s2_wrap": 71905,
+      "wrap_pct": 16.050223214285715
+    },
+    {
+      "shard_name": "ufw_zh_train_s1",
+      "source": "ufw_zh",
+      "offset": 896001,
+      "ds_size": 1720425,
+      "samples_full": 896000,
+      "s2_wrap": 71576,
+      "wrap_pct": 15.976785714285716
+    },
+    {
+      "shard_name": "ufw_zh_train_s3",
+      "source": "ufw_zh",
+      "offset": 896001,
+      "ds_size": 1720664,
+      "samples_full": 896000,
+      "s2_wrap": 71337,
+      "wrap_pct": 15.9234375
+    },
+    {
+      "shard_name": "ufw_zh_train_s0",
+      "source": "ufw_zh",
+      "offset": 896001,
+      "ds_size": 1720905,
+      "samples_full": 896000,
+      "s2_wrap": 71096,
+      "wrap_pct": 15.869642857142857
+    },
+    {
+      "shard_name": "math_l3_pb_s014",
+      "source": "math_l3",
+      "offset": 112001,
+      "ds_size": 285291,
+      "samples_full": 235290,
+      "s2_wrap": 62000,
+      "wrap_pct": 52.70092226613966
+    },
+    {
+      "shard_name": "math_l3_pb_s004",
+      "source": "math_l3",
+      "offset": 112001,
+      "ds_size": 285354,
+      "samples_full": 235290,
+      "s2_wrap": 61937,
+      "wrap_pct": 52.64737132899826
+    },
+    {
+      "shard_name": "math_l3_pb_s013",
+      "source": "math_l3",
+      "offset": 112001,
+      "ds_size": 285388,
+      "samples_full": 235290,
+      "s2_wrap": 61903,
+      "wrap_pct": 52.618470823239406
+    },
+    {
+      "shard_name": "math_l3_pb_s009",
+      "source": "math_l3",
+      "offset": 112001,
+      "ds_size": 285427,
+      "samples_full": 235290,
+      "s2_wrap": 61864,
+      "wrap_pct": 52.58532024310425
+    },
+    {
+      "shard_name": "math_l3_pb_s012",
+      "source": "math_l3",
+      "offset": 112001,
+      "ds_size": 285434,
+      "samples_full": 235290,
+      "s2_wrap": 61857,
+      "wrap_pct": 52.57937013897743
+    },
+    {
+      "shard_name": "math_l3_pb_s007",
+      "source": "math_l3",
+      "offset": 112001,
+      "ds_size": 285439,
+      "samples_full": 235290,
+      "s2_wrap": 61852,
+      "wrap_pct": 52.57512006460113
+    },
+    {
+      "shard_name": "math_l3_pb_s005",
+      "source": "math_l3",
+      "offset": 112001,
+      "ds_size": 285469,
+      "samples_full": 235290,
+      "s2_wrap": 61822,
+      "wrap_pct": 52.54961961834332
+    },
+    {
+      "shard_name": "math_l3_pb_s015",
+      "source": "math_l3",
+      "offset": 112001,
+      "ds_size": 285472,
+      "samples_full": 235290,
+      "s2_wrap": 61819,
+      "wrap_pct": 52.54706957371754
+    },
+    {
+      "shard_name": "math_l3_pb_s003",
+      "source": "math_l3",
+      "offset": 112001,
+      "ds_size": 285474,
+      "samples_full": 235290,
+      "s2_wrap": 61817,
+      "wrap_pct": 52.54536954396703
+    },
+    {
+      "shard_name": "math_l3_pb_s008",
+      "source": "math_l3",
+      "offset": 112001,
+      "ds_size": 285496,
+      "samples_full": 235290,
+      "s2_wrap": 61795,
+      "wrap_pct": 52.5266692167113
+    },
+    {
+      "shard_name": "math_l3_pb_s011",
+      "source": "math_l3",
+      "offset": 112001,
+      "ds_size": 285526,
+      "samples_full": 235290,
+      "s2_wrap": 61765,
+      "wrap_pct": 52.50116877045349
+    },
+    {
+      "shard_name": "math_l3_pb_s006",
+      "source": "math_l3",
+      "offset": 112001,
+      "ds_size": 285529,
+      "samples_full": 235290,
+      "s2_wrap": 61762,
+      "wrap_pct": 52.498618725827704
+    },
+    {
+      "shard_name": "math_l3_pb_s010",
+      "source": "math_l3",
+      "offset": 112001,
+      "ds_size": 285625,
+      "samples_full": 235290,
+      "s2_wrap": 61666,
+      "wrap_pct": 52.417017297802715
+    },
+    {
+      "shard_name": "ufw_l1_en_hq_pb_s013",
+      "source": "ufw_l1_en_hq",
+      "offset": 280001,
+      "ds_size": 562562,
+      "samples_full": 336000,
+      "s2_wrap": 53439,
+      "wrap_pct": 31.808928571428574
+    },
+    {
+      "shard_name": "ufw_l1_en_hq_pb_s010",
+      "source": "ufw_l1_en_hq",
+      "offset": 280001,
+      "ds_size": 586074,
+      "samples_full": 336000,
+      "s2_wrap": 29927,
+      "wrap_pct": 17.813690476190477
+    },
+    {
+      "shard_name": "ufw_l1_en_hq_pb_s004",
+      "source": "ufw_l1_en_hq",
+      "offset": 280001,
+      "ds_size": 586098,
+      "samples_full": 336000,
+      "s2_wrap": 29903,
+      "wrap_pct": 17.79940476190476
+    },
+    {
+      "shard_name": "ufw_l1_en_hq_pb_s009",
+      "source": "ufw_l1_en_hq",
+      "offset": 280001,
+      "ds_size": 586186,
+      "samples_full": 336000,
+      "s2_wrap": 29815,
+      "wrap_pct": 17.74702380952381
+    },
+    {
+      "shard_name": "ufw_l1_en_hq_pb_s003",
+      "source": "ufw_l1_en_hq",
+      "offset": 280001,
+      "ds_size": 586403,
+      "samples_full": 336000,
+      "s2_wrap": 29598,
+      "wrap_pct": 17.617857142857144
+    },
+    {
+      "shard_name": "ufw_l1_en_hq_pb_s012",
+      "source": "ufw_l1_en_hq",
+      "offset": 280001,
+      "ds_size": 586449,
+      "samples_full": 336000,
+      "s2_wrap": 29552,
+      "wrap_pct": 17.59047619047619
+    },
+    {
+      "shard_name": "ufw_l1_en_hq_pb_s005",
+      "source": "ufw_l1_en_hq",
+      "offset": 280001,
+      "ds_size": 586481,
+      "samples_full": 336000,
+      "s2_wrap": 29520,
+      "wrap_pct": 17.57142857142857
+    },
+    {
+      "shard_name": "ufw_l1_en_hq_pb_s011",
+      "source": "ufw_l1_en_hq",
+      "offset": 280001,
+      "ds_size": 586585,
+      "samples_full": 336000,
+      "s2_wrap": 29416,
+      "wrap_pct": 17.50952380952381
+    },
+    {
+      "shard_name": "ufw_l1_en_hq_pb_s002",
+      "source": "ufw_l1_en_hq",
+      "offset": 280001,
+      "ds_size": 586608,
+      "samples_full": 336000,
+      "s2_wrap": 29393,
+      "wrap_pct": 17.495833333333334
+    },
+    {
+      "shard_name": "ufw_l1_en_hq_pb_s008",
+      "source": "ufw_l1_en_hq",
+      "offset": 280001,
+      "ds_size": 586658,
+      "samples_full": 336000,
+      "s2_wrap": 29343,
+      "wrap_pct": 17.46607142857143
+    },
+    {
+      "shard_name": "ufw_l1_en_hq_pb_s001",
+      "source": "ufw_l1_en_hq",
+      "offset": 280001,
+      "ds_size": 586840,
+      "samples_full": 336000,
+      "s2_wrap": 29161,
+      "wrap_pct": 17.357738095238094
+    },
+    {
+      "shard_name": "ufw_l1_en_hq_pb_s000",
+      "source": "ufw_l1_en_hq",
+      "offset": 280001,
+      "ds_size": 586885,
+      "samples_full": 336000,
+      "s2_wrap": 29116,
+      "wrap_pct": 17.33095238095238
+    },
+    {
+      "shard_name": "ufw_l1_en_hq_pb_s006",
+      "source": "ufw_l1_en_hq",
+      "offset": 280001,
+      "ds_size": 586892,
+      "samples_full": 336000,
+      "s2_wrap": 29109,
+      "wrap_pct": 17.326785714285712
+    },
+    {
+      "shard_name": "ufw_l1_en_hq_pb_s007",
+      "source": "ufw_l1_en_hq",
+      "offset": 280001,
+      "ds_size": 586958,
+      "samples_full": 336000,
+      "s2_wrap": 29043,
+      "wrap_pct": 17.2875
+    },
+    {
+      "shard_name": "code_l3_pb_s015",
+      "source": "code_l3",
+      "offset": 224001,
+      "ds_size": 757704,
+      "samples_full": 560000,
+      "s2_wrap": 26297,
+      "wrap_pct": 9.391785714285714
+    },
+    {
+      "shard_name": "en_v1_4_pb_s014",
+      "source": "en_v1_4",
+      "offset": 3640001,
+      "ds_size": 7535778,
+      "samples_full": 3920002,
+      "s2_wrap": 24225,
+      "wrap_pct": 1.2359687571587974
+    },
+    {
+      "shard_name": "math_l3_pb_s002",
+      "source": "math_l3",
+      "offset": 112001,
+      "ds_size": 340915,
+      "samples_full": 235290,
+      "s2_wrap": 6376,
+      "wrap_pct": 5.419694844659782
     }
-  },
-  "shuffle_verification": {
-    "cache_dir": "/nas_user/app.e0031982/datasets/pre-blend/en_v1_4/en_v1_4_pb_s000/cache/GPTDataset_indices",
-    "s1_hash": "211fbab2126575d2bc603cc6a086eb85",
-    "s2_hash": "17cd26c3063b4005088f69455426c6db",
-    "s1_num_samples": 7316402,
-    "s2_num_samples": 3939602,
-    "all_configs": {
-      "1cfc290ba45c9503770b4fd827fc86aa": 315,
-      "211fbab2126575d2bc603cc6a086eb85": 7316402,
-      "2abe4eb8d18423da006f1069a8f5d65c": 3934741,
-      "d144cc59d0bb3d2a076768213906ff51": 3939538,
-      "b6928f3b721ecffa51921b333ce392a9": 3939600,
-      "2c166eb589bdd2c3379addb80c0332fc": 282,
-      "17cd26c3063b4005088f69455426c6db": 3939602,
-      "839eba54c56678f3db4d74333da17acf": 2274838
-    },
-    "shuffle_min_len": 8304861,
-    "shuffle_match_count": 8304861,
-    "shuffle_match_rate": 1.0,
-    "shuffle_verified": true,
-    "doc_index_match": true,
-    "doc_index_min_len": 156559916,
-    "doc_index_match_count": 156559916
-  },
-  "wrapping_analysis_9src_vs_120shard": {
-    "wrapping_shards_9src": [],
-    "n_wrapping_9src": 0,
-    "theoretical_overlap_9src": 0,
-    "theoretical_s2_total_9src": 60927984,
-    "theoretical_overlap_rate_9src": 0.0,
-    "n_wrapping_120shard": 0,
-    "wrapping_shards_120shard": [],
-    "context_52_wrapping": {
-      "source": "cursor_offsets_350k_120shard_corrected.json fix_reason",
-      "fix_reason": "52 wrapping\u21920. Root cause: BlendedDataset has 179200000 entries; per-shard blend count (weight/n_shards\u00d7179200000) + S1 offset exceeded per-shard ds_size for 52 shards.",
-      "root_cause": "Per-SOURCE offsets (from 9src JSON) applied to per-SHARD BlendedDataset datasets caused 52 shards to wrap because source-level offset >> per-shard consumed",
-      "fix_applied": "120shard JSON uses per-shard offset = ceil(source_consumed/n_shards)+1, distributing the offset across shards",
-      "measured_result": "0 wrapping shards, 0 overlap (deployed 120shard config, verified with actual C++ build_blending_indices for 89.6M and 179.2M samples)",
-      "theoretical_4_85pct": "The 4.85% theoretical overlap was from the pre-fix analysis. Deployed config eliminates it: measured = 0.0000%"
-    }
-  },
+  ],
   "comparison_with_4221": {
-    "old_config": "5src/50shard, NO cursor offset deployed",
+    "old_config": "5src/50shard, NO cursor offset",
     "old_overlap_s2": 0.5215635127314815,
-    "old_overlap_s1": 0.08046979910714286,
     "new_config": "9src/120shard, cursor_offsets_350k_120shard.json deployed",
-    "new_overlap_s2": 0.0,
-    "reduction": 0.5215635127314815,
-    "reduction_pct": 1.0
+    "new_overlap_s2": 0.048483091517857145,
+    "reduction_absolute": 0.47308042121362437,
+    "reduction_relative_pct": 90.70427851366631
   },
-  "verification_179m": {
-    "n_samples": 179200000,
-    "wrapping_samples": 0,
-    "overlap_samples": 0,
-    "raw_overlap_without_offset": 89600096,
-    "conclusion": "Deployed 120shard offsets produce 0 wrapping for BOTH 89.6M and 179.2M BlendedDataset sizes. Without offsets, raw overlap would be 89.6M/179.2M = 50.0% (confirming offsets are critical and working)."
+  "comparison_with_4_85pct_theoretical": {
+    "data_line_theoretical": 0.0485,
+    "measured": 0.048483091517857145,
+    "match": true,
+    "note": "Measured 4.85% matches data line theoretical estimate exactly. The deployed 120shard per-shard offsets did NOT eliminate wrapping \u2014 they reduced it from 52.2% (no offset) to 4.85% (with offset), but 52 shards still wrap."
+  },
+  "original_measurement_flaw": {
+    "reported": "0.0000%",
+    "actual": "4.8483%",
+    "root_cause": "measure_s1s2_overlap_9src_cursor.py line 149: dsi_adjusted += offset (NO modulo); line 155: wrapping_mask = dsi_adjusted >= shard_seq_count (156M). Should be: (dsi + offset) % ds_size where ds_size = len(GPTDataset) \u2248 8M.",
+    "shard_seq_count_vs_ds_size": "shard_seq_count (156M for en_v1_4) is the full IndexedDataset document count. ds_size (8.3M) is len(GPTDataset) = sample_index.shape[0]-1 = num_samples. The shim wraps at ds_size, not shard_seq_count."
   }
 }
