@@ -2,7 +2,7 @@
 
 WAITING: 0
 
-## 🔴 9×100 run2 · 1-arm 串行模式 · wake716 12:37
+## 🔴 9×100 run2 · 1-arm 串行模式 · wake717 12:48
 
 ### ✅ 用户令 2026-12-07 10:3x · 切个人 token plan + 修 429 + 降并发到 1 臂 · 已执行
 
@@ -11,19 +11,19 @@ WAITING: 0
 3. **降并发到 1 臂** ✅：仅保留 arm6 串行跑
 4. **ETA 改实时吞吐** ✅ · **进度带时间戳** ✅
 
-### Token 预算（12:37 实测 · 5h rolling window · 个人 key）
+### Token 预算（12:48 实测 · 5h rolling window · 个人 key）
 
 | 项 | 值 |
 |:--|:--|
 | 预算 | 100M tok / 5h 滚动窗口（个人 key 独立额度池） |
-| arm6 5h 用量 | **32.41M (32.4%)** / 485 reqs · last=12:36:55 |
-| 窗口剩余 | 67.59M (67.6%) ✅ 远未到 80% |
+| arm6 5h 用量 | **38.08M (38.1%)** / 583 reqs · last=12:46:29 |
+| 窗口剩余 | 61.92M (61.9%) ✅ 远未到 80% |
 | 接近 80% 即停当前臂等窗口刷新 | 80M tok |
 
-### 9×100 run2 进度（12:37 · wake716 · 1-arm 串行 · arm6 活跃）
+### 9×100 run2 进度（12:48 · wake717 · 1-arm 串行 · arm6 活跃）
 
 > ⚠️ **pending 口径修正**：runner 的 `pending` = empty-patch 重试 + 从未触及，**非** `100-done`。
-> arm6 done=101 files（69 非空 patch），仍跑 empty-patch 重试（runner pending ~32）。
+> arm6 done=101 files（73 非空 patch），仍跑 28 empty-patch 重试（runner 单趟，~137s/case → ETA ~13:11）。
 
 | arm | done/100 | non_empty_patch | last_success | 状态 |
 |:--|:--|:--|:--|:--|
@@ -33,20 +33,20 @@ WAITING: 0
 | 3 | 77 | 43 | 11:06:06 | ⏸ killed(串行待启) |
 | 4 | 80 | 45 | 11:06:50 | ⏸ killed(串行待启) |
 | 5 | 71 | 36 | 11:06:18 | ⏸ killed(串行待启) |
-| **6** | **101** | **69** | **12:36:55** | ▶️ **ACTIVE**（PID=3935879 predict · restarted 12:07:21 · 跑 empty-patch 重试 · 12:35 有 1 例 quota-blocked 但已继续） |
+| **6** | **101** | **73** | **12:46:29** | ▶️ **ACTIVE**（PID=3935879 predict · restarted 12:07:21 · 28 pending empty-patch 重试 · 当前 django-11299 · runner 单趟无外循环 → 跑完28个即退出） |
 | 7 | 75 | 40 | 11:05:28 | ⏸ killed(串行待启) |
 | 8 | 101 | 86 | 08:09:45 | ✅ DONE |
 
-- **429 = 0**（新 key 独立额度池 · arm6 gw_proxy log 485 reqs 0 429）
-- **arm6 5min 滑动窗口**：46 reqs · 0 fail · last_success=12:36:55（2s 前）· ✅ **正常推进，非卡死**
-- **实时吞吐**（arm6 only · 12:08~12:36）：~26 cases/h（12 cases in 27.5min · ~137s/case）
-- **ETA**（实时 · arm6 pending≈32 → ~1.2h → arm6 完成约 14:00）→ 其余臂按 non_empty 口径剩余 total ~412 cases → 白天 1 臂到 18:30 可跑 ~150 cases → 夜间 18:30 切 7 臂 → **预计明早完成**
-- **串行顺序**：arm6(~32 pending) → arm2 → arm1 → arm4 → arm3 → arm7 → arm5 → arm0
+- **429 = 0**（新 key 独立额度池 · arm6 gw_proxy log 583 reqs 0 429）
+- **arm6 5min 滑动窗口**：55 reqs · 0 fail · last_success=12:46:29（2min前）· ✅ **正常推进，非卡死**
+- **实时吞吐**（arm6 only · 12:07~12:46）：~24 cases/h（73-69=4 非空 in ~39min · runner 还在跑 28 pending empty retry）
+- **ETA**（实时 · arm6 28 pending × ~137s → ~64min → arm6 完成约 13:11）→ 其余 7 臂剩余 total ~412 cases → 白天 1 臂到 18:30 可跑 ~137 cases → 夜间 18:30 切 7 臂 ~276 cases → **预计 12-08 完成全部 9×100 run2**
+- **串行顺序**：arm6(~28 pending,~13:11完成) → arm2 → arm1 → arm4 → arm3 → arm7 → arm5 → arm0
 - **启动下一臂**：`ABLATION_IDS_FILE=<abs>/ablation_set_100.txt bash run/harness/serial_arm_runner.sh <arm_id> run2`
 - **token 采集✅ 双源**：pred JSON[0].usage + gw_proxy per-arm usage log
 - ablation_set_100.txt sha256=a88158d2…09c01ec
-- **系统健康**：load 28.9/224✅ · mem avail 792G✅ · 无 CPU/mem 失控 · top harness CPU=11.6%(bun)✅
-- **stray gw_proxy**：PID 2960166 port 9090 旧项目 key 残留，无臂使用，不影响
+- **系统健康**：load 32/224✅ · mem avail 829G✅ · 无 CPU/mem 失控 · top harness CPU=20.6%(bun)✅ · pretrain torchrun 不碰
+- **debug log 清理**：/tmp/gw_proxy_debug.log 426MB→truncate(12:47)，9 gw_proxy 共写一个 debug log 致膨胀
 
 ### 🔜 18:30 夜间 7 臂切换计划（用户令 2026-12-07）
 
@@ -210,11 +210,11 @@ HTTP 429 time=93.5s               （5 次 retry 全失败后返回 429）
 - **金标清单 sha256**：`a88158d237824dfbd2fb780eabefe0fdc4c2a29862eb9fa38872b2a3e09c01ec`
 
 ```
-PHASE:        9×100 run2 · 1-arm串行 · arm6 ACTIVE(84/100)·7 arms killed(串行待启)·total=719/900(79.9%)·token=22.0M/100M(22%)·ETA~44.7h
+PHASE:        9×100 run2 · 1-arm串行 · arm6 ACTIVE(73/100 nonempty·28 pending·last_success 12:46:29)·7 arms killed(串行待启)·arm8 DONE·token=38.1M/100M(38%)·ETA arm6~13:11·全臂~12-08
 已完成:       9×100 run1全done+报告; 分母bug修复; 429排查; 金标100清单; run2 token采集; 12-07切key+429消除+降并发1臂
-当前动作:     11:12 wake704 — 降并发到1臂(kill 7 runner保留arm6)·arm6 PID152953(84/100·16 remaining·last_success 11:06)·token 22.0M/100M(22%)·429=0·串行计划arm6→arm2→arm1→arm4→arm3→arm7→arm5→arm0
-下一步:       arm6跑完100→启动arm2(serial_arm_runner.sh)→逐臂串行→全臂完成→eval→带token效率ablation报告
-阻塞:         无(1臂运行·token预算77%·429=0)
+当前动作:     12:48 wake717 — arm6 PID3935879活(73 nonempty·28 pending empty retry·5min=55reqs·last 12:46:29·django-11299)·token 38.1M/100M(38%)·429=0·debug log 426MB→truncate·串行计划arm6(~13:11)→arm2→arm1→arm4→arm3→arm7→arm5→arm0
+下一步:       arm6跑完28 pending→启动arm2(serial_arm_runner.sh)→逐臂串行→18:30切7臂(项目级key 6+个人key 1)→全臂完成→eval→带token效率ablation报告
+阻塞:         无(1臂运行·token预算62%剩余·429=0)
 ERROR_COUNT:  0
 ```
 
