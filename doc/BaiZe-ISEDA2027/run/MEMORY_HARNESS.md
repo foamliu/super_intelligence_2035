@@ -2,42 +2,42 @@
 
 WAITING: 0
 
-## 🔴 9×100 run2 · 2 ARMS RUNNING (arm3/5) · 893/900 · 7 remaining · both ACTIVE · wake798 02:33
+## 🔴 9×100 run2 · 2 ARMS RUNNING (arm3/5) · 893/900 · 7 remaining · both ACTIVE · wake799 02:39
 
-### 9×100 run2 进度（02:33 · wake798 · file count + 5min sliding window）
+### 9×100 run2 进度（02:39 · wake799 · file count + 5min sliding window）
 
 | arm | files | pending | 状态 | 5min reqs | last API call |
 |:--|:--|:--|:--|:--|:--|
 | 0 | 101 | 0 | ✅ DONE | — | — |
 | 1 | 101 | 0 | ✅ DONE | — | — |
 | 2 | 101 | 0 | ✅ DONE | — | — |
-| 3 | 95 | 5 | 🟢 RUNNING sympy-12481 (~19min/1800s) | ✅ 15 | 02:32:28 |
+| 3 | 95 | 5 | 🟢 RUNNING (case#96, ~27min in) | ✅ 6 | 02:38:52 |
 | 4 | 101 | 0 | ✅ DONE | — | — |
-| 5 | 98 | 2 | 🟢 RUNNING sympy-13031 (~13min/1800s) | ✅ 182 | 02:32:33 |
+| 5 | 98 | 2 | 🟢 RUNNING (case#99, ~20min in) | ✅ 158 | 02:39:26 |
 | 6 | 101 | 0 | ✅ DONE | — | — |
 | 7 | 101 | 0 | ✅ DONE | — | — |
 | 8 | 101 | 0 | ✅ DONE | — | — |
 
 - **total done=893 / remaining=7**（7 arms DONE, arm3=95, arm5=98）· sha256(ablation_set_100)=a88158d2…09c01ec
-- **arm3**：ACTIVE — 15 API calls in 5min (port 9101→arm1.jsonl), last 02:32:28. Running sympy-12481 (~19min in, ~11min left). 4 pending after current. avg wall=18.3min/case → ETA ~84min.
-- **arm5**：ACTIVE — 182 API calls in 5min (port 9104→arm5.jsonl), last 02:32:33. Running sympy-13031 (~13min in, ~17min left). 1 pending after current. ETA ~47min.
-- **429**：none (off-hours, night mode)
-- **token budget**：project key 350.8M/500M = 70.2% (5h window 21:32-02:32) ✅ under 80% · personal key 5.9M/100M = 5.9% ✅
-- **ETA**：7 remaining (arm3: 1 running + 4 pending, arm5: 1 running + 1 pending). Parallel → max(84min, 47min) ≈ 1.4h → ~04:00
-- **CPU/内存**：load 24.34/224 ✅ · mem avail 836G ✅ · 无 >8000% 进程 · 满足硬判据
+- **arm3**：ACTIVE — 6 reqs in 5min (arm1.jsonl), last 02:38:52. Last completed case sympy-12419 at 02:12:47. Case#96 running ~27min. 4 pending after current. avg wall~25min/case → ETA ~125min → ~04:44
+- **arm5**：ACTIVE — 158 reqs in 5min (arm5.jsonl), last 02:39:26. Last completed case sympy-12489 at 02:19:21. Case#99 running ~20min. 1 pending after current. ETA ~50min → ~03:29
+- **429**：none (off-hours, night mode) · rg "429" /tmp/gw_proxy_debug.log = 0 hits
+- **token budget**：project key 350.9M/500M = 70.2% (5h window 21:42-02:42) ✅ under 80% · personal key ~0M/100M ✅ (arm8 DONE)
+- **ETA**：7 remaining (arm3: 1 running + 4 pending, arm5: 1 running + 1 pending). 10min throughput=0 completions (cases take >20min each). 30min throughput: arm3=1 case, arm5=1 case. Parallel → max(125min, 50min) ≈ 2h → ~04:44
+- **CPU/内存**：load 22.61/224 ✅ · mem avail 836G ✅ · 无 >8000% 进程 · 满足硬判据
 - **retry 规则**：仅 infra 失败 retry；空 patch + rc=0 = 能力，不 retry
-- **off-hours note**：02:33 = off-hours (18:30-09:30). 7 arms have no pending work (DONE). Only arm3/5 have remaining cases.
+- **off-hours note**：02:39 = off-hours (18:30-09:30). 7 arms DONE. Only arm3/5 have remaining cases. Both on project key.
 
-### wake798 本轮动作（02:33）
+### wake799 本轮动作（02:39）
 
-1. 5min 滑动窗口：arm3=✅ 15 reqs (port 9101→arm1.jsonl, last 02:32:28), arm5=✅ 182 reqs (port 9104→arm5.jsonl, last 02:32:33)
-2. CPU/mem：load 24.34/224, avail 836G, 无 >8000% → 满足硬判据
-3. 进度：893/900 (unchanged since wake797: arm3/arm5 still on same cases)
-4. arm3: ~19min into sympy-12481, 15 API calls in 5min → ACTIVE, ~11min left on 30min timeout
-5. arm5: ~13min into sympy-13031, 182 API calls in 5min → very ACTIVE, ~17min left
-6. 429: none
-7. token budget: project 350.8M/500M=70.2% ✅, personal 5.9M/100M=5.9% ✅
-8. gw_proxy port mapping verified: arm3→9101(project), arm5→9104(project); 9100-9105=project key, 9106-9108=personal key
+1. 5min 滑动窗口：arm3=✅ 6 reqs (arm1.jsonl, last 02:38:52), arm5=✅ 158 reqs (arm5.jsonl, last 02:39:26) → both ACTIVE, not stalled
+2. CPU/mem：load 22.61/224, avail 836G, 无 >8000% → 满足硬判据
+3. 进度：893/900 (unchanged since wake798: arm3/arm5 still on same cases, no new completions)
+4. arm3: case#96 running ~27min, 6 reqs in 5min → ACTIVE (large token per req ~50-100K, slower iteration)
+5. arm5: case#99 running ~20min, 158 reqs in 5min → very ACTIVE (rapid small requests)
+6. 429: none (rg confirmed 0 hits in debug log)
+7. token budget: project 350.9M/500M=70.2% ✅, personal ~0M/100M ✅
+8. Resolved MEMORY_VISION.md merge conflict (took HEAD/ours = vision's latest wake#2807)
 
 **下一步**：① arm3/arm5 继续跑 7 remaining cases；② 全部 900 完成 → eval → 出 run2 报告（含 token 使用量，对齐 12-06 用户令）
 
