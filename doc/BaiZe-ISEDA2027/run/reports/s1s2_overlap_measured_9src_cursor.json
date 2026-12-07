@@ -1,584 +1,1873 @@
 {
-  "measurement_time": "2026-12-07 09:34",
-  "correction": "CORRECTED measurement \u2014 original 0.0000% was WRONG due to using shard_seq_count (156M) instead of ds_size (~8M, actual GPTDataset len) as wrap boundary. The shim applies (dsi + offset) % ds_size, not dsi + offset unchecked.",
-  "methodology": {
-    "shim_behavior": "blend_hot_switch_bridge_compat.py line 88: dsi[mask] = (dsi[mask] + offset) % ds_size where ds_size = len(self.datasets[s]) = GPTDataset num_samples",
-    "ds_size_source": "Runtime log /tmp/baize_s1_baize2b_master.log [blend-hot-switch] lines (actual training values)",
-    "s2_read_range": "[89600000, 179200000) = second half of 179.2M BlendedDataset (consumed_samples includes S1 89.6M)",
-    "wrapping_check": "(dsi + offset) % ds_size < offset \u2192 wrapped into S1 consumed range",
-    "all_wrapping_in_s2": true,
-    "all_wrapping_in_s2_reason": "For all 52 wrapping shards, ds_size - offset >= samples/2, so wrapping threshold falls in second half = S2 read range"
+  "measurement_time": "2026-12-07 11:12",
+  "method": "runtime-faithful: build full 179.2M BlendedDataset via C++, apply shim (dsi+offset)%ds_size, take S2 [89.6M,179.2M)",
+  "config": {
+    "sources": 9,
+    "shards": 120,
+    "cursor_json": "/nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/data/blendswitch/cursor_offsets_350k_120shard.json",
+    "cursor_json_deployed": true,
+    "shim_file": "/nas_train/app.e0031982/code/BaiZe-ISEDA2027/blend_hot_switch_bridge_compat.py",
+    "shim_formula": "dsi[mask] = (dsi[mask] + offset) % ds_size  [line 88]",
+    "ds_size_source": "len(self.datasets[s]) = len(shuffle_index), extracted from runtime log",
+    "train_iters": 700000,
+    "gbs": 256,
+    "total_samples": 179200000,
+    "s2_switch_step": 350000,
+    "s2_start": 89600000,
+    "s2_total": 89600000,
+    "s1_total": 89600000
   },
   "overall_results": {
     "s2_total_samples": 89600000,
-    "overlap_samples": 4344085,
-    "wrapping_shards": 52,
-    "overlap_rate_s2": 0.048483091517857145,
-    "overlap_rate_s1": 0.048483091517857145
-  },
-  "by_category": {
-    "web": {
-      "s2_samples": 35840016,
-      "overlap_samples": 1001405,
-      "overlap_rate": 0.027940975249564622
-    },
-    "code": {
-      "s2_samples": 20840959,
-      "overlap_samples": 26297,
-      "overlap_rate": 0.0012617941429662618
-    },
-    "math": {
-      "s2_samples": 7114240,
-      "overlap_samples": 3316383,
-      "overlap_rate": 0.4661612484256927
-    }
+    "wrapping_samples": 4344067,
+    "overlap_samples": 4344067,
+    "overlap_rate_s2": 0.048482890625,
+    "overlap_rate_s1": 0.048482890625,
+    "n_wrapping_shards": 52,
+    "build_time_sec": 37.18120098114014
   },
   "per_source": {
     "en_v1_4": {
       "category": "web",
-      "total_s2_samples": 31360016,
-      "total_s2_wrap": 24225,
+      "is_shared": true,
+      "s2_samples": 31360000,
+      "wrapping_samples": 24223,
+      "overlap_samples": 24223,
+      "overlap_rate": 0.0007724170918367347,
       "n_shards": 16
     },
     "ufw_l1_en_hq": {
       "category": "web",
-      "total_s2_samples": 2688000,
-      "total_s2_wrap": 691266,
+      "is_shared": true,
+      "s2_samples": 2688000,
+      "wrapping_samples": 691266,
+      "overlap_samples": 691266,
+      "overlap_rate": 0.2571674107142857,
       "n_shards": 16
     },
     "ufw_zh": {
       "category": "web",
-      "total_s2_samples": 1792000,
-      "total_s2_wrap": 285914,
+      "is_shared": true,
+      "s2_samples": 1792000,
+      "wrapping_samples": 285914,
+      "overlap_samples": 285914,
+      "overlap_rate": 0.15955022321428572,
       "n_shards": 4
     },
     "code_l2": {
       "category": "code",
-      "total_s2_samples": 14694400,
-      "total_s2_wrap": 0,
+      "is_shared": true,
+      "s2_samples": 14694400,
+      "wrapping_samples": 0,
+      "overlap_samples": 0,
+      "overlap_rate": 0.0,
       "n_shards": 16
     },
     "code_l3": {
       "category": "code",
-      "total_s2_samples": 4480000,
-      "total_s2_wrap": 26297,
-      "n_shards": 16
-    },
-    "math_l1": {
-      "category": "math",
-      "total_s2_samples": 4031280,
-      "total_s2_wrap": 2506148,
-      "n_shards": 16
-    },
-    "math_l3": {
-      "category": "math",
-      "total_s2_samples": 1882320,
-      "total_s2_wrap": 810235,
+      "is_shared": true,
+      "s2_samples": 4480000,
+      "wrapping_samples": 26297,
+      "overlap_samples": 26297,
+      "overlap_rate": 0.005869866071428571,
       "n_shards": 16
     },
     "stackv3_filt": {
       "category": "code",
-      "total_s2_samples": 1666559,
-      "total_s2_wrap": 0,
-      "n_shards": 10,
-      "is_new": true
+      "is_shared": false,
+      "s2_samples": 16665600,
+      "wrapping_samples": 0,
+      "overlap_samples": 0,
+      "overlap_rate": 0.0,
+      "n_shards": 10
+    },
+    "math_l1": {
+      "category": "math",
+      "is_shared": true,
+      "s2_samples": 4031280,
+      "wrapping_samples": 2506132,
+      "overlap_samples": 2506132,
+      "overlap_rate": 0.6216715286459884,
+      "n_shards": 16
+    },
+    "math_l3": {
+      "category": "math",
+      "is_shared": true,
+      "s2_samples": 1882320,
+      "wrapping_samples": 810235,
+      "overlap_samples": 810235,
+      "overlap_rate": 0.43044487653533936,
+      "n_shards": 16
     },
     "math_new_combined": {
       "category": "math",
-      "total_s2_samples": 1200640,
-      "total_s2_wrap": 0,
-      "n_shards": 10,
-      "is_new": true
+      "is_shared": false,
+      "s2_samples": 12006400,
+      "wrapping_samples": 0,
+      "overlap_samples": 0,
+      "overlap_rate": 0.0,
+      "n_shards": 10
     }
   },
+  "per_source_shards": {
+    "en_v1_4": [
+      {
+        "shard_idx": 0,
+        "shard_name": "en_v1_4_pb_s000",
+        "s2_samples": 1960000,
+        "wrapping": 0,
+        "overlap": 0,
+        "offset": 3640001,
+        "ds_size": 8304861,
+        "is_shared": true
+      },
+      {
+        "shard_idx": 1,
+        "shard_name": "en_v1_4_pb_s001",
+        "s2_samples": 1960000,
+        "wrapping": 0,
+        "overlap": 0,
+        "offset": 3640001,
+        "ds_size": 8565654,
+        "is_shared": true
+      },
+      {
+        "shard_idx": 2,
+        "shard_name": "en_v1_4_pb_s002",
+        "s2_samples": 1960000,
+        "wrapping": 0,
+        "overlap": 0,
+        "offset": 3640001,
+        "ds_size": 7726125,
+        "is_shared": true
+      },
+      {
+        "shard_idx": 3,
+        "shard_name": "en_v1_4_pb_s003",
+        "s2_samples": 1960000,
+        "wrapping": 0,
+        "overlap": 0,
+        "offset": 3640001,
+        "ds_size": 7944731,
+        "is_shared": true
+      },
+      {
+        "shard_idx": 4,
+        "shard_name": "en_v1_4_pb_s004",
+        "s2_samples": 1960000,
+        "wrapping": 0,
+        "overlap": 0,
+        "offset": 3640001,
+        "ds_size": 8784810,
+        "is_shared": true
+      },
+      {
+        "shard_idx": 5,
+        "shard_name": "en_v1_4_pb_s005",
+        "s2_samples": 1960000,
+        "wrapping": 0,
+        "overlap": 0,
+        "offset": 3640001,
+        "ds_size": 8291122,
+        "is_shared": true
+      },
+      {
+        "shard_idx": 6,
+        "shard_name": "en_v1_4_pb_s006",
+        "s2_samples": 1960000,
+        "wrapping": 0,
+        "overlap": 0,
+        "offset": 3640001,
+        "ds_size": 8183819,
+        "is_shared": true
+      },
+      {
+        "shard_idx": 7,
+        "shard_name": "en_v1_4_pb_s007",
+        "s2_samples": 1960000,
+        "wrapping": 0,
+        "overlap": 0,
+        "offset": 3640001,
+        "ds_size": 8160930,
+        "is_shared": true
+      },
+      {
+        "shard_idx": 8,
+        "shard_name": "en_v1_4_pb_s008",
+        "s2_samples": 1960000,
+        "wrapping": 0,
+        "overlap": 0,
+        "offset": 3640001,
+        "ds_size": 8844407,
+        "is_shared": true
+      },
+      {
+        "shard_idx": 9,
+        "shard_name": "en_v1_4_pb_s009",
+        "s2_samples": 1960000,
+        "wrapping": 0,
+        "overlap": 0,
+        "offset": 3640001,
+        "ds_size": 8904215,
+        "is_shared": true
+      },
+      {
+        "shard_idx": 10,
+        "shard_name": "en_v1_4_pb_s010",
+        "s2_samples": 1960000,
+        "wrapping": 0,
+        "overlap": 0,
+        "offset": 3640001,
+        "ds_size": 9177355,
+        "is_shared": true
+      },
+      {
+        "shard_idx": 11,
+        "shard_name": "en_v1_4_pb_s011",
+        "s2_samples": 1960000,
+        "wrapping": 0,
+        "overlap": 0,
+        "offset": 3640001,
+        "ds_size": 9270793,
+        "is_shared": true
+      },
+      {
+        "shard_idx": 12,
+        "shard_name": "en_v1_4_pb_s012",
+        "s2_samples": 1960000,
+        "wrapping": 0,
+        "overlap": 0,
+        "offset": 3640001,
+        "ds_size": 9747874,
+        "is_shared": true
+      },
+      {
+        "shard_idx": 13,
+        "shard_name": "en_v1_4_pb_s013",
+        "s2_samples": 1960000,
+        "wrapping": 0,
+        "overlap": 0,
+        "offset": 3640001,
+        "ds_size": 9350546,
+        "is_shared": true
+      },
+      {
+        "shard_idx": 14,
+        "shard_name": "en_v1_4_pb_s014",
+        "s2_samples": 1960000,
+        "wrapping": 24223,
+        "overlap": 24223,
+        "offset": 3640001,
+        "ds_size": 7535778,
+        "is_shared": true
+      },
+      {
+        "shard_idx": 15,
+        "shard_name": "en_v1_4_pb_s015",
+        "s2_samples": 1960000,
+        "wrapping": 0,
+        "overlap": 0,
+        "offset": 3640001,
+        "ds_size": 7747109,
+        "is_shared": true
+      }
+    ],
+    "ufw_l1_en_hq": [
+      {
+        "shard_idx": 16,
+        "shard_name": "ufw_l1_en_hq_pb_s000",
+        "s2_samples": 168000,
+        "wrapping": 29116,
+        "overlap": 29116,
+        "offset": 280001,
+        "ds_size": 586885,
+        "is_shared": true
+      },
+      {
+        "shard_idx": 17,
+        "shard_name": "ufw_l1_en_hq_pb_s001",
+        "s2_samples": 168000,
+        "wrapping": 29161,
+        "overlap": 29161,
+        "offset": 280001,
+        "ds_size": 586840,
+        "is_shared": true
+      },
+      {
+        "shard_idx": 18,
+        "shard_name": "ufw_l1_en_hq_pb_s002",
+        "s2_samples": 168000,
+        "wrapping": 29393,
+        "overlap": 29393,
+        "offset": 280001,
+        "ds_size": 586608,
+        "is_shared": true
+      },
+      {
+        "shard_idx": 19,
+        "shard_name": "ufw_l1_en_hq_pb_s003",
+        "s2_samples": 168000,
+        "wrapping": 29598,
+        "overlap": 29598,
+        "offset": 280001,
+        "ds_size": 586403,
+        "is_shared": true
+      },
+      {
+        "shard_idx": 20,
+        "shard_name": "ufw_l1_en_hq_pb_s004",
+        "s2_samples": 168000,
+        "wrapping": 29903,
+        "overlap": 29903,
+        "offset": 280001,
+        "ds_size": 586098,
+        "is_shared": true
+      },
+      {
+        "shard_idx": 21,
+        "shard_name": "ufw_l1_en_hq_pb_s005",
+        "s2_samples": 168000,
+        "wrapping": 29520,
+        "overlap": 29520,
+        "offset": 280001,
+        "ds_size": 586481,
+        "is_shared": true
+      },
+      {
+        "shard_idx": 22,
+        "shard_name": "ufw_l1_en_hq_pb_s006",
+        "s2_samples": 168000,
+        "wrapping": 29109,
+        "overlap": 29109,
+        "offset": 280001,
+        "ds_size": 586892,
+        "is_shared": true
+      },
+      {
+        "shard_idx": 23,
+        "shard_name": "ufw_l1_en_hq_pb_s007",
+        "s2_samples": 168000,
+        "wrapping": 29043,
+        "overlap": 29043,
+        "offset": 280001,
+        "ds_size": 586958,
+        "is_shared": true
+      },
+      {
+        "shard_idx": 24,
+        "shard_name": "ufw_l1_en_hq_pb_s008",
+        "s2_samples": 168000,
+        "wrapping": 29343,
+        "overlap": 29343,
+        "offset": 280001,
+        "ds_size": 586658,
+        "is_shared": true
+      },
+      {
+        "shard_idx": 25,
+        "shard_name": "ufw_l1_en_hq_pb_s009",
+        "s2_samples": 168000,
+        "wrapping": 29815,
+        "overlap": 29815,
+        "offset": 280001,
+        "ds_size": 586186,
+        "is_shared": true
+      },
+      {
+        "shard_idx": 26,
+        "shard_name": "ufw_l1_en_hq_pb_s010",
+        "s2_samples": 168000,
+        "wrapping": 29927,
+        "overlap": 29927,
+        "offset": 280001,
+        "ds_size": 586074,
+        "is_shared": true
+      },
+      {
+        "shard_idx": 27,
+        "shard_name": "ufw_l1_en_hq_pb_s011",
+        "s2_samples": 168000,
+        "wrapping": 29416,
+        "overlap": 29416,
+        "offset": 280001,
+        "ds_size": 586585,
+        "is_shared": true
+      },
+      {
+        "shard_idx": 28,
+        "shard_name": "ufw_l1_en_hq_pb_s012",
+        "s2_samples": 168000,
+        "wrapping": 29552,
+        "overlap": 29552,
+        "offset": 280001,
+        "ds_size": 586449,
+        "is_shared": true
+      },
+      {
+        "shard_idx": 29,
+        "shard_name": "ufw_l1_en_hq_pb_s013",
+        "s2_samples": 168000,
+        "wrapping": 53439,
+        "overlap": 53439,
+        "offset": 280001,
+        "ds_size": 562562,
+        "is_shared": true
+      },
+      {
+        "shard_idx": 30,
+        "shard_name": "ufw_l1_en_hq_pb_s014",
+        "s2_samples": 168000,
+        "wrapping": 133313,
+        "overlap": 133313,
+        "offset": 280001,
+        "ds_size": 482688,
+        "is_shared": true
+      },
+      {
+        "shard_idx": 31,
+        "shard_name": "ufw_l1_en_hq_pb_s015",
+        "s2_samples": 168000,
+        "wrapping": 121618,
+        "overlap": 121618,
+        "offset": 280001,
+        "ds_size": 494383,
+        "is_shared": true
+      }
+    ],
+    "ufw_zh": [
+      {
+        "shard_idx": 32,
+        "shard_name": "ufw_zh_train_s0",
+        "s2_samples": 448000,
+        "wrapping": 71096,
+        "overlap": 71096,
+        "offset": 896001,
+        "ds_size": 1720905,
+        "is_shared": true
+      },
+      {
+        "shard_idx": 33,
+        "shard_name": "ufw_zh_train_s1",
+        "s2_samples": 448000,
+        "wrapping": 71576,
+        "overlap": 71576,
+        "offset": 896001,
+        "ds_size": 1720425,
+        "is_shared": true
+      },
+      {
+        "shard_idx": 34,
+        "shard_name": "ufw_zh_train_s2",
+        "s2_samples": 448000,
+        "wrapping": 71905,
+        "overlap": 71905,
+        "offset": 896001,
+        "ds_size": 1720096,
+        "is_shared": true
+      },
+      {
+        "shard_idx": 35,
+        "shard_name": "ufw_zh_train_s3",
+        "s2_samples": 448000,
+        "wrapping": 71337,
+        "overlap": 71337,
+        "offset": 896001,
+        "ds_size": 1720664,
+        "is_shared": true
+      }
+    ],
+    "code_l2": [
+      {
+        "shard_idx": 36,
+        "shard_name": "code_l2_pb_s000",
+        "s2_samples": 918400,
+        "wrapping": 0,
+        "overlap": 0,
+        "offset": 840001,
+        "ds_size": 3341431,
+        "is_shared": true
+      },
+      {
+        "shard_idx": 37,
+        "shard_name": "code_l2_pb_s001",
+        "s2_samples": 918400,
+        "wrapping": 0,
+        "overlap": 0,
+        "offset": 840001,
+        "ds_size": 3345777,
+        "is_shared": true
+      },
+      {
+        "shard_idx": 38,
+        "shard_name": "code_l2_pb_s002",
+        "s2_samples": 918400,
+        "wrapping": 0,
+        "overlap": 0,
+        "offset": 840001,
+        "ds_size": 3348895,
+        "is_shared": true
+      },
+      {
+        "shard_idx": 39,
+        "shard_name": "code_l2_pb_s003",
+        "s2_samples": 918400,
+        "wrapping": 0,
+        "overlap": 0,
+        "offset": 840001,
+        "ds_size": 3345592,
+        "is_shared": true
+      },
+      {
+        "shard_idx": 40,
+        "shard_name": "code_l2_pb_s004",
+        "s2_samples": 918400,
+        "wrapping": 0,
+        "overlap": 0,
+        "offset": 840001,
+        "ds_size": 3317896,
+        "is_shared": true
+      },
+      {
+        "shard_idx": 41,
+        "shard_name": "code_l2_pb_s005",
+        "s2_samples": 918400,
+        "wrapping": 0,
+        "overlap": 0,
+        "offset": 840001,
+        "ds_size": 3305439,
+        "is_shared": true
+      },
+      {
+        "shard_idx": 42,
+        "shard_name": "code_l2_pb_s006",
+        "s2_samples": 918400,
+        "wrapping": 0,
+        "overlap": 0,
+        "offset": 840001,
+        "ds_size": 3324479,
+        "is_shared": true
+      },
+      {
+        "shard_idx": 43,
+        "shard_name": "code_l2_pb_s007",
+        "s2_samples": 918400,
+        "wrapping": 0,
+        "overlap": 0,
+        "offset": 840001,
+        "ds_size": 3319536,
+        "is_shared": true
+      },
+      {
+        "shard_idx": 44,
+        "shard_name": "code_l2_pb_s008",
+        "s2_samples": 918400,
+        "wrapping": 0,
+        "overlap": 0,
+        "offset": 840001,
+        "ds_size": 3316178,
+        "is_shared": true
+      },
+      {
+        "shard_idx": 45,
+        "shard_name": "code_l2_pb_s009",
+        "s2_samples": 918400,
+        "wrapping": 0,
+        "overlap": 0,
+        "offset": 840001,
+        "ds_size": 3201392,
+        "is_shared": true
+      },
+      {
+        "shard_idx": 46,
+        "shard_name": "code_l2_pb_s010",
+        "s2_samples": 918400,
+        "wrapping": 0,
+        "overlap": 0,
+        "offset": 840001,
+        "ds_size": 3215820,
+        "is_shared": true
+      },
+      {
+        "shard_idx": 47,
+        "shard_name": "code_l2_pb_s011",
+        "s2_samples": 918400,
+        "wrapping": 0,
+        "overlap": 0,
+        "offset": 840001,
+        "ds_size": 3254563,
+        "is_shared": true
+      },
+      {
+        "shard_idx": 48,
+        "shard_name": "code_l2_pb_s012",
+        "s2_samples": 918400,
+        "wrapping": 0,
+        "overlap": 0,
+        "offset": 840001,
+        "ds_size": 2971698,
+        "is_shared": true
+      },
+      {
+        "shard_idx": 49,
+        "shard_name": "code_l2_pb_s013",
+        "s2_samples": 918400,
+        "wrapping": 0,
+        "overlap": 0,
+        "offset": 840001,
+        "ds_size": 2902584,
+        "is_shared": true
+      },
+      {
+        "shard_idx": 50,
+        "shard_name": "code_l2_pb_s014",
+        "s2_samples": 918400,
+        "wrapping": 0,
+        "overlap": 0,
+        "offset": 840001,
+        "ds_size": 2965559,
+        "is_shared": true
+      },
+      {
+        "shard_idx": 51,
+        "shard_name": "code_l2_pb_s015",
+        "s2_samples": 918400,
+        "wrapping": 0,
+        "overlap": 0,
+        "offset": 840001,
+        "ds_size": 2969738,
+        "is_shared": true
+      }
+    ],
+    "code_l3": [
+      {
+        "shard_idx": 52,
+        "shard_name": "code_l3_pb_s000",
+        "s2_samples": 280000,
+        "wrapping": 0,
+        "overlap": 0,
+        "offset": 224001,
+        "ds_size": 1017487,
+        "is_shared": true
+      },
+      {
+        "shard_idx": 53,
+        "shard_name": "code_l3_pb_s001",
+        "s2_samples": 280000,
+        "wrapping": 0,
+        "overlap": 0,
+        "offset": 224001,
+        "ds_size": 1017245,
+        "is_shared": true
+      },
+      {
+        "shard_idx": 54,
+        "shard_name": "code_l3_pb_s002",
+        "s2_samples": 280000,
+        "wrapping": 0,
+        "overlap": 0,
+        "offset": 224001,
+        "ds_size": 1007232,
+        "is_shared": true
+      },
+      {
+        "shard_idx": 55,
+        "shard_name": "code_l3_pb_s003",
+        "s2_samples": 280000,
+        "wrapping": 0,
+        "overlap": 0,
+        "offset": 224001,
+        "ds_size": 995534,
+        "is_shared": true
+      },
+      {
+        "shard_idx": 56,
+        "shard_name": "code_l3_pb_s004",
+        "s2_samples": 280000,
+        "wrapping": 0,
+        "overlap": 0,
+        "offset": 224001,
+        "ds_size": 995742,
+        "is_shared": true
+      },
+      {
+        "shard_idx": 57,
+        "shard_name": "code_l3_pb_s005",
+        "s2_samples": 280000,
+        "wrapping": 0,
+        "overlap": 0,
+        "offset": 224001,
+        "ds_size": 1002018,
+        "is_shared": true
+      },
+      {
+        "shard_idx": 58,
+        "shard_name": "code_l3_pb_s006",
+        "s2_samples": 280000,
+        "wrapping": 0,
+        "overlap": 0,
+        "offset": 224001,
+        "ds_size": 1018161,
+        "is_shared": true
+      },
+      {
+        "shard_idx": 59,
+        "shard_name": "code_l3_pb_s007",
+        "s2_samples": 280000,
+        "wrapping": 0,
+        "overlap": 0,
+        "offset": 224001,
+        "ds_size": 1011896,
+        "is_shared": true
+      },
+      {
+        "shard_idx": 60,
+        "shard_name": "code_l3_pb_s008",
+        "s2_samples": 280000,
+        "wrapping": 0,
+        "overlap": 0,
+        "offset": 224001,
+        "ds_size": 1012684,
+        "is_shared": true
+      },
+      {
+        "shard_idx": 61,
+        "shard_name": "code_l3_pb_s009",
+        "s2_samples": 280000,
+        "wrapping": 0,
+        "overlap": 0,
+        "offset": 224001,
+        "ds_size": 1010350,
+        "is_shared": true
+      },
+      {
+        "shard_idx": 62,
+        "shard_name": "code_l3_pb_s010",
+        "s2_samples": 280000,
+        "wrapping": 0,
+        "overlap": 0,
+        "offset": 224001,
+        "ds_size": 1009245,
+        "is_shared": true
+      },
+      {
+        "shard_idx": 63,
+        "shard_name": "code_l3_pb_s011",
+        "s2_samples": 280000,
+        "wrapping": 0,
+        "overlap": 0,
+        "offset": 224001,
+        "ds_size": 1009186,
+        "is_shared": true
+      },
+      {
+        "shard_idx": 64,
+        "shard_name": "code_l3_pb_s012",
+        "s2_samples": 280000,
+        "wrapping": 0,
+        "overlap": 0,
+        "offset": 224001,
+        "ds_size": 1019091,
+        "is_shared": true
+      },
+      {
+        "shard_idx": 65,
+        "shard_name": "code_l3_pb_s013",
+        "s2_samples": 280000,
+        "wrapping": 0,
+        "overlap": 0,
+        "offset": 224001,
+        "ds_size": 993587,
+        "is_shared": true
+      },
+      {
+        "shard_idx": 66,
+        "shard_name": "code_l3_pb_s014",
+        "s2_samples": 280000,
+        "wrapping": 0,
+        "overlap": 0,
+        "offset": 224001,
+        "ds_size": 823912,
+        "is_shared": true
+      },
+      {
+        "shard_idx": 67,
+        "shard_name": "code_l3_pb_s015",
+        "s2_samples": 280000,
+        "wrapping": 26297,
+        "overlap": 26297,
+        "offset": 224001,
+        "ds_size": 757704,
+        "is_shared": true
+      }
+    ],
+    "stackv3_filt": [
+      {
+        "shard_idx": 68,
+        "shard_name": "stackv3_filt_s000",
+        "s2_samples": 1666560,
+        "wrapping": 0,
+        "overlap": 0,
+        "offset": 0,
+        "ds_size": 0,
+        "is_shared": false
+      },
+      {
+        "shard_idx": 69,
+        "shard_name": "stackv3_filt_s001",
+        "s2_samples": 1666560,
+        "wrapping": 0,
+        "overlap": 0,
+        "offset": 0,
+        "ds_size": 0,
+        "is_shared": false
+      },
+      {
+        "shard_idx": 70,
+        "shard_name": "stackv3_filt_s002",
+        "s2_samples": 1666560,
+        "wrapping": 0,
+        "overlap": 0,
+        "offset": 0,
+        "ds_size": 0,
+        "is_shared": false
+      },
+      {
+        "shard_idx": 71,
+        "shard_name": "stackv3_filt_s003",
+        "s2_samples": 1666560,
+        "wrapping": 0,
+        "overlap": 0,
+        "offset": 0,
+        "ds_size": 0,
+        "is_shared": false
+      },
+      {
+        "shard_idx": 72,
+        "shard_name": "stackv3_filt_s004",
+        "s2_samples": 1666560,
+        "wrapping": 0,
+        "overlap": 0,
+        "offset": 0,
+        "ds_size": 0,
+        "is_shared": false
+      },
+      {
+        "shard_idx": 73,
+        "shard_name": "stackv3_filt_s005",
+        "s2_samples": 1666560,
+        "wrapping": 0,
+        "overlap": 0,
+        "offset": 0,
+        "ds_size": 0,
+        "is_shared": false
+      },
+      {
+        "shard_idx": 74,
+        "shard_name": "stackv3_filt_s006",
+        "s2_samples": 1666560,
+        "wrapping": 0,
+        "overlap": 0,
+        "offset": 0,
+        "ds_size": 0,
+        "is_shared": false
+      },
+      {
+        "shard_idx": 75,
+        "shard_name": "stackv3_filt_s007",
+        "s2_samples": 1666560,
+        "wrapping": 0,
+        "overlap": 0,
+        "offset": 0,
+        "ds_size": 0,
+        "is_shared": false
+      },
+      {
+        "shard_idx": 76,
+        "shard_name": "stackv3_filt_s008",
+        "s2_samples": 1666560,
+        "wrapping": 0,
+        "overlap": 0,
+        "offset": 0,
+        "ds_size": 0,
+        "is_shared": false
+      },
+      {
+        "shard_idx": 77,
+        "shard_name": "stackv3_filt_s009",
+        "s2_samples": 1666560,
+        "wrapping": 0,
+        "overlap": 0,
+        "offset": 0,
+        "ds_size": 0,
+        "is_shared": false
+      }
+    ],
+    "math_l1": [
+      {
+        "shard_idx": 78,
+        "shard_name": "math_l1_pb_s000",
+        "s2_samples": 251955,
+        "wrapping": 110221,
+        "overlap": 110221,
+        "offset": 280001,
+        "ds_size": 673690,
+        "is_shared": true
+      },
+      {
+        "shard_idx": 79,
+        "shard_name": "math_l1_pb_s001",
+        "s2_samples": 251955,
+        "wrapping": 107903,
+        "overlap": 107903,
+        "offset": 280001,
+        "ds_size": 676008,
+        "is_shared": true
+      },
+      {
+        "shard_idx": 80,
+        "shard_name": "math_l1_pb_s002",
+        "s2_samples": 251955,
+        "wrapping": 95214,
+        "overlap": 95214,
+        "offset": 280001,
+        "ds_size": 688697,
+        "is_shared": true
+      },
+      {
+        "shard_idx": 81,
+        "shard_name": "math_l1_pb_s003",
+        "s2_samples": 251955,
+        "wrapping": 110877,
+        "overlap": 110877,
+        "offset": 280001,
+        "ds_size": 673034,
+        "is_shared": true
+      },
+      {
+        "shard_idx": 82,
+        "shard_name": "math_l1_pb_s004",
+        "s2_samples": 251955,
+        "wrapping": 146641,
+        "overlap": 146641,
+        "offset": 280001,
+        "ds_size": 637270,
+        "is_shared": true
+      },
+      {
+        "shard_idx": 83,
+        "shard_name": "math_l1_pb_s005",
+        "s2_samples": 251955,
+        "wrapping": 154270,
+        "overlap": 154270,
+        "offset": 280001,
+        "ds_size": 629641,
+        "is_shared": true
+      },
+      {
+        "shard_idx": 84,
+        "shard_name": "math_l1_pb_s006",
+        "s2_samples": 251955,
+        "wrapping": 165526,
+        "overlap": 165526,
+        "offset": 280001,
+        "ds_size": 618385,
+        "is_shared": true
+      },
+      {
+        "shard_idx": 85,
+        "shard_name": "math_l1_pb_s007",
+        "s2_samples": 251955,
+        "wrapping": 205863,
+        "overlap": 205863,
+        "offset": 280001,
+        "ds_size": 578048,
+        "is_shared": true
+      },
+      {
+        "shard_idx": 86,
+        "shard_name": "math_l1_pb_s008",
+        "s2_samples": 251955,
+        "wrapping": 195110,
+        "overlap": 195110,
+        "offset": 280001,
+        "ds_size": 588801,
+        "is_shared": true
+      },
+      {
+        "shard_idx": 87,
+        "shard_name": "math_l1_pb_s009",
+        "s2_samples": 251955,
+        "wrapping": 168354,
+        "overlap": 168354,
+        "offset": 280001,
+        "ds_size": 615557,
+        "is_shared": true
+      },
+      {
+        "shard_idx": 88,
+        "shard_name": "math_l1_pb_s010",
+        "s2_samples": 251955,
+        "wrapping": 144716,
+        "overlap": 144716,
+        "offset": 280001,
+        "ds_size": 639195,
+        "is_shared": true
+      },
+      {
+        "shard_idx": 89,
+        "shard_name": "math_l1_pb_s011",
+        "s2_samples": 251955,
+        "wrapping": 218462,
+        "overlap": 218462,
+        "offset": 280001,
+        "ds_size": 565449,
+        "is_shared": true
+      },
+      {
+        "shard_idx": 90,
+        "shard_name": "math_l1_pb_s012",
+        "s2_samples": 251955,
+        "wrapping": 195278,
+        "overlap": 195278,
+        "offset": 280001,
+        "ds_size": 588633,
+        "is_shared": true
+      },
+      {
+        "shard_idx": 91,
+        "shard_name": "math_l1_pb_s013",
+        "s2_samples": 251955,
+        "wrapping": 161644,
+        "overlap": 161644,
+        "offset": 280001,
+        "ds_size": 622267,
+        "is_shared": true
+      },
+      {
+        "shard_idx": 92,
+        "shard_name": "math_l1_pb_s014",
+        "s2_samples": 251955,
+        "wrapping": 167018,
+        "overlap": 167018,
+        "offset": 280001,
+        "ds_size": 616893,
+        "is_shared": true
+      },
+      {
+        "shard_idx": 93,
+        "shard_name": "math_l1_pb_s015",
+        "s2_samples": 251955,
+        "wrapping": 159035,
+        "overlap": 159035,
+        "offset": 280001,
+        "ds_size": 624876,
+        "is_shared": true
+      }
+    ],
+    "math_l3": [
+      {
+        "shard_idx": 94,
+        "shard_name": "math_l3_pb_s000",
+        "s2_samples": 117645,
+        "wrapping": 0,
+        "overlap": 0,
+        "offset": 112001,
+        "ds_size": 347987,
+        "is_shared": true
+      },
+      {
+        "shard_idx": 95,
+        "shard_name": "math_l3_pb_s001",
+        "s2_samples": 117645,
+        "wrapping": 0,
+        "overlap": 0,
+        "offset": 112001,
+        "ds_size": 357807,
+        "is_shared": true
+      },
+      {
+        "shard_idx": 96,
+        "shard_name": "math_l3_pb_s002",
+        "s2_samples": 117645,
+        "wrapping": 6376,
+        "overlap": 6376,
+        "offset": 112001,
+        "ds_size": 340915,
+        "is_shared": true
+      },
+      {
+        "shard_idx": 97,
+        "shard_name": "math_l3_pb_s003",
+        "s2_samples": 117645,
+        "wrapping": 61817,
+        "overlap": 61817,
+        "offset": 112001,
+        "ds_size": 285474,
+        "is_shared": true
+      },
+      {
+        "shard_idx": 98,
+        "shard_name": "math_l3_pb_s004",
+        "s2_samples": 117645,
+        "wrapping": 61937,
+        "overlap": 61937,
+        "offset": 112001,
+        "ds_size": 285354,
+        "is_shared": true
+      },
+      {
+        "shard_idx": 99,
+        "shard_name": "math_l3_pb_s005",
+        "s2_samples": 117645,
+        "wrapping": 61822,
+        "overlap": 61822,
+        "offset": 112001,
+        "ds_size": 285469,
+        "is_shared": true
+      },
+      {
+        "shard_idx": 100,
+        "shard_name": "math_l3_pb_s006",
+        "s2_samples": 117645,
+        "wrapping": 61762,
+        "overlap": 61762,
+        "offset": 112001,
+        "ds_size": 285529,
+        "is_shared": true
+      },
+      {
+        "shard_idx": 101,
+        "shard_name": "math_l3_pb_s007",
+        "s2_samples": 117645,
+        "wrapping": 61852,
+        "overlap": 61852,
+        "offset": 112001,
+        "ds_size": 285439,
+        "is_shared": true
+      },
+      {
+        "shard_idx": 102,
+        "shard_name": "math_l3_pb_s008",
+        "s2_samples": 117645,
+        "wrapping": 61795,
+        "overlap": 61795,
+        "offset": 112001,
+        "ds_size": 285496,
+        "is_shared": true
+      },
+      {
+        "shard_idx": 103,
+        "shard_name": "math_l3_pb_s009",
+        "s2_samples": 117645,
+        "wrapping": 61864,
+        "overlap": 61864,
+        "offset": 112001,
+        "ds_size": 285427,
+        "is_shared": true
+      },
+      {
+        "shard_idx": 104,
+        "shard_name": "math_l3_pb_s010",
+        "s2_samples": 117645,
+        "wrapping": 61666,
+        "overlap": 61666,
+        "offset": 112001,
+        "ds_size": 285625,
+        "is_shared": true
+      },
+      {
+        "shard_idx": 105,
+        "shard_name": "math_l3_pb_s011",
+        "s2_samples": 117645,
+        "wrapping": 61765,
+        "overlap": 61765,
+        "offset": 112001,
+        "ds_size": 285526,
+        "is_shared": true
+      },
+      {
+        "shard_idx": 106,
+        "shard_name": "math_l3_pb_s012",
+        "s2_samples": 117645,
+        "wrapping": 61857,
+        "overlap": 61857,
+        "offset": 112001,
+        "ds_size": 285434,
+        "is_shared": true
+      },
+      {
+        "shard_idx": 107,
+        "shard_name": "math_l3_pb_s013",
+        "s2_samples": 117645,
+        "wrapping": 61903,
+        "overlap": 61903,
+        "offset": 112001,
+        "ds_size": 285388,
+        "is_shared": true
+      },
+      {
+        "shard_idx": 108,
+        "shard_name": "math_l3_pb_s014",
+        "s2_samples": 117645,
+        "wrapping": 62000,
+        "overlap": 62000,
+        "offset": 112001,
+        "ds_size": 285291,
+        "is_shared": true
+      },
+      {
+        "shard_idx": 109,
+        "shard_name": "math_l3_pb_s015",
+        "s2_samples": 117645,
+        "wrapping": 61819,
+        "overlap": 61819,
+        "offset": 112001,
+        "ds_size": 285472,
+        "is_shared": true
+      }
+    ],
+    "math_new_combined": [
+      {
+        "shard_idx": 110,
+        "shard_name": "math_new_combined_s000",
+        "s2_samples": 1200640,
+        "wrapping": 0,
+        "overlap": 0,
+        "offset": 0,
+        "ds_size": 0,
+        "is_shared": false
+      },
+      {
+        "shard_idx": 111,
+        "shard_name": "math_new_combined_s001",
+        "s2_samples": 1200640,
+        "wrapping": 0,
+        "overlap": 0,
+        "offset": 0,
+        "ds_size": 0,
+        "is_shared": false
+      },
+      {
+        "shard_idx": 112,
+        "shard_name": "math_new_combined_s002",
+        "s2_samples": 1200640,
+        "wrapping": 0,
+        "overlap": 0,
+        "offset": 0,
+        "ds_size": 0,
+        "is_shared": false
+      },
+      {
+        "shard_idx": 113,
+        "shard_name": "math_new_combined_s003",
+        "s2_samples": 1200640,
+        "wrapping": 0,
+        "overlap": 0,
+        "offset": 0,
+        "ds_size": 0,
+        "is_shared": false
+      },
+      {
+        "shard_idx": 114,
+        "shard_name": "math_new_combined_s004",
+        "s2_samples": 1200640,
+        "wrapping": 0,
+        "overlap": 0,
+        "offset": 0,
+        "ds_size": 0,
+        "is_shared": false
+      },
+      {
+        "shard_idx": 115,
+        "shard_name": "math_new_combined_s005",
+        "s2_samples": 1200640,
+        "wrapping": 0,
+        "overlap": 0,
+        "offset": 0,
+        "ds_size": 0,
+        "is_shared": false
+      },
+      {
+        "shard_idx": 116,
+        "shard_name": "math_new_combined_s006",
+        "s2_samples": 1200640,
+        "wrapping": 0,
+        "overlap": 0,
+        "offset": 0,
+        "ds_size": 0,
+        "is_shared": false
+      },
+      {
+        "shard_idx": 117,
+        "shard_name": "math_new_combined_s007",
+        "s2_samples": 1200640,
+        "wrapping": 0,
+        "overlap": 0,
+        "offset": 0,
+        "ds_size": 0,
+        "is_shared": false
+      },
+      {
+        "shard_idx": 118,
+        "shard_name": "math_new_combined_s008",
+        "s2_samples": 1200640,
+        "wrapping": 0,
+        "overlap": 0,
+        "offset": 0,
+        "ds_size": 0,
+        "is_shared": false
+      },
+      {
+        "shard_idx": 119,
+        "shard_name": "math_new_combined_s009",
+        "s2_samples": 1200640,
+        "wrapping": 0,
+        "overlap": 0,
+        "offset": 0,
+        "ds_size": 0,
+        "is_shared": false
+      }
+    ]
+  },
+  "by_category": {
+    "web": {
+      "s2_samples": 35840000,
+      "wrapping_samples": 1001403,
+      "overlap_samples": 1001403,
+      "overlap_rate": 0.027940931919642857
+    },
+    "code": {
+      "s2_samples": 35840000,
+      "wrapping_samples": 26297,
+      "overlap_samples": 26297,
+      "overlap_rate": 0.0007337332589285714
+    },
+    "math": {
+      "s2_samples": 17920000,
+      "wrapping_samples": 3316367,
+      "overlap_samples": 3316367,
+      "overlap_rate": 0.18506512276785714
+    }
+  },
+  "shuffle_verification": {
+    "cache_dir": "/nas_user/app.e0031982/datasets/pre-blend/en_v1_4/en_v1_4_pb_s000/cache/GPTDataset_indices",
+    "n_configs": 8,
+    "shuffle_len": 8304861,
+    "shuffle_dtype": "uint32",
+    "match_count": 8304861,
+    "match_rate": 1.0,
+    "verified": true,
+    "config_num_samples": {
+      "17cd26c3063b4005": 3939602,
+      "1cfc290ba45c9503": 315,
+      "211fbab2126575d2": 7316402,
+      "2abe4eb8d18423da": 3934741,
+      "2c166eb589bdd2c3": 282,
+      "839eba54c56678f3": 2274838,
+      "b6928f3b721ecffa": 3939600,
+      "d144cc59d0bb3d2a": 3939538
+    }
+  },
+  "doc_id_verification": [
+    {
+      "shard": "math_l1_pb_s014",
+      "shard_idx": 92,
+      "ds_size": 616893,
+      "offset": 280001,
+      "n_overlap_total": 167018,
+      "n_sampled": 100,
+      "n_overlap_doc_ids": 100,
+      "s1_sample_size": 50000,
+      "s1_sample_intersection": 19,
+      "s1_full_check_size": 200000,
+      "s1_full_intersection": 100,
+      "doc_overlap_verified": true
+    },
+    {
+      "shard": "math_l1_pb_s007",
+      "shard_idx": 85,
+      "ds_size": 578048,
+      "offset": 280001,
+      "n_overlap_total": 205863,
+      "n_sampled": 100,
+      "n_overlap_doc_ids": 100,
+      "s1_sample_size": 50000,
+      "s1_sample_intersection": 20,
+      "s1_full_check_size": 200000,
+      "s1_full_intersection": 97,
+      "doc_overlap_verified": true
+    },
+    {
+      "shard": "math_l1_pb_s011",
+      "shard_idx": 89,
+      "ds_size": 565449,
+      "offset": 280001,
+      "n_overlap_total": 218462,
+      "n_sampled": 100,
+      "n_overlap_doc_ids": 100,
+      "s1_sample_size": 50000,
+      "s1_sample_intersection": 16,
+      "s1_full_check_size": 200000,
+      "s1_full_intersection": 92,
+      "doc_overlap_verified": true
+    },
+    {
+      "shard": "math_l1_pb_s012",
+      "shard_idx": 90,
+      "ds_size": 588633,
+      "offset": 280001,
+      "n_overlap_total": 195278,
+      "n_sampled": 100,
+      "n_overlap_doc_ids": 100,
+      "s1_sample_size": 50000,
+      "s1_sample_intersection": 25,
+      "s1_full_check_size": 200000,
+      "s1_full_intersection": 100,
+      "doc_overlap_verified": true
+    },
+    {
+      "shard": "ufw_l1_en_hq_pb_s012",
+      "shard_idx": 28,
+      "ds_size": 586449,
+      "offset": 280001,
+      "n_overlap_total": 29552,
+      "n_sampled": 100,
+      "n_overlap_doc_ids": 100,
+      "s1_sample_size": 50000,
+      "s1_sample_intersection": 19,
+      "s1_full_check_size": 200000,
+      "s1_full_intersection": 100,
+      "doc_overlap_verified": true
+    }
+  ],
   "wrapping_shards": [
     {
-      "shard_name": "math_l1_pb_s011",
-      "source": "math_l1",
-      "offset": 280001,
-      "ds_size": 565449,
-      "samples_full": 503911,
-      "s2_wrap": 218463,
-      "wrap_pct": 86.70715008632493
-    },
-    {
-      "shard_name": "math_l1_pb_s007",
-      "source": "math_l1",
-      "offset": 280001,
-      "ds_size": 578048,
-      "samples_full": 503911,
-      "s2_wrap": 205864,
-      "wrap_pct": 81.70665396598599
-    },
-    {
-      "shard_name": "math_l1_pb_s012",
-      "source": "math_l1",
-      "offset": 280001,
-      "ds_size": 588633,
-      "samples_full": 503911,
-      "s2_wrap": 195279,
-      "wrap_pct": 77.50550693576234
-    },
-    {
-      "shard_name": "math_l1_pb_s008",
-      "source": "math_l1",
-      "offset": 280001,
-      "ds_size": 588801,
-      "samples_full": 503911,
-      "s2_wrap": 195111,
-      "wrap_pct": 77.43882836220753
-    },
-    {
-      "shard_name": "math_l1_pb_s009",
-      "source": "math_l1",
-      "offset": 280001,
-      "ds_size": 615557,
-      "samples_full": 503911,
-      "s2_wrap": 168355,
-      "wrap_pct": 66.81947173106309
-    },
-    {
-      "shard_name": "math_l1_pb_s014",
-      "source": "math_l1",
-      "offset": 280001,
-      "ds_size": 616893,
-      "samples_full": 503911,
-      "s2_wrap": 167019,
-      "wrap_pct": 66.28921831279395
-    },
-    {
-      "shard_name": "math_l1_pb_s006",
-      "source": "math_l1",
-      "offset": 280001,
-      "ds_size": 618385,
-      "samples_full": 503911,
-      "s2_wrap": 165527,
-      "wrap_pct": 65.69704907622392
-    },
-    {
-      "shard_name": "math_l1_pb_s013",
-      "source": "math_l1",
-      "offset": 280001,
-      "ds_size": 622267,
-      "samples_full": 503911,
-      "s2_wrap": 161645,
-      "wrap_pct": 64.15629775158263
-    },
-    {
-      "shard_name": "math_l1_pb_s015",
-      "source": "math_l1",
-      "offset": 280001,
-      "ds_size": 624876,
-      "samples_full": 503911,
-      "s2_wrap": 159036,
-      "wrap_pct": 63.120795380127404
-    },
-    {
-      "shard_name": "math_l1_pb_s005",
-      "source": "math_l1",
-      "offset": 280001,
-      "ds_size": 629641,
-      "samples_full": 503911,
-      "s2_wrap": 154271,
-      "wrap_pct": 61.229584648052224
-    },
-    {
-      "shard_name": "math_l1_pb_s004",
-      "source": "math_l1",
-      "offset": 280001,
-      "ds_size": 637270,
-      "samples_full": 503911,
-      "s2_wrap": 146642,
-      "wrap_pct": 58.20166299537616
-    },
-    {
-      "shard_name": "math_l1_pb_s010",
-      "source": "math_l1",
-      "offset": 280001,
-      "ds_size": 639195,
-      "samples_full": 503911,
-      "s2_wrap": 144717,
-      "wrap_pct": 57.43763767339406
-    },
-    {
-      "shard_name": "ufw_l1_en_hq_pb_s014",
-      "source": "ufw_l1_en_hq",
-      "offset": 280001,
-      "ds_size": 482688,
-      "samples_full": 336000,
-      "s2_wrap": 133313,
-      "wrap_pct": 79.35297619047618
-    },
-    {
-      "shard_name": "ufw_l1_en_hq_pb_s015",
-      "source": "ufw_l1_en_hq",
-      "offset": 280001,
-      "ds_size": 494383,
-      "samples_full": 336000,
-      "s2_wrap": 121618,
-      "wrap_pct": 72.39166666666667
-    },
-    {
-      "shard_name": "math_l1_pb_s003",
-      "source": "math_l1",
-      "offset": 280001,
-      "ds_size": 673034,
-      "samples_full": 503911,
-      "s2_wrap": 110878,
-      "wrap_pct": 44.00706475362664
-    },
-    {
-      "shard_name": "math_l1_pb_s000",
-      "source": "math_l1",
-      "offset": 280001,
-      "ds_size": 673690,
-      "samples_full": 503911,
-      "s2_wrap": 110222,
-      "wrap_pct": 43.74670079974599
-    },
-    {
-      "shard_name": "math_l1_pb_s001",
-      "source": "math_l1",
-      "offset": 280001,
-      "ds_size": 676008,
-      "samples_full": 503911,
-      "s2_wrap": 107904,
-      "wrap_pct": 42.826695243198195
-    },
-    {
-      "shard_name": "math_l1_pb_s002",
-      "source": "math_l1",
-      "offset": 280001,
-      "ds_size": 688697,
-      "samples_full": 503911,
-      "s2_wrap": 95215,
-      "wrap_pct": 37.790478458454885
-    },
-    {
-      "shard_name": "ufw_zh_train_s2",
-      "source": "ufw_zh",
-      "offset": 896001,
-      "ds_size": 1720096,
-      "samples_full": 896000,
-      "s2_wrap": 71905,
-      "wrap_pct": 16.050223214285715
-    },
-    {
-      "shard_name": "ufw_zh_train_s1",
-      "source": "ufw_zh",
-      "offset": 896001,
-      "ds_size": 1720425,
-      "samples_full": 896000,
-      "s2_wrap": 71576,
-      "wrap_pct": 15.976785714285716
-    },
-    {
-      "shard_name": "ufw_zh_train_s3",
-      "source": "ufw_zh",
-      "offset": 896001,
-      "ds_size": 1720664,
-      "samples_full": 896000,
-      "s2_wrap": 71337,
-      "wrap_pct": 15.9234375
-    },
-    {
-      "shard_name": "ufw_zh_train_s0",
-      "source": "ufw_zh",
-      "offset": 896001,
-      "ds_size": 1720905,
-      "samples_full": 896000,
-      "s2_wrap": 71096,
-      "wrap_pct": 15.869642857142857
-    },
-    {
-      "shard_name": "math_l3_pb_s014",
-      "source": "math_l3",
-      "offset": 112001,
-      "ds_size": 285291,
-      "samples_full": 235290,
-      "s2_wrap": 62000,
-      "wrap_pct": 52.70092226613966
-    },
-    {
-      "shard_name": "math_l3_pb_s004",
-      "source": "math_l3",
-      "offset": 112001,
-      "ds_size": 285354,
-      "samples_full": 235290,
-      "s2_wrap": 61937,
-      "wrap_pct": 52.64737132899826
-    },
-    {
-      "shard_name": "math_l3_pb_s013",
-      "source": "math_l3",
-      "offset": 112001,
-      "ds_size": 285388,
-      "samples_full": 235290,
-      "s2_wrap": 61903,
-      "wrap_pct": 52.618470823239406
-    },
-    {
-      "shard_name": "math_l3_pb_s009",
-      "source": "math_l3",
-      "offset": 112001,
-      "ds_size": 285427,
-      "samples_full": 235290,
-      "s2_wrap": 61864,
-      "wrap_pct": 52.58532024310425
-    },
-    {
-      "shard_name": "math_l3_pb_s012",
-      "source": "math_l3",
-      "offset": 112001,
-      "ds_size": 285434,
-      "samples_full": 235290,
-      "s2_wrap": 61857,
-      "wrap_pct": 52.57937013897743
-    },
-    {
-      "shard_name": "math_l3_pb_s007",
-      "source": "math_l3",
-      "offset": 112001,
-      "ds_size": 285439,
-      "samples_full": 235290,
-      "s2_wrap": 61852,
-      "wrap_pct": 52.57512006460113
-    },
-    {
-      "shard_name": "math_l3_pb_s005",
-      "source": "math_l3",
-      "offset": 112001,
-      "ds_size": 285469,
-      "samples_full": 235290,
-      "s2_wrap": 61822,
-      "wrap_pct": 52.54961961834332
-    },
-    {
-      "shard_name": "math_l3_pb_s015",
-      "source": "math_l3",
-      "offset": 112001,
-      "ds_size": 285472,
-      "samples_full": 235290,
-      "s2_wrap": 61819,
-      "wrap_pct": 52.54706957371754
-    },
-    {
-      "shard_name": "math_l3_pb_s003",
-      "source": "math_l3",
-      "offset": 112001,
-      "ds_size": 285474,
-      "samples_full": 235290,
-      "s2_wrap": 61817,
-      "wrap_pct": 52.54536954396703
-    },
-    {
-      "shard_name": "math_l3_pb_s008",
-      "source": "math_l3",
-      "offset": 112001,
-      "ds_size": 285496,
-      "samples_full": 235290,
-      "s2_wrap": 61795,
-      "wrap_pct": 52.5266692167113
-    },
-    {
-      "shard_name": "math_l3_pb_s011",
-      "source": "math_l3",
-      "offset": 112001,
-      "ds_size": 285526,
-      "samples_full": 235290,
-      "s2_wrap": 61765,
-      "wrap_pct": 52.50116877045349
-    },
-    {
-      "shard_name": "math_l3_pb_s006",
-      "source": "math_l3",
-      "offset": 112001,
-      "ds_size": 285529,
-      "samples_full": 235290,
-      "s2_wrap": 61762,
-      "wrap_pct": 52.498618725827704
-    },
-    {
-      "shard_name": "math_l3_pb_s010",
-      "source": "math_l3",
-      "offset": 112001,
-      "ds_size": 285625,
-      "samples_full": 235290,
-      "s2_wrap": 61666,
-      "wrap_pct": 52.417017297802715
-    },
-    {
-      "shard_name": "ufw_l1_en_hq_pb_s013",
-      "source": "ufw_l1_en_hq",
-      "offset": 280001,
-      "ds_size": 562562,
-      "samples_full": 336000,
-      "s2_wrap": 53439,
-      "wrap_pct": 31.808928571428574
-    },
-    {
-      "shard_name": "ufw_l1_en_hq_pb_s010",
-      "source": "ufw_l1_en_hq",
-      "offset": 280001,
-      "ds_size": 586074,
-      "samples_full": 336000,
-      "s2_wrap": 29927,
-      "wrap_pct": 17.813690476190477
-    },
-    {
-      "shard_name": "ufw_l1_en_hq_pb_s004",
-      "source": "ufw_l1_en_hq",
-      "offset": 280001,
-      "ds_size": 586098,
-      "samples_full": 336000,
-      "s2_wrap": 29903,
-      "wrap_pct": 17.79940476190476
-    },
-    {
-      "shard_name": "ufw_l1_en_hq_pb_s009",
-      "source": "ufw_l1_en_hq",
-      "offset": 280001,
-      "ds_size": 586186,
-      "samples_full": 336000,
-      "s2_wrap": 29815,
-      "wrap_pct": 17.74702380952381
-    },
-    {
-      "shard_name": "ufw_l1_en_hq_pb_s003",
-      "source": "ufw_l1_en_hq",
-      "offset": 280001,
-      "ds_size": 586403,
-      "samples_full": 336000,
-      "s2_wrap": 29598,
-      "wrap_pct": 17.617857142857144
-    },
-    {
-      "shard_name": "ufw_l1_en_hq_pb_s012",
-      "source": "ufw_l1_en_hq",
-      "offset": 280001,
-      "ds_size": 586449,
-      "samples_full": 336000,
-      "s2_wrap": 29552,
-      "wrap_pct": 17.59047619047619
-    },
-    {
-      "shard_name": "ufw_l1_en_hq_pb_s005",
-      "source": "ufw_l1_en_hq",
-      "offset": 280001,
-      "ds_size": 586481,
-      "samples_full": 336000,
-      "s2_wrap": 29520,
-      "wrap_pct": 17.57142857142857
-    },
-    {
-      "shard_name": "ufw_l1_en_hq_pb_s011",
-      "source": "ufw_l1_en_hq",
-      "offset": 280001,
-      "ds_size": 586585,
-      "samples_full": 336000,
-      "s2_wrap": 29416,
-      "wrap_pct": 17.50952380952381
-    },
-    {
-      "shard_name": "ufw_l1_en_hq_pb_s002",
-      "source": "ufw_l1_en_hq",
-      "offset": 280001,
-      "ds_size": 586608,
-      "samples_full": 336000,
-      "s2_wrap": 29393,
-      "wrap_pct": 17.495833333333334
-    },
-    {
-      "shard_name": "ufw_l1_en_hq_pb_s008",
-      "source": "ufw_l1_en_hq",
-      "offset": 280001,
-      "ds_size": 586658,
-      "samples_full": 336000,
-      "s2_wrap": 29343,
-      "wrap_pct": 17.46607142857143
-    },
-    {
-      "shard_name": "ufw_l1_en_hq_pb_s001",
-      "source": "ufw_l1_en_hq",
-      "offset": 280001,
-      "ds_size": 586840,
-      "samples_full": 336000,
-      "s2_wrap": 29161,
-      "wrap_pct": 17.357738095238094
-    },
-    {
-      "shard_name": "ufw_l1_en_hq_pb_s000",
-      "source": "ufw_l1_en_hq",
-      "offset": 280001,
-      "ds_size": 586885,
-      "samples_full": 336000,
-      "s2_wrap": 29116,
-      "wrap_pct": 17.33095238095238
-    },
-    {
-      "shard_name": "ufw_l1_en_hq_pb_s006",
-      "source": "ufw_l1_en_hq",
-      "offset": 280001,
-      "ds_size": 586892,
-      "samples_full": 336000,
-      "s2_wrap": 29109,
-      "wrap_pct": 17.326785714285712
-    },
-    {
-      "shard_name": "ufw_l1_en_hq_pb_s007",
-      "source": "ufw_l1_en_hq",
-      "offset": 280001,
-      "ds_size": 586958,
-      "samples_full": 336000,
-      "s2_wrap": 29043,
-      "wrap_pct": 17.2875
-    },
-    {
-      "shard_name": "code_l3_pb_s015",
-      "source": "code_l3",
-      "offset": 224001,
-      "ds_size": 757704,
-      "samples_full": 560000,
-      "s2_wrap": 26297,
-      "wrap_pct": 9.391785714285714
-    },
-    {
+      "shard_idx": 14,
       "shard_name": "en_v1_4_pb_s014",
       "source": "en_v1_4",
       "offset": 3640001,
       "ds_size": 7535778,
-      "samples_full": 3920002,
-      "s2_wrap": 24225,
-      "wrap_pct": 1.2359687571587974
+      "wrapping_samples": 24223
     },
     {
+      "shard_idx": 16,
+      "shard_name": "ufw_l1_en_hq_pb_s000",
+      "source": "ufw_l1_en_hq",
+      "offset": 280001,
+      "ds_size": 586885,
+      "wrapping_samples": 29116
+    },
+    {
+      "shard_idx": 17,
+      "shard_name": "ufw_l1_en_hq_pb_s001",
+      "source": "ufw_l1_en_hq",
+      "offset": 280001,
+      "ds_size": 586840,
+      "wrapping_samples": 29161
+    },
+    {
+      "shard_idx": 18,
+      "shard_name": "ufw_l1_en_hq_pb_s002",
+      "source": "ufw_l1_en_hq",
+      "offset": 280001,
+      "ds_size": 586608,
+      "wrapping_samples": 29393
+    },
+    {
+      "shard_idx": 19,
+      "shard_name": "ufw_l1_en_hq_pb_s003",
+      "source": "ufw_l1_en_hq",
+      "offset": 280001,
+      "ds_size": 586403,
+      "wrapping_samples": 29598
+    },
+    {
+      "shard_idx": 20,
+      "shard_name": "ufw_l1_en_hq_pb_s004",
+      "source": "ufw_l1_en_hq",
+      "offset": 280001,
+      "ds_size": 586098,
+      "wrapping_samples": 29903
+    },
+    {
+      "shard_idx": 21,
+      "shard_name": "ufw_l1_en_hq_pb_s005",
+      "source": "ufw_l1_en_hq",
+      "offset": 280001,
+      "ds_size": 586481,
+      "wrapping_samples": 29520
+    },
+    {
+      "shard_idx": 22,
+      "shard_name": "ufw_l1_en_hq_pb_s006",
+      "source": "ufw_l1_en_hq",
+      "offset": 280001,
+      "ds_size": 586892,
+      "wrapping_samples": 29109
+    },
+    {
+      "shard_idx": 23,
+      "shard_name": "ufw_l1_en_hq_pb_s007",
+      "source": "ufw_l1_en_hq",
+      "offset": 280001,
+      "ds_size": 586958,
+      "wrapping_samples": 29043
+    },
+    {
+      "shard_idx": 24,
+      "shard_name": "ufw_l1_en_hq_pb_s008",
+      "source": "ufw_l1_en_hq",
+      "offset": 280001,
+      "ds_size": 586658,
+      "wrapping_samples": 29343
+    },
+    {
+      "shard_idx": 25,
+      "shard_name": "ufw_l1_en_hq_pb_s009",
+      "source": "ufw_l1_en_hq",
+      "offset": 280001,
+      "ds_size": 586186,
+      "wrapping_samples": 29815
+    },
+    {
+      "shard_idx": 26,
+      "shard_name": "ufw_l1_en_hq_pb_s010",
+      "source": "ufw_l1_en_hq",
+      "offset": 280001,
+      "ds_size": 586074,
+      "wrapping_samples": 29927
+    },
+    {
+      "shard_idx": 27,
+      "shard_name": "ufw_l1_en_hq_pb_s011",
+      "source": "ufw_l1_en_hq",
+      "offset": 280001,
+      "ds_size": 586585,
+      "wrapping_samples": 29416
+    },
+    {
+      "shard_idx": 28,
+      "shard_name": "ufw_l1_en_hq_pb_s012",
+      "source": "ufw_l1_en_hq",
+      "offset": 280001,
+      "ds_size": 586449,
+      "wrapping_samples": 29552
+    },
+    {
+      "shard_idx": 29,
+      "shard_name": "ufw_l1_en_hq_pb_s013",
+      "source": "ufw_l1_en_hq",
+      "offset": 280001,
+      "ds_size": 562562,
+      "wrapping_samples": 53439
+    },
+    {
+      "shard_idx": 30,
+      "shard_name": "ufw_l1_en_hq_pb_s014",
+      "source": "ufw_l1_en_hq",
+      "offset": 280001,
+      "ds_size": 482688,
+      "wrapping_samples": 133313
+    },
+    {
+      "shard_idx": 31,
+      "shard_name": "ufw_l1_en_hq_pb_s015",
+      "source": "ufw_l1_en_hq",
+      "offset": 280001,
+      "ds_size": 494383,
+      "wrapping_samples": 121618
+    },
+    {
+      "shard_idx": 32,
+      "shard_name": "ufw_zh_train_s0",
+      "source": "ufw_zh",
+      "offset": 896001,
+      "ds_size": 1720905,
+      "wrapping_samples": 71096
+    },
+    {
+      "shard_idx": 33,
+      "shard_name": "ufw_zh_train_s1",
+      "source": "ufw_zh",
+      "offset": 896001,
+      "ds_size": 1720425,
+      "wrapping_samples": 71576
+    },
+    {
+      "shard_idx": 34,
+      "shard_name": "ufw_zh_train_s2",
+      "source": "ufw_zh",
+      "offset": 896001,
+      "ds_size": 1720096,
+      "wrapping_samples": 71905
+    },
+    {
+      "shard_idx": 35,
+      "shard_name": "ufw_zh_train_s3",
+      "source": "ufw_zh",
+      "offset": 896001,
+      "ds_size": 1720664,
+      "wrapping_samples": 71337
+    },
+    {
+      "shard_idx": 67,
+      "shard_name": "code_l3_pb_s015",
+      "source": "code_l3",
+      "offset": 224001,
+      "ds_size": 757704,
+      "wrapping_samples": 26297
+    },
+    {
+      "shard_idx": 78,
+      "shard_name": "math_l1_pb_s000",
+      "source": "math_l1",
+      "offset": 280001,
+      "ds_size": 673690,
+      "wrapping_samples": 110221
+    },
+    {
+      "shard_idx": 79,
+      "shard_name": "math_l1_pb_s001",
+      "source": "math_l1",
+      "offset": 280001,
+      "ds_size": 676008,
+      "wrapping_samples": 107903
+    },
+    {
+      "shard_idx": 80,
+      "shard_name": "math_l1_pb_s002",
+      "source": "math_l1",
+      "offset": 280001,
+      "ds_size": 688697,
+      "wrapping_samples": 95214
+    },
+    {
+      "shard_idx": 81,
+      "shard_name": "math_l1_pb_s003",
+      "source": "math_l1",
+      "offset": 280001,
+      "ds_size": 673034,
+      "wrapping_samples": 110877
+    },
+    {
+      "shard_idx": 82,
+      "shard_name": "math_l1_pb_s004",
+      "source": "math_l1",
+      "offset": 280001,
+      "ds_size": 637270,
+      "wrapping_samples": 146641
+    },
+    {
+      "shard_idx": 83,
+      "shard_name": "math_l1_pb_s005",
+      "source": "math_l1",
+      "offset": 280001,
+      "ds_size": 629641,
+      "wrapping_samples": 154270
+    },
+    {
+      "shard_idx": 84,
+      "shard_name": "math_l1_pb_s006",
+      "source": "math_l1",
+      "offset": 280001,
+      "ds_size": 618385,
+      "wrapping_samples": 165526
+    },
+    {
+      "shard_idx": 85,
+      "shard_name": "math_l1_pb_s007",
+      "source": "math_l1",
+      "offset": 280001,
+      "ds_size": 578048,
+      "wrapping_samples": 205863
+    },
+    {
+      "shard_idx": 86,
+      "shard_name": "math_l1_pb_s008",
+      "source": "math_l1",
+      "offset": 280001,
+      "ds_size": 588801,
+      "wrapping_samples": 195110
+    },
+    {
+      "shard_idx": 87,
+      "shard_name": "math_l1_pb_s009",
+      "source": "math_l1",
+      "offset": 280001,
+      "ds_size": 615557,
+      "wrapping_samples": 168354
+    },
+    {
+      "shard_idx": 88,
+      "shard_name": "math_l1_pb_s010",
+      "source": "math_l1",
+      "offset": 280001,
+      "ds_size": 639195,
+      "wrapping_samples": 144716
+    },
+    {
+      "shard_idx": 89,
+      "shard_name": "math_l1_pb_s011",
+      "source": "math_l1",
+      "offset": 280001,
+      "ds_size": 565449,
+      "wrapping_samples": 218462
+    },
+    {
+      "shard_idx": 90,
+      "shard_name": "math_l1_pb_s012",
+      "source": "math_l1",
+      "offset": 280001,
+      "ds_size": 588633,
+      "wrapping_samples": 195278
+    },
+    {
+      "shard_idx": 91,
+      "shard_name": "math_l1_pb_s013",
+      "source": "math_l1",
+      "offset": 280001,
+      "ds_size": 622267,
+      "wrapping_samples": 161644
+    },
+    {
+      "shard_idx": 92,
+      "shard_name": "math_l1_pb_s014",
+      "source": "math_l1",
+      "offset": 280001,
+      "ds_size": 616893,
+      "wrapping_samples": 167018
+    },
+    {
+      "shard_idx": 93,
+      "shard_name": "math_l1_pb_s015",
+      "source": "math_l1",
+      "offset": 280001,
+      "ds_size": 624876,
+      "wrapping_samples": 159035
+    },
+    {
+      "shard_idx": 96,
       "shard_name": "math_l3_pb_s002",
       "source": "math_l3",
       "offset": 112001,
       "ds_size": 340915,
-      "samples_full": 235290,
-      "s2_wrap": 6376,
-      "wrap_pct": 5.419694844659782
+      "wrapping_samples": 6376
+    },
+    {
+      "shard_idx": 97,
+      "shard_name": "math_l3_pb_s003",
+      "source": "math_l3",
+      "offset": 112001,
+      "ds_size": 285474,
+      "wrapping_samples": 61817
+    },
+    {
+      "shard_idx": 98,
+      "shard_name": "math_l3_pb_s004",
+      "source": "math_l3",
+      "offset": 112001,
+      "ds_size": 285354,
+      "wrapping_samples": 61937
+    },
+    {
+      "shard_idx": 99,
+      "shard_name": "math_l3_pb_s005",
+      "source": "math_l3",
+      "offset": 112001,
+      "ds_size": 285469,
+      "wrapping_samples": 61822
+    },
+    {
+      "shard_idx": 100,
+      "shard_name": "math_l3_pb_s006",
+      "source": "math_l3",
+      "offset": 112001,
+      "ds_size": 285529,
+      "wrapping_samples": 61762
+    },
+    {
+      "shard_idx": 101,
+      "shard_name": "math_l3_pb_s007",
+      "source": "math_l3",
+      "offset": 112001,
+      "ds_size": 285439,
+      "wrapping_samples": 61852
+    },
+    {
+      "shard_idx": 102,
+      "shard_name": "math_l3_pb_s008",
+      "source": "math_l3",
+      "offset": 112001,
+      "ds_size": 285496,
+      "wrapping_samples": 61795
+    },
+    {
+      "shard_idx": 103,
+      "shard_name": "math_l3_pb_s009",
+      "source": "math_l3",
+      "offset": 112001,
+      "ds_size": 285427,
+      "wrapping_samples": 61864
+    },
+    {
+      "shard_idx": 104,
+      "shard_name": "math_l3_pb_s010",
+      "source": "math_l3",
+      "offset": 112001,
+      "ds_size": 285625,
+      "wrapping_samples": 61666
+    },
+    {
+      "shard_idx": 105,
+      "shard_name": "math_l3_pb_s011",
+      "source": "math_l3",
+      "offset": 112001,
+      "ds_size": 285526,
+      "wrapping_samples": 61765
+    },
+    {
+      "shard_idx": 106,
+      "shard_name": "math_l3_pb_s012",
+      "source": "math_l3",
+      "offset": 112001,
+      "ds_size": 285434,
+      "wrapping_samples": 61857
+    },
+    {
+      "shard_idx": 107,
+      "shard_name": "math_l3_pb_s013",
+      "source": "math_l3",
+      "offset": 112001,
+      "ds_size": 285388,
+      "wrapping_samples": 61903
+    },
+    {
+      "shard_idx": 108,
+      "shard_name": "math_l3_pb_s014",
+      "source": "math_l3",
+      "offset": 112001,
+      "ds_size": 285291,
+      "wrapping_samples": 62000
+    },
+    {
+      "shard_idx": 109,
+      "shard_name": "math_l3_pb_s015",
+      "source": "math_l3",
+      "offset": 112001,
+      "ds_size": 285472,
+      "wrapping_samples": 61819
     }
   ],
   "comparison_with_4221": {
-    "old_config": "5src/50shard, NO cursor offset",
+    "old_config": "5src/50shard, NO cursor offset deployed",
     "old_overlap_s2": 0.5215635127314815,
-    "new_config": "9src/120shard, cursor_offsets_350k_120shard.json deployed",
-    "new_overlap_s2": 0.048483091517857145,
-    "reduction_absolute": 0.47308042121362437,
-    "reduction_relative_pct": 90.70427851366631
+    "new_overlap_s2": 0.048482890625,
+    "reduction_absolute": 0.4730806221064815,
+    "reduction_relative": 0.9070431703109557
   },
-  "comparison_with_4_85pct_theoretical": {
-    "data_line_theoretical": 0.0485,
-    "measured": 0.048483091517857145,
-    "match": true,
-    "note": "Measured 4.85% matches data line theoretical estimate exactly. The deployed 120shard per-shard offsets did NOT eliminate wrapping \u2014 they reduced it from 52.2% (no offset) to 4.85% (with offset), but 52 shards still wrap."
-  },
-  "original_measurement_flaw": {
-    "reported": "0.0000%",
-    "actual": "4.8483%",
-    "root_cause": "measure_s1s2_overlap_9src_cursor.py line 149: dsi_adjusted += offset (NO modulo); line 155: wrapping_mask = dsi_adjusted >= shard_seq_count (156M). Should be: (dsi + offset) % ds_size where ds_size = len(GPTDataset) \u2248 8M.",
-    "shard_seq_count_vs_ds_size": "shard_seq_count (156M for en_v1_4) is the full IndexedDataset document count. ds_size (8.3M) is len(GPTDataset) = sample_index.shape[0]-1 = num_samples. The shim wraps at ds_size, not shard_seq_count."
+  "comparison_with_4_85pct_theory": {
+    "theory_overlap_rate": 0.0485,
+    "measured_overlap_rate": 0.048482890625,
+    "match": true
   }
 }
