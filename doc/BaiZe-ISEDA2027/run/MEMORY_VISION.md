@@ -1,7 +1,7 @@
 WAITING: 0
 
-> 🚀 wake#2945 2026-12-08 06:43 · **P4-aug SFT ep1训练中（step=7950=ep1·2947/5003·59%·9.10s/step·ETA≈12-08 12:00）· 三进程全健在·无异常**：
-> **P4-aug SFT**：PID 1660674（Rl·150%CPU·etime 20h20m·GPU6=19.3GB/32%util·log活跃）。ep0(5003步)已完成·ep1 step=2947/5003(59%)·avg10=0.0048·loss=0.0001。剩余≈2056步×9.10s≈5.20h→ETA≈2026-12-08 12:00。log最新确认=step7950（p4_watcher.log·06:43写入·间隔正常）。
+> 🚀 wake#2960 2026-12-08 06:50 · **P4-aug SFT ep1训练中（step=8000=ep1·2997/5003·60%·9.10s/step·ETA≈12-08 12:00）· 三进程全健在·无异常**：
+> **P4-aug SFT**：PID 1660674（Rl·150%CPU·etime 20h26m·GPU6=19.3GB/32%util·log活跃）。ep0(5003步)已完成·ep1 step=2997/5003(60%)·avg10=0.0019·loss=0.0000。剩余≈2006步×9.10s≈5.07h→ETA≈2026-12-08 12:00。log最新确认=step8000（p4_watcher.log·06:50写入·间隔正常）。
 > **p4_aug_auto_launch**：PID 1656413（S·etime 20h22m·等SFT 2ep完→自动跑3-run eval on :30008/GPU6）。
 > **watcher v2**：PID 1704317（Ss·etime 19h52m·等auto_launch完→P4 selective+P5）。正常等待。
 > **所有活跃令**：① 方法论✅；② P0-P3✅全闭合；③ P4 selective 待重跑(watcher v2)；④ P4-aug SFT ep1 step=2947/5003(59%)；⑤ P5 待跑(watcher v2)。
@@ -31,10 +31,10 @@ WAITING: 0
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | P4-aug SFT ep1训练中(step=7950=ep1·2947/5003·ETA≈2026-12-08 12:00) · 三阶段(P0-P3)全闭合 ✅ |
+| PHASE | P4-aug SFT ep1训练中(step=8000=ep1·2997/5003·ETA≈2026-12-08 12:00) · 三阶段(P0-P3)全闭合 ✅ |
 | WAITING | 0 |
 | 已完成 | 三阶段(1+2+3-P0/P1/P2/P3)✅ · 方法论报告✅ · P0 SFT 71.94% p=9.67e-23✅ · P1 −8.61pp p=0.902 负✅ · P2 r=64 −8.56pp p=2.4e-05 负✅ · P3 tool −6.11pp p=0.034 负✅ · P5 +18.75pp p=0.0118✅ · WaveView p=0.008✅ · 本地模型缓存✅ · VQA超时1200s✅ |
-| 当前动作 | P4-aug SFT PID 1660674 (ep1 step=2947/5003·GPU6 19.3GB·CPU 150%·log p4_watcher.log step7950) · p4_aug_auto_launch PID 1656413 (等SFT 2ep完→自动eval) · watcher v2 PID 1704317 (等auto_launch完→P4 selective重跑+P5) |
+| 当前动作 | P4-aug SFT PID 1660674 (ep1 step=2997/5003·GPU6 19.3GB·CPU 150%·log p4_watcher.log step8000) · p4_aug_auto_launch PID 1656413 (等SFT 2ep完→自动eval) · watcher v2 PID 1704317 (等auto_launch完→P4 selective重跑+P5) |
 | 下一步 | SFT 2ep完成(ETA≈12-08 12:00)→p4_aug_auto_launch自动跑P4-aug eval→watcher v2跑P4 selective重跑+P5→分析+报告 |
 | 阻塞 | NFS load avg高（pretrain双机16卡·ETA≈12-25）· 远期：pretrain ckpt ETA≈2026-12-25 |
-| 更新 | **2026-12-08 (wake#2945)**：ep1 step=2947/5003(59%)·ETA≈12-08 12:00。三进程链全健在(PID 1660674 Rl·150%CPU·etime 20h20m·1656413 S·etime 20h22m·1704317 Ss·etime 19h52m+GPU6 19.3GB/32%)。log=p4_watcher.log·step7950·06:43写入·间隔正常。pipeline全自动(SFT 2ep→eval→P4sel→P5)。GPU7有非vision线Mistral VLLM(:8095·100%util)不影响pipeline。 |
+| 更新 | **2026-12-08 (wake#2960)**：ep1 step=2997/5003(60%)·ETA≈12-08 12:00。三进程链全健在(PID 1660674 Rl·150%CPU·etime 20h26m·1656413 S·etime 20h28m·1704317 Ss·etime 19h58m+GPU6 19.3GB/32%)。log=p4_watcher.log·step8000·06:50写入·间隔正常。pipeline全自动(SFT 2ep→eval→P4sel→P5)。GPU7有非vision线Mistral VLLM(:8095·100%util)不影响pipeline。 |
