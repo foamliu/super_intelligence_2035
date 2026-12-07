@@ -2,7 +2,7 @@
 
 WAITING: 0
 
-## 🔴 9×100 run2 · 1-arm 串行模式 · wake705 11:20
+## 🔴 9×100 run2 · 1-arm 串行模式 · wake706 11:30
 
 ### ✅ 用户令 2026-12-07 10:3x · 切个人 token plan + 修 429 + 降并发到 1 臂 · 已执行
 
@@ -11,17 +11,17 @@ WAITING: 0
 3. **降并发到 1 臂** ✅：仅保留 arm6 串行跑
 4. **ETA 改实时吞吐** ✅ · **进度带时间戳** ✅
 
-### Token 预算（11:20 实测）
+### Token 预算（11:30 实测）
 
 | 项 | 值 |
 |:--|:--|
-| 预算 | 100M tok / 5h 滚动窗口 |
-| 已消耗（5h rolling · 全臂合计） | **24.4M (24.4%)** |
-| 窗口剩余 | 75.6M (75.6%) |
-| arm6 10min rate | ~2.5M tok/10min · ~15M tok/h ✅ |
+| 预算 | 100M tok / 5h 滚动窗口（个人 key 独立额度池） |
+| 已消耗（5h rolling · 全臂合计） | **24.7M (24.7%)** |
+| 窗口剩余 | 75.3M (75.3%) ✅ 远未到 80% |
+| arm6 5h 用量 | 4.6M tok / 93 reqs · last=11:24:00 |
 | 接近 80% 即停当前臂等窗口刷新 | 80M tok |
 
-### 9×100 run2 进度（11:20 · wake705 · 1-arm 串行 · arm6 活跃）
+### 9×100 run2 进度（11:30 · wake706 · 1-arm 串行 · arm6 活跃）
 
 | arm | done/100 | remaining | last_success | 状态 |
 |:--|:--|:--|:--|:--|
@@ -31,20 +31,20 @@ WAITING: 0
 | 3 | 77 | 23 | 11:06:06 | ⏸ killed(串行待启) |
 | 4 | 80 | 20 | 11:06:50 | ⏸ killed(串行待启) |
 | 5 | 71 | 29 | 11:06:18 | ⏸ killed(串行待启) |
-| **6** | **86** | **14** | **11:20:04** | ▶️ **ACTIVE** |
+| **6** | **87** | **13** | **11:24:00** | ▶️ **ACTIVE**（git checkout sympy PID=916799 ~260s） |
 | 7 | 75 | 25 | 11:05:28 | ⏸ killed(串行待启) |
 | 8 | 101 | 0 | 08:09:45 | ✅ DONE |
 
-- **合计 arms0-7=621/800(77.6%)** · arm8=DONE · total=721/900(80.1%)
-- **429 = 0**（新 key 独立额度池，gw_proxy_arm6.log 无 429）
-- **arm6 5min 滑动窗口**：26 成功请求 · last_success=11:20:04 · **未卡死** ✅
-- **实时吞吐**（arm6 only）：~2.5 cases/10min · ~15M tok/h
-- **ETA**（实时）：179 remaining · 白天1臂 ~2.5cases/10min → 11.9h；今晚18:30切7臂 → 179 cases 在夜间窗口(~3h)可跑完 → **预计明早前完成**
-- **串行顺序**（按 remaining 升序）：arm6(14) → arm2(18) → arm1(19) → arm4(20) → arm3(23) → arm7(25) → arm5(29) → arm0(31)
+- **合计 arms0-7=622/800(77.8%)** · arm8=DONE · total=723/900(80.3%)
+- **429 = 0**（新 key 独立额度池，gw_proxy usage log 无 429）
+- **arm6 5min 滑动窗口**：0 成功请求 · last_success=11:24:00 · ⚠️ **非卡死**——arm6 正在做 git checkout（sympy 大仓，PID 916799 已运行 ~260s），这是 infra 操作不是 429；runner 进程存活（git 的父进程 = run_verified_full.py）
+- **实时吞吐**（arm6 only · 10:59→11:24 = 6 cases/25min）：~2.4 cases/10min · ~14.4M tok/h
+- **ETA**（实时）：178 remaining · 白天1臂 ~2.4cases/10min → 12.4h；今晚18:30切7臂(项目key 6臂+个人key 1臂) → 夜间15h可跑 ~276 cases → **预计明早前完成**
+- **串行顺序**（按 remaining 升序）：arm6(13) → arm2(18) → arm1(19) → arm4(20) → arm3(23) → arm7(25) → arm5(29) → arm0(31)
 - **启动下一臂**：`ABLATION_IDS_FILE=<abs>/ablation_set_100.txt bash run/harness/serial_arm_runner.sh <arm_id> run2`
 - **token 采集✅ 双源**：pred JSON[0].usage + gw_proxy per-arm usage log
 - ablation_set_100.txt sha256=a88158d2…09c01ec
-- **系统健康**：load 25.5/224✅ · mem avail 880G✅ · 无 CPU/mem 失控
+- **系统健康**：load ~26/224✅ · 无 CPU/mem 失控
 
 ### 每轮唤醒必检（用户令 2026-12-07 常驻）
 
