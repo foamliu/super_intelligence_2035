@@ -1,6 +1,6 @@
-WAITING: 0 — **🟡 L2六集eval@410k进行中(PID1394314·13:47起·GSM8K生成中·329%CPU·7min·CPU-only参考回退慢) · S1/S2重叠.npy实测已闭合(4.1850%) · 训练长跑健康(iter408000·step7.6-8.2s·0NaN/0skip·16GPU100%) · ckpt=408000 · L1eval=410000(ETA~18:00) · L2结果ETA数小时 · 下轮查L2进度+收集分数**
+WAITING: 0 — **🟡 L1+L2 autoqueue已启动(等410k ckpt落盘~18:06) · 🔴 旧L2 eval已kill(跑在Dec5旧ckpt上·非当前训练) · 旧hf_iter_410000/L1结果/GGUF已重命名删除 · S1/S2重叠.npy实测已闭合(4.1850%) · 训练长跑健康(iter~408190·step7.8s·0NaN/0skip·16GPU100%) · ckpt=408000 · 下轮查410k是否落盘+autoqueue是否启动eval**
 
-> 📋 **#5420 心跳（14:00）· 🟡 L2 eval进行中+训练健康 · **动作**：①git pull(up-to-date) ②L2 eval检查：PID1394314存活·7min·GSM8K phase(PID1394350 python 329%CPU)·model loaded·生成中·无results.json yet·CPU参考回退(mamba_ssm/causal_conv1d未装→PyTorch reference慢) ③训练检查：iter408000(ckpt已落盘)·step last3=8.25/8.18/7.62s·0NaN(config中check_for_nan=true非实际NaN)·0skip·16GPU .12 8×100%/75GB ④S1/S2重叠确认已闭合：reports/s1s2_overlap_measured_9src_cursor.json(83KB)+report_zh.html(22KB)·4.1850%·vs旧52.2%降幅48pp ⑤canary抽检：无新canary报告·重叠已实测4.1850%低风险 ⑥eval未拖训练(step前后7.74→7.6-8.2s) · **下一步**：下轮查L2 GSM8K是否出分·6集串行·ETA数小时·L1eval=410000(ETA~18:00)·训练看护
+> 📋 **#5440 心跳（14:14）· 🔴 修正：L2 eval跑在旧ckpt上→kill+重建autoqueue · **发现**：上轮#5380起的L2 eval(PID1394314)使用的hf_iter_410000是**Dec 5创建的旧HF ckpt**(pre-cursor-offset·52.2%重叠)·非当前训练(Dec7 05:10从404k起跑·cursor offset·4.1850%重叠)的产物 · 当前训练iter~408190·410k ckpt尚未落盘(ETA~18:06) · **动作**：①kill L2 eval(PID1394314/1394350) ②重命名旧hf_iter_410000→hf_iter_410000_old_dec5 ③重命名旧L1结果gguf_iter_410000_fixed_8set→_old_dec5 ④删除旧GGUF bz2b-410000-f16.gguf ⑤启动L1 autoqueue(PID3110126·baize_l1_autoqueue_continuous.sh) ⑥新建+启动L2 autoqueue(PID3208789·baize_l2_autoqueue_continuous.sh·PYTHONUNBUFFERED=1·从410k起·10k间隔·limit=100·CPU-only·HF transformers) · **训练健康**：step last5=7.77/7.84/7.77/7.66/7.95s·0NaN/0skip·16GPU(.12 8×97-100%/75GB+.29 8×100%) · **下一步**：410k ckpt落盘后L1 autoqueue自动转HF+GGUF+L1eval·L2 autoqueue检测到HF后自动跑L2六集·ETA L1eval~18:30·L2eval~19:00起·L2结果ETA~24:00
 
 > 📋 **#5300 心跳（13:24）· ✅ S1/S2 重叠.npy文档级实测任务闭合（用户令2026-12-07）· **动作**：用户令要求「加载实际.npy缓存，比对shuffle_index和document_index，计算真实交集」→ 新写pretrain/measure_s1s2_overlap_npy.py → 对100个共享分片逐个加载shuffle_index.npy+document_index.npy→解析S1/S2到文档ID→np.intersect1d集合交集 · **结论**：实测重叠=4.1850%(3,749,783/89.6M) · 位置级=文档级(document_index无重复·每样本映射唯一文档ID) · 45 wrapping分片 · 逐类web 1.14%/code 0.07%/math 18.51% · 逐源math_l1 62.2%/math_l3 43.0%/ufw_l1_en_hq 14.2%/en_v1_4 0.08%/code_l3 0.59% · vs #4221旧52.16%→降幅48.0pp(92.0%相对) · **vs旧runtime报告4.8483%的修正**：旧脚本用运行时日志ds_size，7个分片(3 ufw_l1_en_hq+4 ufw_zh)日志ds_size≈实际.npy值的50%→过度wrapping→594,284假阳性重叠 → 新脚本用len(shuffle_index.npy)=实际GPTDataset大小→修正为4.1850% · vs 4.85%理论值：MISMATCH(实测低0.67pp·因7分片实际不wrapping) · shuffle_index+document_index S1/S2一致性验证100% PASS · **交付**：reports/s1s2_overlap_measured_9src_cursor.json(覆盖旧版)+report_s1s2_overlap_measured_9src_cursor_zh.html(22KB)+pretrain/measure_s1s2_overlap_npy.py+pretrain/gen_overlap_report_html.py · **训练状态**：iter 407800/700000·step~7.7s·loss1.484·0NaN/0skip·16GPU(.12 8×100%/75GB)·ckpt=406000 · **下一步**：git提交+push·长跑看护·iter 408000 ckpt+canary·L1eval=410000
 
@@ -19,17 +19,19 @@ WAITING: 0 — **🟡 L2六集eval@410k进行中(PID1394314·13:47起·GSM8K生�
 
 > 📦 **#4200~#4196 + #4180 + 7src数据 + 2026-12-03~04 旧令块** → 已归档 daily-memories/2026-12-06.md。**结论**：600k BLOCKED（全部6旋钮穷尽, 根因=DATA BLEND）；P0-1 packing=100% 证伪 data-blend 主因；7src FAIL(7.81s/537k)；code merge 由 pretrain 主动启动(data loop 死锁)；torch 2.9→2.8+cu129 回退完成。
 
-## 进度快照（#5420 · 2026-12-07 14:00）· WAITING=0
+## 进度快照（#5440 · 2026-12-07 14:14）· WAITING=0
 
-**production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · 05:10 起跑 · iter~408000/700000 · step~7.6-8.2s · 0NaN/0skip · ckpt=408000 · 16GPU(.12 8×100%/75GB)
+**production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · 05:10 起跑 · iter~408190/700000 · step~7.8s · 0NaN/0skip · ckpt=408000 · 16GPU(.12 8×97-100%/75GB + .29 8×100%)
 
-**S1/S2 重叠 .npy 实测**：**✅ 已闭合(#5300)** · .npy文档级实测重叠=4.1850%(3,749,783/89.6M) · 位置级=文档级(document_index无重复) · 45 wrapping分片 · vs #4221旧52.2%降幅48.0pp/92.0%相对 · 修正旧runtime报告4.8483%(7分片日志ds_size低估50%→594K假阳性) · vs 4.85%理论MISMATCH(实测低0.67pp) · 交付: reports/s1s2_overlap_measured_9src_cursor.json + report_..._zh.html + pretrain/measure_s1s2_overlap_npy.py
+**S1/S2 重叠 .npy 实测**：**✅ 已闭合(#5300)** · .npy文档级实测重叠=4.1850%(3,749,783/89.6M) · 45 wrapping分片 · vs #4221旧52.2%降幅48.0pp/92.0%相对 · 交付: reports/s1s2_overlap_measured_9src_cursor.json + report_..._zh.html + pretrain/measure_s1s2_overlap_npy.py
 
-**L2 六集 eval @410k**：**🟡 进行中(#5380起·PID1394314·13:47)** · hf_iter_410000 ckpt已就绪 · GSM8K phase生成中(CPU-only·参考回退慢·329%CPU) · 6集串行(GSM8K→MATH→HumanEval→MBPP→BBH→MMLU) · 各limit=100 · 结果落 lm_eval_results/hf_iter_410000_l2/{各集}/results.json + l2_summary.json · ETA数小时
+**L2 六集 eval @410k**：**🟡 autoqueue等待中** · 旧L2 eval(kill·跑在Dec5旧ckpt)已修正 · L1 autoqueue(PID3110126)+L2 autoqueue(PID3208789)已启动 · 等410k ckpt落盘(ETA~18:06) · L1 autoqueue自动转HF+GGUF+L1eval · L2 autoqueue检测HF后自动跑六集(GSM8K/MATH/HumanEval/MBPP/BBH/MMLU·limit=100·CPU-only·HF transformers·PYTHONUNBUFFERED=1) · 旧hf_iter_410000/L1结果/GGUF已重命名删除防stale
+
+**L1 eval**：L1 autoqueue continuous已启动(PID3110126) · 10k间隔 · 410k ckpt落盘后自动eval
 
 **当前数据口径**: TSV=`configs/blend_s2_preblend.tsv`(9src) · cursor=`cursor_offsets_350k_120shard.json` · 9src/120shard/web40/code40/math20
 
-**下一步**: L2 eval进度监控+收集分数 · 训练长跑看护 · L1eval=410000(ETA~18:00) · iter 410000 ckpt+canary抽检
+**下一步**: 410k ckpt落盘→L1+L2 autoqueue自动eval · 训练长跑看护 · canary抽检@410k · L2结果收集+MEMORY一行`L2=<gsm8k>/<math>/<humaneval>/<mbpp>/<bbh>/<mmlu> Avg=<x>%`
 
 ---
 
