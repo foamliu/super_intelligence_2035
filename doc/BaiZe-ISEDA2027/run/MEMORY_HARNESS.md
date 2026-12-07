@@ -2,43 +2,44 @@
 
 WAITING: 0
 
-## 🔴 9×100 run2 · 2 ARMS RUNNING (arm3/5) · 896/900 · 4 remaining · both ACTIVE · wake800 02:50
+## 🔴 9×100 run2 · 1 ARM RUNNING (arm3) · 896/900 · 4 remaining · arm3 ACTIVE · wake801 03:01
 
-### 9×100 run2 进度（02:50 · wake800 · file count + 5min sliding window）
+### 9×100 run2 进度（03:01 · wake801 · file count + 5min sliding window）
 
 | arm | done | pending | 状态 | 5min reqs | last API call |
 |:--|:--|:--|:--|:--|:--|
 | 0 | 100 | 0 | ✅ DONE | — | — |
 | 1 | 100 | 0 | ✅ DONE | — | — |
 | 2 | 100 | 0 | ✅ DONE | — | — |
-| 3 | 97 | 3 | 🟢 RUNNING | ✅ 124 (via arm1.jsonl) | 02:50:20 |
+| 3 | 96 | 4 | 🟢 RUNNING | ✅ 81 (via arm1.jsonl) | 03:00:54 |
 | 4 | 100 | 0 | ✅ DONE | — | — |
-| 5 | 99 | 1 | 🟢 RUNNING | ✅ 156 | 02:50:20 |
+| 5 | 100 | 0 | ✅ DONE | — | — |
 | 6 | 100 | 0 | ✅ DONE | — | — |
 | 7 | 100 | 0 | ✅ DONE | — | — |
 | 8 | 100 | 0 | ✅ DONE | — | — |
 
-- **total done=896 / remaining=4**（7 arms DONE, arm3=97, arm5=99）· sha256(ablation_set_100)=a88158d2…09c01ec
-- **arm3**：ACTIVE — 124 reqs in 5min (gw_proxy:9101 → arm1.jsonl). Last completed case at 02:42:50 (patch=3236B). 3 pending. avg wall~30min/case → ETA ~90min → ~04:20
-- **arm5**：ACTIVE — 156 reqs in 5min (gw_proxy:9104 → arm5.jsonl). Last completed case at 02:49:24 (patch=1099B). 1 pending. ETA ~30min → ~03:20
-- **429**：none (off-hours) · rg "429" /tmp/gw_proxy_debug.log = 0 hits
-- **token budget**：project key ~349M/500M = 69.8% (5h rolling) ✅ under 80% · personal key ~0M ✅
-- **ETA**：4 remaining (arm3: 3, arm5: 1). Throughput: ~1 case/30min per arm. Parallel → max(90min, 30min) ≈ 90min → ~04:20
-- **CPU/内存**：load 22.42/224 ✅ · mem avail 836G ✅ · 无 >8000% harness 进程 · 满足硬判据
-- **gw_proxy 日志映射**：arm3 实际用 gw_proxy:9101（日志写 arm1.jsonl，非 arm3.jsonl）；arm5 用 gw_proxy:9104（日志写 arm5.jsonl）。arm3.jsonl 停在 22:08 是因端口-日志名不匹配，非卡死
+- **total done=896 / remaining=4**（8 arms DONE, arm3=96）· sha256(ablation_set_100)=a88158d2…09c01ec
+- **arm3 missing cases**：sphinx-doc__sphinx-10614 · sympy__sympy-12489 · sympy__sympy-13031 · django__django-11740
+- **arm3**：ACTIVE — 81 reqs in 5min (gw_proxy:9101 → usage_arm1.jsonl). Last completed case at 02:42:50 (patch=3236B). Runner restarted at 02:56 via night_mode_switch.sh start. PID=2594929. avg wall~30min/case → ETA ~120min → ~05:00
+- **arm5**：completed 100th case at 02:52:49 (was 99 at wake800, finished 1 more then exited). Runner exited naturally.
+- **429**：none (off-hours) · port logs 0×429
+- **token budget**：project key 266.6M/500M = 53.3% (5h rolling) ✅ under 80% · personal key 0M ✅
+- **ETA**：4 remaining (arm3 only). Throughput: ~1 case/30min. ETA ~120min → ~05:00
+- **CPU/内存**：load 22/224 ✅ · mem avail 836G ✅ · 无 >8000% harness 进程 · 满足硬判据
+- **gw_proxy**：ports 9100-9106 UP (7 instances). Only 9101 actively serving arm3.
 - **retry 规则**：仅 infra 失败 retry；空 patch + rc=0 = 能力，不 retry
 
-### wake800 本轮动作（02:50）
+### wake801 本轮动作（03:01）
 
-1. 5min 滑动窗口：arm3=✅ 124 reqs (arm1.jsonl, last 02:50:20), arm5=✅ 156 reqs (arm5.jsonl, last 02:50:20) → both ACTIVE
-2. CPU/mem：load 22.42/224, avail 836G, 无 harness >8000% → 满足硬判据
-3. 进度：896/900 (+3 since wake799: arm3 95→97, arm5 98→99)
-4. gw_proxy:9101/9104 均 HTTP 200 ✅
-5. 429: none
-6. token budget: project ~349M/500M=69.8% ✅, personal ~0M ✅
-7. git merge origin/main (12 new commits from other lines)
+1. 发现 arm3/arm5 runners 全部死亡（gw_proxy ConnectionResetError）→ arm5 已完成 100th case at 02:52:49 后自然退出；arm3 死于 02:42:50 后无 runner
+2. `night_mode_switch.sh start` 重启 → arm3 自动分配到 port 9101 (project key)，PID=2594929
+3. 5min 滑动窗口：arm3=✅ 81 reqs (usage_arm1.jsonl, last 03:00:54) → ACTIVE
+4. CPU/mem：load 22/224, avail 836G, 无 harness >8000% → 满足硬判据
+5. 429: none (port logs clean)
+6. token budget: project 266.6M/500M=53.3% ✅, personal 0M ✅
+7. gw_proxy: ports 9100-9106 all UP
 
-**下一步**：① arm3/arm5 继续跑 4 remaining cases；② 全部 900 完成 → eval → 出 run2 报告（含 token 使用量，对齐 12-06 用户令）
+**下一步**：① arm3 继续跑 4 remaining cases（ETA ~05:00）；② 全部 900 完成 → eval → 出 run2 报告（含 token 使用量，对齐 12-06 用户令）
 
 ### 每轮唤醒必检
 
@@ -195,10 +196,10 @@ HTTP 429 time=93.5s               （5 次 retry 全失败后返回 429）
 - **金标清单 sha256**：`a88158d237824dfbd2fb780eabefe0fdc4c2a29862eb9fa38872b2a3e09c01ec`
 
 ```
-PHASE:        9×100 run2 · 2 arms RUNNING(arm3=95+1run/arm5=97+1run) · 892/900 · 8 remaining · ETA~04:15
+PHASE:        9×100 run2 · 1 arm RUNNING(arm3=96/100) · 896/900 · 4 remaining · ETA~05:00
 已完成:       9×100 run1全done+报告; 分母bug修复; 429排查; 金标100清单; run2 token采集; 12-07切key+双key分时段; night_mode_switch.sh
-当前动作:     02:15 wake796 — 7 arms DONE(0,1,2,4,6,7,8) · arm3=95 ACTIVE(sympy-12481 82s in, 27 reqs/5min✅) arm5=97 STALLED(sympy-12489 25min in, 0 API 22min, timeout~5min) · 0 429 · load23.78/224✅ · mem836G✅ · token 356M/500M=71.2%✅
-下一步:       2臂跑完8 remaining→eval→run2报告(含token)
+当前动作:     03:01 wake801 — 8 arms DONE · arm3=96 ACTIVE(81 reqs/5min✅, PID=2594929, port9101) · 0 429 · load22/224✅ · mem836G✅ · token proj 266.6M/500M=53.3%✅
+下一步:       arm3跑完4 remaining→eval→run2报告(含token)
 阻塞:         无
 ERROR_COUNT:  0
 ```
