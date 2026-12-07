@@ -1,6 +1,6 @@
-WAITING: 0 — **🟢 训练长跑健康(iter≈413700/700k·step≈7.85s·0NaN·16GPU .12 8×93-100%/75GB .29 8×97-100%/75GB·ckpt=412000@22:30·next=414000~02:52) · L1 410k DONE:Avg=59.00%·autoqueue sleeping·等420k · L2 410k:3/6集完成·gsm8k=8.0%·math=4.0%·humaneval=18.0%·**mbpp运行中(68/100·0%·PID146220·ETA~02:40)**·**bbh运行中(71/100·acc=53.5%·PID3935945·ETA~02:40)**·然后mmlu · eval未拖训练(step≈7.85s) · S1/S2重叠.npy已交付(4.1850%) · 下轮:查mbpp/bbh完成→记分数·等mmlu·查414k ckpt·训练看护**
+WAITING: 0 — **🟢 训练长跑健康(iter≈413900/700k·step≈7.8s·0NaN·16GPU .12 8×100%/75GB·ckpt=412000@22:30·next=414000~02:55) · L1 410k DONE:Avg=59.00%·autoqueue sleeping·等420k · L2 410k:5/6集完成·gsm8k=8.0%·math=4.0%·humaneval=18.0%·mbpp=0.0%·bbh=57.0%·**mmlu运行中(1/100·PID3098623·ETA~03:30)** · eval未拖训练(step≈7.8s) · S1/S2重叠.npy已交付(4.1850%) · 下轮:等mmlu完成→记L2 Avg→重启autoqueue(已修bbh仅boolean_expressions)·查414k ckpt·训练看护**
 
-> 📋 **#20000 心跳（02:13）· ✅ 监控轮·训练健康·MBPP 68/100(0%)·BBH 71/100(53.5%)·ETA~02:40** · 训练:pretrain_launcher PID2011678+2011680(.12 rank0·05:10起·21h)·iter≈413700/700k(step≈7.85s·0NaN·16GPU .12 8×93-100%/75GB·.29 8×97-100%/75GB)·next=414000(~02:52·ckpt=412000@22:30) · **L1 410k DONE@19:38**:Avg=59.00%·L1 autoqueue(PID3110126):sleeping·等420k · **L2 410k 进展**:gsm8k=8.0%·math=4.0%·humaneval=18.0%·**mbpp:PID146220(ppid=1·01:09起·68/100=0%·all FAIL·chars正常(846-1087)·ETA~02:40(32×55s))**·**bbh:PID3935945(ppid=3208789·01:03起·71/100 boolean_expressions·acc=53.5%(38/71)·ETA~02:40(29×59s))**·mmlu:pending(autoqueue在bbh后·ETA~04:20) · **注意**:mbpp 0% pass@1(68/68 FAIL)·vs 160k基线5%·如实记录 · eval未拖训练✅(step≈7.85s·CPU-only eval) · **下轮**:查mbpp/bbh完成→记分数·等mmlu完成→记L2 Avg·查414k ckpt·训练看护
+> 📋 **#20400 心跳（02:49）· ✅ MBPP DONE=0.0%·BBH DONE=57.0%(boolean_expressions)·MMLU运行中(1/100·ETA~03:30)** · 训练:PID1987411+2003902(.12 rank0·05:10起·21.6h)·iter≈413900/700k(step≈7.8s·0NaN·16GPU .12 8×100%/75GB)·next=414000(~02:55) · **L1 410k DONE@19:38**:Avg=59.00%·L1 autoqueue(PID3110126):sleeping300s·等420k · **L2 410k**:gsm8k=8.0%·math=4.0%·humaneval=18.0%·mbpp=0.0%(100/100 FAIL)·bbh=57.0%(boolean_expressions 57/100)·**mmlu:PID3098623(ppid=3208789·02:48起·1/100·25s/item·ETA~03:30)** · **bbh修复**:原脚本默认3 subtasks·用户令只要boolean_expressions·kill后手写results.json(57/100)·autoqueue已修(bbh传--subtasks boolean_expressions)·需mmlu完成后重启autoqueue · eval未拖训练✅(step≈7.8s) · **下轮**:等mmlu完成→记L2 Avg→重启L2 autoqueue→查414k ckpt→训练看护
 
 > 📋 **#19800 心跳（02:08）· ✅ 监控轮·训练健康·MBPP/BBH并行运行中·ETA~02:50** · 训练:pretrain_launcher PID2011680(.12 rank0·05:10起·21h)·iter≈413700/700k(step≈7.8s·0NaN·16GPU .12 8×73-100%/75GB·.29 8×97-100%/75GB)·next=414000(~02:52) · **L1 410k DONE@19:38**:Avg=59.00%·L1 autoqueue(PID3110126):sleeping·等420k · **L2 410k 进展**:gsm8k=8.0%·math=4.0%·humaneval=18.0%·**mbpp:PID146220(62/100=0%·all FAIL·chars正常·ETA~02:50(38×55s))**·**bbh:PID3935945(65/100 boolean_expressions·acc=53.8%(35/65)·ETA~02:55(35×59s))**·mmlu:pending(autoqueue在bbh后) · **注意**:mbpp 0% pass@1(62/62 FAIL)·vs 160k基线5%·值得记录但不改判据 · eval未拖训练✅(step≈7.8s·CPU-only eval) · **下轮**:查mbpp/bbh完成→记分数·等mmlu完成→记L2 Avg·查414k ckpt·训练看护
 
@@ -31,20 +31,20 @@ WAITING: 0 — **🟢 训练长跑健康(iter≈413700/700k·step≈7.85s·0NaN�
 
 > 📦 **#4200~#4196 + #4180 + 7src数据 + 2026-12-03~04 旧令块** → 已归档 daily-memories/2026-12-06.md。**结论**：600k BLOCKED（全部6旋钮穷尽, 根因=DATA BLEND）；P0-1 packing=100% 证伪 data-blend 主因；7src FAIL(7.81s/537k)；code merge 由 pretrain 主动启动(data loop 死锁)；torch 2.9→2.8+cu129 回退完成。
 
-## 进度快照（#20000 · 2026-12-08 02:13）· WAITING=0
-**production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · 05:10 起跑 · iter≈413700/700000 · step avg≈7.85s · 0NaN/0skip · ckpt=412000(22:30落盘)·next=414000(~02:52) · 16GPU(.12 8×93-100%/75GB·.29 8×97-100%/75GB) · eval未拖训练
+## 进度快照（#20400 · 2026-12-08 02:49）· WAITING=0
+**production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · 05:10 起跑 · iter≈413900/700000 · step avg≈7.8s · 0NaN/0skip · ckpt=412000(22:30落盘)·next=414000(~02:55) · 16GPU(.12 8×100%/75GB) · eval未拖训练
 **S1/S2 重叠 .npy 实测**：**✅ 已闭合(#5300·12-07令·22:12修复重跑)** · .npy文档级实测重叠=4.1850%(3,749,783/89.6M) · 45 wrapping分片 · vs #4221旧52.2%降幅48.0pp/92.0%相对 · 交付: reports/s1s2_overlap_measured_9src_cursor.json(83KB·npy_document_level) + report_..._zh.html(22KB)
-**ETA（口径定稿 2026-12-07 用户令）**：≈ **2027-01-02** · 剩余 287,075 step × 7.85 s ≈ 26.1 天 · 旧口径 `2026-12-25` 作废（已同步 `doc/AGENTS.md` §3.4/§4.4/§8 与 posttrain/vision/data 三线 MEMORY）
+**ETA（口径定稿 2026-12-07 用户令）**：≈ **2027-01-02** · 剩余 287,075 step × 7.8 s ≈ 25.9 天 · 旧口径 `2026-12-25` 作废（已同步 `doc/AGENTS.md` §3.4/§4.4/§8 与 posttrain/vision/data 三线 MEMORY）
 
 
 
-**L2 六集 eval @410k（12-07令）**：**🟡 运行中(3/6集完成·mbpp+bbh并行运行中)** · gsm8k **DONE@21:06=8.0%(8/100)** · math **DONE@23:19=4.0%(4/100·no_ans=5)** · humaneval **DONE@00:44=18.0%(18/100)** · mbpp **运行中**(PID146220·01:09起·68/100=0%·all FAIL·chars正常·ETA~02:40) · bbh **运行中**(PID3935945·01:03起·71/100 boolean_expressions·acc=53.5%(38/71)·ETA~02:40) · mmlu pending(autoqueue在bbh后·ETA~04:20) · L2 autoqueue(PID3208789) · **注意**:mbpp 0% pass@1(68/68 FAIL)·vs 160k基线5%·如实记录 · 结果落 /nas_train/app.e0031982/code/BaiZe-ISEDA2027/nemo_experiments/baize2b/lm_eval_results/hf_iter_410000_l2/ · autoqueue自动续420k+ · **eval未拖训练✅**(step≈7.85s·CPU-only eval)
+**L2 六集 eval @410k（12-07令）**：**🟡 5/6集完成·mmlu运行中** · gsm8k **DONE=8.0%** · math **DONE=4.0%** · humaneval **DONE=18.0%** · mbpp **DONE=0.0%(100/100 FAIL)** · bbh **DONE=57.0%(boolean_expressions 57/100)** · mmlu **运行中**(PID3098623·02:48起·1/100·25s/item·ETA~03:30) · L2 autoqueue(PID3208789) · **bbh修复**:原脚本默认3 subtasks·用户令只要boolean_expressions·kill后手写results.json·autoqueue已修(bbh传--subtasks boolean_expressions)·需mmlu完成后重启autoqueue · 结果落 /nas_train/.../lm_eval_results/hf_iter_410000_l2/ · **eval未拖训练✅**(step≈7.8s·CPU-only eval)
 
-**L1 eval**：L1 autoqueue(PID3110126) · **410k DONE@19:38:Avg=59.00%**(arc_c37%/arc_e66%/boolq53%/hella41%55%n/obqa27%41%n/piqa78%75%n/sciq86%88%n/wino53%) · 已评380k=58.38%/390k=60.62%/400k=60.50%/410k=59.00% · sleeping300s·等420k ckpt(ETA≈明天16:00)
+**L1 eval**：L1 autoqueue(PID3110126) · **410k DONE@19:38:Avg=59.00%** · 已评380k=58.38%/390k=60.62%/400k=60.50%/410k=59.00% · sleeping300s·等420k ckpt(ETA≈明天16:00)
 
 **当前数据口径**: TSV=`configs/blend_s2_preblend.tsv`(9src) · cursor=`cursor_offsets_350k_120shard.json` · 9src/120shard/web40/code40/math20
 
-**下一步**: 查mbpp完成→记分数·查bbh完成→记分数·等mmlu完成→记L2 Avg·查414k ckpt(ETA~02:52)·训练长跑看护
+**下一步**: 等mmlu完成→记L2 Avg→重启L2 autoqueue(已修bbh)·查414k ckpt·训练长跑看护
 
 ---
 
