@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-07 09:0x · r362 · 09:00 时窗）**：作者 **645** 人（编号最大 **645**，本轮 **+3**：Awni Hannun / Liyuan Liu / Leslie N. Smith）· X 已核验 **236**（+0，三人均未读到可核验本人 X 外链，不猜）· 已发信 **295**（本轮 **+3**：#293 Awni Hannun〔`awnihannun@baidu.com`，Deep Speech `1412.5567`，B 轨 #680，一作 / Baidu SVAIL，英文 184 词，`SENT OK 09:04:38`〕· #294 Liyuan Liu〔`ll2@illinois.edu`，RAdam `1908.03265`，B 轨 #681，一作 / UIUC，中文 187 汉字，`SENT OK 09:04:40`〕· #295 Leslie N. Smith〔`leslie.smith@nrl.navy.mil`，CLR `1506.01186`，B 轨 #682，独著 / NRL，英文 179 词，`SENT OK 09:04:43`〕；今日 **11/12**）· **🆕 实质回信 +1**：Takeru Miyato（Spectral Norm `1802.05957` #291）于 2026-12-07 06:38（约 35 分钟）日文回信，摘录落盘 `replies/1802.05957.md` ⇒ 状态 `已回复` · 实质回信 **11 封 / 10 位作者**（11/295 ≈3.73%）· 自动 1 · **退信 21** · 无应答(>14d) 32 · **未到期 230**（本轮校正口径：按「发出 − 实质回信 − 自动 − 退信 − 无应答」重算；此前 r360/r361 的未到期未扣除累计实质回信，多计 10）⇒ 实质11+自动1+退信21+无应答32+未到期230=**295** ✔ · IMAP 只读 INBOX **91**，`SINCE 05-Dec-2026` = **17**（[86] Muennighoff 已记 + [91] Miyato 实质回信 + 营销 / CI / 账单 / 三封退信）⇒ **新实质回信 +1、新退信 0**
 > **当前计数（2026-12-07 06:0x · r361 · 06:00 时窗）**：作者 **642** 人（编号最大 **642**，本轮 **+3**：Yang You / Takeru Miyato / Yi Ren）· X 已核验 **236**（+0，三人均未读到可核验本人 X 外链，不猜）· 已发信 **292**（本轮 **+3**：#290 Keyulu Xu 补发〔`keyulux@csail.mit.edu`，中文 251 汉字〕/#291 Takeru Miyato〔`takeru.miyato@gmail.com`，日文 280 非空白字〕/#292 Yi Ren〔`rayeren613@gmail.com`，中文 236 汉字〕，`SENT OK 06:03:24 / 06:03:26 / 06:03:29`；今日 **8/12**）· **🆕 退信 +1**：#287 Jungil Kong `henry.k@kakaoenterprise.com`（r360 03:03 发出，收 `550 5.1.1 Mailbox unavailable`，INBOX [90]）⇒ 退信 **20 → 21**，状态改记 `退信` · 实质回信 **10 封 / 9 位作者**（10/292 ≈3.42%；IMAP 只读 INBOX **90**，`SINCE 05-Dec-2026`=18 均已知，**0 新实质回信**）· 未到期 **236 → 238** ⇒ 自动1+退信21+无应答32+未到期238=**292** ✔
 > **当前计数（2026-12-07 03:0x · r360 · 03:00 时窗）**：作者 **639** 人（编号最大 **639**，本轮 **+3**）· X 已核验 **236**（+0）· 已发信 **289**（本轮 **+3**：#287 Jungil Kong〔`henry.k@kakaoenterprise.com`，HiFi-GAN `2010.05646`，B 轨 #674，一作 / Kakao Enterprise，한국어 Hangul 268자，`SENT OK 03:02:59`〕· #288 Peter W. Battaglia〔`peterbattaglia@google.com`，`1806.01261`，B 轨 #675，一作 / DeepMind，英文 187 词，`SENT OK 03:03:02`〕· #289 Christopher Morris〔`christopher.morris@tu-dortmund.de`，`1810.02244`，B 轨 #676，一作 / TU Dortmund，德文问候+英文 159 词，`SENT OK 03:03:04`〕；今日 **5/12**）· 实质回信 **10 封 / 9 位作者**（发出口径 10/289 ≈3.46%；IMAP 只读 INBOX **89**，`SINCE 05-Dec-2026` = **15** 均已知〔[86] Muennighoff 回信 + 营销/CI/账单 + [88]/[89] #285/#286 退信〕⇒ **0 新实质回信、0 新退信**）· 自动 1 · 退信 **20** · 无应答 32 · **未到期 233 → 236** ⇒ 1+20+32+236=**289** ✔ · 本轮新增 3 人（Jungil Kong / Peter W. Battaglia / Christopher Morris）· #285/#286 现行邮箱本轮未查得可用替代（MIT 主页 404/403、DDG 无结果）⇒ 维持 `退信`，不向旧地址重发
 > **当前计数（2026-12-07 00:2x · r359b · 00:00 时窗伪重试 · 退信核对）**：作者 **636** 人（编号最大 **636**，本轮 **+0**）· X 已核验 **236**（+0）· 已发信 **286**（本轮 **+0**，不重发）· **🆕 退信 +2**：#285 `keyulu@mit.edu`（mit.edu 网关 `550 5.4.1 Access denied`）+ #286 `jiaoxiaoqi@hust.edu.cn`（cacter 网关退信），均为 r359 于 00:04 发出、数秒后被退回 ⇒ 状态由 `未到期` 改记 **`退信`** · 实质回信 **10 封 / 9 位作者**（10/286 ≈3.50%；IMAP 只读 INBOX **89**，新增 [88]/[89] 即两封退信，无新实质回信）· **退信 18 → 20** · 无应答 32 · **未到期 235 → 233** ⇒ 实质10+自动1+退信20+无应答32+未到期233=**286** ✔ · 后续：下一轮查 #285/#286 现行主页邮箱各补发 ≤1 次
@@ -8865,7 +8866,7 @@
 | 邮箱 | **`takeru.miyato@gmail.com`**（A 级：本人主页 `takerum.github.io` 页内明文，2026-12-07 实测；PDF 首页另有 `miyato@preferred.jp`） |
 | 主页 | <https://takerum.github.io/>（`HTTP 200` / 16,917 B） |
 | X 账号 | 未找到 X（不猜） |
-| 状态 | **已发信**（#291，日文です・ます 全文 280 非空白字，`SENT OK 2026-12-07 06:03:26`，未到期） |
+| 状态 | **已回复**（#291，日文です・ます 全文 280 非空白字，`SENT OK 2026-12-07 06:03:26`；作者于 2026-12-07 06:38（约 35 分钟）回信，摘录见 `research/mail/replies/1802.05957.md`） |
 | 备注 | 价值点：谱范数 / 判别器 Lipschitz 控制 / GAN 训练稳定化 → serves **vision / pretrain**；同论文另有 Kataoka / Koyama / Yoshida |
 
 ### 642. Yi Ren
@@ -8880,3 +8881,42 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **已发信**（#292，中文 236 汉字，`SENT OK 2026-12-07 06:03:29`，未到期） |
 | 备注 | 价值点：非自回归 TTS / 方差适配器 / teacher-free → serves **video（TTS 旁白）/ data**；同论文另有 Chenxu Hu / Xu Tan / Tao Qin / Sheng Zhao / Zhou Zhao / Tie-Yan Liu |
+
+### 643. Awni Hannun
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Awni Hannun（`语言=英文(判据=阿拉伯语族姓名族属 + 美国机构 Baidu Research；无东亚/欧洲强信号 ⇒ 英文兜底)`） |
+| 机构 | **Baidu Research – Silicon Valley AI Lab**（Deep Speech 一作 / 通讯作者；PDF 首页机构；论文时） |
+| 代表论文 | **Deep Speech: Scaling up end-to-end speech recognition**（`1412.5567`，B 轨 #680，一作，arXiv 2014，被引 2,751） |
+| 邮箱 | **`awnihannun@baidu.com`**（A 级：PDF 首页「Contact author」明文，2026-12-07 实测；⚠️ 论文时地址，现可能已变动） |
+| 主页 | 未可靠定位（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **已发信**（#293，英文正文，`SENT OK`，未到期） |
+| 备注 | 价值点：端到端 ASR / CTC / 数据合成扩增 → serves **video（字幕/旁白对齐）/ data（语音合成）**；同论文另有 Case / Casper 等 10 位（只建档不发）。 |
+
+### 644. Liyuan Liu
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Liyuan Liu（`语言=中文(判据=拼音姓名族属〔华人〕+ UIUC；不因人在美国/英文论文判英文)`） |
+| 机构 | **University of Illinois, Urbana-Champaign**（RAdam 一作；PDF 首页机构；论文时） |
+| 代表论文 | **On the Variance of the Adaptive Learning Rate and Beyond（RAdam）**（`1908.03265`，B 轨 #681，一作，ICLR 2020，被引 2,557） |
+| 邮箱 | **`ll2@illinois.edu`**（B 级风险：RAdam PDF 首页明文 `ll2@illinois`，pdftotext 截断 `.edu`；⚠️ 论文时地址，UIUC 账号通常长期有效） |
+| 主页 | 未可靠定位（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **已发信**（#294，中文正文，`SENT OK`，未到期） |
+| 备注 | 价值点：自适应优化器 / warmup 方差 / 训练稳定性 → serves **pretrain / zhulong**；同论文另有 Jiang / He / Chen / Liu / Gao / Han（只建档不发）。 |
+
+### 645. Leslie N. Smith
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Leslie N. Smith（`语言=英文(判据=英语姓名族属 + 美国机构 U.S. Naval Research Laboratory)`） |
+| 机构 | **U.S. Naval Research Laboratory, Code 5514**（CLR 独著；PDF 首页机构） |
+| 代表论文 | **Cyclical Learning Rates for Training Neural Networks（CLR）**（`1506.01186`，B 轨 #682，独著，WACV 2017，被引 4,150） |
+| 邮箱 | **`leslie.smith@nrl.navy.mil`**（A 级：PDF 首页明文，2026-12-07 实测） |
+| 主页 | 未可靠定位（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **已发信**（#295，英文正文，`SENT OK`，未到期） |
+| 备注 | 价值点：学习率 schedule / CLR / LR range test → serves **pretrain / zhulong**；独著，无同论文其他作者。 |

@@ -43,8 +43,8 @@
 
 <header class="hero">
   <h1>论文观察日报 · 2026-12-07</h1>
-  <div class="sub">🌅 早报 · 00:00 时窗 · 今日进度 <b>5 / 5</b>（A 轨一次收录 5 篇）· r360 03:00 / r361 06:00 追加经典各 +3 · 数据源 arXiv</div>
-  <div class="meta">更新：2026-12-07 06:0x CST（r361）｜ 双轨：A 最新论文 50%（今日 5/5）· B 经典论文 50%（B 累计 679）｜ 作者网 642（X 236）｜ 作者信 292（累计，今日 8/12）</div>
+  <div class="sub">🌅 早报 · 00:00 时窗 · 今日进度 <b>5 / 5</b>（A 轨一次收录 5 篇）· r360 / r361 / r362 追加经典各 +3 · 数据源 arXiv</div>
+  <div class="meta">更新：2026-12-07 09:0x CST（r362）｜ 双轨：A 最新论文 50%（今日 5/5）· B 经典论文 50%（B 累计 682）｜ 作者网 645（X 236）｜ 作者信 295（累计，今日 11/12）｜ 实质回信 11 封 / 10 人</div>
 </header>
 
 <div class="note">
@@ -188,6 +188,48 @@
   回信核验（IMAP 只读）：INBOX <b>87</b>，<code>SINCE 05-Dec-2026</code> = <b>13</b>，均已知（[86] Muennighoff 回信 + 营销 / GitHub CI / 账单）⇒ <b>0 新实质回信 / 0 新退信</b>；累计实质 10 信 / 9 人 ≈ 3.50%（10/286）。<br>
   作者信：本轮 +2（#285 Keyulu Xu 中文 280 汉字 · #286 Xiaoqi Jiao 中文 259 汉字）；今日 2/12。
   </p>
+</div>
+
+
+<h3 class="sec">B 轨 · 追加经典论文（r362 · +3 · 累计 682）</h3>
+<div class="card">
+  <ul>
+    <li><b>#680 Deep Speech: Scaling up end-to-end speech recognition</b> · Awni Hannun et al.（Baidu）· <b>2,751</b> 被引 · <a href="https://arxiv.org/abs/1412.5567">1412.5567</a> —— 单个大 RNN 端到端替代整套 ASR 流水线（无音素字典）+ 数据合成，Switchboard Hub5'00 全测试集 16.0% 错误率；serves video（字幕 / 旁白对齐）/ data（语音合成扩增）。</li>
+    <li><b>#681 On the Variance of the Adaptive Learning Rate and Beyond（RAdam）</b> · Liyuan Liu et al.（UIUC / GT / Microsoft）· <b>2,557</b> 被引 · <a href="https://arxiv.org/abs/1908.03265">1908.03265</a> —— 证明 warmup ≈ 早期自适应学习率方差缩减，提出 rectification term 的 RAdam；serves pretrain（优化器 / warmup 预算）/ zhulong。</li>
+    <li><b>#682 Cyclical Learning Rates for Training Neural Networks（CLR）</b> · Leslie N. Smith（NRL）· <b>4,150</b> 被引 · <a href="https://arxiv.org/abs/1506.01186">1506.01186</a> —— 学习率在合理边界间周期变化 + LR range test，免手动调 LR，常更少迭代达标；serves pretrain（LR schedule）/ zhulong（迭代成本口径）。</li>
+  </ul>
+  <p class="small">核验：abs（arXiv API <code>id_list</code>）3/3 <code>200</code> · OpenAlex 3/3 <code>200</code> · PDF 3/3 <code>200</code>（<code>%PDF-</code> / <code>%%EOF</code> / <code>pdftotext</code> 可解析，526,596 / 2,872,984 / 988,236 B 均 &lt;5MB）。3 个 ID 与标题条目级查重 0 命中。</p>
+</div>
+
+<h3 class="sec">🗣 回信 · r362 新到 1 封（实质性）</h3>
+<div class="card">
+  <ul>
+    <li><b>Takeru Miyato</b>（Preferred Networks）就 <b>Spectral Normalization</b> `<a href="https://arxiv.org/abs/1802.05957">1802.05957</a>` 回信（2026-12-07 06:38 CST，距发信约 <b>35 分钟</b>，日文）。要点：① 幂迭代次数取决于「学习率 × 每步权重波动」，而非单纯模型大小；非严格 1-Lipschitz 时 <b>1 次</b>作正则经验上足够；② SN 已在 RL / control theory 被使用，可搜 <code>"RL spectral normalization"</code>；③ Adam 可沿用常规学习率，可试 <b>SN 之前对权重加 weight decay</b>（作者记忆，未给出处）。</li>
+    <li><b>可执行结论</b>：posttrain 的 self-play RL 稳定性消融加一条预注册小臂「SN（1 次幂迭代）vs 无 SN」，判据 = 崩溃率 / 奖励曲线方差 / 最终 pass；严格 1-Lipschitz 非目标时保持 1 次。<b>作者自述，本线未复现</b> → 归属 <b>pretrain / posttrain / vision</b>。摘录见 <code>research/mail/replies/1802.05957.md</code>。</li>
+  </ul>
+  <p class="small">回信读取：IMAP <code>imap.yeah.net:993</code> 只读（<code>select readonly</code> + <code>BODY.PEEK</code>，未改 <code>\Seen</code>）。累计实质回信 <b>11 封 / 10 人</b>（11/295 ≈ 3.73%）。</p>
+</div>
+
+<h3 class="sec">附录 · r362 追加（B 轨取源 · 去重 · 发信 · 回信）</h3>
+<div class="card">
+  <p class="small">
+  取数：3 篇候选均以 arXiv ID 取 abs（<code>export.arxiv.org/api/query?id_list=</code>）+ PDF（<code>arxiv.org/pdf/</code>）+ OpenAlex（<code>api.openalex.org/works/doi:10.48550/arxiv.&lt;id&gt;</code>），三证各 3/3 <code>200</code>；arXiv 限速 ≥3s。<br>
+  去重：<code>1412.5567</code> / <code>1908.03265</code> / <code>1506.01186</code> 在 <code>PAPERS.md</code> 条目级 grep 均 0 命中。<br>
+  作者信：本轮 +3（#293 Awni Hannun 英文〔Deep Speech〕· #294 Liyuan Liu 中文〔RAdam〕· #295 Leslie N. Smith 英文〔CLR〕），<code>SENT OK 09:04:38 / 09:04:40 / 09:04:43</code>；今日 <b>11/12</b>。三封开头句 / 问题句式零共用，各含只对该论文成立的技术细节；落款均两行，其后无任何行。<br>
+  回信核验（IMAP 只读）：INBOX <b>91</b>，<code>SINCE 05-Dec-2026</code> = <b>17</b>；新增 [91] 为 Miyato 实质回信（见上节）；此前 [86] Muennighoff 回信 + 营销 / GitHub CI / 账单 / 退信均已知 ⇒ <b>新实质回信 +1、新退信 0</b>。累计实质 <b>11 封 / 10 人</b>（11/295 ≈ 3.73%）。
+  </p>
+</div>
+
+<h3 class="sec">对各线的可执行建议（r362 · 6 线）</h3>
+<div class="card">
+  <ul>
+    <li><b>pretrain</b>：对 <code>AdamW(+2000 步 warmup)</code> / <code>RAdam（尝试缩短 warmup）</code> / <code>CLR triangular（用 LR range test 定边界）</code> 做<b>预注册</b>三方小对照，判据 = 到达目标 loss 的 <b>step / 墙钟</b> 与最终 loss；另按 Miyato 回信，稳定性实验可加「SN（1 次幂迭代）vs 无 SN」小臂（严格 1-Lipschitz 非目标时保持 1 次）。<code>3. 论文作者自述，本线未复现</code>。</li>
+    <li><b>zhulong</b>：评测配置里显式记录 <b>optimizer + LR schedule + warmup 长度</b>，否则「同预算」不可比；可用 CLR 的「到目标 loss 的 iter 数」作为成本轴的一个观察量（不改冻结口径）。</li>
+    <li><b>data</b>：若做语音/旁白数据，照搬 Deep Speech 的<b>叠加噪声 + 变速</b>合成扩增做低成本的领域适配对照，报 <b>WER + 测试语料</b>口径。</li>
+    <li><b>video</b>：字幕 / 旁白对齐可用端到端 CTC 式 ASR 作基线，与「文稿 + forced aligner」两法 A/B；与既有 Tacotron / FastSpeech 2 / HiFi-GAN 串成「识别 → TTS → 声码器」链路。</li>
+    <li><b>vision</b>：Miyato 回信直接可用于 GAN / 声码器训练的稳定性：复核判别器是否做 SN、幂迭代次数（默认 1）、是否在 SN 前加 weight decay；<b>作者自述，本线未复现</b>。</li>
+    <li><b>harness / designflow</b>：本轮无新增（ASR / 优化器 / LR schedule 不直接改判分或造题）——显式记「无」，不凑数。</li>
+  </ul>
 </div>
 
 <footer>

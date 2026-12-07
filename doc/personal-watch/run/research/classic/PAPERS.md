@@ -11324,3 +11324,49 @@
 | 与我们工作的关系 | **video（主 · 《两分钟论文》TTS 旁白）· data（次 · 语音 / 韵律标注）**：<b>动作</b>：① 科普视频旁白可用 FastSpeech 2 类非自回归 TTS，并显式控制停顿 / 重音；② 中文 / 中英混排技术文本先做 **拼音音素 vs 汉字前端** 对照；③ 小数据领域语音时与 Tacotron（#672）蒸馏 + HiFi-GAN（#674）声码器做 A/B，报 MOS 与测试集口径。 |
 | 首次收录 | **2026-12-07**（r361 · 06:0x） |
 | 核验状态 | abs（arXiv API `id_list`）**`200`**（7 作者逐字，`primary_category=eess.AS`，2020-06-08；comment=`Accepted by ICLR 2021`）+ OpenAlex **`200`**（1,961；conference-paper，ICLR）+ PDF **`200`**（1,273,673 B **<5MB**，`%PDF-` / `%%EOF`，`pdftotext` 可解析；PDF 首页明文 `rayeren@zju.edu.cn` 等） |
+
+
+## 680. Deep Speech: Scaling up end-to-end speech recognition（Deep Speech）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Deep Speech: Scaling up end-to-end speech recognition |
+| 作者（前 3） | Awni Hannun · Carl Case · Jared Casper（共 **11** 位：+ Bryan Catanzaro / Greg Diamos / Erich Elsen / Ryan Prenger / Sanjeev Satheesh / Shubho Sengupta / Adam Coates / Andrew Y. Ng；Baidu Research – Silicon Valley AI Lab；abs `citation_author` 逐字核） |
+| 年份 | **2014**（abs `published` = 2014-12-17） |
+| 会议 / 期刊 | **arXiv 预印本**（OpenAlex `type=preprint`、`source=arXiv`；无正式会议，按高引 + 奠基收录） |
+| 被引数 | **2,751**（OpenAlex `10.48550/arxiv.1412.5567`，查询日 **2026-12-07**；≥500） |
+| arXiv / DOI | <https://arxiv.org/abs/1412.5567> ｜ `10.48550/arxiv.1412.5567` |
+| 一句话贡献 | 端到端深度学习语音识别系统：**直接用大 RNN（多 GPU 训练）从音频学到文本**，**不需要音素字典、也不需要音素概念**，并配一套**数据合成**（叠加噪声 / 变速）扩增；在 Switchboard Hub5'00 全测试集上达 **16.0% 错误率**，在噪声环境下胜过当时商用系统。 |
+| 与我们工作的关系 | **video（主 · 字幕 / 旁白对齐 / 语音转写）· data（次 · 语音数据合成与扩增）**：<b>动作</b>：① 视频字幕或旁白与文稿对齐时，可用 CTC 式端到端 ASR 作基线，报 **WER + 测试语料**口径；② 领域数据少时，先照搬「叠加噪声 / 变速」式合成再评估，而非直接堆真实录音；③ 与 Tacotron（#672）/ FastSpeech 2（#679）/ HiFi-GAN（#674）合看，形成「识别 → 合成 TTS → 声码器」的完整语音链路。 |
+| 首次收录 | **2026-12-07**（r362 · 09:0x） |
+| 核验状态 | abs（arXiv API `id_list`）**`200`**（11 作者逐字，`primary_category=cs.CL`，2014-12-17）+ OpenAlex **`200`**（2,751；preprint，arXiv）+ PDF **`200`**（526,596 B **<5MB**，`%PDF-` / `%%EOF`，`pdftotext` 6,814 词可解析；PDF 首页明文 `awnihannun@baidu.com`） |
+
+## 681. On the Variance of the Adaptive Learning Rate and Beyond（RAdam）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | On the Variance of the Adaptive Learning Rate and Beyond |
+| 作者（前 3） | Liyuan Liu · Haoming Jiang · Pengcheng He（共 **7** 位：+ Weizhu Chen / Xiaodong Liu / Jianfeng Gao / Jiawei Han；UIUC / Georgia Tech / Microsoft Dynamics 365 AI / Microsoft Research；abs `citation_author` 逐字核） |
+| 年份 | **2019**（abs `published` = 2019-08-08；updated 2020-04-09，ICLR 2020 版） |
+| 会议 / 期刊 | **ICLR 2020**（arXiv `comment` = `ICLR 2020. Fix several typos in the previous version`；OpenAlex `type=conference-paper`、`source=ICLR`） |
+| 被引数 | **2,557**（OpenAlex `10.48550/arxiv.1908.03265`，查询日 **2026-12-07**；≥500） |
+| arXiv / DOI | <https://arxiv.org/abs/1908.03265> ｜ `10.48550/arxiv.1908.03265` |
+| 一句话贡献 | 解释 **adaptive learning rate（如 Adam）在训练早期方差过大**，并证明 **warmup 本质上是一种方差缩减**；据此提出 **Rectified Adam（RAdam）**——按步数引入 **rectification term** 修正自适应学习率方差，使其在**不用/少用 warmup**时也稳定；在图像分类、语言建模、神经机器翻译上验证。 |
+| 与我们工作的关系 | **pretrain（主 · 优化器 / warmup / 训练稳定性）· zhulong（次 · 训练成本口径）**：<b>动作</b>：① 2B 预训练里对 `AdamW(+warmup)` vs `RAdam` 做预注册 A/B，判据 = 达到目标 loss 的 **step / 墙钟** 与最终 loss；② 若 RAdam 能缩短 warmup，记 **warmup 长度 × 优化器** 的交互；③ RL 微调（reward 方差大、batch 小）里评估 RAdam 是否同样稳定，报 batch / LR 下限。 |
+| 首次收录 | **2026-12-07**（r362 · 09:0x） |
+| 核验状态 | abs（arXiv API `id_list`）**`200`**（7 作者逐字，`primary_category=cs.LG`，2019-08-08；comment=`ICLR 2020...`）+ OpenAlex **`200`**（2,557；conference-paper，ICLR）+ PDF **`200`**（2,872,984 B **<5MB**，`%PDF-` / `%%EOF`，`pdftotext` 7,968 词可解析；PDF 首页明文 `ll2@illinois`〔疑为 `ll2@illinois.edu`，pdftotext 截断〕） |
+
+## 682. Cyclical Learning Rates for Training Neural Networks（CLR）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Cyclical Learning Rates for Training Neural Networks |
+| 作者（前 3） | Leslie N. Smith（**独著**；U.S. Naval Research Laboratory, Code 5514；abs `citation_author` 逐字核） |
+| 年份 | **2015**（abs `published` = 2015-06-03；updated 2017-04-04，WACV 2017 版） |
+| 会议 / 期刊 | **WACV 2017**（arXiv `comment` = `Presented at WACV 2017; see https://github.com/bckenstler/CLR ...`；OpenAlex `type=conference-paper`、`source=IEEE Winter Conference on Applications of Computer Vision`） |
+| 被引数 | **4,150**（OpenAlex `10.48550/arxiv.1506.01186`，查询日 **2026-12-07**；≥500） |
+| arXiv / DOI | <https://arxiv.org/abs/1506.01186> ｜ `10.48550/arxiv.1506.01186` |
+| 一句话贡献 | 提出 **cyclical learning rates（CLR）**：让学习率在「合理上下界」之间**周期性变化**（如 triangular / triangular2 / exp_range），**几乎免去手动调 LR 与 schedule**；并给出**用 LR range test（线性增大 LR 几个 epoch）估计合理边界**的简单方法；在 CIFAR-10/100（ResNet / Stochastic Depth / DenseNet）与 ImageNet（AlexNet / GoogLeNet）上**常常更少迭代**即达同等或更好精度。 |
+| 与我们工作的关系 | **pretrain（主 · LR schedule 替代 WSD/cosine）· zhulong（次 · 迭代/成本口径）**：<b>动作</b>：① 在短代理训练上对比 **CLR triangular** vs 现有 WSD / cosine，判据 = 到目标 loss 的 **iter 数**与稳定性；② 用 **LR range test** 在代理规模上估边界，再迁移到 2B（记录迁移是否失效）；③ 报「schedule × 优化器（Adam/AdamW/RAdam）」的交互，不只报单一曲线。 |
+| 首次收录 | **2026-12-07**（r362 · 09:0x） |
+| 核验状态 | abs（arXiv API `id_list`）**`200`**（1 作者逐字，`primary_category=cs.CV`，2015-06-03；comment=`Presented at WACV 2017...`）+ OpenAlex **`200`**（4,150；conference-paper，WACV）+ PDF **`200`**（988,236 B **<5MB**，`%PDF-` / `%%EOF`，`pdftotext` 6,735 词可解析；PDF 首页明文 `leslie.smith@nrl.navy.mil`） |
