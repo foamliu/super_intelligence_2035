@@ -1,0 +1,51 @@
+{
+  "description": "CRITICAL: Runtime S1/S2 overlap measured from shim logs — 3.56% NOT 0%",
+  "timestamp": "2026-12-07T09:10:00+08:00",
+  "source_log": "/tmp/baize_s1_baize2b_master.log on 10.239.2.12",
+  "method": "Parse [blend-hot-switch] Source N lines from runtime shim log. For each unique shard: extract offset, ds_size (len(GPTDataset)), samples (count of BlendedDataset indices for this shard). Wrapping = offset + samples > ds_size. Overlap = max(0, offset + samples - ds_size).",
+  "summary": {
+    "total_unique_shards": 100,
+    "wrapping_shards": 52,
+    "non_wrapping_shards": 48,
+    "total_overlap_samples": 4344085,
+    "total_shared_samples": 121856064,
+    "overlap_pct": 3.5649,
+    "overlap_pct_of_full_blend": 2.4247
+  },
+  "root_cause": {
+    "bug_1": "JSON shard_seq_count uses .idx document-level sequence count (e.g. 156M for en_v1_4_pb_s000), but runtime shim wraps at len(GPTDataset) = training-sequence count (8.3M). Ratio 8-19x. JSON no_wrap check used wrong (larger) denominator.",
+    "bug_2": "JSON s2_per_shard_estimate uses 89.6M (S2 samples) as denominator, but BlendedDataset actual size = 179.2M (700k steps x 256 GBS). Runtime samples per shard = 2x JSON estimate.",
+    "corrected_json_status": "NOT ACTUALLY CORRECTED — 0/120 shards have different per_shard_offset or s2_per_shard_estimate vs original. Only added weight_redistribution metadata block.",
+    "pretrain_measurement_error": "measure_s1s2_overlap_9src_cursor.py uses JSON shard_seq_count (156M) instead of runtime ds_size (8.3M) for wrap check → false 0% result"
+  },
+  "worst_offenders": [
+    {"shard": "math_l1_pb_s011", "overlap_pct": 43.35, "overlap_samples": 218463},
+    {"shard": "math_l1_pb_s007", "overlap_pct": 40.85, "overlap_samples": 205864},
+    {"shard": "ufw_l1_en_hq_pb_s014", "overlap_pct": 39.68, "overlap_samples": 133313},
+    {"shard": "math_l1_pb_s005", "overlap_pct": 30.61, "overlap_samples": 154271},
+    {"shard": "math_l3_pb_s004", "overlap_pct": 26.32, "overlap_samples": 61937}
+  ],
+  "by_category": {
+    "web": {"shards": 36, "wrapping": 22, "overlap_samples": 1043693, "overlap_pct": 3.19},
+    "code": {"shards": 32, "wrapping": 1, "overlap_samples": 26297, "overlap_pct": 0.42},
+    "math": {"shards": 32, "wrapping": 29, "overlap_samples": 3274095, "overlap_pct": 7.12}
+  },
+  "fix_required": [
+    "1. Use runtime len(GPTDataset) as ds_size for each shard (not .idx shard_seq_count)",
+    "2. Use 179.2M as BlendedDataset total for per-shard sample calculation (not 89.6M)",
+    "3. For shards where offset + actual_samples > ds_size: redistribute weight to non-wrapping shards in same domain",
+    "4. Regenerate cursor JSON with correct values",
+    "5. Deploy + restart training from iter_0404000"
+  ],
+  "training_status_at_time_of_finding": {
+    "iter": "~405780",
+    "step_avg": "7.6-8.0s",
+    "nan": 0,
+    "skip": 0,
+    "oom": 0,
+    "ckpt": 404000,
+    "mem_12_anon_gb": 1027,
+    "mem_12_swapfree_mb": 390,
+    "mem_29_anon_gb": 1018
+  }
+}

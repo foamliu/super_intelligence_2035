@@ -2,6 +2,32 @@
 
 WAITING: 0
 
+> ## 🚨 重大发现（2026-12-07 09:10）· 运行时实测 S1/S2 重叠 = 3.56%（非 0%）· corrected JSON 未实际修复
+>
+> **结论**：当前训练**正在以 3.56% S1/S2 重叠运行**（4,344,085 / 121,856,064 shared-source samples），**不是此前声称的 0%**。
+>
+> **证据来源**：训练运行时 shim 日志 `/tmp/baize_s1_baize2b_master.log` 的 `[blend-hot-switch]` 行，逐 shard 解析 `offset / ds_size / samples` 字段。
+>
+> **根因分析**（两个独立 bug 叠加）：
+> 1. **JSON 的 `shard_seq_count` 用错了单位**：取自 .idx 文件头（document-level sequence count，如 en_v1_4_pb_s000 = 156,559,916），但运行时 shim 用 `len(self.datasets[s])`（GPTDataset training-sequence count = 8,304,861）做 modulo。两者差 8-19 倍。JSON 的 `no_wrap=True` 静态计算基于错误的大分母，误判为不 wrap。
+> 2. **JSON 的 `s2_per_shard_estimate` 小了 2 倍**：用了 89.6M（S2 样本数）做分母，但 BlendedDataset 实际大小 = 179.2M（700k steps × 256 GBS）。运行时每 shard 实际 samples = weight × 179.2M / n_shards，是 JSON 估计值的 2 倍。
+>
+> **运行时实测**（从 shim 日志逐 shard 解析）：
+> - 100 个 shared shard 中 **52 个 wrap**（offset + samples > ds_size）
+> - 总重叠 = 4,344,085 samples / 121,856,064 shared samples = **3.56%**
+> - 最严重：math_l1（21-43%/shard）、math_l3（26%/shard）、ufw_l1_en_hq（8-40%/shard）、ufw_zh（8%/shard）
+> - en_v1_4 大多不 wrap（仅 s014 wrap 0.62%），code_l2/code_l3/stackv3_filt 不 wrap
+>
+> **corrected JSON 未实际修复**：`cursor_offsets_350k_120shard_corrected.json` 与 original 对比，120 个 shard 的 `per_shard_offset` 和 `s2_per_shard_estimate` **完全相同**（0/120 不同）。仅添加了 `weight_redistribution` 元数据块，未改变实际 offset 值。
+>
+> **pretrain 的 0% 测量也是错的**：`pretrain/measure_s1s2_overlap_9src_cursor.py` 使用 JSON 的 `shard_seq_count`（156M）而非运行时 `ds_size`（8.3M）做 wrap 判定，因分母错误导致 0% 假阴性。
+>
+> **真正修复需要**：① 用运行时 `len(GPTDataset)` 作为 ds_size ② 用 179.2M 作为 BlendedDataset 总大小计算 per-shard samples ③ 对 offset + samples > ds_size 的 shard，在域内重新分配权重到有余量的 shard ④ 重新生成 JSON 并部署 + 重启
+>
+> **当前训练状态**（09:05）：iter ~405,780 / step 7.6-8.0s / 0 NaN / 0 skip / 0 OOM / 16 GPU 100% / ckpt=404000
+> **内存**：.12 Anon=1027GB MemAvail=773GB SwapFree=390MB（稳态但偏低）/ .29 Anon=1018GB MemAvail=982GB
+> **待用户决定**：① 继续训练（接受 3.56% 重叠）② 停训→生成正确 JSON→重启 ③ 内存 OOM 风险持续（SwapFree=390MB）
+
 > ## ✅ 用户令（2026-12-06 21:3x）· 部署 120-shard cursor JSON · **重新部署完成（R1919 修复 pretrain 回退）· READY 未写**
 >
 > **用户裁定**：52.2% 为正确口径，5.04% 作废。走 21:3x 路线（cursor JSON + 保留 shim），不走 21:0x（烧入去 shim）。
@@ -78,10 +104,11 @@ WAITING: 0
 > **夜间令: canary 200 已通过✅·READY 已写✅·用户08:30已到岗·训练运行中(iter 405540)·内存持续增长⚠️(.12 Anon=969GB SwapFree=380MB / .29 Anon=961GB SwapFree=2.8GB)·待用户决定corrected JSON部署**
 
 ```
-PHASE:        训练运行中(第三次,05:10起)·iter 405770/700000·~1870步·0OOM/0NaN/0skip
-已完成:       夜间令6项全✅ · canary200已通过 · canary证据r1 · 新源排除方案(11文件) · iter更正 · 夜间摘要 · OOM根因分析 · corrected JSON(0wrapping,未部署) · outbox READY已写
-当前动作:     09:01只读监控·训练健康(iter 405770/step 7.6-8.0s/loss~1.47/0NaN/0skip/0OOM/GPU 100%)·blend-hot-switch 823 offset行✅·内存增长中(.12 Anon=1026GB SwapFree=380MB · .29 Anon=1018GB SwapFree=2.8GB)·ckpt=404000完好·next ckpt 406000 ETA~09:30
-下一步:       用户已到岗·待决:①继续监控(内存持续增长,OOM风险真实) ②用户批准后部署corrected JSON(0wrapping)+重启 ③next ckpt 406000 ETA~09:30 ④若.12 SwapFree<100MB或Anon>1100GB建议停训保ckpt
+PHASE:        🚨 运行时实测发现 3.56% S1/S2 重叠（非 0%）·训练运行中 iter 405780
+已完成:       夜间令6项 · canary200 · canary证据r1 · 新源排除方案 · iter更正 · 夜间摘要 · OOM根因分析 · 运行时重叠实测(3.56%)
+当前动作:     09:10 报告重大发现：运行时 shim 日志证实 52/100 shared shard wrap，总重叠 3.56%（4.34M/121.9M）·corrected JSON 未实际修复(0/120 不同)·pretrain 0% 测量用错分母
+下一步:       待用户决定：①继续训练(接受3.56%重叠) ②停训→生成正确JSON(用runtime ds_size+179.2M blend total)→重启 ③内存OOM风险(.12 SwapFree=390MB)
+阻塞:         无(只读监控中，等用户决策)
 ERROR_COUNT:  0
 ```
 >
