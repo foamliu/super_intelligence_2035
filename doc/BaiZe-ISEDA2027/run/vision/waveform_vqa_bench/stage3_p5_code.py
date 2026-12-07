@@ -248,22 +248,24 @@ def stage_eval(port=30009, n_runs=3, gpu_id=6):
             all_scored.append(scored)
             print(f"Run {run_id}: acc={summary['accuracy']} ({summary['n_correct']}/{summary['n']})")
 
-            n_code = sum(1 for s in scored if True)
-            code_used_count = 0
-            code_success = 0
-            for s in scored:
-                qid = s["qid"]
-                pred_file = os.path.join(BENCH_DIR, f"{RUN_PREFIX}_run{run_id}_pertask.json")
+            pred_file = os.path.join(BENCH_DIR, f"{RUN_PREFIX}_run{run_id}_pertask.json")
+            preds_by_qid = {}
             with open(pred_file) as f:
                 for line in f:
                     line = line.strip()
                     if line:
                         p = json.loads(line)
-                        if p.get("code_used"):
-                            code_used_count += 1
-                            if p.get("qid") == qid and s.get("correct"):
-                                code_success += 1
-            print(f"  code_used={code_used_count}/{len(scored)} code_success_approx={code_success}")
+                        preds_by_qid[p["qid"]] = p
+            scored_by_qid = {s["qid"]: s for s in scored}
+            code_used_count = 0
+            code_success = 0
+            for qid, pred in preds_by_qid.items():
+                if pred.get("code_used"):
+                    code_used_count += 1
+                    sc = scored_by_qid.get(qid)
+                    if sc and sc.get("correct"):
+                        code_success += 1
+            print(f"  code_used={code_used_count}/{len(scored)} code_success={code_success}")
 
         accs = [s["accuracy"] for s in all_summaries]
         mean_acc = sum(accs) / len(accs)

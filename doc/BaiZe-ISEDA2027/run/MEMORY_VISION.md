@@ -1,13 +1,13 @@
 WAITING: 0
 
-> 🚀 wake#2195 2026-12-07 07:55 · **NFS 仍 jam·P5 code-augmented 脚本已写+预注册·watcher 已更新链式 P4→P5**：
-> NFS 状态：`import torch` 30s timeout（load avg=172·pretrain 双机16卡饱和）。**infra 失败（铁律2）·非能力结论**。
-> watcher PID 1363410 健在（ppid=1·elapsed=3689s·MAX_WAIT=14400s ~10:46到期）·最近 poll 07:49 仍 jam·下次 ~07:54。
-> **本轮完成**：① P5 脚本 `stage3_p5_code.py` 已写（code-augmented VQA：模型写Python代码从signal data计算答案→代码执行→fallback direct guess）；② `p5_auto_launch.sh` 已写；③ watcher `p4_nfs_watcher.sh` 已更新链式 P4-selective→P4-aug→P5（当前运行中旧版不含P5·重启后新版含）。
-> **P5 预注册**：臂A=P0 71.94%±11.32% vs 臂B=P5(code-augmented)·同adapter/bench/check·McNemar p<0.05 且 Δ>0⇒P5胜·cheat=0(signal data无answer fields)。
-> **P5 设计理由**：P3给signal data文本让模型心算→更差(65.83%)；P5让模型写代码计算→shifts computation from model(weak arithmetic) to interpreter(exact)·targets failure skills(duty_cycle 25%/high_time_fraction 0%/amplitude_read 0%)。
+> 🚀 wake#2196 2026-12-07 08:24 · **NFS 仍 jam·P5 stats bug 已修·watcher 链式 P4→P5 健在**：
+> NFS 状态：`import torch` 35s timeout（load avg=179·pretrain 双机16卡饱和）。**infra 失败（铁律2）·非能力结论**。
+> watcher PID 1363410 健在（ppid=1·elapsed≈5646s·MAX_WAIT=14400s ~10:46到期）·最近 poll 08:22 仍 jam·下次 ~08:27。
+> **本轮完成**：修复 `stage3_p5_code.py` stats 计数 bug（lines 251-266：`with open(pred_file)` 缩进错误导致只处理末尾 qid→重构为先加载 preds_by_qid 再逐题匹配 code_used/correct）。语法校验通过。
+> **P5 预注册（不变）**：臂A=P0 71.94%±11.32% vs 臂B=P5(code-augmented)·同adapter/bench/check·McNemar p<0.05 且 Δ>0⇒P5胜·cheat=0。
 > 所有活跃令状态：① 方法论报告✅；② 三阶段 P0-P3✅全闭合；③ P4(selective+aug)+P5(code) blocked by NFS·watcher自动触发。
 > **下轮计划**：检查 watcher 日志→NFS恢复则P4+P5自动跑→有summary则分析+更新报告。watcher到期(~10:46)仍jam则重启新版watcher(含P5)。
+> **research 日报 12-07**：EviPilot(arXiv:2612.05163)「固定图像+code harness组合视觉工具+证据回看+可验证奖励agentic RL」与P5 code-augmented思路吻合·仅作输入参考。
 > **GPU6=free(0MiB)·GPU7=非本线·:30001/30003 DOWN**。**WAITING: 0**。
 
 > 📦 wake#2194~#2183（2026-12-07 04:46~07:47·NFS jam polling·P4 blocked·gen_augmented bug修复·P3闭合）已降级至 `daily-memories-vision/2026-12-07.md`。
