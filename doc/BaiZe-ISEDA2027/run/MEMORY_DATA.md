@@ -2,31 +2,45 @@
 
 WAITING: 0
 
+> ## 🔧 修复方案就绪（2026-12-07 09:28）· CLAMP shim v2 可实现 0% 重叠 · 待用户批准部署
+>
+> **修复原理**：v1 shim 的 `dsi[mask] += offset` 会让 index 超出 ds_size，Megatron modulo wrap 回到 [0, offset) = S1 已消费数据 → 3.56% 重叠。v2 CLAMP shim 改为 `dsi[mask] = offset + (dsi[mask] % (ds_size - offset))`，wrap 只在 [offset, ds_size) = 未消费范围内 → **0% S1/S2 重叠**。
+>
+> **代价**：per-shard demand > available 时，少量 S2 样本在未消费范围内重复（不是 S1 重叠）。估算：math_l1 ~31% 重复、math_l3 ~21%、ufw_l1_en_hq ~13%、ufw_zh ~8%，整体约 3.5% 的 S2 样本重复。这比 S1 重叠好得多（S1 重叠=训练数据泄漏，S2 重复=轻微过采样）。
+>
+> **v2 shim 已写**：`data/blendswitch/blend_hot_switch_bridge_compat_clamp.py`（**未部署**，不改动运行中训练）
+>
+> **域级容量验证**：三个域的**总剩余容量**均 > 需求（web 86.3M > 71.7M, code 86.5M > 71.7M, math 52.6M > 35.8M），但个别 source 不足（math_l1、math_l3、ufw_l1_en_hq、ufw_zh）。CLAMP shim 在 source 级别解决，不需要改 TSV 权重或域级比例。
+>
+> **部署步骤**（用户批准后执行）：
+> 1. 停训（ops inbox RUN_ID 351 方式）
+> 2. `cp data/blendswitch/blend_hot_switch_bridge_compat_clamp.py /nas_train/app.e0031982/code/baize-llm/pretrain/blend_hot_switch_bridge_compat.py`（覆盖 v1）
+> 3. 从 iter_0404000 resume
+> 4. canary 200 步：shim 日志应显示 `CLAMP v2` + per-shard `repeats=N` + 0 S1 overlap
+>
 > ## 🚨 重大发现（2026-12-07 09:10）· 运行时实测 S1/S2 重叠 = 3.56%（非 0%）· corrected JSON 未实际修复
 >
 > **结论**：当前训练**正在以 3.56% S1/S2 重叠运行**（4,344,085 / 121,856,064 shared-source samples），**不是此前声称的 0%**。
 >
-> **证据来源**：训练运行时 shim 日志 `/tmp/baize_s1_baize2b_master.log` 的 `[blend-hot-switch]` 行，逐 shard 解析 `offset / ds_size / samples` 字段。
+> **证据来源**：训练运行时 shim 日志 `/tmp/baize_s1_baize2b_master.log` 的 `[blend-hot-switch]` 行，逐 shard 解析 `offset / ds_size / samples` 字段。分析脚本输出见 `reports/s2_runtime_wrapping_analysis_r2.json`。
 >
 > **根因分析**（两个独立 bug 叠加）：
 > 1. **JSON 的 `shard_seq_count` 用错了单位**：取自 .idx 文件头（document-level sequence count，如 en_v1_4_pb_s000 = 156,559,916），但运行时 shim 用 `len(self.datasets[s])`（GPTDataset training-sequence count = 8,304,861）做 modulo。两者差 8-19 倍。JSON 的 `no_wrap=True` 静态计算基于错误的大分母，误判为不 wrap。
 > 2. **JSON 的 `s2_per_shard_estimate` 小了 2 倍**：用了 89.6M（S2 样本数）做分母，但 BlendedDataset 实际大小 = 179.2M（700k steps × 256 GBS）。运行时每 shard 实际 samples = weight × 179.2M / n_shards，是 JSON 估计值的 2 倍。
 >
-> **运行时实测**（从 shim 日志逐 shard 解析）：
-> - 100 个 shared shard 中 **52 个 wrap**（offset + samples > ds_size）
+> **运行时实测**（从 shim 日志逐 shard 解析，去重后 100 unique shared shard）：
+> - **52 个 wrap**（offset + samples > ds_size）
 > - 总重叠 = 4,344,085 samples / 121,856,064 shared samples = **3.56%**
-> - 最严重：math_l1（21-43%/shard）、math_l3（26%/shard）、ufw_l1_en_hq（8-40%/shard）、ufw_zh（8%/shard）
-> - en_v1_4 大多不 wrap（仅 s014 wrap 0.62%），code_l2/code_l3/stackv3_filt 不 wrap
+> - 最严重：math_l1（31.1% overlap）、math_l3（21.5%）、ufw_l1_en_hq（12.9%）、ufw_zh（8.0%）
+> - en_v1_4 仅 0.0% overlap、code_l2 0.0%、code_l3 0.3%
 >
-> **corrected JSON 未实际修复**：`cursor_offsets_350k_120shard_corrected.json` 与 original 对比，120 个 shard 的 `per_shard_offset` 和 `s2_per_shard_estimate` **完全相同**（0/120 不同）。仅添加了 `weight_redistribution` 元数据块，未改变实际 offset 值。
+> **corrected JSON 未实际修复**：`cursor_offsets_350k_120shard_corrected.json` 与 original 对比，120 个 shard 的 `per_shard_offset` 和 `s2_per_shard_estimate` **完全相同**（0/120 不同）。
 >
-> **pretrain 的 0% 测量也是错的**：`pretrain/measure_s1s2_overlap_9src_cursor.py` 使用 JSON 的 `shard_seq_count`（156M）而非运行时 `ds_size`（8.3M）做 wrap 判定，因分母错误导致 0% 假阴性。
+> **权重再分配单独不够**：尝试在域内重分配权重（减少 wrapping source，增加 spare source），最佳结果仍有 1.75% overlap（因为 per-shard min capacity 限制）。需要 CLAMP shim 才能到 0%。
 >
-> **真正修复需要**：① 用运行时 `len(GPTDataset)` 作为 ds_size ② 用 179.2M 作为 BlendedDataset 总大小计算 per-shard samples ③ 对 offset + samples > ds_size 的 shard，在域内重新分配权重到有余量的 shard ④ 重新生成 JSON 并部署 + 重启
->
-> **当前训练状态**（09:05）：iter ~405,780 / step 7.6-8.0s / 0 NaN / 0 skip / 0 OOM / 16 GPU 100% / ckpt=404000
-> **内存**：.12 Anon=1027GB MemAvail=773GB SwapFree=390MB（稳态但偏低）/ .29 Anon=1018GB MemAvail=982GB
-> **待用户决定**：① 继续训练（接受 3.56% 重叠）② 停训→生成正确 JSON→重启 ③ 内存 OOM 风险持续（SwapFree=390MB）
+> **当前训练状态**（09:25）：iter ~405,910 / step 7.6-7.7s / 0 NaN / 0 skip / 0 OOM / 16 GPU 97-100% / ckpt=404000
+> **内存**：.12 MemAvail=730GB SwapFree=390MB（偏低⚠️）/ .29 MemAvail=976GB SwapFree=2.8GB
+> **待用户决定**：① 继续训练（接受 3.56% 重叠）② 停训→部署 CLAMP shim v2→重启（0% 重叠）③ 内存 OOM 风险持续
 
 > ## ✅ 用户令（2026-12-06 21:3x）· 部署 120-shard cursor JSON · **重新部署完成（R1919 修复 pretrain 回退）· READY 未写**
 >
@@ -104,11 +118,11 @@ WAITING: 0
 > **夜间令: canary 200 已通过✅·READY 已写✅·用户08:30已到岗·训练运行中(iter 405540)·内存持续增长⚠️(.12 Anon=969GB SwapFree=380MB / .29 Anon=961GB SwapFree=2.8GB)·待用户决定corrected JSON部署**
 
 ```
-PHASE:        🚨 运行时实测发现 3.56% S1/S2 重叠（非 0%）·训练运行中 iter 405780
-已完成:       夜间令6项 · canary200 · canary证据r1 · 新源排除方案 · iter更正 · 夜间摘要 · OOM根因分析 · 运行时重叠实测(3.56%)
-当前动作:     09:10 报告重大发现：运行时 shim 日志证实 52/100 shared shard wrap，总重叠 3.56%（4.34M/121.9M）·corrected JSON 未实际修复(0/120 不同)·pretrain 0% 测量用错分母
-下一步:       待用户决定：①继续训练(接受3.56%重叠) ②停训→生成正确JSON(用runtime ds_size+179.2M blend total)→重启 ③内存OOM风险(.12 SwapFree=390MB)
-阻塞:         无(只读监控中，等用户决策)
+PHASE:        🔧 CLAMP shim v2 修复方案就绪（0% 重叠）·训练运行中 iter 405910 ·待用户批准部署
+已完成:       夜间令6项 · canary200 · canary证据r1 · 新源排除方案 · iter更正 · 夜间摘要 · OOM根因分析 · 运行时重叠实测(3.56%) · 权重再分配分析 · CLAMP shim v2 编写
+当前动作:     09:28 CLAMP shim v2 就绪（data/blendswitch/blend_hot_switch_bridge_compat_clamp.py）·域级容量验证通过·权重再分配单独不够(1.75%残留)·CLAMP可到0%
+下一步:       待用户决定：①继续训练(3.56%重叠) ②停训→部署CLAMP shim v2→重启(0%重叠) ③内存OOM风险(.12 SwapFree=390MB偏低)
+阻塞:         无(只读监控+方案准备完成，等用户决策)
 ERROR_COUNT:  0
 ```
 >
