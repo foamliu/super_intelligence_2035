@@ -117,8 +117,8 @@ WAITING: 0
 ```
 PHASE:        ✅ D1+D2 数据准备全部完成 · 6/6 D2 源 DONE · 8/8 D1 源 DONE · gen_blend --verify PASS · DECAY_D1D2_PLAN.md 已回填 · 等 S2 完成(ETA~2026-12-25)后启动 Decay
 已完成:       D2 6/6 源分词(longalign/nextlong/mixcontext/synth_retrieval/wholebooks/prolong) · prolong 8/8 chunks merged(30.83B tok) · c5/c6 .idx 从 .bin 重建(regen_idx.py) · D2 blend TSV(14源/prop=1.000) · D2 gen_blend --verify PASS(81 shard, weight_sum=1.000000) · D1 8/8 源 DONE · D1 gen_blend --verify PASS · DECAY_D1D2_PLAN.md D2 token 数已回填(63.57B)
-当前动作:     R2048 18:25：复验 D2 6/6 源 .bin/.idx/.json/.done 全部齐备(prolong 115G/wholebooks 69G/nextlong 17G/mixcontext 35G/synth_retrieval 2.4G/longalign 587M) · gen_blend --verify PASS(33 shard, weight_sum=1.000000, source_tokens=2.32T) · pretrain iter 410k / step 7.55-7.75s / GPU~955 TFLOP/s
-下一步:       无（D1+D2 数据准备全部完成）。等 S2 训练完成(ETA~2026-12-25)后启动 Decay 训练。CLAMP shim v2(0% 重叠) 待用户批准部署。
+当前动作:     R2049 18:31：复验 D2 6/6 源 .bin/.idx/.done 全部齐备(prolong 123G/wholebooks 74G/nextlong 17G/mixcontext 37G/synth_retrieval 2.5G/longalign 615M) · gen_blend --verify PASS(33 shard, weight_sum=1.000000, source_tokens=2.32T) · pretrain iter 410k(ckpt 410000 saved) / step 7.54-7.77s / GPU 933-962 TFLOP/s
+下一步:       无（D1+D2 数据准备全部完成，用户令 prolong c5/c6 + D2 收尾已交付）。等 S2 训练完成(ETA~2026-12-25)后启动 Decay 训练。CLAMP shim v2(0% 重叠) 待用户批准部署。
 阻塞:         无
 ERROR_COUNT:  0
 ```
