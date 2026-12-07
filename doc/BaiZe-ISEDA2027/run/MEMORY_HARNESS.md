@@ -2,9 +2,9 @@
 
 WAITING: 0
 
-## 🔴 9×100 run2 · ALL ARMS IDLE（token 86.8% > 80%） · wake732 15:25 · 预算恢复 ~15:59
+## 🔴 9×100 run2 · ALL ARMS IDLE（token 86.8% > 80%） · wake733 15:29 · 预算恢复 ~16:01 · night-mode watcher 已设 18:30
 
-### Token 预算（15:16 实测 · 5h rolling window · /tmp/gw_proxy_usage_arm*.jsonl）
+### Token 预算（15:29 实测 · 5h rolling window · /tmp/gw_proxy_usage_arm*.jsonl）
 
 | 项 | 值 |
 |:--|:--|
@@ -39,6 +39,18 @@ WAITING: 0
 - **CPU 自检**：无 harness 进程 >8000% CPU；最高 harness 进程 = 0%（全 idle）✅
 - **内存 自检**：无 harness 进程 >50GB RSS；pretrain 占 ~23GB/进程（非本线）✅
 - **ETA**：162 pending · 夜间 162 cases/5h → **今晚下班窗口跑完**（~23:00）
+
+### wake733 本轮动作（15:29）
+
+- **预算实测**：86.82M（86.8%）· arm6 的 11:00 批次（~29M）将在 **16:00:52 滑出** → budget 降至 ~57.6M < 80% ✅
+- **watcher 活跃确认**：PID 3812249 alive (etime 1642s) · `/tmp/start_arm2_when_budget_ok.sh` · 每 2min 轮询 · 将在 ~16:01 自动启动 arm2
+- **night-mode watcher 已设**：PID 1682698 · `/tmp/start_nightmode_at_1830.sh` · 到 18:30 自动执行 `night_mode_switch.sh start`（6 项目级 + 1 个人 = 7 臂）· 有 pgrep guard 防重复
+- **gw_proxy status ✅**：8 ports UP (9100-9107)，全部 personal key 11_ / token upstream
+- **arm pending 复核**：arm2=85(15) · arm1=81(19) · arm4=80(20) · arm3=77(23) · arm7=75(25) · arm5=71(29) · arm0=69(31) · arm6/8=101(DONE) · **total=162** ✅
+- **CPU/内存自检**：load 30/224 ✅ · mem avail 771G ✅ · 无 harness 进程 >8000% CPU（最高=本 agent 33.7%）· 无 >50GB RSS
+- **5min 滑动窗口**：所有臂 0 成功请求（无臂在跑 = 预算暂停，非卡死）✅
+- **429 检测**：无臂在跑 → 无新 429 ✅
+- **下一步**：① watcher ~16:01 自动启动 arm2（15 pending）；② arm2 完成后下轮唤醒启动 arm1(19)；③ 18:30 → night-mode watcher 自动执行 `night_mode_switch.sh start`；④ 09:30 → `stop`；⑤ 每 wake 查 5min 滑动窗口 + token 预算 + 确认 ≥1 臂活跃
 
 ### wake732 本轮动作（15:25）
 
