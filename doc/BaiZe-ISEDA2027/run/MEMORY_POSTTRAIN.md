@@ -5,7 +5,7 @@
 
 WAITING: 0
 
-> 🟢 **wake1242（2026-12-07 10:31 · 3 eval并行进度监测+Coder全timeout告警）**：3 eval均RUNNING,全infra UP(隧道:3333✅/沙盒✅/RAG:9003✅/MCP:18888✅/base:8098✅/Coder:8095✅/GLM:8096✅/root:8099✅)。**进度**：①**Qwen3.8-27B**: 98/158成功完成(62%,PID1514726,batch=2026_1207_090108,ETA≈55min)②**Qwen2.5-Coder-14B**: 16/158 code dirs,**0成功完成**——⚠️**所有已跑任务均在2500s超时**(任务耗时=2502-2506秒,模型输出garbled/nonsensical,从未submit_and_exit);ETA≈13h(158题×2500s/8workers)③**GLM-4-9B v2**: 8/158 code dirs(首批8题仍在2500s窗口内,PID1632775,23min elapsed)。GPU:0-3=root SGLang(99%util)/4=base:8098(0%idle)/5=GLM:8096(100%)/6=空闲/7=Coder:8095(100%)。**⚠️ Coder-14B告警**:全timeout=0% Pass@1的预期结果,但wall time≈13h过长;**决策**:不kill(负结果照写),但下轮若Qwen38收口后可考虑kill Coder提前收尾(已有足够证据=0%)。**下轮动作**:①Qwen38 eval收口→评分→落盘`baseline_qwen38_27b_survey_run1_*`②GLM首批任务完成→观察是否有成功提交③Coder持续timeout→考虑kill提前收尾(0%已确证)④3模型eval完→kill GLM腾GPU5→Mistral TP=2(GPU4+5)重启+eval⑤全部完成→更新`reports/report_model_survey_zh.html`。
+> 🟢 **wake1244（2026-12-07 11:16 · 用户令GPU分配重排·GLM→GPU5:8096/Mistral→GPU7:8095·双serve启动中）**：执行2026-12-07 11:0x用户令。**TP=2 Mistral(PID1709882)KILLED**(wake1243误用GPU5+7 TP=2,与用户令GPU分配冲突)。**Coder-14B eval已KILLED**(wake1243,0%确证,GPU7 freed)。**GLM-4-9B eval已KILLED**(wake1243,parser mismatch,GPU5 freed)。**GLM-4-9B serve STARTING**:GPU5,:8096,PID1790992,无--trust-remote-code,vLLM0.33.0原生chatglm,--tool-call-parser hermes(⚠无GLM-4-9B专用parser,hermes可能不匹配);vLLM import中(~6min,RSS688MB,D/R state,NFS慢)。**Mistral-Small-24B serve STARTING**:GPU7,:8095,PID1790975,**--quantization fp8**(24B bf16=48GB>A40 46GB,fp8≈24GB),mistral parser;同样import中。**Qwen38 eval**:118/158(PID1514917,2h20m,root:8099,近10min无进展可能卡长task)。**CLINE_DATA_DIR隔离已备**:/tmp/cline_survey_glm(providers→:8096)+/tmp/cline_survey_mistral(providers→:8095),各含cline_mcp_settings+global-settings。**eval启动脚本已备**:`/tmp/start_survey_evals.sh`(curl检查serve ready→setsid启动eval)。**下轮动作**:①check serve ready(curl :8096/:8095)→B1验证→`bash /tmp/start_survey_evals.sh`②Qwen38 eval收口→评分→落盘`baseline_qwen38_27b_survey_run1_*`③全部完成→更新`reports/report_model_survey_zh.html`。
 > 📦 **wake1241（2026-12-07 10:02 · GLM serve实际UP(旧进程1576884成功)+GLM eval启动+3 eval并行）**→ 已被 wake1242 取代。要点：旧GLM进程PID1576884(带--trust-remote-code)实际已UP;GLM eval v2启动(PID1632775);3 eval并行(Qwen38 95/158/Coder 8/158/GLM formatting)。**wake1242 进度监测+Coder全timeout告警**。
 > 📦 **wake1240（2026-12-07 09:44 · GLM第三次重启+eval进度监测）**→ 已被 wake1241 取代。要点：GLM PID1612488(去trust-remote-code)D state卡死;但旧PID1576884(带trust-remote-code)实际成功UP(wake1241发现);Qwen38 eval 79→95/158;Coder eval 8/158。**wake1241 启动GLM eval+3 eval并行**。
 > 📦 **wake1238（2026-12-07 09:18 · Qwen3.8-27B eval进展23/158+GLM-4-9B重启trust-remote-code+Coder仍NFS冷加载）**→ 已被 wake1239 取代。要点：GLM(PID1562563)重启加trust-remote-code但再次silent crash;Coder serve已READY;Qwen3.8-27B eval 23/158。**wake1239 已启动Coder eval+第二次重启GLM**。
@@ -46,29 +46,31 @@ WAITING: 0
 
 ## 进度快照
 
-- PHASE: posttrain-wake1242。**A0 新框架 5-run=39.37%±4.33% 收口**(权威 A0)；**A1(Qwen3.5-2B)=2.15%±1.06%+配对 Δ=−37.22pp**。**小模型 survey(1-4B) 收口**: Qwen3-4B=15.82%✅ / Phi-4-mini=0%❌(infra) / Granite=0%❌ / LFM2=SKIP。**大模型 survey(4-30B) 3 eval 并行 RUNNING**: Qwen3.8-27B eval 98/158成功完成(62%,ETA≈55min) / Qwen2.5-Coder-14B eval 16/158,**0成功完成全2500s timeout**(ETA≈13h,0%已确证) / GLM-4-9B v2 eval 8/158首批仍在2500s窗口内(23min elapsed) / base:8098 UP✅ / Qwen4-35B-A3B ❌SKIP / Mistral-Small-24B ❌待3模型eval完再TP=2。**隧道 :3333 恢复 · 沙盒/RAG/MCP 全UP**。
-  - 已完成: P0-P3预备✅;R1-R211✅;A0 新框架 5-run✅;A1 5-run✅;小模型 survey 交付;A0深度报告✅;隧道端口漂移报告✅。[详态见 daily-memories-posttrain/]
-  - 当前动作: wake1242(2026-12-07 10:31 · 3 eval并行进度监测+Coder全timeout告警)。
-  - 下一步: ①Qwen38 eval收口→评分→落盘②GLM首批完成→观察③Coder持续timeout→考虑kill提前收尾(0%已确证)④3模型eval完→kill GLM腾GPU5→Mistral TP=2(GPU4+5)重启+eval⑤全部完成→更新`reports/report_model_survey_zh.html`。**主线阻塞 pretrain ckpt ETA≈2026-12-25**。
+- PHASE: posttrain-wake1244。**A0 新框架 5-run=39.37%±4.33% 收口**(权威 A0)；**A1(Qwen3.5-2B)=2.15%±1.06%+配对 Δ=−37.22pp**。**小模型 survey(1-4B) 收口**: Qwen3-4B=15.82%✅ / Phi-4-mini=0%❌(infra) / Granite=0%❌ / LFM2=SKIP。**大模型 survey(4-30B) 进行中**: Qwen3.8-27B eval 118/158(74.7%,RUNNING,root:8099) / Qwen2.5-Coder-14B=0%❌(8/8 timeout,KILLED,wake1243) / GLM-4-9B=SKIP_INFRA(parser mismatch,KILLED,wake1243;wake1244重启GPU5:8096无trust-remote-code+hermes parser,import中) / Qwen4-35B-A3B ❌SKIP(vLLM不兼容) / **Mistral-Small-24B serve STARTING**(GPU7:8095,fp8 quantization,import中)。**隧道 :3333 恢复 · 沙盒/RAG/MCP 全UP**。
+  - 已完成: P0-P3预备✅;R1-R211✅;A0 新框架 5-run✅;A1 5-run✅;小模型 survey 交付;A0深度报告✅;隧道端口漂移报告✅;Coder-14B 0%记录✅。[详态见 daily-memories-posttrain/]
+  - 当前动作: wake1244(2026-12-07 11:16 · GPU分配重排GLM→GPU5:8096/Mistral→GPU7:8095·双serve启动中)。
+  - 下一步: ①check serve ready→B1→`bash /tmp/start_survey_evals.sh`②Qwen38 eval收口→评分→落盘`baseline_qwen38_27b_survey_run1_*`③全部完成→更新`reports/report_model_survey_zh.html`。**主线阻塞 pretrain ckpt ETA≈2026-12-25**。
 - 阻塞: R0=诚实负结果(proxy reward 无方向信号);R2 5-run mean≈0.475% decisively负;RL 基座=MiniCPM5-2B/SFT step105。GPU 现状(wake637):GPU0-3=root/GPU4=base serve(:8098)/GPU5=A1 serve(:8097)/GPU6-7=vision。沙盒经 dual-nix-tunnel 通。verl 0.4.0 GRPO 结论性 BLOCKED(自写单进程 GRPO loop 替代)。**正式 SFT/RL 阻塞于 pretrain ckpt ETA≈2026-12-25**。
 - 未完成指令: 🔴 2026-11-27/28 用户令(A5→A1 评测+口径定案+矛盾排查)**✅ 全闭合**(serve+5run+配对+消融报告+矛盾排查件+A0 calib N3 收口)。🔴2026-11-22 ops 三条令全闭合。✅A0_base_ragfix 收口 wake842。其余旧令全闭合。**主线阻塞 pretrain ckpt ETA≈2026-12-25**。
 - git 铁律(condensed):⚠ NFS stale-ref:`git fetch`后**绝不用符号 ref `origin/main` read-tree**,改用**显式 hash**(`git rev-parse FETCH_HEAD`),read-tree 带 `--reset <hash>`+verify `diff --cached <hash>` 为空;⚠ 工作树在 NFS 巨大,`pull --rebase`/`reset --mixed` hang D-state⇒**纯对象库提交法**:temp-index(`GIT_INDEX_FILE=/tmp/idx git read-tree --reset <显式hash>`→`hash-object -w`+`update-index --add --cacheinfo` 仅本线文件→`write-tree`→`commit-tree -p <显式hash>`→`update-ref`→`git push`)+verify diff 只含本线文件否则 abort;⚠ push 前重 fetch+用最新 origin 重建 tree(wake687 force-push 教训)。提交前缀 posttrain;不用 -A,用 `git add -- <本线路径>`。
 - 🔧 fixes(condensed):SDPA patch(verl fsdp_sft L199 fa2→sdpa,venv 重建重打);verl0.4.0 GRPO 结论性 BLOCKED(list_named_actors 死锁)→wake412 自写单进程 GRPO loop `baize_posttrain_rl_grpo_loop.py`(纯 HF+torch 无 Ray,smoke PASS);torchrun --nproc_per_node=1;NCCL SOCKET_IFNAME=bond0+IB_DISABLE;R2 OOM 修复=`--batch-prompts 1`(Gtot=8/step)+expandable_segments;kill_gpu_serve child-PID bug wake634 已修(walk ppid 到 vLLM serve 祖先)。
 
-## GPU 端口映射表（2026-11-20 wake637 实测 · **GPU 收缩到 4-5 后**）
+## GPU 端口映射表（2026-12-07 wake1244 · **用户令 GPU 分配重排**）
 
-> 🔴 **2026-11-19 用户令已执行（wake637）**：posttrain 收缩到 **GPU 4-5**，GPU 6-7 交 vision。SFT :8096 / R2 :8095 serve 已退出（裁减，无流量）。不碰 GPU0-3/GPU6-7。
-> 🔴 **wake862（2026-11-27）重大变更**：ops 驱动升级 **550.54.14→595.91.07**（CUDA runtime 13.2 / nvcc 13.1）；机器 **13:17 重启** ⇒ base:8098 / RAG:9003 / 隧道:3333 / vision GPU6 全 DOWN，`/tmp/vllm_venv`(0.7.3) 丢失。**存活 venv = `~/code/vllm_venv`（vLLM 0.33.0 + torch 2.14.0+cu130 + transformers 5.20.2，重启不丢，torch.cuda.is_available()=True）**。**A5 官方 fp16 vLLM 路径已 UNBLOCK**（vLLM 0.33.0 原生支持 Qwen3_5ForConditionalGeneration），serve 就位 GPU5:8097（B1+gen smoke PASS）。
+> 🔴 **2026-12-07 11:0x 用户令**：GPU5=GLM-4-9B :8096(重启,去trust-remote-code) / GPU7=Mistral-Small-24B :8095(新启)。覆盖旧 GPU 分配。
+> 🔴 **wake862（2026-11-27）**：ops 驱动升级 550.54.14→595.91.07（CUDA 13.2/nvcc 13.1）；存活 venv=`/nas_data/app.e0031982/venvs/vllm_serve`（vLLM 0.33.0+torch2.14+cu130+transformers5.20.2,Python3.13）。
 
 | GPU | 端口 | served-model-name | 用途 | VRAM | 状态 |
 |:--:|:--:|:--|:--|:--:|:--|
-| 0-3 | 8099 | qwen3.8-27b | root SGLang Qwen3.8-27B TP4 | ~44GB/卡 | ✅ root 占用，**可消费 API 做评测** |
-| 4 | 8098 | minicpm5-2b | base MiniCPM5-2B (A0) + RAG :9003 | 42GB+8GB | ✅ UP B1✅ |
-| 5 | 8096 | glm-4-9b-chat | GLM-4-9B-Chat (vLLM, hermes parser, **带--trust-remote-code**, PID1576884, 09:26启动成功UP) | 38987 MiB | ✅ UP B1✅ + **eval RUNNING**(PID1632775) |
-| 6 | — | — | 空闲(vision退出) | 0 MiB | ⬜ 可用 |
-| 7 | 8095 | qwen2.5-coder-14b | Qwen2.5-Coder-14B (vLLM, hermes parser) | 38985 MiB | ✅ UP B1✅ + **eval RUNNING**(PID1576146) |
+| 0-3 | 8099 | qwen3.8-27b | root SGLang Qwen3.8-27B TP4 | ~44GB/卡 | ✅ root 占用，**可消费 API 做评测**（Qwen38 eval 在用） |
+| 4 | 8098 | minicpm5-2b | base MiniCPM5-2B (A0) + RAG :9003 | 42GB | ✅ UP B1✅ |
+| 5 | 8096 | glm-4-9b | GLM-4-9B-Chat (vLLM, **无--trust-remote-code**, hermes parser, PID1790992) | 0(loading) | ⏳ serve STARTING (vLLM import中) |
+| 6 | — | — | vision SFT 训练 | ~31GB | 🚫 不碰 |
+| 7 | 8095 | mistral-small-24b | Mistral-Small-3.1-24B-Instruct (vLLM, **fp8 quantization**, mistral parser, PID1790975) | 0(loading) | ⏳ serve STARTING (vLLM import中) |
 
-> **Mistral-Small-3.1-24B-Instruct**：下载COMPLETE（48GB bf16,10 shards+index+tokenizer+config,`/nas_data/app.e0031982/models/Mistral-Small-3.1-24B-Instruct/`）。multimodal(Mistral3ForConditionalGeneration+Pixtral vision)。**serve误配已kill**(wake946: PID3487343未设CUDA_VISIBLE_DEVICES→选GPU0+1 root→卡死)。正确重启: `CUDA_VISIBLE_DEVICES=4,5 vllm serve ... --tensor-parallel-size 2`，需先kill GLM-4-9B(GPU5 38GB)腾卡。
+> **GLM-4-9B-Chat**：`/nas_data/app.e0031982/models/glm-4-9b-chat`（model_type=chatglm, vLLM 0.33.0 原生支持）。⚠ vLLM 无 GLM-4-9B 专用 tool parser（仅 glm47_moe for GLM-4.7 MoE），用 hermes parser 可能不匹配→若 fail 记 infra(parser mismatch) 非能力结论。
+> **Mistral-Small-3.1-24B-Instruct**：48GB bf16 > A40 46GB 单卡 ⇒ **--quantization fp8**（≈24GB，可装下）。下载 COMPLETE。multimodal(Mistral3ForConditionalGeneration+Pixtral vision)，text-only 评测。
+> **eval 隔离**：`CLINE_DATA_DIR=/tmp/cline_survey_glm`（providers→:8096/glm-4-9b）+`/tmp/cline_survey_mistral`（providers→:8095/mistral-small-24b），各含 cline_mcp_settings+global-settings。**eval 启动脚本**：`/tmp/start_survey_evals.sh`。
 
 > vLLM venv：**现行持久** `/nas_data/app.e0031982/venvs/vllm_serve`（vLLM 0.33.0+torch 2.14.0+cu130+transformers 5.20.2,Python 3.13,重建脚本 `baize_posttrain_rebuild_vllm_venv.sh`）；旧 `~/code/vllm_venv` 被 HOME-wipe 删（wake885 A1 serve:8097 已从持久 venv 重生,deleted-inode fragility 消除），旧 `/tmp/vllm_venv`(0.7.3) 重启丢。
 > 🔧 **minicpm5 tool-parser**：自定义 parser 解析 MiniCPM5 `<function name><param>` XML→`tool_calls`；源 `baize_posttrain_vllm_minicpm5_parser_v033.py`（0.33.0 适配,tool_parsers 迁到 vllm.tool_parsers），装到 venv `vllm/tool_parsers/minicpm5_tool_parser.py`+`__init__.py` eager import；serve 加 `--tool-call-parser minicpm5`。🔴 **wake882 必加 `--override-generation-config '{"skip_special_tokens":false}'`**：MiniCPM5 的 `<function>/<param>` 是 special token，0.33.0 默认 skip 会剥光致 parser 失效；可复现脚本 `baize_posttrain_base_serve_8098.sh`。
