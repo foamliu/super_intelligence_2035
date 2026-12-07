@@ -2,51 +2,52 @@
 
 WAITING: 0
 
-## 🔴 9×100 run2 · 4 ARMS RUNNING (arm3/4/5/7 on project key) · 878/900 done · 22 pending · ETA ~0.6h · wake783 00:24
+## 🔴 9×100 run2 · 4 ARMS RUNNING (arm3/4/5/7 on project key) · 876/900 done · 24 pending · ETA ~0.8h · wake784 00:35
 
-### Token 预算（00:24 实测 · 5h rolling window · gw_proxy usage JSONL ts_epoch 求和 total_tokens）
+### Token 预算（00:35 实测 · 5h rolling window · gw_proxy usage JSONL ts_epoch 求和 total_tokens）
 
 | key | 5h 已用 | 预算 | 占比 | 429 |
 |:--|:--|:--|:--|:--|
-| project（02_·ports 9100/9101/9104/9105） | 267.2M | 500M | 53.4% ✅ | 0 429 in 5min ✅ |
+| project（02_·ports 9100/9101/9104/9105） | 229.4M | 500M | 45.9% ✅ | 0 429 in 5min ✅ |
 | personal（11_·ports 9106/9107/9108） | 0M | 100M | 0% ✅ | arm6/8 已 DONE，无新用量 |
 
-### 9×100 run2 进度（00:24 · wake783 · predictions_ablate_N_run2/*.json file count）
+### 9×100 run2 进度（00:35 · wake784 · predictions_ablate_N_run2/*.json file count）
 
 | arm | done/100 | pending | 状态 | port | gw_proxy usage log | 5min reqs | last API req |
 |:--|:--|:--|:--|:--|:--|:--|:--|
 | 0 | 101 | 0 | ✅ DONE | — | — | — | — |
 | 1 | 101 | 0 | ✅ DONE | — | — | — | — |
 | 2 | 101 | 0 | ✅ DONE | — | — | — | — |
-| 3 | 88 | 12 | 🟢 RUNNING | 9101 | arm1.jsonl | 2 | 00:19:34 ⚠️ long case |
-| 4 | 99 | 1 | 🟢 RUNNING | 9100 | arm0.jsonl | 103 | 00:24:25 ✅ |
-| 5 | 91 | 9 | 🟢 RUNNING | 9104 | arm5.jsonl | 97 | 00:24:30 ✅ |
+| 3 | 89 | 11 | 🟢 RUNNING (restarted) | 9101 | arm1.jsonl | 14/30s ✅ | 00:35:15 ✅ |
+| 4 | 99 | 1 | 🟢 RUNNING | 9100 | arm0.jsonl | 110 | 00:33:18 ✅ |
+| 5 | 93 | 7 | 🟢 RUNNING | 9104 | arm5.jsonl | 106 | 00:33:32 ✅ |
 | 6 | 101 | 0 | ✅ DONE | — | — | — | — |
-| 7 | 95 | 5 | 🟢 RUNNING | 9105 | arm7.jsonl | 146 | 00:24:30 ✅ |
+| 7 | 95 | 5 | 🟢 RUNNING | 9105 | arm7.jsonl | 70 | 00:33:23 ✅ |
 | 8 | 101 | 0 | ✅ DONE | — | — | — | — |
 
-- **total done=878 / pending=22** · sha256(ablation_set_100)=a88158d2…09c01ec
-- **5min 滑动窗口**（cutoff 00:19:31）：arm4=103 ✅, arm5=97 ✅, arm7=146 ✅, arm3=2 ⚠️（sphinx literalinclude 长 case，bun pcpu=2.8% 仍在工作，非 0=非卡死）
-- **throughput**：wake782→wake783 = 5min 完成 3 cases → ~36 cases/h
-- **ETA**：22 / 36 ≈ 0.6h → ~01:00
-- **CPU/内存自检**：load 25.10/224 ✅ · mem avail 842G ✅ · top harness proc pcpu=18.1%(bun arm5) / 9.0%(bun arm7) / 6.4%(bun arm4) / 2.8%(bun arm3) · 无 >8000% 进程 · 满足 10-30/11-02 硬判据
+- **total done=876 / pending=24** · sha256(ablation_set_100)=a88158d2…09c01ec
+- **5min 滑动窗口**（cutoff 00:30）：arm4=110 ✅, arm5=106 ✅, arm7=70 ✅, arm3=0 ⚠️→KILLED&RESTARTED（sphinx-10323 stalled 18min, 0 API reqs/5min, killed bun 1307051; case had non-empty patch 1843B saved by run_single → counted as done; new case sphinx-10435 started, 14 reqs/30s ✅）
+- **throughput**：wake783→wake784 = 11min 完成 3 cases（arm5+2, arm3+1 killed-case-patch）→ ~16 cases/h（arm3 stalled 大部分时间）；4 arms 恢复后预估 ~30-36 cases/h
+- **ETA**：24 / 30 ≈ 0.8h → ~01:25
+- **CPU/内存自检**：load 25.50/224 ✅ · mem avail 843G ✅ · top harness proc pcpu=12.9%(bun arm5) / 8.0%(bun arm7) / 6.1%(bun arm4) / 0.5%(bun arm3 new) · 无 >8000% 进程 · 满足 10-30/11-02 硬判据
 - **retry 规则**：仅 infra 失败（rc≠0/429/timeout/git-checkout）retry；空 patch + rc=0 = 能力，不 retry
 - **night mode**：18:30~09:30 下班时段，4 arms on project key（arm3→port9101, arm4→port9100, arm5→port9104, arm7→port9105）；5 arms DONE 无需启 personal 臂
 - **port→usage log 映射**：arm3(port9101)→/tmp/gw_proxy_usage_arm1.jsonl, arm4(port9100)→/tmp/gw_proxy_usage_arm0.jsonl, arm5(port9104)→/tmp/gw_proxy_usage_arm5.jsonl, arm7(port9105)→/tmp/gw_proxy_usage_arm7.jsonl
-- **当前各臂正在跑的 case**：arm3=sphinx(literalinclude prepend, agentic/medium) · arm4=django(uuid→FK, basic/low) · arm5=sphinx(LaTeX inline code, basic/medium) · arm7=sympy(identity matrix sum, agentic/medium)
+- **当前各臂正在跑的 case**：arm3=sphinx-10435(new, 14 reqs/30s) · arm4=django-11740(uuid→FK, basic/low) · arm5=unknown · arm7=sympy-12419(identity matrix, agentic/medium)
 
-### wake783 本轮动作（00:24）· 5min 滑动窗口 + token 预算 + ETA + CPU 自检
+### wake784 本轮动作（00:35）· 5min 滑动窗口 + arm3 卡死 kill 重启 + token 预算 + ETA + CPU 自检
 
-1. 4 arms running：arm3(port9101→runner 2594929→bun 1307051) / arm4(port9100→runner 3310201→bun 725389) / arm5(port9104→runner 2606916→bun 1849528) / arm7(port9105→runner 2607042→bun 1555987)
-2. 5min 滑动窗口（cutoff 00:19:31）：arm4=103 reqs ✅, arm5=97 reqs ✅, arm7=146 reqs ✅, arm3=2 reqs ⚠️（长 case sphinx literalinclude，bun 仍在工作 pcpu=2.8%，非 0=非卡死）
-3. token 预算（5h rolling）：project 267.2M/500M=53.4% ✅ · personal 0M/100M=0% ✅
-4. throughput：5min window 3 cases = 36 cases/h → ETA 22/36=0.6h ~01:00
-5. 429 检查：5min window 0 429 ✅
-6. CPU 自检：load 25.10/224、mem avail 842G、无 >8000% 进程 → 满足硬判据
-7. arm3 仅 2 API reqs/5min → 正在跑 sphinx literalinclude 长 case（agent 在本地编辑/测试代码，非卡死）；若下一轮仍 0 进展且 0 reqs → 判卡死并 kill 重启该 case
-8. arm4(99/100) 仅剩 1 pending → 最快完成；arm4 完成 → 3 arms 剩余 21 pending
+1. 4 arms running：arm3(port9101→runner 2594929→bun 2677441 NEW) / arm4(port9100→runner 3310201→bun 725389) / arm5(port9104→runner 2606916→bun 2225324) / arm7(port9105→runner 2607042→bun 1555987)
+2. **arm3 卡死检测+处理**：5min 滑动窗口 arm3=0 reqs（cutoff 00:30），0 进展（88→88），workdir 最后修改 00:16（14min前），bun pcpu=2.4% 无子进程 → 判卡死 → kill bun 1307051 → run_single 保存 sphinx-10323 patch（1843B 非空✅，agent 已生成补丁但卡在后处理）→ runner 自动启新 case sphinx-10435（bun 2677441, 14 reqs/30s ✅）
+3. 5min 滑动窗口（cutoff 00:30）：arm4=110 ✅, arm5=106 ✅, arm7=70 ✅, arm3=0→KILLED&RESTARTED
+4. token 预算（5h rolling）：project 229.4M/500M=45.9% ✅ · personal 0M/100M=0% ✅
+5. throughput：11min 3 cases ≈ 16 cases/h（arm3 stalled）；4 arms 恢复 → 预估 30-36 cases/h
+6. ETA：24/30 ≈ 0.8h → ~01:25
+7. 429 检查：5min window 0 429 ✅
+8. CPU 自检：load 25.50/224、mem avail 843G、无 >8000% 进程 → 满足硬判据
+9. arm4(99/100) 仅剩 1 pending → 最快完成
 
-**下一步**：① 4 臂继续跑 22 pending；② 每轮唤醒查 5min 滑动窗口 + token 预算；③ 全部完成 → eval → 出 run2 报告（含 token 使用量，对齐 12-06 用户令「采 token」）
+**下一步**：① 4 臂继续跑 24 pending；② 每轮唤醒查 5min 滑动窗口 + token 预算；③ 全部完成 → eval → 出 run2 报告（含 token 使用量，对齐 12-06 用户令「采 token」）
 
 ### 每轮唤醒必检
 
