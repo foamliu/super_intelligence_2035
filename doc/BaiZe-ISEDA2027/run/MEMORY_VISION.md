@@ -1,12 +1,12 @@
 WAITING: 0
 
-> 🚀 wake#2233 2026-12-07 12:50 · **P4-aug SFT 训练中（step~855/5003 ep0·loss avg10≈0.018·9.36s/step·总10006步·ETA≈2026-12-08 12:45）· 修复：杀掉孤儿重复 SFT 进程 PID 1684399（ppid=1·与主进程 1660674 同时占 GPU6 各 19GB 竞争·会导致 adapter 写入冲突）· 三进程链全健在**：
-> **P4-aug SFT**：PID 1660674（R state·etimes=8703s·GPU6=31%util/19GB after orphan kill）。日志最后 flush step=850 loss=0.0060 avg10=0.0180 (850/5003 ep0·12:49)。当前≈step855。总10006步(5003×2ep)·剩余~9151步·ETA≈2026-12-08 12:45。loss 收敛良好(step1=1.47→step850 avg10=0.018)。
-> **⚠️ 修复记录**：发现孤儿 SFT 进程 PID 1684399（ppid=1·无 watcher·写 /tmp/p4_aug_sft_train.log·step=700）与主 SFT PID 1660674（auto_launch 1656413 子进程·写 p4_watcher.log·step=850）同时训练，各占 GPU6 19GB=38GB。1684399 系游离重复启动（无 auto_launch 父链·无 watcher），杀掉后 GPU6 降至 19GB，主进程正常推进（800→850）。adapter 目录仍空（训练结束才保存），未受冲突。
-> **p4_aug_auto_launch**：PID 1656413（S·etimes=8740s·等待 SFT 子进程完成→自动跑 eval）。
-> **watcher v2**：PID 1704317（Ss·etimes=7053s·等 PID 1656413 完成后自动跑 ① P4 selective 重跑 → ② P5 code-augmented eval）。日志 `p4p5_watcher_v2.log`。
-> 所有活跃令状态：① 方法论报告✅；② 三阶段 P0-P3✅全闭合；③ P4 selective 待重跑(watcher v2 接管)；④ P4-aug SFT 进行中(step~855/5003 ep0)；⑤ P5 待跑(watcher v2 接管)。
-> **GPU6=SFT训练中(31%util/19GB after orphan kill)·GPU7=空闲·:30001/30003 DOWN**。loop PID 2892011 健在。共享树 behind 1·别线在途文件未碰·pull 待其提交。**WAITING: 0**。
+> 🚀 wake#2235 2026-12-07 13:00 · **P4-aug SFT 训练中（step~916/5003 ep0·loss avg10≈0.035·9.33s/step·总10006步·ETA≈2026-12-08 12:30）· 三进程链全健在**：
+> **P4-aug SFT**：PID 1660674（R state·etimes=9245s·GPU6=30%util/19GB）。真实日志=`vision/waveform_vqa_bench/p4_watcher.log`（非 /tmp/p4_aug_sft_train.log——后者是已杀孤儿 1684399 的残留日志，冻结在 step=700）。最后 flush step=900 loss=0.0009 avg10=0.0351 (900/5003 ep0·12:57)。当前≈step916。总10006步(5003×2ep)·剩余~9090步·ETA≈2026-12-08 12:30。loss 收敛良好(step1=1.47→step900 avg10=0.035)。
+> **⚠️ 日志路径修正**：上轮 wake#2233 误读了 /tmp/p4_aug_sft_train.log（孤儿 1684399 的日志，冻结 step=700）当作主日志。主 SFT 1660674 的 stdout→`vision/waveform_vqa_bench/p4_watcher.log`（fd/1 确认），持续更新至 step=900。孤儿已杀，无竞争。
+> **p4_aug_auto_launch**：PID 1656413（S·etimes=9299s·等待 SFT 子进程完成→自动跑 eval）。
+> **watcher v2**：PID 1704317（Ss·etimes=7512s·等 PID 1656413 完成后自动跑 ① P4 selective 重跑 → ② P5 code-augmented eval）。日志 `waveform_vqa_bench/p4p5_watcher_v2.log`（只有 start 行，正常等待中）。
+> 所有活跃令状态：① 方法论报告✅；② 三阶段 P0-P3✅全闭合；③ P4 selective 待重跑(watcher v2 接管)；④ P4-aug SFT 进行中(step~916/5003 ep0)；⑤ P5 待跑(watcher v2 接管)。
+> **GPU6=SFT训练中(30%util/19GB)·GPU7=空闲(38GB残留)·:30001/30003 DOWN**。loop PID 2892011 健在。共享树 behind 1·别线在途文件未碰·pull 待其提交。**WAITING: 0**。
 
 > 📦 wake#2205（2026-12-07 10:00·P4-aug 启动后慢·NFS 间歇）已降级至 `daily-memories-vision/2026-12-07.md`。
 > 📦 wake#2201（2026-12-07 09:17·NFS jam heartbeat）已降级至 `daily-memories-vision/2026-12-07.md`。
@@ -31,10 +31,10 @@ WAITING: 0
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | P4-aug SFT 训练中(step~855/5003 ep0·9.36s/step·总10006步·ETA≈2026-12-08 12:45·杀掉孤儿重复进程1684399) · 三阶段(P0-P3)全闭合 ✅ |
+| PHASE | P4-aug SFT 训练中(step~916/5003 ep0·9.33s/step·总10006步·ETA≈2026-12-08 12:30·日志路径修正) · 三阶段(P0-P3)全闭合 ✅ |
 | WAITING | 0 |
 | 已完成 | 三阶段(1+2+3-P0/P1/P2/P3)✅ · 方法论报告✅ · P0 SFT 71.94% p=9.67e-23✅ · P1 −8.61pp p=0.902 负✅ · P2 r=64 −8.56pp p=2.4e-05 负✅ · P3 tool −6.11pp p=0.034 负✅ · P5 +18.75pp p=0.0118✅ · WaveView p=0.008✅ · 本地模型缓存✅ · VQA超时1200s✅ |
-| 当前动作 | P4-aug SFT PID 1660674 (step~855/5003 ep0·GPU6 31%util/19GB·loss avg10≈0.018·孤儿进程1684399已杀) · p4_aug_auto_launch PID 1656413 (等SFT完→自动eval) · watcher v2 PID 1704317 (等auto_launch完→P4 selective+P5) |
+| 当前动作 | P4-aug SFT PID 1660674 (step~916/5003 ep0·GPU6 30%util/19GB·loss avg10≈0.035·真实日志p4_watcher.log) · p4_aug_auto_launch PID 1656413 (等SFT完→自动eval) · watcher v2 PID 1704317 (等auto_launch完→P4 selective+P5) |
 | 下一步 | SFT完成→p4_aug_auto_launch自动跑P4-aug eval→watcher v2跑P4 selective重跑+P5→分析+报告 |
 | 阻塞 | NFS load avg高（pretrain双机16卡·ETA≈12-25）· 共享树behind 1待别线提交 · 远期：pretrain ckpt ETA≈2026-12-25 |
-| 更新 | **2026-12-07 (wake#2233)**：杀掉孤儿重复SFT进程1684399(与主进程1660674竞争GPU6各19GB)·主进程step~855/5003 ep0正常推进·ETA 12-08 12:45。三进程链全健在。 |
+| 更新 | **2026-12-07 (wake#2235)**：日志路径修正——主SFT日志=p4_watcher.log(非/tmp/p4_aug_sft_train.log·后者是已杀孤儿残留)·step~916/5003 ep0正常推进·ETA 12-08 12:30。三进程链全健在。 |
