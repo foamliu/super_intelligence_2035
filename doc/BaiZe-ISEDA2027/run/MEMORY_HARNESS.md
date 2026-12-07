@@ -3,41 +3,41 @@
 WAITING: 0
 
 ```
-PHASE:        9×200 run3 (ablation_set_200.txt) · night mode · project key 401(chat-completion dead) → personal key 1 arm
-已完成:       9×100 run1+run2 (含 token 采集) · 报告已出 · 9×200 run3 进行中 (920/1800)
-当前动作:     wake811 05:32 arm2=121/200 活跃(5min 5 success, 30min 11 new, rate=22 cases/h) · project key=401(chat completion) · watcher_run3 运行中
+PHASE:        9×200 run3 (ablation_set_200.txt) · night mode · project key 401(dead) → personal key 1 arm
+已完成:       9×100 run1+run2 (含 token 采集) · 报告已出 · 9×200 run3 进行中 (929/1800)
+当前动作:     wake812 05:41 arm2=125/200 活跃(5min 54 req, 30min 12 new preds, rate=24 cases/h) · project key=401(dead) · watcher 运行中
 下一步:       arm2 完成→watcher 自动启动 next pending arm(personal key 9106) · 需新 project key 恢复 night mode 并行
 阻塞:         project key 401 Unauthorized(chat completion) · 仅 personal key 1 臂可用 · night mode 7-arm 并行不可用
 ERROR_COUNT:  0
 ```
 
-## 🚀 9×200 run3 · wake811 05:32 · arm2 活跃 · project key 401(dead) · watcher 运行中
+## 🚀 9×200 run3 · wake812 05:41 · arm2 活跃(125/200) · project key 401(dead) · watcher 运行中
 
-- **时间**: 2026-12-08 05:32 CST（night mode 18:30~09:30）
-- **arm2**: 121/200 ✅ 活跃 · 5min 滑动窗口=5 success · 30min=11 new preds · last_pred=05:30:40
-  - 吞吐实测: 11 cases/30min = ~22 cases/h · 79 remaining → ETA ~09:10
-  - token 预算(personal key 5h window): 30.3M/100M = 30.3% ✅
-- **project key**: /v1/models=200 OK 但 chat completion=**401 Unauthorized**（05:31 实测）
+- **时间**: 2026-12-08 05:41 CST（night mode 18:30~09:30）
+- **arm2**: 125/200 ✅ 活跃 · 5min 滑动窗口=54 gw_proxy requests · 30min=12 new preds · last_pred=05:40
+  - 吞吐实测: 12 cases/30min = ~24 cases/h · 75 remaining → ETA ~08:50
+  - token 预算(personal key 5h window): 36.9M/100M = 36.9% ✅
+- **project key**: chat completion=**401 Unauthorized**（05:41 实测，仍然 dead）
   - 个人 key gw_proxy(port 9106) 正常产出 ✅
   - **结论**: project key 无法做 chat completion，night mode 7-arm 并行无法启动，仅 personal key 1 臂串行
   - **需用户/运维提供新 project key** 恢复 night mode 并行
 - **watcher_run3** (PID 2237312): 运行中 · 每 30s 检查 · arm2 完成后自动启动 next pending arm(port 9106) · 每 5min canary project key(目前 401)
-- **进度**（05:32）:
+- **进度**（05:41）:
   - arm0: 100/200 (KILLED 05:02, project key 429) · last_pred=04:43
   - arm1: 100/200 (KILLED 05:02) · last_pred=04:43
-  - arm2: 121/200 (ACTIVE ✅, personal key port 9106, PID 4114306) · last_pred=05:30
+  - arm2: 125/200 (ACTIVE ✅, personal key port 9106, PID 4114306) · last_pred=05:40
   - arm3: 100/200 (KILLED 05:02) · last_pred=04:43
   - arm4: 101/200 (KILLED 05:02) · last_pred=04:48
   - arm5: 103/200 (KILLED 05:02) · last_pred=04:55
   - arm6: 100/200 (NOT RUNNING — pending)
   - arm7: 100/200 (KILLED 05:02) · last_pred=04:43
   - arm8: 100/200 (NOT RUNNING — pending)
-  - 总 done: 925/1800 · 总 remaining: 875
-- **ETA**（实时吞吐 22 cases/h, personal key only）:
-  - arm2: 79/22 = ~3.6h → ~09:10
-  - 之后 796 remaining / 22 = ~36h（仅 personal key 1 臂）
+  - 总 done: 929/1800 · 总 remaining: 871
+- **ETA**（实时吞吐 24 cases/h, personal key only）:
+  - arm2: 75/24 = ~3.1h → ~08:50
+  - 之后 796 remaining / 24 = ~33h（仅 personal key 1 臂）
   - 若新 project key 恢复: night 7 arms → 显著加速
-- **系统健康**: load 24.6/224 ✅ · mem avail 828G ✅ · CPU 84% idle ✅ · 无失控
+- **系统健康**: load 25.6/224 ✅ · mem avail 827G ✅ · CPU 84% idle ✅ · 无失控
 - **gw_proxy 状态**: port 9106 LISTENING(personal key PID 2773387) ✅ · port 9108 LISTENING(idle PID 2776464) · ports 9100-9105 NOT LISTENING(killed)
 - **安全修复**: auto_arm_watcher_run3.sh 中 project key 从硬编码改为 source .project_key.env（gitignored）；.personal_key.env/.project_key.env 加入 .gitignore
 - **已知问题**: arm2 gw_proxy(PID 2773387) usage log 写到 /tmp/gw_proxy_usage_arm6.jsonl（fd 混乱）→ 5min 窗口用该文件验证 ✅
