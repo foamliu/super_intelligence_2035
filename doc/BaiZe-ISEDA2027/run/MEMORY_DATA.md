@@ -2,9 +2,9 @@
 
 WAITING: 1
 
-> ## ✅ D1+D2 数据准备全部完成 · 健康复验通过（R2221, Dec8 05:43）
+> ## ✅ D1+D2 数据准备全部完成 · 健康复验通过（R2222, Dec8 08:52）
 >
-> **本轮复验**（R2221, Dec8 05:43）：D2 6/6 源 .done 全部确认在盘。prolong .done(Dec7 17:45), wholebooks .done(Dec7 09:37)。D1 8/8 源 .done 全部在盘。blend_d1/d2_template.tsv 在盘(`code/baize-llm/configs/`)。S2 训练在跑(4× pretrain_launcher PID 2011680-2011684, alive since Dec07, 8 GPU)。无分词/merge 进程。/nas_user 91T/23T(81%), /nas_train 183T/25T(89%)。git pull up-to-date，无新指令。两条 2026-12-07 用户令均已交付完毕，状态无变化。
+> **本轮复验**（R2222, Dec8 08:52）：D2 6/6 源 .done 全部确认在盘（prolong/wholebooks/longalign/nextlong/mixcontext/synth_retrieval）。D1 8/8 源 .done 全部在盘。blend_d1/d2_template.tsv 在盘。S2 训练在跑(4× pretrain_launcher PID 2011681-2011684, alive since Dec07, 8 GPU)。无分词/merge 进程。/nas_user 91T/23T(81%), /nas_train 183T/25T(89%)。git pull up-to-date，无新指令。两条 2026-12-07 用户令均已交付完毕，状态无变化。
 > **下一步**：无（D1+D2 数据准备全部完成）。等 S2 训练完成(ETA~2027-01-02)后启动 Decay。CLAMP shim v2(0% 重叠) 待用户批准部署。
 
 > ## ✅ D2 全部完成（2026-12-07）· 6/6 D2 源 DONE · prolong 8/8 chunks merged 30.83B tok · gen_blend --verify PASS · D1 8/8 DONE + gen_blend PASS
@@ -47,6 +47,6 @@ WAITING: 1
 ```
 PHASE:        ✅ D1+D2 数据准备全部完成 · 6/6 D2 源 DONE · 8/8 D1 源 DONE · gen_blend --verify PASS · DECAY_D1D2_PLAN.md 已回填 · 等 S2 完成(ETA~2027-01-02)后启动 Decay
 已完成:       D2 6/6 源分词 · prolong 8/8 chunks merged(30.83B tok) · c5/c6 .idx 从 .bin 重建 · D2 blend TSV(11源/prop=1.000) · D2 gen_blend --verify PASS(33 shard) · D1 8/8 DONE · D1 gen_blend --verify PASS(212 shard) · DECAY_D1D2_PLAN.md D2 token 数已回填(63.57B)
-当前动作:     R2221 Dec8 05:43：唤醒复验 — D2 6/6 源 .done 确认在盘。D1 8/8 源 .done 确认在盘。blend_d1/d2_template.tsv 在盘。S2 训练在跑(pretrain_launcher PID 2011680-2011684, alive since Dec07)。/nas_user 81% /nas_train 89%。无分词进程。git up-to-date，无新指令。两条 2026-12-07 用户令均已交付完毕，状态无变化。
+当前动作:     R2222 Dec8 08:52：唤醒复验 — D2 6/6 源 .done 确认在盘。D1 8/8 源 .done 确认在盘。blend_d1/d2_template.tsv 在盘。S2 训练在跑(pretrain_launcher PID 2011681-2011684, alive since Dec07)。/nas_user 81% /nas_train 89%。无分词进程。git up-to-date，无新指令。两条 2026-12-07 用户令均已交付完毕，状态无变化。
 下一步:       无（D1+D2 数据准备全部完成）。等 S2 训练完成(ETA~2027-01-02)后启动 Decay 训练。CLAMP shim v2(0% 重叠) 待用户批准部署；S1/S2 重叠已定稿 4.1850%。
 阻塞:         真外部阻塞：等 S2 训练完成(ETA~2027-01-02)
