@@ -379,11 +379,11 @@ ERROR_COUNT:  0
 > 📦 R1192~R1193 心跳已归档 → `daily-memories-data/2026-11-30.md`
 
 ```
-PHASE:        S1/S2 零重叠修复执行(Option C: un-merge+cursor offsets) + D2 分词异步
-已完成:       Option B 排除法(dry run+actual, 发现目录不匹配不可行) · pivot to Option C · 9src TSV 创建 · cursor_offsets_9src JSON 创建 · math_new merge 启动 · S1 cache 验证
-当前动作:     R1917: math_new_combined merge running (shard 0/9, ETA ~90min) + D2 异步分词 + 训练监控
-下一步:       math merge 完成→部署 9src TSV + cursor offsets JSON→通知 pretrain 从 iter_0404000 重启→smoke 50 步验证零重叠+step≤7.4s
-阻塞:         无（等 math_new merge 完成 ~90min；D2 异步 running）
+PHASE:        D1+D2 数据准备全部完成，等待 S2 训练完成(ETA~2026-12-25)后启动 Decay
+已完成:       D1 8/8 DONE + gen_blend --verify PASS(212 shard/4.31T) · D2 6/6 DONE + gen_blend --verify PASS(33 shard/2.32T) · prolong c5/c6 Stale NFS 修复(8/8 merge 30.83B tok) · 9src/120shard cursor offset 部署(实测 3.56% 重叠) · CLAMP shim v2 就绪(0% 重叠)待用户批准
+当前动作:     R2053: 复验 D1+D2 全部交付物 PASS + pretrain 健康监控(iter 410k/step 7.56-7.87s avg~7.7s<8.0s✅/ckpt=410000)
+下一步:       等 S2 完成(ETA~2026-12-25)后启动 Decay 训练；CLAMP shim v2(0% S1/S2 重叠)待用户批准部署
+阻塞:         无
 ERROR_COUNT:  0
 ```
 
