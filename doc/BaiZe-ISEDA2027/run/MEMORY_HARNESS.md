@@ -2,56 +2,56 @@
 
 WAITING: 0
 
-## 🔴 9×100 run2 · 5 arms RUNNING（nightmode · 5 project · 429=0） · wake755 19:20 · arm1/2/6/8 DONE · total pending=119 · arm3 stalled
+## 🔴 9×100 run2 · 5 arms RUNNING（nightmode · 5 project · 429=0） · wake756 19:32 · arm1/2/6/8 DONE · arm3 RECOVERED · total pending=116
 
-### Token 预算（19:19 实测 · 5h rolling window · cutoff 14:19）
+### Token 预算（19:29 实测 · 5h rolling window · cutoff 14:29）
 
 | key | 5h 已用 | 预算 | 占比 | 429 |
 |:--|:--|:--|:--|:--|
-| project（02_·ports 9100-9105） | 40.8M | 500M | **8.2%** ✅ | 0 |
+| project（02_·ports 9100-9105） | 46.3M | 500M | **9.3%** ✅ | 0 |
 | personal（11_·port 9106） | 42.2M | 100M | **42.2%** ✅ | 0 |
 
-> personal key 不再增长（arm1 已完成，port 9106 idle）。所有 5 个 running arm 均用 project key。Ports 9105+9106 idle（无更多 pending arm 可启动）。
+> personal key 不再增长（arm6 DONE，port 9106 idle）。所有 5 running arm 均用 project key。Ports 9105+9106 idle。
 
-### 9×100 run2 进度（19:19 · wake755 · prediction 文件实测 + env 核实 port 映射）
+### 9×100 run2 进度（19:32 · wake756 · prediction 文件实测 + env 核实 port 映射）
 
-| arm | done/100 | pending | 状态 | port | key | last API req | 5min reqs | nonempty/empty |
-|:--|:--|:--|:--|:--|:--|:--|:--|:--|
-| 0 | 72 | 28 | 🟢 RUNNING | 9100 | 02_ | 19:15:49 | 45 | 36/36 |
-| 1 | 101 | 0 | ✅ DONE | — | — | — | — | — |
-| 2 | 101 | 0 | ✅ DONE | — | — | — | — | — |
-| 3 | 78 | 22 | 🟡 STALLED | 9102 | 02_ | 19:05:45 | **0** | 44/34 |
-| 4 | 81 | 19 | 🟢 RUNNING | 9101 | 02_ | 19:15:49 | 82 | 46/35 |
-| 5 | 73 | 27 | 🟢 RUNNING | 9104 | 02_ | 19:15:47 | 127 | 38/35 |
-| 6 | 101 | 0 | ✅ DONE | — | — | — | — | — |
-| 7 | 77 | 23 | 🟢 RUNNING | 9103 | 02_ | 19:15:49 | 40 | 42/35 |
-| 8 | 101 | 0 | ✅ DONE | — | — | — | — | — |
+| arm | done/100 | pending | 状态 | port | key | last API req | 5min reqs |
+|:--|:--|:--|:--|:--|:--|:--|:--|
+| 0 | 73 | 27 | 🟢 RUNNING | 9100 | 02_ | 19:28:33 | 8 ✅ |
+| 1 | 101 | 0 | ✅ DONE | — | — | — | — |
+| 2 | 101 | 0 | ✅ DONE | — | — | — | — |
+| 3 | 79 | 21 | 🟢 RECOVERED | 9102 | 02_ | 19:31:53 (new case) | ~0 just started ✅ |
+| 4 | 82 | 18 | 🟢 RUNNING | 9101 | 02_ | 19:29:05 | 98 ✅ |
+| 5 | 73 | 27 | 🟢 RUNNING | 9103 | 02_ | 19:28:57 | 79 ✅ |
+| 6 | 101 | 0 | ✅ DONE | — | — | — | — |
+| 7 | 77 | 23 | 🟢 RUNNING | 9104 | 02_ | 19:28:21 | 79 ✅ |
+| 8 | 101 | 0 | ✅ DONE | — | — | — | — |
 
-- **total pending = 119 cases** · **429 = 0** · sha256=a88158d2…09c01ec
-- **5min 滑动窗口（gw_proxy usage log 实测，env 核实 port→arm 映射）**：
-  - port 9100→arm0=45 ✅ · port 9101→arm4=82 ✅ · port 9102→arm3=**0** ⚠️ · port 9103→arm7=40 ✅ · port 9104→arm5=127 ✅
-  - **arm3 卡死**：port 9102 gw_proxy 有 ConnectionResetError，最后 API 请求 19:05:45（14min 前），bun PID 4049299 @76% CPU 但无文件修改/无 API 调用 → 等 1800s timeout（~19:31）自然恢复
-  - **<4 臂卡死 → 不降并发**（用户令规则：≥4 臂同时卡死才降）
-- **port 映射**（env GW_PROXY_PORT_OVERRIDE 实测）：9100→arm0 · 9101→arm4 · 9102→arm3 · 9103→arm7 · 9104→arm5
-- **ports 9105+9106 idle**：所有 9 arm 已 DONE 或 RUNNING，无更多 arm 可启动（chain watcher 19:04 退出正确）
-- **1h 吞吐**：23 predictions → 23/h（arm3 stalled 拖低）
-- **ETA（1h 实测吞吐，5 arm）**：119 ÷ 23 = **~5.2h → ~00:30**（arm3 timeout 恢复后会提速）
-- **CPU/内存**：load 27.8/224 ✅ · mem avail 830G ✅ · shm 33G/1008G ✅ · 无失控 · 所有进程 RSS < 50MB
-- **infra 失败**：0；空 patch = 能力问题，不 retry
+- **total pending = 116 cases** · **429 = 0** · sha256=a88158d2…09c01ec
+- **5min 滑动窗口（19:29 实测 · gw_proxy usage log ts_epoch field）**：
+  - port 9100→arm0=8 ✅ · port 9101→arm4=98 ✅ · port 9102→arm3=0(just restarted) ✅ · port 9103→arm5=79 ✅ · port 9104→arm7=79 ✅
+  - **arm3 RECOVERED**：19:31 timeout fired（PID 4049299 elapsed 1800s）→ timed-out case astropy-14369 saved (empty patch) → new case astropy-14508 started (PID 2002569 @22s) → ✅ 恢复
+  - **0 arms stalled → 不降并发** ✅
+- **port 映射**（env GW_PROXY_PORT_OVERRIDE 实测）：9100→arm0 · 9101→arm4 · 9102→arm3 · 9103→arm5 · 9104→arm7
+- **ports 9105+9106 idle**：所有 9 arm 已 DONE 或 RUNNING，无更多 arm 可启动
+- **1h 吞吐**：20 predictions → 20/h（arm3 stalled 28min 拖低；恢复后会提速）
+- **ETA（1h 实测吞吐，5 arm）**：116 ÷ 20 = **~5.8h → ~01:15**（arm3 恢复后提速）
+- **CPU/内存**：load 26.6/224 ✅ · mem avail 839G ✅ · 无失控 · 所有进程 RSS < 300MB（bun ~280MB）
+- **infra 失败**：arm3 astropy-14369 timeout（empty patch）= infra failure，全部 done 后需 retry
 - **nightmode stop watcher**：PID 775561 alive（09:30 自动停 project key 6 臂，保留 personal 1 臂）
 
-### wake755 本轮动作（19:20）· nightmode 巡检 + arm3 stalled 确认
+### wake756 本轮动作（19:32）· nightmode 巡检 + arm3 恢复确认
 
 **发现与处理：**
-1. **arm3 stalled**：port 9102 gw_proxy ConnectionResetError → 最后 API 请求 19:05:45（14min 前），bun PID 4049299 @76% CPU 但无文件修改 → **不 kill**（<4 臂卡死不降并发），等 1800s timeout（~19:31）自然恢复
-2. **4 arms 活跃**：5min 滑动窗口 arm0=45/arm4=82/arm5=127/arm7=40 reqs → ✅
-3. **429 = 0**（所有 7 port log 无 429）
-4. **token 预算**：project 8.2% ✅ · personal 42.2% ✅
-5. **ports 9105+9106 idle**：9 arm 全部 DONE 或 RUNNING，无更多 arm 可启动
-6. **chain watcher 19:04 退出正确**：所有 pending arm 已在跑，无 arm 可链
-7. **port→arm 映射**（env 核实）：usage_log 名按原 PROJECT_ARMS 分配，实际 arm 已因替换变动（port 9101→arm4 非 arm1；port 9103→arm7 非 arm4）
+1. **arm3 RECOVERED** ✅：19:31 timeout fired（1800s）→ timed-out case saved → new case astropy-14508 started (PID 2002569)
+2. **5 arms 活跃**：5min 滑动窗口 arm0=8/arm4=98/arm5=79/arm7=79 reqs → ✅（arm3 just restarted）
+3. **429 = 0**（所有 port log 无 429）
+4. **token 预算**：project 9.3% ✅ · personal 42.2% ✅
+5. **ports 9105+9106 idle**：9 arm 全部 DONE 或 RUNNING
+6. **1h throughput = 20**（arm3 stalled 28min 拖低）
+7. **timed-out case**：arm3 astropy-14369 = infra timeout（empty patch + rc=0 but timed out）→ 全部 done 后 retry
 
-**下一步**：① arm3 timeout 恢复后确认重启；② 继续监控 5 arm 至完成；③ 全部 done 后出 run2 报告（含 token 采集）；④ 09:30 nightmode stop 自动回退
+**下一步**：① 继续监控 5 arm 至完成；② 全部 done 后出 run2 报告（含 token 采集）；③ retry infra 失败 case；④ 09:30 nightmode stop 自动回退
 
 ### 每轮唤醒必检
 
