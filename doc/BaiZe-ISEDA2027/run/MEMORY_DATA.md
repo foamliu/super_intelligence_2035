@@ -27,7 +27,7 @@ WAITING: 0
 >
 > **pretrain 需做的**：① **不要改 s1.env 的 BLEND_CURSOR_OFFSETS_JSON**（pretrain 之前回退为 9src，已由 data 修复为 120shard）② 从 iter_0404000 resume（**唯一恢复点**，2026-12-06 夜间令更正：原 iter_350000 作废） ③ runtime canary：`[blend-hot-switch]` 日志应显示 100 行 per-shard offset（120 entries 中 100 shared 有非零 offset，20 new offset=0 跳过）/ step≤7.4s / 0 OOM / 0 NaN ④ canary 通过后 data 写 outbox READY 行
 
-> 🔧 **心跳 · 2026-12-07 (R2001, 08:29) — 训练健康运行中·iter~405510/700000(05:10起跑~3h19m)·1510步·step 7.6-8.1s/iter(avg~7.6s)·0OOM/0NaN/0skip✅·GPU 8卡100%util·blend-hot-switch cursor已加载✅·内存⚠️(.12 Anon=969GiB↑ MemAvail=754GiB↓ SwapFree=380MiB / .29 Anon=961GiB↑ MemAvail=949GiB↓ SwapFree=2.7GiB)·Anon增长率~1.2GiB/min≈72GiB/h·MemAvail尚余754GiB→OOM ETA~18:00(线性外推)·next ckpt 406000 ETA~09:30·夜间令6项全✅·READY已写✅·corrected JSON(0wrapping)就绪待批✅·用户08:30到岗·待决:①corrected JSON部署+重启(解决52 wrapping/4.85%overlap) ②内存持续增长监控 ③step 7.6s微超7.4s目标**
+> 🔧 **心跳 · 2026-12-07 (R2002, 08:31) — 训练健康运行中·iter 405540/700000(05:10起跑~3h21m)·1540步·step ~7.6s/iter·loss~1.47·0OOM/0NaN/0skip✅·GPU 16卡(.12+.29)100%util·blend-hot-switch cursor已加载✅·内存⚠️(.12 Anon=969GB MemAvail=789GB SwapFree=380MB / .29 Anon=961GB MemAvail=995GB SwapFree=2.8GB)·Anon增长率~50GB/h·MemAvail尚余789GB→OOM ETA~16h(线性外推)·.29 worker.log stale(02:26 crash,04:49 mtime)·next ckpt 406000 ETA~09:30·夜间令6项全✅·READY已写✅·corrected JSON(0wrapping)就绪待批✅·用户08:30已到岗·待决:①corrected JSON部署+重启(解决52 wrapping/4.85%overlap) ②内存持续增长监控 ③step 7.6s微超7.4s目标**
 
 > **⚠️ 步数更正（05:50, R1971）**：~~前轮 R1970 (05:40) 声称「canary 200/200 完成 (05:39:35)」系误报~~ **→ R1971 本身才是误报（§34 06:32 更正）**。R1971 将 master.log 的 "Step Time" 条目数（28）当作步数，但 master.log 每 10 iter 记一行 → 实际 280 步。R1970 的 "200/200 at 05:39:35" 实际正确。详见 nightly_summary §34。
 >
@@ -75,13 +75,13 @@ WAITING: 0
 > 4. **wrapping**: corrected JSON (0 wrapping) 就绪, 建议用户到岗后批准部署 + 重启
 > 5. **训练仍在运行**, 等用户决定
 >
-> **夜间令: canary 200 已通过✅·Wall Clock 7.64s/step✅·READY 已写✅·内存微涨(.12 994GB/.29 987GB)·等 08:30 用户到岗(42min)决定 wrapping 部署**
+> **夜间令: canary 200 已通过✅·READY 已写✅·用户08:30已到岗·训练运行中(iter 405540)·内存持续增长⚠️(.12 Anon=969GB SwapFree=380MB / .29 Anon=961GB SwapFree=2.8GB)·待用户决定corrected JSON部署**
 
 ```
-PHASE:        训练运行中(第三次,05:10起)·iter~405480/700000·1480步·0OOM/0NaN/0skip
+PHASE:        训练运行中(第三次,05:10起)·iter~405540/700000·1540步·0OOM/0NaN/0skip
 已完成:       夜间令6项全✅ · canary200已通过 · canary证据r1 · 新源排除方案(11文件) · iter更正 · 夜间摘要(§35) · OOM根因分析 · corrected JSON(0wrapping,未部署) · outbox READY已写
-当前动作:     08:23只读监控·训练健康(iter~405480/7.7s avg/step/0NaN/0skip/0OOM/GPU 100%)·内存恶化⚠️(.12 Anon=962GB↑ SwapFree=360MB / .29 Anon=955GB↑ SwapFree=2.7GB↓)·Anon~40GB/h增长
-下一步:       等08:30用户到岗(7min)·建议:①训练继续(7.7s/step) ②用户批准后部署corrected JSON(0wrapping)+重启 ③next ckpt 406000 ETA~09:30 ④OOM ETA最坏~11:00,若Anon>1050GB或SwapFree<100MB考虑停训保ckpt
+当前动作:     08:31只读监控·训练健康(iter 405540/7.6s avg/step/loss~1.47/0NaN/0skip/0OOM/GPU 100%)·内存⚠️(.12 Anon=969GB↑ MemAvail=789GB SwapFree=380MB / .29 Anon=961GB↑ MemAvail=995GB SwapFree=2.8GB)·Anon增长率~50GB/h
+下一步:       用户已到岗·待决:①训练继续监控(7.6s/step,loss正常) ②用户批准后部署corrected JSON(0wrapping)+重启 ③next ckpt 406000 ETA~09:30 ④若Anon>1100GB或SwapFree<100MB建议停训保ckpt
 ERROR_COUNT:  0
 ```
 >
