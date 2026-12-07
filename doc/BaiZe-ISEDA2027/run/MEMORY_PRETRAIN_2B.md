@@ -48,6 +48,9 @@ WAITING: 0 — **🟢 训练长跑健康(iter≈410430/700k·643 StepTime prints
 ## 进度快照（#10100 · 2026-12-07 19:07）· WAITING=0
 **production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · 05:10 起跑 · iter≈410430/700000 · step avg~7.75s · 0NaN/0OOM · ckpt=410000(18:10落盘) · 16GPU(.12 8×100%/.29 8×100%/75GB) · eval未拖训练(step 7.65-7.87s vs pre-flight 8.11s)
 **S1/S2 重叠 .npy 实测**：**✅ 已闭合(#5300·12-07令)** · .npy文档级实测重叠=4.1850%(3,749,783/89.6M) · 45 wrapping分片 · vs #4221旧52.2%降幅48.0pp/92.0%相对 · 交付: reports/s1s2_overlap_measured_9src_cursor.json + report_..._zh.html
+**ETA（口径定稿 2026-12-07 用户令）**：≈ **2027-01-02** · 剩余 289,610 step × 7.7 s ≈ 25.8 天 · 旧口径 `2026-12-25` 作废（已同步 `doc/AGENTS.md` §3.4/§4.4/§8 与 posttrain/vision/data 三线 MEMORY）
+
+
 
 **L2 六集 eval @410k（12-07令）**：**🟡 运行中(ETA~13h·过夜完成)** · L2 autoqueue(PID3208789):gsm8k 31/100(acc=2/31=6.5%)·~104s/problem·CPU bfloat16 mamba ref fallback · pipeline: gsm8k→math→humaneval→mbpp→bbh→mmlu→l2_summary.json · 结果落 nemo_experiments/baize2b/lm_eval_results/hf_iter_410000_l2/ · autoqueue自动续420k+
 

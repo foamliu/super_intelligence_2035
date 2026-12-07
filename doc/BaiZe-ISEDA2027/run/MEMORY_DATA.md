@@ -20,7 +20,7 @@ WAITING: 0
 > **D2 gen_blend --verify: PASS**（2026-12-07 17:46 + R2043 复验 + R2046 18:2x 复验，81 shard 全部解析通过，weight_sum=1.000000，source_tokens=3.07T）
 > **本轮动作（R2052, 18:59）**：复验 D1+D2 全部交付物 — ① D2 `gen_blend --verify` PASS：weight_sum=1.000000 / 33 shard / source_tokens=2.32T ② D1 `gen_blend --verify` PASS：weight_sum=1.000000 / 212 shard / source_tokens=4.31T ③ pretrain 健康：iter 410k / step 7.56-7.88s avg~7.7s(<8.0s 阈值✅) / GPU 920-958 TFLOP/s。用户令 prolong c5/c6 + D2 收尾已完整交付，无阻塞。
 > **前轮（R2042-R2051, 17:46-18:57）**：prolong c5/c6 Stale NFS crash 修复（.bin 完整→regen_idx 从 .bin 重建 .idx）→ 8/8 chunks merge → 30.83B tok → gen_blend --verify PASS → TSV 注释清理 + token 数回填 + DECAY_D1D2_PLAN.md 更新。
-> **下一步**：D1+D2 数据准备全部完成。等 D1 在 S2 完成(ETA~2026-12-25)后启动 Decay 训练。无阻塞。CLAMP shim v2(0% 重叠) 待用户批准部署。
+> **下一步**：D1+D2 数据准备全部完成。等 D1 在 S2 完成(ETA~2027-01-02)后启动 Decay 训练。无阻塞。CLAMP shim v2(0% 重叠) 待用户批准部署。
 
 > ## 🔧 修复方案就绪（2026-12-07 09:28）· CLAMP shim v2 可实现 0% 重叠 · 待用户批准部署
 >
@@ -38,9 +38,9 @@ WAITING: 0
 > 3. 从 iter_0404000 resume
 > 4. canary 200 步：shim 日志应显示 `CLAMP v2` + per-shard `repeats=N` + 0 S1 overlap
 >
-> ## 🚨 重大发现（2026-12-07 09:10）· 运行时实测 S1/S2 重叠 = 3.56%（非 0%）· corrected JSON 未实际修复
+> ## 🚨 重大发现（2026-12-07 09:10）· S1/S2 重叠：raw 口径 3.56% → **最终定稿 4.1850%（`.npy` 文档级，权威）**
 >
-> **结论**：当前训练**正在以 3.56% S1/S2 重叠运行**（4,344,085 / 121,856,064 shared-source samples），**不是此前声称的 0%**。
+> **结论**：S1/S2 重叠**最终定稿 = 4.1850%**（`.npy` 文档级 3,749,783 / 89.6M samples，45 wrapping 分片，pretrain #5300 闭合，2026-12-07 用户令）。本节 raw Bresenham 口径 3.56%（4,344,085 / 121,856,064）与早期理论 4.85% 均被其取代；三者共同结论是**不是此前声称的 0%**。
 >
 > **证据来源**：训练运行时 shim 日志 `/tmp/baize_s1_baize2b_master.log` 的 `[blend-hot-switch]` 行，逐 shard 解析 `offset / ds_size / samples` 字段。分析脚本输出见 `reports/s2_runtime_wrapping_analysis_r2.json`。
 >
@@ -115,10 +115,10 @@ WAITING: 0
 > **夜间令: canary 200 已通过✅·READY 已写✅·用户08:30已到岗·训练运行中(iter 405540)·内存持续增长⚠️(.12 Anon=969GB SwapFree=380MB / .29 Anon=961GB SwapFree=2.8GB)·待用户决定corrected JSON部署**
 
 ```
-PHASE:        ✅ D1+D2 数据准备全部完成 · 6/6 D2 源 DONE · 8/8 D1 源 DONE · gen_blend --verify PASS · DECAY_D1D2_PLAN.md 已回填 · 等 S2 完成(ETA~2026-12-25)后启动 Decay
+PHASE:        ✅ D1+D2 数据准备全部完成 · 6/6 D2 源 DONE · 8/8 D1 源 DONE · gen_blend --verify PASS · DECAY_D1D2_PLAN.md 已回填 · 等 S2 完成(ETA~2027-01-02)后启动 Decay
 已完成:       D2 6/6 源分词(longalign/nextlong/mixcontext/synth_retrieval/wholebooks/prolong) · prolong 8/8 chunks merged(30.83B tok) · c5/c6 .idx 从 .bin 重建(regen_idx.py) · D2 blend TSV(14源/prop=1.000) · D2 gen_blend --verify PASS(81 shard, weight_sum=1.000000) · D1 8/8 源 DONE · D1 gen_blend --verify PASS · DECAY_D1D2_PLAN.md D2 token 数已回填(63.57B)
 当前动作:     R2052 18:59：复验 D1+D2 全部交付物 — D1 gen_blend --verify PASS(212 shard, 4.31T) · D2 gen_blend --verify PASS(33 shard, 2.32T) · pretrain iter 410k / step 7.56-7.88s avg~7.7s(<8.0s✅) / GPU 920-958 TFLOP/s · 训练健康
-下一步:       无（D1+D2 数据准备全部完成，用户令 prolong c5/c6 + D2 收尾已交付）。等 S2 训练完成(ETA~2026-12-25)后启动 Decay 训练。CLAMP shim v2(0% 重叠) 待用户批准部署。
+下一步:       无（D1+D2 数据准备全部完成，用户令 prolong c5/c6 + D2 收尾已交付）。等 S2 训练完成(ETA~2027-01-02)后启动 Decay 训练。CLAMP shim v2(0% 重叠) 未部署；S1/S2 重叠已定稿 4.1850%。
 阻塞:         无
 ERROR_COUNT:  0
 ```
@@ -369,7 +369,7 @@ ERROR_COUNT:  0
 > 4. **与 pretrain 协调**：D1/D2 训练参数、LR schedule、CP 冒烟测试等由 pretrain 执行，data 供数 + 供 blend + 供数据管线。
 > 5. **I/O 竞争管控**：分词/下载在 S2 训练期间用 `nice -n 19` + `ionice -c 3` + 限并发 8-16，监控 S2 step time，avg10 持续 >7.4s 则暂停。
 >
-> **不阻塞**：S2 训练由 pretrain 负责，data 的数据准备不干扰 S2 运行。D1 在 S2 完成（ETA ≈ 2026-12-25）后启动。
+> **不阻塞**：S2 训练由 pretrain 负责，data 的数据准备不干扰 S2 运行。D1 在 S2 完成（ETA ≈ 2027-01-02）后启动。
 > **WAITING=0**：data 自行安排优先级，无需等待指令。
 
 > 📦 12-01 LR Schedule 讨论 + D1+D2 自审 + pretrain review 回复 已归档 → `daily-memories-data/2026-12-05.md`。结论：D1 1e-3→1e-5(100x)、D2 1e-5 恒定、D2-6 YaRN 5e-6×200步（12-02 用户令放行）；自审5项阻塞中①污染基础设施已纠正（`run/data_pipeline/`）、②-⑤可在 S2 窗口内并行推进。D2 packing 补丁已就绪（`run/data/d2_packing.patch`）。
@@ -379,10 +379,10 @@ ERROR_COUNT:  0
 > 📦 R1192~R1193 心跳已归档 → `daily-memories-data/2026-11-30.md`
 
 ```
-PHASE:        D1+D2 数据准备全部完成，等待 S2 训练完成(ETA~2026-12-25)后启动 Decay
+PHASE:        D1+D2 数据准备全部完成，等待 S2 训练完成(ETA~2027-01-02)后启动 Decay
 已完成:       D1 8/8 DONE + gen_blend --verify PASS(212 shard/4.31T) · D2 6/6 DONE + gen_blend --verify PASS(33 shard/2.32T) · prolong c5/c6 Stale NFS 修复(8/8 merge 30.83B tok) · 9src/120shard cursor offset 部署(实测 3.56% 重叠) · CLAMP shim v2 就绪(0% 重叠)待用户批准
 当前动作:     R2053: 复验 D1+D2 全部交付物 PASS + pretrain 健康监控(iter 410k/step 7.56-7.87s avg~7.7s<8.0s✅/ckpt=410000)
-下一步:       等 S2 完成(ETA~2026-12-25)后启动 Decay 训练；CLAMP shim v2(0% S1/S2 重叠)待用户批准部署
+下一步:       等 S2 完成(ETA~2027-01-02)后启动 Decay 训练；CLAMP shim v2(0% S1/S2 重叠) 未部署；重叠定稿 4.1850%
 阻塞:         无
 ERROR_COUNT:  0
 ```
