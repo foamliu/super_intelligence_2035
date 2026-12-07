@@ -2,7 +2,7 @@
 
 WAITING: 1
 
-> ## 🔧 D2 分词进度（2026-12-07 09:54）· prolong 分词中(.29, rate~63MB/min, ETA~31h)·5/6 DONE
+> ## 🔧 D2 分词进度（2026-12-07 10:02）· prolong 分词中(.29, rate~108MB/min, ETA~16h)·5/6 DONE · D1 8/8 DONE + gen_blend PASS
 >
 > **D2 长文档分词状态**：
 > | 源 | tokens | 状态 |
@@ -11,12 +11,12 @@ WAITING: 1
 > | nextlong | 4.32B | ✅ DONE |
 > | mixcontext | 9.19B | ✅ DONE |
 > | synth_retrieval | 636.2M | ✅ DONE |
-> | wholebooks | 18.44B | ✅ DONE（.bin/.idx/.json/.done 齐备） |
-> | **prolong** | ~29.3B (est, 117GB .bin) | ⏳ 分词中（.29 PID 1594282, 1.5GB→117GB, rate~63MB/min, ETA~31h → ~17:00 Dec 8） |
+> | wholebooks | 18.44B | ✅ DONE（.bin 73.7GB/.idx/.json/.done 齐备） |
+> | **prolong** | ~29.3B (est, ~109GB .bin) | ⏳ 分词中（.29 PID 1594282, .bin=2.1GB growing, rate~108MB/min 实测, ETA~16h → ~02:30 Dec 8） |
 >
-> **本轮动作**：确认 prolong 在 .29 运行中（PID 1594282 alive, 15min elapsed, 98% CPU, .bin 1.5GB growing）；wholebooks 全文件齐备（.bin 73.7GB/.idx/.json/.done）；D2 blend TSV (blend_d2_template.tsv) 11 源 prop=1.000 正确；gen_blend --verify FAIL（prolong .idx 缺失，预期）；D1 保留源 4/4 + en_v1_4 16 shard 全有 .bin/.idx；DECAY_D1D2_PLAN.md §4.4 已更新（ETA + token 量）；pretrain step time 7.59-7.85s avg（<8.0s 阈值，无影响）。
-> **阻塞**：prolong 分词完成前 gen_blend --verify 无法 PASS（.idx 缺失）。下次唤醒检查 prolong .idx/.json 是否产出 → 补 .done → gen_blend --verify PASS → MEMORY 收尾「D2 6/6 DONE + 总 token 量」。
-> **pretrain 影响**：step time 7.59-7.85s（<8.0s 阈值），无影响。
+> **本轮动作**：① prolong 在 .29 运行中（PID 1594282 alive, 30min elapsed, 98.9% CPU, .bin 2.1GB→109GB, rate 实测 108MB/min, ETA ~16h）；② wholebooks 全文件齐备（.bin 73.7GB/.idx/.json/.done on .12）；③ D2 blend TSV (blend_d2_template.tsv) 11 源 prop=1.000 正确；④ D2 gen_blend --verify FAIL（prolong .idx 缺失，预期）；⑤ **D1 全部 8/8 源 DONE**（本轮补 OpenCodeReasoning .done 标记，PID 1026434 已退出但 .bin/.idx/.json 齐备 6.13B tok）；⑥ **D1 gen_blend --verify PASS**（22 源 / 全 shard 解析 / prop=1.000）；⑦ pretrain iter 406k 运行正常（4 worker Rsl, 127-143% CPU, step~7.7-8.0s <8.0s 阈值）。
+> **阻塞**：prolong 分词完成前 D2 gen_blend --verify 无法 PASS（.idx 缺失）。下次唤醒检查 prolong .idx/.json 是否产出 → 补 .done → gen_blend --verify PASS → MEMORY 收尾「D2 6/6 DONE + 总 token 量」。
+> **pretrain 影响**：step time ~7.7-8.0s（<8.0s 阈值），无影响。
 
 > ## 🔧 修复方案就绪（2026-12-07 09:28）· CLAMP shim v2 可实现 0% 重叠 · 待用户批准部署
 >

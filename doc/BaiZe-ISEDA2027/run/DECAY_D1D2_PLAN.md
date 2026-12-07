@@ -256,11 +256,11 @@ WSD Schedule:
 
 ### 4.4 D2 数据源清单
 
-#### D2 分词状态（2026-12-07 09:54 更新）
+#### D2 分词状态（2026-12-07 10:02 更新）
 
 | 分词源 | parquet 输入 | 分词输出 (.bin) | tokens | 状态 |
 |:--|:--|:--|:--|:--|
-| prolong | 68.3GB (58275 docs) | 1.5GB→~117GB (est, rate ~63MB/min) | ~29.3B (est) | ⏳ 分词中(.29 PID 1594282, ETA ~31h → ~17:00 Dec 8) |
+| prolong | 68.3GB (58275 docs) | 2.1GB→~109GB (est, rate ~108MB/min 实测) | ~29.3B (est) | ⏳ 分词中(.29 PID 1594282, ETA ~16h → ~02:30 Dec 8) |
 | wholebooks | 43GB (201994 docs) | 68.7GiB | 18.44B | ✅ DONE |
 | nextlong | 22GB (20500 docs) | 16.1GiB | 4.32B | ✅ DONE |
 | mixcontext | 35GB (72000 docs) | 34.3GiB | 9.19B | ✅ DONE |
@@ -269,8 +269,10 @@ WSD Schedule:
 | **D2 长文档合计** | | | **32.74B + prolong(~29.3B est) ≈ 62B** | **5/6 DONE** |
 
 > D2 blend TSV: `code/baize-llm/configs/blend_d2_template.tsv`（11 源 / prop=1.000）
-> gen_blend --verify: FAIL（prolong .idx 缺失，待分词完成后 PASS）
-> pretrain step time: 7.59-7.85s avg（<8.0s 阈值，分词不影响训练）
+> D2 gen_blend --verify: FAIL（prolong .idx 缺失，待分词完成后 PASS）
+> D1 blend TSV: `code/baize-llm/configs/blend_d1_template.tsv`（22 源 / prop=1.000）
+> **D1 gen_blend --verify: PASS**（2026-12-07 10:00，D1 全部 8/8 新源 + 5 已有源全 shard 解析通过）
+> pretrain step time: ~7.7-8.0s avg（<8.0s 阈值，分词不影响训练）
 
 #### 长文档来源
 
@@ -737,10 +739,10 @@ THUDM/LongAlign-Instruct               0.05   long_instr
 6. ✅ D1 TSV 权重重新分配（13 源 / 1.00 合计 / SFT:PT=70:30）
 7. ✅ NuminaMath-CoT 许可证更正（Apache 2.0）
 8. ✅ Magpie-Agent 移除（不存在于 HF）
-9. 🔄 8 源分词 — 7/8 DONE（AgentTrove 61G ✅ / AgentInstruct 8.4M ✅ / CodeContests 56M ✅ / Magicoder 153M ✅ / MetaMathQA 340M ✅ / NuminaMath-CoT 1.6G ✅ / OpenMathInstruct-2 31G ✅），1 RUNNING（OpenCodeReasoning re-tok PID 1026434 on .12, .bin=21G/~24.5G, no .idx yet）
+9. ✅ 8 源分词 — **8/8 DONE**（AgentTrove 16.3B tok ✅ / AgentInstruct 2.2M ✅ / CodeContests 14.4M ✅ / Magicoder 40.1M ✅ / MetaMathQA 89.0M ✅ / NuminaMath-CoT 415.1M ✅ / OpenMathInstruct-2 8.16B ✅ / OpenCodeReasoning 6.13B ✅ .done 补于 2026-12-07）
 10. ✅ pre-blend 合并 — SFT pre-blend ALL DONE（sft2605 16 shards 70G + agent2609 8 shards 22G + sftagent2609 combined 12 shards 22G）；PT 源复用 S2 pre-blend
-11. ✅ 实际 4 列 TSV 生成 — `code/baize-llm/configs/blend_d1_template.tsv`（22 源 / prop=1.000 / SFT:PT=70:30），⏳ OCR re-tok 完成后路径最终确认
-12. ⏳ gen_blend --verify 验证 — 待 OCR re-tok 完成（.idx 产出后）
+11. ✅ 实际 4 列 TSV 生成 — `code/baize-llm/configs/blend_d1_template.tsv`（22 源 / prop=1.000 / SFT:PT=70:30）
+12. ✅ gen_blend --verify 验证 — **PASS**（2026-12-07 10:00，22 源全 shard 解析通过）
 13. ⏳ CP=2 冒烟测试（D1 期间）
 14. ⏳ 数据过渡 blend 验证（2 步阶梯过渡）
 15. ⏳ 固定评测口径与脚本
