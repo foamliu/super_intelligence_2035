@@ -7,7 +7,7 @@ WAITING: 0
 **用户令 2026-12-06 20:0x**：9×100数据保存 · 9×200停下 · 重跑9×100采集token · 不采token=白做
 - **9×200 已停** ✅ · **9×100 run1 数据已保存** ✅ · **run2 token 采集✅**（gw_proxy per-arm /tmp/gw_proxy_usage_arm{0-8}.jsonl + pred JSON 内嵌 usage 字段：input_tokens/output_tokens/total_tokens/n_api_calls · 已抽样核验 arm0/2/8 ✅）
 
-### 9×100 run2 进度（09:40 · wake691 巡检 · 8 runner 活 · 吞吐~42 cases/h）
+### 9×100 run2 进度（09:44 · wake692 巡检 · 8 runner 活 · 吞吐~42 cases/h）
 
 - **8 runner 活**（arms0-7 · run_single.py + bun 各跑当前 case · 1800s timeout/题 · CPU 2-5%/臂 · etime ~13h）· **arm8=cline-patched 已完成 101/100 自然退出** ✅
 - **9 gw_proxy per-arm 活**（9100-9108 · usage logs 809K-946K bytes · fresh 1-6s for arms 0,3,4,6 · arm5 22min stale=长case django-11734 仍跑中 · arm8 idle=已done）
@@ -26,7 +26,7 @@ WAITING: 0
   | 8 | 101 | 86 | 92 | 217.0M | 2.9M | 4695 |
   **合计 arms0-7=445/800(55.6%)** · arm8=101 DONE ✅ · total=546/900(60.7%)
 - **429 状态**：per-arm logs /tmp/gw_proxy_arm{0-8}.log 429持续（~13h累计·上游per-key限流）· arms持续产出(usage fresh)·429不影响推进
-- **throughput**：wake690→wake691（3min）+2 case ≈ 40/h（短窗波动大）
+- **throughput**：wake690→wake692（6min）+4 case ≈ 40/h（短窗波动大）· 09:44 实测计数与 09:40 一致（3min 窗内无新 done）
 - ablation_set_100.txt sha256=a88158d2…09c01ec · 100 ids ✅
 - **系统健康**：load 33/224✅ · mem avail 918G✅ · 无 CPU/mem 失控 · 无进程>8000%CPU
 - **ETA**：剩余354 case（arms0-7），按~42 case/h ≈ 8.4h（~18:00 Dec-07）· 乐观按72/h ≈ 4.9h（~14:30）
