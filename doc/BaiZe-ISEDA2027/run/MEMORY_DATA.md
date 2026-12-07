@@ -27,7 +27,7 @@ WAITING: 0
 >
 > **pretrain 需做的**：① **不要改 s1.env 的 BLEND_CURSOR_OFFSETS_JSON**（pretrain 之前回退为 9src，已由 data 修复为 120shard）② 从 iter_0404000 resume（**唯一恢复点**，2026-12-06 夜间令更正：原 iter_350000 作废） ③ runtime canary：`[blend-hot-switch]` 日志应显示 100 行 per-shard offset（120 entries 中 100 shared 有非零 offset，20 new offset=0 跳过）/ step≤7.4s / 0 OOM / 0 NaN ④ canary 通过后 data 写 outbox READY 行
 
-> 🔧 **心跳 · 2026-12-07 (R1992, 07:56) — 训练健康运行中·iter~405270/700000·~1270步(127 Step Time 条目×10)·avg 7.68s/step(master.log实测)·0OOM/0NaN/0skip✅·内存稳定(.12 Anon=1000GB MemAvail=816GB SwapFree=359MB / .29 Anon=993GB MemAvail=1013GB SwapFree=2869MB)·next ckpt 406000 ETA~09:30·夜间令6项全✅·READY已写✅·排除方案+canary证据落盘✅·夜间摘要§34终版已交✅·等08:30用户到岗(34min)**
+> 🔧 **心跳 · 2026-12-07 (R1993, 08:00) — 训练健康运行中·iter~405300/700000·~1300步(130 Step Time条目×10)·avg 7.68s/step(master.log实测)·0OOM/0NaN/0skip✅(grep 8命中全良性配置串)·内存稳定(.12 Anon=1002GB MemAvail=813GB SwapFree=359MB / .29 Anon=996GB MemAvail=1010GB SwapFree=2870MB)·GPU 8卡100%util 75GB/卡·next ckpt 406000 ETA~09:30·夜间令6项全✅·READY已写✅·排除方案+canary证据落盘✅·夜间摘要§34终版已交✅·等08:30用户到岗(30min)**
 
 > **⚠️ 步数更正（05:50, R1971）**：~~前轮 R1970 (05:40) 声称「canary 200/200 完成 (05:39:35)」系误报~~ **→ R1971 本身才是误报（§34 06:32 更正）**。R1971 将 master.log 的 "Step Time" 条目数（28）当作步数，但 master.log 每 10 iter 记一行 → 实际 280 步。R1970 的 "200/200 at 05:39:35" 实际正确。详见 nightly_summary §34。
 >
@@ -78,10 +78,10 @@ WAITING: 0
 > **夜间令: canary 200 已通过✅·Wall Clock 7.64s/step✅·READY 已写✅·内存微涨(.12 994GB/.29 987GB)·等 08:30 用户到岗(42min)决定 wrapping 部署**
 
 ```
-PHASE:        训练运行中(第三次,05:10起)·iter~405270/700000·canary200已通过·WallClock=7.68s/step·0OOM/0NaN/0skip
-已完成:       夜间令6项全✅ · canary200已通过(1270步实测) · canary证据r1 · 新源排除方案(11文件) · iter更正 · 夜间摘要(§34) · OOM根因分析 · corrected JSON(0wrapping,未部署) · outbox READY已写
-当前动作:     07:56只读监控·训练健康(iter~405270/7.68s/step)·✅内存稳定(.12 Anon=1000GB MemAvail=816GB / .29 Anon=993GB MemAvail=1013GB)
-下一步:       等08:30用户到岗(34min)·建议:①训练继续(7.68s/step可接受) ②用户批准后部署corrected JSON(0wrapping)+重启 ③next ckpt 406000 ETA~09:30
+PHASE:        训练运行中(第三次,05:10起)·iter~405300/700000·canary200已通过·WallClock=7.68s/step·0OOM/0NaN/0skip
+已完成:       夜间令6项全✅ · canary200已通过(1300步实测) · canary证据r1 · 新源排除方案(11文件) · iter更正 · 夜间摘要(§34) · OOM根因分析 · corrected JSON(0wrapping,未部署) · outbox READY已写
+当前动作:     08:00只读监控·训练健康(iter~405300/7.68s/step/GPU100%)·✅内存稳定(.12 Anon=1002GB MemAvail=813GB / .29 Anon=996GB MemAvail=1010GB)
+下一步:       等08:30用户到岗(30min)·建议:①训练继续(7.68s/step可接受) ②用户批准后部署corrected JSON(0wrapping)+重启 ③next ckpt 406000 ETA~09:30
 ERROR_COUNT:  0
 ```
 >
