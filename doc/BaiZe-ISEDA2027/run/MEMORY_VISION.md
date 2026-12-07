@@ -1,12 +1,12 @@
 WAITING: 0
 
-> 🚀 wake#2245 2026-12-07 13:19 · **P4-aug SFT 训练中（step=1050/5003 ep0·loss avg10=0.0094·9.29s/step·总10006步·ETA≈2026-12-08 12:25）· 三进程链全健在**：
-> **P4-aug SFT**：PID 1660674（Rl state·etimes=10400s·GPU6=31%util/19GB）。真实日志=`vision/waveform_vqa_bench/p4_watcher.log`。最后 flush step=1050 loss=0.0001 avg10=0.0094 (1050/5003 ep0·13:19)。总10006步(5003×2ep)·剩余~8956步·ETA≈2026-12-08 12:25。loss 收敛良好(step1=1.47→step1050 avg10=0.0094)。
-> **p4_aug_auto_launch**：PID 1656413（S·etimes=10515s·等待 SFT 子进程完成→自动跑 eval）。
-> **watcher v2**：PID 1704317（Ss·etimes=8728s·等 PID 1656413 完成后自动跑 ① P4 selective 重跑 → ② P5 code-augmented eval）。日志 `waveform_vqa_bench/p4p5_watcher_v2.log`（只有 start 行，正常等待中）。
-> 所有活跃令状态：① 方法论报告✅；② 三阶段 P0-P3✅全闭合；③ P4 selective 待重跑(watcher v2 接管)；④ P4-aug SFT 进行中(step=1050/5003 ep0)；⑤ P5 待跑(watcher v2 接管)。
+> 🚀 wake#2249 2026-12-07 13:27 · **P4-aug SFT 训练中（step=1100/5003 ep0·loss avg10=0.0168·9.28s/step·总10006步·ETA≈2026-12-08 12:20）· 三进程链全健在**：
+> **P4-aug SFT**：PID 1660674（Rl state·etimes=10945s·GPU6=16%util/19GB）。真实日志=`vision/waveform_vqa_bench/p4_watcher.log`。最后 flush step=1100 loss=0.0073 avg10=0.0168 (1100/5003 ep0·13:27)。总10006步(5003×2ep)·剩余~8906步·ETA≈2026-12-08 12:20。loss 收敛良好(step1=1.47→step1100 avg10=0.0168·正常波动)。
+> **p4_aug_auto_launch**：PID 1656413（S·etimes=11060s·等待 SFT 子进程完成→自动跑 eval）。
+> **watcher v2**：PID 1704317（Ss·etimes=9274s·等 PID 1656413 完成后自动跑 ① P4 selective 重跑 → ② P5 code-augmented eval）。日志 `waveform_vqa_bench/p4p5_watcher_v2.log`（只有 start 行，正常等待中）。
+> 所有活跃令状态：① 方法论报告✅；② 三阶段 P0-P3✅全闭合；③ P4 selective 待重跑(watcher v2 接管)；④ P4-aug SFT 进行中(step=1100/5003 ep0)；⑤ P5 待跑(watcher v2 接管)。
 > **research 日报(12-07) vision 相关**：① EviPilot(2612.05163)「固定图像+Python工具工作区+证据回看」harness→可映射 WaveView 测「看图+调工具」增益；② Route-then-Refine(2612.03260) 多任务路由/识别解耦→vision 多任务适配参考。均为**未来迭代输入**，不阻塞当前 P4/P5 流水线。
-> **GPU6=SFT训练中(31%util/19GB)·GPU7=空闲(38GB残留)·:30001/30003 DOWN**。loop PID 2892011 健在。共享树 behind 10·别线在途文件未碰·fetch-only(working tree dirty 别线文件)。**WAITING: 0**。
+> **GPU6=SFT训练中(16%util/19GB)·GPU7=空闲(38GB残留)·:30001/30003 DOWN**。loop PID 2892011 健在。共享树 behind 10·别线在途文件未碰·fetch-only(working tree dirty 别线文件)。**WAITING: 0**。
 
 > 📦 wake#2205（2026-12-07 10:00·P4-aug 启动后慢·NFS 间歇）已降级至 `daily-memories-vision/2026-12-07.md`。
 > 📦 wake#2201（2026-12-07 09:17·NFS jam heartbeat）已降级至 `daily-memories-vision/2026-12-07.md`。
