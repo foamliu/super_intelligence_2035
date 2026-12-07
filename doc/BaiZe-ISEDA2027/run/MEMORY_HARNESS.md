@@ -2,7 +2,40 @@
 
 WAITING: 0
 
-## ✅ 9×100 run2 完成 · 报告已出 · wake805 04:45
+```
+PHASE:        9×200 run3 (ablation_set_200.txt) · night mode 7 arms
+已完成:       9×100 run1 + run2 (含 token 采集) · 报告已出
+当前动作:     wake806 启动 9×200 run3 night mode（7 臂：project key 6 + personal key 1）
+下一步:       监控 run3 进度 · arm7 run2 eval django__django-10999 仍在跑（~1353s/1800s）
+阻塞:         无
+ERROR_COUNT:  0
+```
+
+## 🚀 9×200 run3 启动 · wake806 04:45 · night mode 7 arms
+
+- **ablation_set_200.txt** = 200 cases（100 ⊇ run2 的 ablation_set_100.txt + 100 新增）
+- **复用策略**：run2 的 100 个 prediction 已 copy 到 run3 目录 → runner 自动 SKIP → 只需跑 100 新 case/臂
+- **night mode**（04:39 CST = 下班时段 18:30~09:30）：
+  - project key（02_）ports 9100-9105 = arms 0,1,3,4,5,7（6 臂并行）
+  - personal key（11_）port 9106 = arm2（1 臂）
+  - arm6/arm8 暂未启动（night mode 只跑 7 臂，完成一个再补下一个 pending）
+- **5min 滑动窗口**（04:49 实测）：6/7 臂活跃（arm0:94req, arm1:64, arm3:74, arm4:53, arm5:70, arm7:45）· arm2 刚完成首 case
+- **429**：project key 有间歇 429（3-16/端口）· retry 正常 · personal key 无 429
+- **token 预算**（5h rolling）：project 237.6M/500M=47.5% ✅ · personal 2.4M/100M=2.4% ✅
+- **ETA**：7 臂 × 100 new cases/臂 = 700 cases · 估 ~3.71M tok/case · 下班窗口 162 cases/5h → ~4-5h 跑完
+- **sha256(ablation_set_200)** = 待补
+- **night_mode_switch.sh 已更新**：run2→run3 · ablation_set_100→200 · find_next_pending_arm 修了 Python 缩进
+
+### 每轮唤醒必检
+
+1. **5min 滑动窗口**：各臂 gw_proxy usage log（ts_epoch）成功请求数 → 0=卡死
+2. **token 预算**：personal key 5h rolling < 80%；project key 5h rolling < 80%
+3. **≥4 臂同时 5min=0** → 立即降并发
+4. **项目级 key 429** → 立即 `bash night_mode_switch.sh stop` 回退 personal 1 臂
+5. **ETA = 剩余 / 最近 10min 实际吞吐**；吞吐=0 → ETA=∞
+6. **18:30**：nightmode 自动启动；**09:30**：nightmode 自动停止
+7. **retry 规则**：只有 infra 失败（429/timeout/git-checkout）才 retry；空 patch + rc=0 = 能力问题，不许 retry
+8. **arm 完成后立即启动下一个 pending 臂**（按 pending 数最少优先）
 
 ### 9×100 run2 结果（金标100 × 9臂，全部 n=100，含 token 采集）
 
@@ -38,16 +71,6 @@ WAITING: 0
 5. 重新生成所有 9 臂 eval summary（从 report.json 解析 → `reports/eval_ablate_*_run2_*.json`）
 6. **生成 run2 ablation 报告**（含 token 数据，对齐 2026-12-06 用户令）
 - **系统健康**：load 26/224✅ · mem avail 829G✅ · 无失控 · 无 CPU 爆表
-
-### 每轮唤醒必检
-
-1. **5min 滑动窗口**：各臂 gw_proxy usage log 成功请求数 → 0=卡死（区分「暂停」vs「卡死」）
-2. **token 预算**：personal key 5h rolling < 80%；项目级 key 5h rolling < 80%
-3. **≥4 臂同时 5min=0** → 立即降并发（kill 部分臂重启）
-4. **项目级 key 429** → 立即 `bash night_mode_switch.sh stop` 回退 personal 1 臂
-5. **ETA = 剩余 / 最近 10min 实际吞吐**；吞吐=0 → ETA=∞
-6. **18:30**：nightmode 自动启动；**09:30**：nightmode 自动停止
-7. **retry 规则**：只有 infra 失败（429/timeout/git-checkout）才 retry；空 patch + rc=0 = 能力问题，不许 retry
 
 > 📦 arm8 run1 eval=58%（金标）· run2 eval=49%（含19 infra missing，补跑后重 eval）
 > 📦 9×100 ablation run1 结果：arm4=60% · arm8=58% · arm0/6=52% · arm5=51% · arm7=50% · arm3=48% · arm1/2=46%

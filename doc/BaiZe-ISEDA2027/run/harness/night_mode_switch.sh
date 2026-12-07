@@ -42,7 +42,7 @@ if [ -z "$PROJECT_KEY" ]; then
   exit 1
 fi
 
-ABLATION_IDS_FILE="$VF_DIR/ablation_set_100.txt"
+ABLATION_IDS_FILE="$VF_DIR/ablation_set_200.txt"
 
 # Pending arms sorted by pending count (ascending): 2(15), 1(19), 4(20), 3(23), 7(25), 5(29), 0(31)
 # Night mode: personal key arm = arm2 (port 9106), project key arms = 0,1,3,4,5,7 (ports 9100-9105)
@@ -55,14 +55,14 @@ find_next_pending_arm() {
   local exclude="${1:-}"
   python3 -c "
 import json, os, glob, subprocess
-ablation = set(l.strip() for l in open('$VF_DIR/ablation_set_100.txt') if l.strip())
+ablation = set(l.strip() for l in open('$VF_DIR/ablation_set_200.txt') if l.strip())
 best_arm = -1
 best_pending = 999
 exclude = set('$exclude'.split())
 for arm in range(9):
     if str(arm) in exclude:
         continue
-    pred_dir = f'$VF_DIR/predictions_ablate_{arm}_run2'
+    pred_dir = f'$VF_DIR/predictions_ablate_{arm}_run3'
     done = set()
     if os.path.isdir(pred_dir):
         for pf in glob.glob(f'{pred_dir}/*.json'):
@@ -79,7 +79,7 @@ for arm in range(9):
     if pending == 0:
         continue
     # Check if already running
-    r = subprocess.run(['pgrep', '-f', f'predictions_ablate_{arm}_run2'], capture_output=True)
+    r = subprocess.run(['pgrep', '-f', f'predictions_ablate_{arm}_run3'], capture_output=True)
     if r.stdout.strip():
         continue
     if pending < best_pending:
@@ -93,7 +93,7 @@ if best_arm >= 0:
 # Check if any arm is running on a specific gw_proxy port (via process env)
 is_arm_on_port() {
   local port=$1
-  for pid in $(pgrep -f "predictions_ablate_.*_run2" 2>/dev/null); do
+  for pid in $(pgrep -f "predictions_ablate_.*_run3" 2>/dev/null); do
     p=$(tr '\0' '\n' < /proc/$pid/environ 2>/dev/null | grep "^GW_PROXY_PORT=" | cut -d= -f2)
     if [ "$p" = "$port" ]; then
       return 0
@@ -124,7 +124,7 @@ start_arm() {
   local arm_id=$1 port=$2
   export ABLATION_IDS_FILE
   export GW_PROXY_PORT_OVERRIDE="$port"
-  bash "$HERE/serial_arm_runner.sh" "$arm_id" run2
+  bash "$HERE/serial_arm_runner.sh" "$arm_id" run3
 }
 
 case "${1:-status}" in
@@ -153,7 +153,7 @@ start)
     arm=${PROJECT_ARMS[$i]}
     port=$((9100 + i))
     # Check if this arm is already running (e.g. on personal key 9106)
-    if pgrep -f "predictions_ablate_${arm}_run2" >/dev/null 2>&1; then
+    if pgrep -f "predictions_ablate_${arm}_run3" >/dev/null 2>&1; then
       echo "  arm$arm already running, finding replacement for port $port..."
       NEXT=$(find_next_pending_arm "$ASSIGNED $arm")
       if [ -n "$NEXT" ]; then
@@ -191,7 +191,7 @@ start)
 stop)
   echo "=== Night mode STOP $(date) ==="
   echo "Killing project key arm runners (on ports 9100-9105 only, NOT 9106)..."
-  for pid in $(pgrep -f "predictions_ablate_.*_run2" 2>/dev/null); do
+  for pid in $(pgrep -f "predictions_ablate_.*_run3" 2>/dev/null); do
     p=$(tr '\0' '\n' < /proc/$pid/environ 2>/dev/null | grep "^GW_PROXY_PORT=" | cut -d= -f2)
     if [[ "$p" =~ ^910[0-5]$ ]]; then
       echo "  killing PID=$pid (port=$p)"
@@ -243,7 +243,7 @@ status)
   echo ""
   echo "=== arm runners ==="
   for arm in 0 1 2 3 4 5 6 7 8; do
-    pid=$(pgrep -f "predictions_ablate_${arm}_run2" 2>/dev/null | head -1)
+    pid=$(pgrep -f "predictions_ablate_${arm}_run3" 2>/dev/null | head -1)
     if [ -n "$pid" ]; then
       echo "  arm$arm: RUNNING pid=$pid"
     else
