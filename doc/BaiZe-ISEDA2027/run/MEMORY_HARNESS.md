@@ -2,50 +2,50 @@
 
 WAITING: 0
 
-## 🔴 9×100 run2 · 4 ARMS RUNNING (arm3/4/5/7 on project key) · all active in 5min sliding window · 858/900 done · 42 pending · ETA ~01:30 · wake775 23:14
+## 🔴 9×100 run2 · 4 ARMS RUNNING (arm3/4/5/7 on project key) · all active in 5min sliding window · 860/900 done · 40 pending · ETA ~01:54 · wake776 23:25
 
-### Token 预算（23:14 实测 · 5h rolling window since 18:14 · gw_proxy usage JSONL 求和 top-level total_tokens）
+### Token 预算（23:25 实测 · 5h rolling window since 18:25 · gw_proxy usage JSONL ts_epoch 求和 total_tokens）
 
 | key | 5h 已用 | 预算 | 占比 | 429 |
 |:--|:--|:--|:--|:--|
-| project（02_·ports 9100-9105） | 211.3M | 500M | 42.3% ✅ | 0 429 in 5h ✅ |
-| personal（11_·ports 9106/9108） | 71.2M | 100M | 71.2% ✅ | arm6 已 DONE 后无新用量，随窗口滑出而下降；5 arm DONE 仅 4 arm pending → 无需启 personal arm |
+| project（02_·ports 9100-9105） | 221M | 500M | 44% ✅ | 0 429 in 5h ✅ |
+| personal（11_·ports 9106/9108） | 65M | 100M | 65% ✅ | arm6/8 已 DONE 后无新用量，随窗口滑出而下降；5 arm DONE 仅 4 arm pending → 无需启 personal arm |
 
-### 9×100 run2 进度（23:14 · wake775 · prediction dir file count）
+### 9×100 run2 进度（23:25 · wake776 · prediction dir file count）
 
 | arm | done/100 | pending | 状态 | port | key | last API req | last case done |
 |:--|:--|:--|:--|:--|:--|:--|:--|
 | 0 | 101 | 0 | ✅ DONE | — | — | — | 21:24 |
 | 1 | 101 | 0 | ✅ DONE | — | — | — | 19:03 |
 | 2 | 101 | 0 | ✅ DONE | — | — | — | 17:55 |
-| 3 | 85 | 15 | 🟢 RUNNING | 9101 | project | 23:14:14 | 23:07 (6m ago · astropy-7166) |
-| 4 | 97 | 3 | 🟢 RUNNING | 9100 | project | 23:14:10 | 23:06 (8m ago · sympy-12481) |
-| 5 | 86 | 14 | 🟢 RUNNING | 9104 | project | 23:14:14 | 23:13 (0.4m ago) |
+| 3 | 85 | 15 | 🟢 RUNNING | 9101 | project | 23:24:27 | 23:09 (16m ago · 长案例 astropy-7606, 840s elapsed) |
+| 4 | 97 | 3 | 🟢 RUNNING | 9100 | project | 23:24:40 | 23:08 (17m ago · 长案例 sympy-12489, 889s elapsed) |
+| 5 | 86 | 14 | 🟢 RUNNING | 9104 | project | 23:24:40 | 23:14 (11m ago · sklearn-11310, 512s elapsed) |
 | 6 | 101 | 0 | ✅ DONE | — | — | — | 13:18 |
-| 7 | 85 | 15 | 🟢 RUNNING | 9105 | project | 23:12:37 | 22:51 (23m ago · 长案例 sklearn-10908) |
+| 7 | 87 | 13 | 🟢 RUNNING | 9105 | project | 23:23:48 | 23:22 (3m ago · 刚完成 sklearn-11310, 新启 sklearn-11578) |
 | 8 | 101 | 0 | ✅ DONE | — | — | — | 08:09 |
 
-- **total done=858 / pending=42** · sha256(ablation_set_100)=a88158d2…09c01ec
-- **port→usage_log 映射**：arm3→port9101→arm1.jsonl, arm4→port9100→arm0.jsonl, arm5→port9104→arm5.jsonl, arm7→port9105→arm7.jsonl
-- **5min 滑动窗口**（23:08-23:13 cutoff）：4 臂全部有成功请求（arm3/arm4/arm5 last<15s, arm7 last=23:12:37 ~37s ago）→ 全部活跃 ✅ 无卡死
-- **throughput**：last 30min=11 cases → 22/h；last 60min=18 cases → 18/h
-- **ETA**：42 / 18 = 2.3h → ETA ~01:30（今晚下班窗口内完成 ✅）
-- **CPU/内存自检**：load 24.9/224 ✅ · mem avail 886G ✅ · top harness proc pcpu=15.6%（bun）· 满足 10-30/11-02 硬判据
+- **total done=860 / pending=40** · sha256(ablation_set_100)=a88158d2…09c01ec
+- **port→usage_log 映射**（gw_proxy env 实测）：9100→arm0.jsonl, 9101→arm1.jsonl, 9102→arm3.jsonl(idle), 9103→arm4.jsonl(idle), 9104→arm5.jsonl, 9105→arm7.jsonl; personal: 9106→arm6.jsonl(idle), 9108→arm8.jsonl(idle)
+- **5min 滑动窗口**（ts_epoch filter, cutoff 23:20）：arm0=85req/2M tok, arm1=71req/<1M tok, arm5=141req/1M tok, arm7=80req/2M tok → 全部活跃 ✅ 无卡死
+- **throughput**：last 30min=8 cases → 16/h
+- **ETA**：40 / 16 = 2.5h → ETA ~01:54（今晚下班窗口内完成 ✅）
+- **CPU/内存自检**：load 23.65/224 ✅ · mem avail 844G ✅ · top harness proc pcpu=0.5% · 满足 10-30/11-02 硬判据
 - **retry 规则**：仅 infra 失败（rc≠0/429/timeout/git-checkout）retry；空 patch + rc=0 = 能力，不 retry
-- **personal key**：gw_proxy 仍在 ports 9106/9108（pid 2773387/2776464 空闲）；5 arm DONE，仅 4 arm pending → 无需启 personal 臂（用户 7 臂目标针对全量 900 阶段；末段仅 4 臂有 pending 是正确的）
-- **注意**：arm7 最近 23min 无新 case 完成，但 5min API 请求活跃(last 23:12:37) → 正在跑长案例(sklearn-10908)，非卡死
+- **personal key**：gw_proxy 仍在 ports 9106/9108（pid 2773387/2776464 空闲）；5 arm DONE，仅 4 arm pending → 无需启 personal 臂
+- **arm7 进展**：sklearn-10908(长案例)已完成 → sklearn-11310已完成 → 现跑 sklearn-11578(刚启动 10s)
 
-### wake775 本轮动作（23:14）· 5min 滑动窗口 + token 预算 + ETA + CPU 自检
+### wake776 本轮动作（23:25）· 5min 滑动窗口 + token 预算 + ETA + CPU 自检
 
-1. 4 arms running：arm3(port9101 pid 3495656→run_single 698087) / arm4(port9100 pid 3495629→run_single 632861) / arm5(port9104 pid 3506820→run_single 1077952) / arm7(port9105 pid 3508495→run_single 3649700)
-2. 5min 滑动窗口（usage log tail，cutoff 23:08）：4 臂全部有 ≤15s/37s 内的成功请求 → 全部活跃 ✅ 无卡死
-3. token 预算：project 211.3M/500M=42.3% ✅ · personal 71.2M/100M（aging out，arm6 DONE 无新用量）✅
-4. throughput：last 60min=18 → 18/h；last 30min=11 → 22/h → ETA 42/18=2.3h ~01:30
-5. 429 检查：5h window（18:14-23:14）6 个 project 端口 0 zero-token 记录 → 0 429 ✅
-6. CPU 自检：load 24.9/224、mem avail 886G、top harness pcpu=15.6% → 满足硬判据
-7. arm7(85/100) 最近 23min 无新完成，但 API 活跃(23:12:37) → 长案例 sklearn-10908，非卡死
+1. 4 arms running：arm3(port9101→run_single 698084, astropy-7606, 840s) / arm4(port9100→run_single 632728, sympy-12489, 889s) / arm5(port9104→run_single 1077889, sklearn-11310, 512s) / arm7(port9105→run_single 1682925, sklearn-11578, 10s)
+2. 5min 滑动窗口（ts_epoch filter, cutoff 23:20）：4 臂全部有 71-141 成功请求 → 全部活跃 ✅ 无卡死
+3. token 预算（ts_epoch filter, 5h since 18:25）：project 221M/500M=44% ✅ · personal 65M/100M=65%（aging out, idle）✅
+4. throughput：last 30min=8 → 16/h → ETA 40/16=2.5h ~01:54
+5. 429 检查：5h window 0 429 across all 4 active arms ✅
+6. CPU 自检：load 23.65/224、mem avail 844G、top harness pcpu=0.5% → 满足硬判据
+7. arm7(87/100) 完成了 sklearn-10908+11310 两个长案例，新启 sklearn-11578 → 进展正常
 
-**下一步**：① 4 臂继续跑 42 pending；② 每轮唤醒查 5min 滑动窗口 + token 预算；③ arm4(3 pending) 最快完成 → 完成后 eval；④ 全部完成 → eval → 出 run2 报告（含 token 使用量，对齐 12-06 用户令「采 token」）
+**下一步**：① 4 臂继续跑 40 pending；② 每轮唤醒查 5min 滑动窗口 + token 预算；③ arm4(3 pending) 最快完成 → 完成后 eval；④ 全部完成 → eval → 出 run2 报告（含 token 使用量，对齐 12-06 用户令「采 token」）
 
 ### 每轮唤醒必检
 
