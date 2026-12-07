@@ -2,51 +2,51 @@
 
 WAITING: 0
 
-## 🔴 9×100 run2 · 3 ARMS RUNNING (arm3/5/7 on project key) · 878/900 done · 22 pending · ETA ~25min · wake785 00:47
+## 🔴 9×100 run2 · 3 ARMS RUNNING (arm3/5/7 on project key) · 881/900 done · 19 pending · ETA ~1.1h · wake786 00:55
 
-### Token 预算（00:47 实测 · 5h rolling window · gw_proxy usage JSONL ts_epoch 求和 total_tokens）
+### Token 预算（00:55 实测 · 5h rolling window · gw_proxy usage JSONL ts_epoch 求和 total_tokens）
 
 | key | ports | 5h 已用 | 预算 | 占比 | 429 |
 |:--|:--|:--|:--|:--|:--|
-| project（02_·） | 9100-9105 | 264.6M | 500M | 52.9% ✅ | 0 in 5min ✅ |
+| project（02_·） | 9100-9105 | 264.8M | 500M | 53.0% ✅ | 0 in 5min ✅ |
 | personal（11_·） | 9106-9108 | 49.2M | 100M | 49.2% ✅ | arms DONE，无新用量 |
 
-### 9×100 run2 进度（00:47 · wake785 · predictions_ablate_N_run2/*.json file count）
+### 9×100 run2 进度（00:55 · wake786 · predictions_ablate_N_run2/*.json file count）
 
 | arm | done/100 | pending | 状态 | port | usage log | 5min reqs | last API req |
 |:--|:--|:--|:--|:--|:--|:--|:--|
-| 0 | 101 | 0 | ✅ DONE | — | — | — | — |
-| 1 | 101 | 0 | ✅ DONE | — | — | — | — |
-| 2 | 101 | 0 | ✅ DONE | — | — | — | — |
-| 3 | 89 | 11 | 🟢 RUNNING | 9101 | arm1.jsonl | 123 ✅ | 00:47:30 ✅ |
-| 4 | 101 | 0 | ✅ DONE | — | — | — | — |
-| 5 | 94 | 6 | 🟢 RUNNING | 9104 | arm5.jsonl | 45 ✅ | 00:47:33 ✅ |
-| 6 | 101 | 0 | ✅ DONE | — | — | — | — |
-| 7 | 95 | 5 | 🟢 RUNNING | 9105 | arm7.jsonl | 30 ✅ | 00:46:43 ✅ |
+| 0 | 100 | 0 | ✅ DONE | — | — | — | — |
+| 1 | 100 | 0 | ✅ DONE | — | — | — | — |
+| 2 | 100 | 0 | ✅ DONE | — | — | — | — |
+| 3 | 89 | 11 | 🟢 RUNNING | 9101 | arm1.jsonl | 137 ✅ | 00:54:15 ✅ |
+| 4 | 100 | 0 | ✅ DONE | — | — | — | — |
+| 5 | 95 | 5 | 🟢 RUNNING | 9104 | arm5.jsonl | 175 ✅ | 00:54:16 ✅ |
+| 6 | 100 | 0 | ✅ DONE | — | — | — | — |
+| 7 | 96 | 4 | 🟢 RUNNING | 9105 | arm7.jsonl | 121 ✅ | 00:54:08 ✅ |
 | 8 | 101 | 0 | ✅ DONE | — | — | — | — |
 
-- **total done=878 / pending=22**（6 arms DONE, 3 running）· sha256(ablation_set_100)=a88158d2…09c01ec
-- **5min 滑动窗口**（cutoff 00:42）：arm3=123 ✅, arm5=45 ✅, arm7=30 ✅ — 全部活跃，0 卡死
-- **throughput**：wake784(00:35)→wake785(00:47) = 12min 完成 ~7 cases → ~35 cases/h（3 arms）
-- **ETA**：22 / 35 ≈ 0.63h → ~01:25
-- **CPU/内存自检**：load 24.38/224 ✅ · mem avail 841G ✅ · top harness proc pcpu=7.7%(bun arm5) / 5.8%(bun arm3) / 5.7%(bun arm7) · 无 >8000% 进程 · 满足 10-30/11-02 硬判据
+- **total done=881 / pending=19**（6 arms DONE, 3 running）· sha256(ablation_set_100)=a88158d2…09c01ec
+- **5min 滑动窗口**（cutoff 00:50）：arm3=137 ✅, arm5=175 ✅, arm7=121 ✅ — 全部活跃，0 卡死，0 429
+- **throughput**：wake785(00:47)→wake786(00:55) = 8min 完成 ~3 cases → ~18 cases/h（3 arms，sympy/sphinx 大 case 拖慢）
+- **ETA**：19 / 18 ≈ 1.1h → ~02:00
+- **CPU/内存自检**：load 25.65/224 ✅ · mem avail 880G ✅ · 无 >8000% 进程 · 满足 10-30/11-02 硬判据
 - **retry 规则**：仅 infra 失败（rc≠0/429/timeout/git-checkout）retry；空 patch + rc=0 = 能力，不 retry
 - **night mode**：18:30~09:30 下班时段，3 arms on project key（arm3→port9101, arm5→port9104, arm7→port9105）；6 arms DONE
 - **port→key 映射**（实测 /proc/PID/environ）：9100-9105=project key(02_) · 9106-9108=personal key(11_)
 - **port→usage log 映射**：9100→arm0.jsonl, 9101→arm1.jsonl, 9102→arm3.jsonl, 9103→arm4.jsonl, 9104→arm5.jsonl, 9105→arm7.jsonl, 9106→arm6.jsonl, 9107→arm7.jsonl(shared!), 9108→arm8.jsonl
-- **当前各臂正在跑的 case**：arm3=sphinx-10435(bun 2677441) · arm5=sympy-11618(bun 2933243) · arm7=sympy-12419(bun 1555987)
+- **当前各臂正在跑的 case**：arm3=sphinx-10435(bun 2677441, 18min) · arm5=sympy-12419(bun 3645127, 3min) · arm7=sympy-12481(bun 3708485, 2min)
 
-### wake785 本轮动作（00:47）· 5min 滑动窗口 + token 预算 + ETA + CPU 自检
+### wake786 本轮动作（00:55）· 5min 滑动窗口 + token 预算 + ETA + CPU 自检
 
-1. 3 arms running：arm3(port9101→bun 2677441) / arm5(port9104→bun 2933243) / arm7(port9105→bun 1555987)
-2. 5min 滑动窗口（cutoff 00:42）：arm3=123 ✅, arm5=45 ✅, arm7=30 ✅ — 全部活跃，0 卡死，0 429
-3. token 预算（5h rolling）：project 264.6M/500M=52.9% ✅ · personal 49.2M/100M=49.2% ✅
-4. throughput：12min ~7 cases ≈ 35 cases/h（3 arms active）
-5. ETA：22/35 ≈ 0.63h → ~01:25
-6. CPU 自检：load 24.38/224、mem avail 841G、无 >8000% 进程 → 满足硬判据
+1. 3 arms running：arm3(port9101→bun 2677441) / arm5(port9104→bun 3645127) / arm7(port9105→bun 3708485)
+2. 5min 滑动窗口（cutoff 00:50）：arm3=137 ✅, arm5=175 ✅, arm7=121 ✅ — 全部活跃，0 卡死，0 429
+3. token 预算（5h rolling）：project 264.8M/500M=53.0% ✅ · personal 49.2M/100M=49.2% ✅
+4. throughput：8min ~3 cases ≈ 18 cases/h（3 arms active，sympy/sphinx 大 case 拖慢）
+5. ETA：19/18 ≈ 1.1h → ~02:00
+6. CPU 自检：load 25.65/224、mem avail 880G、无 >8000% 进程 → 满足硬判据
 7. port→key 映射实测确认：9100-9105=project(02_), 9106-9108=personal(11_)
 
-**下一步**：① 3 臂继续跑 22 pending；② 每轮唤醒查 5min 滑动窗口 + token 预算；③ 全部完成 → eval → 出 run2 报告（含 token 使用量，对齐 12-06 用户令「采 token」）
+**下一步**：① 3 臂继续跑 19 pending；② 每轮唤醒查 5min 滑动窗口 + token 预算；③ 全部完成 → eval → 出 run2 报告（含 token 使用量，对齐 12-06 用户令「采 token」）
 
 ### 每轮唤醒必检
 
