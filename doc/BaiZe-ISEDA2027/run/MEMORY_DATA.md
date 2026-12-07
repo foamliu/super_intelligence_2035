@@ -2,7 +2,7 @@
 
 WAITING: 1
 
-> ## 🔧 D2 分词进度（2026-12-07 09:42）· prolong 分词中·wholebooks 已完成·5/6 DONE
+> ## 🔧 D2 分词进度（2026-12-07 09:54）· prolong 分词中(.29, rate~63MB/min, ETA~31h)·5/6 DONE
 >
 > **D2 长文档分词状态**：
 > | 源 | tokens | 状态 |
@@ -11,12 +11,12 @@ WAITING: 1
 > | nextlong | 4.32B | ✅ DONE |
 > | mixcontext | 9.19B | ✅ DONE |
 > | synth_retrieval | 636.2M | ✅ DONE |
-> | wholebooks | 18.44B | ✅ DONE（本轮补 .done 标记） |
-> | **prolong** | ~27B (est) | ⏳ 分词中（.29 PID 1594282, ETA ~13-16h） |
+> | wholebooks | 18.44B | ✅ DONE（.bin/.idx/.json/.done 齐备） |
+> | **prolong** | ~29.3B (est, 117GB .bin) | ⏳ 分词中（.29 PID 1594282, 1.5GB→117GB, rate~63MB/min, ETA~31h → ~17:00 Dec 8） |
 >
-> **本轮动作**：wholebooks 已完成（.bin/.idx/.json 齐备，补 .done）；prolong 删除 partial .bin 后在 .29 重新分词；D2 blend TSV 已更新 token 数 + epoch；DECAY_D1D2_PLAN.md §4.4 已更新。
-> **阻塞**：prolong 分词完成前 gen_blend --verify 无法 PASS（.idx 缺失）。下次唤醒检查 .idx/.json 是否产出 → 补 .done → gen_blend --verify → MEMORY 收尾。
-> **pretrain 影响**：step time 7.54-7.74s（<8.0s 阈值），无影响。
+> **本轮动作**：确认 prolong 在 .29 运行中（PID 1594282 alive, 15min elapsed, 98% CPU, .bin 1.5GB growing）；wholebooks 全文件齐备（.bin 73.7GB/.idx/.json/.done）；D2 blend TSV (blend_d2_template.tsv) 11 源 prop=1.000 正确；gen_blend --verify FAIL（prolong .idx 缺失，预期）；D1 保留源 4/4 + en_v1_4 16 shard 全有 .bin/.idx；DECAY_D1D2_PLAN.md §4.4 已更新（ETA + token 量）；pretrain step time 7.59-7.85s avg（<8.0s 阈值，无影响）。
+> **阻塞**：prolong 分词完成前 gen_blend --verify 无法 PASS（.idx 缺失）。下次唤醒检查 prolong .idx/.json 是否产出 → 补 .done → gen_blend --verify PASS → MEMORY 收尾「D2 6/6 DONE + 总 token 量」。
+> **pretrain 影响**：step time 7.59-7.85s（<8.0s 阈值），无影响。
 
 > ## 🔧 修复方案就绪（2026-12-07 09:28）· CLAMP shim v2 可实现 0% 重叠 · 待用户批准部署
 >
@@ -134,11 +134,11 @@ WAITING: 1
 > **夜间令: canary 200 已通过✅·READY 已写✅·用户08:30已到岗·训练运行中(iter 405540)·内存持续增长⚠️(.12 Anon=969GB SwapFree=380MB / .29 Anon=961GB SwapFree=2.8GB)·待用户决定corrected JSON部署**
 
 ```
-PHASE:        🔧 CLAMP shim v2 修复方案就绪（0% 重叠）·训练运行中 iter 405910 ·待用户批准部署
-已完成:       夜间令6项 · canary200 · canary证据r1 · 新源排除方案 · iter更正 · 夜间摘要 · OOM根因分析 · 运行时重叠实测(3.56%) · 权重再分配分析 · CLAMP shim v2 编写
-当前动作:     09:28 CLAMP shim v2 就绪（data/blendswitch/blend_hot_switch_bridge_compat_clamp.py）·域级容量验证通过·权重再分配单独不够(1.75%残留)·CLAMP可到0%
-下一步:       待用户决定：①继续训练(3.56%重叠) ②停训→部署CLAMP shim v2→重启(0%重叠) ③内存OOM风险(.12 SwapFree=390MB偏低)
-阻塞:         无(只读监控+方案准备完成，等用户决策)
+PHASE:        🔧 D2 prolong 分词中（.29 PID 1594282, ETA~31h）· 5/6 D2 DONE · gen_blend --verify 待 prolong .idx
+已完成:       D2 5/6 源分词(longalign/nextlong/mixcontext/synth_retrieval/wholebooks) · D2 blend TSV(11源/prop=1.000) · DECAY_D1D2_PLAN §4.4 更新 · D1保留源4/4齐备
+当前动作:     09:54 巡检 prolong 分词进度（PID alive, .bin 1.5GB→117GB, rate~63MB/min, ETA~31h）+ gen_blend --verify FAIL(prolong .idx 缺失, 预期)
+下一步:       prolong 完成后 → 补 .done → gen_blend --verify PASS → MEMORY 收尾「D2 6/6 DONE + 总 token 量」
+阻塞:         prolong 异步分词中（ETA~31h → ~17:00 Dec 8），无外部阻塞
 ERROR_COUNT:  0
 ```
 >

@@ -256,20 +256,21 @@ WSD Schedule:
 
 ### 4.4 D2 数据源清单
 
-#### D2 分词状态（2026-12-07 更新）
+#### D2 分词状态（2026-12-07 09:54 更新）
 
 | 分词源 | parquet 输入 | 分词输出 (.bin) | tokens | 状态 |
 |:--|:--|:--|:--|:--|
-| prolong | 64GB (58275 docs) | ~109GB (est) | ~27B (est) | ⏳ 分词中(.29 PID 1594282) |
-| wholebooks | 43GB (201994 docs) | 73GB | 18.44B | ✅ DONE |
-| nextlong | 22GB (20500 docs) | 17GB | 4.32B | ✅ DONE |
-| mixcontext | 35GB (72000 docs) | 35GB | 9.19B | ✅ DONE |
-| synth_retrieval | — | 2.5GB | 636.2M | ✅ DONE |
+| prolong | 68.3GB (58275 docs) | 1.5GB→~117GB (est, rate ~63MB/min) | ~29.3B (est) | ⏳ 分词中(.29 PID 1594282, ETA ~31h → ~17:00 Dec 8) |
+| wholebooks | 43GB (201994 docs) | 68.7GiB | 18.44B | ✅ DONE |
+| nextlong | 22GB (20500 docs) | 16.1GiB | 4.32B | ✅ DONE |
+| mixcontext | 35GB (72000 docs) | 34.3GiB | 9.19B | ✅ DONE |
+| synth_retrieval | — | 2.37GiB | 636.2M | ✅ DONE |
 | longalign | 768MB (9888 docs) | 587MB | 153.7M | ✅ DONE |
-| **D2 长文档合计** | | | **~32.3B + prolong** | **5/6 DONE** |
+| **D2 长文档合计** | | | **32.74B + prolong(~29.3B est) ≈ 62B** | **5/6 DONE** |
 
 > D2 blend TSV: `code/baize-llm/configs/blend_d2_template.tsv`（11 源 / prop=1.000）
-> gen_blend --verify 待 prolong .idx 产出后 PASS
+> gen_blend --verify: FAIL（prolong .idx 缺失，待分词完成后 PASS）
+> pretrain step time: 7.59-7.85s avg（<8.0s 阈值，分词不影响训练）
 
 #### 长文档来源
 
