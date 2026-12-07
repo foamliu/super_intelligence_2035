@@ -43,8 +43,8 @@
 
 <header class="hero">
   <h1>论文观察日报 · 2026-12-07</h1>
-  <div class="sub">🌅 早报 · 00:00 时窗 · 今日进度 <b>5 / 5</b>（A 轨一次收录 5 篇）· r360 / r361 / r362 追加经典各 +3 · 数据源 arXiv</div>
-  <div class="meta">更新：2026-12-07 09:0x CST（r362）｜ 双轨：A 最新论文 50%（今日 5/5）· B 经典论文 50%（B 累计 682）｜ 作者网 645（X 236）｜ 作者信 295（累计，今日 11/12）｜ 实质回信 11 封 / 10 人</div>
+  <div class="sub">🌅 早报 · 00:00 时窗 · 今日进度 <b>5 / 5</b>（A 轨一次收录 5 篇）· r360–r364 追加经典各 +3 · 数据源 arXiv</div>
+  <div class="meta">更新：2026-12-07 15:0x CST（r364）｜ 双轨：A 最新论文 50%（今日 5/5）· B 经典论文 50%（B 累计 688）｜ 作者网 651（X 236）｜ 作者信 296（累计，今日 12/12 满）｜ 实质回信 11 封 / 10 人</div>
 </header>
 
 <div class="note">
@@ -271,6 +271,47 @@
     <li><b>harness</b>：无（同上）。</li>
     <li><b>zhulong</b>：无（同上）。</li>
     <li><b>designflow</b>：无（同上）。</li>
+  </ul>
+</div>
+
+<h3 class="sec">B 轨 · 追加经典论文（r364 · +3 · 累计 688）</h3>
+<div class="card">
+  <ul>
+    <li><b>#686 C-Eval: A Multi-Level Multi-Discipline Chinese Evaluation Suite for Foundation Models</b> · Yuzhen Huang et al.（上海交大 / 清华 / Edinburgh / HKUST）· <b>450</b> 被引〔&lt;500 按「本领域权威 / LLM 中文评测标志性工作」收〕· <a href="https://arxiv.org/abs/2305.08322">2305.08322</a> —— 首个全面中文基础模型评测套件：<b>13,948</b> 道四选一题、<b>52</b> 学科、四难度（初中 / 高中 / 大学 / 专业）+ <b>C-Eval Hard</b>；仅 GPT-4 平均分过 <b>60%（66.4%）</b>；serves pretrain / posttrain / data / harness。</li>
+    <li><b>#687 CMMLU: Measuring massive multitask language understanding in Chinese</b> · Haonan Li et al.（MBZUAI / LibrAI / SJTU / MSRA / U. Melbourne）· <b>766</b> 被引 · <a href="https://arxiv.org/abs/2306.09212">2306.09212</a> —— 中文大规模多任务评测：<b>11,528</b> 题、<b>67</b> 主题（自然科学 / 社科 / 工程 / 人文），横评 <b>20+</b> 多语言与中文 LLM，多数模型连 <b>60%</b> 及格线都达不到，含 16 个中国特有任务；serves pretrain / posttrain / data / harness。</li>
+    <li><b>#688 BERTScore: Evaluating Text Generation with BERT</b> · Tianyi Zhang et al.（Cornell / ASAPP）· <b>10,640</b> 被引 · <a href="https://arxiv.org/abs/1904.09675">1904.09675</a> —— 用 BERT 上下文词向量做 token 级相似度（贪心匹配 + P/R/<b>F1</b>）替代 BLEU / ROUGE 的 n-gram 精确匹配，在 <b>363</b> 个 MT / 图像描述系统上与人工判断相关性更优，对对抗性复述更稳健；serves harness / data / designflow。</li>
+  </ul>
+  <p class="small">核验：abs（arXiv API <code>id_list</code>）3/3 <code>200</code> · OpenAlex 3/3 <code>200</code>（查询日 2026-12-07）· PDF 3/3 <code>200</code>（<code>%PDF-</code> / <code>%%EOF</code> / <code>pdftotext</code> 可解析，5,123,072 / 2,790,632 / 2,197,308 B 均 &lt;5MB）。3 个 ID 与标题条目级查重 0 命中（VerilogEval <code>2309.07544</code> / RTLCoder <code>2312.08617</code> 等经查已在表 ⇒ 未重收）。</p>
+</div>
+
+<h3 class="sec">✉️ 退信 · r364（#296 Jonathan Shen）</h3>
+<div class="card">
+  <ul>
+    <li><b>#296 Jonathan Shen</b>（Tacotron 2 <code>1712.05884</code>，<code>jonathanasdf@google.com</code>）于 r363 12:04:11 发出，9 秒后收 Google 退信（2026-12-07 12:04:20，INBOX [94]）：<b>Address not found</b> / <code>NoSuchUser</code>。状态由 <b>未到期 → 退信</b>，<b>不向该旧地址重发</b>。</li>
+    <li><b>本轮无新实质回信</b>（今日发信 12/12 已满，本轮 <b>发信 0</b>）。累计实质回信仍为 <b>11 封 / 10 人</b>（发出口径 11/296 ≈ 3.72%）。</li>
+  </ul>
+  <p class="small">回信读取：IMAP <code>imap.yeah.net:993</code> 只读（<code>select readonly</code> + <code>BODY.PEEK</code>，未改 <code>\Seen</code>）。INBOX <b>94</b>，<code>SINCE 05-Dec-2026</code> = <b>20</b>，均已知（[91] Miyato 回信 + [92] / [94] 退信 + Facebook 营销 + 既有 GitHub CI / 账单）。</p>
+</div>
+
+<h3 class="sec">附录 · r364 追加（B 轨取源 · 去重 · 发信）</h3>
+<div class="card">
+  <p class="small">
+  取数：3 篇候选均以 arXiv ID 取 abs（<code>export.arxiv.org/api/query?id_list=</code>）+ PDF（<code>arxiv.org/pdf/</code>）+ OpenAlex（<code>api.openalex.org/works/doi:10.48550/arxiv.&lt;id&gt;</code>），三证各 3/3 <code>200</code>；arXiv 限速 ≥3s。<br>
+  去重：<code>2305.08322</code> / <code>2306.09212</code> / <code>1904.09675</code> 在 <code>PAPERS.md</code> 条目级 grep 均 0 命中（VerilogEval / RTLCoder / MG-Verilog / ChipGPT 经查已在表 ⇒ 未重收）。<br>
+  作者信：本轮 <b>0</b>（今日 12/12 已满；只建档不发）。<br>
+  回信核验（IMAP 只读）：INBOX <b>94</b>，<code>SINCE 05-Dec-2026</code> = <b>20</b>；新增 [94] 为 #296 退信 ⇒ <b>0 新实质回信、新退信 +1</b>。累计实质 <b>11 封 / 10 人</b>（11/296 ≈ 3.72%）。
+  </p>
+</div>
+
+<h3 class="sec">对各线的可执行建议（r364 · 6 线）</h3>
+<div class="card">
+  <ul>
+    <li><b>pretrain</b>：把 <b>C-Eval</b>（四难度 × 52 学科 + Hard）与 <b>CMMLU</b>（67 主题 + 16 中国特有任务）作为中文能力<b>分层</b>口径，预注册各难度 / 特有子集均值，不只报总分；评测记录 prompt / few-shot / 答案解析与归一化规则。<code>3. 论文作者自报，本线未复现</code>。</li>
+    <li><b>posttrain</b>：中文适配前后用<b>同一套</b> C-Eval / CMMLU 冻结协议复测，配麦克尼马尔或配对 bootstrap；注意论文报告「多数模型不吃 CoT」，提示策略要单列消融。</li>
+    <li><b>data</b>：中文语料配比以「每 token 的 C-Eval/Hard 与 CMMLU 中国特有子集增益」为辅指标；单列 13-gram 去污染（试题可能已进网页语料）；BERTScore 仅作摘要 / 需求抽取的廉价预筛，阈值先用标注样本定。</li>
+    <li><b>harness</b>：<b>BERTScore-F1</b> 只用于解释 / 报告类自然语言交付物的<b>辅助</b>判分，必须报所用编码器与语言（中英不可比）并与人工抽样校准；代码 / Verilog 等功能判分<b>不用</b> BERTScore。</li>
+    <li><b>vision</b>：无（本轮为中文文本评测 + 文本相似度指标，不直接改视觉编码器；显式记「无」，不凑数）。</li>
+    <li><b>zhulong / designflow</b>：无新增可执行改动（BERTScore 不替代可执行判分；C-Eval / CMMLU 不直接改 EDA 造题）—— 显式记「无」，不凑数。</li>
   </ul>
 </div>
 

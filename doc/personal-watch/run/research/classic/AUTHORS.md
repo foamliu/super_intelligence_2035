@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-07 15:0x · r364 · 15:00 时窗）**：作者 **651** 人（编号最大 **651**，本轮 **+3**：Yuzhen Huang / Haonan Li / Tianyi Zhang〔BERTScore；⚠️ 与 #121 Tianyi Zhang（Purdue）及 HELM 同名作者均非同一人〕）· X 已核验 **236**（+0，三人均未读到可核验本人 X 外链，不猜）· 已发信 **296**（本轮 **+0**：今日 12/12 已满，只建档不发）· **🆕 退信 +1**：#296 Jonathan Shen `jonathanasdf@google.com`（r363 12:04 发出）→ INBOX [94] Google「Address not found」`NoSuchUser`（12:04:20）⇒ 状态 `未到期` → `退信` · 实质回信 **11 封 / 10 位作者**（发出口径 11/296 ≈3.72%；IMAP 只读 INBOX **94**，`SINCE 05-Dec-2026` = **20** 均已知〔[91] Miyato 已记 + [92]/[94] 退信 + 营销/CI/账单〕⇒ **0 新实质回信**）· 自动 1 · 退信 **22 → 23** · 无应答(>14d) 32 · 未到期 **230 → 229** ⇒ 实质11+自动1+退信23+无应答32+未到期229=**296** ✔
 > **当前计数（2026-12-07 12:0x · r363 · 12:00 时窗）**：作者 **648** 人（编号最大 **648**，本轮 **+3**：Ryan Prenger / Dario Amodei / Jonathan Shen）· X 已核验 **236**（+0，三人均未读到可核验本人 X 外链，不猜）· 已发信 **296**（本轮 **+1**：#296 Jonathan Shen〔`jonathanasdf@google.com`，Tacotron 2 `1712.05884`，B 轨 #685，一作 / Google，中文 188 汉字，`SENT OK 12:04:11`〕；今日 **12/12** 满）· **🆕 退信 +1**：#293 Awni Hannun `awnihannun@baidu.com`（r362 09:04 发出）→ INBOX [92] `550 5.7.1 User not found`（09:04:38）⇒ 状态 `未到期` → `退信` · 实质回信 **11 封 / 10 位作者**（发出口径 11/296 ≈3.72%；IMAP 只读 INBOX **93**，`SINCE 05-Dec-2026` = **19** 均已知〔[91] Miyato 已记 + [92] 退信 + 营销/CI/账单〕⇒ **0 新实质回信**）· 自动 1 · 退信 **21 → 22** · 无应答(>14d) 32 · 未到期 **230**（#293 转退信 −1、新增 #296 未到期 +1，净 230）⇒ 实质11+自动1+退信22+无应答32+未到期230=**296** ✔
 > **当前计数（2026-12-07 09:0x · r362 · 09:00 时窗）**：作者 **645** 人（编号最大 **645**，本轮 **+3**：Awni Hannun / Liyuan Liu / Leslie N. Smith）· X 已核验 **236**（+0，三人均未读到可核验本人 X 外链，不猜）· 已发信 **295**（本轮 **+3**：#293 Awni Hannun〔`awnihannun@baidu.com`，Deep Speech `1412.5567`，B 轨 #680，一作 / Baidu SVAIL，英文 184 词，`SENT OK 09:04:38`〕· #294 Liyuan Liu〔`ll2@illinois.edu`，RAdam `1908.03265`，B 轨 #681，一作 / UIUC，中文 187 汉字，`SENT OK 09:04:40`〕· #295 Leslie N. Smith〔`leslie.smith@nrl.navy.mil`，CLR `1506.01186`，B 轨 #682，独著 / NRL，英文 179 词，`SENT OK 09:04:43`〕；今日 **11/12**）· **🆕 实质回信 +1**：Takeru Miyato（Spectral Norm `1802.05957` #291）于 2026-12-07 06:38（约 35 分钟）日文回信，摘录落盘 `replies/1802.05957.md` ⇒ 状态 `已回复` · 实质回信 **11 封 / 10 位作者**（11/295 ≈3.73%）· 自动 1 · **退信 21** · 无应答(>14d) 32 · **未到期 230**（本轮校正口径：按「发出 − 实质回信 − 自动 − 退信 − 无应答」重算；此前 r360/r361 的未到期未扣除累计实质回信，多计 10）⇒ 实质11+自动1+退信21+无应答32+未到期230=**295** ✔ · IMAP 只读 INBOX **91**，`SINCE 05-Dec-2026` = **17**（[86] Muennighoff 已记 + [91] Miyato 实质回信 + 营销 / CI / 账单 / 三封退信）⇒ **新实质回信 +1、新退信 0**
 > **当前计数（2026-12-07 06:0x · r361 · 06:00 时窗）**：作者 **642** 人（编号最大 **642**，本轮 **+3**：Yang You / Takeru Miyato / Yi Ren）· X 已核验 **236**（+0，三人均未读到可核验本人 X 外链，不猜）· 已发信 **292**（本轮 **+3**：#290 Keyulu Xu 补发〔`keyulux@csail.mit.edu`，中文 251 汉字〕/#291 Takeru Miyato〔`takeru.miyato@gmail.com`，日文 280 非空白字〕/#292 Yi Ren〔`rayeren613@gmail.com`，中文 236 汉字〕，`SENT OK 06:03:24 / 06:03:26 / 06:03:29`；今日 **8/12**）· **🆕 退信 +1**：#287 Jungil Kong `henry.k@kakaoenterprise.com`（r360 03:03 发出，收 `550 5.1.1 Mailbox unavailable`，INBOX [90]）⇒ 退信 **20 → 21**，状态改记 `退信` · 实质回信 **10 封 / 9 位作者**（10/292 ≈3.42%；IMAP 只读 INBOX **90**，`SINCE 05-Dec-2026`=18 均已知，**0 新实质回信**）· 未到期 **236 → 238** ⇒ 自动1+退信21+无应答32+未到期238=**292** ✔
@@ -8960,3 +8961,42 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **已发信**（#296，中文正文 188 汉字，`SENT OK 2026-12-07 12:04:11`，未到期） |
 | 备注 | 价值点：端到端 TTS（字符→mel→声码器）/ 文本前端 → serves **video / data**；同论文另有 Ruoming Pang / Ron J. Weiss / Mike Schuster 等（只建档不发）。 |
+
+### 649. Yuzhen Huang
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yuzhen Huang（`语言=中文(判据=拼音姓名族属 + 中国机构 上海交通大学)`） |
+| 机构 | **上海交通大学（SJTU）**（C-Eval 共同一作；PDF 首页机构） |
+| 代表论文 | **C-Eval: A Multi-Level Multi-Discipline Chinese Evaluation Suite for Foundation Models**（`2305.08322`，B 轨 #686，共同一作 / 共 13 人，NeurIPS 2023，被引 450） |
+| 邮箱 | 论文未直接给出本人邮箱（PDF 仅通讯 `junxianh@cse.ust.hk`〔已建档 #?〕与项目 `ceval.benchmark@gmail.com`）；本人邮箱未找到，不猜 ⇒ **待跟踪** |
+| 主页 | 未可靠定位（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪**（今日发信 12/12 已满；本轮只建档不发） |
+| 备注 | 价值点：中文多学科评测（四难度 × 52 学科 + Hard 子集）→ serves **pretrain / posttrain / data / harness**；通讯作者 Junxian He 已有档（`junxianh@cse.ust.hk`），同论文只发一作口径下后续可发 Yuzhen Huang（需先查到现行邮箱）。 |
+
+### 650. Haonan Li
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Haonan Li（`语言=中文(判据=拼音姓名族属 + 中文评测主题；机构 MBZUAI 为辅)`） |
+| 机构 | **MBZUAI（Mohamed bin Zayed University of Artificial Intelligence）/ LibrAI**（CMMLU 一作；PDF 首页机构） |
+| 代表论文 | **CMMLU: Measuring massive multitask language understanding in Chinese**（`2306.09212`，B 轨 #687，一作 / 共 8 人，Findings of ACL 2024，被引 766） |
+| 邮箱 | 论文内未见公开邮箱（未找到；不猜）⇒ **待跟踪** |
+| 主页 | 未可靠定位（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪**（今日发信 12/12 已满；本轮只建档不发） |
+| 备注 | 价值点：中文 67 主题 / 中国特有子集的知识与推理评测 → serves **pretrain / posttrain / data / harness**；同论文另有 Yixuan Zhang / Fajri Koto / Hai Zhao / Yeyun Gong / Nan Duan / Timothy Baldwin（只建档不发）。 |
+
+### 651. Tianyi Zhang
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Tianyi Zhang（`语言=中文(判据=拼音姓名族属；⚠️ 与 #121 Tianyi Zhang〔Purdue〕及 HELM 同名作者均非同一人)`） |
+| 机构 | **ASAPP Inc.**（BERTScore 共同一作；PDF 首页另署 Cornell CS / Cornell Tech） |
+| 代表论文 | **BERTScore: Evaluating Text Generation with BERT**（`1904.09675`，B 轨 #688，共同一作 / 共 5 人，ICLR 2020，被引 10,640） |
+| 邮箱 | **`tzhang@asapp.com`**（B 级：PDF 首页明文，2020 年论文时地址；是否仍有效未核） |
+| 主页 | 未可靠定位（不猜） |
+| X 账号 | 未找到 X（不猜；`@tian_yi_zhang` 属 **#121** Purdue 的 Tianyi Zhang，🚫 不给本人套用） |
+| 状态 | **待跟踪**（今日发信 12/12 已满；本轮只建档不发） |
+| 备注 | 价值点：上下文嵌入的 token 级相似度 + F1 的生成质量指标（BLEU/ROUGE 替代）→ serves **harness / data / designflow**；⚠️ **同名消歧**：本档 = BERTScore 一作（ASAPP/Cornell），与 #121（Purdue，specification satisficing）及 HELM 作者列表里的 Tianyi Zhang 均非同一人，禁止合并。 |

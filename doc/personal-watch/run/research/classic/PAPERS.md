@@ -11415,3 +11415,48 @@
 | 与我们工作的关系 | **video（主 · 端到端 TTS 旁白）· data（次 · 文本前端 / 多音字）**：<b>动作</b>：① 视频旁白 TTS 走 **字符 → mel → 声码器** 流水线，报 **MOS + 测试文本**口径，注明是否沿用论文的 WaveNet 声码器或换 HiFi-GAN（#674）；② 中文场景需补**文本正则化 / 多音字 / 分词**前端，单列消融，不改冻结判分；③ 与 WaveGlow（#683）对照「自回归 WaveNet vs 非自回归 flow」的延迟 / 质量权衡。 |
 | 首次收录 | **2026-12-07**（r363 · 12:0x） |
 | 核验状态 | abs（arXiv API `id_list`）**`200`**（13 作者逐字，`primary_category=cs.CL`，2017-12-16；comment=`Accepted to ICASSP 2018`）+ OpenAlex **`200`**（3,855；conference-paper，ICASSP）+ PDF **`200`**（339,384 B **<5MB**，`%PDF-` / `%%EOF`，`pdftotext` 4,619 词可解析；PDF 首页明文 `{jonathanasdf,rpang,yonghui}@google.com`） |
+
+## 686. C-Eval: A Multi-Level Multi-Discipline Chinese Evaluation Suite for Foundation Models（C-Eval）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | C-Eval: A Multi-Level Multi-Discipline Chinese Evaluation Suite for Foundation Models |
+| 作者（前 3） | Yuzhen Huang（共同一作）· Yuzhuo Bai（共同一作）· Zhihao Zhu（共 **13** 位：+ Junlei Zhang / Jinghan Zhang / Tangjun Su / Junteng Liu / Chuancheng Lv / Yikai Zhang / Jiayi Lei / Yao Fu / Maosong Sun / Junxian He〔通讯〕；上海交通大学 / 清华大学 / University of Edinburgh / 香港科技大学；abs `citation_author` 逐字核） |
+| 年份 | **2023**（abs `published` = 2023-05-15；updated 2023-11-06，NeurIPS 2023 版） |
+| 会议 / 期刊 | **NeurIPS 2023**（arXiv `comment` = `NeurIPS 2023. Website: https://cevalbenchmark.com`；OpenAlex 该 DOI 记录 `type=preprint` / `source=arXiv`，如实标注） |
+| 被引数 | **450**（OpenAlex `10.48550/arxiv.2305.08322`，查询日 **2026-12-07**；**<500 按「本领域权威 / LLM 中文评测标志性工作」收**） |
+| arXiv / DOI | <https://arxiv.org/abs/2305.08322> ｜ `10.48550/arxiv.2305.08322` |
+| 一句话贡献 | 提出 **C-Eval**：**首个全面的中文基础模型评测套件**，**13,948 道四选一**考题覆盖 **52 个学科**与**四个难度层级**（初中 / 高中 / 大学 / 专业），并附 **C-Eval Hard**（高数 / 大学物理等难题子集）；对先进英文 / 中文模型横评，**只有 GPT-4 平均分超过 60%（66.4%）**，提示当时 LLM 在中文高级知识与推理上仍有明显空间。 |
+| 与我们工作的关系 | **pretrain（主 · 中文能力口径）· posttrain（主 · 中文领域适配复测）· data（次 · 中文语料配比）· harness（次 · 判分口径）**：<b>动作</b>：① 把 C-Eval 的「四难度 × 52 学科」作为 L1/L2 语言能力的分层口径，预注册各难度均值与 Hard 子集，不只看总分；② 评测时显式记录 prompt / few-shot / 答案提取与归一化规则（多选题易受格式影响），与 MMLU / CMMLU 的口径分开报；③ 中文语料配比实验以「每 token 的 C-Eval/Hard 增益」为辅指标，并单列 13-gram 去污染（题目可能已在网页语料中）。 |
+| 首次收录 | **2026-12-07**（r364 · 15:0x） |
+| 核验状态 | abs（arXiv API `id_list`）**`200`**（13 作者逐字，`primary_category=cs.CL`，2023-05-15；comment=`NeurIPS 2023. Website: https://cevalbenchmark.com`）+ OpenAlex **`200`**（450；preprint，arXiv）+ PDF **`200`**（5,123,072 B **<5MB**，`%PDF-` / `%%EOF`，`pdftotext` 10,831 词可解析；PDF 首页明文 `ceval.benchmark@gmail.com`、通讯 `junxianh@cse.ust.hk`） |
+
+## 687. CMMLU: Measuring massive multitask language understanding in Chinese（CMMLU）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | CMMLU: Measuring massive multitask language understanding in Chinese |
+| 作者（前 3） | Haonan Li · Yixuan Zhang · Fajri Koto（共 **8** 位：+ Yifei Yang / Hai Zhao / Yeyun Gong / Nan Duan / Timothy Baldwin；MBZUAI / LibrAI / 上海交通大学 / 微软亚洲研究院 / The University of Melbourne；abs `citation_author` 逐字核） |
+| 年份 | **2023**（abs `published` = 2023-06-15；updated 2024-01-17，ACL Findings 2024 版） |
+| 会议 / 期刊 | **Findings of ACL 2024**（OpenAlex `type=conference-paper`、`source=Findings of the Association for Computational Linguistics: ACL`，`publication_year=2024`；arXiv `comment` 空） |
+| 被引数 | **766**（OpenAlex `10.48550/arxiv.2306.09212`，查询日 **2026-12-07**；≥500） |
+| arXiv / DOI | <https://arxiv.org/abs/2306.09212> ｜ `10.48550/arxiv.2306.09212` |
+| 一句话贡献 | 提出 **CMMLU**：面向**中文**的**大规模多任务**知识与推理评测，**11,528 道**题覆盖 **67 个主题**（自然科学 / 社会科学 / 工程 / 人文，从初等至高级专业），并对 **20+** 个多语言与中文 LLM 做系统评测；发现**多数模型连 60%（中文考试及格线）都达不到**，并给出少样本 / 思维链 / 词表等影响因素的实验分析。 |
+| 与我们工作的关系 | **pretrain（主 · 中文知识口径）· posttrain（主 · 中文复测）· data（次 · 中国特有知识覆盖）· harness（次）**：<b>动作</b>：① 与 C-Eval 并用时明确二者**题目来源不同（CMMLU 含 16 个中国特有任务）**，分开报、不混表；② 中文适配实验把「中国特有子集」单列，避免总分掩盖本地知识缺口；③ 记录 few-shot / CoT 是否真的增益（论文报告多数模型不吃 CoT），作为 posttrain 提示策略的对照。 |
+| 首次收录 | **2026-12-07**（r364 · 15:0x） |
+| 核验状态 | abs（arXiv API `id_list`）**`200`**（8 作者逐字，`primary_category=cs.CL`，2023-06-15）+ OpenAlex **`200`**（766；conference-paper，Findings of ACL 2024）+ PDF **`200`**（2,790,632 B **<5MB**，`%PDF-` / `%%EOF`，`pdftotext` 15,984 词可解析；PDF 未见公开作者邮箱） |
+
+## 688. BERTScore: Evaluating Text Generation with BERT（BERTScore）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | BERTScore: Evaluating Text Generation with BERT |
+| 作者（前 3） | Tianyi Zhang（共同一作）· Varsha Kishore（共同一作）· Felix Wu（共同一作）（共 **5** 位：+ Kilian Q. Weinberger / Yoav Artzi；Cornell University〔含 Cornell Tech〕/ ASAPP Inc.；abs `citation_author` 逐字核） |
+| 年份 | **2019**（abs `published` = 2019-04-21；updated 2020-02-24，ICLR 2020 版） |
+| 会议 / 期刊 | **ICLR 2020**（arXiv `comment` = `Code available at https://github.com/Tiiiger/bert_score; To appear in ICLR2020`；OpenAlex `type=conference-paper`、`source=International Conference on Learning Representations`） |
+| 被引数 | **10,640**（OpenAlex `10.48550/arxiv.1904.09675`，查询日 **2026-12-07**；≥500） |
+| arXiv / DOI | <https://arxiv.org/abs/1904.09675> ｜ `10.48550/arxiv.1904.09675` |
+| 一句话贡献 | 提出 **BERTScore**：用**预训练 BERT 上下文词向量**做候选句与参考句的 **token 级余弦相似度匹配**（贪心匹配 + precision / recall / **F1**），替代 BLEU / ROUGE 的 n-gram 精确匹配；在 **363 个机器翻译与图像描述系统**上与人工判断的相关性**优于既有指标**，并在对抗性复述任务上更稳健。 |
+| 与我们工作的关系 | **harness（主 · 生成质量判分）· data（次 · 指令/摘要质量筛）· designflow（次 · 自然语言交付物评分）**：<b>动作</b>：① 对我们生成的解释 / 报告类文本，用 BERTScore-F1 作为**辅助**指标，但必须报**所用编码器与语言**（中英模型不同、跨语言不可比），且与人工抽样校准后才进结论；② 对代码 / Verilog 等结构化输出**不用** BERTScore 当功能判分（它测语义相似、不测可执行正确性）；③ 若做摘要或需求抽取的数据筛，可作为廉价预筛，阈值先在标注样本上定，不直接拍板。 |
+| 首次收录 | **2026-12-07**（r364 · 15:0x） |
+| 核验状态 | abs（arXiv API `id_list`）**`200`**（5 作者逐字，`primary_category=cs.CL`，2019-04-21；comment=`Code available at https://github.com/Tiiiger/bert_score; To appear in ICLR2020`）+ OpenAlex **`200`**（10,640；conference-paper，ICLR）+ PDF **`200`**（2,197,308 B **<5MB**，`%PDF-` / `%%EOF`，`pdftotext` 20,430 词可解析；PDF 首页明文 `{vk352,fw245,kilian}@cornell.edu`、`yoav@cs.cornell.edu`、`tzhang@asapp.com`） |
