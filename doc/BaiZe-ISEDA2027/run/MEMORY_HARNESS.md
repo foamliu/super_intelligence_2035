@@ -2,50 +2,50 @@
 
 WAITING: 0
 
-## 🔴 9×100 run2 · 4 ARMS RUNNING (arm3/4/5/7 on project key) · all active in 5min sliding window · 860/900 done · 40 pending · ETA ~01:54 · wake776 23:25
+## 🔴 9×100 run2 · 4 ARMS RUNNING (arm3/4/5/7 on project key) · all active in 5min sliding window · 862/900 done · 38 pending · ETA ~01:30 · wake777 23:33
 
-### Token 预算（23:25 实测 · 5h rolling window since 18:25 · gw_proxy usage JSONL ts_epoch 求和 total_tokens）
+### Token 预算（23:33 实测 · 5h rolling window since 18:33 · gw_proxy usage JSONL ts_epoch 求和 total_tokens）
 
 | key | 5h 已用 | 预算 | 占比 | 429 |
 |:--|:--|:--|:--|:--|
-| project（02_·ports 9100-9105） | 221M | 500M | 44% ✅ | 0 429 in 5h ✅ |
-| personal（11_·ports 9106/9108） | 65M | 100M | 65% ✅ | arm6/8 已 DONE 后无新用量，随窗口滑出而下降；5 arm DONE 仅 4 arm pending → 无需启 personal arm |
+| project（02_·ports 9100-9105） | 236.7M | 500M | 47% ✅ | 0 429 in 5h（9100.log mtime Dec-06 20:09，stale）✅ |
+| personal（11_·ports 9106/9108） | 59.9M | 100M | 60% ✅ | arm6/8 已 DONE 后无新用量，随窗口滑出而下降；5 arm DONE 仅 4 arm pending → 无需启 personal arm |
 
-### 9×100 run2 进度（23:25 · wake776 · prediction dir file count）
+### 9×100 run2 进度（23:33 · wake777 · prediction dir file count）
 
 | arm | done/100 | pending | 状态 | port | key | last API req | last case done |
 |:--|:--|:--|:--|:--|:--|:--|:--|
 | 0 | 101 | 0 | ✅ DONE | — | — | — | 21:24 |
 | 1 | 101 | 0 | ✅ DONE | — | — | — | 19:03 |
 | 2 | 101 | 0 | ✅ DONE | — | — | — | 17:55 |
-| 3 | 85 | 15 | 🟢 RUNNING | 9101 | project | 23:24:27 | 23:09 (16m ago · 长案例 astropy-7606, 840s elapsed) |
-| 4 | 97 | 3 | 🟢 RUNNING | 9100 | project | 23:24:40 | 23:08 (17m ago · 长案例 sympy-12489, 889s elapsed) |
-| 5 | 86 | 14 | 🟢 RUNNING | 9104 | project | 23:24:40 | 23:14 (11m ago · sklearn-11310, 512s elapsed) |
+| 3 | 85 | 15 | 🟢 RUNNING | 9101 | project | 23:32:06 | 23:09 (24m ago · 长案例 astropy-7606, 1291s elapsed · cline pid 698087) |
+| 4 | 97 | 3 | 🟢 RUNNING | 9100 | project | 23:32:24 | 23:08 (25m ago · 长案例 sympy-12489, 1341s elapsed · cline pid 632861) |
+| 5 | 86 | 14 | 🟢 RUNNING | 9104 | project | 23:32:09 | 23:14 (19m ago · sklearn, 964s elapsed · cline pid 1077952) |
 | 6 | 101 | 0 | ✅ DONE | — | — | — | 13:18 |
-| 7 | 87 | 13 | 🟢 RUNNING | 9105 | project | 23:23:48 | 23:22 (3m ago · 刚完成 sklearn-11310, 新启 sklearn-11578) |
+| 7 | 89 | 11 | 🟢 RUNNING | 9105 | project | 23:32:19 | 23:30 (3m ago · sphinx 新案例 · cline pid 2255113) |
 | 8 | 101 | 0 | ✅ DONE | — | — | — | 08:09 |
 
-- **total done=860 / pending=40** · sha256(ablation_set_100)=a88158d2…09c01ec
-- **port→usage_log 映射**（gw_proxy env 实测）：9100→arm0.jsonl, 9101→arm1.jsonl, 9102→arm3.jsonl(idle), 9103→arm4.jsonl(idle), 9104→arm5.jsonl, 9105→arm7.jsonl; personal: 9106→arm6.jsonl(idle), 9108→arm8.jsonl(idle)
-- **5min 滑动窗口**（ts_epoch filter, cutoff 23:20）：arm0=85req/2M tok, arm1=71req/<1M tok, arm5=141req/1M tok, arm7=80req/2M tok → 全部活跃 ✅ 无卡死
-- **throughput**：last 30min=8 cases → 16/h
-- **ETA**：40 / 16 = 2.5h → ETA ~01:54（今晚下班窗口内完成 ✅）
-- **CPU/内存自检**：load 23.65/224 ✅ · mem avail 844G ✅ · top harness proc pcpu=0.5% · 满足 10-30/11-02 硬判据
+- **total done=862 / pending=38** · sha256(ablation_set_100)=a88158d2…09c01ec
+- **port→usage_log 映射**（gw_proxy env /proc/*/environ 实测）：9100→arm0.jsonl(arm4用), 9101→arm1.jsonl(arm3用), 9102→arm3.jsonl(idle stale), 9103→arm4.jsonl(idle stale), 9104→arm5.jsonl(arm5用), 9105→arm7.jsonl(arm7用); personal: 9106→arm6.jsonl(idle), 9107→arm7.jsonl(dup), 9108→arm8.jsonl(empty)
+- **5min 滑动窗口**（ts_epoch filter, cutoff 23:28）：arm0.jsonl=109req/1.1M tok, arm1.jsonl=67req/3.0M tok, arm5.jsonl=58req/1.7M tok, arm7.jsonl=62req/1.4M tok → 4 臂全部活跃 ✅ 无卡死
+- **throughput**：last 30min=10 cases → 20/h；last 10min=2 cases（arm3/4/5 在长案例）
+- **ETA**：38 / 20 = 1.9h → ETA ~01:30（今晚下班窗口内完成 ✅）
+- **CPU/内存自检**：load 25.58/224 ✅ · mem avail 845G ✅ · top harness proc pcpu=7.0% · 无 >8000% 进程 · 满足 10-30/11-02 硬判据
 - **retry 规则**：仅 infra 失败（rc≠0/429/timeout/git-checkout）retry；空 patch + rc=0 = 能力，不 retry
 - **personal key**：gw_proxy 仍在 ports 9106/9108（pid 2773387/2776464 空闲）；5 arm DONE，仅 4 arm pending → 无需启 personal 臂
-- **arm7 进展**：sklearn-10908(长案例)已完成 → sklearn-11310已完成 → 现跑 sklearn-11578(刚启动 10s)
+- **arm7 进展**：sklearn-11578已完成 → sphinx literalinclude已完成 → 现跑 sphinx Inline-code-highlighting（87→89，2 cases done since wake776）
 
-### wake776 本轮动作（23:25）· 5min 滑动窗口 + token 预算 + ETA + CPU 自检
+### wake777 本轮动作（23:33）· 5min 滑动窗口 + token 预算 + ETA + CPU 自检
 
-1. 4 arms running：arm3(port9101→run_single 698084, astropy-7606, 840s) / arm4(port9100→run_single 632728, sympy-12489, 889s) / arm5(port9104→run_single 1077889, sklearn-11310, 512s) / arm7(port9105→run_single 1682925, sklearn-11578, 10s)
-2. 5min 滑动窗口（ts_epoch filter, cutoff 23:20）：4 臂全部有 71-141 成功请求 → 全部活跃 ✅ 无卡死
-3. token 预算（ts_epoch filter, 5h since 18:25）：project 221M/500M=44% ✅ · personal 65M/100M=65%（aging out, idle）✅
-4. throughput：last 30min=8 → 16/h → ETA 40/16=2.5h ~01:54
-5. 429 检查：5h window 0 429 across all 4 active arms ✅
-6. CPU 自检：load 23.65/224、mem avail 844G、top harness pcpu=0.5% → 满足硬判据
-7. arm7(87/100) 完成了 sklearn-10908+11310 两个长案例，新启 sklearn-11578 → 进展正常
+1. 4 arms running：arm3(port9101→cline 698087, astropy-7606, 1291s) / arm4(port9100→cline 632861, sympy-12489, 1341s) / arm5(port9104→cline 1077952, sklearn, 964s) / arm7(port9105→cline 2255113, sphinx 新案例)
+2. 5min 滑动窗口（ts_epoch filter, cutoff 23:28）：4 臂全部有 58-109 成功请求 → 全部活跃 ✅ 无卡死
+3. token 预算（ts_epoch filter, 5h since 18:33）：project 236.7M/500M=47% ✅ · personal 59.9M/100M=60%（aging out, idle）✅
+4. throughput：last 30min=10 → 20/h → ETA 38/20=1.9h ~01:30
+5. 429 检查：5h window 0 429 across all 4 active arms（9100.log mtime Dec-06 20:09 = stale）✅
+6. CPU 自检：load 25.58/224、mem avail 845G、top harness pcpu=7.0%、无 >8000% 进程 → 满足硬判据
+7. arm7(89/100) 完成 sklearn-11578 + sphinx literalinclude → 现 sphinx Inline-code-highlighting（87→89 since wake776）
 
-**下一步**：① 4 臂继续跑 40 pending；② 每轮唤醒查 5min 滑动窗口 + token 预算；③ arm4(3 pending) 最快完成 → 完成后 eval；④ 全部完成 → eval → 出 run2 报告（含 token 使用量，对齐 12-06 用户令「采 token」）
+**下一步**：① 4 臂继续跑 38 pending；② 每轮唤醒查 5min 滑动窗口 + token 预算；③ arm4(3 pending) 最快完成 → 完成后 eval；④ 全部完成 → eval → 出 run2 报告（含 token 使用量，对齐 12-06 用户令「采 token」）
 
 ### 每轮唤醒必检
 
