@@ -2,43 +2,40 @@
 
 WAITING: 0
 
-## 🔴 9×100 run2 · arm3 PREDICTING (4 left) + run2 EVAL RUNNING (8 arms) · wake802 03:10
+## 🔴 9×100 run2 · arm3 PREDICTING (3 left) + run2 EVAL RUNNING (arm1, then 2,4,5,6,7,8) · wake803 03:22
 
-### 9×100 run2 进度（03:10 · wake802 · file count + 5min sliding window）
+### 9×100 run2 进度（03:22 · wake803 · file count + log timestamps）
 
-| arm | done | pending | 状态 | 5min reqs | last API call |
-|:--|:--|:--|:--|:--|:--|
-| 0 | 100 | 0 | ✅ DONE → EVAL RUNNING | — | — |
-| 1 | 100 | 0 | ✅ DONE → EVAL QUEUED | — | — |
-| 2 | 100 | 0 | ✅ DONE → EVAL QUEUED | — | — |
-| 3 | 97 | 3 | 🟢 PREDICTING | ✅ 75 (port 9101) | 03:12:48 |
-| 4 | 100 | 0 | ✅ DONE → EVAL QUEUED | — | — |
-| 5 | 100 | 0 | ✅ DONE → EVAL QUEUED | — | — |
-| 6 | 100 | 0 | ✅ DONE → EVAL QUEUED | — | — |
-| 7 | 100 | 0 | ✅ DONE → EVAL QUEUED | — | — |
-| 8 | 100 | 0 | ✅ DONE → EVAL QUEUED | — | — |
+| arm | done | eval | 状态 | token usage |
+|:--|:--|:--|:--|:--|
+| 0 | 100/100 | ✅ 39% (63 eval'd) | DONE | 167.4M (38 cases) |
+| 1 | 100/100 | 🔄 RUNNING (61 eval'd) | EVAL | 147.7M (52 cases) |
+| 2 | 100/100 | ⏳ QUEUED | EVAL | 181.4M (53 cases) |
+| 3 | 97/100 | — | 🟢 PREDICTING (last 03:12:53) | — |
+| 4 | 100/100 | ⏳ QUEUED | EVAL | 173.7M (46 cases) |
+| 5 | 100/100 | ⏳ QUEUED | EVAL | 264.0M (61 cases) |
+| 6 | 100/100 | ⏳ QUEUED | EVAL | 197.3M (77 cases) |
+| 7 | 100/100 | ⏳ QUEUED | EVAL | 217.3M (58 cases) |
+| 8 | 100/100 | ⏳ QUEUED | EVAL | 218.5M (91 cases) |
 
 - **total done=897/900 · arm3=97 (3 remaining)** · sha256(ablation_set_100)=a88158d2…09c01ec
-- **arm3 missing**：sphinx-doc__sphinx-10614 · sympy__sympy-13031 · django__django-11740
-- **arm3**：ACTIVE — 36 reqs in 5min (usage_arm1.jsonl, last 03:06:17). PID=2594929. ETA ~120min → ~05:00
-- **run2 EVAL**：started background eval of 8 completed arms (0,1,2,4,5,6,7,8) via `eval_run2_completed.sh` (PID=1084966). arm0 eval running now (swebench docker, workers=8). Fixed missing `huggingface_hub` dep first.
-- **429**：none (off-hours)
-- **token budget**：project key 338.0M/500M = 67.6% (5h rolling) ✅ · personal key 0M ✅
-- **ETA**：arm3 predict ~05:00 · eval ~30-60min/arm × 8 arms (background, parallel with predict)
-- **CPU/内存**：load 22/224 ✅ · mem avail 834G ✅ · 无 >8000% harness 进程 · 满足硬判据
-- **retry 规则**：仅 infra 失败 retry；空 patch + rc=0 = 能力，不 retry
+- **arm3**：PID=2594929, last patch 03:12:53 (wall=1800s/case) → ETA ~04:42 for 3 remaining
+- **run2 EVAL**：arm0 ✅ 39% (63 eval'd, 37 empty patches skipped). arm1 eval RUNNING (PID=1590298, 61 instances, 8 docker workers). Arms 2,4,5,6,7,8 queued via `eval_run2_remaining.sh` (PID=1988996, background).
+- **wake802 eval failure root cause**: huggingface_hub was installed AFTER arms 1,2,4,5,6,7,8 started → they got ModuleNotFoundError. arm0 ran after fix → succeeded. Now re-running 7 failed arms (huggingface_hub v2.6.0 confirmed installed).
+- **429**：none (off-hours, gw_proxy PIDs 2773387+2774789 alive)
+- **CPU/内存**：load 52/224 ✅ · mem avail 835G ✅ · 无 >8000% harness 进程 · 满足硬判据
+- **token data**：所有臂 prediction JSON 含 `usage` 字段（run1 SKIP 的 case 无 usage，run2 新 predict 的有）
 
-### wake802 本轮动作（03:10）
+### wake803 本轮动作（03:22）
 
-1. 5min 滑动窗口：arm3=✅ 36 reqs (port 9101, last 03:06:17) → ACTIVE, not stuck
-2. CPU/mem：load 22/224, avail 834G, 无 harness >8000% → 满足硬判据
-3. 429: none (port logs clean)
-4. token budget: project 338.0M/500M=67.6% ✅, personal 0M ✅
-5. **Fixed `huggingface_hub` missing** (pip install via aliyun mirror + proxy) — run2 eval was failing with ModuleNotFoundError
-6. **Started run2 eval** for 8 completed arms (eval_run2_completed.sh, PID=1084966, background) — arm0 eval running via docker swebench
-7. arm3 predict continues independently (PID=2594929)
+1. 发现 wake802 的 eval（PID=1084966）已死 — arm0 成功(39%)，7 臂因 huggingface_hub ModuleNotFoundError 失败
+2. 确认 huggingface_hub v2.6.0 已安装（wake802 的 pip install 生效但晚于 7 臂启动）
+3. 创建 `eval_run2_remaining.sh` 并后台启动（PID=1988996）— 串行 eval arm1→2→4→5→6→7→8
+4. arm1 eval 已开始（PID=1590298, swebench docker, 8 workers, 61 instances）
+5. arm3 predict 继续独立运行（PID=2594929, 97/100, last 03:12:53）
+6. CPU/mem：load 52/224（eval docker 容器推高，仍远 <224），avail 835G ✅
 
-**下一步**：① arm3 跑完 4 remaining → eval arm3 → 全 900 done；② eval 8 arms 完成 → 收集 token usage → 出 run2 ablation 报告（含 token，对齐 12-06 用户令）
+**下一步**：① eval 7 臂完成（~7×6min=42min → ~04:05）→ 检查结果；② arm3 跑完 → merge → eval arm3；③ 全 9 臂 eval 完成 → 收集 token usage → 出 run2 ablation 报告（含 token，对齐 12-06 用户令）
 
 ### 每轮唤醒必检
 
