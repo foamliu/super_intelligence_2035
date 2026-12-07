@@ -3,15 +3,34 @@
 WAITING: 0
 
 ```
-PHASE:        9×200 run3 (ablation_set_200.txt) · night mode · project key 401(dead) → personal key 1 arm
-已完成:       9×100 run1+run2 (含 token 采集) · 报告已出 · 9×200 run3 进行中 (943/1800)
-当前动作:     wake817 06:11 arm2=139/200 活跃(5min 67 ok req, last_ok=06:11:10, 26 cases/h) · 修 watcher pgrep bug · project key=401(dead) · tok 59.2%
-下一步:       arm2 完成(~08:45)→watcher 自动启动 next pending arm(personal key 9106) · 需新 project key 恢复 night mode 并行
-阻塞:         project key 401 Unauthorized(chat completion) · 仅 personal key 1 臂可用 · night mode 7-arm 并行不可用
+PHASE:        9×200 run3 (ablation_set_200.txt) · night mode · project key 403(dead) → personal key 1 arm
+已完成:       9×100 run1+run2 (含 token 采集) · 报告已出 · 9×200 run3 进行中 (945/1800)
+当前动作:     wake818 06:17 arm2=140/200 活跃(5min 53 ok req, last_ok=06:17:08, 27 cases/h) · project key=403(dead) · tok 62.8%
+下一步:       arm2 完成(~08:31)→watcher 自动启动 next pending arm(personal key 9106) · 需新 project key 恢复 night mode 并行
+阻塞:         project key 403 Forbidden(chat completion) · 仅 personal key 1 臂可用 · night mode 7-arm 并行不可用
 ERROR_COUNT:  0
 ```
 
-## 🚀 9×200 run3 · wake817 06:11 · arm2 活跃(139/200) · 修 watcher pgrep bug · project key 401(dead)
+## 🚀 9×200 run3 · wake818 06:17 · arm2 活跃(140/200) · project key 403(dead) · tok 62.8%
+
+- **时间**: 2026-12-08 06:17 CST（night mode 18:30~09:30，剩余 ~3.2h）
+- **arm2**: 140/200 ✅ 活跃 · 5min 滑动窗口=53 ok requests · last_ok=06:17:08(now)
+  - 吞吐实测: 27 cases/h (60min) / 30 cases/h (10min) · 60 remaining → ETA ~08:31
+  - token 预算(personal key 5h window): 62.8M/100M = 62.8% ✅
+- **project key**: chat completion=**403 Forbidden**（06:16 canary 实测，仍然 dead）
+  - 个人 key gw_proxy(port 9106) 正常产出 ✅
+  - **需用户/运维提供新 project key** 恢复 night mode 并行
+- **watcher_run3** (PID 1676156): 运行中 · 每 30s 检查 · arm2 完成后自动启动 next pending arm(port 9106) · 每 5min canary project key(目前 403)
+- **进度**（06:17）:
+  - arm0: 100/200 (KILLED 05:02) · arm1: 100/200 (KILLED) · arm2: 140/200 (ACTIVE ✅)
+  - arm3: 100/200 (KILLED) · arm4: 101/200 (KILLED) · arm5: 103/200 (KILLED)
+  - arm6: 100/200 (pending) · arm7: 100/200 (KILLED) · arm8: 100/200 (pending)
+  - 总 done: 945/1800 · 总 remaining: 855
+- **ETA**（实时吞吐 27 cases/h, personal key only）:
+  - arm2: 60/27 = ~2.2h → ~08:31
+  - 之后 795 remaining / 27 = ~29.4h（仅 personal key 1 臂）
+  - 若新 project key 恢复: night 7 arms → 显著加速
+- **系统健康**: load 26.1/224 ✅ · mem avail 825G ✅ · 无失控
 
 - **时间**: 2026-12-08 06:11 CST（night mode 18:30~09:30，剩余 ~3.3h）
 - **arm2**: 139/200 ✅ 活跃 · 5min 滑动窗口=67 ok requests · last_ok=06:11:10(1s ago)
