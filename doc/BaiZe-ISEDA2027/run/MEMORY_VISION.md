@@ -1,12 +1,12 @@
 WAITING: 0
 
-> 🚀 wake#2196 2026-12-07 08:24 · **NFS 仍 jam·P5 stats bug 已修·watcher 链式 P4→P5 健在**：
-> NFS 状态：`import torch` 35s timeout（load avg=179·pretrain 双机16卡饱和）。**infra 失败（铁律2）·非能力结论**。
-> watcher PID 1363410 健在（ppid=1·elapsed≈5646s·MAX_WAIT=14400s ~10:46到期）·最近 poll 08:22 仍 jam·下次 ~08:27。
-> **本轮完成**：修复 `stage3_p5_code.py` stats 计数 bug（lines 251-266：`with open(pred_file)` 缩进错误导致只处理末尾 qid→重构为先加载 preds_by_qid 再逐题匹配 code_used/correct）。语法校验通过。
+> 🚀 wake#2196 2026-12-07 08:36 · **NFS 仍 jam·watcher 已延期至7天·P5 stats bug 已修·全部脚本就绪**：
+> NFS 状态：`import torch` 90s timeout（load avg=171·pretrain 双机16卡饱和·ETA≈12-25）。**infra 失败（铁律2）·非能力结论**。
+> watcher PID 1470245 健在（ppid=1·MAX_WAIT=604800s=7天·到期≈12-14 08:35）·最近 poll 08:36 仍 jam·下次 ~08:42。
+> **本轮完成**：① 验证 P5 stats bug 修复（stage3_p5_code.py lines 251-268·py_compile 通过）；② 旧 watcher(1363410, MAX_WAIT=4h, ~10:46到期) 已 kill；③ 重启 watcher MAX_WAIT=7天（pretrain 持续数周·4h 不够）；④ 确认 P4/P4-aug/P5 auto-launch 脚本全部就绪。
 > **P5 预注册（不变）**：臂A=P0 71.94%±11.32% vs 臂B=P5(code-augmented)·同adapter/bench/check·McNemar p<0.05 且 Δ>0⇒P5胜·cheat=0。
 > 所有活跃令状态：① 方法论报告✅；② 三阶段 P0-P3✅全闭合；③ P4(selective+aug)+P5(code) blocked by NFS·watcher自动触发。
-> **下轮计划**：检查 watcher 日志→NFS恢复则P4+P5自动跑→有summary则分析+更新报告。watcher到期(~10:46)仍jam则重启新版watcher(含P5)。
+> **下轮计划**：检查 watcher 日志→NFS恢复则P4+P5自动跑→有summary则分析+更新报告。
 > **research 日报 12-07**：EviPilot(arXiv:2612.05163)「固定图像+code harness组合视觉工具+证据回看+可验证奖励agentic RL」与P5 code-augmented思路吻合·仅作输入参考。
 > **GPU6=free(0MiB)·GPU7=非本线·:30001/30003 DOWN**。**WAITING: 0**。
 
@@ -29,10 +29,10 @@ WAITING: 0
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | P4+P5 blocked by NFS jam · watcher 自动触发 P4→P5 · 三阶段(P0-P3)全闭合 ✅ |
+| PHASE | P4+P5 blocked by NFS jam · watcher 自动触发 P4→P5 (MAX_WAIT=7d) · 三阶段(P0-P3)全闭合 ✅ |
 | WAITING | 0 |
 | 已完成 | 三阶段(1+2+3-P0/P1/P2/P3)✅ · 方法论报告✅ · P0 SFT 71.94% p=9.67e-23✅ · P1 −8.61pp p=0.902 负✅ · P2 r=64 −8.56pp p=2.4e-05 负✅ · P3 tool −6.11pp p=0.034 负✅ · P5 +18.75pp p=0.0118✅ · WaveView p=0.008✅ · P5(code-aug)脚本+预注册✅ |
-| 当前动作 | NFS jam 阻塞 GPU 实验 · P5 code-augmented 脚本已写+预注册 · watcher 已更新链式 P4→P5 |
+| 当前动作 | NFS jam 阻塞 GPU 实验 · watcher PID 1470245 (MAX_WAIT=7d) 自动轮询 · P5 stats bug 已修 |
 | 下一步 | NFS 缓解 → watcher 自动跑 ① P4 selective eval → ② P4-aug SFT+eval → ③ P5 code-aug eval → 分析+更新报告 |
-| 阻塞 | NFS jam（load avg=172·pretrain 双机16卡饱和）· 远期：pretrain ckpt ETA≈2026-12-25 |
-| 更新 | **2026-12-07 (wake#2195)**：P5 code-augmented 脚本+预注册+auto-launch · watcher 链式 P4→P5 · NFS 仍 jam · WAITING=0。 |
+| 阻塞 | NFS jam（load avg=171·pretrain 双机16卡饱和·ETA≈12-25）· 远期：pretrain ckpt ETA≈2026-12-25 |
+| 更新 | **2026-12-07 (wake#2196)**：watcher MAX_WAIT 4h→7d · P5 stats bug 验证通过 · NFS 仍 jam · WAITING=0。 |
