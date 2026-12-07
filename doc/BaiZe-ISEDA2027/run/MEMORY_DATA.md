@@ -2,7 +2,7 @@
 
 WAITING: 1
 
-> ## 🔧 D2 分词进度（2026-12-07 15:22 R2037）· prolong 8x 运行中(57GiB/est~84GiB=68%, ETA~16:30) · merge followup PID 3090239 alive · 5/6 DONE · D1 8/8 DONE + gen_blend PASS
+> ## 🔧 D2 分词进度（2026-12-07 15:43 R2038）· prolong 7/8 运行中 + c7 DONE · ⚠️ c5/c6 日志有 Stale file handle crash 但进程仍活且 .bin 在长 · merge followup PID 3090239 alive · 5/6 DONE · D1 8/8 DONE + gen_blend PASS
 >
 > **D2 长文档分词状态**：
 > | 源 | tokens | 状态 |
@@ -13,11 +13,12 @@ WAITING: 1
 > | synth_retrieval | 636,215,500 (636.2M) | ✅ DONE |
 > | wholebooks | 18,441,052,087 (18.44B) | ✅ DONE (Dec7 09:37) |
 > | **5/6 subtotal** | **32,744,121,600 (32.74B)** | ✅ |
-> | **prolong** | ~14.3B tok so far (57GiB .bin, est total ~84GiB≈21B tok from c7 stale .idx 2.8B tok × 8) | ⏳ **8 chunks all alive** (.29 PID 2974754/55/59/61 c0/2/5/6 + .12 PID 1619572/77/82/87 c1/3/4/7, 100% CPU nice 19, etime 1h29m, 57GiB total, rate ~70-100MB/min/chunk, ETA~16:20 last chunk done) · **c7 .idx/.json 是旧 run 残留(14:21)但 .bin 仍在写(9.07GB/10.46GB=87%)** → 进程结束时会覆盖为正确值 → merge followup PID 3090239 alive, auto: wait 8/8 .bin+.idx→merge→.done |
+> | **prolong** | ⏳ 7/8 alive + c7 DONE | c7: .bin 9.2G + .idx ✅(merge log 确认 DONE) · c0: 8.4G(无crash) · c1: 7.8G(无crash) · c2: 7.1G(无crash) · c3: 7.2G(无crash) · c4: 7.2G(无crash) · **c5: 8.9G(⚠️ tokenize.log 有 finalize crash OSError Stale file handle @14:20，但进程 PID 2974759 alive 100%CPU, /proc/io rchar 静态(输入读完) wchar 增长中(仍在写 .bin), fd 76→.bin 写打开)** · **c6: 11.2G(⚠️ 同上 crash @14:11, PID 2974761 alive, rchar 静态 wchar 增长)** · 总 .bin ~69G → 估算还需 ~15G → ETA ~17:00-17:30 |
 >
-> **本轮动作（R2037, 15:22）**：巡检 prolong 8x → 8/8 alive(100% CPU, nice 19, etime 1h29m) → .bin total 57GiB(c0:7.5G c1:6.9G c2:6.2G c3:6.4G c4:6.3G c5:7.2G c6:8.3G c7:9.1G) → 10min delta ~5.6GiB → 发现 c7 .idx/.json 是旧残留(stale: idx expects 10.46GiB but .bin=9.07GiB still growing) → 无害(进程结束时覆盖) → merge followup PID 3090239 alive(10min) → 5/6 源 .done ✅ → D2 blend TSV 就绪(11源/prop=1.000) → pretrain step time 7.60-8.01s avg~7.8s <8.0s ✅ → iter ~409k。
-> **阻塞**：prolong 分词完成前 D2 gen_blend --verify 无法 PASS。下次唤醒检查 `parallel_tokenize.log` 出现 `=== COMPLETE` 或 prolong/*.done → 确认 prolong .bin/.idx/.json/.done → `cd /nas_train/app.e0031982/code/baize-llm && python scripts/gen_blend.py --tsv configs/blend_d2_template.tsv --tok-root / --verify` PASS → 更新 DECAY_D1D2_PLAN.md D2 token 量 → MEMORY 收尾「D2 6/6 DONE + 总 token 量」。
-> **pretrain 影响**：step time avg~7.8s < 8.0s ✅（8x 并行分词 I/O 争用可控）；iter ~409k/700k。
+> **⚠️ c5/c6 crash 分析**：tokenize.log 显示 `[data] 遍历完成，共 6144 条文档` 后 `builder.finalize()` → `self.data_file.close()` → `OSError: [Errno 116] Stale file handle`（NFS v3 文件句柄失效）。但进程未退出（372 线程，含 CUDA/torch 非守护线程阻止退出），且 /proc/PID/io 确认 wchar 持续增长 → .bin 仍在写入。推测 BufferedWriter 缓冲数据在 gc/__del__ 阶段逐步 flush。**风险**：若 .bin 写完后进程退出但不产生 .idx，需手动生成 .idx（用 _IndexWriter + sequence_lengths/document_indices）。
+> **本轮动作（R2038, 15:43）**：巡检 prolong 8x → c7 DONE(merge log 确认) → c0-c4 正常(无 crash, .bin 增长) → **发现 c5/c6 tokenize.log 有 finalize crash** → 深查 /proc/PID/{io,fd,status} 确认进程仍活且 .bin 在写(rchar 静态/wchar 增长/fd76→.bin) → 不杀进程(数据在写) → pretrain iter ~408.9k, step time avg~7.85s(7.66-8.02), ckpt=408000 → 5/6 源 .done ✅
+> **阻塞**：prolong 分词完成前 D2 gen_blend --verify 无法 PASS。下次唤醒：① 检查 c0-c4 是否完成(.idx 出现) ② 检查 c5/c6 .bin 是否停止增长 ③ 若 c5/c6 .bin 停止增长但无 .idx → 需手动生成 .idx 或重跑 finalize ④ 全部 8/8 .bin+.idx 就绪后 → merge followup 自动 merge → `gen_blend --verify` PASS → 更新 DECAY_D1D2_PLAN.md → MEMORY 收尾
+> **pretrain 影响**：step time avg~7.85s < 8.0s ✅（8x 并行分词 I/O 争用可控，个别 step 偶触 8.02s）；iter ~408.9k/700k。
 
 > ## 🔧 修复方案就绪（2026-12-07 09:28）· CLAMP shim v2 可实现 0% 重叠 · 待用户批准部署
 >
