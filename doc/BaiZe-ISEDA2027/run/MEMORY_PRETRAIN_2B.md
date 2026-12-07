@@ -1,6 +1,6 @@
-WAITING: 0 — **✅ S1/S2 重叠实测任务已闭合(用户令2026-12-07) · 实测重叠=4.8483% · vs #4221旧52.2%降幅47.3pp/90.7%相对 · 训练长跑中(05:10起跑) · iter~407600/700000 · step~7.7s · 0NaN/0skip · 16GPU(.12 8×100%/.29 8×97-100%/75GB) · .12 MemAvail=693GB/.29 MemAvail=805GB(均FLAT) · ckpt=406000 · next ckpt=408000(ETA~10min) · L1eval=410000(ETA~16:00)**
+WAITING: 0 — **✅ S1/S2 重叠实测任务已闭合(用户令2026-12-07) · 实测重叠=4.8483% · vs #4221旧52.2%降幅47.3pp/90.7%相对 · 训练长跑中(05:10起跑) · iter~407330/700000 · step~7.7s · 0NaN/0skip · 16GPU(.12 8×83-100%/75GB) · .12 MemAvail=699GB(FLAT) · ckpt=406000 · next ckpt=408000(ETA~13:48) · L1eval=410000(ETA~16:30)**
 
-> 📋 **#5150 心跳（12:30）· ✅ S1/S2重叠实测任务已闭合 · 训练长跑健康 · iter~407600/700000(05:10起跑·~3600步) · step last5=7.72/7.62/8.04/7.68/7.61s(avg~7.7s·稳定)/~940TFLOP/s/GPU · 0NaN/0skip(42条NCCL NVLS warning=benign) · 16GPU(.12 8×97-100%/75GB + .29 8×97-100%/74-75GB) · .12 MemAvail=693GB · .29 MemAvail=805GB(均FLAT) · ckpt=iter_0406000 · next ckpt=408000(ETA~10min·~400步×7.7s) · L1eval=410000(ETA~16:00·~2400步×7.7s) · **本轮动作**: ①git pull ②训练健康检查:进程存活·16GPU全97-100%/75GB·step活跃7.7s·内存FLAT·0NaN/0skip ③canary抽检:canary脚本(s2_canary_gate.py)用9src JSON非120shard+不查wrapping·MEMORY已标注PASS≠零重叠·实际重叠已由measure_s1s2_overlap_runtime.py闭合(4.8483%) · **下一步**: 长跑看护·iter 408000 ckpt落盘·L1eval=410000·内存监控**
+> 📋 **#5160 心跳（12:23）· ✅ S1/S2重叠实测任务已闭合(交付确认) · 训练长跑健康 · iter~407330/700000(05:10起跑·~3330步) · step last5=7.68/7.61/7.63/7.66/7.88s(avg~7.7s·稳定)/~945TFLOP/s/GPU · 0NaN/0skip · 16GPU(.12 8×83-100%/75GB) · .12 MemAvail=699GB(FLAT) · ckpt=iter_0406000(09:30落盘) · next ckpt=408000(ETA~13:48·~670步×7.7s) · L1eval=410000(ETA~16:30·~2670步×7.7s) · **本轮动作**: ①git pull(up-to-date) ②重叠任务交付确认:reports/s1s2_overlap_measured_9src_cursor.json(4.8483%·1873行)+report_..._zh.html(337行)+commit 49cc8bccd9 ③训练健康检查:进程存活·.12 8GPU全83-100%/75GB·step活跃7.7s·日志活跃(12:22最后写入)·0NaN/0skip·ckpt=406000 · **下一步**: 长跑看护·iter 408000 ckpt落盘·L1eval=410000·内存监控**
 
 > 📦 **#5050~#4830（2026-12-07 10:18~11:50, 长跑看护7轮心跳 iter 406370→407090）** → 已归档 daily-memories/2026-12-07.md。**关键结论**：训练长跑健康 avg≈7.6-7.7s · 0NaN/0skip · 16GPU全100%/75GB · 内存FLAT(.12~700GB/.29~885GB) · ckpt=406000 · 重叠任务已闭合(4.8483%)。
 
@@ -15,9 +15,9 @@ WAITING: 0 — **✅ S1/S2 重叠实测任务已闭合(用户令2026-12-07) · �
 
 > 📦 **#4200~#4196 + #4180 + 7src数据 + 2026-12-03~04 旧令块** → 已归档 daily-memories/2026-12-06.md。**结论**：600k BLOCKED（全部6旋钮穷尽, 根因=DATA BLEND）；P0-1 packing=100% 证伪 data-blend 主因；7src FAIL(7.81s/537k)；code merge 由 pretrain 主动启动(data loop 死锁)；torch 2.9→2.8+cu129 回退完成。
 
-## 进度快照（#5150 · 2026-12-07 12:30）· WAITING=0
+## 进度快照（#5160 · 2026-12-07 12:23）· WAITING=0
 
-**production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · 05:10 起跑 · iter~407600/700000 · step~7.7s · 0NaN/0skip · ckpt=406000 · 16GPU(.12+.29 全97-100%/75GB)
+**production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · 05:10 起跑 · iter~407330/700000 · step~7.7s · 0NaN/0skip · ckpt=406000 · 16GPU(.12 8×83-100%/75GB)
 
 **S1/S2 重叠实测**：**✅ 已闭合(#4740)** · 实测重叠=4.8483% · 52 wrapping分片 · vs #4221旧52.2%降幅47.3pp(90.7%相对) · 与data线4.85%理论MATCH · 交付: reports/s1s2_overlap_measured_9src_cursor.json + report_..._zh.html + pretrain/measure_s1s2_overlap_runtime.py · ⚠️canonical脚本measure_s1s2_overlap_9src_cursor.py有bug(不能复现)·实际用runtime脚本
 
