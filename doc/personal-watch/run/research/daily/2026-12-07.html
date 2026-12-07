@@ -43,8 +43,8 @@
 
 <header class="hero">
   <h1>论文观察日报 · 2026-12-07</h1>
-  <div class="sub">🌅 早报 · 00:00 时窗 · 今日进度 <b>5 / 5</b>（A 轨一次收录 5 篇）· r360–r364 追加经典各 +3 · 数据源 arXiv</div>
-  <div class="meta">更新：2026-12-07 15:0x CST（r364）｜ 双轨：A 最新论文 50%（今日 5/5）· B 经典论文 50%（B 累计 688）｜ 作者网 651（X 236）｜ 作者信 296（累计，今日 12/12 满）｜ 实质回信 11 封 / 10 人</div>
+  <div class="sub">🌗 晚报 · 18:00 时窗 · 今日进度 <b>5 / 5</b>（A 轨一次收录 5 篇）· r360–r365 追加经典各 +3 · 数据源 arXiv</div>
+  <div class="meta">更新：2026-12-07 18:0x CST（r365）｜ 双轨：A 最新论文 50%（今日 5/5）· B 经典论文 50%（B 累计 691）｜ 作者网 654（X 236）｜ 作者信 296（累计，今日 12/12 满）｜ 实质回信 11 封 / 10 人</div>
 </header>
 
 <div class="note">
@@ -312,6 +312,50 @@
     <li><b>harness</b>：<b>BERTScore-F1</b> 只用于解释 / 报告类自然语言交付物的<b>辅助</b>判分，必须报所用编码器与语言（中英不可比）并与人工抽样校准；代码 / Verilog 等功能判分<b>不用</b> BERTScore。</li>
     <li><b>vision</b>：无（本轮为中文文本评测 + 文本相似度指标，不直接改视觉编码器；显式记「无」，不凑数）。</li>
     <li><b>zhulong / designflow</b>：无新增可执行改动（BERTScore 不替代可执行判分；C-Eval / CMMLU 不直接改 EDA 造题）—— 显式记「无」，不凑数。</li>
+  </ul>
+</div>
+
+
+<h3 class="sec">B 轨 · 追加经典论文（r365 · +3 · 累计 691）</h3>
+<div class="card">
+  <ul>
+    <li><b>#689 DeepGate: Learning Neural Representations of Logic Gates</b> · Min Li et al.（CUHK / 华为）· <b>109</b> 被引〔&lt;500 按「本领域权威 / 电路表示学习标志性工作」收〕· <a href="https://arxiv.org/abs/2111.14616">2111.14616</a> —— 门级 GNN 学电路嵌入，以<b>功能仿真值（概率 0/1）</b>作功能监督，同时编码<b>结构</b>与<b>功能行为</b>，DAC 2022；serves harness / designflow / vision / zhulong。</li>
+    <li><b>#690 DeepGate2: Functionality-Aware Circuit Representation Learning</b> · Zhengyuan Shi et al.（CUHK / 宁波大学 / 华为诺亚）· <b>98</b> 被引 · <a href="https://arxiv.org/abs/2305.16373">2305.16373</a> —— 针对前作功能监督弱、模型缺陷，引入更强<b>功能一致性监督</b>（真值表 probability / 0/1）+ 改进消息传递，下游 EDA / 逻辑推理优于 DeepGate；serves harness / designflow。</li>
+    <li><b>#691 ALIGN: A System for Automating Analog Layout</b> · Tonmoy Dhar et al.（UMN / Intel 等）· <b>100</b> 被引 · <a href="https://arxiv.org/abs/2008.10682">2008.10682</a> —— 开源<b>模拟版图自动化</b>：把模拟网表编译为<b>参数化版图</b>（device generator + 图/约束布局布线 + 规则感知），IEEE Design &amp; Test 2021；serves designflow / zhulong / harness / vision。</li>
+  </ul>
+  <p class="small">核验：abs（arXiv API <code>id_list</code>）3/3 <code>200</code> · OpenAlex 3/3 <code>200</code>（查询日 2026-12-07）· PDF 3/3 <code>200</code>（<code>%PDF-</code> / <code>%%EOF</code> / <code>pdftotext</code> 可解析，499,402 / 523,126 / 4,827,864 B 均 &lt;5MB）。3 个 ID 与标题条目级查重 0 命中。⚠️ 首批误用 <code>2305.16373/2308.09853/2312.03636</code> 三 ID 经 arXiv API 核出实为 DeepGate2 / Logical Fallacies / Fed-urlBERT ⇒ 弃用，改按标题检索取真 ID（不臆造）。</p>
+</div>
+
+<h3 class="sec">✉️ 回信 · r365（🆕 已有回信人 Chengxi Li 跟进：招聘意向 → recruit 跨线信号）</h3>
+<div class="card">
+  <ul>
+    <li><b>Chengxi Li / 李成蹊</b>（EDAGoat <code>2611.27196</code>，#151，<code>cxli23@cse.cuhk.edu.hk</code>）于 <b>2026-12-07 15:05</b> 追加一封<b>跟进信</b>（IMAP INBOX [95]）：称经在长鑫工作的师兄<b>张晓鹏</b>推荐，<b>已收到长鑫 AI 研究员岗位面试邀请</b>，希望加微信进一步交流。</li>
+    <li><b>归类</b>：这是<b>已回信作者的跟进，非首发回信</b> ⇒ <b>实质回信人数不变</b>（仍 <b>11 封 / 10 人 ≈ 3.72%</b>）。该信为 <b>recruit 线强信号</b>，本线只<b>记录并上报 supervisor 转 recruit 线</b>，<b>不代处理招聘动作</b>（不加微信 / 不作承诺）；含个人手机号/微信号，仅留档 + 上报，不公开传播。</li>
+    <li><b>本轮无新首发实质回信、无新退信</b>（今日发信 12/12 已满，本轮发信 0）。</li>
+  </ul>
+  <p class="small">回信读取：IMAP <code>imap.yeah.net:993</code> 只读（<code>select readonly</code> + <code>BODY.PEEK</code>，未改 <code>\Seen</code>）。INBOX <b>95</b>，<code>SINCE 06-Dec-2026</code> = <b>10</b>（[86] Muennighoff + [91] Miyato + [95] Chengxi Li 跟进 + [88]/[89]/[90]/[92]/[94] 退信 + Facebook 营销）。</p>
+</div>
+
+<h3 class="sec">附录 · r365 追加（B 轨取源 · 去重 · 发信 · 晚报变更说明 AM→PM）</h3>
+<div class="card">
+  <p class="small">
+  取数：3 篇候选均以 arXiv ID 取 abs（<code>export.arxiv.org/api/query?id_list=</code>）+ PDF（<code>arxiv.org/pdf/</code>）+ OpenAlex（<code>api.openalex.org/works/doi:10.48550/arxiv.&lt;id&gt;</code>），三证各 3/3 <code>200</code>；arXiv 限速 ≥3s。<br>
+  去重：<code>2111.14616</code> / <code>2305.16373</code> / <code>2008.10682</code> 在 <code>PAPERS.md</code> 条目级 grep 均 0 命中；ChipNeMo <code>2311.00176</code> / VeriGen <code>2308.00708</code> / VerilogEval <code>2309.07544</code> / RTLCoder <code>2312.08617</code> / AutoCkt <code>2001.01808</code> / Chip Placement <code>2004.10746</code> 经查已在表 ⇒ 未重收。<br>
+  作者信：本轮 <b>0</b>（今日 12/12 已满；只建档不发）。<br>
+  回信核验（IMAP 只读）：INBOX <b>95</b>，🆕 [95] 为 Chengxi Li 跟进（非首发，回信人数不变）⇒ <b>0 新首发实质回信、0 新退信</b>；累计实质 <b>11 封 / 10 人</b>（11/296 ≈ 3.72%）。<br>
+  <b>晚报变更说明（AM → PM）</b>：① A 轨今日 5/5 已于 00:00 时窗收满，PM 各窗（r360–r365）<b>不新收 A</b>，改为 B 经典论文各 +3（累计 673 → 691）；② 作者网 636 → 654；③ 发信今日 12/12 于 12:00 时窗收满，其后 <b>0 发信</b>；④ PM 新增回信：[91] Miyato 首发（+1，11 信/10 人）+ [95] Chengxi Li 跟进（招聘意向，转 recruit）；⑤ 退信累计 23（#287/#293/#296 等）；⑥ 所有数字口径不变，负/零结果（0 新 A、0 首发回信）如实列。
+  </p>
+</div>
+
+<h3 class="sec">对各线的可执行建议（r365 · 6 线）</h3>
+<div class="card">
+  <ul>
+    <li><b>harness</b>：把 <b>DeepGate / DeepGate2</b> 的「结构 + 功能仿真」双表征思路用作 EDA 题的<b>难度分层</b>与<b>失败归因</b>（结构错 vs 功能错）；其「功能等价 / 真值表覆盖」口径可借鉴为<b>辅助</b>断言，但<b>不替代</b> <code>check.py</code> 的可执行判分。<code>3. 论文作者自报，本线未复现</code>。</li>
+    <li><b>designflow</b>：① 若扩<b>模拟 / 版图</b>域，参考 <b>ALIGN</b> 的「网表 → 参数化版图」<b>可执行</b>流水线设<b>可离线复跑</b>采样与判分（DRC / 电学约束），版图 / 版图截图可作<b>看图题</b>素材；② 电路表示（DeepGate 系）用于难度分层，但<b>不得</b>让「有监督电路表示」变成「不看图也能做对」的捷径 —— 看图题仍须保留看图要求。</li>
+    <li><b>zhulong</b>：模拟域若纳入评测，先确认工具链（sdevice / SPICE / DRC 等）在 <code>.75</code> 的可离线性与许可；缺工具按铁律记 <code>infra</code>，<b>不</b>降级成文本题、<b>不</b>据此下能力结论。</li>
+    <li><b>vision</b>：版图 / 版图截图作为多模态看图题素材（保持原形态，不看图应 fail）；DeepGate 系的网表-图联合表示可作波形 / 版图编码的对照思路（探索性）。</li>
+    <li><b>pretrain / data</b>：无（本轮为电路表示 / 模拟版图方法类，不直接改预训练配方或数据配比；显式记「无」，不凑数）。</li>
+    <li><b>recruit（跨线）</b>：🆕 Chengxi Li（CUHK CSE，EDAGoat 一作，EDA agent 基准方向）主动表达<b>加入长鑫 AI 研究员岗位</b>意向、已有面试邀请、希望加微信 ⇒ 建议 recruit 线按正常流程接触；<b>research 线只上报，不代操作、不作承诺</b>。</li>
   </ul>
 </div>
 

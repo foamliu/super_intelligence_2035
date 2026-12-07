@@ -9000,3 +9000,42 @@
 | X 账号 | 未找到 X（不猜；`@tian_yi_zhang` 属 **#121** Purdue 的 Tianyi Zhang，🚫 不给本人套用） |
 | 状态 | **待跟踪**（今日发信 12/12 已满；本轮只建档不发） |
 | 备注 | 价值点：上下文嵌入的 token 级相似度 + F1 的生成质量指标（BLEU/ROUGE 替代）→ serves **harness / data / designflow**；⚠️ **同名消歧**：本档 = BERTScore 一作（ASAPP/Cornell），与 #121（Purdue，specification satisficing）及 HELM 作者列表里的 Tianyi Zhang 均非同一人，禁止合并。 |
+
+### 652. Zhengyuan Shi
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zhengyuan Shi（`语言=中文(判据=拼音姓名族属 + 香港中文大学中文机构)`） |
+| 机构 | **The Chinese University of Hong Kong（CUHK，CSE）**（DeepGate2 一作；DeepGate 共同一作；PDF 首页机构） |
+| 代表论文 | **DeepGate2: Functionality-Aware Circuit Representation Learning**（`2305.16373`，B 轨 #690，一作 / 共 10 人，被引 98）· **DeepGate**（`2111.14616`，B 轨 #689，共同一作 / 共 6 人，DAC 2022，被引 109） |
+| 邮箱 | **`zyshi21@cse.cuhk.edu.hk`**（B 级：两篇 PDF 首页作者块明文 `{zyshi21, ...}@cse.cuhk.edu.hk`；是否仍有效未核） |
+| 主页 | 未可靠定位（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪**（今日发信 12/12 已满；本轮只建档不发） |
+| 备注 | 价值点：网表/逻辑门的**功能感知神经表示**（结构 + 功能仿真监督）→ serves **harness / designflow / vision / zhulong**；与 PI Qiang Xu（#438，已发信 #196）同组。 |
+
+### 653. Min Li
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Min Li（`语言=中文(判据=拼音姓名族属 + 香港中文大学中文机构；⚠️ 极常见同名，注意消歧)`） |
+| 机构 | **The Chinese University of Hong Kong（CUHK，CSE）**（DeepGate 共同一作；PDF 首页机构） |
+| 代表论文 | **DeepGate: Learning Neural Representations of Logic Gates**（`2111.14616`，B 轨 #689，共同一作 / 共 6 人，DAC 2022，被引 109） |
+| 邮箱 | **`mli@cse.cuhk.edu.hk`**（B 级：PDF 首页作者块明文；同名多人 ⇒ 不据此单独发信，须先消歧） |
+| 主页 | 未可靠定位（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪**（今日发信 12/12 已满；本轮只建档不发） |
+| 备注 | 价值点：circuit representation learning（门级 GNN + 功能监督）→ serves **harness / designflow**；⚠️「Min Li」为高重名，**发信前须以 CUHK CSE 主页/论文消歧确认本人**，否则不发。 |
+
+### 654. Sachin S. Sapatnekar
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Sachin S. Sapatnekar（`语言=英文(判据=姓名族属非中日韩 + 美国机构 University of Minnesota)`） |
+| 机构 | **University of Minnesota（ECE）**（ALIGN 资深作者；模拟/时序 EDA 权威；PDF 机构） |
+| 代表论文 | **ALIGN: A System for Automating Analog Layout**（`2008.10682`，B 轨 #691，资深作者 / 共 14 人，IEEE Design & Test 2021，被引 100） |
+| 邮箱 | 论文内未见清晰公开邮箱（未找到；不猜；可后续查 UMN 官方人员页） |
+| 主页 | 未可靠定位（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪**（今日发信 12/12 已满；本轮只建档不发） |
+| 备注 | 价值点：**模拟版图自动化**（网表 → 参数化版图，开源）→ serves **designflow / zhulong / harness / vision**；模拟域工具链重，扩题须先解决可离线复跑与许可。 |

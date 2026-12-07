@@ -11460,3 +11460,48 @@
 | 与我们工作的关系 | **harness（主 · 生成质量判分）· data（次 · 指令/摘要质量筛）· designflow（次 · 自然语言交付物评分）**：<b>动作</b>：① 对我们生成的解释 / 报告类文本，用 BERTScore-F1 作为**辅助**指标，但必须报**所用编码器与语言**（中英模型不同、跨语言不可比），且与人工抽样校准后才进结论；② 对代码 / Verilog 等结构化输出**不用** BERTScore 当功能判分（它测语义相似、不测可执行正确性）；③ 若做摘要或需求抽取的数据筛，可作为廉价预筛，阈值先在标注样本上定，不直接拍板。 |
 | 首次收录 | **2026-12-07**（r364 · 15:0x） |
 | 核验状态 | abs（arXiv API `id_list`）**`200`**（5 作者逐字，`primary_category=cs.CL`，2019-04-21；comment=`Code available at https://github.com/Tiiiger/bert_score; To appear in ICLR2020`）+ OpenAlex **`200`**（10,640；conference-paper，ICLR）+ PDF **`200`**（2,197,308 B **<5MB**，`%PDF-` / `%%EOF`，`pdftotext` 20,430 词可解析；PDF 首页明文 `{vk352,fw245,kilian}@cornell.edu`、`yoav@cs.cornell.edu`、`tzhang@asapp.com`） |
+
+## 689. DeepGate: Learning Neural Representations of Logic Gates（DeepGate）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | DeepGate: Learning Neural Representations of Logic Gates |
+| 作者（前 3） | Min Li（共同一作）· Sadaf Khan（共同一作）· Zhengyuan Shi（共同一作）（共 **6** 位：+ Naixing Wang / Yu Huang / Qiang Xu；The Chinese University of Hong Kong / Huawei Technologies；abs `citation_author` 逐字核） |
+| 年份 | **2021**（abs `published` = 2021-11-26；updated 2022-04-21，DAC 2022 版） |
+| 会议 / 期刊 | **DAC 2022**（arXiv `comment` = `Accepted by DAC2022`；OpenAlex `type=conference-paper`、`source=ACM/IEEE Design Automation Conference (DAC)`） |
+| 被引数 | **109**（OpenAlex `10.48550/arxiv.2111.14616`，查询日 **2026-12-07**；**<500 按「本领域权威 / 电路表示学习标志性工作」收**） |
+| arXiv / DOI | <https://arxiv.org/abs/2111.14616> ｜ `10.48550/arxiv.2111.14616` |
+| 一句话贡献 | 提出 **DeepGate**：面向**逻辑门级电路**的**神经表示学习**框架，用**图神经网络（GNN）**在电路结构（有向图）上学习门级嵌入，并以**功能仿真值（概率 0/1）**作**功能监督**，使嵌入同时编码**结构**与**功能行为**；可作为多种下游 EDA 任务的通用 circuit embedding，是「电路 = 图 + 功能」表示方向的系统化工作。 |
+| 与我们工作的关系 | **harness（主 · 电路级特征/判分）· designflow（主 · 造题时的电路表示）· vision（次 · 波形/网表联合表示）· zhulong（次 · 任务特征）**：<b>动作</b>：① 造/评 EDA 题时，可把 RTL / 网表先编码为 **DeepGate 式图 + 仿真标签**，用于**难度分层**（按结构复杂度 + 功能约束紧度）而非只看代码行数；② 作为 fail 分析的特征来源（结构 vs 功能失败区分）；③ **注意**：DeepGate 属「有监督电路表示」，**不可**当「不看图也能做对」的捷径 —— 看图题仍须保留看图要求。 |
+| 首次收录 | **2026-12-07**（r365 · 18:0x） |
+| 核验状态 | abs（arXiv API `id_list`）**`200`**（6 作者逐字，`primary_category=cs.LG`，2021-11-26；comment=`Accepted by DAC2022`）+ OpenAlex **`200`**（109；conference-paper，DAC）+ PDF **`200`**（499,402 B **<5MB**，`%PDF-` / `%%EOF`，`pdftotext` 5,573 词可解析；PDF 首页明文 `{mli, skhan, zyshi21, qxu}@cse.cuhk.edu.hk`，机构 CUHK / Huawei） |
+
+## 690. DeepGate2: Functionality-Aware Circuit Representation Learning（DeepGate2）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | DeepGate2: Functionality-Aware Circuit Representation Learning |
+| 作者（前 3） | Zhengyuan Shi · Hongyang Pan · Sadaf Khan（共 **10** 位：+ Min Li / Yi Liu / Junhua Huang / Hui-Ling Zhen / Mingxuan Yuan / Zhufei Chu / Qiang Xu；The Chinese University of Hong Kong / Ningbo University / Noah's Ark Lab〔Huawei〕；abs `citation_author` 逐字核） |
+| 年份 | **2023**（abs `published` = 2023-05-25，v1） |
+| 会议 / 期刊 | 论文 `comment` 空、OpenAlex DOI 记录 `type=conference-paper` 但 `source`/`host` 未返回（**如实标注：会议未由一手页面核到**；作者组另文属 EDA 会议系，不臆断具体会议） |
+| 被引数 | **98**（OpenAlex `10.48550/arxiv.2305.16373`，查询日 **2026-12-07**；**<500 按「本领域权威 / 电路表示学习标志性工作」收**） |
+| arXiv / DOI | <https://arxiv.org/abs/2305.16373> ｜ `10.48550/arxiv.2305.16373` |
+| 一句话贡献 | 提出 **DeepGate2**：**功能感知**的电路表示学习，针对前作 **DeepGate 功能监督弱、模型设计有缺陷**，引入更强的**功能一致性监督**（门输出真值表的 probability / 0/1 建模）与改进的消息传递，使门级嵌入在**下游 EDA 与逻辑推理任务**上显著优于 DeepGate，强调电路表示须**同时**抓住**结构**与**功能**。 |
+| 与我们工作的关系 | **harness（主 · 电路级特征/判分）· designflow（主 · 造题表示与难度）· vision（次）· zhulong（次）**：<b>动作</b>：① 与 DeepGate 配套，为网表/RTL 提供**功能感知**嵌入，用于 EDA 题**难度分层**与**失败归因**（结构错 vs 功能错）；② **功能监督**口径可借鉴到 harness 的「功能等价 / 真值表覆盖」类断言（不替代 `check.py` 可执行判分）；③ 同前作，**有监督表示**，不得当作绕开看图的捷径。 |
+| 首次收录 | **2026-12-07**（r365 · 18:0x） |
+| 核验状态 | abs（arXiv API `id_list`）**`200`**（10 作者逐字，`primary_category=cs.LG`，2023-05-25；comment 空）+ OpenAlex **`200`**（98；conference-paper，source 未返回）+ PDF **`200`**（523,126 B **<5MB**，`%PDF-` / `%%EOF`，`pdftotext` 8,731 词可解析；PDF 首页明文 `{zyshi21, skhan, mli, yliu22, qxu}@cse.cuhk.edu.hk`，机构 CUHK / Ningbo / Huawei Noah's Ark） |
+
+## 691. ALIGN: A System for Automating Analog Layout（ALIGN）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | ALIGN: A System for Automating Analog Layout |
+| 作者（前 3） | Tonmoy Dhar · Kishor Kunal · Yaguang Li（共 **14** 位：+ Meghna Madhusudan / Jitesh Poojary / Arvind K. Sharma / Wenbin Xu / Steven M. Burns / Ramesh Harjani / Jiang Hu / Desmond A. Kirkpatrick / Parijat Mukherjee / Sachin S. Sapatnekar / Soner Yaldiz；University of Minnesota / Intel Labs 等；abs `citation_author` 逐字核） |
+| 年份 | **2020**（abs `published` = 2020-08-24；`journal_ref` = IEEE Design & Test, Vol. 38, No. 2, pp. 8-18, April 2021） |
+| 会议 / 期刊 | **IEEE Design & Test（2021, 38(2):8-18）**（arXiv `journal_ref` 明文；OpenAlex `type=article`、`source=IEEE Design and Test`） |
+| 被引数 | **100**（OpenAlex `10.48550/arxiv.2008.10682`，查询日 **2026-12-07**；**<500 按「本领域权威 / 模拟版图自动化标志性系统」收**） |
+| arXiv / DOI | <https://arxiv.org/abs/2008.10682> ｜ `10.48550/arxiv.2008.10682` |
+| 一句话贡献 | 提出 **ALIGN**：**开源**的**模拟电路版图自动化**系统，把**模拟电路网表**编译为**参数化版图**（device generator + 基于**图/约束**的自动布局布线 + 设计规则感知），用**程序化**方式替代人工手绘模拟版图，目标是在保持**电学性能**下大幅降低模拟版图设计成本；是「**模拟 EDA + 自动化**」的标志性开源工作。 |
+| 与我们工作的关系 | **designflow（主 · 模拟/版图域造题）· zhulong（主 · 模拟域任务与判分）· harness（次 · 版图类交付物判分）· vision（次 · 版图/版图截图理解）**：<b>动作</b>：① EDA-Flow-Bench 若扩**模拟 / 版图**域，可参考 ALIGN 的「网表 → 参数化版图」**可执行**流水线设**可离线复跑**采样与判分（DRC / 电学约束），而非只判文本；② 版图/版图截图可作**看图题**素材（保持「不看图做不对」）；③ 模拟域工具链重、许可复杂 ⇒ 若 `.75` 缺工具则按铁律记 `infra`，不降级成文本题。 |
+| 首次收录 | **2026-12-07**（r365 · 18:0x） |
+| 核验状态 | abs（arXiv API `id_list`）**`200`**（14 作者逐字，`primary_category=cs.AR`，2020-08-24；`journal_ref`=IEEE Design & Test 38(2):8-18, April 2021）+ OpenAlex **`200`**（100；article，IEEE Design and Test）+ PDF **`200`**（4,827,864 B **<5MB**，`%PDF-` / `%%EOF`，`pdftotext` 5,145 词可解析；PDF 未见清晰作者邮箱） |
