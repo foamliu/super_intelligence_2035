@@ -4,14 +4,18 @@ WAITING: 0
 
 ```
 PHASE:        429 污染修复 · rerun 121 cases (project key gw_proxy:9100)
-已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 ✅ · 9×200 run3 killed/paused · 121 429-suspect identified · rerun running · arm0 3/17 done (case1=39945B/10.16M tok, case2=2430B/2.29M tok, case3=2486B/7.97M tok)
-当前动作:     wake865 11:12 · rerun PID 1760079 (etimes=4082s≈68min) arm0 case 4/17 starting · gw_proxy:9100 1140 calls/5min 0 errors last call 11:12:11 ✅ · 9×200 run3 no processes ✅ · load 24/224 · mem 1.1TB/2TB · top CPU=pretrain not harness ✅ · progress: 3/121 total done
+已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 ✅ · 9×200 run3 killed/paused · 121 429-suspect identified · rerun restarted (prev PID 1760079 died after 3/121) · arm0 0/17 (restarted from scratch, prev 3 will be rerun)
+当前动作:     wake866 11:18 · rerun PID 2747805 (ppid=1 detached) arm0 predict 17 pending · gw_proxy:9100 3 calls/5min last call 11:14:27 ✅ · 9×200 run3 no processes ✅ · load 22.8/224 · mem 1145G/2015G avail 809G · top CPU=pretrain not harness ✅ · progress: 0/121 (restarted)
 下一步:       等 rerun 121 cases 完成 → re-eval 9 arms → regenerate report (run2 v2) → resume 9×200 run3
 阻塞:         无 (project key 可用，rerun in background)
 ERROR_COUNT:  0
 ```
 
-## 🔴 429 污染修复 · wake865 11:12 · rerun healthy, arm0 3/17 done, case 4/17 starting
+## 🔴 429 污染修复 · wake866 11:18 · rerun RESTARTED (prev died after 3/121), arm0 0/17 pending
+
+- **wake866 11:18**: rerun PID 2747805 (ppid=1, etimes=128s) healthy · arm0 predict 17 pending (script deleted all 17 old preds including 3 already rerun → those 3 will rerun again, minor waste) · gw_proxy:9100 PID 1559437 alive, 3 calls/5min last call 11:14:27 ✅ · 9×200 run3 no processes ✅ · load 22.83/224 · mem 1145G/2015G avail 809G · top CPU=pretrain not harness ✅ · rerun script auto-proceeds: 9 arms predict → 9 arms eval → report regen
+- **prev rerun PID 1760079 died** sometime after 11:11 (last log entry arm0 case3 done 11:11:42) · root cause: likely opencode session termination killed child despite setsid · new rerun launched with setsid+nohup via `setsid bash rerun_429_polluted.sh > /tmp/rerun429_restart.log 2>&1 < /dev/null &`
+- **ETA**: 121 cases × ~15-30min/case serial (workers=1) ≈ 30-60h total · project key budget 500M/5h sufficient (121 × 3.71M = 449M total)
 
 - **wake865 11:12**: rerun PID 1760079 (etimes=4082s≈68min) healthy · arm0 3/17 done (astropy-7671=39945B/10.16M tok, astropy-8707=2430B/2.29M tok, astropy-8872=2486B/7.97M tok/404 API calls) → case 4/17 starting · gw_proxy:9100 1140 calls/5min 0 errors 0 429s last call 11:12:11 ✅ · 9×200 run3 no processes ✅ · load 24/224 · mem 1.1TB/2TB · top CPU=pretrain(142%) not harness ✅ · stale gw_proxy PID 2960166 (port 9090) leftover 0% CPU not interfering · rerun script auto-proceeds: 9 arms predict → 9 arms eval → report regen
 - **ETA**: 118 remaining × ~23min/case avg (case1=30min timeout, case2=8min, case3=30min) ≈ 45h total serial
