@@ -9,7 +9,8 @@
 > ⚠️ 首轮（11:3x）`api.semanticscholar.org` 连续返回 `HTTP 429 Too Many Requests`（两次实测）⇒ **S2 未查**，不写估算值；第二轮**未再请求 S2**（仍记为「未查」）。Google Scholar 本机不可达。**不同来源被引数口径不同，禁止跨源比较**。
 >
 > **元数据核验**：标题 / 首次提交日 均取自 arXiv 官方 API（`export.arxiv.org/api/query?id_list=...`，2026-11-11 两轮实测 `HTTP 200` + `application/atom+xml; charset=utf-8`，首轮 4/4、第二轮 4/4 = 累计 8/8）。
-**本轮快照**：累计 **715** 条（**r373 · 2026-12-08 21:0x +3 → 715**（承接 r372 的 #710–#712 = 712；B 轨补「持续学习/灾难性遗忘 / 缓存访问时间-能耗-面积解析模型 / 长音频离散化 + 分层自回归生成」三处真空白）：Overcoming catastrophic forgetting in neural networks（EWC）`1612.00796`（**13,467** / Crossref 6,961，PNAS 2017，DeepMind；Fisher 信息近似参数重要度 + 二次惩罚做顺序学习防遗忘，posttrain/harness）/ CACTI `10.1109/4.509850`（**942** / Crossref 626，IEEE JSSC 1996，Toronto/DEC WRL；缓存访问时间-周期时间解析模型，data/harness）/ Jukebox `2005.00341`（**1,403**，arXiv 2020，OpenAI；多尺度 VQ-VAE + 分层自回归生成分钟级含歌声音乐，video/data）；核验 OpenAlex 3/3 `200` + Crossref 2/2 `200`（Jukebox arXiv DOI 走 DataCite、Crossref 未收录，如实标注）+ arXiv API 2/2 `200` + arXiv PDF 2/2 `200`（1,250,137 / 4,337,599 B，均 <5MB，`pdftotext` 7,963 / 12,777 词）；CACTI 无 arXiv、PDF 因 IEEE 付费墙未取；3 条条目级查重 0 命中；覆盖轴 = 持续学习/防遗忘（posttrain·harness）/ 存储缓存解析建模（data·harness，长鑫存储方向）/ 音频 token 化生成（video·data）；本轮归属：posttrain +1 · harness +2 · data +2 · video +1 · pretrain +0 · vision +0 · zhulong +0 · designflow +0）
+**本轮快照**：累计 **718** 条（**r374 · 2026-12-09 00:0x +3 → 718**（承接 r373 的 #713–#715 = 715；B 轨补「ATPG 测试生成 / 网表划分 / 版图压缩」三处 EDA 验证-物理真空白，三篇均**非 arXiv**、OpenAlex + Crossref 双源被引 + DOI，条目级查重 0 命中）：Diagnosis of Automata Failures: A Calculus and a Method〔D-algorithm〕`10.1147/rd.104.0278`（**1,013** / Crossref 641，IBM J. Research and Development 1966，IBM Research；D 立方体代数 + D-drive/一致性/回溯的组合电路 ATPG 奠基，designflow/harness/zhulong）/ A Linear-Time Heuristic for Improving Network Partitions〔FM〕`10.1109/dac.1982.1585498`（**2,749** / Crossref 1,230，DAC 1982，General Electric；线性时间 min-cut 划分 + 增益桶数据结构，designflow/zhulong/harness）/ An Algorithm to Compact a VLSI Symbolic Layout with Mixed Constraints〔Liao-Wong〕`10.1109/tcad.1983.1270022`（**127** / Crossref 77，IEEE TCAD 1983，IBM Research；约束图最长路径 + 支持下界/上界/等式混合约束的一维符号版图压缩，被引<500 按「开创范式/本领域权威」收，designflow/zhulong/harness）；本轮归属：designflow +3 · zhulong +3 · harness +3 · pretrain/posttrain/vision/data 各 +0）
+**本轮快照（前一）**：累计 **715** 条（**r373 · 2026-12-08 21:0x +3 → 715**（承接 r372 的 #710–#712 = 712；B 轨补「持续学习/灾难性遗忘 / 缓存访问时间-能耗-面积解析模型 / 长音频离散化 + 分层自回归生成」三处真空白）：Overcoming catastrophic forgetting in neural networks（EWC）`1612.00796`（**13,467** / Crossref 6,961，PNAS 2017，DeepMind；Fisher 信息近似参数重要度 + 二次惩罚做顺序学习防遗忘，posttrain/harness）/ CACTI `10.1109/4.509850`（**942** / Crossref 626，IEEE JSSC 1996，Toronto/DEC WRL；缓存访问时间-周期时间解析模型，data/harness）/ Jukebox `2005.00341`（**1,403**，arXiv 2020，OpenAI；多尺度 VQ-VAE + 分层自回归生成分钟级含歌声音乐，video/data）；核验 OpenAlex 3/3 `200` + Crossref 2/2 `200`（Jukebox arXiv DOI 走 DataCite、Crossref 未收录，如实标注）+ arXiv API 2/2 `200` + arXiv PDF 2/2 `200`（1,250,137 / 4,337,599 B，均 <5MB，`pdftotext` 7,963 / 12,777 词）；CACTI 无 arXiv、PDF 因 IEEE 付费墙未取；3 条条目级查重 0 命中；覆盖轴 = 持续学习/防遗忘（posttrain·harness）/ 存储缓存解析建模（data·harness，长鑫存储方向）/ 音频 token 化生成（video·data）；本轮归属：posttrain +1 · harness +2 · data +2 · video +1 · pretrain +0 · vision +0 · zhulong +0 · designflow +0）
 **本轮快照（前一）**：累计 **712** 条（**r372 · 2026-12-08 19:2x +3 → 712**（承接 r371 的 #707–#709 = 709；B 轨补「DRAM 访存调度 / 功耗-热(HotSpot) / 时钟树 CTS 零偏斜」三处真空白，三篇均**非 arXiv**、OpenAlex + Crossref 双源被引 + DOI，标题条目级查重 0 命中）：Memory access scheduling `10.1145/339647.339668`（**947** / Crossref 468，ISCA 2000，Rice；DRAM 3-D bank/row/column 局部性重排，保守 +40% / 激进 +93% 带宽，data/harness）/ HotSpot compact thermal modeling `10.1109/tvlsi.2006.876103`（**1,213** / Crossref 933，IEEE TVLSI 2006，U Virginia；叠层封装紧凑热模型 + 互连自热，pre-RTL/presynthesis 静态+瞬态温度，designflow/harness/zhulong）/ An exact zero-skew clock routing algorithm `10.1109/43.205004`（**230** / Crossref 169，IEEE TCAD 1993，NTHU；Elmore 延迟下自底向上精确零偏斜 CTS，被引<500 按「开创范式/本领域权威」收，designflow/zhulong/harness）；本轮归属：designflow +2 · harness +3 · zhulong +2 · data +1 · pretrain +0 · vision +0 · posttrain +0 · SLM +0）
 **本轮快照（前一）**：累计 **709** 条（**r371 · 2026-12-08 12:0x +3 → 709**（承接 r370 的 #704–#706 = 706；B 轨补「低功耗 CMOS / 静态时序 STA / ABC 综合-验证」三处经典空白，均非 arXiv、OpenAlex + Crossref 双源被引 + DOI，标题条目级查重 0 命中））
 **本轮快照（前一）**：累计 **706** 条（**r370 · 2026-12-08 09:0x +3 → 706**（承接 r369 的 #701–#703 = 703；B 轨补「FPGA 布线 / LUT 工艺映射 / DRAM 现场可靠性」三处真空白，三篇均**非 arXiv**、以 OpenAlex+Crossref 双源被引 + DOI 核验）：PathFinder `10.1145/201310.201328`（**929** / Crossref 365，FPGA 1995，U Washington；迭代协商 + history congestion 挤离过度占用、收敛全布通且近布局最优延迟，designflow/zhulong/harness）/ FlowMap `10.1109/43.273754`（**688** / Crossref 445，IEEE TCAD 1994，UCLA；LUT 映射深度最优 = 多项式可解、关键 = 最小高度 K-可行割，designflow/zhulong/harness）/ DRAM Errors in the Wild `10.1145/1555349.1555372`（**579** / Crossref 381，SIGMETRICS 2009，Toronto/Google；2.5 年数百万 DIMM-days 现场错误率、与厂商/工艺/温度相关，data/harness）；核验 OpenAlex 3/3 `200` + Crossref 3/3 `200` + DOI；三篇均**无 arXiv**、PDF 因 ACM/IEEE 付费墙**未取**（摘要据 OpenAlex `abstract_inverted_index` 重建，如实标注）；3 条标题条目级查重 0 命中；本轮归属：designflow +3 · zhulong +3 · harness +3 · data +2 · pretrain +0 · vision +0 · posttrain +0 · SLM +0）
@@ -11875,3 +11876,48 @@
 | 与我们工作的关系 | **video（主 · 成片音轨 / 配乐生成与音频 token 化）/ data（次 · 长音频离散化与码本规模口径）**。<b>动作</b>：① 视频线「分镜帧 → I2V → 旁白 → 音效/配乐」链路里，Jukebox 的「多尺度 VQ-VAE + 分层自回归」可作**配乐/音轨生成**的方法参照（与已收 WaveNet/Whisper/Tacotron 2/FastSpeech 2 同属音频轴）；② 其「长序列离散码 + 分层先验」与 SORA 的**时空 token 化**思路可并列；③ Jukebox 生成质量与**推理成本**高，落地需评估。 |
 | 首次收录 | **2026-12-08**（r373 · 21:0x） |
 | 核验状态 | OpenAlex **`200`**（1,403；preprint，arXiv；2020；OpenAI）+ arXiv API **`200`**（`published` = 2020-04-30T09:02:45Z，eess.AS/cs.LG）+ PDF **`200`**（4,337,599 B < 5MB，`%PDF-` + `pdftotext` 12,777 词可解析）；Crossref 未收录（arXiv DOI 走 DataCite，如实标注）；条目级查重 0 命中（表内无 Jukebox） |
+
+## 716. Diagnosis of Automata Failures: A Calculus and a Method（D-algorithm）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Diagnosis of Automata Failures: A Calculus and a Method |
+| 作者（前 3） | J. Paul Roth（**独著，共 1 位**；IBM Research - Thomas J. Watson Research Center） |
+| 年份 | **1966**（IBM Journal of Research and Development 10(4):278–291） |
+| 会议 / 期刊 | **IBM Journal of Research and Development**（OpenAlex source；Crossref 题名一致） |
+| 被引数 | **1,013**（OpenAlex `10.1147/rd.104.0278`，查询日 **2026-12-09**；Crossref `is-referenced-by-count` = 641） |
+| arXiv / DOI | 无 arXiv（1966 年）｜DOI <https://doi.org/10.1147/rd.104.0278> |
+| 一句话贡献 | 提出 **D 立方体演算（calculus of D-cubes）** 与 **D-algorithm**：用 D 符号统一表示故障传播（D-drive）、一致性操作（consistency）与回溯，第一次给出可**自动化**的组合电路**测试生成（ATPG）**与故障诊断算法——是结构化 ATPG 与故障诊断方法学的源头。 |
+| 与我们工作的关系 | **designflow（主 · 数字电路验证/故障类任务的 ground-truth 语义来源）/ harness（次 · 可验证判分与反例）/ zhulong（次）**。<b>动作</b>：① ATPG 的「故障→可探测测试向量」是验证类 EDA 题目「什么叫做对」的语义来源；② D-algorithm 的「传播—一致性—回溯」框架可帮设计**可验证、可出反例**的判分断言（而非只看脚本返回 0）；③ 与已收 #703 GRASP（SAT）、#699 ROBDD（等价检查）同属「形式验证/测试」轴。 |
+| 首次收录 | **2026-12-09**（r374 · 00:0x） |
+| 核验状态 | OpenAlex **`200`**（1,013；article，IBM J. R&D；1966；IBM Research）+ Crossref **`200`**（641）+ DOI `10.1147/rd.104.0278`；无 arXiv；PDF 因付费墙**未取**（一句话贡献据 OpenAlex `abstract_inverted_index` 重建 + 公认方法学表述，未据原文逐字核数） |
+
+## 717. A Linear-Time Heuristic for Improving Network Partitions（Fiduccia–Mattheyses）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | A Linear-Time Heuristic for Improving Network Partitions |
+| 作者（前 3） | Charles M. Fiduccia · Robert M. Mattheyses（**共 2 位**；General Electric〔OpenAlex 机构核〕） |
+| 年份 | **1982**（ACM/IEEE Design Automation Conference, DAC 1982） |
+| 会议 / 期刊 | **ACM/IEEE Design Automation Conference (DAC)**（OpenAlex source；Crossref 题名一致） |
+| 被引数 | **2,749**（OpenAlex `10.1109/dac.1982.1585498`，查询日 **2026-12-09**；Crossref `is-referenced-by-count` = 1,230） |
+| arXiv / DOI | 无 arXiv（1982 年）｜DOI <https://doi.org/10.1109/dac.1982.1585498> |
+| 一句话贡献 | 提出 **FM 划分启发式**（在 Balanced Min-Cut 基础上改进）：每趟计算时间**随网络规模线性增长**、按**单元大小**而非单元个数维持块平衡、用**增益桶数据结构**避免重复搜索最佳待移单元、只更新受每次移动影响的单元；是网表/超图划分的经典基线，广泛用于布局与多级分区。 |
+| 与我们工作的关系 | **designflow（主 · 布局/划分类任务的经典基线 ground truth）/ zhulong（次 · 算法类评测基线）/ harness（次）**。<b>动作</b>：① FM 的 min-cut 划分 + 块平衡约束是网表划分类 EDA 题目的经典参照与合法性口径；② 可作 designflow 划分任务的「合法解 vs 最优解」对照，以及 zhulong 算法类题的基线解法；③ 与 #702 GORDIAN（解析式布局的划分/切片）、#704 PathFinder（布线）互补，共同覆盖布局-划分-布线主干。 |
+| 首次收录 | **2026-12-09**（r374 · 00:0x） |
+| 核验状态 | OpenAlex **`200`**（2,749；article，DAC；1982；General Electric）+ Crossref **`200`**（1,230）+ DOI `10.1109/dac.1982.1585498`；无 arXiv；PDF 因 ACM/IEEE 付费墙**未取**（一句话贡献据 OpenAlex `abstract_inverted_index` 重建，未据原文逐字核数） |
+
+## 718. An Algorithm to Compact a VLSI Symbolic Layout with Mixed Constraints
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | An Algorithm to Compact a VLSI Symbolic Layout with Mixed Constraints |
+| 作者（前 3） | Yuh-Zen Liao · C.K. Wong（**共 2 位**；IBM Research - Thomas J. Watson Research Center〔OpenAlex 机构核〕） |
+| 年份 | **1983**（IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems） |
+| 会议 / 期刊 | **IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems（IEEE TCAD）** |
+| 被引数 | **127**（OpenAlex `10.1109/tcad.1983.1270022`，查询日 **2026-12-09**；Crossref `is-referenced-by-count` = 77；被引<500，按「开创范式/本领域权威」收，同 #712 zero-skew CTS 先例） |
+| arXiv / DOI | 无 arXiv（1983 年）｜DOI <https://doi.org/10.1109/tcad.1983.1270022> |
+| 一句话贡献 | 把 VLSI **符号版图压缩（symbolic layout compaction）** 建模为**约束图上的最长路径**问题，并扩展以支持 **equality / upper-bound 等混合约束**（传统方法只支持 lower-bound 间距），使设计者能对选定掩膜元素对加等式或上界约束、用一个图论算法高效求解**一维压缩**。 |
+| 与我们工作的关系 | **designflow（主 · 版图/几何合法性任务的约束建模与 DRC 间距语义）/ zhulong（次）/ harness（次）**。<b>动作</b>：① 「约束图 + 最长路径」是版图几何合法性（间距下界 + 对齐/上界 + 等式）任务的经典建模范式，可指导 designflow 版图题「约束 → 可验证 check 断言」的写法（间距 ≥ d、对齐 = 相等、上界 ≤ u）；② 与 #692 TritonRoute / #693 Dr. CU（detailed routing，含 min-area / DRC-clean）互补，补「压缩/几何约束」这一物理设计环节。 |
+| 首次收录 | **2026-12-09**（r374 · 00:0x） |
+| 核验状态 | OpenAlex **`200`**（127；article，IEEE TCAD；1983；IBM Research）+ Crossref **`200`**（77）+ DOI `10.1109/tcad.1983.1270022`；无 arXiv；PDF 因 IEEE 付费墙**未取**（一句话贡献据 OpenAlex `abstract_inverted_index` 重建，未据原文逐字核数） |

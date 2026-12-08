@@ -5794,3 +5794,8 @@
 | 2026-12-08 | 2612.07966 | A Simple World Action Model | cs.RO | 收录 |
 | 2026-12-08 | 2612.07908 | AI Agents Can Self-Govern | cs.AI | 收录 |
 | 2026-12-08 | 2612.07885 | No Silver Bullets for Top-Ranked ARC-AGI-2 & 3 Agents | cs.AI | 收录 |
+| 2026-12-09 | 2612.11467 | Can Area and Delay Feedback Improve Four-Run Logic Synthesis? | cs.AR | 收录 |
+| 2026-12-09 | 2612.11646 | Outcome-Gated Reread Credit: Zero-Hyperparameter Token-Level Credit Assignment for Grounded RLVR | cs.AI | 收录 |
+| 2026-12-09 | 2612.11620 | What Learned KV-Cache Compensation Actually Repairs | cs.LG | 收录 |
+| 2026-12-09 | 2612.11691 | Imitation Imports a Teacher's Mistakes; Selection Entrenches the Student's Own | cs.LG | 收录 |
+| 2026-12-09 | 2612.11710 | How Should We Scale Visual Generation at Test Time? Depth, Breadth, and Hybrid Strategies | cs.CV | 收录 |

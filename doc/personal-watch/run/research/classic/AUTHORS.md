@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-09 00:0x · r374 · 00:00 时窗）**：作者 **683** 人（编号最大 **683**，本轮 **+6**：J. Paul Roth〔IBM Research，D-algorithm 独著；无当前邮箱〕/ Charles M. Fiduccia〔GE，FM 一作；无明文邮箱〕/ Yuh-Zen Liao〔IBM Research，版图压缩一作；无明文邮箱〕/Chengzhu Zhang〔CUFE，四跑综合 `2612.11467` 对应作者；`chase.z.zhang@gmail.com` PDF 明文 A 级，已发信 #304〕/ Jinyuan Zhang〔Hubei Univ，ARG `2612.11646`；`jinyuanzhang@stu.hubu.edu.cn` PDF 明文 A 级，已发信 #305〕/ Satyam Rai〔CalKV `2612.11620`；`satyamrai@kyouma45.com` PDF 明文 A 级，已发信 #306〕；X 均未找到不猜）· X 已核验 **239**（+0）· 已发信 **306**（本轮 **+3**：#304/#305 中文、#306 英文，`SENT OK`；今日 **3/12**）· 实质回信 **13 封 / 12 位作者**（发出口径 13/306 ≈**4.25%**；IMAP 只读 INBOX **97**，`SINCE 08-Dec-2026` = 6 全已知，[97] Xiaobo Chen 承接待答 ⇒ **0 新实质回信、0 新退信**）· 自动 1 · 退信 **24** · 无应答(>14d) 32 · 未到期 **236** ⇒ 13+1+24+32+236=**306** ✔
 > **当前计数（2026-12-08 21:0x · r373 · 21:00 时窗）**：作者 **677** 人（编号最大 **677**，本轮 **+3**：James Kirkpatrick〔DeepMind，EWC 一作〕/ Norman P. Jouppi〔Google TPU，CACTI〕/ Razvan Pascanu〔DeepMind，EWC 二作〕）· X 已核验 **239**（**+0**：三人均未读到可核验本人 X 外链——`@NormanJouppi`/`@rpascanu` 均 `404`，不猜）· 已发信 **303**（本轮 **+0**：三新经典作者均 DeepMind/Google/OpenAI、主页无明文邮箱 ⇒ 只建档不发；今日 **7/12**）· 实质回信 **13 封 / 12 位作者**（发出口径 13/303 ≈**4.29%**；IMAP 只读 INBOX **98**，`SINCE 08-Dec-2026` = 6 全已知，[98] Xiaobo Chen 承接待答 ⇒ **0 新实质回信、0 新退信**）· 自动 1 · 退信 **24** · 无应答(>14d) 32 · 未到期 **233** ⇒ 实质13+自动1+退信24+无应答32+未到期233=**303** ✔
 > **当前计数（2026-12-08 19:2x · r372 · 19:00 时窗〔补 18:00〕）**：作者 **674** 人（编号最大 **674**，本轮 **+3**：Ren-Song Tsay〔NTHU，零偏斜 CTS 唯一作者；主页 404、邮箱未核待跟踪〕/ Scott Rixner〔Rice，Memory access scheduling 一作；`rixner@rice.edu` 主页明文 rixner[at]rice.edu A 级，已发信 #302〕/ Kevin Skadron〔U Virginia，HotSpot 资深/通讯作者；`skadron@virginia.edu` 主页明文 A 级，已发信 #303〕；X 未找到不猜〔`@rixner`=「Danielle」、`@skadron`=「putra satrya」均他人〕· X 已核验 **239** 不变）· 已发信 **303**（本轮 **+2**：#302 Scott Rixner〔Memory access scheduling #710，英文 178 词，`rixner@rice.edu` A 级〕/ #303 Kevin Skadron〔HotSpot #711，英文 153 词，`skadron@virginia.edu` A 级〕，`SENT OK 19:24:18 / 19:24:21`；今日 **7/12**；Tsay 邮箱未核 ⇒ 只建档不发）· 实质回信 **13 封 / 12 位作者**（发出口径 13/303 ≈**4.29%**；IMAP 只读 INBOX **98**，`SINCE 08-Dec-2026` = **6**：`[93]` Xiaobo Chen〔Green CI，承接待答〕+ `[94]` Aaron Sarna〔SupCon，称未做〕+ `[95]` 招行对账单〔营销〕+ `[96]` #295 退信 + `[97]` Facebook 营销 + `[98]` Xiaobo Chen 跟进〔「今天会议多，明天回复你的问题」⇒ 仍承接待答〕 ⇒ **0 新实质回信、0 新退信**）· 自动 1 · 退信 **24** · 无应答(>14d) 32 · 未到期 **233**（本轮 #302/#303 +2）⇒ 实质13+自动1+退信24+无应答32+未到期233=**303** ✔
 > **当前计数（2026-12-08 12:0x · r371 · 12:00 时窗）**：作者 **671** 人（编号最大 **671**，本轮 **+3**：Alan Mishchenko〔UC Berkeley，ABC 共同作者；`alanmi@berkeley.edu` 主页明文 A 级，已发信 #301〕/ Anantha P. Chandrakasan〔MIT 现，论文时 UC Berkeley；低功耗一作；邮箱未核待跟踪〕/ Robert W. Brodersen〔UC Berkeley emeritus；低功耗共同作者；邮箱未核待跟踪〕；X 未找到不猜 · X 已核验 **239** 不变）
@@ -9347,3 +9348,81 @@
 | X 账号 | 未找到 X（`x.com/rpascanu` GET `404` ⇒ 不猜） |
 | 状态 | **待跟踪**（只建档不发；邮箱未核） |
 | 备注 | 价值点：**灾难性遗忘 / RNN 训练稳定（梯度裁剪）** → serves **posttrain（防遗忘、RL 训练稳定性）/ pretrain（梯度裁剪与长程训练）**。 |
+
+### 678. J. Paul Roth
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | J. Paul Roth |
+| 机构 | IBM Research - Thomas J. Watson Research Center（D-algorithm 独著） |
+| 代表论文 | Diagnosis of Automata Failures: A Calculus and a Method（D-algorithm，B 轨 #716，IBM J. Research and Development 1966，被引 OpenAlex 1,013 / Crossref 641） |
+| 邮箱 | 未找到（不猜；作者已故，无当前在职邮箱） |
+| 主页 | 未核 |
+| X 账号 | 未找到 X（不猜；非当代学者） |
+| 状态 | **待跟踪**（只建档不发） |
+| 备注 | 价值点：**ATPG / D-algorithm** → serves **designflow（验证-故障题 ground truth）/ harness（可验证判分）/ zhulong**。 |
+
+### 679. Charles M. Fiduccia
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Charles M. Fiduccia |
+| 机构 | General Electric（FM 划分一作） |
+| 代表论文 | A Linear-Time Heuristic for Improving Network Partitions（Fiduccia–Mattheyses，B 轨 #717，DAC 1982，被引 OpenAlex 2,749 / Crossref 1,230） |
+| 邮箱 | 未找到（不猜；无明文邮箱） |
+| 主页 | 未核 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪**（只建档不发） |
+| 备注 | 价值点：**FM 线性时间 min-cut 划分** → serves **designflow（网表划分基线 ground truth）/ zhulong（算法类基线）/ harness**。 |
+
+### 680. Yuh-Zen Liao
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yuh-Zen Liao |
+| 机构 | IBM Research - Thomas J. Watson Research Center（版图压缩一作） |
+| 代表论文 | An Algorithm to Compact a VLSI Symbolic Layout with Mixed Constraints（Liao-Wong，B 轨 #718，IEEE TCAD 1983，被引 OpenAlex 127 / Crossref 77） |
+| 邮箱 | 未找到（不猜；无明文邮箱） |
+| 主页 | 未核 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪**（只建档不发） |
+| 备注 | 价值点：**约束图最长路径 + 混合约束的符号版图压缩** → serves **designflow（版图几何约束建模 / DRC 间距断言）/ zhulong / harness**。 |
+
+### 681. Chengzhu Zhang（`语言=中文(判据=中文姓名族属+中国机构 CUFE)`）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Chengzhu Zhang（`语言=中文(判据=中文姓名族属+中国机构 CUFE)`） |
+| 机构 | Central University of Finance and Economics（四跑逻辑综合 `2612.11467` 通讯 / 对应作者） |
+| 代表论文 | Can Area and Delay Feedback Improve Four-Run Logic Synthesis?（arXiv `2612.11467`，A 轨 2026-12-09；一作 Zixin Jia, Peking University） |
+| 邮箱 | `chase.z.zhang@gmail.com`（PDF 首页 "Corresponding author:" 明文，A 级） |
+| 主页 | 未核 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **已发信**（#304，中文 212 汉字，`SENT OK 2026-12-09`） |
+| 备注 | 价值点：**逻辑综合配方选择 / ADP / 等价检查** → serves **designflow（综合类 EDA 题）/ zhulong / harness**。 |
+
+### 682. Jinyuan Zhang（`语言=中文(判据=中文姓名族属+中国机构 Hubei University)`）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jinyuan Zhang（`语言=中文(判据=中文姓名族属+中国机构 Hubei University)`） |
+| 机构 | Hubei University（ARG `2612.11646` 独著） |
+| 代表论文 | Outcome-Gated Reread Credit: Zero-Hyperparameter Token-Level Credit Assignment for Grounded RLVR（ARG，arXiv `2612.11646`，A 轨 2026-12-09；开源 asymmetric-reread-grpo） |
+| 邮箱 | `jinyuanzhang@stu.hubu.edu.cn`（PDF 首页明文，A 级） |
+| 主页 | 未核 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **已发信**（#305，中文 182 汉字，`SENT OK 2026-12-09`） |
+| 备注 | 价值点：**RLVR token 级信用分配 / 零超参** → serves **posttrain（EDA 脚本 RLVR）/ harness**。 |
+
+### 683. Satyam Rai（`语言=英文(判据=印度姓名族属+以英文发表；机构未标)`）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Satyam Rai（`语言=英文(判据=印度姓名族属+以英文发表；机构未标)`） |
+| 机构 | 未标（PDF 首页仅 "Satyam Rai 1"；邮箱域名 kyouma45.com） |
+| 代表论文 | What Learned KV-Cache Compensation Actually Repairs（CalKV，arXiv `2612.11620`，A 轨 2026-12-09） |
+| 邮箱 | `satyamrai@kyouma45.com`（PDF 首页明文，A 级） |
+| 主页 | 未核 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **已发信**（#306，英文 153 词，`SENT OK 2026-12-09`） |
+| 备注 | 价值点：**KV-cache 学习式补偿 / joint calibration** → serves **pretrain（长上下文）/ harness / SLM**。 |
