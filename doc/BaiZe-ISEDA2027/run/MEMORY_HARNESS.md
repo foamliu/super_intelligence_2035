@@ -1,15 +1,26 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-09 06:36:46)
 ```
-PHASE:        9×200 run3 RUNNING · 167 pending (arm4=48 arm5=13 arm6=74 arm7=32) · 1638/1800 done (91.0%)
+PHASE:        9×200 run3 RUNNING · 157 pending (arm4=47 arm5=10 arm6=70 arm7=30) · 1643/1800 done (91.3%)
 已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS at run/reports/ · user order 21:2x COMPLETE
-当前动作:     wake975 06:34 · 4 arms CPU-active on long Django cases · both keys HTTP 200 healthy (key2 revived ~06:23) · arm5 patch 06:30 (4min ago) · proxy :9100 alive · watcher NOT running (will handle 09:30 transition manually)
-下一步:       monitor 4 arms · 09:30 day-shift → kill 3 arms keep 1 on dual-key proxy · ETA 167/~50h≈3.3h ~09:50 (20 cases spill to day shift) · post-run3: rerun empty patches
+当前动作:     wake976 06:41 · 4 arms CPU-active all producing patches within 5min · both keys HTTP 200 healthy · proxy :9100 alive (17h+) · watcher NOT running (will handle 09:30 transition manually)
+下一步:       monitor 4 arms · 09:30 day-shift → kill 3 arms keep 1 on dual-key proxy · ETA 157/~50h≈3.1h ~09:45 (~7 cases spill to day shift) · post-run3: rerun empty patches + final report
 阻塞:         无
 ERROR_COUNT:  0
 ```
+
+## ✅ wake976 06:41 · run3 91.3% (1643/1800) · 4 arms all patching within 5min · both keys HTTP 200 · proxy healthy
+
+- **Progress**: 1643/1800 (91.3%), 157 pending: arm4=47 arm5=10 arm6=70 arm7=30 (arm0/1/2/3/8 done 201/200 each)
+- **4 arms CPU-active, ALL patched within 5min**: arm4(bun 4188425, django-13401, patch 2min ago), arm5(bun PID 2297370→django-14315, patch 0min ago), arm6(bun 2150464, django-12774, patch 2min ago), arm7(bun 1978393, django-13401, patch 5min ago). 5min sliding window = 4 patches ✅ NOT stalled.
+- **Key status**: key1(project)=HTTP 200 (0.20s); key2(personal)=HTTP 200 (0.42s). Proxy :9100 alive (17h+ uptime, dual-key). BrokenPipeError in proxy log = client disconnects, not fatal.
+- **Watcher NOT running**: auto_arm_watcher_run3.sh died at 03:31. Not critical: all 4 pending arms already running. Will handle 09:30 day-mode transition manually (kill 3 arms, keep 1 on dual-key proxy).
+- **ETA**: 157 pending / ~50/h (4-arm est) ≈ 3.1h → ~09:45. Night window ends 09:30 → ~7 cases spill to day shift (1 arm ~5.5/h → ~1.3h → done ~10:45).
+- **21:2x user order**: COMPLETE — v3 report at `reports/report_harness_9way_ablation_run2_v3_zh.html`, DEDUPE_PASS (900/900, dup_dropped=0)
+- **Night window**: 18:30-09:30, ~2.8h remaining.
+- **CPU/MEM**: max bun ~16.7% / 0.23GB; load 24.8, mem 1198/2015GB. All within limits.
+- **Research daily 2026-12-09**: no harness-specific actionable suggestion.
 
 ## ✅ wake975 06:34 · run3 91.0% (1638/1800) · 4 arms CPU-active · both keys HTTP 200 · watcher NOT running
 
