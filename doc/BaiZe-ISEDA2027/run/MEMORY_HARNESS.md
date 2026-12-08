@@ -2,27 +2,27 @@
 
 WAITING: 0
 ```
-PHASE:        9×200 run3 RUNNING · 141 pending (arm4=44 arm5=8 arm6=66 arm7=28) · 1659/1800 done (92.2%)
+PHASE:        9×200 run3 RUNNING · 133 pending (arm4=43 arm5=3 arm6=66 arm7=26) · 1667/1800 done (92.6%)
 已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS at run/reports/ · user order 21:2x COMPLETE
-当前动作:     wake982 07:13 · 4 arms CPU-active (arm4 bun 1279s 4.5%, arm5 bun 1513s 2.0%, arm6 bun 146s 8.5%, arm7 bun 284s 13%) · proxy :9100 HTTP 200 dual-key 0×429 · 5min window=2 patches (arm6, arm7) NOT stalled · 30min throughput=10 patches (~20/h) · watcher died 03:31 (not critical)
-下一步:       monitor 4 arms · 09:30 day-shift → kill 3 arms keep 1 on personal key · ETA 141/20≈7h ~14:15 (spills to day shift ~100 cases) · post-run3: rerun empty patches + final report
+当前动作:     wake983 07:24 · 4 arms CPU-active (arm5 bun 24.6%, arm4 bun 11.0%, arm7 bun 10.8%, arm6 bun 5.7%) · proxy :9100 HTTP 200 dual-key · dual_usage 5min=395 calls last=07:24:40(2s ago) NOT stalled · 30min throughput=13 patches (~26/h) · watcher died 03:31 (not critical, all 9 arms started)
+下一步:       monitor 4 arms · 09:30 day-shift → kill 3 arms keep 1 on personal key · ETA 133/26≈5.1h ~12:30 (spills to day shift ~78 cases) · post-run3: rerun empty patches + final report
 阻塞:         无
 ERROR_COUNT:  0
 ```
 
-## ✅ wake982 07:13 · run3 92.2% (1659/1800) · 4 arms CPU-active · proxy :9100 HTTP 200 0×429 · 5min window=2 patches · 30min throughput=10 (~20/h)
+## ✅ wake983 07:24 · run3 92.6% (1667/1800) · 4 arms CPU-active · proxy :9100 HTTP 200 · dual_usage 5min=395 calls · 30min throughput=13 (~26/h)
 
-- **Progress**: 1659/1800 (92.2%), 141 pending: arm4=44 arm5=8 arm6=66 arm7=28 (arm0/1/2/3/8 done 201 each)
-- **4 arms CPU-active, all with bun children verified**: arm4(bun 3068500, 1279s, django-13449, 4.5% CPU), arm5(bun 2788336, 1513s, django-14351, 2.0% CPU), arm6(bun 229298, 146s, django-13023, 8.5% CPU), arm7(bun 67368, 284s, django-13820, 13.0% CPU). All <1800s timeout.
-- **5min sliding window**: 2 patches (arm6 django-13012, arm7 django-13810). arm4 last >10min, arm5 last >10min — both CPU-active on long Django cases, NOT stalled.
-- **30min throughput**: 10 patches → ~20/h across 4 arms. 10min window = 4 patches.
-- **Key/proxy**: proxy :9100 HTTP 200 (0.002s). Proxy PID 3566007, ~18h uptime, dual-key. 0×429 in last 100 log lines. Previous BLOCKED line (:9090 unreachable) was false alarm — :9090 not in use, cleared.
-- **Watcher NOT running**: auto_arm_watcher_run3.sh died at 03:31. Not critical: all 4 pending arms already running, no new arm to start (arms 0-3,8 done).
-- **ETA**: 141 pending / ~20/h (4-arm est) ≈ 7h → ~14:15. Night window ends 09:30 (~2.3h) → ~46 cases done → ~95 spill to day shift (1 arm ~5.5/h → ~17h → done ~02:30 next day).
+- **Progress**: 1667/1800 (92.6%), 133 pending: arm4=43 arm5=3 arm6=66 arm7=26 (arm0/1/2/3/8 done 201 each)
+- **4 arms CPU-active, all with bun children verified**: arm5(bun 1179550, django-14493, 24.6% CPU), arm4(bun 1036104, django-13449, 11.0% CPU), arm7(bun 1088186, django-13837, 10.8% CPU), arm6(bun 229298, django-13023, 5.7% CPU). All <1800s timeout.
+- **5min sliding window**: dual_proxy 395 successful API calls in 5min, last=07:24:40 (2s ago). arm5 last patch 07:23, arm4 last 07:21, arm7 last 07:22, arm6 last 07:10 (13min, CPU-active on django-13023). NOT stalled.
+- **30min throughput**: 13 patches (arm4=1, arm5=5, arm6=3, arm7=4) → ~26/h across 4 arms. 10min window = 8 patches.
+- **Key/proxy**: proxy :9100 HTTP 200 (0.002s). Proxy PID 3566007, ~18h uptime, dual-key. dual_usage.jsonl actively logging (395 calls/5min). Per-arm usage logs (gw_proxy_usage_arm*.jsonl) stale since Dec 8 09:21 — not used anymore, dual_usage.jsonl is the active log.
+- **Watcher NOT running**: auto_arm_watcher_run3.sh died at 03:31. Not critical: all 9 arms started, 5 done, 4 running. No new arm to start.
+- **ETA**: 133 pending / ~26/h (4-arm est) ≈ 5.1h → ~12:30. Night window ends 09:30 (~2.1h) → ~55 cases done → ~78 spill to day shift (1 arm ~5.5/h → ~14h → done ~23:30).
 - **21:2x user order**: COMPLETE — v3 report at `reports/report_harness_9way_ablation_run2_v3_zh.html`, DEDUPE_PASS (900/900, dup_dropped=0)
-- **Night window**: 18:30-09:30, ~2.3h remaining.
-- **CPU/MEM**: max bun 13.0% / 0.25GB. Load normal. All within limits.
-- **Research daily 2026-12-09**: no harness-specific actionable suggestion.
+- **Night window**: 18:30-09:30, ~2.1h remaining.
+- **CPU/MEM**: max bun 24.6% / 0.24GB. Load 26.2, mem 1199/2015GB. All within limits.
+- **Research daily 2026-12-09**: harness suggestions: ① ARG (2612.11646) — add GRPO vs ARG comparison arm for grounded EDA tasks; ② pre-register criteria for comprehensive task eval + report paired intervals; ③ D→PODEM→FAN search pruning behavior comparison. Noted for future harness ablation design, not actionable during run3 monitoring.
 
 ## ✅ wake980 07:04 · run3 91.9% (1655/1800) · 4 arms CPU-active on long Django cases · both keys HTTP 200 · 5min window=0 (CPU-active, not stalled)
 
