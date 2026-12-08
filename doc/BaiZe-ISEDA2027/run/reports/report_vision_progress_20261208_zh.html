@@ -50,7 +50,7 @@ tr:hover{background:rgba(88,166,255,0.06)}
 
 <h1>Vision 线进展报告</h1>
 <div class="subtitle">
-  生成时间：2026-12-08 16:20（v2 更新阻塞状态） ·
+  生成时间：2026-12-08 16:35（v3 更新·两阻塞已解除·P4-aug eval 运行中） ·
   模型：Qwen3.5-2B（多模态 VLM） ·
   GPU：.17 GPU6-7 ·
   评测服务：:30001（基线 VQA）/ :30009（P5 eval） ·
@@ -242,12 +242,12 @@ tr:hover{background:rgba(88,166,255,0.06)}
 </div>
 
 <!-- 7. P4-aug -->
-<h2>7. P4-aug：增强数据 SFT（训练完成，eval 待跑）</h2>
+<h2>7. P4-aug：增强数据 SFT（训练完成，eval 运行中）</h2>
 <div class="card">
   <div class="card-title">P4-aug — 增强渲染多样性 + CoT 数据 SFT</div>
   <div class="metric-row">
     <div class="metric"><div class="label">训练状态</div><div class="value green">✅ 完成</div></div>
-    <div class="metric"><div class="label">Eval 状态</div><div class="value yellow">⏳ 待跑</div></div>
+    <div class="metric"><div class="label">Eval 状态</div><div class="value yellow">⏳ 运行中（16:27 启动）</div></div>
     <div class="metric"><div class="label">训练步数</div><div class="value">10006</div></div>
     <div class="metric"><div class="label">最终 loss</div><div class="value green">0.0019</div></div>
   </div>
@@ -260,7 +260,7 @@ tr:hover{background:rgba(88,166,255,0.06)}
   <div class="note">
     <strong>增强内容</strong>：6 调色板 / 4 网格风格 / 6 线宽 / 5 DPI 渲染多样化 + 技能定向增强 + 增强 CoT。<br>
     <strong>loss 对比</strong>：P4-aug 0.0019 < P0 0.0078 < P2 0.0573，收敛质量最好。<br>
-    <strong>推进方式</strong>：watcher v3 自动推进（PID 3564452），P5 eval 已完成 → watcher 下一轮将自动启动 P4-aug eval（3-run）。<br>
+    <strong>推进方式</strong>：watcher v3（PID 3564452）自动推进。P5 eval 已完成 → P4-aug eval 已于 16:27 自动启动（PID 3733481，VQA server :30008）→ 之后自动跑 P4-selective eval → post-analysis。<br>
     <strong>数据源</strong>：<code>sft_p4_aug_adapter/training_log.json</code>
   </div>
 </div>
@@ -443,8 +443,8 @@ tr:hover{background:rgba(88,166,255,0.06)}
     </tr>
     <tr>
       <td>P4-aug</td><td>增强数据 / r=16 / 2ep</td>
-      <td class="yellow">⏳ 待跑</td><td>—</td><td>—</td>
-      <td><span class="badge badge-yellow">训练完成</span></td>
+      <td class="yellow">⏳ 运行中</td><td>—</td><td>—</td>
+      <td><span class="badge badge-yellow">eval 进行中</span></td>
       <td>—</td>
     </tr>
     <tr>
@@ -468,36 +468,27 @@ tr:hover{background:rgba(88,166,255,0.06)}
 <h2>12. 阻塞与下一步</h2>
 <div class="card">
   <div class="card-title">当前阻塞</div>
-  <div class="warn" style="margin-bottom:14px">
-    <strong>🔴 新发现阻塞（16:20 确认）</strong>：watcher v3（PID 3564452）自 14:43 起持续轮询
-    <code>"GPU6 busy (5043MiB). Wait 5min."</code>，已卡住 <strong>~1.5h</strong>。
-    原因：P5 eval 的 VQA 服务（PID 3446076，<code>qwen35_vqa_server.py --port 30009 --gpu 0 --adapter sft_p0_adapter</code>）
-    仍在运行，占用 GPU6 <strong>5036MiB</strong>。watcher 判定 GPU6 "busy" ⇒ 不启动 P4-aug eval。
-    <br><strong>解除方案</strong>：kill PID 3446076（P5 eval 已完成，该 server 不再需要）⇒ GPU6 释放 ⇒ watcher 下一轮（5min 内）自动启动 P4-aug eval。
+  <div class="positive" style="margin-bottom:14px">
+    <strong>✅ 阻塞①已解除（16:25）</strong>：kill PID 3446076（P5 VQA server 残留）⇒ GPU6 释放 ⇒ watcher v3 16:25 检测到 free ⇒ P4-aug eval 自动启动（PID 3733481）。
   </div>
-  <div class="warn" style="margin-bottom:14px">
-    <strong>🟡 JSON 序列化 bug</strong>：<code>stage3_p5_code.py:365</code> 在写
-    <code>p5_vs_p0_comparison.json</code> 时崩溃——<code>numpy.bool_</code> 不可 JSON 序列化
-    （<code>TypeError: Object of type bool is not JSON serializable</code>）。
-    文件被截断（142B，<code>"significant": </code> 后无值）。
-    <code>p5_code_3run_summary.json</code> 正常写入，数据完整。
-    <br><strong>修复</strong>：在 <code>json.dump</code> 前加 <code>default=lambda o: bool(o) if isinstance(o, (np.bool_,)) else None</code> 或 <code>convert numpy types to native</code>。
+  <div class="positive" style="margin-bottom:14px">
+    <strong>✅ 阻塞②已解除（16:22）</strong>：<code>stage3_p5_code.py:341</code> numpy bool_ 序列化 bug 已修复（<code>bool(p_value < 0.05)</code>）·<code>p5_vs_p0_comparison.json</code> 已重写（<code>significant=false</code>，文件完整）。
   </div>
   <table>
     <tr><th>阻塞项</th><th>状态</th><th>影响</th><th>预计解除</th></tr>
-    <tr><td>P4-aug eval</td><td><span class="badge badge-red">🔴 watcher 卡住</span></td><td>无法确认增强数据是否提升</td><td>kill PID 3446076 后 watcher 自动启动（~5min）</td></tr>
+    <tr><td>P4-aug eval</td><td><span class="badge badge-green">✅ 运行中</span></td><td>3-run eval 进行中（16:27 启动）</td><td>~3h（3 × 60min）</td></tr>
     <tr><td>P4-selective eval</td><td><span class="badge badge-gray">排队中</span></td><td>选择性技能增强未评测</td><td>P4-aug eval 完成后自动</td></tr>
     <tr><td>post-analysis</td><td><span class="badge badge-gray">排队中</span></td><td>McNemar vs P0 汇总未生成</td><td>P4 两臂 eval 完成后自动</td></tr>
-    <tr><td>p5_vs_p0_comparison.json</td><td><span class="badge badge-red">🔴 截断</span></td><td>comparison JSON 不完整</td><td>修复 numpy bool_ 序列化后重跑</td></tr>
+    <tr><td>p5_vs_p0_comparison.json</td><td><span class="badge badge-green">✅ 已修复</span></td><td>comparison JSON 完整（significant=false）</td><td>已解除</td></tr>
     <tr><td>BaiZe-MLLM 训完</td><td><span class="badge badge-gray">等待</span></td><td>正式基座未就绪，当前用 Qwen3.5-2B 替身</td><td>未知（不在 vision 线控制内）</td></tr>
   </table>
 
   <div class="card-title" style="margin-top:20px">下一步计划</div>
   <table>
     <tr><th>#</th><th>任务</th><th>触发条件</th><th>预计耗时</th></tr>
-    <tr><td>0</td><td><strong>kill PID 3446076</strong>（P5 VQA server）释放 GPU6</td><td>立即（手动）</td><td>~1min</td></tr>
-    <tr><td>0b</td><td>修复 <code>stage3_p5_code.py</code> numpy bool_ 序列化 + 重写 comparison JSON</td><td>立即</td><td>~5min</td></tr>
-    <tr><td>1</td><td>P4-aug eval 3-run + McNemar vs P0</td><td>kill server 后自动（watcher v3）</td><td>~3h（3 × 60min）</td></tr>
+    <tr><td>0</td><td><del>kill PID 3446076 释放 GPU6</del> <span class="badge badge-green">✅ 已完成 16:25</span></td><td>—</td><td>—</td></tr>
+    <tr><td>0b</td><td><del>修复 numpy bool_ 序列化 + 重写 comparison JSON</del> <span class="badge badge-green">✅ 已完成 16:22</span></td><td>—</td><td>—</td></tr>
+    <tr><td>1</td><td><strong>P4-aug eval 3-run + McNemar vs P0</strong> <span class="badge badge-yellow">⏳ 运行中（16:27 启动）</span></td><td>watcher v3 自动</td><td>~3h（3 × 60min）</td></tr>
     <tr><td>2</td><td>P4-selective eval 3-run + McNemar vs P0</td><td>P4-aug eval 完成后自动</td><td>~3h</td></tr>
     <tr><td>3</td><td>post-analysis：全臂汇总 + McNemar vs P0</td><td>P4 两臂 eval 完成后自动</td><td>~1min</td></tr>
     <tr><td>4</td><td>修复 duty_cycle / rise_edge / fall_edge 判分解析问题</td><td>手动（P3/P5 均暴露此弱点）</td><td>~1h</td></tr>
@@ -518,7 +509,7 @@ tr:hover{background:rgba(88,166,255,0.06)}
 </div>
 
 <div class="footer">
-  Vision 线进展报告 · 生成于 2026-12-08 16:15 · v2 更新 16:20（阻塞状态） ·
+  Vision 线进展报告 · 生成于 2026-12-08 16:15 · v3 更新 16:35（两阻塞已解除·P4-aug eval 运行中） ·
   数据源：vision/waveform_vqa_bench/ + vision/vqa_tool/p5_runs/ + vision/vqa_tool/waveview_selftest/<br>
   遵守：负结果照写 · cheat_rate=0 · 跨口径不混比 · 证据三件套（口径+落盘+复现）
 </div>
