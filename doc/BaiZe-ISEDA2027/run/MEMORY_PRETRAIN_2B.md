@@ -1,8 +1,8 @@
-WAITING: 0 — **🟢 训练长跑健康(iter≈426940/700k·step≈7.8s(7.73-7.99)·0NaN·16GPU全活(.12 8卡79-100%/.29 8卡100%)·ckpt=426000(saved 05:01)·next=428000(~09:22)·next10k=430k(~13:48)·L1 420k DONE Avg=59.38%·L2 420k DONE Avg=21.0%·两autoqueue alive等430k·disk 24T avail(89%)·canary r1 PASS(overlap 4.185%)) · S1/S2重叠.npy已交付(4.1850%) · 12-07两条用户令均已完成 · ETA~2027-01-03(24.5d) · 下轮:训练看护·等430k(~13:48)→L1+L2 eval**
+WAITING: 0 — **🟢 训练长跑健康(iter≈427100/700k·step≈7.8s(7.71-8.00)·0NaN·16GPU全活(.12 8卡100%·.29 8卡97-100%)·ckpt=426000(saved 05:01)·next=428000(~09:22)·next10k=430k(~13:48)·L1 420k DONE Avg=59.38%·L2 420k DONE Avg=21.0%·两autoqueue alive等430k·disk 24T avail(89%)·canary r1 PASS(overlap 4.185%)) · S1/S2重叠.npy已交付(4.1850%) · 12-07两条用户令均已完成 · ETA~2027-01-03(24.5d) · 下轮:训练看护·等430k(~13:48)→L1+L2 eval**
 
-> 📋 **#59300 心跳（07:04）· ✅ 监控轮·训练健康·两autoqueue alive等430k** · iter≈426940/700k(ckpt426000@05:01 +123min÷7.8s≈946step·step 7.73-7.99s·0NaN·~920TFLOP/s/GPU) · 16GPU全活(.12 8卡79-100%·.29 8卡100%·~75GB/卡) · ckpt=426000(saved 05:01)·next=428000(~09:22)·next10k=430k(~13:48) · L2 autoqueue(PID1025597·alive·polling 300s)·L1 autoqueue(PID3110126·alive·polling 300s)·等430k · eval未拖训练✅(step~7.8s·CPU-only·nice19) · disk 24T avail(89%) · canary r1 PASS(4.185%) · train log=/tmp/baize_s1_baize2b_master.log(活跃) · **下轮**:训练看护·等430k(~13:48)→L1+L2 eval启动
+> 📋 **#59700 心跳（07:10）· ✅ 监控轮·训练健康·两autoqueue alive等430k** · iter≈427100/700k(ckpt426000@05:01 +130min÷7.8s≈1000step·step 7.71-7.99s·0NaN·~925TFLOP/s/GPU) · 16GPU全活(.12 8卡100%·~75GB/卡·.29 8卡97-100%·~75GB/卡) · ckpt=426000(saved 05:01)·next=428000(~09:22)·next10k=430k(~13:48) · L2 autoqueue(PID1025597·alive 5h33m·polling 300s)·L1 autoqueue(PID3110126·alive 1d17h·polling 300s)·等430k · eval未拖训练✅(step~7.8s·CPU-only·nice19) · disk 24T avail(89%) · canary r1 PASS(4.185%) · train log=/tmp/baize_s1_baize2b_master.log(活跃) · **下轮**:训练看护·等430k(~13:48)→L1+L2 eval启动
 
-> 📦 #58800 心跳（06:57）· ✅ 监控轮·训练健康·两autoqueue alive等430k → 已归档
+> 📦 #59500 心跳（07:08）· ✅ 监控轮·训练健康·两autoqueue alive等430k → 已归档
 
 > 📦 #58600 心跳（06:50）· ✅ 监控轮·训练健康·两autoqueue alive等430k → 已归档
 
