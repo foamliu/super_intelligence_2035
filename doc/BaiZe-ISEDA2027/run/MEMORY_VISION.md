@@ -1,7 +1,7 @@
 WAITING: 0
 
-> 🚀 wake#3515 2026-12-09 02:38 · **心跳·GPU6 CUDA 死锁持续·报告 v43 已交付·无新进展可做**：
-> 复验：GPU6=0MiB 但 `torch.zeros(1,device='cuda:6')` 12s 超时（exit=124）。全机新 CUDA 上下文初始化均挂起（系统级驱动死锁）。报告 v43（820 行/14 节）已在 origin/main（commit b98ead4798）。论文 6_domain_rl.tex clean compile 通过。全实验闭合·P6 阻塞·无 sudo 无法 reset。**WAITING: 0**。
+> 🚀 wake#3517 2026-12-09 02:44 · **心跳·GPU6 CUDA 死锁持续·报告 v43 已交付·无新进展可做**：
+> 复验：GPU6=0MiB 但 `torch.zeros(1,device='cuda:6')` 15s 超时（exit=124）。全机新 CUDA 上下文初始化均挂起（系统级驱动死锁）。报告 v43（820 行/14 节）已在 origin/main（commit 0f92d7ae00）。论文 6_domain_rl.tex clean compile 通过。全实验闭合·P6 阻塞·无 sudo 无法 reset。**WAITING: 0**。
 
 > 📦 wake#3511（2026-12-09 02:36·心跳·GPU6 CUDA 死锁）已降级至 `daily-memories-vision/2026-12-09.md`。
 
