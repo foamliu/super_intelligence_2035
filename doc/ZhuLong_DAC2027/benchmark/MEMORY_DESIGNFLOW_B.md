@@ -95,47 +95,7 @@ P2 通病B/D: 0/0 (r2132 全扫 802 B check.py, 无 RuntimeError/无相对 cwd)
 -> r2142/r2143/r2144 全文搬 ARCHIVE_OPERATOR_DESIGNFLOW_B.md (体积治理归档 r2145; 三轮独立复核全 NA, 被 r2145 第 7 轮复核 supersede).
 
 
--> r2141 全文搬 ARCHIVE_OPERATOR_DESIGNFLOW_B.md (体积治理归档 r2143; r2141 独立复核 10 case 全 NA, 被 r2142 第三轮复核 supersede).
-
--> r2139 全文搬 ARCHIVE_OPERATOR_DESIGNFLOW_B.md (体积治理归档 r2143; r2139 全 15 extra 深审全 NA, 被 r2142 第三轮复核 supersede).
-
--> r2138 全文搬 ARCHIVE_OPERATOR_DESIGNFLOW_B.md (体积治理归档 r2139; P1 LIVE-UPGRADE r2138 细节, 被 r2139 全 77 static-only 闭合 supersede).
--> r2137 全文搬 ARCHIVE_OPERATOR_DESIGNFLOW_B.md (体积治理归档 r2139; P1 LIVE-UPGRADE r2137 细节, 被 r2139 全 77 static-only 闭合 supersede).
--> r2135 全文搬 ARCHIVE_OPERATOR_DESIGNFLOW_B.md (体积治理归档 r2139; P1 LIVE-UPGRADE r2135 细节, 被 r2139 全 77 static-only 闭合 supersede).
--> r2134 全文搬 ARCHIVE_OPERATOR_DESIGNFLOW_B.md (体积治理归档 r2135; P1 60 待升深审 8/60 批, 已被 r2135 全覆盖 supersede).
-
--> r2133 全文搬 ARCHIVE_OPERATOR_DESIGNFLOW_B.md (体积治理归档 r2139; P1 LIVE-UPGRADE r2133 细节, 被 r2139 全 77 static-only 闭合 supersede).
--> r2132 全文搬 ARCHIVE_OPERATOR_DESIGNFLOW_B.md (体积治理归档 r2134; P1 60 NA 复核 + P2 通病B/D=0).
-
--> r2131 全文搬 ARCHIVE_OPERATOR_DESIGNFLOW_B.md (体积治理归档 r2134; 通病E 批#3 14 case env_skip 闭环).
-
--> r2130 全文搬 ARCHIVE_OPERATOR_DESIGNFLOW_B.md (体积治理归档 r2134; 通病E 批#2 3 case env_skip).
-
--> r2129 全文搬 ARCHIVE_OPERATOR_DESIGNFLOW_B.md (体积治理归档 r2134; 通病E 批#1 2 case env_skip + P1 2 case NA 复核).
-
--> r2128 全文搬 ARCHIVE_OPERATOR_DESIGNFLOW_B.md (体积治理归档 r2132).
-
--> r2127 全文搬 ARCHIVE_OPERATOR_DESIGNFLOW_B.md (体积治理归档 r2131).
-
--> r2126 全文搬 ARCHIVE_OPERATOR_DESIGNFLOW_B.md (体积治理归档 r2131).
-
--> r2124 全文搬 ARCHIVE_OPERATOR_DESIGNFLOW_B.md (体积治理归档 r2131).
-
--> r2104 全文搬 ARCHIVE_OPERATOR_DESIGNFLOW_B.md (体积治理归档 r2127).
-
--> r2103 全文搬 ARCHIVE_OPERATOR_DESIGNFLOW_B.md (体积治理归档 r2127).
-
--> r2102 全文搬 ARCHIVE_OPERATOR_DESIGNFLOW_B.md (体积治理归档 r2127).
-
--> NEW r2101 全文搬 ARCHIVE_OPERATOR_DESIGNFLOW_B.md (体积治理归档 r2103).
-
--> NEW r2100 全文搬 ARCHIVE_OPERATOR_DESIGNFLOW_B.md (体积治理归档 r2103).
-
--> NEW r2099 全文搬 ARCHIVE_OPERATOR_DESIGNFLOW_B.md (体积治理归档 r2103).
-
--> r2098 全文搬 ARCHIVE_OPERATOR_DESIGNFLOW_B.md (体积治理归档 r2127).
-
--> r2096 + LIVE + LIVE-UPGRADE block 全文搬 ARCHIVE_OPERATOR_DESIGNFLOW_B.md (体积治理归档 r2150; 旧 detailed LIVE/LIVE-UPGRADE 历史, 已被顶部 1-5 行 summary supersede; SpfCapBreakdownByLayer-001 造题细节 r2096, 通病E r2129+r2130 剩 14 由 r2131 全清见顶部 P2 行).
+-> r2096-r2141 全文搬 ARCHIVE_OPERATOR_DESIGNFLOW_B.md (体积治理归档; LIVE-UPGRADE/P1/P2 通病E 早期轮次细节, 已被顶部 summary 行 supersede; r2096 造题细节 SpfCapBreakdownByLayer-001).
 FORGE-FIX: B queue=0 · fixed=0 · retired=0 · skipped=0 · pending=0
 LIVE-NL: B review=6/471 · REQ=5(done 5) · OPT=0 · NA=434 · L2.live 34->40 (r2074-r2104 6 case 兑现: FifoStimulusGen/CxsaDcSweepDeckGen/DBCDeckSuiteGen/CmlDividerSweepTbGen/SaDcSweepTbGen/ZqCalibDeckGen; r2090 broader-criteria 推翻 r2075 池收口结论; full text 搬 ARCHIVE r2202 size治理).
 AUDIT-SELF (first-pass): r1803 声称 124/124 收口, r2198 订正为不实 (B-lite 实际 86/123, 后续 r2192-r2202 second-pass 补审至 98/123). first-pass 详情见 task_desc_audit_B.md + ARCHIVE.
