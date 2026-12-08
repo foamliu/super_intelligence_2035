@@ -3,15 +3,24 @@
 WAITING: 0
 
 ```
-PHASE:        429 污染修复 · 双 key 轮换 rerun · off-hours 4-arm parallel · arm0-4+8 ✅ · arm5 serial 19/21 · arm6 3/9 · arm7 3/16 · 98/121 done, 21 remaining + 2 ability-fail
-已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 ✅ · 9×200 run3 killed/paused · 121 429-suspect identified · rerun lists ✅ · arm0-4+8 ✅ (73 cases) · scripts committed to baize-llm git (8a3fb7f…+b6fca24) + pushed ✅
-当前动作:     wake920 20:27 · 4 arms running (off-hours) · serial resume PID 2046583 arm5 (19/21, 2 remaining) · parallel arm6 (3/9) + arm7 (3/16) running · arm8 ✅ 3/3 · gw_proxy_dual PID 3566007 alive (7h, 9100 HTTP 200) · 5min sliding=150 req 0 fail 6.4M tok ACTIVE ✅
-下一步:       arm5 serial complete (2 cases) → arm6+7 parallel complete (19 cases) → serial resume auto-eval 9 arms → regen report (run2 v2) → resume 9×200 run3
+PHASE:        429 污染修复 · rerun predict arm0-6+8 ✅ (109/121) · arm5 astropy-8707 infra-fail (3x 9s silent exit) · arm7 predict running (10/16, django-11276 active 24min) · eval rerun arms0-4 ✅ arms5-8 running (PID 2418887)
+已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 ✅ · 9×200 run3 killed/paused · 121 429-suspect identified · rerun lists ✅ · arm0-4+6+8 predict ✅ · arm5 20/21 (1 infra-fail) · arm7 10/16 running · scripts committed to baize-llm git ✅ · eval rerun arms0-4 done (arm0=17/17 arm1=10/14 arm2=9/10 arm3=11/11 arm4=7/20 resolved) · merge script ready (/tmp/merge_eval_results.py)
+当前动作:     wake921 21:01 · eval rerun arms5-8 running in bg (PID 2418887) · arm7 predict running (PID 3538782, django-11276 case 24min in) · gw_proxy_dual PID 3566007 alive (7h, 9100 HTTP 200) · merged eval results for arms0-4 (arm0=56% arm1=48% arm2=47% arm3=47% arm4=46%) arms5-8 pending eval
+下一步:       wait eval arms5-8 done → wait arm7 predict done → re-merge all 9 arms eval → re-merge arm7 predictions (100 cases) → gen report (gen_report_9way_ablation_run2.py) → resume 9×200 run3
 阻塞:         无
 ERROR_COUNT:  0
 ```
 
-## 🔴 429 污染修复 · wake920 20:27 · 98/121 done, 21 remaining · proxy ACTIVE (0% 429)
+## 🔴 429 污染修复 · wake921 21:01 · predict 109/121 done · eval arms0-4 done · arms5-8 eval running
+
+- **wake921 21:01**: arm5 serial completed 21/21 at 20:28 ✅. arm6 parallel completed 9/9 at 20:35 ✅. arm7 parallel 10/16 running (django-11276 active 24min). arm5 astropy-8707 failed 3x with 9s silent exit (infra, not ability). Killed serial resume script (PID 2046583) to avoid race with parallel arm6. Re-merged all 100-case predictions for each arm. Eval rerun: arms0-4 done (arm0=17/17 arm1=10/14 arm2=9/10 arm3=11/11 arm4=7/20 resolved). Arms5-8 eval running in bg (PID 2418887). Merge script at /tmp/merge_eval_results.py. Merged Pass@1 (preliminary, arms5-8 pending): arm0=56% arm1=48% arm2=47% arm3=47% arm4=46% arm5=41% arm6=51% arm7=41% arm8=55%.
+  - **Progress**: arm0=17/17✅ arm1=14/14✅ arm2=10/10✅ arm3=11/11✅ arm4=20/20✅ arm5=20/21(1 infra-fail) arm6=9/9✅ arm7=10/16(running) arm8=3/3✅. **109/121 done, 7 remaining (arm7) + 1 infra-fail (arm5) + 4 ability-fail (arm1=1 arm2=1 arm4=13)**.
+  - **Ability failures (no retry per rules)**: arm1 django-11603 (toks>0), arm2 django-11532 (toks>0), arm4 13 cases resolved=0 (ability, not infra).
+  - **Infra failure**: arm5 astropy-8707 (3x 9s silent exit, rc=0, 0 tokens = 429/connection issue, not ability).
+  - **Eval merge**: /tmp/merge_eval_results.py reads old eval logs (verified_full_ablate_{i}_run2_{h}) + new eval logs (ablate{i}_run2_{h}) → merged eval JSON. Must re-run after arms5-8 eval completes.
+  - **Report gen**: `gen_report_9way_ablation_run2.py` ready, run after all eval merged.
+  - **Proxy health**: gw_proxy_dual PID 3566007 (7h, port 9100 HTTP 200 ✅). 429s in proxy log but key rotation handling them.
+  - **CPU self-check**: load OK, mem OK ✅.
 
 - **wake920 20:27**: Verified real progress by reading prediction files directly. arm0=17/17✅ arm1=13/14(1 ability-fail) arm2=9/10(1 ability-fail) arm3=11/11✅ arm4=20/20✅ arm8=3/3✅. arm5 serial 19/21 (2 remaining: astropy-8707, xarray-3677). arm6 parallel 3/9 (6 remaining). arm7 parallel 3/16 (13 remaining). 4 predict processes alive. gw_proxy_dual PID 3566007 (7h, port 9100 HTTP 200). 5min sliding=150 ok/0 fail/6.4M tok/0% 429. All key2 (personal).
   - **Progress**: arm0=17/17✅ arm1=13/14(1 ability-fail toks>0 no-retry) arm2=9/10(1 ability-fail) arm3=11/11✅ arm4=20/20✅ arm5=19/21(serial,2 remaining) arm6=3/9(parallel,6 remaining) arm7=3/16(parallel,13 remaining) arm8=3/3✅. **98/121 done, 21 remaining + 2 ability-fail**.
