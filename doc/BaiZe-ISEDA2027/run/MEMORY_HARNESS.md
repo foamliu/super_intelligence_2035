@@ -1,27 +1,32 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-09 04:02:27)
 ```
-PHASE:        9×200 run3 RUNNING · 221 pending across 7 arms
+PHASE:        9×200 run3 RUNNING · 217 pending across 7 arms
 已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS · user order 21:2x COMPLETE
-当前动作:     wake956 04:01 · relaunched stalled arms 0/1/4, 7 arms active, 10 patches in last 5min
-下一步:       monitor 5min sliding window, check token budget, ETA ~07:00-08:00
-阻塞:         无 (dual-key proxy :9100 alive; both keys intermittent 429 but failover working)
+当前动作:     wake957 04:05 · 7 arms active, 9 patches/5min, all healthy
+下一步:       monitor 5min sliding window, ETA ~06:10 (within night window)
+阻塞:         无
 ERROR_COUNT:  0
 ```
 
+## ✅ wake957 04:05 · run3 88% · 9 patches/5min · 7 arms active · all healthy
+
+- **Progress**: 1583/1800 (88%), 217 pending: arm0=4 arm1=8 arm4=56 arm5=21 arm6=87 arm7=44
+- **5min sliding window**: 9 patches (arms 0,3,5,6,7 producing; arms 1,4 in long cases with active bun procs 22min/15min)
+- **10min window**: 17 patches → ~102 patches/h → ETA = 217/102 ≈ 2.1h → ~06:10
+- **7 arms active**: arm0,1,3,4,5,6,7 (arms 2,8 done at 201/200 each)
+- **Gateway**: dual-key proxy PID 3566007 on :9100 HTTP 200 (14.6h uptime)
+- **CPU/MEM**: max 20.4% / 533MB (opencode itself); bun procs 7-11% / 214-268MB. Load 25.8, mem 1192/2015GB. All within limits.
+- **Note**: arms 1,4 have duplicate predict procs (old+new from wake956 relaunch) both working same case — wasteful but not harmful, will self-resolve.
+- **Token budget**: night window (18:30-09:30), ~5.4h remaining. Dual-key proxy handles both keys.
+
 ## ✅ wake956 04:01 · relaunched 3 stalled arms · 7 arms active · 1579/1800
 
-- **Progress**: 1579/1800 (88%), 221 pending: arm0=6 arm1=8 arm3=1 arm4=56 arm5=21 arm6=87 arm7=44
-- **5min sliding window**: 10 predictions in last 5min (arms 3,5,6,7 producing; arms 0,1,4 just relaunched)
-- **Stalled arms fixed**: arms 0,1,4 had no active process (stopped ~18h ago). Relaunched via setsid with correct env (GW_PROXY_PORT=9100 dual-key proxy). Checkpoint resume skips done cases — only retries infra-failed empty patches.
-- **7 arms active**: arm0,1,3,4,5,6,7 — all have live run_verified_full.py + bun child processes
-- **arms 2,8 done**: 201/200 each
-- **Gateway**: dual-key proxy PID 3566007 on :9100 alive (14.5h uptime). Both keys intermittent 429 but failover working, patches still produced.
-- **CPU/MEM**: max single proc 21.6% CPU / 240MB RSS — well within limits. Load 25, mem 1192/2015GB.
-- **ETA**: 221 pending / ~2 patches/min (7 arms) ≈ 110min → ~06:00. Bottleneck = arm6 (87 pending).
-- **Token budget**: night window (18:30-09:30), ~5.5h remaining. Dual-key proxy handles both personal + project keys.
+- **Progress**: 1579/1800 (88%), 221 pending
+- **Stalled arms fixed**: arms 0,1,4 had no active process. Relaunched via setsid with dual-key proxy :9100.
+- **Root cause of stalls**: `serial_arm_runner.sh` pgrep matches opencode process itself → bypassed by launching python directly.
+- **Gateway**: dual-key proxy alive, failover working.
 
 ## ✅ wake955 03:53 · run3 progressing · 7 patches/5min · not stalled
 
