@@ -178,7 +178,7 @@ code{background:#e8eaf6;padding:1px 4px;border-radius:2px;font-size:12px}
 <tr><td>UltraX-AICC（在盘 .bin/.idx）</td><td class="num">11.5B (实测)</td><td class="tag tag-ok">在盘</td></tr>
 <tr class="sum"><td>在盘合计（保守，不含 ufw_en_base）</td><td class="num">~625-675B</td><td></td><td class="gap-pos">✅ 可凑满 600B</td></tr>
 </table>
-<p class="small">组合建议：FineWeb-Edu(~350B) + UFW-L3(264B) → 614B ≈ 600B 目标。需先分词 FineWeb-Edu 确认 MiniCPM5 token 数。UFW-L3 需与 en_v1_4 做 hash 去重确认无重叠。若 UFW-L3 有重叠，可降级用 DCLM-Baseline 或 RedPajama-V2 subset 补充。</p>
+<p class="small">组合建议：FineWeb-Edu(~350B) + UFW-L3(264B) → 614B ≈ 600B 目标。需先分词 FineWeb-Edu 确认 MiniCPM5 token 数。<strong>UFW-L3 去重已验证（Dec9）：UID 级比对 4,157,160 个 UFW-L3 文档 UID vs en_v1_4 全部 156,559,916 个 UID（7 个 S2 源 CC-MAIN 快照），匹配数 = 0，重叠率 = 0.0%</strong>。UFW-L3 覆盖不同的 CC-MAIN 快照，与 S2 web 源无文档重叠，可安全用于 S3。详见 <code>data/s3_ufw_l3_vs_env14_dedup.json</code>。</p>
 
 <h3>⑤.2 Code（目标 600B tok）</h3>
 <table>
@@ -201,7 +201,7 @@ code{background:#e8eaf6;padding:1px 4px;border-radius:2px;font-size:12px}
 <p class="small">组合建议：从 IFM/Math-Reasoning 5 个子集中选 1 个（如 math-dialogue 1,575B ref → ~1,100B MiniCPM5 est），即可凑满 300B。需分词确认。NuminaMath-1.5 需与 D1 NuminaMath-CoT 去重。</p>
 
 <div class="ok">
-<strong>结论：三类均可凑满，无需降级方案。</strong>Web 依赖 FineWeb-Edu 分词确认 + UFW-L3 去重验证；Code/Math 可从 IFM 子集中选取。在盘数据总量远超 1.5T 目标。
+<strong>结论：三类均可凑满，无需降级方案。</strong>Web 依赖 FineWeb-Edu 分词确认；<strong>UFW-L3 去重已验证通过（0.0% 重叠，Dec9）</strong>；Code/Math 可从 IFM 子集中选取。在盘数据总量远超 1.5T 目标。
 </div>
 
 <h2>⑥ 下载 + 分词计划（预估）</h2>
@@ -241,7 +241,7 @@ code{background:#e8eaf6;padding:1px 4px;border-radius:2px;font-size:12px}
 <tr><td>IFM/Math-Reasoning</td><td>TBD</td><td>中 — 同上</td></tr>
 <tr><td>nvidia/OpenCodeInstruct</td><td>TBD</td><td>中 — 需确认 NVIDIA 许可</td></tr>
 <tr><td>NuminaMath-1.5</td><td>Apache-2.0 / CC-BY-NC (mixed)</td><td>高 — 含 NonCommercial 源；需用户确认</td></tr>
-<tr><td>Ultra-FineWeb-L3</td><td>ODC-By</td><td>低 — 但需去重验证</td></tr>
+<tr><td>Ultra-FineWeb-L3</td><td>ODC-By</td><td>已验证 LOW — UID 比对 0.0% 重叠（Dec9）</td></tr>
 <tr><td>评测集污染</td><td>—</td><td>🚫 红线：EDA-Eval-PyAether 158 / EDA-Flow-Bench 不得入 S3</td></tr>
 </table>
 
@@ -249,7 +249,7 @@ code{background:#e8eaf6;padding:1px 4px;border-radius:2px;font-size:12px}
 <table>
 <tr><th>#</th><th>决策项</th><th>说明</th><th>建议</th></tr>
 <tr><td>1</td><td>批准下载/分词清单</td><td>本轮为调研；分词需用户批准后开工</td><td>优先分词 FineWeb-Edu(web) + IFM Code/Math 子集</td></tr>
-<tr><td>2</td><td>UFW-L3 与 en_v1_4 去重</td><td>需 hash 比对确认无文档重叠后才能用于 S3</td><td>分词前先做 13-gram 或 hash 比对</td></tr>
+<tr><td>2</td><td>UFW-L3 与 en_v1_4 去重</td><td><strong>✅ 已完成（Dec9）</strong>：UID 级比对 4.16M UFW-L3 样本 vs 156.6M en_v1_4 UID，匹配=0，重叠=0.0%。UFW-L3 覆盖不同 CC-MAIN 快照，无重叠</td><td>无需进一步操作</td></tr>
 <tr><td>3</td><td>IFM 许可确认</td><td>IFM Code/Math-Reasoning 的 license 未知</td><td>查 HF 页面或联系 IFM；若 NC 需用户批准</td></tr>
 <tr><td>4</td><td>NuminaMath-1.5 NC 源</td><td>含 CC-BY-NC 源</td><td>与 D1 NuminaMath-CoT 同口径处理</td></tr>
 <tr><td>5</td><td>IFM 子集选择</td><td>7 个 code 子集 + 5 个 math 子集，需选哪些</td><td>建议 code: thinking-v1 + no-thinking; math: math-dialogue</td></tr>

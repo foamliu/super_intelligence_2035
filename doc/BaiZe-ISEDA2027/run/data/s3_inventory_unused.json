@@ -6,15 +6,71 @@
     "tokenizer_note": "token counts from .bin/.idx are exact (MiniCPM5 tokenizer); parquet token_count fields use dataset's own tokenizer (NOT MiniCPM5) and are labeled 'ref_only'"
   },
   "already_used_sources": {
-    "S1_7src": ["ultrafineweb_en_v1_4", "ultrafineweb_l1_en_hq", "ultrafineweb_zh", "UltraData-Math-L1", "UltraData-Math-L3", "UltraData-Code-L2", "UltraData-Code-L3"],
-    "S2_9src": ["en_v1_4", "ufw_l1_en_hq", "ufw_zh", "code_l2", "code_l3", "stackv3_filt", "math_l1", "math_l3", "math_new_combined"],
-    "D1_22src": ["AgentTrove", "AgentInstruct", "UltraData-SFT-Agent-2609", "OpenCodeReasoning", "Magicoder", "CodeContests", "OpenMathInstruct-2", "NuminaMath-CoT", "MetaMathQA", "UltraData-SFT-2605", "en_v1_4", "ufw_l1_en_hq", "ufw_zh", "code_l2", "code_l3", "stackv3_filt", "math_l1", "math_l3", "megamath_pb", "finemath", "nemotron", "megamath_web"],
-    "D2_14src": ["prolong", "wholebooks", "mixcontext", "nextlong", "synth_retrieval", "longalign", "AgentTrove(ret)", "agent2609(ret)", "opencode(ret)", "openmath(ret)", "en_v1_4(pt)", "code_l2(pt)", "math_l1(pt)", "ufw_l1(pt)"]
+    "S1_7src": [
+      "ultrafineweb_en_v1_4",
+      "ultrafineweb_l1_en_hq",
+      "ultrafineweb_zh",
+      "UltraData-Math-L1",
+      "UltraData-Math-L3",
+      "UltraData-Code-L2",
+      "UltraData-Code-L3"
+    ],
+    "S2_9src": [
+      "en_v1_4",
+      "ufw_l1_en_hq",
+      "ufw_zh",
+      "code_l2",
+      "code_l3",
+      "stackv3_filt",
+      "math_l1",
+      "math_l3",
+      "math_new_combined"
+    ],
+    "D1_22src": [
+      "AgentTrove",
+      "AgentInstruct",
+      "UltraData-SFT-Agent-2609",
+      "OpenCodeReasoning",
+      "Magicoder",
+      "CodeContests",
+      "OpenMathInstruct-2",
+      "NuminaMath-CoT",
+      "MetaMathQA",
+      "UltraData-SFT-2605",
+      "en_v1_4",
+      "ufw_l1_en_hq",
+      "ufw_zh",
+      "code_l2",
+      "code_l3",
+      "stackv3_filt",
+      "math_l1",
+      "math_l3",
+      "megamath_pb",
+      "finemath",
+      "nemotron",
+      "megamath_web"
+    ],
+    "D2_14src": [
+      "prolong",
+      "wholebooks",
+      "mixcontext",
+      "nextlong",
+      "synth_retrieval",
+      "longalign",
+      "AgentTrove(ret)",
+      "agent2609(ret)",
+      "opencode(ret)",
+      "openmath(ret)",
+      "en_v1_4(pt)",
+      "code_l2(pt)",
+      "math_l1(pt)",
+      "ufw_l1(pt)"
+    ]
   },
   "unused_datasets": [
     {
       "id": "ufw_en_l3",
-      "path": "/nas_user/app.e0031982/datasets/baize-data/tokenized/Ultra-FineWeb-L3/ultrafineweb_en_l3/qa",
+      "path": "/nas_train/app.e0031982/datasets/baize-data/tokenized/Ultra-FineWeb-L3/ultrafineweb_en_l3/qa",
       "category": "web",
       "format": "bin_idx (already tokenized)",
       "size_gb": 989,
@@ -22,9 +78,9 @@
       "tokens_label": "实测",
       "shards": 154,
       "used_in_blend": false,
-      "overlap_risk": "medium - Ultra-FineWeb L3 is a quality tier of the same project as en_v1_4; document-level overlap possible, needs hash comparison",
+      "overlap_risk": "verified LOW — UID dedup test (Dec9): 0 matches / 4.16M sample UIDs vs 156.6M en_v1_4 UIDs across 7 S2-source CC-MAIN snapshots = 0.0% overlap. UFW-L3 covers different snapshots. See data/s3_ufw_l3_vs_env14_dedup.json",
       "license": "ODC-By (Ultra-FineWeb project)",
-      "notes": "High-quality L3 tier web data; 263.9B exact training tokens"
+      "notes": "High-quality L3 tier web data; 263.9B exact training tokens | dedup_verified Dec9: 0% UID overlap with S2 en_v1_4"
     },
     {
       "id": "ufw_en_base",
@@ -82,13 +138,34 @@
       "overlap_risk": "low - IFM synthetic code reasoning data; different from Stack-v3 (which is raw GitHub code)",
       "license": "TBD (IFM project)",
       "subsets": {
-        "code-no-thinking-hard": {"files": 235, "est_tok_b": 349.6},
-        "code-no-thinking": {"files": 309, "est_tok_b": 442.0},
-        "code-task-synthesis": {"files": 198, "est_tok_b": 287.0},
-        "code-thinking-hard": {"files": 200, "est_tok_b": 290.8},
-        "code-thinking-v0": {"files": 352, "est_tok_b": 513.1},
-        "code-thinking-v1": {"files": 329, "est_tok_b": 471.4},
-        "codeio": {"files": 12, "est_tok_b": 22.1}
+        "code-no-thinking-hard": {
+          "files": 235,
+          "est_tok_b": 349.6
+        },
+        "code-no-thinking": {
+          "files": 309,
+          "est_tok_b": 442.0
+        },
+        "code-task-synthesis": {
+          "files": 198,
+          "est_tok_b": 287.0
+        },
+        "code-thinking-hard": {
+          "files": 200,
+          "est_tok_b": 290.8
+        },
+        "code-thinking-v0": {
+          "files": 352,
+          "est_tok_b": 513.1
+        },
+        "code-thinking-v1": {
+          "files": 329,
+          "est_tok_b": 471.4
+        },
+        "codeio": {
+          "files": 12,
+          "est_tok_b": 22.1
+        }
       },
       "notes": "Massive code reasoning corpus; ~2.38T ref tokens; schema: text+token_count; needs tokenization with MiniCPM5"
     },
@@ -105,11 +182,26 @@
       "overlap_risk": "low - IFM synthetic math reasoning; different from MegaMath/finemath/Nemotron used in S2/D1",
       "license": "TBD (IFM project)",
       "subsets": {
-        "math-dialogue": {"files": 1184, "est_tok_b": 1575.4},
-        "math-rewrite": {"files": 404, "est_tok_b": 568.2},
-        "math-thinking-oss": {"files": 232, "est_tok_b": 426.3},
-        "math-thinking-qwen": {"files": 354, "est_tok_b": 800.7},
-        "socratic-math-dialogue": {"files": 52, "est_tok_b": 114.3}
+        "math-dialogue": {
+          "files": 1184,
+          "est_tok_b": 1575.4
+        },
+        "math-rewrite": {
+          "files": 404,
+          "est_tok_b": 568.2
+        },
+        "math-thinking-oss": {
+          "files": 232,
+          "est_tok_b": 426.3
+        },
+        "math-thinking-qwen": {
+          "files": 354,
+          "est_tok_b": 800.7
+        },
+        "socratic-math-dialogue": {
+          "files": 52,
+          "est_tok_b": 114.3
+        }
       },
       "notes": "Massive math reasoning corpus; ~3.49T ref tokens; schema: text+token_count; needs tokenization with MiniCPM5"
     },
@@ -167,7 +259,17 @@
       "used_in_blend": false,
       "overlap_risk": "low - agent traces from neulab; different from D1 sources",
       "license": "TBD",
-      "subsets": ["code_feedback", "codeactinstruct", "mind2web", "nnetnav-live", "nnetnav-wa", "go-browse-wa", "synatra", "mini-coder", "openhands"],
+      "subsets": [
+        "code_feedback",
+        "codeactinstruct",
+        "mind2web",
+        "nnetnav-live",
+        "nnetnav-wa",
+        "go-browse-wa",
+        "synatra",
+        "mini-coder",
+        "openhands"
+      ],
       "notes": "Agent data collection; 84.5GB jsonl; includes code_feedback and codeactinstruct subsets relevant to code category"
     }
   ]

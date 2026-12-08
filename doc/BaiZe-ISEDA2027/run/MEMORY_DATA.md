@@ -8,7 +8,7 @@ WAITING: 1
 > - **原始盘点**：`data/s3_inventory_unused.json`（10 个未用源）+ `data/s3_candidates_hf.tsv`（26 个 hf 候选）
 > - **在盘未用源**：① FineWeb-Edu（1.3TB parquet, ~484B ref tok, web）② IFM/Code-Reasoning（3TB, 7子集, ~2,376B ref tok, code）③ IFM/Math-Reasoning（4.1TB, 5子集, ~3,485B ref tok, math）④ nvidia/OpenCodeInstruct（6.4GB, ~2.2B est, code）⑤ NuminaMath-1.5（0.5GB, math, 需去重）⑥ UFW-L3 en_l3（264B 实测, web, 需去重）⑦ UFW en base（906B 实测, web, 重叠高）⑧ UltraX-AICC（11.5B 实测, mixed）
 > - **4:4:2 结论**：三类均可凑满，无需降级。Web: FineWeb-Edu(~350B MiniCPM5 est) + UFW-L3(264B) ≈ 600B；Code: IFM 2-3子集(~650B est) ≈ 600B；Math: IFM 1子集(~1,100B est) > 300B
-> - **待决策**：① 批准分词清单 ② UFW-L3 与 en_v1_4 去重验证 ③ IFM 许可确认 ④ IFM 子集选择 ⑤ 分词时机
+> - **待决策**：① 批准分词清单 ② ~~UFW-L3 与 en_v1_4 去重验证~~ **✅ 已完成 Dec9**（UID 比对 4.16M vs 156.6M = 0 匹配 = 0.0% 重叠，UFW-L3 覆盖不同 CC-MAIN 快照） ③ IFM 许可确认 ④ IFM 子集选择 ⑤ 分词时机
 > - **WAITING: 1**（等用户批准下载/分词清单）
 > ## ✅ D1+D2 数据准备全部完成 · 健康复验通过（R2786, Dec8 21:56）
 >
@@ -55,8 +55,8 @@ WAITING: 1
 ```
 PHASE:        S3 数据调研完成 · 等用户批准分词清单
 已完成:       S3 调研报告(HTML+JSON+TSV) · 盘点10个未用源 · hf 26候选 · 4:4:2组合分析(三类均可凑满) · D1+D2 全部完成
-当前动作:     R3011 Dec9 00:20：复验 S3 交付物完好(report 26935B/JSON 8921B/TSV 3956B) + S2 训练健康(torchrun PID 2003902 etime~155376s≈43.2h · 8GPU 96-100% util ~75GB/卡) + /nas_user 91T/23T(81%) /nas_train 184T/24T(89%) + 无新用户回复S3批准。
-下一步:       等用户批准分词清单后开工分词。优先 FineWeb-Edu(web) + IFM Code/Math 子集。分词 nice -n 19 ionice -c3，监控 S2 step time。
+当前动作:     R3012 Dec9 00:40：完成 UFW-L3 vs en_v1_4 UID 去重验证（0.0% 重叠，4.16M 样本 vs 156.6M 全量，0 匹配）→ 修复 inventory 路径(/nas_train) + 更新报告去重结论。S2 训练健康(torchrun PID 2003902 etime~43.2h · 8GPU 79-100% ~75GB)。/nas_user 91T/23T(81%) /nas_train 184T/24T(89%)。无新用户回复S3批准。
+下一步:       等用户批准分词清单后开工分词。UFW-L3 去重已通过，可直接用。优先 FineWeb-Edu(web) + IFM Code/Math 子集。分词 nice -n 19 ionice -c3，监控 S2 step time。
 阻塞:         真外部阻塞：等用户批准 S3 下载/分词清单
 ERROR_COUNT:  0
 ```
