@@ -1,7 +1,7 @@
 WAITING: 0
 
-> 🚀 wake#3534 2026-12-09 03:44 · **心跳·GPU6 CUDA 死锁仍持续·报告 v43 已交付·无新进展可做**：
-> 复验：`timeout 15 python3 -c "import torch;torch.zeros(1,device='cuda:6')"` exit=124（超时无响应）。GPU6=0MiB 空闲但新 CUDA 上下文初始化挂起（系统级驱动死锁）。报告 v43（820 行/14 节/61743B）已在 origin/main。论文 6_domain_rl.tex clean compile 通过。全实验闭合·P6 阻塞·无 sudo 无法 reset。**WAITING: 0**。
+> 🚀 wake#3535 2026-12-09 03:5x · **心跳·GPU6 CUDA 死锁仍持续·报告 v43 已交付·无新进展可做**：
+> 复验：`timeout 15 python3 -c "import torch;torch.zeros(1,device='cuda:6')"` exit=124。GPU6=0MiB 但新 CUDA 上下文初始化挂起（系统级驱动死锁）。VQA :30001 服务已停。报告 v43（820 行/14 节/61743B）已在 origin/main。论文 6_domain_rl.tex clean compile 通过。全实验闭合·P6 阻塞·无 sudo 无法 reset。research 日报 2026-12-08 两项建议（FAR 冻结encoder基线 / PIVOT 流式证据子集）待 GPU 恢复后试。**WAITING: 0**。
 
 > 📦 wake#3528~#3533（2026-12-09 03:18~04:0x·心跳·GPU6 CUDA 死锁·报告 v43）已降级至 `daily-memories-vision/2026-12-09.md`。
 
