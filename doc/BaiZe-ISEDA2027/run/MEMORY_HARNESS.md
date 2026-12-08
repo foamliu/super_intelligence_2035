@@ -1,6 +1,7 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
+> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-08 18:13:25)
 
 ```
 PHASE:        429 污染修复 · 双 key 轮换 rerun · arm0-2 ✅ (41/121) · arm3 0/11 running (django-10880, ~2min in) · arms4-8 pending · 80/121 remaining
