@@ -1,15 +1,23 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-09 05:41:18)
 ```
-PHASE:        9×200 run3 RUNNING · 179 pending across 2 arms (reduced from 4)
+PHASE:        9×200 run3 RUNNING · 176 pending across 2 arms (arm4+arm6)
 已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS · user order 21:2x COMPLETE
-当前动作:     wake967 05:36 · reduced 4→2 arms (key1 82.1% >80% threshold) · arm4+arm6 only · key2 100.4% dead
-下一步:       monitor key1 usage recovery; if key2 revives (~06:23) scale back up; 09:30 transition → 1 arm; arm5(18 pending)+arm7(33 pending) resume later
-阻塞:         无 (key1 82.1% used in 5h window, reduced to 2 arms to let budget recover; key2 100.4% exhausted)
+当前动作:     wake968 05:43 · 2 arms active (arm4 150/200, arm6 125/200) · both working long cases · key1 HTTP200 direct · key2 429 (revives ~06:23) · 5min=0 patches but arms consuming CPU (not stalled)
+下一步:       wait key2 revive ~06:23 → add arm5(18 pending)+arm7(33 pending) back to 4 arms · 09:30 transition → 1 arm on personal key
+阻塞:         无 (key1 82.1% 5h budget >80% threshold, keeping 2 arms; key2 exhausted ~40min to revive)
 ERROR_COUNT:  0
 ```
+
+## ✅ wake968 05:43 · run3 90.5% (1624/1800) · 2 arms active (not stalled) · key1 HTTP200 · key2 429 until ~06:23
+
+- **Progress**: 1624/1800 (90.5%), 176 pending: arm4=50 arm5=18 arm6=75 arm7=33 (arm0/1/2/3/8 done 201/200 each)
+- **5min sliding window**: 0 new patches — but NOT stalled: arm4 bun PID 1995608 7.3% CPU (423s into case), arm6 bun PID 1709620 8.9% CPU (672s into case). Both working on long Django cases (timeout=1800s). arm4 last patch 05:37 (6min ago), arm6 last patch 05:33 (10min ago).
+- **Key test**: key1 direct curl → HTTP 200 (functional, not budget-exhausted); key2 direct curl → HTTP 429 (still exhausted, revives ~06:23). Proxy log shows 45/100 lines are 429 (intermittent rate-limit on concurrent requests, proxy retries succeed).
+- **No action needed**: 2 arms on key1 is correct (82.1% >80% threshold, don't add more arms). :9090 down is NOT an issue (not in use, active proxy is :9100 HTTP 200). Previous "BLOCKED: gateway down" was false alarm.
+- **Plan**: wait key2 revive ~06:23 → restart arm5 + arm7 (4 arms total) → 09:30 transition to 1 arm on personal key.
+- **ETA**: 176 pending / ~12/h (2-arm est) ≈ 14.7h → spills to next night window. If key2 revives and 4 arms resume: ~24/h → 7.3h → ~13:00.
 
 ## ✅ wake967 05:36 · run3 90.1% (1621/1800) · reduced 4→2 arms (key1 >80%) · key2 exhausted
 
