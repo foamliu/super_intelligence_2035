@@ -1,16 +1,26 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-08 22:34:37)
 
 ```
-PHASE:        run2 v3 report delivered · empty-patch rerun BLOCKED by 429 (both keys exhausted)
+PHASE:        empty-patch parallel rerun RUNNING (170 cases, 9 arms parallel, key1 project)
 已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 v2 ✅ · 121 429-rerun ✅ · 报告 v3 ✅ (dedup self-check PASS) · rerun lists generated (170 cases) · 9×200 run3 partial
-当前动作:     wake924 22:30 · v3 report delivered (report_harness_9way_ablation_run2_v3_zh.html) · empty-patch rerun attempted but BLOCKED by 429 (both keys exhausted) · 170 empty-patch prediction files deleted for rerun (will be recreated when quota resets)
-下一步:       retry empty-patch rerun when API quota resets (429 on both keys) · re-eval + regenerate v3 report after rerun · continue 9×200 run3
-阻塞:         429 on both API keys (project + personal) — rerun blocked until quota resets
+当前动作:     wake925 23:02 · parallel rerun launched (rerun_empty_patch_parallel.sh) · 9 arms × 170 cases via gw_proxy_dual:9100 · key1 project active (490 req/5min, 10.5M tok) · key2 personal exhausted (170M/100M 5h) · deleted 3 stale empty-patch files so runner re-predicts all 170
+下一步:       wait for predict completion (~47min ETA) → auto re-eval 9 arms → auto regenerate v3 report → commit+push
+阻塞:         无 (key1 project working, key2 personal exhausted but not needed)
 ERROR_COUNT:  0
 ```
+
+## 🔵 empty-patch parallel rerun RUNNING · wake925 23:02 · 170 cases · 9 arms parallel · key1 active
+
+- **wake925 23:02**: Launched parallel empty-patch rerun (2026-12-08 21:2x user order).
+  - **Fixed runner skip bug**: Previous rerun (wake924) skipped empty-patch files because `is_predicted()` treats rc=0 empty-patch as "ability issue" → skip. Deleted 3 remaining stale empty-patch files so runner re-predicts all 170 cases.
+  - **Parallel script**: `rerun_empty_patch_parallel.sh` — all 9 arms launched simultaneously, each with `--workers 1 --ids-file rerun_empty_patch_arm{i}.txt`, all through `gw_proxy_dual:9100`.
+  - **API status**: key1 (project) active — 490 req/5min, 10.5M tok. key2 (personal) exhausted (170M/100M in 5h sliding window). Gateway HTTP 200.
+  - **Script auto-flow**: predict → check results (classify ability_fail vs infra) → re-eval 9 arms → regenerate v3 report.
+  - **ETA**: 170 cases / 9 parallel × ~150s ≈ 47min → ~23:50 predict done, then ~30min eval, ~5min report.
+  - **v3 report already exists** (from wake924, 17.8KB, dedup PASS) — will be regenerated with updated data after rerun.
+  - CPU self-check: load OK, mem OK ✅.
 
 ## 🔵 run2 v3 report delivered · wake924 22:30 · empty-patch rerun BLOCKED by 429
 
