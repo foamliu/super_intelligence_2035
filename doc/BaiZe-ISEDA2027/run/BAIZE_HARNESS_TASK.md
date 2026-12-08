@@ -1,5 +1,17 @@
 ﻿# BAIZE_HARNESS_TASK.md
-### 🛑🔴 用户令（2026-12-08 13:0x）· harness · 双 key 轮换重跑 429 污染 case
+### 🛑🔴 用户令（2026-12-08 15:0x）· harness · 提交脚本到 git，防止丢失
+
+> **用户原话**：「提醒 harness 把脚本提交哈。反复改可能因为没有历史可以参考，好不容易调通的脚本遗失了。」
+>
+> **要求**：
+> 1. **立即把以下脚本提交到 git**（`/nas_train/app.e0031982/code/baize-llm/harness/`，remote=`ssh://git@devops.cxmt.com:8022/git/AIX/PAI/eda/baize-llm.git`）：
+>    - `rerun_429_dualkey.sh`（双 key 轮换重跑脚本）
+>    - `rerun_429_all_arms.sh`（单 key 重跑脚本）
+>    - `rerun_429_polluted.sh`（首个重跑脚本）
+>    - `gw_proxy_dual.py`（双 key 轮换代理，如果存在的话）
+>    - `rerun_429_suspect_arm{0-8}.txt`（121 个 case 清单）
+> 2. **每次脚本改动后立即 commit + push**，不要只在本地改。这样即使脚本挂了重启，也能从 git 恢复最新可用版本。
+> 3. **当前问题**：脚本已经死了重启 3+ 次，每次 agent 都在重新写脚本而不是从 git 恢复。提交后即使脚本丢失也能 `git checkout` 找回。
 
 > **用户原话**：「安排 harness 把两个key 轮换了试试看」
 >
