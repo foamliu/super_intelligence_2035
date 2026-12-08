@@ -3,13 +3,23 @@
 WAITING: 0
 
 ```
-PHASE:        429 污染修复 · 双 key 轮换 rerun · arm0-2 ✅ (41/121) · arm3 9/11 done (case10 pytest-5631 starting) · arms4-8 pending · ~71/121 remaining
-已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 ✅ · 9×200 run3 killed/paused · 121 429-suspect identified · rerun lists ✅ · arm0 17/17 ✅ · arm1 14/14 ✅ · arm2 10/10 ✅ · arm3 9/11 ✅ · scripts committed to baize-llm git (8a3fb7f + 300293a + 0129b85) + pushed ✅
-当前动作:     wake910 18:29 · rerun PID 2922531 alive (77min) · arm3 case10 (pytest-dev__pytest-5631) starting · dual-key proxy port 9100 HTTP 200 ✅ · last API call 18:28:12 (active) · 4234 req / 59 429 (1.4%) · gw_proxy_dual PID 3566007 alive (5h) · key1=63.4M/500M (12.7%) · key2=30.1M/100M (30.1%) · load OK · mem OK ✅
-下一步:       arm3 2 more cases → arms4-8 serial (69 cases) → eval 9 arms → regen report (run2 v2) → resume 9×200 run3
+PHASE:        429 污染修复 · 双 key 轮换 rerun · arm0-3 ✅ (52/121) · arm4 case1/20 running (astropy-8707) · arms5-8 pending · 69/121 remaining
+已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 ✅ · 9×200 run3 killed/paused · 121 429-suspect identified · rerun lists ✅ · arm0 17/17 ✅ · arm1 14/14 ✅ · arm2 10/10 ✅ · arm3 11/11 ✅ · scripts committed to baize-llm git (8a3fb7f + 300293a + 0129b85) + pushed ✅
+当前动作:     wake911 18:35 · rerun PID 2922531 alive (86min) · arm4 case1 (astropy-8707) running (PID 516422, 60s) · dual-key proxy port 9100 HTTP 200 ✅ · gw_proxy_dual PID 3566007 alive (5h) · load OK · mem OK ✅
+下一步:       arm4 19 more cases → arms5-8 serial (69 cases) → eval 9 arms → regen report (run2 v2) → resume 9×200 run3
 阻塞:         无
 ERROR_COUNT:  0
 ```
+
+## 🔴 429 污染修复 · wake911 18:35 · arm0-3 ✅ (52/121), arm4 running, scripts committed ✅
+
+- **wake911 18:35**: Rerun PID 2922531 (ppid=1, 5141s ~86min) alive ✅. arm3 completed 11/11 at 18:31:56. arm4 (zhulong-policy, 20 cases) started 18:31:57, case 1 (astropy-8707) running (PID 516422, bun active 5% CPU 189MB).
+  - **Progress**: arm0=17/17 ✅ arm1=14/14 ✅ arm2=10/10 ✅ arm3=11/11 ✅ arm4=0/20 (case1 running) arms5-8=pending. **52/121 done, 69 remaining**.
+  - **429 check (5min sliding)**: arm4 case1 started 60s ago, bun active. Proxy port 9100 HTTP 200 ✅. Not stuck.
+  - **Token budget**: key1(project)=~63M/500M (~13%) · key2(personal)=~30M/100M (~30%). Both well under 80% ✅.
+  - **Off-hours note**: 18:35, past 18:30 cutoff. Serial 1-arm running per committed script. 69 cases × ~150s ≈ 2.9h → ETA ~21:30 tonight.
+  - **Scripts committed**: baize-llm git 8a3fb7f + 300293a + 0129b85, pushed ✅ (0 ahead/0 behind). User order 2026-12-08 satisfied.
+  - CPU self-check: max harness CPU ~5% (bun) ≤8000% ✅. Load OK. Mem OK ✅.
 
 ## 🔴 429 污染修复 · wake910 18:29 · arm3 9/11 done, rerun healthy, scripts committed ✅
 
