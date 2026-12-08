@@ -39,13 +39,14 @@ code{background:#334155;padding:1px 5px;border-radius:3px;font-size:.85em}
 <body>
 
 <h1>Posttrain 线进展报告</h1>
-<p class="subtitle">2026-12-08 20:20 · BaiZe-ISEDA2027 · ISEDA §5 后训练 · 机器 10.252.32.17</p>
+<p class="subtitle">2026-12-08 21:15 · BaiZe-ISEDA2027 · ISEDA §5 后训练 · 机器 10.252.32.17</p>
 
 <h2>一句话状态</h2>
 <div class="callout callout-green">
-大模型 survey 收尾：Qwen4-35B-A3B 评分完成 = <strong>44.30%</strong>（70/158，1-run survey）。
-两批 GLM-5.2 云端 API codegen 已完成（158/158），<strong>评分进行中</strong>（sandbox 执行阶段，PID 4159761 / 4173060）。
-<strong>重要发现</strong>：这两批原标记为"Qwen3.8-27B / Mistral-24B rerun2"，但 providers.json 实测均为 GLM-5.2 云端 API（CLINE_DATA_DIR 隔离未生效），实际为 GLM-5.2 survey 数据。Qwen3.8/Mistral 正式 rerun 仍需重做。主线 SFT/RL 阻塞于 pretrain ckpt（ETA ≈ 2027-01-02）。
+大模型 survey 收尾：Qwen4-35B-A3B = <strong>44.30%</strong>（70/158）。
+<strong>GLM-5.2 云端 API batch #1 = 77.22%</strong>（122/158）/ batch #2 = <strong>55.06%</strong>（87/158）—— 两批差异显著，说明 GLM-5.2 云端 API 方差较大。
+两批 mean = 66.14%（1-run × 2，非 5-run 权威值）。所有模型中 GLM-5.2 最高。
+<strong>重要发现</strong>：这两批原标记为"Qwen3.8-27B / Mistral-24B rerun"，但 providers.json 实测均为 GLM-5.2 云端 API（CLINE_DATA_DIR 隔离未生效），实际为 GLM-5.2 survey 数据。Qwen3.8/Mistral 正式 rerun 仍需重做。主线 SFT/RL 阻塞于 pretrain ckpt（ETA ≈ 2027-01-02）。
 </div>
 
 <h2>一、已完成结果</h2>
@@ -82,7 +83,7 @@ code{background:#334155;padding:1px 5px;border-radius:3px;font-size:.85em}
 <tr><td>Mistral-Small-24B</td><td>24B</td><td>7 (vLLM :8095)</td><td class="yellow">2.53%<br><span style="font-size:.7em;color:#f87171">⚠ MCP 缺陷口径</span></td><td><span class="tag tag-warn">需 rerun</span></td><td>4/158 正确（旧），MCP 23% 污染 → 正式 rerun 仍未做</td></tr>
 <tr><td>GLM-4-9B-Chat</td><td>9B</td><td>5 (vLLM :8096)</td><td class="red">0%</td><td><span class="tag tag-infra">INFRA</span></td><td>0 py files · hermes parser ≠ GLM-4 原生格式 · 全 158 题 tool call 未生效</td></tr>
 <tr><td>Qwen2.5-Coder-14B</td><td>14B</td><td>—</td><td class="red">0%</td><td><span class="tag tag-infra">INFRA</span></td><td>8/8 timeout（NFS 冷加载卡死），KILLED</td></tr>
-<tr><td>GLM-5.2（云端 API）</td><td>—</td><td>agi-gateway 云端</td><td>—</td><td><span class="tag tag-run">评分中</span></td><td>两批 codegen 完成（165209/165210, 158/158），run_eval.py 评分进行中（sandbox 执行阶段）；原标记为 Qwen3.8/Mistral rerun，实测 providers.json 均为 glm-5.2 云端</td></tr>
+<tr><td>GLM-5.2（云端 API）</td><td>—</td><td>agi-gateway 云端</td><td class="green">77.22% / 55.06%<br><span style="font-size:.7em;color:#fbbf24">mean 66.14% · ⚠ 7% MCP 污染 caveat</span></td><td><span class="tag tag-done">DONE · 2-run</span></td><td>batch #1 (165209): 122/158, 158 success/0 fail/0 timeout。batch #2 (165210): 87/158, 157 success/0 fail/1 timeout。两批差异大（22pp），需 5-run 才能定论。原标记为 Qwen3.8/Mistral rerun，实测 providers.json 均为 glm-5.2 云端</td></tr>
 </table>
 
 <h3>1.4 RL 预演（R0/R2，诚实负结果）</h3>
@@ -132,25 +133,27 @@ Qwen3.8-27B 和 Mistral-24B 的正式 rerun（MCP 修复后）<strong>仍需重�
 <h2>四、当前 eval 实时进度</h2>
 
 <div class="grid">
-<div class="stat"><div class="v green">44.30%</div><div class="l">Qwen4-35B-A3B 评分完成（70/158）</div></div>
-<div class="stat"><div class="v blue">评分中</div><div class="l">GLM-5.2 云端 #1（batch 165209）</div></div>
-<div class="stat"><div class="v blue">评分中</div><div class="l">GLM-5.2 云端 #2（batch 165210）</div></div>
+<div class="stat"><div class="v green">44.30%</div><div class="l">Qwen4-35B-A3B（70/158）</div></div>
+<div class="stat"><div class="v green">77.22% / 55.06%</div><div class="l">GLM-5.2 云端 run1 / run2</div></div>
+<div class="stat"><div class="v blue">66.14%</div><div class="l">GLM-5.2 两批 mean（非 5-run）</div></div>
 </div>
 
 <table>
 <tr><th>eval</th><th>batch</th><th>模型/API</th><th>进度</th><th>success</th><th>fail</th><th>timeout</th><th>Pass@1</th><th>状态</th></tr>
 <tr><td>Qwen4-35B-A3B</td><td>074938</td><td>vLLM :8098 GPU4</td><td>158/158</td><td>81</td><td>58</td><td>19</td><td class="green">44.30%</td><td><span class="tag tag-done">DONE · 70/158 correct</span></td></tr>
-<tr><td>GLM-5.2 云端 #1</td><td>165209</td><td>agi-gateway glm-5.2</td><td>158/158</td><td>158</td><td>0</td><td>0</td><td>—</td><td><span class="tag tag-run">SCORING · PID 4159761</span></td></tr>
-<tr><td>GLM-5.2 云端 #2</td><td>165210</td><td>agi-gateway glm-5.2</td><td>158/158</td><td>158</td><td>0</td><td>0</td><td>—</td><td><span class="tag tag-run">SCORING · PID 4173060</span></td></tr>
+<tr><td>GLM-5.2 云端 #1</td><td>165209</td><td>agi-gateway glm-5.2</td><td>158/158</td><td>158</td><td>0</td><td>0</td><td class="green">77.22%</td><td><span class="tag tag-done">DONE · 122/158 correct</span></td></tr>
+<tr><td>GLM-5.2 云端 #2</td><td>165210</td><td>agi-gateway glm-5.2</td><td>158/158</td><td>157</td><td>0</td><td>1</td><td class="yellow">55.06%</td><td><span class="tag tag-done">DONE · 87/158 correct</span></td></tr>
 <tr><td>GLM-4-9B</td><td>113123</td><td>vLLM :8096 GPU5</td><td>158/158</td><td>0</td><td>0</td><td>0</td><td class="red">0%</td><td><span class="tag tag-infra">DONE · INFRA (parser mismatch)</span></td></tr>
 <tr><td>Qwen3.8-27B rerun</td><td>—</td><td>SGLang :8099 GPU0-3</td><td>0/158</td><td>—</td><td>—</td><td>—</td><td>—</td><td><span class="tag tag-warn">未启动（需修 CLINE_DATA_DIR 后重启）</span></td></tr>
 <tr><td>Mistral-24B rerun</td><td>—</td><td>vLLM :8095 GPU7</td><td>0/158</td><td>—</td><td>—</td><td>—</td><td>—</td><td><span class="tag tag-warn">未启动（需修 CLINE_DATA_DIR 后重启）</span></td></tr>
 </table>
 
-<div class="callout callout-blue">
-<strong>GLM-5.2 云端 eval 评分进行中</strong>：两批 codegen 均已完成（158/158，0 failure，0 timeout — GLM-5.2 云端 API 稳定性高）。
-现正在 <code>.17</code> 上用 <code>run_eval.py --benchmark benchmarks/EDA-Eval-pyAether/EDA-Eval-pyAether-158.jsonl</code> 评分（sandbox 执行阶段）。
-虽然模型身份与预期不符（CLINE_DATA_DIR BUG），但 GLM-5.2 云端 API 是一个有价值的额外 survey 数据点。
+<div class="callout callout-green">
+<strong>GLM-5.2 云端 eval 两批评分完成</strong>：<br>
+<strong>Run #1 (batch 165209) = 77.22%</strong>（122/158, 158 success / 0 fail / 0 timeout）<br>
+<strong>Run #2 (batch 165210) = 55.06%</strong>（87/158, 157 success / 0 fail / 1 timeout）<br>
+两批差异 22pp，说明 GLM-5.2 云端 API 方差较大（temperature / 采样随机性）。mean = 66.14%，但仅 2-run，<strong>非 5-run 权威值</strong>。
+summary 落盘 <code>baseline_glm-5.2_cloud_survey_run{1,2}_summary.json</code>。
 </div>
 
 <h2>五、GPU 与资源状态</h2>
@@ -200,7 +203,8 @@ Qwen3.8-27B 和 Mistral-24B 的正式 rerun（MCP 修复后）<strong>仍需重�
 <div class="tl-item">
 <strong>今日（12-08）剩余</strong>
 <ul>
-<li>等 GLM-5.2 云端两批 eval 评分完成（sandbox 执行中）→ 落盘 <code>baseline_glm-5.2_cloud_survey_run{1,2}_summary.json</code></li>
+<li>GLM-5.2 云端 API 评分完成 = <strong>77.22% / 55.06%</strong>（2-run survey，mean 66.14%）—— survey 最高分但方差大，需 5-run 才能定论</li>
+<li>修复 CLINE_DATA_DIR 隔离方案（显式写 providers.json 到 worker 目录）</li>
 <li>修复 CLINE_DATA_DIR 隔离方案（显式写 providers.json 到 worker 目录）</li>
 <li>重启 Qwen3.8-27B 正式 rerun（SGLang :8099，MCP 修复后）</li>
 <li>重启 Mistral-24B 正式 rerun（vLLM :8095，MCP 修复后）</li>
@@ -245,7 +249,7 @@ Qwen3.8-27B 和 Mistral-24B 的正式 rerun（MCP 修复后）<strong>仍需重�
 <li>Mistral-24B 的 <strong>2.53%</strong> 标注「MCP 23% 失效口径」，rerun 后更新</li>
 <li>GLM-4-9B 的 <strong>0%</strong> = INFRA（parser mismatch），非能力结论</li>
 <li>Qwen4-35B-A3B <strong>44.30%</strong> 标注 7% MCP 污染 caveat</li>
-<li>GLM-5.2 云端 API eval 进行中，结果将作为额外 survey 数据点</li>
+<li>GLM-5.2 云端 API <strong>77.22% / 55.06%</strong>（mean 66.14%，2-run survey，7% MCP 污染 caveat）—— survey 最高分但方差大</li>
 <li>跨口径数字永不混表（.17 vs 36.15 / 有 MCP vs 无 MCP / 1-run vs 5-run / 云端 vs 本地 vLLM）</li>
 </ul>
 </div>
@@ -264,14 +268,14 @@ Qwen3.8-27B 和 Mistral-24B 的正式 rerun（MCP 修复后）<strong>仍需重�
 <tr><td>Mistral-24B eval（旧）</td><td><code>output_evaluation/20261208_1315/final_report.json</code></td><td>⚠ 2.53% MCP 污染口径，需 rerun</td></tr>
 <tr><td>GLM-4-9B eval</td><td><code>eda_code_eval/2026_1208_113123/</code></td><td>❌ INFRA (0%)</td></tr>
 <tr><td>Qwen4-35B-A3B eval</td><td><code>baseline_qwen4-35b-a3b_survey_run1_summary.json</code></td><td>✅ 44.30%</td></tr>
-<tr><td>GLM-5.2 云端 eval #1</td><td>batch 165209（评分中）</td><td>⏳ sandbox 执行中 · PID 4159761</td></tr>
-<tr><td>GLM-5.2 云端 eval #2</td><td>batch 165210（评分中）</td><td>⏳ sandbox 执行中 · PID 4173060</td></tr>
+<tr><td>GLM-5.2 云端 eval #1</td><td><code>baseline_glm-5.2_cloud_survey_run1_summary.json</code></td><td>✅ 77.22%</td></tr>
+<tr><td>GLM-5.2 云端 eval #2</td><td><code>baseline_glm-5.2_cloud_survey_run2_summary.json</code></td><td>✅ 55.06%</td></tr>
 <tr><td>大模型汇总报告</td><td><code>reports/report_model_survey_zh.html</code></td><td>⬜ 待生成</td></tr>
 </table>
 
 <div class="footer">
-Posttrain Line · 2026-12-08 20:20 CST · Machine: 10.252.32.17 · GPU 4-5<br>
-生成方式：opencode agent · 数据来源：MEMORY_POSTTRAIN.md + eval batch 实测 + Qwen4 eval summary JSON + providers.json 逐 worker 实查 + GLM-5.2 codegen 完成（158/158）
+Posttrain Line · 2026-12-08 21:15 CST · Machine: 10.252.32.17 · GPU 4-5<br>
+生成方式：opencode agent · 数据来源：MEMORY_POSTTRAIN.md + eval batch 实测 + Qwen4 eval summary JSON + providers.json 逐 worker 实查 + GLM-5.2 两批评分完成（77.22% / 55.06%）
 </div>
 
 </body>
