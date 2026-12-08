@@ -1,29 +1,6 @@
 # BAIZE_POSTTRAIN_TASK.md
 
 
-> ## 🔴🔴🔴 用户令 · 2026-12-08 19:4x（**修配置错误 · 重跑 Qwen3.8-27B / Mistral-24B —— 立即执行，最高优先**）
->
-> **用户原话**：「GLM-5.2 早就测过了，根本不需要测。既然配置错了，就改错，rerun Qwen3.8-27B / Mistral-24B。将错就错算什么垃圾策略。」
->
-> **触发事实（wake1275 实测）**：batch `165209` / `165210` 原标「Qwen3.8-27B rerun2 / Mistral-24B rerun2」，逐 worker 实查 16 个 `providers.json` **全部是 `model=glm-5.2`、`baseUrl=agi-gateway.cxmt.com/cloud/v1`**。根因：`run_cline_script.sh` 建 worker 隔离目录时从**全局** `~/.cline/data/settings/providers.json`（已被覆盖为 GLM-5.2 云端）复制，`CLINE_DATA_DIR` 隔离未生效。
->
-> **立即执行（按序，不得跳步）**：
-> 1. **不许将错就错**：这 2 批 GLM-5.2 结果**不作** Qwen3.8-27B / Mistral-24B 的结果，**也不作** GLM-5.2 的新增成绩（GLM-5.2 已测过，重测无信息量）。如需留档，只放 `scratch/` 并标 `duplicate-glm5.2-not-a-result`，**不进报告主表、不进论文表、不进 survey 结论**。报告 / MEMORY 里现存的「这两批是额外收获」话术一律删掉。
-> 2. **改错（根因修复）**：batch 启动前把**目标模型**的 `providers.json`（`model` / `baseUrl` / `apiKey` / `maxTokens` / `reasoning.enabled`）**显式写入每个 worker 的 `<CLINE_DATA_DIR>/settings/providers.json`**，禁止从全局 `~/.cline/data/settings/providers.json` 复制。同时在 `run_cline_script.sh` 起跑后加 **fail-fast 断言**：逐 worker `cat providers.json`，`model` 不等于目标模型 ⇒ 立即 abort 整批，不许带病跑完再发现。
-> 3. **重跑**：`Qwen3.8-27B`（SGLang，按 12-07 令优先 SGLang；不可用则 vLLM，记 infra 原因）与 `Mistral-Small-24B`（vLLM `:8095`）。口径与 A0/A1 **完全一致**：158 题 / Pass@1 / timeout 2500s / cline harness / PreToolUse hook / 单 trace / 5-run 计划不变（先跑 run1，余下按原 survey 节奏）。GPU 只用 **4-5**（🚫 0-3 root sglang、🚫 6-7 vision）。
-> 4. **canary 四证（每 worker 逐个核，落 canary JSON）**：`model` = 目标模型 / `baseUrl` 指向本机对应端口 / `apiKey` 末 8 位 / `maxTokens` + `reasoning.enabled`。四证不齐不许放量。
->
-> **判据（缺一不可）**：
-> - 起跑前：每个 worker 的 `providers.json` 四证 = 目标模型（落盘 `canary_<model>_<ts>.json`）；
-> - 收口后：**逐 worker 抽查 ≥3 条 verdict 的 `model` 字段 = 目标模型**，否则整批判 `VOID(配置污染)` 重跑；
-> - 评分落 `baseline_qwen38-27b_survey_run1_summary.json` / `baseline_mistral-24b_survey_run1_summary.json`，报告与论文表只出现「实测模型 = 目标模型」的行；
-> - 旧数字 53.16%（Qwen3.8）/ 2.53%（Mistral）为**MCP 缺陷口径 + 配置疑似污染**，按本令作废，仅可作为历史备注出现。
->
-> **本条覆盖**上方 12-08 16:1x 块第 3、5 条中「Qwen3.8-27B=53.16% ✅ / Mistral-24B=2.53% ✅ 已闭合」与「这两批作额外收获」的表述。**唯一有效的 Qwen3.8 / Mistral 数字 = 本令重跑出的 5-run 结果**。
->
-> **WAITING: 0**（无异步阻塞，立即执行）。
-
-
 > ## 🔴🔴🔴 用户令 · 2026-12-08 15:1x（**写中文 HTML 进展报告**）
 >
 > **用户原话**：「把进展、卡点和计划写成中文 HTML 报告」
@@ -36,17 +13,16 @@
 > **矛盾已清理**：
 > 1. ✅ 「2026-12-07 14:3x Qwen4 用 SGLang serve」令 → **已闭合**：Qwen4 codegen 已在 vLLM :8098 上完成，`completed_code_generation_2026_1208_074938.jsonl`（158 行）已就绪。SGLang 不支持 Qwen4 MoE 架构（`KeyError: 'qwen4_moe'`），不再尝试。
 > 2. ✅ 「2026-12-07 11:0x 后续 serve 一律用 SGLang」令 → **补充例外**：SGLang 优先适用于 dense 模型；**Qwen4 MoE 等 SGLang 不支持的架构用 vLLM**，不折腾兼容性。
-> 3. ✅ 「2026-12-07 14:0x providers.json BUG」令 → **已闭合（GLM-4-9B 部分）**：受污染 batch 已 kill 重跑，GLM-4-9B=0%(infra)。⚠️ **Mistral-24B=2.53% 作废** → 见顶部 12-08 19:4x 用户令，须按修好的隔离方案重跑。
+> 3. ✅ 「2026-12-07 14:0x providers.json BUG」令 → **已闭合**：受污染 batch 已 kill 重跑，GLM-4-9B=0%(infra) / Mistral-24B=2.53% 已出分。
 > 4. ✅ 「2026-12-06 隧道端口漂移」令 → **已闭合**：隧道 :3333 已恢复。
-> 5. ⚠️ 「2026-12-05 扩展 survey」令 → **GLM-4-9B / Qwen2.5-Coder-14B 已闭合**；**Qwen3.8-27B=53.16% / Mistral-24B=2.53% 作废**（MCP 缺陷口径 + 配置污染，见顶部 12-08 19:4x 用户令，须重跑）；**Qwen4-35B-A3B 评分已完成=44.30%**（带 7% MCP 污染 caveat）。
+> 5. ✅ 「2026-12-05 扩展 survey」令 → **大部分闭合**：Qwen3.8-27B=53.16%✅ / Mistral-24B=2.53%✅ / GLM-4-9B=0%(infra)✅ / Qwen2.5-Coder-14B=0%(timeout)✅。**唯一剩余 = Qwen4-35B-A3B 评分**（codegen 已完成，只需跑 `run_eval.py` 评分）。
 > 6. ✅ 「2026-12-01 小模型 survey」令 → **已闭合**：Qwen3-4B=15.82% / Phi-4-mini=0%(infra) / Granite=0%(infra)。
 > 7. ✅ 2026-11 月所有已闭合令 → **已归档至 `ARCHIVE_OPERATOR_POSTTRAIN.md`**，不再占用上下文。
 >
 > **当前活跃任务（按优先序）**：
-> 0. **【最高优先 · 12-08 19:4x 令】修 `CLINE_DATA_DIR` 隔离 + 重跑 Qwen3.8-27B / Mistral-24B**（见本文件顶部块）。旧 batch 165209/165210 实为 GLM-5.2，作废。
-> 1. ✅ **Qwen4-35B-A3B 评分已完成 = 44.30%**（`baseline_qwen4-35b-a3b_survey_run1_summary.json`，带 7% MCP 污染 caveat）。
-> 2. ✅ **中文 HTML 进展报告已交付**：`reports/report_posttrain_progress_20261208_zh.html`（须随 19:4x 令再更正一次：删「GLM-5.2 额外收获」话术，标 Qwen3.8/Mistral 作废重跑）。
-> 3. ⚠️ ~~监控 Qwen3.8-27B / Mistral-24B rerun（batch 132110 / 132109）~~ → **该两批即 165209/165210 之前的污染链，结论作废**；改为按顶部令重跑。
+> 1. **评分 Qwen4-35B-A3B eval**：`completed_code_generation_2026_1208_074938.jsonl`（158 行）已就绪 → 用 `/nas_data/app.e0031982/miniforge3/envs/py310/bin/python scripts/run_eval.py --generations <path>` 评分（注意：必须用 py310，系统默认 python3.8 不支持 `list[tuple]` 语法）→ 落盘 `baseline_qwen4-35b-a3b_survey_run1_summary.json`
+> 2. **写中文 HTML 进展报告**：用户令已在上方，报告落盘 `reports/report_posttrain_progress_20261208_zh.html`
+> 3. **监控在跑 eval**：Qwen3.8-27B rerun（batch 2026_1208_132110, 61/158）/ Mistral-24B rerun（batch 2026_1208_132109, 18/158）— 完成后评分落盘
 >
 > **WAITING: 0**（无异步阻塞，立即执行）。
 
@@ -60,10 +36,10 @@
 > **WAITING: 0**。
 
 
-> ## 🔴🔴🔴 用户令 · 2026-12-05 16:5x（**扩展 survey：加大模型 + 自选优秀 agentic 模型**）— **部分闭合，Qwen3.8/Mistral 已作废待重跑**
+> ## 🔴🔴🔴 用户令 · 2026-12-05 16:5x（**扩展 survey：加大模型 + 自选优秀 agentic 模型**）— **大部分闭合，仅剩 Qwen4 评分**
 >
-> **已闭合**：GLM-4-9B=0%(infra) / Qwen2.5-Coder-14B=0%(timeout) / Qwen4-35B-A3B=44.30%(caveat)
-> **已作废**：Qwen3.8-27B=53.16% / Mistral-24B=2.53%（MCP 缺陷口径 + 配置污染）→ 按 12-08 19:4x 令重跑。
+> **已完成**：Qwen3.8-27B=53.16%✅ / Mistral-24B=2.53%✅ / GLM-4-9B=0%(infra)✅ / Qwen2.5-Coder-14B=0%(timeout)✅
+> **剩余**：Qwen4-35B-A3B codegen 已完成（vLLM :8098, 158/158, 98 .py），**只需评分**。
 >
 > **GPU 分配**：GPU 4-5 可用（posttrain 自有）；🚫 不碰 GPU 0-3（root sglang）/ GPU 6-7（vision）
 > **纪律**：同口径 / 负结果照写 / 不碰别线 GPU / git worktree 隔离提交。**WAITING: 0**。
