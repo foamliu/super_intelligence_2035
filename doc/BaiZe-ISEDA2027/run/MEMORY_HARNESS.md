@@ -5,11 +5,24 @@ WAITING: 0
 ```
 PHASE:        429 污染修复 · 双 key 轮换 rerun · arm0 17/17 ✅ · arm1 9/14 done + case 10/14 (django-11603) running · arms2-8 pending · 95/121 remaining
 已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 ✅ · 9×200 run3 killed/paused · 121 429-suspect identified · rerun lists ✅ · arm0 17/17 ✅ · arm1 9/14 done · all scripts committed to baize-llm git (8a3fb7f) + pushed ✅
-当前动作:     wake896 16:27 · rerun PID 3946874 alive ✅ (58min) · arm1 case 10/14 django-11603 running (PID 3930360, etimes 57s) · dual-key proxy port 9100 HTTP 200 ✅ · CPU 6.8% ≤8000% ✅ · load 24.6/224 ✅
+当前动作:     wake897 16:31 · rerun PID 3946874 alive ✅ (62min) · arm1 case 10/14 django-11603 running (PID 3930360, etimes 309s) · dual-key proxy port 9100 HTTP 200 ✅ · key1 429→key2 fallback working · CPU 3.8% ≤8000% ✅ · load 24/224 ✅ · mem 794G avail ✅
 下一步:       arm1 case 10/14 finish → 4 more arm1 → arms2-8 serial (95 cases) → eval 9 arms → regen report (run2 v2) → resume 9×200 run3
 阻塞:         无
 ERROR_COUNT:  0
 ```
+
+## 🔴 429 污染修复 · wake897 16:31 · rerun healthy, arm1 case 10/14 running (309s), dual-key failover working
+
+- **wake897 16:31**: Rerun actively progressing, no intervention needed.
+  - rerun_429_dualkey.sh PID 3946874 (ppid=1, etimes=3720s ~62min) alive ✅.
+  - arm1 case 10/14 (django__django-11603) running: run_single PID 3930360 (etimes=309s ~5min), bun/cline PID 3930363 ✅.
+  - arm1 progress verified: cases 1-9 all have non-empty patches + token usage (astropy 7336/7671/8707/8872 + django 11292/11299/11333/11551/11555). Case 10 file not yet written (still running).
+  - Dual-key proxy port 9100 HTTP 200 ✅ (0.001s). gw_proxy log shows key1 429 → key2 fallback active (dual-key working as designed). BrokenPipe errors = client disconnects (normal).
+  - arm1 completed cases with token data: 11333=13.1M tok (1800s), 11551=529K tok (555s), 11555=2.1M tok (1141s).
+  - Progress: arm0=17/17 ✅, arm1=9/14 done + case 10 in progress. **26/121 total done**, 95 remaining.
+  - ETA: 95 cases × ~5-10min serial ≈ 8-16h → completes late tonight / tomorrow.
+  - Scripts committed to baize-llm git (8a3fb7f) + pushed ✅.
+  - CPU self-check: max harness CPU = 3.8% (bun) ≤8000% ✅. Load 24/224. Mem 794G avail ✅.
 
 ## 🔴 429 污染修复 · wake896 16:27 · rerun healthy, arm1 case 10/14 running, false BLOCKED cleared
 
