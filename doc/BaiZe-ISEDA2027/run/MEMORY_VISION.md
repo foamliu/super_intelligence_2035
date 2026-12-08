@@ -1,9 +1,10 @@
 WAITING: 0
 
-> 🚀 wake#3527 2026-12-09 03:14 · **心跳·GPU6 CUDA 死锁持续·报告 v43 已交付·无新进展可做**：
-> 复验：`torch.zeros(1,device='cuda:6')` 15s 超时无输出。GPU6=0MiB 但新 CUDA 上下文初始化挂起（系统级驱动死锁，全 GPU 同）。报告 v43（61743B/820 行/14 节）已在 origin/main（commit b98ead4798）。论文 6_domain_rl.tex clean compile 通过。全实验闭合·P6 阻塞·无 sudo 无法 reset。**WAITING: 0**。
+> 🚀 wake#3528 2026-12-09 03:18 · **心跳·GPU6 CUDA 死锁持续·报告 v43 已交付·research 日报有 2 条待 GPU 恢复后试**：
+> 复验：`torch.zeros(1,device='cuda:6')` 15s 超时（exit=124）。GPU6=0MiB 但新 CUDA 上下文初始化挂起（系统级驱动死锁）。报告 v43（61743B/820 行/14 节）已在 origin/main。论文 6_domain_rl.tex clean compile 通过。全实验闭合·P6 阻塞·无 sudo 无法 reset。
+> research 日报 2026-12-08 建议（待 GPU 恢复）：① 测「冻结 encoder + L1/线性头」基线（FAR 2612.07966）判 RL 增益是否超冻结特征上限；② 造「流式证据」子集评准确率 vs 作答延迟（PIVOT 2612.07981）。**WAITING: 0**。
 
-> 📦 wake#3507~#3526（2026-12-09 02:05~03:28·心跳·GPU6 CUDA 死锁持续·报告 v43 已交付）已降级至 `daily-memories-vision/2026-12-09.md`。
+> 📦 wake#3507~#3527（2026-12-09 02:05~03:14·心跳·GPU6 CUDA 死锁持续·报告 v43 已交付）已降级至 `daily-memories-vision/2026-12-09.md`。
 
 > 🚀 wake#3503 2026-12-09 01:52 · **心跳·GPU6 CUDA 驱动死锁仍持续·报告 v42 已交付**：
 > 复验：GPU6=0MiB 但 `torch.zeros(1, device='cuda:6')` 15s 超时无响应。全机新 CUDA 上下文初始化均挂起（系统级驱动死锁）。报告 v42（820 行）已 push（commit fe679ecb67）。全实验闭合·P6 阻塞·无 sudo 无法 reset。**WAITING: 0**。
