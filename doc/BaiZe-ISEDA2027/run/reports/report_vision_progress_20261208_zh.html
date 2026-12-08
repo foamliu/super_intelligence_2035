@@ -50,7 +50,7 @@ tr:hover{background:rgba(88,166,255,0.06)}
 
 <h1>Vision 线进展报告</h1>
 <div class="subtitle">
-  生成时间：2026-12-08 17:00（v6 刷新·P4-aug eval run1 进行中 q100/120） ·
+  生成时间：2026-12-08 17:10（v7 刷新·P4-aug eval run1=70% 完成·run2 进行中 q16/120） ·
   模型：Qwen3.5-2B（多模态 VLM） ·
   GPU：.17 GPU6-7 ·
   评测服务：:30001（基线 VQA）/ :30009（P5 eval） ·
@@ -247,7 +247,7 @@ tr:hover{background:rgba(88,166,255,0.06)}
   <div class="card-title">P4-aug — 增强渲染多样性 + CoT 数据 SFT</div>
   <div class="metric-row">
     <div class="metric"><div class="label">训练状态</div><div class="value green">✅ 完成</div></div>
-    <div class="metric"><div class="label">Eval 状态</div><div class="value yellow">⏳ 运行中（run1 q100/120）</div></div>
+    <div class="metric"><div class="label">Eval 状态</div><div class="value yellow">⏳ run1=70% done·run2 q16/120</div></div>
     <div class="metric"><div class="label">训练步数</div><div class="value">10006</div></div>
     <div class="metric"><div class="label">最终 loss</div><div class="value green">0.0019</div></div>
   </div>
@@ -260,7 +260,7 @@ tr:hover{background:rgba(88,166,255,0.06)}
   <div class="note">
     <strong>增强内容</strong>：6 调色板 / 4 网格风格 / 6 线宽 / 5 DPI 渲染多样化 + 技能定向增强 + 增强 CoT。<br>
     <strong>loss 对比</strong>：P4-aug 0.0019 < P0 0.0078 < P2 0.0573，收敛质量最好。<br>
-    <strong>推进方式</strong>：watcher v3（PID 3564452）自动推进。P5 eval 已完成 → P4-aug eval 已于 16:27 自动启动（PID 3733481，VQA server :30008）→ run1 进度 q100/120（17:00）→ 之后自动跑 P4-selective eval → post-analysis。<br>
+    <strong>推进方式</strong>：watcher v3（PID 3564452）自动推进。P5 eval 已完成 → P4-aug eval 已于 16:27 自动启动（PID 3733481，VQA server :30008）→ <strong>run1 已完成：70.0%（84/120）</strong>→ run2 进行中 q16/120（17:10）→ 之后自动跑 P4-selective eval → post-analysis。<br>
     <strong>数据源</strong>：<code>sft_p4_aug_adapter/training_log.json</code>
   </div>
 </div>
@@ -443,7 +443,7 @@ tr:hover{background:rgba(88,166,255,0.06)}
     </tr>
     <tr>
       <td>P4-aug</td><td>增强数据 / r=16 / 2ep</td>
-      <td class="yellow">⏳ 运行中</td><td>—</td><td>—</td>
+      <td class="yellow">⏳ run1=70%</td><td>—</td><td>—</td>
       <td><span class="badge badge-yellow">eval 进行中</span></td>
       <td>—</td>
     </tr>
@@ -476,7 +476,7 @@ tr:hover{background:rgba(88,166,255,0.06)}
   </div>
   <table>
     <tr><th>阻塞项</th><th>状态</th><th>影响</th><th>预计解除</th></tr>
-    <tr><td>P4-aug eval</td><td><span class="badge badge-green">✅ 运行中</span></td><td>3-run eval 进行中（16:27 启动·run1 q100/120 @ 17:00）</td><td>~2.5h（剩余约 2.5h）</td></tr>
+    <tr><td>P4-aug eval</td><td><span class="badge badge-green">✅ 运行中</span></td><td>3-run eval 进行中（16:27 启动·run1=70% done·run2 q16/120 @ 17:10）</td><td>~2h（剩余约 2h）</td></tr>
     <tr><td>P4-selective eval</td><td><span class="badge badge-gray">排队中</span></td><td>选择性技能增强未评测</td><td>P4-aug eval 完成后自动</td></tr>
     <tr><td>post-analysis</td><td><span class="badge badge-gray">排队中</span></td><td>McNemar vs P0 汇总未生成</td><td>P4 两臂 eval 完成后自动</td></tr>
     <tr><td>p5_vs_p0_comparison.json</td><td><span class="badge badge-green">✅ 已修复</span></td><td>comparison JSON 完整（significant=false）</td><td>已解除</td></tr>
@@ -488,7 +488,7 @@ tr:hover{background:rgba(88,166,255,0.06)}
     <tr><th>#</th><th>任务</th><th>触发条件</th><th>预计耗时</th></tr>
     <tr><td>0</td><td><del>kill PID 3446076 释放 GPU6</del> <span class="badge badge-green">✅ 已完成 16:25</span></td><td>—</td><td>—</td></tr>
     <tr><td>0b</td><td><del>修复 numpy bool_ 序列化 + 重写 comparison JSON</del> <span class="badge badge-green">✅ 已完成 16:22</span></td><td>—</td><td>—</td></tr>
-    <tr><td>1</td>      <td><strong>P4-aug eval 3-run + McNemar vs P0</strong> <span class="badge badge-yellow">⏳ 运行中（run1 q100/120 @ 17:00）</span></td><td>watcher v3 自动</td><td>~2.5h（剩余约 2.5h）</td></tr>
+    <tr><td>1</td>      <td><strong>P4-aug eval 3-run + McNemar vs P0</strong> <span class="badge badge-yellow">⏳ 运行中（run1=70% done·run2 q16/120 @ 17:10）</span></td><td>watcher v3 自动</td><td>~2h（剩余约 2h）</td></tr>
     <tr><td>2</td><td>P4-selective eval 3-run + McNemar vs P0</td><td>P4-aug eval 完成后自动</td><td>~3h</td></tr>
     <tr><td>3</td><td>post-analysis：全臂汇总 + McNemar vs P0</td><td>P4 两臂 eval 完成后自动</td><td>~1min</td></tr>
     <tr><td>4</td><td>修复 duty_cycle / rise_edge / fall_edge 判分解析问题</td><td>手动（P3/P5 均暴露此弱点）</td><td>~1h</td></tr>
@@ -509,7 +509,7 @@ tr:hover{background:rgba(88,166,255,0.06)}
 </div>
 
 <div class="footer">
-  Vision 线进展报告 · 生成于 2026-12-08 16:15 · v6 刷新 17:00（P4-aug eval run1 进行中 q100/120） ·
+  Vision 线进展报告 · 生成于 2026-12-08 16:15 · v7 刷新 17:10（P4-aug eval run1=70% done·run2 进行中 q16/120） ·
   数据源：vision/waveform_vqa_bench/ + vision/vqa_tool/p5_runs/ + vision/vqa_tool/waveview_selftest/<br>
   遵守：负结果照写 · cheat_rate=0 · 跨口径不混比 · 证据三件套（口径+落盘+复现）
 </div>
