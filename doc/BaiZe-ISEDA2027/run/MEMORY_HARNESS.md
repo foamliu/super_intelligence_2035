@@ -1,17 +1,25 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
+> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-08 17:51:14)
 
 ```
-PHASE:        429 污染修复 · 双 key 轮换 rerun · arm0 17/17 ✅ · arm1 14/14 ✅ · arm2 4/10 + case5 running (django-11532) · arms3-8 pending · 82/121 remaining
-已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 ✅ · 9×200 run3 killed/paused · 121 429-suspect identified · rerun lists ✅ · arm0 17/17 ✅ · arm1 14/14 ✅ · arm2 4/10 (astropy-7671+8707+8872+django-11333 done, all non-empty patch) · scripts committed to baize-llm git (8a3fb7f + 300293a + 0129b85) + pushed ✅
-当前动作:     wake905 17:41 · rerun PID 2922531 alive (1781s) · arm2 case5 (django-11532) running · bun PID 808713 active (33s, 9.6% CPU, 199MB) · dual-key proxy port 9100 HTTP 200 ✅ · gw_proxy_dual PID 3566007 alive (4.2h) · gw_proxy log: 8×429 total over 4.2h, key rotation working · load 25/224 · mem 830G avail ✅
-下一步:       arm2 5 more cases → arms3-8 serial (80 cases) → eval 9 arms → regen report (run2 v2) → resume 9×200 run3
+PHASE:        429 污染修复 · 双 key 轮换 rerun · arm0 17/17 ✅ · arm1 14/14 ✅ · arm2 6/10 + case7 running (django-11555) · arms3-8 pending · 83/121 remaining
+已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 ✅ · 9×200 run3 killed/paused · 121 429-suspect identified · rerun lists ✅ · arm0 17/17 ✅ · arm1 14/14 ✅ · arm2 6/10 (5 patches + 1 ability-fail django-11532) · scripts committed to baize-llm git (8a3fb7f + 300293a + 0129b85) + pushed ✅
+当前动作:     wake906 17:50 · rerun PID 2922531 alive (2130s) · arm2 case7 (django-11555) running · bun PID 1243781 active (14.7% CPU, 216MB) · dual-key proxy port 9100 HTTP 200 ✅ · gw_proxy_dual PID 3566007 alive (4.3h) · gw usage: 0×429 / 3954 ok total, 21 ok in last 5min ✅ · load 27/224 · mem 791G avail ✅
+下一步:       arm2 3 more cases → arms3-8 serial (80 cases) → eval 9 arms → regen report (run2 v2) → resume 9×200 run3
 阻塞:         无
 ERROR_COUNT:  0
 ```
 
-## 🔴 429 污染修复 · wake905 17:41 · rerun healthy, arm2 4/10 done, case5 (django-11532) running
+## 🔴 429 污染修复 · wake906 17:50 · rerun healthy, arm2 6/10 done, case7 (django-11555) running
+
+- **wake906 17:50**: Rerun PID 2922531 (2130s) healthy. arm2 now 6/10 done: astropy-7671 ✅(3344B) · astropy-8707 ✅(4712B) · astropy-8872 ✅(3691B) · django-11333 ✅(3097B) · django-11532 ability-fail(0B patch, 5615 tok/1 call → not retrying) · django-11551 ✅(4633B, 738K tok). Case 7 (django-11555) running — bun PID 1243781 (14.7% CPU, 216MB).
+  - **429 check**: gw usage = 0×429 / 3954 ok total, 21 ok in last 5min (all key2). No 429 issues ✅.
+  - Dual-key proxy port 9100 HTTP 200 ✅. gw_proxy_dual PID 3566007 alive (4.3h).
+  - Scripts committed to baize-llm git ✅ (8a3fb7f + 300293a + 0129b85, pushed).
+  - CPU: 14.7% (bun) ≤8000% ✅. Load 27/224 ✅. Mem 791G avail ✅.
+  - Progress: 37/121 done, 83 remaining. ETA ~7-14h.
 
 - **wake905 17:41**: Rerun PID 2922531 (1781s) healthy. arm2 now 4/10 done — django__django-11333 completed at 17:39 (3097B, non-empty patch, 15 API calls, 411K tokens). Case 5 (django__django-11532) running — bun PID 808713 active (33s, 9.6% CPU, 199MB RSS).
   - Dual-key proxy port 9100 HTTP 200 ✅. gw_proxy_dual.py PID 3566007 alive (4.2h, 15269s). gw_proxy log: 8×429 total over 4.2h (key rotation working — key1 429 → try key2), 3 BrokenPipeError (client disconnect, not blocking). No 429 in last 5min window.
