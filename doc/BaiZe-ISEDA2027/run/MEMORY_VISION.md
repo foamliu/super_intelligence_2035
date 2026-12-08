@@ -1,11 +1,11 @@
 WAITING: 0
 
-> 🚀 wake#3041 2026-12-08 08:29 · **P4-aug SFT ep1训练中（step=8650=ep1·3647/5003·72.9%·9.10s/step·ETA≈12-08 11:50）· 三进程全健在·无异常·无新research输入**：
-> **P4-aug SFT**：PID 1660674（Rl·151%CPU·etime 22h02m·GPU6=19.3GB/31%util·log活跃·step8650已确认·log mtime 08:29(刚刚)）。ep0(5003步)已完成·ep1 step=3647/5003(72.9%)·avg10=0.0005·loss=0.0001。剩余≈1356步×9.10s≈3.43h→ETA≈2026-12-08 11:50。
-> **p4_aug_auto_launch**：PID 1656413（S·etime 22h04m·等SFT 2ep完→自动跑3-run eval on :30008/GPU6）。
-> **watcher v2**：PID 1704317（Ss·etime 21h34m·等auto_launch完→P4 selective+P5）。正常等待。
+> 🚀 wake#3042 2026-12-08 08:34 · **P4-aug SFT ep1训练中（step=8650=ep1·3647/5003·72.9%·9.10s/step·ETA≈12-08 11:50）· 三进程全健在·无异常·无新research输入**：
+> **P4-aug SFT**：PID 1660674（Rl·151%CPU·etime 22h08m·GPU6=19.3GB/32%util·log mtime 08:29·间隔正常·下次checkpoint≈08:37）。ep0(5003步)已完成·ep1 step=3647/5003(72.9%)·avg10=0.0005·loss=0.0001。剩余≈1356步×9.10s≈3.43h→ETA≈2026-12-08 11:50。
+> **p4_aug_auto_launch**：PID 1656413（S·etime 22h10m·等SFT 2ep完→自动跑3-run eval on :30008/GPU6）。
+> **watcher v2**：PID 1704317（Ss·etime 21h40m·等auto_launch完→P4 selective+P5）。正常等待。
 > **所有活跃令**：① 方法论✅；② P0-P3✅全闭合；③ P4 selective 待重跑(watcher v2)；④ P4-aug SFT ep1 step=3647/5003(72.9%)；⑤ P5 待跑(watcher v2)。
-> **GPU6=SFT(31%/19.3GB)·GPU7=非vision线Mistral-24B VLLM(:8095·100%util·不影响pipeline)**。pipeline全自动(SFT 2ep→eval→P4sel→P5)。无新research日报(最新12-07已归档)。**WAITING: 0**。
+> **GPU6=SFT(32%/19.3GB)·GPU7=非vision线Mistral-24B VLLM(:8095·100%util·不影响pipeline)**。pipeline全自动(SFT 2ep→eval→P4sel→P5)。无新research日报(最新12-07已归档)。**WAITING: 0**。
 > **research 12-07 建议**（归档供后续迭代）：① EviPilot(2612.05163)「固定图像+code harness+证据回看」可映射到 WaveView tool-aug 增强（P5 已在跑类似）；② Route-then-Refine(2612.03260) 多任务适配先冻结 backbone 路由再适配，可借鉴到多技能(18 skill)适配分报 routing/within-task；③ SN(1802.05957) 可作 RL 稳定性消融臂。均待当前 P4-aug/P4-sel/P5 结果出来后评估是否纳入。
 
 > 📦 wake#2205（2026-12-07 10:00·P4-aug 启动后慢·NFS 间歇）已降级至 `daily-memories-vision/2026-12-07.md`。
@@ -37,4 +37,4 @@ WAITING: 0
 | 当前动作 | P4-aug SFT PID 1660674 (ep1 step=3647/5003·GPU6 19.3GB·CPU 151%·log p4_watcher.log step8650) · p4_aug_auto_launch PID 1656413 (等SFT 2ep完→自动eval) · watcher v2 PID 1704317 (等auto_launch完→P4 selective重跑+P5) |
 | 下一步 | SFT 2ep完成(ETA≈12-08 11:50)→p4_aug_auto_launch自动跑P4-aug eval→watcher v2跑P4 selective重跑+P5→分析+报告 |
 | 阻塞 | NFS load avg高（pretrain双机16卡·ETA≈12-25）· 远期：pretrain ckpt ETA≈2026-12-25 |
-| 更新 | **2026-12-08 (wake#3041)**：ep1 step=3647/5003(72.9%)·ETA≈12-08 11:50。三进程链全健在(PID 1660674 Rl·151%CPU·etime 22h02m·1656413 S·etime 22h04m·1704317 Ss·etime 21h34m+GPU6 19.3GB/31%)。log=p4_watcher.log·step8650·log mtime 08:29·间隔正常。pipeline全自动(SFT 2ep→eval→P4sel→P5)。GPU7有非vision线Mistral VLLM(:8095·100%util)不影响pipeline。 |
+| 更新 | **2026-12-08 (wake#3042)**：ep1 step=3647/5003(72.9%)·ETA≈12-08 11:50。三进程链全健在(PID 1660674 Rl·151%CPU·etime 22h08m·1656413 S·etime 22h10m·1704317 Ss·etime 21h40m+GPU6 19.3GB/32%)。log=p4_watcher.log·step8650·log mtime 08:29·间隔正常(下次≈08:37)。pipeline全自动(SFT 2ep→eval→P4sel→P5)。GPU7有非vision线Mistral VLLM(:8095·100%util)不影响pipeline。 |
