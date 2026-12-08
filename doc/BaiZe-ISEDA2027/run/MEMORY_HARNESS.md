@@ -1,15 +1,26 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-09 04:43:48)
 ```
 PHASE:        9×200 run3 RUNNING · 191 pending across 5 arms
 已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS · user order 21:2x COMPLETE
-当前动作:     wake961 04:40 · 5 arms active (arm1/4/5/6/7) · 3 patches/5min · proxy healthy
-下一步:       monitor token budget (key1=97% key2=100%); ETA ~12:40 (191 pending / ~24 patches/h)
-阻塞:         无 (dual-key proxy :9100 alive, 501 req/5min; :9090 down but NOT in use)
+当前动作:     wake962 04:48 · 5 arms active (arm1/4/5/6/7) · 1611/1800 (89.5%) · proxy healthy 479req/5min
+下一步:       monitor run3 to completion; 09:30 transition to personal-key-only 1 arm; ETA ~12:48 (191/24ph, extends past 09:30)
+阻塞:         无 (dual-key proxy :9100 alive HTTP200 479req/5min; :9090 down but NOT in use)
 ERROR_COUNT:  0
 ```
+
+## ✅ wake962 04:48 · run3 89.5% (1611/1800) · 5 arms active · proxy healthy · keys near limit but rolling
+
+- **Progress**: 1611/1800 (89.5%), 191 pending: arm1=1 arm4=55 arm5=19 arm6=84 arm7=34 (arm0/2/3/8 done 200+)
+- **Throughput**: 5min=1, 10min=4, 15min=6 → ~24 patches/h (slow due to heavy 429 on both keys but progressing); ETA = 191/24 ≈ 8h → ~12:48 (extends past 09:30 night window)
+- **5 active arms** (all verified alive with bun procs): arm1(zhulong, 1 pending, bun 2621289 37s just-started), arm4(zhulong-policy, 55 pending, bun 619842 25min), arm5(zhulong-policy, 19 pending, bun 1913756 7min), arm6(zhulong-policy, 84 pending, bun 1802323 9min), arm7(zhulong-policy, 34 pending, bun 968408 20min)
+- **Gateway**: dual-key proxy PID 3566007 on :9100 HTTP 200 alive (15.3h uptime); :9090 down but NOT in use — stale BLOCKED line cleared
+- **Proxy 5min window**: 479 successful requests in 5min, 956 in 10min → proxy NOT stalled (429 failover working)
+- **Token budget**: key1(project)=481.0M/500M (96.2%), key2(personal)=100.4M/100M (100.4%) — both near limits but rolling 5h window frees old entries; 429 on both keys intermittent but failover + retries keep patches flowing
+- **CPU/MEM**: max bun 19.1% / 309MB; load 26, mem 1193/2015GB. All within limits (no proc >8000% CPU or >50GB RSS).
+- **Night window**: 18:30-09:30, ~4.7h remaining; after 09:30 only personal key 1 arm continues (per dual-key strategy)
+- **21:2x user order**: COMPLETE — v3 report at `reports/report_harness_9way_ablation_run2_v3_zh.html`, DEDUPE_PASS (900/900, dup_dropped=0)
 
 ## ✅ wake961 04:40 · run3 89.4% (1609/1800) · 5 arms active · 3 patches/5min · proxy healthy
 
