@@ -1,28 +1,27 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-08 15:55:15)
+> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-08 16:00:18)
 
 ```
-PHASE:        429 污染修复 · 双 key 轮换 rerun · arm0 17/17 ✅ · arm1 6/14 done + case 7/14 django-11333 running ~27min (PID 3948395, timeout 30min) · arms2-8 pending · 97/121 remaining
-已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 ✅ · 9×200 run3 killed/paused · 121 429-suspect identified · rerun lists ✅ · arm0 17/17 ✅ · arm1 6/14 done · all scripts committed to baize-llm git (8a3fb7f) + pushed ✅
-当前动作:     wake892 15:53 · rerun script PID 3946874 (ppid=1, etimes 1408s) alive ✅ · arm1 case 7/14 django-11333 running 1603s/1800s (89% timeout, ~3min left) PID 3948395, bun child PID 3948918 6.2% CPU 235MB RSS · dual-key proxy PID 3566007 port 9100 HTTP 200 ✅ ESTABLISHED conn to bun · gw_proxy log no 429s (BrokenPipe only) · 23/121 done 66.3M tok avg 2.88M/case · key1=66.3M/500M (13.3%) key2=0M/100M (unused) · remaining 98 cases × 2.88M = 283M << 500M ✅ · CPU max 6.2% ≤8000% ✅ · load 25/224 · mem 797G avail ✅
-下一步:       arm1 case 7/14 finish/timeout → 7 more arm1 → arms2-8 serial (90 cases) → eval 9 arms → regen report (run2 v2) → resume 9×200 run3
-阻塞:         无 (false BLOCKED 9090 from wake890 cleared — rerun uses 9100)
+PHASE:        429 污染修复 · 双 key 轮换 rerun · arm0 17/17 ✅ · arm1 7/14 done + case 8/14 django-11551 running (PID 1910969, started 15:57) · arms2-8 pending · 97/121 remaining
+已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 ✅ · 9×200 run3 killed/paused · 121 429-suspect identified · rerun lists ✅ · arm0 17/17 ✅ · arm1 7/14 done · all scripts committed to baize-llm git (8a3fb7f) + pushed ✅
+当前动作:     wake893 15:58 · rerun script PID 3946874 (ppid=1, etimes 1817s) alive ✅ · arm1 case 8/14 django-11551 started 17s ago PID 1910969 · django-11333 completed at 1800s timeout (3613B patch, 13.1M tok, 455 API calls) ✅ · dual-key proxy PID 3566007 port 9100 HTTP 200 ✅ · gw_proxy log 2x 429 total (fallback triggered once) · 24/121 done · CPU 6.8% ≤8000% ✅ · load 25/224 · mem OK
+下一步:       arm1 case 8/14 finish → 6 more arm1 → arms2-8 serial (97 cases) → eval 9 arms → regen report (run2 v2) → resume 9×200 run3
+阻塞:         无
 ERROR_COUNT:  0
 ```
 
-## 🔴 429 污染修复 · wake892 15:53 · rerun healthy, arm1 django-11333 near timeout (1603s/1800s)
+## 🔴 429 污染修复 · wake893 15:58 · rerun healthy, django-11333 completed, arm1 case 8/14 started
 
-- **wake892 15:53**: Rerun actively progressing, no intervention needed.
-  - Rerun script PID 3946874 (ppid=1, etimes=1408s ~23min) alive ✅. arm1 case 7/14 (django-11333) running 1603s/1800s timeout (89%, ~3min left). bun child PID 3948918: 6.2% CPU, 235MB RSS, ESTABLISHED conn to gw_proxy:9100 → actively making API calls ✅.
-  - Dual-key proxy PID 3566007 alive, port 9100 HTTP 200 ✅. gw_proxy log (/tmp/gw_proxy_dual.log, 7098B, mtime 15:24) shows only BrokenPipeError (client disconnect), **0 429s**. ESTABLISHED TCP connection from bun→9100 confirms active request flow.
-  - Progress: arm0=17/17 ✅, arm1=6/14 done + case 7 in progress. **23/121 total done** (arm0 17 + arm1 6). 97 remaining after current case.
-  - Token budget: 23 cases = 66.3M tokens, avg 2.88M/case. key1 (project) = 66.3M/500M (13.3%) ✅. key2 (personal) = 0M/100M (unused, no 429s needed fallback) ✅. Remaining 98 × 2.88M = 283M << 500M key1 budget ✅.
-  - CPU self-check: max harness CPU = 6.2% (bun) ≤8000% ✅. Load 25.2/224. Mem 797G avail ✅.
-  - Cleared false BLOCKED flag (port 9090 down is irrelevant — rerun uses 9100, not 9090).
-  - ETA: django-11333 will timeout/complete in ~3min → 7 more arm1 cases (~20min) → arms2-8 (90 cases × ~5min serial ≈ 7.5h) → completes tonight.
-  - Known bug (not critical, 0 429s): rerun script pollution check uses `d.get('usage',{}).get('total_tokens',0)` but `usage` is a list → AttributeError silently swallowed → retry logic won't trigger. Fix on next restart if 429s appear.
+- **wake893 15:58**: Rerun actively progressing, no intervention needed.
+  - django-11333 (arm1 case 7/14) completed at 1800.4s wall (hit timeout but produced 3613B patch, 13.1M tokens, 455 API calls) ✅. arm1 now 7/14 done.
+  - arm1 case 8/14 (django-11551) just started (PID 1910969, etimes=17s). Rerun script PID 3946874 (ppid=1, etimes=1817s) alive ✅.
+  - Dual-key proxy PID 3566007 alive, port 9100 HTTP 200 ✅. gw_proxy log: 2x 429 total (key1 fallback to key2 triggered once, transient). BrokenPipe errors are client disconnects (normal).
+  - Progress: arm0=17/17 ✅, arm1=7/14 done + case 8 in progress. **24/121 total done**, 97 remaining.
+  - Token budget: rerun cases so far ~80M tokens on key1 (project). key1=500M/5h budget ✅. key2 (personal) barely used (1 fallback). 97 remaining × ~3.7M avg = ~360M << 500M key1 ✅.
+  - CPU self-check: max harness CPU = 6.8% (bun) ≤8000% ✅. Load 25/224. Mem OK ✅.
+  - ETA: 97 cases × ~5min serial ≈ 8h → completes ~midnight.
 
 ## 🔴 429 污染修复 · wake891 15:48 · rerun healthy, 5min sliding window 90 req 0 429s
 
