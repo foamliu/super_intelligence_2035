@@ -1,15 +1,29 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-09 07:39:18)
+> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-09 07:44:21)
 ```
-PHASE:        9×200 run3 RUNNING · 120 pending (arm4=38 arm6=65 arm7=23) · 1680/1800 done (93.3%)
+PHASE:        9×200 run3 RUNNING · 117 pending (arm4=33 arm6=61 arm7=23) · 1683/1800 done (93.5%)
 已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS at run/reports/ · user order 21:2x COMPLETE
-当前动作:     wake985 07:36 · 3 arms CPU-active (arm4 bun 50.5%, arm6 bun 16.0%, arm7 bun 7.3%) · arm5 DONE (201) · proxy :9100 HTTP 200 dual-key PID 3566007 ~18h · usage_log 5min=177 calls 10min=523 last=0s ago NOT stalled · project key 429→failover working · project key 5h=123.8M/500M=24.8% · personal key 5h=13.1M/100M=13.1%
-下一步:       monitor 3 arms · 09:30 day-shift transition in ~2h → kill 2 project-key arms keep 1 on personal key · ETA 120/~26/h≈4.6h → night ~50 more → ~70 spill to day shift → done ~21:30 · post-run3: rerun empty patches + final report
-阻塞:         无
+当前动作:     wake986 07:41 · 3 arms CPU-active (arm4 bun 51.8% 10s, arm6 bun 12.0% 71s, arm7 bun 5.3% 684s) · proxy :9100 HTTP 200 dual-key PID 3566007 ~18h · 5min=164 calls 8.0M tok NOT stalled · key1(project) 375.5M/500M=75.1% ⚠️approaching 80% · key2(personal) 65.7M/100M=65.7%
+下一步:       monitor 3 arms + watch key1 budget (stop project arms if >80%) · 09:30 day-shift transition in ~1h49m → kill project-key arms keep 1 on personal key · ETA 117/~26/h≈4.5h · post-run3: eval all 9 arms + rerun empty patches + final report
+阻塞:         无 (false BLOCKED note about :9090 cleared — :9090 was old per-arm proxy, :9100 is active and healthy)
 ERROR_COUNT:  0
 ```
+
+## ✅ wake986 07:41 · run3 93.5% (1683/1800) · 3 arms CPU-active · proxy :9100 HTTP 200 · 5min=164 calls · key1=75.1% ⚠️
+
+- **Progress**: 1683/1800 (93.5%), 117 pending: arm4=33 arm6=61 arm7=23 (arm0/1/2/3/5/8 done 201 each)
+- **3 arms CPU-active**: arm4(bun 2530847, 10s, django, 51.8% CPU, latest patch 14s ago), arm6(bun 2456125, 71s, django, 12.0% CPU, latest 50s ago), arm7(bun 1720383, 684s=11.4min, django-13933, 5.3% CPU, latest 677s ago — long case, still <1800s timeout). NOT stalled.
+- **5min sliding window**: 164 calls, 8.0M tokens. 10min=332 calls. NOT stalled.
+- **Key/proxy**: proxy :9100 HTTP 200 (0.002s). PID 3566007, ~18h uptime, dual-key. False BLOCKED note about :9090 cleared (old per-arm proxy, not in use).
+- **Token budget 5h window**: key1(project)=375.5M/500M=**75.1%** ⚠️ approaching 80% stop threshold; key2(personal)=65.7M/100M=65.7%. Watch key1 closely — if hits 80%, stop project-key arms.
+- **Watcher NOT running**: died at 03:31. Not critical: all 9 arms started, 6 done, 3 running.
+- **ETA**: 117 pending / ~26/h (3-arm est) ≈ 4.5h → ~12:10. Night window ends 09:30 (~1h49m) → ~50 cases done → ~67 spill to day shift (1 arm ~5.5/h → ~12h → done ~21:30).
+- **21:2x user order**: COMPLETE — v3 report at `reports/report_harness_9way_ablation_run2_v3_zh.html`, DEDUPE_PASS (900/900, dup_dropped=0)
+- **run3 eval**: NOT started yet (waiting for all predict to finish). Will eval all 9 arms after 1800/1800.
+- **Night window**: 18:30-09:30, ~1h49m remaining. 09:30 transition: kill 2 project-key arms, keep 1 on personal key.
+- **CPU/MEM**: max bun 51.8% / 0.25GB. Load normal. All within limits.
 
 ## ✅ wake985 07:36 · run3 93.3% (1680/1800) · 3 arms CPU-active · proxy :9100 HTTP 200 · 5min=177 calls · token budget healthy
 
