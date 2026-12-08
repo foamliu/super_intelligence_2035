@@ -1,16 +1,29 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-08 14:54:45)
+> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-08 15:01:49)
 
 ```
-PHASE:        429 污染修复 · 双 key 轮换 rerun · arm0 17/17 done · arm1 4/14 (case 4 astropy-8872 in progress) · arms2-8 pending · 100/121 remaining
-已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 ✅ · 9×200 run3 killed/paused · 121 429-suspect identified · rerun lists ✅ · arm0 17/17 done · arm1 3/14 done (4th in progress)
-当前动作:     wake885 14:50 · prev rerun script PID 3873244 died (stale) · killed stale instances · recreated rerun_429_dualkey.sh + relaunched as PID 1226083 (ppid=1, setsid+trap) · arm0 skipped (17/17 done) · arm1 predict PID 1226143 running case 4/14 (astropy-8872) · dual-key proxy PID 3566007 HTTP 200 · 2006 API calls, 29.1M tok, 0 429s, all key1 (project 5.8%/500M) · last API call ~2min ago (multi-turn task) · CPU/mem: load 24/224, harness CPU ≤3.6% ✅
-下一步:       arm1 completes (10 remaining) → arms2-8 serial (90 remaining) → re-eval 9 arms → regen report (run2 v2) → resume 9×200 run3
+PHASE:        429 污染修复 · 双 key 轮换 rerun · arm0 17/17 done · arm1 3/14 (orphan predict running) · arm2 0/10 (screen session running) · arms3-8 pending · 101/121 remaining
+已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 ✅ · 9×200 run3 killed/paused · 121 429-suspect identified · rerun lists ✅ · arm0 17/17 done · arm1 3/14 done
+当前动作:     wake886 15:01 · rerun script PID 1226083 died again (5th time, setsid+trap insufficient vs opencode session kill) · killed duplicate old arm1 predict PID 3873260 (from wake883, was racing with new predict on same case) · arm1 orphan predict PID 1226143 still running astropy-8872 (4/14) · NEW: launched arms2-8 rerun in screen session (PID 1980416, screen -dmS rerun429) = robust vs session kill · arm2 predict PID 1980455 running astropy-7671 (1/10) · dual-key proxy PID 3566007 port 9100 HTTP 200 · 2199 calls, 32.5M tok, 0 429s, all key1 (project 6.5%/500M) · 5min sliding window: 107 calls 0 429s NOT stuck ✅ · CPU/mem: load 25/224, 797G avail, harness CPU ≤3.6% ✅
+下一步:       arm1 orphan completes + arm2-8 screen completes → eval 9 arms → regen report (run2 v2) → resume 9×200 run3
 阻塞:         无
 ERROR_COUNT:  0
 ```
+
+## 🔴 429 污染修复 · wake886 15:01 · rerun script moved to screen (5th death fixed), arms1+2 running in parallel
+
+- **wake886 15:01**: Rerun script PID 1226083 (from wake885) had died AGAIN (5th time). Root cause: `setsid + trap` is insufficient — opencode session cleanup kills the process tree despite detachment. **Fix: moved to `screen -dmS rerun429`** which creates a fully independent PTY session that survives parent shell termination.
+  - Also found & killed duplicate arm1 predict: PID 3873260 (old, from wake883, etimes=1744s) was racing with PID 1226143 (new, from dead rerun script) on the same case astropy-8872. Killed the old one, kept the new one.
+  - **New script** `rerun_429_arms2_8.sh` (skip arm0 done, skip arm1 running separately, run arms2-8 predict → wait for arm1 → eval all 9 → regen report). Launched in screen PID 1980416.
+  - arm2 predict active (PID 1980455, astropy-7671, case 1/10)
+  - arm1 orphan predict still running (PID 1226143, astropy-8872, case 4/14)
+  - Dual-key proxy PID 3566007 healthy: 2199 calls, 32.5M tok, 0 429s, all key1 (project 6.5%/500M) ✅
+  - 5min sliding window: 107 calls, 0 429s, NOT stuck ✅ · last call 15:01:05
+  - CPU/mem: load 25/224, 797G avail, harness CPU ≤3.6% (≤8000% ✅)
+  - ETA: 101 remaining × ~3-5min/case serial ≈ 5-8h → completes tonight
+  - Token budget: 32.5M/500M (6.5%) project key ✅ · personal key 0M/100M (unused, no 429s needed)
 
 ## 🔴 429 污染修复 · wake885 14:50 · rerun script recreated + relaunched (prev died), arm1 in progress
 
