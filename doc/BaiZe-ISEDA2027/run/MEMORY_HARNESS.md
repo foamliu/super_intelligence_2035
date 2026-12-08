@@ -4,14 +4,14 @@ WAITING: 0
 
 ```
 PHASE:        429 污染修复 · rerun 121 cases (project key gw_proxy:9100)
-已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 ✅ · 9×200 run3 killed/paused · 121 429-suspect identified · rerun running (wake859) · arm0 2/17 done (case1=39945B/10.16M tok, case2=2430B/2.29M tok)
-当前动作:     wake859 10:44 · rerun PID 1760079 arm0 case 3/17 (astropy-8872) in progress · API 51 calls/5min 1.5M tok last 1s ago · gw_proxy:9100 PID 1559437 project key ✅ · 9×200 run3 无进程 · load 26/224 mem 1.1TB/2TB
+已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 ✅ · 9×200 run3 killed/paused · 121 429-suspect identified · rerun running (wake860) · arm0 2/17 done (case1=39945B/10.16M tok, case2=2430B/2.29M tok)
+当前动作:     wake860 10:51 · rerun PID 1760079 arm0 case 3/17 (astropy-8872) in progress ~9min elapsed · gw_proxy:9100 PID 1559437 project key ✅ last API call 10:50:55 · 9×200 run3 无进程 · load 26/224
 下一步:       等 rerun 121 cases 完成 → re-eval 9 arms → regenerate report (run2 v2) → resume 9×200 run3
 阻塞:         无 (project key 可用，rerun in background)
 ERROR_COUNT:  0
 ```
 
-## 🔴 429 污染修复 · wake859 10:44 · rerun healthy, arm0 case 3/17 in progress
+## 🔴 429 污染修复 · wake860 10:51 · rerun healthy, arm0 case 3/17 in progress (~9min)
 
 - **wake851 10:04**: launched rerun script, died when opencode session killed
 - **wake852 10:11**: relaunched rerun (PID 1760079)
@@ -22,6 +22,7 @@ ERROR_COUNT:  0
 - **wake857 10:36**: arm0 case 1/17 DONE (astropy-7671, 39945B patch, wall=1800s=timeout) → now on case 2/17 (astropy-8707)
 - **wake858 10:41**: rerun healthy · arm0 case 2/17 (astropy-8707) in progress (started 10:33, ~8min elapsed) · gw_proxy 81 req/5min 0 errors last 3s ago · 9×200 run3 no processes ✅ · load 26/224 mem 1144G/2015G · report gen script exists ✅ · rerun script auto-proceeds: 9 arms predict → 9 arms eval → report regen
 - **wake859 10:44**: arm0 case 2/17 DONE (astropy-8707, 2430B patch, 2.29M tok, wall=464s) → now on case 3/17 (astropy-8872) · gw_proxy 51 req/5min 1.5M tok last 1s ago ✅ · 9×200 run3 no processes ✅ · load 26/224 mem 1.1TB/2TB · top CPU=pretrain(142%) not harness ✅
+- **wake860 10:51**: rerun PID 1760079 healthy · arm0 case 3/17 (astropy-8872) ~9min elapsed (PID 263843 etimes=566s) · gw_proxy:9100 last API call 10:50:55 ✅ · load 26.62/224 · 9×200 run3 no processes ✅ · all processes SN (nice19) ✅
   - gw_proxy:9100 (PID 1559437) project key upstream `http://agi-gateway.cxmt.com/v1` ✅ HTTP 200
   - API: 51 calls/5min, 1.5M tokens, last call 1s ago, 0 errors, 0 429s ✅
   - System: load ~26/224 · mem ~1.1TB/2TB · top CPU = pretrain (142%), not harness ✅
