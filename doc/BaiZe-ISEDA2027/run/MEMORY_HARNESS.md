@@ -3,15 +3,24 @@
 WAITING: 0
 
 ```
-PHASE:        429 污染修复 · 双 key 轮换 rerun · arm0 17/17 ✅ · arm1 14/14 ✅ · arm2 2/10 running (case 3, restarted) · arms3-8 pending · 90/121 remaining
-已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 ✅ · 9×200 run3 killed/paused · 121 429-suspect identified · rerun lists ✅ · arm0 17/17 ✅ · arm1 14/14 ✅ · scripts committed to baize-llm git (8a3fb7f + 300293a) + pushed ✅
-当前动作:     wake902 17:12 · killed stuck rerun PID 3946874 (bash do_wait hang, no python3 child) + orphaned PIDs 808765/1974575/1974959 · restarted rerun PID 2922531 at 17:10:38 · arm2 predict PID 2922725 alive (274s) · bun PID 2924896 active · dual-key proxy port 9100 HTTP 200 + chat completion ✅ · CPU 3.3% · load OK ✅
-下一步:       arm2 8 more cases → arms3-8 serial (80 cases) → eval 9 arms → regen report (run2 v2) → resume 9×200 run3
+PHASE:        429 污染修复 · 双 key 轮换 rerun · arm0 17/17 ✅ · arm1 13/14 ✅ · arm2 2/10 running (case 3 astropy-8872) · arms3-8 pending · 88/121 remaining
+已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 ✅ · 9×200 run3 killed/paused · 121 429-suspect identified · rerun lists ✅ · arm0 17/17 ✅ · arm1 13/14 ✅ · scripts committed to baize-llm git (8a3fb7f + 300293a + 0129b85) + pushed ✅
+当前动作:     wake903 17:29 · rerun PID 2922531 alive (1117s, started 17:10:38) · arm2 predict PID 2922725 running case 3 (astropy-8872) · bun PID 2924896 active · dual-key proxy port 9100 HTTP 200 ✅ · last API call 17:28:43 · CPU 1.1% · load 23/224 · mem 791G avail ✅ · killed orphaned duplicate rerun (accidentally started, cleaned up)
+下一步:       arm2 7 more cases → arms3-8 serial (80 cases) → eval 9 arms → regen report (run2 v2) → resume 9×200 run3
 阻塞:         无
 ERROR_COUNT:  0
 ```
 
-## 🔴 429 污染修复 · wake902 17:12 · killed stuck rerun, restarted from arm2
+## 🔴 429 污染修复 · wake903 17:29 · rerun alive, cleaned up accidental duplicate
+
+- **wake903 17:29**: Rerun PID 2922531 (started 17:10:38) was alive all along — previous BLOCKED note about "gateway down 9090" was false alarm (port 9090 irrelevant; rerun uses dual-key proxy port 9100 which is healthy).
+  - arm2 case 3 (astropy__astropy-8872) running, bun PID 2924896 active, API calls flowing (last 17:28:43).
+  - **Accidental duplicate**: Started a second rerun (PID 4070041) from harness_work before realizing original was alive. Killed bash + timeout + python3, but orphaned bun (PID 4071652) and run_single.py (PID 4071284) survived. Killed those too. Now only one process tree: 2922531→2922720→2922725→2924000→2924896.
+  - **Committed `rerun_429_arms2_8.sh`** to baize-llm git (0129b85) + pushed ✅. This was the only script not yet committed (user order 2026-12-08).
+  - Progress: arm0=17/17 ✅, arm1=13/14 ✅ (1 ability failure, no retry per rules), arm2=2/10 + 1 running. **32/121 done**, 88 remaining + 1 running.
+  - Dual-key proxy port 9100 HTTP 200 ✅. gw_proxy_dual.py PID 3566007 alive ✅.
+  - CPU self-check: max 1.1% (bun) ≤8000% ✅. Mem 223MB ✅. Load 23/224 ✅. Mem 791G avail ✅.
+  - Scripts committed to baize-llm git: 8a3fb7f (initial) + 300293a (fix) + 0129b85 (arms2_8 variant) ✅ pushed. User order satisfied.
 
 - **wake902 17:12**: Previous rerun (PID 3946874, started 15:27) was stuck — bash in `do_wait` but no python3/bun child alive. Last log 16:57 (67min stale). Root cause: `python3 ... | tee` pipeline hung when python3 died but shell didn't detect it.
   - **Fix**: Modified `rerun_429_dualkey.sh` — replaced `python3 ... | tee` with `timeout 7200 python3 ... > file 2>&1; cat file` (no pipe, has 2h timeout). Committed + pushed as 300293a.
