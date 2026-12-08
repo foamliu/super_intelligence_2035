@@ -31,6 +31,8 @@ setsid bash -lc "exec bash <...>/baize_<线>_loop.sh" > /tmp/baize_<线>_loop.lo
 - 陌生未提交改动 = **别线在途文件** ⇒ 🚫 不 `clean` / `stash` / `reset`。
 - 提交一律 `git add -- <明确路径>`，🚫 `git add -A`（会卷进别线文件/.nfs 垃圾）。
 - **push 被拒（non-fast-forward）**：`git fetch` → **`git merge origin/main`（不 rebase）** → push。共享副本上 rebase 易卡死（曾卡 12h）。
+- **防覆盖（2026-12-08 事故）**：每轮唤醒**先 `git fetch` + `git pull`（或 `git checkout origin/main -- doc/<本线>/run/`）再读写任务书 / MEMORY**；否则 auto-commit 会用**陈旧工作副本**把别人刚推进去的用户令整段覆盖回滚（实例：posttrain auto-commit `5006b723c9` 把 12-08 19:4x 用户令任务书块 40 行回滚）。
+- auto-commit 前必查：`git log --oneline -3 -- doc/<本线>/run/` 是否含自己未见过的提交；有 ⇒ 先合并再提交，🚫 用旧字节覆盖。
 
 ## 4. ops 中继（`.29`/`.12`/`.17` 各一个 relay）
 

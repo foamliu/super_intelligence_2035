@@ -1,5 +1,30 @@
 # BAIZE_POSTTRAIN_TASK.md
 
+> ## 🔴🔴🔴 用户令 · 2026-12-08 19:4x（**修配置错误 · 重跑 Qwen3.8-27B / Mistral-24B —— 立即执行，最高优先**）
+>
+> **用户原话**：「GLM-5.2 早就测过了，根本不需要测。既然配置错了，就改错，rerun Qwen3.8-27B / Mistral-24B。将错就错算什么垃圾策略。」
+>
+> **触发事实（wake1275 实测）**：batch `165209` / `165210` 原标「Qwen3.8-27B rerun2 / Mistral-24B rerun2」，逐 worker 实查 16 个 `providers.json` **全部是 `model=glm-5.2`、`baseUrl=agi-gateway.cxmt.com/cloud/v1`**。根因：`run_cline_script.sh` 建 worker 隔离目录时从**全局** `~/.cline/data/settings/providers.json`（已被覆盖为 GLM-5.2 云端）复制，`CLINE_DATA_DIR` 隔离未生效。
+>
+> **立即执行（按序，不得跳步）**：
+> 1. **不许将错就错**：这 2 批 GLM-5.2 结果**不作** Qwen3.8-27B / Mistral-24B 的结果，**也不作** GLM-5.2 的新增成绩（GLM-5.2 已测过，重测无信息量）。如需留档，只放 `scratch/` 并标 `duplicate-glm5.2-not-a-result`，**不进报告主表、不进论文表、不进 survey 结论**。报告 / MEMORY 里「额外收获」「GLM-5.2 survey」之类话术一律删掉；这两批最多写「重复测·作废」。
+> 2. **改错（根因修复）**：batch 启动前把**目标模型**的 `providers.json`（`model` / `baseUrl` / `apiKey` / `maxTokens` / `reasoning.enabled`）**显式写入每个 worker 的 `<CLINE_DATA_DIR>/settings/providers.json`**，禁止从全局 `~/.cline/data/settings/providers.json` 复制。同时在 `run_cline_script.sh` 起跑后加 **fail-fast 断言**：逐 worker `cat providers.json`，`model` 不等于目标模型 ⇒ 立即 abort 整批，不许带病跑完再发现。
+> 3. **重跑**：`Qwen3.8-27B`（SGLang，按 12-07 令优先 SGLang；不可用则 vLLM，记 infra 原因）与 `Mistral-Small-24B`（vLLM `:8095`）。口径与 A0/A1 **完全一致**：158 题 / Pass@1 / timeout 2500s / cline harness / PreToolUse hook / 单 trace / 5-run 计划不变（先跑 run1，余下按原 survey 节奏）。GPU 只用 **4-5**（🚫 0-3 root sglang、🚫 6-7 vision）。
+> 4. **canary 四证（每 worker 逐个核，落 canary JSON）**：`model` = 目标模型 / `baseUrl` 指向本机对应端口 / `apiKey` 末 8 位 / `maxTokens` + `reasoning.enabled`。四证不齐不许放量。
+>
+> **判据（缺一不可）**：
+> - 起跑前：每个 worker 的 `providers.json` 四证 = 目标模型（落盘 `canary_<model>_<ts>.json`）；
+> - 收口后：**逐 worker 抽查 ≥3 条 verdict 的 `model` 字段 = 目标模型**，否则整批判 `VOID(配置污染)` 重跑；
+> - 评分落 `baseline_qwen38-27b_survey_run1_summary.json` / `baseline_mistral-24b_survey_run1_summary.json`，报告与论文表只出现「实测模型 = 目标模型」的行；
+> - 旧数字 53.16%（Qwen3.8）/ 2.53%（Mistral）为**MCP 缺陷口径 + 配置疑似污染**，按本令作废，仅可作为历史备注出现。
+>
+> **本条覆盖**下方 12-08 16:1x 块第 3、5 条中「Qwen3.8-27B=53.16% ✅ / Mistral-24B=2.53% ✅ 已闭合」与任何「这两批作额外收获」的表述。**唯一有效的 Qwen3.8 / Mistral 数字 = 本令重跑出的 5-run 结果**。
+>
+> **WAITING: 0**（无异步阻塞，立即执行）。
+>
+> ---
+> ⚠️ **本块曾被 posttrain auto-commit（5006b723c9, 20:35）用陈旧工作副本覆盖回滚一次**；现重新落盘。posttrain 线每轮唤醒**必须先 `git pull --rebase`（或至少 `git checkout origin/main -- doc/BaiZe-ISEDA2027/run/`）**再读写任务书/MEMORY，禁止用陈旧副本覆盖。见 `doc/BaiZe-ISEDA2027/run/AGENTS.md`「防覆盖」条。
+
 
 > ## 🔴🔴🔴 用户令 · 2026-12-08 15:1x（**写中文 HTML 进展报告**）
 >
