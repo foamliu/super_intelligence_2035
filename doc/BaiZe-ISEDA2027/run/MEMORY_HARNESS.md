@@ -1,15 +1,27 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-09 06:20:37)
+> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-09 06:24:40)
 ```
 PHASE:        9×200 run3 RUNNING · 169 pending (arm4=48 arm5=15 arm6=74 arm7=32) · 1631/1800 done
 已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS at run/reports/ · user order 21:2x COMPLETE
-当前动作:     wake972 06:17 · 4 arms CPU-active NOT stalled (arm4 9.0% arm5 16.2% arm6 6.7% arm7 13.0%) · 5min window=3 patches (arm5:2 arm7:1) · key1=200 healthy key2=429 revives~06:23 · proxy :9100 alive · :9090 NOT in use (false alarm cleared)
-下一步:       monitor 4-arm throughput ~36/h → ETA 169/36≈4.7h ~11:00 · key2 revive ~06:23 may allow more parallelism · 09:30 day-shift transition → 1 arm personal key · post-run3: rerun empty patches (done arms 0-3,8 have 128/130/65/125/109 empty respectively, many zero-token=429 infra)
+当前动作:     wake973 06:23 · 4 arms CPU-active on long Django cases (arm4 845s arm5 436s arm6 1127s arm7 589s) · 5min window=0 patches but NOT stalled (all computing locally) · key1=200 healthy key2=429 reviving now ~06:23 · proxy :9100 alive
+下一步:       wait arms produce patches · key2 revive allows personal-key arm if needed · 09:30 day-shift → 1 arm personal key · ETA 169/~36h≈4.7h ~11:00 · post-run3: rerun empty patches
 阻塞:         无
 ERROR_COUNT:  0
 ```
+
+## ✅ wake973 06:23 · run3 90.6% (1631/1800) · 4 arms CPU-active on long cases · key1 healthy · key2 reviving now
+
+- **Progress**: 1631/1800 (90.6%), 169 pending: arm4=48 arm5=15 arm6=74 arm7=32 (arm0/1/2/3/8 done 201/200 each)
+- **4 arms CPU-active NOT stalled**: arm4(bun 4188425, 845s, django-13401), arm5(bun 489989, 436s, django-14140), arm6(bun 3850217, 1127s, django-12708), arm7(bun 302659, 589s, django-13794). All <1800s timeout, computing locally on Django cases.
+- **5min sliding window**: 0 patches (last patch arm5 06:15, 8min ago). NOT stalled — all 4 arms CPU-active on long cases (8-19min into 30min timeout). Distinguish from API-stall: arms are computing locally, not blocked on API.
+- **Key status**: key1(project)=HTTP 200 healthy; key2(personal)=HTTP 429 (exhausted, reviving ~06:23 now). Proxy :9100 alive.
+- **10min throughput**: 1 patch (arm5 06:15). Low but arms on long Django cases. Throughput will recover as cases finish.
+- **ETA**: 169 pending / ~36/h (4-arm est when cases cycle) ≈ 4.7h → ~11:00. Spills past 09:30 night window end → day shift 1 arm on personal key (if revived).
+- **21:2x user order**: COMPLETE — v3 report at `reports/report_harness_9way_ablation_run2_v3_zh.html`, DEDUPE_PASS (900/900, dup_dropped=0)
+- **Night window**: 18:30-09:30, ~3h07m remaining.
+- **:9090**: NOT in use (active proxy = :9100). Previous "BLOCKED: gateway down" was false alarm — cleared.
 
 ## ✅ wake972 06:17 · run3 90.6% (1631/1800) · 4 arms CPU-active NOT stalled · 5min window=3 patches · key1 healthy · empty patch audit done
 
