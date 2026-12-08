@@ -1,10 +1,10 @@
 WAITING: 0
 
-> 🚀 wake#3435 2026-12-08 17:21 · **报告 v9 已刷新（用户令·进展报告）·P4-aug eval run1=100%·run2 q74/120**：
-> **HTML 报告**：`reports/report_vision_progress_20261208_zh.html`（v9·530+行·13 节·完整覆盖 P0-P5 + WaveView + 方法论 + 阻塞/计划）。
-> **P4-aug eval**：run1=120/120 完成·run2 进行中 q74/120·PID 3733481·VQA :30008·ETA ~1h。
+> 🚀 wake#3435 2026-12-08 17:30 · **报告 v10 已刷新（用户令·进展报告）·P4-aug run1=70.0%·run2 q111/120**：
+> **HTML 报告**：`reports/report_vision_progress_20261208_zh.html`（v10·550+行·13 节·P4-aug run1 出分 + 完整覆盖 P0-P5 + WaveView + 方法论 + 阻塞/计划）。
+> **P4-aug run1**：70.0%(84/120)·L3=80.0%(+17.5pp vs P0)·duty_cycle=62.5%(+37.5pp)·high_time_fraction=37.5%(突破0%)·但L1=48.72%(下降)·总体−1.94pp vs P0 run1。
+> **P4-aug eval**：run1 出分·run2 q111/120·PID 3733481·VQA :30008·ETA ~30min。
 > **watcher v3**：PID 3564452(running)·P4-aug eval→P4-selective(3run)→post-analysis→exit。
-> **两阻塞均已解除**：GPU6 残留 VQA server 已 kill·numpy bool_ bug 已修。
 > **下一步**：watcher v3 自动跑完 P4-aug/P4-selective eval→post-analysis→报告更新。**WAITING: 0**。
 
 > 📦 wake#3421（2026-12-08 15:20·P5 eval r3@28/120·watcher自动推进）已降级至 `daily-memories-vision/2026-12-08.md`。
