@@ -1,30 +1,27 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
+> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-09 01:57:23)
 ```
-PHASE:        empty-patch parallel rerun RUNNING (70/170 fixed, 100 remaining, 8 arms active, dual-key proxy 9100 healthy)
-已完成:       9×100 run1+run2 · eval ✅ · 报告 v2 ✅ · 121 429-rerun ✅ · 170 empty-patch rerun lists generated · rerun RUNNING (predict phase)
-当前动作:     wake948 01:42 · rerun_empty_patch_parallel.sh RUNNING (PID 2946938, 160min, started 23:02) · 70/170 fixed non-empty (41%) · arm8 DONE (12/12) · 8 arms active (arm0-7, all producing patches as of 01:42) · proxy 9100 HTTP 200 · 494 req/5min (NOT stuck) · project key 422M/500M (84.5%) · personal key 107M/100M (107%, still working) · ETA predict ~07:00 → eval ~30min → report ~5min → ~07:35 all done
-下一步:       wait for rerun predict completion → script auto re-eval 9 arms serial → script auto regenerate v3 report (dedup by arm+instance_id, mtime-based, self-check row) → commit+push
-阻塞:         无 (9090 down is stale — actual proxy on 9100 is healthy)
+PHASE:        empty-patch parallel rerun PREDICT nearly done (arm6+8 merged, arms 0-5,7 finishing last cases, bun procs active)
+已完成:       9×100 run1+run2 · eval ✅ · 报告 v2 ✅ · 121 429-rerun ✅ · 170 empty-patch rerun predict in final stretch · CRITICAL FIX: merge_predictions+phase_eval patched to glob ALL case files (not just rerun IDs) · 70 missing individual case files recovered from predict_progress backup · all 9 arms now have 100/100 individual case files · merged files re-synced to 100/100
+当前动作:     wake949 01:56 · rerun_empty_patch_parallel.sh RUNNING (PID 2946938, 174min) · arm6+arm8 merged ✅ · arms 0-5,7 have bun procs still running (last patches 01:50-01:54) · proxy 9100 HTTP 200 · 482 req/5min (NOT stuck) · token 539M/600M (90%) · script will auto-flow: wait all arms → classify → re-eval 9 arms serial → gen v3 report (dedup+self-check) → commit+push
+下一步:       wait for predict completion → script auto eval 9 arms (will re-merge all 100 case files per arm first, thanks to fix) → script auto gen v3 report → verify DEDUPE_PASS → commit+push
+阻塞:         无
 ERROR_COUNT:  0
 ```
 
-## 🔵 wake948 01:42 · rerun progressing · 70/170 fixed (41%) · proxy 9100 healthy (494 req/5min) · all arms producing · ETA ~07:35
+## 🔵 wake949 01:56 · rerun predict in final stretch · CRITICAL FIX applied · 100/100 case files recovered · script auto-flow pending
 
-- **wake948 01:42**: Verified rerun status. Script PID 2946938 (160min elapsed, started 23:02:34). 70/170 cases fixed with non-empty patch (41%). arm8 DONE (12/12). Arms 0-7 all actively producing patches (latest patch timestamps 01:40-01:42).
-  - **Per-arm progress** (fixed / total): arm0=4/20, arm1=6/26, arm2=8/27, arm3=12/24, arm4=5/15, arm5=8/18, arm6=6/9, arm7=9/19, arm8=12/12 ✅ DONE. Remaining: 100 cases across 8 arms.
-  - **5min sliding window**: 494 successful requests, 23.2M tokens. Last request at 01:41:54 (now). NOT stuck ✅.
-  - **Proxy health**: gw_proxy_dual port 9100 HTTP 200. Direct test call returned valid completion with tokens ✅.
-  - **Token budget (5h window)**: project key (key1) 422.3M/500M = 84.5% (past 80% guard but still working) · personal key (key2) 107.0M/100M = 107% (over limit but still working — soft limit).
-  - **Throughput**: 70 cases / 160min ≈ 0.44/min. 100 remaining. ETA ~100/0.44 ≈ 227min → predict ~05:30 (conservative; some cases finish in <5min so likely faster ~04:30) → eval ~30min → report ~5min → ~05:05-07:35 all done.
-  - **Script auto-flow verified**: rerun_empty_patch_parallel.sh lines 77-161: wait all arms → classify ability_fail/infra → re-eval 9 arms serial → gen_report_9way_ablation_run2_v3.py. v3 generator has dedup by (arm,instance_id) mtime-based + self-check row (records_total/records_unique/dup_dropped + DEDUPE_PASS/FAIL). No manual intervention needed.
-  - **Dedup logic verified**: rerun overwrites predictions_ablate_{i}_run2/ in-place (latest mtime wins), so each (arm,case) has exactly 1 file → dedup will PASS.
-  - **9090 BLOCKED is stale**: previous wake947 reported gateway 9090 down. Port 9090 is an old/unused gateway — actual proxy is on 9100 and is healthy. Cleared BLOCKED status.
-  - **Volume**: TASK=20.5KB ✅ MEMORY=9.5KB ✅ (both ≤32KB).
-  - CPU self-check: top procs = pretrain (142% cpu, 22GB rss each, NOT harness) · harness bun procs ~2-3% cpu / 200-250MB rss · load 26.0 · mem 1185G/2015G ✅.
+- **wake949 01:56**: rerun_empty_patch_parallel.sh PID 2946938 (174min). arm6+arm8 merged ✅. Arms 0-5,7 have bun processes still running (last patches 01:50-01:54). Proxy 9100 HTTP 200, 482 req/5min (NOT stuck). Token 539M/600M (90%).
+  - **CRITICAL FIX**: `merge_predictions()` was called with only rerun IDs (20-27 per arm), overwriting the 100-case merged file with only rerun cases → eval would only eval 20 cases. Fixed: (1) `merge_predictions` now globs ALL individual case files when `ids=None`; (2) `phase_eval` calls `merge_predictions(harness, None)` before reading. Both fixes in `run_verified_full.py`.
+  - **Recovery**: 70 missing individual case files recovered from `reports/predict_ablate_{i}_run2_*.json` backups (100 records each, pre-rerun). All 9 arms now have 100/100 individual case files. Merged files re-synced to 100/100.
+  - **Script auto-flow**: after all predict arms finish → classify ability_fail/infra → re-eval 9 arms serial (with fixed merge) → gen v3 report (dedup by arm+instance_id, mtime-based, self-check row) → done.
+  - **5min sliding window**: 482 requests, last 1s ago. NOT stuck ✅.
+  - **Token budget**: 539.6M/600M = 90% (project+personal combined 5h window). Past 80% guard but still working.
+  - CPU: harness bun procs ~2-7% cpu / 200-550MB rss. No runaway. ✅.
 
-> 📦 wake926~947 心跳 (23:02~01:42, empty-patch rerun 170 cases parallel, 70/170 reached) → ARCHIVE_OPERATOR_HARNESS.md「归档 2026-12-09 wake926~947」节
+> 📦 wake926~948 心跳 (23:02~01:42, empty-patch rerun 170 cases parallel, 70/170 reached) → ARCHIVE_OPERATOR_HARNESS.md「归档 2026-12-09 wake926~948」节
 > 📦 wake898~925 心跳 (16:37~23:02, 429 rerun 121 cases 全过程, serial arm0→arm7, v3 report delivered) → ARCHIVE_OPERATOR_HARNESS.md「归档 2026-12-08 wake898~925」节
 > 📦 wake848~897 心跳 (08:55~16:31, 9×100 run2 eval+report, 429 storm, dual-key proxy, GW_USAGE_LOG bug fix) → ARCHIVE_OPERATOR_HARNESS.md「归档 2026-12-08 wake848~897」节
 

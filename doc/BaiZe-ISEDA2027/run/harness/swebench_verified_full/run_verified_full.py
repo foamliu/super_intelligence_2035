@@ -374,19 +374,34 @@ def write_progress(harness: str, results: list[dict], total: int):
         json.dumps(progress, indent=2, ensure_ascii=False))
 
 
-def merge_predictions(harness: str, ids: list[str]) -> Path:
+def merge_predictions(harness: str, ids: list[str] | None = None) -> Path:
     merged = PRED_DIR / f"predictions_{harness}.json"
     all_preds = []
-    for iid in ids:
-        f = PRED_DIR / f"{harness}__{iid}.json"
+    if ids is None:
+        files = sorted(PRED_DIR.glob(f"{harness}__*.json"))
+    else:
+        files = [PRED_DIR / f"{harness}__{iid}.json" for iid in ids]
+    seen_iids = set()
+    for f in files:
         if f.exists() and f.stat().st_size > 30:
             try:
                 preds = json.loads(f.read_text())
-                all_preds.extend(preds)
+                if isinstance(preds, list):
+                    for p in preds:
+                        iid = p.get("instance_id", "")
+                        if iid and iid not in seen_iids:
+                            seen_iids.add(iid)
+                            all_preds.append(p)
+                elif isinstance(preds, dict):
+                    iid = preds.get("instance_id", "")
+                    if iid and iid not in seen_iids:
+                        seen_iids.add(iid)
+                        all_preds.append(preds)
             except Exception:
                 pass
+    total = len(ids) if ids else len(files)
     merged.write_text(json.dumps(all_preds, indent=2))
-    log(f"merged {len(all_preds)}/{len(ids)} predictions -> {merged}")
+    log(f"merged {len(all_preds)}/{total} predictions -> {merged}")
     return merged
 
 
@@ -517,6 +532,7 @@ def phase_predict(harness: str, ids: list[str], insts: dict[str, dict],
 
 def phase_eval(harness: str, ids: list[str]) -> dict:
     merged = PRED_DIR / f"predictions_{harness}.json"
+    merge_predictions(harness, None)
     if not merged.exists():
         log(f"no merged predictions for {harness}; run predict first")
         return {"error": "no predictions"}
