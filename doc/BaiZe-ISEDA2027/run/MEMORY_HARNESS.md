@@ -3,13 +3,24 @@
 WAITING: 0
 
 ```
-PHASE:        429 污染修复 · 双 key 轮换 rerun · duplicates killed + single clean instance restarted · arm0 17/17 ✅ · arm1 6/14 (django-11333 in progress PID 3948395) · arms2-8 pending · 98/121 remaining
+PHASE:        429 污染修复 · 双 key 轮换 rerun · arm0 17/17 ✅ · arm1 7/14 (django-11333 running 9min PID 3948395) · arms2-8 pending · 97/121 remaining
 已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 ✅ · 9×200 run3 killed/paused · 121 429-suspect identified · rerun lists ✅ · arm0 17/17 ✅ · arm1 6/14 done · all scripts committed to baize-llm git (8a3fb7f) + pushed ✅
-当前动作:     wake889 15:28 · killed 4 duplicate rerun instances (3× rerun_429_dualkey.sh + 1× rerun_429_arms2_8.sh) that were all racing on arm1 wasting tokens · restarted single clean instance PID 3946874 (setsid, ppid=1) · script correctly skipped 6 done arm1 cases, running case 7/14 django-11333 · dual-key proxy PID 3566007 port 9100 HTTP 200 ✅ (59 calls in last 5min, 0 429s, all key1) · token budget: key1=51.1M/500M (10.2%), key2=0M/100M (0%) · CPU/mem: load 27/224, 797G avail, max harness CPU=0.1% ✅
-下一步:       arm1 8 remaining → arms2-8 serial (93 cases) → eval 9 arms → regen report (run2 v2) → resume 9×200 run3
+当前动作:     wake890 15:33 · rerun script PID 3946874 (ppid=1) alive and progressing · arm1 case 7/14 django-11333 running 9min (timeout 30min) · dual-key proxy PID 3566007 port 9100 HTTP 200 ✅ · port 9090 down is irrelevant (rerun uses 9100 not 9090) · 0 429s · CPU/mem normal
+下一步:       arm1 7 remaining → arms2-8 serial (90 cases) → eval 9 arms → regen report (run2 v2) → resume 9×200 run3
 阻塞:         无
 ERROR_COUNT:  0
 ```
+
+## 🔴 429 污染修复 · wake890 15:33 · rerun healthy, false BLOCKED cleared
+
+- **wake890 15:33**: Verified rerun is actively running and progressing. No intervention needed.
+  - Rerun script PID 3946874 (ppid=1, detached) alive ✅. Arm1 case 7/14 (django-11333) running 9min, PID 3948395, timeout 30min.
+  - Dual-key proxy PID 3566007 port 9100 HTTP 200 ✅. 0 429s.
+  - Previous wake set `BLOCKED: gateway down (9090 unreachable)` — this was a **false alarm**: the rerun uses port 9100 (gw_proxy_dual.py), NOT port 9090. Port 9090 being down is irrelevant. Cleared the BLOCKED flag.
+  - Scripts already committed to baize-llm git (8a3fb7f) + pushed ✅ (user order fulfilled by wake888).
+  - arm0=17/17 ✅, arm1=6/14 done + 1 in progress, arms2-8 pending. 97/121 remaining.
+  - ETA: 97 × ~3-5min/case serial ≈ 5-8h → completes tonight.
+  - No duplicate instances found (wake889 cleanup was effective).
 
 ## 🔴 429 污染修复 · wake889 15:28 · killed 4 duplicate rerun instances, restarted single clean instance
 
