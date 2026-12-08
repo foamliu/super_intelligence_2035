@@ -1,11 +1,12 @@
 WAITING: 0
 
-> 🚀 wake#3435 2026-12-08 16:05 · **进展报告已更新·P5 eval r3@105/120**：
-> **HTML 报告**：`reports/report_vision_progress_20261208_zh.html`（30KB）— 12 节全覆盖·P5进度更新105/120。
-> **P5 eval**：PID 3462381(running·3.3h)·run 3/3·q105/120·~33s/q·ETA r3完≈8min。run1=55.0%·run2=55.0%。
-> **watcher v3**：PID 3564452(running·2.6h)·polling→P5 r3完后自动跑P4-aug(3run)→P4-selective(3run)→post-analysis→exit。
+> 🚀 wake#3435 2026-12-08 16:15 · **P5 eval 3-run 完成·报告已更新**：
+> **HTML 报告**：`reports/report_vision_progress_20261208_zh.html`（30KB）— 12 节全覆盖·P5 3-run 完成。
+> **P5 eval**：3-run 全部完成·55.0% ± 0%·McNemar vs P0 p=0.282 不显著·cheat=0。code-augmented 模式完全确定性（std=0）。
+> **watcher v3**：PID 3564452(running)·P5 完成后下一轮自动启动 P4-aug(3run)→P4-selective(3run)→post-analysis→exit。
+> **P5 弱点**：rise_edge/fall_edge/high_time_fraction=0%·counter_final_value=12.5%·protocol_ack=14.3%。
 > **git**：本线报告文件待提交（用 vision_line_commit.sh）。
-> **下一步**：watcher v3自动跑完P5 r3→P4-aug→P4-selective→post-analysis→报告更新。**WAITING: 0**。
+> **下一步**：watcher v3 自动跑 P4-aug→P4-selective→post-analysis→报告更新。**WAITING: 0**。
 
 > 📦 wake#3421（2026-12-08 15:20·P5 eval r3@28/120·watcher自动推进）已降级至 `daily-memories-vision/2026-12-08.md`。
 > 🚀 wake#3421 2026-12-08 15:20 · **P5 eval r3@28/120·r1/r2均55.0%·watcher自动推进中**：
@@ -41,10 +42,10 @@ WAITING: 0
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | P5 eval r3@92/120 · r1/r2=55.0% · watcher v3 PID 3564452 · wake#3435 |
+| PHASE | P5 eval 3-run 完成 55.0%±0% p=0.282 不显著 · watcher v3 PID 3564452 自动推进 P4-aug · wake#3435 |
 | WAITING | 0 |
-| 已完成 | 三阶段(1+2+3-P0/P1/P2/P3)✅ · 方法论报告✅ · P0 SFT 71.94%±11.32% p=9.67e-23✅ · P1 −8.61pp p=0.902 负✅ · P2 r=64 −8.56pp p=2.4e-05 负✅ · P3 tool −6.11pp p=0.034 负✅ · P4-aug SFT ✅(10006步·loss=0.0019) · P5 r1=55.0% r2=55.0% r3进行中 · WaveView p=0.008✅ · 报告✅ |
-| 当前动作 | P5 eval r3@92/120(PID 3462381·:30009) · watcher v3 PID 3564452 polling GPU6 · r1/r2均55.0% |
-| 下一步 | P5 r3完→watcher v3跑P4-aug(3run)+P4-selective(3run)→post-analysis(McNemar vs P0)→报告 |
-| 阻塞 | 无(管线自动推进·ETA≈3h全完成) |
-| 更新 | **2026-12-08 (wake#3435)**：P5 r3@92/120·r1/r2均55.0%·watcher自动推进中·报告已更新。 |
+| 已完成 | 三阶段(1+2+3-P0/P1/P2/P3)✅ · 方法论报告✅ · P0 SFT 71.94%±11.32% p=9.67e-23✅ · P1 −8.61pp p=0.902 负✅ · P2 r=64 −8.56pp p=2.4e-05 负✅ · P3 tool −6.11pp p=0.034 负✅ · P4-aug SFT ✅(10006步·loss=0.0019) · P5 55.0%±0% p=0.282 不显著✅ · WaveView p=0.008✅ · 报告✅ |
+| 当前动作 | P5 eval 3-run 完成 · watcher v3 PID 3564452 下一轮自动启动 P4-aug eval(3run) |
+| 下一步 | P4-aug eval(3run)→P4-selective eval(3run)→post-analysis(McNemar vs P0)→报告 |
+| 阻塞 | 无(管线自动推进·ETA≈6h全完成) |
+| 更新 | **2026-12-08 (wake#3435)**：P5 3-run完成 55.0%±0% p=0.282·watcher自动推进P4-aug·报告已更新。 |
