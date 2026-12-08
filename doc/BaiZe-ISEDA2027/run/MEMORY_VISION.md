@@ -1,9 +1,9 @@
 WAITING: 0
 
-> 🚀 wake#3435 2026-12-08 17:35 · **报告 v11 已刷新（用户令·进展报告）·P4-aug run1=70.0%·run2=70.0%·run3 q19/120**：
-> **HTML 报告**：`reports/report_vision_progress_20261208_zh.html`（v11·570+行·13 节·P4-aug run1&2 出分 + 完整覆盖 P0-P5 + WaveView + 方法论 + 阻塞/计划）。
+> 🚀 wake#3435 2026-12-08 17:41 · **报告 v12 已刷新（用户令·进展报告）·P4-aug run1=70.0%·run2=70.0%·run3 q47/120**：
+> **HTML 报告**：`reports/report_vision_progress_20261208_zh.html`（v12·570+行·13 节·P4-aug run1&2 出分 + 完整覆盖 P0-P5 + WaveView + 方法论 + 阻塞/计划）。
 > **P4-aug run1&2**：均=70.0%(84/120)·L3=80.0%(+17.5pp vs P0)·duty_cycle=62.5%(+37.5pp)·high_time_fraction=37.5%(突破0%)·但L1=48.72%(下降)·总体−1.94pp vs P0。
-> **P4-aug eval**：run1&2 出分·run3 q19/120·PID 3733481·VQA :30008·ETA ~40min。
+> **P4-aug eval**：run1&2 出分·run3 q47/120·PID 3733481·VQA :30008·ETA ~30min。
 > **watcher v3**：PID 3564452(running)·P4-aug eval run3→P4-selective(3run)→post-analysis→exit。
 > **下一步**：watcher v3 自动跑完 P4-aug run3/P4-selective eval→post-analysis→报告更新。**WAITING: 0**。
 
