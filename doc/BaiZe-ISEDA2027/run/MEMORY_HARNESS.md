@@ -93,4 +93,4 @@ ERROR_COUNT:  0
 - **serial runner**：`run/harness/serial_arm_runner.sh`
 - **9 路消融配置**：arm0-7=zhulong(policy×compact×thinking); arm8=cline-patched 3.0.76; model=deepseek-v4-flash
 - **金标清单 sha256**：`a88158d237824dfbd2fb780eabefe0fdc4c2a29862eb9fa38872b2a3e09c01ec`
-- **分母修复 commit**：04d584eef6
+- **分母修复 commit**：04
