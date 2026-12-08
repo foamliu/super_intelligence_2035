@@ -3,15 +3,24 @@
 WAITING: 0
 
 ```
-PHASE:        429 污染修复 · 双 key 轮换 rerun · arm0 17/17 ✅ · arm1 14/14 ✅ · arm2 2/10 running (case 3, bun active) · arms3-8 pending · 87/121 remaining
-已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 ✅ · 9×200 run3 killed/paused · 121 429-suspect identified · rerun lists ✅ · arm0 17/17 ✅ · arm1 14/14 ✅ · all scripts committed to baize-llm git (8a3fb7f) + pushed ✅
-当前动作:     wake901 17:01 · rerun PID 3946874 alive ✅ (93min) · arm2 case 3/10 running (PID 808765, bun 1974959 active) · dual-key proxy port 9100 HTTP 200 ✅ · last log 16:57 · 5min window: agent active ✅ · CPU<1% · load OK ✅
+PHASE:        429 污染修复 · 双 key 轮换 rerun · arm0 17/17 ✅ · arm1 14/14 ✅ · arm2 2/10 running (case 3, restarted) · arms3-8 pending · 90/121 remaining
+已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 ✅ · 9×200 run3 killed/paused · 121 429-suspect identified · rerun lists ✅ · arm0 17/17 ✅ · arm1 14/14 ✅ · scripts committed to baize-llm git (8a3fb7f + 300293a) + pushed ✅
+当前动作:     wake902 17:12 · killed stuck rerun PID 3946874 (bash do_wait hang, no python3 child) + orphaned PIDs 808765/1974575/1974959 · restarted rerun PID 2922531 at 17:10:38 · arm2 predict PID 2922725 alive (274s) · bun PID 2924896 active · dual-key proxy port 9100 HTTP 200 + chat completion ✅ · CPU 3.3% · load OK ✅
 下一步:       arm2 8 more cases → arms3-8 serial (80 cases) → eval 9 arms → regen report (run2 v2) → resume 9×200 run3
 阻塞:         无
 ERROR_COUNT:  0
 ```
 
-## 🔴 429 污染修复 · wake901 17:01 · arm2 case 3/10 running, rerun healthy
+## 🔴 429 污染修复 · wake902 17:12 · killed stuck rerun, restarted from arm2
+
+- **wake902 17:12**: Previous rerun (PID 3946874, started 15:27) was stuck — bash in `do_wait` but no python3/bun child alive. Last log 16:57 (67min stale). Root cause: `python3 ... | tee` pipeline hung when python3 died but shell didn't detect it.
+  - **Fix**: Modified `rerun_429_dualkey.sh` — replaced `python3 ... | tee` with `timeout 7200 python3 ... > file 2>&1; cat file` (no pipe, has 2h timeout). Committed + pushed as 300293a.
+  - **Killed orphans**: PID 808765 (old python3 predict), PID 1974575 (old run_single.py for astropy__astropy-8872), PID 1974959 (old bun) — all from previous stuck run, would have conflicted with new run.
+  - **New rerun**: PID 2922531 started 17:10:38. arm2 predict running (PID 2922725, 274s). bun PID 2924896 active (3.3% CPU, 208MB RSS).
+  - Dual-key proxy port 9100 HTTP 200 ✅. Chat completion test passed ✅ (returned valid response with usage tokens).
+  - Progress: arm0=17/17 ✅, arm1=14/14 ✅, arm2=2/10 + 1 running. **31/121 total done**, 90 remaining.
+  - Scripts committed to baize-llm git: 8a3fb7f (initial commit) + 300293a (fix: start from arm2, add timeout, avoid pipe hang) ✅ pushed.
+  - CPU self-check: max harness CPU 3.3% (bun) ≤8000% ✅. Mem 208MB ✅. Load OK ✅.
 
 - **wake901 17:01**: Rerun progressing normally. arm2 has 2/10 done (case1 patch-produced 3344B@16:53, case2 quota-blocked 4712B@16:57 — got patch despite quota hit). Case 3 running (bun agent active, PID 1974959).
   - rerun_429_dualkey.sh PID 3946874 (ppid=1, etimes≈5580s ~93min) alive ✅. Child python3(808765)→bun(1974959) active.
