@@ -102,7 +102,7 @@ P2 通病B/D: 0/0 (r2132 全扫 802 B check.py, 无 RuntimeError/无相对 cwd)
 
 -> r2096-r2141 全文搬 ARCHIVE_OPERATOR_DESIGNFLOW_B.md (体积治理归档; LIVE-UPGRADE/P1/P2 通病E 早期轮次细节, 已被顶部 summary 行 supersede; r2096 造题细节 SpfCapBreakdownByLayer-001).
 FORGE-FIX: B queue=0 · fixed=0 · retired=0 · skipped=0 · pending=0
-LIVE-NL: B review=472/471 · REQ=36(done 36) · OPT=0 · NA=434 · L2.live 0→37 (全审毕 0 pending REQ; r2219 核验). full text 搬 ARCHIVE r2202 size治理.
+LIVE-NL: B review=472/471 · REQ=36(done 36) · OPT=0 · NA=434 · L2.live 0→37 (全审毕 0 pending REQ; r2219 核验; r2220 桩体检复验 6 suspicious NA 全确认 NA sound). full text 搬 ARCHIVE r2202 size治理.
 AUDIT-SELF (first-pass): r1803 声称 124/124 收口, r2198 订正为不实 (B-lite 实际 86/123, 后续 r2192-r2202 second-pass 补审至 98/123). first-pass 详情见 task_desc_audit_B.md + ARCHIVE.
 DEDUP: B total=76 · done=82(含 cross-shard 对) · RETIRE_ONE=39 · SUBTASK_KEEP=43 · KEEP_BOTH=0 (r1575 末批收口, case_dedup_verdict_B.tsv 全裁决完毕)
 TBSelfCheck: B 通病B/C/D shard-wide AST scan 793 check.py · B=18 broad/15 fp(cwd=workdir同基)/3 cwd=mkdtemp/2 genuine(SimLogCompareReport+TrimSkewIncrementProduce 已修 abspath) · C=82 broad(assets locator 多 cwd=workdir 安全, 未深验) · D=2(BistOscRccReorder repo-root + BridgeServerFix free-port 均合法 infra-error 非判分断言, 不改). **r2055 首个新 B case 在 10+ 止损轮后**: r2045 "fresh 耗尽"证伪 — r2007 fresh pool 594/609 unclaimed, 选 qkpmt (joeyl@hfeg0plg70 mc286 spice_sim) → UlvttDelvtoNetlistMod-001. forge 空 / 造题池 r2007 fresh 仍有 593 unclaimed / Lite-500 LIVE-UPGRADE 全闭合 0 pending.
