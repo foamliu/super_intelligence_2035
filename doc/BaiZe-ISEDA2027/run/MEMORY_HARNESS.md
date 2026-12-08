@@ -4,14 +4,17 @@ WAITING: 0
 
 ```
 PHASE:        429 污染修复 · rerun 121 cases (project key gw_proxy:9100)
-已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 ✅ · 9×200 run3 killed/paused · 121 429-suspect identified · rerun running · arm0 2/17 done (case1=39945B/10.16M tok, case2=2430B/2.29M tok)
-当前动作:     wake864 11:08 · rerun PID 1760079 (etimes=3875s≈65min) arm0 case 3/17 (astropy-8872) ~27min elapsed (timeout=30min, near timeout) · gw_proxy:9100 30 calls/5min 346K tok 0 errors last call just now ✅ · 9×200 run3 no processes ✅ · load 24/224 · mem 1145G/2015G avail 808G · top CPU=pretrain not harness ✅ · progress: 2/121 total done
+已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 ✅ · 9×200 run3 killed/paused · 121 429-suspect identified · rerun running · arm0 3/17 done (case1=39945B/10.16M tok, case2=2430B/2.29M tok, case3=2486B/7.97M tok)
+当前动作:     wake865 11:12 · rerun PID 1760079 (etimes=4082s≈68min) arm0 case 4/17 starting · gw_proxy:9100 1140 calls/5min 0 errors last call 11:12:11 ✅ · 9×200 run3 no processes ✅ · load 24/224 · mem 1.1TB/2TB · top CPU=pretrain not harness ✅ · progress: 3/121 total done
 下一步:       等 rerun 121 cases 完成 → re-eval 9 arms → regenerate report (run2 v2) → resume 9×200 run3
 阻塞:         无 (project key 可用，rerun in background)
 ERROR_COUNT:  0
 ```
 
-## 🔴 429 污染修复 · wake864 11:08 · rerun healthy, arm0 case 3/17 near timeout (~27min/30min)
+## 🔴 429 污染修复 · wake865 11:12 · rerun healthy, arm0 3/17 done, case 4/17 starting
+
+- **wake865 11:12**: rerun PID 1760079 (etimes=4082s≈68min) healthy · arm0 3/17 done (astropy-7671=39945B/10.16M tok, astropy-8707=2430B/2.29M tok, astropy-8872=2486B/7.97M tok/404 API calls) → case 4/17 starting · gw_proxy:9100 1140 calls/5min 0 errors 0 429s last call 11:12:11 ✅ · 9×200 run3 no processes ✅ · load 24/224 · mem 1.1TB/2TB · top CPU=pretrain(142%) not harness ✅ · stale gw_proxy PID 2960166 (port 9090) leftover 0% CPU not interfering · rerun script auto-proceeds: 9 arms predict → 9 arms eval → report regen
+- **ETA**: 118 remaining × ~23min/case avg (case1=30min timeout, case2=8min, case3=30min) ≈ 45h total serial
 
 - **wake864 11:08**: rerun PID 1760079 (etimes=3875s≈65min) healthy · arm0 case 3/17 (astropy-8872) ~27min elapsed (timeout=30min, will timeout soon) · gw_proxy:9100 30 calls/5min 346K tok 0 errors last call just now ✅ · 9×200 run3 no processes ✅ · load 24.46/224 · mem 1145G/2015G avail 808G · top CPU=pretrain not harness ✅ · progress: 2/121 total done (arm0=2/17, arms1-8=0) · rerun script auto-proceeds: 9 arms predict → 9 arms eval → report regen
 
