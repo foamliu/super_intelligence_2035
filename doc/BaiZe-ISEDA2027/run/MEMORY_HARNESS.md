@@ -3,15 +3,15 @@
 WAITING: 0
 
 ```
-PHASE:        429 污染修复 · 双 key 轮换 rerun · arm0-2 ✅ (41/121) · arm3 0/11 running (astropy-7671) · arms4-8 pending · 80/121 remaining
+PHASE:        429 污染修复 · 双 key 轮换 rerun · arm0-2 ✅ (41/121) · arm3 0/11 running (django-10880, ~2min in) · arms4-8 pending · 80/121 remaining
 已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 ✅ · 9×200 run3 killed/paused · 121 429-suspect identified · rerun lists ✅ · arm0 17/17 ✅ · arm1 14/14 ✅ · arm2 10/10 ✅ · scripts committed to baize-llm git (8a3fb7f + 300293a + 0129b85) + pushed ✅
-当前动作:     wake908 18:06 · rerun PID 2922531 alive (3160s) · arm3 case1 (astropy-7671) running · bun PID 2508954 active (12.4% CPU, 269MB) · dual-key proxy port 9100 HTTP 200 ✅ · 49 ok reqs last 5min (all key2, 0 429) · gw_proxy_dual PID 3566007 alive (4.6h) · key1=63.4M tok · key2=19.3M tok · load 24/224 · mem 790G avail ✅
+当前动作:     wake909 18:11 · rerun PID 2922531 alive (1h) · arm3 case1 (django-10880) running (run_single PID 2885489, ~2min) · dual-key proxy port 9100 HTTP 200 ✅ · 45 ok / 0 429 last 5min · gw_proxy_dual PID 3566007 alive (4.8h) · key1=63.4M/500M tok (12.7%) · key2=23.8M/100M tok (23.8%) · load OK · mem OK ✅
 下一步:       arm3 10 more cases → arms4-8 serial (69 cases) → eval 9 arms → regen report (run2 v2) → resume 9×200 run3
 阻塞:         无
 ERROR_COUNT:  0
 ```
 
-## 🔴 429 污染修复 · wake908 18:06 · arm2 complete (10/10), arm3 started, rerun healthy
+## 🔴 429 污染修复 · wake909 18:11 · arm3 running, rerun healthy, scripts committed ✅
 
 - **wake908 18:06**: Rerun PID 2922531 (3160s) healthy. arm2 completed 10/10 at 18:03:30 (merged predictions). arm3 (zhulong, 11 cases) started at 18:03:31 — case 1 (astropy-7671) running, bun PID 2508954 active (12.4% CPU, 269MB, ~2min in).
   - **429 check (5min sliding window)**: 49 successful requests, 0×429, all on key2 (personal). last_ok=0s ago ✅. Not stuck.
