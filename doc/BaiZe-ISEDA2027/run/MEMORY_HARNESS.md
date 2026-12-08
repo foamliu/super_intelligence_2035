@@ -3,13 +3,23 @@
 WAITING: 0
 
 ```
-PHASE:        429 污染修复 · rerun 121 cases (project key gw_proxy:9100)
-已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 ✅ · 9×200 run3 killed/paused · 121 429-suspect identified · rerun restarted (prev PID 1760079 died after 3/121) · arm0 0/17 (restarted from scratch, prev 3 will be rerun)
-当前动作:     wake866 11:18 · rerun PID 2747805 (ppid=1 detached) arm0 predict 17 pending · gw_proxy:9100 3 calls/5min last call 11:14:27 ✅ · 9×200 run3 no processes ✅ · load 22.8/224 · mem 1145G/2015G avail 809G · top CPU=pretrain not harness ✅ · progress: 0/121 (restarted)
-下一步:       等 rerun 121 cases 完成 → re-eval 9 arms → regenerate report (run2 v2) → resume 9×200 run3
-阻塞:         无 (project key 可用，rerun in background)
+PHASE:        429 污染修复 · rerun 121 cases (personal key gw_proxy:9100 → agi-gateway/token)
+已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 ✅ · 9×200 run3 killed/paused · 121 429-suspect identified · project key 429 storm discovered → switched to personal key
+当前动作:     wake867 11:33 · rerun PID 3793970 (ppid=1 detached) arm0 predict 17 pending · gw_proxy:9100 PID 3517179 personal key upstream http://agi-gateway.cxmt.com/token ✅ · API calls succeeding (68K tok/call, 0 429s) last call 11:33:20 · cline PID 3796492 arm0 case 1/17 (astropy) in progress · 9×200 run3 no processes ✅ · load 24.4/224 · mem 1146G/2015G avail 808G · top CPU=pretrain not harness ✅ · progress: 0/121
+下一步:       等 rerun 121 cases 完成 → re-eval 9 arms → regenerate report (run2 v2) → resume 9×200 run3 · 18:30 可切双 key 加速（project key 6 arm + personal key 1 arm）
+阻塞:         无 (personal key 可用，rerun in background)
 ERROR_COUNT:  0
 ```
+
+## 🔴 429 污染修复 · wake867 11:33 · PROJECT KEY 429 STORM → switched to PERSONAL KEY
+
+- **wake867 11:33**: DISCOVERED project key (`02_088EE...`) getting continuous 429s during business hours. gw_proxy_rerun429.log showed 50+ 429 retries (every request 429'd, all 5 retries exhausted). Last successful API call was 11:14:27; rerun started 11:16 but all calls 429'd → case 1 produced empty patch (same 429 pollution pattern).
+- **Root cause**: project key shared with colleagues, 429'd during business hours (09:30-18:30). Task dual-key strategy says use personal key during business hours.
+- **Stale processes killed**: old rerun PID 1760079 (was NOT dead, still running alongside new rerun PID 2747805) + old predict PID 1760159 + stale cline PID 2411736 (django, from killed old predict) + stale gw_proxy PID 2960166 (Dec07 leftover).
+- **gw_proxy URL fix**: personal key base URL is `http://agi-gateway.cxmt.com/token/v1` but gw_proxy constructs upstream path by prepending `_UP_PATH_PREFIX`. With `GW_UPSTREAM=http://agi-gateway.cxmt.com/token/v1`, path becomes `/token/v1/v1/chat/completions` (double /v1). Fix: set `GW_UPSTREAM=http://agi-gateway.cxmt.com/token` → path becomes `/token/v1/chat/completions` ✅.
+- **New gw_proxy**: PID 3517179, port 9100, personal key `11_54973_...`, upstream `http://agi-gateway.cxmt.com/token`. Test call HTTP 200 ✅.
+- **Rerun relaunched**: PID 3793970 (script) → PID 3794059 (predict arm0) → PID 3796492 (cline, case 1/17 astropy). API calls succeeding: 68K tok/call, 0 429s, last call 11:33:20.
+- **ETA**: 121 cases × ~15-30min/case serial (workers=1) ≈ 30-60h. Personal key 100M tok/5h ÷ 3.71M tok/case = 27 cases/5h. Business hours until 18:30 (~7h) → ~38 cases. At 18:30 switch to dual key (personal 1 arm + project 6 arms) for remaining ~83 cases.
 
 ## 🔴 429 污染修复 · wake866 11:18 · rerun RESTARTED (prev died after 3/121), arm0 0/17 pending
 
