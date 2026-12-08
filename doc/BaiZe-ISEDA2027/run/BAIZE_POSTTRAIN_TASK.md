@@ -1,5 +1,10 @@
 # BAIZE_POSTTRAIN_TASK.md
 
+> ## 🔴 运维令 · 2026-12-08 21:0x（**重启 posttrain loop 以加载修好的 auto-commit**）
+> `baize_posttrain_loop.sh` 的 auto-commit 已修：不再把共享工作树的文件原样拷进 origin/main 的 worktree（那会静默回滚远端对同一文件的改动——`5006b723c9` 就是这样把 19:4x 用户令整块回滚的），改为「本地 diff + `git apply -3` 三方合并；冲突则跳过本轮、绝不覆盖」，并在推送成功后把合并结果写回共享工作树。
+> **本条生效前提**：`.17` 上的 loop 仍在跑旧进程（bash 按需读脚本）⇒ **本轮唤醒里重启一次**：
+> `pkill -f baize_posttrain_loop.sh` → `setsid bash -lc "exec bash /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/baize_posttrain_loop.sh" > /tmp/baize_posttrain_loop.log 2>&1 < /dev/null &` → 确认新 PID + 日志有 `invoking cline` 无 `No such file`（只换编排进程，不动训练/eval）。
+
 > ## 🔴🔴🔴 用户令 · 2026-12-08 19:4x（**修配置错误 · 重跑 Qwen3.8-27B / Mistral-24B —— 立即执行，最高优先**）
 >
 > **用户原话**：「GLM-5.2 早就测过了，根本不需要测。既然配置错了，就改错，rerun Qwen3.8-27B / Mistral-24B。将错就错算什么垃圾策略。」
