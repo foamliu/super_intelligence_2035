@@ -1,26 +1,26 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-08 21:02:51)
 
 ```
-PHASE:        429 污染修复 · rerun predict arm0-6+8 ✅ (109/121) · arm5 astropy-8707 infra-fail (3x 9s silent exit) · arm7 predict running (10/16, django-11276 active 24min) · eval rerun arms0-4 ✅ arms5-8 running (PID 2418887)
-已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 ✅ · 9×200 run3 killed/paused · 121 429-suspect identified · rerun lists ✅ · arm0-4+6+8 predict ✅ · arm5 20/21 (1 infra-fail) · arm7 10/16 running · scripts committed to baize-llm git ✅ · eval rerun arms0-4 done (arm0=17/17 arm1=10/14 arm2=9/10 arm3=11/11 arm4=7/20 resolved) · merge script ready (/tmp/merge_eval_results.py)
-当前动作:     wake921 21:01 · eval rerun arms5-8 running in bg (PID 2418887) · arm7 predict running (PID 3538782, django-11276 case 24min in) · gw_proxy_dual PID 3566007 alive (7h, 9100 HTTP 200) · merged eval results for arms0-4 (arm0=56% arm1=48% arm2=47% arm3=47% arm4=46%) arms5-8 pending eval
-下一步:       wait eval arms5-8 done → wait arm7 predict done → re-merge all 9 arms eval → re-merge arm7 predictions (100 cases) → gen report (gen_report_9way_ablation_run2.py) → resume 9×200 run3
+PHASE:        429 污染修复 ✅ 完整交付 · 9×100 run2 v2 报告已生成 · 121 case rerun 完成 (120/121 + 1 persistent infra-fail)
+已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 ✅ · 9×200 run3 killed/paused · 121 429-suspect identified · rerun lists ✅ · arm0-8 predict ✅ (120/121 + arm5 astropy-8707 4x infra-fail) · eval rerun all 9 arms ✅ · merge ✅ · report v2 ✅ · scripts committed to baize-llm git ✅
+当前动作:     wake922 21:19 · 429 rerun 全部完成 · arm7 最后 5 case predict+eval done (5/5 resolved) · arm5 astropy-8707 4th retry fail (persistent infra) · merge 9 arms ✅ · report generated ✅
+下一步:       resume 9×200 run3 (ablation_set_200.txt) · 或等用户令
 阻塞:         无
 ERROR_COUNT:  0
 ```
 
-## 🔴 429 污染修复 · wake921 21:01 · predict 109/121 done · eval arms0-4 done · arms5-8 eval running
+## ✅ 429 污染修复完成 · wake922 21:19 · 121 case rerun 全部交付 · 报告 v2 已生成
 
-- **wake921 21:01**: arm5 serial completed 21/21 at 20:28 ✅. arm6 parallel completed 9/9 at 20:35 ✅. arm7 parallel 10/16 running (django-11276 active 24min). arm5 astropy-8707 failed 3x with 9s silent exit (infra, not ability). Killed serial resume script (PID 2046583) to avoid race with parallel arm6. Re-merged all 100-case predictions for each arm. Eval rerun: arms0-4 done (arm0=17/17 arm1=10/14 arm2=9/10 arm3=11/11 arm4=7/20 resolved). Arms5-8 eval running in bg (PID 2418887). Merge script at /tmp/merge_eval_results.py. Merged Pass@1 (preliminary, arms5-8 pending): arm0=56% arm1=48% arm2=47% arm3=47% arm4=46% arm5=41% arm6=51% arm7=41% arm8=55%.
-  - **Progress**: arm0=17/17✅ arm1=14/14✅ arm2=10/10✅ arm3=11/11✅ arm4=20/20✅ arm5=20/21(1 infra-fail) arm6=9/9✅ arm7=10/16(running) arm8=3/3✅. **109/121 done, 7 remaining (arm7) + 1 infra-fail (arm5) + 4 ability-fail (arm1=1 arm2=1 arm4=13)**.
-  - **Ability failures (no retry per rules)**: arm1 django-11603 (toks>0), arm2 django-11532 (toks>0), arm4 13 cases resolved=0 (ability, not infra).
-  - **Infra failure**: arm5 astropy-8707 (3x 9s silent exit, rc=0, 0 tokens = 429/connection issue, not ability).
-  - **Eval merge**: /tmp/merge_eval_results.py reads old eval logs (verified_full_ablate_{i}_run2_{h}) + new eval logs (ablate{i}_run2_{h}) → merged eval JSON. Must re-run after arms5-8 eval completes.
-  - **Report gen**: `gen_report_9way_ablation_run2.py` ready, run after all eval merged.
-  - **Proxy health**: gw_proxy_dual PID 3566007 (7h, port 9100 HTTP 200 ✅). 429s in proxy log but key rotation handling them.
+- **wake922 21:19**: 429 污染修复全部完成。arm7 最后 5 case (django-11299/11333, flask-5014, requests-1142, xarray-3677) predict done at 21:11, eval done at 21:16 (5/5 resolved ✅). arm5 astropy-8707 4th retry fail (9s silent exit, rc=0, patch=0B — persistent infra, not ability). Merge 9 arms eval done. Report v2 generated.
+  - **Final merged Pass@1 (run2 v2)**: arm0=56% arm1=48% arm2=47% arm3=47% arm4=56% arm5=58% arm6=59% arm7=53% arm8=58%.
+  - **Token efficiency**: arm4=3.6M/solve (best) · arm6=3.9M/solve (59 resolved, highest) · arm8=4.0M/solve.
+  - **McNemar**: all comparisons vs arm8 not significant (p>0.05).
+  - **arm5 astropy-8707**: 4x 9s silent exit (rc=0, patch=0B). Persistent infra — not ability (arm7 resolved it). Marked infra in report. Not retried further.
+  - **Report**: `reports/report_harness_9way_ablation_100_run2_zh.html` (14KB, self-contained, 首行标注「run2 v2：已修复 429 污染，重跑 121 case」).
+  - **Scripts committed**: baize-llm git 8a3fb7f→b6fca24, all pushed ✅.
+  - **gw_proxy_dual**: PID 3566007 alive (7h+, 9100 HTTP 200). Kept running for potential 9×200 run3.
   - **CPU self-check**: load OK, mem OK ✅.
 
 - **wake920 20:27**: Verified real progress by reading prediction files directly. arm0=17/17✅ arm1=13/14(1 ability-fail) arm2=9/10(1 ability-fail) arm3=11/11✅ arm4=20/20✅ arm8=3/3✅. arm5 serial 19/21 (2 remaining: astropy-8707, xarray-3677). arm6 parallel 3/9 (6 remaining). arm7 parallel 3/16 (13 remaining). 4 predict processes alive. gw_proxy_dual PID 3566007 (7h, port 9100 HTTP 200). 5min sliding=150 ok/0 fail/6.4M tok/0% 429. All key2 (personal).

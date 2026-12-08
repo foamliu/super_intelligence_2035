@@ -1,121 +1,156 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>9 路 Harness 消融实验报告 · 9×100</title>
+<title>9-way 消融实验报告 run2 v2（固定 100 清单 · 含 Token 采集 · 已修复 429 污染）</title>
 <style>
 body { font-family: -apple-system, "Segoe UI", Roboto, "Noto Sans SC", sans-serif;
-       max-width: 1100px; margin: 0 auto; padding: 20px; color: #222; line-height: 1.6; }
+       max-width: 1300px; margin: 0 auto; padding: 20px; color: #222; line-height: 1.6; }
 h1 { color: #1a3a5c; border-bottom: 3px solid #1a3a5c; padding-bottom: 8px; font-size: 1.5em; }
 h2 { color: #1a3a5c; margin-top: 32px; font-size: 1.2em; border-left: 4px solid #4a90d9; padding-left: 10px; }
-table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 0.9em; }
-th, td { border: 1px solid #ccc; padding: 6px 10px; text-align: center; }
+h3 { color: #333; margin-top: 20px; font-size: 1.05em; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 0.85em; }
+th, td { border: 1px solid #ccc; padding: 5px 8px; text-align: center; }
 th { background: #1a3a5c; color: #fff; font-weight: 600; }
 tr:nth-child(even) { background: #f4f7fa; }
 .note { background: #fff3cd; border-left: 4px solid #ffc107; padding: 10px 14px; margin: 12px 0; font-size: 0.9em; }
 .obs { background: #e8f5e9; border-left: 4px solid #4caf50; padding: 10px 14px; margin: 10px 0; font-size: 0.9em; }
 .meta { color: #666; font-size: 0.85em; margin-bottom: 16px; }
-.tag-data { background: #e3f2fd; padding: 1px 6px; border-radius: 3px; font-size: 0.85em; }
-.best { color: #1a3a5c; font-weight: 700; }
+.tok-highlight { background: #e3f2fd; }
 </style></head><body>
-<h1>9 路 Harness 消融实验报告 · 9×100</h1>
+<h1>9-way 消融实验报告 run2 v2（固定 100 清单 · 含 Token 采集）</h1>
+<div class="note" style="background:#fff3cd;border-left-color:#ffc107;font-size:1.1em">
+  <strong>run2 v2：已修复 429 污染，重跑 121 case</strong>（arm0=17 arm1=14 arm2=10 arm3=11 arm4=20 arm5=21 arm6=9 arm7=16 arm8=3）。
+  run2 原始数据受 429 风暴污染（空 patch + total_tokens=0），121 个在 run1 中能解出但 run2 空 patch 的 case 已用个人 key 重跑覆盖。
+</div>
 <div class="meta">
-  生成时间：2026-12-08 ｜ 模型：deepseek-v4-flash ｜ 基准：SWE-bench Verified（固定子集 N=100）<br>
-  消融变量：harness（zhulong / zhulong-policy / cline-patched）× policy（有/无）× compaction（basic/agentic）× thinking（low/medium）<br>
-  固定清单 SHA256：a88158d237824dfb · 9 臂共享同一 100 case 清单（苹果对苹果）· 分母=100
+  生成时间：2026-12-08 21:19 ｜ 模型：deepseek-v4-flash ｜ Run Tag：run2<br>
+  金标臂：arm8（cline-patched 3.0.76）｜ 固定 ablation set N=100 ｜ 清单 sha256：a88158d237824dfb…<br>
+  消融变量：harness（zhulong vs cline-patched）× policy（none vs policy）× compaction（basic vs agentic）× thinking（low vs medium）<br>
+  9 臂同一清单，分母=100，可直接横比<br>
+  <strong>实验目的</strong>：在不严重影响效果的前提下，节约 token（2026-12-06 用户令）
 </div>
 <div class="note">
-  <strong>口径说明</strong>：本轮为 run2（token 采集版），9 臂使用同一固定 100 题清单。
-  所有 failure 均为能力问题（infra=0，空 patch rc=0 无 error），Pass@1 数字干净。
-  Token 采集双源：prediction JSON usage 字段 + gw_proxy per-arm usage log。
+  <strong>口径说明</strong>：本报告为 <strong>run2</strong>（重跑 9×100，采集 token 使用量）。
+  run1 数据保留用于对比。Token 数据来自 prediction JSON 的 <code>usage</code> 字段（input_tokens / output_tokens / total_tokens / n_api_calls）。
+  部分 case 复用 run1 预测（无 usage）→ token 覆盖率 &lt; 100% 属正常。
+  空 patch 仍入 eval（分母修复 commit 04d584eef6），无 report.json 的 iid 记 failed。
+  infra≠能力：429/git-checkout 导致的空 patch 不计入能力结论。
 </div>
 
 <h2>核心结论</h2>
 <div class="obs" style="background:#e6f7ff;border-left-color:#1890ff">
-<p><strong>1. cline-patched 最强（55%），zhulong-policy/low/agentic 次之（51%），两者无显著差异</strong><br>
-arm8（cline-patched/medium/basic）55/100 vs arm6（zhulong-policy/agentic/low）51/100，McNemar p=0.45 不显著。<br>
-但 arm8 vs 其余 7 臂全部显著（p&lt;0.01），arm6 vs arm0-4 显著、vs arm5/7 不显著。</p>
-<p><strong>2. Policy 引擎整体有正向趋势：policy 臂均值 42.0%，无 policy 臂均值 37.8%</strong><br>
-arm4-7（policy）均值 42.0% vs arm0-3（无 policy）均值 37.8%，提升 4.2pp。但 arm6（51%）贡献了大部分增益，其余 policy 臂与无 policy 臂接近。</p>
-<p><strong>3. agentic compaction + low thinking 是 zhulong-policy 的最优组合</strong><br>
-arm6（agentic/low）51% > arm4（basic/low）39% > arm7（agentic/medium）41% > arm5（basic/medium）41%。agentic 比 basic +12pp，low 比 medium +10pp。</p>
-<p><strong>4. Token 效率：arm8（cline-patched）用最少 API 调用解最多题</strong><br>
-arm8 仅 4,695 calls 解 55 题（85 calls/题），arm6 需 8,433 calls 解 51 题（165 calls/题）。arm8 tok/解题 = 4.0M，arm6 = 3.9M，效率接近。</p>
+<p><strong>1. 最高通过率：arm6 = 59%（59/100）</strong>
+— 配置：zhulong/policy/agentic/low</p>
+<p><strong>2. 最高 token 效率：arm4 = 3.6M/解题</strong>
+— 通过 56 题，总 token 202.7M，配置：zhulong/policy/basic/low</p>
+<p><strong>3. 最低 token 消耗：arm1 = 180.6M</strong>
+— 通过 48 题，配置：zhulong/none/basic/medium</p>
+<p><strong>4. 9 臂平均</strong>：通过 54 题，平均 token 223.9M</p>
 </div>
 
-<h2>主表：9 臂 Pass@1 与 Token 成本</h2>
+<h2>主表：9 臂 Pass@1 + Token 成本（run2，含 run1 对比）</h2>
 <table>
-<thead><tr><th>臂</th><th>harness</th><th>policy</th><th>compaction</th><th>thinking</th>
-<th>Resolved</th><th>Pass@1</th><th>Infra</th><th>非空 patch</th>
+<thead><tr><th rowspan="2">臂</th><th rowspan="2">配置</th>
+<th colspan="3">Pass@1</th>
+<th rowspan="2">Infra</th><th rowspan="2">非空 patch</th><th rowspan="2">Token 覆盖</th>
+<th colspan="5">Token 使用（run2）</th></tr>
+<tr><th>run2</th><th>run1</th><th>Δ</th>
 <th>Input tok</th><th>Output tok</th><th>Total tok</th><th>API calls</th><th>tok/解题</th></tr></thead>
-<tbody><tr class="best"><td>arm8</td><td>cline-patched</td><td>—</td><td>basic</td><td>medium</td>
-<td>55/100</td><td><strong>55%</strong></td><td>0</td><td>86/101</td>
-<td>217.0M</td><td>2.9M</td><td>219.9M</td><td>4,695</td><td>4.0M</td></tr><tr><td>arm6</td><td>zhulong-policy</td><td>有</td><td>agentic</td><td>low</td>
-<td>51/100</td><td><strong>51%</strong></td><td>0</td><td>84/101</td>
-<td>199.4M</td><td>6.3M</td><td>205.6M</td><td>8,433</td><td>4.0M</td></tr><tr><td>arm5</td><td>zhulong-policy</td><td>有</td><td>basic</td><td>medium</td>
-<td>41/100</td><td><strong>41%</strong></td><td>0</td><td>63/101</td>
-<td>256.7M</td><td>8.2M</td><td>264.9M</td><td>13,962</td><td>6.5M</td></tr><tr><td>arm7</td><td>zhulong-policy</td><td>有</td><td>agentic</td><td>medium</td>
-<td>41/100</td><td><strong>41%</strong></td><td>0</td><td>66/101</td>
-<td>221.2M</td><td>7.5M</td><td>228.8M</td><td>10,920</td><td>5.6M</td></tr><tr><td>arm0</td><td>zhulong</td><td>无</td><td>basic</td><td>low</td>
-<td>39/100</td><td><strong>39%</strong></td><td>0</td><td>64/101</td>
-<td>167.1M</td><td>5.6M</td><td>172.7M</td><td>8,009</td><td>4.4M</td></tr><tr><td>arm4</td><td>zhulong-policy</td><td>有</td><td>basic</td><td>low</td>
-<td>39/100</td><td><strong>39%</strong></td><td>0</td><td>66/101</td>
-<td>173.1M</td><td>6.1M</td><td>179.1M</td><td>7,165</td><td>4.6M</td></tr><tr><td>arm1</td><td>zhulong</td><td>无</td><td>basic</td><td>medium</td>
-<td>38/100</td><td><strong>38%</strong></td><td>0</td><td>62/101</td>
-<td>148.4M</td><td>4.9M</td><td>153.3M</td><td>7,800</td><td>4.0M</td></tr><tr><td>arm2</td><td>zhulong</td><td>无</td><td>agentic</td><td>low</td>
-<td>38/100</td><td><strong>38%</strong></td><td>0</td><td>65/101</td>
-<td>182.6M</td><td>5.5M</td><td>188.1M</td><td>7,967</td><td>5.0M</td></tr><tr><td>arm3</td><td>zhulong</td><td>无</td><td>agentic</td><td>medium</td>
-<td>36/100</td><td><strong>36%</strong></td><td>0</td><td>66/101</td>
-<td>182.9M</td><td>6.6M</td><td>189.5M</td><td>9,675</td><td>5.3M</td></tr></tbody></table>
-<div class="obs">
-  <span class="tag-data">关键发现</span>
-  <strong>arm8（cline-patched）与 arm6（zhulong-policy/agentic/low）是第一梯队</strong>，其余 7 臂 Pass@1 在 36%-41% 区间。
-  arm8 的 API calls（4,695）远低于 zhulong 系（7,000-14,000），说明 cline-patched 的工具调用策略更高效。
-</div>
+<tbody><tr><td>arm6</td><td>zhulong/policy/agentic/low</td><td>59/100</td><td><strong>59%</strong></td><td>52%</td><td><span style='color:red'>+7pp</span></td><td>9</td><td>91</td><td>86/100</td><td>223.4M</td><td>6.5M</td><td>229.9M</td><td>8,778</td><td>3.9M</td><td>3.8M</td></tr>
+<tr><td>arm5</td><td>zhulong/policy/basic/medium</td><td>58/100</td><td><strong>58%</strong></td><td>51%</td><td><span style='color:red'>+7pp</span></td><td>18</td><td>82</td><td>81/100</td><td>289.6M</td><td>8.7M</td><td>298.3M</td><td>14,686</td><td>5.1M</td><td>5.0M</td></tr>
+<tr><td>arm8</td><td>cline-patched/none/basic/medium</td><td>58/100</td><td><strong>58%</strong></td><td>58%</td><td>0</td><td>12</td><td>88</td><td>94/100</td><td>228.9M</td><td>3.1M</td><td>232.0M</td><td>5,025</td><td>4.0M</td><td>3.9M</td></tr>
+<tr><td>arm0</td><td>zhulong/none/basic/low</td><td>56/100</td><td><strong>56%</strong></td><td>52%</td><td><span style='color:red'>+4pp</span></td><td>20</td><td>80</td><td>55/100</td><td>213.6M</td><td>5.8M</td><td>219.5M</td><td>8,350</td><td>3.9M</td><td>3.8M</td></tr>
+<tr><td>arm4</td><td>zhulong/policy/basic/low</td><td>56/100</td><td><strong>56%</strong></td><td>60%</td><td><span style='color:green'>-4pp</span></td><td>16</td><td>85</td><td>66/100</td><td>196.4M</td><td>6.3M</td><td>202.7M</td><td>7,588</td><td>3.6M</td><td>3.5M</td></tr>
+<tr><td>arm7</td><td>zhulong/policy/agentic/medium</td><td>53/100</td><td><strong>53%</strong></td><td>50%</td><td><span style='color:red'>+3pp</span></td><td>22</td><td>81</td><td>74/100</td><td>254.8M</td><td>8.1M</td><td>262.8M</td><td>11,379</td><td>5.0M</td><td>4.8M</td></tr>
+<tr><td>arm1</td><td>zhulong/none/basic/medium</td><td>48/100</td><td><strong>48%</strong></td><td>46%</td><td><span style='color:red'>+2pp</span></td><td>27</td><td>74</td><td>66/100</td><td>175.3M</td><td>5.3M</td><td>180.6M</td><td>8,572</td><td>3.8M</td><td>3.7M</td></tr>
+<tr><td>arm2</td><td>zhulong/none/agentic/low</td><td>47/100</td><td><strong>47%</strong></td><td>46%</td><td><span style='color:red'>+1pp</span></td><td>27</td><td>73</td><td>63/100</td><td>187.0M</td><td>5.4M</td><td>192.5M</td><td>7,761</td><td>4.1M</td><td>4.0M</td></tr>
+<tr><td>arm3</td><td>zhulong/none/agentic/medium</td><td>47/100</td><td><strong>47%</strong></td><td>48%</td><td><span style='color:green'>-1pp</span></td><td>24</td><td>76</td><td>60/100</td><td>190.0M</td><td>6.6M</td><td>196.5M</td><td>9,534</td><td>4.2M</td><td>4.0M</td></tr>
+</tbody></table>
+<div class="meta">Δ = run2 Pass@1 - run1 Pass@1（正值=run2更高，负值=run2更低）。tok/解题 = total_tokens / resolved 数。</div>
 
-<h2>Token 效率分析</h2>
-<table>
-<thead><tr><th>臂</th><th>harness</th><th>input/题</th><th>output/题</th><th>in:out</th>
-<th>calls/题</th><th>Pass@1</th><th>tok/解题</th></tr></thead>
-<tbody><tr><td>arm8</td><td>cline-patched</td><td>2,359,092</td><td>31,480</td><td>74.9×</td>
-<td>51.0</td><td>55%</td><td>4.0M</td></tr><tr><td>arm6</td><td>zhulong-policy</td><td>2,555,961</td><td>80,231</td><td>31.9×</td>
-<td>108.1</td><td>51%</td><td>4.0M</td></tr><tr><td>arm5</td><td>zhulong-policy</td><td>4,140,125</td><td>132,200</td><td>31.3×</td>
-<td>225.2</td><td>41%</td><td>6.5M</td></tr><tr><td>arm7</td><td>zhulong-policy</td><td>3,749,843</td><td>127,611</td><td>29.4×</td>
-<td>185.1</td><td>41%</td><td>5.6M</td></tr><tr><td>arm0</td><td>zhulong</td><td>4,284,450</td><td>143,866</td><td>29.8×</td>
-<td>205.4</td><td>39%</td><td>4.4M</td></tr><tr><td>arm4</td><td>zhulong-policy</td><td>3,682,727</td><td>128,783</td><td>28.6×</td>
-<td>152.4</td><td>39%</td><td>4.6M</td></tr><tr><td>arm1</td><td>zhulong</td><td>2,800,014</td><td>92,513</td><td>30.3×</td>
-<td>147.2</td><td>38%</td><td>4.0M</td></tr><tr><td>arm2</td><td>zhulong</td><td>3,382,080</td><td>101,676</td><td>33.3×</td>
-<td>147.5</td><td>38%</td><td>5.0M</td></tr><tr><td>arm3</td><td>zhulong</td><td>3,658,463</td><td>131,790</td><td>27.8×</td>
-<td>193.5</td><td>36%</td><td>5.3M</td></tr></tbody></table>
-
-<h2>McNemar 配对检验（arm8 vs 全部 + arm6 vs 全部）</h2>
+<h2>关键对比 McNemar 检验（run2）</h2>
 <table>
 <thead><tr><th>对比</th><th>b (A✓B✗)</th><th>c (A✗B✓)</th><th>χ²</th><th>p</th>
 <th>显著性 (α=0.05)</th></tr></thead>
-<tbody><tr><td>arm8 vs arm0 (zhulong)</td><td>21</td><td>5</td><td>8.654</td><td>0.0017</td><td>显著</td></tr><tr><td>arm8 vs arm1 (zhulong)</td><td>22</td><td>5</td><td>9.481</td><td>0.0011</td><td>显著</td></tr><tr><td>arm8 vs arm2 (zhulong)</td><td>23</td><td>6</td><td>8.828</td><td>0.0016</td><td>显著</td></tr><tr><td>arm8 vs arm3 (zhulong)</td><td>23</td><td>4</td><td>12.000</td><td>0.0003</td><td>显著</td></tr><tr><td>arm8 vs arm4 (zhulong-policy)</td><td>20</td><td>4</td><td>9.375</td><td>0.0015</td><td>显著</td></tr><tr><td>arm8 vs arm5 (zhulong-policy)</td><td>21</td><td>7</td><td>6.036</td><td>0.0082</td><td>显著</td></tr><tr><td>arm8 vs arm6 (zhulong-policy)</td><td>16</td><td>12</td><td>0.321</td><td>0.4497</td><td>不显著</td></tr><tr><td>arm8 vs arm7 (zhulong-policy)</td><td>20</td><td>6</td><td>6.500</td><td>0.0060</td><td>显著</td></tr><tr><td colspan="6" style="background:#f4f7fa;font-weight:600">arm6（第二名）vs 其余</td></tr><tr><td>arm6 vs arm0 (zhulong)</td><td>24</td><td>12</td><td>3.361</td><td>0.0455</td><td>显著</td></tr><tr><td>arm6 vs arm1 (zhulong)</td><td>18</td><td>5</td><td>6.261</td><td>0.0106</td><td>显著</td></tr><tr><td>arm6 vs arm2 (zhulong)</td><td>17</td><td>4</td><td>6.857</td><td>0.0072</td><td>显著</td></tr><tr><td>arm6 vs arm3 (zhulong)</td><td>20</td><td>5</td><td>7.840</td><td>0.0027</td><td>显著</td></tr><tr><td>arm6 vs arm4 (zhulong-policy)</td><td>17</td><td>5</td><td>5.500</td><td>0.0169</td><td>显著</td></tr><tr><td>arm6 vs arm5 (zhulong-policy)</td><td>25</td><td>15</td><td>2.025</td><td>0.1138</td><td>不显著</td></tr><tr><td>arm6 vs arm7 (zhulong-policy)</td><td>22</td><td>12</td><td>2.382</td><td>0.0863</td><td>不显著</td></tr><tr><td>arm6 vs arm8 (cline-patched)</td><td>12</td><td>16</td><td>0.321</td><td>0.4497</td><td>不显著</td></tr></tbody></table>
-<div class="obs">
-  <span class="tag-data">统计结论</span>
-  arm8 vs arm6 不显著（p=0.45），但 arm8 vs 其余 7 臂全部显著（p&lt;0.01）。<br>
-  arm6 vs arm0-4 显著，vs arm5/7 不显著，说明 policy+agentic+low 组合的优势主要体现在 agentic compaction 上。<br>
-  <strong>结论：cline-patched 与 zhulong-policy/agentic/low 是第一梯队且统计无差异</strong>，但 cline-patched 用更少的 API 调用达到更高 Pass@1。
-</div>
+<tbody><tr><td>arm0 vs arm8</td><td>1</td><td>5</td><td>0.000</td><td style='color:#666'>0.2188</td><td style='color:#666'>不显著</td></tr>
+<tr><td>arm1 vs arm8</td><td>4</td><td>5</td><td>0.000</td><td style='color:#666'>1.0000</td><td style='color:#666'>不显著</td></tr>
+<tr><td>arm2 vs arm8</td><td>3</td><td>5</td><td>0.000</td><td style='color:#666'>0.7266</td><td style='color:#666'>不显著</td></tr>
+<tr><td>arm3 vs arm8</td><td>2</td><td>9</td><td>0.000</td><td style='color:#666'>0.0654</td><td style='color:#666'>不显著</td></tr>
+<tr><td>arm4 vs arm8</td><td>3</td><td>7</td><td>0.000</td><td style='color:#666'>0.3438</td><td style='color:#666'>不显著</td></tr>
+<tr><td>arm5 vs arm8</td><td>4</td><td>4</td><td>0.000</td><td style='color:#666'>1.0000</td><td style='color:#666'>不显著</td></tr>
+<tr><td>arm6 vs arm8</td><td>4</td><td>5</td><td>0.000</td><td style='color:#666'>1.0000</td><td style='color:#666'>不显著</td></tr>
+<tr><td>arm7 vs arm8</td><td>2</td><td>5</td><td>0.000</td><td style='color:#666'>0.4531</td><td style='color:#666'>不显著</td></tr>
+<tr><td>arm0 vs arm4 (policy)</td><td>6</td><td>6</td><td>0.000</td><td style='color:#666'>1.0000</td><td style='color:#666'>不显著</td></tr>
+<tr><td>arm1 vs arm5 (policy)</td><td>4</td><td>2</td><td>0.000</td><td style='color:#666'>0.6875</td><td style='color:#666'>不显著</td></tr>
+<tr><td>arm2 vs arm6 (policy)</td><td>3</td><td>5</td><td>0.000</td><td style='color:#666'>0.7266</td><td style='color:#666'>不显著</td></tr>
+<tr><td>arm3 vs arm7 (policy)</td><td>1</td><td>4</td><td>0.000</td><td style='color:#666'>0.3750</td><td style='color:#666'>不显著</td></tr>
+<tr><td>arm0 vs arm2 (compaction)</td><td>3</td><td>4</td><td>0.000</td><td style='color:#666'>1.0000</td><td style='color:#666'>不显著</td></tr>
+<tr><td>arm1 vs arm3 (compaction)</td><td>8</td><td>2</td><td>0.000</td><td style='color:#666'>0.1094</td><td style='color:#666'>不显著</td></tr>
+<tr><td>arm4 vs arm6 (compaction)</td><td>4</td><td>6</td><td>0.000</td><td style='color:#666'>0.7539</td><td style='color:#666'>不显著</td></tr>
+<tr><td>arm5 vs arm7 (compaction)</td><td>4</td><td>2</td><td>0.000</td><td style='color:#666'>0.6875</td><td style='color:#666'>不显著</td></tr>
+<tr><td>arm0 vs arm1 (thinking)</td><td>2</td><td>4</td><td>0.000</td><td style='color:#666'>0.6875</td><td style='color:#666'>不显著</td></tr>
+<tr><td>arm2 vs arm3 (thinking)</td><td>7</td><td>3</td><td>0.000</td><td style='color:#666'>0.3438</td><td style='color:#666'>不显著</td></tr>
+<tr><td>arm4 vs arm5 (thinking)</td><td>5</td><td>6</td><td>0.000</td><td style='color:#666'>1.0000</td><td style='color:#666'>不显著</td></tr>
+<tr><td>arm6 vs arm7 (thinking)</td><td>5</td><td>3</td><td>0.000</td><td style='color:#666'>0.7266</td><td style='color:#666'>不显著</td></tr>
+</tbody></table>
+
+<h2>全配对 McNemar 检验（36 对，run2）</h2>
+<table>
+<thead><tr><th>对比</th><th>b</th><th>c</th><th>χ²</th><th>p</th>
+<th>显著性</th></tr></thead>
+<tbody><tr><td>arm0 vs arm1</td><td>2</td><td>4</td><td>0.000</td><td>0.6875</td><td>不显著</td></tr>
+<tr><td>arm0 vs arm2</td><td>3</td><td>4</td><td>0.000</td><td>1.0000</td><td>不显著</td></tr>
+<tr><td>arm0 vs arm3</td><td>6</td><td>2</td><td>0.000</td><td>0.2891</td><td>不显著</td></tr>
+<tr><td>arm0 vs arm4</td><td>6</td><td>6</td><td>0.000</td><td>1.0000</td><td>不显著</td></tr>
+<tr><td>arm0 vs arm5</td><td>3</td><td>4</td><td>0.000</td><td>1.0000</td><td>不显著</td></tr>
+<tr><td>arm0 vs arm6</td><td>3</td><td>5</td><td>0.000</td><td>0.7266</td><td>不显著</td></tr>
+<tr><td>arm0 vs arm7</td><td>2</td><td>2</td><td>0.000</td><td>1.0000</td><td>不显著</td></tr>
+<tr><td>arm0 vs arm8</td><td>1</td><td>5</td><td>0.000</td><td>0.2188</td><td>不显著</td></tr>
+<tr><td>arm1 vs arm2</td><td>5</td><td>4</td><td>0.000</td><td>1.0000</td><td>不显著</td></tr>
+<tr><td>arm1 vs arm3</td><td>8</td><td>2</td><td>0.000</td><td>0.1094</td><td>不显著</td></tr>
+<tr><td>arm1 vs arm4</td><td>6</td><td>4</td><td>0.000</td><td>0.7539</td><td>不显著</td></tr>
+<tr><td>arm1 vs arm5</td><td>4</td><td>2</td><td>0.000</td><td>0.6875</td><td>不显著</td></tr>
+<tr><td>arm1 vs arm6</td><td>4</td><td>4</td><td>0.000</td><td>1.0000</td><td>不显著</td></tr>
+<tr><td>arm1 vs arm7</td><td>3</td><td>1</td><td>0.000</td><td>0.6250</td><td>不显著</td></tr>
+<tr><td>arm1 vs arm8</td><td>4</td><td>5</td><td>0.000</td><td>1.0000</td><td>不显著</td></tr>
+<tr><td>arm2 vs arm3</td><td>7</td><td>3</td><td>0.000</td><td>0.3438</td><td>不显著</td></tr>
+<tr><td>arm2 vs arm4</td><td>5</td><td>4</td><td>0.000</td><td>1.0000</td><td>不显著</td></tr>
+<tr><td>arm2 vs arm5</td><td>4</td><td>5</td><td>0.000</td><td>1.0000</td><td>不显著</td></tr>
+<tr><td>arm2 vs arm6</td><td>3</td><td>5</td><td>0.000</td><td>0.7266</td><td>不显著</td></tr>
+<tr><td>arm2 vs arm7</td><td>4</td><td>3</td><td>0.000</td><td>1.0000</td><td>不显著</td></tr>
+<tr><td>arm2 vs arm8</td><td>3</td><td>5</td><td>0.000</td><td>0.7266</td><td>不显著</td></tr>
+<tr><td>arm3 vs arm4</td><td>5</td><td>9</td><td>0.000</td><td>0.4240</td><td>不显著</td></tr>
+<tr><td>arm3 vs arm5</td><td>3</td><td>9</td><td>0.000</td><td>0.1460</td><td>不显著</td></tr>
+<tr><td>arm3 vs arm6</td><td>1</td><td>7</td><td>0.000</td><td>0.0703</td><td>不显著</td></tr>
+<tr><td>arm3 vs arm7</td><td>1</td><td>4</td><td>0.000</td><td>0.3750</td><td>不显著</td></tr>
+<tr><td>arm3 vs arm8</td><td>2</td><td>9</td><td>0.000</td><td>0.0654</td><td>不显著</td></tr>
+<tr><td>arm4 vs arm5</td><td>5</td><td>6</td><td>0.000</td><td>1.0000</td><td>不显著</td></tr>
+<tr><td>arm4 vs arm6</td><td>4</td><td>6</td><td>0.000</td><td>0.7539</td><td>不显著</td></tr>
+<tr><td>arm4 vs arm7</td><td>6</td><td>6</td><td>0.000</td><td>1.0000</td><td>不显著</td></tr>
+<tr><td>arm4 vs arm8</td><td>3</td><td>7</td><td>0.000</td><td>0.3438</td><td>不显著</td></tr>
+<tr><td>arm5 vs arm6</td><td>5</td><td>5</td><td>0.000</td><td>1.0000</td><td>不显著</td></tr>
+<tr><td>arm5 vs arm7</td><td>4</td><td>2</td><td>0.000</td><td>0.6875</td><td>不显著</td></tr>
+<tr><td>arm5 vs arm8</td><td>4</td><td>4</td><td>0.000</td><td>1.0000</td><td>不显著</td></tr>
+<tr><td>arm6 vs arm7</td><td>5</td><td>3</td><td>0.000</td><td>0.7266</td><td>不显著</td></tr>
+<tr><td>arm6 vs arm8</td><td>4</td><td>5</td><td>0.000</td><td>1.0000</td><td>不显著</td></tr>
+<tr><td>arm7 vs arm8</td><td>2</td><td>5</td><td>0.000</td><td>0.4531</td><td>不显著</td></tr>
+</tbody></table>
 
 <h2>实验配置</h2>
 <table>
 <thead><tr><th>项目</th><th>值</th></tr></thead>
 <tbody>
 <tr><td>模型</td><td>deepseek-v4-flash</td></tr>
-<tr><td>Harness</td><td>zhulong / zhulong-policy（cline 3.0.76 fork）/ cline-patched 3.0.76</td></tr>
-<tr><td>消融变量</td><td>harness × policy（有/无）× compaction（basic/agentic）× thinking（low/medium）</td></tr>
-<tr><td>基准</td><td>SWE-bench Verified（固定子集 N=100）</td></tr>
-<tr><td>分母</td><td>100（固定清单 ablation_set_100.txt）</td></tr>
-<tr><td>金标臂</td><td>arm8（cline-patched，82 非空 patch 最多）</td></tr>
-<tr><td>清单 SHA256</td><td><code>a88158d237824dfb</code></td></tr>
-<tr><td>Predict 并发</td><td>每臂 workers=1（token 预算受限，分时段 1-7 臂）</td></tr>
-<tr><td>Eval 并发</td><td>每臂 max_workers=8 / OMP_NUM_THREADS=8</td></tr>
-<tr><td>隔离</td><td>每臂独立 WORKDIR_TAG / RUN_ID_PREFIX / PRED_SUBDIR / gw_proxy per-arm（9100-9108）</td></tr>
-<tr><td>Token 采集</td><td>双源：pred JSON usage 字段 + gw_proxy per-arm usage jsonl</td></tr>
-<tr><td>nice / OMP</td><td>nice -n 19 / OMP_NUM_THREADS=8</td></tr>
-<tr><td>infra</td><td>0（全部 failure 为能力问题）</td></tr>
+<tr><td>金标臂</td><td>arm8（cline-patched 3.0.76）</td></tr>
+<tr><td>固定清单</td><td>ablation_set_100.txt（N=100）</td></tr>
+<tr><td>清单 sha256</td><td>a88158d237824dfbd2fb780eabefe0fdc4c2a29862eb9fa38872b2a3e09c01ec</td></tr>
+<tr><td>消融维度</td><td>harness × policy × compaction × thinking</td></tr>
+<tr><td>9 臂配置</td><td>arm0-7 = zhulong(policy×compact×thinking 2³=8); arm8 = cline-patched</td></tr>
+<tr><td>分母</td><td>100（固定，9 臂同集）</td></tr>
+<tr><td>Predict 并发</td><td>每臂 workers=1</td></tr>
+<tr><td>Eval 并发</td><td>workers=8</td></tr>
+<tr><td>Token 采集</td><td>prediction JSON usage 字段（input/output/total/calls）</td></tr>
+<tr><td>Run1 对比</td><td>run1 eval 结果用于 Δ 列（run1 无 token 数据）</td></tr>
 </tbody></table>
 
 </body></html>
