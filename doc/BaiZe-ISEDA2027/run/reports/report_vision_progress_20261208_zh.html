@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vision 线进展报告 · 2026-12-08（v32 · 全实验闭合）</title>
+<title>Vision 线进展报告 · 2026-12-08（v33 · 全实验闭合 · GPU 释放）</title>
 <style>
 :root{
   --bg:#0d1117; --card:#161b22; --border:#30363d; --text:#c9d1d9;
@@ -50,7 +50,7 @@ tr:hover{background:rgba(88,166,255,0.06)}
 
 <h1>Vision 线进展报告</h1>
 <div class="subtitle">
-  生成时间：2026-12-08 21:10（v32 · P4-selective 3-run 完成 + post-analysis 闭合） ·
+  生成时间：2026-12-08 21:20（v33 · watcher+VQA server 已清理·GPU6 释放·全实验闭合） ·
   模型：Qwen3.5-2B（多模态 VLM） ·
   GPU：.17 GPU6-7 ·
   评测服务：:30001（基线 VQA）/ :30008（P4-selective eval） ·
@@ -572,7 +572,10 @@ tr:hover{background:rgba(88,166,255,0.06)}
 <!-- 12. 阻塞与下一步 -->
 <h2>12. 阻塞与下一步</h2>
 <div class="card">
-  <div class="card-title">当前状态：全实验闭合 ✅</div>
+  <div class="card-title">当前状态：全实验闭合 · GPU 已释放 ✅</div>
+  <div class="positive" style="margin-bottom:14px">
+    <strong>✅ watcher v3（PID 3564452）+ VQA server（PID 3970211）已 kill，GPU6 已释放</strong>——全实验闭合后资源清理完成。
+  </div>
   <div class="positive" style="margin-bottom:14px">
     <strong>✅ P4-selective 3-run 完成 + post-analysis 闭合</strong>：69.17% ± 0%（3-run 完全一致），McNemar vs P0 b=0/c=95/p=0.0 <strong>显著负</strong>（负结果照写）。rise_edge_count 77.78%、fall_edge_count 100%——首次突破所有前序实验的 0% 持续弱点。
   </div>
@@ -583,17 +586,15 @@ tr:hover{background:rgba(88,166,255,0.06)}
     <tr><th>阻塞项</th><th>状态</th><th>影响</th><th>预计解除</th></tr>
     <tr><td>NFS jam（间歇性）</td><td><span class="badge badge-yellow">间歇活跃</span></td><td>VQA server 加载偶发慢（207s vs 正常 30s）；watcher v3 已绕过</td><td>不确定（共享 NFS 负载波动）</td></tr>
     <tr><td>BaiZe-MLLM 训完</td><td><span class="badge badge-gray">等待</span></td><td>正式基座未就绪，当前用 Qwen3.5-2B 替身</td><td>未知（不在 vision 线控制内）</td></tr>
-    <tr><td>watcher v3（PID 3564452）</td><td><span class="badge badge-yellow">仍在轮询</span></td><td>GPU6 仍被 VQA server 占用，watcher 未退出</td><td>需手动 kill 或等 GPU 释放</td></tr>
   </table>
 
   <div class="card-title" style="margin-top:20px">下一步计划</div>
   <table>
     <tr><th>#</th><th>任务</th><th>触发条件</th><th>预计耗时</th></tr>
-    <tr><td>1</td><td>kill watcher v3 + VQA server :30008（释放 GPU6）</td><td>立即</td><td>~1min</td></tr>
-    <tr><td>2</td><td>分析 P4-selective 的 rise/fall_edge 突破机制，探索是否能与 P4-aug 的 L3 优势合并</td><td>立即</td><td>~1h</td></tr>
-    <tr><td>3</td><td>GRPO 改进：增加 harder prompts / 调整 reward shape（解决奖励稀疏 3.8% 有梯度步数问题）</td><td>立即可做</td><td>~2h 训练</td></tr>
-    <tr><td>4</td><td>论文回填 <code>6_domain_rl.tex</code> + <code>tab:domain-rl</code></td><td>所有 eval 已完成 ✅</td><td>~2h</td></tr>
-    <tr><td>5</td><td>方案 A/F 升级（HSPICE/FineSim SPICE 仿真 → 真实模拟波形 → PNG）</td><td>需 SSH 隧道 + MCP 配置前置</td><td>~半天</td></tr>
+    <tr><td>1</td><td>分析 P4-selective 的 rise/fall_edge 突破机制，探索是否能与 P4-aug 的 L3 优势合并</td><td>立即</td><td>~1h</td></tr>
+    <tr><td>2</td><td>GRPO 改进：增加 harder prompts / 调整 reward shape（解决奖励稀疏 3.8% 有梯度步数问题）</td><td>立即可做</td><td>~2h 训练</td></tr>
+    <tr><td>3</td><td>论文回填 <code>6_domain_rl.tex</code> + <code>tab:domain-rl</code></td><td>所有 eval 已完成 ✅</td><td>~2h</td></tr>
+    <tr><td>4</td><td>方案 A/F 升级（HSPICE/FineSim SPICE 仿真 → 真实模拟波形 → PNG）</td><td>需 SSH 隧道 + MCP 配置前置</td><td>~半天</td></tr>
   </table>
 
   <div class="note" style="margin-top:16px">
@@ -612,7 +613,7 @@ tr:hover{background:rgba(88,166,255,0.06)}
 </div>
 
 <div class="footer">
-  Vision 线进展报告 · 生成于 2026-12-08 21:10 · v32（P4-selective 3-run 完成 + post-analysis 闭合 · 全实验闭合） ·
+  Vision 线进展报告 · 生成于 2026-12-08 21:20 · v33（watcher+VQA server 已清理·GPU6 释放·全实验闭合） ·
   数据源：vision/waveform_vqa_bench/ + vision/vqa_tool/p5_runs/ + vision/vqa_tool/waveview_selftest/<br>
   遵守：负结果照写 · cheat_rate=0 · 跨口径不混比 · 证据三件套（口径+落盘+复现）
 </div>

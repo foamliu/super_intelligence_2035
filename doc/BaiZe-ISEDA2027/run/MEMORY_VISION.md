@@ -1,9 +1,9 @@
 WAITING: 0
 
-> 🚀 wake#3450 2026-12-08 21:20 · **watcher+VQA server 已清理·GPU6 释放·报告 v32 就绪**：
-> **HTML 报告**：`reports/report_vision_progress_20261208_zh.html`（v32·全实验闭合·622 行 42KB）。
+> 🚀 wake#3450 2026-12-08 21:27 · **报告 v33 更新（watcher+VQA 已清理·GPU6 释放同步到报告）**：
+> **HTML 报告**：`reports/report_vision_progress_20261208_zh.html`（v33·全实验闭合·622 行 42KB）。
 > **全实验汇总**：baseline 7.78%±1.92% → P0 SFT 71.94%±11.32%(+64.16pp p=9.67e-23✅) → P1 63.33%(−8.61pp p=0.902 负) → P2 63.89%(−8.56pp p=2.4e-05 负) → P3 65.83%(−6.11pp p=0.034 负) → P4-aug 70.0%(−1.94pp p=0.200 ns) → P4-selective 69.17%(−2.77pp p=0.0 显著负) → P5 55.0%(−16.94pp p=0.282 ns)。cheat_rate=0 全合规。
-> **清理**：watcher PID 3564452 + VQA server PID 3970211 已 kill，GPU6 释放。
+> **清理**：watcher PID 3564452 + VQA server PID 3970211 已 kill，GPU6 释放。报告 v33 已同步此状态。
 > **下一步**：分析 P4-aug+P4-selective 互补合并 → GRPO 改进 → 论文回填 `6_domain_rl.tex`。**WAITING: 0**。
 
 > 📦 wake#3421（2026-12-08 15:20·P5 eval r3@28/120·watcher自动推进）已降级至 `daily-memories-vision/2026-12-08.md`。
