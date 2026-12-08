@@ -1,16 +1,24 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-08 14:03:20)
+> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-08 14:17:27)
 
 ```
-PHASE:        429 污染修复 · 双 key 轮换 rerun · arm0 17/17 done · arm1 2/14 (usage tracking fixed) · arms2-8 pending · 103/121 remaining
-已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 ✅ · 9×200 run3 killed/paused · 121 429-suspect identified · rerun lists ✅ · arm0 17/17 done · gw_proxy_dual.py running (PID 3566007 port 9100) · rerun_429_dualkey.sh v2 relaunched (PID 1886101 setsid) · GW_USAGE_LOG bug fixed (was pointing to nonexistent per-arm file, now points to /tmp/gw_proxy_dual_usage.jsonl) · pollution check fixed (OR→AND) · astropy-7671 re-run with correct usage (324K tokens, 19 API calls) ✅
-当前动作:     wake881 14:00 · dual-key proxy PID 3566007 on port 9100 (project key primary + personal key fallback, both HTTP 200, 0 429s) · rerun script PID 1886101 running arm1 (12 cases pending) · usage tracking verified working ✅ · 5min sliding window: 91 req, 0 429s, 1.76M tokens ✅ NOT stuck
-下一步:       arm1 completes → arms2-8 serial → re-eval 9 arms → regen report (run2 v2) → resume 9×200 run3
+PHASE:        429 污染修复 · 双 key 轮换 rerun · arm0 17/17 done · arm1 3/14 (astropy-7336 skip + astropy-7671 + astropy-8707 done) · arms2-8 pending · 101/121 remaining
+已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 ✅ · 9×200 run3 killed/paused · 121 429-suspect identified · rerun lists ✅ · arm0 17/17 done · gw_proxy_dual.py running (PID 3566007 port 9100) · rerun_429_dualkey.sh relaunched (PID 2761223 setsid) · arm1 astropy-7671 (324K tok) + astropy-8707 (1.4M tok) done with correct usage ✅
+当前动作:     wake882 14:12 · rerun script PID 2761223 (prev PID 1886101 died) relaunched, running arm1 case 4/14 (astropy-8872) · dual-key proxy PID 3566007 HTTP 200, 0 429s, all key1 (project) · 5min sliding window: 107 API calls, 1.76M tokens ✅ NOT stuck · load 24/224 · mem 838G avail ✅
+下一步:       arm1 completes (11 remaining) → arms2-8 serial (90 remaining) → re-eval 9 arms → regen report (run2 v2) → resume 9×200 run3
 阻塞:         无 (dual-key proxy + bg script handles everything)
 ERROR_COUNT:  0
 ```
+
+## 🔴 429 污染修复 · wake882 14:12 · rerun script died (3rd time), relaunched PID 2761223
+
+- **wake882 14:12**: rerun script PID 1886101 found DEAD (3rd time dying). Previous deaths: 13:26 run (1 patch then died), 13:39 run (1 patch then died), 14:00 run (2 patches then died). Root cause: likely opencode session timeout killing the process tree despite setsid. Relaunched as PID 2761223 with `setsid bash -c 'exec bash rerun_429_dualkey.sh'`. Script correctly resumed: skipped 3 done arm1 cases (7336, 7671, 8707), now processing 11 remaining arm1 cases.
+  - arm0: 17/17 done ✅ · arm1: 3/14 done (7336 skip=1415B, 7671=2006B/324K tok, 8707=1716B/1.4M tok) · arms2-8: 0 done (pending)
+  - Dual-key proxy PID 3566007 healthy: 806 total API calls, 107 in last 5min, 1.76M tokens, 0 429s, all key1 (project) ✅
+  - CPU/mem self-check: rerun bash 0.0% CPU / 3.7MB RSS · load 24/224 · mem 838G avail · no process >8000% CPU ✅
+  - ETA: 101 remaining cases serial @ ~1-7min/case → ~2-5h → completes tonight
 
 ## 🔴 429 污染修复 · wake881 14:00 · GW_USAGE_LOG bug fixed, rerun v2 launched with correct token tracking
 
