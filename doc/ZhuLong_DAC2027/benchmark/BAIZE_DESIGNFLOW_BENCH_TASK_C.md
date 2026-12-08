@@ -269,6 +269,10 @@ metadata:    { trace_source{...}, domain, test_rationale }
   - 台账是**去重与进度的记录**，不是选题的紧箍咒：如果你从别的途径（深读、domain 关键词、其他 shard 线索）发现了一个值得做的 session，**只要先 `claim` 登记**就可以做。跳过 claim 才会让去重失真，所以登记就行。
 - 选料偏好：`match_count` 高 + **该 domain 尚无 case**（domain 覆盖优先于纯命中数）——这是偏好，不是硬性规则，遇到更好的题可以覆盖。
 
+### 3.5 Fixture 规范性门禁（2026-12-08 用户令清单 4 · C shard 主责）
+
+> C shard 是 fixture 规范性历史债的主受影响方（calibre/DRC fixture 集中在 C）。门禁规则见总任务书 §3.5；C shard 的存量台账：`designflow/nonstd_gds_inventory_20261208.tsv`（清单1·14 case GDS-only）+ `designflow/nonstd_inventory_20261208.tsv`（清单4·25 case GDS+SVRF 综合）。门禁脚本 `EDA-Flow-Bench/scripts/fixture_norm_gate.py` 由 C shard 落仓。造题/改题 check.py 提交前必跑，非标 fixture 直接 reject。
+
 ## 4. 判分质量（"有牙"，缺一不可）
 
 1. **隐藏输入 B**：A 给 SUT 看，B 放 `assets/<id>/hidden/` + `hidden_manifest.json`，**不进 SUT 沙箱**；`check()` **只跑 B**，B 与 A 在规模/取值/结构上必须不同（不是换文件名）。

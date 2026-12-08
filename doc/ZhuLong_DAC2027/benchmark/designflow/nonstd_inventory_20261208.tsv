@@ -1,0 +1,31 @@
+# C shard full non-standard fixture inventory (GDS + SVRF)
+# Generated: 2026-12-08 (r2400) · scanner: scripts/fixture_norm_gate.py --inventory
+# Source: benchmarks/EDA-Eval-DesignFlow/cases/C (831 cases)
+# This is the 清单 4 存量台账. 清单 1 GDS-only inventory: nonstd_gds_inventory_20261208.tsv (14 cases)
+# Note: comprehensive scan finds 25 cases (14 GDS-only from 清单1 + additional SVRF bare-layer + edge-GDS truncation cases)
+#
+EDA-Eval-DesignFlow-AutoCellKitMap-001	2	GDS
+EDA-Eval-DesignFlow-AutoViaYlayerPlanGen-001	4	GDS
+EDA-Eval-DesignFlow-BatchLvlGdsCmp-001	44	GDS
+EDA-Eval-DesignFlow-CalDrcDeckLint-001	5	SVRF
+EDA-Eval-DesignFlow-DrcToolDevDirCleanupAudit-001	1	GDS
+EDA-Eval-DesignFlow-DummyDeck-001	2	SVRF
+EDA-Eval-DesignFlow-DummyFillCoverageAnalyzer-001	2	SVRF
+EDA-Eval-DesignFlow-DummyScriptConcat-001	1	GDS
+EDA-Eval-DesignFlow-GDSBump2-001	3	GDS
+EDA-Eval-DesignFlow-Gds2Lef-001	2	GDS
+EDA-Eval-DesignFlow-GdsBumpSnifferPlanner-001	5	GDS
+EDA-Eval-DesignFlow-GdsDirCmpDeepDive-001	3	GDS
+EDA-Eval-DesignFlow-GdsLvlStructDiff-001	1	GDS
+EDA-Eval-DesignFlow-GdsStructMergeDedup-001	6	GDS
+EDA-Eval-DesignFlow-GdsTopcellNameCheck-001	14	GDS
+EDA-Eval-DesignFlow-GdsUnusedTripletAnalyze-001	1	GDS
+EDA-Eval-DesignFlow-ImplantFillDeckGen-001	3	SVRF
+EDA-Eval-DesignFlow-LvlBatchRunner-001	6	GDS
+EDA-Eval-DesignFlow-LvsCellRenamePredict-001	2	GDS
+EDA-Eval-DesignFlow-M6MatchM5CoverageDrc-001	3	GDS
+EDA-Eval-DesignFlow-PGSplitNTN-001	2	GDS
+EDA-Eval-DesignFlow-PowerFill-001	2	GDS
+EDA-Eval-DesignFlow-RsCalcShortDiag-001	4	GDS
+EDA-Eval-DesignFlow-SVRFDeckCatalog-001	2	SVRF
+GdsTopCellInspect-001	1	GDS

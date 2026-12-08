@@ -361,6 +361,33 @@ metadata:    { trace_source{...}, domain, test_rationale }
   - 🚫 禁止凭记忆/凭 jsonl 目测选 trace；🚫 禁止跳过 claim 直接开工（去重与进度都会失真）。
 - 选料偏好：`match_count` 高 + **该 domain 尚无 case**（domain 覆盖优先于纯命中数）。
 
+### 3.5 Fixture 规范性门禁（2026-12-08 用户令清单 4 · 造题/改题必跑）
+
+> 所有新建/重造的 case，`assets/` 里的 GDS/SVRF fixture 必须通过规范性门禁，非标 fixture 直接 reject。存量台账见 `designflow/nonstd_inventory_<date>.tsv`。
+
+**门禁脚本**：`EDA-Flow-Bench/scripts/fixture_norm_gate.py`（造题/改题 check.py 提交前必跑）。
+
+```bash
+# 单 case 检查（传 case JSON 或 assets 目录）
+python3 scripts/fixture_norm_gate.py benchmarks/EDA-Eval-DesignFlow/cases/<shard>/<cid>.json
+# 退出码 0=PASS（全标准）/ 1=FAIL（有非标 fixture）/ 2=ERROR
+
+# 全 shard 批量扫描（输出非标 case 名单 TSV）
+python3 scripts/fixture_norm_gate.py --inventory benchmarks/EDA-Eval-DesignFlow/cases/<shard>
+```
+
+**GDS fixture 规范（标准 GDSII v3.0）**：
+1. 文件 ≥6 字节且能解析为 GDSII record stream；
+2. HEADER record version == 600（0x0258）；🚫 version=5 / 1280 等非标值；
+3. 无 ENDEL record type=0x12（标准 ENDEL=0x11）；🚫 ENDEL=0x12；
+4. record stream 以 ENDLIB（0x04）终止；🚫 截断流。
+
+**SVRF deck 规范**：
+5. 每个 `LAYER <name> <num> [<datatype>]` 声明必须带 GDS number；🚫 bare `LAYER <name>` / `LAYER <name>_drawing`（calibre 与 argus -drc 均拒绝，报 ORI1_2 empty layer specification）。
+   - deck-LINT 类（deck 故意含 undefined 引用供 lint 检测）的 case：跑 DRC 无意义，保持 COMPILE/NA oracle 即可，但须在 case metadata 或 check.py docstring 写明"本 case 是 deck-LINT 类，跑 DRC 无意义"的依据，不能静默。
+
+**判据**：门禁 FAIL 的 case 不许落库；存量非标 fixture 按清单 1/2 处置（重生成标准 v3.0 或升实跑 oracle）。规范校验只增不减——只改 fixture 规范性，不降判据/不删断言/不放宽阈值。
+
 ## 4. 判分质量（"有牙"，缺一不可）
 
 1. **隐藏输入 B**：A 给 SUT 看，B 放 `assets/<id>/hidden/` + `hidden_manifest.json`，**不进 SUT 沙箱**；`check()` **只跑 B**，B 与 A 在规模/取值/结构上必须不同（不是换文件名）。
