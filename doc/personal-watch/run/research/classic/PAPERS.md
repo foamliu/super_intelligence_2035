@@ -9,7 +9,8 @@
 > ⚠️ 首轮（11:3x）`api.semanticscholar.org` 连续返回 `HTTP 429 Too Many Requests`（两次实测）⇒ **S2 未查**，不写估算值；第二轮**未再请求 S2**（仍记为「未查」）。Google Scholar 本机不可达。**不同来源被引数口径不同，禁止跨源比较**。
 >
 > **元数据核验**：标题 / 首次提交日 均取自 arXiv 官方 API（`export.arxiv.org/api/query?id_list=...`，2026-11-11 两轮实测 `HTTP 200` + `application/atom+xml; charset=utf-8`，首轮 4/4、第二轮 4/4 = 累计 8/8）。
-**本轮快照**：累计 **703** 条（**r369 · 2026-12-08 06:0x +3 → 703**（承接 r368 的 #698–#700 = 700；B 轨补「组合逻辑两级最小化 / 解析式布局 / CDCL SAT」三处 EDA 真空白，三篇均**非 arXiv**、以 OpenAlex+Crossref 双源被引 + DOI 核验）：Espresso / Logic Minimization Algorithms for VLSI Synthesis `10.1007/978-1-4613-2821-6`（**1,976** / Crossref 1,247，Kluwer/Springer 1984，UC Berkeley/Colorado；两级 SOP/PLA 最小化 `EXPAND→IRREDUNDANT→REDUCE`，组合逻辑综合/优化方法学奠基，designflow/zhulong/harness）/ GORDIAN `10.1109/43.67789`（**554** / Crossref 357，IEEE TCAD 1991，Siemens/TUM；解析式布局 = 全局二次规划 + 划分/切片，最小化平方线长且保持全局视角，designflow/zhulong/harness）/ GRASP / CDCL SAT `10.1109/12.769433`（**1,737** / Crossref 954，IEEE Trans. Computers 1999，IST/Univ. Michigan；冲突分析 + 子句学习 + 非时序回溯，现代 SAT 求解器原型，EDA 等价检查/ATPG/形式验证基础，designflow/harness/zhulong）；核验 OpenAlex 3/3 `200` + Crossref 3/3 `200` + DOI；三篇均**无 arXiv**、PDF 因付费墙/专著**未取**（Espresso 无 `abstract_inverted_index`，如实标注）；3 条标题条目级查重 0 命中；覆盖轴 = 组合逻辑最小化（designflow·zhulong·harness）/ 解析式布局（designflow·zhulong·harness）/ CDCL SAT（designflow·harness·zhulong）；本轮归属：designflow +3 · zhulong +3 · harness +3 · data +0 · pretrain +0 · vision +0 · posttrain +0 · SLM +0）
+**本轮快照**：累计 **706** 条（**r370 · 2026-12-08 09:0x +3 → 706**（承接 r369 的 #701–#703 = 703；B 轨补「FPGA 布线 / LUT 工艺映射 / DRAM 现场可靠性」三处真空白，三篇均**非 arXiv**、以 OpenAlex+Crossref 双源被引 + DOI 核验）：PathFinder `10.1145/201310.201328`（**929** / Crossref 365，FPGA 1995，U Washington；迭代协商 + history congestion 挤离过度占用、收敛全布通且近布局最优延迟，designflow/zhulong/harness）/ FlowMap `10.1109/43.273754`（**688** / Crossref 445，IEEE TCAD 1994，UCLA；LUT 映射深度最优 = 多项式可解、关键 = 最小高度 K-可行割，designflow/zhulong/harness）/ DRAM Errors in the Wild `10.1145/1555349.1555372`（**579** / Crossref 381，SIGMETRICS 2009，Toronto/Google；2.5 年数百万 DIMM-days 现场错误率、与厂商/工艺/温度相关，data/harness）；核验 OpenAlex 3/3 `200` + Crossref 3/3 `200` + DOI；三篇均**无 arXiv**、PDF 因 ACM/IEEE 付费墙**未取**（摘要据 OpenAlex `abstract_inverted_index` 重建，如实标注）；3 条标题条目级查重 0 命中；本轮归属：designflow +3 · zhulong +3 · harness +3 · data +2 · pretrain +0 · vision +0 · posttrain +0 · SLM +0）
+**本轮快照（前一）**：累计 **703** 条（**r369 · 2026-12-08 06:0x +3 → 703**（承接 r368 的 #698–#700 = 700；B 轨补「组合逻辑两级最小化 / 解析式布局 / CDCL SAT」三处 EDA 真空白，三篇均**非 arXiv**、以 OpenAlex+Crossref 双源被引 + DOI 核验）：Espresso / Logic Minimization Algorithms for VLSI Synthesis `10.1007/978-1-4613-2821-6`（**1,976** / Crossref 1,247，Kluwer/Springer 1984，UC Berkeley/Colorado；两级 SOP/PLA 最小化 `EXPAND→IRREDUNDANT→REDUCE`，组合逻辑综合/优化方法学奠基，designflow/zhulong/harness）/ GORDIAN `10.1109/43.67789`（**554** / Crossref 357，IEEE TCAD 1991，Siemens/TUM；解析式布局 = 全局二次规划 + 划分/切片，最小化平方线长且保持全局视角，designflow/zhulong/harness）/ GRASP / CDCL SAT `10.1109/12.769433`（**1,737** / Crossref 954，IEEE Trans. Computers 1999，IST/Univ. Michigan；冲突分析 + 子句学习 + 非时序回溯，现代 SAT 求解器原型，EDA 等价检查/ATPG/形式验证基础，designflow/harness/zhulong）；核验 OpenAlex 3/3 `200` + Crossref 3/3 `200` + DOI；三篇均**无 arXiv**、PDF 因付费墙/专著**未取**（Espresso 无 `abstract_inverted_index`，如实标注）；3 条标题条目级查重 0 命中；覆盖轴 = 组合逻辑最小化（designflow·zhulong·harness）/ 解析式布局（designflow·zhulong·harness）/ CDCL SAT（designflow·harness·zhulong）；本轮归属：designflow +3 · zhulong +3 · harness +3 · data +0 · pretrain +0 · vision +0 · posttrain +0 · SLM +0）
 **本轮快照（前一）**：累计 **700** 条（**r368 · 2026-12-08 03:0x +3 → 700**（承接 r367 的 #695–#697 = 697；B 轨补「存储引擎写路径组织 / 布尔函数规范表示 / 学习型索引」三处真空白，三篇均**非 arXiv**、以 OpenAlex+Crossref 双源被引 + DOI 核验）：The log-structured merge-tree（LSM-tree）`10.1007/s002360050048`（**1,671** / Crossref 1,108，Acta Informatica 1996，UMass Boston；内存组件 C0 + 分层磁盘组件 C1… 的 rolling merge，写/删频繁大文件的低成本索引，data/harness）/ Graph-Based Algorithms for Boolean Function Manipulation（ROBDD/BDD）`10.1109/TC.1986.1676819`（**9,775** / Crossref 6,120，IEEE Trans. Computers 1986，CMU；DAG + 变量序 ⇒ 规范唯一、apply/restrict 操作时间随图规模，逻辑设计验证的表示层奠基，designflow/harness/zhulong）/ The Case for Learned Index Structures `10.1145/3183713.3196909`（**1,497** / Crossref 732，SIGMOD 2018，MIT/Google；「索引即模型」+ 学习 CDF 的 RM-Index + 何时优于传统索引的理论分析，data/harness）；核验 OpenAlex 3/3 `200` + Crossref 3/3 `200` + DOI；三篇均**无 arXiv**、PDF 因付费墙**未取**（LSM 无 `abstract_inverted_index`，如实标注）；3 条标题条目级查重 0 命中；覆盖轴 = 存储写路径组织（data·harness）/ EDA 形式化表示（designflow·harness·zhulong）/ 学习型索引（data·harness，补「存储方向」空白）；本轮归属：data +2 · harness +3 · designflow +1 · zhulong +1 · pretrain +0 · vision +0 · posttrain +0 · SLM +0）
 **本轮快照**：累计 **694** 条（**r366 · 2026-12-07 21:0x +3 → 694**（承接 r365 的 #689–#691 = 691；B 轨补「开源 detailed routing 基线 / GPU 友好 detailed routing / 晶圆图缺陷分类」三处真空白，三篇均**非 arXiv**、以 **DOI** 核验）：TritonRoute `10.1109/tcad.2020.3003234`（**69**，IEEE TCAD 2020，UCSD；开源 detailed router + 内存路由库 + ISPD-2018 **DRC-clean**，designflow/zhulong/harness）/ Dr. CU `10.1109/tcad.2019.2927542`（**52**，IEEE TCAD 2019，CUHK；两级稀疏网格图 + min-area correct-by-construction 路径 + BSP 并行，DRC 违例降 **1–2 个数量级**，designflow/zhulong/harness）/ Wafer Map CNN `10.1109/tsm.2018.2795466`（**454**，IEEE TSM 2018，Intel；**22** 类 **28,600** 合成晶圆图训练、**6,600** 测试 **98.2%**、**1,191** 真实晶圆图迁移验证，vision/data/harness）；核验 OpenAlex 3/3 `200`（69/52/454，查询日 2026-12-07）+ DOI 3/3 `302`（→ IEEE Xplore）；三篇均无 arXiv、PDF 因 IEEE 付费墙**未取**（如实标注）；3 条标题/DOI 条目级查重 0 命中；覆盖轴 = detailed routing（designflow·zhulong·harness）/ GPU 布线（designflow·zhulong）/ 晶圆图缺陷分类（vision·data·harness，补「wafer/defect/semiconductor/yield 全空」空白）；本轮归属：designflow +3 · zhulong +2 · harness +3 · vision +1 · data +1 · pretrain +0 · posttrain +0 · SLM +0）
 **本轮快照（历史缺口说明）**：r358–r365 的快照明细见 `run/MEMORY_RESEARCH.md` §2 流水与 `daily-memories-research/2026-12-0{6,7}.md`（本表头未逐轮回填，累计数以条目实数为准）。
@@ -11689,3 +11690,48 @@
 | 与我们工作的关系 | **designflow（主 · SAT/CP 类题目与可执行判分）/ harness（次 · SAT/UNSAT 可离线验证）/ zhulong（次 · 形式化流程消融）**。<b>动作</b>：① SAT 题天然**可执行判分**：解可验证（赋值满足所有子句）、UNSAT 可用证明核验——非常适合 designflow 造「形式化/约束满足」类题；② CDCL 的冲突学习可作为「约束求解 agent 的推理轨迹」参照；③ 提醒：UNSAT 一侧判分须要求**可核验证书**（DRAT/LRAT）或限制题量，否则「声称 UNSAT」不可判，避免把「不可核验」当通过。 |
 | 首次收录 | **2026-12-08**（r369 · 06:0x） |
 | 核验状态 | OpenAlex **`200`**（1,737；article，IEEE Trans. Computers；1999；IST / Univ. Michigan）+ Crossref **`200`**（954；48(5):506–521）+ DOI `10.1109/12.769433`；无 arXiv；摘要自 OpenAlex `abstract_inverted_index` 重建（核心句：「GRASP is premised on the inevitability of conflicts during the search and its most distinguishing feature is the augmentation of basic backtracking search with a powerful conflict analysis」）；PDF 因 IEEE 付费墙未取，如实标注 |
+
+## 704. PathFinder: A Negotiation-Based Performance-Driven Router for FPGAs
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | PathFinder: A Negotiation-Based Performance-Driven Router for FPGAs |
+| 作者（前 3） | Larry McMurchie · Carl Ebeling（共 **2** 位；University of Washington〔OpenAlex 机构核〕） |
+| 年份 | **1995**（Proc. 1995 ACM/SIGDA Intl. Symp. on FPGAs，DOI 1995-02-15） |
+| 会议 / 期刊 | **ACM/SIGDA International Symposium on Field-Programmable Gate Arrays（FPGA）** |
+| 被引数 | **929**（OpenAlex `10.1145/201310.201328`，查询日 **2026-12-08**；Crossref 交叉核对 `is-referenced-by-count` = 365） |
+| arXiv / DOI | 无 arXiv（1995 年会议论文）｜DOI <https://doi.org/10.1145/201310.201328> |
+| 一句话贡献 | 提出 **PathFinder**：FPGA 布线中同时兼顾「可布通性」与「延迟」的经典**协商式（negotiation-based）路由**——用迭代 rip-up-and-reroute 让各信号「竞争」共享资源，配合**现状拥塞 + 历史拥塞代价**逐步把网络挤离过度占用的连线/连接点，收敛到「所有信号布通且接近该布局允许的最优延迟」的解。是 FPGA / 现代布线器（含后续 VPR 等）的算法基石。 |
+| 与我们工作的关系 | **designflow（主 · 布线类题与可执行判分）/ zhulong（次 · EDA 流程消融中布线轴）/ harness（次 · 布线收敛/合法性与延迟作判分参照）**。<b>动作</b>：① 可作「布线 agent」任务的**可复现判分基线**（布通率 + 延迟对齐）；② 其**停止规则 / 权重调度**是判分是否稳定的关键旋钮，造题须钉死；③ 与 #692 TritonRoute / #693 Dr. CU（detailed routing）互补：PathFinder 偏 FPGA 全局协商、TritonRoute/Dr. CU 偏 ASIC 详细布线。 |
+| 首次收录 | **2026-12-08**（r370 · 09:0x） |
+| 核验状态 | OpenAlex **`200`**（929；conference-paper，FPGA 1995；U Washington）+ Crossref **`200`**（365）+ DOI；无 arXiv；摘要据 OpenAlex `abstract_inverted_index` **重建**（原文核心句：「PathFinder uses an iterative algorithm that converges to a solution in which all signals are routed while achieving close to the optimal performance allowed by the placement」「forcing signals to negotiate for a resource」）；PDF 因 ACM 付费墙未取，如实标注 |
+
+## 705. FlowMap: An Optimal Technology Mapping Algorithm for Delay Optimization in Lookup-Table Based FPGA Designs
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | FlowMap: An Optimal Technology Mapping Algorithm for Delay Optimization in Lookup-Table Based FPGA Designs |
+| 作者（前 3） | Jason Cong · Yuzheng Ding（共 **2** 位；University of California, Los Angeles〔UCLA〕） |
+| 年份 | **1994**（IEEE Transactions on CAD of ICs and Systems 13(1)） |
+| 会议 / 期刊 | **IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems（IEEE TCAD）** |
+| 被引数 | **688**（OpenAlex `10.1109/43.273754`，查询日 **2026-12-08**；Crossref 交叉核对 `is-referenced-by-count` = 445） |
+| arXiv / DOI | 无 arXiv（1994 年期刊论文）｜DOI <https://doi.org/10.1109/43.273754> |
+| 一句话贡献 | 提出 **FlowMap**：证明 **LUT 型 FPGA 工艺映射的「深度最小化」可在多项式时间内最优求解**（此前只有启发式、且不知离最优多远）——关键一步是把网络里的**最小高度 K-可行割（minimum height K-feasible cut）**最优求解，再据此做延迟最优的 LUT 映射。是最优工艺映射的理论突破与经典基线。 |
+| 与我们工作的关系 | **designflow（主 · 工艺映射/逻辑综合题与可执行判分）/ zhulong（次 · 综合流程消融）/ harness（次 · 延迟最优 ground truth）**。<b>动作</b>：① 可作「LUT 映射 / 延迟优化」类题目的**延迟最优参照**（判「深度 ≤ 最优」而不仅是「能跑通」）；② 其最优性依赖「单位延迟 + 节点可自由复制」——造题须声明延迟模型与复制政策，防被测系统用不同政策钻空子；③ 与 #701 Espresso（两级 SOP 最小化）、#702 GORDIAN（布局）构成「逻辑最小化 → 工艺映射 → 布局」综合链路。 |
+| 首次收录 | **2026-12-08**（r370 · 09:0x） |
+| 核验状态 | OpenAlex **`200`**（688；article，IEEE TCAD 1994；UCLA）+ Crossref **`200`**（445）+ DOI；无 arXiv；摘要据 OpenAlex `abstract_inverted_index` **重建**（原文核心句：「the LUT-based FPGA technology mapping problem for depth minimization can be solved optimally in polynomial time」「minimum height K-feasible cut in a network」）；PDF 因 IEEE 付费墙未取，如实标注 |
+
+## 706. DRAM Errors in the Wild: A Large-Scale Field Study
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | DRAM Errors in the Wild: A Large-Scale Field Study |
+| 作者（前 3） | Bianca Schroeder · Eduardo Pinheiro · Wolf-Dietrich Weber（共 **3** 位；University of Toronto / Google〔OpenAlex 机构核〕） |
+| 年份 | **2009**（SIGMETRICS 2009） |
+| 会议 / 期刊 | **ACM SIGMETRICS International Conference on Measurement and Modeling of Computer Systems（SIGMETRICS）** |
+| 被引数 | **579**（OpenAlex `10.1145/1555349.1555372`，查询日 **2026-12-08**；Crossref 交叉核对 `is-referenced-by-count` = 381） |
+| arXiv / DOI | 无 arXiv（2009 年会议论文）｜DOI <https://doi.org/10.1145/1555349.1555372> |
+| 一句话贡献 | 首次对**大规模生产集群的 DRAM 错误做长期现场测量**：分析一大片商用服务器 **2.5 年、数百万 DIMM-days** 的内存错误数据（跨多厂商、多容量、多工艺），回答「DRAM 错误到底多常见、与哪些因素相关」等——发现现实中 DRAM 错误远比常假设的普遍、且与 DIMM 厂商/工艺、温度等相关，并给出硬/软错误与 chipkill 等分析。是「存储可靠性」的经验基线。 |
+| 与我们工作的关系 | **data（主 · 存储 / DRAM 可靠性口径，长鑫 = DRAM 方向直接相关）/ harness（次 · 存储故障注入或可靠性题的可复现基线）**。<b>动作</b>：① 为「内存错误率」提供**经验量级与归一化口径**（per DIMM-day vs per bit/access），可作存储可靠性讨论或合成故障基线的参照；② 其现场测量结论（厂商/工艺/温度相关）提示造题勿把错误率当均匀常数；③ 与 #51/#70 Ramulator、#79 DRAMsim3、#71 RowHammer 共同构成「DRAM 仿真 + 扰动 + 现场错误」存储可靠性参照组。 |
+| 首次收录 | **2026-12-08**（r370 · 09:0x） |
+| 核验状态 | OpenAlex **`200`**（579；conference-paper，SIGMETRICS 2009；Toronto / Google）+ Crossref **`200`**（381）+ DOI；无 arXiv；摘要据 OpenAlex `abstract_inverted_index` **重建**（原文核心句：「we analyze measurements of memory errors in a large fleet of commodity servers over a period of 2.5 years」「comprises many millions of DIMM days」）；PDF 因 ACM 付费墙未取，如实标注 |

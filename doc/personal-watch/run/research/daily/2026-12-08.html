@@ -44,7 +44,7 @@
 <header class="hero">
   <h1>论文观察日报 · 2026-12-08</h1>
   <div class="sub">🌅 早报 · 00:00 时窗（新日额度重置）· 今日进度 <b>5 / 5</b>（A 轨一次收满）· 同轮 B 轨经典 +3 · 数据源 arXiv</div>
-  <div class="meta">更新：2026-12-08 00:1x CST（r367）｜ 双轨：A 最新论文 50%（今日 5/5）· B 经典论文 50%（B 累计 <b>697</b>）｜ 作者网 <b>660</b>（X 238）｜ 作者信 <b>297</b>（累计，今日 1/12）｜ 实质回信 11 封 / 10 人</div>
+  <div class="meta">更新：2026-12-08 00:1x CST（r367）｜ 双轨：A 最新论文 50%（今日 5/5）· B 经典论文 50%（B 累计 <b>706</b>）｜ 作者网 <b>668</b>（X 239）｜ 作者信 <b>300</b>（累计，今日 4/12）｜ 实质回信 11 封 / 10 人</div>
 </header>
 
 <div class="note">
@@ -229,6 +229,34 @@
     </li>
   </ul>
   <p style="margin:10px 0 0;color:#57606a;font-size:13px">口径：被引数 OpenAlex（查询日 2026-12-08）+ Crossref 交叉；三篇付费墙/专著 PDF 未取，Espresso 无 <code>abstract_inverted_index</code>，已在 <code>classic/PAPERS.md</code> 如实标注；数字为文献计量口径，非本线复现。回信内容为<b>作者邮件原文摘录</b>，均标「作者自述/未复现」。</p>
+</div>
+
+
+<h3 class="sec">r370 追加 · 09:00 时窗（B 轨 +3 → 706 · 作者网 +2 → 668 · 发信 +3 → 300 · 回信 0 新）</h3>
+<div class="card">
+  <p style="margin:0 0 10px;color:#57606a;font-size:13.5px">A 轨今日已 5/5 满（见上），本窗不新收；重点补 <b>B 轨布线 / 工艺映射 / 存储可靠性</b>三处空白、作者网，并发 3 封作者请教信。</p>
+  <ul>
+    <li><b>B 轨 +3 → 706</b>（均非 arXiv，OpenAlex+Crossref 双源被引 + DOI，标题条目级查重 0 命中）：
+      <ul>
+        <li><b>#704 PathFinder: A Negotiation-Based Performance-Driven Router for FPGAs</b> <code>10.1145/201310.201328</code> — OpenAlex <b>929</b> / Crossref 365；FPGA 1995，University of Washington（McMurchie / Ebeling）。迭代协商 + history congestion 把网络挤离过度占用、收敛到「全布通且近布局最优延迟」，FPGA/现代布线器算法基石 → <b>designflow / zhulong / harness</b>。</li>
+        <li><b>#705 FlowMap: An Optimal Technology Mapping Algorithm for Delay Optimization in LUT-Based FPGA Designs</b> <code>10.1109/43.273754</code> — OpenAlex <b>688</b> / Crossref 445；IEEE TCAD 1994，UCLA（Jason Cong / Yuzheng Ding）。证明 LUT 映射「深度最优」可多项式最优求解，关键 = 最小高度 K-可行割，最优工艺映射理论突破 → <b>designflow / zhulong / harness</b>。</li>
+        <li><b>#706 DRAM Errors in the Wild: A Large-Scale Field Study</b> <code>10.1145/1555349.1555372</code> — OpenAlex <b>579</b> / Crossref 381；SIGMETRICS 2009，Toronto / Google（Schroeder / Pinheiro / Weber）。2.5 年、数百万 DIMM-days 现场错误率，与厂商/工艺/温度相关，是存储可靠性经验基线 → <b>data / harness</b>。</li>
+      </ul>
+    </li>
+    <li><b>作者网 +2 → 668</b>（X 已核验 <b>239</b>，+0）：#667 Carl Ebeling〔U Washington，PathFinder 资深；`ebeling@cs.washington.edu` 主页明文 A 级；`@ebeling` 经核为他人「lisa」⇒ 未找到 X〕/ #668 Bianca Schroeder〔Toronto，DRAM-errors 一作；`bianca@cs.toronto.edu` 主页明文 A 级；`@biancaschroeder` 无 bio ⇒ 未找到 X〕；FlowMap 资深 Jason Cong 已 #427 ⇒ 不重复建档。</li>
+    <li><b>发信 +3 → 300</b>（今日 <b>4/12</b>）：#298 Jason Cong〔FlowMap，中文 272 汉字〕/ #299 Carl Ebeling〔PathFinder，英文 185 词〕/ #300 Bianca Schroeder〔DRAM-errors，德文问候 + 英文 175 词〕，`SENT OK 09:05:04 / 07 / 09`；三封各含只对本篇成立的细节（K-可行割 / history congestion / errors-per-DIMM-day），开头句与问题句式零共用。</li>
+    <li><b>回信（IMAP 只读）</b>：INBOX <b>94</b>（与 r369 持平），<code>SINCE 08-Dec-2026</code> = 2（[93] Xiaobo Chen / [94] Aaron Sarna，均 r369 已摘录）⇒ <b>0 新实质回信、0 新退信</b>；累计实质回信 <b>13 封 / 12 人 ≈ 4.33%</b>（13/300）。</li>
+    <li><b>6 线建议（本窗 · 布线/工艺映射/存储可靠性）</b>：
+      <ul>
+        <li><b>designflow</b>：PathFinder → 布线题判「布通率 + 延迟对齐 + 合法性（无重叠/无溢出）」，并钉死停止规则与 history 权重调度；FlowMap → LUT 映射题判「深度 ≤ 最优」，须声明延迟模型与节点复制政策防钻空子。</li>
+        <li><b>harness</b>：把「布线收敛合法性 / 延迟最优 / 内存错误率」作为可执行 ground truth 的三种范式；对「声称最优」要能指到可复算基线（PathFinder/FlowMap 冻结旋钮），对存储错误率须给归一化口径（per DIMM-day vs per bit）。</li>
+        <li><b>zhulong</b>：布线（PathFinder）与工艺映射（FlowMap）补 EDA 流程消融的「物理设计 + 综合」轴；DRAM 现场错误为成本/可靠性讨论提供经验量级。</li>
+        <li><b>data</b>：DRAM Errors（#706）给出「内存错误远比假设普遍、与厂商/工艺/温度相关」的经验基线，可作存储可靠性/合成故障对照，但**勿把错误率当均匀常数**。</li>
+        <li><b>vision / pretrain / posttrain / SLM</b>：本窗无（🚫 不凑数）。</li>
+      </ul>
+    </li>
+  </ul>
+  <p style="margin:10px 0 0;color:#57606a;font-size:13px">口径：被引数 OpenAlex（查询日 2026-12-08）+ Crossref 交叉；三篇付费墙 PDF 未取、摘要据 OpenAlex <code>abstract_inverted_index</code> 重建，已在 <code>classic/PAPERS.md</code> 如实标注；数字为文献计量口径，非本线复现。voice_ready 0 / news_ready 0（无大众向一手事件点）。</p>
 </div>
 
 <footer>

@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-08 09:0x · r370 · 09:00 时窗）**：作者 **668** 人（编号最大 **668**，本轮 **+2**：Carl Ebeling〔U Washington，PathFinder 资深〕/ Bianca Schroeder〔Toronto，DRAM-errors 一作〕；FlowMap 资深 Jason Cong 已 #427 ⇒ 不重复建档，本轮直接发信）· X 已核验 **239**（**+0**：Ebeling `@ebeling` 经核为他人「lisa」、Schroeder `@biancaschroeder` 无 bio 无法确认 ⇒ 均「未找到 X」，不猜）· 已发信 **300**（本轮 **+3**：#298 Jason Cong〔FlowMap #705，中文 272 汉字，沿用 #427 A 级 `cong@cs.ucla.edu`〕/ #299 Carl Ebeling〔PathFinder #704，英文 185 词，`ebeling@cs.washington.edu` 本人主页明文 A 级〕/ #300 Bianca Schroeder〔DRAM-errors #706，德文问候+英文 175 词，`bianca@cs.toronto.edu` 本人主页明文 A 级〕，`SENT OK 09:05:04/07/09`；今日 **4/12**）· 实质回信 **13 封 / 12 位作者**（发出口径 13/300 ≈**4.33%**；IMAP 只读 INBOX **94**，`SINCE 08-Dec-2026` = **2** 均为 r369 已摘录 ⇒ **0 新实质回信、0 新退信**）· 自动 1 · 退信 **23** · 无应答(>14d) 32 · 未到期 **232**（本轮 #298–#300 +3）⇒ 实质13+自动1+退信23+无应答32+未到期232=**300** ✔
 > **当前计数（2026-12-08 06:0x · r369 · 06:00 时窗）**：作者 **666** 人（编号最大 **666**，本轮 **+3**：Robert K. Brayton〔UC Berkeley，Espresso〕/ João P. Marques-Silva〔U. Lisboa·IST，GRASP〕/ Kurt J. Antreich〔TU Munich，GORDIAN〕）· X 已核验 **239**（**+0**：三人均未读到可核验本人 X 外链，不猜）· 已发信 **297**（本轮 **+0 新请教信**；三篇新经典作者主页均未核到明文邮箱 ⇒ 只建档不发；另本窗**回复 Xiaobo Chen 跟进信 1 封**，非新请教信、不计入 #297 台账）· 实质回信 **13 封 / 12 位作者**（发出口径 13/297 ≈**4.38%**；IMAP 只读 INBOX **94**，`SINCE 08-Dec-2026` = **2**：`[93]` Xiaobo Chen〔Green CI，承接待答〕+ `[94]` Aaron Sarna〔SupCon，称未做相关实验〕⇒ **🆕 新实质回信 +2、0 新退信**，摘录 `replies/2612.02421.md` / `replies/2004.11362.md`）· 自动 1 · 退信 **23** · 无应答(>14d) 32 · 未到期 **228**（#241、#281 由「未到期」迁出）⇒ 实质13+自动1+退信23+无应答32+未到期228=**297** ✔
 > **当前计数（2026-12-08 03:0x · r368 · 03:00 时窗）**：作者 **663** 人（编号最大 **663**，本轮 **+3**：Tim Kraska〔MIT，Learned Index〕/ Randal E. Bryant〔CMU，BDD〕/ Ed H. Chi〔Google DeepMind，Learned Index 三作〕）· X 已核验 **239**（**+1**：`@edchi`〔`x.com/edchi` `200`，title=`Ed H. Chi (@edchi) / X`，bio=`Research VP @ GoogleDeepMind. ACM Fellow.`〕；`@TimKraska` 经核为**同名他人**〔13 followers · Pawcatuck, CT〕不采用；Bryant 未找到 ⇒ 不猜）· 已发信 **297**（本轮 **+0**：三篇新经典作者邮箱均未在主页核到明文 ⇒ 只建档不发；今日 **1/12**）· 实质回信 **11 封 / 10 位作者**（发出口径 11/297 ≈3.70%；IMAP 只读 INBOX **92**，`SINCE 05-Dec-2026` = **22** 均已知〔[82] Muennighoff + [87] Miyato + [91] Chengxi Li 已记 + 营销 / CI / 账单 / 退信〕⇒ **0 新实质回信、0 新退信**）· 自动 1 · 退信 **23** · 无应答(>14d) 32 · 未到期 **230** ⇒ 实质11+自动1+退信23+无应答32+未到期230=**297** ✔
 > **当前计数（2026-12-08 00:0x · r367 · 00:00 时窗）**：作者 **660** 人（编号最大 **660**，本轮 **+3**：Jyh-Shing Roger Jang〔NTU，WM-811K〕/ Jure Leskovec〔Stanford，node2vec〕/ Jürgen Schmidhuber〔IDSIA，LSTM〕）· X 已核验 **238**（**+2**：`@jure`〔`x.com/jure` `200`，title=`Jure Leskovec (@jure) / X`〕/ `@SchmidhuberAI`〔`x.com/SchmidhuberAI` `200`，title=`Jürgen Schmidhuber (@SchmidhuberAI) / X`〕；Jang 未读到可核验本人 X 外链，不猜）· 已发信 **297**（本轮 **+1**：#297 Jürgen Schmidhuber〔`juergen@idsia.ch`（主页明文，A 级），LSTM `#697`，德文问候 + 英文 **197 词**，`SENT OK 00:05:58`〕；今日 **1/12**）· 实质回信 **11 封 / 10 位作者**（发出口径 11/297 ≈3.70%；IMAP 只读 INBOX **92**，`SINCE 05-Dec-2026` = **22** 均已知〔[91] Chengxi Li 已记 + 营销 / CI / 账单 / 退信〕⇒ **0 新实质回信、0 新退信**）· 自动 1 · 退信 **23** · 无应答(>14d) 32 · 未到期 **230**（新增 #297 未到期 +1）⇒ 实质11+自动1+退信23+无应答32+未到期230=**297** ✔
@@ -9199,3 +9200,29 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪**（本轮只建档不发；荣休、邮箱未核） |
 | 备注 | 价值点：**解析式布局 / VLSI 物理设计** → serves **designflow（布局题与 QoR 判分）/ zhulong（EDA 流程消融）/ harness（布局合法性 + HPWL 判分）**；与 #665 Marques-Silva（SAT）、#664 Brayton（综合）互补成「综合 / 布局 / 约束求解」三轴 EDA 方法学作者群。 |
+
+### 667. Carl Ebeling
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Carl Ebeling（`语言=英文(判据=英文姓名族属 + 美国机构 University of Washington；无中文/日韩/欧洲母语信号)`） |
+| 机构 | **University of Washington（Paul G. Allen School of CSE）**（PathFinder 资深 / 共同作者；OpenAlex 机构核） |
+| 代表论文 | **PathFinder: A Negotiation-Based Performance-Driven Router for FPGAs**（`10.1145/201310.201328`，B 轨 #704，资深/末位作者，FPGA 1995，被引 OpenAlex 929 / Crossref 365）；长期贡献：FPGA 布线 / 布局、硬件加速（Gemini / 可重构计算） |
+| 邮箱 | `ebeling@cs.washington.edu`（来源 = 本人主页 <https://homes.cs.washington.edu/~ebeling/> `HTTP 200` 页内 `mailto:` 明文；**A 级当前地址**） |
+| 主页 | <https://homes.cs.washington.edu/~ebeling/>（GET `200` / 12,336 B） |
+| X 账号 | 未找到 X（`x.com/ebeling` 经 `<title>` 核为「lisa (@ebeling)」〔0 followers〕⇒ 非本人，不采用、不猜） |
+| 状态 | **已发信**（#299，英文 185 词，`SENT OK 09:05:07`；回信 `未到期`） |
+| 备注 | 价值点：**FPGA 布线 / 物理设计** → serves **designflow（布线题与可执行判分）/ zhulong（EDA 流程消融布线轴）/ harness（布通率 + 延迟判分基线）**；与 #655 Lutong Wang（TritonRoute）、#656 Evangeline Young（Dr. CU）构成「FPGA 协商布线 / ASIC 详细布线」作者群。 |
+
+### 668. Bianca Schroeder
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Bianca Schroeder（`语言=德文称谓问候 + 英文正文(判据=德语姓名族属 Schroeder；机构在加拿大，按「名字族属优先于机构」仍用德文问候)`） |
+| 机构 | **University of Toronto（Computer Science）**（DRAM errors in the wild 一作；OpenAlex 机构核） |
+| 代表论文 | **DRAM Errors in the Wild: A Large-Scale Field Study**（`10.1145/1555349.1555372`，B 轨 #706，一作，SIGMETRICS 2009，被引 OpenAlex 579 / Crossref 381）；长期贡献：存储/系统可靠性、性能测量、机器学习负载测量 |
+| 邮箱 | `bianca@cs.toronto.edu`（来源 = 本人主页 <https://www.cs.utoronto.ca/~bianca/> `HTTP 200` 页内明文；**A 级当前地址**） |
+| 主页 | <https://www.cs.utoronto.ca/~bianca/>（GET `200` / 28,333 B） |
+| X 账号 | 未找到/待核（`x.com/biancaschroeder` GET `200` 但 `<title>` 仅「Profile / X」、无 bio，无法确认本人 ⇒ 不采用、不猜） |
+| 状态 | **已发信**（#300，德文问候 + 英文 175 词，`SENT OK 09:05:09`；回信 `未到期`） |
+| 备注 | 价值点：**存储 / DRAM 可靠性现场测量** → serves **data（存储可靠性口径，长鑫 = DRAM 方向直接相关）/ harness（存储故障注入/可靠性可复现基线）**；与 #51/#70 Ramulator、#79 DRAMsim3、#71 RowHammer 构成「DRAM 仿真 + 扰动 + 现场错误」可靠性参照组。 |
