@@ -44,7 +44,7 @@ code{background:#334155;padding:1px 5px;border-radius:3px;font-size:.85em}
 <h2>一句话状态</h2>
 <div class="callout callout-green">
 大模型 survey 收尾：Qwen4-35B-A3B 评分完成 = <strong>44.30%</strong>（70/158，1-run survey）。
-两批 GLM-5.2 云端 API eval <strong>进行中</strong>（batch 165209/165210，~133/158 · ~132/158，预计 ~20min 完成）。
+两批 GLM-5.2 云端 API eval <strong>进行中</strong>（batch 165209/165210，~140/158 · ~136/158，预计 ~15min 完成）。
 <strong>重要发现</strong>：这两批原标记为"Qwen3.8-27B / Mistral-24B rerun2"，但 providers.json 实测均为 GLM-5.2 云端 API（CLINE_DATA_DIR 隔离未生效），实际为 GLM-5.2 survey 数据。Qwen3.8/Mistral 正式 rerun 仍需重做。主线 SFT/RL 阻塞于 pretrain ckpt（ETA ≈ 2027-01-02）。
 </div>
 
@@ -133,15 +133,15 @@ Qwen3.8-27B 和 Mistral-24B 的正式 rerun（MCP 修复后）<strong>仍需重�
 
 <div class="grid">
 <div class="stat"><div class="v green">44.30%</div><div class="l">Qwen4-35B-A3B 评分完成（70/158）</div></div>
-<div class="stat"><div class="v blue">133/158</div><div class="l">GLM-5.2 云端（batch 165210）</div></div>
-<div class="stat"><div class="v blue">132/158</div><div class="l">GLM-5.2 云端（batch 165209）</div></div>
+<div class="stat"><div class="v blue">136/158</div><div class="l">GLM-5.2 云端（batch 165210）</div></div>
+<div class="stat"><div class="v blue">140/158</div><div class="l">GLM-5.2 云端（batch 165209）</div></div>
 </div>
 
 <table>
 <tr><th>eval</th><th>batch</th><th>模型/API</th><th>进度</th><th>success</th><th>fail</th><th>timeout</th><th>Pass@1</th><th>状态</th></tr>
 <tr><td>Qwen4-35B-A3B</td><td>074938</td><td>vLLM :8098 GPU4</td><td>158/158</td><td>81</td><td>58</td><td>19</td><td class="green">44.30%</td><td><span class="tag tag-done">DONE · 70/158 correct</span></td></tr>
-<tr><td>GLM-5.2 云端 #1</td><td>165210</td><td>agi-gateway glm-5.2</td><td>133/158</td><td>125</td><td>0</td><td>0</td><td>—</td><td><span class="tag tag-run">IN PROGRESS · PID 3770516</span></td></tr>
-<tr><td>GLM-5.2 云端 #2</td><td>165209</td><td>agi-gateway glm-5.2</td><td>132/158</td><td>124</td><td>0</td><td>0</td><td>—</td><td><span class="tag tag-run">IN PROGRESS · PID 3770455</span></td></tr>
+<tr><td>GLM-5.2 云端 #1</td><td>165210</td><td>agi-gateway glm-5.2</td><td>136/158</td><td>136</td><td>0</td><td>0</td><td>—</td><td><span class="tag tag-run">IN PROGRESS · PID 3770516</span></td></tr>
+<tr><td>GLM-5.2 云端 #2</td><td>165209</td><td>agi-gateway glm-5.2</td><td>140/158</td><td>140</td><td>0</td><td>0</td><td>—</td><td><span class="tag tag-run">IN PROGRESS · PID 3770455</span></td></tr>
 <tr><td>GLM-4-9B</td><td>113123</td><td>vLLM :8096 GPU5</td><td>158/158</td><td>0</td><td>0</td><td>0</td><td class="red">0%</td><td><span class="tag tag-infra">DONE · INFRA (parser mismatch)</span></td></tr>
 <tr><td>Qwen3.8-27B rerun</td><td>—</td><td>SGLang :8099 GPU0-3</td><td>0/158</td><td>—</td><td>—</td><td>—</td><td>—</td><td><span class="tag tag-warn">未启动（需修 CLINE_DATA_DIR 后重启）</span></td></tr>
 <tr><td>Mistral-24B rerun</td><td>—</td><td>vLLM :8095 GPU7</td><td>0/158</td><td>—</td><td>—</td><td>—</td><td>—</td><td><span class="tag tag-warn">未启动（需修 CLINE_DATA_DIR 后重启）</span></td></tr>
@@ -149,7 +149,7 @@ Qwen3.8-27B 和 Mistral-24B 的正式 rerun（MCP 修复后）<strong>仍需重�
 
 <div class="callout callout-blue">
 <strong>GLM-5.2 云端 eval</strong>：两批并行（batch 165209/165210，PID 3770455 / 3770516），16:52 启动，
-当前进度 133/158 + 132/158（125+124 success，0 failure，0 timeout）。预计 ~20min 后完成 → 自动评分落盘。
+当前进度 140/158 + 136/158（0 failure，0 timeout）。预计 ~15min 后完成 → 自动评分落盘。
 虽然模型身份与预期不符，但 GLM-5.2 云端 API 是一个有价值的额外 survey 数据点。
 </div>
 
