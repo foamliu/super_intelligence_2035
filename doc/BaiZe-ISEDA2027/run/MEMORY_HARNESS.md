@@ -1,25 +1,24 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-09 02:09:29)
 ```
-PHASE:        empty-patch rerun EVAL phase running (9 arms serial, arm0 in progress)
-已完成:       9×100 run1+run2 · eval ✅ · 报告 v2 ✅ · 121 429-rerun ✅ · 170 empty-patch rerun PREDICT ✅ (99 fixed, 71 infra-empty) · CRITICAL FIX: merge_predictions globs ALL case files · 70 missing files recovered · all 9 arms 100/100 case files
-当前动作:     wake950 02:08 · predict killed (token exhausted: project 93.5%, personal 127.6%) · rerun script auto-flowed to EVAL phase · arm0 eval running (workers=8) · script will eval 9 arms serial → gen v3 report → done
-下一步:       wait eval 9 arms complete → script auto gen v3 report (dedup by arm+instance_id, mtime, self-check) → verify DEDUPE_PASS → commit+push → remaining 71 infra cases can be rerun next 5h window if token recovers
-阻塞:         无 (eval 不需要 API key, 纯本地容器跑测试)
+PHASE:        empty-patch rerun EVAL phase running (9 arms serial, arm2 in progress, arm0+1 done)
+已完成:       9×100 run1+run2 · eval ✅ · 报告 v2 ✅ · 121 429-rerun ✅ · 170 empty-patch rerun PREDICT ✅ (99 fixed, 71 infra-empty) · arm0 eval ✅ (58/100) · arm1 eval ✅ (54/100)
+当前动作:     wake950 02:19 · eval arm2 running (Docker containers active) · script auto-flowing: eval 9 arms serial → gen v3 report → done · arm0=58/100 (was 39%) · arm1=54/100 (was 38%)
+下一步:       wait eval arm2-8 complete → script auto gen v3 report (dedup+self-check) → verify DEDUPE_PASS → commit+push → remaining 71 infra cases can be rerun next 5h window
+阻塞:         无 (eval 不需要 API key)
 ERROR_COUNT:  0
 ```
 
-## 🔵 wake950 02:08 · predict killed (token exhausted) · eval phase running · script auto-flowing
+## 🔵 wake950 02:19 · eval arm2 running · arm0=58/100 arm1=54/100 · script auto-flowing
 
 - **wake950 02:08**: Token budget exhausted → killed all 6 remaining predict arms (0-3,5,7). Project key 467.5M/500M (93.5%), personal key 127.6M/100M (127.6%) in last 5h window. Both past 80% guard.
   - **Rerun predict results**: 99/170 cases fixed (got patches), 71 still empty (all infra, 0 tokens = 429 blocked all API calls).
     - arm0: 5/20 fixed · arm1: 10/26 · arm2: 10/27 · arm3: 14/24 · arm4: 13/15 · arm5: 11/18 · arm6: 8/9 · arm7: 16/19 · arm8: 12/12 ✅
-  - **Eval phase started**: script auto-flowed to re-eval 9 arms serial (workers=8). arm0 eval running. Eval doesn't need API key (local container tests).
-  - **Script will auto-gen v3 report** after all 9 arms eval complete: `gen_report_9way_ablation_run2_v3.py` → `reports/report_harness_9way_ablation_run2_v3_zh.html` (dedup by arm+instance_id, mtime-based, self-check row).
-  - **Remaining 71 infra cases**: can be rerun in next 5h window if token budget recovers. Not blocking current eval+report.
-  - **gw_proxy_dual** (PID 3566007) still running on port 9100. Will be needed for any future rerun.
+  - **Eval progress** (02:19): arm0=58/100 ✅ (was 39%, +19pp) · arm1=54/100 ✅ (was 38%, +16pp) · arm2 running · arms 3-8 pending.
+    - Significant improvement after rerun: 429-affected cases now have patches and many pass tests.
+  - **Script auto-flow**: eval 9 arms serial → gen v3 report (`gen_report_9way_ablation_run2_v3.py`) → done. Script PID 2946938 still running.
+  - **Remaining 71 infra cases**: can be rerun in next 5h window if token budget recovers.
 
 > 📦 wake926~948 心跳 (23:02~01:42, empty-patch rerun 170 cases parallel, 70/170 reached) → ARCHIVE_OPERATOR_HARNESS.md「归档 2026-12-09 wake926~948」节
 > 📦 wake898~925 心跳 (16:37~23:02, 429 rerun 121 cases 全过程, serial arm0→arm7, v3 report delivered) → ARCHIVE_OPERATOR_HARNESS.md「归档 2026-12-08 wake898~925」节
