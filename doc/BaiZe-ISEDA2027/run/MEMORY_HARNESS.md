@@ -5,11 +5,17 @@ WAITING: 0
 ```
 PHASE:        429 污染修复 · rerun 121 cases (personal key gw_proxy:9100 → agi-gateway/token)
 已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 ✅ · 9×200 run3 killed/paused · 121 429-suspect identified · project key 429 storm → switched to personal key · report gen script updated with "run2 v2" annotation
-当前动作:     wake871 11:53 · rerun PID 3793970 (ppid=1, etimes=1291s≈22min) healthy · arm0 predict 7/17 done (all non-empty patches 1.2-4.9KB, 0.5-1.7M tok each, last=django-11239 11:46) · case 8/17 (django-11276) in progress (cline PID 708844, 464s elapsed) · gw_proxy:9100 PID 3695586 personal key upstream http://agi-gateway.cxmt.com/token ✅ · 50 CHAT reqs in last 100 log lines, 36 HTTP 200, 0 429s, last API call 11:53:23 · 9×200 run3 no processes ✅ · load 28/224 · mem 1147G/2015G avail 806G · harness top CPU=opencode 13.9% cline 4.7% gw_proxy 0.3% ✅ · stale gw_proxy PID 3419857 (ppid≠1) harmless 0% CPU · progress: 7/121
-下一步:       等 rerun 121 cases 完成 → re-eval 9 arms → regenerate report (run2 v2) → resume 9×200 run3 · 18:30 可切双 key 加速
-阻塞:         无 (personal key 可用，rerun in background)
+当前动作:     wake872 12:00 · rerun PID 3793970 (ppid=1, etimes=1626s≈27min) healthy · arm0 predict 7/17 done (all non-empty patches 1.2-4.9KB, 0.5-1.7M tok each, last=django-11239 11:46) · case 8/17 (django-11276) in progress · gw_proxy:9100 PID 3695586 personal key upstream http://agi-gateway.cxmt.com/token ✅ · 22 successful reqs in last 5min, 0 429s, last API call 12:00:37 ✅ · project key STILL 429 (tested 12:00, HTTP 429) · personal key budget: 20.9M/100M used in 27min, rate 45.7M/h, remaining 79.1M, exhausts ~13:40 (~26 more cases) · 9×200 run3 no processes ✅ · load ~28/224 · progress: 7/121
+下一步:       rerun continues in background · if personal key budget exhausts ~13:40 → pause until 16:33 window reset or 18:30 dual-key · after 121 cases done → re-eval 9 arms → regenerate report (run2 v2) → resume 9×200 run3
+阻塞:         无 (personal key 可用，rerun in background；token budget ~26 cases left before 13:40 exhaustion)
 ERROR_COUNT:  0
 ```
+
+## 🔴 429 污染修复 · wake872 12:00 · rerun healthy, arm0 7/17 done, project key STILL 429, personal key budget tracking
+
+- **wake872 12:00**: rerun PID 3793970 (ppid=1, etimes=1626s≈27min) healthy · arm0 predict 7/17 done (same 7 non-empty patches as wake871) · case 8/17 (django-11276) in progress · gw_proxy:9100 PID 3695586 personal key ✅ · 5min sliding window: 22 successful reqs, 0 429s, last API call 12:00:37 ✅ NOT stuck · **project key test 12:00 = HTTP 429** (still 429 during business hours, personal key is correct choice) · personal key budget: 20.9M/100M used in 27min @ 45.7M/h, remaining 79.1M, exhausts ~13:40 (~26 more cases at 5.96M tok/case) · 9×200 run3 no processes ✅ · progress: 7/121
+- **ETA**: 114 remaining × ~3.9min/case (7 cases in 27min) ≈ 7.4h serial · personal key budget allows ~26 more cases before ~13:40 exhaustion · after exhaustion: wait until 16:33 (5h window reset) or 18:30 (dual-key) · evening dual-key (162 cases/5h) finishes remaining ~88 cases in <1h
+- **Token budget plan**: phase1 (now-13:40) ~26 cases → phase2 (16:33-18:30 personal key) ~10 cases → phase3 (18:30+ dual key) remaining ~78 cases done in <30min · **rerun should complete tonight**
 
 ## 🔴 429 污染修复 · wake871 11:53 · rerun healthy, arm0 7/17 done, case 8/17 in progress, 0 429s
 
