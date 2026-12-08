@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vision 线进展报告 · 2026-12-08（v33 · 全实验闭合 · GPU 释放）</title>
+<title>Vision 线进展报告 · 2026-12-08（v35 · P6 合并训练进行中 · Oracle 分析完成）</title>
 <style>
 :root{
   --bg:#0d1117; --card:#161b22; --border:#30363d; --text:#c9d1d9;
@@ -50,7 +50,7 @@ tr:hover{background:rgba(88,166,255,0.06)}
 
 <h1>Vision 线进展报告</h1>
 <div class="subtitle">
-  生成时间：2026-12-08 21:20（v33 · watcher+VQA server 已清理·GPU6 释放·全实验闭合） ·
+  生成时间：2026-12-08 22:35（v35 · P6 合并训练进行中 · P4-aug+sel 互补性 Oracle 分析完成） ·
   模型：Qwen3.5-2B（多模态 VLM） ·
   GPU：.17 GPU6-7 ·
   评测服务：:30001（基线 VQA）/ :30008（P4-selective eval） ·
@@ -608,7 +608,7 @@ tr:hover{background:rgba(88,166,255,0.06)}
     7. <strong>P4-selective 最终结论</strong>：69.17% ± 0%，Δ=−2.77pp vs P0，p=0.0 <strong>显著负</strong>——但 rise_edge_count 0%→77.78%、fall_edge_count 0%→100%、L1 84.62% 均为重大局部突破。<br>
     8. <strong>P4-aug 与 P4-selective 互补</strong>：P4-aug 强在 L3（80.0%）/ duty_cycle（62.5%）/ high_time_fraction（37.5%）；P4-selective 强在 L1（84.62%）/ rise_edge（77.78%）/ fall_edge（100%）——探索合并两者优势是下阶段重点。<br>
     9. 所有主结果 <span class="cheat-badge">cheat_rate = 0</span>，反作弊合规。<br>
-    10. <strong>下阶段方向</strong>：① 合并 P4-aug + P4-selective 优势（混合 tool ON/OFF 策略 + 增强数据）；② GRPO 改进（harder prompts / reward reshaping）；③ 方案 A/F 升级（HSPICE/FineSim 真实 SPICE 仿真波形）；④ 论文回填。
+    10. <strong>下阶段方向</strong>：① <strong>P6 合并训练进行中</strong>（aug+sel 数据融合，验证单一模型能否逼近 Oracle 87.50%）；② GRPO 改进（harder prompts / reward reshaping）；③ 方案 A/F 升级（HSPICE/FineSim 真实 SPICE 仿真波形）；④ 论文回填。
   </div>
 </div>
 
@@ -667,8 +667,75 @@ tr:hover{background:rgba(88,166,255,0.06)}
   </div>
 </div>
 
+<!-- 13. P6 合并训练（进行中） -->
+<h2>13. P6 合并训练：P4-aug + P4-selective 数据融合（进行中 · 2026-12-08 22:35）</h2>
+<div class="card">
+  <div class="card-title">P6 Merged SFT — 合并两种策略的训练数据，训练单一模型逼近 Oracle 上界</div>
+
+  <div class="metric-row">
+    <div class="metric"><div class="label">训练数据量</div><div class="value accent">3,000</div></div>
+    <div class="metric"><div class="label">tool 模式</div><div class="value cyan">1,500</div></div>
+    <div class="metric"><div class="label">VQA 模式</div><div class="value purple">1,500</div></div>
+    <div class="metric"><div class="label">seeds</div><div class="value">2000-2004</div></div>
+    <div class="metric"><div class="label">Oracle 目标</div><div class="value green">87.50%</div></div>
+  </div>
+
+  <h3>设计动机</h3>
+  <p>第 12 节 Oracle 分析显示 P4-aug 与 P4-selective 存在显著技能级互补性（Oracle = 87.50% vs 最佳单模型 71.94%）。P6 的核心思路：<strong>将两种策略的训练数据合并</strong>（aug 的增强渲染 VQA 数据 + sel 的 tool-ON 技能数据），训练<strong>单一模型</strong>，验证能否在不依赖集成路由的情况下逼近 Oracle 上界。</p>
+
+  <h3>训练数据构成</h3>
+  <table>
+    <tr><th>模式</th><th>条数</th><th>来源</th><th>覆盖技能</th></tr>
+    <tr><td><span class="badge badge-purple">VQA</span></td><td>1,500</td><td>P4-aug 增强渲染（5 seeds × 多技能）</td><td>amplitude_read/pp、duty_cycle、high_time_fraction、delay_measure、counter_final_value</td></tr>
+    <tr><td><span class="badge badge-cyan">tool</span></td><td>1,500</td><td>P4-selective tool-ON 技能（5 seeds × 多技能）</td><td>rise/fall_edge_count、cycle_count、protocol_ack、duty_cycle</td></tr>
+  </table>
+
+  <h3>技能分布（全 18 技能覆盖）</h3>
+  <div style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0">
+    <span class="badge badge-gray">cycle_count: 329</span>
+    <span class="badge badge-gray">fall_edge_count: 211</span>
+    <span class="badge badge-gray">duty_cycle: 211</span>
+    <span class="badge badge-gray">high_time_fraction: 211</span>
+    <span class="badge badge-gray">rise_edge_count: 192</span>
+    <span class="badge badge-gray">amplitude_read: 159</span>
+    <span class="badge badge-gray">amplitude_pp: 158</span>
+    <span class="badge badge-gray">delay_measure: 155</span>
+    <span class="badge badge-gray">counter_hex: 142</span>
+    <span class="badge badge-gray">setup_violation: 137</span>
+    <span class="badge badge-gray">period_read: 135</span>
+    <span class="badge badge-gray">glitch_detect: 132</span>
+    <span class="badge badge-gray">counter_final_value: 166</span>
+    <span class="badge badge-gray">freq_compare: 166</span>
+    <span class="badge badge-gray">period_compare: 167</span>
+    <span class="badge badge-gray">freq_ratio: 168</span>
+    <span class="badge badge-gray">glitch_position: 64</span>
+    <span class="badge badge-gray">protocol_ack: 97</span>
+  </div>
+
+  <h3>当前状态</h3>
+  <div class="note">
+    <strong>SFT 训练进行中</strong>（PID 178031，GPU7，2026-12-08 22:15 启动）<br>
+    基座 adapter：P4-aug adapter（继续训练）<br>
+    训练数据：<code>p6_merged_train_data/sft_merged.jsonl</code>（2.4 MB，3,000 条）<br>
+    泄漏检查：train seeds = 2000-2004，eval seed = 42 → <span class="cheat-badge">cheat_rate = 0 by construction</span><br>
+    watcher：<code>p6_watcher.sh</code>（PID 活跃，每 120s 轮询，SFT 完成后自动跑 3-run eval + post-analysis）<br>
+    预期产出：<code>sft_p6_merged_3run_summary.json</code> + <code>p6_vs_p0_comparison.json</code>（McNemar vs P0）
+  </div>
+
+  <h3>预注册判据</h3>
+  <table>
+    <tr><th>臂</th><th>方法</th><th>预期</th><th>判据</th></tr>
+    <tr><td>P0（基线）</td><td>合成 SFT 5K + LoRA r=32</td><td>71.94% ± 11.32%</td><td>—</td></tr>
+    <tr><td>P6（实验）</td><td>合并 aug+sel 数据 3K + LoRA r=32（基于 P4-aug adapter 继续训练）</td><td>≥ 75%（逼近 Oracle 87.50%）</td><td>McNemar p < 0.05 vs P0</td></tr>
+  </table>
+
+  <div class="warn" style="margin-top:12px">
+    <strong>风险</strong>：合并数据可能导致<strong>灾难性遗忘</strong>（tool 模式数据覆盖 VQA 模式学到的视觉能力，或反之）；也可能两种模式互相干扰导致整体下降。如果 P6 < P0，则说明单一模型无法同时兼顾两种策略，需转向<strong>集成路由</strong>方案。
+  </div>
+</div>
+
 <div class="footer">
-  Vision 线进展报告 · 生成于 2026-12-08 21:20 · v34（新增 §12 P4-aug+sel 互补性 Oracle 分析） ·
+  Vision 线进展报告 · 生成于 2026-12-08 22:35 · v35（P6 合并训练进行中 · P4-aug+sel 互补性 Oracle 分析完成） ·
   数据源：vision/waveform_vqa_bench/ + vision/vqa_tool/p5_runs/ + vision/vqa_tool/waveview_selftest/<br>
   遵守：负结果照写 · cheat_rate=0 · 跨口径不混比 · 证据三件套（口径+落盘+复现）
 </div>

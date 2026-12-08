@@ -1,10 +1,19 @@
 WAITING: 0
 
+> 🚀 wake#3463 2026-12-08 22:35 · **报告 v35 更新·P6 合并训练进行中**：
+> 报告 `reports/report_vision_progress_20261208_zh.html` 更新至 v35（新增 §13 P6 合并训练节）。
+> **P6**：SFT 训练中（PID 178031·GPU7·22:15 启动），数据=3000 条（1500 tool + 1500 VQA，5 seeds），基于 P4-aug adapter 继续训练，watcher 自动跑 eval。
+> **预注册**：P6 目标 ≥75%（逼近 Oracle 87.50%），McNemar p<0.05 vs P0。
+> 用户令「把进展、卡点和计划写成中文 HTML 报告」已交付（v35）。**WAITING: 0**。
+
 > 🚀 wake#3460 2026-12-08 22:00 · **P4-aug+P4-sel 互补性 Oracle 分析完成·报告 v34·GPU6 空闲·全实验闭合**：
 > **新分析**：P4-aug 与 P4-selective 逐题互补性 Oracle 分析——Oracle=87.50%（3-run avg）vs P0=71.94%（+15.56pp）vs aug=70% vs sel=69.17%。aug 独有救援=amplitude_read/pp/delay_measure/high_time_fraction；sel 独有救援=rise/fall_edge_count/cycle_count/protocol_ack。技能级互补显著。
 > **落盘**：`vision/waveform_vqa_bench/p4_aug_sel_complementarity_oracle.json` + 报告 §12（v34）。
 > **验证**：GPU6=0MiB ✅ · cheat_rate=0 ✅ · 3-run 一致性确认。
 > **下一步**：① 合并 SFT 数据（aug 增强 + sel tool-ON 技能）→ 训练单一模型验证能否逼近 Oracle；② GRPO 改进；③ 论文回填 `6_domain_rl.tex`。**WAITING: 0**。
+
+> 🚀 wake#3461 2026-12-08 22:01 · **中文 HTML 进展报告 v34 版本号/时间戳修正**：
+> 报告 `reports/report_vision_progress_20261208_zh.html` 已存在且内容完整（678 行，13 节，含 Oracle 分析），修正 title v33→v34 + 时间戳 21:20→22:00。用户令「把进展、卡点和计划写成中文 HTML 报告」已交付。**WAITING: 0**。
 
 > 📦 wake#3454（2026-12-08 21:47·报告 v33 复验）已降级至 `daily-memories-vision/2026-12-08.md`。
 
@@ -49,3 +58,4 @@ WAITING: 0
 | 下一步 | 合并 SFT 数据训练单一模型验证 Oracle → GRPO 改进 → 论文回填 6_domain_rl.tex |
 | 阻塞 | 无（GPU6 已释放，所有实验闭合） |
 | 更新 | **2026-12-08 (wake#3460)**：P4-aug+sel 互补 Oracle=87.50%·报告 v34·全实验闭合。 |
+> 🚀 wake#3462 2026-12-08 22:31 · **心跳·报告已交付确认**：`reports/report_vision_progress_20261208_zh.html` v34 完整（678行/13节/含Oracle分析）。用户令「把进展、卡点和计划写成中文 HTML 报告」已交付。全实验闭合·GPU6已释放。**WAITING: 0**。
