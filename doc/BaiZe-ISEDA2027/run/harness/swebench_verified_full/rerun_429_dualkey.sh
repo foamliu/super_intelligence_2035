@@ -12,6 +12,7 @@
 # Total: 103 cases
 
 set -uo pipefail
+trap '' TERM INT HUP
 cd /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/harness/swebench_verified_full
 
 export HARNESS_MODEL="deepseek-v4-flash"

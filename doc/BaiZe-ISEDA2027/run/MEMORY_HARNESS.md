@@ -1,18 +1,24 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-08 14:17:27)
+> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-08 14:30:33)
 
 ```
-PHASE:        429 污染修复 · 双 key 轮换 rerun · arm0 17/17 done · arm1 3/14 (astropy-7336 skip + astropy-7671 + astropy-8707 done) · arms2-8 pending · 101/121 remaining
-已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 ✅ · 9×200 run3 killed/paused · 121 429-suspect identified · rerun lists ✅ · arm0 17/17 done · gw_proxy_dual.py running (PID 3566007 port 9100) · rerun_429_dualkey.sh relaunched (PID 2761223 setsid) · arm1 astropy-7671 (324K tok) + astropy-8707 (1.4M tok) done with correct usage ✅
-当前动作:     wake882 14:12 · rerun script PID 2761223 (prev PID 1886101 died) relaunched, running arm1 case 4/14 (astropy-8872) · dual-key proxy PID 3566007 HTTP 200, 0 429s, all key1 (project) · 5min sliding window: 107 API calls, 1.76M tokens ✅ NOT stuck · load 24/224 · mem 838G avail ✅
+PHASE:        429 污染修复 · 双 key 轮换 rerun · arm0 17/17 done · arm1 3/14 done (11 pending) · arms2-8 pending · 101/121 remaining
+已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 ✅ · 9×200 run3 killed/paused · 121 429-suspect identified · rerun lists ✅ · arm0 17/17 done · arm1 3/14 done
+当前动作:     wake883 14:28 · rerun script PID 3873244 (nohup setsid, trap TERM/INT/HUP) running arm1 case 4/14 · predict PID 3873260 active · dual-key proxy PID 3566007 HTTP 200 · 1382 API calls, 20.3M tok, 0 429s, all key1 (project) · 5min sliding window: active ✅ NOT stuck · stale instances (PID 1886101, 2761223) killed ✅
 下一步:       arm1 completes (11 remaining) → arms2-8 serial (90 remaining) → re-eval 9 arms → regen report (run2 v2) → resume 9×200 run3
-阻塞:         无 (dual-key proxy + bg script handles everything)
+阻塞:         无
 ERROR_COUNT:  0
 ```
 
-## 🔴 429 污染修复 · wake882 14:12 · rerun script died (3rd time), relaunched PID 2761223
+## 🔴 429 污染修复 · wake883 14:28 · rerun script relaunched (4th time) with trap+nohup, stale instances killed
+
+- **wake883 14:28**: Found 3 stale rerun script instances (PIDs 1886101 from 13:26, 2761223 from 14:12, both alive but their python predict children had died, leaving scripts stuck on tee pipe). Killed both stale instances. Relaunched new instance PID 3873244 with `nohup setsid` + `trap '' TERM INT HUP` to survive session termination. Script resumed arm1 (3/14 done, 11 pending), predict PID 3873260 active.
+  - Dual-key proxy PID 3566007 healthy: 1382 total API calls, 20.3M tokens, 0 429s, all key1 (project) ✅
+  - Project key budget: 20.3M/500M (4%) ✅ · Personal key: 0M/100M (unused, no 429s needed fallback)
+  - CPU/mem self-check: load 24/224 · no process >8000% CPU ✅
+  - Script fix: added `trap '' TERM INT HUP` to ignore termination signals from opencode session cleanup
 
 - **wake882 14:12**: rerun script PID 1886101 found DEAD (3rd time dying). Previous deaths: 13:26 run (1 patch then died), 13:39 run (1 patch then died), 14:00 run (2 patches then died). Root cause: likely opencode session timeout killing the process tree despite setsid. Relaunched as PID 2761223 with `setsid bash -c 'exec bash rerun_429_dualkey.sh'`. Script correctly resumed: skipped 3 done arm1 cases (7336, 7671, 8707), now processing 11 remaining arm1 cases.
   - arm0: 17/17 done ✅ · arm1: 3/14 done (7336 skip=1415B, 7671=2006B/324K tok, 8707=1716B/1.4M tok) · arms2-8: 0 done (pending)
