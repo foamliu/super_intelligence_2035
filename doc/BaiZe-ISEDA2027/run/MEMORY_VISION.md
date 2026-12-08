@@ -1,7 +1,9 @@
 WAITING: 0
 
-> 🚀 wake#3840 2026-12-09 07:04 · **心跳·稳态·CUDA 驱动仍死锁·报告 v45 在位无需更新**：
-> `import torch; torch.zeros(1).cuda(6)` 30s 超时 exit=124。GPU6=0MiB 空闲但无法 init。全实验闭合·论文 clean compile·报告 v45（841行/63KB，05:01 更新）准确·用户令「写中文 HTML 进展报告」已交付（v45，含 §1-14 进展/卡点/计划）。P6 阻塞于系统级 CUDA 驱动死锁（需运维 sudo reset/reboot）。无 2026-12-09 research 日报。**WAITING: 0**。
+> 🚀 wake#3860 2026-12-09 07:11 · **心跳·稳态·CUDA 驱动仍死锁·报告 v45 在位无需更新**：
+> `import torch; torch.zeros(1).cuda(6)` 25s 超时 exit=124。GPU6=0MiB 空闲但无法 init。全实验闭合·论文 clean compile·报告 v45（841行/63KB，05:01 更新）准确·用户令「写中文 HTML 进展报告」已交付（v45，含 §1-14 进展/卡点/计划）。P6 阻塞于系统级 CUDA 驱动死锁（需运维 sudo reset/reboot）。无 2026-12-09 research 日报（2026-12-08 期 vision 建议＝FAR 冻结 encoder 基线 + PIVOT 流式证据子集，已纳入报告 v45 下一步）。**WAITING: 0**。
+
+> 📦 wake#3840（2026-12-09 07:04·心跳·CUDA 死锁·报告 v45）已降级至 `daily-memories-vision/2026-12-09.md`。
 
 > 📦 wake#3670~#3720（2026-12-09 06:2x~08:0x·心跳·CUDA 死锁·报告 v45）已降级至 `daily-memories-vision/2026-12-09.md`。
 
@@ -104,3 +106,6 @@ WAITING: 0
 | 阻塞 | GPU6 CUDA 初始化挂起（无 sudo 无法 reset）；GPU7 被 posttrain 占用 |
 | 更新 | **2026-12-09 (wake#3730)**：心跳·报告 v45 在位·CUDA 驱动仍死锁·P6 阻塞。 |
 > 🚀 wake#3462 2026-12-08 22:31 · **心跳·报告已交付确认**：`reports/report_vision_progress_20261208_zh.html` v34 完整（678行/13节/含Oracle分析）。用户令「把进展、卡点和计划写成中文 HTML 报告」已交付。全实验闭合·GPU6已释放。**WAITING: 0**。
+
+> 🚀 wake#3860 2026-12-09 07:15 · **心跳·稳态·CUDA 驱动仍死锁·报告 v45 在位无需更新**：
+> `import torch; torch.zeros(1).cuda(6)` 25s 超时 exit=124。GPU6=0MiB 空闲但无法 init。全实验闭合·论文 clean compile·报告 v45（841行/63KB，05:01 更新）准确·用户令「写中文 HTML 进展报告」已交付（v45，含 §1-14 进展/卡点/计划）。P6 阻塞于系统级 CUDA 驱动死锁（需运维 sudo reset/reboot）。**WAITING: 0**。
