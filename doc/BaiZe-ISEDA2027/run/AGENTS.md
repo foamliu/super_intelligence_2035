@@ -33,6 +33,8 @@ setsid bash -lc "exec bash <...>/baize_<线>_loop.sh" > /tmp/baize_<线>_loop.lo
 - **push 被拒（non-fast-forward）**：`git fetch` → **`git merge origin/main`（不 rebase）** → push。共享副本上 rebase 易卡死（曾卡 12h）。
 - **防覆盖（2026-12-08 事故）**：每轮唤醒**先 `git fetch` + `git pull`（或 `git checkout origin/main -- doc/<本线>/run/`）再读写任务书 / MEMORY**；否则 auto-commit 会用**陈旧工作副本**把别人刚推进去的用户令整段覆盖回滚（实例：posttrain auto-commit `5006b723c9` 把 12-08 19:4x 用户令任务书块 40 行回滚）。
 - auto-commit 前必查：`git log --oneline -3 -- doc/<本线>/run/` 是否含自己未见过的提交；有 ⇒ 先合并再提交，🚫 用旧字节覆盖。
+- **auto-commit 必须是「先合并再提交」**（2026-12-08 用户令）：参考 designflow `designflow_bench_loop_shard.sh` 的 `git_sync_one`——fetch → behind 则 `pull --rebase --autostash` → 只 `git add -- <本线白名单>` → commit → push。worktree 隔离版（posttrain / vision helper）也必须**三方合并**（本地 diff + `git apply -3` 到 origin/main），🚫 把共享 WT 文件原样拷进 worktree（会静默回滚远端同文件）。
+- **改 loop 脚本后必须重启该线 loop**（`pkill -f <脚本>` → `setsid bash -lc "exec bash <脚本>" ... &`）：bash 按需读脚本，改运行中的脚本可能半途读新字节出错；不重启则不生效。
 
 ## 4. ops 中继（`.29`/`.12`/`.17` 各一个 relay）
 

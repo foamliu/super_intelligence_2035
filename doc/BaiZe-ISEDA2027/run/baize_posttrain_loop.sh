@@ -65,9 +65,12 @@ _pt_in_whitelist() {
 # worktree 隔离提交+推送（RCA: run/vision/SHARED_REPO_GIT_PROTOCOL_RCA.md，镜像 vision_line_commit.sh）。
 # 共享工作树对 git 写只读；提交一律进 /tmp/gitpush_posttrain 的 detached worktree，只 add 白名单。
 #   1) fetch origin/main  2) detached worktree（独立 index，不动共享 HEAD/index/WT）
-#   3) 把共享 WT 的白名单路径拷进 worktree  4) 只 add 这些路径（不用 -A；.gitignore 仍生效）
+#   3) 🧭 2026-12-08 修：目录展开成文件清单；本地新建文件直接拷；双方都有的文件用「本地 diff + git apply -3」
+#      三方合并到 origin/main（旧版原样覆盖 ⇒ 远端改过的同一文件被回滚，实例 auto-commit 5006b723c9）；
+#      冲突则跳过本轮、绝不覆盖
+#   4) 只 add 这些路径（不用 -A；.gitignore 仍生效）
 #   5) commit + push HEAD:main（rebase 重试）  6) merge-base --is-ancestor 复验（不信退出码）
-#   7) reset --mixed 对齐共享 HEAD（index.lock 守卫：有锁则跳过，不删别线锁）
+#   7) 把合并结果写回共享工作树，再 reset --mixed 对齐共享 HEAD（index.lock 守卫：有锁则跳过，不删别线锁）
 # 失败一律 return（跳过本轮，不抛错——loop 仅 set -u）。
 git_sync_and_push() {
     local now last
@@ -104,22 +107,62 @@ git_sync_and_push() {
         return
     fi
 
-    local WT
-    WT="$(mktemp -d /tmp/gitpush_posttrain.XXXXXX)"
-    echo "[push] shipping ${#PATHS[@]} posttrain path(s) via worktree $WT"
-    if ! git worktree add --detach "$WT" origin/main >/dev/null 2>&1; then
-        echo "[push] worktree add FAILED - skip this cycle."
-        rm -rf "$WT"
-        return
-    fi
-    # 把共享 WT 的改动文件拷进 worktree（保留相对路径）
-    local p
-    for p in "${PATHS[@]}"; do
-        if [ -e "$p" ]; then
-            mkdir -p "$WT/$(dirname "$p")"
-            cp -a -- "$p" "$WT/$p"
+    # 目录展开成文件清单（🚫 不能 `cp -a 目录`：会用陈旧字节覆盖远端同目录下的其他文件）
+    local EXPANDED=() F
+    for F in "${PATHS[@]}"; do
+        if [ -d "$F" ]; then
+            while IFS= read -r f2; do EXPANDED+=("$f2"); done < <(git ls-files -co --exclude-standard -- "$F")
+        else
+            EXPANDED+=("$F")
         fi
     done
+    PATHS=("${EXPANDED[@]}")
+    if [ "${#PATHS[@]}" -eq 0 ]; then
+        echo "[push] expanded path list is empty - skip this cycle."
+        return
+    fi
+
+    local BASE
+    BASE="$(git merge-base HEAD origin/main 2>/dev/null || true)"
+    [ -z "$BASE" ] && BASE="HEAD"
+
+    local WT PATCH
+    WT="$(mktemp -d /tmp/gitpush_posttrain.XXXXXX)"
+    PATCH="$(mktemp /tmp/gitpatch_posttrain.XXXXXX.patch)"
+    echo "[push] shipping ${#PATHS[@]} posttrain path(s) via worktree $WT (3-way merge onto origin/main)"
+    if ! git worktree add --detach "$WT" origin/main >/dev/null 2>&1; then
+        echo "[push] worktree add FAILED - skip this cycle."
+        rm -rf "$WT"; rm -f "$PATCH"
+        return
+    fi
+    # 🧭 2026-12-08 修（事故：auto-commit 5006b723c9 用陈旧字节把 19:4x 用户令整块回滚）：
+    #   旧版把共享 WT 的白名单文件【原样拷进 origin/main 的 worktree】——远端只要在本轮改过同一文件，
+    #   就等于用旧内容整体覆盖远端（静默回滚别人的提交）。改为 designflow 的「先合并、再提交」语义：
+    #     · 远端不存在的文件（本地新建）      → 直接拷贝
+    #     · 双方都存在的文件                  → 把「本地相对 BASE 的 diff」用 `git apply -3` 三方合并
+    #                                          到 origin/main 版本上
+    #     · 合并冲突                          → 🚫 不覆盖、记日志、跳过本轮（宁可不推，也不回滚别人的东西）
+    local p NEWP=() MODP=()
+    for p in "${PATHS[@]}"; do
+        if git cat-file -e "$BASE:$p" 2>/dev/null; then MODP+=("$p"); else NEWP+=("$p"); fi
+    done
+    for p in "${NEWP[@]}"; do
+        [ -e "$p" ] || continue
+        mkdir -p "$WT/$(dirname "$p")"
+        cp -a -- "$p" "$WT/$p"
+    done
+    if [ "${#MODP[@]}" -gt 0 ]; then
+        git diff --binary "$BASE" -- "${MODP[@]}" > "$PATCH" 2>/dev/null || true
+    fi
+    if [ -s "$PATCH" ]; then
+        if ! git -C "$WT" apply -3 --whitespace=nowarn "$PATCH" 2>/tmp/gitpatch_posttrain.err; then
+            echo "[push] ⚠️ MERGE CONFLICT: 本地改动无法三方合并到 origin/main —— 不覆盖远端，跳过本轮。"
+            sed -e 's/^/    /' /tmp/gitpatch_posttrain.err | head -n 5
+            git worktree remove --force "$WT" 2>/dev/null || true; rm -rf "$WT"; rm -f "$PATCH"
+            return
+        fi
+    fi
+    rm -f "$PATCH"
     git -C "$WT" add -- "${PATHS[@]}" 2>/dev/null || true
 
     if git -C "$WT" diff --cached --quiet 2>/dev/null; then
@@ -159,6 +202,16 @@ git_sync_and_push() {
             return
         fi
     fi
+
+    # 把三方合并后的结果写回共享工作树（等价于 pull 的结果）：本地与 origin 一致、下轮 diff 为空，
+    # 且别线在共享树里读到的是「远端 + 我的改动」，不会再被旧字节覆盖。
+    local f2
+    for f2 in "${PATHS[@]}"; do
+        if [ -e "$WT/$f2" ]; then
+            mkdir -p "$(dirname "$f2")"
+            cp -a -- "$WT/$f2" "$f2"
+        fi
+    done
     git worktree remove --force "$WT" 2>/dev/null || true; rm -rf "$WT"
 
     # 对齐共享 HEAD（mixed：保留工作树，重置 index+HEAD），让别线 git pull --ff-only 一次过
