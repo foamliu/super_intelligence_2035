@@ -1,63 +1,38 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-08 18:00:18)
 
 ```
-PHASE:        429 污染修复 · 双 key 轮换 rerun · arm0 17/17 ✅ · arm1 14/14 ✅ · arm2 8/10 + case9 running (scikit-learn-11310) · arms3-8 pending · 80/121 remaining
-已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 ✅ · 9×200 run3 killed/paused · 121 429-suspect identified · rerun lists ✅ · arm0 17/17 ✅ · arm1 14/14 ✅ · arm2 8/10 (7 patches + 1 ability-fail django-11532) · scripts committed to baize-llm git (8a3fb7f + 300293a + 0129b85) + pushed ✅
-当前动作:     wake907 17:58 · rerun PID 2922531 alive (2914s) · arm2 case9 (scikit-learn-11310) running · bun PID 2141055 active (7.0% CPU, 194MB, 44s) · dual-key proxy port 9100 HTTP 200 ✅ · gw_proxy_dual PID 3566007 alive (4.5h) · load 27/224 · mem 791G avail ✅
-下一步:       arm2 1 more case → arms3-8 serial (80 cases) → eval 9 arms → regen report (run2 v2) → resume 9×200 run3
+PHASE:        429 污染修复 · 双 key 轮换 rerun · arm0-2 ✅ (41/121) · arm3 0/11 running (astropy-7671) · arms4-8 pending · 80/121 remaining
+已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 ✅ · 9×200 run3 killed/paused · 121 429-suspect identified · rerun lists ✅ · arm0 17/17 ✅ · arm1 14/14 ✅ · arm2 10/10 ✅ · scripts committed to baize-llm git (8a3fb7f + 300293a + 0129b85) + pushed ✅
+当前动作:     wake908 18:06 · rerun PID 2922531 alive (3160s) · arm3 case1 (astropy-7671) running · bun PID 2508954 active (12.4% CPU, 269MB) · dual-key proxy port 9100 HTTP 200 ✅ · 49 ok reqs last 5min (all key2, 0 429) · gw_proxy_dual PID 3566007 alive (4.6h) · key1=63.4M tok · key2=19.3M tok · load 24/224 · mem 790G avail ✅
+下一步:       arm3 10 more cases → arms4-8 serial (69 cases) → eval 9 arms → regen report (run2 v2) → resume 9×200 run3
 阻塞:         无
 ERROR_COUNT:  0
 ```
 
-## 🔴 429 污染修复 · wake907 17:58 · rerun healthy, arm2 8/10 done, case9 (scikit-learn-11310) running
+## 🔴 429 污染修复 · wake908 18:06 · arm2 complete (10/10), arm3 started, rerun healthy
 
-- **wake907 17:58**: Rerun PID 2922531 (2914s) healthy. arm2 now 8/10 done: cases 1-7 completed (django-11555 at 17:52:53, scikit-learn-10844 at 17:58:27). Case 9 (scikit-learn-11310) running — run_single PID 2141044 (44s) → bun PID 2141055 (7.0% CPU, 194MB). 1 ability-fail (django-11532, not retried per rules).
-  - **429 check**: dual-key proxy port 9100 HTTP 200 ✅. gw_proxy_dual PID 3566007 alive (4.5h). No 429 in recent window.
-  - Scripts committed to baize-llm git ✅ (8a3fb7f + 300293a + 0129b85, pushed). User order 2026-12-08 satisfied.
-  - CPU: 7.0% (bun) ≤8000% ✅. Load 27/224 ✅. Mem 791G avail ✅.
-  - Progress: 39/121 done, 80 remaining (arm2 has 1 case left + arms3-8 = 80). ETA ~7-14h.
-  - Stale BLOCKED note "gateway down 9090" removed — port 9090 irrelevant, rerun uses port 9100.
+- **wake908 18:06**: Rerun PID 2922531 (3160s) healthy. arm2 completed 10/10 at 18:03:30 (merged predictions). arm3 (zhulong, 11 cases) started at 18:03:31 — case 1 (astropy-7671) running, bun PID 2508954 active (12.4% CPU, 269MB, ~2min in).
+  - **429 check (5min sliding window)**: 49 successful requests, 0×429, all on key2 (personal). last_ok=0s ago ✅. Not stuck.
+  - **Token budget**: key1(project)=63.4M tok / 500M (12.7%) · key2(personal)=19.3M tok / 100M (19.3%) · total=82.7M tok. Both well under 80%.
+  - Dual-key proxy port 9100 HTTP 200 ✅. gw_proxy_dual PID 3566007 alive (4.6h). 9×429 total over 4.6h (key rotation working).
+  - Scripts committed to baize-llm git ✅ (8a3fb7f + 300293a + 0129b85, pushed, origin/master..HEAD clean). User order 2026-12-08 satisfied.
+  - CPU: 12.4% (bun) ≤8000% ✅. Load 23.6/224 ✅. Mem 790G avail ✅.
+  - Progress: **41/121 done**, 80 remaining (arm3 10 left + arms4-8 = 69). ETA ~7-14h serial.
+  - Time note: 18:06, approaching 18:30 off-hours window. Current script runs serial (1 arm). After 18:30 could parallelize 7 arms per user order, but script is committed/working — not modifying.
 
-- **wake906 17:50**: Rerun PID 2922531 (2130s) healthy. arm2 now 6/10 done: astropy-7671 ✅(3344B) · astropy-8707 ✅(4712B) · astropy-8872 ✅(3691B) · django-11333 ✅(3097B) · django-11532 ability-fail(0B patch, 5615 tok/1 call → not retrying) · django-11551 ✅(4633B, 738K tok). Case 7 (django-11555) running — bun PID 1243781 (14.7% CPU, 216MB).
-  - **429 check**: gw usage = 0×429 / 3954 ok total, 21 ok in last 5min (all key2). No 429 issues ✅.
-  - Dual-key proxy port 9100 HTTP 200 ✅. gw_proxy_dual PID 3566007 alive (4.3h).
-  - Scripts committed to baize-llm git ✅ (8a3fb7f + 300293a + 0129b85, pushed).
-  - CPU: 14.7% (bun) ≤8000% ✅. Load 27/224 ✅. Mem 791G avail ✅.
-  - Progress: 37/121 done, 83 remaining. ETA ~7-14h.
+- **wake907 17:58**: Rerun PID 2922531 (2914s) healthy. arm2 8/10 done. Case 9 (scikit-learn-11310) running. 1 ability-fail (django-11532, not retried per rules). Scripts committed ✅. CPU 7.0% ✅. 39/121 done.
 
-- **wake905 17:41**: Rerun PID 2922531 (1781s) healthy. arm2 now 4/10 done — django__django-11333 completed at 17:39 (3097B, non-empty patch, 15 API calls, 411K tokens). Case 5 (django__django-11532) running — bun PID 808713 active (33s, 9.6% CPU, 199MB RSS).
-  - Dual-key proxy port 9100 HTTP 200 ✅. gw_proxy_dual.py PID 3566007 alive (4.2h, 15269s). gw_proxy log: 8×429 total over 4.2h (key rotation working — key1 429 → try key2), 3 BrokenPipeError (client disconnect, not blocking). No 429 in last 5min window.
-  - Previous BLOCKED note "gateway down 9090" was false alarm — port 9090 is irrelevant, rerun uses dual-key proxy port 9100 which is healthy. Removed.
-  - Scripts committed to baize-llm git ✅ (8a3fb7f + 300293a + 0129b85, pushed, origin/master..HEAD clean for harness/). User order 2026-12-08 satisfied.
-  - CPU self-check: max harness CPU = 9.6% (bun) ≤8000% ✅. Load 25/224 ✅. Mem 830G avail ✅.
-  - Progress: arm0=17/17 ✅, arm1=14/14 ✅, arm2=4/10 + 1 running. **35/121 done**, 86 remaining.
-  - ETA: 86 cases × ~5-10min serial ≈ 7-14h → completes tonight/tomorrow.
+- **wake906 17:50**: arm2 6/10 done. gw usage 0×429 / 3954 ok. 21 ok in last 5min (all key2). 37/121 done.
 
-- **wake904 17:34**: Rerun PID 2922531 (1346s) healthy. arm2 completed 3/10: astropy-7671 (16:53, 3344B), astropy-8707 (16:57, 4712B quota-blocked but got patch), astropy-8872 (17:33, 3691B just written). Now running case 4 (django__django-11292 or similar) — bun PID 348966 active (30s, 9.9% CPU, 197MB RSS).
-  - Dual-key proxy port 9100 HTTP 200 ✅. gw_proxy_dual.py PID 3566007 alive (14878s). Port 9106 not listening (expected — dual proxy handles both keys internally on 9100).
-  - Scripts committed to baize-llm git ✅ (8a3fb7f + 300293a + 0129b85, pushed, origin/master..HEAD clean for harness/).
-  - CPU self-check: max harness CPU = 9.9% (bun) ≤8000% ✅. Pretrain top CPU ~142% (not harness). Load 25/224 ✅. Mem 830G avail ✅.
-  - Progress: arm0=17/17 ✅, arm1=14/14 ✅, arm2=3/10 + 1 running. **34/121 done**, 87 remaining.
-  - ETA: 87 cases × ~5-10min serial ≈ 7-15h → completes tonight.
+- **wake905 17:41**: arm2 4/10 done. gw_proxy 8×429 total over 4.2h (key rotation working). 35/121 done.
 
-## 🔴 429 污染修复 · wake903 17:29 · rerun alive, cleaned up accidental duplicate
+- **wake904 17:34**: arm2 3/10 done. Dual-key proxy 9100 HTTP 200 ✅. 34/121 done.
 
-- **wake903 17:29**: Rerun PID 2922531 (started 17:10:38) was alive all along — previous BLOCKED note about "gateway down 9090" was false alarm (port 9090 irrelevant; rerun uses dual-key proxy port 9100 which is healthy).
-  - arm2 case 3 (astropy__astropy-8872) running, bun PID 2924896 active, API calls flowing (last 17:28:43).
-  - **Accidental duplicate**: Started a second rerun (PID 4070041) from harness_work before realizing original was alive. Killed bash + timeout + python3, but orphaned bun (PID 4071652) and run_single.py (PID 4071284) survived. Killed those too. Now only one process tree: 2922531→2922720→2922725→2924000→2924896.
-  - **Committed `rerun_429_arms2_8.sh`** to baize-llm git (0129b85) + pushed ✅. This was the only script not yet committed (user order 2026-12-08).
-  - Progress: arm0=17/17 ✅, arm1=13/14 ✅ (1 ability failure, no retry per rules), arm2=2/10 + 1 running. **32/121 done**, 88 remaining + 1 running.
-  - Dual-key proxy port 9100 HTTP 200 ✅. gw_proxy_dual.py PID 3566007 alive ✅.
-  - CPU self-check: max 1.1% (bun) ≤8000% ✅. Mem 223MB ✅. Load 23/224 ✅. Mem 791G avail ✅.
-  - Scripts committed to baize-llm git: 8a3fb7f (initial) + 300293a (fix) + 0129b85 (arms2_8 variant) ✅ pushed. User order satisfied.
+- **wake903 17:29**: Rerun was alive all along — previous BLOCKED "gateway down 9090" was false alarm. Cleaned up accidental duplicate (PID 4070041). Committed rerun_429_arms2_8.sh (0129b85). 32/121 done.
 
-- **wake902 17:12**: Previous rerun (PID 3946874, started 15:27) was stuck — bash in `do_wait` but no python3/bun child alive. Last log 16:57 (67min stale). Root cause: `python3 ... | tee` pipeline hung when python3 died but shell didn't detect it.
-  - **Fix**: Modified `rerun_429_dualkey.sh` — replaced `python3 ... | tee` with `timeout 7200 python3 ... > file 2>&1; cat file` (no pipe, has 2h timeout). Committed + pushed as 300293a.
-  - **Killed orphans**: PID 808765 (old python3 predict), PID 1974575 (old run_single.py for astropy__astropy-8872), PID 1974959 (old bun) — all from previous stuck run, would have conflicted with new run.
-  - **New rerun**: PID 2922531 started 17:10:38. arm2 predict running (PID 2922725, 274s). bun PID 2924896 active (3.3% CPU, 208MB RSS).
+- **wake902 17:12**: Previous rerun (PID 3946874) was stuck — `python3 ... | tee` pipeline hung. Fixed: replaced with `timeout 7200 python3 ... > file 2>&1; cat file` (300293a). Killed orphans. New rerun PID 2922531 started 17:10:38.
   - Dual-key proxy port 9100 HTTP 200 ✅. Chat completion test passed ✅ (returned valid response with usage tokens).
   - Progress: arm0=17/17 ✅, arm1=14/14 ✅, arm2=2/10 + 1 running. **31/121 total done**, 90 remaining.
   - Scripts committed to baize-llm git: 8a3fb7f (initial commit) + 300293a (fix: start from arm2, add timeout, avoid pipe hang) ✅ pushed.
