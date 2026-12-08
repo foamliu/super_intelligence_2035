@@ -3139,3 +3139,40 @@ r1 已经因「后缀隔离」保住了；**r2 用同一套纪律**，并补上 
 - **ETA**: 121 cases serial, case1=30min(timeout), est ~15min/case avg ≈ 30h total
 - **9×200 run3**: paused (no processes running), 等 121 rerun 完成后恢复
 
+
+
+## 归档 2026-12-08 21:2x（harness TASK 体积治理：15:0x~16:0x 三块已闭合令原文）
+
+### 🛑🔴 用户令（2026-12-08 15:0x）· harness · 提交脚本到 git，防止丢失
+
+> **用户原话**：「提醒 harness 把脚本提交哈。反复改可能因为没有历史可以参考，好不容易调通的脚本遗失了。」
+>
+> **要求**：
+> 1. **立即把以下脚本提交到 git**（`/nas_train/app.e0031982/code/baize-llm/harness/`，remote=`ssh://git@devops.cxmt.com:8022/git/AIX/PAI/eda/baize-llm.git`）：
+>    - `rerun_429_dualkey.sh`（双 key 轮换重跑脚本）
+>    - `rerun_429_all_arms.sh`（单 key 重跑脚本）
+>    - `rerun_429_polluted.sh`（首个重跑脚本）
+>    - `gw_proxy_dual.py`（双 key 轮换代理，如果存在的话）
+>    - `rerun_429_suspect_arm{0-8}.txt`（121 个 case 清单）
+> 2. **每次脚本改动后立即 commit + push**，不要只在本地改。这样即使脚本挂了重启，也能从 git 恢复最新可用版本。
+> 3. **当前问题**：脚本已经死了重启 3+ 次，每次 agent 都在重新写脚本而不是从 git 恢复。提交后即使脚本丢失也能 `git checkout` 找回。
+
+> **用户原话**：「安排 harness 把两个key 轮换了试试看」
+>
+> **背景**：项目级 key 白天被同事抢 429，个人 key 额度也经常耗尽。但两个 key 的 429/耗尽时间窗不重合——一个 429 时另一个可能可用。
+>
+> **要求**：
+> 1. **双 key 轮换**：rerun 脚本对每个 case 的 predict 请求，先试项目级 key（`02_...`，base=`http://agi-gateway.cxmt.com/v1`），如果 429 则立即切个人 key（`11_54973_...`，base=`http://agi-gateway.cxmt.com/token/v1`），如果个人 key 也 429 则等 60s 重试项目级 key，循环直到成功。
+> 2. **实现方式**：启动两个 gw_proxy（9100=项目级 key，9106=个人 key），run_single.py 的 API 请求先打 9100，429 时 fallback 打 9106。或者更简单：每 case 开始前先 curl 探测哪个 key 可用，用可用的那个。
+> 3. **不要等一个 key 恢复才跑**：当前脚本在等项目级 key 恢复（sleep 120s retry），浪费时间。应该一个 key 429 就立即切另一个。
+> 4. **目标**：121 个 case 尽快跑完，不要因为单 key 429 就停在那里等。
+
+> **紧急**：你当前在跑 9×200 run3，**立即停掉**。用户令要求先修复 9×100 run2 的 429 污染问题。
+>
+> **执行步骤**：
+> 1. **立即 kill 所有 9×200 run3 进程**（`run_verified_full.py predict --ids-file ablation_set_200.txt`）
+> 2. **项目级 key 已确认可用**（HTTP 200 已测）。不要报"project key 401 dead"——那是旧状态。用项目级 key（`02_088EE9051AAE4BF0ABFC7130331BF697_c43c1f4a-03c6-4148-b722-f4c8604c78d3`，base=`http://agi-gateway.cxmt.com/v1`）重跑。
+> 3. **生成 121 个 case 的重跑清单**：对每臂 i（0-8），读 `predictions_ablate_{i}_run2/*.json`，找出 `model_patch` 为空且 `usage.total_tokens = 0` 的 case_id，再与 `reports/eval_ablate_{i}_run1*.json` 的 resolved 列表取交集 = 需重跑的 case_id。写入 `rerun_429_suspect_arm{i}.txt`。
+> 4. **逐臂重跑**：`run_verified_full.py predict --harness <harness> --ids-file rerun_429_suspect_arm{i}.txt`，覆盖原 prediction。
+> 5. **重跑后重新 eval + 重新生成报告**。
+> 6. 各臂需重跑数量：arm0=17 arm1=14 arm2=10 arm3=11 arm4=20 arm5=21 arm6=9 arm7=16 arm8=3，总121。
