@@ -20,7 +20,7 @@
 
 > **四、其余不变**
 > - 体温计循环不停（只有用户令才停）。
-> - 500 cases / workers=4 / doubao-seed-2.0-pro-cloud / thinking low / 不拼接 / 不 --skip-done / 不改题与判分。
+> - 500 cases / workers=4 / doubao-seed-2.0-pro-cloud / thinking low / 不拼接 / 不 --skip-done / 不改题与判分。⚠️ r32 例外：用户令指定 deepseek 临时轮续跑，必用 --skip-done 复用已跑 162 行 status。
 
 ---
 
@@ -56,7 +56,7 @@
 
 > **五、其余不变**
 > - 体温计循环不停（r14 跑中，让它跑完，r15 起用新判据）。
-> - 🚫 不改题/图/check.py/判分口径；🚫 --skip-done；🚫 复用上轮 status。
+> - 🚫 不改题/图/check.py/判分口径；🚫 --skip-done；🚫 复用上轮 status。⚠️ r32 例外：用户令指定 deepseek 临时轮续跑，必用 --skip-done + 复用 status_thermo_r32.jsonl（已恢复 162 行）。
 > - 🚫 不动 r1~r14 的 status 文件（保留）。
 > - 🚫 不改论文宏与已回填的 §6 数字。
 > - `report_edafb_lite500_thermometer_zh.html` 的 CLEAN/MIXED/VOID 着色按新判据刷新。
@@ -109,7 +109,7 @@
 > **二、每轮必做（缺一不进统计）**
 > 1. **起跑前**：`restart_hub`（清 bloat）+ **strict canary 两证**（chat `http=200` 回 `PONG` + 单 case 真输出 `verdict=PASS`）+ 身份四证。
 > 2. **记 `repo_commit`**：`git -C /nasdata/app.e0031982/code/EDA-Flow-Bench rev-parse HEAD`，写进 `status_thermo_r<N>.repo_commit` 与 MEMORY 心跳。
-> 3. **每轮新 status**：`status_thermo_r<N>.jsonl`。🚫 `--skip-done`、🚫 复用上轮 status、🚫 拼接。
+> 3. **每轮新 status**：`status_thermo_r<N>.jsonl`。🚫 `--skip-done`、🚫 复用上轮 status、🚫 拼接。⚠️ r32 例外：用户令指定 deepseek 临时轮续跑，必用 `--skip-done` + 复用 `status_thermo_r32.jsonl`（已恢复 162 行）。
 > 4. **跑完标轮级状态**（Pass@1 分母 = judged，ERROR 单列）：
 >    - `CLEAN`：全程 0 FUSE / 0 额度耗尽 / 0 熔断，且本轮期间 `designflow/live_eval_changes.tsv` **无新增行**、`repo_commit` 未变；
 >    - `MIXED`：本轮期间 designflow 改过判分 ⇒ 保留但**单列**，🚫 不入 3-run mean±std；
@@ -156,7 +156,7 @@
 - workers 起步 w=8（w=16 已知 FUSE 风险高；w=4 太慢）。若 w=8 FUSE → 降 w=4。
 - 每轮跑前 **restart_hub**（清 bloat）+ **strict canary 两证**（curl /v1/models + 单题真跑且 verdict 非 no-output）。身份四证写进报告与 MEMORY。
 - 若出现 FUSE / 额度耗尽 / 熔断 ⇒ 本轮作废、等 ≥30 min、并发减半，🚫 不拼接。
-- 🚫 不改题/图/check.py/判分口径；🚫 --skip-done；🚫 复用上轮 status。
+- 🚫 不改题/图/check.py/判分口径；🚫 --skip-done；🚫 复用上轮 status。⚠️ r32 例外：用户令指定 deepseek 临时轮续跑，必用 --skip-done + 复用 status_thermo_r32.jsonl（已恢复 162 行）。
 
 **四、交付**
 1. 报告 `reports/report_edafb_lite500_doubao_pro_rerun2_eval_zh.html`（中文单文件、内联 CSS、0 外链 0 script；3 轮并入一份 + 逐轮表 + infra_clean + 与"重跑前基线"对比）。
@@ -195,7 +195,7 @@
 
 **四、约束**
 - 🚫 不动 r2/r3 的 status 文件与数字。
-- 🚫 不改题/图/check.py/判分口径；🚫 --skip-done；🚫 复用上轮 status。
+- 🚫 不改题/图/check.py/判分口径；🚫 --skip-done；🚫 复用上轮 status。⚠️ r32 例外：用户令指定 deepseek 临时轮续跑，必用 --skip-done + 复用 status_thermo_r32.jsonl（已恢复 162 行）。
 - 🚫 不动 v3+强模型 4 组已收口数字（doubao pro/lite/mini + deepseek-v4-pro 3-run）。
 - 🚫 不改论文宏与已回填的 §6 数字。
 - 若 r1 重跑仍异常（<8% 或 ERROR>15），**不要自行决定作废**，记一行 + standby 等用户裁定。
@@ -221,7 +221,7 @@
 **三、冻结口径（与 doubao 三组 + deepseek 强模型逐字一致，不许改）**
 - `eval/cases_lite.txt` **500 题** / Pass@1 / `thinking low` / `timeout 2400` / cline 3.0.51 + PreToolUse hook / 登录 shell + PATH + `https_proxy` / `--workers 16`。
 - 若出现 `[FUSE]` / `额度耗尽` / `熔断` ⇒ 按 v3 专规：本轮作废、等 ≥30 min、并发减半（16→8→4→2），🚫 不拼接。
-- 🚫 不改题/图/`check.py`/判分口径；🚫 不加 `--skip-done` 等自创参数；🚫 复用上轮 `status.jsonl`。
+- 🚫 不改题/图/`check.py`/判分口径；🚫 不加 `--skip-done` 等自创参数；🚫 复用上轮 `status.jsonl`。⚠️ r32 例外：用户令指定 deepseek 临时轮续跑，必用 `--skip-done` + 复用 `status_thermo_r32.jsonl`（已恢复 162 行）。
 
 **四、执行顺序**：按表内编号 **1→2→3 串行**（glm-5.2 → deepseek-v4-flash → kimi-k2.6-cloud）。每个模型 **3 轮严格串行**（r1→r2→r3），每轮独立 batch 目录 + 独立日志。跑前 `cp providers.json providers.json.<model>_default.bak`，每轮结束**立即还原** pro 默认态防串台。
 
@@ -260,7 +260,7 @@
 **三、冻结口径（与 doubao 三组逐字一致，不许改）**
 - `eval/cases_lite.txt` **500 题** / Pass@1 / `thinking low` / `timeout 2400` / cline 3.0.51 + PreToolUse hook / 登录 shell + PATH + `https_proxy` / `--workers 16`。
 - 若出现 `[FUSE]` / `额度耗尽` / `熔断` ⇒ 按 v3 专规：本轮作废、等 ≥30 min、并发减半（16→8→4→2），🚫 不拼接。
-- 🚫 不改题/图/`check.py`/判分口径；🚫 不加 `--skip-done` 等自创参数；🚫 复用上轮 `status.jsonl`。
+- 🚫 不改题/图/`check.py`/判分口径；🚫 不加 `--skip-done` 等自创参数；🚫 复用上轮 `status.jsonl`。⚠️ r32 例外：用户令指定 deepseek 临时轮续跑，必用 `--skip-done` + 复用 `status_thermo_r32.jsonl`（已恢复 162 行）。
 
 **四、执行**：**3 轮严格串行**（r1→r2→r3），每轮独立 batch 目录 + 独立日志；跑前 `cp providers.json providers.json.pro_default.bak`，每轮结束**立即还原 pro 默认态**防串台；每轮完成即写一行 3-run 记录（勿等到最后）。
 
