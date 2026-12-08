@@ -1,1 +1,48 @@
-[]
+[
+  {
+    "experiment": "P4-aug",
+    "exp_mean": 0.7,
+    "p0_mean": 0.7194,
+    "delta_pp": -1.94,
+    "mcnemar_b": 36,
+    "mcnemar_c": 25,
+    "mcnemar_p": 0.200031,
+    "significant": false,
+    "cheat_rate": 0.0,
+    "n_runs": 3,
+    "n_questions": 120,
+    "exp_run_accs": [
+      0.7,
+      0.7,
+      0.7
+    ],
+    "p0_run_accs": [
+      0.6583,
+      0.85,
+      0.65
+    ]
+  },
+  {
+    "experiment": "P5-code",
+    "exp_mean": 0.55,
+    "p0_mean": 0.7194,
+    "delta_pp": -16.94,
+    "mcnemar_b": 30,
+    "mcnemar_c": 40,
+    "mcnemar_p": 0.281979,
+    "significant": false,
+    "cheat_rate": 0.0,
+    "n_runs": 3,
+    "n_questions": 120,
+    "exp_run_accs": [
+      0.55,
+      0.55,
+      0.55
+    ],
+    "p0_run_accs": [
+      0.6583,
+      0.85,
+      0.65
+    ]
+  }
+]

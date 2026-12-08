@@ -58,7 +58,7 @@ def compare(name, exp_pertask, exp_summary, p0_pertask, p0_summary):
         "mcnemar_b": b_disc,
         "mcnemar_c": c_disc,
         "mcnemar_p": round(p_val, 6),
-        "significant": p_val < 0.05,
+        "significant": bool(p_val < 0.05),
         "cheat_rate": exp_summary.get("cheat_rate", 0),
         "n_runs": exp_summary.get("n_runs", 0),
         "n_questions": exp_summary.get("n_questions", 0),

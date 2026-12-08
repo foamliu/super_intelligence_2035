@@ -1,11 +1,12 @@
 WAITING: 0
 
-> 🚀 wake#3435 2026-12-08 17:50 · **报告 v13 已刷新并推送（用户令·进展报告）·P4-aug run3 q97/120**：
-> **HTML 报告**：`reports/report_vision_progress_20261208_zh.html`（v13·570+行·13 节·P4-aug run1&2=70.0% + 完整覆盖 P0-P5 + WaveView + 方法论 + 阻塞/计划）。
-> **P4-aug run1&2**：均=70.0%(84/120)·L3=80.0%(+17.5pp vs P0)·duty_cycle=62.5%(+37.5pp)·high_time_fraction=37.5%(突破0%)·但L1=48.72%(下降)·总体−1.94pp vs P0。
-> **P4-aug eval**：run1&2 出分·run3 q97/120·PID 3733481·VQA :30008·ETA ~15min。
-> **watcher v3**：PID 3564452(running)·P4-aug eval run3→P4-selective(3run)→post-analysis→exit。
-> **下一步**：watcher v3 自动跑完 P4-aug run3/P4-selective eval→post-analysis→报告更新。**WAITING: 0**。
+> 🚀 wake#3435 2026-12-08 18:05 · **报告 v14 已刷新并推送·P4-aug 3-run=70.0%±0% 完成·McNemar p=0.200 不显著·GPU6 已释放**：
+> **HTML 报告**：`reports/report_vision_progress_20261208_zh.html`（v14·P4-aug 3-run 完成 + McNemar + 全实验汇总 + 阻塞/计划）。
+> **P4-aug 最终**：3-run 均为 70.0%(84/120)·std=0·Δ=−1.94pp vs P0·McNemar b=36/c=25/p=0.200 **不显著**（负结果照写）。L3 推理 +17.5pp·duty_cycle +37.5pp·high_time_fraction 突破 0%·但 L1 识别下降。
+> **修复**：① kill 残留 VQA server PID 3733896 ⇒ GPU6=0MiB 释放；② `p4p5_post_analysis.py` numpy bool_ 序列化 bug 修复；③ `sft_p4_aug_vs_baseline_comparison.json` 重写完整。
+> **post-analysis 已跑**：P4-aug vs P0 p=0.200（不显著）·P5-code vs P0 p=0.282（不显著）·P4-selective 待跑。
+> **watcher v3**：PID 3564452(running)·GPU6 已释放·下次 poll(~5min)将自动启动 P4-selective eval→post-analysis→exit。
+> **下一步**：watcher v3 自动跑 P4-selective(3run)→post-analysis→报告更新。**WAITING: 0**。
 
 > 📦 wake#3421（2026-12-08 15:20·P5 eval r3@28/120·watcher自动推进）已降级至 `daily-memories-vision/2026-12-08.md`。
 > 🚀 wake#3421 2026-12-08 15:20 · **P5 eval r3@28/120·r1/r2均55.0%·watcher自动推进中**：
@@ -41,10 +42,10 @@ WAITING: 0
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | P4-aug eval run3 q97/120 (watcher 17:50) · P5 3-run=55.0%±0% p=0.282 不显著 · wake#3435 |
+| PHASE | P4-aug 3-run=70.0%±0% 完成·p=0.200 不显著·GPU6 已释放·P4-selective 待 watcher 自动启动 · wake#3435 |
 | WAITING | 0 |
-| 已完成 | 三阶段(1+2+3-P0/P1/P2/P3)✅ · 方法论报告✅ · P0 SFT 71.94%±11.32% p=9.67e-23✅ · P1 −8.61pp p=0.902 负✅ · P2 r=64 −8.56pp p=2.4e-05 负✅ · P3 tool −6.11pp p=0.034 负✅ · P4-aug SFT ✅(10006步·loss=0.0019) · P5 55.0%±0% p=0.282 不显著✅ · 阻塞解除✅ · WaveView p=0.008✅ · 报告v2✅ |
-| 当前动作 | P4-aug eval run3 q97/120 (watcher v3 自动推进) |
-| 下一步 | P4-aug eval(3run)→P4-selective eval(3run)→post-analysis(McNemar vs P0)→报告 |
-| 阻塞 | 无(GPU6 已释放·watcher 已启动 P4-aug) |
-| 更新 | **2026-12-08 (wake#3435)**：报告v13已推送·P4-aug eval run3 q97/120 进行中。 |
+| 已完成 | 三阶段(1+2+3-P0/P1/P2/P3)✅ · 方法论报告✅ · P0 SFT 71.94%±11.32% p=9.67e-23✅ · P1 −8.61pp p=0.902 负✅ · P2 r=64 −8.56pp p=2.4e-05 负✅ · P3 tool −6.11pp p=0.034 负✅ · P4-aug 70.0%±0% p=0.200 不显著✅ · P5 55.0%±0% p=0.282 不显著✅ · 阻塞解除✅ · WaveView p=0.008✅ · 报告v14✅ |
+| 当前动作 | GPU6 已释放·watcher v3 下次 poll 启动 P4-selective eval |
+| 下一步 | P4-selective eval(3run)→post-analysis(McNemar vs P0)→报告 |
+| 阻塞 | 无(GPU6 已释放·watcher 将自动启动 P4-selective) |
+| 更新 | **2026-12-08 (wake#3435)**：报告v14已推送·P4-aug 3-run完成 p=0.200不显著·GPU6释放·P4-selective待watcher启动。 |

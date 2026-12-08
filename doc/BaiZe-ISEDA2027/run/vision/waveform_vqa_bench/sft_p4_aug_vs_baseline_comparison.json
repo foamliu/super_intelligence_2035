@@ -1,0 +1,12 @@
+{
+  "baseline_mean": 0.0778,
+  "baseline_std": 0.0192,
+  "sft_mean": 0.7,
+  "sft_std": 0.0,
+  "delta": 0.6222,
+  "mcnemar_b": 72,
+  "mcnemar_c": 0,
+  "mcnemar_p": 0.0,
+  "significant": true,
+  "note": "P4-aug vs baseline (Qwen3.5-2B zero-shot). b=72 (P4 correct, baseline wrong), c=0 (baseline correct, P4 wrong). McNemar p≈0."
+}
