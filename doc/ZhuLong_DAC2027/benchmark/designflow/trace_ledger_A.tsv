@@ -1200,4 +1200,4 @@ agent_beb2be1c-7d85-43e4-bfe9-008551aa0cbc	wellesc	hfeg0pkn005	484	digital	case	
 1796031793886_21ayj	e0021050	hfeg0pkn005	119	digital	case	EDA-Eval-DesignFlow-CksysTopRtlGen-001	2026-12-07 08:13	
 1795065974673_kuaib.messages.json	chaor	hfeg0pkn002	27	digital	case	EDA-Eval-DesignFlow-DqErrScanReport-001	2026-12-08 18:51	
 1796393874858_fh1xe	harrys	hfeg0pkn001	246	digital	case	EDA-Eval-DesignFlow-OneKeyVerdiOpenerProduce-001	2026-12-08 18:56	r257: xrun sim of nand_interface RTL + SHM waveform + SimVision -linedebug; clean A-faithful need
-1796355604491_bjoj8	legendd	hfeg0plg89	393	eda_other	claimed		2026-12-08 18:09	
+1796355604491_bjoj8	legendd	hfeg0plg89	393	eda_other	case	AeBindkeyCfgToggleProduce-001	2026-12-08 21:09	
