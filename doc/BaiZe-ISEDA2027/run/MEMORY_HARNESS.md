@@ -1,16 +1,27 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-08 15:12:54)
 
 ```
-PHASE:        429 污染修复 · 双 key 轮换 rerun · scripts committed to git · arm0 17/17 done · arm1 3/14 (predict running PID 2623894) · arms2-8 pending · 101/121 remaining
-已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 ✅ · 9×200 run3 killed/paused · 121 429-suspect identified · rerun lists ✅ · arm0 17/17 done · arm1 3/14 done · gw_proxy_dual.py + start_gw_proxy_dual.sh committed to git
-当前动作:     wake887 15:09 · committed gw_proxy_dual.py + start_gw_proxy_dual.sh to git (user order 2026-12-08) · pushed to origin/main (merge origin first, no rebase) · restarted dead rerun_429_dualkey.sh via setsid (PID 2623862) · dual-key proxy PID 3566007 port 9100 HTTP 200 ✅ · arm1 predict PID 2623894 active (11 pending serial) · CPU/mem: load 25/224, harness CPU ≤3.6% ✅
+PHASE:        429 污染修复 · 双 key 轮换 rerun · scripts committed to baize-llm git ✅ · arm0 17/17 done · arm1 3/14 (predict running PID 3298599) · arms2-8 pending · 101/121 remaining
+已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 ✅ · 9×200 run3 killed/paused · 121 429-suspect identified · rerun lists ✅ · arm0 17/17 done · arm1 3/14 done · all scripts committed to baize-llm git (8a3fb7f) + pushed ✅
+当前动作:     wake888 15:18 · committed all rerun scripts to baize-llm repo (8a3fb7f) per user order 2026-12-08 · rerun script had died again (7th time) → restarted via nohup+setsid (PID 3298500, ppid=1) · arm1 predict active PID 3298599 (11 pending serial) · dual-key proxy PID 3566007 port 9100 HTTP 200 ✅ (2938 calls, 0 429s) · CPU/mem: load 24/224, 796G avail, no harness CPU >8000% ✅
 下一步:       arm1 completes → arms2-8 serial → eval 9 arms → regen report (run2 v2) → resume 9×200 run3
 阻塞:         无
 ERROR_COUNT:  0
 ```
+
+## 🔴 429 污染修复 · wake888 15:18 · scripts committed to baize-llm git + rerun restarted (7th time)
+
+- **wake888 15:18**: User order 2026-12-08: "提醒 harness 把脚本提交哈". Previous wake887 committed scripts to super_intelligence_2035 repo, but user specified baize-llm repo. Executed:
+  1. Copied ALL scripts to `baize-llm/harness/swebench_verified_full/`: rerun_429_dualkey.sh, rerun_429_all_arms.sh, rerun_429_polluted.sh, gw_proxy_dual.py, start_gw_proxy_dual.sh, rerun_429_suspect_arm{0-8}.txt (14 files).
+  2. Committed (8a3fb7f) + pushed to `ssh://git@devops.cxmt.com:8022/git/AIX/PAI/eda/baize-llm.git` ✅
+  3. Rerun script had died AGAIN (7th time, no process found). Restarted via `nohup setsid` (PID 3298500, ppid=1 — fully detached from opencode session).
+  4. Script correctly resumed: arm0 17/17 skipped, arm1 3/14 skipped, 11 pending → predict PID 3298599 active.
+  5. Dual-key proxy PID 3566007 healthy: 2938 calls, 0 429s, port 9100 HTTP 200 ✅
+  - **All scripts now in baize-llm git** — if script dies again, `git checkout` from baize-llm repo can recover.
+  - ETA: 101 remaining × ~3-5min/case serial ≈ 5-8h → completes tonight
+  - CPU/mem: load 24/224, 796G avail, no harness CPU >8000% ✅
 
 ## 🔴 429 污染修复 · wake887 15:09 · scripts committed to git + rerun restarted
 
