@@ -2,13 +2,26 @@
 
 WAITING: 0
 ```
-PHASE:        9×200 run3 RUNNING · 198 pending across 5 arms
+PHASE:        9×200 run3 RUNNING · 191 pending across 5 arms
 已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS · user order 21:2x COMPLETE
-当前动作:     wake960 04:30 · 6 arms active (arm0/1/4/5/6/7) · 8 patches/15min · no stalls
-下一步:       monitor 5min sliding window; ETA ~10:30 (198 pending / ~32 patches/h)
-阻塞:         无 (dual-key proxy :9100 alive HTTP200, 15h uptime)
+当前动作:     wake961 04:40 · 5 arms active (arm1/4/5/6/7) · 3 patches/5min · proxy healthy
+下一步:       monitor token budget (key1=97% key2=100%); ETA ~12:40 (191 pending / ~24 patches/h)
+阻塞:         无 (dual-key proxy :9100 alive, 501 req/5min; :9090 down but NOT in use)
 ERROR_COUNT:  0
 ```
+
+## ✅ wake961 04:40 · run3 89.4% (1609/1800) · 5 arms active · 3 patches/5min · proxy healthy
+
+- **Progress**: 1609/1800 (89.4%), 191 pending: arm1=2 arm4=55 arm5=19 arm6=84 arm7=34 (arm0/2/3/8 done 200+)
+- **Throughput**: 5min=3, 10min=5, 15min=6 → ~24 patches/h; ETA = 191/24 ≈ 8h → ~12:40 (extends past 09:30 night window)
+- **5 active arms**: arm1(zhulong, 2 pending, bun 459023 22min), arm4(zhulong-policy, 55 pending, bun 619842 20min), arm5(zhulong-policy, 19 pending, bun 1913756 2min), arm6(zhulong-policy, 84 pending, bun 1802323 3min), arm7(zhulong-policy, 34 pending, bun 968408 15min)
+- **Stale arm0 process cleared**: PID 26777 (bun ablate_0_run3) exited naturally; arm0 already 200/200 done
+- **Gateway**: dual-key proxy PID 3566007 on :9100 alive (15.2h uptime); :9090 down but NOT in use — prior BLOCKED was false alarm, cleared
+- **Proxy 5min window**: 501 successful requests in 5min, 986 in 10min → proxy NOT stalled
+- **Token budget**: key1(project)=485.3M/500M (97%), key2(personal)=100.4M/100M (100%) — both near limits but rolling 5h window; 429 failover working, patches still flow
+- **CPU/MEM**: bun procs 5-30% / 206-272MB; load ~24, mem ~1192/2015GB. All within limits.
+- **Night window**: 18:30-09:30, ~4.8h remaining; after 09:30 only personal key 1 arm continues
+- **21:2x user order**: COMPLETE — v3 report at `reports/report_harness_9way_ablation_run2_v3_zh.html`, DEDUPE_PASS (900/900, dup_dropped=0)
 
 ## ✅ wake960 04:30 · run3 89% (1605/1800) · 6 arms active · 8 patches/15min · no stalls
 
