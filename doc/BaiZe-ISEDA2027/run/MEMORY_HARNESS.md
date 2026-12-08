@@ -3,23 +3,23 @@
 WAITING: 0
 
 ```
-PHASE:        9×100 run2 eval+报告 ✅ 完成 · 9×200 run3 暂停（用户令 12-08）
-已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 ✅ · 9×200 run3 暂停 (974/1800 done)
-当前动作:     wake847 08:45 · 9×100 run2 eval 已完成（9臂 n=100 全有 eval JSON）· HTML 报告已生成(14020B) · watcher_run3 PID 3280250 已 kill · 9×200 run3 暂停
-下一步:       9×200 run3 恢复（需等 personal key 恢复 ~09:47 + 用户确认 eval+报告完成后）· 处理 project key 401 问题
-阻塞:         personal key 429 recovery ~09:47 · project key 401 dead · 9×200 run3 等用户令恢复
+PHASE:        9×100 run2 eval+报告 ✅ 完成 · 9×200 run3 可恢复（keys 死等恢复）
+已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 ✅ · 9×200 run3 974/1800 done
+当前动作:     wake848 08:55 · 9×100 run2 eval+报告全部确认完成 · HTML 14020B 重新生成 · 9×200 run3 可恢复但 keys 死（personal 429 ~09:48, project 401 dead）
+下一步:       personal key 恢复后启动 9×200 run3 单臂（上班时间 1 臂串行）· 处理 project key 401
+阻塞:         personal key 429 recovery ~09:48 · project key 401 dead
 ERROR_COUNT:  0
 ```
 
-## ✅ 9×100 run2 eval + 报告 · wake847 08:45 · 全部完成
+## ✅ 9×100 run2 eval + 报告 · wake848 08:55 · 全部确认完成
 
-- **时间**: 2026-12-08 08:45 CST
+- **时间**: 2026-12-08 08:55 CST
 - **用户令 2026-12-08 08:4x**: 立即 eval 9×100 run2，暂停 9×200 run3
 - **执行结果**:
   1. **9×200 run3 已暂停**: watcher PID 3280250 killed ✅ · 无 predict 进程在跑
-  2. **9×100 run2 eval**: 已完成（9 臂 eval JSON 全有，n=100 各臂）— eval 在此前已由 watcher 自动完成
+  2. **9×100 run2 eval**: 已完成（9 臂 eval JSON 全有，n=100 各臂）— eval reports 在 `swebench_verified_full/reports/eval_ablate_{0-8}_run2_*.json`
   3. **HTML 报告已生成**: `reports/report_harness_9way_ablation_100_run2_zh.html` (14020B) ✅
-  4. **9×200 run3 暂停**: 974/1800 done，等 eval+报告完成后恢复
+  4. **9×200 run3**: 974/1800 done · eval+报告已完成，可恢复 · 但 keys 死
 - **Run2 eval 结果** (9 臂 × 100, 分母=100, sha=a88158d2…):
   - arm8 cline-patched: **55%** (55/100) · tok=218.5M · 4.0M/解题
   - arm6 zhulong/policy/agentic/low: **51%** (51/100) · tok=197.3M · 3.9M/解题
@@ -27,10 +27,11 @@ ERROR_COUNT:  0
   - arm0 zhulong/none/basic/low: 39% · arm4 zhulong/policy/basic/low: 39%
   - arm1 zhulong/none/basic/medium: 38% · arm2 zhulong/none/agentic/low: 38%
   - arm3 zhulong/none/agentic/medium: 36%
-- **McNemar 关键结论**: arm6 vs arm8 p=0.45 不显著 · 其余 7 臂 vs arm8 均显著(p<0.01)
-- **9×200 run3 状态**: 974/1800 done · watcher killed · 等用户令恢复
+- **McNemar 关键结论**: arm6 vs arm8 p=0.4497 不显著 · 其余 7 臂 vs arm8 均显著(p<0.01)
+- **Token 效率最优**: arm6 = 3.9M/解题（51 题，总 197.3M）· arm1 = 3.9M/解题（38 题，总 147.7M）
+- **9×200 run3 状态**: 974/1800 done · 可恢复（用户令：eval+报告完成后恢复）· keys 死等
 - **personal key**: 429 recovery ~09:48 · **project key**: 401 dead
-- **系统健康**: load OK · mem OK · disk OK
+- **系统健康**: load 21.9 · mem 1138G/2015G · 无失控进程
 - **research 日报 2026-12-08**: 无 harness 相关建议
 - **📦 体积**: TASK≈32KB / MEMORY≈12KB
 
