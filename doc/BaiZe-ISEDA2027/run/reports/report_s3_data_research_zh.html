@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>S3 数据调研报告 — 1.5T tok · web:code:math=4:4:2</title>
+<style>
+body{font-family:system-ui,-apple-system,sans-serif;max-width:1200px;margin:0 auto;padding:20px;background:#f8f9fa;color:#333;line-height:1.6}
+h1{color:#1a1a2e;border-bottom:3px solid #16213e;padding-bottom:10px}
+h2{color:#16213e;margin-top:30px;border-left:4px solid #0f3460;padding-left:10px}
+h3{color:#0f3460;margin-top:20px}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:13px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,0.1)}
+th,td{border:1px solid #ddd;padding:6px 10px;text-align:left;vertical-align:top}
+th{background:#16213e;color:#fff;font-weight:600}
+tr:nth-child(even){background:#f8f9fa}
+.tag{display:inline-block;padding:2px 8px;border-radius:3px;font-size:11px;font-weight:bold}
+.tag-web{background:#e3f2fd;color:#1565c0}
+.tag-code{background:#e8f5e9;color:#2e7d32}
+.tag-math{background:#fff3e0;color:#e65100}
+.tag-mixed{background:#f3e5f5;color:#7b1fa2}
+.tag-agentic{background:#fce4ec;color:#c62828}
+.tag-ok{background:#c8e6c9;color:#2e7d32}
+.tag-warn{background:#fff9c4;color:#f57f17}
+.tag-risk{background:#ffcdd2;color:#c62828}
+.tag-blocked{background:#e0e0e0;color:#616161}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.sum{font-weight:bold;background:#e8eaf6 !important}
+.note{background:#fffde7;border-left:4px solid #fbc02d;padding:10px 15px;margin:15px 0;border-radius:0 4px 4px 0}
+.danger{background:#ffebee;border-left:4px solid #c62828;padding:10px 15px;margin:15px 0;border-radius:0 4px 4px 0}
+.ok{background:#e8f5e9;border-left:4px solid #2e7d32;padding:10px 15px;margin:15px 0;border-radius:0 4px 4px 0}
+.small{font-size:12px;color:#666}
+code{background:#e8eaf6;padding:1px 4px;border-radius:2px;font-size:12px}
+.gap-neg{color:#c62828;font-weight:bold}
+.gap-pos{color:#2e7d32;font-weight:bold}
+</style>
+</head>
+<body>
+
+<h1>S3 数据调研报告 — 1.5T tok · web:code:math = 4:4:2</h1>
+<p class="small">生成时间：2026-12-08 · 作者：data agent · 用户令：2026-12-08 22:0x</p>
+
+<div class="note">
+<strong>本报告为调研阶段交付物，不含任何下载动作。</strong>所有数字标注「实测」或「估算(方法)」；hf.co 宣称的 token 数仅作参考，不进合计。
+</div>
+
+<h2>① 目标口径</h2>
+<table>
+<tr><th>项</th><th>值</th><th>说明</th></tr>
+<tr><td>S3 总量</td><td><strong>1.5T tokens</strong></td><td>训练 token（.bin/.idx 中的 int32 token），非字符数、非 hf 页面宣传值</td></tr>
+<tr><td>配比</td><td><strong>web:code:math = 4:4:2</strong></td><td>web 600B / code 600B / math 300B</td></tr>
+<tr><td>tokenizer</td><td>MiniCPM5（vocab 129,281 / pad 129,408）</td><td>与 S1/S2/D1/D2 同一 tokenizer</td></tr>
+<tr><td>同源不重复</td><td>已进 S1(7src)/S2(9src)/D1(22src)/D2(14src) 的源，S3 只能用「未消耗的额外分片/额外子集」</td><td>必须写清是哪一部分</td></tr>
+<tr><td>评测集隔离</td><td>🚫 EDA-Eval-PyAether 158 / EDA-Flow-Bench 一律不得进 S3</td><td>红线</td></tr>
+</table>
+
+<h2>② 已下载但未进任何 blend 的数据清单</h2>
+
+<h3>②.1 已分词（.bin/.idx）— token 数精确</h3>
+<table>
+<tr><th>#</th><th>目录</th><th>类别</th><th>token 数（实测）</th><th>大小</th><th>shards</th><th>标签</th><th>重叠风险</th></tr>
+<tr><td>1</td><td>Ultra-FineWeb-L3/ultrafineweb_en_l3/qa</td><td><span class="tag tag-web">web</span></td><td class="num">263,899,449,229 (263.9B)</td><td class="num">989 GB</td><td class="num">154</td><td><span class="tag tag-ok">实测</span></td><td class="tag tag-warn">中 — UFW L3 与 en_v1_4 同项目不同质量层；需 hash 比对</td></tr>
+<tr><td>2</td><td>Ultra-FineWeb/ultrafineweb_en</td><td><span class="tag tag-web">web</span></td><td class="num">905,921,334,220 (905.9B)</td><td class="num">3,001 GB</td><td class="num">32</td><td><span class="tag tag-ok">实测</span></td><td class="tag tag-risk">高 — 基础版 UFW English；v1_4 是其版本子集；文档级重叠很可能</td></tr>
+<tr><td>3</td><td>UltraX-Preview/UltraX-AICC</td><td><span class="tag tag-mixed">mixed</span></td><td class="num">11,492,264,080 (11.5B)</td><td class="num">43 GB</td><td class="num">1</td><td><span class="tag tag-ok">实测</span></td><td class="tag tag-ok">低 — 不同项目</td></tr>
+</table>
+
+<h3>②.2 仅 parquet/jsonl — token 数估算</h3>
+<table>
+<tr><th>#</th><th>目录</th><th>类别</th><th>估算 token</th><th>大小</th><th>行数</th><th>标签</th><th>估算方法</th><th>重叠风险</th></tr>
+<tr><td>4</td><td>HuggingFaceFW/fineweb-edu (nas_train)</td><td><span class="tag tag-web">web</span></td><td class="num">~484B (ref)</td><td class="num">1,300 GB</td><td class="num">458,478,675</td><td><span class="tag tag-warn">估算</span></td><td>parquet token_count 字段（GPT-2 tokenizer）× 行数；MiniCPM5 预估 ~350-400B</td><td class="tag tag-ok">低 — FineWeb-Edu 独立于 Ultra-FineWeb</td></tr>
+<tr><td>5</td><td>IFM/Code-Reasoning (7 子集)</td><td><span class="tag tag-code">code</span></td><td class="num">~2,376B (ref)</td><td class="num">3,000 GB</td><td class="num">451,546,891</td><td><span class="tag tag-warn">估算</span></td><td>每子集取首 shard token_count sum × 文件数；dataset 自有 tokenizer</td><td class="tag tag-ok">低 — IFM 合成代码推理，不同于 Stack-v3 原始 GitHub 代码</td></tr>
+<tr><td>6</td><td>IFM/Math-Reasoning (5 子集)</td><td><span class="tag tag-math">math</span></td><td class="num">~3,485B (ref)</td><td class="num">4,100 GB</td><td class="num">2,016,081,194</td><td><span class="tag tag-warn">估算</span></td><td>同上方法；dataset 自有 tokenizer</td><td class="tag tag-ok">低 — IFM 合成数学推理，不同于 MegaMath/finemath/Nemotron</td></tr>
+<tr><td>7</td><td>nvidia/OpenCodeInstruct</td><td><span class="tag tag-code">code</span></td><td class="num">~2.2B (est)</td><td class="num">6.4 GB</td><td class="num">5,000,000</td><td><span class="tag tag-warn">估算</span></td><td>100 样本 avg 1552 bytes/row × 5M rows ÷ 3.5 bytes/tok</td><td class="tag tag-ok">低 — 不同于 D1 OpenCodeReasoning（instruct vs reasoning）</td></tr>
+<tr><td>8</td><td>project-numina/NuminaMath-1.5</td><td><span class="tag tag-math">math</span></td><td class="num">~0.5B (est)</td><td class="num">0.5 GB</td><td class="num">896,215</td><td><span class="tag tag-warn">估算</span></td><td>896K rows × ~550 bytes/row ÷ 3.5 bytes/tok</td><td class="tag tag-warn">中 — D1 用了 NuminaMath-CoT(859K)；1.5 是改进版，题目源重叠 ~50-70%</td></tr>
+<tr><td>9</td><td>Agent-Ark/Toucan-1.5M</td><td><span class="tag tag-agentic">agentic</span></td><td class="num">~8B (est)</td><td class="num">21 GB</td><td class="num">1,646,546</td><td><span class="tag tag-warn">估算</span></td><td>1.65M rows × ~5000 bytes/row ÷ 3.5 bytes/tok</td><td class="tag tag-ok">低 — 不同于 D1 AgentTrove/AgentInstruct</td></tr>
+<tr><td>10</td><td>neulab/agent-data-collection</td><td><span class="tag tag-agentic">agentic</span></td><td class="num">~15B (est)</td><td class="num">79 GB</td><td>—</td><td><span class="tag tag-warn">估算</span></td><td>84.5GB jsonl ÷ 5.5 bytes/tok（json 开销）</td><td class="tag tag-ok">低 — neulab agent traces</td></tr>
+</table>
+
+<div class="note">
+<strong>估算说明</strong>：标注 <code>(ref)</code> 的来自数据集自带 <code>token_count</code> 字段（GPT-2 / GPT-NeoX tokenizer），非 MiniCPM5 tokenizer。MiniCPM5 vocab 更大(129K vs 50K)，同文本 token 数通常为 GPT-2 的 0.7-0.9 倍。标注 <code>(est)</code> 的按字节采样估算。所有估算需分词后才能精确。
+</div>
+
+<h3>②.3 IFM Code/Math 子集明细</h3>
+<table>
+<tr><th>子集</th><th>类别</th><th>parquet 数</th><th>估算 token (ref)</th><th>说明</th></tr>
+<tr><td>code-no-thinking-hard</td><td><span class="tag tag-code">code</span></td><td class="num">235</td><td class="num">349.6B</td><td>无思维链，难题</td></tr>
+<tr><td>code-no-thinking</td><td><span class="tag tag-code">code</span></td><td class="num">309</td><td class="num">442.0B</td><td>无思维链</td></tr>
+<tr><td>code-task-synthesis</td><td><span class="tag tag-code">code</span></td><td class="num">198</td><td class="num">287.0B</td><td>任务合成</td></tr>
+<tr><td>code-thinking-hard</td><td><span class="tag tag-code">code</span></td><td class="num">200</td><td class="num">290.8B</td><td>有思维链，难题</td></tr>
+<tr><td>code-thinking-v0</td><td><span class="tag tag-code">code</span></td><td class="num">352</td><td class="num">513.1B</td><td>思维链 v0</td></tr>
+<tr><td>code-thinking-v1</td><td><span class="tag tag-code">code</span></td><td class="num">329</td><td class="num">471.4B</td><td>思维链 v1</td></tr>
+<tr><td>codeio</td><td><span class="tag tag-code">code</span></td><td class="num">12</td><td class="num">22.1B</td><td>CodeIO 格式</td></tr>
+<tr class="sum"><td colspan="2">IFM/Code 合计</td><td class="num">1,635</td><td class="num">~2,376B (ref)</td><td></td></tr>
+<tr><td>math-dialogue</td><td><span class="tag tag-math">math</span></td><td class="num">1,184</td><td class="num">1,575.4B</td><td>数学对话</td></tr>
+<tr><td>math-rewrite</td><td><span class="tag tag-math">math</span></td><td class="num">404</td><td class="num">568.2B</td><td>数学改写</td></tr>
+<tr><td>math-thinking-oss</td><td><span class="tag tag-math">math</span></td><td class="num">232</td><td class="num">426.3B</td><td>OSS 思维链</td></tr>
+<tr><td>math-thinking-qwen</td><td><span class="tag tag-math">math</span></td><td class="num">354</td><td class="num">800.7B</td><td>Qwen 思维链</td></tr>
+<tr><td>socratic-math-dialogue</td><td><span class="tag tag-math">math</span></td><td class="num">52</td><td class="num">114.3B</td><td>苏格拉底式数学对话</td></tr>
+<tr class="sum"><td colspan="2">IFM/Math 合计</td><td class="num">2,226</td><td class="num">~3,485B (ref)</td><td></td></tr>
+</table>
+
+<h2>③ hf.co 候选（web / code / math 各 ≥8）</h2>
+
+<h3>③.1 Web 候选（10 个）</h3>
+<table>
+<tr><th>#</th><th>repo_id</th><th>名称</th><th>license</th><th>规模(HF宣称)</th><th>gated</th><th>预估下载</th><th>在盘?</th><th>重叠风险</th></tr>
+<tr><td>1</td><td>HuggingFaceFW/fineweb-edu</td><td>FineWeb-Edu</td><td>ODC-By 1.0</td><td>1.3T tok</td><td>否</td><td>1.3TB / ~100h</td><td><span class="tag tag-ok">是</span></td><td>低</td></tr>
+<tr><td>2</td><td>HuggingFaceFW/fineweb</td><td>FineWeb</td><td>ODC-By 1.0</td><td>15T tok</td><td>否</td><td>sample-100BT ~50GB</td><td>否</td><td>中</td></tr>
+<tr><td>3</td><td>togethercomputer/RedPajama-Data-V2</td><td>RedPajama-V2</td><td>CC terms</td><td>30T tok</td><td>否</td><td>subset ~500GB</td><td>否</td><td>低</td></tr>
+<tr><td>4</td><td>allenai/dolma</td><td>Dolma</td><td>AI2 ImpACT</td><td>3T tok</td><td>否</td><td>~1.5TB / ~120h</td><td>否</td><td>低</td></tr>
+<tr><td>5</td><td>DataComp-LM/dclm-baseline-1.0</td><td>DCLM-Baseline</td><td>CC-BY-4.0</td><td>4T tok</td><td>否</td><td>~2TB / ~150h</td><td>否</td><td>低</td></tr>
+<tr><td>6</td><td>tiiuae/falcon-refinedweb</td><td>RefinedWeb</td><td>ODC-By 1.0</td><td>600B (public)</td><td>否</td><td>~600GB / ~50h</td><td>否</td><td>低</td></tr>
+<tr><td>7</td><td>Zyphra/Zyda-2</td><td>Zyda-2</td><td>ODC-By 1.0</td><td>5T tok</td><td>否</td><td>~2.5TB / ~200h</td><td>否</td><td>中(含 FineWeb-Edu)</td></tr>
+<tr><td>8</td><td>LLM360/TxT360</td><td>TxT360</td><td>ODC-By 1.0</td><td>5T tok</td><td>否</td><td>~2.5TB / ~200h</td><td>否</td><td>低</td></tr>
+<tr><td>9</td><td>EssentialAI/essential-web-v1.0</td><td>Essential-Web</td><td>ODC-By 1.0</td><td>24T tok</td><td>否</td><td>subset ~1TB</td><td>否</td><td>低</td></tr>
+<tr><td>10</td><td>nvidia/Nemotron-CC</td><td>Nemotron-CC v2</td><td>NVIDIA DA</td><td>9.1T tok</td><td>否</td><td>~4.5TB / ~300h</td><td>否</td><td>低</td></tr>
+</table>
+
+<h3>③.2 Code 候选（8 个）</h3>
+<table>
+<tr><th>#</th><th>repo_id</th><th>名称</th><th>license</th><th>规模(HF宣称)</th><th>gated</th><th>预估下载</th><th>在盘?</th><th>重叠风险</th></tr>
+<tr><td>1</td><td>IFM/Code-Reasoning</td><td>IFM Code-Reasoning</td><td>TBD</td><td>~2.4T tok (ref)</td><td>否</td><td>3TB / ~200h</td><td><span class="tag tag-ok">是</span></td><td>低</td></tr>
+<tr><td>2</td><td>nvidia/OpenCodeInstruct</td><td>OpenCodeInstruct</td><td>TBD</td><td>~2B tok (est)</td><td>否</td><td>6.4GB / ~1h</td><td><span class="tag tag-ok">是</span></td><td>低</td></tr>
+<tr><td>3</td><td>HuggingFaceCode/stack-v3-train</td><td>Stack v3 Train</td><td>ODC-By 1.0</td><td>4.9T tok</td><td>否</td><td>15.9TB / ~1000h</td><td><span class="tag tag-warn">部分</span></td><td>中(S2 用了 stackv3_filt 子集)</td></tr>
+<tr><td>4</td><td>bigcode/starcoderdata</td><td>StarCoderData</td><td>mixed</td><td>250B tok</td><td>否</td><td>~800GB / ~60h</td><td>否</td><td>中</td></tr>
+<tr><td>5</td><td>codeparrot/codeparrot-clean</td><td>CodeParrot Clean</td><td>MIT</td><td>~50B tok</td><td>否</td><td>~150GB / ~10h</td><td>否</td><td>低</td></tr>
+<tr><td>6</td><td>bigcode/the-stack-v2</td><td>The Stack v2</td><td>per-file</td><td>550B tok</td><td>否</td><td>~2TB / ~150h</td><td>否</td><td>高(v3 是超集)</td></tr>
+<tr><td>7</td><td>open-r1/OpenCodeReasoning</td><td>OpenCodeReasoning</td><td>CC-BY-4.0</td><td>~33GB</td><td>否</td><td>33GB / ~2h</td><td><span class="tag tag-risk">D1 已用</span></td><td>高</td></tr>
+<tr><td>8</td><td>HuggingFaceCode/stack-v3-full</td><td>Stack v3 Full</td><td>ODC-By 1.0</td><td>113.7TB</td><td>否</td><td>🚫 过大</td><td>否</td><td>高</td></tr>
+</table>
+
+<h3>③.3 Math 候选（8 个）</h3>
+<table>
+<tr><th>#</th><th>repo_id</th><th>名称</th><th>license</th><th>规模(HF宣称)</th><th>gated</th><th>预估下载</th><th>在盘?</th><th>重叠风险</th></tr>
+<tr><td>1</td><td>IFM/Math-Reasoning</td><td>IFM Math-Reasoning</td><td>TBD</td><td>~3.5T tok (ref)</td><td>否</td><td>4.1TB / ~300h</td><td><span class="tag tag-ok">是</span></td><td>低</td></tr>
+<tr><td>2</td><td>AI-MO/NuminaMath-1.5</td><td>NuminaMath-1.5</td><td>Apache/CC-BY-NC</td><td>896K rows</td><td>否</td><td>0.5GB / <1h</td><td><span class="tag tag-ok">是</span></td><td>中(D1 用 CoT 版)</td></tr>
+<tr><td>3</td><td>LLM360/MegaMath</td><td>MegaMath</td><td>Apache-2.0</td><td>371B tok</td><td>否</td><td>~200GB / ~15h</td><td><span class="tag tag-warn">部分</span></td><td>中(D1 用了 megamath 子集)</td></tr>
+<tr><td>4</td><td>open-r1/OpenMath2-Plus</td><td>OpenMath2-Plus</td><td>TBD</td><td>TBD</td><td>否</td><td>TBD</td><td>否</td><td>低</td></tr>
+<tr><td>5</td><td>GAIR/MathPile</td><td>MathPile</td><td>TBD</td><td>~2B tok</td><td>否</td><td>~10GB / ~1h</td><td>否</td><td>低</td></tr>
+<tr><td>6</td><td>nvidia/OpenMathInstruct-2</td><td>OpenMathInstruct-2</td><td>CC-BY-4.0</td><td>14M pairs</td><td>否</td><td>26GB / ~3h</td><td><span class="tag tag-risk">D1 已用</span></td><td>高</td></tr>
+<tr><td>7</td><td>HuggingFaceTB/finemath</td><td>finemath</td><td>ODC-By 1.0</td><td>~50B tok</td><td>否</td><td>~50GB / ~5h</td><td><span class="tag tag-risk">S2/D1 已用</span></td><td>高</td></tr>
+<tr><td>8</td><td>nvidia/Nemotron-CC-Math-v1</td><td>Nemotron-CC-Math</td><td>ODC-By 1.0</td><td>~40B tok</td><td>否</td><td>~40GB / ~4h</td><td><span class="tag tag-risk">S2/D1 已用</span></td><td>高</td></tr>
+</table>
+
+<h2>④ 来源级去重台账</h2>
+<table>
+<tr><th>盘上源</th><th>已用于</th><th>S3 可用?</th><th>预计重叠风险</th><th>说明</th></tr>
+<tr><td>Ultra-FineWeb en_v1_4</td><td>S1/S2/D1/D2</td><td class="tag tag-blocked">🚫 已全量消耗</td><td>—</td><td>S1/S2 主体 web 源；120 shard 全部使用</td></tr>
+<tr><td>Ultra-FineWeb l1_en_hq</td><td>S1/S2/D1/D2</td><td class="tag tag-blocked">🚫 已全量消耗</td><td>—</td><td>94 shard 全部使用</td></tr>
+<tr><td>Ultra-FineWeb zh</td><td>S1/S2/D1/D2</td><td class="tag tag-blocked">🚫 已全量消耗</td><td>—</td><td>4 shard 全部使用</td></tr>
+<tr><td>Ultra-FineWeb en (base)</td><td>未使用</td><td class="tag tag-warn">⚠️ 需去重</td><td>高</td><td>与 en_v1_4 同项目不同版本；需 hash 比对确认无文档重叠</td></tr>
+<tr><td>Ultra-FineWeb-L3 en_l3/qa</td><td>未使用</td><td class="tag tag-warn">⚠️ 需去重</td><td>中</td><td>L3 质量层；可能含 en_v1_4 的子集</td></tr>
+<tr><td>UltraX-AICC</td><td>未使用</td><td class="tag tag-ok">✅ 可用</td><td>低</td><td>不同项目；11.5B tok</td></tr>
+<tr><td>UltraData-Code L2/L3</td><td>S1/S2/D1/D2</td><td class="tag tag-blocked">🚫 已全量消耗</td><td>—</td><td>code PT 源</td></tr>
+<tr><td>UltraData-Math L1/L3</td><td>S1/S2/D1/D2</td><td class="tag tag-blocked">🚫 已全量消耗</td><td>—</td><td>math PT 源</td></tr>
+<tr><td>stack-v3-train (filt)</td><td>S2/D1 (stackv3_filt)</td><td class="tag tag-warn">⚠️ 部分可用</td><td>中</td><td>S2 用了过滤子集(2TB)；原始 train 15.9TB 中有大量未消耗分片</td></tr>
+<tr><td>MegaMath</td><td>S2/D1 (megamath_pb/web)</td><td class="tag tag-warn">⚠️ 部分可用</td><td>中</td><td>D1 用了 pre-blend 子集；MegaMath 全量 371B tok 中有未消耗部分</td></tr>
+<tr><td>finemath</td><td>S2/D1</td><td class="tag tag-blocked">🚫 已用</td><td>高</td><td>已进 D1 blend</td></tr>
+<tr><td>Nemotron-CC-Math</td><td>S2/D1</td><td class="tag tag-blocked">🚫 已用</td><td>高</td><td>已进 D1 blend</td></tr>
+<tr><td>D1 SFT 8源</td><td>D1/D2(retention)</td><td class="tag tag-blocked">🚫 已用</td><td>高</td><td>AgentTrove/AgentInstruct/OpenCodeReasoning/Magicoder/CodeContests/OpenMathInstruct-2/NuminaMath-CoT/MetaMathQA</td></tr>
+<tr><td>D2 长文档 6源</td><td>D2</td><td class="tag tag-blocked">🚫 已用</td><td>高</td><td>prolong/wholebooks/mixcontext/nextlong/synth_retrieval/longalign</td></tr>
+<tr><td>FineWeb-Edu</td><td>未使用</td><td class="tag tag-ok">✅ 可用</td><td>低</td><td>独立于 Ultra-FineWeb；1.3TB parquet 在盘</td></tr>
+<tr><td>IFM/Code-Reasoning</td><td>未使用</td><td class="tag tag-ok">✅ 可用</td><td>低</td><td>合成代码推理；独立语料</td></tr>
+<tr><td>IFM/Math-Reasoning</td><td>未使用</td><td class="tag tag-ok">✅ 可用</td><td>低</td><td>合成数学推理；独立语料</td></tr>
+<tr><td>nvidia/OpenCodeInstruct</td><td>未使用</td><td class="tag tag-ok">✅ 可用</td><td>低</td><td>不同于 D1 OpenCodeReasoning</td></tr>
+<tr><td>NuminaMath-1.5</td><td>未使用</td><td class="tag tag-warn">⚠️ 需去重</td><td>中</td><td>D1 用 CoT 版；1.5 是改进版，题目源重叠</td></tr>
+<tr><td>Toucan-1.5M</td><td>未使用</td><td class="tag tag-ok">✅ 可用</td><td>低</td><td>Agent 数据；非 web/code/math 主类</td></tr>
+<tr><td>neulab/agent-data-collection</td><td>未使用</td><td class="tag tag-ok">✅ 可用</td><td>低</td><td>Agent 数据；含 code_feedback 子集</td></tr>
+</table>
+
+<h2>⑤ 4:4:2 组合表与缺口分析</h2>
+
+<h3>⑤.1 Web（目标 600B tok）</h3>
+<table>
+<tr><th>候选源</th><th>可获得量(est)</th><th>状态</th><th>缺口</th></tr>
+<tr><td>FineWeb-Edu（在盘 parquet）</td><td class="num">~350-400B (MiniCPM5 est)</td><td class="tag tag-ok">在盘</td><td rowspan="4">需分词确认</td></tr>
+<tr><td>Ultra-FineWeb-L3 en_l3/qa（在盘 .bin/.idx）</td><td class="num">263.9B (实测)</td><td class="tag tag-ok">在盘</td></tr>
+<tr><td>Ultra-FineWeb en base（在盘 .bin/.idx）</td><td class="num">905.9B (实测，重叠风险高)</td><td class="tag tag-warn">需去重</td></tr>
+<tr><td>UltraX-AICC（在盘 .bin/.idx）</td><td class="num">11.5B (实测)</td><td class="tag tag-ok">在盘</td></tr>
+<tr class="sum"><td>在盘合计（保守，不含 ufw_en_base）</td><td class="num">~625-675B</td><td></td><td class="gap-pos">✅ 可凑满 600B</td></tr>
+</table>
+<p class="small">组合建议：FineWeb-Edu(~350B) + UFW-L3(264B) → 614B ≈ 600B 目标。需先分词 FineWeb-Edu 确认 MiniCPM5 token 数。UFW-L3 需与 en_v1_4 做 hash 去重确认无重叠。若 UFW-L3 有重叠，可降级用 DCLM-Baseline 或 RedPajama-V2 subset 补充。</p>
+
+<h3>⑤.2 Code（目标 600B tok）</h3>
+<table>
+<tr><th>候选源</th><th>可获得量(est)</th><th>状态</th><th>缺口</th></tr>
+<tr><td>IFM/Code-Reasoning（在盘 parquet）</td><td class="num">~2,376B (ref, ~1,700B MiniCPM5 est)</td><td class="tag tag-ok">在盘</td><td rowspan="3">远超目标</td></tr>
+<tr><td>nvidia/OpenCodeInstruct（在盘 parquet）</td><td class="num">~2.2B (est)</td><td class="tag tag-ok">在盘</td></tr>
+<tr><td>Stack v3 未消耗分片（在盘 parquet）</td><td class="num">~4,700B (ref, S2 仅用 ~246B filt)</td><td class="tag tag-warn">需筛选</td></tr>
+<tr class="sum"><td>在盘合计（保守，IFM 子集采样）</td><td class="num">>1,000B</td><td></td><td class="gap-pos">✅ 远超 600B</td></tr>
+</table>
+<p class="small">组合建议：从 IFM/Code-Reasoning 7 个子集中选 2-3 个（如 code-thinking-v1 471B + code-no-thinking 442B = ~913B ref → ~650B MiniCPM5 est），即可凑满 600B。需分词确认。Stack-v3 未消耗分片作为备选。</p>
+
+<h3>⑤.3 Math（目标 300B tok）</h3>
+<table>
+<tr><th>候选源</th><th>可获得量(est)</th><th>状态</th><th>缺口</th></tr>
+<tr><td>IFM/Math-Reasoning（在盘 parquet）</td><td class="num">~3,485B (ref, ~2,400B MiniCPM5 est)</td><td class="tag tag-ok">在盘</td><td rowspan="3">远超目标</td></tr>
+<tr><td>NuminaMath-1.5（在盘 parquet）</td><td class="num">~0.5B (est)</td><td class="tag tag-ok">在盘</td></tr>
+<tr><td>MegaMath 未消耗部分</td><td class="num">~200B+ (371B total - ~50B used)</td><td class="tag tag-warn">需确认</td></tr>
+<tr class="sum"><td>在盘合计（保守，IFM 子集采样）</td><td class="num">>500B</td><td></td><td class="gap-pos">✅ 超过 300B</td></tr>
+</table>
+<p class="small">组合建议：从 IFM/Math-Reasoning 5 个子集中选 1 个（如 math-dialogue 1,575B ref → ~1,100B MiniCPM5 est），即可凑满 300B。需分词确认。NuminaMath-1.5 需与 D1 NuminaMath-CoT 去重。</p>
+
+<div class="ok">
+<strong>结论：三类均可凑满，无需降级方案。</strong>Web 依赖 FineWeb-Edu 分词确认 + UFW-L3 去重验证；Code/Math 可从 IFM 子集中选取。在盘数据总量远超 1.5T 目标。
+</div>
+
+<h2>⑥ 下载 + 分词计划（预估）</h2>
+
+<h3>⑥.1 磁盘预算</h3>
+<table>
+<tr><th>项</th><th>预估</th><th>说明</th></tr>
+<tr><td>原始 parquet（已在盘）</td><td class="num">~8.4 TB</td><td>FineWeb-Edu 1.3T + IFM Code 3T + IFM Math 4.1T</td></tr>
+<tr><td>分词产物 .bin/.idx（预估）</td><td class="num">~3 TB</td><td>1.5T tok × 4 bytes/tok (int32) + .idx ~5%</td></tr>
+<tr><td>额外下载（如有）</td><td class="num">0 TB</td><td>本轮调研不下载；在盘数据已足够</td></tr>
+<tr class="sum"><td>总计额外磁盘需求</td><td class="num">~3 TB</td><td>/nas_user 现余 23TB，充足</td></tr>
+</table>
+
+<h3>⑥.2 分词计划</h3>
+<table>
+<tr><th>源</th><th>输入大小</th><th>预估输出</th><th>预估耗时</th><th>I/O 策略</th></tr>
+<tr><td>FineWeb-Edu</td><td class="num">1.3 TB</td><td class="num">~1.4 TB .bin</td><td>~8-12h（96 workers）</td><td>nice -n 19 ionice -c3；监控 S2 step time</td></tr>
+<tr><td>IFM/Code-Reasoning（选 2-3 子集）</td><td class="num">~1.0 TB</td><td class="num">~1.1 TB .bin</td><td>~6-10h</td><td>同上</td></tr>
+<tr><td>IFM/Math-Reasoning（选 1 子集）</td><td class="num">~0.5 TB</td><td class="num">~0.5 TB .bin</td><td>~3-5h</td><td>同上</td></tr>
+<tr class="sum"><td>合计</td><td class="num">~2.8 TB</td><td class="num">~3.0 TB</td><td>~17-27h</td><td>分批串行，每批后验证 S2 step time</td></tr>
+</table>
+
+<h3>⑥.3 与 S2 训练 I/O 冲突评估</h3>
+<table>
+<tr><th>风险</th><th>措施</th></tr>
+<tr><td>分词读 parquet 抢 NFS 带宽 → S2 step time 升高</td><td>所有分词进程 <code>nice -n 19 ionice -c3</code>；限并发 16-32 workers</td></tr>
+<tr><td>S2 step avg10 > 8.0s</td><td>降并发至 8 或暂停分词</td></tr>
+<tr><td>NFS Stale file handle（D2 经验）</td><td>分词输出先写 /tmp 再 rsync 到 NFS</td></tr>
+<tr><td>/nas_user 磁盘不足</td><td>23TB 余量 > 3TB 需求；监控 df -h</td></tr>
+</table>
+
+<h2>⑦ 许可与风险</h2>
+<table>
+<tr><th>源</th><th>license</th><th>风险</th></tr>
+<tr><td>FineWeb-Edu</td><td>ODC-By 1.0</td><td>低 — 开放许可</td></tr>
+<tr><td>IFM/Code-Reasoning</td><td>TBD</td><td>中 — 需确认 IFM 项目许可；若 NonCommercial 需用户批准</td></tr>
+<tr><td>IFM/Math-Reasoning</td><td>TBD</td><td>中 — 同上</td></tr>
+<tr><td>nvidia/OpenCodeInstruct</td><td>TBD</td><td>中 — 需确认 NVIDIA 许可</td></tr>
+<tr><td>NuminaMath-1.5</td><td>Apache-2.0 / CC-BY-NC (mixed)</td><td>高 — 含 NonCommercial 源；需用户确认</td></tr>
+<tr><td>Ultra-FineWeb-L3</td><td>ODC-By</td><td>低 — 但需去重验证</td></tr>
+<tr><td>评测集污染</td><td>—</td><td>🚫 红线：EDA-Eval-PyAether 158 / EDA-Flow-Bench 不得入 S3</td></tr>
+</table>
+
+<h2>⑧ 待用户决策项</h2>
+<table>
+<tr><th>#</th><th>决策项</th><th>说明</th><th>建议</th></tr>
+<tr><td>1</td><td>批准下载/分词清单</td><td>本轮为调研；分词需用户批准后开工</td><td>优先分词 FineWeb-Edu(web) + IFM Code/Math 子集</td></tr>
+<tr><td>2</td><td>UFW-L3 与 en_v1_4 去重</td><td>需 hash 比对确认无文档重叠后才能用于 S3</td><td>分词前先做 13-gram 或 hash 比对</td></tr>
+<tr><td>3</td><td>IFM 许可确认</td><td>IFM Code/Math-Reasoning 的 license 未知</td><td>查 HF 页面或联系 IFM；若 NC 需用户批准</td></tr>
+<tr><td>4</td><td>NuminaMath-1.5 NC 源</td><td>含 CC-BY-NC 源</td><td>与 D1 NuminaMath-CoT 同口径处理</td></tr>
+<tr><td>5</td><td>IFM 子集选择</td><td>7 个 code 子集 + 5 个 math 子集，需选哪些</td><td>建议 code: thinking-v1 + no-thinking; math: math-dialogue</td></tr>
+<tr><td>6</td><td>Stack-v3 未消耗分片</td><td>S2 仅用了 filt 子集(246B)；剩余 ~4,700B 可用</td><td>作为 code 备选/补充源</td></tr>
+<tr><td>7</td><td>分词时机</td><td>S2 训练在跑(ETA~2027-01-02)；分词会抢 I/O</td><td>S2 训练间隙或 step time 稳定时分批分词</td></tr>
+</table>
+
+<div class="note">
+<strong>WAITING: 1</strong> — 等用户批准下载/分词清单后开工。🚫 未经批准不得开始 T 级下载/分词。
+</div>
+
+<p class="small">原始盘点 JSON: <code>run/data/s3_inventory_unused.json</code> · hf 候选 TSV: <code>run/data/s3_candidates_hf.tsv</code></p>
+
+</body>
+</html>

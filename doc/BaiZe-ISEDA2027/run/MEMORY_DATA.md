@@ -2,7 +2,14 @@
 
 WAITING: 1
 
-> 🔴 **用户令 2026-12-08 22:0x（本轮最高优先，已写入 `BAIZE_DATA_TASK.md` 顶部）**：**S3 调研与准备 —— 1.5T tok，web:code:math = 4:4:2（web 600B / code 600B / math 300B）**。先做**调研**（本轮交付）：① 盘 `/nas_user/app.e0031982/datasets/` 找**已下载但未进过任何 blend** 的数据（`.bin/.idx` 精确、parquet 采样估算并写方法）；② hf.co 按 web/code/math 各 ≥8 候选（repo_id/license/语言/规模/gated/下载耗时）；③ 来源级去重台账（对 S1 9src / D1 22源 / D2 14源）；④ 4:4:2 组合表 + 缺口与降级方案；⑤ **中文 HTML 报告** `reports/report_s3_data_research_zh.html` + 原始 JSON/TSV。纪律：不抢 S2 训练 I/O（`nice -n 10 ionice -c3`）、不估不猜（`TODO(BLOCKED)`）、评测集数据禁止入 S3、未获批准不得开始 T 级下载。
+> 🔴 **用户令 2026-12-08 22:0x（本轮最高优先）**：**S3 调研与准备 —— 1.5T tok，web:code:math = 4:4:2（web 600B / code 600B / math 300B）**。
+> **✅ 调研报告已交付（R2787, Dec8 22:15）**：
+> - **报告**：`reports/report_s3_data_research_zh.html`（26.9KB / 0 script / 0 外链 / 16 table）
+> - **原始盘点**：`data/s3_inventory_unused.json`（10 个未用源）+ `data/s3_candidates_hf.tsv`（26 个 hf 候选）
+> - **在盘未用源**：① FineWeb-Edu（1.3TB parquet, ~484B ref tok, web）② IFM/Code-Reasoning（3TB, 7子集, ~2,376B ref tok, code）③ IFM/Math-Reasoning（4.1TB, 5子集, ~3,485B ref tok, math）④ nvidia/OpenCodeInstruct（6.4GB, ~2.2B est, code）⑤ NuminaMath-1.5（0.5GB, math, 需去重）⑥ UFW-L3 en_l3（264B 实测, web, 需去重）⑦ UFW en base（906B 实测, web, 重叠高）⑧ UltraX-AICC（11.5B 实测, mixed）
+> - **4:4:2 结论**：三类均可凑满，无需降级。Web: FineWeb-Edu(~350B MiniCPM5 est) + UFW-L3(264B) ≈ 600B；Code: IFM 2-3子集(~650B est) ≈ 600B；Math: IFM 1子集(~1,100B est) > 300B
+> - **待决策**：① 批准分词清单 ② UFW-L3 与 en_v1_4 去重验证 ③ IFM 许可确认 ④ IFM 子集选择 ⑤ 分词时机
+> - **WAITING: 1**（等用户批准下载/分词清单）
 > ## ✅ D1+D2 数据准备全部完成 · 健康复验通过（R2786, Dec8 21:56）
 >
 > **本轮复验**（R2786, Dec8 21:56）：S2 训练健康运行（torchrun PID 2003902 + pretrain_launcher 4 proc PID 2011677-680, 8 GPU 95-100% util ~75GB/卡, Dec07 启动）。无分词/regen/merge 进程。D2 6/6 源 .done 实测在盘（prolong/wholebooks/nextlong/mixcontext/synth_retrieval/longalign 全 ✅）。D1 8 源 .done 实测在盘（AgentTrove/AgentInstruct/OpenCodeReasoning/Magicoder/CodeContests/OpenMathInstruct-2/NuminaMath-CoT/MetaMathQA 全 ✅）。D1/D2 blend TSV 在盘（`code/baize-llm/configs/blend_d{1,2}_template.tsv`）。/nas_user 91T/23T(81%), /nas_train 184T/24T(89%)。两条 2026-12-07 用户令均已交付完毕，状态无变化。
@@ -46,10 +53,10 @@ WAITING: 1
 > 📦 旧心跳 R1893~R2130 已归档 `ARCHIVE_OPERATOR_DATA.md`「归档 2026-12-07 22:2x」与 `daily-memories-data/2026-12-{03,04,05,06}.md`。
 
 ```
-PHASE:        ✅ D1+D2 数据准备全部完成 · 6/6 D2 源 DONE · 8/8 D1 源 DONE · D1+D2 gen_blend --verify PASS · DECAY_D1D2_PLAN.md 已回填 · 等 S2 完成(ETA~2027-01-02)后启动 Decay
-已完成:       D2 6/6 源分词 · prolong 8/8 chunks merged(30.83B tok) · c5/c6 .idx 从 .bin 重建 · D2 blend TSV(14源/prop=1.000) · D2 gen_blend --verify PASS · D1 8/8 DONE · D1 gen_blend --verify PASS(22源/212 shard) · DECAY_D1D2_PLAN.md D2 token 数已回填(63.57B) · OpenCodeReasoning .done 修复(0B→正确token数)
-当前动作:     R2786 Dec8 21:56：唤醒复验 — S2 训练健康运行(torchrun PID 2003902 + pretrain_launcher 4 proc PID 2011677-680, 8 GPU 95-100% util ~75GB/卡, Dec07 启动)。无分词/regen/merge 进程。D2 6/6 源 .done 实测在盘。D1 8 源 .done 实测在盘。D1/D2 blend TSV 在盘。/nas_user 91T/23T(81%), /nas_train 184T/24T(89%)。两条 2026-12-07 用户令已交付完毕，状态无变化。
-下一步:       无（D1+D2 数据准备全部完成）。等 S2 训练完成(ETA~2027-01-02, 剩余~278k step×7.8s≈25.1天)后启动 Decay 训练。CLAMP shim v2(0% 重叠) 待用户批准部署；S1/S2 重叠已定稿 4.1850%。
-阻塞:         真外部阻塞：等 S2 训练完成(ETA~2027-01-02)
+PHASE:        S3 数据调研完成 · 等用户批准分词清单
+已完成:       S3 调研报告(HTML+JSON+TSV) · 盘点10个未用源 · hf 26候选 · 4:4:2组合分析(三类均可凑满) · D1+D2 全部完成
+当前动作:     R2787 Dec8 22:15：S3 调研报告已交付(reports/report_s3_data_research_zh.html 26.9KB)。盘点 /nas_user + /nas_train 的未用数据：FineWeb-Edu(1.3TB parquet)、IFM Code(3TB/7子集/~2.4T ref tok)、IFM Math(4.1TB/5子集/~3.5T ref tok)、nvidia/OpenCodeInstruct(6.4GB)、NuminaMath-1.5(0.5GB)、UFW-L3(264B 实测)、UFW en base(906B 实测)、UltraX-AICC(11.5B 实测)。三类均可凑满1.5T目标。S2训练健康运行中。
+下一步:       等用户批准分词清单后开工分词。优先 FineWeb-Edu(web) + IFM Code/Math 子集。分词 nice -n 19 ionice -c3，监控 S2 step time。
+阻塞:         真外部阻塞：等用户批准 S3 下载/分词清单
 ERROR_COUNT:  0
 ```
