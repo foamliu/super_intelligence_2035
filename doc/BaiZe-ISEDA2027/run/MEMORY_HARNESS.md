@@ -1,17 +1,26 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-09 05:21:08)
 ```
-PHASE:        9×200 run3 RUNNING · 184 pending across 4 arms
+PHASE:        9×200 run3 RUNNING · 185 pending across 4 arms
 已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS · user order 21:2x COMPLETE
-当前动作:     wake965 05:18 · 4 arms all alive (bun procs 5-22% CPU) · 5min=2 patches 15min=10 → ~40/h · ETA ~09:50 · key1 serving 4 arms (intermittent 429 but retries succeed) · key2 still 429 (quota-dead until ~06:23)
-下一步:       monitor 5min sliding window; key2 revives ~06:23 (no new arm to start — all 4 pending arms already running); 09:30 transition if not done; run3 should finish ~09:50
-阻塞:         无 (key1 HTTP200 alive on :9100; key2 quota-dead ~1h left; :9090 down but not in use)
+当前动作:     wake966 05:25 · 4 arms all alive (bun procs 2-17% CPU) · 5min=1 patch 10min=3 → ~18/h · ETA ~15:40 (past 09:30 night window) · key1 HTTP200 0×429 · key2 quota-dead until ~06:23
+下一步:       monitor 5min sliding window; key2 revives ~06:23 (could scale up if key1 also healthy); 09:30 transition → 1 arm only; run3 may not finish today at current rate
+阻塞:         无 (key1 HTTP200 alive on :9100 serving 4 arms; key2 quota-dead ~1h left; :9090 down but not in use)
 ERROR_COUNT:  0
 ```
 
-## ✅ wake965 05:18 · run3 90.1% (1621/1800) · 4 arms active · ~40 patches/h · ETA ~09:50 · key1 healthy
+## ✅ wake966 05:25 · run3 89.7% (1615/1800) · 4 arms active · ~18 patches/h · key1 HTTP200 0×429
+
+- **Progress**: 1615/1800 (89.7%), 185 pending: arm4=52 arm5=19 arm6=80 arm7=34 (arm0/1/2/3/8 done 200/200 each)
+- **Throughput**: 5min=1, 10min=3 → ~18 patches/h (lower than wake965's 40/h — arms on long cases: arm4 19min, arm5 16min, arm6 1.5min, arm7 16min on current cases); ETA = 185/18 ≈ 10.3h → ~15:40 (extends past 09:30 night window end)
+- **4 arms all verified alive** (bun procs consuming CPU): arm4(bun 4050842, 1133s, 10.4%), arm5(bun 80600, 996s, 9.3%), arm6(bun 1081738, 98s, 16.3%), arm7(bun 91216, 938s, 2.4%)
+- **5min sliding window**: 1 patch (NOT stalled); arms working on long cases (arm4/arm5/arm7 all 16-19min on current case, timeout=1800s)
+- **Gateway**: dual-key proxy PID 3566007 on :9100 HTTP 200 alive (16h uptime); 0×429 in last 50 log lines; :9090 down but NOT in use
+- **429 status**: key1(project)=healthy, 0×429; key2(personal)=still quota-dead (canary HTTP 429, revives ~06:23)
+- **Token budget**: key2(personal)=100M used (dead ~1h left); key1(project)=healthy, serving 4 arms
+- **Night window**: 18:30-09:30, ~4h remaining; after 09:30 only personal key 1 arm continues (if key2 revived) — at current 18/h rate, ~72 cases in 4h, leaving ~113 for day shift (1 arm ~54 cases/9h) → run3 may NOT finish today, spills to next night window
+- **21:2x user order**: COMPLETE — v3 report at `reports/report_harness_9way_ablation_run2_v3_zh.html`, DEDUPE_PASS (900/900, dup_dropped=0)
 
 - **Progress**: 1621/1800 (90.1%), 184 pending: arm4=51 arm5=18 arm6=82 arm7=33 (arm0/1/2/3/8 done 201/200 each)
 - **Throughput**: 5min=2, 10min=5, 15min=10 → ~40 patches/h; ETA = 184/40 ≈ 4.6h → ~09:50 (just past 09:30 night window end)
