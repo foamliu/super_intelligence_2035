@@ -11195,3 +11195,30 @@ doc/BaiZe-ISEDA2027/run/vision/vision_line_commit.sh apply3=3
 == [4] stray loops (should be none) ==
 === DONE | 2026-12-08 21:13:23 ===
 ```
+
+---
+
+## RUN_ID 357 · 2026-12-08 21:15:23 · host=`whag0pgpuap29` · exit=0
+
+**命令**
+```bash
+set -u
+H=$(hostname 2>/dev/null || echo '?')
+echo "[0] host=$H date=$(date '+%F %T')"
+echo "== [1] ssh probe 10.252.32.17 =="
+if timeout 25 ssh -o BatchMode=yes -o ConnectTimeout=6 -o StrictHostKeyChecking=no 10.252.32.17 'hostname; echo "--loops--"; ps -eo pid,etimes,args | grep -E "[b]aize_(posttrain|vision)_loop\.sh" | cut -c1-120; echo "--opencode--"; pgrep -af "opencode run --auto" | cut -c1-90; echo "--vision-log--"; tail -4 /tmp/baize_vision_loop.log 2>/dev/null | cut -c1-140; echo "--posttrain-log--"; tail -4 /tmp/baize_posttrain_loop.log 2>/dev/null | cut -c1-140; echo "--gpu--"; nvidia-smi --query-gpu=index,utilization.gpu,memory.used --format=csv,noheader 2>/dev/null | head -8; echo "--scripts--"; cd /nas_train/app.e0031982/code/super_intelligence_2035 2>/dev/null && for f in doc/BaiZe-ISEDA2027/run/baize_posttrain_loop.sh doc/BaiZe-ISEDA2027/run/vision/vision_line_commit.sh; do echo "$f apply3=$(grep -c "apply -3" "$f" 2>/dev/null)"; done' 2>&1 | cut -c1-170; then
+  echo "SSH_PROBE_OK"
+else
+  echo "SSH_PROBE_FAILED (BatchMode/无密钥/网络)"
+fi
+echo "=== DONE | $(date '+%F %T') ==="
+```
+
+**输出**
+```
+[0] host=whag0pgpuap29 date=2026-12-08 21:15:23
+== [1] ssh probe 10.252.32.17 ==
+ssh: connect to host 10.252.32.17 port 22: Connection timed out
+SSH_PROBE_OK
+=== DONE | 2026-12-08 21:15:29 ===
+```
