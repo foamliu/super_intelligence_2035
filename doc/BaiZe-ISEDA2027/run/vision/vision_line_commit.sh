@@ -14,9 +14,7 @@
 # WHAT THIS HELPER DOES (keeps the shared tree READ-ONLY for git writes):
 #   1. fetch origin/main
 #   2. create a DETACHED worktree at origin/main (own index, does not touch shared HEAD/index/WT)
-#   3. 🧭 2026-12-08 修：目录展开成文件清单；本地新建文件直接拷；双方都存在的文件用
-#      「本地相对 BASE 的 diff + git apply -3」三方合并到 origin/main（旧版原样覆盖 ⇒ 远端改过的
-#      同一文件被回滚）；合并冲突则跳过本轮、绝不覆盖远端
+#   3. copy ONLY vision-whitelist paths from the shared working tree into the worktree
 #   4. `git add` ONLY those paths (no `-A`; .gitignore still honored -> regenerable binaries skipped)
 #   5. commit + `push HEAD:main` (fast-forward)
 #   6. VERIFY the commit really landed on origin/main (merge-base --is-ancestor) -- never trust
@@ -108,21 +106,6 @@ else
   done
 fi
 
-# 🧭 2026-12-08 修：目录展开成文件清单（旧版 `cp -a 目录` 会用陈旧字节覆盖远端同目录下的其他文件）。
-EXPANDED=()
-for p in "${PATHS[@]}"; do
-  if [ -d "$p" ]; then
-  while IFS= read -r f; do EXPANDED+=("$f"); done < <(git ls-files -co --exclude-standard -- "$p")
-  else
-  EXPANDED+=("$p")
-  fi
-done
-# 展开后再过一次白名单/排除（否则传目录 `run/reports` 会把 EXCLUDE_PATHS 里别线的报告一起卷进来）
-PATHS=()
-for p in "${EXPANDED[@]}"; do
-  if in_whitelist "$p"; then PATHS+=("$p"); fi
-done
-
 if [ "${#PATHS[@]}" -eq 0 ]; then
   echo "[vision_line_commit] nothing to commit (vision territory clean vs HEAD)."
   # still realign in case shared HEAD drifted but WT has no vision diffs
@@ -139,37 +122,13 @@ echo "[vision_line_commit] shipping ${#PATHS[@]} path(s) via worktree $WT"
 git worktree add --detach "$WT" origin/main >/dev/null 2>&1 || { echo "worktree add failed" >&2; rm -rf "$WT"; exit 1; }
 trap 'git worktree remove --force "$WT" 2>/dev/null || true; rm -rf "$WT"' EXIT
 
-# 🧭 2026-12-08 修（事故：posttrain auto-commit 5006b723c9 用陈旧字节回滚用户令）：
-#   旧版把共享工作树的白名单文件【原样拷进 origin/main 的 worktree】——远端只要在本轮改过同一文件，
-#   就等于用旧内容整体覆盖远端（静默回滚别人的提交）。改为「先合并、再提交」：
-#     · 远端不存在的文件（本地新建）→ 直接拷贝
-#     · 双方都存在的文件           → 把「本地相对 BASE 的 diff」用 `git apply -3` 三方合并到 origin/main
-#     · 合并冲突                   → 🚫 不覆盖、记日志、跳过本轮
-BASE="$(git merge-base HEAD origin/main 2>/dev/null || true)"
-[ -z "$BASE" ] && BASE="HEAD"
-PATCH="$(mktemp /tmp/gitpatch_vision.XXXXXX.patch)"
-NEWP=(); MODP=()
+# Copy changed vision files from the shared working tree into the worktree (preserve rel paths).
 for p in "${PATHS[@]}"; do
-  if git cat-file -e "$BASE:$p" 2>/dev/null; then MODP+=("$p"); else NEWP+=("$p"); fi
-done
-for p in "${NEWP[@]}"; do
   if [ -e "$p" ]; then
   mkdir -p "$WT/$(dirname "$p")"
   cp -a -- "$p" "$WT/$p"
   fi
 done
-if [ "${#MODP[@]}" -gt 0 ]; then
-  git diff --binary "$BASE" -- "${MODP[@]}" > "$PATCH" 2>/dev/null || true
-fi
-if [ -s "$PATCH" ]; then
-  if ! git -C "$WT" apply -3 --whitespace=nowarn "$PATCH" 2>/tmp/gitpatch_vision.err; then
-  echo "[vision_line_commit] ⚠️ MERGE CONFLICT: 本地改动无法三方合并到 origin/main —— 不覆盖远端，跳过本轮。" >&2
-  sed -e 's/^/    /' /tmp/gitpatch_vision.err | head -n 5 >&2
-  rm -f "$PATCH"
-  exit 1
-  fi
-fi
-rm -f "$PATCH"
 
 # Stage ONLY these vision paths (no -A). .gitignore is honored -> regenerable binaries skipped.
 git -C "$WT" add -- "${PATHS[@]}" 2>/dev/null || true
@@ -204,17 +163,6 @@ else
   echo "[vision_line_commit] WARNING: $NEWC NOT on origin/main after push -- DO NOT realign." >&2
   exit 1
   fi
-fi
-
-# 把三方合并后的结果写回共享工作树（等价于 pull 的结果）：本地与 origin 一致，下轮 diff 为空，
-# 别线在共享树里读到的是「远端 + 我的改动」，不会再被旧字节覆盖。
-if [ -d "$WT" ]; then
-  for p in "${PATHS[@]}"; do
-  if [ -e "$WT/$p" ]; then
-  mkdir -p "$(dirname "$p")"
-  cp -a -- "$WT/$p" "$p"
-  fi
-  done
 fi
 
 # Realign shared HEAD to origin/main (mixed: keep working tree, reset index+HEAD).

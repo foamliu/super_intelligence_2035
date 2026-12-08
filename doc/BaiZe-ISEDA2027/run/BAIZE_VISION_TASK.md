@@ -1,10 +1,5 @@
 # BAIZE_VISION_TASK.md
 
-> ## 🔴 运维令 · 2026-12-08 21:0x（**重启 vision loop 以加载修好的 auto-commit**）
-> `vision/vision_line_commit.sh` 已修：不再把共享工作树的文件原样拷进 origin/main 的 worktree（那会静默回滚远端对同一文件的改动），改为「本地 diff + `git apply -3` 三方合并；冲突则跳过本轮、绝不覆盖」。
-> **本条生效前提**：`.17` 上的 `baize_vision_loop.sh` 仍在跑旧进程（bash 按需读脚本）⇒ 请**在本轮唤醒里重启一次 loop**：
-> `pkill -f baize_vision_loop.sh` → `setsid bash -lc "exec bash /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/baize_vision_loop.sh" > /tmp/baize_vision_loop.log 2>&1 < /dev/null &` → 确认新 PID + `tail` 日志有 `invoking cline` 且无 `No such file`（重启 loop 不影响训练/eval，只换编排进程）。
-
 > 🧹 **2026-11-30 清理**：本任务书已做二次「去禁令化」+ 体积清理（40KB→本版）。所有已闭合历史令归档至 `ARCHIVE_OPERATOR_VISION.md`。判断标准不变：**保留防伪底线（不编造数字/文献、负结果照写），删除一切限制尝试与创造力的禁令。默认立场：你有权自主决定技术路线、实验设计与工具选择；用证据说话，用结果说服。**
 
 ---
