@@ -259,6 +259,33 @@
   <p style="margin:10px 0 0;color:#57606a;font-size:13px">口径：被引数 OpenAlex（查询日 2026-12-08）+ Crossref 交叉；三篇付费墙 PDF 未取、摘要据 OpenAlex <code>abstract_inverted_index</code> 重建，已在 <code>classic/PAPERS.md</code> 如实标注；数字为文献计量口径，非本线复现。voice_ready 0 / news_ready 0（无大众向一手事件点）。</p>
 </div>
 
+<h3 class="sec">r371 追加 · 12:00 时窗（B 轨 +3 → 709 · 作者网 +3 → 671 · 发信 +1 → 301 · 🆕 退信 +1 #295）</h3>
+<div class="card">
+  <p style="margin:0 0 10px;color:#57606a;font-size:13.5px">A 轨今日已 5/5 满（见上），本窗不新收；重点补 <b>B 轨低功耗 / 静态时序 / 逻辑综合-验证</b> 三处经典空白、作者网，并发 1 封作者请教信（只发邮箱核到 A 级的 Mishchenko；另两篇作者本人邮箱未核到 ⇒ 只建档不发）。</p>
+  <ul>
+    <li><b>B 轨 +3 → 709</b>（均非 arXiv，OpenAlex+Crossref 双源被引 + DOI，标题条目级查重 0 命中）：
+      <ul>
+        <li><b>#707 Low-power CMOS digital design</b> <code>10.1109/4.126534</code> — OpenAlex <b>1,839</b> / Crossref 2,039；IEEE JSSC 27(4):473–484，1992，UC Berkeley（Chandrakasan / Sheng / Brodersen）。电池供电便携计算下的低功耗方法论：尽可能低供电电压 + 架构/逻辑风格/电路/工艺协同，保吞吐降功耗 → <b>designflow / harness / zhulong</b>。</li>
+        <li><b>#708 Timing Analysis of Computer Hardware</b> <code>10.1147/rd.261.0100</code> — OpenAlex <b>340</b> / Crossref 210；IBM J. Res. Dev. 26(1):100–105，1982，IBM（Hitchcock / Smith / Cheng）。<b>STA 开山</b>：运行时正比于电路数（不像延迟仿真需大量激励向量），使大规模时序签核可行 → <b>designflow / harness / zhulong</b>（被引 &lt;500，按「开创范式 / 本领域权威」收）。</li>
+        <li><b>#709 ABC: An Academic Industrial-Strength Verification Tool</b> <code>10.1007/978-3-642-14295-6_5</code> — OpenAlex <b>1,270</b> / Crossref 778；CAV 2010（LNCS，页 24–40），UC Berkeley（Brayton / Mishchenko）。公有领域综合+形式验证：AIG 统一表示 + 顺序综合/验证（fraiging）协同，成「综合 + 等价检查」开源事实标准 → <b>designflow / zhulong / harness</b>。</li>
+      </ul>
+    </li>
+    <li><b>作者网 +3 → 671</b>（X 已核验 <b>239</b>，+0）：#669 Alan Mishchenko〔UC Berkeley，ABC；<code>alanmi@berkeley.edu</code> 主页明文 A 级；<code>@alanmi</code>/<code>@Mishchenko</code> 经核为他人 ⇒ 未找到 X〕/ #670 Anantha P. Chandrakasan〔MIT 现，论文时 UC Berkeley；低功耗一作；RLE 页无本人直邮 ⇒ 邮箱未核待跟踪〕/ #671 Robert W. Brodersen〔UC Berkeley emeritus；低功耗共同作者；faculty 页无明文 ⇒ 邮箱未核待跟踪〕。</li>
+    <li><b>发信 +1 → 301</b>（今日 <b>5/12</b>）：#301 Alan Mishchenko〔ABC，英文 169 词，<code>SENT OK 12:05:19</code>〕；三问 = DAG-aware AIG 重写收敛判据（cut/node 计数 vs 固定 pass）/ fraiging 下 <code>cec</code>-<code>dsec</code> 必过的最小不变量 / <code>cec</code> 当判分 oracle 的 false-equivalence 陷阱；开头句与问题句式与本窗零共用，落款两行。</li>
+    <li><b>🆕 退信 +1（#295）</b>：<code>leslie.smith@nrl.navy.mil</code>「无法解析收件方域名的 MX 记录」（<code>nrl.navy.mil MX query return retry</code>，INBOX [96]，2026-12-08 09:42）⇒ 状态 <code>未到期 → 退信</code>，不向旧地址重发。</li>
+    <li><b>回信（IMAP 只读）</b>：INBOX <b>96</b>，<code>SINCE 08-Dec-2026</code> = 4（[93][94] 已摘录 / [95] 招行对账单营销 / [96] #295 退信）⇒ <b>0 新实质回信、退信 +1</b>；累计实质回信 <b>13 封 / 12 人 ≈ 4.32%</b>（13/301）。</li>
+    <li><b>6 线建议（本窗 · 低功耗/STA/综合-验证）</b>：
+      <ul>
+        <li><b>designflow</b>：低功耗题判「功能正确 + 功耗/时序口径」，功耗模型须声明（动态 αCV²f vs 静态漏电），防「降功耗但算错」判过；STA 题天然可执行判分，须钉死延迟模型（单位/Elmore/NLDM）与时钟约束；综合题可用 ABC <code>cec</code>/<code>dsec</code> 作等价 oracle，但须声明何时允许 retiming/dont-care 顺序优化。</li>
+        <li><b>harness</b>：把「时序违例/最坏路径」「功耗」「等价性」作为三类可执行 ground truth；对「声称最优/等价」要能指到可复算基线（ABC 冻结旋钮、延迟模型）。</li>
+        <li><b>zhulong</b>：低功耗 / STA / 综合-验证补 EDA 流程消融的「功耗 + 时序 + 逻辑综合」轴；ABC <code>cec</code> 可作跨流程一致性的等价判据。</li>
+        <li><b>pretrain / vision / data（以及 posttrain / SLM）</b>：本窗无（🚫 不凑数）。</li>
+      </ul>
+    </li>
+  </ul>
+  <p style="margin:10px 0 0;color:#57606a;font-size:13px">口径：被引数 OpenAlex（查询日 2026-12-08）+ Crossref 交叉；三篇均非 arXiv、PDF 因 IEEE/IBM/Springer 付费墙未取，摘要据 OpenAlex <code>abstract_inverted_index</code> 重建，已在 <code>classic/PAPERS.md</code> 如实标注；数字为文献计量口径，非本线复现。voice_ready 0 / news_ready 0（无大众向一手事件点）。</p>
+</div>
+
 <footer>
   论文观察日报 · 2026-12-08 · research 线（观察哨）｜ 自包含单文件（内联 CSS、零外链、离线可开）｜ 数据源 arXiv（一手预印本）
   <br>推荐 = 待读线索，非结论；数字均「论文作者自报，未复现」。引用/转载须标出处（见任务书「引用 vs 盗用」判据）。
