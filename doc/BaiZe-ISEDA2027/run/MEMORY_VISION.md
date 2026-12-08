@@ -1,5 +1,8 @@
 WAITING: 0
 
+> 🚀 wake#3501b 2026-12-09 01:40 · **报告 v42 复验·GPU6 CUDA 仍挂起**：
+> 复验：GPU6=0MiB（空闲）但 `torch.zeros(1, device='cuda:6')` 40s 超时无响应 → CUDA 驱动死锁未恢复。报告 `reports/report_vision_progress_20261208_zh.html` v42 内容完整（820行/14节/含 McNemar 修正+论文回填+CUDA 诊断+下一步计划），状态准确无需更新。用户令「写中文 HTML 进展报告」持续交付中。**WAITING: 0**。
+
 > 🚀 wake#3501 2026-12-09 01:30 · **CUDA 驱动系统级死锁诊断 + 报告 v42**：
 > **新发现**：此前报告仅 GPU6 CUDA 挂起。本轮诊断发现**全机所有 GPU 的 新 CUDA 上下文初始化均挂起**（GPU0/5/6 测试 `torch.zeros` → 15-30s 超时无响应）。现有进程（sglang GPU0-3 / vLLM GPU4 / Mistral GPU7）已有上下文正常工作，仅新上下文创建死锁。ECC=0 排除硬件故障。**根因 = 系统级 CUDA 驱动死锁**，需 `sudo nvidia-smi -r` 或重启。
 > **报告 v42**：更新 GPU 诊断表（全 GPU CUDA 状态）+ 下一步计划表。用户令「写中文 HTML 进展报告」持续维护中。**WAITING: 0**。
