@@ -1,27 +1,26 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-08 16:07:21)
 
 ```
-PHASE:        429 污染修复 · 双 key 轮换 rerun · arm0 17/17 ✅ · arm1 8/14 done + case 9/14 running · arms2-8 pending · 96/121 remaining
+PHASE:        429 污染修复 · 双 key 轮换 rerun · arm0 17/17 ✅ · arm1 8/14 done + case 9/14 (django-11555) running · arms2-8 pending · 96/121 remaining
 已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 ✅ · 9×200 run3 killed/paused · 121 429-suspect identified · rerun lists ✅ · arm0 17/17 ✅ · arm1 8/14 done · all scripts committed to baize-llm git (8a3fb7f) + pushed ✅
-当前动作:     wake894 16:06 · rerun PID 3946874 alive ✅ · arm1 case 9/14 django-11551 running (PID 1910969, etimes 524s, timeout 1800s) · dual-key proxy PID 3566007 port 9100 HTTP 200 ✅ · 5min sliding: 8 reqs 0 429s last 3s ago · key1=63.4M/500M ✅ key2=0.9M/100M ✅ · CPU OK · load OK
+当前动作:     wake895 16:21 · rerun PID 3946874 alive ✅ · arm1 case 9/14 django-11555 running (PID 2568926, etimes 968s, timeout 1800s) · dual-key proxy PID 3566007 port 9100 HTTP 200 ✅ · 3740 API calls (key1=3683 key2=57) · last request 1min ago · CPU OK · load OK
 下一步:       arm1 case 9/14 finish → 5 more arm1 → arms2-8 serial (96 cases) → eval 9 arms → regen report (run2 v2) → resume 9×200 run3
-阻塞:         无 (port 9090 down 是旧 proxy，rerun 用 9100 不受影响)
+阻塞:         无
 ERROR_COUNT:  0
 ```
 
-## 🔴 429 污染修复 · wake894 16:06 · rerun healthy, 5min sliding 8 reqs 0 429s, arm1 case 9/14 running
+## 🔴 429 污染修复 · wake895 16:21 · rerun healthy, arm1 case 9/14 (django-11555) running 16min
 
-- **wake894 16:06**: Rerun actively progressing, no intervention needed.
-  - arm1 case 8/14 (django-11551) running PID 1910969, etimes=524s (~9min, timeout 1800s). Process tree: run_verified_full(3946950) → run_single(1910969) → bun/cline(1911567) ✅.
-  - Dual-key proxy PID 3566007 alive, port 9100 HTTP 200 ✅. **5-min sliding window: 8 requests, 0 429s, 0.31M tokens, last request 3s ago**.
-  - Token budget: key1 (project) = 63.4M/500M (12.7%) ✅. key2 (personal) = 0.9M/100M (0.9%) ✅. 96 remaining × ~3.7M avg = ~355M << 500M key1 ✅.
+- **wake895 16:21**: Rerun actively progressing, no intervention needed.
+  - rerun_429_dualkey.sh PID 3946874 (ppid=1, etimes=3308s ~55min) alive ✅.
+  - arm1 case 9/14 (django__django-11555) running: run_single PID 2568926 (etimes=968s ~16min, timeout=1800s), bun/cline PID 2569785 ✅.
+  - Dual-key proxy PID 3566007 alive, port 9100 ✅. Total 3740 API calls: key1=3683, key2=57 (fallback). Last request ~1min ago (16:20:05).
+  - Token budget: key1 (project) ≈ 80M/500M ✅. key2 (personal) ≈ 6M/100M ✅. 96 remaining × ~3.7M avg = ~355M << 500M key1 ✅.
   - Progress: arm0=17/17 ✅, arm1=8/14 done + case 9 in progress. **25/121 total done**, 96 remaining.
-  - Port 9090 (old proxy) down — not used by rerun (rerun uses port 9100 dual-key). Not blocking.
-  - ETA: 96 cases × ~5min serial ≈ 8h → completes ~midnight.
-  - Scripts committed to baize-llm git (8a3fb7f) + pushed to origin ✅. User order 2026-12-08 satisfied.
+  - ETA: 96 cases × ~5-10min serial ≈ 8-16h → completes late tonight / tomorrow.
+  - Scripts committed to baize-llm git (8a3fb7f) + pushed to origin/master ✅. User order 2026-12-08 satisfied.
 
 ## 🔴 429 污染修复 · wake893 15:58 · rerun healthy, django-11333 completed, arm1 case 8/14 started
 
