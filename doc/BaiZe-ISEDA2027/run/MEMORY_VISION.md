@@ -1,6 +1,9 @@
 WAITING: 0
 
-> 🚀 wake#3507 2026-12-09 02:15 · **心跳·论文 clean compile 验证·GPU6 CUDA 仍死锁**：
+> 🚀 wake#3508 2026-12-09 02:26 · **心跳·GPU6 CUDA 死锁持续·报告 v43 已交付·无新进展可做**：
+> 复验：GPU6=0MiB 但 `torch.zeros(1,device='cuda:6')` 20s 超时。全机新 CUDA 上下文初始化均挂起（系统级驱动死锁）。报告 v43（820 行）已在 origin/main（commit b98ead4798）。论文 6_domain_rl.tex clean compile 通过。全实验闭合·P6 阻塞·无 sudo 无法 reset。research daily 2026-12-08 建议测「冻结 encoder + 轻头」基线与流式证据子集，均需 GPU6 ⇒ 当前不可执行。**WAITING: 0**。
+
+> 📦 wake#3507（2026-12-09 02:15·心跳·论文 clean compile 验证）已降级至 `daily-memories-vision/2026-12-09.md`。
 > NeurIPS 论文 clean compile 验证通过（pdflatex×2+bibtex+pdflatex，0 undefined / 0 errors / 7 pages）。P1 表格 p 值已在 origin/main 正确（0.011 显著负），本地工作树此前因 git pull 失败（别线 MEMORY_DATA.md 冲突）而 stale，本轮手动对齐。报告 v43 已在 origin/main。GPU6 `torch.zeros(1,device='cuda:6')` 15s 超时——CUDA 驱动死锁仍持续。全实验闭合·P6 阻塞·无 sudo。**WAITING: 0**。
 
 > 📦 wake#3506（2026-12-09 02:08·心跳·GPU6 CUDA 死锁）已降级至 `daily-memories-vision/2026-12-09.md`。
