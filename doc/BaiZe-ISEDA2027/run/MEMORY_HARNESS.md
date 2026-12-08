@@ -2,15 +2,25 @@
 
 WAITING: 0
 ```
-PHASE:        9×200 run3 RUNNING · 157 pending (arm4=47 arm5=10 arm6=70 arm7=30) · 1643/1800 done (91.3%)
+PHASE:        9×200 run3 RUNNING · 149 pending (arm4=45 arm5=9 arm6=70 arm7=30) · 1651/1800 done (91.7%)
 已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS at run/reports/ · user order 21:2x COMPLETE
-当前动作:     wake976 06:41 · 4 arms CPU-active all producing patches within 5min · both keys HTTP 200 healthy · proxy :9100 alive (17h+) · watcher NOT running (will handle 09:30 transition manually)
-下一步:       monitor 4 arms · 09:30 day-shift → kill 3 arms keep 1 on dual-key proxy · ETA 157/~50h≈3.1h ~09:45 (~7 cases spill to day shift) · post-run3: rerun empty patches + final report
+当前动作:     wake977 06:46 · 4 arms CPU-active (arm4 patched 06:45, arm5 06:41, arm6 06:38, arm7 06:36) · both keys HTTP 200 · proxy :9100 alive (17h+) · :9090 BLOCKED=false-alarm (not in use)
+下一步:       monitor 4 arms · 09:30 day-shift → kill 3 arms keep 1 on dual-key proxy · ETA 149/~24h≈6.2h ~13:00 (spills to day shift) · post-run3: rerun empty patches + final report
 阻塞:         无
 ERROR_COUNT:  0
 ```
 
-## ✅ wake976 06:41 · run3 91.3% (1643/1800) · 4 arms all patching within 5min · both keys HTTP 200 · proxy healthy
+## ✅ wake977 06:46 · run3 91.7% (1651/1800) · 4 arms CPU-active all patched within 10min · both keys HTTP 200 · :9090 false-alarm cleared
+
+- **Progress**: 1651/1800 (91.7%), 149 pending: arm4=45 arm5=9 arm6=70 arm7=30 (arm0/1/2/3/8 done 201/200 each)
+- **4 arms CPU-active, ALL patched within 10min**: arm4(06:45, 2 patches in last min), arm5(06:41), arm6(06:38), arm7(06:36). 5min sliding window = 2 patches (arm4). NOT stalled — arms on long Django cases.
+- **Key status**: key1(project)=HTTP 200 (0.18s); key2(personal)=HTTP 200 (0.45s). Proxy :9100 alive (PID 3566007, ~17h uptime, dual-key). :9090 NOT in use — BLOCKED line was false alarm from sentinel, cleared.
+- **Watcher NOT running**: auto_arm_watcher_run3.sh died at 03:31. Not critical: all 4 pending arms already running. Will handle 09:30 day-mode transition manually.
+- **ETA**: 149 pending / ~24/h (4-arm est) ≈ 6.2h → ~13:00. Night window ends 09:30 → ~30 cases spill to day shift (1 arm ~5.5/h → ~5.5h → done ~14:30).
+- **21:2x user order**: COMPLETE — v3 report at `reports/report_harness_9way_ablation_run2_v3_zh.html`, DEDUPE_PASS (900/900, dup_dropped=0)
+- **Night window**: 18:30-09:30, ~2.75h remaining.
+- **CPU/MEM**: max bun ~30% / 0.23GB; load normal. All within limits.
+- **Research daily 2026-12-09**: no harness-specific actionable suggestion.
 
 - **Progress**: 1643/1800 (91.3%), 157 pending: arm4=47 arm5=10 arm6=70 arm7=30 (arm0/1/2/3/8 done 201/200 each)
 - **4 arms CPU-active, ALL patched within 5min**: arm4(bun 4188425, django-13401, patch 2min ago), arm5(bun PID 2297370→django-14315, patch 0min ago), arm6(bun 2150464, django-12774, patch 2min ago), arm7(bun 1978393, django-13401, patch 5min ago). 5min sliding window = 4 patches ✅ NOT stalled.
