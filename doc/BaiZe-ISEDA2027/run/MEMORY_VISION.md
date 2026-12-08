@@ -1,5 +1,10 @@
 WAITING: 0
 
+> 🚀 wake#3530 2026-12-09 03:30 · **心跳·GPU6 CUDA 死锁仍持续·报告 v43 已交付·无新进展可做**：
+> 复验：`timeout 20 python -c "torch.zeros(1,device='cuda:6')"` exit=124（超时无响应），系统级 CUDA 驱动死锁未恢复。报告 v43（820 行/14 节/61743B）已 push（commit b98ead4798），覆盖进展/卡点/计划。论文 6_domain_rl.tex clean compile 通过。全实验闭合·P6 阻塞·无 sudo 无法 reset。**WAITING: 0**。
+
+> 📦 wake#3528（2026-12-09 03:18·心跳·GPU6 CUDA 死锁·报告 v43）已降级至 `daily-memories-vision/2026-12-09.md`。
+
 > 🚀 wake#3528 2026-12-09 03:18 · **心跳·GPU6 CUDA 死锁持续·报告 v43 已交付·research 日报有 2 条待 GPU 恢复后试**：
 > 复验：`torch.zeros(1,device='cuda:6')` 15s 超时（exit=124）。GPU6=0MiB 但新 CUDA 上下文初始化挂起（系统级驱动死锁）。报告 v43（61743B/820 行/14 节）已在 origin/main。论文 6_domain_rl.tex clean compile 通过。全实验闭合·P6 阻塞·无 sudo 无法 reset。
 > research 日报 2026-12-08 建议（待 GPU 恢复）：① 测「冻结 encoder + L1/线性头」基线（FAR 2612.07966）判 RL 增益是否超冻结特征上限；② 造「流式证据」子集评准确率 vs 作答延迟（PIVOT 2612.07981）。**WAITING: 0**。
@@ -77,11 +82,11 @@ WAITING: 0
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | 全实验闭合·论文回填完成·报告 v43 · wake#3527 |
+| PHASE | 全实验闭合·论文回填完成·报告 v43 · wake#3530 |
 | WAITING | 0 |
 | 已完成 | 三阶段(1+2+3-P0/P1/P2/P3)✅ · 方法论报告✅ · P0 SFT 71.94%±11.32% p=9.67e-23✅ · P1 −8.6pp **p=0.011 显著负**(修正)✅ · P2 r=64 −8.6pp p=2.4e-05 显著负✅ · P3 tool −6.1pp p=0.034 显著负✅ · P4-aug 70.0%±0% p=0.200 NS✅ · P5 55.0%±0% **p=2.0e-4 显著负**(修正)✅ · P4-sel 69.17%±0% **p=0.121 NS**(修正)✅ · **P4-aug+sel Oracle=87.50% 互补✅** · **McNemar 修正(3处)**✅ · **论文 6_domain_rl.tex 回填(GPU 规模节+表)**✅ · WaveView p=0.008✅ · 报告v43✅ |
 | 当前动作 | 心跳·GPU6 CUDA 死锁阻塞 P6·无新进展可做 |
 | 下一步 | P6 合并 SFT（阻塞于 GPU6 CUDA）→ 需运维 reset GPU6 → GRPO 改进 → 论文编译验证 |
 | 阻塞 | GPU6 CUDA 初始化挂起（无 sudo 无法 reset）；GPU7 被 posttrain 占用 |
-| 更新 | **2026-12-09 (wake#3527)**：心跳·GPU6 CUDA 仍死锁·报告 v43 已交付。 |
+| 更新 | **2026-12-09 (wake#3530)**：心跳·GPU6 CUDA 仍死锁·报告 v43 已交付。 |
 > 🚀 wake#3462 2026-12-08 22:31 · **心跳·报告已交付确认**：`reports/report_vision_progress_20261208_zh.html` v34 完整（678行/13节/含Oracle分析）。用户令「把进展、卡点和计划写成中文 HTML 报告」已交付。全实验闭合·GPU6已释放。**WAITING: 0**。
