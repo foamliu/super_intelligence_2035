@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>论文观察日报 · 2026-12-09 · research 线</title>
+<style>
+  :root { --primary:#0b3d6e; --accent:#1f6feb; --bg:#f6f8fa; --card:#fff; --border:#d0d7de; --text:#1f2328; --muted:#59636e; --ok:#1a7f37; --warn:#9a6700; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+         color:var(--text); background:var(--bg); line-height:1.72; font-size:15px; }
+  .wrap { max-width:980px; margin:0 auto; padding:30px 20px 80px; }
+  header.hero { background:linear-gradient(135deg,#0b3d6e 0%,#1f6feb 100%); color:#fff; border-radius:14px;
+                padding:26px 30px; margin-bottom:20px; box-shadow:0 8px 24px rgba(11,61,110,.18); }
+  header.hero h1 { margin:0 0 7px; font-size:24px; }
+  header.hero .sub { font-size:14px; opacity:.95; }
+  header.hero .meta { margin-top:10px; font-size:13px; opacity:.92; }
+  .note { background:#fff8ef; border:1px solid #f0d9b5; border-left:4px solid #9a6700; border-radius:8px;
+          padding:10px 16px; font-size:13px; color:#6a4a00; margin-bottom:18px; }
+  h3.sec { color:var(--primary); border-bottom:2px solid #d8e3ef; padding-bottom:6px; margin:30px 0 16px; font-size:18px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px 20px; margin:14px 0;
+          box-shadow:0 1px 3px rgba(0,0,0,.04); }
+  .card h2 { font-size:16.5px; margin:0 0 10px; color:var(--primary); line-height:1.5; }
+  table.kv { border-collapse:collapse; width:100%; font-size:14px; }
+  table.kv th, table.kv td { border:1px solid var(--border); padding:8px 11px; text-align:left; vertical-align:top; }
+  table.kv th { width:112px; background:#eef3f8; color:var(--primary); font-weight:600; white-space:nowrap; }
+  table.lines { border-collapse:collapse; width:100%; font-size:14px; }
+  table.lines th, table.lines td { border:1px solid var(--border); padding:8px 11px; text-align:left; vertical-align:top; }
+  table.lines th { background:#eef3f8; color:var(--primary); font-weight:600; }
+  a { color:var(--accent); text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  .tag { display:inline-block; padding:1px 8px; border-radius:999px; font-size:12.5px; background:#e8f0fe; color:#1a4d8f; }
+  .tag.sci { background:#eef7ee; color:#1a7f37; }
+  ul { margin:8px 0 4px 20px; padding:0; }
+  li { margin:4px 0; }
+  .small { font-size:13.5px; color:var(--muted); }
+  code { background:#f0f3f6; padding:1px 5px; border-radius:4px; font-size:13px; }
+  details.news-ready { background:#f2f9f3; border:1px solid #cfe8d4; border-radius:10px; padding:6px 14px; margin-top:12px; }
+  details.news-ready summary { cursor:pointer; color:#1a7f37; font-weight:600; font-size:14px; }
+  footer { margin-top:36px; padding-top:14px; border-top:1px solid var(--border); color:var(--muted); font-size:12.5px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <h1>论文观察日报 · 2026-12-09</h1>
+  <div class="sub">🌅 早报 · 00:00 时窗（新日额度重置）· 今日进度 <b>5 / 5</b>（A 轨一次收满）· 同轮 B 轨经典 +3 · 数据源 arXiv</div>
+  <div class="meta">更新：2026-12-09 00:1x CST（r374）｜ 双轨：A 最新论文 50%（今日 5/5）· B 经典论文 50%（B 累计 <b>718</b>）｜ 作者网 <b>683</b>（X 239）｜ 作者信 <b>306</b>（累计，今日 3/12）｜ 实质回信 13 封 / 12 人</div>
+</header>
+
+<div class="note">
+  <b>免责</b>：推荐 = <b>待读线索，非结论</b>；所有数字均为<b>论文作者自报、本线未复现</b>。标题照抄英文原题（不改写/不翻译），摘要为自写中文一句话。
+  本期 5 篇均经 arXiv API <code>200</code> + <code>application/atom+xml</code> + 真实 <code>published</code> 校验（<code>published</code> 均为 <b>2026-12-07</b>）；abs 5/5 <code>200</code>；PDF 4/4 <code>&lt;5MB</code> 已下用于核验作者邮箱（<code>2612.11710</code> PDF 19.2 MB &gt;5MB，仅 /tmp 不入 git）。
+  去重：与 <code>SEEN.md</code> / <code>papers.jsonl</code> / 近 7 天 <code>daily/</code> 比对，5 个 arXiv ID 均 <b>0 命中</b>。
+  本期 5 篇中 4 篇为<b>借鉴</b>类（映射 pretrain / posttrain / vision / harness / data / zhulong / designflow），1 篇（<code>2612.11691</code>）兼具<b>科普</b>；<b>news_ready 1 条</b>（<code>2612.11691</code>）/ <b>voice_ready 0 条</b>。
+</div>
+
+<h3 class="sec">A 轨 · 今日推荐（5 / 5）</h3>
+
+<div class="card">
+  <h2>1. Can Area and Delay Feedback Improve Four-Run Logic Synthesis?</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>研究「四次逻辑综合尝试」的自适应策略：用<b>前两次的面积/时延结果</b>来选择后两次配方，是否优于一开始就固定四条配方。在 OpenABC-D 的 <b>19</b> 个训练电路上拟合策略，在 12 个 held-out 组的 <b>23</b> 个电路上评估：相对固定组合的平均 <b>ADP 增益 −6.77%</b>（97.5% 配对区间 [−18.47, +4.94]%），相对「只用 ADP 变化选策略」<b>−0.81%</b>（[−2.40, +0.78]%）；两条区间在预注册 <b>±1%</b> 判据下均判为「不确定」。固定组合与 <b>1500</b> 条归档配方最佳者的差距均值 <b>45.60%</b>；4 个外部电路 100 次尝试全部通过<b>等价检查</b>。</td></tr>
+    <tr><th>作者/机构</th><td>Zixin Jia（Peking University）· Chengzhu Zhang（Central University of Finance and Economics；通讯）</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-07（v1）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.AR</code> · <span class="tag">借鉴</span> · EDA 逻辑综合 / 预注册评测</td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.11467">arxiv.org/abs/2612.11467</a></td></tr>
+    <tr><th>推荐理由</th><td>直接服务 <b>designflow / zhulong / harness</b>：① 这是少见的「EDA 综合上的<b>预注册 + 负结果</b>」——ADP 反馈增益区间跨 0、在 ±1% 判据下判「不确定」，提醒我们给综合类 agent 任务做评测时<b>先预注册判据、并报配对区间</b>，别把一次变好当结论；② 固定组合 vs 自适应选择 + 1500 条配方库的 <b>45.6% 缺口</b>，提示「配方/解空间覆盖」可能比「在线选择器」更关键，可作 zhulong 评测的难度与基线设计参考；③ <b>100 次尝试全部过等价检查</b>说明「等价性」是可判分的硬约束，可直接用作 designflow/zhulong EDA 任务的 check 断言。⚠️ 作者自报、未复现。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>2. Outcome-Gated Reread Credit: Zero-Hyperparameter Token-Level Credit Assignment for Grounded RLVR</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>提出 <b>ARG（Asymmetric-Reread-GRPO）</b>：针对 grounded 生成里「一条轨迹大部分正确、只错一个事实/绑定」的<b>混合失败</b>，GRPO/Dr.GRPO 把同一个负标量<b>均摊到所有 token</b>、会连正确片段一起罚。ARG 只对<b>语法合法的混合失败组</b>，用一个<b>冻结的单遍 reread span tagger</b>（零生成 token、零新参）产出每个 token 不被支持的概率 <code>p_it</code>，用居中权重 <code>w=1+p_it−p̄</code> 做 token 级信用分配，保持<b>均值守恒</b>、界在 <code>[1/T, 2−1/T]</code>、<code>p</code> 恒定时不改变分配。</td></tr>
+    <tr><th>作者/机构</th><td>Jinyuan Zhang（Hubei University，独著）</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-07（v1）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.AI</code> · <span class="tag">借鉴</span> · RL / 信用分配</td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.11646">arxiv.org/abs/2612.11646</a>（代码 github.com/ModeLiberaL/asymmetric-reread-grpo）</td></tr>
+    <tr><th>推荐理由</th><td>服务 <b>posttrain / harness</b>：① 与我们在 EDA 脚本 agent 上做 RLVR 直接相关——工具调用/日志/波形脚本的失败常是「大部分对、一处错」，<b>均匀负更新会误伤正确部分</b>，ARG 给出零超参的 token 级修正；② 「冻结 tagger 只做标注、不进梯度」很轻，可先在 harness 的小规模 EDA 任务上做<b>对照臂（GRPO vs ARG）</b>，预注册判据 = 混合失败子集 pass 提升且<b>整体不降</b>；③ 权重<b>均值守恒 + 有界</b>，便于核对实现是否正确。⚠️ 仅在其领域验证，迁 EDA 需重测。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>3. What Learned KV-Cache Compensation Actually Repairs</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>追问「学习式 KV-cache 补偿」到底修了什么：<b>逐层拟合无增益</b>、必须<b>所有压缩层联合</b>对全模型预测校准才有效；他们发现把补偿输入换成<b>另一篇文档的统计量</b>仍保留 <b>82–92%</b> 增益，而<b>同等大小但不看统计的 adapter</b> 也能匹配（两模型）⇒ 联合校准主要修复的是与丢弃内容无关的<b>系统性偏移</b>（不是补回具体被丢 token 的信息）；文档自身统计只贡献小而显著的一部分，且 <b>65×</b> 更大的 recurrent state 也没更好；对已发表的 LESS 联合校准额外 +0.34 nats。</td></tr>
+    <tr><th>作者/机构</th><td>Satyam Rai（PDF 首页未标机构；邮箱域名 kyouma45.com）</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-07（v1）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.LG</code> · <span class="tag">借鉴</span> · 长上下文 / 推理效率</td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.11620">arxiv.org/abs/2612.11620</a></td></tr>
+    <tr><th>推荐理由</th><td>服务 <b>pretrain / harness / SLM</b>：① 对长上下文与 KV 压缩有直接<b>负对照</b>价值：别默认「学到补偿 = 补回信息」，很多增益只是校正一个可被更简单 adapter 拟合的偏移；② 我们做长上下文评测时应把「joint vs layer-wise」「有统计 vs 无统计 adapter」设为对照，避免把<b>系统偏移</b>误判为模型能力；③ <b>65× 更大状态无更优</b>提示压缩收益可能不是「存更多」而是「对齐分布」。⚠️ 只在 Qwen3 系列（8B/0.6B/14B）验证。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>4. Imitation Imports a Teacher's Mistakes; Selection Entrenches the Student's Own</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>用一个巧妙的「示踪剂」——教师模型的<b>自然错误</b>——追踪后训练里到底传了什么：正确标签无法区分「学生本来就会」与「学来的」，但教师的错有明确归属。作者沿三条路径（<b>蒸馏教师推理 / 在学生自采样上微调到教师答案 / 以教师答案为奖励的 RL</b>）追踪每个错误，并用 <b>p = 学生本来就给出该标签的概率</b> 组织结果：<b>蒸馏</b>会以 <b>1−p</b> 的权重把标签拉过去、恰好在学生从不给出的地方最用力 ⇒ 会把学生本不会犯的错「进口」进来；而<b>选择式</b>学习在 p=0 处权重趋零 ⇒ 不能「进口」，但会在师生共有的错上<b>固化</b>、阻断其余数据的纠正（即便准确率不降）。</td></tr>
+    <tr><th>作者/机构</th><td>Liang Yue · Lekai Chen · Eric A. Vance · Alvaro Velasquez · Ashutosh Trivedi（University of Colorado Boulder 等）</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-07（v1）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.LG</code> · <span class="tag sci">科普</span> · 蒸馏 / 数据选择</td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.11691">arxiv.org/abs/2612.11691</a></td></tr>
+    <tr><th>推荐理由</th><td>兼具<b>科普</b>与<b>借鉴</b>：① 科普点——AI 向别的模型学习，可能把对方的错误一起学过来；靠「从自己的答案里挑」学则不进口新错，但会锁死共同错误，对大众理解「模型蒸馏 / 对齐」很好讲；② 借鉴——给我们的 SFT/蒸馏/RL 数据一个可测框架：用 <b>p（学生已会概率）分层审计「错误从哪来」</b>，指导 posttrain 何时蒸馏、何时选择式自训练；③ 提醒别只看最终准确率（可能「准确率没降但错误被固化」）。⚠️ 理论 + 受控/合成实验，迁大规模需重测。</td></tr>
+    <tr><td colspan="2">
+      <details class="news-ready">
+      <summary>📰 news_ready · 可发头条</summary>
+      <ul>
+        <li><b>大众标题</b>：研究发现——AI 向别的模型学习，可能把「老师」的错误一起学过来</li>
+        <li><b>一句话事实</b>：研究者用「教师模型的自然错误」当示踪剂，追踪蒸馏 / 自采样微调 / RL 三条后训练路径，发现蒸馏会按 <b>1−p</b> 权重把标签拉过去（p = 学生本就会给出该答案的概率），恰好在学生从不给出的地方最用力，从而引入学生本不会犯的错。</li>
+        <li><b>可用数字</b>：① p = 学生本来就会给出该标签的概率（核心量，PDF 第 1–2 页）；② 蒸馏权重 = 1−p（p→0 最强）；③ 选择式学习在 p=0 处权重趋零（不能进口错误）；④ 三条后训练路径对照（蒸馏 / 自采样微调 / 以教师答案为奖励的 RL）。<span class="small">（均论文作者自报、未复现）</span></li>
+        <li><b>配图</b>：论文 Figure 1「Reachable / Alien 错误示踪」示意图（PDF 第 1 页；须加注「图：Liang Yue et al., <i>Imitation Imports a Teacher's Mistakes</i>, arXiv 2612.11691」）。</li>
+        <li><b>一手信源</b>：University of Colorado Boulder 等；Liang Yue, Lekai Chen, Eric A. Vance 等；<a href="https://arxiv.org/abs/2612.11691">arXiv abs</a>。</li>
+        <li><b>话题点</b>：大众关心「AI 互相学习 / 蒸馏」会不会把错误放大——这篇给了可讲的机制。</li>
+        <li><b>不适合发的理由</b>：偏理论 / 受控实验，无大众可玩 demo；标题须避免「AI 会学坏」式夸大，正文须说明是受控实验结论。</li>
+      </ul>
+      </details>
+    </td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>5. How Should We Scale Visual Generation at Test Time? Depth, Breadth, and Hybrid Strategies</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>系统研究「视觉生成该怎么做 <b>test-time scaling</b>」：对比采样器深度、并行广度、逐步构建、迭代精修与深度-广度<b>混合</b>策略，在组合式文生图上按准确率/延迟/吞吐/算力/画质权衡。结论：最优策略取决于<b>提示复杂度与成本假设</b>——简单提示、高吞吐场景下<b>并行采样</b>仍有竞争力；随对象/空间/数值/关系<b>绑定</b>变多，<b>迭代精修</b>越来越有用；而「逐步生成」并<b>不稳定继承</b>语言模型「逐步推理」的收益，因为视野/布局/尺度/分辨率等早期视觉决策会限制后续编辑；固定预算下混合策略更优。</td></tr>
+    <tr><th>作者/机构</th><td>Shantanu Jaiswal · Mihir Prabhudesai · Nikash Bhardwaj · Zheyang Qin · Amir Zadeh · Chuan Li 等（共 8 位）</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-07（v1）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.CV</code> · <span class="tag">借鉴</span> · 视觉生成 / test-time scaling</td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.11710">arxiv.org/abs/2612.11710</a></td></tr>
+    <tr><th>推荐理由</th><td>服务 <b>vision / harness</b>：① 与「波形图/视觉任务是否该上 test-time scaling」直接相关：先按<b>提示复杂度与预算</b>选策略，别默认「多步更好」；② 「逐步生成不继承语言逐步推理」是重要<b>负结果</b>——视觉里早期决策（视野/尺度）不可轻易回改，提醒我们在 WaveView/图表理解里<b>别照搬语言链式推理</b>；③ 「并行 vs 迭代精修随绑定复杂度切换」可作 harness 的<b>预算-效果曲线</b>设计参考。⚠️ 文生图域，波形域需重测。</td></tr>
+  </table>
+</div>
+
+<h3 class="sec">对各线的可执行建议（6 线 · 无建议显式写「无」）</h3>
+<table class="lines">
+  <tr><th>线</th><th>可执行建议（命令 / 实验设计 / 预注册判据）</th></tr>
+  <tr><td><b>pretrain</b></td><td>据 CalKV（<code>2612.11620</code>）：长上下文 / KV 压缩评测加两组对照——「<b>联合 vs 逐层</b>校准」与「<b>有统计 vs 无统计 adapter</b>」；<b>预注册判据</b>＝若「有统计 adapter」相对「无统计 adapter」增益低于阈值，则记为「系统性偏移」而非内容补偿，不写进「长上下文能力提升」。</td></tr>
+  <tr><td><b>vision</b></td><td>据 <code>2612.11710</code>：WaveView / 图表理解先测「单步 vs 并行采样 vs 迭代精修」在<b>固定 token / 算力预算</b>下的准确率-延迟曲线；<b>预注册判据</b>＝证据不足即作答（早答）记为错。据 <code>2612.11691</code>：多模态蒸馏用 <b>p（学生已会概率）分层</b>审计错误来源，区分「进口错误」与「固化共有错误」。</td></tr>
+  <tr><td><b>harness</b></td><td>据 ARG（<code>2612.11646</code>）：对 grounded EDA 任务（工具调用 / 日志）加「<b>GRPO vs ARG</b>」对照臂，<b>判据</b>＝混合失败子集 pass 提升且整体不降，并报 cheat rate。据 <code>2612.11467</code>：综合类任务评测<b>先预注册判据并报配对区间</b>，把<b>等价性通过率</b>列为硬断言。</td></tr>
+  <tr><td><b>data</b></td><td>据 <code>2612.11691</code>：蒸馏 vs 选择式自训练的数据配比，按 <b>p 分层</b>，避免「把教师错误进口」；据 <code>2612.11467</code>：<b>配方/解空间覆盖</b>（1500 条归档 vs 固定 4 条，45.6% 缺口）提示数据覆盖可能优先于在线选择器。</td></tr>
+  <tr><td><b>zhulong</b></td><td>据 <code>2612.11467</code>：体温计轮增记「<b>解空间覆盖 / 基线配方</b>」作为难度参照，综合类题增「<b>等价性通过率</b>」为硬指标（单列，<b>不改现有 3-run CLEAN 口径</b>）。据 B 轨 Fiduccia–Mattheyses（<code>#717</code>）：划分/布局类题用 <b>FM min-cut</b> 作合法解基线。</td></tr>
+  <tr><td><b>designflow</b></td><td>据 B 轨 #716–#718：新增三类<b>可判分断言来源</b>——<b>ATPG</b>（故障→可探测向量，D-algorithm）、<b>FM</b>（min-cut 划分 + 块平衡）、<b>版图压缩</b>（约束图：间距下界 + 对齐等式 + 上界）。造题仍以真实产物判分，<b>不因被测系统 fail 而把看图题降级为文本题</b>。</td></tr>
+</table>
+
+<h3 class="sec">B 轨 · 本轮经典论文（+3 · 累计 718）</h3>
+
+<div class="card">
+  <h2>716. Diagnosis of Automata Failures: A Calculus and a Method（D-algorithm）</h2>
+  <table class="kv">
+    <tr><th>一句话贡献</th><td>提出 <b>D 立方体演算（calculus of D-cubes）</b> 与 <b>D-algorithm</b>：用 D 符号统一表示故障传播（D-drive）、一致性操作（consistency）与回溯，第一次给出可<b>自动化</b>的组合电路<b>测试生成（ATPG）</b>与故障诊断算法——结构化 ATPG 方法学的源头。</td></tr>
+    <tr><th>作者/机构</th><td>J. Paul Roth（独著；IBM Research - Thomas J. Watson Research Center）</td></tr>
+    <tr><th>出处 / 年份</th><td>IBM Journal of Research and Development · <b>1966</b>（10(4):278–291）</td></tr>
+    <tr><th>被引</th><td><b>1,013</b>（OpenAlex，查询 2026-12-09；Crossref 交叉 641）</td></tr>
+    <tr><th>链接</th><td>DOI <a href="https://doi.org/10.1147/rd.104.0278">10.1147/rd.104.0278</a>（无 arXiv；PDF 因付费墙<b>未取</b>，摘要取自 OpenAlex 重建）</td></tr>
+    <tr><th>服务哪条线</th><td><b>designflow（验证-故障题 ground truth）· harness（可验证判分/反例）· zhulong</b>；与 #703 GRASP、#699 ROBDD 同属「形式验证/测试」轴。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>717. A Linear-Time Heuristic for Improving Network Partitions（Fiduccia–Mattheyses）</h2>
+  <table class="kv">
+    <tr><th>一句话贡献</th><td>提出 <b>FM 划分启发式</b>：每趟计算时间<b>随网络规模线性增长</b>、按<b>单元大小</b>而非单元个数维持块平衡、用<b>增益桶数据结构</b>避免重复搜索最佳待移单元、只更新受每次移动影响的单元；是网表/超图划分的经典基线，广泛用于布局与多级分区。</td></tr>
+    <tr><th>作者/机构</th><td>Charles M. Fiduccia · Robert M. Mattheyses（共 2 位；General Electric）</td></tr>
+    <tr><th>出处 / 年份</th><td>ACM/IEEE Design Automation Conference（DAC）· <b>1982</b></td></tr>
+    <tr><th>被引</th><td><b>2,749</b>（OpenAlex，查询 2026-12-09；Crossref 交叉 1,230）</td></tr>
+    <tr><th>链接</th><td>DOI <a href="https://doi.org/10.1109/dac.1982.1585498">10.1109/dac.1982.1585498</a>（无 arXiv；PDF 因 ACM/IEEE 付费墙<b>未取</b>，摘要取自 OpenAlex 重建）</td></tr>
+    <tr><th>服务哪条线</th><td><b>designflow（网表划分基线 ground truth）· zhulong（算法类基线）· harness</b>；与 #702 GORDIAN、#704 PathFinder 互补，覆盖布局-划分-布线主干。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>718. An Algorithm to Compact a VLSI Symbolic Layout with Mixed Constraints</h2>
+  <table class="kv">
+    <tr><th>一句话贡献</th><td>把 VLSI <b>符号版图压缩（compaction）</b> 建模为<b>约束图上的最长路径</b>问题，并扩展以支持 <b>equality / upper-bound 等混合约束</b>（传统方法只支持 lower-bound 间距），使设计者能对选定掩膜元素对加等式或上界约束、用一个图论算法高效求解<b>一维压缩</b>。</td></tr>
+    <tr><th>作者/机构</th><td>Yuh-Zen Liao · C.K. Wong（共 2 位；IBM Research - Thomas J. Watson Research Center）</td></tr>
+    <tr><th>出处 / 年份</th><td>IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems（IEEE TCAD）· <b>1983</b></td></tr>
+    <tr><th>被引</th><td><b>127</b>（OpenAlex，查询 2026-12-09；Crossref 交叉 77；&lt;500 按「开创范式 / 本领域权威」收，同 #712 zero-skew CTS 先例）</td></tr>
+    <tr><th>链接</th><td>DOI <a href="https://doi.org/10.1109/tcad.1983.1270022">10.1109/tcad.1983.1270022</a>（无 arXiv；PDF 因 IEEE 付费墙<b>未取</b>，摘要取自 OpenAlex 重建）</td></tr>
+    <tr><th>服务哪条线</th><td><b>designflow（版图几何约束建模 / DRC 间距断言）· zhulong · harness</b>；与 #692 TritonRoute、#693 Dr. CU（detailed routing）互补，补「压缩/几何约束」环节。</td></tr>
+  </table>
+</div>
+
+<h3 class="sec">附录 · r374 取源 / 去重 / 发信 / 回信（可核验）</h3>
+<div class="card">
+  <ul>
+    <li><b>检索式</b>：arXiv API <code>search_query=cat:cs.LG|cs.CL|cs.CV|cs.SE&amp;sortBy=submittedDate&amp;sortOrder=descending</code>，请求间隔 ≥3 s；最新公告批 <code>published</code> 均为 <b>2026-12-07</b>（距本轮 &lt;72h）。</li>
+    <li><b>核验</b>：API <code>200</code> + <code>application/atom+xml</code> + 真实 <code>published</code>（5/5）；abs 5/5 <code>200</code>；PDF 4/4 <code>&lt;5MB</code> 已下（482,003 / 477,070 / 454,962 / 481,178 B，<code>%PDF-</code> 通过；<code>2612.11710</code> PDF 20,123,844 B &gt;5MB，仅 /tmp 不入 git）。</li>
+    <li><b>去重</b>：5 个 ID（2612.11467 / 11646 / 11620 / 11691 / 11710）与 <code>SEEN.md</code> / <code>papers.jsonl</code> / 近 7 天 <code>daily/</code> 比对 <b>0 命中</b>。</li>
+    <li><b>B 轨取源</b>：Roth / Fiduccia–Mattheyses / Liao–Wong 均先查重（条目级 0 命中），OpenAlex + Crossref 双源被引（1,013/641、2,749/1,230、127/77）+ DOI 3/3；三篇均无 arXiv、PDF 因付费墙 <b>未取</b>（摘要据 OpenAlex <code>abstract_inverted_index</code> 重建，如实标注）。</li>
+    <li><b>作者网</b>：+6 → 683（3 B 经典：#678 J. Paul Roth / #679 Charles M. Fiduccia / #680 Yuh-Zen Liao，均无当前邮箱只建档；3 A 轨受信人：#681 Chengzhu Zhang / #682 Jinyuan Zhang / #683 Satyam Rai，均 A 级 PDF 明文邮箱、已发信）；X 已核验 <b>239</b>（+0，未找到不猜）。</li>
+    <li><b>发信</b>：+3 → 306（今日 <b>3/12</b>）：#304 Chengzhu Zhang（<code>chase.z.zhang@gmail.com</code>，PDF 首页「Corresponding author:」明文，四跑综合 <code>2612.11467</code>，中文 212 汉字，<code>SENT OK</code>）/ #305 Jinyuan Zhang（<code>jinyuanzhang@stu.hubu.edu.cn</code>，PDF 首页明文，ARG <code>2612.11646</code>，中文 182 汉字，<code>SENT OK</code>）/ #306 Satyam Rai（<code>satyamrai@kyouma45.com</code>，PDF 首页明文，CalKV <code>2612.11620</code>，英文 153 词，<code>SENT OK</code>）。三封开头句/问题句式/技术细节零共用；落款固定两行。</li>
+    <li><b>回信（IMAP 只读）</b>：INBOX <b>97</b>，<code>SINCE 08-Dec-2026</code> = <b>6</b> 全已知（[92][93] 已摘录 / [94] 招行营销 / [95] #295 退信 / [96] Facebook 营销 / [97] Xiaobo Chen 承接「明日回复」）⇒ <b>0 新实质回信、0 新退信</b>；累计实质回信 <b>13 封 / 12 人</b>（13/306 ≈ <b>4.25%</b>）。⚠️ 计数由上轮记载的 98 → 97，内容无变化（疑似一封营销/退信被清理）。</li>
+    <li><b>候选（留观察）</b>：<code>2612.11675</code> HIVE（多 agent 图值概率潜记忆）/ <code>2612.11641</code> Confidence on Chain-Following / <code>2612.11692</code> Retrobench（库优化何时提速）——今日已满 5/5，不硬凑。</li>
+  </ul>
+</div>
+
+<footer>
+  <p>research 线 · 双轨（A 最新论文 50% / B 经典论文 50% + 作者关系网 + 回信跟踪）｜ 本文件自包含、内联 CSS、零外部资源，可离线打开。</p>
+  <p>推荐 = 待读线索，非结论；数字均论文作者自报、本线未复现。B 轨被引数来源 OpenAlex（查询 2026-12-09），Crossref 仅作交叉对照，<b>不同来源口径不同，禁止跨源比较</b>。</p>
+</footer>
+
+</div>
+</body>
+</html>
