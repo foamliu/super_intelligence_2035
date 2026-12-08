@@ -1,7 +1,68 @@
 # OPS INBOX — 运维下发命令（外部运维编辑，中继只读）
-<!-- RUN_ID: 352 -->## RUN_ID 352 — 拉起 pretrain agent loop（用户令：只停训练，不停 loop）
+<!-- RUN_ID: 353 -->## RUN_ID 353 — 诊断并拉起 .17 的 vision / posttrain loop（用户令 21:1x；先刷新修好的 auto-commit 脚本）
 
 ```bash
+set -u
+echo "[0] host=$(hostname) date=$(date '+%F %T')"
+cd /nas_train/app.e0031982/code/super_intelligence_2035 2>/dev/null || { echo "NO_GIT_ROOT"; exit 0; }
+REL=doc/BaiZe-ISEDA2027/run
+
+echo "== [1] refresh auto-commit scripts from origin/main =="
+timeout 60 git fetch origin main >/dev/null 2>&1 || echo "FETCH_FAILED"
+for f in "$REL/baize_posttrain_loop.sh" "$REL/vision/vision_line_commit.sh"; do
+  cp -a "$f" "$f.bak.ops353" 2>/dev/null
+  if timeout 30 git show "origin/main:$f" > "$f.new" 2>/dev/null && [ -s "$f.new" ]; then
+    mv "$f.new" "$f"
+    echo "REFRESHED $f sha256=$(sha256sum "$f" | cut -c1-16) apply3=$(grep -c 'apply -3' "$f")"
+  else
+    echo "REFRESH_FAILED $f (keep existing)"; rm -f "$f.new"
+  fi
+done
+
+echo "== [2] current processes =="
+ps -eo pid,etimes,args | grep -E '[b]aize_(posttrain|vision)_loop\.sh' | cut -c1-130 || echo "no loop proc"
+echo "-- opencode --"
+pgrep -af 'opencode run --auto' | cut -c1-110 || echo "no opencode"
+
+echo "== [3] log tails =="
+tail -3 /tmp/baize_vision_loop.log 2>/dev/null | cut -c1-150
+tail -3 /tmp/baize_posttrain_loop.log 2>/dev/null | cut -c1-150
+
+echo "== [4] ensure loop alive =="
+ensure_loop() {
+  name="$1"; pat="$2"; script="$3"; log="$4"
+  if ps -eo args | grep -q "[b]$pat"; then
+    echo "$name ALIVE pid=$(pgrep -f "$pat" | head -1) etimes=$(ps -o etimes= -p "$(pgrep -f "$pat" | head -1)" 2>/dev/null | tr -d ' ')"
+    if pgrep -af 'opencode run --auto' >/dev/null 2>&1; then
+      i=0
+      while [ $i -lt 8 ] && pgrep -af 'opencode run --auto' >/dev/null 2>&1; do sleep 15; i=$((i+1)); done
+    fi
+    if pgrep -af 'opencode run --auto' >/dev/null 2>&1; then
+      echo "$name DEFER: opencode still busy (>120s) -> leave alive, no restart this round"
+      return
+    fi
+    echo "$name IDLE -> restart to load fixed script"
+    pkill -f "$pat" 2>/dev/null; sleep 3; pkill -KILL -f "$pat" 2>/dev/null; sleep 1
+  else
+    echo "$name DEAD -> start"
+  fi
+  setsid bash "$script" > "$log" 2>&1 < /dev/null &
+  sleep 8
+  echo "$name after: $(ps -eo pid,etimes,args | grep "[b]$pat" | cut -c1-110)"
+  tail -4 "$log" 2>/dev/null | cut -c1-150
+  if tail -30 "$log" 2>/dev/null | grep -q 'No such file'; then echo "$name WARN: log has 'No such file' (PATH problem)"; fi
+}
+ensure_loop vision baize_vision_loop.sh "$PWD/$REL/baize_vision_loop.sh" /tmp/baize_vision_loop.log
+ensure_loop posttrain baize_posttrain_loop.sh "$PWD/$REL/baize_posttrain_loop.sh" /tmp/baize_posttrain_loop.log
+
+echo "== [5] script git state =="
+git status --porcelain -- "$REL/baize_posttrain_loop.sh" "$REL/vision/vision_line_commit.sh" | head -5
+echo "=== DONE | $(date '+%F %T') ==="
+```
+
+<!-- RUN_ID: 352 -->## RUN_ID 352 — 拉起 pretrain agent loop（用户令：只停训练，不停 loop）
+
+```text
 set -u
 echo "[0] host=$(hostname) date=$(date '+%F %T')"
 cd /nas_train/app.e0031982/code/super_intelligence_2035 2>/dev/null || exit 0
