@@ -10673,3 +10673,97 @@ echo "=== DONE | $(date '+%F %T') ==="
 **零重叠机制**: gen_blend.py 将 9src TSV 展开为 120 shard entries（di 0-119）→ shim reads `BLEND_CURSOR_OFFSETS_JSON`（120 entries）→ 对每个 shared shard `s`，`dsi[di==s] += offset` → S2 从 S1 consumed 位置续读 → 零重叠。
 
 **NOT ready for outbox READY line** — pending pretrain 200-step canary.
+
+---
+
+## RUN_ID 353 · 2026-12-08 21:07:11 · host=`whag0pgpuap12` · exit=0
+
+**命令**
+```bash
+set -u
+echo "[0] host=$(hostname) date=$(date '+%F %T')"
+cd /nas_train/app.e0031982/code/super_intelligence_2035 2>/dev/null || { echo "NO_GIT_ROOT"; exit 0; }
+REL=doc/BaiZe-ISEDA2027/run
+
+echo "== [1] refresh auto-commit scripts from origin/main =="
+timeout 60 git fetch origin main >/dev/null 2>&1 || echo "FETCH_FAILED"
+for f in "$REL/baize_posttrain_loop.sh" "$REL/vision/vision_line_commit.sh"; do
+  cp -a "$f" "$f.bak.ops353" 2>/dev/null
+  if timeout 30 git show "origin/main:$f" > "$f.new" 2>/dev/null && [ -s "$f.new" ]; then
+    mv "$f.new" "$f"
+    echo "REFRESHED $f sha256=$(sha256sum "$f" | cut -c1-16) apply3=$(grep -c 'apply -3' "$f")"
+  else
+    echo "REFRESH_FAILED $f (keep existing)"; rm -f "$f.new"
+  fi
+done
+
+echo "== [2] current processes =="
+ps -eo pid,etimes,args | grep -E '[b]aize_(posttrain|vision)_loop\.sh' | cut -c1-130 || echo "no loop proc"
+echo "-- opencode --"
+pgrep -af 'opencode run --auto' | cut -c1-110 || echo "no opencode"
+
+echo "== [3] log tails =="
+tail -3 /tmp/baize_vision_loop.log 2>/dev/null | cut -c1-150
+tail -3 /tmp/baize_posttrain_loop.log 2>/dev/null | cut -c1-150
+
+echo "== [4] ensure loop alive =="
+ensure_loop() {
+  name="$1"; pat="$2"; script="$3"; log="$4"
+  if ps -eo args | grep -q "[b]$pat"; then
+    echo "$name ALIVE pid=$(pgrep -f "$pat" | head -1) etimes=$(ps -o etimes= -p "$(pgrep -f "$pat" | head -1)" 2>/dev/null | tr -d ' ')"
+    if pgrep -af 'opencode run --auto' >/dev/null 2>&1; then
+      i=0
+      while [ $i -lt 8 ] && pgrep -af 'opencode run --auto' >/dev/null 2>&1; do sleep 15; i=$((i+1)); done
+    fi
+    if pgrep -af 'opencode run --auto' >/dev/null 2>&1; then
+      echo "$name DEFER: opencode still busy (>120s) -> leave alive, no restart this round"
+      return
+    fi
+    echo "$name IDLE -> restart to load fixed script"
+    pkill -f "$pat" 2>/dev/null; sleep 3; pkill -KILL -f "$pat" 2>/dev/null; sleep 1
+  else
+    echo "$name DEAD -> start"
+  fi
+  setsid bash "$script" > "$log" 2>&1 < /dev/null &
+  sleep 8
+  echo "$name after: $(ps -eo pid,etimes,args | grep "[b]$pat" | cut -c1-110)"
+  tail -4 "$log" 2>/dev/null | cut -c1-150
+  if tail -30 "$log" 2>/dev/null | grep -q 'No such file'; then echo "$name WARN: log has 'No such file' (PATH problem)"; fi
+}
+ensure_loop vision baize_vision_loop.sh "$PWD/$REL/baize_vision_loop.sh" /tmp/baize_vision_loop.log
+ensure_loop posttrain baize_posttrain_loop.sh "$PWD/$REL/baize_posttrain_loop.sh" /tmp/baize_posttrain_loop.log
+
+echo "== [5] script git state =="
+git status --porcelain -- "$REL/baize_posttrain_loop.sh" "$REL/vision/vision_line_commit.sh" | head -5
+echo "=== DONE | $(date '+%F %T') ==="
+```
+
+**输出**
+```
+[0] host=whag0pgpuap12 date=2026-12-08 21:07:11
+== [1] refresh auto-commit scripts from origin/main ==
+REFRESHED doc/BaiZe-ISEDA2027/run/baize_posttrain_loop.sh sha256=192cfce4f1b631d9 apply3=3
+REFRESHED doc/BaiZe-ISEDA2027/run/vision/vision_line_commit.sh sha256=9329df01fd86161c apply3=0
+== [2] current processes ==
+-- opencode --
+2389074 timeout -k 15 2400 opencode run --auto -m agi-gateway/glm-5.2 # BAIZE_PRETRAIN_2B_TASK.md  > ## 🔴 �
+2389112 opencode run --auto -m agi-gateway/glm-5.2 # BAIZE_PRETRAIN_2B_TASK.md  > ## 🔴 用户令 · 2026-12
+== [3] log tails ==
+== [4] ensure loop alive ==
+vision DEAD -> start
+vision after: 
+}
+[loop] 2026-12-08 21:07:17 cline returned (exit 0), checking git push ...
+[push] 2026-12-08 21:07:17 push interval reached, committing + pushing (worktree-isolated) ...
+[vision_line_commit] shipping 2 path(s) via worktree /tmp/gitpush_vision.s8IRCm
+posttrain DEAD -> start
+posttrain after: 
+[push] 2026-12-08 21:07:25 push interval reached, syncing (worktree-isolated) ...
+From https://github.com/foamliu/super_intelligence_2035
+ * branch                  main       -> FETCH_HEAD
+[push] shipping 3 posttrain path(s) via worktree /tmp/gitpush_posttrain.1c1UPb (3-way merge onto origin/main)
+== [5] script git state ==
+ M doc/BaiZe-ISEDA2027/run/baize_posttrain_loop.sh
+ M doc/BaiZe-ISEDA2027/run/vision/vision_line_commit.sh
+=== DONE | 2026-12-08 21:07:29 ===
+```
