@@ -1,8 +1,8 @@
 WAITING: 0
 
-> 🚀 wake#3435 2026-12-08 17:12 · **报告 v8 已刷新（用户令·进展报告）·P4-aug eval run1=70% done·run2 q40/120**：
-> **HTML 报告**：`reports/report_vision_progress_20261208_zh.html`（v8·519 行·12 节·完整覆盖 P0-P5 + WaveView + 阻塞/计划）。
-> **P4-aug eval**：run1 已完成=70.0%(84/120)·run2 进行中 q40/120·PID 3733481·VQA :30008·ETA ~1.5h。
+> 🚀 wake#3435 2026-12-08 17:21 · **报告 v9 已刷新（用户令·进展报告）·P4-aug eval run1=100%·run2 q74/120**：
+> **HTML 报告**：`reports/report_vision_progress_20261208_zh.html`（v9·530+行·13 节·完整覆盖 P0-P5 + WaveView + 方法论 + 阻塞/计划）。
+> **P4-aug eval**：run1=120/120 完成·run2 进行中 q74/120·PID 3733481·VQA :30008·ETA ~1h。
 > **watcher v3**：PID 3564452(running)·P4-aug eval→P4-selective(3run)→post-analysis→exit。
 > **两阻塞均已解除**：GPU6 残留 VQA server 已 kill·numpy bool_ bug 已修。
 > **下一步**：watcher v3 自动跑完 P4-aug/P4-selective eval→post-analysis→报告更新。**WAITING: 0**。
@@ -41,10 +41,10 @@ WAITING: 0
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | P4-aug eval run1=70% done·run2 q40/120 (watcher 17:12) · P5 3-run=55.0%±0% p=0.282 不显著 · wake#3435 |
+| PHASE | P4-aug eval run1=100%·run2 q74/120 (watcher 17:21) · P5 3-run=55.0%±0% p=0.282 不显著 · wake#3435 |
 | WAITING | 0 |
 | 已完成 | 三阶段(1+2+3-P0/P1/P2/P3)✅ · 方法论报告✅ · P0 SFT 71.94%±11.32% p=9.67e-23✅ · P1 −8.61pp p=0.902 负✅ · P2 r=64 −8.56pp p=2.4e-05 负✅ · P3 tool −6.11pp p=0.034 负✅ · P4-aug SFT ✅(10006步·loss=0.0019) · P5 55.0%±0% p=0.282 不显著✅ · 阻塞解除✅ · WaveView p=0.008✅ · 报告v2✅ |
 | 当前动作 | P4-aug eval 自动启动(watcher v3 16:25) · 阻塞已解除 |
 | 下一步 | P4-aug eval(3run)→P4-selective eval(3run)→post-analysis(McNemar vs P0)→报告 |
 | 阻塞 | 无(GPU6 已释放·watcher 已启动 P4-aug) |
-| 更新 | **2026-12-08 (wake#3435)**：报告v8刷新·P4-aug eval run1=70% done·run2 进行中 q40/120。 |
+| 更新 | **2026-12-08 (wake#3435)**：报告v9刷新·P4-aug eval run1=100%·run2 进行中 q74/120。 |
