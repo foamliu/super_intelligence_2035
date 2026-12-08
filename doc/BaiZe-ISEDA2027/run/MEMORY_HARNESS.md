@@ -3,11 +3,11 @@
 WAITING: 0
 
 ```
-PHASE:        9×100 run2 eval+报告 ✅ 完成 · 9×200 run3 可恢复（keys 死等恢复）
-已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 ✅ · 9×200 run3 974/1800 done
-当前动作:     wake848 08:55 · 9×100 run2 eval+报告全部确认完成 · HTML 14020B 重新生成 · 9×200 run3 可恢复但 keys 死（personal 429 ~09:48, project 401 dead）
-下一步:       personal key 恢复后启动 9×200 run3 单臂（上班时间 1 臂串行）· 处理 project key 401
-阻塞:         personal key 429 recovery ~09:48 · project key 401 dead
+PHASE:        9×200 run3 恢复 · 9 臂全开（project key 恢复）
+已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 ✅ · 9×200 run3 976/1800 (9 臂全开)
+当前动作:     wake849 09:12 · project key 恢复(200+chat test OK) · 9 臂 gw_proxy 全部启动(9100-9108) · 9 臂 run3 predict 全部启动 · 0 臂卡死(5min窗口全>0) · 429 低(3-11/臂)
+下一步:       监控 429 + 5min 窗口 · 09:30 评估是否降并发(day mode) · personal key 仍 401 dead
+阻塞:         personal key 401 dead（不影响 run3，project key 工作正常）
 ERROR_COUNT:  0
 ```
 
