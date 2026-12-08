@@ -3,92 +3,29 @@
 WAITING: 0
 
 ```
-PHASE:        empty-patch parallel rerun RUNNING (42/170 done, 128 remaining, 9 arms parallel, dual-key proxy 9100)
+PHASE:        empty-patch parallel rerun RUNNING (48/170 done, 122 remaining, 9 arms parallel, dual-key proxy 9100)
 已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 v2 ✅ · 121 429-rerun ✅ · 报告 v3 ✅ (dedup self-check PASS) · rerun lists generated (170 cases) · 9×200 run3 partial
-当前动作:     wake937 00:30 · rerun_empty_patch_parallel.sh RUNNING (PID 2946938, 88min) · 42/170 cases done (arm0:2 arm1:3 arm2:6 arm3:3 arm4:4 arm5:6 arm6:4 arm7:3 arm8:11) · 3 active cline procs · proxy 9100 HTTP 200 · 500 req/5min (NOT stuck) · token: key1=247M key2=130M (current 5h window) · ETA ~04:50 predict → ~30min eval → ~5min report
+当前动作:     wake938 00:38 · rerun_empty_patch_parallel.sh RUNNING (PID 2946938, 96min) · 48/170 cases done (41 with patch, 7 still empty) · proxy 9100 HTTP 200 · 530 req/5min (NOT stuck) · last req 00:38:31 · ETA ~04:40 predict → ~30min eval → ~5min report
 下一步:       wait for rerun predict completion → script auto re-eval 9 arms → script auto regenerate v3 report → commit+push
 阻塞:         无
 ERROR_COUNT:  0
 ```
 
-## 🔵 wake937 00:30 · rerun progressing · 42/170 done · proxy healthy (500 req/5min) · ETA ~05:25 all done
+## 🔵 wake938 00:38 · rerun progressing · 48/170 done (41 patch / 7 empty) · proxy healthy (530 req/5min) · ETA ~05:15 all done
 
-- **wake937 00:30**: Verified rerun status. Script PID 2946938, 88min elapsed (started 23:02). 42/170 cases done.
-  - **Per-arm progress**: arm0=2/20, arm1=3/26, arm2=6/27, arm3=3/24, arm4=4/15, arm5=6/18, arm6=4/9, arm7=3/19, arm8=11/12.
-  - **3 active cline/bun procs** (arms 0,2,3 running; others between cases): etimes 1352-2908s, CPU 3.7-8.0%, RSS 225-258MB. NOT STUCK ✅.
-  - **5min sliding window**: 500 successful requests. Last request at 00:26:42. NOT stuck ✅.
-  - **Proxy health**: gw_proxy_dual PID 3566007, port 9100 HTTP 200. 429 intermittent but proxy retries through both keys.
-  - **Token usage (current 5h window)**: key1(personal)=247.2M, key2(project)=129.7M, total=376.9M. key1 over 100M nominal but gateway still serving (proxy handles 429 via failover). key2 at 26% of 500M ✅.
-  - **ETA**: 128 remaining / (42 cases / 88min) ≈ 268min ≈ 4.5h → ~05:00 predict done → ~30min eval → ~5min report → ~05:35 all done.
-  - **Script auto-flow**: rerun_empty_patch_parallel.sh will auto: predict → classify ability_fail/infra → re-eval 9 arms → regenerate v3 report (gen_report_9way_ablation_run2_v3.py, dedup by (arm,instance_id) mtime-based, self-check row). No manual intervention needed.
-  - **9090 down**: Old per-arm gateway, NOT used by rerun (uses 9100). No impact.
-  - CPU self-check: load 26.59 (9 parallel arms, expected), mem 1183G/2015G. No process over 12% CPU or 540MB RSS ✅.
-
-- **wake936 00:25**: Verified rerun status. Script PID 2946938, 83min elapsed (started 23:02). 41/170 cases done.
-  - **Per-arm progress**: arm0=2/20, arm1=3/26, arm2=6/27, arm3=2/24, arm4=4/15, arm5=6/18, arm6=4/9, arm7=3/19, arm8=11/12.
-  - **8 cline/bun procs active** (arm8 predict PID 2946992 also running): etimes 11-26min, CPU 2-11%, RSS 198-330MB. NOT STUCK ✅.
-  - **Proxy health**: gw_proxy_dual PID 3566007 (10.9h), port 9100 HTTP 200. Test call `POST /v1/chat/completions` returned 200 ✅. 429 intermittent on both keys (wait 1-3s) but proxy retries through. NOT quota-exhausted (test call succeeded = per-minute rate limit, will clear).
-  - **429 is rate-limit not quota**: Direct test call returned HTTP 200 with valid completion. Both keys hit per-minute limits under 9-arm parallel load, but proxy waits 1-3s and retries successfully.
-  - **ETA**: 129 remaining / (41 cases / 83min) ≈ 261min ≈ 4.4h → ~04:45 predict done → ~30min eval → ~5min report → ~05:20 all done.
-  - **Script auto-flow**: rerun_empty_patch_parallel.sh will auto: predict → classify ability_fail/infra → re-eval 9 arms → regenerate v3 report (gen_report_9way_ablation_run2_v3.py exists, 28KB). No manual intervention needed.
-  - **Task book volume**: BAIZE_HARNESS_TASK.md = 20KB (well under 32KB) ✅. MEMORY = 31.8KB (just under 32KB).
-  - CPU self-check: load OK, mem OK ✅.
-
-- **wake935 00:16**: Verified rerun status. Script PID 2946938, 74min elapsed (started 23:02). 39/170 cases done.
-  - **Per-arm progress**: arm0=2/20, arm1=3/26, arm2=6/27, arm3=2/24, arm4=4/15, arm5=6/18, arm6=4/9, arm7=3/19, arm8=9/12.
-  - **8 cline procs active** (1 arm between cases): etimes 5-22min, CPU 2-12.7%, RSS 198-226MB. NOT STUCK ✅.
-  - **No completions in last 15min**: cases running 5-22min (normal, 1800s timeout). 429 backpressure slows but not blocks.
-  - **Proxy health**: gw_proxy_dual port 9100 HTTP 200. Test call `POST /v1/chat/completions` returned 200 in 0.26s. 429 intermittent (wait 1-13s, fluctuating) but proxy retrying through both keys.
-  - **ETA**: 131 remaining / (39 cases / 74min) ≈ 249min ≈ 4.2h → ~04:30 predict done → ~30min eval → ~5min report → ~05:05 all done.
-  - **Script auto-flow**: rerun_empty_patch_parallel.sh will auto: predict → classify ability_fail/infra → re-eval 9 arms → regenerate v3 report. No manual intervention needed.
-  - CPU self-check: load OK, mem OK ✅.
-
-## 🔵 wake934 00:14 · rerun progressing · 36/170 done · all 9 arms active · proxy healthy (486 success/5min)
-
-- **wake934 00:14**: Verified rerun status. Script PID 2946938, 72min elapsed (started 23:02). 36/170 cases done.
-  - **Per-arm progress**: arm0=2/20, arm1=3/26, arm2=5/27, arm3=2/24, arm4=4/15, arm5=6/18, arm6=4/9, arm7=3/19, arm8=7/12.
-  - **All 9 arms active**: cline/bun procs running for all arms (etimes 32-464s, normal for SWE-bench 1800s timeout). CPU 2.5-16.3% each, RSS 150-280MB each. NOT STUCK ✅.
-  - **5min sliding window**: 486 successful requests, 9.99M tokens. Last success at 00:13:21. NOT stuck ✅.
-  - **Proxy health**: gw_proxy_dual PID 3566007 (10.8h), port 9100 HTTP 200. 429 intermittent but key1 (personal) getting through. BrokenPipe on timeout clients (normal).
-  - **Token usage**: key1(personal)=276.5M/11647 reqs, key2(project)=185.0M/3331 reqs, total=461.5M/14978 reqs.
-  - **ETA**: 134 remaining / (36 cases / 72min) ≈ 268min ≈ 4.5h → ~04:44 predict done → ~30min eval → ~5min report → ~05:20 all done.
-  - **Script auto-flow**: rerun_empty_patch_parallel.sh will auto: predict → classify ability_fail/infra → re-eval 9 arms → regenerate v3 report. No manual intervention needed.
+- **wake938 00:38**: Verified rerun status. Script PID 2946938, 96min elapsed (started 23:02). 48/170 cases done.
+  - **Per-arm progress**: arm0=3/20(1 patch,2 empty), arm1=4/26(4 patch), arm2=6/27(6 patch), arm3=3/24(3 patch), arm4=5/15(4 patch,1 empty), arm5=6/18(4 patch,2 empty), arm6=5/9(4 patch,1 empty), arm7=4/19(3 patch,1 empty), arm8=12/12(12 patch ✅ DONE).
+  - **arm8 fully complete** (12/12, all with non-empty patches).
+  - **5min sliding window**: 530 successful requests via gw_proxy_dual_usage.jsonl. Last request at 00:38:31 (5s ago). NOT stuck ✅.
+  - **Proxy health**: gw_proxy_dual PID 3566007, port 9100 HTTP 200. 429 intermittent (4883 "both keys 429" events in log) but dual-key failover works — 530 req/5min getting through.
+  - **Token usage**: 17,496 total successful requests logged. key1(personal) over 100M nominal but gateway still serving. key2(project) ~26% of 500M ✅.
+  - **7 still-empty cases**: will be classified as ability_fail (tokens>0, model tried but couldn't solve) or infra (0 tokens, 429/network) by script auto-classify.
+  - **ETA**: 122 remaining / (48 cases / 96min) ≈ 244min ≈ 4.1h → ~04:40 predict done → ~30min eval → ~5min report → ~05:15 all done.
+  - **Script auto-flow**: rerun_empty_patch_parallel.sh will auto: wait all arms predict → classify ability_fail/infra → re-eval 9 arms → regenerate v3 report (gen_report_9way_ablation_run2_v3.py, 600 lines, dedup by (arm,instance_id) mtime-based, self-check row). No manual intervention needed.
   - **9090 down**: Old per-arm gateway, NOT used by rerun (uses 9100). No impact.
   - CPU self-check: load OK, mem OK ✅.
 
-## 🔵 wake932 00:03 · rerun progressing · 30/170 done · 429 intermittent (wait=1s) · 8 active arms · cases completing
-
-- **wake932 00:03**: Verified rerun status. Script PID 2946938, 61min elapsed (started 23:02). 30/170 cases done.
-  - **Per-arm progress**: arm0=2/20, arm1=2/26, arm2=4/27, arm3=2/24, arm4=3/15, arm5=4/18, arm6=3/9, arm7=3/19, arm8=4/12.
-  - **8 active cline procs**: arms 1,2,3,8 have long-running cases (etimes 5-21min, normal for SWE-bench 1800s timeout). Arms 0,5,6,7 just completed cases at ~00:02 (patch-produced). Arm4 between cases. CPU 3-8% each, RSS ~200-280MB each. NOT STUCK ✅.
-  - **Proxy health**: gw_proxy_dual on 9100, HTTP 200. Both keys 429 but wait time down to 1s (was 19s earlier) = rate limit almost resetting. Cases still completing (4 cases produced patches at 00:02 despite 429, running full 1800s timeout). Total 13,755+ requests processed.
-  - **5min sliding window**: 4 cases completed since 00:01. 8 active cline procs. Not stuck but slow due to 429.
-  - **ETA**: 140 remaining / (30 cases / 61min) ≈ 285min ≈ 4.7h → ~04:45 predict done, then ~30min eval, ~5min report → ~05:20.
-  - **Script auto-flow**: rerun_empty_patch_parallel.sh will auto: predict → classify ability_fail/infra → re-eval 9 arms → regenerate v3 report. No manual intervention needed.
-  - **9090 down**: Old per-arm gateway port 9090 unreachable. NOT used by rerun (rerun uses 9100 dual-key). No impact.
-  - CPU self-check: load OK, mem OK ✅.
-
-## 🔵 wake931 23:55 · rerun progressing · 30/170 done · 8 arms active → superseded by wake932
-
-## 🔵 wake930 23:50 · rerun progressing · 20/170 done · proxy healthy (521 req/5min, no 429) → ARCHIVE
-
-- **wake930 23:50**: Verified rerun status. Script PID 2946938, 48min elapsed. 20/170 cases done (files modified after 23:02).
-  - **Per-arm progress**: arm0=1/20, arm1=2/26, arm2=4/27, arm3=1/24, arm4=3/15, arm5=3/18, arm6=2/9, arm7=2/19, arm8=2/12.
-  - **Proxy health**: gw_proxy_dual on 9100, HTTP 200. /v1/models returns deepseek-v4-flash. 521 successful requests in last 5min, 17.8M tokens. NO 429 events currently. NOT STUCK ✅.
-  - **8 active cline/bun procs** (1 arm between cases): etimes 512-1023s (8-17min, normal for SWE-bench cases, max 1800s timeout). CPU 3.7-8.2% each, RSS ~200-270MB each. NOT STUCK ✅.
-  - **5min sliding window**: 521 success requests. All arms active. No arm stuck.
-  - **Token usage**: Total 383.5M tokens across 12,820 requests. Key1 (personal) = 198.6M, Key0 (project) = 0 (all traffic via key1, no 429 so no failover needed).
-  - **ETA**: 150 remaining / (20 cases / 48min) ≈ 360min ≈ 6h → but throughput increasing (521 req/5min now vs slow start), likely ~1-2h → ~01:30-02:00 predict done, then ~30min eval, ~5min report.
-  - **Script auto-flow**: rerun_empty_patch_parallel.sh (PID 2946938) will auto: predict → classify ability_fail/infra → re-eval 9 arms → regenerate v3 report. No manual intervention needed.
-  - **v3 report script**: gen_report_9way_ablation_run2_v3.py exists (600 lines), implements dedup by (arm, instance_id) with mtime-based last-record, self-check row, empty-patch scan (Part A), McNemar tests.
-  - **9090 down**: Old per-arm gateway port 9090 unreachable. NOT used by rerun (rerun uses 9100 dual-key). No impact.
-  - CPU self-check: load OK, mem OK ✅.
-
-- **wake929 23:45**: 27/170 done, heavy 429 (4383 events) but proxy retrying through. All 9 arms active. ETA ~03:30. → superseded by wake931.
-  - **9090 down**: Old per-arm gateway port 9090 unreachable. NOT used by rerun (rerun uses 9100). No impact.
-  - CPU self-check: load OK, mem OK ✅.
-
-- **wake928 23:38**: ~17/170 done, 4336 429 events but proxy retrying. All arms active. → superseded by wake931.
+- **wake929~937** (23:38~00:30): Rerun progressing steadily from 17→42/170. Proxy healthy throughout (486-530 req/5min). 429 intermittent but dual-key failover working. All details superseded by wake938. → ARCHIVE
 
 ## 🔵 wake926 23:20 · killed run3 (freeing proxy) · task book archived to 20.5KB → ARCHIVE
 > Closed: Killed 7 run3 processes competing for proxy. Rerun 2/170 at that point. TASK archived 38.3→20.5KB.
