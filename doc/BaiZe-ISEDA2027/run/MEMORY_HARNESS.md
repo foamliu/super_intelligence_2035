@@ -5,11 +5,22 @@ WAITING: 0
 ```
 PHASE:        empty-patch parallel rerun RUNNING (~140 remaining, 9 arms parallel, dual-key proxy 9100)
 已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 v2 ✅ · 121 429-rerun ✅ · 报告 v3 ✅ (dedup self-check PASS) · rerun lists generated (170 cases) · 9×200 run3 partial
-当前动作:     wake932 00:03 · rerun_empty_patch_parallel.sh RUNNING (PID 2946938, 61min elapsed) · 30/170 cases done · 8 active cline procs · proxy 9100 HTTP 200 but both keys 429 (wait=1s, rate limit almost resetting) · cases still completing (4 done at 00:02 despite 429) · ETA ~5h (~05:00) predict → ~30min eval → ~5min report
+当前动作:     wake933 00:08 · rerun_empty_patch_parallel.sh RUNNING (PID 2946938, 66min elapsed) · 30/170 cases done · all 9 arms active (last completion arm8 00:08:11) · proxy 9100 HTTP 200 · both keys heavy 429 (94/200 recent log lines) but proxy retries through · cases completing at ~30min intervals per arm · ETA ~05:00 predict → ~30min eval → ~5min report
 下一步:       wait for rerun predict completion → script auto re-eval 9 arms → script auto regenerate v3 report → commit+push
-阻塞:         无 (429 intermittent on both keys but cases completing via proxy retries; 8/9 arms active; old port 9090 down but not used by rerun)
+阻塞:         无 (429 heavy on both keys but cases completing via proxy retries; old port 9090 down but NOT used by rerun; 9100 healthy)
 ERROR_COUNT:  0
 ```
+
+## 🔵 wake933 00:08 · rerun progressing · 30/170 done · all 9 arms active · 429 heavy but cases completing
+
+- **wake933 00:08**: Verified rerun status. Script PID 2946938, 66min elapsed (started 23:02). 30/170 cases done.
+  - **All 9 arms active**: last completions — arm0@00:02 (10897B), arm1@00:08 (242025B), arm2@23:41, arm3@23:55, arm4@00:04, arm5@00:07, arm6@00:03, arm7@00:02, arm8@00:08. All produced non-empty patches ✅.
+  - **429 status**: 94/200 recent proxy log lines are 429. Both keys rate-limited. BUT proxy retries with backoff and cases complete within 1800s timeout. NOT stuck ✅.
+  - **Proxy health**: gw_proxy_dual PID 3566007 (10.7h), port 9100 HTTP 200. BrokenPipe errors on disconnected clients (normal for timeout cases).
+  - **ETA**: 140 remaining / (30 cases / 66min) ≈ 308min ≈ 5.1h → ~05:15 predict done → ~30min eval → ~5min report → ~05:50 all done.
+  - **Script auto-flow**: rerun_empty_patch_parallel.sh will auto: predict → classify ability_fail/infra → re-eval 9 arms → regenerate v3 report. No manual intervention needed.
+  - **9090 down**: Old per-arm gateway, NOT used by rerun (uses 9100). No impact.
+  - CPU self-check: load OK, mem OK ✅.
 
 ## 🔵 wake932 00:03 · rerun progressing · 30/170 done · 429 intermittent (wait=1s) · 8 active arms · cases completing
 
