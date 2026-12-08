@@ -359,6 +359,37 @@
       "round": 30,
       "new_status": "MIXED",
       "note": "91 commit·35 触及 Lite-500 case 目录·19 check.py 改动·0 live_eval Lite-500 行"
+    },
+    {
+      "round": 31,
+      "start_commit": "c4732d41fcdcd",
+      "end_commit": "90db3f41d993",
+      "start_ts": "2026-12-07T06:05:00+08:00",
+      "end_ts": "2026-12-07T15:49:00+08:00",
+      "total_commits": 77,
+      "lite_touch_commits": 34,
+      "le_lite_count": 0,
+      "old_status": "MIXED",
+      "new_status": "MIXED",
+      "note": "r31 收口 19.71%·MIXED(34 Lite-500 触及 commit·19 check.py·0 live_eval Lite-500 行·0 FUSE)·doubao-pro"
+    },
+    {
+      "round": 32,
+      "new_status": "VOID",
+      "note": "r32 VOID·deepseek-v4-pro-cloud 临时轮·FUSE/额度（另一用户 16w deepseek 占用 hub/quota 池）·无 live status 文件·不入曲线·2026-12-07 用户令 r33 起回 doubao-pro"
+    },
+    {
+      "round": 33,
+      "start_commit": "170bc8dfcb15",
+      "end_commit": "f9f7e391d3",
+      "start_ts": "2026-12-08T00:05:00+08:00",
+      "end_ts": "2026-12-08T09:07:00+08:00",
+      "total_commits": 92,
+      "lite_touch_commits": 49,
+      "le_lite_count": 0,
+      "old_status": "MIXED",
+      "new_status": "MIXED",
+      "note": "r33 收口 20.58%·MIXED(49 Lite-500 触及 commit·32 check.py·0 live_eval Lite-500 行·0 FUSE)·doubao-pro·r32 后回 doubao-pro"
     }
   ],
   "clean_count": 4,
