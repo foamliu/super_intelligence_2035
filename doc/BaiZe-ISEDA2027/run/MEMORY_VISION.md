@@ -1,9 +1,9 @@
 WAITING: 0
 
-> 🚀 wake#3430 2026-12-08 15:4x · **进展报告已更新·P5 eval r3@73/120**：
-> **HTML 报告**：`reports/report_vision_progress_20261208_zh.html`（29.9KB）— 12 节全覆盖（评测集/基线/P0-P5/WaveView/汇总/阻塞）·负结果照写·cheat_rate=0·口径完整·P5进度更新73/120。
-> **P5 eval**：PID 3462381(running·3.1h)·run 3/3·q73/120·~33s/q·ETA r3完≈26min。run1=55.0%·run2=55.0%。
-> **watcher v3**：PID 3564452(running·2.0h)·polling→P5 r3完后自动跑P4-aug(3run)→P4-selective(3run)→post-analysis→exit。
+> 🚀 wake#3435 2026-12-08 16:0x · **进展报告已更新·P5 eval r3@83/120**：
+> **HTML 报告**：`reports/report_vision_progress_20261208_zh.html`（29.9KB）— 12 节全覆盖·P5进度更新83/120。
+> **P5 eval**：PID 3462381(running·3.1h)·run 3/3·q83/120·~33s/q·ETA r3完≈20min。run1=55.0%·run2=55.0%。
+> **watcher v3**：PID 3564452(running·2.2h)·polling→P5 r3完后自动跑P4-aug(3run)→P4-selective(3run)→post-analysis→exit。
 > **git**：本线报告文件待提交（用 vision_line_commit.sh）。
 > **下一步**：watcher v3自动跑完P5 r3→P4-aug→P4-selective→post-analysis→报告更新。**WAITING: 0**。
 
@@ -41,10 +41,10 @@ WAITING: 0
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | P5 eval r3@73/120 · r1/r2=55.0% · watcher v3 PID 3564452 · wake#3430 |
+| PHASE | P5 eval r3@83/120 · r1/r2=55.0% · watcher v3 PID 3564452 · wake#3435 |
 | WAITING | 0 |
-| 已完成 | 三阶段(1+2+3-P0/P1/P2/P3)✅ · 方法论报告✅ · P0 SFT 71.94%±11.32% p=9.67e-23✅ · P1 −8.61pp p=0.902 负✅ · P2 r=64 −8.56pp p=2.4e-05 负✅ · P3 tool −6.11pp p=0.034 负✅ · P4-aug SFT ✅(10006步·loss=0.0019) · P5 r1=55.0% r2=55.0% r3进行中 · WaveView p=0.008✅ · 报告补入P1节✅ |
-| 当前动作 | P5 eval r3@73/120(PID 3462381·:30009) · watcher v3 PID 3564452 polling GPU6 · r1/r2均55.0% |
+| 已完成 | 三阶段(1+2+3-P0/P1/P2/P3)✅ · 方法论报告✅ · P0 SFT 71.94%±11.32% p=9.67e-23✅ · P1 −8.61pp p=0.902 负✅ · P2 r=64 −8.56pp p=2.4e-05 负✅ · P3 tool −6.11pp p=0.034 负✅ · P4-aug SFT ✅(10006步·loss=0.0019) · P5 r1=55.0% r2=55.0% r3进行中 · WaveView p=0.008✅ · 报告✅ |
+| 当前动作 | P5 eval r3@83/120(PID 3462381·:30009) · watcher v3 PID 3564452 polling GPU6 · r1/r2均55.0% |
 | 下一步 | P5 r3完→watcher v3跑P4-aug(3run)+P4-selective(3run)→post-analysis(McNemar vs P0)→报告 |
 | 阻塞 | 无(管线自动推进·ETA≈3h全完成) |
-| 更新 | **2026-12-08 (wake#3430)**：P5 r3@73/120·r1/r2均55.0%·watcher自动推进中·报告已更新。 |
+| 更新 | **2026-12-08 (wake#3435)**：P5 r3@83/120·r1/r2均55.0%·watcher自动推进中·报告已更新。 |
