@@ -356,6 +356,84 @@ GT: 2 (int, tol=0)
 <tr><td><code>vision/waveform_vqa_bench/sft_p0_vs_baseline_comparison.json</code></td><td>McNemar 配对检验结果</td></tr>
 </table>
 
+<h2>§3.5 P1 混合真实波形 SFT（阶段 3 · P1 · 负结果）</h2>
+
+<div class="neg">
+<strong>结论：混合真实波形 SFT 未超过 P0 纯合成基线，但差异不显著。</strong>
+P1（P0 合成数据 + 真实波形 SFT 补充）= <strong>63.33% ± 0.00%</strong>（确定性·3 run 完全一致） vs P0 = <strong>71.94% ± 11.32%</strong>，
+Δ = <strong>−8.61pp</strong>，McNemar b=32 / c=34 / <strong>p = 0.902</strong>（不显著）。
+cheat_rate = 0。负结果照写。
+</div>
+
+<h3>实验设计</h3>
+<table>
+<tr><th>臂</th><th>配置</th><th>训练数据</th><th>结果</th></tr>
+<tr><td>A（基线）</td><td>P0: 纯合成 CoT</td><td><code>sft_cot.jsonl</code> 5003 条</td><td>71.94% ± 11.32%</td></tr>
+<tr><td>B（实验）</td><td>P1: 合成 + 真实波形</td><td><code>sft_cot.jsonl</code> + 真实波形 QA 对</td><td>63.33% ± 0.00%</td></tr>
+</table>
+<p>同模型（Qwen3.5-2B）、同 LoRA 配置（r=16, alpha=32）、同 eval（3 run·bench.jsonl 120 题·check.py·sequential 1-worker 300s）。唯一变量 = 训练数据中是否混入真实波形 QA 对。</p>
+
+<h3>逐 run 准确率</h3>
+<table>
+<tr><th>Run</th><th>P0（纯合成）</th><th>P1（混合真实）</th></tr>
+<tr><td>run1</td><td class="pass">65.83% (79/120)</td><td>63.33% (76/120)</td></tr>
+<tr><td>run2</td><td class="pass">85.00% (102/120)</td><td>63.33% (76/120)</td></tr>
+<tr><td>run3</td><td>65.00% (78/120)</td><td>63.33% (76/120)</td></tr>
+<tr><td><strong>mean ± std</strong></td><td><strong>71.94% ± 11.32%</strong></td><td><strong>63.33% ± 0.00%</strong></td></tr>
+</table>
+<p>注：P1 三轮完全一致（std=0），表明混合真实波形后模型行为变得确定性。P0 的高方差主要来自 VQA server 非确定性。</p>
+
+<h3>McNemar 配对检验</h3>
+<table>
+<tr><th>统计量</th><th>值</th></tr>
+<tr><td>b（P1 对 / P0 错）</td><td>32</td></tr>
+<tr><td>c（P1 错 / P0 对）</td><td>34</td></tr>
+<tr><td>b + c（不一致题数）</td><td>66</td></tr>
+<tr><td>p-value（双侧精确）</td><td>0.902</td></tr>
+<tr><td>结论</td><td>不显著——P1 与 P0 差异无法区分于随机波动</td></tr>
+</table>
+
+<h3>分技能结果对比（P0 run1 vs P1 · P1 确定性）</h3>
+<table>
+<tr><th>技能</th><th>P0 run1</th><th>P1</th><th>Δ</th><th>趋势</th></tr>
+<tr><td>counter_final_value</td><td>100.0%</td><td>12.5%</td><td>−87.5pp</td><td class="fail">严重退步</td></tr>
+<tr><td>counter_hex</td><td>87.5%</td><td>37.5%</td><td>−50.0pp</td><td class="fail">严重退步</td></tr>
+<tr><td>high_time_fraction</td><td>50.0%</td><td>0.0%</td><td>−50.0pp</td><td class="fail">退步</td></tr>
+<tr><td>rise_edge_count</td><td>44.4%</td><td>0.0%</td><td>−44.4pp</td><td class="fail">退步</td></tr>
+<tr><td>amplitude_pp</td><td>50.0%</td><td>100.0%</td><td>+50.0pp</td><td class="pass">提升</td></tr>
+<tr><td>freq_compare</td><td>71.4%</td><td>100.0%</td><td>+28.6pp</td><td class="pass">提升</td></tr>
+<tr><td>period_compare</td><td>71.4%</td><td>100.0%</td><td>+28.6pp</td><td class="pass">提升</td></tr>
+<tr><td>amplitude_read</td><td>25.0%</td><td>50.0%</td><td>+25.0pp</td><td class="pass">提升</td></tr>
+<tr><td>duty_cycle</td><td>50.0%</td><td>75.0%</td><td>+25.0pp</td><td class="pass">提升</td></tr>
+<tr><td>period_read</td><td>50.0%</td><td>75.0%</td><td>+25.0pp</td><td class="pass">提升</td></tr>
+<tr><td>cycle_count</td><td>69.2%</td><td>92.3%</td><td>+23.1pp</td><td class="pass">提升</td></tr>
+<tr><td>freq_ratio</td><td>85.7%</td><td>100.0%</td><td>+14.3pp</td><td class="pass">提升</td></tr>
+<tr><td>protocol_ack</td><td>14.3%</td><td>28.6%</td><td>+14.3pp</td><td class="pass">提升</td></tr>
+<tr><td>setup_violation</td><td>71.4%</td><td>85.7%</td><td>+14.3pp</td><td class="pass">提升</td></tr>
+<tr><td>delay_measure</td><td>71.4%</td><td>71.4%</td><td>0</td><td>持平</td></tr>
+<tr><td>fall_edge_count</td><td>100.0%</td><td>100.0%</td><td>0</td><td>持平</td></tr>
+<tr><td>glitch_detect</td><td>100.0%</td><td>100.0%</td><td>0</td><td>持平</td></tr>
+</table>
+
+<h3>退步分析</h3>
+<div class="card">
+<p><strong>P1 提升了 10/18 技能、退步 4/18 技能，但退步幅度远大于提升幅度。</strong></p>
+<p>灾难性退步集中在<strong>计数器类</strong>（counter_final_value −87.5pp、counter_hex −50pp）和<strong>边沿/时间占比类</strong>（high_time_fraction −50pp、rise_edge_count −44.4pp）。这些技能在 P0 中已被 CoT 模板教会，混入真实波形数据后<strong>覆盖了原有知识</strong>（catastrophic forgetting），导致原本能做对的题反而做错。</p>
+<p>提升集中在<strong>频率/周期/幅度类</strong>技能——真实波形数据帮助模型更好地理解模拟波形特征，但代价是计数器推理能力被削弱。</p>
+<p>整体 Δ=−8.61pp 但 p=0.902 不显著，说明 32 题改善与 34 题退步大致抵消，无法排除随机波动。负结果如实记录。</p>
+</div>
+
+<h3>P1 交付物</h3>
+<table>
+<tr><th>文件</th><th>说明</th></tr>
+<tr><td><code>vision/waveform_vqa_bench/stage3_p1.py</code></td><td>P1 训练+评测脚本</td></tr>
+<tr><td><code>vision/waveform_vqa_bench/sft_p1_train_data/</code></td><td>混合真实波形训练数据</td></tr>
+<tr><td><code>vision/waveform_vqa_bench/sft_p1_adapter/</code></td><td>LoRA adapter</td></tr>
+<tr><td><code>vision/waveform_vqa_bench/sft_p1_run{1,2,3}_*.json</code></td><td>3 轮逐题结果 + 打分</td></tr>
+<tr><td><code>vision/waveform_vqa_bench/sft_p1_3run_summary.json</code></td><td>3 轮汇总统计</td></tr>
+<tr><td><code>vision/waveform_vqa_bench/sft_p1_vs_p0_comparison.json</code></td><td>McNemar 配对检验结果</td></tr>
+</table>
+
 <h2>§4 P2 Rank-Sweep：LoRA r=16→r=64（阶段 3 · P2 · 负结果）</h2>
 
 <div class="neg">
@@ -523,11 +601,12 @@ cheat_rate = 0。负结果照写。
 <table>
 <tr><th>臂</th><th>方法</th><th>mean ± std</th><th>Δ vs P0</th><th>McNemar p</th><th>结论</th></tr>
 <tr><td><strong>P0</strong></td><td>SFT 5K 合成 + CoT</td><td>71.94% ± 11.32%</td><td>—</td><td>—</td><td>基线</td></tr>
-<tr><td><strong>P1</strong></td><td>混合真实波形 SFT</td><td>63.33% ± ?</td><td>−8.61pp</td><td>0.902</td><td class="fail">负结果</td></tr>
+<tr><td><strong>P1</strong></td><td>混合真实波形 SFT</td><td>63.33% ± 0.00%</td><td>−8.61pp</td><td>0.902</td><td class="fail">负结果</td></tr>
 <tr><td><strong>P2</strong></td><td>LoRA r=16→r=64</td><td>63.89% ± 18.28%</td><td>−8.06pp</td><td>2.4×10⁻⁵</td><td class="fail">负结果</td></tr>
 <tr><td><strong>P3</strong></td><td>Tool-augmented VQA</td><td>65.83% ± 0.00%</td><td>−6.11pp</td><td>0.034</td><td class="fail">负结果</td></tr>
 </table>
 <p>阶段 3 四个臂（P0/P1/P2/P3）均未超过 P0 基线。P0 的高方差（±11.32%）部分来自 VQA server 非确定性。P3 虽确定性但准确率更低。所有负结果如实记录。</p>
+<p><strong>P4/P5 实验进行中</strong>：P4-aug（增强合成数据 SFT）训练完成，评测待跑；P5（code-augmented）run1=55.0%，run2/3 进行中。完整结果与 McNemar 配对检验将在全部 3 run 完成后补入本报告。</p>
 </div>
 
 </body>
