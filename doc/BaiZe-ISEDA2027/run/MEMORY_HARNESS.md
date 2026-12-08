@@ -2,15 +2,23 @@
 
 WAITING: 0
 ```
-PHASE:        9×200 run3 RUNNING · 176 pending across 2 arms (arm4+arm6)
-已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS · user order 21:2x COMPLETE
-当前动作:     wake968 05:43 · 2 arms active (arm4 150/200, arm6 125/200) · both working long cases · key1 HTTP200 direct · key2 429 (revives ~06:23) · 5min=0 patches but arms consuming CPU (not stalled)
-下一步:       wait key2 revive ~06:23 → add arm5(18 pending)+arm7(33 pending) back to 4 arms · 09:30 transition → 1 arm on personal key
-阻塞:         无 (key1 82.1% 5h budget >80% threshold, keeping 2 arms; key2 exhausted ~40min to revive)
+PHASE:        9×200 run3 RUNNING · 176 pending (arm4=50 arm5=18 arm6=75 arm7=33)
+已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS · user order 21:2x COMPLETE (99 fixed, 71 infra)
+当前动作:     wake969 05:50 · 2 arms active (arm4 150/200, arm6 125/200) · BOTH keys 429 since ~05:37 · last patch 05:37 (arm4) / 05:33 (arm6) · arms alive on CPU but API stalled · proxy shows "both keys 429" with backoff retries
+下一步:       wait key2 revive ~06:23 → arms resume · key1 5h budget recovering as rerun tokens age out (~07:07) · add arm5+arm7 when key1 <80% · 09:30 transition → 1 arm personal key
+阻塞:         both keys 429 (key1 budget near exhaustion + key2 quota-dead until ~06:23) · arms working current cases, will timeout in ~10min if API stays down
 ERROR_COUNT:  0
 ```
 
-## ✅ wake968 05:43 · run3 90.5% (1624/1800) · 2 arms active (not stalled) · key1 HTTP200 · key2 429 until ~06:23
+## ✅ wake969 05:50 · run3 90.2% (1624/1800) · both keys 429 since 05:37 · 2 arms CPU-alive but API-stalled
+
+- **Progress**: 1624/1800 (90.2%), 176 pending: arm4=50 arm5=18 arm6=75 arm7=33 (arm0/1/2/3/8 done 201/200 each)
+- **Key status**: key1(project)=429 via proxy (budget near exhaustion, 82.1% at 05:36, likely >85% now); key2(personal)=429 (quota-dead until ~06:23). Proxy log last 200 lines: 61× "both keys 429", 0× success. Canary: :9100 HTTP 200 (proxy alive) but actual API calls 429.
+- **5min sliding window**: 0 patches. Last patch: arm4 05:37 (13min ago), arm6 05:33 (17min ago). Arms alive on CPU (arm4 bun 6.4% 990s into django-13346, arm6 bun 8.3% 1239s into django-12663) but API calls 429 → effectively stalled on API.
+- **Decision**: keep 2 arms running — current cases will timeout in ~10-13min (1800s timeout), by then key2 may revive (~06:23). Killing now wastes 16-21min of local work. No point reducing to 1 arm (both keys 429 = budget issue, not concurrency).
+- **key1 recovery**: parallel rerun ended ~02:07, those tokens age out of 5h window by ~07:07 → key1 budget should start recovering. 2 arms at ~3.71M tok/case add ~7.4M/h to the window.
+- **21:2x user order**: COMPLETE — v3 report at `reports/report_harness_9way_ablation_run2_v3_zh.html`, DEDUPE_PASS (900/900, dup_dropped=0). Parallel rerun: 99 fixed, 71 still empty (all infra, 0 tokens). Re-eval done all 9 arms.
+- **ETA**: 176 pending / ~12/h (2-arm est when keys healthy) ≈ 14.7h. With key2 revive + 4 arms: ~24/h → 7.3h → ~13:00. But API stalled until ~06:23, effective start ~06:23.
 
 - **Progress**: 1624/1800 (90.5%), 176 pending: arm4=50 arm5=18 arm6=75 arm7=33 (arm0/1/2/3/8 done 201/200 each)
 - **5min sliding window**: 0 new patches — but NOT stalled: arm4 bun PID 1995608 7.3% CPU (423s into case), arm6 bun PID 1709620 8.9% CPU (672s into case). Both working on long Django cases (timeout=1800s). arm4 last patch 05:37 (6min ago), arm6 last patch 05:33 (10min ago).
