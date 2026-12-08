@@ -5,13 +5,25 @@ WAITING: 0
 > ℹ️ 9090 (旧 per-arm gateway) down — 不影响 rerun（rerun 走 gw_proxy_dual:9100，HTTP 200 ✅）
 
 ```
-PHASE:        empty-patch parallel rerun RUNNING (57/170 done, 113 remaining, 8 arms active, dual-key proxy 9100)
+PHASE:        empty-patch parallel rerun RUNNING (60/170 processed, 110 remaining, 8 arms active, dual-key proxy 9100)
 已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 v2 ✅ · 121 429-rerun ✅ · 报告 v3 ✅ (dedup self-check PASS) · rerun lists generated (170 cases) · 9×200 run3 partial
-当前动作:     wake941 00:58 · rerun_empty_patch_parallel.sh RUNNING (PID 2946938, 114min) · 57/170 done (arm8=12/12 ✅ DONE; arm0=3 arm1=4 arm2=7 arm3=5 arm4=6 arm5=10 arm6=5 arm7=4) · proxy 9100 HTTP 200 · 494 req/5min (NOT stuck) · last req 00:57:26 · ETA ~04:40 predict → ~30min eval → ~5min report
+当前动作:     wake942 01:01 · rerun_empty_patch_parallel.sh RUNNING (PID 2946938, 119min) · 60/170 processed (arm8=12/12 ✅ DONE; arm0=3 arm1=4 arm2=11 arm3=5 arm4=6 arm5=10 arm6=5 arm7=4) · 46 patch / 9 empty / 5 blocked · proxy 9100 HTTP 200 · 482 req/5min (NOT stuck) · last req 01:01:22 · ETA ~04:40 predict → ~30min eval → ~5min report
 下一步:       wait for rerun predict completion → script auto re-eval 9 arms → script auto regenerate v3 report → commit+push
 阻塞:         无
 ERROR_COUNT:  0
 ```
+
+## 🔵 wake942 01:01 · rerun progressing · 60/170 processed · proxy healthy (482 req/5min) · ETA ~05:15 all done
+
+- **wake942 01:01**: Verified rerun status. Script PID 2946938, 119min elapsed. 60/170 cases processed (46 patch / 9 empty / 5 blocked).
+  - **Per-arm progress**: arm0=3/20, arm1=4/26, arm2=11/27(6patch+5blocked), arm3=5/24, arm4=6/15, arm5=10/18, arm6=5/9, arm7=4/19, arm8=12/12 ✅ DONE.
+  - **5min sliding window**: 482 successful requests via gw_proxy_dual_usage.jsonl. Last request at 01:01:22 (now). NOT stuck ✅.
+  - **Proxy health**: gw_proxy_dual port 9100 HTTP 200. Dual-key failover working.
+  - **Throughput**: 60 cases / 119min = 0.50/min. 110 remaining / 0.50 = 220min ≈ 3.7h → predict ~04:40 → eval ~30min → report ~5min → ~05:15 all done.
+  - **arm2 blocked**: 5 cases hit quota-blocked at 00:42 (temporary). arm2 cline still active on xarray-3095. Blocked cases will be classified as infra by script auto-classify.
+  - **Script auto-flow**: rerun_empty_patch_parallel.sh will auto: wait all arms predict → classify ability_fail/infra → re-eval 9 arms → regenerate v3 report (dedup by (arm,instance_id) mtime-based, self-check row). No manual intervention needed.
+  - **Volume**: TASK=19.8KB ✅ MEMORY=31.6KB ✅ (both ≤32KB).
+  - **9090 down**: Old per-arm gateway, NOT used by rerun (uses 9100). No impact.
 
 ## 🔵 wake941 00:58 · rerun progressing · 57/170 done · proxy healthy (494 req/5min) · ETA ~05:15 all done
 
