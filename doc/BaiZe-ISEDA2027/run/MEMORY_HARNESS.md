@@ -1,15 +1,22 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-09 03:19:06)
 ```
-PHASE:        9×100 run2 v3 report DELIVERED · user order 2026-12-08 21:2x COMPLETE
-已完成:       9×100 run1+run2 · eval ✅ · 报告 v2 ✅ · 121 429-rerun ✅ · 170 empty-patch rerun ✅ (99 fixed, 71 infra) · 9-arm eval ✅ · v3 report ✅ DEDUPE_PASS
-当前动作:     wake952 03:17 · v3 report delivered, commit+push
-下一步:       9×200 run3 恢复（需 gateway/key 恢复）
-阻塞:         gateway 9090 down (不影响 eval/report，但影响后续 predict)
+PHASE:        9×200 run3 RESUMING · 246 pending across 7 arms
+已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS · user order 21:2x COMPLETE
+当前动作:     wake953 03:33 · run3 resume: dual-key proxy on :9100 alive, personal key 200, project key intermittent 401, arms not yet started (serial_arm_runner.sh debug needed)
+下一步:       debug serial_arm_runner.sh startup, start 3+ arms on port 9100
+阻塞:         project key intermittent 401 (dual-key proxy fails over to personal OK)
 ERROR_COUNT:  0
 ```
+
+## ✅ wake953 03:33 · run3 resume attempt · dual-key proxy alive
+
+- **v3 report**: COMPLETE at `doc/BaiZe-ISEDA2027/reports/report_harness_9way_ablation_run2_v3_zh.html` (DEDUPE_PASS 900/900)
+- **run3 progress**: 1556/1800 done (86%), 246 pending: arm6=92 arm4=57 arm7=48 arm5=24 arm0=8 arm1=8 arm3=9
+- **Keys**: personal key 200 ✅ · project key intermittent 401 · dual-key proxy on :9100 alive (failover works)
+- **Issue**: serial_arm_runner.sh ran but python processes didn't start; /tmp/run3_arms_direct.log empty, log files unchanged since Dec 8; need to debug on next wake
+- **watcher killed**: auto_arm_watcher_run3.sh couldn't start arms (personal_key_ok checks port 9106 which is down, project_key_ok gets 401)
 
 ## ✅ wake952 03:17 · v3 report DELIVERED · user order 21:2x COMPLETE
 
