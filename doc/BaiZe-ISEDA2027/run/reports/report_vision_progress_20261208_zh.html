@@ -50,7 +50,7 @@ tr:hover{background:rgba(88,166,255,0.06)}
 
 <h1>Vision 线进展报告</h1>
 <div class="subtitle">
-  生成时间：2026-12-08 17:41（v12 刷新·P4-aug run1=70.0%·run2=70.0%·run3 q47/120 进行中） ·
+  生成时间：2026-12-08 17:50（v13 刷新·P4-aug run1=70.0%·run2=70.0%·run3 q73/120 进行中） ·
   模型：Qwen3.5-2B（多模态 VLM） ·
   GPU：.17 GPU6-7 ·
   评测服务：:30001（基线 VQA）/ :30009（P5 eval） ·
@@ -247,7 +247,7 @@ tr:hover{background:rgba(88,166,255,0.06)}
   <div class="card-title">P4-aug — 增强渲染多样性 + CoT 数据 SFT</div>
   <div class="metric-row">
     <div class="metric"><div class="label">训练状态</div><div class="value green">✅ 完成</div></div>
-    <div class="metric"><div class="label">Eval 状态</div><div class="value yellow">⏳ run1=70.0%·run2=70.0%·run3 q47/120</div></div>
+    <div class="metric"><div class="label">Eval 状态</div><div class="value yellow">⏳ run1=70.0%·run2=70.0%·run3 q73/120</div></div>
     <div class="metric"><div class="label">训练步数</div><div class="value">10006</div></div>
     <div class="metric"><div class="label">最终 loss</div><div class="value green">0.0019</div></div>
   </div>
@@ -262,7 +262,7 @@ tr:hover{background:rgba(88,166,255,0.06)}
     <tr><th>Run</th><th>准确率</th><th>正确数</th><th>状态</th></tr>
     <tr><td>Run 1</td><td>70.00%</td><td>84/120</td><td><span class="badge badge-green">✅ 完成</span></td></tr>
     <tr><td>Run 2</td><td>70.00%</td><td>84/120</td><td><span class="badge badge-green">✅ 完成</span></td></tr>
-    <tr><td>Run 3</td><td>—</td><td>q47/120</td><td><span class="badge badge-yellow">⏳ 进行中</span></td></tr>
+    <tr><td>Run 3</td><td>—</td><td>q73/120</td><td><span class="badge badge-yellow">⏳ 进行中</span></td></tr>
   </table>
   <table>
     <tr><th>层级</th><th>正确/总数</th><th>准确率</th><th>vs P0</th></tr>
@@ -292,7 +292,7 @@ tr:hover{background:rgba(88,166,255,0.06)}
     <strong>增强内容</strong>：6 调色板 / 4 网格风格 / 6 线宽 / 5 DPI 渲染多样化 + 技能定向增强 + 增强 CoT。<br>
     <strong>loss 对比</strong>：P4-aug 0.0019 < P0 0.0078 < P2 0.0573，收敛质量最好。<br>
     <strong>run1&2 分析</strong>：两次运行完全一致（70.0%/84-120），L3 推理大幅提升（+17.5pp），duty_cycle/high_time_fraction 从 0% 突破；但 L1 识别下降（rise/fall_edge 仍 0%），总体 −1.94pp vs P0 run1。run3 进行中（q47/120），完成后做 McNemar。<br>
-    <strong>推进方式</strong>：watcher v3（PID 3564452）自动推进。run3 q47/120（17:41）→ P4-selective eval → post-analysis。<br>
+    <strong>推进方式</strong>：watcher v3（PID 3564452）自动推进。run3 q73/120（17:50）→ P4-selective eval → post-analysis。<br>
     <strong>数据源</strong>：<code>sft_p4_aug_run1_summary.json</code> + <code>sft_p4_aug_run2_summary.json</code> + <code>sft_p4_aug_adapter/training_log.json</code>
   </div>
 </div>
@@ -524,7 +524,7 @@ tr:hover{background:rgba(88,166,255,0.06)}
   </div>
   <table>
     <tr><th>阻塞项</th><th>状态</th><th>影响</th><th>预计解除</th></tr>
-    <tr><td>P4-aug eval</td><td><span class="badge badge-green">✅ 运行中</span></td><td>3-run eval 进行中（run1=70.0%·run2=70.0%·run3 q47/120 @ 17:41）</td><td>~30min（run3 剩余 ~73 题）</td></tr>
+    <tr><td>P4-aug eval</td><td><span class="badge badge-green">✅ 运行中</span></td><td>3-run eval 进行中（run1=70.0%·run2=70.0%·run3 q73/120 @ 17:50）</td><td>~25min（run3 剩余 ~47 题）</td></tr>
     <tr><td>P4-selective eval</td><td><span class="badge badge-gray">排队中</span></td><td>选择性技能增强未评测</td><td>P4-aug eval 完成后自动</td></tr>
     <tr><td>post-analysis</td><td><span class="badge badge-gray">排队中</span></td><td>McNemar vs P0 汇总未生成</td><td>P4 两臂 eval 完成后自动</td></tr>
     <tr><td>p5_vs_p0_comparison.json</td><td><span class="badge badge-green">✅ 已修复</span></td><td>comparison JSON 完整（significant=false）</td><td>已解除</td></tr>
@@ -536,7 +536,7 @@ tr:hover{background:rgba(88,166,255,0.06)}
     <tr><th>#</th><th>任务</th><th>触发条件</th><th>预计耗时</th></tr>
     <tr><td>0</td><td><del>kill PID 3446076 释放 GPU6</del> <span class="badge badge-green">✅ 已完成 16:25</span></td><td>—</td><td>—</td></tr>
     <tr><td>0b</td><td><del>修复 numpy bool_ 序列化 + 重写 comparison JSON</del> <span class="badge badge-green">✅ 已完成 16:22</span></td><td>—</td><td>—</td></tr>
-    <tr><td>1</td>      <td><strong>P4-aug eval 3-run + McNemar vs P0</strong> <span class="badge badge-yellow">⏳ run1=70.0%·run2=70.0%·run3 q47/120</span></td><td>watcher v3 自动</td><td>~30min</td></tr>
+    <tr><td>1</td>      <td><strong>P4-aug eval 3-run + McNemar vs P0</strong> <span class="badge badge-yellow">⏳ run1=70.0%·run2=70.0%·run3 q73/120</span></td><td>watcher v3 自动</td><td>~25min</td></tr>
     <tr><td>2</td><td>P4-selective eval 3-run + McNemar vs P0</td><td>P4-aug eval 完成后自动</td><td>~3h</td></tr>
     <tr><td>3</td><td>post-analysis：全臂汇总 + McNemar vs P0</td><td>P4 两臂 eval 完成后自动</td><td>~1min</td></tr>
     <tr><td>4</td><td>修复 duty_cycle / rise_edge / fall_edge 判分解析问题</td><td>手动（P3/P5 均暴露此弱点）</td><td>~1h</td></tr>
@@ -551,14 +551,14 @@ tr:hover{background:rgba(88,166,255,0.06)}
     3. GRPO 在 SFT 后未带来额外提升（P5 n=64: tie, p=1.0）——<strong>奖励稀疏</strong>是主因，需 harder prompts 或 reward reshaping。<br>
     4. 合成→真实存在 gap（P5: 81.25% → 55.0%），P4-aug 增强数据多样性或可缩小。<br>
     5. P5 code-augmented 模式完全确定性（std=0），但准确率低于 P0 高方差模式——稳定性↑精度↓。<br>
-    6. <strong>P4-aug run1&2 信号</strong>：两次完全一致 70.0%，L3 推理 +17.5pp、duty_cycle/high_time_fraction 突破 0%，但 L1 识别下降、总体 −1.94pp vs P0 run1——增强数据对推理类任务有效，对识别类有 trade-off。run3 进行中。<br>
+    6. <strong>P4-aug run1&2 信号</strong>：两次完全一致 70.0%，L3 推理 +17.5pp、duty_cycle/high_time_fraction 突破 0%，但 L1 识别下降、总体 −1.94pp vs P0 run1——增强数据对推理类任务有效，对识别类有 trade-off。run3 q73/120 进行中。<br>
     7. 持续弱点：rise_edge/fall_edge = 0%（判分脚本解析格式问题）、protocol_ack = 14.3%。<br>
     8. 所有主结果 <span class="cheat-badge">cheat_rate = 0</span>，反作弊合规。
   </div>
 </div>
 
 <div class="footer">
-  Vision 线进展报告 · 生成于 2026-12-08 16:15 · v12 刷新 17:41（P4-aug run1=70.0%·run2=70.0%·run3 q47/120） ·
+  Vision 线进展报告 · 生成于 2026-12-08 16:15 · v13 刷新 17:50（P4-aug run1=70.0%·run2=70.0%·run3 q73/120） ·
   数据源：vision/waveform_vqa_bench/ + vision/vqa_tool/p5_runs/ + vision/vqa_tool/waveview_selftest/<br>
   遵守：负结果照写 · cheat_rate=0 · 跨口径不混比 · 证据三件套（口径+落盘+复现）
 </div>
