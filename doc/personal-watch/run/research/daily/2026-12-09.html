@@ -195,6 +195,72 @@
   </ul>
 </div>
 
+<h3 class="sec">B 轨 · r375 追加（+4 · 累计 722）· 补「存储可靠性 / 可测性设计 / 电路仿真 / 时序 ATPG」四处空白</h3>
+
+<div class="card">
+  <h2>719. Error Detecting and Error Correcting Codes（Hamming codes · ECC 奠基）</h2>
+  <table class="kv">
+    <tr><th>一句话贡献</th><td>系统提出<b>检错/纠错码</b>：以<b>校验矩阵 / 最小汉明距离</b>描述编码，给出<b>单比特纠错 + 双比特检错</b>（SEC-DED 前身）的构造与译码——现代存储器 <b>ECC / SECDED</b>、通信纠错与容错存储的编码理论源头。</td></tr>
+    <tr><th>作者/机构</th><td>Richard W. Hamming（独著；Bell Telephone Laboratories）</td></tr>
+    <tr><th>出处 / 年份</th><td>Bell System Technical Journal 29(2):147–160 · <b>1950</b></td></tr>
+    <tr><th>被引</th><td><b>7,517</b>（OpenAlex，查询 2026-12-09；Crossref 交叉 4,498）</td></tr>
+    <tr><th>链接</th><td>DOI <a href="https://doi.org/10.1002/j.1538-7305.1950.tb00463.x">10.1002/j.1538-7305.1950.tb00463.x</a>（无 arXiv；PDF 因付费墙<b>未取</b>，摘要据题名/公认编码理论表述，未据原文逐字核数）</td></tr>
+    <tr><th>服务哪条线</th><td><b>data（存储可靠性 / ECC·SECDED）/ harness（可验证正确性断言）</b>；与 #706 DRAM Errors、#698 LSM-tree 互补，补存储可靠性编码层。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>720. A Logic Design Structure for LSI Testability（LSSD · DFT/扫描奠基）</h2>
+  <table class="kv">
+    <tr><th>一句话贡献</th><td>提出 <b>电平敏感扫描设计（LSSD）</b>：把内部存储元件经<b>扫描链</b>串成可控/可观测通路，并用<b>电平敏感（无竞争）时钟</b>保证移位正确，把难测时序电路化为可自动生成的测试——现代 <b>DFT / 扫描链 / ATPG 可观测性</b>方法学的奠基。</td></tr>
+    <tr><th>作者/机构</th><td>Edward B. Eichelberger · T.W. Williams（IBM，Hopewell Junction NY / Boulder CO）</td></tr>
+    <tr><th>出处 / 年份</th><td>ACM/IEEE Design Automation Conference（DAC）· <b>1977</b></td></tr>
+    <tr><th>被引</th><td><b>794</b>（OpenAlex <code>W2004437077</code>，1977 原始记录，查询 2026-12-09；1988 ACM 重印被引 30，<b>同一工作不叠计</b>）</td></tr>
+    <tr><th>链接</th><td>1977 记录无 DOI（<code>W2004437077</code>）｜1988 重印 DOI <a href="https://doi.org/10.1145/62882.62924">10.1145/62882.62924</a>（无 arXiv；PDF 因付费墙<b>未取</b>）</td></tr>
+    <tr><th>服务哪条线</th><td><b>designflow（可测性/可观测性 ground truth）· harness（可判分测试生成/覆盖率）· zhulong</b>；与 #716 Roth D-algorithm、#722 HITEC 串成「DFT → 组合/时序 ATPG」链。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>721. The Simulation of MOS Integrated Circuits Using SPICE2（电路仿真方法学）</h2>
+  <table class="kv">
+    <tr><th>一句话贡献</th><td>系统给出 <b>SPICE2 仿真 MOS 集成电路</b>的器件模型与方法（改进节点分析 MNA + Newton-Raphson 非线性求解 + 瞬态数值积分），把「晶体管级 DC/TRAN/AC 仿真怎么做、怎么用」写成可复现技术参考——SPICE 系列<b>电路仿真</b>被工程界广泛采用的实践性文档。</td></tr>
+    <tr><th>作者/机构</th><td>Andrei Vladimirescu · Sally Liu（UC Berkeley Electronics Research Laboratory）</td></tr>
+    <tr><th>出处 / 年份</th><td>UC Berkeley ERL Memo UCB/ERL M80/7（DTIC ADA606827）· <b>1980</b></td></tr>
+    <tr><th>被引</th><td><b>363</b>（OpenAlex，查询 2026-12-09；Crossref 交叉 231）</td></tr>
+    <tr><th>链接</th><td>DOI <a href="https://doi.org/10.21236/ada606827">10.21236/ada606827</a>（无 arXiv；DTIC 报告 PDF 未取）· 说明：本条为 <b>SPICE2 MOS 仿真报告</b>，非 1973 SPICE 奠基 memo</td></tr>
+    <tr><th>服务哪条线</th><td><b>designflow（模拟/晶体管级仿真判分：分析类型/收敛判据）/ harness / data</b>；与数字流程 #704/#705/#693 互补，补「模拟/电路仿真」物理层环节。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>722. HITEC: A Test Generation Package for Sequential Circuits（时序 ATPG）</h2>
+  <table class="kv">
+    <tr><th>一句话贡献</th><td>提出 <b>HITEC</b> 时序电路测试生成器：用<b>逆向时间处理 + 支配/必要赋值分析 + 静态/动态学习</b>大幅减少回溯，是<b>时序 ATPG</b> 的高效经典基线（把组合 ATPG 思路推广到带状态时序电路）。</td></tr>
+    <tr><th>作者/机构</th><td>T.M. Niermann · Janak H. Patel（University of Illinois Urbana-Champaign）</td></tr>
+    <tr><th>出处 / 年份</th><td>European Design Automation Conference（EDAC）· <b>1991</b></td></tr>
+    <tr><th>被引</th><td><b>573</b>（OpenAlex，查询 2026-12-09；Crossref 交叉 509；⚠️ OpenAlex 年字段显示 2002 属元数据异常，以 Crossref <b>1991</b> 为准）</td></tr>
+    <tr><th>链接</th><td>DOI <a href="https://doi.org/10.1109/edac.1991.206393">10.1109/edac.1991.206393</a>（无 arXiv；PDF 因 IEEE 付费墙<b>未取</b>）</td></tr>
+    <tr><th>服务哪条线</th><td><b>designflow（时序测试序列可达性/覆盖判分）· zhulong（算法基线）· harness</b>；提醒：时序题不能只判单帧，须判整条序列可达性与覆盖。</td></tr>
+  </table>
+</div>
+
+<h3 class="sec">附录 · r375 取源 / 去重 / 回信 / 发信（可核验）</h3>
+<div class="card">
+  <ul>
+    <li><b>A 轨</b>：今日 <b>5/5 已满</b>（r374 收满）⇒ 本窗不新收 A；不引入未核消息。</li>
+    <li><b>B 轨取源</b>：Hamming / LSSD / SPICE2 / HITEC 均先查重（条目级 0 命中；Hamming 与 LSSD 均非 arXiv 经典），<b>OpenAlex + Crossref 双源被引</b>（7,517/4,498、794〔同工作重印 30〕、363/231、573/509）+ DOI；PDF 因付费墙/报告<b>未取</b>（摘要据题名/机构 + 公认表述，未据原文逐字核数）。</li>
+    <li><b>作者网</b>：+6 → 689（Hamming / Eichelberger / T.W. Williams / Vladimirescu / Niermann / Patel）；六人均<b>无当前明文邮箱</b> ⇒ 只建档不发；X 已核验 <b>239</b>（+0，未找到不猜）。</li>
+    <li><b>发信</b>：+0 → 306（今日 <b>3/12</b>，r374 #304–#306）；本轮无 A 级明文邮箱 ⇒ 不发新信。</li>
+    <li><b>🆕 回信（IMAP 只读）</b>：INBOX <b>98</b>，新增 [98] <b>Satyam Rai</b>（CalKV <code>2612.11620</code>，#306）技术回复（2026-12-09 00:17 +0530，约 2.7h）：①「不是与文档无关的固定 shift」——仅约 <b>8%（CI 6–11%）</b> 可由线性映射预测；② 逐层拟合仅恢复约 <b>9%</b> 到 joint 的差距（NLL <b>1.74 / 1.77 / 1.42</b>）；③ statistics-free LoRA adapter ≈ CalKV（<b>110%/109%</b>）；④ offline 校准 8K→16K/32K 保留 <b>75–92%</b>，repeated re-compression 未测。摘录 <code>research/mail/replies/2612.11620.md</code>。实质回信 <b>14 封 / 13 人 ≈4.58%</b>（14/306）。</li>
+    <li><b>对各线的可执行建议</b>（详见 <code>research/mail/replies/2612.11620.md</code>）：<br>
+      · <b>pretrain</b>（长上下文）：KV 压缩评测加预注册变量「文档间方差」（跨多文档 mean±std），改掉「统一 shift 修复」措辞；baseline 加「同参数量、不看统计量的 LoRA adapter」。<br>
+      · <b>SLM</b>（端侧）：若做 KV 学习式补偿，训练目标用 <b>joint</b>（不做逐层），报「adapter vs 补偿」配对比较。<br>
+      · <b>harness</b>（多轮 agent）：设计「反复压缩」用例，比较「offline 一次性校准」vs「周期重校准（日志 trace 上重训）」；算力锚点 <b>200 步 / Qwen3-8B ≈ 35 min / 单卡</b>。<br>
+      · <b>posttrain</b> / <b>data</b> / <b>designflow</b> / <b>zhulong</b> / <b>vision</b>：本轮 <b>无</b> 新增可执行建议（不凑数）；B 轨 4 篇的「服务哪条线」见上卡（designflow/harness/zhulong/data 为主）。</li>
+  </ul>
+</div>
+
 <footer>
   <p>research 线 · 双轨（A 最新论文 50% / B 经典论文 50% + 作者关系网 + 回信跟踪）｜ 本文件自包含、内联 CSS、零外部资源，可离线打开。</p>
   <p>推荐 = 待读线索，非结论；数字均论文作者自报、本线未复现。B 轨被引数来源 OpenAlex（查询 2026-12-09），Crossref 仅作交叉对照，<b>不同来源口径不同，禁止跨源比较</b>。</p>

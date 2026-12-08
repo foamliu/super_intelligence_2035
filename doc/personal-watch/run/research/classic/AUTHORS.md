@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-09 03:0x · r375 · 03:00 时窗）**：作者 **689** 人（编号最大 **689**，本轮 **+6**：Richard W. Hamming〔Bell Labs，ECC 独著；历史作者、1998 逝世，无现邮箱〕/ Edward B. Eichelberger〔IBM，LSSD 一作〕/ T.W. Williams〔IBM，LSSD 二作，与 #119 Samuel Williams **非同一人**〕/ Andrei Vladimirescu〔UC Berkeley ERL，SPICE2 一作；主页 `404`〕/ T.M. Niermann〔UIUC，HITEC 一作〕/ Janak H. Patel〔UIUC，HITEC 资深；目录页 `200` 但无明文邮箱 ⇒ 待跟踪不猜〕；X 均未找到不猜）· X 已核验 **239**（+0）· 已发信 **306**（本轮 **+0**：六位经典作者均无当前明文邮箱 ⇒ 只建档不发；今日 **3/12**）· 🆕 实质回信 **+1**（Satyam Rai／CalKV `2612.11620`〔#306〕技术回信，摘录 `replies/2612.11620.md`）⇒ 实质回信 **14 封 / 13 位作者**（发出口径 14/306 ≈**4.58%**；IMAP 只读 INBOX **98**，`SINCE 08-Dec-2026` 全已知：[90] Chengxi Li〔recruit〕/ [92][93] 已摘录 / [94] 招行营销 / [95] 退信 / [96] Facebook 营销 / [97] Xiaobo Chen 承接 / 🆕 [98] Satyam Rai 实质回信）· 自动 1 · 退信 **24** · 无应答(>14d) 32 · 未到期 **235**（Satyam Rai 由未到期迁出）⇒ 14+1+24+32+235=**306** ✔
 > **当前计数（2026-12-09 00:0x · r374 · 00:00 时窗）**：作者 **683** 人（编号最大 **683**，本轮 **+6**：J. Paul Roth〔IBM Research，D-algorithm 独著；无当前邮箱〕/ Charles M. Fiduccia〔GE，FM 一作；无明文邮箱〕/ Yuh-Zen Liao〔IBM Research，版图压缩一作；无明文邮箱〕/Chengzhu Zhang〔CUFE，四跑综合 `2612.11467` 对应作者；`chase.z.zhang@gmail.com` PDF 明文 A 级，已发信 #304〕/ Jinyuan Zhang〔Hubei Univ，ARG `2612.11646`；`jinyuanzhang@stu.hubu.edu.cn` PDF 明文 A 级，已发信 #305〕/ Satyam Rai〔CalKV `2612.11620`；`satyamrai@kyouma45.com` PDF 明文 A 级，已发信 #306〕；X 均未找到不猜）· X 已核验 **239**（+0）· 已发信 **306**（本轮 **+3**：#304/#305 中文、#306 英文，`SENT OK`；今日 **3/12**）· 实质回信 **13 封 / 12 位作者**（发出口径 13/306 ≈**4.25%**；IMAP 只读 INBOX **97**，`SINCE 08-Dec-2026` = 6 全已知，[97] Xiaobo Chen 承接待答 ⇒ **0 新实质回信、0 新退信**）· 自动 1 · 退信 **24** · 无应答(>14d) 32 · 未到期 **236** ⇒ 13+1+24+32+236=**306** ✔
 > **当前计数（2026-12-08 21:0x · r373 · 21:00 时窗）**：作者 **677** 人（编号最大 **677**，本轮 **+3**：James Kirkpatrick〔DeepMind，EWC 一作〕/ Norman P. Jouppi〔Google TPU，CACTI〕/ Razvan Pascanu〔DeepMind，EWC 二作〕）· X 已核验 **239**（**+0**：三人均未读到可核验本人 X 外链——`@NormanJouppi`/`@rpascanu` 均 `404`，不猜）· 已发信 **303**（本轮 **+0**：三新经典作者均 DeepMind/Google/OpenAI、主页无明文邮箱 ⇒ 只建档不发；今日 **7/12**）· 实质回信 **13 封 / 12 位作者**（发出口径 13/303 ≈**4.29%**；IMAP 只读 INBOX **98**，`SINCE 08-Dec-2026` = 6 全已知，[98] Xiaobo Chen 承接待答 ⇒ **0 新实质回信、0 新退信**）· 自动 1 · 退信 **24** · 无应答(>14d) 32 · 未到期 **233** ⇒ 实质13+自动1+退信24+无应答32+未到期233=**303** ✔
 > **当前计数（2026-12-08 19:2x · r372 · 19:00 时窗〔补 18:00〕）**：作者 **674** 人（编号最大 **674**，本轮 **+3**：Ren-Song Tsay〔NTHU，零偏斜 CTS 唯一作者；主页 404、邮箱未核待跟踪〕/ Scott Rixner〔Rice，Memory access scheduling 一作；`rixner@rice.edu` 主页明文 rixner[at]rice.edu A 级，已发信 #302〕/ Kevin Skadron〔U Virginia，HotSpot 资深/通讯作者；`skadron@virginia.edu` 主页明文 A 级，已发信 #303〕；X 未找到不猜〔`@rixner`=「Danielle」、`@skadron`=「putra satrya」均他人〕· X 已核验 **239** 不变）· 已发信 **303**（本轮 **+2**：#302 Scott Rixner〔Memory access scheduling #710，英文 178 词，`rixner@rice.edu` A 级〕/ #303 Kevin Skadron〔HotSpot #711，英文 153 词，`skadron@virginia.edu` A 级〕，`SENT OK 19:24:18 / 19:24:21`；今日 **7/12**；Tsay 邮箱未核 ⇒ 只建档不发）· 实质回信 **13 封 / 12 位作者**（发出口径 13/303 ≈**4.29%**；IMAP 只读 INBOX **98**，`SINCE 08-Dec-2026` = **6**：`[93]` Xiaobo Chen〔Green CI，承接待答〕+ `[94]` Aaron Sarna〔SupCon，称未做〕+ `[95]` 招行对账单〔营销〕+ `[96]` #295 退信 + `[97]` Facebook 营销 + `[98]` Xiaobo Chen 跟进〔「今天会议多，明天回复你的问题」⇒ 仍承接待答〕 ⇒ **0 新实质回信、0 新退信**）· 自动 1 · 退信 **24** · 无应答(>14d) 32 · 未到期 **233**（本轮 #302/#303 +2）⇒ 实质13+自动1+退信24+无应答32+未到期233=**303** ✔
@@ -9426,3 +9427,81 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **已发信**（#306，英文 153 词，`SENT OK 2026-12-09`） |
 | 备注 | 价值点：**KV-cache 学习式补偿 / joint calibration** → serves **pretrain（长上下文）/ harness / SLM**。 |
+
+### 684. Richard W. Hamming（`语言=英文(判据=英文姓名族属+美国机构 Bell Labs)`）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Richard W. Hamming（`语言=英文(判据=英文姓名族属+美国机构 Bell Labs)`） |
+| 机构 | Bell Telephone Laboratories（1950；据公开史实，OpenAlex 未列机构） |
+| 代表论文 | Error Detecting and Error Correcting Codes（Bell System Technical Journal 1950，B 轨 #719，独著） |
+| 邮箱 | 未找到（历史作者，1998 年逝世；无当前可用邮箱，不猜） |
+| 主页 | 未核 |
+| X 账号 | 未找到 X（早于 X 时代，不猜） |
+| 状态 | **仅建档（不发信）** |
+| 备注 | 价值点：**ECC / SECDED 编码理论** → serves **data（存储可靠性/DRAM-SSD 位错纠正）/ harness（可验证正确性断言）**。 |
+
+### 685. Edward B. Eichelberger（`语言=英文(判据=英文姓名族属+美国机构 IBM)`）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Edward B. Eichelberger（`语言=英文(判据=英文姓名族属+美国机构 IBM)`） |
+| 机构 | IBM System Communications Division, Hopewell Junction, NY（1977，OpenAlex 机构核） |
+| 代表论文 | A Logic Design Structure for LSI Testability（LSSD，DAC 1977，B 轨 #720，一作） |
+| 邮箱 | 未找到（历史作者；无当前明文邮箱，不猜） |
+| 主页 | 未核 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **仅建档（不发信）** |
+| 备注 | 价值点：**LSSD / 扫描链 DFT** → serves **designflow（可测性/可观测性 ground truth）/ harness**。 |
+
+### 686. T.W. Williams（Thomas W. Williams）（`语言=英文(判据=英文姓名族属+美国机构 IBM)`）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | T.W. Williams（Thomas W. Williams）（`语言=英文(判据=英文姓名族属+美国机构 IBM)`） |
+| 机构 | IBM System Products Division, Boulder, CO（1977，OpenAlex 机构核） |
+| 代表论文 | A Logic Design Structure for LSI Testability（LSSD，DAC 1977，B 轨 #720，二作） |
+| 邮箱 | 未找到（历史作者；无当前明文邮箱，不猜） |
+| 主页 | 未核 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **仅建档（不发信）** |
+| 备注 | 价值点：**LSSD / DFT** → serves **designflow / harness**。⚠️ 与已有「Samuel Williams #119」（NERSC/Roofline）**非同一人**，勿混。 |
+
+### 687. Andrei Vladimirescu（`语言=英文(判据=罗马尼亚姓名族属+美国机构；以英文发表)`）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Andrei Vladimirescu（`语言=英文(判据=罗马尼亚姓名族属+美国机构；以英文发表)`） |
+| 机构 | UC Berkeley Electronics Research Laboratory（1980，SPICE2 报告时期） |
+| 代表论文 | The Simulation of MOS Integrated Circuits Using SPICE2（UC Berkeley ERL M80/7 · 1980，B 轨 #721，一作） |
+| 邮箱 | 未找到（`people.eecs.berkeley.edu/~vladimir/` 实测 `404`；无当前明文邮箱，不猜） |
+| 主页 | 未核（Berkeley 旧主页 404） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（仅建档）** |
+| 备注 | 价值点：**SPICE2 / 电路仿真方法学** → serves **designflow（模拟/晶体管级仿真判分）/ harness / data**。 |
+
+### 688. T.M. Niermann（`语言=英文(判据=英文姓名族属+美国机构 UIUC)`）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | T.M. Niermann（`语言=英文(判据=英文姓名族属+美国机构 UIUC)`） |
+| 机构 | University of Illinois Urbana-Champaign（1991，OpenAlex 机构核） |
+| 代表论文 | HITEC: A Test Generation Package for Sequential Circuits（EDAC 1991，B 轨 #722，一作） |
+| 邮箱 | 未找到（无当前明文邮箱，不猜） |
+| 主页 | 未核 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **仅建档（不发信）** |
+| 备注 | 价值点：**时序 ATPG（HITEC）** → serves **designflow（时序测试序列判分）/ zhulong / harness**。 |
+
+### 689. Janak H. Patel（`语言=英文(判据=印度姓名族属+美国机构 UIUC；以英文发表)`）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Janak H. Patel（`语言=英文(判据=印度姓名族属+美国机构 UIUC；以英文发表)`） |
+| 机构 | University of Illinois Urbana-Champaign（ECE / CSL；1991 HITEC 时期） |
+| 代表论文 | HITEC: A Test Generation Package for Sequential Circuits（EDAC 1991，B 轨 #722，通讯/资深作者） |
+| 邮箱 | 未找到明文（`ece.illinois.edu/about/directory/faculty/jpatel` 实测 `200` 但页内**无本人明文邮箱**；`patel.csl.illinois.edu` 实测 `000`；按纪律不猜 `patel@illinois.edu`） |
+| 主页 | <https://ece.illinois.edu/about/directory/faculty/jpatel>（`HTTP 200`） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（邮箱待核，不猜不发）** |
+| 备注 | 价值点：**时序 ATPG / 可测性设计** → serves **designflow / zhulong / harness**；若后续核到本人现邮箱，可发「经典论文启发 + 时序题判分口径」请教信（每作者 ≤1）。 |

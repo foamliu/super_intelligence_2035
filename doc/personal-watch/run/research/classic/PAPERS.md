@@ -9,7 +9,8 @@
 > ⚠️ 首轮（11:3x）`api.semanticscholar.org` 连续返回 `HTTP 429 Too Many Requests`（两次实测）⇒ **S2 未查**，不写估算值；第二轮**未再请求 S2**（仍记为「未查」）。Google Scholar 本机不可达。**不同来源被引数口径不同，禁止跨源比较**。
 >
 > **元数据核验**：标题 / 首次提交日 均取自 arXiv 官方 API（`export.arxiv.org/api/query?id_list=...`，2026-11-11 两轮实测 `HTTP 200` + `application/atom+xml; charset=utf-8`，首轮 4/4、第二轮 4/4 = 累计 8/8）。
-**本轮快照**：累计 **718** 条（**r374 · 2026-12-09 00:0x +3 → 718**（承接 r373 的 #713–#715 = 715；B 轨补「ATPG 测试生成 / 网表划分 / 版图压缩」三处 EDA 验证-物理真空白，三篇均**非 arXiv**、OpenAlex + Crossref 双源被引 + DOI，条目级查重 0 命中）：Diagnosis of Automata Failures: A Calculus and a Method〔D-algorithm〕`10.1147/rd.104.0278`（**1,013** / Crossref 641，IBM J. Research and Development 1966，IBM Research；D 立方体代数 + D-drive/一致性/回溯的组合电路 ATPG 奠基，designflow/harness/zhulong）/ A Linear-Time Heuristic for Improving Network Partitions〔FM〕`10.1109/dac.1982.1585498`（**2,749** / Crossref 1,230，DAC 1982，General Electric；线性时间 min-cut 划分 + 增益桶数据结构，designflow/zhulong/harness）/ An Algorithm to Compact a VLSI Symbolic Layout with Mixed Constraints〔Liao-Wong〕`10.1109/tcad.1983.1270022`（**127** / Crossref 77，IEEE TCAD 1983，IBM Research；约束图最长路径 + 支持下界/上界/等式混合约束的一维符号版图压缩，被引<500 按「开创范式/本领域权威」收，designflow/zhulong/harness）；本轮归属：designflow +3 · zhulong +3 · harness +3 · pretrain/posttrain/vision/data 各 +0）
+**本轮快照**：累计 **722** 条（**r375 · 2026-12-09 03:0x +4 → 722**（承接 r374 的 #716–#718 = 718；B 轨补「存储可靠性/ECC / 可测性设计(扫描) / 电路仿真(SPICE2) / 时序 ATPG」四处真空白，均非 arXiv、OpenAlex+Crossref 双源被引 + DOI，条目级查重 0 命中）：Error Detecting and Error Correcting Codes〔Hamming〕`10.1002/j.1538-7305.1950.tb00463.x`（**7,517** / Crossref 4,498，Bell System Technical Journal 1950，Bell Labs；校验矩阵 + 最小汉明距离 + 单纠双检 SECDED 前身，ECC/存储可靠性源头，data/harness）/ A Logic Design Structure for LSI Testability〔LSSD〕`W2004437077`（**794**〔1988 重印 DOI `10.1145/62882.62924` 被引 30，同一工作不叠计〕，DAC 1977，IBM；扫描链 + 电平敏感无竞争时钟，DFT 奠基，designflow/harness/zhulong）/ The Simulation of MOS Integrated Circuits Using SPICE2 `10.21236/ada606827`（**363** / Crossref 231，UC Berkeley ERL M80/7 报告 1980；MNA + Newton-Raphson + 瞬态积分仿真 MOS 电路，补模拟/晶体管级仿真空白，designflow/harness/data）/ HITEC: A Test Generation Package for Sequential Circuits `10.1109/edac.1991.206393`（**573** / Crossref 509，EDAC 1991，UIUC；逆向时间处理 + 支配/必要赋值 + 静动态学习，时序 ATPG 经典基线，designflow/zhulong/harness）；本轮归属：designflow +4 · harness +4 · zhulong +2 · data +2 · pretrain/posttrain/vision/SLM 各 +0）
+**本轮快照（前一）**：累计 **718** 条（**r374 · 2026-12-09 00:0x +3 → 718**（承接 r373 的 #713–#715 = 715；B 轨补「ATPG 测试生成 / 网表划分 / 版图压缩」三处 EDA 验证-物理真空白，三篇均**非 arXiv**、OpenAlex + Crossref 双源被引 + DOI，条目级查重 0 命中）：Diagnosis of Automata Failures: A Calculus and a Method〔D-algorithm〕`10.1147/rd.104.0278`（**1,013** / Crossref 641，IBM J. Research and Development 1966，IBM Research；D 立方体代数 + D-drive/一致性/回溯的组合电路 ATPG 奠基，designflow/harness/zhulong）/ A Linear-Time Heuristic for Improving Network Partitions〔FM〕`10.1109/dac.1982.1585498`（**2,749** / Crossref 1,230，DAC 1982，General Electric；线性时间 min-cut 划分 + 增益桶数据结构，designflow/zhulong/harness）/ An Algorithm to Compact a VLSI Symbolic Layout with Mixed Constraints〔Liao-Wong〕`10.1109/tcad.1983.1270022`（**127** / Crossref 77，IEEE TCAD 1983，IBM Research；约束图最长路径 + 支持下界/上界/等式混合约束的一维符号版图压缩，被引<500 按「开创范式/本领域权威」收，designflow/zhulong/harness）；本轮归属：designflow +3 · zhulong +3 · harness +3 · pretrain/posttrain/vision/data 各 +0）
 **本轮快照（前一）**：累计 **715** 条（**r373 · 2026-12-08 21:0x +3 → 715**（承接 r372 的 #710–#712 = 712；B 轨补「持续学习/灾难性遗忘 / 缓存访问时间-能耗-面积解析模型 / 长音频离散化 + 分层自回归生成」三处真空白）：Overcoming catastrophic forgetting in neural networks（EWC）`1612.00796`（**13,467** / Crossref 6,961，PNAS 2017，DeepMind；Fisher 信息近似参数重要度 + 二次惩罚做顺序学习防遗忘，posttrain/harness）/ CACTI `10.1109/4.509850`（**942** / Crossref 626，IEEE JSSC 1996，Toronto/DEC WRL；缓存访问时间-周期时间解析模型，data/harness）/ Jukebox `2005.00341`（**1,403**，arXiv 2020，OpenAI；多尺度 VQ-VAE + 分层自回归生成分钟级含歌声音乐，video/data）；核验 OpenAlex 3/3 `200` + Crossref 2/2 `200`（Jukebox arXiv DOI 走 DataCite、Crossref 未收录，如实标注）+ arXiv API 2/2 `200` + arXiv PDF 2/2 `200`（1,250,137 / 4,337,599 B，均 <5MB，`pdftotext` 7,963 / 12,777 词）；CACTI 无 arXiv、PDF 因 IEEE 付费墙未取；3 条条目级查重 0 命中；覆盖轴 = 持续学习/防遗忘（posttrain·harness）/ 存储缓存解析建模（data·harness，长鑫存储方向）/ 音频 token 化生成（video·data）；本轮归属：posttrain +1 · harness +2 · data +2 · video +1 · pretrain +0 · vision +0 · zhulong +0 · designflow +0）
 **本轮快照（前一）**：累计 **712** 条（**r372 · 2026-12-08 19:2x +3 → 712**（承接 r371 的 #707–#709 = 709；B 轨补「DRAM 访存调度 / 功耗-热(HotSpot) / 时钟树 CTS 零偏斜」三处真空白，三篇均**非 arXiv**、OpenAlex + Crossref 双源被引 + DOI，标题条目级查重 0 命中）：Memory access scheduling `10.1145/339647.339668`（**947** / Crossref 468，ISCA 2000，Rice；DRAM 3-D bank/row/column 局部性重排，保守 +40% / 激进 +93% 带宽，data/harness）/ HotSpot compact thermal modeling `10.1109/tvlsi.2006.876103`（**1,213** / Crossref 933，IEEE TVLSI 2006，U Virginia；叠层封装紧凑热模型 + 互连自热，pre-RTL/presynthesis 静态+瞬态温度，designflow/harness/zhulong）/ An exact zero-skew clock routing algorithm `10.1109/43.205004`（**230** / Crossref 169，IEEE TCAD 1993，NTHU；Elmore 延迟下自底向上精确零偏斜 CTS，被引<500 按「开创范式/本领域权威」收，designflow/zhulong/harness）；本轮归属：designflow +2 · harness +3 · zhulong +2 · data +1 · pretrain +0 · vision +0 · posttrain +0 · SLM +0）
 **本轮快照（前一）**：累计 **709** 条（**r371 · 2026-12-08 12:0x +3 → 709**（承接 r370 的 #704–#706 = 706；B 轨补「低功耗 CMOS / 静态时序 STA / ABC 综合-验证」三处经典空白，均非 arXiv、OpenAlex + Crossref 双源被引 + DOI，标题条目级查重 0 命中））
@@ -11921,3 +11922,63 @@
 | 与我们工作的关系 | **designflow（主 · 版图/几何合法性任务的约束建模与 DRC 间距语义）/ zhulong（次）/ harness（次）**。<b>动作</b>：① 「约束图 + 最长路径」是版图几何合法性（间距下界 + 对齐/上界 + 等式）任务的经典建模范式，可指导 designflow 版图题「约束 → 可验证 check 断言」的写法（间距 ≥ d、对齐 = 相等、上界 ≤ u）；② 与 #692 TritonRoute / #693 Dr. CU（detailed routing，含 min-area / DRC-clean）互补，补「压缩/几何约束」这一物理设计环节。 |
 | 首次收录 | **2026-12-09**（r374 · 00:0x） |
 | 核验状态 | OpenAlex **`200`**（127；article，IEEE TCAD；1983；IBM Research）+ Crossref **`200`**（77）+ DOI `10.1109/tcad.1983.1270022`；无 arXiv；PDF 因 IEEE 付费墙**未取**（一句话贡献据 OpenAlex `abstract_inverted_index` 重建，未据原文逐字核数） |
+
+## 719. Error Detecting and Error Correcting Codes（Hamming codes · ECC 奠基）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Error Detecting and Error Correcting Codes |
+| 作者（前 3） | Richard W. Hamming（**独著，共 1 位**；Bell Telephone Laboratories〔据公开史实；OpenAlex 未列机构〕） |
+| 年份 | **1950**（Bell System Technical Journal 29(2):147–160） |
+| 会议 / 期刊 | **Bell System Technical Journal**（OpenAlex source；Crossref 题名一致） |
+| 被引数 | **7,517**（OpenAlex `10.1002/j.1538-7305.1950.tb00463.x`，查询日 **2026-12-09**；Crossref `is-referenced-by-count` = 4,498） |
+| arXiv / DOI | 无 arXiv（1950 年）｜DOI <https://doi.org/10.1002/j.1538-7305.1950.tb00463.x> |
+| 一句话贡献 | 系统提出**检错/纠错码**：以**校验矩阵 / 最小汉明距离**描述编码，给出**单比特纠错 + 双比特检错**（SEC-DED 前身）的构造与译码，把「用冗余换可靠性」变成可计算的编码理论——是现代存储器 **ECC / SECDED**、通信纠错与容错存储的源头。 |
+| 与我们工作的关系 | **data（主 · 存储可靠性 / ECC 语义：DRAM/SSD 位错、SECDED 保护）/ harness（次 · 可验证的位错/正确性判分断言，把「数据没坏」写成可测约束）**。<b>动作</b>：① 存储可靠性类 EDA/系统题可把「错误率 / 纠正能力」建成可判分的 ECC 断言（数据/harness 的存储轴）；② 与已收 #706 DRAM Errors in the Wild（现场错误率）、#698 LSM-tree（写路径）互补，覆盖「存储可靠性」从编码理论到现场统计的链条；③ Agentic 评测里「噪声/翻转下结果是否仍对」可用 ECC 思想定义鲁棒性判据。 |
+| 首次收录 | **2026-12-09**（r375 · 03:0x） |
+| 核验状态 | OpenAlex **`200`**（7,517；article，Bell System Technical Journal；1950；W1980073965）+ Crossref **`200`**（4,498）+ DOI `10.1002/j.1538-7305.1950.tb00463.x`；无 arXiv；PDF 因付费墙**未取**（一句话贡献据 OpenAlex 题名/领域 + 公认编码理论表述，未据原文逐字核数）；条目级查重 0 命中。 |
+
+## 720. A Logic Design Structure for LSI Testability（LSSD · 可测性设计/扫描 DFS 奠基）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | A Logic Design Structure for LSI Testability |
+| 作者（前 3） | Edward B. Eichelberger · T.W. Williams（**共 2 位**；IBM〔OpenAlex 机构核：System Communications Division, Hopewell Junction NY / System Products Division, Boulder CO〕） |
+| 年份 | **1977**（ACM/IEEE Design Automation Conference, DAC 1977） |
+| 会议 / 期刊 | **ACM/IEEE Design Automation Conference (DAC)**（OpenAlex source） |
+| 被引数 | **794**（OpenAlex `W2004437077`，1977 原始记录，查询日 **2026-12-09**；另有 1988 ACM 重印 `10.1145/62882.62924` 被引 30，**同一工作、不叠计**） |
+| arXiv / DOI | 无 arXiv（1977 年）｜1977 原始记录无 DOI（OpenAlex `W2004437077`）｜1988 重印 DOI <https://doi.org/10.1145/62882.62924> |
+| 一句话贡献 | 提出 **电平敏感扫描设计（LSSD，Level-Sensitive Scan Design）**：把所有内部存储元件经**扫描链**串成可控/可观测通路，并用**电平敏感（无竞争）时钟**保证移位正确，从而把难测的时序电路化为可自动生成的测试——是现代**可测性设计（DFT）/ 扫描链 / ATPG 可观测性**方法学的奠基。 |
+| 与我们工作的关系 | **designflow（主 · 验证/测试类任务的「可观测性/可控性」ground truth：扫描链、DFT 规则、可测性约束）/ harness（次 · 可判分的测试生成与覆盖率断言）/ zhulong（次）**。<b>动作</b>：① 「扫描链 + 电平敏感时钟」是 DFT 类 EDA 题「什么结构算合格可测」的语义来源，可写成可验证断言（每条存储单元可达、时钟无竞争）；② 与已收 #716 Roth D-algorithm（组合 ATPG）、#722 HITEC（时序 ATPG）串成「可测性设计 → 组合/时序测试生成」方法链；③ 判分时把「可观测/可控」做成结构检查而非只看脚本返回 0。 |
+| 首次收录 | **2026-12-09**（r375 · 03:0x） |
+| 核验状态 | OpenAlex **`200`**（794；conference-paper，DAC；1977；IBM；`W2004437077`）；1988 重印 Crossref **`200`**（30；DOI `10.1145/62882.62924`，题名一致）；1977 原始记录无 DOI；PDF 因付费墙**未取**（一句话贡献据 OpenAlex 题名/机构 + LSSD 公认方法学表述，未据原文逐字核数）；⚠️ 1977 与 1988 为同一工作，被引**不叠加**；条目级查重 0 命中。 |
+
+## 721. The Simulation of MOS Integrated Circuits Using SPICE2（SPICE2 · 电路仿真方法学）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | The Simulation of MOS Integrated Circuits Using SPICE2 |
+| 作者（前 3） | Andrei Vladimirescu · Sally Liu（**共 2 位**；UC Berkeley Electronics Research Laboratory〔报告出处；OpenAlex 未列机构〕） |
+| 年份 | **1980**（UC Berkeley ERL Memo UCB/ERL M80/7；DTIC ADA606827） |
+| 会议 / 期刊 | **UC Berkeley Electronics Research Laboratory Memo**（DTIC 技术报告；OpenAlex type = report） |
+| 被引数 | **363**（OpenAlex `10.21236/ada606827`，查询日 **2026-12-09**；Crossref `is-referenced-by-count` = 231） |
+| arXiv / DOI | 无 arXiv（1980 年报告）｜DOI <https://doi.org/10.21236/ada606827> |
+| 一句话贡献 | 系统给出 **SPICE2 仿真 MOS 集成电路**的器件模型与仿真方法（改进节点分析 MNA + Newton-Raphson 非线性求解 + 瞬态数值积分），把「晶体管级电路的直流/瞬态/交流仿真怎么做、怎么用」写成可复现的技术参考——是 SPICE 系列**电路仿真**被工程界广泛采用的实践性文档。 |
+| 与我们工作的关系 | **designflow（主 · 模拟/电路仿真类任务的语义与结果判分：DC/TRAN/AC 分析、SPICE 网表与期望输出）/ harness（次 · 仿真结果的可验证判分）/ data（次）**。<b>动作</b>：① 电路仿真类 EDA 题「网表输入 → 波形/工作点输出」的判分，可参照 SPICE2 的分析类型与收敛判据建模；② 与已收 #705 FlowMap / #704 PathFinder / #693 Dr. CU 等数字流程互补，补「**模拟/晶体管级仿真**」这一此前空缺的物理层环节；③ 可作 `check.py` 里「波形在容差内 / 工作点收敛」类断言的方法学依据。 |
+| 首次收录 | **2026-12-09**（r375 · 03:0x） |
+| 核验状态 | OpenAlex **`200`**（363；report，DTIC；W 记录；类型 report）+ Crossref **`200`**（231）+ DOI `10.21236/ada606827`；无 arXiv；DTIC 报告 PDF **未取**（一句话贡献据 OpenAlex 题名 + SPICE2 公认仿真方法学表述，未据原文逐字核数）；说明：本条目是 **SPICE2 的 MOS 仿真报告**，非 1973 年 SPICE 奠基 memo（后者无 DOI、未单列）；条目级查重 0 命中。 |
+
+## 722. HITEC: A Test Generation Package for Sequential Circuits（时序 ATPG）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | HITEC: A Test Generation Package for Sequential Circuits |
+| 作者（前 3） | T.M. Niermann · Janak H. Patel（**共 2 位**；University of Illinois Urbana-Champaign〔OpenAlex 机构核〕） |
+| 年份 | **1991**（European Design Automation Conference, EDAC 1991） |
+| 会议 / 期刊 | **European Design Automation Conference (EDAC)**（OpenAlex source；Crossref 题名一致） |
+| 被引数 | **573**（OpenAlex `10.1109/edac.1991.206393`，查询日 **2026-12-09**；Crossref `is-referenced-by-count` = 509；⚠️ OpenAlex `publication_year` 显示 2002 属元数据异常，DOI/Crossref 确认 1991 EDAC 论文） |
+| arXiv / DOI | 无 arXiv（1991 年）｜DOI <https://doi.org/10.1109/edac.1991.206393> |
+| 一句话贡献 | 提出 **HITEC** 时序电路测试生成器：用**逆向时间处理（reverse-time processing）+ 支配/必要赋值分析 + 静态/动态学习**，大幅减少回溯，成为**时序 ATPG** 的高效经典基线（把组合 ATPG 思路推广到带状态时序电路）。 |
+| 与我们工作的关系 | **designflow（主 · 时序电路测试生成 ground truth：状态不可直接控，需按时间帧推「测试序列」）/ zhulong（次 · 算法类评测基线）/ harness（次 · 可判分的覆盖率与测试序列断言）**。<b>动作</b>：① 时序/状态机类 EDA 题的「合法测试序列」判分可参照 reverse-time + 必要赋值语义（比只看最终输出更严谨）；② 与 #716 Roth D-algorithm（组合）、#720 LSSD（可测性设计/扫描）合为「DFT → 组合 ATPG → 时序 ATPG」完整方法链；③ 提醒判分设计：时序题不能只判单帧，须判整条序列的可达性与覆盖。 |
+| 首次收录 | **2026-12-09**（r375 · 03:0x） |
+| 核验状态 | OpenAlex **`200`**（573；conference-paper，EDAC；UIUC）+ Crossref **`200`**（509，1991）+ DOI `10.1109/edac.1991.206393`；无 arXiv；PDF 因 IEEE 付费墙**未取**（一句话贡献据 OpenAlex/Crossref 题名 + HITEC 公认时序 ATPG 表述，未据原文逐字核数）；⚠️ OpenAlex 年字段 2002 为异常，以 Crossref **1991** 为准；条目级查重 0 命中。 |
