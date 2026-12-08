@@ -1,15 +1,25 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
+> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-08 18:57:47)
 
 ```
-PHASE:        429 污染修复 · 双 key 轮换 rerun · arm0-3 ✅ (52/121) · arm4 8/20 running (case9 django) · arms5-8 pending · 61/121 remaining
-已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 ✅ · 9×200 run3 killed/paused · 121 429-suspect identified · rerun lists ✅ · arm0 17/17 ✅ · arm1 14/14 ✅ · arm2 10/10 ✅ · arm3 11/11 ✅ · scripts committed to baize-llm git (8a3fb7f + 300293a + 0129b85) + pushed ✅
-当前动作:     wake913 18:48 · rerun PID 2922531 alive (95min) · arm4 8/20 done (case9 django running, bun PID 1521736, 19.7% CPU) · dual-key proxy port 9100 HTTP 200 ✅ · gw_proxy_dual PID 3566007 alive (5.3h) · 4410 ok req / 9×429 (0.2%) / last_ok=18:47:38 · 5min sliding=51 ok ✅ NOT STUCK · key1=63.4M/500M(12.7%) · key2=38.8M/100M(38.8%) · load OK · mem OK ✅
-下一步:       arm4 12 more cases → arms5-8 serial (49 cases) → eval 9 arms → regen report (run2 v2) → resume 9×200 run3
+PHASE:        429 污染修复 · 双 key 轮换 rerun · arm0-3 ✅ (52/121) · arm4 running (10/20 need rerun) · arms5-8 pending · 61/121 remaining
+已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 ✅ · 9×200 run3 killed/paused · 121 429-suspect identified · rerun lists ✅ · arm0 17/17 ✅ · arm1 14/14 ✅ · arm2 10/10 ✅ · arm3 11/11 ✅ · scripts committed to baize-llm git (8a3fb7f + 300293a + 0129b85 + 673a10f) + pushed ✅
+当前动作:     wake914 18:56 · old rerun PID 2922531 died → launched rerun_429_resume.sh (PID 2046583) from arm4 · pre-filters polluted cases only (10/20 for arm4) · dual-key proxy port 9100 HTTP 200 ✅ · gw_proxy_dual PID 3566007 alive (5.3h) · 4465 ok req / last_ok=18:56:31 · 5min sliding=active ✅ NOT STUCK
+下一步:       arm4 10 cases → arms5-8 serial (49 cases) → eval 9 arms → regen report (run2 v2) → resume 9×200 run3
 阻塞:         无
 ERROR_COUNT:  0
 ```
+
+## 🔴 429 污染修复 · wake914 18:56 · rerun died → restarted with resume script · arm0-3 ✅ (52/121), arm4 running
+
+- **wake914 18:56**: Old rerun PID 2922531 died (was 95min old). Launched `rerun_429_resume.sh` (PID 2046583) — new script that pre-filters only still-polluted cases (empty patch + 0 tokens), avoiding token waste on already-done cases. arm4: 10/20 need rerun (was 8/20 done, +1 completed before death). gw_proxy_dual PID 3566007 still alive (5.3h, port 9100 HTTP 200 ✅). 4465 ok req, last_ok=18:56:31, key2 (personal) active.
+  - **Progress**: arm0=17/17 ✅ arm1=14/14 ✅ arm2=10/10 ✅ arm3=11/11 ✅ arm4=10 rerunning arms5-8=pending. **61/121 done, 60 remaining**.
+  - **Scripts committed**: baize-llm git 8a3fb7f + 300293a + 0129b85 + **673a10f** (new resume script), all pushed ✅. User order 2026-12-08 satisfied — scripts recoverable via `git checkout`.
+  - **429 check (5min sliding)**: active requests at 18:56:31. Proxy port 9100 HTTP 200 ✅. Not stuck.
+  - **ETA**: 60 cases × ~150s ≈ 2.5h → ETA ~21:30 tonight.
+  - CPU self-check: load OK, mem OK ✅.
 
 ## 🔴 429 污染修复 · wake913 18:48 · arm0-3 ✅ (52/121), arm4 8/20 running, scripts committed ✅
 
