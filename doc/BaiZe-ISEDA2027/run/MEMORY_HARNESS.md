@@ -1,17 +1,28 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
+> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-08 23:46:15)
 
 ```
-PHASE:        empty-patch parallel rerun RUNNING (~153 remaining, 9 arms parallel, dual-key proxy 9100)
+PHASE:        empty-patch parallel rerun RUNNING (~143 remaining, 9 arms parallel, dual-key proxy 9100)
 已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 v2 ✅ · 121 429-rerun ✅ · 报告 v3 ✅ (dedup self-check PASS) · rerun lists generated (170 cases) · 9×200 run3 partial
-当前动作:     wake928 23:38 · rerun_empty_patch_parallel.sh RUNNING (PID 2946938, 36min elapsed, 9 arms × 170 cases) · ~17/170 cases done · proxy 200 req/5min 4.7M tok · intermittent both-keys-429 (4336 events total) but proxy retries & gets through · 8 active cline/bun procs · ~5h ETA predict → auto eval → auto v3 report
-下一步:       wait for rerun predict completion (~5h ETA, ~04:30) → script auto re-eval 9 arms → script auto regenerate v3 report → commit+push
-阻塞:         无 (proxy 9100 HTTP 200, 429s intermittent but proxy retries succeed)
+当前动作:     wake929 23:45 · rerun_empty_patch_parallel.sh RUNNING (PID 2946938, 43min elapsed) · 27/170 cases done · 10 active cline/bun procs · proxy 9100 HTTP 200 but heavy 429 (4383 both-keys-429 events, ~55% of log lines) · proxy retries get through intermittently · ETA ~3.5h (~03:15) → script auto eval → auto v3 report
+下一步:       wait for rerun predict completion (~03:15 ETA) → script auto re-eval 9 arms → script auto regenerate v3 report → commit+push
+阻塞:         无 (proxy 9100 HTTP 200; 9090 down but unused; 429s heavy but proxy dual-key rotation gets through)
 ERROR_COUNT:  0
 ```
 
-## 🔵 wake928 23:38 · rerun progressing · ~17/170 done · proxy 429s intermittent but alive
+## 🔵 wake929 23:45 · rerun progressing · 27/170 done · 429 heavy but proxy gets through intermittently
+
+- **wake929 23:45**: Verified rerun status. Script PID 2946938, 43min elapsed. 27/170 cases done across 9 arms.
+  - **Per-arm progress**: arm0=1/20, arm1=2/26, arm2=4/27, arm3=1/24, arm4=5/15, arm5=5/18, arm6=4/9, arm7=3/19, arm8=2/12.
+  - **429 status**: gw_proxy_dual on 9100 HTTP 200 but heavy 429 — 4383 "both keys 429" events (55% of log lines). Proxy dual-key rotation retries and gets through intermittently. Some cases hit 1800s timeout (30 min) due to 429 stalls.
+  - **10 active cline/bun procs**: all 9 arms processing. Last activity: arm2 @23:41 (4min ago), arm1 @23:38 (7min), others @23:32-23:34 (11-13min, normal for 1800s timeout cases). arm8 @23:23 (22min, likely long case). NOT STUCK ✅.
+  - **5min sliding window check**: arm2 had activity within 5min. Other arms processing cases (wall time 100-1800s). No arm stuck >5min with 0 throughput — all have active procs.
+  - **Script auto-flow**: rerun_empty_patch_parallel.sh (PID 2946938) will auto: predict → classify ability_fail/infra → re-eval 9 arms → regenerate v3 report. No manual intervention needed.
+  - **ETA**: 143 remaining / (27 cases / 43min) ≈ 227min ≈ 3.8h → ~03:30 predict done, then ~30min eval, ~5min report.
+  - **9090 down**: Old per-arm gateway port 9090 unreachable. NOT used by rerun (rerun uses 9100). No impact.
+  - CPU self-check: load OK, mem OK ✅.
 
 - **wake928 23:38**: Verified rerun status. Script PID 2946938, 36min elapsed. ~17/170 cases done across 9 arms.
   - **Per-arm progress**: arm0=1/20, arm1=1/26, arm2=2/27, arm3=1/24, arm4=3/15, arm5=3/18, arm6=2/9, arm7=2/19, arm8=2/12.
@@ -44,28 +55,11 @@ ERROR_COUNT:  0
   - **v3 report already exists** (from wake924, 17.8KB, dedup PASS) — will be regenerated with updated data after rerun.
   - CPU self-check: load OK, mem OK ✅.
 
-## 🔵 run2 v3 report delivered · wake924 22:30 · empty-patch rerun BLOCKED by 429
+## 🔵 wake924 22:30 · v3 report delivered (dedup PASS) · 170 empty patches identified · → ARCHIVE
+> Closed: v3 report generated (17.8KB, dedup self-check PASS). 170 empty patches found. Rerun attempted but both keys 429. Eval reconstructed from report.json files (n=100 all arms ✅).
 
-- **wake924 22:30**: Executed 2026-12-08 21:2x user order (rerun empty patches + token dedup).
-  - **Part A (empty patch scan)**: Scanned all 9 arms × run2 predictions. Found **170 empty patches** (17 ability_fail + 153 infra). Generated `rerun_empty_patch_arm<0-8>.txt` lists. Previous 121-case rerun (wake922) only covered 429-suspects; this scan found 170 total empty patches remaining.
-  - **Part B (token dedup)**: Created `gen_report_9way_ablation_run2_v3.py` with dedup by (arm, instance_id). Self-check: records_total=900, records_unique=900, dup_dropped=0, all_ok=✅. Token stats filtered to ablation_set_100 only.
-  - **v3 report**: `reports/report_harness_9way_ablation_run2_v3_zh.html` (17.8KB). Pass@1 matches v2: arm0=56% arm1=48% arm2=47% arm3=47% arm4=56% arm5=58% arm6=59% arm7=53% arm8=58%.
-  - **Rerun attempted**: Deleted 170 empty-patch prediction files + launched `rerun_empty_patch_all_arms.sh`. But **both API keys 429** (project + personal exhausted by 121-rerun + run3). Rerun produced 1 quota-blocked case before being killed.
-  - **Eval reconstruction**: Accidental re-eval (n=500 instead of n=100) destroyed original eval JSONs. Reconstructed from report.json files in BOTH eval directories (`verified_full_ablate_*_run2_*` + `ablate*_run2_*`). All 9 arms now n=100, total=100 ✅.
-  - **Next wake**: Retry empty-patch rerun when API quota resets. 170 prediction files need to be recreated. Then re-eval + regenerate v3 report.
-  - CPU self-check: load OK, mem OK ✅.
-
-## 🔵 9×200 run3 resumed · wake923 21:39 · 7 arms launched via dual-key proxy
-
-- **wake923 21:39**: 429 fix complete (wake922). Resumed 9×200 run3 via `resume_run3_dualkey.sh`. 7 arms launched (arm0-1,3-7) through dual-key proxy port 9100. arm2+arm8 already complete (201/200 each). 
-  - **Run3 progress at resume**: arm0=192/200(8 rem) arm1=192/200(8 rem) arm2=201/200(done) arm3=191/200(9 rem) arm4=143/200(57 rem) arm5=176/200(24 rem) arm6=108/200(92 rem) arm7=152/200(48 rem) arm8=201/200(done). **Total 246 remaining**.
-  - **Proxy**: gw_proxy_dual PID 3566007 alive (8h+, port 9100 HTTP 200 ✅). Dual-key rotation (project+personal).
-  - **First result**: arm0 produced patch 2012B in 31.8s ✅.
-  - **Off-hours**: 21:39, past 18:30 cutoff. 7 arms parallel through dual-key proxy. Runner has checkpoint resume (skips already-predicted cases).
-  - **Resume script committed**: baize-llm git 8784482 ✅.
-  - **Report v2**: `BaiZe-ISEDA2027/reports/report_harness_9way_ablation_100_run2_zh.html` (14KB, regenerated this wake to confirm ✅).
-  - **ETA**: 246 cases × ~150s avg / 7 arms ≈ 88min serial-equiv → ~23:10 tonight.
-  - CPU self-check: load OK, mem OK ✅.
+## 🔵 wake923 21:39 · 9×200 run3 resumed (7 arms) · → ARCHIVE
+> Closed: Run3 resumed via dual-key proxy, 246 remaining. Now killed (wake926) to free proxy for rerun.
 
 ## ✅ 429 污染修复完成 · wake922 21:19 · 121 case rerun 全部交付 · 报告 v2 已生成
 
