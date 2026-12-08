@@ -2,9 +2,9 @@
 
 WAITING: 1
 
-> ## ✅ D1+D2 数据准备全部完成 · 健康复验通过（R2360, Dec8 12:12）
+> ## ✅ D1+D2 数据准备全部完成 · 健康复验通过（R2361, Dec8 12:20）
 >
-> **本轮复验**（R2360, Dec8 12:12）：S2 训练在跑（torchrun PID 2003902，8×GPU 87-100% util ~75GB/卡）。D1 14 .done 确认。D2 6/6 .done 确认（prolong 115G bin + .done；wholebooks 69G bin + .done）。blend_d1_template.tsv + blend_d2_template.tsv + blend_decay.tsv 均在盘。无分词/regen/merge 进程。/nas_user 81%(23T free) /nas_train 89%(25T free)。两条 2026-12-07 用户令均已交付完毕。
+> **本轮复验**（R2361, Dec8 12:20）：S2 训练在跑（pretrain_launcher PID 2130368 等，8×GPU 73-100% util ~75GB/卡）。D1 14 .done 确认。D2 6/6 .done 确认（prolong 115G .bin/.idx/.json/.done Dec7 17:45；wholebooks 69G .bin/.idx/.json/.done Dec7 09:37）。无分词/regen/merge 进程。/nas_user 81%(23T free) /nas_train 89%(25T free)。两条 2026-12-07 用户令均已交付完毕。
 > **下一步**：无（D1+D2 数据准备全部完成）。等 S2 训练完成(ETA~2027-01-02)后启动 Decay。CLAMP shim v2(0% 重叠) 待用户批准部署。
 
 > ## ✅ D2 全部完成（2026-12-07）· 6/6 D2 源 DONE · prolong 8/8 chunks merged 30.83B tok · gen_blend --verify PASS · D1 8/8 DONE + gen_blend PASS
