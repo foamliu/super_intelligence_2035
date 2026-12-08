@@ -1,15 +1,26 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-09 07:54:26)
+> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-09 07:58:28)
 ```
-PHASE:        9×200 run3 RUNNING · 107 pending (arm4=26 arm6=60 arm7=21) · 1693/1800 done (94.1%) · REDUCED to 1 arm
+PHASE:        9×200 run3 RUNNING · 59 pending (arm6 only) · 1693/1800 done (94.1%) · 1 arm on personal key
 已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS at run/reports/ · user order 21:2x COMPLETE
-当前动作:     wake987 07:52 · killed arm4+arm7 (key1 project 429 since 07:32, key2 personal at 80.1%=threshold) · only arm6 running (PID 2238659, bun 2886127 315s 6.0% CPU, django__django-13121) · proxy :9100 HTTP 200 dual-key PID 3566007 ~18h · 5min=132 calls NOT stalled · key1 429'd (last success 07:32) · key2 80.1M/100M=80.1% ⚠️
-下一步:       monitor arm6 on personal key · 09:30 day-shift already in effect (1 arm personal key only) · if key2 429 stalls arm6 → wait for 5h window roll · resume arm4+arm7 at next night window (18:30) · post-run3: eval all 9 arms + rerun empty patches + final report
-阻塞:         key1(project) 429'd since 07:32 (coworkers) · key2(personal) at 80.1% threshold · 2 arms killed to conserve budget
+当前动作:     wake988 07:57 · arm6 active (PID 2238659, 141/200, last patch 07:53, working django-13128, 5min=66 calls NOT stalled) · proxy :9100 HTTP 200 dual-key PID 3566007 ~18h · key1 project 429'd since 07:32 (coworkers) · key2 personal near cap (wake987 80.1%) · :9090 BLOCKED note was false-alarm (old per-arm proxy not in use)
+下一步:       monitor arm6 · if key2 429 stalls arm6 → wait 5h window roll · resume arm4+arm7 at next night window 18:30 · post-run3: eval all 9 arms + rerun empty patches + final report
+阻塞:         key1(project) 429'd (coworkers) · key2(personal) near cap — 1 arm only
 ERROR_COUNT:  0
 ```
+
+## ✅ wake988 07:57 · run3 94.1% (1693/1800) · arm6 only (141/200) · 5min=66 calls NOT stalled · :9090 false-alarm cleared
+
+- **arm6 active**: PID 2238659, bun child 3280564 (django-13128, 10.7% CPU). 141/200 done, 59 pending. Last patch 07:53 (3min ago). NOT stalled.
+- **5min sliding window**: 66 calls, 4.97M tokens, last success 07:56:56. NOT stalled.
+- **Proxy**: :9100 HTTP 200 (0.002s), PID 3566007 dual-key ~18.5h uptime. agi-gateway HTTP 200.
+- **Key status**: key1(project) 429'd since 07:32 (coworkers). key2(personal) near cap (~80% per wake987). Only arm6 on personal key. arm4+arm7 killed (wake987) to conserve budget.
+- **:9090 BLOCKED note**: FALSE ALARM — :9090 is the old per-arm proxy, not in use since dual-key :9100 rollout. Cleared.
+- **21:2x user order**: COMPLETE — v3 report DEDUPE_PASS (900/900, dup_dropped=0).
+- **ETA**: 59 pending on 1 arm ~4 cases/h → ~15h → done ~23:00. Next night window 18:30 can resume arm4(26)+arm7(21) on project key if recovered → 7-arm parallel → finish sooner.
+- **CPU/MEM**: arm6 bun 10.7% / 0.2GB. Load normal.
 
 ## ✅ wake987 07:52 · run3 94.1% (1693/1800) · REDUCED to 1 arm (arm6) · key1 429'd · key2 at 80.1% ⚠️
 
