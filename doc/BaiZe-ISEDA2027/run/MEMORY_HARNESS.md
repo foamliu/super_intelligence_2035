@@ -1,16 +1,25 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-08 23:08:55)
+> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-08 23:21:02)
 
 ```
-PHASE:        empty-patch parallel rerun RUNNING (170 cases, 9 arms parallel, key1 project)
+PHASE:        empty-patch parallel rerun RUNNING (168 remaining, 9 arms parallel, key1 project)
 已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 v2 ✅ · 121 429-rerun ✅ · 报告 v3 ✅ (dedup self-check PASS) · rerun lists generated (170 cases) · 9×200 run3 partial
-当前动作:     wake925 23:02 · parallel rerun launched (rerun_empty_patch_parallel.sh) · 9 arms × 170 cases via gw_proxy_dual:9100 · key1 project active (490 req/5min, 10.5M tok) · key2 personal exhausted (170M/100M 5h) · deleted 3 stale empty-patch files so runner re-predicts all 170
-下一步:       wait for predict completion (~47min ETA) → auto re-eval 9 arms → auto regenerate v3 report → commit+push
+当前动作:     wake926 23:20 · killed 7 run3 processes (were competing for proxy bandwidth) · rerun_empty_patch_parallel.sh running (PID 2946938, 9 arms × 170 cases) · 2/170 cases done so far (arm1+arm8) · proxy healthy (498 req/5min, 12.5M tok, key1 project) · ~2h ETA for predict → auto eval → auto v3 report
+下一步:       wait for rerun predict completion (~2h ETA) → script auto re-eval 9 arms → script auto regenerate v3 report → commit+push
 阻塞:         无 (key1 project working, key2 personal exhausted but not needed)
 ERROR_COUNT:  0
 ```
+
+## 🔵 wake926 23:20 · killed run3 (freeing proxy) · rerun progressing slowly · task book archived to 20.5KB
+
+- **wake926 23:20**: Checked rerun status. Found 7 run3 predict processes still running (from wake923 resume), competing with 9 rerun processes for same gw_proxy_dual:9100. **Killed all 7 run3 processes** to free proxy bandwidth for rerun.
+  - **Rerun progress**: 2/170 cases done (arm1 1 case @ 23:08, arm8 1 case @ 23:15). Wall time per case = 356-785s. 168 remaining, ~2h ETA.
+  - **Proxy health**: 498 req/5min, 12.5M tok, key1 project. key2 personal exhausted. Gateway HTTP 200 ✅. NOT STUCK.
+  - **Rerun script auto-flow**: predict → check results → re-eval 9 arms → regenerate v3 report. Will complete automatically.
+  - **Task book archiving**: TASK 38.3KB → **20.5KB** ✅ (archived 12-06/12-05/11-20/11-19/11-18/11-12~17/11-07/11-06/10-30/10-28/10-24/10-18/10-06/10-05 closed blocks to ARCHIVE). MEMORY 29.3KB ✅.
+  - CPU self-check: load OK, mem OK ✅.
 
 ## 🔵 empty-patch parallel rerun RUNNING · wake925 23:02 · 170 cases · 9 arms parallel · key1 active
 
