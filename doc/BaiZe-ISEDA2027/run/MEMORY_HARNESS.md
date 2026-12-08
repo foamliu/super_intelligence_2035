@@ -2,13 +2,22 @@
 
 WAITING: 0
 ```
-PHASE:        9×200 run3 RESUMING · 246 pending across 7 arms
+PHASE:        9×200 run3 RUNNING · 242 pending across 7 arms
 已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS · user order 21:2x COMPLETE
-当前动作:     wake953 03:33 · run3 resume: dual-key proxy on :9100 alive, personal key 200, project key intermittent 401, arms not yet started (serial_arm_runner.sh debug needed)
-下一步:       debug serial_arm_runner.sh startup, start 3+ arms on port 9100
-阻塞:         project key intermittent 401 (dual-key proxy fails over to personal OK)
+当前动作:     wake954 03:48 · run3 7 arms launched via dual-key proxy :9100, producing patches (2 new in 4 min)
+下一步:       monitor progress, check 5min sliding window for 429 stalls
+阻塞:         无 (dual-key proxy :9100 working, API calls succeeding)
 ERROR_COUNT:  0
 ```
+
+## ✅ wake954 03:48 · run3 7 arms launched · dual-key proxy :9100 working
+
+- **Root cause of previous stall**: `serial_arm_runner.sh` has `pgrep -f "run_verified_full.py predict"` which matches the opencode process itself (task text contains that string) → script hangs reading /proc/<opencode_pid>/environ. Bypassed by launching python directly with correct env vars.
+- **7 arms launched** at 03:44 through dual-key proxy (port 9100): arm0(8 pending) arm1(8) arm3(9) arm4(57) arm5(24) arm6(92) arm7(48)
+- **Progress**: 1558/1800 (was 1556) — arm3 +1, arm5 +1, patches produced (87s & 121s wall)
+- **Gateway**: dual-key proxy PID 3566007 on :9100 alive, API calls returning 200 with reasoning tokens
+- **Token budget**: night window (18:30-09:30), dual-key proxy handles both personal + project keys with failover
+- **ETA**: 242 cases / 7 arms / ~100s per case ≈ 57 min → ~04:45 completion
 
 ## ✅ wake953 03:33 · run3 resume attempt · dual-key proxy alive
 
