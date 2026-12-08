@@ -2,9 +2,9 @@
 
 WAITING: 1
 
-> ## ✅ D1+D2 数据准备全部完成 · 健康复验通过（R2309, Dec8 09:51）
+> ## ✅ D1+D2 数据准备全部完成 · 健康复验通过（R2311, Dec8 10:00）
 >
-> **本轮复验**（R2309, Dec8 09:51）：S2 训练在跑（.12 PID 2011681-84 + .29 PID 3355914/3355918/3355920/3536586，8 GPU 满载）。无分词/regen/merge 进程。/nas_user 81%(23T free), /nas_train 89%(25T free)。D2 6/6 源 .bin/.idx/.done 全确认在盘（prolong 115G Dec7 17:45 / 30.83B tok, wholebooks 69G Dec7 09:37 / 18.44B tok, longalign 587M / 153.7M tok, nextlong 17G / 4.32B tok, mixcontext 35G / 9.19B tok, synth_retrieval 2.4G / 636.2M tok）。D1 源 .done 全确认在盘。D2 blend TSV(`code/baize-llm/configs/blend_d2_template.tsv`) 11 源/prop=1.000 在。两条 2026-12-07 用户令均已交付完毕。
+> **本轮复验**（R2311, Dec8 10:00）：S2 训练在跑（torchrun 2-node 8 GPU 100% util ~75GB/卡）。无分词/regen/merge 进程。D2 6/6 源 .bin/.idx/.done 全确认在盘（prolong 123G Dec7 17:45 / 30.83B tok, wholebooks / 18.44B tok, longalign / 153.7M tok, nextlong / 4.32B tok, mixcontext / 9.19B tok, synth_retrieval / 636.2M tok）。D2 blend TSV(`code/baize-llm/configs/blend_d2_template.tsv`) 11 源/prop=1.000 确认在盘。两条 2026-12-07 用户令均已交付完毕。
 > **下一步**：无（D1+D2 数据准备全部完成）。等 S2 训练完成(ETA~2027-01-02)后启动 Decay。CLAMP shim v2(0% 重叠) 待用户批准部署。
 
 > ## ✅ D2 全部完成（2026-12-07）· 6/6 D2 源 DONE · prolong 8/8 chunks merged 30.83B tok · gen_blend --verify PASS · D1 8/8 DONE + gen_blend PASS
@@ -47,7 +47,7 @@ WAITING: 1
 ```
 PHASE:        ✅ D1+D2 数据准备全部完成 · 6/6 D2 源 DONE · 8/8 D1 源 DONE · gen_blend --verify PASS · DECAY_D1D2_PLAN.md 已回填 · 等 S2 完成(ETA~2027-01-02)后启动 Decay
 已完成:       D2 6/6 源分词 · prolong 8/8 chunks merged(30.83B tok) · c5/c6 .idx 从 .bin 重建 · D2 blend TSV(11源/prop=1.000) · D2 gen_blend --verify PASS(33 shard) · D1 8/8 DONE · D1 gen_blend --verify PASS(212 shard) · DECAY_D1D2_PLAN.md D2 token 数已回填(63.57B)
-当前动作:     R2309 Dec8 09:51：唤醒复验 — S2 训练在跑(.12 PID 2011681-84 + .29 PID 3355914/3355918/3355920/3536586, 8 GPU 满载)。无分词/regen/merge 进程。D2 6/6 源 .bin/.idx/.done 全确认在盘(prolong 115G/30.83B tok Dec7 17:45 / wholebooks 69G/18.44B tok Dec7 09:37 / longalign 587M/153.7M / nextlong 17G/4.32B / mixcontext 35G/9.19B / synth_retrieval 2.4G/636.2M)。D1 源 .done 全确认在盘。D2 blend TSV(`code/baize-llm/configs/blend_d2_template.tsv`, 11源/prop=1.000)在。/nas_user 81%(23T free), /nas_train 89%(25T free)。D1+D2 全部完成，状态无变化。
+当前动作:     R2311 Dec8 10:00：唤醒复验 — S2 训练在跑(torchrun 2-node, 8 GPU 100% util ~75GB/卡)。无分词/regen/merge 进程。D2 6/6 源 .bin/.idx/.done 全确认在盘(prolong 123G/30.83B tok Dec7 17:45 / wholebooks/18.44B / longalign/153.7M / nextlong/4.32B / mixcontext/9.19B / synth_retrieval/636.2M)。D2 blend TSV(11源/prop=1.000)确认在盘。D1+D2 全部完成，状态无变化。
 下一步:       无（D1+D2 数据准备全部完成）。等 S2 训练完成(ETA~2027-01-02)后启动 Decay 训练。CLAMP shim v2(0% 重叠) 待用户批准部署；S1/S2 重叠已定稿 4.1850%。
 阻塞:         真外部阻塞：等 S2 训练完成(ETA~2027-01-02)
 ERROR_COUNT:  0
