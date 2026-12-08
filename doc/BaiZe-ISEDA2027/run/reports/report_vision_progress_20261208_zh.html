@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vision 线进展报告 · 2026-12-08（v30 刷新）</title>
+<title>Vision 线进展报告 · 2026-12-08（v31 刷新）</title>
 <style>
 :root{
   --bg:#0d1117; --card:#161b22; --border:#30363d; --text:#c9d1d9;
@@ -50,7 +50,7 @@ tr:hover{background:rgba(88,166,255,0.06)}
 
 <h1>Vision 线进展报告</h1>
 <div class="subtitle">
-  生成时间：2026-12-08 20:51（v30 刷新·P4-selective run 3 推进至 q83/120） ·
+  生成时间：2026-12-08 21:00（v31 刷新·P4-selective run 3 推进至 q98/120） ·
   模型：Qwen3.5-2B（多模态 VLM） ·
   GPU：.17 GPU6-7 ·
   评测服务：:30001（基线 VQA）/ :30008（P4-selective eval） ·
@@ -516,17 +516,17 @@ tr:hover{background:rgba(88,166,255,0.06)}
 </div>
 
 <!-- 11b. P4-selective run1+2 -->
-<h2>11b. P4-selective：技能分流 tool ON/OFF（run 1+2 完成 均 69.17%·run 3 推进中 q83/120）</h2>
+<h2>11b. P4-selective：技能分流 tool ON/OFF（run 1+2 完成 均 69.17%·run 3 推进中 q98/120）</h2>
 <div class="card">
   <div class="card-title">P4-selective — 9 技能 tool-ON / 9 技能 tool-OFF 的域逻辑驱动方案</div>
   <div class="metric-row">
     <div class="metric"><div class="label">Run 1 Pass@1</div><div class="value accent">69.17%</div></div>
     <div class="metric"><div class="label">Run 2 Pass@1</div><div class="value accent">69.17%</div></div>
     <div class="metric"><div class="label">Δ vs P0</div><div class="value red">−2.78pp</div></div>
-    <div class="metric"><div class="label">状态</div><div class="value yellow">run 3 q83/120</div></div>
+    <div class="metric"><div class="label">状态</div><div class="value yellow">run 3 q98/120</div></div>
   </div>
   <div class="note">
-    <strong>run 1 = run 2 = 69.17%（83/120）</strong>：两轮完全一致，与 P4-aug / P5 一样呈确定性趋势（std=0）。run 3 推进中（q83/120），预计 ~20min 完成。
+    <strong>run 1 = run 2 = 69.17%（83/120）</strong>：两轮完全一致，与 P4-aug / P5 一样呈确定性趋势（std=0）。run 3 推进中（q98/120），预计 ~10min 完成。
   </div>
   <h3>按层级分布（run 1）</h3>
   <table>
@@ -562,11 +562,11 @@ tr:hover{background:rgba(88,166,255,0.06)}
     <strong>✅ P4-selective run 1+2 均完成（69.17%）</strong>：83/120 正确，两轮完全一致（确定性趋势）。rise_edge_count 77.78%、fall_edge_count 100%——首次突破所有前序实验的 0% 持续弱点！
   </div>
   <div class="positive" style="margin-bottom:14px">
-    <strong>🔄 P4-selective run 3 推进中（q83/120）</strong>：PID 3969940 运行中，VQA server :30008 就绪，GPU6=4915MiB@26%。预计 ~20min 完成。
+    <strong>🔄 P4-selective run 3 推进中（q98/120）</strong>：PID 3969940 运行中，VQA server :30008 就绪，GPU6=4915MiB@26%。预计 ~10min 完成。
   </div>
   <table>
     <tr><th>阻塞项</th><th>状态</th><th>影响</th><th>预计解除</th></tr>
-    <tr><td>P4-selective eval</td><td><span class="badge badge-yellow">运行中·run 3 q83/120</span></td><td>选择性技能增强评测未完成</td><td>~20min（run 3 剩余）</td></tr>
+    <tr><td>P4-selective eval</td><td><span class="badge badge-yellow">运行中·run 3 q98/120</span></td><td>选择性技能增强评测未完成</td><td>~10min（run 3 剩余）</td></tr>
     <tr><td>post-analysis（含 P4-selective）</td><td><span class="badge badge-gray">排队中</span></td><td>P4-selective 完成后自动汇总</td><td>P4-selective eval 完成后</td></tr>
     <tr><td>NFS jam（间歇性）</td><td><span class="badge badge-yellow">活跃中</span></td><td>watcher v3 反复跳过（已绕过手动启动）；VQA server 加载 207s（正常 ~30s）</td><td>不确定（共享 NFS 负载波动）</td></tr>
     <tr><td>BaiZe-MLLM 训完</td><td><span class="badge badge-gray">等待</span></td><td>正式基座未就绪，当前用 Qwen3.5-2B 替身</td><td>未知（不在 vision 线控制内）</td></tr>
@@ -575,7 +575,7 @@ tr:hover{background:rgba(88,166,255,0.06)}
   <div class="card-title" style="margin-top:20px">下一步计划</div>
   <table>
     <tr><th>#</th><th>任务</th><th>触发条件</th><th>预计耗时</th></tr>
-    <tr><td>1</td><td><strong>P4-selective eval 3-run + McNemar vs P0</strong> <span class="badge badge-yellow">运行中（PID 3969940 · run 3 q83/120）</span></td><td>已手动启动</td><td>~20min</td></tr>
+    <tr><td>1</td><td><strong>P4-selective eval 3-run + McNemar vs P0</strong> <span class="badge badge-yellow">运行中（PID 3969940 · run 3 q98/120）</span></td><td>已手动启动</td><td>~10min</td></tr>
     <tr><td>2</td><td>post-analysis：全臂汇总（P4-aug + P4-selective + P5 vs P0）</td><td>P4-selective eval 完成后</td><td>~1min</td></tr>
     <tr><td>3</td><td>分析 P4-selective 的 rise/fall_edge 突破机制，探索是否能与 P4-aug 的 L3 优势合并</td><td>P4-selective eval 完成</td><td>~1h</td></tr>
     <tr><td>4</td><td>GRPO 改进：增加 harder prompts / 调整 reward shape</td><td>P4 eval 全部完成</td><td>~2h 训练</td></tr>
@@ -598,7 +598,7 @@ tr:hover{background:rgba(88,166,255,0.06)}
 </div>
 
 <div class="footer">
-  Vision 线进展报告 · 生成于 2026-12-08 20:51 · v30 刷新（P4-selective run 3 推进至 q83/120·rise/fall_edge 突破） ·
+  Vision 线进展报告 · 生成于 2026-12-08 21:00 · v31 刷新（P4-selective run 3 推进至 q98/120·rise/fall_edge 突破） ·
   数据源：vision/waveform_vqa_bench/ + vision/vqa_tool/p5_runs/ + vision/vqa_tool/waveview_selftest/<br>
   遵守：负结果照写 · cheat_rate=0 · 跨口径不混比 · 证据三件套（口径+落盘+复现）
 </div>
