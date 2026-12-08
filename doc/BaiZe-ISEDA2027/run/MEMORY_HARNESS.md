@@ -1,18 +1,27 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-08 18:13:25)
 
 ```
-PHASE:        429 污染修复 · 双 key 轮换 rerun · arm0-2 ✅ (41/121) · arm3 0/11 running (django-10880, ~2min in) · arms4-8 pending · 80/121 remaining
-已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 ✅ · 9×200 run3 killed/paused · 121 429-suspect identified · rerun lists ✅ · arm0 17/17 ✅ · arm1 14/14 ✅ · arm2 10/10 ✅ · scripts committed to baize-llm git (8a3fb7f + 300293a + 0129b85) + pushed ✅
-当前动作:     wake909 18:11 · rerun PID 2922531 alive (1h) · arm3 case1 (django-10880) running (run_single PID 2885489, ~2min) · dual-key proxy port 9100 HTTP 200 ✅ · 45 ok / 0 429 last 5min · gw_proxy_dual PID 3566007 alive (4.8h) · key1=63.4M/500M tok (12.7%) · key2=23.8M/100M tok (23.8%) · load OK · mem OK ✅
-下一步:       arm3 10 more cases → arms4-8 serial (69 cases) → eval 9 arms → regen report (run2 v2) → resume 9×200 run3
+PHASE:        429 污染修复 · 双 key 轮换 rerun · arm0-2 ✅ (41/121) · arm3 9/11 done (case10 pytest-5631 starting) · arms4-8 pending · ~71/121 remaining
+已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 ✅ · 9×200 run3 killed/paused · 121 429-suspect identified · rerun lists ✅ · arm0 17/17 ✅ · arm1 14/14 ✅ · arm2 10/10 ✅ · arm3 9/11 ✅ · scripts committed to baize-llm git (8a3fb7f + 300293a + 0129b85) + pushed ✅
+当前动作:     wake910 18:29 · rerun PID 2922531 alive (77min) · arm3 case10 (pytest-dev__pytest-5631) starting · dual-key proxy port 9100 HTTP 200 ✅ · last API call 18:28:12 (active) · 4234 req / 59 429 (1.4%) · gw_proxy_dual PID 3566007 alive (5h) · key1=63.4M/500M (12.7%) · key2=30.1M/100M (30.1%) · load OK · mem OK ✅
+下一步:       arm3 2 more cases → arms4-8 serial (69 cases) → eval 9 arms → regen report (run2 v2) → resume 9×200 run3
 阻塞:         无
 ERROR_COUNT:  0
 ```
 
-## 🔴 429 污染修复 · wake909 18:11 · arm3 running, rerun healthy, scripts committed ✅
+## 🔴 429 污染修复 · wake910 18:29 · arm3 9/11 done, rerun healthy, scripts committed ✅
+
+- **wake910 18:29**: Rerun PID 2922531 (ppid=1, 4627s ~77min) alive ✅. Previous BLOCKED "gateway down 9090" was stale false alarm — port 9090 is irrelevant (rerun uses dual-key proxy port 9100). Log tee died with previous session but processes continue.
+  - **arm3 progress**: 9/11 done (astropy-7671@18:05, astropy-8707@18:07, astropy-8872@18:08, django-10880@18:11, django-11333@18:14, django-11551@18:20, django-11603@18:21, xarray-2905@18:25, pytest-5262@18:28). Case 10 (pytest-5631) starting. All patches non-empty ✅.
+  - **429 check**: 4234 total requests, 59 429s (1.4% rate). Last API call at 18:28:12 (seconds ago). Not stuck ✅.
+  - **Token budget**: key1(project)=63.4M/500M (12.7%) · key2(personal)=30.1M/100M (30.1%). Both well under 80% ✅.
+  - Dual-key proxy port 9100 HTTP 200 ✅. gw_proxy_dual PID 3566007 alive (5h).
+  - Scripts committed to baize-llm git ✅ (8a3fb7f + 300293a + 0129b85, pushed). User order 2026-12-08 satisfied.
+  - CPU self-check: max harness CPU ~12% (bun) ≤8000% ✅. Load OK. Mem OK ✅.
+  - Progress: **~50/121 done**, ~71 remaining (arm3 2 left + arms4-8 = 69). ETA ~6-12h serial.
+  - Time note: 18:29, entering off-hours (18:30+). Serial 1-arm running. Could parallelize 7 arms per user order but script is committed/working — not modifying mid-run.
 
 - **wake908 18:06**: Rerun PID 2922531 (3160s) healthy. arm2 completed 10/10 at 18:03:30 (merged predictions). arm3 (zhulong, 11 cases) started at 18:03:31 — case 1 (astropy-7671) running, bun PID 2508954 active (12.4% CPU, 269MB, ~2min in).
   - **429 check (5min sliding window)**: 49 successful requests, 0×429, all on key2 (personal). last_ok=0s ago ✅. Not stuck.
