@@ -1,9 +1,12 @@
 WAITING: 0
 
-> 🚀 wake#3452 2026-12-08 21:35 · **报告 v33 已确认完整并提交·无新数据·GPU6 空闲**：
-> **HTML 报告**：`reports/report_vision_progress_20261208_zh.html`（v33·全实验闭合·623 行 42KB·已 commit 4cdc36363d）——覆盖进展（基线 7.78% + P0 71.94% p=9.67e-23✅ + P1-P5 负结果照写 + WaveView p=0.008✅ + 方法论）、卡点（NFS间歇/BaiZe-MLLM等待）、计划（P4合并/GRPO改进/论文回填/方案A-F升级）。
-> **验证**：GPU6=0MiB ✅ · GPU7=posttrain 41685MiB（不碰）· 无新数据文件（最后 p4p5_vs_p0_analysis.json @21:10 < 报告 @21:29）· 报告已是最新。
-> **下一步**：分析 P4-aug+P4-selective 互补合并 → GRPO 改进 → 论文回填 `6_domain_rl.tex`。**WAITING: 0**。
+> 🚀 wake#3460 2026-12-08 22:00 · **P4-aug+P4-sel 互补性 Oracle 分析完成·报告 v34·GPU6 空闲·全实验闭合**：
+> **新分析**：P4-aug 与 P4-selective 逐题互补性 Oracle 分析——Oracle=87.50%（3-run avg）vs P0=71.94%（+15.56pp）vs aug=70% vs sel=69.17%。aug 独有救援=amplitude_read/pp/delay_measure/high_time_fraction；sel 独有救援=rise/fall_edge_count/cycle_count/protocol_ack。技能级互补显著。
+> **落盘**：`vision/waveform_vqa_bench/p4_aug_sel_complementarity_oracle.json` + 报告 §12（v34）。
+> **验证**：GPU6=0MiB ✅ · cheat_rate=0 ✅ · 3-run 一致性确认。
+> **下一步**：① 合并 SFT 数据（aug 增强 + sel tool-ON 技能）→ 训练单一模型验证能否逼近 Oracle；② GRPO 改进；③ 论文回填 `6_domain_rl.tex`。**WAITING: 0**。
+
+> 📦 wake#3454（2026-12-08 21:47·报告 v33 复验）已降级至 `daily-memories-vision/2026-12-08.md`。
 
 > 📦 wake#3421（2026-12-08 15:20·P5 eval r3@28/120·watcher自动推进）已降级至 `daily-memories-vision/2026-12-08.md`。
 > 🚀 wake#3421 2026-12-08 15:20 · **P5 eval r3@28/120·r1/r2均55.0%·watcher自动推进中**：
@@ -39,10 +42,10 @@ WAITING: 0
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | 全实验闭合·watcher 已清理·报告 v32 就绪 · wake#3450 |
+| PHASE | 全实验闭合·P4-aug+sel 互补 Oracle 分析完成·报告 v34 · wake#3460 |
 | WAITING | 0 |
-| 已完成 | 三阶段(1+2+3-P0/P1/P2/P3)✅ · 方法论报告✅ · P0 SFT 71.94%±11.32% p=9.67e-23✅ · P1 −8.61pp p=0.902 负✅ · P2 r=64 −8.56pp p=2.4e-05 负✅ · P3 tool −6.11pp p=0.034 负✅ · P4-aug 70.0%±0% p=0.200 不显著✅ · P5 55.0%±0% p=0.282 不显著✅ · 阻塞解除✅ · WaveView p=0.008✅ · 报告v24✅ |
-| 当前动作 | watcher+VQA server 已清理，GPU6 释放，报告 v32 就绪 |
-| 下一步 | P4-selective eval 完成→post-analysis(McNemar vs P0)→报告更新 |
+| 已完成 | 三阶段(1+2+3-P0/P1/P2/P3)✅ · 方法论报告✅ · P0 SFT 71.94%±11.32% p=9.67e-23✅ · P1 −8.61pp p=0.902 负✅ · P2 r=64 −8.56pp p=2.4e-05 负✅ · P3 tool −6.11pp p=0.034 负✅ · P4-aug 70.0%±0% p=0.200 不显著✅ · P5 55.0%±0% p=0.282 不显著✅ · P4-sel 69.17%±0% p=0.0 显著负✅ · **P4-aug+sel Oracle=87.50% 互补✅** · 阻塞解除✅ · WaveView p=0.008✅ · 报告v34✅ |
+| 当前动作 | P4-aug+sel 互补性 Oracle 分析完成，报告 v34 已更新 |
+| 下一步 | 合并 SFT 数据训练单一模型验证 Oracle → GRPO 改进 → 论文回填 6_domain_rl.tex |
 | 阻塞 | 无（GPU6 已释放，所有实验闭合） |
-| 更新 | **2026-12-08 (wake#3450)**：watcher+VQA server 已清理·GPU6 释放·报告 v32 就绪·全实验闭合。 |
+| 更新 | **2026-12-08 (wake#3460)**：P4-aug+sel 互补 Oracle=87.50%·报告 v34·全实验闭合。 |

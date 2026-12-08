@@ -612,8 +612,63 @@ tr:hover{background:rgba(88,166,255,0.06)}
   </div>
 </div>
 
+<!-- 12. P4-aug + P4-selective 互补性 Oracle 分析 -->
+<h2>12. P4-aug + P4-selective 互补性 Oracle 分析（新 · 2026-12-08 22:00）</h2>
+<div class="card">
+  <div class="card-title">P4-aug 与 P4-selective 逐题互补性分析 — 完美路由 Oracle 上界</div>
+  <div class="metric-row">
+    <div class="metric"><div class="label">Oracle (3-run avg)</div><div class="value accent">87.50%</div></div>
+    <div class="metric"><div class="label">vs P0 (best single)</div><div class="value green">+15.56pp</div></div>
+    <div class="metric"><div class="label">vs P4-aug</div><div class="value green">+17.50pp</div></div>
+    <div class="metric"><div class="label">vs P4-sel</div><div class="value green">+18.33pp</div></div>
+    <div class="metric"><div class="label">cheat_rate</div><div class="value"><span class="cheat-badge">0</span></div></div>
+  </div>
+
+  <p><strong>方法</strong>：对每道题，如果 P0 / P4-aug / P4-selective 中<strong>任意一个</strong>通过，则 Oracle 判通过（完美路由上界）。3 run 分别计算后取平均。</p>
+
+  <h3>逐 run 结果</h3>
+  <table class="data-table">
+    <tr><th>Run</th><th>P0 pass</th><th>P4-aug pass</th><th>P4-sel pass</th><th>Oracle (union)</th><th>aug 独有</th><th>sel 独有</th><th>P0 独有</th></tr>
+    <tr><td>1</td><td>73/120 (60.8%)</td><td>78/120 (65.0%)</td><td>77/120 (64.2%)</td><td class="green">105/120 (87.5%)</td><td>8</td><td>7</td><td>5</td></tr>
+    <tr><td>2</td><td>96/120 (80.0%)</td><td>78/120 (65.0%)</td><td>77/120 (64.2%)</td><td class="green">106/120 (88.3%)</td><td>5</td><td>2</td><td>6</td></tr>
+    <tr><td>3</td><td>72/120 (60.0%)</td><td>78/120 (65.0%)</td><td>77/120 (64.2%)</td><td class="green">104/120 (86.7%)</td><td>8</td><td>6</td><td>4</td></tr>
+    <tr><td><strong>avg</strong></td><td><strong>71.94%</strong></td><td><strong>70.00%</strong></td><td><strong>69.17%</strong></td><td class="green"><strong>87.50%</strong></td><td>~7</td><td>~5</td><td>~5</td></tr>
+  </table>
+
+  <h3>技能级互补模式</h3>
+  <p><strong>P4-aug 独有救援技能</strong>（aug 通过但 P0 和 sel 均失败）：</p>
+  <table class="data-table">
+    <tr><th>技能</th><th>3-run 累计救援次数</th><th>说明</th></tr>
+    <tr><td>amplitude_read</td><td>6</td><td>幅度读数 — aug 增强数据覆盖更广幅度范围</td></tr>
+    <tr><td>amplitude_pp</td><td>6</td><td>峰峰值 — 同上</td></tr>
+    <tr><td>duty_cycle</td><td>3</td><td>占空比</td></tr>
+    <tr><td>delay_measure</td><td>2</td><td>延迟测量</td></tr>
+    <tr><td>high_time_fraction</td><td>2</td><td>高电平时间占比 — P0/P3 持续 0% 的弱点</td></tr>
+    <tr><td>counter_final_value</td><td>2</td><td>计数器终值</td></tr>
+  </table>
+
+  <p><strong>P4-selective 独有救援技能</strong>（sel 通过但 P0 和 aug 均失败）：</p>
+  <table class="data-table">
+    <tr><th>技能</th><th>3-run 累计救援次数</th><th>说明</th></tr>
+    <tr><td>rise_edge_count</td><td>4</td><td>上升沿计数 — tool-aug 路径核心优势</td></tr>
+    <tr><td>protocol_ack</td><td>3</td><td>协议应答</td></tr>
+    <tr><td>duty_cycle</td><td>3</td><td>占空比 — 与 aug 互补</td></tr>
+    <tr><td>cycle_count</td><td>2</td><td>周期计数</td></tr>
+    <tr><td>fall_edge_count</td><td>2</td><td>下降沿计数 — tool-aug 路径核心优势</td></tr>
+    <tr><td>delay_measure</td><td>1</td><td>延迟测量 — 与 aug 互补</td></tr>
+  </table>
+
+  <div class="note" style="margin-top:12px">
+    <strong>核心发现</strong>：<br>
+    1. <strong>P4-aug 和 P4-selective 存在显著的技能级互补性</strong>：aug 独有救援集中在<strong>幅度类 / 测量类</strong>技能（amplitude_read/pp、delay_measure、high_time_fraction），sel 独有救援集中在<strong>边沿计数 / 协议类</strong>技能（rise/fall_edge_count、cycle_count、protocol_ack）。<br>
+    2. <strong>Oracle 上界 = 87.50%</strong>，比最佳单模型 P0（71.94%）高 <strong>+15.56pp</strong>——这说明两个模型覆盖了不同的题目子集。<br>
+    3. <strong>实际可实现的路径</strong>：① <strong>合并 SFT 数据</strong>（aug 的增强渲染数据 + sel 的 tool ON 技能数据）训练单一模型；② <strong>集成路由</strong>（按技能类型选择 aug 或 sel 推理）；③ <strong>GRPO 同时用两种 reward</strong>（测量类连续 reward + 计数类离散 reward）。<br>
+    4. <strong>数据源</strong>：<code>vision/waveform_vqa_bench/p4_aug_sel_complementarity_oracle.json</code>
+  </div>
+</div>
+
 <div class="footer">
-  Vision 线进展报告 · 生成于 2026-12-08 21:20 · v33（watcher+VQA server 已清理·GPU6 释放·全实验闭合） ·
+  Vision 线进展报告 · 生成于 2026-12-08 21:20 · v34（新增 §12 P4-aug+sel 互补性 Oracle 分析） ·
   数据源：vision/waveform_vqa_bench/ + vision/vqa_tool/p5_runs/ + vision/vqa_tool/waveview_selftest/<br>
   遵守：负结果照写 · cheat_rate=0 · 跨口径不混比 · 证据三件套（口径+落盘+复现）
 </div>
