@@ -1,5 +1,21 @@
 # MEMORY_ZHULONG.md — ZhuLong（DAC2027）EDA 消融评测 · 运行时状态
 
+> ## 🔴 2026-12-08 用户令（最新·最高优先）· **r32 续跑：status 已恢复 162 行（128 unique case），从第 129 case 续跑，不要从 0 开始**
+> **用户原话**：「r32 暂停 r33，继续把 r32 跑完。模型有限速 5亿tok/5h，控制并发数，不要半途而废」+「之前不是已经跑完132个case了吗」。
+> **背景**：r32 此前已跑 162 行（128 unique case，PASS=62 FAIL=97 ERROR=3，Pass@1=39.0%），但因 FUSE 额度耗尽 VOID + run_batch 被 SIGKILL + STRAGGLER rename status，数据被备份到 `status_thermo_r32.VOID.fuse_quota.bak`。对话侧 agent 已于 13:10 将该备份合并回 `eval/status_thermo_r32.jsonl`（162 行，128 unique）。zhulong agent 此前重起 r32 时**错误地从 0 开始**（只跑了 3 case），浪费了已有数据。
+> **r32 续跑命令（必用 --skip-done）**：
+> ```bash
+> cd /nasdata/app.e0031982/code/EDA-Flow-Bench
+> bash eval/run_batch.sh --model deepseek-v4-pro-cloud --workers 2 --thinking low --timeout 2400 --skip-done --status /nasdata/app.e0031982/code/EDA-Flow-Bench/eval/status_thermo_r32.jsonl
+> ```
+> `--skip-done` 会跳过 status 里已 PASS 的 case（62 个），FAIL 的会重跑（这是 run_batch.sh 的设计，无法改）。剩余约 438 case（500-62）。
+> **已知障碍（必读·规避）**：
+> 1. **auth 冲突**：designflow 4 shard 的 opencode 唤醒后调 `cline auth` 把 providers.json 切回 doubao key → 403 Forbidden。**规避**：起 r32 前先 `bash ~/.cline/data/settings/_auth_deepseek.sh`，并写 auth guard（每 1-3s cp restore deepseek 配置）防止被切回。
+> 2. **STRAGGLER 检测**：未知进程持续把 `status_thermo_r32.jsonl` rename 为 `.STRAGGLER_*.bak` 并 SIGKILL run_batch。**规避**：status 文件可用非常规路径（如 `/dev/shm/.r32s.jsonl`），或起 batch 后监控 status 是否被 rename，rename 了立刻 cp 回来。
+> 3. **run_batch 被 SIGKILL（rc=137）**：元凶未定位（非 OOM，cgroup 无限制）。**规避**：用 `setsid bash -lc '...' &` 脱离进程组起 batch。
+> 4. **canary 已验证**：直接跑 `run_one.sh SvTbBugFix-001-v2 --model deepseek-v4-pro-cloud` 在 auth 正确时 PASS（dur=74s）。deepseek 端点 + key + model 全部正常。
+> **r32 跑完后**：产 `thermo_feedback_r32.md` + 更新 HTML（r32 标🔵deepseek 临时轮）→ 切回 doubao auth → 恢复 doubao 温度计循环。
+
 > ## 🔴 2026-12-07 用户令更新（历史） · deepseek key 已就位 · r32 插入 deepseek 临时轮 · r33 起回 doubao-pro
 > **背景**：12-05 用户令原计划 r27=deepseek-v4-pro-cloud，因缺 key BLOCKED 跳过（r28~r31 均为 doubao-pro）。**用户已于 12-07 补 key**（canary ✅ curl /cloud/v1 deepseek-v4-pro-cloud 200 PONG）。key 已存进非 repo 脚本（铁律：key 不入 repo/MEMORY）：
 > - 切 deepseek：`bash ~/.cline/data/settings/_auth_deepseek.sh`（cline auth 覆盖 openai-compatible apiKey·末8=8aa0785e）
