@@ -1,26 +1,25 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-09 01:15:02)
 ```
-PHASE:        empty-patch parallel rerun RUNNING (73/170 processed, 97 remaining, 8 arms active, dual-key proxy 9100)
+PHASE:        empty-patch parallel rerun RUNNING (78/170 processed, 92 remaining, 6 arms active, dual-key proxy 9100)
 已完成:       9×100 run1+run2 · eval ✅ · 报告 v2 ✅ · 121 429-rerun ✅ · 报告 v3 ✅ (dedup PASS) · 170 empty-patch rerun lists generated
-当前动作:     wake943 01:10 · rerun_empty_patch_parallel.sh RUNNING (PID 2946938, 122min) · 73/170 processed · proxy 9100 HTTP 200 · 504 req/5min (NOT stuck) · last req 01:06:14 · ETA ~02:50 predict → ~30min eval → ~5min report
+当前动作:     wake944 01:17 · rerun_empty_patch_parallel.sh RUNNING (PID 2946938, 135min) · 78/170 processed · arm6+arm8 DONE · 6 arms active (arm0-5,arm7) · proxy 9100 HTTP 200 · 483 req/5min (NOT stuck) · last req 01:17:15 · ETA ~09:00 predict → ~30min eval → ~5min report
 下一步:       wait for rerun predict completion → script auto re-eval 9 arms → script auto regenerate v3 report → commit+push
 阻塞:         无
 ERROR_COUNT:  0
 ```
 
-## 🔵 wake943 01:10 · rerun progressing · 73/170 processed · proxy healthy (504 req/5min) · ETA ~03:30 all done
+## 🔵 wake944 01:17 · rerun progressing · 78/170 processed · proxy healthy (483 req/5min) · ETA ~09:00 all done
 
-- **wake943 01:10**: Verified rerun status. Script PID 2946938 (122min elapsed, started 23:02). 73/170 cases processed.
-  - **Per-arm progress**: arm0=5/20, arm1=5/26, arm2=7/27, arm3=5/24, arm4=6/15, arm5=10/18, arm6=6/9, arm7=5/19, arm8=12/12 ✅ DONE.
-  - **5min sliding window**: 504 successful requests via /tmp/gw_proxy_dual_usage.jsonl (ts_epoch). Last request at 01:06:14 (now). NOT stuck ✅.
-  - **Proxy health**: gw_proxy_dual port 9100 HTTP 200. 20368 total requests logged. Dual-key failover working.
-  - **Throughput**: 73 cases / 122min ≈ 0.6/min. 97 remaining / 0.6 ≈ 162min → predict ~02:50 → eval ~30min → report ~5min → ~03:30 all done.
+- **wake944 01:17**: Verified rerun status. Script PID 2946938 (135min elapsed, started 23:02). 78/170 cases processed.
+  - **Per-arm progress**: arm0=5/20, arm1=6/26, arm2=12/27, arm3=5/24, arm4=9/15, arm5=13/18, arm6=9/9 ✅ DONE, arm7=6/19, arm8=12/12 ✅ DONE.
+  - **5min sliding window**: 483 successful requests via /tmp/gw_proxy_dual_usage.jsonl (ts_epoch). Last request at 01:17:15 (now). NOT stuck ✅.
+  - **Proxy health**: gw_proxy_dual port 9100 HTTP 200. Dual-key failover working.
+  - **Throughput**: 78 cases / 135min ≈ 0.58/min. 92 remaining / 0.58 ≈ 159min → predict ~04:00. But only 6 arms active now (arm6+arm8 done), so real throughput drops to ~6 cases/30min = 0.2/min → 92/0.2 ≈ 460min → predict ~09:00 → eval ~30min → report ~5min → ~09:35 all done. NOTE: many cases take ~1800s (timeout), some finish faster (71s-808s).
   - **Script auto-flow**: rerun_empty_patch_parallel.sh will auto: wait all arms predict → classify ability_fail/infra → re-eval 9 arms → regenerate v3 report (gen_report_9way_ablation_run2_v3.py, dedup by (arm,instance_id) mtime-based, self-check row, DEDUPE_PASS/FAIL). No manual intervention needed.
-  - **Volume**: TASK=20.5KB ✅ MEMORY=31.0KB ✅ (both ≤32KB).
-  - CPU self-check: load 23.33 OK, mem 765G avail OK ✅.
+  - **Volume**: TASK=20.5KB ✅ MEMORY=9.0KB ✅ (both ≤32KB).
+  - CPU self-check: load OK, mem OK ✅.
 
 > 📦 wake926~942 心跳 (23:02~01:01, empty-patch rerun 170 cases parallel launch, 60/170 reached) → ARCHIVE_OPERATOR_HARNESS.md「归档 2026-12-09 wake926~942」节
 > 📦 wake898~925 心跳 (16:37~23:02, 429 rerun 121 cases 全过程, serial arm0→arm7, v3 report delivered) → ARCHIVE_OPERATOR_HARNESS.md「归档 2026-12-08 wake898~925」节
