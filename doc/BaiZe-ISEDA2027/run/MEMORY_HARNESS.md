@@ -5,29 +5,29 @@ WAITING: 0
 ```
 PHASE:        9×200 run3 (ablation_set_200.txt) · both keys dead · waiting for personal key recovery ~09:47
 已完成:       9×100 run1+run2 (含 token 采集) · 报告已出 · 9×200 run3 进行中 (974/1800)
-当前动作:     wake843 08:23 · personal key 429(recovery ~09:47, 1h24m) · project key 401(dead) · watcher PID 3280250 alive (52min) · 5min窗口全0 · no arms · health OK
+当前动作:     wake844 08:28 · personal key 429(recovery ~09:47, 1h19m) · project key 401(dead) · watcher PID 3280250 alive (57min) · 5min窗口全0 · no arms · health OK · progress verified 974/1800
 下一步:       watcher auto-resumes when personal key OK (~09:47) → picks arm2(30 pending) · 09:30 day mode · need new project key for night parallel
 阻塞:         personal key 429 exhausted until ~09:47 · project key 401 Unauthorized(expired/revoked) · no API access until personal key recovers
 ERROR_COUNT:  0
 ```
 
-## 🚀 9×200 run3 · wake843 08:23 · both keys dead · 5min滑动窗口全0 · watcher running
+## 🚀 9×200 run3 · wake844 08:28 · both keys dead · 5min滑动窗口全0 · watcher running
 
-- **时间**: 2026-12-08 08:23 CST（night mode 18:30~09:30，剩余 ~1.1h）
+- **时间**: 2026-12-08 08:28 CST（night mode 18:30~09:30，剩余 ~1.0h）
 - **personal key (port 9106)**: **429 — token budget exhausted**
-  - Gateway direct check (08:23): "请等待1小时23分钟50秒后重试" → recovery ~09:47
-  - gw_proxy PID 2773387 still listening on 9106, returning 429 (auto-recovers when quota resets, no restart needed)
+  - Gateway direct check (08:28): "请等待1小时18分钟38秒后重试" → recovery ~09:47
+  - gw_proxy on 9106 still listening, returning 429 (auto-recovers when quota resets, no restart needed)
 - **project key (port 9090)**: **401 Unauthorized** (dead since 12-07, key `02_…` expired/revoked)
   - **需用户/运维提供新 project key** 恢复 night mode 并行
-- **5min滑动窗口** (08:23): ALL 9 arms = 0 successful requests (no arms running, expected — both keys dead)
-  - Last successful request: arm6 at 07:21:56 (62min ago)
-- **watcher_run3** (PID 3280250, etime 52min): running ✅
+- **5min滑动窗口** (08:28): ALL 9 arms = 0 successful requests (no arms running, expected — both keys dead)
+  - Last successful request: arm6 at 07:21:56 (67min ago)
+- **watcher_run3** (PID 3280250, etime 57min): running ✅
   - Checks personal key every 30s → 429 → skips and waits
   - Checks project key every 5min → 401 → skips
   - Will auto-resume when personal key recovers (~09:47) → picks arm2 (30 pending = fewest)
   - At 09:30 → day mode (kill project arms if any, personal 1 arm only)
   - Log: `/tmp/auto_arm_watcher_run3.log`
-- **进度**（08:23, 实测 ablation_set_200 × 9 arms）:
+- **进度**（08:28, 实测 ablation_set_200 × 9 arms）:
   - arm0: 100/200 (100 pending) · arm1: 100/200 (100 pending)
   - arm2: 170/200 (30 pending) ← 最少，恢复后优先跑
   - arm3: 100/200 (100 pending) · arm4: 101/200 (99 pending)
@@ -46,6 +46,7 @@ ERROR_COUNT:  0
 
 > 📦 wake808~835 心跳 (05:02~07:33, project key 429→401→403 演变, arm2 139→170, usage_log stopped, pgrep bug fix) → daily-memories-harness/2026-12-08.md
 > 📦 wake836~842 心跳 (07:46~08:20, both keys dead, personal 429 recovery ~09:47, project 401, watcher running, 974/1800, health OK) → daily-memories-harness/2026-12-08.md
+> 📦 wake843~844 心跳 (08:23~08:28, both keys dead, personal 429 recovery ~09:47, project 401, watcher PID 3280250 alive, 974/1800, health OK, progress verified) → daily-memories-harness/2026-12-08.md
 
 ### 每轮唤醒必检
 
