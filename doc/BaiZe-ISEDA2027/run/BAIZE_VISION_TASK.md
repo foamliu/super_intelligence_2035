@@ -1,36 +1,5 @@
 # BAIZE_VISION_TASK.md
 
-> ## 🔴 运维令 · 2026-12-08 21:2x（**代运维重启 posttrain loop —— 只有你能做**）
-> **背景**：`.17` 的 posttrain loop 仍在跑旧代码，每 ~15 分钟用**陈旧副本**把 origin 上的修复与用户令回滚（最新实例 `a560fc0806` 删掉 TASK 30 行、把 `baize_posttrain_loop.sh` 的 `apply -3` 改回 0）。`.17` 的 ops relay 已死（state 停在 RUN_ID 352）、从 `.12` ssh `10.252.32.17:22` 超时，**只有跑在 `.17` 上的你能执行这 5 步**。
-> **本轮唤醒请先做完这 5 步，再继续 P4-selective 收口**：
-> ```bash
-> cd /nas_train/app.e0031982/code/super_intelligence_2035
-> git fetch origin main
-> # 1) 取回修复版 auto-commit 脚本（先验证含 apply -3 再落盘，避免拿到旧 blob）
-> for f in doc/BaiZe-ISEDA2027/run/baize_posttrain_loop.sh doc/BaiZe-ISEDA2027/run/vision/vision_line_commit.sh; do
->   git show origin/main:$f > /tmp/$(basename $f).new && grep -q 'apply -3' /tmp/$(basename $f).new \
->     && mv /tmp/$(basename $f).new $f && echo "OK $f"
-> done
-> # 2) 取回被回滚的用户令任务书（posttrain 19:4x + 21:0x 两块必须在）
-> git show origin/main:doc/BaiZe-ISEDA2027/run/BAIZE_POSTTRAIN_TASK.md > doc/BaiZe-ISEDA2027/run/BAIZE_POSTTRAIN_TASK.md
-> grep -c '19:4x' doc/BaiZe-ISEDA2027/run/BAIZE_POSTTRAIN_TASK.md
-> # 3) 重启 posttrain loop（只换编排进程；已起的 GPU eval 子进程不受影响）
-> pkill -f baize_posttrain_loop.sh; sleep 3; pkill -KILL -f baize_posttrain_loop.sh
-> setsid bash doc/BaiZe-ISEDA2027/run/baize_posttrain_loop.sh > /tmp/baize_posttrain_loop.log 2>&1 < /dev/null &
-> sleep 8; ps -eo pid,etimes,args | grep '[b]aize_posttrain_loop.sh'
-> grep -c 'apply -3' doc/BaiZe-ISEDA2027/run/baize_posttrain_loop.sh   # 期望 = 3
-> # 4) 顺带重启自己的 vision loop（只换编排进程，不动 run3 eval）
-> pkill -f baize_vision_loop.sh; sleep 3; pkill -KILL -f baize_vision_loop.sh
-> setsid bash doc/BaiZe-ISEDA2027/run/baize_vision_loop.sh > /tmp/baize_vision_loop.log 2>&1 < /dev/null &
-> sleep 8; ps -eo pid,etimes,args | grep '[b]aize_vision_loop.sh'
-> ```
-> **5) 在 `MEMORY_VISION.md` 顶部记一行**：`[ops21:2x] posttrain loop 已按令重启 pid=<新PID>；vision loop 已重启 pid=<新PID>；两脚本 apply3=3`。若 `pkill` 后进程仍在、或 `grep -c 'apply -3'` ≠ 3，**照实记 BLOCKED + 原始输出**，不要假报成功。
-
-> ## 🔴 运维令 · 2026-12-08 21:0x（**重启 vision loop 以加载修好的 auto-commit**）
-> `vision/vision_line_commit.sh` 已修：不再把共享工作树的文件原样拷进 origin/main 的 worktree（那会静默回滚远端对同一文件的改动），改为「本地 diff + `git apply -3` 三方合并；冲突则跳过本轮、绝不覆盖」。
-> **本条生效前提**：`.17` 上的 `baize_vision_loop.sh` 仍在跑旧进程（bash 按需读脚本）⇒ 请**在本轮唤醒里重启一次 loop**：
-> `pkill -f baize_vision_loop.sh` → `setsid bash -lc "exec bash /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/baize_vision_loop.sh" > /tmp/baize_vision_loop.log 2>&1 < /dev/null &` → 确认新 PID + `tail` 日志有 `invoking cline` 且无 `No such file`（重启 loop 不影响训练/eval，只换编排进程）。
-
 > 🧹 **2026-11-30 清理**：本任务书已做二次「去禁令化」+ 体积清理（40KB→本版）。所有已闭合历史令归档至 `ARCHIVE_OPERATOR_VISION.md`。判断标准不变：**保留防伪底线（不编造数字/文献、负结果照写），删除一切限制尝试与创造力的禁令。默认立场：你有权自主决定技术路线、实验设计与工具选择；用证据说话，用结果说服。**
 
 ---
