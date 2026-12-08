@@ -4,21 +4,22 @@ WAITING: 0
 
 ```
 PHASE:        429 污染修复 · rerun 121 cases (project key gw_proxy:9100)
-已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 ✅ · 9×200 run3 killed/paused · 121 429-suspect identified · rerun running (wake853)
-当前动作:     wake853 10:16 · killed duplicate rerun script (PID 2244457) · surviving rerun PID 1760079 arm0 case 1/17 (astropy-7671) · API calls flowing 184/5min no 429 · gw_proxy:9100 PID 1559437 project key ✅
+已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 ✅ · 9×200 run3 killed/paused · 121 429-suspect identified · rerun running (wake854)
+当前动作:     wake854 10:21 · rerun PID 1760079 arm0 case 1/17 (astropy-7671, 16min in, timeout 30min) · API calls 102/5min 0 errors · gw_proxy:9100 PID 1559437 project key ✅
 下一步:       等 rerun 121 cases 完成 → re-eval 9 arms → regenerate report (run2 v2) → resume 9×200 run3
 阻塞:         无 (project key 可用，rerun in background)
 ERROR_COUNT:  0
 ```
 
-## 🔴 429 污染修复 · wake853 10:16 · duplicate killed, rerun healthy
+## 🔴 429 污染修复 · wake854 10:21 · rerun healthy, arm0 case 1/17 in progress
 
 - **wake851 10:04**: launched rerun script, died when opencode session killed
-- **wake852 10:11**: relaunched rerun (PID 1760079) — but a DUPLICATE also spawned (PID 2244457 etime 275s)
-- **wake853 10:16**: killed duplicate PID 2244457 + children; surviving rerun PID 1760079 confirmed healthy
-  - gw_proxy:9100 (PID 1559437) using project key `02_088EE9051…` upstream `http://agi-gateway.cxmt.com/v1` ✅
-  - API calls: 184 in last 5min, last call 10:16:16 (1s ago), no 429 ✅
-  - arm0 predicting astropy-7671 (case 1/17), prediction not yet written (still working)
+- **wake852 10:11**: relaunched rerun (PID 1760079)
+- **wake853 10:16**: killed duplicate PID 2244457; confirmed rerun healthy (184 calls/5min)
+- **wake854 10:21**: rerun still healthy, arm0 on case 1/17 (astropy-7671, 16min elapsed, timeout=1800s)
+  - gw_proxy:9100 (PID 1559437) project key `02_088EE9051…` upstream `http://agi-gateway.cxmt.com/v1` ✅
+  - API calls: 102 in last 5min, last call 1s ago, 0 errors, 1.08M tok/5min ✅
+  - System: load 23.77 · mem 1143G/2015G (811G avail) · no runaway processes
   - rerun script auto-proceeds: 9 arms predict (serial) → 9 arms eval → report regen
 - **rerun script**: `swebench_verified_full/rerun_429_polluted.sh` (PID 1760079)
 - **gw_proxy**: PID 1559437 on port 9100 (project key, GW_UPSTREAM=http://agi-gateway.cxmt.com/v1)
