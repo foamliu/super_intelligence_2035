@@ -1,17 +1,29 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-09 07:44:21)
+> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-09 07:54:26)
 ```
-PHASE:        9×200 run3 RUNNING · 117 pending (arm4=33 arm6=61 arm7=23) · 1683/1800 done (93.5%)
+PHASE:        9×200 run3 RUNNING · 107 pending (arm4=26 arm6=60 arm7=21) · 1693/1800 done (94.1%) · REDUCED to 1 arm
 已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS at run/reports/ · user order 21:2x COMPLETE
-当前动作:     wake986 07:41 · 3 arms CPU-active (arm4 bun 51.8% 10s, arm6 bun 12.0% 71s, arm7 bun 5.3% 684s) · proxy :9100 HTTP 200 dual-key PID 3566007 ~18h · 5min=164 calls 8.0M tok NOT stalled · key1(project) 375.5M/500M=75.1% ⚠️approaching 80% · key2(personal) 65.7M/100M=65.7%
-下一步:       monitor 3 arms + watch key1 budget (stop project arms if >80%) · 09:30 day-shift transition in ~1h49m → kill project-key arms keep 1 on personal key · ETA 117/~26/h≈4.5h · post-run3: eval all 9 arms + rerun empty patches + final report
-阻塞:         无 (false BLOCKED note about :9090 cleared — :9090 was old per-arm proxy, :9100 is active and healthy)
+当前动作:     wake987 07:52 · killed arm4+arm7 (key1 project 429 since 07:32, key2 personal at 80.1%=threshold) · only arm6 running (PID 2238659, bun 2886127 315s 6.0% CPU, django__django-13121) · proxy :9100 HTTP 200 dual-key PID 3566007 ~18h · 5min=132 calls NOT stalled · key1 429'd (last success 07:32) · key2 80.1M/100M=80.1% ⚠️
+下一步:       monitor arm6 on personal key · 09:30 day-shift already in effect (1 arm personal key only) · if key2 429 stalls arm6 → wait for 5h window roll · resume arm4+arm7 at next night window (18:30) · post-run3: eval all 9 arms + rerun empty patches + final report
+阻塞:         key1(project) 429'd since 07:32 (coworkers) · key2(personal) at 80.1% threshold · 2 arms killed to conserve budget
 ERROR_COUNT:  0
 ```
 
-## ✅ wake986 07:41 · run3 93.5% (1683/1800) · 3 arms CPU-active · proxy :9100 HTTP 200 · 5min=164 calls · key1=75.1% ⚠️
+## ✅ wake987 07:52 · run3 94.1% (1693/1800) · REDUCED to 1 arm (arm6) · key1 429'd · key2 at 80.1% ⚠️
+
+- **Action taken**: killed arm4 (PID 2225828) + arm7 (PID 230400) to conserve personal key budget. Only arm6 running.
+- **Reason**: key1 (project) 429'd since 07:32 (coworkers using it). key2 (personal) at 80.1M/100M=80.1% — at stop threshold. Per task rule "项目级 key 白天如果 429，立即停项目级臂、只跑个人 key 1 臂".
+- **Progress**: 1693/1800 (94.1%), 107 pending: arm4=26(KILLED) arm6=60(RUNNING) arm7=21(KILLED)
+- **arm6 active**: PID 2238659, bun child 2886127 (etimes=315s, 6.0% CPU), working on django__django-13121. compaction=agentic thinking=low.
+- **Empty patches (run3)**: arm0=128/201 arm1=130/201 arm2=65/201 arm3=125/201 arm4=77/174 arm5=110/201 arm6=24/140 arm7=83/179 arm8=109/201. High rates across all arms — will need rerun after predict completes.
+- **Proxy**: :9100 HTTP 200 (0.45s), PID 3566007 dual-key ~18h uptime. 5min=132 calls, 1.95M tok — NOT stalled but rate dropping (was 164 last wake).
+- **Key status**: key1 last success 07:32:40 (429 since). key2 80.1M/100M=80.1% ⚠️ at threshold, still partially working with intermittent 429s. key2 10min burn=22.6M (3 arms), now reduced to 1 arm (~7.5M/10min).
+- **09:30 transition**: Already in effect — only 1 arm on personal key. No change needed at 09:30.
+- **ETA**: 107 pending. 1 arm at ~4 cases/h → ~27h if only day-shift. Next night window (18:30) can resume arm4+arm7 with project key (if recovered) for 7-arm parallel.
+- **21:2x user order**: COMPLETE — v3 report at `reports/report_harness_9way_ablation_run2_v3_zh.html`, DEDUPE_PASS (900/900, dup_dropped=0)
+- **CPU/MEM**: arm6 bun 6.0% / 0.2GB. Load normal.
 
 - **Progress**: 1683/1800 (93.5%), 117 pending: arm4=33 arm6=61 arm7=23 (arm0/1/2/3/5/8 done 201 each)
 - **3 arms CPU-active**: arm4(bun 2530847, 10s, django, 51.8% CPU, latest patch 14s ago), arm6(bun 2456125, 71s, django, 12.0% CPU, latest 50s ago), arm7(bun 1720383, 684s=11.4min, django-13933, 5.3% CPU, latest 677s ago — long case, still <1800s timeout). NOT stalled.
@@ -53,24 +65,7 @@ ERROR_COUNT:  0
 - **CPU/MEM**: max bun 24.6% / 0.24GB. Load 26.2, mem 1199/2015GB. All within limits.
 - **Research daily 2026-12-09**: harness suggestions: ① ARG (2612.11646) — add GRPO vs ARG comparison arm for grounded EDA tasks; ② pre-register criteria for comprehensive task eval + report paired intervals; ③ D→PODEM→FAN search pruning behavior comparison. Noted for future harness ablation design, not actionable during run3 monitoring.
 
-## ✅ wake980 07:04 · run3 91.9% (1655/1800) · 4 arms CPU-active on long Django cases · both keys HTTP 200 · 5min window=0 (CPU-active, not stalled)
-
-- **Progress**: 1646/1800 (91.4%), 154 pending: arm4=45 arm5=9 arm6=69 arm7=31 (arm0/1/2/3/8 done 200 each)
-- **4 arms CPU-active, all with bun children verified**: arm4(bun 3068500, 484s, django-13449, 7.6% CPU), arm5(bun 2788336, 718s, django-14351, 3.7% CPU), arm6(bun 3410519, 199s, django-12965, 7.6% CPU), arm7(bun 1978393, 1406s, django-13809, 7.4% CPU). All <1800s timeout.
-- **5min sliding window**: 1 patch (arm6 06:56, 4min ago). arm4 last 06:51(9min), arm5 last 06:47(13min), arm7 last 06:36(24min) — all CPU-active on long Django cases, NOT stalled.
-- **Key/proxy**: proxy :9100 HTTP 200 (canary 89 tok, 0.002s). :9090 NOT in use — previous BLOCKED line was false alarm, cleared. Proxy PID 3566007, ~18h uptime, dual-key.
-- **Watcher NOT running**: auto_arm_watcher_run3.sh died at 03:31. Not critical: all 4 pending arms already running. Will handle 09:30 day-mode transition manually next wake.
-- **ETA**: 154 pending / ~32/h (4-arm est) ≈ 4.8h → ~12:00. Night window ends 09:30 (~2.5h) → ~80 cases done → ~74 spill to day shift (1 arm ~5.5/h → ~13.5h → done ~23:00).
-- **21:2x user order**: COMPLETE — v3 report at `reports/report_harness_9way_ablation_run2_v3_zh.html`, DEDUPE_PASS (900/900, dup_dropped=0)
-- **Night window**: 18:30-09:30, ~2.5h remaining.
-- **CPU/MEM**: max bun 7.6% / 0.23GB. Load normal. All within limits.
-- **Research daily 2026-12-09**: no harness-specific actionable suggestion.
-
-## ✅ wake978 06:51 · run3 91.9% (1654/1800) · 4 arms CPU-active on Django cases · both keys HTTP 200 · 5min window=2 patches
-
-- **Progress**: 1654/1800 (91.9%), 151 pending: arm4=44 arm5=8 arm6=69 arm7=30 (arm0/1/2/3/8 done 201/200 each)
-- **4 arms CPU-active, all verified with bun child processes**: arm4(bun 3068500, 151s, django-13449, 7.6% CPU), arm5(bun 2788336, 385s, django-14351, 6.1% CPU), arm6(bun 3207069, 36s, django-12858, 21.9% CPU), arm7(bun 1978393, 1073s=18min, django-13809, 8.5% CPU). All <1800s timeout, computing locally on Django cases.
-- **5min sliding window**: 2 patches (arm4 3min ago, arm6 1min ago). arm5 last 6min, arm7 last 18min — both CPU-active on long Django cases, NOT stalled.
+> 📦 wake980/wake978 (07:04/06:51) — run3 91.9%, 4 arms on Django, both keys HTTP 200. Archived for brevity.
 - **Key status**: key1(project)=HTTP 200 (0.17s); key2(personal)=HTTP 200 (0.56s). Proxy :9100 alive (PID 3566007, dual-key, ~18h uptime).
 - **Watcher NOT running**: auto_arm_watcher_run3.sh died at 03:31. Not critical: all 4 pending arms already running. Will handle 09:30 day-mode transition manually next wake.
 - **ETA**: 151 pending / ~24/h (4-arm est) ≈ 6.3h → ~13:10. Night window ends 09:30 → ~30 cases spill to day shift (1 arm ~5.5/h → ~5.5h → done ~14:30).
