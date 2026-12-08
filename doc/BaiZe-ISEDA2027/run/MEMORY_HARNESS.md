@@ -3,13 +3,26 @@
 WAITING: 0
 
 ```
-PHASE:        429 污染修复 · 双 key 轮换 rerun · scripts committed to baize-llm git ✅ · arm0 17/17 done · arm1 3/14 (predict running PID 3298599) · arms2-8 pending · 101/121 remaining
-已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 ✅ · 9×200 run3 killed/paused · 121 429-suspect identified · rerun lists ✅ · arm0 17/17 done · arm1 3/14 done · all scripts committed to baize-llm git (8a3fb7f) + pushed ✅
-当前动作:     wake888 15:18 · committed all rerun scripts to baize-llm repo (8a3fb7f) per user order 2026-12-08 · rerun script had died again (7th time) → restarted via nohup+setsid (PID 3298500, ppid=1) · arm1 predict active PID 3298599 (11 pending serial) · dual-key proxy PID 3566007 port 9100 HTTP 200 ✅ (2938 calls, 0 429s) · CPU/mem: load 24/224, 796G avail, no harness CPU >8000% ✅
-下一步:       arm1 completes → arms2-8 serial → eval 9 arms → regen report (run2 v2) → resume 9×200 run3
+PHASE:        429 污染修复 · 双 key 轮换 rerun · duplicates killed + single clean instance restarted · arm0 17/17 ✅ · arm1 6/14 (django-11333 in progress PID 3948395) · arms2-8 pending · 98/121 remaining
+已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 ✅ · 9×200 run3 killed/paused · 121 429-suspect identified · rerun lists ✅ · arm0 17/17 ✅ · arm1 6/14 done · all scripts committed to baize-llm git (8a3fb7f) + pushed ✅
+当前动作:     wake889 15:28 · killed 4 duplicate rerun instances (3× rerun_429_dualkey.sh + 1× rerun_429_arms2_8.sh) that were all racing on arm1 wasting tokens · restarted single clean instance PID 3946874 (setsid, ppid=1) · script correctly skipped 6 done arm1 cases, running case 7/14 django-11333 · dual-key proxy PID 3566007 port 9100 HTTP 200 ✅ (59 calls in last 5min, 0 429s, all key1) · token budget: key1=51.1M/500M (10.2%), key2=0M/100M (0%) · CPU/mem: load 27/224, 797G avail, max harness CPU=0.1% ✅
+下一步:       arm1 8 remaining → arms2-8 serial (93 cases) → eval 9 arms → regen report (run2 v2) → resume 9×200 run3
 阻塞:         无
 ERROR_COUNT:  0
 ```
+
+## 🔴 429 污染修复 · wake889 15:28 · killed 4 duplicate rerun instances, restarted single clean instance
+
+- **wake889 15:28**: Found 4 duplicate rerun script instances all racing on arm1 (3× `rerun_429_dualkey.sh` PIDs 1226083/2623862/3298500 + 1× `rerun_429_arms2_8.sh` PID 1980416), each spawning separate predict processes for the same arm1 cases → wasting tokens on duplicate work. Two processes were running the SAME case (astropy-8872) simultaneously.
+  - Killed ALL 4 instances + their orphaned children (run_verified_full.py + run_single.py PIDs).
+  - Verified actual progress: arm0=17/17 ✅, arm1=6/14 done (astropy-7336/7671/8707/8872 + django-11292/11299 all have non-empty patches + usage data).
+  - Restarted single clean instance: `setsid bash -c 'exec bash rerun_429_dualkey.sh'` → PID 3946874 (ppid=1, fully detached).
+  - Script correctly skipped 6 done arm1 cases (SKIP messages in log), now running case 7/14 (django-11333, PID 3948395, started 147s ago).
+  - Dual-key proxy PID 3566007 still healthy: 59 API calls in last 5min, 0 429s, all on key1 (project key).
+  - Token budget: key1=51.1M/500M (10.2%), key2=0M/100M (unused — no 429s needed fallback).
+  - ETA: 98 remaining × ~3-5min/case serial ≈ 5-8h → completes tonight.
+  - CPU/mem: load 27/224, 797G avail, max harness CPU=0.1% (≤8000% ✅).
+  - Root cause of duplicates: previous wakes (wake883-888) each restarted the script without checking if a previous instance was still alive. The `trap '' TERM INT HUP` in the script prevented session-termination kills, so old instances survived while new ones were launched.
 
 ## 🔴 429 污染修复 · wake888 15:18 · scripts committed to baize-llm git + rerun restarted (7th time)
 
