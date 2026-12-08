@@ -2,24 +2,24 @@
 
 WAITING: 0
 ```
-PHASE:        9×200 run3 RUNNING · 206 pending across 6 arms
+PHASE:        9×200 run3 RUNNING · 198 pending across 5 arms
 已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS · user order 21:2x COMPLETE
-当前动作:     wake958 04:19 · killed 2 dup orchestrators(arm1/arm4) · 6 arms active · 7 patches/5min
-下一步:       monitor 5min sliding window, ETA ~06:48 (within night window)
-阻塞:         无 (9090 down=false alarm, dual-key proxy :9100 alive HTTP200)
+当前动作:     wake959 04:22 · monitored 6 arms all alive · 4 patches/5min · no stalls
+下一步:       monitor 5min sliding window, ETA ~08:00 (within night window)
+阻塞:         无 (dual-key proxy :9100 alive HTTP200; :9090 down but NOT in use)
 ERROR_COUNT:  0
 ```
 
-## ✅ wake958 04:19 · run3 88.6% · killed 2 dup orchestrators · 6 arms · 7 patches/5min
+## ✅ wake959 04:22 · run3 89% · 6 arms all alive · 4 patches/5min · no stalls
 
-- **Progress**: 1594/1800 (88.6%), 206 pending: arm0=1 arm1=4 arm4=56 arm5=20 arm6=87 arm7=38
-- **Done arms**: arm2/arm3/arm8 (200/200 each); arm0 nearly done (199/200)
-- **5min sliding window**: 7 patches (arm1, arm7 producing); 10min=15 → ~84 patches/h
-- **ETA**: 206/84 ≈ 2.5h → ~06:48 (within night window 09:30)
-- **Dup cleanup**: killed duplicate orchestrators 3436609(arm1)+3436849(arm4) from wake956 relaunch; now 6 orchestrators = 1 per active arm
-- **Gateway**: dual-key proxy PID 3566007 on :9100 HTTP 200 alive; :9090 down but NOT in use (prior BLOCKED was false alarm)
-- **429 status**: both keys intermittent 429 on large requests but failover working, patches still flow; personal key exhausted on /models (429) but project key /models=200
-- **CPU/MEM**: max bun 45%/266MB; opencode 6.5%/533MB; load 24.3, mem 1192/2015GB. All within limits.
+- **Progress**: 1602/1800 (89%), 198 pending: arm1=2 arm4=55 arm5=20 arm6=87 arm7=37 (arm0 done 200/200)
+- **Done arms**: arm0/arm2/arm3/arm8 (200+ each); arm1 nearly done (198/200)
+- **5min sliding window**: 4 patches; 10min=9 → ~54 patches/h
+- **ETA**: 198/54 ≈ 3.7h → ~08:00 (within night window 09:30)
+- **All 6 active arms verified alive**: arm0(bun 26777,627s), arm1(bun 459023,259s), arm4(bun 619842,127s), arm5(bun 3967729,840s), arm6(bun 3361217,1393s long case django-12143), arm7(bun 541466,193s)
+- **Gateway**: dual-key proxy PID 3566007 on :9100 HTTP 200 alive (14.9h uptime); :9090 down but NOT in use — prior BLOCKED was false alarm
+- **429 status**: both keys intermittent 429 on large requests but failover working, patches still flow
+- **CPU/MEM**: max bun 60.7%/269MB; load 24.8, mem 1192/2015GB. All within limits.
 
 ## ✅ wake957 04:05 · run3 88% · 9 patches/5min · 7 arms active · all healthy
 
