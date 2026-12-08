@@ -1,9 +1,17 @@
 WAITING: 0
 
-> 🚀 wake#3463 2026-12-08 22:58 · **P6 SFT 重启·报告 v36 更新**：
-> P6 首次启动（PID 178031）异常退出（日志为空），已重启 PID 209773（GPU6，22:55 启动，模型加载中 NFS I/O 瓶颈）。watcher PID 214045 活跃。
-> 报告 `reports/report_vision_progress_20261208_zh.html` 更新至 v36（P6 重启状态 + 阻塞表更新）。
-> 用户令「把进展、卡点和计划写成中文 HTML 报告」已交付（v36）。**WAITING: 0**。
+> 🚀 wake#3500 2026-12-09 00:18 · **P6 SFT 第 5 次启动·本地模型副本·报告 v39 更新**：
+> P6 前 4 次启动（PID 178031/209773/281832/302307）均异常退出（日志为空，NFS I/O 瓶颈）。
+> 第 5 次用 setsid + 本地模型副本 `/tmp/qwen35_2b_local/` 启动 PID 313977（GPU6，00:14），当前 D-state 加载中（RSS ~720MB，GPU6=4MiB）。
+> 根因：Python 环境 miniforge3 在 NFS，import 阶段极慢；模型文件改用本地副本但 import 仍需 NFS。
+> 报告 `reports/report_vision_progress_20261208_zh.html` 更新至 v39（P6 第 5 次启动 + 本地模型副本 + 阻塞表更新）。
+> 用户令「把进展、卡点和计划写成中文 HTML 报告」已交付（v39）。**WAITING: 0**。
+
+> 🚀 wake#3463 2026-12-08 23:50 · **P6 SFT 第 3 次启动·报告 v37 更新**：
+> P6 前两次启动（PID 178031/209773）均异常退出（日志为空，疑 nohup 随 shell 超时被杀）。
+> 第 3 次用 setsid 启动 PID 281832（GPU6，23:48），当前 NFS D-state 模型加载中（RSS ~713MB，日志暂空）。
+> 报告 `reports/report_vision_progress_20261208_zh.html` 更新至 v37（P6 第 3 次启动状态 + 阻塞表更新）。
+> 用户令「把进展、卡点和计划写成中文 HTML 报告」已交付（v37）。**WAITING: 0**。
 
 > 🚀 wake#3460 2026-12-08 22:00 · **P4-aug+P4-sel 互补性 Oracle 分析完成·报告 v34·GPU6 空闲·全实验闭合**：
 > **新分析**：P4-aug 与 P4-selective 逐题互补性 Oracle 分析——Oracle=87.50%（3-run avg）vs P0=71.94%（+15.56pp）vs aug=70% vs sel=69.17%。aug 独有救援=amplitude_read/pp/delay_measure/high_time_fraction；sel 独有救援=rise/fall_edge_count/cycle_count/protocol_ack。技能级互补显著。

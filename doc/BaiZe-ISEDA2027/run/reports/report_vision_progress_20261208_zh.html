@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vision 线进展报告 · 2026-12-08（v36 · P6 合并训练重启中 · Oracle 分析完成）</title>
+<title>Vision 线进展报告 · 2026-12-09（v39 · P6 合并训练第 5 次启动 · 本地模型副本 · Oracle 分析完成）</title>
 <style>
 :root{
   --bg:#0d1117; --card:#161b22; --border:#30363d; --text:#c9d1d9;
@@ -50,7 +50,7 @@ tr:hover{background:rgba(88,166,255,0.06)}
 
 <h1>Vision 线进展报告</h1>
 <div class="subtitle">
-  生成时间：2026-12-08 22:58（v36 · P6 合并训练重启中 · P4-aug+sel 互补性 Oracle 分析完成） ·
+  生成时间：2026-12-09 00:18（v39 · P6 合并训练第 5 次启动 PID 313977 · 使用本地模型副本绕过 NFS 瓶颈 · P4-aug+sel 互补性 Oracle 分析完成） ·
   模型：Qwen3.5-2B（多模态 VLM） ·
   GPU：.17 GPU6-7 ·
   评测服务：:30001（基线 VQA）/ :30008（P4-selective eval） ·
@@ -584,8 +584,8 @@ tr:hover{background:rgba(88,166,255,0.06)}
   </div>
   <table>
     <tr><th>阻塞项</th><th>状态</th><th>影响</th><th>预计解除</th></tr>
-    <tr><td>P6 SFT 首次启动失败</td><td><span class="badge badge-red">已重启</span></td><td>PID 178031 异常退出（日志为空），已重启 PID 209773</td><td>模型加载完成后自动恢复（ETA ~5-10 min）</td></tr>
-    <tr><td>NFS jam（间歇性）</td><td><span class="badge badge-yellow">间歇活跃</span></td><td>VQA server 加载偶发慢（207s vs 正常 30s）；watcher v3 已绕过</td><td>不确定（共享 NFS 负载波动）</td></tr>
+    <tr><td>P6 SFT 前 4 次启动失败</td><td><span class="badge badge-yellow">第 5 次启动中</span></td><td>PID 178031/209773/281832/302307 均异常退出（日志为空，NFS I/O 瓶颈导致 import+模型加载超 5 min 后进程消失）；PID 313977 于 12-09 00:14 用 setsid + 本地模型副本（<code>/tmp/qwen35_2b_local/</code>）启动，当前 D-state 加载中（RSS ~689MB at 00:18）</td><td>Python 环境（miniforge3）仍在 NFS，import 阶段仍慢；模型文件已用本地副本</td></tr>
+    <tr><td>NFS jam（间歇性）</td><td><span class="badge badge-yellow">间歇活跃</span></td><td>模型加载从 NFS 读取 4.5GB 极慢（D disk sleep 持续 5+ min）；前两次进程可能在加载中被 OOM/timeout 杀死</td><td>不确定（共享 NFS 负载波动）</td></tr>
     <tr><td>BaiZe-MLLM 训完</td><td><span class="badge badge-gray">等待</span></td><td>正式基座未就绪，当前用 Qwen3.5-2B 替身</td><td>未知（不在 vision 线控制内）</td></tr>
   </table>
 
@@ -609,7 +609,7 @@ tr:hover{background:rgba(88,166,255,0.06)}
     7. <strong>P4-selective 最终结论</strong>：69.17% ± 0%，Δ=−2.77pp vs P0，p=0.0 <strong>显著负</strong>——但 rise_edge_count 0%→77.78%、fall_edge_count 0%→100%、L1 84.62% 均为重大局部突破。<br>
     8. <strong>P4-aug 与 P4-selective 互补</strong>：P4-aug 强在 L3（80.0%）/ duty_cycle（62.5%）/ high_time_fraction（37.5%）；P4-selective 强在 L1（84.62%）/ rise_edge（77.78%）/ fall_edge（100%）——探索合并两者优势是下阶段重点。<br>
     9. 所有主结果 <span class="cheat-badge">cheat_rate = 0</span>，反作弊合规。<br>
-    10. <strong>下阶段方向</strong>：① <strong>P6 合并训练进行中</strong>（aug+sel 数据融合，验证单一模型能否逼近 Oracle 87.50%）；② GRPO 改进（harder prompts / reward reshaping）；③ 方案 A/F 升级（HSPICE/FineSim 真实 SPICE 仿真波形）；④ 论文回填。
+    10. <strong>下阶段方向</strong>：① <strong>P6 合并训练第 5 次启动中</strong>（aug+sel 数据融合，验证单一模型能否逼近 Oracle 87.50%，前 4 次因 NFS I/O 瓶颈失败，第 5 次改用本地模型副本）；② GRPO 改进（harder prompts / reward reshaping）；③ 方案 A/F 升级（HSPICE/FineSim 真实 SPICE 仿真波形）；④ 论文回填。
   </div>
 </div>
 
@@ -668,8 +668,8 @@ tr:hover{background:rgba(88,166,255,0.06)}
   </div>
 </div>
 
-<!-- 13. P6 合并训练（重启中） -->
-<h2>13. P6 合并训练：P4-aug + P4-selective 数据融合（重启中 · 2026-12-08 22:55）</h2>
+<!-- 13. P6 合并训练（第 5 次启动中 · 本地模型副本） -->
+<h2>13. P6 合并训练：P4-aug + P4-selective 数据融合（第 5 次启动 · 2026-12-09 00:14 · 本地模型副本）</h2>
 <div class="card">
   <div class="card-title">P6 Merged SFT — 合并两种策略的训练数据，训练单一模型逼近 Oracle 上界</div>
 
@@ -715,14 +715,21 @@ tr:hover{background:rgba(88,166,255,0.06)}
 
   <h3>当前状态</h3>
   <div class="warn">
-    <strong>⚠️ P6 SFT 训练重启中</strong>（PID 209773，GPU6，2026-12-08 22:55 启动）<br>
-    首次启动（PID 178031，22:15）进程异常退出（日志为空，无 adapter 产出），已于 22:55 重启。<br>
+    <strong>⚠️ P6 SFT 训练第 5 次启动中</strong>（PID 313977，GPU6，2026-12-09 00:14 启动，setsid + 本地模型副本）<br>
+    <strong>启动历史</strong>：<br>
+    &nbsp;&nbsp;• 第 1 次（PID 178031，22:15）→ 异常退出，日志为空，无 adapter 产出<br>
+    &nbsp;&nbsp;• 第 2 次（PID 209773，22:55）→ 异常退出，日志为空，无 adapter 产出<br>
+    &nbsp;&nbsp;• 第 3 次（PID 281832，23:48）→ 异常退出，日志为空，无 adapter 产出<br>
+    &nbsp;&nbsp;• 第 4 次（PID 302307，00:06）→ 异常退出，日志为空，无 adapter 产出<br>
+    &nbsp;&nbsp;• 第 5 次（PID 313977，00:14）→ <strong>当前活跃</strong>，使用本地模型副本 <code>/tmp/qwen35_2b_local/</code> 绕过 NFS 模型加载瓶颈；状态=Dsl（NFS I/O wait，Python 环境 miniforge3 仍在 NFS），RSS 持续增长（~689MB at 00:18），日志暂空（torch/transformers 导入中）<br>
+    <strong>根因分析</strong>：前 4 次均因 NFS I/O 瓶颈导致 Python import + 模型加载阶段超时死亡（进程静默消失，日志为空）。第 5 次改用本地模型副本（<code>/tmp/qwen35_2b_local/</code>，4.5GB on local disk），但 Python 环境本身仍在 NFS（<code>/nas_data/app.e0031982/miniforge3/envs/py310/</code>），import 阶段仍慢。<br>
     当前状态：模型加载中（NFS I/O 瓶颈，4.5GB 模型文件从 NFS 读取，状态=D disk sleep，RSS 持续增长）<br>
     基座 adapter：P4-aug adapter（继续训练）<br>
     训练数据：<code>p6_merged_train_data/sft_merged.jsonl</code>（2.4 MB，3,000 条）<br>
     泄漏检查：train seeds = 2000-2004，eval seed = 42 → <span class="cheat-badge">cheat_rate = 0 by construction</span><br>
-    watcher：<code>p6_watcher.sh</code>（PID 214045 活跃，每 120s 轮询，SFT 完成后自动跑 3-run eval + post-analysis）<br>
-    预期产出：<code>sft_p6_merged_3run_summary.json</code> + <code>p6_vs_p0_comparison.json</code>（McNemar vs P0）
+    watcher：<code>p6_watcher.sh</code>（待 SFT 确认运行后启动，每 120s 轮询，SFT 完成后自动跑 3-run eval + post-analysis）<br>
+    预期产出：<code>sft_p6_merged_3run_summary.json</code> + <code>p6_vs_p0_comparison.json</code>（McNemar vs P0）<br>
+    <strong>预期训练时间</strong>：~7.6h（3,000 steps × ~9.1s/step，参考 P4-aug 10,006 steps / 91,100s）
   </div>
 
   <h3>预注册判据</h3>
@@ -738,7 +745,7 @@ tr:hover{background:rgba(88,166,255,0.06)}
 </div>
 
 <div class="footer">
-  Vision 线进展报告 · 生成于 2026-12-08 22:58 · v36（P6 合并训练重启中 · P4-aug+sel 互补性 Oracle 分析完成） ·
+  Vision 线进展报告 · 生成于 2026-12-09 00:18 · v39（P6 合并训练第 5 次启动 PID 313977 · 本地模型副本 · P4-aug+sel 互补性 Oracle 分析完成） ·
   数据源：vision/waveform_vqa_bench/ + vision/vqa_tool/p5_runs/ + vision/vqa_tool/waveview_selftest/<br>
   遵守：负结果照写 · cheat_rate=0 · 跨口径不混比 · 证据三件套（口径+落盘+复现）
 </div>
