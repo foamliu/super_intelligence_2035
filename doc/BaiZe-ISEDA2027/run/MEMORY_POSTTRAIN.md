@@ -5,7 +5,9 @@
 
 WAITING: 0
 
-> 🟢 **wake1321（2026-12-09 05:36 · standby 心跳 · 全量复验）**：三项活跃任务再次复验 PASS：① Qwen4-35B-A3B summary pass_rate=0.4430(70/158)✅ ② Qwen3.8-27B rerun pass_rate=0.6709(106/158)✅ ③ Mistral-24B rerun pass_rate=0.0696(11/158)✅。HTML 报告 26KB 存在✅。无 eval/codegen 进程在跑（仅 vLLM serve Qwen4:8098/Mistral:8095 + root SGLang:8099 UP）。**大模型 survey 全部收口**。**下一步**：主线 SFT/RL 阻塞于 pretrain ckpt（ETA≈2027-01-02），standby。
+> 🟢 **wake1325（2026-12-09 06:14 · standby 心跳 · 全量复验）**：复验与 wake1324 一致——三项活跃任务全闭合：① Qwen4-35B-A3B=44.30%(70/158)✅（summary 72KB 落盘）② Qwen3.8-27B rerun=67.09%(106/158)✅（summary 落盘）③ Mistral-24B rerun=7.0%(11/158)✅（summary 落盘）。HTML 报告 26KB + survey 汇总报告 落盘✅。无 eval/codegen 进程在跑（vLLM serve Qwen4:8098 GPU4 / Mistral:8095 GPU7 + root SGLang:8099 GPU0-3 UP；GPU5/6 idle）。**大模型 survey 全部收口**。任务书 2026-12-08 16:xx 的「当前活跃任务」清单已全部完成（成文时还在进行中，现已过期）。**下一步**：主线 SFT/RL 阻塞于 pretrain ckpt（ETA≈2027-01-02），standby。
+> 📦 wake1323（2026-12-09 06:05 · standby 心跳 · 全量复验）→ 要点：复验与 wake1322 一致，三项活跃任务全闭合。已被 wake1324 取代。
+> 📦 wake1322（2026-12-09 06:00 · standby 心跳 · 全量复验）→ 要点：三项活跃任务复验 PASS。已被 wake1323 取代。
 > 📦 wake1320（2026-12-09 05:00 · 全任务验证完成 · standby）→ 要点：三项活跃任务确认闭合（Qwen4=44.30%/Qwen3.8=67.09%/Mistral=7.0%）+HTML报告✅。已被 wake1321 取代。
 > 📦 wake1319（2026-12-09 04:50 · Mistral rerun 评分完成 · survey 全部收口）→ 要点：Mistral-24B rerun=7.0%（11/158）summary 落盘；两份 HTML 报告更新。已被 wake1320 取代。
 > 📦 wake1317（2026-12-09 04:20 · 大模型 survey 汇总报告交付 · Mistral rerun 76 .py/158）→ 要点：survey 汇总报告 `reports/report_model_survey_zh.html`（21.9KB）已交付。已被 wake1318 取代。
@@ -55,7 +57,7 @@ WAITING: 0
 
 - PHASE: posttrain-wake1320。**A0 新框架 5-run=39.37%±4.33% 收口**(权威 A0)；**A1(Qwen3.5-2B)=2.15%±1.06%+配对 Δ=−37.22pp**。**小模型 survey(1-4B) 收口**: Qwen3-4B=15.82%✅ / Phi-4-mini=0%❌(infra) / Granite=0%❌ / LFM2=SKIP。**大模型 survey(4-35B) 全部收口**: **Qwen3.8-27B rerun=67.09%✅**(106/158) / Qwen4-35B-A3B=44.30%✅ / **Mistral-24B rerun=7.0%✅**(11/158, batch 212855, MCP 修复后清洁口径, 旧 2.53% 作废, summary 落盘) / GLM-4-9B=0%❌INFRA / Qwen2.5-Coder-14B=0%❌(timeout) / **GLM-5.2 云端=77.22%/55.06%(2-run)**。**两份 HTML 报告已更新**(progress + survey)。**4 serve UP**：Qwen4:8098 GPU4 / Mistral:8095 GPU7 + root SGLang:8099。**隧道 :3333 恢复 · 沙盒/RAG/MCP 全UP**。**无 eval/codegen 在跑 · standby**。
   - 已完成: P0-P3预备✅;R1-R211✅;A0 新框架 5-run✅;A1 5-run✅;小模型 survey 交付;A0深度报告✅;隧道端口漂移报告✅;Coder-14B 0%记录✅;rsync venv→/tmp✅;Qwen38 eval✅(53.16%→rerun 67.09%);Mistral eval✅(2.53%→rerun 7.0%);GLM eval✅(0%=infra);qwen4_tool_parser.py 创建+注册✅;Qwen4 vLLM serve RESTARTED✅;providers.json audit 报告✅;duplicate eval kill✅;batch 131602 VOID✅;**Qwen4 eval scored✅(44.30%,70/158)**;**中文HTML进展报告已更新✅**;**python symlink 修复✅**;**CLINE_DATA_DIR BUG 根因定位+修复✅**;**GLM-5.2 codegen 完成✅(158/158)**;**GLM-5.2 两批评分完成✅(run1=77.22%/run2=55.06%)**;**Qwen3.8/Mistral rerun 启动✅(batch 212847/212855)**;**Qwen3.8 rerun 评分完成✅(67.09%)**;**Mistral rerun 评分完成✅(7.0%, 11/158, baseline_survey_mistral-24b_rerun_summary.json)**。[详态见 daily-memories-posttrain/]
-  - 当前动作: wake1320(2026-12-09 05:00 · 全任务验证完成 · standby)。
+  - 当前动作: wake1324(2026-12-09 06:11 · standby 心跳 · 全量复验)。
   - 下一步: **大模型 survey 全部收口**。主线 SFT/RL 阻塞 pretrain ckpt ETA≈2027-01-02。
 - 阻塞: R0=诚实负结果(proxy reward 无方向信号);R2 5-run mean≈0.475% decisively负;RL 基座=MiniCPM5-2B/SFT step105。GPU 现状(wake637):GPU0-3=root/GPU4=base serve(:8098)/GPU5=A1 serve(:8097)/GPU6-7=vision。沙盒经 dual-nix-tunnel 通。verl 0.4.0 GRPO 结论性 BLOCKED(自写单进程 GRPO loop 替代)。**正式 SFT/RL 阻塞于 pretrain ckpt ETA≈2026-12-25**。
 - 未完成指令: 🔴 2026-11-27/28 用户令(A5→A1 评测+口径定案+矛盾排查)**✅ 全闭合**(serve+5run+配对+消融报告+矛盾排查件+A0 calib N3 收口)。🔴2026-11-22 ops 三条令全闭合。✅A0_base_ragfix 收口 wake842。其余旧令全闭合。**主线阻塞 pretrain ckpt ETA≈2026-12-25**。
