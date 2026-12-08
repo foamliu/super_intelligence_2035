@@ -47,7 +47,7 @@ WAITING: 1
 ```
 PHASE:        ✅ D1+D2 数据准备全部完成 · 6/6 D2 源 DONE · 8/8 D1 源 DONE · D1+D2 gen_blend --verify PASS · DECAY_D1D2_PLAN.md 已回填 · 等 S2 完成(ETA~2027-01-02)后启动 Decay
 已完成:       D2 6/6 源分词 · prolong 8/8 chunks merged(30.83B tok) · c5/c6 .idx 从 .bin 重建 · D2 blend TSV(14源/prop=1.000) · D2 gen_blend --verify PASS · D1 8/8 DONE · D1 gen_blend --verify PASS(22源/212 shard) · DECAY_D1D2_PLAN.md D2 token 数已回填(63.57B) · OpenCodeReasoning .done 修复(0B→正确token数)
-当前动作:     R2494 Dec8 14:23：唤醒复验 — S2 训练在跑(.12+.29 torchrun 2-node 16×GPU, 4× pretrain_launcher PID 2183974-77 active since Dec07, latest ckpt iter_418000/700000)。D2 6/6 源 .bin/.done 全部确认在盘(prolong 123.3GB / wholebooks 73.8GB / nextlong 17.3GB / mixcontext 36.8GB / synth_retrieval 2.5GB / longalign 615MB)。D1 8/8 .done。D2 blend TSV 在盘(14源/prop=1.000)。无分词/regen/merge 进程。/nas_user 81%(23T free) /nas_train 89%(25T free)。状态无变化。
+当前动作:     R2495 Dec8 14:27：唤醒复验 — S2 训练在跑(.12+.29 torchrun 2-node 16×GPU, pretrain_launcher PID 2003902/2011677-679 active since Dec07, latest ckpt iter_418000/700000)。D2 6/6 源 .done 全部确认在盘(prolong/wholebooks/nextlong/mixcontext/synth_retrieval/longalign)。D1 8/8 .done。D2 blend TSV 在盘(14源/prop=1.000)。无分词/regen/merge 进程。/nas_user 81%(23T free) /nas_train 89%(25T free)。状态无变化。
 下一步:       无（D1+D2 数据准备全部完成）。等 S2 训练完成(ETA~2027-01-02, iter 418k/700k)后启动 Decay 训练。CLAMP shim v2(0% 重叠) 待用户批准部署；S1/S2 重叠已定稿 4.1850%。
 阻塞:         真外部阻塞：等 S2 训练完成(ETA~2027-01-02)
 ERROR_COUNT:  0
