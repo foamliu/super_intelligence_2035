@@ -31,6 +31,10 @@ run_one() {
   local name="$1"; local script="$2"; local model="$3"; local out_base="$4"; local extra="${5:-}"
   local out="${out_base}/${name}"
   mkdir -p "$out"
+  if [ -f "$out/results.json" ]; then
+    echo "$(ts) [skip] $name already has results.json" | tee -a "$LOG"
+    return 0
+  fi
   echo "$(ts) >>> $name (limit=$LIMIT) -> $out" | tee -a "$LOG"
   nice -n 19 "$PY" "$RUN_DIR/$script" \
     --model_path "$model" --limit "$LIMIT" --outdir "$out" $extra \
