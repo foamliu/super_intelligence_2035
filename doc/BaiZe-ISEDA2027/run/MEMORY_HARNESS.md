@@ -1,16 +1,28 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-08 21:21:01)
+> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-08 21:41:10)
 
 ```
-PHASE:        429 污染修复 ✅ 完整交付 · 9×100 run2 v2 报告已生成 · 121 case rerun 完成 (120/121 + 1 persistent infra-fail)
-已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 ✅ · 9×200 run3 killed/paused · 121 429-suspect identified · rerun lists ✅ · arm0-8 predict ✅ (120/121 + arm5 astropy-8707 4x infra-fail) · eval rerun all 9 arms ✅ · merge ✅ · report v2 ✅ · scripts committed to baize-llm git ✅
-当前动作:     wake922 21:19 · 429 rerun 全部完成 · arm7 最后 5 case predict+eval done (5/5 resolved) · arm5 astropy-8707 4th retry fail (persistent infra) · merge 9 arms ✅ · report generated ✅
-下一步:       resume 9×200 run3 (ablation_set_200.txt) · 或等用户令
+PHASE:        9×200 run3 resumed · 7 arms running via dual-key proxy (port 9100)
+已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 v2 ✅ · 121 429-rerun ✅ · scripts committed ✅ · 9×200 run3 partial (arm2+arm8 complete, 246 cases remaining across 7 arms)
+当前动作:     wake923 21:39 · resumed 9×200 run3 · 7 arms launched (arm0-1,3-7) through dual-key proxy port 9100 · arm0 first patch produced (2012B/31.8s) · arm2+arm8 already complete (201/200 each)
+下一步:       monitor run3 progress · eval when arms complete · generate 9×200 ablation report
 阻塞:         无
 ERROR_COUNT:  0
 ```
+
+## 🔵 9×200 run3 resumed · wake923 21:39 · 7 arms launched via dual-key proxy
+
+- **wake923 21:39**: 429 fix complete (wake922). Resumed 9×200 run3 via `resume_run3_dualkey.sh`. 7 arms launched (arm0-1,3-7) through dual-key proxy port 9100. arm2+arm8 already complete (201/200 each). 
+  - **Run3 progress at resume**: arm0=192/200(8 rem) arm1=192/200(8 rem) arm2=201/200(done) arm3=191/200(9 rem) arm4=143/200(57 rem) arm5=176/200(24 rem) arm6=108/200(92 rem) arm7=152/200(48 rem) arm8=201/200(done). **Total 246 remaining**.
+  - **Proxy**: gw_proxy_dual PID 3566007 alive (8h+, port 9100 HTTP 200 ✅). Dual-key rotation (project+personal).
+  - **First result**: arm0 produced patch 2012B in 31.8s ✅.
+  - **Off-hours**: 21:39, past 18:30 cutoff. 7 arms parallel through dual-key proxy. Runner has checkpoint resume (skips already-predicted cases).
+  - **Resume script committed**: baize-llm git 8784482 ✅.
+  - **Report v2**: `BaiZe-ISEDA2027/reports/report_harness_9way_ablation_100_run2_zh.html` (14KB, regenerated this wake to confirm ✅).
+  - **ETA**: 246 cases × ~150s avg / 7 arms ≈ 88min serial-equiv → ~23:10 tonight.
+  - CPU self-check: load OK, mem OK ✅.
 
 ## ✅ 429 污染修复完成 · wake922 21:19 · 121 case rerun 全部交付 · 报告 v2 已生成
 
