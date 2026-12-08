@@ -1,27 +1,28 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-08 16:24:30)
 
 ```
-PHASE:        429 污染修复 · 双 key 轮换 rerun · arm0 17/17 ✅ · arm1 8/14 done + case 9/14 (django-11555) running · arms2-8 pending · 96/121 remaining
-已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 ✅ · 9×200 run3 killed/paused · 121 429-suspect identified · rerun lists ✅ · arm0 17/17 ✅ · arm1 8/14 done · all scripts committed to baize-llm git (8a3fb7f) + pushed ✅
-当前动作:     wake895 16:21 · rerun PID 3946874 alive ✅ · arm1 case 9/14 django-11555 running (PID 2568926, etimes 968s, timeout 1800s) · dual-key proxy PID 3566007 port 9100 HTTP 200 ✅ · 3740 API calls (key1=3683 key2=57) · last request 1min ago · CPU OK · load OK
-下一步:       arm1 case 9/14 finish → 5 more arm1 → arms2-8 serial (96 cases) → eval 9 arms → regen report (run2 v2) → resume 9×200 run3
+PHASE:        429 污染修复 · 双 key 轮换 rerun · arm0 17/17 ✅ · arm1 9/14 done + case 10/14 (django-11603) running · arms2-8 pending · 95/121 remaining
+已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 ✅ · 9×200 run3 killed/paused · 121 429-suspect identified · rerun lists ✅ · arm0 17/17 ✅ · arm1 9/14 done · all scripts committed to baize-llm git (8a3fb7f) + pushed ✅
+当前动作:     wake896 16:27 · rerun PID 3946874 alive ✅ (58min) · arm1 case 10/14 django-11603 running (PID 3930360, etimes 57s) · dual-key proxy port 9100 HTTP 200 ✅ · CPU 6.8% ≤8000% ✅ · load 24.6/224 ✅
+下一步:       arm1 case 10/14 finish → 4 more arm1 → arms2-8 serial (95 cases) → eval 9 arms → regen report (run2 v2) → resume 9×200 run3
 阻塞:         无
 ERROR_COUNT:  0
 ```
 
-## 🔴 429 污染修复 · wake895 16:21 · rerun healthy, arm1 case 9/14 (django-11555) running 16min
+## 🔴 429 污染修复 · wake896 16:27 · rerun healthy, arm1 case 10/14 running, false BLOCKED cleared
 
-- **wake895 16:21**: Rerun actively progressing, no intervention needed.
-  - rerun_429_dualkey.sh PID 3946874 (ppid=1, etimes=3308s ~55min) alive ✅.
-  - arm1 case 9/14 (django__django-11555) running: run_single PID 2568926 (etimes=968s ~16min, timeout=1800s), bun/cline PID 2569785 ✅.
-  - Dual-key proxy PID 3566007 alive, port 9100 ✅. Total 3740 API calls: key1=3683, key2=57 (fallback). Last request ~1min ago (16:20:05).
-  - Token budget: key1 (project) ≈ 80M/500M ✅. key2 (personal) ≈ 6M/100M ✅. 96 remaining × ~3.7M avg = ~355M << 500M key1 ✅.
-  - Progress: arm0=17/17 ✅, arm1=8/14 done + case 9 in progress. **25/121 total done**, 96 remaining.
-  - ETA: 96 cases × ~5-10min serial ≈ 8-16h → completes late tonight / tomorrow.
-  - Scripts committed to baize-llm git (8a3fb7f) + pushed to origin/master ✅. User order 2026-12-08 satisfied.
+- **wake896 16:27**: Rerun actively progressing. Cleared false BLOCKED flag (port 9090 down is irrelevant — rerun uses port 9100 dual-key proxy which is HTTP 200 ✅).
+  - rerun_429_dualkey.sh PID 3946874 (ppid=1, etimes=3499s ~58min) alive ✅.
+  - arm1 case 10/14 (django__django-11603) running: run_single PID 3930360 (etimes=57s), bun/cline PID 3930363 ✅.
+  - arm1 progress since 15:27 restart: cases 7 (django-11333, 1800s timeout+patch), 8 (django-11551, 555s), 9 (django-11555, 1141s) all completed with non-empty patches ✅. Now case 10 running.
+  - Dual-key proxy port 9100 HTTP 200 ✅. gw_proxy_dual.log: 2x 429 total (transient, fallback worked). BrokenPipe errors = client disconnects (normal).
+  - Token budget: key1 (project) ≈ 90M/500M ✅. 95 remaining × ~3.7M avg = ~351M << 500M key1 ✅.
+  - Progress: arm0=17/17 ✅, arm1=9/14 done + case 10 in progress. **26/121 total done**, 95 remaining.
+  - ETA: 95 cases × ~5-10min serial ≈ 8-16h → completes late tonight / tomorrow.
+  - Scripts committed to baize-llm git (8a3fb7f) + pushed ✅. User order 2026-12-08 satisfied.
+  - CPU self-check: max harness CPU = 6.8% (bun) ≤8000% ✅. Load 24.6/224. Mem 815G avail ✅.
 
 ## 🔴 429 污染修复 · wake893 15:58 · rerun healthy, django-11333 completed, arm1 case 8/14 started
 
