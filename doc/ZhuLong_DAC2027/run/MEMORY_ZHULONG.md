@@ -1,20 +1,28 @@
 # MEMORY_ZHULONG.md — ZhuLong（DAC2027）EDA 消融评测 · 运行时状态
 
-> ## 🔴 2026-12-08 用户令（最新·最高优先）· **r32 续跑：status 已恢复 162 行（128 unique case），从第 129 case 续跑，不要从 0 开始**
-> **用户原话**：「r32 暂停 r33，继续把 r32 跑完。模型有限速 5亿tok/5h，控制并发数，不要半途而废」+「之前不是已经跑完132个case了吗」。
-> **背景**：r32 此前已跑 162 行（128 unique case，PASS=62 FAIL=97 ERROR=3，Pass@1=39.0%），但因 FUSE 额度耗尽 VOID + run_batch 被 SIGKILL + STRAGGLER rename status，数据被备份到 `status_thermo_r32.VOID.fuse_quota.bak`。对话侧 agent 已于 13:10 将该备份合并回 `eval/status_thermo_r32.jsonl`（162 行，128 unique）。zhulong agent 此前重起 r32 时**错误地从 0 开始**（只跑了 3 case），浪费了已有数据。
-> **r32 续跑命令（必用 --skip-done）**：
-> ```bash
-> cd /nasdata/app.e0031982/code/EDA-Flow-Bench
-> bash eval/run_batch.sh --model deepseek-v4-pro-cloud --workers 2 --thinking low --timeout 2400 --skip-done --status /nasdata/app.e0031982/code/EDA-Flow-Bench/eval/status_thermo_r32.jsonl
-> ```
-> `--skip-done` 会跳过 status 里已 PASS 的 case（62 个），FAIL 的会重跑（这是 run_batch.sh 的设计，无法改）。剩余约 438 case（500-62）。
-> **已知障碍（必读·规避）**：
-> 1. **auth 冲突**：designflow 4 shard 的 opencode 唤醒后调 `cline auth` 把 providers.json 切回 doubao key → 403 Forbidden。**规避**：起 r32 前先 `bash ~/.cline/data/settings/_auth_deepseek.sh`，并写 auth guard（每 1-3s cp restore deepseek 配置）防止被切回。
-> 2. **STRAGGLER 检测**：未知进程持续把 `status_thermo_r32.jsonl` rename 为 `.STRAGGLER_*.bak` 并 SIGKILL run_batch。**规避**：status 文件可用非常规路径（如 `/dev/shm/.r32s.jsonl`），或起 batch 后监控 status 是否被 rename，rename 了立刻 cp 回来。
-> 3. **run_batch 被 SIGKILL（rc=137）**：元凶未定位（非 OOM，cgroup 无限制）。**规避**：用 `setsid bash -lc '...' &` 脱离进程组起 batch。
-> 4. **canary 已验证**：直接跑 `run_one.sh SvTbBugFix-001-v2 --model deepseek-v4-pro-cloud` 在 auth 正确时 PASS（dur=74s）。deepseek 端点 + key + model 全部正常。
-> **r32 跑完后**：产 `thermo_feedback_r32.md` + 更新 HTML（r32 标🔵deepseek 临时轮）→ 切回 doubao auth → 恢复 doubao 温度计循环。
+> ## 🔴 2026-12-08 用户令（最新·最高优先）· **r32 由陈熙元接管 · zhulong 取消 r32 resume · 新消融 r36/r37**
+> **用户原话**：「陈熙元已经在跑r32了。安排zhulong取消 r32 resume的计划。消融实验调整为：r36 在 r35基础上给agent配置research_fastmcp 的2个工具（cimi search + cimi fetch）；r37再回到跟r35相同的配置。」
+> **r32 处置**：r32（deepseek 临时轮）**由陈熙元（app.t00+）接管**，zhulong **不再碰 r32**——不起 r32 batch、不切 deepseek auth、不改 r32 status 文件、不产 r32 报告。r32 的产出归陈熙元侧，zhulong 待 r32 收口后只读引用（若需要）。
+> **当前 zhulong 职责**：继续 doubao-pro 温度计循环（r35 收口 → r36 → r37 → …），doubao auth 保持，不再切 deepseek。
+>
+> **新消融计划（r36/r37 · ABA 设计 · 用户令指定）**：
+>
+> | 轮 | 配置 | 目的 |
+> |:--|:--|:--|
+> | **r35**（在跑） | baseline：doubao-pro / cline + PreToolUse hook / MCP = eda_flow only | A 基线 |
+> | **r36** | **同 r35 + 额外启用 research_fastmcp 的 cimi_search + cimi_fetch 两个工具** | B 干预臂：测「给 agent 联网检索能力」的增益 |
+> | **r37** | 同 r35（回 baseline，MCP = eda_flow only，**不启用 research**） | A' 回基线：验证 r36 的差异不是噪声/漂移 |
+>
+> **r36 配置变更（起 r36 前做，r37 起前回滚）**：
+> - cline MCP 配置文件：`~/.cline/data/settings/cline_mcp_settings.json`
+> - research_fastmcp server 已在 `http://10.251.36.15:8092/mcp`（本机 :8092）常驻运行，暴露 4 工具（cimi_search / cimi_fetch / vqa / text_to_image）
+> - **r36 起跑前**：在 `cline_mcp_settings.json.mcpServers` 加 `research` server，`autoApprove` **只列 `cimi_search` + `cimi_fetch`**（不给 vqa/text_to_image，r36 只测联网检索）。备份当前配置到 `cline_mcp_settings.json.bak.pre_r36`。
+> - **r37 起跑前**：从 `.bak.pre_r36` 回滚 `cline_mcp_settings.json`（移除 research server），确认 MCP = eda_flow only。
+> - **反作弊**：r36 的 cimi_search/cimi_fetch 让 agent 能联网检索，但题面/判分不变；check.py 仍离线判分。逐题扫 trace 看是否用 cimi 反查 case_id/源码（命中判 cheat，单列不计 pass）。
+> - **统计**：r36 vs (r35, r37) 用配对检验（McNemar / paired bootstrap）；r35 与 r37 应无显著差异（否则说明 baseline 漂移，r36 结论不可信）。
+> - **轮级状态**：r36/r37 的 CLEAN/MIXED/VOID 判据不变（Lite-only 口径 + FUSE/额度/熔断）。r36 期间若 designflow 改了 Lite-500 判分 ⇒ MIXED，不入主统计。
+>
+> **r35 收口后立即起 r36**（不要起 r36 之外的 doubao baseline 轮）。r36 收口后立即起 r37。r37 收口后回正常温度计循环。
 
 > ## 🔴 2026-12-07 用户令更新（历史） · deepseek key 已就位 · r32 插入 deepseek 临时轮 · r33 起回 doubao-pro
 > **背景**：12-05 用户令原计划 r27=deepseek-v4-pro-cloud，因缺 key BLOCKED 跳过（r28~r31 均为 doubao-pro）。**用户已于 12-07 补 key**（canary ✅ curl /cloud/v1 deepseek-v4-pro-cloud 200 PONG）。key 已存进非 repo 脚本（铁律：key 不入 repo/MEMORY）：
