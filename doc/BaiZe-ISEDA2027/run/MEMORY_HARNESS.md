@@ -1,20 +1,22 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
+> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-08 13:19:58)
 
 ```
-PHASE:        429 污染修复 · arm0 17/17 done · arm1 retry 1/13 done (case 2/13 active) · arms2-8 pending · 103/121 remaining
-已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 ✅ · 9×200 run3 killed/paused · 121 429-suspect identified · rerun lists ✅ · arm0 17/17 rerun done · script fixed (HARNESS_MODEL=deepseek-v4-flash + per-arm thinking/compaction) · arm1 retry started (1st patch=2965B/50s ✅)
-当前动作:     wake878 13:10 · arm1 retry running (PID 1997959, case 2/13 astropy-8707, cline PID 2060835 active 5.5% CPU) · bg script PID 1851629 alive · gw_proxy:9100 project key 130 calls 0 429s 87 calls/5min 5.6M tok · 9×200 run3 no processes ✅ · harness CPU ≤5.5% (pretrain top at 142%)
-下一步:       arm1 retry completes → arms2-8 serial (90 cases) → re-eval 9 arms → regen report (run2 v2) → resume 9×200 run3
-阻塞:         无 (bg script handles all arms + eval + report automatically)
+PHASE:        429 污染修复 · 双 key 轮换启动 · arm0 17/17 done · arm1 running (13 pending) · arms2-8 pending · 103/121 remaining
+已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 ✅ · 9×200 run3 killed/paused · 121 429-suspect identified · rerun lists ✅ · arm0 17/17 done · gw_proxy_dual.py created+tested ✅ · rerun_429_dualkey.sh launched
+当前动作:     wake879 13:28 · dual-key proxy PID 3566007 on port 9100 (project key primary + personal key fallback) · rerun script PID 3670479 running arm1 (13 cases pending) · 44 calls/5min all key1 0 429s 458K tok · also orphaned arm3/django-11603 running (PID 3565882, will produce valid result) · 9×200 run3 no processes ✅ · CPU ≤8.9% load 24/224 mem 803G
+下一步:       arm1 completes → arms2-8 serial → re-eval 9 arms → regen report (run2 v2) → resume 9×200 run3
+阻塞:         无 (dual-key proxy + bg script handles everything)
 ERROR_COUNT:  0
 ```
 
-## 🔴 429 污染修复 · wake878 13:10 · arm1 retry case 2/13 active, project key 0 429s, all healthy
+## 🔴 429 污染修复 · wake879 13:28 · 双 key 轮换启动, project key 0 429s, arm1 running
 
-- **wake878 13:10**: bg script PID 1851629 (`rerun_429_all_arms.sh`) healthy (496s) · arm1 retry PID 1997959 running case 2/13 (astropy-8707, cline PID 2060835 active 5.5% CPU, last API call 13:10:11) · arm1 case 1/13 done (astropy-7671, patch=2965B/50s at 13:04) · gw_proxy:9100 PID 1852320 project key `deepseek-v4-flash` 130 calls 0 429s 0 errors, 87 calls in 5min sliding window (NOT stuck ✅), 5.6M tokens used · 9×200 run3 no processes ✅ · harness CPU ≤5.5% (pretrain top 142%) · load ~25/224 · script auto-proceeds: arm1 retry → arms2-8 serial (90 cases) → re-eval 9 arms → regen report (run2 v2)
-- **ETA**: 103 remaining cases serial @ workers=1 · case 1 took 50s but avg ~3-5min/case realistic → ~3-7h → completes tonight · project key 500M/5h budget, 5.6M used so far ✅
+- **wake879 13:28**: DUAL-KEY PROXY LAUNCHED — `gw_proxy_dual.py` (PID 3566007) on port 9100 with project key (primary, `/v1`) + personal key (fallback, `/token`), auto-switches on 429 ✅ · both keys tested HTTP 200 ✅ · rerun script `rerun_429_dualkey.sh` (PID 3670479, setsid) launched, running arm1 (13 pending, case 1/13 astropy-7671 active) · 44 API calls in 5min sliding window, all key1 (project), 0 429s, 458K tokens ✅ NOT stuck · old rerun script PID 1851629 + old arm3 predict PID 3425347 killed ✅ · orphaned arm3/django-11603 (PID 3565882) still running from old script, using dual-key proxy, will produce valid result · harness CPU ≤8.9% (≤8000% ✅) · load 24/224 · mem 803G avail ✅
+- **Dual-key implementation**: `gw_proxy_dual.py` at `/nas_train/app.e0031982/harness_work/gw_proxy_dual.py` — tries project key first, on 429 immediately switches to personal key, if both 429 waits 60s and retries. No sleep-waiting on single key 429. Transparent to cline/run_verified_full.py (just talks to port 9100 as before).
+- **ETA**: 103 remaining cases serial @ workers=1 · avg ~3-5min/case → ~3-7h → completes tonight · project key 500M/5h budget, 458K used so far ✅ · personal key 100M/5h as fallback
 
 ## 🔴 429 污染修复 · wake877 13:04 · arm1 retry working (patch-produced ✅), bg script healthy
 
