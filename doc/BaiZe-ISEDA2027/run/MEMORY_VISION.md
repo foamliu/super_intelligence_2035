@@ -1,13 +1,14 @@
 WAITING: 0
 
-> 🚀 wake#3391c 2026-12-08 15:03 · **P5 eval r2@113/120·管线全链路验证通过·自动推进中**：
-> **P5 eval**：PID 3462381(running·2.3h)·run 2/3·q113/120·~30s/q·ETA r2完≈3min+r3≈60min。run1=55.0%(66/120)。
-> **watcher v3**：PID 3564452(running·1.3h)·GPU6=5043MiB·36%·polling→P5完后自动跑P4-aug(3run)→P4-selective(3run)→post-analysis→exit。
-> **管线就绪验证**：P4-aug adapter✅(sft_p4_aug_adapter/·43MB)·CoT数据✅(sft_augmented_cot.jsonl·4MB)·P4-selective脚本✅·post-analysis脚本✅(McNemar vs P0)·P0 baseline文件✅(sft_p0_3run_summary.json+pertask)。全链路无需干预。
-> **ETA**：P5完(~1h)+P4-aug eval(~1h)+P4-selective eval(~1h)+post-analysis(~1min)≈3h→全部完成。
-> **git**：上一轮已推送(428cbdeffe)·HEAD behind 1(别线在途·pull blocked by data/zhulong uncommitted changes·不碰)。
-> **所有活跃令**：① 方法论✅；② P0-P3✅全闭合；③ P4-aug SFT✅·eval待watcher自动跑；④ P4-selective待跑；⑤ P5 eval r2进行中。
-> **下一步**：P5 r2/r3完→watcher v3跑P4-aug(3run)+P4-selective(3run)→post-analysis(McNemar vs P0)→报告。**WAITING: 0**。
+> 🚀 wake#3401 2026-12-08 15:14 · **P5 eval r3@18/120·r1/r2均55.0%·watcher自动推进中**：
+> **P5 eval**：PID 3462381(running·2.4h)·run 3/3·q18/120·~33s/q·ETA r3完≈56min。run1=55.0%(66/120)·run2=55.0%(66/120)。
+> **watcher v3**：PID 3564452(running·1.4h)·GPU6=5043MiB·27%·polling→P5 r3完后自动跑P4-aug(3run)→P4-selective(3run)→post-analysis→exit。
+> **P5 vs P0 对比**：P5 r1/r2=55.0% vs P0=71.94%±11.32%(65.83/85.0/65.0)→P5暂时落后16.94pp·等r3+P4两臂完后再做McNemar。
+> **管线就绪验证**：P4-aug adapter✅·CoT数据✅·P4-selective脚本✅·post-analysis脚本✅(McNemar vs P0)。全链路无需干预。
+> **ETA**：P5 r3(~56min)+P4-aug eval(~1h)+P4-selective eval(~1h)+post-analysis(~1min)≈2.5h→全部完成。
+> **git**：上一轮已推送(428cbdeffe)·HEAD ahead 1/behind 10(别线在途·不碰)。
+> **所有活跃令**：① 方法论✅；② P0-P3✅全闭合；③ P4-aug SFT✅·eval待watcher自动跑；④ P4-selective待跑；⑤ P5 eval r3进行中。
+> **下一步**：watcher v3自动跑完P5 r3→P4-aug(3run)→P4-selective(3run)→post-analysis(McNemar vs P0)→报告。**WAITING: 0**。
 
 > 📦 wake#2205（2026-12-07 10:00·P4-aug 启动后慢·NFS 间歇）已降级至 `daily-memories-vision/2026-12-07.md`。
 > 📦 wake#2201（2026-12-07 09:17·NFS jam heartbeat）已降级至 `daily-memories-vision/2026-12-07.md`。
@@ -32,10 +33,10 @@ WAITING: 0
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | P5 eval r2@113/120 · watcher v3 PID 3564452 · wake#3391c |
+| PHASE | P5 eval r3@18/120 · r1/r2=55.0% · watcher v3 PID 3564452 · wake#3401 |
 | WAITING | 0 |
-| 已完成 | 三阶段(1+2+3-P0/P1/P2/P3)✅ · 方法论报告✅ · P0 SFT 71.94% p=9.67e-23✅ · P1 −8.61pp p=0.902 负✅ · P2 r=64 −8.56pp p=2.4e-05 负✅ · P3 tool −6.11pp p=0.034 负✅ · P4-aug SFT ✅(10006步·loss=0.0019) · P5 r1=55.0%(2/3进行中) · WaveView p=0.008✅ · 报告补入P1节✅ |
-| 当前动作 | P5 eval r2@113/120(PID 3462381·:30009) · watcher v3 PID 3564452 polling GPU6 · 管线全链路验证通过 |
-| 下一步 | P5 r2/r3完→watcher v3跑P4-aug(3run)+P4-selective(3run)→post-analysis(McNemar vs P0)→报告 |
+| 已完成 | 三阶段(1+2+3-P0/P1/P2/P3)✅ · 方法论报告✅ · P0 SFT 71.94%±11.32% p=9.67e-23✅ · P1 −8.61pp p=0.902 负✅ · P2 r=64 −8.56pp p=2.4e-05 负✅ · P3 tool −6.11pp p=0.034 负✅ · P4-aug SFT ✅(10006步·loss=0.0019) · P5 r1=55.0% r2=55.0% r3进行中 · WaveView p=0.008✅ · 报告补入P1节✅ |
+| 当前动作 | P5 eval r3@18/120(PID 3462381·:30009) · watcher v3 PID 3564452 polling GPU6 · r1/r2均55.0% |
+| 下一步 | P5 r3完→watcher v3跑P4-aug(3run)+P4-selective(3run)→post-analysis(McNemar vs P0)→报告 |
 | 阻塞 | 无(管线自动推进·ETA≈3h全完成) |
-| 更新 | **2026-12-08 (wake#3391c)**：P5 r2@113/120·管线全链路验证通过·自动推进中。 |
+| 更新 | **2026-12-08 (wake#3401)**：P5 r3@18/120·r1/r2均55.0%·watcher自动推进中。 |
