@@ -3,13 +3,34 @@
 WAITING: 0
 
 ```
-PHASE:        9×200 run3 恢复 · day mode (personal key 1 arm)
-已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 ✅ · 9×200 run3 981/1800 (paused)
-当前动作:     wake850 09:24 · wake849 状态误报已修正 · project key 401 dead(非"恢复") · personal key 429(recovery ~09:46) · 9个死 gw_proxy(全用 project key)已 kill · 1个新 gw_proxy:9106(personal key)已启动 · 0 predict running · 等 personal key 429 恢复
-下一步:       personal key 429 恢复后启动 arm2(29 pending) on port 9106 · day mode 1 arm serial
-阻塞:         personal key 429 (recovery ~09:46) · project key 401 dead
+PHASE:        429 污染修复 · rerun 121 cases (project key gw_proxy:9100)
+已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 ✅ · 9×200 run3 killed/paused · 121 429-suspect identified · rerun script launched
+当前动作:     wake851 10:04 · 9×200 run3 全部 killed · 项目级 key HTTP 200 ✅ · gw_proxy:9100 started (project key) · rerun_429_polluted.sh running (arm0 17 cases in progress) · 5 API calls OK no 429
+下一步:       等 rerun 121 cases 完成 → re-eval 9 arms → regenerate report (run2 v2) → resume 9×200 run3
+阻塞:         无 (project key 可用，rerun in background)
 ERROR_COUNT:  0
 ```
+
+## 🔴 429 污染修复 · wake851 10:04 · rerun 121 cases 启动
+
+- **时间**: 2026-12-08 10:04 CST
+- **用户令 2026-12-08 10:0x**: 立即停 9×200，重跑 121 个 429 污染 case
+- **执行结果**:
+  1. **9×200 run3 全部 killed** ✅ (7 个 predict 父进程 + 子进程)
+  2. **项目级 key 验证** ✅ HTTP 200 (`02_088EE9051…` base=`http://agi-gateway.cxmt.com/v1`)
+  3. **121 429-suspect cases 识别** ✅ (arm0=17/1=14/2=10/3=11/4=20/5=21/6=9/7=16/8=3, total=121)
+     - 识别方法: run2 空 patch + usage=None (没调过 API) + run1 同臂 resolved (证明能做出来)
+     - 写入 `rerun_429_suspect_arm{0-8}.txt`
+  4. **gw_proxy:9100 started** (project key, port=9100, upstream=`http://agi-gateway.cxmt.com/v1`)
+  5. **rerun_429_polluted.sh launched** (setsid, background)
+     - 逐臂串行: delete old pred → predict → count → next arm
+     - arm0 predict running (17 pending, 5 API calls OK, no 429)
+     - 完成后自动 re-eval 9 arms + regenerate report
+- **rerun script**: `swebench_verified_full/rerun_429_polluted.sh`
+- **gw_proxy**: PID 1559437 on port 9100
+- **rerun PID**: 1760079 (bash) → 1760159 (python3 predict arm0)
+- **ETA**: 121 cases × ~10min/case = ~20h serial (project key 5亿tok/5h 足够)
+- **9×200 run3**: paused, 等 121 rerun 完成后恢复
 
 ## ✅ 9×100 run2 eval + 报告 · wake848 08:55 · 全部确认完成
 
