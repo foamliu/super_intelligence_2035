@@ -39,12 +39,12 @@ code{background:#334155;padding:1px 5px;border-radius:3px;font-size:.85em}
 <body>
 
 <h1>Posttrain 线进展报告</h1>
-<p class="subtitle">2026-12-08 17:27 · BaiZe-ISEDA2027 · ISEDA §5 后训练 · 机器 10.252.32.17</p>
+<p class="subtitle">2026-12-08 17:45 · BaiZe-ISEDA2027 · ISEDA §5 后训练 · 机器 10.252.32.17</p>
 
 <h2>一句话状态</h2>
 <div class="callout callout-green">
 大模型 survey 收尾：Qwen4-35B-A3B 评分完成 = <strong>44.30%</strong>（70/158，1-run survey）。
-Qwen3.8-27B rerun2 + Mistral-24B rerun2 已于 16:52 重启，<strong>进行中</strong>（74/158 · 87/158，codegen 阶段）。大模型扩展 survey 令<strong>大部分闭合</strong>。主线 SFT/RL 阻塞于 pretrain ckpt（ETA ≈ 2027-01-02）。
+Qwen3.8-27B rerun2 + Mistral-24B rerun2 已于 16:52 重启，<strong>进行中</strong>（115/158 · 119/158，codegen 阶段，18 cline workers 活跃，已运行 ~53min）。大模型扩展 survey 令<strong>大部分闭合</strong>。主线 SFT/RL 阻塞于 pretrain ckpt（ETA ≈ 2027-01-02）。
 </div>
 
 <h2>一、已完成结果</h2>
@@ -76,9 +76,9 @@ Qwen3.8-27B rerun2 + Mistral-24B rerun2 已于 16:52 重启，<strong>进行中<
 <h3>1.3 大模型 Survey（4-35B，rerun2 进行中）</h3>
 <table>
 <tr><th>模型</th><th>参数</th><th>GPU</th><th>Pass@1</th><th>状态</th><th>备注</th></tr>
-<tr><td>Qwen3.8-27B</td><td>27B</td><td>0-3 (root SGLang)</td><td class="yellow">53.16%<br><span style="font-size:.7em;color:#f87171">⚠ MCP 缺陷口径</span></td><td><span class="tag tag-run">rerun2 进行中</span></td><td>84/158 正确（旧），100% MCP search_apis 失效污染 → rerun2 batch 165209 进行中（74/158）</td></tr>
+<tr><td>Qwen3.8-27B</td><td>27B</td><td>0-3 (root SGLang)</td><td class="yellow">53.16%<br><span style="font-size:.7em;color:#f87171">⚠ MCP 缺陷口径</span></td><td><span class="tag tag-run">rerun2 进行中</span></td><td>84/158 正确（旧），100% MCP search_apis 失效污染 → rerun2 batch 165209 进行中（115/158）</td></tr>
 <tr><td>Qwen4-35B-A3B</td><td>35B (A3B MoE)</td><td>4 (vLLM :8098)</td><td class="green">44.30%<br><span style="font-size:.7em;color:#fbbf24">⚠ 7% MCP 污染 caveat</span></td><td><span class="tag tag-done">DONE</span></td><td>70/158 正确，81 success / 58 fail / 19 timeout；成功生成代码中 86.42% 通过</td></tr>
-<tr><td>Mistral-Small-24B</td><td>24B</td><td>7 (vLLM :8095)</td><td class="yellow">2.53%<br><span style="font-size:.7em;color:#f87171">⚠ MCP 缺陷口径</span></td><td><span class="tag tag-run">rerun2 进行中</span></td><td>4/158 正确（旧），38 success / 72 fail / 48 timeout；MCP 23% 污染 → rerun2 batch 165210 进行中（87/158）</td></tr>
+<tr><td>Mistral-Small-24B</td><td>24B</td><td>7 (vLLM :8095)</td><td class="yellow">2.53%<br><span style="font-size:.7em;color:#f87171">⚠ MCP 缺陷口径</span></td><td><span class="tag tag-run">rerun2 进行中</span></td><td>4/158 正确（旧），38 success / 72 fail / 48 timeout；MCP 23% 污染 → rerun2 batch 165210 进行中（119/158）</td></tr>
 <tr><td>GLM-4-9B-Chat</td><td>9B</td><td>5 (vLLM :8096)</td><td class="red">0%</td><td><span class="tag tag-infra">INFRA</span></td><td>0 py files · hermes parser ≠ GLM-4 原生格式 · 全 158 题 tool call 未生效</td></tr>
 <tr><td>Qwen2.5-Coder-14B</td><td>14B</td><td>—</td><td class="red">0%</td><td><span class="tag tag-infra">INFRA</span></td><td>8/8 timeout（NFS 冷加载卡死），KILLED</td></tr>
 </table>
@@ -117,21 +117,21 @@ RL 基座 = MiniCPM5-2B / SFT step105。verl 0.4.0 GRPO 结论性 BLOCKED（list
 
 <div class="grid">
 <div class="stat"><div class="v green">44.30%</div><div class="l">Qwen4-35B-A3B 评分完成（70/158）</div></div>
-<div class="stat"><div class="v blue">74/158</div><div class="l">Qwen3.8-27B rerun2（batch 165209）</div></div>
-<div class="stat"><div class="v blue">87/158</div><div class="l">Mistral-24B rerun2（batch 165210）</div></div>
+<div class="stat"><div class="v blue">115/158</div><div class="l">Qwen3.8-27B rerun2（batch 165209）</div></div>
+<div class="stat"><div class="v blue">119/158</div><div class="l">Mistral-24B rerun2（batch 165210）</div></div>
 </div>
 
 <table>
 <tr><th>eval</th><th>batch</th><th>GPU</th><th>serve</th><th>进度</th><th>.py files</th><th>Pass@1</th><th>状态</th></tr>
 <tr><td>Qwen4-35B-A3B</td><td>074938</td><td>4</td><td>vLLM :8098</td><td>158/158</td><td>81</td><td class="green">44.30%</td><td><span class="tag tag-done">DONE · 70/158 correct</span></td></tr>
-<tr><td>Qwen3.8-27B rerun2</td><td>165209</td><td>0-3</td><td>SGLang :8099</td><td>74/158</td><td>—</td><td>—</td><td><span class="tag tag-run">IN PROGRESS · PID 3770455</span></td></tr>
-<tr><td>Mistral-24B rerun2</td><td>165210</td><td>7</td><td>vLLM :8095</td><td>87/158</td><td>—</td><td>—</td><td><span class="tag tag-run">IN PROGRESS · PID 3770516</span></td></tr>
+<tr><td>Qwen3.8-27B rerun2</td><td>165209</td><td>0-3</td><td>SGLang :8099</td><td>115/158</td><td>109</td><td>—</td><td><span class="tag tag-run">IN PROGRESS · PID 3770455</span></td></tr>
+<tr><td>Mistral-24B rerun2</td><td>165210</td><td>7</td><td>vLLM :8095</td><td>119/158</td><td>114</td><td>—</td><td><span class="tag tag-run">IN PROGRESS · PID 3770516</span></td></tr>
 <tr><td>GLM-4-9B</td><td>113123</td><td>5</td><td>vLLM :8096</td><td>158/158</td><td>0</td><td class="red">0%</td><td><span class="tag tag-infra">DONE · INFRA</span></td></tr>
 </table>
 
 <div class="callout callout-green">
 <strong>rerun2 已启动</strong>：16:52 重启 Qwen3.8-27B（PID 3770455, batch 165209, SGLang :8099）+ Mistral-24B（PID 3770516, batch 165210, vLLM :8095）。
-python symlink 已修复（→ <code>eda_fastmcp/.venv/bin/python</code>），pre-flight check 全过，<code>CLINE_DATA_DIR</code> 隔离到位。当前进度：Qwen3.8 74/158 · Mistral 87/158。
+python symlink 已修复（→ <code>eda_fastmcp/.venv/bin/python</code>），pre-flight check 全过，<code>CLINE_DATA_DIR</code> 隔离到位。当前进度：Qwen3.8 115/158（109 .py）· Mistral 119/158（114 .py）。18 个 cline worker 活跃，已运行 ~53min。
 </div>
 
 <h2>四、GPU 与资源状态</h2>
@@ -156,7 +156,7 @@ python symlink 已修复（→ <code>eda_fastmcp/.venv/bin/python</code>），pr
 
 <div class="callout callout-blue">
 <strong>卡点 2 · Qwen3.8 + Mistral rerun2 进行中</strong>：16:52 已重启（PID 3770455 / 3770516，batch 165209 / 165210），
-python symlink 修复 + pre-flight check 全过。当前 codegen 进度 74/158 + 87/158，预计数小时后完成 → 自动评分落盘。
+python symlink 修复 + pre-flight check 全过。当前 codegen 进度 115/158 + 119/158（18 workers 活跃，已运行 ~53min），预计 ~1 小时后完成 → 自动评分落盘。
 </div>
 
 <div class="callout callout-yellow">
@@ -244,7 +244,7 @@ python symlink 修复 + pre-flight check 全过。当前 codegen 进度 74/158 +
 </table>
 
 <div class="footer">
-Posttrain Line · 2026-12-08 17:27 CST · Machine: 10.252.32.17 · GPU 4-5<br>
+Posttrain Line · 2026-12-08 17:45 CST · Machine: 10.252.32.17 · GPU 4-5<br>
 生成方式：opencode agent · 数据来源：MEMORY_POSTTRAIN.md + eval batch 实测 + Qwen4 eval final_report.json
 </div>
 
