@@ -3,13 +3,26 @@
 WAITING: 0
 
 ```
-PHASE:        429 污染修复 · 双 key 轮换 rerun · arm0 17/17 ✅ · arm1 9/14 done + case 10/14 (django-11603) running · arms2-8 pending · 95/121 remaining
-已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 ✅ · 9×200 run3 killed/paused · 121 429-suspect identified · rerun lists ✅ · arm0 17/17 ✅ · arm1 9/14 done · all scripts committed to baize-llm git (8a3fb7f) + pushed ✅
-当前动作:     wake897 16:31 · rerun PID 3946874 alive ✅ (62min) · arm1 case 10/14 django-11603 running (PID 3930360, etimes 309s) · dual-key proxy port 9100 HTTP 200 ✅ · key1 429→key2 fallback working · CPU 3.8% ≤8000% ✅ · load 24/224 ✅ · mem 794G avail ✅
-下一步:       arm1 case 10/14 finish → 4 more arm1 → arms2-8 serial (95 cases) → eval 9 arms → regen report (run2 v2) → resume 9×200 run3
+PHASE:        429 污染修复 · 双 key 轮换 rerun · arm0 17/17 ✅ · arm1 12/14 done + case 13/14 (scikit-learn-11310) running · arms2-8 pending · 92/121 remaining
+已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 ✅ · 9×200 run3 killed/paused · 121 429-suspect identified · rerun lists ✅ · arm0 17/17 ✅ · arm1 12/14 done · all scripts committed to baize-llm git (8a3fb7f) + pushed ✅
+当前动作:     wake898 16:37 · rerun PID 3946874 alive ✅ (70min) · arm1 case 13/14 scikit-learn-11310 running (PID 453752, started 16:36) · dual-key proxy port 9100 HTTP 200 ✅ · key1 429→key2 fallback working · CPU max harness <1% ≤8000% ✅ · load 24.6/224 ✅ · mem 793G avail ✅
+下一步:       arm1 2 more cases → arms2-8 serial (92 cases) → eval 9 arms → regen report (run2 v2) → resume 9×200 run3
 阻塞:         无
 ERROR_COUNT:  0
 ```
+
+## 🔴 429 污染修复 · wake898 16:37 · rerun healthy, arm1 12/14 done, case 13/14 running
+
+- **wake898 16:37**: Rerun progressing well. Cleared false BLOCKED (port 9090 irrelevant — rerun uses dual-key proxy port 9100).
+  - rerun_429_dualkey.sh PID 3946874 (ppid=1, etimes≈4200s ~70min) alive ✅.
+  - arm1 progress: 6 SKIP + 6 completed (cases 7-12: 5 patches + 1 no-patch at 16:34). Now case 13/14 (scikit-learn-11310) running since 16:36.
+  - Cases 7-12 wall times: 1800s/555s/1141s/485s/55s/60s — variable but completing.
+  - Dual-key proxy port 9100 HTTP 200 ✅. gw_proxy_dual.py PID 3566007 alive ✅.
+  - arm1 no-patch case (case 10, 16:34) = ability failure (rc=0, not infra) — no retry per task order rules.
+  - Progress: arm0=17/17 ✅, arm1=12/14 + 1 running. **29/121 total done**, 92 remaining.
+  - ETA: 92 cases × ~5-10min serial ≈ 8-15h → completes tonight/tomorrow.
+  - Scripts committed to baize-llm git (8a3fb7f) + pushed ✅. User order 2026-12-08 satisfied.
+  - CPU self-check: max harness CPU <1% (run_single.py) ≤8000% ✅. Load 24.6/224. Mem 793G avail ✅.
 
 ## 🔴 429 污染修复 · wake897 16:31 · rerun healthy, arm1 case 10/14 running (309s), dual-key failover working
 
