@@ -4814,3 +4814,15 @@
 | 2026-12-08 | 微软服务故障致用户转向开源办公软件LibreOffice11月下载量与捐款数双创新高 | IT之家 `1/038/897` | news（第 426 轮 · §5） | https://www.ithome.com/1/038/897.htm |
 | 2026-12-08 | 亚马逊正测试能爬楼梯的四足轮式配送机器人可从货车驶出把包裹送到家门口 | IT之家 `1/038/767` | news（第 426 轮 · §6） | https://www.ithome.com/1/038/767.htm |
 | 2026-12-08 | 华为陈海波解读鸿蒙终端数破亿国产操作系统打破鸡生蛋困境 | IT之家 `1/038/892` | news（第 426 轮 · §6） | https://www.ithome.com/1/038/892.htm |
+| 2026-12-09 | 谷歌发布 Nano Banana 3 图像模型：精准创作控制、支持分层编辑 | IT之家 | news | https://www.ithome.com/1/038/949.htm |
+| 2026-12-09 | 新思科技 2026 财年全年归母净利润 7.9 亿美元，同比下降 40.88% | IT之家 | news | https://www.ithome.com/1/038/953.htm |
+| 2026-12-09 | Anthropic 收紧安全策略，禁止用户利用 Claude 研究通用加密标准的漏洞 | IT之家 | news | https://www.ithome.com/1/038/955.htm |
+| 2026-12-09 | OpenAI 与微软联手出击，用最新 AI 模型成功化解 .NET 严重安全危机 | IT之家 | news | https://www.ithome.com/1/038/954.htm |
+| 2026-12-09 | 卡巴斯基：2026 年平均每天新发现 52.2 万个恶意文件，AI 仿冒攻击增长 3 倍 | IT之家 | news | https://www.ithome.com/1/038/940.htm |
+| 2026-12-09 | 微软 AI 掌门人紧急发声：别让 AI 跑得比人类法律还快 | IT之家 | news | https://www.ithome.com/1/038/947.htm |
+| 2026-12-09 | 日本目标到 2035 财年建成 20GW AI 数据中心，将积极确保电力供给 | IT之家 | news | https://www.ithome.com/1/038/936.htm |
+| 2026-12-09 | Suno 支持 YouTube 限制 AI 音乐参与 Premium 订阅分成，引发用户强烈不满 | IT之家 | news | https://www.ithome.com/1/038/945.htm |
+| 2026-12-09 | 400 吨变压器卡在桥梁承重：亚马逊 AI 数据中心建设被卡脖子，美国电力变压器平均交货周期约 128 周 | IT之家 | news | https://www.ithome.com/1/038/944.htm |
+| 2026-12-09 | 天翼电信终端公司联合优必选发布人形机器人营业员“小优”，计划向全国数万家电信营业厅拓展 | IT之家 | news | https://www.ithome.com/1/038/935.htm |
+| 2026-12-09 | SIA & WSTS：全球半导体产业连续 20 个月扩张，10 月销售额环比增长 5.9% | IT之家 | news | https://www.ithome.com/1/038/922.htm |
+| 2026-12-09 | 全球智算网络跑出杭州黑马！95后团队手握超20万卡智算实战，带智算网络全链路硬核亮相迪拜 | 量子位 | news | https://www.qbitai.com/2026/12/516051.html |
