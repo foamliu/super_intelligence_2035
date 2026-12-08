@@ -1,6 +1,8 @@
-WAITING: 0 — **🟢 训练长跑健康(iter≈426200/700k·step≈7.8s·0NaN·16GPU全活(.12 8卡100%/.29 8卡97-100%)·ckpt=424000·next=426000(即刻)·next10k=430k(~13:10)·L1 420k DONE Avg=59.38%·L2 420k DONE Avg=21.0%·两autoqueue alive等430k·disk 24T avail(89%·212ckpt)·canary r1 PASS(overlap 4.185%)) · S1/S2重叠.npy已交付(4.1850%) · 12-07两条用户令均已完成 · ETA~2027-01-03(24.8d) · 下轮:训练看护·等430k(~13:10)→L1+L2 eval**
+WAITING: 0 — **🟢 训练长跑健康(iter≈426000/700k·step≈7.8s·0NaN·16GPU全活(.12 8卡100%/.29 8卡96-100%)·ckpt=424000·next=426000(即将)·next10k=430k(~13:10)·L1 420k DONE Avg=59.38%·L2 420k DONE Avg=21.0%·两autoqueue alive等430k·disk 24T avail(89%·212ckpt)·canary r1 PASS(overlap 4.185%)) · S1/S2重叠.npy已交付(4.1850%) · 12-07两条用户令均已完成 · ETA~2027-01-03(24.8d) · 下轮:训练看护·等430k(~13:10)→L1+L2 eval**
 
-> 📋 **#54200 心跳（04:52）· ✅ 监控轮·训练健康·两autoqueue alive等430k** · iter≈426200/700k(step 7.71-8.40s·avg~7.83s·0NaN·~928TFLOP/s) · 16GPU全活(.12 8卡100%·.29 8卡97-100%·~75GB/卡) · ckpt=424000·next=426000(即刻)·next10k=430k(~13:10) · L2 autoqueue(PID1025597·alive·sleeping)·L1 autoqueue(PID3110126·alive·sleeping)·等430k · eval未拖训练✅(step~7.8s·CPU-only·nice19) · disk 24T avail(89%·212ckpt) · log mtime 04:52 · **下轮**:训练看护·等430k(~13:10)→L1+L2 eval启动
+> 📋 **#54300 心跳（04:57）· ✅ 监控轮·训练健康·两autoqueue alive等430k** · iter≈426000/700k(step 7.74-7.96s·avg~7.83s·0NaN·~928TFLOP/s) · 16GPU全活(.12 8卡100%·.29 8卡96-100%·~75GB/卡) · ckpt=424000(saved 00:38)·next=426000(即将)·next10k=430k(~13:10) · L2 autoqueue(PID1025597·alive·sleeping)·L1 autoqueue(PID3110126·alive·sleeping)·等430k · eval未拖训练✅(step~7.8s·CPU-only·nice19) · disk 24T avail(89%·212ckpt) · log mtime 04:56 · **下轮**:训练看护·等430k(~13:10)→L1+L2 eval启动
+
+> 📦 #54200 心跳（04:52）· ✅ 监控轮·训练健康·两autoqueue alive等430k → 已归档
 
 > 📦 #54100 心跳（04:48）· ✅ 监控轮·训练健康·两autoqueue alive等430k → 已归档
 
