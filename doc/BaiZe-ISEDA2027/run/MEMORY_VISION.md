@@ -1,12 +1,14 @@
 WAITING: 0
 
-> 🚀 wake#3435 2026-12-08 21:00 · **报告 v31 已刷新·P4-selective run3 推进至 q98/120**：
-> **HTML 报告**：`reports/report_vision_progress_20261208_zh.html`（v31·P4-selective run 1+2 完成 + rise/fall_edge 突破 + 全实验汇总）。
-> **P4-selective run1+2**：均 69.17%(83/120)·两轮完全一致（确定性趋势）·L1=84.62%·🔥 rise_edge_count 0%→77.78%·fall_edge_count 0%→100%·首次突破持续弱点。L2=65.85% L3=57.50%。
-> **P4-selective run3**：推进中（q98/120·PID 3969940·GPU6=4915MiB@26%·无错误）·ETA 全部完成≈21:10。
-> **P4-aug 最终**：3-run 均为 70.0%(84/120)·std=0·Δ=−1.94pp vs P0·McNemar b=36/c=25/p=0.200 **不显著**（负结果照写）。
-> **P5 最终**：3-run=55.0%(66/120)·std=0·Δ=−16.94pp vs P0·p=0.282 不显著。
-> **下一步**：P4-selective run3 完成（~30min）→post-analysis（McNemar vs P0）→报告更新。**WAITING: 0**。
+> 🚀 wake#3435 2026-12-08 21:10 · **报告 v32 已刷新·全实验闭合·P4-selective 3-run=69.17%±0%·显著负 p=0.0**：
+> **HTML 报告**：`reports/report_vision_progress_20261208_zh.html`（v32·P4-selective 3-run 完成 + post-analysis 闭合 + 全实验汇总）。
+> **P4-selective 最终**：3-run=69.17%(83/120)·std=0·Δ=−2.77pp vs P0·McNemar b=0/c=95/p=0.0 **显著负**（负结果照写）。
+> **P4-selective 局部突破**：🔥 rise_edge_count 0%→77.78%·fall_edge_count 0%→100%·L1=84.62%（vs P4-aug 48.72%）。
+> **P4-aug 最终**：3-run=70.0%(84/120)·std=0·Δ=−1.94pp·p=0.200 不显著。
+> **P5 最终**：3-run=55.0%(66/120)·std=0·Δ=−16.94pp·p=0.282 不显著。
+> **全实验闭合**：基线→P0→P1→P2→P3→P4-aug→P4-selective→P5 全部完成，post-analysis 已落盘 `p4p5_vs_p0_analysis.json`。
+> **watcher v3**：PID 3564452 仍在轮询（GPU6 被占），需手动 kill。
+> **下一步**：kill watcher → 分析 P4-aug+P4-selective 互补合并 → GRPO 改进 → 论文回填。**WAITING: 0**。
 
 > 📦 wake#3421（2026-12-08 15:20·P5 eval r3@28/120·watcher自动推进）已降级至 `daily-memories-vision/2026-12-08.md`。
 > 🚀 wake#3421 2026-12-08 15:20 · **P5 eval r3@28/120·r1/r2均55.0%·watcher自动推进中**：

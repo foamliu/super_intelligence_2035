@@ -23,6 +23,29 @@
     ]
   },
   {
+    "experiment": "P4-selective",
+    "exp_mean": 0.6917,
+    "p0_mean": 0.7194,
+    "delta_pp": -2.77,
+    "mcnemar_b": 0,
+    "mcnemar_c": 95,
+    "mcnemar_p": 0.0,
+    "significant": true,
+    "cheat_rate": 0.0,
+    "n_runs": 3,
+    "n_questions": 0,
+    "exp_run_accs": [
+      0.6917,
+      0.6917,
+      0.6917
+    ],
+    "p0_run_accs": [
+      0.6583,
+      0.85,
+      0.65
+    ]
+  },
+  {
     "experiment": "P5-code",
     "exp_mean": 0.55,
     "p0_mean": 0.7194,
