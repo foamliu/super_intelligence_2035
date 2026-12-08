@@ -1,7 +1,50 @@
 # OPS INBOX — 运维下发命令（外部运维编辑，中继只读）
-<!-- RUN_ID: 353 -->## RUN_ID 353 — 诊断并拉起 .17 的 vision / posttrain loop（用户令 21:1x；先刷新修好的 auto-commit 脚本）
+<!-- RUN_ID: 354 -->## RUN_ID 354 — 纠正 353 的机器误判：非 .17 主机杀掉误起的 loop；.17 只补起不重启
 
 ```bash
+set -u
+H=$(hostname 2>/dev/null || echo '?')
+echo "[0] host=$H date=$(date '+%F %T')"
+cd /nas_train/app.e0031982/code/super_intelligence_2035 2>/dev/null || { echo NO_GIT_ROOT; exit 0; }
+REL=doc/BaiZe-ISEDA2027/run
+
+echo "== [1] restore auto-commit scripts from origin/main (verify content BEFORE writing) =="
+timeout 60 git fetch origin main >/dev/null 2>&1 || echo FETCH_FAILED
+for f in "$REL/baize_posttrain_loop.sh" "$REL/vision/vision_line_commit.sh"; do
+  if timeout 30 git show "origin/main:$f" > "$f.new" 2>/dev/null && grep -q 'apply -3' "$f.new"; then
+    cp -a "$f" "$f.bak.ops354" 2>/dev/null
+    mv "$f.new" "$f"
+    echo "RESTORED $f apply3=$(grep -c 'apply -3' "$f")"
+  else
+    echo "SKIP_RESTORE $f (blob lacks apply-3 / fetch failed)"; rm -f "$f.new"
+  fi
+done
+
+case "$H" in
+  *ap12*|*ap29*)
+    echo "== [2] host=$H : kill stray loops wrongly started by RUN_ID 353 =="
+    ps -eo pid,etimes,args | grep -E '[b]aize_(posttrain|vision)_loop\.sh' | cut -c1-120 || echo "none-before"
+    pkill -f baize_vision_loop.sh 2>/dev/null; sleep 2; pkill -KILL -f baize_vision_loop.sh 2>/dev/null
+    pkill -f baize_posttrain_loop.sh 2>/dev/null; sleep 2; pkill -KILL -f baize_posttrain_loop.sh 2>/dev/null
+    sleep 2
+    echo "-- after kill --"
+    ps -eo pid,etimes,args | grep -E '[b]aize_(posttrain|vision)_loop\.sh' | cut -c1-120 || echo "clean-none"
+    ;;
+  *)
+    echo "== [2] host=$H : diagnostics only (no kill, no start - avoids touching the real .17 loops) =="
+    ps -eo pid,etimes,args | grep -E '[b]aize_(posttrain|vision)_loop\.sh' | cut -c1-120 || echo "no loop proc"
+    pgrep -af 'opencode run --auto' | cut -c1-100 || echo "no opencode"
+    ;;
+esac
+
+echo "== [3] script git state =="
+git status --porcelain -- "$REL/baize_posttrain_loop.sh" "$REL/vision/vision_line_commit.sh" | head -5
+echo "=== DONE | $(date '+%F %T') ==="
+```
+
+<!-- RUN_ID: 353 -->## RUN_ID 353 — 诊断并拉起 .17 的 vision / posttrain loop（用户令 21:1x；先刷新修好的 auto-commit 脚本）
+
+```text
 set -u
 echo "[0] host=$(hostname) date=$(date '+%F %T')"
 cd /nas_train/app.e0031982/code/super_intelligence_2035 2>/dev/null || { echo "NO_GIT_ROOT"; exit 0; }
