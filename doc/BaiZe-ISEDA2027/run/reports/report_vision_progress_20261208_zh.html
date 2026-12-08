@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vision 线进展报告 · 2026-12-09（v42 · CUDA 驱动系统级死锁诊断 + 下一步计划）</title>
+<title>Vision 线进展报告 · 2026-12-09（v43 · P1 表格 p 值修正 + 论文 clean compile）</title>
 <style>
 :root{
   --bg:#0d1117; --card:#161b22; --border:#30363d; --text:#c9d1d9;
@@ -50,7 +50,7 @@ tr:hover{background:rgba(88,166,255,0.06)}
 
 <h1>Vision 线进展报告</h1>
 <div class="subtitle">
-  生成时间：2026-12-09 01:30（v42 · CUDA 驱动系统级死锁诊断：全 GPU 新上下文初始化挂起 · 三阶段任务全闭合 · P6 阻塞需运维介入） ·
+  生成时间：2026-12-09 02:15（v43 · P1 表格 p 值修正 + 论文 clean compile · GPU6 CUDA 仍死锁） ·
   模型：Qwen3.5-2B（多模态 VLM） ·
   GPU：.17 GPU6-7 ·
   评测服务：:30001（基线 VQA）/ :30008（P4-selective eval） ·
@@ -183,7 +183,7 @@ tr:hover{background:rgba(88,166,255,0.06)}
     <tr><td>最终 loss</td><td>0.0026</td><td>训练耗时</td><td>~1.1h (3961s)</td></tr>
   </table>
   <div class="warn">
-    <strong>负结果（如实报告）</strong>：P1 混合真实波形相比 P0 纯合成数据下降 8.61pp，但 McNemar p=0.902 <strong>不显著</strong>。<br>
+    <strong>负结果（如实报告）</strong>：P1 混合真实波形相比 P0 纯合成数据下降 8.61pp，McNemar p=0.011 <strong>显著负</strong>（§14 修正：旧 p=0.902 作废，从 scored 文件重算 b=32, c=14）。<br>
     可能原因：真实波形渲染多样性引入噪声；rank 翻倍导致过拟合；duty_cycle/high_time_fraction 仍为 0%。<br>
     <strong>数据源</strong>：<code>sft_p1_3run_summary.json</code> + <code>sft_p1_vs_p0_comparison.json</code>
   </div>
@@ -750,7 +750,7 @@ tr:hover{background:rgba(88,166,255,0.06)}
 </div>
 
 <div class="footer">
-  Vision 线进展报告 · 生成于 2026-12-09 01:30 · v42（CUDA 驱动系统级死锁诊断 + 下一步计划） ·
+  Vision 线进展报告 · 生成于 2026-12-09 02:15 · v43（P1 表格 p 值修正 + 论文 clean compile） ·
   数据源：vision/waveform_vqa_bench/ + vision/vqa_tool/p5_runs/ + vision/vqa_tool/waveview_selftest/<br>
   遵守：负结果照写 · cheat_rate=0 · 跨口径不混比 · 证据三件套（口径+落盘+复现）
 </div>
