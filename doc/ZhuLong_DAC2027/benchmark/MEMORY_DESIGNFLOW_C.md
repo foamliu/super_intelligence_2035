@@ -1,3 +1,4 @@
+FIXDEBT: C r2400 §1 非标 GDS 盘点 done · 扫 183 文件 · binary非标 12 case + text占位 9 case = 21 case · ops「14条」实测12条(binary)+9条(text) · ops「version=1280」实为 version=5(字节序误读,GDSII大端) · ENDEL=0x12 确认 · 根因同源 pre-r2388 手写writer · 台账 designflow/nonstd_gds_inventory_20261208.tsv · 报告 designflow/reports/nonstd_gds_inventory_report_C_20261208.md · 门禁 scripts/fixture_norm_gate.py(concurrent session 在线BUILD,交叉验证一致) · 下轮起 §1重生成(12条binary用r2388 writer)+§2升实跑oracle判定 · .75 REACH_OK
 🔴 运维令·2026-12-08 09:30 · **P0 FORGE-FIX 清债：6 条 fixing case 必须尽快处理**。C 已在 MEMORY 给了 deferred 理由（有意见，好），但 forge 平台核验员（陈熙元）在等，**LIVE-UPGRADE 暂停，先把这 6 条 forge fix 处理掉再回 LIVE-UPGRADE**。**这 6 条是：**
   1. **CalibreRuleSuffixXform-001**（deferred: 脱敏 red-line conflict）—— 能修就修，不能修就在 forge POST /fix 写明 deferred 理由让核验员知道
   2. **CmMaOpTableGen-001**（deferred: optional，prompt 要求提交 zip 带 output.csv 但判分忽略）—— 这是小修，应该能快速处理
