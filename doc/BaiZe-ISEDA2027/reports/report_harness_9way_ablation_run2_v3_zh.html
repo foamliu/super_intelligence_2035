@@ -21,23 +21,23 @@ tr:nth-child(even) { background: #f4f7fa; }
 
 <div class="selfcheck">
 <strong>自检行（Token 去重）</strong><br>
-records_total（含重复/超集）= 900 ｜
-records_unique（去重后，限 ablation_set_100）= 900 ｜
+records_total（含重复/超集）= 783 ｜
+records_unique（去重后，限 ablation_set_100）= 783 ｜
 dup_dropped = 0<br>
-断言 records_unique == N_cases(100×9=900)：✅ PASS<br>
-每个 (arm, case) 出现次数 == 1：✅ DEDUPE_PASS
-
+断言 records_unique == N_cases(100×9=900)：⚠️ FAIL (783≠900)<br>
+每个 (arm, case) 出现次数 == 1：⚠️ DEDUPE_FAIL
+<br>Offenders: arm0: 83≠100, arm1: 78≠100, arm2: 80≠100, arm3: 79≠100, arm4: 91≠100, arm5: 91≠100, arm6: 96≠100, arm7: 85≠100
 </div>
 
 <div class="note" style="background:#fff3cd;border-left-color:#ffc107;font-size:1.1em">
 <strong>v3 变更（2026-12-08 21:2x 用户令）</strong>：<br>
-A. 空 patch 重跑清单：共 170 个空 patch（17 ability_fail + 153 infra），已生成 rerun_empty_patch_arm&lt;0-8&gt;.txt<br>
+A. 空 patch 重跑清单：共 9 个空 patch（0 ability_fail + 9 infra），已生成 rerun_empty_patch_arm&lt;0-8&gt;.txt<br>
 B. Token 去重口径：去重键 = (arm, instance_id)，每 case 只取最后一次运行（按文件 mtime），跨 run 不累加<br>
 C. token 口径 = 每 (arm,case) 取最后一次运行；跨 run 不累加
 </div>
 
 <div class="meta">
-生成时间：2026-12-08 22:27 ｜ 模型：deepseek-v4-flash ｜ Run Tag：run2<br>
+生成时间：2026-12-09 00:53 ｜ 模型：deepseek-v4-flash ｜ Run Tag：run2<br>
 金标臂：arm8（cline-patched 3.0.76）｜ 固定 ablation set N=100 ｜ 清单 sha256：a88158d237824dfb…<br>
 消融变量：harness（zhulong vs cline-patched）× policy（none vs policy）× compaction（basic vs agentic）× thinking（low vs medium）<br>
 9 臂同一清单，分母=100，可直接横比<br>
@@ -47,33 +47,33 @@ C. token 口径 = 每 (arm,case) 取最后一次运行；跨 run 不累加
 <h2>A. 空 patch 重跑清单（Part A）</h2>
 <table>
 <thead><tr><th>臂</th><th>空 patch 总数</th><th>ability_fail（有 token）</th><th>infra（0 token）</th><th>重跑清单文件</th></tr></thead>
-<tbody><tr><td>arm0</td><td>20</td><td>2</td><td>18</td><td><a href='#'>rerun_empty_patch_arm0.txt</a></td></tr>
-<tr><td>arm1</td><td>26</td><td>4</td><td>22</td><td><a href='#'>rerun_empty_patch_arm1.txt</a></td></tr>
-<tr><td>arm2</td><td>27</td><td>2</td><td>25</td><td><a href='#'>rerun_empty_patch_arm2.txt</a></td></tr>
-<tr><td>arm3</td><td>24</td><td>0</td><td>24</td><td><a href='#'>rerun_empty_patch_arm3.txt</a></td></tr>
-<tr><td>arm4</td><td>15</td><td>0</td><td>15</td><td><a href='#'>rerun_empty_patch_arm4.txt</a></td></tr>
-<tr><td>arm5</td><td>18</td><td>1</td><td>17</td><td><a href='#'>rerun_empty_patch_arm5.txt</a></td></tr>
-<tr><td>arm6</td><td>9</td><td>1</td><td>8</td><td><a href='#'>rerun_empty_patch_arm6.txt</a></td></tr>
-<tr><td>arm7</td><td>19</td><td>1</td><td>18</td><td><a href='#'>rerun_empty_patch_arm7.txt</a></td></tr>
-<tr><td>arm8</td><td>12</td><td>6</td><td>6</td><td><a href='#'>rerun_empty_patch_arm8.txt</a></td></tr>
+<tbody><tr><td>arm0</td><td>2</td><td>0</td><td>2</td><td><a href='#'>rerun_empty_patch_arm0.txt</a></td></tr>
+<tr><td>arm1</td><td>0</td><td>0</td><td>0</td><td><a href='#'>rerun_empty_patch_arm1.txt</a></td></tr>
+<tr><td>arm2</td><td>0</td><td>0</td><td>0</td><td><a href='#'>rerun_empty_patch_arm2.txt</a></td></tr>
+<tr><td>arm3</td><td>0</td><td>0</td><td>0</td><td><a href='#'>rerun_empty_patch_arm3.txt</a></td></tr>
+<tr><td>arm4</td><td>2</td><td>0</td><td>2</td><td><a href='#'>rerun_empty_patch_arm4.txt</a></td></tr>
+<tr><td>arm5</td><td>3</td><td>0</td><td>3</td><td><a href='#'>rerun_empty_patch_arm5.txt</a></td></tr>
+<tr><td>arm6</td><td>1</td><td>0</td><td>1</td><td><a href='#'>rerun_empty_patch_arm6.txt</a></td></tr>
+<tr><td>arm7</td><td>1</td><td>0</td><td>1</td><td><a href='#'>rerun_empty_patch_arm7.txt</a></td></tr>
+<tr><td>arm8</td><td>0</td><td>0</td><td>0</td><td><a href='#'>rerun_empty_patch_arm8.txt</a></td></tr>
 </tbody></table>
 <div class="meta">
-总计：170 空 patch（17 ability_fail + 153 infra）。<br>
+总计：9 空 patch（0 ability_fail + 9 infra）。<br>
 ability_fail = 模型调过 API（total_tokens &gt; 0）但未产出 patch = 能力问题；infra = 未调 API（total_tokens=0）= 429/网络/沙箱等基础设施问题。<br>
-121-case 429-rerun 已完成（wake922），但仍有 170 个空 patch（含 121-rerun 后仍空的 4 个 + 从未重跑的 166 个）。重跑进行中。
+121-case 429-rerun 已完成（wake922），但仍有 9 个空 patch（含 121-rerun 后仍空的 4 个 + 从未重跑的 5 个）。重跑进行中。
 </div>
 
 <h2>B. Token 去重自检（Part B）</h2>
 <table>
 <thead><tr><th>臂</th><th>records_total</th><th>records_unique</th><th>dup_dropped</th><th>在 ablation_set 内</th><th>在 ablation_set 外</th><th>实际重复 iid 数</th><th>状态</th></tr></thead>
-<tbody><tr><td>arm0</td><td>100</td><td>100</td><td>0</td><td>100</td><td>0</td><td>0</td><td>✅ OK</td></tr>
-<tr><td>arm1</td><td>100</td><td>100</td><td>0</td><td>100</td><td>0</td><td>0</td><td>✅ OK</td></tr>
-<tr><td>arm2</td><td>100</td><td>100</td><td>0</td><td>100</td><td>0</td><td>0</td><td>✅ OK</td></tr>
-<tr><td>arm3</td><td>100</td><td>100</td><td>0</td><td>100</td><td>0</td><td>0</td><td>✅ OK</td></tr>
-<tr><td>arm4</td><td>100</td><td>100</td><td>0</td><td>100</td><td>0</td><td>0</td><td>✅ OK</td></tr>
-<tr><td>arm5</td><td>100</td><td>100</td><td>0</td><td>100</td><td>0</td><td>0</td><td>✅ OK</td></tr>
-<tr><td>arm6</td><td>100</td><td>100</td><td>0</td><td>100</td><td>0</td><td>0</td><td>✅ OK</td></tr>
-<tr><td>arm7</td><td>100</td><td>100</td><td>0</td><td>100</td><td>0</td><td>0</td><td>✅ OK</td></tr>
+<tbody><tr><td>arm0</td><td>83</td><td>83</td><td>0</td><td>83</td><td>0</td><td>0</td><td>⚠️ CHECK</td></tr>
+<tr><td>arm1</td><td>78</td><td>78</td><td>0</td><td>78</td><td>0</td><td>0</td><td>⚠️ CHECK</td></tr>
+<tr><td>arm2</td><td>80</td><td>80</td><td>0</td><td>80</td><td>0</td><td>0</td><td>⚠️ CHECK</td></tr>
+<tr><td>arm3</td><td>79</td><td>79</td><td>0</td><td>79</td><td>0</td><td>0</td><td>⚠️ CHECK</td></tr>
+<tr><td>arm4</td><td>91</td><td>91</td><td>0</td><td>91</td><td>0</td><td>0</td><td>⚠️ CHECK</td></tr>
+<tr><td>arm5</td><td>91</td><td>91</td><td>0</td><td>91</td><td>0</td><td>0</td><td>⚠️ CHECK</td></tr>
+<tr><td>arm6</td><td>96</td><td>96</td><td>0</td><td>96</td><td>0</td><td>0</td><td>⚠️ CHECK</td></tr>
+<tr><td>arm7</td><td>85</td><td>85</td><td>0</td><td>85</td><td>0</td><td>0</td><td>⚠️ CHECK</td></tr>
 <tr><td>arm8</td><td>100</td><td>100</td><td>0</td><td>100</td><td>0</td><td>0</td><td>✅ OK</td></tr>
 </tbody></table>
 <div class="meta">
@@ -86,11 +86,11 @@ records_total = 目录中所有 prediction 文件数；records_unique = 过滤�
 <div class="obs" style="background:#e6f7ff;border-left-color:#1890ff">
 <p><strong>1. 最高通过率：arm6 = 59%（59/100）</strong>
 — 配置：zhulong/policy/agentic/low</p>
-<p><strong>2. 最高 token 效率：arm4 = 3.6M/解题</strong>
-— 通过 56 题，总 token 202.7M，配置：zhulong/policy/basic/low</p>
-<p><strong>3. 最低 token 消耗：arm1 = 180.6M</strong>
+<p><strong>2. 最高 token 效率：arm1 = 3.4M/解题</strong>
+— 通过 48 题，总 token 161.9M，配置：zhulong/none/basic/medium</p>
+<p><strong>3. 最低 token 消耗：arm1 = 161.9M</strong>
 — 通过 48 题，配置：zhulong/none/basic/medium</p>
-<p><strong>4. 9 臂平均</strong>：通过 54 题，平均 token 223.9M</p>
+<p><strong>4. 9 臂平均</strong>：通过 54 题，平均 token 219.4M</p>
 </div>
 
 <h2>主表：9 臂 Pass@1 + Token 成本（run2 v3，去重后）</h2>
@@ -103,15 +103,15 @@ records_total = 目录中所有 prediction 文件数；records_unique = 过滤�
 <tr><th>run2</th><th>run1</th><th>Δ</th>
 <th>Input tok</th><th>Output tok</th><th>Total tok</th><th>API calls</th><th>tok/解题</th>
 <th>Mean</th><th>Median</th></tr></thead>
-<tbody><tr><td>arm6</td><td>zhulong/policy/agentic/low</td><td>59/100</td><td><strong>59%</strong></td><td>52%</td><td><span style='color:red'>+7pp</span></td><td>8</td><td>91</td><td>86/100</td><td>223.4M</td><td>6.5M</td><td>229.9M</td><td>8,778</td><td>3.9M</td><td>2.3M</td><td>1.6M</td></tr>
-<tr><td>arm5</td><td>zhulong/policy/basic/medium</td><td>58/100</td><td><strong>58%</strong></td><td>51%</td><td><span style='color:red'>+7pp</span></td><td>17</td><td>82</td><td>81/100</td><td>289.6M</td><td>8.7M</td><td>298.3M</td><td>14,686</td><td>5.1M</td><td>3.0M</td><td>1.0M</td></tr>
-<tr><td>arm8</td><td>cline-patched/none/basic/medium</td><td>58/100</td><td><strong>58%</strong></td><td>58%</td><td>0</td><td>6</td><td>88</td><td>94/100</td><td>228.9M</td><td>3.1M</td><td>232.0M</td><td>5,025</td><td>4.0M</td><td>2.3M</td><td>995.3K</td></tr>
-<tr><td>arm0</td><td>zhulong/none/basic/low</td><td>56/100</td><td><strong>56%</strong></td><td>52%</td><td><span style='color:red'>+4pp</span></td><td>18</td><td>80</td><td>55/100</td><td>213.6M</td><td>5.8M</td><td>219.5M</td><td>8,350</td><td>3.9M</td><td>2.2M</td><td>320.2K</td></tr>
-<tr><td>arm4</td><td>zhulong/policy/basic/low</td><td>56/100</td><td><strong>56%</strong></td><td>60%</td><td><span style='color:green'>-4pp</span></td><td>15</td><td>85</td><td>66/100</td><td>196.4M</td><td>6.3M</td><td>202.7M</td><td>7,588</td><td>3.6M</td><td>2.0M</td><td>613.5K</td></tr>
-<tr><td>arm7</td><td>zhulong/policy/agentic/medium</td><td>53/100</td><td><strong>53%</strong></td><td>50%</td><td><span style='color:red'>+3pp</span></td><td>18</td><td>81</td><td>74/100</td><td>254.8M</td><td>8.1M</td><td>262.8M</td><td>11,379</td><td>5.0M</td><td>2.6M</td><td>797.4K</td></tr>
-<tr><td>arm1</td><td>zhulong/none/basic/medium</td><td>48/100</td><td><strong>48%</strong></td><td>46%</td><td><span style='color:red'>+2pp</span></td><td>22</td><td>74</td><td>66/100</td><td>175.3M</td><td>5.3M</td><td>180.6M</td><td>8,572</td><td>3.8M</td><td>1.8M</td><td>434.7K</td></tr>
-<tr><td>arm2</td><td>zhulong/none/agentic/low</td><td>47/100</td><td><strong>47%</strong></td><td>46%</td><td><span style='color:red'>+1pp</span></td><td>25</td><td>73</td><td>63/100</td><td>187.0M</td><td>5.4M</td><td>192.5M</td><td>7,761</td><td>4.1M</td><td>1.9M</td><td>532.9K</td></tr>
-<tr><td>arm3</td><td>zhulong/none/agentic/medium</td><td>47/100</td><td><strong>47%</strong></td><td>48%</td><td><span style='color:green'>-1pp</span></td><td>24</td><td>76</td><td>60/100</td><td>190.0M</td><td>6.6M</td><td>196.5M</td><td>9,534</td><td>4.2M</td><td>2.0M</td><td>410.8K</td></tr>
+<tbody><tr><td>arm6</td><td>zhulong/policy/agentic/low</td><td>59/100</td><td><strong>59%</strong></td><td>52%</td><td><span style='color:red'>+7pp</span></td><td>8</td><td>95</td><td>85/100</td><td>220.9M</td><td>6.5M</td><td>227.4M</td><td>8,727</td><td>3.9M</td><td>2.4M</td><td>1.7M</td></tr>
+<tr><td>arm5</td><td>zhulong/policy/basic/medium</td><td>58/100</td><td><strong>58%</strong></td><td>51%</td><td><span style='color:red'>+7pp</span></td><td>17</td><td>88</td><td>80/100</td><td>285.9M</td><td>8.4M</td><td>294.3M</td><td>14,186</td><td>5.1M</td><td>3.2M</td><td>1.6M</td></tr>
+<tr><td>arm8</td><td>cline-patched/none/basic/medium</td><td>58/100</td><td><strong>58%</strong></td><td>58%</td><td>0</td><td>6</td><td>100</td><td>88/100</td><td>228.4M</td><td>3.1M</td><td>231.4M</td><td>4,986</td><td>4.0M</td><td>2.3M</td><td>995.3K</td></tr>
+<tr><td>arm0</td><td>zhulong/none/basic/low</td><td>56/100</td><td><strong>56%</strong></td><td>52%</td><td><span style='color:red'>+4pp</span></td><td>18</td><td>81</td><td>53/100</td><td>201.8M</td><td>5.3M</td><td>207.1M</td><td>7,825</td><td>3.7M</td><td>2.5M</td><td>665.0K</td></tr>
+<tr><td>arm4</td><td>zhulong/policy/basic/low</td><td>56/100</td><td><strong>56%</strong></td><td>60%</td><td><span style='color:green'>-4pp</span></td><td>15</td><td>89</td><td>66/100</td><td>196.4M</td><td>6.3M</td><td>202.7M</td><td>7,588</td><td>3.6M</td><td>2.2M</td><td>788.8K</td></tr>
+<tr><td>arm7</td><td>zhulong/policy/agentic/medium</td><td>53/100</td><td><strong>53%</strong></td><td>50%</td><td><span style='color:red'>+3pp</span></td><td>18</td><td>84</td><td>73/100</td><td>253.7M</td><td>8.0M</td><td>261.7M</td><td>11,355</td><td>4.9M</td><td>3.1M</td><td>1.1M</td></tr>
+<tr><td>arm1</td><td>zhulong/none/basic/medium</td><td>48/100</td><td><strong>48%</strong></td><td>46%</td><td><span style='color:red'>+2pp</span></td><td>22</td><td>78</td><td>62/100</td><td>157.1M</td><td>4.9M</td><td>161.9M</td><td>7,540</td><td>3.4M</td><td>2.1M</td><td>700.7K</td></tr>
+<tr><td>arm2</td><td>zhulong/none/agentic/low</td><td>47/100</td><td><strong>47%</strong></td><td>46%</td><td><span style='color:red'>+1pp</span></td><td>25</td><td>80</td><td>61/100</td><td>186.5M</td><td>5.4M</td><td>191.9M</td><td>7,740</td><td>4.1M</td><td>2.4M</td><td>1.1M</td></tr>
+<tr><td>arm3</td><td>zhulong/none/agentic/medium</td><td>47/100</td><td><strong>47%</strong></td><td>48%</td><td><span style='color:green'>-1pp</span></td><td>24</td><td>79</td><td>60/100</td><td>190.0M</td><td>6.6M</td><td>196.5M</td><td>9,534</td><td>4.2M</td><td>2.5M</td><td>941.7K</td></tr>
 </tbody></table>
 <div class="meta">Δ = run2 Pass@1 - run1 Pass@1（正值=run2更高，负值=run2更低）。tok/解题 = total_tokens / resolved 数。Mean/Median = 每 case token 均值/中位数（含 0-token case）。</div>
 
