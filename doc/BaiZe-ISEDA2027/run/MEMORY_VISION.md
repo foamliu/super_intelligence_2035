@@ -1,5 +1,9 @@
 WAITING: 0
 
+> 🚀 wake#3501 2026-12-09 01:30 · **CUDA 驱动系统级死锁诊断 + 报告 v42**：
+> **新发现**：此前报告仅 GPU6 CUDA 挂起。本轮诊断发现**全机所有 GPU 的 新 CUDA 上下文初始化均挂起**（GPU0/5/6 测试 `torch.zeros` → 15-30s 超时无响应）。现有进程（sglang GPU0-3 / vLLM GPU4 / Mistral GPU7）已有上下文正常工作，仅新上下文创建死锁。ECC=0 排除硬件故障。**根因 = 系统级 CUDA 驱动死锁**，需 `sudo nvidia-smi -r` 或重启。
+> **报告 v42**：更新 GPU 诊断表（全 GPU CUDA 状态）+ 下一步计划表。用户令「写中文 HTML 进展报告」持续维护中。**WAITING: 0**。
+
 > 🚀 wake#3500 2026-12-09 01:1x · **McNemar p 值修正 + 论文回填 6_domain_rl.tex + GPU6 CUDA 仍挂起**：
 > **McNemar 修正**：回填论文时发现旧对比文件损坏（b/c 不一致/截断），从 `*_run{1,2,3}_scored.json` 重算 majority-vote McNemar（113 共同题）。**修正 3 处**：P1 旧 p=0.902(NS) → **p=0.011(显著负)**；P4-sel 旧 p=0.0(显著负) → **p=0.121(NS)**；P5 旧 p=0.282(NS) → **p=2.0e-4(显著负)**。落盘 `vision/waveform_vqa_bench/verified_mcnemar_vs_p0.json`。
 > **论文回填**：`NeurIPS2027/6_domain_rl.tex` 新增「Waveform VQA benchmark and GPU-scale adaptation」段 + 新表 `tab:waveform-vqa-gpu`（10 行 baseline→P5→Oracle）+ 更新 Honest status 覆盖 CPU+GPU 两尺度。核心叙事：SFT +64.2pp(p<1e-22) 主导；六适配臂无一超越（4 显著负/2 NS）；Oracle 87.50% 互补；P6 BLOCKED。
