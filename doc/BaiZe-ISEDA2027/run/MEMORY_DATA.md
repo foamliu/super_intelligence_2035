@@ -4,7 +4,7 @@ WAITING: 1
 
 > ## ✅ D1+D2 数据准备全部完成 · 健康复验通过（R2543, Dec8 15:55）
 >
-> **本轮复验**（R2543, Dec8 15:55）：S2 训练在跑（.12 torchrun 2-node 16×GPU, 4× pretrain_launcher PID 2183981-984 active since Dec07, iter ~418k/700k）。D2 6/6 `*_text_document.done` 全部确认在盘 `/nas_user/.../baize-data/tokenized/d2_sources/{longalign,nextlong,mixcontext,wholebooks,prolong,synth_retrieval}/`。D1 8/8 `.done` 全部确认在盘 `d1_sources/{MetaMathQA,AgentInstruct,Magicoder,NuminaMath-CoT,CodeContests,OpenMathInstruct-2,OpenCodeReasoning,AgentTrove}/`。prolong .bin=123,323,235,748 bytes (123.3GB)。D2 blend TSV 在盘 `/nas_train/.../code/baize-llm/configs/blend_d2_template.tsv`(44行)。无分词/regen/merge 进程。/nas_user 81%(23T free) /nas_train 89%(24T free)。两条 2026-12-07 用户令均已交付完毕。
+> **本轮复验**（R2544, Dec8 16:02）：S2 训练在跑（44 procs match pretrain_launcher/torchrun）。D2 6/6 `.done`+.bin 全部确认在盘 `/nas_user/app.e0031982/datasets/baize-data/tokenized/d2_sources/`（longalign 615MB / nextlong 17.3GB / mixcontext 36.8GB / wholebooks 73.8GB / prolong 123.3GB / synth_retrieval 2.5GB）。D1 8/8 `.done` 全部确认在盘 `d1_sources/`。D2 blend TSV 在盘 `code/baize-llm/configs/blend_d2_template.tsv`(59行)。无分词/regen/merge 进程。/nas_user 81%(23T free) /nas_train 89%(24T free)。两条 2026-12-07 用户令均已交付完毕。
 > **下一步**：无（D1+D2 数据准备全部完成）。等 S2 训练完成(ETA~2027-01-02，当前 iter 418k/700k)后启动 Decay。CLAMP shim v2(0% 重叠) 待用户批准部署。
 
 > ## ✅ D2 全部完成（2026-12-07）· 6/6 D2 源 DONE · prolong 8/8 chunks merged 30.83B tok · gen_blend --verify PASS · D1 8/8 DONE + gen_blend PASS
@@ -47,7 +47,7 @@ WAITING: 1
 ```
 PHASE:        ✅ D1+D2 数据准备全部完成 · 6/6 D2 源 DONE · 8/8 D1 源 DONE · D1+D2 gen_blend --verify PASS · DECAY_D1D2_PLAN.md 已回填 · 等 S2 完成(ETA~2027-01-02)后启动 Decay
 已完成:       D2 6/6 源分词 · prolong 8/8 chunks merged(30.83B tok) · c5/c6 .idx 从 .bin 重建 · D2 blend TSV(14源/prop=1.000) · D2 gen_blend --verify PASS · D1 8/8 DONE · D1 gen_blend --verify PASS(22源/212 shard) · DECAY_D1D2_PLAN.md D2 token 数已回填(63.57B) · OpenCodeReasoning .done 修复(0B→正确token数)
-当前动作:     R2543 Dec8 15:55：唤醒复验 — S2 训练在跑(4× pretrain_launcher PID 2183981-984 active since Dec07, iter ~418k/700k)。D2 6/6 .done 确认在盘(/nas_user/.../d2_sources/)，prolong .bin=123.3GB。D1 8/8 .done 确认在盘(d1_sources/)。D2 blend TSV 在盘(44行)。无分词/regen/merge 进程。/nas_user 81%(23T free) /nas_train 89%(24T free)。状态无变化。
+当前动作:     R2544 Dec8 16:02：唤醒复验 — S2 训练在跑(44 procs)。D2 6/6 .done+.bin 确认在盘(/nas_user/app.e0031982/datasets/baize-data/tokenized/d2_sources/)，prolong .bin=123.3GB。D1 8/8 .done 确认在盘(d1_sources/)。D2 blend TSV 在盘(59行)。无分词/regen/merge 进程。/nas_user 81%(23T free) /nas_train 89%(24T free)。状态无变化。
 下一步:       无（D1+D2 数据准备全部完成）。等 S2 训练完成(ETA~2027-01-02, iter 418k/700k)后启动 Decay 训练。CLAMP shim v2(0% 重叠) 待用户批准部署；S1/S2 重叠已定稿 4.1850%。
 阻塞:         真外部阻塞：等 S2 训练完成(ETA~2027-01-02)
 ERROR_COUNT:  0
