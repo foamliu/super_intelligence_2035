@@ -4,32 +4,30 @@ WAITING: 0
 
 ```
 PHASE:        429 污染修复 · rerun 121 cases (project key gw_proxy:9100)
-已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 ✅ · 9×200 run3 killed/paused · 121 429-suspect identified · rerun running (wake855)
-当前动作:     wake855 10:26 · rerun PID 1760079 arm0 case 1/17 (astropy-7671, 16min in) · API 82/5min 0 errors HTTP 200 · gw_proxy:9100 PID 1559437 project key ✅ · 9×200 run3 无进程
+已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 ✅ · 9×200 run3 killed/paused · 121 429-suspect identified · rerun running (wake856)
+当前动作:     wake856 10:31 · rerun PID 1760079 arm0 case 1/17 (astropy-7671, 21min in) · API 566 calls total 0 errors HTTP 200 · gw_proxy:9100 PID 1559437 project key ✅ · 9×200 run3 无进程
 下一步:       等 rerun 121 cases 完成 → re-eval 9 arms → regenerate report (run2 v2) → resume 9×200 run3
 阻塞:         无 (project key 可用，rerun in background)
 ERROR_COUNT:  0
 ```
 
-## 🔴 429 污染修复 · wake855 10:26 · rerun healthy, arm0 case 1/17 in progress
+## 🔴 429 污染修复 · wake856 10:31 · rerun healthy, arm0 case 1/17 in progress
 
 - **wake851 10:04**: launched rerun script, died when opencode session killed
 - **wake852 10:11**: relaunched rerun (PID 1760079)
 - **wake853 10:16**: killed duplicate PID 2244457; confirmed rerun healthy (184 calls/5min)
 - **wake854 10:21**: rerun healthy, arm0 on case 1/17 (astropy-7671, 16min elapsed)
 - **wake855 10:26**: rerun still healthy, arm0 case 1/17 still in progress (no new prediction files yet)
-  - gw_proxy:9100 (PID 1559437) project key `02_088EE…78d3` upstream `http://agi-gateway.cxmt.com/v1` ✅
-  - API calls: 82 in last 5min, 0 errors, all HTTP 200, 1.34M tok/5min, last call 3s ago ✅
-  - 10min window: 175 calls, 0 errors, 2.26M tok
-  - Total since rerun start: 522 calls, 7.54M tokens
-  - System: load 23.81/224 · mem 1143G/2015G (810G avail) · no runaway processes
+- **wake856 10:31**: rerun healthy, arm0 case 1/17 still in progress (21min elapsed, timeout=30min)
+  - gw_proxy:9100 (PID 1559437) project key upstream `http://agi-gateway.cxmt.com/v1` ✅
+  - API calls: 566 total since rerun start, 0 errors, all HTTP 200, last call 1min ago ✅
+  - System: load ~24/224 · mem ~1143G/2015G · no runaway processes
   - 9×200 run3: no processes running ✅ (paused per user order)
   - rerun script auto-proceeds: 9 arms predict (serial) → 9 arms eval → report regen
-- **rerun script**: `swebench_verified_full/rerun_429_polluted.sh` (PID 1760079, etimes 1181s)
+- **rerun script**: `swebench_verified_full/rerun_429_polluted.sh` (PID 1760079, etimes ~27min)
 - **arm0 predict**: PID 1760159, `run_verified_full.py predict --harness zhulong --workers 1 --ids-file rerun_429_suspect_arm0.txt`
 - **gw_proxy**: PID 1559437 on port 9100 (project key, GW_UPSTREAM=http://agi-gateway.cxmt.com/v1)
-- **resume logic verified**: suspect case individual prediction files are MISSING (not in individual .json, only in combined predictions_zhulong.json) → is_predicted() returns False → correctly added to pending → rerun will create fresh prediction files
-- **ETA**: 121 cases serial, ~10min/case ≈ 20h (project key 5亿tok/5h 足够)
+- **ETA**: 121 cases serial, ~10-20min/case ≈ 20-40h (project key 5亿tok/5h 足够)
 - **9×200 run3**: paused (no processes running), 等 121 rerun 完成后恢复
 
 ## ✅ 9×100 run2 eval + 报告 · wake848 08:55 · 全部确认完成
