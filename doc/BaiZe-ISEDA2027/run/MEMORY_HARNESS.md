@@ -3,15 +3,19 @@
 WAITING: 0
 
 ```
-PHASE:        429 污染修复 · rerun 121 cases · arm0 14/17 done (personal key) → arms1-8 pending (project key, script launched)
-已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 ✅ · 9×200 run3 killed/paused · 121 429-suspect identified · arm0 14/17 rerun done (personal key) · background rerun script launched (PID 3387191)
-当前动作:     wake875 12:24 · arm0 14/17 done (personal key, 69.4M/100M tok, 3 remaining) · bg script PID 3387191 waiting for arm0 to finish → will switch to project key (currently 429, resets ~12:47) → run arms1-8 serial → re-eval 9 arms → regen report · 9×200 run3 no processes ✅
-下一步:       arm0 finishes (~15min) → script switches gw_proxy to project key → arms1-8 (104 cases, ~6h) → re-eval → report (run2 v2) → resume 9×200 run3
-阻塞:         无 (bg script handles key switching + retry; project key resets ~12:47)
+PHASE:        429 污染修复 · rerun 121 cases · arm0 16/17 done (personal key, last case in progress) → arms1-8 pending (bg script PID 3387191 waiting)
+已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 ✅ · 9×200 run3 killed/paused · 121 429-suspect identified · rerun lists ✅ · arm0 16/17 rerun done (personal key) · bg script launched (PID 3387191)
+当前动作:     wake876 12:32 · arm0 16/17 done (personal key, 73.3M/100M tok, 1 remaining: pylint-dev__pylint-6386 in progress) · bg script PID 3387191 waiting for arm0 PID 3794059 → kill personal gw_proxy → wait project key → run arms1-8 serial → re-eval 9 arms → regen report · 5min sliding: 43 calls 0 429s ✅ · 9×200 run3 no processes ✅
+下一步:       arm0 last case finishes → script switches to project key → arms1-8 (104 cases) → re-eval → report (run2 v2) → resume 9×200 run3
+阻塞:         无 (bg script handles key switching + retry automatically)
 ERROR_COUNT:  0
 ```
 
-## 🔴 429 污染修复 · wake875 12:24 · arm0 14/17 done, bg rerun script launched (PID 3387191), project key 429 resets ~12:47
+## 🔴 429 污染修复 · wake876 12:32 · arm0 16/17 done, last case in progress, bg script healthy
+
+- **wake876 12:32**: arm0 16/17 rerun done (personal key, 73.3M/100M tok = 73.3%, 1 remaining: pylint-dev__pylint-6386 in progress, cline PID 3582120 actively calling API) · all 16 rerun cases have non-empty patches ✅ · gw_proxy:9100 PID 3695586 personal key ✅ · 1732 calls, 0 429s, 5min sliding window: 43 calls 0 429s ✅ NOT stuck · bg script PID 3387191 (rerun_429_all_arms.sh) waiting for arm0 PID 3794059 → will kill personal gw_proxy → wait project key → start project gw_proxy → run arms1-8 (104 cases) → re-eval 9 arms → regen report · 9×200 run3 no processes ✅ · load ~25/224 · harness top CPU=cline 3.5% (≤8000% ✅)
+- **ETA**: arm0 last case ~5-10min → script switches to project key → arms1-8 = 104 cases × ~3.71M tok = 386M < 500M project budget ✅ · serial → re-eval → report (run2 v2) → resume 9×200 run3
+- **Token budget**: personal key 73.3M/100M (73.3%), 26.7M remaining (enough for 1 last case) · project key 500M/5h (available after reset for arms1-8)
 
 - **wake875 12:24**: arm0 14/17 rerun done (personal key, 69.4M/100M tok = 69%, 3 remaining) · predict PID 3794059 still running currently on pydata__xarray-2905 · gw_proxy:9100 PID 3695586 personal key ✅ 0 429s · **Background rerun script launched** (PID 3387191, setsid): waits for arm0 → kills personal key gw_proxy → waits for project key 429 to reset (~12:47) → starts project key gw_proxy:9100 → runs arms1-8 serial (104 cases) → re-eval 9 arms → regen report · project key currently 429 "额度已用完，请等待22分钟" → resets ~12:47 ✅ · 9×200 run3 no processes ✅ · load ~25/224 · harness top CPU=cline 3.5% (≤8000% ✅)
 - **ETA**: arm0 3 remaining ~15min → project key reset ~12:47 (concurrent) → arms1-8 = 104 cases × ~3.71M tok = 386M < 500M project budget ✅ · serial @ ~2min/case = ~3.5h → completes ~16:30 · re-eval ~30min → report ~5min → **all done ~17:00**
