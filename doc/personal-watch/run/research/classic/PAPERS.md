@@ -9,7 +9,8 @@
 > ⚠️ 首轮（11:3x）`api.semanticscholar.org` 连续返回 `HTTP 429 Too Many Requests`（两次实测）⇒ **S2 未查**，不写估算值；第二轮**未再请求 S2**（仍记为「未查」）。Google Scholar 本机不可达。**不同来源被引数口径不同，禁止跨源比较**。
 >
 > **元数据核验**：标题 / 首次提交日 均取自 arXiv 官方 API（`export.arxiv.org/api/query?id_list=...`，2026-11-11 两轮实测 `HTTP 200` + `application/atom+xml; charset=utf-8`，首轮 4/4、第二轮 4/4 = 累计 8/8）。
-**本轮快照**：累计 **722** 条（**r375 · 2026-12-09 03:0x +4 → 722**（承接 r374 的 #716–#718 = 718；B 轨补「存储可靠性/ECC / 可测性设计(扫描) / 电路仿真(SPICE2) / 时序 ATPG」四处真空白，均非 arXiv、OpenAlex+Crossref 双源被引 + DOI，条目级查重 0 命中）：Error Detecting and Error Correcting Codes〔Hamming〕`10.1002/j.1538-7305.1950.tb00463.x`（**7,517** / Crossref 4,498，Bell System Technical Journal 1950，Bell Labs；校验矩阵 + 最小汉明距离 + 单纠双检 SECDED 前身，ECC/存储可靠性源头，data/harness）/ A Logic Design Structure for LSI Testability〔LSSD〕`W2004437077`（**794**〔1988 重印 DOI `10.1145/62882.62924` 被引 30，同一工作不叠计〕，DAC 1977，IBM；扫描链 + 电平敏感无竞争时钟，DFT 奠基，designflow/harness/zhulong）/ The Simulation of MOS Integrated Circuits Using SPICE2 `10.21236/ada606827`（**363** / Crossref 231，UC Berkeley ERL M80/7 报告 1980；MNA + Newton-Raphson + 瞬态积分仿真 MOS 电路，补模拟/晶体管级仿真空白，designflow/harness/data）/ HITEC: A Test Generation Package for Sequential Circuits `10.1109/edac.1991.206393`（**573** / Crossref 509，EDAC 1991，UIUC；逆向时间处理 + 支配/必要赋值 + 静动态学习，时序 ATPG 经典基线，designflow/zhulong/harness）；本轮归属：designflow +4 · harness +4 · zhulong +2 · data +2 · pretrain/posttrain/vision/SLM 各 +0）
+**本轮快照**：累计 **726** 条（**r376 · 2026-12-09 06:0x +4 → 726**（承接 r375 的 #719–#722 = 722；B 轨补「组合 ATPG(PODEM/FAN) / 器件级功率-延迟模型(α 幂律) / 时钟分布网络」三处真空白，均非 arXiv、OpenAlex+Crossref 双源被引 + DOI，条目级查重 0 命中）：An Implicit Enumeration Algorithm to Generate Tests for Combinational Logic Circuits〔PODEM〕`10.1109/tc.1981.1675757`（**1,146** / Crossref 841，IEEE Trans. Computers 1981，IBM；path-oriented decision making 隐式枚举 + 从目标回溯到 PI，组合 ATPG 经典，designflow/harness/zhulong）/ On the Acceleration of Test Generation Algorithms〔FAN〕`10.1109/tc.1983.1676174`（**812** / Crossref 593，IEEE Trans. Computers 1983，Osaka/NEC；多次回溯 + 唯一敏化 + head line，把回溯停在 fanout 主干，ATPG 加速，designflow/zhulong/harness）/ Alpha-Power Law MOSFET Model and its Applications to CMOS Inverter Delay `10.1109/4.52187`（**1,834** / Crossref 1,309，IEEE JSSC 1990，Toshiba/UC Berkeley；α 幂律迁移率退化 + 统一延迟/功耗公式，早期时序-功耗估算，designflow/harness/data）/ Clock distribution networks in synchronous digital integrated circuits `10.1109/5.929649`（**528** / Crossref 362，Proc. IEEE 2001，U Rochester；H-tree/mesh/grid、skew/jitter、缓冲与 gating 的系统综述，时钟树/CTS 方法学常青，Crossref<500 但 OpenAlex>500、按「方法论常青/本领域权威」收，designflow/zhulong/harness）；本轮归属：designflow +4 · harness +4 · zhulong +3 · data +1 · pretrain/posttrain/vision/SLM 各 +0）
+**本轮快照（前一）**：累计 **722** 条（**r375 · 2026-12-09 03:0x +4 → 722**（承接 r374 的 #716–#718 = 718；B 轨补「存储可靠性/ECC / 可测性设计(扫描) / 电路仿真(SPICE2) / 时序 ATPG」四处真空白，均非 arXiv、OpenAlex+Crossref 双源被引 + DOI，条目级查重 0 命中）：Error Detecting and Error Correcting Codes〔Hamming〕`10.1002/j.1538-7305.1950.tb00463.x`（**7,517** / Crossref 4,498，Bell System Technical Journal 1950，Bell Labs；校验矩阵 + 最小汉明距离 + 单纠双检 SECDED 前身，ECC/存储可靠性源头，data/harness）/ A Logic Design Structure for LSI Testability〔LSSD〕`W2004437077`（**794**〔1988 重印 DOI `10.1145/62882.62924` 被引 30，同一工作不叠计〕，DAC 1977，IBM；扫描链 + 电平敏感无竞争时钟，DFT 奠基，designflow/harness/zhulong）/ The Simulation of MOS Integrated Circuits Using SPICE2 `10.21236/ada606827`（**363** / Crossref 231，UC Berkeley ERL M80/7 报告 1980；MNA + Newton-Raphson + 瞬态积分仿真 MOS 电路，补模拟/晶体管级仿真空白，designflow/harness/data）/ HITEC: A Test Generation Package for Sequential Circuits `10.1109/edac.1991.206393`（**573** / Crossref 509，EDAC 1991，UIUC；逆向时间处理 + 支配/必要赋值 + 静动态学习，时序 ATPG 经典基线，designflow/zhulong/harness）；本轮归属：designflow +4 · harness +4 · zhulong +2 · data +2 · pretrain/posttrain/vision/SLM 各 +0）
 **本轮快照（前一）**：累计 **718** 条（**r374 · 2026-12-09 00:0x +3 → 718**（承接 r373 的 #713–#715 = 715；B 轨补「ATPG 测试生成 / 网表划分 / 版图压缩」三处 EDA 验证-物理真空白，三篇均**非 arXiv**、OpenAlex + Crossref 双源被引 + DOI，条目级查重 0 命中）：Diagnosis of Automata Failures: A Calculus and a Method〔D-algorithm〕`10.1147/rd.104.0278`（**1,013** / Crossref 641，IBM J. Research and Development 1966，IBM Research；D 立方体代数 + D-drive/一致性/回溯的组合电路 ATPG 奠基，designflow/harness/zhulong）/ A Linear-Time Heuristic for Improving Network Partitions〔FM〕`10.1109/dac.1982.1585498`（**2,749** / Crossref 1,230，DAC 1982，General Electric；线性时间 min-cut 划分 + 增益桶数据结构，designflow/zhulong/harness）/ An Algorithm to Compact a VLSI Symbolic Layout with Mixed Constraints〔Liao-Wong〕`10.1109/tcad.1983.1270022`（**127** / Crossref 77，IEEE TCAD 1983，IBM Research；约束图最长路径 + 支持下界/上界/等式混合约束的一维符号版图压缩，被引<500 按「开创范式/本领域权威」收，designflow/zhulong/harness）；本轮归属：designflow +3 · zhulong +3 · harness +3 · pretrain/posttrain/vision/data 各 +0）
 **本轮快照（前一）**：累计 **715** 条（**r373 · 2026-12-08 21:0x +3 → 715**（承接 r372 的 #710–#712 = 712；B 轨补「持续学习/灾难性遗忘 / 缓存访问时间-能耗-面积解析模型 / 长音频离散化 + 分层自回归生成」三处真空白）：Overcoming catastrophic forgetting in neural networks（EWC）`1612.00796`（**13,467** / Crossref 6,961，PNAS 2017，DeepMind；Fisher 信息近似参数重要度 + 二次惩罚做顺序学习防遗忘，posttrain/harness）/ CACTI `10.1109/4.509850`（**942** / Crossref 626，IEEE JSSC 1996，Toronto/DEC WRL；缓存访问时间-周期时间解析模型，data/harness）/ Jukebox `2005.00341`（**1,403**，arXiv 2020，OpenAI；多尺度 VQ-VAE + 分层自回归生成分钟级含歌声音乐，video/data）；核验 OpenAlex 3/3 `200` + Crossref 2/2 `200`（Jukebox arXiv DOI 走 DataCite、Crossref 未收录，如实标注）+ arXiv API 2/2 `200` + arXiv PDF 2/2 `200`（1,250,137 / 4,337,599 B，均 <5MB，`pdftotext` 7,963 / 12,777 词）；CACTI 无 arXiv、PDF 因 IEEE 付费墙未取；3 条条目级查重 0 命中；覆盖轴 = 持续学习/防遗忘（posttrain·harness）/ 存储缓存解析建模（data·harness，长鑫存储方向）/ 音频 token 化生成（video·data）；本轮归属：posttrain +1 · harness +2 · data +2 · video +1 · pretrain +0 · vision +0 · zhulong +0 · designflow +0）
 **本轮快照（前一）**：累计 **712** 条（**r372 · 2026-12-08 19:2x +3 → 712**（承接 r371 的 #707–#709 = 709；B 轨补「DRAM 访存调度 / 功耗-热(HotSpot) / 时钟树 CTS 零偏斜」三处真空白，三篇均**非 arXiv**、OpenAlex + Crossref 双源被引 + DOI，标题条目级查重 0 命中）：Memory access scheduling `10.1145/339647.339668`（**947** / Crossref 468，ISCA 2000，Rice；DRAM 3-D bank/row/column 局部性重排，保守 +40% / 激进 +93% 带宽，data/harness）/ HotSpot compact thermal modeling `10.1109/tvlsi.2006.876103`（**1,213** / Crossref 933，IEEE TVLSI 2006，U Virginia；叠层封装紧凑热模型 + 互连自热，pre-RTL/presynthesis 静态+瞬态温度，designflow/harness/zhulong）/ An exact zero-skew clock routing algorithm `10.1109/43.205004`（**230** / Crossref 169，IEEE TCAD 1993，NTHU；Elmore 延迟下自底向上精确零偏斜 CTS，被引<500 按「开创范式/本领域权威」收，designflow/zhulong/harness）；本轮归属：designflow +2 · harness +3 · zhulong +2 · data +1 · pretrain +0 · vision +0 · posttrain +0 · SLM +0）
@@ -11982,3 +11983,63 @@
 | 与我们工作的关系 | **designflow（主 · 时序电路测试生成 ground truth：状态不可直接控，需按时间帧推「测试序列」）/ zhulong（次 · 算法类评测基线）/ harness（次 · 可判分的覆盖率与测试序列断言）**。<b>动作</b>：① 时序/状态机类 EDA 题的「合法测试序列」判分可参照 reverse-time + 必要赋值语义（比只看最终输出更严谨）；② 与 #716 Roth D-algorithm（组合）、#720 LSSD（可测性设计/扫描）合为「DFT → 组合 ATPG → 时序 ATPG」完整方法链；③ 提醒判分设计：时序题不能只判单帧，须判整条序列的可达性与覆盖。 |
 | 首次收录 | **2026-12-09**（r375 · 03:0x） |
 | 核验状态 | OpenAlex **`200`**（573；conference-paper，EDAC；UIUC）+ Crossref **`200`**（509，1991）+ DOI `10.1109/edac.1991.206393`；无 arXiv；PDF 因 IEEE 付费墙**未取**（一句话贡献据 OpenAlex/Crossref 题名 + HITEC 公认时序 ATPG 表述，未据原文逐字核数）；⚠️ OpenAlex 年字段 2002 为异常，以 Crossref **1991** 为准；条目级查重 0 命中。 |
+
+## 723. An Implicit Enumeration Algorithm to Generate Tests for Combinational Logic Circuits（PODEM · 组合 ATPG）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | An Implicit Enumeration Algorithm to Generate Tests for Combinational Logic Circuits |
+| 作者（前 3） | Prabhakar Goel（**共 1 位**；IBM〔OpenAlex 机构核：IBM (United States)〕） |
+| 年份 | **1981**（IEEE Transactions on Computers, Vol. C-30） |
+| 会议 / 期刊 | **IEEE Transactions on Computers**（OpenAlex source；Crossref 题名一致） |
+| 被引数 | **1,146**（OpenAlex `10.1109/tc.1981.1675757`，查询日 **2026-12-09**；Crossref `is-referenced-by-count` = 841） |
+| arXiv / DOI | 无 arXiv（1981 年）｜DOI <https://doi.org/10.1109/tc.1981.1675757> |
+| 一句话贡献 | 提出 **PODEM（Path-Oriented Decision Making）**：以隐式枚举 + 从给定目标（objective）沿路径**回溯到原始输入**再分支，替代 D-algorithm 的 D-frontier 逐门推进，显著收敛组合电路 ATPG 的搜索——是 1980s 组合 ATPG 的经典奠基之一。 |
+| 与我们工作的关系 | **designflow（主 · 组合电路 ATPG 的算法基线：给定故障→可复现测试向量的判分）/ harness（次 · 测试向量合法性/覆盖率断言）/ zhulong（次 · 算法类评测基线）**。<b>动作</b>：① 组合 EDA 题「故障→测试向量」的可判分 ground truth 可参照 PODEM 的 objective+backtrace 语义；② 与已收 #716 Roth D-algorithm（D-calculus）、#724 FAN（多次回溯加速）、#720 LSSD（可观测性）、#722 HITEC（时序 ATPG）串成「组合→加速→时序」完整 ATPG 方法链；③ 判分时把「测试向量确实激活故障且传播到可观测量」写成显式断言，而非只看脚本退出码。 |
+| 首次收录 | **2026-12-09**（r376 · 06:0x） |
+| 核验状态 | OpenAlex **`200`**（1,146；article，IEEE Transactions on Computers；1981；IBM）+ Crossref **`200`**（841，1981）+ DOI `10.1109/tc.1981.1675757`；无 arXiv；PDF 因 IEEE 付费墙**未取**（一句话贡献据 OpenAlex/Crossref 题名 + PODEM 公认 ATPG 表述，未据原文逐字核数）；条目级查重 0 命中。 |
+
+## 724. On the Acceleration of Test Generation Algorithms（FAN · 组合 ATPG 加速）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | On the Acceleration of Test Generation Algorithms |
+| 作者（前 3） | Hideo Fujiwara · Takeshi Shimono（**共 2 位**；The University of Osaka〔大阪大学〕· NEC〔OpenAlex 机构核〕） |
+| 年份 | **1983**（IEEE Transactions on Computers, Vol. C-32） |
+| 会议 / 期刊 | **IEEE Transactions on Computers**（OpenAlex source；Crossref 题名一致） |
+| 被引数 | **812**（OpenAlex `10.1109/tc.1983.1676174`，查询日 **2026-12-09**；Crossref `is-referenced-by-count` = 593） |
+| arXiv / DOI | 无 arXiv（1983 年）｜DOI <https://doi.org/10.1109/tc.1983.1676174> |
+| 一句话贡献 | 提出 **FAN 算法**：用 **多次回溯（multiple backtrace）+ 唯一敏化（unique sensitization）+ head line** 三招，把回溯停在 **fanout 主干（fanout stem）** 而非逐个 PI 试错，大幅减少组合 ATPG 的回溯次数，是 PODEM 之后最经典的一步加速。 |
+| 与我们工作的关系 | **designflow（主 · 组合 ATPG 加速/回溯终止判据的算法基线）/ zhulong（次）/ harness（次）**。<b>动作</b>：① 复杂组合 EDA 题的「搜索剪枝是否有效」可参照 FAN 的 fanout-stem 回溯终止与唯一敏化规则；② 与 #723 PODEM（objective backtrace）、#716 D-algorithm（D-calculus）构成「D→PODEM→FAN」演进链，可用于评测「算法理解」类题；③ 判分可对比「是否停在 fanout 主干」这类显式搜索行为指标。 |
+| 首次收录 | **2026-12-09**（r376 · 06:0x） |
+| 核验状态 | OpenAlex **`200`**（812；article，IEEE Transactions on Computers；1983；Osaka/NEC）+ Crossref **`200`**（593，1983）+ DOI `10.1109/tc.1983.1676174`；无 arXiv；PDF 因 IEEE 付费墙**未取**（一句话贡献据 OpenAlex/Crossref 题名 + FAN 公认 ATPG 加速表述，未据原文逐字核数）；条目级查重 0 命中。 |
+
+## 725. Alpha-Power Law MOSFET Model and its Applications to CMOS Inverter Delay and Other Formulas（α 幂律 MOSFET 模型 · 时序/功耗估算）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Alpha-Power Law MOSFET Model and its Applications to CMOS Inverter Delay and Other Formulas |
+| 作者（前 3） | Takayasu Sakurai · A. Richard Newton（**共 2 位**；Toshiba〔东芝〕· University of California, Berkeley〔OpenAlex 机构核〕） |
+| 年份 | **1990**（IEEE Journal of Solid-State Circuits, Vol. 25, No. 2） |
+| 会议 / 期刊 | **IEEE Journal of Solid-State Circuits**（OpenAlex source；Crossref 题名一致） |
+| 被引数 | **1,834**（OpenAlex `10.1109/4.52187`，查询日 **2026-12-09**；Crossref `is-referenced-by-count` = 1,309） |
+| arXiv / DOI | 无 arXiv（1990 年）｜DOI <https://doi.org/10.1109/4.52187> |
+| 一句话贡献 | 提出 **α 幂律（alpha-power law）MOSFET 模型**：用幂指数 α 刻画短沟道**速度饱和**导致的漏极电流偏离平方律，并据此导出**统一的 CMOS 反相器延迟与功耗解析公式**——成为早期电路级**时序/功耗估算**被广泛引用的工程模型。 |
+| 与我们工作的关系 | **designflow（主 · 时序/功耗估算类 EDA 题的解析 ground truth）/ harness（次 · 可判分的延迟/功耗估算断言）/ data（次 · 工艺参数与器件模型数据）**。<b>动作</b>：① 早期时序/功耗估算题可把 α 幂律的延迟/功耗闭式解作为可验证参考（给定 Vdd/Vth/α 复算）；② 与已收 #371 低功耗 CMOS 设计、#712 HotSpot 热模型、#713 缓存解析模型互补，补「**器件级延迟/功耗解析**」这一物理层环节；③ 判分时用「复算闭式公式落在容差内」替代只比对终端输出。 |
+| 首次收录 | **2026-12-09**（r376 · 06:0x） |
+| 核验状态 | OpenAlex **`200`**（1,834；article，IEEE Journal of Solid-State Circuits；1990；Toshiba/UC Berkeley）+ Crossref **`200`**（1,309，1990）+ DOI `10.1109/4.52187`；无 arXiv；PDF 因 IEEE 付费墙**未取**（一句话贡献据 OpenAlex/Crossref 题名 + α 幂律模型公认表述，未据原文逐字核数）；条目级查重 0 命中。 |
+
+## 726. Clock distribution networks in synchronous digital integrated circuits（时钟分布网络 · CTS 方法学综述）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Clock distribution networks in synchronous digital integrated circuits |
+| 作者（前 3） | Eby G. Friedman（**共 1 位**；University of Rochester〔OpenAlex 机构核〕） |
+| 年份 | **2001**（Proceedings of the IEEE, Vol. 89） |
+| 会议 / 期刊 | **Proceedings of the IEEE**（OpenAlex source；Crossref 题名一致） |
+| 被引数 | **528**（OpenAlex `10.1109/5.929649`，查询日 **2026-12-09**；Crossref `is-referenced-by-count` = 362；Crossref<500 但 OpenAlex>500，按「方法论常青/本领域权威」收） |
+| arXiv / DOI | 无 arXiv（2001 年）｜DOI <https://doi.org/10.1109/5.929649> |
+| 一句话贡献 | 系统综述**同步数字电路的时钟分布网络**：H-tree / 时钟 mesh / grid 拓扑、**skew 与 jitter** 的建模与预算、缓冲与低功耗 clock gating、随片上变化的时钟完整性——是 **时钟树综合（CTS）/ 时钟分布**方法学的常青参考。 |
+| 与我们工作的关系 | **designflow（主 · 时钟树/CTS 类题的 skew/jitter 预算与拓扑 ground truth）/ zhulong（次 · 物理设计类评测基线）/ harness（次 · 可判分的 skew/插损断言）**。<b>动作</b>：① CTS 类 EDA 题「skew 预算、插入延迟、拓扑选择」的判分可参照本综述的 skew/jitter 分解与 H-tree/mesh 权衡语义；② 与已收 #709 精确零偏斜 CTS 路由、#712 HotSpot 热模型、#725 α 幂律延迟模型互补，覆盖「时钟分布」从拓扑到偏斜预算的方法链；③ 判分时把「skew/jitter 是否落在声明预算内」写成显式数值断言。 |
+| 首次收录 | **2026-12-09**（r376 · 06:0x） |
+| 核验状态 | OpenAlex **`200`**（528；article，Proceedings of the IEEE；2001；U Rochester）+ Crossref **`200`**（362，2001）+ DOI `10.1109/5.929649`；无 arXiv；PDF 因 IEEE 付费墙**未取**（一句话贡献据 OpenAlex/Crossref 题名 + 时钟分布网络公认表述，未据原文逐字核数）；条目级查重 0 命中。 |

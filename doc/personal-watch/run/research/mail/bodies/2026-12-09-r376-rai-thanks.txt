@@ -1,0 +1,10 @@
+Dear Satyam,
+
+Thank you for the detailed reply - the 8% predictability and the 1.74/1.77/1.42 NLL breakdown are exactly what I needed. The "statistics-free adapter matches CalKV (110%/109%)" result is the most surprising part for me.
+
+One sharper follow-up: if the compensation is mostly a content-independent adapter, does its benefit grow or shrink as the number of compressed layers increases - i.e., is joint calibration still clearly ahead when compressing every layer versus only a subset? This would tell us whether to spend the calibration budget depth-first or spread it.
+
+Thanks again for your time.
+
+Best regards,
+Yang Liu

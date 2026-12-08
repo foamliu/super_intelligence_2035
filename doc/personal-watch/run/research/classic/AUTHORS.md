@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-09 06:0x · r376 · 06:00 时窗）**：作者 **693** 人（编号最大 **693**，本轮 **+4**：Prabhakar Goel〔IBM，PODEM 独著；历史作者，无现邮箱〕/ Hideo Fujiwara〔Osaka/NEC → NAIST，FAN 一作；`isw3.naist.jp/~fujiwara/` 实测 404 ⇒ 邮箱未核待跟踪〕/ Takayasu Sakurai〔Toshiba/UTokyo IIS，α 幂律一作；`iis.u-tokyo.ac.jp/~sakurai/` 实测 404 ⇒ 待跟踪〕/ Eby G. Friedman〔U Rochester，时钟分布综述独著；`eby.friedman@rochester.edu` 官方院系页明文 A 级，已发信 #307〕；X 均未找到不猜）· X 已核验 **239**（+0）· 已发信 **307**（本轮 **+1**：**#307 Eby G. Friedman**〔时钟分布 #726，英文 **176 词**，`eby.friedman@rochester.edu` A 级，`SENT OK 06:0x`〕；另**回复 Satyam Rai 致谢 + 追问 1 封**〔非新请教信、不计 #〕；今日 **4/12**）· 实质回信 **14 封 / 13 位作者**（发出口径 14/307 ≈**4.56%**；IMAP 只读 INBOX **99**，`SINCE 09-Dec-2026` = 2 均已知〔[98] Satyam Rai 已摘录 + [99] Facebook 提醒非学术〕⇒ **0 新实质回信、0 新退信**）· 自动 1 · 退信 **24** · 无应答(>14d) 32 · 未到期 **236**（#307 未到期 +1）⇒ 实质14+自动1+退信24+无应答32+未到期236=**307** ✔
 > **当前计数（2026-12-09 03:0x · r375 · 03:00 时窗）**：作者 **689** 人（编号最大 **689**，本轮 **+6**：Richard W. Hamming〔Bell Labs，ECC 独著；历史作者、1998 逝世，无现邮箱〕/ Edward B. Eichelberger〔IBM，LSSD 一作〕/ T.W. Williams〔IBM，LSSD 二作，与 #119 Samuel Williams **非同一人**〕/ Andrei Vladimirescu〔UC Berkeley ERL，SPICE2 一作；主页 `404`〕/ T.M. Niermann〔UIUC，HITEC 一作〕/ Janak H. Patel〔UIUC，HITEC 资深；目录页 `200` 但无明文邮箱 ⇒ 待跟踪不猜〕；X 均未找到不猜）· X 已核验 **239**（+0）· 已发信 **306**（本轮 **+0**：六位经典作者均无当前明文邮箱 ⇒ 只建档不发；今日 **3/12**）· 🆕 实质回信 **+1**（Satyam Rai／CalKV `2612.11620`〔#306〕技术回信，摘录 `replies/2612.11620.md`）⇒ 实质回信 **14 封 / 13 位作者**（发出口径 14/306 ≈**4.58%**；IMAP 只读 INBOX **98**，`SINCE 08-Dec-2026` 全已知：[90] Chengxi Li〔recruit〕/ [92][93] 已摘录 / [94] 招行营销 / [95] 退信 / [96] Facebook 营销 / [97] Xiaobo Chen 承接 / 🆕 [98] Satyam Rai 实质回信）· 自动 1 · 退信 **24** · 无应答(>14d) 32 · 未到期 **235**（Satyam Rai 由未到期迁出）⇒ 14+1+24+32+235=**306** ✔
 > **当前计数（2026-12-09 00:0x · r374 · 00:00 时窗）**：作者 **683** 人（编号最大 **683**，本轮 **+6**：J. Paul Roth〔IBM Research，D-algorithm 独著；无当前邮箱〕/ Charles M. Fiduccia〔GE，FM 一作；无明文邮箱〕/ Yuh-Zen Liao〔IBM Research，版图压缩一作；无明文邮箱〕/Chengzhu Zhang〔CUFE，四跑综合 `2612.11467` 对应作者；`chase.z.zhang@gmail.com` PDF 明文 A 级，已发信 #304〕/ Jinyuan Zhang〔Hubei Univ，ARG `2612.11646`；`jinyuanzhang@stu.hubu.edu.cn` PDF 明文 A 级，已发信 #305〕/ Satyam Rai〔CalKV `2612.11620`；`satyamrai@kyouma45.com` PDF 明文 A 级，已发信 #306〕；X 均未找到不猜）· X 已核验 **239**（+0）· 已发信 **306**（本轮 **+3**：#304/#305 中文、#306 英文，`SENT OK`；今日 **3/12**）· 实质回信 **13 封 / 12 位作者**（发出口径 13/306 ≈**4.25%**；IMAP 只读 INBOX **97**，`SINCE 08-Dec-2026` = 6 全已知，[97] Xiaobo Chen 承接待答 ⇒ **0 新实质回信、0 新退信**）· 自动 1 · 退信 **24** · 无应答(>14d) 32 · 未到期 **236** ⇒ 13+1+24+32+236=**306** ✔
 > **当前计数（2026-12-08 21:0x · r373 · 21:00 时窗）**：作者 **677** 人（编号最大 **677**，本轮 **+3**：James Kirkpatrick〔DeepMind，EWC 一作〕/ Norman P. Jouppi〔Google TPU，CACTI〕/ Razvan Pascanu〔DeepMind，EWC 二作〕）· X 已核验 **239**（**+0**：三人均未读到可核验本人 X 外链——`@NormanJouppi`/`@rpascanu` 均 `404`，不猜）· 已发信 **303**（本轮 **+0**：三新经典作者均 DeepMind/Google/OpenAI、主页无明文邮箱 ⇒ 只建档不发；今日 **7/12**）· 实质回信 **13 封 / 12 位作者**（发出口径 13/303 ≈**4.29%**；IMAP 只读 INBOX **98**，`SINCE 08-Dec-2026` = 6 全已知，[98] Xiaobo Chen 承接待答 ⇒ **0 新实质回信、0 新退信**）· 自动 1 · 退信 **24** · 无应答(>14d) 32 · 未到期 **233** ⇒ 实质13+自动1+退信24+无应答32+未到期233=**303** ✔
@@ -9505,3 +9506,55 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（邮箱待核，不猜不发）** |
 | 备注 | 价值点：**时序 ATPG / 可测性设计** → serves **designflow / zhulong / harness**；若后续核到本人现邮箱，可发「经典论文启发 + 时序题判分口径」请教信（每作者 ≤1）。 |
+
+### 690. Prabhakar Goel（`语言=英文(判据=印度姓名族属+美国机构 IBM)`）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Prabhakar Goel（`语言=英文(判据=印度姓名族属+美国机构 IBM)`） |
+| 机构 | IBM (United States)（1981 PODEM 时期，OpenAlex 机构核） |
+| 代表论文 | An Implicit Enumeration Algorithm to Generate Tests for Combinational Logic Circuits（PODEM，IEEE Trans. Computers 1981，B 轨 #723，**唯一作者**） |
+| 邮箱 | 未找到（历史作者；无当前明文邮箱，不猜） |
+| 主页 | 未核 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **仅建档（不发信）** |
+| 备注 | 价值点：**组合 ATPG（PODEM）** → serves **designflow（组合测试向量判分）/ harness / zhulong**。OpenAlex 作者名为编码乱码，已按 Crossref「Goel」+ 公认 PODEM 作者校正为 Prabhakar Goel。 |
+
+### 691. Hideo Fujiwara（`语言=目標とする日本語(判据=日文姓名族属+日本机构)`）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hideo Fujiwara（`语言=日本語(判据=日文姓名族属+日本机构；若核到现邮箱则全文日文 ≤300 字)`） |
+| 机构 | The University of Osaka（大阪大学）/ NEC（1983 FAN 时期，OpenAlex 机构核）；后为 NAIST（奈良先端大）教授 |
+| 代表论文 | On the Acceleration of Test Generation Algorithms（FAN，IEEE Trans. Computers 1983，B 轨 #724，一作） |
+| 邮箱 | 未找到（`isw3.naist.jp/~fujiwara/` 实测 `404`；未核到当前明文，不猜） |
+| 主页 | 未核（NAIST 旧主页 `404`） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（仅建档；若核到现邮箱可发日文信，每作者 ≤1）** |
+| 备注 | 价值点：**组合 ATPG 加速（FAN）** → serves **designflow / zhulong / harness**。 |
+
+### 692. Takayasu Sakurai（`语言=日本語(判据=日文姓名族属+日本机构)`）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Takayasu Sakurai（`语言=日本語(判据=日文姓名族属+日本机构；若核到现邮箱则全文日文 ≤300 字)`） |
+| 机构 | Toshiba（东芝）/ University of Tokyo IIS（东京大学生产技术研究所）；1990 α 幂律时期在 Toshiba / UC Berkeley（OpenAlex 机构核） |
+| 代表论文 | Alpha-Power Law MOSFET Model and its Applications to CMOS Inverter Delay and Other Formulas（IEEE JSSC 1990，B 轨 #725，一作） |
+| 邮箱 | 未找到（`iis.u-tokyo.ac.jp/~sakurai/` 实测 `404`；未核到当前明文，不猜） |
+| 主页 | 未核（旧主页 `404`） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（仅建档）** |
+| 备注 | 价值点：**器件级延迟/功耗解析（α 幂律）** → serves **designflow / harness / data**。 |
+
+### 693. Eby G. Friedman（`语言=英文(判据=英文姓名族属+美国机构 U Rochester)`）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Eby G. Friedman（`语言=英文(判据=英文姓名族属+美国机构 University of Rochester)`） |
+| 机构 | University of Rochester, ECE（NY；OpenAlex 机构核） |
+| 代表论文 | Clock distribution networks in synchronous digital integrated circuits（Proc. IEEE 2001，B 轨 #726，**唯一作者**） |
+| 邮箱 | `eby.friedman@rochester.edu`（**A 级**；University of Rochester 官方院系页明文 `hajim.rochester.edu/ece/people/faculty/friedman_eby/index.html`，实测 `HTTP 200`，2026-12-09） |
+| 主页 | <https://www.hajim.rochester.edu/ece/people/faculty/friedman_eby/index.html>（`HTTP 200`） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **已发信（#307，2026-12-09 06:0x）** |
+| 备注 | 价值点：**时钟分布 / CTS（skew/jitter 预算、H-tree vs mesh）** → serves **designflow / zhulong / harness**；信侧重「经典论文启发 + 可判分的 skew 分解/gating 口径」，非追问新论文。 |

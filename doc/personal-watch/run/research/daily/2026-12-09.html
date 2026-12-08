@@ -46,7 +46,7 @@
 <header class="hero">
   <h1>论文观察日报 · 2026-12-09</h1>
   <div class="sub">🌅 早报 · 00:00 时窗（新日额度重置）· 今日进度 <b>5 / 5</b>（A 轨一次收满）· 同轮 B 轨经典 +3 · 数据源 arXiv</div>
-  <div class="meta">更新：2026-12-09 00:1x CST（r374）｜ 双轨：A 最新论文 50%（今日 5/5）· B 经典论文 50%（B 累计 <b>718</b>）｜ 作者网 <b>683</b>（X 239）｜ 作者信 <b>306</b>（累计，今日 3/12）｜ 实质回信 13 封 / 12 人</div>
+  <div class="meta">更新：2026-12-09 06:0x CST（r376）｜ 双轨：A 最新论文 50%（今日 5/5）· B 经典论文 50%（B 累计 <b>726</b>）｜ 作者网 <b>693</b>（X 239）｜ 作者信 <b>307</b>（累计，今日 4/12）｜ 实质回信 14 封 / 13 人</div>
 </header>
 
 <div class="note">
@@ -258,6 +258,73 @@
       · <b>SLM</b>（端侧）：若做 KV 学习式补偿，训练目标用 <b>joint</b>（不做逐层），报「adapter vs 补偿」配对比较。<br>
       · <b>harness</b>（多轮 agent）：设计「反复压缩」用例，比较「offline 一次性校准」vs「周期重校准（日志 trace 上重训）」；算力锚点 <b>200 步 / Qwen3-8B ≈ 35 min / 单卡</b>。<br>
       · <b>posttrain</b> / <b>data</b> / <b>designflow</b> / <b>zhulong</b> / <b>vision</b>：本轮 <b>无</b> 新增可执行建议（不凑数）；B 轨 4 篇的「服务哪条线」见上卡（designflow/harness/zhulong/data 为主）。</li>
+  </ul>
+</div>
+
+<h3 class="sec">B 轨 · r376 追加（+4 · 累计 726）· 补「组合 ATPG / 器件级功率-延迟模型 / 时钟分布网络」三处真空白</h3>
+
+<div class="card">
+  <h2>723. An Implicit Enumeration Algorithm to Generate Tests for Combinational Logic Circuits（PODEM · 组合 ATPG）</h2>
+  <table class="kv">
+    <tr><th>一句话贡献</th><td>提出 <b>PODEM（Path-Oriented Decision Making）</b>：以隐式枚举 + 从给定目标（objective）沿路径<b>回溯到原始输入</b>再分支，替代 D-algorithm 的 D-frontier 逐门推进，显著收敛组合电路 ATPG 的搜索——1980s 组合 ATPG 经典奠基之一。</td></tr>
+    <tr><th>作者/机构</th><td>Prabhakar Goel（IBM (United States)）</td></tr>
+    <tr><th>出处 / 年份</th><td>IEEE Transactions on Computers · <b>1981</b></td></tr>
+    <tr><th>被引</th><td><b>1,146</b>（OpenAlex，查询 2026-12-09；Crossref 交叉 841）</td></tr>
+    <tr><th>链接</th><td>DOI <a href="https://doi.org/10.1109/tc.1981.1675757">10.1109/tc.1981.1675757</a>（无 arXiv；PDF 因 IEEE 付费墙<b>未取</b>）</td></tr>
+    <tr><th>服务哪条线</th><td><b>designflow（组合 ATPG：故障→可复现测试向量的判分）/ harness / zhulong</b>；与 #716 D-algorithm、#724 FAN、#720 LSSD、#722 HITEC 串成「组合→加速→时序」完整 ATPG 方法链。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>724. On the Acceleration of Test Generation Algorithms（FAN · 组合 ATPG 加速）</h2>
+  <table class="kv">
+    <tr><th>一句话贡献</th><td>提出 <b>FAN 算法</b>：用<b>多次回溯（multiple backtrace）+ 唯一敏化（unique sensitization）+ head line</b>，把回溯停在 <b>fanout 主干（fanout stem）</b>而非逐个 PI 试错，大幅减少组合 ATPG 回溯次数，是 PODEM 之后最经典的一步加速。</td></tr>
+    <tr><th>作者/机构</th><td>Hideo Fujiwara · Takeshi Shimono（The University of Osaka〔大阪大学〕· NEC）</td></tr>
+    <tr><th>出处 / 年份</th><td>IEEE Transactions on Computers · <b>1983</b></td></tr>
+    <tr><th>被引</th><td><b>812</b>（OpenAlex，查询 2026-12-09；Crossref 交叉 593）</td></tr>
+    <tr><th>链接</th><td>DOI <a href="https://doi.org/10.1109/tc.1983.1676174">10.1109/tc.1983.1676174</a>（无 arXiv；PDF 因 IEEE 付费墙<b>未取</b>）</td></tr>
+    <tr><th>服务哪条线</th><td><b>designflow（组合 ATPG 加速/回溯终止判据）/ zhulong / harness</b>；与 #723 PODEM、#716 D-algorithm 构成「D→PODEM→FAN」演进链。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>725. Alpha-Power Law MOSFET Model and its Applications to CMOS Inverter Delay and Other Formulas（α 幂律 MOSFET 模型 · 时序/功耗估算）</h2>
+  <table class="kv">
+    <tr><th>一句话贡献</th><td>提出 <b>α 幂律（alpha-power law）MOSFET 模型</b>：用幂指数 α 刻画短沟道<b>速度饱和</b>导致的漏极电流偏离平方律，并导出<b>统一的 CMOS 反相器延迟与功耗解析公式</b>——早期电路级<b>时序/功耗估算</b>被广泛引用的工程模型。</td></tr>
+    <tr><th>作者/机构</th><td>Takayasu Sakurai · A. Richard Newton（Toshiba〔东芝〕· University of California, Berkeley）</td></tr>
+    <tr><th>出处 / 年份</th><td>IEEE Journal of Solid-State Circuits · <b>1990</b></td></tr>
+    <tr><th>被引</th><td><b>1,834</b>（OpenAlex，查询 2026-12-09；Crossref 交叉 1,309）</td></tr>
+    <tr><th>链接</th><td>DOI <a href="https://doi.org/10.1109/4.52187">10.1109/4.52187</a>（无 arXiv；PDF 因 IEEE 付费墙<b>未取</b>）</td></tr>
+    <tr><th>服务哪条线</th><td><b>designflow（时序/功耗估算的解析 ground truth）/ harness / data</b>；与 #371 低功耗 CMOS、#712 HotSpot、#713 缓存解析模型互补，补「器件级延迟/功耗解析」物理层环节。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>726. Clock distribution networks in synchronous digital integrated circuits（时钟分布网络 · CTS 方法学综述）</h2>
+  <table class="kv">
+    <tr><th>一句话贡献</th><td>系统综述<b>同步数字电路的时钟分布网络</b>：H-tree / 时钟 mesh / grid 拓扑、<b>skew 与 jitter</b> 的建模与预算、缓冲与低功耗 clock gating、随片上变化的时钟完整性——<b>时钟树综合（CTS）/ 时钟分布</b>方法学的常青参考。</td></tr>
+    <tr><th>作者/机构</th><td>Eby G. Friedman（University of Rochester）</td></tr>
+    <tr><th>出处 / 年份</th><td>Proceedings of the IEEE · <b>2001</b></td></tr>
+    <tr><th>被引</th><td><b>528</b>（OpenAlex，查询 2026-12-09；Crossref 交叉 362；Crossref&lt;500 但 OpenAlex&gt;500，按「方法论常青/本领域权威」收）</td></tr>
+    <tr><th>链接</th><td>DOI <a href="https://doi.org/10.1109/5.929649">10.1109/5.929649</a>（无 arXiv；PDF 因 IEEE 付费墙<b>未取</b>）</td></tr>
+    <tr><th>服务哪条线</th><td><b>designflow（时钟树/CTS：skew/jitter 预算与拓扑 ground truth）/ zhulong / harness</b>；与 #709 精确零偏斜 CTS、#712 HotSpot、#725 α 幂律延迟模型互补，覆盖「时钟分布」从拓扑到偏斜预算的方法链。</td></tr>
+  </table>
+</div>
+
+<h3 class="sec">附录 · r376 取源 / 去重 / 回信 / 发信（可核验）</h3>
+<div class="card">
+  <ul>
+    <li><b>A 轨</b>：今日 <b>5/5 已满</b>（r374 收满）⇒ 本窗不新收 A。</li>
+    <li><b>B 轨取源</b>：PODEM / FAN / α 幂律 / 时钟分布 均先条目级查重（0 命中），且均非 arXiv ⇒ 以 <b>OpenAlex + Crossref 双源被引</b>（1,146/841、812/593、1,834/1,309、528/362）+ DOI 核验；PDF 因 IEEE 付费墙<b>未取</b>（一句话贡献据题名/机构 + 公认表述，未据原文逐字核数）。</li>
+    <li><b>作者网</b>：+4 → 693（Goel / Fujiwara / Sakurai / Friedman）；前三位<b>无当前明文邮箱</b> ⇒ 只建档不发；Friedman 有官方院系页明文 A 级 ⇒ 发信。</li>
+    <li><b>发信</b>：+1 → 307（今日 <b>4/12</b>）：#307 <b>Eby G. Friedman</b>（时钟分布 #726，英文 176 词，<code>eby.friedman@rochester.edu</code> A 级，<code>SENT OK</code>）；另回 Satyam Rai 致谢+追问 1 封（非新请教信、不计 #）。</li>
+    <li><b>回信（IMAP 只读）</b>：INBOX <b>99</b>（新增 [99] = Facebook 提醒，非学术/非退信）；<code>SINCE 09-Dec-2026</code> = 2（[98] Satyam Rai 已摘录 + [99]）⇒ <b>0 新实质回信、0 新退信</b>；实质回信 <b>14 封 / 13 人 ≈4.56%</b>（14/307）。Xiaobo Chen「明日回复」仍承接待答。</li>
+    <li><b>对各线的可执行建议</b>（B 轨 4 篇映射）：<br>
+      · <b>designflow</b>：ATPG（#723/#724）与 CTS（#726）类题的判分建议从「看脚本退出码」升级为显式断言——ATPG 断言「测试向量确实激活故障并传播到可观测量」，CTS 断言「skew/jitter 落在声明预算内」；时序题判整条序列可达性而非单帧。<br>
+      · <b>harness</b>：评测「算法理解」类题可对照 D→PODEM→FAN 的搜索剪枝行为；功耗/延迟估算题用 α 幂律闭式解做容差复算判分。<br>
+      · <b>zhulong</b>：加一组「组合 ATPG 加速 / 时钟树 skew 预算」消融，作为算法类基线对照。<br>
+      · <b>data</b>：α 幂律的工艺参数（Vdd/Vth/α）可作器件模型数据校验项。<br>
+      · <b>pretrain / posttrain / vision / SLM</b>：本轮 <b>无</b> 新增可执行建议（不凑数）。</li>
   </ul>
 </div>
 
