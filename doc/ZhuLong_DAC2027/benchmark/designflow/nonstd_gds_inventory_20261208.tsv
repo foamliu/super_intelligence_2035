@@ -1,0 +1,286 @@
+case_id	shard	gds_relpath	role	file_type	size_b	header_version	header_malformed	n_recs	n_type11_endel	n_type12	endel_nonstd	nonstd	parse_ok	err	reason
+BatchPexGdsPathRewrite-001	?	BatchPexGdsPathRewrite-001/gds/CH336_HC_Bitcell_FS_PIN_core.gds	canonical	text_mock	85		False	0	0	0	False	OK	True		
+BatchPexGdsPathRewrite-001	?	BatchPexGdsPathRewrite-001/gds/CH336_HC_Bitcell_FS_PIN_corner.gds	canonical	text_mock	89		False	0	0	0	False	OK	True		
+BatchPexGdsPathRewrite-001	?	BatchPexGdsPathRewrite-001/hidden/workspace_B/gds/CH231_HDT_Bitcell_DBC_WiPin_bl.gds	hidden_B	text_mock	60		False	0	0	0	False	OK	True		
+BatchPexGdsPathRewrite-001	?	BatchPexGdsPathRewrite-001/hidden/workspace_B/gds/CH231_HDT_Bitcell_DBC_WiPin_nom.gds	hidden_B	text_mock	61		False	0	0	0	False	OK	True		
+BatchPexGdsPathRewrite-001	?	BatchPexGdsPathRewrite-001/hidden/workspace_B/gds/CH231_HDT_Bitcell_DBC_WiPin_wl.gds	hidden_B	text_mock	60		False	0	0	0	False	OK	True		
+BatchPexGdsPathRewrite-001	?	BatchPexGdsPathRewrite-001/hidden/workspace_B2/gds/CH180_SRAM_Bitcell_single.gds	hidden_B	text_mock	56		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-AutoCellKitMap-001	C	EDA-Eval-DesignFlow-AutoCellKitMap-001/existing_gds_A/mxi2GF47x2.gds	canonical	text_mock	31		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-AutoCellKitMap-001	C	EDA-Eval-DesignFlow-AutoCellKitMap-001/hidden/existing_gds_B/mxi2x1.gds	hidden_B	text_mock	33		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-AutoViaYlayerPlanGen-001	C	EDA-Eval-DesignFlow-AutoViaYlayerPlanGen-001/hidden/mark_b.gds	hidden_B	binary	5808	600	True	453	89	0	False	OK	True		HEADER_malformed(dtype/len;version=600)
+EDA-Eval-DesignFlow-AutoViaYlayerPlanGen-001	C	EDA-Eval-DesignFlow-AutoViaYlayerPlanGen-001/hidden/mark_b2.gds	hidden_B	binary	2418	600	True	188	36	0	False	OK	True		HEADER_malformed(dtype/len;version=600)
+EDA-Eval-DesignFlow-AutoViaYlayerPlanGen-001	C	EDA-Eval-DesignFlow-AutoViaYlayerPlanGen-001/hidden/mark_b3.gds	hidden_B	binary	2032	600	True	158	30	0	False	OK	True		HEADER_malformed(dtype/len;version=600)
+EDA-Eval-DesignFlow-AutoViaYlayerPlanGen-001	C	EDA-Eval-DesignFlow-AutoViaYlayerPlanGen-001/mark_a.gds	canonical	binary	4280	600	True	333	65	0	False	OK	True		HEADER_malformed(dtype/len;version=600)
+EDA-Eval-DesignFlow-BatchLvlGdsCmp-001	C	EDA-Eval-DesignFlow-BatchLvlGdsCmp-001/A/cmp/buf.gds	canonical	text_mock	24		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-BatchLvlGdsCmp-001	C	EDA-Eval-DesignFlow-BatchLvlGdsCmp-001/A/cmp/inv.gds	canonical	text_mock	24		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-BatchLvlGdsCmp-001	C	EDA-Eval-DesignFlow-BatchLvlGdsCmp-001/A/cmp/nand.gds	canonical	text_mock	23		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-BatchLvlGdsCmp-001	C	EDA-Eval-DesignFlow-BatchLvlGdsCmp-001/A/cmp/nor.gds	canonical	text_mock	22		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-BatchLvlGdsCmp-001	C	EDA-Eval-DesignFlow-BatchLvlGdsCmp-001/A/cmp/only_cmp.gds	canonical	text_mock	13		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-BatchLvlGdsCmp-001	C	EDA-Eval-DesignFlow-BatchLvlGdsCmp-001/A/cmp/xorg.gds	canonical	text_mock	23		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-BatchLvlGdsCmp-001	C	EDA-Eval-DesignFlow-BatchLvlGdsCmp-001/A/ref/buf.gds	canonical	text_mock	24		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-BatchLvlGdsCmp-001	C	EDA-Eval-DesignFlow-BatchLvlGdsCmp-001/A/ref/inv.gds	canonical	text_mock	24		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-BatchLvlGdsCmp-001	C	EDA-Eval-DesignFlow-BatchLvlGdsCmp-001/A/ref/nand.gds	canonical	text_mock	16		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-BatchLvlGdsCmp-001	C	EDA-Eval-DesignFlow-BatchLvlGdsCmp-001/A/ref/nor.gds	canonical	text_mock	15		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-BatchLvlGdsCmp-001	C	EDA-Eval-DesignFlow-BatchLvlGdsCmp-001/A/ref/only_ref.gds	canonical	text_mock	13		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-BatchLvlGdsCmp-001	C	EDA-Eval-DesignFlow-BatchLvlGdsCmp-001/A/ref/xorg.gds	canonical	text_mock	16		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-BatchLvlGdsCmp-001	C	EDA-Eval-DesignFlow-BatchLvlGdsCmp-001/hidden/B/cmp/c0.gds	hidden_B	text_mock	15		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-BatchLvlGdsCmp-001	C	EDA-Eval-DesignFlow-BatchLvlGdsCmp-001/hidden/B/cmp/c1.gds	hidden_B	text_mock	15		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-BatchLvlGdsCmp-001	C	EDA-Eval-DesignFlow-BatchLvlGdsCmp-001/hidden/B/cmp/c2.gds	hidden_B	text_mock	15		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-BatchLvlGdsCmp-001	C	EDA-Eval-DesignFlow-BatchLvlGdsCmp-001/hidden/B/cmp/c3.gds	hidden_B	text_mock	15		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-BatchLvlGdsCmp-001	C	EDA-Eval-DesignFlow-BatchLvlGdsCmp-001/hidden/B/cmp/d0.gds	hidden_B	text_mock	19		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-BatchLvlGdsCmp-001	C	EDA-Eval-DesignFlow-BatchLvlGdsCmp-001/hidden/B/cmp/d1.gds	hidden_B	text_mock	19		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-BatchLvlGdsCmp-001	C	EDA-Eval-DesignFlow-BatchLvlGdsCmp-001/hidden/B/cmp/only_cmp.gds	hidden_B	text_mock	11		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-BatchLvlGdsCmp-001	C	EDA-Eval-DesignFlow-BatchLvlGdsCmp-001/hidden/B/ref/c0.gds	hidden_B	text_mock	15		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-BatchLvlGdsCmp-001	C	EDA-Eval-DesignFlow-BatchLvlGdsCmp-001/hidden/B/ref/c1.gds	hidden_B	text_mock	15		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-BatchLvlGdsCmp-001	C	EDA-Eval-DesignFlow-BatchLvlGdsCmp-001/hidden/B/ref/c2.gds	hidden_B	text_mock	15		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-BatchLvlGdsCmp-001	C	EDA-Eval-DesignFlow-BatchLvlGdsCmp-001/hidden/B/ref/c3.gds	hidden_B	text_mock	15		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-BatchLvlGdsCmp-001	C	EDA-Eval-DesignFlow-BatchLvlGdsCmp-001/hidden/B/ref/d0.gds	hidden_B	text_mock	9		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-BatchLvlGdsCmp-001	C	EDA-Eval-DesignFlow-BatchLvlGdsCmp-001/hidden/B/ref/d1.gds	hidden_B	text_mock	9		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-BatchLvlGdsCmp-001	C	EDA-Eval-DesignFlow-BatchLvlGdsCmp-001/hidden/B/ref/only_ref.gds	hidden_B	text_mock	11		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-BatchLvlGdsCmp-001	C	EDA-Eval-DesignFlow-BatchLvlGdsCmp-001/hidden/B2/cmp/broken.gds	hidden_B	empty	0							OK		too small	
+EDA-Eval-DesignFlow-BatchLvlGdsCmp-001	C	EDA-Eval-DesignFlow-BatchLvlGdsCmp-001/hidden/B2/cmp/e0.gds	hidden_B	text_mock	16		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-BatchLvlGdsCmp-001	C	EDA-Eval-DesignFlow-BatchLvlGdsCmp-001/hidden/B2/cmp/e1.gds	hidden_B	text_mock	16		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-BatchLvlGdsCmp-001	C	EDA-Eval-DesignFlow-BatchLvlGdsCmp-001/hidden/B2/cmp/f0.gds	hidden_B	text_mock	20		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-BatchLvlGdsCmp-001	C	EDA-Eval-DesignFlow-BatchLvlGdsCmp-001/hidden/B2/ref/broken.gds	hidden_B	empty	0							OK		too small	
+EDA-Eval-DesignFlow-BatchLvlGdsCmp-001	C	EDA-Eval-DesignFlow-BatchLvlGdsCmp-001/hidden/B2/ref/e0.gds	hidden_B	text_mock	16		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-BatchLvlGdsCmp-001	C	EDA-Eval-DesignFlow-BatchLvlGdsCmp-001/hidden/B2/ref/e1.gds	hidden_B	text_mock	16		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-BatchLvlGdsCmp-001	C	EDA-Eval-DesignFlow-BatchLvlGdsCmp-001/hidden/B2/ref/f0.gds	hidden_B	text_mock	10		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-BatchLvlGdsCmp-001	C	EDA-Eval-DesignFlow-BatchLvlGdsCmp-001/hidden/B3/cmp/g0.gds	hidden_B	text_mock	16		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-BatchLvlGdsCmp-001	C	EDA-Eval-DesignFlow-BatchLvlGdsCmp-001/hidden/B3/cmp/g1.gds	hidden_B	text_mock	16		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-BatchLvlGdsCmp-001	C	EDA-Eval-DesignFlow-BatchLvlGdsCmp-001/hidden/B3/cmp/g2.gds	hidden_B	text_mock	16		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-BatchLvlGdsCmp-001	C	EDA-Eval-DesignFlow-BatchLvlGdsCmp-001/hidden/B3/cmp/g3.gds	hidden_B	text_mock	16		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-BatchLvlGdsCmp-001	C	EDA-Eval-DesignFlow-BatchLvlGdsCmp-001/hidden/B3/cmp/g4.gds	hidden_B	text_mock	16		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-BatchLvlGdsCmp-001	C	EDA-Eval-DesignFlow-BatchLvlGdsCmp-001/hidden/B3/ref/g0.gds	hidden_B	text_mock	16		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-BatchLvlGdsCmp-001	C	EDA-Eval-DesignFlow-BatchLvlGdsCmp-001/hidden/B3/ref/g1.gds	hidden_B	text_mock	16		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-BatchLvlGdsCmp-001	C	EDA-Eval-DesignFlow-BatchLvlGdsCmp-001/hidden/B3/ref/g2.gds	hidden_B	text_mock	16		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-BatchLvlGdsCmp-001	C	EDA-Eval-DesignFlow-BatchLvlGdsCmp-001/hidden/B3/ref/g3.gds	hidden_B	text_mock	16		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-BatchLvlGdsCmp-001	C	EDA-Eval-DesignFlow-BatchLvlGdsCmp-001/hidden/B3/ref/g4.gds	hidden_B	text_mock	16		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-BatchPexDspfExtract-001	?	EDA-Eval-DesignFlow-BatchPexDspfExtract-001/A/gds/CH336_HC_Bitcell_FS_PIN.gds	canonical	text_mock	175		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-BatchPexDspfExtract-001	?	EDA-Eval-DesignFlow-BatchPexDspfExtract-001/A/gds/sub/CH336_HC_Bitcell_FS_ALT.gds	canonical	text_mock	175		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-CdlXistorAudit-001	D	EDA-Eval-DesignFlow-CdlXistorAudit-001/GDS/AND2D1.gds	canonical	text_mock	14		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-CdlXistorAudit-001	D	EDA-Eval-DesignFlow-CdlXistorAudit-001/GDS/AND2D2.gds	canonical	text_mock	14		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-CdlXistorAudit-001	D	EDA-Eval-DesignFlow-CdlXistorAudit-001/GDS/AND2D4.gds	canonical	text_mock	14		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-CdlXistorAudit-001	D	EDA-Eval-DesignFlow-CdlXistorAudit-001/GDS/ANTENNA.gds	canonical	text_mock	14		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-CdlXistorAudit-001	D	EDA-Eval-DesignFlow-CdlXistorAudit-001/GDS/AOI21D1.gds	canonical	text_mock	14		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-CdlXistorAudit-001	D	EDA-Eval-DesignFlow-CdlXistorAudit-001/GDS/AOI21D2.gds	canonical	text_mock	14		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-CdlXistorAudit-001	D	EDA-Eval-DesignFlow-CdlXistorAudit-001/GDS/AOI22D1.gds	canonical	text_mock	14		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-CdlXistorAudit-001	D	EDA-Eval-DesignFlow-CdlXistorAudit-001/GDS/AOI22D4.gds	canonical	text_mock	14		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-CdlXistorAudit-001	D	EDA-Eval-DesignFlow-CdlXistorAudit-001/GDS/DFFD1.gds	canonical	text_mock	14		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-CdlXistorAudit-001	D	EDA-Eval-DesignFlow-CdlXistorAudit-001/GDS/DFFD2.gds	canonical	text_mock	14		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-CdlXistorAudit-001	D	EDA-Eval-DesignFlow-CdlXistorAudit-001/GDS/FILL.gds	canonical	text_mock	14		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-CdlXistorAudit-001	D	EDA-Eval-DesignFlow-CdlXistorAudit-001/GDS/INVD1.gds	canonical	text_mock	14		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-CdlXistorAudit-001	D	EDA-Eval-DesignFlow-CdlXistorAudit-001/GDS/INVD2.gds	canonical	text_mock	14		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-CdlXistorAudit-001	D	EDA-Eval-DesignFlow-CdlXistorAudit-001/GDS/INVD4.gds	canonical	text_mock	14		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-CdlXistorAudit-001	D	EDA-Eval-DesignFlow-CdlXistorAudit-001/GDS/INVD8.gds	canonical	text_mock	14		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-CdlXistorAudit-001	D	EDA-Eval-DesignFlow-CdlXistorAudit-001/GDS/LATCHD1.gds	canonical	text_mock	14		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-CdlXistorAudit-001	D	EDA-Eval-DesignFlow-CdlXistorAudit-001/GDS/MUX2D1.gds	canonical	text_mock	14		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-CdlXistorAudit-001	D	EDA-Eval-DesignFlow-CdlXistorAudit-001/GDS/NAND2D1.gds	canonical	text_mock	14		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-CdlXistorAudit-001	D	EDA-Eval-DesignFlow-CdlXistorAudit-001/GDS/NAND2D2.gds	canonical	text_mock	14		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-CdlXistorAudit-001	D	EDA-Eval-DesignFlow-CdlXistorAudit-001/GDS/NAND2D4.gds	canonical	text_mock	14		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-CdlXistorAudit-001	D	EDA-Eval-DesignFlow-CdlXistorAudit-001/GDS/NAND3D1.gds	canonical	text_mock	14		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-CdlXistorAudit-001	D	EDA-Eval-DesignFlow-CdlXistorAudit-001/GDS/NAND3D2.gds	canonical	text_mock	14		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-CdlXistorAudit-001	D	EDA-Eval-DesignFlow-CdlXistorAudit-001/GDS/NOR2D1.gds	canonical	text_mock	14		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-CdlXistorAudit-001	D	EDA-Eval-DesignFlow-CdlXistorAudit-001/GDS/NOR2D2.gds	canonical	text_mock	14		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-CdlXistorAudit-001	D	EDA-Eval-DesignFlow-CdlXistorAudit-001/GDS/NOR2D4.gds	canonical	text_mock	14		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-CdlXistorAudit-001	D	EDA-Eval-DesignFlow-CdlXistorAudit-001/GDS/OAI21D1.gds	canonical	text_mock	14		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-CdlXistorAudit-001	D	EDA-Eval-DesignFlow-CdlXistorAudit-001/GDS/OAI21D2.gds	canonical	text_mock	14		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-CdlXistorAudit-001	D	EDA-Eval-DesignFlow-CdlXistorAudit-001/GDS/OR2D1.gds	canonical	text_mock	14		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-CdlXistorAudit-001	D	EDA-Eval-DesignFlow-CdlXistorAudit-001/GDS/OR2D2.gds	canonical	text_mock	14		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-CdlXistorAudit-001	D	EDA-Eval-DesignFlow-CdlXistorAudit-001/GDS/TAP.gds	canonical	text_mock	14		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-CdlXistorAudit-001	D	EDA-Eval-DesignFlow-CdlXistorAudit-001/hidden/lib_B/GDS/AND2D1.gds	hidden_B	text_mock	14		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-CdlXistorAudit-001	D	EDA-Eval-DesignFlow-CdlXistorAudit-001/hidden/lib_B/GDS/AND2D2.gds	hidden_B	text_mock	14		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-CdlXistorAudit-001	D	EDA-Eval-DesignFlow-CdlXistorAudit-001/hidden/lib_B/GDS/AND2D4.gds	hidden_B	text_mock	14		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-CdlXistorAudit-001	D	EDA-Eval-DesignFlow-CdlXistorAudit-001/hidden/lib_B/GDS/AND2D8.gds	hidden_B	text_mock	14		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-CdlXistorAudit-001	D	EDA-Eval-DesignFlow-CdlXistorAudit-001/hidden/lib_B/GDS/AOI21D1.gds	hidden_B	text_mock	14		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-CdlXistorAudit-001	D	EDA-Eval-DesignFlow-CdlXistorAudit-001/hidden/lib_B/GDS/AOI21D2.gds	hidden_B	text_mock	14		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-CdlXistorAudit-001	D	EDA-Eval-DesignFlow-CdlXistorAudit-001/hidden/lib_B/GDS/AOI21D4.gds	hidden_B	text_mock	14		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-CdlXistorAudit-001	D	EDA-Eval-DesignFlow-CdlXistorAudit-001/hidden/lib_B/GDS/AOI22D1.gds	hidden_B	text_mock	14		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-CdlXistorAudit-001	D	EDA-Eval-DesignFlow-CdlXistorAudit-001/hidden/lib_B/GDS/AOI22D2.gds	hidden_B	text_mock	14		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-CdlXistorAudit-001	D	EDA-Eval-DesignFlow-CdlXistorAudit-001/hidden/lib_B/GDS/BOUNDARY.gds	hidden_B	text_mock	14		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-CdlXistorAudit-001	D	EDA-Eval-DesignFlow-CdlXistorAudit-001/hidden/lib_B/GDS/DECAP.gds	hidden_B	text_mock	14		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-CdlXistorAudit-001	D	EDA-Eval-DesignFlow-CdlXistorAudit-001/hidden/lib_B/GDS/DFFD1.gds	hidden_B	text_mock	14		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-CdlXistorAudit-001	D	EDA-Eval-DesignFlow-CdlXistorAudit-001/hidden/lib_B/GDS/DFFD2.gds	hidden_B	text_mock	14		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-CdlXistorAudit-001	D	EDA-Eval-DesignFlow-CdlXistorAudit-001/hidden/lib_B/GDS/EXTRA_GDS_B.gds	hidden_B	text_mock	14		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-CdlXistorAudit-001	D	EDA-Eval-DesignFlow-CdlXistorAudit-001/hidden/lib_B/GDS/INVD1.gds	hidden_B	text_mock	14		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-CdlXistorAudit-001	D	EDA-Eval-DesignFlow-CdlXistorAudit-001/hidden/lib_B/GDS/INVD12.gds	hidden_B	text_mock	14		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-CdlXistorAudit-001	D	EDA-Eval-DesignFlow-CdlXistorAudit-001/hidden/lib_B/GDS/INVD2.gds	hidden_B	text_mock	14		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-CdlXistorAudit-001	D	EDA-Eval-DesignFlow-CdlXistorAudit-001/hidden/lib_B/GDS/INVD4.gds	hidden_B	text_mock	14		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-CdlXistorAudit-001	D	EDA-Eval-DesignFlow-CdlXistorAudit-001/hidden/lib_B/GDS/INVD8.gds	hidden_B	text_mock	14		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-CdlXistorAudit-001	D	EDA-Eval-DesignFlow-CdlXistorAudit-001/hidden/lib_B/GDS/LATCHD1.gds	hidden_B	text_mock	14		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-CdlXistorAudit-001	D	EDA-Eval-DesignFlow-CdlXistorAudit-001/hidden/lib_B/GDS/LATCHD2.gds	hidden_B	text_mock	14		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-CdlXistorAudit-001	D	EDA-Eval-DesignFlow-CdlXistorAudit-001/hidden/lib_B/GDS/MUX2D1.gds	hidden_B	text_mock	14		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-CdlXistorAudit-001	D	EDA-Eval-DesignFlow-CdlXistorAudit-001/hidden/lib_B/GDS/NAND2D1.gds	hidden_B	text_mock	14		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-CdlXistorAudit-001	D	EDA-Eval-DesignFlow-CdlXistorAudit-001/hidden/lib_B/GDS/NAND2D2.gds	hidden_B	text_mock	14		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-CdlXistorAudit-001	D	EDA-Eval-DesignFlow-CdlXistorAudit-001/hidden/lib_B/GDS/NAND2D4.gds	hidden_B	text_mock	14		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-CdlXistorAudit-001	D	EDA-Eval-DesignFlow-CdlXistorAudit-001/hidden/lib_B/GDS/NAND2D8.gds	hidden_B	text_mock	14		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-CdlXistorAudit-001	D	EDA-Eval-DesignFlow-CdlXistorAudit-001/hidden/lib_B/GDS/NAND3D1.gds	hidden_B	text_mock	14		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-CdlXistorAudit-001	D	EDA-Eval-DesignFlow-CdlXistorAudit-001/hidden/lib_B/GDS/NAND3D2.gds	hidden_B	text_mock	14		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-CdlXistorAudit-001	D	EDA-Eval-DesignFlow-CdlXistorAudit-001/hidden/lib_B/GDS/NAND3D4.gds	hidden_B	text_mock	14		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-CdlXistorAudit-001	D	EDA-Eval-DesignFlow-CdlXistorAudit-001/hidden/lib_B/GDS/NOR2D1.gds	hidden_B	text_mock	14		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-CdlXistorAudit-001	D	EDA-Eval-DesignFlow-CdlXistorAudit-001/hidden/lib_B/GDS/NOR2D2.gds	hidden_B	text_mock	14		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-CdlXistorAudit-001	D	EDA-Eval-DesignFlow-CdlXistorAudit-001/hidden/lib_B/GDS/NOR2D4.gds	hidden_B	text_mock	14		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-CdlXistorAudit-001	D	EDA-Eval-DesignFlow-CdlXistorAudit-001/hidden/lib_B/GDS/NOR3D1.gds	hidden_B	text_mock	14		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-CdlXistorAudit-001	D	EDA-Eval-DesignFlow-CdlXistorAudit-001/hidden/lib_B/GDS/NOR3D2.gds	hidden_B	text_mock	14		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-CdlXistorAudit-001	D	EDA-Eval-DesignFlow-CdlXistorAudit-001/hidden/lib_B/GDS/OAI21D1.gds	hidden_B	text_mock	14		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-CdlXistorAudit-001	D	EDA-Eval-DesignFlow-CdlXistorAudit-001/hidden/lib_B/GDS/OAI21D2.gds	hidden_B	text_mock	14		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-CdlXistorAudit-001	D	EDA-Eval-DesignFlow-CdlXistorAudit-001/hidden/lib_B/GDS/OAI21D4.gds	hidden_B	text_mock	14		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-CdlXistorAudit-001	D	EDA-Eval-DesignFlow-CdlXistorAudit-001/hidden/lib_B/GDS/OAI22D1.gds	hidden_B	text_mock	14		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-CdlXistorAudit-001	D	EDA-Eval-DesignFlow-CdlXistorAudit-001/hidden/lib_B/GDS/OAI22D2.gds	hidden_B	text_mock	14		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-CdlXistorAudit-001	D	EDA-Eval-DesignFlow-CdlXistorAudit-001/hidden/lib_B/GDS/OR2D1.gds	hidden_B	text_mock	14		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-CdlXistorAudit-001	D	EDA-Eval-DesignFlow-CdlXistorAudit-001/hidden/lib_B/GDS/OR2D2.gds	hidden_B	text_mock	14		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-CdlXistorAudit-001	D	EDA-Eval-DesignFlow-CdlXistorAudit-001/hidden/lib_B/GDS/OR2D4.gds	hidden_B	text_mock	14		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-CdlXistorAudit-001	D	EDA-Eval-DesignFlow-CdlXistorAudit-001/hidden/lib_B2/GDS/AND2D1.gds	hidden_B	text_mock	14		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-CdlXistorAudit-001	D	EDA-Eval-DesignFlow-CdlXistorAudit-001/hidden/lib_B2/GDS/AND2D2.gds	hidden_B	text_mock	14		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-CdlXistorAudit-001	D	EDA-Eval-DesignFlow-CdlXistorAudit-001/hidden/lib_B2/GDS/ANTENNA.gds	hidden_B	text_mock	14		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-CdlXistorAudit-001	D	EDA-Eval-DesignFlow-CdlXistorAudit-001/hidden/lib_B2/GDS/AOI21D1.gds	hidden_B	text_mock	14		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-CdlXistorAudit-001	D	EDA-Eval-DesignFlow-CdlXistorAudit-001/hidden/lib_B2/GDS/AOI22D1.gds	hidden_B	text_mock	14		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-CdlXistorAudit-001	D	EDA-Eval-DesignFlow-CdlXistorAudit-001/hidden/lib_B2/GDS/DECAP.gds	hidden_B	text_mock	14		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-CdlXistorAudit-001	D	EDA-Eval-DesignFlow-CdlXistorAudit-001/hidden/lib_B2/GDS/DFFD1.gds	hidden_B	text_mock	14		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-CdlXistorAudit-001	D	EDA-Eval-DesignFlow-CdlXistorAudit-001/hidden/lib_B2/GDS/FILL.gds	hidden_B	text_mock	14		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-CdlXistorAudit-001	D	EDA-Eval-DesignFlow-CdlXistorAudit-001/hidden/lib_B2/GDS/INVD1.gds	hidden_B	text_mock	14		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-CdlXistorAudit-001	D	EDA-Eval-DesignFlow-CdlXistorAudit-001/hidden/lib_B2/GDS/INVD2.gds	hidden_B	text_mock	14		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-CdlXistorAudit-001	D	EDA-Eval-DesignFlow-CdlXistorAudit-001/hidden/lib_B2/GDS/INVD4.gds	hidden_B	text_mock	14		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-CdlXistorAudit-001	D	EDA-Eval-DesignFlow-CdlXistorAudit-001/hidden/lib_B2/GDS/LATCHD1.gds	hidden_B	text_mock	14		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-CdlXistorAudit-001	D	EDA-Eval-DesignFlow-CdlXistorAudit-001/hidden/lib_B2/GDS/MUX2D1.gds	hidden_B	text_mock	14		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-CdlXistorAudit-001	D	EDA-Eval-DesignFlow-CdlXistorAudit-001/hidden/lib_B2/GDS/NAND2D1.gds	hidden_B	text_mock	14		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-CdlXistorAudit-001	D	EDA-Eval-DesignFlow-CdlXistorAudit-001/hidden/lib_B2/GDS/NAND2D2.gds	hidden_B	text_mock	14		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-CdlXistorAudit-001	D	EDA-Eval-DesignFlow-CdlXistorAudit-001/hidden/lib_B2/GDS/NAND3D1.gds	hidden_B	text_mock	14		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-CdlXistorAudit-001	D	EDA-Eval-DesignFlow-CdlXistorAudit-001/hidden/lib_B2/GDS/NOR2D1.gds	hidden_B	text_mock	14		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-CdlXistorAudit-001	D	EDA-Eval-DesignFlow-CdlXistorAudit-001/hidden/lib_B2/GDS/NOR2D2.gds	hidden_B	text_mock	14		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-CdlXistorAudit-001	D	EDA-Eval-DesignFlow-CdlXistorAudit-001/hidden/lib_B2/GDS/NOR3D1.gds	hidden_B	text_mock	14		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-CdlXistorAudit-001	D	EDA-Eval-DesignFlow-CdlXistorAudit-001/hidden/lib_B2/GDS/OAI21D1.gds	hidden_B	text_mock	14		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-CdlXistorAudit-001	D	EDA-Eval-DesignFlow-CdlXistorAudit-001/hidden/lib_B2/GDS/OAI22D1.gds	hidden_B	text_mock	14		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-CdlXistorAudit-001	D	EDA-Eval-DesignFlow-CdlXistorAudit-001/hidden/lib_B2/GDS/OR2D1.gds	hidden_B	text_mock	14		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-CdlXistorAudit-001	D	EDA-Eval-DesignFlow-CdlXistorAudit-001/hidden/lib_B2/GDS/TAP.gds	hidden_B	text_mock	14		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-CmpRunsetAuditProduce-001	A	EDA-Eval-DesignFlow-CmpRunsetAuditProduce-001/hidden/cmp_model_b/CHIP_TOP.gds	hidden_B	text_mock	82		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-DrcQaAutoPipe-001	C	EDA-Eval-DesignFlow-DrcQaAutoPipe-001/gds/M1_A_1_bad.gds	canonical	binary	758	600	False	58	10	0	False	OK	True		
+EDA-Eval-DesignFlow-DrcQaAutoPipe-001	C	EDA-Eval-DesignFlow-DrcQaAutoPipe-001/gds/M1_A_1_good.gds	canonical	binary	503	600	False	38	6	0	False	OK	True		
+EDA-Eval-DesignFlow-DrcQaAutoPipe-001	C	EDA-Eval-DesignFlow-DrcQaAutoPipe-001/gds/M1_S_20_bad.gds	canonical	binary	2359	600	False	158	30	0	False	OK	True		
+EDA-Eval-DesignFlow-DrcQaAutoPipe-001	C	EDA-Eval-DesignFlow-DrcQaAutoPipe-001/gds/M1_S_20_good.gds	canonical	binary	1848	600	False	118	22	0	False	OK	True		
+EDA-Eval-DesignFlow-DrcQaAutoPipe-001	C	EDA-Eval-DesignFlow-DrcQaAutoPipe-001/hidden/gds/M1_S_20_bad.gds	hidden_B	binary	2359	600	False	158	30	0	False	OK	True		
+EDA-Eval-DesignFlow-DrcQaAutoPipe-001	C	EDA-Eval-DesignFlow-DrcQaAutoPipe-001/hidden/gds/M1_S_20_good.gds	hidden_B	binary	1848	600	False	118	22	0	False	OK	True		
+EDA-Eval-DesignFlow-DrcResultCountCompare-001	?	EDA-Eval-DesignFlow-DrcResultCountCompare-001/hidden/live/M1_S_20_bad.gds	hidden_B	binary	2359	600	False	158	30	0	False	OK	True		
+EDA-Eval-DesignFlow-DrcToolDevDirCleanupAudit-001	C	EDA-Eval-DesignFlow-DrcToolDevDirCleanupAudit-001/sample_a/QA.gds	canonical	text_mock	23		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-DrcToolDevDirCleanupAudit-001	C	EDA-Eval-DesignFlow-DrcToolDevDirCleanupAudit-001/sample_a/drcpv/gui/tmp_generate/_refresh_X_001.gds	chk_artifact	text_mock	4		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-DummyDeck-001	C	EDA-Eval-DesignFlow-DummyDeck-001/QA_A.gds	canonical	binary	364	600	False	28	4	0	False	OK	True		
+EDA-Eval-DesignFlow-DummyDeck-001	C	EDA-Eval-DesignFlow-DummyDeck-001/hidden/QA_B.gds	hidden_B	binary	556	600	False	43	7	0	False	OK	True		
+EDA-Eval-DesignFlow-DummyMeas-001	C	EDA-Eval-DesignFlow-DummyMeas-001/LM1.gds	canonical	binary	138776	600	False	573	113	0	False	OK	True		
+EDA-Eval-DesignFlow-DummyMeas-001	C	EDA-Eval-DesignFlow-DummyMeas-001/hidden/LTM.gds	hidden_B	binary	142328	600	False	603	119	0	False	OK	True		
+EDA-Eval-DesignFlow-DummyRegionContainAudit-001	?	EDA-Eval-DesignFlow-DummyRegionContainAudit-001/design_A.gds	canonical	binary	954	0	True	75	14	0	False	NONSTD	True		HEADER_version=0(!=600)
+EDA-Eval-DesignFlow-DummyScriptConcat-001	C	EDA-Eval-DesignFlow-DummyScriptConcat-001/0.3.3/layout.gds	canonical	text_mock	13		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-GDSBump2-001	C	EDA-Eval-DesignFlow-GDSBump2-001/A1_CA2_connection_check_A1.gds	canonical	binary	12288	5	False	901	149	45	False	NONSTD	True		HEADER_version=5(!=600)
+EDA-Eval-DesignFlow-GDSBump2-001	C	EDA-Eval-DesignFlow-GDSBump2-001/hidden/hidden_B.gds	hidden_B	binary	828	5	False	63	11	0	False	NONSTD	True		HEADER_version=5(!=600)
+EDA-Eval-DesignFlow-GDSBump2-001	C	EDA-Eval-DesignFlow-GDSBump2-001/hidden/hidden_B2.gds	hidden_B	binary	446	5	False	33	5	0	False	NONSTD	True		HEADER_version=5(!=600)
+EDA-Eval-DesignFlow-Gds2Lef-001	C	EDA-Eval-DesignFlow-Gds2Lef-001/hidden/cells_B.gds	hidden_B	binary	1312		True	149	0	0	False	OK	True		HEADER_malformed(dtype/len;version=)
+EDA-Eval-DesignFlow-Gds2Lef-001	C	EDA-Eval-DesignFlow-Gds2Lef-001/patterns/cells.gds	canonical	binary	792		True	90	0	0	False	OK	True		HEADER_malformed(dtype/len;version=)
+EDA-Eval-DesignFlow-GdsBoxFeatureExtract-001	C	EDA-Eval-DesignFlow-GdsBoxFeatureExtract-001/NCH_S_003_01.gds	canonical	binary	1098	600	False	83	15	0	False	OK	True		
+EDA-Eval-DesignFlow-GdsBumpSnifferPlanner-001	C	EDA-Eval-DesignFlow-GdsBumpSnifferPlanner-001/A/input.gds	canonical	binary	368	600	True	29	3	3	False	OK	True		HEADER_malformed(dtype/len;version=600)
+EDA-Eval-DesignFlow-GdsBumpSnifferPlanner-001	C	EDA-Eval-DesignFlow-GdsBumpSnifferPlanner-001/hidden/B_empty.gds	hidden_B	empty	0							OK		too small	
+EDA-Eval-DesignFlow-GdsBumpSnifferPlanner-001	C	EDA-Eval-DesignFlow-GdsBumpSnifferPlanner-001/hidden/B_normal.gds	hidden_B	binary	440	600	True	36	4	4	False	OK	True		HEADER_malformed(dtype/len;version=600)
+EDA-Eval-DesignFlow-GdsBumpSnifferPlanner-001	C	EDA-Eval-DesignFlow-GdsBumpSnifferPlanner-001/hidden/B_notgds.gds	hidden_B	text_mock	832		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-GdsBumpSnifferPlanner-001	C	EDA-Eval-DesignFlow-GdsBumpSnifferPlanner-001/hidden/B_trunc.gds	hidden_B	binary	196	600	True	14	2	2	False	OK	True		HEADER_malformed(dtype/len;version=600)
+EDA-Eval-DesignFlow-GdsDirCmpDeepDive-001	C	EDA-Eval-DesignFlow-GdsDirCmpDeepDive-001/dirA_gds/common_diff_elems.gds	canonical	binary	302	600	False	27	4	2	False	OK	True		
+EDA-Eval-DesignFlow-GdsDirCmpDeepDive-001	C	EDA-Eval-DesignFlow-GdsDirCmpDeepDive-001/dirA_gds/common_diff_struct.gds	canonical	binary	182	600	False	13	1	0	False	OK	True		
+EDA-Eval-DesignFlow-GdsDirCmpDeepDive-001	C	EDA-Eval-DesignFlow-GdsDirCmpDeepDive-001/dirA_gds/common_diff_ts.gds	canonical	binary	212	600	False	18	2	0	False	OK	True		
+EDA-Eval-DesignFlow-GdsDirCmpDeepDive-001	C	EDA-Eval-DesignFlow-GdsDirCmpDeepDive-001/dirA_gds/common_identical.gds	canonical	binary	176	600	False	13	1	0	False	OK	True		
+EDA-Eval-DesignFlow-GdsDirCmpDeepDive-001	C	EDA-Eval-DesignFlow-GdsDirCmpDeepDive-001/dirA_gds/device_only_in_A.gds	canonical	binary	300	600	False	28	4	1	False	OK	True		
+EDA-Eval-DesignFlow-GdsDirCmpDeepDive-001	C	EDA-Eval-DesignFlow-GdsDirCmpDeepDive-001/dirA_gds/extra_a_only.gds	canonical	binary	168	600	False	13	1	0	False	OK	True		
+EDA-Eval-DesignFlow-GdsDirCmpDeepDive-001	C	EDA-Eval-DesignFlow-GdsDirCmpDeepDive-001/dirB_gds/common_diff_elems.gds	canonical	binary	176	600	False	13	1	0	False	OK	True		
+EDA-Eval-DesignFlow-GdsDirCmpDeepDive-001	C	EDA-Eval-DesignFlow-GdsDirCmpDeepDive-001/dirB_gds/common_diff_struct.gds	canonical	binary	288	600	False	21	2	0	False	OK	True		
+EDA-Eval-DesignFlow-GdsDirCmpDeepDive-001	C	EDA-Eval-DesignFlow-GdsDirCmpDeepDive-001/dirB_gds/common_diff_ts.gds	canonical	binary	212	600	False	18	2	0	False	OK	True		
+EDA-Eval-DesignFlow-GdsDirCmpDeepDive-001	C	EDA-Eval-DesignFlow-GdsDirCmpDeepDive-001/dirB_gds/common_identical.gds	canonical	binary	176	600	False	13	1	0	False	OK	True		
+EDA-Eval-DesignFlow-GdsDirCmpDeepDive-001	C	EDA-Eval-DesignFlow-GdsDirCmpDeepDive-001/dirB_gds/device_only_in_B.gds	canonical	binary	244	600	False	23	3	1	False	OK	True		
+EDA-Eval-DesignFlow-GdsDirCmpDeepDive-001	C	EDA-Eval-DesignFlow-GdsDirCmpDeepDive-001/dirB_gds/extra_b_only.gds	canonical	binary	168	600	False	13	1	0	False	OK	True		
+EDA-Eval-DesignFlow-GdsLabelInventory-001	C	EDA-Eval-DesignFlow-GdsLabelInventory-001/hidden/sample_b.gds	hidden_B	binary	2014	600	True	251	24	0	False	OK	True		HEADER_malformed(dtype/len;version=600)
+EDA-Eval-DesignFlow-GdsLabelInventory-001	C	EDA-Eval-DesignFlow-GdsLabelInventory-001/sample_a.gds	canonical	binary	2082	600	True	251	24	0	False	OK	True		HEADER_malformed(dtype/len;version=600)
+EDA-Eval-DesignFlow-GdsLayoutDirCleanupAnalyzer-001	?	EDA-Eval-DesignFlow-GdsLayoutDirCleanupAnalyzer-001/env_A/HC1P_CXN4S1P2048X144M4B2C1R1W1BW1RE1.gds	canonical	text_mock	18		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-GdsLayoutDirCleanupAnalyzer-001	?	EDA-Eval-DesignFlow-GdsLayoutDirCleanupAnalyzer-001/env_A/HC1P_CXN4S1P2048X144M4B2C1R1W1BW1RE1_0918.gds	canonical	text_mock	18		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-GdsLayoutDirCleanupAnalyzer-001	?	EDA-Eval-DesignFlow-GdsLayoutDirCleanupAnalyzer-001/env_A/HC1P_CXN4S1P2048X144M4B2C1R1W1BW1RE1_0930.gds	canonical	text_mock	18		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-GdsLayoutDirCleanupAnalyzer-001	?	EDA-Eval-DesignFlow-GdsLayoutDirCleanupAnalyzer-001/env_A/HC2P_A_W64B8M4B2C1.gds	canonical	text_mock	18		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-GdsLayoutDirCleanupAnalyzer-001	?	EDA-Eval-DesignFlow-GdsLayoutDirCleanupAnalyzer-001/env_A/output/MY_SRAM_32X8M4B2C1R1W1BW1RE1.gds	canonical	text_mock	10		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-GdsLvlStructDiff-001	C	EDA-Eval-DesignFlow-GdsLvlStructDiff-001/gds_ref_A.gds	canonical	binary	770	600	False	69	10	2	False	OK	True		
+EDA-Eval-DesignFlow-GdsStructMergeDedup-001	C	EDA-Eval-DesignFlow-GdsStructMergeDedup-001/gds_a1.gds	canonical	binary	604	5	False	45	5	0	False	NONSTD	True		HEADER_version=5(!=600)
+EDA-Eval-DesignFlow-GdsStructMergeDedup-001	C	EDA-Eval-DesignFlow-GdsStructMergeDedup-001/gds_a2.gds	canonical	binary	706	5	False	53	6	0	False	NONSTD	True		HEADER_version=5(!=600)
+EDA-Eval-DesignFlow-GdsStructMergeDedup-001	C	EDA-Eval-DesignFlow-GdsStructMergeDedup-001/hidden/gds_b1.gds	hidden_B	binary	610	5	False	45	5	0	False	NONSTD	True		HEADER_version=5(!=600)
+EDA-Eval-DesignFlow-GdsStructMergeDedup-001	C	EDA-Eval-DesignFlow-GdsStructMergeDedup-001/hidden/gds_b2.gds	hidden_B	binary	818	5	False	61	7	0	False	NONSTD	True		HEADER_version=5(!=600)
+EDA-Eval-DesignFlow-GdsStructMergeDedup-001	C	EDA-Eval-DesignFlow-GdsStructMergeDedup-001/hidden/gds_b2pair_1.gds	hidden_B	binary	386	5	False	29	3	0	False	NONSTD	True		HEADER_version=5(!=600)
+EDA-Eval-DesignFlow-GdsStructMergeDedup-001	C	EDA-Eval-DesignFlow-GdsStructMergeDedup-001/hidden/gds_b2pair_2.gds	hidden_B	binary	594	5	False	45	5	0	False	NONSTD	True		HEADER_version=5(!=600)
+EDA-Eval-DesignFlow-GdsTopcellNameCheck-001	C	EDA-Eval-DesignFlow-GdsTopcellNameCheck-001/bjt_npn1_fs.gds	canonical	binary	258	600	False	24	4	3	False	OK	True		
+EDA-Eval-DesignFlow-GdsTopcellNameCheck-001	C	EDA-Eval-DesignFlow-GdsTopcellNameCheck-001/cap_mom_2t_fs.gds	canonical	binary	200	600	False	16	2	1	False	OK	True		
+EDA-Eval-DesignFlow-GdsTopcellNameCheck-001	C	EDA-Eval-DesignFlow-GdsTopcellNameCheck-001/deep_hier_fs.gds	canonical	binary	362	600	False	32	5	3	False	OK	True		
+EDA-Eval-DesignFlow-GdsTopcellNameCheck-001	C	EDA-Eval-DesignFlow-GdsTopcellNameCheck-001/dio_nd_fs.gds	canonical	binary	232	600	False	20	3	2	False	OK	True		
+EDA-Eval-DesignFlow-GdsTopcellNameCheck-001	C	EDA-Eval-DesignFlow-GdsTopcellNameCheck-001/hidden/antenna_nand_fs.gds	hidden_B	binary	238	600	False	20	3	2	False	OK	True		
+EDA-Eval-DesignFlow-GdsTopcellNameCheck-001	C	EDA-Eval-DesignFlow-GdsTopcellNameCheck-001/hidden/cap_pmos_v2_fs.gds	hidden_B	binary	164	600	False	12	1	0	False	OK	True		
+EDA-Eval-DesignFlow-GdsTopcellNameCheck-001	C	EDA-Eval-DesignFlow-GdsTopcellNameCheck-001/hidden/dual_top_rfsoc.gds	hidden_B	binary	266	600	False	20	2	0	False	OK	True		
+EDA-Eval-DesignFlow-GdsTopcellNameCheck-001	C	EDA-Eval-DesignFlow-GdsTopcellNameCheck-001/hidden/four_top_array.gds	hidden_B	binary	474	600	False	36	4	0	False	OK	True		
+EDA-Eval-DesignFlow-GdsTopcellNameCheck-001	C	EDA-Eval-DesignFlow-GdsTopcellNameCheck-001/hidden/inductor_3t_fs.gds	hidden_B	binary	200	600	False	16	2	1	False	OK	True		
+EDA-Eval-DesignFlow-GdsTopcellNameCheck-001	C	EDA-Eval-DesignFlow-GdsTopcellNameCheck-001/hidden/lonely_cell.gds	hidden_B	binary	162	600	False	12	1	0	False	OK	True		
+EDA-Eval-DesignFlow-GdsTopcellNameCheck-001	C	EDA-Eval-DesignFlow-GdsTopcellNameCheck-001/hidden/mim_cap_3p_fs.gds	hidden_B	binary	276	600	False	24	4	3	False	OK	True		
+EDA-Eval-DesignFlow-GdsTopcellNameCheck-001	C	EDA-Eval-DesignFlow-GdsTopcellNameCheck-001/hidden/mismatch_name_v2.gds	hidden_B	binary	196	600	False	16	2	1	False	OK	True		
+EDA-Eval-DesignFlow-GdsTopcellNameCheck-001	C	EDA-Eval-DesignFlow-GdsTopcellNameCheck-001/hidden/name_with_underscore.gds	hidden_B	binary	234	600	False	20	3	2	False	OK	True		
+EDA-Eval-DesignFlow-GdsTopcellNameCheck-001	C	EDA-Eval-DesignFlow-GdsTopcellNameCheck-001/hidden/nested_subckts.gds	hidden_B	binary	456	600	False	40	6	3	False	OK	True		
+EDA-Eval-DesignFlow-GdsTopcellNameCheck-001	C	EDA-Eval-DesignFlow-GdsTopcellNameCheck-001/hidden/rpo_res_fs.gds	hidden_B	binary	160	600	False	12	1	0	False	OK	True		
+EDA-Eval-DesignFlow-GdsTopcellNameCheck-001	C	EDA-Eval-DesignFlow-GdsTopcellNameCheck-001/hidden/sram_bitcell_fs.gds	hidden_B	binary	256	600	False	24	4	3	False	OK	True		
+EDA-Eval-DesignFlow-GdsTopcellNameCheck-001	C	EDA-Eval-DesignFlow-GdsTopcellNameCheck-001/ind_450ph_2t_fs.gds	canonical	binary	230	600	False	20	3	2	False	OK	True		
+EDA-Eval-DesignFlow-GdsTopcellNameCheck-001	C	EDA-Eval-DesignFlow-GdsTopcellNameCheck-001/nmos_pu_fs.gds	canonical	binary	160	600	False	12	1	0	False	OK	True		
+EDA-Eval-DesignFlow-GdsTopcellNameCheck-001	C	EDA-Eval-DesignFlow-GdsTopcellNameCheck-001/pmos_pd_fs.gds	canonical	binary	160	600	False	12	1	0	False	OK	True		
+EDA-Eval-DesignFlow-GdsTopcellNameCheck-001	C	EDA-Eval-DesignFlow-GdsTopcellNameCheck-001/res_mim_2p_fs.gds	canonical	binary	232	600	False	20	3	2	False	OK	True		
+EDA-Eval-DesignFlow-GdsTopcellNameCheck-001	C	EDA-Eval-DesignFlow-GdsTopcellNameCheck-001/solo_only_fs.gds	canonical	binary	162	600	False	12	1	0	False	OK	True		
+EDA-Eval-DesignFlow-GdsTopcellNameCheck-001	C	EDA-Eval-DesignFlow-GdsTopcellNameCheck-001/triple_top_dio_fs.gds	canonical	binary	380	600	False	28	3	0	False	OK	True		
+EDA-Eval-DesignFlow-GdsTopcellNameCheck-001	C	EDA-Eval-DesignFlow-GdsTopcellNameCheck-001/two_top_mix_fs.gds	canonical	binary	268	600	False	20	2	0	False	OK	True		
+EDA-Eval-DesignFlow-GdsTopcellNameCheck-001	C	EDA-Eval-DesignFlow-GdsTopcellNameCheck-001/wrongname_lvt_fs.gds	canonical	binary	200	600	False	16	2	1	False	OK	True		
+EDA-Eval-DesignFlow-GdsUnusedTripletAnalyze-001	C	EDA-Eval-DesignFlow-GdsUnusedTripletAnalyze-001/task.gds	canonical	binary	824	600	True	53	0	0	False	OK	True		HEADER_malformed(dtype/len;version=600)
+EDA-Eval-DesignFlow-IddToIpfCaseInsensitiveGen-001	?	EDA-Eval-DesignFlow-IddToIpfCaseInsensitiveGen-001/design.gds	canonical	binary	434	0	True	29	0	0	False	NONSTD	True		HEADER_version=0(!=600)
+EDA-Eval-DesignFlow-ImplantFillHeadlessRunner-001	C	EDA-Eval-DesignFlow-ImplantFillHeadlessRunner-001/ella.gds	canonical	binary	224	600	True	18	2	0	False	OK	True		HEADER_malformed(dtype/len;version=600)
+EDA-Eval-DesignFlow-ImplantFillHeadlessRunner-001	C	EDA-Eval-DesignFlow-ImplantFillHeadlessRunner-001/hidden/cellb.gds	hidden_B	binary	226	600	True	18	2	0	False	OK	True		HEADER_malformed(dtype/len;version=600)
+EDA-Eval-DesignFlow-LvlBatchRunner-001	C	EDA-Eval-DesignFlow-LvlBatchRunner-001/ARZ_1024x768.gds	canonical	text_mock	29		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-LvlBatchRunner-001	C	EDA-Eval-DesignFlow-LvlBatchRunner-001/ARZ_512x512.gds	canonical	text_mock	28		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-LvlBatchRunner-001	C	EDA-Eval-DesignFlow-LvlBatchRunner-001/ARZ_704x664.gds	canonical	text_mock	28		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-LvlBatchRunner-001	C	EDA-Eval-DesignFlow-LvlBatchRunner-001/AT3_640x480.gds	canonical	text_mock	28		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-LvlBatchRunner-001	C	EDA-Eval-DesignFlow-LvlBatchRunner-001/AT3_704x1048.gds	canonical	text_mock	29		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-LvlBatchRunner-001	C	EDA-Eval-DesignFlow-LvlBatchRunner-001/AT7_800x600.gds	canonical	text_mock	28		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-LvsCellRenamePredict-001	C	EDA-Eval-DesignFlow-LvsCellRenamePredict-001/gds_a.gds	canonical	binary	204	600	False	14	0	1	True	NONSTD	True		ENDEL=0x12(n12=1,n11=0)
+EDA-Eval-DesignFlow-LvsCellRenamePredict-001	C	EDA-Eval-DesignFlow-LvsCellRenamePredict-001/hidden/gds_b.gds	hidden_B	binary	238	600	False	17	0	1	True	NONSTD	True		ENDEL=0x12(n12=1,n11=0)
+EDA-Eval-DesignFlow-M6MatchM5CoverageDrc-001	C	EDA-Eval-DesignFlow-M6MatchM5CoverageDrc-001/hidden/m6_test_b.gds	hidden_B	binary	498	600	True	38	6	0	False	OK	True		HEADER_malformed(dtype/len;version=600)
+EDA-Eval-DesignFlow-M6MatchM5CoverageDrc-001	C	EDA-Eval-DesignFlow-M6MatchM5CoverageDrc-001/hidden/m6_test_b2.gds	hidden_B	binary	370	600	True	28	4	0	False	OK	True		HEADER_malformed(dtype/len;version=600)
+EDA-Eval-DesignFlow-M6MatchM5CoverageDrc-001	C	EDA-Eval-DesignFlow-M6MatchM5CoverageDrc-001/m6_test_a.gds	canonical	binary	370	600	True	28	4	0	False	OK	True		HEADER_malformed(dtype/len;version=600)
+EDA-Eval-DesignFlow-PGLayout-001	C	EDA-Eval-DesignFlow-PGLayout-001/hidden/mos_b.gds	hidden_B	binary	306	600	False	23	3	0	False	OK	True		
+EDA-Eval-DesignFlow-PGLayout-001	C	EDA-Eval-DesignFlow-PGLayout-001/hidden/res_b.gds	hidden_B	binary	178	600	False	13	1	0	False	OK	True		
+EDA-Eval-DesignFlow-PGLayout-001	C	EDA-Eval-DesignFlow-PGLayout-001/mos_a.gds	canonical	binary	306	600	False	23	3	0	False	OK	True		
+EDA-Eval-DesignFlow-PGLayout-001	C	EDA-Eval-DesignFlow-PGLayout-001/pgl_chk_scd5_jj3/tmp0pg9z3bd/mos_b.gds	chk_artifact	binary	306	600	False	23	3	0	False	OK	True		
+EDA-Eval-DesignFlow-PGLayout-001	C	EDA-Eval-DesignFlow-PGLayout-001/pgl_chk_scd5_jj3/tmp0pg9z3bd/out.gds	chk_artifact	binary	449	5	False	47	7	3	False	NONSTD	True		HEADER_version=5(!=600)
+EDA-Eval-DesignFlow-PGLayout-001	C	EDA-Eval-DesignFlow-PGLayout-001/pgl_chk_scd5_jj3/tmp0pg9z3bd/res_b.gds	chk_artifact	binary	178	600	False	13	1	0	False	OK	True		
+EDA-Eval-DesignFlow-PGLayout-001	C	EDA-Eval-DesignFlow-PGLayout-001/pgl_chk_scd5_jj3/tmphfs27gi2/mos_a.gds	chk_artifact	binary	306	600	False	23	3	0	False	OK	True		
+EDA-Eval-DesignFlow-PGLayout-001	C	EDA-Eval-DesignFlow-PGLayout-001/pgl_chk_scd5_jj3/tmphfs27gi2/out.gds	chk_artifact	binary	449	5	False	47	7	3	False	NONSTD	True		HEADER_version=5(!=600)
+EDA-Eval-DesignFlow-PGLayout-001	C	EDA-Eval-DesignFlow-PGLayout-001/pgl_chk_scd5_jj3/tmphfs27gi2/res_a.gds	chk_artifact	binary	178	600	False	13	1	0	False	OK	True		
+EDA-Eval-DesignFlow-PGLayout-001	C	EDA-Eval-DesignFlow-PGLayout-001/pgl_chk_scd5_jj3/tmphy305f2d/mos_b.gds	chk_artifact	binary	306	600	False	23	3	0	False	OK	True		
+EDA-Eval-DesignFlow-PGLayout-001	C	EDA-Eval-DesignFlow-PGLayout-001/pgl_chk_scd5_jj3/tmphy305f2d/out.gds	chk_artifact	binary	449	5	False	47	7	3	False	NONSTD	True		HEADER_version=5(!=600)
+EDA-Eval-DesignFlow-PGLayout-001	C	EDA-Eval-DesignFlow-PGLayout-001/pgl_chk_scd5_jj3/tmphy305f2d/res_b.gds	chk_artifact	binary	178	600	False	13	1	0	False	OK	True		
+EDA-Eval-DesignFlow-PGLayout-001	C	EDA-Eval-DesignFlow-PGLayout-001/pgl_chk_scd5_jj3/tmpkm3m1brr/mos_b.gds	chk_artifact	binary	306	600	False	23	3	0	False	OK	True		
+EDA-Eval-DesignFlow-PGLayout-001	C	EDA-Eval-DesignFlow-PGLayout-001/pgl_chk_scd5_jj3/tmpkm3m1brr/out.gds	chk_artifact	binary	449	5	False	47	7	3	False	NONSTD	True		HEADER_version=5(!=600)
+EDA-Eval-DesignFlow-PGLayout-001	C	EDA-Eval-DesignFlow-PGLayout-001/pgl_chk_scd5_jj3/tmpkm3m1brr/res_b.gds	chk_artifact	binary	178	600	False	13	1	0	False	OK	True		
+EDA-Eval-DesignFlow-PGLayout-001	C	EDA-Eval-DesignFlow-PGLayout-001/res_a.gds	canonical	binary	178	600	False	13	1	0	False	OK	True		
+EDA-Eval-DesignFlow-PGSplitNTN-001	C	EDA-Eval-DesignFlow-PGSplitNTN-001/GateRes_right_layout.gds	canonical	binary	2048	5	False	126	22	0	False	NONSTD	True		HEADER_version=5(!=600)
+EDA-Eval-DesignFlow-PGSplitNTN-001	C	EDA-Eval-DesignFlow-PGSplitNTN-001/NTN_right_layout.gds	canonical	binary	2048	5	False	159	27	0	False	NONSTD	True		HEADER_version=5(!=600)
+EDA-Eval-DesignFlow-PowerFill-001	C	EDA-Eval-DesignFlow-PowerFill-001/gds_A.gds	canonical	binary	221184	5	False	17560	3443	35	False	NONSTD	True		HEADER_version=5(!=600)
+EDA-Eval-DesignFlow-PowerFill-001	C	EDA-Eval-DesignFlow-PowerFill-001/hidden/gds_B.gds	hidden_B	binary	243712	5	False	19317	3793	38	False	NONSTD	True		HEADER_version=5(!=600)
+EDA-Eval-DesignFlow-RsCalcShortDiag-001	C	EDA-Eval-DesignFlow-RsCalcShortDiag-001/artifacts/testpg1.gds	canonical	binary	4872	5	False	485	83	0	False	NONSTD	True		HEADER_version=5(!=600)
+EDA-Eval-DesignFlow-RsCalcShortDiag-001	C	EDA-Eval-DesignFlow-RsCalcShortDiag-001/hidden/B/testpg1.gds	hidden_B	binary	7566	5	False	742	128	0	False	NONSTD	True		HEADER_version=5(!=600)
+EDA-Eval-DesignFlow-RsCalcShortDiag-001	C	EDA-Eval-DesignFlow-RsCalcShortDiag-001/hidden/B2/testpg1.gds	hidden_B	binary	3188	5	False	285	51	0	False	NONSTD	True		HEADER_version=5(!=600)
+EDA-Eval-DesignFlow-RsCalcShortDiag-001	C	EDA-Eval-DesignFlow-RsCalcShortDiag-001/hidden/B3/testpg1.gds	hidden_B	binary	2552	5	False	263	43	0	False	NONSTD	True		HEADER_version=5(!=600)
+EDA-Eval-DesignFlow-SentaurusDeckSetupSummary-001	B	EDA-Eval-DesignFlow-SentaurusDeckSetupSummary-001/Applications_Library/FinFET/FinFET_10nm/FinFET.gds	canonical	text_mock	57		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-SentaurusDeckSetupSummary-001	B	EDA-Eval-DesignFlow-SentaurusDeckSetupSummary-001/Applications_Library/GettingStarted/sdevice/AC/AC.gds	canonical	text_mock	53		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-SentaurusDeckSetupSummary-001	B	EDA-Eval-DesignFlow-SentaurusDeckSetupSummary-001/hidden/Applications_Library/FinFET/TriGateNMOS_InGaAs/TriGate.gds	hidden_B	text_mock	58		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-SentaurusDeckSetupSummary-001	B	EDA-Eval-DesignFlow-SentaurusDeckSetupSummary-001/hidden/Applications_Library/GettingStarted/sprocess/SP/SP.gds	hidden_B	text_mock	53		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-SentaurusDeckSetupSummary-001	B	EDA-Eval-DesignFlow-SentaurusDeckSetupSummary-001/hidden/Applications_Library/Templates/LDMOS/LDMOS.gds	hidden_B	text_mock	56		False	0	0	0	False	OK	True		
+EDA-Eval-DesignFlow-SramMarkLayerDiag-001	C	EDA-Eval-DesignFlow-SramMarkLayerDiag-001/gds_A.gds	canonical	binary	632	600	False	48	8	0	False	OK	True		
+EDA-Eval-DesignFlow-SramMarkLayerDiag-001	C	EDA-Eval-DesignFlow-SramMarkLayerDiag-001/gds_B.gds	canonical	binary	700	600	False	53	9	0	False	OK	True		
+EDA-Eval-DesignFlow-SramMarkLayerDiag-001	C	EDA-Eval-DesignFlow-SramMarkLayerDiag-001/hidden/gds_A2.gds	hidden_B	binary	752	600	False	58	10	0	False	OK	True		
+EDA-Eval-DesignFlow-SramMarkLayerDiag-001	C	EDA-Eval-DesignFlow-SramMarkLayerDiag-001/hidden/gds_B2.gds	hidden_B	binary	688	600	False	53	9	0	False	OK	True		
+EDA-Eval-DesignFlow-TopPinLabelExtract-001	C	EDA-Eval-DesignFlow-TopPinLabelExtract-001/fixture_A.gds	canonical	binary	460	600	False	56	6	0	False	OK	True		
+GdsCellStructCompareProduce-001	?	GdsCellStructCompareProduce-001/sample_a1.gds	canonical	binary	594	600	False	48	7	1	False	OK	True		
+GdsCellStructCompareProduce-001	?	GdsCellStructCompareProduce-001/sample_a2.gds	canonical	binary	530	600	False	43	6	1	False	OK	True		
+GdsTopCellInspect-001	C	GdsTopCellInspect-001/hidden/flat_dio.gds	hidden_B	binary	246	600	False	23	3	0	False	OK	True		
+GdsTopCellInspect-001	C	GdsTopCellInspect-001/hidden/sram_top.gds	hidden_B	binary	748	600	False	84	11	3	False	OK	True		
+GdsTopCellInspect-001	C	GdsTopCellInspect-001/mom_2t_fs.gds	canonical	binary	244	600	False	23	3	0	False	OK	True		
+GdsTopCellInspect-001	C	GdsTopCellInspect-001/nulvt_p_3t_fs_lvs.gds	canonical	binary	284	600	False	28	4	0	False	OK	True		
