@@ -191,7 +191,7 @@ def build_html(rows, arm_data, mc_key, mc_all, sha, now):
     html = f"""<!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>9-way 消融实验报告 run2（固定 100 清单 · 含 Token 采集）</title>
+<title>9-way 消融实验报告 run2 v2（固定 100 清单 · 含 Token 采集 · 已修复 429 污染）</title>
 <style>
 body {{ font-family: -apple-system, "Segoe UI", Roboto, "Noto Sans SC", sans-serif;
        max-width: 1300px; margin: 0 auto; padding: 20px; color: #222; line-height: 1.6; }}
@@ -207,7 +207,11 @@ tr:nth-child(even) {{ background: #f4f7fa; }}
 .meta {{ color: #666; font-size: 0.85em; margin-bottom: 16px; }}
 .tok-highlight {{ background: #e3f2fd; }}
 </style></head><body>
-<h1>9-way 消融实验报告 run2（固定 100 清单 · 含 Token 采集）</h1>
+<h1>9-way 消融实验报告 run2 v2（固定 100 清单 · 含 Token 采集）</h1>
+<div class="note" style="background:#fff3cd;border-left-color:#ffc107;font-size:1.1em">
+  <strong>run2 v2：已修复 429 污染，重跑 121 case</strong>（arm0=17 arm1=14 arm2=10 arm3=11 arm4=20 arm5=21 arm6=9 arm7=16 arm8=3）。
+  run2 原始数据受 429 风暴污染（空 patch + total_tokens=0），121 个在 run1 中能解出但 run2 空 patch 的 case 已用个人 key 重跑覆盖。
+</div>
 <div class="meta">
   生成时间：{now} ｜ 模型：{MODEL} ｜ Run Tag：{RUN_TAG}<br>
   金标臂：arm8（cline-patched 3.0.76）｜ 固定 ablation set N={DENOM} ｜ 清单 sha256：{sha[:16]}…<br>

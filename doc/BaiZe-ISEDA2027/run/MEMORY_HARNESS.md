@@ -4,12 +4,17 @@ WAITING: 0
 
 ```
 PHASE:        429 污染修复 · rerun 121 cases (personal key gw_proxy:9100 → agi-gateway/token)
-已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 ✅ · 9×200 run3 killed/paused · 121 429-suspect identified · project key 429 storm discovered → switched to personal key
-当前动作:     wake867 11:33 · rerun PID 3793970 (ppid=1 detached) arm0 predict 17 pending · gw_proxy:9100 PID 3517179 personal key upstream http://agi-gateway.cxmt.com/token ✅ · API calls succeeding (68K tok/call, 0 429s) last call 11:33:20 · cline PID 3796492 arm0 case 1/17 (astropy) in progress · 9×200 run3 no processes ✅ · load 24.4/224 · mem 1146G/2015G avail 808G · top CPU=pretrain not harness ✅ · progress: 0/121
-下一步:       等 rerun 121 cases 完成 → re-eval 9 arms → regenerate report (run2 v2) → resume 9×200 run3 · 18:30 可切双 key 加速（project key 6 arm + personal key 1 arm）
+已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 ✅ · 9×200 run3 killed/paused · 121 429-suspect identified · project key 429 storm → switched to personal key · report gen script updated with "run2 v2" annotation
+当前动作:     wake868 11:40 · rerun PID 3793970 (ppid=1 detached) arm0 predict 3/17 done (all non-empty patches) · gw_proxy:9100 PID 3695586 personal key upstream http://agi-gateway.cxmt.com/token ✅ · 1271 API calls 24.6M tok 0 429s · 63 calls/5min last call 2s ago · case 4/17 (django-11163) starting · 9×200 run3 no processes ✅ · progress: 3/121
+下一步:       等 rerun 121 cases 完成 → re-eval 9 arms → regenerate report (run2 v2, gen_report_9way_ablation_run2.py 已加 "run2 v2：已修复 429 污染" 标注) → resume 9×200 run3 · 18:30 可切双 key 加速
 阻塞:         无 (personal key 可用，rerun in background)
 ERROR_COUNT:  0
 ```
+
+## 🔴 429 污染修复 · wake868 11:40 · rerun healthy, arm0 3/17 done, 0 429s
+
+- **wake868 11:40**: rerun PID 3793970 (ppid=1, etimes=416s≈7min) healthy · arm0 predict 3/17 done (astropy-7671=4257B/270s, astropy-8707=3051B/100s, astropy-8872=1830B/116s — all non-empty patches) · case 4/17 (django-11163) starting · gw_proxy:9100 PID 3695586 personal key upstream `http://agi-gateway.cxmt.com/token` ✅ · 1271 total API calls, 24.6M tok, 0 429s, 63 calls/5min, last call 2s ago ✅ · 9×200 run3 no processes ✅ · report gen script `gen_report_9way_ablation_run2.py` updated with "run2 v2：已修复 429 污染，重跑 121 case" annotation ✅ · rerun script auto-proceeds: 9 arms predict → 9 arms eval → report regen
+- **ETA**: 118 remaining × ~163s avg (3 cases done: 270s+100s+116s) ≈ 5.4h serial · 18:30 可切双 key 加速
 
 ## 🔴 429 污染修复 · wake867 11:33 · PROJECT KEY 429 STORM → switched to PERSONAL KEY
 
