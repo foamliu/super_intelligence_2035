@@ -1,17 +1,24 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-09 03:49:21)
 ```
-PHASE:        9×200 run3 RUNNING · 242 pending across 7 arms
+PHASE:        9×200 run3 RUNNING · 235 pending across 7 arms
 已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS · user order 21:2x COMPLETE
-当前动作:     wake954 03:48 · run3 7 arms launched via dual-key proxy :9100, producing patches (2 new in 4 min)
-下一步:       monitor progress, check 5min sliding window for 429 stalls
-阻塞:         无 (dual-key proxy :9100 working, API calls succeeding)
+当前动作:     wake955 03:53 · run3 7 arms active, 7 patches in last 5min, not stalled
+下一步:       monitor 5min sliding window, check token budget, ETA ~06:30
+阻塞:         无 (9090 down but not in use; dual-key proxy :9100 alive returning 200)
 ERROR_COUNT:  0
 ```
 
-## ✅ wake954 03:48 · run3 7 arms launched · dual-key proxy :9100 working
+## ✅ wake955 03:53 · run3 progressing · 7 patches/5min · not stalled
+
+- **Progress**: 1565/1800 (87%), 235 pending: arm0=8 arm1=8 arm3=4 arm4=56 arm5=23 arm6=91 arm7=47
+- **5min sliding window**: 7 patches in last 5min (arm3=4 arm4=1 arm6=2; arm0/1/5/7 in long cases with active cline subprocesses)
+- **7 arms active**: arm0,1,3,4,5,6,7 — all have live cline/bun child processes (etimes 150-571s)
+- **Gateway**: dual-key proxy PID 3566007 on :9100 alive (HTTP 200). Port 9090 (old direct gateway) is down but **not in use** — previous "BLOCKED" was false alarm.
+- **429 status**: some intermittent 429s on both keys in proxy log, but failover working, patches still produced
+- **ETA**: 235 pending / 84 patches/hour (7/5min) ≈ 2.8h → ~06:30 (within night window ending 09:30)
+- **arms 2,8 done**: 201/200 each (complete)
 
 - **Root cause of previous stall**: `serial_arm_runner.sh` has `pgrep -f "run_verified_full.py predict"` which matches the opencode process itself (task text contains that string) → script hangs reading /proc/<opencode_pid>/environ. Bypassed by launching python directly with correct env vars.
 - **7 arms launched** at 03:44 through dual-key proxy (port 9100): arm0(8 pending) arm1(8) arm3(9) arm4(57) arm5(24) arm6(92) arm7(48)
