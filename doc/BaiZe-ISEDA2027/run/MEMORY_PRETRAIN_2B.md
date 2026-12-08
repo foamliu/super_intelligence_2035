@@ -1,7 +1,8 @@
-WAITING: 0 — **🟢 训练长跑健康(iter≈427260/700k·step≈7.9s(7.70-8.42)·loss≈1.50·0NaN·16GPU全活·ckpt=426000·next=428000(~09:25)·next10k=430k(~13:50)·L1 420k=59.38%·L2 420k=21.0%·两autoqueue alive等430k·disk 24T(89%)·cursor offset env verified in torchrun(4.185%) · ETA~2027-01-03(24.7d) · 下轮:训练看护·等430k(~13:50)→L1+L2 eval**
+WAITING: 0 — **🟢 训练长跑健康(iter≈427340/700k·step≈7.9s(7.65-8.42)·0NaN·16GPU全活·ckpt=426000·next=428000(~09:50)·next10k=430k(~14:15)·L1 420k=59.38%·L2 420k=21.0%·两autoqueue alive等430k·disk 24T(89%)·cursor offset env verified in torchrun(4.185%) · ETA~2027-01-03(25.0d) · 下轮:训练看护·等430k(~14:15)→L1+L2 eval**
 
-> 📋 **#62100 心跳（07:55）· ✅ 监控轮·训练健康·cursor offset env已验证·两autoqueue alive等430k** · iter≈427090/700k(07:24日志·step 7.70-8.42s·loss≈1.50·0NaN·0skip·~920TFLOP/s/GPU) · 16GPU全活(.12 8卡94-100%+.29 8卡56-100%·train.sh PID1987411·torchrun PID2003902 rank0) · BLEND_CURSOR_OFFSETS_JSON=cursor_offsets_350k_120shard.json 已验证在torchrun进程环境 · ckpt=426000·next=428000(~09:25)·next10k=430k(~13:50) · L2 autoqueue(PID1025597·alive)·L1 autoqueue(PID3110126·alive)·等430k · L2 trend:410k=18.2%→420k=21.0%(+2.8pp) · eval未拖训练✅(step~7.9s·CPU-only·nice19) · disk 24T(89%) · **下轮**:训练看护·等430k(~13:50)→L1+L2 eval
+> 📋 **#62300 心跳（08:00）· ✅ 监控轮·训练健康·两autoqueue alive等430k** · iter≈427340/700k(日志tail step 7.65-8.42s·0NaN·0skip·~920TFLOP/s/GPU) · 16GPU全活(.12 8卡97-100%+.29 8卡96-100%·train.sh PID1987411·torchrun PID2003902 rank0) · BLEND_CURSOR_OFFSETS_JSON=cursor_offsets_350k_120shard.json 已验证在torchrun进程环境 · ckpt=426000·next=428000(~09:50)·next10k=430k(~14:15) · L2 autoqueue(PID1025597·alive)·L1 autoqueue(PID3110126·alive)·等430k · L2 trend:410k=18.2%→420k=21.0%(+2.8pp) · eval未拖训练✅(step~7.9s·CPU-only·nice19) · disk 24T(89%) · **下轮**:训练看护·等430k(~14:15)→L1+L2 eval
 
+> 📦 #62100 心跳（07:55）· ✅ 监控轮·训练健康·两autoqueue alive等430k → 已归档
 > 📦 #61600 心跳（07:42）· ✅ 监控轮·训练健康·两autoqueue alive等430k → 已归档
 
 > 📦 #61300 心跳（07:37）· ✅ 监控轮·训练健康·两autoqueue alive等430k → 已归档
