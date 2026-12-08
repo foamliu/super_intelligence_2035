@@ -337,7 +337,7 @@ tr:hover{background:rgba(88,166,255,0.06)}
     <div class="metric"><div class="label">Run 1</div><div class="value">55.00%</div></div>
     <div class="metric"><div class="label">Run 2</div><div class="value">55.00%</div></div>
     <div class="metric"><div class="label">Run 3</div><div class="value yellow">进行中</div></div>
-    <div class="metric"><div class="label">进度</div><div class="value">61/120</div></div>
+    <div class="metric"><div class="label">进度</div><div class="value">73/120</div></div>
   </div>
   <h3>Run 1/2 按层级分布（一致）</h3>
   <table>
@@ -349,7 +349,7 @@ tr:hover{background:rgba(88,166,255,0.06)}
   <div class="note">
     <strong>迁移对比</strong>：P5 合成题（n=64）=81.25%，正式 120 题暂为 55.0%——存在合成→真实 gap。<br>
     <strong>vs P0</strong>：P5 r1/r2=55.0% vs P0=71.94%±11.32%，暂时落后 16.94pp。等 r3 完成后做 McNemar 配对检验。<br>
-    <strong>推进</strong>：PID 3462381（:30009），~33s/q，ETA r3 约 32min（61/120）。watcher v3 自动后续推进。<br>
+    <strong>推进</strong>：PID 3462381（:30009），~33s/q，ETA r3 约 26min（73/120）。watcher v3 自动后续推进。<br>
     <strong>数据源</strong>：<code>p5_code_run1_summary.json</code> + <code>p5_code_run2_summary.json</code>
   </div>
 </div>
@@ -462,7 +462,7 @@ tr:hover{background:rgba(88,166,255,0.06)}
   <div class="card-title">当前阻塞</div>
   <table>
     <tr><th>阻塞项</th><th>状态</th><th>影响</th><th>预计解除</th></tr>
-    <tr><td>P5 eval r3</td><td><span class="badge badge-yellow">进行中 61/120</span></td><td>P5 120 题 3-run 统计无法完成</td><td>~32min</td></tr>
+    <tr><td>P5 eval r3</td><td><span class="badge badge-yellow">进行中 73/120</span></td><td>P5 120 题 3-run 统计无法完成</td><td>~26min</td></tr>
     <tr><td>P4-aug eval</td><td><span class="badge badge-gray">排队中</span></td><td>无法确认增强数据是否提升</td><td>P5 r3 完成后自动启动</td></tr>
     <tr><td>BaiZe-MLLM 训完</td><td><span class="badge badge-gray">等待</span></td><td>正式基座未就绪，当前用 Qwen3.5-2B 替身</td><td>未知（不在 vision 线控制内）</td></tr>
   </table>
@@ -470,7 +470,7 @@ tr:hover{background:rgba(88,166,255,0.06)}
   <div class="card-title" style="margin-top:20px">下一步计划</div>
   <table>
     <tr><th>#</th><th>任务</th><th>触发条件</th><th>预计耗时</th></tr>
-    <tr><td>1</td><td>P5 eval r3 完成 → 汇总 3-run + McNemar vs P0</td><td>自动（watcher v3）</td><td>~50min</td></tr>
+    <tr><td>1</td><td>P5 eval r3 完成 → 汇总 3-run + McNemar vs P0</td><td>自动（watcher v3）</td><td>~26min</td></tr>
     <tr><td>2</td><td>P4-aug eval 3-run + McNemar vs P0</td><td>P5 r3 完成后自动</td><td>~3h（3 × 60min）</td></tr>
     <tr><td>3</td><td>修复 duty_cycle 判分脚本解析问题</td><td>手动</td><td>~1h</td></tr>
     <tr><td>4</td><td>GRPO 改进：增加 harder prompts / 调整 reward shape</td><td>P4-aug eval 完成后</td><td>~2h 训练</td></tr>
