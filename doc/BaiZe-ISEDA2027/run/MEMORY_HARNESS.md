@@ -4,14 +4,16 @@ WAITING: 0
 
 ```
 PHASE:        429 污染修复 · rerun 121 cases (project key gw_proxy:9100)
-已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 ✅ · 9×200 run3 killed/paused · 121 429-suspect identified · rerun running (wake860) · arm0 2/17 done (case1=39945B/10.16M tok, case2=2430B/2.29M tok)
-当前动作:     wake860 10:51 · rerun PID 1760079 arm0 case 3/17 (astropy-8872) in progress ~9min elapsed · gw_proxy:9100 PID 1559437 project key ✅ last API call 10:50:55 · 9×200 run3 无进程 · load 26/224
+已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 ✅ · 9×200 run3 killed/paused · 121 429-suspect identified · rerun running · arm0 2/17 done (case1=39945B/10.16M tok, case2=2430B/2.29M tok)
+当前动作:     wake861 10:55 · rerun PID 1760079 arm0 case 3/17 (astropy-8872) ~13min elapsed · gw_proxy:9100 PID 1559437 project key ✅ 67 calls/5min 0 errors last call 2s ago · 9×200 run3 no processes ✅ · load 26/224 · mem 1.1TB/2TB
 下一步:       等 rerun 121 cases 完成 → re-eval 9 arms → regenerate report (run2 v2) → resume 9×200 run3
 阻塞:         无 (project key 可用，rerun in background)
 ERROR_COUNT:  0
 ```
 
-## 🔴 429 污染修复 · wake860 10:51 · rerun healthy, arm0 case 3/17 in progress (~9min)
+## 🔴 429 污染修复 · wake861 10:55 · rerun healthy, arm0 case 3/17 in progress (~13min)
+
+- **wake861 10:55**: rerun PID 1760079 healthy · arm0 case 3/17 (astropy-8872) ~13min elapsed · gw_proxy:9100 67 calls/5min 0 errors last call 2s ago ✅ · 9×200 run3 no processes ✅ · load 26/224 · mem 1.1TB/2TB · top CPU=pretrain not harness ✅ · stale gw_proxy PID 2960166 (port 9101?) leftover from run3, not interfering · report gen script exists ✅ · rerun script auto-proceeds: 9 arms predict → 9 arms eval → report regen
 
 - **wake851 10:04**: launched rerun script, died when opencode session killed
 - **wake852 10:11**: relaunched rerun (PID 1760079)
