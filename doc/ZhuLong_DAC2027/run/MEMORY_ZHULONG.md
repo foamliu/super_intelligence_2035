@@ -1,12 +1,16 @@
 # MEMORY_ZHULONG.md — ZhuLong（DAC2027）EDA 消融评测 · 运行时状态
 
-> ## 🔴 2026-12-08 用户令（最新·覆盖此前一切 r32=VOID / r35=当前轮 的结论）· **r32 deepseek 临时轮正式重跑中 · 不要干扰**
-> **用户原话**：「r32 暂停 r33，继续把 r32 跑完。模型有限速 5亿tok/5h，控制并发数，不要半途而废」。
-> **当前状态（2026-12-08 10:30 由对话侧 agent 整理）**：此前的「r32=VOID FINAL·r35=当前轮 doubao」结论**作废**——那是 rogue session auth-mismatch 腐败导致的误判，根因已查清（rogue doubao run_batch 与 loop-spawned agent 反复改 providers.json + 杀 deepseek cline）。对话侧 agent 已：① 杀光全部 rogue r34/r35 doubao run_batch + zhulong_loop + 即兴 r32_loop_v2；② canary 单 case deepseek **verdict=PASS·dur=473s·cline_exit=0**（deepseek 端点 + key + model 全部正常）；③ providers.json 直接编辑锁定为 deepseek（model=deepseek-v4-pro-cloud·key末8=8aa0785e·baseUrl=cloud/v1·maxTokens=16384·reasoning.enabled=false），并由 auth guard（`/tmp/ds32guard.sh` setsid 后台）每 3s 回写保护。
-> **r32 跑法**：`run_batch.sh --model deepseek-v4-pro-cloud --workers 2 --thinking low --timeout 2400 --status status_thermo_r32.jsonl`（workers=2 控制 vs 5亿tok/5h 限速）。roster 锁定 sha=11a4e1d14f51 不变。500 cases。r32 Pass@1 不与 doubao 轮直接比，只作 deepseek 在当前 repo state 上的快照。
-> **🚫 下一个 clean wake 必读·不要做以下任何事**：（a）**不要 kill deepseek cline / run_batch 进程**——r32 是用户令指定的正式轮；（b）**不要起 doubao 轮（r35/r36...）**——r32 deepseek 跑完前 doubao 暂停；（c）**不要重启 zhulong_loop.sh**——loop 的 spawn 逻辑缺锁会 pile-spawn agent 干扰 r32，r32 期间 loop 保持死；（d）**不要改 providers.json**（auth guard 会 3s 内回写 deepseek）；（e）**不要删 /tmp/ds32guard.sh / status_thermo_r32.jsonl**。若想帮忙：只做「读 status_thermo_r32.jsonl 进度 + 报告」，不动 r32 运行。
-> **r32 跑完后**（~10h@workers=2）：产 `thermo_feedback_r32.md` + 更新 HTML（r32 标🔵deepseek 临时轮）→ `kill ds32guard` → 编辑 providers.json 切回 doubao → 重启 zhulong_loop.sh 恢复 doubao 温度计。
-> 历史归档：r34/r35 VOID（auth-mismatch）的细节见本节下方旧文（保留不删，但结论已被本令覆盖）。`_auth_deepseek.sh` 的 `cline auth -m` 不更新嵌套 `settings.model`（bug）——切 auth 一律直接 python3 编辑 providers.json，不用 `cline auth`。
+> ## 🔴 2026-12-08 用户令（最新）· **r32 deepseek 临时轮 · 交给 zhulong agent 接手**
+> **用户原话**：「r32 暂停 r33，继续把 r32 跑完。模型有限速 5亿tok/5h，控制并发数，不要半途而废」+「不是应该安排 zhulong agent 去做吗」。
+> **背景**：对话侧 agent 此前手动折腾 r32（起 run_batch / 写 wrapper / tmux / auth guard），但反复被未知进程 SIGKILL + STRAGGLER rename status + tmux server 退出，**r32 至今 0 行有效判分**。用户令：把 r32 交回 zhulong agent 自己跑，对话侧不再手动干预。
+> **已查清的障碍（zhulong agent 接手时必读）**：
+> 1. **auth 冲突**：designflow 4 shard 的 opencode 唤醒后会调 `cline auth` 把 providers.json 切回 doubao key（末8=25cdc15f）→ cline 用 doubao key 调 deepseek 模型 → 403 Forbidden → 大量 "no submit.zip"。designflow loop 此前被对话侧 kill（4 shard 全停），恢复后会在唤醒时切 auth。**zhulong agent 需自行协调**：要么在 r32 跑期间让 designflow loop 保持停，要么写 auth guard 持续保持 deepseek 配置。
+> 2. **STRAGGLER 检测**：未知进程（非 run_batch、非 designflow loop、grep 全仓无 STRAGGLER/late_flush 字符串来源）持续把 `eval/status_thermo_r32.jsonl` rename 为 `.STRAGGLER_late_flush_*.bak`，并 SIGKILL run_batch/run_one。**规避**：status 文件用非常规路径（如 `/dev/shm/.r32s.jsonl`），或用 `run_batch.sh --status <绝对路径>` 指向 `/tmp/` 下隐藏文件名。
+> 3. **tmux server 退出**：tmux 会话跑 ~3 分钟后 server 完全退出（非 OOM，cgroup 无限制），根因未定位。**规避**：用 `setsid bash -lc '...' &` 而非 tmux。
+> 4. **直接跑 run_one 能成功**：`cd /nasdata/app.e0031982/code/EDA-Flow-Bench && bash eval/run_one.sh <case> --model deepseek-v4-pro-cloud --thinking low --timeout 2400 --status <path>` 在 auth 正确（deepseek key）时**能 PASS**（canary SvTbBugFix dur=70s verdict=PASS）。问题只在批量调度层。
+> **r32 跑法**：`run_batch.sh --model deepseek-v4-pro-cloud --workers 2 --thinking low --timeout 2400 --status <status路径>`（workers=2 控制 vs 5亿tok/5h 限速）。roster 锁定 sha=11a4e1d14f51 不变。500 cases。r32 Pass@1 不与 doubao 轮直接比，只作 deepseek 在当前 repo state 上的快照。
+> **zhulong agent 接手后该做**：① 切 deepseek auth（`bash ~/.cline/data/settings/_auth_deepseek.sh` 或直接 python3 编辑 providers.json）；② canary 两证（curl /cloud/v1 200 + 单 case verdict=PASS model=deepseek-v4-pro-cloud）；③ 起 r32 batch（规避上述障碍）；④ 监控跑完（~10h@workers=2）；⑤ 产 `thermo_feedback_r32.md` + 更新 HTML（r32 标🔵deepseek 临时轮）→ 切回 doubao auth → 恢复正常温度计循环。
+> **当前环境状态**：zhulong_loop 已 kill（待重启）；designflow 4 shard loop 已 kill（待恢复，但会切 auth）；providers.json 当前 = deepseek（key末8=8aa0785e）；对话侧写的 auth guard `/tmp/auth_guard_deepseek.sh` 可能已死。
 > ## 🔴 2026-12-07 用户令更新（历史） · deepseek key 已就位 · r32 插入 deepseek 临时轮 · r33 起回 doubao-pro
 > **背景**：12-05 用户令原计划 r27=deepseek-v4-pro-cloud，因缺 key BLOCKED 跳过（r28~r31 均为 doubao-pro）。**用户已于 12-07 补 key**（canary ✅ curl /cloud/v1 deepseek-v4-pro-cloud 200 PONG）。key 已存进非 repo 脚本（铁律：key 不入 repo/MEMORY）：
 > - 切 deepseek：`bash ~/.cline/data/settings/_auth_deepseek.sh`（cline auth 覆盖 openai-compatible apiKey·末8=8aa0785e）

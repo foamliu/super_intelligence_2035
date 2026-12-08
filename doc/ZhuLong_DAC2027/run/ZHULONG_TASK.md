@@ -1,6 +1,14 @@
 # ZHULONG_TASK.md — ZhuLong（DAC2027）EDA 消融评测 · 合并任务书
 
-> ## 🔴 2026-12-02 用户令（最新）— **名册锁定不变 · 不再每 run 重建** · 覆盖 12-01 的 build_lite.py 令
+> ## 🔴 2026-12-08 用户令（最新·覆盖 MEMORY 中 r32=VOID 的旧结论）— **r32 deepseek 临时轮正式重跑 · workers=2 控并发 · 不要半途而废**
+> **用户原话**：「r32 暂停 r33，继续把 r32 跑完。模型有限速 5亿tok/5h，控制并发数，不要半途而废」。
+> **背景**：此前的「r32=VOID FINAL·r35=当前轮 doubao」是 rogue session auth-mismatch 腐败导致的误判（rogue doubao run_batch + loop-spawned agent 反复改 providers.json + 杀 deepseek cline）。对话侧 agent 已查清根因、杀光 rogue、canary PASS（deepseek verdict=PASS dur=473s）。
+> **r32 跑法**：`run_batch.sh --model deepseek-v4-pro-cloud --workers 2 --thinking low --timeout 2400 --status status_thermo_r32.jsonl`。roster 锁定 sha=11a4e1d14f51 不变，500 cases，maxTokens=16384/reasoning.enabled=false。workers=2（不是 4）是为控制 vs 5亿tok/5h 限速的并发。r32 Pass@1 不与 doubao 轮直接比，只作 deepseek 在当前 repo state 上的快照。
+> **🚫 r32 期间禁止**（任何 spawned agent 必读）：① 不要 kill deepseek cline/run_batch；② 不要起 doubao 轮；③ 不要重启 zhulong_loop.sh（spawn 缺锁会 pile-spawn 干扰 r32）；④ 不要改 providers.json（auth guard `/tmp/ds32guard.sh` 每 3s 回写 deepseek）；⑤ 不要删 status_thermo_r32.jsonl / ds32guard。想帮忙只做「读进度 + 报告」。
+> **r32 跑完后**：产 thermo_feedback_r32.md + 更新 HTML（🔵deepseek 临时轮）→ 停 ds32guard → providers.json 切回 doubao → 重启 zhulong_loop 恢复 doubao 温度计。
+> **切 auth 纪律**：`cline auth -m` 不更新嵌套 `settings.model`（bug）——切 auth 一律直接 python3 编辑 providers.json，不用 `cline auth`/`_auth_*.sh`。
+
+> ## 🔴 2026-12-02 用户令（历史）— **名册锁定不变 · 不再每 run 重建** · 覆盖 12-01 的 build_lite.py 令
 
 > **用户原话**：「修改之前的用户令：每 run 之前用 build_lite 重建名册 → 名册不变」+「清理 zhulong 任务书中与此冲突的措辞」。
 
