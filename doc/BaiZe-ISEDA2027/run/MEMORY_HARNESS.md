@@ -3,44 +3,34 @@
 WAITING: 0
 
 ```
-PHASE:        9×200 run3 (ablation_set_200.txt) · both keys dead · waiting for personal key recovery ~09:47
-已完成:       9×100 run1+run2 (含 token 采集) · 报告已出 · 9×200 run3 进行中 (974/1800)
-当前动作:     wake846 08:39 · personal key 429(recovery ~09:47, 1h8m, gateway direct verified "1小时9分钟6秒") · project key 401(dead) · watcher PID 3280250 alive (68min) · 5min窗口全0 · no arms · health OK · progress verified 974/1800
-下一步:       watcher auto-resumes when personal key OK (~09:47) → picks arm2(30 pending) · 09:30 day mode (personal 1 arm only) · need new project key for night parallel
-阻塞:         personal key 429 exhausted until ~09:47 · project key 401 Unauthorized(expired/revoked) · no API access until personal key recovers
+PHASE:        9×100 run2 eval+报告 ✅ 完成 · 9×200 run3 暂停（用户令 12-08）
+已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 ✅ · 9×200 run3 暂停 (974/1800 done)
+当前动作:     wake847 08:45 · 9×100 run2 eval 已完成（9臂 n=100 全有 eval JSON）· HTML 报告已生成(14020B) · watcher_run3 PID 3280250 已 kill · 9×200 run3 暂停
+下一步:       9×200 run3 恢复（需等 personal key 恢复 ~09:47 + 用户确认 eval+报告完成后）· 处理 project key 401 问题
+阻塞:         personal key 429 recovery ~09:47 · project key 401 dead · 9×200 run3 等用户令恢复
 ERROR_COUNT:  0
 ```
 
-## 🚀 9×200 run3 · wake846 08:39 · both keys dead · 5min滑动窗口全0 · watcher running
+## ✅ 9×100 run2 eval + 报告 · wake847 08:45 · 全部完成
 
-- **时间**: 2026-12-08 08:39 CST（night mode 18:30~09:30，剩余 ~51min）
-- **personal key (port 9106)**: **429 — token budget exhausted**
-  - Gateway direct check (08:39): "请等待1小时9分钟6秒后重试" → recovery ~09:48
-  - gw_proxy on 9106 still listening, returning 429 (auto-recovers when quota resets, no restart needed)
-- **project key (port 9090)**: **401 Unauthorized** (dead since 12-07, key `02_…` expired/revoked)
-  - **需用户/运维提供新 project key** 恢复 night mode 并行
-- **5min滑动窗口** (08:39): ALL 9 arms = 0 successful requests (no arms running, expected — both keys dead)
-  - Last successful request: arm6 at 07:21:56 (77min ago)
-- **watcher_run3** (PID 3280250, etime 68min): running ✅
-  - Checks personal key every 30s → 429 → skips and waits
-  - Checks project key every 5min → 401 → skips
-  - Will auto-resume when personal key recovers (~09:47) → picks arm2 (30 pending = fewest)
-  - At 09:30 → day mode (kill project arms if any, personal 1 arm only)
-  - Log: `/tmp/auto_arm_watcher_run3.log`
-- **进度**（08:39, 实测 ablation_set_200 × 9 arms）:
-  - arm0: 100/200 (100 pending) · arm1: 100/200 (100 pending)
-  - arm2: 170/200 (30 pending) ← 最少，恢复后优先跑
-  - arm3: 100/200 (100 pending) · arm4: 101/200 (99 pending)
-  - arm5: 103/200 (97 pending) · arm6: 100/200 (100 pending)
-  - arm7: 100/200 (100 pending) · arm8: 100/200 (100 pending)
-  - 总 done: 974/1800 · 总 remaining: 826
-- **ETA** (吞吐=0, both keys dead): **∞** until ~09:47
-  - After recovery (day mode 1 arm): 826 / 27 cases/5h ≈ 153h ≈ 6.4 days
-  - If new project key arrives (night 7 arms): 826 / 162 cases/5h ≈ 25.5h ≈ ~1 day
-- **系统健康**: load 25.8/224 ✅ · mem avail 819G ✅ · disk 4%(352G free) ✅ · no CPU/mem issues
-- **gw_proxy 状态**: port 9106(personal) listening ✅ · port 9090(project) listening but 401
-- **token 使用** (run3 历史, 跨所有 key/时间窗口): 804.0M tok total · arm6=249M(最多) · arm8=0(未跑run3)
-- **Run2 数据**: ✅ safe (9×101/100) · report 14020B · ablation_set_200.txt 200 lines
+- **时间**: 2026-12-08 08:45 CST
+- **用户令 2026-12-08 08:4x**: 立即 eval 9×100 run2，暂停 9×200 run3
+- **执行结果**:
+  1. **9×200 run3 已暂停**: watcher PID 3280250 killed ✅ · 无 predict 进程在跑
+  2. **9×100 run2 eval**: 已完成（9 臂 eval JSON 全有，n=100 各臂）— eval 在此前已由 watcher 自动完成
+  3. **HTML 报告已生成**: `reports/report_harness_9way_ablation_100_run2_zh.html` (14020B) ✅
+  4. **9×200 run3 暂停**: 974/1800 done，等 eval+报告完成后恢复
+- **Run2 eval 结果** (9 臂 × 100, 分母=100, sha=a88158d2…):
+  - arm8 cline-patched: **55%** (55/100) · tok=218.5M · 4.0M/解题
+  - arm6 zhulong/policy/agentic/low: **51%** (51/100) · tok=197.3M · 3.9M/解题
+  - arm5 zhulong/policy/basic/medium: 41% · arm7 zhulong/policy/agentic/medium: 41%
+  - arm0 zhulong/none/basic/low: 39% · arm4 zhulong/policy/basic/low: 39%
+  - arm1 zhulong/none/basic/medium: 38% · arm2 zhulong/none/agentic/low: 38%
+  - arm3 zhulong/none/agentic/medium: 36%
+- **McNemar 关键结论**: arm6 vs arm8 p=0.45 不显著 · 其余 7 臂 vs arm8 均显著(p<0.01)
+- **9×200 run3 状态**: 974/1800 done · watcher killed · 等用户令恢复
+- **personal key**: 429 recovery ~09:48 · **project key**: 401 dead
+- **系统健康**: load OK · mem OK · disk OK
 - **research 日报 2026-12-08**: 无 harness 相关建议
 - **📦 体积**: TASK≈32KB / MEMORY≈12KB
 
