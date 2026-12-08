@@ -1,12 +1,11 @@
 WAITING: 0
 
-> 🚀 wake#3220 2026-12-08 12:28 · **修adapter NFS stuck bug·P5 eval运行中(q3/120 r1)·watcher v3自动推进**：
-> **根因+修复**：VQA server启动时PEFT `from_pretrained(adapter)` 从NFS加载→`rpc_wait_bit_killable`卡死→600s超时。**修复**：`stage3_p0_sft.py`+`stage3_p3_tool.py`的`_start_vqa_server()`增加自动`shutil.copytree(adapter,/tmp/adapter_*)`。P4-aug adapter已复制到`/tmp/adapter_sft_p4_aug_adapter/`。
-> **P5 eval运行中**：PID 3462381·run 1/3·q3/120·server :30009·load 186s·GPU6=4929MiB/28%。
-> **冲突清理**：杀旧`run_remaining_evals.sh`(端口冲突)+重复P5 eval进程(旧watcher残留)。
-> **watcher v3 PID 3454337**：P5完→P4-aug(adapter已就绪/tmp)→P4-selective→全完成退出。
+> 🚀 wake#3235 2026-12-08 13:00 · **P5 eval进行中(q21/120 r1)·watcher v3自动推进·三eval管线就绪**：
+> **P5 eval**：PID 3462381·run 1/3·q21/120·server :30009(P0 adapter)·GPU6=4985MiB/28%。P5完→`_stop_vqa_server(30009)`→GPU6释放→watcher自动跑P4-aug+P4-selective。
+> **管线状态**：P4-aug(adapter就绪/tmp+`sft_p4_aug_adapter/`)→P4-selective(用P0 adapter+selective tool routing)→watcher v3 PID 3454337·全完退出。
+> **P4-aug/selective之前abort原因**：GPU6被:30009 server占用→P5完server关→watcher重试可过。
 > **所有活跃令**：① 方法论✅；② P0-P3✅全闭合；③ P4-aug SFT✅·eval待跑；④ P4-selective待跑；⑤ P5 eval运行中。
-> **下一步**：watcher v3自动跑完3 eval→分析P4-aug vs P0(McNemar)→报告。**WAITING: 0**。
+> **下一步**：watcher v3自动跑完3 eval→分析P4-aug/P4-selective/P5 vs P0(McNemar)→报告。**WAITING: 0**。
 
 > 📦 wake#2205（2026-12-07 10:00·P4-aug 启动后慢·NFS 间歇）已降级至 `daily-memories-vision/2026-12-07.md`。
 > 📦 wake#2201（2026-12-07 09:17·NFS jam heartbeat）已降级至 `daily-memories-vision/2026-12-07.md`。
@@ -31,10 +30,10 @@ WAITING: 0
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | P5 eval运行中(q3/120 r1) · watcher v3 PID 3454337 · wake#3220 |
+| PHASE | P5 eval运行中(q21/120 r1) · watcher v3 PID 3454337 · wake#3235 |
 | WAITING | 0 |
 | 已完成 | 三阶段(1+2+3-P0/P1/P2/P3)✅ · 方法论报告✅ · P0 SFT 71.94% p=9.67e-23✅ · P1 −8.61pp p=0.902 负✅ · P2 r=64 −8.56pp p=2.4e-05 负✅ · P3 tool −6.11pp p=0.034 负✅ · P4-aug SFT ✅(10006步·loss=0.0019) · P5 +18.75pp p=0.0118✅ · WaveView p=0.008✅ |
-| 当前动作 | P5 eval运行中(PID 3462381·:30009) · watcher v3 PID 3454337 · 修adapter NFS stuck bug(copytree→/tmp) |
+| 当前动作 | P5 eval运行中(PID 3462381·:30009·q21/120 r1) · watcher v3 PID 3454337 · 等P5完→自动跑P4-aug+P4-selective |
 | 下一步 | P5完→watcher v3跑P4-aug(adapter已就绪/tmp)→P4-selective→分析+报告 |
-| 阻塞 | NFS慢(load=179·pretrain双机16卡)·但VQA server可启动(186s load) |
-| 更新 | **2026-12-08 (wake#3220)**：修adapter NFS stuck bug(PEFT from_pretrained→copytree /tmp)。杀冲突进程。P5 eval运行中。 |
+| 阻塞 | 无(管线自动推进) |
+| 更新 | **2026-12-08 (wake#3235)**：P5 eval进行中(q21/120 r1)·watcher v3管线就绪·P5完自动跑P4-aug+P4-selective。 |
