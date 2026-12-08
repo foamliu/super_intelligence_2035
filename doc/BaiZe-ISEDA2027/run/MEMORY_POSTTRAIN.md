@@ -5,7 +5,8 @@
 
 WAITING: 0
 
-> 🟢 **wake1320（2026-12-09 05:00 · 全任务验证完成 · standby）**：wake1319 交付物全部验证完好。三项活跃任务确认闭合：① Qwen4-35B-A3B 评分=44.30%（70/158）`baseline_qwen4-35b-a3b_survey_run1_summary.json`✅ ② 中文 HTML 进展报告 `reports/report_posttrain_progress_20261208_zh.html`（26KB, 313行, 04:52更新）✅ ③ 两个 rerun 评分均完成：Qwen3.8-27B=67.09%（106/158）✅ + Mistral-24B=7.0%（11/158）✅。无 eval/codegen 进程在跑。**大模型 survey 全部收口**。**下一步**：主线 SFT/RL 阻塞于 pretrain ckpt（ETA≈2027-01-02），standby。
+> 🟢 **wake1321（2026-12-09 05:36 · standby 心跳 · 全量复验）**：三项活跃任务再次复验 PASS：① Qwen4-35B-A3B summary pass_rate=0.4430(70/158)✅ ② Qwen3.8-27B rerun pass_rate=0.6709(106/158)✅ ③ Mistral-24B rerun pass_rate=0.0696(11/158)✅。HTML 报告 26KB 存在✅。无 eval/codegen 进程在跑（仅 vLLM serve Qwen4:8098/Mistral:8095 + root SGLang:8099 UP）。**大模型 survey 全部收口**。**下一步**：主线 SFT/RL 阻塞于 pretrain ckpt（ETA≈2027-01-02），standby。
+> 📦 wake1320（2026-12-09 05:00 · 全任务验证完成 · standby）→ 要点：三项活跃任务确认闭合（Qwen4=44.30%/Qwen3.8=67.09%/Mistral=7.0%）+HTML报告✅。已被 wake1321 取代。
 > 📦 wake1319（2026-12-09 04:50 · Mistral rerun 评分完成 · survey 全部收口）→ 要点：Mistral-24B rerun=7.0%（11/158）summary 落盘；两份 HTML 报告更新。已被 wake1320 取代。
 > 📦 wake1317（2026-12-09 04:20 · 大模型 survey 汇总报告交付 · Mistral rerun 76 .py/158）→ 要点：survey 汇总报告 `reports/report_model_survey_zh.html`（21.9KB）已交付。已被 wake1318 取代。
 > 📦 wake1315（2026-12-09 04:04 · Mistral rerun RUNNING 149/158 · HTML报告刷新 · 状态确认）→ 要点：Mistral rerun(batch 212855) 进度：149/158 tasks categorized（51 succ/60 fail/38 timeout=149 categorized），74 .py 生成，8 workers active on tasks 143/148/152-157（latest activity 04:00, task 158 in queue, ETA ~04:30-05:00）。已被 wake1316 取代。
