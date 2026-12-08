@@ -5,7 +5,8 @@
 
 WAITING: 0
 
-> 🟢 **wake1325（2026-12-09 06:14 · standby 心跳 · 全量复验）**：复验与 wake1324 一致——三项活跃任务全闭合：① Qwen4-35B-A3B=44.30%(70/158)✅（summary 72KB 落盘）② Qwen3.8-27B rerun=67.09%(106/158)✅（summary 落盘）③ Mistral-24B rerun=7.0%(11/158)✅（summary 落盘）。HTML 报告 26KB + survey 汇总报告 落盘✅。无 eval/codegen 进程在跑（vLLM serve Qwen4:8098 GPU4 / Mistral:8095 GPU7 + root SGLang:8099 GPU0-3 UP；GPU5/6 idle）。**大模型 survey 全部收口**。任务书 2026-12-08 16:xx 的「当前活跃任务」清单已全部完成（成文时还在进行中，现已过期）。**下一步**：主线 SFT/RL 阻塞于 pretrain ckpt（ETA≈2027-01-02），standby。
+> 🟢 **wake1326（2026-12-09 06:32 · standby 心跳 · 全量复验）**：复验与 wake1325 一致——三项活跃任务全闭合：① Qwen4-35B-A3B=44.30%✅（`baseline_qwen4-35b-a3b_survey_run1_summary.json` metrics.pass_rate=0.4430）② Qwen3.8-27B rerun=67.09%✅（`baseline_qwen3.8-27b_survey_rerun_summary.json` metrics.pass_rate=0.6709）③ Mistral-24B rerun=7.0%✅（`baseline_survey_mistral-24b_rerun_summary.json` pass_rate=0.0696）。两份 HTML 报告落盘✅（progress 26KB + survey 21KB）。无 eval/codegen 进程在跑。vLLM serve UP（Qwen4:8098 GPU4 / Mistral:8095 GPU7）+ root SGLang:8099 GPU0-3。**大模型 survey 全部收口**。任务书「当前活跃任务」清单已全部过期完成。**下一步**：主线 SFT/RL 阻塞于 pretrain ckpt（ETA≈2027-01-02），standby。
+> 📦 wake1325（2026-12-09 06:14 · standby 心跳 · 全量复验）→ 要点：复验与 wake1324 一致，三项活跃任务全闭合。已被 wake1326 取代。
 > 📦 wake1323（2026-12-09 06:05 · standby 心跳 · 全量复验）→ 要点：复验与 wake1322 一致，三项活跃任务全闭合。已被 wake1324 取代。
 > 📦 wake1322（2026-12-09 06:00 · standby 心跳 · 全量复验）→ 要点：三项活跃任务复验 PASS。已被 wake1323 取代。
 > 📦 wake1320（2026-12-09 05:00 · 全任务验证完成 · standby）→ 要点：三项活跃任务确认闭合（Qwen4=44.30%/Qwen3.8=67.09%/Mistral=7.0%）+HTML报告✅。已被 wake1321 取代。
