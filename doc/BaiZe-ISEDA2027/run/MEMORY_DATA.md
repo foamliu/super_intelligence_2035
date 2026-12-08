@@ -2,10 +2,10 @@
 
 WAITING: 1
 
-> ## ✅ D1+D2 数据准备全部完成 · 健康复验通过（R2666, Dec8 20:17）
+> ## ✅ D1+D2 数据准备全部完成 · 健康复验通过（R2667, Dec8 20:31）
 >
-> **本轮复验**（R2666, Dec8 20:17）：S2 训练在跑（torchrun PID 2003902 + pretrain_launcher PID 2011677-682 活跃，8 GPU 100% util ~75GB/卡）。最新 ckpt iter_420000@Dec8 16:00。无分词/regen/merge 进程。D2 6/6 源 DONE（63.57B tok）— prolong .bin(123.3GB)/.idx/.done + wholebooks .bin(73.8GB)/.idx/.done 实测在盘。D1 22 源 / D2 14 源 blend TSV 在盘（`code/baize-llm/configs/blend_d{1,2}_template.tsv`）。/nas_user 23T free(81%), /nas_train 24T free(89%)。两条 2026-12-07 用户令均已交付完毕，状态无变化。
-> **下一步**：无（D1+D2 数据准备全部完成）。等 S2 训练完成(ETA~2027-01-02, 剩余~280k step×7.8s≈25.3天)后启动 Decay。CLAMP shim v2(0% 重叠) 待用户批准部署。
+> **本轮复验**（R2667, Dec8 20:31）：S2 训练在跑（torchrun PID 2003902 + pretrain_launcher PID 2011677-682 活跃，8 GPU 100% util ~75GB/卡）。最新 ckpt iter_422000@Dec8 20:17。无分词/regen/merge 进程。D2 6/6 源 DONE（63.57B tok）— prolong .bin(115G)/.idx/.done/.json + wholebooks .bin(69G)/.idx/.done/.json 实测在盘（`/nas_user/.../d2_sources/{prolong,wholebooks}/`）。D1 22 源(68行) / D2 14 源(44行) blend TSV 在盘（`/nas_train/.../code/baize-llm/configs/blend_d{1,2}_template.tsv`）。/nas_user 23T free(81%), /nas_train 24T free(89%)。两条 2026-12-07 用户令均已交付完毕，状态无变化。
+> **下一步**：无（D1+D2 数据准备全部完成）。等 S2 训练完成(ETA~2027-01-02, 剩余~278k step×7.8s≈25.1天)后启动 Decay。CLAMP shim v2(0% 重叠) 待用户批准部署。
 
 > ## ✅ D2 全部完成（2026-12-07）· 6/6 D2 源 DONE · prolong 8/8 chunks merged 30.83B tok · gen_blend --verify PASS · D1 8/8 DONE + gen_blend PASS
 >
@@ -47,8 +47,8 @@ WAITING: 1
 ```
 PHASE:        ✅ D1+D2 数据准备全部完成 · 6/6 D2 源 DONE · 8/8 D1 源 DONE · D1+D2 gen_blend --verify PASS · DECAY_D1D2_PLAN.md 已回填 · 等 S2 完成(ETA~2027-01-02)后启动 Decay
 已完成:       D2 6/6 源分词 · prolong 8/8 chunks merged(30.83B tok) · c5/c6 .idx 从 .bin 重建 · D2 blend TSV(14源/prop=1.000) · D2 gen_blend --verify PASS · D1 8/8 DONE · D1 gen_blend --verify PASS(22源/212 shard) · DECAY_D1D2_PLAN.md D2 token 数已回填(63.57B) · OpenCodeReasoning .done 修复(0B→正确token数)
-当前动作:     R2666 Dec8 20:17：唤醒复验 — S2 训练在跑(torchrun PID 2003902 + pretrain_launcher PID 2011677-682, 8 GPU 100% util)。最新 ckpt iter_420000@Dec8 16:00。无分词/regen/merge 进程。D2 6/6 源 DONE(63.57B) — prolong/wholebooks .bin/.idx/.done 实测在盘。D1 22 源/D2 14 源 blend TSV 在盘。/nas_user 23T free(81%), /nas_train 24T free(89%)。两条 2026-12-07 用户令已交付完毕，状态无变化。
-下一步:       无（D1+D2 数据准备全部完成）。等 S2 训练完成(ETA~2027-01-02, 剩余~280k step×7.8s≈25.3天)后启动 Decay 训练。CLAMP shim v2(0% 重叠) 待用户批准部署；S1/S2 重叠已定稿 4.1850%。
+当前动作:     R2667 Dec8 20:31：唤醒复验 — S2 训练在跑(torchrun PID 2003902 + pretrain_launcher PID 2011677-682, 8 GPU 100% util)。最新 ckpt iter_422000@Dec8 20:17。无分词/regen/merge 进程。D2 6/6 源 DONE(63.57B) — prolong .bin(115G)/.idx/.done + wholebooks .bin(69G)/.idx/.done 实测在盘。D1 22源(68行)/D2 14源(44行) blend TSV 在盘。/nas_user 23T free(81%), /nas_train 24T free(89%)。两条 2026-12-07 用户令已交付完毕，状态无变化。
+下一步:       无（D1+D2 数据准备全部完成）。等 S2 训练完成(ETA~2027-01-02, 剩余~278k step×7.8s≈25.1天)后启动 Decay 训练。CLAMP shim v2(0% 重叠) 待用户批准部署；S1/S2 重叠已定稿 4.1850%。
 阻塞:         真外部阻塞：等 S2 训练完成(ETA~2027-01-02)
 ERROR_COUNT:  0
 ```
