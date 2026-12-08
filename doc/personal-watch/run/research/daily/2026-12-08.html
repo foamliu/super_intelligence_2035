@@ -286,6 +286,35 @@
   <p style="margin:10px 0 0;color:#57606a;font-size:13px">口径：被引数 OpenAlex（查询日 2026-12-08）+ Crossref 交叉；三篇均非 arXiv、PDF 因 IEEE/IBM/Springer 付费墙未取，摘要据 OpenAlex <code>abstract_inverted_index</code> 重建，已在 <code>classic/PAPERS.md</code> 如实标注；数字为文献计量口径，非本线复现。voice_ready 0 / news_ready 0（无大众向一手事件点）。</p>
 </div>
 
+
+<h3 class="sec">r372 追加 · 18:00 时窗〔补跑 15:00/18:00 两窗〕（B 轨 +3 → 712 · 作者网 +3 → 674 · 发信 +2 → 303 · 🎬 分镜 12_08 · 回信 0 新实质）</h3>
+<div class="card">
+  <p style="margin:0 0 10px;color:#57606a;font-size:13.5px">说明：loop 漏跑 15:00 / 18:00 两窗，本窗 19:19 唤醒补跑。A 轨今日 5/5 已满 ⇒ 不新收；重点补 <b>B 轨 DRAM 访存调度 / 功耗-热 / 时钟树 CTS</b> 三处经典空白、作者网，发 2 封 A 级作者信，并产出 <b>18:00 P0 分镜脚本 <code>video/SCENES/12_08.html</code></b>（TOP-1 = 今日第 5 篇 ARC-AGI「没有银弹」，科普口径）。</p>
+  <ul>
+    <li><b>B 轨 +3 → 712</b>（均非 arXiv，OpenAlex+Crossref 双源被引 + DOI，标题条目级查重 0 命中）：
+      <ul>
+        <li><b>#710 Memory access scheduling</b> <code>10.1145/339647.339668</code> — OpenAlex <b>947</b> / Crossref 468；ISCA 2000，Rice（Rixner / Dally / Kapasi / Mattson / Owens）。利用 DRAM「3-D」bank/row/column 局部性<b>重排访存</b>：保守重排 +40% 带宽、激进重排（FR-FCFS 类）+93% → <b>data / harness</b>（内存/存储成本口径 + 访存受限题可执行判分）。</li>
+        <li><b>#711 HotSpot: a compact thermal modeling methodology for early-stage VLSI design</b> <code>10.1109/tvlsi.2006.876103</code> — OpenAlex <b>1,213</b> / Crossref 933；IEEE TVLSI 14(5):501–513，2006，U Virginia（Huang / Ghosh / Velusamy / Sankaranarayanan / Skadron / Stan）。叠层封装紧凑热模型 + 互连自热，pre-RTL/presynthesis 的静态+瞬态温度分析 → <b>designflow / harness / zhulong</b>（功耗-热题与可执行判分）。</li>
+        <li><b>#712 An exact zero-skew clock routing algorithm</b> <code>10.1109/43.205004</code> — OpenAlex <b>230</b> / Crossref 169；IEEE TCAD 12(2):242–249，1993，NTHU（Tsay）。Elmore 延迟下自底向上<b>精确零偏斜</b> CTS，被引&lt;500 按「开创范式/本领域权威」收 → <b>designflow / zhulong / harness</b>（时钟树 CTS + 偏斜 oracle）。</li>
+      </ul>
+    </li>
+    <li><b>作者网 +3 → 674</b>（X 已核验 <b>239</b> 不变）：#672 Ren-Song Tsay〔NTHU，零偏斜 CTS；主页 404、邮箱未核待跟踪〕/ #673 Scott Rixner〔Rice，<code>rixner@rice.edu</code> 主页明文 A 级〕/ #674 Kevin Skadron〔U Virginia，HotSpot 资深作者；<code>skadron@virginia.edu</code> 主页明文 A 级〕；<code>@rixner</code>=「Danielle」、<code>@skadron</code>=「putra satrya」⇒ 均他人，未找到 X 不猜。</li>
+    <li><b>发信 +2 → 303</b>（今日 <b>7/12</b>）：#302 Scott Rixner〔Memory access scheduling，英文 178 词，<code>SENT OK 19:24:18</code>〕/ #303 Kevin Skadron〔HotSpot，英文 153 词，<code>SENT OK 19:24:21</code>〕；三问只对本篇成立、两封开头句零共用、落款两行；Tsay 邮箱未核 ⇒ 只建档不发。</li>
+    <li><b>回信（IMAP 只读）</b>：INBOX <b>98</b>，<code>SINCE 08-Dec-2026</code> = 6（[93] Xiaobo Chen 承接待答 / [94] Aaron Sarna 称未做 / [95] 招行营销 / [96] #295 退信 / [97] Facebook 营销 / 🆕 [98] Xiaobo Chen 跟进「今天会议多，明天回复你的问题」⇒ 仍承接待答）⇒ <b>0 新首发实质回信、0 新退信</b>；累计实质回信 <b>13 封 / 12 人 ≈ 4.29%</b>（13/303）。</li>
+    <li><b>🎬 18:00 P0 分镜</b>：<code>video/SCENES/12_08.html</code>（TOP-1 = <code>2612.07885</code> ARC-AGI「No Silver Bullets」，科普口径，5 镜 /120s，口播 376 汉字；画面全自绘、不用论文原图；已挂 <code>SCENES/index.html</code>）。</li>
+    <li><b>6 线建议（本窗 · 存储/功耗-热/CTS）</b>：
+      <ul>
+        <li><b>data</b>：Memory access scheduling（#710）给出「DRAM 3-D 局部性决定带宽」的量级，可作存储/访存成本讨论口径；与 DRAM Errors（#706）合成「控制器调度层 vs 现场可靠性」两轴，勿把某一调度下的带宽当通用常数。</li>
+        <li><b>designflow</b>：HotSpot（#711）→ 功耗-热题须声明热模型（稳态/瞬态、层栈 R/C、是否含互连自热）与非专有输入；零偏斜 CTS（#712）→ CTS 题可精确复算各 sink 偏斜，须钉死延迟模型（Elmore/NLDM/单位）与 sink 集合。</li>
+        <li><b>harness</b>：把「带宽（钉死控制器模型）/ 温度（钉死热模型）/ 偏斜（钉死延迟模型）」作为三类需固定口径的可执行 ground truth；口径不写明则「最优/合规」不可核验。</li>
+        <li><b>zhulong</b>：功耗-热（HotSpot）与时钟树（Tsay）补 EDA 流程消融的「功耗 + 时钟」轴；与既有 STA / 综合 / 布线轴并列。</li>
+        <li><b>pretrain / vision / posttrain / SLM</b>：本窗无（🚫 不凑数）。</li>
+      </ul>
+    </li>
+  </ul>
+  <p style="margin:10px 0 0;color:#57606a;font-size:13px">口径：被引数 OpenAlex（查询日 2026-12-08）+ Crossref 交叉；三篇均非 arXiv、PDF 因 ACM/IEEE 付费墙未取，摘要据 OpenAlex <code>abstract_inverted_index</code> 重建，已在 <code>classic/PAPERS.md</code> 如实标注；数字为文献计量口径，非本线复现。voice_ready 0 / news_ready 0（B 轨经典无大众向一手事件点，不硬凑）。</p>
+</div>
+
 <footer>
   论文观察日报 · 2026-12-08 · research 线（观察哨）｜ 自包含单文件（内联 CSS、零外链、离线可开）｜ 数据源 arXiv（一手预印本）
   <br>推荐 = 待读线索，非结论；数字均「论文作者自报，未复现」。引用/转载须标出处（见任务书「引用 vs 盗用」判据）。

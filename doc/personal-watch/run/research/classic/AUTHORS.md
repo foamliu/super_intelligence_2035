@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-08 19:2x · r372 · 19:00 时窗〔补 18:00〕）**：作者 **674** 人（编号最大 **674**，本轮 **+3**：Ren-Song Tsay〔NTHU，零偏斜 CTS 唯一作者；主页 404、邮箱未核待跟踪〕/ Scott Rixner〔Rice，Memory access scheduling 一作；`rixner@rice.edu` 主页明文 rixner[at]rice.edu A 级，已发信 #302〕/ Kevin Skadron〔U Virginia，HotSpot 资深/通讯作者；`skadron@virginia.edu` 主页明文 A 级，已发信 #303〕；X 未找到不猜〔`@rixner`=「Danielle」、`@skadron`=「putra satrya」均他人〕· X 已核验 **239** 不变）· 已发信 **303**（本轮 **+2**：#302 Scott Rixner〔Memory access scheduling #710，英文 178 词，`rixner@rice.edu` A 级〕/ #303 Kevin Skadron〔HotSpot #711，英文 153 词，`skadron@virginia.edu` A 级〕，`SENT OK 19:24:18 / 19:24:21`；今日 **7/12**；Tsay 邮箱未核 ⇒ 只建档不发）· 实质回信 **13 封 / 12 位作者**（发出口径 13/303 ≈**4.29%**；IMAP 只读 INBOX **98**，`SINCE 08-Dec-2026` = **6**：`[93]` Xiaobo Chen〔Green CI，承接待答〕+ `[94]` Aaron Sarna〔SupCon，称未做〕+ `[95]` 招行对账单〔营销〕+ `[96]` #295 退信 + `[97]` Facebook 营销 + `[98]` Xiaobo Chen 跟进〔「今天会议多，明天回复你的问题」⇒ 仍承接待答〕 ⇒ **0 新实质回信、0 新退信**）· 自动 1 · 退信 **24** · 无应答(>14d) 32 · 未到期 **233**（本轮 #302/#303 +2）⇒ 实质13+自动1+退信24+无应答32+未到期233=**303** ✔
 > **当前计数（2026-12-08 12:0x · r371 · 12:00 时窗）**：作者 **671** 人（编号最大 **671**，本轮 **+3**：Alan Mishchenko〔UC Berkeley，ABC 共同作者；`alanmi@berkeley.edu` 主页明文 A 级，已发信 #301〕/ Anantha P. Chandrakasan〔MIT 现，论文时 UC Berkeley；低功耗一作；邮箱未核待跟踪〕/ Robert W. Brodersen〔UC Berkeley emeritus；低功耗共同作者；邮箱未核待跟踪〕；X 未找到不猜 · X 已核验 **239** 不变）
 > **当前计数（2026-12-08 09:0x · r370 · 09:00 时窗）**：作者 **668** 人（编号最大 **668**，本轮 **+2**：Carl Ebeling〔U Washington，PathFinder 资深〕/ Bianca Schroeder〔Toronto，DRAM-errors 一作〕；FlowMap 资深 Jason Cong 已 #427 ⇒ 不重复建档，本轮直接发信）· X 已核验 **239**（**+0**：Ebeling `@ebeling` 经核为他人「lisa」、Schroeder `@biancaschroeder` 无 bio 无法确认 ⇒ 均「未找到 X」，不猜）· 已发信 **300**（本轮 **+3**：#298 Jason Cong〔FlowMap #705，中文 272 汉字，沿用 #427 A 级 `cong@cs.ucla.edu`〕/ #299 Carl Ebeling〔PathFinder #704，英文 185 词，`ebeling@cs.washington.edu` 本人主页明文 A 级〕/ #300 Bianca Schroeder〔DRAM-errors #706，德文问候+英文 175 词，`bianca@cs.toronto.edu` 本人主页明文 A 级〕，`SENT OK 09:05:04/07/09`；今日 **4/12**）· 实质回信 **13 封 / 12 位作者**（发出口径 13/300 ≈**4.33%**；IMAP 只读 INBOX **94**，`SINCE 08-Dec-2026` = **2** 均为 r369 已摘录 ⇒ **0 新实质回信、0 新退信**）· 自动 1 · 退信 **23** · 无应答(>14d) 32 · 未到期 **232**（本轮 #298–#300 +3）⇒ 实质13+自动1+退信23+无应答32+未到期232=**300** ✔
 > **当前计数（2026-12-08 06:0x · r369 · 06:00 时窗）**：作者 **666** 人（编号最大 **666**，本轮 **+3**：Robert K. Brayton〔UC Berkeley，Espresso〕/ João P. Marques-Silva〔U. Lisboa·IST，GRASP〕/ Kurt J. Antreich〔TU Munich，GORDIAN〕）· X 已核验 **239**（**+0**：三人均未读到可核验本人 X 外链，不猜）· 已发信 **297**（本轮 **+0 新请教信**；三篇新经典作者主页均未核到明文邮箱 ⇒ 只建档不发；另本窗**回复 Xiaobo Chen 跟进信 1 封**，非新请教信、不计入 #297 台账）· 实质回信 **13 封 / 12 位作者**（发出口径 13/297 ≈**4.38%**；IMAP 只读 INBOX **94**，`SINCE 08-Dec-2026` = **2**：`[93]` Xiaobo Chen〔Green CI，承接待答〕+ `[94]` Aaron Sarna〔SupCon，称未做相关实验〕⇒ **🆕 新实质回信 +2、0 新退信**，摘录 `replies/2612.02421.md` / `replies/2004.11362.md`）· 自动 1 · 退信 **23** · 无应答(>14d) 32 · 未到期 **228**（#241、#281 由「未到期」迁出）⇒ 实质13+自动1+退信23+无应答32+未到期228=**297** ✔
@@ -9266,3 +9267,43 @@
 | X 账号 | 未找到/不猜 |
 | 状态 | **待跟踪**（本轮只建档不发；邮箱未核） |
 | 备注 | 价值点：**低功耗 / 无线 SoC / 设计方法学** → serves **designflow（低功耗题）/ harness（功耗口径）**；与 #670 Chandrakasan 为同一篇（经典低功耗）的师生组合。 |
+
+### 672. Ren-Song Tsay
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ren-Song Tsay（`语言=中文(判据=华人姓名族属 + 台湾机构 NTHU；本线未发信)`） |
+| 机构 | **National Tsing Hua University（台湾清华）**（OpenAlex 论文机构核；零偏斜 CTS 唯一作者） |
+| 代表论文 | **An exact zero-skew clock routing algorithm**（`10.1109/43.205004`，B 轨 #712，**唯一作者**，IEEE TCAD 12(2):242–249，1993，被引 OpenAlex 230 / Crossref 169） |
+| 邮箱 | 未核到明文（`cs.nthu.edu.tw/~tsay`、`~tsayrs` 均 `404`；未找到可核验本人主页外链 ⇒ 不猜） |
+| 主页 | 未核到（待跟踪；不猜） |
+| X 账号 | 未找到/不猜 |
+| 状态 | **待跟踪**（本轮只建档不发；邮箱未核） |
+| 备注 | 价值点：**零偏斜时钟树 CTS（精确算法）** → serves **designflow（CTS/时序题）/ zhulong（CTS 流程消融）/ harness（偏斜 oracle）**。 |
+
+### 673. Scott Rixner
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Scott Rixner（`语言=英文(判据=英文姓名族属 + 美国机构 Rice)`） |
+| 机构 | **Rice University（Computer Science）**（OpenAlex 机构核；Memory access scheduling 一作） |
+| 代表论文 | **Memory access scheduling**（`10.1145/339647.339668`，B 轨 #710，**一作**，ISCA 2000，页 128–138，被引 OpenAlex 947 / Crossref 468）；长期贡献：内存系统 / 架构 / 在线教育（Python 教材） |
+| 邮箱 | **`rixner@rice.edu`**（本人主页 <https://www.cs.rice.edu/~rixner/> `200` 明文 `rixner[at]rice.edu`，**A 级当前地址**） |
+| 主页 | <https://www.cs.rice.edu/~rixner/>（GET `200`） |
+| X 账号 | 未找到/不猜（`@rixner` 经 `<title>` 核为「Danielle」⇒ 他人） |
+| 状态 | **已发信**（#302，2026-12-08 19:24:18，英文 178 词，回信状态 `未到期`，到期 2026-12-22） |
+| 备注 | 价值点：**DRAM 访存调度 / 行缓冲局部性 / 带宽成本** → serves **data（内存/存储成本口径）/ harness（访存受限题可执行判分）**。 |
+
+### 674. Kevin Skadron
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Kevin Skadron（`语言=英文(判据=英文姓名族属 + 美国机构 UVA)`） |
+| 机构 | **University of Virginia（Computer Science；Harry Douglas Forsyth Professor）**（OpenAlex 机构核；HotSpot 资深/通讯作者，第 5 作者） |
+| 代表论文 | **HotSpot: a compact thermal modeling methodology for early-stage VLSI design**（`10.1109/tvlsi.2006.876103`，B 轨 #711，**资深/通讯作者**，IEEE TVLSI 14(5):501–513，2006，被引 OpenAlex 1,213 / Crossref 933）；长期贡献：功耗/热感知架构、GPU 架构、Rodinia 基准 |
+| 邮箱 | **`skadron@virginia.edu`**（本人主页 <https://www.cs.virginia.edu/~skadron/> `200` 明文，**A 级当前地址**） |
+| 主页 | <https://www.cs.virginia.edu/~skadron/>（GET `200`） |
+| X 账号 | 未找到/不猜（`@skadron` 经 `<title>` 核为「putra satrya」⇒ 他人） |
+| 状态 | **已发信**（#303，2026-12-08 19:24:21，英文 153 词，回信状态 `未到期`，到期 2026-12-22） |
+| 备注 | 价值点：**功耗-热建模 / 早期设计热分析** → serves **designflow（低功耗/热题）/ harness（温度-功耗 oracle）/ zhulong（功耗-热消融）**；与 Low-power CMOS（#707）互补。 |
+

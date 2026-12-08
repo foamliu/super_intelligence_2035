@@ -9,7 +9,8 @@
 > ⚠️ 首轮（11:3x）`api.semanticscholar.org` 连续返回 `HTTP 429 Too Many Requests`（两次实测）⇒ **S2 未查**，不写估算值；第二轮**未再请求 S2**（仍记为「未查」）。Google Scholar 本机不可达。**不同来源被引数口径不同，禁止跨源比较**。
 >
 > **元数据核验**：标题 / 首次提交日 均取自 arXiv 官方 API（`export.arxiv.org/api/query?id_list=...`，2026-11-11 两轮实测 `HTTP 200` + `application/atom+xml; charset=utf-8`，首轮 4/4、第二轮 4/4 = 累计 8/8）。
-**本轮快照**：累计 **709** 条（**r371 · 2026-12-08 12:0x +3 → 709**（承接 r370 的 #704–#706 = 706；B 轨补「低功耗 CMOS / 静态时序 STA / ABC 综合-验证」三处经典空白，均非 arXiv、OpenAlex + Crossref 双源被引 + DOI，标题条目级查重 0 命中））
+**本轮快照**：累计 **712** 条（**r372 · 2026-12-08 19:2x +3 → 712**（承接 r371 的 #707–#709 = 709；B 轨补「DRAM 访存调度 / 功耗-热(HotSpot) / 时钟树 CTS 零偏斜」三处真空白，三篇均**非 arXiv**、OpenAlex + Crossref 双源被引 + DOI，标题条目级查重 0 命中）：Memory access scheduling `10.1145/339647.339668`（**947** / Crossref 468，ISCA 2000，Rice；DRAM 3-D bank/row/column 局部性重排，保守 +40% / 激进 +93% 带宽，data/harness）/ HotSpot compact thermal modeling `10.1109/tvlsi.2006.876103`（**1,213** / Crossref 933，IEEE TVLSI 2006，U Virginia；叠层封装紧凑热模型 + 互连自热，pre-RTL/presynthesis 静态+瞬态温度，designflow/harness/zhulong）/ An exact zero-skew clock routing algorithm `10.1109/43.205004`（**230** / Crossref 169，IEEE TCAD 1993，NTHU；Elmore 延迟下自底向上精确零偏斜 CTS，被引<500 按「开创范式/本领域权威」收，designflow/zhulong/harness）；本轮归属：designflow +2 · harness +3 · zhulong +2 · data +1 · pretrain +0 · vision +0 · posttrain +0 · SLM +0）
+**本轮快照（前一）**：累计 **709** 条（**r371 · 2026-12-08 12:0x +3 → 709**（承接 r370 的 #704–#706 = 706；B 轨补「低功耗 CMOS / 静态时序 STA / ABC 综合-验证」三处经典空白，均非 arXiv、OpenAlex + Crossref 双源被引 + DOI，标题条目级查重 0 命中））
 **本轮快照（前一）**：累计 **706** 条（**r370 · 2026-12-08 09:0x +3 → 706**（承接 r369 的 #701–#703 = 703；B 轨补「FPGA 布线 / LUT 工艺映射 / DRAM 现场可靠性」三处真空白，三篇均**非 arXiv**、以 OpenAlex+Crossref 双源被引 + DOI 核验）：PathFinder `10.1145/201310.201328`（**929** / Crossref 365，FPGA 1995，U Washington；迭代协商 + history congestion 挤离过度占用、收敛全布通且近布局最优延迟，designflow/zhulong/harness）/ FlowMap `10.1109/43.273754`（**688** / Crossref 445，IEEE TCAD 1994，UCLA；LUT 映射深度最优 = 多项式可解、关键 = 最小高度 K-可行割，designflow/zhulong/harness）/ DRAM Errors in the Wild `10.1145/1555349.1555372`（**579** / Crossref 381，SIGMETRICS 2009，Toronto/Google；2.5 年数百万 DIMM-days 现场错误率、与厂商/工艺/温度相关，data/harness）；核验 OpenAlex 3/3 `200` + Crossref 3/3 `200` + DOI；三篇均**无 arXiv**、PDF 因 ACM/IEEE 付费墙**未取**（摘要据 OpenAlex `abstract_inverted_index` 重建，如实标注）；3 条标题条目级查重 0 命中；本轮归属：designflow +3 · zhulong +3 · harness +3 · data +2 · pretrain +0 · vision +0 · posttrain +0 · SLM +0）
 **本轮快照（前一）**：累计 **703** 条（**r369 · 2026-12-08 06:0x +3 → 703**（承接 r368 的 #698–#700 = 700；B 轨补「组合逻辑两级最小化 / 解析式布局 / CDCL SAT」三处 EDA 真空白，三篇均**非 arXiv**、以 OpenAlex+Crossref 双源被引 + DOI 核验）：Espresso / Logic Minimization Algorithms for VLSI Synthesis `10.1007/978-1-4613-2821-6`（**1,976** / Crossref 1,247，Kluwer/Springer 1984，UC Berkeley/Colorado；两级 SOP/PLA 最小化 `EXPAND→IRREDUNDANT→REDUCE`，组合逻辑综合/优化方法学奠基，designflow/zhulong/harness）/ GORDIAN `10.1109/43.67789`（**554** / Crossref 357，IEEE TCAD 1991，Siemens/TUM；解析式布局 = 全局二次规划 + 划分/切片，最小化平方线长且保持全局视角，designflow/zhulong/harness）/ GRASP / CDCL SAT `10.1109/12.769433`（**1,737** / Crossref 954，IEEE Trans. Computers 1999，IST/Univ. Michigan；冲突分析 + 子句学习 + 非时序回溯，现代 SAT 求解器原型，EDA 等价检查/ATPG/形式验证基础，designflow/harness/zhulong）；核验 OpenAlex 3/3 `200` + Crossref 3/3 `200` + DOI；三篇均**无 arXiv**、PDF 因付费墙/专著**未取**（Espresso 无 `abstract_inverted_index`，如实标注）；3 条标题条目级查重 0 命中；覆盖轴 = 组合逻辑最小化（designflow·zhulong·harness）/ 解析式布局（designflow·zhulong·harness）/ CDCL SAT（designflow·harness·zhulong）；本轮归属：designflow +3 · zhulong +3 · harness +3 · data +0 · pretrain +0 · vision +0 · posttrain +0 · SLM +0）
 **本轮快照（前一）**：累计 **700** 条（**r368 · 2026-12-08 03:0x +3 → 700**（承接 r367 的 #695–#697 = 697；B 轨补「存储引擎写路径组织 / 布尔函数规范表示 / 学习型索引」三处真空白，三篇均**非 arXiv**、以 OpenAlex+Crossref 双源被引 + DOI 核验）：The log-structured merge-tree（LSM-tree）`10.1007/s002360050048`（**1,671** / Crossref 1,108，Acta Informatica 1996，UMass Boston；内存组件 C0 + 分层磁盘组件 C1… 的 rolling merge，写/删频繁大文件的低成本索引，data/harness）/ Graph-Based Algorithms for Boolean Function Manipulation（ROBDD/BDD）`10.1109/TC.1986.1676819`（**9,775** / Crossref 6,120，IEEE Trans. Computers 1986，CMU；DAG + 变量序 ⇒ 规范唯一、apply/restrict 操作时间随图规模，逻辑设计验证的表示层奠基，designflow/harness/zhulong）/ The Case for Learned Index Structures `10.1145/3183713.3196909`（**1,497** / Crossref 732，SIGMOD 2018，MIT/Google；「索引即模型」+ 学习 CDF 的 RM-Index + 何时优于传统索引的理论分析，data/harness）；核验 OpenAlex 3/3 `200` + Crossref 3/3 `200` + DOI；三篇均**无 arXiv**、PDF 因付费墙**未取**（LSM 无 `abstract_inverted_index`，如实标注）；3 条标题条目级查重 0 命中；覆盖轴 = 存储写路径组织（data·harness）/ EDA 形式化表示（designflow·harness·zhulong）/ 学习型索引（data·harness，补「存储方向」空白）；本轮归属：data +2 · harness +3 · designflow +1 · zhulong +1 · pretrain +0 · vision +0 · posttrain +0 · SLM +0）
@@ -11781,3 +11782,49 @@
 | 与我们工作的关系 | **designflow（主 · 综合/等价检查类题目与可执行判分）/ zhulong（次 · 综合流程消融）/ harness（次 · `cec`/`sec` 作为可执行 oracle）**。<b>动作</b>：① 综合类题可用 ABC 的 `cec`/`dsec` 做**等价性 ground truth**，但须声明「何时允许顺序优化（retiming/dont-care）」以防误判；② `drw/dch/dc2` 等 rewrite 的收敛判据（cut/node 计数 vs 固定 pass 预算）应写进复现脚本，便于复跑一致。 |
 | 首次收录 | **2026-12-08**（r371 · 12:0x） |
 | 核验状态 | OpenAlex **`200`**（1,270；conference-paper，LNCS/CAV 2010；UC Berkeley）+ Crossref **`200`**（778；页 24–40）+ DOI；无 arXiv；摘要据 OpenAlex `abstract_inverted_index` **重建**（核心句：「ABC is a public-domain system for logic synthesis and formal verification of binary logic circuits appearing in synchronous hardware designs」「A focus on the synergy of sequential synthesis and sequential verification」）；PDF 因 Springer 付费墙未取，如实标注 |
+
+## 710. Memory access scheduling
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Memory access scheduling |
+| 作者（前 3） | Scott Rixner · William J. Dally · Ujval J. Kapasi（共 **5** 位；另有 Peter R. Mattson、John D. Owens；Rice University〔OpenAlex 机构核〕） |
+| 年份 | **2000**（Proceedings of the 27th International Symposium on Computer Architecture, ISCA '00，页 128–138） |
+| 会议 / 期刊 | **ISCA 2000**（Crossref container = Proceedings of the 27th annual international symposium on Computer architecture - ISCA '00） |
+| 被引数 | **947**（OpenAlex `10.1145/339647.339668`，查询日 **2026-12-08**；Crossref 交叉核对 `is-referenced-by-count` = 468） |
+| arXiv / DOI | 无 arXiv（2000 年）｜DOI <https://doi.org/10.1145/339647.339668> |
+| 一句话贡献 | 提出 **memory access scheduling**：利用当代 DRAM 特有的「3-D」**bank / row / column** 结构，**重排访存**以利用行内局部性（同一行不同列 vs 跨行带宽差近一个数量级）。**保守重排**（序列中首个就绪引用即发）使带宽 **+40%**，**激进重排**（为带宽优化调度，FR-FCFS 类）使带宽 **+93%**（5 个媒体基准），对“稀缺带宽”的媒体处理器尤重要。 |
+| 与我们工作的关系 | **data（主 · 内存/存储成本口径）/ harness（次 · 访存受限题的可执行判分）**。<b>动作</b>：① 存储/访存受限题若判「带宽」，须**钉死控制器调度模型**（保守 vs 激进、行缓冲策略），否则同一条地址 trace 在不同调度下给出不同结论，不可核验；② 用**离线可复算的局部性代理量**（行缓冲命中率 / 平均重排距离）度量，避免依赖厂商专有时序；③ 与 DRAM Errors in the Wild（#706）合成「**控制器调度层 vs 现场可靠性**」两条存储轴。 |
+| 首次收录 | **2026-12-08**（r372 · 19:2x） |
+| 核验状态 | OpenAlex **`200`**（947；conference-paper，ISCA '00；Rice）+ Crossref **`200`**（468；页 128–138）+ DOI；无 arXiv；摘要据 OpenAlex `abstract_inverted_index` **重建**（核心句：「reordering memory references to exploit locality within the 3-D memory structure」「improves bandwidth by 40% / 93%」）；PDF 因 ACM 付费墙未取，如实标注 |
+
+## 711. HotSpot: a compact thermal modeling methodology for early-stage VLSI design
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | HotSpot: a compact thermal modeling methodology for early-stage VLSI design |
+| 作者（前 3） | Wei Huang · Sudeep Ghosh · Sivakumar Velusamy（共 **6** 位；另有 K. Sankaranarayanan、Kevin Skadron、Mircea R. Stan；University of Virginia〔OpenAlex 机构核〕） |
+| 年份 | **2006**（IEEE Transactions on VLSI Systems 14(5):501–513） |
+| 会议 / 期刊 | **IEEE Transactions on Very Large Scale Integration (VLSI) Systems**（OpenAlex source / Crossref container 一致） |
+| 被引数 | **1,213**（OpenAlex `10.1109/tvlsi.2006.876103`，查询日 **2026-12-08**；Crossref 交叉核对 `is-referenced-by-count` = 933） |
+| arXiv / DOI | 无 arXiv｜DOI <https://doi.org/10.1109/tvlsi.2006.876103> |
+| 一句话贡献 | **HotSpot**——基于**叠层封装（stacked-layer packaging）**的**紧凑热模型**方法学：除硅与封装层外，还纳入**高层片上互连自热（self-heating）**的功耗-热模型，使早期设计即可考虑互连热影响；特别适合 **pre-RTL / presynthesis** 的**静态与瞬态**全芯片/封装温度分析，且**计算高效**。 |
+| 与我们工作的关系 | **designflow（主 · 低功耗/热题与可执行判分）/ harness（次 · 温度/功耗 oracle）/ zhulong（次 · 功耗-热消融）**。<b>动作</b>：① 低功耗/热题判「温度/功耗」须**声明热模型**（稳态 vs 瞬态、层栈 R/C、是否含互连自热），否则「温度结论」不可核验；② 可执行判分须钉死**非专有输入**（面积/floorplan、层栈、功耗粒度、环境/边界条件），防「靠专有标定刷分」；③ 与 Low-power CMOS digital design（#707）合成「**功耗 —— 热**」成本轴。 |
+| 首次收录 | **2026-12-08**（r372 · 19:2x） |
+| 核验状态 | OpenAlex **`200`**（1,213；article，IEEE TVLSI 14(5):501–513；2006；U Virginia）+ Crossref **`200`**（933；14(5):501–513）+ DOI；无 arXiv；摘要据 OpenAlex `abstract_inverted_index` **重建**（核心句：「compact thermal models based on the popular stacked-layer packaging scheme」「includes a high-level on-chip interconnect self-heating power and thermal model」「suited for preregister transfer level (RTL) and presynthesis thermal analysis」）；PDF 因 IEEE 付费墙未取，如实标注 |
+
+## 712. An exact zero-skew clock routing algorithm
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | An exact zero-skew clock routing algorithm |
+| 作者（前 3） | Ren-Song Tsay（共 **1** 位；National Tsing Hua University〔OpenAlex 机构核〕） |
+| 年份 | **1993**（IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems 12(2):242–249） |
+| 会议 / 期刊 | **IEEE Transactions on CAD of Integrated Circuits and Systems**（OpenAlex source / Crossref container 一致） |
+| 被引数 | **230**（OpenAlex `10.1109/43.205004`，查询日 **2026-12-08**；Crossref 交叉核对 `is-referenced-by-count` = 169） |
+| arXiv / DOI | 无 arXiv（1993 年）｜DOI <https://doi.org/10.1109/43.205004> |
+| 一句话贡献 | 基于 **Elmore 延迟模型**的**精确零偏斜时钟布线**算法：先给**线性时间**延迟计算方法，再用**自底向上递归**把两棵零偏斜子树合并为新的零偏斜树；可处理**单级 / 多级 / 多芯片**时钟树，适合**分层构造**（各子系统可并行独立构建后精确零偏斜互联），并扩展到**最优非零偏斜**（cycle stealing）与**多相时钟**。 |
+| 与我们工作的关系 | **designflow（主 · 时钟树 CTS 题与可执行判分）/ zhulong（次 · CTS 流程消融）/ harness（次 · 偏斜 oracle）**。<b>动作</b>：① CTS 题天然**可执行判分**——给定 topology + 延迟模型，可**精确复算**各叶/各 sink 的偏斜；② 判分须钉死**延迟模型**（Elmore / NLDM / 单位延迟）与 **sink 集合 / 时钟定义**，否则「零偏斜」结论随口径变；③ 与 Timing Analysis（STA，#708）合成「**时钟树构建 —— 时序签核**」轴。<br>（注：被引 <500，按「**开创某一范式 / 本领域权威**」收——它是零偏斜时钟树精确算法的奠基工作。） |
+| 首次收录 | **2026-12-08**（r372 · 19:2x） |
+| 核验状态 | OpenAlex **`200`**（230；article，IEEE TCAD 12(2):242–249；1993；NTHU）+ Crossref **`200`**（169；12(2):242–249）+ DOI；无 arXiv；摘要据 OpenAlex `abstract_inverted_index` **重建**（核心句：「An exact zero-skew clock routing algorithm using the Elmore delay model」「recursive bottom-up algorithm ... interconnecting two zero-skewed subtrees to a new tree with zero skew」）；PDF 因 IEEE 付费墙未取，如实标注 |
+
