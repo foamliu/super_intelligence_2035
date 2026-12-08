@@ -1,11 +1,12 @@
 WAITING: 0
 
-> 🚀 wake#3500 2026-12-09 00:53 · **P6 SFT 第 6 次崩溃·faulthandler 无 traceback·报告 v40·CUDA 初始化挂起**：
-> **第 6 次**（PID 360008，00:49）启用 `faulthandler.enable()` + `PYTHONFAULTHANDLER=1` + 本地模型副本 `/tmp/Qwen3.5-2B` + `HF_HUB_OFFLINE=1`，仍 SIGSEGV——日志仅 `[p6] starting` 后 `dumped core`，**无 Python traceback**。
-> **根因深化**：段错误发生在 C 扩展层（CUDA/torch），Python faulthandler 无法捕获。torch 2.9.1+cu128 / driver 595.91.07。
-> **关键诊断**：最小 CUDA 复现 `torch.zeros(10, device='cuda:0')` 在 GPU6 上 **挂起 >30s 无响应**——CUDA 初始化本身无法完成，指向 **CUDA driver 层问题**。
-> **下一步**：① CPU-only 加载验证；② gdb 附加获取 C-level backtrace；③ 检查 torch-CUDA 兼容性；④ 可能需重启 GPU6 或联系运维检查 driver 状态。
-> 报告 v40 已交付。**WAITING: 0**。
+> 🚀 wake#3500 2026-12-09 01:1x · **McNemar p 值修正 + 论文回填 6_domain_rl.tex + GPU6 CUDA 仍挂起**：
+> **McNemar 修正**：回填论文时发现旧对比文件损坏（b/c 不一致/截断），从 `*_run{1,2,3}_scored.json` 重算 majority-vote McNemar（113 共同题）。**修正 3 处**：P1 旧 p=0.902(NS) → **p=0.011(显著负)**；P4-sel 旧 p=0.0(显著负) → **p=0.121(NS)**；P5 旧 p=0.282(NS) → **p=2.0e-4(显著负)**。落盘 `vision/waveform_vqa_bench/verified_mcnemar_vs_p0.json`。
+> **论文回填**：`NeurIPS2027/6_domain_rl.tex` 新增「Waveform VQA benchmark and GPU-scale adaptation」段 + 新表 `tab:waveform-vqa-gpu`（10 行 baseline→P5→Oracle）+ 更新 Honest status 覆盖 CPU+GPU 两尺度。核心叙事：SFT +64.2pp(p<1e-22) 主导；六适配臂无一超越（4 显著负/2 NS）；Oracle 87.50% 互补；P6 BLOCKED。
+> **GPU6**：CUDA 初始化仍挂起（torch.zeros 30s 无响应），无 sudo 无法 reset。GPU7 被 posttrain Mistral-24B VLLM 占用（不能 kill）。P6 合并 SFT 仍阻塞。
+> **报告 v41** 已更新（§14 McNemar 修正 + 论文回填 + GPU6 状态）。**WAITING: 0**。
+
+> 📦 wake#3500（2026-12-09 00:53·P6 SFT 第 6 次崩溃·faulthandler 无 traceback）已降级至 `daily-memories-vision/2026-12-09.md`。
 
 > 🚀 wake#3463 2026-12-08 23:50 · **P6 SFT 第 3 次启动·报告 v37 更新**：
 > P6 前两次启动（PID 178031/209773）均异常退出（日志为空，疑 nohup 随 shell 超时被杀）。
@@ -58,11 +59,11 @@ WAITING: 0
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | 全实验闭合·P4-aug+sel 互补 Oracle 分析完成·报告 v34 · wake#3460 |
+| PHASE | 全实验闭合·论文回填中·McNemar 修正完成·报告 v41 · wake#3500 |
 | WAITING | 0 |
-| 已完成 | 三阶段(1+2+3-P0/P1/P2/P3)✅ · 方法论报告✅ · P0 SFT 71.94%±11.32% p=9.67e-23✅ · P1 −8.61pp p=0.902 负✅ · P2 r=64 −8.56pp p=2.4e-05 负✅ · P3 tool −6.11pp p=0.034 负✅ · P4-aug 70.0%±0% p=0.200 不显著✅ · P5 55.0%±0% p=0.282 不显著✅ · P4-sel 69.17%±0% p=0.0 显著负✅ · **P4-aug+sel Oracle=87.50% 互补✅** · 阻塞解除✅ · WaveView p=0.008✅ · 报告v34✅ |
-| 当前动作 | P4-aug+sel 互补性 Oracle 分析完成，报告 v34 已更新 |
-| 下一步 | 合并 SFT 数据训练单一模型验证 Oracle → GRPO 改进 → 论文回填 6_domain_rl.tex |
-| 阻塞 | 无（GPU6 已释放，所有实验闭合） |
-| 更新 | **2026-12-08 (wake#3460)**：P4-aug+sel 互补 Oracle=87.50%·报告 v34·全实验闭合。 |
+| 已完成 | 三阶段(1+2+3-P0/P1/P2/P3)✅ · 方法论报告✅ · P0 SFT 71.94%±11.32% p=9.67e-23✅ · P1 −8.6pp **p=0.011 显著负**(修正)✅ · P2 r=64 −8.6pp p=2.4e-05 显著负✅ · P3 tool −6.1pp p=0.034 显著负✅ · P4-aug 70.0%±0% p=0.200 NS✅ · P5 55.0%±0% **p=2.0e-4 显著负**(修正)✅ · P4-sel 69.17%±0% **p=0.121 NS**(修正)✅ · **P4-aug+sel Oracle=87.50% 互补✅** · **McNemar 修正(3处)**✅ · **论文 6_domain_rl.tex 回填(GPU 规模节+表)**✅ · WaveView p=0.008✅ · 报告v41✅ |
+| 当前动作 | McNemar p 值修正 + 论文回填 6_domain_rl.tex 完成 |
+| 下一步 | P6 合并 SFT（阻塞于 GPU6 CUDA）→ 需运维 reset GPU6 → GRPO 改进 → 论文编译验证 |
+| 阻塞 | GPU6 CUDA 初始化挂起（无 sudo 无法 reset）；GPU7 被 posttrain 占用 |
+| 更新 | **2026-12-09 (wake#3500)**：McNemar 修正 3 处·论文回填 6_domain_rl.tex·报告 v41。 |
 > 🚀 wake#3462 2026-12-08 22:31 · **心跳·报告已交付确认**：`reports/report_vision_progress_20261208_zh.html` v34 完整（678行/13节/含Oracle分析）。用户令「把进展、卡点和计划写成中文 HTML 报告」已交付。全实验闭合·GPU6已释放。**WAITING: 0**。

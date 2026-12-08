@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vision 线进展报告 · 2026-12-09（v40 · P6 合并训练第 6 次启动 faulthandler 无效 · Oracle 分析完成）</title>
+<title>Vision 线进展报告 · 2026-12-09（v41 · McNemar p 值修正 + 论文回填 6_domain_rl.tex + GPU6 CUDA 仍挂起）</title>
 <style>
 :root{
   --bg:#0d1117; --card:#161b22; --border:#30363d; --text:#c9d1d9;
@@ -750,9 +750,45 @@ tr:hover{background:rgba(88,166,255,0.06)}
 </div>
 
 <div class="footer">
-  Vision 线进展报告 · 生成于 2026-12-09 00:53 · v40（P6 合并训练第 6 次启动 PID 360008 · faulthandler 无 traceback · 本地模型副本 · P4-aug+sel 互补性 Oracle 分析完成） ·
+  Vision 线进展报告 · 生成于 2026-12-09 01:15 · v41（McNemar p 值修正 + 论文回填 6_domain_rl.tex + GPU6 CUDA 仍挂起） ·
   数据源：vision/waveform_vqa_bench/ + vision/vqa_tool/p5_runs/ + vision/vqa_tool/waveview_selftest/<br>
   遵守：负结果照写 · cheat_rate=0 · 跨口径不混比 · 证据三件套（口径+落盘+复现）
+</div>
+
+<h2>§14 McNemar p 值修正 + 论文回填（2026-12-09 01:1x）</h2>
+
+<div class="card">
+  <div class="card-title">⚠️ McNemar p 值修正：旧对比文件损坏，从 scored 文件重算</div>
+  <p>在回填论文 <code>6_domain_rl.tex</code> 时发现 <code>p4_vs_p0_comparison.json</code> 和 <code>sft_p1_vs_p0_comparison.json</code> 等< strong>对比文件存在内部不一致</strong>（b/c 值与 pass 数不匹配，文件截断）。从 <code>*_run{1,2,3}_scored.json</code> 原始逐题正误数据<strong>重新计算</strong> majority-vote McNemar（113 共同题，3 run 多数投票），结果如下：</p>
+  <table>
+    <tr><th>臂</th><th>vs P0 b</th><th>vs P0 c</th><th>p 值（修正）</th><th>p 值（旧）</th><th>修正后判定</th></tr>
+    <tr><td>Baseline</td><td>83</td><td>2</td><td>1.89e-22</td><td>9.67e-23</td><td class="green">✅ 一致（P0 >> baseline）</td></tr>
+    <tr><td>P1</td><td>32</td><td>14</td><td><strong>0.011</strong></td><td>0.902</td><td class="red">🔴 修正：NS → <strong>显著负</strong></td></tr>
+    <tr><td>P2</td><td>40</td><td>10</td><td>2.4e-05</td><td>2.4e-05</td><td class="green">✅ 一致（显著负）</td></tr>
+    <tr><td>P3</td><td>26</td><td>12</td><td>0.034</td><td>0.034</td><td class="green">✅ 一致（显著负）</td></tr>
+    <tr><td>P4-aug</td><td>24</td><td>15</td><td>0.200</td><td>0.200</td><td class="green">✅ 一致（NS）</td></tr>
+    <tr><td>P4-sel</td><td>22</td><td>12</td><td><strong>0.121</strong></td><td>0.0</td><td class="red">🔴 修正：显著负 → <strong>NS</strong></td></tr>
+    <tr><td>P5</td><td>39</td><td>12</td><td><strong>2.0e-4</strong></td><td>0.282</td><td class="red">🔴 修正：NS → <strong>显著负</strong></td></tr>
+  </table>
+  <p><strong>修正后结论</strong>：P1/P2/P3/P5 四个臂显著负（p&lt;0.05），P4-aug/P4-sel 两个臂 NS。旧 MEMORY 中 P1「NS」和 P4-sel「显著负」和 P5「NS」三处判定<strong>有误</strong>，已在论文中更正。落盘：<code>vision/waveform_vqa_bench/verified_mcnemar_vs_p0.json</code>。</p>
+</div>
+
+<div class="card">
+  <div class="card-title">📄 论文回填：6_domain_rl.tex 新增 GPU 规模实验节</div>
+  <p>NeurIPS 论文 <code>NeurIPS2027/6_domain_rl.tex</code> 新增段落「Waveform VQA benchmark and GPU-scale adaptation」+ 新表 <code>tab:waveform-vqa-gpu</code>（10 行，覆盖 baseline→P5→Oracle），并更新「Honest status」段覆盖 CPU+GPU 两尺度结论。</p>
+  <p><strong>论文核心叙事</strong>（修正后）：</p>
+  <ul>
+    <li>合成 SFT 是主导效应：+64.2pp（p&lt;10⁻²²），从 7.78% → 71.94%</li>
+    <li>六个后续适配臂无一超越 SFT：四个显著负（P1/P2/P3/P5），两个 NS（P4-aug/P4-sel）</li>
+    <li>Oracle 分析显示 P4-aug 与 P4-sel 互补（87.50% 上界）</li>
+    <li>合并训练 P6 预注册但被 GPU6 CUDA 驱动问题阻塞（TODO(BLOCKED)）</li>
+  </ul>
+</div>
+
+<div class="card">
+  <div class="card-title">🔴 GPU6 CUDA 驱动问题（持续）</div>
+  <p>GPU6（0 MiB 空闲）CUDA 初始化仍挂起——<code>torch.zeros(10, device='cuda:0')</code> 30s 无响应。无 sudo 权限无法 <code>nvidia-smi -r</code>。GPU7 被 posttrain Mistral-24B VLLM 占用（PID 2900763，port 8095），不能 kill。</p>
+  <p><strong>P6 合并 SFT 仍阻塞</strong>。需运维介入重置 GPU6 或协调 GPU 资源。</p>
 </div>
 
 </div>
