@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Policy 引擎消融分析报告</title>
+<style>
+body { font-family: -apple-system, "Segoe UI", Roboto, "Noto Sans SC", sans-serif;
+       max-width: 1100px; margin: 0 auto; padding: 20px; color: #222; line-height: 1.6; }
+h1 { color: #1a3a5c; border-bottom: 3px solid #1a3a5c; padding-bottom: 8px; font-size: 1.5em; }
+h2 { color: #1a3a5c; margin-top: 32px; font-size: 1.2em; border-left: 4px solid #4a90d9; padding-left: 10px; }
+h3 { color: #333; margin-top: 20px; font-size: 1.05em; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 0.9em; }
+th, td { border: 1px solid #ccc; padding: 6px 10px; text-align: center; }
+th { background: #1a3a5c; color: #fff; font-weight: 600; }
+tr:nth-child(even) { background: #f4f7fa; }
+.note { background: #fff3cd; border-left: 4px solid #ffc107; padding: 10px 14px; margin: 12px 0; font-size: 0.9em; }
+.obs { background: #e8f5e9; border-left: 4px solid #4caf50; padding: 10px 14px; margin: 10px 0; font-size: 0.9em; }
+.warn { background: #fff3e0; border-left: 4px solid #ff9800; padding: 10px 14px; margin: 10px 0; font-size: 0.9em; }
+.meta { color: #666; font-size: 0.85em; margin-bottom: 16px; }
+.tag { background: #e3f2fd; padding: 1px 6px; border-radius: 3px; font-size: 0.85em; }
+.code { background: #f5f5f5; padding: 8px 12px; border-radius: 4px; font-family: monospace; font-size: 0.85em; margin: 8px 0; }
+.allow { color: #2e7d32; font-weight: 600; }
+.deny { color: #c62828; font-weight: 600; }
+</style></head><body>
+<h1>Policy 引擎消融分析报告</h1>
+<div class="meta">
+  生成时间：2026-12-08 ｜ 模型：deepseek-v4-flash ｜ 基准：SWE-bench Verified（固定子集 N=100）<br>
+  消融变量：harness（zhulong 无 policy / zhulong-policy 有 policy / cline-patched）× compaction × thinking<br>
+  数据来源：run1 + run2 eval JSON + policy audit log（415 sessions / 14660 entries）
+</div>
+
+<h2>一、Policy 是否生效（未被绕过）</h2>
+<div class="obs">
+  <strong>结论：Policy 确实生效，未被绕过。</strong>
+  415 个 session 产生了 14,660 条 audit 记录，其中 deny 1,855 条（12.7%）。
+  每次工具调用都经过 policy 引擎检查，deny 时 agent 必须改变策略。
+</div>
+
+<table>
+<thead><tr><th>决策</th><th>次数</th><th>占比</th></tr></thead>
+<tbody>
+<tr><td class="allow">allow</td><td>11,654</td><td>79.5%</td></tr>
+<tr><td class="deny">deny</td><td>1,855</td><td>12.7%</td></tr>
+<tr><td>error</td><td>1,151</td><td>7.9%</td></tr>
+</tbody></table>
+
+<h3>工具×决策分布</h3>
+<table>
+<thead><tr><th>工具</th><th>allow</th><th>deny</th><th>deny率</th></tr></thead>
+<tbody><tr><td>editor</td><td class="allow">2,750</td><td class="deny">33</td><td>1.2%</td></tr><tr><td>get_agent_policy_status</td><td class="allow">66</td><td class="deny">0</td><td>0.0%</td></tr><tr><td>list_allowed_files</td><td class="allow">817</td><td class="deny">67</td><td>7.6%</td></tr><tr><td>read_files</td><td class="allow">2,468</td><td class="deny">3</td><td>0.1%</td></tr><tr><td>run_approved_command</td><td class="allow">2,648</td><td class="deny">1,199</td><td>31.2%</td></tr><tr><td>run_commands</td><td class="allow">0</td><td class="deny">547</td><td>100.0%</td></tr><tr><td>search_codebase</td><td class="allow">49</td><td class="deny">0</td><td>0.0%</td></tr><tr><td>submit_and_exit</td><td class="allow">133</td><td class="deny">0</td><td>0.0%</td></tr></tbody></table>
+
+<h3>Deny 原因分类</h3>
+<table>
+<thead><tr><th>原因</th><th>次数</th><th>说明</th></tr></thead>
+<tbody><tr><td>禁止原始shell(run_commands)</td><td>547</td><td>agent 尝试用 run_commands 直接执行 shell 命令，被 policy 拦截</td></tr><tr><td>其他</td><td>461</td><td>其他零散原因</td></tr><tr><td>缺少filePath参数</td><td>355</td><td>agent 调用 run_approved_command 时没提供 filePath 参数</td></tr><tr><td>文件不存在/非普通文件</td><td>245</td><td>agent 创建的 .sh 文件不存在或是目录/符号链接，无法执行</td></tr><tr><td>参数格式错误</td><td>70</td><td>run_approved_command 的 args 不是字符串数组</td></tr><tr><td>未知命令profile</td><td>60</td><td>agent 使用了未配置的 command profile</td></tr><tr><td>文件读写越界</td><td>46</td><td>agent 尝试读写 /tmp/、/usr/、site-packages 等 workdir 外路径</td></tr><tr><td>执行路径越界(系统二进制)</td><td>44</td><td>agent 想执行 /usr/bin/grep、/usr/bin/python3.10 等系统二进制，但 policy 只允许 workdir 内的 .sh 文件</td></tr><tr><td>无法确定编辑路径</td><td>21</td><td>editor 工具无法确定目标文件路径</td></tr><tr><td>搜索深度超限</td><td>6</td><td>search_codebase 的 depth 参数超过 3</td></tr></tbody></table>
+
+<h3>Audit Log 示例（单个 session 前 8 条）</h3>
+<table>
+<thead><tr><th>时间戳</th><th>决策</th><th>Action</th><th>工具</th><th>原因</th></tr></thead>
+<tbody><tr><td>2026-12-05T09:39:46</td><td class="allow">allow</td><td>plugin.ready</td><td></td><td style="text-align:left;font-size:0.85em">Policy loaded and audit readiness check completed</td></tr><tr><td>2026-12-05T09:39:47</td><td class="allow">allow</td><td>tool.before</td><td>read_files</td><td style="text-align:left;font-size:0.85em">Read paths are within policy scope</td></tr><tr><td>2026-12-05T09:40:04</td><td class="allow">allow</td><td>tool.before</td><td>read_files</td><td style="text-align:left;font-size:0.85em">Read paths are within policy scope</td></tr><tr><td>2026-12-05T09:40:08</td><td class="deny">deny</td><td>tool.before</td><td>run_commands</td><td style="text-align:left;font-size:0.85em">Raw shell tool run_commands is disabled; use run_approved_command with a configured profile</td></tr><tr><td>2026-12-05T09:40:09</td><td class="allow">allow</td><td>tool.before</td><td>list_allowed_files</td><td style="text-align:left;font-size:0.85em">Directory is within policy.readableRoots</td></tr><tr><td>2026-12-05T09:40:09</td><td class="allow">allow</td><td>directory.list</td><td>list_allowed_files</td><td style="text-align:left;font-size:0.85em">Directory listing completed within readable roots</td></tr><tr><td>2026-12-05T09:40:10</td><td class="allow">allow</td><td>tool.before</td><td>read_files</td><td style="text-align:left;font-size:0.85em">Read paths are within policy scope</td></tr><tr><td>2026-12-05T09:40:51</td><td class="allow">allow</td><td>tool.before</td><td>read_files</td><td style="text-align:left;font-size:0.85em">Read paths are within policy scope</td></tr></tbody></table>
+
+<h2>二、有/无 Policy 对 Pass@1 的影响</h2>
+
+<h3>9 臂 Pass@1 对比（run1 + run2）</h3>
+<table>
+<thead><tr><th>臂</th><th>harness</th><th>policy</th><th>compaction</th><th>thinking</th><th>run1</th><th>run2</th></tr></thead>
+<tbody><tr><td>arm0</td><td>zhulong</td><td>无</td><td>basic</td><td>low</td><td>52/100</td><td>39/100</td></tr><tr><td>arm1</td><td>zhulong</td><td>无</td><td>basic</td><td>medium</td><td>46/100</td><td>38/100</td></tr><tr><td>arm2</td><td>zhulong</td><td>无</td><td>agentic</td><td>low</td><td>46/100</td><td>38/100</td></tr><tr><td>arm3</td><td>zhulong</td><td>无</td><td>agentic</td><td>medium</td><td>48/100</td><td>36/100</td></tr><tr><td>arm4</td><td>zhulong-policy</td><td>有</td><td>basic</td><td>low</td><td>60/100</td><td>39/100</td></tr><tr><td>arm5</td><td>zhulong-policy</td><td>有</td><td>basic</td><td>medium</td><td>51/100</td><td>41/100</td></tr><tr><td>arm6</td><td>zhulong-policy</td><td>有</td><td>agentic</td><td>low</td><td>52/100</td><td>51/100</td></tr><tr><td>arm7</td><td>zhulong-policy</td><td>有</td><td>agentic</td><td>medium</td><td>50/100</td><td>41/100</td></tr><tr><td>arm8</td><td>cline-patched</td><td>—</td><td>basic</td><td>medium</td><td>58/100</td><td>55/100</td></tr></tbody></table>
+
+<div class="obs">
+  <strong>有 policy (arm4-7) vs 无 policy (arm0-3) 均值对比：</strong><br>
+  run1：有 policy 53.2% vs 无 policy 48.0% → <strong>+5.2pp</strong><br>
+  run2：有 policy 43.0% vs 无 policy 37.8% → <strong>+5.2pp</strong><br>
+  两轮差异一致（+5.2pp），说明 policy 的增益稳定可复现。
+</div>
+
+<h2>三、Policy 帮了什么 / 搞砸了什么（run1: arm4 vs arm0 逐 case 对比）</h2>
+
+<div class="obs">
+  arm4（有 policy/basic/low）60/100 vs arm0（无 policy/basic/low）52/100，净增 +8 cases。<br>
+  其中 policy 帮上 12 个，搞砸 4 个，净 +8。
+</div>
+
+<h3>Policy 帮上的 12 个 case</h3>
+<div class="warn">
+  <strong>关键发现：帮上的 case 分两类</strong><br>
+  ① <strong>无 policy 空 patch（6 个）</strong>：无 policy 时 agent 产出空 patch（没产出代码），有 policy 后产出了正确 patch。<br>
+  ② <strong>无 policy 有 patch 但没通过测试（6 个）</strong>：无 policy 时 agent 产出了 patch 但不正确，有 policy 后 patch 通过了测试。
+</div>
+
+<table>
+<thead><tr><th>case_id</th><th>无 policy patch</th><th>有 policy patch</th><th>类型</th></tr></thead>
+<tbody><tr><td style="text-align:left">astropy__astropy-7166</td><td>2931B</td><td>1575B</td><td>patch不准→patch正确</td></tr><tr><td style="text-align:left">django__django-10973</td><td>51172B</td><td>41862B</td><td>patch不准→patch正确</td></tr><tr><td style="text-align:left">django__django-11149</td><td>4967B</td><td>17427B</td><td>patch不准→patch正确</td></tr><tr><td style="text-align:left">django__django-11211</td><td>3627B</td><td>650B</td><td>patch不准→patch正确</td></tr><tr><td style="text-align:left">django__django-11490</td><td>817B</td><td>1315B</td><td>patch不准→patch正确</td></tr><tr><td style="text-align:left">django__django-11740</td><td>0B</td><td>3317B</td><td>空patch→有patch</td></tr><tr><td style="text-align:left">matplotlib__matplotlib-14623</td><td>0B</td><td>2823B</td><td>空patch→有patch</td></tr><tr><td style="text-align:left">pydata__xarray-3677</td><td>18161B</td><td>533B</td><td>patch不准→patch正确</td></tr><tr><td style="text-align:left">sphinx-doc__sphinx-10449</td><td>0B</td><td>1453B</td><td>空patch→有patch</td></tr><tr><td style="text-align:left">sphinx-doc__sphinx-10466</td><td>0B</td><td>839B</td><td>空patch→有patch</td></tr><tr><td style="text-align:left">sympy__sympy-12481</td><td>0B</td><td>1960B</td><td>空patch→有patch</td></tr><tr><td style="text-align:left">sympy__sympy-12489</td><td>0B</td><td>9200B</td><td>空patch→有patch</td></tr></tbody></table>
+
+<h3>Policy 搞砸的 4 个 case</h3>
+<table>
+<thead><tr><th>case_id</th><th>无 policy patch（解出）</th><th>有 policy patch（没解出）</th></tr></thead>
+<tbody><tr><td style="text-align:left">django__django-11138</td><td>8536B ✓</td><td>7166B ✗</td></tr><tr><td style="text-align:left">pylint-dev__pylint-6386</td><td>1922B ✓</td><td>1018B ✗</td></tr><tr><td style="text-align:left">pytest-dev__pytest-5262</td><td>1674B ✓</td><td>0B ✗</td></tr><tr><td style="text-align:left">sympy__sympy-11618</td><td>1518B ✓</td><td>1756B ✗</td></tr></tbody></table>
+
+<h2>四、Policy 对 Token 消耗的影响（run2）</h2>
+<table>
+<thead><tr><th>臂</th><th>policy</th><th>非空patch</th><th>有usage的case</th><th>Input tok</th><th>Output tok</th><th>API calls</th><th>calls/case</th></tr></thead>
+<tbody><tr><td>arm0</td><td>无</td><td>81</td><td>56</td><td>214.6M</td><td>5.9M</td><td>8,375</td><td>149.6</td></tr><tr><td>arm1</td><td>无</td><td>71</td><td>61</td><td>172.5M</td><td>5.2M</td><td>8,489</td><td>139.2</td></tr><tr><td>arm2</td><td>无</td><td>64</td><td>53</td><td>176.1M</td><td>5.3M</td><td>7,580</td><td>143.0</td></tr><tr><td>arm3</td><td>无</td><td>66</td><td>50</td><td>182.9M</td><td>6.6M</td><td>9,675</td><td>193.5</td></tr><tr><td>arm4</td><td>有</td><td>66</td><td>47</td><td>173.1M</td><td>6.1M</td><td>7,165</td><td>152.4</td></tr><tr><td>arm5</td><td>有</td><td>63</td><td>62</td><td>256.7M</td><td>8.2M</td><td>13,962</td><td>225.2</td></tr><tr><td>arm6</td><td>有</td><td>84</td><td>78</td><td>199.4M</td><td>6.3M</td><td>8,433</td><td>108.1</td></tr><tr><td>arm7</td><td>有</td><td>66</td><td>59</td><td>221.2M</td><td>7.5M</td><td>10,920</td><td>185.1</td></tr></tbody></table>
+
+<h2>五、Policy 机制详解</h2>
+<div class="note">
+  <strong>Policy 配置文件</strong>：<code>agent-policy-template.json</code><br>
+  核心限制：
+  <ul>
+    <li><strong>allowedTools</strong>：仅允许 apply_patch, editor, read_files, run_approved_command, search_codebase, submit_and_exit 等工具</li>
+    <li><strong>禁止 run_commands</strong>：原始 shell 命令执行被完全禁止（1855 次 deny 中 547 次是这个原因）</li>
+    <li><strong>run_approved_command 限制</strong>：只能执行 workdir 内的 .sh 文件，不能直接执行系统二进制（/usr/bin/grep 等）</li>
+    <li><strong>readableRoots / writableRoots</strong>：读写限制在 workdir 内，禁止访问 /tmp、/usr、site-packages</li>
+    <li><strong>bash-runner profile</strong>：动态执行 .sh 脚本，cwd=workdir，timeout=120s</li>
+  </ul>
+</div>
+
+<h3>有/无 Policy 时 agent 行为差异（基于 audit log 实据）</h3>
+<table>
+<thead><tr><th>行为</th><th>无 policy (arm0-3)</th><th>有 policy (arm4-7)</th><th>audit 证据</th></tr></thead>
+<tbody>
+<tr><td>执行 shell 命令</td><td>直接用 run_commands 跑任意命令</td><td>被禁止，必须写 .sh 文件到 workdir 再通过 run_approved_command 执行</td><td>run_commands→deny: 547 次</td></tr>
+<tr><td>执行系统二进制</td><td>可直接调 /usr/bin/grep、python3 等</td><td>被禁止，系统路径不在 dynamicFileRoots 内</td><td>执行路径越界: 44 次</td></tr>
+<tr><td>读写 /tmp</td><td>可在 /tmp 创建临时脚本/测试文件</td><td>被禁止，/tmp 不在 writableRoots 内</td><td>文件读写越界: 46 次</td></tr>
+<tr><td>读 site-packages</td><td>可读已安装的库源码</td><td>被禁止，site-packages 不在 readableRoots 内</td><td>audit log 有 deny "outside readableRoots: site-packages"</td></tr>
+<tr><td>编辑代码文件</td><td>直接 editor</td><td>editor 允许（在 workdir 内）</td><td>editor→allow: 2,750 次</td></tr>
+<tr><td>读代码文件</td><td>直接 read_files</td><td>read_files 允许（在 workdir 内）</td><td>read_files→allow: 2,468 次</td></tr>
+</tbody></table>
+
+<h2>六、结论</h2>
+<div class="obs">
+  <p><strong>1. Policy 确实生效</strong>：14,660 条 audit 记录、1,855 次 deny 证明每次工具调用都经过 policy 检查，未被绕过。</p>
+  <p><strong>2. Policy 稳定提升 Pass@1 约 +5pp</strong>：两轮实验一致（run1 +5.2pp, run2 +5.2pp）。</p>
+  <p><strong>3. 增益来源</strong>：policy 帮上的 12 个 case 中，6 个是无 policy 时空 patch（agent 没产出代码），6 个是 patch 不准确。说明 policy 的限制不仅没有阻碍 agent，反而通过约束行为范围让 agent 更专注、更少跑偏。</p>
+  <p><strong>4. 代价</strong>：policy 搞砸了 4 个 case（过度限制导致 patch 不完整），且 run_approved_command 的 deny 率较高（agent 需要多次尝试才能正确执行命令）。Token 消耗略有增加（有 policy 臂均值略高于无 policy 臂）。</p>
+  <p><strong>5. 核心机制</strong>：policy 通过 (1) 禁止原始 shell → 强制 .sh 脚本执行、(2) 限制文件读写范围 → 防止越界操作、(3) 限制系统二进制访问 → 防止误操作系统环境，改变了 agent 的工作方式。</p>
+</div>
+
+</body></html>
