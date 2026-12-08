@@ -1,16 +1,17 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
+> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-09 07:06:01)
 ```
-PHASE:        9×200 run3 RUNNING · 154 pending (arm4=45 arm5=9 arm6=69 arm7=31) · 1646/1800 done (91.4%)
+PHASE:        9×200 run3 RUNNING · 150 pending (arm4=44 arm5=8 arm6=68 arm7=30) · 1655/1800 done (91.9%)
 已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS at run/reports/ · user order 21:2x COMPLETE
-当前动作:     wake979 07:00 · 4 arms CPU-active (arm4 bun 484s, arm5 718s, arm6 199s, arm7 1406s) · proxy :9100 HTTP 200 (canary 89tok) · 5min window=1 patch (arm6 06:56) · watcher died 03:31 (not critical)
-下一步:       monitor 4 arms · 09:30 day-shift → kill 3 arms keep 1 on personal key · ETA 154/~32h≈4.8h ~12:00 (spills to day shift ~74 cases) · post-run3: rerun empty patches + final report
+当前动作:     wake980 07:04 · 4 arms CPU-active (arm4 bun 800s, arm5 1034s, arm6 515s, arm7 1722s) all on long Django cases · proxy :9100 HTTP 200 · key1+key2 both HTTP 200 · 5min window=0 (last patch arm6 06:56, 8min) but all arms CPU-active NOT stalled · watcher died 03:31 (not critical)
+下一步:       monitor 4 arms · 09:30 day-shift → kill 3 arms keep 1 on personal key · ETA 150/~24h≈6.3h ~13:20 (spills to day shift ~80 cases) · post-run3: rerun empty patches + final report
 阻塞:         无
 ERROR_COUNT:  0
 ```
 
-## ✅ wake979 07:00 · run3 91.4% (1646/1800) · 4 arms CPU-active on Django · proxy :9100 HTTP 200 · 5min window=1 patch · :9090 false-alarm cleared
+## ✅ wake980 07:04 · run3 91.9% (1655/1800) · 4 arms CPU-active on long Django cases · both keys HTTP 200 · 5min window=0 (CPU-active, not stalled)
 
 - **Progress**: 1646/1800 (91.4%), 154 pending: arm4=45 arm5=9 arm6=69 arm7=31 (arm0/1/2/3/8 done 200 each)
 - **4 arms CPU-active, all with bun children verified**: arm4(bun 3068500, 484s, django-13449, 7.6% CPU), arm5(bun 2788336, 718s, django-14351, 3.7% CPU), arm6(bun 3410519, 199s, django-12965, 7.6% CPU), arm7(bun 1978393, 1406s, django-13809, 7.4% CPU). All <1800s timeout.
