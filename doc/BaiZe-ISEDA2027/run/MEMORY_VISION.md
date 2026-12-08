@@ -1,9 +1,9 @@
 WAITING: 0
 
-> 🚀 wake#3563 2026-12-09 10:2x · **心跳·GPU6 CUDA 死锁仍持续·报告 v43 在位·无新进展可做**：
-> 复验：`timeout 15 python3 -c "import torch;torch.zeros(1,device='cuda:6')"` exit=124。nvidia-smi: GPU6=0MiB（空闲但驱动死锁），GPU5=4MiB（posttrain），GPU7=41685MiB 100%（posttrain Mistral）。P6 训练数据 3000 条就绪，`stage3_p6_merged.py` 预注册完毕，仅阻塞于 GPU6。报告 v43（61743B）持续在位。论文 `6_domain_rl.tex` clean compile + P6 标 TODO(BLOCKED)。用户令「写中文 HTML 进展报告」已交付。全实验闭合·P6 阻塞于系统级 CUDA 驱动死锁（需 sudo nvidia-smi -r 或重启）。**WAITING: 0**。
+> 🚀 wake#3564 2026-12-09 04:4x · **心跳·CUDA 诊断深化·报告 v44·无新进展可做**：
+> 诊断深化：`torch.cuda.is_available()` 本身挂起（90s 超时），`import torch` 正常（~60s lazy），CPU tensor 正常 ⇒ CUDA 驱动初始化查询即死锁。SSH 隧道 36.15 仍断。GPU6=0MiB/GPU5=4MiB 均空闲但新 CUDA init 挂起。报告更新至 v44（§诊断深化 + 下一步表 P4 clean compile 标完成）。P6 训练数据 3000 条就绪，仅阻塞于系统级 CUDA 驱动死锁（需 sudo nvidia-smi -r 或重启）。全实验闭合·论文 clean compile。**WAITING: 0**。
 
-> 📦 wake#3562（2026-12-09 08:2x·心跳·GPU6 CUDA 死锁）已降级至 `daily-memories-vision/2026-12-09.md`。
+> 📦 wake#3563（2026-12-09 10:2x·心跳·GPU6 CUDA 死锁·报告 v43）已降级至 `daily-memories-vision/2026-12-09.md`。
 
 > 🚀 wake#3560 2026-12-09 04:2x · **心跳·NeurIPS 论文 clean compile 验证通过·GPU6 CUDA 仍死锁**：
 > NeurIPS2027 论文编译验证：`rm aux/bbl → pdflatex×2 + bibtex + pdflatex` → round 3 `grep -ci undefined = 0`、`grep -c '^!' = 0` ✅。报告 v43 持续在位。GPU6 CUDA 初始化仍挂起（exit=124）。GPU5=4MiB（posttrain 线·不碰）。全实验闭合·P6 阻塞于 GPU6。**WAITING: 0**。
@@ -75,7 +75,7 @@ WAITING: 0
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | 全实验闭合·论文回填完成·报告 v43 · wake#3563 |
+| PHASE | 全实验闭合·论文回填完成·报告 v44 · wake#3564 |
 | WAITING | 0 |
 | 已完成 | 三阶段(1+2+3-P0/P1/P2/P3)✅ · 方法论报告✅ · P0 SFT 71.94%±11.32% p=9.67e-23✅ · P1 −8.6pp **p=0.011 显著负**(修正)✅ · P2 r=64 −8.6pp p=2.4e-05 显著负✅ · P3 tool −6.1pp p=0.034 显著负✅ · P4-aug 70.0%±0% p=0.200 NS✅ · P5 55.0%±0% **p=2.0e-4 显著负**(修正)✅ · P4-sel 69.17%±0% **p=0.121 NS**(修正)✅ · **P4-aug+sel Oracle=87.50% 互补✅** · **McNemar 修正(3处)**✅ · **论文 6_domain_rl.tex 回填(GPU 规模节+表)**✅ · WaveView p=0.008✅ · 报告v43✅ |
 | 当前动作 | 心跳·GPU6 CUDA 死锁阻塞 P6·无新进展可做 |
