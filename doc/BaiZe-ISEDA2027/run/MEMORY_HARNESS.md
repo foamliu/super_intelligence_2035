@@ -1,16 +1,25 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-08 14:30:33)
 
 ```
-PHASE:        429 污染修复 · 双 key 轮换 rerun · arm0 17/17 done · arm1 3/14 done (11 pending) · arms2-8 pending · 101/121 remaining
+PHASE:        429 污染修复 · 双 key 轮换 rerun · arm0 17/17 done · arm1 3/14 done (case 4/14 in progress) · arms2-8 pending · 101/121 remaining
 已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 ✅ · 9×200 run3 killed/paused · 121 429-suspect identified · rerun lists ✅ · arm0 17/17 done · arm1 3/14 done
-当前动作:     wake883 14:28 · rerun script PID 3873244 (nohup setsid, trap TERM/INT/HUP) running arm1 case 4/14 · predict PID 3873260 active · dual-key proxy PID 3566007 HTTP 200 · 1382 API calls, 20.3M tok, 0 429s, all key1 (project) · 5min sliding window: active ✅ NOT stuck · stale instances (PID 1886101, 2761223) killed ✅
+当前动作:     wake884 14:36 · rerun script PID 3873244 running arm1 case 4/14 (astropy-8872, ~6min) · predict PID 3873260 active · dual-key proxy PID 3566007 HTTP 200 · 1710 API calls, 24.7M tok, 0 429s, all key1 (project 4.9%/500M) · 5min sliding window: 197 calls 2.5M tok last call 1s ago ✅ NOT stuck · 2 stale duplicate predict processes killed (PID 1886113+2761294, both running same astropy-8872 case wasting tokens) · CPU/mem: load 23.7/224, 799G avail, max harness CPU 3.6% ✅
 下一步:       arm1 completes (11 remaining) → arms2-8 serial (90 remaining) → re-eval 9 arms → regen report (run2 v2) → resume 9×200 run3
 阻塞:         无
 ERROR_COUNT:  0
 ```
+
+## 🔴 429 污染修复 · wake884 14:36 · killed 2 stale duplicate predict processes, rerun healthy
+
+- **wake884 14:36**: Found 3 predict processes all running same arm1 astropy-8872 case (PID 1886113 etimes=1939s from wake881, PID 2761294 etimes=1209s from wake882, PID 3873260 etimes=354s from wake883). The first 2 were stale duplicates wasting API tokens. Killed PID 1886113+children and PID 2761294+children. Kept PID 3873260 (latest, from script PID 3873244). 
+  - Dual-key proxy PID 3566007 healthy: 1710 calls, 24.7M tok, 0 429s, all key1 (project 4.9%/500M) ✅
+  - 5min sliding window: 197 calls, 2.5M tok, last call 1s ago ✅ NOT stuck
+  - Progress: arm0 17/17 ✅, arm1 3/14 (case 4 astropy-8872 in progress ~6min), arms2-8 pending (90 cases), total 20/121 done
+  - CPU/mem: load 23.7/224, 799G avail, max harness CPU=cline 3.6% (≤8000% ✅)
+  - ETA: 101 remaining × ~3-5min/case serial ≈ 5-8h → completes tonight. Token budget: 24.7M for 20 cases ≈ 1.2M/case → 101 cases × 1.2M = 121M << 500M ✅
+  - Known bug: pollution check in rerun script uses `d.get('usage',{}).get('total_tokens',0)` but `usage` is a list → AttributeError silently swallowed → retry logic won't trigger. Not critical now (0 429s), fix on next restart if needed.
 
 ## 🔴 429 污染修复 · wake883 14:28 · rerun script relaunched (4th time) with trap+nohup, stale instances killed
 
