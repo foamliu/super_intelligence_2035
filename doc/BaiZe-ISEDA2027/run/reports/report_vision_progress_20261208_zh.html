@@ -584,7 +584,7 @@ tr:hover{background:rgba(88,166,255,0.06)}
   </div>
   <table>
     <tr><th>阻塞项</th><th>状态</th><th>影响</th><th>预计解除</th></tr>
-    <tr><td>P6 SFT 前 4 次启动失败</td><td><span class="badge badge-yellow">第 5 次启动中</span></td><td>PID 178031/209773/281832/302307 均异常退出（日志为空，NFS I/O 瓶颈导致 import+模型加载超 5 min 后进程消失）；PID 313977 于 12-09 00:14 用 setsid + 本地模型副本（<code>/tmp/qwen35_2b_local/</code>）启动，当前 D-state 加载中（RSS ~689MB at 00:18）</td><td>Python 环境（miniforge3）仍在 NFS，import 阶段仍慢；模型文件已用本地副本</td></tr>
+    <tr><td>P6 SFT 5 次启动均 SIGSEGV 崩溃</td><td><span class="badge badge-red">根因已定位</span></td><td>systemd journal 确认 <code>status=11/SEGV</code>（段错误）。PID 178031/209773/281832/302307/313977 全部在 Python import + 模型加载阶段崩溃。可能原因：NFS I/O hang / CUDA driver 冲突 / 模型加载 bug。dmesg 显示 ens11f0 网卡 unrecoverable（但 NFS 走 bond0）</td><td>下次用 <code>faulthandler.enable()</code> + <code>CUDA_LAUNCH_BLOCKING=1</code> 获取 traceback</td></tr>
     <tr><td>NFS jam（间歇性）</td><td><span class="badge badge-yellow">间歇活跃</span></td><td>模型加载从 NFS 读取 4.5GB 极慢（D disk sleep 持续 5+ min）；前两次进程可能在加载中被 OOM/timeout 杀死</td><td>不确定（共享 NFS 负载波动）</td></tr>
     <tr><td>BaiZe-MLLM 训完</td><td><span class="badge badge-gray">等待</span></td><td>正式基座未就绪，当前用 Qwen3.5-2B 替身</td><td>未知（不在 vision 线控制内）</td></tr>
   </table>
@@ -609,7 +609,7 @@ tr:hover{background:rgba(88,166,255,0.06)}
     7. <strong>P4-selective 最终结论</strong>：69.17% ± 0%，Δ=−2.77pp vs P0，p=0.0 <strong>显著负</strong>——但 rise_edge_count 0%→77.78%、fall_edge_count 0%→100%、L1 84.62% 均为重大局部突破。<br>
     8. <strong>P4-aug 与 P4-selective 互补</strong>：P4-aug 强在 L3（80.0%）/ duty_cycle（62.5%）/ high_time_fraction（37.5%）；P4-selective 强在 L1（84.62%）/ rise_edge（77.78%）/ fall_edge（100%）——探索合并两者优势是下阶段重点。<br>
     9. 所有主结果 <span class="cheat-badge">cheat_rate = 0</span>，反作弊合规。<br>
-    10. <strong>下阶段方向</strong>：① <strong>P6 合并训练第 5 次启动中</strong>（aug+sel 数据融合，验证单一模型能否逼近 Oracle 87.50%，前 4 次因 NFS I/O 瓶颈失败，第 5 次改用本地模型副本）；② GRPO 改进（harder prompts / reward reshaping）；③ 方案 A/F 升级（HSPICE/FineSim 真实 SPICE 仿真波形）；④ 论文回填。
+    10. <strong>下阶段方向</strong>：① <strong>P6 合并训练 5 次启动均 SIGSEGV</strong>（aug+sel 数据融合，验证单一模型能否逼近 Oracle 87.50%；根因=段错误，下次用 faulthandler 获取 traceback）；② GRPO 改进（harder prompts / reward reshaping）；③ 方案 A/F 升级（HSPICE/FineSim 真实 SPICE 仿真波形）；④ 论文回填。
   </div>
 </div>
 
@@ -715,14 +715,17 @@ tr:hover{background:rgba(88,166,255,0.06)}
 
   <h3>当前状态</h3>
   <div class="warn">
-    <strong>⚠️ P6 SFT 训练第 5 次启动中</strong>（PID 313977，GPU6，2026-12-09 00:14 启动，setsid + 本地模型副本）<br>
+    <strong>⚠️ P6 SFT 训练 5 次启动均 SIGSEGV 崩溃</strong>（systemd journal 确认 <code>status=11/SEGV</code>）<br>
     <strong>启动历史</strong>：<br>
-    &nbsp;&nbsp;• 第 1 次（PID 178031，22:15）→ 异常退出，日志为空，无 adapter 产出<br>
-    &nbsp;&nbsp;• 第 2 次（PID 209773，22:55）→ 异常退出，日志为空，无 adapter 产出<br>
-    &nbsp;&nbsp;• 第 3 次（PID 281832，23:48）→ 异常退出，日志为空，无 adapter 产出<br>
-    &nbsp;&nbsp;• 第 4 次（PID 302307，00:06）→ 异常退出，日志为空，无 adapter 产出<br>
-    &nbsp;&nbsp;• 第 5 次（PID 313977，00:14）→ <strong>当前活跃</strong>，使用本地模型副本 <code>/tmp/qwen35_2b_local/</code> 绕过 NFS 模型加载瓶颈；状态=Dsl（NFS I/O wait，Python 环境 miniforge3 仍在 NFS），RSS 持续增长（~689MB at 00:18），日志暂空（torch/transformers 导入中）<br>
-    <strong>根因分析</strong>：前 4 次均因 NFS I/O 瓶颈导致 Python import + 模型加载阶段超时死亡（进程静默消失，日志为空）。第 5 次改用本地模型副本（<code>/tmp/qwen35_2b_local/</code>，4.5GB on local disk），但 Python 环境本身仍在 NFS（<code>/nas_data/app.e0031982/miniforge3/envs/py310/</code>），import 阶段仍慢。<br>
+    &nbsp;&nbsp;• 第 1 次（PID 178031，22:15）→ SIGSEGV，日志为空<br>
+    &nbsp;&nbsp;• 第 2 次（PID 209773，22:55）→ SIGSEGV，日志为空<br>
+    &nbsp;&nbsp;• 第 3 次（PID 281832，23:48）→ SIGSEGV，日志为空<br>
+    &nbsp;&nbsp;• 第 4 次（PID 302307，00:06）→ SIGSEGV，日志为空<br>
+    &nbsp;&nbsp;• 第 5 次（PID 313977，00:14）→ SIGSEGV，日志为空（使用本地模型副本仍崩溃）<br>
+    <strong>根因分析</strong>：systemd journal 显示 <code>p6-sft.service: Main process exited, code=killed, status=11/SEGV</code>。所有 5 次均在 Python import + 模型加载阶段崩溃（存活 5-6 min 后段错误）。<br>
+    可能原因：① NFS I/O hang 导致库文件读取异常；② CUDA driver 冲突（GPU0-3 sglang 97% 占用）；③ transformers/Qwen3.5 模型加载 bug。<br>
+    dmesg 显示 <code>ens11f0</code> 网卡 <code>tx_timeout recovery unsuccessful, device is in unrecoverable state</code>（level 29951），但 NFS 走 bond0 不受影响。<br>
+    <strong>下一步诊断</strong>：用 <code>faulthandler.enable()</code> + <code>CUDA_LAUNCH_BLOCKING=1</code> 获取 traceback；或先用 CPU 加载模型再 <code>.to(cuda:0)</code>。<br>
     当前状态：模型加载中（NFS I/O 瓶颈，4.5GB 模型文件从 NFS 读取，状态=D disk sleep，RSS 持续增长）<br>
     基座 adapter：P4-aug adapter（继续训练）<br>
     训练数据：<code>p6_merged_train_data/sft_merged.jsonl</code>（2.4 MB，3,000 条）<br>
