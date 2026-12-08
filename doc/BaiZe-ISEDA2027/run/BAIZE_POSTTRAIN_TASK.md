@@ -1,6 +1,11 @@
 # BAIZE_POSTTRAIN_TASK.md
 
 
+> ## 🔴🔴🔴 用户令 · 2026-12-08 15:1x（**写中文 HTML 进展报告**）
+>
+> **用户原话**：「把进展、卡点和计划写成中文 HTML 报告」
+
+
 > ## 🔴🔴🔴 用户令 · 2026-12-07 14:3x（**GPU 4 释放给 SGLang + Qwen4-35B-A3B — 立即 serve + eval**）
 >
 > **用户原话**：「安排 posttrain 把 GPU-4 释放给 SGLang+Qwen4-35B-A3B」
