@@ -2,9 +2,9 @@
 
 WAITING: 1
 
-> ## ✅ D1+D2 数据准备全部完成 · 健康复验通过（R2359, Dec8 12:02）
+> ## ✅ D1+D2 数据准备全部完成 · 健康复验通过（R2360, Dec8 12:12）
 >
-> **本轮复验**（R2359, Dec8 12:02）：S2 训练在跑（8×GPU 89-100% util ~75GB/卡）。D1 8/8 .done 确认 + gen_blend --verify PASS（212 shard, weight_sum=1.000000, source_tokens=4.31T）。D2 6/6 .done 确认（prolong 30.83B tok/115G bin + .done Dec7 17:45；wholebooks 18.44B tok/69G bin + .done Dec7 09:37）+ gen_blend --verify PASS（33 shard, weight_sum=1.000000, source_tokens=2.32T）。无分词/regen/merge 进程。/nas_user 81%(23T free) /nas_train 89%(25T free)。两条 2026-12-07 用户令均已交付完毕。
+> **本轮复验**（R2360, Dec8 12:12）：S2 训练在跑（torchrun PID 2003902，8×GPU 87-100% util ~75GB/卡）。D1 14 .done 确认。D2 6/6 .done 确认（prolong 115G bin + .done；wholebooks 69G bin + .done）。blend_d1_template.tsv + blend_d2_template.tsv + blend_decay.tsv 均在盘。无分词/regen/merge 进程。/nas_user 81%(23T free) /nas_train 89%(25T free)。两条 2026-12-07 用户令均已交付完毕。
 > **下一步**：无（D1+D2 数据准备全部完成）。等 S2 训练完成(ETA~2027-01-02)后启动 Decay。CLAMP shim v2(0% 重叠) 待用户批准部署。
 
 > ## ✅ D2 全部完成（2026-12-07）· 6/6 D2 源 DONE · prolong 8/8 chunks merged 30.83B tok · gen_blend --verify PASS · D1 8/8 DONE + gen_blend PASS
@@ -47,7 +47,7 @@ WAITING: 1
 ```
 PHASE:        ✅ D1+D2 数据准备全部完成 · 6/6 D2 源 DONE · 8/8 D1 源 DONE · D1+D2 gen_blend --verify PASS · DECAY_D1D2_PLAN.md 已回填 · 等 S2 完成(ETA~2027-01-02)后启动 Decay
 已完成:       D2 6/6 源分词 · prolong 8/8 chunks merged(30.83B tok) · c5/c6 .idx 从 .bin 重建 · D2 blend TSV(11源/prop=1.000) · D2 gen_blend --verify PASS(33 shard) · D1 8/8 DONE · D1 gen_blend --verify PASS(22源/212 shard) · DECAY_D1D2_PLAN.md D2 token 数已回填(63.57B) · OpenCodeReasoning .done 修复(0B→正确token数)
-当前动作:     R2359 Dec8 12:02：唤醒复验 — S2 训练在跑(8 GPU 89-100% util ~75GB/卡)。D1 gen_blend --verify PASS(212 shard/weight=1.0/4.31T)。D2 gen_blend --verify PASS(33 shard/weight=1.0/2.32T)。D1 8/8 + D2 6/6 .done 全部确认在盘。/nas_user 81%(23T free) /nas_train 89%(25T free)。
+当前动作:     R2360 Dec8 12:12：唤醒复验 — S2 训练在跑(torchrun PID 2003902, 8 GPU 87-100% util ~75GB/卡)。D1 14 .done + D2 6/6 .done 全部确认在盘。blend TSV×3 在盘。无分词进程。/nas_user 81%(23T free) /nas_train 89%(25T free)。
 下一步:       无（D1+D2 数据准备全部完成）。等 S2 训练完成(ETA~2027-01-02)后启动 Decay 训练。CLAMP shim v2(0% 重叠) 待用户批准部署；S1/S2 重叠已定稿 4.1850%。
 阻塞:         真外部阻塞：等 S2 训练完成(ETA~2027-01-02)
 ERROR_COUNT:  0
