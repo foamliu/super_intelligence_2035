@@ -39,14 +39,16 @@ code{background:#334155;padding:1px 5px;border-radius:3px;font-size:.85em}
 <body>
 
 <h1>Posttrain 线进展报告</h1>
-<p class="subtitle">2026-12-08 21:15 · BaiZe-ISEDA2027 · ISEDA §5 后训练 · 机器 10.252.32.17</p>
+<p class="subtitle">2026-12-08 21:29 · BaiZe-ISEDA2027 · ISEDA §5 后训练 · 机器 10.252.32.17</p>
 
 <h2>一句话状态</h2>
 <div class="callout callout-green">
 大模型 survey 收尾：Qwen4-35B-A3B = <strong>44.30%</strong>（70/158）。
 <strong>GLM-5.2 云端 API batch #1 = 77.22%</strong>（122/158）/ batch #2 = <strong>55.06%</strong>（87/158）—— 两批差异显著，说明 GLM-5.2 云端 API 方差较大。
 两批 mean = 66.14%（1-run × 2，非 5-run 权威值）。所有模型中 GLM-5.2 最高。
-<strong>重要发现</strong>：这两批原标记为"Qwen3.8-27B / Mistral-24B rerun"，但 providers.json 实测均为 GLM-5.2 云端 API（CLINE_DATA_DIR 隔离未生效），实际为 GLM-5.2 survey 数据。Qwen3.8/Mistral 正式 rerun 仍需重做。主线 SFT/RL 阻塞于 pretrain ckpt（ETA ≈ 2027-01-02）。
+<strong>CLINE_DATA_DIR BUG 已修复</strong>：根因 = 脚本读 <code>CLI_DATA_DIR</code>（无 CLINE_ 前缀），而启动脚本导出 <code>CLINE_DATA_DIR</code>，两者不匹配导致 worker 始终复制全局 providers.json（GLM-5.2 云端）。
+修复 = 创建独立 <code>CLI_DATA_DIR</code> 目录 + 正确 providers.json，已验证 worker_1 实际指向目标模型。
+<strong>Qwen3.8-27B + Mistral-24B 正式 rerun 已启动</strong>（21:28，MCP 修复后，CLI_DATA_DIR 修复后）。主线 SFT/RL 阻塞于 pretrain ckpt（ETA ≈ 2027-01-02）。
 </div>
 
 <h2>一、已完成结果</h2>
@@ -121,13 +123,15 @@ RL 基座 = MiniCPM5-2B / SFT step105。verl 0.4.0 GRPO 结论性 BLOCKED（list
 <strong>问题</strong>：batch 165209 / 165210 原计划为 Qwen3.8-27B rerun（SGLang :8099）和 Mistral-24B rerun（vLLM :8095），
 但 18:05 实测两个 batch 所有 16 个 worker 的 <code>providers.json</code> 均为 <strong>"model": "glm-5.2"</strong>，baseUrl 指向 <code>http://agi-gateway.cxmt.com/cloud/v1</code> 云端 API。
 <br><br>
-<strong>根因</strong>：<code>run_cline_script.sh</code> 创建 worker 隔离数据目录时，从全局 <code>~/.cline/data/settings/providers.json</code>（model=glm-5.2 云端）复制，
-此前的 <code>CLINE_DATA_DIR</code> 隔离方案未生效——全局 providers.json 被覆盖为云端 GLM-5.2，导致两个 batch 均跑成 GLM-5.2 而非目标模型。
+<strong>根因（已定位）</strong>：<code>run_cli.sh</code> 第 37 行读取环境变量 <code>CLI_DATA_DIR</code>（无 CLINE_ 前缀），
+而 <code>start_survey_evals.sh</code> 导出的是 <code>CLINE_DATA_DIR</code>（有 CLINE_ 前缀）——<strong>变量名不匹配</strong>，
+导致 <code>CLI_DATA_DIR</code> 始终回退到默认 <code>$HOME/.cline/data</code>（全局 providers.json = GLM-5.2 云端），worker 隔离目录复制了错误的 providers.json。
 <br><br>
 <strong>影响</strong>：这两个 batch 的 codegen 结果是 GLM-5.2 云端 API 的 survey 数据，<strong>不是</strong> Qwen3.8-27B / Mistral-24B 的 rerun。
-Qwen3.8-27B 和 Mistral-24B 的正式 rerun（MCP 修复后）<strong>仍需重做</strong>。
 <br><br>
-<strong>处置</strong>：① 这两批 GLM-5.2 跑完后正常评分，作为 GLM-5.2 survey 数据（额外收获）；② 修复 CLINE_DATA_DIR 隔离方案（在 batch 启动前显式写入目标 providers.json 到各 worker 目录）；③ 重启 Qwen3.8-27B / Mistral-24B 正式 rerun。
+<strong>修复（已完成 ✅）</strong>：① 创建独立 <code>CLI_DATA_DIR</code> 目录（<code>/tmp/cline_survey_qwen38/settings/providers.json</code> → :8099/qwen3.8-27b；
+<code>/tmp/cline_survey_mistral_v2/settings/providers.json</code> → :8095/mistral-small-24b）；② 启动时 <code>export CLI_DATA_DIR=...</code>（正确变量名）+ <code>unset CLINE_DATA_DIR</code>（避免 cline 二进制干扰）；
+③ 验证 worker_1 实际 providers.json 指向正确模型 ✅。④ Qwen3.8 rerun（batch 2026_1208_212847）+ Mistral rerun（batch 2026_1208_212855）已于 21:28 启动。
 </div>
 
 <h2>四、当前 eval 实时进度</h2>
@@ -144,8 +148,8 @@ Qwen3.8-27B 和 Mistral-24B 的正式 rerun（MCP 修复后）<strong>仍需重�
 <tr><td>GLM-5.2 云端 #1</td><td>165209</td><td>agi-gateway glm-5.2</td><td>158/158</td><td>158</td><td>0</td><td>0</td><td class="green">77.22%</td><td><span class="tag tag-done">DONE · 122/158 correct</span></td></tr>
 <tr><td>GLM-5.2 云端 #2</td><td>165210</td><td>agi-gateway glm-5.2</td><td>158/158</td><td>157</td><td>0</td><td>1</td><td class="yellow">55.06%</td><td><span class="tag tag-done">DONE · 87/158 correct</span></td></tr>
 <tr><td>GLM-4-9B</td><td>113123</td><td>vLLM :8096 GPU5</td><td>158/158</td><td>0</td><td>0</td><td>0</td><td class="red">0%</td><td><span class="tag tag-infra">DONE · INFRA (parser mismatch)</span></td></tr>
-<tr><td>Qwen3.8-27B rerun</td><td>—</td><td>SGLang :8099 GPU0-3</td><td>0/158</td><td>—</td><td>—</td><td>—</td><td>—</td><td><span class="tag tag-warn">未启动（需修 CLINE_DATA_DIR 后重启）</span></td></tr>
-<tr><td>Mistral-24B rerun</td><td>—</td><td>vLLM :8095 GPU7</td><td>0/158</td><td>—</td><td>—</td><td>—</td><td>—</td><td><span class="tag tag-warn">未启动（需修 CLINE_DATA_DIR 后重启）</span></td></tr>
+<tr><td>Qwen3.8-27B rerun</td><td>212847</td><td>SGLang :8099 GPU0-3</td><td>0/158</td><td>—</td><td>—</td><td>—</td><td>—</td><td><span class="tag tag-run">RUNNING · 21:28 启动 · CLI_DATA_DIR 修复后</span></td></tr>
+<tr><td>Mistral-24B rerun</td><td>212855</td><td>vLLM :8095 GPU7</td><td>0/158</td><td>—</td><td>—</td><td>—</td><td>—</td><td><span class="tag tag-run">RUNNING · 21:28 启动 · CLI_DATA_DIR 修复后</span></td></tr>
 </table>
 
 <div class="callout callout-green">
@@ -176,15 +180,14 @@ summary 落盘 <code>baseline_glm-5.2_cloud_survey_run{1,2}_summary.json</code>�
 在此之前用 MiniCPM5-2B 做方法探索（A0/A1/survey 均为此阶段产物）。
 </div>
 
-<div class="callout callout-red">
-<strong>卡点 2 · CLINE_DATA_DIR 隔离未生效</strong>：全局 <code>~/.cline/data/settings/providers.json</code>（model=glm-5.2 云端）被复制到所有 worker 目录，
-导致 batch 165209/165210 均跑成 GLM-5.2 而非目标模型。<strong>修复方案</strong>：batch 启动前显式写入目标 providers.json 到各 worker 目录（不依赖全局复制），或修改 <code>run_cline_script.sh</code> 支持 <code>--provider-model</code> 参数注入。
+<div class="callout callout-green">
+<strong>✅ 卡点 2 · CLINE_DATA_DIR 隔离已修复</strong>：根因 = <code>run_cli.sh</code> 读 <code>CLI_DATA_DIR</code>，启动脚本导出 <code>CLINE_DATA_DIR</code>，变量名不匹配。
+修复 = 显式 <code>export CLI_DATA_DIR=...</code>（正确变量名）+ 创建独立 settings 目录 + <code>unset CLINE_DATA_DIR</code>。已验证 worker providers.json 指向正确模型。
 </div>
 
 <div class="callout callout-blue">
-<strong>卡点 3 · Qwen3.8 + Mistral 正式 rerun 待做</strong>：MCP search_apis 已修复（rank_bm25 安装 + MCP 重启），
-但 Qwen3.8-27B（SGLang :8099）和 Mistral-24B（vLLM :8095）的正式 rerun 因 CLINE_DATA_DIR BUG 尚未跑成。
-需修隔离后重启。
+<strong>⏳ 卡点 3 · Qwen3.8 + Mistral rerun 进行中</strong>：MCP search_apis 已修复（rank_bm25 安装 + MCP 重启），
+CLINE_DATA_DIR 隔离已修复。Qwen3.8-27B（batch 212847, SGLang :8099）+ Mistral-24B（batch 212855, vLLM :8095）已于 21:28 启动，8 workers each，预计 Qwen3.8 ~45min / Mistral ~2-3h。
 </div>
 
 <div class="callout callout-yellow">
@@ -203,12 +206,12 @@ summary 落盘 <code>baseline_glm-5.2_cloud_survey_run{1,2}_summary.json</code>�
 <div class="tl-item">
 <strong>今日（12-08）剩余</strong>
 <ul>
-<li>GLM-5.2 云端 API 评分完成 = <strong>77.22% / 55.06%</strong>（2-run survey，mean 66.14%）—— survey 最高分但方差大，需 5-run 才能定论</li>
-<li>修复 CLINE_DATA_DIR 隔离方案（显式写 providers.json 到 worker 目录）</li>
-<li>修复 CLINE_DATA_DIR 隔离方案（显式写 providers.json 到 worker 目录）</li>
-<li>重启 Qwen3.8-27B 正式 rerun（SGLang :8099，MCP 修复后）</li>
-<li>重启 Mistral-24B 正式 rerun（vLLM :8095，MCP 修复后）</li>
-<li>GLM-4-9B 尝试 <code>--tool-call-parser glm4</code> 重跑（可选）</li>
+<li>✅ GLM-5.2 云端 API 评分完成 = <strong>77.22% / 55.06%</strong>（2-run survey，mean 66.14%）</li>
+<li>✅ 修复 CLINE_DATA_DIR 隔离方案（根因 = 变量名不匹配 CLI_DATA_DIR vs CLINE_DATA_DIR）</li>
+<li>✅ 重启 Qwen3.8-27B 正式 rerun（batch 212847, SGLang :8099, MCP 修复后, 21:28 启动）</li>
+<li>✅ 重启 Mistral-24B 正式 rerun（batch 212855, vLLM :8095, MCP 修复后, 21:28 启动）</li>
+<li>⏳ Qwen3.8 / Mistral rerun 完成后评分落盘 + 更新报告</li>
+<li>可选：GLM-4-9B 尝试 <code>--tool-call-parser glm4</code> 重跑</li>
 </ul>
 </div>
 <div class="tl-item">
@@ -274,8 +277,8 @@ summary 落盘 <code>baseline_glm-5.2_cloud_survey_run{1,2}_summary.json</code>�
 </table>
 
 <div class="footer">
-Posttrain Line · 2026-12-08 21:15 CST · Machine: 10.252.32.17 · GPU 4-5<br>
-生成方式：opencode agent · 数据来源：MEMORY_POSTTRAIN.md + eval batch 实测 + Qwen4 eval summary JSON + providers.json 逐 worker 实查 + GLM-5.2 两批评分完成（77.22% / 55.06%）
+Posttrain Line · 2026-12-08 21:29 CST · Machine: 10.252.32.17 · GPU 4-5<br>
+生成方式：opencode agent · 数据来源：MEMORY_POSTTRAIN.md + eval batch 实测 + Qwen4 eval summary JSON + providers.json 逐 worker 实查 + GLM-5.2 两批评分完成（77.22% / 55.06%）+ CLINE_DATA_DIR 修复 + Qwen3.8/Mistral rerun 启动
 </div>
 
 </body>
