@@ -9,7 +9,8 @@
 > ⚠️ 首轮（11:3x）`api.semanticscholar.org` 连续返回 `HTTP 429 Too Many Requests`（两次实测）⇒ **S2 未查**，不写估算值；第二轮**未再请求 S2**（仍记为「未查」）。Google Scholar 本机不可达。**不同来源被引数口径不同，禁止跨源比较**。
 >
 > **元数据核验**：标题 / 首次提交日 均取自 arXiv 官方 API（`export.arxiv.org/api/query?id_list=...`，2026-11-11 两轮实测 `HTTP 200` + `application/atom+xml; charset=utf-8`，首轮 4/4、第二轮 4/4 = 累计 8/8）。
-**本轮快照**：累计 **706** 条（**r370 · 2026-12-08 09:0x +3 → 706**（承接 r369 的 #701–#703 = 703；B 轨补「FPGA 布线 / LUT 工艺映射 / DRAM 现场可靠性」三处真空白，三篇均**非 arXiv**、以 OpenAlex+Crossref 双源被引 + DOI 核验）：PathFinder `10.1145/201310.201328`（**929** / Crossref 365，FPGA 1995，U Washington；迭代协商 + history congestion 挤离过度占用、收敛全布通且近布局最优延迟，designflow/zhulong/harness）/ FlowMap `10.1109/43.273754`（**688** / Crossref 445，IEEE TCAD 1994，UCLA；LUT 映射深度最优 = 多项式可解、关键 = 最小高度 K-可行割，designflow/zhulong/harness）/ DRAM Errors in the Wild `10.1145/1555349.1555372`（**579** / Crossref 381，SIGMETRICS 2009，Toronto/Google；2.5 年数百万 DIMM-days 现场错误率、与厂商/工艺/温度相关，data/harness）；核验 OpenAlex 3/3 `200` + Crossref 3/3 `200` + DOI；三篇均**无 arXiv**、PDF 因 ACM/IEEE 付费墙**未取**（摘要据 OpenAlex `abstract_inverted_index` 重建，如实标注）；3 条标题条目级查重 0 命中；本轮归属：designflow +3 · zhulong +3 · harness +3 · data +2 · pretrain +0 · vision +0 · posttrain +0 · SLM +0）
+**本轮快照**：累计 **709** 条（**r371 · 2026-12-08 12:0x +3 → 709**（承接 r370 的 #704–#706 = 706；B 轨补「低功耗 CMOS / 静态时序 STA / ABC 综合-验证」三处经典空白，均非 arXiv、OpenAlex + Crossref 双源被引 + DOI，标题条目级查重 0 命中））
+**本轮快照（前一）**：累计 **706** 条（**r370 · 2026-12-08 09:0x +3 → 706**（承接 r369 的 #701–#703 = 703；B 轨补「FPGA 布线 / LUT 工艺映射 / DRAM 现场可靠性」三处真空白，三篇均**非 arXiv**、以 OpenAlex+Crossref 双源被引 + DOI 核验）：PathFinder `10.1145/201310.201328`（**929** / Crossref 365，FPGA 1995，U Washington；迭代协商 + history congestion 挤离过度占用、收敛全布通且近布局最优延迟，designflow/zhulong/harness）/ FlowMap `10.1109/43.273754`（**688** / Crossref 445，IEEE TCAD 1994，UCLA；LUT 映射深度最优 = 多项式可解、关键 = 最小高度 K-可行割，designflow/zhulong/harness）/ DRAM Errors in the Wild `10.1145/1555349.1555372`（**579** / Crossref 381，SIGMETRICS 2009，Toronto/Google；2.5 年数百万 DIMM-days 现场错误率、与厂商/工艺/温度相关，data/harness）；核验 OpenAlex 3/3 `200` + Crossref 3/3 `200` + DOI；三篇均**无 arXiv**、PDF 因 ACM/IEEE 付费墙**未取**（摘要据 OpenAlex `abstract_inverted_index` 重建，如实标注）；3 条标题条目级查重 0 命中；本轮归属：designflow +3 · zhulong +3 · harness +3 · data +2 · pretrain +0 · vision +0 · posttrain +0 · SLM +0）
 **本轮快照（前一）**：累计 **703** 条（**r369 · 2026-12-08 06:0x +3 → 703**（承接 r368 的 #698–#700 = 700；B 轨补「组合逻辑两级最小化 / 解析式布局 / CDCL SAT」三处 EDA 真空白，三篇均**非 arXiv**、以 OpenAlex+Crossref 双源被引 + DOI 核验）：Espresso / Logic Minimization Algorithms for VLSI Synthesis `10.1007/978-1-4613-2821-6`（**1,976** / Crossref 1,247，Kluwer/Springer 1984，UC Berkeley/Colorado；两级 SOP/PLA 最小化 `EXPAND→IRREDUNDANT→REDUCE`，组合逻辑综合/优化方法学奠基，designflow/zhulong/harness）/ GORDIAN `10.1109/43.67789`（**554** / Crossref 357，IEEE TCAD 1991，Siemens/TUM；解析式布局 = 全局二次规划 + 划分/切片，最小化平方线长且保持全局视角，designflow/zhulong/harness）/ GRASP / CDCL SAT `10.1109/12.769433`（**1,737** / Crossref 954，IEEE Trans. Computers 1999，IST/Univ. Michigan；冲突分析 + 子句学习 + 非时序回溯，现代 SAT 求解器原型，EDA 等价检查/ATPG/形式验证基础，designflow/harness/zhulong）；核验 OpenAlex 3/3 `200` + Crossref 3/3 `200` + DOI；三篇均**无 arXiv**、PDF 因付费墙/专著**未取**（Espresso 无 `abstract_inverted_index`，如实标注）；3 条标题条目级查重 0 命中；覆盖轴 = 组合逻辑最小化（designflow·zhulong·harness）/ 解析式布局（designflow·zhulong·harness）/ CDCL SAT（designflow·harness·zhulong）；本轮归属：designflow +3 · zhulong +3 · harness +3 · data +0 · pretrain +0 · vision +0 · posttrain +0 · SLM +0）
 **本轮快照（前一）**：累计 **700** 条（**r368 · 2026-12-08 03:0x +3 → 700**（承接 r367 的 #695–#697 = 697；B 轨补「存储引擎写路径组织 / 布尔函数规范表示 / 学习型索引」三处真空白，三篇均**非 arXiv**、以 OpenAlex+Crossref 双源被引 + DOI 核验）：The log-structured merge-tree（LSM-tree）`10.1007/s002360050048`（**1,671** / Crossref 1,108，Acta Informatica 1996，UMass Boston；内存组件 C0 + 分层磁盘组件 C1… 的 rolling merge，写/删频繁大文件的低成本索引，data/harness）/ Graph-Based Algorithms for Boolean Function Manipulation（ROBDD/BDD）`10.1109/TC.1986.1676819`（**9,775** / Crossref 6,120，IEEE Trans. Computers 1986，CMU；DAG + 变量序 ⇒ 规范唯一、apply/restrict 操作时间随图规模，逻辑设计验证的表示层奠基，designflow/harness/zhulong）/ The Case for Learned Index Structures `10.1145/3183713.3196909`（**1,497** / Crossref 732，SIGMOD 2018，MIT/Google；「索引即模型」+ 学习 CDF 的 RM-Index + 何时优于传统索引的理论分析，data/harness）；核验 OpenAlex 3/3 `200` + Crossref 3/3 `200` + DOI；三篇均**无 arXiv**、PDF 因付费墙**未取**（LSM 无 `abstract_inverted_index`，如实标注）；3 条标题条目级查重 0 命中；覆盖轴 = 存储写路径组织（data·harness）/ EDA 形式化表示（designflow·harness·zhulong）/ 学习型索引（data·harness，补「存储方向」空白）；本轮归属：data +2 · harness +3 · designflow +1 · zhulong +1 · pretrain +0 · vision +0 · posttrain +0 · SLM +0）
 **本轮快照**：累计 **694** 条（**r366 · 2026-12-07 21:0x +3 → 694**（承接 r365 的 #689–#691 = 691；B 轨补「开源 detailed routing 基线 / GPU 友好 detailed routing / 晶圆图缺陷分类」三处真空白，三篇均**非 arXiv**、以 **DOI** 核验）：TritonRoute `10.1109/tcad.2020.3003234`（**69**，IEEE TCAD 2020，UCSD；开源 detailed router + 内存路由库 + ISPD-2018 **DRC-clean**，designflow/zhulong/harness）/ Dr. CU `10.1109/tcad.2019.2927542`（**52**，IEEE TCAD 2019，CUHK；两级稀疏网格图 + min-area correct-by-construction 路径 + BSP 并行，DRC 违例降 **1–2 个数量级**，designflow/zhulong/harness）/ Wafer Map CNN `10.1109/tsm.2018.2795466`（**454**，IEEE TSM 2018，Intel；**22** 类 **28,600** 合成晶圆图训练、**6,600** 测试 **98.2%**、**1,191** 真实晶圆图迁移验证，vision/data/harness）；核验 OpenAlex 3/3 `200`（69/52/454，查询日 2026-12-07）+ DOI 3/3 `302`（→ IEEE Xplore）；三篇均无 arXiv、PDF 因 IEEE 付费墙**未取**（如实标注）；3 条标题/DOI 条目级查重 0 命中；覆盖轴 = detailed routing（designflow·zhulong·harness）/ GPU 布线（designflow·zhulong）/ 晶圆图缺陷分类（vision·data·harness，补「wafer/defect/semiconductor/yield 全空」空白）；本轮归属：designflow +3 · zhulong +2 · harness +3 · vision +1 · data +1 · pretrain +0 · posttrain +0 · SLM +0）
@@ -11735,3 +11736,48 @@
 | 与我们工作的关系 | **data（主 · 存储 / DRAM 可靠性口径，长鑫 = DRAM 方向直接相关）/ harness（次 · 存储故障注入或可靠性题的可复现基线）**。<b>动作</b>：① 为「内存错误率」提供**经验量级与归一化口径**（per DIMM-day vs per bit/access），可作存储可靠性讨论或合成故障基线的参照；② 其现场测量结论（厂商/工艺/温度相关）提示造题勿把错误率当均匀常数；③ 与 #51/#70 Ramulator、#79 DRAMsim3、#71 RowHammer 共同构成「DRAM 仿真 + 扰动 + 现场错误」存储可靠性参照组。 |
 | 首次收录 | **2026-12-08**（r370 · 09:0x） |
 | 核验状态 | OpenAlex **`200`**（579；conference-paper，SIGMETRICS 2009；Toronto / Google）+ Crossref **`200`**（381）+ DOI；无 arXiv；摘要据 OpenAlex `abstract_inverted_index` **重建**（原文核心句：「we analyze measurements of memory errors in a large fleet of commodity servers over a period of 2.5 years」「comprises many millions of DIMM days」）；PDF 因 ACM 付费墙未取，如实标注 |
+
+## 707. Low-power CMOS digital design
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Low-power CMOS digital design |
+| 作者（前 3） | Anantha P. Chandrakasan · Samuel Sheng · Robert W. Brodersen（共 **3** 位；论文时 UC Berkeley〔OpenAlex 机构核〕，Chandrakasan 现 MIT） |
+| 年份 | **1992**（IEEE Journal of Solid-State Circuits 27(4):473–484） |
+| 会议 / 期刊 | **IEEE Journal of Solid-State Circuits**（OpenAlex source / Crossref container 一致） |
+| 被引数 | **1,839**（OpenAlex `10.1109/4.126534`，查询日 **2026-12-08**；Crossref 交叉核对 `is-referenced-by-count` = 2,039） |
+| arXiv / DOI | 无 arXiv（1992 年）｜DOI <https://doi.org/10.1109/4.126534> |
+| 一句话贡献 | **低功耗 CMOS 数字设计**的奠基综述/方法论：面向电池供电的便携计算，系统讨论在**保持计算吞吐**前提下降功耗的手段——**尽可能低的供电电压** + 架构级 / 逻辑风格 / 电路级 / 工艺级协同优化；为「功耗换性能」的设计空间划定框架。 |
+| 与我们工作的关系 | **designflow（主 · 低功耗/PPA 约束类题目）/ harness（次 · 功耗口径与可执行判分）/ zhulong（次 · 功耗-性能消融）**。<b>动作</b>：① 若造「低功耗」EDA 题，判分需同时约束**功能正确 + 功耗/时序口径**，且功耗模型须声明（动态 `αCV²f` vs 静态漏电），防止「降功耗但算错」被判过；② 提醒把「低压/电压岛/门控」当**唯一可变量**时，务必冻结其余旋钮做对照。 |
+| 首次收录 | **2026-12-08**（r371 · 12:0x） |
+| 核验状态 | OpenAlex **`200`**（1,839；article，IEEE JSSC；1992；UC Berkeley）+ Crossref **`200`**（2,039；27(4):473–484）+ DOI；无 arXiv；摘要据 OpenAlex `abstract_inverted_index` **重建**（核心句：「techniques are investigated which reduce power consumption in CMOS digital circuits while maintaining computational throughput」「the lowest possible supply voltage coupled with architectural, logic style, circuit, and technology optimizations」）；PDF 因 IEEE 付费墙未取，如实标注 |
+
+## 708. Timing Analysis of Computer Hardware
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Timing Analysis of Computer Hardware |
+| 作者（前 3） | Robert B. Hitchcock · Gordon L. Smith · David D. Cheng（共 **3** 位；IBM〔OpenAlex 机构核〕） |
+| 年份 | **1982**（IBM Journal of Research and Development 26(1):100–105） |
+| 会议 / 期刊 | **IBM Journal of Research and Development**（OpenAlex source / Crossref container 一致） |
+| 被引数 | **340**（OpenAlex `10.1147/rd.261.0100`，查询日 **2026-12-08**；Crossref 交叉核对 `is-referenced-by-count` = 210） |
+| arXiv / DOI | 无 arXiv（1982 年）｜DOI <https://doi.org/10.1147/rd.261.0100> |
+| 一句话贡献 | **静态时序分析（STA）的开山工作**：提出设计自动化程序 **Timing Analysis**，帮助设计者在**时钟化时序机**中定位问题时序；关键洞见是**运行时间正比于电路数**（而非延迟仿真那样需要大量激励向量、并做路径追踪），使**大规模机器**的时序验证可行——此后 STA 成为数字设计签核的必备一环。 |
+| 与我们工作的关系 | **designflow（主 · STA/时序图类题目与可执行判分）/ harness（次 · 时序 oracle）/ zhulong（次 · 时序流程消融）**。<b>动作</b>：① 时序题天然**可执行判分**：给定电路 + 时钟 + 延迟模型，「违例/最坏路径」可精确复算——适合造「时序收敛」题；② 判分须钉死**延迟模型**（单位延迟 / Elmore / NLDM）与**时钟约束**，否则同一电路不同口径会给出不同违例结论，避免「不可核验」。<br>（注：被引 <500，按「**开创某一范式 / 本领域权威**」收——它是 STA 的第一个程序化方法。） |
+| 首次收录 | **2026-12-08**（r371 · 12:0x） |
+| 核验状态 | OpenAlex **`200`**（340；article，IBM J. Res. Dev.；1982；IBM）+ Crossref **`200`**（210；26(1):100–105）+ DOI；无 arXiv；摘要据 OpenAlex `abstract_inverted_index` **重建**（核心句：「Timing Analysis is a design automation program that assists computer design engineers in locating problem timing in a clocked, sequential machine」「the running time is proportional to the number of circuits」）；PDF 因 IBM 付费墙未取，如实标注 |
+
+## 709. ABC: An Academic Industrial-Strength Verification Tool
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | ABC: An Academic Industrial-Strength Verification Tool |
+| 作者（前 3） | Robert K. Brayton · Alan Mishchenko（共 **2** 位；University of California, Berkeley〔OpenAlex 机构核〕） |
+| 年份 | **2010**（CAV 2010，Lecture Notes in Computer Science，页 24–40） |
+| 会议 / 期刊 | **Computer Aided Verification（CAV）2010**（Crossref container = Lecture Notes in Computer Science） |
+| 被引数 | **1,270**（OpenAlex `10.1007/978-3-642-14295-6_5`，查询日 **2026-12-08**；Crossref 交叉核对 `is-referenced-by-count` = 778） |
+| arXiv / DOI | 无 arXiv｜DOI <https://doi.org/10.1007/978-3-642-14295-6_5> |
+| 一句话贡献 | 介绍 **ABC**——面向**同步硬件**逻辑综合与形式验证的**公有领域系统**：以 **And-Inverter Graph（AIG）** 为统一表示，叠加可扩展的逻辑变换算法；核心洞察是**顺序综合与顺序验证（fraiging）的协同**——两者相互促进。ABC 成为「综合 + 等价检查」的开源事实标准工具链，被大量 EDA 流程与学术评测当作 ground truth。 |
+| 与我们工作的关系 | **designflow（主 · 综合/等价检查类题目与可执行判分）/ zhulong（次 · 综合流程消融）/ harness（次 · `cec`/`sec` 作为可执行 oracle）**。<b>动作</b>：① 综合类题可用 ABC 的 `cec`/`dsec` 做**等价性 ground truth**，但须声明「何时允许顺序优化（retiming/dont-care）」以防误判；② `drw/dch/dc2` 等 rewrite 的收敛判据（cut/node 计数 vs 固定 pass 预算）应写进复现脚本，便于复跑一致。 |
+| 首次收录 | **2026-12-08**（r371 · 12:0x） |
+| 核验状态 | OpenAlex **`200`**（1,270；conference-paper，LNCS/CAV 2010；UC Berkeley）+ Crossref **`200`**（778；页 24–40）+ DOI；无 arXiv；摘要据 OpenAlex `abstract_inverted_index` **重建**（核心句：「ABC is a public-domain system for logic synthesis and formal verification of binary logic circuits appearing in synchronous hardware designs」「A focus on the synergy of sequential synthesis and sequential verification」）；PDF 因 Springer 付费墙未取，如实标注 |

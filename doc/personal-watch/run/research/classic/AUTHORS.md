@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-08 12:0x · r371 · 12:00 时窗）**：作者 **671** 人（编号最大 **671**，本轮 **+3**：Alan Mishchenko〔UC Berkeley，ABC 共同作者；`alanmi@berkeley.edu` 主页明文 A 级，已发信 #301〕/ Anantha P. Chandrakasan〔MIT 现，论文时 UC Berkeley；低功耗一作；邮箱未核待跟踪〕/ Robert W. Brodersen〔UC Berkeley emeritus；低功耗共同作者；邮箱未核待跟踪〕；X 未找到不猜 · X 已核验 **239** 不变）
 > **当前计数（2026-12-08 09:0x · r370 · 09:00 时窗）**：作者 **668** 人（编号最大 **668**，本轮 **+2**：Carl Ebeling〔U Washington，PathFinder 资深〕/ Bianca Schroeder〔Toronto，DRAM-errors 一作〕；FlowMap 资深 Jason Cong 已 #427 ⇒ 不重复建档，本轮直接发信）· X 已核验 **239**（**+0**：Ebeling `@ebeling` 经核为他人「lisa」、Schroeder `@biancaschroeder` 无 bio 无法确认 ⇒ 均「未找到 X」，不猜）· 已发信 **300**（本轮 **+3**：#298 Jason Cong〔FlowMap #705，中文 272 汉字，沿用 #427 A 级 `cong@cs.ucla.edu`〕/ #299 Carl Ebeling〔PathFinder #704，英文 185 词，`ebeling@cs.washington.edu` 本人主页明文 A 级〕/ #300 Bianca Schroeder〔DRAM-errors #706，德文问候+英文 175 词，`bianca@cs.toronto.edu` 本人主页明文 A 级〕，`SENT OK 09:05:04/07/09`；今日 **4/12**）· 实质回信 **13 封 / 12 位作者**（发出口径 13/300 ≈**4.33%**；IMAP 只读 INBOX **94**，`SINCE 08-Dec-2026` = **2** 均为 r369 已摘录 ⇒ **0 新实质回信、0 新退信**）· 自动 1 · 退信 **23** · 无应答(>14d) 32 · 未到期 **232**（本轮 #298–#300 +3）⇒ 实质13+自动1+退信23+无应答32+未到期232=**300** ✔
 > **当前计数（2026-12-08 06:0x · r369 · 06:00 时窗）**：作者 **666** 人（编号最大 **666**，本轮 **+3**：Robert K. Brayton〔UC Berkeley，Espresso〕/ João P. Marques-Silva〔U. Lisboa·IST，GRASP〕/ Kurt J. Antreich〔TU Munich，GORDIAN〕）· X 已核验 **239**（**+0**：三人均未读到可核验本人 X 外链，不猜）· 已发信 **297**（本轮 **+0 新请教信**；三篇新经典作者主页均未核到明文邮箱 ⇒ 只建档不发；另本窗**回复 Xiaobo Chen 跟进信 1 封**，非新请教信、不计入 #297 台账）· 实质回信 **13 封 / 12 位作者**（发出口径 13/297 ≈**4.38%**；IMAP 只读 INBOX **94**，`SINCE 08-Dec-2026` = **2**：`[93]` Xiaobo Chen〔Green CI，承接待答〕+ `[94]` Aaron Sarna〔SupCon，称未做相关实验〕⇒ **🆕 新实质回信 +2、0 新退信**，摘录 `replies/2612.02421.md` / `replies/2004.11362.md`）· 自动 1 · 退信 **23** · 无应答(>14d) 32 · 未到期 **228**（#241、#281 由「未到期」迁出）⇒ 实质13+自动1+退信23+无应答32+未到期228=**297** ✔
 > **当前计数（2026-12-08 03:0x · r368 · 03:00 时窗）**：作者 **663** 人（编号最大 **663**，本轮 **+3**：Tim Kraska〔MIT，Learned Index〕/ Randal E. Bryant〔CMU，BDD〕/ Ed H. Chi〔Google DeepMind，Learned Index 三作〕）· X 已核验 **239**（**+1**：`@edchi`〔`x.com/edchi` `200`，title=`Ed H. Chi (@edchi) / X`，bio=`Research VP @ GoogleDeepMind. ACM Fellow.`〕；`@TimKraska` 经核为**同名他人**〔13 followers · Pawcatuck, CT〕不采用；Bryant 未找到 ⇒ 不猜）· 已发信 **297**（本轮 **+0**：三篇新经典作者邮箱均未在主页核到明文 ⇒ 只建档不发；今日 **1/12**）· 实质回信 **11 封 / 10 位作者**（发出口径 11/297 ≈3.70%；IMAP 只读 INBOX **92**，`SINCE 05-Dec-2026` = **22** 均已知〔[82] Muennighoff + [87] Miyato + [91] Chengxi Li 已记 + 营销 / CI / 账单 / 退信〕⇒ **0 新实质回信、0 新退信**）· 自动 1 · 退信 **23** · 无应答(>14d) 32 · 未到期 **230** ⇒ 实质11+自动1+退信23+无应答32+未到期230=**297** ✔
@@ -9226,3 +9227,42 @@
 | X 账号 | 未找到/待核（`x.com/biancaschroeder` GET `200` 但 `<title>` 仅「Profile / X」、无 bio，无法确认本人 ⇒ 不采用、不猜） |
 | 状态 | **已发信**（#300，德文问候 + 英文 175 词，`SENT OK 09:05:09`；回信 `未到期`） |
 | 备注 | 价值点：**存储 / DRAM 可靠性现场测量** → serves **data（存储可靠性口径，长鑫 = DRAM 方向直接相关）/ harness（存储故障注入/可靠性可复现基线）**；与 #51/#70 Ramulator、#79 DRAMsim3、#71 RowHammer 构成「DRAM 仿真 + 扰动 + 现场错误」可靠性参照组。 |
+
+### 669. Alan Mishchenko
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Alan Mishchenko（`语言=英文(判据=英文姓名族属 + 美国机构 UC Berkeley；无中文/日韩/欧陆母语信号)`） |
+| 机构 | **University of California, Berkeley（EECS；逻辑综合 / 形式验证方向）**（ABC 共同作者；OpenAlex/Crossref 机构核） |
+| 代表论文 | **ABC: An Academic Industrial-Strength Verification Tool**（`10.1007/978-3-642-14295-6_5`，B 轨 #709，共同作者，CAV 2010，被引 OpenAlex 1,270 / Crossref 778）；长期贡献：AIG 重写（`drw/dch/dc2`）、SAT sweeping、等价性检查、ABC 综合工具链维护 |
+| 邮箱 | `alanmi@berkeley.edu`（来源 = 本人主页 <https://people.eecs.berkeley.edu/~alanmi/> `HTTP 200` 页内明文「alanmi at berkeley dot edu」；**A 级当前地址**） |
+| 主页 | <https://people.eecs.berkeley.edu/~alanmi/>（GET `200`；ABC 软件页 `…/abc`） |
+| X 账号 | 未找到/不猜（`x.com/alanmi` 经 `<title>` 核为「Alan Miller」〔10 followers，Toronto〕、`x.com/Mishchenko` 为「Ivan」〔4 followers〕⇒ 均非本人，不采用） |
+| 状态 | **已发信**（#301，英文 **169 词**，`SENT OK 12:05:19`；回信 `未到期`） |
+| 备注 | 价值点：**AIG 综合 / 等价检查 / ABC 工具链** → serves **designflow（综合与等价检查题、`cec`/`dsec` 作可执行 oracle）/ zhulong（综合流程消融）/ harness（`drw/dch/dc2` 收敛判据复现）**；与 #664 R.K. Brayton 同组（ABC 两位作者均已建档）。 |
+
+### 670. Anantha P. Chandrakasan
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Anantha P. Chandrakasan（`语言=英文(判据=英文姓名族属〔印度裔拼写〕+ 美国机构 MIT；无中文/日韩/欧陆母语信号)`） |
+| 机构 | **Massachusetts Institute of Technology（现：MIT Provost / Vannevar Bush Professor；论文时 UC Berkeley）**（Low-power CMOS 一作；OpenAlex 论文机构核 = UC Berkeley；现职据 MIT RLE 页面） |
+| 代表论文 | **Low-power CMOS digital design**（`10.1109/4.126534`，B 轨 #707，**一作**，IEEE JSSC 1992，被引 OpenAlex 1,839 / Crossref 2,039）；长期贡献：低功耗数字/SoC、亚阈值电路、能量采集 |
+| 邮箱 | 未核到明文（`www.rle.mit.edu/people/anantha-chandrakasan/` GET `200`，页面仅见助理 `kstew@mit.edu` 与 `provost-reply@mit.edu`，**非本人直邮**；不猜 `chandrak@mit.edu`） |
+| 主页 | <https://www.rle.mit.edu/people/anantha-chandrakasan/>（GET `200`） |
+| X 账号 | 未找到/不猜 |
+| 状态 | **待跟踪**（本轮只建档不发；邮箱未核；且现任 MIT 教务长，冒然去信 1992 旧文不适宜） |
+| 备注 | 价值点：**低功耗 CMOS / 功耗-性能权衡** → serves **designflow（低功耗/PPA 约束题）/ harness（功耗口径）/ zhulong（功耗-性能消融）**。 |
+
+### 671. Robert W. Brodersen
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Robert W. Brodersen（`语言=英文(判据=英文姓名族属 + 美国机构 UC Berkeley；无中文/日韩/欧陆母语信号)`） |
+| 机构 | **University of California, Berkeley（EECS；emeritus / 荣休）**（Low-power CMOS 共同作者；Berkeley Wireless Research Center 创始者之一；Chandrakasan 导师） |
+| 代表论文 | **Low-power CMOS digital design**（`10.1109/4.126534`，B 轨 #707，共同作者，IEEE JSSC 1992，被引 OpenAlex 1,839 / Crossref 2,039）；长期贡献：低功耗/无线 SoC、DSP 架构、设计方法学 |
+| 邮箱 | 未核到明文（`www2.eecs.berkeley.edu/Faculty/Homepages/brodersen.html` GET `200` 但未读到 `mailto:`/明文邮箱；`people.eecs.berkeley.edu/~brodersen/` GET `404`；不猜） |
+| 主页 | <https://www2.eecs.berkeley.edu/Faculty/Homepages/brodersen.html>（GET `200`） |
+| X 账号 | 未找到/不猜 |
+| 状态 | **待跟踪**（本轮只建档不发；邮箱未核） |
+| 备注 | 价值点：**低功耗 / 无线 SoC / 设计方法学** → serves **designflow（低功耗题）/ harness（功耗口径）**；与 #670 Chandrakasan 为同一篇（经典低功耗）的师生组合。 |
