@@ -55,7 +55,7 @@ WAITING: 1
 ```
 PHASE:        S3 数据调研完成 · 等用户批准分词清单
 已完成:       S3 调研报告(HTML+JSON+TSV) · 盘点10个未用源 · hf 26候选 · 4:4:2组合分析(三类均可凑满) · UFW-L3去重验证0.0% · D1+D2 全部完成
-当前动作:     R3020 Dec9 01:01：健康复验。S3报告(27KB)+inventory(9.8KB)+candidates在盘。UFW-L3 dedup JSON在盘(645B)。S2训练健康(torchrun PID2003902+pretrain_launcher 6proc alive,8GPU 74-100% util ~75GB/卡)。/nas_user 113T/23T(81%) /nas_train 207T/24T(89%)。无分词/regen/merge进程。ops inbox无data新令，无新用户回复S3批准。
+当前动作:     R3050 Dec9 01:03：健康复验。S3报告(27KB)+inventory(9.8KB)+candidates TSV在盘。UFW-L3 dedup JSON在盘(645B)。S2训练健康(pretrain_launcher PID 2183974-977 alive since Dec07, 8GPU 96-100% util ~75GB/卡)。/nas_user 113T/23T(81%) /nas_train 207T/24T(89%)。无分词/regen/merge进程。ops inbox无data新令，无新用户回复S3批准。
 下一步:       等用户批准分词清单后开工分词。UFW-L3 去重已通过，可直接用。优先 FineWeb-Edu(web) + IFM Code/Math 子集。分词 nice -n 19 ionice -c3，监控 S2 step time。
 阻塞:         真外部阻塞：等用户批准 S3 下载/分词清单
 ERROR_COUNT:  0
