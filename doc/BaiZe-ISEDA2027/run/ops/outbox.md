@@ -11105,3 +11105,50 @@ doc/BaiZe-ISEDA2027/run/baize_posttrain_loop.sh apply3=3 sha256=192cfce4f1b631d9
 doc/BaiZe-ISEDA2027/run/vision/vision_line_commit.sh apply3=3 sha256=2967ee6c5f5732a0
 === DONE | 2026-12-08 21:11:40 ===
 ```
+
+---
+
+## RUN_ID 356 · 2026-12-08 21:13:12 · host=`whag0pgpuap29` · exit=0
+
+**命令**
+```bash
+set -u
+H=$(hostname 2>/dev/null || echo '?')
+echo "[0] host=$H date=$(date '+%F %T')"
+cd /nas_train/app.e0031982/code/super_intelligence_2035 2>/dev/null || { echo NO_GIT_ROOT; exit 0; }
+REL=doc/BaiZe-ISEDA2027/run
+
+echo "== [1] list junk =="
+ls -l "$REL"/baize_posttrain_loop.sh.bak.ops* "$REL"/vision/vision_line_commit.sh.bak.ops* 2>/dev/null || echo "none"
+
+echo "== [2] remove junk =="
+rm -f "$REL"/baize_posttrain_loop.sh.bak.ops* "$REL"/vision/vision_line_commit.sh.bak.ops*
+ls -l "$REL"/baize_posttrain_loop.sh.bak.ops* "$REL"/vision/vision_line_commit.sh.bak.ops* 2>/dev/null || echo "clean-none-left"
+
+echo "== [3] verify scripts still fixed =="
+for f in "$REL/baize_posttrain_loop.sh" "$REL/vision/vision_line_commit.sh"; do
+  echo "$f apply3=$(grep -c 'apply -3' "$f")"
+done
+
+echo "== [4] stray loops (should be none) =="
+ps -eo pid,etimes,args | grep -E '[b]aize_(posttrain|vision)_loop\.sh' | cut -c1-110 || echo "no-loop-proc"
+echo "=== DONE | $(date '+%F %T') ==="
+```
+
+**输出**
+```
+[0] host=whag0pgpuap29 date=2026-12-08 21:13:12
+== [1] list junk ==
+-rw-r----- 1 app.e0031982 app.adm 14470 Dec  8 21:07 doc/BaiZe-ISEDA2027/run/baize_posttrain_loop.sh.bak.ops353
+-rw-r----- 1 app.e0031982 app.adm 14470 Dec  8 21:09 doc/BaiZe-ISEDA2027/run/baize_posttrain_loop.sh.bak.ops354
+-rw-r----- 1 app.e0031982 app.adm 14470 Dec  8 21:11 doc/BaiZe-ISEDA2027/run/baize_posttrain_loop.sh.bak.ops355
+-rw-r----- 1 app.e0031982 app.adm  7846 Dec  8 21:07 doc/BaiZe-ISEDA2027/run/vision/vision_line_commit.sh.bak.ops353
+-rw-r----- 1 app.e0031982 app.adm 10320 Dec  8 21:11 doc/BaiZe-ISEDA2027/run/vision/vision_line_commit.sh.bak.ops355
+== [2] remove junk ==
+clean-none-left
+== [3] verify scripts still fixed ==
+doc/BaiZe-ISEDA2027/run/baize_posttrain_loop.sh apply3=3
+doc/BaiZe-ISEDA2027/run/vision/vision_line_commit.sh apply3=3
+== [4] stray loops (should be none) ==
+=== DONE | 2026-12-08 21:13:13 ===
+```
