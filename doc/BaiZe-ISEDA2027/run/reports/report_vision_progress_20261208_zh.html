@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vision 线进展报告 · 2026-12-08（v16 刷新）</title>
+<title>Vision 线进展报告 · 2026-12-08（v17 刷新）</title>
 <style>
 :root{
   --bg:#0d1117; --card:#161b22; --border:#30363d; --text:#c9d1d9;
@@ -50,7 +50,7 @@ tr:hover{background:rgba(88,166,255,0.06)}
 
 <h1>Vision 线进展报告</h1>
 <div class="subtitle">
-  生成时间：2026-12-08 18:34（v16 刷新·P4-selective eval 正在运行 run 1/3 q9/120·VQA server 加载完成 207s） ·
+  生成时间：2026-12-08 18:44（v17 刷新·P4-selective eval 运行中 run 1/3 q29/120·~33s/q·ETA 3-run ≈ 3h） ·
   模型：Qwen3.5-2B（多模态 VLM） ·
   GPU：.17 GPU6-7 ·
   评测服务：:30001（基线 VQA）/ :30008（P4-selective eval） ·
@@ -529,11 +529,11 @@ tr:hover{background:rgba(88,166,255,0.06)}
     <strong>✅ JSON 序列化 bug 已修复（18:03）</strong>：<code>p4p5_post_analysis.py</code> 与 <code>sft_p4_aug_vs_baseline_comparison.json</code> 均修复（<code>bool(p_val < 0.05)</code>）。
   </div>
   <div class="positive" style="margin-bottom:14px">
-    <strong>✅ P4-selective eval 正在运行（18:19 启动 · VQA server 加载完成 207s）</strong>：watcher v3 因 NFS jam 反复跳过，已绕过 watcher 手动 <code>setsid</code> 启动 <code>stage3_p4_selective.py --stage eval --port 30008 --n-runs 3 --gpu 6</code>（PID 3969940）。VQA server PID 3970211 在 :30008 已就绪，GPU6=4913MiB@26%。当前进度：run 1/3, q9/120, ~33s/q, ETA 全部 3-run ≈ 3h。
+    <strong>✅ P4-selective eval 正在运行（18:19 启动 · VQA server 加载完成 207s）</strong>：watcher v3 因 NFS jam 反复跳过，已绕过 watcher 手动 <code>setsid</code> 启动 <code>stage3_p4_selective.py --stage eval --port 30008 --n-runs 3 --gpu 6</code>（PID 3969940）。VQA server PID 3970211 在 :30008 已就绪，GPU6=4913MiB@35%。当前进度：run 1/3, q29/120, ~33s/q, ETA 全部 3-run ≈ 3h。
   </div>
   <table>
     <tr><th>阻塞项</th><th>状态</th><th>影响</th><th>预计解除</th></tr>
-    <tr><td>P4-selective eval</td><td><span class="badge badge-yellow">运行中·run 1/3 q9/120</span></td><td>选择性技能增强未完成评测</td><td>~3h（3-run × 120q × ~33s）</td></tr>
+    <tr><td>P4-selective eval</td><td><span class="badge badge-yellow">运行中·run 1/3 q29/120</span></td><td>选择性技能增强未完成评测</td><td>~3h（3-run × 120q × ~33s）</td></tr>
     <tr><td>post-analysis（含 P4-selective）</td><td><span class="badge badge-gray">排队中</span></td><td>P4-selective 完成后自动汇总</td><td>P4-selective eval 完成后</td></tr>
     <tr><td>NFS jam（间歇性）</td><td><span class="badge badge-yellow">活跃中</span></td><td>watcher v3 反复跳过（已绕过手动启动）；VQA server 加载 207s（正常 ~30s）</td><td>不确定（共享 NFS 负载波动）</td></tr>
     <tr><td>BaiZe-MLLM 训完</td><td><span class="badge badge-gray">等待</span></td><td>正式基座未就绪，当前用 Qwen3.5-2B 替身</td><td>未知（不在 vision 线控制内）</td></tr>
@@ -542,7 +542,7 @@ tr:hover{background:rgba(88,166,255,0.06)}
   <div class="card-title" style="margin-top:20px">下一步计划</div>
   <table>
     <tr><th>#</th><th>任务</th><th>触发条件</th><th>预计耗时</th></tr>
-    <tr><td>1</td><td><strong>P4-selective eval 3-run + McNemar vs P0</strong> <span class="badge badge-yellow">运行中（PID 3969940 · run 1/3 q9/120）</span></td><td>已手动启动</td><td>~3h</td></tr>
+    <tr><td>1</td><td><strong>P4-selective eval 3-run + McNemar vs P0</strong> <span class="badge badge-yellow">运行中（PID 3969940 · run 1/3 q29/120）</span></td><td>已手动启动</td><td>~3h</td></tr>
     <tr><td>2</td><td>post-analysis：全臂汇总（P4-aug + P4-selective + P5 vs P0）</td><td>P4-selective eval 完成后</td><td>~1min</td></tr>
     <tr><td>3</td><td>修复 rise_edge / fall_edge 判分解析问题（P0-P5 均暴露此弱点）</td><td>手动</td><td>~1h</td></tr>
     <tr><td>4</td><td>GRPO 改进：增加 harder prompts / 调整 reward shape</td><td>P4 eval 全部完成</td><td>~2h 训练</td></tr>
@@ -564,7 +564,7 @@ tr:hover{background:rgba(88,166,255,0.06)}
 </div>
 
 <div class="footer">
-  Vision 线进展报告 · 生成于 2026-12-08 16:15 · v16 刷新 18:34（P4-selective eval 运行中·run 1/3 q9/120·VQA server 加载完成 207s） ·
+  Vision 线进展报告 · 生成于 2026-12-08 16:15 · v17 刷新 18:44（P4-selective eval 运行中·run 1/3 q29/120·~33s/q·ETA ≈ 3h） ·
   数据源：vision/waveform_vqa_bench/ + vision/vqa_tool/p5_runs/ + vision/vqa_tool/waveview_selftest/<br>
   遵守：负结果照写 · cheat_rate=0 · 跨口径不混比 · 证据三件套（口径+落盘+复现）
 </div>
