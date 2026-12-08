@@ -1,5 +1,29 @@
 # BAIZE_DATA_TASK.md
 
+> ## 🔴🔴🔴 用户令 · 2026-12-08 22:0x · **S3 数据调研与准备（1.5T tok · web:code:math = 4:4:2）**
+>
+> **用户原话**：「安排 data 调研/准备 S3 的数据，数据量 1.5T tok，配比 web:code:math=4:4:2，先调研 hf.co 和已下载没用过的数据，写成中文 HTML 报告。」
+>
+> **A. 目标口径（先钉死）**
+> - S3 总量 **1.5T tokens**，配比 **web:code:math = 4:4:2** ⇒ **web 600B / code 600B / math 300B**。
+> - token 口径与 S1/S2 **同一 tokenizer**；`token` 一律指 `.bin/.idx` 里的训练 token（不是字符数、不是 hf 页面上的 "tokens" 宣传值）。
+> - 与 S1（9src/120shard）、D1（22 源/68 行）、D2（14 源/44 行）**同源不重复计算**：凡已进过上述 blend 的源，S3 只能用「未消耗的额外分片/额外子集」，且必须写清是哪一部分。
+>
+> **B. 第一步：调研（本轮交付，先不铺开下载）**
+> 1. **已下载但没用过的数据**：盘 `/nas_user/app.e0031982/datasets/`（`du -sh` + `find` 数 shard），与 `run/data/DATA_MAPPING.md`、`run/data/D1_SOURCE_RESEARCH.md` 台账交叉，列出**尚未进入任何 blend** 的目录。有 `.bin/.idx` 的按 `.idx` 精确统计；只有 parquet/jsonl 的用**采样估算**（写清：采样 shard 数、样本字节数、tokens/byte、95% 置信区间）⇒ 报告里每个源必须给「实测 or 估算(方法)」标签。
+> 2. **hf.co 候选**：按 web / code / math 三类各找 ≥8 个候选（repo_id、license、语言、规模、是否 gated、是否需 hf_transfer、预估下载体积与耗时）；优先能补 4:4:2 缺口且 license 可用的。
+> 3. **去重与污染**：给出**来源级**去重台账（源 × 是否已用于 S1/D1/D2 × 预计与已有源的重叠风险）。🚫 评测集相关数据（EDA-Eval-PyAether 158 / EDA-Flow-Bench）一律不得进 S3。
+> 4. **4:4:2 组合表**：每类的候选源 → 目标 token → 可获得量 → 缺口；若某类凑不满（如 math 不足 300B），给**降级方案**（换源 / 提高 web 或 code 占比 / 明确标注偏差），🚫 不许虚报"已凑满"。
+>
+> **C. 交付物**
+> 5. **中文 HTML 报告**：`run/reports/report_s3_data_research_zh.html`，含 ①目标口径 ②已下载未用清单（含实测/估算 token） ③hf 候选表 ④去重台账 ⑤4:4:2 组合与缺口 ⑥下载+分词计划（预估耗时/磁盘/是否抢 S2 I/O） ⑦许可与风险 ⑧待用户决策项。
+> 6. 落盘原始盘点 JSON/TSV（`run/data/s3_inventory_*.json`、`s3_candidates_*.tsv`），报告里每个数字能追到文件+字段。
+>
+> **D. 纪律**
+> 7. **不抢 S2 训练 I/O**：任何下载/扫描用 `nice -n 10 ionice -c3`，先小样本试（≤1 个 shard）；`/nas_user` 现余 23T，1.5T tok ≈ 3TB 训练二进制 + 原始文件，需在报告里给出磁盘预算表。
+> 8. **不估不猜**：取不到就写 `TODO(BLOCKED: 原因)`；hf 页面宣称的 token 数只能作"参考"，不得直接进合计。
+> 9. 完成调研报告后 **WAITING: 1** 并说明「等用户批准下载清单」；🚫 未经批准不得开始 T 级下载。
+
 > ## 🔴 用户令 · 2026-12-07（补充）· **处理 prolong c5/c6 Stale file handle**
 >
 > **问题**：prolong 分词的 chunk 5/6 遇到 `OSError: [Errno 116] Stale file handle`（NFS v3 文件句柄失效）。遍历已完成（6144 docs），但 `builder.finalize()` 写 `.idx` 时 `data_file.close()` 失败。进程卡住没退出（CUDA/torch 非守护线程阻止），`.bin` 可能已写完但 `.idx` 没写成。

@@ -2,6 +2,7 @@
 
 WAITING: 1
 
+> 🔴 **用户令 2026-12-08 22:0x（本轮最高优先，已写入 `BAIZE_DATA_TASK.md` 顶部）**：**S3 调研与准备 —— 1.5T tok，web:code:math = 4:4:2（web 600B / code 600B / math 300B）**。先做**调研**（本轮交付）：① 盘 `/nas_user/app.e0031982/datasets/` 找**已下载但未进过任何 blend** 的数据（`.bin/.idx` 精确、parquet 采样估算并写方法）；② hf.co 按 web/code/math 各 ≥8 候选（repo_id/license/语言/规模/gated/下载耗时）；③ 来源级去重台账（对 S1 9src / D1 22源 / D2 14源）；④ 4:4:2 组合表 + 缺口与降级方案；⑤ **中文 HTML 报告** `reports/report_s3_data_research_zh.html` + 原始 JSON/TSV。纪律：不抢 S2 训练 I/O（`nice -n 10 ionice -c3`）、不估不猜（`TODO(BLOCKED)`）、评测集数据禁止入 S3、未获批准不得开始 T 级下载。
 > ## ✅ D1+D2 数据准备全部完成 · 健康复验通过（R2786, Dec8 21:56）
 >
 > **本轮复验**（R2786, Dec8 21:56）：S2 训练健康运行（torchrun PID 2003902 + pretrain_launcher 4 proc PID 2011677-680, 8 GPU 95-100% util ~75GB/卡, Dec07 启动）。无分词/regen/merge 进程。D2 6/6 源 .done 实测在盘（prolong/wholebooks/nextlong/mixcontext/synth_retrieval/longalign 全 ✅）。D1 8 源 .done 实测在盘（AgentTrove/AgentInstruct/OpenCodeReasoning/Magicoder/CodeContests/OpenMathInstruct-2/NuminaMath-CoT/MetaMathQA 全 ✅）。D1/D2 blend TSV 在盘（`code/baize-llm/configs/blend_d{1,2}_template.tsv`）。/nas_user 91T/23T(81%), /nas_train 184T/24T(89%)。两条 2026-12-07 用户令均已交付完毕，状态无变化。
