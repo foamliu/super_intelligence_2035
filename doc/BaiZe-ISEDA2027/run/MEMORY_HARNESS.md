@@ -1,18 +1,25 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-08 17:51:14)
+> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-08 18:00:18)
 
 ```
-PHASE:        429 污染修复 · 双 key 轮换 rerun · arm0 17/17 ✅ · arm1 14/14 ✅ · arm2 6/10 + case7 running (django-11555) · arms3-8 pending · 83/121 remaining
-已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 ✅ · 9×200 run3 killed/paused · 121 429-suspect identified · rerun lists ✅ · arm0 17/17 ✅ · arm1 14/14 ✅ · arm2 6/10 (5 patches + 1 ability-fail django-11532) · scripts committed to baize-llm git (8a3fb7f + 300293a + 0129b85) + pushed ✅
-当前动作:     wake906 17:50 · rerun PID 2922531 alive (2130s) · arm2 case7 (django-11555) running · bun PID 1243781 active (14.7% CPU, 216MB) · dual-key proxy port 9100 HTTP 200 ✅ · gw_proxy_dual PID 3566007 alive (4.3h) · gw usage: 0×429 / 3954 ok total, 21 ok in last 5min ✅ · load 27/224 · mem 791G avail ✅
-下一步:       arm2 3 more cases → arms3-8 serial (80 cases) → eval 9 arms → regen report (run2 v2) → resume 9×200 run3
+PHASE:        429 污染修复 · 双 key 轮换 rerun · arm0 17/17 ✅ · arm1 14/14 ✅ · arm2 8/10 + case9 running (scikit-learn-11310) · arms3-8 pending · 80/121 remaining
+已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 ✅ · 9×200 run3 killed/paused · 121 429-suspect identified · rerun lists ✅ · arm0 17/17 ✅ · arm1 14/14 ✅ · arm2 8/10 (7 patches + 1 ability-fail django-11532) · scripts committed to baize-llm git (8a3fb7f + 300293a + 0129b85) + pushed ✅
+当前动作:     wake907 17:58 · rerun PID 2922531 alive (2914s) · arm2 case9 (scikit-learn-11310) running · bun PID 2141055 active (7.0% CPU, 194MB, 44s) · dual-key proxy port 9100 HTTP 200 ✅ · gw_proxy_dual PID 3566007 alive (4.5h) · load 27/224 · mem 791G avail ✅
+下一步:       arm2 1 more case → arms3-8 serial (80 cases) → eval 9 arms → regen report (run2 v2) → resume 9×200 run3
 阻塞:         无
 ERROR_COUNT:  0
 ```
 
-## 🔴 429 污染修复 · wake906 17:50 · rerun healthy, arm2 6/10 done, case7 (django-11555) running
+## 🔴 429 污染修复 · wake907 17:58 · rerun healthy, arm2 8/10 done, case9 (scikit-learn-11310) running
+
+- **wake907 17:58**: Rerun PID 2922531 (2914s) healthy. arm2 now 8/10 done: cases 1-7 completed (django-11555 at 17:52:53, scikit-learn-10844 at 17:58:27). Case 9 (scikit-learn-11310) running — run_single PID 2141044 (44s) → bun PID 2141055 (7.0% CPU, 194MB). 1 ability-fail (django-11532, not retried per rules).
+  - **429 check**: dual-key proxy port 9100 HTTP 200 ✅. gw_proxy_dual PID 3566007 alive (4.5h). No 429 in recent window.
+  - Scripts committed to baize-llm git ✅ (8a3fb7f + 300293a + 0129b85, pushed). User order 2026-12-08 satisfied.
+  - CPU: 7.0% (bun) ≤8000% ✅. Load 27/224 ✅. Mem 791G avail ✅.
+  - Progress: 39/121 done, 80 remaining (arm2 has 1 case left + arms3-8 = 80). ETA ~7-14h.
+  - Stale BLOCKED note "gateway down 9090" removed — port 9090 irrelevant, rerun uses port 9100.
 
 - **wake906 17:50**: Rerun PID 2922531 (2130s) healthy. arm2 now 6/10 done: astropy-7671 ✅(3344B) · astropy-8707 ✅(4712B) · astropy-8872 ✅(3691B) · django-11333 ✅(3097B) · django-11532 ability-fail(0B patch, 5615 tok/1 call → not retrying) · django-11551 ✅(4633B, 738K tok). Case 7 (django-11555) running — bun PID 1243781 (14.7% CPU, 216MB).
   - **429 check**: gw usage = 0×429 / 3954 ok total, 21 ok in last 5min (all key2). No 429 issues ✅.
