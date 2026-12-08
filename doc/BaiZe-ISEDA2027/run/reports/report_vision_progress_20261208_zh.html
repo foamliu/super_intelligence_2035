@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vision 线进展报告 · 2026-12-08（v35 · P6 合并训练进行中 · Oracle 分析完成）</title>
+<title>Vision 线进展报告 · 2026-12-08（v36 · P6 合并训练重启中 · Oracle 分析完成）</title>
 <style>
 :root{
   --bg:#0d1117; --card:#161b22; --border:#30363d; --text:#c9d1d9;
@@ -50,7 +50,7 @@ tr:hover{background:rgba(88,166,255,0.06)}
 
 <h1>Vision 线进展报告</h1>
 <div class="subtitle">
-  生成时间：2026-12-08 22:35（v35 · P6 合并训练进行中 · P4-aug+sel 互补性 Oracle 分析完成） ·
+  生成时间：2026-12-08 22:58（v36 · P6 合并训练重启中 · P4-aug+sel 互补性 Oracle 分析完成） ·
   模型：Qwen3.5-2B（多模态 VLM） ·
   GPU：.17 GPU6-7 ·
   评测服务：:30001（基线 VQA）/ :30008（P4-selective eval） ·
@@ -584,6 +584,7 @@ tr:hover{background:rgba(88,166,255,0.06)}
   </div>
   <table>
     <tr><th>阻塞项</th><th>状态</th><th>影响</th><th>预计解除</th></tr>
+    <tr><td>P6 SFT 首次启动失败</td><td><span class="badge badge-red">已重启</span></td><td>PID 178031 异常退出（日志为空），已重启 PID 209773</td><td>模型加载完成后自动恢复（ETA ~5-10 min）</td></tr>
     <tr><td>NFS jam（间歇性）</td><td><span class="badge badge-yellow">间歇活跃</span></td><td>VQA server 加载偶发慢（207s vs 正常 30s）；watcher v3 已绕过</td><td>不确定（共享 NFS 负载波动）</td></tr>
     <tr><td>BaiZe-MLLM 训完</td><td><span class="badge badge-gray">等待</span></td><td>正式基座未就绪，当前用 Qwen3.5-2B 替身</td><td>未知（不在 vision 线控制内）</td></tr>
   </table>
@@ -667,8 +668,8 @@ tr:hover{background:rgba(88,166,255,0.06)}
   </div>
 </div>
 
-<!-- 13. P6 合并训练（进行中） -->
-<h2>13. P6 合并训练：P4-aug + P4-selective 数据融合（进行中 · 2026-12-08 22:35）</h2>
+<!-- 13. P6 合并训练（重启中） -->
+<h2>13. P6 合并训练：P4-aug + P4-selective 数据融合（重启中 · 2026-12-08 22:55）</h2>
 <div class="card">
   <div class="card-title">P6 Merged SFT — 合并两种策略的训练数据，训练单一模型逼近 Oracle 上界</div>
 
@@ -713,12 +714,14 @@ tr:hover{background:rgba(88,166,255,0.06)}
   </div>
 
   <h3>当前状态</h3>
-  <div class="note">
-    <strong>SFT 训练进行中</strong>（PID 178031，GPU7，2026-12-08 22:15 启动）<br>
+  <div class="warn">
+    <strong>⚠️ P6 SFT 训练重启中</strong>（PID 209773，GPU6，2026-12-08 22:55 启动）<br>
+    首次启动（PID 178031，22:15）进程异常退出（日志为空，无 adapter 产出），已于 22:55 重启。<br>
+    当前状态：模型加载中（NFS I/O 瓶颈，4.5GB 模型文件从 NFS 读取，状态=D disk sleep，RSS 持续增长）<br>
     基座 adapter：P4-aug adapter（继续训练）<br>
     训练数据：<code>p6_merged_train_data/sft_merged.jsonl</code>（2.4 MB，3,000 条）<br>
     泄漏检查：train seeds = 2000-2004，eval seed = 42 → <span class="cheat-badge">cheat_rate = 0 by construction</span><br>
-    watcher：<code>p6_watcher.sh</code>（PID 活跃，每 120s 轮询，SFT 完成后自动跑 3-run eval + post-analysis）<br>
+    watcher：<code>p6_watcher.sh</code>（PID 214045 活跃，每 120s 轮询，SFT 完成后自动跑 3-run eval + post-analysis）<br>
     预期产出：<code>sft_p6_merged_3run_summary.json</code> + <code>p6_vs_p0_comparison.json</code>（McNemar vs P0）
   </div>
 
@@ -735,7 +738,7 @@ tr:hover{background:rgba(88,166,255,0.06)}
 </div>
 
 <div class="footer">
-  Vision 线进展报告 · 生成于 2026-12-08 22:35 · v35（P6 合并训练进行中 · P4-aug+sel 互补性 Oracle 分析完成） ·
+  Vision 线进展报告 · 生成于 2026-12-08 22:58 · v36（P6 合并训练重启中 · P4-aug+sel 互补性 Oracle 分析完成） ·
   数据源：vision/waveform_vqa_bench/ + vision/vqa_tool/p5_runs/ + vision/vqa_tool/waveview_selftest/<br>
   遵守：负结果照写 · cheat_rate=0 · 跨口径不混比 · 证据三件套（口径+落盘+复现）
 </div>

@@ -1,10 +1,9 @@
 WAITING: 0
 
-> 🚀 wake#3463 2026-12-08 22:35 · **报告 v35 更新·P6 合并训练进行中**：
-> 报告 `reports/report_vision_progress_20261208_zh.html` 更新至 v35（新增 §13 P6 合并训练节）。
-> **P6**：SFT 训练中（PID 178031·GPU7·22:15 启动），数据=3000 条（1500 tool + 1500 VQA，5 seeds），基于 P4-aug adapter 继续训练，watcher 自动跑 eval。
-> **预注册**：P6 目标 ≥75%（逼近 Oracle 87.50%），McNemar p<0.05 vs P0。
-> 用户令「把进展、卡点和计划写成中文 HTML 报告」已交付（v35）。**WAITING: 0**。
+> 🚀 wake#3463 2026-12-08 22:58 · **P6 SFT 重启·报告 v36 更新**：
+> P6 首次启动（PID 178031）异常退出（日志为空），已重启 PID 209773（GPU6，22:55 启动，模型加载中 NFS I/O 瓶颈）。watcher PID 214045 活跃。
+> 报告 `reports/report_vision_progress_20261208_zh.html` 更新至 v36（P6 重启状态 + 阻塞表更新）。
+> 用户令「把进展、卡点和计划写成中文 HTML 报告」已交付（v36）。**WAITING: 0**。
 
 > 🚀 wake#3460 2026-12-08 22:00 · **P4-aug+P4-sel 互补性 Oracle 分析完成·报告 v34·GPU6 空闲·全实验闭合**：
 > **新分析**：P4-aug 与 P4-selective 逐题互补性 Oracle 分析——Oracle=87.50%（3-run avg）vs P0=71.94%（+15.56pp）vs aug=70% vs sel=69.17%。aug 独有救援=amplitude_read/pp/delay_measure/high_time_fraction；sel 独有救援=rise/fall_edge_count/cycle_count/protocol_ack。技能级互补显著。
