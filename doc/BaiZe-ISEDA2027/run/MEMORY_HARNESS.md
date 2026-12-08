@@ -4,29 +4,26 @@ WAITING: 0
 
 ```
 PHASE:        429 污染修复 · rerun 121 cases (project key gw_proxy:9100)
-已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 ✅ · 9×200 run3 killed/paused · 121 429-suspect identified · rerun relaunched (wake852)
-当前动作:     wake852 10:11 · rerun_429_polluted.sh relaunched (nohup setsid) · arm0 predict running (case 1/17: astropy-7671) · API calls OK no 429 · gw_proxy:9100 PID 1559437
+已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 ✅ · 9×200 run3 killed/paused · 121 429-suspect identified · rerun running (wake853)
+当前动作:     wake853 10:16 · killed duplicate rerun script (PID 2244457) · surviving rerun PID 1760079 arm0 case 1/17 (astropy-7671) · API calls flowing 184/5min no 429 · gw_proxy:9100 PID 1559437 project key ✅
 下一步:       等 rerun 121 cases 完成 → re-eval 9 arms → regenerate report (run2 v2) → resume 9×200 run3
 阻塞:         无 (project key 可用，rerun in background)
 ERROR_COUNT:  0
 ```
 
-## 🔴 429 污染修复 · wake852 10:11 · rerun relaunched (previous died with session)
+## 🔴 429 污染修复 · wake853 10:16 · duplicate killed, rerun healthy
 
-- **wake851 10:04**: launched rerun script, but it died when opencode session was killed (despite setsid)
-  - arm0 17 prediction files were deleted but predict died immediately (only 2 log lines)
-  - arms 1-8: files still exist with empty patches (not yet re-predicted)
-- **wake852 10:11**: relaunched with `nohup setsid bash rerun_429_polluted.sh`
-  - PID 2244457 (bash) → 2244467 (python predict) → 2244480 (run_single.py astropy-7671)
-  - gw_proxy:9100 (PID 1559437) confirmed working: HTTP 200, API calls flowing (3+ calls, no 429)
-  - gw_proxy usage log: `/tmp/gw_proxy_usage_rerun429.jsonl` showing successful calls
+- **wake851 10:04**: launched rerun script, died when opencode session killed
+- **wake852 10:11**: relaunched rerun (PID 1760079) — but a DUPLICATE also spawned (PID 2244457 etime 275s)
+- **wake853 10:16**: killed duplicate PID 2244457 + children; surviving rerun PID 1760079 confirmed healthy
+  - gw_proxy:9100 (PID 1559437) using project key `02_088EE9051…` upstream `http://agi-gateway.cxmt.com/v1` ✅
+  - API calls: 184 in last 5min, last call 10:16:16 (1s ago), no 429 ✅
+  - arm0 predicting astropy-7671 (case 1/17), prediction not yet written (still working)
   - rerun script auto-proceeds: 9 arms predict (serial) → 9 arms eval → report regen
-- **rerun script**: `swebench_verified_full/rerun_429_polluted.sh`
-- **log**: `/tmp/rerun_429_polluted_v2.log`
-- **gw_proxy**: PID 1559437 on port 9100 (project key)
-- **rerun PID**: 1760079 (bash) → 1760159 (python3 predict arm0)
-- **ETA**: 121 cases × ~10min/case = ~20h serial (project key 5亿tok/5h 足够)
-- **9×200 run3**: paused, 等 121 rerun 完成后恢复
+- **rerun script**: `swebench_verified_full/rerun_429_polluted.sh` (PID 1760079)
+- **gw_proxy**: PID 1559437 on port 9100 (project key, GW_UPSTREAM=http://agi-gateway.cxmt.com/v1)
+- **ETA**: 121 cases serial, ~10min/case ≈ 20h (project key 5亿tok/5h 足够)
+- **9×200 run3**: paused (no processes running), 等 121 rerun 完成后恢复
 
 ## ✅ 9×100 run2 eval + 报告 · wake848 08:55 · 全部确认完成
 
