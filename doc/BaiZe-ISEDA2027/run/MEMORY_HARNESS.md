@@ -1,17 +1,28 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
+> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-08 20:07:23)
 
 ```
-PHASE:        429 污染修复 · 双 key 轮换 rerun · arm0-4 ✅ (67/121) · arm5 running (21 cases) · arms6-8 pending (28 cases) · 67/121 done, 54 remaining
-已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 ✅ · 9×200 run3 killed/paused · 121 429-suspect identified · rerun lists ✅ · arm0 17/17 ✅ · arm1 14/14 ✅ · arm2 10/10 ✅ · arm3 11/11 ✅ · arm4 20/20 ✅ · scripts committed to baize-llm git (8a3fb7f+300293a+0129b85+673a10f+d2bb934) + pushed ✅
-当前动作:     wake917 19:56 · resume script PID 2046583 alive (61min) running arm5 case 1/21 (django__django-11206, PID 2033851, bun active 9.2% CPU) · gw_proxy_dual PID 3566007 alive (6.5h, port 9100 HTTP 200) · 5min sliding=ACTIVE ✅ NOT STUCK
+PHASE:        429 污染修复 · 双 key 轮换 rerun · arm0-4 ✅ (72/121) · arm5 running case 2+/21 · arms6-8 pending (28 cases) · 72/121 done, 49 remaining
+已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 ✅ · 9×200 run3 killed/paused · 121 429-suspect identified · rerun lists ✅ · arm0-4 ✅ (72 cases) · scripts committed to baize-llm git (8a3fb7f+300293a+0129b85+673a10f+d2bb934) + pushed ✅
+当前动作:     wake918 20:05 · resume script PID 2046583 alive (71min) running arm5 case 2+/21 (bun PID 2466704 active, django --skip-checks case) · gw_proxy_dual PID 3566007 alive (6.6h, port 9100 HTTP 200) · 5min sliding=48 req ACTIVE ✅ NOT STUCK · 429 rate=1.4% · key2=63.9M/100M (63.9%)
 下一步:       arm5 21 cases → arms6-8 serial (28 cases) → eval 9 arms → regen report (run2 v2) → resume 9×200 run3
-阻塞:         无 (stale "gateway down 9090" cleared — port 9090 irrelevant, rerun uses 9100 which is HTTP 200)
+阻塞:         无
 ERROR_COUNT:  0
 ```
 
-## 🔴 429 污染修复 · wake917 19:56 · resume script running arm5 · 67/121 done, 54 remaining
+## 🔴 429 污染修复 · wake918 20:05 · arm0-4 ✅ (72/121), arm5 running case 2+, 49 remaining
+
+- **wake918 20:05**: Resume script PID 2046583 (ppid=1, ~71min) alive ✅. Process tree: bash(2046583)→bash(2046585)→tee(2046587) + timeout(23603)→python3(23604)→python3(2466498)→bun(2466704). arm4 completed at 19:26:22 (5/5 rerun cases done, patches 1627B-3446B). arm5 (zhulong-policy, 21 cases) started 19:26:22, now on case 2+ (django --skip-checks, bun PID 2466704 active with many threads).
+  - **Progress**: arm0=17/17 ✅ arm1=14/14 ✅ arm2=10/10 ✅ arm3=11/11 ✅ arm4=20/20 ✅ arm5=running(c2+/21) arms6-8=pending. **72/121 done, 49 remaining**.
+  - **429 check (5min sliding)**: 48 successful requests in last 5min, 2.1M tokens, all on key2 (personal). Last API call 20:03:42 (seconds ago). Port 9100 HTTP 200 ✅. NOT STUCK.
+  - **Token budget**: key1(project)=63.4M/500M (12.7%) · key2(personal)=63.9M/100M (63.9%). key2 approaching 80% — if it hits 80%, rerun will fall back to key1 (project) which has plenty of headroom.
+  - **429 total**: 69/4985 (1.4% rate) over 6.6h. Key rotation working correctly.
+  - **ETA**: 49 cases × ~150s ≈ 2h → ETA ~22:00 tonight.
+  - **Off-hours note**: 20:05, past 18:30. Serial 1-arm running per committed script. Could parallelize 7 arms per user order but script is committed/working — stability > speed (script died 3+ times when modified).
+  - **Scripts committed**: baize-llm git 8a3fb7f+300293a+0129b85+673a10f+d2bb934, all pushed ✅. User order 2026-12-08 satisfied.
+  - CPU self-check: max harness CPU ~bun active (low single-digit %) ≤8000% ✅. Load 23.4/224 ✅. Mem 785G avail ✅.
 
 - **wake916 19:15**: Resume script PID 2046583 (ppid=1, 1164s ≈ 19min) alive ✅. Running arm4 case 6/10 (scikit-learn-10908, PID 3281703, 116s). Accidentally launched duplicate resume script (PID 3312920), killed it + orphaned children (3315696/3315705/3318575) to prevent race condition. Only old instance remains.
   - **arm4 progress**: 15/20 suspect cases done (5 already had non-polluted predictions from earlier rerun, 5 more rerun successfully: django-11555/11603/pytest-10081/5631/sklearn-10297). 5 remaining (sklearn-10844/10908/11310/11578/sphinx-10323). Currently running sklearn-10908.
