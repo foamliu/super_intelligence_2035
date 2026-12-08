@@ -1,7 +1,9 @@
 WAITING: 0
 
-> 🚀 wake#3501b 2026-12-09 01:40 · **报告 v42 复验·GPU6 CUDA 仍挂起**：
-> 复验：GPU6=0MiB（空闲）但 `torch.zeros(1, device='cuda:6')` 40s 超时无响应 → CUDA 驱动死锁未恢复。报告 `reports/report_vision_progress_20261208_zh.html` v42 内容完整（820行/14节/含 McNemar 修正+论文回填+CUDA 诊断+下一步计划），状态准确无需更新。用户令「写中文 HTML 进展报告」持续交付中。**WAITING: 0**。
+> 🚀 wake#3502 2026-12-09 01:50 · **心跳·GPU6 CUDA 驱动死锁仍持续·无新进展可做**：
+> 复验：GPU6=0MiB（空闲）但 `torch.zeros(1, device='cuda:6')` 12s 无输出 → 系统级 CUDA 驱动死锁未恢复。driver=595.91.07，ECC 正常排除硬件故障。GPU5=4MiB（posttrain 槽位·空闲但归属 posttrain 不碰），GPU7=41685MiB（posttrain Mistral·100%）。报告 v42 已交付并 push（commit a96b02a8c0）。全实验闭合·P6 阻塞·无 sudo 无法 reset。**WAITING: 0**。
+
+> 📦 wake#3501b（2026-12-09 01:40·报告 v42 复验）已降级至 `daily-memories-vision/2026-12-09.md`。
 
 > 🚀 wake#3501 2026-12-09 01:30 · **CUDA 驱动系统级死锁诊断 + 报告 v42**：
 > **新发现**：此前报告仅 GPU6 CUDA 挂起。本轮诊断发现**全机所有 GPU 的 新 CUDA 上下文初始化均挂起**（GPU0/5/6 测试 `torch.zeros` → 15-30s 超时无响应）。现有进程（sglang GPU0-3 / vLLM GPU4 / Mistral GPU7）已有上下文正常工作，仅新上下文创建死锁。ECC=0 排除硬件故障。**根因 = 系统级 CUDA 驱动死锁**，需 `sudo nvidia-smi -r` 或重启。
@@ -66,11 +68,11 @@ WAITING: 0
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | 全实验闭合·论文回填中·McNemar 修正完成·报告 v41 · wake#3500 |
+| PHASE | 全实验闭合·论文回填完成·报告 v42 · wake#3502 |
 | WAITING | 0 |
 | 已完成 | 三阶段(1+2+3-P0/P1/P2/P3)✅ · 方法论报告✅ · P0 SFT 71.94%±11.32% p=9.67e-23✅ · P1 −8.6pp **p=0.011 显著负**(修正)✅ · P2 r=64 −8.6pp p=2.4e-05 显著负✅ · P3 tool −6.1pp p=0.034 显著负✅ · P4-aug 70.0%±0% p=0.200 NS✅ · P5 55.0%±0% **p=2.0e-4 显著负**(修正)✅ · P4-sel 69.17%±0% **p=0.121 NS**(修正)✅ · **P4-aug+sel Oracle=87.50% 互补✅** · **McNemar 修正(3处)**✅ · **论文 6_domain_rl.tex 回填(GPU 规模节+表)**✅ · WaveView p=0.008✅ · 报告v41✅ |
 | 当前动作 | McNemar p 值修正 + 论文回填 6_domain_rl.tex 完成 |
 | 下一步 | P6 合并 SFT（阻塞于 GPU6 CUDA）→ 需运维 reset GPU6 → GRPO 改进 → 论文编译验证 |
 | 阻塞 | GPU6 CUDA 初始化挂起（无 sudo 无法 reset）；GPU7 被 posttrain 占用 |
-| 更新 | **2026-12-09 (wake#3500)**：McNemar 修正 3 处·论文回填 6_domain_rl.tex·报告 v41。 |
+| 更新 | **2026-12-09 (wake#3502)**：心跳·GPU6 CUDA 仍死锁·报告 v42 已交付。 |
 > 🚀 wake#3462 2026-12-08 22:31 · **心跳·报告已交付确认**：`reports/report_vision_progress_20261208_zh.html` v34 完整（678行/13节/含Oracle分析）。用户令「把进展、卡点和计划写成中文 HTML 报告」已交付。全实验闭合·GPU6已释放。**WAITING: 0**。
