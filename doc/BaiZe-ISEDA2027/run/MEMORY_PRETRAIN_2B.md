@@ -39,11 +39,11 @@ WAITING: 0 — **🟢 训练长跑健康(iter≈421990/700k·step≈7.83s·0NaN�
 
 **L2 六集 eval @410k（12-07令）**：**✅ 全部完成·L2 Avg=18.17%** · gsm8k=8.0% · math=4.0% · humaneval=18.0% · mbpp=0.0% · bbh=57.0%(boolean_expressions) · mmlu=22.0%(logit-lens) · **420k L2 eval运行中**:gsm8k DONE=4.0%·math 45/100(~74s/item·ETA~21:20→+humaneval/mbpp/bbh/mmlu) · L2 autoqueue(PID3208789) alive
 
-**L1 eval**：L1 autoqueue(PID3110126) · **410k=59.00%** · **420k DONE@17:32:Avg=59.38%**(arc_challenge=36%/arc_easy=63%/boolq=63%/hellaswag=53%/openbookqa=38%/piqa=74%/sciq=87%/winogrande=61%·acc_norm pref·elapsed=5476s) · 已评380k=58.38%/390k=60.62%/400k=60.50%/410k=59.00%/420k=59.38% · L1 autoqueue alive·sleeping300s·等422000
+**L1 eval**：L1 autoqueue(PID3110126) · **410k=59.00%** · **420k DONE@17:32:Avg=59.38%**(arc_challenge=36%/arc_easy=63%/boolq=63%/hellaswag=53%/openbookqa=38%/piqa=74%/sciq=87%/winogrande=61%·acc_norm pref·elapsed=5476s) · 已评380k=58.38%/390k=60.62%/400k=60.50%/410k=59.00%/420k=59.38% · L1 autoqueue alive·sleeping300s·next eval=430k(~明天13:00)
 
 **当前数据口径**: TSV=`configs/blend_s2_preblend.tsv`(9src) · cursor=`cursor_offsets_350k_120shard.json` · 9src/120shard/web40/code40/math20
 
-**下一步**: 训练看护·等L2 420k eval完成(math 45/100→+4set)·等422000 ckpt(~20:18)
+**下一步**: 训练看护·等L2 420k eval完成(math 50/100→+4set)·422000 ckpt已落盘(2k安全ckpt·非eval点)·next eval=430k
 
 ---
 
