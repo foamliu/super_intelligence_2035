@@ -1,15 +1,23 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
+> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-08 14:03:20)
 
 ```
-PHASE:        429 污染修复 · 双 key 轮换 rerun · arm0 17/17 done · arm1 running (13 pending) · arms2-8 pending · 102/121 remaining
-已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 ✅ · 9×200 run3 killed/paused · 121 429-suspect identified · rerun lists ✅ · arm0 17/17 done · gw_proxy_dual.py running (PID 3566007 port 9100) · rerun_429_dualkey.sh relaunched (PID 379932 setsid)
-当前动作:     wake880 13:39 · dual-key proxy PID 3566007 on port 9100 (project key primary + personal key fallback, both HTTP 200) · rerun script PID 379932 running arm1 (13 cases pending, astropy-7671 in progress via cline PID 380266) · API calls flowing: last call 13:42:53 key1 project 0 429s · killed old orphan script PID 3670479 + orphan cline PID 3787979 (astropy-8707) · pre-deleted 17 empty-patch files for arms1-8 · 9×200 run3 no processes ✅
+PHASE:        429 污染修复 · 双 key 轮换 rerun · arm0 17/17 done · arm1 2/14 (usage tracking fixed) · arms2-8 pending · 103/121 remaining
+已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 ✅ · 9×200 run3 killed/paused · 121 429-suspect identified · rerun lists ✅ · arm0 17/17 done · gw_proxy_dual.py running (PID 3566007 port 9100) · rerun_429_dualkey.sh v2 relaunched (PID 1886101 setsid) · GW_USAGE_LOG bug fixed (was pointing to nonexistent per-arm file, now points to /tmp/gw_proxy_dual_usage.jsonl) · pollution check fixed (OR→AND) · astropy-7671 re-run with correct usage (324K tokens, 19 API calls) ✅
+当前动作:     wake881 14:00 · dual-key proxy PID 3566007 on port 9100 (project key primary + personal key fallback, both HTTP 200, 0 429s) · rerun script PID 1886101 running arm1 (12 cases pending) · usage tracking verified working ✅ · 5min sliding window: 91 req, 0 429s, 1.76M tokens ✅ NOT stuck
 下一步:       arm1 completes → arms2-8 serial → re-eval 9 arms → regen report (run2 v2) → resume 9×200 run3
 阻塞:         无 (dual-key proxy + bg script handles everything)
 ERROR_COUNT:  0
 ```
+
+## 🔴 429 污染修复 · wake881 14:00 · GW_USAGE_LOG bug fixed, rerun v2 launched with correct token tracking
+
+- **wake881 14:00**: CRITICAL BUG FIXED — `rerun_429_dualkey.sh` was setting `GW_USAGE_LOG=/tmp/gw_proxy_dual_usage_arm${i}.jsonl` (nonexistent per-arm file) but the dual-key proxy logs to `/tmp/gw_proxy_dual_usage.jsonl` (single shared file). This caused ALL arms 1-8 rerun cases to have `usage=None` in prediction JSONs, violating the user's "采集token使用量" requirement. Also fixed pollution check logic (OR→AND): 429 pollution = patch empty AND tokens=0, not OR (which falsely flagged valid patches with missing usage data as polluted and retried them endlessly).
+  - Fix applied: ① `GW_USAGE_LOG` → `/tmp/gw_proxy_dual_usage.jsonl` (both initial + retry paths) ② pollution check `||` → `&&` ③ killed old script PID 379932 + arm1 processes ④ deleted arm1 astropy-7671 (usage=None) ⑤ relaunched script PID 1886101 ⑥ verified astropy-7671 re-run has correct usage: {input:316K, output:8K, total:324K, n_api_calls:19} ✅
+  - arm0: 17/17 done (personal key, all have proper usage) ✅ · arm1: 2/14 done (astropy-7336 skip + astropy-7671 re-run with usage) · arms2-8: 0 done (pending serial)
+  - Dual-key proxy PID 3566007 healthy: 476 total requests, 91 in last 5min, 0 429s, all on key1 (project) ✅
 
 ## 🔴 429 污染修复 · wake880 13:39 · dual-key rerun relaunched (prev died after 1 case), arm1 in progress
 

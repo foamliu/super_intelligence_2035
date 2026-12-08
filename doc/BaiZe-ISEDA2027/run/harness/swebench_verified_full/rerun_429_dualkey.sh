@@ -58,7 +58,7 @@ for i in 1 2 3 4 5 6 7 8; do
     export RUN_ID_PREFIX="verified_full_ablate_${i}_run2"
     export EVAL_TAG="ablate_${i}_run2_"
     export GW_PROXY_PORT=9100
-    export GW_USAGE_LOG="/tmp/gw_proxy_dual_usage_arm${i}.jsonl"
+    export GW_USAGE_LOG="/tmp/gw_proxy_dual_usage.jsonl"
 
     python3 run_verified_full.py predict \
         --harness "$HARNESS" \
@@ -84,7 +84,7 @@ print(f'{patch},{toks}')
 " 2>/dev/null)
             patch_len=$(echo "$result" | cut -d, -f1)
             tokens=$(echo "$result" | cut -d, -f2)
-            if [ "$patch_len" -eq 0 ] 2>/dev/null || [ "$tokens" -eq 0 ] 2>/dev/null; then
+            if [ "$patch_len" -eq 0 ] 2>/dev/null && [ "$tokens" -eq 0 ] 2>/dev/null; then
                 POLLUTED=$((POLLUTED + 1))
                 echo "  WARN: arm${i} $id still polluted (patch=$patch_len, tokens=$tokens)"
             fi
@@ -115,7 +115,7 @@ print(f'{patch},{toks}')
 " 2>/dev/null)
                 patch_len=$(echo "$result" | cut -d, -f1)
                 tokens=$(echo "$result" | cut -d, -f2)
-                if [ "$patch_len" -eq 0 ] 2>/dev/null || [ "$tokens" -eq 0 ] 2>/dev/null; then
+                if [ "$patch_len" -eq 0 ] 2>/dev/null && [ "$tokens" -eq 0 ] 2>/dev/null; then
                     need_retry=1
                     rm -f "$f"
                 fi
@@ -127,7 +127,7 @@ print(f'{patch},{toks}')
 
         if [ -s "$RETRY_FILE" ]; then
             echo "[$(date '+%H:%M:%S')] arm${i}: retrying $(wc -l < "$RETRY_FILE") cases..."
-            export GW_USAGE_LOG="/tmp/gw_proxy_dual_usage_arm${i}_retry.jsonl"
+            export GW_USAGE_LOG="/tmp/gw_proxy_dual_usage.jsonl"
             python3 run_verified_full.py predict \
                 --harness "$HARNESS" \
                 --workers 1 \
