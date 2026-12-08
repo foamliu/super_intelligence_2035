@@ -1,15 +1,27 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
+> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-09 00:18:32)
 
 ```
-PHASE:        empty-patch parallel rerun RUNNING (~134 remaining, 9 arms parallel, dual-key proxy 9100)
+PHASE:        empty-patch parallel rerun RUNNING (~131 remaining, 9 arms parallel, dual-key proxy 9100)
 已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 v2 ✅ · 121 429-rerun ✅ · 报告 v3 ✅ (dedup self-check PASS) · rerun lists generated (170 cases) · 9×200 run3 partial
-当前动作:     wake934 00:14 · rerun_empty_patch_parallel.sh RUNNING (PID 2946938, 72min) · 36/170 cases done · all 9 arms active · proxy 9100 healthy (486 success/5min, last_success 00:13:21) · 429 intermittent but proxy retrying through · token usage: key1=276.5M key2=185.0M total=461.5M · ETA ~04:30 predict → ~30min eval → ~5min report
+当前动作:     wake935 00:16 · rerun_empty_patch_parallel.sh RUNNING (PID 2946938, 74min) · 39/170 cases done · 8 cline procs active (etime 5-22min, cpu 2-12%, normal for 1800s timeout) · proxy 9100 HTTP 200 (test call 0.26s) · 429 intermittent (wait 1-13s) but proxy retrying through · no completions in last 15min (long cases running, not stuck) · ETA ~04:45 predict → ~30min eval → ~5min report
 下一步:       wait for rerun predict completion → script auto re-eval 9 arms → script auto regenerate v3 report → commit+push
-阻塞:         无 (old port 9090 down but NOT used by rerun; 9100 healthy with 486 success/5min)
+阻塞:         无 (old port 9090 down but NOT used by rerun; 9100 healthy)
 ERROR_COUNT:  0
 ```
+
+## 🔵 wake935 00:16 · rerun progressing · 39/170 done · 8 cline procs active · proxy healthy (test 200/0.26s) · 429 wait 1-13s
+
+- **wake935 00:16**: Verified rerun status. Script PID 2946938, 74min elapsed (started 23:02). 39/170 cases done.
+  - **Per-arm progress**: arm0=2/20, arm1=3/26, arm2=6/27, arm3=2/24, arm4=4/15, arm5=6/18, arm6=4/9, arm7=3/19, arm8=9/12.
+  - **8 cline procs active** (1 arm between cases): etimes 5-22min, CPU 2-12.7%, RSS 198-226MB. NOT STUCK ✅.
+  - **No completions in last 15min**: cases running 5-22min (normal, 1800s timeout). 429 backpressure slows but not blocks.
+  - **Proxy health**: gw_proxy_dual port 9100 HTTP 200. Test call `POST /v1/chat/completions` returned 200 in 0.26s. 429 intermittent (wait 1-13s, fluctuating) but proxy retrying through both keys.
+  - **ETA**: 131 remaining / (39 cases / 74min) ≈ 249min ≈ 4.2h → ~04:30 predict done → ~30min eval → ~5min report → ~05:05 all done.
+  - **Script auto-flow**: rerun_empty_patch_parallel.sh will auto: predict → classify ability_fail/infra → re-eval 9 arms → regenerate v3 report. No manual intervention needed.
+  - CPU self-check: load OK, mem OK ✅.
 
 ## 🔵 wake934 00:14 · rerun progressing · 36/170 done · all 9 arms active · proxy healthy (486 success/5min)
 
