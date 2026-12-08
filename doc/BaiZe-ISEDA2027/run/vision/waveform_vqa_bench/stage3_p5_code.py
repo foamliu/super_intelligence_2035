@@ -338,7 +338,7 @@ def stage_eval(port=30009, n_runs=3, gpu_id=6):
                 "mcnemar_b": b_disc,
                 "mcnemar_c": c_disc,
                 "mcnemar_p": round(p_value, 6),
-                "significant": p_value < 0.05,
+                "significant": bool(p_value < 0.05),
                 "cheat_rate": cheat_rate,
                 "method": "code-augmented VQA: model writes Python code from signal data, code executed, fallback to direct guess",
             }

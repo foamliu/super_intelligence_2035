@@ -1,0 +1,11 @@
+{
+  "p0_mean": 0.7194,
+  "p5_mean": 0.55,
+  "delta": -0.1694,
+  "mcnemar_b": 30,
+  "mcnemar_c": 40,
+  "mcnemar_p": 0.281979,
+  "significant": false,
+  "cheat_rate": 0.0,
+  "method": "code-augmented VQA: model writes Python code from signal data, code executed, fallback to direct guess"
+}
