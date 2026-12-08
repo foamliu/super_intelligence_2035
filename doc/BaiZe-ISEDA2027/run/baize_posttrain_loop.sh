@@ -116,7 +116,11 @@ git_sync_and_push() {
             EXPANDED+=("$F")
         fi
     done
-    PATHS=("${EXPANDED[@]}")
+    # 展开后再过一次白名单（否则传目录会把该目录下非本线的文件一起卷进来）
+    PATHS=()
+    for F in "${EXPANDED[@]}"; do
+        if _pt_in_whitelist "$F"; then PATHS+=("$F"); fi
+    done
     if [ "${#PATHS[@]}" -eq 0 ]; then
         echo "[push] expanded path list is empty - skip this cycle."
         return

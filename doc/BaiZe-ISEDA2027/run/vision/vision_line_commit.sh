@@ -117,7 +117,11 @@ for p in "${PATHS[@]}"; do
   EXPANDED+=("$p")
   fi
 done
-PATHS=("${EXPANDED[@]}")
+# 展开后再过一次白名单/排除（否则传目录 `run/reports` 会把 EXCLUDE_PATHS 里别线的报告一起卷进来）
+PATHS=()
+for p in "${EXPANDED[@]}"; do
+  if in_whitelist "$p"; then PATHS+=("$p"); fi
+done
 
 if [ "${#PATHS[@]}" -eq 0 ]; then
   echo "[vision_line_commit] nothing to commit (vision territory clean vs HEAD)."
