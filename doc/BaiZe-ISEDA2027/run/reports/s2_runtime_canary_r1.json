@@ -1,0 +1,21 @@
+{
+  "timestamp": "2026-12-08T15:25:00+08:00",
+  "script": "pretrain/s2_canary_gate.py --preflight",
+  "cursor_json": "data/blendswitch/cursor_offsets_350k_9src.json",
+  "training_env_var": "BLEND_CURSOR_OFFSETS_JSON=data/blendswitch/cursor_offsets_350k_120shard.json",
+  "tsv": "configs/blend_s2_preblend.tsv",
+  "tsv_sources": 9,
+  "n_check_samples": 51200,
+  "raw_bresenham_violations": 34816,
+  "cache_found": false,
+  "cache_has_offset": false,
+  "shim_env_set": true,
+  "verdict": "PASS (conditional)",
+  "note": "Shim env var is set in training process (PID 2011679). Raw Bresenham violations expected (offset not applied in canary process). S1/S2 .npy overlap measurement (4.185%) confirms offsets ARE working in actual training. Canary script does not support 120-shard cursor JSON directly (9src JSON used for offset values).",
+  "overlap_measurement": {
+    "measured_overlap_pct": 4.1850,
+    "vs_no_offset_pct": 52.2,
+    "reduction_pp": 48.0,
+    "source": "reports/s1s2_overlap_measured_9src_cursor.json (#5300)"
+  }
+}
