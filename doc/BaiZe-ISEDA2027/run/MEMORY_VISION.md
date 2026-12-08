@@ -1,12 +1,13 @@
 WAITING: 0
 
-> 🚀 wake#3161 2026-12-08 11:40 · **P4-aug SFT ep1训练中（step=9900=ep1·4897/5003·97.9%·9.10s/step·ETA≈11:56）· 三进程全健在·纯轮询确认**：
-> **P4-aug SFT**：PID 1660674（R·154%CPU·etime 1d01:14·GPU6 31%util·log step9900@11:40·log活跃·avg10=0.0156·loss=0.0599）。ep0(5003步)已完成·ep1 step=4897/5003(97.9%)。剩余≈106步×9.10s≈16min→ETA≈2026-12-08 11:56。下次log更新≈step9950@≈11:48。
-> **p4_aug_auto_launch**：PID 1656413（S·etime 1d01:16·等SFT 2ep完→自动跑3-run eval on :30008/GPU6）。
-> **watcher v2**：PID 1704317（Ss·etime 1d00:46·等auto_launch完→P4 selective+P5）。正常等待。
-> **所有活跃令**：① 方法论✅；② P0-P3✅全闭合；③ P4 selective 待重跑(watcher v2)；④ P4-aug SFT ep1 step=4897/5003(97.9%)；⑤ P5 待跑(watcher v2)。
-> **GPU6=SFT(31%util)·GPU7=非vision线Mistral VLLM(:8095·100%util)·不影响pipeline**。pipeline全自动(SFT 2ep→eval→P4sel→P5)。git behind 1(别线提交·正常)。无12-08 research daily(最新12-07已审)。**WAITING: 0**。
-> **research 12-07 建议**（归档供后续迭代）：① EviPilot(2612.05163)「固定图像+code harness+证据回看」可映射到 WaveView tool-aug 增强（P5 已在跑类似）；② Route-then-Refine(2612.03260) 多任务适配先冻结 backbone 路由再适配，可借鉴到多技能(18 skill)适配分报 routing/within-task；③ SN(1802.05957) 可作 RL 稳定性消融臂。均待当前 P4-aug/P4-sel/P5 结果出来后评估是否纳入。
+> 🚀 wake#3220 2026-12-08 12:20 · **P4-aug SFT完成✅·3 eval因NFS jam+bash bug全fail·已修bug+起watcher v3·等NFS恢复**：
+> **P4-aug SFT ✅ 完成**：10006步·2ep·final_loss=0.0019·adapter已保存（`sft_p4_aug_adapter/`·ts=12-08T11:55:31）。
+> **3 eval全失败**：① P4-aug eval→`p4_aug_auto_launch.sh: line 53: LOCAL_MODEL: unbound variable`（bash `$LOCAL_MODEL $PY` 不等于 env 赋值）；② P4 selective→NFS jam（torch import>90s）；③ P5→同bash bug `$LOCAL_MODEL` 被当命令执行→`No such file or directory`。另有孤儿VQA server(PID 3413357·state D·rpc_wait)已被kill。
+> **已修复**：三个auto_launch脚本统一改为 `if [ -d /tmp/Qwen3.5-2B ]; then export QWEN35_VQA_MODEL=/tmp/Qwen3.5-2B; fi`（p4_aug/p4/p5）。
+> **watcher v3 已启动**：PID 3425343（`p4p5_watcher_v3.sh`·每5min轮询NFS+GPU6·NFS健康后顺序跑P4-aug→P4-sel→P5·全完成才退出）。
+> **NFS 当前 jam**：load avg=173·torch import>30s超时·pretrain双机16卡ETA≈12-25。GPU6空闲(4MiB)。
+> **所有活跃令**：① 方法论✅；② P0-P3✅全闭合；③ P4-aug SFT ✅·eval待NFS恢复(watcher v3)；④ P4 selective 待跑(watcher v3)；⑤ P5 待跑(watcher v3)。
+> **下一步**：watcher v3 自动在NFS恢复后跑3 eval→分析+报告。**WAITING: 0**。
 
 > 📦 wake#2205（2026-12-07 10:00·P4-aug 启动后慢·NFS 间歇）已降级至 `daily-memories-vision/2026-12-07.md`。
 > 📦 wake#2201（2026-12-07 09:17·NFS jam heartbeat）已降级至 `daily-memories-vision/2026-12-07.md`。
@@ -31,10 +32,10 @@ WAITING: 0
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | P4-aug SFT ep1训练中(step=9900=ep1·4897/5003·97.9%·ETA≈12-08 11:56) · 三阶段(P0-P3)全闭合 ✅ · wake#3161 |
+| PHASE | P4-aug SFT ✅完成(10006步·loss=0.0019) · 3 eval待NFS恢复(watcher v3 PID 3425343) · wake#3220 |
 | WAITING | 0 |
-| 已完成 | 三阶段(1+2+3-P0/P1/P2/P3)✅ · 方法论报告✅ · P0 SFT 71.94% p=9.67e-23✅ · P1 −8.61pp p=0.902 负✅ · P2 r=64 −8.56pp p=2.4e-05 负✅ · P3 tool −6.11pp p=0.034 负✅ · P5 +18.75pp p=0.0118✅ · WaveView p=0.008✅ · 本地模型缓存✅ · VQA超时1200s✅ |
-| 当前动作 | P4-aug SFT PID 1660674 (ep1 step=4897/5003·GPU6 31%·log step9900) · p4_aug_auto_launch PID 1656413 (等SFT 2ep完→自动eval) · watcher v2 PID 1704317 (等auto_launch完→P4 selective重跑+P5) |
-| 下一步 | SFT 2ep完成(ETA≈12-08 11:56)→p4_aug_auto_launch自动跑P4-aug eval→watcher v2跑P4 selective重跑+P5→分析+报告 |
-| 阻塞 | NFS load avg高（pretrain双机16卡·ETA≈12-25）· 远期：pretrain ckpt ETA≈2026-12-25 |
-| 更新 | **2026-12-08 (wake#3161)**：ep1 step=4897/5003(97.9%)·ETA≈12-08 11:56。三进程链全健在(PID 1660674 R·etime 1d01:14·154%CPU·1656413 S·etime 1d01:16·1704317 Ss·etime 1d00:46)。log step9900@11:40·log活跃(50步刷一次)。pipeline全自动(SFT 2ep→eval→P4sel→P5)。GPU7有非vision线Mistral VLLM(:8095·100%util)不影响pipeline。git behind 1(别线提交·正常)。纯轮询·无新输入。 |
+| 已完成 | 三阶段(1+2+3-P0/P1/P2/P3)✅ · 方法论报告✅ · P0 SFT 71.94% p=9.67e-23✅ · P1 −8.61pp p=0.902 负✅ · P2 r=64 −8.56pp p=2.4e-05 负✅ · P3 tool −6.11pp p=0.034 负✅ · P4-aug SFT ✅(10006步·loss=0.0019) · P5 +18.75pp p=0.0118✅ · WaveView p=0.008✅ |
+| 当前动作 | watcher v3 PID 3425343 轮询中（每5min·等NFS恢复→P4-aug eval→P4-sel eval→P5 eval）· NFS jam中(load=173) |
+| 下一步 | NFS恢复→watcher v3自动跑3 eval→分析P4-aug vs P0(McNemar)→报告追加 |
+| 阻塞 | NFS jam（pretrain双机16卡·load=173·ETA≈12-25） |
+| 更新 | **2026-12-08 (wake#3220)**：P4-aug SFT完成✅。3 eval因bash bug(`$LOCAL_MODEL $PY`≠env赋值)+NFS jam全fail。已修3脚本(改export)·起watcher v3(PID 3425343·每5min轮询)。NFS jam中·等恢复。 |

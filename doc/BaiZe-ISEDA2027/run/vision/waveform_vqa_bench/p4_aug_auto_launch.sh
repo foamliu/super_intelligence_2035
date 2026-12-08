@@ -47,9 +47,8 @@ fi
 ADAPTER="$DIR/sft_p4_aug_adapter/adapter_model.safetensors"
 if [ ! -f "$ADAPTER" ]; then
   echo "[p4_aug] Step 2/3: training SFT adapter (~40min)..."
-  LOCAL_MODEL=""
-  [ -d /tmp/Qwen3.5-2B ] && LOCAL_MODEL="QWEN35_VQA_MODEL=/tmp/Qwen3.5-2B"
-  CUDA_VISIBLE_DEVICES=$GPU $LOCAL_MODEL $PY stage3_p4_aug.py --stage sft --gpu "$GPU"
+  if [ -d /tmp/Qwen3.5-2B ]; then export QWEN35_VQA_MODEL=/tmp/Qwen3.5-2B; fi
+  CUDA_VISIBLE_DEVICES=$GPU $PY stage3_p4_aug.py --stage sft --gpu "$GPU"
 else
   echo "[p4_aug] Step 2/3: adapter already exists, skipping training."
 fi
@@ -58,9 +57,8 @@ fi
 SUMMARY="$DIR/sft_p4_aug_3run_summary.json"
 if [ ! -f "$SUMMARY" ]; then
   echo "[p4_aug] Step 3/3: running 3-run eval..."
-  LOCAL_MODEL=""
-  [ -d /tmp/Qwen3.5-2B ] && LOCAL_MODEL="QWEN35_VQA_MODEL=/tmp/Qwen3.5-2B"
-  $LOCAL_MODEL $PY stage3_p4_aug.py --stage eval --port 30008 --n-runs 3 --gpu "$GPU"
+  if [ -d /tmp/Qwen3.5-2B ]; then export QWEN35_VQA_MODEL=/tmp/Qwen3.5-2B; fi
+  $PY stage3_p4_aug.py --stage eval --port 30008 --n-runs 3 --gpu "$GPU"
 else
   echo "[p4_aug] Step 3/3: eval summary already exists, skipping."
 fi

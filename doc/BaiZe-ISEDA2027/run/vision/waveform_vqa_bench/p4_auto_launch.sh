@@ -39,8 +39,7 @@ echo "[p4_auto] NFS healthy. Launching P4 eval."
 
 # 4. Launch P4 eval
 cd "$DIR"
-LOCAL_MODEL=""
-[ -d /tmp/Qwen3.5-2B ] && LOCAL_MODEL="QWEN35_VQA_MODEL=/tmp/Qwen3.5-2B"
-$LOCAL_MODEL $PY stage3_p4_selective.py --stage eval --port "$PORT" --n-runs "$N_RUNS" --gpu "$GPU"
+if [ -d /tmp/Qwen3.5-2B ]; then export QWEN35_VQA_MODEL=/tmp/Qwen3.5-2B; fi
+$PY stage3_p4_selective.py --stage eval --port "$PORT" --n-runs "$N_RUNS" --gpu "$GPU"
 echo "[p4_auto] P4 eval completed."
 exit 0
