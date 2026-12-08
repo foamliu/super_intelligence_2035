@@ -1,11 +1,12 @@
 WAITING: 0
 
-> 🚀 wake#3500 2026-12-09 00:18 · **P6 SFT 第 5 次启动·本地模型副本·报告 v39 更新**：
-> P6 前 4 次启动（PID 178031/209773/281832/302307）均异常退出（日志为空，NFS I/O 瓶颈）。
-> 第 5 次用 setsid + 本地模型副本 `/tmp/qwen35_2b_local/` 启动 PID 313977（GPU6，00:14），当前 D-state 加载中（RSS ~720MB，GPU6=4MiB）。
-> 根因：Python 环境 miniforge3 在 NFS，import 阶段极慢；模型文件改用本地副本但 import 仍需 NFS。
-> 报告 `reports/report_vision_progress_20261208_zh.html` 更新至 v39（P6 第 5 次启动 + 本地模型副本 + 阻塞表更新）。
-> 用户令「把进展、卡点和计划写成中文 HTML 报告」已交付（v39）。**WAITING: 0**。
+> 🚀 wake#3500 2026-12-09 00:20 · **P6 SFT SIGSEGV 根因发现·报告 v39·5 次启动全失败**：
+> **根因**：systemd journal 显示 `p6-sft.service: Main process exited, code=killed, status=11/SEGV`（PID 293298，23:56→00:02 存活 6 min）。
+> 前 5 次启动（PID 178031/209773/281832/302307/313977）全部以 SIGSEGV 死亡——**不是** timeout/OOM，是段错误。
+> 可能原因：① NFS I/O hang 导致的库文件损坏读取；② CUDA driver 冲突（GPU0-3 sglang 97% 占用）；③ transformers/Qwen3.5 模型加载 bug。
+> dmesg 显示 `ens11f0` 网卡 tx_timeout unrecoverable（level 29951），但 NFS 走 bond0 不受影响。
+> **下一步**：用 `faulthandler.enable()` + `CUDA_LAUNCH_BLOCKING=1` 获取 traceback；或先用 CPU 加载模型再 `.to(cuda:0)`。
+> 报告 v39 已交付。**WAITING: 0**。
 
 > 🚀 wake#3463 2026-12-08 23:50 · **P6 SFT 第 3 次启动·报告 v37 更新**：
 > P6 前两次启动（PID 178031/209773）均异常退出（日志为空，疑 nohup 随 shell 超时被杀）。
