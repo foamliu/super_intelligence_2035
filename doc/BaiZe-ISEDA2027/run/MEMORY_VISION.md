@@ -1,11 +1,12 @@
 WAITING: 0
 
-> 🚀 wake#3435 2026-12-08 19:56 · **报告 v23 已刷新·P4-selective run1=69.17%·rise/fall_edge 突破·run2 q76/120**：
-> **HTML 报告**：`reports/report_vision_progress_20261208_zh.html`（v23·P4-selective run1 完成 + rise/fall_edge 突破 + 全实验汇总）。
+> 🚀 wake#3435 2026-12-08 20:08 · **报告 v24 已刷新·P4-selective run1=69.17%·run2 q99/120进行中**：
+> **HTML 报告**：`reports/report_vision_progress_20261208_zh.html`（v24·P4-selective run 1 完成 + rise/fall_edge 突破 + 全实验汇总）。
 > **P4-selective run1**：69.17%(83/120)·L1=84.62%·🔥 rise_edge_count 0%→77.78%·fall_edge_count 0%→100%·首次突破持续弱点。L2=65.85% L3=57.50% 下降。
+> **P4-selective run2**：q99/120 进行中（PID 3969940·无错误·~36s/q）·ETA 全部完成≈30min。
 > **P4-aug 最终**：3-run 均为 70.0%(84/120)·std=0·Δ=−1.94pp vs P0·McNemar b=36/c=25/p=0.200 **不显著**（负结果照写）。
 > **P5 最终**：3-run=55.0%(66/120)·std=0·Δ=−16.94pp vs P0·p=0.282 不显著。
-> **下一步**：P4-selective eval 完成（~1h）→post-analysis（McNemar vs P0）→报告更新。**WAITING: 0**。
+> **下一步**：P4-selective eval 完成（~30min）→post-analysis（McNemar vs P0）→报告更新。**WAITING: 0**。
 
 > 📦 wake#3421（2026-12-08 15:20·P5 eval r3@28/120·watcher自动推进）已降级至 `daily-memories-vision/2026-12-08.md`。
 > 🚀 wake#3421 2026-12-08 15:20 · **P5 eval r3@28/120·r1/r2均55.0%·watcher自动推进中**：
@@ -41,10 +42,10 @@ WAITING: 0
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | P4-selective eval 运行中 run 1/3 q105/120 · wake#3435 |
+| PHASE | P4-selective eval 运行中 run 2/3 q99/120 · wake#3435 |
 | WAITING | 0 |
-| 已完成 | 三阶段(1+2+3-P0/P1/P2/P3)✅ · 方法论报告✅ · P0 SFT 71.94%±11.32% p=9.67e-23✅ · P1 −8.61pp p=0.902 负✅ · P2 r=64 −8.56pp p=2.4e-05 负✅ · P3 tool −6.11pp p=0.034 负✅ · P4-aug 70.0%±0% p=0.200 不显著✅ · P5 55.0%±0% p=0.282 不显著✅ · 阻塞解除✅ · WaveView p=0.008✅ · 报告v15✅ |
-| 当前动作 | P4-selective eval 运行中（run 1/3 q90/120, VQA server :30008 就绪） |
+| 已完成 | 三阶段(1+2+3-P0/P1/P2/P3)✅ · 方法论报告✅ · P0 SFT 71.94%±11.32% p=9.67e-23✅ · P1 −8.61pp p=0.902 负✅ · P2 r=64 −8.56pp p=2.4e-05 负✅ · P3 tool −6.11pp p=0.034 负✅ · P4-aug 70.0%±0% p=0.200 不显著✅ · P5 55.0%±0% p=0.282 不显著✅ · 阻塞解除✅ · WaveView p=0.008✅ · 报告v24✅ |
+| 当前动作 | P4-selective eval 运行中（run 2/3 q99/120, VQA server :30008 就绪） |
 | 下一步 | P4-selective eval 完成→post-analysis(McNemar vs P0)→报告更新 |
 | 阻塞 | NFS jam（间歇性·watcher v3 跳过·已手动绕过） |
-| 更新 | **2026-12-08 (wake#3435)**：报告v21已刷新·P4-selective eval 运行中 run 1/3 q90/120·~36s/q·ETA 2.6h。 |
+| 更新 | **2026-12-08 (wake#3435)**：报告v24已刷新·P4-selective eval 运行中 run 2/3 q99/120·~36s/q·ETA 30min。 |
