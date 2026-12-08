@@ -3,13 +3,19 @@
 WAITING: 0
 
 ```
-PHASE:        429 污染修复 · rerun 121 cases (personal key gw_proxy:9100 → agi-gateway/token)
-已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 ✅ · 9×200 run3 killed/paused · 121 429-suspect identified · project key 429 storm → switched to personal key · report gen script updated with "run2 v2" annotation
-当前动作:     wake874 12:10 · rerun PID 3793970 (ppid=1, etimes=2297s≈38min) healthy · arm0 predict 7/17 done (all non-empty patches, last=django-11239 11:46) · case 8/17 (django-11276/html.escape) in progress (cline PID 708844, etimes=1371s≈23min, actively calling API) · gw_proxy:9100 PID 3695586 personal key ✅ · 1462 API calls, 59.5M/100M tok (59.5%), 0 429s, last call 12:10:13 (active) · 5min sliding window: 10+ successful calls, 0 429s ✅ NOT stuck · load 24.90/224 · mem 1147G/2015G avail 806G · harness top CPU=cline 3.5% (≤8000% ✅) · 9×200 run3 no processes ✅ · progress: 7/121
-下一步:       rerun continues in background · personal key budget 40.5M remaining, exhausts ~13:30 (~11 more cases) → pause until 16:33 window reset or 18:30 dual-key · after 121 cases done → re-eval 9 arms → regenerate report (run2 v2) → resume 9×200 run3
-阻塞:         无 (personal key 可用，rerun in background；token budget ~11 cases left before ~13:30 exhaustion)
+PHASE:        429 污染修复 · rerun 121 cases · arm0 14/17 done (personal key) → arms1-8 pending (project key, script launched)
+已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 ✅ · 9×200 run3 killed/paused · 121 429-suspect identified · arm0 14/17 rerun done (personal key) · background rerun script launched (PID 3387191)
+当前动作:     wake875 12:24 · arm0 14/17 done (personal key, 69.4M/100M tok, 3 remaining) · bg script PID 3387191 waiting for arm0 to finish → will switch to project key (currently 429, resets ~12:47) → run arms1-8 serial → re-eval 9 arms → regen report · 9×200 run3 no processes ✅
+下一步:       arm0 finishes (~15min) → script switches gw_proxy to project key → arms1-8 (104 cases, ~6h) → re-eval → report (run2 v2) → resume 9×200 run3
+阻塞:         无 (bg script handles key switching + retry; project key resets ~12:47)
 ERROR_COUNT:  0
 ```
+
+## 🔴 429 污染修复 · wake875 12:24 · arm0 14/17 done, bg rerun script launched (PID 3387191), project key 429 resets ~12:47
+
+- **wake875 12:24**: arm0 14/17 rerun done (personal key, 69.4M/100M tok = 69%, 3 remaining) · predict PID 3794059 still running currently on pydata__xarray-2905 · gw_proxy:9100 PID 3695586 personal key ✅ 0 429s · **Background rerun script launched** (PID 3387191, setsid): waits for arm0 → kills personal key gw_proxy → waits for project key 429 to reset (~12:47) → starts project key gw_proxy:9100 → runs arms1-8 serial (104 cases) → re-eval 9 arms → regen report · project key currently 429 "额度已用完，请等待22分钟" → resets ~12:47 ✅ · 9×200 run3 no processes ✅ · load ~25/224 · harness top CPU=cline 3.5% (≤8000% ✅)
+- **ETA**: arm0 3 remaining ~15min → project key reset ~12:47 (concurrent) → arms1-8 = 104 cases × ~3.71M tok = 386M < 500M project budget ✅ · serial @ ~2min/case = ~3.5h → completes ~16:30 · re-eval ~30min → report ~5min → **all done ~17:00**
+- **Token budget**: personal key 69.4M/100M (69%), 30.6M remaining (enough for arm0's 3 cases) · project key 0M/500M (resets ~12:47, 500M available for arms1-8)
 
 ## 🔴 429 污染修复 · wake874 12:10 · rerun healthy, arm0 7/17 done, case 8/17 in progress (23min), 0 429s, token 59.5%
 
