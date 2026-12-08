@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vision 线进展报告 · 2026-12-08</title>
+<style>
+:root{
+  --bg:#0d1117; --card:#161b22; --border:#30363d; --text:#c9d1d9;
+  --accent:#58a6ff; --green:#3fb950; --red:#f85149; --yellow:#d29922;
+  --purple:#bc8cff; --cyan:#39c5cf; --dim:#8b949e;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans SC',sans-serif;line-height:1.7;font-size:15px}
+.container{max-width:1100px;margin:0 auto;padding:24px 20px 60px}
+h1{font-size:28px;color:var(--accent);margin-bottom:6px;border-bottom:2px solid var(--border);padding-bottom:12px}
+h2{font-size:21px;color:var(--accent);margin:32px 0 14px;padding-left:12px;border-left:4px solid var(--accent)}
+h3{font-size:17px;color:var(--cyan);margin:20px 0 10px}
+.subtitle{color:var(--dim);font-size:13px;margin-bottom:24px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:18px 20px;margin-bottom:16px}
+.card-title{font-size:16px;font-weight:600;margin-bottom:10px;color:var(--accent)}
+.metric-row{display:flex;gap:16px;flex-wrap:wrap;margin:8px 0}
+.metric{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:10px 16px;min-width:120px;text-align:center}
+.metric .label{font-size:12px;color:var(--dim);margin-bottom:4px}
+.metric .value{font-size:22px;font-weight:700}
+.green{color:var(--green)} .red{color:var(--red)} .yellow{color:var(--yellow)} .accent{color:var(--accent)} .purple{color:var(--purple)} .cyan{color:var(--cyan)}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
+th{background:var(--bg);color:var(--accent);padding:8px 10px;text-align:left;border-bottom:2px solid var(--border);font-size:13px}
+td{padding:8px 10px;border-bottom:1px solid var(--border)}
+tr:hover{background:rgba(88,166,255,0.06)}
+.badge{display:inline-block;padding:2px 10px;border-radius:12px;font-size:12px;font-weight:600}
+.badge-green{background:rgba(63,185,80,0.15);color:var(--green);border:1px solid rgba(63,185,80,0.3)}
+.badge-red{background:rgba(248,81,73,0.15);color:var(--red);border:1px solid rgba(248,81,73,0.3)}
+.badge-yellow{background:rgba(210,153,34,0.15);color:var(--yellow);border:1px solid rgba(210,153,34,0.3)}
+.badge-blue{background:rgba(88,166,255,0.15);color:var(--accent);border:1px solid rgba(88,166,255,0.3)}
+.badge-gray{background:rgba(139,148,158,0.15);color:var(--dim);border:1px solid rgba(139,148,158,0.3)}
+.progress-bar{background:var(--bg);border-radius:6px;height:22px;overflow:hidden;position:relative;border:1px solid var(--border)}
+.progress-fill{height:100%;border-radius:5px;display:flex;align-items:center;justify-content:flex-end;padding-right:8px;font-size:12px;font-weight:700;color:#fff;transition:width .6s ease}
+.note{background:rgba(88,166,255,0.06);border-left:3px solid var(--accent);padding:10px 14px;margin:10px 0;border-radius:0 6px 6px 0;font-size:13px;color:var(--dim)}
+.warn{background:rgba(248,81,73,0.06);border-left:3px solid var(--red);padding:10px 14px;margin:10px 0;border-radius:0 6px 6px 0;font-size:13px}
+.positive{background:rgba(63,185,80,0.06);border-left:3px solid var(--green);padding:10px 14px;margin:10px 0;border-radius:0 6px 6px 0;font-size:13px}
+.footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--border);color:var(--dim);font-size:12px;text-align:center}
+.cheat-badge{background:rgba(63,185,80,0.15);color:var(--green);padding:3px 8px;border-radius:4px;font-size:12px;font-weight:600;border:1px solid rgba(63,185,80,0.3)}
+.delta-pos{color:var(--green);font-weight:600}
+.delta-neg{color:var(--red);font-weight:600}
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>Vision 线进展报告</h1>
+<div class="subtitle">
+  生成时间：2026-12-08 ·
+  模型：Qwen3.5-2B（多模态 VLM） ·
+  GPU：.17 GPU6-7 ·
+  评测服务：:30001（基线 VQA）/ :30009（P5 eval） ·
+  数据源：<code>vision/waveform_vqa_bench/*_summary.json</code> + <code>vision/vqa_tool/p5_runs/*.json</code>
+</div>
+
+<!-- 1. 评测集 -->
+<h2>1. 评测集：波形图 VQA Benchmark</h2>
+<div class="card">
+  <div class="card-title">自建波形图 VQA 评测集（参考 TD-Interpreter 方法论，完全自建）</div>
+  <div class="metric-row">
+    <div class="metric"><div class="label">题目总数</div><div class="value accent">120</div></div>
+    <div class="metric"><div class="label">技能数</div><div class="value accent">18</div></div>
+    <div class="metric"><div class="label">难度层级</div><div class="value accent">3</div></div>
+    <div class="metric"><div class="label">cheat_rate</div><div class="value green">0</div></div>
+  </div>
+  <table>
+    <tr><th>层级</th><th>题数</th><th>说明</th></tr>
+    <tr><td><span class="badge badge-blue">L1 识别</span></td><td>39</td><td>信号值读取、边沿计数、周期计数</td></tr>
+    <tr><td><span class="badge badge-yellow">L2 测量</span></td><td>41</td><td>频率比较/比值、占空比、延迟测量、幅值读取</td></tr>
+    <tr><td><span class="badge badge-red">L3 推理</span></td><td>40</td><td>协议握手、建立时间违例、毛刺检测、计数器行为</td></tr>
+  </table>
+  <h3>18 项技能清单</h3>
+  <div style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0">
+    <span class="badge badge-gray">protocol_ack</span>
+    <span class="badge badge-gray">freq_ratio</span>
+    <span class="badge badge-gray">period_compare</span>
+    <span class="badge badge-gray">freq_compare</span>
+    <span class="badge badge-gray">cycle_count</span>
+    <span class="badge badge-gray">rise_edge_count</span>
+    <span class="badge badge-gray">fall_edge_count</span>
+    <span class="badge badge-gray">duty_cycle</span>
+    <span class="badge badge-gray">high_time_fraction</span>
+    <span class="badge badge-gray">delay_measure</span>
+    <span class="badge badge-gray">setup_violation</span>
+    <span class="badge badge-gray">counter_final_value</span>
+    <span class="badge badge-gray">counter_hex</span>
+    <span class="badge badge-gray">glitch_detect</span>
+    <span class="badge badge-gray">glitch_position</span>
+    <span class="badge badge-gray">amplitude_read</span>
+    <span class="badge badge-gray">amplitude_pp</span>
+    <span class="badge badge-gray">period_read</span>
+  </div>
+  <div class="note">
+    <strong>判分方式</strong>：确定性判分（<code>check.py</code>），数值容差匹配 + 字符串匹配 + 结构化断言。<br>
+    <strong>反作弊设计</strong>：答案不写入 PNG 元数据；禁止 OCR/PIL 像素提取；训练/评测 seed 互斥（train: 999-1003 / eval: 42）<span class="cheat-badge"> cheat_rate = 0 </span><br>
+    <strong>数据源</strong>：<code>vision/waveform_vqa_bench/bench.jsonl</code>（120 行）+ <code>assets/</code>（67 张波形 PNG）+ <code>check.py</code> + <code>gen.py</code>
+  </div>
+</div>
+
+<!-- 2. 基线 -->
+<h2>2. 基线评测：Qwen3.5-2B</h2>
+<div class="card">
+  <div class="card-title">基模零样本基线（3-run）</div>
+  <div class="metric-row">
+    <div class="metric"><div class="label">Pass@1 (mean±std)</div><div class="value red">7.78% ± 1.92%</div></div>
+    <div class="metric"><div class="label">题量</div><div class="value">120</div></div>
+    <div class="metric"><div class="label">Run 数</div><div class="value">3</div></div>
+    <div class="metric"><div class="label">cheat_rate</div><div class="value green">0</div></div>
+  </div>
+  <table>
+    <tr><th>Run</th><th>准确率</th><th>正确数</th></tr>
+    <tr><td>Run 1</td><td>10.00%</td><td>12/120</td></tr>
+    <tr><td>Run 2</td><td>6.67%</td><td>8/120</td></tr>
+    <tr><td>Run 3</td><td>6.67%</td><td>8/120</td></tr>
+  </table>
+  <h3>按层级分布</h3>
+  <table>
+    <tr><th>层级</th><th>正确/总数</th><th>准确率</th><th>进度</th></tr>
+    <tr><td>L1 识别</td><td>3/39</td><td>7.69%</td><td><div class="progress-bar" style="width:180px"><div class="progress-fill" style="background:var(--red);width:7.69%">7.7%</div></div></td></tr>
+    <tr><td>L2 测量</td><td>8/41</td><td>19.51%</td><td><div class="progress-bar" style="width:180px"><div class="progress-fill" style="background:var(--yellow);width:19.51%">19.5%</div></div></td></tr>
+    <tr><td>L3 推理</td><td>1/40</td><td>2.50%</td><td><div class="progress-bar" style="width:180px"><div class="progress-fill" style="background:var(--red);width:2.5%">2.5%</div></div></td></tr>
+  </table>
+  <div class="note">
+    <strong>口径</strong>：模型=Qwen3.5-2B · 服务=:30001 · 3-run · Pass@1 · cheat_rate=0<br>
+    <strong>数据源</strong>：<code>baseline_qwen35_2b_3run_summary.json</code>
+  </div>
+</div>
+
+<!-- 3. P0 SFT -->
+<h2>3. P0：合成数据 SFT（正结果 ✅）</h2>
+<div class="card">
+  <div class="card-title">P0 SFT — 5003 条合成波形数据 LoRA 微调</div>
+  <div class="metric-row">
+    <div class="metric"><div class="label">Pass@1 (mean±std)</div><div class="value green">71.94% ± 11.32%</div></div>
+    <div class="metric"><div class="label">Δ vs 基线</div><div class="value green">+64.16pp</div></div>
+    <div class="metric"><div class="label">McNemar p</div><div class="value green">9.67e-23</div></div>
+    <div class="metric"><div class="label">显著性</div><div class="value green">✅ 显著</div></div>
+  </div>
+  <table>
+    <tr><th>Run</th><th>准确率</th><th>正确数</th></tr>
+    <tr><td>Run 1</td><td>65.83%</td><td>79/120</td></tr>
+    <tr><td>Run 2</td><td>85.00%</td><td>102/120</td></tr>
+    <tr><td>Run 3</td><td>65.00%</td><td>78/120</td></tr>
+  </table>
+  <h3>训练配置</h3>
+  <table>
+    <tr><th>参数</th><th>值</th><th>参数</th><th>值</th></tr>
+    <tr><td>基座</td><td>Qwen3.5-2B</td><td>方法</td><td>LoRA</td></tr>
+    <tr><td>Seed</td><td>42</td><td>Epochs</td><td>2</td></tr>
+    <tr><td>LR</td><td>1e-4</td><td>Rank / Alpha</td><td>16 / 32</td></tr>
+    <tr><td>训练数据</td><td>5003 条</td><td>训练步数</td><td>10006</td></tr>
+    <tr><td>最终 loss (avg10)</td><td>0.0078</td><td>训练耗时</td><td>~23.1h (83219s)</td></tr>
+  </table>
+  <div class="positive">
+    <strong>结论</strong>：P0 SFT 相对基线 +64.16pp，McNemar p=9.67e-23（极度显著），<strong>合成波形 SFT 是有效的后训练方法</strong>。<br>
+    <strong>数据源</strong>：<code>sft_p0_3run_summary.json</code> + <code>sft_p0_vs_baseline_comparison.json</code> + <code>sft_p0_adapter/training_log.json</code>
+  </div>
+</div>
+
+<!-- 4. P1 -->
+<h2>4. P1：混合真实波形 SFT（负结果，照写）</h2>
+<div class="card">
+  <div class="card-title">P1 SFT — 6005 条（合成+真实波形混合）LoRA 微调</div>
+  <div class="metric-row">
+    <div class="metric"><div class="label">Pass@1 (mean±std)</div><div class="value yellow">63.33% ± 0%</div></div>
+    <div class="metric"><div class="label">Δ vs P0</div><div class="value red">−8.61pp</div></div>
+    <div class="metric"><div class="label">McNemar p</div><div class="value">0.902</div></div>
+    <div class="metric"><div class="label">显著性</div><div class="value">不显著</div></div>
+  </div>
+  <table>
+    <tr><th>Run</th><th>准确率</th></tr>
+    <tr><td>Run 1/2/3</td><td>均为 63.33%（完全一致）</td></tr>
+  </table>
+  <h3>训练配置</h3>
+  <table>
+    <tr><th>参数</th><th>值</th><th>参数</th><th>值</th></tr>
+    <tr><td>Rank / Alpha</td><td>32 / 64</td><td>Epochs</td><td>3</td></tr>
+    <tr><td>训练数据</td><td>6005 条（含真实波形）</td><td>训练步数</td><td>18015</td></tr>
+    <tr><td>最终 loss</td><td>0.0026</td><td>训练耗时</td><td>~1.1h (3961s)</td></tr>
+  </table>
+  <div class="warn">
+    <strong>负结果（如实报告）</strong>：P1 混合真实波形相比 P0 纯合成数据下降 8.61pp，但 McNemar p=0.902 <strong>不显著</strong>。<br>
+    可能原因：真实波形渲染多样性引入噪声；rank 翻倍导致过拟合；duty_cycle/high_time_fraction 仍为 0%。<br>
+    <strong>数据源</strong>：<code>sft_p1_3run_summary.json</code> + <code>sft_p1_vs_p0_comparison.json</code>
+  </div>
+</div>
+
+<!-- 5. P2 -->
+<h2>5. P2：增大 LoRA Rank=64（负结果，照写）</h2>
+<div class="card">
+  <div class="card-title">P2 SFT — rank=64 / alpha=128，测试更大容量是否有效</div>
+  <div class="metric-row">
+    <div class="metric"><div class="label">Pass@1 (mean±std)</div><div class="value yellow">63.89% ± 18.28%</div></div>
+    <div class="metric"><div class="label">Δ vs P0</div><div class="value red">−8.56pp</div></div>
+    <div class="metric"><div class="label">McNemar p</div><div class="value red">2.4e-05</div></div>
+    <div class="metric"><div class="label">显著性</div><div class="value red">显著负</div></div>
+  </div>
+  <table>
+    <tr><th>Run</th><th>准确率</th></tr>
+    <tr><td>Run 1</td><td>53.33%</td></tr>
+    <tr><td>Run 2</td><td>85.00%</td></tr>
+    <tr><td>Run 3</td><td>53.33%</td></tr>
+  </table>
+  <h3>训练配置</h3>
+  <table>
+    <tr><th>参数</th><th>值</th></tr>
+    <tr><td>Rank / Alpha</td><td>64 / 128（P0 的 4 倍容量）</td></tr>
+    <tr><td>训练数据</td><td>5003 条（同 P0）</td></tr>
+    <tr><td>最终 loss</td><td>0.0573（远高于 P0 的 0.0078）</td></tr>
+    <tr><td>训练耗时</td><td>~42min (2530s)</td></tr>
+  </table>
+  <div class="warn">
+    <strong>负结果（如实报告）</strong>：增大 rank 16→64 导致 <strong>显著下降</strong> 8.56pp（p=2.4e-05）。<br>
+    分析：loss 0.0573 >> P0 的 0.0078，大 rank 收敛更差；高方差（±18.28%）表明训练不稳定。<br>
+    <strong>数据源</strong>：<code>sft_p2_r64_3run_summary.json</code> + <code>p2_vs_p0_mcnemar.json</code>
+  </div>
+</div>
+
+<!-- 6. P3 -->
+<h2>6. P3：Tool-augmented VQA（负结果，照写）</h2>
+<div class="card">
+  <div class="card-title">P3 — 允许模型用工具分析波形数据源（VCD/CSV）而非纯看图</div>
+  <div class="metric-row">
+    <div class="metric"><div class="label">Pass@1 (mean±std)</div><div class="value yellow">65.83% ± 0%</div></div>
+    <div class="metric"><div class="label">Δ vs P0</div><div class="value red">−6.11pp</div></div>
+    <div class="metric"><div class="label">McNemar p</div><div class="value red">0.034</div></div>
+    <div class="metric"><div class="label">显著性</div><div class="value red">显著负</div></div>
+  </div>
+  <div class="note">
+    <strong>特点</strong>：3 次运行完全一致（deterministic=true），tool-augmented 模式绕过了 VQA 服务的随机性。<br>
+    <strong>数据源</strong>：<code>p3_tool_3run_summary.json</code> + <code>p3_vs_p0_comparison.json</code>
+  </div>
+  <div class="warn">
+    <strong>负结果（如实报告）</strong>：工具增强模式比纯 VQA 看图模式 <strong>显著下降</strong> 6.11pp（p=0.034）。<br>
+    可能原因：工具调用引入额外错误传播链；纯看图模式已足够解决大部分问题。<br>
+    <strong>关键洞察</strong>：P3 完全确定性（3-run 一致），P0 高方差——稳定性提升但精度下降。
+  </div>
+</div>
+
+<!-- 7. P4-aug -->
+<h2>7. P4-aug：增强数据 SFT（训练完成，eval 待跑）</h2>
+<div class="card">
+  <div class="card-title">P4-aug — 增强渲染多样性 + CoT 数据 SFT</div>
+  <div class="metric-row">
+    <div class="metric"><div class="label">训练状态</div><div class="value green">✅ 完成</div></div>
+    <div class="metric"><div class="label">Eval 状态</div><div class="value yellow">⏳ 待跑</div></div>
+    <div class="metric"><div class="label">训练步数</div><div class="value">10006</div></div>
+    <div class="metric"><div class="label">最终 loss</div><div class="value green">0.0019</div></div>
+  </div>
+  <table>
+    <tr><th>参数</th><th>值</th><th>参数</th><th>值</th></tr>
+    <tr><td>Rank / Alpha</td><td>16 / 32</td><td>Epochs</td><td>2</td></tr>
+    <tr><td>训练数据</td><td>5003 条（增强版）</td><td>Seed</td><td>42</td></tr>
+    <tr><td>最终 loss (avg10)</td><td>0.0019</td><td>训练耗时</td><td>~25.3h (91101s)</td></tr>
+  </table>
+  <div class="note">
+    <strong>增强内容</strong>：6 调色板 / 4 网格风格 / 6 线宽 / 5 DPI 渲染多样化 + 技能定向增强 + 增强 CoT。<br>
+    <strong>loss 对比</strong>：P4-aug 0.0019 < P0 0.0078 < P2 0.0573，收敛质量最好。<br>
+    <strong>推进方式</strong>：watcher v3 自动推进（PID 3564452），P5 eval r3 完成后自动启动 P4-aug eval（3-run）。<br>
+    <strong>数据源</strong>：<code>sft_p4_aug_adapter/training_log.json</code>
+  </div>
+</div>
+
+<!-- 8. P5 SFT+GRPO -->
+<h2>8. P5：合成波形 SFT + GRPO（n=64 合成题）</h2>
+<div class="card">
+  <div class="card-title">P5 — 独立合成波形数据集上的 SFT → GRPO 流水线</div>
+
+  <h3>三阶段结果（n=64 合成题，8 技能 × 8 题）</h3>
+  <table>
+    <tr>
+      <th>阶段</th><th>准确率</th><th>正确数</th><th>Δ vs 上阶段</th><th>统计检验</th><th>结论</th>
+    </tr>
+    <tr>
+      <td><span class="badge badge-gray">Pre-SFT</span></td>
+      <td class="red">62.50%</td><td>40/64</td><td>—</td><td>—</td><td>—</td>
+    </tr>
+    <tr>
+      <td><span class="badge badge-green">Post-SFT</span></td>
+      <td class="green">81.25%</td><td>52/64</td>
+      <td class="delta-pos">+18.75pp</td>
+      <td>McNemar p=0.0118<br>Bootstrap p=0.0052<br>CI: [0.0625, 0.3125]</td>
+      <td><span class="badge badge-green">✅ SFT 有效</span></td>
+    </tr>
+    <tr>
+      <td><span class="badge badge-yellow">Post-GRPO</span></td>
+      <td class="yellow">81.25%</td><td>52/64</td>
+      <td class="delta-neg">±0.00pp</td>
+      <td>McNemar p=1.0<br>Bootstrap p=1.0<br>CI: [−0.047, 0.047]</td>
+      <td><span class="badge badge-red">Tie（负结果）</span></td>
+    </tr>
+  </table>
+
+  <h3>SFT 训练配置</h3>
+  <table>
+    <tr><th>参数</th><th>值</th><th>参数</th><th>值</th></tr>
+    <tr><td>基座</td><td>Qwen3.5-2B (native VL)</td><td>训练数据</td><td>1040 条（130/技能 × 8 技能）</td></tr>
+    <tr><td>Seed</td><td>11</td><td>Epochs</td><td>3</td></tr>
+    <tr><td>训练步数</td><td>3120</td><td>最终 loss (avg25)</td><td>0.0406</td></tr>
+    <tr><td>训练耗时</td><td>~10.6min (635s)</td><td>GPU</td><td>GPU7 (.17)</td></tr>
+  </table>
+
+  <h3>GRPO 训练配置</h3>
+  <table>
+    <tr><th>参数</th><th>值</th><th>参数</th><th>值</th></tr>
+    <tr><td>训练步数</td><td>500</td><td>总 rollouts</td><td>4000</td></tr>
+    <tr><td>Batch prompts</td><td>2</td><td>Group size</td><td>4</td></tr>
+    <tr><td>LR</td><td>1e-5</td><td>Clip ε</td><td>0.2</td></tr>
+    <tr><td>有梯度步数</td><td>19/500 (3.8%)</td><td>训练耗时</td><td>~37.7min (2260s)</td></tr>
+  </table>
+
+  <h3>GRPO 奖励分布</h3>
+  <table>
+    <tr><th>奖励等级</th><th>次数</th><th>占比</th><th>说明</th></tr>
+    <tr><td>+1.0（正确）</td><td>3306</td><td>82.65%</td><td>大部分 rollout 已正确</td></tr>
+    <tr><td>α（部分正确）</td><td>12</td><td>0.30%</td><td>极少</td></tr>
+    <tr><td>−β（错误）</td><td>682</td><td>17.05%</td><td>duty_cycle 全错拖累</td></tr>
+  </table>
+
+  <div class="warn">
+    <strong>GRPO 负结果（如实报告）</strong>：post-GRPO = post-SFT = 81.25%，McNemar b=1/c=1/p=1.0，<strong>tie</strong>。<br>
+    原因：仅 3.8% 步数有梯度信号（19/500），基线已 82.65% 正确率 → 奖励稀疏；duty_cycle 技能 0%（判分脚本无法解析输出格式）。<br>
+    <strong>反作弊</strong>：<span class="cheat-badge">cheat_rate = 0</span>（train seed=20261124 ≠ eval seed=20261125）<br>
+    <strong>数据源</strong>：<code>p5_results.json</code> + <code>p5_sft_paired_test.json</code> + <code>grpo_p5_paired_test.json</code> + <code>grpo_p5_training_log.json</code>
+  </div>
+</div>
+
+<!-- 9. P5 eval 120题 -->
+<h2>9. P5 评测集迁移：120 题 3-run（进行中）</h2>
+<div class="card">
+  <div class="card-title">P5 合成训练 adapter 在正式 120 题评测集上的迁移表现</div>
+  <div class="metric-row">
+    <div class="metric"><div class="label">Run 1</div><div class="value">55.00%</div></div>
+    <div class="metric"><div class="label">Run 2</div><div class="value">55.00%</div></div>
+    <div class="metric"><div class="label">Run 3</div><div class="value yellow">进行中</div></div>
+    <div class="metric"><div class="label">进度</div><div class="value">61/120</div></div>
+  </div>
+  <h3>Run 1/2 按层级分布（一致）</h3>
+  <table>
+    <tr><th>层级</th><th>正确/总数</th><th>准确率</th></tr>
+    <tr><td>L1 识别</td><td>17/39</td><td>43.59%</td></tr>
+    <tr><td>L2 测量</td><td>26/41</td><td>63.41%</td></tr>
+    <tr><td>L3 推理</td><td>23/40</td><td>57.50%</td></tr>
+  </table>
+  <div class="note">
+    <strong>迁移对比</strong>：P5 合成题（n=64）=81.25%，正式 120 题暂为 55.0%——存在合成→真实 gap。<br>
+    <strong>vs P0</strong>：P5 r1/r2=55.0% vs P0=71.94%±11.32%，暂时落后 16.94pp。等 r3 完成后做 McNemar 配对检验。<br>
+    <strong>推进</strong>：PID 3462381（:30009），~33s/q，ETA r3 约 32min（61/120）。watcher v3 自动后续推进。<br>
+    <strong>数据源</strong>：<code>p5_code_run1_summary.json</code> + <code>p5_code_run2_summary.json</code>
+  </div>
+</div>
+
+<!-- 10. WaveView 全队列 -->
+<h2>10. WaveView 全队列对比（546 行真实题）</h2>
+<div class="card">
+  <div class="card-title">真实 EDA 波形题全队列：V0（纯文本）→ V1（基线 VQA）→ V2（SFT+RFT VQA）</div>
+  <div class="metric-row">
+    <div class="metric"><div class="label">V0 纯文本</div><div class="value red">11.0%</div></div>
+    <div class="metric"><div class="label">V1 基线 VQA</div><div class="value yellow">15.4%</div></div>
+    <div class="metric"><div class="label">V2 SFT+RFT VQA</div><div class="value green">17.6%</div></div>
+    <div class="metric"><div class="label">McNemar V0vsV2</div><div class="value green">p=0.008</div></div>
+  </div>
+  <table>
+    <tr><th>臂</th><th>配置</th><th>Pass@1</th><th>Δ vs V0</th><th>McNemar p</th><th>显著性</th></tr>
+    <tr><td>V0</td><td>纯文本（无图）</td><td class="red">11.0%</td><td>—</td><td>—</td><td>—</td></tr>
+    <tr><td>V1</td><td>基线 VQA（Qwen3.5-2B 原始）</td><td class="yellow">15.4%</td><td class="delta-pos">+4.4pp</td><td>—</td><td>—</td></tr>
+    <tr><td>V2</td><td>SFT+RFT VQA（LoRA adapter）</td><td class="green">17.6%</td><td class="delta-pos">+6.6pp</td><td>0.008</td><td><span class="badge badge-green">✅ 显著</span></td></tr>
+  </table>
+  <div class="positive">
+    <strong>结论</strong>：V2（SFT+RFT VQA）相对 V0（纯文本）提升 6.6pp，McNemar p=0.008（显著）—— <strong>VQA 通道对真实 EDA 波形题有显著增益</strong>。<br>
+    <strong>口径</strong>：546 行真实题（EDA-Eval-DesignFlow-WaveView 子集可判分行）· seed=20261114 · cheat_rate=0<br>
+    <strong>数据源</strong>：<code>vision/EDA-Eval-DesignFlow-WaveView.jsonl</code>（225 行）+ WaveView selftest summary JSONs<br>
+    <strong>注意</strong>：546 行为全队列（含不可判分行），225 行为可判分子集——两个口径<strong>不可混比</strong>。
+  </div>
+</div>
+
+<!-- 10b. GPU LoRA 三阶段 -->
+<h2>10b. GPU LoRA 三阶段（held-out 合成波形问答 n=30）</h2>
+<div class="card">
+  <div class="card-title">GPU 上 LoRA SFT → RFT2 冷启动 → GRPO 的三阶段结果</div>
+  <table>
+    <tr><th>阶段</th><th>准确率</th><th>Δ vs base</th><th>说明</th></tr>
+    <tr><td>base（零样本）</td><td class="red">0.60</td><td>—</td><td>基线</td></tr>
+    <tr><td>post-SFT (3-seed)</td><td class="green">≥0.70</td><td class="delta-pos">+0.10</td><td>SFT 有效</td></tr>
+    <tr><td>RFT2 冷启动</td><td class="green">0.90</td><td class="delta-pos">+0.30</td><td>RFT 显著提升</td></tr>
+    <tr><td>post-GRPO</td><td class="yellow">0.8667</td><td class="delta-neg">−0.033</td><td>GRPO 自身增益为负</td></tr>
+  </table>
+  <div class="warn">
+    <strong>GRPO 配对检验</strong>：RFT2 vs post-GRPO：b=2, c=1, p=1.0 <strong>不显著</strong>。<br>
+    <strong>如实写</strong>：GRPO 自身增益 ≈ −3.3pp，未带来提升。<br>
+    <strong>口径注意</strong>：n=30 合成题 vs 546 行真实题——<strong>不可混比</strong>。
+  </div>
+</div>
+
+<!-- 11. 汇总 -->
+<h2>11. 全实验汇总</h2>
+<div class="card">
+  <div class="card-title">所有实验臂一览（120 题评测集，3-run）</div>
+  <table>
+    <tr>
+      <th>实验</th><th>配置</th><th>Pass@1</th><th>Δ vs 基线</th><th>McNemar p</th><th>结论</th><th>cheat</th>
+    </tr>
+    <tr>
+      <td>基线</td><td>Qwen3.5-2B 零样本</td>
+      <td class="red">7.78% ± 1.92%</td><td>—</td><td>—</td><td>—</td>
+      <td><span class="cheat-badge">0</span></td>
+    </tr>
+    <tr>
+      <td>P0 SFT</td><td>5003 条合成 / r=16 / 2ep</td>
+      <td class="green">71.94% ± 11.32%</td><td class="delta-pos">+64.16pp</td><td>9.67e-23</td>
+      <td><span class="badge badge-green">✅ 显著正</span></td>
+      <td><span class="cheat-badge">0</span></td>
+    </tr>
+    <tr>
+      <td>P1 混合真实</td><td>6005 条混合 / r=32 / 3ep</td>
+      <td class="yellow">63.33% ± 0%</td><td class="delta-pos">+55.55pp</td><td>0.902 vs P0</td>
+      <td><span class="badge badge-gray">不显著</span></td>
+      <td><span class="cheat-badge">0</span></td>
+    </tr>
+    <tr>
+      <td>P2 r=64</td><td>5003 条 / r=64 / 2ep</td>
+      <td class="yellow">63.89% ± 18.28%</td><td class="delta-pos">+56.11pp</td><td>2.4e-05 vs P0</td>
+      <td><span class="badge badge-red">显著负 vs P0</span></td>
+      <td><span class="cheat-badge">0</span></td>
+    </tr>
+    <tr>
+      <td>P3 tool-aug</td><td>工具增强模式</td>
+      <td class="yellow">65.83% ± 0%</td><td class="delta-pos">+58.05pp</td><td>0.034 vs P0</td>
+      <td><span class="badge badge-red">显著负 vs P0</span></td>
+      <td><span class="cheat-badge">0</span></td>
+    </tr>
+    <tr>
+      <td>P4-aug</td><td>增强数据 / r=16 / 2ep</td>
+      <td class="yellow">⏳ 待跑</td><td>—</td><td>—</td>
+      <td><span class="badge badge-yellow">训练完成</span></td>
+      <td>—</td>
+    </tr>
+    <tr>
+      <td>P5 (120题)</td><td>合成训练迁移</td>
+      <td class="yellow">55.0% (r1/r2)</td><td class="delta-pos">+47.22pp</td><td>等 r3</td>
+      <td><span class="badge badge-yellow">进行中</span></td>
+      <td><span class="cheat-badge">0</span></td>
+    </tr>
+  </table>
+
+  <h3>P5 合成题（n=64）三阶段</h3>
+  <table>
+    <tr><th>阶段</th><th>准确率</th><th>Δ</th><th>p</th><th>结论</th></tr>
+    <tr><td>Pre-SFT</td><td class="red">62.50%</td><td>—</td><td>—</td><td>—</td></tr>
+    <tr><td>Post-SFT</td><td class="green">81.25%</td><td class="delta-pos">+18.75pp</td><td>0.0118</td><td><span class="badge badge-green">✅ 有效</span></td></tr>
+    <tr><td>Post-GRPO</td><td class="yellow">81.25%</td><td>±0</td><td>1.0</td><td><span class="badge badge-red">Tie</span></td></tr>
+  </table>
+</div>
+
+<!-- 12. 阻塞与下一步 -->
+<h2>12. 阻塞与下一步</h2>
+<div class="card">
+  <div class="card-title">当前阻塞</div>
+  <table>
+    <tr><th>阻塞项</th><th>状态</th><th>影响</th><th>预计解除</th></tr>
+    <tr><td>P5 eval r3</td><td><span class="badge badge-yellow">进行中 61/120</span></td><td>P5 120 题 3-run 统计无法完成</td><td>~32min</td></tr>
+    <tr><td>P4-aug eval</td><td><span class="badge badge-gray">排队中</span></td><td>无法确认增强数据是否提升</td><td>P5 r3 完成后自动启动</td></tr>
+    <tr><td>BaiZe-MLLM 训完</td><td><span class="badge badge-gray">等待</span></td><td>正式基座未就绪，当前用 Qwen3.5-2B 替身</td><td>未知（不在 vision 线控制内）</td></tr>
+  </table>
+
+  <div class="card-title" style="margin-top:20px">下一步计划</div>
+  <table>
+    <tr><th>#</th><th>任务</th><th>触发条件</th><th>预计耗时</th></tr>
+    <tr><td>1</td><td>P5 eval r3 完成 → 汇总 3-run + McNemar vs P0</td><td>自动（watcher v3）</td><td>~50min</td></tr>
+    <tr><td>2</td><td>P4-aug eval 3-run + McNemar vs P0</td><td>P5 r3 完成后自动</td><td>~3h（3 × 60min）</td></tr>
+    <tr><td>3</td><td>修复 duty_cycle 判分脚本解析问题</td><td>手动</td><td>~1h</td></tr>
+    <tr><td>4</td><td>GRPO 改进：增加 harder prompts / 调整 reward shape</td><td>P4-aug eval 完成后</td><td>~2h 训练</td></tr>
+    <tr><td>5</td><td>论文回填 <code>6_domain_rl.tex</code> + <code>tab:domain-rl</code></td><td>所有 eval 完成</td><td>~2h</td></tr>
+  </table>
+
+  <div class="note" style="margin-top:16px">
+    <strong>关键洞察</strong>：<br>
+    1. <strong>合成波形 SFT 是当前最有效的后训练方法</strong>（P0: +64.16pp, p=9.67e-23）。<br>
+    2. 增大 LoRA rank（P2）、混合真实波形（P1）、工具增强（P3）均未超越 P0——<strong>简单配方最优</strong>。<br>
+    3. GRPO 在 SFT 后未带来额外提升（P5: tie, p=1.0）——<strong>奖励稀疏</strong>是主因，需 harder prompts 或 reward reshaping。<br>
+    4. 合成→真实存在 gap（P5: 81.25% → 55.0%），P4-aug 增强数据多样性或可缩小。<br>
+    5. 所有主结果 <span class="cheat-badge">cheat_rate = 0</span>，反作弊合规。
+  </div>
+</div>
+
+<div class="footer">
+  Vision 线进展报告 · 生成于 2026-12-08 ·
+  数据源：vision/waveform_vqa_bench/ + vision/vqa_tool/p5_runs/ + vision/vqa_tool/waveview_selftest/<br>
+  遵守：负结果照写 · cheat_rate=0 · 跨口径不混比 · 证据三件套（口径+落盘+复现）
+</div>
+
+</div>
+</body>
+</html>
