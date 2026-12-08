@@ -3,19 +3,19 @@
 WAITING: 0
 
 ```
-PHASE:        429 污染修复 · arm0 17/17 done · arms1-8 (103 cases) pending · bg script PID 3387191 waiting for project key (resets ~12:42)
-已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 ✅ · 9×200 run3 killed/paused · 121 429-suspect identified · rerun lists ✅ · arm0 17/17 rerun done (personal key, all non-empty patches) · stale old script killed · 100 empty-patch files deleted (arms1-8)
-当前动作:     wake877 12:39 · arm0 17/17 complete ✅ · killed stale old rerun script PID 3793970 (was running arm2 without gw_proxy, producing empty patches) · deleted 100 empty-patch files across arms1-8 (resume logic would skip them as "ability issue") · bg script PID 3387191 alive, sleeping 753s waiting for project key 429 to reset (resets in ~2min) · no gw_proxy running · no cline processes · 9×200 run3 no processes ✅ · load ~25/224
-下一步:       project key resets ~12:42 → bg script starts gw_proxy → arms1-8 serial (103 cases, project key 500M budget) → re-eval 9 arms → regen report (run2 v2) → resume 9×200 run3
-阻塞:         无 (bg script handles key switching + retry automatically)
+PHASE:        429 污染修复 · arm0 17/17 done · arm1 retry in progress (13 cases, patch-produced ✅) · arms2-8 pending
+已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 ✅ · 9×200 run3 killed/paused · 121 429-suspect identified · rerun lists ✅ · arm0 17/17 rerun done (personal key) · stale old script killed · 100 empty-patch files deleted · script fixed (HARNESS_MODEL=deepseek-v4-flash + per-arm thinking/compaction) · arm1 retry started (1st patch produced ✅)
+当前动作:     wake877 13:04 · arm1 retry running (13 cases, 1st patch=2965B/50s ✅) · bg script PID 1851629 alive · gw_proxy:9100 project key deepseek-v4-flash HTTP 200 ✅ · 9×200 run3 no processes ✅
+下一步:       arm1 retry completes → arms2-8 serial (90 cases) → re-eval 9 arms → regen report (run2 v2) → resume 9×200 run3
+阻塞:         无 (bg script handles all arms + eval + report automatically)
 ERROR_COUNT:  0
 ```
 
-## 🔴 429 污染修复 · wake877 12:39 · arm0 17/17 done, stale script killed, 100 empty files deleted, bg script waiting for project key
+## 🔴 429 污染修复 · wake877 13:04 · arm1 retry working (patch-produced ✅), bg script healthy
 
-- **wake877 12:39**: arm0 17/17 rerun COMPLETE (all non-empty patches, personal key 73.3M/100M tok) ✅ · **KILLED stale old rerun script** PID 3793970 (`rerun_429_polluted.sh`) which was still alive and running arm2 WITHOUT gw_proxy (gw_proxy was killed by new script at 12:31:39) → produced 7 empty-patch arm2 files + 13 empty-patch arm1 files (all ~131-143B, no infra indicators) · **DELETED 100 empty-patch files** across arms1-8 (7 arm2 + 13 arm1 + 11 arm3 + 20 arm4 + 20 arm5 + 9 arm6 + 16 arm7 + 3 arm8 + 1 arm1 kept=astropy-7336 has valid patch) · critical: resume logic (`is_predicted()`) skips empty-patch files with no infra indicators as "ability issue" → would have skipped all 429-polluted cases! · bg script PID 3387191 (`rerun_429_all_arms.sh`) alive (etimes=897s), sleeping 753s waiting for project key 429 to reset · project key tested: HTTP 429 "请等待2分钟12秒" → resets ~12:42 · no gw_proxy running (port 9100 free) · no cline/bun processes · 9×200 run3 no processes ✅
-- **ETA**: project key resets ~12:42 → bg script tests at ~12:44 → starts gw_proxy → arms1-8 serial (103 cases × ~3.71M tok = 382M < 500M project budget) → re-eval 9 arms → regen report → resume 9×200 run3
-- **Token budget**: personal key 73.3M/100M used (arm0 done), project key 0M/500M (resets ~12:42, available for arms1-8)
+- **wake877 13:04**: arm1 retry CONFIRMED WORKING — 1st case produced patch=2965B in 50s ✅ · fix applied: `HARNESS_MODEL=deepseek-v4-flash` (was defaulting to `glm-5.3-flash` which gets 403 on project key) + per-arm `ZHULONG_THINKING`/`ZHULONG_COMPACTION` settings (low/medium/basic/agentic per arm config) · bg script PID 1851629 (`rerun_429_all_arms.sh` v2) alive · gw_proxy:9100 project key `deepseek-v4-flash` HTTP 200 ✅ · arm0 17/17 done (personal key, all non-empty patches) ✅
+- **Issues fixed this wake**: ① killed stale old rerun script PID 3793970 (running arm2 without gw_proxy → empty patches) ② deleted 100 empty-patch files across arms1-8 (resume logic would skip them as "ability issue") ③ discovered new script missing `HARNESS_MODEL=deepseek-v4-flash` (project key returns 403 for glm-5.3-flash) ④ discovered missing per-arm `ZHULONG_THINKING`/`ZHULONG_COMPACTION` env vars ⑤ fixed script + restarted · arm1 1st failed run created 13 tiny files → deleted → retry now working
+- **ETA**: arm1 retry ~13 cases × ~50s = ~11min → arms2-8 = 90 cases × ~3.71M tok = 334M < 500M project budget → serial @ ~2-5min/case = ~3-7h → re-eval ~30min → report ~5min
 
 - **wake876 12:32**: arm0 16/17 rerun done (personal key, 73.3M/100M tok = 73.3%, 1 remaining: pylint-dev__pylint-6386 in progress, cline PID 3582120 actively calling API) · all 16 rerun cases have non-empty patches ✅ · gw_proxy:9100 PID 3695586 personal key ✅ · 1732 calls, 0 429s, 5min sliding window: 43 calls 0 429s ✅ NOT stuck · bg script PID 3387191 (rerun_429_all_arms.sh) waiting for arm0 PID 3794059 → will kill personal gw_proxy → wait project key → start project gw_proxy → run arms1-8 (104 cases) → re-eval 9 arms → regen report · 9×200 run3 no processes ✅ · load ~25/224 · harness top CPU=cline 3.5% (≤8000% ✅)
 - **ETA**: arm0 last case ~5-10min → script switches to project key → arms1-8 = 104 cases × ~3.71M tok = 386M < 500M project budget ✅ · serial → re-eval → report (run2 v2) → resume 9×200 run3

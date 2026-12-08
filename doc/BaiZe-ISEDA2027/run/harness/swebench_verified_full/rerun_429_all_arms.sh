@@ -18,12 +18,25 @@ PROJECT_BASE="http://agi-gateway.cxmt.com/v1"
 set -uo pipefail
 cd /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/harness/swebench_verified_full
 
+export HARNESS_MODEL="deepseek-v4-flash"
+export MODEL_SUFFIX="deepseek-v4-flash"
+export PATH="$HOME/.bun/bin:$PATH"
+export PYTHONUNBUFFERED=1
+export no_proxy="127.0.0.1,localhost,agi-gateway.cxmt.com"
+export NO_PROXY="127.0.0.1,localhost,agi-gateway.cxmt.com"
+unset http_proxy https_proxy HTTP_PROXY HTTPS_PROXY 2>/dev/null || true
+export OPENAI_API_KEY="dummy-key-for-proxy"
+export PREDICT_WORKERS=1
+
 LOG="/tmp/rerun_429_all_arms.log"
 exec > >(tee -a "$LOG") 2>&1
 echo "=== rerun_429_all_arms.sh started $(date '+%Y-%m-%d %H:%M:%S') ==="
 
-# --- Arm configs ---
+# --- Arm configs: harness:policy:compaction:thinking ---
 ARM_HARNESS=(zhulong zhulong zhulong zhulong zhulong-policy zhulong-policy zhulong-policy zhulong-policy cline-patched)
+ARM_POLICY=(none none none none policy policy policy policy none)
+ARM_COMPACTION=(basic basic agentic agentic basic basic agentic agentic basic)
+ARM_THINKING=(low medium low medium low medium low medium medium)
 
 # === Step 1: Wait for arm0 to finish ===
 echo "[$(date '+%H:%M:%S')] Waiting for arm0 (PID 3794059) to finish..."
@@ -102,16 +115,16 @@ for i in 1 2 3 4 5 6 7 8; do
     echo ""
     echo "[$(date '+%H:%M:%S')] === arm${i} ($HARNESS): $NUM cases ==="
 
-    PRED_SUBDIR="predictions_ablate_${i}_run2" \
-    WORKDIR_TAG="_ablate_${i}_run2" \
-    RUN_ID_PREFIX="verified_full_ablate_${i}_run2" \
-    EVAL_TAG="ablate_${i}_run2_" \
-    GW_PROXY_PORT=9100 \
-    GW_USAGE_LOG="/tmp/gw_proxy_usage_rerun429_arm${i}.jsonl" \
-    PREDICT_WORKERS=1 \
-    OPENAI_API_KEY=dummy-key-for-proxy \
-    no_proxy="127.0.0.1,localhost,agi-gateway.cxmt.com" \
-    NO_PROXY="127.0.0.1,localhost,agi-gateway.cxmt.com" \
+    export ZHULONG_THINKING="${ARM_THINKING[$i]}"
+    export ZHULONG_COMPACTION="${ARM_COMPACTION[$i]}"
+    export ZHULONG_POLICY="${ARM_POLICY[$i]}"
+    export PRED_SUBDIR="predictions_ablate_${i}_run2"
+    export WORKDIR_TAG="_ablate_${i}_run2"
+    export RUN_ID_PREFIX="verified_full_ablate_${i}_run2"
+    export EVAL_TAG="ablate_${i}_run2_"
+    export GW_PROXY_PORT=9100
+    export GW_USAGE_LOG="/tmp/gw_proxy_usage_rerun429_arm${i}.jsonl"
+
     python3 run_verified_full.py predict \
         --harness "$HARNESS" \
         --workers 1 \
@@ -152,16 +165,7 @@ for i in 1 2 3 4 5 6 7 8; do
 
         if [ -s "$RETRY_FILE" ]; then
             echo "[$(date '+%H:%M:%S')] arm${i}: retrying $(wc -l < "$RETRY_FILE") cases..."
-            PRED_SUBDIR="predictions_ablate_${i}_run2" \
-            WORKDIR_TAG="_ablate_${i}_run2" \
-            RUN_ID_PREFIX="verified_full_ablate_${i}_run2" \
-            EVAL_TAG="ablate_${i}_run2_" \
-            GW_PROXY_PORT=9100 \
-            GW_USAGE_LOG="/tmp/gw_proxy_usage_rerun429_arm${i}_retry.jsonl" \
-            PREDICT_WORKERS=1 \
-            OPENAI_API_KEY=dummy-key-for-proxy \
-            no_proxy="127.0.0.1,localhost,agi-gateway.cxmt.com" \
-            NO_PROXY="127.0.0.1,localhost,agi-gateway.cxmt.com" \
+            export GW_USAGE_LOG="/tmp/gw_proxy_usage_rerun429_arm${i}_retry.jsonl"
             python3 run_verified_full.py predict \
                 --harness "$HARNESS" \
                 --workers 1 \
