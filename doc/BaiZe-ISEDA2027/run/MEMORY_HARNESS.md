@@ -5,11 +5,19 @@ WAITING: 0
 ```
 PHASE:        429 污染修复 · rerun 121 cases (project key gw_proxy:9100)
 已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 ✅ · 9×200 run3 killed/paused · 121 429-suspect identified · rerun running · arm0 2/17 done (case1=39945B/10.16M tok, case2=2430B/2.29M tok)
-当前动作:     wake862 10:59 · rerun PID 1760079 (etimes=3287s) arm0 case 3/17 (astropy-8872) ~18min elapsed · gw_proxy:9100 989 calls/5min 0 errors last call 3s ago ✅ · 9×200 run3 no processes ✅ · load 26/224 · mem 1.1TB/2TB · top CPU=pretrain(142%) not harness ✅
+当前动作:     wake863 11:04 · rerun PID 1760079 (etimes=3587s≈60min) arm0 case 3/17 (astropy-8872) ~22min elapsed · gw_proxy:9100 1039 total calls, 46 calls/5min 931K tok 0 errors last call 12s ago ✅ · 9×200 run3 no processes ✅ · load 26/224 · mem 1.1TB/2TB · top CPU=pretrain(142%) not harness ✅
 下一步:       等 rerun 121 cases 完成 → re-eval 9 arms → regenerate report (run2 v2) → resume 9×200 run3
 阻塞:         无 (project key 可用，rerun in background)
 ERROR_COUNT:  0
 ```
+
+## 🔴 429 污染修复 · wake863 11:04 · rerun healthy, arm0 case 3/17 in progress (~22min)
+
+- **wake863 11:04**: rerun PID 1760079 (etimes=3587s≈60min) healthy · arm0 case 3/17 (astropy-8872) ~22min elapsed (timeout=30min) · gw_proxy:9100 1039 total calls, 46 calls/5min 931K tok 0 errors 0 429s last call 12s ago ✅ · 9×200 run3 no processes ✅ · load 26/224 · mem 1.1TB/2TB · top CPU=pretrain(142%) not harness ✅ · stale gw_proxy PID 2960166 (port 9090) leftover from run3, not interfering · rerun script auto-proceeds: 9 arms predict → 9 arms eval → report regen
+- **rerun script**: `rerun_429_polluted.sh` (PID 1760079, ppid=1, ~60min) — 9 arms serial predict → 9 arms serial eval → `gen_report_9way_ablation_run2.py` report regen
+- **arm0 predict**: PID 1760159, `run_verified_full.py predict --harness zhulong --workers 1 --ids-file rerun_429_suspect_arm0.txt` — 2/17 done, case 3/17 in progress
+- **gw_proxy**: PID 1559437 on port 9100 (project key, upstream http://agi-gateway.cxmt.com/v1) ✅
+- **ETA**: 119 remaining × ~15min/case avg ≈ 30h total (case1=30min timeout, case2=7.7min)
 
 ## 🔴 429 污染修复 · wake862 10:59 · rerun healthy, arm0 case 3/17 in progress (~18min)
 
