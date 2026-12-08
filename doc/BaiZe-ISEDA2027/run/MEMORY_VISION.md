@@ -1,9 +1,9 @@
 WAITING: 0
 
-> 🚀 wake#3435 2026-12-08 16:0x · **进展报告已更新·P5 eval r3@92/120**：
-> **HTML 报告**：`reports/report_vision_progress_20261208_zh.html`（29.9KB）— 12 节全覆盖·P5进度更新92/120。
-> **P5 eval**：PID 3462381(running·3.3h)·run 3/3·q92/120·~33s/q·ETA r3完≈15min。run1=55.0%·run2=55.0%。
-> **watcher v3**：PID 3564452(running·2.4h)·polling→P5 r3完后自动跑P4-aug(3run)→P4-selective(3run)→post-analysis→exit。
+> 🚀 wake#3435 2026-12-08 16:05 · **进展报告已更新·P5 eval r3@105/120**：
+> **HTML 报告**：`reports/report_vision_progress_20261208_zh.html`（30KB）— 12 节全覆盖·P5进度更新105/120。
+> **P5 eval**：PID 3462381(running·3.3h)·run 3/3·q105/120·~33s/q·ETA r3完≈8min。run1=55.0%·run2=55.0%。
+> **watcher v3**：PID 3564452(running·2.6h)·polling→P5 r3完后自动跑P4-aug(3run)→P4-selective(3run)→post-analysis→exit。
 > **git**：本线报告文件待提交（用 vision_line_commit.sh）。
 > **下一步**：watcher v3自动跑完P5 r3→P4-aug→P4-selective→post-analysis→报告更新。**WAITING: 0**。
 
