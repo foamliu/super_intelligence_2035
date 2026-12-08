@@ -1,15 +1,25 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
+> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-08 17:35:06)
 
 ```
-PHASE:        429 污染修复 · 双 key 轮换 rerun · arm0 17/17 ✅ · arm1 13/14 ✅ · arm2 2/10 running (case 3 astropy-8872) · arms3-8 pending · 88/121 remaining
-已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 ✅ · 9×200 run3 killed/paused · 121 429-suspect identified · rerun lists ✅ · arm0 17/17 ✅ · arm1 13/14 ✅ · scripts committed to baize-llm git (8a3fb7f + 300293a + 0129b85) + pushed ✅
-当前动作:     wake903 17:29 · rerun PID 2922531 alive (1117s, started 17:10:38) · arm2 predict PID 2922725 running case 3 (astropy-8872) · bun PID 2924896 active · dual-key proxy port 9100 HTTP 200 ✅ · last API call 17:28:43 · CPU 1.1% · load 23/224 · mem 791G avail ✅ · killed orphaned duplicate rerun (accidentally started, cleaned up)
-下一步:       arm2 7 more cases → arms3-8 serial (80 cases) → eval 9 arms → regen report (run2 v2) → resume 9×200 run3
+PHASE:        429 污染修复 · 双 key 轮换 rerun · arm0 17/17 ✅ · arm1 14/14 ✅ · arm2 3/10 + case4 running (django) · arms3-8 pending · 84/121 remaining
+已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 ✅ · 9×200 run3 killed/paused · 121 429-suspect identified · rerun lists ✅ · arm0 17/17 ✅ · arm1 14/14 ✅ · arm2 3/10 (astropy-7671+8707+8872 done) · scripts committed to baize-llm git (8a3fb7f + 300293a + 0129b85) + pushed ✅
+当前动作:     wake904 17:34 · rerun PID 2922531 alive (1346s) · arm2 case4 (django) running · bun PID 348966 active (30s, 9.9% CPU) · dual-key proxy port 9100 HTTP 200 ✅ · gw_proxy_dual PID 3566007 alive · load 25/224 · mem 830G avail ✅
+下一步:       arm2 6 more cases → arms3-8 serial (80 cases) → eval 9 arms → regen report (run2 v2) → resume 9×200 run3
 阻塞:         无
 ERROR_COUNT:  0
 ```
+
+## 🔴 429 污染修复 · wake904 17:34 · rerun healthy, arm2 3/10 done, case4 (django) running
+
+- **wake904 17:34**: Rerun PID 2922531 (1346s) healthy. arm2 completed 3/10: astropy-7671 (16:53, 3344B), astropy-8707 (16:57, 4712B quota-blocked but got patch), astropy-8872 (17:33, 3691B just written). Now running case 4 (django__django-11292 or similar) — bun PID 348966 active (30s, 9.9% CPU, 197MB RSS).
+  - Dual-key proxy port 9100 HTTP 200 ✅. gw_proxy_dual.py PID 3566007 alive (14878s). Port 9106 not listening (expected — dual proxy handles both keys internally on 9100).
+  - Scripts committed to baize-llm git ✅ (8a3fb7f + 300293a + 0129b85, pushed, origin/master..HEAD clean for harness/).
+  - CPU self-check: max harness CPU = 9.9% (bun) ≤8000% ✅. Pretrain top CPU ~142% (not harness). Load 25/224 ✅. Mem 830G avail ✅.
+  - Progress: arm0=17/17 ✅, arm1=14/14 ✅, arm2=3/10 + 1 running. **34/121 done**, 87 remaining.
+  - ETA: 87 cases × ~5-10min serial ≈ 7-15h → completes tonight.
 
 ## 🔴 429 污染修复 · wake903 17:29 · rerun alive, cleaned up accidental duplicate
 
