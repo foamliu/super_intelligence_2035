@@ -1,9 +1,9 @@
 WAITING: 0
 
-> 🚀 wake#3435 2026-12-08 20:39 · **报告 v29 已刷新·P4-selective run3 推进至 q55/120**：
-> **HTML 报告**：`reports/report_vision_progress_20261208_zh.html`（v29·P4-selective run 1+2 完成 + rise/fall_edge 突破 + 全实验汇总）。
+> 🚀 wake#3435 2026-12-08 20:51 · **报告 v30 已刷新·P4-selective run3 推进至 q83/120**：
+> **HTML 报告**：`reports/report_vision_progress_20261208_zh.html`（v30·P4-selective run 1+2 完成 + rise/fall_edge 突破 + 全实验汇总）。
 > **P4-selective run1+2**：均 69.17%(83/120)·两轮完全一致（确定性趋势）·L1=84.62%·🔥 rise_edge_count 0%→77.78%·fall_edge_count 0%→100%·首次突破持续弱点。L2=65.85% L3=57.50%。
-> **P4-selective run3**：推进中（q55/120·PID 3969940·GPU6=4915MiB@35%·无错误）·ETA 全部完成≈21:10。
+> **P4-selective run3**：推进中（q83/120·PID 3969940·GPU6=4915MiB@26%·无错误）·ETA 全部完成≈21:10。
 > **P4-aug 最终**：3-run 均为 70.0%(84/120)·std=0·Δ=−1.94pp vs P0·McNemar b=36/c=25/p=0.200 **不显著**（负结果照写）。
 > **P5 最终**：3-run=55.0%(66/120)·std=0·Δ=−16.94pp vs P0·p=0.282 不显著。
 > **下一步**：P4-selective run3 完成（~30min）→post-analysis（McNemar vs P0）→报告更新。**WAITING: 0**。
@@ -42,10 +42,10 @@ WAITING: 0
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | P4-selective eval 运行中 run 3/3 q55/120 · wake#3435 |
+| PHASE | P4-selective eval 运行中 run 3/3 q83/120 · wake#3435 |
 | WAITING | 0 |
 | 已完成 | 三阶段(1+2+3-P0/P1/P2/P3)✅ · 方法论报告✅ · P0 SFT 71.94%±11.32% p=9.67e-23✅ · P1 −8.61pp p=0.902 负✅ · P2 r=64 −8.56pp p=2.4e-05 负✅ · P3 tool −6.11pp p=0.034 负✅ · P4-aug 70.0%±0% p=0.200 不显著✅ · P5 55.0%±0% p=0.282 不显著✅ · 阻塞解除✅ · WaveView p=0.008✅ · 报告v24✅ |
-| 当前动作 | P4-selective eval 运行中（run 3/3 q55/120, VQA server :30008 就绪） |
+| 当前动作 | P4-selective eval 运行中（run 3/3 q83/120, VQA server :30008 就绪） |
 | 下一步 | P4-selective eval 完成→post-analysis(McNemar vs P0)→报告更新 |
 | 阻塞 | NFS jam（间歇性·watcher v3 跳过·已手动绕过） |
-| 更新 | **2026-12-08 (wake#3435)**：报告v29已刷新·P4-selective run1+2均69.17%(83/120)·run3推进中q55/120·~28s/q·ETA 21:10。 |
+| 更新 | **2026-12-08 (wake#3435)**：报告v30已刷新·P4-selective run1+2均69.17%(83/120)·run3推进中q83/120·~28s/q·ETA 21:10。 |
