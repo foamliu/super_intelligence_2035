@@ -1,5 +1,29 @@
 ﻿# BAIZE_HARNESS_TASK.md
-### 🛑 用户令（2026-12-08 08:4x）· harness · 立即 eval 9×100 run2，暂停 9×200
+### 🛑 用户令（2026-12-08 10:0x）· harness · 重跑 9×100 run2 被 429 污染的 121 个 case
+
+> **用户原话**：「好办法 安排harness重跑」
+>
+> **背景**：9×100 run2 的 Pass@1 全面低于 run1，根因是 run2 经历了严重 429 风暴。429 导致 cline 静默退出（rc=0 无 error），产出空 patch 但没调过 API（`usage.total_tokens = 0`），被误判为"能力不足"。实际上这些 case 在 run1 中能解出 = 证明是 infra 污染而非能力问题。
+>
+> **识别方法**（已跑完，结果如下）：两个条件叠加：
+> 1. run2 空 patch 且 `usage.total_tokens = 0`（没调过 API）
+> 2. run1 同臂该 case resolved（证明能做出来）
+>
+> | 臂 | 需重跑 | | 臂 | 需重跑 | | 臂 | 需重跑 |
+> |:--|:--|:--|:--|:--|:--|:--|:--|
+> | 0 | 17 | | 3 | 11 | | 6 | 9 |
+> | 1 | 14 | | 4 | 20 | | 7 | 16 |
+> | 2 | 10 | | 5 | 21 | | 8 | 3 |
+> | **总计** | | | | | | | **121** |
+>
+> **执行要求**：
+> 1. **用项目级 key 重跑**（`02_088EE9051AAE4BF0ABFC7130331BF697_c43c1f4a-03c6-4148-b722-f4c8604c78d3`，base=`http://agi-gateway.cxmt.com/v1`）。项目级 key 当前可用（已测 HTTP 200），额度 5 亿/5h 足够。
+> 2. **只重跑这 121 个 case**，不要全量重跑。每臂只补跑该臂的疑似 429 case（见上表数量）。已有非空 patch 或有 API 调用的 case 保留不动。
+> 3. **识别脚本**：对每臂，读 `predictions_ablate_{i}_run2/*.json`，找出 `model_patch` 为空且 `usage.total_tokens = 0` 的 case_id，再与 `reports/eval_ablate_{i}_run1*.json` 的 resolved 列表取交集 = 需重跑的 case_id 列表。写入 `rerun_429_suspect_arm{i}.txt`。
+> 4. **重跑方式**：用 `run_verified_full.py predict --harness <harness> --ids-file rerun_429_suspect_arm{i}.txt` 逐臂串行跑，覆盖原 prediction 文件。
+> 5. **重跑完成后重新 eval**：对修改过的臂重新 `run_verified_full.py eval`，更新 `reports/eval_ablate_{i}_run2*.json`。
+> 6. **重新生成报告**：用更新后的 eval 数据重新生成 `report_harness_9way_ablation_100_run2_zh.html`，首行标注「run2 v2：已修复 429 污染，重跑 121 case」。
+> 7. **9×200 run3 继续暂停**，等 9×100 run2 修复完成后再恢复。
 
 > **用户原话**：「安排 harness 开始 eval 9x100」
 >
