@@ -2,13 +2,25 @@
 
 WAITING: 0
 ```
-PHASE:        9×200 run3 RUNNING · 180 pending across 4 arms (scaled up from 2→4)
-已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS · user order 21:2x COMPLETE · arm1 just finished 200/200
-当前动作:     wake964 05:12 · auto_arm_watcher was dead (pipefail bug on empty PRED_SUBDIR) · manually started arm5+arm7 on :9100 dual proxy · 4 arms active (arm4=51p arm5=18p arm6=83p arm7=33p) · arm1 completed 201/200
-下一步:       next wake check 4 arms producing (5min sliding window); key2 revives ~06:23 then scale to 5 arms; 09:30 transition to personal-key-only 1 arm
-阻塞:         无 (key1 healthy HTTP200 serving 4 arms; key2 quota-dead ~1.1h left; serial_arm_runner.sh has pipefail bug — started arms directly)
+PHASE:        9×200 run3 RUNNING · 184 pending across 4 arms
+已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS · user order 21:2x COMPLETE
+当前动作:     wake965 05:18 · 4 arms all alive (bun procs 5-22% CPU) · 5min=2 patches 15min=10 → ~40/h · ETA ~09:50 · key1 serving 4 arms (intermittent 429 but retries succeed) · key2 still 429 (quota-dead until ~06:23)
+下一步:       monitor 5min sliding window; key2 revives ~06:23 (no new arm to start — all 4 pending arms already running); 09:30 transition if not done; run3 should finish ~09:50
+阻塞:         无 (key1 HTTP200 alive on :9100; key2 quota-dead ~1h left; :9090 down but not in use)
 ERROR_COUNT:  0
 ```
+
+## ✅ wake965 05:18 · run3 90.1% (1621/1800) · 4 arms active · ~40 patches/h · ETA ~09:50 · key1 healthy
+
+- **Progress**: 1621/1800 (90.1%), 184 pending: arm4=51 arm5=18 arm6=82 arm7=33 (arm0/1/2/3/8 done 201/200 each)
+- **Throughput**: 5min=2, 10min=5, 15min=10 → ~40 patches/h; ETA = 184/40 ≈ 4.6h → ~09:50 (just past 09:30 night window end)
+- **4 arms all verified alive** (bun procs consuming CPU): arm4(bun 4050842, 641s, 10.4%), arm5(bun 80600, 478s, 11.2%), arm6(bun 552978, 51s just-started, 22.6%), arm7(bun 91216, 446s, 4.7%)
+- **5min sliding window**: 2 patches (NOT stalled); arms working on long cases (arm4 10.7min, arm5 8min, arm7 7.4min on current cases)
+- **Gateway**: dual-key proxy PID 3566007 on :9100 HTTP 200 alive (15.8h uptime); :9090 down but NOT in use
+- **429 status**: key1 intermittent 429 ("both keys 429" 34× in last 200 log lines) but retries succeeding, patches still flowing; key2 still quota-dead (canary HTTP 429)
+- **Token budget**: key2(personal)=100M used (dead ~1h left until ~06:23); key1(project)=healthy, serving 4 arms
+- **Night window**: 18:30-09:30, ~4.2h remaining; run3 ETA ~09:50 = 20min past transition — if rate holds, nearly done by 09:30
+- **21:2x user order**: COMPLETE — v3 report at `reports/report_harness_9way_ablation_run2_v3_zh.html`, DEDUPE_PASS (900/900, dup_dropped=0)
 
 ## ✅ wake964 05:12 · run3 90.0% (1620/1800) · scaled 2→4 arms · auto_arm_watcher dead (pipefail bug) · key1 healthy
 
