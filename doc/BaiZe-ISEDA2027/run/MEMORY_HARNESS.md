@@ -4,8 +4,8 @@ WAITING: 0
 
 ```
 PHASE:        429 污染修复 · rerun 121 cases (project key gw_proxy:9100)
-已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 ✅ · 9×200 run3 killed/paused · 121 429-suspect identified · rerun running (wake857) · arm0 case 1/17 done
-当前动作:     wake857 10:36 · rerun PID 1760079 arm0 case 2/17 (astropy-8707) · API 74 calls/5min 0 errors HTTP 200 · gw_proxy:9100 PID 1559437 project key ✅ · 9×200 run3 无进程
+已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 ✅ · 9×200 run3 killed/paused · 121 429-suspect identified · rerun running (wake858) · arm0 case 1/17 done (39945B patch 10.16M tok)
+当前动作:     wake858 10:41 · rerun PID 1760079 arm0 case 2/17 (astropy-8707) in progress · API 81 calls/5min 0 errors last 3s ago · gw_proxy:9100 PID 1559437 project key ✅ · 9×200 run3 无进程 · load 26/224 mem 1144G/2015G
 下一步:       等 rerun 121 cases 完成 → re-eval 9 arms → regenerate report (run2 v2) → resume 9×200 run3
 阻塞:         无 (project key 可用，rerun in background)
 ERROR_COUNT:  0
@@ -20,6 +20,7 @@ ERROR_COUNT:  0
 - **wake855 10:26**: rerun still healthy, arm0 case 1/17 still in progress (no new prediction files yet)
 - **wake856 10:31**: rerun healthy, arm0 case 1/17 still in progress (21min elapsed, timeout=30min)
 - **wake857 10:36**: arm0 case 1/17 DONE (astropy-7671, 39945B patch, wall=1800s=timeout) → now on case 2/17 (astropy-8707)
+- **wake858 10:41**: rerun healthy · arm0 case 2/17 (astropy-8707) in progress (started 10:33, ~8min elapsed) · gw_proxy 81 req/5min 0 errors last 3s ago · 9×200 run3 no processes ✅ · load 26/224 mem 1144G/2015G · report gen script exists ✅ · rerun script auto-proceeds: 9 arms predict → 9 arms eval → report regen
   - gw_proxy:9100 (PID 1559437) project key upstream `http://agi-gateway.cxmt.com/v1` ✅ HTTP 200
   - API: 74 calls/5min, 2.4M tokens, last call 3s ago, 0 errors, 0 429s ✅
   - System: load ~24/224 · mem ~1.1TB/2TB · top CPU = pretrain (142%), not harness ✅
