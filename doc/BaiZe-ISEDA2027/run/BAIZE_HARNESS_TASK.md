@@ -1,5 +1,18 @@
 ﻿# BAIZE_HARNESS_TASK.md
-### 🛑 用户令（2026-12-07 10:3x）· harness · 切个人 token plan + 修 429 检测盲区
+### 🛑 用户令（2026-12-08 08:4x）· harness · 立即 eval 9×100 run2，暂停 9×200
+
+> **用户原话**：「安排 harness 开始 eval 9x100」
+>
+> **要求**：
+> 1. **立即停止 9×200 run3**：kill 所有 9×200 相关的 predict/watcher 进程，暂停 9×200。
+> 2. **立即开始 9×100 run2 eval**：9 臂 × 100 cases 的 predict 已完成（909/900），但 eval（SWE-bench 容器跑测试验证 patch）还没做。逐臂串行 eval，每臂 `run_verified_full.py eval --harness <harness> --max_workers 8`。
+>    - arm0-7 = zhulong / zhulong-policy（各 4 臂），arm8 = cline-patched
+>    - eval 目录：`predictions_ablate_{0-8}_run2/`
+>    - eval JSON 输出：`eval_ablate_{0-8}_run2.json`
+>    - **eval 不需要 API key**（纯本地 docker/容器跑测试），不受 429/401 影响
+> 3. **eval 完成后出 9×100 ablation 报告**：Pass@1 + token 效率 + McNemar 配对检验，分母=100（固定清单 ablation_set_100.txt，sha=a88158d2…）。中文 HTML 报告落 `reports/`。
+> 4. **9×200 run3 等 9×100 eval+报告完成后再恢复**，不要并行。
+> 5. **项目级 key 401 的问题**：eval 不需要 key，先不管 key 的问题。eval 完成后再处理。
 
 > **用户原话**：
 > 1. 「5min 0 成功还不降并发？」—— 你每轮只看累计 429 比例（~8.7%），不检查**最近 5 min 滑动窗口内成功请求数**。10:06 起 8 臂全部卡死 22 min（0 成功请求），但你 wake700 仍报「429 间歇·arms 持续产出·ETA 3.8h·阻塞: 无」——**这是误报**，实际吞吐=0、ETA=∞。
