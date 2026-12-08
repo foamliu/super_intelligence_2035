@@ -1,7 +1,22 @@
 # OPS INBOX — 运维下发命令（外部运维编辑，中继只读）
-<!-- RUN_ID: 356 -->## RUN_ID 356 — 清理误起的 loop 留下的 .bak.ops* 垃圾文件（并复核脚本仍是修复版）
+<!-- RUN_ID: 357 -->## RUN_ID 357 — 从 .12 ssh 探 .17 的 vision/posttrain loop 是否存活（只读，不动任何进程）
 
 ```bash
+set -u
+H=$(hostname 2>/dev/null || echo '?')
+echo "[0] host=$H date=$(date '+%F %T')"
+echo "== [1] ssh probe 10.252.32.17 =="
+if timeout 25 ssh -o BatchMode=yes -o ConnectTimeout=6 -o StrictHostKeyChecking=no 10.252.32.17 'hostname; echo "--loops--"; ps -eo pid,etimes,args | grep -E "[b]aize_(posttrain|vision)_loop\.sh" | cut -c1-120; echo "--opencode--"; pgrep -af "opencode run --auto" | cut -c1-90; echo "--vision-log--"; tail -4 /tmp/baize_vision_loop.log 2>/dev/null | cut -c1-140; echo "--posttrain-log--"; tail -4 /tmp/baize_posttrain_loop.log 2>/dev/null | cut -c1-140; echo "--gpu--"; nvidia-smi --query-gpu=index,utilization.gpu,memory.used --format=csv,noheader 2>/dev/null | head -8; echo "--scripts--"; cd /nas_train/app.e0031982/code/super_intelligence_2035 2>/dev/null && for f in doc/BaiZe-ISEDA2027/run/baize_posttrain_loop.sh doc/BaiZe-ISEDA2027/run/vision/vision_line_commit.sh; do echo "$f apply3=$(grep -c "apply -3" "$f" 2>/dev/null)"; done' 2>&1 | cut -c1-170; then
+  echo "SSH_PROBE_OK"
+else
+  echo "SSH_PROBE_FAILED (BatchMode/无密钥/网络)"
+fi
+echo "=== DONE | $(date '+%F %T') ==="
+```
+
+<!-- RUN_ID: 356 -->## RUN_ID 356 — 清理误起的 loop 留下的 .bak.ops* 垃圾文件（并复核脚本仍是修复版）
+
+```text
 set -u
 H=$(hostname 2>/dev/null || echo '?')
 echo "[0] host=$H date=$(date '+%F %T')"
