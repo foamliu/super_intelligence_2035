@@ -25,9 +25,11 @@ CLEAN判据(Lite-only 口径·2026-11-30 用户令·单轮状态标签·非论�
 
 ✅ **r19 STARTED (2026-12-02 10:43 wake#2259·名册锁定令落实·BLOCKED 解除)**：roster 锁定 sha=11a4e1d14f51·start_commit c02b9eec91·canary PASS·r18 收口 18.75% MIXED·r17 收口 CLEAN 19.10%·r19 起跑后正常推进。详条见 `daily-memories/2026-12-02.md`§[wake#2259 r19 STARTED 原文滚出]。原文不改。
 
-WAITING: 1（2026-12-08 07:27 wake#2483·r33 doubao-pro·mid-run 健康·不干预）：r33 PID 1298162 活（@00:05 起·etime 7:22·423/500 84.6%·mid Pass@1=20.92%（PASS86 FAIL325·9 ERROR/3 ABSENT·decided411）·0 FUSE 0 额度 0 熔断·log mtime 07:27 刚活跃·~62.8s/it·剩余 77 ~1:20h → 收口~08:47·start_commit 170bc8dfcb·HEAD 97bd2f2cf（designflow 推进·start_commit 仍 ancestor ✓）·roster_sha 11a4e1d14f51 锁定✓）·loop PID 1315106 活（单实例·etime 7:20）·hub :25494 daemon PID 20041 活（owner=app.t0002949·不 restart）·/home 98% 8.8G avail（>8G·非临界）/nasdata 36% 健康·唯一职责=维护温度计循环·继续 30min 轮询
+WAITING: 1（2026-12-08 08:01 wake#2484·r33 doubao-pro·mid-run 健康·不干预）：r33 PID 1298162 活（@00:05 起·etime 7:56·455/500 91.0%·mid Pass@1=20.81%（PASS92 FAIL350·10 ERROR/3 ABSENT·decided442）·0 FUSE 0 额度 0 熔断·log mtime 08:00 刚活跃·~62.8s/it·剩余 45 ~47min → 收口~08:48·start_commit 170bc8dfcb·HEAD c68e9d7de（designflow 推进·start_commit 仍 ancestor ✓）·roster_sha 11a4e1d14f51 锁定✓）·loop PID 1315106 活（单实例·etime 7:54）·hub :25494 daemon PID 20041 活（owner=app.t0002949·75d uptime·不 restart）·/home 98% 8.8G avail（>8G·非临界）/nasdata 35% 健康·唯一职责=维护温度计循环·继续 30min 轮询（下一 wake ~08:31·r33 ~484/500 仍跑·该 wake 内 r33 收口→起 r34）
 
 - [wake#2482 维护·2026-12-08 06:52] thermo r33 mid-run 健康监控（doubao-pro·不干预）。**389/500 77.8%·mid Pass@1=20.95%**（PASS=79 FAIL=298 ERROR=9 ABSENT=3·decided=377·wake#2481 325→2482 389·+64 in 65min ~59/h 正常）·全程 0 FUSE 0 额度 0 熔断（grep r33 log=0）·run_batch PID 1298162 活（etime 6:47:00·log mtime 06:52:14 刚活跃·~62.7s/it·4 workers 活·worker 390-393 跑 XrunCuvunfSegfaultDiagnose/ERCFlowAether/XrunBatchReportParse/NetlistDeckSplitProduce）·start_commit 170bc8dfcb·HEAD f07ad80709（designflow 推进·`git merge-base --is-ancestor` ✓ start_commit 仍 ancestor·Lite-only 终判待收口）·roster_sha 11a4e1d14f51 锁定✓·身份四证✅（doubao-pro/cloud-v1/key末8=25cdc15f/maxTokens 16384/reasoning false/cline 3.0.51·wake#2472 已核·未切换）·loop PID 1315106 活（单实例）·hub :25494 daemon PID 20041 活（owner=app.t0002949·75d uptime·产 verdict 正常·不 restart）·/home 98% 8.8G avail（>8G·非临界）/nasdata 36% 健康·剩余 111 case ~1:54h → 收口 ~08:47·不干预 mid-run·继续 30min 轮询。详条见 `daily-memories/2026-12-08.md`§[wake#2482]。
+
+- [wake#2484 维护·2026-12-08 08:01] thermo r33 mid-run 健康监控（doubao-pro·不干预）。**455/500 91.0%·mid Pass@1=20.81%**（PASS=92 FAIL=350 ERROR=10 ABSENT=3·decided=442·wake#2483 423→2484 455·+32 in 34min ~0.94/min 正常）·全程 0 FUSE 0 额度 0 熔断（grep r33 log=0）·run_batch PID 1298162 活（etime 7:56:26·log mtime 08:00:32 刚活跃·4 workers 活）·start_commit 170bc8dfcb·HEAD c68e9d7de（designflow 推进·`git merge-base --is-ancestor` ✓ start_commit 仍 ancestor·Lite-only 终判待收口）·roster_sha 11a4e1d14f51 锁定✓·身份四证✅（doubao-pro/cloud-v1/key末8=25cdc15f/maxTokens 16384/reasoning false/cline 3.0.51·wake#2472 已核·未切换）·loop PID 1315106 活（etime 7:54·单实例）·hub :25494 daemon PID 20041 活（owner=app.t0002949·75d uptime·产 verdict 正常·不 restart）·/home 98% 8.8G avail（>8G·非临界）/nasdata 35% 健康·剩余 45 case ~47min → 收口 ~08:48·不干预 mid-run·继续 30min 轮询（下一 wake ~08:31·r33 ~484/500 仍跑·该 wake 内 r33 收口→起 r34）。详条见 `daily-memories/2026-12-08.md`§[wake#2484]。
 
 - [wake#2483 维护·2026-12-08 07:27] thermo r33 mid-run 健康监控（doubao-pro·不干预）。**423/500 84.6%·mid Pass@1=20.92%**（PASS=86 FAIL=325 ERROR=9 ABSENT=3·decided=411·wake#2482 389→2483 423·+34 in 35min ~58/h 正常）·全程 0 FUSE 0 额度 0 熔断（grep r33 log=0）·run_batch PID 1298162 活（etime 7:22·log mtime 07:27:13 刚活跃·~62.8s/it·4 workers 活·worker 424-426 跑 AutoCellTclFlow/SpfNtsvMissingDiag/Ddr6RptCmdExtract）·start_commit 170bc8dfcb·HEAD 97bd2f2cf（designflow 推进·`git merge-base --is-ancestor` ✓ start_commit 仍 ancestor·Lite-only 终判待收口）·roster_sha 11a4e1d14f51 锁定✓·身份四证✅（doubao-pro/cloud-v1/key末8=25cdc15f/maxTokens 16384/reasoning false/cline 3.0.51·wake#2472 已核·未切换·本轮 login-shell `command -v cline`=/home/app.e0031982/.local/bin/cline 复核✓）·loop PID 1315106 活（etime 7:20·单实例）·hub :25494 daemon PID 20041 活（owner=app.t0002949·75d uptime·产 verdict 正常·不 restart）·/home 98% 8.8G avail（>8G·非临界）/nasdata 36% 健康·剩余 77 case ~1:20h → 收口 ~08:47·不干预 mid-run·继续 30min 轮询。详条见 `daily-memories/2026-12-08.md`§[wake#2483]。
 
@@ -102,42 +104,7 @@ WAITING: 1（2026-12-08 07:27 wake#2483·r33 doubao-pro·mid-run 健康·不干�
 
 **r23 收口（2026-12-04 17:54 wake#2351·Pass@1=20.49%·MIXED·净 −1 题·模型 variance 主导）+ r24/r25 全部中段监控历史**：原文已滚出至 `daily-memories/2026-12-06.md`§[wake#2396 滚出]（wake#2351~wake#2383 收口/起跑全文 + wake#2332~wake#2382 中段监控指针）。原文不改。
 - [monitor·2026-12-02 09:52 原文滚出·2026-12-02 wake#2272 维护] build_lite.py 修复(HEAD ef96f62da)→r19 gate 转绿·详条见 `daily-memories/2026-12-02.md`§[rollout from MEMORY wake#2272]。原文不改。
-- [wake#2216 原文滚出·2026-12-01 wake#2217 维护] thermo r16 中段健康监控·41%·0 FUSE·Lite-only 中段 MIXED 候选(五次复算·纠正 wake#2215 漏判)·不干预 详条见 MEMORY 首屏 wake#2217 引用(wake#2216 原文已并入首屏状态头)。原文不改。
-- [wake#2215 原文滚出·2026-12-01 wake#2216 维护] thermo r16 中段健康监控·36%·0 FUSE·Lite-only 中段 CLEAN 候选(四次复算)·**wake#2216 纠正:该次复算漏判 SkillToAether-001·实为 MIXED 候选** 详条见 `daily-memories/2026-12-01.md`§[wake#2215 原文滚出]。原文不改。
-- [wake#2213 原文滚出·2026-12-01 wake#2214 维护] thermo r16 中段健康监控·25%·0 FUSE·Lite-only 中段 CLEAN 候选延续·不干预 详条见 `daily-memories/2026-12-01.md`§[wake#2213 原文滚出]。原文不改。
-- [wake#2212 原文滚出·2026-12-01 wake#2213 维护] thermo r16 中段健康监控·19%·0 FUSE·Lite-only 中段 CLEAN 候选(二次复算)·不干预 详条见 `daily-memories/2026-12-01.md`§[wake#2212 原文滚出]。原文不改。
-- [wake#2211 原文滚出·2026-12-01 wake#2212 维护] thermo r16 中段健康监控·13%·0 FUSE·Lite-only 中段 CLEAN 候选·不干预 详条见 `daily-memories/2026-12-01.md`§[wake#2211 原文滚出]。原文不改。
-- [wake#2209 原文滚出·2026-12-01 wake#2210 维护] thermo r15 收口 MIXED + r16 起跑 + 报告刷新 详条见 `daily-memories/2026-11-30.md`§[wake#2209 原文滚出]。原文不改。
-
-- [wake#2208 原文滚出·2026-11-30 wake#2209 维护] thermo r15 收口前监控·97%·0 FUSE·Lite-only MIXED 复算坐实(47 Lite case json+5 Lite check.py 触及)·不干预 详条见 `daily-memories/2026-11-30.md`§[wake#2208 原文滚出]。原文不改。
-
-
-
-- [wake#2205 原文滚出·2026-11-30 wake#2206 维护] thermo r15 中段健康监控·81%·0 FUSE·Lite-only MIXED 不变·不干预 详条见 `daily-memories/2026-11-30.md`§[wake#2205 原文滚出]。原文不改。
-
-- [wake#2203 原文滚出·2026-11-30 wake#2204 维护] thermo r15 中段健康监控·63%·0 FUSE·Lite-only MIXED 坐实·不干预 详条见 `daily-memories/2026-11-30.md`§[wake#2203 原文滚出]。
-
-- [wake#2204 原文滚出·2026-11-30 wake#2205 维护] thermo r15 中段健康监控·69%·0 FUSE·Lite-only MIXED 坐实·不干预 详条见 `daily-memories/2026-11-30.md`§[wake#2204 原文滚出]。
-
-- [wake#2202 原文滚出·2026-11-30 wake#2203 维护] thermo r15 中段健康监控·58%·0 FUSE·Lite-only MIXED 坐实·不干预 详条见 `daily-memories/2026-11-30.md`§[wake#2202 原文滚出]。
-
-- [wake#2201 原文滚出·2026-11-30 wake#2202 维护] thermo r15 中段健康监控·49%·0 FUSE·Lite-only MIXED 坐实·不干预 详条见 `daily-memories/2026-11-30.md`§[wake#2201 原文滚出]。
-
-- [wake#2200 原文滚出·2026-11-30 wake#2201 维护] thermo r15 中段健康监控·39%·0 FUSE·Lite-only MIXED 坐实·不干预 详条见 `daily-memories/2026-11-30.md`§[wake#2200 原文滚出]。原文不改。
-
-- [wake#2199 原文滚出·2026-11-30 wake#2200 维护] thermo r15 中段健康监控·34%·0 FUSE·Lite-only MIXED 坐实·不干预 详条见 `daily-memories/2026-11-30.md`§[wake#2199 原文滚出]。原文不改。
-
-- [wake#2198 原文滚出·2026-11-30 wake#2199 维护] thermo r15 中段健康监控·29%·0 FUSE·Lite-only MIXED 坐实·不干预 详条见 `daily-memories/2026-11-30.md`§[wake#2198 原文滚出]。原文不改。
-
-- [wake#2196 原文滚出·2026-11-30 wake#2197 维护] thermo r15 中段健康监控·17%·0 FUSE·Lite-only MIXED 坐实·不干预 详条见 `daily-memories/2026-11-30.md`§[wake#2196 原文滚出]。原文不改。
-
-- [wake#2192 原文滚出·2026-11-30 wake#2193 维护] thermo r14 收口监控·97%·0 FUSE·Lite-500 无新改动·不干预 详条见 `daily-memories/2026-11-30.md`§[wake#2192 原文滚出]。原文不改。
-
-- [wake#2193 原文滚出·2026-11-30 wake#2196 维护] r14 收口 MIXED + r15 起跑 + audit r14 行更新为收口值 详条见 `daily-memories/2026-11-30.md`§[rollout from MEMORY wake#2193]。原文不改。
-
-- [wake#2195 原文滚出·2026-11-30 wake#2198 维护] thermo r15 中段健康监控·10%·0 FUSE·Lite-only MIXED 候选强化(12 Lite case + 1 Lite check.py 触及)·不干预 详条见 `daily-memories/2026-11-30.md`§[wake#2195 原文滚出]。原文不改。
-
-- [wake#2194 原文滚出·2026-12-01 wake#2240 维护] thermo r15 早期健康监控·6%·0 FUSE·Lite-only 早期 MIXED 信号·不干预 详条见 `daily-memories/2026-11-30.md`§[wake#2194 原文滚出]。原文不改。
+> [wake#2484 维护·2026-12-08 08:01] r14/r15/r16 中段监控 pointer 块（wake#2192~wake#2216·共 16 行）已滚出至各自 `daily-memories/2026-11-30.md` 与 `daily-memories/2026-12-01.md`（原文未改·仅 MEMORY 内 pointer 行合并）。r14 收口 MIXED / r15 收口 MIXED + r16 起跑 / r16 中段监控（CLEAN→MIXED 候选复算纠正）历史可查 `daily-memories/2026-11-30.md`§[wake#2192~wake#2209] + `daily-memories/2026-12-01.md`§[wake#2211~wake#2216]。原文不改。
 
 
 > [wake#2305 维护·2026-12-03 15:10] MEMORY 超 40KB 硬限，wake#2187 及更早 pointer 行已滚入 `daily-memories/2026-12-03.md`§[MEMORY rollout · wake#2305 维护]。原文不改。
