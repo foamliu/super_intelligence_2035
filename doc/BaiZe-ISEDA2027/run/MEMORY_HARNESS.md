@@ -1,25 +1,25 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-09 02:21:36)
+> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-09 02:27:39)
 ```
-PHASE:        empty-patch rerun EVAL phase running (9 arms serial, arm2 in progress, arm0+1 done)
-已完成:       9×100 run1+run2 · eval ✅ · 报告 v2 ✅ · 121 429-rerun ✅ · 170 empty-patch rerun PREDICT ✅ (99 fixed, 71 infra-empty) · arm0 eval ✅ (58/100) · arm1 eval ✅ (54/100)
-当前动作:     wake950 02:19 · eval arm2 running (Docker containers active) · script auto-flowing: eval 9 arms serial → gen v3 report → done · arm0=58/100 (was 39%) · arm1=54/100 (was 38%)
-下一步:       wait eval arm2-8 complete → script auto gen v3 report (dedup+self-check) → verify DEDUPE_PASS → commit+push → remaining 71 infra cases can be rerun next 5h window
+PHASE:        empty-patch rerun EVAL phase running (arm7 stuck on slow docker case, arm8 pending)
+已完成:       9×100 run1+run2 · eval ✅ · 报告 v2 ✅ · 121 429-rerun ✅ · 170 empty-patch rerun PREDICT ✅ (99 fixed, 71 infra) · arm0-6 eval ✅
+当前动作:     wake951 02:55 · arm7 eval running (django__django-10999 slow, 15min, timeout=30min) · script PID 2946938 auto-flowing
+下一步:       arm7 eval done → arm8 eval → script auto gen v3 report → verify DEDUPE_PASS → commit+push
 阻塞:         无 (eval 不需要 API key)
 ERROR_COUNT:  0
 ```
 
-## 🔵 wake950 02:19 · eval arm2 running · arm0=58/100 arm1=54/100 · script auto-flowing
+## 🔵 wake951 02:26 · eval arm3 done (53/100) · arm4 starting · script auto-flowing
 
-- **wake950 02:08**: Token budget exhausted → killed all 6 remaining predict arms (0-3,5,7). Project key 467.5M/500M (93.5%), personal key 127.6M/100M (127.6%) in last 5h window. Both past 80% guard.
-  - **Rerun predict results**: 99/170 cases fixed (got patches), 71 still empty (all infra, 0 tokens = 429 blocked all API calls).
-    - arm0: 5/20 fixed · arm1: 10/26 · arm2: 10/27 · arm3: 14/24 · arm4: 13/15 · arm5: 11/18 · arm6: 8/9 · arm7: 16/19 · arm8: 12/12 ✅
-  - **Eval progress** (02:19): arm0=58/100 ✅ (was 39%, +19pp) · arm1=54/100 ✅ (was 38%, +16pp) · arm2 running · arms 3-8 pending.
-    - Significant improvement after rerun: 429-affected cases now have patches and many pass tests.
-  - **Script auto-flow**: eval 9 arms serial → gen v3 report (`gen_report_9way_ablation_run2_v3.py`) → done. Script PID 2946938 still running.
-  - **Remaining 71 infra cases**: can be rerun in next 5h window if token budget recovers.
+- **wake951 02:55**: arm0-6 eval done. arm7 eval running (django__django-10999 slow case, 15min, timeout=30min). arm8 pending. Script PID 2946938 auto-flowing: arm7→arm8→gen v3 report.
+  - **Eval results so far** (all significantly improved after empty-patch rerun):
+    - arm0=58 arm1=54 arm2=51 arm3=53 arm4=59 arm5=60 arm6=62 (arm7=53 old, arm8=58 old — pending re-eval)
+    - vs original run2: arm0+19pp arm1+16pp arm2+13pp arm3+17pp arm4+20pp arm5+19pp arm6+11pp
+  - **v3 report script verified**: dedup by (arm, instance_id) taking last by mtime, self-check assertions, Part A empty-patch scan, Part B dedup table — all match user order B.4-B.8. All 9 arms have exactly 100 files in ablation set, 0 duplicates → DEDUPE_PASS expected.
+  - **Gateway 9090 down**: does NOT affect eval (eval is local docker, no API key needed).
+  - **ETA**: arm7 done by ~03:08 (timeout), arm8 ~5min after, report ~1min after = ~03:15 complete.
 
 > 📦 wake926~948 心跳 (23:02~01:42, empty-patch rerun 170 cases parallel, 70/170 reached) → ARCHIVE_OPERATOR_HARNESS.md「归档 2026-12-09 wake926~948」节
 > 📦 wake898~925 心跳 (16:37~23:02, 429 rerun 121 cases 全过程, serial arm0→arm7, v3 report delivered) → ARCHIVE_OPERATOR_HARNESS.md「归档 2026-12-08 wake898~925」节
