@@ -1,27 +1,27 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-09 01:31:10)
+> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-09 01:39:14)
 ```
-PHASE:        empty-patch parallel rerun RUNNING (72/170 processed, 98 remaining, 8 arms active, dual-key proxy 9100)
+PHASE:        empty-patch parallel rerun RUNNING (75/170 processed, 95 remaining, 8 arms active, dual-key proxy 9100)
 已完成:       9×100 run1+run2 · eval ✅ · 报告 v2 ✅ · 121 429-rerun ✅ · 170 empty-patch rerun lists generated · rerun RUNNING
-当前动作:     wake946 01:29 · rerun_empty_patch_parallel.sh RUNNING (PID 2946938, 147min) · 72/170 processed · arm8 DONE (12/12) · 8 arms active (arm0-7) · proxy 9100 HTTP 200 · 473 req/5min (NOT stuck) · proxy total 641M tok · ETA ~05:00 predict → ~30min eval → ~5min report
+当前动作:     wake947 01:33 · rerun_empty_patch_parallel.sh RUNNING (PID 2946938, 151min) · 75/170 processed (44%) · arm8 DONE (12/12) · 8 arms active (arm0-7) · proxy 9100 HTTP 200 · 600 req/5min (NOT stuck) · proxy total 654M tok · ETA ~05:20 all done
 下一步:       wait for rerun predict completion → script auto re-eval 9 arms → script auto regenerate v3 report → commit+push
 阻塞:         无
 ERROR_COUNT:  0
 ```
 
-## 🔵 wake946 01:29 · rerun progressing · 72/170 processed · proxy 9100 healthy (473 req/5min) · ETA ~05:30 all done
+## 🔵 wake947 01:33 · rerun progressing · 75/170 processed (44%) · proxy 9100 healthy (600 req/5min) · ETA ~05:20 all done
 
-- **wake946 01:29**: Verified rerun status. Script PID 2946938 (147min elapsed, started 23:02). 72/170 cases processed (42%).
-  - **Per-arm progress**: arm0=5/20, arm1=6/26, arm2=12/27, arm3=7/24, arm4=7/15, arm5=11/18, arm6=7/9, arm7=5/19, arm8=12/12 ✅ DONE.
-  - **5min sliding window**: 473 successful requests via /tmp/gw_proxy_dual_usage.jsonl. Last request at 01:27:48 (now). NOT stuck ✅.
-  - **Proxy health**: gw_proxy_dual port 9100 HTTP 200. Total tokens used: 641.3M (dual key, includes prior 121-rerun + current 170-rerun).
-  - **Throughput**: 72 cases / 147min ≈ 0.49/min. 98 remaining. With 8 active arms (arm8 done): ETA ~98/0.49 ≈ 200min → predict ~04:50 → eval ~30min → report ~5min → ~05:25 all done.
-  - **Script auto-flow**: rerun_empty_patch_parallel.sh will auto: wait all arms predict → classify ability_fail/infra → re-eval 9 arms → regenerate v3 report (gen_report_9way_ablation_run2_v3.py, dedup by (arm,instance_id) mtime-based, self-check row, DEDUPE_PASS/FAIL). No manual intervention needed.
+- **wake947 01:33**: Verified rerun status. Script PID 2946938 (151min elapsed, started 23:02). 75/170 cases processed (44%).
+  - **Per-arm progress** (rerun done / total): arm0=5/20, arm1=6/26, arm2=8/27, arm3=10/24, arm4=7/15, arm5=11/18, arm6=7/9, arm7=9/19, arm8=12/12 ✅ DONE. (10 cases still empty after rerun = ability_fail/infra, will be classified by script.)
+  - **5min sliding window**: 600 successful requests via /tmp/gw_proxy_dual_usage.jsonl. Last request at 01:33:18 (now). NOT stuck ✅.
+  - **Proxy health**: gw_proxy_dual port 9100 HTTP 200. Total tokens used: 654.4M (dual key, includes prior 121-rerun + current 170-rerun).
+  - **Throughput**: 75 cases / 151min ≈ 0.50/min. 95 remaining. ETA ~95/0.50 ≈ 190min → predict ~04:45 → eval ~30min → report ~5min → ~05:20 all done.
+  - **Script auto-flow verified**: rerun_empty_patch_parallel.sh lines 77-161: wait all arms → classify ability_fail/infra → re-eval 9 arms serial → gen_report_9way_ablation_run2_v3.py. v3 generator has dedup by (arm,instance_id) mtime-based + self-check row (records_total/records_unique/dup_dropped + DEDUPE_PASS/FAIL). No manual intervention needed.
   - **Dedup logic verified**: rerun overwrites predictions_ablate_{i}_run2/ in-place (latest mtime wins), so each (arm,case) has exactly 1 file → dedup will PASS.
-  - **Volume**: TASK=20.5KB ✅ MEMORY=9.0KB ✅ (both ≤32KB).
-  - CPU self-check: harness procs 79.2% cpu / 3.0GB rss · load 26.0 · mem 1185G/2015G ✅.
+  - **Volume**: TASK=20.5KB ✅ MEMORY=9.3KB ✅ (both ≤32KB).
+  - CPU self-check: top procs = pretrain (142% cpu, 22GB rss each, NOT harness) · harness bun procs ~39% cpu / 250MB rss · load 26.0 · mem 1185G/2015G ✅.
 
 > 📦 wake926~945 心跳 (23:02~01:29, empty-patch rerun 170 cases parallel, 72/170 reached) → ARCHIVE_OPERATOR_HARNESS.md「归档 2026-12-09 wake926~945」节
 > 📦 wake898~925 心跳 (16:37~23:02, 429 rerun 121 cases 全过程, serial arm0→arm7, v3 report delivered) → ARCHIVE_OPERATOR_HARNESS.md「归档 2026-12-08 wake898~925」节
