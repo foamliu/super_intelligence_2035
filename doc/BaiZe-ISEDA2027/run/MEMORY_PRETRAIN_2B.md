@@ -1,6 +1,6 @@
-WAITING: 0 — **🟢 训练长跑健康(iter≈424860/700k·step≈7.9s·0NaN·16GPU(.12 8×100%/.29 8×88-100%)·ckpt=424000·next=426000(~05:00)·next10k=430k(~13:40)·L1 420k DONE Avg=59.38%·L2 420k bbh运行中(58/100·acc=65.5%·ETA~03:12·nice19不影响训练·step≈7.9s确认)·L2 autoqueue PID1025597·L1 autoqueue PID3110126 alive) · S1/S2重叠.npy已交付(4.1850%) · 12-07两条用户令均已完成 · ETA~2027-01-03(25.0d) · 下轮:训练看护·等L2 420k bbh完成→l2_summary.json·等430k ckpt**
+WAITING: 0 — **🟢 训练长跑健康(iter≈425100/700k·step≈7.8s·0NaN·16GPU全活·ckpt=424000·next=426000(~05:00)·next10k=430k(~13:40)·L1 420k DONE Avg=59.38%·L2 420k DONE Avg=21.0%(gsm8k=4/math=4/humaneval=24/mbpp=2/bbh=64/mmlu=28)·两autoqueue alive等430k) · S1/S2重叠.npy已交付(4.1850%) · 12-07两条用户令均已完成 · ETA~2027-01-03(25.0d) · 下轮:训练看护·等430k ckpt(~13:40)→L1+L2 eval**
 
-> 📋 **#51900 心跳（02:35）· ✅ 监控轮·训练健康·L2 420k bbh运行中(58/100)·两autoqueue alive** · iter≈424860/700k(step 7.7-8.5s·log尾30行7.71-8.47s·0NaN·856-940TFLOP/s/GPU·NCCL NVLS warning无害) · 16GPU(.12 8×100%/.29 8×88-100%·~75GB)·ckpt=424000(00:38)·next=426000(~05:00)·next10k=430k(~13:40) · L1 420k DONE Avg=59.38%·L1 autoqueue(PID3110126·1d12h):alive·等430k · **L2 420k**:gsm8k=4.0%✅·math=4.0%✅·humaneval=24.0%✅·mbpp=2.0%✅·mmlu=28.0%✅→**bbh运行中(PID1025907·58/100·acc=65.5%·~50s/item·ETA~03:12)** · L2 autoqueue(PID1025597·54min):alive · eval未拖训练✅(step≈7.9s·CPU-only eval·nice19) · **下轮**:训练看护·等L2 420k bbh完成→l2_summary.json·等430k ckpt(~13:40)
+> 📋 **#52100 心跳（03:08）· ✅ 监控轮·训练健康·L2 420k COMPLETE Avg=21.0%·两autoqueue alive等430k** · iter≈425100/700k(step 7.75-7.82s·0NaN·~930TFLOP/s/GPU) · 16GPU全活·ckpt=424000(00:38)·next=426000(~05:00)·next10k=430k(~13:40) · **L2 420k COMPLETE@03:05**:Avg=21.0%(gsm8k=4.0%·math=4.0%·humaneval=24.0%·mbpp=2.0%·bbh=64.0%·mmlu=28.0%)·vs 410k Avg=18.17%(+2.83pp·bbh 57→64·humaneval 18→24)·l2_summary.json已落盘 · L2 autoqueue(PID1025597·1h30m):alive·sleeping等430k · L1 autoqueue(PID3110126·1d13h):alive·sleeping等430k · eval未拖训练✅(step≈7.8s·CPU-only·nice19) · **下轮**:训练看护·等430k ckpt(~13:40)→L1+L2 eval启动
 
 > 📦 **#51600~#49000（02:20~01:01, ~14轮监控心跳 iter 424174→424770·step~7.6-8.5s·0NaN·L2 420k bbh修复重跑+mmlu并行运行·两autoqueue存活·eval未拖训练）** → 已归档
 
@@ -24,23 +24,23 @@ WAITING: 0 — **🟢 训练长跑健康(iter≈424860/700k·step≈7.9s·0NaN·
 
 > 📦 **#4200~#4085（2026-12-03~05, 600k专项21轮 iter 390610→410920）** → 已归档 daily-memories/2026-12-{02,03,04,05}.md。**结论**：600k BLOCKED(根因=DATA BLEND)·P0-1 packing=100%证伪data-blend主因·torch 2.9→2.8+cu129回退完成。
 
-## 进度快照（#51900 · 2026-12-09 02:35）· WAITING=0
-**production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · iter≈424830/700000 · step≈7.9s(7.7-8.5s) · 0NaN · 16GPU(.12 8×100% + .29 8×97-100%)/~75GB · ckpt=424000(00:38落盘)·next=426000(~05:00)·next10k=430k(~13:40) · canary PASS(conditional)
-**S1/S2 重叠 .npy 实测**：**✅ 已闭合(#5300·12-07令·22:12修复重跑)** · .npy文档级实测重叠=4.1850%(3,749,783/89.6M) · 45 wrapping分片 · vs #4221旧52.2%降幅48.0pp/92.0%相对 · 交付: reports/s1s2_overlap_measured_9src_cursor.json(83KB·npy_document_level) + report_..._zh.html(22KB)
-**ETA（口径定稿 2026-12-07 用户令）**：≈ **2027-01-03** · 剩余 ~276,721 step × 7.8 s ≈ 25.0 天 · 旧口径 `2026-12-25` 作废（已同步 `doc/AGENTS.md` §3.4/§4.4/§8 与 posttrain/vision/data 三线 MEMORY）
+## 进度快照（#52100 · 2026-12-09 03:08）· WAITING=0
+**production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · iter≈425100/700000 · step≈7.8s(7.75-7.82s) · 0NaN · 16GPU全活/~75GB · ckpt=424000(00:38落盘)·next=426000(~05:00)·next10k=430k(~13:40) · canary PASS(conditional)
+**S1/S2 重叠 .npy 实测**：**✅ 已闭合(#5300·12-07令)** · .npy文档级实测重叠=4.1850%(3,749,783/89.6M) · 45 wrapping分片 · vs #4221旧52.2%降幅48.0pp/92.0%相对 · 交付: reports/s1s2_overlap_measured_9src_cursor.json + report_..._zh.html
+**ETA（口径定稿 2026-12-07 用户令）**：≈ **2027-01-03** · 剩余 ~274,900 step × 7.8 s ≈ 24.9 天 · 旧口径 `2026-12-25` 作废
 
 
 
 **L2 六集 eval（12-07令·每整万ckpt·limit=100）**：
 - **@410k ✅ COMPLETE**: Avg=18.17% · gsm8k=8.0%·math=4.0%·humaneval=18.0%·mbpp=0.0%·bbh=57.0%·mmlu=22.0%
-- **@420k 进行中**: gsm8k=4.0%✅·math=4.0%✅·humaneval=24.0%✅·mbpp=2.0%✅·mmlu=28.0%✅(02:27完成)→**bbh运行中(PID1025907·52/100·acc=65.4%·~57s/item·ETA~03:13)→l2_summary.json**
-- L2 autoqueue(PID1025597) alive·run_one加skip-if-results.json-exists检查
+- **@420k ✅ COMPLETE@03:05**: Avg=21.0% · gsm8k=4.0%·math=4.0%·humaneval=24.0%·mbpp=2.0%·bbh=64.0%·mmlu=28.0% · vs 410k +2.83pp(bbh 57→64·humaneval 18→24) · l2_summary.json已落盘
+- L2 autoqueue(PID1025597) alive·sleeping等430k
 
-**L1 eval**：L1 autoqueue(PID3110126) · **410k=59.00%** · **420k DONE@17:32:Avg=59.38%**(arc_challenge=36%/arc_easy=63%/boolq=63%/hellaswag=53%/openbookqa=38%/piqa=74%/sciq=87%/winogrande=61%·acc_norm pref·elapsed=5476s) · 已评380k=58.38%/390k=60.62%/400k=60.50%/410k=59.00%/420k=59.38% · L1 autoqueue alive·sleeping300s·next eval=430k(~明天13:30)
+**L1 eval**：L1 autoqueue(PID3110126) · **410k=59.00%** · **420k=59.38%** · 已评380k=58.38%/390k=60.62%/400k=60.50%/410k=59.00%/420k=59.38% · L1 autoqueue alive·sleeping·next eval=430k(~13:40)
 
 **当前数据口径**: TSV=`configs/blend_s2_preblend.tsv`(9src) · cursor=`cursor_offsets_350k_120shard.json` · 9src/120shard/web40/code40/math20
 
-**下一步**: 训练看护·等L2 420k bbh(ETA~03:13)完成→l2_summary.json·等430k ckpt(~13:40)
+**下一步**: 训练看护·等430k ckpt(~13:40)→L1+L2 eval启动
 
 ---
 
