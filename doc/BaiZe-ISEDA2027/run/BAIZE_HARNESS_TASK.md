@@ -21,6 +21,7 @@
 > 9. 产出 `reports/report_harness_9way_ablation_run2_v3_zh.html`（新版本号，不覆盖 v2），含 A/B 两项的清单、去重自检行、各臂 token 表。
 > 10. 本令执行期间**只动 harness 自己的文件**；`baize-llm` 的 harness 脚本改动照 15:0x 令立即 commit+push。
 > 11. 体积：本任务书现 37.5KB（>32KB 软限、<40KB 硬限）⇒ 本轮顺手把**已闭合**块滚进 `ARCHIVE_OPERATOR_HARNESS.md`（留 1 行指针），压到 ≤32KB。
+> 12. **本轮跑法按夜间窗口（用户 2026-12-08 22:0x 重申）**：现在处于 **18:30–09:30 夜间档** ⇒ 项目级 key **5 亿 tok/5h、可并发**（按 §5 计划 = **项目级 6 臂 + 个人 1 臂 = 7 臂并行**；个人 key 1 亿 tok/5h 单独 1 臂）。本次空 patch 重跑**必须**用这个并发档，🚫 不要退回「1 臂串行」。守卫不变：每轮查最近 5min 滑动窗口成功请求数（=0 即判卡死、≥4 臂同时卡死立即降并发），每 key 用量到 80% 提前停。按 3.71M tok/case 估：项目级 500M/5h ≈ **135 cases/5h**，个人 100M/5h ≈ **27 cases/5h**。
 
 > **WAITING: 0**（立即执行）。
 > 📦 **已归档（2026-12-08 21:2x 体积治理）**：`2026-12-08 15:0x 提交脚本到 git` / `双 key 轮换` / `紧急停 9×200 run3` 三块**均已闭合**（脚本已 commit+push 到 baize-llm `harness/`；双 key 轮换已用于 121/121 rerun）。原文见 `ARCHIVE_OPERATOR_HARNESS.md`「归档 2026-12-08 21:2x」。
