@@ -3,24 +3,26 @@
 WAITING: 0
 
 ```
-PHASE:        429 污染修复 · 双 key 轮换 rerun · arm0 17/17 ✅ · arm1 7/14 (django-11333 running 9min PID 3948395) · arms2-8 pending · 97/121 remaining
+PHASE:        429 污染修复 · 双 key 轮换 rerun · arm0 17/17 ✅ · arm1 6/14 (django-11333 running ~16min PID 3948395) · arms2-8 pending · 98/121 remaining
 已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 ✅ · 9×200 run3 killed/paused · 121 429-suspect identified · rerun lists ✅ · arm0 17/17 ✅ · arm1 6/14 done · all scripts committed to baize-llm git (8a3fb7f) + pushed ✅
-当前动作:     wake890 15:33 · rerun script PID 3946874 (ppid=1) alive and progressing · arm1 case 7/14 django-11333 running 9min (timeout 30min) · dual-key proxy PID 3566007 port 9100 HTTP 200 ✅ · port 9090 down is irrelevant (rerun uses 9100 not 9090) · 0 429s · CPU/mem normal
-下一步:       arm1 7 remaining → arms2-8 serial (90 cases) → eval 9 arms → regen report (run2 v2) → resume 9×200 run3
+当前动作:     wake891 15:48 · rerun script PID 3946874 (ppid=1) alive · arm1 case 7/14 django-11333 running ~16min (timeout 30min) PID 3948395 · dual-key proxy PID 3566007 port 9100 HTTP 200 ✅ · 5min sliding window: 90 req 0 429s 2.6M tok · last request 2s ago · key1=59.9M/500M (12.0%) key2=0M/100M (unused) · CPU max 6.9% ≤8000% ✅ · mem 815G avail ✅
+下一步:       arm1 8 remaining → arms2-8 serial (90 cases) → eval 9 arms → regen report (run2 v2) → resume 9×200 run3
 阻塞:         无
 ERROR_COUNT:  0
 ```
 
-## 🔴 429 污染修复 · wake890 15:33 · rerun healthy, false BLOCKED cleared
+## 🔴 429 污染修复 · wake891 15:48 · rerun healthy, 5min sliding window 90 req 0 429s
 
-- **wake890 15:33**: Verified rerun is actively running and progressing. No intervention needed.
-  - Rerun script PID 3946874 (ppid=1, detached) alive ✅. Arm1 case 7/14 (django-11333) running 9min, PID 3948395, timeout 30min.
-  - Dual-key proxy PID 3566007 port 9100 HTTP 200 ✅. 0 429s.
-  - Previous wake set `BLOCKED: gateway down (9090 unreachable)` — this was a **false alarm**: the rerun uses port 9100 (gw_proxy_dual.py), NOT port 9090. Port 9090 being down is irrelevant. Cleared the BLOCKED flag.
-  - Scripts already committed to baize-llm git (8a3fb7f) + pushed ✅ (user order fulfilled by wake888).
-  - arm0=17/17 ✅, arm1=6/14 done + 1 in progress, arms2-8 pending. 97/121 remaining.
-  - ETA: 97 × ~3-5min/case serial ≈ 5-8h → completes tonight.
-  - No duplicate instances found (wake889 cleanup was effective).
+- **wake891 15:48**: Rerun actively progressing, no intervention needed.
+  - Rerun script PID 3946874 (ppid=1, detached) alive ✅. Arm1 case 7/14 (django-11333) running ~16min, PID 3948395, timeout 30min.
+  - Dual-key proxy PID 3566007 port 9100 HTTP 200 ✅. **5-min sliding window: 90 requests, 0 429s, 2.6M tokens**. Last request 2s ago — actively making API calls.
+  - 10-min throughput: 17.1 req/min → not stalled ✅.
+  - Token budget: key1 (project) = 59.9M/500M (12.0%) ✅, key2 (personal) = 0M/100M (unused, no 429s needed fallback) ✅.
+  - Scripts committed to baize-llm git (8a3fb7f) + pushed ✅ (user order fulfilled by wake888).
+  - Progress: arm0=17/17 ✅, arm1=6/14 done + 1 in progress, arms2-8 pending. **98/121 remaining**.
+  - ETA: 98 × ~3-5min/case serial ≈ 5-8h → completes tonight.
+  - CPU: max harness CPU = 6.9% (bun) ≤ 8000% ✅. Load 24.4/224. Mem 815G avail ✅.
+  - Cleared false BLOCKED flag from wake890 (port 9090 down is irrelevant, rerun uses 9100).
 
 ## 🔴 429 污染修复 · wake889 15:28 · killed 4 duplicate rerun instances, restarted single clean instance
 
