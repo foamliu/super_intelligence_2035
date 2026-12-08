@@ -3,13 +3,18 @@
 WAITING: 0
 
 ```
-PHASE:        429 污染修复 · arm0 17/17 done · arm1 retry in progress (13 cases, patch-produced ✅) · arms2-8 pending
-已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 ✅ · 9×200 run3 killed/paused · 121 429-suspect identified · rerun lists ✅ · arm0 17/17 rerun done (personal key) · stale old script killed · 100 empty-patch files deleted · script fixed (HARNESS_MODEL=deepseek-v4-flash + per-arm thinking/compaction) · arm1 retry started (1st patch produced ✅)
-当前动作:     wake877 13:04 · arm1 retry running (13 cases, 1st patch=2965B/50s ✅) · bg script PID 1851629 alive · gw_proxy:9100 project key deepseek-v4-flash HTTP 200 ✅ · 9×200 run3 no processes ✅
+PHASE:        429 污染修复 · arm0 17/17 done · arm1 retry 1/13 done (case 2/13 active) · arms2-8 pending · 103/121 remaining
+已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 ✅ · 9×200 run3 killed/paused · 121 429-suspect identified · rerun lists ✅ · arm0 17/17 rerun done · script fixed (HARNESS_MODEL=deepseek-v4-flash + per-arm thinking/compaction) · arm1 retry started (1st patch=2965B/50s ✅)
+当前动作:     wake878 13:10 · arm1 retry running (PID 1997959, case 2/13 astropy-8707, cline PID 2060835 active 5.5% CPU) · bg script PID 1851629 alive · gw_proxy:9100 project key 130 calls 0 429s 87 calls/5min 5.6M tok · 9×200 run3 no processes ✅ · harness CPU ≤5.5% (pretrain top at 142%)
 下一步:       arm1 retry completes → arms2-8 serial (90 cases) → re-eval 9 arms → regen report (run2 v2) → resume 9×200 run3
 阻塞:         无 (bg script handles all arms + eval + report automatically)
 ERROR_COUNT:  0
 ```
+
+## 🔴 429 污染修复 · wake878 13:10 · arm1 retry case 2/13 active, project key 0 429s, all healthy
+
+- **wake878 13:10**: bg script PID 1851629 (`rerun_429_all_arms.sh`) healthy (496s) · arm1 retry PID 1997959 running case 2/13 (astropy-8707, cline PID 2060835 active 5.5% CPU, last API call 13:10:11) · arm1 case 1/13 done (astropy-7671, patch=2965B/50s at 13:04) · gw_proxy:9100 PID 1852320 project key `deepseek-v4-flash` 130 calls 0 429s 0 errors, 87 calls in 5min sliding window (NOT stuck ✅), 5.6M tokens used · 9×200 run3 no processes ✅ · harness CPU ≤5.5% (pretrain top 142%) · load ~25/224 · script auto-proceeds: arm1 retry → arms2-8 serial (90 cases) → re-eval 9 arms → regen report (run2 v2)
+- **ETA**: 103 remaining cases serial @ workers=1 · case 1 took 50s but avg ~3-5min/case realistic → ~3-7h → completes tonight · project key 500M/5h budget, 5.6M used so far ✅
 
 ## 🔴 429 污染修复 · wake877 13:04 · arm1 retry working (patch-produced ✅), bg script healthy
 
