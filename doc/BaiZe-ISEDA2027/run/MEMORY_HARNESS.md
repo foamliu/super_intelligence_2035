@@ -1,22 +1,27 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-09 06:13:34)
+> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-09 06:20:37)
 ```
-PHASE:        9×200 run3 RUNNING · 165 pending (arm4=48 arm5=16 arm6=74 arm7=32) · 1635/1800 done
+PHASE:        9×200 run3 RUNNING · 169 pending (arm4=48 arm5=15 arm6=74 arm7=32) · 1631/1800 done
 已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS at run/reports/ · user order 21:2x COMPLETE
-当前动作:     wake971 06:12 · 4 arms active (arm4 152/200, arm5 184/200, arm6 126/200, arm7 168/200) · arm5+arm7 just restarted on key1 · arm5 producing patches (690B+909B at 06:10/06:12) · key1=200 healthy · key2=429 (revives ~06:23) · proxy :9100 alive
-下一步:       monitor 4-arm throughput + key2 revive ~06:23 → potentially add more arms · 09:30 transition → 1 arm personal key · watch 5min sliding window for stalls
+当前动作:     wake972 06:17 · 4 arms CPU-active NOT stalled (arm4 9.0% arm5 16.2% arm6 6.7% arm7 13.0%) · 5min window=3 patches (arm5:2 arm7:1) · key1=200 healthy key2=429 revives~06:23 · proxy :9100 alive · :9090 NOT in use (false alarm cleared)
+下一步:       monitor 4-arm throughput ~36/h → ETA 169/36≈4.7h ~11:00 · key2 revive ~06:23 may allow more parallelism · 09:30 day-shift transition → 1 arm personal key · post-run3: rerun empty patches (done arms 0-3,8 have 128/130/65/125/109 empty respectively, many zero-token=429 infra)
 阻塞:         无
 ERROR_COUNT:  0
 ```
 
-## ✅ wake971 06:12 · run3 90.8% (1635/1800) · 4 arms active (arm5+arm7 restarted) · key1 healthy · v3 report generated
+## ✅ wake972 06:17 · run3 90.6% (1631/1800) · 4 arms CPU-active NOT stalled · 5min window=3 patches · key1 healthy · empty patch audit done
 
-- **Progress**: 1635/1800 (90.8%), 165 pending: arm4=48 arm5=16 arm6=74 arm7=32 (arm0/1/2/3/8 done 201/200 each)
-- **4 arms active**: arm4(PID 2225828, on django-13346 ~27min approaching 1800s timeout), arm5(PID 70990, just started, already produced 2 patches), arm6(PID 2238659, on django-12708), arm7(PID 230400, just started, pending=33)
-- **arm5+arm7 restart**: previously killed at 05:36 (key1 >80%). key1 now returns HTTP 200 (budget recovering as rerun tokens age out of 5h window by ~07:07). Restarted both on dual-key proxy :9100 with GW_PROXY_PORT_OVERRIDE=9100.
-- **5min sliding window**: arm5 produced 2 patches (06:10, 06:12). arms NOT stalled.
+- **Progress**: 1631/1800 (90.6%), 169 pending: arm4=48 arm5=15 arm6=74 arm7=32 (arm0/1/2/3/8 done 200 each)
+- **4 arms CPU-active NOT stalled**: arm4(bun 4188425, 9.0% CPU, 526s on django-13401), arm5(bun 489989, 16.2% CPU, 117s on django-14140), arm6(bun 3850217, 6.7% CPU, 808s on django-12708), arm7(bun 302659, 13.0% CPU, 270s on django-13794)
+- **5min sliding window**: 3 patches (arm5:2 at 06:10/06:15, arm7:1 at 06:12). arm4 last 06:08 (9min), arm6 last 06:03 (14min) — both CPU-active on long Django cases, NOT stalled.
+- **10min throughput**: 6 patches → ~36/h. ETA = 169/36 ≈ 4.7h → ~11:00 (spills past 09:30 night window end)
+- **Key status**: key1(project)=HTTP 200 healthy; key2(personal)=HTTP 429 (exhausted, revives ~06:23 in ~6min). Proxy :9100 alive (dual-key, 16h+ uptime). :9090 NOT in use — previous "BLOCKED: gateway down" was false alarm.
+- **Empty patch audit (run3)**: done arms 0-3,8 have high empty rates: arm0=128/200 arm1=130/200 arm2=65/200 arm3=125/200 arm8=109/200. Many zero-token (429 infra contamination). Active arms: arm4=76/152 arm5=110/185 arm6=24/126 arm7=83/168. Will need post-run3 empty-patch rerun (same process as run2 21:2x order).
+- **21:2x user order**: COMPLETE — v3 report at `reports/report_harness_9way_ablation_run2_v3_zh.html`, DEDUPE_PASS (900/900, dup_dropped=0)
+- **Night window**: 18:30-09:30, ~3h13m remaining. After 09:30 → 1 arm on personal key (if revived).
+
 - **Key status**: key1(project)=HTTP 200 healthy; key2(personal)=HTTP 429 (exhausted, revives ~06:23). Proxy :9100 alive (dual-key, 16h+ uptime).
 - **v3 report**: generated `run/reports/report_harness_9way_ablation_run2_v3_zh.html` (DEDUPE_PASS, 900/900, dup_dropped=0). Note: gen script outputs to `BaiZe-ISEDA2027/reports/` (path bug `../../reports/`), manually copied to `run/reports/`.
 - **ETA**: 165 pending / ~24/h (4-arm est) ≈ 6.9h → ~13:10. Night window ends 09:30 → day shift 1 arm → may spill to next night.
