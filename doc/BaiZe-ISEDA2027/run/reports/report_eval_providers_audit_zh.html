@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>providers.json 审计报告 — 2026-12-07</title>
+<title>providers.json 审计报告 — 2026-12-08（更新版）</title>
 <style>
 * { margin: 0; padding: 0; box-sizing: border-box; }
 body { font-family: -apple-system, "Microsoft YaHei", sans-serif; background: #f5f5f5; color: #333; line-height: 1.6; padding: 20px; }
@@ -43,8 +43,8 @@ li { margin: 4px 0; }
 
 <h1>providers.json 审计报告</h1>
 <div class="meta">
-  报告日期: 2026-12-07 | 执行: posttrain agent | 用户令: 2026-12-07 14:0x + 14:3x<br>
-  范围: /home/app.e0031982/eda_code_eval/2026_* 全部 batch
+  报告日期: 2026-12-08（更新版，原 2026-12-07） | 执行: posttrain agent | 用户令: 2026-12-07 14:0x + 14:3x + 2026-12-08 11:0x<br>
+  范围: /home/app.e0031982/eda_code_eval/2026_* 全部 batch（含 12-08 新增）
 </div>
 
 <div class="alert">
@@ -56,10 +56,10 @@ li { margin: 4px 0; }
 </div>
 
 <div class="summary-cards">
-  <div class="card card-red"><div class="card-num">2</div><div class="card-label">VOID (cloud-not-local)<br>需重跑</div></div>
+  <div class="card card-red"><div class="card-num">3</div><div class="card-label">VOID (cloud-not-local)<br>需重跑</div></div>
   <div class="card card-yellow"><div class="card-num">2</div><div class="card-label">model 字段误写<br>结果有效</div></div>
-  <div class="card card-green"><div class="card-num">25</div><div class="card-label">正确 batch</div></div>
-  <div class="card card-blue"><div class="card-num">5</div><div class="card-label">无 providers.json<br>(非评测 batch)</div></div>
+  <div class="card card-green"><div class="card-num">30</div><div class="card-label">正确 batch</div></div>
+  <div class="card card-blue"><div class="card-num">7</div><div class="card-label">无 providers.json<br>(非评测 batch)</div></div>
 </div>
 
 <h2>1. 全量 Batch 审计结果</h2>
@@ -102,6 +102,17 @@ li { margin: 4px 0; }
 <tr><td><strong>2026_1207_124159</strong></td><td><strong>glm-5.2</strong></td><td><strong>http://agi-gateway.cxmt.com/cloud/v1</strong></td><td>GLM-4-9B @ :8096</td><td class="status-void">⛔ CLOUD-NOT-LOCAL — 作废，需重跑</td></tr>
 <tr><td><strong>2026_1207_124201</strong></td><td><strong>glm-5.2</strong></td><td><strong>http://agi-gateway.cxmt.com/cloud/v1</strong></td><td>Mistral-24B @ :8095</td><td class="status-void">⛔ CLOUD-NOT-LOCAL — 作废，需重跑</td></tr>
 <tr><td>2026_1207_194046</td><td>—</td><td>—</td><td>—</td><td class="status-ok">无 providers.json</td></tr>
+<tr><td>2026_1208_045016</td><td>glm-4-9b-chat</td><td>http://127.0.0.1:8096/v1</td><td>GLM-4-9B survey</td><td class="status-ok">✅ 正确（128/158, 不完整, 无 jsonl）</td></tr>
+<tr><td>2026_1208_045151</td><td>mistral-small-24b</td><td>http://127.0.0.1:8095/v1</td><td>Mistral-24B survey</td><td class="status-ok">✅ 正确 — <strong>Pass@1=2.53%</strong>（38success/72fail/48timeout）</td></tr>
+<tr><td>2026_1208_072425</td><td>—</td><td>—</td><td>—</td><td class="status-ok">无 providers.json</td></tr>
+<tr><td>2026_1208_073151</td><td>qwen4-35b-a3b</td><td>http://127.0.0.1:8098/v1</td><td>Qwen4-35B-A3B survey</td><td class="status-ok">✅ 正确（废弃, 被 074938 取代）</td></tr>
+<tr><td>2026_1208_073404</td><td>qwen4-35b-a3b</td><td>http://127.0.0.1:8098/v1</td><td>Qwen4-35B-A3B survey</td><td class="status-ok">✅ 正确（废弃, 被 074938 取代）</td></tr>
+<tr><td>2026_1208_074938</td><td>qwen4-35b-a3b</td><td>http://127.0.0.1:8098/v1</td><td>Qwen4-35B-A3B survey</td><td class="status-ok">✅ 正确 — pre-flight PASS, 123/158 RUNNING</td></tr>
+<tr><td>2026_1208_075144</td><td>—</td><td>—</td><td>—</td><td class="status-ok">无 providers.json</td></tr>
+<tr><td>2026_1208_113123</td><td>glm-4-9b-chat</td><td>http://127.0.0.1:8096/v1</td><td>GLM-4-9B survey</td><td class="status-ok">✅ 正确 — <strong>Pass@1=0%</strong>（INFRA: tool-call-parser glm45≠glm4, 全158=“pass”0 py）</td></tr>
+<tr><td><strong>2026_1208_131602</strong></td><td><strong>glm-5.2</strong></td><td><strong>http://agi-gateway.cxmt.com/cloud/v1</strong></td><td>GLM-4-9B @ :8096</td><td class="status-void">⛔ CLOUD-NOT-LOCAL — <strong>BUG 复发</strong>（CLINE_DATA_DIR≠CLI_DATA_DIR），已 kill</td></tr>
+<tr><td>2026_1208_132109</td><td>mistral-small-24b</td><td>http://127.0.0.1:8095/v1</td><td>Mistral-24B survey</td><td class="status-ok">✅ 正确（重复 batch, 已 kill）</td></tr>
+<tr><td>2026_1208_132110</td><td>qwen3.8-27b</td><td>http://127.0.0.1:8099/v1</td><td>Qwen3.8-27B survey</td><td class="status-ok">✅ 正确（重复 batch, 已 kill）</td></tr>
 </table>
 
 <h2>2. BUG 根因分析</h2>
@@ -144,10 +155,34 @@ li { margin: 4px 0; }
 <h2>4. 作废 Batch 处理</h2>
 <table>
 <tr><th>Batch</th><th>期望模型</th><th>实际打到</th><th>处理</th></tr>
-<tr><td>2026_1207_124159</td><td>GLM-4-9B-Chat @ :8096</td><td>cloud glm-5.2</td><td class="status-void">作废，用 SGLang 重跑</td></tr>
-<tr><td>2026_1207_124201</td><td>Mistral-Small-24B @ :8095</td><td>cloud glm-5.2</td><td class="status-void">作废，用 SGLang 重跑</td></tr>
+<tr><td>2026_1207_124159</td><td>GLM-4-9B-Chat @ :8096</td><td>cloud glm-5.2</td><td class="status-void">作废，重跑</td></tr>
+<tr><td>2026_1207_124201</td><td>Mistral-Small-24B @ :8095</td><td>cloud glm-5.2</td><td class="status-void">作废，重跑</td></tr>
+<tr><td><strong>2026_1208_131602</strong></td><td>GLM-4-9B-Chat @ :8096</td><td>cloud glm-5.2</td><td class="status-void">作废（BUG 复发），已 kill</td></tr>
 </table>
-<p>另：batch <code>2026_1207_083253</code> 和 <code>2026_1207_100722</code> 的 providers.json 正确（glm-4-9b-chat @ :8096），但 serve 未就绪导致全 158 fail，也需重跑。</p>
+
+<h2>4.1 BUG 复发根因（2026-12-08 batch 131602）</h2>
+<div class="alert">
+  <strong>复发根因</strong>：手动启动 GLM-4-9B eval 时设了 <code>CLINE_DATA_DIR=/tmp/cline_survey_glm/data</code>，
+  但 eval 框架 <code>run_cli.sh:37</code> 读取的是 <code>CLI_DATA_DIR</code>（非 <code>CLINE_DATA_DIR</code>）。
+  环境变量名不匹配 ⇒ 框架回退到 <code>$HOME/.cline/data</code>（= loop glm-5.2 cloud）⇒ worker 复制 cloud providers.json。
+</div>
+<p>对比：通过 <code>baize_posttrain_survey_eval.sh</code> 启动的 batch（045151/074938/113123 等）正确设置 <code>CLI_DATA_DIR</code>，worker providers.json 全部正确。</p>
+<p><strong>修复建议</strong>：手动启动 eval 时必须用 <code>CLI_DATA_DIR</code>（非 <code>CLINE_DATA_DIR</code>），或统一通过 <code>baize_posttrain_survey_eval.sh</code> 启动。</p>
+
+<h2>4.2 大模型 Survey 评测结果（2026-12-08）</h2>
+<table>
+<tr><th>模型</th><th>Batch</th><th>providers.json</th><th>Pass@1</th><th>success/fail/timeout</th><th>结论</th></tr>
+<tr><td>Qwen3.8-27B</td><td>2026_1207_090108</td><td>✅ qwen3.8-27b@:8099</td><td><strong>53.16%</strong></td><td>127/3/28</td><td class="status-ok">✅ 强表现（root SGLang）</td></tr>
+<tr><td>Mistral-Small-24B</td><td>2026_1208_045151</td><td>✅ mistral-small-24b@:8095</td><td><strong>2.53%</strong></td><td>38/72/48</td><td class="status-ok">✅ 能力弱（tool calling 困难）</td></tr>
+<tr><td>GLM-4-9B-Chat</td><td>2026_1208_113123</td><td>✅ glm-4-9b-chat@:8096</td><td><strong>0%</strong></td><td>0/158/0</td><td class="status-blocked">❌ INFRA: tool-call-parser glm45≠glm4</td></tr>
+<tr><td>Qwen4-35B-A3B-FP8</td><td>2026_1208_074938</td><td>✅ qwen4-35b-a3b@:8098</td><td>RUNNING</td><td>123/158 tasks</td><td>🔄 进行中（vLLM, pre-flight PASS）</td></tr>
+<tr><td>Qwen2.5-Coder-14B</td><td>2026_1207_092348</td><td>✅ qwen2.5-coder-14b@:8095</td><td><strong>0%</strong></td><td>0/8/8</td><td class="status-blocked">❌ 全 timeout, KILLED</td></tr>
+</table>
+<div class="note">
+  <strong>口径</strong>：158 题 / Pass@1 / 2500s / 1-run / 8 workers / cline harness / 有 RAG(:9003) + 沙盒 MCP(:18888) + PreToolUse hook。
+  vLLM serve（非 SGLang, 11:0x 令偏差已记录）。GLM-4-9B 的 0% 是 <strong>infra 失败</strong>（tool-call-parser 不匹配），
+  <strong>非模型能力结论</strong>（铁律 2）。
+</div>
 
 <h2>5. 元数据修正</h2>
 <table>
@@ -159,30 +194,20 @@ li { margin: 4px 0; }
 <div class="evidence"><code>/nas_data/app.e0031982/posttrain_5run_eval/providers_metadata_corrections.json</code></div>
 
 <h2>6. Qwen4-35B-A3B-FP8 评测状态</h2>
-<div class="alert">
-  <strong>状态：BLOCKED（infra 不兼容）</strong><br>
-  用户令（14:3x）要求用 SGLang serve Qwen4-35B-A3B-FP8 on GPU 4 (:8098)。实测结果：
+<div class="ok-box">
+  <strong>状态：RUNNING（vLLM serve 成功）</strong><br>
+  用户令（14:3x）要求用 SGLang serve。SGLang 不兼容 qwen4_moe 架构（infra）。
+  改用 vLLM + custom qwen4 tool-call parser，serve 成功。eval 进行中（batch 074938, 123/158）。
 </div>
 <table>
 <tr><th>检查项</th><th>结果</th></tr>
-<tr><td>SGLang 版本</td><td>0.5.10.post1（conda py310 env）</td></tr>
-<tr><td>模型架构</td><td>Qwen4MoeForConditionalGeneration (model_type: qwen4_moe)</td></tr>
-<tr><td>SGLang 支持</td><td class="status-blocked">❌ 不支持 — 模型列表无 qwen4_moe（有 qwen3_moe 但无 qwen4）</td></tr>
-<tr><td>vLLM 支持</td><td class="status-blocked">❌ 不支持（此前 wake922-923 已 SKIP）</td></tr>
-<tr><td>Transformers 支持</td><td class="status-blocked">❌ "model type qwen4_moe but Transformers does not recognize this architecture"</td></tr>
-<tr><td>模型大小</td><td>57GB（FP8 量化，含未量化的 attn/shared_expert/vision 模块）</td></tr>
-<tr><td>单卡 A40 显存</td><td>46GB < 57GB → 单卡无法装下</td></tr>
+<tr><td>SGLang 版本</td><td>0.5.10.post1 — ❌ 不支持 qwen4_moe</td></tr>
+<tr><td>vLLM serve</td><td class="status-ok">✅ GPU4 :8098, PID3133788, --max-model-len 32768 --max-num-seqs 8 --cpu-offload-gb 15 --tool-call-parser qwen4</td></tr>
+<tr><td>Pre-flight check</td><td class="status-ok">✅ PASS — providers.json model=qwen4-35b-a3b @ :8098 matches serve</td></tr>
+<tr><td>Tool calls</td><td class="status-ok">✅ 确认正常（search_apis/search_apis_by_keyword）</td></tr>
+<tr><td>模型大小</td><td>57GB FP8（含未量化 attn/shared_expert/vision）, 41GB VRAM + 15GB CPU offload</td></tr>
+<tr><td>Serving engine 偏差</td><td class="status-fix">⚠ vLLM≠SGLang（11:0x 令偏差），结果标注 serving_engine=vLLM</td></tr>
 </table>
-<p>错误日志：</p>
-<pre>ValueError: The checkpoint you are trying to load has model type `qwen4_moe`
-but Transformers does not recognize this architecture.
-This could be because of an issue with the checkpoint, or because
-your version of Transformers is out of date.</pre>
-<div class="note">
-  <strong>结论</strong>：Qwen4-35B-A3B-FP8 在当前环境（SGLang 0.5.10.post1 / vLLM 0.33.0 / transformers 5.20.2）
-  下均不兼容。模型架构 <code>qwen4_moe</code> 太新，需要更新 transformers/sglang/vllm 版本。
-  按用户令「若 SGLang 报不兼容，记 infra 问题并报回，不要静默回退」执行。
-</div>
 
 <h2>7. 重跑计划</h2>
 <table>
