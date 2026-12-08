@@ -5,13 +5,25 @@ WAITING: 0
 > ℹ️ 9090 (旧 per-arm gateway) down — 不影响 rerun（rerun 走 gw_proxy_dual:9100，HTTP 200 ✅）
 
 ```
-PHASE:        empty-patch parallel rerun RUNNING (53/170 done, 117 remaining, 8 arms active, dual-key proxy 9100)
+PHASE:        empty-patch parallel rerun RUNNING (57/170 done, 113 remaining, 8 arms active, dual-key proxy 9100)
 已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 v2 ✅ · 121 429-rerun ✅ · 报告 v3 ✅ (dedup self-check PASS) · rerun lists generated (170 cases) · 9×200 run3 partial
-当前动作:     wake940 00:53 · rerun_empty_patch_parallel.sh RUNNING (PID 2946938, 111min) · 53/170 done (arm8=12/12 ✅ DONE; arm0=3 arm1=4 arm2=7 arm3=3 arm4=6 arm5=9 arm6=5 arm7=4) · proxy 9100 HTTP 200 · 506 req/5min (NOT stuck) · last req 00:52:26 · ETA ~05:00 predict → ~30min eval → ~5min report
+当前动作:     wake941 00:58 · rerun_empty_patch_parallel.sh RUNNING (PID 2946938, 114min) · 57/170 done (arm8=12/12 ✅ DONE; arm0=3 arm1=4 arm2=7 arm3=5 arm4=6 arm5=10 arm6=5 arm7=4) · proxy 9100 HTTP 200 · 494 req/5min (NOT stuck) · last req 00:57:26 · ETA ~04:40 predict → ~30min eval → ~5min report
 下一步:       wait for rerun predict completion → script auto re-eval 9 arms → script auto regenerate v3 report → commit+push
 阻塞:         无
 ERROR_COUNT:  0
 ```
+
+## 🔵 wake941 00:58 · rerun progressing · 57/170 done · proxy healthy (494 req/5min) · ETA ~05:15 all done
+
+- **wake941 00:58**: Verified rerun status. Script PID 2946938, 114min elapsed. 57/170 cases done.
+  - **Per-arm progress**: arm0=3/20, arm1=4/26, arm2=7/27, arm3=5/24, arm4=6/15, arm5=10/18, arm6=5/9, arm7=4/19, arm8=12/12 ✅ DONE.
+  - **5min sliding window**: 494 successful requests via gw_proxy_dual_usage.jsonl. Last request at 00:57:26 (1s ago). NOT stuck ✅.
+  - **Proxy health**: gw_proxy_dual PID 3566007, port 9100 HTTP 200. Dual-key failover working.
+  - **Throughput**: 57 cases / 114min = 0.5/min. 113 remaining / 0.5 = 226min ≈ 3.8h → predict ~04:40 → eval ~30min → report ~5min → ~05:15 all done.
+  - **Active processes**: arms 0-7 running cline (arm2 on pydata__xarray-3095, 901s; arm3 on django; arm4 on django_django; arm5 on psf_requests). arm8 done.
+  - **Script auto-flow**: rerun_empty_patch_parallel.sh will auto: wait all arms predict → classify ability_fail/infra → re-eval 9 arms → regenerate v3 report (gen_report_9way_ablation_run2_v3.py, 600 lines, dedup by (arm,instance_id) mtime-based, self-check row). v3 generator syntax OK ✅.
+  - **Volume**: TASK=20.5KB ✅ MEMORY=31.0KB ✅ (both ≤32KB).
+  - **9090 down**: Old per-arm gateway, NOT used by rerun (uses 9100). No impact.
 
 ## 🔵 wake940 00:53 · rerun progressing · 53/170 done · proxy healthy (506 req/5min) · ETA ~05:30 all done
 
