@@ -5,11 +5,16 @@ WAITING: 0
 ```
 PHASE:        429 污染修复 · rerun 121 cases (personal key gw_proxy:9100 → agi-gateway/token)
 已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 ✅ · 9×200 run3 killed/paused · 121 429-suspect identified · project key 429 storm → switched to personal key · report gen script updated with "run2 v2" annotation
-当前动作:     wake870 11:50 · rerun PID 3793970 (ppid=1, etimes=1112s≈19min) healthy · arm0 predict 7/17 done (all non-empty patches, last=django-11239 11:46) · gw_proxy:9100 PID 3695586 personal key upstream http://agi-gateway.cxmt.com/token ✅ · 1367 API calls 29.3M tok 0 429s · 43 calls/5min last call 10s ago · 9×200 run3 no processes ✅ · load 24/224 · mem 1146G/2015G avail 808G · progress: 7/121
+当前动作:     wake871 11:53 · rerun PID 3793970 (ppid=1, etimes=1291s≈22min) healthy · arm0 predict 7/17 done (all non-empty patches 1.2-4.9KB, 0.5-1.7M tok each, last=django-11239 11:46) · case 8/17 (django-11276) in progress (cline PID 708844, 464s elapsed) · gw_proxy:9100 PID 3695586 personal key upstream http://agi-gateway.cxmt.com/token ✅ · 50 CHAT reqs in last 100 log lines, 36 HTTP 200, 0 429s, last API call 11:53:23 · 9×200 run3 no processes ✅ · load 28/224 · mem 1147G/2015G avail 806G · harness top CPU=opencode 13.9% cline 4.7% gw_proxy 0.3% ✅ · stale gw_proxy PID 3419857 (ppid≠1) harmless 0% CPU · progress: 7/121
 下一步:       等 rerun 121 cases 完成 → re-eval 9 arms → regenerate report (run2 v2) → resume 9×200 run3 · 18:30 可切双 key 加速
 阻塞:         无 (personal key 可用，rerun in background)
 ERROR_COUNT:  0
 ```
+
+## 🔴 429 污染修复 · wake871 11:53 · rerun healthy, arm0 7/17 done, case 8/17 in progress, 0 429s
+
+- **wake871 11:53**: rerun PID 3793970 (ppid=1, etimes=1291s≈22min) healthy · arm0 predict 7/17 done — all non-empty patches (astropy-7671=4257B/968K tok, astropy-8707=3051B/749K tok, astropy-8872=1830B/1.67M tok, django-11163=1659B/855K tok, django-11179=1186B/486K tok, django-11206=3552B/594K tok, django-11239=4876B/1.12M tok) ✅ · case 8/17 (django-11276) in progress (cline PID 708844, bun, 464s elapsed) · gw_proxy:9100 PID 3695586 personal key upstream `http://agi-gateway.cxmt.com/token` ✅ · gw_proxy_debug.log: 50 CHAT reqs in last 100 lines, 36 HTTP 200, 0 429s, last API call 11:53:23 ✅ · 9×200 run3 no processes ✅ · load 27.88/224 · mem 1147G/2015G avail 806G · harness top CPU=opencode 13.9% cline 4.7% gw_proxy 0.3% (all ≤8000% ✅) · stale gw_proxy PID 3419857 (ppid=3263625) harmless 0% CPU 20MB RSS not on port 9100 · arms1-8 still pending (serial after arm0) · rerun script auto-proceeds: 9 arms predict → 9 arms eval → report regen
+- **ETA**: 114 remaining × ~163s avg (7 cases done in ~22min) ≈ 5.2h serial · personal key 27 cases/5h ⇒ ~4.2h · 18:30 可切双 key 加速
 
 ## 🔴 429 污染修复 · wake870 11:50 · rerun healthy, arm0 7/17 done, 0 429s
 
