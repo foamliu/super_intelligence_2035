@@ -6,34 +6,34 @@
       "policy": "none",
       "compaction": "basic",
       "thinking": "low",
-      "resolved": 56,
-      "failed": 26,
-      "infra": 18,
-      "eval_n": 100,
-      "pass_pct": 56.0,
+      "resolved": 58,
+      "failed": 442,
+      "infra": 0,
+      "eval_n": 500,
+      "pass_pct": 58.0,
       "run1_pct": 52.0,
-      "has_patch": 81,
+      "has_patch": 85,
       "has_usage": 53,
       "input_tokens": 201787108,
       "output_tokens": 5342314,
       "total_tokens": 207129422,
       "n_api_calls": 7825,
-      "tok_per_solve": 3698739.6785714286,
-      "mean_tokens": 2495535.204819277,
-      "median_tokens": 665007,
+      "tok_per_solve": 3571196.9310344825,
+      "mean_tokens": 2071294.22,
+      "median_tokens": 252334.0,
       "usage_info": {
-        "records_total": 83,
-        "records_unique": 83,
+        "records_total": 100,
+        "records_unique": 100,
         "dup_dropped": 0,
         "actual_dupes": {},
         "has_usage": 53,
-        "has_patch": 81,
+        "has_patch": 85,
         "input_tokens": 201787108,
         "output_tokens": 5342314,
         "total_tokens": 207129422,
         "n_api_calls": 7825,
-        "mean_tokens": 2495535.204819277,
-        "median_tokens": 665007,
+        "mean_tokens": 2071294.22,
+        "median_tokens": 252334.0,
         "per_case": [
           {
             "instance_id": "astropy__astropy-12907",
@@ -266,6 +266,16 @@
             "file": "zhulong__django__django-10097.json"
           },
           {
+            "instance_id": "django__django-10554",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": false,
+            "mtime": 1796749357.9072676,
+            "file": "zhulong__django__django-10554.json"
+          },
+          {
             "instance_id": "django__django-10880",
             "input_tokens": 0,
             "output_tokens": 0,
@@ -426,6 +436,16 @@
             "file": "zhulong__django__django-11206.json"
           },
           {
+            "instance_id": "django__django-11211",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": true,
+            "mtime": 1796749708.2395594,
+            "file": "zhulong__django__django-11211.json"
+          },
+          {
             "instance_id": "django__django-11239",
             "input_tokens": 1098150,
             "output_tokens": 21273,
@@ -434,6 +454,16 @@
             "has_patch": true,
             "mtime": 1796701595.292864,
             "file": "zhulong__django__django-11239.json"
+          },
+          {
+            "instance_id": "django__django-11265",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": true,
+            "mtime": 1796751509.0149775,
+            "file": "zhulong__django__django-11265.json"
           },
           {
             "instance_id": "django__django-11276",
@@ -474,6 +504,26 @@
             "has_patch": true,
             "mtime": 1796703347.2471642,
             "file": "zhulong__django__django-11333.json"
+          },
+          {
+            "instance_id": "django__django-11400",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": true,
+            "mtime": 1796751747.8225675,
+            "file": "zhulong__django__django-11400.json"
+          },
+          {
+            "instance_id": "django__django-11433",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": true,
+            "mtime": 1796752286.8928707,
+            "file": "zhulong__django__django-11433.json"
           },
           {
             "instance_id": "django__django-11451",
@@ -546,6 +596,16 @@
             "file": "zhulong__django__django-11603.json"
           },
           {
+            "instance_id": "django__django-11728",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": false,
+            "mtime": 1796752431.140875,
+            "file": "zhulong__django__django-11728.json"
+          },
+          {
             "instance_id": "django__django-11734",
             "input_tokens": 3717856,
             "output_tokens": 291208,
@@ -596,6 +656,26 @@
             "file": "zhulong__matplotlib__matplotlib-20676.json"
           },
           {
+            "instance_id": "mwaskom__seaborn-3069",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": false,
+            "mtime": 1796752431.1899722,
+            "file": "zhulong__mwaskom__seaborn-3069.json"
+          },
+          {
+            "instance_id": "mwaskom__seaborn-3187",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": false,
+            "mtime": 1796752431.1816285,
+            "file": "zhulong__mwaskom__seaborn-3187.json"
+          },
+          {
             "instance_id": "pallets__flask-5014",
             "input_tokens": 303997,
             "output_tokens": 2606,
@@ -614,6 +694,46 @@
             "has_patch": true,
             "mtime": 1796703469.5452125,
             "file": "zhulong__psf__requests-1142.json"
+          },
+          {
+            "instance_id": "psf__requests-1724",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": false,
+            "mtime": 1796752431.143488,
+            "file": "zhulong__psf__requests-1724.json"
+          },
+          {
+            "instance_id": "psf__requests-1766",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": false,
+            "mtime": 1796752431.145082,
+            "file": "zhulong__psf__requests-1766.json"
+          },
+          {
+            "instance_id": "psf__requests-1921",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": false,
+            "mtime": 1796752431.1938047,
+            "file": "zhulong__psf__requests-1921.json"
+          },
+          {
+            "instance_id": "psf__requests-2317",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": false,
+            "mtime": 1796752431.1852882,
+            "file": "zhulong__psf__requests-2317.json"
           },
           {
             "instance_id": "pydata__xarray-2905",
@@ -644,6 +764,56 @@
             "has_patch": true,
             "mtime": 1796704014.307279,
             "file": "zhulong__pydata__xarray-3305.json"
+          },
+          {
+            "instance_id": "pydata__xarray-3677",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": false,
+            "mtime": 1796752431.1471322,
+            "file": "zhulong__pydata__xarray-3677.json"
+          },
+          {
+            "instance_id": "pylint-dev__pylint-4551",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": false,
+            "mtime": 1796752431.148697,
+            "file": "zhulong__pylint-dev__pylint-4551.json"
+          },
+          {
+            "instance_id": "pylint-dev__pylint-4604",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": false,
+            "mtime": 1796752431.1973722,
+            "file": "zhulong__pylint-dev__pylint-4604.json"
+          },
+          {
+            "instance_id": "pylint-dev__pylint-4661",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": false,
+            "mtime": 1796752431.188889,
+            "file": "zhulong__pylint-dev__pylint-4661.json"
+          },
+          {
+            "instance_id": "pylint-dev__pylint-4970",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": false,
+            "mtime": 1796752431.1506896,
+            "file": "zhulong__pylint-dev__pylint-4970.json"
           },
           {
             "instance_id": "pylint-dev__pylint-6386",
@@ -866,7 +1036,7 @@
             "file": "zhulong__sympy__sympy-13031.json"
           }
         ],
-        "n_in_ablation": 83,
+        "n_in_ablation": 100,
         "n_outside_ablation": 0
       }
     },
@@ -876,34 +1046,34 @@
       "policy": "none",
       "compaction": "basic",
       "thinking": "medium",
-      "resolved": 48,
-      "failed": 30,
-      "infra": 22,
-      "eval_n": 100,
-      "pass_pct": 48.0,
+      "resolved": 54,
+      "failed": 446,
+      "infra": 0,
+      "eval_n": 500,
+      "pass_pct": 54.0,
       "run1_pct": 46.0,
-      "has_patch": 78,
+      "has_patch": 84,
       "has_usage": 62,
       "input_tokens": 157057178,
       "output_tokens": 4888269,
       "total_tokens": 161945447,
       "n_api_calls": 7540,
-      "tok_per_solve": 3373863.4791666665,
-      "mean_tokens": 2076223.6794871795,
-      "median_tokens": 700656.5,
+      "tok_per_solve": 2998989.7592592593,
+      "mean_tokens": 1619454.47,
+      "median_tokens": 296427.0,
       "usage_info": {
-        "records_total": 78,
-        "records_unique": 78,
+        "records_total": 100,
+        "records_unique": 100,
         "dup_dropped": 0,
         "actual_dupes": {},
         "has_usage": 62,
-        "has_patch": 78,
+        "has_patch": 84,
         "input_tokens": 157057178,
         "output_tokens": 4888269,
         "total_tokens": 161945447,
         "n_api_calls": 7540,
-        "mean_tokens": 2076223.6794871795,
-        "median_tokens": 700656.5,
+        "mean_tokens": 1619454.47,
+        "median_tokens": 296427.0,
         "per_case": [
           {
             "instance_id": "astropy__astropy-12907",
@@ -1386,6 +1556,56 @@
             "file": "zhulong__django__django-11400.json"
           },
           {
+            "instance_id": "django__django-11433",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": true,
+            "mtime": 1796749714.9216526,
+            "file": "zhulong__django__django-11433.json"
+          },
+          {
+            "instance_id": "django__django-11451",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": true,
+            "mtime": 1796749956.5472136,
+            "file": "zhulong__django__django-11451.json"
+          },
+          {
+            "instance_id": "django__django-11477",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": true,
+            "mtime": 1796751757.164202,
+            "file": "zhulong__django__django-11477.json"
+          },
+          {
+            "instance_id": "django__django-11490",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": true,
+            "mtime": 1796752012.0506556,
+            "file": "zhulong__django__django-11490.json"
+          },
+          {
+            "instance_id": "django__django-11532",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": true,
+            "mtime": 1796752368.5711272,
+            "file": "zhulong__django__django-11532.json"
+          },
+          {
             "instance_id": "django__django-11551",
             "input_tokens": 520756,
             "output_tokens": 8810,
@@ -1404,6 +1624,26 @@
             "has_patch": true,
             "mtime": 1796718361.7392294,
             "file": "zhulong__django__django-11555.json"
+          },
+          {
+            "instance_id": "django__django-11603",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": true,
+            "mtime": 1796752454.7235792,
+            "file": "zhulong__django__django-11603.json"
+          },
+          {
+            "instance_id": "django__django-11728",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": false,
+            "mtime": 1796752431.2083142,
+            "file": "zhulong__django__django-11728.json"
           },
           {
             "instance_id": "django__django-11734",
@@ -1496,6 +1736,16 @@
             "file": "zhulong__psf__requests-1142.json"
           },
           {
+            "instance_id": "psf__requests-1724",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": false,
+            "mtime": 1796752431.2094386,
+            "file": "zhulong__psf__requests-1724.json"
+          },
+          {
             "instance_id": "psf__requests-1766",
             "input_tokens": 118474,
             "output_tokens": 9596,
@@ -1534,6 +1784,146 @@
             "has_patch": true,
             "mtime": 1796609016.3045597,
             "file": "zhulong__pydata__xarray-2905.json"
+          },
+          {
+            "instance_id": "pydata__xarray-3095",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": false,
+            "mtime": 1796752431.211098,
+            "file": "zhulong__pydata__xarray-3095.json"
+          },
+          {
+            "instance_id": "pydata__xarray-3305",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": false,
+            "mtime": 1796752431.2113807,
+            "file": "zhulong__pydata__xarray-3305.json"
+          },
+          {
+            "instance_id": "pydata__xarray-3677",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": false,
+            "mtime": 1796752431.2126055,
+            "file": "zhulong__pydata__xarray-3677.json"
+          },
+          {
+            "instance_id": "pylint-dev__pylint-4551",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": false,
+            "mtime": 1796752431.2128751,
+            "file": "zhulong__pylint-dev__pylint-4551.json"
+          },
+          {
+            "instance_id": "pylint-dev__pylint-4604",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": false,
+            "mtime": 1796752431.2140648,
+            "file": "zhulong__pylint-dev__pylint-4604.json"
+          },
+          {
+            "instance_id": "pylint-dev__pylint-4661",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": false,
+            "mtime": 1796752431.2143435,
+            "file": "zhulong__pylint-dev__pylint-4661.json"
+          },
+          {
+            "instance_id": "pylint-dev__pylint-4970",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": false,
+            "mtime": 1796752431.2157423,
+            "file": "zhulong__pylint-dev__pylint-4970.json"
+          },
+          {
+            "instance_id": "pylint-dev__pylint-6386",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": false,
+            "mtime": 1796752431.2160182,
+            "file": "zhulong__pylint-dev__pylint-6386.json"
+          },
+          {
+            "instance_id": "pytest-dev__pytest-10051",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": false,
+            "mtime": 1796752431.2175806,
+            "file": "zhulong__pytest-dev__pytest-10051.json"
+          },
+          {
+            "instance_id": "pytest-dev__pytest-10081",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": false,
+            "mtime": 1796752431.2178879,
+            "file": "zhulong__pytest-dev__pytest-10081.json"
+          },
+          {
+            "instance_id": "pytest-dev__pytest-10356",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": false,
+            "mtime": 1796752431.2192805,
+            "file": "zhulong__pytest-dev__pytest-10356.json"
+          },
+          {
+            "instance_id": "pytest-dev__pytest-5262",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": false,
+            "mtime": 1796752431.219559,
+            "file": "zhulong__pytest-dev__pytest-5262.json"
+          },
+          {
+            "instance_id": "pytest-dev__pytest-5631",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": false,
+            "mtime": 1796752431.2210948,
+            "file": "zhulong__pytest-dev__pytest-5631.json"
+          },
+          {
+            "instance_id": "scikit-learn__scikit-learn-10297",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": false,
+            "mtime": 1796752431.2213893,
+            "file": "zhulong__scikit-learn__scikit-learn-10297.json"
           },
           {
             "instance_id": "scikit-learn__scikit-learn-10844",
@@ -1686,7 +2076,7 @@
             "file": "zhulong__sympy__sympy-13031.json"
           }
         ],
-        "n_in_ablation": 78,
+        "n_in_ablation": 100,
         "n_outside_ablation": 0
       }
     },
@@ -1696,34 +2086,34 @@
       "policy": "none",
       "compaction": "agentic",
       "thinking": "low",
-      "resolved": 47,
-      "failed": 28,
-      "infra": 25,
-      "eval_n": 100,
-      "pass_pct": 47.0,
+      "resolved": 51,
+      "failed": 449,
+      "infra": 0,
+      "eval_n": 500,
+      "pass_pct": 51.0,
       "run1_pct": 46.0,
-      "has_patch": 80,
+      "has_patch": 83,
       "has_usage": 61,
       "input_tokens": 186504722,
       "output_tokens": 5379024,
       "total_tokens": 191883746,
       "n_api_calls": 7740,
-      "tok_per_solve": 4082632.8936170214,
-      "mean_tokens": 2398546.825,
-      "median_tokens": 1125858.0,
+      "tok_per_solve": 3762426.3921568627,
+      "mean_tokens": 1918837.46,
+      "median_tokens": 466778.0,
       "usage_info": {
-        "records_total": 80,
-        "records_unique": 80,
+        "records_total": 100,
+        "records_unique": 100,
         "dup_dropped": 0,
         "actual_dupes": {},
         "has_usage": 61,
-        "has_patch": 80,
+        "has_patch": 83,
         "input_tokens": 186504722,
         "output_tokens": 5379024,
         "total_tokens": 191883746,
         "n_api_calls": 7740,
-        "mean_tokens": 2398546.825,
-        "median_tokens": 1125858.0,
+        "mean_tokens": 1918837.46,
+        "median_tokens": 466778.0,
         "per_case": [
           {
             "instance_id": "astropy__astropy-12907",
@@ -2216,6 +2606,46 @@
             "file": "zhulong__django__django-11433.json"
           },
           {
+            "instance_id": "django__django-11451",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": false,
+            "mtime": 1796752431.231541,
+            "file": "zhulong__django__django-11451.json"
+          },
+          {
+            "instance_id": "django__django-11477",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": false,
+            "mtime": 1796752431.2228827,
+            "file": "zhulong__django__django-11477.json"
+          },
+          {
+            "instance_id": "django__django-11490",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": false,
+            "mtime": 1796752431.2231233,
+            "file": "zhulong__django__django-11490.json"
+          },
+          {
+            "instance_id": "django__django-11532",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": false,
+            "mtime": 1796752431.2240074,
+            "file": "zhulong__django__django-11532.json"
+          },
+          {
             "instance_id": "django__django-11551",
             "input_tokens": 722616,
             "output_tokens": 16161,
@@ -2396,6 +2826,146 @@
             "file": "zhulong__pydata__xarray-2905.json"
           },
           {
+            "instance_id": "pydata__xarray-3095",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": true,
+            "mtime": 1796749957.7371383,
+            "file": "zhulong__pydata__xarray-3095.json"
+          },
+          {
+            "instance_id": "pydata__xarray-3305",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": true,
+            "mtime": 1796751758.1161215,
+            "file": "zhulong__pydata__xarray-3305.json"
+          },
+          {
+            "instance_id": "pydata__xarray-3677",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": true,
+            "mtime": 1796751985.719008,
+            "file": "zhulong__pydata__xarray-3677.json"
+          },
+          {
+            "instance_id": "pylint-dev__pylint-4551",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": false,
+            "mtime": 1796752431.237053,
+            "file": "zhulong__pylint-dev__pylint-4551.json"
+          },
+          {
+            "instance_id": "pylint-dev__pylint-4604",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": false,
+            "mtime": 1796752431.2284105,
+            "file": "zhulong__pylint-dev__pylint-4604.json"
+          },
+          {
+            "instance_id": "pylint-dev__pylint-4661",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": false,
+            "mtime": 1796752431.2286556,
+            "file": "zhulong__pylint-dev__pylint-4661.json"
+          },
+          {
+            "instance_id": "pylint-dev__pylint-4970",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": false,
+            "mtime": 1796752431.229446,
+            "file": "zhulong__pylint-dev__pylint-4970.json"
+          },
+          {
+            "instance_id": "pylint-dev__pylint-6386",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": false,
+            "mtime": 1796752431.24003,
+            "file": "zhulong__pylint-dev__pylint-6386.json"
+          },
+          {
+            "instance_id": "pytest-dev__pytest-10051",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": false,
+            "mtime": 1796752431.231392,
+            "file": "zhulong__pytest-dev__pytest-10051.json"
+          },
+          {
+            "instance_id": "pytest-dev__pytest-10081",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": false,
+            "mtime": 1796752431.2316227,
+            "file": "zhulong__pytest-dev__pytest-10081.json"
+          },
+          {
+            "instance_id": "pytest-dev__pytest-10356",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": false,
+            "mtime": 1796752431.2324672,
+            "file": "zhulong__pytest-dev__pytest-10356.json"
+          },
+          {
+            "instance_id": "pytest-dev__pytest-5262",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": false,
+            "mtime": 1796752431.2431753,
+            "file": "zhulong__pytest-dev__pytest-5262.json"
+          },
+          {
+            "instance_id": "pytest-dev__pytest-5631",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": false,
+            "mtime": 1796752431.2345624,
+            "file": "zhulong__pytest-dev__pytest-5631.json"
+          },
+          {
+            "instance_id": "scikit-learn__scikit-learn-10297",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": false,
+            "mtime": 1796752431.234792,
+            "file": "zhulong__scikit-learn__scikit-learn-10297.json"
+          },
+          {
             "instance_id": "scikit-learn__scikit-learn-10844",
             "input_tokens": 265373,
             "output_tokens": 10262,
@@ -2404,6 +2974,16 @@
             "has_patch": true,
             "mtime": 1796723907.872238,
             "file": "zhulong__scikit-learn__scikit-learn-10844.json"
+          },
+          {
+            "instance_id": "scikit-learn__scikit-learn-10908",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": false,
+            "mtime": 1796752431.235711,
+            "file": "zhulong__scikit-learn__scikit-learn-10908.json"
           },
           {
             "instance_id": "scikit-learn__scikit-learn-11310",
@@ -2454,6 +3034,16 @@
             "has_patch": true,
             "mtime": 1796632586.8074324,
             "file": "zhulong__sphinx-doc__sphinx-10449.json"
+          },
+          {
+            "instance_id": "sphinx-doc__sphinx-10466",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": false,
+            "mtime": 1796752431.246966,
+            "file": "zhulong__sphinx-doc__sphinx-10466.json"
           },
           {
             "instance_id": "sphinx-doc__sphinx-10614",
@@ -2526,7 +3116,7 @@
             "file": "zhulong__sympy__sympy-13031.json"
           }
         ],
-        "n_in_ablation": 80,
+        "n_in_ablation": 100,
         "n_outside_ablation": 0
       }
     },
@@ -2536,34 +3126,34 @@
       "policy": "none",
       "compaction": "agentic",
       "thinking": "medium",
-      "resolved": 47,
-      "failed": 29,
-      "infra": 24,
-      "eval_n": 100,
-      "pass_pct": 47.0,
+      "resolved": 53,
+      "failed": 447,
+      "infra": 0,
+      "eval_n": 500,
+      "pass_pct": 53.0,
       "run1_pct": 48.0,
-      "has_patch": 79,
+      "has_patch": 90,
       "has_usage": 60,
       "input_tokens": 189959741,
       "output_tokens": 6551012,
       "total_tokens": 196510753,
       "n_api_calls": 9534,
-      "tok_per_solve": 4181079.85106383,
-      "mean_tokens": 2487477.8860759493,
-      "median_tokens": 941693,
+      "tok_per_solve": 3707750.0566037735,
+      "mean_tokens": 1965107.53,
+      "median_tokens": 410771.0,
       "usage_info": {
-        "records_total": 79,
-        "records_unique": 79,
+        "records_total": 100,
+        "records_unique": 100,
         "dup_dropped": 0,
         "actual_dupes": {},
         "has_usage": 60,
-        "has_patch": 79,
+        "has_patch": 90,
         "input_tokens": 189959741,
         "output_tokens": 6551012,
         "total_tokens": 196510753,
         "n_api_calls": 9534,
-        "mean_tokens": 2487477.8860759493,
-        "median_tokens": 941693,
+        "mean_tokens": 1965107.53,
+        "median_tokens": 410771.0,
         "per_case": [
           {
             "instance_id": "astropy__astropy-12907",
@@ -3046,6 +3636,56 @@
             "file": "zhulong__django__django-11400.json"
           },
           {
+            "instance_id": "django__django-11433",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": true,
+            "mtime": 1796748913.8030841,
+            "file": "zhulong__django__django-11433.json"
+          },
+          {
+            "instance_id": "django__django-11451",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": true,
+            "mtime": 1796748976.029351,
+            "file": "zhulong__django__django-11451.json"
+          },
+          {
+            "instance_id": "django__django-11477",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": true,
+            "mtime": 1796750782.2622125,
+            "file": "zhulong__django__django-11477.json"
+          },
+          {
+            "instance_id": "django__django-11490",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": true,
+            "mtime": 1796750922.7585094,
+            "file": "zhulong__django__django-11490.json"
+          },
+          {
+            "instance_id": "django__django-11532",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": true,
+            "mtime": 1796750986.312575,
+            "file": "zhulong__django__django-11532.json"
+          },
+          {
             "instance_id": "django__django-11551",
             "input_tokens": 3179503,
             "output_tokens": 40694,
@@ -3054,6 +3694,16 @@
             "has_patch": true,
             "mtime": 1796725235.2873857,
             "file": "zhulong__django__django-11551.json"
+          },
+          {
+            "instance_id": "django__django-11555",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": true,
+            "mtime": 1796751205.6446047,
+            "file": "zhulong__django__django-11555.json"
           },
           {
             "instance_id": "django__django-11603",
@@ -3176,6 +3826,36 @@
             "file": "zhulong__psf__requests-1724.json"
           },
           {
+            "instance_id": "psf__requests-1766",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": true,
+            "mtime": 1796751324.7134821,
+            "file": "zhulong__psf__requests-1766.json"
+          },
+          {
+            "instance_id": "psf__requests-1921",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": true,
+            "mtime": 1796751599.3408682,
+            "file": "zhulong__psf__requests-1921.json"
+          },
+          {
+            "instance_id": "psf__requests-2317",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": true,
+            "mtime": 1796751672.7504015,
+            "file": "zhulong__psf__requests-2317.json"
+          },
+          {
             "instance_id": "pydata__xarray-2905",
             "input_tokens": 1612794,
             "output_tokens": 21457,
@@ -3184,6 +3864,116 @@
             "has_patch": true,
             "mtime": 1796725502.526444,
             "file": "zhulong__pydata__xarray-2905.json"
+          },
+          {
+            "instance_id": "pydata__xarray-3095",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": true,
+            "mtime": 1796752203.53209,
+            "file": "zhulong__pydata__xarray-3095.json"
+          },
+          {
+            "instance_id": "pydata__xarray-3305",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": true,
+            "mtime": 1796753075.3870885,
+            "file": "zhulong__pydata__xarray-3305.json"
+          },
+          {
+            "instance_id": "pydata__xarray-3677",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": false,
+            "mtime": 1796752431.2499905,
+            "file": "zhulong__pydata__xarray-3677.json"
+          },
+          {
+            "instance_id": "pylint-dev__pylint-4551",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": false,
+            "mtime": 1796752431.212325,
+            "file": "zhulong__pylint-dev__pylint-4551.json"
+          },
+          {
+            "instance_id": "pylint-dev__pylint-4604",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": false,
+            "mtime": 1796752431.1582727,
+            "file": "zhulong__pylint-dev__pylint-4604.json"
+          },
+          {
+            "instance_id": "pylint-dev__pylint-4661",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": false,
+            "mtime": 1796752431.2619185,
+            "file": "zhulong__pylint-dev__pylint-4661.json"
+          },
+          {
+            "instance_id": "pylint-dev__pylint-4970",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": false,
+            "mtime": 1796752431.2533286,
+            "file": "zhulong__pylint-dev__pylint-4970.json"
+          },
+          {
+            "instance_id": "pylint-dev__pylint-6386",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": false,
+            "mtime": 1796752431.2156014,
+            "file": "zhulong__pylint-dev__pylint-6386.json"
+          },
+          {
+            "instance_id": "pytest-dev__pytest-10051",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": false,
+            "mtime": 1796752431.161581,
+            "file": "zhulong__pytest-dev__pytest-10051.json"
+          },
+          {
+            "instance_id": "pytest-dev__pytest-10081",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": false,
+            "mtime": 1796752431.264989,
+            "file": "zhulong__pytest-dev__pytest-10081.json"
+          },
+          {
+            "instance_id": "pytest-dev__pytest-10356",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": false,
+            "mtime": 1796752431.2564425,
+            "file": "zhulong__pytest-dev__pytest-10356.json"
           },
           {
             "instance_id": "pytest-dev__pytest-5262",
@@ -3296,6 +4086,16 @@
             "file": "zhulong__sphinx-doc__sphinx-10466.json"
           },
           {
+            "instance_id": "sphinx-doc__sphinx-10614",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": false,
+            "mtime": 1796752431.220033,
+            "file": "zhulong__sphinx-doc__sphinx-10614.json"
+          },
+          {
             "instance_id": "sympy__sympy-11618",
             "input_tokens": 0,
             "output_tokens": 0,
@@ -3356,7 +4156,7 @@
             "file": "zhulong__sympy__sympy-13031.json"
           }
         ],
-        "n_in_ablation": 79,
+        "n_in_ablation": 100,
         "n_outside_ablation": 0
       }
     },
@@ -3366,34 +4166,34 @@
       "policy": "policy",
       "compaction": "basic",
       "thinking": "low",
-      "resolved": 56,
-      "failed": 29,
-      "infra": 15,
-      "eval_n": 100,
-      "pass_pct": 56.0,
+      "resolved": 59,
+      "failed": 441,
+      "infra": 0,
+      "eval_n": 500,
+      "pass_pct": 59.0,
       "run1_pct": 60.0,
-      "has_patch": 89,
+      "has_patch": 98,
       "has_usage": 66,
       "input_tokens": 196429518,
       "output_tokens": 6283368,
       "total_tokens": 202712886,
       "n_api_calls": 7588,
-      "tok_per_solve": 3619872.964285714,
-      "mean_tokens": 2227614.131868132,
-      "median_tokens": 788773,
+      "tok_per_solve": 3435811.627118644,
+      "mean_tokens": 2027128.86,
+      "median_tokens": 613469.0,
       "usage_info": {
-        "records_total": 91,
-        "records_unique": 91,
+        "records_total": 100,
+        "records_unique": 100,
         "dup_dropped": 0,
         "actual_dupes": {},
         "has_usage": 66,
-        "has_patch": 89,
+        "has_patch": 98,
         "input_tokens": 196429518,
         "output_tokens": 6283368,
         "total_tokens": 202712886,
         "n_api_calls": 7588,
-        "mean_tokens": 2227614.131868132,
-        "median_tokens": 788773,
+        "mean_tokens": 2027128.86,
+        "median_tokens": 613469.0,
         "per_case": [
           {
             "instance_id": "astropy__astropy-12907",
@@ -3966,6 +4766,16 @@
             "file": "zhulong-policy__django__django-11728.json"
           },
           {
+            "instance_id": "django__django-11734",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": true,
+            "mtime": 1796750068.2847817,
+            "file": "zhulong-policy__django__django-11734.json"
+          },
+          {
             "instance_id": "django__django-11740",
             "input_tokens": 0,
             "output_tokens": 0,
@@ -4126,6 +4936,66 @@
             "file": "zhulong-policy__pydata__xarray-3677.json"
           },
           {
+            "instance_id": "pylint-dev__pylint-4551",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": true,
+            "mtime": 1796751770.0794623,
+            "file": "zhulong-policy__pylint-dev__pylint-4551.json"
+          },
+          {
+            "instance_id": "pylint-dev__pylint-4604",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": true,
+            "mtime": 1796751884.7743382,
+            "file": "zhulong-policy__pylint-dev__pylint-4604.json"
+          },
+          {
+            "instance_id": "pylint-dev__pylint-4661",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": true,
+            "mtime": 1796751923.1504962,
+            "file": "zhulong-policy__pylint-dev__pylint-4661.json"
+          },
+          {
+            "instance_id": "pylint-dev__pylint-4970",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": true,
+            "mtime": 1796752017.4299304,
+            "file": "zhulong-policy__pylint-dev__pylint-4970.json"
+          },
+          {
+            "instance_id": "pylint-dev__pylint-6386",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": true,
+            "mtime": 1796752071.6091135,
+            "file": "zhulong-policy__pylint-dev__pylint-6386.json"
+          },
+          {
+            "instance_id": "pytest-dev__pytest-10051",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": true,
+            "mtime": 1796752212.8241794,
+            "file": "zhulong-policy__pytest-dev__pytest-10051.json"
+          },
+          {
             "instance_id": "pytest-dev__pytest-10081",
             "input_tokens": 976067,
             "output_tokens": 19170,
@@ -4134,6 +5004,26 @@
             "has_patch": true,
             "mtime": 1796727983.0655246,
             "file": "zhulong-policy__pytest-dev__pytest-10081.json"
+          },
+          {
+            "instance_id": "pytest-dev__pytest-10356",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": true,
+            "mtime": 1796752656.2108145,
+            "file": "zhulong-policy__pytest-dev__pytest-10356.json"
+          },
+          {
+            "instance_id": "pytest-dev__pytest-5262",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": true,
+            "mtime": 1796752862.6127796,
+            "file": "zhulong-policy__pytest-dev__pytest-5262.json"
           },
           {
             "instance_id": "pytest-dev__pytest-5631",
@@ -4306,7 +5196,7 @@
             "file": "zhulong-policy__sympy__sympy-13031.json"
           }
         ],
-        "n_in_ablation": 91,
+        "n_in_ablation": 100,
         "n_outside_ablation": 0
       }
     },
@@ -4316,34 +5206,34 @@
       "policy": "policy",
       "compaction": "basic",
       "thinking": "medium",
-      "resolved": 58,
-      "failed": 25,
-      "infra": 17,
-      "eval_n": 100,
-      "pass_pct": 58.0,
+      "resolved": 60,
+      "failed": 440,
+      "infra": 0,
+      "eval_n": 500,
+      "pass_pct": 60.0,
       "run1_pct": 51.0,
-      "has_patch": 88,
+      "has_patch": 93,
       "has_usage": 80,
       "input_tokens": 285895406,
       "output_tokens": 8396467,
       "total_tokens": 294291873,
       "n_api_calls": 14186,
-      "tok_per_solve": 5073997.810344827,
-      "mean_tokens": 3233976.6263736263,
-      "median_tokens": 1567416,
+      "tok_per_solve": 4904864.55,
+      "mean_tokens": 2942918.73,
+      "median_tokens": 997987.5,
       "usage_info": {
-        "records_total": 91,
-        "records_unique": 91,
+        "records_total": 100,
+        "records_unique": 100,
         "dup_dropped": 0,
         "actual_dupes": {},
         "has_usage": 80,
-        "has_patch": 88,
+        "has_patch": 93,
         "input_tokens": 285895406,
         "output_tokens": 8396467,
         "total_tokens": 294291873,
         "n_api_calls": 14186,
-        "mean_tokens": 3233976.6263736263,
-        "median_tokens": 1567416,
+        "mean_tokens": 2942918.73,
+        "median_tokens": 997987.5,
         "per_case": [
           {
             "instance_id": "astropy__astropy-12907",
@@ -5006,6 +5896,56 @@
             "file": "zhulong-policy__psf__requests-1142.json"
           },
           {
+            "instance_id": "psf__requests-1724",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": true,
+            "mtime": 1796748824.8338387,
+            "file": "zhulong-policy__psf__requests-1724.json"
+          },
+          {
+            "instance_id": "psf__requests-1766",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": true,
+            "mtime": 1796749958.4466033,
+            "file": "zhulong-policy__psf__requests-1766.json"
+          },
+          {
+            "instance_id": "psf__requests-1921",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": true,
+            "mtime": 1796751758.7027721,
+            "file": "zhulong-policy__psf__requests-1921.json"
+          },
+          {
+            "instance_id": "psf__requests-2317",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": true,
+            "mtime": 1796751796.8238416,
+            "file": "zhulong-policy__psf__requests-2317.json"
+          },
+          {
+            "instance_id": "pydata__xarray-2905",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": true,
+            "mtime": 1796752736.5884771,
+            "file": "zhulong-policy__pydata__xarray-2905.json"
+          },
+          {
             "instance_id": "pydata__xarray-3095",
             "input_tokens": 7480625,
             "output_tokens": 58200,
@@ -5036,6 +5976,36 @@
             "file": "zhulong-policy__pydata__xarray-3677.json"
           },
           {
+            "instance_id": "pylint-dev__pylint-4551",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": false,
+            "mtime": 1796752431.2933996,
+            "file": "zhulong-policy__pylint-dev__pylint-4551.json"
+          },
+          {
+            "instance_id": "pylint-dev__pylint-4604",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": false,
+            "mtime": 1796752431.2936854,
+            "file": "zhulong-policy__pylint-dev__pylint-4604.json"
+          },
+          {
+            "instance_id": "pylint-dev__pylint-4661",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": false,
+            "mtime": 1796752431.2952247,
+            "file": "zhulong-policy__pylint-dev__pylint-4661.json"
+          },
+          {
             "instance_id": "pylint-dev__pylint-4970",
             "input_tokens": 891671,
             "output_tokens": 22397,
@@ -5054,6 +6024,16 @@
             "has_patch": true,
             "mtime": 1796612778.810934,
             "file": "zhulong-policy__pylint-dev__pylint-6386.json"
+          },
+          {
+            "instance_id": "pytest-dev__pytest-10051",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": false,
+            "mtime": 1796752431.2957058,
+            "file": "zhulong-policy__pytest-dev__pytest-10051.json"
           },
           {
             "instance_id": "pytest-dev__pytest-10081",
@@ -5256,7 +6236,7 @@
             "file": "zhulong-policy__sympy__sympy-13031.json"
           }
         ],
-        "n_in_ablation": 91,
+        "n_in_ablation": 100,
         "n_outside_ablation": 0
       }
     },
@@ -5266,34 +6246,34 @@
       "policy": "policy",
       "compaction": "agentic",
       "thinking": "low",
-      "resolved": 59,
-      "failed": 33,
-      "infra": 8,
-      "eval_n": 100,
-      "pass_pct": 59.0,
+      "resolved": 62,
+      "failed": 438,
+      "infra": 0,
+      "eval_n": 500,
+      "pass_pct": 62.0,
       "run1_pct": 52.0,
-      "has_patch": 95,
+      "has_patch": 99,
       "has_usage": 85,
       "input_tokens": 220852114,
       "output_tokens": 6498776,
       "total_tokens": 227350890,
       "n_api_calls": 8727,
-      "tok_per_solve": 3853404.915254237,
-      "mean_tokens": 2368238.4375,
-      "median_tokens": 1654914.5,
+      "tok_per_solve": 3666949.8387096776,
+      "mean_tokens": 2273508.9,
+      "median_tokens": 1559794.0,
       "usage_info": {
-        "records_total": 96,
-        "records_unique": 96,
+        "records_total": 100,
+        "records_unique": 100,
         "dup_dropped": 0,
         "actual_dupes": {},
         "has_usage": 85,
-        "has_patch": 95,
+        "has_patch": 99,
         "input_tokens": 220852114,
         "output_tokens": 6498776,
         "total_tokens": 227350890,
         "n_api_calls": 8727,
-        "mean_tokens": 2368238.4375,
-        "median_tokens": 1654914.5,
+        "mean_tokens": 2273508.9,
+        "median_tokens": 1559794.0,
         "per_case": [
           {
             "instance_id": "astropy__astropy-12907",
@@ -6076,6 +7056,26 @@
             "file": "zhulong-policy__pylint-dev__pylint-4970.json"
           },
           {
+            "instance_id": "pylint-dev__pylint-6386",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": true,
+            "mtime": 1796749436.1102004,
+            "file": "zhulong-policy__pylint-dev__pylint-6386.json"
+          },
+          {
+            "instance_id": "pytest-dev__pytest-10051",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": true,
+            "mtime": 1796750245.0774865,
+            "file": "zhulong-policy__pytest-dev__pytest-10051.json"
+          },
+          {
             "instance_id": "pytest-dev__pytest-10081",
             "input_tokens": 10113559,
             "output_tokens": 175221,
@@ -6084,6 +7084,16 @@
             "has_patch": true,
             "mtime": 1796732495.3186831,
             "file": "zhulong-policy__pytest-dev__pytest-10081.json"
+          },
+          {
+            "instance_id": "pytest-dev__pytest-10356",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": true,
+            "mtime": 1796752045.4779127,
+            "file": "zhulong-policy__pytest-dev__pytest-10356.json"
           },
           {
             "instance_id": "pytest-dev__pytest-5262",
@@ -6134,6 +7144,16 @@
             "has_patch": true,
             "mtime": 1796732886.9206753,
             "file": "zhulong-policy__scikit-learn__scikit-learn-10908.json"
+          },
+          {
+            "instance_id": "scikit-learn__scikit-learn-11310",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": true,
+            "mtime": 1796752225.331932,
+            "file": "zhulong-policy__scikit-learn__scikit-learn-11310.json"
           },
           {
             "instance_id": "scikit-learn__scikit-learn-11578",
@@ -6256,7 +7276,7 @@
             "file": "zhulong-policy__sympy__sympy-13031.json"
           }
         ],
-        "n_in_ablation": 96,
+        "n_in_ablation": 100,
         "n_outside_ablation": 0
       }
     },
@@ -6266,34 +7286,34 @@
       "policy": "policy",
       "compaction": "agentic",
       "thinking": "medium",
-      "resolved": 53,
-      "failed": 29,
-      "infra": 18,
-      "eval_n": 100,
-      "pass_pct": 53.0,
+      "resolved": 58,
+      "failed": 442,
+      "infra": 0,
+      "eval_n": 500,
+      "pass_pct": 58.0,
       "run1_pct": 50.0,
-      "has_patch": 84,
+      "has_patch": 97,
       "has_usage": 73,
       "input_tokens": 253684915,
       "output_tokens": 7981203,
       "total_tokens": 261666118,
       "n_api_calls": 11355,
-      "tok_per_solve": 4937096.566037736,
-      "mean_tokens": 3078424.9176470586,
-      "median_tokens": 1130158,
+      "tok_per_solve": 4511484.793103448,
+      "mean_tokens": 2616661.18,
+      "median_tokens": 755065.0,
       "usage_info": {
-        "records_total": 85,
-        "records_unique": 85,
+        "records_total": 100,
+        "records_unique": 100,
         "dup_dropped": 0,
         "actual_dupes": {},
         "has_usage": 73,
-        "has_patch": 84,
+        "has_patch": 97,
         "input_tokens": 253684915,
         "output_tokens": 7981203,
         "total_tokens": 261666118,
         "n_api_calls": 11355,
-        "mean_tokens": 3078424.9176470586,
-        "median_tokens": 1130158,
+        "mean_tokens": 2616661.18,
+        "median_tokens": 755065.0,
         "per_case": [
           {
             "instance_id": "astropy__astropy-12907",
@@ -6916,6 +7936,26 @@
             "file": "zhulong-policy__matplotlib__matplotlib-20676.json"
           },
           {
+            "instance_id": "mwaskom__seaborn-3069",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": true,
+            "mtime": 1796749369.8468292,
+            "file": "zhulong-policy__mwaskom__seaborn-3069.json"
+          },
+          {
+            "instance_id": "mwaskom__seaborn-3187",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": true,
+            "mtime": 1796751170.0103137,
+            "file": "zhulong-policy__mwaskom__seaborn-3187.json"
+          },
+          {
             "instance_id": "pallets__flask-5014",
             "input_tokens": 349296,
             "output_tokens": 3885,
@@ -6936,6 +7976,76 @@
             "file": "zhulong-policy__psf__requests-1142.json"
           },
           {
+            "instance_id": "psf__requests-1724",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": true,
+            "mtime": 1796751294.9540997,
+            "file": "zhulong-policy__psf__requests-1724.json"
+          },
+          {
+            "instance_id": "psf__requests-1766",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": true,
+            "mtime": 1796751369.0335915,
+            "file": "zhulong-policy__psf__requests-1766.json"
+          },
+          {
+            "instance_id": "psf__requests-1921",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": true,
+            "mtime": 1796751419.0560296,
+            "file": "zhulong-policy__psf__requests-1921.json"
+          },
+          {
+            "instance_id": "psf__requests-2317",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": true,
+            "mtime": 1796751643.6273115,
+            "file": "zhulong-policy__psf__requests-2317.json"
+          },
+          {
+            "instance_id": "pydata__xarray-2905",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": true,
+            "mtime": 1796752010.262086,
+            "file": "zhulong-policy__pydata__xarray-2905.json"
+          },
+          {
+            "instance_id": "pydata__xarray-3095",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": true,
+            "mtime": 1796752145.567983,
+            "file": "zhulong-policy__pydata__xarray-3095.json"
+          },
+          {
+            "instance_id": "pydata__xarray-3305",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": true,
+            "mtime": 1796752373.9419022,
+            "file": "zhulong-policy__pydata__xarray-3305.json"
+          },
+          {
             "instance_id": "pydata__xarray-3677",
             "input_tokens": 1290513,
             "output_tokens": 8216,
@@ -6944,6 +8054,66 @@
             "has_patch": true,
             "mtime": 1796735505.7051396,
             "file": "zhulong-policy__pydata__xarray-3677.json"
+          },
+          {
+            "instance_id": "pylint-dev__pylint-4551",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": true,
+            "mtime": 1796752588.847938,
+            "file": "zhulong-policy__pylint-dev__pylint-4551.json"
+          },
+          {
+            "instance_id": "pylint-dev__pylint-4604",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": true,
+            "mtime": 1796752780.1762671,
+            "file": "zhulong-policy__pylint-dev__pylint-4604.json"
+          },
+          {
+            "instance_id": "pylint-dev__pylint-4661",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": true,
+            "mtime": 1796752864.4081366,
+            "file": "zhulong-policy__pylint-dev__pylint-4661.json"
+          },
+          {
+            "instance_id": "pylint-dev__pylint-4970",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": true,
+            "mtime": 1796753033.3472903,
+            "file": "zhulong-policy__pylint-dev__pylint-4970.json"
+          },
+          {
+            "instance_id": "pylint-dev__pylint-6386",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": false,
+            "mtime": 1796752431.315668,
+            "file": "zhulong-policy__pylint-dev__pylint-6386.json"
+          },
+          {
+            "instance_id": "pytest-dev__pytest-10051",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": false,
+            "mtime": 1796752431.2779803,
+            "file": "zhulong-policy__pytest-dev__pytest-10051.json"
           },
           {
             "instance_id": "pytest-dev__pytest-10081",
@@ -7146,7 +8316,7 @@
             "file": "zhulong-policy__sympy__sympy-13031.json"
           }
         ],
-        "n_in_ablation": 85,
+        "n_in_ablation": 100,
         "n_outside_ablation": 0
       }
     },
@@ -7156,11 +8326,11 @@
       "policy": "none",
       "compaction": "basic",
       "thinking": "medium",
-      "resolved": 58,
-      "failed": 36,
-      "infra": 6,
-      "eval_n": 100,
-      "pass_pct": 58.0,
+      "resolved": 63,
+      "failed": 437,
+      "infra": 0,
+      "eval_n": 500,
+      "pass_pct": 63.0,
       "run1_pct": 58.0,
       "has_patch": 100,
       "has_usage": 88,
@@ -7168,7 +8338,7 @@
       "output_tokens": 3063741,
       "total_tokens": 231445544,
       "n_api_calls": 4986,
-      "tok_per_solve": 3990440.4137931033,
+      "tok_per_solve": 3673738.793650794,
       "mean_tokens": 2314455.44,
       "median_tokens": 995341.0,
       "usage_info": {
@@ -8194,341 +9364,341 @@
   "key_mcnemar": [
     {
       "label": "arm0 vs arm8",
-      "b": 4,
-      "c": 5,
-      "chi2": 0.0,
-      "p": 1.0
-    },
-    {
-      "label": "arm1 vs arm8",
-      "b": 6,
-      "c": 8,
-      "chi2": 0.0,
-      "p": 0.79052734375
-    },
-    {
-      "label": "arm2 vs arm8",
-      "b": 6,
-      "c": 7,
-      "chi2": 0.0,
-      "p": 1.0
-    },
-    {
-      "label": "arm3 vs arm8",
-      "b": 4,
-      "c": 9,
-      "chi2": 0.0,
-      "p": 0.266845703125
-    },
-    {
-      "label": "arm4 vs arm8",
-      "b": 7,
-      "c": 8,
-      "chi2": 0.0,
-      "p": 1.0
-    },
-    {
-      "label": "arm5 vs arm8",
-      "b": 7,
-      "c": 5,
-      "chi2": 0.0,
-      "p": 0.7744140625
-    },
-    {
-      "label": "arm6 vs arm8",
-      "b": 8,
-      "c": 6,
-      "chi2": 0.0,
-      "p": 0.79052734375
-    },
-    {
-      "label": "arm7 vs arm8",
-      "b": 5,
-      "c": 7,
-      "chi2": 0.0,
-      "p": 0.7744140625
-    },
-    {
-      "label": "arm0 vs arm4 (policy)",
-      "b": 7,
-      "c": 6,
-      "chi2": 0.0,
-      "p": 1.0
-    },
-    {
-      "label": "arm1 vs arm5 (policy)",
-      "b": 5,
-      "c": 6,
-      "chi2": 0.0,
-      "p": 1.0
-    },
-    {
-      "label": "arm2 vs arm6 (policy)",
-      "b": 4,
-      "c": 6,
-      "chi2": 0.0,
-      "p": 0.75390625
-    },
-    {
-      "label": "arm3 vs arm7 (policy)",
-      "b": 2,
-      "c": 4,
-      "chi2": 0.0,
-      "p": 0.6875
-    },
-    {
-      "label": "arm0 vs arm2 (compaction)",
-      "b": 5,
-      "c": 4,
-      "chi2": 0.0,
-      "p": 1.0
-    },
-    {
-      "label": "arm1 vs arm3 (compaction)",
-      "b": 8,
-      "c": 5,
-      "chi2": 0.0,
-      "p": 0.5810546875
-    },
-    {
-      "label": "arm4 vs arm6 (compaction)",
-      "b": 5,
-      "c": 7,
-      "chi2": 0.0,
-      "p": 0.7744140625
-    },
-    {
-      "label": "arm5 vs arm7 (compaction)",
-      "b": 6,
-      "c": 3,
-      "chi2": 0.0,
-      "p": 0.5078125
-    },
-    {
-      "label": "arm0 vs arm1 (thinking)",
-      "b": 6,
-      "c": 4,
-      "chi2": 0.0,
-      "p": 0.75390625
-    },
-    {
-      "label": "arm2 vs arm3 (thinking)",
-      "b": 7,
-      "c": 3,
-      "chi2": 0.0,
-      "p": 0.34375
-    },
-    {
-      "label": "arm4 vs arm5 (thinking)",
-      "b": 6,
-      "c": 7,
-      "chi2": 0.0,
-      "p": 1.0
-    },
-    {
-      "label": "arm6 vs arm7 (thinking)",
-      "b": 7,
-      "c": 4,
-      "chi2": 0.0,
-      "p": 0.548828125
-    }
-  ],
-  "all_mcnemar": [
-    {
-      "label": "arm0 vs arm1",
-      "b": 6,
-      "c": 4,
-      "chi2": 0.0,
-      "p": 0.75390625
-    },
-    {
-      "label": "arm0 vs arm2",
-      "b": 5,
-      "c": 4,
-      "chi2": 0.0,
-      "p": 1.0
-    },
-    {
-      "label": "arm0 vs arm3",
-      "b": 6,
-      "c": 2,
-      "chi2": 0.0,
-      "p": 0.2890625
-    },
-    {
-      "label": "arm0 vs arm4",
-      "b": 7,
-      "c": 6,
-      "chi2": 0.0,
-      "p": 1.0
-    },
-    {
-      "label": "arm0 vs arm5",
-      "b": 4,
-      "c": 5,
-      "chi2": 0.0,
-      "p": 1.0
-    },
-    {
-      "label": "arm0 vs arm6",
-      "b": 4,
-      "c": 5,
-      "chi2": 0.0,
-      "p": 1.0
-    },
-    {
-      "label": "arm0 vs arm7",
-      "b": 4,
-      "c": 2,
-      "chi2": 0.0,
-      "p": 0.6875
-    },
-    {
-      "label": "arm0 vs arm8",
-      "b": 4,
-      "c": 5,
-      "chi2": 0.0,
-      "p": 1.0
-    },
-    {
-      "label": "arm1 vs arm2",
-      "b": 5,
-      "c": 7,
-      "chi2": 0.0,
-      "p": 0.7744140625
-    },
-    {
-      "label": "arm1 vs arm3",
-      "b": 8,
-      "c": 5,
-      "chi2": 0.0,
-      "p": 0.5810546875
-    },
-    {
-      "label": "arm1 vs arm4",
-      "b": 7,
-      "c": 8,
-      "chi2": 0.0,
-      "p": 1.0
-    },
-    {
-      "label": "arm1 vs arm5",
-      "b": 5,
-      "c": 6,
-      "chi2": 0.0,
-      "p": 1.0
-    },
-    {
-      "label": "arm1 vs arm6",
-      "b": 5,
-      "c": 8,
-      "chi2": 0.0,
-      "p": 0.5810546875
-    },
-    {
-      "label": "arm1 vs arm7",
-      "b": 4,
-      "c": 3,
-      "chi2": 0.0,
-      "p": 1.0
-    },
-    {
-      "label": "arm1 vs arm8",
-      "b": 6,
-      "c": 8,
-      "chi2": 0.0,
-      "p": 0.79052734375
-    },
-    {
-      "label": "arm2 vs arm3",
-      "b": 7,
-      "c": 3,
-      "chi2": 0.0,
-      "p": 0.34375
-    },
-    {
-      "label": "arm2 vs arm4",
-      "b": 6,
-      "c": 5,
-      "chi2": 0.0,
-      "p": 1.0
-    },
-    {
-      "label": "arm2 vs arm5",
-      "b": 5,
-      "c": 7,
-      "chi2": 0.0,
-      "p": 0.7744140625
-    },
-    {
-      "label": "arm2 vs arm6",
-      "b": 4,
-      "c": 6,
-      "chi2": 0.0,
-      "p": 0.75390625
-    },
-    {
-      "label": "arm2 vs arm7",
-      "b": 6,
-      "c": 4,
-      "chi2": 0.0,
-      "p": 0.75390625
-    },
-    {
-      "label": "arm2 vs arm8",
-      "b": 6,
-      "c": 7,
-      "chi2": 0.0,
-      "p": 1.0
-    },
-    {
-      "label": "arm3 vs arm4",
-      "b": 6,
-      "c": 9,
-      "chi2": 0.0,
-      "p": 0.60723876953125
-    },
-    {
-      "label": "arm3 vs arm5",
-      "b": 4,
-      "c": 9,
-      "chi2": 0.0,
-      "p": 0.266845703125
-    },
-    {
-      "label": "arm3 vs arm6",
       "b": 2,
       "c": 7,
       "chi2": 0.0,
       "p": 0.1796875
     },
     {
-      "label": "arm3 vs arm7",
-      "b": 2,
-      "c": 4,
+      "label": "arm1 vs arm8",
+      "b": 5,
+      "c": 14,
       "chi2": 0.0,
-      "p": 0.6875
+      "p": 0.063568115234375
+    },
+    {
+      "label": "arm2 vs arm8",
+      "b": 3,
+      "c": 15,
+      "chi2": 0.0,
+      "p": 0.007537841796875
     },
     {
       "label": "arm3 vs arm8",
-      "b": 4,
+      "b": 2,
+      "c": 12,
+      "chi2": 0.0,
+      "p": 0.012939453125
+    },
+    {
+      "label": "arm4 vs arm8",
+      "b": 5,
       "c": 9,
+      "chi2": 0.0,
+      "p": 0.4239501953125
+    },
+    {
+      "label": "arm5 vs arm8",
+      "b": 4,
+      "c": 7,
+      "chi2": 0.0,
+      "p": 0.548828125
+    },
+    {
+      "label": "arm6 vs arm8",
+      "b": 4,
+      "c": 5,
+      "chi2": 0.0,
+      "p": 1.0
+    },
+    {
+      "label": "arm7 vs arm8",
+      "b": 3,
+      "c": 8,
+      "chi2": 0.0,
+      "p": 0.2265625
+    },
+    {
+      "label": "arm0 vs arm4 (policy)",
+      "b": 8,
+      "c": 9,
+      "chi2": 0.0,
+      "p": 1.0
+    },
+    {
+      "label": "arm1 vs arm5 (policy)",
+      "b": 7,
+      "c": 13,
+      "chi2": 0.0,
+      "p": 0.26317596435546875
+    },
+    {
+      "label": "arm2 vs arm6 (policy)",
+      "b": 3,
+      "c": 14,
+      "chi2": 0.0,
+      "p": 0.012725830078125
+    },
+    {
+      "label": "arm3 vs arm7 (policy)",
+      "b": 3,
+      "c": 8,
+      "chi2": 0.0,
+      "p": 0.2265625
+    },
+    {
+      "label": "arm0 vs arm2 (compaction)",
+      "b": 13,
+      "c": 6,
+      "chi2": 0.0,
+      "p": 0.1670684814453125
+    },
+    {
+      "label": "arm1 vs arm3 (compaction)",
+      "b": 9,
+      "c": 8,
+      "chi2": 0.0,
+      "p": 1.0
+    },
+    {
+      "label": "arm4 vs arm6 (compaction)",
+      "b": 5,
+      "c": 8,
+      "chi2": 0.0,
+      "p": 0.5810546875
+    },
+    {
+      "label": "arm5 vs arm7 (compaction)",
+      "b": 6,
+      "c": 4,
+      "chi2": 0.0,
+      "p": 0.75390625
+    },
+    {
+      "label": "arm0 vs arm1 (thinking)",
+      "b": 10,
+      "c": 6,
+      "chi2": 0.0,
+      "p": 0.454498291015625
+    },
+    {
+      "label": "arm2 vs arm3 (thinking)",
+      "b": 8,
+      "c": 10,
+      "chi2": 0.0,
+      "p": 0.8145294189453125
+    },
+    {
+      "label": "arm4 vs arm5 (thinking)",
+      "b": 8,
+      "c": 9,
+      "chi2": 0.0,
+      "p": 1.0
+    },
+    {
+      "label": "arm6 vs arm7 (thinking)",
+      "b": 7,
+      "c": 3,
+      "chi2": 0.0,
+      "p": 0.34375
+    }
+  ],
+  "all_mcnemar": [
+    {
+      "label": "arm0 vs arm1",
+      "b": 10,
+      "c": 6,
+      "chi2": 0.0,
+      "p": 0.454498291015625
+    },
+    {
+      "label": "arm0 vs arm2",
+      "b": 13,
+      "c": 6,
+      "chi2": 0.0,
+      "p": 0.1670684814453125
+    },
+    {
+      "label": "arm0 vs arm3",
+      "b": 9,
+      "c": 4,
       "chi2": 0.0,
       "p": 0.266845703125
     },
     {
-      "label": "arm4 vs arm5",
-      "b": 6,
+      "label": "arm0 vs arm4",
+      "b": 8,
+      "c": 9,
+      "chi2": 0.0,
+      "p": 1.0
+    },
+    {
+      "label": "arm0 vs arm5",
+      "b": 5,
       "c": 7,
+      "chi2": 0.0,
+      "p": 0.7744140625
+    },
+    {
+      "label": "arm0 vs arm6",
+      "b": 3,
+      "c": 7,
+      "chi2": 0.0,
+      "p": 0.34375
+    },
+    {
+      "label": "arm0 vs arm7",
+      "b": 4,
+      "c": 4,
+      "chi2": 0.0,
+      "p": 1.0
+    },
+    {
+      "label": "arm0 vs arm8",
+      "b": 2,
+      "c": 7,
+      "chi2": 0.0,
+      "p": 0.1796875
+    },
+    {
+      "label": "arm1 vs arm2",
+      "b": 11,
+      "c": 8,
+      "chi2": 0.0,
+      "p": 0.6476058959960938
+    },
+    {
+      "label": "arm1 vs arm3",
+      "b": 9,
+      "c": 8,
+      "chi2": 0.0,
+      "p": 1.0
+    },
+    {
+      "label": "arm1 vs arm4",
+      "b": 8,
+      "c": 13,
+      "chi2": 0.0,
+      "p": 0.38331031799316406
+    },
+    {
+      "label": "arm1 vs arm5",
+      "b": 7,
+      "c": 13,
+      "chi2": 0.0,
+      "p": 0.26317596435546875
+    },
+    {
+      "label": "arm1 vs arm6",
+      "b": 5,
+      "c": 13,
+      "chi2": 0.0,
+      "p": 0.09625244140625
+    },
+    {
+      "label": "arm1 vs arm7",
+      "b": 5,
+      "c": 9,
+      "chi2": 0.0,
+      "p": 0.4239501953125
+    },
+    {
+      "label": "arm1 vs arm8",
+      "b": 5,
+      "c": 14,
+      "chi2": 0.0,
+      "p": 0.063568115234375
+    },
+    {
+      "label": "arm2 vs arm3",
+      "b": 8,
+      "c": 10,
+      "chi2": 0.0,
+      "p": 0.8145294189453125
+    },
+    {
+      "label": "arm2 vs arm4",
+      "b": 6,
+      "c": 14,
+      "chi2": 0.0,
+      "p": 0.11531829833984375
+    },
+    {
+      "label": "arm2 vs arm5",
+      "b": 6,
+      "c": 15,
+      "chi2": 0.0,
+      "p": 0.0783538818359375
+    },
+    {
+      "label": "arm2 vs arm6",
+      "b": 3,
+      "c": 14,
+      "chi2": 0.0,
+      "p": 0.012725830078125
+    },
+    {
+      "label": "arm2 vs arm7",
+      "b": 5,
+      "c": 12,
+      "chi2": 0.0,
+      "p": 0.143463134765625
+    },
+    {
+      "label": "arm2 vs arm8",
+      "b": 3,
+      "c": 15,
+      "chi2": 0.0,
+      "p": 0.007537841796875
+    },
+    {
+      "label": "arm3 vs arm4",
+      "b": 7,
+      "c": 13,
+      "chi2": 0.0,
+      "p": 0.26317596435546875
+    },
+    {
+      "label": "arm3 vs arm5",
+      "b": 6,
+      "c": 13,
+      "chi2": 0.0,
+      "p": 0.1670684814453125
+    },
+    {
+      "label": "arm3 vs arm6",
+      "b": 2,
+      "c": 11,
+      "chi2": 0.0,
+      "p": 0.0224609375
+    },
+    {
+      "label": "arm3 vs arm7",
+      "b": 3,
+      "c": 8,
+      "chi2": 0.0,
+      "p": 0.2265625
+    },
+    {
+      "label": "arm3 vs arm8",
+      "b": 2,
+      "c": 12,
+      "chi2": 0.0,
+      "p": 0.012939453125
+    },
+    {
+      "label": "arm4 vs arm5",
+      "b": 8,
+      "c": 9,
       "chi2": 0.0,
       "p": 1.0
     },
     {
       "label": "arm4 vs arm6",
       "b": 5,
-      "c": 7,
+      "c": 8,
       "chi2": 0.0,
-      "p": 0.7744140625
+      "p": 0.5810546875
     },
     {
       "label": "arm4 vs arm7",
@@ -8539,102 +9709,152 @@
     },
     {
       "label": "arm4 vs arm8",
-      "b": 7,
-      "c": 8,
+      "b": 5,
+      "c": 9,
       "chi2": 0.0,
-      "p": 1.0
+      "p": 0.4239501953125
     },
     {
       "label": "arm5 vs arm6",
-      "b": 6,
-      "c": 6,
-      "chi2": 0.0,
-      "p": 1.0
-    },
-    {
-      "label": "arm5 vs arm7",
-      "b": 6,
-      "c": 3,
-      "chi2": 0.0,
-      "p": 0.5078125
-    },
-    {
-      "label": "arm5 vs arm8",
-      "b": 7,
-      "c": 5,
-      "chi2": 0.0,
-      "p": 0.7744140625
-    },
-    {
-      "label": "arm6 vs arm7",
-      "b": 7,
-      "c": 4,
-      "chi2": 0.0,
-      "p": 0.548828125
-    },
-    {
-      "label": "arm6 vs arm8",
-      "b": 8,
-      "c": 6,
-      "chi2": 0.0,
-      "p": 0.79052734375
-    },
-    {
-      "label": "arm7 vs arm8",
       "b": 5,
       "c": 7,
       "chi2": 0.0,
       "p": 0.7744140625
+    },
+    {
+      "label": "arm5 vs arm7",
+      "b": 6,
+      "c": 4,
+      "chi2": 0.0,
+      "p": 0.75390625
+    },
+    {
+      "label": "arm5 vs arm8",
+      "b": 4,
+      "c": 7,
+      "chi2": 0.0,
+      "p": 0.548828125
+    },
+    {
+      "label": "arm6 vs arm7",
+      "b": 7,
+      "c": 3,
+      "chi2": 0.0,
+      "p": 0.34375
+    },
+    {
+      "label": "arm6 vs arm8",
+      "b": 4,
+      "c": 5,
+      "chi2": 0.0,
+      "p": 1.0
+    },
+    {
+      "label": "arm7 vs arm8",
+      "b": 3,
+      "c": 8,
+      "chi2": 0.0,
+      "p": 0.2265625
     }
   ],
   "model": "deepseek-v4-flash",
   "denom": 100,
   "sha256": "a88158d237824dfbd2fb780eabefe0fdc4c2a29862eb9fa38872b2a3e09c01ec",
   "run_tag": "run2",
-  "generated": "2026-12-09 00:53",
+  "generated": "2026-12-09 03:12",
   "dedup_global": {
-    "records_total": 783,
-    "records_unique": 783,
+    "records_total": 900,
+    "records_unique": 900,
     "dup_dropped": 0,
-    "all_ok": false,
-    "offenders": [
-      "arm0: 83≠100",
-      "arm1: 78≠100",
-      "arm2: 80≠100",
-      "arm3: 79≠100",
-      "arm4: 91≠100",
-      "arm5: 91≠100",
-      "arm6: 96≠100",
-      "arm7: 85≠100"
-    ]
+    "all_ok": true,
+    "offenders": []
   },
   "empty_scan": {
     "0": {
-      "total_empty": 2,
+      "total_empty": 15,
       "ability_fail": 0,
-      "infra": 2,
+      "infra": 15,
       "cases": [
         "astropy__astropy-14369",
-        "django__django-10097"
+        "django__django-10097",
+        "django__django-10554",
+        "django__django-11728",
+        "mwaskom__seaborn-3069",
+        "mwaskom__seaborn-3187",
+        "psf__requests-1724",
+        "psf__requests-1766",
+        "psf__requests-1921",
+        "psf__requests-2317",
+        "pydata__xarray-3677",
+        "pylint-dev__pylint-4551",
+        "pylint-dev__pylint-4604",
+        "pylint-dev__pylint-4661",
+        "pylint-dev__pylint-4970"
       ]
     },
     "1": {
-      "total_empty": 0,
+      "total_empty": 16,
       "ability_fail": 0,
-      "infra": 0,
-      "cases": []
+      "infra": 16,
+      "cases": [
+        "django__django-11728",
+        "psf__requests-1724",
+        "pydata__xarray-3095",
+        "pydata__xarray-3305",
+        "pydata__xarray-3677",
+        "pylint-dev__pylint-4551",
+        "pylint-dev__pylint-4604",
+        "pylint-dev__pylint-4661",
+        "pylint-dev__pylint-4970",
+        "pylint-dev__pylint-6386",
+        "pytest-dev__pytest-10051",
+        "pytest-dev__pytest-10081",
+        "pytest-dev__pytest-10356",
+        "pytest-dev__pytest-5262",
+        "pytest-dev__pytest-5631",
+        "scikit-learn__scikit-learn-10297"
+      ]
     },
     "2": {
-      "total_empty": 0,
+      "total_empty": 17,
       "ability_fail": 0,
-      "infra": 0,
-      "cases": []
+      "infra": 17,
+      "cases": [
+        "django__django-11451",
+        "django__django-11477",
+        "django__django-11490",
+        "django__django-11532",
+        "pylint-dev__pylint-4551",
+        "pylint-dev__pylint-4604",
+        "pylint-dev__pylint-4661",
+        "pylint-dev__pylint-4970",
+        "pylint-dev__pylint-6386",
+        "pytest-dev__pytest-10051",
+        "pytest-dev__pytest-10081",
+        "pytest-dev__pytest-10356",
+        "pytest-dev__pytest-5262",
+        "pytest-dev__pytest-5631",
+        "scikit-learn__scikit-learn-10297",
+        "scikit-learn__scikit-learn-10908",
+        "sphinx-doc__sphinx-10466"
+      ]
     },
     "3": {
-      "total_empty": 0,
+      "total_empty": 10,
       "ability_fail": 0,
-      "infra": 0,
-      "cases": []
+      "infra": 10,
+      "cases": [
+        "pydata__xarray-3677",
+        "pylint-dev__pylint-4551",
+        "pylint-dev__pylint-4604",
+        "pylint-dev__pylint-4661",
+        "pylint-dev__pylint-4970",
+        "pylint-dev__pylint-6386",
+        "pytest-dev__pytest-10051",
+        "pytest-dev__pytest-10081",
+        "pytest-dev__pytest-10356",
+        "sphinx-doc__sphinx-10614"
+      ]
     },
     "4": {
       "total_empty": 2,
@@ -8646,13 +9866,17 @@
       ]
     },
     "5": {
-      "total_empty": 3,
+      "total_empty": 7,
       "ability_fail": 0,
-      "infra": 3,
+      "infra": 7,
       "cases": [
         "astropy__astropy-7606",
         "astropy__astropy-8707",
-        "django__django-11734"
+        "django__django-11734",
+        "pylint-dev__pylint-4551",
+        "pylint-dev__pylint-4604",
+        "pylint-dev__pylint-4661",
+        "pytest-dev__pytest-10051"
       ]
     },
     "6": {
@@ -8664,11 +9888,13 @@
       ]
     },
     "7": {
-      "total_empty": 1,
+      "total_empty": 3,
       "ability_fail": 0,
-      "infra": 1,
+      "infra": 3,
       "cases": [
-        "django__django-10097"
+        "django__django-10097",
+        "pylint-dev__pylint-6386",
+        "pytest-dev__pytest-10051"
       ]
     },
     "8": {
