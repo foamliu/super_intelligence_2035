@@ -1,23 +1,25 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-08 23:32:08)
 
 ```
-PHASE:        empty-patch parallel rerun RUNNING (167 remaining, 9 arms parallel, key1 project)
+PHASE:        empty-patch parallel rerun RUNNING (~153 remaining, 9 arms parallel, dual-key proxy 9100)
 已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 v2 ✅ · 121 429-rerun ✅ · 报告 v3 ✅ (dedup self-check PASS) · rerun lists generated (170 cases) · 9×200 run3 partial
-当前动作:     wake927 23:30 · rerun_empty_patch_parallel.sh RUNNING (PID 2946938, 26min elapsed, 9 arms × 170 cases) · 3/170 cases done (arm1=1, arm8=2) · proxy HEALTHY (490 req/5min, 9.4M tok, 0 429s, key1 project) · all 9 arms have active cline/bun procs · 9090 down but UNUSED (rerun uses 9100 which is HTTP 200) · ~2h ETA predict → auto eval → auto v3 report
-下一步:       wait for rerun predict completion (~2h ETA, ~01:30) → script auto re-eval 9 arms → script auto regenerate v3 report → commit+push
-阻塞:         无 (key1 project working, 9100 HTTP 200, 0 429s)
+当前动作:     wake928 23:38 · rerun_empty_patch_parallel.sh RUNNING (PID 2946938, 36min elapsed, 9 arms × 170 cases) · ~17/170 cases done · proxy 200 req/5min 4.7M tok · intermittent both-keys-429 (4336 events total) but proxy retries & gets through · 8 active cline/bun procs · ~5h ETA predict → auto eval → auto v3 report
+下一步:       wait for rerun predict completion (~5h ETA, ~04:30) → script auto re-eval 9 arms → script auto regenerate v3 report → commit+push
+阻塞:         无 (proxy 9100 HTTP 200, 429s intermittent but proxy retries succeed)
 ERROR_COUNT:  0
 ```
 
-## 🔵 wake927 23:30 · rerun healthy & progressing · proxy 490 req/5min 0 429s · cleared stale BLOCKED note
+## 🔵 wake928 23:38 · rerun progressing · ~17/170 done · proxy 429s intermittent but alive
 
-- **wake927 23:30**: Verified rerun status. Cleared stale "BLOCKED: gateway down 9090" note — 9090 is down but **unused**; rerun uses gw_proxy_dual on **9100 (HTTP 200)**.
-  - **Rerun progress**: 3/170 cases done (arm1=1 @23:08, arm8=2 @23:15/23:23). 26 min elapsed. Each case wall=356-488s. 167 remaining, ~2h ETA.
-  - **Proxy health**: 490 req/5min, 9.4M tok, **0 429s**, all key1 (project). Gateway 9100 HTTP 200. NOT STUCK ✅.
-  - **All 9 arms active**: Each has 1-2 cline/bun processes running (verified via ps). API calls flowing.
+- **wake928 23:38**: Verified rerun status. Script PID 2946938, 36min elapsed. ~17/170 cases done across 9 arms.
+  - **Per-arm progress**: arm0=1/20, arm1=1/26, arm2=2/27, arm3=1/24, arm4=3/15, arm5=3/18, arm6=2/9, arm7=2/19, arm8=2/12.
+  - **Silent exits**: arms 4-7 (zhulong-policy) had ~7 silent exits (rc=0, patch=0, wall=3s) → retried once → still empty → classified as infra (0 tokens). Transient: all arms now have active cline procs.
+  - **Proxy health**: gw_proxy_dual on 9100, HTTP 200. 11,562 total requests, 346M tokens. 4336 "both keys 429" events but proxy retries & gets through. ~200 req/5min, 4.7M tok/5min. NOT STUCK ✅.
+  - **8 active cline/bun procs**: all arms processing cases (etimes 28-386s). CPU 2.9-23.9% each, RSS ~200-280MB each.
+  - **Script auto-flow**: rerun_empty_patch_parallel.sh will auto: predict → check results → re-eval 9 arms → regenerate v3 report (gen_report_9way_ablation_run2_v3.py). No manual intervention needed.
+  - **v3 report script**: verified gen_report_9way_ablation_run2_v3.py exists (600 lines), implements dedup by (arm, instance_id) with mtime-based last-record, self-check row, empty-patch scan (Part A), McNemar tests.
   - **Script auto-flow**: `rerun_empty_patch_parallel.sh` (PID 2946938) will auto: predict → classify ability_fail/infra → re-eval 9 arms → regenerate v3 report. No manual intervention needed.
   - **TASK file**: 20.0KB ✅ (archived in wake926). MEMORY: 29.5KB ✅.
   - CPU self-check: load OK, mem OK ✅.
