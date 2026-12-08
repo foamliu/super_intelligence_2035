@@ -1,14 +1,26 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
+> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-09 06:13:34)
 ```
-PHASE:        9×200 run3 RUNNING · 176 pending (arm4=50 arm5=18 arm6=75 arm7=33) · 1629/1800 done
-已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS · user order 21:2x COMPLETE (99 fixed, 71 infra)
-当前动作:     wake970 05:59 · 2 arms active (arm4 150/200 bun 1260s, arm6 125/200 bun 1509s) · both on long Django cases (<1800s timeout, CPU-active NOT stalled) · key1=200 healthy · key2=429 exhausted (revives ~06:23) · last patch 05:37(arm4)/05:33(arm6) · proxy :9100 HTTP 200 alive · :9090 down but NOT in use (false alarm cleared)
-下一步:       wait key2 revive ~06:23 → restart arm5+arm7 (4 arms on key1+key2) · key1 5h budget recovering (rerun tokens age out ~07:07) · add arms when key1<80% · 09:30 transition → 1 arm personal key
-阻塞:         无 (arms CPU-active on long cases; key1 serving; key2 revives ~06:23)
+PHASE:        9×200 run3 RUNNING · 165 pending (arm4=48 arm5=16 arm6=74 arm7=32) · 1635/1800 done
+已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS at run/reports/ · user order 21:2x COMPLETE
+当前动作:     wake971 06:12 · 4 arms active (arm4 152/200, arm5 184/200, arm6 126/200, arm7 168/200) · arm5+arm7 just restarted on key1 · arm5 producing patches (690B+909B at 06:10/06:12) · key1=200 healthy · key2=429 (revives ~06:23) · proxy :9100 alive
+下一步:       monitor 4-arm throughput + key2 revive ~06:23 → potentially add more arms · 09:30 transition → 1 arm personal key · watch 5min sliding window for stalls
+阻塞:         无
 ERROR_COUNT:  0
 ```
+
+## ✅ wake971 06:12 · run3 90.8% (1635/1800) · 4 arms active (arm5+arm7 restarted) · key1 healthy · v3 report generated
+
+- **Progress**: 1635/1800 (90.8%), 165 pending: arm4=48 arm5=16 arm6=74 arm7=32 (arm0/1/2/3/8 done 201/200 each)
+- **4 arms active**: arm4(PID 2225828, on django-13346 ~27min approaching 1800s timeout), arm5(PID 70990, just started, already produced 2 patches), arm6(PID 2238659, on django-12708), arm7(PID 230400, just started, pending=33)
+- **arm5+arm7 restart**: previously killed at 05:36 (key1 >80%). key1 now returns HTTP 200 (budget recovering as rerun tokens age out of 5h window by ~07:07). Restarted both on dual-key proxy :9100 with GW_PROXY_PORT_OVERRIDE=9100.
+- **5min sliding window**: arm5 produced 2 patches (06:10, 06:12). arms NOT stalled.
+- **Key status**: key1(project)=HTTP 200 healthy; key2(personal)=HTTP 429 (exhausted, revives ~06:23). Proxy :9100 alive (dual-key, 16h+ uptime).
+- **v3 report**: generated `run/reports/report_harness_9way_ablation_run2_v3_zh.html` (DEDUPE_PASS, 900/900, dup_dropped=0). Note: gen script outputs to `BaiZe-ISEDA2027/reports/` (path bug `../../reports/`), manually copied to `run/reports/`.
+- **ETA**: 165 pending / ~24/h (4-arm est) ≈ 6.9h → ~13:10. Night window ends 09:30 → day shift 1 arm → may spill to next night.
+- **:9090 down**: NOT in use (active proxy = :9100). False alarm cleared.
 
 ## ✅ wake970 05:59 · run3 90.5% (1629/1800) · 2 arms CPU-active on long cases · key1 healthy · key2 exhausted (revives ~06:23)
 
