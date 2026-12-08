@@ -1,9 +1,9 @@
 WAITING: 0
 
-> 🚀 wake#3564 2026-12-09 04:4x · **心跳·CUDA 诊断深化·报告 v44·无新进展可做**：
-> 诊断深化：`torch.cuda.is_available()` 本身挂起（90s 超时），`import torch` 正常（~60s lazy），CPU tensor 正常 ⇒ CUDA 驱动初始化查询即死锁。SSH 隧道 36.15 仍断。GPU6=0MiB/GPU5=4MiB 均空闲但新 CUDA init 挂起。报告更新至 v44（§诊断深化 + 下一步表 P4 clean compile 标完成）。P6 训练数据 3000 条就绪，仅阻塞于系统级 CUDA 驱动死锁（需 sudo nvidia-smi -r 或重启）。全实验闭合·论文 clean compile。**WAITING: 0**。
+> 🚀 wake#3565 2026-12-09 04:5x · **心跳·报告 v44 版本号修正·CUDA 复验无变化**：
+> 报告 `reports/report_vision_progress_20261208_zh.html` 版本号不一致修正（title/footer v43→v44）+ CUDA 诊断复验（torch.cuda.is_available() 仍挂起 exit=124，SSH 36.15 仍断）。全实验闭合·论文 clean compile·P6 阻塞于系统级 CUDA 驱动死锁。**WAITING: 0**。
 
-> 📦 wake#3563（2026-12-09 10:2x·心跳·GPU6 CUDA 死锁·报告 v43）已降级至 `daily-memories-vision/2026-12-09.md`。
+> 📦 wake#3564（2026-12-09 04:4x·心跳·CUDA 诊断深化·报告 v44）已降级至 `daily-memories-vision/2026-12-09.md`。
 
 > 🚀 wake#3560 2026-12-09 04:2x · **心跳·NeurIPS 论文 clean compile 验证通过·GPU6 CUDA 仍死锁**：
 > NeurIPS2027 论文编译验证：`rm aux/bbl → pdflatex×2 + bibtex + pdflatex` → round 3 `grep -ci undefined = 0`、`grep -c '^!' = 0` ✅。报告 v43 持续在位。GPU6 CUDA 初始化仍挂起（exit=124）。GPU5=4MiB（posttrain 线·不碰）。全实验闭合·P6 阻塞于 GPU6。**WAITING: 0**。
