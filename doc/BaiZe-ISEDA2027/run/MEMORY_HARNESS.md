@@ -3,26 +3,24 @@
 WAITING: 0
 
 ```
-PHASE:        429 污染修复 · 双 key 轮换 rerun · arm0 17/17 ✅ · arm1 14/14 ✅ · arm2 1/10 running (case astropy-7671, ~9min) · arms3-8 pending · 89/121 remaining
+PHASE:        429 污染修复 · 双 key 轮换 rerun · arm0 17/17 ✅ · arm1 14/14 ✅ · arm2 2/10 running (case 3, bun active) · arms3-8 pending · 87/121 remaining
 已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 ✅ · 9×200 run3 killed/paused · 121 429-suspect identified · rerun lists ✅ · arm0 17/17 ✅ · arm1 14/14 ✅ · all scripts committed to baize-llm git (8a3fb7f) + pushed ✅
-当前动作:     wake900 16:50 · rerun PID 3946874 alive ✅ (81min) · arm2 case 1/10 astropy-7671 running (PID 809959, 521s) · dual-key proxy port 9100 HTTP 200 ✅ · last API call 16:48:29 (key2 personal) · 5min window=2 reqs ✅ · token: key1=12.7%/500M key2=6.3%/100M ✅ · CPU<1% · load 24.6/224 ✅
-下一步:       arm2 10 cases → arms3-8 serial (80 cases) → eval 9 arms → regen report (run2 v2) → resume 9×200 run3
-阻塞:         无（9090 unreachable 是误报，rerun 用 9100 dual-key proxy，不受 9090 影响）
+当前动作:     wake901 17:01 · rerun PID 3946874 alive ✅ (93min) · arm2 case 3/10 running (PID 808765, bun 1974959 active) · dual-key proxy port 9100 HTTP 200 ✅ · last log 16:57 · 5min window: agent active ✅ · CPU<1% · load OK ✅
+下一步:       arm2 8 more cases → arms3-8 serial (80 cases) → eval 9 arms → regen report (run2 v2) → resume 9×200 run3
+阻塞:         无
 ERROR_COUNT:  0
 ```
 
-## 🔴 429 污染修复 · wake900 16:50 · arm2 case 1/10 running, rerun healthy
+## 🔴 429 污染修复 · wake901 17:01 · arm2 case 3/10 running, rerun healthy
 
-- **wake900 16:50**: Cleared false BLOCKED (9090 unreachable is irrelevant — rerun uses dual-key proxy port 9100 which is HTTP 200 ✅).
-  - rerun_429_dualkey.sh PID 3946874 (ppid=1, etimes≈4900s ~81min) alive ✅.
-  - arm2 (zhulong, 10 cases): case 1/10 (astropy__astropy-7671) running, PID 809959 (521s ~8.7min). Agent actively editing files (introspection.py, test_introspection.py modified).
+- **wake901 17:01**: Rerun progressing normally. arm2 has 2/10 done (case1 patch-produced 3344B@16:53, case2 quota-blocked 4712B@16:57 — got patch despite quota hit). Case 3 running (bun agent active, PID 1974959).
+  - rerun_429_dualkey.sh PID 3946874 (ppid=1, etimes≈5580s ~93min) alive ✅. Child python3(808765)→bun(1974959) active.
   - Dual-key proxy port 9100 HTTP 200 ✅. gw_proxy_dual.py PID 3566007 alive ✅.
-  - API activity: last call 16:48:29 (key2 personal, 45534 tok). 5min sliding window = 2 successful requests ✅ (not stuck).
-  - Token budget 5h rolling: key1(project)=63.4M/500M=12.7% ✅ · key2(personal)=6.3M/100M=6.3% ✅.
-  - Progress: arm0=17/17 ✅, arm1=14/14 ✅, arm2=1/10 running. **32/121 total done**, 89 remaining.
-  - ETA: 89 cases × ~5-10min serial ≈ 7-15h → completes tonight/tomorrow.
-  - Scripts committed to baize-llm git (8a3fb7f) + pushed ✅. User order 2026-12-08 satisfied.
-  - CPU self-check: max harness CPU <1% ≤8000% ✅. Load 24.6/224. Mem 793G avail ✅.
+  - No 9×200 run3 processes (confirmed killed) ✅.
+  - Scripts committed + pushed: git diff HEAD -- harness/ = empty, origin/master..HEAD = empty ✅. User order satisfied.
+  - Progress: arm0=17/17 ✅, arm1=14/14 ✅, arm2=2/10 running. **34/121 total done**, 87 remaining.
+  - ETA: 87 cases × ~5-10min serial ≈ 7-14h → completes tonight.
+  - CPU self-check: max harness CPU <1% ≤8000% ✅. Mem OK ✅.
 
 ## 🔴 429 污染修复 · wake899 16:42 · arm1 14/14 ✅ COMPLETE, arm2 started (case 1/10 running)
 
