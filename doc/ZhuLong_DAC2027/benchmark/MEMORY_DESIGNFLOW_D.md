@@ -57,27 +57,7 @@ WAITING: 0 · DEBT: 1 (LdoTbGen-001 hspice-LIVE-ONLY-C-oracle 升级待下轮 .7
 > r2309 流水原文已归档 → ARCHIVE_OPERATOR_DESIGNFLOW_D.md「归档批次 r2312-释体积」（r2309 AUDIT-SELF 核验与心跳订正轮, 详见 daily_D_2026-12-07_r2309.md）
 > r2308 流水原文已归档 → ARCHIVE_OPERATOR_DESIGNFLOW_D.md「归档批次 r2312-释体积」（r2308 LIVE-UPGRADE 通病A DQTXStim-001, FineSim .inc/.lib strip + BIT->PULSE + A netlist pin-mismatch asset bugfix, 详见 daily_D_2026-12-07_r2308.md）
 > r2307 流水原文已归档 → ARCHIVE_OPERATOR_DESIGNFLOW_D.md「归档批次 r2309-释体积」（r2307 LIVE-UPGRADE GrDecPwrSwitchTbGen-001, DRAM 行译码电源开关 TB 12 substring regex -> +4 live m-p real HSPICE, k 12->16, 详见 daily_D_2026-12-07_r2307.md）
-> r2306 流水原文已归档 → ARCHIVE_OPERATOR_DESIGNFLOW_D.md「归档批次 r2307-释体积」（r2306 LIVE-UPGRADE InvPulseStimTb-001, X-前缀 MOSFET 静态 PASS 但 HSPICE abort → +4 live real HSPICE, k 14->18, 详见 daily_D_2026-12-07_r2306.md）
-> r2305 流水原文已归档 → ARCHIVE_OPERATOR_DESIGNFLOW_D.md「归档批次 r2307-释体积」（r2305 LIVE-UPGRADE InvSpiceSim-001, .sp 'when' 非法语法静态 PASS 但 HSPICE abort → +3 live real HSPICE Level-1, k 16->19, 详见 daily_D_2026-12-07_r2305.md）
-> r2304 流水原文已归档 → ARCHIVE_OPERATOR_DESIGNFLOW_D.md「归档批次 r2307-释体积」（r2304）
-> r2303 流水原文已归档 → ARCHIVE_OPERATOR_DESIGNFLOW_D.md「归档批次 r2307-释体积」（r2303）
-> r2302 流水原文已归档 → ARCHIVE_OPERATOR_DESIGNFLOW_D.md「归档批次 r2307-释体积」（r2302 LIVE-UPGRADE 通病A 轮 (non-lite broader-criteria 续 r2301; f）
-> r2301 流水原文已归档 → ARCHIVE_OPERATOR_DESIGNFLOW_D.md「归档批次 r2307-释体积」（r2301 LIVE-UPGRADE 通病A 轮 (non-lite broader-criteria 续 r2292-23）
-> r2071-r2246 流水（~40 轮）原文已归档 → ARCHIVE_OPERATOR_DESIGNFLOW_D.md 各归档批次（含 r2243 NetlistDCE-001 L2.live / r2240 通病B abspath sweep 4 case / r2236-r2239 止损复核 / r2198-r2228 止损+释体积 / r2116-r2130 AUDIT-SELF / r2091-r2113 等，详见各 daily_D_2026-12-03/04/05/06_r2*.md）
-> r2300 流水原文已归档 → ARCHIVE_OPERATOR_DESIGNFLOW_D.md「归档批次 r2307-释体积」（r2300 LIVE-UPGRADE 通病A 轮 (forge queue=0; non-lite broader-crit）
-> r2298 流水原文已归档 → ARCHIVE_OPERATOR_DESIGNFLOW_D.md「归档批次 r2307-释体积」（r2298 LIVE-UPGRADE 通病A 轮 (non-lite broader-criteria 续 r2292/r2）
-> r2297 流水原文已归档 → ARCHIVE_OPERATOR_DESIGNFLOW_D.md「归档批次 r2307-释体积」（r2297 LIVE-UPGRADE 通病A 轮 (non-lite broader-criteria 续 r2292/r2）
-> r2296 流水原文已归档 → ARCHIVE_OPERATOR_DESIGNFLOW_D.md「归档批次 r2307-释体积」（r2296 LIVE-UPGRADE 通病A 轮 (non-lite broader-criteria 续 r2292/r2）
-> r2293 流水原文已归档 → ARCHIVE_OPERATOR_DESIGNFLOW_D.md「归档批次 r2297-释体积」（r2293 LIVE-UPGRADE 通病A ChPulseRespGen-001, FineSim single-pulse channel TB -> 16 static regex -> +3 live q/r/s real HSPICE, k 16->19, 详见 daily_D_2026-12-06_r2293.md）
-> r2291 流水原文已归档 → ARCHIVE_OPERATOR_DESIGNFLOW_D.md「归档批次 r2297-释体积」（r2291 造题轮 AetherPrecheckTimeDiagnoseProduce-001 schematic_netlist L1 20 断言, 详见 daily_D_2026-12-06_r2291.md）
-> r2292 流水原文已归档 → ARCHIVE_OPERATOR_DESIGNFLOW_D.md「归档批次 r2297-释体积」（r2292 LIVE-UPGRADE 通病A CapInsertStgOut-001, StrongArm testbench FineSim/HSPICE -> 16 static regex -> +3 live q/r/s real HSPICE judge-side Level-1 model injection, k 16->19, 详见 daily_D_2026-12-06_r2292.md）
-> r2290 流水原文已归档 → ARCHIVE_OPERATOR_DESIGNFLOW_D.md「归档批次 r2297-释体积」（r2290 造题轮 SignalPairOrderCheckProduce-001 waveform L1 14 断言, 详见 daily_D_2026-12-06_r2290.md）
-> r2291 流水原文已归档 → ARCHIVE_OPERATOR_DESIGNFLOW_D.md「归档批次 r2307-释体积」（r2291 造题轮 (fresh-pool 续 r2290, _dfresh_diff_r2291.py 394 truly）
-> r2290 流水原文已归档 → ARCHIVE_OPERATOR_DESIGNFLOW_D.md「归档批次 r2307-释体积」（r2290 造题轮 (fresh-pool 续 r2289, fresh_candidates.tsv diff 4-sha）
-> r2289 流水原文已归档 → ARCHIVE_OPERATOR_DESIGNFLOW_D.md「归档批次 r2307-释体积」（r2289 造题轮 (fresh-pool 续 r2288, 316 truly-fresh D-pure mc≥5 rem）
-> r2288 流水原文已归档 → ARCHIVE_OPERATOR_DESIGNFLOW_D.md「归档批次 r2307-释体积」（r2288 造题轮 (fresh-pool 续 r2286/r2287 突破 412 truly-fresh D-pure）
-> r2287 流水原文已归档 → ARCHIVE_OPERATOR_DESIGNFLOW_D.md「归档批次 r2307-释体积」（r2287 DEBT 清账+造题轮 (解 pkn automount 假象=子目录路径, o40xg deepread do）
-> r2286 流水原文已归档 → ARCHIVE_OPERATOR_DESIGNFLOW_D.md「归档批次 r2307-释体积」（r2286 FRESH-POOL 突破轮 (推翻"枯竭"结论, 412 truly-fresh D-pure 候选, cla）
+> r2286-r2306 流水原文已归档 → ARCHIVE_OPERATOR_DESIGNFLOW_D.md「归档批次 r2297/r2307-释体积」（含 r2293 ChPulseRespGen / r2292 CapInsertStgOut / r2291 AetherPrecheckTimeDiagnoseProduce 造题 / r2290 SignalPairOrderCheckProduce 造题 / r2286 FRESH-POOL 突破412 truly-fresh / r2306 InvPulseStimTb / r2305 InvSpiceSim / r2301-r2300-r2298-r2297-r2296 通病A broader-criteria sweep；r2071-r2246 ~40轮已归档含 r2243 NetlistDCE L2.live / r2240 通病B abspath / r2116-r2130 AUDIT-SELF，详见各 daily_D_2026-12-06/07_r2*.md）
 > r2284 流水原文已归档(通病A sweep(续): MrrEnopsDelay-001 通病A命中→L2.live 18→19, 详见 daily_D_2026-12-06_r2284.md)
 > r2283 流水原文已归档(通病A sweep抽样 batch-NA: ClampLeakPwrAnalyze NA保留 + AddrRtlGateMap-001 通病A命中→修 L2.live 17→18, 详见 daily_D_2026-12-06_r2283.md)
 > r2281 选料+deepread轮原文已归档(forge queue空 + Lite-500 121/121 closed + ovycd deepread done→DEBT, 详见 daily_D_2026-12-06_r2281.md) — r2282 已清 DEBT 交付 TmNetlistTraceReportProduce-001
