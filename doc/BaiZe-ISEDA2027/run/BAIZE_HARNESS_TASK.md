@@ -1,5 +1,15 @@
 ﻿# BAIZE_HARNESS_TASK.md
-### 🛑 用户令（2026-12-08 10:0x）· harness · 重跑 9×100 run2 被 429 污染的 121 个 case
+### 🛑🔴 用户令（2026-12-08 10:0x）· harness · 【最高优先】立即停 9×200，重跑 121 个 429 污染 case
+
+> **紧急**：你当前在跑 9×200 run3，**立即停掉**。用户令要求先修复 9×100 run2 的 429 污染问题。
+>
+> **执行步骤**：
+> 1. **立即 kill 所有 9×200 run3 进程**（`run_verified_full.py predict --ids-file ablation_set_200.txt`）
+> 2. **项目级 key 已确认可用**（HTTP 200 已测）。不要报"project key 401 dead"——那是旧状态。用项目级 key（`02_088EE9051AAE4BF0ABFC7130331BF697_c43c1f4a-03c6-4148-b722-f4c8604c78d3`，base=`http://agi-gateway.cxmt.com/v1`）重跑。
+> 3. **生成 121 个 case 的重跑清单**：对每臂 i（0-8），读 `predictions_ablate_{i}_run2/*.json`，找出 `model_patch` 为空且 `usage.total_tokens = 0` 的 case_id，再与 `reports/eval_ablate_{i}_run1*.json` 的 resolved 列表取交集 = 需重跑的 case_id。写入 `rerun_429_suspect_arm{i}.txt`。
+> 4. **逐臂重跑**：`run_verified_full.py predict --harness <harness> --ids-file rerun_429_suspect_arm{i}.txt`，覆盖原 prediction。
+> 5. **重跑后重新 eval + 重新生成报告**。
+> 6. 各臂需重跑数量：arm0=17 arm1=14 arm2=10 arm3=11 arm4=20 arm5=21 arm6=9 arm7=16 arm8=3，总121。
 
 > **用户原话**：「好办法 安排harness重跑」
 >
