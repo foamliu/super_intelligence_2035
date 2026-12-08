@@ -1,18 +1,17 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-08 13:19:58)
 
 ```
-PHASE:        429 污染修复 · 双 key 轮换启动 · arm0 17/17 done · arm1 running (13 pending) · arms2-8 pending · 103/121 remaining
-已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 ✅ · 9×200 run3 killed/paused · 121 429-suspect identified · rerun lists ✅ · arm0 17/17 done · gw_proxy_dual.py created+tested ✅ · rerun_429_dualkey.sh launched
-当前动作:     wake879 13:28 · dual-key proxy PID 3566007 on port 9100 (project key primary + personal key fallback) · rerun script PID 3670479 running arm1 (13 cases pending) · 44 calls/5min all key1 0 429s 458K tok · also orphaned arm3/django-11603 running (PID 3565882, will produce valid result) · 9×200 run3 no processes ✅ · CPU ≤8.9% load 24/224 mem 803G
+PHASE:        429 污染修复 · 双 key 轮换 rerun · arm0 17/17 done · arm1 running (13 pending) · arms2-8 pending · 102/121 remaining
+已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 ✅ · 9×200 run3 killed/paused · 121 429-suspect identified · rerun lists ✅ · arm0 17/17 done · gw_proxy_dual.py running (PID 3566007 port 9100) · rerun_429_dualkey.sh relaunched (PID 379932 setsid)
+当前动作:     wake880 13:39 · dual-key proxy PID 3566007 on port 9100 (project key primary + personal key fallback, both HTTP 200) · rerun script PID 379932 running arm1 (13 cases pending, astropy-7671 in progress via cline PID 380266) · API calls flowing: last call 13:42:53 key1 project 0 429s · killed old orphan script PID 3670479 + orphan cline PID 3787979 (astropy-8707) · pre-deleted 17 empty-patch files for arms1-8 · 9×200 run3 no processes ✅
 下一步:       arm1 completes → arms2-8 serial → re-eval 9 arms → regen report (run2 v2) → resume 9×200 run3
 阻塞:         无 (dual-key proxy + bg script handles everything)
 ERROR_COUNT:  0
 ```
 
-## 🔴 429 污染修复 · wake879 13:28 · 双 key 轮换启动, project key 0 429s, arm1 running
+## 🔴 429 污染修复 · wake880 13:39 · dual-key rerun relaunched (prev died after 1 case), arm1 in progress
 
 - **wake879 13:28**: DUAL-KEY PROXY LAUNCHED — `gw_proxy_dual.py` (PID 3566007) on port 9100 with project key (primary, `/v1`) + personal key (fallback, `/token`), auto-switches on 429 ✅ · both keys tested HTTP 200 ✅ · rerun script `rerun_429_dualkey.sh` (PID 3670479, setsid) launched, running arm1 (13 pending, case 1/13 astropy-7671 active) · 44 API calls in 5min sliding window, all key1 (project), 0 429s, 458K tokens ✅ NOT stuck · old rerun script PID 1851629 + old arm3 predict PID 3425347 killed ✅ · orphaned arm3/django-11603 (PID 3565882) still running from old script, using dual-key proxy, will produce valid result · harness CPU ≤8.9% (≤8000% ✅) · load 24/224 · mem 803G avail ✅
 - **Dual-key implementation**: `gw_proxy_dual.py` at `/nas_train/app.e0031982/harness_work/gw_proxy_dual.py` — tries project key first, on 429 immediately switches to personal key, if both 429 waits 60s and retries. No sleep-waiting on single key 429. Transparent to cline/run_verified_full.py (just talks to port 9100 as before).
