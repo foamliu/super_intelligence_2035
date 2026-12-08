@@ -1,14 +1,28 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
+> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-09 05:41:18)
 ```
-PHASE:        9×200 run3 RUNNING · 185 pending across 4 arms
+PHASE:        9×200 run3 RUNNING · 179 pending across 2 arms (reduced from 4)
 已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS · user order 21:2x COMPLETE
-当前动作:     wake966 05:25 · 4 arms all alive (bun procs 2-17% CPU) · 5min=1 patch 10min=3 → ~18/h · ETA ~15:40 (past 09:30 night window) · key1 HTTP200 0×429 · key2 quota-dead until ~06:23
-下一步:       monitor 5min sliding window; key2 revives ~06:23 (could scale up if key1 also healthy); 09:30 transition → 1 arm only; run3 may not finish today at current rate
-阻塞:         无 (key1 HTTP200 alive on :9100 serving 4 arms; key2 quota-dead ~1h left; :9090 down but not in use)
+当前动作:     wake967 05:36 · reduced 4→2 arms (key1 82.1% >80% threshold) · arm4+arm6 only · key2 100.4% dead
+下一步:       monitor key1 usage recovery; if key2 revives (~06:23) scale back up; 09:30 transition → 1 arm; arm5(18 pending)+arm7(33 pending) resume later
+阻塞:         无 (key1 82.1% used in 5h window, reduced to 2 arms to let budget recover; key2 100.4% exhausted)
 ERROR_COUNT:  0
 ```
+
+## ✅ wake967 05:36 · run3 90.1% (1621/1800) · reduced 4→2 arms (key1 >80%) · key2 exhausted
+
+- **Progress**: 1621/1800 (90.1%), 179 pending: arm4=51 arm5=18 arm6=77 arm7=33 (arm0/1/2/3/8 done 201/200 each)
+- **Action taken**: key1 (project) at 82.1% of 500M/5h budget → exceeded 80% "提前停" threshold. key2 (personal) at 100.4% = fully exhausted. Killed arm5 (18 pending) + arm7 (33 pending) predict processes + children. Kept arm4 (51 pending) + arm6 (77 pending) = 2 arms on key1.
+- **Rationale**: 2 arms halves key1 burn rate; 5h window rolls forward so older requests drop off → key1 usage will recover below 80% within ~1-2h. Reducing 429 contention may improve per-arm efficiency.
+- **Throughput before reduction**: 5min=2, 10min=3, 15min=5 → ~20/h with 4 arms. After reduction (2 arms): expect ~10-15/h (less 429 contention).
+- **ETA**: 179 pending / ~12/h (2-arm estimate) ≈ 15h → run3 spills to next night window. arm5(18)+arm7(33) = 51 pending will resume when key1 recovers or key2 revives.
+- **Token budget**: key1=410.3M/500M (82.1%, 5h rolling); key2=100.4M/100M (exhausted, revives ~06:23)
+- **Gateway**: dual-key proxy PID 3566007 on :9100 HTTP 200 alive; proxy stderr shows intermittent "both keys 429" but retries succeed; :9090 down (not in use)
+- **2 arms verified alive**: arm4(PID 2225828, bun working on django-13346), arm6(PID 2238659, bun working on django-12663)
+- **09:30 transition plan**: reduce to 1 arm on personal key (if key2 revived by then). If key2 still dead, continue 1 arm on key1 (day shift = colleagues may increase 429, but 1 arm should be low enough load).
+- **21:2x user order**: COMPLETE — v3 report at `reports/report_harness_9way_ablation_run2_v3_zh.html`, DEDUPE_PASS (900/900, dup_dropped=0)
 
 ## ✅ wake966 05:25 · run3 89.7% (1615/1800) · 4 arms active · ~18 patches/h · key1 HTTP200 0×429
 
