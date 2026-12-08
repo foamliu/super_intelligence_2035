@@ -1,14 +1,27 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
+> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-09 04:59:57)
+> :9090 down but NOT in use (stale BLOCKED line cleared 04:53); only dual-key proxy :9100 in use
 ```
-PHASE:        9×200 run3 RUNNING · 191 pending across 5 arms
+PHASE:        9×200 run3 RUNNING · 188 pending across 2 arms (concurrency reduced after 429 storm)
 已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS · user order 21:2x COMPLETE
-当前动作:     wake962 04:48 · 5 arms active (arm1/4/5/6/7) · 1611/1800 (89.5%) · proxy healthy 479req/5min
-下一步:       monitor run3 to completion; 09:30 transition to personal-key-only 1 arm; ETA ~12:48 (191/24ph, extends past 09:30)
-阻塞:         无 (dual-key proxy :9100 alive HTTP200 479req/5min; :9090 down but NOT in use)
+当前动作:     wake963 04:53 · reduced 5→2 arms (killed arm1/5/7) after both-keys-429 stall (0 patches/15min) · key2(personal) quota-dead until ~06:23 · key1(project) healthy HTTP200 · 2 arms (arm4/6) processing
+下一步:       next wake reassess scale-up if key1 stays 429-free; key2 revives ~06:23; 09:30 transition to personal-key-only 1 arm
+阻塞:         无 (key2 quota-exhausted 1h30m, key1 serving 2 arms fine; proxy :9100 HTTP200)
 ERROR_COUNT:  0
 ```
+
+## ✅ wake963 04:53 · run3 89.6% (1612/1800) · 429 storm → reduced 5→2 arms · key2 quota-dead · key1 healthy
+
+- **Progress**: 1612/1800 (89.6%), 188 pending: arm1=1 arm4=54 arm5=19 arm6=84 arm7=34 (arm0/2/3/8 done 200+)
+- **429 storm detected & handled**: 5min sliding window = 0 patches, 15min = 0 patches; proxy log showed "both keys 429" sustained. Per guard rule (≥4 arms stalled → reduce concurrency), killed arm1/5/7 (predict parents 2212275/2235292/2242183 + run_single + bun). Kept arm4(54 pending)+arm6(84 pending) = 2 arms.
+- **Root cause via canary**: key1(project)=HTTP200 healthy; key2(personal)=HTTP429 "总额度已用完，请等待1小时30分钟38秒" → **key2 quota-exhausted until ~06:23**. Proxy reported "both keys 429" because large requests 429'd on key1 under 5-arm load while key2 always dead. Reducing to 2 arms cleared the 429 storm (last-50-lines 429 count = 0).
+- **Post-reduction**: 2 arms (arm4 bun 2784987, arm6 bun 1802323) alive at 7-10% CPU, processing. key1 serving via :9100.
+- **Token budget**: key2(personal)=100M used (dead ~1.5h); key1(project)=healthy, ample 500M/5h capacity for 2 arms.
+- **Decision**: kept 2 arms (did NOT relaunch arm7) to avoid re-triggering storm; next wake reassesses scale-up if key1 stays 429-free. night window 18:30-09:30, ~4.6h left.
+- **CPU/MEM**: bun procs 7-10% / 252-293MB; load ~24, mem ~1192/2015GB. All within limits.
+- **21:2x user order**: COMPLETE — v3 report at `reports/report_harness_9way_ablation_run2_v3_zh.html`, DEDUPE_PASS (900/900, dup_dropped=0)
 
 ## ✅ wake962 04:48 · run3 89.5% (1611/1800) · 5 arms active · proxy healthy · keys near limit but rolling
 
