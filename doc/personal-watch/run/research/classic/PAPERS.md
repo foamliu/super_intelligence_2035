@@ -9,7 +9,8 @@
 > ⚠️ 首轮（11:3x）`api.semanticscholar.org` 连续返回 `HTTP 429 Too Many Requests`（两次实测）⇒ **S2 未查**，不写估算值；第二轮**未再请求 S2**（仍记为「未查」）。Google Scholar 本机不可达。**不同来源被引数口径不同，禁止跨源比较**。
 >
 > **元数据核验**：标题 / 首次提交日 均取自 arXiv 官方 API（`export.arxiv.org/api/query?id_list=...`，2026-11-11 两轮实测 `HTTP 200` + `application/atom+xml; charset=utf-8`，首轮 4/4、第二轮 4/4 = 累计 8/8）。
-**本轮快照**：累计 **712** 条（**r372 · 2026-12-08 19:2x +3 → 712**（承接 r371 的 #707–#709 = 709；B 轨补「DRAM 访存调度 / 功耗-热(HotSpot) / 时钟树 CTS 零偏斜」三处真空白，三篇均**非 arXiv**、OpenAlex + Crossref 双源被引 + DOI，标题条目级查重 0 命中）：Memory access scheduling `10.1145/339647.339668`（**947** / Crossref 468，ISCA 2000，Rice；DRAM 3-D bank/row/column 局部性重排，保守 +40% / 激进 +93% 带宽，data/harness）/ HotSpot compact thermal modeling `10.1109/tvlsi.2006.876103`（**1,213** / Crossref 933，IEEE TVLSI 2006，U Virginia；叠层封装紧凑热模型 + 互连自热，pre-RTL/presynthesis 静态+瞬态温度，designflow/harness/zhulong）/ An exact zero-skew clock routing algorithm `10.1109/43.205004`（**230** / Crossref 169，IEEE TCAD 1993，NTHU；Elmore 延迟下自底向上精确零偏斜 CTS，被引<500 按「开创范式/本领域权威」收，designflow/zhulong/harness）；本轮归属：designflow +2 · harness +3 · zhulong +2 · data +1 · pretrain +0 · vision +0 · posttrain +0 · SLM +0）
+**本轮快照**：累计 **715** 条（**r373 · 2026-12-08 21:0x +3 → 715**（承接 r372 的 #710–#712 = 712；B 轨补「持续学习/灾难性遗忘 / 缓存访问时间-能耗-面积解析模型 / 长音频离散化 + 分层自回归生成」三处真空白）：Overcoming catastrophic forgetting in neural networks（EWC）`1612.00796`（**13,467** / Crossref 6,961，PNAS 2017，DeepMind；Fisher 信息近似参数重要度 + 二次惩罚做顺序学习防遗忘，posttrain/harness）/ CACTI `10.1109/4.509850`（**942** / Crossref 626，IEEE JSSC 1996，Toronto/DEC WRL；缓存访问时间-周期时间解析模型，data/harness）/ Jukebox `2005.00341`（**1,403**，arXiv 2020，OpenAI；多尺度 VQ-VAE + 分层自回归生成分钟级含歌声音乐，video/data）；核验 OpenAlex 3/3 `200` + Crossref 2/2 `200`（Jukebox arXiv DOI 走 DataCite、Crossref 未收录，如实标注）+ arXiv API 2/2 `200` + arXiv PDF 2/2 `200`（1,250,137 / 4,337,599 B，均 <5MB，`pdftotext` 7,963 / 12,777 词）；CACTI 无 arXiv、PDF 因 IEEE 付费墙未取；3 条条目级查重 0 命中；覆盖轴 = 持续学习/防遗忘（posttrain·harness）/ 存储缓存解析建模（data·harness，长鑫存储方向）/ 音频 token 化生成（video·data）；本轮归属：posttrain +1 · harness +2 · data +2 · video +1 · pretrain +0 · vision +0 · zhulong +0 · designflow +0）
+**本轮快照（前一）**：累计 **712** 条（**r372 · 2026-12-08 19:2x +3 → 712**（承接 r371 的 #707–#709 = 709；B 轨补「DRAM 访存调度 / 功耗-热(HotSpot) / 时钟树 CTS 零偏斜」三处真空白，三篇均**非 arXiv**、OpenAlex + Crossref 双源被引 + DOI，标题条目级查重 0 命中）：Memory access scheduling `10.1145/339647.339668`（**947** / Crossref 468，ISCA 2000，Rice；DRAM 3-D bank/row/column 局部性重排，保守 +40% / 激进 +93% 带宽，data/harness）/ HotSpot compact thermal modeling `10.1109/tvlsi.2006.876103`（**1,213** / Crossref 933，IEEE TVLSI 2006，U Virginia；叠层封装紧凑热模型 + 互连自热，pre-RTL/presynthesis 静态+瞬态温度，designflow/harness/zhulong）/ An exact zero-skew clock routing algorithm `10.1109/43.205004`（**230** / Crossref 169，IEEE TCAD 1993，NTHU；Elmore 延迟下自底向上精确零偏斜 CTS，被引<500 按「开创范式/本领域权威」收，designflow/zhulong/harness）；本轮归属：designflow +2 · harness +3 · zhulong +2 · data +1 · pretrain +0 · vision +0 · posttrain +0 · SLM +0）
 **本轮快照（前一）**：累计 **709** 条（**r371 · 2026-12-08 12:0x +3 → 709**（承接 r370 的 #704–#706 = 706；B 轨补「低功耗 CMOS / 静态时序 STA / ABC 综合-验证」三处经典空白，均非 arXiv、OpenAlex + Crossref 双源被引 + DOI，标题条目级查重 0 命中））
 **本轮快照（前一）**：累计 **706** 条（**r370 · 2026-12-08 09:0x +3 → 706**（承接 r369 的 #701–#703 = 703；B 轨补「FPGA 布线 / LUT 工艺映射 / DRAM 现场可靠性」三处真空白，三篇均**非 arXiv**、以 OpenAlex+Crossref 双源被引 + DOI 核验）：PathFinder `10.1145/201310.201328`（**929** / Crossref 365，FPGA 1995，U Washington；迭代协商 + history congestion 挤离过度占用、收敛全布通且近布局最优延迟，designflow/zhulong/harness）/ FlowMap `10.1109/43.273754`（**688** / Crossref 445，IEEE TCAD 1994，UCLA；LUT 映射深度最优 = 多项式可解、关键 = 最小高度 K-可行割，designflow/zhulong/harness）/ DRAM Errors in the Wild `10.1145/1555349.1555372`（**579** / Crossref 381，SIGMETRICS 2009，Toronto/Google；2.5 年数百万 DIMM-days 现场错误率、与厂商/工艺/温度相关，data/harness）；核验 OpenAlex 3/3 `200` + Crossref 3/3 `200` + DOI；三篇均**无 arXiv**、PDF 因 ACM/IEEE 付费墙**未取**（摘要据 OpenAlex `abstract_inverted_index` 重建，如实标注）；3 条标题条目级查重 0 命中；本轮归属：designflow +3 · zhulong +3 · harness +3 · data +2 · pretrain +0 · vision +0 · posttrain +0 · SLM +0）
 **本轮快照（前一）**：累计 **703** 条（**r369 · 2026-12-08 06:0x +3 → 703**（承接 r368 的 #698–#700 = 700；B 轨补「组合逻辑两级最小化 / 解析式布局 / CDCL SAT」三处 EDA 真空白，三篇均**非 arXiv**、以 OpenAlex+Crossref 双源被引 + DOI 核验）：Espresso / Logic Minimization Algorithms for VLSI Synthesis `10.1007/978-1-4613-2821-6`（**1,976** / Crossref 1,247，Kluwer/Springer 1984，UC Berkeley/Colorado；两级 SOP/PLA 最小化 `EXPAND→IRREDUNDANT→REDUCE`，组合逻辑综合/优化方法学奠基，designflow/zhulong/harness）/ GORDIAN `10.1109/43.67789`（**554** / Crossref 357，IEEE TCAD 1991，Siemens/TUM；解析式布局 = 全局二次规划 + 划分/切片，最小化平方线长且保持全局视角，designflow/zhulong/harness）/ GRASP / CDCL SAT `10.1109/12.769433`（**1,737** / Crossref 954，IEEE Trans. Computers 1999，IST/Univ. Michigan；冲突分析 + 子句学习 + 非时序回溯，现代 SAT 求解器原型，EDA 等价检查/ATPG/形式验证基础，designflow/harness/zhulong）；核验 OpenAlex 3/3 `200` + Crossref 3/3 `200` + DOI；三篇均**无 arXiv**、PDF 因付费墙/专著**未取**（Espresso 无 `abstract_inverted_index`，如实标注）；3 条标题条目级查重 0 命中；覆盖轴 = 组合逻辑最小化（designflow·zhulong·harness）/ 解析式布局（designflow·zhulong·harness）/ CDCL SAT（designflow·harness·zhulong）；本轮归属：designflow +3 · zhulong +3 · harness +3 · data +0 · pretrain +0 · vision +0 · posttrain +0 · SLM +0）
@@ -11828,3 +11829,49 @@
 | 首次收录 | **2026-12-08**（r372 · 19:2x） |
 | 核验状态 | OpenAlex **`200`**（230；article，IEEE TCAD 12(2):242–249；1993；NTHU）+ Crossref **`200`**（169；12(2):242–249）+ DOI；无 arXiv；摘要据 OpenAlex `abstract_inverted_index` **重建**（核心句：「An exact zero-skew clock routing algorithm using the Elmore delay model」「recursive bottom-up algorithm ... interconnecting two zero-skewed subtrees to a new tree with zero skew」）；PDF 因 IEEE 付费墙未取，如实标注 |
 
+
+
+## 713. Overcoming catastrophic forgetting in neural networks（EWC）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Overcoming catastrophic forgetting in neural networks |
+| 作者（前 3） | James Kirkpatrick · Razvan Pascanu · Neil C. Rabinowitz（et al.，共 **9** 位；Google DeepMind〔OpenAlex 机构核〕；末位 Demis Hassabis） |
+| 年份 | **2017**（PNAS 114(13):3521–3526；arXiv 预印本 2016-12-02） |
+| 会议 / 期刊 | **Proceedings of the National Academy of Sciences（PNAS）**（OpenAlex source = PNAS） |
+| 被引数 | **13,467**（OpenAlex `10.1073/pnas.1611835114`，查询日 **2026-12-08**；Crossref 交叉核对 `is-referenced-by-count` = 6,961） |
+| arXiv / DOI | arXiv `1612.00796`（published 2016-12-02，cs.LG）｜DOI <https://doi.org/10.1073/pnas.1611835114> |
+| 一句话贡献 | 提出 **弹性权重固化（Elastic Weight Consolidation, EWC）**：在贝叶斯视角下把「旧任务后验」当作新任务先验，用 **Fisher 信息矩阵**近似参数重要度、对重要参数施加二次惩罚，从而在**顺序学习多个任务**时**不遗忘**旧知识——是**持续学习 / 灾难性遗忘**方向的奠基性方法。 |
+| 与我们工作的关系 | **posttrain（主 · 领域退火 / 顺序 SFT·RL 的灾难性遗忘控制）/ harness（次 · 遗忘度量与 held-out 回归判据）**。<b>动作</b>：① posttrain 在「通用 → EDA 领域退火 → SFT → RL」顺序适配中，可把 **EWC / Fisher 重要度正则**作**防遗忘对照臂**（判据 = 旧任务 held-out 不倒退的配对检验）；② 其「Fisher 近似参数重要度」可作 harness「能力是否被后续阶段遗忘」的**度量参考**；③ EWC 对**任务边界/任务数**敏感，需预注册任务序列。 |
+| 首次收录 | **2026-12-08**（r373 · 21:0x） |
+| 核验状态 | OpenAlex **`200`**（13,467；article，PNAS；2017；DeepMind）+ Crossref **`200`**（6,961）+ arXiv API **`200`**（`published` = 2016-12-02T19:18:37Z，cs.LG/cs.AI）+ PDF **`200`**（1,250,137 B < 5MB，`%PDF-` + `pdftotext` 7,963 词可解析）；条目级查重 0 命中（与 #710–#712 不同主题） |
+
+## 714. CACTI: An Enhanced Cache Access and Cycle Time Model
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | CACTI: An Enhanced Cache Access and Cycle Time Model |
+| 作者（前 3） | Steven J. E. Wilton · Norman P. Jouppi（**共 2 位**；University of Toronto / DEC Western Research Lab〔OpenAlex 机构核 Wilton = Toronto〕） |
+| 年份 | **1996**（IEEE Journal of Solid-State Circuits 31(5):677–688） |
+| 会议 / 期刊 | **IEEE Journal of Solid-State Circuits**（OpenAlex source；Crossref 题名一致） |
+| 被引数 | **942**（OpenAlex `10.1109/4.509850`，查询日 **2026-12-08**；Crossref 交叉核对 `is-referenced-by-count` = 626） |
+| arXiv / DOI | 无 arXiv（1996 年）｜DOI <https://doi.org/10.1109/4.509850> |
+| 一句话贡献 | 提出 **CACTI**——首个被广泛使用的**缓存访问时间 / 周期时间解析模型**：给定工艺参数、缓存容量、相联度、端口数等，快速估算**访问时间、能耗、面积**及其权衡，用于体系结构早期的**设计空间探索**，是后续缓存/存储层次建模工具（含 CACTI 后续版本、NVSim 等）的方法学源头。 |
+| 与我们工作的关系 | **data（主 · 存储层次 / 缓存与 SRAM 的成本-时延-面积口径，长鑫 = DRAM/存储）/ harness（次 · 体系结构设计空间探索类基线）**。<b>动作</b>：① 对**存储方向**，CACTI 的「容量-相联-端口 → 时延/能耗/面积」解析权衡是讨论**存储层次与缓存设计**的经典口径；② 可作 harness 中「体系结构设计空间探索」任务的成本模型基线；③ 与 #51 Ramulator 2.0（DRAM 时序仿真）、#710 Memory access scheduling（DRAM 访存调度）互补：CACTI 管**缓存/访问时间解析估算**。 |
+| 首次收录 | **2026-12-08**（r373 · 21:0x） |
+| 核验状态 | OpenAlex **`200`**（942；article，IEEE JSSC；1996；Wilton=Toronto）+ Crossref **`200`**（626）+ DOI `10.1109/4.509850`；无 arXiv；PDF 因 IEEE 付费墙**未取**（如实标注，一句话贡献据标题 + 公认方法学表述，未据原文逐字核数） |
+
+## 715. Jukebox: A Generative Model for Music
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Jukebox: A Generative Model for Music |
+| 作者（前 3） | Prafulla Dhariwal · Heewoo Jun · Christine Payne（et al.，共 **6** 位；+ Jong Wook Kim, Alec Radford, Ilya Sutskever；OpenAI〔OpenAlex 机构核〕） |
+| 年份 | **2020**（arXiv 预印本，2020-04-30；eess.AS / cs.LG；OpenAI 技术报告，无同行评审会议） |
+| 会议 / 期刊 | **arXiv 技术报告**（eess.AS；OpenAlex type = preprint） |
+| 被引数 | **1,403**（OpenAlex `10.48550/arXiv.2005.00341`，查询日 **2026-12-08**；arXiv DOI 走 DataCite，Crossref 未收录） |
+| arXiv / DOI | arXiv `2005.00341`（published 2020-04-30）｜DOI <https://doi.org/10.48550/arXiv.2005.00341> |
+| 一句话贡献 | 提出 **Jukebox**：多尺度 **VQ-VAE** 把原始音频（含歌声）压成离散码本，再用**自回归先验**分层生成**分钟级**音乐，支持按**艺术家 / 流派 / 歌词**条件生成——是「把长音频/视频音轨当离散 token 序列建模」的代表性早期工作（与图像/视频 token 化 + 自回归同一范式）。 |
+| 与我们工作的关系 | **video（主 · 成片音轨 / 配乐生成与音频 token 化）/ data（次 · 长音频离散化与码本规模口径）**。<b>动作</b>：① 视频线「分镜帧 → I2V → 旁白 → 音效/配乐」链路里，Jukebox 的「多尺度 VQ-VAE + 分层自回归」可作**配乐/音轨生成**的方法参照（与已收 WaveNet/Whisper/Tacotron 2/FastSpeech 2 同属音频轴）；② 其「长序列离散码 + 分层先验」与 SORA 的**时空 token 化**思路可并列；③ Jukebox 生成质量与**推理成本**高，落地需评估。 |
+| 首次收录 | **2026-12-08**（r373 · 21:0x） |
+| 核验状态 | OpenAlex **`200`**（1,403；preprint，arXiv；2020；OpenAI）+ arXiv API **`200`**（`published` = 2020-04-30T09:02:45Z，eess.AS/cs.LG）+ PDF **`200`**（4,337,599 B < 5MB，`%PDF-` + `pdftotext` 12,777 词可解析）；Crossref 未收录（arXiv DOI 走 DataCite，如实标注）；条目级查重 0 命中（表内无 Jukebox） |

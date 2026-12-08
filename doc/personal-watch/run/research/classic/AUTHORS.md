@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-08 21:0x · r373 · 21:00 时窗）**：作者 **677** 人（编号最大 **677**，本轮 **+3**：James Kirkpatrick〔DeepMind，EWC 一作〕/ Norman P. Jouppi〔Google TPU，CACTI〕/ Razvan Pascanu〔DeepMind，EWC 二作〕）· X 已核验 **239**（**+0**：三人均未读到可核验本人 X 外链——`@NormanJouppi`/`@rpascanu` 均 `404`，不猜）· 已发信 **303**（本轮 **+0**：三新经典作者均 DeepMind/Google/OpenAI、主页无明文邮箱 ⇒ 只建档不发；今日 **7/12**）· 实质回信 **13 封 / 12 位作者**（发出口径 13/303 ≈**4.29%**；IMAP 只读 INBOX **98**，`SINCE 08-Dec-2026` = 6 全已知，[98] Xiaobo Chen 承接待答 ⇒ **0 新实质回信、0 新退信**）· 自动 1 · 退信 **24** · 无应答(>14d) 32 · 未到期 **233** ⇒ 实质13+自动1+退信24+无应答32+未到期233=**303** ✔
 > **当前计数（2026-12-08 19:2x · r372 · 19:00 时窗〔补 18:00〕）**：作者 **674** 人（编号最大 **674**，本轮 **+3**：Ren-Song Tsay〔NTHU，零偏斜 CTS 唯一作者；主页 404、邮箱未核待跟踪〕/ Scott Rixner〔Rice，Memory access scheduling 一作；`rixner@rice.edu` 主页明文 rixner[at]rice.edu A 级，已发信 #302〕/ Kevin Skadron〔U Virginia，HotSpot 资深/通讯作者；`skadron@virginia.edu` 主页明文 A 级，已发信 #303〕；X 未找到不猜〔`@rixner`=「Danielle」、`@skadron`=「putra satrya」均他人〕· X 已核验 **239** 不变）· 已发信 **303**（本轮 **+2**：#302 Scott Rixner〔Memory access scheduling #710，英文 178 词，`rixner@rice.edu` A 级〕/ #303 Kevin Skadron〔HotSpot #711，英文 153 词，`skadron@virginia.edu` A 级〕，`SENT OK 19:24:18 / 19:24:21`；今日 **7/12**；Tsay 邮箱未核 ⇒ 只建档不发）· 实质回信 **13 封 / 12 位作者**（发出口径 13/303 ≈**4.29%**；IMAP 只读 INBOX **98**，`SINCE 08-Dec-2026` = **6**：`[93]` Xiaobo Chen〔Green CI，承接待答〕+ `[94]` Aaron Sarna〔SupCon，称未做〕+ `[95]` 招行对账单〔营销〕+ `[96]` #295 退信 + `[97]` Facebook 营销 + `[98]` Xiaobo Chen 跟进〔「今天会议多，明天回复你的问题」⇒ 仍承接待答〕 ⇒ **0 新实质回信、0 新退信**）· 自动 1 · 退信 **24** · 无应答(>14d) 32 · 未到期 **233**（本轮 #302/#303 +2）⇒ 实质13+自动1+退信24+无应答32+未到期233=**303** ✔
 > **当前计数（2026-12-08 12:0x · r371 · 12:00 时窗）**：作者 **671** 人（编号最大 **671**，本轮 **+3**：Alan Mishchenko〔UC Berkeley，ABC 共同作者；`alanmi@berkeley.edu` 主页明文 A 级，已发信 #301〕/ Anantha P. Chandrakasan〔MIT 现，论文时 UC Berkeley；低功耗一作；邮箱未核待跟踪〕/ Robert W. Brodersen〔UC Berkeley emeritus；低功耗共同作者；邮箱未核待跟踪〕；X 未找到不猜 · X 已核验 **239** 不变）
 > **当前计数（2026-12-08 09:0x · r370 · 09:00 时窗）**：作者 **668** 人（编号最大 **668**，本轮 **+2**：Carl Ebeling〔U Washington，PathFinder 资深〕/ Bianca Schroeder〔Toronto，DRAM-errors 一作〕；FlowMap 资深 Jason Cong 已 #427 ⇒ 不重复建档，本轮直接发信）· X 已核验 **239**（**+0**：Ebeling `@ebeling` 经核为他人「lisa」、Schroeder `@biancaschroeder` 无 bio 无法确认 ⇒ 均「未找到 X」，不猜）· 已发信 **300**（本轮 **+3**：#298 Jason Cong〔FlowMap #705，中文 272 汉字，沿用 #427 A 级 `cong@cs.ucla.edu`〕/ #299 Carl Ebeling〔PathFinder #704，英文 185 词，`ebeling@cs.washington.edu` 本人主页明文 A 级〕/ #300 Bianca Schroeder〔DRAM-errors #706，德文问候+英文 175 词，`bianca@cs.toronto.edu` 本人主页明文 A 级〕，`SENT OK 09:05:04/07/09`；今日 **4/12**）· 实质回信 **13 封 / 12 位作者**（发出口径 13/300 ≈**4.33%**；IMAP 只读 INBOX **94**，`SINCE 08-Dec-2026` = **2** 均为 r369 已摘录 ⇒ **0 新实质回信、0 新退信**）· 自动 1 · 退信 **23** · 无应答(>14d) 32 · 未到期 **232**（本轮 #298–#300 +3）⇒ 实质13+自动1+退信23+无应答32+未到期232=**300** ✔
@@ -9307,3 +9308,42 @@
 | 状态 | **已发信**（#303，2026-12-08 19:24:21，英文 153 词，回信状态 `未到期`，到期 2026-12-22） |
 | 备注 | 价值点：**功耗-热建模 / 早期设计热分析** → serves **designflow（低功耗/热题）/ harness（温度-功耗 oracle）/ zhulong（功耗-热消融）**；与 Low-power CMOS（#707）互补。 |
 
+
+### 675. James Kirkpatrick
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | James Kirkpatrick（`语言=英文(判据=英语姓名族属 Kirkpatrick + 英国/DeepMind)`） |
+| 机构 | **Google DeepMind**（EWC 一作；OpenAlex 机构核 = Google DeepMind） |
+| 代表论文 | **Overcoming catastrophic forgetting in neural networks**（EWC，arXiv `1612.00796`，B 轨 #713，一作 / 共 9 人，PNAS 2017，被引 OpenAlex 13,467 / Crossref 6,961） |
+| 邮箱 | 未找到（不猜；DeepMind 未公开个人邮箱，本轮未定位可读明文） |
+| 主页 | 未单独核（以 OpenAlex 机构 + arXiv 作者为据） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪**（只建档不发；邮箱未核） |
+| 备注 | 价值点：**持续学习 / 灾难性遗忘 / EWC** → serves **posttrain（领域退火与顺序 SFT·RL 的防遗忘）/ harness（遗忘度量）**；与「通用→EDA 退火→SFT→RL」顺序适配直接相关。 |
+
+### 676. Norman P. Jouppi
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Norman P. Jouppi（`语言=英文(判据=美国 Google 姓名/机构)`） |
+| 机构 | **Google**（Google TPU 架构师；论文时 DEC Western Research Lab；CACTI 共同作者 + NVSim 合作者） |
+| 代表论文 | **CACTI: An Enhanced Cache Access and Cycle Time Model**（`10.1109/4.509850`，B 轨 #714，共同作者 / 共 2 人，IEEE JSSC 1996，被引 OpenAlex 942 / Crossref 626） |
+| 邮箱 | 未找到（不猜；Google 未公开个人邮箱） |
+| 主页 | 未核（`research.google` 人物页本轮 GET `404`） |
+| X 账号 | 未找到 X（`x.com/NormanJouppi` GET `404` ⇒ 不猜） |
+| 状态 | **待跟踪**（只建档不发；邮箱未核） |
+| 备注 | 价值点：**缓存/存储层次解析建模（CACTI）+ TPU / 体系结构** → serves **data（存储-时延-能耗-面积口径，长鑫存储方向）/ harness（体系结构设计空间探索基线）**；TPU 架构师，**顶级体系结构研究者**。 |
+
+### 677. Razvan Pascanu
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Razvan Pascanu（`语言=英文(判据=罗马尼亚姓名 Pascanu，但机构 DeepMind〔英国〕、以英文发表；罗马尼亚语不在"母语问候"清单内 ⇒ 英文兜底)`） |
+| 机构 | **Google DeepMind**（EWC 二作；曾提出梯度裁剪经典工作；OpenAlex 机构核 = Google DeepMind） |
+| 代表论文 | **Overcoming catastrophic forgetting in neural networks**（EWC，arXiv `1612.00796`，B 轨 #713，第二作者 / 共 9 人，PNAS 2017，被引 OpenAlex 13,467 / Crossref 6,961） |
+| 邮箱 | 未找到（不猜；DeepMind 未公开个人邮箱） |
+| 主页 | 未单独核（以 OpenAlex 机构 + arXiv 作者为据；个人站点 GET 未见明文邮箱） |
+| X 账号 | 未找到 X（`x.com/rpascanu` GET `404` ⇒ 不猜） |
+| 状态 | **待跟踪**（只建档不发；邮箱未核） |
+| 备注 | 价值点：**灾难性遗忘 / RNN 训练稳定（梯度裁剪）** → serves **posttrain（防遗忘、RL 训练稳定性）/ pretrain（梯度裁剪与长程训练）**。 |
