@@ -1,5 +1,8 @@
 WAITING: 0
 
+> 🚀 wake#3503 2026-12-09 01:52 · **心跳·GPU6 CUDA 驱动死锁仍持续·报告 v42 已交付**：
+> 复验：GPU6=0MiB 但 `torch.zeros(1, device='cuda:6')` 15s 超时无响应。全机新 CUDA 上下文初始化均挂起（系统级驱动死锁）。报告 v42（820 行）已 push（commit fe679ecb67）。全实验闭合·P6 阻塞·无 sudo 无法 reset。**WAITING: 0**。
+
 > 🚀 wake#3502 2026-12-09 01:50 · **心跳·GPU6 CUDA 驱动死锁仍持续·无新进展可做**：
 > 复验：GPU6=0MiB（空闲）但 `torch.zeros(1, device='cuda:6')` 12s 无输出 → 系统级 CUDA 驱动死锁未恢复。driver=595.91.07，ECC 正常排除硬件故障。GPU5=4MiB（posttrain 槽位·空闲但归属 posttrain 不碰），GPU7=41685MiB（posttrain Mistral·100%）。报告 v42 已交付并 push（commit a96b02a8c0）。全实验闭合·P6 阻塞·无 sudo 无法 reset。**WAITING: 0**。
 
