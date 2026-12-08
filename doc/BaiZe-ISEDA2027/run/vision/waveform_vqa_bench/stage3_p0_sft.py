@@ -375,14 +375,16 @@ def _start_vqa_server(port, adapter_path, gpu_id=6):
 
     server_script = os.path.join(os.path.dirname(ROOT), "vqa_tool", "qwen35_vqa_server.py")
     log_path = "/tmp/vqa_sft_p0_server.log"
-    cmd = (f"CUDA_VISIBLE_DEVICES={gpu_id} setsid python {server_script} "
-           f"--port {port} --gpu 0 --adapter {adapter_path} "
-           f"> {log_path} 2>&1 < /dev/null &")
-    os.system(cmd)
+    cusparselt_lib = "/nas_data/app.e0031982/miniforge3/envs/py310/lib/python3.10/site-packages/nvidia/cusparselt/lib"
+    ld_path = f"{cusparselt_lib}:{os.environ.get('LD_LIBRARY_PATH', '')}"
+    local_model = "/tmp/Qwen3.5-2B"
+    model_env = f"QWEN35_VQA_MODEL={local_model}" if os.path.exists(local_model) else ""
+    env_prefix = f"LD_LIBRARY_PATH={ld_path} CUDA_VISIBLE_DEVICES={gpu_id} {model_env}"
+    os.system(f"{env_prefix} setsid python {server_script} --port {port} --gpu 0 --adapter {adapter_path} > {log_path} 2>&1 < /dev/null &")
     print(f"[eval] started VQA server on :{port} with adapter {adapter_path}", flush=True)
     print(f"[eval] log: {log_path}", flush=True)
 
-    for _ in range(120):
+    for _ in range(240):
         time.sleep(5)
         try:
             req = urllib.request.Request(f"http://127.0.0.1:{port}/health")
@@ -393,7 +395,7 @@ def _start_vqa_server(port, adapter_path, gpu_id=6):
                 return port
         except Exception:
             pass
-    print(f"[eval] ERROR: server not ready after 600s", flush=True)
+    print(f"[eval] ERROR: server not ready after 1200s", flush=True)
     return None
 
 
