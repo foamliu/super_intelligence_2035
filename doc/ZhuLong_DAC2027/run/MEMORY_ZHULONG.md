@@ -1,6 +1,7 @@
 # MEMORY_ZHULONG.md — ZhuLong（DAC2027）EDA 消融评测 · 运行时状态
 
-> ## 🔴 2026-12-07 用户令更新 · deepseek key 已就位 · r32 插入 deepseek 临时轮 · r33 起回 doubao-pro
+> ## ✅ 2026-12-07 用户令 · 已完成（r32=VOID FINAL·r33 收口·r34 跑中）· deepseek 临时轮已结束 · `_auth_deepseek.sh` 已禁用（.DISABLED_r32final）· 🚫 不得重启 r32 deepseek
+> ## 🔴 2026-12-07 用户令更新（历史） · deepseek key 已就位 · r32 插入 deepseek 临时轮 · r33 起回 doubao-pro
 > **背景**：12-05 用户令原计划 r27=deepseek-v4-pro-cloud，因缺 key BLOCKED 跳过（r28~r31 均为 doubao-pro）。**用户已于 12-07 补 key**（canary ✅ curl /cloud/v1 deepseek-v4-pro-cloud 200 PONG）。key 已存进非 repo 脚本（铁律：key 不入 repo/MEMORY）：
 > - 切 deepseek：`bash ~/.cline/data/settings/_auth_deepseek.sh`（cline auth 覆盖 openai-compatible apiKey·末8=8aa0785e）
 > - 切回 doubao：`bash ~/.cline/data/settings/_auth_doubao.sh`（cline auth 恢复 doubao key·末8=25cdc15f）
