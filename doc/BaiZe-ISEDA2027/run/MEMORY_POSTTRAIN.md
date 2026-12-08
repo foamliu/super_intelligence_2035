@@ -5,8 +5,8 @@
 
 WAITING: 0
 
-> 🟢 **wake1288（2026-12-08 23:50 · rerun 进度刷新 · 仍 RUNNING）**：Qwen3.8 rerun(batch 212847, PID 76569): **144/158 tasks**=125 succ+6 fail+13 timeout, 125 .py, last activity ~1min前; Mistral rerun(batch 212855, PID 76706): **64/158 tasks**=32 succ+18 fail+12 timeout, 32 .py, last activity ~1min前。均仍 RUNNING，无 completed_code_generation 产出。Qwen4 评分✅=44.30% + HTML报告✅(23:50 刷新) 均 wake1284/1285/1288 已交付。**下一步**：rerun 完成后评分落盘 → 调查沙盒评分非确定性根因 → 大模型 survey 汇总报告。
-> 📦 wake1287（2026-12-08 23:42 · rerun 进度刷新 · 仍 RUNNING）→ 要点：Qwen3.8 132/158(115 succ) / Mistral 51/158(24 succ)。已被 wake1288 取代。
+> 🟢 **wake1290（2026-12-09 02:48 · rerun 进度刷新 · 仍 RUNNING）**：Qwen3.8 rerun(batch 212847, PID 76569): **152/158 tasks**（131 .py 生成，~96% 完成）; Mistral rerun(batch 212855, PID 76706): **69/158 tasks**（39 .py 生成，~44%）。均仍 RUNNING（2h41m elapsed），无 completed_code_generation 产出。Qwen4 评分✅=44.30% + HTML报告✅(02:48 刷新) 均 wake1284-1290 已交付。**下一步**：rerun 完成后评分落盘 → 调查沙盒评分非确定性根因 → 大模型 survey 汇总报告。
+> 📦 wake1288（2026-12-08 23:50 · rerun 进度刷新 · 仍 RUNNING）→ 要点：Qwen3.8 144/158(125 succ) / Mistral 64/158(32 succ)。已被 wake1289 取代。
 > 📦 wake1285（2026-12-08 23:24 · 状态确认 + HTML 报告刷新）→ 要点：验证 wake1284 交付物完整(Qwen4 评分✅=44.30%/HTML✅)；rerun 进度 127/47 tasks。已被 wake1286 取代。
 > 📦 wake1283（2026-12-08 23:10 · HTML 报告刷新 + 沙盒评分非确定性发现）→ 要点：GLM-5.2 同一 codegen 反复评分发现**沙盒执行非确定性**：batch#1(165209) 三次评分=77.22%/72.15%/76.58%；batch#2(165210) 两次评分=55.06%/72.15%——波动达17pp。已被 wake1284 取代。
 > 📦 wake1277（2026-12-08 21:15 · GLM-5.2 两批评分完成 · HTML报告更新 · 已被 wake1278 取代）→ 要点：GLM-5.2 codegen 158/158 完成；评分启动 PID 4159761/4173060（注意：需 `--benchmark` 显式指定 pyAether benchmark；PYTHON env var 需指向 `.venv/bin/python` 有 tqdm）。GLM-5.2 run1=77.22%/run2=55.06%。
@@ -45,9 +45,9 @@ WAITING: 0
 
 ## 进度快照
 
-- PHASE: posttrain-wake1288。**A0 新框架 5-run=39.37%±4.33% 收口**(权威 A0)；**A1(Qwen3.5-2B)=2.15%±1.06%+配对 Δ=−37.22pp**。**小模型 survey(1-4B) 收口**: Qwen3-4B=15.82%✅ / Phi-4-mini=0%❌(infra) / Granite=0%❌ / LFM2=SKIP。**大模型 survey(4-35B)**: Qwen3.8-27B=53.16%(MCP caveat,需rerun) / Qwen4-35B-A3B=44.30%✅ / Mistral-24B=2.53%(MCP caveat,需rerun) / GLM-4-9B=0%❌INFRA / Qwen2.5-Coder-14B=0%❌(timeout) / **GLM-5.2 云端=77.22%/55.06%(2-run mean 66.14%,7% MCP caveat)**。**Qwen3.8+Mistral rerun RUNNING**(batch 212847/212855, 21:28, 8 workers each, MCP 修复后, 当前 144/64 tasks)**4 serve UP**：Qwen4:8098 GPU4 / Mistral:8095 GPU7 + root SGLang:8099。**隧道 :3333 恢复 · 沙盒/RAG/MCP 全UP**。
+- PHASE: posttrain-wake1290。**A0 新框架 5-run=39.37%±4.33% 收口**(权威 A0)；**A1(Qwen3.5-2B)=2.15%±1.06%+配对 Δ=−37.22pp**。**小模型 survey(1-4B) 收口**: Qwen3-4B=15.82%✅ / Phi-4-mini=0%❌(infra) / Granite=0%❌ / LFM2=SKIP。**大模型 survey(4-35B)**: Qwen3.8-27B=53.16%(MCP caveat,需rerun) / Qwen4-35B-A3B=44.30%✅ / Mistral-24B=2.53%(MCP caveat,需rerun) / GLM-4-9B=0%❌INFRA / Qwen2.5-Coder-14B=0%❌(timeout) / **GLM-5.2 云端=77.22%/55.06%(2-run mean 66.14%,7% MCP caveat)**。**Qwen3.8+Mistral rerun RUNNING**(batch 212847/212855, 21:28, 8 workers each, MCP 修复后, 当前 152/69 tasks, 2h41m elapsed)**4 serve UP**：Qwen4:8098 GPU4 / Mistral:8095 GPU7 + root SGLang:8099。**隧道 :3333 恢复 · 沙盒/RAG/MCP 全UP**。
   - 已完成: P0-P3预备✅;R1-R211✅;A0 新框架 5-run✅;A1 5-run✅;小模型 survey 交付;A0深度报告✅;隧道端口漂移报告✅;Coder-14B 0%记录✅;rsync venv→/tmp✅;Qwen38 eval✅(53.16%);Mistral eval✅(2.53%);GLM eval✅(0%=infra);qwen4_tool_parser.py 创建+注册✅;Qwen4 vLLM serve RESTARTED✅;providers.json audit 报告✅;duplicate eval kill✅;batch 131602 VOID✅;**Qwen4 eval scored✅(44.30%,70/158)**;**中文HTML进展报告已更新✅(23:42)**;**python symlink 修复✅(→eda_fastmcp/.venv/bin/python)**;**CLINE_DATA_DIR BUG 根因定位+修复✅(CLI_DATA_DIR vs CLINE_DATA_DIR 变量名不匹配)**;**GLM-5.2 codegen 完成✅(158/158)**;**GLM-5.2 两批评分完成✅(run1=77.22%/run2=55.06%,落盘 baseline_glm-5.2_cloud_survey_run{1,2}_summary.json)**;**Qwen3.8/Mistral rerun 启动✅(batch 212847/212855, 21:28)**。[详态见 daily-memories-posttrain/]
-  - 当前动作: wake1288(2026-12-08 23:50 · rerun 进度刷新 144/64 tasks · rerun 仍 RUNNING)。
+  - 当前动作: wake1290(2026-12-09 02:48 · rerun 进度刷新 152/69 tasks · rerun 仍 RUNNING)。
   - 下一步: ①Qwen3.8/Mistral rerun 完成后评分落盘 ②调查沙盒评分非确定性根因 ③大模型 survey 汇总报告。**主线阻塞 pretrain ckpt ETA≈2027-01-02**。
 - 阻塞: R0=诚实负结果(proxy reward 无方向信号);R2 5-run mean≈0.475% decisively负;RL 基座=MiniCPM5-2B/SFT step105。GPU 现状(wake637):GPU0-3=root/GPU4=base serve(:8098)/GPU5=A1 serve(:8097)/GPU6-7=vision。沙盒经 dual-nix-tunnel 通。verl 0.4.0 GRPO 结论性 BLOCKED(自写单进程 GRPO loop 替代)。**正式 SFT/RL 阻塞于 pretrain ckpt ETA≈2026-12-25**。
 - 未完成指令: 🔴 2026-11-27/28 用户令(A5→A1 评测+口径定案+矛盾排查)**✅ 全闭合**(serve+5run+配对+消融报告+矛盾排查件+A0 calib N3 收口)。🔴2026-11-22 ops 三条令全闭合。✅A0_base_ragfix 收口 wake842。其余旧令全闭合。**主线阻塞 pretrain ckpt ETA≈2026-12-25**。
