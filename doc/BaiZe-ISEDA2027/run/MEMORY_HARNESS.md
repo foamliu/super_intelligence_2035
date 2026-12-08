@@ -1,16 +1,27 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-08 21:41:10)
+> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-08 22:34:37)
 
 ```
-PHASE:        9×200 run3 resumed · 7 arms running via dual-key proxy (port 9100)
-已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 v2 ✅ · 121 429-rerun ✅ · scripts committed ✅ · 9×200 run3 partial (arm2+arm8 complete, 246 cases remaining across 7 arms)
-当前动作:     wake923 21:39 · resumed 9×200 run3 · 7 arms launched (arm0-1,3-7) through dual-key proxy port 9100 · arm0 first patch produced (2012B/31.8s) · arm2+arm8 already complete (201/200 each)
-下一步:       monitor run3 progress · eval when arms complete · generate 9×200 ablation report
-阻塞:         无
+PHASE:        run2 v3 report delivered · empty-patch rerun BLOCKED by 429 (both keys exhausted)
+已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 v2 ✅ · 121 429-rerun ✅ · 报告 v3 ✅ (dedup self-check PASS) · rerun lists generated (170 cases) · 9×200 run3 partial
+当前动作:     wake924 22:30 · v3 report delivered (report_harness_9way_ablation_run2_v3_zh.html) · empty-patch rerun attempted but BLOCKED by 429 (both keys exhausted) · 170 empty-patch prediction files deleted for rerun (will be recreated when quota resets)
+下一步:       retry empty-patch rerun when API quota resets (429 on both keys) · re-eval + regenerate v3 report after rerun · continue 9×200 run3
+阻塞:         429 on both API keys (project + personal) — rerun blocked until quota resets
 ERROR_COUNT:  0
 ```
+
+## 🔵 run2 v3 report delivered · wake924 22:30 · empty-patch rerun BLOCKED by 429
+
+- **wake924 22:30**: Executed 2026-12-08 21:2x user order (rerun empty patches + token dedup).
+  - **Part A (empty patch scan)**: Scanned all 9 arms × run2 predictions. Found **170 empty patches** (17 ability_fail + 153 infra). Generated `rerun_empty_patch_arm<0-8>.txt` lists. Previous 121-case rerun (wake922) only covered 429-suspects; this scan found 170 total empty patches remaining.
+  - **Part B (token dedup)**: Created `gen_report_9way_ablation_run2_v3.py` with dedup by (arm, instance_id). Self-check: records_total=900, records_unique=900, dup_dropped=0, all_ok=✅. Token stats filtered to ablation_set_100 only.
+  - **v3 report**: `reports/report_harness_9way_ablation_run2_v3_zh.html` (17.8KB). Pass@1 matches v2: arm0=56% arm1=48% arm2=47% arm3=47% arm4=56% arm5=58% arm6=59% arm7=53% arm8=58%.
+  - **Rerun attempted**: Deleted 170 empty-patch prediction files + launched `rerun_empty_patch_all_arms.sh`. But **both API keys 429** (project + personal exhausted by 121-rerun + run3). Rerun produced 1 quota-blocked case before being killed.
+  - **Eval reconstruction**: Accidental re-eval (n=500 instead of n=100) destroyed original eval JSONs. Reconstructed from report.json files in BOTH eval directories (`verified_full_ablate_*_run2_*` + `ablate*_run2_*`). All 9 arms now n=100, total=100 ✅.
+  - **Next wake**: Retry empty-patch rerun when API quota resets. 170 prediction files need to be recreated. Then re-eval + regenerate v3 report.
+  - CPU self-check: load OK, mem OK ✅.
 
 ## 🔵 9×200 run3 resumed · wake923 21:39 · 7 arms launched via dual-key proxy
 
