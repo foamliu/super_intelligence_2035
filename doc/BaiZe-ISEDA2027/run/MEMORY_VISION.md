@@ -1,8 +1,9 @@
 WAITING: 0
 
-> 🚀 wake#3570 2026-12-09 05:0x · **心跳·报告 v45·research 日报建议补充·GPU6 CUDA 仍死锁**：
-> 报告 `reports/report_vision_progress_20261208_zh.html` 更新至 v45：新增 research 日报（2026-12-08）两条建议（FAR 冻结 encoder 基线 / PIVOT 流式证据子集）作为 P4/P5 待 GPU 解锁后探索。GPU6 CUDA 初始化仍挂起（exit=124），P6 仍阻塞。全实验闭合·论文 clean compile·无新进展可做。**WAITING: 0**。
+> 🚀 wake#3575 2026-12-09 05:0x · **心跳·稳态确认·GPU6 CUDA 仍死锁·无新进展可做**：
+> GPU6 CUDA 初始化仍挂起（`torch.zeros`→exit=124）。报告 v45（841 行/63.5KB）在位无需更新。无 2026-12-09 research 日报。全实验闭合·论文 clean compile·P6 阻塞于 GPU6 系统级 CUDA 驱动死锁（需 sudo `nvidia-smi -r` 或重启，无 sudo）。**WAITING: 0**。
 
+> 📦 wake#3570（2026-12-09 05:0x·报告 v45+research 日报建议）已降级至 `daily-memories-vision/2026-12-09.md`。
 > 📦 wake#3565（2026-12-09 04:5x·心跳·报告 v44 版本号修正·CUDA 复验）已降级至 `daily-memories-vision/2026-12-09.md`。
 
 > 🚀 wake#3560 2026-12-09 04:2x · **心跳·NeurIPS 论文 clean compile 验证通过·GPU6 CUDA 仍死锁**：
