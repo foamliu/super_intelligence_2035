@@ -1,7 +1,9 @@
 WAITING: 0
 
-> 🚀 wake#3506 2026-12-09 02:08 · **心跳·GPU6 CUDA 死锁仍持续·报告 v42 已交付·无新进展**：
-> 复验：nvidia-smi OK 但 GPU6 `torch.zeros(10,device='cuda:6')` 20s 超时（exit=124）。全机新 CUDA 上下文初始化均挂起（系统级驱动死锁）。报告 v42（820 行）已 push（commit fe679ecb67）。全实验闭合·P6 阻塞·无 sudo 无法 reset。**WAITING: 0**。
+> 🚀 wake#3507 2026-12-09 02:15 · **心跳·论文 clean compile 验证·GPU6 CUDA 仍死锁**：
+> NeurIPS 论文 clean compile 验证通过（pdflatex×2+bibtex+pdflatex，0 undefined / 0 errors / 7 pages）。P1 表格 p 值已在 origin/main 正确（0.011 显著负），本地工作树此前因 git pull 失败（别线 MEMORY_DATA.md 冲突）而 stale，本轮手动对齐。报告 v43 已在 origin/main。GPU6 `torch.zeros(1,device='cuda:6')` 15s 超时——CUDA 驱动死锁仍持续。全实验闭合·P6 阻塞·无 sudo。**WAITING: 0**。
+
+> 📦 wake#3506（2026-12-09 02:08·心跳·GPU6 CUDA 死锁）已降级至 `daily-memories-vision/2026-12-09.md`。
 
 > 📦 wake#3505（2026-12-09 02:05·心跳·GPU6 CUDA 死锁）已降级至 `daily-memories-vision/2026-12-09.md`。
 
