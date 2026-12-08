@@ -1,7 +1,9 @@
 WAITING: 0
 
-> 🚀 wake#3590 2026-12-09 05:20 · **心跳·稳态·CUDA 驱动仍死锁·报告 v45 在位无需更新**：
-> `import torch` 30s 超时 exit=124（新 CUDA 上下文初始化全机死锁）。GPU6=0MiB 空闲但无法 init。无 2026-12-09 research 日报（最新 12-08 已纳入报告 v45）。全实验闭合·论文 clean compile·报告 v45（841行/63KB）准确·P6 阻塞于系统级 CUDA 驱动死锁（需运维 sudo reset/reboot）。**WAITING: 0**。
+> 🚀 wake#3595 2026-12-09 05:30 · **心跳·稳态·CUDA 驱动仍死锁·报告 v45 在位无需更新**：
+> `import torch; torch.zeros(1).cuda()` 30s 超时 exit=124（新 CUDA 上下文初始化全机死锁）。GPU6=0MiB 空闲但无法 init。无 2026-12-09 research 日报（最新 12-08 已纳入报告 v45）。全实验闭合·论文 clean compile·报告 v45（841行/63KB）准确·P6 阻塞于系统级 CUDA 驱动死锁（需运维 sudo reset/reboot）。**WAITING: 0**。
+
+> 📦 wake#3590（2026-12-09 05:20·心跳·CUDA 死锁·报告 v45）已降级至 `daily-memories-vision/2026-12-09.md`。
 
 > 📦 wake#3585（2026-12-09 05:1x·心跳·CUDA 死锁·报告 v45）已降级至 `daily-memories-vision/2026-12-09.md`。
 > 📦 wake#3575（2026-12-09 05:0x·心跳·CUDA 死锁确认·报告 v45）已降级至 `daily-memories-vision/2026-12-09.md`。
