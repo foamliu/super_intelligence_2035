@@ -1,26 +1,25 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-08 19:07:53)
 
 ```
-PHASE:        429 污染修复 · 双 key 轮换 rerun · arm0-3 ✅ (52/121) · arm4 running (3/10 polluted done, 7 remaining) · arms5-8 pending · 55/121 done, 66 remaining
+PHASE:        429 污染修复 · 双 key 轮换 rerun · arm0-3 ✅ (52/121) · arm4 running (15/20 done, 5 remaining) · arms5-8 pending · 67/121 done, 54 remaining
 已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 ✅ · 9×200 run3 killed/paused · 121 429-suspect identified · rerun lists ✅ · arm0 17/17 ✅ · arm1 14/14 ✅ · arm2 10/10 ✅ · arm3 11/11 ✅ · scripts committed to baize-llm git (8a3fb7f+300293a+0129b85+673a10f+d2bb934) + pushed ✅
-当前动作:     wake915 19:05 · killed stale old dualkey PID 2922531 (was NOT dead, wake914 misreported) · resume script PID 2046583 running arm4 · 3/10 polluted cases done (django-11555/11603+pytest-10081) · run_single.py PID 2465202 processing django-11603 (125s) · gw_proxy_dual PID 3566007 alive (5.6h, port 9100 HTTP 200) · 4592 API calls · 0 429s · last API call 19:04:05 key2(personal) · 5min sliding=ACTIVE ✅ NOT STUCK
-下一步:       arm4 7 remaining → arms5-8 serial (49 cases) → eval 9 arms → regen report (run2 v2) → resume 9×200 run3
+当前动作:     wake916 19:15 · resume script PID 2046583 alive (19min) running arm4 case 6/10 (scikit-learn-10908) · killed orphaned duplicate from accidental relaunch · gw_proxy_dual PID 3566007 alive (5.7h, port 9100 HTTP 200) · 4702 API calls · 0 429s · last API call 19:15:09 key2(personal) · 5min sliding=ACTIVE ✅ NOT STUCK
+下一步:       arm4 5 remaining → arms5-8 serial (49 cases) → eval 9 arms → regen report (run2 v2) → resume 9×200 run3
 阻塞:         无
 ERROR_COUNT:  0
 ```
 
-## 🔴 429 污染修复 · wake915 19:05 · killed stale dualkey, resume script running arm4 · 55/121 done
+## 🔴 429 污染修复 · wake916 19:15 · resume script running arm4 · 67/121 done, 54 remaining
 
-- **wake915 19:05**: Discovered old `rerun_429_dualkey.sh` PID 2922531 was **still alive** (not dead as wake914 reported). Both old dualkey and new resume scripts were running arm4 simultaneously → race condition. Killed old dualkey PID 2922531 + children (343177/343178/2310646). Resume script PID 2046583 continues running arm4 with pre-filtered 10 polluted cases.
-  - **arm4 progress**: 3/10 polluted cases done — django-11555 (patch=0B tokens=4M=ability fail, not infra), django-11603 (patch=2180B tokens=611K ✅), pytest-10081 (patch=2157B tokens=999K ✅). Currently re-running django-11603 (PID 2465202, 125s). 7 cases remaining.
-  - **Scripts committed**: baize-llm git 8a3fb7f+300293a+0129b85+673a10f+**d2bb934** (chmod +x resume), all pushed ✅. User order 2026-12-08 satisfied.
-  - **429 check (5min sliding)**: API active at 19:04:05 (key2 personal). 4592 total API calls, 0 429s in gw_proxy_dual.log. Port 9100 HTTP 200 ✅. NOT STUCK.
-  - **gw_proxy errors**: 1 ConnectionResetError (client disconnect, not 429). Non-critical.
-  - **ETA**: 66 cases × ~150s ≈ 2.75h → ETA ~21:45 tonight.
-  - CPU self-check: max harness CPU 0.1% (run_single.py) ≤8000% ✅. Load OK. Mem OK ✅.
+- **wake916 19:15**: Resume script PID 2046583 (ppid=1, 1164s ≈ 19min) alive ✅. Running arm4 case 6/10 (scikit-learn-10908, PID 3281703, 116s). Accidentally launched duplicate resume script (PID 3312920), killed it + orphaned children (3315696/3315705/3318575) to prevent race condition. Only old instance remains.
+  - **arm4 progress**: 15/20 suspect cases done (5 already had non-polluted predictions from earlier rerun, 5 more rerun successfully: django-11555/11603/pytest-10081/5631/sklearn-10297). 5 remaining (sklearn-10844/10908/11310/11578/sphinx-10323). Currently running sklearn-10908.
+  - **arm0-3 ✅**: All done (0 still-polluted). arm5-8 pending (21+9+16+3=49 cases).
+  - **Scripts committed**: baize-llm git 8a3fb7f+300293a+0129b85+673a10f+d2bb934, all pushed ✅. User order 2026-12-08 satisfied.
+  - **429 check (5min sliding)**: API active at 19:15:09 (key2 personal, 7s ago). 4702 total API calls, 0 429s. Port 9100 HTTP 200 ✅. NOT STUCK.
+  - **ETA**: 54 cases × ~150s ≈ 2.25h → ETA ~21:30 tonight.
+  - CPU self-check: max harness CPU 11.0% (bun) ≤8000% ✅. Load OK. Mem OK ✅.
 
 ## 🔴 429 污染修复 · wake914 18:56 · resume script launched · arm0-3 ✅ (52/121), arm4 running
 
