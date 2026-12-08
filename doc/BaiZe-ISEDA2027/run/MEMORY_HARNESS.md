@@ -1,16 +1,26 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-09 04:59:57)
-> :9090 down but NOT in use (stale BLOCKED line cleared 04:53); only dual-key proxy :9100 in use
 ```
-PHASE:        9×200 run3 RUNNING · 188 pending across 2 arms (concurrency reduced after 429 storm)
-已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS · user order 21:2x COMPLETE
-当前动作:     wake963 04:53 · reduced 5→2 arms (killed arm1/5/7) after both-keys-429 stall (0 patches/15min) · key2(personal) quota-dead until ~06:23 · key1(project) healthy HTTP200 · 2 arms (arm4/6) processing
-下一步:       next wake reassess scale-up if key1 stays 429-free; key2 revives ~06:23; 09:30 transition to personal-key-only 1 arm
-阻塞:         无 (key2 quota-exhausted 1h30m, key1 serving 2 arms fine; proxy :9100 HTTP200)
+PHASE:        9×200 run3 RUNNING · 180 pending across 4 arms (scaled up from 2→4)
+已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS · user order 21:2x COMPLETE · arm1 just finished 200/200
+当前动作:     wake964 05:12 · auto_arm_watcher was dead (pipefail bug on empty PRED_SUBDIR) · manually started arm5+arm7 on :9100 dual proxy · 4 arms active (arm4=51p arm5=18p arm6=83p arm7=33p) · arm1 completed 201/200
+下一步:       next wake check 4 arms producing (5min sliding window); key2 revives ~06:23 then scale to 5 arms; 09:30 transition to personal-key-only 1 arm
+阻塞:         无 (key1 healthy HTTP200 serving 4 arms; key2 quota-dead ~1.1h left; serial_arm_runner.sh has pipefail bug — started arms directly)
 ERROR_COUNT:  0
 ```
+
+## ✅ wake964 05:12 · run3 90.0% (1620/1800) · scaled 2→4 arms · auto_arm_watcher dead (pipefail bug) · key1 healthy
+
+- **Progress**: 1620/1800 (90.0%), 180 pending: arm4=51 arm5=18 arm6=83 arm7=34 (arm0/1/2/3/8 done 200+)
+- **arm1 completed**: had 1 pending, finished in 93s (patch=805B) → 201/200 DONE
+- **auto_arm_watcher dead**: not running; root cause = `serial_arm_runner.sh` has `set -euo pipefail` + `grep '^PRED_SUBDIR='` on opencode PID's environ returns empty → grep exits 1 → pipefail kills script. Started arms directly via `setsid python3 run_verified_full.py predict ... &`
+- **4 arms active** (all on :9100 dual proxy, key1 only): arm4(PID 2225828, 87min), arm6(PID 2238659, 87min), arm5(PID 4111886, 2min, first patch at 05:10), arm7(PID 4124149, 2min, first patch at 05:11)
+- **5min sliding window**: arm4 patch at 05:01, arm5 at 05:10, arm7 at 05:11, arm6 on long case since 04:36 (25min, timeout=1800s) → 3 patches in 5min = NOT stalled
+- **Gateway**: dual-key proxy PID 3566007 on :9100 HTTP 200 alive (15.6h uptime); :9090 down but NOT in use
+- **Token budget**: key2(personal)=100M used (dead ~1.1h left until ~06:23); key1(project)=healthy, serving 4 arms
+- **Night window**: 18:30-09:30, ~4.3h remaining; after 09:30 only personal key 1 arm continues
+- **21:2x user order**: COMPLETE — v3 report at `reports/report_harness_9way_ablation_run2_v3_zh.html`, DEDUPE_PASS (900/900, dup_dropped=0)
 
 ## ✅ wake963 04:53 · run3 89.6% (1612/1800) · 429 storm → reduced 5→2 arms · key2 quota-dead · key1 healthy
 
