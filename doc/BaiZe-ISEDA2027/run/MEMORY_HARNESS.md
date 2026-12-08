@@ -1,16 +1,28 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-08 20:07:23)
+> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-08 20:17:28)
 
 ```
-PHASE:        429 污染修复 · 双 key 轮换 rerun · arm0-4 ✅ (72/121) · arm5 running case 2+/21 · arms6-8 pending (28 cases) · 72/121 done, 49 remaining
-已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 ✅ · 9×200 run3 killed/paused · 121 429-suspect identified · rerun lists ✅ · arm0-4 ✅ (72 cases) · scripts committed to baize-llm git (8a3fb7f+300293a+0129b85+673a10f+d2bb934) + pushed ✅
-当前动作:     wake918 20:05 · resume script PID 2046583 alive (71min) running arm5 case 2+/21 (bun PID 2466704 active, django --skip-checks case) · gw_proxy_dual PID 3566007 alive (6.6h, port 9100 HTTP 200) · 5min sliding=48 req ACTIVE ✅ NOT STUCK · 429 rate=1.4% · key2=63.9M/100M (63.9%)
-下一步:       arm5 21 cases → arms6-8 serial (28 cases) → eval 9 arms → regen report (run2 v2) → resume 9×200 run3
-阻塞:         无
+PHASE:        429 污染修复 · 双 key 轮换 rerun · off-hours 5-arm parallel · arm0-3 ✅ · arm4 19/20 (1 fixup running) · arm5 serial 15/21 · arm6-8 parallel started · 83/121 done, 38 remaining
+已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 ✅ · 9×200 run3 killed/paused · 121 429-suspect identified · rerun lists ✅ · arm0-3 ✅ (52 cases) · scripts committed to baize-llm git (8a3fb7f…+b6fca24) + pushed ✅ · rerun_parallel_arm.sh committed ✅
+当前动作:     wake919 20:16 · 5 arms concurrent (off-hours 18:30+) · serial resume PID 2046583 arm5 (15/21, 6 remaining) · parallel arm4 fixup django-11555 (1 case) + arm6 (9) + arm7 (16) + arm8 (3) all started · gw_proxy_dual PID 3566007 alive (6.7h, 9100 HTTP 200) · 5min sliding=90 req ACTIVE ✅ · 3.7M tok/5min
+下一步:       arm5 serial complete → retry astropy-8707 (0-tok 429 silent kill) → arms6-8 parallel complete → serial resume auto-eval 9 arms → regen report (run2 v2) → resume 9×200 run3
+阻塞:         无 (previous BLOCKED "gateway 9090" was false alarm — port 9090 irrelevant, rerun uses 9100)
 ERROR_COUNT:  0
 ```
+
+## 🔴 429 污染修复 · wake919 20:16 · off-hours 5-arm parallel launched · 83/121 done, 38 remaining
+
+- **wake919 20:16**: Cleared false BLOCKED ("gateway 9090 unreachable" — port 9090 irrelevant; rerun uses dual-key proxy port 9100 which is HTTP 200 ✅). Serial resume script PID 2046583 alive (74min) running arm5 (15/21 done, 6 remaining). Launched 4 parallel arms (off-hours 18:30+ per user order): arm4 django-11555 fixup (1 case, missing file) + arm6 (9) + arm7 (16) + arm8 (3). All 4 verified started with predict pending. Total 5 concurrent arms on dual-key proxy.
+  - **Progress**: arm0=17/17✅ arm1=13/14(1 ability-fail toks>0 no-retry) arm2=9/10(1 ability-fail) arm3=11/11✅ arm4=19/20(1 fixup running) arm5=15/21(serial) arm6=0/9(parallel) arm7=0/16(parallel) arm8=0/3(parallel). **83/121 done, 38 remaining**.
+  - **TODO after arm5 serial**: astropy__astropy-8707 (arm5) = 0 tokens, 722s wall = 429 silent kill → infra failure, needs retry. Cannot run in parallel with serial arm5 (same dir/combined file). Retry after arm5 completes.
+  - **Ability failures (no retry per rules)**: arm1 django-11603 (toks=154781, patch=0B), arm2 django-11532 (toks=5615, patch=0B). Model tried but couldn't solve = correct behavior.
+  - **Proxy health**: 90 ok requests in 5min sliding window, 3.7M tokens. Port 9100 HTTP 200 ✅. NOT STUCK.
+  - **Scripts committed**: baize-llm git 8a3fb7f…+b6fca24 (rerun_parallel_arm.sh), all pushed ✅.
+  - **Serial resume auto-flow**: After arms6-8, serial script auto-evals all 9 arms + regenerates report. Parallel arms will be skipped by serial script (filter shows 0 remaining).
+  - **ETA**: arm7 (16 cases, longest) × ~150s ≈ 40min → ETA ~21:00. Then eval ~30min → report ~5min → ~21:35 all done.
+  - CPU self-check: load OK, mem OK ✅.
 
 ## 🔴 429 污染修复 · wake918 20:05 · arm0-4 ✅ (72/121), arm5 running case 2+, 49 remaining
 
