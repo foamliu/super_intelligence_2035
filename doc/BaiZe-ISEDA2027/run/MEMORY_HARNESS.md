@@ -4,13 +4,21 @@ WAITING: 0
 ```
 PHASE:        9×200 run3 RUNNING · 198 pending across 5 arms
 已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS · user order 21:2x COMPLETE
-当前动作:     wake959 04:22 · monitored 6 arms all alive · 4 patches/5min · no stalls
-下一步:       monitor 5min sliding window, ETA ~08:00 (within night window)
-阻塞:         无 (dual-key proxy :9100 alive HTTP200; :9090 down but NOT in use)
+当前动作:     wake960 04:30 · 6 arms active (arm0/1/4/5/6/7) · 8 patches/15min · no stalls
+下一步:       monitor 5min sliding window; ETA ~10:30 (198 pending / ~32 patches/h)
+阻塞:         无 (dual-key proxy :9100 alive HTTP200, 15h uptime)
 ERROR_COUNT:  0
 ```
 
-## ✅ wake959 04:22 · run3 89% · 6 arms all alive · 4 patches/5min · no stalls
+## ✅ wake960 04:30 · run3 89% (1605/1800) · 6 arms active · 8 patches/15min · no stalls
+
+- **Progress**: 1605/1800 (89%), 198 pending: arm1=2 arm4=55 arm5=20 arm6=87 arm7=34 (arm0/2/3/8 done 200+)
+- **Throughput**: 5min=1, 10min=4, 15min=8 → ~32 patches/h; ETA = 198/32 ≈ 6.2h → ~10:30
+- **6 active arms** (bun etimes): arm0(1093s long case), arm1(725s), arm4(593s), arm5(1306s), arm6(5s just-restarted after django-12143 done), arm7(300s)
+- **Gateway**: dual-key proxy PID 3566007 on :9100 HTTP 200 (15h uptime); :9090 down but NOT in use
+- **21:2x user order**: COMPLETE — v3 report at `doc/BaiZe-ISEDA2027/reports/report_harness_9way_ablation_run2_v3_zh.html`, DEDUPE_PASS (900/900, dup_dropped=0)
+- **CPU/MEM**: bun procs 6-58% / 200-270MB; within limits
+- **Night window**: 18:30-09:30, ~5h remaining; 6 project-key arms + traffic ok
 
 - **Progress**: 1602/1800 (89%), 198 pending: arm1=2 arm4=55 arm5=20 arm6=87 arm7=37 (arm0 done 200/200)
 - **Done arms**: arm0/arm2/arm3/arm8 (200+ each); arm1 nearly done (198/200)
