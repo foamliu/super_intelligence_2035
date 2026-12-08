@@ -1,6 +1,6 @@
-WAITING: 0 — **🟢 训练长跑健康(iter≈425510/700k·step≈7.7s·loss≈1.49·0NaN·16GPU全活(.12 8卡96-100%/.29 8卡78-100%)·ckpt=424000·next=426000(~05:01)·next10k=430k(~13:48)·L1 420k DONE Avg=59.38%·L2 420k DONE Avg=21.0%·两autoqueue alive等430k) · S1/S2重叠.npy已交付(4.1850%) · 12-07两条用户令均已完成 · ETA~2027-01-03(25.0d) · 下轮:训练看护·等426k ckpt(~05:01)→看护·等430k(~13:48)→L1+L2 eval**
+WAITING: 0 — **🟢 训练长跑健康(iter≈425530/700k·step≈7.9s·0NaN·16GPU全活(.12 8卡72-100%/.29 8卡96-100%)·ckpt=424000·next=426000(~05:02)·next10k=430k(~13:48)·L1 420k DONE Avg=59.38%·L2 420k DONE Avg=21.0%·两autoqueue alive等430k) · S1/S2重叠.npy已交付(4.1850%) · 12-07两条用户令均已完成 · ETA~2027-01-03(25.0d) · 下轮:训练看护·等430k(~13:48)→L1+L2 eval**
 
-> 📋 **#52570 心跳（03:55）· ✅ 监控轮·训练健康·两autoqueue alive等430k** · iter=425510/700k(step 7.7s·loss~1.49·0NaN) · 16GPU全活(.12 8卡96-100%·.29 8卡78-100%·~75GB/卡) · ckpt=424000(saved 00:38)·next=426000(~05:01)·next10k=430k(~13:48) · L2 autoqueue(PID1025597·alive·skip 420k done)·sleeping等430k · L1 autoqueue(PID3110126·alive·1d13h)·sleeping等430k · eval未拖训练✅(step~7.7s·CPU-only·nice19) · **下轮**:训练看护·等426k ckpt(~05:01)→看护·等430k(~13:48)→L1+L2 eval启动
+> 📋 **#52720 心跳（04:00）· ✅ 监控轮·训练健康·两autoqueue alive等430k** · iter≈425530/700k(step 7.8-8.6s·0NaN) · 16GPU全活(.12 8卡72-100%·.29 8卡96-100%·~75GB/卡) · ckpt=424000(saved 00:38)·next=426000(~05:02)·next10k=430k(~13:48) · L2 autoqueue(PID1025597·alive·skip 420k done)·sleeping等430k · L1 autoqueue(PID3110126·alive·1d13h)·sleeping等430k · eval未拖训练✅(step~7.9s·CPU-only·nice19) · log=/tmp/baize_s1_baize2b_master.log(8859行·10ckpt 406k→424k·mtime 03:58) · **下轮**:训练看护·等430k(~13:48)→L1+L2 eval启动
 
 > 📦 **#51600~#49000（02:20~01:01, ~14轮监控心跳 iter 424174→424770·step~7.6-8.5s·0NaN·L2 420k bbh修复重跑+mmlu并行运行·两autoqueue存活·eval未拖训练）** → 已归档
 
@@ -24,8 +24,8 @@ WAITING: 0 — **🟢 训练长跑健康(iter≈425510/700k·step≈7.7s·loss�
 
 > 📦 **#4200~#4085（2026-12-03~05, 600k专项21轮 iter 390610→410920）** → 已归档 daily-memories/2026-12-{02,03,04,05}.md。**结论**：600k BLOCKED(根因=DATA BLEND)·P0-1 packing=100%证伪data-blend主因·torch 2.9→2.8+cu129回退完成。
 
-## 进度快照（#52380 · 2026-12-09 03:47）· WAITING=0
-**production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · iter≈425450/700000 · step≈8.0s(7.86-8.31s) · 0NaN · 16GPU全活(.12 8卡76-100% + .29 worker alive·~75GB/卡) · ckpt=424000·next=426000(~05:00)·next10k=430k(~13:40)
+## 进度快照（#52720 · 2026-12-09 04:00）· WAITING=0
+**production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · iter≈425530/700000 · step≈7.9s(7.77-8.60s) · 0NaN · 16GPU全活(.12 8卡72-100% + .29 worker alive·~74GB/卡) · ckpt=424000·next=426000(~05:02)·next10k=430k(~13:48)
 **S1/S2 重叠 .npy 实测**：**✅ 已闭合(#5300·12-07令)** · .npy文档级实测重叠=4.1850%(3,749,783/89.6M) · 45 wrapping分片 · vs #4221旧52.2%降幅48.0pp/92.0%相对 · 交付: reports/s1s2_overlap_measured_9src_cursor.json + report_..._zh.html
 **ETA（口径定稿 2026-12-07 用户令）**：≈ **2027-01-03** · 剩余 ~274,900 step × 7.8 s ≈ 24.9 天 · 旧口径 `2026-12-25` 作废
 
