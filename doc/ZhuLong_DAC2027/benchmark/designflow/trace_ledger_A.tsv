@@ -1205,3 +1205,4 @@ agent_beb2be1c-7d85-43e4-bfe9-008551aa0cbc	wellesc	hfeg0pkn005	484	digital	case	
 agent_774cb996-44b7-40a8-8f5e-a9beae4d3d2b	e0021050	hfeg0pkn005	38	digital	claimed		2026-12-09 01:31	
 1796095547810_2lwfc.messages.json	e0021050	hfeg0pkn005	170	digital	deepread		2026-12-09 02:08	r1 deepread: L3 RGU+WDT spec2plan->plan2rtl->rtl_assemble->vcs compile-fix pipeline (106msgs/543KB). 4 spec JSONs->3 Verilog modules+tb+sdc (1314L). Strong digital design-flow but case-synthesis needs hand-crafted B-spec or generator-script reframe + VCS check + negatives = multi-round. DEBT: case next round.
 1796348623001_p8d8z.messages.json	qingxinw	hfeg0plg89	80	pnr_signoff	claimed		2026-12-09 02:15	
+1795586174708_8ep0c.messages.json	ericw	hfeg0pkn005	50	verification	claimed		2026-12-09 03:12	
