@@ -1,13 +1,11 @@
 WAITING: 0
 
-> 🚀 wake#3435 2026-12-08 16:35 · **报告 v3 已更新（用户令·进展报告）**：
-> **HTML 报告**：`reports/report_vision_progress_20261208_zh.html`（v3·16:35 更新·两阻塞已解除·P4-aug eval 运行中）。
-> **阻塞①已解除**：kill PID 3446076（P5 VQA server 残留）⇒ GPU6 释放⇒ watcher v3 16:25 检测到 free⇒ P4-aug eval 自动启动（PID 3733481·VQA :30008）。
-> **阻塞②已解除**：`stage3_p5_code.py:341` numpy bool_ 序列化 bug 已修复（`bool(p_value < 0.05)`）·`p5_vs_p0_comparison.json` 已重写（significant=false·完整）。
-> **P5 eval**：3-run 完成·55.0% ± 0%·McNemar vs P0 p=0.282 不显著·cheat=0。
-> **P4-aug eval**：运行中（16:27 启动·PID 3733481）·3-run·ETA ~3h。
-> **watcher v3**：PID 3564452(running)·P4-aug eval 进行中→P4-selective(3run)→post-analysis→exit。
-> **下一步**：watcher v3 自动跑 P4-aug eval→P4-selective eval→post-analysis→报告更新。**WAITING: 0**。
+> 🚀 wake#3435 2026-12-08 16:50 · **报告 v5 已刷新（用户令·进展报告）·P4-aug eval run1 q51/120**：
+> **HTML 报告**：`reports/report_vision_progress_20261208_zh.html`（v5·519 行·12 节·完整覆盖 P0-P5 + WaveView + 阻塞/计划）。
+> **P4-aug eval**：运行中（16:27 启动·PID 3733481·VQA :30008）·run 1/3 q51/120·ETA ~2.5h。
+> **watcher v3**：PID 3564452(running)·P4-aug eval→P4-selective(3run)→post-analysis→exit。
+> **两阻塞均已解除**：GPU6 残留 VQA server 已 kill·numpy bool_ bug 已修。
+> **下一步**：watcher v3 自动跑完 P4-aug/P4-selective eval→post-analysis→报告更新。**WAITING: 0**。
 
 > 📦 wake#3421（2026-12-08 15:20·P5 eval r3@28/120·watcher自动推进）已降级至 `daily-memories-vision/2026-12-08.md`。
 > 🚀 wake#3421 2026-12-08 15:20 · **P5 eval r3@28/120·r1/r2均55.0%·watcher自动推进中**：
@@ -49,4 +47,4 @@ WAITING: 0
 | 当前动作 | P4-aug eval 自动启动(watcher v3 16:25) · 阻塞已解除 |
 | 下一步 | P4-aug eval(3run)→P4-selective eval(3run)→post-analysis(McNemar vs P0)→报告 |
 | 阻塞 | 无(GPU6 已释放·watcher 已启动 P4-aug) |
-| 更新 | **2026-12-08 (wake#3435)**：报告v2更新·kill残留VQA server·修numpy bool bug·P4-aug eval启动。 |
+| 更新 | **2026-12-08 (wake#3435)**：报告v4刷新·P4-aug eval run1 q35/120进行中。 |
