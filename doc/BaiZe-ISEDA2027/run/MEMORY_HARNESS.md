@@ -1,18 +1,17 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-08 19:16:57)
 
 ```
-PHASE:        429 污染修复 · 双 key 轮换 rerun · arm0-3 ✅ (52/121) · arm4 running (15/20 done, 5 remaining) · arms5-8 pending · 67/121 done, 54 remaining
-已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 ✅ · 9×200 run3 killed/paused · 121 429-suspect identified · rerun lists ✅ · arm0 17/17 ✅ · arm1 14/14 ✅ · arm2 10/10 ✅ · arm3 11/11 ✅ · scripts committed to baize-llm git (8a3fb7f+300293a+0129b85+673a10f+d2bb934) + pushed ✅
-当前动作:     wake916 19:15 · resume script PID 2046583 alive (19min) running arm4 case 6/10 (scikit-learn-10908) · killed orphaned duplicate from accidental relaunch · gw_proxy_dual PID 3566007 alive (5.7h, port 9100 HTTP 200) · 4702 API calls · 0 429s · last API call 19:15:09 key2(personal) · 5min sliding=ACTIVE ✅ NOT STUCK
-下一步:       arm4 5 remaining → arms5-8 serial (49 cases) → eval 9 arms → regen report (run2 v2) → resume 9×200 run3
-阻塞:         无
+PHASE:        429 污染修复 · 双 key 轮换 rerun · arm0-4 ✅ (67/121) · arm5 running (21 cases) · arms6-8 pending (28 cases) · 67/121 done, 54 remaining
+已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 ✅ · 9×200 run3 killed/paused · 121 429-suspect identified · rerun lists ✅ · arm0 17/17 ✅ · arm1 14/14 ✅ · arm2 10/10 ✅ · arm3 11/11 ✅ · arm4 20/20 ✅ · scripts committed to baize-llm git (8a3fb7f+300293a+0129b85+673a10f+d2bb934) + pushed ✅
+当前动作:     wake917 19:56 · resume script PID 2046583 alive (61min) running arm5 case 1/21 (django__django-11206, PID 2033851, bun active 9.2% CPU) · gw_proxy_dual PID 3566007 alive (6.5h, port 9100 HTTP 200) · 5min sliding=ACTIVE ✅ NOT STUCK
+下一步:       arm5 21 cases → arms6-8 serial (28 cases) → eval 9 arms → regen report (run2 v2) → resume 9×200 run3
+阻塞:         无 (stale "gateway down 9090" cleared — port 9090 irrelevant, rerun uses 9100 which is HTTP 200)
 ERROR_COUNT:  0
 ```
 
-## 🔴 429 污染修复 · wake916 19:15 · resume script running arm4 · 67/121 done, 54 remaining
+## 🔴 429 污染修复 · wake917 19:56 · resume script running arm5 · 67/121 done, 54 remaining
 
 - **wake916 19:15**: Resume script PID 2046583 (ppid=1, 1164s ≈ 19min) alive ✅. Running arm4 case 6/10 (scikit-learn-10908, PID 3281703, 116s). Accidentally launched duplicate resume script (PID 3312920), killed it + orphaned children (3315696/3315705/3318575) to prevent race condition. Only old instance remains.
   - **arm4 progress**: 15/20 suspect cases done (5 already had non-polluted predictions from earlier rerun, 5 more rerun successfully: django-11555/11603/pytest-10081/5631/sklearn-10297). 5 remaining (sklearn-10844/10908/11310/11578/sphinx-10323). Currently running sklearn-10908.
