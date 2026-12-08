@@ -50,7 +50,7 @@ code{background:#334155;padding:1px 5px;border-radius:3px;font-size:.85em}
 <strong>CLINE_DATA_DIR BUG 已修复</strong>：根因 = 脚本读 <code>CLI_DATA_DIR</code>（无 CLINE_ 前缀），而启动脚本导出 <code>CLINE_DATA_DIR</code>，两者不匹配导致 worker 始终复制全局 providers.json（GLM-5.2 云端）。
 修复 = 创建独立 <code>CLI_DATA_DIR</code> 目录 + 正确 providers.json，已验证 worker_1 实际指向目标模型。
 <strong>沙盒评分方差根因已定位</strong>：GLM-5.2 两批 codegen 对比分析（run1=77.22% vs run2=55.06%，表观 17pp 方差）——<strong>30/158 任务（19%）为 "Execution result missing"（沙盒基础设施失败，未返回结果）</strong>，排除后 genuine non-determinism 仅 11/158（7%）。
-<strong>Mistral-24B rerun 收尾中</strong>（batch 212855, 156/158 已完成 / 79 .py 生成 / 56 succ / 60 fail / 40 timeout / 2 workers active on tasks 157,158 / ~2 remaining, ETA ~04:43）。主线 SFT/RL 阻塞于 pretrain ckpt（ETA ≈ 2027-01-02）。
+<strong>Mistral-24B rerun 已完成</strong>（batch 212855, 158/158 完成 / 56 succ / 60 fail / 42 timeout / 评分 11/158 = 7.0% Pass@1，旧口径 2.53% MCP 污染已修正）。主线 SFT/RL 阻塞于 pretrain ckpt（ETA ≈ 2027-01-02）。
 </div>
 
 <h2>一、已完成结果</h2>
@@ -84,7 +84,7 @@ code{background:#334155;padding:1px 5px;border-radius:3px;font-size:.85em}
 <tr><th>模型</th><th>参数</th><th>GPU / API</th><th>Pass@1</th><th>状态</th><th>备注</th></tr>
 <tr><td>Qwen3.8-27B</td><td>27B</td><td>0-3 (root SGLang)</td><td class="green">67.09%<br><span style="font-size:.7em;color:#4ade80">✅ MCP 修复后 rerun</span></td><td><span class="tag tag-done">DONE</span></td><td>106/158 正确（rerun），旧口径 53.16% (84/158, MCP 100% 污染) 已被取代。137 success / 6 fail / 15 timeout</td></tr>
 <tr><td>Qwen4-35B-A3B</td><td>35B (A3B MoE)</td><td>4 (vLLM :8098)</td><td class="green">44.30%<br><span style="font-size:.7em;color:#fbbf24">⚠ 7% MCP 污染 caveat</span></td><td><span class="tag tag-done">DONE</span></td><td>70/158 正确，81 success / 58 fail / 19 timeout；成功生成代码中 86.42% 通过</td></tr>
-<tr><td>Mistral-Small-24B</td><td>24B</td><td>7 (vLLM :8095)</td><td class="yellow">2.53%<br><span style="font-size:.7em;color:#f87171">⚠ MCP 缺陷口径</span></td><td><span class="tag tag-warn">需 rerun</span></td><td>4/158 正确（旧），MCP 23% 污染 → 正式 rerun 仍未做</td></tr>
+<tr><td>Mistral-Small-24B</td><td>24B</td><td>7 (vLLM :8095)</td><td class="yellow">7.0%<br><span style="font-size:.7em;color:#fbbf24">rerun 清洁口径</span></td><td><span class="tag tag-ok">✅ 完成</span></td><td>11/158 正确（rerun），旧 2.53% MCP 污染已修正</td></tr>
 <tr><td>GLM-4-9B-Chat</td><td>9B</td><td>5 (vLLM :8096)</td><td class="red">0%</td><td><span class="tag tag-infra">INFRA</span></td><td>0 py files · hermes parser ≠ GLM-4 原生格式 · 全 158 题 tool call 未生效</td></tr>
 <tr><td>Qwen2.5-Coder-14B</td><td>14B</td><td>—</td><td class="red">0%</td><td><span class="tag tag-infra">INFRA</span></td><td>8/8 timeout（NFS 冷加载卡死），KILLED</td></tr>
 <tr><td>GLM-5.2（云端 API）</td><td>—</td><td>agi-gateway 云端</td><td class="green">77.22%→72.15%→76.58%<br>55.06%→72.15%<br><span style="font-size:.7em;color:#4ade80">✅ 方差根因已定位</span></td><td><span class="tag tag-done">DONE</span></td><td>batch #1 (165209) 三次评分: 122/114/121 correct。batch #2 (165210) 两次评分: 87/114 correct。方差根因：30/158 = "Execution result missing"（沙盒 infra 失败），genuine non-determinism 仅 11/158 = 7%。排除 missing 后 run1 vs run2 仅差 ≈4pp</td></tr>
@@ -142,7 +142,7 @@ RL 基座 = MiniCPM5-2B / SFT step105。verl 0.4.0 GRPO 结论性 BLOCKED（list
 <div class="stat"><div class="v green">67.09%</div><div class="l">Qwen3.8-27B rerun（106/158）✅</div></div>
 <div class="stat"><div class="v green">44.30%</div><div class="l">Qwen4-35B-A3B（70/158）</div></div>
 <div class="stat"><div class="v yellow">76.58% / 72.15%</div><div class="l">GLM-5.2 云端 最新评分（波动大）</div></div>
-  <div class="stat"><div class="v blue">156 / 158</div><div class="l">Mistral rerun 已完成（79 .py 生成 · 2 workers active on 157,158 · ~2 remaining）</div></div>
+  <div class="stat"><div class="v green">158 / 158</div><div class="l">Mistral rerun 已完成（56 succ / 60 fail / 42 timeout · 评分 11/158 = 7.0%）</div></div>
 </div>
 
 <table>
@@ -152,7 +152,7 @@ RL 基座 = MiniCPM5-2B / SFT step105。verl 0.4.0 GRPO 结论性 BLOCKED（list
 <tr><td>GLM-5.2 云端 #2</td><td>165210</td><td>agi-gateway glm-5.2</td><td>158/158</td><td>157</td><td>0</td><td>1</td><td class="yellow">55.06%→72.15%</td><td><span class="tag tag-warn">DONE · 2 次评分，方差大</span></td></tr>
 <tr><td>GLM-4-9B</td><td>113123</td><td>vLLM :8096 GPU5</td><td>158/158</td><td>0</td><td>0</td><td>0</td><td class="red">0%</td><td><span class="tag tag-infra">DONE · INFRA (parser mismatch)</span></td></tr>
   <tr><td>Qwen3.8-27B rerun</td><td>212847</td><td>SGLang :8099 GPU0-3</td><td>158/158</td><td>137</td><td>6</td><td>15</td><td class="green">67.09%</td><td><span class="tag tag-done">DONE · 106/158 correct · MCP 修复后 rerun</span></td></tr>
-  <tr><td>Mistral-24B rerun</td><td>212855</td><td>vLLM :8095 GPU7</td><td>156/158</td><td>56</td><td>60</td><td>40</td><td>—</td><td><span class="tag tag-run">RUNNING · 21:28 启动 · 156/158 完成（79 .py 生成）· 2 workers active on 157,158 · ~2 remaining · CLI_DATA_DIR 修复后</span></td></tr>
+  <tr><td>Mistral-24B rerun</td><td>212855</td><td>vLLM :8095 GPU7</td><td>158/158</td><td>56</td><td>60</td><td>42</td><td>7.0%</td><td><span class="tag tag-ok">✅ 完成 · 11/158 pass · MCP 修复后清洁口径</span></td></tr>
 </table>
 
 <div class="callout callout-green">
@@ -197,7 +197,7 @@ CLINE_DATA_DIR 隔离已修复。Qwen3.8-27B（batch 212847, SGLang :8099）reru
 </div>
 
 <div class="callout callout-blue">
-<strong>⏳ 卡点 3c · Mistral-24B rerun 收尾中</strong>：batch 212855（vLLM :8095），当前 156/158 tasks 已完成（79 .py 生成, 56 succ / 60 fail / 40 timeout, 2 workers active on 157,158, ~2 remaining），预计 ~04:43 完成。完成后评分落盘。
+<strong>✅ 卡点 3c · Mistral-24B rerun 已完成</strong>：batch 212855（vLLM :8095），158/158 tasks 已完成（56 succ / 60 fail / 42 timeout），评分 = 11/158 = 7.0% Pass@1。旧口径 2.53%（MCP 23% 污染）已修正。
 </div>
 
 <div class="callout callout-green">
@@ -235,7 +235,7 @@ CLINE_DATA_DIR 隔离已修复。Qwen3.8-27B（batch 212847, SGLang :8099）reru
 <li>✅ 重启 Qwen3.8-27B 正式 rerun（batch 212847, SGLang :8099, MCP 修复后, 21:28 启动）</li>
 <li>✅ 重启 Mistral-24B 正式 rerun（batch 212855, vLLM :8095, MCP 修复后, 21:28 启动）</li>
 <li>✅ Qwen3.8-27B rerun 评分完成 = <strong>67.09%（106/158）</strong>，落盘 <code>baseline_qwen3.8-27b_survey_rerun_summary.json</code></li>
-<li>⏳ Mistral-24B rerun 收尾中（156/158 完成, 79 .py 生成, 2 workers active on 157,158, ~2 remaining），完成后评分落盘</li>
+<li>✅ Mistral-24B rerun 评分落盘（11/158 = 7.0%，batch 212855，MCP 修复后清洁口径）</li>
 <li>✅ 调查沙盒评分非确定性根因：30/158 = "Execution result missing"（infra），genuine non-determinism 仅 11/158 = 7%</li>
 <li>可选：GLM-4-9B 尝试 <code>--tool-call-parser glm4</code> 重跑</li>
 </ul>
@@ -276,7 +276,7 @@ CLINE_DATA_DIR 隔离已修复。Qwen3.8-27B（batch 212847, SGLang :8099）reru
 <li>权威 A0 = <strong>39.37%±4.33%</strong>（新框架 5-run，A0_base_ragfix 口径）</li>
 <li>权威 A1 = <strong>2.15%±1.06%</strong>（Qwen3.5-2B，5-run）</li>
 <li>Qwen3.8-27B <strong>67.09%</strong>（rerun, MCP 修复后, 106/158）— 旧 <strong>53.16%</strong> 标注「MCP 100% 失效口径」，已被 rerun 取代</li>
-<li>Mistral-24B 的 <strong>2.53%</strong> 标注「MCP 23% 失效口径」，rerun 后更新</li>
+<li>Mistral-24B rerun = <strong>7.0%</strong>（11/158，MCP 修复后清洁口径，旧 2.53% 作废）</li>
 <li>GLM-4-9B 的 <strong>0%</strong> = INFRA（parser mismatch），非能力结论</li>
 <li>Qwen4-35B-A3B <strong>44.30%</strong> 标注 7% MCP 污染 caveat</li>
 <li>GLM-5.2 云端 API <strong>77.22% / 72.15% / 76.58%</strong>（batch #1 三次评分）+ <strong>55.06% / 72.15%</strong>（batch #2 两次评分）—— 评分方差极大（17pp），疑为沙盒非确定性，需调查</li>
@@ -296,17 +296,17 @@ CLINE_DATA_DIR 隔离已修复。Qwen3.8-27B（batch 212847, SGLang :8099）reru
 <tr><td>隧道端口漂移</td><td><code>reports/report_infra_tunnel_portdrift_zh.html</code></td><td>✅</td></tr>
 <tr><td>Qwen3.8-27B eval（rerun）</td><td><code>baseline_qwen3.8-27b_survey_rerun_summary.json</code></td><td>✅ 67.09%（MCP 修复后）</td></tr>
 <tr><td>Qwen3.8-27B eval（旧）</td><td><code>output_evaluation/20261208_0413/final_report.json</code></td><td>⚠ 53.16% MCP 污染口径，已被 rerun 取代</td></tr>
-<tr><td>Mistral-24B eval（旧）</td><td><code>output_evaluation/20261208_1315/final_report.json</code></td><td>⚠ 2.53% MCP 污染口径，需 rerun</td></tr>
+<tr><td>Mistral-24B eval（rerun）</td><td><code>output_evaluation/20261209_0450/final_report.json</code></td><td>✅ 7.0% (11/158) MCP 修复后清洁口径</td></tr>
 <tr><td>GLM-4-9B eval</td><td><code>eda_code_eval/2026_1208_113123/</code></td><td>❌ INFRA (0%)</td></tr>
 <tr><td>Qwen4-35B-A3B eval</td><td><code>baseline_qwen4-35b-a3b_survey_run1_summary.json</code></td><td>✅ 44.30%</td></tr>
 <tr><td>GLM-5.2 云端 eval #1</td><td><code>output_evaluation/20261208_{2050,2233,2304}/final_report.json</code></td><td>⚠ 3 次评分：77.22%/72.15%/76.58%</td></tr>
 <tr><td>GLM-5.2 云端 eval #2</td><td><code>output_evaluation/20261208_{2111,2245}/final_report.json</code></td><td>⚠ 2 次评分：55.06%/72.15%</td></tr>
-<tr><td>大模型汇总报告</td><td><code>reports/report_model_survey_zh.html</code></td><td>⬜ 待生成</td></tr>
+<tr><td>大模型汇总报告</td><td><code>reports/report_model_survey_zh.html</code></td><td>✅ 已交付（21.9KB, 04:20）</td></tr>
 </table>
 
 <div class="footer">
 Posttrain Line · 2026-12-09 04:31 CST · Machine: 10.252.32.17 · GPU 4-5<br>
-生成方式：opencode agent · 数据来源：MEMORY_POSTTRAIN.md + eval batch 实测 + Qwen4 eval summary JSON (44.30%) + Qwen3.8 rerun 评分（67.09%, 106/158）+ GLM-5.2 多轮重评 + 沙盒方差根因分析（30/158 missing, 11/158 genuine）+ Mistral rerun 进度（156/158 完成 · 79 .py 生成 · 2 workers on 157,158 · ~2 remaining）
+生成方式：opencode agent · 数据来源：MEMORY_POSTTRAIN.md + eval batch 实测 + Qwen4 eval summary JSON (44.30%) + Qwen3.8 rerun 评分（67.09%, 106/158）+ GLM-5.2 多轮重评 + 沙盒方差根因分析（30/158 missing, 11/158 genuine）+ Mistral rerun 评分（7.0%, 11/158, batch 212855）
 </div>
 
 </body>
