@@ -1,15 +1,28 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-09 06:29:42)
+> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-09 06:36:46)
 ```
-PHASE:        9×200 run3 RUNNING · 164 pending (arm4=48 arm5=14 arm6=74 arm7=32) · 1636/1800 done
+PHASE:        9×200 run3 RUNNING · 167 pending (arm4=48 arm5=13 arm6=74 arm7=32) · 1638/1800 done (91.0%)
 已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS at run/reports/ · user order 21:2x COMPLETE
-当前动作:     wake974 06:29 · 4 arms CPU-active on long Django cases · both keys healthy (key1=project OK key2=personal OK revived) · arm5 patch 06:27 (2min ago) API working · proxy :9100 alive
-下一步:       wait arms finish long cases · 09:30 day-shift → 1 arm personal key · ETA 164/~24h≈6.8h ~13:15 · post-run3: rerun empty patches
+当前动作:     wake975 06:34 · 4 arms CPU-active on long Django cases · both keys HTTP 200 healthy (key2 revived ~06:23) · arm5 patch 06:30 (4min ago) · proxy :9100 alive · watcher NOT running (will handle 09:30 transition manually)
+下一步:       monitor 4 arms · 09:30 day-shift → kill 3 arms keep 1 on dual-key proxy · ETA 167/~50h≈3.3h ~09:50 (20 cases spill to day shift) · post-run3: rerun empty patches
 阻塞:         无
 ERROR_COUNT:  0
 ```
+
+## ✅ wake975 06:34 · run3 91.0% (1638/1800) · 4 arms CPU-active · both keys HTTP 200 · watcher NOT running
+
+- **Progress**: 1638/1800 (91.0%), 167 pending: arm4=48 arm5=13 arm6=74 arm7=32 (arm0/1/2/3/8 done 201/200 each)
+- **4 arms CPU-active NOT stalled**: arm4(bun 4188425, ~1394s, django-13401), arm5(bun 1537002, ~100s, django-14170), arm6(bun 3850217, ~1677s, django-12708), arm7(bun 302659, ~1138s, django-13794). All <1800s timeout, computing locally on Django cases.
+- **5min sliding window**: 1 patch (arm5 06:30, 4min ago). arm4 last 06:08 (26min), arm6 last 06:03 (31min), arm7 last 06:12 (22min) — all CPU-active on long Django cases, NOT stalled.
+- **Key status**: key1(project)=HTTP 200 healthy; key2(personal)=HTTP 200 healthy (revived ~06:23). Proxy :9100 alive (17h+ uptime, dual-key).
+- **Watcher NOT running**: auto_arm_watcher_run3.sh died at 03:31 (pipefail bug + proxy arch mismatch — watcher uses per-arm ports 9100-9106, but all arms go through dual-key proxy on :9100). Not critical now: all 4 pending arms already running. Will handle 09:30 day-mode transition manually next wake (kill 3 arms, keep 1 on dual-key proxy).
+- **ETA**: 167 pending / ~50/h (4-arm est when keys healthy) ≈ 3.3h → ~09:50. Night window ends 09:30 → ~20 cases spill to day shift (1 arm ~5.5/h → ~3.6h → done ~13:30).
+- **21:2x user order**: COMPLETE — v3 report at `reports/report_harness_9way_ablation_run2_v3_zh.html`, DEDUPE_PASS (900/900, dup_dropped=0)
+- **Night window**: 18:30-09:30, ~3h remaining.
+- **CPU/MEM**: max bun 14.5% / 0.3GB; load 24.8, mem 1198/2015GB. All within limits.
+- **Research daily 2026-12-09**: no harness-specific actionable suggestion.
 
 ## ✅ wake974 06:29 · run3 90.9% (1636/1800) · 4 arms CPU-active · both keys healthy · arm5 patch 2min ago
 
@@ -79,129 +92,7 @@ ERROR_COUNT:  0
 - **09:30 transition plan**: reduce to 1 arm on personal key (if key2 revived by then). If key2 still dead, continue 1 arm on key1 (day shift = colleagues may increase 429, but 1 arm should be low enough load).
 - **21:2x user order**: COMPLETE — v3 report at `reports/report_harness_9way_ablation_run2_v3_zh.html`, DEDUPE_PASS (900/900, dup_dropped=0)
 
-## ✅ wake966 05:25 · run3 89.7% (1615/1800) · 4 arms active · ~18 patches/h · key1 HTTP200 0×429
-
-- **Progress**: 1615/1800 (89.7%), 185 pending: arm4=52 arm5=19 arm6=80 arm7=34 (arm0/1/2/3/8 done 200/200 each)
-- **Throughput**: 5min=1, 10min=3 → ~18 patches/h (lower than wake965's 40/h — arms on long cases: arm4 19min, arm5 16min, arm6 1.5min, arm7 16min on current cases); ETA = 185/18 ≈ 10.3h → ~15:40 (extends past 09:30 night window end)
-- **4 arms all verified alive** (bun procs consuming CPU): arm4(bun 4050842, 1133s, 10.4%), arm5(bun 80600, 996s, 9.3%), arm6(bun 1081738, 98s, 16.3%), arm7(bun 91216, 938s, 2.4%)
-- **5min sliding window**: 1 patch (NOT stalled); arms working on long cases (arm4/arm5/arm7 all 16-19min on current case, timeout=1800s)
-- **Gateway**: dual-key proxy PID 3566007 on :9100 HTTP 200 alive (16h uptime); 0×429 in last 50 log lines; :9090 down but NOT in use
-- **429 status**: key1(project)=healthy, 0×429; key2(personal)=still quota-dead (canary HTTP 429, revives ~06:23)
-- **Token budget**: key2(personal)=100M used (dead ~1h left); key1(project)=healthy, serving 4 arms
-- **Night window**: 18:30-09:30, ~4h remaining; after 09:30 only personal key 1 arm continues (if key2 revived) — at current 18/h rate, ~72 cases in 4h, leaving ~113 for day shift (1 arm ~54 cases/9h) → run3 may NOT finish today, spills to next night window
-- **21:2x user order**: COMPLETE — v3 report at `reports/report_harness_9way_ablation_run2_v3_zh.html`, DEDUPE_PASS (900/900, dup_dropped=0)
-
-- **Progress**: 1621/1800 (90.1%), 184 pending: arm4=51 arm5=18 arm6=82 arm7=33 (arm0/1/2/3/8 done 201/200 each)
-- **Throughput**: 5min=2, 10min=5, 15min=10 → ~40 patches/h; ETA = 184/40 ≈ 4.6h → ~09:50 (just past 09:30 night window end)
-- **4 arms all verified alive** (bun procs consuming CPU): arm4(bun 4050842, 641s, 10.4%), arm5(bun 80600, 478s, 11.2%), arm6(bun 552978, 51s just-started, 22.6%), arm7(bun 91216, 446s, 4.7%)
-- **5min sliding window**: 2 patches (NOT stalled); arms working on long cases (arm4 10.7min, arm5 8min, arm7 7.4min on current cases)
-- **Gateway**: dual-key proxy PID 3566007 on :9100 HTTP 200 alive (15.8h uptime); :9090 down but NOT in use
-- **429 status**: key1 intermittent 429 ("both keys 429" 34× in last 200 log lines) but retries succeeding, patches still flowing; key2 still quota-dead (canary HTTP 429)
-- **Token budget**: key2(personal)=100M used (dead ~1h left until ~06:23); key1(project)=healthy, serving 4 arms
-- **Night window**: 18:30-09:30, ~4.2h remaining; run3 ETA ~09:50 = 20min past transition — if rate holds, nearly done by 09:30
-- **21:2x user order**: COMPLETE — v3 report at `reports/report_harness_9way_ablation_run2_v3_zh.html`, DEDUPE_PASS (900/900, dup_dropped=0)
-
-## ✅ wake964 05:12 · run3 90.0% (1620/1800) · scaled 2→4 arms · auto_arm_watcher dead (pipefail bug) · key1 healthy
-
-- **Progress**: 1620/1800 (90.0%), 180 pending: arm4=51 arm5=18 arm6=83 arm7=34 (arm0/1/2/3/8 done 200+)
-- **arm1 completed**: had 1 pending, finished in 93s (patch=805B) → 201/200 DONE
-- **auto_arm_watcher dead**: not running; root cause = `serial_arm_runner.sh` has `set -euo pipefail` + `grep '^PRED_SUBDIR='` on opencode PID's environ returns empty → grep exits 1 → pipefail kills script. Started arms directly via `setsid python3 run_verified_full.py predict ... &`
-- **4 arms active** (all on :9100 dual proxy, key1 only): arm4(PID 2225828, 87min), arm6(PID 2238659, 87min), arm5(PID 4111886, 2min, first patch at 05:10), arm7(PID 4124149, 2min, first patch at 05:11)
-- **5min sliding window**: arm4 patch at 05:01, arm5 at 05:10, arm7 at 05:11, arm6 on long case since 04:36 (25min, timeout=1800s) → 3 patches in 5min = NOT stalled
-- **Gateway**: dual-key proxy PID 3566007 on :9100 HTTP 200 alive (15.6h uptime); :9090 down but NOT in use
-- **Token budget**: key2(personal)=100M used (dead ~1.1h left until ~06:23); key1(project)=healthy, serving 4 arms
-- **Night window**: 18:30-09:30, ~4.3h remaining; after 09:30 only personal key 1 arm continues
-- **21:2x user order**: COMPLETE — v3 report at `reports/report_harness_9way_ablation_run2_v3_zh.html`, DEDUPE_PASS (900/900, dup_dropped=0)
-
-## ✅ wake963 04:53 · run3 89.6% (1612/1800) · 429 storm → reduced 5→2 arms · key2 quota-dead · key1 healthy
-
-- **Progress**: 1612/1800 (89.6%), 188 pending: arm1=1 arm4=54 arm5=19 arm6=84 arm7=34 (arm0/2/3/8 done 200+)
-- **429 storm detected & handled**: 5min sliding window = 0 patches, 15min = 0 patches; proxy log showed "both keys 429" sustained. Per guard rule (≥4 arms stalled → reduce concurrency), killed arm1/5/7 (predict parents 2212275/2235292/2242183 + run_single + bun). Kept arm4(54 pending)+arm6(84 pending) = 2 arms.
-- **Root cause via canary**: key1(project)=HTTP200 healthy; key2(personal)=HTTP429 "总额度已用完，请等待1小时30分钟38秒" → **key2 quota-exhausted until ~06:23**. Proxy reported "both keys 429" because large requests 429'd on key1 under 5-arm load while key2 always dead. Reducing to 2 arms cleared the 429 storm (last-50-lines 429 count = 0).
-- **Post-reduction**: 2 arms (arm4 bun 2784987, arm6 bun 1802323) alive at 7-10% CPU, processing. key1 serving via :9100.
-- **Token budget**: key2(personal)=100M used (dead ~1.5h); key1(project)=healthy, ample 500M/5h capacity for 2 arms.
-- **Decision**: kept 2 arms (did NOT relaunch arm7) to avoid re-triggering storm; next wake reassesses scale-up if key1 stays 429-free. night window 18:30-09:30, ~4.6h left.
-- **CPU/MEM**: bun procs 7-10% / 252-293MB; load ~24, mem ~1192/2015GB. All within limits.
-- **21:2x user order**: COMPLETE — v3 report at `reports/report_harness_9way_ablation_run2_v3_zh.html`, DEDUPE_PASS (900/900, dup_dropped=0)
-
-## ✅ wake962 04:48 · run3 89.5% (1611/1800) · 5 arms active · proxy healthy · keys near limit but rolling
-
-- **Progress**: 1611/1800 (89.5%), 191 pending: arm1=1 arm4=55 arm5=19 arm6=84 arm7=34 (arm0/2/3/8 done 200+)
-- **Throughput**: 5min=1, 10min=4, 15min=6 → ~24 patches/h (slow due to heavy 429 on both keys but progressing); ETA = 191/24 ≈ 8h → ~12:48 (extends past 09:30 night window)
-- **5 active arms** (all verified alive with bun procs): arm1(zhulong, 1 pending, bun 2621289 37s just-started), arm4(zhulong-policy, 55 pending, bun 619842 25min), arm5(zhulong-policy, 19 pending, bun 1913756 7min), arm6(zhulong-policy, 84 pending, bun 1802323 9min), arm7(zhulong-policy, 34 pending, bun 968408 20min)
-- **Gateway**: dual-key proxy PID 3566007 on :9100 HTTP 200 alive (15.3h uptime); :9090 down but NOT in use — stale BLOCKED line cleared
-- **Proxy 5min window**: 479 successful requests in 5min, 956 in 10min → proxy NOT stalled (429 failover working)
-- **Token budget**: key1(project)=481.0M/500M (96.2%), key2(personal)=100.4M/100M (100.4%) — both near limits but rolling 5h window frees old entries; 429 on both keys intermittent but failover + retries keep patches flowing
-- **CPU/MEM**: max bun 19.1% / 309MB; load 26, mem 1193/2015GB. All within limits (no proc >8000% CPU or >50GB RSS).
-- **Night window**: 18:30-09:30, ~4.7h remaining; after 09:30 only personal key 1 arm continues (per dual-key strategy)
-- **21:2x user order**: COMPLETE — v3 report at `reports/report_harness_9way_ablation_run2_v3_zh.html`, DEDUPE_PASS (900/900, dup_dropped=0)
-
-## ✅ wake961 04:40 · run3 89.4% (1609/1800) · 5 arms active · 3 patches/5min · proxy healthy
-
-- **Progress**: 1609/1800 (89.4%), 191 pending: arm1=2 arm4=55 arm5=19 arm6=84 arm7=34 (arm0/2/3/8 done 200+)
-- **Throughput**: 5min=3, 10min=5, 15min=6 → ~24 patches/h; ETA = 191/24 ≈ 8h → ~12:40 (extends past 09:30 night window)
-- **5 active arms**: arm1(zhulong, 2 pending, bun 459023 22min), arm4(zhulong-policy, 55 pending, bun 619842 20min), arm5(zhulong-policy, 19 pending, bun 1913756 2min), arm6(zhulong-policy, 84 pending, bun 1802323 3min), arm7(zhulong-policy, 34 pending, bun 968408 15min)
-- **Stale arm0 process cleared**: PID 26777 (bun ablate_0_run3) exited naturally; arm0 already 200/200 done
-- **Gateway**: dual-key proxy PID 3566007 on :9100 alive (15.2h uptime); :9090 down but NOT in use — prior BLOCKED was false alarm, cleared
-- **Proxy 5min window**: 501 successful requests in 5min, 986 in 10min → proxy NOT stalled
-- **Token budget**: key1(project)=485.3M/500M (97%), key2(personal)=100.4M/100M (100%) — both near limits but rolling 5h window; 429 failover working, patches still flow
-- **CPU/MEM**: bun procs 5-30% / 206-272MB; load ~24, mem ~1192/2015GB. All within limits.
-- **Night window**: 18:30-09:30, ~4.8h remaining; after 09:30 only personal key 1 arm continues
-- **21:2x user order**: COMPLETE — v3 report at `reports/report_harness_9way_ablation_run2_v3_zh.html`, DEDUPE_PASS (900/900, dup_dropped=0)
-
-## ✅ wake960 04:30 · run3 89% (1605/1800) · 6 arms active · 8 patches/15min · no stalls
-
-- **Progress**: 1605/1800 (89%), 198 pending: arm1=2 arm4=55 arm5=20 arm6=87 arm7=34 (arm0/2/3/8 done 200+)
-- **Throughput**: 5min=1, 10min=4, 15min=8 → ~32 patches/h; ETA = 198/32 ≈ 6.2h → ~10:30
-- **6 active arms** (bun etimes): arm0(1093s long case), arm1(725s), arm4(593s), arm5(1306s), arm6(5s just-restarted after django-12143 done), arm7(300s)
-- **Gateway**: dual-key proxy PID 3566007 on :9100 HTTP 200 (15h uptime); :9090 down but NOT in use
-- **21:2x user order**: COMPLETE — v3 report at `doc/BaiZe-ISEDA2027/reports/report_harness_9way_ablation_run2_v3_zh.html`, DEDUPE_PASS (900/900, dup_dropped=0)
-- **CPU/MEM**: bun procs 6-58% / 200-270MB; within limits
-- **Night window**: 18:30-09:30, ~5h remaining; 6 project-key arms + traffic ok
-
-- **Progress**: 1602/1800 (89%), 198 pending: arm1=2 arm4=55 arm5=20 arm6=87 arm7=37 (arm0 done 200/200)
-- **Done arms**: arm0/arm2/arm3/arm8 (200+ each); arm1 nearly done (198/200)
-- **5min sliding window**: 4 patches; 10min=9 → ~54 patches/h
-- **ETA**: 198/54 ≈ 3.7h → ~08:00 (within night window 09:30)
-- **All 6 active arms verified alive**: arm0(bun 26777,627s), arm1(bun 459023,259s), arm4(bun 619842,127s), arm5(bun 3967729,840s), arm6(bun 3361217,1393s long case django-12143), arm7(bun 541466,193s)
-- **Gateway**: dual-key proxy PID 3566007 on :9100 HTTP 200 alive (14.9h uptime); :9090 down but NOT in use — prior BLOCKED was false alarm
-- **429 status**: both keys intermittent 429 on large requests but failover working, patches still flow
-- **CPU/MEM**: max bun 60.7%/269MB; load 24.8, mem 1192/2015GB. All within limits.
-
-## ✅ wake957 04:05 · run3 88% · 9 patches/5min · 7 arms active · all healthy
-
-- **Progress**: 1583/1800 (88%), 217 pending: arm0=4 arm1=8 arm4=56 arm5=21 arm6=87 arm7=44
-- **5min sliding window**: 9 patches (arms 0,3,5,6,7 producing; arms 1,4 in long cases with active bun procs 22min/15min)
-- **10min window**: 17 patches → ~102 patches/h → ETA = 217/102 ≈ 2.1h → ~06:10
-- **7 arms active**: arm0,1,3,4,5,6,7 (arms 2,8 done at 201/200 each)
-- **Gateway**: dual-key proxy PID 3566007 on :9100 HTTP 200 (14.6h uptime)
-- **CPU/MEM**: max 20.4% / 533MB (opencode itself); bun procs 7-11% / 214-268MB. Load 25.8, mem 1192/2015GB. All within limits.
-- **Note**: arms 1,4 have duplicate predict procs (old+new from wake956 relaunch) both working same case — wasteful but not harmful, will self-resolve.
-- **Token budget**: night window (18:30-09:30), ~5.4h remaining. Dual-key proxy handles both keys.
-
-## ✅ wake956 04:01 · relaunched 3 stalled arms · 7 arms active · 1579/1800
-
-- **Progress**: 1579/1800 (88%), 221 pending
-- **Stalled arms fixed**: arms 0,1,4 had no active process. Relaunched via setsid with dual-key proxy :9100.
-- **Root cause of stalls**: `serial_arm_runner.sh` pgrep matches opencode process itself → bypassed by launching python directly.
-- **Gateway**: dual-key proxy alive, failover working.
-
-## ✅ wake955 03:53 · run3 progressing · 7 patches/5min · not stalled
-
-- **Progress**: 1565/1800 (87%), 235 pending: arm0=8 arm1=8 arm3=4 arm4=56 arm5=23 arm6=91 arm7=47
-- **5min sliding window**: 7 patches in last 5min (arm3=4 arm4=1 arm6=2; arm0/1/5/7 in long cases with active cline subprocesses)
-- **7 arms active**: arm0,1,3,4,5,6,7 — all have live cline/bun child processes (etimes 150-571s)
-- **Gateway**: dual-key proxy PID 3566007 on :9100 alive (HTTP 200). Port 9090 (old direct gateway) is down but **not in use** — previous "BLOCKED" was false alarm.
-- **429 status**: some intermittent 429s on both keys in proxy log, but failover working, patches still produced
-- **ETA**: 235 pending / 84 patches/hour (7/5min) ≈ 2.8h → ~06:30 (within night window ending 09:30)
-- **arms 2,8 done**: 201/200 each (complete)
-
-- **Root cause of previous stall**: `serial_arm_runner.sh` has `pgrep -f "run_verified_full.py predict"` which matches the opencode process itself (task text contains that string) → script hangs reading /proc/<opencode_pid>/environ. Bypassed by launching python directly with correct env vars.
-- **7 arms launched** at 03:44 through dual-key proxy (port 9100): arm0(8 pending) arm1(8) arm3(9) arm4(57) arm5(24) arm6(92) arm7(48)
-- **Progress**: 1558/1800 (was 1556) — arm3 +1, arm5 +1, patches produced (87s & 121s wall)
-- **Gateway**: dual-key proxy PID 3566007 on :9100 alive, API calls returning 200 with reasoning tokens
-- **Token budget**: night window (18:30-09:30), dual-key proxy handles both personal + project keys with failover
-- **ETA**: 242 cases / 7 arms / ~100s per case ≈ 57 min → ~04:45 completion
+> 📦 wake955~973 心跳 (03:53~06:23, run3 87%→91%, 429 storm→key2 exhausted→key2 revived, watcher died pipefail bug, scaled 2→4→5→4 arms) → ARCHIVE_OPERATOR_HARNESS.md「归档 2026-12-09 wake955~973」节
 
 ## ✅ wake953 03:33 · run3 resume attempt · dual-key proxy alive
 
