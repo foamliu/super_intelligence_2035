@@ -1,7 +1,52 @@
 # OPS INBOX — 运维下发命令（外部运维编辑，中继只读）
-<!-- RUN_ID: 354 -->## RUN_ID 354 — 纠正 353 的机器误判：非 .17 主机杀掉误起的 loop；.17 只补起不重启
+<!-- RUN_ID: 355 -->## RUN_ID 355 — 还原 vision 助手（已被 1c8ad25080 回写成旧版）+ 清 .29 的误起 loop
 
 ```bash
+set -u
+H=$(hostname 2>/dev/null || echo '?')
+echo "[0] host=$H date=$(date '+%F %T')"
+cd /nas_train/app.e0031982/code/super_intelligence_2035 2>/dev/null || { echo NO_GIT_ROOT; exit 0; }
+REL=doc/BaiZe-ISEDA2027/run
+
+echo "== [1] restore auto-commit scripts from origin/main (verify BEFORE writing) =="
+timeout 60 git fetch origin main >/dev/null 2>&1 || echo FETCH_FAILED
+for f in "$REL/baize_posttrain_loop.sh" "$REL/vision/vision_line_commit.sh"; do
+  if timeout 30 git show "origin/main:$f" > "$f.new" 2>/dev/null && grep -q 'apply -3' "$f.new"; then
+    cp -a "$f" "$f.bak.ops355" 2>/dev/null
+    mv "$f.new" "$f"
+    echo "RESTORED $f apply3=$(grep -c 'apply -3' "$f")"
+  else
+    echo "SKIP_RESTORE $f (origin blob lacks apply-3 / fetch failed)"; rm -f "$f.new"
+  fi
+done
+
+case "$H" in
+  *ap12*|*ap29*)
+    echo "== [2] host=$H : kill stray loops (started by 353) =="
+    ps -eo pid,etimes,args | grep -E '[b]aize_(posttrain|vision)_loop\.sh' | cut -c1-120 || echo "none-before"
+    pkill -f baize_vision_loop.sh 2>/dev/null; sleep 2; pkill -KILL -f baize_vision_loop.sh 2>/dev/null
+    pkill -f baize_posttrain_loop.sh 2>/dev/null; sleep 2; pkill -KILL -f baize_posttrain_loop.sh 2>/dev/null
+    sleep 2
+    echo "-- after kill --"
+    ps -eo pid,etimes,args | grep -E '[b]aize_(posttrain|vision)_loop\.sh' | cut -c1-120 || echo "clean-none"
+    ;;
+  *)
+    echo "== [2] host=$H : diagnostics only (never kill/start here) =="
+    ps -eo pid,etimes,args | grep -E '[b]aize_(posttrain|vision)_loop\.sh' | cut -c1-120 || echo "no loop proc"
+    pgrep -af 'opencode run --auto' | cut -c1-100 || echo "no opencode"
+    ;;
+esac
+
+echo "== [3] final content check =="
+for f in "$REL/baize_posttrain_loop.sh" "$REL/vision/vision_line_commit.sh"; do
+  echo "$f apply3=$(grep -c 'apply -3' "$f") sha256=$(sha256sum "$f" | cut -c1-16)"
+done
+echo "=== DONE | $(date '+%F %T') ==="
+```
+
+<!-- RUN_ID: 354 -->## RUN_ID 354 — 纠正 353 的机器误判：非 .17 主机杀掉误起的 loop；.17 只补起不重启
+
+```text
 set -u
 H=$(hostname 2>/dev/null || echo '?')
 echo "[0] host=$H date=$(date '+%F %T')"
