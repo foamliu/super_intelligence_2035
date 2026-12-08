@@ -3,15 +3,24 @@
 WAITING: 0
 
 ```
-PHASE:        429 污染修复 · 双 key 轮换 rerun · arm0-3 ✅ (52/121) · arm4 case1/20 running (astropy-8872) · arms5-8 pending · 69/121 remaining
+PHASE:        429 污染修复 · 双 key 轮换 rerun · arm0-3 ✅ (52/121) · arm4 8/20 running (case9 django) · arms5-8 pending · 61/121 remaining
 已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 ✅ · 9×200 run3 killed/paused · 121 429-suspect identified · rerun lists ✅ · arm0 17/17 ✅ · arm1 14/14 ✅ · arm2 10/10 ✅ · arm3 11/11 ✅ · scripts committed to baize-llm git (8a3fb7f + 300293a + 0129b85) + pushed ✅
-当前动作:     wake912 18:42 · rerun PID 2922531 alive (90min) · arm4 case1 (astropy-8872) running (bun PID 801350, 10.7% CPU, 2min) · dual-key proxy port 9100 HTTP 200 ✅ · gw_proxy_dual PID 3566007 alive (5.2h) · 4344 ok req / 0 err / last_ok=18:41:23 · key1=63.4M/500M(12.7%) · key2=36.0M/100M(36.0%) · load 25/224 · mem 827G avail ✅
-下一步:       arm4 19 more cases → arms5-8 serial (69 cases) → eval 9 arms → regen report (run2 v2) → resume 9×200 run3
+当前动作:     wake913 18:48 · rerun PID 2922531 alive (95min) · arm4 8/20 done (case9 django running, bun PID 1521736, 19.7% CPU) · dual-key proxy port 9100 HTTP 200 ✅ · gw_proxy_dual PID 3566007 alive (5.3h) · 4410 ok req / 9×429 (0.2%) / last_ok=18:47:38 · 5min sliding=51 ok ✅ NOT STUCK · key1=63.4M/500M(12.7%) · key2=38.8M/100M(38.8%) · load OK · mem OK ✅
+下一步:       arm4 12 more cases → arms5-8 serial (49 cases) → eval 9 arms → regen report (run2 v2) → resume 9×200 run3
 阻塞:         无
 ERROR_COUNT:  0
 ```
 
-## 🔴 429 污染修复 · wake912 18:42 · arm0-3 ✅ (52/121), arm4 case1 running, scripts committed ✅
+## 🔴 429 污染修复 · wake913 18:48 · arm0-3 ✅ (52/121), arm4 8/20 running, scripts committed ✅
+
+- **wake913 18:48**: Rerun PID 2922531 (ppid=1, 5687s ~95min) alive ✅. arm4 (zhulong-policy, 20 cases) 8/20 done — case 9 (django__django, email unicode) active (bun PID 1521736, 19.7% CPU, 288MB, 46s in). Previous BLOCKED "gateway down 9090" was stale false alarm (port 9090 irrelevant; rerun uses dual-key proxy port 9100).
+  - **Progress**: arm0=17/17 ✅ arm1=14/14 ✅ arm2=10/10 ✅ arm3=11/11 ✅ arm4=8/20 (case9 running) arms5-8=pending. **60/121 done, 61 remaining**.
+  - **429 check (5min sliding)**: 51 ok requests, 0 errors in last 5min. Last successful API call 18:47:38 (seconds ago). Proxy port 9100 HTTP 200 ✅. Not stuck.
+  - **Token budget**: key1(project)=63.4M/500M (12.7%) · key2(personal)=38.8M/100M (38.8%). Both well under 80% ✅.
+  - **429 total**: 9×429 over 5.3h (0.2% rate). Key rotation working correctly.
+  - **Off-hours note**: 18:48, past 18:30 cutoff. Serial 1-arm running per committed script. 61 cases × ~150s ≈ 2.5h → ETA ~21:15 tonight.
+  - **Scripts committed**: baize-llm git 8a3fb7f + 300293a + 0129b85, pushed ✅ (0 ahead/0 behind). User order 2026-12-08 satisfied.
+  - CPU self-check: max harness CPU 19.7% (bun) ≤8000% ✅. Load OK. Mem OK ✅.
 
 - **wake912 18:42**: Rerun PID 2922531 (ppid=1, 5375s ~90min) alive ✅. arm4 (zhulong-policy, 20 cases) running — case 1 (astropy-8872) active (bun PID 801350, 10.7% CPU, 307MB, ~2min in). Previous BLOCKED "gateway down 9090" was stale false alarm (port 9090 irrelevant; rerun uses dual-key proxy port 9100).
   - **Progress**: arm0=17/17 ✅ arm1=14/14 ✅ arm2=10/10 ✅ arm3=11/11 ✅ arm4=0/20 (case1 running) arms5-8=pending. **52/121 done, 69 remaining**.
