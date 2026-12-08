@@ -61,7 +61,9 @@ while true; do
   if [ -f "$DIR/sft_p4_aug_3run_summary.json" ] && \
      [ -f "$DIR/p4_selective_3run_summary.json" ] && \
      [ -f "$DIR/p5_code_3run_summary.json" ]; then
-    echo "[w3] $(date) All 3 evals done. Exiting." >> "$LOG"
+    echo "[w3] $(date) All 3 evals done. Running post-analysis." >> "$LOG"
+    $PY "$DIR/p4p5_post_analysis.py" >> "$LOG" 2>&1
+    echo "[w3] $(date) Post-analysis done. Exiting." >> "$LOG"
     exit 0
   fi
 

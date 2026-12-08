@@ -1,11 +1,12 @@
 WAITING: 0
 
-> 🚀 wake#3235 2026-12-08 13:27 · **P5 eval进行中(q80/120 r1)·watcher v3自动推进·管线全验证通过**：
-> **P5 eval**：PID 3462381·run 1/3·q80/120·server :30009(PID 3446076)·GPU6=5043MiB/37%。ETA~2.5h(3run×120q×~33s/q)。
-> **管线验证(wake#3235本轮)**：①P5 finally块含 `_stop_vqa_server`→GPU6释放→watcher v3自动重试P4-aug→P4-selective✅；②P4-aug用 `p0._start_vqa_server`(已修: copytree→/tmp+cusparselt+QWEN35_VQA_MODEL+1200s)✅；③P4-selective用 `p3._start_vqa_server`(同样已修)✅；④port 30008无stale server✅；⑤P5 summary→`p5_code_3run_summary.json`、P4-aug→`sft_p4_aug_3run_summary.json`、P4-selective→`p4_selective_3run_summary.json`，watcher检查路径全对✅。
-> **P4-aug首次失败原因**：12:21跑时P0 fix尚未应用→600s timeout。fix已commit(de0c04512e)→重试时将用1200s+copytree。
-> **所有活跃令**：① 方法论✅；② P0-P3✅全闭合；③ P4-aug SFT✅·eval待跑(fixed)；④ P4-selective待跑；⑤ P5 eval运行中(q80/120 r1)。
-> **下一步**：watcher v3自动跑完3 eval→分析P4-aug/P4-selective/P5 vs P0(McNemar)→报告。**WAITING: 0**。
+> 🚀 wake#3270 2026-12-08 13:50 · **P5 eval q110/120 r1·watcher v3已重启(含post-analysis)·管线全验证通过**：
+> **P5 eval**：PID 3462381(ppid=1,orphaned but running)·run 1/3·q110/120·server :30009(PID 3446076)·GPU6=5043MiB。ETA~2.3h(10q+2×120q×~35s/q)。
+> **watcher v3**：旧watcher(3454337)+p5_auto_launch(3459670)已kill→P5继续orphaned运行。新watcher PID 3564452已起，polling GPU6(busy)→P5完后自动跑P4-aug(1200s fix)→P4-selective→post-analysis→exit。
+> **post-analysis脚本**：`p4p5_post_analysis.py`已写好，watcher在3 eval全完后自动调用→McNemar P4-aug/P4-selective/P5 vs P0→`p4p5_vs_p0_analysis.json`。
+> **P4-aug adapter验证**：`sft_p4_aug_adapter`已copy到`/tmp/adapter_sft_p4_aug_adapter`(完整)→eval将用local copy✅。`stage3_p4_aug.py` L40 `p0.ADAPTER_DIR=sft_p4_aug_adapter`✅。
+> **所有活跃令**：① 方法论✅；② P0-P3✅全闭合；③ P4-aug SFT✅·eval待watcher自动跑；④ P4-selective待跑；⑤ P5 eval运行中(q110/120 r1)。
+> **下一步**：watcher v3自动跑完3 eval→post-analysis→报告。**WAITING: 0**。
 
 > 📦 wake#2205（2026-12-07 10:00·P4-aug 启动后慢·NFS 间歇）已降级至 `daily-memories-vision/2026-12-07.md`。
 > 📦 wake#2201（2026-12-07 09:17·NFS jam heartbeat）已降级至 `daily-memories-vision/2026-12-07.md`。
@@ -30,10 +31,10 @@ WAITING: 0
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | P5 eval运行中(q80/120 r1) · watcher v3 PID 3454337 · wake#3235 |
+| PHASE | P5 eval运行中(q110/120 r1) · watcher v3 PID 3564452 · wake#3270 |
 | WAITING | 0 |
 | 已完成 | 三阶段(1+2+3-P0/P1/P2/P3)✅ · 方法论报告✅ · P0 SFT 71.94% p=9.67e-23✅ · P1 −8.61pp p=0.902 负✅ · P2 r=64 −8.56pp p=2.4e-05 负✅ · P3 tool −6.11pp p=0.034 负✅ · P4-aug SFT ✅(10006步·loss=0.0019) · P5 +18.75pp p=0.0118✅ · WaveView p=0.008✅ |
-| 当前动作 | P5 eval运行中(PID 3462381·:30009·q80/120 r1) · watcher v3 PID 3454337 · P4-aug/P4-selective server fix已就位待自动跑 |
-| 下一步 | P5完→watcher v3跑P4-aug(fixed)→P4-selective→分析+报告 |
+| 当前动作 | P5 eval运行中(PID 3462381·:30009·q110/120 r1) · watcher v3 PID 3564452 polling GPU6 · post-analysis脚本就绪 |
+| 下一步 | P5完→watcher v3跑P4-aug(1200s fix)→P4-selective→post-analysis(McNemar vs P0)→报告 |
 | 阻塞 | 无(管线自动推进) |
-| 更新 | **2026-12-08 (wake#3235)**：P5 eval进行中(q80/120 r1)·管线全验证通过(P4-aug/P4-selective server fix+summary路径+port清理)·watcher v3管线自动推进。 |
+| 更新 | **2026-12-08 (wake#3270)**：watcher v3重启(含post-analysis)·P5 q110/120 r1·P4-aug adapter /tmp copy验证✅。 |
