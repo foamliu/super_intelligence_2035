@@ -2,9 +2,9 @@
 
 WAITING: 1
 
-> ## ✅ D1+D2 数据准备全部完成 · 健康复验通过（R2401, Dec8 12:35）
+> ## ✅ D1+D2 数据准备全部完成 · 健康复验通过（R2402, Dec8 12:38）
 >
-> **本轮复验**（R2401, Dec8 12:35）：S2 训练在跑（.12 8×GPU 100% util ~75GB/卡 + .29 8×GPU 97-100% util ~75GB/卡，双机 16 卡）。D1 8/8 .done 确认。D2 6/6 .done 确认（prolong .bin=123.3GB/.idx/.done Dec7 17:45；wholebooks .bin=73.8GB/.idx/.done Dec7 09:37，文件完整性 ls 验证通过）。无分词/regen/merge 进程。/nas_user 81%(23T free) /nas_train 89%(25T free)。两条 2026-12-07 用户令均已交付完毕。
+> **本轮复验**（R2402, Dec8 12:38）：S2 训练在跑（pretrain_launcher PID 2183974-978, Dec07 起, 4×GPU workers）。D2 6/6 .done 确认（prolong .bin=115G/.idx/.done Dec7 17:45；wholebooks .bin=69G/.idx/.done Dec7 09:37；longalign/nextlong/mixcontext/synth_retrieval 全部 .done 在盘）。无分词/regen/merge 进程。/nas_user 81%(23T free) /nas_train 89%(25T free)。两条 2026-12-07 用户令均已交付完毕。
 > **下一步**：无（D1+D2 数据准备全部完成）。等 S2 训练完成(ETA~2027-01-02)后启动 Decay。CLAMP shim v2(0% 重叠) 待用户批准部署。
 
 > ## ✅ D2 全部完成（2026-12-07）· 6/6 D2 源 DONE · prolong 8/8 chunks merged 30.83B tok · gen_blend --verify PASS · D1 8/8 DONE + gen_blend PASS
@@ -47,7 +47,7 @@ WAITING: 1
 ```
 PHASE:        ✅ D1+D2 数据准备全部完成 · 6/6 D2 源 DONE · 8/8 D1 源 DONE · D1+D2 gen_blend --verify PASS · DECAY_D1D2_PLAN.md 已回填 · 等 S2 完成(ETA~2027-01-02)后启动 Decay
 已完成:       D2 6/6 源分词 · prolong 8/8 chunks merged(30.83B tok) · c5/c6 .idx 从 .bin 重建 · D2 blend TSV(11源/prop=1.000) · D2 gen_blend --verify PASS(33 shard) · D1 8/8 DONE · D1 gen_blend --verify PASS(22源/212 shard) · DECAY_D1D2_PLAN.md D2 token 数已回填(63.57B) · OpenCodeReasoning .done 修复(0B→正确token数)
-当前动作:     R2401 Dec8 12:35：唤醒复验 — S2 训练在跑(.12 8GPU 100% + .29 8GPU 97-100%，双机16卡 ~75GB/卡)。D1 8/8 .done + D2 6/6 .done 全部确认在盘(d2_sources/{longalign,nextlong,mixcontext,synth_retrieval,wholebooks,prolong}，prolong .bin=123.3GB .idx .done，wholebooks .bin=73.8GB .idx .done)。无分词/regen/merge 进程。/nas_user 81%(23T free) /nas_train 89%(25T free)。
+当前动作:     R2402 Dec8 12:38：唤醒复验 — S2 训练在跑(pretrain_launcher PID 2183974-978, Dec07起)。D2 6/6 源 .done 全部确认在盘(d2_sources/{longalign,nextlong,mixcontext,synth_retrieval,wholebooks,prolong}，prolong .bin=115G .idx .done Dec7 17:45，wholebooks .bin=69G .idx .done Dec7 09:37)。无分词/regen/merge 进程。/nas_user 81%(23T free) /nas_train 89%(25T free)。
 下一步:       无（D1+D2 数据准备全部完成）。等 S2 训练完成(ETA~2027-01-02)后启动 Decay 训练。CLAMP shim v2(0% 重叠) 待用户批准部署；S1/S2 重叠已定稿 4.1850%。
 阻塞:         真外部阻塞：等 S2 训练完成(ETA~2027-01-02)
 ERROR_COUNT:  0
