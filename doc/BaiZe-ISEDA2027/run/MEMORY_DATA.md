@@ -55,8 +55,8 @@ WAITING: 1
 ```
 PHASE:        S3 数据调研完成 · 等用户批准分词清单
 已完成:       S3 调研报告(HTML+JSON+TSV) · 盘点10个未用源 · hf 26候选 · 4:4:2组合分析(三类均可凑满) · UFW-L3去重验证0.0% · D1+D2 全部完成
-当前动作:     R3991 Dec9 06:40：健康复验。S2训练健康(iter=425130/700k, 8 GPU 87-100% util ~75GB/卡, torchrun PID 2003902). S3三件套全在盘实测(report 27K/0script/0外链/16table + inventory 9.8K + candidates TSV 3.9K). /nas_user 23T free(81%) /nas_train 24T free(89%). 无分词/regen/merge进程. ops inbox无data新令(RUN_ID 357=probe .17 loops，非data). 无新用户回复S3批准. 状态无变化，维持WAITING:1。
-下一步:       等用户批准分词清单后开工分词。UFW-L3 去重已通过(0.0% overlap)，可直接用。优先 FineWeb-Edu(web) + IFM Code/Math 子集。分词 nice -n 19 ionice -c3，监控 S2 step time（当前 iter=425130，ETA≈2027-01-02）。
+当前动作:     R4012 Dec9 03:11：健康复验。S2训练健康(latest ckpt=iter_0424000/700k, 8 GPU 97-100% util ~75GB/卡, pretrain_launcher PID 3355903-909 etimes=165644s). S3三件套全在盘实测(report 27K/0script/0外链/16table + inventory 9.8K + candidates TSV 3.9K). /nas_user 23T free(81%) /nas_train 24T free(89%). 无分词/regen/merge进程. ops inbox无data新令(RUN_ID 357=probe .17 loops，非data). 无新用户回复S3批准. 状态无变化，维持WAITING:1。
+下一步:       等用户批准分词清单后开工分词。UFW-L3 去重已通过(0.0% overlap)，可直接用。优先 FineWeb-Edu(web) + IFM Code/Math 子集。分词 nice -n 19 ionice -c3，监控 S2 step time（当前 iter≈424k，ETA≈2027-01-02）。
 阻塞:         真外部阻塞：等用户批准 S3 下载/分词清单
 ERROR_COUNT:  0
 ```
