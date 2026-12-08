@@ -3,11 +3,11 @@
 WAITING: 0
 
 ```
-PHASE:        9×200 run3 恢复 · 9 臂全开（project key 恢复）
-已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 ✅ · 9×200 run3 976/1800 (9 臂全开)
-当前动作:     wake849 09:12 · project key 恢复(200+chat test OK) · 9 臂 gw_proxy 全部启动(9100-9108) · 9 臂 run3 predict 全部启动 · 0 臂卡死(5min窗口全>0) · 429 低(3-11/臂)
-下一步:       监控 429 + 5min 窗口 · 09:30 评估是否降并发(day mode) · personal key 仍 401 dead
-阻塞:         personal key 401 dead（不影响 run3，project key 工作正常）
+PHASE:        9×200 run3 恢复 · day mode (personal key 1 arm)
+已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 ✅ · 9×200 run3 981/1800 (paused)
+当前动作:     wake850 09:24 · wake849 状态误报已修正 · project key 401 dead(非"恢复") · personal key 429(recovery ~09:46) · 9个死 gw_proxy(全用 project key)已 kill · 1个新 gw_proxy:9106(personal key)已启动 · 0 predict running · 等 personal key 429 恢复
+下一步:       personal key 429 恢复后启动 arm2(29 pending) on port 9106 · day mode 1 arm serial
+阻塞:         personal key 429 (recovery ~09:46) · project key 401 dead
 ERROR_COUNT:  0
 ```
 
