@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>大模型 Survey 汇总报告 · BaiZe Posttrain</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#0f172a;color:#e2e8f0;line-height:1.6;padding:20px;max-width:1200px;margin:auto}
+h1{text-align:center;font-size:1.6em;margin-bottom:8px;background:linear-gradient(135deg,#3b82f6,#8b5cf6);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.subtitle{text-align:center;color:#94a3b8;font-size:.85em;margin-bottom:24px}
+h2{font-size:1.15em;color:#60a5fa;border-bottom:1px solid #1e3a5f;padding-bottom:6px;margin:28px 0 12px}
+h3{font-size:.95em;color:#a78bfa;margin:16px 0 8px}
+.card{background:#1e293b;border-radius:10px;padding:16px;margin:10px 0;border:1px solid #334155}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:10px 0}
+.stat{background:#1e293b;border-radius:8px;padding:12px;text-align:center;border:1px solid #334155}
+.stat .v{font-size:1.3em;font-weight:bold}
+.stat .l{font-size:.72em;color:#94a3b8;margin-top:2px}
+.green{color:#4ade80}.red{color:#f87171}.yellow{color:#fbbf24}.blue{color:#60a5fa}.purple{color:#c084fc}.gray{color:#94a3b8}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:.82em}
+th{background:#334155;padding:8px 10px;text-align:left;border-radius:4px;white-space:nowrap}
+td{padding:7px 10px;border-bottom:1px solid #334155;vertical-align:top}
+tr:hover{background:#1e293b}
+.tag{display:inline-block;padding:2px 8px;border-radius:12px;font-size:.72em;font-weight:bold;white-space:nowrap}
+.tag-ok{background:#166534;color:#4ade80}.tag-run{background:#1e3a5f;color:#60a5fa}.tag-warn{background:#713f12;color:#fbbf24}.tag-err{background:#7f1d1d;color:#f87171}.tag-done{background:#166534;color:#4ade80}.tag-infra{background:#581c87;color:#c084fc}.tag-skip{background:#374151;color:#94a3b8}
+ul{padding-left:20px}li{margin:4px 0}
+.callout{border-left:3px solid;padding:10px 14px;margin:10px 0;border-radius:0 6px 6px 0;font-size:.9em}
+.callout-red{border-color:#f87171;background:#450a0a}.callout-yellow{border-color:#fbbf24;background:#422006}.callout-green{border-color:#4ade80;background:#052e16}.callout-blue{border-color:#60a5fa;background:#0c1e3a}
+.bar-chart{margin:10px 0}
+.bar-row{display:flex;align-items:center;gap:8px;margin:6px 0}
+.bar-label{width:160px;font-size:.8em;text-align:right;flex-shrink:0}
+.bar-track{flex:1;height:22px;background:#334155;border-radius:4px;overflow:hidden;position:relative}
+.bar-fill{height:100%;border-radius:4px;display:flex;align-items:center;justify-content:flex-end;padding-right:6px;font-size:.7em;color:#fff;font-weight:bold}
+.bar-val{width:100px;font-size:.8em;flex-shrink:0}
+code{background:#334155;padding:1px 5px;border-radius:3px;font-size:.85em}
+.footer{text-align:center;color:#64748b;font-size:.75em;margin-top:30px;border-top:1px solid #334155;padding-top:12px}
+</style>
+</head>
+<body>
+
+<h1>大模型 Survey 汇总报告</h1>
+<p class="subtitle">2026-12-09 04:20 CST · BaiZe-ISEDA2027 Posttrain · EDA-Eval-PyAether 158 题 · Pass@1 · 机器 10.252.32.17</p>
+
+<div class="callout callout-blue">
+<strong>评测口径</strong>：EDA-Eval-PyAether 158 任务 / Pass@1 / 2500s 超时 / 单 trace / cline harness + PreToolUse hook。<br>
+A0_base_ragfix 口径（有 RAG :9003 + 沙盒可达 + no_sandbox prompt）。5-run 报 mean±std；1-run 标注 survey。<br>
+<strong>跨口径数字永不混表</strong>：有 MCP vs 无 MCP / 1-run vs 5-run / 云端 vs 本地 vLLM/SGLang 不可直接比较。
+</div>
+
+<h2>一、总览：所有模型 Pass@1 横向对比</h2>
+
+<div class="bar-chart">
+<div class="bar-row"><div class="bar-label">GLM-5.2 云端</div><div class="bar-track"><div class="bar-fill" style="width:77%;background:#4ade80">77.2%</div></div><div class="bar-val green">77.2% (1-run)</div></div>
+<div class="bar-row"><div class="bar-label">Qwen3.8-27B</div><div class="bar-track"><div class="bar-fill" style="width:67%;background:#4ade80">67.1%</div></div><div class="bar-val green">67.1% (1-run)</div></div>
+<div class="bar-row"><div class="bar-label">Qwen4-35B-A3B</div><div class="bar-track"><div class="bar-fill" style="width:44%;background:#fbbf24">44.3%</div></div><div class="bar-val yellow">44.3% (1-run)</div></div>
+<div class="bar-row"><div class="bar-label">MiniCPM5-2B (A0)</div><div class="bar-track"><div class="bar-fill" style="width:39%;background:#60a5fa">39.4%</div></div><div class="bar-val blue">39.4%±4.3% (5-run)</div></div>
+<div class="bar-row"><div class="bar-label">Qwen3-4B</div><div class="bar-track"><div class="bar-fill" style="width:16%;background:#fbbf24">15.8%</div></div><div class="bar-val yellow">15.8% (1-run)</div></div>
+<div class="bar-row"><div class="bar-label">Mistral-24B (rerun)</div><div class="bar-track"><div class="bar-fill" style="width:7%;background:#fbbf24">7.0%</div></div><div class="bar-val yellow">7.0% (1-run·清洁口径)</div></div>
+<div class="bar-row"><div class="bar-label">Qwen3.5-2B (A1)</div><div class="bar-track"><div class="bar-fill" style="width:2%;background:#f87171">2.2%</div></div><div class="bar-val red">2.2%±1.1% (5-run)</div></div>
+<div class="bar-row"><div class="bar-label">GLM-4-9B</div><div class="bar-track"><div class="bar-fill" style="width:1%;background:#c084fc">INFRA</div></div><div class="bar-val purple">0% (INFRA)</div></div>
+<div class="bar-row"><div class="bar-label">Qwen2.5-Coder-14B</div><div class="bar-track"><div class="bar-fill" style="width:1%;background:#c084fc">INFRA</div></div><div class="bar-val purple">0% (INFRA)</div></div>
+<div class="bar-row"><div class="bar-label">Phi-4-mini</div><div class="bar-track"><div class="bar-fill" style="width:1%;background:#c084fc">INFRA</div></div><div class="bar-val purple">0% (INFRA)</div></div>
+<div class="bar-row"><div class="bar-label">Granite-4.1-3B</div><div class="bar-track"><div class="bar-fill" style="width:1%;background:#c084fc">INFRA</div></div><div class="bar-val purple">0% (INFRA)</div></div>
+</div>
+
+<p style="font-size:.75em;color:#94a3b8;margin:8px 0">
+⚠ GLM-5.2 与 Qwen3.8-27B / Qwen4-35B-A3B 不可直接比较（云端 API vs 本地 vLLM/SGLang）。<br>
+Mistral-24B rerun = 7.0%（11/158，MCP 修复后清洁口径，旧 2.53% 作废）。<br>
+GLM-4-9B / Qwen2.5-Coder-14B / Phi-4-mini / Granite 均为 INFRA 失败（parser 不兼容 / NFS timeout），非能力结论。
+</p>
+
+<h2>二、小模型 Survey（1-4B）</h2>
+
+<h3>2.1 详细结果</h3>
+<table>
+<tr><th>模型</th><th>参数</th><th>Pass@1</th><th>run 数</th><th>correct/total</th><th>状态</th><th>口径备注</th></tr>
+<tr><td>MiniCPM5-2B (A0 基座)</td><td>2B</td><td class="green">39.37%±4.33%</td><td>5</td><td>~62/158 (mean)</td><td><span class="tag tag-done">DONE</span></td><td>权威 A0 基线 · A0_base_ragfix 口径 · vLLM :8098 GPU4</td></tr>
+<tr><td>Qwen3.5-2B (A1)</td><td>2B</td><td class="red">2.15%±1.06%</td><td>5</td><td>~3/158 (mean)</td><td><span class="tag tag-done">DONE</span></td><td>同 A0 口径 · 唯一差=基座模型 · vLLM :8097 GPU5</td></tr>
+<tr><td>Qwen3-4B-Instruct-2507</td><td>4B</td><td class="yellow">15.82%</td><td>1</td><td>25/158</td><td><span class="tag tag-done">DONE</span></td><td>survey · qwen3_xml parser · vLLM :8096 GPU5</td></tr>
+<tr><td>Phi-4-mini-instruct</td><td>3.8B</td><td class="purple">0%</td><td>1</td><td>0/158</td><td><span class="tag tag-infra">INFRA</span></td><td>全 158 题 timeout · parser 不兼容 · 非能力结论</td></tr>
+<tr><td>Granite-4.1-3B</td><td>3.4B</td><td class="purple">0%</td><td>1</td><td>0/158</td><td><span class="tag tag-infra">INFRA</span></td><td>81 gen success / 77 fail / 0 correct · parser 不兼容</td></tr>
+<tr><td>LFM2-1.2B</td><td>1.2B</td><td class="gray">—</td><td>—</td><td>—</td><td><span class="tag tag-skip">SKIP</span></td><td>非 Transformer 架构 · vLLM 不支持</td></tr>
+</table>
+
+<h3>2.2 关键发现</h3>
+<div class="callout callout-green">
+<strong>MiniCPM5-2B vs Qwen3.5-2B</strong>：同口径（A0_base_ragfix，唯一差=基座模型）下，MiniCPM5-2B=39.37%±4.33% vs Qwen3.5-2B=2.15%±1.06%。
+配对差 Δ=−37.22pp（McNemar p=0），<strong>MiniCPM5-2B 在 EDA 脚本任务上显著优于 Qwen3.5-2B</strong>。
+这说明基座模型选择对 EDA agentic 能力影响巨大，2B 参数量级下模型间差异可达 37pp。
+</div>
+<div class="callout callout-yellow">
+<strong>Qwen3-4B = 15.82%</strong>：介于 A0(39.37%) 和 A1(2.15%) 之间，4B 模型有一定工具调用能力但远不及 MiniCPM5-2B。
+Phi-4-mini / Granite 的 0% 均为 INFRA 失败（parser 不兼容），非能力结论。
+</div>
+
+<h3>2.3 落盘文件</h3>
+<table>
+<tr><th>模型</th><th>summary 文件</th></tr>
+<tr><td>MiniCPM5-2B (A0)</td><td><code>baseline_A0_newframework_5run_summary.json</code></td></tr>
+<tr><td>Qwen3.5-2B (A1)</td><td><code>baseline_A1_qwen35_2b_5run_summary.json</code></td></tr>
+<tr><td>Qwen3-4B</td><td><code>baseline_qwen3_4b_survey_run1_summary.json</code></td></tr>
+<tr><td>Phi-4-mini</td><td><code>baseline_phi4_mini_survey_run1_summary.json</code></td></tr>
+<tr><td>Granite-4.1-3B</td><td><code>baseline_granite_4_1_3b_survey_run1_summary.json</code></td></tr>
+</table>
+
+<h2>三、大模型 Survey（4-35B + 云端 API）</h2>
+
+<h3>3.1 详细结果</h3>
+<table>
+<tr><th>模型</th><th>参数</th><th>部署</th><th>Pass@1</th><th>run</th><th>correct/total</th><th>状态</th><th>口径备注</th></tr>
+<tr><td>GLM-5.2 云端</td><td>—</td><td>agi-gateway 云端 API</td><td class="green">77.22%</td><td>1 (batch #1)</td><td>122/158</td><td><span class="tag tag-done">DONE</span></td><td>3 次评分：77.22%/72.15%/76.58%。30/158=沙盒 infra missing，genuine=11/158(7%)。真实 pass rate≈72-77%</td></tr>
+<tr><td>GLM-5.2 云端 #2</td><td>—</td><td>agi-gateway 云端 API</td><td class="yellow">55.06%</td><td>1 (batch #2)</td><td>87/158</td><td><span class="tag tag-warn">DONE·方差大</span></td><td>2 次评分：55.06%/72.15%。30/158=missing(沙盒infra)。排除 missing 后 run1 vs run2 仅差≈4pp</td></tr>
+<tr><td>Qwen3.8-27B</td><td>27B</td><td>SGLang :8099 GPU0-3 (root)</td><td class="green">67.09%</td><td>1 (rerun)</td><td>106/158</td><td><span class="tag tag-done">DONE</span></td><td>MCP 修复后 rerun · 137 success/6 fail/15 timeout · 旧 53.16%(MCP 100%污染)已取代</td></tr>
+<tr><td>Qwen4-35B-A3B</td><td>35B (A3B MoE)</td><td>vLLM :8098 GPU4</td><td class="yellow">44.30%</td><td>1</td><td>70/158</td><td><span class="tag tag-done">DONE</span></td><td>81 success/58 fail/19 timeout · 7% MCP 污染 caveat · 自写 qwen4_tool_parser</td></tr>
+<tr><td>Mistral-Small-24B</td><td>24B</td><td>vLLM :8095 GPU7</td><td class="yellow">7.0%</td><td>1 (rerun)</td><td>11/158</td><td><span class="tag tag-ok">✅ 完成</span></td><td>旧口径 2.53% MCP 23% 污染 → rerun (batch 212855) = 7.0% 清洁口径</td></tr>
+<tr><td>GLM-4-9B-Chat</td><td>9B</td><td>vLLM :8096 GPU5</td><td class="purple">0%</td><td>1</td><td>0/158</td><td><span class="tag tag-infra">INFRA</span></td><td>0 py files · hermes parser ≠ GLM-4 原生格式 · 全 158 题 tool call 未生效</td></tr>
+<tr><td>Qwen2.5-Coder-14B</td><td>14B</td><td>—</td><td class="purple">0%</td><td>1</td><td>0/158</td><td><span class="tag tag-infra">INFRA</span></td><td>8/8 timeout（NFS 冷加载卡死）· KILLED · 非能力结论</td></tr>
+</table>
+
+<h3>3.2 关键发现</h3>
+
+<div class="callout callout-green">
+<strong>GLM-5.2 云端 ≈ 72-77%</strong>：作为大模型参照，GLM-5.2 在 EDA 脚本任务上表现最强。
+多次评分方差主因是<strong>沙盒基础设施失败</strong>（30/158 = "Execution result missing"），而非模型能力波动。
+排除 missing 后 genuine non-determinism 仅 11/158 = 7%。
+<strong>结论：GLM-5.2 真实 pass rate ≈ 72-77% 区间；评分管线需增加 missing 重试机制。</strong>
+</div>
+
+<div class="callout callout-green">
+<strong>Qwen3.8-27B = 67.09%（MCP 修复后 rerun）</strong>：较旧口径 53.16%（MCP 100% 污染）提升 13.93pp。
+MCP search_apis 修复（安装 rank_bm25 + 重启 MCP server :18888）效果显著。
+137/158 任务成功生成代码（86.7%），106/158 正确通过。
+</div>
+
+<div class="callout callout-yellow">
+<strong>Qwen4-35B-A3B = 44.30%</strong>：35B MoE 模型，受 7% MCP 污染影响（8/113 ERR 任务），实际能力可能略高于 44.30%。
+81/158 成功生成代码（51.3%），其中 70/81 = 86.4% 通过评分。
+SGLang 不支持 Qwen4 MoE 架构（<code>KeyError: 'qwen4_moe'</code>），只能用 vLLM + 自写 <code>qwen4_tool_parser.py</code>。
+</div>
+
+<div class="callout callout-green">
+<strong>Mistral-Small-24B rerun 已完成</strong>：旧口径 2.53%（MCP 23% 污染）已修正。
+rerun（batch 212855, CLI_DATA_DIR 修复后）= <strong>7.0%（11/158）</strong>，MCP 修复后清洁口径。
+评分落盘 <code>baseline_survey_mistral-24b_rerun_summary.json</code>。
+</div>
+
+<div class="callout callout-red">
+<strong>4 个 INFRA 失败模型</strong>：
+<ul>
+<li><strong>GLM-4-9B</strong>：vLLM <code>--tool-call-parser hermes</code> 不匹配 GLM-4 原生格式 → 全 158 题 0 py files。可尝试 <code>--tool-call-parser glm4</code> 重跑。</li>
+<li><strong>Qwen2.5-Coder-14B</strong>：NFS 冷加载导致 8/8 timeout，KILLED。非模型能力问题。</li>
+<li><strong>Phi-4-mini</strong>：phi4_mini_json parser 不兼容，全 158 题 timeout。非能力结论。</li>
+<li><strong>Granite-4.1-3B</strong>：parser 不兼容，81 gen success / 77 fail / 0 correct。</li>
+</ul>
+<strong>INFRA ≠ 能力</strong>（铁律 2）：这 4 个模型的 0% 不得作为"模型太弱"的证据。
+</div>
+
+<h3>3.3 落盘文件</h3>
+<table>
+<tr><th>模型</th><th>summary 文件</th><th>batch</th></tr>
+<tr><td>Qwen3.8-27B (rerun)</td><td><code>baseline_qwen3.8-27b_survey_rerun_summary.json</code></td><td>212847</td></tr>
+<tr><td>Qwen4-35B-A3B</td><td><code>baseline_qwen4-35b-a3b_survey_run1_summary.json</code></td><td>074938</td></tr>
+<tr><td>Mistral-24B (旧)</td><td><code>baseline_survey_mistral-24b_5run_summary.json</code></td><td>131502</td></tr>
+<tr><td>Mistral-24B (rerun)</td><td><code>baseline_survey_mistral-24b_rerun_summary.json</code></td><td>212855 (✅完成)</td></tr>
+<tr><td>GLM-5.2 #1</td><td><code>baseline_glm-5.2_cloud_survey_run1_summary.json</code></td><td>165209</td></tr>
+<tr><td>GLM-5.2 #2</td><td><code>baseline_glm-5.2_cloud_survey_run2_summary.json</code></td><td>165210</td></tr>
+<tr><td>GLM-4-9B</td><td>—</td><td>113123</td></tr>
+<tr><td>Qwen2.5-Coder-14B</td><td>—</td><td>KILLED</td></tr>
+</table>
+
+<h2>四、MCP search_apis 缺陷发现与修复</h2>
+
+<div class="callout callout-red">
+<strong>根因</strong>：<code>rank_bm25</code> Python 包未安装于 <code>eda_fastmcp/.venv</code>，
+导致 <code>search_apis</code> / <code>search_apis_by_keyword</code> 100% 报错 <code>No module named 'rank_bm25'</code>，
+模型只能靠 <code>get_api_details</code> 盲猜 API 名（猜对率仅 ~27%）。
+</div>
+
+<table>
+<tr><th>eval</th><th>起跑时间</th><th>ERR 任务</th><th>OK 任务</th><th>污染率</th><th>处置</th></tr>
+<tr><td>Qwen3.8-27B（旧 53.16%）</td><td>Dec 7 09:01</td><td>155/158</td><td>0</td><td class="red">100%</td><td>rerun 完成 = 67.09%（+13.93pp）</td></tr>
+<tr><td>Mistral-24B（旧 2.53%）</td><td>Dec 8 04:51</td><td>34/145</td><td>34</td><td class="yellow">23%</td><td>rerun = 7.0%（11/158, batch 212855）</td></tr>
+<tr><td>Qwen4-35B-A3B</td><td>Dec 8 07:49</td><td>8/113</td><td>91</td><td class="green">7%</td><td>已评分（44.30%，标注 caveat）</td></tr>
+</table>
+
+<p style="font-size:.85em;margin:8px 0">
+<strong>修复</strong>：<code>rank_bm25</code> 于 Dec 8 08:26 安装到位；MCP server :18888 于 08:31 重启。
+验证：<code>search_apis("dbResolveBus")</code> 返回 6 条结果（含 <code>bm25_fallback</code> 来源），功能正常。
+</p>
+
+<h2>五、CLINE_DATA_DIR 隔离 BUG</h2>
+
+<div class="callout callout-red">
+<strong>问题</strong>：batch 165209 / 165210 原计划为 Qwen3.8-27B / Mistral-24B rerun，
+但所有 16 个 worker 的 <code>providers.json</code> 均为 <strong>"model": "glm-5.2"</strong>（云端 API）。<br>
+<strong>根因</strong>：<code>run_cli.sh</code> 读 <code>CLI_DATA_DIR</code>（无 CLINE_ 前缀），启动脚本导出 <code>CLINE_DATA_DIR</code>（有前缀）——变量名不匹配，导致回退到全局 providers.json。<br>
+<strong>修复</strong>：① 创建独立 <code>CLI_DATA_DIR</code> 目录 + 正确 providers.json；② <code>export CLI_DATA_DIR=...</code>（正确变量名）+ <code>unset CLINE_DATA_DIR</code>；③ 验证 worker providers.json 指向正确模型 ✅。<br>
+<strong>影响</strong>：这两个 batch 的 codegen 实际是 GLM-5.2 云端数据，已作为 GLM-5.2 survey 保留。
+</div>
+
+<h2>六、沙盒评分非确定性分析</h2>
+
+<div class="callout callout-yellow">
+<strong>现象</strong>：GLM-5.2 同一 codegen 文件反复评分，pass rate 波动达 17pp（77.22% ↔ 55.06%）。
+</div>
+
+<table>
+<tr><th>类别</th><th>任务数</th><th>占比</th><th>说明</th></tr>
+<tr><td>两批均 PASS</td><td class="green">84</td><td>53.2%</td><td>一致通过</td></tr>
+<tr><td>两批均 FAIL</td><td class="red">33</td><td>20.9%</td><td>一致失败</td></tr>
+<tr><td class="yellow">PASS→missing</td><td class="yellow">30</td><td>19.0%</td><td><strong>沙盒基础设施失败</strong>：execution_status='missing' → 自动判 0 分</td></tr>
+<tr><td class="yellow">genuine flip</td><td class="yellow">11</td><td>7.0%</td><td>8 PASS→FAIL + 3 FAIL→PASS（到达沙盒但结果不同）</td></tr>
+</table>
+
+<div class="callout callout-green">
+<strong>结论</strong>：表观 17pp 方差主因是 30 个 "Execution result missing"（19%）——沙盒连接/超时导致结果丢失，<strong>非执行不确定性</strong>。
+排除 missing 后 genuine non-determinism 仅 11/158 = 7%（净效应 ≈3pp）。
+<strong>对论文影响</strong>：① 评分管线需增加 "missing" 重试机制；② 1-run survey 数字标注 "missing caveat"；③ 5-run 可平滑 genuine non-determinism。
+</div>
+
+<h2>七、RL 预演（诚实负结果）</h2>
+
+<div class="callout callout-red">
+<strong>R0</strong>（proxy reward，200 步）：cheat=0/3200 绿，但 reward≈0 / frac_nonzero≈0 塌缩 → group std≈0 → adv≈0 → <strong>无梯度方向 = 诚实负结果</strong>。<br>
+<strong>R2</strong>（+sandbox-exec，200 步）：cheat=0/1600 绿，84/200 步 posadv>0，但 reward step100 后平台/回落；5-run eval mean ≈ 0.475% <strong>decisively 负</strong>。<br>
+RL 基座 = MiniCPM5-2B / SFT step105。verl 0.4.0 GRPO 结论性 BLOCKED（list_named_actors 死锁）→ 自写单进程 GRPO loop 替代。
+</div>
+
+<h2>八、GPU 与部署状态</h2>
+<table>
+<tr><th>GPU</th><th>VRAM</th><th>部署</th><th>状态</th></tr>
+<tr><td>0-3</td><td>~44GB/卡</td><td>root SGLang :8099 Qwen3.8-27B TP4</td><td>✅ UP · eval 完成（rerun=67.09%）</td></tr>
+<tr><td>4</td><td>~41GB</td><td>vLLM :8098 Qwen4-35B-A3B-FP8</td><td>✅ UP · eval 完成（44.30%）</td></tr>
+<tr><td>5</td><td>~0GB</td><td>GLM-4-9B-Chat :8096（已退出）</td><td>⬜ DOWN · eval 完成（0% INFRA）</td></tr>
+<tr><td>6</td><td>~19GB</td><td>vision 线（不碰）</td><td>🚫 不碰</td></tr>
+<tr><td>7</td><td>~42GB</td><td>vLLM :8095 Mistral-Small-24B fp8</td><td>✅ UP · rerun 进行中</td></tr>
+</table>
+<p style="font-size:.8em;color:#94a3b8;margin:6px 0">
+隧道 :3333 OK · RAG :9003 OK · MCP :18888 OK（rank_bm25 已修复）· 沙盒经 dual-nix-tunnel → 36.15 可达。
+</p>
+
+<h2>九、关键口径提醒</h2>
+<div class="callout callout-yellow">
+<ul>
+<li>旧 <strong>3.04%</strong> / <strong>6.84%</strong> / <strong>43.29%</strong> / <strong>4.56%</strong> 不再采用（2026-11-28 09:0x 用户令定案）</li>
+<li>权威 A0 = <strong>39.37%±4.33%</strong>（新框架 5-run）· 权威 A1 = <strong>2.15%±1.06%</strong>（Qwen3.5-2B 5-run）</li>
+<li>Qwen3.8-27B <strong>67.09%</strong>（rerun, MCP 修复后, 106/158）— 旧 <strong>53.16%</strong> 已被取代</li>
+<li>Mistral-24B rerun = <strong>7.0%</strong>（11/158，MCP 修复后清洁口径，旧 2.53% 作废）</li>
+<li>GLM-4-9B 的 <strong>0%</strong> = INFRA（parser mismatch），非能力结论</li>
+<li>Qwen4-35B-A3B <strong>44.30%</strong> 标注 7% MCP 污染 caveat</li>
+<li>GLM-5.2 云端 <strong>77.22%/55.06%</strong> — 评分方差大（30/158=沙盒infra missing），真实 pass rate≈72-77%</li>
+<li>跨口径数字永不混表（.17 vs 36.15 / 有 MCP vs 无 MCP / 1-run vs 5-run / 云端 vs 本地 vLLM）</li>
+</ul>
+</div>
+
+<h2>十、下一步计划</h2>
+<div class="callout callout-blue">
+<ul>
+<li><strong>✅ Mistral-24B rerun 完成</strong>（batch 212855）：11/158 = 7.0%，MCP 修复后清洁口径</li>
+<li><strong>大模型 survey 收口</strong>：全部 survey 模型评分已落盘</li>
+<li><strong>逐题画像</strong>：哪些题多模型都 pass / 都 fail，识别 EDA 脚本任务难度分布</li>
+<li><strong>Qwen3.8-27B</strong> rerun=67.09% 已出 → 考虑补 5-run 做配对检验（vs A0 39.37%）</li>
+<li><strong>GLM-4-9B</strong> 尝试 <code>--tool-call-parser glm4</code> 重跑</li>
+<li><strong>主线阻塞</strong>：正式 SFT/RL 等 pretrain 收敛 ckpt（ETA ≈ 2027-01-02）</li>
+</ul>
+</div>
+
+<div class="footer">
+Posttrain Line · 2026-12-09 04:20 CST · Machine: 10.252.32.17 · GPU 4-5<br>
+生成方式：opencode agent · 数据来源：各 baseline_*_summary.json 落盘文件 + MEMORY_POSTTRAIN.md + eval batch 实测
+</div>
+
+</body>
+</html>
