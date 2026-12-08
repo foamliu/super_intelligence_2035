@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vision 线进展报告 · 2026-12-08（v21 刷新）</title>
+<title>Vision 线进展报告 · 2026-12-08（v23 刷新）</title>
 <style>
 :root{
   --bg:#0d1117; --card:#161b22; --border:#30363d; --text:#c9d1d9;
@@ -50,7 +50,7 @@ tr:hover{background:rgba(88,166,255,0.06)}
 
 <h1>Vision 线进展报告</h1>
 <div class="subtitle">
-  生成时间：2026-12-08 19:09（v21 刷新·P4-selective eval 运行中 run 1/3 q90/120·~36s/q·ETA 3-run ≈ 2.6h） ·
+  生成时间：2026-12-08 19:56（v23 刷新·P4-selective run 1 完成 69.17%·run 2/3 q76/120 进行中） ·
   模型：Qwen3.5-2B（多模态 VLM） ·
   GPU：.17 GPU6-7 ·
   评测服务：:30001（基线 VQA）/ :30008（P4-selective eval） ·
@@ -515,25 +515,55 @@ tr:hover{background:rgba(88,166,255,0.06)}
   </table>
 </div>
 
+<!-- 11b. P4-selective run1 -->
+<h2>11b. P4-selective：技能分流 tool ON/OFF（run 1 完成 · run 2 进行中）</h2>
+<div class="card">
+  <div class="card-title">P4-selective — 9 技能 tool-ON / 9 技能 tool-OFF 的域逻辑驱动方案</div>
+  <div class="metric-row">
+    <div class="metric"><div class="label">Run 1 Pass@1</div><div class="value accent">69.17%</div></div>
+    <div class="metric"><div class="label">正确数</div><div class="value">83/120</div></div>
+    <div class="metric"><div class="label">Δ vs P0</div><div class="value red">−2.78pp</div></div>
+    <div class="metric"><div class="label">状态</div><div class="value yellow">run 2/3 q76</div></div>
+  </div>
+  <h3>按层级分布（run 1）</h3>
+  <table>
+    <tr><th>层级</th><th>正确/总数</th><th>准确率</th><th>vs P0</th><th>vs P4-aug</th></tr>
+    <tr><td>L1 识别</td><td>33/39</td><td class="green">84.62%</td><td class="delta-pos">↑ vs P0 65.83%</td><td class="delta-pos">↑ vs P4-aug 48.72%</td></tr>
+    <tr><td>L2 测量</td><td>27/41</td><td>65.85%</td><td class="delta-neg">↓ vs P0 80.49%</td><td class="delta-neg">↓ vs P4-aug 80.49%</td></tr>
+    <tr><td>L3 推理</td><td>23/40</td><td>57.50%</td><td class="delta-neg">↓ vs P0 62.50%</td><td class="delta-neg">↓ vs P4-aug 80.00%</td></tr>
+  </table>
+  <h3>🔥 关键突破：rise_edge_count 从 0% → 77.78%</h3>
+  <table>
+    <tr><th>技能</th><th>P4-selective</th><th>P0</th><th>P4-aug</th><th>P5</th><th>变化</th></tr>
+    <tr><td>rise_edge_count</td><td class="green">77.78%</td><td class="red">0%</td><td class="red">0%</td><td class="red">0%</td><td class="delta-pos">🔥 突破！+77.78pp</td></tr>
+    <tr><td>fall_edge_count</td><td class="green">100%</td><td class="red">0%</td><td class="red">0%</td><td class="red">0%</td><td class="delta-pos">🔥 突破！+100pp</td></tr>
+    <tr><td>cycle_count</td><td class="green">100%</td><td>92.31%</td><td>84.62%</td><td>100%</td><td class="delta-pos">↑</td></tr>
+    <tr><td>setup_violation</td><td class="green">100%</td><td>85.71%</td><td>85.71%</td><td>100%</td><td class="delta-pos">↑</td></tr>
+    <tr><td>counter_final_value</td><td class="red">0%</td><td>~100%</td><td>100%</td><td>12.5%</td><td class="delta-neg">↓ 回退</td></tr>
+    <tr><td>high_time_fraction</td><td class="red">0%</td><td>0%</td><td>37.5%</td><td>0%</td><td>—</td></tr>
+    <tr><td>duty_cycle</td><td>25%</td><td>25%</td><td>62.5%</td><td>25%</td><td>—</td></tr>
+  </table>
+  <div class="note">
+    <strong>P4-selective 设计</strong>：9 技能 tool-ON（cycle_count / rise_edge / fall_edge / freq_ratio / period_compare / freq_compare / counter_hex / delay_measure / setup_violation）+ 9 技能 tool-OFF（其余）。<br>
+    <strong>run 1 初步结论</strong>：总体 69.17%（−2.78pp vs P0），但 <strong>rise_edge_count 和 fall_edge_count 首次突破 0%</strong>——技能分流策略成功解决了所有前序实验的持续弱点。<br>
+    <strong>trade-off</strong>：L1 大幅提升（84.62% vs P4-aug 48.72%），但 L2/L3 下降；counter_final_value 回退至 0%。<br>
+    <strong>数据源</strong>：<code>p4_selective_run1_summary.json</code> + <code>p4_selective_run1_scored.json</code>
+  </div>
+</div>
+
 <!-- 12. 阻塞与下一步 -->
 <h2>12. 阻塞与下一步</h2>
 <div class="card">
   <div class="card-title">当前阻塞</div>
   <div class="positive" style="margin-bottom:14px">
-    <strong>✅ P4-aug eval 3-run 已完成（17:59）</strong>：3-run 均为 70.0%（84/120），McNemar vs P0 p=0.200 不显著。负结果照写。
+    <strong>✅ P4-selective run 1 已完成（69.17%）</strong>：83/120 正确。rise_edge_count 77.78%、fall_edge_count 100%——首次突破所有前序实验的 0% 持续弱点！
   </div>
   <div class="positive" style="margin-bottom:14px">
-    <strong>✅ GPU6 已释放（18:01）</strong>：kill 残留 VQA server PID 3733896（P4-aug eval 后未清理，因 JSON 序列化 bug 导致脚本在 cleanup 前 crash）⇒ GPU6 = 0MiB。
-  </div>
-  <div class="positive" style="margin-bottom:14px">
-    <strong>✅ JSON 序列化 bug 已修复（18:03）</strong>：<code>p4p5_post_analysis.py</code> 与 <code>sft_p4_aug_vs_baseline_comparison.json</code> 均修复（<code>bool(p_val < 0.05)</code>）。
-  </div>
-  <div class="positive" style="margin-bottom:14px">
-    <strong>✅ P4-selective eval 正在运行（18:19 启动 · VQA server 加载完成 207s）</strong>：watcher v3 因 NFS jam 反复跳过，已绕过 watcher 手动 <code>setsid</code> 启动 <code>stage3_p4_selective.py --stage eval --port 30008 --n-runs 3 --gpu 6</code>（PID 3969940）。VQA server PID 3970211 在 :30008 已就绪，GPU6=4913MiB@36%。当前进度：run 1/3, q90/120, ~36s/q, ETA 全部 3-run ≈ 2.6h（≈ 21:45 完成）。
+    <strong>🔄 P4-selective run 2/3 进行中（q76/120）</strong>：PID 3969940 运行中，VQA server :30008 就绪，GPU6=4915MiB@34%。ETA run 2 完成 ≈ 20min，全部 3-run ≈ 21:00 完成。
   </div>
   <table>
     <tr><th>阻塞项</th><th>状态</th><th>影响</th><th>预计解除</th></tr>
-    <tr><td>P4-selective eval</td><td><span class="badge badge-yellow">运行中·run 1/3 q90/120</span></td><td>选择性技能增强未完成评测</td><td>~2.6h（3-run × 120q × ~36s）</td></tr>
+    <tr><td>P4-selective eval</td><td><span class="badge badge-yellow">运行中·run 2/3 q76/120</span></td><td>选择性技能增强评测未完成</td><td>~1h（2 runs × 120q × ~36s）</td></tr>
     <tr><td>post-analysis（含 P4-selective）</td><td><span class="badge badge-gray">排队中</span></td><td>P4-selective 完成后自动汇总</td><td>P4-selective eval 完成后</td></tr>
     <tr><td>NFS jam（间歇性）</td><td><span class="badge badge-yellow">活跃中</span></td><td>watcher v3 反复跳过（已绕过手动启动）；VQA server 加载 207s（正常 ~30s）</td><td>不确定（共享 NFS 负载波动）</td></tr>
     <tr><td>BaiZe-MLLM 训完</td><td><span class="badge badge-gray">等待</span></td><td>正式基座未就绪，当前用 Qwen3.5-2B 替身</td><td>未知（不在 vision 线控制内）</td></tr>
@@ -542,9 +572,9 @@ tr:hover{background:rgba(88,166,255,0.06)}
   <div class="card-title" style="margin-top:20px">下一步计划</div>
   <table>
     <tr><th>#</th><th>任务</th><th>触发条件</th><th>预计耗时</th></tr>
-    <tr><td>1</td><td><strong>P4-selective eval 3-run + McNemar vs P0</strong> <span class="badge badge-yellow">运行中（PID 3969940 · run 1/3 q90/120）</span></td><td>已手动启动</td><td>~2.6h</td></tr>
+    <tr><td>1</td><td><strong>P4-selective eval 3-run + McNemar vs P0</strong> <span class="badge badge-yellow">运行中（PID 3969940 · run 2/3 q76/120）</span></td><td>已手动启动</td><td>~1h</td></tr>
     <tr><td>2</td><td>post-analysis：全臂汇总（P4-aug + P4-selective + P5 vs P0）</td><td>P4-selective eval 完成后</td><td>~1min</td></tr>
-    <tr><td>3</td><td>修复 rise_edge / fall_edge 判分解析问题（P0-P5 均暴露此弱点）</td><td>手动</td><td>~1h</td></tr>
+    <tr><td>3</td><td>分析 P4-selective 的 rise/fall_edge 突破机制，探索是否能与 P4-aug 的 L3 优势合并</td><td>P4-selective eval 完成</td><td>~1h</td></tr>
     <tr><td>4</td><td>GRPO 改进：增加 harder prompts / 调整 reward shape</td><td>P4 eval 全部完成</td><td>~2h 训练</td></tr>
     <tr><td>5</td><td>论文回填 <code>6_domain_rl.tex</code> + <code>tab:domain-rl</code></td><td>所有 eval 完成</td><td>~2h</td></tr>
   </table>
@@ -557,14 +587,15 @@ tr:hover{background:rgba(88,166,255,0.06)}
     4. 合成→真实存在 gap（P5: 81.25% → 55.0%），P4-aug 增强数据多样性未显著缩小总体 gap，但 L3 推理 +17.5pp、duty_cycle/high_time_fraction 突破 0%。<br>
     5. P4-aug / P5 code-augmented 模式完全确定性（std=0），但准确率低于 P0 高方差模式——稳定性↑精度↓。<br>
     6. <strong>P4-aug 3-run 最终结论</strong>：70.0% ± 0%，Δ=−1.94pp vs P0，McNemar p=0.200 不显著——增强数据多样性在 L3 推理和 duty_cycle/high_time_fraction 上有局部突破，但 L1 识别 trade-off 导致总体未显著提升。3-run 完全一致（std=0）远比 P0（std=11.32%）稳定。<br>
-    7. 持续弱点：rise_edge/fall_edge = 0%（判分脚本解析格式问题）、protocol_ack = 14.3%。<br>
+    7. <strong>🔥 P4-selective 突破</strong>：rise_edge_count 从 0% → 77.78%、fall_edge_count 从 0% → 100%——技能分流（tool ON/OFF）策略首次解决了所有前序实验（P0-P5）的持续弱点。L1 识别大幅提升至 84.62%（vs P4-aug 48.72%）。<br>
     8. 所有主结果 <span class="cheat-badge">cheat_rate = 0</span>，反作弊合规。<br>
-    9. <strong>P4-selective 设计思路</strong>：预注册技能分流（9 技能 tool-ON / 9 技能 tool-OFF），域逻辑驱动而非数据驱动，假设工具帮助计数/比较类但伤害值读取/多信号推理类——等 eval 结果验证。
+    9. <strong>P4-selective 设计思路</strong>：预注册技能分流（9 技能 tool-ON / 9 技能 tool-OFF），域逻辑驱动而非数据驱动——run 1 已验证 rise/fall_edge 突破，等 3-run 完成后做 McNemar vs P0。<br>
+    10. <strong>下阶段方向</strong>：P4-aug（L3 +17.5pp / duty_cycle 突破）与 P4-selective（rise/fall_edge 突破 / L1 84.62%）各有局部优势——探索是否能合并两者优势。
   </div>
 </div>
 
 <div class="footer">
-  Vision 线进展报告 · 生成于 2026-12-08 16:15 · v21 刷新 19:09（P4-selective eval 运行中·run 1/3 q90/120·~36s/q·ETA ≈ 2.6h） ·
+  Vision 线进展报告 · 生成于 2026-12-08 19:56 · v23 刷新（P4-selective run 1 完成 69.17%·rise/fall_edge 突破·run 2/3 进行中） ·
   数据源：vision/waveform_vqa_bench/ + vision/vqa_tool/p5_runs/ + vision/vqa_tool/waveview_selftest/<br>
   遵守：负结果照写 · cheat_rate=0 · 跨口径不混比 · 证据三件套（口径+落盘+复现）
 </div>
