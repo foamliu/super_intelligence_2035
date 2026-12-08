@@ -1,12 +1,11 @@
 WAITING: 0
 
-> 🚀 wake#3500 2026-12-09 00:20 · **P6 SFT SIGSEGV 根因发现·报告 v39·5 次启动全失败**：
-> **根因**：systemd journal 显示 `p6-sft.service: Main process exited, code=killed, status=11/SEGV`（PID 293298，23:56→00:02 存活 6 min）。
-> 前 5 次启动（PID 178031/209773/281832/302307/313977）全部以 SIGSEGV 死亡——**不是** timeout/OOM，是段错误。
-> 可能原因：① NFS I/O hang 导致的库文件损坏读取；② CUDA driver 冲突（GPU0-3 sglang 97% 占用）；③ transformers/Qwen3.5 模型加载 bug。
-> dmesg 显示 `ens11f0` 网卡 tx_timeout unrecoverable（level 29951），但 NFS 走 bond0 不受影响。
-> **下一步**：用 `faulthandler.enable()` + `CUDA_LAUNCH_BLOCKING=1` 获取 traceback；或先用 CPU 加载模型再 `.to(cuda:0)`。
-> 报告 v39 已交付。**WAITING: 0**。
+> 🚀 wake#3500 2026-12-09 00:53 · **P6 SFT 第 6 次崩溃·faulthandler 无 traceback·报告 v40·CUDA 初始化挂起**：
+> **第 6 次**（PID 360008，00:49）启用 `faulthandler.enable()` + `PYTHONFAULTHANDLER=1` + 本地模型副本 `/tmp/Qwen3.5-2B` + `HF_HUB_OFFLINE=1`，仍 SIGSEGV——日志仅 `[p6] starting` 后 `dumped core`，**无 Python traceback**。
+> **根因深化**：段错误发生在 C 扩展层（CUDA/torch），Python faulthandler 无法捕获。torch 2.9.1+cu128 / driver 595.91.07。
+> **关键诊断**：最小 CUDA 复现 `torch.zeros(10, device='cuda:0')` 在 GPU6 上 **挂起 >30s 无响应**——CUDA 初始化本身无法完成，指向 **CUDA driver 层问题**。
+> **下一步**：① CPU-only 加载验证；② gdb 附加获取 C-level backtrace；③ 检查 torch-CUDA 兼容性；④ 可能需重启 GPU6 或联系运维检查 driver 状态。
+> 报告 v40 已交付。**WAITING: 0**。
 
 > 🚀 wake#3463 2026-12-08 23:50 · **P6 SFT 第 3 次启动·报告 v37 更新**：
 > P6 前两次启动（PID 178031/209773）均异常退出（日志为空，疑 nohup 随 shell 超时被杀）。

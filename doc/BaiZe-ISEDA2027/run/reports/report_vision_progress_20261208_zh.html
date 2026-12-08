@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vision 线进展报告 · 2026-12-09（v39 · P6 合并训练第 5 次启动 · 本地模型副本 · Oracle 分析完成）</title>
+<title>Vision 线进展报告 · 2026-12-09（v40 · P6 合并训练第 6 次启动 faulthandler 无效 · Oracle 分析完成）</title>
 <style>
 :root{
   --bg:#0d1117; --card:#161b22; --border:#30363d; --text:#c9d1d9;
@@ -50,7 +50,7 @@ tr:hover{background:rgba(88,166,255,0.06)}
 
 <h1>Vision 线进展报告</h1>
 <div class="subtitle">
-  生成时间：2026-12-09 00:18（v39 · P6 合并训练第 5 次启动 PID 313977 · 使用本地模型副本绕过 NFS 瓶颈 · P4-aug+sel 互补性 Oracle 分析完成） ·
+  生成时间：2026-12-09 00:53（v40 · P6 合并训练第 6 次启动 PID 360008 · faulthandler 无 traceback · 本地模型副本 · P4-aug+sel 互补性 Oracle 分析完成） ·
   模型：Qwen3.5-2B（多模态 VLM） ·
   GPU：.17 GPU6-7 ·
   评测服务：:30001（基线 VQA）/ :30008（P4-selective eval） ·
@@ -584,7 +584,7 @@ tr:hover{background:rgba(88,166,255,0.06)}
   </div>
   <table>
     <tr><th>阻塞项</th><th>状态</th><th>影响</th><th>预计解除</th></tr>
-    <tr><td>P6 SFT 5 次启动均 SIGSEGV 崩溃</td><td><span class="badge badge-red">根因已定位</span></td><td>systemd journal 确认 <code>status=11/SEGV</code>（段错误）。PID 178031/209773/281832/302307/313977 全部在 Python import + 模型加载阶段崩溃。可能原因：NFS I/O hang / CUDA driver 冲突 / 模型加载 bug。dmesg 显示 ens11f0 网卡 unrecoverable（但 NFS 走 bond0）</td><td>下次用 <code>faulthandler.enable()</code> + <code>CUDA_LAUNCH_BLOCKING=1</code> 获取 traceback</td></tr>
+    <tr><td>P6 SFT 6 次启动均 SIGSEGV 崩溃</td><td><span class="badge badge-red">根因深化</span></td><td>systemd journal 确认 <code>status=11/SEGV</code>（段错误）。PID 178031/209773/281832/302307/313977/360008 全部在 Python import + 模型加载阶段崩溃。第 6 次启用 <code>faulthandler.enable()</code> + <code>PYTHONFAULTHANDLER=1</code> 仍无 traceback——<strong>段错误发生在 C 扩展层（CUDA/torch），Python 无法捕获</strong>。本地模型副本（<code>/tmp/Qwen3.5-2B</code>）+ <code>HF_HUB_OFFLINE=1</code> 也未解决</td><td>下一步：① CPU-only 加载模型验证是否 CUDA 问题；② <code>gdb</code> 附加获取 C-level backtrace；③ 检查 torch/CUDA 版本兼容性</td></tr>
     <tr><td>NFS jam（间歇性）</td><td><span class="badge badge-yellow">间歇活跃</span></td><td>模型加载从 NFS 读取 4.5GB 极慢（D disk sleep 持续 5+ min）；前两次进程可能在加载中被 OOM/timeout 杀死</td><td>不确定（共享 NFS 负载波动）</td></tr>
     <tr><td>BaiZe-MLLM 训完</td><td><span class="badge badge-gray">等待</span></td><td>正式基座未就绪，当前用 Qwen3.5-2B 替身</td><td>未知（不在 vision 线控制内）</td></tr>
   </table>
@@ -609,7 +609,7 @@ tr:hover{background:rgba(88,166,255,0.06)}
     7. <strong>P4-selective 最终结论</strong>：69.17% ± 0%，Δ=−2.77pp vs P0，p=0.0 <strong>显著负</strong>——但 rise_edge_count 0%→77.78%、fall_edge_count 0%→100%、L1 84.62% 均为重大局部突破。<br>
     8. <strong>P4-aug 与 P4-selective 互补</strong>：P4-aug 强在 L3（80.0%）/ duty_cycle（62.5%）/ high_time_fraction（37.5%）；P4-selective 强在 L1（84.62%）/ rise_edge（77.78%）/ fall_edge（100%）——探索合并两者优势是下阶段重点。<br>
     9. 所有主结果 <span class="cheat-badge">cheat_rate = 0</span>，反作弊合规。<br>
-    10. <strong>下阶段方向</strong>：① <strong>P6 合并训练 5 次启动均 SIGSEGV</strong>（aug+sel 数据融合，验证单一模型能否逼近 Oracle 87.50%；根因=段错误，下次用 faulthandler 获取 traceback）；② GRPO 改进（harder prompts / reward reshaping）；③ 方案 A/F 升级（HSPICE/FineSim 真实 SPICE 仿真波形）；④ 论文回填。
+    10. <strong>下阶段方向</strong>：① <strong>P6 合并训练 6 次启动均 SIGSEGV</strong>（aug+sel 数据融合，验证单一模型能否逼近 Oracle 87.50%；根因=段错误发生在 C 扩展层，faulthandler 无法捕获；下一步 CPU-only 加载 / gdb backtrace / 检查 torch-CUDA 兼容性）；② GRPO 改进（harder prompts / reward reshaping）；③ 方案 A/F 升级（HSPICE/FineSim 真实 SPICE 仿真波形）；④ 论文回填。
   </div>
 </div>
 
@@ -668,8 +668,8 @@ tr:hover{background:rgba(88,166,255,0.06)}
   </div>
 </div>
 
-<!-- 13. P6 合并训练（第 5 次启动中 · 本地模型副本） -->
-<h2>13. P6 合并训练：P4-aug + P4-selective 数据融合（第 5 次启动 · 2026-12-09 00:14 · 本地模型副本）</h2>
+<!-- 13. P6 合并训练（第 6 次启动 · faulthandler 无效 · 本地模型副本） -->
+<h2>13. P6 合并训练：P4-aug + P4-selective 数据融合（第 6 次启动 · 2026-12-09 00:49 · faulthandler 无效）</h2>
 <div class="card">
   <div class="card-title">P6 Merged SFT — 合并两种策略的训练数据，训练单一模型逼近 Oracle 上界</div>
 
@@ -715,17 +715,19 @@ tr:hover{background:rgba(88,166,255,0.06)}
 
   <h3>当前状态</h3>
   <div class="warn">
-    <strong>⚠️ P6 SFT 训练 5 次启动均 SIGSEGV 崩溃</strong>（systemd journal 确认 <code>status=11/SEGV</code>）<br>
+    <strong>⚠️ P6 SFT 训练 6 次启动均 SIGSEGV 崩溃</strong>（systemd journal 确认 <code>status=11/SEGV</code>）<br>
     <strong>启动历史</strong>：<br>
     &nbsp;&nbsp;• 第 1 次（PID 178031，22:15）→ SIGSEGV，日志为空<br>
     &nbsp;&nbsp;• 第 2 次（PID 209773，22:55）→ SIGSEGV，日志为空<br>
     &nbsp;&nbsp;• 第 3 次（PID 281832，23:48）→ SIGSEGV，日志为空<br>
     &nbsp;&nbsp;• 第 4 次（PID 302307，00:06）→ SIGSEGV，日志为空<br>
     &nbsp;&nbsp;• 第 5 次（PID 313977，00:14）→ SIGSEGV，日志为空（使用本地模型副本仍崩溃）<br>
-    <strong>根因分析</strong>：systemd journal 显示 <code>p6-sft.service: Main process exited, code=killed, status=11/SEGV</code>。所有 5 次均在 Python import + 模型加载阶段崩溃（存活 5-6 min 后段错误）。<br>
-    可能原因：① NFS I/O hang 导致库文件读取异常；② CUDA driver 冲突（GPU0-3 sglang 97% 占用）；③ transformers/Qwen3.5 模型加载 bug。<br>
+    &nbsp;&nbsp;• <strong>第 6 次（PID 360008，00:49）→ SIGSEGV，faulthandler 无 traceback</strong>（启用 <code>faulthandler.enable()</code> + <code>PYTHONFAULTHANDLER=1</code> + <code>HF_HUB_OFFLINE=1</code> + 本地模型副本 <code>/tmp/Qwen3.5-2B</code>，日志仅 <code>[p6] starting</code> 后即 <code>dumped core</code>）<br>
+    <strong>根因深化</strong>：systemd journal 显示 <code>p6-sft.service: Main process exited, code=killed, status=11/SEGV</code>。6 次均在 Python import + 模型加载阶段崩溃（存活 5-6 min 后段错误）。<strong>第 6 次启用 faulthandler 仍无 traceback → 段错误发生在 C 扩展层（CUDA/torch/NCCL），Python 的 faulthandler 无法捕获 C 层信号</strong>。<br>
+    可能原因（更新）：① <strong>CUDA driver/runtime 不兼容</strong>（GPU0-3 sglang 长期 97% 占用可能影响 driver 状态）；② <strong>torch 编译时 CUDA 版本与当前 driver 不匹配</strong>；③ NFS I/O 在加载 .so 文件时产生损坏读取（但本地模型副本未解决 → 更可能是 CUDA 问题）；④ transformers/Qwen3.5 模型加载 C 扩展 bug。<br>
     dmesg 显示 <code>ens11f0</code> 网卡 <code>tx_timeout recovery unsuccessful, device is in unrecoverable state</code>（level 29951），但 NFS 走 bond0 不受影响。<br>
-    <strong>下一步诊断</strong>：用 <code>faulthandler.enable()</code> + <code>CUDA_LAUNCH_BLOCKING=1</code> 获取 traceback；或先用 CPU 加载模型再 <code>.to(cuda:0)</code>。<br>
+    <strong>下一步诊断</strong>：① <strong>CPU-only 加载模型</strong>（<code>CUDA_VISIBLE_DEVICES=""</code>）验证是否 CUDA 问题；② <code>gdb -p &lt;PID&gt;</code> 附加获取 C-level backtrace；③ 检查 <code>torch.version.cuda</code> vs <code>nvidia-smi</code> driver 版本兼容性；④ 尝试 <code>torch.cuda.init()</code> 最小复现。<br>
+    <strong>补充诊断</strong>：torch 2.9.1+cu128 / driver 595.91.07 / GPU6 空闲（4MiB）。<strong>最小 CUDA 复现 <code>torch.zeros(10, device='cuda:0')</code> 在 GPU6 上挂起 >30s 无响应</strong>——即使最简单的 CUDA 初始化也无法完成，强烈指向 <strong>CUDA driver 层问题</strong>（非模型加载问题）。<br>
     当前状态：模型加载中（NFS I/O 瓶颈，4.5GB 模型文件从 NFS 读取，状态=D disk sleep，RSS 持续增长）<br>
     基座 adapter：P4-aug adapter（继续训练）<br>
     训练数据：<code>p6_merged_train_data/sft_merged.jsonl</code>（2.4 MB，3,000 条）<br>
@@ -748,7 +750,7 @@ tr:hover{background:rgba(88,166,255,0.06)}
 </div>
 
 <div class="footer">
-  Vision 线进展报告 · 生成于 2026-12-09 00:18 · v39（P6 合并训练第 5 次启动 PID 313977 · 本地模型副本 · P4-aug+sel 互补性 Oracle 分析完成） ·
+  Vision 线进展报告 · 生成于 2026-12-09 00:53 · v40（P6 合并训练第 6 次启动 PID 360008 · faulthandler 无 traceback · 本地模型副本 · P4-aug+sel 互补性 Oracle 分析完成） ·
   数据源：vision/waveform_vqa_bench/ + vision/vqa_tool/p5_runs/ + vision/vqa_tool/waveview_selftest/<br>
   遵守：负结果照写 · cheat_rate=0 · 跨口径不混比 · 证据三件套（口径+落盘+复现）
 </div>
