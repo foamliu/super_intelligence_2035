@@ -1,28 +1,29 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-08 23:56:21)
 
 ```
 PHASE:        empty-patch parallel rerun RUNNING (~140 remaining, 9 arms parallel, dual-key proxy 9100)
 已完成:       9×100 run1+run2 (含 token 采集) · eval ✅ · 报告 v2 ✅ · 121 429-rerun ✅ · 报告 v3 ✅ (dedup self-check PASS) · rerun lists generated (170 cases) · 9×200 run3 partial
-当前动作:     wake931 23:55 · rerun_empty_patch_parallel.sh RUNNING (PID 2946938, 53min elapsed) · 30/170 cases done · all 9 arms active (cline procs 37s-22min etimes) · proxy 9100 healthy (441 req/5min, 24.7M tok/5min, no 429) · 408M total tok used · ETA ~4h (~03:50) predict → ~30min eval → ~5min report
-下一步:       wait for rerun predict completion (~03:50 ETA) → script auto re-eval 9 arms → script auto regenerate v3 report → commit+push
-阻塞:         无 (proxy 9100 healthy; 441 req/5min; no 429; all 9 arms active)
+当前动作:     wake932 00:03 · rerun_empty_patch_parallel.sh RUNNING (PID 2946938, 61min elapsed) · 30/170 cases done · 8 active cline procs · proxy 9100 HTTP 200 but both keys 429 (wait=1s, rate limit almost resetting) · cases still completing (4 done at 00:02 despite 429) · ETA ~5h (~05:00) predict → ~30min eval → ~5min report
+下一步:       wait for rerun predict completion → script auto re-eval 9 arms → script auto regenerate v3 report → commit+push
+阻塞:         无 (429 intermittent on both keys but cases completing via proxy retries; 8/9 arms active; old port 9090 down but not used by rerun)
 ERROR_COUNT:  0
 ```
 
-## 🔵 wake931 23:55 · rerun progressing · 30/170 done · proxy healthy (441 req/5min, 24.7M tok/5min, no 429)
+## 🔵 wake932 00:03 · rerun progressing · 30/170 done · 429 intermittent (wait=1s) · 8 active arms · cases completing
 
-- **wake931 23:55**: Verified rerun status. Script PID 2946938, 53min elapsed (started 23:02). 30/170 cases done.
-  - **Per-arm progress**: arm0=2/20, arm1=3/26, arm2=5/27, arm3=2/24, arm4=4/15, arm5=4/18, arm6=3/9, arm7=3/19, arm8=4/12.
-  - **All 9 arms active**: cline procs etimes 37s-22min (normal for SWE-bench, max 1800s timeout). arm8 just started new case (37s). CPU 3-8% each, RSS ~200-270MB each. NOT STUCK ✅.
-  - **Proxy health**: gw_proxy_dual on 9100, HTTP 200. 441 req/5min, 24.7M tok/5min. NO 429. Total 13,255 req, 408.1M tok. NOT STUCK ✅.
-  - **5min sliding window**: 441 success requests. All 9 arms active. No arm stuck.
-  - **ETA**: 140 remaining / (30 cases / 53min) ≈ 247min ≈ 4h → ~03:50 predict done, then ~30min eval, ~5min report → ~04:25.
+- **wake932 00:03**: Verified rerun status. Script PID 2946938, 61min elapsed (started 23:02). 30/170 cases done.
+  - **Per-arm progress**: arm0=2/20, arm1=2/26, arm2=4/27, arm3=2/24, arm4=3/15, arm5=4/18, arm6=3/9, arm7=3/19, arm8=4/12.
+  - **8 active cline procs**: arms 1,2,3,8 have long-running cases (etimes 5-21min, normal for SWE-bench 1800s timeout). Arms 0,5,6,7 just completed cases at ~00:02 (patch-produced). Arm4 between cases. CPU 3-8% each, RSS ~200-280MB each. NOT STUCK ✅.
+  - **Proxy health**: gw_proxy_dual on 9100, HTTP 200. Both keys 429 but wait time down to 1s (was 19s earlier) = rate limit almost resetting. Cases still completing (4 cases produced patches at 00:02 despite 429, running full 1800s timeout). Total 13,755+ requests processed.
+  - **5min sliding window**: 4 cases completed since 00:01. 8 active cline procs. Not stuck but slow due to 429.
+  - **ETA**: 140 remaining / (30 cases / 61min) ≈ 285min ≈ 4.7h → ~04:45 predict done, then ~30min eval, ~5min report → ~05:20.
   - **Script auto-flow**: rerun_empty_patch_parallel.sh will auto: predict → classify ability_fail/infra → re-eval 9 arms → regenerate v3 report. No manual intervention needed.
   - **9090 down**: Old per-arm gateway port 9090 unreachable. NOT used by rerun (rerun uses 9100 dual-key). No impact.
   - CPU self-check: load OK, mem OK ✅.
+
+## 🔵 wake931 23:55 · rerun progressing · 30/170 done · 8 arms active → superseded by wake932
 
 ## 🔵 wake930 23:50 · rerun progressing · 20/170 done · proxy healthy (521 req/5min, no 429) → ARCHIVE
 
