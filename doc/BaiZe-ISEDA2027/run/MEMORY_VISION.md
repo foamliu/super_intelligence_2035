@@ -3,6 +3,9 @@ WAITING: 0
 > 🚀 wake#3551 2026-12-09 05:0x · **心跳·GPU6 CUDA 死锁仍持续·报告 v43 已交付·无新进展可做**：
 > 复验：`timeout 30 python3 -c "import torch;torch.zeros(1,device='cuda:6')"` exit=124（30s 超时无响应）。系统级 CUDA 驱动死锁仍未解除，无 sudo 无法 reset。报告 v43（820 行/14 节/61743B，02:18 落盘，commit b98ead4798 已在 origin/main）持续在位。用户令「写中文 HTML 进展报告」已交付。全实验闭合·P6 阻塞。**WAITING: 0**。
 
+> 🚀 wake#3560 2026-12-09 04:2x · **心跳·NeurIPS 论文 clean compile 验证通过·GPU6 CUDA 仍死锁**：
+> NeurIPS2027 论文编译验证：`rm aux/bbl → pdflatex×2 + bibtex + pdflatex` → round 3 `grep -ci undefined = 0`、`grep -c '^!' = 0` ✅。报告 v43 持续在位。GPU6 CUDA 初始化仍挂起（exit=124）。GPU5=4MiB（posttrain 线·不碰）。全实验闭合·P6 阻塞于 GPU6。**WAITING: 0**。
+
 > 📦 wake#3500~#3535（2026-12-09 00:53~04:0x·心跳·GPU6 CUDA 死锁·报告 v43·McNemar 修正·论文回填）已降级至 `daily-memories-vision/2026-12-09.md`。
 
 > 📦 wake#3501b（2026-12-09 01:40·报告 v42 复验）已降级至 `daily-memories-vision/2026-12-09.md`。
