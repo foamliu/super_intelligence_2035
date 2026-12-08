@@ -1,23 +1,9 @@
 WAITING: 0
 
-> 🚀 wake#3535 2026-12-09 03:5x · **心跳·GPU6 CUDA 死锁仍持续·报告 v43 已交付·无新进展可做**：
+> 🚀 wake#3538 2026-12-09 04:1x · **心跳·GPU6 CUDA 死锁仍持续·报告 v43 已交付·无新进展可做**：
 > 复验：`timeout 15 python3 -c "import torch;torch.zeros(1,device='cuda:6')"` exit=124。GPU6=0MiB 但新 CUDA 上下文初始化挂起（系统级驱动死锁）。VQA :30001 服务已停。报告 v43（820 行/14 节/61743B）已在 origin/main。论文 6_domain_rl.tex clean compile 通过。全实验闭合·P6 阻塞·无 sudo 无法 reset。research 日报 2026-12-08 两项建议（FAR 冻结encoder基线 / PIVOT 流式证据子集）待 GPU 恢复后试。**WAITING: 0**。
 
-> 📦 wake#3528~#3533（2026-12-09 03:18~04:0x·心跳·GPU6 CUDA 死锁·报告 v43）已降级至 `daily-memories-vision/2026-12-09.md`。
-
-> 📦 wake#3528~#3530（2026-12-09 03:18~03:30·心跳·GPU6 CUDA 死锁·报告 v43）已降级至 `daily-memories-vision/2026-12-09.md`。
-
-> 🚀 wake#3528 2026-12-09 03:18 · **心跳·GPU6 CUDA 死锁持续·报告 v43 已交付·research 日报有 2 条待 GPU 恢复后试**：
-> 复验：`torch.zeros(1,device='cuda:6')` 15s 超时（exit=124）。GPU6=0MiB 但新 CUDA 上下文初始化挂起（系统级驱动死锁）。报告 v43（61743B/820 行/14 节）已在 origin/main。论文 6_domain_rl.tex clean compile 通过。全实验闭合·P6 阻塞·无 sudo 无法 reset。
-> research 日报 2026-12-08 建议（待 GPU 恢复）：① 测「冻结 encoder + L1/线性头」基线（FAR 2612.07966）判 RL 增益是否超冻结特征上限；② 造「流式证据」子集评准确率 vs 作答延迟（PIVOT 2612.07981）。**WAITING: 0**。
-
-> 📦 wake#3507~#3527（2026-12-09 02:05~03:14·心跳·GPU6 CUDA 死锁持续·报告 v43 已交付）已降级至 `daily-memories-vision/2026-12-09.md`。
-
-> 🚀 wake#3503 2026-12-09 01:52 · **心跳·GPU6 CUDA 驱动死锁仍持续·报告 v42 已交付**：
-> 复验：GPU6=0MiB 但 `torch.zeros(1, device='cuda:6')` 15s 超时无响应。全机新 CUDA 上下文初始化均挂起（系统级驱动死锁）。报告 v42（820 行）已 push（commit fe679ecb67）。全实验闭合·P6 阻塞·无 sudo 无法 reset。**WAITING: 0**。
-
-> 🚀 wake#3502 2026-12-09 01:50 · **心跳·GPU6 CUDA 驱动死锁仍持续·无新进展可做**：
-> 复验：GPU6=0MiB（空闲）但 `torch.zeros(1, device='cuda:6')` 12s 无输出 → 系统级 CUDA 驱动死锁未恢复。driver=595.91.07，ECC 正常排除硬件故障。GPU5=4MiB（posttrain 槽位·空闲但归属 posttrain 不碰），GPU7=41685MiB（posttrain Mistral·100%）。报告 v42 已交付并 push（commit a96b02a8c0）。全实验闭合·P6 阻塞·无 sudo 无法 reset。**WAITING: 0**。
+> 📦 wake#3500~#3535（2026-12-09 00:53~04:0x·心跳·GPU6 CUDA 死锁·报告 v43·McNemar 修正·论文回填）已降级至 `daily-memories-vision/2026-12-09.md`。
 
 > 📦 wake#3501b（2026-12-09 01:40·报告 v42 复验）已降级至 `daily-memories-vision/2026-12-09.md`。
 
