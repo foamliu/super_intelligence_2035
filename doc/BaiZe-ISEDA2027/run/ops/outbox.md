@@ -10981,3 +10981,127 @@ SKIP_RESTORE doc/BaiZe-ISEDA2027/run/vision/vision_line_commit.sh (blob lacks ap
 == [3] script git state ==
 === DONE | 2026-12-08 21:09:49 ===
 ```
+
+---
+
+## RUN_ID 355 · 2026-12-08 21:11:33 · host=`whag0pgpuap12` · exit=0
+
+**命令**
+```bash
+set -u
+H=$(hostname 2>/dev/null || echo '?')
+echo "[0] host=$H date=$(date '+%F %T')"
+cd /nas_train/app.e0031982/code/super_intelligence_2035 2>/dev/null || { echo NO_GIT_ROOT; exit 0; }
+REL=doc/BaiZe-ISEDA2027/run
+
+echo "== [1] restore auto-commit scripts from origin/main (verify BEFORE writing) =="
+timeout 60 git fetch origin main >/dev/null 2>&1 || echo FETCH_FAILED
+for f in "$REL/baize_posttrain_loop.sh" "$REL/vision/vision_line_commit.sh"; do
+  if timeout 30 git show "origin/main:$f" > "$f.new" 2>/dev/null && grep -q 'apply -3' "$f.new"; then
+    cp -a "$f" "$f.bak.ops355" 2>/dev/null
+    mv "$f.new" "$f"
+    echo "RESTORED $f apply3=$(grep -c 'apply -3' "$f")"
+  else
+    echo "SKIP_RESTORE $f (origin blob lacks apply-3 / fetch failed)"; rm -f "$f.new"
+  fi
+done
+
+case "$H" in
+  *ap12*|*ap29*)
+    echo "== [2] host=$H : kill stray loops (started by 353) =="
+    ps -eo pid,etimes,args | grep -E '[b]aize_(posttrain|vision)_loop\.sh' | cut -c1-120 || echo "none-before"
+    pkill -f baize_vision_loop.sh 2>/dev/null; sleep 2; pkill -KILL -f baize_vision_loop.sh 2>/dev/null
+    pkill -f baize_posttrain_loop.sh 2>/dev/null; sleep 2; pkill -KILL -f baize_posttrain_loop.sh 2>/dev/null
+    sleep 2
+    echo "-- after kill --"
+    ps -eo pid,etimes,args | grep -E '[b]aize_(posttrain|vision)_loop\.sh' | cut -c1-120 || echo "clean-none"
+    ;;
+  *)
+    echo "== [2] host=$H : diagnostics only (never kill/start here) =="
+    ps -eo pid,etimes,args | grep -E '[b]aize_(posttrain|vision)_loop\.sh' | cut -c1-120 || echo "no loop proc"
+    pgrep -af 'opencode run --auto' | cut -c1-100 || echo "no opencode"
+    ;;
+esac
+
+echo "== [3] final content check =="
+for f in "$REL/baize_posttrain_loop.sh" "$REL/vision/vision_line_commit.sh"; do
+  echo "$f apply3=$(grep -c 'apply -3' "$f") sha256=$(sha256sum "$f" | cut -c1-16)"
+done
+echo "=== DONE | $(date '+%F %T') ==="
+```
+
+**输出**
+```
+[0] host=whag0pgpuap12 date=2026-12-08 21:11:33
+== [1] restore auto-commit scripts from origin/main (verify BEFORE writing) ==
+RESTORED doc/BaiZe-ISEDA2027/run/baize_posttrain_loop.sh apply3=3
+RESTORED doc/BaiZe-ISEDA2027/run/vision/vision_line_commit.sh apply3=3
+== [2] host=whag0pgpuap12 : kill stray loops (started by 353) ==
+-- after kill --
+== [3] final content check ==
+doc/BaiZe-ISEDA2027/run/baize_posttrain_loop.sh apply3=3 sha256=192cfce4f1b631d9
+doc/BaiZe-ISEDA2027/run/vision/vision_line_commit.sh apply3=3 sha256=2967ee6c5f5732a0
+=== DONE | 2026-12-08 21:11:40 ===
+```
+
+---
+
+## RUN_ID 355 · 2026-12-08 21:11:33 · host=`whag0pgpuap29` · exit=0
+
+**命令**
+```bash
+set -u
+H=$(hostname 2>/dev/null || echo '?')
+echo "[0] host=$H date=$(date '+%F %T')"
+cd /nas_train/app.e0031982/code/super_intelligence_2035 2>/dev/null || { echo NO_GIT_ROOT; exit 0; }
+REL=doc/BaiZe-ISEDA2027/run
+
+echo "== [1] restore auto-commit scripts from origin/main (verify BEFORE writing) =="
+timeout 60 git fetch origin main >/dev/null 2>&1 || echo FETCH_FAILED
+for f in "$REL/baize_posttrain_loop.sh" "$REL/vision/vision_line_commit.sh"; do
+  if timeout 30 git show "origin/main:$f" > "$f.new" 2>/dev/null && grep -q 'apply -3' "$f.new"; then
+    cp -a "$f" "$f.bak.ops355" 2>/dev/null
+    mv "$f.new" "$f"
+    echo "RESTORED $f apply3=$(grep -c 'apply -3' "$f")"
+  else
+    echo "SKIP_RESTORE $f (origin blob lacks apply-3 / fetch failed)"; rm -f "$f.new"
+  fi
+done
+
+case "$H" in
+  *ap12*|*ap29*)
+    echo "== [2] host=$H : kill stray loops (started by 353) =="
+    ps -eo pid,etimes,args | grep -E '[b]aize_(posttrain|vision)_loop\.sh' | cut -c1-120 || echo "none-before"
+    pkill -f baize_vision_loop.sh 2>/dev/null; sleep 2; pkill -KILL -f baize_vision_loop.sh 2>/dev/null
+    pkill -f baize_posttrain_loop.sh 2>/dev/null; sleep 2; pkill -KILL -f baize_posttrain_loop.sh 2>/dev/null
+    sleep 2
+    echo "-- after kill --"
+    ps -eo pid,etimes,args | grep -E '[b]aize_(posttrain|vision)_loop\.sh' | cut -c1-120 || echo "clean-none"
+    ;;
+  *)
+    echo "== [2] host=$H : diagnostics only (never kill/start here) =="
+    ps -eo pid,etimes,args | grep -E '[b]aize_(posttrain|vision)_loop\.sh' | cut -c1-120 || echo "no loop proc"
+    pgrep -af 'opencode run --auto' | cut -c1-100 || echo "no opencode"
+    ;;
+esac
+
+echo "== [3] final content check =="
+for f in "$REL/baize_posttrain_loop.sh" "$REL/vision/vision_line_commit.sh"; do
+  echo "$f apply3=$(grep -c 'apply -3' "$f") sha256=$(sha256sum "$f" | cut -c1-16)"
+done
+echo "=== DONE | $(date '+%F %T') ==="
+```
+
+**输出**
+```
+[0] host=whag0pgpuap29 date=2026-12-08 21:11:33
+== [1] restore auto-commit scripts from origin/main (verify BEFORE writing) ==
+RESTORED doc/BaiZe-ISEDA2027/run/baize_posttrain_loop.sh apply3=3
+RESTORED doc/BaiZe-ISEDA2027/run/vision/vision_line_commit.sh apply3=3
+== [2] host=whag0pgpuap29 : kill stray loops (started by 353) ==
+-- after kill --
+== [3] final content check ==
+doc/BaiZe-ISEDA2027/run/baize_posttrain_loop.sh apply3=3 sha256=192cfce4f1b631d9
+doc/BaiZe-ISEDA2027/run/vision/vision_line_commit.sh apply3=3 sha256=2967ee6c5f5732a0
+=== DONE | 2026-12-08 21:11:40 ===
+```
