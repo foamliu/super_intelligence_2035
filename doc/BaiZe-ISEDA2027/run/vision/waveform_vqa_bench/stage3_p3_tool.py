@@ -205,6 +205,21 @@ def _start_vqa_server(port, adapter_path, gpu_id=6):
         if res.get("ok") and res.get("ready"):
             print(f"[p3] existing server on :{port}", flush=True); return port
     except Exception: pass
+
+    import shutil
+    adapter_name = os.path.basename(os.path.normpath(adapter_path))
+    local_adapter = f"/tmp/adapter_{adapter_name}"
+    if os.path.isdir(adapter_path) and not os.path.isdir(local_adapter):
+        try:
+            shutil.copytree(adapter_path, local_adapter)
+            print(f"[p3] copied adapter to local: {local_adapter}", flush=True)
+            adapter_path = local_adapter
+        except Exception as e:
+            print(f"[p3] WARNING: failed to copy adapter to /tmp: {e}, using NFS path", flush=True)
+    elif os.path.isdir(local_adapter):
+        adapter_path = local_adapter
+        print(f"[p3] using local adapter copy: {local_adapter}", flush=True)
+
     server_script = os.path.join(os.path.dirname(ROOT), "vqa_tool", "qwen35_vqa_server.py")
     log_path = "/tmp/vqa_p3_server.log"
     cusparselt_lib = "/nas_data/app.e0031982/miniforge3/envs/py310/lib/python3.10/site-packages/nvidia/cusparselt/lib"
@@ -213,7 +228,7 @@ def _start_vqa_server(port, adapter_path, gpu_id=6):
     model_env = f"QWEN35_VQA_MODEL={local_model}" if os.path.exists(local_model) else ""
     env_prefix = f"LD_LIBRARY_PATH={ld_path} CUDA_VISIBLE_DEVICES={gpu_id} {model_env}"
     os.system(f"{env_prefix} setsid python {server_script} --port {port} --gpu 0 --adapter {adapter_path} > {log_path} 2>&1 < /dev/null &")
-    print(f"[p3] started VQA server on :{port} (model={'local' if model_env else 'nfs'})", flush=True)
+    print(f"[p3] started VQA server on :{port} (model={'local' if model_env else 'nfs'}) adapter={adapter_path}", flush=True)
     for _ in range(240):
         time.sleep(5)
         try:

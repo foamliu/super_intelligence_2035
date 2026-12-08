@@ -1,13 +1,12 @@
 WAITING: 0
 
-> 🚀 wake#3220 2026-12-08 12:20 · **P4-aug SFT完成✅·3 eval因NFS jam+bash bug全fail·已修bug+起watcher v3·等NFS恢复**：
-> **P4-aug SFT ✅ 完成**：10006步·2ep·final_loss=0.0019·adapter已保存（`sft_p4_aug_adapter/`·ts=12-08T11:55:31）。
-> **3 eval全失败**：① P4-aug eval→`p4_aug_auto_launch.sh: line 53: LOCAL_MODEL: unbound variable`（bash `$LOCAL_MODEL $PY` 不等于 env 赋值）；② P4 selective→NFS jam（torch import>90s）；③ P5→同bash bug `$LOCAL_MODEL` 被当命令执行→`No such file or directory`。另有孤儿VQA server(PID 3413357·state D·rpc_wait)已被kill。
-> **已修复**：三个auto_launch脚本统一改为 `if [ -d /tmp/Qwen3.5-2B ]; then export QWEN35_VQA_MODEL=/tmp/Qwen3.5-2B; fi`（p4_aug/p4/p5）。
-> **watcher v3 已启动**：PID 3425343（`p4p5_watcher_v3.sh`·每5min轮询NFS+GPU6·NFS健康后顺序跑P4-aug→P4-sel→P5·全完成才退出）。
-> **NFS 当前 jam**：load avg=173·torch import>30s超时·pretrain双机16卡ETA≈12-25。GPU6空闲(4MiB)。
-> **所有活跃令**：① 方法论✅；② P0-P3✅全闭合；③ P4-aug SFT ✅·eval待NFS恢复(watcher v3)；④ P4 selective 待跑(watcher v3)；⑤ P5 待跑(watcher v3)。
-> **下一步**：watcher v3 自动在NFS恢复后跑3 eval→分析+报告。**WAITING: 0**。
+> 🚀 wake#3220 2026-12-08 12:28 · **修adapter NFS stuck bug·P5 eval运行中(q3/120 r1)·watcher v3自动推进**：
+> **根因+修复**：VQA server启动时PEFT `from_pretrained(adapter)` 从NFS加载→`rpc_wait_bit_killable`卡死→600s超时。**修复**：`stage3_p0_sft.py`+`stage3_p3_tool.py`的`_start_vqa_server()`增加自动`shutil.copytree(adapter,/tmp/adapter_*)`。P4-aug adapter已复制到`/tmp/adapter_sft_p4_aug_adapter/`。
+> **P5 eval运行中**：PID 3462381·run 1/3·q3/120·server :30009·load 186s·GPU6=4929MiB/28%。
+> **冲突清理**：杀旧`run_remaining_evals.sh`(端口冲突)+重复P5 eval进程(旧watcher残留)。
+> **watcher v3 PID 3454337**：P5完→P4-aug(adapter已就绪/tmp)→P4-selective→全完成退出。
+> **所有活跃令**：① 方法论✅；② P0-P3✅全闭合；③ P4-aug SFT✅·eval待跑；④ P4-selective待跑；⑤ P5 eval运行中。
+> **下一步**：watcher v3自动跑完3 eval→分析P4-aug vs P0(McNemar)→报告。**WAITING: 0**。
 
 > 📦 wake#2205（2026-12-07 10:00·P4-aug 启动后慢·NFS 间歇）已降级至 `daily-memories-vision/2026-12-07.md`。
 > 📦 wake#2201（2026-12-07 09:17·NFS jam heartbeat）已降级至 `daily-memories-vision/2026-12-07.md`。
@@ -32,10 +31,10 @@ WAITING: 0
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | P4-aug SFT ✅完成(10006步·loss=0.0019) · 3 eval待NFS恢复(watcher v3 PID 3425343) · wake#3220 |
+| PHASE | P5 eval运行中(q3/120 r1) · watcher v3 PID 3454337 · wake#3220 |
 | WAITING | 0 |
 | 已完成 | 三阶段(1+2+3-P0/P1/P2/P3)✅ · 方法论报告✅ · P0 SFT 71.94% p=9.67e-23✅ · P1 −8.61pp p=0.902 负✅ · P2 r=64 −8.56pp p=2.4e-05 负✅ · P3 tool −6.11pp p=0.034 负✅ · P4-aug SFT ✅(10006步·loss=0.0019) · P5 +18.75pp p=0.0118✅ · WaveView p=0.008✅ |
-| 当前动作 | watcher v3 PID 3425343 轮询中（每5min·等NFS恢复→P4-aug eval→P4-sel eval→P5 eval）· NFS jam中(load=173) |
-| 下一步 | NFS恢复→watcher v3自动跑3 eval→分析P4-aug vs P0(McNemar)→报告追加 |
-| 阻塞 | NFS jam（pretrain双机16卡·load=173·ETA≈12-25） |
-| 更新 | **2026-12-08 (wake#3220)**：P4-aug SFT完成✅。3 eval因bash bug(`$LOCAL_MODEL $PY`≠env赋值)+NFS jam全fail。已修3脚本(改export)·起watcher v3(PID 3425343·每5min轮询)。NFS jam中·等恢复。 |
+| 当前动作 | P5 eval运行中(PID 3462381·:30009) · watcher v3 PID 3454337 · 修adapter NFS stuck bug(copytree→/tmp) |
+| 下一步 | P5完→watcher v3跑P4-aug(adapter已就绪/tmp)→P4-selective→分析+报告 |
+| 阻塞 | NFS慢(load=179·pretrain双机16卡)·但VQA server可启动(186s load) |
+| 更新 | **2026-12-08 (wake#3220)**：修adapter NFS stuck bug(PEFT from_pretrained→copytree /tmp)。杀冲突进程。P5 eval运行中。 |
