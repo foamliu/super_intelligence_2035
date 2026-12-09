@@ -13,7 +13,7 @@ WAITING: 1
 > - **UFW-L3** (已分词, symlinked): 154 shards × 1.7B tok = 264B tok, symlink → `/nas_env/app.e0031982/baize-data/full_ufw_l3/`
 > - **S3 token 合计**：209.27B (4源: 72.89+35.81+29.75+70.81) + 264B (UFW-L3) = ~473.3B / 1.5T 目标 (31.5%)（4:4:2 = web 600B / code 600B / math 300B）
 > - **限流令执行记录**：① R3320 Dec9 17:30: 第一轮(8w→4w, 4w→2w) ② R3340 Dec9 17:42: avg10=7.96s → 第二轮(4w→2w, 2w→1w) ③ R3340 Dec9 17:50: avg10=8.001s ≥8.0 → **暂停全部**. kill 后 step 仍 ~8.0s（NFS I/O 待恢复）.
-> - **S2 训练健康**（实测 Dec9 17:55）：ckpt iter_0430000, 16 GPU(.12+.29), step avg10~8.0s（含 8.89s outlier）, 0NaN. ETA~2027-01-03.
+> - **S2 训练健康**（实测 Dec9 19:10）：ckpt iter_0432000, iter≈432422/700k, 16 GPU(.12+.29) 96-100% util ~75GB/卡, step~7.7-8.5s(L2 eval 运行中), loss=1.5645, 0NaN. ETA~2027-01-03.
 > - **磁盘**：/nas_inference 18T used/28T free (40%), /nas_train 184T/24T free(89%), /nas_user 91T/23T free(81%).
 > - **下一步**：等 S2 训练完成(~2027-01-03)后恢复 S3 分词，从低并发(2w total)开始，逐步加并发并监控 step time.
 
@@ -70,7 +70,7 @@ WAITING: 1
 ```
 PHASE:        S3 分词已暂停（按用户令，等 S2 训练完成后恢复）
 已完成:       S3 调研报告(HTML+JSON+TSV) · UFW-L3去重验证0.0% · UFW-L3 symlink · D1+D2全部完成 · S3部分分词(FW 93/590=72.89B, Code-nothink 24/309=35.81B, Math 48/1184=70.81B, think-v0 20/352=29.75B) · UFW-L3(264B). 总~473.3B/1.5T(31.5%). 限流两轮后avg10≥8.0→暂停(Dec9 17:55).
-当前动作:     R3660 Dec9 19:04：监控轮。S3分词保持暂停（0 zombie进程, 产物完整: FW 101bin/93idx/93json, code-nothink 28/24/24, think-v0 24/20/20, math 56/48/48; extra .bin=partial writes from kill, resume时重跑). S2训练健康(iter≈432160/700k@18:34, step last=7.77s/avg10~7.9s, 0NaN, ckpt=432000). step已从~8.0s恢复到~7.9s(S3暂停后NFS I/O压力下降). 磁盘: /nas_inference 18T/28T(40%), /nas_train 184T/24T(89%), /nas_user 91T/23T(81%). 无异常.
+当前动作:     R3680 Dec9 19:10：监控轮。S3分词保持暂停（0 zombie进程, 产物完整: FW 93json/101bin/93idx, code-nothink 24/28/24, think-v0 20/24/20, math 48/56/48; extra .bin=partial writes from kill, resume时重跑). S2训练健康(iter≈432422/700k@19:10, step~7.7-8.5s(L2 eval运行中), loss=1.5645, 0NaN, ckpt=432000). 磁盘: /nas_inference 18T/28T(40%), /nas_train 184T/24T(89%), /nas_user 91T/23T(81%). 无异常.
 下一步:       等S2训练完成(~2027-01-03)后恢复S3分词，从低并发(2w total)开始逐步加并发并监控step time. 恢复后继续分词剩余shard(FW 497/590, Code 285/309, Math 1136/1184, think-v0 332/352).
 阻塞:         S3分词被用户令暂停（等S2训练完成~2027-01-03后恢复）
 ERROR_COUNT:  0
