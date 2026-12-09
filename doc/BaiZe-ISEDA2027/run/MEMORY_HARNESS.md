@@ -3,13 +3,22 @@
 WAITING: 0
 <!-- HEALTH: live gateway = :9100 (gw_proxy_dual PID 3566007). :9090 is RETIRED but has a port-forward to :9100 (HTTP 200). Do NOT restart :9090. -->
 ```
-PHASE:        9×200 run3 · predict RUNNING (arm4 139/200 + arm6 183/200, both ACTIVE) · eval ALL 9 arms DONE (45/43/88/42/68/56/89/70/59) · 1729/1800 predict (96.1%)
+PHASE:        9×200 run3 · predict RUNNING (arm4 148/200 + arm6 199/200, both ACTIVE) · eval ALL 9 arms DONE (45/43/88/42/68/56/89/70/59) · 1756/1800 predict (97.6%)
 已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS · run3 eval arm0-8 done · run3 predict 7 arms DONE (arm0-3,5,7,8=201/200)
-当前动作:     wake1056: arm4=139(+1 since wake1055) arm6=183(+2) both ACTIVE · arm4 run_single PID 1786222 on django-12143(735s ~12min) bun child 1786333 alive · arm6 run_single PID 2382062 on django-14053(237s ~4min) bun child 2383015 alive · :9100 HTTP 200 · no 429 · night shift 18:30 started but only arm4+arm6 have pending (7 arms DONE) → max 2-arm parallel
-下一步:       arm4(61 pending)+arm6(17 pending) predict 续跑 (ETA ~2.6h @0.5case/min combined → ~21:00 finish) → 完成后 re-eval arm4+arm6 → final 9×200 report
+当前动作:     wake1057: arm4=148(+9 since wake1056) arm6=199(+16, nearly DONE) both ACTIVE · arm4 run_single PID 1496185 on django-12406(59s glm-5.3-flash) · arm6 run_single PID 1496376 on django-14534(55s deepseek-v4-flash=personal key) · :9100 HTTP 200 · no 429 · arm4 has 5 empty+notok files (429-poison, is_predicted fix will auto-rerun)
+下一步:       arm4(52 pending) predict 续跑 (arm6 nearly done) → arm6 完成后 re-eval arm6 → arm4 完成后 re-eval arm4 → final 9×200 report
 阻塞:         无 · :9100 gw_proxy_dual PID 3566007 HTTP 200 healthy
 ERROR_COUNT:  0
 ```
+
+## ✅ wake1057 19:03 · arm4=148(+9) arm6=199(+16, nearly DONE) both ACTIVE · 1756/1800 (97.6%) · :9100 HTTP 200 · no 429
+
+- **arm4**: PID 370617 (~5.2h). 148/200, 52 pending (5 empty+notok=429-poison will auto-rerun via is_predicted fix). Latest pred @19:02:48 (django-12325, patch 2766B wall=227s). run_single PID 1496185 on django-12406 (59s, glm-5.3-flash=project key). ACTIVE ✅.
+- **arm6**: PID 1090903 (~65min since restart). 199/200, ~1 pending. Latest pred @19:02:56 (django-14500, patch 2477B wall=127s). run_single PID 1496376 on django-14534 (55s, deepseek-v4-flash=personal key). ACTIVE ✅. Will finish within minutes.
+- **gw_proxy**: :9100 HTTP 200 healthy (PID 3566007). Log shows only ConnectionResetError (client disconnects, normal), no 429.
+- **Night shift (18:30+)**: Only arm4+arm6 have pending (7 arms DONE ≥200). Max parallelism = 2 arms, both running. arm6 about to finish → arm4 will be sole remaining arm.
+- **ETA**: arm4 ~52 pending ÷ ~0.25/min (single arm) ≈ 3.5h → finish ~22:30. If arm6 finishes and no more arms to add, arm4 runs alone.
+- **用户询问 4 问答案**（wake1039-1056 已完整回答，本轮复核仍成立，详见 wake1055 条目）.
 
 ## ✅ wake1056 18:19 · arm4=139(+1) arm6=183(+2) both ACTIVE · 1729/1800 (96.1%) · :9100 HTTP 200 · no 429 · night shift
 
