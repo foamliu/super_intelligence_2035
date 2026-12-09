@@ -1,8 +1,8 @@
-WAITING: 0 — **🟢 训练长跑健康(iter≈429380/700k·step≈7.86s·0NaN·0skip·16GPU全活(.12 82-100%/.29 98-100%)·ckpt=428000(09:24)·next=430000(~13:43)·next10k=430k·L1 420k=59.38%·L2 420k=21.0%(gsm8k4/math4/he24/mbpp2/bbh64/mmlu28)·L1autoqueue(.12 PID3110126 1d22h)+L2autoqueue(.12 PID1025597 10h44m)alive等430k·.29 torchrun alive·disk 24T(89%)·cursor offset verified·S1S2 overlap实测4.848%·ETA~2027-01-03(24.7d)·下轮:训练看护·等430k(~13:43)→L1+L2 eval**
+WAITING: 0 — **🟢 训练长跑健康(iter≈429457/700k·step≈7.93s·0NaN·0skip·16GPU全活(.12 95-100%/.29 100%)·ckpt=428000(09:24)·next=430000(~13:47)·next10k=430k·L1 420k=59.38%·L2 420k=21.0%(gsm8k4/math4/he24/mbpp2/bbh64/mmlu28)·L1autoqueue(.12 PID3110126 1d22h)+L2autoqueue(.12 PID1025597 10h58m)alive等430k·.29 torchrun alive·disk 24T(89%)·cursor offset verified·S1S2 overlap实测4.848%·ETA~2027-01-03(24.7d)·下轮:训练看护·等430k(~13:47)→L1+L2 eval**
 
-> 📋 **#74600 心跳（12:26）· ✅ 监控轮·训练健康·两autoqueue alive等430k** · iter≈429380/700k(step 7.71-8.05s avg~7.86s·~920TFLOP/s/GPU·0NaN·0skip·16GPU全活.12 8卡82-100% 75GB/.29 8卡98-100% 75GB) · torchrun PID2003902 rank0(master_addr=10.239.2.12)·train.sh PID1987411(etime 2d07h14m) · BLEND_CURSOR_OFFSETS_JSON=cursor_offsets_350k_120shard.json verified · ckpt=428000(09:24·save-interval=2000)·next=430000(~13:43·ETA~1h17m)·next10k=430k · L2 autoqueue(PID1025597·alive 10h44m·skip 410k/420k done)·L1 autoqueue(PID3110126·alive 1d22h·done 420k)·等430k · L2 trend:410k=18.2%→420k=21.0%(+2.8pp) · L1 trend:410k=59.00%→420k=59.38% · S1S2 overlap实测=4.848%(理论4.85%✅·vs旧52.2%↓90.7%) · eval未拖训练✅ · disk /nas_train 89%(24T free)/nas_user 81%(23T free) · **下轮**:训练看护·等430k(~13:43)→L1+L2 eval
+> 📋 **#74750 心跳（12:36）· ✅ 监控轮·训练健康·两autoqueue alive等430k** · iter≈429457/700k(step 7.75-8.28s avg~7.93s·~910TFLOP/s/GPU·0NaN·0skip·16GPU全活.12 8卡95-100% 75GB/.29 8卡100% 75GB) · torchrun PID2003902 rank0(master_addr=10.239.2.12)·.29 torchrun PID3337202 rank1 · BLEND_CURSOR_OFFSETS_JSON=cursor_offsets_350k_120shard.json verified · ckpt=428000(09:24·save-interval=2000)·next=430000(~13:47·ETA~1h11m)·next10k=430k · L2 autoqueue(PID1025597·alive 10h58m·done 410k/420k)·L1 autoqueue(PID3110126·alive 1d22h·done 420k)·等430k · L2 trend:410k=18.2%→420k=21.0%(+2.8pp) · L1 trend:410k=59.00%→420k=59.38% · S1S2 overlap实测=4.848%(理论4.85%✅·vs旧52.2%↓90.7%) · eval未拖训练✅ · disk /nas_train 89%(24T free)/nas_user 81%(23T free) · **下轮**:训练看护·等430k(~13:47)→L1+L2 eval
 
-> 📦 #74350~#62700 心跳（12:20~08:05, ~20轮监控心跳 iter 429350→429380·step~7.8-8.0s·0NaN·两autoqueue存活等430k·eval未拖训练） → 已归档 daily-memories/2026-12-09.md
+> 📦 #74600~#62700 心跳（12:26~08:05, ~25轮监控心跳 iter 429350→429457·step~7.8-8.1s·0NaN·两autoqueue存活等430k·eval未拖训练） → 已归档 daily-memories/2026-12-09.md
 
 > 📦 #74100~#62700 心跳（12:13~08:05, ~15轮监控心跳·训练健康·两autoqueue存活等430k·eval未拖训练） → 已归档
 > 📦 #61600~#52900 心跳（07:42~04:09, ~20轮监控心跳 iter 427700→428900·step~7.6-8.3s·0NaN·两autoqueue存活·eval未拖训练） → 已归档
@@ -29,8 +29,8 @@ WAITING: 0 — **🟢 训练长跑健康(iter≈429380/700k·step≈7.86s·0NaN�
 
 > 📦 **#4200~#4085（2026-12-03~05, 600k专项21轮 iter 390610→410920）** → 已归档 daily-memories/2026-12-{02,03,04,05}.md。**结论**：600k BLOCKED(根因=DATA BLEND)·P0-1 packing=100%证伪data-blend主因·torch 2.9→2.8+cu129回退完成。
 
-## 进度快照（#74600 · 2026-12-09 12:26）· WAITING=0
-**production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · iter≈429380/700000(12:26) · step≈7.86s(7.71-8.05s) · 0NaN · 16GPU全活(.12 8卡82-100%/.29 8卡98-100%) · ckpt=428000·next=430000(~13:43)·next10k=430k · cursor offset env verified in torchrun process
+## 进度快照（#74750 · 2026-12-09 12:36）· WAITING=0
+**production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · iter≈429457/700000(12:36) · step≈7.93s(7.75-8.28s) · 0NaN · 16GPU全活(.12 8卡95-100%/.29 8卡100%) · ckpt=428000·next=430000(~13:47)·next10k=430k · cursor offset env verified in torchrun process
 **S1/S2 重叠 .npy 实测**：**✅ 已闭合(#5300·12-07令)** · .npy文档级实测重叠=4.1850%(3,749,783/89.6M) · 45 wrapping分片 · vs #4221旧52.2%降幅48.0pp/92.0%相对 · 交付: reports/s1s2_overlap_measured_9src_cursor.json + report_..._zh.html
 **ETA（口径定稿 2026-12-07 用户令）**：≈ **2027-01-03** · 剩余 ~273,998 step × 7.8 s ≈ 24.7 天 · 旧口径 `2026-12-25` 作废
 
@@ -45,7 +45,7 @@ WAITING: 0 — **🟢 训练长跑健康(iter≈429380/700k·step≈7.86s·0NaN�
 
 **当前数据口径**: TSV=`configs/blend_s2_preblend.tsv`(9src) · cursor=`cursor_offsets_350k_120shard.json` · 9src/120shard/web40/code40/math20
 
-**下一步**: 训练看护·等430k ckpt(~13:43)→L1+L2 eval启动
+**下一步**: 训练看护·等430k ckpt(~13:47)→L1+L2 eval启动
 
 ---
 
