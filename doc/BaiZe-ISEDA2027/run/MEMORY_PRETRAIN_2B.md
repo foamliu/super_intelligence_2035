@@ -1,6 +1,8 @@
-WAITING: 0 — **🟢 训练长跑健康(iter=436806/700k·step~7.8s·loss1.51·0NaN·0OOM·TB活跃2s·.12 8×70-100%/75GB+.29 8×93-100%/75GB·ckpt=436000·next=438000(~07:30)·next10k=440k(~11:50今日)·L1 430k=56.38%·L2 430k=18.17%·两autoqueue存活等440k·canary PASS·ETA~2027-01-03·下轮:等440k ckpt(~今日11:50)→L1+L2 eval**
+WAITING: 0 — **🟢 训练长跑健康(iter=436873/700k·step~7.91s·loss1.53·0NaN·0OOM·TB活跃1s·.12 8×78-100%/75GB+.29 8×96-100%/75GB·ckpt=436000·next=438000(~07:30)·next10k=440k(~11:51今日)·L1 430k=56.38%·L2 430k=18.17%·两autoqueue存活等440k·canary PASS·ETA~2027-01-03·下轮:等440k ckpt(~今日11:51)→L1+L2 eval**
 
-> 📋 **#133000 心跳（04:47·12-10）· ✅ 训练健康·iter=436806/700k(TB活跃2s·loss1.51·avg50=1.50·grad-norm0.085·lr1e-3·step~7.8s·0NaN·0OOM)** · .12 8×70-100%/75GB + .29 8×93-100%/75GB(master_addr=10.239.2.12·.12=rank0/.29=rank1) · L1 autoqueue(PID3110126 alive·etime2d15h·等440k) · L2 autoqueue(PID2611414 alive·etime14h·等440k) · ckpt=436000(03:04落盘)·next=438000(~07:30)·next10k=440k(~12-10 11:50) · L1 430k=56.38%·L2 430k=18.17% · S1S2 overlap=4.1850%(#5300闭合) · canary PASS · ETA~2027-01-03 · **下轮**:等440k ckpt(~今日11:50)→L1+L2 eval自动启动
+> 📋 **#134000 心跳（04:59·12-10）· ✅ 训练健康·iter=436873/700k(TB活跃1s·loss1.53·avg100step=7.91s·0NaN·0OOM)** · .12 8×78-100%/75GB + .29 8×96-100%/75GB(master_addr=10.239.2.12·.12=rank0/.29=rank1) · L1 autoqueue(PID3110126 alive·etime2d14h·等440k) · L2 autoqueue(PID2611414 alive·etime14h·等440k) · ckpt=436000(03:04落盘)·next=438000(~07:30)·next10k=440k(~12-10 11:51) · L1 430k=56.38%·L2 430k=18.17% · S1S2 overlap=4.1850%(#5300闭合) · canary PASS · ETA~2027-01-03 · **下轮**:等440k ckpt(~今日11:51)→L1+L2 eval自动启动
+
+> 📦 **#133000 心跳（04:47·12-10）· ✅ 训练健康·iter=436806/700k(step~7.8s·0NaN·0OOM)** → 已归档
 
 > 📦 **#132000 心跳（04:50·12-10）· ✅ 训练健康·iter≈436750/700k(TB活跃8s·step~7.8s·0NaN·0OOM)** · .12 8×95-100%/75GB + .29 8×96-100%/75GB · 两autoqueue存活等440k · ckpt=436000·next10k=440k(~11:40) · L1 430k=56.38%·L2 430k=18.17% · ETA~2027-01-03 → 已归档
 
