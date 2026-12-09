@@ -1,8 +1,8 @@
-WAITING: 0 — **🟢 训练长跑健康(iter=435374/700k·loss1.523·step~8.0s·grad-norm0.086·lr1e-3·0NaN·16GPU全活(.12 8×97-100%/75GB·.29 8×100%/75GB)·ckpt=434000(22:39落盘)·next=436000(~03:05)·next10k=440k(~12-10 12:00)·L1 430k=56.38%·L2 430k=18.17%·两autoqueue存活sleeping等440k·cursor offset verified·ETA~2027-01-03·下轮:等440k ckpt(~今日12:00)→L1+L2 eval**
+WAITING: 0 — **🟢 训练长跑健康(iter=435415/700k·loss1.464·grad-norm0.076·lr1e-3·0NaN·16GPU全活(.12 8×50-91%/75GB·.29 8×100%/75GB)·ckpt=434000(22:39落盘)·next=436000(~03:05)·next10k=440k(~12-10 12:00)·L1 430k=56.38%·L2 430k=18.17%·两autoqueue存活sleeping等440k·cursor offset verified·ETA~2027-01-03·下轮:等440k ckpt(~今日12:00)→L1+L2 eval**
 
-> 📋 **#106500 心跳（01:40·12-10）· ✅ 训练健康·iter=435374/700k·loss1.523·step~8.0s·grad-norm0.086·lr1e-3·0NaN·0OOM·等440k** · .12 8×97-100%/75GB + .29 8×100%/75GB(master_addr=10.239.2.12·.12=rank0/.29=rank1) · pretrain_launcher(PID2011684等·Dec07起) · TB last step=435374·lm_loss=1.5233·grad-norm=0.0862 · **ckpt=434000(22:39)**·next=436000(~03:05)·next10k=440k(~12-10 12:00) · L1 autoqueue(PID3110126 alive·等440k) · L2 autoqueue(PID2611414 alive·等440k) · L1 430k=56.38%·L2 430k=18.17% · S1S2 overlap=4.1850%(#5300闭合) · ETA~2027-01-03 · **下轮**:等440k ckpt(~今日12:00)→L1+L2 eval自动启动
+> 📋 **#107000 心跳（01:47·12-10）· ✅ 训练健康·iter=435415/700k·loss1.4642·grad-norm0.0764·lr1e-3·0NaN·0OOM·等440k** · .12 8×50-91%/75GB + .29 8×100%/75GB(master_addr=10.239.2.12·.12=rank0/.29=rank1) · pretrain_launcher(PID1987411·Dec09起) · TB last step=435415·lm_loss=1.4642 · **ckpt=434000(22:39)**·next=436000(~03:05)·next10k=440k(~12-10 12:00) · L1 autoqueue(PID3110126 alive·等440k) · L2 autoqueue(PID2611414 alive·等440k) · L1 430k=56.38%·L2 430k=18.17% · S1S2 overlap=4.1850%(#5300闭合) · ETA~2027-01-03 · **下轮**:等440k ckpt(~今日12:00)→L1+L2 eval自动启动
 
-> 📦 **#106000 心跳（01:32·12-10）· iter=435300/700k·step~8.0s·loss1.467·0NaN·等440k** → 已归档
+> 📦 **#106500 心跳（01:40·12-10）· iter=435374/700k·step~8.0s·loss1.523·0NaN·等440k** → 已归档
 
 > 📦 **#103500 心跳（01:14·12-10）· ✅ 训练健康·iter≈435176/700k·step~7.8s·loss1.448·0NaN·等440k** → 已归档
 
