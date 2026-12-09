@@ -3,13 +3,38 @@
 WAITING: 0
 <!-- HEALTH: live gateway = :9100 (gw_proxy_dual PID 3566007). :9090 is RETIRED but has a port-forward to :9100 (HTTP 200). Do NOT restart :9090. -->
 ```
-PHASE:        9×200 run3 · 429-poison rerun 8 arms PARALLEL · user inquiry ANSWERED (wake1039-1068) · arm4 119→171 recovering
-已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS · run3 eval arm0-8 done · user inquiry 4Q answered · is_predicted() patched (no more deletion)
-当前动作:     wake1075 22:06: 8 arms parallel RUNNING (7 run_verified_full predict + arm4 run_single). arm4=171/200 (was 119 at 13:04, recovering). All 8 run_single children alive (elapsed 35-1424s, all <1800s timeout). gw_proxy_dual PID 3566007 alive (32h). key2 429 intermittent → falls through to key1.
-下一步:       continue monitoring 8 arms → when arm4 hits 200 + 429-poison rerun done → re-eval all 9 arms → final 9×200 report
-阻塞:         无 · :9100 gw_proxy_dual PID 3566007 alive (32h) · ~711 poison + 29 arm4 pending = ~740 remaining · ETA ~32h
+PHASE:        9×200 run3 · 429-poison rerun 8 arms PARALLEL · Qiming Phase-1 PREP done (bun+clone+typecheck+test pass)
+已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS · run3 eval arm0-8 done · user inquiry 4Q answered · is_predicted() patched · Qiming env prep (bun 1.4.5 + clone + install + typecheck + 71 tests pass + docs/benchmarks.md read)
+当前动作:     wake1076 22:13: 8 arms parallel RUNNING (7 predict + arm4). arm4=174/200 (26 pending). arm6 DONE (199 has_patch + 1 ability_fail, 0 429poison). 711 429poison rerun in progress + 16 ability_fail (won't rerun) + 26 arm4 pending = 737 remaining. All 8 run_single children alive (elapsed 87-1698s, all <1800s). gw_proxy_dual PID 3566007 alive (32h52m). key2 429 intermittent → key1 carrying load.
+下一步:       continue monitoring 8 arms → when all 9 arms 200/200 + 0 429poison → re-eval all 9 → final 9×200 report → then Phase 1 Qiming batch (env ready)
+阻塞:         无 · ETA ~30h (737 cases / ~24 cases/h)
 ERROR_COUNT:  0
 ```
+
+## ✅ wake1076 22:13 · 8 arms parallel RUNNING · arm4 174/200 · 711 429poison rerun + 26 pending · Qiming PREP done
+
+- **429-poison rerun PROGRESS** (Python scan 22:13, per-case files only, excludes aggregate):
+  | arm | cases | has_patch | 429poison | ability_fail | pending | status |
+  |:--|:--|:--|:--|:--|:--|:--|
+  | 0 | 200 | 75 | 123 | 2 | 0 | rerunning |
+  | 1 | 200 | 76 | 120 | 3 | 0 | rerunning |
+  | 2 | 200 | 140 | 58 | 1 | 0 | rerunning |
+  | 3 | 200 | 77 | 122 | 0 | 0 | rerunning |
+  | 4 | 174 | 165 | 9 | 0 | 26 | recovering |
+  | 5 | 200 | 97 | 101 | 2 | 0 | rerunning |
+  | 6 | 200 | 199 | 0 | 1 | 0 | **DONE ✅** |
+  | 7 | 200 | 120 | 79 | 1 | 0 | rerunning |
+  | 8 | 200 | 95 | 99 | 6 | 0 | rerunning |
+  | **TOTAL** | | **1044** | **711** | **16** | **26** | 737 remaining |
+- **5min window**: arm1/4/5/7 produced files within 5min (active). arm0/2/3/8 on long-running cases (87-1698s elapsed, all <1800s timeout, will produce soon). arm6 DONE. NOT stalled.
+- **Gateway**: :9100 gw_proxy_dual PID 3566007 alive (32h52m). key2 (personal) 429 intermittent → falls through to key1 (project). ConnectionResetError on key1 = client disconnect after streaming (normal).
+- **Qiming Phase-1 PREP** (env ready, no eval started — Phase 0 not done):
+  - Bun 1.4.5 installed at `/home/app.e0031982/.bun/bin/bun`
+  - Qiming cloned to `/nas_train/app.e0031982/code/Qiming` (commit HEAD)
+  - `bun install` done (6 packages); `typecheck` clean; `bun test` = 71 pass / 0 fail
+  - `docs/benchmarks.md` read: SWE-bench = run inside instance container at `/testbed`, capture patch via `git diff --cached`, prediction JSON = `{instance_id, model_name_or_path, model_patch}`
+  - `packages/core/src/providers/openai.ts` read: Chat Completions streaming, `apiBase`+`apiKey`+`model` from `qiming.json` or env
+  - Next for Phase 1: write glue script to drive Qiming per-case (reuse 9-arm instance/prompt assembly), canary 1 case, then batch 200
 
 ## ✅ wake1075 22:06 · 8 arms parallel RUNNING · arm4 171/200 recovering · user inquiry ANSWERED
 
