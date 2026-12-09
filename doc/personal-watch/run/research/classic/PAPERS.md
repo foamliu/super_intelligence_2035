@@ -9,6 +9,7 @@
 > ⚠️ 首轮（11:3x）`api.semanticscholar.org` 连续返回 `HTTP 429 Too Many Requests`（两次实测）⇒ **S2 未查**，不写估算值；第二轮**未再请求 S2**（仍记为「未查」）。Google Scholar 本机不可达。**不同来源被引数口径不同，禁止跨源比较**。
 >
 > **元数据核验**：标题 / 首次提交日 均取自 arXiv 官方 API（`export.arxiv.org/api/query?id_list=...`，2026-11-11 两轮实测 `HTTP 200` + `application/atom+xml; charset=utf-8`，首轮 4/4、第二轮 4/4 = 累计 8/8）。
+**本轮快照**：累计 **746** 条（**r381 · 2026-12-09 21:0x +4 → 746**（承接 r380 的 #739–#742 = 742；B 轨补「多级图划分 METIS / 网格迷宫布线 Lee / 非切片布图 B*-tree / 布局合法化 Abacus」四处真空白，均非 arXiv、OpenAlex+Crossref 双源被引 + DOI，条目级查重 0 命中）：A Fast and High Quality Multilevel Scheme for Partitioning Irregular Graphs〔METIS · Karypis-Kumar〕`10.1137/S1064827595287997`（**6,752**/Crossref 4,251，SIAM J. Sci. Comput. 20(1):359–392，1998，Univ. Minnesota；coarsen→initial partition→uncoarsen/refine 多级划分，质量-速度兼具的 de-facto 基线，designflow/zhulong/harness）/ An Algorithm for Path Connections and Its Applications〔Lee maze routing〕`10.1109/TEC.1961.5219222`（**1,850**/Crossref 1,115，IRE/IEEE Trans. Electronic Computers EC-10(3):346–365，1961，MIT；网格障碍上 BFS 求最短路径的迷宫布线奠基，rip-up&reroute 的种子，designflow/zhulong/harness）/ B*-Trees: A New Representation for Non-Slicing Floorplans〔Chang et al.〕`10.1145/337292.337541`（**575**/Crossref 406，DAC 2000，pp.458–463，National Taiwan University；有序二叉树表示非切片布图 + contour 维护 O(n) 打包 + SA 搜索，与 #742 序列对互补，designflow/zhulong/harness）/ Abacus: Fast Legalization of Standard Cell Circuits with Minimal Movement〔Spindler et al.〕`10.1145/1353629.1353640`（**213**/Crossref 166，ISPD 2008，pp.47–53，TU Munich；行内插入 + 动态规划做最小位移合法化，全局布局后合法化标准基线，Crossref<500 按「本领域权威/方法论常青」收，designflow/zhulong/harness）；本轮归属：designflow +4 · harness +4 · zhulong +4 · pretrain/posttrain/vision/data/SLM 各 +0）
 **本轮快照**：累计 **742** 条（**r380 · 2026-12-09 18:0x +4 → 742**（承接 r379 的 #735–#738 = 738；B 轨补「平均互连线长/HPWL 估计 / 直角斯坦纳树 NP-完全性 / 图划分 KL / 布图规划序列对」四处真空白，均非 arXiv、OpenAlex+Crossref 双源被引 + DOI，条目级查重 0 命中）：Placement and average interconnection lengths of computer logic〔Donath〕`10.1109/tcs.1979.1084635`（**466**/Crossref 328，IEEE TCAS 1979，IBM Research；基于划分的期望平均线长上界，实际≈上界一半，线长/HPWL 估计奠基，data/harness/designflow）/ The Rectilinear Steiner Tree Problem is NP-Complete〔Garey-Johnson〕`10.1137/0132071`（**1,255**/Crossref 860，SIAM J. Appl. Math. 1977，Bell Labs；直角斯坦纳树最小长度 NP-完全，布线启发式正当性，designflow/harness/zhulong）/ An Efficient Heuristic Procedure for Partitioning Graphs〔Kernighan-Lin〕`10.1002/j.1538-7305.1970.tb01770.x`（**6,068**/Crossref 3,892，BSTJ 1970，Bell Labs；swap-pair 贪心 min-cut 划分，graph/hypergraph 划分奠基，designflow/zhulong/harness）/ VLSI module placement based on rectangle-packing by the sequence-pair〔Murata et al.〕`10.1109/43.552084`（**826**/Crossref 613，IEEE TCAD 1996，JAIST/Tokyo Tech；序列对有限解空间 + 模拟退火布图，ami49 验证，布图规划表示奠基，designflow/zhulong/harness）；本轮归属：designflow +4 · harness +4 · zhulong +3 · data +1 · pretrain/posttrain/vision/SLM 各 +0）
 **本轮快照**：累计 **730** 条（**r377 · 2026-12-09 09:0x +4 → 730**（承接 r376 的 #723–#726 = 726；B 轨补「寄存器重定时 / 吞吐性能模型 / 存储冗余可靠性 / 现代解析布局」四处空白，均非 arXiv、OpenAlex+Crossref 双源被引 + DOI，条目级查重 0 命中）：Retiming synchronous circuitry `10.1007/BF01759032`（**1,073** / Crossref 741，Algorithmica 1991，MIT / Defense Engineering Corp；跨组合逻辑搬移寄存器以最小化时钟周期/寄存器数/功耗的时序优化，差分约束 / 最小周期比多项式解，designflow/harness/zhulong）/ Roofline: an insightful visual performance model for multicore architectures `10.1145/1498765.1498785`（**3,539** / Crossref 2,224，Communications of the ACM 2009，LBNL / UC Berkeley；可达 FLOP/s = min(峰值算力, 带宽 × 算术强度)，用算术强度定位 compute-bound vs memory-bound，pretrain/harness/data）/ A case for redundant arrays of inexpensive disks (RAID) `10.1145/50202.50214`（**1,851** / Crossref 1,278，SIGMOD 1988，UC Berkeley；RAID 1–5 冗余配方 + MTTF/MTTDL 独立故障可靠性分析，data/harness）/ ePlace: Electrostatics-Based Placement Using Fast Fourier Transform and Nesterov's Method `10.1145/2699873`（**228** / Crossref 173，ACM TODAES 2015，UCSD / NCHU / Cadence；把 cell 当带电粒子求静电平衡，Poisson 方程 FFT 求解 + Nesterov 加速梯度做密度驱动全局布局，RePlAce/OpenROAD 现代解析布局方法学源头，Crossref<500 但按「方法论常青/本领域权威」收，designflow/zhulong/harness）；本轮归属：designflow +2 · zhulong +2 · harness +4 · data +2 · pretrain +1 · posttrain/vision/SLM 各 +0）
 **本轮快照**：累计 **726** 条（**r376 · 2026-12-09 06:0x +4 → 726**（承接 r375 的 #719–#722 = 722；B 轨补「组合 ATPG(PODEM/FAN) / 器件级功率-延迟模型(α 幂律) / 时钟分布网络」三处真空白，均非 arXiv、OpenAlex+Crossref 双源被引 + DOI，条目级查重 0 命中）：An Implicit Enumeration Algorithm to Generate Tests for Combinational Logic Circuits〔PODEM〕`10.1109/tc.1981.1675757`（**1,146** / Crossref 841，IEEE Trans. Computers 1981，IBM；path-oriented decision making 隐式枚举 + 从目标回溯到 PI，组合 ATPG 经典，designflow/harness/zhulong）/ On the Acceleration of Test Generation Algorithms〔FAN〕`10.1109/tc.1983.1676174`（**812** / Crossref 593，IEEE Trans. Computers 1983，Osaka/NEC；多次回溯 + 唯一敏化 + head line，把回溯停在 fanout 主干，ATPG 加速，designflow/zhulong/harness）/ Alpha-Power Law MOSFET Model and its Applications to CMOS Inverter Delay `10.1109/4.52187`（**1,834** / Crossref 1,309，IEEE JSSC 1990，Toshiba/UC Berkeley；α 幂律迁移率退化 + 统一延迟/功耗公式，早期时序-功耗估算，designflow/harness/data）/ Clock distribution networks in synchronous digital integrated circuits `10.1109/5.929649`（**528** / Crossref 362，Proc. IEEE 2001，U Rochester；H-tree/mesh/grid、skew/jitter、缓冲与 gating 的系统综述，时钟树/CTS 方法学常青，Crossref<500 但 OpenAlex>500、按「方法论常青/本领域权威」收，designflow/zhulong/harness）；本轮归属：designflow +4 · harness +4 · zhulong +3 · data +1 · pretrain/posttrain/vision/SLM 各 +0）
@@ -12285,3 +12286,64 @@
 | 与我们工作的关系 | **designflow（主 · 布图规划 / 模块摆放题判分）/ zhulong（次 · 布图阶段消融）/ harness（次 · 表示-搜索可复算）**。<b>动作</b>：① 布图题须声明**表示法（sequence-pair / B*-tree / 解析）与目标（面积 / 线长 / 固定轮廓）**，不同表示的解空间与最优性**不可混比**；② 判分应可复算「给定序列对 → 合法性 → 面积/线长」，适合做可执行题；③ 与 #739（线长估计）、#737/#733/#734（布局）、#702（GORDIAN）合成「布图规划 → 布局 → 线长评估」物理设计轴。 |
 | 首次收录 | **2026-12-09**（r380 · 18:0x） |
 | 核验状态 | OpenAlex **`200`**（826；article；IEEE TCAD 15(12):1518–1524；有 `abstract_inverted_index`〔核心句「each packing is represented by a pair of module name sequences, called a sequence-pair ... searching this space by simulated annealing ... the biggest MCNC benchmark ami49」〕）+ Crossref **`200`**（613；题名一致）+ DOI `10.1109/43.552084`；无 arXiv；PDF 因 IEEE 付费墙**未取**；条目级查重 0 命中。 |
+
+
+## 743. A Fast and High Quality Multilevel Scheme for Partitioning Irregular Graphs（多级图划分 · METIS）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | A Fast and High Quality Multilevel Scheme for Partitioning Irregular Graphs |
+| 作者（前 3） | George Karypis · Vipin Kumar（共 **2** 位；University of Minnesota〔作者长期任职；OpenAlex 机构字段未标，未据原文核〕） |
+| 年份 | **1998**（SIAM Journal on Scientific Computing, 20(1):359–392） |
+| 会议 / 期刊 | **SIAM Journal on Scientific Computing 1998**（OpenAlex source；Crossref 题名一致） |
+| 被引数 | **6,752**（OpenAlex `10.1137/S1064827595287997`，查询日 **2026-12-09**；Crossref = 4,251；≥500 满足高引判据） |
+| arXiv / DOI | 无 arXiv（1998 年）｜DOI <https://doi.org/10.1137/S1064827595287997> |
+| 一句话贡献 | 提出**多级（multilevel）图划分**三步：coarsen（重边收缩成更小图）→ 在小图上做初始划分 → uncoarsen 逐级投影回去并用 KL/FM 式局部精化；在数千至百万顶点的不规则图上兼得**高质量与快速度**，是 METIS 工具链与后续多级划分器的理论/工程基线。 |
+| 与我们工作的关系 | **designflow（主 · 划分 / 布局聚类题判分基线）/ zhulong（次 · 分区消融基线）/ harness（次 · min-cut 可复算基线）**。<b>动作</b>：① 划分题须与 #741 KL、#715 FM **分口径**报告（多级 vs 单级、coarsen 比例、精化轮数），不可混比；② 可把 METIS 作「高质量基线」，对比自研 / LLM 生成划分器的**质量-时间**曲线；③ 与 #702 GORDIAN、#733 FastPlace 的聚类/布局阶段联动。 |
+| 首次收录 | **2026-12-09**（r381 · 21:0x） |
+| 核验状态 | OpenAlex **`200`**（6,752；article；SIAM J. Sci. Comput. 20(1):359–392；有 `abstract_inverted_index`）+ Crossref **`200`**（4,251；题名一致）+ DOI `10.1137/S1064827595287997`；无 arXiv；PDF 因 SIAM 付费墙**未取**（一句话贡献据公认表述 + OpenAlex 摘要，未据原文逐字核）；条目级查重 0 命中。 |
+
+## 744. An Algorithm for Path Connections and Its Applications（网格迷宫布线 · Lee algorithm）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | An Algorithm for Path Connections and Its Applications |
+| 作者（前 3） | C. Y. Lee（共 **1** 位；机构**未核**〔OpenAlex 机构字段未标，不猜〕） |
+| 年份 | **1961**（IRE Transactions on Electronic Computers, EC-10(3):346–365） |
+| 会议 / 期刊 | **IRE Transactions on Electronic Computers 1961**（OpenAlex source；Crossref 题名一致） |
+| 被引数 | **1,850**（OpenAlex `10.1109/TEC.1961.5219222`，查询日 **2026-12-09**；Crossref = 1,115；≥500 满足高引判据） |
+| arXiv / DOI | 无 arXiv（1961 年）｜DOI <https://doi.org/10.1109/TEC.1961.5219222> |
+| 一句话贡献 | 以**广度优先搜索（BFS）**在含障碍的网格上逐层扩展求两地之间**最短路径**，即「迷宫布线（maze routing / Lee algorithm）」；是后续**详细布线**与 **rip-up & reroute** 全局/详细布线器的基本单元，也是网格寻路最早的系统化算法之一。 |
+| 与我们工作的关系 | **designflow（主 · 布线题判分 / 最短路径 oracle 基线）/ zhulong（次 · 布线阶段消融）/ harness（次 · 可复算最短路径）**。<b>动作</b>：① 布线题可把「网格 BFS 最短路径」作**可复算下界/oracle**，再做拥塞/多层/障碍约束扩展；② 与 #704 PathFinder（协商拥塞）、#740 RST-NP（布线 NP-完全性）合成「最短路径 → 协商/近似 → 启发式」布线轴；③ 判分须声明网格粒度、障碍与层数口径。 |
+| 首次收录 | **2026-12-09**（r381 · 21:0x） |
+| 核验状态 | OpenAlex **`200`**（1,850；article；IRE Trans. EC-10(3):346–365；有 `abstract_inverted_index`）+ Crossref **`200`**（1,115；题名一致）+ DOI `10.1109/TEC.1961.5219222`；无 arXiv；PDF 因 IEEE 付费墙**未取**；机构未标不猜；条目级查重 0 命中。 |
+
+## 745. B*-Trees: A New Representation for Non-Slicing Floorplans（非切片布图 · B*-tree 表示）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | B*-Trees: A New Representation for Non-Slicing Floorplans |
+| 作者（前 3） | Yun-Chih Chang · Yao-Wen Chang · Guang-Ming Wu（et al.，共 4 位含 Shu-Wei Wu；National Taiwan University〔Yao-Wen Chang 组〕；OpenAlex 机构字段归一为 National Yang Ming Chiao Tung University〔NYCU〕，如实标注） |
+| 年份 | **2000**（ACM/IEEE Design Automation Conference, DAC 2000, pp.458–463） |
+| 会议 / 期刊 | **DAC 2000**（OpenAlex source；Crossref 题名一致） |
+| 被引数 | **575**（OpenAlex `10.1145/337292.337541`，查询日 **2026-12-09**；Crossref = 406；≥500 满足高引判据） |
+| arXiv / DOI | 无 arXiv（2000 年）｜DOI <https://doi.org/10.1145/337292.337541> |
+| 一句话贡献 | 用**有序二叉树（B*-tree）**表示**非切片（non-slicing）**布图：左孩子放父块右侧、右孩子沿同一 x 向上堆叠，配合 **contour** 边界维护，可在 **O(n)** 内完成一次打包；在**模拟退火**下搜索该表示，得到紧凑布图。与 #742 的 **sequence-pair** 是两类互补的有限表示空间。 |
+| 与我们工作的关系 | **designflow（主 · 布图规划 / 模块摆放题判分）/ zhulong（次 · 布图阶段消融）/ harness（次 · 表示-搜索可复算）**。<b>动作</b>：① 布图题须声明**表示法（sequence-pair / B*-tree / 解析）与目标（面积/线长/固定轮廓）**，不同表示解空间与最优性**不可混比**；② 判分可复算「给定 B*-tree → 合法打包 → 面积/线长」，适合做可执行题；③ 与 #742（sequence-pair）、#739（线长估计）、#733/#734（布局）合成「布图规划 → 布局 → 线长评估」物理设计轴。 |
+| 首次收录 | **2026-12-09**（r381 · 21:0x） |
+| 核验状态 | OpenAlex **`200`**（575；conference-paper；DAC 2000 pp.458–463；有 `abstract_inverted_index`）+ Crossref **`200`**（406；题名一致；作者 Yun-Chih Chang / Yao-Wen Chang / Guang-Ming Wu / Shu-Wei Wu）+ DOI `10.1145/337292.337541`；无 arXiv；PDF 因 ACM 付费墙**未取**；条目级查重 0 命中（与 #742 序列对为不同工作）。 |
+
+## 746. Abacus: Fast Legalization of Standard Cell Circuits with Minimal Movement（布局合法化 · Abacus）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Abacus: Fast Legalization of Standard Cell Circuits with Minimal Movement |
+| 作者（前 3） | Peter Spindler · Ulf Schlichtmann · Frank M. Johannes（共 **3** 位；Technical University of Munich〔OpenAlex 机构逐条核〕） |
+| 年份 | **2008**（ACM International Symposium on Physical Design, ISPD 2008, pp.47–53） |
+| 会议 / 期刊 | **ISPD 2008**（OpenAlex source；Crossref 题名一致） |
+| 被引数 | **213**（OpenAlex `10.1145/1353629.1353640`，查询日 **2026-12-09**；Crossref = 166；**<500**，按「本领域权威 / 方法论常青」收） |
+| arXiv / DOI | 无 arXiv（2008 年）｜DOI <https://doi.org/10.1145/1353629.1353640> |
+| 一句话贡献 | 面向标准单元电路**全局布局后合法化（legalization）**：按行处理、用**算盘式（abacus）插入 + 动态规划**在保持单元次序的同时**最小化总位移**，兼顾速度与位移质量；是学术界与工业界**合法化步骤的标准基线**之一。 |
+| 与我们工作的关系 | **designflow（主 · 布局题「合法化」步骤判分基线）/ zhulong（次 · 全局布局→合法化消融）/ harness（次 · 位移/合法性可复算）**。<b>动作</b>：① 布局题若判「合法 + HPWL」，必须显式声明**合法化器与位移目标**（Abacus 最小位移 vs Tetris/其它），不可跨合法化器混比；② 可把 Abacus 作**确定性合法化 oracle**（给定放置 → 合法坐标 + 总位移），判分可复算；③ 与 #733 FastPlace、#734 detailed placement 合成「全局布局 → 合法化 → 详细布局」链。 |
+| 首次收录 | **2026-12-09**（r381 · 21:0x） |
+| 核验状态 | OpenAlex **`200`**（213；conference-paper；ISPD 2008 pp.47–53；机构 = Technical University of Munich）+ Crossref **`200`**（166；题名一致）+ DOI `10.1145/1353629.1353640`；无 arXiv；PDF 因 ACM 付费墙**未取**（一句话贡献据公认表述 + OpenAlex 摘要）；条目级查重 0 命中。 |

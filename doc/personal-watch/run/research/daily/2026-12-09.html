@@ -601,6 +601,73 @@
   </ul>
 </div>
 
+<h3 class="sec">B 轨 · r381 新增经典（4 篇 · 21:00 时窗 · 累计 746）· 补「多级划分 / 迷宫布线 / B*-tree 非切片布图 / 布局合法化」四处真空白</h3>
+<div class="card">
+  <h2>743. A Fast and High Quality Multilevel Scheme for Partitioning Irregular Graphs（多级图划分 · METIS）</h2>
+  <table class="kv">
+    <tr><th>一句话贡献</th><td>提出<b>多级（multilevel）图划分</b>三步：coarsen（重边收缩成更小图）→ 小图上初始划分 → uncoarsen 逐级投影并用 KL/FM 式局部精化；在数千至百万顶点的不规则图上兼得<b>高质量与快速度</b>，是 METIS 与后续多级划分器的理论/工程基线。</td></tr>
+    <tr><th>作者/机构</th><td>George Karypis · Vipin Kumar（University of Minnesota；OpenAlex 机构字段未标，如实标注）</td></tr>
+    <tr><th>出处 / 年份</th><td>SIAM Journal on Scientific Computing 20(1):359–392 · <b>1998</b></td></tr>
+    <tr><th>被引</th><td><b>6,752</b>（OpenAlex，查询 2026-12-09；Crossref 交叉 4,251；≥500 满足高引判据）</td></tr>
+    <tr><th>链接</th><td>DOI <a href="https://doi.org/10.1137/S1064827595287997">10.1137/S1064827595287997</a>（无 arXiv；PDF 因 SIAM 付费墙<b>未取</b>）</td></tr>
+    <tr><th>服务哪条线</th><td><b>designflow（划分/聚类题判分基线）/ zhulong（分区消融）/ harness（min-cut 可复算基线）</b>；划分题须与 #741 KL、#715 FM 分口径（多级 vs 单级、coarsen 比例、精化轮数），不可混比；可把 METIS 作高质量基线对比自研/LLM 划分器的质量-时间曲线。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>744. An Algorithm for Path Connections and Its Applications（网格迷宫布线 · Lee algorithm）</h2>
+  <table class="kv">
+    <tr><th>一句话贡献</th><td>以<b>广度优先搜索（BFS）</b>在含障碍的网格上逐层扩展求两点间<b>最短路径</b>，即「迷宫布线 / Lee algorithm」；是后续详细布线与 <b>rip-up &amp; reroute</b> 布线器的基本单元，也是网格寻路最早的系统化算法之一。</td></tr>
+    <tr><th>作者/机构</th><td>C. Y. Lee（独著；机构未核，OpenAlex 机构字段未标，不猜）</td></tr>
+    <tr><th>出处 / 年份</th><td>IRE Transactions on Electronic Computers EC-10(3):346–365 · <b>1961</b></td></tr>
+    <tr><th>被引</th><td><b>1,850</b>（OpenAlex，查询 2026-12-09；Crossref 交叉 1,115；≥500）</td></tr>
+    <tr><th>链接</th><td>DOI <a href="https://doi.org/10.1109/TEC.1961.5219222">10.1109/TEC.1961.5219222</a>（无 arXiv；PDF 因 IEEE 付费墙<b>未取</b>）</td></tr>
+    <tr><th>服务哪条线</th><td><b>designflow（布线题判分 / 最短路径 oracle 基线）/ zhulong（布线阶段消融）/ harness（可复算最短路径）</b>；布线题可把网格 BFS 最短路径作可复算下界/oracle，再叠加拥塞/多层/障碍；与 #704 PathFinder、#740 RST-NP 合成「最短路径 → 协商/近似 → 启发式」布线轴。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>745. B*-Trees: A New Representation for Non-Slicing Floorplans（非切片布图 · B*-tree 表示）</h2>
+  <table class="kv">
+    <tr><th>一句话贡献</th><td>用<b>有序二叉树（B*-tree）</b>表示<b>非切片布图</b>：左孩子放父块右侧、右孩子沿同一 x 向上堆叠，配合 <b>contour</b> 边界维护，可在 <b>O(n)</b> 内完成一次打包；在模拟退火下搜索该表示得紧凑布图。与 #742 的 <b>sequence-pair</b> 是两类互补的有限表示空间。</td></tr>
+    <tr><th>作者/机构</th><td>Yun-Chih Chang · Yao-Wen Chang · Guang-Ming Wu · Shu-Wei Wu（National Taiwan University〔Yao-Wen Chang 组〕；OpenAlex 机构字段归一为 NYCU，如实标注）</td></tr>
+    <tr><th>出处 / 年份</th><td>DAC 2000, pp.458–463 · <b>2000</b></td></tr>
+    <tr><th>被引</th><td><b>575</b>（OpenAlex，查询 2026-12-09；Crossref 交叉 406；≥500 满足高引判据）</td></tr>
+    <tr><th>链接</th><td>DOI <a href="https://doi.org/10.1145/337292.337541">10.1145/337292.337541</a>（无 arXiv；PDF 因 ACM 付费墙<b>未取</b>）</td></tr>
+    <tr><th>服务哪条线</th><td><b>designflow（布图规划/模块摆放题判分）/ zhulong（布图阶段消融）/ harness（表示-搜索可复算）</b>；布图题须声明表示法（sequence-pair / B*-tree / 解析）与目标（面积/线长/固定轮廓），不同表示解空间与最优性<b>不可混比</b>；判分可复算「B*-tree → 合法打包 → 面积/线长」。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>746. Abacus: Fast Legalization of Standard Cell Circuits with Minimal Movement（布局合法化 · Abacus）</h2>
+  <table class="kv">
+    <tr><th>一句话贡献</th><td>面向标准单元电路<b>全局布局后合法化</b>：按行处理、用<b>算盘式（abacus）插入 + 动态规划</b>在保持单元次序的同时<b>最小化总位移</b>，兼顾速度与位移质量；是合法化步骤的标准基线之一。</td></tr>
+    <tr><th>作者/机构</th><td>Peter Spindler · Ulf Schlichtmann · Frank M. Johannes（Technical University of Munich）</td></tr>
+    <tr><th>出处 / 年份</th><td>ISPD 2008, pp.47–53 · <b>2008</b></td></tr>
+    <tr><th>被引</th><td><b>213</b>（OpenAlex，查询 2026-12-09；Crossref 交叉 166；<b>&lt;500</b>，按「本领域权威/方法论常青」收）</td></tr>
+    <tr><th>链接</th><td>DOI <a href="https://doi.org/10.1145/1353629.1353640">10.1145/1353629.1353640</a>（无 arXiv；PDF 因 ACM 付费墙<b>未取</b>）</td></tr>
+    <tr><th>服务哪条线</th><td><b>designflow（布局题合法化步骤判分基线）/ zhulong（全局布局→合法化消融）/ harness（位移/合法性可复算）</b>；布局题判「合法+HPWL」须声明合法化器与位移目标（Abacus 最小位移 vs 其它），不可跨合法化器混比；Abacus 可作确定性合法化 oracle。与 #733 FastPlace、#734 detailed placement 合成「全局布局 → 合法化 → 详细布局」链。</td></tr>
+  </table>
+</div>
+
+<h3 class="sec">附录 · r381 取源 / 去重 / 回信 / 发信（可核验）</h3>
+<div class="card">
+  <ul>
+    <li><b>A 轨</b>：今日 <b>5/5 已满</b>（r374 收满）⇒ 本窗不新收 A。</li>
+    <li><b>B 轨取源</b>：METIS / Lee / B*-tree / Abacus 均先条目级查重（0 命中），且均非 arXiv ⇒ 以 <b>OpenAlex + Crossref 双源被引</b>（6,752/4,251、1,850/1,115、575/406、213/166）+ DOI 核验；前三 ≥500 直接满足高引判据，Abacus 213&lt;500 按「本领域权威/方法论常青」收；PDF 因 SIAM/IEEE/ACM 付费墙<b>未取</b>（一句话贡献据公认表述 + OpenAlex 摘要，未据原文逐字核）。</li>
+    <li><b>作者网</b>：+10 → 735（Karypis / Vipin Kumar / C. Y. Lee / Yun-Chih Chang / Yao-Wen Chang / Guang-Ming Wu / Shu-Wei Wu / Spindler / Schlichtmann / Johannes）；Yao-Wen Chang 邮箱 <code>ywchang@ntu.edu.tw</code> A 级已发信；其余无当前明文邮箱 ⇒ 只建档；X 239 不猜。</li>
+    <li><b>发信新提问 +1 → 312</b>（今日 <b>9/12</b>）：<b>#312 Yao-Wen Chang</b>〔B*-tree #745，<b>中文 252 汉字</b>，<code>ywchang@ntu.edu.tw</code> A 级，<code>SENT OK 21:03:51</code>〕；其余 9 位新作者邮箱未核 ⇒ 只建档不发（守「发得对」不猜地址）。</li>
+    <li><b>🆕 回信（IMAP 只读）</b>：INBOX <b>104</b>（103→104）；[104] <b>Brian Kernighan</b>〔Kernighan-Lin #741 / #311〕2026-12-09 19:58 回信<b>婉拒</b>（50 余年未涉图划分、细节不记得，建议自行实验）⇒ 摘录 <code>replies/kl-partitioning-bstj1970.md</code>；实质回信仍 <b>14 封/13 人 ≈4.49%</b>（14/312）+ 婉拒 2（Weinberger + Kernighan）= 回复 <b>16 封/15 人 ≈5.13%</b>（16/312）。</li>
+    <li><b>对各线的可执行建议</b>（B 轨 4 篇映射）：<br>
+      · <b>designflow</b>：① 划分题以 METIS（多级）作高质量基线，与 KL(#741)/FM(#715) 单级口径<b>分开报告</b>（据 #743）；② 布线题可用网格 BFS 最短路径作可复算<b>下界/oracle</b>，再叠拥塞/多层扩展（据 #744）；③ 布图题声明 <b>B*-tree vs sequence-pair(#742)</b> 表示法，判分复算「B*-tree→合法打包→面积/线长」（据 #745）；④ 布局题判「合法+HPWL」须声明合法化器与位移目标（Abacus 最小位移 vs 其它）（据 #746）。<br>
+      · <b>harness</b>：METIS 划分、Lee 最短路径、B*-tree 打包、Abacus 合法化均可<b>确定性复算</b> ⇒ 适合 oracle 型可执行判分。<br>
+      · <b>zhulong</b>：可把「划分器 / 布线器 / 布图表示 / 合法化器」作物理设计消融的<b>因变量</b>；跨口径 run 不得混比。<br>
+      · <b>data</b>：图/网格结构数据（网表、布局）作质量指标时须固定划分/网格口径（据 #743/#744）。<br>
+      · <b>pretrain / posttrain / vision</b>：本轮 <b>无</b> 新增可执行建议（不凑数）。</li>
+    <li><b>本期 news_ready / voice_ready</b>：均 0（B 轨经典非「大众科普」题材，不凑数）。</li>
+  </ul>
+</div>
+
 <footer>
   <p>research 线 · 双轨（A 最新论文 50% / B 经典论文 50% + 作者关系网 + 回信跟踪）｜ 本文件自包含、内联 CSS、零外部资源，可离线打开。</p>
   <p>推荐 = 待读线索，非结论；数字均论文作者自报、本线未复现。B 轨被引数来源 OpenAlex（查询 2026-12-09），Crossref 仅作交叉对照，<b>不同来源口径不同，禁止跨源比较</b>。</p>
