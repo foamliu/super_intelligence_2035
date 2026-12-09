@@ -5,8 +5,10 @@
 
 WAITING: 0
 
-> 🟢 **wake1338（2026-12-09 08:50 · standby 心跳 · 全量复验 PASS）**：三项活跃任务全闭合（与 wake1337 一致）。summary JSON 三件核实（`/nas_data/app.e0031982/eda_code_eval/`）：① `baseline_qwen4-35b-a3b_survey_run1_summary.json`=44.30% ② `baseline_qwen3.8-27b_survey_rerun_summary.json`=67.09% ③ `baseline_survey_mistral-24b_rerun_summary.json`=7.0%。HTML 报告✅（`reports/report_posttrain_progress_20261208_zh.html` 26KB）。无 eval/codegen 在跑（ps 确认）。3 serve UP（Qwen3.8-27B SGLang:8099 / Qwen4-35B-A3B vLLM:8098 / Mistral-24B vLLM:8095）。**大模型 survey 全部收口，任务书活跃任务清单全部完成。下一步：主线 SFT/RL 阻塞于 pretrain ckpt（ETA≈2027-01-02），standby**。
-> 📦 wake1337（2026-12-09 08:37 · standby 心跳 · 全量复验 PASS）→ 已被 wake1338 取代。要点同 wake1338。
+> 🟢 **wake1340（2026-12-09 09:10 · 运维令重启后首次执行 · 三项活跃任务全闭合）**：① Qwen4-35B-A3B eval 重新评分完成：`PYTHON=py310 python scripts/run_eval.py --generations ...074938.jsonl --benchmark benchmarks/EDA-Eval-pyAether/EDA-Eval-pyAether-158.jsonl` → **44.30%（70/158）**，eval output `20261209_0910_app.e0031982`，summary 更新 `baseline_qwen4-35b-a3b_survey_run1_summary.json`。② HTML 报告已存在且完整（`reports/report_posttrain_progress_20261208_zh.html` 26KB，含全 survey 横向对比+MCP BUG+CLINE_DATA_DIR BUG+沙盒方差根因+RL 负结果+卡点+计划）。③ batch 132110/132109 确认 stale（无 active 进程，last mod Dec8 13:45，61/18 code files 无 completed jsonl）；实际成功 rerun = 212847(Qwen3.8=67.09%)/212855(Mistral=7.0%) 已评分落盘。**大模型 survey 全部收口，任务书活跃任务清单全部完成。下一步：主线 SFT/RL 阻塞于 pretrain ckpt（ETA≈2027-01-02），standby**。
+> 📦 wake1339（2026-12-09 09:00 · standby 心跳 · 全量复验 PASS）→ 已被 wake1340 取代。要点同 wake1340。
+> 📦 wake1338（2026-12-09 08:50 · standby 心跳 · 全量复验 PASS）→ 已被 wake1339 取代。要点同 wake1339。
+> 📦 wake1336-1337（2026-12-09 08:23-08:37 · standby 心跳 · 全量复验 PASS）→ 已被 wake1338 取代。要点同 wake1338。
 > 📦 wake1336（2026-12-09 08:23 · standby 心跳 · 全量复验 PASS）→ 已被 wake1337 取代。要点同 wake1337。
 > 📦 wake1334-1335（2026-12-09 07:55-08:17 · standby 心跳 · 全量复验 PASS）→ 已被 wake1336 取代。要点同 wake1336。
 > 📦 wake1334（2026-12-09 07:55 · standby 心跳 · 全量复验 PASS）→ 已被 wake1335 取代。要点同 wake1335。

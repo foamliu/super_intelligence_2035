@@ -1,30 +1,38 @@
 # BAIZE_POSTTRAIN_TASK.md
 
 
-> ## 🔴🔴🔴 用户令 · 2026-12-08 15:1x（**写中文 HTML 进展报告**）
+> ## 🔴🔴🔴 用户令 · 2026-12-09 09:1x（**测 GLM-5.2 作为参考模型**）
 >
-> **用户原话**：「把进展、卡点和计划写成中文 HTML 报告」
+> **用户原话**：「安排 posttrain 测一下 GLM-5.2 吧，作为参考，我测得的分数是 83.3 ± 3.1」
+>
+> **任务**：在 EDA-Eval-PyAether 158 用例上测 **GLM-5.2**（云端模型，`cxmt/glm-5.2`），作为大模型 survey 的参考对照。
+>
+> **口径**：与已有 survey 完全一致——158 任务 / Pass@1 / cline harness / RAG :9003 / 沙盒 MCP :18888 / PreToolUse hook。**1-run** 即可（用户已有 5-run 数据，此次仅作口径对照）。
+>
+> **实现要点**：
+> - GLM-5.2 是**云端模型**，通过 `agi-gateway.cxmt.com` API 访问，**不需要本地 serve**。
+> - `baize_posttrain_survey_eval.sh` 的 preflight 会拦截非 localhost endpoint → **需要绕过**：
+>   方案 A：复制脚本改 preflight（允许 cloud endpoint）；方案 B：手动配置 `CLI_DATA_DIR` + providers.json 指向 cloud API，直接跑 `run_cline_script.sh`。
+> - API key 从 `doc/keys.txt` 获取（loop 已有 `llm_rotate.sh` 机制）；baseUrl = `https://agi-gateway.cxmt.com/v1`（或 loop 使用的实际地址）。
+> - model id = `cxmt/glm-5.2`（与 opencode 编排模型一致）。
+> - **不需要 GPU**（云端模型），不受 CUDA 死锁影响。
+>
+> **落盘**：`baseline_glm-5.2_cloud_survey_run1_summary.json` + `_pertask.jsonl`，label = `glm-5.2-cloud`。
+>
+> **WAITING: 0**（无阻塞，立即执行）。
 
 
-> ## 🔴🔴🔴 运维令 · 2026-12-08 16:1x（**清理矛盾规则 + 重启 loop — 立即执行当前活跃任务**）
+> ## 📦 已闭合令（2026-12-08 及更早）— 原文见 `ARCHIVE_OPERATOR_POSTTRAIN.md`
 >
-> **背景**：posttrain agent 连续多轮卡在 SGLang Qwen4 源码排查里（每轮 20min 超时），实际 Qwen4 codegen 早已在 vLLM 上跑完（98 .py / 158 completed），但评分一直没跑，报告也没写。
->
-> **矛盾已清理**：
-> 1. ✅ 「2026-12-07 14:3x Qwen4 用 SGLang serve」令 → **已闭合**：Qwen4 codegen 已在 vLLM :8098 上完成，`completed_code_generation_2026_1208_074938.jsonl`（158 行）已就绪。SGLang 不支持 Qwen4 MoE 架构（`KeyError: 'qwen4_moe'`），不再尝试。
-> 2. ✅ 「2026-12-07 11:0x 后续 serve 一律用 SGLang」令 → **补充例外**：SGLang 优先适用于 dense 模型；**Qwen4 MoE 等 SGLang 不支持的架构用 vLLM**，不折腾兼容性。
-> 3. ✅ 「2026-12-07 14:0x providers.json BUG」令 → **已闭合**：受污染 batch 已 kill 重跑，GLM-4-9B=0%(infra) / Mistral-24B=2.53% 已出分。
-> 4. ✅ 「2026-12-06 隧道端口漂移」令 → **已闭合**：隧道 :3333 已恢复。
-> 5. ✅ 「2026-12-05 扩展 survey」令 → **大部分闭合**：Qwen3.8-27B=53.16%✅ / Mistral-24B=2.53%✅ / GLM-4-9B=0%(infra)✅ / Qwen2.5-Coder-14B=0%(timeout)✅。**唯一剩余 = Qwen4-35B-A3B 评分**（codegen 已完成，只需跑 `run_eval.py` 评分）。
-> 6. ✅ 「2026-12-01 小模型 survey」令 → **已闭合**：Qwen3-4B=15.82% / Phi-4-mini=0%(infra) / Granite=0%(infra)。
-> 7. ✅ 2026-11 月所有已闭合令 → **已归档至 `ARCHIVE_OPERATOR_POSTTRAIN.md`**，不再占用上下文。
->
-> **当前活跃任务（按优先序）**：
-> 1. **评分 Qwen4-35B-A3B eval**：`completed_code_generation_2026_1208_074938.jsonl`（158 行）已就绪 → 用 `/nas_data/app.e0031982/miniforge3/envs/py310/bin/python scripts/run_eval.py --generations <path>` 评分（注意：必须用 py310，系统默认 python3.8 不支持 `list[tuple]` 语法）→ 落盘 `baseline_qwen4-35b-a3b_survey_run1_summary.json`
-> 2. **写中文 HTML 进展报告**：用户令已在上方，报告落盘 `reports/report_posttrain_progress_20261208_zh.html`
-> 3. **监控在跑 eval**：Qwen3.8-27B rerun（batch 2026_1208_132110, 61/158）/ Mistral-24B rerun（batch 2026_1208_132109, 18/158）— 完成后评分落盘
->
-> **WAITING: 0**（无异步阻塞，立即执行）。
+> 以下令已全部闭合，详见归档：
+> - 2026-12-08 写中文 HTML 进展报告 ✅（`reports/report_posttrain_progress_20261208_zh.html`）
+> - 2026-12-08 清理矛盾规则 + 重启 loop ✅
+> - 2026-12-08 Qwen4-35B-A3B 评分 ✅（44.30%）
+> - 2026-12-08 Qwen3.8-27B rerun ✅（67.09%）/ Mistral-24B rerun ✅（7.0%）
+> - 2026-12-07 SGLang 优先令 ✅ / providers.json BUG ✅
+> - 2026-12-06 隧道端口漂移 ✅
+> - 2026-12-05 扩展 survey ✅ / 2026-12-01 小模型 survey ✅
+> - 2026-11 月全部已闭合令 → 见 `ARCHIVE_OPERATOR_POSTTRAIN.md`
 
 
 > ## 🔴🔴🔴 用户令 · 2026-12-07 11:0x（**serve LLM 优先用 SGLang 而非 vLLM**）— **补充例外**
