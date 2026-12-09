@@ -88,12 +88,24 @@ ENDLIB 状态。
 - 口径变更登记：live_eval_changes.tsv 追加 1 行（fixture-norm 回滚 SNAME 损坏）。
 - 负结果照写：GdsLvlStructDiff 的 ENDLIB truncation 是预存在债，本次不修。
 
-## commit
+## commit / 落地状态
 
-EDA-Flow-Bench master: `designflow C: §1 SNAME→ENDEL 字节补丁回归修复 (4 file)，
-回滚 sweep 3ed16bd7d 对 SNAME(0x12) 的错误 0x11 替换，仅保留 version 5→600 patch。
-GDSBump2/PowerFill gate PASS + selftest green；GdsLvlStructDiff selftest green
-(ENDLIB truncation 预存在另记)。`
+本 session 独立发现并验证了该回归，并在工作树写入了与下述 sweep 相同的修复字节。
+**实际落地**：shard A bench-shardA auto-commit sweep `8a1f5a5d9` (2026-12-09
+11:58:46) 独立地把 4 个文件的 SNAME 还原（与本 session 的修复字节一致）。
+本 session 的 EDA-Flow-Bench commit `de0a20946` 因 sweep 先到，只顺带清掉了
+PGSplitNTN regen 残留的 2 个 `.bak_v600` 文件（concurrent session 预 staged 的
+deletion），未重复提交 GDS 字节。
+
+当前 HEAD：4 文件全部 SNAME 还原、ENDEL_bad=0、gate PASS、selftest green
+（GDSBump2 4/4 neg FAIL / GdsLvlStructDiff GOLD PASS + 6/6 neg FAIL / PowerFill
+check.py import OK）。全仓重扫 0 损坏。
+
+注：本 session commit `de0a20946` 的 message 写「SNAME fix (4 files)」但实际
+只删了 2 个 .bak（GDS 字节已由 sweep `8a1f5a5d9` 先一步落地）——message 与
+内容不符，已知瑕疵，commit 已 push 无法 amend。以本报告为准。
+
+live_eval_changes.tsv 登记行已提交（super_intelligence_2035 commit `1d1960883a`）。
 
 ## 教训
 
