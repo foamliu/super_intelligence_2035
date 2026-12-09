@@ -1,0 +1,20 @@
+{
+  "arm": "phi-4-mini_survey_run2",
+  "model": "Phi-4-mini-instruct",
+  "model_path": "/nas_data/app.e0031982/models/Phi-4-mini-instruct",
+  "served_model_name": "phi-4-mini",
+  "endpoint": "http://127.0.0.1:8097/v1",
+  "gpu": "GPU4(:8097)",
+  "parser": "phi4mini_native",
+  "serving_engine": "vLLM",
+  "run": 2,
+  "n_tasks": 158,
+  "n_pass": 0,
+  "pass_rate_pct": 0,
+  "pass_rate_fraction": 0,
+  "caliber": "A0_base_ragfix (has-RAG :9003 + sandbox reachable + no_sandbox prompt + cline harness + PreToolUse hook + -p 8 -n + 158 tasks + Pass@1 + 2500s + 1-run)",
+  "infra_failure": true,
+  "infra_reason": "parser_incompatible: phi4mini_native parser + custom chat template does not extract structured tool_calls. Model outputs tool calls as markdown ```bash run_commands(...)``` blocks but vLLM returns tool_calls=None. Confirmed via direct API test with explicit tools+tool_choice=auto. All 9 completed tasks failed with exit code 137 (SIGKILL after 1400-1500s in infinite loop). 0 .py files generated. Previous attempts with hermes parser also failed (0 .py files). This is an infra/harness failure, NOT a model capability conclusion.",
+  "batch_id": "2026_1209_213322",
+  "timestamp": "2026-12-09T22:15:00+08:00"
+}
