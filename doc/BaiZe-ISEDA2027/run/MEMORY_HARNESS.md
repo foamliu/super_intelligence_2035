@@ -1,15 +1,27 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-09 08:09:33)
+> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-09 08:14:36)
 ```
-PHASE:        9×200 run3 RUNNING · 95 pending (3 arms: arm4+arm6+arm7) · 1705/1800 done (94.7%)
+PHASE:        9×200 run3 RUNNING · 98 pending (3 arms: arm4=24+arm6=54+arm7=20) · 1702/1800 done (94.6%)
 已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS at run/reports/ · user order 21:2x COMPLETE
-当前动作:     wake989 08:05 · key1(project) RECOVERED (canary 200) · restarted arm4(PID 46191)+arm7(PID 67200) on dual-key :9100 · 3 arms running · key2 at 103% but gateway still serving · proxy sticky on key2, will failover to key1 when key2 429s
-下一步:       monitor 3 arms · 09:30 transition: kill arm4+arm7 (project key), keep arm6 on personal key · post-run3: eval all 9 arms + rerun empty patches + final report
-阻塞:         无 (key1 recovered, key2 over cap but still serving)
+当前动作:     wake990 08:13 · 3 arms running (arm4 PID46191, arm6 PID2238659, arm7 PID67200) · proxy :9100 HTTP 200 · 5min=103 calls 6.73M tok · key1=375.5M/500M=75.1% idle(0 calls/30min) · key2=110.5M/100M=110.5% still serving all traffic · 10min=6 predictions → ETA ~163min
+下一步:       monitor 3 arms · 09:30 transition: kill arm4+arm7 keep arm6 on personal key (1 arm day shift) · watch key1 to 80% (400M) · post-run3: eval all 9 arms + rerun empty patches + final report
+阻塞:         无 (proxy healthy, key2 over cap but still serving, key1 idle)
 ERROR_COUNT:  0
 ```
+
+## ✅ wake990 08:13 · run3 94.6% (1702/1800) · 98 pending (arm4=24 arm6=54 arm7=20) · proxy :9100 HTTP 200 · 5min=103 calls NOT stalled
+
+- **Cleared stale BLOCKED**: gateway :9100 is HTTP 200 (0.002s). Previous "gateway down (9090 unreachable)" was stale — :9090 is old per-arm proxy not in use; :9100 dual-key proxy (PID 3566007, 18.8h uptime) is the active one.
+- **3 arms RUNNING**: arm4 (PID 46191, django-13933, bun 326144, 13.8% CPU), arm6 (PID 2238659, django-13297, bun 188383, 7.1% CPU), arm7 (PID 67200, django-14017, bun 374960, 12.3% CPU). All actively producing patches.
+- **5min sliding window**: 103 calls, 6.73M tok, last=08:12:57. NOT stalled.
+- **10min throughput**: 197 calls, 11.94M tok, 6 predictions completed → ~0.6 cases/min → ETA 98/0.6 = ~163min ≈ 2.7h.
+- **Key1 (project)**: 375.5M/500M=75.1%. 0 calls in last 30min (proxy sticky on key2). 5h window rolling, budget will relax as old entries age out. Not a concern while key2 serves.
+- **Key2 (personal)**: 110.5M/100M=110.5% — over cap but still serving (589 calls/30min, 44.9M). If key2 429s, proxy failovers to key1 (75.1%, ~51min to 80% at last-hour rate).
+- **09:30 transition** (~77min away): kill arm4+arm7, keep arm6 (54 pending, most work). Day shift = 1 arm on personal key. arm7 (20 pending) + arm4 (24 pending) should mostly finish before 09:30 at current rate.
+- **21:2x user order**: COMPLETE — v3 report at `reports/report_harness_9way_ablation_run2_v3_zh.html`, DEDUPE_PASS (900/900, dup_dropped=0).
+- **CPU/MEM**: max bun 13.8% / 0.25GB. Load normal. All within limits.
 
 ## ✅ wake989 08:05 · run3 94.7% (1705/1800) · 3 arms RUNNING (arm4+arm6+arm7) · key1 RECOVERED · key2 at 103% but still serving
 
