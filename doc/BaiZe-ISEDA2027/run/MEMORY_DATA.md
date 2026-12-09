@@ -72,8 +72,8 @@ WAITING: 1
 ```
 PHASE:        S3 分词已暂停（按用户令，等 S2 训练完成后恢复）
 已完成:       S3 调研报告(HTML+JSON+TSV) · UFW-L3去重验证0.0% · UFW-L3 symlink · D1+D2全部完成 · S3部分分词(FW 93/590=72.89B, Code-nothink 24/309=35.81B, Math 48/1184=70.81B, think-v0 20/352=29.75B) · UFW-L3(264B). 总~473.3B/1.5T(31.5%). 限流两轮后avg10≥8.0→暂停(Dec9 17:55). ✅partial .bin清理完成(24文件/48.5GB, 4源dir全CLEAN). ✅S3_RESUME_PLAN.md created(含恢复命令+并发ramp-up+分布方案). ✅原始parquet全部验证在盘(590+309+352+1184).
-当前动作:     R6850 唤醒复验(Dec10 01:31)：S2训练健康(latest ckpt=iter_0434000 Dec9 22:39, ckpt delta 432k→434k=15960s/2000步=7.98s, est iter~435.3k/700k, 剩余~264.7k步×7.98s≈24.5天, ETA~2027-01-04). 4×pretrain_launcher全活(PID 2183974-977, Dec07启动, 8GPU 94-100%util ~75GB/卡). S3产物完整(4源bin==idx==json全CLEAN: fineweb 93/93/93, code-nothink 24/24/24, think-v0 20/20/20, math 48/48/48). UFW-L3 154 idx intact. 0分词进程. 磁盘: /nas_inference 40%(28T free), /nas_train 89%(24T free), /nas_user 81%(23T free). 无新用户令/ops命令(data线; inbox 356-357均posttrain/vision). 状态无变化.
-下一步:       等S2训练完成(~2027-01-04)后恢复S3分词，从低并发(2w total)开始，逐步加并发并监控step time.
+当前动作:     R6890 唤醒复验(Dec10 01:40)：S2训练健康(iter=435332/700k per pretrain #106500 01:35, step~8.0s, loss1.48, 0NaN, ckpt=434000 Dec9 22:39, next=436000~03:05, next10k=440k~12:00→L1+L2 eval, ETA~2027-01-03). 8×pretrain_launcher全活(PID2011677-682, Dec07起, etimes~246k). S3产物完整(4源bin==idx==json全CLEAN: fineweb 93/93/93, code-nothink 24/24/24, think-v0 20/20/20, math 48/48/48). UFW-L3 154 idx intact. 0分词进程. S3_RESUME_PLAN.md在盘. 磁盘: /nas_inference 40%(28T free), /nas_train 89%(24T free), /nas_user 81%(23T free). ops inbox 355-357均posttrain/vision(非data线). 状态无变化.
+下一步:       等S2训练完成(~2027-01-03)后恢复S3分词，从低并发(2w total)开始，逐步加并发并监控step time.
 阻塞:         S3分词被用户令暂停（等S2训练完成~2027-01-03后恢复）
 ERROR_COUNT:  0
 ```
