@@ -1,15 +1,23 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-09 11:06:03)
 ```
-PHASE:        9×200 run3 PAUSED · 41 pending (arm4=5+arm6=36) · 1759/1800 done (97.7%) · 7 arms DONE · all predict killed (both keys 429)
-已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS at run/reports/ · user order 21:2x COMPLETE
-当前动作:     wake1016 11:04 · killed arm6 (was churning empty 429 patches, 5 destroyed files deleted) · both keys 429 (key1 resets ~13:52, key2 resets ~11:27) · watcher script running (PID 180243) auto-restarts arm6 when key2 OK, arm4 when key1 OK
-下一步:       watcher auto-starts arm6 ~11:27 + arm4 ~13:52 → 41 pending done → eval 9 arms → rerun empty patches → final 9×200 report
-阻塞:         both API keys 429-exhausted (key1 2h51m / key2 26min) · watcher polls every 30s
+PHASE:        9×200 run3 · predict PAUSED (41 pending arm4=5 arm6=36) · eval RUNNING (arm0 in progress, 7 arms queued) · 1759/1800 predict done (97.7%)
+已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS · run3 predict 97.7%
+当前动作:     wake1017 11:17 · both keys 429 (key2 resets ~11:28, key1 ~13:53) · watcher PID 180243 armed · launched eval_ablate_run3.sh (PID 1089054) in background — evals 7 done arms (0-3,5,7,8) while keys 429 · arm0 eval running (72 non-empty patches, 8 docker workers)
+下一步:       monitor eval progress + watcher auto-restarts arm6/arm4 when keys recover → predict complete → eval arm4/arm6 → rerun empty patches → final 9×200 report
+阻塞:         both API keys 429-exhausted (key1 ~2h45m / key2 ~20min) · eval is local (no key needed) · watcher polls every 30s
 ERROR_COUNT:  0
 ```
+
+## ✅ wake1017 11:17 · run3 predict PAUSED (41 pending) · eval RUNNING in background · both keys 429 · watcher armed
+
+- **Eval launched** (`eval_ablate_run3.sh`, PID 1089054, setsid background): evals 7 done arms (0,1,2,3,5,7,8) while keys are 429. arm0 started — 72 non-empty patches, 8 docker workers. Each arm ~200 cases with ~70-100 non-empty patches. Script logs to `swebench_verified_full/eval_ablate_run3.log`.
+- **Key status (11:08 test)**: key1 (project) 429 "等待2小时45分钟" → resets ~13:53. key2 (personal) 429 "等待20分钟" → resets ~11:28.
+- **Watcher** (PID 180243, `wait_and_restart_arms.sh`): polls both keys every 30s. key2 OK → starts arm6 (36 pending). key1 OK → starts arm4 (5 pending). Both use GW_PROXY_PORT=9100 (dual-key proxy, PID 3566007, healthy HTTP 200).
+- **Progress**: arm0-3/5/7/8 = 201/200 each (DONE). arm4 = 195/200 (5 pending). arm6 = 164/200 (36 pending). Total 1759/1800 (97.7%).
+- **CPU/MEM**: eval python 11.7% / docker containers running. Within limits.
+- **Post-run3 plan**: eval 9 arms (in progress) → rerun empty patches → final 9×200 report.
 
 ## ✅ wake1016 11:04 · run3 PAUSED · 41 pending (arm4=5 arm6=36) · both keys 429 · killed arm6 (was churning empty patches) · watcher auto-restart armed
 
