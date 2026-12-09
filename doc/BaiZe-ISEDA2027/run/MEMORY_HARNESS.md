@@ -1,40 +1,40 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-<!-- HEALTH: live gateway = gw_proxy_dual PID 1565519, alive 4163s. 8 predict processes RUNNING. -->
+<!-- HEALTH: live gateway = gw_proxy_dual PID 1565519, alive 4900s+. 8 predict processes RUNNING. -->
 ```
 PHASE:        9×200 run3 · Phase-0 429-poison rerun 8 arms RUNNING · arm6 DONE · Qiming Phase-1 glue scripts READY · run3 report script READY
 已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS · run3 eval arm0-8 done · user inquiry 4Q answered · is_predicted() patched · Qiming env prep (bun 1.4.5 + clone + install + typecheck + 71 tests pass) · Qiming glue scripts (run_qiming_predict.py + run_qiming_eval.py) · gen_report_9way_200_run3.py written + tested
-当前动作:     wake1108 03:06: 8 arms RUNNING (0,1,2,3,4,5,7,8). arm6 DONE. 620 empty (604 poison + 16 ability). 1180/1800 has_patch. Gateway 179 reqs/5min. Token 5h: key1=64.0M/500M=12.8%, key2=103.9M/100M=103.9%(OVER, 429 fallback to key1 works). ETA ~12h → ~15:00 12-10 (09:30 switch will extend to ~12-11 00:00).
+当前动作:     wake1109 03:12: 8 arms RUNNING (0,1,2,3,4,5,7,8). arm6 DONE. 616 empty (600 poison + 16 ability). 1184/1800 has_patch. Gateway 144 reqs/5min. Token 5h: 159M/600M combined. Throughput ~50 cases/h (45 files modified last 1h, 35 with patch). ETA ~10h night → 09:30 switch extends to ~12-10 21:00~12-11 00:00.
 下一步:       monitor 8 arms → 全 9 臂 200/200 + 0 poison → 重评 9 臂 → run gen_report_9way_200_run3.py → final 9×200 report → Phase 1 Qiming canary + batch
-阻塞:         无（processes healthy, 179 reqs/5min, key1 budget 12.8%）
+阻塞:         无（processes healthy, 144 reqs/5min, token budget 26.5%）
 ERROR_COUNT:  0
 ```
 
-## ✅ wake1108 03:06 · 8 arms RUNNING · arm6 DONE · 620 empty (604 poison + 16 ability) · 1180/1800 has_patch · ETA ~12h
+## ✅ wake1109 03:12 · 8 arms RUNNING · arm6 DONE · 616 empty (600 poison + 16 ability) · 1184/1800 has_patch · ETA ~10h night
 
-- **429-poison rerun PROGRESS** (Python scan 03:06, individual case files only):
+- **429-poison rerun PROGRESS** (Python scan 03:12, individual case files, list-wrapped dicts handled):
   | arm | has_patch | empty | poison | ability | status |
   |:--|:--|:--|:--|:--|:--|
   | 0 | 94 | 106 | 104 | 2 | active |
-  | 1 | 92 | 108 | 105 | 3 | active |
-  | 2 | 154 | 46 | 45 | 1 | active |
+  | 1 | 93 | 107 | 104 | 3 | active |
+  | 2 | 155 | 45 | 44 | 1 | active |
   | 3 | 91 | 109 | 109 | 0 | active |
   | 4 | 181 | 19 | 19 | 0 | active |
-  | 5 | 117 | 83 | 81 | 2 | active |
+  | 5 | 118 | 82 | 80 | 2 | active |
   | 6 | 199 | 1 | 0 | 1 | **DONE ✅** |
   | 7 | 138 | 62 | 61 | 1 | active |
-  | 8 | 114 | 86 | 80 | 6 | active |
-  | **TOTAL** | **1180** | **620** | **604** | **16** | **ETA ~12h** |
-- **Progress since wake1107 (02:58)**: +11 has_patch, -11 empty. ~50 files/h throughput.
-- **Gateway**: gw_proxy_dual PID 1565519 alive (4163s). 179 reqs/5min, 340 reqs/10min. key2 (personal) 429 fallback to key1 (project) working.
-- **Token budget 5h**: key1=64.0M/500M=12.8%, key2=103.9M/100M=103.9% (OVER, fallback works). Combined=167.8M/600M=28.0%.
-- **ETA**: 604 poison / 50 per hour ≈ 12.1h → ~15:00 12-10. ⚠️ 09:30 daytime switch (3 arms) will slow to ~19/h; realistic ETA ~12-11 00:00.
+  | 8 | 115 | 85 | 79 | 6 | active |
+  | **TOTAL** | **1184** | **616** | **600** | **16** | **ETA ~10h night** |
+- **Progress since wake1108 (03:06)**: +4 has_patch, -4 empty. ~50 cases/h throughput (45 files modified last 1h, 35 with patch).
+- **Gateway**: gw_proxy_dual PID 1565519 alive (4900s+). 144 reqs/5min, 200 reqs/10min. key2 (personal) 429 fallback to key1 (project) working.
+- **Token budget 5h**: combined 159M/600M = 26.5%.
+- **ETA**: 600 poison / 50 per hour ≈ 12h night-only. ⚠️ 09:30 daytime switch (3 arms) will slow to ~19/h; realistic ETA ~12-10 21:00 ~ 12-11 00:00.
 - **Phase-0 workflow**: 全 9 臂 200/200 + 0 poison → 重评 9 臂 → `python3 gen_report_9way_200_run3.py` → commit+push → `git show origin/main:` verify.
 - **Old eval results** (eval_ablate_*_run3*.json from 12-09 11:24–13:50) are INVALID (分母不齐), must re-eval after rerun completes.
 - **Qiming Phase-1** prep done (bun 1.4.5 + clone + glue scripts run_qiming_predict.py + run_qiming_eval.py), blocked on Phase-0 per user令 (「没做完不许起 Qiming」).
 
-> 📦 wake1106~wake1068 (02:50~20:54 12-09) 心跳原文 → daily-memories-harness/2026-12-09-late.md
+> 📦 wake1108~wake1068 (03:06~20:54 12-09) 心跳原文 → daily-memories-harness/2026-12-09-late.md
 
 ### 每轮唤醒必检
 
