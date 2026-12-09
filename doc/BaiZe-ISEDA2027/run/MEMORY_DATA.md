@@ -12,9 +12,9 @@ WAITING: 1
 > - **IFM Math math-dialogue**: 48/1184 json DONE (70.81B tok) + 56 .bin + 48 .idx. 5 partial .bin (s48-s52). 输出 `/nas_inference/app.e0031982/s3_tokenized/ifm_math_dialogue/`
 > - **UFW-L3** (已分词, symlinked): 154 shards × 1.7B tok = 264B tok, symlink → `/nas_env/app.e0031982/baize-data/full_ufw_l3/` (R3756 确认 intact, 154 idx)
 > - **S3 token 合计**：209.27B (4源: 72.89+35.81+29.75+70.81) + 264B (UFW-L3) = ~473.3B / 1.5T 目标 (31.5%)（4:4:2 = web 600B / code 600B / math 300B）
-> - **resume 前清理**：20 个 partial .bin（无 idx/json）需删除后从对应 shard 重新分词
+> - **✅ resume 前清理已完成（R3756, Dec9 20:05）**：24 个 partial .bin（无 idx/json）已全部删除（48.5GB freed）。4 源目录现 bin==idx==json 全 CLEAN：fineweb 93/93/93、ifm_code_no_thinking 24/24/24、ifm_code_thinking_v0 20/20/20、ifm_math_dialogue 48/48/48。S2 完成后可直接从对应 shard 续跑，无需额外清理。
 > - **限流令执行记录**：① R3320 Dec9 17:30: 第一轮(8w→4w, 4w→2w) ② R3340 Dec9 17:42: avg10=7.96s → 第二轮(4w→2w, 2w→1w) ③ R3340 Dec9 17:50: avg10=8.001s ≥8.0 → **暂停全部**.
-> - **S2 训练健康**（实测 Dec9 19:57）：ckpt iter_0432000(18:13落盘), iter≈432,790/700k, 8 GPU(.12) 88-100% util ~75GB/卡, torchrun PID2003902 + 4× pretrain_launcher PID2011677-680(.12) + ssh worker to .29 running since Dec07. **L2 eval mbpp 已结束**。step time avg10=**7.915s**（master log last10: 7.70-8.04s），较暂停时 ~8.0s 略有回落但仍高于早期 baseline ~7.7s。**S3 分词暂停决策正确**：baseline 已 ~7.9s，加任何 tokenization I/O 必然超 8.0 阈值. 剩余~267k step × 7.9s ≈ 24.4 天, ETA~2027-01-03. next ckpt=434000(~22:30).
+> - **S2 训练健康**（实测 Dec9 20:05 via pretrain loop log #86800）：iter≈432,826/700k, step avg=7.85s (last5 7.70-8.01s), loss=1.5248, 16GPU全活(.12 8×95-100% + .29 7×100%+1×0%间歇), ckpt=432000(18:13落盘), next=434000(~22:30). **baseline step 已 ~7.85s，加任何 tokenization I/O 必超 8.0 阈值 → S3 暂停决策正确**. 剩余~267k step × 7.85s ≈ 24.3 天, ETA~2027-01-03.
 > - **磁盘**：/nas_inference 18T used/28T free (40%), /nas_train 184T/24T free(89%), /nas_user 91T/23T free(81%).
 > - **下一步**：等 S2 训练完成(~2027-01-03)后恢复 S3 分词，从低并发(2w total)开始，逐步加并发并监控 step time.
 
@@ -70,9 +70,9 @@ WAITING: 1
 
 ```
 PHASE:        S3 分词已暂停（按用户令，等 S2 训练完成后恢复）
-已完成:       S3 调研报告(HTML+JSON+TSV) · UFW-L3去重验证0.0% · UFW-L3 symlink · D1+D2全部完成 · S3部分分词(FW 93/590=72.89B, Code-nothink 24/309=35.81B, Math 48/1184=70.81B, think-v0 20/352=29.75B) · UFW-L3(264B). 总~473.3B/1.5T(31.5%). 限流两轮后avg10≥8.0→暂停(Dec9 17:55).
-当前动作:     R3790 Dec9 19:57：监控轮。S3分词保持暂停（0 tokeniz/download进程, 产物完整: FW 93json/101bin/93idx+8partial, code-nothink 24/28/24+4partial, think-v0 20/24/20+4partial, math 48/56/48+8partial; partial .bin无idx/json=kill残留,resume时重跑). UFW-L3 symlink intact(154 idx). S2训练健康(ckpt=iter_0432000 18:13落盘, iter~432,790/700k, 8GPU .12 88-100% ~75GB, torchrun+4×pretrain_launcher running, ETA~2027-01-03). **step time avg10=7.915s**（master log last10: 7.70-8.04s, 较暂停时~8.0s略回落但仍>7.8s target）. next ckpt=434000(~22:30). 磁盘: /nas_inference 18T/28T(40%), /nas_train 184T/24T(89%), /nas_user 91T/23T(81%). 无异常.
-下一步:       等S2训练完成(~2027-01-03)后恢复S3分词，从低并发(2w total)开始逐步加并发并监控step time. 恢复后先清理partial .bin(无idx/json), 再继续分词剩余shard(FW 497/590, Code 285/309, Math 1136/1184, think-v0 332/352).
+已完成:       S3 调研报告(HTML+JSON+TSV) · UFW-L3去重验证0.0% · UFW-L3 symlink · D1+D2全部完成 · S3部分分词(FW 93/590=72.89B, Code-nothink 24/309=35.81B, Math 48/1184=70.81B, think-v0 20/352=29.75B) · UFW-L3(264B). 总~473.3B/1.5T(31.5%). 限流两轮后avg10≥8.0→暂停(Dec9 17:55). ✅partial .bin清理完成(24文件/48.5GB, 4源dir全CLEAN).
+当前动作:     R3790 Dec9 20:05：监控轮+清理。S3分词保持暂停（0 tokeniz进程, pretrain_launcher的tokenizer-path为误匹配）。✅已清理24个partial .bin kill残留(无idx/json, 48.5GB freed), 4源dir现bin==idx==json全CLEAN: FW 93/93/93, code-nothink 24/24/24, think-v0 20/20/20, math 48/48/48. UFW-L3 symlink intact(154 idx). S2训练健康(iter~432,826/700k, step avg=7.85s last5=7.70-8.01s, 16GPU全活, ckpt=432000 18:13落盘, next=434000~22:30, ETA~2027-01-03). 磁盘: /nas_inference 18T/28T(40%), /nas_train 184T/24T(89%), /nas_user 91T/23T(81%). 无异常.
+下一步:       等S2训练完成(~2027-01-03)后恢复S3分词，从低并发(2w total)开始逐步加并发并监控step time. partial .bin已清理完毕, 恢复后直接继续分词剩余shard(FW 497/590, Code 285/309, Math 1136/1184, think-v0 332/352).
 阻塞:         S3分词被用户令暂停（等S2训练完成~2027-01-03后恢复）
 ERROR_COUNT:  0
 ```
