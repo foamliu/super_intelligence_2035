@@ -1,6 +1,7 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
+> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-09 15:53:56)
 ```
 PHASE:        9×200 run3 · predict RUNNING (arm4 122/200 + arm6 165/200, both ACTIVE) · eval ALL 9 arms DONE (45/43/88/42/68/56/89/70/59) · 1687/1800 predict (93.7%)
 已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS · run3 eval arm0-8 done · run3 predict 7 arms DONE (arm0-3,5,7,8=200/200)
