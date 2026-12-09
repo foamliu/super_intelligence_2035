@@ -71,7 +71,7 @@ WAITING: 1
 ```
 PHASE:        S3 分词已暂停（按用户令，等 S2 训练完成后恢复）
 已完成:       S3 调研报告(HTML+JSON+TSV) · UFW-L3去重验证0.0% · UFW-L3 symlink · D1+D2全部完成 · S3部分分词(FW 93/590=72.89B, Code-nothink 24/309=35.81B, Math 48/1184=70.81B, think-v0 20/352=29.75B) · UFW-L3(264B). 总~473.3B/1.5T(31.5%). 限流两轮后avg10≥8.0→暂停(Dec9 17:55). ✅partial .bin清理完成(24文件/48.5GB, 4源dir全CLEAN).
-当前动作:     R4350 Dec9 21:21：监控轮复验。S3分词保持暂停(0 tokeniz进程, ps确认). 4源dir全CLEAN复验(bin==idx==json: FW 93/93/93, code-nothink 24/24/24, think-v0 20/20/20, math 48/48/48). UFW-L3 intact(/nas_env/full_ufw_l3, 154 idx). S2训练健康(pretrain_launcher PID 2011679-682 alive Dec07起, pretrain MEMORY 显示 iter~430k/700k, @430k L1=56.38%/L2 Avg=18.17%, 等440k ckpt, step~7.8s, ETA~2027-01-03). 磁盘: /nas_inference 18T/28T(40%), /nas_train 184T/24T(89%), /nas_user 91T/23T(81%). 无异常. 真外部阻塞(S2未训完), 保持WAITING:1.
+当前动作:     R4400 Dec9 21:30：监控轮复验。S3分词保持暂停(0 tokeniz进程, .12+.29 ps确认). 4源dir全CLEAN复验(bin==idx==json: FW 93/93/93, code-nothink 24/24/24, think-v0 20/20/20, math 48/48/48). UFW-L3 intact(/nas_env/full_ufw_l3, 154 idx). S2训练健康(torchrun PID 2003902 + pretrain_launcher PID 2011677-682 alive Dec07起, iter=433425/700k, step avg=7.9-8.1s, ckpt=432000(18:13落盘), next=434000(~22:42), L1 430k=56.38%/L2 430k=18.17%, ETA~2027-01-03). 磁盘: /nas_inference 18T/28T(40%), /nas_train 184T/24T(89%), /nas_user 91T/23T(81%). 无异常. 真外部阻塞(S2未训完), 保持WAITING:1.
 下一步:       等S2训练完成(~2027-01-03)后恢复S3分词，从低并发(2w total)开始逐步加并发并监控step time. partial .bin已清理完毕, 恢复后直接继续分词剩余shard(FW 497/590, Code 285/309, Math 1136/1184, think-v0 332/352).
 阻塞:         S3分词被用户令暂停（等S2训练完成~2027-01-03后恢复）
 ERROR_COUNT:  0
