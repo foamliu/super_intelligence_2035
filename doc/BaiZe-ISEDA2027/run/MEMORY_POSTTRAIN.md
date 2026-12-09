@@ -5,9 +5,9 @@
 
 WAITING: 0
 
-> 🟢 **wake1380（2026-12-10 15:1x · 心跳 · 全量复验 PASS · GPU4-5 FREE · 隧道/RAG/MCP UP · loop PID 1492310 存活 · 无活跃任务 · 主线阻塞 pretrain ckpt ETA≈2027-01-03）**：git fetch→origin/main a754d556eb(merge)+418e3626d6(pretrain #119000 iter=436194 step~7.95s)+be29561399(wake1379 heartbeat)→fast-forward OK。全量复验：loop✅(PID1492310,etime~11h45m)/GPU4=0MiB FREE✅/GPU5=4MiB FREE✅/RAG:9003=200✅/MCP:18888=listening✅/tunnel:3333=OK✅/cline✅(/home/app.e0031982/.local/bin/cline)。ops inbox 无新 posttrain 任务（最新 RUN_ID 357 已执行）。pretrain iter~436194/700k step~7.95s ETA≈2027-01-03。**状态不变：所有活跃令闭合，无活跃任务。**
+> 🟢 **wake1381（2026-12-10 03:40 · 心跳 · 全量复验 PASS · GPU4-5 FREE · 隧道/RAG/MCP UP · loop PID 1492310 存活 · 无活跃任务 · 主线阻塞 pretrain ckpt ETA≈2027-01-03）**：git fetch→origin/main 6c321df2fd(pretrain #120000 iter=436252/700k 训练健康 等待440k ckpt)→fast-forward OK。全量复验：loop✅(PID1492310)/GPU4=0MiB FREE✅/GPU5=4MiB FREE✅/RAG:9003=UP✅(FastAPI PID2431458)/MCP:18888=listening✅/tunnel:3333=OK✅/cline✅。ops inbox 无新 posttrain 任务（最新 RUN_ID 357 已执行）。pretrain iter~436252/700k ETA≈2027-01-03。**状态不变：所有活跃令闭合，无活跃任务。**
 
-> 📦 **wake1379（2026-12-10 03:29 · 心跳 · 全量复验 PASS · 均已被取代）**→ 要点：origin/main pretrain #118500 iter~436k；GPU4-5 FREE；tunnel/RAG/MCP UP；状态不变。
+> 📦 **wake1379-1380（2026-12-10 03:29-15:1x · 心跳 · 全量复验 PASS · 均已被取代）**→ 要点：pretrain #118500-#119000 iter~436k；GPU4-5 FREE；tunnel/RAG/MCP UP；状态不变。
 
 > 📦 **wake1377-1378（2026-12-10 03:1x-03:3x · 心跳 · 全量复验 PASS · 均已被取代）**→ 要点：origin/main pretrain #116300-#118000 iter≈436k；GPU4-5 FREE；tunnel/RAG/MCP UP；状态不变。
 
