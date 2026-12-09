@@ -1,17 +1,17 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-<!-- HEALTH: gw_proxy port 9100 (project key) UP. 8 run_single processes RUNNING (arms 0,1,2,3,4,5,7,8). 36 req/5min, all with tokens. arm6 DONE. 1239/1800 has_patch, 561 empty. -->
+<!-- HEALTH: gw_proxy port 9100 (project key) UP. 7 predict workers RESTARTED (arms 0,1,2,3,5,7,8). arm4 DONE (merged 190/200). arm6 DONE. 1252/1800 has_patch, 557 empty (541 empty_0tok need rerun, 16 ability_fail). -->
 ```
-PHASE:        9×200 run3 · Phase-0 429-poison rerun 8 arms RUNNING · arm6 DONE · Qiming Phase-1 READY · run3 report script READY
-已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS · run3 eval arm0-8 done · is_predicted() patched · Qiming env prep (bun 1.4.5 + clone + install + typecheck + 71 tests pass) · Qiming glue scripts · gen_report_9way_200_run3.py
-当前动作:     wake1120 04:38: 8 arms RUNNING (0,1,2,3,4,5,7,8). arm6 DONE (199/200, 1 ability_fail). 561 empty remaining. 1239/1800 has_patch (+1 since wake1119). gw_proxy port 9100 healthy (36 req/5min, 4.7M tok in 21min since 04:16 restart; ~155M total in 5h window = 31% of 500M budget). All arms on port 9100 (project key). Active cases: arm0 django-12193 (12min), arm1 django-12304 (9min), arm2 django-14500 (9min), arm3 django-12325 (7min), arm4 django-13121 (3min), arm5 django-12741 (10min), arm7 django-12419 (1min), arm8 django-13279 (9min). Rerun conversion rate ~65-70%. File completion rate ~90/h. ETA ~10:30-13:00 Dec 10.
-下一步:       monitor 8 arms → rerun complete → 重评 9 臂 → gen_report_9way_200_run3.py → final 9×200 report → Phase 1 Qiming
-阻塞:         无（8 arms active, gateway healthy, project key budget ~69% remaining）
+PHASE:        9×200 run3 · Phase-0 429-poison rerun 7 arms RESTARTED · arm4+arm6 DONE · Qiming Phase-1 READY · run3 report script READY
+已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS · run3 eval arm0-8 done · is_predicted() patched · Qiming env prep (bun 1.4.5 + clone + install + typecheck + 71 tests pass) · Qiming glue scripts · gen_report_9way_200_run3.py · arm4 rerun DONE (merged 190/200 at 01:27)
+当前动作:     wake1121 05:03: Workers had DIED ~04:53 (quota-blocked). RESTARTED all 7 arms at 05:02. Pending: arm0=101 arm1=97 arm2=33 arm3=102 arm5=68 arm7=52 arm8=75 = 528 total. gw_proxy port 9100 healthy (API test 200 OK). 7 gw_proxy processes (9100-9106, started 04:16). Night mode until 09:30 (~4.4h left). At ~90 cases/h → ~400 by 09:30 → ~128 daytime. ETA ~12-10 12:00~14:00.
+下一步:       monitor 7 arms → rerun complete → 重评 9 臂 → gen_report_9way_200_run3.py → final 9×200 report → Phase 1 Qiming
+阻塞:         无（7 arms restarted, gateway healthy, project key quota recovered）
 ERROR_COUNT:  0
 ```
 
-## ✅ wake1120 04:38 · 8 arms RUNNING · arm6 DONE · 561 empty · 1239/1800 has_patch · ETA ~12-10 10:30~13:00
+## ✅ wake1121 05:03 · 7 arms RESTARTED (died ~04:53) · arm4+arm6 DONE · 528 pending · ETA ~12-10 12:00~14:00
 
 - **429-poison rerun PROGRESS** (Python scan 04:34, list-unwrapped per-case files):
   | arm | has_patch | empty | rerun processed (patches/empty) | status |
