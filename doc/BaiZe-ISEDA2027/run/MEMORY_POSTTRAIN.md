@@ -5,9 +5,9 @@
 
 WAITING: 0
 
-> 🟢 **wake1408（2026-12-10 06:5x · 心跳 · 全量复验 PASS · GPU4-5 FREE · 隧道/RAG/MCP UP · loop PID 1492310 存活 · 无活跃任务 · 主线阻塞 pretrain ckpt ETA≈2027-01-03）**：全量复验：loop✅(PID1492310,~15h)/GPU4=0MiB FREE✅/GPU5=4MiB FREE✅/RAG:9003=health ok✅/MCP:18888=HTTP 200✅/tunnel:3333=TCP OPEN✅。origin/main e5ef7e2c33(pretrain heartbeat iter=437729)。git synced(fast-forward, restored 4 别线文件后 merge)。任务书无新令(BAIZE_POSTTRAIN_TASK.md last change 2026-12-09 10:39)。ops inbox RUN_ID 357=relay ssh probe(非posttrain)。**状态不变：所有活跃令闭合，无活跃任务。**
+> 🟢 **wake1409（2026-12-10 07:0x · 心跳 · 全量复验 PASS · GPU4-5 FREE · 隧道/RAG/MCP UP · loop PID 1492310 存活 · 无活跃任务 · 主线阻塞 pretrain ckpt ETA≈2027-01-03）**：全量复验：loop✅(PID1492310)/GPU4=0MiB FREE✅/GPU5=4MiB FREE✅/RAG:9003=health ok✅/MCP:18888=HTTP 200✅/tunnel:3333=TCP OPEN✅/sandbox:8664=health ok✅。origin/main 1267bcbdd4(data heartbeat)。git synced(fast-forward)。任务书无新令。ops inbox RUN_ID 357=relay ssh probe(非posttrain)。**状态不变：所有活跃令闭合，无活跃任务。**
 
-> 📦 **wake1401-1407（2026-12-10 06:1x-08:0x · 心跳 · 全量复验 PASS · 均已被取代）**→ 要点：GPU4-5 FREE；tunnel/RAG/MCP UP；pretrain iter~436-437.7k；状态不变。
+> 📦 **wake1401-1408（2026-12-10 06:1x-07:0x · 心跳 · 全量复验 PASS · 均已被取代）**→ 要点：GPU4-5 FREE；tunnel/RAG/MCP UP；pretrain iter~436-437.8k；状态不变。
 
 > 📦 **wake1383-1400（2026-12-10 03:53–06:00 · 心跳 · 全量复验 PASS · 均已被取代）**→ 要点：多轮 git merges；GPU4-5 FREE；tunnel/RAG/MCP UP；pretrain iter~436.7-437.3k；状态不变。
 
