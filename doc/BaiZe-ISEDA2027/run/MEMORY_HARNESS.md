@@ -1,15 +1,27 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-09 12:43:04)
+> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-09 12:47:07)
 ```
-PHASE:        9×200 run3 · predict RUNNING (arm6 148/200 on key2, arm4 119/200 blocked key1-429) · eval RUNNING (arm7, 8 docker workers) · 1669/1800 predict done (92.7%)
+PHASE:        9×200 run3 · predict RUNNING (arm6 152/200 on key2, arm4 119/200 blocked key1-429) · eval RUNNING (arm7, 8 docker workers) · 1673/1800 predict done (93.0%)
 已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS · run3 eval arm0-6 done (resolved: 45/43/88/42/68/56/89) · run3 predict 7 arms DONE (arm0-3,5,7,8=200/200)
-当前动作:     wake1029 12:40 · arm6 RUNNING (PID 2925077, 148/200, git fetch for next case PID 3012993 304s ACTIVE, last pred django-11885 @12:35 patch=7598B) · eval arm7 RUNNING (PID 3184511, 3min, 8 docker workers, astropy containers up) · key1 (project) 429 resets ~13:52 (direct gateway test confirms) · key2 (personal) OK · watcher PID 180243 armed for arm4 (81 pending)
-下一步:       arm6 completes ~13:30 (52×~80s) → key1 recovers ~13:52 → watcher starts arm4 (81 pending) → eval finishes arm7 → eval arm8 → re-eval arm4+arm6 → final 9×200 report
+当前动作:     wake1030 12:46 · arm6 RUNNING (PID 2925077, 152/200, git fetch for next case PID 3743462 77s ACTIVE, last pred django-13786 @12:45 patch=3190B) · eval arm7 RUNNING (8 docker workers, django containers up) · key1 (project) 429 resets ~13:52 · key2 (personal) OK · watcher PID 180243 armed for arm4 (81 pending)
+下一步:       arm6 completes ~13:25 (48×~50s) → key1 recovers ~13:52 → watcher starts arm4 (81 pending) → eval finishes arm7 → eval arm8 → re-eval arm4+arm6 → final 9×200 report
 阻塞:         key1 (project) 429 until ~13:52 · key2 (personal) OK · eval is local (no key needed)
 ERROR_COUNT:  0
 ```
+
+## ✅ wake1030 12:46 · arm6 RUNNING (152/200, git fetch active) · eval arm7 RUNNING (8 docker workers) · key1 429 ~13:52 · key2 OK · all healthy
+
+- **Stale BLOCKED cleared (again)**: "gateway down 9090 unreachable" false alarm removed from top. :9090 is decommissioned; :9100 gw_proxy_dual PID 3566007 healthy (key2 returns valid response). Do NOT test :9090 — it keeps generating false BLOCKED lines.
+- **Predict progress**: arm0-3/5/7/8 = 201 files each (DONE, 200/200). arm4 = 119 (81 pending, blocked — key1 429). arm6 = 152 (48 pending, RUNNING on key2). Total 1673/1800 (93.0%).
+- **arm6 health**: PID 2925077 (3929s/~65min elapsed). Last pred django-13786 @12:45 (3190B patch). Currently doing `git fetch --depth=1` for next case (PID 3743462, 77s, ACTIVE). NOT stalled ✅. ~50s/case → 48 × 50s ≈ 40min → ETA ~13:25.
+- **Eval progress**: arm0=45/200 ✅, arm1=43 ✅, arm2=88 ✅, arm3=42 ✅, arm4=68 ✅ (partial 119 patches, will re-eval after predict completes), arm5=56 ✅, arm6=89 ✅. arm7 RUNNING (8 docker workers: django containers up, ~5min elapsed). arm8 pending in eval chain.
+- **Key status (12:45 direct gateway test)**: key1 (project) 429 "等待1小时7分钟36秒" → resets ~13:52. key2 (personal) OK (valid response, total_tokens=10).
+- **Watcher** (PID 180243, `wait_and_restart_arms.sh`, uptime ~100min): armed for arm4 (81 pending) when key1 recovers. Polling every 30s.
+- **Day shift** (09:3x user order): personal key 1 arm + project key 2 arms = 3 arms max. Currently 1 arm (arm6 on key2). key1 429 → arm4 can't start. Only arm4+arm6 have pending; no 3rd arm needed. When key1 recovers ~13:52 → arm4 starts = 2 arms total.
+- **5min sliding window**: arm6 git fetch ACTIVE (77s) → NOT stalled ✅. eval arm7 docker workers running django cases.
+- **CPU/MEM**: arm6 git fetch 0.3% CPU / 21MB RSS. eval docker workers running. All within limits (threshold: 8000% CPU / 50GB RSS).
 
 ## ✅ wake1029 12:40 · arm6 RUNNING (148/200, git fetch active) · eval arm7 RUNNING (8 workers, 3min) · key1 429 ~13:52 · key2 OK · all healthy
 
