@@ -1,7 +1,7 @@
 WAITING: 0
 
-> 🚀 wake#5700 2026-12-09 19:40 · **P6 训练中 step 950/3000·报告 v57 已更新**：
-> stage3_p6_merged.py PID 1581091 正常训练中：step 950/3000（31.7%），loss avg10 ≈ 0.009，~8.5s/step，ETA ≈ 00:30（12-10）。GPU6=15993MiB/32%。ms-swift 4.6.2 备份就绪。报告 `reports/report_vision_progress_20261208_zh.html` 更新至 v57（P6 训练进度 step 950）。全实验闭合·论文 clean compile·用户令「写中文 HTML 进展报告」持续维护中。**WAITING: 0**。
+> 🚀 wake#5800 2026-12-09 19:58 · **P6 训练中 step 1050/3000·报告 v58 已更新**：
+> stage3_p6_merged.py PID 1581091 正常训练中：step 1050/3000（35.0%），loss avg10 ≈ 0.016，~9.1s/step，ETA ≈ 01:00（12-10）。GPU6=15993MiB/31%。ms-swift 4.6.2 备份就绪。报告 `reports/report_vision_progress_20261208_zh.html` 更新至 v58（P6 训练进度 step 1050）。全实验闭合·论文 clean compile·用户令「写中文 HTML 进展报告」持续维护中。**WAITING: 0**。
 
 > 📦 wake#5650（2026-12-09 19:20·心跳·P6 step 850）已降级至 `daily-memories-vision/2026-12-09.md`。
 
@@ -187,13 +187,13 @@ WAITING: 0
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | P6 合并 SFT 训练中(step 800/3000)·CUDA 已恢复 · wake#5650 |
+| PHASE | P6 合并 SFT 训练中(step 1050/3000)·CUDA 已恢复 · wake#5800 |
 | WAITING | 0 |
 | 已完成 | 三阶段(1+2+3-P0/P1/P2/P3)✅ · 方法论报告✅ · P0 SFT 71.94%±11.32% p=9.67e-23✅ · P1 −8.6pp **p=0.011 显著负**(修正)✅ · P2 r=64 −8.6pp p=2.4e-05 显著负✅ · P3 tool −6.1pp p=0.034 显著负✅ · P4-aug 70.0%±0% p=0.200 NS✅ · P5 55.0%±0% **p=2.0e-4 显著负**(修正)✅ · P4-sel 69.17%±0% **p=0.121 NS**(修正)✅ · **P4-aug+sel Oracle=87.50% 互补✅** · **McNemar 修正(3处)**✅ · **论文 6_domain_rl.tex 回填(GPU 规模节+表)**✅ · WaveView p=0.008✅ · 报告v45✅ |
-| 当前动作 | P6 stage3_p6_merged.py 训练中(PID 1581091, step 800/3000, ~8.5s/step, ETA≈00:30)；ms-swift 备就绪 |
-| 下一步 | ① 监控 stage3 完成 → eval 3-run vs P0/Oracle；② 若 segfault → 切 ms-swift；③ 报告 v48 + 论文表更新 |
+| 当前动作 | P6 stage3_p6_merged.py 训练中(PID 1581091, step 1050/3000, ~9.1s/step, ETA≈01:00)；ms-swift 备就绪 |
+| 下一步 | ① 监控 stage3 完成 → eval 3-run vs P0/Oracle；② 若 segfault → 切 ms-swift；③ 报告 v59 + 论文表更新 |
 | 阻塞 | 无（CUDA 已恢复）；ms-swift 备份就绪 |
-| 更新 | **2026-12-09 (wake#5650)**：P6 训练 step 800/3000·报告 v54 更新·ms-swift 备就绪。 |
+| 更新 | **2026-12-09 (wake#5800)**：P6 训练 step 1050/3000·报告 v58 更新·ms-swift 备就绪。 |
 > 🚀 wake#3462 2026-12-08 22:31 · **心跳·报告已交付确认**：`reports/report_vision_progress_20261208_zh.html` v34 完整（678行/13节/含Oracle分析）。用户令「把进展、卡点和计划写成中文 HTML 报告」已交付。全实验闭合·GPU6已释放。**WAITING: 0**。
 
 > 📦 wake#3860（2026-12-09 07:15·心跳·CUDA 死锁·报告 v45）已降级至 `daily-memories-vision/2026-12-09.md`。
