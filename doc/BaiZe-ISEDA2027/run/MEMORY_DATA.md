@@ -71,8 +71,8 @@ WAITING: 1
 ```
 PHASE:        S3 分词已暂停（按用户令，等 S2 训练完成后恢复）
 已完成:       S3 调研报告(HTML+JSON+TSV) · UFW-L3去重验证0.0% · UFW-L3 symlink · D1+D2全部完成 · S3部分分词(FW 93/590=72.89B, Code-nothink 24/309=35.81B, Math 48/1184=70.81B, think-v0 20/352=29.75B) · UFW-L3(264B). 总~473.3B/1.5T(31.5%). 限流两轮后avg10≥8.0→暂停(Dec9 17:55). ✅partial .bin清理完成(24文件/48.5GB, 4源dir全CLEAN).
-当前动作:     R5230 Dec9 22:30：监控轮复验。S3分词保持暂停(0 实际tokeniz进程). 4源dir全CLEAN(bin==idx==json: FW 93/93/93, code-nothink 24/24/24, think-v0 20/20/20, math 48/48/48, 0 partial). UFW-L3 intact(154 idx). S2训练健康(iter≈430k+/700k, pretrain最新eval@430k DONE avg56.38% L1, next@440k~明日11:30, 16GPU全活 .12 8×97-100%/.29 8×96-100%, ETA~2027-01-03). 磁盘: /nas_inference 18T/28T(40%), /nas_train 184T/24T(89%), /nas_user 91T/23T(81%). 无异常. 真外部阻塞(S2未训完), 保持WAITING:1.
-下一步:       等S2训练完成(~2027-01-03)后恢复S3分词，从低并发(2w total)开始逐步加并发并监控step time. partial .bin已清理完毕, 恢复后直接继续分词剩余shard(FW 497/590, Code 285/309, Math 1136/1184, think-v0 332/352). 下轮继续监控S2训练健康+S3产物完整性.
+当前动作:     R5231 Dec9 22:25：监控轮复验。S3分词保持暂停(0 实际tokeniz进程). 4源dir全CLEAN(bin==idx==json: FW 93/93/93, code-nothink 24/24/24, think-v0 20/20/20, math 48/48/48). UFW-L3 intact(154 idx). S2训练健康(iter≈433,670/700k Dec9 21:55, step~7.8-8.5s avg~8.0s, 0NaN/0skip, loss~1.49-1.50, ckpt=iter_0432000 Dec9 18:13, next~434000). 16GPU全活(.12 8×71-100%/75GB). 磁盘: /nas_inference 18T/28T(40%), /nas_train 184T/24T(89%), /nas_user 91T/23T(81%). step~8.0s确认S3暂停决策正确. 真外部阻塞(S2未训完), 保持WAITING:1.
+下一步:       等S2训练完成(~2027-01-03, 剩余~266k step×8.0s≈24.7天)后恢复S3分词，从低并发(2w total)开始逐步加并发并监控step time. partial .bin已清理完毕, 恢复后直接继续分词剩余shard(FW 497/590, Code 285/309, Math 1136/1184, think-v0 332/352). 下轮继续监控S2训练健康+S3产物完整性.
 阻塞:         S3分词被用户令暂停（等S2训练完成~2027-01-03后恢复）
 ERROR_COUNT:  0
 ```
