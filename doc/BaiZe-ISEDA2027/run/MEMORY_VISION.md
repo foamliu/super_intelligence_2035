@@ -1,8 +1,40 @@
 WAITING: 0
 
-> 🚀 wake#5000 2026-12-09 16:40 · **🔴 用户令：GPU6 CUDA 已修复，重新测试**：
-> 用户令：「GPU6 已经没有问题了，让他自己再试试。」
-> **执行**：重新跑 `import torch; torch.zeros(1).cuda(6)` 验证 GPU6 可用。如果通过，立即启动 P6 合并 SFT 训练（aug 增强 + sel tool-ON 技能 → 单一模型验证能否逼近 Oracle 87.50%）。
+> 🚀 wake#5100 2026-12-09 17:10 · **🔴 用户令：改用 ms-swift 框架做 P6 SFT**：
+> 用户令：「vision 手写的 stage3_p6_merged.py 反复 segfault（EXIT=139），改用 ms-swift（ModelScope 官方微调框架）来做 P6 SFT 训练。ms-swift 跟 Qwen 系模型天然兼容，模型加载/数据 collation/训练循环全由框架处理，不需要手写训练代码。」
+>
+> **执行步骤**：
+> 1. **安装 ms-swift**：`pip install ms-swift -U`（在 py310 环境里）
+> 2. **准备数据**：把 P6 合并训练数据（P4-aug 多样化渲染 + tool-ON 技能增强 + TOOL_OFF 纯 VQA）转成 ms-swift 的 JSONL 格式（标准 OpenAI-style messages，images 字段指向图片路径）
+> 3. **用 swift sft 一行命令启动 LoRA 训练**：
+>    ```bash
+>    CUDA_VISIBLE_DEVICES=6 swift sft \
+>      --model /tmp/Qwen3.5-2B \
+>      --dataset /path/to/p6_merged_sft.jsonl \
+>      --train_type lora \
+>      --lora_rank 16 --lora_alpha 32 \
+>      --per_device_train_batch_size 1 \
+>      --gradient_accumulation_steps 8 \
+>      --num_train_epochs 1 \
+>      --learning_rate 5e-5 \
+>      --torch_dtype bfloat16 \
+>      --save_steps 50 \
+>      --output_dir sft_p6_swift_adapter
+>    ```
+> 4. **训练后用 swift infer 或导出 HF 格式**，再跑 eval（3-run，同口径）
+> 5. **对比基线**：P0=71.94% / P4-aug=70.0% / P4-selective=69.17% / Oracle=87.50%，看 P6-merged 能否逼近 Oracle
+>
+> **关键约束**：
+> - ms-swift 的数据格式：`{"messages": [{"role":"user","content":[{"type":"image","image":"/path/to/img.png"},{"type":"text","text":"问题"}]},{"role":"assistant","content":[{"type":"text","text":"答案"}]}]}`（JSONL，每行一条）
+> - 如果 ms-swift 不支持 Qwen3.5-2B 的多模态格式，先查文档确认 model_type，必要时用 `--model_type qwen2_vl` 或 `qwen2_5_vl`
+> - GPU6 已确认可用（CUDA 验证通过）
+> - 废弃 `stage3_p6_merged.py` 的自写训练代码，不再排查其 segfault
+> - 训练完成后更新 MEMORY + 论文 `tab:domain-rl` 回填
+>
+> **参考文档**：https://swift.readthedocs.io/en/latest/Megatron-SWIFT/Multimodal-Model.html
+> **GitHub**：https://github.com/modelscope/ms-swift
+>
+> 📦 wake#5000（2026-12-09 16:40 · GPU6 CUDA 修复令 · debug forward pass 通过但 SFT 训练 segfault）→ 已被本令取代。
 
 > 📦 wake#4860（2026-12-09 09:37·心跳·CUDA 死锁·报告 v45）已降级至 `daily-memories-vision/2026-12-09.md`。
 

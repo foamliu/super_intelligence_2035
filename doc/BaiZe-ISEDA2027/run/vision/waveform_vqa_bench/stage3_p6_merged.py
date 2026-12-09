@@ -32,6 +32,13 @@ Usage:
 import argparse, json, os, random, sys, time
 import numpy as np
 
+# IMPORTANT: import torch/transformers BEFORE gen (which imports matplotlib).
+# matplotlib + transformers import order causes segfault on this machine.
+import torch
+from transformers import AutoProcessor, Qwen3_5ForConditionalGeneration
+from peft import LoraConfig, get_peft_model, PeftModel
+from PIL import Image
+
 ROOT = os.path.dirname(os.path.abspath(__file__))
 BENCH_DIR = ROOT
 MODEL_PATH = os.environ.get("QWEN35_VQA_MODEL", "/nas_data/app.e0031982/models/Qwen3.5-2B")
@@ -312,11 +319,6 @@ def stage_prep(n_target_tool=1500, n_target_vqa=1500, seed_start=2000, n_seeds=5
 
 def stage_sft(seed=42, epochs=1, lr=5e-5, rank=16, alpha=32, max_steps=None):
     """Continue training from P4-aug adapter with merged data."""
-    import torch
-    from transformers import AutoProcessor, Qwen3_5ForConditionalGeneration
-    from peft import LoraConfig, get_peft_model, PeftModel
-    from PIL import Image
-
     print(f"\n===== Stage 3 P6 Merged SFT =====", flush=True)
     print(f"Base adapter: {P4_AUG_ADAPTER}", flush=True)
     print(f"seed={seed} epochs={epochs} lr={lr} rank={rank} alpha={alpha}", flush=True)
@@ -442,7 +444,7 @@ def stage_sft(seed=42, epochs=1, lr=5e-5, rank=16, alpha=32, max_steps=None):
     }
     with open(os.path.join(ADAPTER_DIR, "training_log.json"), "w") as f:
         json.dump(training_log, f, ensure_ascii=False, indent=2)
-    print(json.dumps(training_log, f, ensure_ascii=False, indent=2))
+    print(json.dumps(training_log, ensure_ascii=False, indent=2))
 
     del model
     torch.cuda.empty_cache()
