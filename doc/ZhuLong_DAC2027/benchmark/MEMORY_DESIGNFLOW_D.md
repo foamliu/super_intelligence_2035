@@ -100,7 +100,7 @@ WAITING: 0 · DEBT: 0 · r2410 P0 forge-fix D 队列清空验证轮 (GET /api/fi
 > r2236/r2237 流水原文已归档 → ARCHIVE_OPERATOR_DESIGNFLOW_D.md「归档批次 r2239-释体积」（r2237 止损+释体积归档r2198-r2228指针 / r2236 止损+释体积NA池重核, 均三任务轨无可行产出, 详见 daily_D_2026-12-06_r2236.md / daily_D_2026-12-06_r2237.md）
 > r2229-r2233 流水原文已归档 → ARCHIVE_OPERATOR_DESIGNFLOW_D.md「归档批次 r2235-释体积」（5 轮纯止损复核无产出, 全部结论=三任务轨无可行产出 WAITING:0, 详见 daily_D_2026-12-06_r2229-r2233.md）
 > r2198-r2228 流水指针（~30 行 inline，含 r2228/r2217/r2216/r2215/r2213/r2212/r2210/r2209/r2208/r2207/r2205/r2204/r2203/r2202/r2201/r2200/r2199/r2198 等）已归档 → ARCHIVE_OPERATOR_DESIGNFLOW_D.md「归档批次 r2237-释体积」（各轮详情见 daily_D_2026-12-05/06_r2*.md 及既有 r2201/r2207/r2227 批次）
-FORGE-FIX: D queue=0 · fixed=0 · retired=0 · pending=0 (r2206 forge_fix_queue_D.tsv 空)
+FORGE-FIX: D queue=0 · fixed=7(并发 agent 推 pending) · retired=0 · pending=7 (r2410 GET /api/fixing shard D 7→0; 主仓 HEAD 全 7 条核验 OK: 2 tempfile-leak + 2 L0残留 + 3 hardcode_a neg 全已修; Lite 仓 app.t0002965 不可写=infra)
 > r2137/r2136/r2135 流水原文已归档 → ARCHIVE_OPERATOR_DESIGNFLOW_D.md「归档批次 r2143-释体积」（r2137 池枯竭释体积 / r2136 D-pure FRESH 池枯竭 / r2135 造题 MetalJumpSignalReportProduce-001，详见各 daily_D_2026-12-04_r21*.md）
 > r2134-r2131 流水原文已归档 → ARCHIVE_OPERATOR_DESIGNFLOW_D.md「归档批次 r2138-释体积」（r2134 选料止损 VerilogLib parked / r2133 SpfCapDiffProduce / r2132 NetlistModelRewriteProduce / r2131 VintcoreZeroDomainDiagnoseProduce，详见各 daily_D_2026-12-04_r21*.md）
 > r2116-r2128 AUDIT-SELF 第31-44轮 verbose 流水原文已归档 → ARCHIVE_OPERATOR_DESIGNFLOW_D.md「归档批次 r2144-释体积」（AUDIT-SELF 128/128 已收口, 详见各 daily_D_2026-12-04_r21*.md 及 audit_self_D_findings.tsv）
