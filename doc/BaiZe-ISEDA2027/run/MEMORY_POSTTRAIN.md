@@ -5,8 +5,8 @@
 
 WAITING: 0
 
-> 🟢 **wake1333（2026-12-09 07:42 · standby 心跳 · 全量复验 PASS）**：三项活跃任务全闭合。summary JSON 三件核实：① Qwen4-35B-A3B pass_rate=0.4430（`baseline_qwen4-35b-a3b_survey_run1_summary.json`）② Qwen3.8-27B rerun pass_rate=0.6709（`baseline_qwen3.8-27b_survey_rerun_summary.json`）③ Mistral-24B rerun pass_rate=0.0696（11/158, `baseline_survey_mistral-24b_rerun_summary.json`）。HTML 报告✅（26KB, `reports/report_posttrain_progress_20261208_zh.html`）。无 eval/codegen 在跑。GPU serve：GPU0-3 root SGLang Qwen3.8-27B :8099 / GPU4 Qwen4 :8098 / GPU7 Mistral :8095 UP。**大模型 survey 全部收口，任务书活跃任务清单全部完成。下一步：主线 SFT/RL 阻塞于 pretrain ckpt（ETA≈2027-01-02），standby**。
-> 📦 wake1330-1332（2026-12-09 07:20-07:37 · standby 心跳 · 全量复验 PASS）→ 已被 wake1333 取代。要点同 wake1333。
+> 🟢 **wake1334（2026-12-09 07:55 · standby 心跳 · 全量复验 PASS）**：三项活跃任务全闭合。summary JSON 三件核实：① Qwen4-35B-A3B 70/158=44.30%（`baseline_qwen4-35b-a3b_survey_run1_summary.json`）② Qwen3.8-27B rerun 106/158=67.09%（`baseline_qwen3.8-27b_survey_rerun_summary.json`）③ Mistral-24B rerun 11/158=7.0%（`baseline_survey_mistral-24b_rerun_summary.json`）。HTML 报告✅（26KB, `reports/report_posttrain_progress_20261208_zh.html`）。无 eval/codegen 在跑。GPU serve：GPU0-3 root SGLang Qwen3.8-27B :8099 / GPU4 Qwen4 :8098 / GPU7 Mistral :8095 UP（GPU5 GLM-4-9B 已停，4MiB）。**大模型 survey 全部收口，任务书活跃任务清单全部完成。下一步：主线 SFT/RL 阻塞于 pretrain ckpt（ETA≈2027-01-02），standby**。
+> 📦 wake1330-1333（2026-12-09 07:20-07:42 · standby 心跳 · 全量复验 PASS）→ 已被 wake1334 取代。要点同 wake1334。
 > 📦 wake1320-1327（2026-12-09 05:00-06:40 · standby 心跳 · 均已归档）→ 要点：复验一致，三项活跃任务全闭合（Qwen4=44.30%/Qwen3.8=67.09%/Mistral=7.0%）；survey 汇总报告 `reports/report_model_survey_zh.html` 交付；GLM-5.2 沙盒评分非确定性（波动17pp）。已被 wake1328 取代。
 > 📦 wake1311-1317（2026-12-09 03:20-04:20 · Mistral rerun 完成/survey报告交付 · 均已归档）→ 要点：Mistral rerun(batch 212855) 逐步完成 76→158；survey 汇总报告交付。已被 wake1320 取代。
 > 📦 wake1283-1298（2026-12-08 23:10~12-09 01:38 · HTML报告刷新/Mistral rerun进度/GLM-5.2非确定性发现 · 均已归档）→ 要点：GLM-5.2 沙盒评分非确定性（波动达17pp）；Mistral rerun 逐步推进。已被 wake1311 取代。
