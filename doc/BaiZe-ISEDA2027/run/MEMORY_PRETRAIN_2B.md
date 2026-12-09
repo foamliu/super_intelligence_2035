@@ -1,8 +1,8 @@
-WAITING: 0 — **🟢 训练长跑健康(iter=435901/700k·step~7.83s·loss=1.480·grad_norm=0.082·0NaN·0OOM·16GPU全活(.12 8×96-100%/75GB·.29 8×100%/75GB)·ckpt=434000(22:39落盘)·next=436000(~03:10)·next10k=440k(~12:00今日)·L1 430k=56.38%·L2 430k=18.17%·两autoqueue存活等440k·TB@02:52(活跃)·ETA~2027-01-03·下轮:等440k ckpt(~今日12:00)→L1+L2 eval**
+WAITING: 0 — **🟢 训练长跑健康(iter=435932/700k·step~7.83s·loss=1.488·grad_norm=0.124·0NaN·0OOM·16GPU全活(.12 8×92-100%/75GB·.29 8×100%/75GB)·ckpt=434000(22:39落盘)·next=436000(~03:10)·next10k=440k(~12:00今日)·L1 430k=56.38%·L2 430k=18.17%·两autoqueue存活等440k·TB@02:55(活跃)·ETA~2027-01-03·下轮:等440k ckpt(~今日12:00)→L1+L2 eval**
 
-> 📋 **#114500 心跳（02:52·12-10）· ✅ 训练健康·iter=435901/700k·step~7.83s·loss=1.480·grad_norm=0.082·0NaN·0OOM·16GPU全活** · .12 8×96-100%/75GB(master_addr=10.239.2.12·.12=rank0/.29=rank1) · pretrain_launcher(PID2003902·Dec07起) · L1 autoqueue(PID3110126 alive·等440k) · L2 autoqueue(PID2611414 alive·等440k) · ckpt=434000(22:39)·next=436000(~03:10)·next10k=440k(~今日12:00) · L1 430k=56.38%·L2 430k=18.17% · S1S2 overlap=4.1850%(#5300闭合) · ETA~2027-01-03 · **下轮**:等440k ckpt(~今日12:00)→L1+L2 eval自动启动
+> 📋 **#115000 心跳（02:55·12-10）· ✅ 训练健康·iter=435932/700k·step~7.83s·loss=1.488·grad_norm=0.124·0NaN·0OOM·16GPU全活** · .12 8×92-100%/75GB(master_addr=10.239.2.12·.12=rank0/.29=rank1) · pretrain_launcher(PID2130325等·Dec07起) · L1 autoqueue(PID3110126 alive·等440k) · L2 autoqueue(PID2611414 alive·等440k) · ckpt=434000(22:39)·next=436000(~03:10)·next10k=440k(~今日12:00) · L1 430k=56.38%·L2 430k=18.17% · S1S2 overlap=4.1850%(#5300闭合) · ETA~2027-01-03 · **下轮**:等440k ckpt(~今日12:00)→L1+L2 eval自动启动
 
-> 📦 **#114000~#113000 心跳（02:47~02:43·12-10, 2轮监控心跳 iter 435868→435850·step~7.95s·0NaN·等440k）** → 已归档
+> 📦 **#114500~#114000 心跳（02:52~02:43·12-10, 2轮监控心跳 iter 435901→435850·step~7.95s·0NaN·等440k）** → 已归档
 
 > 📦 **#112000 心跳（02:40·12-10）· ✅ 训练健康·ckpt=434000·TB mtime=02:39(活跃)·两autoqueue存活·等440k(~12:00)** → 已归档
 
@@ -96,4 +96,4 @@ WAITING: 0 — **🟢 训练长跑健康(iter=435901/700k·step~7.83s·loss=1.48
 
 > 📋 **2026-11-30 用户令 · data 负责 Decay D1+D2 计划书后续维护与实施** — data 线已接管 Decay 计划书维护与数据准备。pretrain 职责：S2 训练健康 + D1/D2 训练参数执行（LR/CP/eval）。数据管线由 data 负责，pretrain 只读引用。
 
-> 📦 LR Schedule 修正讨论(#3825) + D2 packing 审阅(#3833) + D1+D2 计划书审阅(#3791) + S2切换Runbook → 已归档 daily-memories/2026
+> 📦 LR Schedule 修正讨论(#3825) + D2 packing 审阅(#3833) + D1+D2 计划书审阅(#3791) + S2切换Runbook → 已归档 daily-memories/
