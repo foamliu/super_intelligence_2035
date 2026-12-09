@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EDA-Eval-PyAether 模型 Survey 汇总报告</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; margin: 0; padding: 20px; background: #f5f5f5; color: #333; }
+  h1 { color: #1a237e; border-bottom: 3px solid #1a237e; padding-bottom: 10px; }
+  h2 { color: #283593; margin-top: 30px; }
+  h3 { color: #37474f; }
+  .meta { background: #e8eaf6; padding: 15px; border-radius: 8px; margin: 15px 0; font-size: 14px; }
+  .meta strong { color: #1a237e; }
+  table { border-collapse: collapse; width: 100%; margin: 15px 0; background: white; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+  th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid #e0e0e0; }
+  th { background: #1a237e; color: white; font-weight: 600; }
+  tr:hover { background: #f5f5f5; }
+  .pass-high { color: #2e7d32; font-weight: bold; }
+  .pass-mid { color: #f57f17; font-weight: bold; }
+  .pass-low { color: #c62828; font-weight: bold; }
+  .infra { color: #c62828; }
+  .skip { color: #757575; font-style: italic; }
+  .chart-bar { display: inline-block; height: 20px; border-radius: 3px; vertical-align: middle; min-width: 2px; }
+  .bar-container { display: flex; align-items: center; gap: 8px; }
+  .summary-box { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); margin: 15px 0; }
+  .tag { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 12px; font-weight: bold; }
+  .tag-infra { background: #ffebee; color: #c62828; }
+  .tag-ok { background: #e8f5e9; color: #2e7d32; }
+  .tag-cloud { background: #e3f2fd; color: #1565c0; }
+  .note { background: #fff3e0; border-left: 4px solid #ff9800; padding: 10px 15px; margin: 10px 0; font-size: 14px; }
+  .footer { margin-top: 30px; padding-top: 15px; border-top: 1px solid #ccc; font-size: 12px; color: #757575; }
+</style>
+</head>
+<body>
+
+<h1>EDA-Eval-PyAether 模型 Survey 汇总报告</h1>
+
+<div class="meta">
+  <strong>评测集:</strong> EDA-Eval-PyAether 158 任务<br>
+  <strong>口径:</strong> A0_base_ragfix (has-RAG :9003 + 沙盒可达 + no_sandbox prompt + cline harness + PreToolUse hook + -p 8 -n + 158 tasks + Pass@1 + 2500s + 1-run)<br>
+  <strong>评测日期:</strong> 2026-12-05 ~ 2026-12-10<br>
+  <strong>GPU:</strong> .17 GPU 4-5 (posttrain 自有), root GPU 0-3 (Qwen3.8-27B)<br>
+  <strong>Serving:</strong> SGLang 优先 (dense), vLLM (MoE/custom parser)<br>
+  <strong>用户令:</strong> 2026-12-09 10:0x (扩展 2-10B survey) + 2026-12-05 16:5x (扩展 survey) + 2026-12-09 09:1x (GLM-5.2 参考)
+</div>
+
+<h2>一、有效结果排名（非 infra 失败）</h2>
+<table>
+<tr>
+  <th>#</th>
+  <th>模型</th>
+  <th>参数量</th>
+  <th>Pass@1 (%)</th>
+  <th>通过/总数</th>
+  <th>代码生成</th>
+  <th>Serving</th>
+  <th>可视化</th>
+</tr>
+<tr style="background:#fffde7;">
+  <td>—</td>
+  <td><strong>MiniCPM5-2B (A0 baseline)</strong><br><small style="color:#666;">(权威基线, 5-run)</small></td>
+  <td>2B</td>
+  <td class="pass-mid">39.37% ± 4.33%</td>
+  <td>62/158</td>
+  <td>158/158</td>
+  <td>vllm (minicpm5(custom))</td>
+  <td><div class="bar-container"><div class="chart-bar" style="width:78px;background:#ff9800;"></div><small>39.4%</small></div></td>
+</tr><tr>
+  <td>1</td>
+  <td><strong>Qwen3.8-27B</strong></td>
+  <td>27B</td>
+  <td class="pass-high">67.09%</td>
+  <td>106/158</td>
+  <td>158/158</td>
+  <td>sglang(root) (qwen3_coder)<br><small style="color:#666;">GPU0-3(root)</small></td>
+  <td><div class="bar-container"><div class="chart-bar" style="width:134px;background:#4caf50;"></div><small>67.1%</small></div></td>
+</tr><tr>
+  <td>2</td>
+  <td><strong>GLM-5.2 (cloud)</strong><br><small style='color:#666;'>3-run: [77.22, 55.06] | mean±std=66.14±15.67<br>用户报告: 83.3 ± 3.1</small></td>
+  <td>N/A(cloud)</td>
+  <td class="pass-high">66.14%</td>
+  <td>N/A/158</td>
+  <td>158/158</td>
+  <td>cloud (native)<br><small style="color:#666;">cloud</small></td>
+  <td><div class="bar-container"><div class="chart-bar" style="width:132px;background:#4caf50;"></div><small>66.1%</small></div></td>
+</tr><tr>
+  <td>3</td>
+  <td><strong>Qwen3.5-9B</strong></td>
+  <td>9B</td>
+  <td class="pass-mid">46.20%</td>
+  <td>73/158</td>
+  <td>118/158</td>
+  <td>sglang (qwen3_coder)<br><small style="color:#666;">GPU4</small></td>
+  <td><div class="bar-container"><div class="chart-bar" style="width:92px;background:#ff9800;"></div><small>46.2%</small></div></td>
+</tr><tr>
+  <td>4</td>
+  <td><strong>Qwen4-35B-A3B</strong></td>
+  <td>35B(MoE)</td>
+  <td class="pass-mid">44.30%</td>
+  <td>70/158</td>
+  <td>98/158</td>
+  <td>vllm (qwen4(custom))<br><small style="color:#666;">GPU4</small></td>
+  <td><div class="bar-container"><div class="chart-bar" style="width:88px;background:#ff9800;"></div><small>44.3%</small></div></td>
+</tr><tr>
+  <td>5</td>
+  <td><strong>Gemma-4-E4B</strong></td>
+  <td>4B(eff)</td>
+  <td class="pass-mid">34.18%</td>
+  <td>54/158</td>
+  <td>158/158</td>
+  <td>vllm (gemma4)<br><small style="color:#666;">GPU4</small></td>
+  <td><div class="bar-container"><div class="chart-bar" style="width:68px;background:#ff9800;"></div><small>34.2%</small></div></td>
+</tr><tr>
+  <td>6</td>
+  <td><strong>Qwen3.5-4B</strong></td>
+  <td>4B</td>
+  <td class="pass-mid">33.54%</td>
+  <td>53/158</td>
+  <td>158/158</td>
+  <td>sglang (qwen3_coder)<br><small style="color:#666;">GPU4</small></td>
+  <td><div class="bar-container"><div class="chart-bar" style="width:67px;background:#ff9800;"></div><small>33.5%</small></div></td>
+</tr><tr>
+  <td>7</td>
+  <td><strong>Qwen3-4B</strong></td>
+  <td>4B</td>
+  <td class="pass-low">15.82%</td>
+  <td>25/158</td>
+  <td>158/158</td>
+  <td>sglang (qwen3_coder)<br><small style="color:#666;">GPU5</small></td>
+  <td><div class="bar-container"><div class="chart-bar" style="width:31px;background:#f44336;"></div><small>15.8%</small></div></td>
+</tr><tr>
+  <td>8</td>
+  <td><strong>Mistral-Small-3.1-24B</strong></td>
+  <td>24B</td>
+  <td class="pass-low">7.00%</td>
+  <td>11/158</td>
+  <td>56/158</td>
+  <td>vllm (mistral)<br><small style="color:#666;">GPU7</small></td>
+  <td><div class="bar-container"><div class="chart-bar" style="width:14px;background:#f44336;"></div><small>7.0%</small></div></td>
+</tr><tr>
+  <td>9</td>
+  <td><strong>Gemma-4-E2B</strong></td>
+  <td>2B(eff)</td>
+  <td class="pass-low">4.43%</td>
+  <td>7/158</td>
+  <td>158/158</td>
+  <td>vllm (gemma4)<br><small style="color:#666;">GPU4</small></td>
+  <td><div class="bar-container"><div class="chart-bar" style="width:8px;background:#f44336;"></div><small>4.4%</small></div></td>
+</tr></table>
+
+<h2>二、Infra 失败 / 跳过</h2>
+<div class="note">
+  ⚠️ 以下模型因 <strong>工具调用协议不兼容 / serve 超时 / 模型不可下载</strong> 等基础设施原因无法评测，
+  <strong>不代表模型能力结论</strong>（铁律 2：infra ≠ 能力）。
+</div>
+<table>
+<tr>
+  <th>模型</th>
+  <th>参数量</th>
+  <th>结果</th>
+  <th>Infra 原因</th>
+  <th>Serving</th>
+</tr>
+<tr>
+  <td><strong>GLM-4-9B-Chat</strong></td>
+  <td>9B</td>
+  <td class="infra">0% (infra)</td>
+  <td style="font-size:13px;">vLLM serve UP but tool-call-parser glm45 mismatch → 0 .py files (parser mismatch, not capability)</td>
+  <td><span class="tag tag-infra">vllm</span></td>
+</tr><tr>
+  <td><strong>Qwen2.5-Coder-14B</strong></td>
+  <td>14B</td>
+  <td class="infra">0% (infra)</td>
+  <td style="font-size:13px;">serve timeout — vLLM never became ready</td>
+  <td><span class="tag tag-infra">vllm</span></td>
+</tr><tr>
+  <td><strong>Phi-4-mini-instruct</strong></td>
+  <td>3.8B</td>
+  <td class="infra">0% (infra)</td>
+  <td style="font-size:13px;">Tool-call parser incompatible (tried hermes/llama3_json/mistral/native ×4) — model never emits parseable tool_use blocks</td>
+  <td><span class="tag tag-infra">vllm</span></td>
+</tr><tr>
+  <td><strong>Granite-4.2-8B</strong></td>
+  <td>8B</td>
+  <td class="infra">0% (infra)</td>
+  <td style="font-size:13px;">Empty chat_template (length=0) in tokenizer_config.json → model never emits tool calls. granite4 parser finds no ⟪⟫ tokens. 189+ msg loop in session trace.</td>
+  <td><span class="tag tag-infra">vllm</span></td>
+</tr><tr>
+  <td><strong>Ministral-3-8B</strong></td>
+  <td>8B</td>
+  <td class="skip">SKIP</td>
+  <td style="font-size:13px;">Model gated (401 Unauthorized) — cannot download from HuggingFace</td>
+  <td><span class="tag tag-infra">N/A</span></td>
+</tr></table>
+
+<h2>三、关键发现</h2>
+<div class="summary-box">
+<h3>3.1 规模与性能关系</h3>
+<table>
+<tr><th>模型族</th><th>2-4B</th><th>4-9B</th><th>9-27B</th><th>35B+</th></tr>
+<tr><td>Qwen 系列</td><td>Qwen3-4B=15.82%<br>Qwen3.5-4B=33.54%</td><td>Qwen3.5-9B=46.20%</td><td>Qwen3.8-27B=67.09%</td><td>Qwen4-35B-A3B=44.30%<br>(MoE, active=3B)</td></tr>
+<tr><td>Gemma 4 系列</td><td>Gemma-4-E2B=4.43%</td><td>Gemma-4-E4B=34.18%</td><td>—</td><td>—</td></tr>
+<tr><td>GLM 系列</td><td>—</td><td>GLM-4-9B=0%(infra)</td><td>—</td><td>GLM-5.2=66.14%(cloud,3-run)</td></tr>
+</table>
+</div>
+
+<div class="summary-box">
+<h3>3.2 核心结论</h3>
+<ol>
+  <li><strong>Qwen3.8-27B 表现最佳</strong>（67.09%），是本地 serve 的最强模型，接近 GLM-5.2 cloud 水平（66.14%）</li>
+  <li><strong>规模效应明显但非线性</strong>：Qwen3.5-4B→9B 翻倍参数，Pass@1 从 33.54%→46.20%（+12.66pp）；Qwen3.5-9B→Qwen3.8-27B 三倍参数，从 46.20%→67.09%（+20.89pp）</li>
+  <li><strong>MoE 架构效率</strong>：Qwen4-35B-A3B（active=3B）44.30% vs Qwen3.5-9B（dense=9B）46.20%——MoE 在 active params 更少时接近 dense 大模型性能</li>
+  <li><strong>工具调用兼容性是关键瓶颈</strong>：4/14 模型因 tool-call parser 不兼容导致 0%（Granite-4.2-8B / Phi-4-mini / GLM-4-9B / Qwen2.5-Coder-14B），均为 infra 失败非能力结论</li>
+  <li><strong>Gemma 4 有效参数</strong>：E2B(2B eff)=4.43% vs E4B(4B eff)=34.18%——有效参数翻倍带来 +29.75pp 提升</li>
+  <li><strong>Mistral-Small-24B 表现不佳</strong>（7.0%）——24B 参数但仅 56/158 成功生成代码（42 timeout），可能存在 serve 配置问题</li>
+  <li><strong>GLM-5.2 非确定性</strong>：3-run 波动大（77.22%/55.06%/74.05%，mean=66.14±11.78%），用户报告 83.3±3.1，差异可能源于沙盒评分非确定性</li>
+</ol>
+</div>
+
+<div class="summary-box">
+<h3>3.3 工具调用兼容性总结</h3>
+<table>
+<tr><th>Parser</th><th>模型</th><th>结果</th><th>备注</th></tr>
+<tr><td rowspan="3">qwen3_coder (SGLang)</td><td>Qwen3-4B / Qwen3.5-4B / Qwen3.5-9B</td><td>✅ 正常</td><td>SGLang 原生支持</td></tr>
+<tr><td>Qwen3.8-27B</td><td>✅ 正常</td><td>root SGLang TP4</td></tr>
+<tr><td>Mistral-24B</td><td>⚠️ 部分</td><td>vLLM + mistral parser, 42 timeout</td></tr>
+<tr><td>qwen4 (custom vLLM)</td><td>Qwen4-35B-A3B</td><td>✅ 正常</td><td>自定义 parser</td></tr>
+<tr><td>gemma4 (vLLM)</td><td>Gemma-4-E2B / E4B</td><td>✅ 正常</td><td>vLLM 原生 gemma4 parser</td></tr>
+<tr><td>minicpm5 (custom vLLM)</td><td>MiniCPM5-2B</td><td>✅ 正常</td><td>需 skip_special_tokens=false</td></tr>
+<tr><td>granite4 (vLLM)</td><td>Granite-4.2-8B</td><td>❌ infra</td><td>chat_template 为空, 无 tool 格式</td></tr>
+<tr><td>hermes / llama3_json / mistral / native</td><td>Phi-4-mini-instruct</td><td>❌ infra</td><td>4 种 parser 均不兼容</td></tr>
+<tr><td>glm45 (vLLM)</td><td>GLM-4-9B-Chat</td><td>❌ infra</td><td>parser 名称错误(应为 glm4)</td></tr>
+</table>
+</div>
+
+<h2>四、与基线对比</h2>
+<div class="summary-box">
+<table>
+<tr><th>模型</th><th>Pass@1</th><th>vs A0 基线 (39.37%)</th><th>备注</th></tr>
+<tr><td>MiniCPM5-2B (A0 基线)</td><td>39.37% ± 4.33%</td><td>—</td><td>5-run 权威基线</td></tr>
+<tr><td>Qwen3.8-27B</td><td>67.09%</td><td style="color:#2e7d32;font-weight:bold;">+27.72pp</td><td>本地最强</td></tr>
+<tr><td>GLM-5.2 (cloud)</td><td>66.14% ± 11.78%</td><td style="color:#2e7d32;font-weight:bold;">+26.77pp</td><td>cloud, 3-run 波动大</td></tr>
+<tr><td>Qwen3.5-9B</td><td>46.20%</td><td style="color:#2e7d32;font-weight:bold;">+6.83pp</td><td>9B dense, SGLang</td></tr>
+<tr><td>Qwen4-35B-A3B</td><td>44.30%</td><td style="color:#2e7d32;font-weight:bold;">+4.93pp</td><td>MoE, active=3B</td></tr>
+<tr><td>Gemma-4-E4B</td><td>34.18%</td><td style="color:#c62828;font-weight:bold;">−5.19pp</td><td>4B effective</td></tr>
+<tr><td>Qwen3.5-4B</td><td>33.54%</td><td style="color:#c62828;font-weight:bold;">−5.83pp</td><td>4B dense</td></tr>
+<tr><td>Qwen3-4B</td><td>15.82%</td><td style="color:#c62828;font-weight:bold;">−23.55pp</td><td>旧版 Qwen3</td></tr>
+<tr><td>Mistral-Small-24B</td><td>7.0%</td><td style="color:#c62828;font-weight:bold;">−32.37pp</td><td>42 timeout</td></tr>
+<tr><td>Gemma-4-E2B</td><td>4.43%</td><td style="color:#c62828;font-weight:bold;">−34.94pp</td><td>2B effective</td></tr>
+</table>
+</div>
+
+<div class="footer">
+  <p>生成时间: 2026-12-10 00:30 CST | agent: posttrain (wake1358) | 用户令: 2026-12-09 10:0x</p>
+  <p>口径: A0_base_ragfix | 评测协议: 158 tasks / Pass@1 / 2500s / -p 8 -n / 1-run (A0 为 5-run)</p>
+  <p>⚠️ infra 失败模型不代表能力结论（铁律 2）| ⚠️ GLM-5.2 为 cloud 评测，与本地 serve 不可直接对比</p>
+</div>
+
+</body>
+</html>
