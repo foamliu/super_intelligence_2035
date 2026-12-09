@@ -2,13 +2,25 @@
 
 WAITING: 0
 ```
-PHASE:        9×200 run3 RUNNING · 40 pending (arm4=5+arm6=35) · 1767/1800 done (98.2%) · 7 arms DONE
+PHASE:        9×200 run3 PAUSED · 41 pending (arm4=5+arm6=36) · 1759/1800 done (97.7%) · 7 arms DONE · all predict killed (both keys 429)
 已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS at run/reports/ · user order 21:2x COMPLETE
-当前动作:     wake1015 10:50 · both keys 429-exhausted (key1 project resets ~13:52 / key2 personal resets ~11:27) · killed arm4+arm7 per 429 escalation (5min 0 success) · arm6 only arm running (PID 2238659, current case django-13590 ~520s/1800s, will timeout ~11:10 before key2 reset) · arm7 completed 201/200 just before kill
-下一步:       wait key2 reset ~11:27 → arm6 resumes producing → at key1 reset ~13:52 restart arm4 (5 pending) on project key → all 40 pending done → eval 9 arms → rerun empty patches → final 9×200 report
-阻塞:         both API keys 429-exhausted (key1 3h / key2 37min) · arm6 spinning on 429 until key2 resets
+当前动作:     wake1016 11:04 · killed arm6 (was churning empty 429 patches, 5 destroyed files deleted) · both keys 429 (key1 resets ~13:52, key2 resets ~11:27) · watcher script running (PID 180243) auto-restarts arm6 when key2 OK, arm4 when key1 OK
+下一步:       watcher auto-starts arm6 ~11:27 + arm4 ~13:52 → 41 pending done → eval 9 arms → rerun empty patches → final 9×200 report
+阻塞:         both API keys 429-exhausted (key1 2h51m / key2 26min) · watcher polls every 30s
 ERROR_COUNT:  0
 ```
+
+## ✅ wake1016 11:04 · run3 PAUSED · 41 pending (arm4=5 arm6=36) · both keys 429 · killed arm6 (was churning empty patches) · watcher auto-restart armed
+
+- **Critical fix**: arm6 (PID 2238659) was NOT making real progress — it was churning out empty 429 patches. Last 5 predictions (10:53–11:00) all had `model_patch=""`, `total_tokens=0`, and NO infra keys (`rc`/`error`/`classification` absent). Checkpoint resume logic treats these as "ability issue → skip", meaning these cases would be permanently lost.
+- **Killed arm6** + deleted 5 destroyed prediction files (django-13658, 13670, 13741, 13786, 13794) so they'll be retried when keys recover.
+- **Key status (direct API test 11:04)**:
+  - key1 (project): 429 "请等待2小时50分钟" → resets ~13:52
+  - key2 (personal): 429 "请等待26分钟" → resets ~11:27
+- **Watcher script** (`/nas_train/app.e0031982/harness_work/wait_and_restart_arms.sh`, PID 180243): polls both keys every 30s. When key2 OK → starts arm6 (36 pending, zhulong-policy). When key1 OK → starts arm4 (5 pending, zhulong-policy). Both arms use GW_PROXY_PORT=9100 (dual-key proxy, PID 3566007).
+- **Progress**: arm0-3/5/7/8 = 201/200 each (DONE). arm4 = 195/200 (5 pending). arm6 = 164/200 (36 pending). Total 1759/1800 (97.7%).
+- **Post-run3 plan**: eval 9 arms → rerun empty patches → final 9×200 report.
+- **CPU/MEM**: no predict processes running. gw_proxy 0.8% / 0.14GB. Within limits.
 
 ## ✅ wake1015 10:50 · run3 98.2% (1767/1800) · 40 pending (arm4=5 arm6=35) · both keys 429 · killed arm4+arm7 · arm6 only arm running
 
