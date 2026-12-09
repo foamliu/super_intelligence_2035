@@ -5,11 +5,32 @@ WAITING: 0
 ```
 PHASE:        9×200 run3 · Phase-0 429-poison rerun 8 arms PARALLEL (report NOT tonight) · Qiming Phase-1 glue scripts READY · run3 report script READY
 已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS · run3 eval arm0-8 done · user inquiry 4Q answered · is_predicted() patched · Qiming env prep (bun 1.4.5 + clone + install + typecheck + 71 tests pass) · Qiming glue scripts (run_qiming_predict.py + run_qiming_eval.py) · gen_report_9way_200_run3.py written + tested
-当前动作:     wake1094 00:38: 8 predict procs RUNNING (arms 0,1,2,3,4,5,7,8). 669 rerun_needed (642 infra_empty + 15 pending arm4 + 12 infra_empty arm4). arm6 DONE. 3 arms on long cases (arm2 24min, arm4 21min, arm5 20min, approaching 30min timeout). gw_proxy HTTP 200 (port 9100, PID 3566007, 35h). 33 API calls in 5min / 417K tokens. Throughput low due to long cases (4 files in 10min). NOT stalled. ETA ~22h.
+当前动作:     wake1095 00:48: 8 predict procs RUNNING (arms 0,1,2,3,4,5,7,8). 669 rerun_needed (654 infra_empty + 15 pending arm4). arm6 DONE. arm5 at 1753s approaching 1800s timeout; arm0 1246s arm1 1427s on long cases. gw_proxy HTTP 200 (port 9100, PID 3566007, 35h). 28 API calls in 5min / 352K tokens, last call 77s ago. NOT stalled. ETA ~22h.
 下一步:       monitor 8 arms → 全 9 臂 200/200 + 0 empty → 重评 9 臂 → run gen_report_9way_200_run3.py → final 9×200 report → Phase 1 Qiming canary + batch
 阻塞:         无 · ETA ~22h (669 cases)；report NOT tonight (ETA ~12-10 22:00)
 ERROR_COUNT:  0
 ```
+
+## ✅ wake1095 00:48 · 8 predict procs RUNNING · 669 remaining · 28 API calls/5min · NOT stalled · ETA ~22h
+
+- **429-poison rerun PROGRESS** (Python scan 00:48, list-aware JSON parse, excluding manifest files):
+  | arm | files | has_patch | ability_empty | infra_empty | pending | rerun_needed | status |
+  |:--|:--|:--|:--|:--|:--|:--|:--|
+  | 0 | 200 | 83 | 2 | 115 | 0 | 115 | active (21min case) |
+  | 1 | 200 | 84 | 3 | 113 | 0 | 113 | active (24min case) |
+  | 2 | 200 | 147 | 1 | 52 | 0 | 52 | active |
+  | 3 | 200 | 85 | 0 | 115 | 0 | 115 | active |
+  | 4 | 185 | 173 | 0 | 12 | 15 | 27 | active closest |
+  | 5 | 200 | 108 | 2 | 90 | 0 | 90 | active (29min case, approaching timeout) |
+  | 6 | 200 | 199 | 1 | 0 | 0 | 0 | **DONE ✅** |
+  | 7 | 200 | 131 | 1 | 68 | 0 | 68 | active |
+  | 8 | 200 | 105 | 6 | 89 | 0 | 89 | active |
+  | **TOTAL** | | **1115** | **16** | **654** | **15** | **669** | **ETA ~22h** |
+- **Gateway**: gw_proxy_dual PID 3566007 alive (35h). Port 9100 HTTP 200. 28 API calls in 5min / 352K tokens. Last call 77s ago. NOT stalled.
+- **5min sliding window**: 28 successful API calls → NOT stalled. Throughput ~4-6 cases/10min (3 arms on long 20+min cases).
+- **Current run_single**: arm0 django-11333 (1246s), arm1 django-11728 (1427s), arm2 django-13837 (140s), arm3 django-11603 (501s), arm4 scikit-learn-10908 (14s), arm5 django-11848 (1753s → approaching 1800s timeout), arm7 django-11951 (363s), arm8 django-12304 (100s).
+- **Phase-0 workflow**: 全 9 臂 200/200 + 0 empty → 重评 9 臂 → `python3 gen_report_9way_200_run3.py` → commit+push → `git show origin/main:` verify.
+- **Qiming Phase-1** prep done (bun 1.4.5 + clone + glue scripts run_qiming_predict.py + run_qiming_eval.py), blocked on Phase-0 per user令 (「没做完不许起 Qiming」).
 
 ## ✅ wake1094 00:38 · 8 predict procs RUNNING · 669 remaining · 33 API calls/5min · NOT stalled · ETA ~22h
 
