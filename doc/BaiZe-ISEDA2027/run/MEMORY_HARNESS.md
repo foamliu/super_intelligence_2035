@@ -1,15 +1,35 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-09 14:20:02)
+> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-09 14:33:09)
 ```
-PHASE:        9×200 run3 · predict RUNNING (arm4 119/200 + arm6 161/200, dual-key :9100 HTTP 200) · eval ALL 9 arms DONE (45/43/88/42/68/56/89/70/59) · 1687/1800 predict (93.7%)
+PHASE:        9×200 run3 · predict RUNNING (arm4 120/200 + arm6 162/200, dual-key :9100 HTTP 200) · eval ALL 9 arms DONE (45/43/88/42/68/56/89/70/59) · 1689/1800 predict (93.8%)
 已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS · run3 eval arm0-8 done · run3 predict 7 arms DONE (arm0-3,5,7,8=201/200)
-当前动作:     wake1040: arm4 RUNNING (PID 370617, run_single PID 1003125 on django-10097, bun 3.0% CPU ACTIVE) · arm6 RUNNING (PID 2925077, run_single PID 294573 on django-13964, bun 2.4% CPU ACTIVE) · 120 pending total (81+39)
+当前动作:     wake1042: arm4 RUNNING (PID 370617, run_single PID 2628260 on django-10554 407s, bun 4.4% CPU ACTIVE) · arm6 RUNNING (PID 2925077, git fetch for next case 86s, ACTIVE) · 118 pending total (80+38)
 下一步:       arm4+arm6 predict 续跑 → 完成后 re-eval arm4+arm6 → final 9×200 report
-阻塞:         无 · :9100 gw_proxy_dual HTTP 200 healthy · key2 OK · watcher DEAD (both arms running, no 3rd arm with pending)
+阻塞:         无 · :9100 gw_proxy_dual HTTP 200 healthy (verified 14:32) · :9090 已退役勿测
 ERROR_COUNT:  0
 ```
+
+## ✅ wake1042 14:32 · arm4+arm6 both ACTIVE · :9100 HTTP 200 · stale BLOCKED cleared · 118 pending
+
+- **arm4**: PID 370617 (36min elapsed). run_single PID 2628260 on django-10554 (407s). bun PID 2628858 (4.4% CPU, 286MB RSS — ACTIVE ✅). 120/200, 80 pending.
+- **arm6**: PID 2925077 (~2.8h). child PID 3009671 doing `git fetch --depth=1` (86s — starting new case). 162/200, 38 pending.
+- **Key**: :9100 gw_proxy_dual PID 3566007 HTTP 200 healthy (verified 14:32).
+- **Cleared stale BLOCKED**: line 4 had false `BLOCKED: gateway down (9090 unreachable)` from 14:27 — :9090 is retired, :9100 is the real entry point. Removed.
+- **Day shift**: 3 arms max (personal 1 + project 2). Only arm4+arm6 have pending → max 2 arms parallel (7 other arms all 201/200 DONE).
+- **ETA**: 118 pending ÷ ~2 cases/10min/arm × 2 arms ≈ ~10h (conservative; night shift 18:30 adds more concurrency).
+- **CPU/MEM**: arm4 bun 4.4% / 286MB. arm6 git fetch 0.4% / 26MB. All within limits.
+
+## ✅ wake1041 14:22 · 用户询问复核验证 · arm4=120 arm6=162 both ACTIVE · :9100 HTTP 200 · false BLOCKED(:9090) cleared
+
+- **用户询问复核**：wake1039 已完整回答 4 问，本轮逐一验证硬证据仍成立：
+  1. arm4 195→119 根因不变：wake1019 删 77 个 429-poison 文件（空 patch + total_tokens=0），旧 `is_predicted()` 无法识别 → 手动删除强制 rerun。
+  2. 非空 patch 未被删：实测 arm4 剩余 120 文件 = 119 非空 + 1 新产出(django-10097)；arm6 剩余 162 = 160 非空 + 1 ability_fail(has tok) + 1 新产出。**0 个非空 patch 被删**。
+  3. `is_predicted()` 429-poison fix 已落盘 `run_verified_full.py:343-348`（`if tok == 0: return False`），resume 自动识别 429-poison 并 rerun，**今后不再需要删文件**。
+  4. arm4 119→200 加速：arm4 RUNNING (PID 370617, run_single PID 2628260 on django-10554 9s, ACTIVE)。仅 arm4(80 pending)+arm6(38 pending) 有 pending → **最多 2 臂并行**（其余 7 臂 201/200 DONE，无第三个 pending 臂）。
+- **:9090 false BLOCKED cleared**：line 36 已注明 :9090 退役，勿再测。本轮清除了 14:20:02 生成的误报 BLOCKED 行。
+- **Progress**: arm4=120/200 (+1 since wake1040), arm6=162/200 (+1). total=1689/1800.
 
 ## ✅ wake1040 14:11 · arm4+arm6 both RUNNING and ACTIVE · key :9100 HTTP 200 · 120 pending total · all healthy
 
