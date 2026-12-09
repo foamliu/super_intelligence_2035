@@ -1,14 +1,27 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
+> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-09 12:02:37)
 ```
-PHASE:        9×200 run3 · predict RUNNING (arm6 PID 2925077, 57 pending on key2) · eval RUNNING (arm4 PID 1089054) · 1661/1800 predict done (92.3%)
+PHASE:        9×200 run3 · predict RUNNING (arm6 PID 2925077, 55 pending on key2) · eval RUNNING (arm4 PID 1089054) · 1664/1800 predict done (92.4%)
 已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS · run3 eval arm0-3 done (resolved: 45/43/88/42) · run3 predict 7 arms DONE
-当前动作:     wake1021 11:55 · arm6 running (PID 2925077, 143/200 cases, last pred 11:53 django-11815 5.4KB, now on django-11820) · eval arm4 RUNNING (118 instances, 8 docker workers up) · key1 429 until ~13:52 · key2 OK · watcher armed for arm4
-下一步:       arm6 completes ~12:45 → key1 recovers ~13:52 → watcher starts arm4 (82 pending) → eval arm5-8 → re-eval arm4+arm6 after predict done → rerun empty patches → final 9×200 report
+当前动作:     wake1022 12:01 · arm6 running (PID 2925077, 145/200, last pred 11:56 django-11820 1.7KB, git fetch in progress for next case) · eval arm4 RUNNING (118 instances, 7 docker workers) · key1 429 resets ~13:52 (confirmed direct gateway) · key2 OK · watcher armed for arm4
+下一步:       arm6 completes ~12:45 → key1 recovers ~13:52 → watcher starts arm4 (81 pending) → eval arm5-8 → re-eval arm4+arm6 → rerun empty patches → final 9×200 report
 阻塞:         key1 (project) 429 until ~13:52 · key2 (personal) OK · eval is local (no key needed)
 ERROR_COUNT:  0
 ```
+
+## ✅ wake1022 12:01 · arm6 running (145/200, git fetch for next case) · eval arm4 RUNNING (7 workers) · key1 429 ~13:52 · all healthy
+
+- **Stale BLOCKED cleared**: removed "gateway down 9090 unreachable" false alarm again (:9090 old proxy not in use; :9100 dual-key proxy healthy).
+- **Predict progress**: arm0-3/5/7/8 = 200/200 each (DONE). arm4 = 119/200 (81 pending, not running — key1 429). arm6 = 145/200 (55 pending, RUNNING on key2). Total 1664/1800 (92.4%).
+- **arm6 health**: last prediction django-11820 at 11:56 (1705B patch, 5min ago). Currently doing `git fetch --depth=1` for next case (PID 4177912, 274s elapsed — data flowing, NOT stalled). 0 empty/zero-tok patches. ~50s/case → 55 × 50s ≈ 46min → ETA ~12:47.
+- **Eval progress**: arm0 resolved=45/200 ✅, arm1=43 ✅, arm2=88 ✅, arm3=42 ✅. arm4 RUNNING (118 instances, 7 docker workers up, PID 1089054). Eval JSONs in `reports/eval_ablate_{0-3}_run3_*.json`.
+- **Key status (12:00 direct gateway test)**: key1 (project) 429 "等待1小时52分钟" → resets ~13:52 (confirmed via direct `http://agi-gateway.cxmt.com/v1`). key2 (personal) OK. Note: proxy :9100 routes to key2 when key1 429, so proxy test shows OK but key1 is genuinely still 429.
+- **Watcher** (PID 180243): armed for arm4 (81 pending) when key1 recovers. Polling every 30s.
+- **Day shift** (09:3x user order): personal key 1 arm + project key 2 arms = 3 arms. Currently 1 arm (arm6 on key2). Only 2 arms have pending (arm4=81, arm6=55); 3rd not needed (all others DONE). When key1 recovers ~13:52 → arm4 starts = 2 arms total.
+- **5min sliding window**: arm6 last pred 11:56 (5min ago) but git fetch is ACTIVE (274s, index-pack receiving data) → NOT stalled, normal repo setup.
+- **CPU/MEM**: arm6 python 0% / 30MB (waiting on git fetch). eval docker workers running. All within limits.
 
 ## ✅ wake1021 11:55 · arm6 running (last pred 11:53) · eval arm4 RUNNING · key2 OK · key1 429 ~13:52 · all healthy
 
