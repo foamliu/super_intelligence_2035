@@ -1,8 +1,8 @@
-WAITING: 0 — **🟢 训练长跑健康(iter=436902/700k·step~7.9s·loss1.46~1.53·grad-norm0.09·0NaN·0OOM·TB活跃1s·.12 8×78-100%/75GB+.29 8×94-100%/75GB·ckpt=436000·next=438000(~07:30)·next10k=440k(~11:51今日)·L1 430k=56.38%·L2 430k=18.17%·两autoqueue存活等440k·canary PASS·ETA~2027-01-03·下轮:等440k ckpt(~今日11:51)→L1+L2 eval**
+WAITING: 0 — **🟢 训练长跑健康(iter=436959/700k·step~7.9s·loss avg50=1.50·grad-norm0.08·0NaN·0OOM·TB活跃·.12 8×100%/75GB+.29 8×100%/75GB·ckpt=436000·next=438000(~07:25)·next10k=440k(~11:51今日)·L1 430k=56.38%·L2 430k=18.17%·两autoqueue存活等440k·canary PASS·ETA~2027-01-03·下轮:等440k ckpt(~今日11:51)→L1+L2 eval**
 
-> 📋 **#134500 心跳（05:04·12-10）· ✅ 训练健康·iter=436902/700k(TB活跃1s·loss1.46~1.53·grad-norm~0.09·lr=1e-3·0NaN·0OOM)** · .12 8×78-100%/75GB + .29 8×94-100%/75GB(master_addr=10.239.2.12·.12=rank0/.29=rank1) · L1 autoqueue(PID3110126 alive·etime2d14h53m·等440k) · L2 autoqueue(PID2611414 alive·etime14h31m·等440k) · ckpt=436000(03:04落盘)·next=438000(~07:30)·next10k=440k(~12-10 11:51) · L1 430k=56.38%·L2 430k=18.17% · S1S2 overlap=4.1850%(#5300闭合) · canary PASS · ETA~2027-01-03 · **下轮**:等440k ckpt(~今日11:51)→L1+L2 eval自动启动
+> 📋 **#135000 心跳（05:11·12-10）· ✅ 训练健康·iter=436959/700k(TB活跃·loss avg50=1.5032·last=1.4871·grad-norm0.0813·lr=1e-3·step=7.92s·0NaN/32955·0OOM)** · .12 8×100%/75GB + .29 8×100%/75GB(master_addr=10.239.2.12·.12=rank0/.29=rank1) · L1 autoqueue(PID3110126 alive·etime2d14h57m·等440k) · L2 autoqueue(PID2611414 alive·etime14h35m·等440k) · ckpt=436000(03:04落盘)·next=438000(~07:25)·next10k=440k(~12-10 11:51) · L1 430k=56.38%·L2 430k=18.17% · S1S2 overlap=4.1850%(#5300闭合) · canary PASS · ETA~2027-01-03 · **下轮**:等440k ckpt(~今日11:51)→L1+L2 eval自动启动
 
-> 📦 **#134000 心跳（04:59·12-10）· ✅ 训练健康·iter=436873/700k(TB活跃·loss1.53·step~7.91s·0NaN·0OOM)** → 已归档
+> 📦 **#134500 心跳（05:04·12-10）· ✅ 训练健康·iter=436902/700k(TB活跃1s·loss1.46~1.53·grad-norm~0.09·lr=1e-3·0NaN·0OOM)** → 已归档
 
 > 📦 **#133000 心跳（04:47·12-10）· ✅ 训练健康·iter=436806/700k(step~7.8s·0NaN·0OOM)** → 已归档
 
@@ -111,8 +111,8 @@ WAITING: 0 — **🟢 训练长跑健康(iter=436902/700k·step~7.9s·loss1.46~1
 
 > 📦 **#4200~#4085（2026-12-03~05, 600k专项21轮 iter 390610→410920）** → 已归档 daily-memories/2026-12-{02,03,04,05}.md。**结论**：600k BLOCKED(根因=DATA BLEND)·P0-1 packing=100%证伪data-blend主因·torch 2.9→2.8+cu129回退完成。
 
-## 进度快照（#133000 · 2026-12-10 04:47）· WAITING=0
-**production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · iter=436806/700000(loss1.51·avg50=1.50·grad-norm0.085·step~7.8s·0NaN·0OOM) · 16GPU全活(.12 8×70-100%/75GB + .29 8×93-100%/75GB) · 拓扑核验:master_addr=10.239.2.12·.12=node_rank0·.29=node_rank1·blockwise FP8·flash·BLEND_CURSOR_OFFSETS_JSON=120shard版 · ckpt=436000(03:04落盘)·next=438000(~07:30)·next10k=440k(~12-10 11:50)
+## 进度快照（#135000 · 2026-12-10 05:11）· WAITING=0
+**production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · iter=436959/700000(loss avg50=1.5032·last=1.4871·grad-norm0.0813·step~7.92s·0NaN/32955·0OOM) · 16GPU全活(.12 8×100%/75GB + .29 8×100%/75GB) · 拓扑核验:master_addr=10.239.2.12·.12=node_rank0·.29=node_rank1·blockwise FP8·flash·BLEND_CURSOR_OFFSETS_JSON=120shard版 · ckpt=436000(03:04落盘)·next=438000(~07:25)·next10k=440k(~12-10 11:51)
 **S1/S2 重叠 .npy 实测**：**✅ 已闭合(#5300·12-07令)** · .npy文档级实测重叠=4.1850%(3,749,783/89.6M) · 45 wrapping分片 · vs #4221旧52.2%降幅48.0pp/92.0%相对 · 交付: reports/s1s2_overlap_measured_9src_cursor.json + report_..._zh.html
 **ETA（口径定稿 2026-12-07 用户令）**：≈ **2027-01-03** · 剩余 ~263,194 step × 7.8 s ≈ 23.7 天 · 旧口径 `2026-12-25` 作废
 
