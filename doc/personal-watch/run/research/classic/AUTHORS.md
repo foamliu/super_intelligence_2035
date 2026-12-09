@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-10 00:0x · r382 · 00:00 时窗）**：作者 **746** 人（编号最大 **746**，本轮 **+11**：L. D. Smith / R. E. Anderson / D. Forehand / Tom Pelc / T. Roy〔PDN #747 五位工业界作者，无现明文邮箱只建档〕/ Phillip J. Restle〔IBM Watson，时钟分布 #748 一作，工业界无现邮箱只建档〕/ Zhou Yang〔U Alberta，流程合规 `2612.12229` 通讯；`zy25@ualberta.ca` PDF 明文 **A 级，已发信 #315**〕/ Tanmoy Chakraborty〔IIT Delhi，失败评估 `2612.10794` 通讯；`tanchak@iitd.ac.in` PDF 明文 **A 级，已发信 #316**〕/ Yicheng Tao〔CMU，Agentic-Grep `2612.13150` 一作；`yichengtao@cmu.edu` PDF 明文 **A 级，已发信 #317**〕/ Jun Araki〔Bosch，Agentic-Grep 二作；`Jun.Araki@us.bosch.com` PDF 明文 A 级，同论文已发一作不重复〕/ Lukas Lange〔Bosch 德国，Agentic-Grep 末位；`Lukas.Lange@de.bosch.com` PDF 明文 A 级，不重复发〕；FastRoute #749 作者 Min Pan #704 / Chris Chu #706 均已建档不重复；X 均未找到不猜）· X 已核验 **239**（+0）· 已发信 **315**（本轮 **+3**：**#315 Zhou Yang**〔中文 ≤300 字，`zy25@ualberta.ca` A 级〕/ **#316 Tanmoy Chakraborty**〔英文 ≤200 词，`tanchak@iitd.ac.in` A 级〕/ **#317 Yicheng Tao**〔中文 ≤300 字，`yichengtao@cmu.edu` A 级〕；今日 **3/12**）· 实质回信 **14 封 / 13 位作者**（发出口径 14/315 ≈**4.44%**）· 婉拒 **2** · 自动 1 · 退信 24 · 无应答(>14d) 32 · 未到期 **242**（#315–#317 +3）⇒ 实质14+婉拒2+自动1+退信24+无应答32+未到期242=**315** ✔；回复合计 16 封/15 人 ≈**5.08%**（16/315）
 > **当前计数（2026-12-09 21:0x · r381 · 21:00 时窗）**：作者 **735** 人（编号最大 **735**，本轮 **+10**：George Karypis〔Univ. Minnesota，METIS #743 一作；主页未取到明文邮箱 ⇒ 待跟踪〕/ Vipin Kumar〔Univ. Minnesota，METIS #743 二作；待跟踪〕/ C. Y. Lee〔Lee 迷宫布线 #744 独著；机构未核，待跟踪〕/ Yun-Chih Chang〔NYCU，B*-tree #745 一作；待跟踪〕/ Yao-Wen Chang 張耀文〔NTU，B*-tree #745 资深；`ywchang@ntu.edu.tw` 本人 NTU 主页明文 **A 级，已发信 #312**〕/ Guang-Ming Wu〔NYCU，B*-tree #745；待跟踪〕/ Shu-Wei Wu〔NYCU，B*-tree #745；待跟踪〕/ Peter Spindler〔TU Munich，Abacus #746 一作；待跟踪〕/ Ulf Schlichtmann〔TU Munich，Abacus #746 资深；待跟踪〕/ Frank M. Johannes〔TU Munich，Abacus #746；待跟踪〕；X 均未找到不猜）· X 已核验 **239**（+0）· 已发信 **312**（本轮 **+1**：**#312 Yao-Wen Chang**〔B*-tree #745，中文 **252 汉字**，`ywchang@ntu.edu.tw` A 级，`SENT OK 21:03:51`；今日 **9/12**）· 实质回信 **14 封 / 13 位作者**（发出口径 14/312 ≈**4.49%**；🆕 [104] **Brian Kernighan**／Kernighan-Lin #741（#311）**婉拒**，INBOX **104**，`SINCE 09-Dec-2026` = 7 全已知 ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2**（Weinberger + Kernighan）· 自动 1 · 退信 **24** · 无应答(>14d) 32 · 未到期 **239**（#312 +1，Kernighan 迁出）⇒ 实质14+婉拒2+自动1+退信24+无应答32+未到期239=**312** ✔；回复合计 16 封/15 人 ≈**5.13%**（16/312）
 > **当前计数（2026-12-09 18:0x · r380 · 18:00 时窗）**：作者 **725** 人（编号最大 **725**，本轮 **+9**：Wilm E. Donath〔IBM Research，线长估计 #739 独著；历史作者只建档〕/ Michael R. Garey〔Bell Labs→AT&T，RST-NP #740 一作；历史作者只建档〕/ David S. Johnson〔Bell Labs→Columbia，RST-NP #740 二作；只建档〕/ Brian W. Kernighan〔Princeton emeritus，KL #741 一作；`bwk@cs.princeton.edu` Princeton 官方 profile 明文 **A 级，已发信 #311**〕/ Shang-Min Lin〔Bell Labs，KL #741 二作；中文姓但无当前机构信号，按英文兜底只建档〕/ Hiroshi Murata〔JAIST，序列对 #742 一作；日文姓名只建档〕/ Kunihiro Fujiyoshi〔JAIST→TUAT，#742 二作〕/ Shigetoshi Nakatake〔Tokyo Tech→Univ. Kitakyushu，#742 三作〕/ Yoji Kajitani〔Tokyo Tech emeritus，#742 末位〕；X 均未找到不猜）· X 已核验 **239**（+0）· 已发信 **311**（本轮 **+1**：**#311 Brian W. Kernighan**〔KL #741，英文 **≈190 词**，`bwk@cs.princeton.edu` A 级，`SENT OK`；今日 **8/12**）· 实质回信 **14 封 / 13 位作者**（发出口径 14/311 ≈**4.50%**；IMAP 只读 INBOX **103**，`SINCE 08-Dec-2026` = 12、`SINCE 09-Dec-2026` = 6，新增 [102] Facebook 营销 / [103] ModelScope 营销，均非学术 ⇒ **0 新实质回信、0 新退信**）· 自动 1 · 退信 **24** · 无应答(>14d) 32 · 未到期 **240**（#311 +1）⇒ 实质14+自动1+退信24+无应答32+未到期240=**311** ✔
 > **当前计数（2026-12-09 09:0x · r377 · 09:00 时窗）**：作者 **698** 人（编号最大 **698**，本轮 **+5**：Charles E. Leiserson〔MIT CSAIL，重定时 #727 一作；`cel@csail.mit.edu` MIT CSAIL 官方 person 页明文 A 级，已发信 #308〕/ David A. Patterson〔UC Berkeley EECS emeritus，Roofline #728 资深 + RAID #729 一作；`pattrsn@cs.berkeley.edu` Berkeley EECS 官方页明文 A 级，已发信 #309〕/ Garth A. Gibson〔CMU / Vector Institute，RAID #729 二作；主页未核、邮箱不猜待跟踪〕/ Randy H. Katz〔UC Berkeley EECS，RAID #729 三作；`randy@cs.berkeley.edu` Berkeley EECS 官方页明文 A 级，已发信 #310〕/ Jingwei Lu〔UCSD，ePlace #730 一作；邮箱未核不猜待跟踪〕；X 均未找到不猜）· X 已核验 **239**（+0）· 已发信 **310**（本轮 **+3**：#308 Leiserson / #309 Patterson / #310 Katz，均英文，`SENT OK`；今日 **7/12**）· 实质回信 **14 封 / 13 位作者**（发出口径 14/310 ≈**4.52%**；IMAP 只读 INBOX **99**，`SINCE 08-Dec-2026` = 8 全已知，[97] Xiaobo Chen「明日回复」仍承接待答 ⇒ **0 新实质回信、0 新退信**）· 自动 1 · 退信 **24** · 无应答(>14d) 32 · 未到期 **239**（#308/#309/#310 +3）⇒ 实质14+自动1+退信24+无应答32+未到期239=**310** ✔
@@ -10107,3 +10108,146 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（仅建档；德文姓名）** |
 | 备注 | 价值点：**布局合法化** → serves **designflow / zhulong / harness**；只建档。 |
+
+### 736. L. D. Smith（`语言=英文(判据=西文姓名 + 美国工业界；无中文/日韩信号)`）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | L. D. Smith |
+| 机构 | 工业界（OpenAlex 未返回机构字段，不猜） |
+| 代表论文 | Power distribution system design methodology and capacitor selection for modern CMOS technology（IEEE Trans. Advanced Packaging 1999，B 轨 #747 一作） |
+| 邮箱 | 未核（不猜） |
+| 主页 | 未核 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（仅建档）** |
+| 备注 | 价值点：**PDN / 目标阻抗 / 去耦电容选型** → serves **designflow / harness / data**。 |
+
+### 737. R. E. Anderson（`语言=英文(判据=西文姓名 + 美国工业界)`）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | R. E. Anderson |
+| 机构 | 工业界（OpenAlex 未返回机构字段，不猜） |
+| 代表论文 | Power distribution system design methodology and capacitor selection（1999，B 轨 #747 二作） |
+| 邮箱 | 未核（不猜） |
+| 主页 | 未核 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（仅建档）** |
+| 备注 | 价值点：**PDN / 去耦电容** → serves **designflow / harness**。 |
+
+### 738. D. Forehand（`语言=英文(判据=西文姓名 + 美国工业界)`）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | D. Forehand |
+| 机构 | 工业界（OpenAlex 未返回机构字段，不猜） |
+| 代表论文 | Power distribution system design methodology and capacitor selection（1999，B 轨 #747 三作） |
+| 邮箱 | 未核（不猜） |
+| 主页 | 未核 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（仅建档）** |
+| 备注 | 价值点：**PDN** → serves **designflow / harness**。 |
+
+### 739. Tom Pelc（`语言=英文(判据=西文姓名 + 美国工业界)`）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Tom Pelc |
+| 机构 | 工业界（OpenAlex 未返回机构字段，不猜） |
+| 代表论文 | Power distribution system design methodology and capacitor selection（1999，B 轨 #747） |
+| 邮箱 | 未核（不猜） |
+| 主页 | 未核 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（仅建档）** |
+| 备注 | 价值点：**PDN / 电容** → serves **designflow / harness**。 |
+
+### 740. T. Roy（`语言=英文(判据=西文姓名 + 美国工业界；无南亚机构信号)`）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | T. Roy |
+| 机构 | 工业界（OpenAlex 未返回机构字段，不猜） |
+| 代表论文 | Power distribution system design methodology and capacitor selection（1999，B 轨 #747） |
+| 邮箱 | 未核（不猜） |
+| 主页 | 未核 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（仅建档）** |
+| 备注 | 价值点：**PDN** → serves **designflow / harness**。 |
+
+### 741. Phillip J. Restle（`语言=英文(判据=西文姓名 + 美国 IBM Research)`）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Phillip J. Restle |
+| 机构 | IBM Research - Thomas J. Watson Research Center（OpenAlex 机构字段） |
+| 代表论文 | A clock distribution network for microprocessors（IEEE JSSC 2001，B 轨 #748 一作） |
+| 邮箱 | 未核（不猜） |
+| 主页 | 未核 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（仅建档；工业界无现明文邮箱）** |
+| 备注 | 价值点：**时钟分布 / 缓冲可调树 + 网格 / skew** → serves **designflow / zhulong / harness**。 |
+
+### 742. Zhou Yang（`语言=中文(判据=拼音姓名 Zhou Yang + 华人学者在 U Alberta)`）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zhou Yang |
+| 机构 | University of Alberta（PDF 通讯邮箱域名；华人学者） |
+| 代表论文 | Coding Agents (Don't) Adhere to Process Requirements（arXiv `2612.12229`，A 轨；末位/通讯） |
+| 邮箱 | `zy25@ualberta.ca`（arXiv PDF 首页明文，**A 级**，2026-12-10 实测） |
+| 主页 | 未核 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **已发信 #315（2026-12-10 00:0x）** |
+| 备注 | 价值点：**agent 流程合规 / SWE-bench Pro 评测** → serves **harness / zhulong / designflow**；中文信（≤300 字）。 |
+
+### 743. Tanmoy Chakraborty（`语言=英文(判据=南亚姓名 + 印度 IIT Delhi；英文兜底)`）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Tanmoy Chakraborty |
+| 机构 | IIT Delhi（PDF 通讯邮箱 `tanchak@iitd.ac.in`） |
+| 代表论文 | When Do Agents Go Wrong: A Failure-Centric Evaluation of Agentic Systems（arXiv `2612.10794`，A 轨；末位/通讯） |
+| 邮箱 | `tanchak@iitd.ac.in`（arXiv PDF 首页明文，**A 级**，2026-12-10 实测） |
+| 主页 | 未核 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **已发信 #316（2026-12-10 00:0x）** |
+| 备注 | 价值点：**执行轨迹失败分类 + TUE/PDD/RAC 无参考指标** → serves **harness / zhulong**；英文信（≤200 词）。 |
+
+### 744. Yicheng Tao（`语言=中文(判据=拼音姓名 Yicheng Tao + 华人学者在 CMU)`）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yicheng Tao |
+| 机构 | Carnegie Mellon University（PDF 域名；Bosch Research 合作） |
+| 代表论文 | Agentic-Grep: Grep-Centric Context Management with Feedback-Trained Reranking（arXiv `2612.13150`，A 轨；一作） |
+| 邮箱 | `yichengtao@cmu.edu`（arXiv PDF 首页明文，**A 级**，2026-12-10 实测） |
+| 主页 | 未核 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **已发信 #317（2026-12-10 00:0x）** |
+| 备注 | 价值点：**grep 检索 / 反馈训练 reranker / 上下文成本** → serves **harness / zhulong / designflow**；中文信（≤300 字）。 |
+
+### 745. Jun Araki（`语言=日本語(判据=日文姓名 Araki + Bosch；姓名族属优先)`）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jun Araki |
+| 机构 | Bosch Research（PDF 通讯邮箱 `Jun.Araki@us.bosch.com`） |
+| 代表论文 | Agentic-Grep（arXiv `2612.13150`，A 轨；二作） |
+| 邮箱 | `Jun.Araki@us.bosch.com`（arXiv PDF 首页明文，**A 级**，2026-12-10 实测） |
+| 主页 | 未核 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（仅建档；本轮同论文已发 #317 给一作，不重复发）** |
+| 备注 | 价值点：**代码检索 / reranker** → serves **harness / zhulong**。 |
+
+### 746. Lukas Lange（`语言=Deutsch问候+English正文(判据=德文姓名 Lukas Lange + 德国 Bosch)`）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Lukas Lange |
+| 机构 | Bosch Research（德国；PDF 通讯邮箱 `Lukas.Lange@de.bosch.com`） |
+| 代表论文 | Agentic-Grep（arXiv `2612.13150`，A 轨；末位） |
+| 邮箱 | `Lukas.Lange@de.bosch.com`（arXiv PDF 首页明文，**A 级**，2026-12-10 实测） |
+| 主页 | 未核 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（仅建档；同论文已发 #317，不重复发）** |
+| 备注 | 价值点：**代码检索 / reranker** → serves **harness / zhulong**。 |

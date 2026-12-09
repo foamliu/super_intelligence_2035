@@ -5799,3 +5799,8 @@
 | 2026-12-09 | 2612.11620 | What Learned KV-Cache Compensation Actually Repairs | cs.LG | 收录 |
 | 2026-12-09 | 2612.11691 | Imitation Imports a Teacher's Mistakes; Selection Entrenches the Student's Own | cs.LG | 收录 |
 | 2026-12-09 | 2612.11710 | How Should We Scale Visual Generation at Test Time? Depth, Breadth, and Hybrid Strategies | cs.CV | 收录 |
+| 2026-12-10 | 2612.12229 | Coding Agents (Don't) Adhere to Process Requirements | cs.SE | 收录 |
+| 2026-12-10 | 2612.10794 | When Do Agents Go Wrong: A Failure-Centric Evaluation of Agentic Systems | cs.CL | 收录 |
+| 2026-12-10 | 2612.13150 | Agentic-Grep: Grep-Centric Context Management with Feedback-Trained Reranking for Software Issue Localization | cs.SE | 收录 |
+| 2026-12-10 | 2612.13312 | Mathematics as a Search Space: Discovering Algorithms for Visual Token Reduction | cs.AI | 收录 |
+| 2026-12-10 | 2612.12725 | What Makes an Agent Skill Effective? | cs.AI | 收录 |

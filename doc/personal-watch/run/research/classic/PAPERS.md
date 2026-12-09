@@ -9,6 +9,7 @@
 > ⚠️ 首轮（11:3x）`api.semanticscholar.org` 连续返回 `HTTP 429 Too Many Requests`（两次实测）⇒ **S2 未查**，不写估算值；第二轮**未再请求 S2**（仍记为「未查」）。Google Scholar 本机不可达。**不同来源被引数口径不同，禁止跨源比较**。
 >
 > **元数据核验**：标题 / 首次提交日 均取自 arXiv 官方 API（`export.arxiv.org/api/query?id_list=...`，2026-11-11 两轮实测 `HTTP 200` + `application/atom+xml; charset=utf-8`，首轮 4/4、第二轮 4/4 = 累计 8/8）。
+**本轮快照**：累计 **749** 条（**r382 · 2026-12-10 00:0x +3 → 749**（承接 r381 的 #743–#746 = 746；B 轨补「电源分配网络 PDN / 微处理器时钟分布 / 全局布线 FastRoute」三处真空白，均非 arXiv、OpenAlex+Crossref 双源被引 + DOI，条目级查重 0 命中）：Power distribution system design methodology and capacitor selection for modern CMOS technology〔Smith et al.〕`10.1109/6040.784476`（**529**/Crossref 429，IEEE Trans. Advanced Packaging 22(3):284–291，1999；目标阻抗 + ESR/ESL 决定去耦电容数，SPICE 瞬态核验，designflow/harness/data）/ A clock distribution network for microprocessors〔Restle et al.〕`10.1109/4.918917`（**310**/Crossref 219，IEEE JSSC 36(5):792–799，2001，IBM Watson；缓冲可调树 + 全局网格、实测偏斜 22 ps，Crossref<500 按「本领域权威/方法论常青」收，designflow/zhulong/harness）/ FastRoute: A Step to Integrate Global Routing into Placement〔Pan-Chu〕`10.1109/iccad.2006.320159`（**104**/Crossref 72，ICCAD 2006 pp.464–471，Iowa State；拥塞驱动 Steiner 拓扑 + 边移动，快到可集成进布局，Crossref<500 按「本领域权威/方法论常青」收，designflow/zhulong/harness）；本轮归属：designflow +3 · harness +3 · zhulong +2 · data +1 · pretrain/posttrain/vision/SLM 各 +0）
 **本轮快照**：累计 **746** 条（**r381 · 2026-12-09 21:0x +4 → 746**（承接 r380 的 #739–#742 = 742；B 轨补「多级图划分 METIS / 网格迷宫布线 Lee / 非切片布图 B*-tree / 布局合法化 Abacus」四处真空白，均非 arXiv、OpenAlex+Crossref 双源被引 + DOI，条目级查重 0 命中）：A Fast and High Quality Multilevel Scheme for Partitioning Irregular Graphs〔METIS · Karypis-Kumar〕`10.1137/S1064827595287997`（**6,752**/Crossref 4,251，SIAM J. Sci. Comput. 20(1):359–392，1998，Univ. Minnesota；coarsen→initial partition→uncoarsen/refine 多级划分，质量-速度兼具的 de-facto 基线，designflow/zhulong/harness）/ An Algorithm for Path Connections and Its Applications〔Lee maze routing〕`10.1109/TEC.1961.5219222`（**1,850**/Crossref 1,115，IRE/IEEE Trans. Electronic Computers EC-10(3):346–365，1961，MIT；网格障碍上 BFS 求最短路径的迷宫布线奠基，rip-up&reroute 的种子，designflow/zhulong/harness）/ B*-Trees: A New Representation for Non-Slicing Floorplans〔Chang et al.〕`10.1145/337292.337541`（**575**/Crossref 406，DAC 2000，pp.458–463，National Taiwan University；有序二叉树表示非切片布图 + contour 维护 O(n) 打包 + SA 搜索，与 #742 序列对互补，designflow/zhulong/harness）/ Abacus: Fast Legalization of Standard Cell Circuits with Minimal Movement〔Spindler et al.〕`10.1145/1353629.1353640`（**213**/Crossref 166，ISPD 2008，pp.47–53，TU Munich；行内插入 + 动态规划做最小位移合法化，全局布局后合法化标准基线，Crossref<500 按「本领域权威/方法论常青」收，designflow/zhulong/harness）；本轮归属：designflow +4 · harness +4 · zhulong +4 · pretrain/posttrain/vision/data/SLM 各 +0）
 **本轮快照**：累计 **742** 条（**r380 · 2026-12-09 18:0x +4 → 742**（承接 r379 的 #735–#738 = 738；B 轨补「平均互连线长/HPWL 估计 / 直角斯坦纳树 NP-完全性 / 图划分 KL / 布图规划序列对」四处真空白，均非 arXiv、OpenAlex+Crossref 双源被引 + DOI，条目级查重 0 命中）：Placement and average interconnection lengths of computer logic〔Donath〕`10.1109/tcs.1979.1084635`（**466**/Crossref 328，IEEE TCAS 1979，IBM Research；基于划分的期望平均线长上界，实际≈上界一半，线长/HPWL 估计奠基，data/harness/designflow）/ The Rectilinear Steiner Tree Problem is NP-Complete〔Garey-Johnson〕`10.1137/0132071`（**1,255**/Crossref 860，SIAM J. Appl. Math. 1977，Bell Labs；直角斯坦纳树最小长度 NP-完全，布线启发式正当性，designflow/harness/zhulong）/ An Efficient Heuristic Procedure for Partitioning Graphs〔Kernighan-Lin〕`10.1002/j.1538-7305.1970.tb01770.x`（**6,068**/Crossref 3,892，BSTJ 1970，Bell Labs；swap-pair 贪心 min-cut 划分，graph/hypergraph 划分奠基，designflow/zhulong/harness）/ VLSI module placement based on rectangle-packing by the sequence-pair〔Murata et al.〕`10.1109/43.552084`（**826**/Crossref 613，IEEE TCAD 1996，JAIST/Tokyo Tech；序列对有限解空间 + 模拟退火布图，ami49 验证，布图规划表示奠基，designflow/zhulong/harness）；本轮归属：designflow +4 · harness +4 · zhulong +3 · data +1 · pretrain/posttrain/vision/SLM 各 +0）
 **本轮快照**：累计 **730** 条（**r377 · 2026-12-09 09:0x +4 → 730**（承接 r376 的 #723–#726 = 726；B 轨补「寄存器重定时 / 吞吐性能模型 / 存储冗余可靠性 / 现代解析布局」四处空白，均非 arXiv、OpenAlex+Crossref 双源被引 + DOI，条目级查重 0 命中）：Retiming synchronous circuitry `10.1007/BF01759032`（**1,073** / Crossref 741，Algorithmica 1991，MIT / Defense Engineering Corp；跨组合逻辑搬移寄存器以最小化时钟周期/寄存器数/功耗的时序优化，差分约束 / 最小周期比多项式解，designflow/harness/zhulong）/ Roofline: an insightful visual performance model for multicore architectures `10.1145/1498765.1498785`（**3,539** / Crossref 2,224，Communications of the ACM 2009，LBNL / UC Berkeley；可达 FLOP/s = min(峰值算力, 带宽 × 算术强度)，用算术强度定位 compute-bound vs memory-bound，pretrain/harness/data）/ A case for redundant arrays of inexpensive disks (RAID) `10.1145/50202.50214`（**1,851** / Crossref 1,278，SIGMOD 1988，UC Berkeley；RAID 1–5 冗余配方 + MTTF/MTTDL 独立故障可靠性分析，data/harness）/ ePlace: Electrostatics-Based Placement Using Fast Fourier Transform and Nesterov's Method `10.1145/2699873`（**228** / Crossref 173，ACM TODAES 2015，UCSD / NCHU / Cadence；把 cell 当带电粒子求静电平衡，Poisson 方程 FFT 求解 + Nesterov 加速梯度做密度驱动全局布局，RePlAce/OpenROAD 现代解析布局方法学源头，Crossref<500 但按「方法论常青/本领域权威」收，designflow/zhulong/harness）；本轮归属：designflow +2 · zhulong +2 · harness +4 · data +2 · pretrain +1 · posttrain/vision/SLM 各 +0）
@@ -12347,3 +12348,48 @@
 | 与我们工作的关系 | **designflow（主 · 布局题「合法化」步骤判分基线）/ zhulong（次 · 全局布局→合法化消融）/ harness（次 · 位移/合法性可复算）**。<b>动作</b>：① 布局题若判「合法 + HPWL」，必须显式声明**合法化器与位移目标**（Abacus 最小位移 vs Tetris/其它），不可跨合法化器混比；② 可把 Abacus 作**确定性合法化 oracle**（给定放置 → 合法坐标 + 总位移），判分可复算；③ 与 #733 FastPlace、#734 detailed placement 合成「全局布局 → 合法化 → 详细布局」链。 |
 | 首次收录 | **2026-12-09**（r381 · 21:0x） |
 | 核验状态 | OpenAlex **`200`**（213；conference-paper；ISPD 2008 pp.47–53；机构 = Technical University of Munich）+ Crossref **`200`**（166；题名一致）+ DOI `10.1145/1353629.1353640`；无 arXiv；PDF 因 ACM 付费墙**未取**（一句话贡献据公认表述 + OpenAlex 摘要）；条目级查重 0 命中。 |
+
+## 747. Power distribution system design methodology and capacitor selection for modern CMOS technology（电源分配网络 PDN · 目标阻抗 + 去耦电容选择）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Power distribution system design methodology and capacitor selection for modern CMOS technology |
+| 作者（前 3） | L. D. Smith · R. E. Anderson · D. Forehand（et al.，共 5 位含 Tom Pelc、T. Roy；OpenAlex 未返回机构字段，不猜） |
+| 年份 | **1999**（IEEE Transactions on Advanced Packaging, 22(3):284–291） |
+| 会议 / 期刊 | **IEEE Transactions on Advanced Packaging 1999**（OpenAlex source；Crossref 题名一致） |
+| 被引数 | **529**（OpenAlex `10.1109/6040.784476`，查询日 **2026-12-10**；Crossref = 429；≥500 满足高引判据） |
+| arXiv / DOI | 无 arXiv（1999 年）｜DOI <https://doi.org/10.1109/6040.784476> |
+| 一句话贡献 | 为现代 CMOS 电源分配系统（PDN）提出**目标阻抗（target impedance）**设计法：在宽频段内把 PDN 阻抗压在目标值以下，用 VRM、体去耦电容与高频陶瓷电容的**阻抗-频率曲线 + SPICE 模型**确定并联电容数量；指出陶瓷电容的 **ESR/ESL** 是决定电容数的关键参数，再用时域 SPICE 仿真核验负载瞬态响应。 |
+| 与我们工作的关系 | **designflow（主 · 电源规划题「IR-drop / 目标阻抗」判分基线）/ harness（次 · 可复算阻抗/瞬态）/ data（次 · 去耦电容选型数据）**。<b>动作</b>：① 电源/PDN 类 EDA 题可把「目标阻抗 + ESR/ESL → 电容数量」作为**可复算 check**，判分须声明频段、目标阻抗与电容库口径；② 与 #732 power grid Krylov（IR-drop 求解）合成「PDN 建模 → 阻抗目标 → 瞬态核验」轴；③ 提示 designflow 若造 PDN 题，须显式给出电容 ESR/ESL，否则「电容数」答案不唯一。 |
+| 首次收录 | **2026-12-10**（r382 · 00:0x） |
+| 核验状态 | OpenAlex **`200`**（529；article；IEEE Trans. Advanced Packaging 22(3):284–291；有 `abstract_inverted_index`）+ Crossref **`200`**（429；题名一致）+ DOI `10.1109/6040.784476`（`302`）；无 arXiv；PDF 因 IEEE 付费墙**未取**；机构未标不猜；条目级查重 0 命中。 |
+
+## 748. A clock distribution network for microprocessors（微处理器时钟分布 · 缓冲可调树 + 全局网格）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | A clock distribution network for microprocessors |
+| 作者（前 3） | Phillip J. Restle · T. G. McNamara · D. A. Webber（et al.，共 5+ 位；IBM Research - Thomas J. Watson Research Center〔OpenAlex 机构逐条核〕） |
+| 年份 | **2001**（IEEE Journal of Solid-State Circuits, 36(5):792–799） |
+| 会议 / 期刊 | **IEEE Journal of Solid-State Circuits 2001**（OpenAlex source；Crossref 题名一致） |
+| 被引数 | **310**（OpenAlex `10.1109/4.918917`，查询日 **2026-12-10**；Crossref = 219；**<500**，按「本领域权威 / 方法论常青」收） |
+| arXiv / DOI | 无 arXiv（2001 年）｜DOI <https://doi.org/10.1109/4.918917> |
+| 一句话贡献 | 描述多款微处理器采用的**全局时钟分布**策略：**缓冲可调树（buffered tunable tree）**底层共同驱动覆盖芯片大部分的**单一网格（grid）**，兼取树与网格之长；提出对大尺度强连通互连（最长约 6 m、约 5 万个 R/C/L 元件）的**调谐方法**，实测全局时钟偏斜低至 **22 ps**，并给出适配不同布图风格的变体。 |
+| 与我们工作的关系 | **designflow（主 · 时钟树/CTS 题判分基线）/ zhulong（次 · 时钟阶段消融）/ harness（次 · skew/tunable-topology 可复算）**。<b>动作</b>：① 时钟类题可把「树+网格」拓扑与 **skew（如 22 ps 量级）**作为可复算目标，判分须声明工艺节点与 wire RC 口径；② 与 #713 时钟分布综述、#0 零偏斜 CTS、#735 缓冲插入合成「时钟拓扑 → 缓冲/调谐 → skew 评估」轴；③ 提示 designflow 造 CTS 题时需给可调缓冲参数，否则「最优拓扑」不可判。 |
+| 首次收录 | **2026-12-10**（r382 · 00:0x） |
+| 核验状态 | OpenAlex **`200`**（310；article；IEEE JSSC 36(5):792–799；有 `abstract_inverted_index`）+ Crossref **`200`**（219；题名一致）+ DOI `10.1109/4.918917`（`302`）；无 arXiv；PDF 因 IEEE 付费墙**未取**；条目级查重 0 命中。 |
+
+## 749. FastRoute: A Step to Integrate Global Routing into Placement（全局布线 · 拥塞驱动 Steiner + 边移动）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | FastRoute: A Step to Integrate Global Routing into Placement |
+| 作者（前 3） | Min Pan · Chris Chong-Nuen Chu（共 **2** 位；Iowa State University〔OpenAlex 机构逐条核〕；两人本线均已建档 **#704 / #706**，不重复建档） |
+| 年份 | **2006**（IEEE/ACM International Conference on Computer-Aided Design, ICCAD 2006, pp.464–471） |
+| 会议 / 期刊 | **ICCAD 2006**（OpenAlex source；Crossref 题名一致） |
+| 被引数 | **104**（OpenAlex `10.1109/iccad.2006.320159`，查询日 **2026-12-10**；Crossref = 72；**<500**，按「本领域权威 / 方法论常青」收） |
+| arXiv / DOI | 无 arXiv（2006 年）｜DOI <https://doi.org/10.1109/iccad.2006.320159> |
+| 一句话贡献 | 提出**极快且高质量的全局布线器 FastRoute**：用**拥塞驱动的 Steiner 树拓扑生成**与**边移动（edge shifting）**直接在 Steiner 树构造阶段处理拥塞，避免传统方法依赖耗时的迷宫布线来消解拥塞，从而快到可**在布局过程中反复调用**、把全局布线前移集成进布局。 |
+| 与我们工作的关系 | **designflow（主 · 全局布线题判分基线）/ zhulong（次 · 布线-布局耦合消融）/ harness（次 · 拥塞/溢出口径可复算）**。<b>动作</b>：① 布线题可把「拥塞驱动的 Steiner 拓扑 + 边移动」作为**可复算基线**，判分须声明 gcell 网格与溢出（overflow）口径；② 与 #704 PathFinder（协商拥塞）、#740 RST-NP（布线 NP-完全性）、#744 Lee 迷宫布线合成「最短路径 → 拓扑生成/边移动 → 协商消解」布线轴；③ 提示 zhulong 做「布线集成进布局」消融时，须固定 FastRoute 版本与调用频率，避免口径漂移。 |
+| 首次收录 | **2026-12-10**（r382 · 00:0x） |
+| 核验状态 | OpenAlex **`200`**（104；conference-paper；ICCAD 2006 pp.464–471；有 `abstract_inverted_index`）+ Crossref **`200`**（72；题名一致）+ DOI `10.1109/iccad.2006.320159`（`302`）；无 arXiv；PDF 因 IEEE/ACM 付费墙**未取**；条目级查重 0 命中（与 #704/#705 FlowMap/PathFinder 为不同工作）。 |

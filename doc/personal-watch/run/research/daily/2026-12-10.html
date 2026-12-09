@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>论文观察日报 · 2026-12-10 · research 线</title>
+<style>
+  :root { --primary:#0b3d6e; --accent:#1f6feb; --bg:#f6f8fa; --card:#fff; --border:#d0d7de; --text:#1f2328; --muted:#59636e; --ok:#1a7f37; --warn:#9a6700; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+         color:var(--text); background:var(--bg); line-height:1.72; font-size:15px; }
+  .wrap { max-width:980px; margin:0 auto; padding:30px 20px 80px; }
+  header.hero { background:linear-gradient(135deg,#0b3d6e 0%,#1f6feb 100%); color:#fff; border-radius:14px;
+                padding:26px 30px; margin-bottom:20px; box-shadow:0 8px 24px rgba(11,61,110,.18); }
+  header.hero h1 { margin:0 0 7px; font-size:24px; }
+  header.hero .sub { font-size:14px; opacity:.95; }
+  header.hero .meta { margin-top:10px; font-size:13px; opacity:.92; }
+  .note { background:#fff8ef; border:1px solid #f0d9b5; border-left:4px solid #9a6700; border-radius:8px;
+          padding:10px 16px; font-size:13px; color:#6a4a00; margin-bottom:18px; }
+  h3.sec { color:var(--primary); border-bottom:2px solid #d8e3ef; padding-bottom:6px; margin:30px 0 16px; font-size:18px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px 20px; margin:14px 0;
+          box-shadow:0 1px 3px rgba(0,0,0,.04); }
+  .card h2 { font-size:16.5px; margin:0 0 10px; color:var(--primary); line-height:1.5; }
+  table.kv { border-collapse:collapse; width:100%; font-size:14px; }
+  table.kv th, table.kv td { border:1px solid var(--border); padding:8px 11px; text-align:left; vertical-align:top; }
+  table.kv th { width:112px; background:#eef3f8; color:var(--primary); font-weight:600; white-space:nowrap; }
+  table.lines { border-collapse:collapse; width:100%; font-size:14px; }
+  table.lines th, table.lines td { border:1px solid var(--border); padding:8px 11px; text-align:left; vertical-align:top; }
+  table.lines th { background:#eef3f8; color:var(--primary); font-weight:600; }
+  a { color:var(--accent); text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  .tag { display:inline-block; padding:1px 8px; border-radius:999px; font-size:12.5px; background:#e8f0fe; color:#1a4d8f; }
+  .tag.sci { background:#eef7ee; color:#1a7f37; }
+  ul { margin:8px 0 4px 20px; padding:0; }
+  li { margin:4px 0; }
+  .small { font-size:13.5px; color:var(--muted); }
+  code { background:#f0f3f6; padding:1px 5px; border-radius:4px; font-size:13px; }
+  footer { margin-top:36px; padding-top:14px; border-top:1px solid var(--border); color:var(--muted); font-size:12.5px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <h1>论文观察日报 · 2026-12-10</h1>
+  <div class="sub">🌅 早报 · 00:00 时窗（新日额度重置）· 今日进度 <b>5 / 5</b>（A 轨一次收满）· 同轮 B 轨经典 +3 · 数据源 arXiv / OpenAlex / Crossref</div>
+  <div class="meta">更新：2026-12-10 00:1x CST（r382）｜ 双轨：A 最新论文 50%（今日 5/5）· B 经典论文 50%（B 累计 <b>749</b>）｜ 作者网 <b>746</b>（X 239）｜ 作者信 <b>315</b>（累计，今日 3/12）｜ 回复合计 16 封 / 15 人（实质 14/13 + 婉拒 2）</div>
+</header>
+
+<div class="note">
+  <b>免责</b>：推荐 = <b>待读线索，非结论</b>；所有数字均为<b>论文作者自报、本线未复现</b>。标题照抄英文原题（不改写/不翻译），摘要为自写中文一句话。
+  本期 5 篇均经 arXiv API <code>200</code> + <code>application/atom+xml</code> + 真实 <code>published</code> 校验；abs 5/5 <code>200</code>；PDF 5/5 <code>application/pdf</code> 且均 <code>&lt;5MB</code>（仅 /tmp，不入 git），并用于核验作者邮箱。
+  去重：与 <code>SEEN.md</code> / <code>papers.jsonl</code> / <code>TOP_K.jsonl</code> / 近 7 天 <code>daily/</code> 比对，5 个 arXiv ID 均 <b>0 命中</b>。
+  标签：本期 3 篇<b>借鉴</b>（harness / zhulong / designflow / posttrain / vision / pretrain / data）、2 篇兼具<b>科普</b>；<b>news_ready 0 条</b>（本期无发布/首次/开源事件，均为方法或评测研究，不硬凑）、<b>voice_ready 0 条</b>（本轮未做 X 抓取）。
+</div>
+
+<h3 class="sec">A 轨 · 今日推荐（5 / 5）</h3>
+
+<div class="card">
+  <h2>1. Coding Agents (Don't) Adhere to Process Requirements</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>从 <b>51</b> 份指令源抽取 <b>771</b> 条「流程要求」并做语义变异，在 <b>100</b> 个 SWE-bench Pro 任务上用 mini-SWE-agent 跑四个模型：即便给定原始流程要求，模型平均也只遵守 <b>38.4%–52.5%</b>；删掉一条要求后仍遵守 <b>28.2%–42.4%</b>（远高于 0），而反转要求会降低对修订版的遵守。结论：现有「只看补丁过不过测试」的评测<b>不能</b>证明 agent 按流程做事。</td></tr>
+    <tr><th>作者/机构</th><td>Zipeng Ling · Dayi Lin · Prachi Patel（et al.，共 8 位；Zhou Yang 通讯，University of Alberta）</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-08（v1）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.SE</code> · <span class="tag">借鉴</span> · 流程合规 / agent 评测</td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.12229">arxiv.org/abs/2612.12229</a></td></tr>
+    <tr><th>推荐理由</th><td>直接服务 <b>harness / zhulong / designflow</b>：① 它把「流程要求」变成可测对象（771 条 × 100 任务 × 4 模型），提示我们 EDA agent 的 check 不能只判最终产物，应加「是否先复现再改、是否改后复验」等<b>过程断言</b>；② 删掉要求仍 28.2%–42.4% 的「惯性遵守」说明<b>提示层控制流程不可靠</b>，需要运行时纠正或训练；③ 是少见的<b>负结果</b>：四模型都远未达标，可作 zhulong 的可靠性诊断轴。⚠️ 作者自报、未复现。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>2. When Do Agents Go Wrong: A Failure-Centric Evaluation of Agentic Systems</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>提出<b>执行轨迹级失败分类法</b>（沿 agent 决策流水线定位崩溃点）与三个<b>无参考元指标</b>：Tool Usage Entropy（TUE，工具使用多样性）、Plan Distribution Divergence（PDD，计划稳定性）、Reasoning-Action Correlation（RAC，推理-动作对齐）；在 GAIA 上、并在 WebVoyager 复核，能诊断被最终成功率掩盖的失败传播，且与专家人工判断一致。</td></tr>
+    <tr><th>作者/机构</th><td>Sujoy Nath · Aswini Kumar · Archana Yadav（et al.，Tanmoy Chakraborty 通讯，IIT Delhi）</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-07（v1）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.CL</code> · <span class="tag">借鉴</span> · 轨迹诊断 / 失败分类</td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.10794">arxiv.org/abs/2612.10794</a></td></tr>
+    <tr><th>推荐理由</th><td>服务 <b>harness / zhulong</b>：① TUE/PDD/RAC 是<b>无参考</b>的，可在没有标准答案的 EDA 长任务上直接算，适合做 harness 的「执行健康」诊断；② 失败分类能解释「成功率相同但失败动力学不同」，正好补 zhulong 只报 Pass@1 的盲区；③ 提醒我们长工具链失败常是<b>传播</b>而非单步，判分与归因应保留逐步轨迹。⚠️ 作者自报、未复现。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>3. Agentic-Grep: Grep-Centric Context Management with Feedback-Trained Reranking for Software Issue Localization</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>以 <b>grep</b> 为中心的代码检索：用当前<b>轨迹上下文</b>重排 grep 命中、按需扩展证据、扣除已展示过的代码，并用<b>后续 view/edit/test/patch 反馈</b>训练 reranker。在 LocBench 上把估计成本降到 plain grep 的 <b>40.3%</b>、模型调用少 <b>42.2%</b>；在 SWE-bench Verified 上比 plain grep 少 <b>10%</b> token 且解更多 issue。</td></tr>
+    <tr><th>作者/机构</th><td>Yicheng Tao（CMU）· Jun Araki（Bosch）· Lukas Lange（Bosch）</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-08（v1）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.SE</code> · <span class="tag">借鉴</span> · 代码检索 / 上下文成本</td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.13150">arxiv.org/abs/2612.13150</a></td></tr>
+    <tr><th>推荐理由</th><td>服务 <b>harness / zhulong / designflow</b>：① EDA 代码库大、跨文件依赖深，in-tree grep 免索引维护，但无排序会灌入大量无关上下文——本文给出可落地的「轨迹感知重排 + 反馈训练」，并量化 token/调用成本；② 40.3%/42.2%/10% 三个数字可作为我们 harness 成本报告的对照口径；③ 与 designflow 的「代码定位」类题强相关，可把「成本 + token」纳入判分。⚠️ 作者自报、未复现。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>4. Mathematics as a Search Space: Discovering Algorithms for Visual Token Reduction</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>提出 <b>AI-Math-AI</b>：把「视觉 token 选择」显式化为数学搜索——用「保留什么」的<b>数学形式</b>搭配「推导选择规则」的<b>数学工具</b>组成分解式搜索空间，每次由 LLM 检索对应数学知识并实现一个选择器。同等搜索次数下比最强变异基线高 <b>9.1</b> 个百分点；在 <b>5%</b> token 预算下，三个选择器最多超基线 <b>11.1</b> 个百分点，且在 InternVL3.5-4B / SAIL-VL-2B 上免调参迁移有效。</td></tr>
+    <tr><th>作者/机构</th><td>Jun Ling · Xuzheng Yang · Meiling Tao（et al.，Heng Tao Shen；UESTC 等）</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-08（v1）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.AI</code> · <span class="tag">借鉴</span> <span class="tag sci">科普</span> · 视觉 token / 多模态</td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.13312">arxiv.org/abs/2612.13312</a>（代码 github.com/newLLing/AI-Math-AI）</td></tr>
+    <tr><th>推荐理由</th><td>服务 <b>vision / pretrain / data</b>：① 波形图/原理图是高分辨率视觉输入，5% token 预算下仍保留大部分性能，直接对应 vision 线的「视觉 token 预算」问题；② 「数学形式 + 数学工具」的分解搜索，比盲目变异更可解释，可作为我们自动找 token 选择器的模板；③ 跨模型免调参迁移（InternVL3.5 / SAIL-VL）对多基座 harness 有价值；④ 科普性较好（「用更少的图块看懂图」）。⚠️ 作者自报、未复现。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>5. What Makes an Agent Skill Effective?</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>对 agent skill 的四个部分（procedure / examples / validation / recovery advice）做<b>留一消融</b>：每个任务配一份 skill，机械派生「完整 / 去掉某一节 / 无 skill」六种条件，在 12 个 SWE-bench Lite 真实 issue + 12 个注入 QuixBugs 缺陷的自建仓库上跑 <b>1,728</b> 次。SWE-bench Lite 上 skill 把解决率从 <b>30.6% → 88.9%</b>（Haiku 4.5）、<b>80.6% → 100%</b>（Sonnet 5），主要靠指向要改的文件；去掉单节至多改变 <b>6.9</b> 个百分点，但轨迹指标能区分各节作用。</td></tr>
+    <tr><th>作者/机构</th><td>Md Juhaer Adittya Pasha · Yash Ram Nimbalkar · Aishwarya Pramod Sawant（et al.，Xiao Cheng）</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-08（v1）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.AI</code> · <span class="tag">借鉴</span> <span class="tag sci">科普</span> · agent skill / 上下文</td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.12725">arxiv.org/abs/2612.12725</a></td></tr>
+    <tr><th>推荐理由</th><td>服务 <b>harness / posttrain / zhulong</b>：① 「skill = 短自然语言文档」正是我们给 agent 的提示形态，本文用受控消融回答「哪一节真有用」——procedure 决定能否把已定位缺陷转成修复（去掉后首次编辑目标文件延迟显著上升，p&lt;0.001）；② 「弱模型 + skill 胜过强模型无 skill」提示上下文设计可能比换基座更划算；③ 自建仓库上 skill 无效，说明<b>收益取决于信息是否已被题面给出</b>，可指导 designflow 造题时避免把答案写进题面。⚠️ 作者自报、未复现。</td></tr>
+  </table>
+</div>
+
+<h3 class="sec">B 轨 · 经典论文（本轮 +3 → 749）</h3>
+
+<div class="card">
+  <h2>747. Power distribution system design methodology and capacitor selection for modern CMOS technology（PDN · 目标阻抗）</h2>
+  <table class="kv">
+    <tr><th>出处 / 年份</th><td>IEEE Transactions on Advanced Packaging 22(3):284–291 · <b>1999</b> · Smith et al.</td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>529</b> / Crossref 429（查询日 2026-12-10）</td></tr>
+    <tr><th>DOI</th><td><a href="https://doi.org/10.1109/6040.784476">10.1109/6040.784476</a></td></tr>
+    <tr><th>一句话贡献</th><td><b>目标阻抗</b>设计法：在宽频段把 PDN 阻抗压在目标值下，用 VRM + 体去耦 + 高频陶瓷电容的阻抗-频率曲线与 SPICE 模型定电容数，指出 <b>ESR/ESL</b> 是决定电容数的关键。</td></tr>
+    <tr><th>服务线</th><td>designflow（电源/IR-drop 题判分基线）/ harness（阻抗/瞬态可复算）/ data（去耦电容选型）</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>748. A clock distribution network for microprocessors（时钟分布 · 缓冲可调树 + 网格）</h2>
+  <table class="kv">
+    <tr><th>出处 / 年份</th><td>IEEE Journal of Solid-State Circuits 36(5):792–799 · <b>2001</b> · Restle et al. · IBM Watson</td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>310</b> / Crossref 219（&lt;500，按「本领域权威/方法论常青」收）</td></tr>
+    <tr><th>DOI</th><td><a href="https://doi.org/10.1109/4.918917">10.1109/4.918917</a></td></tr>
+    <tr><th>一句话贡献</th><td>缓冲可调树底层共同驱动单一<b>网格</b>，兼取树与网格之长；对大尺度强连通互连给出调谐方法，实测全局 skew 低至 <b>22 ps</b>。</td></tr>
+    <tr><th>服务线</th><td>designflow（CTS 判分基线）/ zhulong（时钟阶段消融）/ harness（skew 可复算）</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>749. FastRoute: A Step to Integrate Global Routing into Placement（全局布线 · 拥塞驱动 Steiner + 边移动）</h2>
+  <table class="kv">
+    <tr><th>出处 / 年份</th><td>ICCAD 2006, pp.464–471 · <b>2006</b> · Min Pan · Chris Chu · Iowa State</td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>104</b> / Crossref 72（&lt;500，按「本领域权威/方法论常青」收）</td></tr>
+    <tr><th>DOI</th><td><a href="https://doi.org/10.1109/iccad.2006.320159">10.1109/iccad.2006.320159</a></td></tr>
+    <tr><th>一句话贡献</th><td>用<b>拥塞驱动 Steiner 拓扑</b> + <b>边移动</b>在构造阶段处理拥塞，避免依赖耗时迷宫布线，快到可<b>在布局中反复调用</b>。</td></tr>
+    <tr><th>服务线</th><td>designflow（全局布线判分基线）/ zhulong（布线-布局耦合消融）/ harness（拥塞/溢出可复算）</td></tr>
+  </table>
+</div>
+
+<h3 class="sec">对各线的可执行建议（6 线全覆盖）</h3>
+<table class="lines">
+  <tr><th>线</th><th>建议（可落地）</th></tr>
+  <tr><td><b>pretrain</b></td><td>本期无直接预训练配方结论。可执行项：把 <code>2612.13312</code> 的「5% visual token 仍保留大部分性能」当作多模态/长视觉输入的一条<b>假设</b>，若要测，先预注册「token 预算 vs 保留率」曲线与判据，不改训练。其余无。</td></tr>
+  <tr><td><b>vision</b></td><td>① 用 <code>2612.13312</code> 的三个选择器（加权重建误差 / log-det 增益 / 方差缩放距离）在 WaveView 波形图上做<b>无损对比</b>：固定 5%/10%/25% token 预算，报「全 token 性能保留率」，与现有全 token 基线配对比较（同一 check、同一题集）。② 该文跨 InternVL3.5/SAIL-VL 免调参迁移，可直接测我们现有多模态基座，成本低。</td></tr>
+  <tr><td><b>harness</b></td><td>① 在 9×200 + 启明 10×200 报告里，除 resolved/ERROR/空 patch 外，加两列<b>无参考轨迹指标</b>（<code>2612.10794</code> 的 TUE/PDD/RAC），用于解释同分不同失败动力学。② 加一组<b>流程合规断言</b>（<code>2612.12229</code>：是否先复现再改、改后是否复验），先在小批 20 case 试点，不改变现有判分分母。</td></tr>
+  <tr><td><b>data</b></td><td>① S3 代码语料按「过程文档」单独建档：<code>2612.12725</code> 显示 procedure 类文本决定 agent 能否把缺陷转成修复，可把高质量流程/复现步骤文档作为 code 语料的一个可追溯子集（记来源，不混入评测集）。② 无其它直接影响，明确写「无」。</td></tr>
+  <tr><td><b>zhulong</b></td><td>① 体温计 lite-500 每轮在 Pass@1 之外记录 TUE/PDD/RAC 三指标（<code>2612.10794</code>），作为「同 repo_commit 下 3 个 CLEAN 轮」之外的稳定性诊断；② 可加「流程合规率」作为新纵轴（<code>2612.12229</code>），但须单列、不并入 3-run 论文数字。</td></tr>
+  <tr><td><b>designflow</b></td><td>① 对「代码定位/修复」类题，把 <code>2612.13150</code> 的「成本 + token」纳入判分（不只判对错），并声明检索口径（grep vs RAG 索引）；② 造题时避免把 procedure/答案写进 task_brief（<code>2612.12725</code> 证明题面已给信息时 skill 无效），保留「需先复现再定位」的过程断言。</td></tr>
+</table>
+
+<h3 class="sec">附录 · 检索与核验</h3>
+<div class="card small">
+  <ul>
+    <li><b>检索</b>：<code>research/arxiv_fetch.py --fetch --json --seen research/SEEN.md</code>，15 条固化查询，<code>window_hours=72</code>（2026-12-06T16:03Z ~ 2026-12-09T16:03Z）；<code>n_kept=233</code>，<code>n_dropped=334</code>；15/15 查询 <code>200</code> + <code>application/atom+xml</code>。</li>
+    <li><b>核验</b>：abs 5/5 <code>200</code> <code>text/html</code>；PDF 5/5 <code>200</code> <code>application/pdf</code>（800,780 / 466,431 / 757,326 / 1,462,175 / 592,314 B，均 &lt;5MB）。</li>
+    <li><b>去重</b>：5 个 arXiv ID 在 <code>SEEN.md</code>/<code>papers.jsonl</code>/<code>TOP_K.jsonl</code>/近 7 天 <code>daily/</code> 均 0 命中。</li>
+    <li><b>B 轨核验</b>：OpenAlex 3/3 <code>200</code> + Crossref 3/3 <code>200</code> + DOI 3/3 <code>302</code>；三篇无 arXiv、PDF 因 IEEE/ACM 付费墙未取（贡献据 OpenAlex 摘要 + 公认表述，未据原文逐字核）。</li>
+    <li><b>news_ready</b>：0 条（本期无发布/首次/开源事件）。<b>voice_ready</b>：0 条（本轮未做 X 抓取）。</li>
+  </ul>
+</div>
+
+<footer>
+  research 线 · 双轨（A 最新论文 50% / B 经典论文 50% + 作者关系网 + 回信跟踪）· 生成于 2026-12-10 00:1x CST（r382）<br>
+  产物：<code>research/daily/2026-12-10.html</code>（本文件，自包含、零外链）· 索引 <code>research/daily/index.html</code> · 台账 <code>research/SEEN.md</code> / <code>research/papers.jsonl</code> / <code>research/classic/PAPERS.md</code> / <code>research/classic/AUTHORS.md</code> / <code>research/mail/发送记录.md</code>
+</footer>
+
+</div>
+</body>
+</html>
