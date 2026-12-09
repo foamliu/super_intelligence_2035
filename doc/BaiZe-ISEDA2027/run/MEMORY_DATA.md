@@ -75,7 +75,7 @@ WAITING: 1
 ```
 PHASE:        S3 分词已暂停（按用户令，等 S2 训练完成后恢复）
 已完成:       S3 调研报告(HTML+JSON+TSV) · UFW-L3去重验证0.0% · UFW-L3 symlink · D1+D2全部完成 · S3部分分词(FW 93/590=72.89B, Code-nothink 24/309=35.81B, Math 48/1184=70.81B, think-v0 20/352=29.75B) · UFW-L3(264B). 总~473.3B/1.5T(31.5%). 限流两轮后avg10≥8.0→暂停(Dec9 17:55). ✅partial .bin清理完成(24文件/48.5GB, 4源dir全CLEAN). ✅S3_RESUME_PLAN.md created. ✅原始parquet全部验证在盘(2435). ✅S3产物4源bin==idx==json全CLEAN.
-当前动作:     R9800 唤醒复验(Dec10 05:10)：S2训练健康(iter≈436k/700k, torchrun PID 2003902 + pretrain_launcher PID 3355903-909 alive since Dec07, latest ckpt=iter_0436000 Dec10 03:04, .29 8 GPU 59-93% util ~75GB/卡, step≈7.95s<8.0阈, ETA~2027-01-03). S3产物完整(4源 bin==idx==json: FW 93/93/93, code-nothink 24/24/24, code-think-v0 20/20/20, math-dialogue 48/48/48. UFW-L3 symlink 154 idx intact). 0分词进程(按用户令暂停). 磁盘: /nas_inference 40%(28T free), /nas_train 89%(24T free), /nas_user 81%(23T free). 状态无变化.
+当前动作:     R9900 唤醒复验(Dec10 05:05)：S2训练健康(iter≈436k/700k, torchrun PID 2003902(.12) alive since Dec07, latest ckpt=iter_0436000 Dec10 03:04, .12 8 GPU 96-100% util ~75GB/卡, .29 8 GPU 100% util ~75GB/卡, step≈7.95s(434k→436k=4h25m)<8.0阈, ETA~2027-01-03). S3产物完整(4源 bin==idx==json: FW 93/93/93, code-nothink 24/24/24, code-think-v0 20/20/20, math-dialogue 48/48/48). 0分词进程(按用户令暂停). 磁盘: /nas_inference 40%(28T free), /nas_train 89%(24T free), /nas_user 81%(23T free). 状态无变化.
 下一步:       等S2训练完成(~2027-01-03)后恢复S3分词，从低并发(2w total)开始，逐步加并发并监控step time.
 阻塞:         S3分词被用户令暂停（等S2训练完成~2027-01-03后恢复）
 ERROR_COUNT:  0
