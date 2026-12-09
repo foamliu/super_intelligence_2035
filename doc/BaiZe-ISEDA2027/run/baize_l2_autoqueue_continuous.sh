@@ -8,13 +8,12 @@
 # Usage: setsid bash baize_l2_autoqueue_continuous.sh > /tmp/baize_l2_autoqueue.log 2>&1 < /dev/null &
 set -uo pipefail
 export CUDA_VISIBLE_DEVICES=""
-export OMP_NUM_THREADS=4
+export OMP_NUM_THREADS=2
 export PYTHONUNBUFFERED=1
 export HF_DATASETS_OFFLINE=1
 export HF_HUB_OFFLINE=1
 export HF_DATASETS_CACHE="/nas_train/app.e0031982/hf_cache"
 export HF_HOME="/nas_train/app.e0031982/.cache"
-export PYTHONPATH="/nas_train/app.e0031982/code/BaiZe-ISEDA2027/p6_tf5:${PYTHONPATH:-}"
 export HF_ALLOW_CODE_EVAL="1"
 
 RUN_DIR="/nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run"
