@@ -1,35 +1,35 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-<!-- HEALTH: live gateway = gw_proxy_dual PID 1565519, alive 5700s+. 8 predict processes RUNNING. -->
+<!-- HEALTH: live gateway = gw_proxy_dual PID 1565519, alive 6300s+. 8 predict processes RUNNING. -->
 ```
 PHASE:        9×200 run3 · Phase-0 429-poison rerun 8 arms RUNNING · arm6 DONE · Qiming Phase-1 glue scripts READY · run3 report script READY
 已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS · run3 eval arm0-8 done · user inquiry 4Q answered · is_predicted() patched · Qiming env prep (bun 1.4.5 + clone + install + typecheck + 71 tests pass) · Qiming glue scripts (run_qiming_predict.py + run_qiming_eval.py) · gen_report_9way_200_run3.py written + tested
-当前动作:     wake1112 03:31: 8 arms RUNNING (0,1,2,3,4,5,7,8). arm6 DONE (199 has_patch, 1 ability_fail=django-11749). 595 empty remaining. 1205/1800 has_patch. Last 10min: +9 files = ~54/h. Gateway: 161 req/5min, healthy (key1:42 reqs/10min, key2:353 reqs/10min). Token: key2(personal) 109.5M/100M 5h-rolling (over nominal but still working), key1(project) 59.8M/500M (12%). ETA ~12-10 19:00~21:00.
+当前动作:     wake1113 03:42: 8 arms RUNNING (0,1,2,3,4,5,7,8). arm6 DONE (199 has_patch, 1 ability_fail). 588 empty remaining. 1212/1800 has_patch. +7 since wake1112 (10min) = ~42/h. Gateway: 166 req/5min, healthy (key1:1.8M recent, key2:11.5M recent). ETA ~12-10 19:00~21:00.
 下一步:       monitor 8 arms → 全 9 臂 200/200 + 0 poison → 重评 9 臂 → run gen_report_9way_200_run3.py → final 9×200 report → Phase 1 Qiming canary + batch
-阻塞:         无（processes healthy, 54 has_patch/h, gateway healthy, key2 over nominal but functional）
+阻塞:         无（processes healthy, gateway healthy, 166 req/5min all success）
 ERROR_COUNT:  0
 ```
 
-## ✅ wake1112 03:31 · 8 arms RUNNING · arm6 DONE · 595 empty · 1205/1800 has_patch · ~54/h · ETA ~12-10 19:00~21:00
+## ✅ wake1113 03:42 · 8 arms RUNNING · arm6 DONE · 588 empty · 1212/1800 has_patch · ~42/h · ETA ~12-10 19:00~21:00
 
-- **429-poison rerun PROGRESS** (Python scan 03:31, excluding combined prediction files):
+- **429-poison rerun PROGRESS** (Python scan 03:42, excluding combined prediction files):
   | arm | has_patch | empty | status |
   |:--|:--|:--|:--|
   | 0 | 95 | 105 | active |
-  | 1 | 93 | 107 | active |
-  | 2 | 158 | 42 | active |
-  | 3 | 95 | 105 | active |
+  | 1 | 94 | 106 | active |
+  | 2 | 160 | 40 | active |
+  | 3 | 96 | 104 | active |
   | 4 | 184 | 16 | active |
-  | 5 | 124 | 76 | active |
-  | 6 | 199 | 1 | **DONE ✅** (1 ability_fail: django-11749, 2.5M tok/189 calls) |
-  | 7 | 140 | 60 | active |
+  | 5 | 126 | 74 | active |
+  | 6 | 199 | 1 | **DONE ✅** (1 ability_fail: django-11749) |
+  | 7 | 141 | 59 | active |
   | 8 | 117 | 83 | active |
-  | **TOTAL** | **1205** | **595** | **ETA ~12-10 19:00~21:00** |
-- **Progress since wake1111 (03:25)**: +11 has_patch in 6min. Rate ~54/h.
-- **Gateway**: gw_proxy_dual PID 1565519 alive (5700s+). 161 req/5min. Both keys active: key1(project) 42 reqs/10min, key2(personal) 353 reqs/10min. No stalls.
-- **Token**: key2(personal) 109.5M/100M 5h-rolling (over nominal but API still responding), key1(project) 59.8M/500M (12%). ⚠️ key2 over budget — if it starts 429ing, gw_proxy_dual should fall back to key1.
-- **ETA**: 595 empty / 54 per hour ≈ 11h constant rate. 09:30 daytime switch (3 arms ≈ 22/h) extends ETA to ~12-10 19:00~21:00.
+  | **TOTAL** | **1212** | **588** | **ETA ~12-10 19:00~21:00** |
+- **Progress since wake1112 (03:31)**: +7 has_patch in 11min. Rate ~42/h (slightly slower, likely harder cases remaining).
+- **Gateway**: gw_proxy_dual PID 1565519 alive (6300s+). 166 req/5min, all successful. Both keys active.
+- **Per-arm last activity**: arm0 last file 03:17 (working on long case, process alive PID 1035568), arm8 last file 03:25 (working on django-13121, child PID 3887318 alive 10min). All other arms recent (<5min).
+- **ETA**: 588 empty / 42 per hour ≈ 14h. 09:30 daytime switch (3 arms ≈ 22/h) extends ETA to ~12-10 19:00~21:00.
 - **Phase-0 workflow**: 全 9 臂 200/200 + 0 poison → 重评 9 臂 → `python3 gen_report_9way_200_run3.py` → commit+push → `git show origin/main:` verify.
 - **Old eval results** (eval_ablate_*_run3*.json from 12-09 11:24–13:50) are INVALID (分母不齐), must re-eval after rerun completes.
 - **Qiming Phase-1** prep done (bun 1.4.5 + clone + glue scripts run_qiming_predict.py + run_qiming_eval.py), blocked on Phase-0 per user令 (「没做完不许起 Qiming」).
