@@ -5,9 +5,9 @@
 
 WAITING: 0
 
-> 🟢 **wake1389（2026-12-10 06:1x · 心跳 · 全量复验 PASS · GPU4-5 FREE · 隧道/RAG/MCP UP · loop PID 1492310 存活 · 无活跃任务 · 主线阻塞 pretrain ckpt ETA≈2027-01-03）**：git fetch→merge origin/main 7bb22f6416(pretrain #134000 heartbeat iter=436873/700k healthy + data R9800 + designflow shard B)→fast-forward PASS。全量复验：loop✅(PID1492310)/GPU4=0MiB FREE✅/GPU5=4MiB FREE✅/RAG:9003=UP✅(health ok,4049 APIs)/MCP:18888=listening✅/tunnel:3333=OK✅(TUNNEL_OK)/cline✅。ops inbox RUN_ID357(ssh probe from .12,非posttrain任务)。任务书无新令。pretrain iter~436873/700k ETA≈2027-01-03。**状态不变：所有活跃令闭合，无活跃任务。**
+> 🟢 **wake1390（2026-12-10 06:2x · 心跳 · 全量复验 PASS · GPU4-5 FREE · 隧道/RAG/MCP UP · loop PID 1492310 存活 · 无活跃任务 · 主线阻塞 pretrain ckpt ETA≈2027-01-03）**：git fetch→merge origin/main 9fa4e26128(harness auto-commit run_verified_full.py)→fast-forward PASS。全量复验：loop✅(PID1492310,etimes~47900s)/GPU4=0MiB FREE✅/GPU5=4MiB FREE✅/RAG:9003=UP✅(health ok,4049 APIs,11744 docs)/MCP:18888=listening✅/tunnel:3333=OK✅/cline✅。ops inbox RUN_ID357(ssh probe from .12,非posttrain任务)。任务书无新令。pretrain iter~436902/700k(step~7.91s,waiting 440k ckpt)ETA≈2027-01-03。**状态不变：所有活跃令闭合，无活跃任务。**
 
-> 📦 **wake1383-1388（2026-12-10 03:53–05:5x · 心跳 · 全量复验 PASS · 均已被取代）**→ 要点：多轮 git fast-forward merges；GPU4-5 FREE；tunnel/RAG/MCP UP；pretrain iter~436.6-436.8k；状态不变。
+> 📦 **wake1383-1389（2026-12-10 03:53–06:1x · 心跳 · 全量复验 PASS · 均已被取代）**→ 要点：多轮 git fast-forward merges；GPU4-5 FREE；tunnel/RAG/MCP UP；pretrain iter~436.7-436.9k；状态不变。
 > 📦 **wake1359-1382（2026-12-10 00:3x–03:46 · 心跳+清理遗留 Granite eval · 均已被取代）**→ 要点：多轮心跳；wake1360 清理 batch 2026_1209_234000（Granite codegen 空跑）；全量复验 PASS；状态不变。
 
 > 📦 **wake1358（2026-12-10 00:2x · 2-10B survey 全部闭合 · Granite infra · HTML 报告交付 · GPU4-5 FREE）**→ 已被 wake1359 取代。要点：Granite=0%(infra,chat_template空);14模型survey完成;最终HTML报告`report_model_survey_final_zh.html`交付;结果排名见进度快照。
