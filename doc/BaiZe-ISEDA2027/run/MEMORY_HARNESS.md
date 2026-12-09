@@ -3,13 +3,23 @@
 WAITING: 0
 <!-- HEALTH: live gateway = :9100 (gw_proxy_dual PID 3566007). :9090 is RETIRED but has a port-forward to :9100 (HTTP 200). Do NOT restart :9090. -->
 ```
-PHASE:        9×200 run3 · predict RUNNING (arm4 135/200 + arm6 179/200, both ACTIVE) · eval ALL 9 arms DONE (45/43/88/42/68/56/89/70/59) · 1715/1800 predict (95.3%)
+PHASE:        9×200 run3 · predict RUNNING (arm4 138/200 + arm6 181/200, both ACTIVE) · eval ALL 9 arms DONE (45/43/88/42/68/56/89/70/59) · 1727/1800 predict (95.9%)
 已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS · run3 eval arm0-8 done · run3 predict 7 arms DONE (arm0-3,5,7,8=201/200)
-当前动作:     wake1054: arm6 was DEAD (PID 2925077 gone since ~10:00), RESTARTED as PID 1090903 on :9100 @17:59 · arm6 first case done @18:01 (django-14007 patch 3344B) · arm4 active PID 370617 latest pred @18:02 (patch 3858B, log=arm4_run3_restart.log) · :9100 HTTP 200 · 85 pending total
-下一步:       arm4(65 pending)+arm6(21 pending) predict 续跑 → 完成后 re-eval arm4+arm6 → final 9×200 report · 18:30 夜间窗口无更多 pending 臂可加
-阻塞:         无 · :9100 gw_proxy_dual PID 3566007 HTTP 200 healthy · arm6 restarted after dead-process discovery
+当前动作:     wake1055: re-verified user 4-question inquiry answer still holds · arm4=138 per-case(133 nonempty+5 empty/0tok pending rerun) arm6=181 per-case(180 nonempty+1 ability_fail) · arm4 run_single PID 1786222 on django-12143(333s) · arm6 run_single PID 2120883 on django-14034(57s) · :9100 HTTP 200 · is_predicted() 429-poison patch confirmed at run_verified_full.py:343-351
+下一步:       arm4(62 pending)+arm6(19 pending) predict 续跑 → 完成后 re-eval arm4+arm6 → final 9×200 report · 夜间窗口可加项目级 key 臂但无更多 pending 臂(仅 arm4+arm6 有 pending)
+阻塞:         无 · :9100 gw_proxy_dual PID 3566007 HTTP 200 healthy
 ERROR_COUNT:  0
 ```
+
+## ✅ wake1055 18:1x · re-verified 4-question answer · arm4=138 arm6=181 both ACTIVE · 1727/1800 · :9100 HTTP 200
+
+- **arm4**: 138 per-case files (133 nonempty patch + 5 empty/0tok=429-poison pending auto-rerun via is_predicted fix). run_single PID 1786222 on django-12143 (333s, glm-5.3-flash). Parent predict PID 370617. ACTIVE ✅.
+- **arm6**: 181 per-case files (180 nonempty patch + 1 empty+hastok=genuine ability_fail). run_single PID 2120883 on django-14034 (57s, deepseek-v4-flash=personal key). Parent predict PID 1090903. ACTIVE ✅.
+- **用户询问 4 问答案**（wake1039-1054 已完整回答，本轮复核仍成立）:
+  1. **arm4 195→119 根因**: wake1019 删除 77 个 429-poison 文件（空 patch + `total_tokens=0`，cline 静默 rc=0 退出、从未调过 API）。旧 `is_predicted()` 只检查 `rc/returncode/error/classification/timeout` key → 429 文件这些 key 全不存在 → 误判「能力不足」→ resume 跳过不重跑 → 只能删文件强制 rerun。arm6 同理删 23 个。git commit `b99a7eab25`。
+  2. **非空 patch 未被删**: 本轮 Python 扫描验证 — arm4 剩余 138 文件 = 133 非空 patch + 5 empty/0tok；arm6 剩余 181 = 180 非空 + 1 真 ability_fail(有 token)。被删 100 个文件全部是空patch+零token（从未调过 API，**无 token 浪费**）。
+  3. **今后不许删除 prediction 文件**: `is_predicted()` 已 patch（`run_verified_full.py:343-351`），空 patch + `total_tokens==0`（或无 usage）→ `return False`（判 infra、自动 rerun）。resume 现在正确识别 429-poison，**不再需要删文件**。
+  4. **3 臂并行不可行**: 7 个臂已达 201/200 DONE，仅 arm4(62 pending)+arm6(19 pending) 有 pending → 最多 2 臂并行，已在跑。
 
 ## ✅ wake1054 18:03 · arm6 DEAD→RESTARTED (PID 1090903) · arm4=135 arm6=179 both ACTIVE · 85 pending · :9100 HTTP 200
 
