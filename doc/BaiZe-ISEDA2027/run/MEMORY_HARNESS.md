@@ -1,15 +1,27 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-09 11:25:13)
+> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-09 11:45:26)
 ```
-PHASE:        9×200 run3 · predict PAUSED (41 pending arm4=5 arm6=36) · eval RUNNING (arm0 in progress, 7 arms queued) · 1759/1800 predict done (97.7%)
-已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS · run3 predict 97.7%
-当前动作:     wake1018 11:22 · eval arm0 RUNNING (8 docker workers, PID 1089054) · both keys 429 (key2 resets ~11:28, key1 ~13:53) · watcher PID 180243 polling 30s · gw_proxy :9100 healthy (PID 3566007)
-下一步:       key2 recovers ~11:28 → watcher auto-starts arm6 (36 pending) · key1 recovers ~13:53 → watcher auto-starts arm4 (5 pending) · eval arm0 completes → eval arm1-8 → eval arm4/arm6 → rerun empty patches → final 9×200 report
-阻塞:         both API keys 429-exhausted (key1 ~2h31m / key2 ~7min) · eval is local (no key needed) · watcher polls every 30s
+PHASE:        9×200 run3 · predict RUNNING (arm6 PID 2925077, 59 pending on key2) · eval RUNNING (arm2 in progress, PID 1089054) · 1759/1800 predict done (97.7%)
+已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS · run3 eval arm0+arm1 done · run3 predict 97.7%
+当前动作:     wake1019 11:43 · arm6 restarted (PID 2925077, 59 pending, key2 OK, first patch produced) · eval arm2 RUNNING (135 instances) · key1 still 429 (~14:00) · watcher PID 180243 armed for arm4 · arm4 prep'd (77 empty patches deleted, 82 pending)
+下一步:       arm6 completes (~50min) → key1 recovers ~14:00 → watcher starts arm4 (82 pending) → eval arm2-8 → rerun empty patches → final 9×200 report
+阻塞:         key1 (project) 429 until ~14:00 · key2 (personal) OK · eval is local (no key needed)
 ERROR_COUNT:  0
 ```
+
+## ✅ wake1019 11:43 · arm6 FIXED+restarted (59 pending) · eval arm2 RUNNING · arm4 prep'd (82 pending) · key2 OK · key1 429 ~14:00
+
+- **Root cause found+fixed**: arm6 watcher-started predict at 11:29 immediately blocked all 36 pending cases → corrupted django workdir (`/dev/shm/.../zhulong-policy/django_django/.git` — `git checkout` failed "Could not read <sha>, internal error in revision walk"). Deleted workdir → arm6 re-cloned → first patch produced (1608B, wall=50.5s).
+- **arm6 also had 23 empty-patch files (tokens=0 = 429 infra)**: `is_predicted()` saw no infra keys in prediction JSON (rc/classification absent) → treated as "ability issue" → skipped. Deleted all 23 (tokens=0 = no API call = 429, not ability). 1 file kept (django-11749, tokens=2.5M, true ability fail).
+- **arm6 restarted** (PID 2925077, 59 pending = 36 missing + 23 deleted-empty, key2/personal, ~50s/case → ~50min ETA).
+- **arm4 prep'd for key1 recovery (~14:00)**: deleted 77 empty-patch files (tokens=0), deleted progress file. 82 pending (63 django + 3 astropy + 5 pylint + 5 pytest + 5 scikit-learn + 1 sphinx). Django workdir already fixed by arm6 re-clone. Other workdirs checked: astropy/pylint OK, pytest/scikit-learn/sphinx missing .git (will auto-init+fetch).
+- **Eval progress**: arm0 resolved=45/200 ✅, arm1 resolved=43/200 ✅, arm2 RUNNING (135 instances, started 11:32). PID 1089054.
+- **Key status (11:43)**: key2 (personal) OK (recovered ~11:29). key1 (project) 429 "等待2小时23分钟" → resets ~14:00.
+- **Watcher** (PID 180243): armed for arm4 when key1 recovers. arm6_started=1 (won't re-start arm6).
+- **Day shift** (09:3x user order): currently 1 arm (arm6 on key2). When key1 recovers → +1 arm (arm4) = 2 arms. Only 2 arms have pending; 3rd not needed.
+- **CPU/MEM**: arm6 python 0.2% / eval docker workers. All within limits.
 
 ## ✅ wake1018 11:22 · eval arm0 RUNNING (8 docker workers) · both keys 429 · watcher armed · stale BLOCKED cleared
 
