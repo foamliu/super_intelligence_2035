@@ -3,13 +3,22 @@
 WAITING: 0
 <!-- HEALTH: live gateway = :9100 (gw_proxy_dual PID 3566007). :9090 is RETIRED but has a port-forward to :9100 (HTTP 200). Do NOT restart :9090. -->
 ```
-PHASE:        9×200 run3 · predict RUNNING (arm4 138/200 + arm6 181/200, both ACTIVE) · eval ALL 9 arms DONE (45/43/88/42/68/56/89/70/59) · 1727/1800 predict (95.9%)
+PHASE:        9×200 run3 · predict RUNNING (arm4 139/200 + arm6 183/200, both ACTIVE) · eval ALL 9 arms DONE (45/43/88/42/68/56/89/70/59) · 1729/1800 predict (96.1%)
 已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS · run3 eval arm0-8 done · run3 predict 7 arms DONE (arm0-3,5,7,8=201/200)
-当前动作:     wake1055: re-verified user 4-question inquiry answer still holds · arm4=138 per-case(133 nonempty+5 empty/0tok pending rerun) arm6=181 per-case(180 nonempty+1 ability_fail) · arm4 run_single PID 1786222 on django-12143(333s) · arm6 run_single PID 2120883 on django-14034(57s) · :9100 HTTP 200 · is_predicted() 429-poison patch confirmed at run_verified_full.py:343-351
-下一步:       arm4(62 pending)+arm6(19 pending) predict 续跑 → 完成后 re-eval arm4+arm6 → final 9×200 report · 夜间窗口可加项目级 key 臂但无更多 pending 臂(仅 arm4+arm6 有 pending)
+当前动作:     wake1056: arm4=139(+1 since wake1055) arm6=183(+2) both ACTIVE · arm4 run_single PID 1786222 on django-12143(735s ~12min) bun child 1786333 alive · arm6 run_single PID 2382062 on django-14053(237s ~4min) bun child 2383015 alive · :9100 HTTP 200 · no 429 · night shift 18:30 started but only arm4+arm6 have pending (7 arms DONE) → max 2-arm parallel
+下一步:       arm4(61 pending)+arm6(17 pending) predict 续跑 (ETA ~2.6h @0.5case/min combined → ~21:00 finish) → 完成后 re-eval arm4+arm6 → final 9×200 report
 阻塞:         无 · :9100 gw_proxy_dual PID 3566007 HTTP 200 healthy
 ERROR_COUNT:  0
 ```
+
+## ✅ wake1056 18:19 · arm4=139(+1) arm6=183(+2) both ACTIVE · 1729/1800 (96.1%) · :9100 HTTP 200 · no 429 · night shift
+
+- **arm4**: PID 370617 (~4.4h). 139/200, 61 pending. Latest pred @18:08 (django-12125, patch 3494B wall=304s). run_single PID 1786222 on django-12143 (735s ~12min, bun child 1786333 alive with task content). ACTIVE ✅.
+- **arm6**: PID 1090903 (~21min since restart). 183/200, 17 pending. Latest pred @18:16 (django-14034). run_single PID 2382062 on django-14053 (237s ~4min, bun child 2383015 alive). ACTIVE ✅.
+- **gw_proxy**: :9100 HTTP 200 healthy (PID 3566007, 104078s uptime). Log shows only ConnectionResetError (client disconnects, normal), no 429.
+- **Night shift (18:30+)**: Per user令 should be 7 arms, but only arm4+arm6 have pending (7 arms DONE ≥200). Max parallelism = 2 arms, both running. No additional arms to add.
+- **ETA**: Recent throughput ~8 cases/16min ≈ 0.5/min combined. 78 pending (61+17) ÷ 0.5 ≈ 156min ≈ 2.6h → finish ~21:00.
+- **用户询问 4 问答案**（wake1039-1055 已完整回答，本轮复核仍成立，详见 wake1055 条目）.
 
 ## ✅ wake1055 18:1x · re-verified 4-question answer · arm4=138 arm6=181 both ACTIVE · 1727/1800 · :9100 HTTP 200
 
