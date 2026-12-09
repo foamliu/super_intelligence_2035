@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-09 21:0x · r381 · 21:00 时窗）**：作者 **735** 人（编号最大 **735**，本轮 **+10**：George Karypis〔Univ. Minnesota，METIS #743 一作；主页未取到明文邮箱 ⇒ 待跟踪〕/ Vipin Kumar〔Univ. Minnesota，METIS #743 二作；待跟踪〕/ C. Y. Lee〔Lee 迷宫布线 #744 独著；机构未核，待跟踪〕/ Yun-Chih Chang〔NYCU，B*-tree #745 一作；待跟踪〕/ Yao-Wen Chang 張耀文〔NTU，B*-tree #745 资深；`ywchang@ntu.edu.tw` 本人 NTU 主页明文 **A 级，已发信 #312**〕/ Guang-Ming Wu〔NYCU，B*-tree #745；待跟踪〕/ Shu-Wei Wu〔NYCU，B*-tree #745；待跟踪〕/ Peter Spindler〔TU Munich，Abacus #746 一作；待跟踪〕/ Ulf Schlichtmann〔TU Munich，Abacus #746 资深；待跟踪〕/ Frank M. Johannes〔TU Munich，Abacus #746；待跟踪〕；X 均未找到不猜）· X 已核验 **239**（+0）· 已发信 **312**（本轮 **+1**：**#312 Yao-Wen Chang**〔B*-tree #745，中文 **252 汉字**，`ywchang@ntu.edu.tw` A 级，`SENT OK 21:03:51`；今日 **9/12**）· 实质回信 **14 封 / 13 位作者**（发出口径 14/312 ≈**4.49%**；🆕 [104] **Brian Kernighan**／Kernighan-Lin #741（#311）**婉拒**，INBOX **104**，`SINCE 09-Dec-2026` = 7 全已知 ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2**（Weinberger + Kernighan）· 自动 1 · 退信 **24** · 无应答(>14d) 32 · 未到期 **239**（#312 +1，Kernighan 迁出）⇒ 实质14+婉拒2+自动1+退信24+无应答32+未到期239=**312** ✔；回复合计 16 封/15 人 ≈**5.13%**（16/312）
 > **当前计数（2026-12-09 18:0x · r380 · 18:00 时窗）**：作者 **725** 人（编号最大 **725**，本轮 **+9**：Wilm E. Donath〔IBM Research，线长估计 #739 独著；历史作者只建档〕/ Michael R. Garey〔Bell Labs→AT&T，RST-NP #740 一作；历史作者只建档〕/ David S. Johnson〔Bell Labs→Columbia，RST-NP #740 二作；只建档〕/ Brian W. Kernighan〔Princeton emeritus，KL #741 一作；`bwk@cs.princeton.edu` Princeton 官方 profile 明文 **A 级，已发信 #311**〕/ Shang-Min Lin〔Bell Labs，KL #741 二作；中文姓但无当前机构信号，按英文兜底只建档〕/ Hiroshi Murata〔JAIST，序列对 #742 一作；日文姓名只建档〕/ Kunihiro Fujiyoshi〔JAIST→TUAT，#742 二作〕/ Shigetoshi Nakatake〔Tokyo Tech→Univ. Kitakyushu，#742 三作〕/ Yoji Kajitani〔Tokyo Tech emeritus，#742 末位〕；X 均未找到不猜）· X 已核验 **239**（+0）· 已发信 **311**（本轮 **+1**：**#311 Brian W. Kernighan**〔KL #741，英文 **≈190 词**，`bwk@cs.princeton.edu` A 级，`SENT OK`；今日 **8/12**）· 实质回信 **14 封 / 13 位作者**（发出口径 14/311 ≈**4.50%**；IMAP 只读 INBOX **103**，`SINCE 08-Dec-2026` = 12、`SINCE 09-Dec-2026` = 6，新增 [102] Facebook 营销 / [103] ModelScope 营销，均非学术 ⇒ **0 新实质回信、0 新退信**）· 自动 1 · 退信 **24** · 无应答(>14d) 32 · 未到期 **240**（#311 +1）⇒ 实质14+自动1+退信24+无应答32+未到期240=**311** ✔
 > **当前计数（2026-12-09 09:0x · r377 · 09:00 时窗）**：作者 **698** 人（编号最大 **698**，本轮 **+5**：Charles E. Leiserson〔MIT CSAIL，重定时 #727 一作；`cel@csail.mit.edu` MIT CSAIL 官方 person 页明文 A 级，已发信 #308〕/ David A. Patterson〔UC Berkeley EECS emeritus，Roofline #728 资深 + RAID #729 一作；`pattrsn@cs.berkeley.edu` Berkeley EECS 官方页明文 A 级，已发信 #309〕/ Garth A. Gibson〔CMU / Vector Institute，RAID #729 二作；主页未核、邮箱不猜待跟踪〕/ Randy H. Katz〔UC Berkeley EECS，RAID #729 三作；`randy@cs.berkeley.edu` Berkeley EECS 官方页明文 A 级，已发信 #310〕/ Jingwei Lu〔UCSD，ePlace #730 一作；邮箱未核不猜待跟踪〕；X 均未找到不猜）· X 已核验 **239**（+0）· 已发信 **310**（本轮 **+3**：#308 Leiserson / #309 Patterson / #310 Katz，均英文，`SENT OK`；今日 **7/12**）· 实质回信 **14 封 / 13 位作者**（发出口径 14/310 ≈**4.52%**；IMAP 只读 INBOX **99**，`SINCE 08-Dec-2026` = 8 全已知，[97] Xiaobo Chen「明日回复」仍承接待答 ⇒ **0 新实质回信、0 新退信**）· 自动 1 · 退信 **24** · 无应答(>14d) 32 · 未到期 **239**（#308/#309/#310 +3）⇒ 实质14+自动1+退信24+无应答32+未到期239=**310** ✔
 > **当前计数（2026-12-09 06:0x · r376 · 06:00 时窗）**：作者 **693** 人（编号最大 **693**，本轮 **+4**：Prabhakar Goel〔IBM，PODEM 独著；历史作者，无现邮箱〕/ Hideo Fujiwara〔Osaka/NEC → NAIST，FAN 一作；`isw3.naist.jp/~fujiwara/` 实测 404 ⇒ 邮箱未核待跟踪〕/ Takayasu Sakurai〔Toshiba/UTokyo IIS，α 幂律一作；`iis.u-tokyo.ac.jp/~sakurai/` 实测 404 ⇒ 待跟踪〕/ Eby G. Friedman〔U Rochester，时钟分布综述独著；`eby.friedman@rochester.edu` 官方院系页明文 A 级，已发信 #307〕；X 均未找到不猜）· X 已核验 **239**（+0）· 已发信 **307**（本轮 **+1**：**#307 Eby G. Friedman**〔时钟分布 #726，英文 **176 词**，`eby.friedman@rochester.edu` A 级，`SENT OK 06:0x`〕；另**回复 Satyam Rai 致谢 + 追问 1 封**〔非新请教信、不计 #〕；今日 **4/12**）· 实质回信 **14 封 / 13 位作者**（发出口径 14/307 ≈**4.56%**；IMAP 只读 INBOX **99**，`SINCE 09-Dec-2026` = 2 均已知〔[98] Satyam Rai 已摘录 + [99] Facebook 提醒非学术〕⇒ **0 新实质回信、0 新退信**）· 自动 1 · 退信 **24** · 无应答(>14d) 32 · 未到期 **236**（#307 未到期 +1）⇒ 实质14+自动1+退信24+无应答32+未到期236=**307** ✔
@@ -9976,3 +9977,133 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（仅建档；日裔姓名，未来发信宜用日文です・ます）** |
 | 备注 | 价值点：**布图规划 / 图论 / 组合优化** → serves **designflow / zhulong / harness**；只建档。 |
+
+### 726. George Karypis（`语言=English(判据=希腊裔姓名 Karypis + 美国 Univ. Minnesota / 工业界)`）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | George Karypis |
+| 机构 | University of Minnesota（CS&E，论文时）→ Amazon（现；OpenAlex 机构字段未标） |
+| 代表论文 | A Fast and High Quality Multilevel Scheme for Partitioning Irregular Graphs（METIS，SIAM J. Sci. Comput. 1998，B 轨 #743 一作） |
+| 邮箱 | 未核（不猜；本人主页未取到明文邮箱） |
+| 主页 | `https://www-users.cse.umn.edu/~karypis/`（HTTP 可访问；未取到明文邮箱） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（仅建档）** |
+| 备注 | 价值点：**多级图划分 / METIS / 稀疏矩阵** → serves **designflow / zhulong / harness**；经典轨作者，只建档。 |
+
+### 727. Vipin Kumar（`语言=English(判据=印度裔姓名 Kumar + 美国 Univ. Minnesota)`）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Vipin Kumar |
+| 机构 | University of Minnesota（CS&E；OpenAlex 机构字段未标） |
+| 代表论文 | A Fast and High Quality Multilevel Scheme for Partitioning Irregular Graphs（METIS，1998，B 轨 #743 二作）；数据挖掘 / 并行计算资深 |
+| 邮箱 | 未核（不猜） |
+| 主页 | 未核 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（仅建档）** |
+| 备注 | 价值点：**图划分 / 大规模数据挖掘** → serves **designflow / data / harness**；只建档。 |
+
+### 728. C. Y. Lee（`语言=English(判据=英文署名 C. Y. Lee；族属不确，按英文兜底)`）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | C. Y. Lee（Chin Yang Lee） |
+| 机构 | 未核（OpenAlex 机构字段未标，不猜） |
+| 代表论文 | An Algorithm for Path Connections and Its Applications（迷宫布线 / Lee algorithm，IRE Trans. EC 1961，B 轨 #744 独著） |
+| 邮箱 | 未核（不猜） |
+| 主页 | 未核 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（仅建档；1961 年历史作者）** |
+| 备注 | 价值点：**网格最短路径 / maze routing 奠基** → serves **designflow / zhulong / harness**；只建档。 |
+
+### 729. Yun-Chih Chang（`语言=中文(判据=中文姓名可还原「張雲智/張允智」族属 + 台湾 NYCU)`）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yun-Chih Chang |
+| 机构 | National Yang Ming Chiao Tung University（NYCU，台湾；OpenAlex 机构字段） |
+| 代表论文 | B*-Trees: A New Representation for Non-Slicing Floorplans（DAC 2000，B 轨 #745 一作） |
+| 邮箱 | 未核（不猜） |
+| 主页 | 未核 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（仅建档；华人姓名，未来发信宜用中文）** |
+| 备注 | 价值点：**非切片布图表示** → serves **designflow / zhulong / harness**；只建档。 |
+
+### 730. Yao-Wen Chang（張耀文）（`语言=中文(判据=中文姓名「張耀文」+ 台湾 NTU)`）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yao-Wen Chang（張耀文） |
+| 机构 | National Taiwan University（EE / CSIE；B*-tree 论文时为 NTU 组） |
+| 代表论文 | B*-Trees: A New Representation for Non-Slicing Floorplans（DAC 2000，B 轨 #745 资深）；EDA 物理设计 / 布图 / 布线资深 |
+| 邮箱 | **`ywchang@ntu.edu.tw`**（本人 NTU 主页 `https://cc.ee.ntu.edu.tw/~ywchang/` 明文，**A 级**） |
+| 主页 | `https://cc.ee.ntu.edu.tw/~ywchang/` |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **已发信（#312 · 2026-12-09 21:03）** |
+| 备注 | 价值点：**布图规划 / 物理设计** → serves **designflow / zhulong / harness**；本轮已发中文请教信（B*-tree 三问：fixed-outline contour / 序列对冗余 / 邻域合法性）。 |
+
+### 731. Guang-Ming Wu（`语言=中文(判据=中文姓名 Wu + 台湾 NYCU)`）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Guang-Ming Wu |
+| 机构 | National Yang Ming Chiao Tung University（NYCU；OpenAlex 机构字段） |
+| 代表论文 | B*-Trees: A New Representation for Non-Slicing Floorplans（DAC 2000，B 轨 #745） |
+| 邮箱 | 未核（不猜） |
+| 主页 | 未核 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（仅建档）** |
+| 备注 | 价值点：**布图表示 / 物理设计** → serves **designflow / zhulong / harness**；只建档。 |
+
+### 732. Shu-Wei Wu（`语言=中文(判据=中文姓名 Wu + 台湾 NYCU)`）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Shu-Wei Wu |
+| 机构 | National Yang Ming Chiao Tung University（NYCU；OpenAlex 机构字段） |
+| 代表论文 | B*-Trees: A New Representation for Non-Slicing Floorplans（DAC 2000，B 轨 #745） |
+| 邮箱 | 未核（不猜） |
+| 主页 | 未核 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（仅建档）** |
+| 备注 | 价值点：**布图表示 / 物理设计** → serves **designflow / zhulong / harness**；只建档。 |
+
+### 733. Peter Spindler（`语言=Deutsch问候+English正文(判据=德文姓名 Spindler + 德国 TU Munich)`）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Peter Spindler |
+| 机构 | Technical University of Munich（OpenAlex 机构字段） |
+| 代表论文 | Abacus: Fast Legalization of Standard Cell Circuits with Minimal Movement（ISPD 2008，B 轨 #746 一作） |
+| 邮箱 | 未核（不猜） |
+| 主页 | 未核 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（仅建档；德文姓名，未来发信宜德文问候 + 英文正文）** |
+| 备注 | 价值点：**布局合法化 / 最小位移** → serves **designflow / zhulong / harness**；只建档。 |
+
+### 734. Ulf Schlichtmann（`语言=Deutsch问候+English正文(判据=德文姓名 Schlichtmann + 德国 TU Munich)`）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ulf Schlichtmann |
+| 机构 | Technical University of Munich（EDA 讲席；OpenAlex 机构字段） |
+| 代表论文 | Abacus（ISPD 2008，B 轨 #746 资深）；物理设计 / 电子设计自动化资深 |
+| 邮箱 | 未核（不猜） |
+| 主页 | 未核 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（仅建档；德文姓名）** |
+| 备注 | 价值点：**布局合法化 / 物理设计** → serves **designflow / zhulong / harness**；只建档。 |
+
+### 735. Frank M. Johannes（`语言=Deutsch问候+English正文(判据=德文姓名 Johannes + 德国 TU Munich)`）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Frank M. Johannes |
+| 机构 | Technical University of Munich（OpenAlex 机构字段） |
+| 代表论文 | Abacus（ISPD 2008，B 轨 #746）；物理设计 / 布局合法化 |
+| 邮箱 | 未核（不猜） |
+| 主页 | 未核 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（仅建档；德文姓名）** |
+| 备注 | 价值点：**布局合法化** → serves **designflow / zhulong / harness**；只建档。 |
