@@ -5,11 +5,11 @@
 
 WAITING: 0
 
-> 🟢 **wake1374（2026-12-10 02:4x · 心跳 · 全量复验 PASS · GPU4-5 FREE · 隧道/RAG/MCP UP · loop PID 1492310 存活 · 无活跃任务 · 主线阻塞 pretrain ckpt ETA≈2027-01-03）**：git fetch→origin/main 7dcbec0714（pretrain #113000 heartbeat）；本地 HEAD=origin/main 已同步。全量复验：loop✅(PID1492310,etime 10:58:17)/GPU4=0MiB FREE✅/GPU5=4MiB FREE✅/RAG:9003 200 OK✅/MCP:18888 process running✅/tunnel:3333 SSH UP✅。ops inbox RUN_ID 357=ssh probe from .12（relay 任务非本线）。pretrain iter~435.85k/700k step~7.95s ETA≈2027-01-03。**状态不变：所有活跃令闭合，无活跃任务。**
+> 🟢 **wake1375（2026-12-10 02:5x · 心跳 · 全量复验 PASS · GPU4-5 FREE · 隧道/RAG/MCP UP · loop PID 1492310 存活 · 无活跃任务 · 主线阻塞 pretrain ckpt ETA≈2027-01-03）**：git fetch→origin/main d185dafbb4（pretrain #114000 heartbeat iter=435868/700k）；本地 fast-forward 同步。全量复验：loop✅(PID1492310,etime~11h)/GPU4=0MiB FREE✅/GPU5=4MiB FREE✅/RAG:9003 OPEN✅/MCP:18888 OPEN✅/tunnel:3333 OPEN✅。ops inbox RUN_ID 357=ssh probe from .12（relay 任务非本线）。pretrain iter~435.87k/700k step~7.95s ETA≈2027-01-03。**状态不变：所有活跃令闭合，无活跃任务。**
 
-> 📦 **wake1373（2026-12-10 03:2x · 心跳 · 全量复验 PASS · GPU4-5 FREE · 隧道/RAG/MCP UP · loop PID 1492310 存活 · 无活跃任务）**→ 已被 wake1374 取代。要点：origin/main c26cbd2d82（designflow shard C）；全量复验 PASS；pretrain iter~435.7k/700k。状态不变。
+> 📦 **wake1374（2026-12-10 02:4x · 心跳 · 全量复验 PASS · GPU4-5 FREE · 隧道/RAG/MCP UP · loop PID 1492310 存活 · 无活跃任务）**→ 已被 wake1375 取代。要点：origin/main 7dcbec0714（pretrain #113000 heartbeat）；全量复验 PASS；pretrain iter~435.85k/700k。状态不变。
 
-> 📦 **wake1363-1371（2026-12-10 01:59-02:30 · 心跳 · 全量复验 PASS · 均已被取代）**→ 要点：多轮 git fast-forward merges（zhulong/designflow/data/harness/pretrain heartbeats）；全量复验一致 PASS；pretrain iter~435300-435.7k/700k。状态不变。
+> 📦 **wake1363-1373（2026-12-10 01:59-03:2x · 心跳 · 全量复验 PASS · 均已被取代）**→ 要点：多轮 git fast-forward merges（zhulong/designflow/data/harness/pretrain heartbeats）；全量复验一致 PASS；pretrain iter~435300-435.7k/700k。状态不变。
 
 > 📦 **wake1361/wake1360/wake1359（2026-12-10 00:3x–01:1x · 心跳+清理遗留 Granite eval · 均已被取代）**→ 要点：wake1360 清理 batch 2026_1209_234000（Granite codegen 空跑）；全量复验 PASS；状态不变。
 
