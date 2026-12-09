@@ -1,6 +1,8 @@
-WAITING: 0 — **🟢 训练长跑健康(iter=436724/700k·step~7.8s·loss1.4952·grad-norm0.0823·lr1e-3·0NaN·0OOM·TB活跃8s·.12 8×95-100%/75GB+.29 worker via ssh·ckpt=436000·next=438000(~07:26)·next10k=440k(~11:47今日)·L1 430k=56.38%·L2 430k=18.17%·两autoqueue存活等440k·canary PASS·ETA~2027-01-03·下轮:等440k ckpt(~今日11:47)→L1+L2 eval**
+WAITING: 0 — **🟢 训练长跑健康(iter≈436750/700k·step~7.8s·0NaN·0OOM·TB活跃8s·.12 8×95-100%/75GB+.29 8×96-100%/75GB·ckpt=436000·next=438000(~07:20)·next10k=440k(~11:40今日)·L1 430k=56.38%·L2 430k=18.17%·两autoqueue存活等440k·canary PASS·ETA~2027-01-03·下轮:等440k ckpt(~今日11:40)→L1+L2 eval**
 
-> 📋 **#131000 心跳（04:44·12-10）· ✅ 训练健康·iter=436724/700k(TB wall活跃8s·loss1.4952·grad-norm0.0823·lr1e-3·0NaN·0OOM)** · .12 8×62-100%/75GB + .29 worker via ssh(master_addr=10.239.2.12·.12=rank0/.29=rank1) · L1 autoqueue(PID3110126 alive·etime2d14h·等440k) · L2 autoqueue(PID2611414 alive·etime14h·等440k) · ckpt=436000(03:04落盘)·next=438000(~07:26)·next10k=440k(~12-10 11:47) · L1 430k=56.38%·L2 430k=18.17% · S1S2 overlap=4.1850%(#5300闭合) · canary PASS · ETA~2027-01-03 · **下轮**:等440k ckpt(~今日11:47)→L1+L2 eval自动启动
+> 📋 **#132000 心跳（04:50·12-10）· ✅ 训练健康·iter≈436750/700k(TB活跃8s·step~7.8s·0NaN·0OOM)** · .12 8×95-100%/75GB + .29 8×96-100%/75GB(master_addr=10.239.2.12·.12=rank0/.29=rank1) · L1 autoqueue(PID3110126 alive·etime2d14h·等440k) · L2 autoqueue(PID2611414 alive·etime14h·等440k) · ckpt=436000(03:04落盘)·next=438000(~07:20)·next10k=440k(~12-10 11:40) · L1 430k=56.38%·L2 430k=18.17% · S1S2 overlap=4.1850%(#5300闭合) · canary PASS · ETA~2027-01-03 · **下轮**:等440k ckpt(~今日11:40)→L1+L2 eval自动启动
+
+> 📦 **#131000 心跳（04:44·12-10）· ✅ 训练健康·iter=436724/700k(TB wall活跃8s·loss1.4952·grad-norm0.0823·lr1e-3·0NaN·0OOM)** · .12 8×62-100%/75GB + .29 worker via ssh · L1 autoqueue(PID3110126 alive·etime2d14h·等440k) · L2 autoqueue(PID2611414 alive·etime14h·等440k) · ckpt=436000·next10k=440k(~11:47) · L1 430k=56.38%·L2 430k=18.17% · ETA~2027-01-03 → 已归档
 
 > 📦 **#129000 心跳（04:31·12-10）· ✅ 训练健康·iter≈436665/700k·step~7.8-8.0s(avg~7.85s)·TFLOP~906-943·0NaN·0OOM** → 已归档
 
