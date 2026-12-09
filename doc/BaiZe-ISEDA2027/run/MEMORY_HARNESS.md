@@ -3,19 +3,19 @@
 WAITING: 0
 <!-- HEALTH: live gateway = :9100 (gw_proxy_dual PID 3566007). :9090 is RETIRED but has a port-forward to :9100 (HTTP 200). Do NOT restart :9090. -->
 ```
-PHASE:        9×200 run3 · predict RUNNING (arm4 155/200 ACTIVE, arm6=201 DONE) · eval ALL 9 arms DONE (45/43/88/42/68/56/89/70/59) · 1763/1800 predict (98.0%)
+PHASE:        9×200 run3 · predict RUNNING (arm4 156/200 ACTIVE, arm6=201 DONE) · eval ALL 9 arms DONE (45/43/88/42/68/56/89/70/59) · 1764/1800 predict (98.0%)
 已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS · run3 eval arm0-8 done · run3 predict 8 arms DONE (arm0-3,5,6,7,8=201/200)
-当前动作:     wake1059: arm4=155(+4 since wake1058) arm6=201(DONE) · arm4 ACTIVE (PID 370617, run_single on django-12754) · 150 nonempty patch + 5 empty/0tok(429-poison, is_predicted fix auto-reruns) · :9100 HTTP 200 · no 429 · 用户询问独立验证通过
-下一步:       arm4(45 pending) predict 续跑 → arm4 完成后 re-eval arm4 → final 9×200 report
+当前动作:     wake1060: arm4=156(+1) arm6=201(DONE) · arm4 ACTIVE (PID 370617 ~5.6h, run_single on django-12774) · 151 nonempty + 5 empty/0tok · :9100 HTTP 200 · no 429 · 用户询问4问独立验证确认
+下一步:       arm4(44 pending) predict 续跑 → arm4 完成后 re-eval arm4 → final 9×200 report
 阻塞:         无 · :9100 gw_proxy_dual PID 3566007 HTTP 200 healthy
 ERROR_COUNT:  0
 ```
 
-## ✅ wake1059 19:15 · arm4=155(+4) arm6=201(DONE) arm4 ACTIVE · 1763/1800 (98.0%) · :9100 HTTP 200 · 用户询问独立验证通过
+## ✅ wake1060 19:27 · arm4=156(+1) arm6=201(DONE) arm4 ACTIVE · 1764/1800 (98.0%) · :9100 HTTP 200 · 用户询问4问独立验证确认
 
-- **arm4**: PID 370617 (~5.4h). 155/200, 45 pending (5 empty/0tok=429-poison will auto-rerun via is_predicted fix). 150/155 files have non-empty patch. run_single PID 2909918 on django-12754 (glm-5.3-flash=project key). ACTIVE ✅.
-- **arm6**: 201/200 DONE ✅.
-- **用户询问独立验证**（本轮 opencode 实跑 Python 扫描 + git log + 代码确认，与 wake1039-1058 结论一致）:
+- **arm4**: PID 370617 (~5.6h, etimes=20080). 156/200, 44 pending. Python scan: 151 nonempty_patch + 5 empty/0tok(429-poison) + 0 empty/hastok. run_single PID 3161367 on django-12774 (71s, glm-5.3-flash=project key). ACTIVE ✅.
+- **arm6**: 201/200 DONE ✅. Python scan: 200 nonempty + 0 empty/0tok + 1 empty/hastok(ability_fail, has tokens).
+- **用户询问4问独立验证**（本轮 opencode 实跑 Python 扫描 + git log + is_predicted 代码确认，与 wake1039-1059 结论一致）:
   1. **arm4 195→119 根因**: wake1019 (commit `b99a7eab25`, 11:45) 删除 77 个 429-poison 文件。旧 `is_predicted()` 只查 `rc/returncode/error/classification/timeout` key → 429-poison 文件这些 key 全不存在 → 误判「能力不足」→ resume 跳过 → 只能删文件强制 rerun。arm6 同理删 23 个。
   2. **非空 patch 未被删**: Python 扫描验证 arm4 当前 155 文件 = 150 非空 patch + 5 empty/0tok + 0 empty/hastok。被删 100 个文件全部是空patch+零token（从未调过 API，**无 token 浪费**）。
   3. **今后不许删除 prediction 文件**: `is_predicted()` 已 patch（`run_verified_full.py:327-362`），空 patch + `total_tokens==0` → `return False`（判 infra、自动 rerun）。resume 现在正确识别 429-poison，**不再需要删文件**。代码已验证在位。
