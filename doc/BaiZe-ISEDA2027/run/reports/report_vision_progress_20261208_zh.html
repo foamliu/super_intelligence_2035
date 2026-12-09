@@ -744,7 +744,7 @@ tr:hover{background:rgba(88,166,255,0.06)}
 </div>
 
 <div class="footer">
-  Vision 线进展报告 · 生成于 2026-12-10 00:17 · v91（P6 合并 SFT 训练中 step 2900/3000 · CUDA 恢复 · 论文 clean compile） ·
+  Vision 线进展报告 · 生成于 2026-12-10 00:33 · v92（P6 SFT 完成 3000/3000 · eval 阻塞于 CUDA 驱动死锁复发 · 论文 clean compile） ·
   数据源：vision/waveform_vqa_bench/ + vision/vqa_tool/p5_runs/ + vision/vqa_tool/waveview_selftest/<br>
   遵守：负结果照写 · cheat_rate=0 · 跨口径不混比 · 证据三件套（口径+落盘+复现）
 </div>
@@ -780,24 +780,27 @@ tr:hover{background:rgba(88,166,255,0.06)}
 </div>
 
 <div class="card">
-  <div class="card-title">✅ CUDA 驱动恢复 + P6 合并 SFT 启动（2026-12-09 15:1x 更新）</div>
+  <div class="card-title">CUDA 驱动恢复 → P6 SFT 完成 → CUDA 再次死锁（2026-12-09 ~ 12-10 时间线）</div>
   <div class="positive">
-    <strong>🎉 GPU6 CUDA 已恢复正常！</strong><br>
-    2026-12-09 15:16 测试：<code>CUDA_VISIBLE_DEVICES=6 python -c "import torch; x=torch.zeros(1).cuda(); print(x)"</code> → <strong>成功</strong>（tensor([0.], device='cuda:0')）。<br>
-    CUDA available=True · device_count=1 · GPU=NVIDIA A40 · 可用显存=47.6 GB / 48.0 GB。<br>
-    <strong>根因推测</strong>：此前 CUDA 驱动死锁可能由 sglang 长期高负载导致驱动状态临时损坏，现已自行恢复（或别线重启了相关进程）。
+    <strong>🎉 GPU6 CUDA 曾恢复正常！</strong>（2026-12-09 15:16）<br>
+    <code>torch.cuda.is_available()=True</code>，<code>torch.zeros(1).cuda()</code> 成功。<br>
+    <strong>P6 SFT 在此窗口内完成</strong>（PID 1581091，17:16 启动 → 00:24 完成，3000/3000，loss 0.0311）。
   </div>
-  <p><strong>P6 合并 SFT 训练中</strong>（第 8 次尝试，PID 1581091，17:16 启动）：</p>
+  <p><strong>P6 合并 SFT 训练结果</strong>（第 8 次尝试，✅ 成功）：</p>
   <ul>
     <li>命令：<code>CUDA_VISIBLE_DEVICES=6 python stage3_p6_merged.py --stage sft</code></li>
-    <li>当前状态：<strong>训练中</strong>，step 2900/3000（96.7%），loss avg10 ≈ 0.0197，~8.56s/step，ETA ≈ 00:25（12-10）</li>
+    <li>结果：<strong>✅ 完成</strong>，step 3000/3000（100%），final loss avg10 = 0.0311，总耗时 25,653s（≈ 7.1h）</li>
     <li>训练数据：<code>p6_merged_train_data/sft_merged.jsonl</code>（3,000 条，1,500 tool + 1,500 VQA）</li>
     <li>基座 adapter：P4-aug adapter（继续训练）</li>
-    <li>GPU6：15995 MiB / 46068 MiB，util 31%</li>
-    <li>预期训练时间：~7.2h（3,000 steps × ~8.6s/step），ETA ≈ 00:30（12-10）</li>
-    <li>ms-swift 备份：4.6.2 已安装 + JSONL 已就绪（若 segfault → 立即切 ms-swift）</li>
+    <li>adapter 产出：<code>sft_p6_merged_adapter/adapter_model.safetensors</code>（41.7 MB）+ <code>training_log.json</code></li>
     <li>泄漏检查：train seeds=2000-2004 ≠ eval seed=42 → <span class="cheat-badge">cheat_rate=0 by construction</span></li>
+    <li>ms-swift 备份未使用（stage3 成功完成）</li>
   </ul>
+  <div class="warn" style="margin-top:10px">
+    <strong>🔴 CUDA 再次死锁（00:30 确认）</strong>：SFT 进程退出后，新 CUDA 上下文初始化再次挂起（<code>torch.cuda.device_count()</code> 超时 exit=124）。<br>
+    <strong>watcher bug</strong>：p6_watcher.sh 的 <code>pgrep -f 'stage3_p6_merged.py --stage sft'</code> 匹配到 watcher 自身命令行 → 永远检测不到 SFT 退出 → eval 未自动启动。watcher 已 kill。<br>
+    <strong>需运维介入</strong>：<code>sudo nvidia-smi -r</code> 或重启 .17 恢复 CUDA 驱动。恢复后手动跑 eval。
+  </div>
   <table>
     <tr><th>历史启动</th><th>PID</th><th>时间</th><th>结果</th><th>原因</th></tr>
     <tr><td>第 1-6 次</td><td>178031~360008</td><td>12-08 22:15 ~ 12-09 00:49</td><td class="red">SIGSEGV ×6</td><td>CUDA 驱动死锁（C 层段错误，faulthandler 无法捕获）</td></tr>
