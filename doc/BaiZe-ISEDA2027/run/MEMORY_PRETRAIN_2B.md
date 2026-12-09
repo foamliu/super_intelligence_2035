@@ -1,4 +1,6 @@
-WAITING: 0 — **🟢 训练长跑健康(iter=429810/700k·step≈8.06s·0NaN·loss1.50·grad-norm0.09·16GPU全活(.12 8×96-100%/.29 8×96-100%)·ckpt=428000(09:24)·next=430000(~13:47·186步×8.06s)·next10k=430k·L1 420k=59.38%·L2 420k=21.0%·L1autoqueue(PID3110126)+L2autoqueue(PID1025597)alive sleeping等430k·disk /nas_train 89%(24T)/nas_user 81%(23T)·S1S2 overlap实测4.848%·ETA~2027-01-03(24.6d)·下轮:等430k(~13:47)→L1+L2 eval**
+WAITING: 0 — **🟢 训练长跑健康(iter=429888/700k·step≈7.94s·0NaN·loss1.51·grad-norm0.09-0.27·16GPU全活(.12 8×100%/.29 8×100%)·ckpt=428000(09:24)·next=430000(~13:41·112步×7.94s)·next10k=430k·L1 420k=59.38%·L2 420k=21.0%·L1autoqueue(PID3110126)+L2autoqueue(PID1025597)alive sleeping等430k·disk /nas_train 89%(24T)/nas_user 81%(23T)·S1S2 overlap实测4.848%·ETA~2027-01-03(24.5d)·下轮:等430k(~13:41)→L1+L2 eval**
+
+> 📋 **#76400 心跳（13:31）· ✅ 监控轮·训练健康·两autoqueue alive等430k** · iter=429888/700k(TB@13:30·loss1.51·grad-norm0.09-0.27·0NaN/last100全clean) · .12 8×100%/75GB + .29 8×100%/75GB · step≈7.94s · ckpt=428000(09:24)·next=430000(~13:41·112步×7.94s)·next10k=430k · L2 autoqueue(PID1025597·alive·done 410k/420k)·L1 autoqueue(PID3110126·alive·done 420k)·等430k · L2 trend:410k=18.2%→420k=21.0%(+2.8pp) · L1 trend:410k=59.00%→420k=59.38% · S1S2 overlap实测=4.848%(理论4.85%✅) · disk /nas_train 89%(24T free)/nas_user 81%(23T free) · **下轮**:等430k(~13:41)→L1+L2 eval
 
 > 📋 **#76200 心跳（13:22）· ✅ 监控轮·训练健康·两autoqueue alive等430k** · iter=429810/700k(TB@13:21·loss1.50·grad-norm0.09·0NaN/last1k全clean) · .12 8×96-100%/75GB + .29 8×96-100%/75GB · step≈8.06s · ckpt=428000(09:24)·next=430000(~13:47·186步×8.06s)·next10k=430k · L2 autoqueue(PID1025597·alive·done 410k/420k)·L1 autoqueue(PID3110126·alive·done 420k)·等430k · L2 trend:410k=18.2%→420k=21.0%(+2.8pp) · L1 trend:410k=59.00%→420k=59.38% · S1S2 overlap实测=4.848%(理论4.85%✅) · disk /nas_train 89%(24T free)/nas_user 81%(23T free) · **下轮**:等430k(~13:47)→L1+L2 eval
 
@@ -35,8 +37,8 @@ WAITING: 0 — **🟢 训练长跑健康(iter=429810/700k·step≈8.06s·0NaN·l
 
 > 📦 **#4200~#4085（2026-12-03~05, 600k专项21轮 iter 390610→410920）** → 已归档 daily-memories/2026-12-{02,03,04,05}.md。**结论**：600k BLOCKED(根因=DATA BLEND)·P0-1 packing=100%证伪data-blend主因·torch 2.9→2.8+cu129回退完成。
 
-## 进度快照（#76200 · 2026-12-09 13:22）· WAITING=0
-**production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · iter=429810/700000(TB实测@13:21) · step≈8.06s · 0NaN(loss1.50·grad-norm0.09·last1k全clean) · 16GPU全活(.12 8卡96-100%/.29 8卡96-100%) · TB active(13:21)·ckpt=428000(09:24)·next=430000(~13:47·186步)·next10k=430k · cursor offset env verified in torchrun process
+## 进度快照（#76400 · 2026-12-09 13:31）· WAITING=0
+**production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · iter=429888/700000(TB实测@13:30) · step≈7.94s · 0NaN(loss1.51·grad-norm0.09-0.27·last100全clean) · 16GPU全活(.12 8卡100%/.29 8卡100%) · TB active(13:30)·ckpt=428000(09:24)·next=430000(~13:41·112步)·next10k=430k · cursor offset env verified in torchrun process
 **S1/S2 重叠 .npy 实测**：**✅ 已闭合(#5300·12-07令)** · .npy文档级实测重叠=4.1850%(3,749,783/89.6M) · 45 wrapping分片 · vs #4221旧52.2%降幅48.0pp/92.0%相对 · 交付: reports/s1s2_overlap_measured_9src_cursor.json + report_..._zh.html
 **ETA（口径定稿 2026-12-07 用户令）**：≈ **2027-01-03** · 剩余 ~273,998 step × 7.8 s ≈ 24.7 天 · 旧口径 `2026-12-25` 作废
 
