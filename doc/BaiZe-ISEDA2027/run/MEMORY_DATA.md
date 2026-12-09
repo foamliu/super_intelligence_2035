@@ -3,18 +3,18 @@
 WAITING: 0
 
 > 🔴 **用户令 2026-12-09 · 放行 S3 数据下载 → /nas_inference**（本轮最高优先）：
-> **✅ S3 分词运行中（R3290, Dec9 17:15）· 4 源并行 · .12+.29 分摊 · 全部进程存活 · 0 error · S2 iter 431k step~8.0s · healthy**：
+> **✅ S3 分词运行中（R3310, Dec9 17:17）· 4 源并行 · .12+.29 分摊 · 全部进程存活 · 0 error · S2 iter 431544 step~8.0s · healthy**：
 > - **FineWeb-Edu** (.12, 8w, PID 623752, etime ~6h, nice 19): 590 pq → **90 json DONE** (70.523B tok) + 98 .bin. 90/590=15.3%. Rate~15 json/h(累计). ETA~33h (~Dec11 02:00). 输出 `/nas_inference/app.e0031982/s3_tokenized/fineweb_edu/`
 > - **IFM Code code-no-thinking** (.12, 4w, PID 948297, etime ~6h, nice 19): 309 pq → **24 json DONE** (35.815B tok) + 28 .bin. 24/309=7.8%. Rate~4.0 json/h(累计). ETA~71h (~Dec12 14:00). 输出 `/nas_inference/app.e0031982/s3_tokenized/ifm_code_no_thinking/`
-> - **IFM Code code-thinking-v0** (.29, PID 1762297+4w, etime ~4h51m, nice 19, **/tmp wrapper** PID 1762295 → /tmp/s3_tokenize_tmp_1762295): 352 pq → **20 json+20 .bin on NFS** (29.755B tok, s00000-s00019) + 4 .bin in /tmp (s00020-s00023 writing 3.1-3.7GB each growing, json 尚未生成). 20/352=5.7%. Rate~4.1 json/h(累计). ETA~81h (~Dec13 06:00). 输出 → `/nas_inference/app.e0031982/s3_tokenized/ifm_code_thinking_v0/`
-> - **IFM Math math-dialogue** (.29, PID 1652179+8w, etime ~5h46m, nice 19): 1184 pq → **48 json DONE** (70.811B tok) + 56 .bin. 48/1184=4.1%. Rate~8.3 json/h(累计). ETA~137h (~Dec15 05:00). 输出 `/nas_inference/app.e0031982/s3_tokenized/ifm_math_dialogue/`
+> - **IFM Code code-thinking-v0** (.29, PID 1762297+4w, etime ~4h56m, nice 19, **/tmp wrapper** PID 1762295 → /tmp/s3_tokenize_tmp_1762295): 352 pq → **20 json+20 .bin on NFS** (29.755B tok, s00000-s00019) + 4 .bin in /tmp (s00020-s00023 writing 3.4-4.1GB each growing, avg~6GB/shard → ~24GB total, /tmp 32G free sufficient). 20/352=5.7%. Rate~4.1 json/h(累计). ETA~81h (~Dec13 06:00). 输出 → `/nas_inference/app.e0031982/s3_tokenized/ifm_code_thinking_v0/`
+> - **IFM Math math-dialogue** (.29, PID 1652179+8w, etime ~5h51m, nice 19): 1184 pq → **48 json DONE** (70.811B tok) + 56 .bin. 48/1184=4.1%. Rate~8.3 json/h(累计). ETA~137h (~Dec15 05:00). 输出 `/nas_inference/app.e0031982/s3_tokenized/ifm_math_dialogue/`
 > - **UFW-L3** (已分词, symlinked): 154 shards × 1.7B tok = 264B tok, symlink → `/nas_env/app.e0031982/baize-data/full_ufw_l3/`
 > - **S3 token 合计**：206.904B (4源: 70.523+35.815+29.755+70.811) + 264B (UFW-L3) = ~470.9B / 1.5T 目标 (31.4%)（4:4:2 = web 600B / code 600B / math 300B）
 > - **预估满量**：FineWeb-Edu ~465B + UFW-L3 264B = 729B web ✅; IFM Code no-thinking ~461B + thinking-v0 ~524B = 985B code ✅; IFM Math ~1748B math ✅（远超 300B 目标，足够 blend）
-> - **S2 训练健康**（实测 Dec9 17:12，pretrain MEMORY #82900）：iter 431498/700k (ckpt iter_0430000 saved Dec9 13:46), 16 GPU(.12+.29) 70-100% util ~75GB/卡, loss~1.43, step~8.0s, 0NaN. ETA~2027-01-03.
-> - **磁盘**：/nas_inference 18T used/28T free (40%), /nas_train 184T/24T free(89%), /nas_user 91T/23T free(81%), /tmp(.29) 13G used/4bin writing.
-> - **⚠️ step time 阈值监控**：pretrain MEMORY last heartbeat(17:06) step ≈8.0s (range 7.97-8.3s). 用户令阈值 <8.0s. nice 19 + ionice 3 已限. MEMORY 行动阈值为持续 >8.2s. 当前处于阈值边界，持续观察中，未达行动阈值.
-> - **下一步**：① 持续监控各源 .json 完成率与 token 数 ② thinking-v0 /tmp wrapper：s00020-s00023 完成后 rsync 到 NFS 释放 /tmp ③ 各源完成后 pre-blend ④ 监控 S2 step time（若持续 >8.2s 降并发）
+> - **S2 训练健康**（实测 Dec9 17:11，pretrain MEMORY #83100）：iter 431544/700k (ckpt iter_0430000 saved Dec9 13:46, next 432000 ~17:30), 16 GPU(.12+.29) 79-100% util ~75GB/卡, loss~1.53, step~8.0s, 0NaN. ETA~2027-01-03.
+> - **磁盘**：/nas_inference 18T used/28T free (40%), /nas_train 184T/24T free(89%), /nas_user 91T/23T free(81%), /tmp(.29) 61G used/32G free(66%) — 4 .bin growing, avg~6GB/shard, 24G total fits in 32G free.
+> - **⚠️ step time 阈值监控**：pretrain MEMORY #83100(17:11) step ≈8.0s (range 7.97-8.3s). 用户令阈值 <8.0s. nice 19 + ionice 3 已限. MEMORY 行动阈值为持续 >8.2s. 当前处于阈值边界，持续观察中，未达行动阈值.
+> - **下一步**：① 持续监控各源 .json 完成率与 token 数 ② thinking-v0 /tmp wrapper：s00020-s00023 完成后 rsync 到 NFS 释放 /tmp（avg 6GB/shard, 32G free 足够）③ 各源完成后 pre-blend ④ 监控 S2 step time（若持续 >8.2s 降并发）
 
 > 🔴 **用户令 2026-12-08 22:0x（本轮最高优先）**：**S3 调研与准备 —— 1.5T tok，web:code:math = 4:4:2（web 600B / code 600B / math 300B）**。
 > **✅ 调研报告已交付（R2787, Dec8 22:15）**：
@@ -68,9 +68,9 @@ WAITING: 0
 
 ```
 PHASE:        S3 数据分词进行中（2026-12-09 用户令放行 · 4源并行 · .12+.29分摊 · thinking-v0用/tmp wrapper避NFS stale handle）
-已完成:       S3 调研报告(HTML+JSON+TSV) · UFW-L3去重验证0.0% · UFW-L3 symlink到/nas_inference · D1+D2全部完成 · FineWeb-Edu 88/590 DONE(68.933B tok, 96 .bin) · IFM Code no-thinking 24/309 DONE(35.815B tok, 28 .bin) · IFM Math 48/1184 DONE(70.811B tok, 56 .bin) · thinking-v0 20/352 on NFS(29.755B) + 4 in /tmp s00020-s00023 writing ~9.3GB + UFW-L3(264B已就绪). 总~469.3B/1.5T(31.3%)
-当前动作:     R3260 Dec9 17:10：4源分词并行运行中，全部进程存活(.12: FineWeb-Edu 8w PID623752 etime~6h + IFM Code no-thinking 4w PID948297 etime~6h; .29: IFM Math 8w PID1652179 etime~5h46m + thinking-v0 4w PID1762297 etime~4h51m /tmp wrapper PID1762295 s00020-s00023 writing in /tmp ~9.3GB). FineWeb-Edu 88/590(68.933B) + IFM Code no-thinking 24/309(35.815B) + IFM Math 48/1184(70.811B) + thinking-v0 20/352(29.755B). 全部 nice 19 ionice 3. S2 健康(iter 430k ckpt saved 13:46, 8 GPU 83-100% util ~75GB/卡, tb_logs updated 17:06, loss~1.48, 0NaN). /nas_inference 28T free(40%), /nas_train 24T free(89%), /nas_user 23T free(81%), /tmp(.29) 38G free(60%).
-下一步:       ①监控各源完成率与token数 ②thinking-v0 /tmp wrapper：s00020-s00023完成后rsync到NFS释放/tmp ③各源完成后pre-blend ④监控S2 step time（行动阈值8.2s，若持续超过则降并发）
+已完成:       S3 调研报告(HTML+JSON+TSV) · UFW-L3去重验证0.0% · UFW-L3 symlink到/nas_inference · D1+D2全部完成 · FineWeb-Edu 90/590 DONE(70.523B tok, 98 .bin) · IFM Code no-thinking 24/309 DONE(35.815B tok, 28 .bin) · IFM Math 48/1184 DONE(70.811B tok, 56 .bin) · thinking-v0 20/352 on NFS(29.755B) + 4 in /tmp s00020-s00023 writing ~15.3GB(avg 6GB/shard) + UFW-L3(264B已就绪). 总~470.9B/1.5T(31.4%)
+当前动作:     R3310 Dec9 17:17：4源分词并行运行中，全部进程存活(.12: FineWeb-Edu 8w PID623752 etime~6h + IFM Code no-thinking 4w PID948297 etime~6h; .29: IFM Math 8w PID1652179 etime~5h51m + thinking-v0 4w PID1762297 etime~4h56m /tmp wrapper PID1762295 s00020-s00023 writing in /tmp ~15.3GB growing). FineWeb-Edu 90/590(70.523B) + IFM Code no-thinking 24/309(35.815B) + IFM Math 48/1184(70.811B) + thinking-v0 20/352(29.755B). 全部 nice 19 ionice 3. S2 健康(iter 431544/700k, pretrain MEMORY #83100 17:11, loss~1.53, step~8.0s, 0NaN, ckpt 430000, 16GPU 79-100%). /nas_inference 28T free(40%), /nas_train 24T free(89%), /nas_user 23T free(81%), /tmp(.29) 32G free(66%).
+下一步:       ①监控各源完成率与token数 ②thinking-v0 /tmp wrapper：s00020-s00023完成后rsync到NFS释放/tmp(avg 6GB/shard, 32G free足够) ③各源完成后pre-blend ④监控S2 step time（行动阈值8.2s，若持续超过则降并发）
 阻塞:         无（异步分词任务运行中）
 ERROR_COUNT:  0
 ```
