@@ -1,0 +1,15 @@
+Dear Professor Katz,
+
+I'm Yang Liu, working on storage- and EDA-oriented evaluation; homepage https://foamliu.github.io/.
+
+Your 1988 SIGMOD paper "A case for redundant arrays of inexpensive disks (RAID)" is the reference I cite whenever I reason about redundancy cost versus reliability. I'm now looking at how its reliability analysis carries over to modern NAND flash, and I have three questions.
+
+Three questions:
+1. The MTTDL formulas assume independent disk failures. With wear leveling and erase-cycle-limited endurance, failures become correlated in time. Which RAID level's reliability argument degrades first, and is there a simple way to bound the error from ignoring correlation?
+2. When a parity scheme is implemented inside an SSD controller rather than across disks, does the paper's "arrays of inexpensive disks" argument still apply, or does controller-level FTL change the failure unit?
+3. For a teaching or benchmark task, what is the minimal set of assumptions (failure rate, repair rate, rebuild window) that keeps the MTTDL comparison honest without over-claiming?
+
+Thank you.
+
+Best regards,
+Yang Liu
