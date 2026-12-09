@@ -5,13 +5,11 @@
 
 WAITING: 0
 
-> 🟢 **wake1362（2026-12-10 01:3x · 心跳 · 全量复验 PASS · GPU4-5 FREE · 隧道/RAG/MCP UP · loop PID 1492310 存活 · MCP :18888 PID 3205280 存活 · 无活跃任务 · 主线阻塞 pretrain ckpt ETA≈2027-01-02）**：git fetch 无新提交（HEAD=6ebee07167=wake1361）；全量复验：loop✅/GPU4-5 FREE✅/RAG:9003(PID2431458)✅/MCP:18888(PID3205280)✅/tunnel:3333(PID1501818)✅。**状态不变：所有活跃令闭合，无活跃任务。**
+> 🟢 **wake1363（2026-12-10 02:0x · 心跳 · 全量复验 PASS · GPU4-5 FREE · 隧道/RAG/MCP UP · loop PID 1492310 存活 · 无活跃任务 · 主线阻塞 pretrain ckpt ETA≈2027-01-04）**：git pull fast-forward 9552eb23f2（data heartbeat）；全量复验：loop✅(PID1492310,34529s)/GPU4-5 FREE✅/RAG:9003(PID2431458,189514s)✅/MCP:18888(PID3205280,147133s)✅/tunnel:3333(PID1501818,232138s)✅。**状态不变：所有活跃令闭合，无活跃任务。**
 
-> 📦 **wake1361（2026-12-10 01:1x · 心跳 · 全量复验 PASS）**→ 已被 wake1362 取代。要点：git pull fast-forward ce12e4994e；全量复验 PASS；状态不变。
+> 📦 **wake1362（2026-12-10 01:3x · 心跳 · 全量复验 PASS · GPU4-5 FREE · 隧道/RAG/MCP UP · loop PID 1492310 存活 · 无活跃任务）**→ 已被 wake1363 取代。要点：git fetch 无新提交；全量复验 PASS；状态不变。
 
-> 📦 **wake1360（2026-12-10 01:0x · 清理遗留 Granite eval + git冲突解除 · GPU4-5 FREE · 隧道/RAG UP · loop PID 1492310 存活 · 无活跃任务 · 主线阻塞 pretrain ckpt ETA≈2027-01-02）**→ 已被 wake1361 取代。要点：① git pull 遇 `MEMORY_PRETRAIN_2B.md` 嵌套冲突（别线文件）⇒ `git checkout origin/main --` 恢复，stash drop；② 发现 batch `2026_1209_234000`（Granite-4.2-8b codegen，serve :8097 已挂）仍在空跑（129/158 failed, 0 .py）⇒ `pkill -f 2026_1209_234000` 清理； Granite summary 已在 wake1358 写好(0% infra)。
-
-> 📦 **wake1359（2026-12-10 00:3x · 全量复验 · 所有活跃令闭合 · GPU4-5 FREE）**→ 已被 wake1360 取代。要点：全量复验 PASS，所有活跃用户令闭合，无活跃任务。
+> 📦 **wake1361/wake1360/wake1359（2026-12-10 00:3x–01:1x · 心跳+清理遗留 Granite eval · 均已被取代）**→ 要点：wake1360 清理 batch 2026_1209_234000（Granite codegen 空跑）；全量复验 PASS；状态不变。
 
 > 📦 **wake1358（2026-12-10 00:2x · 2-10B survey 全部闭合 · Granite infra · HTML 报告交付 · GPU4-5 FREE）**→ 已被 wake1359 取代。要点：Granite=0%(infra,chat_template空);14模型survey完成;最终HTML报告`report_model_survey_final_zh.html`交付;结果排名见进度快照。
 > 📦 **wake1356/wake1355（2026-12-09 23:3x-23:4x · Granite codegen/Gemma-4-E4B=34.18% · watcher）**→ 已被 wake1358 取代。
@@ -60,11 +58,11 @@ WAITING: 0
 
 ## 进度快照
 
-- PHASE: posttrain-wake1361。**🟢 所有活跃用户令已闭合 · GPU4-5 FREE · 隧道/RAG/MCP 全UP · loop 存活**。**完整 survey 结果**(valid only)：Qwen3.8-27B=67.09% > GLM-5.2(cloud)=66.14±11.78% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43%。Infra：GLM-4-9B/Coder-14B/Phi-4-mini/Granite-4.2-8B=0%。Skip：Ministral-3-8B(gated 401)。最终 HTML 报告 `reports/report_model_survey_final_zh.html` 已交付。🔧 pydantic-core 版本 patch(2.50.4→2.50.5 in version.py L22)。
+- PHASE: posttrain-wake1363。**🟢 所有活跃用户令已闭合 · GPU4-5 FREE · 隧道/RAG/MCP 全UP · loop 存活**。**完整 survey 结果**(valid only)：Qwen3.8-27B=67.09% > GLM-5.2(cloud)=66.14±11.78% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43%。Infra：GLM-4-9B/Coder-14B/Phi-4-mini/Granite-4.2-8B=0%。Skip：Ministral-3-8B(gated 401)。最终 HTML 报告 `reports/report_model_survey_final_zh.html` 已交付。🔧 pydantic-core 版本 patch(2.50.4→2.50.5 in version.py L22)。
   - 已完成: P0-P3预备✅;R1-R211✅;A0 新框架 5-run✅;A1 5-run✅;小模型 survey 交付;大模型 survey 交付;2-10B survey 交付(14模型);最终 HTML 汇总报告✅;GLM-5.2 参考(3-run)✅。[详态见 daily-memories-posttrain/]
-  - 下一步: **无活跃任务**。主线 SFT/RL 阻塞 pretrain ckpt ETA≈2027-01-02。GPU4-5 FREE 待命。
-- 阻塞: R0=诚实负结果(proxy reward 无方向信号);R2 5-run mean≈0.475% decisively负;RL 基座=MiniCPM5-2B/SFT step105。GPU 现状:GPU0-3=root SGLang/GPU4=FREE/GPU5=FREE/GPU6-7=vision。沙盒经 dual-nix-tunnel 通。verl 0.4.0 GRPO 结论性 BLOCKED(自写单进程 GRPO loop 替代)。**正式 SFT/RL 阻塞于 pretrain ckpt ETA≈2027-01-02**。
-- 未完成指令: **无**。所有活跃用户令已闭合（2-10B survey✅ / GLM-5.2 参考✅ / 大模型 survey✅ / SGLang 优先✅）。主线阻塞 pretrain ckpt ETA≈2027-01-02。
+  - 下一步: **无活跃任务**。主线 SFT/RL 阻塞 pretrain ckpt ETA≈2027-01-04。GPU4-5 FREE 待命。
+- 阻塞: R0=诚实负结果(proxy reward 无方向信号);R2 5-run mean≈0.475% decisively负;RL 基座=MiniCPM5-2B/SFT step105。GPU 现状:GPU0-3=root SGLang/GPU4=FREE/GPU5=FREE/GPU6-7=vision。沙盒经 dual-nix-tunnel 通。verl 0.4.0 GRPO 结论性 BLOCKED(自写单进程 GRPO loop 替代)。**正式 SFT/RL 阻塞于 pretrain ckpt ETA≈2027-01-04**。
+- 未完成指令: **无**。所有活跃用户令已闭合（2-10B survey✅ / GLM-5.2 参考✅ / 大模型 survey✅ / SGLang 优先✅）。主线阻塞 pretrain ckpt ETA≈2027-01-04。
 - git 铁律(condensed):⚠ NFS stale-ref:`git fetch`后**绝不用符号 ref `origin/main` read-tree**,改用**显式 hash**(`git rev-parse FETCH_HEAD`),read-tree 带 `--reset <hash>`+verify `diff --cached <hash>` 为空;⚠ 工作树在 NFS 巨大,`pull --rebase`/`reset --mixed` hang D-state⇒**纯对象库提交法**:temp-index(`GIT_INDEX_FILE=/tmp/idx git read-tree --reset <显式hash>`→`hash-object -w`+`update-index --add --cacheinfo` 仅本线文件→`write-tree`→`commit-tree -p <显式hash>`→`update-ref`→`git push`)+verify diff 只含本线文件否则 abort;⚠ push 前重 fetch+用最新 origin 重建 tree(wake687 force-push 教训)。提交前缀 posttrain;不用 -A,用 `git add -- <本线路径>`。
 - 🔧 fixes(condensed):SDPA patch(verl fsdp_sft L199 fa2→sdpa,venv 重建重打);verl0.4.0 GRPO 结论性 BLOCKED(list_named_actors 死锁)→wake412 自写单进程 GRPO loop `baize_posttrain_rl_grpo_loop.py`(纯 HF+torch 无 Ray,smoke PASS);torchrun --nproc_per_node=1;NCCL SOCKET_IFNAME=bond0+IB_DISABLE;R2 OOM 修复=`--batch-prompts 1`(Gtot=8/step)+expandable_segments;kill_gpu_serve child-PID bug wake634 已修(walk ppid 到 vLLM serve 祖先)。
 
