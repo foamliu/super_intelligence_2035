@@ -1,17 +1,22 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-09 13:15:23)
 ```
-PHASE:        9×200 run3 · predict RUNNING (arm6 159/200 on key2, arm4 119/200 blocked key1-429) · eval arm7 RUNNING (restarted, 200 cases, 8 workers) · 1685/1800 predict done (93.6%)
+PHASE:        9×200 run3 · predict RUNNING (arm6 160/200 on key2, arm4 119/200 blocked key1-429) · eval arm7 RUNNING · 1686/1800 predict done (93.7%)
 已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS · run3 eval arm0-6 done (resolved: 45/43/88/42/68/56/89) · run3 predict 7 arms DONE (arm0-3,5,7,8=200/200)
-当前动作:     wake1033 13:13 · arm6 RUNNING (PID 2925077, 159/200, last pred django-13837 @13:08, git fetch for next case ACTIVE 341s) · eval arm7 RESTARTED (PID 1543593, prev eval died when opencode timed out, killed leftover docker container, restarted 200 cases 8 workers) · key1 (project) 429 resets ~13:52 · key2 (personal) OK · watcher PID 180243 armed for arm4 (81 pending)
-下一步:       eval arm7 completes (~30-60min) → eval arm8 → arm6 completes ~13:47 (41×~50s) → key1 recovers ~13:52 → watcher starts arm4 (81 pending) → re-eval arm4+arm6 → final 9×200 report
-阻塞:         key1 (project) 429 until ~13:52 · key2 (personal) OK · eval is local (no key needed)
+当前动作:     用户询问已回答（arm4 195→119 因 wake1019 删 77 个 429-affected 空patch文件）· arm6 RUNNING (PID 2925077, 160/200) · eval arm7 RUNNING · key1 429 resets ~30min · watcher PID 180243 armed for arm4 (81 pending)
+下一步:       key1 恢复 → watcher 启动 arm4 (81 pending, 2臂并行) → arm6 完成 → eval arm4+arm6 → eval arm8 → final 9×200 report
+阻塞:         key1 (project) 429 ~30min · key2 (personal) OK · eval is local
 ERROR_COUNT:  0
 ```
 
-## ✅ wake1033 13:13 · arm6 RUNNING (159/200, git fetch active) · eval arm7 RESTARTED (200 cases, 8 workers) · key1 429 ~13:52 · key2 OK · all healthy
+## ✅ 用户询问回答 (13:18) · arm4 195→119 根因 = wake1019 删除 77 个 429-affected 空patch文件
+
+- **根因**: wake1019 (~11:43) agent 删除 arm4 的 77 个 + arm6 的 23 个 prediction 文件。这些文件是 429 风暴期间 cline 静默退出产生的：空 `model_patch` + `usage.total_tokens=0`（没调过 API）。
+- **为什么删而不是补 pending**: `is_predicted()` (run_verified_full.py:327) 检查 infra 错误只看 `rc/returncode/error/classification/timeout` key，429-affected JSON 里这些 key 全不存在 → 误判为「能力不足」→ 跳过不重跑。agent 删文件让 `is_predicted()` 返回 False。
+- **非空 patch 未被删**: 已验证 arm4 剩余 118 文件全部非空 patch，arm6 剩余 159 文件中 158 非空 + 1 空patch(tokens=2.5M, 真实能力失败)。被删的 100 个文件全部是空patch+零token。
+- **用户令**: 今后不许删除已有 prediction 文件。只补跑 pending case。resume 机制自动跳过已有文件。
+- **当前**: arm4=119(81 pending, 等 key1 恢复), arm6=160(40 pending, RUNNING on key2)。watcher PID 180243 armed。只有 2 臂有 pending，无法 3 臂并行。
 
 - **Stale BLOCKED cleared (again)**: "gateway down 9090 unreachable" was a false alarm again (:9090 decommissioned; :9100 gw_proxy_dual PID 3566007 HTTP 200 healthy on localhost, key2 returns valid response). Do NOT test :9090.
 - **Predict progress**: arm0-3/5/7/8 = 201 files each (DONE, 200/200). arm4 = 119 (81 pending, blocked — key1 429). arm6 = 159 (41 pending, RUNNING on key2). Total 1685/1800 (93.6%).
