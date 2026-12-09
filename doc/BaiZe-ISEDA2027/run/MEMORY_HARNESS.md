@@ -1,15 +1,41 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-<!-- HEALTH: 9×200 re-eval IN PROGRESS (arm0=63 arm1=65 arm2=105 DONE, arm3 running). Rerun RESTARTED 07:25 with per-arm gw_proxy (fix: token tracking was broken). ETA eval ~08:20, rerun ~14:00-16:00. -->
+<!-- HEALTH: 9×200 re-eval IN PROGRESS (arm0-3 DONE fresh, arm4 running docker eval). Rerun 7 arms active, 339 429-poison remaining. ETA eval ~09:00, rerun ~24h. -->
 ```
-PHASE:        9×200 run3 · Phase-0 RE-EVAL + 429-POISON RERUN (FIXED) IN PARALLEL
-已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS · 9×200 predict 200/200 all arms · is_predicted() patched · Qiming env prep · gen_report_9way_200_run3.py ready
-当前动作:     wake1139 07:26: eval running (arm0=63 arm1=65 arm2=105 DONE, arm3 running, PID 1272631). Rerun RESTARTED 07:25 with per-arm gw_proxy ports (9100/9101/9106/9102/9104/9105/9103) + GW_USAGE_LOG set. Previous rerun (07:02-07:24) had broken token tracking (all arms on port 9100, GW_USAGE_LOG unset → 0 tokens captured). ~12 cases rerun before fix have missing token data (minor). ~515 cases remaining. Night mode until 09:30.
-下一步:       eval finishes ~08:20 → gen preliminary report → commit+push+verify → continue rerun → at 09:30 reduce to 3 arms (2 project + 1 personal) → re-eval affected arms after rerun complete → regenerate final report → Phase 1 Qiming
-阻塞:         无（eval + rerun both running in parallel; eval uses docker, rerun uses API via per-arm gw_proxy）
+PHASE:        9×200 run3 · Phase-0 RE-EVAL (arm0-3 done, arm4 running) + 429-POISON RERUN (7 arms, 339 remaining)
+已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS · 9×200 predict 200/200 all arms · is_predicted() patched · gen_report_9way_200_run3.py ready · eval arm0-3 FRESH (63/65/105/55)
+当前动作:     wake1140 07:38: eval running on arm4 (PID 1272631→471938, 8 docker containers active). Rerun 7 arms active (PIDs 296813/297365/300862/307700/310334/310998/311274). 5min window: arm0=4 arm7=1 reqs, others 0 (processing long cases). 429poison remaining: arm0=71 arm1=73 arm2=3 arm3=74 arm4=7 arm5=46 arm6=0 arm7=22 arm8=43 = 339 total.
+下一步:       eval finishes ~09:00 (arms 5-8 remaining ~60min) → gen report with current data (429poison=infra) → commit+push+verify → at 09:30 reduce rerun to 3 arms (2 project+1 personal) → continue rerun → re-eval+update report after rerun → Phase 1 Qiming
+阻塞:         无（eval + rerun parallel; eval=docker, rerun=API via per-arm gw_proxy）
 ERROR_COUNT:  0
 ```
+
+## ✅ wake1140 07:38 · eval arm0-3 DONE, arm4 running; rerun 7 arms active, 339 429-poison remaining
+
+- **Eval progress** (eval_all_arms_run3.sh, PID 1272631):
+  | arm | status | resolved | stale eval |
+  |:--|:--|:--|:--|
+  | 0 | DONE 06:52 | 63 | — |
+  | 1 | DONE 07:03 | 65 | — |
+  | 2 | DONE 07:18 | 105 | — |
+  | 3 | DONE 07:27 | 55 | — |
+  | 4 | running (docker eval, 8 containers) | 68(stale) | 68 |
+  | 5-8 | queued | stale | 56/89/70/59 |
+  - ETA: ~15min/arm × 5 remaining = ~09:00
+
+- **Rerun status** (7 arms, restart_rerun_run3.sh):
+  - 7 run_single.py processes active (arms 0,1,2,3,5,7,8)
+  - 429-poison remaining: arm0=71 arm1=73 arm2=3 arm3=74 arm4=7 arm5=46 arm6=0 arm7=22 arm8=43 = **339 total**
+  - 5min sliding window: arm0=4 arm7=1 reqs; others 0 (processing long cases, not stuck)
+  - gw_proxy: 7 processes on ports 9100-9106, all alive
+  - ETA: ~24h (339 cases / ~14 cases/h night rate)
+
+- **09:30 day-mode switch**: reduce rerun from 7→3 arms (2 project + 1 personal). Kill 4 project-key arms (keep arms with most pending: arm0=71, arm3=74, arm1=73).
+
+- **Report plan**: once eval finishes all 9 arms → gen report with current data (429poison=infra, not pass) → commit+push+verify → continue rerun → re-eval+update after rerun → Phase 1 Qiming
+
+> 📦 wake1139~wake1068 心跳原文 → daily-memories-harness/
 
 ## ✅ wake1139 07:26 · eval IN PROGRESS + rerun RESTARTED with fixed token tracking
 
