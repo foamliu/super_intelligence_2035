@@ -1,15 +1,26 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-09 12:02:37)
+> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-09 12:07:41)
 ```
-PHASE:        9×200 run3 · predict RUNNING (arm6 PID 2925077, 55 pending on key2) · eval RUNNING (arm4 PID 1089054) · 1664/1800 predict done (92.4%)
+PHASE:        9×200 run3 · predict RUNNING (arm6 PID 2925077, 55 pending on key2) · eval RUNNING (arm4 PID 1089054) · 1671/1800 predict done (92.8%)
 已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS · run3 eval arm0-3 done (resolved: 45/43/88/42) · run3 predict 7 arms DONE
-当前动作:     wake1022 12:01 · arm6 running (PID 2925077, 145/200, last pred 11:56 django-11820 1.7KB, git fetch in progress for next case) · eval arm4 RUNNING (118 instances, 7 docker workers) · key1 429 resets ~13:52 (confirmed direct gateway) · key2 OK · watcher armed for arm4
-下一步:       arm6 completes ~12:45 → key1 recovers ~13:52 → watcher starts arm4 (81 pending) → eval arm5-8 → re-eval arm4+arm6 → rerun empty patches → final 9×200 report
+当前动作:     wake1023 12:05 · arm6 running (PID 2925077, 145/200, on django-11848, cline/bun active 12% CPU) · eval arm4 RUNNING (118 instances, 6 docker workers, PID 1089054) · key1 429 resets ~13:52 · key2 OK · watcher armed for arm4
+下一步:       arm6 completes ~12:50 → key1 recovers ~13:52 → watcher starts arm4 (81 pending) → eval arm5-8 → re-eval arm4+arm6 → rerun empty patches → final 9×200 report
 阻塞:         key1 (project) 429 until ~13:52 · key2 (personal) OK · eval is local (no key needed)
 ERROR_COUNT:  0
 ```
+
+## ✅ wake1023 12:05 · arm6 running (django-11848, active) · eval arm4 RUNNING (6 workers) · key1 429 ~13:52 · all healthy
+
+- **Stale BLOCKED cleared**: removed "gateway down 9090 unreachable" false alarm again (:9090 old proxy not in use; :9100 dual-key proxy PID 3566007 HTTP 200 healthy).
+- **Predict progress**: arm0-3/5/7/8 = 201/200 each (DONE). arm4 = 119/200 (81 pending, not running — key1 429). arm6 = 145/200 (55 pending, RUNNING on key2). Total 1671/1800 (92.8%).
+- **arm6 health**: currently on django-11848 (run_single PID 568830, 60s elapsed, cline/bun PID 568887 12.1% CPU — ACTIVE). Last completed prediction django-11820 at 11:56 (1705B). ~50s/case → 55 × 50s ≈ 46min → ETA ~12:51.
+- **Eval progress**: arm0 resolved=45/200 ✅, arm1=43 ✅, arm2=88 ✅, arm3=42 ✅. arm4 RUNNING (118 instances, 6 docker workers up, PID 1089054, elapsed ~2865s). Eval JSONs in `reports/eval_ablate_{0-3}_run3_*.json`.
+- **Key status (12:04 direct gateway test)**: key1 (project) 429 "等待1小时47分钟" → resets ~13:52. key2 (personal) OK (valid response).
+- **Watcher** (PID 180243, uptime 3635s): armed for arm4 (81 pending) when key1 recovers. Polling every 30s.
+- **Day shift** (09:3x user order): personal key 1 arm + project key 2 arms = 3 arms. Currently 1 arm (arm6 on key2). Only 2 arms have pending (arm4=81, arm6=55); 3rd not needed (all others DONE). When key1 recovers ~13:52 → arm4 starts = 2 arms total.
+- **5min sliding window**: arm6 currently working django-11848 (60s in, cline/bun active 12% CPU) → ACTIVE, not stalled ✅.
 
 ## ✅ wake1022 12:01 · arm6 running (145/200, git fetch for next case) · eval arm4 RUNNING (7 workers) · key1 429 ~13:52 · all healthy
 
@@ -60,64 +71,7 @@ ERROR_COUNT:  0
 - **Day shift** (09:3x user order): currently 1 arm (arm6 on key2). When key1 recovers → +1 arm (arm4) = 2 arms. Only 2 arms have pending; 3rd not needed.
 - **CPU/MEM**: arm6 python 0.2% / eval docker workers. All within limits.
 
-## ✅ wake1018 11:22 · eval arm0 RUNNING (8 docker workers) · both keys 429 · watcher armed · stale BLOCKED cleared
-
-- **Stale BLOCKED cleared**: top had "gateway down 9090 unreachable (11:19:09)" — FALSE ALARM. :9090 is old per-arm proxy NOT in use. :9100 dual-key proxy (PID 3566007, uptime 78978s≈22h) is the active proxy. API calls through :9100 work fine (test returned valid response when keys not 429).
-- **Eval arm0 RUNNING** (`eval_ablate_run3.sh`, PID 1089054, elapsed 249s): 72 non-empty patches, 8 docker workers up (pytest, matplotlib, django instances). Logs to `swebench_verified_full/eval_ablate_run3.log`. Will proceed to arm1-8 after arm0.
-- **Key status (11:21 direct API test)**: key1 (project) 429 "等待2小时31分钟" → resets ~13:53. key2 (personal) 429 "等待7分钟" → resets ~11:28.
-- **Watcher** (PID 180243, `wait_and_restart_arms.sh`, uptime 1019s): polls both keys every 30s. key2 OK → starts arm6 (36 pending, zhulong-policy). key1 OK → starts arm4 (5 pending, zhulong-policy). Both use GW_PROXY_PORT=9100 (dual-key proxy). Watcher log confirms both keys still 429 as of 11:22.
-- **Progress**: arm0-3/5/7/8 = 201/200 each (DONE). arm4 = 195/200 (5 pending). arm6 = 164/200 (36 pending). Total 1759/1800 (97.7%).
-- **Last prediction timestamps**: arm4 last 10:52, arm6 last 10:52 — both stopped due to 429, correct behavior per 09:3x user order.
-- **Day shift concurrency** (per 09:3x user order): personal key 1 arm + project key 2 arms = 3 arms. Currently 0 arms running (both keys 429). When key2 recovers → 1 arm (arm6). When key1 recovers → +1 arm (arm4). Only 2 arms have pending cases — all other arms are DONE. 3rd arm not needed.
-- **CPU/MEM**: eval python 3.4% / 250MB. 8 docker containers running. Within limits (threshold: 8000% CPU / 50GB RSS).
-- **Post-run3 plan**: eval 9 arms (in progress) → rerun empty patches → final 9×200 report.
-
-## ✅ wake1017 11:17 · run3 predict PAUSED (41 pending) · eval RUNNING in background · both keys 429 · watcher armed
-
-- **Eval launched** (`eval_ablate_run3.sh`, PID 1089054, setsid background): evals 7 done arms (0,1,2,3,5,7,8) while keys are 429. arm0 started — 72 non-empty patches, 8 docker workers. Each arm ~200 cases with ~70-100 non-empty patches. Script logs to `swebench_verified_full/eval_ablate_run3.log`.
-- **Key status (11:08 test)**: key1 (project) 429 "等待2小时45分钟" → resets ~13:53. key2 (personal) 429 "等待20分钟" → resets ~11:28.
-- **Watcher** (PID 180243, `wait_and_restart_arms.sh`): polls both keys every 30s. key2 OK → starts arm6 (36 pending). key1 OK → starts arm4 (5 pending). Both use GW_PROXY_PORT=9100 (dual-key proxy, PID 3566007, healthy HTTP 200).
-- **Progress**: arm0-3/5/7/8 = 201/200 each (DONE). arm4 = 195/200 (5 pending). arm6 = 164/200 (36 pending). Total 1759/1800 (97.7%).
-- **CPU/MEM**: eval python 11.7% / docker containers running. Within limits.
-- **Post-run3 plan**: eval 9 arms (in progress) → rerun empty patches → final 9×200 report.
-
-## ✅ wake1016 11:04 · run3 PAUSED · 41 pending (arm4=5 arm6=36) · both keys 429 · killed arm6 (was churning empty patches) · watcher auto-restart armed
-
-- **Critical fix**: arm6 (PID 2238659) was NOT making real progress — it was churning out empty 429 patches. Last 5 predictions (10:53–11:00) all had `model_patch=""`, `total_tokens=0`, and NO infra keys (`rc`/`error`/`classification` absent). Checkpoint resume logic treats these as "ability issue → skip", meaning these cases would be permanently lost.
-- **Killed arm6** + deleted 5 destroyed prediction files (django-13658, 13670, 13741, 13786, 13794) so they'll be retried when keys recover.
-- **Key status (direct API test 11:04)**:
-  - key1 (project): 429 "请等待2小时50分钟" → resets ~13:52
-  - key2 (personal): 429 "请等待26分钟" → resets ~11:27
-- **Watcher script** (`/nas_train/app.e0031982/harness_work/wait_and_restart_arms.sh`, PID 180243): polls both keys every 30s. When key2 OK → starts arm6 (36 pending, zhulong-policy). When key1 OK → starts arm4 (5 pending, zhulong-policy). Both arms use GW_PROXY_PORT=9100 (dual-key proxy, PID 3566007).
-- **Progress**: arm0-3/5/7/8 = 201/200 each (DONE). arm4 = 195/200 (5 pending). arm6 = 164/200 (36 pending). Total 1759/1800 (97.7%).
-- **Post-run3 plan**: eval 9 arms → rerun empty patches → final 9×200 report.
-- **CPU/MEM**: no predict processes running. gw_proxy 0.8% / 0.14GB. Within limits.
-
-## ✅ wake1015 10:50 · run3 98.2% (1767/1800) · 40 pending (arm4=5 arm6=35) · both keys 429 · killed arm4+arm7 · arm6 only arm running
-
-- **429 escalation triggered**: 5min sliding window = 0 success (last pred 10:40, 10 min ago). Both keys hard-exhausted:
-  - key1 (project): 429 "额度已用完，请等待3小时2分钟" → resets ~13:52
-  - key2 (personal): 429 "额度已用完，请等待37分钟" → resets ~11:27
-- **Per user order 09:3x**: 5min 0 success → drop to 1 arm → still 429 → stop. But key2 (personal) also 429, so can't run personal-only either. Kept arm6 running (1 arm) since it's closest to key2 reset window.
-- **Killed arm4 (PID 2723765) + arm7 (PID 2735572)**: both near 1800s timeout, spinning on 429, producing infra failures. arm7 actually completed 201/200 just before kill (last case wrote prediction). arm4 at 195/200 (5 pending).
-- **arm6 (PID 2238659) still running**: 165/200 (35 pending), current case django-13590 ~520s/1800s, will timeout ~11:10 (before key2 reset 11:27). Next case after timeout should hit key2 reset window.
-- **7 arms DONE**: arm0-3, 5, 7, 8 all at 201/200.
-- **Plan**: wait key2 reset ~11:27 → arm6 resumes → at key1 reset ~13:52 restart arm4 (5 pending) → 40 total pending → eval → rerun empty patches → final 9×200 report.
-- **CPU/MEM**: arm6 bun 11.6% / 0.21GB. Within limits.
-
-## ✅ wake1014 10:45 · run3 97.8% (1761/1800) · 39 pending (arm4=6 arm6=37 arm7=2) · 3-arm day shift · proxy healthy 0 429s · stale BLOCKED cleared · key2 resets 11:31:54
-
-- **Stale BLOCKED cleared**: MEMORY top had "gateway down 9090 unreachable (10:42:51)" — false alarm. :9090 is old per-arm proxy NOT in use. :9100 dual-key proxy (PID 3566007, uptime 76800s≈21.3h) HTTP 200 healthy. Last 100 proxy log lines: 0 429s.
-- **3 arms RUNNING** (per 09:3x user order — personal 1 + project 2; all on key1 since key2 exhausted):
-  - arm4 (PID 2723765): 194/200 (6 pending), child bun PID 1646666 elapsed 1117s on django-14376, 4.5% CPU — ACTIVE
-  - arm6 (PID 2238659): 163/200 (37 pending), child bun PID 2675353 elapsed 259s on django-13590, 18.8% CPU — ACTIVE (most productive, last pred 10:40)
-  - arm7 (PID 2735572): 198/200 (2 pending), child bun PID 1199170 elapsed 1500s/1800s (~300s to timeout) on django-14500, 3.3% CPU — ACTIVE (long case, will timeout soon)
-- **5min sliding window**: 1 prediction since 10:40 (arm6). arm4 last pred 10:26 (19min ago — mid long case). arm7 last pred 10:19 (26min ago — long case near timeout). All 3 bun processes alive with non-zero CPU. NOT stalled.
-- **Key status**: key1 (project) — proxy log shows 0 429s in last 100 lines, test call OK. key2 (personal) 100% exhausted, resets 11:31:54.
-- **429 detection**: 5min window has 1 successful prediction (arm6). arm4/arm7 are in long-running cases (not stalled, just slow cases). NOT reducing concurrency.
-- **ETA**: arm7 (2 pending) ~10:50 (timeout imminent). arm4 (6 pending) ~11:30. arm6 (37 pending) ~16:00 (bottleneck at ~6 cases/h).
-- **Post-run3 plan**: eval 9 arms → rerun empty patches → final 9×200 report.
-- **CPU/MEM**: max bun 18.8% / 0.26GB. All within limits (threshold: 8000% CPU / 50GB RSS).
+> 📦 wake1014~1018 心跳 (10:45~11:22, run3 429 storms, both keys exhausted, eval launched, arm6 killed for empty-patch churning, watcher armed) → ARCHIVE_OPERATOR_HARNESS.md「归档 2026-12-09 wake1014~1018」节
 
 
 > 📦 wake990~1013 心跳 (08:13~10:39, run3 94.6%→97.4%, 3-arm day shift, 429 storms, key transitions) → ARCHIVE_OPERATOR_HARNESS.md「归档 2026-12-09 wake990~1013」节
