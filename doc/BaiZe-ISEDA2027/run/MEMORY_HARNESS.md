@@ -5,31 +5,32 @@ WAITING: 0
 ```
 PHASE:        9×200 run3 · Phase-0 429-poison rerun 8 arms PARALLEL (report NOT tonight) · Qiming Phase-1 glue scripts WRITTEN
 已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS · run3 eval arm0-8 done · user inquiry 4Q answered · is_predicted() patched · Qiming env prep (bun 1.4.5 + clone + install + typecheck + 71 tests pass) · Qiming glue scripts written (run_qiming_predict.py + run_qiming_eval.py)
-当前动作:     wake1083 23:48: 8 predict procs RUNNING. 698 remaining (687 empty + 11 pending arm4). arm6 DONE(200 patch+1 ability_fail). arm4 closest(30 remaining). gw_proxy_dual PID 3566007 alive (34h), HTTP 200. 5min窗口=4 files(arm1/2/7/8), 30min窗口=23 files(8 arms active). arm0/3/4/5 on long cases(560-1540s, within 1800s timeout). ETA ~11h → report NOT tonight. Qiming prep done, blocked on Phase-0.
+当前动作:     wake1084 23:53: 8 predict procs RUNNING. 704 remaining (685 empty + 19 pending arm4). arm6 DONE(200 patch+1 ability_fail). arm4 closest(28 remaining). gw_proxy_dual PID 3566007 alive (34h), HTTP 200 (test call OK). 5min窗口=3 files(arm5/8), 30min窗口=16 files(8 arms active). arm0/3/4 on long cases(944-1599s, within 1800s timeout). ETA ~22h → report NOT tonight. Qiming prep done, blocked on Phase-0.
 下一步:       monitor 8 arms → 全 9 臂 200/200 + 0 empty → 重评 9 臂 → final 9×200 report → Phase 1 Qiming canary + batch (glue scripts ready)
-阻塞:         无 · ETA ~11h (698 cases / ~62 cases/h)；report NOT tonight
+阻塞:         无 · ETA ~22h (704 cases / ~32 cases/h)；report NOT tonight
 ERROR_COUNT:  0
 ```
 
-## ✅ wake1083 23:48 · 8 predict procs RUNNING · 698 remaining · ETA ~11h · report NOT tonight
+## ✅ wake1084 23:53 · 8 predict procs RUNNING · 704 remaining · ETA ~22h · report NOT tonight
 
-- **429-poison rerun PROGRESS** (Python scan 23:48):
-  | arm | files | has_patch | empty | pending | remaining | newest_age | status |
-  |:--|:--|:--|:--|:--|:--|:--|:--|
-  | 0 | 201 | 81 | 120 | 0 | 120 | 1311s | active long case |
-  | 1 | 201 | 83 | 118 | 0 | 118 | 196s | active |
-  | 2 | 201 | 147 | 54 | 0 | 54 | 39s | active |
-  | 3 | 201 | 83 | 118 | 0 | 118 | 656s | active long case |
-  | 4 | 181 | 172 | 9 | 19 | 30 | 855s | active closest |
-  | 5 | 201 | 105 | 96 | 0 | 96 | 1537s | active long case |
-  | 6 | 201 | 200 | 1 | 0 | 1 | DONE | **DONE ✅** |
-  | 7 | 201 | 129 | 72 | 0 | 72 | 42s | active |
-  | 8 | 201 | 102 | 99 | 0 | 99 | 0s | active |
-  | **TOTAL** | | **1102** | **687** | **19** | **698** | | **ETA ~11h** |
-- **5min window**: 4 files modified (arm1/2/7/8). 30min window: 23 files, all 8 arms active. NOT stalled.
-- **Gateway**: gw_proxy_dual PID 3566007 alive (34h). HTTP 200.
-- **Phase-0 判据**: 全 9 臂 200/200 + 0 empty → 重评 9 臂 → final report. 当前 698 remaining ⇒ report NOT tonight (ETA ~10:30 tomorrow).
-- **Qiming Phase-1** prep done (bun 1.4.5 + clone + glue scripts), blocked on Phase-0.
+- **429-poison rerun PROGRESS** (Python scan 23:53):
+  | arm | files | has_patch | empty | pending | remaining | newest_s | 5min | 30min | status |
+  |:--|:--|:--|:--|:--|:--|:--|:--|:--|:--|
+  | 0 | 201 | 81 | 120 | 0 | 120 | 1599s | 0 | 1 | active long case |
+  | 1 | 201 | 83 | 118 | 0 | 118 | 484s | 0 | 2 | active |
+  | 2 | 201 | 147 | 54 | 0 | 54 | 326s | 0 | 3 | active |
+  | 3 | 201 | 83 | 118 | 0 | 118 | 944s | 0 | 2 | active long case |
+  | 4 | 181 | 172 | 9 | 19 | 28 | 1143s | 0 | 2 | active closest |
+  | 5 | 201 | 106 | 95 | 0 | 95 | 21s | 1 | 1 | active |
+  | 6 | 201 | 200 | 1 | 0 | 1 | DONE | 0 | 0 | **DONE ✅** |
+  | 7 | 201 | 129 | 72 | 0 | 72 | 329s | 0 | 1 | active |
+  | 8 | 201 | 103 | 98 | 0 | 98 | 23s | 2 | 4 | active |
+  | **TOTAL** | | **1104** | **685** | **19** | **704** | | **3** | **16** | **ETA ~22h** |
+- **5min window**: 3 files (arm5/8). 30min window: 16 files, all 8 arms active. NOT stalled (arms on long cases).
+- **Gateway**: gw_proxy_dual PID 3566007 alive (34h). HTTP 200 (test call returned valid completion).
+- **Throughput**: ~32 cases/h (16 files / 30min). ETA 704/32 ≈ 22h → report NOT tonight (ETA ~tomorrow 22:00).
+- **Phase-0 判据**: 全 9 臂 200/200 + 0 empty → 重评 9 臂 → final report. 当前 704 remaining ⇒ report NOT tonight.
+- **Qiming Phase-1** prep done (bun 1.4.5 + clone + glue scripts syntax-checked), blocked on Phase-0.
 
 ## ✅ wake1082 23:24 · 8 predict procs RUNNING · 708 remaining · ETA ~11h · report NOT tonight
 
