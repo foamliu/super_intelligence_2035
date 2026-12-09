@@ -43,7 +43,7 @@
 
 <div class="summary-box">
 <p><strong>报告日期</strong>：2026-12-09　<strong>影响范围</strong>：zhulong 体温计 r36 干预臂（doubao-pro + research_fastmcp）<br>
-<strong>结论</strong>：<span class="red">cline <strong>3.0.51</strong> 的 streamableHttp MCP client 在构造 <code>tools/call</code> 请求时篡改了参数</span>——将 <code>cimi_search</code> 的 <code>{query: "..."}</code> 替换为 cline 内置 <code>read_files</code> tool 的 <code>{files: [{path: "/dev/null"}]}</code>，导致 server 端 pydantic 校验全部失败（44 error / 0 success）。<strong>服务端完全正常</strong>，bug 在 cline 3.0.51 client 侧。<span class="green">cline 3.0.66（陈熙元所用）已修复此 bug</span>。</p>
+<strong>结论</strong>：<span class="red">PreToolUse hook 的 <code>MCP_PREFIXES</code> 白名单缺少 <code>research__</code> 前缀</span>，导致 <code>research__cimi_search</code> 被当作未知 tool，input 被 <code>_safe_override</code> 篡改为 <code>{"files": [{"path": "/dev/null"}]}</code>，server 端 pydantic 校验全部失败（44 error / 0 success）。<strong>服务端完全正常</strong>，cline 本身无 bug。<span class="green">已修复：hook 白名单加 <code>research__</code>（commit 9f42e9285）</span>。</p>
 </div>
 
 <h2>1. 背景与现象</h2>
@@ -139,8 +139,9 @@ research__cimi_search, research__cimi_fetch</code></pre>
 <h2>3. 根因定位</h2>
 
 <div class="callout callout-red">
-<strong>根因</strong>：cline <strong>3.0.51</strong>（zhulong 所用版本，ELF binary，2026-08-07 构建）的 streamableHttp MCP client 在构造 <code>tools/call</code> 请求时篡改了参数——对带 <code>outputSchema</code> 的 MCP tool（cimi_search/cimi_fetch），cline 用内置 <code>read_files</code> tool 的 inputSchema（<code>{files:[{path:"/dev/null"}]}</code>）替代了 tool 自己的 inputSchema（<code>{query:"..."}</code>），导致 server 端 pydantic 校验失败。<br><br>
-<strong>已修复</strong>：cline <strong>3.0.66</strong>（陈熙元所用版本，npm 包，2026-11-24 安装）无此 bug，cimi_search/cimi_fetch 调用正常。修复方式 = 升级 cline。
+<strong>根因</strong>：EDA-Flow-Bench 的 PreToolUse hook（防泄题白名单）的 <code>MCP_PREFIXES</code> 缺少 <code>research__</code> 前缀。hook 把 <code>research__cimi_search</code> 当作未知 tool，调用 <code>_safe_override()</code> 把 input 篡改为 <code>{"files":[{"path":"/dev/null"}]}</code>（<code>_safe_override</code> 的 default 分支），导致 server 端 pydantic 校验失败。<br><br>
+<strong>为何陈熙元不受影响</strong>：陈熙元用 server name = <code>EDA_MCP_server</code>，tool name 小写化后 = <code>eda_mcp_server__cimi_search</code>，匹配了白名单里的 <code>eda_mcp_server__</code> 前缀，被允许通过。zhulong 用 server name = <code>research</code>，不在白名单里。<br><br>
+<strong>已修复</strong>：hook 白名单加 <code>research__</code>（EDA-Flow-Bench commit <code>9f42e9285</code>）。验证通过：cline 3.0.76 + <code>research__cimi_search</code> 返回真实 web 检索结果。
 </div>
 
 <h3>证据链</h3>
@@ -222,7 +223,7 @@ research__cimi_search, research__cimi_fetch</code></pre>
 <h2>7. 一句话结论</h2>
 
 <div class="callout callout-red">
-<p>r36 的 cimi 联网检索干预因 <strong>cline 3.0.51（zhulong 所用旧版本）的 streamableHttp MCP client 参数篡改 bug</strong>（将 <code>cimi_search</code> 的 <code>{query:"..."}</code> 替换为内置 <code>read_files</code> 的 <code>{files:[{path:"/dev/null"}]}</code>）而<strong>全数失败</strong>（44 error / 0 success / 0 cheat）。服务端完全正常（opencode/curl/stdio 三路验证通过）。<strong>cline 3.0.66（陈熙元所用）已修复此 bug</strong>。canary 过弱（只验调用发起、未验调用成功）是漏网的直接原因。<strong>修复</strong>：升级 cline 3.0.51 → 3.0.66 + canary 加强。</p>
+<p>r36 的 cimi 联网检索干预因 <strong>PreToolUse hook 的 MCP_PREFIXES 白名单缺少 <code>research__</code> 前缀</strong>，<code>research__cimi_search</code> 被当作未知 tool，input 被 <code>_safe_override</code> 篡改为 <code>{"files":[{"path":"/dev/null"}]}</code>，server 端全数失败（44 error / 0 success / 0 cheat）。<strong>已修复</strong>：hook 白名单加 <code>research__</code>（commit 9f42e9285），验证通过。canary 过弱（只验调用发起、未验调用成功）是漏网的直接原因。<strong>修复</strong>：hook 白名单已加 <code>research__</code> + canary 加强（验真实结果）+ cline 升级 3.0.76。</p>
 </div>
 
 <hr>

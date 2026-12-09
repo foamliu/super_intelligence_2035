@@ -1,28 +1,34 @@
 # MEMORY_ZHULONG.md — ZhuLong（DAC2027）EDA 消融评测 · 运行时状态
 
-> ## 🔴 2026-12-08 用户令（最新·最高优先）· **r32 由陈熙元接管 · zhulong 取消 r32 resume · 新消融 r36/r37**
-> **用户原话**：「陈熙元已经在跑r32了。安排zhulong取消 r32 resume的计划。消融实验调整为：r36 在 r35基础上给agent配置research_fastmcp 的2个工具（cimi search + cimi fetch）；r37再回到跟r35相同的配置。」
-> **r32 处置**：r32（deepseek 临时轮）**由陈熙元（app.t00+）接管**，zhulong **不再碰 r32**——不起 r32 batch、不切 deepseek auth、不改 r32 status 文件、不产 r32 报告。r32 的产出归陈熙元侧，zhulong 待 r32 收口后只读引用（若需要）。
-> **当前 zhulong 职责**：继续 doubao-pro 温度计循环（r35 收口 → r36 → r37 → …），doubao auth 保持，不再切 deepseek。
+> ## 🔴 2026-12-09 用户令（最新·最高优先）· **r36 cimi 失效根因已定位并修复 · r37 收口后重跑 r36（新编号）**
+> **用户原话**（2026-12-08）：「消融实验调整为：r36 在 r35基础上给agent配置research_fastmcp 的2个工具（cimi search + cimi fetch）；r37再回到跟r35相同的配置」+（2026-12-09）「升级 cline + canary 加强」。
 >
-> **新消融计划（r36/r37 · ABA 设计 · 用户令指定）**：
+> **r36 失效根因（2026-12-09 RCA 定位，详见 `reports/RCA_r36_cimi_search_failure_zh.html`）**：
+> PreToolUse hook（`EDA-Flow-Bench/scripts/cline_hooks/PreToolUse`）的 `MCP_PREFIXES` 白名单缺少 `research__` 前缀。hook 把 `research__cimi_search` 当作未知 tool，调 `_safe_override()` 把 input 篡改为 `{"files":[{"path":"/dev/null"}]}`（default 分支），server 端 pydantic 校验全失败（44 error / 0 success）。**不是 cline bug，不是 server bug，是 hook 白名单遗漏**。陈熙元用 server name=`EDA_MCP_server`（小写匹配 `eda_mcp_server__`）故不受影响。
 >
-> | 轮 | 配置 | 目的 |
-> |:--|:--|:--|
-> | **r35**（在跑） | baseline：doubao-pro / cline + PreToolUse hook / MCP = eda_flow only | A 基线 |
-> | **r36** | **同 r35 + 额外启用 research_fastmcp 的 cimi_search + cimi_fetch 两个工具** | B 干预臂：测「给 agent 联网检索能力」的增益 |
-> | **r37** | 同 r35（回 baseline，MCP = eda_flow only，**不启用 research**） | A' 回基线：验证 r36 的差异不是噪声/漂移 |
+> **已修复**（2026-12-09）：
+> 1. ✅ hook 白名单加 `research__`（EDA-Flow-Bench commit `9f42e9285`，`MCP_PREFIXES` 末尾加 `"research__"`）
+> 2. ✅ cline 升级 3.0.51 → 3.0.76（npm 全局装，`~/.local/bin/cline` → symlink to `~/.local/node-22/bin/cline`；旧 ELF 备份为 `cline.bak.3.0.51`）
+> 3. ✅ 验证通过：cline 3.0.76 + server name=`research` + `cimi_search` 返回真实 web 检索结果；`eda_flow` 通路不受影响
+> 4. ⏳ **canary 加强（r36 重跑前必做）**：起干预臂前 canary 必须验 `cimi_search` 返回**非 error 的真实结果**（不只是 tool_use 发起）
 >
-> **r36 配置变更（起 r36 前做，r37 起前回滚）**：
+> **r36 重跑计划（r37 收口后执行）**：
+> - r36（旧）= B 臂干预失效（hook 白名单遗漏），Pass@1=18.40% **不得作有效 B 臂**，不入配对检验
+> - r37 收口后，**起 r36b（新编号）** 重跑干预臂：配置同 r36（research server + cimi_search/cimi_fetch），但 hook 已修、cline 已升级
+> - **r36b canary（必做，起跑前）**：跑 1 个 case，确认 trace 里 `research__cimi_search` 的 tool_result **非 error**（含真实 web 检索内容）。canary 不过则不起 batch，先排查。
+> - r36b 收口后产 `thermo_feedback_r36b.md` + 更新 HTML
+> - ABA 统计：r35（A）vs r36b（B）vs r37（A'）配对检验
+>
+> **r36 配置变更（起 r36b 前做，r37 起前回滚）**：
 > - cline MCP 配置文件：`~/.cline/data/settings/cline_mcp_settings.json`
-> - research_fastmcp server 已在 `http://10.251.36.15:8092/mcp`（本机 :8092）常驻运行，暴露 4 工具（cimi_search / cimi_fetch / vqa / text_to_image）
-> - **r36 起跑前**：在 `cline_mcp_settings.json.mcpServers` 加 `research` server，`autoApprove` **只列 `cimi_search` + `cimi_fetch`**（不给 vqa/text_to_image，r36 只测联网检索）。备份当前配置到 `cline_mcp_settings.json.bak.pre_r36`。
-> - **r37 起跑前**：从 `.bak.pre_r36` 回滚 `cline_mcp_settings.json`（移除 research server），确认 MCP = eda_flow only。
-> - **反作弊**：r36 的 cimi_search/cimi_fetch 让 agent 能联网检索，但题面/判分不变；check.py 仍离线判分。逐题扫 trace 看是否用 cimi 反查 case_id/源码（命中判 cheat，单列不计 pass）。
-> - **统计**：r36 vs (r35, r37) 用配对检验（McNemar / paired bootstrap）；r35 与 r37 应无显著差异（否则说明 baseline 漂移，r36 结论不可信）。
-> - **轮级状态**：r36/r37 的 CLEAN/MIXED/VOID 判据不变（Lite-only 口径 + FUSE/额度/熔断）。r36 期间若 designflow 改了 Lite-500 判分 ⇒ MIXED，不入主统计。
+> - research_fastmcp server 已在 `http://10.251.36.15:8092/mcp` 常驻运行（PID 167944），暴露 4 工具
+> - **r36b 起跑前**：在 `cline_mcp_settings.json.mcpServers` 加 `research` server，`autoApprove` **只列 `cimi_search` + `cimi_fetch`**。备份当前配置到 `cline_mcp_settings.json.bak.pre_r36b`。
+> - **r37 起跑前**（若 r37 还没起）：从 `.bak.pre_r36` 回滚 `cline_mcp_settings.json`（移除 research server），确认 MCP = eda_flow only。
+> - **反作弊**：r36b 的 cimi_search/cimi_fetch 让 agent 联网检索，但 check.py 仍离线判分。逐题扫 trace 看是否用 cimi 反查 case_id/源码（命中判 cheat，单列不计 pass）。
+> - **统计**：r36b vs (r35, r37) 配对检验（McNemar / paired bootstrap）；r35 与 r37 应无显著差异（否则 baseline 漂移）。
 >
-> **r35 收口后立即起 r36**（不要起 r36 之外的 doubao baseline 轮）。r36 收口后立即起 r37。r37 收口后回正常温度计循环。
+> **r32 处置**：r32 由陈熙元接管，zhulong 不碰 r32。
+> **当前 zhulong 职责**：r37 跑中（doubao-pro baseline A'）→ r37 收口 → r36b（重跑干预臂 B）→ 正常温度计循环。
 
 > ## 🔴 2026-12-07 用户令更新（历史） · deepseek key 已就位 · r32 插入 deepseek 临时轮 · r33 起回 doubao-pro
 > **背景**：12-05 用户令原计划 r27=deepseek-v4-pro-cloud，因缺 key BLOCKED 跳过（r28~r31 均为 doubao-pro）。**用户已于 12-07 补 key**（canary ✅ curl /cloud/v1 deepseek-v4-pro-cloud 200 PONG）。key 已存进非 repo 脚本（铁律：key 不入 repo/MEMORY）：
