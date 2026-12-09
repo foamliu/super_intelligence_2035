@@ -5,9 +5,9 @@
 
 WAITING: 0
 
-> 🟢 **wake1411（2026-12-10 07:2x · 心跳 · 全量复验 PASS · GPU4-5 FREE · 隧道/RAG/MCP UP · loop PID 1492310 存活 · 无活跃任务 · 主线阻塞 pretrain ckpt ETA≈2027-01-03）**：全量复验：loop✅(PID1492310)/GPU4=0MiB FREE✅/GPU5=4MiB FREE✅/RAG:9003=health ok✅/MCP:18888=UP✅/tunnel:3333=SSH OK✅/sandbox:8664=health ok✅。origin/main 9e35e458e5。git synced(HEAD=origin)。任务书无新令。pretrain iter~437.9k/700k。**状态不变：所有活跃令闭合，无活跃任务。**
+> 🟢 **wake1412（2026-12-10 07:3x · 心跳 · 全量复验 PASS · GPU4-5 FREE · 隧道/RAG/MCP UP · loop PID 1492310 存活 · 无活跃任务 · 主线阻塞 pretrain ckpt ETA≈2027-01-03）**：全量复验：loop✅(PID1492310)/GPU4=0MiB FREE✅/GPU5=4MiB FREE✅/RAG:9003=health ok✅/MCP:18888=SSE UP✅/tunnel:3333=SSH OK✅/sandbox:8664=health ok✅。origin/main f5b94fed80。git synced(HEAD=origin，rebase by other agent cleared index.lock)。任务书无新令。pretrain iter~437.9k/700k。**状态不变：所有活跃令闭合，无活跃任务。**
 
-> 📦 **wake1409-1410（2026-12-10 07:0x-1x · 心跳 · 全量复验 PASS · 均已被取代）**→ 要点：GPU4-5 FREE；tunnel/RAG/MCP UP；pretrain iter~437.8k；状态不变。
+> 📦 **wake1409-1411（2026-12-10 07:0x-2x · 心跳 · 全量复验 PASS · 均已被取代）**→ 要点：GPU4-5 FREE；tunnel/RAG/MCP UP；pretrain iter~437.8-437.9k；状态不变。
 
 > 📦 **wake1401-1408（2026-12-10 06:1x-07:0x · 心跳 · 全量复验 PASS · 均已被取代）**→ 要点：GPU4-5 FREE；tunnel/RAG/MCP UP；pretrain iter~436-437.8k；状态不变。
 
