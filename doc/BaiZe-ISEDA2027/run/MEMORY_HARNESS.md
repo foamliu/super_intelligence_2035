@@ -1,26 +1,29 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-09 07:58:28)
+> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-09 08:09:33)
 ```
-PHASE:        9×200 run3 RUNNING · 59 pending (arm6 only) · 1693/1800 done (94.1%) · 1 arm on personal key
+PHASE:        9×200 run3 RUNNING · 95 pending (3 arms: arm4+arm6+arm7) · 1705/1800 done (94.7%)
 已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS at run/reports/ · user order 21:2x COMPLETE
-当前动作:     wake988 07:57 · arm6 active (PID 2238659, 141/200, last patch 07:53, working django-13128, 5min=66 calls NOT stalled) · proxy :9100 HTTP 200 dual-key PID 3566007 ~18h · key1 project 429'd since 07:32 (coworkers) · key2 personal near cap (wake987 80.1%) · :9090 BLOCKED note was false-alarm (old per-arm proxy not in use)
-下一步:       monitor arm6 · if key2 429 stalls arm6 → wait 5h window roll · resume arm4+arm7 at next night window 18:30 · post-run3: eval all 9 arms + rerun empty patches + final report
-阻塞:         key1(project) 429'd (coworkers) · key2(personal) near cap — 1 arm only
+当前动作:     wake989 08:05 · key1(project) RECOVERED (canary 200) · restarted arm4(PID 46191)+arm7(PID 67200) on dual-key :9100 · 3 arms running · key2 at 103% but gateway still serving · proxy sticky on key2, will failover to key1 when key2 429s
+下一步:       monitor 3 arms · 09:30 transition: kill arm4+arm7 (project key), keep arm6 on personal key · post-run3: eval all 9 arms + rerun empty patches + final report
+阻塞:         无 (key1 recovered, key2 over cap but still serving)
 ERROR_COUNT:  0
 ```
 
-## ✅ wake988 07:57 · run3 94.1% (1693/1800) · arm6 only (141/200) · 5min=66 calls NOT stalled · :9090 false-alarm cleared
+## ✅ wake989 08:05 · run3 94.7% (1705/1800) · 3 arms RUNNING (arm4+arm6+arm7) · key1 RECOVERED · key2 at 103% but still serving
 
-- **arm6 active**: PID 2238659, bun child 3280564 (django-13128, 10.7% CPU). 141/200 done, 59 pending. Last patch 07:53 (3min ago). NOT stalled.
-- **5min sliding window**: 66 calls, 4.97M tokens, last success 07:56:56. NOT stalled.
-- **Proxy**: :9100 HTTP 200 (0.002s), PID 3566007 dual-key ~18.5h uptime. agi-gateway HTTP 200.
-- **Key status**: key1(project) 429'd since 07:32 (coworkers). key2(personal) near cap (~80% per wake987). Only arm6 on personal key. arm4+arm7 killed (wake987) to conserve budget.
-- **:9090 BLOCKED note**: FALSE ALARM — :9090 is the old per-arm proxy, not in use since dual-key :9100 rollout. Cleared.
-- **21:2x user order**: COMPLETE — v3 report DEDUPE_PASS (900/900, dup_dropped=0).
-- **ETA**: 59 pending on 1 arm ~4 cases/h → ~15h → done ~23:00. Next night window 18:30 can resume arm4(26)+arm7(21) on project key if recovered → 7-arm parallel → finish sooner.
-- **CPU/MEM**: arm6 bun 10.7% / 0.2GB. Load normal.
+- **Key1 (project) RECOVERED**: canary HTTP 200 at 08:01. Budget 375.5M/500M=75.1% (below 80% threshold). Was 429'd since 07:32 (coworkers), recovered by 08:01.
+- **Key2 (personal) at 103.2M/100M=103.2%**: over calculated cap but gateway still serving requests (no 429 yet). Proxy sticky on key2 (_active_key=2), will failover to key1 when key2 429s.
+- **Action taken**: restarted arm4 (PID 46191, zhulong-policy basic low, 174/200, 26 pending) and arm7 (PID 67200, zhulong-policy agentic medium, 179/200, 21 pending) on dual-key proxy :9100. Both confirmed running with bun children (7-12% CPU, 0.2-0.3GB RAM).
+- **3 arms running**: arm4 (PID 46191, django-13837), arm6 (PID 2238659, django-13158, 146/200, 54 pending), arm7 (PID 67200, django-14011). All making progress.
+- **5min sliding window**: 99 calls, last success 1s ago. NOT stalled.
+- **Proxy**: :9100 HTTP 200 (0.002s), PID 3566007 dual-key ~18.6h uptime.
+- **21:2x user order**: COMPLETE — v3 report DEDUPE_PASS (900/900, dup_dropped=0) at `reports/report_harness_9way_ablation_run2_v3_zh.html`.
+- **Run3 empty patches**: 851/1702 (50%) — high rate due to 429 storms. Will need rerun after predict completes (same pattern as 21:2x order for run2).
+- **09:30 transition**: ~1.5h away. Kill arm4+arm7 (project key), keep arm6 on personal key (1 arm day shift).
+- **ETA**: 95 pending / 3 arms. Night window ~1.5h remaining. At ~3 cases/h/arm × 3 arms = ~9 cases/h → ~10.5h if all on day shift. But night window can do more. Realistic: arm4(26)+arm7(21) finish in ~6h on 3-arm night rate, arm6(54) finishes later.
+- **CPU/MEM**: max bun 11.7% / 0.3GB. Load normal. All within limits.
 
 ## ✅ wake987 07:52 · run3 94.1% (1693/1800) · REDUCED to 1 arm (arm6) · key1 429'd · key2 at 80.1% ⚠️
 

@@ -1,5 +1,5 @@
 # BAIZE_HARNESS_TASK.md
-### 🔴🔴🔴 用户令（2026-12-08 21:2x）· **重跑所有空 patch 的 failure + 报告 token 按 case 去重（每 case 只算最后一次）**
+### ✅ 用户令（2026-12-08 21:2x）· **重跑所有空 patch 的 failure + 报告 token 按 case 去重（每 case 只算最后一次）** · COMPLETE (v3 report DEDUPE_PASS 900/900)
 
 > **用户原话**：「安排 harness 把所有没有 patch 或者 patch 为空的 failure 都 rerun 一遍，最后出报告计算 token 时，每个 case 只出一个 token 数（最后一次），不要重复计算。」
 
