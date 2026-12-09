@@ -1,5 +1,18 @@
 # BAIZE_DATA_TASK.md
 
+> ## 🔴 用户令 · 2026-12-09 · **放行 S3 数据下载 → /nas_inference**
+>
+> **用户令**：放行 data 的 S3 数据下载，下载落盘到 `/nas_inference`（29T 可用，38% used）。
+>
+> **具体要求**：
+> 1. S3 新数据下载一律落 `/nas_inference/app.e0031982/`（不落 /nas_user 或 /nas_train，避免挤占训练盘）。
+> 2. 按已完成的 S3 调研报告（26 候选源）执行下载，优先下载已选定的大源（FineWeb-Edu / IFM-Code-Reasoning / IFM-Math-Reasoning 等）。
+> 3. 下载用 `nice -n 19` + `ionice -c 3`，限并发，监控 pretrain step time（<8.0s 阈值）。
+> 4. 下载完成后分词也落 `/nas_inference`，再按需 pre-blend。
+> 5. 与 S2 训练 I/O 错峰：重 I/O 安排在 ckpt save 窗口（每 2000 步≈4h）。
+>
+> **不阻塞**：S2 训练由 pretrain 负责，data 的下载不干扰 S2 运行。
+
 > ## 🔴🔴🔴 用户令 · 2026-12-08 22:0x · **S3 数据调研与准备（1.5T tok · web:code:math = 4:4:2）**
 >
 > **用户原话**：「安排 data 调研/准备 S3 的数据，数据量 1.5T tok，配比 web:code:math=4:4:2，先调研 hf.co 和已下载没用过的数据，写成中文 HTML 报告。」
