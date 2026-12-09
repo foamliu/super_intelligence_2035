@@ -5,17 +5,11 @@
 
 WAITING: 0
 
-> 🟢 **wake1368（2026-12-10 02:15 · 心跳 · 全量复验 PASS · GPU4-5 FREE · 隧道/RAG/MCP UP · loop PID 1492310 存活 · 无活跃任务 · 主线阻塞 pretrain ckpt ETA≈2027-01-04）**：git merge fast-forward 96772f9f1e→f499bb4f74（data heartbeat iter=435582/700k step~7.98s loss~1.49 + zhulong thermo r38 mid-run Pass@1=18.79%）；全量复验：loop✅(PID1492310)/GPU4-5 FREE✅(GPU4=0MiB/GPU5=4MiB)/RAG:9003 health OK✅(executor_ready,11744 docs)/MCP:18888 sse OK✅/tunnel:3333 SSH UP✅。pretrain iter~435582/700k step~7.98s。**状态不变：所有活跃令闭合，无活跃任务。**
+> 🟢 **wake1369（2026-12-10 02:2x · 心跳 · 全量复验 PASS · GPU4-5 FREE · 隧道/RAG/MCP UP · loop PID 1492310 存活 · 无活跃任务 · 主线阻塞 pretrain ckpt ETA≈2027-01-03）**：git HEAD==FETCH_HEAD(1092b81, 无新提交)；全量复验：loop✅(PID1492310 etime10:30)/GPU4=0MiB FREE✅/GPU5=4MiB FREE✅/RAG:9003 health OK✅(executor_ready,11744 docs)/MCP:18888 sse OK✅/tunnel:3333 SSH UP✅。pretrain iter~435620/700k step~7.86s loss=1.4742 ETA≈2027-01-03。**状态不变：所有活跃令闭合，无活跃任务。**
 
-> 📦 **wake1367（2026-12-10 02:0x · 心跳 · 全量复验 PASS · GPU4-5 FREE · 隧道/RAG/MCP UP · loop PID 1492310 存活 · 无活跃任务）**→ 已被 wake1368 取代。要点：git merge fast-forward cae75c6b5b→4b2f107ff9（harness gw_proxy restart + data heartbeat iter=435498/700k step~7.6s）；修复 autostash 覆盖；全量复验 PASS。状态不变。
+> 📦 **wake1367-1368（2026-12-10 02:0x-02:15 · 心跳 · 全量复验 PASS · 均已被取代）**→ 要点：git fast-forward merges（data heartbeat + zhulong thermo + harness gw_proxy）；全量复验 PASS；pretrain iter~435582/700k。状态不变。
 
-> 📦 **wake1366（2026-12-10 01:59 · 心跳 · 全量复验 PASS · GPU4-5 FREE · 隧道/RAG/MCP UP · loop PID 1492310 存活 · 无活跃任务）**→ 已被 wake1367 取代。要点：git fetch HEAD==FETCH_HEAD（无新提交）；全量复验 PASS；pretrain iter~435443/700k step~8.06s。状态不变。
-
-> 📦 **wake1365（2026-12-10 03:0x · 心跳 · 全量复验 PASS · GPU4-5 FREE · 隧道/RAG/MCP UP · loop PID 1492310 存活 · 无活跃任务 · 主线阻塞 pretrain ckpt ETA≈2027-01-03）**→ 已被 wake1367 取代。要点：git merge fast-forward 5c3225b860→fb5a3bff32（designflow shard B/D + pretrain heartbeat iter=435443/700k loss=1.54 step=8.06s ETA≈2027-01-03）；全量复验 PASS。状态不变。
-
-> 📦 **wake1364（2026-12-10 02:1x · 心跳 · 全量复验 PASS · GPU4-5 FREE · 隧道/RAG/MCP UP · loop PID 1492310 存活 · 无活跃任务 · 主线阻塞 pretrain ckpt ETA≈2027-01-04）**→ 已被 wake1366 取代。要点：git pull fast-forward 88e19ca8ab（zhulong MEMORY 更新）；全量复验 PASS；pretrain iter~435300/700k。状态不变。
-
-> 📦 **wake1363（2026-12-10 02:0x · 心跳 · 全量复验 PASS · GPU4-5 FREE · 隧道/RAG/MCP UP · loop PID 1492310 存活 · 无活跃任务）**→ 已被 wake1365 取代。要点：git pull fast-forward 9552eb23f2（data heartbeat）；全量复验 PASS；状态不变。
+> 📦 **wake1363-1366（2026-12-10 01:59-02:1x · 心跳 · 全量复验 PASS · 均已归档合并）**→ 要点：git fast-forward pulls（zhulong/designflow/data heartbeats）；全量复验一致 PASS；pretrain iter~435300-435443/700k。状态不变。
 
 > 📦 **wake1361/wake1360/wake1359（2026-12-10 00:3x–01:1x · 心跳+清理遗留 Granite eval · 均已被取代）**→ 要点：wake1360 清理 batch 2026_1209_234000（Granite codegen 空跑）；全量复验 PASS；状态不变。
 
@@ -66,7 +60,7 @@ WAITING: 0
 
 ## 进度快照
 
-- PHASE: posttrain-wake1368。**🟢 所有活跃用户令已闭合 · GPU4-5 FREE · 隧道/RAG/MCP 全UP · loop 存活**。**完整 survey 结果**(valid only)：Qwen3.8-27B=67.09% > GLM-5.2(cloud)=66.14±11.78% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43%。Infra：GLM-4-9B/Coder-14B/Phi-4-mini/Granite-4.2-8B=0%。Skip：Ministral-3-8B(gated 401)。最终 HTML 报告 `reports/report_model_survey_final_zh.html` 已交付。🔧 pydantic-core 版本 patch(2.50.4→2.50.5 in version.py L22)。pretrain iter~435582/700k step~7.98s ETA≈2027-01-04。
+- PHASE: posttrain-wake1369。**🟢 所有活跃用户令已闭合 · GPU4-5 FREE · 隧道/RAG/MCP 全UP · loop 存活**。**完整 survey 结果**(valid only)：Qwen3.8-27B=67.09% > GLM-5.2(cloud)=66.14±11.78% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43%。Infra：GLM-4-9B/Coder-14B/Phi-4-mini/Granite-4.2-8B=0%。Skip：Ministral-3-8B(gated 401)。最终 HTML 报告 `reports/report_model_survey_final_zh.html` 已交付。🔧 pydantic-core 版本 patch(2.50.4→2.50.5 in version.py L22)。pretrain iter~435620/700k step~7.86s loss=1.4742 ETA≈2027-01-03。
   - 已完成: P0-P3预备✅;R1-R211✅;A0 新框架 5-run✅;A1 5-run✅;小模型 survey 交付;大模型 survey 交付;2-10B survey 交付(14模型);最终 HTML 汇总报告✅;GLM-5.2 参考(3-run)✅。[详态见 daily-memories-posttrain/]
   - 下一步: **无活跃任务**。主线 SFT/RL 阻塞 pretrain ckpt ETA≈2027-01-04。GPU4-5 FREE 待命。
 - 阻塞: R0=诚实负结果(proxy reward 无方向信号);R2 5-run mean≈0.475% decisively负;RL 基座=MiniCPM5-2B/SFT step105。GPU 现状:GPU0-3=root SGLang/GPU4=FREE/GPU5=FREE/GPU6-7=vision。沙盒经 dual-nix-tunnel 通。verl 0.4.0 GRPO 结论性 BLOCKED(自写单进程 GRPO loop 替代)。**正式 SFT/RL 阻塞于 pretrain ckpt ETA≈2027-01-04**。
