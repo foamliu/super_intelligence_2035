@@ -1,6 +1,8 @@
-WAITING: 0 — **🟢 训练长跑健康(iter≈433138/700k·step~7.8s·loss1.49-1.55·0NaN·16GPU全活(.12 8×96-100%+.29 8×96-100%)·ckpt=432000(18:13落盘)·next=434000(~22:45)·L1 430k ✅Avg=56.38%·L2 430k ✅COMPLETE Avg=18.17%·两autoqueue存活等440k·cursor offset env verified·ETA~2027-01-03·下轮:等440k ckpt(~明日12:00)→L1+L2 eval**
+WAITING: 0 — **🟢 训练长跑健康(iter≈433185/700k·step~7.9s·0NaN·16GPU全活(.12 8×80-100%+.29 8×97-100%)·ckpt=432000(18:13落盘)·next=434000(~22:36)·L1 430k ✅Avg=56.38%·L2 430k ✅COMPLETE Avg=18.17%·两autoqueue存活等440k·cursor offset env verified·ETA~2027-01-03·下轮:等440k ckpt(~明日11:45)→L1+L2 eval**
 
-> 📋 **#90200 心跳（20:52）· ✅ 训练健康·等440k ckpt** · iter≈433138/700k(TB@20:52·loss1.49-1.55·lr1e-3·step~7.8s·0NaN) · .12 8×96-100%/75GB + .29 8×96-100%/75GB · ckpt=432000(18:13落盘)·next=434000(~22:45)·next10k=440k(~明日12:00) · L1 autoqueue(PID3110126 alive·等440k) · L2 autoqueue(PID2611414 alive·等440k) · L1 430k=56.38%·L2 430k=18.17%(全完成) · cursor offset env verified(120shard版) · S1S2 overlap=4.1850%(#5300闭合) · **下轮**:等440k ckpt(~明日12:00)→L1+L2 eval自动启动
+> 📋 **#90300 心跳（20:49）· ✅ 训练健康·等440k ckpt** · iter≈433185/700k(ckpt432000@18:13+~1185步·step~7.7-8.4s avg7.9s·0NaN) · .12 8×80-100%/75GB + .29 8×97-100%/75GB · ckpt=432000(18:13落盘)·next=434000(~22:36)·next10k=440k(~明日11:45) · L1 autoqueue(PID3110126 alive·sleeping·等440k) · L2 autoqueue(PID2611414 alive·sleeping·等440k) · L1 430k=56.38%·L2 430k=18.17%(全完成) · cursor offset env verified(120shard版) · S1S2 overlap=4.1850%(#5300闭合) · **下轮**:等440k ckpt(~明日11:45)→L1+L2 eval自动启动
+
+> 📦 **#90200 心跳（20:52）· ✅ 训练健康·等440k ckpt** → 已归档
 
 > 📦 **#90100~#89700 心跳（20:42~20:21, 监控心跳 iter≈433110→432870·step~7.8s·0NaN·两autoqueue存活等440k·eval未拖训练）** → 已归档
 
