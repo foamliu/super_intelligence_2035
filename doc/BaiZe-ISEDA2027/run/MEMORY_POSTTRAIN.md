@@ -5,7 +5,9 @@
 
 WAITING: 0
 
-> 🟢 **wake1400（2026-12-10 06:00 · 心跳 · 全量复验 PASS · GPU4-5 FREE · 隧道/RAG/MCP UP · loop PID 1492310 存活 · 无活跃任务 · 主线阻塞 pretrain ckpt ETA≈2027-01-03）**：全量复验：loop✅(PID1492310)/GPU4=0MiB FREE✅/GPU5=4MiB FREE✅/RAG:9003=200✅/MCP:18888=listening✅/tunnel:3333=TCP OPEN✅。origin/main bf136638(pretrain iter=437309)。任务书无新令。**状态不变：所有活跃令闭合，无活跃任务。**
+> 🟢 **wake1401（2026-12-10 06:1x · 心跳 · 全量复验 PASS · GPU4-5 FREE · 隧道/RAG/MCP UP · loop PID 1492310 存活 · 无活跃任务 · 主线阻塞 pretrain ckpt ETA≈2027-01-03）**：全量复验：loop✅(PID1492310)/GPU4=0MiB FREE✅/GPU5=4MiB FREE✅/RAG:9003=200✅/MCP:18888=listening✅/tunnel:3333=TCP OPEN✅。origin/main 63f892276c(pretrain iter~436k)。任务书无新令。**状态不变：所有活跃令闭合，无活跃任务。**
+
+> 📦 **wake1383-1400（2026-12-10 03:53–06:00 · 心跳 · 全量复验 PASS · 均已被取代）**→ 要点：多轮 git merges；GPU4-5 FREE；tunnel/RAG/MCP UP；pretrain iter~436.7-437.3k；状态不变。
 
 > 📦 **wake1383-1399（2026-12-10 03:53–05:57 · 心跳 · 全量复验 PASS · 均已被取代）**→ 要点：多轮 git merges；GPU4-5 FREE；tunnel/RAG/MCP UP；pretrain iter~436.7-437.3k；状态不变。
 > 📦 **wake1359-1382（2026-12-10 00:3x–03:46 · 心跳+清理遗留 Granite eval · 均已被取代）**→ 要点：多轮心跳；wake1360 清理 batch 2026_1209_234000（Granite codegen 空跑）；全量复验 PASS；状态不变。
