@@ -1,17 +1,17 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-<!-- HEALTH: 8 arms active (0,1,2,3,4,5,7,8). arm6 DONE. 1255 done, 144 ability_fail (16 with-usage + 128 rerun_done rc=0), 401 pending. Throughput ~90/h (45 files/30min). gw_proxy 7 procs. Night mode until 09:30 (~3h). ETA ~13:00 (night 270 + day 131 at 34/h). -->
+<!-- HEALTH: 9×200 predict DONE (200/200 all arms). Re-eval IN PROGRESS (arm0 running, ~8 arms queued). ETA ~1.5-2.5h. -->
 ```
-PHASE:        9×200 run3 · Phase-0 429-poison rerun IN PROGRESS · 8 arms active · 401 pending · Qiming Phase-1 READY (blocked on Phase-0)
-已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS · run3 eval arm0-8 done (stale, need re-eval) · is_predicted() patched · Qiming env prep (bun 1.4.5 + clone + install + typecheck + 71 tests pass) · Qiming glue scripts · gen_report_9way_200_run3.py
-当前动作:     wake1136 06:31: 8 arms active (0,1,2,3,4,5,7,8). arm6 DONE (199 done, 1 ability_fail, 0 pending). Per-arm: arm0 done=99/af=2/pending=99; arm1 102/3/95; arm2 168/1/31; arm3 99/0/101; arm4 188/0/12; arm5 131/2/67; arm7 149/1/50; arm8 120/6/74. 8 predict procs (PIDs 2416718-3136213, all ppid=1). 7 gw_proxy procs (PIDs 3334288-3336849). Throughput: 45 files/30min = ~90/h (5 got patches, 40 became ability_fail with rc=0). Key insight: 128 already-rerun cases are ability_fail (rc=0, empty patch, _rerun_done=true) not 429-poison. Only 401 are truly pending. ETA: night 06:30-09:30 (3h×90=270) → remaining 131; day 09:30+ (3 arms ×~34/h) → ~4h → ETA ~13:00-13:30.
-下一步:       monitor 8 arms → pending→0 → classify remaining (done vs ability_fail) → 重评 9 臂 (eval) → gen_report_9way_200_run3.py → final 9×200 report → commit+push+verify → Phase 1 Qiming
-阻塞:         无（8 arms active, API flowing, sentinel handles 09:30 day-mode switch）
+PHASE:        9×200 run3 · Phase-0 RE-EVAL IN PROGRESS · predict DONE · Qiming Phase-1 READY (blocked on Phase-0)
+已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS · 9×200 predict DONE (200/200 all arms, 0 missing) · is_predicted() patched · Qiming env prep · gen_report_9way_200_run3.py ready · eval_all_arms_run3.sh launched
+当前动作:     wake1137 06:43: All 9 arms predict 200/200 DONE. Killed 8 predict procs + 2 orphaned run_single. Launched eval_all_arms_run3.sh (PID 1272631) in background. arm0 eval running via swebench (PID 1272642, 200 instances, 8 workers). Per-arm has_patch: arm0=99 arm1=104 arm2=168 arm3=99 arm4=188 arm5=131 arm6=199 arm7=149 arm8=120. Stale eval (Dec 9 11:24-13:50) had 45/43/88/42/68/56/89/70/59 resolved. Many predictions changed after stale eval (24-70 new nonempty patches per arm). ETA ~8-18min/arm × 9 = ~1.5-2.5h.
+下一步:       wait eval_all_arms_run3.sh to finish all 9 arms → run gen_report_9way_200_run3.py → commit+push+verify (git show origin/main:) → Phase 1 Qiming
+阻塞:         无（eval running in background, docker available, no API key needed for eval）
 ERROR_COUNT:  0
 ```
 
-## ✅ wake1136 06:31 · 8 arms active · 1255 done · 144 ability_fail · 401 pending · ETA ~13:00-13:30
+## ✅ wake1137 06:43 · 9×200 predict DONE · re-eval IN PROGRESS (arm0 running)
 
 - **429-poison rerun PROGRESS** (Python scan 06:31, per-case files, is_predicted() logic, last attempt):
   | arm | done | ability_fail(with_usage) | ability_fail(rerun_done,rc=0) | pending | status |
