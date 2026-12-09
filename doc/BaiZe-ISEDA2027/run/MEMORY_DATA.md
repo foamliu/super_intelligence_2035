@@ -1,19 +1,21 @@
 # MEMORY_DATA.md — BaiZe 正式训练数据准备 · 运行时状态
 
-WAITING: 0
+WAITING: 1
 
 > 🔴 **用户令 2026-12-09 · 放行 S3 数据下载 → /nas_inference**（本轮最高优先）：
-> **✅ S3 分词运行中（R3340, Dec9 17:42）· 4 源并行 · .12+.29 分摊 · 🔴 限流令第二轮执行（workers 再减半 4w→2w, 2w→1w）· 全部进程存活 · 0 error**：
-> - **FineWeb-Edu** (.12, **2w** PID 3809685, nice 19, **限流 8w→4w→2w**): 590 pq → **93 json DONE** (72.89B tok) + 101 .bin. 93/590=15.8%. 输出 `/nas_inference/app.e0031982/s3_tokenized/fineweb_edu/`
-> - **IFM Code code-no-thinking** (.12, **1w** PID 3814988, nice 19, **限流 4w→2w→1w**): 309 pq → **24 json DONE** (35.81B tok) + 28 .bin. 24/309=7.8%. 输出 `/nas_inference/app.e0031982/s3_tokenized/ifm_code_no_thinking/`
-> - **IFM Code code-thinking-v0** (.29, **1w** PID 150267, nice 19, **限流 4w→2w→1w**): 352 pq → **20 json DONE** (29.75B tok). 输出 → `/nas_inference/app.e0031982/s3_tokenized/ifm_code_thinking_v0/`
-> - **IFM Math math-dialogue** (.29, **2w** PID 138693, nice 19, **限流 8w→4w→2w**): 1184 pq → **48 json DONE** (70.81B tok) + 56 .bin. 48/1184=4.1%. 输出 `/nas_inference/app.e0031982/s3_tokenized/ifm_math_dialogue/`
+> **🔴 S3 分词已暂停（R3340, Dec9 17:55）· avg10=8.0s ≥8.0 阈值 → 按用户令暂停 → 等待 S2 训练完成后恢复**：
+> - **暂停原因**：两轮限流（8w→4w→2w, 4w→2w→1w）后 avg10 仍 ≥8.0s（8.001s→8.029s）。用户令明确：「如限流后 step 仍 ≥8.0s：暂停 S3 分词（kill 进程，保留已有产物），等 S2 训练完成后再恢复」。S3 不急（ETA ~2027-01-03 + S3 需求在 1 月中旬后）。
+> - **已 kill 全部 4 源分词进程**（.12 + .29），已分词产物保留不动。
+> - **FineWeb-Edu**: 93/590 json DONE (72.89B tok) + 101 .bin. 输出 `/nas_inference/app.e0031982/s3_tokenized/fineweb_edu/`
+> - **IFM Code code-no-thinking**: 24/309 json DONE (35.81B tok) + 28 .bin. 输出 `/nas_inference/app.e0031982/s3_tokenized/ifm_code_no_thinking/`
+> - **IFM Code code-thinking-v0**: 20/352 json DONE (29.75B tok). 输出 → `/nas_inference/app.e0031982/s3_tokenized/ifm_code_thinking_v0/`
+> - **IFM Math math-dialogue**: 48/1184 json DONE (70.81B tok) + 56 .bin. 输出 `/nas_inference/app.e0031982/s3_tokenized/ifm_math_dialogue/`
 > - **UFW-L3** (已分词, symlinked): 154 shards × 1.7B tok = 264B tok, symlink → `/nas_env/app.e0031982/baize-data/full_ufw_l3/`
 > - **S3 token 合计**：209.27B (4源: 72.89+35.81+29.75+70.81) + 264B (UFW-L3) = ~473.3B / 1.5T 目标 (31.5%)（4:4:2 = web 600B / code 600B / math 300B）
-> - **🔴 限流令执行记录**：① R3320 Dec9 17:30: 第一轮限流(8w→4w, 4w→2w) ② R3340 Dec9 17:42: 实测 avg10=7.96s (≥7.9 但 <8.0) → 按用户令第二轮限流(4w→2w, 2w→1w). 如第二轮后 avg10 仍 ≥8.0s → 暂停 S3 分词；如 ≥7.9s → 1w 源暂停仅留 2w 源.
-> - **S2 训练健康**（实测 Dec9 17:42, /tmp/baize_s1_baize2b_master.log）：ckpt iter_0430000 (Dec9 13:46), 16 GPU(.12+.29), step avg10=7.96s avg100=8.04s, 0NaN. ETA~2027-01-03.
+> - **限流令执行记录**：① R3320 Dec9 17:30: 第一轮(8w→4w, 4w→2w) ② R3340 Dec9 17:42: avg10=7.96s → 第二轮(4w→2w, 2w→1w) ③ R3340 Dec9 17:50: avg10=8.001s ≥8.0 → **暂停全部**. kill 后 step 仍 ~8.0s（NFS I/O 待恢复）.
+> - **S2 训练健康**（实测 Dec9 17:55）：ckpt iter_0430000, 16 GPU(.12+.29), step avg10~8.0s（含 8.89s outlier）, 0NaN. ETA~2027-01-03.
 > - **磁盘**：/nas_inference 18T used/28T free (40%), /nas_train 184T/24T free(89%), /nas_user 91T/23T free(81%).
-> - **下一步**：① 观察 10 轮 step time（第二轮限流后效果）② 如 step ≥8.0s → 暂停 S3 分词(kill 保留产物) ③ 如 ≥7.9s → 暂停 1w 源仅留 2w 源 ④ 各源完成后 pre-blend ⑤ 监控完成率与 token 数
+> - **下一步**：等 S2 训练完成(~2027-01-03)后恢复 S3 分词，从低并发(2w total)开始，逐步加并发并监控 step time.
 
 > 🔴 **用户令 2026-12-08 22:0x（本轮最高优先）**：**S3 调研与准备 —— 1.5T tok，web:code:math = 4:4:2（web 600B / code 600B / math 300B）**。
 > **✅ 调研报告已交付（R2787, Dec8 22:15）**：
@@ -66,10 +68,10 @@ WAITING: 0
 > 📦 旧心跳 R1893~R2130 已归档 `ARCHIVE_OPERATOR_DATA.md`「归档 2026-12-07 22:2x」与 `daily-memories-data/2026-12-{03,04,05,06}.md`。
 
 ```
-PHASE:        S3 数据分词进行中（2026-12-09 限流令第二轮 · 4源并行 2w/1w/2w/1w · .12+.29分摊）
-已完成:       S3 调研报告(HTML+JSON+TSV) · UFW-L3去重验证0.0% · UFW-L3 symlink · D1+D2全部完成 · FineWeb-Edu 93/590(72.89B) · IFM Code no-think 24/309(35.81B) · IFM Math 48/1184(70.81B) · thinking-v0 20/352(29.75B) · UFW-L3(264B). 总~473.3B/1.5T(31.5%). 限流: 8w→4w→2w, 4w→2w→1w.
-当前动作:     R3340 Dec9 17:42：第二轮限流——实测avg10=7.96s(≥7.9<8.0)→kill全部→重启(FW 2w PID3809685 .12 + Code-nothink 1w PID3814988 .12 + Math 2w PID138693 .29 + think-v0 1w PID150267 .29). 全部nice19 ionice3. S2健康(ckpt430k, step avg10=7.96s avg100=8.04s, 0NaN). 磁盘: /nas_inference 28T free(40%), /nas_train 24T(89%), /nas_user 23T(81%).
-下一步:       ①观察第二轮限流后10轮step time ②如≥8.0s→暂停S3分词 ③如≥7.9s→暂停1w源仅留2w源 ④各源完成后pre-blend ⑤监控完成率
-阻塞:         无（异步分词运行中，待观察第二轮限流后step time）
+PHASE:        S3 分词已暂停（avg10≥8.0s，按用户令暂停，等 S2 训练完成后恢复）
+已完成:       S3 调研报告(HTML+JSON+TSV) · UFW-L3去重验证0.0% · UFW-L3 symlink · D1+D2全部完成 · S3部分分词(FW 93/590=72.89B, Code-nothink 24/309=35.81B, Math 48/1184=70.81B, think-v0 20/352=29.75B) · UFW-L3(264B). 总~473.3B/1.5T(31.5%). 限流两轮后avg10仍≥8.0→暂停.
+当前动作:     R3340 Dec9 17:55：S3分词已暂停。两轮限流(8w→4w→2w, 4w→2w→1w)后avg10=8.0s≥8.0阈值→按用户令kill全部4源进程(.12+.29)，产物保留。S2训练健康(ckpt430k, 16GPU, step~8.0s, 0NaN, ETA~2027-01-03). 磁盘: /nas_inference 28T free(40%), /nas_train 24T(89%), /nas_user 23T(81%).
+下一步:       等S2训练完成(~2027-01-03)后恢复S3分词，从低并发(2w total)开始逐步加并发并监控step time. 恢复后继续分词剩余shard(FW 497/590, Code 285/309, Math 1136/1184, think-v0 332/352).
+阻塞:         S3分词被S2训练I/O阻塞（step≥8.0s），等S2训练完成后恢复
 ERROR_COUNT:  0
 ```
