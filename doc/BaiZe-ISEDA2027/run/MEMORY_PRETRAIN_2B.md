@@ -1,6 +1,8 @@
-WAITING: 0 — **🟢 训练长跑健康(iter=436991/700k·step~8.0s·loss avg50=1.50·grad-norm0.087·0NaN·0OOM·TB活跃·.12 8×62-100%/75GB+.29 8×95-100%/75GB·ckpt=436000·next=438000(~07:30)·next10k=440k(~12:00今日)·L1 430k=56.38%·L2 430k=18.17%·两autoqueue存活等440k·canary PASS·ETA~2027-01-03·下轮:等440k ckpt(~今日12:00)→L1+L2 eval**
+WAITING: 1 — **🟢 训练长跑健康(iter=437025/700k·step~7.83s·loss avg50=1.50·avg10=1.50·grad-norm0.087·0NaN·0OOM·TB活跃(05:19)·.12 8×94-100%/75GB·ckpt=436000·next=438000(~07:30)·next10k=440k(~12:00今日)·L1 430k=56.38%·L2 430k=18.17%·两autoqueue存活等440k·ETA~2027-01-03·下轮:等440k ckpt(~今日12:00)→L1+L2 eval自动触发**
 
-> 📋 **#135500 心跳（05:18·12-10）· ✅ 训练健康·iter=436991/700k(TB活跃·loss=1.535·avg50=1.501·avg10=1.491·grad-norm0.087·lr=1e-3·step≈8.0s·0NaN·0OOM)** · .12 8×62-100%/75GB + .29 8×95-100%/75GB(master_addr=10.239.2.12·.12=rank0/.29=rank1) · 8×pretrain_launcher(PID2183975等·Dec07起) · L1 autoqueue(PID3110126 alive·etime2d15h02m·等440k) · L2 autoqueue(PID2611414 alive·etime14h40m·等440k) · ckpt=436000(03:04落盘)·next=438000(~07:30)·next10k=440k(~12-10 12:00) · L1 430k=56.38%(arc_c34/arc_e64/boolq58/hs45/obqa23/piqa75/sciq84/wg57)·L2 430k=18.17%(gsm8k1/math5/he21/mbpp0/bbh60/mmlu22) · S1S2 overlap=4.1850%(#5300闭合) · canary PASS · ETA~2027-01-03 · **下轮**:等440k ckpt(~今日12:00)→L1+L2 eval自动启动
+> 📋 **#136000 心跳（05:19·12-10）· ✅ 训练健康·iter=437025/700k(TB活跃·loss=1.453·avg50=1.505·avg10=1.505·grad-norm0.087·lr=1e-3·step≈7.83s·0NaN·0OOM)** · .12 8×94-100%/75GB(master_addr=10.239.2.12·.12=rank0) · L1 autoqueue(PID3110126 alive·etime2d15h07m·等440k) · L2 autoqueue(PID2611414 alive·etime14h45m·等440k) · ckpt=436000(03:04落盘)·next=438000(~07:30)·next10k=440k(~12-10 12:00) · L1 430k=56.38%·L2 430k=18.17% · S1S2 overlap=4.1850%(#5300闭合) · ETA~2027-01-03 · **下轮**:等440k ckpt(~今日12:00)→L1+L2 eval自动启动
+
+> 📦 **#135500 心跳（05:18·12-10）· ✅ 训练健康·iter=436991/700k(TB活跃·loss=1.535·avg50=1.501·avg10=1.491·grad-norm0.087·lr=1e-3·step≈8.0s·0NaN·0OOM)** → 已归档
 
 > 📦 **#134500 心跳（05:04·12-10）· ✅ 训练健康·iter=436902/700k(TB活跃1s·loss1.46~1.53·grad-norm~0.09·lr=1e-3·0NaN·0OOM)** → 已归档
 
