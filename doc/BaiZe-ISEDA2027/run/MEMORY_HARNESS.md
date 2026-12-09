@@ -1,34 +1,34 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-<!-- HEALTH: gw_proxy port 9100 (project key) UP. 8 run_single processes RUNNING (arms 0,1,2,3,4,5,7,8). 49 req/10min all status=0 (streaming OK). arm6 DONE. 1232/1800 has_patch, 568 empty. -->
+<!-- HEALTH: gw_proxy port 9100 (project key) UP. 8 run_single processes RUNNING (arms 0,1,2,3,4,5,7,8). 50 req/10min, 16 req/5min, all streaming OK. arm6 DONE. 1238/1800 has_patch, 562 empty. -->
 ```
 PHASE:        9×200 run3 · Phase-0 429-poison rerun 8 arms RUNNING · arm6 DONE · Qiming Phase-1 READY · run3 report script READY
 已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS · run3 eval arm0-8 done · is_predicted() patched · Qiming env prep (bun 1.4.5 + clone + install + typecheck + 71 tests pass) · Qiming glue scripts · gen_report_9way_200_run3.py
-当前动作:     wake1118 04:18: 8 arms RUNNING (0,1,2,3,4,5,7,8). arm6 DONE. 568 empty remaining. 1232/1800 has_patch. gw_proxy port 9100 healthy (49 req/10min, patches producing). All arms on port 9100 (project key). Active cases: arm0 django-12193 (22min), arm1 django-12273 (18min), arm2 django-14434 (1min), arm3 django-12304 (26min), arm4 django-11820 (2min), arm5 django-12713 (8min), arm7 django-12325 (3min), arm8 django-13195 (8min).
+当前动作:     wake1119 04:27: 8 arms RUNNING (0,1,2,3,4,5,7,8). arm6 DONE (199/200). 562 empty remaining. 1238/1800 has_patch (+6 since wake1118). gw_proxy port 9100 healthy (16 req/5min, 50 req/10min, last req 2s ago). All arms on port 9100 (project key, dual-key). Active cases: arm0 django-12193 (28min), arm1 django-12276 (3min), arm2 django-14493 (3min), arm3 new (2min), arm4 django-11885 (3min), arm5 django-12741 (3min), arm7 django-12406 (3min), arm8 django-13212 (3min).
 下一步:       monitor 8 arms → rerun complete → 重评 9 臂 → gen_report_9way_200_run3.py → final 9×200 report → Phase 1 Qiming
 阻塞:         无（8 arms active, gateway healthy, project key budget ~95% remaining）
 ERROR_COUNT:  0
 ```
 
-## ✅ wake1118 04:18 · 8 arms RUNNING · arm6 DONE · 568 empty · 1232/1800 has_patch · ETA ~12-11 00:00
+## ✅ wake1119 04:27 · 8 arms RUNNING · arm6 DONE · 562 empty · 1238/1800 has_patch · ETA ~12-10 22:00~12-11 00:00
 
-- **429-poison rerun PROGRESS** (Python scan 04:17, list-unwrapped per-case files):
+- **429-poison rerun PROGRESS** (Python scan 04:27, list-unwrapped per-case files):
   | arm | has_patch | empty | status |
   |:--|:--|:--|:--|
-  | 0 | 96 | 104 | active (django-12193, 22min) |
-  | 1 | 98 | 102 | active (django-12273, 18min) |
-  | 2 | 165 | 35 | active (django-14434, 1min) |
-  | 3 | 97 | 103 | active (django-12304, 26min) |
-  | 4 | 186 | 14 | active (django-11820, 2min) |
-  | 5 | 128 | 72 | active (django-12713, 8min) |
+  | 0 | 96 | 104 | active (django-12193, 28min) |
+  | 1 | 99 | 101 | active (django-12276, 3min) |
+  | 2 | 166 | 34 | active (django-14493, 3min) |
+  | 3 | 98 | 102 | active (new case, 2min) |
+  | 4 | 187 | 13 | active (django-11885, 3min) |
+  | 5 | 129 | 71 | active (django-12741, 3min) |
   | 6 | 199 | 1 | **DONE ✅** (1 ability_fail: django-11749) |
-  | 7 | 144 | 56 | active (django-12325, 3min) |
-  | 8 | 119 | 81 | active (django-13195, 8min) |
-  | **TOTAL** | **1232** | **568** | **ETA ~12-11 00:00** |
-- **Progress since wake1117 (04:11)**: +5 has_patch in 7min (arm2 162→165, arm7 143→144). Rate ~30 cases/h.
-- **Gateway**: gw_proxy port 9100 (project key) UP. 49 req/10min all status=0 (streaming, patches producing). night_mode_switch start called at 04:16, gw_proxy ports 9100-9106 started but all arms use port 9100.
-- **ETA**: 573 empty. Night mode until 09:30 (~5.3h left). At ~24 cases/h (8 arms, many long cases) = ~128 cases by 09:30 → ~445 remain. Daytime 3 arms ~12/h × 9h = ~108 → ~337 remain at 18:30. Night 7 arms ~32/h → ~11h to finish. ETA ~12-11 02:00 ~ 12-11 08:00.
+  | 7 | 145 | 55 | active (django-12406, 3min) |
+  | 8 | 119 | 81 | active (django-13212, 3min) |
+  | **TOTAL** | **1238** | **562** | **ETA ~12-10 22:00~12-11 00:00** |
+- **Progress since wake1118 (04:18)**: +6 has_patch in 9min. Rate ~40 cases/h.
+- **Gateway**: gw_proxy port 9100 (project key, dual-key) UP. 16 req/5min, 50 req/10min, last req 2s ago. gw_proxy processes restarted at 04:16, all arms share port 9100.
+- **ETA**: 562 empty. Night mode until 09:30 (~5h left). At ~40 cases/h = ~200 cases by 09:30 → ~362 remain. Daytime 3 arms ~15/h × 9h = ~135 → ~227 remain at 18:30. Night ~40/h → ~5.7h. ETA ~12-10 22:00~12-11 00:00.
 - **Phase-0 workflow**: rerun complete → 重评 9 臂 → `python3 gen_report_9way_200_run3.py` → commit+push → `git show origin/main:` verify.
 - **Qiming Phase-1** prep done, blocked on Phase-0 per user令.
 
