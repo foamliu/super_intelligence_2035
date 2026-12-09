@@ -1,20 +1,20 @@
 # MEMORY_DATA.md — BaiZe 正式训练数据准备 · 运行时状态
 
-WAITING: 1
+WAITING: 0
 
 > 🔴 **用户令 2026-12-09 · 放行 S3 数据下载 → /nas_inference**（本轮最高优先）：
-> **✅ S3 分词运行中（R2856, Dec9 13:09）· 4 源并行 · .12+.29 分摊 · 全部进程存活 · 0 error · S2 不受干扰**：
-> - **FineWeb-Edu** (.12, 8w, nice 19, PID 623752+8w): 590 pq → **24 shards DONE** (18.919B tok, each ~772-807M) + shard 25 in progress (766.9M tok, elapsed 7059s). ETA ~44h. 输出 `/nas_inference/app.e0031982/s3_tokenized/fineweb_edu/`
-> - **IFM Code code-no-thinking** (.12, 4w, nice 19, PID 948297+4w): 309 pq → **8 shards DONE** (11.939B tok, each ~1.492B) + 4 .bin writing (s008-s011). ETA ~66h. 输出 `/nas_inference/app.e0031982/s3_tokenized/ifm_code_no_thinking/`
-> - **IFM Code code-thinking-v0** (.29, 4w, nice 19, **/tmp wrapper** PID 1762295/1762297/1763072-77): 352 pq. 4 .bin 写入 /tmp/s3_tokenize_tmp_1762295（~5.36-5.48G each, 增长中，接近 finalize ~5.97G），0 .json 完成. /tmp 27G free ✅. 输出最终 → `/nas_inference/app.e0031982/s3_tokenized/ifm_code_thinking_v0/`
-> - **IFM Math math-dialogue** (.29, 8w, nice 19, PID 1652179+8w): 1184 pq → **8 shards DONE** (11.805B tok, each ~1.466-1.487B). ETA ~139h. 输出 `/nas_inference/app.e0031982/s3_tokenized/ifm_math_dialogue/`
+> **✅ S3 分词运行中（R2857, Dec9 13:15）· 4 源并行 · .12+.29 分摊 · 全部进程存活 · 0 error · S2 不受干扰**：
+> - **FineWeb-Edu** (.12, 8w, nice 19, PID 623752+8w): 590 pq → **29 shards DONE** (22.798B tok, each ~766-813M). ETA ~40h. 输出 `/nas_inference/app.e0031982/s3_tokenized/fineweb_edu/`
+> - **IFM Code code-no-thinking** (.12, 4w, nice 19, PID 948297+4w): 309 pq → **8 shards DONE** (11.939B tok, each ~1.492B) + 4 .bin writing (s008-s011). ETA ~60h. 输出 `/nas_inference/app.e0031982/s3_tokenized/ifm_code_no_thinking/`
+> - **IFM Code code-thinking-v0** (.29, 4w, nice 19, **/tmp wrapper** PID 1762295/1762297/1763072-77): 352 pq → **4 shards DONE** (5.951B tok, each ~1.49B). s000/s001/s003 rsync'd to /nas_inference, s002 in /tmp awaiting rsync. s004-s007 .bin writing in /tmp (3.7M-128M, growing). /tmp 27G free ✅. 输出最终 → `/nas_inference/app.e0031982/s3_tokenized/ifm_code_thinking_v0/`
+> - **IFM Math math-dialogue** (.29, 8w, nice 19, PID 1652179+8w): 1184 pq → **11 shards DONE** (16.217B tok, each ~1.466-1.497B). ETA ~120h. 输出 `/nas_inference/app.e0031982/s3_tokenized/ifm_math_dialogue/`
 > - **UFW-L3** (已分词, symlinked): 154 shards × 1.7B tok = 264B tok, symlink → `/nas_env/app.e0031982/baize-data/full_ufw_l3/`
-> - **S3 token 合计**：42.66B (3源 confirmed) + 264B (UFW-L3) = ~306.7B / 1.5T 目标（4:4:2 = web 600B / code 600B / math 300B）
+> - **S3 token 合计**：56.9B (4源 confirmed) + 264B (UFW-L3) = ~320.9B / 1.5T 目标（4:4:2 = web 600B / code 600B / math 300B）
 > - **预估满量**：FineWeb-Edu ~476B + UFW-L3 264B = 740B web ✅; IFM Code no-thinking ~460B + thinking-v0 ~493B = 953B code ✅; IFM Math ~1740B math ✅（远超 300B 目标，足够 blend）
-> - **S2 训练健康**：iter ~429.7k/700k, step 7.79-8.14s (latest 7.90s, avg ~7.9s, < 8.0s ✅), ckpt=428k(Dec9 09:24), next=430k. GPU util ~917 TFLOP/s/GPU, 16 GPU 96-100%.
-> - **磁盘**：/nas_inference 28T free (38% used), s3_tokenized 218G written, /nas_train 24T free(89%), /nas_user 23T free(81%)
-> - **.12 负载**：load 39.7/224核 ✅ | **.29 负载**：load 35.9/224核 ✅ (CPU 充裕)
-> - **下一步**：① 持续监控各源 .json 完成率与 token 数 ② thinking-v0 /tmp wrapper 首批 shard 完成后验证 rsync 正确性 ③ 各源完成后 pre-blend ④ 持续监控 S2 step time <8.0s
+> - **S2 训练健康**：ckpt=428k(Dec9 09:24), next=430k (未保存, 训练中). step ~7.9s (< 8.0s ✅). 16 GPU 96-100%.
+> - **磁盘**：/nas_inference 28T free (39% used), s3_tokenized 243G written, /nas_train 24T free(89%), /nas_user 23T free(81%)
+> - **.12 负载**：load 38.89/224核 ✅ | **.29 负载**：load 44.61/224核 ✅ (CPU 充裕)
+> - **下一步**：① 持续监控各源 .json 完成率与 token 数 ② thinking-v0 /tmp wrapper s002 rsync 完成后验证正确性 ③ 各源完成后 pre-blend ④ 持续监控 S2 step time <8.0s
 
 > 🔴 **用户令 2026-12-08 22:0x（本轮最高优先）**：**S3 调研与准备 —— 1.5T tok，web:code:math = 4:4:2（web 600B / code 600B / math 300B）**。
 > **✅ 调研报告已交付（R2787, Dec8 22:15）**：
