@@ -1,19 +1,19 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-<!-- HEALTH: live gateway = gw_proxy_dual PID 1565519, alive 5100s+. 8 predict processes RUNNING. -->
+<!-- HEALTH: live gateway = gw_proxy_dual PID 1565519, alive 5500s+. 8 predict processes RUNNING. -->
 ```
 PHASE:        9×200 run3 · Phase-0 429-poison rerun 8 arms RUNNING · arm6 DONE · Qiming Phase-1 glue scripts READY · run3 report script READY
 已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS · run3 eval arm0-8 done · user inquiry 4Q answered · is_predicted() patched · Qiming env prep (bun 1.4.5 + clone + install + typecheck + 71 tests pass) · Qiming glue scripts (run_qiming_predict.py + run_qiming_eval.py) · gen_report_9way_200_run3.py written + tested
-当前动作:     wake1110 03:20: 8 arms RUNNING (0,1,2,3,4,5,7,8). arm6 DONE. 606 empty (~590 poison + 16 ability). 1194/1800 has_patch. +10 has_patch in 8min = ~75/h. Gateway dual-key: key2 429 intermittent, key1 conn-reset intermittent, fallback working. ETA ~8h → 09:30 switch extends to ~12-10 19:00~21:00.
+当前动作:     wake1111 03:25: 8 arms RUNNING (0,1,2,3,4,5,7,8). arm6 DONE (1 empty=ability_fail, 2.5M tok/189 calls). 606 empty remaining. 1194/1800 has_patch (unchanged since wake1110). Last 30min: +29 has_patch = ~58/h. Gateway: 172 req/5min, healthy. Token: key2(personal) 102.9M/100M 5h-rolling, key1(project) 60.8M/500M. ETA ~12-10 19:00~21:00.
 下一步:       monitor 8 arms → 全 9 臂 200/200 + 0 poison → 重评 9 臂 → run gen_report_9way_200_run3.py → final 9×200 report → Phase 1 Qiming canary + batch
-阻塞:         无（processes healthy, 75 has_patch/h, gateway fallback working）
+阻塞:         无（processes healthy, 58 has_patch/h, gateway healthy）
 ERROR_COUNT:  0
 ```
 
-## ✅ wake1110 03:20 · 8 arms RUNNING · arm6 DONE · 606 empty (~590 poison + 16 ability) · 1194/1800 has_patch · +75/h · ETA ~8h
+## ✅ wake1111 03:25 · 8 arms RUNNING · arm6 DONE · 606 empty · 1194/1800 has_patch · ~58/h · ETA ~12-10 19:00~21:00
 
-- **429-poison rerun PROGRESS** (Python scan 03:20, individual case files):
+- **429-poison rerun PROGRESS** (Python scan 03:25, individual case files):
   | arm | has_patch | empty | status |
   |:--|:--|:--|:--|
   | 0 | 95 | 105 | active |
@@ -22,18 +22,18 @@ ERROR_COUNT:  0
   | 3 | 94 | 106 | active |
   | 4 | 182 | 18 | active |
   | 5 | 122 | 78 | active |
-  | 6 | 199 | 1 | **DONE ✅** |
+  | 6 | 199 | 1 | **DONE ✅** (1 ability_fail: django-11749, 2.5M tok/189 calls) |
   | 7 | 138 | 62 | active |
   | 8 | 116 | 84 | active |
-  | **TOTAL** | **1194** | **606** | **ETA ~8h** |
-- **Progress since wake1109 (03:12)**: +10 has_patch, -10 empty. ~75 has_patch/h (10/10 files in last 10min have patches).
-- **Gateway**: gw_proxy_dual PID 1565519 alive (5100s+). key2 (personal) 429 intermittent, key1 (project) connection-reset intermittent. Dual-key fallback working — 5 files modified in last 5min, all with patches.
-- **ETA**: ~590 poison / 75 per hour ≈ 7.9h. 09:30 daytime switch (3 arms) will slow to ~19/h; realistic ETA ~12-10 19:00~21:00.
+  | **TOTAL** | **1194** | **606** | **ETA ~12-10 19:00~21:00** |
+- **Progress since wake1110 (03:20)**: no new completions in 5min (arms mid-case). Last 30min: +29 has_patch = ~58/h (100% patch rate on completed cases).
+- **Gateway**: gw_proxy_dual PID 1565519 alive (5500s+). 172 success req/5min, 300/10min. No stalls. key2(personal) 102.9M tok/5h-rolling (slightly over 100M but still working), key1(project) 60.8M/500M.
+- **ETA**: 606 empty / 58 per hour ≈ 10.4h constant rate. 09:30 daytime switch (3 arms ≈ 22/h) extends ETA to ~12-10 19:00~21:00.
 - **Phase-0 workflow**: 全 9 臂 200/200 + 0 poison → 重评 9 臂 → `python3 gen_report_9way_200_run3.py` → commit+push → `git show origin/main:` verify.
 - **Old eval results** (eval_ablate_*_run3*.json from 12-09 11:24–13:50) are INVALID (分母不齐), must re-eval after rerun completes.
 - **Qiming Phase-1** prep done (bun 1.4.5 + clone + glue scripts run_qiming_predict.py + run_qiming_eval.py), blocked on Phase-0 per user令 (「没做完不许起 Qiming」).
 
-> 📦 wake1109~wake1068 (03:12~20:54 12-09) 心跳原文 → daily-memories-harness/2026-12-09-late.md
+> 📦 wake1110~wake1068 (03:20~20:54 12-09) 心跳原文 → daily-memories-harness/2026-12-09-late.md
 
 ### 每轮唤醒必检
 
