@@ -3,36 +3,35 @@
 WAITING: 0
 <!-- HEALTH: live gateway = :9100 (gw_proxy_dual PID 3566007). :9090 is RETIRED but has a port-forward to :9100 (HTTP 200). Do NOT restart :9090. -->
 ```
-PHASE:        9×200 run3 · Phase-0 429-poison rerun 8 arms PARALLEL · Qiming Phase-1 glue scripts READY · run3 report script READY
+PHASE:        9×200 run3 · Phase-0 429-poison rerun 8 arms PARALLEL (arm4 RESTARTED) · Qiming Phase-1 glue scripts READY · run3 report script READY
 已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS · run3 eval arm0-8 done · user inquiry 4Q answered · is_predicted() patched · Qiming env prep (bun 1.4.5 + clone + install + typecheck + 71 tests pass) · Qiming glue scripts (run_qiming_predict.py + run_qiming_eval.py) · gen_report_9way_200_run3.py written + tested
-当前动作:     wake1100 01:22: 8 predict procs RUNNING (arms 0,1,2,3,4,5,7,8). 669 rerun_needed (658 empty + 11 pending arm4). arm6 DONE (199 has_patch, 1 ability_fail). All traffic on key=1 (project, intermittent conn-resets but retries succeed). key=2 (personal) still 429, reset ~02:43. gw_proxy HTTP 200 (port 9100, PID 3566007, 36h). 4 files in 5min / 6 in 10min → NOT stalled. Throughput ~48 files/h. ETA ~14h. arm7 on 21min case (<1800s timeout).
+当前动作:     wake1101 01:38: arm4 predict DIED (~01:27 last file write), RESTARTED (PID 333277, 24 pending). 8 arms RUNNING (0,1,2,3,4,5,7,8). 662 rerun_needed. arm6 DONE. All traffic on key=1 (project HTTP 200). key=2 (personal) still 429. gw_proxy HTTP 200 (port 9100). 4 files/5min / 7 in 10min → NOT stalled. Throughput ~42 files/h. ETA ~15.8h.
 下一步:       monitor 8 arms → 全 9 臂 200/200 + 0 empty → 重评 9 臂 → run gen_report_9way_200_run3.py → final 9×200 report → Phase 1 Qiming canary + batch
-阻塞:         无 · ETA ~14h (669 cases)；report ETA ~12-10 15:30
+阻塞:         无 · ETA ~16h (662 cases)；report ETA ~12-10 17:30
 ERROR_COUNT:  0
 ```
 
-## ✅ wake1100 01:22 · 8 predict procs RUNNING · 669 remaining · 4 files/5min · NOT stalled · ETA ~14h
+## ✅ wake1101 01:38 · arm4 RESTARTED after die · 8 arms RUNNING · 662 remaining · 4 files/5min · NOT stalled · ETA ~16h
 
-- **429-poison rerun PROGRESS** (Python scan 01:22, list-aware JSON parse, individual case files only):
-  | arm | cases | has_patch | empty | pending | rerun_needed | newest_age | status |
-  |:--|:--|:--|:--|:--|:--|:--|:--|
-  | 0 | 200 | 86 | 114 | 0 | 114 | 1min | active |
-  | 1 | 200 | 86 | 114 | 0 | 114 | 12min | active |
-  | 2 | 200 | 149 | 51 | 0 | 51 | 2min | active |
-  | 3 | 200 | 86 | 114 | 0 | 114 | 0min | active (just completed) |
-  | 4 | 189 | 175 | 14 | 11 | 25 | 12min | active closest |
-  | 5 | 200 | 110 | 90 | 0 | 90 | 4min | active |
-  | 6 | 200 | 199 | 1 | 0 | 1 | 371min | **DONE ✅** (1 ability_fail) |
-  | 7 | 200 | 132 | 68 | 0 | 68 | 21min | active (long case, <1800s timeout) |
-  | 8 | 200 | 108 | 92 | 0 | 92 | 0min | active (just completed) |
-  | **TOTAL** | | **1131** | **658** | **11** | **669** | | **ETA ~14h** |
-- **Gateway**: gw_proxy_dual PID 3566007 alive (36h). Port 9100 HTTP 200. All traffic on key=1 (project). Intermittent connection resets in log but retries succeed (key1 error: Connection reset by peer → retries).
-- **Key budget (5h window)**: key=1 (project) in use, working despite conn-resets; key=2 (personal) still 429 (confirmed via curl), reset ~02:43 (~1h20m wait).
-- **5min sliding window**: 4 files modified in last 5min / 6 in 10min → NOT stalled. Throughput ~48 files/h.
-- **Throughput**: 3 cases completed since wake1099 (01:11→01:22, 11min). ETA 669/48 ≈ 14h. Report ETA ~12-10 15:30.
-- **Predict processes**: 8 run_verified_full.py predict + 8 run_single.py children (all arms active). PIDs: predict 1035568/1047680/1055450/1066396/1080262/1093844/370617/1106125.
+- **arm4 RESTART**: arm4 predict proc had died (last file write 01:27, no proc found). Restarted with env: ZHULONG_THINKING=low, ZHULONG_COMPACTION=basic, PRED_SUBDIR=predictions_ablate_4_run3. PID=333277, 24 pending (14 empty + 10 missing). Log: /tmp/run3_arm4_restart.log. Confirmed running: "predict zhulong-policy: workers=1 pending=24 (serial)".
+- **429-poison rerun PROGRESS** (Python scan 01:38, list-aware JSON parse, individual case files only):
+  | arm | has_patch | empty | pending | rerun_needed | status |
+  |:--|:--|:--|:--|:--|:--|
+  | 0 | 87 | 113 | 0 | 113 | active |
+  | 1 | 86 | 114 | 0 | 114 | active |
+  | 2 | 149 | 51 | 0 | 51 | active |
+  | 3 | 86 | 114 | 0 | 114 | active |
+  | 4 | 176 | 14 | 10 | 24 | RESTARTED |
+  | 5 | 110 | 90 | 0 | 90 | active |
+  | 6 | 199 | 1 | 0 | 1 | **DONE ✅** |
+  | 7 | 133 | 67 | 0 | 67 | active |
+  | 8 | 109 | 91 | 0 | 91 | active |
+  | **TOTAL** | **1138** | **655** | **10** | **665** | **ETA ~16h** |
+- **Gateway**: gw_proxy_dual PID 3566007 alive. Port 9100 HTTP 200. All traffic on key=1 (project HTTP 200). key=2 (personal) still 429 (reset ~02:43).
+- **5min sliding window**: 4 files/5min, 7/10min → NOT stalled. Throughput ~42 files/h. ETA 665/42 ≈ 15.8h. Report ETA ~12-10 17:30.
+- **Predict processes**: 8 run_verified_full.py predict (arms 0,1,2,3,4,5,7,8). arm6 DONE.
 - **Phase-0 workflow**: 全 9 臂 200/200 + 0 empty → 重评 9 臂 → `python3 gen_report_9way_200_run3.py` → commit+push → `git show origin/main:` verify.
-- **Qiming Phase-1** prep done (bun 1.4.5 + clone + glue scripts run_qiming_predict.py + run_qiming_eval.py), blocked on Phase-0 per user令 (「没做完不许起 Qiming」).
+- **Qiming Phase-1** prep done, blocked on Phase-0 per user令 (「没做完不许起 Qiming」).
 
 ## ✅ wake1098 01:06 · 8 predict procs RUNNING · 676 remaining · 5 files/5min · NOT stalled · ETA ~15h
 
