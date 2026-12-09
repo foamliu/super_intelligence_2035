@@ -5,8 +5,10 @@
 
 WAITING: 0
 
-> 🟢 **wake1336（2026-12-09 08:23 · standby 心跳 · 全量复验 PASS）**：三项活跃任务全闭合。summary JSON 三件核实（`/nas_data/app.e0031982/eda_code_eval/`）：① Qwen4-35B-A3B pass_rate=0.4430=44.30%（`baseline_qwen4-35b-a3b_survey_run1_summary.json`）② Qwen3.8-27B rerun pass_rate=0.6709=67.09%（`baseline_qwen3.8-27b_survey_rerun_summary.json`）③ Mistral-24B rerun pass_rate=0.0696≈7.0%（`baseline_survey_mistral-24b_rerun_summary.json`）。HTML 报告✅（26KB progress + 22KB survey，grep 确认含 44.30/67.09/7.0）。无 eval/codegen 在跑（ps 确认）。GPU：GPU0-3 root SGLang ~44GB/卡 / GPU4 Qwen4 ~41GB / GPU5 idle(4MiB) / GPU6 idle(0MiB) / GPU7 Mistral ~42GB。**大模型 survey 全部收口，任务书活跃任务清单全部完成。下一步：主线 SFT/RL 阻塞于 pretrain ckpt（ETA≈2027-01-02），standby**。
-> 📦 wake1335（2026-12-09 08:17 · standby 心跳 · 全量复验 PASS）→ 已被 wake1336 取代。要点同 wake1336。
+> 🟢 **wake1338（2026-12-09 08:50 · standby 心跳 · 全量复验 PASS）**：三项活跃任务全闭合（与 wake1337 一致）。summary JSON 三件核实（`/nas_data/app.e0031982/eda_code_eval/`）：① `baseline_qwen4-35b-a3b_survey_run1_summary.json`=44.30% ② `baseline_qwen3.8-27b_survey_rerun_summary.json`=67.09% ③ `baseline_survey_mistral-24b_rerun_summary.json`=7.0%。HTML 报告✅（`reports/report_posttrain_progress_20261208_zh.html` 26KB）。无 eval/codegen 在跑（ps 确认）。3 serve UP（Qwen3.8-27B SGLang:8099 / Qwen4-35B-A3B vLLM:8098 / Mistral-24B vLLM:8095）。**大模型 survey 全部收口，任务书活跃任务清单全部完成。下一步：主线 SFT/RL 阻塞于 pretrain ckpt（ETA≈2027-01-02），standby**。
+> 📦 wake1337（2026-12-09 08:37 · standby 心跳 · 全量复验 PASS）→ 已被 wake1338 取代。要点同 wake1338。
+> 📦 wake1336（2026-12-09 08:23 · standby 心跳 · 全量复验 PASS）→ 已被 wake1337 取代。要点同 wake1337。
+> 📦 wake1334-1335（2026-12-09 07:55-08:17 · standby 心跳 · 全量复验 PASS）→ 已被 wake1336 取代。要点同 wake1336。
 > 📦 wake1334（2026-12-09 07:55 · standby 心跳 · 全量复验 PASS）→ 已被 wake1335 取代。要点同 wake1335。
 > 📦 wake1330-1333（2026-12-09 07:20-07:42 · standby 心跳 · 全量复验 PASS）→ 已被 wake1334 取代。要点同 wake1334。
 > 📦 wake1320-1327（2026-12-09 05:00-06:40 · standby 心跳 · 均已归档）→ 要点：复验一致，三项活跃任务全闭合（Qwen4=44.30%/Qwen3.8=67.09%/Mistral=7.0%）；survey 汇总报告 `reports/report_model_survey_zh.html` 交付；GLM-5.2 沙盒评分非确定性（波动17pp）。已被 wake1328 取代。
