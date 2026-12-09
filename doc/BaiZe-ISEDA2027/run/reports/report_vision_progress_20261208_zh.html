@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vision 线进展报告 · 2026-12-10（v94 · P6 eval run1@90/120 全 pass · 全实验闭合）</title>
+<title>Vision 线进展报告 · 2026-12-10（v96 · P6 eval 完成 76.67% p=0.000621 首个显著正 · 全实验闭合）</title>
 <style>
 :root{
   --bg:#0d1117; --card:#161b22; --border:#30363d; --text:#c9d1d9;
@@ -50,7 +50,7 @@ tr:hover{background:rgba(88,166,255,0.06)}
 
 <h1>Vision 线进展报告</h1>
 <div class="subtitle">
-  生成时间：2026-12-10 03:00（v94 · P6 eval run1@90/120 全 pass · 全实验闭合） ·
+  生成时间：2026-12-10 03:40（v96 · P6 eval 完成 76.67% p=0.000621 首个显著正 · 全实验闭合） ·
   模型：Qwen3.5-2B（多模态 VLM） ·
   GPU：.17 GPU6-7 ·
   评测服务：:30001（基线 VQA）/ :30008（P4-selective eval） ·
@@ -510,6 +510,12 @@ tr:hover{background:rgba(88,166,255,0.06)}
       <td><span class="badge badge-red">显著负 vs P0</span></td>
       <td><span class="cheat-badge">0</span></td>
     </tr>
+    <tr>
+      <td><strong>P6 merged</strong></td><td>aug+sel 合并 3K / r=16 / 继续训练</td>
+      <td class="green"><strong>76.67% ± 0%</strong></td><td class="delta-pos">+68.89pp</td><td>0.000621 vs P0</td>
+      <td><span class="badge badge-green">✅ 显著正 vs P0</span></td>
+      <td><span class="cheat-badge">0</span></td>
+    </tr>
   </table>
 
   <h3>P5 合成题（n=64）三阶段</h3>
@@ -572,31 +578,31 @@ tr:hover{background:rgba(88,166,255,0.06)}
 <!-- 12. 阻塞与下一步 -->
 <h2>12. 阻塞与下一步</h2>
 <div class="card">
-  <div class="card-title">当前状态：P6 eval run1 进行中 61/120 · 全 pass · 全实验闭合 ✅</div>
+  <div class="card-title">当前状态：P6 eval 完成 76.67% ± 0% p=0.000621 显著正 · 全实验闭合 ✅</div>
   <div class="positive" style="margin-bottom:14px">
-    <strong>✅ P6 SFT 训练完成（3000/3000 steps, loss=0.0311, ~7.1h）</strong>——adapter 已保存，eval 正在运行（PID 2351184）。
+    <strong>✅ P6 SFT 训练完成（3000/3000 steps, loss=0.0311, ~7.1h）</strong>——adapter 已保存，eval 已完成。
   </div>
   <div class="positive" style="margin-bottom:14px">
-    <strong>🟢 P6 eval run 1 进展：61/120（50.8%）</strong>，目前<strong>全部 [ok] 通过</strong>（含 L1/L2/L3 各层级），~24s/q，ETA 3-run ≈ 03:30。
+    <strong>🎉 P6 eval 完成（3-run 全部 76.67%，McNemar vs P0 p=0.000621 显著正）</strong>——首个显著超越 P0 的实验臂。距 Oracle 87.50% 仍有 10.83pp gap。
   </div>
   <div class="positive" style="margin-bottom:14px">
     <strong>✅ P4-selective 3-run 完成 + post-analysis 闭合</strong>：69.17% ± 0%（3-run 完全一致），McNemar vs P0 b=22/c=12/p=0.121 <strong>不显著</strong>（§14 修正）。rise_edge_count 77.78%、fall_edge_count 100%——首次突破所有前序实验的 0% 持续弱点。
   </div>
   <div class="positive" style="margin-bottom:14px">
-    <strong>✅ 全部实验臂闭合</strong>：基线 → P0 → P1 → P2 → P3 → P4-aug → P4-selective → P5（含 n=64 三阶段 + 120 题迁移）→ P6（训练完成，eval 进行中）——所有数据已落盘。
+    <strong>✅ 全部实验臂闭合</strong>：基线 → P0 → P1 → P2 → P3 → P4-aug → P4-selective → P5（含 n=64 三阶段 + 120 题迁移）→ P6（训练+eval 完成，76.67% p=0.000621 显著正）——所有数据已落盘。
   </div>
   <table>
     <tr><th>阻塞项</th><th>状态</th><th>影响</th><th>预计解除</th></tr>
-    <tr><td>P6 eval（3-run + McNemar）</td><td><span class="badge badge-yellow">进行中</span></td><td>run 1 @ 61/120 全 pass（PID 2351184），ETA 3-run ≈ 03:30</td><td>~2026-12-10 03:30</td></tr>
+    <tr><td>P6 eval（3-run + McNemar）</td><td><span class="badge badge-green">✅ 完成</span></td><td>76.67% ± 0%，McNemar p=0.000621 显著正</td><td>已完成 2026-12-10 02:48</td></tr>
     <tr><td>BaiZe-MLLM 训完</td><td><span class="badge badge-gray">等待</span></td><td>正式基座未就绪，当前用 Qwen3.5-2B 替身</td><td>未知（不在 vision 线控制内）</td></tr>
   </table>
 
   <div class="card-title" style="margin-top:20px">下一步计划</div>
   <table>
     <tr><th>#</th><th>任务</th><th>触发条件</th><th>预计耗时</th></tr>
-    <tr><td>1</td><td>等待 P6 eval 完成 → 收集 3-run 结果 + McNemar vs P0 → 更新报告 + 论文表</td><td>eval PID 2351184 完成</td><td>~2h（自动）+ ~30min（分析）</td></tr>
-    <tr><td>2</td><td>GRPO 改进：增加 harder prompts / 调整 reward shape（解决奖励稀疏 3.8% 有梯度步数问题）</td><td>P6 eval 完成后</td><td>~2h 训练</td></tr>
-    <tr><td>3</td><td>论文回填 <code>6_domain_rl.tex</code> + <code>tab:waveform-vqa-gpu</code>（补充 P6 行）</td><td>P6 eval 已完成</td><td>~1h</td></tr>
+    <tr><td>1</td><td>论文回填 <code>6_domain_rl.tex</code> + <code>tab:waveform-vqa-gpu</code>（补充 P6 行 + 叙事更新）</td><td>P6 eval 已完成</td><td>~1h</td></tr>
+    <tr><td>2</td><td>GRPO 改进：增加 harder prompts / 调整 reward shape（解决奖励稀疏 3.8% 有梯度步数问题）</td><td>立即可开始</td><td>~2h 训练</td></tr>
+    <tr><td>3</td><td>token 选择器实验（research 日报 12-10: arXiv:2612.13312 AI-Math-AI）</td><td>论文回填后</td><td>~半天</td></tr>
     <tr><td>4</td><td>方案 A/F 升级（HSPICE/FineSim SPICE 仿真 → 真实模拟波形 → PNG）</td><td>需 SSH 隧道 + MCP 配置前置</td><td>~半天</td></tr>
   </table>
 
@@ -609,9 +615,9 @@ tr:hover{background:rgba(88,166,255,0.06)}
     5. P4-aug / P5 / P4-selective 模式完全确定性（std=0），但准确率低于 P0 高方差模式——稳定性↑精度↓。<br>
     6. <strong>P4-aug 最终结论</strong>：70.0% ± 0%，Δ=−1.94pp vs P0，p=0.200 NS——L3 +17.5pp / duty_cycle +37.5pp 局部突破，但 L1 trade-off。<br>
     7. <strong>P4-selective 最终结论</strong>：69.17% ± 0%，Δ=−2.77pp vs P0，p=0.121 NS——但 rise_edge_count 0%→77.78%、fall_edge_count 0%→100%、L1 84.62% 均为重大局部突破。<br>
-    8. <strong>P4-aug 与 P4-selective 互补</strong>：P4-aug 强在 L3（80.0%）/ duty_cycle（62.5%）/ high_time_fraction（37.5%）；P4-selective 强在 L1（84.62%）/ rise_edge（77.78%）/ fall_edge（100%）——<strong>P6 合并训练验证中</strong>。<br>
+    8. <strong>P4-aug 与 P4-selective 互补</strong>：P4-aug 强在 L3（80.0%）/ duty_cycle（62.5%）/ high_time_fraction（37.5%）；P4-selective 强在 L1（84.62%）/ rise_edge（77.78%）/ fall_edge（100%）——<strong>P6 合并训练验证完成</strong>。<br>
     9. 所有主结果 <span class="cheat-badge">cheat_rate = 0</span>，反作弊合规。<br>
-    10. <strong>下阶段方向</strong>：① <strong>P6 合并 SFT 训练完成（3000/3000, loss=0.0311）</strong>，eval 进行中——验证单一模型能否逼近 Oracle 87.50%；② GRPO 改进（harder prompts / reward reshaping）；③ 方案 A/F 升级（HSPICE/FineSim 真实 SPICE 仿真波形）；④ 论文回填（补充 P6 行）。
+    10. <strong>下阶段方向</strong>：① 论文回填（P6 行 + 叙事更新）；② GRPO 改进（harder prompts / reward reshaping）；③ token 选择器实验（arXiv:2612.13312）；④ 方案 A/F 升级（HSPICE/FineSim 真实 SPICE 仿真波形）。
   </div>
 </div>
 
@@ -671,7 +677,7 @@ tr:hover{background:rgba(88,166,255,0.06)}
 </div>
 
 <!-- 13. P6 合并训练（第 6 次启动 · faulthandler 无效 · 本地模型副本） -->
-<h2>13. P6 合并训练：P4-aug + P4-selective 数据融合（✅ 训练完成 · eval 进行中 · 2026-12-10）</h2>
+<h2>13. P6 合并训练：P4-aug + P4-selective 数据融合（✅ 训练+eval 完成 · 76.67% p=0.000621 · 2026-12-10）</h2>
 <div class="card">
   <div class="card-title">P6 Merged SFT — 合并两种策略的训练数据，训练单一模型逼近 Oracle 上界</div>
 
@@ -786,7 +792,7 @@ tr:hover{background:rgba(88,166,255,0.06)}
 </div>
 
 <div class="footer">
-  Vision 线进展报告 · 生成于 2026-12-10 03:30 · v95（P6 eval 完成 76.67% p=0.000621 显著正 · 全实验闭合） ·
+  Vision 线进展报告 · 生成于 2026-12-10 03:40 · v96（P6 eval 完成 76.67% ± 0% p=0.000621 首个显著正 · 全实验闭合） ·
   数据源：vision/waveform_vqa_bench/ + vision/vqa_tool/p5_runs/ + vision/vqa_tool/waveview_selftest/<br>
   遵守：负结果照写 · cheat_rate=0 · 跨口径不混比 · 证据三件套（口径+落盘+复现）
 </div>
@@ -867,12 +873,12 @@ tr:hover{background:rgba(88,166,255,0.06)}
   <div class="card-title">📋 下一步计划</div>
   <table>
     <tr><th>优先级</th><th>任务</th><th>状态</th><th>阻塞</th></tr>
-    <tr><td>P0</td><td>报告已交付（v48）</td><td class="green">✅ 完成</td><td>—</td></tr>
+    <tr><td>P0</td><td>报告已交付（v96）</td><td class="green">✅ 完成</td><td>—</td></tr>
     <tr><td>P1</td><td>论文 6_domain_rl.tex 回填 + clean compile</td><td class="green">✅ 完成</td><td>—</td></tr>
     <tr><td>P2</td><td>P6 eval 3-run + McNemar vs P0 → 更新报告 + 论文表</td><td class="green">✅ 完成（76.67% p=0.000621）</td><td>—</td></tr>
-    <tr><td>P3</td><td>GRPO 改进（reward shaping / curriculum）</td><td class="yellow">⬜ 立即可开始</td><td>—</td></tr>
-    <tr><td>P4</td><td>论文回填 6_domain_rl.tex（P6 行 + 叙事更新）</td><td class="yellow">⬜ 待做</td><td>—</td></tr>
-    <tr><td>P5</td><td>token 选择器实验（research 日报 12-10: arXiv:2612.13312）</td><td class="yellow">⬜ 待 P4</td><td>—</td></tr>
+    <tr><td>P3</td><td>论文回填 6_domain_rl.tex（P6 行 + 叙事更新）</td><td class="yellow">⬜ 当前最高优先</td><td>—</td></tr>
+    <tr><td>P4</td><td>GRPO 改进（reward shaping / curriculum）</td><td class="yellow">⬜ 立即可开始</td><td>—</td></tr>
+    <tr><td>P5</td><td>token 选择器实验（research 日报 12-10: arXiv:2612.13312）</td><td class="yellow">⬜ 待 P3</td><td>—</td></tr>
   </table>
     <div class="note"><strong>总结</strong>：三阶段任务（评测集构建 → 基线评测 → 效果提升）<strong>全部闭合</strong>。核心发现：合成 SFT 主导（+64.2pp），六适配臂无一显著超越 SFT（4 显著负 / 2 NS），<strong>但 P6 合并训练 76.67% ± 0% 首次显著超越 P0（p=0.000621）</strong>——融合 aug+sel 数据训练单一模型突破简单 SFT 瓶颈。距 Oracle 87.50% 仍有 10.83pp gap，集中在 amplitude/duty_cycle/protocol_ack 类技能。</div>
 </div>
