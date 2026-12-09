@@ -70,8 +70,8 @@ WAITING: 1
 ```
 PHASE:        S3 分词已暂停（按用户令，等 S2 训练完成后恢复）
 已完成:       S3 调研报告(HTML+JSON+TSV) · UFW-L3去重验证0.0% · UFW-L3 symlink · D1+D2全部完成 · S3部分分词(FW 93/590=72.89B, Code-nothink 24/309=35.81B, Math 48/1184=70.81B, think-v0 20/352=29.75B) · UFW-L3(264B). 总~473.3B/1.5T(31.5%). 限流两轮后avg10≥8.0→暂停(Dec9 17:55).
-当前动作:     R3680 Dec9 19:10：监控轮。S3分词保持暂停（0 zombie进程, 产物完整: FW 93json/101bin/93idx, code-nothink 24/28/24, think-v0 20/24/20, math 48/56/48; extra .bin=partial writes from kill, resume时重跑). S2训练健康(iter≈432422/700k@19:10, step~7.7-8.5s(L2 eval运行中), loss=1.5645, 0NaN, ckpt=432000). 磁盘: /nas_inference 18T/28T(40%), /nas_train 184T/24T(89%), /nas_user 91T/23T(81%). 无异常.
-下一步:       等S2训练完成(~2027-01-03)后恢复S3分词，从低并发(2w total)开始逐步加并发并监控step time. 恢复后继续分词剩余shard(FW 497/590, Code 285/309, Math 1136/1184, think-v0 332/352).
+当前动作:     R3700 Dec9 19:19：监控轮。S3分词保持暂停（0 tokeniz进程, 产物完整: FW 93json/101bin/93idx, code-nothink 24/28/24, think-v0 20/24/20, math 48/56/48; 20个partial .bin无.json/.idx=kill残留,resume时重跑). UFW-L3 symlink intact(154 idx). S2训练健康(ckpt=432000@~18:13, step~7.9-8.0s含L2 eval 430k运行中, loss=1.5645, 8GPU 100%/75GB, ETA~2027-01-03). 磁盘: /nas_inference 18T/28T(40%), /nas_train 184T/24T(89%), /nas_user 91T/23T(81%). 无异常.
+下一步:       等S2训练完成(~2027-01-03)后恢复S3分词，从低并发(2w total)开始逐步加并发并监控step time. 恢复后继续分词剩余shard(FW 497/590, Code 285/309, Math 1136/1184, think-v0 332/352). resume前先清理20个partial .bin(无idx/json).
 阻塞:         S3分词被用户令暂停（等S2训练完成~2027-01-03后恢复）
 ERROR_COUNT:  0
 ```
