@@ -14,11 +14,9 @@ WAITING: 1
 > - **S3 token 合计**：209.27B (4源: 72.89+35.81+29.75+70.81) + 264B (UFW-L3) = ~473.3B / 1.5T 目标 (31.5%)（4:4:2 = web 600B / code 600B / math 300B）
 > - **✅ resume 前清理已完成（R3756, Dec9 20:05）**：24 个 partial .bin（无 idx/json）已全部删除（48.5GB freed）。4 源目录现 bin==idx==json 全 CLEAN：fineweb 93/93/93、ifm_code_no_thinking 24/24/24、ifm_code_thinking_v0 20/20/20、ifm_math_dialogue 48/48/48。S2 完成后可直接从对应 shard 续跑，无需额外清理。
 > - **限流令执行记录**：① R3320 Dec9 17:30: 第一轮(8w→4w, 4w→2w) ② R3340 Dec9 17:42: avg10=7.96s → 第二轮(4w→2w, 2w→1w) ③ R3340 Dec9 17:50: avg10=8.001s ≥8.0 → **暂停全部**.
-> - **S2 训练健康**（实测 Dec10 02:48 via pretrain loop log）：latest ckpt=iter_0434000(Dec9 22:39), iter≈435868/700k, step≈7.95s（loss=1.519, grad_norm=0.082), 4×pretrain_launcher PID 2011681-684 + torchrun PID 2003902 Dec07启动全活. 剩余~264k step × 7.95s ≈ 24.3 天, ETA~2027-01-03. step time ~7.95s（仍在阈值附近，S3 正确暂停）.
-> - **磁盘**：/nas_inference 18T/45T(40%), /nas_train 184T/207T(89%), /nas_user 91T/113T(81%).
-> - **S3 产物复验（R7360, Dec10 02:50）**：4 源 bin==idx==json 全 CLEAN（fineweb 93/93/93、ifm_code_no_thinking 24/24/24、ifm_code_thinking_v0 20/20/20、ifm_math_dialogue 48/48/48）。UFW-L3 symlink intact (154 idx)。0 实际分词进程。S3_RESUME_PLAN.md 完整就绪。D1(68行)/D2(44行)/Decay(12行) blend TSV 实测在盘(`/nas_train/app.e0031982/code/baize-llm/configs/`)。S3 parquet 源实测可访问(FW 590/Code-nothink 309/Code-think 352/Math 1184)。状态无变化。
-> - **S2 训练健康**（pretrain loop log Dec10 02:48）：iter≈435868/700k, step~7.95s, loss=1.519, ckpt=iter_0434000(Dec9 22:39), next10k=440k(~Dec10 12:00), ETA~2027-01-03. step ~7.95s 仍在阈值附近，S3 正确暂停。
-> - **磁盘**：/nas_inference 18T/45T(40%, 28T free), /nas_train 184T/207T(89%, 24T free), /nas_user 91T/113T(81%, 23T free)。
+> - **S2 训练健康**（实测 Dec10 03:00 via pretrain loop log）：latest ckpt=iter_0434000(Dec9 22:39), iter≈435901/700k, step≈7.83s（loss=1.480), 4×pretrain_launcher PID 2011681-684 + torchrun PID 2003902 Dec07启动全活. 剩余~264k step × 7.83s ≈ 24.0 天, ETA~2027-01-03. step time ~7.83s（低于 8.0 阈值，S3 正确暂停中）.
+> - **磁盘**：/nas_inference 18T/45T(40%, 28T free), /nas_train 184T/207T(89%, 24T free), /nas_user 91T/113T(81%, 23T free).
+> - **S3 产物复验（R7400, Dec10 03:00）**：4 源 bin==idx==json 全 CLEAN（fineweb 93/93/93、ifm_code_no_thinking 24/24/24、ifm_code_thinking_v0 20/20/20、ifm_math_dialogue 48/48/48）。UFW-L3 symlink intact (154 idx)。0 实际分词进程。S3_RESUME_PLAN.md 完整就绪。D1(68行)/D2(44行)/Decay(12行) blend TSV 实测在盘(`/nas_train/app.e0031982/code/baize-llm/configs/`)。S3 parquet 源实测可访问(FW 590/Code-nothink 309/Code-think 352/Math 1184)。状态无变化。
 > - **下一步**：等 S2 训练完成(~2027-01-03)后恢复 S3 分词，从低并发(2w total)开始，逐步加并发并监控 step time.
 
 > 🔴 **用户令 2026-12-08 22:0x（本轮最高优先）**：**S3 调研与准备 —— 1.5T tok，web:code:math = 4:4:2（web 600B / code 600B / math 300B）**。
@@ -74,7 +72,7 @@ WAITING: 1
 ```
 PHASE:        S3 分词已暂停（按用户令，等 S2 训练完成后恢复）
 已完成:       S3 调研报告(HTML+JSON+TSV) · UFW-L3去重验证0.0% · UFW-L3 symlink · D1+D2全部完成 · S3部分分词(FW 93/590=72.89B, Code-nothink 24/309=35.81B, Math 48/1184=70.81B, think-v0 20/352=29.75B) · UFW-L3(264B). 总~473.3B/1.5T(31.5%). 限流两轮后avg10≥8.0→暂停(Dec9 17:55). ✅partial .bin清理完成(24文件/48.5GB, 4源dir全CLEAN). ✅S3_RESUME_PLAN.md created(含恢复命令+并发ramp-up+分布方案). ✅原始parquet全部验证在盘(590+309+352+1184).
-当前动作:     R7360 唤醒复验(Dec10 02:50)：S2训练健康(iter≈435868/700k, step~7.95s, loss=1.519, ckpt=434000 Dec9 22:39, next10k=440k~Dec10 12:00, ETA~2027-01-03). S3产物完整(4源bin==idx==json全CLEAN). UFW-L3 symlink intact(154 idx). 0分词进程. D1(68行)/D2(44行)/Decay(12行) blend TSV实测在盘. S3 parquet源可访问(FW 590/Code 309+352/Math 1184). 磁盘: /nas_inference 40%(28T free), /nas_train 89%(24T free), /nas_user 81%(23T free). 状态无变化.
+当前动作:     R7400 唤醒复验(Dec10 03:00)：S2训练健康(iter≈435901/700k, step~7.83s, loss=1.480, ckpt=434000 Dec9 22:39, next10k=440k~Dec10 12:00, ETA~2027-01-03). S3产物完整(4源bin==idx==json全CLEAN). UFW-L3 symlink intact(154 idx). 0分词进程. D1(68行)/D2(44行)/Decay(12行) blend TSV实测在盘. S3 parquet源可访问(FW 590/Code 309+352/Math 1184). 磁盘: /nas_inference 40%(28T free), /nas_train 89%(24T free), /nas_user 81%(23T free). 状态无变化.
 下一步:       等S2训练完成(~2027-01-03)后恢复S3分词，从低并发(2w total)开始，逐步加并发并监控step time.
 阻塞:         S3分词被用户令暂停（等S2训练完成~2027-01-03后恢复）
 ERROR_COUNT:  0
