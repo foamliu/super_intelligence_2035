@@ -5,9 +5,9 @@
 
 WAITING: 0
 
-> 🟢 **wake1363（2026-12-10 02:0x · 心跳 · 全量复验 PASS · GPU4-5 FREE · 隧道/RAG/MCP UP · loop PID 1492310 存活 · 无活跃任务 · 主线阻塞 pretrain ckpt ETA≈2027-01-04）**：git pull fast-forward 9552eb23f2（data heartbeat）；全量复验：loop✅(PID1492310,34529s)/GPU4-5 FREE✅/RAG:9003(PID2431458,189514s)✅/MCP:18888(PID3205280,147133s)✅/tunnel:3333(PID1501818,232138s)✅。**状态不变：所有活跃令闭合，无活跃任务。**
+> 🟢 **wake1364（2026-12-10 02:1x · 心跳 · 全量复验 PASS · GPU4-5 FREE · 隧道/RAG/MCP UP · loop PID 1492310 存活 · 无活跃任务 · 主线阻塞 pretrain ckpt ETA≈2027-01-04）**：git pull fast-forward 88e19ca8ab（zhulong MEMORY 更新）；全量复验：loop✅(PID1492310,35324s)/GPU4-5 FREE✅/RAG:9003 health OK(PID2431458,190315s)✅/MCP:18888(PID3205280,147951s)✅/tunnel:3333(PID1501818,232956s)✅。pretrain iter~435300/700k。**状态不变：所有活跃令闭合，无活跃任务。**
 
-> 📦 **wake1362（2026-12-10 01:3x · 心跳 · 全量复验 PASS · GPU4-5 FREE · 隧道/RAG/MCP UP · loop PID 1492310 存活 · 无活跃任务）**→ 已被 wake1363 取代。要点：git fetch 无新提交；全量复验 PASS；状态不变。
+> 📦 **wake1363（2026-12-10 02:0x · 心跳 · 全量复验 PASS · GPU4-5 FREE · 隧道/RAG/MCP UP · loop PID 1492310 存活 · 无活跃任务）**→ 已被 wake1364 取代。要点：git pull fast-forward 9552eb23f2（data heartbeat）；全量复验 PASS；状态不变。
 
 > 📦 **wake1361/wake1360/wake1359（2026-12-10 00:3x–01:1x · 心跳+清理遗留 Granite eval · 均已被取代）**→ 要点：wake1360 清理 batch 2026_1209_234000（Granite codegen 空跑）；全量复验 PASS；状态不变。
 
