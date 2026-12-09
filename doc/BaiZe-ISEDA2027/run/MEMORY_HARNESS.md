@@ -1,39 +1,40 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-<!-- HEALTH: live gateway = :9100 (gw_proxy_dual PID 1565519, RESTARTED 02:00 after 36h stale conns). Old PID 3566007 KILLED. -->
+<!-- HEALTH: live gateway = :9100 (gw_proxy_dual PID 1565519, alive 3685s). 8 predict processes RUNNING. -->
 ```
 PHASE:        9×200 run3 · Phase-0 429-poison rerun 8 arms RUNNING · arm6 DONE · Qiming Phase-1 glue scripts READY · run3 report script READY
 已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS · run3 eval arm0-8 done · user inquiry 4Q answered · is_predicted() patched · Qiming env prep (bun 1.4.5 + clone + install + typecheck + 71 tests pass) · Qiming glue scripts (run_qiming_predict.py + run_qiming_eval.py) · gen_report_9way_200_run3.py written + tested
-当前动作:     wake1106 02:50: 8 arms RUNNING (0,1,2,3,4,5,7,8). arm6 DONE. 638 empty, 0 pending. 1162/1800 has_patch. Token 5h: 177.9M/600M=29.6%. key2(personal) 429 fallback to key1(project). ETA ~17h → ~19:30 12-10.
+当前动作:     wake1107 02:58: 8 arms RUNNING (0,1,2,3,4,5,7,8). arm6 DONE. 631 empty, 0 pending. 1169/1800 has_patch. Gateway 130 reqs/5min. Token 5h: key1=63.4M/500M=12.7%, key2=102.3M/100M=102.3%(OVER, 429 fallback to key1 works). ETA ~11.7h → ~14:30 12-10 (09:30 switch will extend).
 下一步:       monitor 8 arms → 全 9 臂 200/200 + 0 empty → 重评 9 臂 → run gen_report_9way_200_run3.py → final 9×200 report → Phase 1 Qiming canary + batch
-阻塞:         无（processes healthy, throughput steady ~38 files/h, token budget 29.6%）
+阻塞:         无（processes healthy, 130 reqs/5min, key1 budget 12.7%）
 ERROR_COUNT:  0
 ```
 
-## ✅ wake1106 02:50 · 8 arms RUNNING · arm6 DONE · 638 empty · 1162/1800 has_patch · token 29.6% · ETA ~17h
+## ✅ wake1107 02:58 · 8 arms RUNNING · arm6 DONE · 631 empty · 1169/1800 has_patch · ETA ~11.7h
 
-- **429-poison rerun PROGRESS** (Python scan 02:50, list-aware JSON parse, individual case files):
-  | arm | has_patch | empty | pending | child_elapsed | status |
-  |:--|:--|:--|:--|:--|:--|
-  | 0 | 90 | 110 | 0 | 787s | active (django-11964) |
-  | 1 | 90 | 110 | 0 | 340s | active (django-11999) |
-  | 2 | 151 | 49 | 0 | 451s | active (django-14053) |
-  | 3 | 91 | 109 | 0 | 198s | active (django-12143) |
-  | 4 | 178 | 22 | 0 | 722s | active (astropy-8872) |
-  | 5 | 114 | 86 | 0 | 319s | active (django-12143) |
-  | 6 | 199 | 1 | 0 | — | **DONE ✅** (1 ability_fail) |
-  | 7 | 137 | 63 | 0 | 34s | active (django-12193) |
-  | 8 | 112 | 88 | 0 | 469s | active (django-13028, last was quota-blocked) |
-  | **TOTAL** | **1162** | **638** | **0** | | **ETA ~17h** |
-- **Progress since wake1105 (02:42)**: +5 has_patch (arm1 89→90, arm4 177→178, arm7 136→137), -4 empty (642→638), -1 pending (arm4 astropy-8872 picked up). ~38 files/h maintained.
-- **Gateway**: gw_proxy_dual PID 1565519 alive (3130s). Port 9100 responding. key2 (personal) getting 429s → fallback to key1 (project) working. ConnectionResetError on some requests but functional.
-- **Token budget 5h**: 177.9M / 600M = 29.6% (well under 80% threshold).
-- **ETA**: 638 empty / 38 files/h ≈ 16.8h → ~19:30 12-10. ⚠️ 09:30 daytime switch (3 arms) will slow throughput; realistic ETA may extend to ~12-11 06:00.
+- **429-poison rerun PROGRESS** (Python scan 02:58, merged batch+individual case files):
+  | arm | has_patch | empty | status |
+  |:--|:--|:--|:--|
+  | 0 | 92 | 108 | active (django-11999, 40s ago) |
+  | 1 | 91 | 109 | active (django-12039, 43s ago) |
+  | 2 | 152 | 48 | active (django-14089, 241s ago) |
+  | 3 | 91 | 109 | active (django-12143, 753s ago) |
+  | 4 | 179 | 21 | active (django-11299, 254s ago) |
+  | 5 | 114 | 86 | active (django-12143, 874s ago) |
+  | 6 | 199 | 1 | **DONE ✅** (1 ability_fail) |
+  | 7 | 138 | 62 | active (django-12209, 31s ago) |
+  | 8 | 113 | 87 | active (django-13033, 302s ago) |
+  | **TOTAL** | **1169** | **631** | **ETA ~11.7h** |
+- **Progress since wake1106 (02:50)**: +7 has_patch, -7 empty. ~54 files/h throughput (9 files in 10min).
+- **Gateway**: gw_proxy_dual PID 1565519 alive (3685s). 130 reqs/5min, 298 reqs/10min. key2 (personal) 429 fallback to key1 (project) working.
+- **Token budget 5h**: key1=63.4M/500M=12.7%, key2=102.3M/100M=102.3% (OVER budget, 429s expected, fallback works). Combined=165.7M/600M=27.6%.
+- **ETA**: 631 empty / 54 files/h ≈ 11.7h → ~14:30 12-10. ⚠️ 09:30 daytime switch (3 arms) will slow throughput; realistic ETA ~12-11 06:00.
 - **Phase-0 workflow**: 全 9 臂 200/200 + 0 empty → 重评 9 臂 → `python3 gen_report_9way_200_run3.py` → commit+push → `git show origin/main:` verify.
+- **Old eval results** (eval_ablate_*_run3*.json from 12-09 11:24–13:50) are INVALID (分母不齐), must re-eval after rerun completes.
 - **Qiming Phase-1** prep done (bun 1.4.5 + clone + glue scripts run_qiming_predict.py + run_qiming_eval.py), blocked on Phase-0 per user令 (「没做完不许起 Qiming」).
 
-> 📦 wake1105~wake1068 (02:29~20:54 12-09) 心跳原文 → daily-memories-harness/2026-12-09-late.md
+> 📦 wake1106~wake1068 (02:50~20:54 12-09) 心跳原文 → daily-memories-harness/2026-12-09-late.md
 
 ### 每轮唤醒必检
 
