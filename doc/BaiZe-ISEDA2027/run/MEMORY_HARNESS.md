@@ -35,6 +35,7 @@ ERROR_COUNT:  0
 - **ETA calc**: night 06:30-09:30 (3h × 90/h = 270) → remaining 131; day 09:30+ (3 arms × ~34/h = ~4h) → ETA ~13:00-13:30.
 - **Phase-0 workflow**: pending→0 → classify (done vs ability_fail) → 重评 9 臂 → `python3 gen_report_9way_200_run3.py` → commit+push → `git show origin/main:` verify.
 - **Qiming Phase-1** prep done, blocked on Phase-0 per user令.
+- **⚠️ 09:30 day-mode switch**: `night_mode_switch.sh stop` is NOT automated (not in sentinel/loop/cron). Agent must manually run `bash night_mode_switch.sh stop` at ~09:30. Script updated (commit 6c3a69cc) to keep 3 arms (2 project 9100-9101 + 1 personal 9106) per 12-09 user令.
 
 > 📦 wake1130~wake1068 (06:11~20:54 12-09) 心跳原文 → daily-memories-harness/2026-12-09-late.md
 
