@@ -1,15 +1,25 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-09 14:33:09)
+> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-09 14:57:24)
 ```
-PHASE:        9×200 run3 · predict RUNNING (arm4 120/200 + arm6 162/200, dual-key :9100 HTTP 200) · eval ALL 9 arms DONE (45/43/88/42/68/56/89/70/59) · 1689/1800 predict (93.8%)
+PHASE:        9×200 run3 · predict RUNNING (arm4 121/200 + arm6 163/200, dual-key :9100 HTTP 200) · eval ALL 9 arms DONE (45/43/88/42/68/56/89/70/59) · 1691/1800 predict (94.0%)
 已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS · run3 eval arm0-8 done · run3 predict 7 arms DONE (arm0-3,5,7,8=201/200)
-当前动作:     wake1042: arm4 RUNNING (PID 370617, run_single PID 2628260 on django-10554 407s, bun 4.4% CPU ACTIVE) · arm6 RUNNING (PID 2925077, git fetch for next case 86s, ACTIVE) · 118 pending total (80+38)
+当前动作:     wake1043: arm4 RUNNING (PID 370617, run_single PID 633420 on django-11490 just started, bun 54% CPU startup) · arm6 RUNNING (PID 2925077, run_single PID 4117602 on pylint-4551 607s, bun 2.3% CPU ACTIVE) · 116 pending total (79+37)
 下一步:       arm4+arm6 predict 续跑 → 完成后 re-eval arm4+arm6 → final 9×200 report
-阻塞:         无 · :9100 gw_proxy_dual HTTP 200 healthy (verified 14:32) · :9090 已退役勿测
+阻塞:         无 · :9100 gw_proxy_dual HTTP 200 healthy (verified 14:52) · :9090 已退役勿测
 ERROR_COUNT:  0
 ```
+
+## ✅ wake1043 14:53 · arm4 completed django-10554 (13MB patch!) now on django-11490 · arm6 on pylint-4551 · 1691/1800 · :9100 HTTP 200
+
+- **arm4**: PID 370617 (~59min). django-10554 COMPLETED at 14:55 (patch=13471805B, wall=1802s). Now run_single PID 633420 on django-11490 (just started). bun PID 633424 (6s, 54% CPU startup — normal). 121/200, 79 pending.
+- **arm6**: PID 2925077 (~3.2h). run_single PID 4117602 on pylint-4551 (607s). bun PID 4117605 (2.3% CPU, 211MB — ACTIVE ✅). 163/200, 37 pending.
+- **Key**: :9100 gw_proxy_dual PID 3566007 HTTP 200 healthy (verified 14:52).
+- **Day shift**: 3 arms max (personal 1 + project 2). Only arm4+arm6 have pending → 2 arms parallel (7 other arms 201/200 DONE).
+- **ETA**: 116 pending ÷ ~2 cases/10min/arm × 2 arms ≈ ~9.7h (night shift 18:30 adds more concurrency).
+- **Restart log highlights**: arm4 produced patches at 14:13 (django-10097, 1424B) and 14:55 (django-10554, 13.5MB). arm6 produced at 14:46 (xarray-3677, 987B). Some "blocked (patch=0B)" entries = ability fails (empty patch, correctly classified, not retried per retry rules).
+- **CPU/MEM**: arm4 bun 54% (startup) / 212MB. arm6 bun 2.3% / 211MB. All within limits.
 
 ## ✅ wake1042 14:32 · arm4+arm6 both ACTIVE · :9100 HTTP 200 · stale BLOCKED cleared · 118 pending
 
