@@ -1,4 +1,6 @@
-WAITING: 0 — **🟢 训练长跑健康(iter≈432900+/700k·step~7.9s·0NaN·16GPU全活(.12 8×86-100%+.29 8×94-100%)·ckpt=432000(18:13落盘)·next=434000(~22:45)·L1 430k ✅Avg=56.38%·L2 430k ✅COMPLETE Avg=18.17%·两autoqueue存活等440k·ETA~2027-01-03·下轮:等440k ckpt(~明日11:45)→L1+L2 eval**
+WAITING: 0 — **🟢 训练长跑健康(iter≈432870/700k·step~7.8s·loss1.491·0NaN·16GPU全活(.12 8×95-100%+.29 8×94-100%)·ckpt=432000(18:13落盘)·next=434000(~22:45)·L1 430k ✅Avg=56.38%·L2 430k ✅COMPLETE Avg=18.17%·两autoqueue存活等440k·ETA~2027-01-03·下轮:等440k ckpt(~明日11:45)→L1+L2 eval**
+
+> 📋 **#89400 心跳（20:21）· ✅ 训练健康·等440k ckpt** · iter≈432870/700k(step~7.8s·loss1.491·grad-norm0.096·lr1e-3·0NaN) · .12 8×95-100%/75GB + .29 8×94-100%/75GB · ckpt=432000(18:13落盘)·next=434000(~22:45)·next10k=440k(~明日11:45) · L1 autoqueue(PID3110126 alive·等440k) · L2 autoqueue(PID2611414 alive·等440k) · L1 430k=56.38%·L2 430k=18.17%(全完成) · S1S2 overlap=4.1850%(#5300闭合) · **下轮**:等440k ckpt(~明日11:45)→L1+L2 eval自动启动
 
 > 📋 **#88800 心跳（20:20）· ✅ 训练健康·等440k ckpt** · iter≈432900+/700k(step~7.8-8.0s·0NaN·GPU util ~910-940 TFLOP/s/GPU) · .12 8×86-100%/75GB + .29 8×94-100%/75GB · ckpt=432000(18:13落盘)·next=434000(~22:45)·next10k=440k(~明日11:45) · L1 autoqueue(PID3110126 alive·等440k) · L2 autoqueue(PID2611414 alive·等440k) · L1 430k=56.38%·L2 430k=18.17%(全完成) · S1S2 overlap=4.1850%(#5300闭合) · **下轮**:等440k ckpt(~明日11:45)→L1+L2 eval自动启动
 
