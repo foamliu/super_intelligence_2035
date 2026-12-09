@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vision 线进展报告 · 2026-12-10（v93 · P6 eval run1@61/120 全 pass · 全实验闭合）</title>
+<title>Vision 线进展报告 · 2026-12-10（v94 · P6 eval run1@90/120 全 pass · 全实验闭合）</title>
 <style>
 :root{
   --bg:#0d1117; --card:#161b22; --border:#30363d; --text:#c9d1d9;
@@ -50,7 +50,7 @@ tr:hover{background:rgba(88,166,255,0.06)}
 
 <h1>Vision 线进展报告</h1>
 <div class="subtitle">
-  生成时间：2026-12-10 02:30（v93 · P6 eval run1@61/120 全 pass · 全实验闭合） ·
+  生成时间：2026-12-10 03:00（v94 · P6 eval run1@90/120 全 pass · 全实验闭合） ·
   模型：Qwen3.5-2B（多模态 VLM） ·
   GPU：.17 GPU6-7 ·
   评测服务：:30001（基线 VQA）/ :30008（P4-selective eval） ·
@@ -723,7 +723,7 @@ tr:hover{background:rgba(88,166,255,0.06)}
     <strong>训练参数</strong>：基座=P4-aug adapter 继续训练 · rank=16 / alpha=32 · lr=5e-5 · epochs=1 · 3000 条（1500 tool + 1500 VQA）<br>
     <strong>泄漏检查</strong>：train seeds = 2000-2004，eval seed = 42 → <span class="cheat-badge">cheat_rate = 0 by construction</span><br>
     <strong>P6 Eval 进行中</strong>（PID 2351184，2026-12-10 01:34 启动）<br>
-    &nbsp;&nbsp;• <strong>run 1 进度：61/120（50.8%），目前全部 [ok] 通过</strong>，~24s/q<br>
+    &nbsp;&nbsp;• <strong>run 1 进度：90/120（75.0%），目前全部 [ok] 通过</strong>，~24s/q<br>
     &nbsp;&nbsp;• 命令：<code>CUDA_VISIBLE_DEVICES=6 python stage3_p6_merged.py --stage eval --port 30009 --n-runs 3 --gpu 6</code><br>
     &nbsp;&nbsp;• 评测方式：P4-selective 路由（9 技能 tool-ON / 9 技能 tool-OFF）<br>
     &nbsp;&nbsp;• 预期产出：<code>p6_merged_3run_summary.json</code> + <code>p6_vs_p0_comparison.json</code>（McNemar vs P0）<br>
@@ -750,7 +750,7 @@ tr:hover{background:rgba(88,166,255,0.06)}
 </div>
 
 <div class="footer">
-  Vision 线进展报告 · 生成于 2026-12-10 02:30 · v93（P6 eval run1@61/120 全 pass · 论文 clean compile） ·
+  Vision 线进展报告 · 生成于 2026-12-10 03:00 · v94（P6 eval run1@90/120 全 pass · 论文 clean compile） ·
   数据源：vision/waveform_vqa_bench/ + vision/vqa_tool/p5_runs/ + vision/vqa_tool/waveview_selftest/<br>
   遵守：负结果照写 · cheat_rate=0 · 跨口径不混比 · 证据三件套（口径+落盘+复现）
 </div>

@@ -5,11 +5,9 @@
 
 WAITING: 0
 
-> 🟢 **wake1369（2026-12-10 02:2x · 心跳 · 全量复验 PASS · GPU4-5 FREE · 隧道/RAG/MCP UP · loop PID 1492310 存活 · 无活跃任务 · 主线阻塞 pretrain ckpt ETA≈2027-01-03）**：git HEAD==FETCH_HEAD(1092b81, 无新提交)；全量复验：loop✅(PID1492310 etime10:30)/GPU4=0MiB FREE✅/GPU5=4MiB FREE✅/RAG:9003 health OK✅(executor_ready,11744 docs)/MCP:18888 sse OK✅/tunnel:3333 SSH UP✅。pretrain iter~435620/700k step~7.86s loss=1.4742 ETA≈2027-01-03。**状态不变：所有活跃令闭合，无活跃任务。**
+> 🟢 **wake1370（2026-12-10 03:0x · 心跳 · 全量复验 PASS · GPU4-5 FREE · 隧道/RAG/MCP UP · loop PID 1492310 存活 · 无活跃任务 · 主线阻塞 pretrain ckpt ETA≈2027-01-03）**：git fetch→merge 618a2f9e65(harness wake1103+data R6820)；stash pop 冲突3 MEMORY 文件已解(取 ours)；全量复验：loop✅(PID1492310 etime~38128s)/GPU4=0MiB FREE✅/GPU5=4MiB FREE✅/RAG:9003 health OK✅(executor_ready,11744 docs)/MCP:18888 sse OK✅/tunnel:3333 SSH UP✅。pretrain iter~435680/700k step~7.9s ETA≈2027-01-03。**状态不变：所有活跃令闭合，无活跃任务。**
 
-> 📦 **wake1367-1368（2026-12-10 02:0x-02:15 · 心跳 · 全量复验 PASS · 均已被取代）**→ 要点：git fast-forward merges（data heartbeat + zhulong thermo + harness gw_proxy）；全量复验 PASS；pretrain iter~435582/700k。状态不变。
-
-> 📦 **wake1363-1366（2026-12-10 01:59-02:1x · 心跳 · 全量复验 PASS · 均已归档合并）**→ 要点：git fast-forward pulls（zhulong/designflow/data heartbeats）；全量复验一致 PASS；pretrain iter~435300-435443/700k。状态不变。
+> 📦 **wake1363-1369（2026-12-10 01:59-02:2x · 心跳 · 全量复验 PASS · 均已被取代）**→ 要点：多轮 git fast-forward merges（zhulong/designflow/data/harness/pretrain heartbeats）；全量复验一致 PASS；pretrain iter~435300-435680/700k。状态不变。
 
 > 📦 **wake1361/wake1360/wake1359（2026-12-10 00:3x–01:1x · 心跳+清理遗留 Granite eval · 均已被取代）**→ 要点：wake1360 清理 batch 2026_1209_234000（Granite codegen 空跑）；全量复验 PASS；状态不变。
 
