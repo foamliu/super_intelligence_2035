@@ -5,7 +5,9 @@
 
 WAITING: 0
 
-> 🟢 **wake1372（2026-12-10 03:0x · 心跳 · 全量复验 PASS · GPU4-5 FREE · 隧道/RAG/MCP UP · loop PID 1492310 存活 · 无活跃任务 · 主线阻塞 pretrain ckpt ETA≈2027-01-03）**：git fast-forward（designflow shard A #r2200）；全量复验：loop✅(PID1492310)/GPU4=0MiB FREE✅/GPU5=4MiB FREE✅/RAG:9003 health OK✅(11744 docs)/MCP:18888 sse OK✅/tunnel:3333 SSH UP✅。ops inbox RUN_ID 357=ssh probe from .12（relay 任务非本线）。pretrain iter~435.7k/700k ETA≈2027-01-03。**状态不变：所有活跃令闭合，无活跃任务。**
+> 🟢 **wake1373（2026-12-10 03:2x · 心跳 · 全量复验 PASS · GPU4-5 FREE · 隧道/RAG/MCP UP · loop PID 1492310 存活 · 无活跃任务 · 主线阻塞 pretrain ckpt ETA≈2027-01-03）**：git fetch→origin/main c26cbd2d82（designflow shard C）；本地 merge blocked by designflow D 在途文件（不动）；posttrain 文件已是 latest（wake1372）。全量复验：loop✅(PID1492310)/GPU4=0MiB FREE✅/GPU5=4MiB FREE✅/RAG:9003 health OK✅(4049 api+5035 skill docs)/MCP:18888 sse OK✅/tunnel:3333 SSH UP✅。ops inbox RUN_ID 357=ssh probe from .12（relay 任务非本线）。pretrain iter~435.7k/700k ETA≈2027-01-03。**状态不变：所有活跃令闭合，无活跃任务。**
+
+> 📦 **wake1372（2026-12-10 03:0x · 心跳 · 全量复验 PASS · GPU4-5 FREE · 隧道/RAG/MCP UP · loop PID 1492310 存活 · 无活跃任务）**→ 已被 wake1373 取代。要点：git fast-forward（designflow shard A #r2200）；全量复验 PASS；pretrain iter~435.7k/700k ETA≈2027-01-03。状态不变。
 
 > 📦 **wake1363-1371（2026-12-10 01:59-02:30 · 心跳 · 全量复验 PASS · 均已被取代）**→ 要点：多轮 git fast-forward merges（zhulong/designflow/data/harness/pretrain heartbeats）；全量复验一致 PASS；pretrain iter~435300-435.7k/700k。状态不变。
 
