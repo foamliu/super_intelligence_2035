@@ -1,15 +1,28 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-09 14:57:24)
+> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-09 15:07:29)
 ```
 PHASE:        9×200 run3 · predict RUNNING (arm4 121/200 + arm6 163/200, dual-key :9100 HTTP 200) · eval ALL 9 arms DONE (45/43/88/42/68/56/89/70/59) · 1691/1800 predict (94.0%)
 已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS · run3 eval arm0-8 done · run3 predict 7 arms DONE (arm0-3,5,7,8=201/200)
-当前动作:     wake1043: arm4 RUNNING (PID 370617, run_single PID 633420 on django-11490 just started, bun 54% CPU startup) · arm6 RUNNING (PID 2925077, run_single PID 4117602 on pylint-4551 607s, bun 2.3% CPU ACTIVE) · 116 pending total (79+37)
+当前动作:     wake1044: 用户询问已完整回答（wake1039-1043）· arm4 RUNNING (PID 370617, 121/200, latest pred django-10554 @14:55) · arm6 RUNNING (PID 2925077, 163/200, latest pred pylint-4551 @14:46) · 116 pending (79+37)
 下一步:       arm4+arm6 predict 续跑 → 完成后 re-eval arm4+arm6 → final 9×200 report
-阻塞:         无 · :9100 gw_proxy_dual HTTP 200 healthy (verified 14:52) · :9090 已退役勿测
+阻塞:         无 · :9100 gw_proxy_dual HTTP 200 healthy · :9090 已退役勿测
 ERROR_COUNT:  0
 ```
+
+## ✅ wake1044 14:59 · 用户询问复核（4问已答 wake1039-1043）· arm4=121 arm6=163 both RUNNING · is_predicted() fix in place · no deletions needed going forward
+
+- **用户询问状态**：4 问已在 wake1039-wake1043 完整回答，本轮复核硬证据仍成立：
+  1. **arm4 195→119 根因**：wake1019(~11:43) 删除 77 个 429-poison 文件（空 patch + `total_tokens=0`，cline 静默 rc=0 退出、从未调过 API）。旧 `is_predicted()` 只检查 `rc/returncode/error/classification/timeout` key → 429 文件这些 key 全不存在 → 误判「能力不足」→ resume 跳过不重跑 → agent 只能删文件强制 rerun。arm6 同理删 23 个。
+  2. **非空 patch 未被删**：实测 arm4 剩余 121 文件全部非空 patch（0 empty）；arm6 剩余 163 文件全部非空 patch（0 empty）。被删 100 个文件全部是空patch+零token，**无 token 浪费**（从未调过 API）。
+  3. **今后不许删除 prediction 文件**：`is_predicted()` 已 patch（`run_verified_full.py:343-348`），空 patch + `total_tokens==0` → `return False`（判 infra、自动 rerun）。resume 机制现在能正确识别 429-poison，**不再需要删文件**。
+  4. **3 臂并行不可行**：仅 arm4(79 pending) + arm6(37 pending) 有 pending，其余 7 臂全部 201/200 DONE，无第三个 pending 臂。arm4 PID 370617 + arm6 PID 2925077 双臂并行已在跑。
+- **arm4**: PID 370617 (~71min). 121/200, 79 pending. Latest pred django-10554 @14:55 (patch=13.5MB). Currently on django-11490 (run_single PID 633420).
+- **arm6**: PID 2925077 (~3.4h). 163/200, 37 pending. Latest pred pylint-4551 @14:46. run_single PID 4117602 ACTIVE.
+- **Key**: :9100 gw_proxy_dual PID 3566007 HTTP 200 healthy. Dual-key proxy routes to key2(personal) when key1(project) 429s.
+- **Eval**: ALL 9 arms have eval results (arm0=45, arm1=43, arm2=88, arm3=42, arm4=68 partial, arm5=56, arm6=89 partial, arm7=70, arm8=59). arm4+arm6 will need re-eval after predict completes.
+- **ETA**: 116 pending ÷ ~2 cases/10min/arm × 2 arms ≈ ~9.7h (night shift 18:30 adds more concurrency).
 
 ## ✅ wake1043 14:53 · arm4 completed django-10554 (13MB patch!) now on django-11490 · arm6 on pylint-4551 · 1691/1800 · :9100 HTTP 200
 
