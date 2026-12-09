@@ -43,8 +43,8 @@
 
 <header class="hero">
   <h1>论文观察日报 · 2026-12-10</h1>
-  <div class="sub">🌅 早报 · 00:00 时窗（新日额度重置）· 今日进度 <b>5 / 5</b>（A 轨一次收满）· B 轨经典累计 <b>+6</b>（r382 +3 · r383 +3）· 数据源 arXiv / OpenAlex / Crossref</div>
-  <div class="meta">更新：2026-12-10 03:0x CST（r383）｜ 双轨：A 最新论文 50%（今日 5/5）· B 经典论文 50%（B 累计 <b>752</b>）｜ 作者网 <b>751</b>（X 239）｜ 作者信 <b>316</b>（累计，今日 4/12）｜ 回复合计 16 封 / 15 人（实质 14/13 + 婉拒 2）</div>
+  <div class="sub">🌅 早报 · 00:00 时窗（新日额度重置）· 今日进度 <b>5 / 5</b>（A 轨一次收满）· B 轨经典累计 <b>+9</b>（r382 +3 · r383 +3 · r384 +3）· 数据源 arXiv / OpenAlex / Crossref</div>
+  <div class="meta">更新：2026-12-10 06:0x CST（r384）｜ 双轨：A 最新论文 50%（今日 5/5）· B 经典论文 50%（B 累计 <b>755</b>）｜ 作者网 <b>756</b>（X 239）｜ 作者信 <b>317</b>（累计，今日 5/12）｜ 回复合计 16 封 / 15 人（实质 14/13 + 婉拒 2）</div>
 </header>
 
 <div class="note">
@@ -186,6 +186,41 @@
   </table>
 </div>
 
+<h3 class="sec">B 轨 · 经典论文（r384 · 06:00 时窗 +3 → 755）</h3>
+
+<div class="card">
+  <h2>753. Clock skew optimization（有用时钟偏斜 · 用可调时钟路径延迟做时序优化）</h2>
+  <table class="kv">
+    <tr><th>出处 / 年份</th><td>IEEE Transactions on Computers 39(7):945–951 · <b>1990</b> · John P. Fishburn · Bell Labs</td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>549</b> / Crossref 405（查询日 2026-12-10）</td></tr>
+    <tr><th>DOI</th><td><a href="https://doi.org/10.1109/12.55696">10.1109/12.55696</a></td></tr>
+    <tr><th>一句话贡献</th><td>把时钟到各触发器的路径延迟当作可调量（后称 <b>useful skew</b>）：两个线性规划分别<b>在避免时钟冒险下最小化时钟周期</b>、<b>给定时钟周期下最大化最小安全裕度</b>；并扩展到 CMOS N/P 驱动不对称引起的偏斜。时序优化决策层的方法学源头。</td></tr>
+    <tr><th>服务线</th><td>designflow（时序收敛题判分口径：是否允许 useful skew）/ harness（LP 时序基线可复算）/ zhulong（时序消融）</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>754. DAGON: technology binding and local optimization by DAG matching（工艺绑定 · DAG 匹配）</h2>
+  <table class="kv">
+    <tr><th>出处 / 年份</th><td>24th ACM/IEEE DAC 1987, pp.341–347 · <b>1987</b> · Kurt Keutzer · AT&T Bell Labs（今 UC Berkeley）</td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>522</b> / Crossref 285（查询日 2026-12-10）</td></tr>
+    <tr><th>DOI</th><td><a href="https://doi.org/10.1145/37888.37940">10.1145/37888.37940</a></td></tr>
+    <tr><th>一句话贡献</th><td><b>工艺绑定</b>：电路表示为 <b>DAG</b>，用模式匹配在 <b>&gt;3000 个库模式</b>上做 DAG 覆盖，DAGON 保证<b>局部最优匹配</b>并用于工业综合。是 DAG 匹配做技术映射的奠基工作。</td></tr>
+    <tr><th>服务线</th><td>designflow（技术映射题：代价模型/覆盖口径；<b>局部最优 ≠ 全局最优</b> 是判分陷阱）/ zhulong（逻辑综合轴）/ harness（匹配可复算）</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>755. NCTU-GR: Simulated Evolution-Based Rerouting and Congestion-Relaxed Layer Assignment（3-D 全局布线 · 演化式重布 + 层分配）</h2>
+  <table class="kv">
+    <tr><th>出处 / 年份</th><td>IEEE TVLSI 20(3):459–472 · <b>2012</b> · Ke-Ren Dai · Wenhao Liu · Yih-Lang Li · NCTU（今 NYCU）</td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>81</b> / Crossref 66（查询日 2026-12-10；&lt;500 按「本领域权威/方法论常青」收）</td></tr>
+    <tr><th>DOI</th><td><a href="https://doi.org/10.1109/tvlsi.2010.2102780">10.1109/tvlsi.2010.2102780</a></td></tr>
+    <tr><th>一句话贡献</th><td>拥塞驱动 2-D 全局布线（circular fixed-ordering monotonic routing + <b>演化式 rip-up &amp; reroute</b>）+ 过孔最小化<b>层分配</b>（层移动松弛拥塞 + rip-up/reassignment）；ISPD-2008 前二同等布通/线长，<b>快 18.47×</b>（1.05× 线长口径）。</td></tr>
+    <tr><th>服务线</th><td>designflow（全局布线题：overflow/线长/过孔口径，ISPD-2008 基线）/ zhulong（布线消融）/ harness（可复算布线指标）</td></tr>
+  </table>
+</div>
+
 <h3 class="sec">对各线的可执行建议（6 线全覆盖）</h3>
 <table class="lines">
   <tr><th>线</th><th>建议（可落地）</th></tr>
@@ -203,13 +238,13 @@
     <li><b>检索</b>：<code>research/arxiv_fetch.py --fetch --json --seen research/SEEN.md</code>，15 条固化查询，<code>window_hours=72</code>（2026-12-06T16:03Z ~ 2026-12-09T16:03Z）；<code>n_kept=233</code>，<code>n_dropped=334</code>；15/15 查询 <code>200</code> + <code>application/atom+xml</code>。</li>
     <li><b>核验</b>：abs 5/5 <code>200</code> <code>text/html</code>；PDF 5/5 <code>200</code> <code>application/pdf</code>（800,780 / 466,431 / 757,326 / 1,462,175 / 592,314 B，均 &lt;5MB）。</li>
     <li><b>去重</b>：5 个 arXiv ID 在 <code>SEEN.md</code>/<code>papers.jsonl</code>/<code>TOP_K.jsonl</code>/近 7 天 <code>daily/</code> 均 0 命中。</li>
-    <li><b>B 轨核验</b>：OpenAlex 3/3 <code>200</code> + Crossref 3/3 <code>200</code> + DOI 3/3 <code>302</code>；三篇无 arXiv、PDF 因 IEEE/ACM 付费墙未取（贡献据 OpenAlex 摘要 + 公认表述，未据原文逐字核）。</li>
+    <li><b>B 轨核验</b>：OpenAlex 3/3 <code>200</code>（549/522/81）+ Crossref 3/3 <code>200</code>（405/285/66）+ DOI；r384 三篇均无 arXiv、PDF 因 IEEE/ACM 付费墙未取（贡献据 OpenAlex <code>abstract_inverted_index</code> + 公认表述，未据原文逐字核）；查重 0。</li>
     <li><b>news_ready</b>：0 条（本期无发布/首次/开源事件）。<b>voice_ready</b>：0 条（本轮未做 X 抓取）。</li>
   </ul>
 </div>
 
 <footer>
-  research 线 · 双轨（A 最新论文 50% / B 经典论文 50% + 作者关系网 + 回信跟踪）· 生成于 2026-12-10 03:0x CST（r383；含 r382 早报 + r383 B 轨补录）<br>
+  research 线 · 双轨（A 最新论文 50% / B 经典论文 50% + 作者关系网 + 回信跟踪）· 生成于 2026-12-10 06:0x CST（r384；含 r382 早报 + r383/r384 B 轨补录）<br>
   产物：<code>research/daily/2026-12-10.html</code>（本文件，自包含、零外链）· 索引 <code>research/daily/index.html</code> · 台账 <code>research/SEEN.md</code> / <code>research/papers.jsonl</code> / <code>research/classic/PAPERS.md</code> / <code>research/classic/AUTHORS.md</code> / <code>research/mail/发送记录.md</code>
 </footer>
 

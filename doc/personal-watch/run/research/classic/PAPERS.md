@@ -9,6 +9,7 @@
 > ⚠️ 首轮（11:3x）`api.semanticscholar.org` 连续返回 `HTTP 429 Too Many Requests`（两次实测）⇒ **S2 未查**，不写估算值；第二轮**未再请求 S2**（仍记为「未查」）。Google Scholar 本机不可达。**不同来源被引数口径不同，禁止跨源比较**。
 >
 > **元数据核验**：标题 / 首次提交日 均取自 arXiv 官方 API（`export.arxiv.org/api/query?id_list=...`，2026-11-11 两轮实测 `HTTP 200` + `application/atom+xml; charset=utf-8`，首轮 4/4、第二轮 4/4 = 累计 8/8）。
+**本轮快照**：累计 **755** 条（**r384 · 2026-12-10 06:0x +3 → 755**（承接 r383 的 #750–#752 = 752；B 轨补「有用时钟偏斜 / 工艺绑定 DAG 匹配 / 3-D 全局布线层分配」三处真空白，均非 arXiv、OpenAlex+Crossref 双源被引 + DOI，条目级查重 0 命中）：Clock skew optimization〔Fishburn〕`10.1109/12.55696`（**549**/Crossref 405，IEEE Trans. Computers 39(7):945–951，1990，Bell Labs；把时钟路径延迟当作可调量（useful skew），两个线性规划分别最小化时钟周期/最大化安全裕度，并处理 CMOS N/P 驱动不对称引起的偏斜，designflow/harness/zhulong）/ DAGON: technology binding and local optimization by DAG matching〔Keutzer〕`10.1145/37888.37940`（**522**/Crossref 285，DAC 1987 pp.341–347，UC Berkeley〔论文时 AT&T Bell Labs〕；把工艺无关电路表示为 DAG、对 >3000 库模式做 DAG 匹配得到局部最优技术绑定的奠基工作，designflow/zhulong/harness）/ NCTU-GR〔Dai-Liu-Li〕`10.1109/tvlsi.2010.2102780`（**81**/Crossref 66，IEEE TVLSI 20(3):459–472，2012，NCTU；拥塞驱动 2-D 全局布线 + 演化式 rip-up/reroute + 层移动松弛的过孔最小化层分配，ISPD-2008 前二同等质量且 18.47× 更快；Crossref<500 按「本领域权威/方法论常青」收，designflow/zhulong/harness）；本轮归属：designflow +3 · zhulong +3 · harness +3 · data/pretrain/posttrain/vision/SLM 各 +0）
 **本轮快照**：累计 **752** 条（**r383 · 2026-12-10 03:0x +3 → 752**（承接 r382 的 #747–#749 = 749；B 轨补「模拟退火布局/布线 TimberWolf / 通道布线 Yoshimura-Kuh / 波形松弛 WR」三处真空白，均非 arXiv、OpenAlex+Crossref 双源被引 + DOI，条目级查重 0 命中）：The TimberWolf placement and routing package〔Sechen-Sangiovanni〕`10.1109/jssc.1985.1052337`（**548**/Crossref 351，IEEE JSSC 20(2):510–522，1985，UC Berkeley；模拟退火统一驱动标准单元/宏单元/门阵列布局 + 全局布线，工业电路面积节省 15%–62%，designflow/zhulong/harness）/ Efficient Algorithms for Channel Routing〔Yoshimura-Kuh〕`10.1109/tcad.1982.1269993`（**558**/Crossref 430，IEEE TCAD 1(1):25–35，1982，NEC/UC Berkeley；合并网络而非逐网分配轨道，8 算例 6 最优，designflow/zhulong/harness）/ The Waveform Relaxation Method for Time-Domain Analysis of Large Scale ICs〔Lelarasmee-Ruehli-Sangiovanni〕`10.1109/tcad.1982.1270004`（**917**/Crossref 658，IEEE TCAD 1(3):131–145，1982，UC Berkeley/IBM Watson；子系统分解 + 整段时间积分迭代求解，收敛充分条件，designflow/harness/zhulong）；本轮归属：designflow +3 · zhulong +3 · harness +3 · data/pretrain/posttrain/vision/SLM 各 +0）
 **本轮快照**：累计 **749** 条（**r382 · 2026-12-10 00:0x +3 → 749**（承接 r381 的 #743–#746 = 746；B 轨补「电源分配网络 PDN / 微处理器时钟分布 / 全局布线 FastRoute」三处真空白，均非 arXiv、OpenAlex+Crossref 双源被引 + DOI，条目级查重 0 命中）：Power distribution system design methodology and capacitor selection for modern CMOS technology〔Smith et al.〕`10.1109/6040.784476`（**529**/Crossref 429，IEEE Trans. Advanced Packaging 22(3):284–291，1999；目标阻抗 + ESR/ESL 决定去耦电容数，SPICE 瞬态核验，designflow/harness/data）/ A clock distribution network for microprocessors〔Restle et al.〕`10.1109/4.918917`（**310**/Crossref 219，IEEE JSSC 36(5):792–799，2001，IBM Watson；缓冲可调树 + 全局网格、实测偏斜 22 ps，Crossref<500 按「本领域权威/方法论常青」收，designflow/zhulong/harness）/ FastRoute: A Step to Integrate Global Routing into Placement〔Pan-Chu〕`10.1109/iccad.2006.320159`（**104**/Crossref 72，ICCAD 2006 pp.464–471，Iowa State；拥塞驱动 Steiner 拓扑 + 边移动，快到可集成进布局，Crossref<500 按「本领域权威/方法论常青」收，designflow/zhulong/harness）；本轮归属：designflow +3 · harness +3 · zhulong +2 · data +1 · pretrain/posttrain/vision/SLM 各 +0）
 **本轮快照**：累计 **746** 条（**r381 · 2026-12-09 21:0x +4 → 746**（承接 r380 的 #739–#742 = 742；B 轨补「多级图划分 METIS / 网格迷宫布线 Lee / 非切片布图 B*-tree / 布局合法化 Abacus」四处真空白，均非 arXiv、OpenAlex+Crossref 双源被引 + DOI，条目级查重 0 命中）：A Fast and High Quality Multilevel Scheme for Partitioning Irregular Graphs〔METIS · Karypis-Kumar〕`10.1137/S1064827595287997`（**6,752**/Crossref 4,251，SIAM J. Sci. Comput. 20(1):359–392，1998，Univ. Minnesota；coarsen→initial partition→uncoarsen/refine 多级划分，质量-速度兼具的 de-facto 基线，designflow/zhulong/harness）/ An Algorithm for Path Connections and Its Applications〔Lee maze routing〕`10.1109/TEC.1961.5219222`（**1,850**/Crossref 1,115，IRE/IEEE Trans. Electronic Computers EC-10(3):346–365，1961，MIT；网格障碍上 BFS 求最短路径的迷宫布线奠基，rip-up&reroute 的种子，designflow/zhulong/harness）/ B*-Trees: A New Representation for Non-Slicing Floorplans〔Chang et al.〕`10.1145/337292.337541`（**575**/Crossref 406，DAC 2000，pp.458–463，National Taiwan University；有序二叉树表示非切片布图 + contour 维护 O(n) 打包 + SA 搜索，与 #742 序列对互补，designflow/zhulong/harness）/ Abacus: Fast Legalization of Standard Cell Circuits with Minimal Movement〔Spindler et al.〕`10.1145/1353629.1353640`（**213**/Crossref 166，ISPD 2008，pp.47–53，TU Munich；行内插入 + 动态规划做最小位移合法化，全局布局后合法化标准基线，Crossref<500 按「本领域权威/方法论常青」收，designflow/zhulong/harness）；本轮归属：designflow +4 · harness +4 · zhulong +4 · pretrain/posttrain/vision/data/SLM 各 +0）
@@ -12439,3 +12440,48 @@
 | 与我们工作的关系 | **designflow（主 · 电路仿真/时域分析题与可复算基线）/ harness（次 · 仿真收敛与精度口径）/ zhulong（次 · 仿真阶段成本）**。<b>动作</b>：① 电路仿真是 EDA agent 任务里最重、最需可复算的一环；WR 的「子系统分解 + 整段时间积分」给出**可并行的仿真骨架**，可作 designflow 仿真题的 reference 实现与收敛判据来源；② 判分须声明**收敛容差、时间步长、分解粒度**，否则「仿真通过」不可比；③ 与 #721 SPICE2（电路仿真方法学）互补，覆盖「瞬态分析算法/并行分解」而非「器件模型」。 |
 | 首次收录 | **2026-12-10**（r383 · 03:0x） |
 | 核验状态 | OpenAlex **`200`**（917；article；IEEE TCAD 1(3):131–145；有 `abstract_inverted_index`）+ Crossref **`200`**（658；题名一致）+ DOI `10.1109/tcad.1982.1270004`（`302`）；无 arXiv；PDF 因 IEEE 付费墙**未取**；条目级查重 0 命中（waveform relaxation 0 / Lelarasmee 0 / Ruehli 0）。 |
+
+## 753. Clock skew optimization（有用时钟偏斜 · 用可调时钟路径延迟做时序优化）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Clock skew optimization |
+| 作者（前 3） | John P. Fishburn（共 **1** 位；Bell Labs 论文时〔OpenAlex 机构逐条核〕） |
+| 年份 | **1990**（IEEE Transactions on Computers, 39(7):945–951） |
+| 会议 / 期刊 | **IEEE Transactions on Computers 1990**（OpenAlex source；Crossref 题名/卷期一致） |
+| 被引数 | **549**（OpenAlex `10.1109/12.55696`，查询日 **2026-12-10**；Crossref = 405；≥500，高引） |
+| arXiv / DOI | 无 arXiv（1990 年）｜DOI <https://doi.org/10.1109/12.55696> |
+| 一句话贡献 | 把**时钟到各触发器的路径延迟当作可调量**（即后来的 **useful skew**）：用两个线性规划分别 **(1) 在避免时钟冒险（clocking hazard）的前提下最小化时钟周期**、**(2) 给定时钟周期下最大化最小安全裕度**；示例求解后用电路仿真对比常规时钟，并把模型扩展到 CMOS 中 N/P 沟道驱动能力相对差异造成的偏斜。是「时钟偏斜 / 有用偏斜做时序优化」的方法学源头。 |
+| 与我们工作的关系 | **designflow（主 · 时序收敛题的判分口径）/ harness（次 · 时序可复算基线）/ zhulong（次 · 时序消融）**。<b>动作</b>：① 时序类 EDA 题若判「最优时钟周期 / TNS」，必须声明**是否允许 useful skew（调时钟路径延迟）**，否则不可比；② 其两个 LP 给出**可复算的时序优化下界/基线**（安全裕度约束 + 周期目标），designflow 可据此写 check；③ 与已收 #708 STA（确定性时序）/#731 SSTA（统计时序）互补，补「时序优化决策层」而非仅分析层。 |
+| 首次收录 | **2026-12-10**（r384 · 06:0x） |
+| 核验状态 | OpenAlex **`200`**（549；article；IEEE TC 39(7):945–951；有 `abstract_inverted_index`）+ Crossref **`200`**（405；题名/卷期一致）+ DOI `10.1109/12.55696`；无 arXiv；PDF 因 IEEE 付费墙**未取**；条目级查重 0 命中（Clock skew optimization 0 / Fishburn 0）。 |
+
+## 754. DAGON: technology binding and local optimization by DAG matching（工艺绑定 · DAG 匹配的局部最优技术映射）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | DAGON: technology binding and local optimization by DAG matching |
+| 作者（前 3） | Kurt Keutzer（共 **1** 位；AT&T Bell Laboratories 论文时 → UC Berkeley EECS 现〔OpenAlex 机构 + 公开经历核〕） |
+| 年份 | **1987**（24th ACM/IEEE Design Automation Conference, pp.341–347） |
+| 会议 / 期刊 | **ACM/IEEE DAC 1987**（OpenAlex source；Crossref 题名一致） |
+| 被引数 | **522**（OpenAlex `10.1145/37888.37940`，查询日 **2026-12-10**；Crossref = 285；≥500，高引） |
+| arXiv / DOI | 无 arXiv（1987 年）｜DOI <https://doi.org/10.1145/37888.37940> |
+| 一句话贡献 | **工艺绑定（technology binding）** = 把工艺无关的电路描述映射到某一具体工艺库：把电路表示为**有向无环图（DAG）**，用**模式匹配**把工艺相关单元/优化覆盖到 DAG 上；DAGON 在**超过三千个模式**上保证**局部最优匹配**，并作为综合系统的一部分给出工业级结果。是 DAG 匹配做技术映射 / 局部优化的奠基工作。 |
+| 与我们工作的关系 | **designflow（主 · 技术映射题的合法性与最优性判分）/ zhulong（次 · 逻辑综合轴）/ harness（次 · 匹配结果可复算）**。<b>动作</b>：① 技术映射题判分要钉死**代价模型（area/delay）**与**是否允许重叠覆盖**，否则「最优」不可比；② **DAGON 保证的是局部最优 ≠ 全局最优** —— 这是造题/判分的常见陷阱，不能把工具输出当全局最优 ground truth；③ 与已收 Espresso（两级最小化）、FlowMap（LUT 映射）、ABC（综合/验证）合成「逻辑最小化 → 技术映射 → 等价验证」轴。 |
+| 首次收录 | **2026-12-10**（r384 · 06:0x） |
+| 核验状态 | OpenAlex **`200`**（522；conference-paper；DAC 1987；有 `abstract_inverted_index`）+ Crossref **`200`**（285；题名/页码一致）+ DOI `10.1145/37888.37940`；无 arXiv；PDF 因 ACM 付费墙**未取**；条目级查重 0 命中（DAGON 0 / Keutzer 0 / technology binding 0）。 |
+
+## 755. NCTU-GR: Efficient Simulated Evolution-Based Rerouting and Congestion-Relaxed Layer Assignment on 3-D Global Routing（3-D 全局布线 · 演化式重布 + 拥塞松弛层分配）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | NCTU-GR: Efficient Simulated Evolution-Based Rerouting and Congestion-Relaxed Layer Assignment on 3-D Global Routing |
+| 作者（前 3） | Ke-Ren Dai · Wenhao Liu · Yih-Lang Li（共 **3** 位；National Chiao Tung University〔NCTU／今 NYCU〕） |
+| 年份 | **2012**（IEEE Transactions on Very Large Scale Integration (VLSI) Systems, 20(3):459–472；OpenAlex 记 2011 early access） |
+| 会议 / 期刊 | **IEEE TVLSI 2012**（OpenAlex source；Crossref 卷期一致） |
+| 被引数 | **81**（OpenAlex `10.1109/tvlsi.2010.2102780`，查询日 **2026-12-10**；Crossref = 66；被引<500，按「本领域权威 / 方法论常青」收，同 #712 zero-skew / #746 Abacus 先例） |
+| arXiv / DOI | 无 arXiv（2012 年）｜DOI <https://doi.org/10.1109/tvlsi.2010.2102780> |
+| 一句话贡献 | 提出 **NCTU-GR**：高性能拥塞驱动 **2-D 全局布线** = **circular fixed-ordering monotonic routing** + **演化式（evolution-based）rip-up & reroute**（两阶段代价函数）；并给出**过孔最小化的动态规划层分配**（层移动松弛拥塞 + rip-up/reassignment）。在 ISPD-2008 布线竞赛算例上，布通性与线长与前两名相当，同时**快 18.47×**（1.05× 线长口径）。是 3-D 全局布线「拥塞 + 层分配」的代表工作。 |
+| 与我们工作的关系 | **designflow（主 · 全局布线题判分 / ISPD-2008 基线）/ zhulong（次 · 布线消融轴）/ harness（次 · overflow/线长/过孔口径）**。<b>动作</b>：① 全局布线题判「可布通 / 线长 / 过孔」须声明 **overflow、wirelength、via 计数口径与层数**，否则不可比；② 可作 ISPD-2008 类算例的**可复算基线**（布通 + 线长 + 过孔）；③ 与 #704 PathFinder（FPGA 协商拥塞）、#749 FastRoute（拥塞驱动 Steiner）、#744 Lee（迷宫）、#751 通道布线合成「全局 → 层分配 → 详细」布线谱系。 |
+| 首次收录 | **2026-12-10**（r384 · 06:0x） |
+| 核验状态 | OpenAlex **`200`**（81；article；IEEE TVLSI 20(3):459–472；有 `abstract_inverted_index`）+ Crossref **`200`**（66；卷期/页码一致）+ DOI `10.1109/tvlsi.2010.2102780`；无 arXiv；PDF 因 IEEE 付费墙**未取**；条目级查重 0 命中（NCTU-GR 0 / 3-D global routing 0 / layer assignment 0）。 |

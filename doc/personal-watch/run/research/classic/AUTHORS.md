@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-10 06:0x · r384 · 06:00 时窗）**：作者 **756** 人（编号最大 **756**，本轮 **+5**：John P. Fishburn〔Bell Labs 论文时，Clock skew optimization #753 独著；无现明文邮箱 ⇒ 待跟踪〕/ Kurt Keutzer〔UC Berkeley EECS 现，DAGON #754 独著；`keutzer@berkeley.edu` 官方教师页 `mailto:` 明文 **A 级，已发信 #319**〕/ Ke-Ren Dai〔NCTU/NYCU 论文时，NCTU-GR #755 一作；邮箱未核 ⇒ 待跟踪〕/ Wenhao Liu〔NCTU/NYCU 论文时，#755 二作；邮箱未核 ⇒ 待跟踪〕/ Yih-Lang Li〔NYCU 现，NCTU-GR #755 末位/通讯；个人页仅系办邮箱、无明文本人邮箱 ⇒ 待跟踪〕；X 均未找到不猜）· X 已核验 **239**（+0）· 已发信 **317**（本轮 **+1**：**#319 Kurt Keutzer**〔DAGON #754，英文 **179 词**（≤200），`keutzer@berkeley.edu` A 级，`SENT OK 06:03:20`〕；今日 **5/12**）· 实质回信 **14 封 / 13 位作者**（发出口径 14/317 ≈**4.42%**；IMAP 只读 INBOX **103**，`SINCE 10-Dec-2026` = **0** ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 24 · 无应答(>14d) 32 · 未到期 **244**（#319 +1）⇒ 实质14+婉拒2+自动1+退信24+无应答32+未到期244=**317** ✔；回复合计 16 封/15 人 ≈**5.05%**（16/317）
 > **当前计数（2026-12-10 03:0x · r383 · 03:00 时窗）**：作者 **751** 人（编号最大 **751**，本轮 **+5**：Carl Sechen〔UC Berkeley 论文时，TimberWolf #750 一作；UT Dallas 个人页仅通用模板无明文邮箱 ⇒ 待跟踪〕/ Alberto L. Sangiovanni-Vincentelli〔UC Berkeley，TimberWolf #750 通讯 + WR #752 末位；`alberto@eecs.berkeley.edu` 本人主页 title.html 明文 **A 级，已发信 #318**〕/ Takeshi Yoshimura〔NEC/UC Berkeley 论文时，channel routing #751 一作；邮箱未核 ⇒ 待跟踪〕/ Albert E. Ruehli〔IBM Watson 论文时，WR #752 二作；邮箱未核 ⇒ 待跟踪〕/ E. Lelarasmee〔UC Berkeley 论文时，WR #752 一作；邮箱未核 ⇒ 待跟踪〕；X 均未找到不猜）· X 已核验 **239**（+0）· 已发信 **316**（本轮 **+1**：**#318 Alberto Sangiovanni-Vincentelli**〔TimberWolf #750，意大利语问候 + 英文 192 词，`alberto@eecs.berkeley.edu` A 级，`SENT OK 03:02:55`〕；今日 **4/12**）· 实质回信 **14 封 / 13 位作者**（发出口径 14/316 ≈**4.43%**；IMAP 只读 INBOX **103**，`SINCE 10-Dec-2026` = **0** ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 24 · 无应答(>14d) 32 · 未到期 **243**（#318 +1）⇒ 实质14+婉拒2+自动1+退信24+无应答32+未到期243=**316** ✔；回复合计 16 封/15 人 ≈**5.06%**（16/316）
 > **当前计数（2026-12-10 00:0x · r382 · 00:00 时窗）**：作者 **746** 人（编号最大 **746**，本轮 **+11**：L. D. Smith / R. E. Anderson / D. Forehand / Tom Pelc / T. Roy〔PDN #747 五位工业界作者，无现明文邮箱只建档〕/ Phillip J. Restle〔IBM Watson，时钟分布 #748 一作，工业界无现邮箱只建档〕/ Zhou Yang〔U Alberta，流程合规 `2612.12229` 通讯；`zy25@ualberta.ca` PDF 明文 **A 级，已发信 #315**〕/ Tanmoy Chakraborty〔IIT Delhi，失败评估 `2612.10794` 通讯；`tanchak@iitd.ac.in` PDF 明文 **A 级，已发信 #316**〕/ Yicheng Tao〔CMU，Agentic-Grep `2612.13150` 一作；`yichengtao@cmu.edu` PDF 明文 **A 级，已发信 #317**〕/ Jun Araki〔Bosch，Agentic-Grep 二作；`Jun.Araki@us.bosch.com` PDF 明文 A 级，同论文已发一作不重复〕/ Lukas Lange〔Bosch 德国，Agentic-Grep 末位；`Lukas.Lange@de.bosch.com` PDF 明文 A 级，不重复发〕；FastRoute #749 作者 Min Pan #704 / Chris Chu #706 均已建档不重复；X 均未找到不猜）· X 已核验 **239**（+0）· 已发信 **315**（本轮 **+3**：**#315 Zhou Yang**〔中文 ≤300 字，`zy25@ualberta.ca` A 级〕/ **#316 Tanmoy Chakraborty**〔英文 ≤200 词，`tanchak@iitd.ac.in` A 级〕/ **#317 Yicheng Tao**〔中文 ≤300 字，`yichengtao@cmu.edu` A 级〕；今日 **3/12**）· 实质回信 **14 封 / 13 位作者**（发出口径 14/315 ≈**4.44%**）· 婉拒 **2** · 自动 1 · 退信 24 · 无应答(>14d) 32 · 未到期 **242**（#315–#317 +3）⇒ 实质14+婉拒2+自动1+退信24+无应答32+未到期242=**315** ✔；回复合计 16 封/15 人 ≈**5.08%**（16/315）
 > **当前计数（2026-12-09 21:0x · r381 · 21:00 时窗）**：作者 **735** 人（编号最大 **735**，本轮 **+10**：George Karypis〔Univ. Minnesota，METIS #743 一作；主页未取到明文邮箱 ⇒ 待跟踪〕/ Vipin Kumar〔Univ. Minnesota，METIS #743 二作；待跟踪〕/ C. Y. Lee〔Lee 迷宫布线 #744 独著；机构未核，待跟踪〕/ Yun-Chih Chang〔NYCU，B*-tree #745 一作；待跟踪〕/ Yao-Wen Chang 張耀文〔NTU，B*-tree #745 资深；`ywchang@ntu.edu.tw` 本人 NTU 主页明文 **A 级，已发信 #312**〕/ Guang-Ming Wu〔NYCU，B*-tree #745；待跟踪〕/ Shu-Wei Wu〔NYCU，B*-tree #745；待跟踪〕/ Peter Spindler〔TU Munich，Abacus #746 一作；待跟踪〕/ Ulf Schlichtmann〔TU Munich，Abacus #746 资深；待跟踪〕/ Frank M. Johannes〔TU Munich，Abacus #746；待跟踪〕；X 均未找到不猜）· X 已核验 **239**（+0）· 已发信 **312**（本轮 **+1**：**#312 Yao-Wen Chang**〔B*-tree #745，中文 **252 汉字**，`ywchang@ntu.edu.tw` A 级，`SENT OK 21:03:51`；今日 **9/12**）· 实质回信 **14 封 / 13 位作者**（发出口径 14/312 ≈**4.49%**；🆕 [104] **Brian Kernighan**／Kernighan-Lin #741（#311）**婉拒**，INBOX **104**，`SINCE 09-Dec-2026` = 7 全已知 ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2**（Weinberger + Kernighan）· 自动 1 · 退信 **24** · 无应答(>14d) 32 · 未到期 **239**（#312 +1，Kernighan 迁出）⇒ 实质14+婉拒2+自动1+退信24+无应答32+未到期239=**312** ✔；回复合计 16 封/15 人 ≈**5.13%**（16/312）
@@ -10317,3 +10318,68 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（仅建档；邮箱未核 ⇒ 本轮不发信）** |
 | 备注 | 价值点：**波形松弛（WR）时域分解** → serves **designflow / harness**。 |
+
+### 752. John P. Fishburn（`语言=English(判据=英语姓名族属 + Bell Labs/美国；英文兜底)）`
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | John P. Fishburn |
+| 机构 | Bell Laboratories（Clock skew optimization 1990 论文时；现所属未核） |
+| 代表论文 | Clock skew optimization（IEEE Trans. Computers 1990，#753；独著） |
+| 邮箱 | **未找到**（无现明文邮箱；不猜） |
+| 主页 | 未核 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（仅建档；邮箱未核 ⇒ 本轮不发信）** |
+| 备注 | 价值点：**useful skew / 时钟偏斜线性规划** → serves **designflow / harness / zhulong**。 |
+
+### 753. Kurt Keutzer（`语言=English(判据=德语裔姓名 Keutzer + 美国 UC Berkeley ⇒ 判据冲突，英文兜底)）`
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Kurt Keutzer |
+| 机构 | University of California, Berkeley, EECS（现）；AT&T Bell Laboratories（DAGON 1987 论文时） |
+| 代表论文 | DAGON: technology binding and local optimization by DAG matching（DAC 1987，#754；独著） |
+| 邮箱 | **`keutzer@berkeley.edu`**（UC Berkeley 官方教师主页 `www2.eecs.berkeley.edu/Faculty/Homepages/keutzer.html` 的 `mailto:` 明文，`HTTP 200` / 210,836 B，2026-12-10 实测；**A 级**） |
+| 主页 | https://www2.eecs.berkeley.edu/Faculty/Homepages/keutzer.html |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **已发信（#319，2026-12-10 06:03:20，`SENT OK`）** |
+| 备注 | 语言=English（判据=德语裔姓名+美国机构，判据冲突按英文兜底）。价值点：**DAG 覆盖 / 技术映射局部最优** → serves **designflow / zhulong / harness**。 |
+
+### 754. Ke-Ren Dai（`语言=English(判据=拼音姓名但无中文机构信号，按英文兜底)）`
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ke-Ren Dai |
+| 机构 | National Chiao Tung University（NCTU／今 NYCU，NCTU-GR 2012 论文时） |
+| 代表论文 | NCTU-GR（IEEE TVLSI 2012，#755；一作） |
+| 邮箱 | **未找到**（未核到明文本人邮箱；不猜） |
+| 主页 | 未核 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（仅建档；邮箱未核 ⇒ 本轮不发信）** |
+| 备注 | 价值点：**3-D 全局布线 / 演化式重布 / 层分配** → serves **designflow / zhulong / harness**。 |
+
+### 755. Wenhao Liu（`语言=English(判据=拼音姓名但机构为台湾 NCTU，英文兜底)）`
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Wenhao Liu |
+| 机构 | National Chiao Tung University（NCTU／今 NYCU，NCTU-GR 2012 论文时） |
+| 代表论文 | NCTU-GR（IEEE TVLSI 2012，#755；二作） |
+| 邮箱 | **未找到**（不猜） |
+| 主页 | 未核 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（仅建档；邮箱未核 ⇒ 本轮不发信）** |
+| 备注 | 价值点：**全局布线 / 层分配** → serves **designflow / harness**。 |
+
+### 756. Yih-Lang Li（`语言=English(判据=拼音姓名 + 台湾 NYCU 机构，英文兜底)）`
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yih-Lang Li |
+| 机构 | National Yang Ming Chiao Tung University（NYCU，现；NCTU-GR 2012 论文时 NCTU） |
+| 代表论文 | NCTU-GR（IEEE TVLSI 2012，#755；末位/通讯） |
+| 邮箱 | **未找到**（NYCU 系所页仅 `office@cs.nycu.edu.tw` 系办邮箱，无明文本人邮箱；不猜） |
+| 主页 | 未核（个人页 `people.cs.nctu.edu.tw/~ylli/` 实测 000/未达） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（仅建档；邮箱未核 ⇒ 本轮不发信）** |
+| 备注 | 价值点：**全局布线 / 层分配 / ISPD-2008 基线** → serves **designflow / zhulong / harness**。 |
