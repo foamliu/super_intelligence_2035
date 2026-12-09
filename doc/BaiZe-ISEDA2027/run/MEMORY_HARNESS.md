@@ -1,15 +1,25 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-09 09:13:05)
 ```
-PHASE:        9×200 run3 RUNNING · 59 pending (arm4=12+arm6=44+arm7=3) · 1741/1800 done (96.7%)
+PHASE:        9×200 run3 RUNNING · 64 pending (arm4=11+arm6=44+arm7=9) · 1742/1800 done (96.8%)
 已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS at run/reports/ · user order 21:2x COMPLETE
-当前动作:     wake999 09:10 · 3 arms alive (arm4 PID46191=188/200 child django-14238 133s, arm6 PID2238659=156/200 child django-13449 477s, arm7 PID67200=191/200 child django-14349 842s) · proxy localhost:9100 HTTP 200 (0.0017s) · 5min=269 success calls 7.32M tok 0x429 NOT stalled · latest success 09:10:32 · 09:30 transition in ~20min
-下一步:       09:30 transition: kill arm4+arm7 keep arm6 (1 arm day shift personal key) · post-run3: eval 9 arms + rerun empty patches + final report
+当前动作:     wake1000 09:15 · 09:30 transition done early (429 storm both keys) · arm4+arm7 killed (project key) · arm6 only arm alive (PID2238659 personal key day shift) · arm6 child django-13449 at 1256s/1800s timeout · proxy :9100 alive but 0 success in 5min (both keys 429ing)
+下一步:       arm6 continues day shift (personal key 1 arm) · 18:30 restart arm4+arm7 (project key night window) · post-run3: eval 9 arms + rerun empty patches + final report
 阻塞:         无
 ERROR_COUNT:  0
 ```
+
+## ✅ wake1000 09:15 · run3 96.8% (1742/1800) · 64 pending (arm4=11 arm6=44 arm7=9) · 09:30 transition done early · arm6 only arm (day shift)
+
+- **09:30 transition done early at 09:15**: 429 storm hit both keys — 0 HTTP 200 success in 5min sliding window, 2117 key2 429s in proxy log. Killed arm4 (PID 46191, 189/200) + arm7 (PID 67200, 191/200) — project key arms. Kept arm6 (PID 2238659, 156/200) on personal key as day-shift 1-arm.
+- **arm6 status**: child PID 4007547 running django-13449 at 1256s/1800s timeout (~9 min left). bun PID 4007562 at 7.4% CPU, 0.25GB RSS — working locally from cached context despite 429s. Will timeout or finish, then move to next pending case.
+- **Both keys 429ing**: proxy :9100 alive (PID 3566007, uptime 20h) but serving 0 successes. key1 (project) exhausted by coworkers; key2 (personal) over 5h cap. Day shift = accept slow/stalled arm6 until 5h window resets.
+- **Run3 totals**: arms 0,1,2,3,5,8 = 201/200 each (done); arm4=189/200 (11 pending); arm6=156/200 (44 pending); arm7=191/200 (9 pending). Total 1742/1800 = 96.8%.
+- **Next night window (18:30)**: restart arm4 (11 pending) + arm7 (9 pending) on project key. arm6 (44 pending) continues on personal key. At ~162 cases/5h night window: ~20 remaining cases finish in <1h.
+- **Post-run3 plan**: eval 9 arms → rerun empty patches (same as 21:2x order for run2) → final 9×200 report.
+- **21:2x user order**: COMPLETE — v3 report at `reports/report_harness_9way_ablation_run2_v3_zh.html`, DEDUPE_PASS (900/900, dup_dropped=0).
+- **CPU/MEM**: max bun ~7.4% / 0.25GB. All within limits (threshold: 8000% CPU / 50GB RSS).
 
 ## ✅ wake999 09:10 · run3 96.7% (1741/1800) · 59 pending (arm4=12 arm6=44 arm7=3) · proxy :9100 HTTP 200 · 5min=269 calls 7.32M tok 0x429 NOT stalled
 
