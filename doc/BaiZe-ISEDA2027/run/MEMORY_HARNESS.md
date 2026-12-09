@@ -1,41 +1,41 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-<!-- HEALTH: gw_proxy ports 9100-9106 all UP HTTP 200. 8 arms active (0,1,2,3,4,5,7,8). arm6 DONE (199+1ability). 1253/1800 has_patch, 92 ability_fail, 455 pending(429-poison). Throughput ~102/h. Token: project 2.4%/500M (all arms via port 9100). -->
+<!-- HEALTH: 8 arms active (0,1,2,3,4,5,7,8). arm6 DONE. 1270 done, 114 ability_fail, 416 pending. API flowing (arm0 498 reqs/5h 12.2M tok; arm4 15 reqs/5h). gw_proxy dual 132.5M/5h. Night mode until 09:30 (~3h). ETA ~09:00-10:00. -->
 ```
-PHASE:        9×200 run3 · Phase-0 429-poison rerun IN PROGRESS · 8 arms active · 455 pending · Qiming Phase-1 READY (blocked on Phase-0)
+PHASE:        9×200 run3 · Phase-0 429-poison rerun IN PROGRESS · 8 arms active · 416 pending · Qiming Phase-1 READY (blocked on Phase-0)
 已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS · run3 eval arm0-8 done (stale, need re-eval) · is_predicted() patched · Qiming env prep (bun 1.4.5 + clone + install + typecheck + 71 tests pass) · Qiming glue scripts · gen_report_9way_200_run3.py
-当前动作:     wake1130 06:11: 8 arms active (0,1,2,3,4,5,7,8). arm4 RESTARTED (13 pending, was incorrectly marked DONE). 455 429-poison pending. 92 ability_fail (rerun_done, will skip). gw_proxy ports 9100-9106 all HTTP 200. 48 reqs/5min via port 9100. Project key 11.98M/500M = 2.4%. Night mode until 09:30 (~3.3h left). ETA ~10:30-11:00.
+当前动作:     wake1135 06:20: 8 arms active (0,1,2,3,4,5,7,8). 416 pending (down from 455 at 06:11). 114 ability_fail. 8 predict procs all ppid=1. API flowing: arm0 5 reqs/5min, arm4 3 reqs/5min, all with tokens. gw_proxy 7 procs (PIDs 3334288-3336849). Token: dual 132.5M/5h + arm0 12.2M = ~145M/500M = 29%. Night mode until 09:30 (~3h left). ETA ~09:00-10:00.
 下一步:       monitor 8 arms → rerun complete → 重评 9 臂 (eval) → gen_report_9way_200_run3.py → final 9×200 report → commit+push+verify → Phase 1 Qiming
-阻塞:         无（8 arms active, gateway healthy, token budget 2.4%）
+阻塞:         无（8 arms active, API flowing, token budget 29%）
 ERROR_COUNT:  0
 ```
 
-## ✅ wake1130 06:11 · 8 arms active · 1253 has_patch · 92 ability_fail · 455 pending · ETA ~10:30-11:00
+## ✅ wake1135 06:20 · 8 arms active · 1270 done · 114 ability_fail · 416 pending · ETA ~09:00-10:00
 
-- **CORRECTION**: arm4 was incorrectly marked "DONE" in wake1125 — it had 13 429-poison cases (tok=0, rerun_done=False), NOT 13 ability_fail. Started arm4 predict (PID 3136213) at 06:10, now processing 13 pending.
-- **arm6**: 1 case (django-11749) has tok=2.5M but no patch, no _rerun_done → is_predicted() will skip (legacy path, tok>0). arm6 effectively DONE.
-- **429-poison rerun PROGRESS** (Python scan 06:01, per-case files, list-aware):
-  | arm | has_patch | ability_fail | pending(429) | status |
+- **429-poison rerun PROGRESS** (Python scan 06:20, per-case files, is_predicted() logic):
+  | arm | done | ability_fail | pending | status |
   |:--|:--|:--|:--|:--|
-  | 0 | 98 | 15 | 87 | active |
-  | 1 | 102 | 11 | 87 | active |
-  | 2 | 168 | 13 | 19 | active |
-  | 3 | 99 | 14 | 87 | active |
-  | 4 | 187 | 0 | 13 | **RESTARTED 06:10** |
-  | 5 | 131 | 13 | 56 | active |
-  | 6 | 199 | 0 | 1(skip) | **DONE ✅** |
-  | 7 | 149 | 11 | 40 | active |
-  | 8 | 120 | 15 | 65 | active |
-  | **TOTAL** | **1253** | **92** | **455** | **ETA ~10:30** |
-- **Throughput**: 17 files/10min = ~102/h across 7 arms. With arm4 added → ~116/h.
-- **Gateway**: gw_proxy ports 9100-9106 all UP (HTTP 200). All predict procs use port 9100 (project key). 7 gw_proxy procs (PIDs 3334288-3336849). CPU/mem normal.
-- **Token budget**: project key 11.98M/500M = 2.4% (5h rolling). Personal key unused (port 9106 idle). Both healthy.
-- **ETA**: 455 pending. Night mode until 09:30 (~3.3h). At 116/h → ~383 by 09:30. Day mode 3 arms (~45/h) → 72 remaining → +1.6h. Total ETA ~10:50.
+  | 0 | 100 | 19 | 81 | active |
+  | 1 | 105 | 11 | 84 | active |
+  | 2 | 169 | 17 | 14 | active |
+  | 3 | 99 | 17 | 84 | active |
+  | 4 | 188 | 0 | 12 | active (restarted 06:10) |
+  | 5 | 133 | 16 | 51 | active |
+  | 6 | 200 | 0 | 0 | **DONE ✅** |
+  | 7 | 150 | 15 | 35 | active |
+  | 8 | 126 | 19 | 55 | active |
+  | **TOTAL** | **1270** | **114** | **416** | **ETA ~09:00-10:00** |
+- **5min sliding window**: arm0 5 reqs/5min (all with tokens, API healthy). arm4 3 reqs/5min. No arms stuck. No 429 detected.
+- **Throughput**: 455→416 pending in ~9min = ~260/h (burst). Conservative: ~102-116/h. ETA 416/116 = ~3.6h → ~09:50.
+- **8 predict procs**: PIDs 2416718, 2428263, 2441336, 2449505, 2458353, 2474064, 2486041, 3136213 (arm4 restart). All ppid=1.
+- **7 gw_proxy procs**: PIDs 3334288-3336849 (ports 9100-9106). ConnectionResetError in port9100 log but requests still flowing (per-arm logs show tokens).
+- **Token budget**: gw_proxy_dual 132.5M (5h, stopped logging 04:16) + per-arm arm0 12.2M + arm4 0.7M = ~145M/500M = 29%. Well under 80%.
+- **arm5**: 199 unique cases (1 missing case_id — need to investigate which case is missing).
 - **Phase-0 workflow**: rerun complete → 重评 9 臂 → `python3 gen_report_9way_200_run3.py` → commit+push → `git show origin/main:` verify.
 - **Qiming Phase-1** prep done, blocked on Phase-0 per user令.
 
-> 📦 wake1122~wake1068 (05:08~20:54 12-09) 心跳原文 → daily-memories-harness/2026-12-09-late.md
+> 📦 wake1130~wake1068 (06:11~20:54 12-09) 心跳原文 → daily-memories-harness/2026-12-09-late.md
 
 ### 每轮唤醒必检
 
