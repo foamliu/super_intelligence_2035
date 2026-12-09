@@ -1,17 +1,27 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-09 13:02:16)
+> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-09 13:15:23)
 ```
-PHASE:        9×200 run3 · predict RUNNING (arm6 155/200 on key2, arm4 119/200 blocked key1-429) · eval RUNNING (arm7 115/116 nearly done) · 1674/1800 predict done (93.0%)
+PHASE:        9×200 run3 · predict RUNNING (arm6 159/200 on key2, arm4 119/200 blocked key1-429) · eval arm7 RUNNING (restarted, 200 cases, 8 workers) · 1685/1800 predict done (93.6%)
 已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS · run3 eval arm0-6 done (resolved: 45/43/88/42/68/56/89) · run3 predict 7 arms DONE (arm0-3,5,7,8=200/200)
-当前动作:     wake1032 13:01 · arm6 RUNNING (PID 2925077, 155/200, last pred django-13809 @12:54, bun 33.7% CPU on django-13810 ACTIVE) · eval arm7 RUNNING (PID 3184511, 115/116 ~99% done ETA<1min, 1 docker container django-10999) · key1 (project) 429 resets ~13:52 · key2 (personal) OK · watcher PID 180243 armed for arm4 (81 pending)
-下一步:       eval arm7 finishes (~13:02) → eval arm8 → arm6 completes ~13:30 (45×~50s) → key1 recovers ~13:52 → watcher starts arm4 (81 pending) → re-eval arm4+arm6 → final 9×200 report
+当前动作:     wake1033 13:13 · arm6 RUNNING (PID 2925077, 159/200, last pred django-13837 @13:08, git fetch for next case ACTIVE 341s) · eval arm7 RESTARTED (PID 1543593, prev eval died when opencode timed out, killed leftover docker container, restarted 200 cases 8 workers) · key1 (project) 429 resets ~13:52 · key2 (personal) OK · watcher PID 180243 armed for arm4 (81 pending)
+下一步:       eval arm7 completes (~30-60min) → eval arm8 → arm6 completes ~13:47 (41×~50s) → key1 recovers ~13:52 → watcher starts arm4 (81 pending) → re-eval arm4+arm6 → final 9×200 report
 阻塞:         key1 (project) 429 until ~13:52 · key2 (personal) OK · eval is local (no key needed)
 ERROR_COUNT:  0
 ```
 
-## ✅ wake1032 13:01 · arm6 RUNNING (155/200, django-13810 active) · eval arm7 115/116 (~99% done) · key1 429 ~13:52 · key2 OK · all healthy
+## ✅ wake1033 13:13 · arm6 RUNNING (159/200, git fetch active) · eval arm7 RESTARTED (200 cases, 8 workers) · key1 429 ~13:52 · key2 OK · all healthy
+
+- **Stale BLOCKED cleared (again)**: "gateway down 9090 unreachable" was a false alarm again (:9090 decommissioned; :9100 gw_proxy_dual PID 3566007 HTTP 200 healthy on localhost, key2 returns valid response). Do NOT test :9090.
+- **Predict progress**: arm0-3/5/7/8 = 201 files each (DONE, 200/200). arm4 = 119 (81 pending, blocked — key1 429). arm6 = 159 (41 pending, RUNNING on key2). Total 1685/1800 (93.6%).
+- **arm6 health**: PID 2925077 (~93min elapsed). Last pred django-13837 @13:08 (5min ago, 5588B patch). Currently doing `git fetch --depth=1` for next case (PID 1212911, 341s, ACTIVE — git fetch can be slow). NOT stalled ✅. ~50s/case → 41 × 50s ≈ 34min → ETA ~13:47.
+- **Eval progress**: arm0=45/200 ✅, arm1=43 ✅, arm2=88 ✅, arm3=42 ✅, arm4=68 ✅ (partial 119 patches, will re-eval after predict completes), arm5=56 ✅, arm6=89 ✅ (partial 159 patches, will re-eval). **arm7 RESTARTED** (PID 1543593, prev eval PID 3184511 died when opencode timed out; killed leftover docker container django-10999; restarted 200 cases 8 workers at 13:12). arm8 pending in eval chain.
+- **Key status (13:10 watcher log)**: key1 (project) 429 (watcher polling every 30s, all showing 429). key2 (personal) OK (gw_proxy :9100 healthy, arm6 actively producing patches).
+- **Watcher** (PID 180243, `wait_and_restart_arms.sh`, uptime ~2h): armed for arm4 (81 pending) when key1 recovers. Polling every 30s.
+- **Day shift** (09:3x user order): personal key 1 arm + project key 2 arms = 3 arms max. Currently 1 arm (arm6 on key2). key1 429 → arm4 can't start. Only arm4+arm6 have pending; no 3rd arm needed (all others DONE). When key1 recovers ~13:52 → arm4 starts = 2 arms total.
+- **5min sliding window**: arm6 git fetch ACTIVE (341s, PID 1212911) → NOT stalled ✅. Last pred @13:08 (within 5min window). eval arm7 docker workers starting up.
+- **CPU/MEM**: arm6 git fetch 0.0% CPU / low RSS. eval arm7 22.7% CPU / 472MB RSS. All within limits (threshold: 8000% CPU / 50GB RSS).
 
 - **Stale BLOCKED cleared**: "gateway down 9090 unreachable" false alarm removed from top (recurring false alarm — :9090 decommissioned, :9100 gw_proxy_dual PID 3566007 healthy, key2 returns valid response). Do NOT test :9090.
 - **Predict progress**: arm0-3/5/7/8 = 201 files each (DONE, 200/200). arm4 = 119 (81 pending, blocked — key1 429). arm6 = 155 (45 pending, RUNNING on key2). Total 1674/1800 (93.0%).
