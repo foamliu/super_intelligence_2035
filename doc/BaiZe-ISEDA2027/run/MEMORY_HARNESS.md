@@ -2,13 +2,25 @@
 
 WAITING: 0
 ```
-PHASE:        9×200 run3 RUNNING · 64 pending (arm4=11+arm6=44+arm7=9) · 1742/1800 done (96.8%)
+PHASE:        9×200 run3 RUNNING · 63 pending (arm4=11+arm6=43+arm7=9) · 1743/1800 done (96.8%)
 已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS at run/reports/ · user order 21:2x COMPLETE
-当前动作:     wake1001 09:29 · stale BLOCKED cleared (false alarm :9090 old proxy) · arm6 only arm (PID2238659 day shift) · arm6 child django-13449 at 1699s/1800s (~101s left) · proxy :9100 HTTP 200 healthy · 5min=76 calls 1.3M tok on key1 (key2 over cap resets 11:31) · NOT stalled
-下一步:       arm6 continues day shift (key1 failover serving) · key2 resets 11:31 · 18:30 restart arm4+arm7 (project key night window) · post-run3: eval 9 arms + rerun empty patches + final report
+当前动作:     wake1002 09:35 · stale BLOCKED cleared · arm6 only arm (day shift) · arm6=157/200 child django-13512 at 246s/1800s · proxy :9100 HTTP 200 (1.9ms) · both keys 429ing but arm6 produces from cached ctx (last patch 09:31:43) · NOT stalled
+下一步:       arm6 continues day shift · key2 resets 11:31 · 18:30 restart arm4+arm7 (project key night window) · post-run3: eval 9 arms + rerun empty patches + final report
 阻塞:         无
 ERROR_COUNT:  0
 ```
+
+## ✅ wake1002 09:35 · run3 96.8% (1743/1800) · 63 pending (arm4=11 arm6=43 arm7=9) · arm6 day shift · proxy healthy · both keys 429 but arm6 producing from cache
+
+- **Stale BLOCKED cleared**: previous "gateway down 9090" was false alarm — :9090 is old per-arm proxy; :9100 dual-key proxy (PID 3566007, uptime 20h+) HTTP 200 on /v1/models (1.9ms). Healthy.
+- **5min sliding window**: 1 patch completed in last 5min (09:31:43, django-13449 patch=2780B wall=1800s). Both keys 429ing in proxy log but arm6 bun works from cached context between API calls — NOT stalled.
+- **Key status**: both keys 429ing (key1 project = coworkers consuming; key2 personal = over 5h cap, resets 11:31:54). Proxy failovers key2→key1. arm6 still produces patches.
+- **arm6 status**: 157/200 (43 pending). Child PID 1956567 (bun) on django-13512 at 246s/1800s, 7.8% CPU, 335MB RSS. Actively working.
+- **arm4 + arm7**: killed for day shift (arm4=189/200 11 pending, arm7=191/200 9 pending). Will restart at 18:30 night window on project key.
+- **ETA**: arm6 at ~6 cases/h → 43 remaining ≈ 7h → finish ~16:30. arm4+arm7 (20 cases) at night window <1h. Total run3 predict done ~19:30.
+- **Post-run3 plan**: eval 9 arms → rerun empty patches (same as 21:2x order for run2) → final 9×200 report.
+- **21:2x user order**: COMPLETE — v3 report at `reports/report_harness_9way_ablation_run2_v3_zh.html`, DEDUPE_PASS (900/900, dup_dropped=0).
+- **CPU/MEM**: bun 7.8% / 0.33GB. Load 24.74. All within limits (threshold: 8000% CPU / 50GB RSS).
 
 ## ✅ wake1001 09:29 · run3 96.8% (1742/1800) · 64 pending (arm4=11 arm6=44 arm7=9) · stale BLOCKED cleared · arm6 day shift · proxy healthy key1 serving
 
