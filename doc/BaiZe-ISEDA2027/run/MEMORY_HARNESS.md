@@ -1,15 +1,24 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-09 13:27:31)
 ```
 PHASE:        9×200 run3 · predict RUNNING (arm6 160/200 on key2, arm4 119/200 blocked key1-429) · eval arm7 RUNNING · 1686/1800 predict done (93.7%)
 已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS · run3 eval arm0-6 done (resolved: 45/43/88/42/68/56/89) · run3 predict 7 arms DONE (arm0-3,5,7,8=200/200)
-当前动作:     用户询问已回答（arm4 195→119 因 wake1019 删 77 个 429-affected 空patch文件）· arm6 RUNNING (PID 2925077, 160/200) · eval arm7 RUNNING · key1 429 resets ~30min · watcher PID 180243 armed for arm4 (81 pending)
-下一步:       key1 恢复 → watcher 启动 arm4 (81 pending, 2臂并行) → arm6 完成 → eval arm4+arm6 → eval arm8 → final 9×200 report
-阻塞:         key1 (project) 429 ~30min · key2 (personal) OK · eval is local
+当前动作:     wake1037: arm6 RUNNING (PID 2925077, 160/200, django-13933 in progress bun 2% CPU) · eval arm7 RUNNING (PID 1552159 78.7% CPU 27min) · key1 429 resets ~13:50 · watcher PID 180243 armed for arm4 (81 pending)
+下一步:       key1 恢复(~13:50) → watcher 启动 arm4 (81 pending, 2臂并行) → arm6 完成 → eval arm4+arm6 → eval arm8 → final 9×200 report
+阻塞:         key1 (project) 429 resets ~13:50 · key2 (personal) OK · eval is local
 ERROR_COUNT:  0
 ```
+
+## ✅ wake1037 13:42 · arm6 RUNNING (160/200, django-13933 active) · eval arm7 RUNNING (27min) · key1 429 ~13:50 · watcher armed · all healthy
+
+- **arm6**: PID 2925077 (7175s/~2h elapsed). Last pred django-13925 @13:20 (patch=1531B). Currently on django-13933 (run_single PID 2763309, bun PID 2763316 2.0% CPU 744s — ACTIVE ✅). 40 pending. ETA ~35min.
+- **eval arm7**: PID 1552159 (1632s/~27min, 78.7% CPU). 200 cases, 8 workers. swebench harness running.
+- **key1 (project)**: 429 — gateway says "等待13分钟22秒" → resets ~13:50. Watcher PID 180243 polling every 30s.
+- **key2 (personal)**: OK. gw_proxy :9100 PID 3566007 healthy.
+- **arm4**: 119/200 (81 pending). Blocked on key1 429. Will auto-start when key1 recovers via watcher.
+- **Day shift**: 3 arms max (personal 1 + project 2). Only arm4+arm6 have pending → max 2 arms when key1 recovers.
+- **CPU/MEM**: arm6 bun 2.0% / 213MB. eval arm7 78.7% / ~500MB. All within limits.
 
 ## ✅ 用户询问回答 (13:18) · arm4 195→119 根因 = wake1019 删除 77 个 429-affected 空patch文件
 
