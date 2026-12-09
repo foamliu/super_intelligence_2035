@@ -1,6 +1,8 @@
-WAITING: 0 — **🟢 训练长跑健康(iter≈436610/700k·step~7.7-8.0s·TFLOP~906-943·0NaN·0OOM·.12 8×100%/75GB+.29 8×96-100%/75GB·ckpt=436000·next=438000(~07:30)·next10k=440k(~11:48今日)·L1 430k=56.38%·L2 430k=18.17%·两autoqueue存活等440k·canary PASS(cursor_offset env确认·.29 ssh cmdline可见)·ETA~2027-01-03·下轮:等440k ckpt(~今日11:48)→L1+L2 eval**
+WAITING: 0 — **🟢 训练长跑健康(iter≈436665/700k·step~7.8-8.0s·TFLOP~906-943·0NaN·0OOM·.12 8×75-100%/75GB+.29 8×100%/75GB·ckpt=436000·next=438000(~07:26)·next10k=440k(~11:47今日)·L1 430k=56.38%·L2 430k=18.17%·两autoqueue存活等440k·canary PASS(cursor_offset env确认·.29 ssh cmdline可见)·ETA~2027-01-03·下轮:等440k ckpt(~今日11:47)→L1+L2 eval**
 
-> 📋 **#128000 心跳（04:24·12-10）· ✅ 训练健康·iter≈436610/700k·step~7.7-8.0s(avg~7.87s)·TFLOP~906-943·0NaN·0OOM** · .12 8×100%/75GB + .29 8×96-100%/75GB(master_addr=10.239.2.12·.12=rank0/.29=rank1·torchrun PID2003902+ssh PID1995247) · L1 autoqueue(PID3110126 alive·2d14h·等440k) · L2 autoqueue(PID2611414 alive·13h47m·等440k) · ckpt=436000(03:04落盘)·next=438000(~07:30)·next10k=440k(~12-10 11:48) · L1 430k=56.38%·L2 430k=18.17% · S1S2 overlap=4.1850%(#5300闭合) · canary PASS(BLEND_CURSOR_OFFSETS_JSON=120shard版确认·.29 ssh cmdline含cursor_offsets_350k_120shard.json) · TB活跃(04:22 mtime·18.2MB) · ETA~2027-01-03 · **下轮**:等440k ckpt(~今日11:48)→L1+L2 eval自动启动
+> 📋 **#129000 心跳（04:31·12-10）· ✅ 训练健康·iter≈436665/700k·step~7.8-8.0s(avg~7.85s)·TFLOP~906-943·0NaN·0OOM** · .12 8×75-100%/75GB + .29 8×100%/75GB(master_addr=10.239.2.12·.12=rank0/.29=rank1) · L1 autoqueue(PID3110126 alive·等440k) · L2 autoqueue(PID2611414 alive·等440k) · ckpt=436000(03:04落盘)·next=438000(~07:26)·next10k=440k(~12-10 11:47) · L1 430k=56.38%·L2 430k=18.17% · S1S2 overlap=4.1850%(#5300闭合) · canary PASS(BLEND_CURSOR_OFFSETS_JSON=120shard版确认) · ETA~2027-01-03 · **下轮**:等440k ckpt(~今日11:47)→L1+L2 eval自动启动
+
+> 📦 **#128000 心跳（04:24·12-10）· ✅ 训练健康·iter≈436610/700k·step~7.7-8.0s(avg~7.87s)·TFLOP~906-943·0NaN·0OOM** → 已归档
 
 > 📦 **#126000 心跳（04:14·12-10）· ✅ 训练健康·iter=436520/700k·loss1.485·step~7.8s·0NaN·0OOM** → 已归档
 
