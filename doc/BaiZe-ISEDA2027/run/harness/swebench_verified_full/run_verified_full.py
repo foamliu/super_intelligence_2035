@@ -314,6 +314,22 @@ def predict_one(harness: str, inst: dict, workdir: Path, data_dir: Path | None =
                     output_tokens = int(u["output_tokens"])
         except Exception:
             pass
+    if pred_out.exists():
+        try:
+            preds = json.loads(pred_out.read_text())
+            if preds:
+                prev_rerun_count = preds[0].get("_rerun_count", 0) or 0
+                preds[0]["_returncode"] = rc
+                preds[0]["_wall_s"] = round(wall, 1)
+                preds[0]["_rerun_done"] = True
+                preds[0]["_rate_limited"] = rate_limited
+                preds[0]["_quota_blocked"] = blocked
+                preds[0]["_timeout"] = timed_out
+                preds[0]["_retried"] = retried
+                preds[0]["_rerun_count"] = prev_rerun_count + 1
+                pred_out.write_text(json.dumps(preds, ensure_ascii=False))
+        except Exception:
+            pass
     return {"instance_id": iid, "harness": harness, "returncode": rc,
             "wall_s": round(wall, 1), "model_patch_len": patch_len,
             "quota_blocked": blocked, "rate_limited": rate_limited,
@@ -327,8 +343,8 @@ def predict_one(harness: str, inst: dict, workdir: Path, data_dir: Path | None =
 def is_predicted(harness: str, iid: str) -> bool:
     """Check if instance already has a valid prediction (checkpoint resume).
     Skip if patch is non-empty, OR if patch is empty but it's an ability issue
-    (no infra error indicators). Only retry empty patches that have infra error
-    fields (rc/returncode/error/classification=infra)."""
+    (already rerun with a real model attempt). Only retry empty patches that
+    look like 429-poison (silent exit, never called API)."""
     f = PRED_DIR / f"{harness}__{iid}.json"
     if not f.exists() or f.stat().st_size < 30:
         return False
@@ -341,6 +357,30 @@ def is_predicted(harness: str, iid: str) -> bool:
         if patch:
             return True
         # Empty patch — distinguish ability issue from infra failure
+
+        # If predict_one already augmented this file with _rerun_done,
+        # use that metadata to decide.
+        if rec.get("_rerun_done"):
+            wall = rec.get("_wall_s", 0) or 0
+            rc_val = rec.get("_returncode", 0) or 0
+            rate_limited = rec.get("_rate_limited", False)
+            quota_blocked = rec.get("_quota_blocked", False)
+            timed_out = rec.get("_timeout", False)
+            # If the run took >10s, the model actually ran (ability issue)
+            if wall > 10:
+                return True
+            # Silent exit (<10s) — might be 429-poison
+            # Allow rerun if rate-limited or quota-blocked, but cap at 2 reruns
+            rerun_count = rec.get("_rerun_count", 0) or 0
+            if rerun_count >= 2:
+                return True
+            if rate_limited or quota_blocked or rc_val != 0:
+                return False
+            # rc=0, wall<10, not rate-limited = silent exit without infra cause
+            # = likely ability issue (model started but produced nothing)
+            return True
+
+        # Legacy: no _rerun_done field (old prediction format)
         # 429-poison signature: cline exited rc=0 silently, never called API
         # → empty patch + usage absent or total_tokens==0. Treat as infra (rerun).
         usage = rec.get("usage")
@@ -352,9 +392,9 @@ def is_predicted(harness: str, iid: str) -> bool:
         infra_keys = {"rc", "returncode", "error", "classification", "timeout"}
         has_infra_indicator = any(k in rec for k in infra_keys)
         if has_infra_indicator:
-            rc = rec.get("rc", rec.get("returncode", 0))
+            rc_val = rec.get("rc", rec.get("returncode", 0))
             cls = rec.get("classification", "")
-            if rc != 0 or cls in ("infra", "blocked") or rec.get("error"):
+            if rc_val != 0 or cls in ("infra", "blocked") or rec.get("error"):
                 return False
         # rc=0, has tokens, no error = genuine ability issue → skip
         return True
