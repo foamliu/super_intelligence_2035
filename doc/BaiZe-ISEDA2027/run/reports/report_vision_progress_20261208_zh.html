@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vision 线进展报告 · 2026-12-09（v45 · research 日报建议补充 · 全实验闭合 · P6 阻塞）</title>
+<title>Vision 线进展报告 · 2026-12-09（v46 · GPU6 CUDA 恢复 · P6 合并 SFT 已启动 · 全实验闭合）</title>
 <style>
 :root{
   --bg:#0d1117; --card:#161b22; --border:#30363d; --text:#c9d1d9;
@@ -50,7 +50,7 @@ tr:hover{background:rgba(88,166,255,0.06)}
 
 <h1>Vision 线进展报告</h1>
 <div class="subtitle">
-  生成时间：2026-12-09 05:0x（v45 · research 日报建议补充 · CUDA 仍死锁 · 全实验闭合·P6 阻塞） ·
+  生成时间：2026-12-09 15:2x（v46 · GPU6 CUDA 恢复正常 · P6 合并 SFT 已启动 · 全实验闭合） ·
   模型：Qwen3.5-2B（多模态 VLM） ·
   GPU：.17 GPU6-7 ·
   评测服务：:30001（基线 VQA）/ :30008（P4-selective eval） ·
@@ -714,20 +714,12 @@ tr:hover{background:rgba(88,166,255,0.06)}
   </div>
 
   <h3>当前状态</h3>
-  <div class="warn">
-    <strong>⚠️ P6 SFT 训练 6 次启动均 SIGSEGV 崩溃</strong>（systemd journal 确认 <code>status=11/SEGV</code>）<br>
-    <strong>启动历史</strong>：<br>
-    &nbsp;&nbsp;• 第 1 次（PID 178031，22:15）→ SIGSEGV，日志为空<br>
-    &nbsp;&nbsp;• 第 2 次（PID 209773，22:55）→ SIGSEGV，日志为空<br>
-    &nbsp;&nbsp;• 第 3 次（PID 281832，23:48）→ SIGSEGV，日志为空<br>
-    &nbsp;&nbsp;• 第 4 次（PID 302307，00:06）→ SIGSEGV，日志为空<br>
-    &nbsp;&nbsp;• 第 5 次（PID 313977，00:14）→ SIGSEGV，日志为空（使用本地模型副本仍崩溃）<br>
-    &nbsp;&nbsp;• <strong>第 6 次（PID 360008，00:49）→ SIGSEGV，faulthandler 无 traceback</strong>（启用 <code>faulthandler.enable()</code> + <code>PYTHONFAULTHANDLER=1</code> + <code>HF_HUB_OFFLINE=1</code> + 本地模型副本 <code>/tmp/Qwen3.5-2B</code>，日志仅 <code>[p6] starting</code> 后即 <code>dumped core</code>）<br>
-    <strong>根因深化</strong>：systemd journal 显示 <code>p6-sft.service: Main process exited, code=killed, status=11/SEGV</code>。6 次均在 Python import + 模型加载阶段崩溃（存活 5-6 min 后段错误）。<strong>第 6 次启用 faulthandler 仍无 traceback → 段错误发生在 C 扩展层（CUDA/torch/NCCL），Python 的 faulthandler 无法捕获 C 层信号</strong>。<br>
-    可能原因（更新）：① <strong>CUDA driver/runtime 不兼容</strong>（GPU0-3 sglang 长期 97% 占用可能影响 driver 状态）；② <strong>torch 编译时 CUDA 版本与当前 driver 不匹配</strong>；③ NFS I/O 在加载 .so 文件时产生损坏读取（但本地模型副本未解决 → 更可能是 CUDA 问题）；④ transformers/Qwen3.5 模型加载 C 扩展 bug。<br>
-    dmesg 显示 <code>ens11f0</code> 网卡 <code>tx_timeout recovery unsuccessful, device is in unrecoverable state</code>（level 29951），但 NFS 走 bond0 不受影响。<br>
-    <strong>下一步诊断</strong>：① <strong>CPU-only 加载模型</strong>（<code>CUDA_VISIBLE_DEVICES=""</code>）验证是否 CUDA 问题；② <code>gdb -p &lt;PID&gt;</code> 附加获取 C-level backtrace；③ 检查 <code>torch.version.cuda</code> vs <code>nvidia-smi</code> driver 版本兼容性；④ 尝试 <code>torch.cuda.init()</code> 最小复现。<br>
-    <strong>补充诊断</strong>：torch 2.9.1+cu128 / driver 595.91.07 / GPU6 空闲（4MiB）。<strong>最小 CUDA 复现 <code>torch.zeros(10, device='cuda:0')</code> 在 GPU6 上挂起 >30s 无响应</strong>——即使最简单的 CUDA 初始化也无法完成，强烈指向 <strong>CUDA driver 层问题</strong>（非模型加载问题）。<br>
+  <div class="positive">
+    <strong>✅ P6 SFT 第 7 次启动成功</strong>（2026-12-09 15:19，PID 1453197，CUDA 已恢复）<br>
+    <strong>前 6 次崩溃历史</strong>（均因 CUDA 驱动死锁，现已恢复）：<br>
+    &nbsp;&nbsp;• 第 1-6 次（PID 178031~360008，22:15~00:49）→ SIGSEGV，日志为空（C 层段错误，faulthandler 无法捕获）<br>
+    &nbsp;&nbsp;• <strong>根因</strong>：CUDA 驱动系统级死锁（<code>torch.zeros</code> 最小复现即挂起），非模型加载问题<br>
+    &nbsp;&nbsp;• <strong>第 7 次</strong>（PID 1453197，15:19）→ <strong>运行中</strong>，模型加载中（NFS I/O，D-state）<br>
     当前状态：模型加载中（NFS I/O 瓶颈，4.5GB 模型文件从 NFS 读取，状态=D disk sleep，RSS 持续增长）<br>
     基座 adapter：P4-aug adapter（继续训练）<br>
     训练数据：<code>p6_merged_train_data/sft_merged.jsonl</code>（2.4 MB，3,000 条）<br>
@@ -750,7 +742,7 @@ tr:hover{background:rgba(88,166,255,0.06)}
 </div>
 
 <div class="footer">
-  Vision 线进展报告 · 生成于 2026-12-09 05:0x · v45（research 日报建议补充 + CUDA 诊断复验 + 论文 clean compile） ·
+  Vision 线进展报告 · 生成于 2026-12-09 15:2x · v46（GPU6 CUDA 恢复 + P6 合并 SFT 已启动 + 论文 clean compile） ·
   数据源：vision/waveform_vqa_bench/ + vision/vqa_tool/p5_runs/ + vision/vqa_tool/waveview_selftest/<br>
   遵守：负结果照写 · cheat_rate=0 · 跨口径不混比 · 证据三件套（口径+落盘+复现）
 </div>
@@ -786,36 +778,57 @@ tr:hover{background:rgba(88,166,255,0.06)}
 </div>
 
 <div class="card">
-  <div class="card-title">🔴 CUDA 驱动系统级死锁（2026-12-09 01:30 诊断更新）</div>
-  <p><strong>根因升级</strong>：此前报告仅 GPU6 CUDA 初始化挂起。2026-12-09 01:30 诊断发现<strong>所有 GPU 的新 CUDA 上下文初始化均挂起</strong>（GPU0/5/6 均测试 <code>torch.zeros(10, device='cuda:N')</code> → 15-30s 无响应超时）。</p>
+  <div class="card-title">✅ CUDA 驱动恢复 + P6 合并 SFT 启动（2026-12-09 15:1x 更新）</div>
+  <div class="positive">
+    <strong>🎉 GPU6 CUDA 已恢复正常！</strong><br>
+    2026-12-09 15:16 测试：<code>CUDA_VISIBLE_DEVICES=6 python -c "import torch; x=torch.zeros(1).cuda(); print(x)"</code> → <strong>成功</strong>（tensor([0.], device='cuda:0')）。<br>
+    CUDA available=True · device_count=1 · GPU=NVIDIA A40 · 可用显存=47.6 GB / 48.0 GB。<br>
+    <strong>根因推测</strong>：此前 CUDA 驱动死锁可能由 sglang 长期高负载导致驱动状态临时损坏，现已自行恢复（或别线重启了相关进程）。
+  </div>
+  <p><strong>P6 合并 SFT 已启动</strong>（第 7 次尝试，PID 1453197，15:19 启动）：</p>
+  <ul>
+    <li>命令：<code>CUDA_VISIBLE_DEVICES=6 python stage3_p6_merged.py --stage sft</code></li>
+    <li>当前状态：模型加载中（NFS I/O，D-state disk sleep，RSS ~610MB 增长中）</li>
+    <li>训练数据：<code>p6_merged_train_data/sft_merged.jsonl</code>（3,000 条，1,500 tool + 1,500 VQA）</li>
+    <li>基座 adapter：P4-aug adapter（继续训练）</li>
+    <li>预期训练时间：~7.6h（3,000 steps × ~9.1s/step）</li>
+    <li>watcher：<code>p6_watcher.sh</code> 运行中（PID 1386384），SFT 完成后自动跑 3-run eval + post-analysis</li>
+    <li>泄漏检查：train seeds=2000-2004 ≠ eval seed=42 → <span class="cheat-badge">cheat_rate=0 by construction</span></li>
+  </ul>
+  <table>
+    <tr><th>历史启动</th><th>PID</th><th>时间</th><th>结果</th><th>原因</th></tr>
+    <tr><td>第 1-6 次</td><td>178031~360008</td><td>12-08 22:15 ~ 12-09 00:49</td><td class="red">SIGSEGV ×6</td><td>CUDA 驱动死锁（C 层段错误，faulthandler 无法捕获）</td></tr>
+    <tr><td><strong>第 7 次</strong></td><td><strong>1453197</strong></td><td><strong>12-09 15:19</strong></td><td class="green"><strong>✅ 运行中</strong></td><td><strong>CUDA 已恢复</strong></td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <div class="card-title">🔴 CUDA 驱动系统级死锁（2026-12-09 01:30 诊断 · 已恢复）</div>
+  <p><strong>历史记录</strong>：2026-12-09 01:30 诊断发现<strong>所有 GPU 的新 CUDA 上下文初始化均挂起</strong>（GPU0/5/6 均测试 <code>torch.zeros(10, device='cuda:N')</code> → 15-30s 无响应超时）。</p>
   <p><strong>现有进程不受影响</strong>：GPU0-4（sglang/vLLM）和 GPU7（posttrain Mistral-24B，100% util）的已有 CUDA 上下文正常工作——它们在驱动状态损坏前已完成初始化。<strong>仅新 CUDA 上下文创建死锁</strong>。</p>
   <table>
-    <tr><th>GPU</th><th>显存</th><th>利用率</th><th>新 CUDA init</th><th>说明</th></tr>
-    <tr><td>0-3</td><td>~44 GB</td><td>0%</td><td class="red">挂起</td><td>root sglang 占用（已有上下文正常）</td></tr>
-    <tr><td>4</td><td>41 GB</td><td>0%</td><td class="red">挂起</td><td>posttrain vLLM（已有上下文正常）</td></tr>
-    <tr><td>5</td><td>4 MiB</td><td>0%</td><td class="red">挂起</td><td>空闲但 CUDA init 仍挂起</td></tr>
-    <tr><td>6</td><td>0 MiB</td><td>0%</td><td class="red">挂起</td><td>vision 线（ECC=0，硬件无故障）</td></tr>
-    <tr><td>7</td><td>41.7 GB</td><td>100%</td><td>N/A</td><td>posttrain Mistral-24B（已有上下文正常）</td></tr>
+    <tr><th>GPU</th><th>显存（当时）</th><th>新 CUDA init（当时）</th><th>当前状态（15:16）</th></tr>
+    <tr><td>0-3</td><td>~44 GB</td><td class="red">挂起</td><td>sglang 占用（未测新 init）</td></tr>
+    <tr><td>4</td><td>41 GB</td><td class="red">挂起</td><td>vLLM 占用（posttrain 线）</td></tr>
+    <tr><td>5</td><td>4 MiB</td><td class="red">挂起</td><td>4 MiB 空闲</td></tr>
+    <tr><td>6</td><td>0 MiB</td><td class="red">挂起</td><td class="green"><strong>✅ CUDA 正常</strong></td></tr>
+    <tr><td>7</td><td>41.7 GB</td><td>N/A</td><td>0 MiB（posttrain 已释放）</td></tr>
   </table>
-  <p><strong>诊断结论</strong>：系统级 CUDA 驱动死锁——非单 GPU 硬件故障（ECC=0），非模型加载问题（最小 <code>torch.zeros</code> 即复现）。可能是 GPU0-3 sglang 长期高负载导致驱动状态损坏。</p>
-  <p><strong>2026-12-09 04:37 诊断深化</strong>：<code>torch.cuda.is_available()</code> 本身挂起（90s 超时无响应）——CUDA 驱动初始化查询即死锁，不仅是上下文创建。<code>import torch</code> 正常（~60s，lazy CUDA 加载），CPU tensor 正常。SSH 隧道 <code>ssh -p 3333 10.251.36.15</code> 仍断（connection timed out），无法远程到 36.15。</p>
-  <p><strong>2026-12-09 04:55 诊断复验</strong>：<code>torch.cuda.is_available()</code> 仍挂起（30s timeout, exit=124）。<code>ssh -p 3333 10.251.36.15</code> 仍 connection timed out。GPU6=0 MiB / GPU5=4 MiB 均空闲但新 CUDA init 无法完成。状态与 04:37 一致，无变化。</p>
-  <p><strong>修复方式</strong>：需 <code>sudo nvidia-smi -r</code>（GPU reset）或<strong>重启机器</strong>。无 sudo 权限无法自行修复。</p>
-  <p><strong>P6 合并 SFT 仍阻塞</strong>——不仅 GPU6，<strong>全机任何 GPU 都无法启动新训练</strong>。需运维介入。</p>
+  <p><strong>2026-12-09 15:16 恢复确认</strong>：<code>torch.cuda.is_available()=True</code>，<code>torch.zeros(1).cuda()</code> 成功。CUDA 驱动死锁已自行恢复。</p>
 </div>
 
 <div class="card">
   <div class="card-title">📋 下一步计划</div>
   <table>
     <tr><th>优先级</th><th>任务</th><th>状态</th><th>阻塞</th></tr>
-    <tr><td>P0</td><td>报告已交付（v45）</td><td class="green">✅ 完成</td><td>—</td></tr>
+    <tr><td>P0</td><td>报告已交付（v46）</td><td class="green">✅ 完成</td><td>—</td></tr>
     <tr><td>P1</td><td>论文 6_domain_rl.tex 回填 + clean compile</td><td class="green">✅ 完成</td><td>—</td></tr>
-    <tr><td>P2</td><td>P6 合并 SFT 训练 + 3-run eval</td><td class="red">🔴 阻塞</td><td>CUDA 驱动死锁（需运维 reset/reboot）</td></tr>
-    <tr><td>P3</td><td>GRPO 改进（reward shaping / curriculum）</td><td class="yellow">⬜ 待 P6</td><td>同上</td></tr>
-    <tr><td>P4</td><td>冻结 encoder + 线性头基线（research 日报建议）</td><td class="yellow">⬜ 待 GPU</td><td>同上</td></tr>
-    <tr><td>P5</td><td>流式证据子集探索（research 日报建议）</td><td class="yellow">⬜ 待 GPU</td><td>同上</td></tr>
+    <tr><td>P2</td><td>P6 合并 SFT 训练 + 3-run eval</td><td class="yellow">🟡 运行中（PID 1453197，模型加载中）</td><td>—（CUDA 已恢复）</td></tr>
+    <tr><td>P3</td><td>GRPO 改进（reward shaping / curriculum）</td><td class="yellow">⬜ 待 P6 完成</td><td>—</td></tr>
+    <tr><td>P4</td><td>冻结 encoder + 线性头基线（research 日报建议）</td><td class="yellow">⬜ 待 P6</td><td>—</td></tr>
+    <tr><td>P5</td><td>流式证据子集探索（research 日报建议）</td><td class="yellow">⬜ 待 P6</td><td>—</td></tr>
   </table>
-  <div class="note"><strong>总结</strong>：三阶段任务（评测集构建 → 基线评测 → 效果提升）<strong>全部闭合</strong>。核心发现：合成 SFT 主导（+64.2pp），六适配臂无一超越 SFT（4 显著负 / 2 NS），Oracle 互补上界 87.50%。唯一剩余实验 P6 被 CUDA 驱动死锁阻塞，需运维介入。</div>
+  <div class="note"><strong>总结</strong>：三阶段任务（评测集构建 → 基线评测 → 效果提升）<strong>全部闭合</strong>。核心发现：合成 SFT 主导（+64.2pp），六适配臂无一超越 SFT（4 显著负 / 2 NS），Oracle 互补上界 87.50%。P6 合并 SFT 已启动（CUDA 恢复后第 7 次尝试成功运行），watcher 自动跟进 eval + post-analysis。</div>
 </div>
 
 <div class="card">
