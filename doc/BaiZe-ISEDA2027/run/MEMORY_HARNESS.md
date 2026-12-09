@@ -1,15 +1,25 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-09 08:50:54)
 ```
-PHASE:        9×200 run3 RUNNING · 75 pending (arm4=16+arm6=47+arm7=12) · 1725/1800 done (95.8%)
+PHASE:        9×200 run3 RUNNING · 72 pending (arm4=16+arm6=45+arm7=11) · 1728/1800 done (96.0%)
 已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS at run/reports/ · user order 21:2x COMPLETE
-当前动作:     wake995 08:49 · 3 arms running (arm4 PID46191=184/200, arm6 PID2238659=153/200, arm7 PID67200=188/200) · proxy :9100 HTTP 200 · 5min=206 calls 4.77M tok NOT stalled(last=1s ago) · both keys serving · latest pred arm4=django-14122(73s) arm6=django-13410(5s) arm7=django-14238(128s)
-下一步:       09:30 transition (~41min): kill arm4+arm7 keep arm6 (1 arm day shift personal key) · post-run3: eval 9 arms + rerun empty patches + final report
+当前动作:     wake996 08:53 · 3 arms alive (arm4 PID46191=184/200, arm6 PID2238659=155/200, arm7 PID67200=189/200) · proxy :9100 HTTP 200 (0.002s) · 429 storm both keys (daytime pattern) but arms still producing (latest pred 08:48-08:49, children active) · 09:30 transition in ~37min
+下一步:       09:30 transition: kill arm4+arm7 keep arm6 (1 arm day shift personal key) · post-run3: eval 9 arms + rerun empty patches + final report
 阻塞:         无
 ERROR_COUNT:  0
 ```
+
+## ✅ wake996 08:53 · run3 96.0% (1728/1800) · 72 pending (arm4=16 arm6=45 arm7=11) · proxy :9100 HTTP 200 · 429 storm both keys (arms still alive)
+
+- **Stale BLOCKED cleared (again)**: :9090 is old per-arm proxy not in use; :9100 dual-key proxy (PID 3566007, uptime 19.5h) HTTP 200 (0.002s). The 08:50 BLOCKED was a false alarm from checking wrong port.
+- **3 arms RUNNING**: arm4 (PID 46191, 184/200, 16 pending, child=django-14122 ~4min), arm6 (PID 2238659, 155/200, 45 pending, child=django-13417), arm7 (PID 67200, 189/200, 11 pending, child=django-14311). All children actively running (bun ~10-12% CPU).
+- **429 storm**: both keys 429ing in proxy log (last 40 non-exception lines all 429s). Daytime pattern — coworkers on project key, personal key over cap. Arms still producing because bun processes work from cached context between API calls; rate slowed but NOT zero (latest preds 08:48-08:49, 4-5min ago).
+- **5min sliding window**: borderline — 429 storm started ~08:50, arms' latest predictions at 08:48-08:49. Children still alive (ps confirmed). If next wake finds 0 new predictions across all 3 arms → stalled, reduce concurrency.
+- **09:30 transition** (~37min away): kill arm4+arm7 (project key arms), keep arm6 (most pending=45, personal key, 1 arm day shift). arm7(11) + arm4(16) may finish before 09:30 at current slow rate.
+- **Run3 empty patches** (from wake994): arm0=128 arm1=130 arm2=65 arm3=125 arm4=77 arm5=110 arm6=24 arm7=83 arm8=109. High rates due to 429 storms — will need rerun after predict completes (same pattern as 21:2x order for run2).
+- **21:2x user order**: COMPLETE — v3 report at `reports/report_harness_9way_ablation_run2_v3_zh.html`, DEDUPE_PASS (900/900, dup_dropped=0).
+- **CPU/MEM**: max bun ~12% / 0.3GB. Load normal. All within limits (threshold: 8000% CPU / 50GB RSS).
 
 ## ✅ wake995 08:49 · run3 95.8% (1725/1800) · 75 pending (arm4=16 arm6=47 arm7=12) · proxy :9100 HTTP 200 · 5min=206 calls NOT stalled
 
