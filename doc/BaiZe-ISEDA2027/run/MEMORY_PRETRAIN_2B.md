@@ -1,6 +1,8 @@
-WAITING: 0 — **🟢 训练长跑健康(iter=433331/700k·step~7.9s·0NaN·16GPU全活(.12 8×89-100%+.29 8×96-100%)·ckpt=432000(18:13落盘)·next=434000(~22:45)·L1 430k=56.38%·L2 430k=18.17%·两autoqueue存活等440k·cursor offset verified·ETA~2027-01-03·下轮:等440k ckpt(~明日12:10)→L1+L2 eval**
+WAITING: 0 — **🟢 训练长跑健康(iter=433392/700k·step~7.9s·loss1.531·grad-norm0.081·0NaN·16GPU全活(.12 8×75-100%+.29 8×92-100%)·ckpt=432000(18:13落盘)·next=434000(~22:36)·L1 430k=56.38%·L2 430k=18.17%·两autoqueue存活等440k·cursor offset verified·ETA~2027-01-03·下轮:等440k ckpt(~明日12:00)→L1+L2 eval**
 
-> 📋 **#90900 心跳（21:10）· ✅ 训练健康·等440k ckpt** · iter=433331/700k(step avg=7.89s·loss1.45-1.58·grad-norm0.0808·0NaN) · .12 8×89-100%/75GB + .29 8×96-100%/75GB · ckpt=432000(18:13)·next=434000(~22:45)·next10k=440k(~明日12:10) · L1 autoqueue(PID3110126 alive·等440k) · L2 autoqueue(PID2611414 alive·等440k) · L1 430k=56.38%·L2 430k=18.17% · S1S2 overlap=4.1850%(#5300闭合) · **下轮**:等440k ckpt(~明日12:10)→L1+L2 eval自动启动
+> 📋 **#91100 心跳（21:15）· ✅ 训练健康·等440k ckpt** · iter=433392/700k(TB@21:15·loss1.531·grad-norm0.081·step avg=7.8-8.1s·0NaN) · .12 8×75-100%/75GB + .29 8×92-100%/75GB · ckpt=432000(18:13)·next=434000(~22:36)·next10k=440k(~明日12:00) · L1 autoqueue(PID3110126 alive·等440k) · L2 autoqueue(PID2611414 alive·等440k) · L1 430k=56.38%·L2 430k=18.17% · S1S2 overlap=4.1850%(#5300闭合) · **下轮**:等440k ckpt(~明日12:00)→L1+L2 eval自动启动
+
+> 📋 **#90900 心跳（21:10）· ✅ 训练健康·等440k ckpt** · iter=433331/700k(step avg=7.89s·loss1.45-1.58·grad-norm0.0808·0NaN) · .12 8×89-100%/75GB + .29 8×96-100%/75GB · ckpt=432000(18:13)·next=434000(~22:45)·next10k=440k(~明日12:10) · L1 autoqueue(PID3110126 alive·等440k) · L2 autoqueue(PID2611414 alive·等440k) · L1 430k=56.38%·L2 430k=18.17% · S1S2 overlap=4.1850%(#5300闭合) · **下轮**:等440k ckpt(~明日12:10)→L1+L2 eval自动启动 → 已归档
 
 > 📦 **#90700 心跳（21:08）· ✅ 训练健康·等440k ckpt** · iter≈433300/700k(step~8.1s·0NaN·16GPU全活) · ckpt=432000(18:13)·next=434000(~22:45)·next10k=440k(~明日12:10) · L1 autoqueue(PID3110126 alive) · L2 autoqueue(PID2611414 alive) · step~8.1s略升(data S3分词I/O·data自有限流令处理) · L1 430k=56.38%·L2 430k=18.17% · S1S2 overlap=4.1850%(#5300闭合) · **下轮**:等440k ckpt(~明日12:10)→L1+L2 eval自动启动 → 已归档
 
