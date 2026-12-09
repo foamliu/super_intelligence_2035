@@ -14,7 +14,7 @@ WAITING: 1
 > - **S3 token 合计**：209.27B (4源: 72.89+35.81+29.75+70.81) + 264B (UFW-L3) = ~473.3B / 1.5T 目标 (31.5%)（4:4:2 = web 600B / code 600B / math 300B）
 > - **resume 前清理**：20 个 partial .bin（无 idx/json）需删除后从对应 shard 重新分词
 > - **限流令执行记录**：① R3320 Dec9 17:30: 第一轮(8w→4w, 4w→2w) ② R3340 Dec9 17:42: avg10=7.96s → 第二轮(4w→2w, 2w→1w) ③ R3340 Dec9 17:50: avg10=8.001s ≥8.0 → **暂停全部**.
-> - **S2 训练健康**（实测 Dec9 19:36）：ckpt iter_0432000(18:13落盘), iter≈432614/700k, 16 GPU(.12 8×97-100%+.29 8×81-98%) ~75GB/卡, step~7.77-8.12s(L2 eval mbpp 运行中 PID3892869, 非S3分词), loss=1.4715, 0NaN. ETA~2027-01-03. next ckpt=434000(~22:30).
+> - **S2 训练健康**（实测 Dec9 19:42）：ckpt iter_0432000(18:13落盘), iter≈432614/700k, 8 GPU(.12) 69-100% util ~75GB/卡, torchrun PID2003902 + 4× pretrain_launcher PID2011677-680 running since Dec07. **L2 eval mbpp 已结束**（无 mbpp 进程，之前导致 step 偏高的 PID3892869 已退出），step 应回落~7.7s. ETA~2027-01-03. next ckpt=434000(~22:30).
 > - **磁盘**：/nas_inference 18T used/28T free (40%), /nas_train 184T/24T free(89%), /nas_user 91T/23T free(81%).
 > - **下一步**：等 S2 训练完成(~2027-01-03)后恢复 S3 分词，从低并发(2w total)开始，逐步加并发并监控 step time.
 
@@ -71,8 +71,8 @@ WAITING: 1
 ```
 PHASE:        S3 分词已暂停（按用户令，等 S2 训练完成后恢复）
 已完成:       S3 调研报告(HTML+JSON+TSV) · UFW-L3去重验证0.0% · UFW-L3 symlink · D1+D2全部完成 · S3部分分词(FW 93/590=72.89B, Code-nothink 24/309=35.81B, Math 48/1184=70.81B, think-v0 20/352=29.75B) · UFW-L3(264B). 总~473.3B/1.5T(31.5%). 限流两轮后avg10≥8.0→暂停(Dec9 17:55).
-当前动作:     R3756 Dec9 19:37：监控轮。S3分词保持暂停（0 tokeniz进程, 产物完整: FW 93json/101bin/93idx+8partial, code-nothink 24/28/24+4partial, think-v0 20/24/20+4partial, math 48/56/48+5partial; 20个partial .bin无idx/json=kill残留,resume时重跑). UFW-L3 symlink intact(154 idx). S2训练健康(ckpt=iter_0432000 18:13落盘, iter~432614/700k, 16GPU .12 8×97-100%+.29 8×81-98% ~75GB, loss=1.4715, 0NaN, step~7.77-8.12s, ETA~2027-01-03). ⚠️ step偏高主因=L2 eval mbpp运行中(PID3892869 .12, 非S3分词已暂停), eval结束后step应回落~7.7s. next ckpt=434000(~22:30). 磁盘: /nas_inference 18T/28T(40%), /nas_train 184T/24T(89%), /nas_user 91T/23T(81%). 无异常.
-下一步:       等S2训练完成(~2027-01-03)后恢复S3分词，从低并发(2w total)开始逐步加并发并监控step time. 恢复后先清理20个partial .bin(无idx/json), 再继续分词剩余shard(FW 497/590, Code 285/309, Math 1136/1184, think-v0 332/352).
+当前动作:     R3760 Dec9 19:42：监控轮。S3分词保持暂停（0 tokeniz进程, 产物完整: FW 93json/101bin/93idx+8partial, code-nothink 24/28/24+4partial, think-v0 20/24/20+4partial, math 48/56/48+8partial; partial .bin无idx/json=kill残留,resume时重跑). UFW-L3 symlink intact(154 idx). S2训练健康(ckpt=iter_0432000 18:13落盘, iter~432614/700k, 8GPU .12 69-100% ~75GB, torchrun+4×pretrain_launcher running, ETA~2027-01-03). **L2 eval mbpp 已结束**（PID3892869 已退出），step 应回落~7.7s. next ckpt=434000(~22:30). 磁盘: /nas_inference 18T/28T(40%), /nas_train 184T/24T(89%), /nas_user 91T/23T(81%). 无异常.
+下一步:       等S2训练完成(~2027-01-03)后恢复S3分词，从低并发(2w total)开始逐步加并发并监控step time. 恢复后先清理partial .bin(无idx/json), 再继续分词剩余shard(FW 497/590, Code 285/309, Math 1136/1184, think-v0 332/352).
 阻塞:         S3分词被用户令暂停（等S2训练完成~2027-01-03后恢复）
 ERROR_COUNT:  0
 ```
