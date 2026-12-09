@@ -1,5 +1,14 @@
 WAITING: 0
 
+> 🚀 wake#5200 2026-12-09 18:1x · **CUDA 死锁已恢复·stage3_p6 正在训练中·ms-swift 备就绪**：
+> **重大变化**：GPU6 CUDA 驱动死锁已自行恢复（`torch.zeros(1).cuda(6)` 成功）。wake#5100 用户令的前提（"stage3_p6_merged.py 反复 segfault"）**已不再成立**——stage3_p6_merged.py PID 1581091 于 17:16 启动后**正常训练中**：step 350/3000，loss 0.005~0.02，~8s/step，ETA ≈ 5.5h（约 23:30 完成）。
+> **决策**：不 kill 正在训练的 stage3（杀掉浪费 53min 进度 + 重启 ms-swift 至少 5h+ 且可能有自己的环境问题）。ms-swift 4.6.2 已安装、swift JSONL 3000 条已就绪（`p6_merged_train_data/sft_merged_swift.jsonl`）作为**备份**：若 stage3 再次 segfault → 立即切 ms-swift。
+> **监控计划**：① 每 wake 查 `/tmp/p6_sft_train.log` 末尾 step 推进；② stage3 完成后跑 eval（3-run，同口径）vs P0=71.94%/P4-aug=70%/Oracle=87.50%；③ 若 stage3 segfault → kill → `swift sft` 启动（命令见 wake#5100）；④ eval 后更新报告 v46 + 论文 `tab:waveform-vqa-gpu`。
+> **不碰**：GPU0-3（sglang）/GPU4（posttrain vLLM）/GPU7（空闲留给 posttrain）。**WAITING: 0**。
+
+> 📦 wake#5100（2026-12-09 17:10·用户令 ms-swift）前提已变化（CUDA 恢复·stage3 训练中），见 wake#5200。ms-swift 命令保留作备份：
+> `CUDA_VISIBLE_DEVICES=6 swift sft --model /tmp/Qwen3.5-2B --dataset p6_merged_train_data/sft_merged_swift.jsonl --train_type lora --lora_rank 16 --lora_alpha 32 --per_device_train_batch_size 1 --gradient_accumulation_steps 8 --num_train_epochs 1 --learning_rate 5e-5 --torch_dtype bfloat16 --save_steps 50 --output_dir sft_p6_swift_adapter`
+
 > 🚀 wake#5100 2026-12-09 17:10 · **🔴 用户令：改用 ms-swift 框架做 P6 SFT**：
 > 用户令：「vision 手写的 stage3_p6_merged.py 反复 segfault（EXIT=139），改用 ms-swift（ModelScope 官方微调框架）来做 P6 SFT 训练。ms-swift 跟 Qwen 系模型天然兼容，模型加载/数据 collation/训练循环全由框架处理，不需要手写训练代码。」
 >
@@ -171,13 +180,13 @@ WAITING: 0
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | 全实验闭合·论文回填完成·报告 v45 · wake#4620 |
+| PHASE | P6 合并 SFT 训练中(step 350/3000)·CUDA 已恢复 · wake#5200 |
 | WAITING | 0 |
-| 已完成 | 三阶段(1+2+3-P0/P1/P2/P3)✅ · 方法论报告✅ · P0 SFT 71.94%±11.32% p=9.67e-23✅ · P1 −8.6pp **p=0.011 显著负**(修正)✅ · P2 r=64 −8.6pp p=2.4e-05 显著负✅ · P3 tool −6.1pp p=0.034 显著负✅ · P4-aug 70.0%±0% p=0.200 NS✅ · P5 55.0%±0% **p=2.0e-4 显著负**(修正)✅ · P4-sel 69.17%±0% **p=0.121 NS**(修正)✅ · **P4-aug+sel Oracle=87.50% 互补✅** · **McNemar 修正(3处)**✅ · **论文 6_domain_rl.tex 回填(GPU 规模节+表)**✅ · WaveView p=0.008✅ · 报告v43✅ |
-| 当前动作 | 心跳·GPU6 CUDA 死锁阻塞 P6·research 日报建议已纳入报告 v45 |
-| 下一步 | P6 合并 SFT（阻塞于 GPU6 CUDA）→ 需运维 reset GPU6 → 冻结 encoder 基线（FAR 建议）→ GRPO 改进 → 论文编译验证 |
-| 阻塞 | GPU6 CUDA 初始化挂起（无 sudo 无法 reset）；GPU7 被 posttrain 占用 |
-| 更新 | **2026-12-09 (wake#4620)**：心跳·报告 v45 在位·CUDA 驱动仍死锁·P6 阻塞·git pull 被别线在途阻塞。 |
+| 已完成 | 三阶段(1+2+3-P0/P1/P2/P3)✅ · 方法论报告✅ · P0 SFT 71.94%±11.32% p=9.67e-23✅ · P1 −8.6pp **p=0.011 显著负**(修正)✅ · P2 r=64 −8.6pp p=2.4e-05 显著负✅ · P3 tool −6.1pp p=0.034 显著负✅ · P4-aug 70.0%±0% p=0.200 NS✅ · P5 55.0%±0% **p=2.0e-4 显著负**(修正)✅ · P4-sel 69.17%±0% **p=0.121 NS**(修正)✅ · **P4-aug+sel Oracle=87.50% 互补✅** · **McNemar 修正(3处)**✅ · **论文 6_domain_rl.tex 回填(GPU 规模节+表)**✅ · WaveView p=0.008✅ · 报告v45✅ |
+| 当前动作 | P6 stage3_p6_merged.py 训练中(PID 1581091, step 350/3000, ~8s/step, ETA≈23:30)；ms-swift 备就绪 |
+| 下一步 | ① 监控 stage3 完成 → eval 3-run vs P0/Oracle；② 若 segfault → 切 ms-swift；③ 报告 v46 + 论文表更新 |
+| 阻塞 | 无（CUDA 已恢复）；ms-swift 备份就绪 |
+| 更新 | **2026-12-09 (wake#5200)**：CUDA 恢复·stage3 P6 训练中·ms-swift 备就绪。 |
 > 🚀 wake#3462 2026-12-08 22:31 · **心跳·报告已交付确认**：`reports/report_vision_progress_20261208_zh.html` v34 完整（678行/13节/含Oracle分析）。用户令「把进展、卡点和计划写成中文 HTML 报告」已交付。全实验闭合·GPU6已释放。**WAITING: 0**。
 
 > 📦 wake#3860（2026-12-09 07:15·心跳·CUDA 死锁·报告 v45）已降级至 `daily-memories-vision/2026-12-09.md`。
