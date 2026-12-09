@@ -1,15 +1,24 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-09 16:48:27)
 ```
-PHASE:        9×200 run3 · predict RUNNING (arm4 126/200 + arm6 169/200, both ACTIVE) · eval ALL 9 arms DONE (45/43/88/42/68/56/89/70/59) · 1706/1800 predict (94.8%)
+PHASE:        9×200 run3 · predict RUNNING (arm4 128/200 + arm6 171/200, both ACTIVE) · eval ALL 9 arms DONE (45/43/88/42/68/56/89/70/59) · 1708/1800 predict (95.0%)
 已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS · run3 eval arm0-8 done · run3 predict 7 arms DONE (arm0-3,5,7,8=201/200)
-当前动作:     wake1052: 复核 arm4=126(126 has_patch,0 empty,0 zero-tok) arm6=169(169 has_patch,0 empty,0 zero-tok) both RUNNING · is_predicted() 429-fix confirmed at run_verified_full.py:343-361 · stale BLOCKED :9090 line cleared (9090 retired, 9100 live)
-下一步:       arm4(74 pending)+arm6(31 pending) predict 续跑 → 完成后 re-eval arm4+arm6 → final 9×200 report
+当前动作:     wake1053: arm4=128(latest pred @17:02 django-11734, run_single PID 1222848 on django-11815 626s ACTIVE) arm6=171(latest pred @16:57 pytest-10356, run_single PID 864379 on pytest-5262 934s ACTIVE) · :9100 HTTP 200 · stale BLOCKED :9090 line removed
+下一步:       arm4(72 pending)+arm6(29 pending) predict 续跑 → 完成后 re-eval arm4+arm6 → final 9×200 report · 18:30 夜间窗口启动项目级 key 额外臂
 阻塞:         无 · :9100 gw_proxy_dual PID 3566007 HTTP 200 healthy (9090 retired)
 ERROR_COUNT:  0
 ```
+
+## ✅ wake1053 17:11 · arm4=128(+2) arm6=171(+2) both ACTIVE · :9100 HTTP 200 · stale BLOCKED :9090 actually removed · 101 pending total
+
+- **arm4**: PID 370617 (~3.3h). 128/200, 72 pending. Latest pred django-11734 @17:02 (134B). run_single PID 1222848 on django-11815 (626s — bun PID 1222882 2.2% CPU ACTIVE ✅).
+- **arm6**: PID 2925077 (~5.5h). 171/200, 29 pending. Latest pred pytest-10356 @16:57 (4001B). run_single PID 864379 on pytest-5262 (934s — bun PID 864379 0.4% CPU ACTIVE ✅).
+- **Key**: :9100 gw_proxy_dual PID 3566007 HTTP 200 healthy (curl verified). Log shows only BrokenPipe/ConnectionReset (client disconnects, normal), no 429.
+- **Stale BLOCKED actually removed**: wake1052 commit message claimed "cleared" but line 4 still had it. Now actually deleted.
+- **Day shift (09:30-18:30)**: 3 arms max (personal 1 + project 2). Only arm4+arm6 have pending → 2 arms is max possible (7 other arms 201/200 DONE). Will add project arms at 18:30 night shift.
+- **ETA**: 101 pending ÷ ~2 cases/10min/arm × 2 arms ≈ ~8.4h (night shift 18:30 adds more concurrency → faster).
+- **用户询问 4 问答案**（wake1039-1052 已完整回答，本轮复核仍成立）: 见 wake1052 条目。
 
 ## ✅ wake1052 16:45 · 复核 arm4=126 arm6=169 both RUNNING · is_predicted() 429-fix confirmed · stale BLOCKED cleared
 
