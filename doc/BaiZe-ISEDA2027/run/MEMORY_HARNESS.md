@@ -1,17 +1,36 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-<!-- HEALTH: live gateway = :9100 (gw_proxy_dual PID 3566007). :9090 is RETIRED but has a port-forward to :9100 (HTTP 200). Do NOT restart :9090. -->
+<!-- HEALTH: live gateway = :9100 (gw_proxy_dual PID 1565519, RESTARTED 02:00 after 36h stale conns). Old PID 3566007 KILLED. -->
 ```
-PHASE:        9×200 run3 · Phase-0 429-poison rerun 8 arms PARALLEL (arm4 RESTARTED) · Qiming Phase-1 glue scripts READY · run3 report script READY
+PHASE:        9×200 run3 · Phase-0 429-poison rerun 8 arms PARALLEL (arm4 FIXED missing HARNESS_MODEL) · Qiming Phase-1 glue scripts READY · run3 report script READY
 已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS · run3 eval arm0-8 done · user inquiry 4Q answered · is_predicted() patched · Qiming env prep (bun 1.4.5 + clone + install + typecheck + 71 tests pass) · Qiming glue scripts (run_qiming_predict.py + run_qiming_eval.py) · gen_report_9way_200_run3.py written + tested
-当前动作:     wake1101 01:38: arm4 predict DIED (~01:27 last file write), RESTARTED (PID 333277, 24 pending). 8 arms RUNNING (0,1,2,3,4,5,7,8). 662 rerun_needed. arm6 DONE. All traffic on key=1 (project HTTP 200). key=2 (personal) still 429. gw_proxy HTTP 200 (port 9100). 4 files/5min / 7 in 10min → NOT stalled. Throughput ~42 files/h. ETA ~15.8h.
+当前动作:     wake1102 02:02: gw_proxy RESTARTED (old PID 3566007 had stale conns after 36h, API calls hanging). arm4 RESTARTED with HARNESS_MODEL=deepseek-v4-flash (was missing → defaulted to glm-5.3-flash → 429 on every case). 8 arms RUNNING (0,1,2,3,4,5,7,8). 653 rerun_needed. arm6 DONE. 30 API calls/5min after restart. ETA ~15h.
 下一步:       monitor 8 arms → 全 9 臂 200/200 + 0 empty → 重评 9 臂 → run gen_report_9way_200_run3.py → final 9×200 report → Phase 1 Qiming canary + batch
-阻塞:         无 · ETA ~16h (662 cases)；report ETA ~12-10 17:30
+阻塞:         无 · ETA ~15h (653 cases)；report ETA ~12-10 17:00
 ERROR_COUNT:  0
 ```
 
-## ✅ wake1101 01:38 · arm4 RESTARTED after die · 8 arms RUNNING · 662 remaining · 4 files/5min · NOT stalled · ETA ~16h
+## ✅ wake1102 02:02 · gw_proxy RESTARTED + arm4 HARNESS_MODEL fixed · 653 remaining · 30 API calls/5min · ETA ~15h
+
+- **gw_proxy RESTART**: old PID 3566007 (36h old) had stale connections → API calls hanging (0 files/5min). Direct upstream test OK (HTTP 200). Killed old, started new PID 1565519. After restart: 30 API calls/5min, 280K tokens → working.
+- **arm4 FIX**: arm4 was failing on EVERY case (quota-blocked, 2-3s silent exits) because env was missing `HARNESS_MODEL=deepseek-v4-flash` → defaulted to `glm-5.3-flash` → upstream rejected. Fixed by adding `HARNESS_MODEL=deepseek-v4-flash` to env. arm4 now PID 2082506, child running 125s+ (vs 2-3s before fix). Also killed old arm4 zombie PID 333284 + child 1944928.
+- **429-poison rerun PROGRESS** (Python scan 02:02):
+  | arm | has_patch | empty | pending | rerun_needed | status |
+  |:--|:--|:--|:--|:--|:--|
+  | 0 | 89 | 111 | 0 | 111 | active (4min) |
+  | 1 | 88 | 112 | 0 | 112 | active (3min) |
+  | 2 | 149 | 51 | 0 | 51 | STALE 25min (long case?) |
+  | 3 | 87 | 113 | 0 | 113 | STALE 29min (long case?) |
+  | 4 | 177 | 21 | 2 | 23 | active (3min, FIXED) |
+  | 5 | 111 | 89 | 0 | 89 | STALE 17min (long case?) |
+  | 6 | 199 | 1 | 0 | 1 | **DONE ✅** |
+  | 7 | 135 | 65 | 0 | 65 | active (4min) |
+  | 8 | 112 | 88 | 0 | 88 | active (5min) |
+  | **TOTAL** | **1147** | **651** | **2** | **653** | **ETA ~15h** |
+- **Gateway**: gw_proxy_dual PID 1565519 alive. Port 9100 HTTP 200. 30 API calls/5min, 280K tokens. key=1 (project) working.
+- **Phase-0 workflow**: 全 9 臂 200/200 + 0 empty → 重评 9 臂 → `python3 gen_report_9way_200_run3.py` → commit+push → `git show origin/main:` verify.
+- **Qiming Phase-1** prep done, blocked on Phase-0 per user令 (「没做完不许起 Qiming」).
 
 - **arm4 RESTART**: arm4 predict proc had died (last file write 01:27, no proc found). Restarted with env: ZHULONG_THINKING=low, ZHULONG_COMPACTION=basic, PRED_SUBDIR=predictions_ablate_4_run3. PID=333277, 24 pending (14 empty + 10 missing). Log: /tmp/run3_arm4_restart.log. Confirmed running: "predict zhulong-policy: workers=1 pending=24 (serial)".
 - **429-poison rerun PROGRESS** (Python scan 01:38, list-aware JSON parse, individual case files only):
