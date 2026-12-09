@@ -1,12 +1,12 @@
 #!/bin/bash
-# night_mode_switch.sh — Switch between day (1-arm personal key) and night (7-arm dual key) modes
+# night_mode_switch.sh — Switch between day (3-arm: 2 project + 1 personal) and night (7-arm dual key) modes
 #
 # Usage:
 #   bash night_mode_switch.sh start    # 18:30: start project key 6 arms + keep personal key 1 arm
-#   bash night_mode_switch.sh stop     # 09:30: stop project key arms, keep personal key 1 arm
+#   bash night_mode_switch.sh stop     # 09:30: keep 2 project key arms (9100-9101) + 1 personal key arm (9106) = 3 arms
 #   bash night_mode_switch.sh status   # show current mode
 #
-# Day mode (09:30-18:30): personal key only, 1 arm serial on port 9106
+# Day mode (09:30-18:30): 2 project key arms (9100-9101) + 1 personal key arm (9106) = 3 arms (2026-12-09 user令)
 # Night mode (18:30-09:30): project key 6 arms (9100-9105) + personal key 1 arm (9106)
 
 set -uo pipefail
@@ -189,19 +189,45 @@ start)
   ;;
 
 stop)
-  echo "=== Night mode STOP $(date) ==="
-  echo "Killing project key arm runners (on ports 9100-9105 only, NOT 9106)..."
+  echo "=== Night mode STOP (day mode: 3 arms = 2 project + 1 personal) $(date) ==="
+  echo "Killing project key arm runners on ports 9102-9105 (keeping 9100-9101 for daytime)..."
   for pid in $(pgrep -f "predictions_ablate_.*_run3" 2>/dev/null); do
     p=$(tr '\0' '\n' < /proc/$pid/environ 2>/dev/null | grep "^GW_PROXY_PORT=" | cut -d= -f2)
-    if [[ "$p" =~ ^910[0-5]$ ]]; then
+    if [[ "$p" =~ ^910[2-5]$ ]]; then
       echo "  killing PID=$pid (port=$p)"
       kill $pid 2>/dev/null || true
     fi
   done
 
-  echo "Killing project key gw_proxy (ports 9100-9105)..."
-  for port in 9100 9101 9102 9103 9104 9105; do
+  echo "Killing project key gw_proxy on ports 9102-9105 (keeping 9100-9101)..."
+  for port in 9102 9103 9104 9105; do
     fuser -k ${port}/tcp 2>/dev/null || true
+  done
+
+  echo "Ensuring project key gw_proxy on ports 9100-9101..."
+  for port in 9100 9101; do
+    if ! ss -tlnp 2>/dev/null | grep -q ":${port} "; then
+      usage_log="/tmp/gw_proxy_usage_day_${port}.jsonl"
+      start_gw_proxy "$port" "$PROJECT_KEY" "$PROJECT_UPSTREAM" "$usage_log"
+    else
+      echo "  gw_proxy:$port already UP (project key)"
+    fi
+  done
+
+  echo "Ensuring arms on ports 9100-9101 (project key, daytime)..."
+  for port in 9100 9101; do
+    if ! is_arm_on_port "$port"; then
+      NEXT_ARM=$(find_next_pending_arm)
+      if [ -n "$NEXT_ARM" ]; then
+        echo "  next pending arm=$NEXT_ARM -> port $port"
+        start_arm "$NEXT_ARM" "$port"
+        sleep 5
+      else
+        echo "  no pending arms left for port $port"
+      fi
+    else
+      echo "  arm already running on $port, keeping it"
+    fi
   done
 
   echo "Ensuring personal key gw_proxy on port 9106..."
@@ -225,7 +251,7 @@ stop)
     fi
   fi
 
-  echo "=== Day mode resumed $(date) ==="
+  echo "=== Day mode resumed (3 arms: 2 project + 1 personal) $(date) ==="
   ;;
 
 status)
