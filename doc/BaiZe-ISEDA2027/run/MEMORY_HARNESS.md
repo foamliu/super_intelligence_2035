@@ -1,35 +1,35 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-<!-- HEALTH: live gateway = gw_proxy_dual PID 1565519, alive 6750s+. 8 predict processes RUNNING. -->
+<!-- HEALTH: live gateway = gw_proxy_dual PID 1565519, alive 7160s+. 8 predict processes RUNNING. key2(personal) exhausted 100.7% 5h, all traffic on key1(project) 11.6% 5h. -->
 ```
 PHASE:        9×200 run3 · Phase-0 429-poison rerun 8 arms RUNNING · arm6 DONE · Qiming Phase-1 glue scripts READY · run3 report script READY
 已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS · run3 eval arm0-8 done · user inquiry 4Q answered · is_predicted() patched · Qiming env prep (bun 1.4.5 + clone + install + typecheck + 71 tests pass) · Qiming glue scripts (run_qiming_predict.py + run_qiming_eval.py) · gen_report_9way_200_run3.py written + tested
-当前动作:     wake1114 03:48: 8 arms RUNNING (0,1,2,3,4,5,7,8). arm6 DONE (199 has_patch, 1 ability_fail). 579 empty remaining. 1221/1800 has_patch. +9 since wake1113 (6min) = ~90/h (burst). Gateway: gw_proxy_dual PID 1565519 alive 6750s. All arms active (<10m last file). arm8 on long case django-13121 (23min, timeout 30min). ETA ~12-10 19:00~21:00.
+当前动作:     wake1115 03:58: 8 arms RUNNING (0,1,2,3,4,5,7,8). arm6 DONE (199 has_patch, 1 ability_fail). 577 empty remaining. 1223/1800 has_patch. Gateway healthy (48 req/5min all key1). key2(personal) exhausted 100.7% 5h → all traffic on key1(project) 11.6% 5h. All arms active (<17m last file). arm4 on long case django-11728 (14min). ETA ~12-10 19:00~21:00.
 下一步:       monitor 8 arms → 全 9 臂 200/200 + 0 poison → 重评 9 臂 → run gen_report_9way_200_run3.py → final 9×200 report → Phase 1 Qiming canary + batch
-阻塞:         无（processes healthy, gateway healthy, all arms active）
+阻塞:         无（processes healthy, gateway healthy, all arms active, key1 budget plenty 88% remaining）
 ERROR_COUNT:  0
 ```
 
-## ✅ wake1114 03:48 · 8 arms RUNNING · arm6 DONE · 579 empty · 1221/1800 has_patch · ETA ~12-10 19:00~21:00
+## ✅ wake1115 03:58 · 8 arms RUNNING · arm6 DONE · 577 empty · 1223/1800 has_patch · ETA ~12-10 19:00~21:00
 
-- **429-poison rerun PROGRESS** (Python scan 03:48, excluding combined prediction files):
-  | arm | has_patch | empty | last_file | status |
+- **429-poison rerun PROGRESS** (Python scan 03:58, list-unwrapped):
+  | arm | has_patch | empty | last_file_age | status |
   |:--|:--|:--|:--|:--|
-  | 0 | 96 | 104 | 1m ago | active |
-  | 1 | 97 | 103 | 3m ago | active |
-  | 2 | 161 | 39 | 5m ago | active |
-  | 3 | 97 | 103 | 2m ago | active |
-  | 4 | 185 | 15 | 9m ago | active |
-  | 5 | 127 | 73 | 8m ago | active |
-  | 6 | 199 | 1 | 519m ago | **DONE ✅** (1 ability_fail: django-11749) |
-  | 7 | 143 | 57 | 3m ago | active |
-  | 8 | 117 | 83 | 23m ago | active (long case django-13121, PID 3887318 alive 23min, timeout 30min) |
-  | **TOTAL** | **1221** | **579** | | **ETA ~12-10 19:00~21:00** |
-- **Progress since wake1113 (03:42)**: +9 has_patch in 6min. Rate variable (burst after slower period).
-- **Gateway**: gw_proxy_dual PID 1565519 alive (6750s+). Port 9100 responding (403 on /health = alive). Both keys active.
-- **Per-arm logs** (logs_doubao_pro/ablate_*_run3_429rerun.log): arm0 last 03:17, arm1 last 03:45, arm2 last 03:43, arm3 last 03:46, arm5 last 03:40, arm7 last 03:45, arm8 last 03:25. arm4 uses ablate_4_run3.log (last 10:52 12-09, but process alive PID 1080262 + child producing patches).
-- **ETA**: 579 empty. Night rate ~20-42/h (varies by case difficulty). 09:30 daytime switch (3 arms) extends ETA to ~12-10 19:00~21:00.
+  | 0 | 96 | 104 | 529s | active |
+  | 1 | 97 | 103 | 650s | active |
+  | 2 | 161 | 39 | 774s | active |
+  | 3 | 97 | 103 | 235s | active |
+  | 4 | 185 | 15 | 1008s | active (long case django-11728) |
+  | 5 | 127 | 73 | 993s | active (long case django-12708) |
+  | 6 | 199 | 1 | 31611s | **DONE ✅** (1 ability_fail: django-11749) |
+  | 7 | 143 | 57 | 687s | active |
+  | 8 | 118 | 82 | 170s | active (django-13121 done, now django-13128) |
+  | **TOTAL** | **1223** | **577** | | **ETA ~12-10 19:00~21:00** |
+- **Progress since wake1114 (03:48)**: +2 has_patch in 10min. Rate variable (many arms on long cases).
+- **Gateway**: gw_proxy_dual PID 1565519 alive (7160s+). 48 req/5min (all key1). 102 req/10min. 0 429 in 5min window. key1(project) 5h rolling = 57.8M/500M = 11.6%. key2(personal) 5h rolling = 100.7M/100M = 100.7% EXHAUSTED → all traffic routing to key1.
+- **Per-arm logs** (logs_doubao_pro/ablate_*_run3_429rerun.log): arm0 last 03:47, arm1 03:45, arm2 03:43, arm3 03:52, arm5 03:40, arm7 03:45, arm8 03:53. arm4 log stale (10:52 12-09) but process alive PID 1080262+child producing patches.
+- **ETA**: 577 empty. Night mode (18:30-09:30). Rate variable ~30-40 cases/h when all arms active. 09:30 daytime switch (3 arms) extends ETA to ~12-10 19:00~21:00.
 - **Phase-0 workflow**: 全 9 臂 200/200 + 0 poison → 重评 9 臂 → `python3 gen_report_9way_200_run3.py` → commit+push → `git show origin/main:` verify.
 - **Old eval results** (eval_ablate_*_run3*.json from 12-09 11:24–13:50) are INVALID (分母不齐), must re-eval after rerun completes.
 - **Qiming Phase-1** prep done (bun 1.4.5 + clone + glue scripts run_qiming_predict.py + run_qiming_eval.py), blocked on Phase-0 per user令 (「没做完不许起 Qiming」).
