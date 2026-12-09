@@ -5,7 +5,9 @@
 
 WAITING: 0
 
-> 🟢 **wake1401（2026-12-10 06:1x · 心跳 · 全量复验 PASS · GPU4-5 FREE · 隧道/RAG/MCP UP · loop PID 1492310 存活 · 无活跃任务 · 主线阻塞 pretrain ckpt ETA≈2027-01-03）**：全量复验：loop✅(PID1492310)/GPU4=0MiB FREE✅/GPU5=4MiB FREE✅/RAG:9003=200✅/MCP:18888=listening✅/tunnel:3333=TCP OPEN✅。origin/main 63f892276c(pretrain iter~436k)。任务书无新令。**状态不变：所有活跃令闭合，无活跃任务。**
+> 🟢 **wake1402（2026-12-10 06:2x · 心跳 · 全量复验 PASS · GPU4-5 FREE · 隧道/RAG/MCP UP · loop PID 1492310 存活 · 无活跃任务 · 主线阻塞 pretrain ckpt ETA≈2027-01-03）**：全量复验：loop✅(PID1492310)/GPU4=0MiB FREE✅/GPU5=4MiB FREE✅/RAG:9003=UP✅/MCP:18888=UP✅/tunnel:3333=TCP OPEN✅。origin/main 3133f5178a(vision wake#7200)。任务书无新令。**状态不变：所有活跃令闭合，无活跃任务。**
+
+> 📦 **wake1401（2026-12-10 06:1x · 心跳 · 全量复验 PASS · GPU4-5 FREE · 隧道/RAG/MCP UP · loop PID 1492310 存活 · 无活跃任务 · 主线阻塞 pretrain ckpt ETA≈2027-01-03）**：全量复验：loop✅(PID1492310)/GPU4=0MiB FREE✅/GPU5=4MiB FREE✅/RAG:9003=200✅/MCP:18888=listening✅/tunnel:3333=TCP OPEN✅。origin/main 63f892276c(pretrain iter~436k)。任务书无新令。**状态不变：所有活跃令闭合，无活跃任务。**
 
 > 📦 **wake1383-1400（2026-12-10 03:53–06:00 · 心跳 · 全量复验 PASS · 均已被取代）**→ 要点：多轮 git merges；GPU4-5 FREE；tunnel/RAG/MCP UP；pretrain iter~436.7-437.3k；状态不变。
 
