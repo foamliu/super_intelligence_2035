@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vision 线进展报告 · 2026-12-10（v92 · P6 合并 SFT 训练完成 3000/3000 · eval 进行中 · 全实验闭合）</title>
+<title>Vision 线进展报告 · 2026-12-10（v93 · P6 eval run1@61/120 全 pass · 全实验闭合）</title>
 <style>
 :root{
   --bg:#0d1117; --card:#161b22; --border:#30363d; --text:#c9d1d9;
@@ -50,7 +50,7 @@ tr:hover{background:rgba(88,166,255,0.06)}
 
 <h1>Vision 线进展报告</h1>
 <div class="subtitle">
-  生成时间：2026-12-10 01:35（v92 · P6 合并 SFT 训练完成 3000/3000 · eval 进行中 · 全实验闭合） ·
+  生成时间：2026-12-10 02:30（v93 · P6 eval run1@61/120 全 pass · 全实验闭合） ·
   模型：Qwen3.5-2B（多模态 VLM） ·
   GPU：.17 GPU6-7 ·
   评测服务：:30001（基线 VQA）/ :30008（P4-selective eval） ·
@@ -572,9 +572,12 @@ tr:hover{background:rgba(88,166,255,0.06)}
 <!-- 12. 阻塞与下一步 -->
 <h2>12. 阻塞与下一步</h2>
 <div class="card">
-  <div class="card-title">当前状态：P6 训练完成 · eval 进行中 · 全实验闭合 ✅</div>
+  <div class="card-title">当前状态：P6 eval run1 进行中 61/120 · 全 pass · 全实验闭合 ✅</div>
   <div class="positive" style="margin-bottom:14px">
     <strong>✅ P6 SFT 训练完成（3000/3000 steps, loss=0.0311, ~7.1h）</strong>——adapter 已保存，eval 正在运行（PID 2351184）。
+  </div>
+  <div class="positive" style="margin-bottom:14px">
+    <strong>🟢 P6 eval run 1 进展：61/120（50.8%）</strong>，目前<strong>全部 [ok] 通过</strong>（含 L1/L2/L3 各层级），~24s/q，ETA 3-run ≈ 03:30。
   </div>
   <div class="positive" style="margin-bottom:14px">
     <strong>✅ P4-selective 3-run 完成 + post-analysis 闭合</strong>：69.17% ± 0%（3-run 完全一致），McNemar vs P0 b=22/c=12/p=0.121 <strong>不显著</strong>（§14 修正）。rise_edge_count 77.78%、fall_edge_count 100%——首次突破所有前序实验的 0% 持续弱点。
@@ -584,7 +587,7 @@ tr:hover{background:rgba(88,166,255,0.06)}
   </div>
   <table>
     <tr><th>阻塞项</th><th>状态</th><th>影响</th><th>预计解除</th></tr>
-    <tr><td>P6 eval（3-run + McNemar）</td><td><span class="badge badge-yellow">进行中</span></td><td>eval PID 2351184 运行中（模型加载阶段），预计 ~2h 完成</td><td>~2026-12-10 03:30</td></tr>
+    <tr><td>P6 eval（3-run + McNemar）</td><td><span class="badge badge-yellow">进行中</span></td><td>run 1 @ 61/120 全 pass（PID 2351184），ETA 3-run ≈ 03:30</td><td>~2026-12-10 03:30</td></tr>
     <tr><td>BaiZe-MLLM 训完</td><td><span class="badge badge-gray">等待</span></td><td>正式基座未就绪，当前用 Qwen3.5-2B 替身</td><td>未知（不在 vision 线控制内）</td></tr>
   </table>
 
@@ -719,7 +722,8 @@ tr:hover{background:rgba(88,166,255,0.06)}
     <strong>Adapter 已保存</strong>：<code>sft_p6_merged_adapter/adapter_model.safetensors</code>（41.7 MB）<br>
     <strong>训练参数</strong>：基座=P4-aug adapter 继续训练 · rank=16 / alpha=32 · lr=5e-5 · epochs=1 · 3000 条（1500 tool + 1500 VQA）<br>
     <strong>泄漏检查</strong>：train seeds = 2000-2004，eval seed = 42 → <span class="cheat-badge">cheat_rate = 0 by construction</span><br>
-    <strong>P6 Eval 进行中</strong>（PID 2351184，2026-12-10 01:34 启动，模型加载中）<br>
+    <strong>P6 Eval 进行中</strong>（PID 2351184，2026-12-10 01:34 启动）<br>
+    &nbsp;&nbsp;• <strong>run 1 进度：61/120（50.8%），目前全部 [ok] 通过</strong>，~24s/q<br>
     &nbsp;&nbsp;• 命令：<code>CUDA_VISIBLE_DEVICES=6 python stage3_p6_merged.py --stage eval --port 30009 --n-runs 3 --gpu 6</code><br>
     &nbsp;&nbsp;• 评测方式：P4-selective 路由（9 技能 tool-ON / 9 技能 tool-OFF）<br>
     &nbsp;&nbsp;• 预期产出：<code>p6_merged_3run_summary.json</code> + <code>p6_vs_p0_comparison.json</code>（McNemar vs P0）<br>
@@ -746,7 +750,7 @@ tr:hover{background:rgba(88,166,255,0.06)}
 </div>
 
 <div class="footer">
-  Vision 线进展报告 · 生成于 2026-12-10 01:35 · v92（P6 合并 SFT 训练完成 3000/3000 · eval 进行中 · 论文 clean compile） ·
+  Vision 线进展报告 · 生成于 2026-12-10 02:30 · v93（P6 eval run1@61/120 全 pass · 论文 clean compile） ·
   数据源：vision/waveform_vqa_bench/ + vision/vqa_tool/p5_runs/ + vision/vqa_tool/waveview_selftest/<br>
   遵守：负结果照写 · cheat_rate=0 · 跨口径不混比 · 证据三件套（口径+落盘+复现）
 </div>

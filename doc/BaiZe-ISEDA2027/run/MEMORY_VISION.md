@@ -1,11 +1,11 @@
 WAITING: 0
 
-> 🚀 wake#7000 2026-12-10 02:0x · **P6 eval 进行中·run1@39/120·报告 v92 在位·research 日报 12-10 已读**：
-> P6 eval PID 2351184 运行中（01:34 启动），run 1/3 进度 39/120，~24s/q，ETA 全部 3-run ≈ 03:30。git 已 pull 到最新（origin/main）。报告 `reports/report_vision_progress_20261208_zh.html` v92（859 行/63KB）在位准确。全实验闭合·论文 clean compile·用户令「写中文 HTML 进展报告」持续维护中。
+> 🚀 wake#7050 2026-12-10 02:30 · **P6 eval run1@61/120 全 pass·报告 v93 已更新**：
+> P6 eval PID 2351184 运行中（01:34 启动），run 1/3 进度 61/120（50.8%），**目前全部 [ok] 通过**（L1/L2/L3 各层级），~24s/q，ETA 全部 3-run ≈ 03:30。报告 `reports/report_vision_progress_20261208_zh.html` v93（861 行/63KB）已更新（eval 进度 + 状态表）。
 > **2026-12-10 research 日报 vision 建议**（来源 `doc/personal-watch/run/research/daily/2026-12-10.html`）：arXiv:2612.13312 token 选择器（加权重建误差/log-det 增益/方差缩放距离）在 WaveView 波形图上做 5%/10%/25% token 预算对比——跨模型免调参迁移，成本低。**待 P6 eval 完成后评估纳入**。
-> **下一步**：① P6 eval 完成 → 收集 3-run + McNemar vs P0 → 更新报告 v93 + 论文表；② GRPO 改进；③ token 选择器实验（research 日报建议）。**WAITING: 0**。
+> **下一步**：① P6 eval 完成 → 收集 3-run + McNemar vs P0 → 更新报告 + 论文表；② GRPO 改进；③ token 选择器实验（research 日报建议）。**WAITING: 0**。
 
-> 📦 wake#6950（2026-12-10 01:35·P6 SFT 训练完成·eval 启动·报告 v92）已降级至 `daily-memories-vision/2026-12-09.md`。
+> 📦 wake#7000（2026-12-10 02:0x·P6 eval run1@39/120·报告 v92）已降级至 `daily-memories-vision/2026-12-09.md`。
 
 > 📦 wake#6450（2026-12-09 23:10·心跳·P6 step 2350·报告 v82）已降级至 `daily-memories-vision/2026-12-09.md`。
 
@@ -195,13 +195,13 @@ WAITING: 0
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | P6 eval 进行中(PID 2351184, run1@39/120) · wake#7000 |
+| PHASE | P6 eval 进行中(PID 2351184, run1@61/120 全 pass) · wake#7050 |
 | WAITING | 0 |
-| 已完成 | 三阶段(1+2+3-P0/P1/P2/P3)✅ · 方法论报告✅ · P0 SFT 71.94%±11.32% p=9.67e-23✅ · P1 −8.6pp **p=0.011 显著负**(修正)✅ · P2 r=64 −8.6pp p=2.4e-05 显著负✅ · P3 tool −6.1pp p=0.034 显著负✅ · P4-aug 70.0%±0% p=0.200 NS✅ · P5 55.0%±0% **p=2.0e-4 显著负**(修正)✅ · P4-sel 69.17%±0% **p=0.121 NS**(修正)✅ · **P4-aug+sel Oracle=87.50% 互补✅** · **McNemar 修正(3处)**✅ · **论文 6_domain_rl.tex 回填(GPU 规模节+表)**✅ · WaveView p=0.008✅ · **P6 SFT 训练完成(3000/3000)**✅ · 报告v92✅ |
-| 当前动作 | P6 eval 进行中(PID 2351184, 3-run × 120题, P4-selective 路由)；预计 ~2h 完成 |
-| 下一步 | ① P6 eval 完成 → 收集 3-run + McNemar vs P0 → 更新报告 v93 + 论文表；② GRPO 改进；③ 方案 A/F 升级 |
-| 阻塞 | 无（P6 eval 运行中，无阻塞） |
-| 更新 | **2026-12-10 (wake#7000)**：P6 eval 进行中(run1@39/120)·报告 v92 在位·research 日报 12-10 已读(token 选择器建议)。 |
+| 已完成 | 三阶段(1+2+3-P0/P1/P2/P3)✅ · 方法论报告✅ · P0 SFT 71.94%±11.32% p=9.67e-23✅ · P1 −8.6pp **p=0.011 显著负**(修正)✅ · P2 r=64 −8.6pp p=2.4e-05 显著负✅ · P3 tool −6.1pp p=0.034 显著负✅ · P4-aug 70.0%±0% p=0.200 NS✅ · P5 55.0%±0% **p=2.0e-4 显著负**(修正)✅ · P4-sel 69.17%±0% **p=0.121 NS**(修正)✅ · **P4-aug+sel Oracle=87.50% 互补✅** · **McNemar 修正(3处)**✅ · **论文 6_domain_rl.tex 回填(GPU 规模节+表)**✅ · WaveView p=0.008✅ · **P6 SFT 训练完成(3000/3000)**✅ · 报告v93✅ |
+| 当前动作 | P6 eval 进行中(PID 2351184, run1@61/120 全 pass, 3-run × 120题, P4-selective 路由)；ETA ~03:30 |
+| 下一步 | ① P6 eval 完成 → 收集 3-run + McNemar vs P0 → 更新报告 + 论文表；② GRPO 改进；③ token 选择器实验 |
+| 阻塞 | 无（P6 eval 运行中，run1 全 pass） |
+| 更新 | **2026-12-10 (wake#7050)**：P6 eval run1@61/120 全 pass·报告 v93 更新·research 日报 12-10 已读(token 选择器建议)。 |
 > 🚀 wake#3462 2026-12-08 22:31 · **心跳·报告已交付确认**：`reports/report_vision_progress_20261208_zh.html` v34 完整（678行/13节/含Oracle分析）。用户令「把进展、卡点和计划写成中文 HTML 报告」已交付。全实验闭合·GPU6已释放。**WAITING: 0**。
 
 > 📦 wake#3860（2026-12-09 07:15·心跳·CUDA 死锁·报告 v45）已降级至 `daily-memories-vision/2026-12-09.md`。
