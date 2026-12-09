@@ -3,15 +3,37 @@
 WAITING: 0
 <!-- HEALTH: live gateway = :9100 (gw_proxy_dual PID 3566007). :9090 is RETIRED but has a port-forward to :9100 (HTTP 200). Do NOT restart :9090. -->
 ```
-PHASE:        9×200 run3 · Phase-0 429-poison rerun 8 arms PARALLEL (report NOT tonight) · Qiming Phase-1 PREP done
-已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS · run3 eval arm0-8 done · user inquiry 4Q answered · is_predicted() patched · Qiming env prep (bun 1.4.5 + clone + install + typecheck + 71 tests pass + docs/benchmarks.md read)
-当前动作:     wake1079 22:40: 8 predict procs RUNNING (8 run_single children active). arm4=175/200 (25 pending + 9 poison). arm6 DONE (200 has_patch/0 poison). 691 poison + 16 ability_fail + 25 pending = ~708 remaining. 30min窗口=27 cases → ~54/h. gw_proxy_dual PID 3566007 alive (33h). key2(personal) carrying 91 reqs/5min, key1(project) intermittent ConnReset. ETA ~13h → 9×200 final report NOT tonight (如实报 ETA，不凑数).
-下一步:       monitor 8 arms → crash 则 serial_arm_runner.sh 重启 → 全 9 臂 200/200 + 0 poison → 重评 9 臂 → final 9×200 report → Phase 1 Qiming batch (env ready)
-阻塞:         无 · ETA ~13h (708 cases / ~54 cases/h)；report NOT tonight
+PHASE:        9×200 run3 · Phase-0 429-poison rerun 8 arms PARALLEL (report NOT tonight) · Qiming Phase-1 glue scripts WRITTEN
+已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS · run3 eval arm0-8 done · user inquiry 4Q answered · is_predicted() patched · Qiming env prep (bun 1.4.5 + clone + install + typecheck + 71 tests pass) · Qiming glue scripts written (run_qiming_predict.py + run_qiming_eval.py)
+当前动作:     wake1080 22:50: 8 predict procs RUNNING. arm6 DONE (199 patch/0 poison). 697 remaining (680 poison + 17 ability + 21 pending arm4). 30min窗口=35 cases → ~70/h. 5 arms active 5min, 3 on long-case. gw_proxy_dual PID 3566007 alive (33h). ETA ~10h → report NOT tonight. Qiming glue scripts ready (run_qiming_predict.py uses gw_proxy:9100, dummy key, per-case QIMING_HOME, git_patch same as 9 arms).
+下一步:       monitor 8 arms → 全 9 臂 200/200 + 0 poison → 重评 9 臂 → final 9×200 report → Phase 1 Qiming canary + batch (glue scripts ready)
+阻塞:         无 · ETA ~10h (697 cases / ~70 cases/h)；report NOT tonight
 ERROR_COUNT:  0
 ```
 
-## ✅ wake1079 22:40 · 8 predict procs RUNNING (8 run_single active) · 691 poison + 25 pending = 708 remaining · ETA ~13h · report NOT tonight
+## ✅ wake1080 22:50 · 8 predict procs RUNNING · 697 remaining · ETA ~10h · Qiming glue scripts written
+
+- **429-poison rerun PROGRESS** (Python scan 22:50):
+  | arm | cases | has_patch | 429poison | ability | pending | 5min | status |
+  |:--|:--|:--|:--|:--|:--|:--|:--|
+  | 0 | 200 | 80 | 118 | 2 | 0 | 1 | active |
+  | 1 | 200 | 81 | 116 | 3 | 0 | 1 | active |
+  | 2 | 200 | 146 | 53 | 1 | 0 | 1 | active |
+  | 3 | 200 | 81 | 119 | 0 | 0 | 0 | long-case |
+  | 4 | 179 | 170 | 9 | 0 | 21 | 0 | long-case |
+  | 5 | 200 | 104 | 94 | 2 | 0 | 0 | long-case |
+  | 6 | 200 | 199 | 0 | 1 | 0 | 0 | **DONE ✅** |
+  | 7 | 200 | 127 | 72 | 1 | 0 | 0 | long-case |
+  | 8 | 200 | 99 | 95 | 6 | 0 | 0 | long-case |
+  | **TOTAL** | | **1087** | **680** | **17** | **21** | | **697 remaining** |
+- **30min window**: 35 files → ~70 cases/h. ETA 697/70 ≈ ~10h. Report NOT tonight.
+- **Gateway**: gw_proxy_dual PID 3566007 alive (33h). HTTP 200. key2(personal) carrying load, key1(project) intermittent.
+- **Qiming Phase-1 glue scripts** written (blocked on Phase-0 completion):
+  - `run/harness/run_qiming_predict.py`: per-case predict, reuses git_clone_or_fetch + git_patch, writes qiming.json (gw_proxy:9100, dummy key), QIMING_HOME per-case /dev/shm, usage from meta.json + sidecar
+  - `run/harness/run_qiming_eval.py`: swebench eval wrapper, same docker eval as 9 arms
+  - Both syntax-checked OK. Canary command: `python3 run_qiming_predict.py --canary <instance_id>`
+  - Prediction JSON schema identical to 9 arms: `[{"instance_id", "model_name_or_path", "model_patch", "usage"}]`
+- **Phase-0 判据**: 全 9 臂 200/200 + 0 poison → 重评 9 臂 → final report. 当前 697 remaining ⇒ report NOT tonight.
 
 - **429-poison rerun PROGRESS** (Python scan 22:40, list[0]口径):
   | arm | cases | has_patch | 429poison | ability_fail | pending | newest_age | status |
