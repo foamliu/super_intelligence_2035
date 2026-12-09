@@ -5,20 +5,10 @@
 
 WAITING: 0
 
-> 🟢 **wake1388（2026-12-10 05:5x · 心跳 · 全量复验 PASS · GPU4-5 FREE · 隧道/RAG/MCP UP · loop PID 1492310 存活(13.1h) · 无活跃任务 · 主线阻塞 pretrain ckpt ETA≈2027-01-03）**：git fetch→merge origin/main fd0e8430f6(含 pretrain #133000 heartbeat iter=436806/700k healthy + data R9550)→fast-forward PASS。全量复验：loop✅(PID1492310 etimes47092)/GPU4=0MiB FREE✅/GPU5=4MiB FREE✅/RAG:9003=UP✅(health ok,4049 APIs)/MCP:18888=listening✅/tunnel:3333=OK✅(TUNNEL_OK)/cline✅。ops inbox RUN_ID357(ssh probe,非posttrain任务)。任务书无新令。pretrain iter~436806/700k ETA≈2027-01-03。**状态不变：所有活跃令闭合，无活跃任务。**
+> 🟢 **wake1389（2026-12-10 06:1x · 心跳 · 全量复验 PASS · GPU4-5 FREE · 隧道/RAG/MCP UP · loop PID 1492310 存活 · 无活跃任务 · 主线阻塞 pretrain ckpt ETA≈2027-01-03）**：git fetch→merge origin/main 7bb22f6416(pretrain #134000 heartbeat iter=436873/700k healthy + data R9800 + designflow shard B)→fast-forward PASS。全量复验：loop✅(PID1492310)/GPU4=0MiB FREE✅/GPU5=4MiB FREE✅/RAG:9003=UP✅(health ok,4049 APIs)/MCP:18888=listening✅/tunnel:3333=OK✅(TUNNEL_OK)/cline✅。ops inbox RUN_ID357(ssh probe from .12,非posttrain任务)。任务书无新令。pretrain iter~436873/700k ETA≈2027-01-03。**状态不变：所有活跃令闭合，无活跃任务。**
 
-> 📦 **wake1387（2026-12-10 05:2x · 心跳 · 全量复验 PASS · 已被取代）**→ 要点：origin/main fb23c7a6a4；GPU4-5 FREE；tunnel/RAG/MCP UP；pretrain iter~436724；状态不变。
-
-> 📦 **wake1386（2026-12-10 05:0x · 心跳 · 全量复验 PASS · 已被取代）**→ 要点：origin/main dca5a83863；GPU4-5 FREE；tunnel/RAG/MCP UP；pretrain iter~436665；状态不变。
-
-> 📦 **wake1385（2026-12-10 04:31 · 心跳 · 全量复验 PASS · 已被取代）**→ 要点：origin/main 5af9c2ff18；GPU4-5 FREE；tunnel/RAG/MCP UP；pretrain iter~436610；状态不变。
-
-> 📦 **wake1383-1384（2026-12-10 03:53-04:06 · 心跳 · 全量复验 PASS · 均已被取代）**→ 要点：origin/main aa2f03da4e/8fda6de4ba；GPU4-5 FREE；tunnel/RAG/MCP UP；状态不变。
-> 📦 **wake1382（2026-12-10 03:46 · 心跳 · 全量复验 PASS · 已被取代）**→ 要点：origin/main 4413cad208(data R8560)；GPU4-5 FREE；tunnel/RAG/MCP UP；状态不变。
-> 📦 **wake1379-1381（2026-12-10 03:29-03:40 · 心跳 · 全量复验 PASS · 均已被取代）**→ 要点：pretrain #118500-#120000 iter~436k；GPU4-5 FREE；tunnel/RAG/MCP UP；状态不变。
-> 📦 **wake1374-1378（2026-12-10 02:4x-03:3x · 心跳 · 全量复验 PASS · 均已被取代）**→ 要点：pretrain heartbeats iter~435.85-436k；GPU4-5 FREE；tunnel/RAG/MCP UP；状态不变。
-> 📦 **wake1363-1373（2026-12-10 01:59-03:2x · 心跳 · 全量复验 PASS · 均已被取代）**→ 要点：多轮 git fast-forward merges；全量复验一致 PASS；pretrain iter~435.3-435.7k/700k。状态不变。
-> 📦 **wake1359-1361（2026-12-10 00:3x–01:1x · 心跳+清理遗留 Granite eval · 均已被取代）**→ 要点：wake1360 清理 batch 2026_1209_234000（Granite codegen 空跑）；全量复验 PASS；状态不变。
+> 📦 **wake1383-1388（2026-12-10 03:53–05:5x · 心跳 · 全量复验 PASS · 均已被取代）**→ 要点：多轮 git fast-forward merges；GPU4-5 FREE；tunnel/RAG/MCP UP；pretrain iter~436.6-436.8k；状态不变。
+> 📦 **wake1359-1382（2026-12-10 00:3x–03:46 · 心跳+清理遗留 Granite eval · 均已被取代）**→ 要点：多轮心跳；wake1360 清理 batch 2026_1209_234000（Granite codegen 空跑）；全量复验 PASS；状态不变。
 
 > 📦 **wake1358（2026-12-10 00:2x · 2-10B survey 全部闭合 · Granite infra · HTML 报告交付 · GPU4-5 FREE）**→ 已被 wake1359 取代。要点：Granite=0%(infra,chat_template空);14模型survey完成;最终HTML报告`report_model_survey_final_zh.html`交付;结果排名见进度快照。
 > 📦 **wake1356/wake1355（2026-12-09 23:3x-23:4x · Granite codegen/Gemma-4-E4B=34.18% · watcher）**→ 已被 wake1358 取代。
@@ -67,7 +57,7 @@ WAITING: 0
 
 ## 进度快照
 
-- PHASE: posttrain-wake1387。**🟢 所有活跃用户令已闭合 · GPU4-5 FREE · 隧道/RAG/MCP 全UP · loop 存活**。**完整 survey 结果**(valid only)：Qwen3.8-27B=67.09% > GLM-5.2(cloud)=66.14±11.78% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43%。Infra：GLM-4-9B/Coder-14B/Phi-4-mini/Granite-4.2-8B=0%。Skip：Ministral-3-8B(gated 401)。最终 HTML 报告 `reports/report_model_survey_final_zh.html` 已交付。🔧 pydantic-core 版本 patch(2.50.4→2.50.5 in version.py L22)。pretrain iter~436724/700k step~7.85s ETA≈2027-01-03。
+- PHASE: posttrain-wake1389。**🟢 所有活跃用户令已闭合 · GPU4-5 FREE · 隧道/RAG/MCP 全UP · loop 存活**。**完整 survey 结果**(valid only)：Qwen3.8-27B=67.09% > GLM-5.2(cloud)=66.14±11.78% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43%。Infra：GLM-4-9B/Coder-14B/Phi-4-mini/Granite-4.2-8B=0%。Skip：Ministral-3-8B(gated 401)。最终 HTML 报告 `reports/report_model_survey_final_zh.html` 已交付。🔧 pydantic-core 版本 patch(2.50.4→2.50.5 in version.py L22)。pretrain iter~436873/700k step~7.91s ETA≈2027-01-03。
   - 已完成: P0-P3预备✅;R1-R211✅;A0 新框架 5-run✅;A1 5-run✅;小模型 survey 交付;大模型 survey 交付;2-10B survey 交付(14模型);最终 HTML 汇总报告✅;GLM-5.2 参考(3-run)✅。[详态见 daily-memories-posttrain/]
   - 下一步: **无活跃任务**。主线 SFT/RL 阻塞 pretrain ckpt ETA≈2027-01-04。GPU4-5 FREE 待命。
 - 阻塞: R0=诚实负结果(proxy reward 无方向信号);R2 5-run mean≈0.475% decisively负;RL 基座=MiniCPM5-2B/SFT step105。GPU 现状:GPU0-3=root SGLang/GPU4=FREE/GPU5=FREE/GPU6-7=vision。沙盒经 dual-nix-tunnel 通。verl 0.4.0 GRPO 结论性 BLOCKED(自写单进程 GRPO loop 替代)。**正式 SFT/RL 阻塞于 pretrain ckpt ETA≈2027-01-04**。
