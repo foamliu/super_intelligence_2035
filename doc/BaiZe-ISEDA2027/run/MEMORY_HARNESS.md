@@ -4,11 +4,25 @@ WAITING: 0
 ```
 PHASE:        9×200 run3 RUNNING · 63 pending (arm4=11+arm6=43+arm7=9) · 1743/1800 done (96.8%)
 已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS at run/reports/ · user order 21:2x COMPLETE
-当前动作:     wake1002 09:35 · stale BLOCKED cleared · arm6 only arm (day shift) · arm6=157/200 child django-13512 at 246s/1800s · proxy :9100 HTTP 200 (1.9ms) · both keys 429ing but arm6 produces from cached ctx (last patch 09:31:43) · NOT stalled
-下一步:       arm6 continues day shift · key2 resets 11:31 · 18:30 restart arm4+arm7 (project key night window) · post-run3: eval 9 arms + rerun empty patches + final report
+当前动作:     wake1003 09:43 · 3-arm day shift per 09:3x user order (arm4+arm6+arm7 all on :9100 dual proxy) · arm4=189/200 11 pending just started · arm6=157/200 43 pending ongoing · arm7=191/200 9 pending just started · proxy healthy (103 calls/5min, 1.1M tok, last 09:43:27) · key1 project 300M/500M 60% serving · key2 personal 100M/100M exhausted resets 11:31
+下一步:       monitor 3 arms · 429 detection on key1 (5min 0 success → drop to 1 project arm → then stop project) · key2 resets 11:31 add personal arm · post-run3: eval 9 arms + rerun empty patches + final report
 阻塞:         无
 ERROR_COUNT:  0
 ```
+
+## ✅ wake1003 09:43 · run3 96.8% (1743/1800) · 63 pending · 3-arm day shift (arm4+arm6+arm7) per 09:3x user order · proxy healthy
+
+- **User order 09:3x executed**: restarted arm4+arm7 (killed by wake1000 day-shift over-reaction). Now 3 arms parallel through :9100 dual-key proxy: arm4 (PID 2723765), arm6 (PID 2238659), arm7 (PID 2735572). All `GW_PROXY_PORT=9100`.
+- **5min sliding window**: 103 successful calls, 1.1M tokens, last success 09:43:27. NOT stalled.
+- **Key status**: key1 (project) = 300.0M/500M (60%) in 5h window, actively serving. key2 (personal) = 100.1M/100M (100% exhausted), resets 11:31:54. Proxy failovers key2→key1.
+- **429 detection**: key1 not 429ing (103 calls/5min). If key1 429s (5min 0 success) → drop to 1 project arm → then stop project, only personal.
+- **arm4**: 189/200 (11 pending), just started serial predict at 09:42:33.
+- **arm6**: 157/200 (43 pending), ongoing, child bun PID 1956567 on django-13512.
+- **arm7**: 191/200 (9 pending), just started serial predict at 09:42:43.
+- **Token budget**: key1 has 200M remaining = ~54 cases at 3.71M/case. Total pending 63 cases = ~234M. key2 resets 11:31 (+100M). Total available ~300M, sufficient.
+- **ETA**: 3 arms parallel, 63 cases / 3 arms ≈ 21 cases/arm. At ~6 cases/h/arm → ~3.5h → finish ~13:15.
+- **Old watcher (auto_arm_watcher_run3.sh)**: NOT running (would kill project arms in day mode — contradicts 09:3x user order). Do not restart it.
+- **CPU/MEM**: All within limits.
 
 ## ✅ wake1002 09:35 · run3 96.8% (1743/1800) · 63 pending (arm4=11 arm6=43 arm7=9) · arm6 day shift · proxy healthy · both keys 429 but arm6 producing from cache
 
