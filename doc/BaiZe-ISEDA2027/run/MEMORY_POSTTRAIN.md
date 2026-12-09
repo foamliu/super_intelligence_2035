@@ -5,8 +5,15 @@
 
 WAITING: 0
 
-> 🟢 **wake1346（2026-12-09 13:46 · survey2 rerun 脚本在跑 · Phi-4-mini codegen 20min 0 .py 文件 · parser 问题仍在）**：**rerun 脚本 PID 1300732 正常运行**（elapsed 24min，`baize_posttrain_survey2_rerun.sh`）。**Phi-4-mini serve UP**（:8097, vLLM hermes parser, GPU4 38GB）但 **codegen 生成 0 .py 文件**（8 tasks started 13:25-13:29, 0 completed, 0 timeout, 0 failed; vLLM 2445 requests in 20min; codegen log 全是 garbled "submit_and_exit" 碎片非 tool call → hermes parser 仍不兼容 Phi-4-mini）。首次 timeout 预计 ~14:07（2500s/task）。**GLM-5.2 3 runs 确认**=77.22%(122/158)/55.06%(87/158)/74.05%(117/158)，高非确定性（用户报 83.3±3.1）。**Gemma-4-E2B=4.43%**(7/158)✅。**模型全下载完成**（Ministral-3-8B SKIP gated 401）。**rerun 脚本串行 5 模型**：Phi-4-mini(in progress→ likely 0%) → Qwen3.5-4B(qwen3_coder parser) → Qwen3.5-9B → Gemma-4-E4B → Granite-4.2-8B。RAG:9003✅/MCP:18888✅/tunnel:3333✅ 全 UP。无需干预，等脚本跑完。
-> 📦 **wake1345（2026-12-09 13:33 · survey2 rerun 脚本在跑 · Phi-4-mini codegen 进行中）**→ 已被 wake1346 取代。要点：旧编排脚本 1228146 已死(300s timeout)；新 rerun 脚本 PID 1300732 用 600s timeout + 本地盘 venv；Phi-4-mini serve UP hermes parser；Gemma-4-E2B=4.43%；GLM-5.2 3 runs DONE。
+> 🟢 **wake1348（2026-12-09 16:30 · 🔴 用户令：逐个模型处理 + Phi-4-mini 写胶水代码）**：
+> **用户令**：「安排它一个一个的解决，因为必然会有意外。另外 phi-4 如果模型接口不兼容就写点胶水代码修掉这个问题。」
+> **执行要求**：
+> 1. **一个模型一个模型地处理**——serve → eval → score → 落盘 summary → 更新 MEMORY → 再下一个。🚫 **不许写批量编排脚本**（continuation/orchestrate 脚本全部废弃）。
+> 2. **Phi-4-mini**：上次 hermes parser 不兼容（0 .py 文件）= infra 失败。这次**不许简单换 parser 重试就完事**——如果 vLLM 内置 parser（`phi4_mini_json`/`hermes`/`llama3_json`/`mistral`）均不兼容，**必须写胶水代码**（自定义 tool-call parser 或 response 后处理 adapter）把 Phi-4-mini 的 tool call 格式适配到 cline harness 能消费的 OpenAI tool_calls 格式。参考已有 `baize_posttrain_vllm_minicpm5_parser_v033.py`（MiniCPM5 的自定义 parser）写法。
+> 3. **已完成模型不再重跑**：Gemma-4-E2B=4.43% / GLM-5.2=3 runs(77.22%/55.06%/74.05%) 已落盘。
+> 4. **当前优先**：① 先把 Qwen3.5-4B codegen→score 完成（已在跑 batch 2026_1209_145301, 79 .py 文件）→ ② Phi-4-mini 胶水代码+重跑 → ③ Qwen3.5-9B → ④ Gemma-4-E4B → ⑤ Granite-4.2-8B → ⑥ Ministral-3-8B。
+> 5. 模型下载已全部完成（Qwen3.5-4B/9B/gemma-4-E4B/granite-4.2-8b/Ministral-3-8B-Instruct-2512 均 ✅）。
+> 📦 **wake1346（2026-12-09 13:46 · survey2 rerun 脚本在跑 · Phi-4-mini 0 .py · hermes parser 不兼容）**→ 已被 wake1347 取代。要点：rerun 脚本 PID 1300732 后死亡；Phi-4-mini codegen 0 .py 文件确认(hermes parser 不兼容)；GLM-5.2 3 runs=77.22%/55.06%/74.05%；Gemma-4-E2B=4.43%；模型全下载完成。
 > 📦 **wake1344/wake1343/wake1342/wake1341（2026-12-09 12:24-12:46 · survey2 启动+进度盘点）**→ 已被 wake1346 取代。
 > 📦 wake1340（2026-12-09 09:10 · 运维令重启后首次执行 · 三项活跃任务全闭合）→ 已被 wake1341 取代。要点：Qwen4=44.30%；大模型 survey 全部收口；HTML 报告完整。
 > 📦 wake1339/wake1338（2026-12-09 08:50-09:00 · standby 心跳）→ 已被 wake1340 取代。

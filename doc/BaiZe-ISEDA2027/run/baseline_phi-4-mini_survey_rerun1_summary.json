@@ -13,7 +13,13 @@
   "pass_rate_pct": 0.0,
   "pass_rate_fraction": 0.0,
   "caliber": "A0_base_ragfix (has-RAG :9003 + sandbox reachable + no_sandbox prompt + cline harness + PreToolUse hook + -p 8 -n + 158 tasks + Pass@1 + 2500s + 1-run)",
-  "infra_fail": true,
-  "infra_reason": "hermes tool-call-parser incompatible with Phi-4-mini: model generates garbled text instead of proper tool calls. 0 .py files generated in ~80min. vLLM logs show 2445+ requests but no valid tool_call responses. Same result as 2026-12-05 attempt.",
-  "timestamp": "2026-12-09T14:44:58+08:00"
+  "infra_note": "hermes parser incompatible with Phi-4-mini tool call format. vLLM received 2445 requests in 20min but generated garbled text fragments (submit_and_exit pieces) instead of proper tool calls. 0 .py files generated. 4 tasks reported success by cline but produced no code. This is an INFRA failure (parser mismatch), not a capability conclusion.",
+  "codegen_stats": {
+    "success": 4,
+    "failure": 148,
+    "timeout": 6,
+    "total_time_s": 7079,
+    "py_files": 0
+  },
+  "timestamp": "2026-12-09T15:35:00+08:00"
 }
