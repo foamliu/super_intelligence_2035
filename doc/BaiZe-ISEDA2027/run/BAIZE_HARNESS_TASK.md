@@ -1,4 +1,50 @@
 # BAIZE_HARNESS_TASK.md
+### 🔴 用户令（2026-12-09 22:0x）· **先保住 9×200 final 报告 → 用同一批 200 case 跑「启明 Qiming」→ 合成 10×200 报告**
+
+> **用户原话**：「安排 harness：今晚 final 9×200 报告出完以后（切记：先保住9×200 报告）。用同样的200case测新的harness 启明：https://github.com/foamliu/Qiming 。eval后组成10×200 报告」
+
+**WAITING: 0（立即执行；下面三个阶段是硬顺序，不许抢跑）**
+
+> **时效说明（不许凑数）**：wake1074（21:53）实测还有 **~745–764 个 429-poison / 空 patch 待重跑，ETA ~32h** ⇒ final 9×200 报告**很可能不在今晚**。到点出不来就**如实报 ETA**；🚫 不许为「赶今晚」把 poison 当 pass、缩分母、或跳过重评。
+
+#### 阶段 0（硬前置 · 没做完不许碰阶段 1）：把 9×200 final 报告锁死
+1. 9 臂 predict 全部到 **200/200**（wake1074：arm4 119→170 恢复中；arm0/1/3/5/7/8 仍各带 83–127 个 poison 空 patch，arm2 带 64，arm6 DONE/0 poison）。
+2. **9 臂全部重评**：现有 `45/43/88/42/68/56/89/70/59` 是 arm4 只跑到 151/200 时评的，**各臂分母不齐 → 作废，不许写进任何报告**。
+3. 出 `run/reports/report_harness_9way_200_run3_zh.html` + `run/harness/reports/ablation_9way_200_run3_summary.json`；每臂必带 **n / resolved / ERROR / ABSENT / 空patch(其中 infra 数) / token**。
+4. **commit + push，并用 `git show origin/main:<path>` 验证报告真在远端**，记 commit hash。**没做完，不许起 Qiming**（用户明确：先保住 9×200 报告）。
+
+#### 阶段 1：同一批 200 case 跑启明（Qiming）· 唯一自变量 = harness
+
+| 项 | 值 |
+|:--|:--|
+| 清单 | `run/harness/swebench_verified_full/ablation_set_200.txt`（200 行；sha256 `f63936bb4a2628adb85869c45b5c8d73d23896389ab21438bc0c02caddc57dc7`；🚫 不许重生成 / 改序 / 增删） |
+| 模型 / 端点 | `deepseek-v4-flash` @ `http://agi-gateway.cxmt.com/v1`（OpenAI 兼容）；key 走现有非 repo 脚本，🚫 不入库 |
+| 并发 | predict workers=1、eval workers=8（与 9 臂同）；🚫 不改判分、不换分母 |
+| 题面装配 | prompt / instance 装配**复用现有 9 臂逻辑**，不另写一套（否则变量就不止 harness） |
+
+步骤（哪一步过不去就记 `infra` + 卡点，🚫 跳步凑数）：
+1. `.12` 装 **Bun 1.3+**；clone 到 `/nas_train/app.e0031982/code/Qiming`；`bun install`；先跑 `bun run typecheck` + `bun test`。
+2. 读 `docs/benchmarks.md`（SWE-bench 超时 / patch 捕获 / 容器配置），**patch 捕获照它的口径做**；provider 看 `packages/core/src/providers/`（openai = Chat Completions）。
+3. 配 `QIMING_PROVIDER=openai QIMING_MODEL=deepseek-v4-flash QIMING_API_BASE=http://agi-gateway.cxmt.com/v1 QIMING_API_KEY=<非repo脚本>`；或让它读 `~/.cline/data/settings/providers.json`（README 支持），但**模型钉死 deepseek-v4-flash**。
+4. **canary 1 个 case（必做）**：`bun run qiming -p "<该 case 题面>" --json` → 必须同时 ① 真实 bash tool_call ② **非空 `model_patch`** ③ `~/.qiming/sessions/<id>/meta.json` 有 usage。不过 ⇒ 先排查，🚫 不起 batch。
+5. batch 每 case 一个**干净容器 / 工作副本**：Qiming **无沙箱、无审批、以用户权限执行** ⇒ 🚫 禁止跑在 `/nas_train` 主工作树上。
+6. 产物落 `predictions_ablate_arm9_qiming/`，prediction JSON **schema 与其余 9 臂一致**（`instance_id` + `model_patch` + `usage`），使 eval 脚本零改动。
+7. token 取 `meta.json` 的 usage，按 v3 同口径 **去重键 (arm, instance_id) 取最后一次**，跨 run 不累加。
+
+#### 阶段 2：10×200 报告
+`run/reports/report_harness_10way_200_zh.html` = **arm0–arm8 + arm9 = Qiming**，同清单 / 同分母 / 同 eval。必带（缺一即不合格）：
+1. 顶部自检行 `records_total / records_unique / dup_dropped`，断言 **unique == 200×10** 且每个 (arm, case) 恰 1 条；
+2. 每臂 `n / resolved / Pass@1 / ERROR / ABSENT / 空patch(infra 数) / input·output·total token / API calls / tok/解题`；
+3. **Qiming vs arm8（cline-patched 金标）**及各臂 McNemar（exact two-sided），显著/不显著如实写；
+4. 六元组口径：harness+版本 / model / workers / N / timeout / 清单 sha256。
+🚫 run3(200) 不与 run2(100) 混表；Qiming 只与**同一批 200 case** 的 9 臂比。
+
+#### 防伪 / 防误伤（只允许这两类约束）
+- 🚫 不许改已收口的 9 臂 prediction / eval 文件；Qiming 只**新增**目录。
+- 🚫 跑不通就标 `BLOCKED(原因)`（bun 装不上 / canary 不过 / patch 捕获失败 / 429 / 容器起不来）；🚫 用占位值、估算值、别臂的数填进 10×200 表。
+- 🚫 不许改 Qiming 的 system prompt / `maxTurns` / `bashTimeoutMs` 去贴合题目；超参照 README 默认并在报告写明实际取值（口径，非审美）。
+- ✅ 允许写 Qiming ↔ 本仓库 eval 管线的**胶水**（字段映射 / 路径 / 容器调用），放 `run/harness/` 并 commit。
+- 体积：本文件已 27.6KB，加本块接近 32KB 软限 ⇒ 顺手把已闭合的 12-08 块滚进 `ARCHIVE_OPERATOR_HARNESS.md`（留 1 行指针）。
 ### ❓ 用户询问（2026-12-09 13:0x）· harness · 为什么 9×200 run3 进度后退
 
 > **背景**：13:04 实测各臂 prediction 文件数：
