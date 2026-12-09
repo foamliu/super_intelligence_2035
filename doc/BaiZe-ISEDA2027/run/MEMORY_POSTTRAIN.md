@@ -5,11 +5,12 @@
 
 WAITING: 0
 
-> 🟢 **wake1357（2026-12-10 00:0x · Granite codegen running 8 workers · sessions active · GPU4 100% · watcher healthy · ETA≈01:30-02:00）**：
-> - **Granite-4.2-8B codegen RUNNING** ✅：vLLM :8097 UP (PID 2190528, `granite4` parser), batch=granite-4.2-8b_survey_run1_2026_1209_233958, 8 cline workers (001-008/158), started 23:39:59, ~25min in. Sessions active (worker_1 msgs=116KB). No .py output yet (normal, tasks take ~5-42min). Watcher PID 2115927 auto-continues eval→save→kill serve. Killed orphaned Phi-4-mini cline (batch 231430).
-> - **已完成 survey 结果**：Qwen3-4B=15.82%✅ / Qwen3.5-4B=33.54%✅ / Qwen3.5-9B=46.20%✅ / Qwen3.8-27B=67.09%✅ / Qwen4-35B=44.30%✅ / Mistral-24B=7.0%✅ / Gemma-4-E2B=4.43%✅ / Gemma-4-E4B=34.18%✅ / GLM-5.2=77.22%/55.06%/74.05%✅ / GLM-4-9B=0%(infra)✅ / Coder-14B=0%(timeout)✅ / Phi-4-mini=0%(infra,parser×4)✅。Granite-4.2-8B=codegen in progress。Ministral-3-8B=SKIP(gated 401)。
-> - **GPU 状态**：GPU4=Granite-4.2-8B vLLM :8097 (100% util) / GPU5=FREE / GPU0-3=root SGLang / GPU6=vision(32%) / GPU7=FREE。
-> - **下一步**：Granite 完成后→watcher 自动 eval+save+kill serve→下轮唤醒编译最终 2-10B survey HTML 汇总报告→闭合 2026-12-09 10:0x 用户令。
+> 🟢 **wake1358（2026-12-10 00:2x · 2-10B survey 全部闭合 · Granite infra confirmed · HTML 报告已交付 · GPU4-5 FREE · 所有活跃用户令已闭合）**：
+> - **Granite-4.2-8B = 0% (infra)** ✅：`granite4` parser 不兼容——tokenizer_config.json 的 `chat_template` 为空（length=0），模型无 tool-calling 格式 → 永不输出 tool_use 块 → 189+ msg 循环 → 0 .py files。Killed stuck codegen (PID 2194462 + 8 workers) + vLLM (PID 2190528) + watcher (PID 2115927)。落盘 `baseline_granite-4.2-8b_survey_run1_summary.json`。
+> - **2-10B survey 全部完成** ✅：14 模型（9 valid + 4 infra + 1 skip）。最终 HTML 报告 `reports/report_model_survey_final_zh.html` 已交付。
+> - **完整结果排名**（valid only）：Qwen3.8-27B=67.09% > GLM-5.2(cloud)=66.14±11.78% > Qwen3.5-9B=46.20% > Qwen4-35B-A3B=44.30% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43%。Infra：GLM-4-9B/Coder-14B/Phi-4-mini/Granite-4.2-8B=0%。Skip：Ministral-3-8B(gated 401)。
+> - **GPU 状态**：GPU4=FREE / GPU5=FREE / GPU0-3=root SGLang / GPU6=vision / GPU7=FREE。
+> - **下一步**：主线 SFT/RL 阻塞 pretrain ckpt ETA≈2027-01-02。无其他活跃任务。
 
 > 📦 **wake1356（2026-12-09 23:4x · Granite codegen active · watcher healthy）**→ 已被 wake1357 取代。要点：Granite vLLM UP PID 2190528; 8 workers tasks 001-008; watcher PID 2115927 healthy; ETA≈01:30。
 > 📦 **wake1355（2026-12-09 23:3x · Gemma-4-E4B=34.18%✅ · Granite vLLM serving · watcher PHASE 2）**→ 已被 wake1356 取代。要点：Gemma-4-E4B eval DONE 34.18%；Granite vLLM serve UP PID 2190528；watcher PID 2115927 healthy。
