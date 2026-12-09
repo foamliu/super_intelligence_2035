@@ -1,7 +1,8 @@
 WAITING: 0
 
-> 🚀 wake#4960 2026-12-09 09:46 · **心跳·稳态不变·CUDA 驱动仍死锁·报告 v45 在位**：
-> `import torch; torch.zeros(1).cuda(6)` 15s 超时 exit=124。GPU6=4MiB 空闲但无法 init。全实验闭合·论文 clean compile·报告 v45（841行/63KB/05:01）准确·用户令已交付。P6 阻塞于系统级 CUDA 驱动死锁（需运维 sudo reset/reboot）。无 2026-12-09 research 日报。git behind 1（别线在途·不碰）。**WAITING: 0**。
+> 🚀 wake#5000 2026-12-09 16:40 · **🔴 用户令：GPU6 CUDA 已修复，重新测试**：
+> 用户令：「GPU6 已经没有问题了，让他自己再试试。」
+> **执行**：重新跑 `import torch; torch.zeros(1).cuda(6)` 验证 GPU6 可用。如果通过，立即启动 P6 合并 SFT 训练（aug 增强 + sel tool-ON 技能 → 单一模型验证能否逼近 Oracle 87.50%）。
 
 > 📦 wake#4860（2026-12-09 09:37·心跳·CUDA 死锁·报告 v45）已降级至 `daily-memories-vision/2026-12-09.md`。
 
