@@ -5,31 +5,31 @@ WAITING: 0
 ```
 PHASE:        9×200 run3 · Phase-0 429-poison rerun 8 arms PARALLEL (report NOT tonight) · Qiming Phase-1 glue scripts READY · run3 report script READY
 已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS · run3 eval arm0-8 done · user inquiry 4Q answered · is_predicted() patched · Qiming env prep (bun 1.4.5 + clone + install + typecheck + 71 tests pass) · Qiming glue scripts (run_qiming_predict.py + run_qiming_eval.py) · gen_report_9way_200_run3.py written + tested
-当前动作:     wake1091 00:42: 8 predict procs RUNNING (arms 0,1,2,3,4,5,7,8). 690 remaining (673 empty + 17 pending arm4). arm6 DONE. gw_proxy HTTP 200 (port 9100). 2 files in 5min / 4 in 10min (throughput ~24 cases/h). key1 has connection resets (retries succeed), key2 429 (over limit). NOT stalled. ETA ~29h.
+当前动作:     wake1092 00:15: 8 predict procs RUNNING (arms 0,1,2,3,4,5,7,8). 689 remaining (671 empty + 16 pending arm4 + 1 ability_fail arm6). arm6 DONE. gw_proxy HTTP 200 (port 9100). 4 files in 5min / 6 in 10min (~24 cases/h). key1 connection resets (retries OK), key2 429. NOT stalled. ETA ~29h. NOTE: arm4 has 67/185 files mislabeled model_name=glm-5.3-flash (actual model via gateway = deepseek-v4-flash; metadata-only issue).
 下一步:       monitor 8 arms → 全 9 臂 200/200 + 0 empty → 重评 9 臂 → run gen_report_9way_200_run3.py → final 9×200 report → Phase 1 Qiming canary + batch
-阻塞:         无 · ETA ~29h (690 cases / ~24 cases/h)；report NOT tonight (ETA ~12-11 05:00)
+阻塞:         无 · ETA ~29h (689 cases / ~24 cases/h)；report NOT tonight (ETA ~12-11 05:00)
 ERROR_COUNT:  0
 ```
 
-## ✅ wake1091 00:42 · 8 predict procs RUNNING · 690 remaining · 2 files/5min · NOT stalled · ETA ~29h
+## ✅ wake1092 00:15 · 8 predict procs RUNNING · 689 remaining · 4 files/5min · NOT stalled · ETA ~29h
 
-- **429-poison rerun PROGRESS** (Python scan 00:42, list-aware JSON parse):
-  | arm | real | has_patch | empty | pending | remaining | newest_age | status |
+- **429-poison rerun PROGRESS** (Python scan 00:15, list-aware JSON parse):
+  | arm | files | has_patch | empty | pending | remaining | newest_age | status |
   |:--|:--|:--|:--|:--|:--|:--|:--|
-  | 0 | 200 | 82 | 118 | 0 | 118 | 1625s | active (long case 1698s) |
-  | 1 | 200 | 84 | 116 | 0 | 116 | 486s | active |
-  | 2 | 200 | 147 | 53 | 0 | 53 | 140s | active |
-  | 3 | 200 | 84 | 116 | 0 | 116 | 1302s | active |
-  | 4 | 183 | 173 | 10 | 17 | 27 | 327s | active closest |
-  | 5 | 200 | 107 | 93 | 0 | 93 | 610s | active |
+  | 0 | 200 | 83 | 117 | 0 | 117 | 184s | active |
+  | 1 | 200 | 84 | 116 | 0 | 116 | 848s | active |
+  | 2 | 200 | 147 | 53 | 0 | 53 | 137s | active |
+  | 3 | 200 | 84 | 116 | 0 | 116 | 1664s | active (long case near timeout) |
+  | 4 | 184 | 173 | 11 | 16 | 27 | 325s | active closest to done |
+  | 5 | 200 | 107 | 93 | 0 | 93 | 972s | active |
   | 6 | 200 | 199 | 1 | 0 | 1 | DONE | **DONE ✅** (1 ability_fail) |
-  | 7 | 200 | 129 | 71 | 0 | 71 | 1303s | active |
-  | 8 | 200 | 105 | 95 | 0 | 95 | 176s | active |
-  | **TOTAL** | | **1110** | **673** | **17** | **690** | | **ETA ~29h** |
-- **Gateway**: gw_proxy_dual PID 3566007 alive (35h). Port 9100 HTTP 200. key1 has connection resets (9 in last 100 log lines) but retries succeed. key2 gets 429 (over limit, not used). All traffic on project key1.
-- **5min sliding window**: 2 files completed (arm2, arm8). 10min: 4 files. NOT stalled.
-- **Throughput**: ~24 cases/h (4 files / 10min × 60). ETA 690/24 ≈ 29h → report NOT tonight (ETA ~12-11 05:00).
-- **Running cases elapsed**: arm0 1698s (near 1800s timeout), arm3 1372s, arm7 1371s, arm5 683s, arm1 556s, arm8 252s, arm2 216s, arm4 39s.
+  | 7 | 200 | 129 | 71 | 0 | 71 | 1664s | active (long case near timeout) |
+  | 8 | 200 | 105 | 95 | 0 | 95 | 173s | active |
+  | **TOTAL** | | **1111** | **671** | **16** | **689** | | **ETA ~29h** |
+- **Gateway**: gw_proxy_dual PID 3566007 alive (36h). Port 9100 HTTP 200. key1 connection resets (retries succeed), key2 429 (over limit, not used). All traffic on project key1.
+- **5min sliding window**: 4 files completed. 10min: 6 files. NOT stalled.
+- **Throughput**: ~24 cases/h. ETA 689/24 ≈ 29h → report NOT tonight (ETA ~12-11 05:00).
+- **arm4 metadata note**: 67/185 files have model_name=zhulong-policy-glm-5.3-flash (mislabeled); actual model via gateway = deepseek-v4-flash. Report script must normalize this label.
 - **Phase-0 workflow**: 全 9 臂 200/200 + 0 empty → 重评 9 臂 → `python3 gen_report_9way_200_run3.py` → commit+push → `git show origin/main:` verify.
 - **Qiming Phase-1** prep done (bun 1.4.5 + clone + glue scripts run_qiming_predict.py + run_qiming_eval.py), blocked on Phase-0 per user令 (「没做完不许起 Qiming」).
 
