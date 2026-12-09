@@ -1,38 +1,39 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-<!-- HEALTH: 8 arms active (0,1,2,3,4,5,7,8). arm6 DONE. 1270 done, 114 ability_fail, 416 pending. API flowing (arm0 498 reqs/5h 12.2M tok; arm4 15 reqs/5h). gw_proxy dual 132.5M/5h. Night mode until 09:30 (~3h). ETA ~09:00-10:00. -->
+<!-- HEALTH: 8 arms active (0,1,2,3,4,5,7,8). arm6 DONE. 1255 done, 144 ability_fail (16 with-usage + 128 rerun_done rc=0), 401 pending. Throughput ~90/h (45 files/30min). gw_proxy 7 procs. Night mode until 09:30 (~3h). ETA ~13:00 (night 270 + day 131 at 34/h). -->
 ```
-PHASE:        9×200 run3 · Phase-0 429-poison rerun IN PROGRESS · 8 arms active · 416 pending · Qiming Phase-1 READY (blocked on Phase-0)
+PHASE:        9×200 run3 · Phase-0 429-poison rerun IN PROGRESS · 8 arms active · 401 pending · Qiming Phase-1 READY (blocked on Phase-0)
 已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS · run3 eval arm0-8 done (stale, need re-eval) · is_predicted() patched · Qiming env prep (bun 1.4.5 + clone + install + typecheck + 71 tests pass) · Qiming glue scripts · gen_report_9way_200_run3.py
-当前动作:     wake1135 06:20: 8 arms active (0,1,2,3,4,5,7,8). 416 pending (down from 455 at 06:11). 114 ability_fail. 8 predict procs all ppid=1. API flowing: arm0 5 reqs/5min, arm4 3 reqs/5min, all with tokens. gw_proxy 7 procs (PIDs 3334288-3336849). Token: dual 132.5M/5h + arm0 12.2M = ~145M/500M = 29%. Night mode until 09:30 (~3h left). ETA ~09:00-10:00.
-下一步:       monitor 8 arms → rerun complete → 重评 9 臂 (eval) → gen_report_9way_200_run3.py → final 9×200 report → commit+push+verify → Phase 1 Qiming
-阻塞:         无（8 arms active, API flowing, token budget 29%）
+当前动作:     wake1136 06:31: 8 arms active (0,1,2,3,4,5,7,8). arm6 DONE (199 done, 1 ability_fail, 0 pending). Per-arm: arm0 done=99/af=2/pending=99; arm1 102/3/95; arm2 168/1/31; arm3 99/0/101; arm4 188/0/12; arm5 131/2/67; arm7 149/1/50; arm8 120/6/74. 8 predict procs (PIDs 2416718-3136213, all ppid=1). 7 gw_proxy procs (PIDs 3334288-3336849). Throughput: 45 files/30min = ~90/h (5 got patches, 40 became ability_fail with rc=0). Key insight: 128 already-rerun cases are ability_fail (rc=0, empty patch, _rerun_done=true) not 429-poison. Only 401 are truly pending. ETA: night 06:30-09:30 (3h×90=270) → remaining 131; day 09:30+ (3 arms ×~34/h) → ~4h → ETA ~13:00-13:30.
+下一步:       monitor 8 arms → pending→0 → classify remaining (done vs ability_fail) → 重评 9 臂 (eval) → gen_report_9way_200_run3.py → final 9×200 report → commit+push+verify → Phase 1 Qiming
+阻塞:         无（8 arms active, API flowing, sentinel handles 09:30 day-mode switch）
 ERROR_COUNT:  0
 ```
 
-## ✅ wake1135 06:20 · 8 arms active · 1270 done · 114 ability_fail · 416 pending · ETA ~09:00-10:00
+## ✅ wake1136 06:31 · 8 arms active · 1255 done · 144 ability_fail · 401 pending · ETA ~13:00-13:30
 
-- **429-poison rerun PROGRESS** (Python scan 06:20, per-case files, is_predicted() logic):
-  | arm | done | ability_fail | pending | status |
-  |:--|:--|:--|:--|:--|
-  | 0 | 100 | 19 | 81 | active |
-  | 1 | 105 | 11 | 84 | active |
-  | 2 | 169 | 17 | 14 | active |
-  | 3 | 99 | 17 | 84 | active |
-  | 4 | 188 | 0 | 12 | active (restarted 06:10) |
-  | 5 | 133 | 16 | 51 | active |
-  | 6 | 200 | 0 | 0 | **DONE ✅** |
-  | 7 | 150 | 15 | 35 | active |
-  | 8 | 126 | 19 | 55 | active |
-  | **TOTAL** | **1270** | **114** | **416** | **ETA ~09:00-10:00** |
-- **5min sliding window**: arm0 5 reqs/5min (all with tokens, API healthy). arm4 3 reqs/5min. No arms stuck. No 429 detected.
-- **Throughput**: 455→416 pending in ~9min = ~260/h (burst). Conservative: ~102-116/h. ETA 416/116 = ~3.6h → ~09:50.
-- **8 predict procs**: PIDs 2416718, 2428263, 2441336, 2449505, 2458353, 2474064, 2486041, 3136213 (arm4 restart). All ppid=1.
-- **7 gw_proxy procs**: PIDs 3334288-3336849 (ports 9100-9106). ConnectionResetError in port9100 log but requests still flowing (per-arm logs show tokens).
-- **Token budget**: gw_proxy_dual 132.5M (5h, stopped logging 04:16) + per-arm arm0 12.2M + arm4 0.7M = ~145M/500M = 29%. Well under 80%.
-- **arm5**: 199 unique cases (1 missing case_id — need to investigate which case is missing).
-- **Phase-0 workflow**: rerun complete → 重评 9 臂 → `python3 gen_report_9way_200_run3.py` → commit+push → `git show origin/main:` verify.
+- **429-poison rerun PROGRESS** (Python scan 06:31, per-case files, is_predicted() logic, last attempt):
+  | arm | done | ability_fail(with_usage) | ability_fail(rerun_done,rc=0) | pending | status |
+  |:--|:--|:--|:--|:--|:--|
+  | 0 | 99 | 2 | 20 | 79 | active |
+  | 1 | 102 | 3 | 11 | 84 | active |
+  | 2 | 168 | 1 | 19 | 12 | active |
+  | 3 | 99 | 0 | 19 | 82 | active |
+  | 4 | 188 | 0 | 2 | 10 | active |
+  | 5 | 131 | 2 | 18 | 49 | active |
+  | 6 | 199 | 1 | 0 | 0 | **DONE ✅** |
+  | 7 | 149 | 1 | 17 | 33 | active |
+  | 8 | 120 | 6 | 22 | 52 | active |
+  | **TOTAL** | **1255** | **16** | **128** | **401** | **ETA ~13:00** |
+- **Key insight**: 128 already-rerun poison files are `ability_fail` (rc=0, _rerun_done=true, empty patch) — model tried and couldn't solve them. NOT 429-poison. Only 401 files (no rerun fields) are truly pending.
+- **Throughput**: 45 files/30min = ~90/h (5 got patches, 40 became ability_fail). Each case takes ~3-4min (wall_s=240s observed).
+- **5min sliding window**: 7 files modified in last 5min → API flowing, no arms stuck.
+- **8 predict procs**: PIDs 2416718, 2428263, 2441336, 2449505 (zhulong), 2458353, 2474064, 3136213 (zhulong-policy), 2486041 (cline-patched). All ppid=1.
+- **7 gw_proxy procs**: PIDs 3334288-3336849 (ports 9100-9106).
+- **Night mode**: until 09:30 (~3h left). `baize_harness_sentinel.sh` (cron */5min) handles 09:30 day-mode switch (stop project key 6 arms, keep personal key 1 arm + 2 project arms per 12-09 user令).
+- **ETA calc**: night 06:30-09:30 (3h × 90/h = 270) → remaining 131; day 09:30+ (3 arms × ~34/h = ~4h) → ETA ~13:00-13:30.
+- **Phase-0 workflow**: pending→0 → classify (done vs ability_fail) → 重评 9 臂 → `python3 gen_report_9way_200_run3.py` → commit+push → `git show origin/main:` verify.
 - **Qiming Phase-1** prep done, blocked on Phase-0 per user令.
 
 > 📦 wake1130~wake1068 (06:11~20:54 12-09) 心跳原文 → daily-memories-harness/2026-12-09-late.md
