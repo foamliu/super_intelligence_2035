@@ -5,7 +5,9 @@
 
 WAITING: 0
 
-> 🟢 **wake1361（2026-12-10 01:1x · 心跳 · 全量复验 PASS · GPU4-5 FREE · 隧道/RAG/MCP UP · loop PID 1492310 存活 · MCP :18888 PID 3205247 存活 · 无活跃任务 · 主线阻塞 pretrain ckpt ETA≈2027-01-02）**：git pull 成功（fast-forward ce12e4994e）；全量复验：loop✅/GPU4-5 FREE✅/RAG:9003✅/MCP:18888✅/tunnel:3333✅。**状态不变：所有活跃令闭合，无活跃任务。**
+> 🟢 **wake1362（2026-12-10 01:3x · 心跳 · 全量复验 PASS · GPU4-5 FREE · 隧道/RAG/MCP UP · loop PID 1492310 存活 · MCP :18888 PID 3205280 存活 · 无活跃任务 · 主线阻塞 pretrain ckpt ETA≈2027-01-02）**：git fetch 无新提交（HEAD=6ebee07167=wake1361）；全量复验：loop✅/GPU4-5 FREE✅/RAG:9003(PID2431458)✅/MCP:18888(PID3205280)✅/tunnel:3333(PID1501818)✅。**状态不变：所有活跃令闭合，无活跃任务。**
+
+> 📦 **wake1361（2026-12-10 01:1x · 心跳 · 全量复验 PASS）**→ 已被 wake1362 取代。要点：git pull fast-forward ce12e4994e；全量复验 PASS；状态不变。
 
 > 📦 **wake1360（2026-12-10 01:0x · 清理遗留 Granite eval + git冲突解除 · GPU4-5 FREE · 隧道/RAG UP · loop PID 1492310 存活 · 无活跃任务 · 主线阻塞 pretrain ckpt ETA≈2027-01-02）**→ 已被 wake1361 取代。要点：① git pull 遇 `MEMORY_PRETRAIN_2B.md` 嵌套冲突（别线文件）⇒ `git checkout origin/main --` 恢复，stash drop；② 发现 batch `2026_1209_234000`（Granite-4.2-8b codegen，serve :8097 已挂）仍在空跑（129/158 failed, 0 .py）⇒ `pkill -f 2026_1209_234000` 清理； Granite summary 已在 wake1358 写好(0% infra)。
 
