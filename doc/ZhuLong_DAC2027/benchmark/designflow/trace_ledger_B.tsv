@@ -2111,7 +2111,7 @@ a36vu					parked		2026-12-03 13:05	r1745: a36vu real session (39msgs) = Aether v
 1796381691205_atk3w	wendy1w	hfeg0plg74	83	spice_sim	case	EDA-Eval-DesignFlow-FinesimSweepIdsExtractProduce-001	2026-12-10 04:15	finesim sw0 DC-sweep waveform Y-value extraction at 19 load points
 1788485208249_1slv0	e0019581	hfeg0plg49	304	spice_sim	case	EDA-Eval-DesignFlow-FinesimSimDeckAssembleProduce-001	2026-12-10 04:16	
 1796114022642_q6xmw	vicyu	hfeg0plg97	98	spice_sim	case	EDA-Eval-DesignFlow-LstbBodeExtractProduce-001	2026-12-10 01:35	
-1796297290766_977uc	hhao	hfeg0plg36	97	spice_sim	case	EDA-Eval-DesignFlow-WvTrtfDutyDelayJitterMeas-001	2026-12-10 05:38	
+1796297290766_977uc	hhao	hfeg0plg36	97	spice_sim	case	EDA-Eval-DesignFlow-WvMeasExtractProduce-001	2026-12-10 05:59	
 1796365332398_6umg5	joeyl	hfeg0pkn002	302	spice_sim	parked		2026-12-09 23:48	DUP of DelvtoNetlistEdit-001 family (joeyl ULVT delvto netlist-edit, 8+ existing cases)
 1796352221450_crvq8	joeyl	hfeg0pkn002	302	spice_sim	parked		2026-12-09 23:08	dup sibling of 6umg5 (same joeyl ULVT delvto netlist-edit task)
 1796361954741_6m8vb	joeyl	hfeg0pkn002	302	spice_sim	parked		2026-12-09 23:08	dup sibling of 6umg5 (same joeyl ULVT delvto netlist-edit task)
