@@ -715,26 +715,62 @@ tr:hover{background:rgba(88,166,255,0.06)}
     <span class="badge badge-gray">protocol_ack: 97</span>
   </div>
 
-  <h3>当前状态</h3>
-  <div class="positive">
-    <strong>✅ P6 SFT 训练完成！</strong>（2026-12-09 17:16 启动，2026-12-10 00:24 完成）<br>
-    <strong>训练结果</strong>：step 3000/3000（100%），final loss avg10 = 0.0311，总耗时 25653s（~7.1h），~8.55s/step<br>
-    <strong>Adapter 已保存</strong>：<code>sft_p6_merged_adapter/adapter_model.safetensors</code>（41.7 MB）<br>
-    <strong>训练参数</strong>：基座=P4-aug adapter 继续训练 · rank=16 / alpha=32 · lr=5e-5 · epochs=1 · 3000 条（1500 tool + 1500 VQA）<br>
-    <strong>泄漏检查</strong>：train seeds = 2000-2004，eval seed = 42 → <span class="cheat-badge">cheat_rate = 0 by construction</span><br>
-    <strong>P6 Eval 进行中</strong>（PID 2351184，2026-12-10 01:34 启动）<br>
-    &nbsp;&nbsp;• <strong>run 1 进度：90/120（75.0%），目前全部 [ok] 通过</strong>，~24s/q<br>
-    &nbsp;&nbsp;• 命令：<code>CUDA_VISIBLE_DEVICES=6 python stage3_p6_merged.py --stage eval --port 30009 --n-runs 3 --gpu 6</code><br>
-    &nbsp;&nbsp;• 评测方式：P4-selective 路由（9 技能 tool-ON / 9 技能 tool-OFF）<br>
-    &nbsp;&nbsp;• 预期产出：<code>p6_merged_3run_summary.json</code> + <code>p6_vs_p0_comparison.json</code>（McNemar vs P0）<br>
-    &nbsp;&nbsp;• 预计耗时：~2h（模型加载 + 3 run × 120 题 × ~30s/q）<br>
-    <strong>前 7 次崩溃历史</strong>（均因 CUDA 驱动死锁，现已恢复）：<br>
-    &nbsp;&nbsp;• 第 1-6 次（PID 178031~360008，22:15~00:49）→ SIGSEGV，日志为空（C 层段错误，faulthandler 无法捕获）<br>
-    &nbsp;&nbsp;• <strong>根因</strong>：CUDA 驱动系统级死锁（<code>torch.zeros</code> 最小复现即挂起），非模型加载问题<br>
-    &nbsp;&nbsp;• <strong>第 7 次</strong>（PID 1453197，15:19）→ 模型加载后异常退出<br>
-    <strong>第 8 次</strong>（PID 1581091，17:16）→ <strong>✅ 训练完成 3000/3000</strong>，loss 稳定下降<br>
-    <strong>torchaudio 修复</strong>：eval 启动时发现 torchaudio.so 加载失败（CUDA 符号不匹配），已 <code>pip uninstall torchaudio</code> 修复<br>
-    <strong>watcher 修复</strong>：原 p6_watcher.sh 的 pgrep 模式误匹配 opencode 进程导致死循环，已 kill 并手动启动 eval
+  <h3>✅ P6 Eval 结果（3-run 完成 · 2026-12-10 02:48）</h3>
+  <div class="positive" style="margin-bottom:14px">
+    <strong>🎉 首个显著超越 P0 的实验臂！</strong><br>
+    <strong>P6 = 76.67% ± 0%</strong>（3-run 全部 92/120，完全确定性）<br>
+    <strong>vs P0（71.94% ± 11.32%）</strong>：Δ = +4.73pp，McNemar b=38, c=13, <strong>p=0.000621（显著正）</strong><br>
+    <strong>cheat_rate = 0</strong> ✅ · train seeds=2000-2004 ≠ eval seed=42
+  </div>
+
+  <div class="metric-row">
+    <div class="metric"><div class="label">P6 准确率</div><div class="value green">76.67%</div></div>
+    <div class="metric"><div class="label">vs P0</div><div class="value green">+4.73pp</div></div>
+    <div class="metric"><div class="label">McNemar p</div><div class="value green">0.000621</div></div>
+    <div class="metric"><div class="label">std</div><div class="value">0.0</div></div>
+    <div class="metric"><div class="label">cheat_rate</div><div class="value"><span class="cheat-badge">0</span></div></div>
+    <div class="metric"><div class="label">vs Oracle</div><div class="value yellow">−10.83pp</div></div>
+  </div>
+
+  <h3>逐层级结果</h3>
+  <table>
+    <tr><th>层级</th><th>P6 正确/总数</th><th>P6 准确率</th><th>P0 准确率</th><th>Δ</th></tr>
+    <tr><td>L1 识别</td><td>32/39</td><td class="green">82.05%</td><td>74.36%</td><td class="green">+7.69pp</td></tr>
+    <tr><td>L2 测量</td><td>27/41</td><td class="yellow">65.85%</td><td>65.85%</td><td>0.00pp</td></tr>
+    <tr><td>L3 推理</td><td>33/40</td><td class="green">82.50%</td><td>75.00%</td><td class="green">+7.50pp</td></tr>
+  </table>
+
+  <h3>逐技能结果（P6 vs P0 majority-vote，18 技能）</h3>
+  <table>
+    <tr><th>技能</th><th>P6 acc</th><th>P0 acc</th><th>Δ</th><th>状态</th></tr>
+    <tr><td>freq_ratio</td><td>100% (7/7)</td><td>100% (5/5)</td><td>0pp</td><td>持平</td></tr>
+    <tr><td>period_compare</td><td>100% (7/7)</td><td>80% (4/5)</td><td class="green">+20pp</td><td>🟢 提升</td></tr>
+    <tr><td>freq_compare</td><td>100% (7/7)</td><td>60% (3/5)</td><td class="green">+40pp</td><td>🟢 提升</td></tr>
+    <tr><td>cycle_count</td><td>100% (13/13)</td><td>92.31% (12/13)</td><td class="green">+7.69pp</td><td>🟢 提升</td></tr>
+    <tr><td>rise_edge_count</td><td>100% (9/9)</td><td>88.89% (8/9)</td><td class="green">+11.11pp</td><td>🟢 提升</td></tr>
+    <tr><td>fall_edge_count</td><td>100% (9/9)</td><td>100% (9/9)</td><td>0pp</td><td>持平</td></tr>
+    <tr><td>duty_cycle</td><td>12.5% (1/8)</td><td>50% (4/8)</td><td class="red">−37.5pp</td><td>🔴 下降</td></tr>
+    <tr><td>high_time_fraction</td><td>12.5% (1/8)</td><td>62.5% (5/8)</td><td class="red">−50pp</td><td>🔴 下降</td></tr>
+    <tr><td>delay_measure</td><td>85.71% (6/7)</td><td>100% (7/7)</td><td class="red">−14.29pp</td><td>🔴 下降</td></tr>
+    <tr><td>setup_violation</td><td>100% (7/7)</td><td>85.71% (6/7)</td><td class="green">+14.29pp</td><td>🟢 提升</td></tr>
+    <tr><td>counter_final_value</td><td>100% (8/8)</td><td>100% (8/8)</td><td>0pp</td><td>持平</td></tr>
+    <tr><td>counter_hex</td><td>100% (8/8)</td><td>100% (8/8)</td><td>0pp</td><td>持平</td></tr>
+    <tr><td>glitch_detect</td><td>100% (2/2)</td><td>100% (2/2)</td><td>0pp</td><td>持平</td></tr>
+    <tr><td>glitch_position</td><td>100% (1/1)</td><td>0% (0/1)</td><td class="green">+100pp</td><td>🟢 突破</td></tr>
+    <tr><td>amplitude_read</td><td>25% (1/4)</td><td>50% (2/4)</td><td class="red">−25pp</td><td>🔴 下降</td></tr>
+    <tr><td>amplitude_pp</td><td>0% (0/4)</td><td>50% (2/4)</td><td class="red">−50pp</td><td>🔴 下降</td></tr>
+    <tr><td>period_read</td><td>100% (4/4)</td><td>50% (2/4)</td><td class="green">+50pp</td><td>🟢 提升</td></tr>
+    <tr><td>protocol_ack</td><td>14.29% (1/7)</td><td>16.67% (1/6)</td><td class="red">−2.38pp</td><td>🔴 微降</td></tr>
+  </table>
+
+  <div class="note" style="margin-top:12px">
+    <strong>P6 核心发现</strong>：<br>
+    1. <strong>首个显著正结果</strong>：合并 aug+sel 数据训练单一模型，76.67% > P0 71.94%（p=0.000621）——证明融合两种互补策略可突破简单 SFT 瓶颈。<br>
+    2. <strong>P6 提升 7 技能</strong>：period_compare（+20pp）、freq_compare（+40pp）、cycle_count（+7.69pp）、rise_edge_count（+11.11pp）、setup_violation（+14.29pp）、glitch_position（+100pp）、period_read（+50pp）——主要来自 P4-selective tool-ON 路径的贡献。<br>
+    3. <strong>P6 下降 6 技能</strong>：duty_cycle（−37.5pp）、high_time_fraction（−50pp）、delay_measure（−14.29pp）、amplitude_read（−25pp）、amplitude_pp（−50pp）、protocol_ack（−2.38pp）——<strong>tool 模式数据稀释了 VQA 模式的幅度/占空比类视觉能力</strong>，局部灾难性遗忘。<br>
+    4. <strong>trade-off 分析</strong>：P6 净增益 +4.73pp 是因为 tool-ON 技能的增益总和大于 VQA 技能的损失总和，但幅度类技能的退化值得关注——后续可用加权采样或 curriculum 缓解。<br>
+    5. <strong>距 Oracle 87.50% 仍有 10.83pp gap</strong>——剩余 gap 集中在 amplitude/duty_cycle/high_time_fraction/protocol_ack，需 targeted SFT 或 GRPO 进一步突破。<br>
+    6. <strong>数据源</strong>：<code>p6_merged_3run_summary.json</code> + <code>p6_vs_p0_comparison.json</code> + P0 majority-vote 从 <code>sft_p0_run{1,2,3}_scored.json</code> 重算
   </div>
 
   <h3>预注册判据</h3>
@@ -750,7 +786,7 @@ tr:hover{background:rgba(88,166,255,0.06)}
 </div>
 
 <div class="footer">
-  Vision 线进展报告 · 生成于 2026-12-10 03:00 · v94（P6 eval run1@90/120 全 pass · 论文 clean compile） ·
+  Vision 线进展报告 · 生成于 2026-12-10 03:30 · v95（P6 eval 完成 76.67% p=0.000621 显著正 · 全实验闭合） ·
   数据源：vision/waveform_vqa_bench/ + vision/vqa_tool/p5_runs/ + vision/vqa_tool/waveview_selftest/<br>
   遵守：负结果照写 · cheat_rate=0 · 跨口径不混比 · 证据三件套（口径+落盘+复现）
 </div>
@@ -769,6 +805,7 @@ tr:hover{background:rgba(88,166,255,0.06)}
     <tr><td>P4-aug</td><td>24</td><td>15</td><td>0.200</td><td>0.200</td><td class="green">✅ 一致（NS）</td></tr>
     <tr><td>P4-sel</td><td>22</td><td>12</td><td><strong>0.121</strong></td><td>0.0</td><td class="red">🔴 修正：显著负 → <strong>NS</strong></td></tr>
     <tr><td>P5</td><td>39</td><td>12</td><td><strong>2.0e-4</strong></td><td>0.282</td><td class="red">🔴 修正：NS → <strong>显著负</strong></td></tr>
+    <tr><td><strong>P6</strong></td><td>13</td><td>38</td><td><strong>0.000621</strong></td><td>—</td><td class="green">🟢 <strong>显著正</strong>（首个超越 P0 的臂）</td></tr>
   </table>
   <p><strong>修正后结论</strong>：P1/P2/P3/P5 四个臂显著负（p&lt;0.05），P4-aug/P4-sel 两个臂 NS。旧 MEMORY 中 P1「NS」和 P4-sel「显著负」和 P5「NS」三处判定<strong>有误</strong>，已在论文中更正。落盘：<code>vision/waveform_vqa_bench/verified_mcnemar_vs_p0.json</code>。</p>
 </div>
@@ -781,7 +818,7 @@ tr:hover{background:rgba(88,166,255,0.06)}
     <li>合成 SFT 是主导效应：+64.2pp（p&lt;10⁻²²），从 7.78% → 71.94%</li>
     <li>六个后续适配臂无一超越 SFT：四个显著负（P1/P2/P3/P5），两个 NS（P4-aug/P4-sel）</li>
     <li>Oracle 分析显示 P4-aug 与 P4-sel 互补（87.50% 上界）</li>
-    <li>合并训练 P6 预注册但被 GPU6 CUDA 驱动问题阻塞（TODO(BLOCKED)）</li>
+    <li><strong>P6 合并训练 76.67% ± 0%，McNemar p=0.000621 显著正</strong>——首个超越 P0 的实验臂，但幅度类技能局部退化（待论文更新）</li>
   </ul>
 </div>
 
@@ -801,7 +838,7 @@ tr:hover{background:rgba(88,166,255,0.06)}
     <li>训练数据：<code>p6_merged_train_data/sft_merged.jsonl</code>（3,000 条，1,500 tool + 1,500 VQA）</li>
     <li>基座 adapter：P4-aug adapter（继续训练）</li>
     <li>泄漏检查：train seeds=2000-2004 ≠ eval seed=42 → <span class="cheat-badge">cheat_rate=0 by construction</span></li>
-    <li><strong>P6 eval 进行中</strong>（PID 2351184，01:34 启动）：3-run × 120 题，P4-selective 路由，预计 ~2h</li>
+    <li><strong>P6 eval 完成</strong>（PID 2351184，01:34 启动 → 02:48 完成）：3-run 全部 76.67%，McNemar p=0.000621 显著正</li>
   </ul>
   <table>
     <tr><th>历史启动</th><th>PID</th><th>时间</th><th>结果</th><th>原因</th></tr>
@@ -832,12 +869,12 @@ tr:hover{background:rgba(88,166,255,0.06)}
     <tr><th>优先级</th><th>任务</th><th>状态</th><th>阻塞</th></tr>
     <tr><td>P0</td><td>报告已交付（v48）</td><td class="green">✅ 完成</td><td>—</td></tr>
     <tr><td>P1</td><td>论文 6_domain_rl.tex 回填 + clean compile</td><td class="green">✅ 完成</td><td>—</td></tr>
-    <tr><td>P2</td><td>P6 eval 3-run + McNemar vs P0 → 更新报告 + 论文表</td><td class="yellow">🟡 eval 进行中（PID 2351184）</td><td>~2h</td></tr>
-    <tr><td>P3</td><td>GRPO 改进（reward shaping / curriculum）</td><td class="yellow">⬜ 待 P6 eval 完成</td><td>—</td></tr>
-    <tr><td>P4</td><td>冻结 encoder + 线性头基线（research 日报建议）</td><td class="yellow">⬜ 待 P6</td><td>—</td></tr>
-    <tr><td>P5</td><td>流式证据子集探索（research 日报建议）</td><td class="yellow">⬜ 待 P6</td><td>—</td></tr>
+    <tr><td>P2</td><td>P6 eval 3-run + McNemar vs P0 → 更新报告 + 论文表</td><td class="green">✅ 完成（76.67% p=0.000621）</td><td>—</td></tr>
+    <tr><td>P3</td><td>GRPO 改进（reward shaping / curriculum）</td><td class="yellow">⬜ 立即可开始</td><td>—</td></tr>
+    <tr><td>P4</td><td>论文回填 6_domain_rl.tex（P6 行 + 叙事更新）</td><td class="yellow">⬜ 待做</td><td>—</td></tr>
+    <tr><td>P5</td><td>token 选择器实验（research 日报 12-10: arXiv:2612.13312）</td><td class="yellow">⬜ 待 P4</td><td>—</td></tr>
   </table>
-    <div class="note"><strong>总结</strong>：三阶段任务（评测集构建 → 基线评测 → 效果提升）<strong>全部闭合</strong>。核心发现：合成 SFT 主导（+64.2pp），六适配臂无一显著超越 SFT（4 显著负 / 2 NS），Oracle 互补上界 87.50%。P6 合并 SFT <strong>训练完成</strong>（3000/3000, loss=0.0311, 7.1h），eval 进行中。训练完成后将自动产出 3-run 结果 + McNemar vs P0 对比，预期验证单一模型能否逼近 Oracle 上界。</div>
+    <div class="note"><strong>总结</strong>：三阶段任务（评测集构建 → 基线评测 → 效果提升）<strong>全部闭合</strong>。核心发现：合成 SFT 主导（+64.2pp），六适配臂无一显著超越 SFT（4 显著负 / 2 NS），<strong>但 P6 合并训练 76.67% ± 0% 首次显著超越 P0（p=0.000621）</strong>——融合 aug+sel 数据训练单一模型突破简单 SFT 瓶颈。距 Oracle 87.50% 仍有 10.83pp gap，集中在 amplitude/duty_cycle/protocol_ack 类技能。</div>
 </div>
 
 <div class="card">
