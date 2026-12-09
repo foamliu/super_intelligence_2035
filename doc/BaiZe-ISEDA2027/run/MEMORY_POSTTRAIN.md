@@ -5,9 +5,9 @@
 
 WAITING: 0
 
-> 🟢 **wake1395（2026-12-10 09:3x · 心跳 · 全量复验 PASS · GPU4-5 FREE · 隧道/RAG/MCP UP · loop PID 1492310 存活 · 无活跃任务 · 主线阻塞 pretrain ckpt ETA≈2027-01-04）**：git pull --rebase --autostash→up to date（清 stale rebase-apply 后）。全量复验：loop✅(PID1492310)/GPU4=0MiB FREE✅/GPU5=4MiB FREE✅/RAG:9003=200✅/MCP:18888=listening✅/tunnel:3333=TUNNEL_OK✅/cline✅。pretrain iter~437.2k/700k step~7.8-8.2s。任务书无新令。**状态不变：所有活跃令闭合，无活跃任务。**
+> 🟢 **wake1396（2026-12-10 05:40 · 心跳 · 全量复验 PASS · GPU4-5 FREE · 隧道/RAG/MCP UP · loop PID 1492310 存活 · 无活跃任务 · 主线阻塞 pretrain ckpt ETA≈2027-01-04）**：全量复验：loop✅(PID1492310)/GPU4=4MiB FREE✅/GPU5=4MiB FREE✅/RAG:9003=200✅/MCP:18888=listening✅/tunnel:3333=UP✅/cline✅。⚠ git 有 UU 冲突在 `MEMORY_PRETRAIN_2B.md`（pretrain 线文件，不碰）。任务书无新令。**状态不变：所有活跃令闭合，无活跃任务。**
 
-> 📦 **wake1383-1394（2026-12-10 03:53–09:0x · 心跳 · 全量复验 PASS · 均已被取代）**→ 要点：多轮 git fast-forward merges；GPU4-5 FREE；tunnel/RAG/MCP UP；pretrain iter~436.7-437k；状态不变。
+> 📦 **wake1383-1395（2026-12-10 03:53–09:3x · 心跳 · 全量复验 PASS · 均已被取代）**→ 要点：多轮 git fast-forward merges；GPU4-5 FREE；tunnel/RAG/MCP UP；pretrain iter~436.7-437.2k；状态不变。
 > 📦 **wake1359-1382（2026-12-10 00:3x–03:46 · 心跳+清理遗留 Granite eval · 均已被取代）**→ 要点：多轮心跳；wake1360 清理 batch 2026_1209_234000（Granite codegen 空跑）；全量复验 PASS；状态不变。
 
 > 📦 **wake1358（2026-12-10 00:2x · 2-10B survey 全部闭合 · Granite infra · HTML 报告交付 · GPU4-5 FREE）**→ 已被 wake1359 取代。要点：Granite=0%(infra,chat_template空);14模型survey完成;最终HTML报告`report_model_survey_final_zh.html`交付;结果排名见进度快照。
