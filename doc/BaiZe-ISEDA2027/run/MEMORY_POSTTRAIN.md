@@ -5,17 +5,13 @@
 
 WAITING: 0
 
-> 🟢 **wake1382（2026-12-10 03:46 · 心跳 · 全量复验 PASS · GPU4-5 FREE · 隧道/RAG/MCP UP · loop PID 1492310 存活 · 无活跃任务 · 主线阻塞 pretrain ckpt ETA≈2027-01-03）**：git fetch→origin/main 4413cad208(data R8560 heartbeat S2 healthy iter436k)→fast-forward OK。全量复验：loop✅(PID1492310)/GPU4=4MiB FREE✅/GPU5=4MiB FREE✅/RAG:9003=UP✅(HTTP200 PID2431458)/MCP:18888=listening✅(PID3205280)/tunnel:3333=OK✅/cline✅。ops inbox 无新 posttrain 任务（最新 RUN_ID 357 已执行）。pretrain iter~436316/700k ETA≈2027-01-03。**状态不变：所有活跃令闭合，无活跃任务。**
+> 🟢 **wake1383（2026-12-10 03:53 · 心跳 · 全量复验 PASS · GPU4-5 FREE · 隧道/RAG/MCP UP · loop PID 1492310 存活 · 无活跃任务 · 主线阻塞 pretrain ckpt ETA≈2027-01-03）**：git fetch→origin/main 8fda6de4ba(data R8910 heartbeat S2 healthy iter436k)→HEAD=origin/main(0/0)。全量复验：loop✅(PID1492310 etimes~43660s)/GPU4=0MiB FREE✅/GPU5=4MiB FREE✅/RAG:9003=UP✅(HTTP404)/MCP:18888=listening✅/tunnel:3333=OK✅/cline✅。ops inbox 无新 posttrain 任务（最新 RUN_ID 357 已执行）。pretrain iter~436k/700k ETA≈2027-01-03。**状态不变：所有活跃令闭合，无活跃任务。**
 
+> 📦 **wake1382（2026-12-10 03:46 · 心跳 · 全量复验 PASS · 已被取代）**→ 要点：origin/main 4413cad208(data R8560)；GPU4-5 FREE；tunnel/RAG/MCP UP；状态不变。
 > 📦 **wake1379-1381（2026-12-10 03:29-03:40 · 心跳 · 全量复验 PASS · 均已被取代）**→ 要点：pretrain #118500-#120000 iter~436k；GPU4-5 FREE；tunnel/RAG/MCP UP；状态不变。
-
-> 📦 **wake1377-1378（2026-12-10 03:1x-03:3x · 心跳 · 全量复验 PASS · 均已被取代）**→ 要点：origin/main pretrain #116300-#118000 iter≈436k；GPU4-5 FREE；tunnel/RAG/MCP UP；状态不变。
-
-> 📦 **wake1374-1376（2026-12-10 02:4x-03:0x · 心跳 · 全量复验 PASS · 均已被取代）**→ 要点：pretrain heartbeats iter~435.85-435.93k/700k；全量复验 PASS；状态不变。
-
-> 📦 **wake1363-1373（2026-12-10 01:59-03:2x · 心跳 · 全量复验 PASS · 均已被取代）**→ 要点：多轮 git fast-forward merges（zhulong/designflow/data/harness/pretrain heartbeats）；全量复验一致 PASS；pretrain iter~435300-435.7k/700k。状态不变。
-
-> 📦 **wake1361/wake1360/wake1359（2026-12-10 00:3x–01:1x · 心跳+清理遗留 Granite eval · 均已被取代）**→ 要点：wake1360 清理 batch 2026_1209_234000（Granite codegen 空跑）；全量复验 PASS；状态不变。
+> 📦 **wake1374-1378（2026-12-10 02:4x-03:3x · 心跳 · 全量复验 PASS · 均已被取代）**→ 要点：pretrain heartbeats iter~435.85-436k；GPU4-5 FREE；tunnel/RAG/MCP UP；状态不变。
+> 📦 **wake1363-1373（2026-12-10 01:59-03:2x · 心跳 · 全量复验 PASS · 均已被取代）**→ 要点：多轮 git fast-forward merges；全量复验一致 PASS；pretrain iter~435.3-435.7k/700k。状态不变。
+> 📦 **wake1359-1361（2026-12-10 00:3x–01:1x · 心跳+清理遗留 Granite eval · 均已被取代）**→ 要点：wake1360 清理 batch 2026_1209_234000（Granite codegen 空跑）；全量复验 PASS；状态不变。
 
 > 📦 **wake1358（2026-12-10 00:2x · 2-10B survey 全部闭合 · Granite infra · HTML 报告交付 · GPU4-5 FREE）**→ 已被 wake1359 取代。要点：Granite=0%(infra,chat_template空);14模型survey完成;最终HTML报告`report_model_survey_final_zh.html`交付;结果排名见进度快照。
 > 📦 **wake1356/wake1355（2026-12-09 23:3x-23:4x · Granite codegen/Gemma-4-E4B=34.18% · watcher）**→ 已被 wake1358 取代。
