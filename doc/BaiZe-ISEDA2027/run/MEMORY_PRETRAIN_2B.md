@@ -1,6 +1,8 @@
-WAITING: 0 — **🟢 训练长跑健康(iter≈429505/700k·step≈7.93s·0NaN·0skip(2513行全clean)·16GPU全活(.12 95-100%/.29 100%)·ckpt=428000(09:24)·next=430000(~13:47)·next10k=430k·L1 420k=59.38%·L2 420k=21.0%(gsm8k4/math4/he24/mbpp2/bbh64/mmlu28)·L1autoqueue(.12 PID3110126 46h)+L2autoqueue(.12 PID1025597 11h)alive等430k·.29 torchrun alive·disk 24T(89%)·cursor offset verified·S1S2 overlap实测4.848%·ETA~2027-01-03(24.7d)·下轮:训练看护·等430k(~13:47)→L1+L2 eval**
+WAITING: 0 — **🟢 训练长跑健康(iter≈429550/700k·step≈7.9s·0NaN·0skip·16GPU全活(.12 100%/.29 96-100%)·ckpt=428000(09:24)·next=430000(~13:50)·next10k=430k·L1 420k=59.38%·L2 420k=21.0%·L1autoqueue(PID3110126)+L2autoqueue(PID1025597)alive等430k·disk 24T(89%)·S1S2 overlap实测4.848%·ETA~2027-01-03(24.7d)·下轮:训练看护·等430k(~13:50)→L1+L2 eval**
 
-> 📋 **#74900 心跳（12:42）· ✅ 监控轮·训练健康·两autoqueue alive等430k** · iter≈429505/700k(TB@12:39·worker log iter429150@11:54 step7.96s loss1.50 0NaN/0skip) · master step last5=7.84/7.92/7.88/7.92/7.84s avg~7.88s/~910-924TFLOP/s/GPU · 0NaN/0skip(2513行全clean·grep nan[1-9]=0) · loss~1.44-1.50(TB iter429501-505) · grad norm 0.083-0.101 · LR=1e-3 · 16GPU(.12 8×95-100%/75GB + .29 8×100%/75GB) · ckpt=428000(09:24·save-interval=2000)·next=430000(~13:47·~495步×7.9s)·next10k=430k · L2 autoqueue(PID1025597·alive 11h·done 410k/420k)·L1 autoqueue(PID3110126·alive 46h·done 420k)·等430k · L2 trend:410k=18.2%→420k=21.0%(+2.8pp) · L1 trend:410k=59.00%→420k=59.38% · S1S2 overlap实测=4.848%(理论4.85%✅·vs旧52.2%↓90.7%) · eval未拖训练✅ · disk /nas_train 89%(24T free)/nas_user 81%(23T free) · mem .12 Avail556G · **下轮**:训练看护·等430k(~13:47)→L1+L2 eval
+> 📋 **#75100 心跳（12:50）· ✅ 监控轮·训练健康·两autoqueue alive等430k** · iter≈429550/700k(TB@12:46·loss1.41-1.57·grad-norm0.08-0.09·0NaN/255500点全clean) · .12 8×100%/75GB + .29 8×96-100%/75GB · ckpt=428000(09:24)·next=430000(~13:50·~450步×7.9s)·next10k=430k · L2 autoqueue(PID1025597·alive·done 410k/420k)·L1 autoqueue(PID3110126·alive·done 420k)·等430k · L2 trend:410k=18.2%→420k=21.0%(+2.8pp) · L1 trend:410k=59.00%→420k=59.38% · S1S2 overlap实测=4.848%(理论4.85%✅) · disk /nas_train 89%(24T free)/nas_user 81%(23T free) · **下轮**:训练看护·等430k(~13:50)→L1+L2 eval
+
+> 📋 **#74900 心跳（12:42）· ✅ 监控轮·训练健康·两autoqueue alive等430k** · iter≈429505/700k(TB@12:39·worker log iter429150@11:54 step7.96s loss1.50 0NaN/0skip) · 0NaN(255500点全clean) · 16GPU(.12 8×95-100%/75GB + .29 8×100%/75GB) · ckpt=428000(09:24)·next=430000(~13:47) · L2 autoqueue(PID1025597)·L1 autoqueue(PID3110126)·等430k → 已归档
 
 > 📦 #74750~#62700 心跳（12:26~08:05, ~25轮监控心跳 iter 429350→429505·step~7.8-8.1s·0NaN·两autoqueue存活等430k·eval未拖训练） → 已归档 daily-memories/2026-12-09.md
 
@@ -29,8 +31,8 @@ WAITING: 0 — **🟢 训练长跑健康(iter≈429505/700k·step≈7.93s·0NaN�
 
 > 📦 **#4200~#4085（2026-12-03~05, 600k专项21轮 iter 390610→410920）** → 已归档 daily-memories/2026-12-{02,03,04,05}.md。**结论**：600k BLOCKED(根因=DATA BLEND)·P0-1 packing=100%证伪data-blend主因·torch 2.9→2.8+cu129回退完成。
 
-## 进度快照（#74900 · 2026-12-09 12:42）· WAITING=0
-**production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · iter≈429505/700000(12:39 TB) · step≈7.88s(7.84-8.14s) · 0NaN · 16GPU全活(.12 8卡95-100%/.29 8卡100%) · ckpt=428000·next=430000(~13:47)·next10k=430k · cursor offset env verified in torchrun process
+## 进度快照（#75100 · 2026-12-09 12:50）· WAITING=0
+**production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · iter≈429550/700000(12:46 TB) · step≈7.9s · 0NaN(255500点全clean) · 16GPU全活(.12 8卡100%/.29 8卡96-100%) · ckpt=428000·next=430000(~13:50)·next10k=430k · cursor offset env verified in torchrun process
 **S1/S2 重叠 .npy 实测**：**✅ 已闭合(#5300·12-07令)** · .npy文档级实测重叠=4.1850%(3,749,783/89.6M) · 45 wrapping分片 · vs #4221旧52.2%降幅48.0pp/92.0%相对 · 交付: reports/s1s2_overlap_measured_9src_cursor.json + report_..._zh.html
 **ETA（口径定稿 2026-12-07 用户令）**：≈ **2027-01-03** · 剩余 ~273,998 step × 7.8 s ≈ 24.7 天 · 旧口径 `2026-12-25` 作废
 
