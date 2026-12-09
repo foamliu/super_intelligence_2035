@@ -341,6 +341,14 @@ def is_predicted(harness: str, iid: str) -> bool:
         if patch:
             return True
         # Empty patch — distinguish ability issue from infra failure
+        # 429-poison signature: cline exited rc=0 silently, never called API
+        # → empty patch + usage absent or total_tokens==0. Treat as infra (rerun).
+        usage = rec.get("usage")
+        tok = 0
+        if isinstance(usage, dict):
+            tok = usage.get("total_tokens", 0) or 0
+        if tok == 0:
+            return False
         infra_keys = {"rc", "returncode", "error", "classification", "timeout"}
         has_infra_indicator = any(k in rec for k in infra_keys)
         if has_infra_indicator:
@@ -348,7 +356,7 @@ def is_predicted(harness: str, iid: str) -> bool:
             cls = rec.get("classification", "")
             if rc != 0 or cls in ("infra", "blocked") or rec.get("error"):
                 return False
-        # No infra indicator or rc=0 with no error = ability issue → skip
+        # rc=0, has tokens, no error = genuine ability issue → skip
         return True
     except Exception:
         return False

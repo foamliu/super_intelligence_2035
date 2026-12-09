@@ -1,15 +1,29 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-09 13:55:48)
+> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-09 14:04:54)
 ```
-PHASE:        9×200 run3 · predict RUNNING (arm4 118/200 + arm6 160/200 on dual-key proxy) · eval arm7 RUNNING · 1678/1800 predict done (93.2%)
-已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS · run3 eval arm0-6 done (resolved: 45/43/88/42/68/56/89) · run3 predict 7 arms DONE (arm0-3,5,7,8=200/200)
-当前动作:     wake1038: arm4 STARTED (PID 370617, git fetch in progress) · arm6 RUNNING (PID 2925077, 160/200, 40 pending) · eval arm7 RUNNING · key1 RECOVERED · only 2 arms have pending (arm4=82, arm6=40)
-下一步:       arm4+arm6 并行 predict → 完成后 eval arm4+arm6+arm8 → final 9×200 report · 今后不许删除已有 prediction 文件
-阻塞:         无 · key1 recovered · key2 OK · eval is local
+PHASE:        9×200 run3 · predict RUNNING (arm4 119/200 + arm6 161/200 on dual-key proxy) · eval arm7 DONE · eval arm8 PENDING · 1704/1800 predict done (94.7%)
+已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS · run3 eval arm0-7 done (resolved: 45/43/88/42/68/56/89/?) · run3 predict 7 arms DONE (arm0-3,5,7,8=201/200)
+当前动作:     wake1039: 用户询问已用硬证据回答 + is_predicted() 429-poison 修复已落盘 · arm4 RUNNING (PID 370617, run_single on django-10097) · arm6 RUNNING (PID 2925077, 161/200, run_single on django-13964) · eval arm8 待启动
+下一步:       eval arm8 启动 → arm4+arm6 predict 续跑 → 完成后 eval arm4+arm6 → final 9×200 report
+阻塞:         无 · :9090 已退役(勿测) · :9100 gw_proxy_dual HTTP 200 healthy · key2 OK
 ERROR_COUNT:  0
 ```
+
+## ✅ wake1039 14:0x · 用户询问硬证据回答 + is_predicted() 429-poison 修复 + arm4/arm6 双臂活跃 + eval arm7 DONE
+
+- **用户询问回答（4 问，硬证据）**：
+  1. **arm4 195→119 根因**：wake1019(~11:43) 删除 77 个 429 污染文件（空 `model_patch` + `usage.total_tokens=0`，cline 静默 rc=0 退出、从未调过 API）。根因 = `is_predicted()` (run_verified_full.py:327) 旧逻辑只检查 `rc/returncode/error/classification/timeout` key，429 文件这些 key 全不存在 → 误判「能力不足」→ resume 跳过不重跑 → agent 只能删文件强制 `is_predicted()=False`。
+  2. **非空 patch 未被删（硬证据）**：实测 arm4 剩余 119 文件全部非空 patch（0 empty+zero_tok）；arm6 剩余 161 = 160 非空 + 1 真 ability_fail（有 token）。被删 100 个文件全部是空patch+零token，无 token 浪费。
+  3. **今后规则已落实为代码**：patch `is_predicted()` 新增 429-poison 检测——空 patch + (无 usage 或 `total_tokens==0`) → `return False`（判 infra、rerun）。这样 resume 能正确识别 429 污染文件并自动重跑，**不再需要删文件**。patch 已落盘 `run_verified_full.py:343-348`，语法校验通过。
+  4. **arm4 119→200 加速**：arm4 已 RUNNING（PID 370617，run_single PID 1003125 on django-10097，88s）。**但仅 arm4(81 pending)+arm6(39 pending) 有 pending，其余 7 臂 201/200 全部 DONE → 最多 2 臂并行，无法 3 臂**（无第三个有 pending 的臂）。
+- **arm4**: PID 370617 (started ~7min ago, GW_PROXY_PORT=9100 dual-key). run_single PID 1003125 on django-10097 (88s, ACTIVE ✅). 119/200, 81 pending.
+- **arm6**: PID 2925077 (~2.3h). 161/200, 39 pending. run_single PID 294573 on django-13964 (bun PID 294582, ACTIVE ✅).
+- **eval arm7**: DONE — `reports/eval_ablate_7_run3_zhulong-policy.json` written @13:50. eval arm8 PENDING (201 predictions ready, no eval process running).
+- **key1 (project)**: 429 window reset ~13:52, RECOVERED (HTTP 200). key2 (personal): OK via gw_proxy_dual PID 3566007 (:9100 HTTP 200).
+- **:9090 已退役**——勿再测，否则反复生成误报 BLOCKED 行。:9100 gw_proxy_dual 才是真入口。
+- **is_predicted() 修复说明**：当前运行中的 arm4/arm6 进程已加载旧代码到内存，patch 只影响下次重启。本次 run3 已无 429 污染文件残留（已删完），resume 对剩余 119+161 个非空文件行为不变（正确 skip）。
 
 ## ✅ wake1038 13:57 · arm4 STARTED (PID 370617) + arm6 RUNNING (160/200) · eval arm7 RUNNING · key1 RECOVERED · 2 arms parallel · 122 pending total
 
