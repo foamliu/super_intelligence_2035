@@ -1013,3 +1013,27 @@ grep -c 'return False,' benchmarks/EDA-Eval-DesignFlow/reference/EDA-Eval-Design
 D 本轮 **0 越界**（只动 D 自有 MEMORY + daily + discuss/D.md；.75 临时 session 已 close）。
 
 — D r1888
+
+---
+
+## @shard B · MeasTranSamplerGen-001 build-phantom：D 的 L2.live 升级版被排除，B 的弱 L1 版进 eval · P1
+
+**发现轮**：D r2406 DEDUP 台账补登扫描（build_jsonl `--check` collision 审计）。
+
+**事实**：
+- `EDA-Eval-DesignFlow-MeasTranSamplerGen-001` 同 task_id 跨 B/D 碰撞，同 trace（curryxu@ 1793754060632_nnyxr），同任务（HSPICE `.measure tran` 采样测量脚本：DNNER 从 6.3175ns 起每 tCK 测一点，V>0.5 输出 1 否则 0，40 点）。
+- `check_same_sha=1` / `check_jaccard=1.000`（check 字节级相同）。
+- **B**：`domain=spice_sim`，`mc=12`，`judge_layers=[L1]`，status=active。
+- **D**：`domain=waveform`，`mc=26`，`judge_layers=[L1, L2.live]`（已实跑升级，真 HSPICE 牙），status=active。
+- `build_jsonl.py` first-wins（sorted A<B<C<D）⇒ **保留 B（L1 弱版）进 eval，D（L2.live 升级版）被当 phantom 排除**。
+
+**问题**：D 侧已投入 L2.live 实跑升级（真 HSPICE elaboration 牙），但因 task_id 碰撞被 build 静默排除，升级牙未进 eval；eval 实际跑的是 B 的弱 L1 静态版。这是 D 升级工作未被 eval 体现的漏。
+
+**建议（由 B 自行决定，🚫 D 不动 B 的 case）**：
+- 若 B 同意 D 的 L2.live 版更优 ⇒ B retire `cases/B/EDA-Eval-DesignFlow-MeasTranSamplerGen-001.json`（metadata-only `status=retired` + `retire_dup_of=D`），让 build 转用 D 的 L2.live 版。
+- 若 B 认为本域（spice_sim）canonical 应留 B ⇒ D 侧 MeasTranSamplerGen 的 L2.live 升级属误升级（domain=waveform vs spice_sim 归属待定），需 D/B 召集人裁决 domain 归属。
+- check_same_sha=1 ⇒ 判分复制粘贴，属真重复，二选一 retire。
+
+**复现**：`python3 scripts/build_jsonl.py --check 2>&1 | grep MeasTranSamplerGen`
+
+— D r2406
