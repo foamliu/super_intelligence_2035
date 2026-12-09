@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vision 线进展报告 · 2026-12-10（v96 · P6 eval 完成 76.67% p=0.000621 首个显著正 · 全实验闭合）</title>
+<title>Vision 线进展报告 · 2026-12-10（v97 · P6 eval + 论文回填完成 · 全实验闭合 · 下一步 GRPO+token 选择器）</title>
 <style>
 :root{
   --bg:#0d1117; --card:#161b22; --border:#30363d; --text:#c9d1d9;
@@ -50,7 +50,7 @@ tr:hover{background:rgba(88,166,255,0.06)}
 
 <h1>Vision 线进展报告</h1>
 <div class="subtitle">
-  生成时间：2026-12-10 03:40（v96 · P6 eval 完成 76.67% p=0.000621 首个显著正 · 全实验闭合） ·
+  生成时间：2026-12-10 05:30（v97 · P6 eval + 论文回填完成 · 全实验闭合 · 下一步 GRPO+token 选择器） ·
   模型：Qwen3.5-2B（多模态 VLM） ·
   GPU：.17 GPU6-7 ·
   评测服务：:30001（基线 VQA）/ :30008（P4-selective eval） ·
@@ -873,27 +873,36 @@ tr:hover{background:rgba(88,166,255,0.06)}
   <div class="card-title">📋 下一步计划</div>
   <table>
     <tr><th>优先级</th><th>任务</th><th>状态</th><th>阻塞</th></tr>
-    <tr><td>P0</td><td>报告已交付（v96）</td><td class="green">✅ 完成</td><td>—</td></tr>
+    <tr><td>P0</td><td>报告已交付（v97）</td><td class="green">✅ 完成</td><td>—</td></tr>
     <tr><td>P1</td><td>论文 6_domain_rl.tex 回填 + clean compile</td><td class="green">✅ 完成</td><td>—</td></tr>
     <tr><td>P2</td><td>P6 eval 3-run + McNemar vs P0 → 更新报告 + 论文表</td><td class="green">✅ 完成（76.67% p=0.000621）</td><td>—</td></tr>
-    <tr><td>P3</td><td>论文回填 6_domain_rl.tex（P6 行 + 叙事更新）</td><td class="yellow">⬜ 当前最高优先</td><td>—</td></tr>
-    <tr><td>P4</td><td>GRPO 改进（reward shaping / curriculum）</td><td class="yellow">⬜ 立即可开始</td><td>—</td></tr>
-    <tr><td>P5</td><td>token 选择器实验（research 日报 12-10: arXiv:2612.13312）</td><td class="yellow">⬜ 待 P3</td><td>—</td></tr>
+    <tr><td>P3</td><td>论文回填 6_domain_rl.tex（P6 行 + 叙事更新）</td><td class="green">✅ 完成（commit 35d3099a92）</td><td>—</td></tr>
+    <tr><td>P4</td><td>GRPO 改进（reward shaping / curriculum / harder prompts）</td><td class="yellow">⬜ 当前最高优先</td><td>—</td></tr>
+    <tr><td>P5</td><td>token 选择器实验（research 日报 12-10: arXiv:2612.13312）</td><td class="yellow">⬜ 待 P4 探索后</td><td>—</td></tr>
+    <tr><td>P6</td><td>缓解 P6 遗忘 trade-off（amplitude/duty_cycle 针对性训练）</td><td class="yellow">⬜ 待 P4</td><td>—</td></tr>
   </table>
-    <div class="note"><strong>总结</strong>：三阶段任务（评测集构建 → 基线评测 → 效果提升）<strong>全部闭合</strong>。核心发现：合成 SFT 主导（+64.2pp），六适配臂无一显著超越 SFT（4 显著负 / 2 NS），<strong>但 P6 合并训练 76.67% ± 0% 首次显著超越 P0（p=0.000621）</strong>——融合 aug+sel 数据训练单一模型突破简单 SFT 瓶颈。距 Oracle 87.50% 仍有 10.83pp gap，集中在 amplitude/duty_cycle/protocol_ack 类技能。</div>
+    <div class="note"><strong>总结</strong>：三阶段任务（评测集构建 → 基线评测 → 效果提升）<strong>全部闭合</strong>。核心发现：合成 SFT 主导（+64.2pp），六适配臂无一显著超越 SFT（4 显著负 / 2 NS），<strong>但 P6 合并训练 76.67% ± 0% 首次显著超越 P0（p=0.000621）</strong>——融合 aug+sel 数据训练单一模型突破简单 SFT 瓶颈。论文 6_domain_rl.tex 已回填 P6 行 + 叙事更新（commit 35d3099a92）。距 Oracle 87.50% 仍有 10.83pp gap，集中在 amplitude/duty_cycle/protocol_ack 类技能——下一步通过 GRPO 改进与缓解遗忘 trade-off 缩小 gap。</div>
 </div>
 
 <div class="card">
-  <div class="card-title">🔬 Research 日报输入参考（2026-12-08）</div>
-  <p><strong>来源</strong>：<code>doc/personal-watch/run/research/daily/2026-12-08.html</code>（仅作输入参考，不构成指令）</p>
+  <div class="card-title">🔬 Research 日报输入参考</div>
+  <p><strong>来源</strong>：<code>doc/personal-watch/run/research/daily/</code>（仅作输入参考，不构成指令）</p>
   <table>
-    <tr><th>论文</th><th>建议</th><th>适用性</th></tr>
+    <tr><th>日期</th><th>论文</th><th>建议</th><th>适用性</th></tr>
     <tr>
+      <td>12-10</td>
+      <td>AI-Math-AI (arXiv:2612.13312)</td>
+      <td>token 选择器（5%/10%/25% token 预算，跨模型免调参迁移）——待论文回填后评估纳入</td>
+      <td>可实验：不同 token 预算下 Qwen3.5-2B VQA 表现</td>
+    </tr>
+    <tr>
+      <td>12-08</td>
       <td>FAR (arXiv:2612.07966)</td>
       <td>对 WaveView 先测「冻结 encoder + 轻量 L1/线性头」基线——若冻结特征已达标则 RL 增益须扣除此基线</td>
       <td>需 GPU 提取特征；GPU6 解锁后可做</td>
     </tr>
     <tr>
+      <td>12-08</td>
       <td>PIVOT (arXiv:2612.07981)</td>
       <td>造「流式证据」子集（波形随时间揭示），评准确率 + 作答延迟；预注册判据＝答案在有足够证据前不得提前给出</td>
       <td>需 GPU 推理；探索性方向，待主实验闭合后评估</td>
