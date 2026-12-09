@@ -1,15 +1,26 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-09 11:45:26)
 ```
-PHASE:        9×200 run3 · predict RUNNING (arm6 PID 2925077, 59 pending on key2) · eval RUNNING (arm2 in progress, PID 1089054) · 1759/1800 predict done (97.7%)
-已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS · run3 eval arm0+arm1 done · run3 predict 97.7%
-当前动作:     wake1019 11:43 · arm6 restarted (PID 2925077, 59 pending, key2 OK, first patch produced) · eval arm2 RUNNING (135 instances) · key1 still 429 (~14:00) · watcher PID 180243 armed for arm4 · arm4 prep'd (77 empty patches deleted, 82 pending)
-下一步:       arm6 completes (~50min) → key1 recovers ~14:00 → watcher starts arm4 (82 pending) → eval arm2-8 → rerun empty patches → final 9×200 report
-阻塞:         key1 (project) 429 until ~14:00 · key2 (personal) OK · eval is local (no key needed)
+PHASE:        9×200 run3 · predict RUNNING (arm6 PID 2925077, 57 pending on key2, git fetch in progress) · eval RUNNING (arm3 PID 1089054) · 1759/1800 predict done (97.7%)
+已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS · run3 eval arm0+arm1+arm2 done · run3 predict 97.7%
+当前动作:     wake1020 11:50 · arm6 running (PID 2925077, 143/200 done, git fetch for next case ~8min, index-pack active) · eval arm3 RUNNING (75 instances, 8 docker workers) · key1 429 until ~13:52 · watcher PID 180243 armed for arm4 (82 pending)
+下一步:       arm6 completes (~50min) → key1 recovers ~13:52 → watcher starts arm4 (82 pending) → eval arm4-8 → rerun empty patches → final 9×200 report
+阻塞:         key1 (project) 429 until ~13:52 · key2 (personal) OK · eval is local (no key needed)
 ERROR_COUNT:  0
 ```
+
+## ✅ wake1020 11:50 · arm6 running (git fetch in progress) · eval arm3 RUNNING · key2 OK · key1 429 ~13:52 · watcher armed
+
+- **Stale BLOCKED cleared**: top had "gateway down 9090 unreachable" — false alarm (old per-arm proxy not in use; :9100 dual-key proxy PID 3566007 HTTP 200 healthy).
+- **Eval progress**: arm0 resolved=45/200 ✅, arm1 resolved=43/200 ✅, arm2 resolved=88/200 ✅, arm3 RUNNING (75 instances, 8 docker workers active, PID 1089054).
+- **arm6 predict** (PID 2925077, key2/personal): 143/200 done (57 pending). Last prediction django-11790 at 11:42 (1.6KB patch). Currently doing `git fetch --depth=1` for next case (PID 3089863, ~8min elapsed, index-pack active = data flowing, not stalled).
+- **Key status (11:50)**: key2 (personal) OK (direct test returned valid response). key1 (project) 429 "请等待2小时3分钟" → resets ~13:52.
+- **Watcher** (PID 180243): armed for arm4 (82 pending) when key1 recovers. Polling every 30s. arm6_started=1 (won't re-start arm6).
+- **Day shift** (09:3x user order): 1 arm running (arm6 on key2). When key1 recovers ~13:52 → +1 arm (arm4) = 2 arms. Only 2 arms have pending; 3rd not needed (all others DONE at 201/200).
+- **Progress**: arm0-3/5/7/8 = 201/200 each (DONE). arm4 = 118/200 (82 pending). arm6 = 143/200 (57 pending). Total 1759/1800 (97.7%).
+- **5min sliding window**: arm6 last pred 11:42 (8min ago) but git fetch is ACTIVE (index-pack receiving data) → NOT stalled, just slow repo setup.
+- **CPU/MEM**: arm6 python 0% (waiting on git). eval docker workers running. All within limits (threshold: 8000% CPU / 50GB RSS).
 
 ## ✅ wake1019 11:43 · arm6 FIXED+restarted (59 pending) · eval arm2 RUNNING · arm4 prep'd (82 pending) · key2 OK · key1 429 ~14:00
 
