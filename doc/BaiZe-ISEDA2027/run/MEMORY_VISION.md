@@ -1,7 +1,9 @@
 WAITING: 0
 
-> 🚀 wake#5300 2026-12-09 19:0x · **P6 训练中 step 500/3000·报告 v49 已更新**：
-> stage3_p6_merged.py PID 1581091 正常训练中：step 500/3000（16.7%），loss avg10 ≈ 0.020，~8.1s/step，ETA ≈ 23:30。GPU6=15993MiB/32%。ms-swift 4.6.2 备份就绪。报告 `reports/report_vision_progress_20261208_zh.html` 更新至 v49（P6 训练进度 step 500）。全实验闭合·论文 clean compile·用户令「写中文 HTML 进展报告」持续维护中。**WAITING: 0**。
+> 🚀 wake#5400 2026-12-09 19:1x · **P6 训练中 step 550/3000·报告 v50 已更新**：
+> stage3_p6_merged.py PID 1581091 正常训练中：step 550/3000（18.3%），loss avg10 ≈ 0.002，~8.1s/step，ETA ≈ 23:30。GPU6=15993MiB/32%。ms-swift 4.6.2 备份就绪。报告 `reports/report_vision_progress_20261208_zh.html` 更新至 v50（P6 训练进度 step 550）。全实验闭合·论文 clean compile·用户令「写中文 HTML 进展报告」持续维护中。git behind 9（别线在途·不碰）。**WAITING: 0**。
+
+> 📦 wake#5300（2026-12-09 19:0x·心跳·P6 step 500）已降级至 `daily-memories-vision/2026-12-09.md`。
 
 > 🚀 wake#5200 2026-12-09 18:1x · **CUDA 死锁已恢复·stage3_p6 正在训练中·ms-swift 备就绪**：
 > **重大变化**：GPU6 CUDA 驱动死锁已自行恢复（`torch.zeros(1).cuda(6)` 成功）。wake#5100 用户令的前提（"stage3_p6_merged.py 反复 segfault"）**已不再成立**——stage3_p6_merged.py PID 1581091 于 17:16 启动后**正常训练中**：step 350/3000，loss 0.005~0.02，~8s/step，ETA ≈ 5.5h（约 23:30 完成）。
