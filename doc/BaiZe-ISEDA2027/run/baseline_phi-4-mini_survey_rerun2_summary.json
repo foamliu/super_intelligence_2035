@@ -1,0 +1,23 @@
+{
+  "model": "phi-4-mini",
+  "label": "phi-4-mini-survey",
+  "run": "rerun2",
+  "total_problems": 158,
+  "total_correct": 0,
+  "pass_rate": "0.00%",
+  "generation_stats": {
+    "success": 0,
+    "failure": 158,
+    "timeout": 0
+  },
+  "note": "INFRA FAILURE: proxy (baize_posttrain_phi4mini_proxy.py) had stream_options bug causing 400 errors on all requests. vLLM served on :8097 with phi4mini_native parser, proxy on :8090. 17 tasks marked success by cline (no crash) but 0 .py files generated. 1 .py file existed in code dir but complete_generation marked all as failure. Not a capability conclusion.",
+  "serve_config": {
+    "backend": "vllm",
+    "port": 8097,
+    "gpu": 4,
+    "parser": "phi4mini_native",
+    "proxy_port": 8090
+  },
+  "batch_id": "2026_1209_172826",
+  "timestamp": "2026-12-09T18:44:00+0800"
+}
