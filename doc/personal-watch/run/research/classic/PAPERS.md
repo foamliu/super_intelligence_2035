@@ -9,6 +9,7 @@
 > ⚠️ 首轮（11:3x）`api.semanticscholar.org` 连续返回 `HTTP 429 Too Many Requests`（两次实测）⇒ **S2 未查**，不写估算值；第二轮**未再请求 S2**（仍记为「未查」）。Google Scholar 本机不可达。**不同来源被引数口径不同，禁止跨源比较**。
 >
 > **元数据核验**：标题 / 首次提交日 均取自 arXiv 官方 API（`export.arxiv.org/api/query?id_list=...`，2026-11-11 两轮实测 `HTTP 200` + `application/atom+xml; charset=utf-8`，首轮 4/4、第二轮 4/4 = 累计 8/8）。
+**本轮快照**：累计 **742** 条（**r380 · 2026-12-09 18:0x +4 → 742**（承接 r379 的 #735–#738 = 738；B 轨补「平均互连线长/HPWL 估计 / 直角斯坦纳树 NP-完全性 / 图划分 KL / 布图规划序列对」四处真空白，均非 arXiv、OpenAlex+Crossref 双源被引 + DOI，条目级查重 0 命中）：Placement and average interconnection lengths of computer logic〔Donath〕`10.1109/tcs.1979.1084635`（**466**/Crossref 328，IEEE TCAS 1979，IBM Research；基于划分的期望平均线长上界，实际≈上界一半，线长/HPWL 估计奠基，data/harness/designflow）/ The Rectilinear Steiner Tree Problem is NP-Complete〔Garey-Johnson〕`10.1137/0132071`（**1,255**/Crossref 860，SIAM J. Appl. Math. 1977，Bell Labs；直角斯坦纳树最小长度 NP-完全，布线启发式正当性，designflow/harness/zhulong）/ An Efficient Heuristic Procedure for Partitioning Graphs〔Kernighan-Lin〕`10.1002/j.1538-7305.1970.tb01770.x`（**6,068**/Crossref 3,892，BSTJ 1970，Bell Labs；swap-pair 贪心 min-cut 划分，graph/hypergraph 划分奠基，designflow/zhulong/harness）/ VLSI module placement based on rectangle-packing by the sequence-pair〔Murata et al.〕`10.1109/43.552084`（**826**/Crossref 613，IEEE TCAD 1996，JAIST/Tokyo Tech；序列对有限解空间 + 模拟退火布图，ami49 验证，布图规划表示奠基，designflow/zhulong/harness）；本轮归属：designflow +4 · harness +4 · zhulong +3 · data +1 · pretrain/posttrain/vision/SLM 各 +0）
 **本轮快照**：累计 **730** 条（**r377 · 2026-12-09 09:0x +4 → 730**（承接 r376 的 #723–#726 = 726；B 轨补「寄存器重定时 / 吞吐性能模型 / 存储冗余可靠性 / 现代解析布局」四处空白，均非 arXiv、OpenAlex+Crossref 双源被引 + DOI，条目级查重 0 命中）：Retiming synchronous circuitry `10.1007/BF01759032`（**1,073** / Crossref 741，Algorithmica 1991，MIT / Defense Engineering Corp；跨组合逻辑搬移寄存器以最小化时钟周期/寄存器数/功耗的时序优化，差分约束 / 最小周期比多项式解，designflow/harness/zhulong）/ Roofline: an insightful visual performance model for multicore architectures `10.1145/1498765.1498785`（**3,539** / Crossref 2,224，Communications of the ACM 2009，LBNL / UC Berkeley；可达 FLOP/s = min(峰值算力, 带宽 × 算术强度)，用算术强度定位 compute-bound vs memory-bound，pretrain/harness/data）/ A case for redundant arrays of inexpensive disks (RAID) `10.1145/50202.50214`（**1,851** / Crossref 1,278，SIGMOD 1988，UC Berkeley；RAID 1–5 冗余配方 + MTTF/MTTDL 独立故障可靠性分析，data/harness）/ ePlace: Electrostatics-Based Placement Using Fast Fourier Transform and Nesterov's Method `10.1145/2699873`（**228** / Crossref 173，ACM TODAES 2015，UCSD / NCHU / Cadence；把 cell 当带电粒子求静电平衡，Poisson 方程 FFT 求解 + Nesterov 加速梯度做密度驱动全局布局，RePlAce/OpenROAD 现代解析布局方法学源头，Crossref<500 但按「方法论常青/本领域权威」收，designflow/zhulong/harness）；本轮归属：designflow +2 · zhulong +2 · harness +4 · data +2 · pretrain +1 · posttrain/vision/SLM 各 +0）
 **本轮快照**：累计 **726** 条（**r376 · 2026-12-09 06:0x +4 → 726**（承接 r375 的 #719–#722 = 722；B 轨补「组合 ATPG(PODEM/FAN) / 器件级功率-延迟模型(α 幂律) / 时钟分布网络」三处真空白，均非 arXiv、OpenAlex+Crossref 双源被引 + DOI，条目级查重 0 命中）：An Implicit Enumeration Algorithm to Generate Tests for Combinational Logic Circuits〔PODEM〕`10.1109/tc.1981.1675757`（**1,146** / Crossref 841，IEEE Trans. Computers 1981，IBM；path-oriented decision making 隐式枚举 + 从目标回溯到 PI，组合 ATPG 经典，designflow/harness/zhulong）/ On the Acceleration of Test Generation Algorithms〔FAN〕`10.1109/tc.1983.1676174`（**812** / Crossref 593，IEEE Trans. Computers 1983，Osaka/NEC；多次回溯 + 唯一敏化 + head line，把回溯停在 fanout 主干，ATPG 加速，designflow/zhulong/harness）/ Alpha-Power Law MOSFET Model and its Applications to CMOS Inverter Delay `10.1109/4.52187`（**1,834** / Crossref 1,309，IEEE JSSC 1990，Toshiba/UC Berkeley；α 幂律迁移率退化 + 统一延迟/功耗公式，早期时序-功耗估算，designflow/harness/data）/ Clock distribution networks in synchronous digital integrated circuits `10.1109/5.929649`（**528** / Crossref 362，Proc. IEEE 2001，U Rochester；H-tree/mesh/grid、skew/jitter、缓冲与 gating 的系统综述，时钟树/CTS 方法学常青，Crossref<500 但 OpenAlex>500、按「方法论常青/本领域权威」收，designflow/zhulong/harness）；本轮归属：designflow +4 · harness +4 · zhulong +3 · data +1 · pretrain/posttrain/vision/SLM 各 +0）
 **本轮快照（前一）**：累计 **722** 条（**r375 · 2026-12-09 03:0x +4 → 722**（承接 r374 的 #716–#718 = 718；B 轨补「存储可靠性/ECC / 可测性设计(扫描) / 电路仿真(SPICE2) / 时序 ATPG」四处真空白，均非 arXiv、OpenAlex+Crossref 双源被引 + DOI，条目级查重 0 命中）：Error Detecting and Error Correcting Codes〔Hamming〕`10.1002/j.1538-7305.1950.tb00463.x`（**7,517** / Crossref 4,498，Bell System Technical Journal 1950，Bell Labs；校验矩阵 + 最小汉明距离 + 单纠双检 SECDED 前身，ECC/存储可靠性源头，data/harness）/ A Logic Design Structure for LSI Testability〔LSSD〕`W2004437077`（**794**〔1988 重印 DOI `10.1145/62882.62924` 被引 30，同一工作不叠计〕，DAC 1977，IBM；扫描链 + 电平敏感无竞争时钟，DFT 奠基，designflow/harness/zhulong）/ The Simulation of MOS Integrated Circuits Using SPICE2 `10.21236/ada606827`（**363** / Crossref 231，UC Berkeley ERL M80/7 报告 1980；MNA + Newton-Raphson + 瞬态积分仿真 MOS 电路，补模拟/晶体管级仿真空白，designflow/harness/data）/ HITEC: A Test Generation Package for Sequential Circuits `10.1109/edac.1991.206393`（**573** / Crossref 509，EDAC 1991，UIUC；逆向时间处理 + 支配/必要赋值 + 静动态学习，时序 ATPG 经典基线，designflow/zhulong/harness）；本轮归属：designflow +4 · harness +4 · zhulong +2 · data +2 · pretrain/posttrain/vision/SLM 各 +0）
@@ -12224,3 +12225,63 @@
 | 与我们工作的关系 | **designflow（主 · 尺寸优化/面积-延迟折中题判分）/ harness（次 · 凸优化 oracle / 最优性基准）/ zhulong（次 · PPA 消融）**。<b>动作</b>：① 尺寸优化题须声明**时延模型（Elmore / NLDM）**与约束（时延上限 / 面积目标），并给「是否凸、是否求到最优」；② 判分可对凸子问题用求解器给**最优性下界**，适合做「PPA 是否最优」的可执行题；③ 与 #721 SPICE2（电路仿真）、#725 α 幂律（延迟模型）合成「器件模型 → 仿真 → 尺寸优化」轴。 |
 | 首次收录 | **2026-12-09**（r379 · 15:0x） |
 | 核验状态 | OpenAlex **`200`**（310；article；IEEE TCAD 12(11):1621–1634；有 `abstract_inverted_index`〔核心句「reduces the delay ... convex programming problem ... guaranteed to find the exact solution」「832 transistors」〕）+ Crossref **`200`**（213；题名一致）+ DOI `10.1109/43.248073`；无 arXiv；PDF 因 IEEE 付费墙**未取**；条目级查重 0 命中。 |
+
+## 739. Placement and Average Interconnection Lengths of Computer Logic（HPWL / 平均互连线长估计 · Rent 经验界）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Placement and average interconnection lengths of computer logic |
+| 作者（前 3） | Wilm E. Donath（共 **1** 位；IBM Research - Thomas J. Watson Research Center〔OpenAlex 机构核〕） |
+| 年份 | **1979**（IEEE Transactions on Circuits and Systems, CAS-26(4):272–277） |
+| 会议 / 期刊 | **IEEE Trans. Circuits and Systems 1979**（OpenAlex source；Crossref 题名一致） |
+| 被引数 | **466**（OpenAlex `10.1109/tcs.1979.1084635`，查询日 **2026-12-09**；Crossref = 328；被引<500，按「开创范式 / 方法论常青」收——线长估计奠基） |
+| arXiv / DOI | 无 arXiv（1979 年）｜DOI <https://doi.org/10.1109/tcs.1979.1084635> |
+| 一句话贡献 | 逻辑门布局的**互连长**是估算**布线空间 / 延迟 / 功耗**的关键量。基于**划分（partitioning）结果**给出**线性阵列与方形阵列**上**期望平均互连长上界**的解析公式；该上界显著低于**随机布局**的界，且**实际布局**的平均互连长约为理论上界的**一半**。是**平均线长估计（average wirelength estimation / Rent 类经验律）**与布局质量评估的早期基石。 |
+| 与我们工作的关系 | **data（主 · 线长/HPWL 基线口径）/ harness（次 · 布局质量可复算指标）/ designflow（次 · 布局题上界参照）**。<b>动作</b>：① 布局/布线题报 HPWL 或平均线长时须声明**布局阵列形态（线性/方形）与划分口径**，不同口径的平均线长**不可混比**；② 可把本文上界作为「布局质量是否退化到随机水平」的**合理性 sanity 上界**（实际≈上界一半）；③ 与 #737/#733/#734/#742 合成「布局目标 → 线长估计 → 布图/布局算法」轴。 |
+| 首次收录 | **2026-12-09**（r380 · 18:0x） |
+| 核验状态 | OpenAlex **`200`**（466；article；CAS-26(4):272–277；IBM Research；有 `abstract_inverted_index`〔核心句「an upper bound on expected average interconnection length, based on partitioning results ... actual placements give average interconnection lengths of about half the upper bound」〕）+ Crossref **`200`**（328；题名一致）+ DOI `10.1109/tcs.1979.1084635`；无 arXiv；PDF 因 IEEE 付费墙**未取**；条目级查重 0 命中。 |
+
+## 740. The Rectilinear Steiner Tree Problem is NP-Complete（直角斯坦纳树 · 布线 NP-完全性）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | The Rectilinear Steiner Tree Problem is NP-Complete |
+| 作者（前 3） | Michael R. Garey · David S. Johnson（共 **2** 位；Bell Labs〔论文时〕〔OpenAlex 机构未标，作者姓名逐字核〕） |
+| 年份 | **1977**（SIAM Journal on Applied Mathematics, 32(4):826–834） |
+| 会议 / 期刊 | **SIAM J. Applied Mathematics 1977**（OpenAlex source；Crossref 题名一致） |
+| 被引数 | **1,255**（OpenAlex `10.1137/0132071`，查询日 **2026-12-09**；Crossref = 860；≥500 满足高引判据） |
+| arXiv / DOI | 无 arXiv（1977 年）｜DOI <https://doi.org/10.1137/0132071> |
+| 一句话贡献 | 平面上点集 A 的**直角斯坦纳树（rectilinear Steiner tree，RST）**用最短横竖线段互连 A，对应**单网布线最短线长**。本文证明**求 RST 最小长度是 NP-完全**（由若干图论问题 NP-完全性的中间引理导出）⇒ 最优直角布线「在计算上几乎无望」，为文献转向**启发式与特例算法**提供了理论正当性。是**布线 / 斯坦纳树近似**的理论基石。 |
+| 与我们工作的关系 | **designflow（主 · 布线/斯坦纳树题判分与最优性口径）/ harness（次 · 布线题最优性下界 / 启发式基线）/ zhulong（次 · 布线成本消融）**。<b>动作</b>：① 布线题须声明是**求最优**还是**启发式近似**，并给**近似比 / 最优下界**；② 判分不应把启发式解当最优解，可用 LP/斯坦纳下界做**最优性 gap**；③ 与 #704 PathFinder（布线实用算法）、#739 线长估计合成「布线 NP-难 → 启发式 → 线长评估」轴。 |
+| 首次收录 | **2026-12-09**（r380 · 18:0x） |
+| 核验状态 | OpenAlex **`200`**（1,255；article；SIAM J. Appl. Math. 32(4):826–834；有 `abstract_inverted_index`〔核心句「the problem of determining this minimum length ... is NP-complete ... the emphasis ... on heuristics and special case algorithms is well justified」〕）+ Crossref **`200`**（860；题名一致）+ DOI `10.1137/0132071`；无 arXiv；PDF 因 SIAM 付费墙**未取**；条目级查重 0 命中。 |
+
+## 741. An Efficient Heuristic Procedure for Partitioning Graphs（图划分 · KL 交换启发式）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | An Efficient Heuristic Procedure for Partitioning Graphs |
+| 作者（前 3） | Brian W. Kernighan · Shang-Min Lin（共 **2** 位；Bell Laboratories〔论文时〕〔OpenAlex 机构未标，作者姓名逐字核〕） |
+| 年份 | **1970**（The Bell System Technical Journal, 49(2):291–307） |
+| 会议 / 期刊 | **Bell System Technical Journal 1970**（OpenAlex source；Crossref 题名一致） |
+| 被引数 | **6,068**（OpenAlex `10.1002/j.1538-7305.1970.tb01770.x`，查询日 **2026-12-09**；Crossref = 3,892；≥500 满足高引判据） |
+| arXiv / DOI | 无 arXiv（1970 年）｜DOI <https://doi.org/10.1002/j.1538-7305.1970.tb01770.x> |
+| 一句话贡献 | 把图节点按**给定子集大小**划分为两块、**最小化割边代价和**（源自电路元件分板以最少板间连线的场景）。提出一种**交换对（swap pair）**的贪心启发式：每轮取**最大增益**的一对节点交换、允许有限次「非改进交换」以跳离局部极小；**既有效又足够快**，可解大规模实例。是**图/超图划分（graph/hypergraph partitioning）**的经典奠基算法（与 #715 FM 线性时间版互补）。 |
+| 与我们工作的关系 | **designflow（主 · 划分 / 布局聚类题判分基线）/ zhulong（次 · 分区消融基线）/ harness（次 · min-cut 基线）**。<b>动作</b>：① 划分题须声明**目标（min-cut / 均衡约束 / 块大小）**，KL 与 FM 的结果**不可跨口径混比**；② 可把 KL 作为「局部精化（refinement）」基线，与现代多级划分器对比**质量-时间**；③ 与 #715 FM、#702 GORDIAN（解析布局 + 划分）合成「划分 → 聚类 → 布局」轴。 |
+| 首次收录 | **2026-12-09**（r380 · 18:0x） |
+| 核验状态 | OpenAlex **`200`**（6,068；article；BSTJ 49(2):291–307；有 `abstract_inverted_index`〔核心句「a heuristic method for partitioning arbitrary graphs which is both effective in finding optimal partitions, and fast enough to be practical in solving large problems」〕）+ Crossref **`200`**（3,892；题名一致）+ DOI `10.1002/j.1538-7305.1970.tb01770.x`；无 arXiv；PDF 因 Wiley 付费墙**未取**；条目级查重 0 命中（FM #715 已存，KL 独立收录）。 |
+
+## 742. VLSI module placement based on rectangle-packing by the sequence-pair（布图规划 · 序列对表示）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | VLSI module placement based on rectangle-packing by the sequence-pair |
+| 作者（前 3） | H. Murata · Kunihiro Fujiyoshi · Shigetoshi Nakatake（et al.，共 4 位含 Yoji Kajitani；JAIST / Tokyo Institute of Technology〔OpenAlex 机构核〕） |
+| 年份 | **1996**（IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems, TCAD 15(12):1518–1524） |
+| 会议 / 期刊 | **IEEE TCAD 1996**（期刊完整版；会议版 ICCAD 1995 被引 252，不叠计） |
+| 被引数 | **826**（OpenAlex `10.1109/43.552084`，查询日 **2026-12-09**；Crossref = 613；≥500 满足高引判据） |
+| arXiv / DOI | 无 arXiv（1996 年）｜DOI <https://doi.org/10.1109/43.552084> |
+| 一句话贡献 | VLSI 布图最早且最关键的一步是**模块摆放**，本质是**矩形装箱（rectangle packing）**：任意尺寸矩形无重叠放入最小面积容器。因解的形态**无穷不可数**，关键在引入**有限且含最优解的表示空间**——本文用一**模块名序列对（sequence-pair）**编码任一装箱，在**模拟退火**下搜索该空间；对最大 MCNC 基准 **ami49** 配上常规布线面积估计，得到**很有前景的布图**。是**布图规划（floorplanning）序列对表示**的奠基工作。 |
+| 与我们工作的关系 | **designflow（主 · 布图规划 / 模块摆放题判分）/ zhulong（次 · 布图阶段消融）/ harness（次 · 表示-搜索可复算）**。<b>动作</b>：① 布图题须声明**表示法（sequence-pair / B*-tree / 解析）与目标（面积 / 线长 / 固定轮廓）**，不同表示的解空间与最优性**不可混比**；② 判分应可复算「给定序列对 → 合法性 → 面积/线长」，适合做可执行题；③ 与 #739（线长估计）、#737/#733/#734（布局）、#702（GORDIAN）合成「布图规划 → 布局 → 线长评估」物理设计轴。 |
+| 首次收录 | **2026-12-09**（r380 · 18:0x） |
+| 核验状态 | OpenAlex **`200`**（826；article；IEEE TCAD 15(12):1518–1524；有 `abstract_inverted_index`〔核心句「each packing is represented by a pair of module name sequences, called a sequence-pair ... searching this space by simulated annealing ... the biggest MCNC benchmark ami49」〕）+ Crossref **`200`**（613；题名一致）+ DOI `10.1109/43.552084`；无 arXiv；PDF 因 IEEE 付费墙**未取**；条目级查重 0 命中。 |

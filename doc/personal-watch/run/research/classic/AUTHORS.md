@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-09 18:0x · r380 · 18:00 时窗）**：作者 **725** 人（编号最大 **725**，本轮 **+9**：Wilm E. Donath〔IBM Research，线长估计 #739 独著；历史作者只建档〕/ Michael R. Garey〔Bell Labs→AT&T，RST-NP #740 一作；历史作者只建档〕/ David S. Johnson〔Bell Labs→Columbia，RST-NP #740 二作；只建档〕/ Brian W. Kernighan〔Princeton emeritus，KL #741 一作；`bwk@cs.princeton.edu` Princeton 官方 profile 明文 **A 级，已发信 #311**〕/ Shang-Min Lin〔Bell Labs，KL #741 二作；中文姓但无当前机构信号，按英文兜底只建档〕/ Hiroshi Murata〔JAIST，序列对 #742 一作；日文姓名只建档〕/ Kunihiro Fujiyoshi〔JAIST→TUAT，#742 二作〕/ Shigetoshi Nakatake〔Tokyo Tech→Univ. Kitakyushu，#742 三作〕/ Yoji Kajitani〔Tokyo Tech emeritus，#742 末位〕；X 均未找到不猜）· X 已核验 **239**（+0）· 已发信 **311**（本轮 **+1**：**#311 Brian W. Kernighan**〔KL #741，英文 **≈190 词**，`bwk@cs.princeton.edu` A 级，`SENT OK`；今日 **8/12**）· 实质回信 **14 封 / 13 位作者**（发出口径 14/311 ≈**4.50%**；IMAP 只读 INBOX **103**，`SINCE 08-Dec-2026` = 12、`SINCE 09-Dec-2026` = 6，新增 [102] Facebook 营销 / [103] ModelScope 营销，均非学术 ⇒ **0 新实质回信、0 新退信**）· 自动 1 · 退信 **24** · 无应答(>14d) 32 · 未到期 **240**（#311 +1）⇒ 实质14+自动1+退信24+无应答32+未到期240=**311** ✔
 > **当前计数（2026-12-09 09:0x · r377 · 09:00 时窗）**：作者 **698** 人（编号最大 **698**，本轮 **+5**：Charles E. Leiserson〔MIT CSAIL，重定时 #727 一作；`cel@csail.mit.edu` MIT CSAIL 官方 person 页明文 A 级，已发信 #308〕/ David A. Patterson〔UC Berkeley EECS emeritus，Roofline #728 资深 + RAID #729 一作；`pattrsn@cs.berkeley.edu` Berkeley EECS 官方页明文 A 级，已发信 #309〕/ Garth A. Gibson〔CMU / Vector Institute，RAID #729 二作；主页未核、邮箱不猜待跟踪〕/ Randy H. Katz〔UC Berkeley EECS，RAID #729 三作；`randy@cs.berkeley.edu` Berkeley EECS 官方页明文 A 级，已发信 #310〕/ Jingwei Lu〔UCSD，ePlace #730 一作；邮箱未核不猜待跟踪〕；X 均未找到不猜）· X 已核验 **239**（+0）· 已发信 **310**（本轮 **+3**：#308 Leiserson / #309 Patterson / #310 Katz，均英文，`SENT OK`；今日 **7/12**）· 实质回信 **14 封 / 13 位作者**（发出口径 14/310 ≈**4.52%**；IMAP 只读 INBOX **99**，`SINCE 08-Dec-2026` = 8 全已知，[97] Xiaobo Chen「明日回复」仍承接待答 ⇒ **0 新实质回信、0 新退信**）· 自动 1 · 退信 **24** · 无应答(>14d) 32 · 未到期 **239**（#308/#309/#310 +3）⇒ 实质14+自动1+退信24+无应答32+未到期239=**310** ✔
 > **当前计数（2026-12-09 06:0x · r376 · 06:00 时窗）**：作者 **693** 人（编号最大 **693**，本轮 **+4**：Prabhakar Goel〔IBM，PODEM 独著；历史作者，无现邮箱〕/ Hideo Fujiwara〔Osaka/NEC → NAIST，FAN 一作；`isw3.naist.jp/~fujiwara/` 实测 404 ⇒ 邮箱未核待跟踪〕/ Takayasu Sakurai〔Toshiba/UTokyo IIS，α 幂律一作；`iis.u-tokyo.ac.jp/~sakurai/` 实测 404 ⇒ 待跟踪〕/ Eby G. Friedman〔U Rochester，时钟分布综述独著；`eby.friedman@rochester.edu` 官方院系页明文 A 级，已发信 #307〕；X 均未找到不猜）· X 已核验 **239**（+0）· 已发信 **307**（本轮 **+1**：**#307 Eby G. Friedman**〔时钟分布 #726，英文 **176 词**，`eby.friedman@rochester.edu` A 级，`SENT OK 06:0x`〕；另**回复 Satyam Rai 致谢 + 追问 1 封**〔非新请教信、不计 #〕；今日 **4/12**）· 实质回信 **14 封 / 13 位作者**（发出口径 14/307 ≈**4.56%**；IMAP 只读 INBOX **99**，`SINCE 09-Dec-2026` = 2 均已知〔[98] Satyam Rai 已摘录 + [99] Facebook 提醒非学术〕⇒ **0 新实质回信、0 新退信**）· 自动 1 · 退信 **24** · 无应答(>14d) 32 · 未到期 **236**（#307 未到期 +1）⇒ 实质14+自动1+退信24+无应答32+未到期236=**307** ✔
 > **当前计数（2026-12-09 03:0x · r375 · 03:00 时窗）**：作者 **689** 人（编号最大 **689**，本轮 **+6**：Richard W. Hamming〔Bell Labs，ECC 独著；历史作者、1998 逝世，无现邮箱〕/ Edward B. Eichelberger〔IBM，LSSD 一作〕/ T.W. Williams〔IBM，LSSD 二作，与 #119 Samuel Williams **非同一人**〕/ Andrei Vladimirescu〔UC Berkeley ERL，SPICE2 一作；主页 `404`〕/ T.M. Niermann〔UIUC，HITEC 一作〕/ Janak H. Patel〔UIUC，HITEC 资深；目录页 `200` 但无明文邮箱 ⇒ 待跟踪不猜〕；X 均未找到不猜）· X 已核验 **239**（+0）· 已发信 **306**（本轮 **+0**：六位经典作者均无当前明文邮箱 ⇒ 只建档不发；今日 **3/12**）· 🆕 实质回信 **+1**（Satyam Rai／CalKV `2612.11620`〔#306〕技术回信，摘录 `replies/2612.11620.md`）⇒ 实质回信 **14 封 / 13 位作者**（发出口径 14/306 ≈**4.58%**；IMAP 只读 INBOX **98**，`SINCE 08-Dec-2026` 全已知：[90] Chengxi Li〔recruit〕/ [92][93] 已摘录 / [94] 招行营销 / [95] 退信 / [96] Facebook 营销 / [97] Xiaobo Chen 承接 / 🆕 [98] Satyam Rai 实质回信）· 自动 1 · 退信 **24** · 无应答(>14d) 32 · 未到期 **235**（Satyam Rai 由未到期迁出）⇒ 14+1+24+32+235=**306** ✔
@@ -9858,3 +9859,120 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（仅建档；韩裔姓名，未来发信宜用韩文问候 + 英文正文）** |
 | 备注 | 价值点：**CMOS 数字电路 / 时序与功耗 / 尺寸优化** → serves **designflow / harness / pretrain（精简）**；本轮仅建档。 |
+
+### 717. Wilm E. Donath（`语言=英文(判据=德语裔姓名但长期美国 IBM + 英文论文；美国机构按英文兜底)`）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Wilm E. Donath |
+| 机构 | IBM Research - Thomas J. Watson Research Center（论文时；OpenAlex 机构核） |
+| 代表论文 | Placement and average interconnection lengths of computer logic（IEEE TCAS 1979，B 轨 #739，独著） |
+| 邮箱 | 未核（不猜；疑似退休） |
+| 主页 | 未核 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（仅建档）** |
+| 备注 | 价值点：**互连长估计 / Rent 类经验律 / 布局质量评估** → serves **data / harness / designflow**；历史作者，无当前明文邮箱，本轮只建档不发。 |
+
+### 718. Michael R. Garey（`语言=英文(判据=英语国家姓名 + 美国 Bell Labs)`）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Michael R. Garey |
+| 机构 | Bell Laboratories（论文时）→ AT&T Labs（后退休） |
+| 代表论文 | The Rectilinear Steiner Tree Problem is NP-Complete（SIAM J. Appl. Math. 1977，B 轨 #740，一作） |
+| 邮箱 | 未核（不猜；疑似退休） |
+| 主页 | 未核 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（仅建档）** |
+| 备注 | 价值点：**组合优化 / NP-完全性 / 布线理论下界** → serves **designflow / harness / zhulong**；历史作者，无当前明文邮箱，只建档。 |
+
+### 719. David S. Johnson（`语言=英文(判据=英语国家姓名 + 美国 AT&T/Columbia)`）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | David S. Johnson |
+| 机构 | Bell Laboratories / AT&T Labs → Columbia University（后退休） |
+| 代表论文 | The Rectilinear Steiner Tree Problem is NP-Complete（SIAM J. Appl. Math. 1977，B 轨 #740，二作）；《Computers and Intractability》合著者 |
+| 邮箱 | 未核（不猜；疑似退休） |
+| 主页 | 未核 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（仅建档）** |
+| 备注 | 价值点：**NP-完全性理论 / 近似算法 / 组合优化** → serves **designflow / harness / zhulong**；只建档不发。 |
+
+### 720. Brian W. Kernighan（`语言=英文(判据=英语国家姓名〔加拿大裔〕+ 美国 Princeton/Bell Labs；🚫 不因学术声望改判)`）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Brian W. Kernighan（bwk） |
+| 机构 | Princeton University（CS 教授，emeritus）· 前 Bell Laboratories |
+| 代表论文 | An Efficient Heuristic Procedure for Partitioning Graphs（BSTJ 1970，B 轨 #741，一作）；《The C Programming Language》《AWK》 |
+| 邮箱 | **`bwk@cs.princeton.edu`**（Princeton 官方 profile 页 `cs.princeton.edu/people/profile/bwk` 明文 **A 级**，2026-12-09 实测） |
+| 主页 | <https://www.cs.princeton.edu/~bwk/>（`200`，页面明文 `bwk cs princeton edu`） |
+| X 账号 | 未找到 X（不猜；本人以个人主页为主） |
+| 状态 | **已发信（r380 · #311，英文）** |
+| 备注 | 价值点：**图划分（KL）/ 系统软件 / 算法工程** → serves **designflow / zhulong / harness**；顶级研究者，B 轨经典作者互动优先对象；本轮已发 KL 请教信（英文，2–3 具体问题）。 |
+
+### 721. Shang-Min Lin（`语言=英文(判据=拼音姓名可还原中文名「林尚民/林上民」，但 1970 年 Bell Labs 论文 + 无当前机构/中文主页信号 ⇒ 按英文兜底，不强行中文)`）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Shang-Min Lin |
+| 机构 | Bell Laboratories（论文时） |
+| 代表论文 | An Efficient Heuristic Procedure for Partitioning Graphs（BSTJ 1970，B 轨 #741，二作） |
+| 邮箱 | 未核（不猜；历史作者） |
+| 主页 | 未核 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（仅建档）** |
+| 备注 | 价值点：**图划分 / 组合优化** → serves **designflow / zhulong / harness**；无当前联系信号，只建档。 |
+
+### 722. Hiroshi Murata（`语言=日本語(判据=日文姓名 Murata〔村田〕+ 日本 JAIST 机构)`）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hiroshi Murata（村田 浩） |
+| 机构 | Japan Advanced Institute of Science and Technology（JAIST）（论文时；OpenAlex 机构核） |
+| 代表论文 | VLSI module placement based on rectangle-packing by the sequence-pair（IEEE TCAD 1996，B 轨 #742，一作） |
+| 邮箱 | 未核（不猜；主页未核） |
+| 主页 | 未核 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（仅建档；日裔姓名，未来发信宜用日文です・ます）** |
+| 备注 | 价值点：**布图规划 / 序列对表示 / 组合优化** → serves **designflow / zhulong / harness**；无当前明文邮箱，只建档。 |
+
+### 723. Kunihiro Fujiyoshi（`语言=日本語(判据=日文姓名 Fujiyoshi〔藤吉〕+ 日本 JAIST 机构)`）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Kunihiro Fujiyoshi（藤吉 邦洋） |
+| 机构 | JAIST（论文时）→ Tokyo University of Agriculture and Technology |
+| 代表论文 | VLSI module placement based on rectangle-packing by the sequence-pair（IEEE TCAD 1996，B 轨 #742，二作） |
+| 邮箱 | 未核（不猜） |
+| 主页 | 未核 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（仅建档；日裔姓名）** |
+| 备注 | 价值点：**布图规划 / 装箱算法** → serves **designflow / zhulong / harness**；只建档。 |
+
+### 724. Shigetoshi Nakatake（`语言=日本語(判据=日文姓名 Nakatake〔中武〕+ 日本 Tokyo Tech/JAIST 机构)`）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Shigetoshi Nakatake（中武 繁寿） |
+| 机构 | Tokyo Institute of Technology（论文时）→ University of Kitakyushu |
+| 代表论文 | VLSI module placement based on rectangle-packing by the sequence-pair（IEEE TCAD 1996，B 轨 #742，三作） |
+| 邮箱 | 未核（不猜） |
+| 主页 | 未核 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（仅建档；日裔姓名）** |
+| 备注 | 价值点：**布图规划 / 布局** → serves **designflow / zhulong / harness**；只建档。 |
+
+### 725. Yoji Kajitani（`语言=日本語(判据=日文姓名 Kajitani〔梶谷〕+ 日本 Tokyo Tech 机构)`）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yoji Kajitani（梶谷 洋司） |
+| 机构 | Tokyo Institute of Technology（emeritus；论文时） |
+| 代表论文 | VLSI module placement based on rectangle-packing by the sequence-pair（IEEE TCAD 1996，B 轨 #742，末位）；图论 / 布图理论资深 |
+| 邮箱 | 未核（不猜） |
+| 主页 | 未核 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（仅建档；日裔姓名，未来发信宜用日文です・ます）** |
+| 备注 | 价值点：**布图规划 / 图论 / 组合优化** → serves **designflow / zhulong / harness**；只建档。 |

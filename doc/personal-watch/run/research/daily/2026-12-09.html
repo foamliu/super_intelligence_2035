@@ -46,7 +46,7 @@
 <header class="hero">
   <h1>论文观察日报 · 2026-12-09</h1>
   <div class="sub">🌅 早报 · 00:00 时窗（新日额度重置）· 今日进度 <b>5 / 5</b>（A 轨一次收满）· 同轮 B 轨经典 +3 · 数据源 arXiv</div>
-  <div class="meta">更新：2026-12-09 15:2x CST（r379）｜ 双轨：A 最新论文 50%（今日 5/5）· B 经典论文 50%（B 累计 <b>738</b>）｜ 作者网 <b>716</b>（X 239）｜ 作者信 <b>310</b>（累计，今日 7/12）｜ 回复 15 封 / 14 人（实质 14/13 + 婉拒 1）</div>
+  <div class="meta">更新：2026-12-09 18:0x CST（r380）｜ 双轨：A 最新论文 50%（今日 5/5）· B 经典论文 50%（B 累计 <b>742</b>）｜ 作者网 <b>725</b>（X 239）｜ 作者信 <b>311</b>（累计，今日 8/12）｜ 回复 15 封 / 14 人（实质 14/13 + 婉拒 1）</div>
 </header>
 
 <div class="note">
@@ -529,6 +529,74 @@
       · <b>harness</b>：缓冲插入/尺寸优化的<b>最优性/时序</b>可精确复算 ⇒ 可做 oracle 型可执行判分（凸子问题给最优性下界）；压缩比与测试时间作为附加可观测量单列。<br>
       · <b>zhulong</b>：测试成本（数据体积/时间）与物理设计阶段（全局/布线/缓冲/STA）可作消融的附加因变量；跨「模型/填充率/凸性」口径的 run 不得混比。<br>
       · <b>pretrain / posttrain / vision / data</b>：本轮 <b>无</b> 新增可执行建议（不凑数）。</li>
+    <li><b>本期 news_ready / voice_ready</b>：均 0（B 轨经典非「大众科普」题材，不凑数）。</li>
+  </ul>
+</div>
+
+<h3 class="sec">B 轨 · r380 新增经典（4 篇 · 18:00 时窗 · 累计 742）· 补「线长估计 / 斯坦纳树 / 图划分 / 布图规划」四处真空白</h3>
+
+<div class="card">
+  <h2>739. Placement and average interconnection lengths of computer logic（平均互连线长估计 · Rent 类经验界）</h2>
+  <table class="kv">
+    <tr><th>一句话贡献</th><td>逻辑门布局的<b>互连长</b>是估算<b>布线空间 / 延迟 / 功耗</b>的关键量。基于<b>划分结果</b>给出<b>线性阵列与方形阵列</b>上<b>期望平均互连长上界</b>的解析公式；该上界显著低于<b>随机布局</b>的界，且<b>实际布局</b>的平均线长约为理论上界的<b>一半</b>。是<b>平均线长估计（average wirelength / Rent 类经验律）</b>与布局质量评估的早期基石。</td></tr>
+    <tr><th>作者/机构</th><td>Wilm E. Donath（IBM Research - Thomas J. Watson Research Center）</td></tr>
+    <tr><th>出处 / 年份</th><td>IEEE Trans. Circuits and Systems CAS-26(4):272–277 · <b>1979</b></td></tr>
+    <tr><th>被引</th><td><b>466</b>（OpenAlex，查询 2026-12-09；Crossref 交叉 328；&lt;500 按「开创范式/方法论常青」收）</td></tr>
+    <tr><th>链接</th><td>DOI <a href="https://doi.org/10.1109/tcs.1979.1084635">10.1109/tcs.1979.1084635</a>（无 arXiv；PDF 因 IEEE 付费墙<b>未取</b>）</td></tr>
+    <tr><th>服务哪条线</th><td><b>data（HPWL/线长基线口径）/ harness（布局质量可复算）/ designflow</b>；布局题报线长须声明阵列形态（线性/方形）与划分口径，不同口径<b>不可混比</b>；可作「是否退化到随机水平」的 sanity 上界（实际≈上界一半）。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>740. The Rectilinear Steiner Tree Problem is NP-Complete（直角斯坦纳树 · 布线 NP-完全性）</h2>
+  <table class="kv">
+    <tr><th>一句话贡献</th><td>平面上点集 A 的<b>直角斯坦纳树（RST）</b>用最短横竖线段互连 A，对应<b>单网布线最短线长</b>。本文证明<b>求 RST 最小长度是 NP-完全</b>（由若干图论问题 NP-完全性的中间引理导出）⇒ 最优直角布线「在计算上几乎无望」，为文献转向<b>启发式与特例算法</b>提供了理论正当性。是<b>布线 / 斯坦纳树近似</b>的理论基石。</td></tr>
+    <tr><th>作者/机构</th><td>Michael R. Garey · David S. Johnson（Bell Labs〔论文时〕）</td></tr>
+    <tr><th>出处 / 年份</th><td>SIAM Journal on Applied Mathematics 32(4):826–834 · <b>1977</b></td></tr>
+    <tr><th>被引</th><td><b>1,255</b>（OpenAlex，查询 2026-12-09；Crossref 交叉 860；≥500 满足高引判据）</td></tr>
+    <tr><th>链接</th><td>DOI <a href="https://doi.org/10.1137/0132071">10.1137/0132071</a>（无 arXiv；PDF 因 SIAM 付费墙<b>未取</b>）</td></tr>
+    <tr><th>服务哪条线</th><td><b>designflow（布线/斯坦纳树题判分与最优性口径）/ harness（最优下界 / 启发式基线）/ zhulong</b>；布线题须声明「求最优 or 启发式近似」并给近似比/最优下界，判分不得把启发式解当最优解。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>741. An Efficient Heuristic Procedure for Partitioning Graphs（图划分 · Kernighan-Lin 交换启发式）</h2>
+  <table class="kv">
+    <tr><th>一句话贡献</th><td>把图节点按<b>给定子集大小</b>划分为两块、<b>最小化割边代价和</b>（源自电路元件分板以最少板间连线）。提出<b>交换对（swap pair）</b>贪心启发式：每轮取<b>最大增益</b>的一对交换、允许有限次「非改进交换」以跳离局部极小；<b>既有效又足够快</b>，可解大规模实例。是<b>图/超图划分</b>的经典奠基算法（与 #715 FM 线性时间版互补）。</td></tr>
+    <tr><th>作者/机构</th><td>Brian W. Kernighan · Shang-Min Lin（Bell Laboratories〔论文时〕）</td></tr>
+    <tr><th>出处 / 年份</th><td>The Bell System Technical Journal 49(2):291–307 · <b>1970</b></td></tr>
+    <tr><th>被引</th><td><b>6,068</b>（OpenAlex，查询 2026-12-09；Crossref 交叉 3,892；≥500 满足高引判据）</td></tr>
+    <tr><th>链接</th><td>DOI <a href="https://doi.org/10.1002/j.1538-7305.1970.tb01770.x">10.1002/j.1538-7305.1970.tb01770.x</a>（无 arXiv；PDF 因 Wiley 付费墙<b>未取</b>）</td></tr>
+    <tr><th>服务哪条线</th><td><b>designflow（划分/布局聚类题判分基线）/ zhulong（分区消融基线）/ harness</b>；划分题须声明目标（min-cut/均衡/块大小），KL 与 FM <b>不可跨口径混比</b>；可作「局部精化」基线与多级划分器比质量-时间。<b>已就本篇向 Kernighan 发请教信（#311）</b>。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>742. VLSI module placement based on rectangle-packing by the sequence-pair（布图规划 · 序列对表示）</h2>
+  <table class="kv">
+    <tr><th>一句话贡献</th><td>VLSI 布图最早且最关键的一步是<b>模块摆放</b>，本质是<b>矩形装箱</b>：任意尺寸矩形无重叠放入最小面积容器。因解无穷不可数，关键在引入<b>有限且含最优解的表示空间</b>——用<b>模块名序列对（sequence-pair）</b>编码任一装箱，在<b>模拟退火</b>下搜索；对最大 MCNC 基准 <b>ami49</b> 配上常规布线面积估计得<b>很有前景的布图</b>。是<b>布图规划序列对表示</b>的奠基工作。</td></tr>
+    <tr><th>作者/机构</th><td>H. Murata · Kunihiro Fujiyoshi · Shigetoshi Nakatake · Yoji Kajitani（JAIST / Tokyo Institute of Technology）</td></tr>
+    <tr><th>出处 / 年份</th><td>IEEE TCAD 15(12):1518–1524 · <b>1996</b>（会议版 ICCAD 1995 被引 252，不叠计）</td></tr>
+    <tr><th>被引</th><td><b>826</b>（OpenAlex，查询 2026-12-09；Crossref 交叉 613；≥500 满足高引判据）</td></tr>
+    <tr><th>链接</th><td>DOI <a href="https://doi.org/10.1109/43.552084">10.1109/43.552084</a>（无 arXiv；PDF 因 IEEE 付费墙<b>未取</b>）</td></tr>
+    <tr><th>服务哪条线</th><td><b>designflow（布图规划/模块摆放题判分）/ zhulong（布图阶段消融）/ harness</b>；布图题须声明表示法（sequence-pair / B*-tree / 解析）与目标（面积/线长/固定轮廓），不同表示解空间与最优性<b>不可混比</b>；判分可复算「序列对 → 合法性 → 面积/线长」。</td></tr>
+  </table>
+</div>
+
+<h3 class="sec">附录 · r380 取源 / 去重 / 回信 / 发信（可核验）</h3>
+<div class="card">
+  <ul>
+    <li><b>A 轨</b>：今日 <b>5/5 已满</b>（r374 收满）⇒ 本窗不新收 A。</li>
+    <li><b>B 轨取源</b>：Donath（线长）/ Garey-Johnson（RST-NP）/ Kernighan-Lin（图划分）/ Murata（序列对布图）均先条目级查重（0 命中；FM #715 已存、KL 独立收录），且均非 arXiv ⇒ 以 <b>OpenAlex + Crossref 双源被引</b>（466/328、1,255/860、6,068/3,892、826/613）+ DOI 核验；#740/#741/#742 ≥500 直接满足高引判据，#739 466&lt;500 按「方法论常青/开创范式」收；PDF 因 IEEE/SIAM/Wiley 付费墙<b>未取</b>（一句话贡献据 OpenAlex <code>abstract_inverted_index</code> 重建，未据原文逐字核）。</li>
+    <li><b>作者网</b>：+9 → 725（Donath / Garey / D.S. Johnson / Kernighan / Shang-Min Lin / Murata / Fujiyoshi / Nakatake / Kajitani）；Kernighan 邮箱 <code>bwk@cs.princeton.edu</code> A 级已发信；其余无当前明文邮箱 ⇒ 只建档；X 239 不猜。</li>
+    <li><b>发信新提问 +1 → 311</b>（今日 <b>8/12</b>）：<b>#311 Brian W. Kernighan</b>〔KL #741，英文 <b>184 词</b>，<code>bwk@cs.princeton.edu</code> A 级，<code>SENT OK 18:04:39</code>〕；其余 8 位新作者邮箱未核 ⇒ 只建档不发（守「发得对」不猜地址）。</li>
+    <li><b>回信（IMAP 只读）</b>：INBOX <b>103</b>（101→103），新增 [102] Facebook 营销 / [103] ModelScope 营销，均非学术 ⇒ <b>0 新实质回信、0 新退信</b>；累计实质回信 <b>14 封/13 人 ≈4.50%</b> + 婉拒 1 = 回复 <b>15 封/14 人 ≈4.82%</b>（15/311）。</li>
+    <li><b>对各线的可执行建议</b>（B 轨 4 篇映射）：<br>
+      · <b>designflow</b>：① 布线题区分<b>求最优 vs 启发式近似</b>并给近似比/最优下界（据 #740 RST-NP）；② 划分/聚类题声明 <b>min-cut/均衡/块大小</b>口径，KL 与 FM 不混比（据 #741）；③ 布图题声明<b>表示法</b>（sequence-pair/B*-tree/解析）与目标，判分复算「序列对→合法→面积/线长」（据 #742）。<br>
+      · <b>harness</b>：线长/HPWL 与布图/划分结果可<b>精确复算</b> ⇒ 可做 oracle 型可执行判分；KL 作局部精化基线、布图作表示-搜索可复算题。<br>
+      · <b>zhulong</b>：布图/布局/布线阶段可作消融的<b>物理设计阶段因变量</b>；跨「表示法/划分口径/近似比」的 run 不得混比。<br>
+      · <b>data</b>：HPWL/平均线长作为布局数据质量指标时须固定阵列形态与划分口径（据 #739）。<br>
+      · <b>pretrain / posttrain / vision</b>：本轮 <b>无</b> 新增可执行建议（不凑数）。</li>
     <li><b>本期 news_ready / voice_ready</b>：均 0（B 轨经典非「大众科普」题材，不凑数）。</li>
   </ul>
 </div>
