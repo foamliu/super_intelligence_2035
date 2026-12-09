@@ -3,35 +3,36 @@
 WAITING: 0
 <!-- HEALTH: live gateway = :9100 (gw_proxy_dual PID 3566007). :9090 is RETIRED but has a port-forward to :9100 (HTTP 200). Do NOT restart :9090. -->
 ```
-PHASE:        9×200 run3 · 429-poison rerun 8 arms PARALLEL · 734 429-poison remaining · project key healthy (2% used), personal key maxed (100%)
-已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS · run3 eval arm0-8 done · run3 predict arm6=200/200 DONE · arms0-3,5,7,8 have 200 files but 734 429-poison remaining · arm4=167/200 (33 missing + 7 poison)
-当前动作:     wake1072: 8 arms parallel. 27 successful API calls in last 5min (gw_proxy :9100 healthy). arm4 produced file 0min ago; arms 0,1,3 ~11min; arms 2,5,7,8 ~18-25min (long cases in progress, run_single children alive). Personal key (key2) 5h window at 100% → requests falling through to project key (key1, 2% used). User 4-question inquiry already answered in wake1039.
-下一步:       monitor 8 arms → when all done re-eval all 9 arms → final 9×200 report
-阻塞:         无 · :9100 gw_proxy_dual PID 3566007 alive (32h uptime) · 27 req/5min · project key 10M/500M=2% · personal key maxed but dual-key rotation handles it
+PHASE:        9×200 run3 · 429-poison rerun 8 arms PARALLEL · 733 429-poison + 31 arm4 pending remaining · project key healthy, personal key maxed
+已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS · run3 eval arm0-8 done · run3 predict arm6=200/200 DONE · arms0-3,5,7,8 = 200 files (733 429-poison rerun in progress) · arm4=169/200 (31 missing + 9 poison)
+当前动作:     wake1073 21:46: 8 arms parallel RUNNING. All 8 arms produced files within last 24-370s (run_single children alive on long 1800s-timeout cases). Verified rerun arms ARE targeting 429-poison cases (arm0 on astropy-8707=empty+0tok ✅, arm2 on astropy-14995=empty+0tok ✅). is_predicted() correctly skips has_patch & returns False for poison. gw_proxy :9100 key2 429→falls through to key1 (project, healthy).
+下一步:       continue monitoring 8 arms → when all done re-eval all 9 arms → final 9×200 report
+阻塞:         无 · :9100 gw_proxy_dual PID 3566007 alive (32h) · key2 429 intermittent→key1 carry · ~24 patches/h · ETA ~32h for 764 remaining
 ERROR_COUNT:  0
 ```
 
-## ✅ wake1072 21:36 · 8 arms parallel RUNNING · 27 req/5min · project key healthy · 1017 patches total
+## ✅ wake1073 21:46 · 8 arms parallel · 1769 files / 1020 has_patch / 733 poison / 31 pending
 
-- **429-poison rerun PROGRESS** (Python scan 21:36):
+- **429-poison rerun PROGRESS** (Python scan 21:46):
   | arm | cases | has_patch | 429poison | abilityfail | last file |
   |:--|:--|:--|:--|:--|:--|
-  | 0 | 200 | 73 | 125 | 2 | 11min ago |
-  | 1 | 200 | 71 | 126 | 3 | 11min ago |
-  | 2 | 200 | 135 | 64 | 1 | 18min ago |
-  | 3 | 200 | 76 | 124 | 0 | 11min ago |
-  | 4 | 167 | 160 | 7 | 0 | 0min ago ✅ |
-  | 5 | 200 | 92 | 106 | 2 | 22min ago |
+  | 0 | 200 | 73 | 125 | 2 | 370s ago |
+  | 1 | 200 | 72 | 125 | 3 | 214s ago |
+  | 2 | 200 | 135 | 64 | 1 | 1590s (1800s-timeout long case) |
+  | 3 | 200 | 76 | 124 | 0 | 24s ago |
+  | 4 | 169 | 160 | 9 | 0 | 142s ago |
+  | 5 | 200 | 92 | 106 | 2 | 33s ago |
   | 6 | 200 | 199 | 0 | 1 | DONE ✅ |
-  | 7 | 200 | 118 | 81 | 1 | 25min ago |
-  | 8 | 200 | 93 | 101 | 6 | 23min ago |
-  | **TOTAL** | | **1017** | **734** | **16** | |
-- **arm4**: 167/200 (33 missing + 7 poison = 40 pending). PID 370617 (~7.5h). Just produced django-13158 file. Uses glm-5.3-flash. ACTIVE ✅
-- **arm6**: 200/200 DONE ✅ (199 has_patch, 0 poison, 1 ability_fail). No rerun needed.
-- **Gateway**: :9100 gw_proxy_dual PID 3566007 alive (32h, HTTP 403=alive). 27 successful API calls in last 5min. Project key (key1) 10M/500M=2% ✅. Personal key (key2) 100M/100M=100% (maxed, dual-key rotation falls through to key1).
-- **5min sliding window**: 27 successful requests ✅. arm4 produced file 0min ago. arms 0,1,3 ~11min (run_single children alive on long cases). arms 2,5,7,8 ~18-25min (bun processes running, 1800s timeout cases in progress). NOT stalled.
-- **Remaining**: 734 429-poison + 33 arm4 missing = **767 cases**
-- **ETA**: Rate ~4 patches gained in ~10min ≈ 24 patches/h. ETA ≈ 767/24 ≈ **~32h**. Slow due to 429 storms + long cases. Project key has plenty budget (498M remaining).
+  | 7 | 200 | 119 | 80 | 1 | 222s ago |
+  | 8 | 200 | 94 | 100 | 6 | 85s ago |
+  | **TOTAL** | **1769** | **1020** | **733** | **16** | 31 pending (all arm4) |
+- **Rerun correctness VERIFIED**: arm0 currently on astropy-8707 (existing file = empty+0tok = poison ✅), arm2 on astropy-14995 (empty+0tok ✅). is_predicted() skips has_patch, returns False for poison → rerun arms target the right cases. No file deletion (user令 #3 satisfied).
+- **Gateway**: :9100 gw_proxy_dual PID 3566007 alive (32h). key2 (personal) 429 intermittent → falls through to key1 (project, healthy). ~57 429s / ~15 200s in last 1000 log lines = key2 maxed but key1 carrying load.
+- **5min window**: arms producing files within 24-370s (run_single children alive). NOT stalled. arm2 on 1590s long case (near 1800s timeout, will complete soon).
+- **Remaining**: 733 429-poison + 31 arm4 pending = **764 cases**
+- **ETA**: ~24 patches/h → ~32h. Project key budget ample (498M/500M remaining).
+
+## ✅ wake1072 21:36 · 8 arms parallel RUNNING · 27 req/5min · project key healthy · 1017 patches total
 
 ## ✅ wake1068 20:54 · 7-arm 429-poison rerun LAUNCHED + arm4 ACTIVE · 8 arms parallel · :9100 healthy
 
