@@ -1,0 +1,10 @@
+Hi Professor Weinberger,
+
+Thank you for the quick reply, and fully understood - it has been many years since the paper.
+
+I will do the small ablation you suggested (linear survival decay vs a constant drop rate under a pre-norm transformer) and will only report back if the result is genuinely interesting. No further questions from my side.
+
+Thanks again for the pointer.
+
+Best regards,
+Yang Liu

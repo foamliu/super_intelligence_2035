@@ -12104,3 +12104,63 @@
 | 与我们工作的关系 | **designflow（主 · 布局题与 OpenROAD 基线一致性）/ zhulong（次 · 物理设计消融）/ harness（次 · 布局合法性 + HPWL/密度判分）**。<b>动作</b>：① designflow 若用 OpenROAD/RePlAce 出基线，其密度溢出与 HPWL 语义即来自 ePlace 的静电学 + Fourier 表述，判分须与之一致；② 布局类题判「合法（无重叠、在版图内）+ HPWL ≤ 基线 + 密度达目标」，并声明基线复现的是哪个 placer；③ 与已收 #702 GORDIAN（解析二次规划布局）互补，覆盖「经典解析布局 → 现代静电学布局」方法链。 |
 | 首次收录 | **2026-12-09**（r377 · 09:0x） |
 | 核验状态 | OpenAlex **`200`**（228；article，ACM TODAES；2015；UCSD / NCHU / Cadence；有 `abstract_inverted_index`）+ Crossref **`200`**（173，2015）+ DOI `10.1145/2699873`；无 arXiv；PDF 因 ACM 付费墙**未取**（一句话贡献据 OpenAlex 摘要 + ePlace 公认表述）；条目级查重 0 命中。 |
+
+## 731. First-Order Incremental Block-Based Statistical Timing Analysis（统计静态时序 SSTA · Chip Chop）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | First-Order Incremental Block-Based Statistical Timing Analysis |
+| 作者（前 3） | Chandramouli Visweswariah · Kaushik Ravindran · Kerim Kalafala（**共 5 位**；IBM Research - Thomas J. Watson · UC Berkeley〔OpenAlex 机构核〕） |
+| 年份 | **2004**（41st Design Automation Conference, DAC） |
+| 会议 / 期刊 | **DAC 2004**（OpenAlex source；Crossref 题名一致） |
+| 被引数 | **590**（OpenAlex `10.1145/996566.996663`，查询日 **2026-12-09**；Crossref `is-referenced-by-count` = 159） |
+| arXiv / DOI | 无 arXiv（2004 年）｜DOI <https://doi.org/10.1145/996566.996663>（期刊扩展版 IEEE TCAD 2006 `10.1109/tcad.2005.862751`） |
+| 一句话贡献 | 提出**一阶 canonical 延时模型**（`a0 + Σ ai·ΔXi + ar·ΔRa`，同时编码相关与独立随机源），并用**线性时间块状 SSTA** 把到达/要求时间以该形式沿时序图传播，末端直接得到各随机源灵敏度；并给出文献中**第一个增量式统计定时器**，可用于物理综合内循环。是工业级 SSTA（CPPR/OCV 统计化）的算法基石。 |
+| 与我们工作的关系 | **designflow（主 · 统计时序题判分与 OCV 基线）/ harness（次 · 时序可复现性口径）/ zhulong（次 · 时序消融）**。<b>动作</b>：① 时序类题若引入「工艺偏差 / OCV」，须声明是确定性 corner 还是统计 SSTA，并给 canonical 形式与相关系数来源；② 判「最优周期/TNS 改善」时须与确定性 STA 基线分开报，禁止混口径；③ 与已收 #708 STA 开山（确定性）互补，覆盖「确定性 STA → 统计 SSTA」方法链。 |
+| 首次收录 | **2026-12-09**（r378 · 12:0x） |
+| 核验状态 | OpenAlex **`200`**（590；article；2004；IBM Research / UC Berkeley；有 `abstract_inverted_index`）+ Crossref **`200`**（159，2004）+ DOI `10.1145/996566.996663`；无 arXiv；PDF 因 ACM 付费墙**未取**（一句话贡献据 OpenAlex 摘要 + SSTA 公认表述）；条目级查重 0 命中。 |
+
+## 732. Efficient large-scale power grid analysis based on preconditioned Krylov-subspace iterative methods（功耗网格 / IR-drop 分析）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Efficient large-scale power grid analysis based on preconditioned Krylov-subspace iterative methods |
+| 作者（前 3） | Tsung-Hao Chen · Charlie Chung-Ping Chen（University of Wisconsin–Madison〔OpenAlex 机构核〕） |
+| 年份 | **2001**（38th Design Automation Conference, DAC） |
+| 会议 / 期刊 | **DAC 2001**（OpenAlex source；Crossref 题名一致） |
+| 被引数 | **251**（OpenAlex `10.1145/378239.379023`，查询日 **2026-12-09**；Crossref = 177；被引<500 按「方法论常青 / 本领域权威」收——大功耗网格求解的迭代法源头） |
+| arXiv / DOI | 无 arXiv（2001 年）｜DOI <https://doi.org/10.1145/378239.379023> |
+| 一句话贡献 | 用**预处理 Krylov 子空间迭代法**做大规模线性电路（尤其供电网络）的 DC/瞬态仿真：证明含电感电路可由 MNA 化简为 NA 且矩阵为 **对称正定（SPD）**，从而可用**不完全 Cholesky 预条件的共轭梯度**；工业功耗网格上相对 SPICE3 **DC 快 >200×、瞬态约 10×、内存省 >75%**，精度不降。是 IR-drop / 电源网格分析从直接法转向迭代法的代表工作。 |
+| 与我们工作的关系 | **designflow（主 · IR-drop/电源网格题判分与求解器基线）/ harness（次 · 求解精度与内存口径）/ data（次 · 大稀疏电路规模口径）**。<b>动作</b>：① 电源网格类题须声明求解器（直接 vs 迭代）、收敛容差与预条件类型，否则『IR-drop 数值』不可比；② 判『电压降 ≤ 阈值』须给网格规模 + 边界条件（C4/bump 电流源模型）；③ 与已收 #721 SPICE2（MNA + Newton，非线性器件级）互补：本文明确定位在**线性供电网络**的快速迭代求解。 |
+| 首次收录 | **2026-12-09**（r378 · 12:0x） |
+| 核验状态 | OpenAlex **`200`**（251；article；2001；Wisconsin–Madison；有 `abstract_inverted_index`）+ Crossref **`200`**（177，2001）+ DOI `10.1145/378239.379023`；无 arXiv；PDF 因 ACM 付费墙**未取**（一句话贡献据 OpenAlex 摘要 + 公认表述）；条目级查重 0 命中。 |
+
+## 733. FastPlace: efficient analytical placement using cell shifting, iterative local refinement, and a hybrid net model（解析布局 · 全局）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | FastPlace: efficient analytical placement using cell shifting, iterative local refinement, and a hybrid net model |
+| 作者（前 3） | Natarajan Viswanathan · Chris Chong-Nuen Chu（Iowa State University〔OpenAlex 机构核〕） |
+| 年份 | **2005**（IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems, TCAD） |
+| 会议 / 期刊 | **IEEE TCAD 2005**（OpenAlex source；Crossref 题名一致；会议版 ISPD 2004 `10.1145/981066.981072`） |
+| 被引数 | **193**（OpenAlex `10.1109/tcad.2005.846365`，查询日 **2026-12-09**；Crossref = 121；被引<500 按「方法论常青 / 本领域权威」收——工业界广泛使用的高效解析布局器） |
+| arXiv / DOI | 无 arXiv（2005 年）｜DOI <https://doi.org/10.1109/tcad.2005.846365> |
+| 一句话贡献 | **FastPlace**：基于**二次规划**的扁平解析布局器，针对二次布局三大缺陷给出三件套——① **cell shifting** 去重叠并加速收敛；② **迭代局部精修**；③ **混合网模型（clique + star）** 降低连通矩阵非零元。面向大规模标准单元设计，快且线长好，是二次解析布局（→ 后接详细布局）的代表。 |
+| 与我们工作的关系 | **designflow（主 · 解析布局基线 / 与 OpenROAD 对比）/ zhulong（次 · 布局消融）/ harness（次 · HPWL/合法性判分）**。<b>动作</b>：① 布局题若以二次/解析布局为基线，须声明是 FastPlace 系还是 ePlace 静电系，二者线长/密度语义不同不可混；② 判『合法 + HPWL』前须给合法化（legalization）步骤；③ 与已收 #702 GORDIAN（解析二次规划）、#730 ePlace（静电学）互补，构成「GORDIAN → FastPlace → ePlace」解析布局演进链。 |
+| 首次收录 | **2026-12-09**（r378 · 12:0x） |
+| 核验状态 | OpenAlex **`200`**（193；article；IEEE TCAD；2005；Iowa State；有 `abstract_inverted_index`）+ Crossref **`200`**（121，2005）+ DOI `10.1109/tcad.2005.846365`；无 arXiv；PDF 因 IEEE 付费墙**未取**（一句话贡献据 OpenAlex 摘要 + 公认表述）；条目级查重 0 命中。 |
+
+## 734. An efficient and effective detailed placement algorithm（详细布局 / 线长最小化）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | An efficient and effective detailed placement algorithm |
+| 作者（前 3） | Min Pan · Natarajan Viswanathan · Chris Chong-Nuen Chu（Iowa State University〔OpenAlex 机构核〕） |
+| 年份 | **2005**（ICCAD-2005, IEEE/ACM International Conference on Computer-Aided Design） |
+| 会议 / 期刊 | **ICCAD 2005**（OpenAlex source；Crossref 题名一致） |
+| 被引数 | **187**（OpenAlex `10.1109/iccad.2005.1560039`，查询日 **2026-12-09**；Crossref = 39；被引<500 按「方法论常青」收——详细布局 Global Swap 的代表） |
+| arXiv / DOI | 无 arXiv（2005 年）｜DOI <https://doi.org/10.1109/iccad.2005.1560039> |
+| 一句话贡献 | 针对**详细布局（detailed placement）**的线长最小化：提出 ① **Global Swap**（识别可交换降线长的单元对）；② 把 Global Swap 与其他启发式组合的流程；③ **单段聚类（single-segment clustering）**在段内最优平移单元降线长。在合法化的 mPL5 全局布局解上显著且高效地降低线长。 |
+| 与我们工作的关系 | **designflow（主 · 详细布局/合法化后优化题判分）/ zhulong（次 · 布局消融）/ harness（次 · HPWL 降幅与合法性）**。<b>动作</b>：① 布局题应区分**全局布局**（决定大格局）与**详细布局**（合法化 + 局部线长/密度优化）两阶段，判分须声明优化到哪一阶段；② 详细布局判「合法 + HPWL 相对全局解降幅」，并给合法化前后的重叠/越界计数；③ 与 #733 FastPlace（全局解析）互补，覆盖完整布局链。 |
+| 首次收录 | **2026-12-09**（r378 · 12:0x） |
+| 核验状态 | OpenAlex **`200`**（187；conference paper；ICCAD 2005；Iowa State；有 `abstract_inverted_index`）+ Crossref **`200`**（39，2005）+ DOI `10.1109/iccad.2005.1560039`；无 arXiv；PDF 因 IEEE 付费墙**未取**（一句话贡献据 OpenAlex 摘要 + 公认表述）；条目级查重 0 命中。 |

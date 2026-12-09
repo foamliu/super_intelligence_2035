@@ -9624,3 +9624,107 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（仅建档）** |
 | 备注 | 价值点：**静电学解析布局（ePlace → RePlAce / OpenROAD）** → serves **designflow / zhulong / harness**；本轮仅建档。 |
+
+### 699. Chandramouli Visweswariah（`语言=英文(判据=印度裔姓名族属 + 美国机构 IBM Research)`）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Chandramouli Visweswariah |
+| 机构 | IBM Research - Thomas J. Watson Research Center（OpenAlex 机构核） |
+| 代表论文 | First-Order Incremental Block-Based Statistical Timing Analysis（DAC 2004，B 轨 #731，**一作**） |
+| 邮箱 | 未核（IBM researcher 页 `307` 跳转/受限，未取到明文；不猜） |
+| 主页 | 未核 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（仅建档）** |
+| 备注 | 价值点：**统计静态时序分析（SSTA / canonical 一阶形式 / 增量定时器）** → serves **designflow / harness / zhulong**；本轮仅建档。 |
+
+### 700. Kaushik Ravindran（`语言=英文(判据=印度裔姓名族属 + 美国机构 UC Berkeley)`）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Kaushik Ravindran |
+| 机构 | University of California, Berkeley（OpenAlex 机构核，论文时） |
+| 代表论文 | First-Order Incremental Block-Based Statistical Timing Analysis（DAC 2004，B 轨 #731，**二作**） |
+| 邮箱 | 未核（不猜） |
+| 主页 | 未核 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（仅建档）** |
+| 备注 | 价值点：**SSTA 统计定时** → serves **designflow / harness**；本轮仅建档。 |
+
+### 701. Kerim Kalafala（`语言=英文(判据=英语/中东姓名族属 + 美国机构 IBM Research)`）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Kerim Kalafala |
+| 机构 | IBM Research - Thomas J. Watson Research Center（OpenAlex 机构核） |
+| 代表论文 | First-Order Incremental Block-Based Statistical Timing Analysis（DAC 2004，B 轨 #731，**三作**） |
+| 邮箱 | 未核（不猜） |
+| 主页 | 未核 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（仅建档）** |
+| 备注 | 价值点：**SSTA 统计定时** → serves **designflow / harness**；本轮仅建档。 |
+
+### 702. Tsung-Hao Chen（`语言=英文(判据=华人拼音姓名但留美工业界、无中文机构；按英文兜底)`）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Tsung-Hao Chen |
+| 机构 | University of Wisconsin–Madison（OpenAlex 机构核，论文时） |
+| 代表论文 | Efficient large-scale power grid analysis（preconditioned Krylov，DAC 2001，B 轨 #732，**一作**） |
+| 邮箱 | 未核（不猜） |
+| 主页 | 未核 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（仅建档）** |
+| 备注 | 价值点：**大功耗网格 / IR-drop 迭代求解** → serves **designflow / harness / data**；本轮仅建档。 |
+
+### 703. Charlie Chung-Ping Chen（`语言=中文(判据=华人姓名族属〔陈中平〕+ 台湾机构 NTU；🚫 不因论文英文/留美经历判英文)`）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Charlie Chung-Ping Chen（陈中平） |
+| 机构 | National Taiwan University（现；论文时为 University of Wisconsin–Madison） |
+| 代表论文 | Efficient large-scale power grid analysis（preconditioned Krylov，DAC 2001，B 轨 #732，**二作**，与 Tsung-Hao Chen 同组） |
+| 邮箱 | 未核（NTU 页面 `301`/`502`/Google Sites `302` 本轮未取到明文；不猜） |
+| 主页 | 未核 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（仅建档；华人姓名，未来发信应用中文）** |
+| 备注 | 价值点：**电源网格 / 线性电路快速迭代求解** → serves **designflow / harness / data**；本轮仅建档。 |
+
+### 704. Min Pan（`语言=英文(判据=华人拼音姓名但留美工业界、无中文机构；按英文兜底)`）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Min Pan |
+| 机构 | Iowa State University（OpenAlex 机构核，论文时） |
+| 代表论文 | An efficient and effective detailed placement algorithm（ICCAD 2005，B 轨 #734，**一作**） |
+| 邮箱 | 未核（不猜） |
+| 主页 | 未核 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（仅建档）** |
+| 备注 | 价值点：**详细布局（Global Swap / 单段聚类）** → serves **designflow / zhulong / harness**；本轮仅建档。 |
+
+### 705. Natarajan Viswanathan（`语言=英文(判据=印度裔姓名族属 + 美国机构 Iowa State / 工业界)`）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Natarajan Viswanathan |
+| 机构 | Iowa State University（OpenAlex 机构核，论文时）→ 工业界 |
+| 代表论文 | FastPlace（IEEE TCAD 2005，B 轨 #733，**一作**）· An efficient and effective detailed placement algorithm（ICCAD 2005，B 轨 #734，**二作**） |
+| 邮箱 | 未核（不猜） |
+| 主页 | 未核 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（仅建档）** |
+| 备注 | 价值点：**解析布局 FastPlace + 详细布局** → serves **designflow / zhulong / harness**；本轮仅建档。 |
+
+### 706. Chris Chong-Nuen Chu（`语言=中文(判据=华人姓名族属〔朱崇年〕+ 美国机构 Iowa State；🚫 不因论文英文/邮箱英文判英文)`）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Chris Chong-Nuen Chu（朱崇年） |
+| 机构 | Iowa State University（OpenAlex 机构核；ECE 教授，布局/EDA 课题组） |
+| 代表论文 | FastPlace（IEEE TCAD 2005，B 轨 #733，**二作/通讯**）· An efficient and effective detailed placement algorithm（ICCAD 2005，B 轨 #734，**末位/通讯**） |
+| 邮箱 | 未核（Iowa State 站点 WAF「Request Rejected」，本轮未取到明文；不猜） |
+| 主页 | 未核（`ece.iastate.edu/~ccchu/` 被 WAF 拦截） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（仅建档；华人姓名，未来发信应用中文）** |
+| 备注 | 价值点：**解析布局 / 详细布局 PI（FastPlace + Global Swap）** → serves **designflow / zhulong / harness**；本轮仅建档；下次可换主页/PDF 页脚核当前邮箱再发中文信。 |

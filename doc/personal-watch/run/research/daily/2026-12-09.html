@@ -46,7 +46,7 @@
 <header class="hero">
   <h1>论文观察日报 · 2026-12-09</h1>
   <div class="sub">🌅 早报 · 00:00 时窗（新日额度重置）· 今日进度 <b>5 / 5</b>（A 轨一次收满）· 同轮 B 轨经典 +3 · 数据源 arXiv</div>
-  <div class="meta">更新：2026-12-09 09:0x CST（r377）｜ 双轨：A 最新论文 50%（今日 5/5）· B 经典论文 50%（B 累计 <b>730</b>）｜ 作者网 <b>698</b>（X 239）｜ 作者信 <b>310</b>（累计，今日 7/12）｜ 实质回信 14 封 / 13 人</div>
+  <div class="meta">更新：2026-12-09 12:0x CST（r378）｜ 双轨：A 最新论文 50%（今日 5/5）· B 经典论文 50%（B 累计 <b>734</b>）｜ 作者网 <b>706</b>（X 239）｜ 作者信 <b>310</b>（累计，今日 7/12）｜ 回复 15 封 / 14 人（实质 14/13 + 婉拒 1）</div>
 </header>
 
 <div class="note">
@@ -396,6 +396,75 @@
     <li><b>本期 news_ready / voice_ready</b>：均 0（B 轨经典非「大众科普」题材，不凑数）。</li>
   </ul>
 </div>
+
+<h3 class="sec">B 轨 · r378 新增经典（4 篇 · 12:00 时窗）</h3>
+
+<div class="card">
+  <h2>731. First-Order Incremental Block-Based Statistical Timing Analysis（统计静态时序 SSTA · Chip Chop）</h2>
+  <table class="kv">
+    <tr><th>一句话贡献</th><td>提出<b>一阶 canonical 延时模型</b>（<code>a0 + Σ ai·ΔXi + ar·ΔRa</code>，同时编码相关与独立随机源），用<b>线性时间块状 SSTA</b> 沿时序图传播到达/要求时间，末端直接得各随机源灵敏度；并给出文献中<b>第一个增量式统计定时器</b>，可用于物理综合内循环。是工业级 SSTA 的算法基石。</td></tr>
+    <tr><th>作者/机构</th><td>Chandramouli Visweswariah · Kaushik Ravindran · Kerim Kalafala et al.（IBM Research · UC Berkeley）</td></tr>
+    <tr><th>出处 / 年份</th><td>DAC · <b>2004</b>（期刊扩展版 IEEE TCAD 2006）</td></tr>
+    <tr><th>被引</th><td><b>590</b>（OpenAlex，查询 2026-12-09；Crossref 交叉 159）</td></tr>
+    <tr><th>链接</th><td>DOI <a href="https://doi.org/10.1145/996566.996663">10.1145/996566.996663</a>（无 arXiv；PDF 因 ACM 付费墙<b>未取</b>）</td></tr>
+    <tr><th>服务哪条线</th><td><b>designflow（统计时序题判分与 OCV 基线）/ harness / zhulong</b>；引入工艺偏差须声明确定性 corner 还是统计 SSTA，并与确定性 STA 基线分开报，禁止混口径。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>732. Efficient large-scale power grid analysis based on preconditioned Krylov-subspace iterative methods（功耗网格 / IR-drop 分析）</h2>
+  <table class="kv">
+    <tr><th>一句话贡献</th><td>用<b>预处理 Krylov 子空间迭代法</b>做大规模线性电路（尤供电网络）的 DC/瞬态仿真：证明含电感电路可由 MNA 化简为 NA 且矩阵 SPD，从而用<b>不完全 Cholesky 预条件的共轭梯度</b>；工业功耗网格上相对 SPICE3 <b>DC 快 &gt;200×、瞬态约 10×、内存省 &gt;75%</b>，精度不降。</td></tr>
+    <tr><th>作者/机构</th><td>Tsung-Hao Chen · Charlie Chung-Ping Chen（University of Wisconsin–Madison）</td></tr>
+    <tr><th>出处 / 年份</th><td>DAC · <b>2001</b></td></tr>
+    <tr><th>被引</th><td><b>251</b>（OpenAlex，查询 2026-12-09；Crossref 交叉 177；Crossref&lt;500，按「方法论常青/本领域权威」收）</td></tr>
+    <tr><th>链接</th><td>DOI <a href="https://doi.org/10.1145/378239.379023">10.1145/378239.379023</a>（无 arXiv；PDF 因 ACM 付费墙<b>未取</b>）</td></tr>
+    <tr><th>服务哪条线</th><td><b>designflow（IR-drop/电源网格题判分与求解器基线）/ harness / data</b>；须声明求解器（直接 vs 迭代）、收敛容差与边界条件，否则 IR-drop 数值不可比。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>733. FastPlace: efficient analytical placement using cell shifting, iterative local refinement, and a hybrid net model（解析布局 · 全局）</h2>
+  <table class="kv">
+    <tr><th>一句话贡献</th><td><b>FastPlace</b>：基于<b>二次规划</b>的扁平解析布局器，针对二次布局三大缺陷给出三件套——① <b>cell shifting</b> 去重叠并加速收敛；② <b>迭代局部精修</b>；③ <b>混合网模型（clique+star）</b> 降低连通矩阵非零元。面向大规模标准单元，快且线长好。</td></tr>
+    <tr><th>作者/机构</th><td>Natarajan Viswanathan · Chris Chong-Nuen Chu（Iowa State University）</td></tr>
+    <tr><th>出处 / 年份</th><td>IEEE TCAD · <b>2005</b>（会议版 ISPD 2004）</td></tr>
+    <tr><th>被引</th><td><b>193</b>（OpenAlex，查询 2026-12-09；Crossref 交叉 121；Crossref&lt;500，按「方法论常青/本领域权威」收）</td></tr>
+    <tr><th>链接</th><td>DOI <a href="https://doi.org/10.1109/tcad.2005.846365">10.1109/tcad.2005.846365</a>（无 arXiv；PDF 因 IEEE 付费墙<b>未取</b>）</td></tr>
+    <tr><th>服务哪条线</th><td><b>designflow（解析布局基线 / 与 OpenROAD 对比）/ zhulong / harness</b>；布局题须声明是 FastPlace 系（二次）还是 ePlace 静电系，二者线长/密度语义不同不可混；判 HPWL 前须给合法化步骤。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>734. An efficient and effective detailed placement algorithm（详细布局 / 线长最小化）</h2>
+  <table class="kv">
+    <tr><th>一句话贡献</th><td>针对<b>详细布局（detailed placement）</b>的线长最小化：① <b>Global Swap</b>（识别可交换降线长的单元对）；② 把 Global Swap 与其他启发式组合的流程；③ <b>单段聚类</b>在段内最优平移单元降线长。在合法化的 mPL5 全局解上显著且高效地降线长。</td></tr>
+    <tr><th>作者/机构</th><td>Min Pan · Natarajan Viswanathan · Chris Chong-Nuen Chu（Iowa State University）</td></tr>
+    <tr><th>出处 / 年份</th><td>ICCAD · <b>2005</b></td></tr>
+    <tr><th>被引</th><td><b>187</b>（OpenAlex，查询 2026-12-09；Crossref 交叉 39；Crossref&lt;500，按「方法论常青」收）</td></tr>
+    <tr><th>链接</th><td>DOI <a href="https://doi.org/10.1109/iccad.2005.1560039">10.1109/iccad.2005.1560039</a>（无 arXiv；PDF 因 IEEE 付费墙<b>未取</b>）</td></tr>
+    <tr><th>服务哪条线</th><td><b>designflow（详细布局/合法化后优化判分）/ zhulong / harness</b>；判分应区分全局布局与详细布局两阶段，判「合法 + HPWL 相对全局解降幅」并给重叠/越界计数。</td></tr>
+  </table>
+</div>
+
+<h3 class="sec">附录 · r378 取源 / 去重 / 回信 / 发信（可核验）</h3>
+<div class="card">
+  <ul>
+    <li><b>A 轨</b>：今日 <b>5/5 已满</b>（r374 收满）⇒ 本窗不新收 A。</li>
+    <li><b>B 轨取源</b>：SSTA / power grid / FastPlace / detailed placement 均先条目级查重（0 命中），且均非 arXiv ⇒ 以 <b>OpenAlex + Crossref 双源被引</b>（590/159、251/177、193/121、187/39）+ DOI 核验；后三篇 &lt;500 按「方法论常青/开创范式」收；PDF 因 ACM/IEEE 付费墙<b>未取</b>（一句话贡献据 OpenAlex 摘要 + 公认表述，未据原文逐字核数）。</li>
+    <li><b>作者网</b>：+8 → 706（Visweswariah / Ravindran / Kalafala / Tsung-Hao Chen / Charlie Chung-Ping Chen / Min Pan / Natarajan Viswanathan / Chris Chu）；均无当前明文邮箱（IBM 307 / NTU 301·502 / Iowa State WAF）⇒ 只建档；X 239 不猜。</li>
+    <li><b>发信新提问</b>：+0 → 310（今日 <b>7/12</b>）；四新经典作者邮箱未取到明文 ⇒ 不发新提问（守「发得对」）；仅对 Weinberger 婉拒回一封<b>致谢（无追问、不计 #）</b>。</li>
+    <li><b>🆕 回信（IMAP 只读）</b>：INBOX <b>101</b>；<code>SINCE 08-Dec-2026</code> = 10。<b>[100] Xiaobo Chen</b>（Green CI <code>2612.02421</code>，#241）<b>逐条作答</b>：witness 四步全自动、335 单元成功 169（50.4%）、CI 失败率 12.6–54.8%→0.0–6.0%、review turn 三模型 12.5/6.2/6.2%、隐藏测试防迎合。<b>[101] Kilian Weinberger</b>（Stochastic Depth <code>1603.09382</code>，#267）<b>婉拒</b>（多年未做、建议自行实验）。⇒ 累实 <b>14 封/13 人 ≈4.52%</b> + 婉拒 1 = 回复 <b>15 封/14 人 ≈4.84%</b>（15/310）。</li>
+    <li><b>对各线的可执行建议</b>（B 轨 4 篇 + 回信映射）：<br>
+      · <b>harness</b>：对「异常被吞但 CI 变绿」类 EDA 脚本题，<code>check.py</code> 必须含 <b>agent 不可见的 held-out 触发输入</b>；仅可见 witness 通过不得判 pass（据 Xiaobo Chen [100] 第 3 点）。<br>
+      · <b>posttrain</b>：RL 奖励用<b>隐藏测试通过率</b>而非可见 witness；照常报 <code>cheat rate</code>（同上）。<br>
+      · <b>designflow</b>：造该类题时 witness = 可见最小复现、断言 = 隐藏多触发输入，<b>二者分离</b>；布局题区分全局/详细两阶段并声明 placer 系（FastPlace 二次 vs ePlace 静电）。<br>
+      · <b>pretrain</b>：若采用 stochastic depth，须自做小规模消融（线性 vs 常数 drop rate；期望修正 vs 多采样推理），标「我方实验、非作者结论」（据 Weinberger [101] 婉拒）。<br>
+      · <b>vision / data / zhulong</b>：本轮 <b>无</b> 新增可执行建议（不凑数）；B 轨 4 篇的「服务哪条线」见上卡（designflow/harness/zhulong 为主）。</li>
+    <li><b>本期 news_ready / voice_ready</b>：均 0（B 轨经典非「大众科普」题材，不凑数）。</li>
+  </ul>
+</div>
+
 
 <footer>
   <p>research 线 · 双轨（A 最新论文 50% / B 经典论文 50% + 作者关系网 + 回信跟踪）｜ 本文件自包含、内联 CSS、零外部资源，可离线打开。</p>
