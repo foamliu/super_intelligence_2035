@@ -1,17 +1,24 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-09 15:07:29)
 ```
-PHASE:        9×200 run3 · predict RUNNING (arm4 121/200 + arm6 163/200, dual-key :9100 HTTP 200) · eval ALL 9 arms DONE (45/43/88/42/68/56/89/70/59) · 1691/1800 predict (94.0%)
+PHASE:        9×200 run3 · predict RUNNING (arm4 122/200 + arm6 163/200, dual-key :9100 HTTP 200) · eval ALL 9 arms DONE (45/43/88/42/68/56/89/70/59) · 1692/1800 predict (94.0%)
 已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS · run3 eval arm0-8 done · run3 predict 7 arms DONE (arm0-3,5,7,8=201/200)
-当前动作:     wake1044: 用户询问已完整回答（wake1039-1043）· arm4 RUNNING (PID 370617, 121/200, latest pred django-10554 @14:55) · arm6 RUNNING (PID 2925077, 163/200, latest pred pylint-4551 @14:46) · 116 pending (79+37)
+当前动作:     wake1045: cleared stale :9090 BLOCKED (retired port) · arm4 RUNNING (PID 370617, 122/200, run_single on django-11532 @5min, bun 6.1% CPU ACTIVE) · arm6 RUNNING (PID 2925077, 163/200, run_single on pylint-4551 @26min, bun 2.2% CPU ACTIVE) · 115 pending (78+37)
 下一步:       arm4+arm6 predict 续跑 → 完成后 re-eval arm4+arm6 → final 9×200 report
 阻塞:         无 · :9100 gw_proxy_dual HTTP 200 healthy · :9090 已退役勿测
 ERROR_COUNT:  0
 ```
 
-## ✅ wake1044 14:59 · 用户询问复核（4问已答 wake1039-1043）· arm4=121 arm6=163 both RUNNING · is_predicted() fix in place · no deletions needed going forward
+## ✅ wake1045 15:11 · stale :9090 BLOCKED cleared · arm4=122 arm6=163 both ACTIVE · :9100 HTTP 200 · is_predicted() 429-fix confirmed
+
+- **Stale BLOCKED cleared**: line 4 had false `BLOCKED: gateway down (9090 unreachable)` — :9090 is retired, :9100 is the live entry point (HTTP 200 verified). Removed.
+- **arm4**: PID 370617 (~76min). 122/200, 78 pending. run_single PID 1388299 on django-11532 (5min, bun PID 1388302 6.1% CPU 215MB — ACTIVE ✅). Latest pred django-11490 @15:06 (2911B patch). All 122 files have non-empty patches (0 empty, 0 zero-token).
+- **arm6**: PID 2925077 (~3.5h). 163/200, 37 pending. run_single PID 4117602 on pylint-4551 (26min, bun PID 4117605 2.2% CPU 228MB — ACTIVE ✅). 162 non-empty + 1 empty patch (has tokens = ability_fail, not infra). Latest pred xarray-3677 @14:46.
+- **Key**: :9100 gw_proxy_dual PID 3566007 HTTP 200 healthy.
+- **is_predicted() 429-fix confirmed** at `run_verified_full.py:343-351`: empty patch + `total_tokens==0` → `return False` (infra, auto-rerun). Resume now correctly skips valid predictions and reruns 429-poison. **No file deletions needed going forward.**
+- **Day shift**: 3 arms max (personal 1 + project 2). Only arm4(78 pending)+arm6(37 pending) have pending → 2 arms parallel (7 other arms 201/200 DONE).
+- **ETA**: 115 pending ÷ ~2 cases/10min/arm × 2 arms ≈ ~9.6h (night shift 18:30 adds more concurrency).
 
 - **用户询问状态**：4 问已在 wake1039-wake1043 完整回答，本轮复核硬证据仍成立：
   1. **arm4 195→119 根因**：wake1019(~11:43) 删除 77 个 429-poison 文件（空 patch + `total_tokens=0`，cline 静默 rc=0 退出、从未调过 API）。旧 `is_predicted()` 只检查 `rc/returncode/error/classification/timeout` key → 429 文件这些 key 全不存在 → 误判「能力不足」→ resume 跳过不重跑 → agent 只能删文件强制 rerun。arm6 同理删 23 个。
