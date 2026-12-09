@@ -9,9 +9,12 @@
   "serving_engine": "sglang",
   "run": 1,
   "n_tasks": 158,
-  "n_pass": 0,
-  "pass_rate_pct": "N/A",
-  "pass_rate_fraction": "N/A",
+  "n_pass": 73,
+  "n_generated": 112,
+  "n_fail": 46,
+  "pass_rate_pct": 46.2,
+  "pass_rate_fraction": 0.4620253164556962,
   "caliber": "A0_base_ragfix (has-RAG :9003 + sandbox reachable + no_sandbox prompt + cline harness + PreToolUse hook + -p 8 -n + 158 tasks + Pass@1 + 2500s + 1-run)",
-  "timestamp": "2026-12-09T13:04:26+08:00"
+  "timestamp": "2026-12-09T21:27:06+08:00",
+  "note": "codegen batch 2026_1209_191721, 118 success/40 fail; scoring 73/158 pass; summary was placeholder at 13:04, corrected with actual final_report.json data"
 }
