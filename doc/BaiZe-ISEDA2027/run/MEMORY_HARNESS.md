@@ -5,30 +5,30 @@ WAITING: 0
 ```
 PHASE:        9×200 run3 · Phase-0 429-poison rerun 8 arms PARALLEL (report NOT tonight) · Qiming Phase-1 PREP done
 已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS · run3 eval arm0-8 done · user inquiry 4Q answered · is_predicted() patched · Qiming env prep (bun 1.4.5 + clone + install + typecheck + 71 tests pass + docs/benchmarks.md read)
-当前动作:     wake1078 22:31: 8 predict procs RUNNING (10 run_single children active). arm4=174/200 (26 pending + 9 poison). arm6 DONE. 699 poison + 16 ability_fail + 26 pending = 725 remaining. 10min窗口=10 cases → ~60/h. gw_proxy_dual PID 3566007 alive (33h). ETA ~12-20h → 9×200 final report NOT tonight (如实报 ETA，不凑数).
+当前动作:     wake1079 22:40: 8 predict procs RUNNING (8 run_single children active). arm4=175/200 (25 pending + 9 poison). arm6 DONE (200 has_patch/0 poison). 691 poison + 16 ability_fail + 25 pending = ~708 remaining. 30min窗口=27 cases → ~54/h. gw_proxy_dual PID 3566007 alive (33h). key2(personal) carrying 91 reqs/5min, key1(project) intermittent ConnReset. ETA ~13h → 9×200 final report NOT tonight (如实报 ETA，不凑数).
 下一步:       monitor 8 arms → crash 则 serial_arm_runner.sh 重启 → 全 9 臂 200/200 + 0 poison → 重评 9 臂 → final 9×200 report → Phase 1 Qiming batch (env ready)
-阻塞:         无 · ETA ~12-20h (725 cases / ~60 cases/h 短窗)；report NOT tonight
+阻塞:         无 · ETA ~13h (708 cases / ~54 cases/h)；report NOT tonight
 ERROR_COUNT:  0
 ```
 
-## ✅ wake1078 22:31 · 8 predict procs RUNNING (10 run_single active) · 699 poison + 26 pending = 725 remaining · ETA ~12-20h · report NOT tonight
+## ✅ wake1079 22:40 · 8 predict procs RUNNING (8 run_single active) · 691 poison + 25 pending = 708 remaining · ETA ~13h · report NOT tonight
 
-- **429-poison rerun PROGRESS** (Python scan 22:31, last-entry-of-list口径):
+- **429-poison rerun PROGRESS** (Python scan 22:40, list[0]口径):
   | arm | cases | has_patch | 429poison | ability_fail | pending | newest_age | status |
   |:--|:--|:--|:--|:--|:--|:--|:--|
-  | 0 | 200 | 76 | 122 | 2 | 0 | 534s (django-10554, 696s elapsed) | active long case |
-  | 1 | 200 | 78 | 119 | 3 | 0 | 151s | active |
-  | 2 | 200 | 141 | 58 | 1 | 0 | 931s | active long case |
-  | 3 | 200 | 79 | 121 | 0 | 0 | 1004s | active long case |
-  | 4 | 174 | 165 | 9 | 0 | 26 | 1290s (pylint-4551, 1350s elapsed) | active long case |
-  | 5 | 200 | 99 | 99 | 2 | 0 | 3s | active |
-  | 6 | 200 | 199 | 0 | 1 | 0 | 12076s | **DONE ✅** |
-  | 7 | 200 | 124 | 75 | 1 | 0 | 293s | active |
-  | 8 | 200 | 98 | 96 | 6 | 0 | 222s | active |
-  | **TOTAL** | | **1059** | **699** | **16** | **26** | | 725 remaining |
-- **10min sliding window**: arm1/2/3/5/7/8 produced files (10 total) → ~60 cases/h 短窗吞吐. arm0/4 on long cases (11-22min elapsed, <30min timeout, will produce soon). NOT stalled.
-- **Gateway**: gw_proxy_dual PID 3566007 alive (33h). HTTP 200. key2 (personal) 429 → key1 (project) carrying.
-- **Phase-0 判据**: 全 9 臂 200/200 + 0 poison → 重评 9 臂 → final report. 当前 725 remaining ⇒ **report NOT tonight**（如实报 ETA，🚫 不凑数 / 不缩分母 / 不跳重评）。
+  | 0 | 200 | 77 | 122 | 2 | 0 | 945s | active long case |
+  | 1 | 200 | 80 | 118 | 3 | 0 | 44s | active |
+  | 2 | 200 | 144 | 56 | 1 | 0 | 294s | active |
+  | 3 | 200 | 82 | 119 | 0 | 0 | 21s | active |
+  | 4 | 175 | 166 | 9 | 0 | 25 | 1702s (pylint-4551, 1624s elapsed) | active long case |
+  | 5 | 200 | 103 | 96 | 2 | 0 | 83s | active |
+  | 6 | 200 | 200 | 0 | 1 | 0 | 12487s | **DONE ✅** |
+  | 7 | 200 | 125 | 75 | 1 | 0 | 708s | active long case |
+  | 8 | 200 | 99 | 96 | 6 | 0 | 637s | active long case |
+  | **TOTAL** | | **1076** | **691** | **16** | **25** | | 708 remaining |
+- **30min sliding window**: 27 files modified (all now has_patch) → ~54 cases/h. 5min: arm1/3/5 active (3 files). arm0/2/4/7/8 on long cases (9-28min elapsed, <30min timeout). NOT stalled.
+- **Gateway**: gw_proxy_dual PID 3566007 alive (33h). HTTP 200. 5min: 115 reqs (key2=91 personal carrying, key1=24 project intermittent ConnReset). key2 429 intermittent → falls through to key1.
+- **Phase-0 判据**: 全 9 臂 200/200 + 0 poison → 重评 9 臂 → final report. 当前 708 remaining ⇒ **report NOT tonight**（如实报 ETA，🚫 不凑数 / 不缩分母 / 不跳重评）。
 - **Qiming Phase-1 PREP** done (env ready, blocked on Phase-0).
 
 ## ✅ wake1077 22:27 · 8 predict processes RUNNING (orphaned) · watcher died · 705 poison + 26 pending = 731 remaining · ETA ~28h
