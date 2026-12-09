@@ -70,7 +70,7 @@ WAITING: 1
 ```
 PHASE:        S3 分词已暂停（按用户令，等 S2 训练完成后恢复）
 已完成:       S3 调研报告(HTML+JSON+TSV) · UFW-L3去重验证0.0% · UFW-L3 symlink · D1+D2全部完成 · S3部分分词(FW 93/590=72.89B, Code-nothink 24/309=35.81B, Math 48/1184=70.81B, think-v0 20/352=29.75B) · UFW-L3(264B). 总~473.3B/1.5T(31.5%). 限流两轮后avg10≥8.0→暂停(Dec9 17:55).
-当前动作:     R3540 Dec9 18:42：监控轮。S3分词保持暂停（无zombie进程，产物完整830G在/nas_inference: FW 280G/93json+101bin, code-nothink 144G/24json+28bin, think-v0 124G/20json+24bin, math 284G/48json+56bin + ufw_l3 symlink 154shard=990G). S2训练健康(ckpt=iter_0432000 saved Dec9 18:13, loss~1.5 stable 0NaN, 16GPU .12+.29全活 96-100%util ~75GB/卡, pretrain_launcher 8proc alive Dec07起, ETA~2027-01-03). 磁盘: /nas_inference 18T used/28T free(40%), /nas_train 184T/24T free(89%), /nas_user 91T/23T free(81%). 无异常.
+当前动作:     R3600 Dec9 18:55：监控轮。S3分词保持暂停（无zombie进程，产物完整830G在/nas_inference: FW 280G/93json+101bin, code-nothink 144G/24json+28bin, think-v0 124G/20json+24bin, math 284G/48json+56bin + ufw_l3 symlink 154shard=990G). S2训练健康(ckpt=iter_0432000 saved Dec9 18:13, step time post-ckpt 7.6-7.9s偶有outlier~9.2s(checkpoint I/O恢复), torchrun PID2003902+4×pretrain_launcher PID2011677-680 alive Dec07起, ETA~2027-01-03). 磁盘: /nas_inference 18T used/28T free(40%), /nas_train 184T/24T free(89%), /nas_user 91T/23T free(81%). 无异常.
 下一步:       等S2训练完成(~2027-01-03)后恢复S3分词，从低并发(2w total)开始逐步加并发并监控step time. 恢复后继续分词剩余shard(FW 497/590, Code 285/309, Math 1136/1184, think-v0 332/352).
 阻塞:         S3分词被用户令暂停（等S2训练完成~2027-01-03后恢复）
 ERROR_COUNT:  0
