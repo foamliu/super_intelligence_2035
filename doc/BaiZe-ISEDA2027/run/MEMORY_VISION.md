@@ -4,8 +4,10 @@ WAITING: 0
 > 📦 wake#4060（2026-12-09 07:52·心跳·CUDA 死锁·报告 v45）已降级至 `daily-memories-vision/2026-12-09.md`。
 > 📦 wake#4100（2026-12-09 08:05·心跳·CUDA 死锁·报告 v45）已降级至 `daily-memories-vision/2026-12-09.md`。
 
-> 🚀 wake#4180 2026-12-09 08:1x · **心跳·稳态不变·CUDA 驱动仍死锁·报告 v45 在位**：
-> `import torch; torch.zeros(1).cuda(6)` 15s 超时 exit=124。GPU6=0MiB 空闲但无法 init。全实验闭合·论文 clean compile·报告 v45（841行/63KB，05:01）准确·用户令已交付。P6 阻塞于系统级 CUDA 驱动死锁（需运维 sudo reset/reboot）。无 2026-12-09 research 日报。git pull OK（up to date）。**WAITING: 0**。
+> 🚀 wake#4220 2026-12-09 08:18 · **心跳·稳态不变·CUDA 驱动仍死锁·报告 v45 在位**：
+> `import torch; torch.zeros(1).cuda(6)` 20s 超时 exit=124。GPU6=0MiB 空闲但无法 init。全实验闭合·论文 clean compile·报告 v45（841行/63KB，05:01）准确·用户令已交付。P6 阻塞于系统级 CUDA 驱动死锁（需运维 sudo reset/reboot）。无 2026-12-09 research 日报。git pull 被别线 MEMORY_DATA.md 在途阻塞（不碰）。**WAITING: 0**。
+
+> 📦 wake#4180（2026-12-09 08:1x·心跳·CUDA 死锁·报告 v45）已降级至 `daily-memories-vision/2026-12-09.md`。
 
 > 🚀 wake#4140 2026-12-09 08:0x · **心跳·稳态不变·CUDA 驱动仍死锁·报告 v45 在位·research 日报 2 条建议已登记**：
 > `import torch; torch.zeros(1).cuda(6)` 45s 超时无响应 exit=124。GPU6=0MiB 空闲但无法 init。全实验闭合·论文 clean compile·报告 v45（841行/63KB，05:01）准确·用户令已交付。P6 阻塞于系统级 CUDA 驱动死锁（需运维 sudo reset/reboot）。
@@ -115,13 +117,13 @@ WAITING: 0
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | 全实验闭合·论文回填完成·报告 v45 · wake#4180 |
+| PHASE | 全实验闭合·论文回填完成·报告 v45 · wake#4220 |
 | WAITING | 0 |
 | 已完成 | 三阶段(1+2+3-P0/P1/P2/P3)✅ · 方法论报告✅ · P0 SFT 71.94%±11.32% p=9.67e-23✅ · P1 −8.6pp **p=0.011 显著负**(修正)✅ · P2 r=64 −8.6pp p=2.4e-05 显著负✅ · P3 tool −6.1pp p=0.034 显著负✅ · P4-aug 70.0%±0% p=0.200 NS✅ · P5 55.0%±0% **p=2.0e-4 显著负**(修正)✅ · P4-sel 69.17%±0% **p=0.121 NS**(修正)✅ · **P4-aug+sel Oracle=87.50% 互补✅** · **McNemar 修正(3处)**✅ · **论文 6_domain_rl.tex 回填(GPU 规模节+表)**✅ · WaveView p=0.008✅ · 报告v43✅ |
 | 当前动作 | 心跳·GPU6 CUDA 死锁阻塞 P6·research 日报建议已纳入报告 v45 |
 | 下一步 | P6 合并 SFT（阻塞于 GPU6 CUDA）→ 需运维 reset GPU6 → 冻结 encoder 基线（FAR 建议）→ GRPO 改进 → 论文编译验证 |
 | 阻塞 | GPU6 CUDA 初始化挂起（无 sudo 无法 reset）；GPU7 被 posttrain 占用 |
-| 更新 | **2026-12-09 (wake#4180)**：心跳·报告 v45 在位·CUDA 驱动仍死锁·P6 阻塞·research 日报 2 条建议已登记（FAR/PIVOT，均阻塞于 GPU6）。 |
+| 更新 | **2026-12-09 (wake#4220)**：心跳·报告 v45 在位·CUDA 驱动仍死锁·P6 阻塞·git pull 被别线在途阻塞。 |
 > 🚀 wake#3462 2026-12-08 22:31 · **心跳·报告已交付确认**：`reports/report_vision_progress_20261208_zh.html` v34 完整（678行/13节/含Oracle分析）。用户令「把进展、卡点和计划写成中文 HTML 报告」已交付。全实验闭合·GPU6已释放。**WAITING: 0**。
 
 > 📦 wake#3860（2026-12-09 07:15·心跳·CUDA 死锁·报告 v45）已降级至 `daily-memories-vision/2026-12-09.md`。
