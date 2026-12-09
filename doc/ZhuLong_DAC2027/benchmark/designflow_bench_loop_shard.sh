@@ -128,6 +128,13 @@ while true; do
 ---
 
 ## 本轮任务卡（loop shard ${SHARD} 自动生成 · __TS__）
+
+### 🚨 P0 · forge 修复队列（最高优先，先于造题/non-lite/去重/fixture 历史债）
+1. 调 \`GET http://10.251.36.15:8890/api/fixing\`，header \`Authorization: Bearer forge-agent-2026\`，按 \`shard=='${SHARD}'\` 过滤。
+2. **若有待修 case**：逐条深读 \`revise_comment\` → 在主仓改 case（\`cases/${SHARD}/<cid>.json\` / \`assets/<cid>/...\` / \`check.py\` 等）→ 同步 Lite 仓 → 登记 \`designflow/live_eval_changes.tsv\` → 调 \`POST http://10.251.36.15:8890/api/cases/<case_id>/fix\`（同 header，body \`{"fix_note":"..."}\`）→ MEMORY 记 \`FORGE-FIX: ${SHARD} 修 <cid> · ...\`。**红线**：断言只增不减、阈值不放宽、不降级 L2.live→L1。详见 TASK 书顶部「🚨 2026-12-09 运维令 · P0 · forge 修复队列」块。
+3. **若 0 条待修**：跳到下面的造题流程。
+
+### 造题（P0 清空后才做）
 - **你是 shard ${SHARD}**，只做 domain 属于本 shard 的 case。
 - **本轮只做 1 条 case**：trace_ledger.py --shard ${SHARD} next → claim → 深读 → 合成 → 自验 → 写 cases/${SHARD}/<task_id>.json + assets/<task_id>/ + reference/<task_id>/ → 日报一行。
 - 🚫 不要追加任何 *.jsonl（jsonl 是 build 产物，已 gitignored，由 scripts/build_jsonl.py 从 cases/ 生成）。
