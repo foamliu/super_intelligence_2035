@@ -5,11 +5,11 @@
 
 WAITING: 0
 
-> 🟢 **wake1377（2026-12-10 03:12 · 心跳 · 全量复验 PASS · GPU4-5 FREE · 隧道/RAG/MCP UP · loop PID 1492310 存活 · 无活跃任务 · 主线阻塞 pretrain ckpt ETA≈2027-01-03）**：git fetch→origin/main b83bb8a884(data R7601)+1594e3a236(pretrain #116300 iter≈436024/700k)+21b3b98fd6(harness)+0caeba620b(data R7600)+eccb62a3a3(research)；pull --rebase --autostash OK。全量复验：loop✅(PID1492310,etime~11h12m)/GPU4=0MiB FREE✅/GPU5=4MiB FREE✅/RAG:9003=200✅/MCP:18888=listening✅/tunnel:3333=hfeg0tedaap02✅/cline✅(/home/app.e0031982/.local/bin/cline)。ops inbox 无新 posttrain 任务（最新 RUN_ID 357=ssh probe from .12 已执行）。pretrain iter≈436k/700k step~7.9s ETA≈2027-01-03。**状态不变：所有活跃令闭合，无活跃任务。**
+> 🟢 **wake1379（2026-12-10 03:29 · 心跳 · 全量复验 PASS · GPU4-5 FREE · 隧道/RAG/MCP UP · loop PID 1492310 存活 · 无活跃任务 · 主线阻塞 pretrain ckpt ETA≈2027-01-03）**：git fetch→origin/main f74dcd25b1(harness wake1111)+9ebe9559a1(pretrain #118500 iter~436k step~7.9s)；清理 stale .git/rebase-apply + 解 MEMORY_HARNESS.md UU 冲突(origin/main 版本,非本线文件)→fast-forward merge OK。全量复验：loop✅(PID1492310,etime~42047s≈11h41m)/GPU4=0MiB FREE✅/GPU5=4MiB FREE✅/RAG:9003=200✅/MCP:18888=listening✅/tunnel:3333=OK✅/cline✅(/home/app.e0031982/.local/bin/cline)。ops inbox 无新 posttrain 任务（最新 RUN_ID 357 已执行）。pretrain iter~436k/700k step~7.9s ETA≈2027-01-03。**状态不变：所有活跃令闭合，无活跃任务。**
 
-> 📦 **wake1376（2026-12-10 03:0x · 心跳 · 全量复验 PASS · 已被 wake1377 取代）**→ 要点：origin/main 4b699ff31a(vision)+82a926ee24(pretrain #115000 iter=435932)；GPU4-5 FREE；tunnel/RAG/MCP UP；状态不变。
+> 📦 **wake1377-1378（2026-12-10 03:1x-03:3x · 心跳 · 全量复验 PASS · 均已被取代）**→ 要点：origin/main pretrain #116300-#118000 iter≈436k；GPU4-5 FREE；tunnel/RAG/MCP UP；状态不变。
 
-> 📦 **wake1374-1375（2026-12-10 02:4x-02:5x · 心跳 · 全量复验 PASS · 均已被取代）**→ 要点：origin/main d185dafbb4/7dcbec0714（pretrain heartbeats）；全量复验 PASS；pretrain iter~435.85-435.87k/700k。状态不变。
+> 📦 **wake1374-1376（2026-12-10 02:4x-03:0x · 心跳 · 全量复验 PASS · 均已被取代）**→ 要点：pretrain heartbeats iter~435.85-435.93k/700k；全量复验 PASS；状态不变。
 
 > 📦 **wake1363-1373（2026-12-10 01:59-03:2x · 心跳 · 全量复验 PASS · 均已被取代）**→ 要点：多轮 git fast-forward merges（zhulong/designflow/data/harness/pretrain heartbeats）；全量复验一致 PASS；pretrain iter~435300-435.7k/700k。状态不变。
 
