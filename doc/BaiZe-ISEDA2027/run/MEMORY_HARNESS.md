@@ -2,13 +2,26 @@
 
 WAITING: 0
 ```
-PHASE:        9×200 run3 · predict RUNNING (arm6 PID 2925077, 57 pending on key2, git fetch in progress) · eval RUNNING (arm3 PID 1089054) · 1759/1800 predict done (97.7%)
-已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS · run3 eval arm0+arm1+arm2 done · run3 predict 97.7%
-当前动作:     wake1020 11:50 · arm6 running (PID 2925077, 143/200 done, git fetch for next case ~8min, index-pack active) · eval arm3 RUNNING (75 instances, 8 docker workers) · key1 429 until ~13:52 · watcher PID 180243 armed for arm4 (82 pending)
-下一步:       arm6 completes (~50min) → key1 recovers ~13:52 → watcher starts arm4 (82 pending) → eval arm4-8 → rerun empty patches → final 9×200 report
+PHASE:        9×200 run3 · predict RUNNING (arm6 PID 2925077, 57 pending on key2) · eval RUNNING (arm4 PID 1089054) · 1661/1800 predict done (92.3%)
+已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS · run3 eval arm0-3 done (resolved: 45/43/88/42) · run3 predict 7 arms DONE
+当前动作:     wake1021 11:55 · arm6 running (PID 2925077, 143/200 cases, last pred 11:53 django-11815 5.4KB, now on django-11820) · eval arm4 RUNNING (118 instances, 8 docker workers up) · key1 429 until ~13:52 · key2 OK · watcher armed for arm4
+下一步:       arm6 completes ~12:45 → key1 recovers ~13:52 → watcher starts arm4 (82 pending) → eval arm5-8 → re-eval arm4+arm6 after predict done → rerun empty patches → final 9×200 report
 阻塞:         key1 (project) 429 until ~13:52 · key2 (personal) OK · eval is local (no key needed)
 ERROR_COUNT:  0
 ```
+
+## ✅ wake1021 11:55 · arm6 running (last pred 11:53) · eval arm4 RUNNING · key2 OK · key1 429 ~13:52 · all healthy
+
+- **Stale BLOCKED cleared**: top had "gateway down 9090 unreachable" — false alarm (old :9090 proxy not in use; :9100 dual-key proxy PID 3566007 HTTP 200 healthy).
+- **Predict progress**: arm0-3/5/7/8 = 200/200 cases each (DONE). arm4 = 118/200 (82 pending, not running — key1 429). arm6 = 143/200 (57 pending, RUNNING on key2). Total 1661/1800 (92.3%).
+- **arm6 health**: last prediction django-11815 at 11:53 (5458B patch, 1 min ago). Now working on django-11820 (run_single.py PID 4025392). 0 empty/zero-tok patches in arm6. ~50s/case → 57 cases × 50s ≈ 48min → ETA ~12:43.
+- **Eval progress**: arm0 resolved=45/200 ✅, arm1 resolved=43/200 ✅, arm2 resolved=88/200 ✅, arm3 resolved=42/200 ✅, arm4 RUNNING (118 instances, 8 docker workers up since 11:53). Eval JSONs in `reports/eval_ablate_{0-3}_run3_*.json`.
+- **Key status (11:55)**: key2 (personal) OK (direct test returned valid response). key1 (project) 429 "等待1小时57分钟" → resets ~13:52.
+- **Watcher** (PID 180243): armed for arm4 (82 pending) when key1 recovers. Polling every 30s.
+- **Day shift** (09:3x user order): personal key 1 arm + project key 2 arms = 3 arms. Currently 1 arm (arm6 on key2). key1 429 → arm4 can't start. When key1 recovers ~13:52 → arm4 starts on key1 = 2 arms total (only 2 arms have pending). No 3rd arm needed (all others DONE at 200/200).
+- **5min sliding window**: arm6 last pred 11:53 (2min ago) → ACTIVE, not stalled ✅.
+- **CPU/MEM**: arm6 python 0.1% / 15MB. eval docker workers spinning up. All within limits (threshold: 8000% CPU / 50GB RSS).
+- **Post-run3 plan**: eval 9 arms (arm0-3 done, arm4 running, arm5-8 pending) → re-eval arm4+arm6 after predict completes → rerun empty patches → final 9×200 report.
 
 ## ✅ wake1020 11:50 · arm6 running (git fetch in progress) · eval arm3 RUNNING · key2 OK · key1 429 ~13:52 · watcher armed
 
