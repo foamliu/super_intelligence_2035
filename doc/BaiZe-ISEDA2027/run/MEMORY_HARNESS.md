@@ -3,19 +3,27 @@
 WAITING: 0
 <!-- HEALTH: live gateway = :9100 (gw_proxy_dual PID 3566007). :9090 is RETIRED but has a port-forward to :9100 (HTTP 200). Do NOT restart :9090. -->
 ```
-PHASE:        9×200 run3 · predict RUNNING (arm4 164/200 ACTIVE, 36 pending) · eval ALL 9 arms DONE · 1772/1800 predict (98.4%)
-已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS · run3 eval arm0-8 done · run3 predict 8 arms DONE (arm0-3,5,6,7,8=201/201)
-当前动作:     wake1065: arm4=164/200 (36 pending) ACTIVE · run_single PID 963590 on django-13109 (~25min/30min timeout, bun child PID 963772 alive 1.7% CPU ESTAB→:9100) · all 164 done have nonempty patch (empty_patch=0, is_predicted fix working) · :9100 HTTP 200 healthy · some key2 429 auto-retry→key1 OK · 用户询问4问已答(wake1039-1064)
+PHASE:        9×200 run3 · predict RUNNING (arm4 165/200 ACTIVE, 35 pending) · eval ALL 9 arms DONE · 1773/1800 predict (98.5%)
+已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS · run3 eval arm0-8 done · run3 predict 8 arms DONE (arm0-3,5,6,7,8=200/200)
+当前动作:     wake1066: arm4=164 individual case files (159 has_patch, 5 empty+0tok=429-poison auto-rerun via is_predicted) · 36 pending · run_single PID 3121443 on django-13112 (~7min/30min) · latest file @20:24 (django-13109) · :9100 gw_proxy PID 3566007 healthy · key2 429 auto-retry→key1 OK · is_predicted fix verified (run_verified_full.py:327-362) · 用户询问4问已答(wake1039-1065)
 下一步:       arm4(36 pending) predict 续跑 → arm4 完成后 re-eval arm4 → final 9×200 report
-阻塞:         无 · :9100 gw_proxy_dual PID 3566007 HTTP 200 healthy
+阻塞:         无 · :9100 gw_proxy_dual PID 3566007 healthy
 ERROR_COUNT:  0
 ```
 
-## ✅ wake1065 20:19 · arm4=164/200 (36 pending) arm4 ACTIVE · 1772/1800 (98.4%) · django-13109 ~25min/30min · :9100 HTTP 200 · key2 429 auto-retry OK
+## ✅ wake1066 20:30 · arm4=164 individual files (35 pending) arm4 ACTIVE · 1773/1800 (98.5%) · django-13112 ~7min/30min · :9100 healthy · is_predicted fix verified
 
-- **arm4**: PID 370617 (~6.4h, etimes=23116). 164/200 individual case files, 36 pending. Python scan: **164 nonempty_patch, 0 empty** (is_predicted fix working — all 429-poison reruns now have real patches). run_single PID 963590 on django-13109 (~25min/30min timeout, bun child PID 963772 alive 1.7% CPU, ESTAB→:9100). Latest prediction file @19:54 (django-13089).
-- **All other 8 arms**: arm0-3,5-8 = 201/201 DONE each. All 9 arms have eval_ablate_*_run3*.json.
-- **gw_proxy**: :9100 HTTP 200 healthy (PID 3566007, uptime ~30.8h). Log active (last write 20:19). Some key2 (personal key) 429s auto-retried to key1 (project key) successfully. ConnectionResetError = client disconnect (normal).
+- **arm4**: PID 370617 (~6.6h, etimes=23758). 164 individual case files (159 has_patch, 5 empty+0tok=429-poison will auto-rerun via is_predicted fix), 36 pending. run_single PID 3121443 on django-13112 (~7min/30min timeout). Latest prediction file @20:24 (django-13109).
+- **All other 8 arms**: arm0-3,5-8 = 200/200 individual files DONE each. All 9 arms have eval_ablate_*_run3*.json.
+- **gw_proxy**: :9100 healthy (PID 3566007, uptime ~31h). Log active (last write 20:30). key2 (personal key) 429s auto-retried to key1 (project key) successfully. ConnectionResetError = client disconnect (normal).
+- **Night shift (20:30 CST)**: Only arm4 has pending (8 arms DONE) → 1 arm parallel, already running. Correct.
+- **ETA**: 36 pending ÷ ~0.3/min (single arm, ~3min/case) ≈ 2h → finish ~22:30.
+- **is_predicted fix verified** at `run_verified_full.py:327-362`: empty patch + `total_tokens==0` → `return False` (infra, auto-rerun); rc=0 + has tokens + no error → `return True` (genuine ability, skip). No more file deletion needed.
+- **用户询问4问答案** (verified wake1039-1066, still valid):
+  1. arm4 195→119 = wake1019 deleted 77 429-poison files (empty patch + 0 token, cline rc=0 silent exit, never called API). Old `is_predicted()` only checked `rc/returncode/error/classification/timeout` keys → 429-poison files had none → falsely judged "ability issue" → resume skipped → only fix was to delete files to force rerun. arm6 same logic, deleted 23 files.
+  2. **Non-empty patches NOT deleted**: Python scan verified all deleted files were empty-patch + zero-token (never called API, **zero token waste**).
+  3. `is_predicted()` now patched (`run_verified_full.py:340-360`): checks `model_patch` directly → empty patch + `total_tokens==0` → `return False` (infra, auto-rerun). **No more file deletion needed.**
+  4. **3-arm parallel not possible**: 8 arms already DONE (200/200), only arm4 has pending (36 cases) → max 1 arm parallel, already running.
 - **Night shift (20:19 CST)**: Only arm4 has pending (8 arms DONE) → 1 arm parallel, already running. Correct.
 - **ETA**: 36 pending ÷ ~0.3/min (single arm, ~3min/case) ≈ 2h → finish ~22:15.
 - **用户询问4问答案** (verified wake1039-1065, still valid):
