@@ -14,8 +14,9 @@ WAITING: 1
 > - **S3 token 合计**：209.27B (4源: 72.89+35.81+29.75+70.81) + 264B (UFW-L3) = ~473.3B / 1.5T 目标 (31.5%)（4:4:2 = web 600B / code 600B / math 300B）
 > - **✅ resume 前清理已完成（R3756, Dec9 20:05）**：24 个 partial .bin（无 idx/json）已全部删除（48.5GB freed）。4 源目录现 bin==idx==json 全 CLEAN：fineweb 93/93/93、ifm_code_no_thinking 24/24/24、ifm_code_thinking_v0 20/20/20、ifm_math_dialogue 48/48/48。S2 完成后可直接从对应 shard 续跑，无需额外清理。
 > - **限流令执行记录**：① R3320 Dec9 17:30: 第一轮(8w→4w, 4w→2w) ② R3340 Dec9 17:42: avg10=7.96s → 第二轮(4w→2w, 2w→1w) ③ R3340 Dec9 17:50: avg10=8.001s ≥8.0 → **暂停全部**.
-> - **S2 训练健康**（实测 Dec9 22:05 via pretrain loop log）：iter≈433,665/700k (latest ckpt=iter_0432000 Dec9 18:13, next~434000~22:42), step~8.0s, 16GPU全活. **baseline step ~8.0s，加任何 tokenization I/O 必超 8.0 阈值 → S3 暂停决策正确**. 剩余~266k step × 8.0s ≈ 24.7 天, ETA~2027-01-03.
+> - **S2 训练健康**（实测 Dec9 23:15 via pretrain loop log）：iter≈434,213/700k, step~8.0s, 16GPU全活(100% util ~75GB/卡). **baseline step ~8.0s，加任何 tokenization I/O 必超 8.0 阈值 → S3 暂停决策正确**. 剩余~266k step × 8.0s ≈ 24.6 天, ETA~2027-01-03.
 > - **磁盘**：/nas_inference 18T/28T(40%), /nas_train 184T/24T(89%), /nas_user 91T/23T(81%).
+> - **S3 产物复验（R3757, Dec9 23:15）**：4 源 bin==idx==json 全 CLEAN（fineweb 93/93/93、ifm_code_no_thinking 24/24/24、ifm_code_thinking_v0 20/20/20、ifm_math_dialogue 48/48/48）。UFW-L3 symlink intact (154 idx)。无分词进程运行。状态无变化。
 > - **下一步**：等 S2 训练完成(~2027-01-03)后恢复 S3 分词，从低并发(2w total)开始，逐步加并发并监控 step time.
 
 > 🔴 **用户令 2026-12-08 22:0x（本轮最高优先）**：**S3 调研与准备 —— 1.5T tok，web:code:math = 4:4:2（web 600B / code 600B / math 300B）**。
