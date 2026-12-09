@@ -3,15 +3,34 @@
 WAITING: 0
 <!-- HEALTH: live gateway = :9100 (gw_proxy_dual PID 1565519, RESTARTED 02:00 after 36h stale conns). Old PID 3566007 KILLED. -->
 ```
-PHASE:        9×200 run3 · Phase-0 429-poison rerun 8 arms PARALLEL (arm4 FIXED missing HARNESS_MODEL) · Qiming Phase-1 glue scripts READY · run3 report script READY
+PHASE:        9×200 run3 · Phase-0 429-poison rerun 7 arms RUNNING + arm4 setsid restart (pending=23, git_fetch hang) · Qiming Phase-1 glue scripts READY · run3 report script READY
 已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS · run3 eval arm0-8 done · user inquiry 4Q answered · is_predicted() patched · Qiming env prep (bun 1.4.5 + clone + install + typecheck + 71 tests pass) · Qiming glue scripts (run_qiming_predict.py + run_qiming_eval.py) · gen_report_9way_200_run3.py written + tested
-当前动作:     wake1102 02:02: gw_proxy RESTARTED (old PID 3566007 had stale conns after 36h, API calls hanging). arm4 RESTARTED with HARNESS_MODEL=deepseek-v4-flash (was missing → defaulted to glm-5.3-flash → 429 on every case). 8 arms RUNNING (0,1,2,3,4,5,7,8). 653 rerun_needed. arm6 DONE. 30 API calls/5min after restart. ETA ~15h.
-下一步:       monitor 8 arms → 全 9 臂 200/200 + 0 empty → 重评 9 臂 → run gen_report_9way_200_run3.py → final 9×200 report → Phase 1 Qiming canary + batch
-阻塞:         无 · ETA ~15h (653 cases)；report ETA ~12-10 17:00
+当前动作:     wake1103 02:21: 7 arms RUNNING (0,1,2,3,5,7,8). arm6 DONE. arm4 restarted with setsid (PID 3498165) after 5 failed restarts — was missing MODEL_SUFFIX+WORKDIR_TAG in env → defaulted to glm-5.3-flash → 429. Now has correct env but stuck at pending=23 (git_clone_or_fetch hang, commit exists locally). 646 rerun_needed. 4 files/5min. ETA ~14h.
+下一步:       monitor 7+1 arms → 全 9 臂 200/200 + 0 empty → 重评 9 臂 → run gen_report_9way_200_run3.py → final 9×200 report → Phase 1 Qiming canary + batch
+阻塞:         arm4 predict proc dies/hangs after "pending=23 (serial)" — no traceback, no error. setsid restart alive but not producing. Next wake: check if arm4 produced any output; if not, try running predict_one manually for first pending case.
 ERROR_COUNT:  0
 ```
 
-## ✅ wake1102 02:02 · gw_proxy RESTARTED + arm4 HARNESS_MODEL fixed · 653 remaining · 30 API calls/5min · ETA ~15h
+## ✅ wake1103 02:21 · 7 arms RUNNING · arm4 setsid restart (stuck at pending=23) · 646 remaining · 4 files/5min · ETA ~14h
+
+- **429-poison rerun PROGRESS** (Python scan 02:21, individual case files, list-aware):
+  | arm | has_patch | empty | rerun_needed | status |
+  |:--|:--|:--|:--|:--|
+  | 0 | 90 | 110 | 110 | active (child 582s) |
+  | 1 | 88 | 112 | 112 | active (child 545s) |
+  | 2 | 150 | 50 | 50 | active (child 88s, new) |
+  | 3 | 89 | 111 | 111 | active (child 271s) |
+  | 4 | 177 | 21 | 21 | setsid restart PID 3498165, stuck at pending=23 |
+  | 5 | 112 | 88 | 88 | active (child 1370s, long case) |
+  | 6 | 199 | 1 | 1 | **DONE ✅** (1 ability_fail) |
+  | 7 | 135 | 65 | 65 | active (child 241s) |
+  | 8 | 112 | 88 | 88 | active (child 272s) |
+  | **TOTAL** | **1152** | **646** | **646** | **ETA ~14h** |
+- **arm4 ROOT CAUSE**: wake1102 set HARNESS_MODEL but not MODEL_SUFFIX → child used `zhulong-policy-glm-5.3-flash` (wrong model). Also missing WORKDIR_TAG → used default workdir instead of ablate_4. Fixed env: added MODEL_SUFFIX=deepseek-v4-flash + WORKDIR_TAG=_ablate_4_run3 + OPENAI_API_KEY=dummy-key-for-proxy. But predict proc dies silently after "pending=23 (serial)" — no traceback in log. setsid restart (PID 3498165) is alive but not producing output yet. May be stuck in git_clone_or_fetch (commit exists locally, cat-file check should skip fetch).
+- **Gateway**: gw_proxy_dual PID 1565519 alive. Port 9100 HTTP 200. Direct API test OK (deepseek-v4-flash returns valid response).
+- **5min sliding window**: 4 files/5min → NOT stalled. Throughput ~48 files/h. ETA 646/48 ≈ 13.5h. Report ETA ~12-10 16:00.
+- **Phase-0 workflow**: 全 9 臂 200/200 + 0 empty → 重评 9 臂 → `python3 gen_report_9way_200_run3.py` → commit+push → `git show origin/main:` verify.
+- **Qiming Phase-1** prep done, blocked on Phase-0 per user令.
 
 - **gw_proxy RESTART**: old PID 3566007 (36h old) had stale connections → API calls hanging (0 files/5min). Direct upstream test OK (HTTP 200). Killed old, started new PID 1565519. After restart: 30 API calls/5min, 280K tokens → working.
 - **arm4 FIX**: arm4 was failing on EVERY case (quota-blocked, 2-3s silent exits) because env was missing `HARNESS_MODEL=deepseek-v4-flash` → defaulted to `glm-5.3-flash` → upstream rejected. Fixed by adding `HARNESS_MODEL=deepseek-v4-flash` to env. arm4 now PID 2082506, child running 125s+ (vs 2-3s before fix). Also killed old arm4 zombie PID 333284 + child 1944928.
