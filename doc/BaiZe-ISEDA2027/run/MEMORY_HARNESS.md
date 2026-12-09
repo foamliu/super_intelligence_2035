@@ -1,15 +1,28 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-09 09:52:25)
+> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-09 09:59:29)
 ```
-PHASE:        9×200 run3 RUNNING · 62 pending (arm4=11+arm6=43+arm7=8) · 1738/1800 done (96.6%)
+PHASE:        9×200 run3 RUNNING · 61 pending (arm4=10+arm6=43+arm7=8) · 1739/1800 done (96.6%)
 已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS at run/reports/ · user order 21:2x COMPLETE
-当前动作:     wake1004 09:47 · 3-arm day shift per 09:3x user order (arm4+arm6+arm7) · proxy :9100 HTTP 200 + test API call OK (no 429) · arm4 bun 5.8% on django-14311 (7min) · arm6 bun 5.7% on django-13512 (18min) · arm7 bun 9.5% on django-14351 (3min, last pred 09:46:56) · stale BLOCKED cleared (was false alarm :9090)
+当前动作:     wake1005 09:58 · 3-arm day shift per 09:3x user order (arm4+arm6+arm7) · 5min window 187 calls 4.76M tok (NOT stalled) · key1 285.4M/500M (57.1%) serving no 429 · key2 100.1M/100M exhausted resets 11:31 · arm4 bun 9.6% on django-14315 (5min) · arm6 bun 5.0% on django-13512 (27min, ~3min to timeout) · arm7 bun 5.4% on django-14351 (12min)
 下一步:       monitor 3 arms · 429 detection on key1 (5min 0 success → drop to 1 project arm → then stop project) · key2 resets 11:31 add personal arm · post-run3: eval 9 arms + rerun empty patches + final report
 阻塞:         无
 ERROR_COUNT:  0
 ```
+
+## ✅ wake1005 09:58 · run3 96.6% (1739/1800) · 61 pending (arm4=10 arm6=43 arm7=8) · 3-arm day shift · proxy healthy · key1 57.1% no 429
+
+- **5min sliding window**: 187 successful calls, 4.76M tokens → NOT stalled. Last API call 09:57:37.
+- **Key status**: key1 (project) = 285.4M/500M (57.1%) in 5h window, actively serving, no 429. key2 (personal) = 100.1M/100M (100.1% exhausted), resets 11:31:54. Proxy failovers key2→key1.
+- **3 arms RUNNING** (per 09:3x user order — personal 1 + project 2):
+  - arm4 (PID 2723765): 190/200 (10 pending), child bun PID 3501678 at 9.6% CPU 244MB on django-14315 (elapsed 327s)
+  - arm6 (PID 2238659): 157/200 (43 pending), child bun PID 1956567 at 5.0% CPU 235MB on django-13512 (elapsed 1623s/1800s, ~3min to timeout)
+  - arm7 (PID 2735572): 192/200 (8 pending), child bun PID 3051571 at 5.4% CPU 279MB on django-14351 (elapsed 707s)
+- **429 detection**: key1 not 429ing (187 calls/5min). If key1 429s (5min 0 success) → drop to 1 project arm → then stop project, only personal.
+- **ETA**: 61 pending / 3 arms ≈ 20 cases/arm. At ~6 cases/h/arm → ~3.4h → finish ~13:20.
+- **Post-run3 plan**: eval 9 arms → rerun empty patches → final 9×200 report.
+- **CPU/MEM**: max bun 9.6% / 0.28GB. All within limits (threshold: 8000% CPU / 50GB RSS).
 
 ## ✅ wake1004 09:47 · run3 96.6% (1738/1800) · 62 pending (arm4=11 arm6=43 arm7=8) · 3-arm day shift · proxy :9100 serving API calls (no 429) · stale BLOCKED cleared
 
