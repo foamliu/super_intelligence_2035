@@ -1672,3 +1672,6 @@ agent_1796282773921_dcbpgu	lein	hfeg0pgn145	161	layout_aether	case	EDA-Eval-Desi
 1796111378991_jkiey	hongfeil	hfeg0pgn002	60	physical_verify	parked		2026-12-05 15:30	Q&A/status-check dominant, no produce deliverable; real DRC products permission-denied from .75 (hongfeil project dir); weak anchor, parked
 1796199744606_dbfld.messages.json	wenhanz	hfeg0plg91	60	physical_verify	case	EDA-Eval-DesignFlow-DrcViolationClassify-001	2026-12-06 03:51	
 1796199364006_54o32	cuij	hfhds201	178	pg_layout	case	EDA-Eval-DesignFlow-PowerFillNoGuiDriver-001	2026-12-06 04:30	
+1796302397079_n5i7c.messages.json	test	test	80	physical_verify	claimed		2026-12-09 23:53	
+1796295678949_nszt2.messages.json	test	test	80	physical_verify	parked		2026-12-10 00:03	wrong placeholder claim - releasing, not deepread this round
+1796027116934_32vqo.messages.json	test	test	80	physical_verify	parked		2026-12-10 00:03	wrong placeholder claim - releasing, not deepread this round
