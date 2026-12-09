@@ -7,36 +7,36 @@
       "compaction": "basic",
       "thinking": "low",
       "n": 200,
-      "resolved": 45,
-      "failed": 155,
+      "resolved": 63,
+      "failed": 137,
       "error_count": 0,
       "absent": 0,
-      "empty_patch": 118,
-      "empty_infra": 116,
-      "empty_ability": 2,
+      "empty_patch": 99,
+      "empty_infra": 95,
+      "empty_ability": 4,
       "eval_n": 200,
-      "pass_pct": 22.5,
-      "has_patch": 82,
-      "has_usage": 39,
-      "input_tokens": 166476653,
-      "output_tokens": 5437384,
-      "total_tokens": 171914037,
-      "n_api_calls": 8048,
-      "tok_per_solve": 3820311.933333333,
-      "mean_tokens": 859570.185,
+      "pass_pct": 31.5,
+      "has_patch": 101,
+      "has_usage": 41,
+      "input_tokens": 166527525,
+      "output_tokens": 5439564,
+      "total_tokens": 171967089,
+      "n_api_calls": 8055,
+      "tok_per_solve": 2729636.3333333335,
+      "mean_tokens": 859835.445,
       "median_tokens": 0.0,
       "usage_info": {
         "records_total": 200,
         "records_unique": 200,
         "dup_dropped": 0,
         "actual_dupes": {},
-        "has_usage": 39,
-        "has_patch": 82,
-        "input_tokens": 166476653,
-        "output_tokens": 5437384,
-        "total_tokens": 171914037,
-        "n_api_calls": 8048,
-        "mean_tokens": 859570.185,
+        "has_usage": 41,
+        "has_patch": 101,
+        "input_tokens": 166527525,
+        "output_tokens": 5439564,
+        "total_tokens": 171967089,
+        "n_api_calls": 8055,
+        "mean_tokens": 859835.445,
         "median_tokens": 0.0,
         "per_case": [
           {
@@ -236,7 +236,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796823507.1638381,
+            "mtime": 1796850327.1860714,
             "file": "zhulong__astropy__astropy-7671.json"
           },
           {
@@ -466,7 +466,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796676199.6748023,
+            "mtime": 1796850567.3550878,
             "file": "zhulong__django__django-11265.json"
           },
           {
@@ -475,8 +475,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796676199.6072,
+            "has_patch": true,
+            "mtime": 1796832835.272389,
             "file": "zhulong__django__django-11276.json"
           },
           {
@@ -486,7 +486,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796676199.6039267,
+            "mtime": 1796850807.4716797,
             "file": "zhulong__django__django-11292.json"
           },
           {
@@ -496,7 +496,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796676199.5500324,
+            "mtime": 1796851047.4687128,
             "file": "zhulong__django__django-11299.json"
           },
           {
@@ -505,8 +505,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796676199.6796253,
+            "has_patch": true,
+            "mtime": 1796834966.1044302,
             "file": "zhulong__django__django-11333.json"
           },
           {
@@ -515,8 +515,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796676199.6120017,
+            "has_patch": true,
+            "mtime": 1796835998.1083653,
             "file": "zhulong__django__django-11400.json"
           },
           {
@@ -526,7 +526,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796676199.6088266,
+            "mtime": 1796851287.623331,
             "file": "zhulong__django__django-11433.json"
           },
           {
@@ -645,8 +645,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796692988.3667736,
+            "has_patch": true,
+            "mtime": 1796836791.1768837,
             "file": "zhulong__django__django-11790.json"
           },
           {
@@ -655,8 +655,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693009.8596249,
+            "has_patch": true,
+            "mtime": 1796837155.8318684,
             "file": "zhulong__django__django-11815.json"
           },
           {
@@ -665,8 +665,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693031.3746448,
+            "has_patch": true,
+            "mtime": 1796838956.5192106,
             "file": "zhulong__django__django-11820.json"
           },
           {
@@ -675,8 +675,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693052.8852582,
+            "has_patch": true,
+            "mtime": 1796839224.1317081,
             "file": "zhulong__django__django-11848.json"
           },
           {
@@ -685,8 +685,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693074.5233865,
+            "has_patch": true,
+            "mtime": 1796840493.0452938,
             "file": "zhulong__django__django-11880.json"
           },
           {
@@ -696,7 +696,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693097.2430139,
+            "mtime": 1796851527.8521357,
             "file": "zhulong__django__django-11885.json"
           },
           {
@@ -706,7 +706,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693118.848897,
+            "mtime": 1796851768.0526404,
             "file": "zhulong__django__django-11951.json"
           },
           {
@@ -715,8 +715,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693140.6149204,
+            "has_patch": true,
+            "mtime": 1796842325.4033697,
             "file": "zhulong__django__django-11964.json"
           },
           {
@@ -725,8 +725,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693162.293319,
+            "has_patch": true,
+            "mtime": 1796842570.0721438,
             "file": "zhulong__django__django-11999.json"
           },
           {
@@ -735,8 +735,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693186.2741396,
+            "has_patch": true,
+            "mtime": 1796842925.7968009,
             "file": "zhulong__django__django-12039.json"
           },
           {
@@ -745,8 +745,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693209.1771793,
+            "has_patch": true,
+            "mtime": 1796843174.6738696,
             "file": "zhulong__django__django-12050.json"
           },
           {
@@ -755,8 +755,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693231.4211738,
+            "has_patch": true,
+            "mtime": 1796843867.6524189,
             "file": "zhulong__django__django-12125.json"
           },
           {
@@ -765,8 +765,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693254.0108762,
+            "has_patch": true,
+            "mtime": 1796845668.275102,
             "file": "zhulong__django__django-12143.json"
           },
           {
@@ -776,7 +776,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693275.8800588,
+            "mtime": 1796852008.1190975,
             "file": "zhulong__django__django-12155.json"
           },
           {
@@ -785,8 +785,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693297.7288566,
+            "has_patch": true,
+            "mtime": 1796848014.804986,
             "file": "zhulong__django__django-12193.json"
           },
           {
@@ -796,7 +796,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693320.6683457,
+            "mtime": 1796852248.403166,
             "file": "zhulong__django__django-12209.json"
           },
           {
@@ -806,7 +806,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693343.4552517,
+            "mtime": 1796852488.3832533,
             "file": "zhulong__django__django-12262.json"
           },
           {
@@ -816,7 +816,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693365.1857889,
+            "mtime": 1796852728.6793895,
             "file": "zhulong__django__django-12273.json"
           },
           {
@@ -826,7 +826,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693386.998156,
+            "mtime": 1796852968.516447,
             "file": "zhulong__django__django-12276.json"
           },
           {
@@ -835,8 +835,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693408.7398639,
+            "has_patch": true,
+            "mtime": 1796853208.4486804,
             "file": "zhulong__django__django-12304.json"
           },
           {
@@ -846,7 +846,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693431.1046915,
+            "mtime": 1796853448.6155834,
             "file": "zhulong__django__django-12308.json"
           },
           {
@@ -856,7 +856,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693453.402243,
+            "mtime": 1796853688.9791617,
             "file": "zhulong__django__django-12325.json"
           },
           {
@@ -866,7 +866,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693475.1074069,
+            "mtime": 1796853927.421185,
             "file": "zhulong__django__django-12406.json"
           },
           {
@@ -876,7 +876,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693496.473058,
+            "mtime": 1796854167.3583212,
             "file": "zhulong__django__django-12419.json"
           },
           {
@@ -886,7 +886,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693517.7253845,
+            "mtime": 1796854407.5801008,
             "file": "zhulong__django__django-12663.json"
           },
           {
@@ -896,7 +896,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693539.928977,
+            "mtime": 1796854647.7365732,
             "file": "zhulong__django__django-12708.json"
           },
           {
@@ -906,7 +906,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693562.3344884,
+            "mtime": 1796854887.778932,
             "file": "zhulong__django__django-12713.json"
           },
           {
@@ -915,8 +915,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693583.9887726,
+            "has_patch": true,
+            "mtime": 1796855127.9627833,
             "file": "zhulong__django__django-12741.json"
           },
           {
@@ -926,7 +926,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693605.5148287,
+            "mtime": 1796855368.0467868,
             "file": "zhulong__django__django-12754.json"
           },
           {
@@ -936,7 +936,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693628.146489,
+            "mtime": 1796855606.4893472,
             "file": "zhulong__django__django-12774.json"
           },
           {
@@ -946,7 +946,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693650.335736,
+            "mtime": 1796855846.5684798,
             "file": "zhulong__django__django-12858.json"
           },
           {
@@ -956,7 +956,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693671.8655136,
+            "mtime": 1796856086.5711231,
             "file": "zhulong__django__django-12965.json"
           },
           {
@@ -965,8 +965,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693693.09551,
+            "has_patch": true,
+            "mtime": 1796857647.5049071,
             "file": "zhulong__django__django-13012.json"
           },
           {
@@ -975,8 +975,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693714.8396032,
+            "has_patch": true,
+            "mtime": 1796858494.9388552,
             "file": "zhulong__django__django-13023.json"
           },
           {
@@ -986,7 +986,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693741.6452272,
+            "mtime": 1796858968.3019285,
             "file": "zhulong__django__django-13028.json"
           },
           {
@@ -996,17 +996,17 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693767.786467,
+            "mtime": 1796859208.50555,
             "file": "zhulong__django__django-13033.json"
           },
           {
             "instance_id": "django__django-13089",
-            "input_tokens": 0,
-            "output_tokens": 0,
-            "total_tokens": 0,
-            "n_api_calls": 0,
+            "input_tokens": 31352,
+            "output_tokens": 1499,
+            "total_tokens": 32851,
+            "n_api_calls": 4,
             "has_patch": false,
-            "mtime": 1796693793.944098,
+            "mtime": 1796859448.4638553,
             "file": "zhulong__django__django-13089.json"
           },
           {
@@ -1016,7 +1016,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693815.9750378,
+            "mtime": 1796859688.7005968,
             "file": "zhulong__django__django-13109.json"
           },
           {
@@ -1026,7 +1026,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693838.905524,
+            "mtime": 1796859928.7048101,
             "file": "zhulong__django__django-13112.json"
           },
           {
@@ -1036,17 +1036,17 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693861.5137434,
+            "mtime": 1796860168.8138268,
             "file": "zhulong__django__django-13121.json"
           },
           {
             "instance_id": "django__django-13128",
-            "input_tokens": 0,
-            "output_tokens": 0,
-            "total_tokens": 0,
-            "n_api_calls": 0,
+            "input_tokens": 19520,
+            "output_tokens": 681,
+            "total_tokens": 20201,
+            "n_api_calls": 3,
             "has_patch": false,
-            "mtime": 1796693889.517802,
+            "mtime": 1796860408.9933362,
             "file": "zhulong__django__django-13128.json"
           },
           {
@@ -2051,36 +2051,36 @@
       "compaction": "basic",
       "thinking": "medium",
       "n": 200,
-      "resolved": 43,
-      "failed": 157,
+      "resolved": 65,
+      "failed": 135,
       "error_count": 0,
       "absent": 0,
-      "empty_patch": 117,
-      "empty_infra": 114,
-      "empty_ability": 3,
+      "empty_patch": 95,
+      "empty_infra": 90,
+      "empty_ability": 5,
       "eval_n": 200,
-      "pass_pct": 21.5,
-      "has_patch": 83,
-      "has_usage": 53,
-      "input_tokens": 145666205,
-      "output_tokens": 4780185,
-      "total_tokens": 150446390,
-      "n_api_calls": 7656,
-      "tok_per_solve": 3498753.2558139535,
-      "mean_tokens": 752231.95,
+      "pass_pct": 32.5,
+      "has_patch": 105,
+      "has_usage": 55,
+      "input_tokens": 145901087,
+      "output_tokens": 4790172,
+      "total_tokens": 150691259,
+      "n_api_calls": 7666,
+      "tok_per_solve": 2318327.0615384616,
+      "mean_tokens": 753456.295,
       "median_tokens": 0.0,
       "usage_info": {
         "records_total": 200,
         "records_unique": 200,
         "dup_dropped": 0,
         "actual_dupes": {},
-        "has_usage": 53,
-        "has_patch": 83,
-        "input_tokens": 145666205,
-        "output_tokens": 4780185,
-        "total_tokens": 150446390,
-        "n_api_calls": 7656,
-        "mean_tokens": 752231.95,
+        "has_usage": 55,
+        "has_patch": 105,
+        "input_tokens": 145901087,
+        "output_tokens": 4790172,
+        "total_tokens": 150691259,
+        "n_api_calls": 7666,
+        "mean_tokens": 753456.295,
         "median_tokens": 0.0,
         "per_case": [
           {
@@ -2600,7 +2600,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796676199.7588768,
+            "mtime": 1796850447.281473,
             "file": "zhulong__django__django-11490.json"
           },
           {
@@ -2609,8 +2609,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796676199.7005932,
+            "has_patch": true,
+            "mtime": 1796831562.2207808,
             "file": "zhulong__django__django-11532.json"
           },
           {
@@ -2619,8 +2619,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796676199.7567449,
+            "has_patch": true,
+            "mtime": 1796850927.466087,
             "file": "zhulong__django__django-11551.json"
           },
           {
@@ -2630,7 +2630,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796676199.8314278,
+            "mtime": 1796851167.4346478,
             "file": "zhulong__django__django-11555.json"
           },
           {
@@ -2640,7 +2640,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796676199.7637768,
+            "mtime": 1796851407.6304,
             "file": "zhulong__django__django-11603.json"
           },
           {
@@ -2649,8 +2649,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796676199.7055092,
+            "has_patch": true,
+            "mtime": 1796835195.3689084,
             "file": "zhulong__django__django-11728.json"
           },
           {
@@ -2689,8 +2689,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693006.1381958,
+            "has_patch": true,
+            "mtime": 1796835801.0994735,
             "file": "zhulong__django__django-11790.json"
           },
           {
@@ -2700,7 +2700,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693027.2731857,
+            "mtime": 1796851647.907621,
             "file": "zhulong__django__django-11815.json"
           },
           {
@@ -2710,7 +2710,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693048.3511221,
+            "mtime": 1796851887.779421,
             "file": "zhulong__django__django-11820.json"
           },
           {
@@ -2719,8 +2719,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693069.8262377,
+            "has_patch": true,
+            "mtime": 1796838100.7629793,
             "file": "zhulong__django__django-11848.json"
           },
           {
@@ -2729,8 +2729,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693091.1993744,
+            "has_patch": true,
+            "mtime": 1796838646.8309312,
             "file": "zhulong__django__django-11880.json"
           },
           {
@@ -2740,7 +2740,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693112.4172223,
+            "mtime": 1796852127.9120677,
             "file": "zhulong__django__django-11885.json"
           },
           {
@@ -2750,7 +2750,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693134.3252435,
+            "mtime": 1796852368.0298555,
             "file": "zhulong__django__django-11951.json"
           },
           {
@@ -2759,8 +2759,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693155.792388,
+            "has_patch": true,
+            "mtime": 1796841669.1285214,
             "file": "zhulong__django__django-11964.json"
           },
           {
@@ -2769,8 +2769,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693177.2150953,
+            "has_patch": true,
+            "mtime": 1796842026.1286747,
             "file": "zhulong__django__django-11999.json"
           },
           {
@@ -2779,8 +2779,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693200.2421658,
+            "has_patch": true,
+            "mtime": 1796842567.3224368,
             "file": "zhulong__django__django-12039.json"
           },
           {
@@ -2789,8 +2789,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693223.1713579,
+            "has_patch": true,
+            "mtime": 1796842919.4901311,
             "file": "zhulong__django__django-12050.json"
           },
           {
@@ -2799,8 +2799,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693246.7207563,
+            "has_patch": true,
+            "mtime": 1796843283.54588,
             "file": "zhulong__django__django-12125.json"
           },
           {
@@ -2809,8 +2809,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693268.4878185,
+            "has_patch": true,
+            "mtime": 1796845084.2093554,
             "file": "zhulong__django__django-12143.json"
           },
           {
@@ -2819,8 +2819,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693290.493238,
+            "has_patch": true,
+            "mtime": 1796845151.7280464,
             "file": "zhulong__django__django-12155.json"
           },
           {
@@ -2829,8 +2829,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693312.8066878,
+            "has_patch": true,
+            "mtime": 1796845417.9533088,
             "file": "zhulong__django__django-12193.json"
           },
           {
@@ -2839,8 +2839,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693334.5764244,
+            "has_patch": true,
+            "mtime": 1796845547.160471,
             "file": "zhulong__django__django-12209.json"
           },
           {
@@ -2849,8 +2849,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693357.0598152,
+            "has_patch": true,
+            "mtime": 1796846454.367288,
             "file": "zhulong__django__django-12262.json"
           },
           {
@@ -2859,8 +2859,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693377.9985754,
+            "has_patch": true,
+            "mtime": 1796847683.8146455,
             "file": "zhulong__django__django-12273.json"
           },
           {
@@ -2870,7 +2870,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693399.4094052,
+            "mtime": 1796852608.5672078,
             "file": "zhulong__django__django-12276.json"
           },
           {
@@ -2880,7 +2880,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693420.6810372,
+            "mtime": 1796852848.24665,
             "file": "zhulong__django__django-12304.json"
           },
           {
@@ -2890,7 +2890,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693443.1466482,
+            "mtime": 1796853088.6837425,
             "file": "zhulong__django__django-12308.json"
           },
           {
@@ -2900,7 +2900,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693466.3429527,
+            "mtime": 1796853328.5733795,
             "file": "zhulong__django__django-12325.json"
           },
           {
@@ -2909,8 +2909,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693488.008618,
+            "has_patch": true,
+            "mtime": 1796853689.1197724,
             "file": "zhulong__django__django-12406.json"
           },
           {
@@ -2919,8 +2919,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693510.08658,
+            "has_patch": true,
+            "mtime": 1796855489.549737,
             "file": "zhulong__django__django-12419.json"
           },
           {
@@ -2929,8 +2929,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693532.6123245,
+            "has_patch": true,
+            "mtime": 1796849486.6362453,
             "file": "zhulong__django__django-12663.json"
           },
           {
@@ -2940,7 +2940,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693556.389757,
+            "mtime": 1796855726.5599337,
             "file": "zhulong__django__django-12708.json"
           },
           {
@@ -2949,8 +2949,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693577.629572,
+            "has_patch": true,
+            "mtime": 1796855966.5039916,
             "file": "zhulong__django__django-12713.json"
           },
           {
@@ -2959,8 +2959,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693599.2919075,
+            "has_patch": true,
+            "mtime": 1796857520.9677315,
             "file": "zhulong__django__django-12741.json"
           },
           {
@@ -2970,7 +2970,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693621.1363328,
+            "mtime": 1796857767.8087099,
             "file": "zhulong__django__django-12754.json"
           },
           {
@@ -2980,7 +2980,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693643.459443,
+            "mtime": 1796858007.8594773,
             "file": "zhulong__django__django-12774.json"
           },
           {
@@ -2990,7 +2990,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693665.759782,
+            "mtime": 1796858247.937545,
             "file": "zhulong__django__django-12858.json"
           },
           {
@@ -3000,17 +3000,17 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693687.3711724,
+            "mtime": 1796858488.1475253,
             "file": "zhulong__django__django-12965.json"
           },
           {
             "instance_id": "django__django-13012",
-            "input_tokens": 0,
-            "output_tokens": 0,
-            "total_tokens": 0,
-            "n_api_calls": 0,
+            "input_tokens": 54287,
+            "output_tokens": 1329,
+            "total_tokens": 55616,
+            "n_api_calls": 4,
             "has_patch": false,
-            "mtime": 1796693708.788325,
+            "mtime": 1796858968.1895447,
             "file": "zhulong__django__django-13012.json"
           },
           {
@@ -3020,7 +3020,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693730.5630896,
+            "mtime": 1796859208.2946348,
             "file": "zhulong__django__django-13023.json"
           },
           {
@@ -3030,7 +3030,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693755.445855,
+            "mtime": 1796859448.445713,
             "file": "zhulong__django__django-13028.json"
           },
           {
@@ -3040,7 +3040,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693779.923199,
+            "mtime": 1796859688.5929723,
             "file": "zhulong__django__django-13033.json"
           },
           {
@@ -3050,7 +3050,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693802.4923155,
+            "mtime": 1796859928.5494964,
             "file": "zhulong__django__django-13089.json"
           },
           {
@@ -3060,17 +3060,17 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693824.2810974,
+            "mtime": 1796860168.822108,
             "file": "zhulong__django__django-13109.json"
           },
           {
             "instance_id": "django__django-13112",
-            "input_tokens": 0,
-            "output_tokens": 0,
-            "total_tokens": 0,
-            "n_api_calls": 0,
+            "input_tokens": 180595,
+            "output_tokens": 8658,
+            "total_tokens": 189253,
+            "n_api_calls": 6,
             "has_patch": false,
-            "mtime": 1796693846.6912103,
+            "mtime": 1796860529.05527,
             "file": "zhulong__django__django-13112.json"
           },
           {
@@ -4095,36 +4095,36 @@
       "compaction": "agentic",
       "thinking": "low",
       "n": 200,
-      "resolved": 88,
-      "failed": 112,
+      "resolved": 105,
+      "failed": 95,
       "error_count": 0,
       "absent": 0,
-      "empty_patch": 54,
-      "empty_infra": 53,
+      "empty_patch": 29,
+      "empty_infra": 28,
       "empty_ability": 1,
       "eval_n": 200,
-      "pass_pct": 44.0,
-      "has_patch": 146,
-      "has_usage": 55,
-      "input_tokens": 179691553,
-      "output_tokens": 5389772,
-      "total_tokens": 185081325,
-      "n_api_calls": 7797,
-      "tok_per_solve": 2103196.875,
-      "mean_tokens": 925406.625,
+      "pass_pct": 52.5,
+      "has_patch": 171,
+      "has_usage": 57,
+      "input_tokens": 183181114,
+      "output_tokens": 5439547,
+      "total_tokens": 188620661,
+      "n_api_calls": 7852,
+      "tok_per_solve": 1796387.2476190475,
+      "mean_tokens": 943103.305,
       "median_tokens": 0.0,
       "usage_info": {
         "records_total": 200,
         "records_unique": 200,
         "dup_dropped": 0,
         "actual_dupes": {},
-        "has_usage": 55,
-        "has_patch": 146,
-        "input_tokens": 179691553,
-        "output_tokens": 5389772,
-        "total_tokens": 185081325,
-        "n_api_calls": 7797,
-        "mean_tokens": 925406.625,
+        "has_usage": 57,
+        "has_patch": 171,
+        "input_tokens": 183181114,
+        "output_tokens": 5439547,
+        "total_tokens": 188620661,
+        "n_api_calls": 7852,
+        "mean_tokens": 943103.305,
         "median_tokens": 0.0,
         "per_case": [
           {
@@ -4274,7 +4274,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796822287.00147,
+            "mtime": 1796850447.1063166,
             "file": "zhulong__astropy__astropy-14598.json"
           },
           {
@@ -4634,7 +4634,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796828630.4464202,
+            "mtime": 1796850687.3330019,
             "file": "zhulong__django__django-11477.json"
           },
           {
@@ -4644,7 +4644,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796829181.1409357,
+            "mtime": 1796850927.5778992,
             "file": "zhulong__django__django-11490.json"
           },
           {
@@ -4653,8 +4653,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796676199.8911405,
+            "has_patch": true,
+            "mtime": 1796830989.6909885,
             "file": "zhulong__django__django-11532.json"
           },
           {
@@ -4664,7 +4664,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796676199.9611566,
+            "mtime": 1796851167.71159,
             "file": "zhulong__django__django-11551.json"
           },
           {
@@ -4674,7 +4674,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796676199.8940017,
+            "mtime": 1796851407.8938656,
             "file": "zhulong__django__django-11555.json"
           },
           {
@@ -5304,7 +5304,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796684914.903542,
+            "mtime": 1796851648.106183,
             "file": "zhulong__django__django-13513.json"
           },
           {
@@ -5444,7 +5444,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796692939.131935,
+            "mtime": 1796851888.0482073,
             "file": "zhulong__django__django-13820.json"
           },
           {
@@ -5453,8 +5453,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796692959.1556234,
+            "has_patch": true,
+            "mtime": 1796834682.4324536,
             "file": "zhulong__django__django-13821.json"
           },
           {
@@ -5463,8 +5463,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796692979.4221783,
+            "has_patch": true,
+            "mtime": 1796852128.2585273,
             "file": "zhulong__django__django-13837.json"
           },
           {
@@ -5473,8 +5473,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796692999.5954323,
+            "has_patch": true,
+            "mtime": 1796852488.3988173,
             "file": "zhulong__django__django-13925.json"
           },
           {
@@ -5483,8 +5483,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693020.2071605,
+            "has_patch": true,
+            "mtime": 1796836259.3041296,
             "file": "zhulong__django__django-13933.json"
           },
           {
@@ -5494,7 +5494,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693040.1750274,
+            "mtime": 1796852728.541397,
             "file": "zhulong__django__django-13964.json"
           },
           {
@@ -5504,7 +5504,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693061.2280543,
+            "mtime": 1796852968.6316557,
             "file": "zhulong__django__django-14007.json"
           },
           {
@@ -5514,7 +5514,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693082.5959404,
+            "mtime": 1796853208.642122,
             "file": "zhulong__django__django-14011.json"
           },
           {
@@ -5523,8 +5523,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693103.2330565,
+            "has_patch": true,
+            "mtime": 1796839757.5343063,
             "file": "zhulong__django__django-14017.json"
           },
           {
@@ -5533,8 +5533,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693125.3022695,
+            "has_patch": true,
+            "mtime": 1796841558.4738646,
             "file": "zhulong__django__django-14034.json"
           },
           {
@@ -5543,8 +5543,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693145.8826694,
+            "has_patch": true,
+            "mtime": 1796842323.3835673,
             "file": "zhulong__django__django-14053.json"
           },
           {
@@ -5553,8 +5553,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693166.3073258,
+            "has_patch": true,
+            "mtime": 1796842674.079328,
             "file": "zhulong__django__django-14089.json"
           },
           {
@@ -5563,8 +5563,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693186.8820596,
+            "has_patch": true,
+            "mtime": 1796842916.4521575,
             "file": "zhulong__django__django-14122.json"
           },
           {
@@ -5573,8 +5573,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693208.7153702,
+            "has_patch": true,
+            "mtime": 1796843290.4474885,
             "file": "zhulong__django__django-14140.json"
           },
           {
@@ -5583,8 +5583,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693230.18298,
+            "has_patch": true,
+            "mtime": 1796844488.339533,
             "file": "zhulong__django__django-14155.json"
           },
           {
@@ -5593,8 +5593,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693251.6793628,
+            "has_patch": true,
+            "mtime": 1796844623.9556584,
             "file": "zhulong__django__django-14170.json"
           },
           {
@@ -5603,8 +5603,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693273.193574,
+            "has_patch": true,
+            "mtime": 1796844692.6586628,
             "file": "zhulong__django__django-14238.json"
           },
           {
@@ -5613,8 +5613,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693295.3996873,
+            "has_patch": true,
+            "mtime": 1796844806.4920785,
             "file": "zhulong__django__django-14311.json"
           },
           {
@@ -5623,8 +5623,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693316.6898305,
+            "has_patch": true,
+            "mtime": 1796845099.4595938,
             "file": "zhulong__django__django-14315.json"
           },
           {
@@ -5633,8 +5633,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693337.270189,
+            "has_patch": true,
+            "mtime": 1796845423.2469242,
             "file": "zhulong__django__django-14349.json"
           },
           {
@@ -5643,8 +5643,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693358.569758,
+            "has_patch": true,
+            "mtime": 1796846571.0941777,
             "file": "zhulong__django__django-14351.json"
           },
           {
@@ -5653,8 +5653,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693379.3130105,
+            "has_patch": true,
+            "mtime": 1796847093.0576997,
             "file": "zhulong__django__django-14373.json"
           },
           {
@@ -5663,8 +5663,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693399.9505663,
+            "has_patch": true,
+            "mtime": 1796847402.692374,
             "file": "zhulong__django__django-14376.json"
           },
           {
@@ -5673,8 +5673,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693423.601534,
+            "has_patch": true,
+            "mtime": 1796847429.3480427,
             "file": "zhulong__django__django-14404.json"
           },
           {
@@ -5684,7 +5684,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693446.725563,
+            "mtime": 1796853448.9463754,
             "file": "zhulong__django__django-14434.json"
           },
           {
@@ -5693,8 +5693,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693468.7047503,
+            "has_patch": true,
+            "mtime": 1796847923.9331493,
             "file": "zhulong__django__django-14493.json"
           },
           {
@@ -5704,7 +5704,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693490.0639546,
+            "mtime": 1796853688.8111224,
             "file": "zhulong__django__django-14500.json"
           },
           {
@@ -5714,7 +5714,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693511.2267992,
+            "mtime": 1796853927.3602912,
             "file": "zhulong__django__django-14534.json"
           },
           {
@@ -5854,7 +5854,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796676199.9176564,
+            "mtime": 1796854167.2573707,
             "file": "zhulong__pydata__xarray-3305.json"
           },
           {
@@ -5864,7 +5864,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796676199.9877417,
+            "mtime": 1796854407.4689884,
             "file": "zhulong__pydata__xarray-3677.json"
           },
           {
@@ -5874,7 +5874,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796676199.9202616,
+            "mtime": 1796854647.561652,
             "file": "zhulong__pylint-dev__pylint-4551.json"
           },
           {
@@ -5884,7 +5884,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796676199.990293,
+            "mtime": 1796854887.6476223,
             "file": "zhulong__pylint-dev__pylint-4604.json"
           },
           {
@@ -5894,7 +5894,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796676199.9226584,
+            "mtime": 1796855127.8498545,
             "file": "zhulong__pylint-dev__pylint-4661.json"
           },
           {
@@ -5904,7 +5904,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796676199.992601,
+            "mtime": 1796855367.952944,
             "file": "zhulong__pylint-dev__pylint-4970.json"
           },
           {
@@ -5914,7 +5914,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796676199.9249313,
+            "mtime": 1796855606.3715487,
             "file": "zhulong__pylint-dev__pylint-6386.json"
           },
           {
@@ -5924,7 +5924,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796676199.9949808,
+            "mtime": 1796855846.4791107,
             "file": "zhulong__pytest-dev__pytest-10051.json"
           },
           {
@@ -5934,7 +5934,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796676199.927363,
+            "mtime": 1796856086.5165205,
             "file": "zhulong__pytest-dev__pytest-10081.json"
           },
           {
@@ -5944,7 +5944,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796676199.997285,
+            "mtime": 1796857647.4522347,
             "file": "zhulong__pytest-dev__pytest-10356.json"
           },
           {
@@ -5954,7 +5954,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796676199.9296572,
+            "mtime": 1796857887.62731,
             "file": "zhulong__pytest-dev__pytest-5262.json"
           },
           {
@@ -5963,8 +5963,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796676200.0001018,
+            "has_patch": true,
+            "mtime": 1796858127.6834872,
             "file": "zhulong__pytest-dev__pytest-5631.json"
           },
           {
@@ -5974,7 +5974,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796676199.9327722,
+            "mtime": 1796858367.9831579,
             "file": "zhulong__scikit-learn__scikit-learn-10297.json"
           },
           {
@@ -5984,7 +5984,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796676200.0028217,
+            "mtime": 1796859028.7189953,
             "file": "zhulong__scikit-learn__scikit-learn-10844.json"
           },
           {
@@ -5994,7 +5994,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796676199.9353285,
+            "mtime": 1796859393.0003393,
             "file": "zhulong__scikit-learn__scikit-learn-10908.json"
           },
           {
@@ -6004,17 +6004,17 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796676200.0055416,
+            "mtime": 1796859753.0506856,
             "file": "zhulong__scikit-learn__scikit-learn-11310.json"
           },
           {
             "instance_id": "scikit-learn__scikit-learn-11578",
-            "input_tokens": 0,
-            "output_tokens": 0,
-            "total_tokens": 0,
-            "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796676199.9379668,
+            "input_tokens": 1626778,
+            "output_tokens": 20925,
+            "total_tokens": 1647703,
+            "n_api_calls": 23,
+            "has_patch": true,
+            "mtime": 1796859932.2327302,
             "file": "zhulong__scikit-learn__scikit-learn-11578.json"
           },
           {
@@ -6049,12 +6049,12 @@
           },
           {
             "instance_id": "sphinx-doc__sphinx-10466",
-            "input_tokens": 0,
-            "output_tokens": 0,
-            "total_tokens": 0,
-            "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796676199.9427857,
+            "input_tokens": 1862783,
+            "output_tokens": 28850,
+            "total_tokens": 1891633,
+            "n_api_calls": 32,
+            "has_patch": true,
+            "mtime": 1796860110.5044777,
             "file": "zhulong__sphinx-doc__sphinx-10466.json"
           },
           {
@@ -6139,36 +6139,36 @@
       "compaction": "agentic",
       "thinking": "medium",
       "n": 200,
-      "resolved": 42,
-      "failed": 158,
+      "resolved": 55,
+      "failed": 145,
       "error_count": 0,
       "absent": 0,
-      "empty_patch": 117,
-      "empty_infra": 117,
+      "empty_patch": 100,
+      "empty_infra": 100,
       "empty_ability": 0,
       "eval_n": 200,
-      "pass_pct": 21.0,
-      "has_patch": 83,
-      "has_usage": 50,
-      "input_tokens": 180681491,
-      "output_tokens": 6468560,
-      "total_tokens": 187150051,
-      "n_api_calls": 9525,
-      "tok_per_solve": 4455953.595238095,
-      "mean_tokens": 935750.255,
+      "pass_pct": 27.5,
+      "has_patch": 100,
+      "has_usage": 51,
+      "input_tokens": 180874780,
+      "output_tokens": 6472849,
+      "total_tokens": 187347629,
+      "n_api_calls": 9539,
+      "tok_per_solve": 3406320.5272727273,
+      "mean_tokens": 936738.145,
       "median_tokens": 0.0,
       "usage_info": {
         "records_total": 200,
         "records_unique": 200,
         "dup_dropped": 0,
         "actual_dupes": {},
-        "has_usage": 50,
-        "has_patch": 83,
-        "input_tokens": 180681491,
-        "output_tokens": 6468560,
-        "total_tokens": 187150051,
-        "n_api_calls": 9525,
-        "mean_tokens": 935750.255,
+        "has_usage": 51,
+        "has_patch": 100,
+        "input_tokens": 180874780,
+        "output_tokens": 6472849,
+        "total_tokens": 187347629,
+        "n_api_calls": 9539,
+        "mean_tokens": 936738.145,
         "median_tokens": 0.0,
         "per_case": [
           {
@@ -6378,7 +6378,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796823528.1055653,
+            "mtime": 1796850447.0494213,
             "file": "zhulong__astropy__astropy-8707.json"
           },
           {
@@ -6658,7 +6658,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796828563.8864095,
+            "mtime": 1796850687.4564471,
             "file": "zhulong__django__django-11433.json"
           },
           {
@@ -6677,8 +6677,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796676199.9684308,
+            "has_patch": true,
+            "mtime": 1796830987.9402568,
             "file": "zhulong__django__django-11477.json"
           },
           {
@@ -6688,7 +6688,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796676200.0247328,
+            "mtime": 1796850927.4438012,
             "file": "zhulong__django__django-11490.json"
           },
           {
@@ -6697,8 +6697,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796676200.099213,
+            "has_patch": true,
+            "mtime": 1796833160.3742895,
             "file": "zhulong__django__django-11532.json"
           },
           {
@@ -6708,7 +6708,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796676200.031357,
+            "mtime": 1796851167.3965518,
             "file": "zhulong__django__django-11551.json"
           },
           {
@@ -6718,7 +6718,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796676199.9730341,
+            "mtime": 1796851407.5716727,
             "file": "zhulong__django__django-11555.json"
           },
           {
@@ -6728,7 +6728,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796676200.0292883,
+            "mtime": 1796851647.9807813,
             "file": "zhulong__django__django-11603.json"
           },
           {
@@ -6778,7 +6778,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796692983.074106,
+            "mtime": 1796851887.872003,
             "file": "zhulong__django__django-11790.json"
           },
           {
@@ -6787,8 +6787,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693005.2842486,
+            "has_patch": true,
+            "mtime": 1796836862.129308,
             "file": "zhulong__django__django-11815.json"
           },
           {
@@ -6798,7 +6798,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693027.0439339,
+            "mtime": 1796852128.13836,
             "file": "zhulong__django__django-11820.json"
           },
           {
@@ -6807,8 +6807,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693048.376552,
+            "has_patch": true,
+            "mtime": 1796837736.061842,
             "file": "zhulong__django__django-11848.json"
           },
           {
@@ -6817,8 +6817,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693070.4031463,
+            "has_patch": true,
+            "mtime": 1796839536.7296958,
             "file": "zhulong__django__django-11880.json"
           },
           {
@@ -6828,7 +6828,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693092.2866151,
+            "mtime": 1796852369.2118769,
             "file": "zhulong__django__django-11885.json"
           },
           {
@@ -6837,8 +6837,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693113.5363295,
+            "has_patch": true,
+            "mtime": 1796839927.6838827,
             "file": "zhulong__django__django-11951.json"
           },
           {
@@ -6848,7 +6848,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693135.4525852,
+            "mtime": 1796852608.4767537,
             "file": "zhulong__django__django-11964.json"
           },
           {
@@ -6858,7 +6858,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693156.5291033,
+            "mtime": 1796852848.3066108,
             "file": "zhulong__django__django-11999.json"
           },
           {
@@ -6867,8 +6867,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693177.83816,
+            "has_patch": true,
+            "mtime": 1796841021.6526866,
             "file": "zhulong__django__django-12039.json"
           },
           {
@@ -6877,8 +6877,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693200.275003,
+            "has_patch": true,
+            "mtime": 1796841386.5033805,
             "file": "zhulong__django__django-12050.json"
           },
           {
@@ -6888,7 +6888,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693223.226606,
+            "mtime": 1796853088.4079304,
             "file": "zhulong__django__django-12125.json"
           },
           {
@@ -6897,8 +6897,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693245.9732134,
+            "has_patch": true,
+            "mtime": 1796843612.3286743,
             "file": "zhulong__django__django-12143.json"
           },
           {
@@ -6907,8 +6907,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693277.6336124,
+            "has_patch": true,
+            "mtime": 1796843669.1539793,
             "file": "zhulong__django__django-12155.json"
           },
           {
@@ -6917,8 +6917,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693299.760539,
+            "has_patch": true,
+            "mtime": 1796843746.5283842,
             "file": "zhulong__django__django-12193.json"
           },
           {
@@ -6927,8 +6927,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693321.9829865,
+            "has_patch": true,
+            "mtime": 1796844743.3891296,
             "file": "zhulong__django__django-12209.json"
           },
           {
@@ -6937,8 +6937,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693344.6062865,
+            "has_patch": true,
+            "mtime": 1796845067.8446078,
             "file": "zhulong__django__django-12262.json"
           },
           {
@@ -6947,8 +6947,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693366.252995,
+            "has_patch": true,
+            "mtime": 1796845597.6112764,
             "file": "zhulong__django__django-12273.json"
           },
           {
@@ -6958,7 +6958,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693387.3421147,
+            "mtime": 1796853328.8058155,
             "file": "zhulong__django__django-12276.json"
           },
           {
@@ -6967,8 +6967,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693408.8509605,
+            "has_patch": true,
+            "mtime": 1796847763.1728184,
             "file": "zhulong__django__django-12304.json"
           },
           {
@@ -6978,7 +6978,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693432.6177952,
+            "mtime": 1796853569.1360154,
             "file": "zhulong__django__django-12308.json"
           },
           {
@@ -6987,8 +6987,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693454.6919453,
+            "has_patch": true,
+            "mtime": 1796854047.4859557,
             "file": "zhulong__django__django-12325.json"
           },
           {
@@ -6998,7 +6998,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693477.3136752,
+            "mtime": 1796854407.6032212,
             "file": "zhulong__django__django-12406.json"
           },
           {
@@ -7008,7 +7008,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693499.593454,
+            "mtime": 1796854647.7738345,
             "file": "zhulong__django__django-12419.json"
           },
           {
@@ -7018,7 +7018,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693521.8609605,
+            "mtime": 1796854887.6180384,
             "file": "zhulong__django__django-12663.json"
           },
           {
@@ -7028,7 +7028,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693544.04275,
+            "mtime": 1796855127.9816604,
             "file": "zhulong__django__django-12708.json"
           },
           {
@@ -7038,7 +7038,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693565.5381694,
+            "mtime": 1796855368.182435,
             "file": "zhulong__django__django-12713.json"
           },
           {
@@ -7048,7 +7048,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693587.8752213,
+            "mtime": 1796855606.4785907,
             "file": "zhulong__django__django-12741.json"
           },
           {
@@ -7058,7 +7058,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693610.5273912,
+            "mtime": 1796855846.5311463,
             "file": "zhulong__django__django-12754.json"
           },
           {
@@ -7068,7 +7068,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693632.2618933,
+            "mtime": 1796856086.5540068,
             "file": "zhulong__django__django-12774.json"
           },
           {
@@ -7078,7 +7078,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693654.308492,
+            "mtime": 1796857647.440413,
             "file": "zhulong__django__django-12858.json"
           },
           {
@@ -7088,7 +7088,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693675.6948195,
+            "mtime": 1796857887.6827931,
             "file": "zhulong__django__django-12965.json"
           },
           {
@@ -7098,7 +7098,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693697.8086433,
+            "mtime": 1796858968.2645936,
             "file": "zhulong__django__django-13012.json"
           },
           {
@@ -7108,7 +7108,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693721.7178483,
+            "mtime": 1796859208.1877718,
             "file": "zhulong__django__django-13023.json"
           },
           {
@@ -7118,7 +7118,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693748.5101988,
+            "mtime": 1796859448.33353,
             "file": "zhulong__django__django-13028.json"
           },
           {
@@ -7128,17 +7128,17 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693773.2869644,
+            "mtime": 1796859688.63952,
             "file": "zhulong__django__django-13033.json"
           },
           {
             "instance_id": "django__django-13089",
-            "input_tokens": 0,
-            "output_tokens": 0,
-            "total_tokens": 0,
-            "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693797.7686296,
+            "input_tokens": 193289,
+            "output_tokens": 4289,
+            "total_tokens": 197578,
+            "n_api_calls": 14,
+            "has_patch": true,
+            "mtime": 1796860288.850425,
             "file": "zhulong__django__django-13089.json"
           },
           {
@@ -7148,7 +7148,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693821.2741761,
+            "mtime": 1796860528.9495978,
             "file": "zhulong__django__django-13109.json"
           },
           {
@@ -8183,36 +8183,36 @@
       "compaction": "basic",
       "thinking": "low",
       "n": 200,
-      "resolved": 68,
-      "failed": 132,
+      "resolved": 118,
+      "failed": 82,
       "error_count": 0,
-      "absent": 18,
-      "empty_patch": 10,
-      "empty_infra": 10,
+      "absent": 0,
+      "empty_patch": 12,
+      "empty_infra": 12,
       "empty_ability": 0,
       "eval_n": 200,
-      "pass_pct": 34.0,
-      "has_patch": 172,
+      "pass_pct": 59.0,
+      "has_patch": 188,
       "has_usage": 48,
       "input_tokens": 171956664,
       "output_tokens": 5899385,
       "total_tokens": 177856049,
       "n_api_calls": 7064,
-      "tok_per_solve": 2615530.132352941,
-      "mean_tokens": 977231.0384615385,
+      "tok_per_solve": 1507254.652542373,
+      "mean_tokens": 889280.245,
       "median_tokens": 0.0,
       "usage_info": {
-        "records_total": 182,
-        "records_unique": 182,
+        "records_total": 200,
+        "records_unique": 200,
         "dup_dropped": 0,
         "actual_dupes": {},
         "has_usage": 48,
-        "has_patch": 172,
+        "has_patch": 188,
         "input_tokens": 171956664,
         "output_tokens": 5899385,
         "total_tokens": 177856049,
         "n_api_calls": 7064,
-        "mean_tokens": 977231.0384615385,
+        "mean_tokens": 889280.245,
         "median_tokens": 0.0,
         "per_case": [
           {
@@ -8406,6 +8406,36 @@
             "file": "zhulong-policy__astropy__astropy-7606.json"
           },
           {
+            "instance_id": "astropy__astropy-7671",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": true,
+            "mtime": 1796839190.1279702,
+            "file": "zhulong-policy__astropy__astropy-7671.json"
+          },
+          {
+            "instance_id": "astropy__astropy-8707",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": true,
+            "mtime": 1796854767.2426696,
+            "file": "zhulong-policy__astropy__astropy-8707.json"
+          },
+          {
+            "instance_id": "astropy__astropy-8872",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": true,
+            "mtime": 1796842215.5111804,
+            "file": "zhulong-policy__astropy__astropy-8872.json"
+          },
+          {
             "instance_id": "django__django-10097",
             "input_tokens": 0,
             "output_tokens": 0,
@@ -8424,6 +8454,16 @@
             "has_patch": true,
             "mtime": 1796799317.0340993,
             "file": "zhulong-policy__django__django-10554.json"
+          },
+          {
+            "instance_id": "django__django-10880",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": true,
+            "mtime": 1796842305.2198944,
+            "file": "zhulong-policy__django__django-10880.json"
           },
           {
             "instance_id": "django__django-10914",
@@ -8626,6 +8666,66 @@
             "file": "zhulong-policy__django__django-11292.json"
           },
           {
+            "instance_id": "django__django-11299",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": true,
+            "mtime": 1796842891.2534013,
+            "file": "zhulong-policy__django__django-11299.json"
+          },
+          {
+            "instance_id": "django__django-11333",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": true,
+            "mtime": 1796842925.948154,
+            "file": "zhulong-policy__django__django-11333.json"
+          },
+          {
+            "instance_id": "django__django-11400",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": true,
+            "mtime": 1796844005.372636,
+            "file": "zhulong-policy__django__django-11400.json"
+          },
+          {
+            "instance_id": "django__django-11433",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": true,
+            "mtime": 1796844335.5039053,
+            "file": "zhulong-policy__django__django-11433.json"
+          },
+          {
+            "instance_id": "django__django-11451",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": true,
+            "mtime": 1796844581.0082986,
+            "file": "zhulong-policy__django__django-11451.json"
+          },
+          {
+            "instance_id": "django__django-11477",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": true,
+            "mtime": 1796845189.335033,
+            "file": "zhulong-policy__django__django-11477.json"
+          },
+          {
             "instance_id": "django__django-11490",
             "input_tokens": 0,
             "output_tokens": 0,
@@ -8681,8 +8781,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796806370.94384,
+            "has_patch": true,
+            "mtime": 1796846993.804906,
             "file": "zhulong-policy__django__django-11728.json"
           },
           {
@@ -8692,7 +8792,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796806934.6380403,
+            "mtime": 1796855007.6234734,
             "file": "zhulong-policy__django__django-11734.json"
           },
           {
@@ -8741,8 +8841,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796808104.5463235,
+            "has_patch": true,
+            "mtime": 1796847683.531217,
             "file": "zhulong-policy__django__django-11820.json"
           },
           {
@@ -8772,7 +8872,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796808946.1195376,
+            "mtime": 1796855247.7870598,
             "file": "zhulong-policy__django__django-11885.json"
           },
           {
@@ -8802,7 +8902,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796810038.6957316,
+            "mtime": 1796855485.8902118,
             "file": "zhulong-policy__django__django-11999.json"
           },
           {
@@ -9102,7 +9202,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796820064.4786773,
+            "mtime": 1796855726.0629718,
             "file": "zhulong-policy__django__django-13112.json"
           },
           {
@@ -9112,7 +9212,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796820916.9432025,
+            "mtime": 1796855966.2126014,
             "file": "zhulong-policy__django__django-13121.json"
           },
           {
@@ -9132,7 +9232,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796823345.4866915,
+            "mtime": 1796849003.7645755,
             "file": "zhulong-policy__django__django-13158.json"
           },
           {
@@ -9292,7 +9392,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796823735.8022645,
+            "mtime": 1796849243.8479044,
             "file": "zhulong-policy__django__django-13513.json"
           },
           {
@@ -9932,8 +10032,88 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796830529.416268,
+            "mtime": 1796849486.1230273,
             "file": "zhulong-policy__pytest-dev__pytest-10356.json"
+          },
+          {
+            "instance_id": "pytest-dev__pytest-5262",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": true,
+            "mtime": 1796832329.7749016,
+            "file": "zhulong-policy__pytest-dev__pytest-5262.json"
+          },
+          {
+            "instance_id": "pytest-dev__pytest-5631",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": false,
+            "mtime": 1796849726.2047076,
+            "file": "zhulong-policy__pytest-dev__pytest-5631.json"
+          },
+          {
+            "instance_id": "scikit-learn__scikit-learn-10297",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": false,
+            "mtime": 1796833057.752634,
+            "file": "zhulong-policy__scikit-learn__scikit-learn-10297.json"
+          },
+          {
+            "instance_id": "scikit-learn__scikit-learn-10844",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": true,
+            "mtime": 1796834808.168167,
+            "file": "zhulong-policy__scikit-learn__scikit-learn-10844.json"
+          },
+          {
+            "instance_id": "scikit-learn__scikit-learn-10908",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": false,
+            "mtime": 1796835172.2361743,
+            "file": "zhulong-policy__scikit-learn__scikit-learn-10908.json"
+          },
+          {
+            "instance_id": "scikit-learn__scikit-learn-11310",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": true,
+            "mtime": 1796835777.2835226,
+            "file": "zhulong-policy__scikit-learn__scikit-learn-11310.json"
+          },
+          {
+            "instance_id": "scikit-learn__scikit-learn-11578",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": false,
+            "mtime": 1796836141.499976,
+            "file": "zhulong-policy__scikit-learn__scikit-learn-11578.json"
+          },
+          {
+            "instance_id": "sphinx-doc__sphinx-10323",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "n_api_calls": 0,
+            "has_patch": true,
+            "mtime": 1796837228.4539173,
+            "file": "zhulong-policy__sphinx-doc__sphinx-10323.json"
           },
           {
             "instance_id": "sphinx-doc__sphinx-10435",
@@ -10036,7 +10216,7 @@
             "file": "zhulong-policy__sympy__sympy-13031.json"
           }
         ],
-        "n_in_ablation": 182,
+        "n_in_ablation": 200,
         "n_outside_ablation": 0
       }
     },
@@ -10047,36 +10227,36 @@
       "compaction": "basic",
       "thinking": "medium",
       "n": 200,
-      "resolved": 56,
-      "failed": 144,
+      "resolved": 83,
+      "failed": 117,
       "error_count": 0,
       "absent": 0,
-      "empty_patch": 95,
-      "empty_infra": 93,
-      "empty_ability": 2,
+      "empty_patch": 69,
+      "empty_infra": 63,
+      "empty_ability": 6,
       "eval_n": 200,
-      "pass_pct": 28.0,
-      "has_patch": 105,
-      "has_usage": 65,
-      "input_tokens": 262486174,
-      "output_tokens": 8263253,
-      "total_tokens": 270749427,
-      "n_api_calls": 14155,
-      "tok_per_solve": 4834811.196428572,
-      "mean_tokens": 1353747.135,
+      "pass_pct": 41.5,
+      "has_patch": 131,
+      "has_usage": 69,
+      "input_tokens": 263095797,
+      "output_tokens": 8279208,
+      "total_tokens": 271375005,
+      "n_api_calls": 14193,
+      "tok_per_solve": 3269578.373493976,
+      "mean_tokens": 1356875.025,
       "median_tokens": 0.0,
       "usage_info": {
         "records_total": 200,
         "records_unique": 200,
         "dup_dropped": 0,
         "actual_dupes": {},
-        "has_usage": 65,
-        "has_patch": 105,
-        "input_tokens": 262486174,
-        "output_tokens": 8263253,
-        "total_tokens": 270749427,
-        "n_api_calls": 14155,
-        "mean_tokens": 1353747.135,
+        "has_usage": 69,
+        "has_patch": 131,
+        "input_tokens": 263095797,
+        "output_tokens": 8279208,
+        "total_tokens": 271375005,
+        "n_api_calls": 14193,
+        "mean_tokens": 1356875.025,
         "median_tokens": 0.0,
         "per_case": [
           {
@@ -10525,8 +10705,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796676200.2516606,
+            "has_patch": true,
+            "mtime": 1796831290.1649988,
             "file": "zhulong-policy__django__django-11292.json"
           },
           {
@@ -10536,7 +10716,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796676200.3077846,
+            "mtime": 1796850446.7174194,
             "file": "zhulong-policy__django__django-11299.json"
           },
           {
@@ -10545,8 +10725,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796676200.3825996,
+            "has_patch": true,
+            "mtime": 1796832046.831461,
             "file": "zhulong-policy__django__django-11333.json"
           },
           {
@@ -10655,8 +10835,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796676200.32489,
+            "has_patch": true,
+            "mtime": 1796833137.873054,
             "file": "zhulong-policy__django__django-11734.json"
           },
           {
@@ -10715,8 +10895,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796692890.303214,
+            "has_patch": true,
+            "mtime": 1796834938.4611626,
             "file": "zhulong-policy__django__django-11848.json"
           },
           {
@@ -10725,8 +10905,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796692913.2270591,
+            "has_patch": true,
+            "mtime": 1796835302.881495,
             "file": "zhulong-policy__django__django-11880.json"
           },
           {
@@ -10736,7 +10916,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693009.6591399,
+            "mtime": 1796850807.0394971,
             "file": "zhulong-policy__django__django-11885.json"
           },
           {
@@ -10746,7 +10926,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693030.3658965,
+            "mtime": 1796851047.0447664,
             "file": "zhulong-policy__django__django-11951.json"
           },
           {
@@ -10756,7 +10936,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693050.8313382,
+            "mtime": 1796851407.387627,
             "file": "zhulong-policy__django__django-11964.json"
           },
           {
@@ -10765,8 +10945,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693072.137283,
+            "has_patch": true,
+            "mtime": 1796838436.9939818,
             "file": "zhulong-policy__django__django-11999.json"
           },
           {
@@ -10775,8 +10955,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693092.585257,
+            "has_patch": true,
+            "mtime": 1796840237.8596108,
             "file": "zhulong-policy__django__django-12039.json"
           },
           {
@@ -10785,8 +10965,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693112.4127915,
+            "has_patch": true,
+            "mtime": 1796840602.5985966,
             "file": "zhulong-policy__django__django-12050.json"
           },
           {
@@ -10795,8 +10975,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693133.8453224,
+            "has_patch": true,
+            "mtime": 1796841690.1434991,
             "file": "zhulong-policy__django__django-12125.json"
           },
           {
@@ -10805,8 +10985,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693154.4247563,
+            "has_patch": true,
+            "mtime": 1796842787.151405,
             "file": "zhulong-policy__django__django-12143.json"
           },
           {
@@ -10815,8 +10995,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693175.2737079,
+            "has_patch": true,
+            "mtime": 1796842824.8990986,
             "file": "zhulong-policy__django__django-12155.json"
           },
           {
@@ -10825,8 +11005,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693197.6234922,
+            "has_patch": true,
+            "mtime": 1796842883.1374514,
             "file": "zhulong-policy__django__django-12193.json"
           },
           {
@@ -10835,8 +11015,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693219.7224462,
+            "has_patch": true,
+            "mtime": 1796843222.8960257,
             "file": "zhulong-policy__django__django-12209.json"
           },
           {
@@ -10845,8 +11025,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693242.6016493,
+            "has_patch": true,
+            "mtime": 1796843499.4605248,
             "file": "zhulong-policy__django__django-12262.json"
           },
           {
@@ -10855,8 +11035,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693265.19818,
+            "has_patch": true,
+            "mtime": 1796843695.8529232,
             "file": "zhulong-policy__django__django-12273.json"
           },
           {
@@ -10865,8 +11045,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693287.073948,
+            "has_patch": true,
+            "mtime": 1796843749.2965133,
             "file": "zhulong-policy__django__django-12276.json"
           },
           {
@@ -10875,8 +11055,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693309.2383225,
+            "has_patch": true,
+            "mtime": 1796843804.5921774,
             "file": "zhulong-policy__django__django-12304.json"
           },
           {
@@ -10885,8 +11065,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693330.8256586,
+            "has_patch": true,
+            "mtime": 1796844481.1450408,
             "file": "zhulong-policy__django__django-12308.json"
           },
           {
@@ -10895,8 +11075,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693353.1200051,
+            "has_patch": true,
+            "mtime": 1796844638.9314947,
             "file": "zhulong-policy__django__django-12325.json"
           },
           {
@@ -10905,8 +11085,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693374.738479,
+            "has_patch": true,
+            "mtime": 1796844793.2740378,
             "file": "zhulong-policy__django__django-12406.json"
           },
           {
@@ -10915,8 +11095,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693395.6144073,
+            "has_patch": true,
+            "mtime": 1796844934.8345823,
             "file": "zhulong-policy__django__django-12419.json"
           },
           {
@@ -10925,8 +11105,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693417.3314297,
+            "has_patch": true,
+            "mtime": 1796845204.0251837,
             "file": "zhulong-policy__django__django-12663.json"
           },
           {
@@ -10935,8 +11115,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693440.0367632,
+            "has_patch": true,
+            "mtime": 1796847005.0187109,
             "file": "zhulong-policy__django__django-12708.json"
           },
           {
@@ -10945,8 +11125,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693461.8728771,
+            "has_patch": true,
+            "mtime": 1796847683.4274347,
             "file": "zhulong-policy__django__django-12713.json"
           },
           {
@@ -10956,7 +11136,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693484.7240489,
+            "mtime": 1796851647.494008,
             "file": "zhulong-policy__django__django-12741.json"
           },
           {
@@ -10965,8 +11145,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693507.4133513,
+            "has_patch": true,
+            "mtime": 1796848883.718115,
             "file": "zhulong-policy__django__django-12754.json"
           },
           {
@@ -10975,8 +11155,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693529.7335782,
+            "has_patch": true,
+            "mtime": 1796851887.6001403,
             "file": "zhulong-policy__django__django-12774.json"
           },
           {
@@ -10986,7 +11166,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693553.3398905,
+            "mtime": 1796852127.6382957,
             "file": "zhulong-policy__django__django-12858.json"
           },
           {
@@ -10996,7 +11176,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693575.4342525,
+            "mtime": 1796852368.9627476,
             "file": "zhulong-policy__django__django-12965.json"
           },
           {
@@ -11006,7 +11186,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693597.4558775,
+            "mtime": 1796852607.9941885,
             "file": "zhulong-policy__django__django-13012.json"
           },
           {
@@ -11016,7 +11196,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693620.2238562,
+            "mtime": 1796852848.304729,
             "file": "zhulong-policy__django__django-13023.json"
           },
           {
@@ -11026,7 +11206,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693642.3364196,
+            "mtime": 1796853088.0126252,
             "file": "zhulong-policy__django__django-13028.json"
           },
           {
@@ -11036,7 +11216,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693664.2432134,
+            "mtime": 1796853448.177454,
             "file": "zhulong-policy__django__django-13033.json"
           },
           {
@@ -11046,7 +11226,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693686.1607523,
+            "mtime": 1796853688.2640128,
             "file": "zhulong-policy__django__django-13089.json"
           },
           {
@@ -11056,7 +11236,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693708.4424934,
+            "mtime": 1796853926.9568806,
             "file": "zhulong-policy__django__django-13109.json"
           },
           {
@@ -11066,7 +11246,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693730.280996,
+            "mtime": 1796854407.1420026,
             "file": "zhulong-policy__django__django-13112.json"
           },
           {
@@ -11076,7 +11256,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693755.4024131,
+            "mtime": 1796854647.2149343,
             "file": "zhulong-policy__django__django-13121.json"
           },
           {
@@ -11086,7 +11266,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693780.2716136,
+            "mtime": 1796854887.3462782,
             "file": "zhulong-policy__django__django-13128.json"
           },
           {
@@ -11096,7 +11276,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693802.7117848,
+            "mtime": 1796855127.6956205,
             "file": "zhulong-policy__django__django-13158.json"
           },
           {
@@ -11106,7 +11286,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693825.319741,
+            "mtime": 1796855367.8143175,
             "file": "zhulong-policy__django__django-13195.json"
           },
           {
@@ -11116,17 +11296,17 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693847.536522,
+            "mtime": 1796855605.936763,
             "file": "zhulong-policy__django__django-13212.json"
           },
           {
             "instance_id": "django__django-13279",
-            "input_tokens": 0,
-            "output_tokens": 0,
-            "total_tokens": 0,
-            "n_api_calls": 0,
+            "input_tokens": 47888,
+            "output_tokens": 2465,
+            "total_tokens": 50353,
+            "n_api_calls": 3,
             "has_patch": false,
-            "mtime": 1796693872.0129068,
+            "mtime": 1796858967.846701,
             "file": "zhulong-policy__django__django-13279.json"
           },
           {
@@ -11136,7 +11316,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693896.0011706,
+            "mtime": 1796859207.7441466,
             "file": "zhulong-policy__django__django-13297.json"
           },
           {
@@ -11146,37 +11326,37 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693921.6774347,
+            "mtime": 1796859688.1833823,
             "file": "zhulong-policy__django__django-13315.json"
           },
           {
             "instance_id": "django__django-13343",
-            "input_tokens": 0,
-            "output_tokens": 0,
-            "total_tokens": 0,
-            "n_api_calls": 0,
+            "input_tokens": 406470,
+            "output_tokens": 9706,
+            "total_tokens": 416176,
+            "n_api_calls": 20,
             "has_patch": false,
-            "mtime": 1796693944.2596185,
+            "mtime": 1796859928.1860752,
             "file": "zhulong-policy__django__django-13343.json"
           },
           {
             "instance_id": "django__django-13344",
-            "input_tokens": 0,
-            "output_tokens": 0,
-            "total_tokens": 0,
-            "n_api_calls": 0,
+            "input_tokens": 4865,
+            "output_tokens": 180,
+            "total_tokens": 5045,
+            "n_api_calls": 1,
             "has_patch": false,
-            "mtime": 1796693967.7242155,
+            "mtime": 1796860168.4251688,
             "file": "zhulong-policy__django__django-13344.json"
           },
           {
             "instance_id": "django__django-13346",
-            "input_tokens": 0,
-            "output_tokens": 0,
-            "total_tokens": 0,
-            "n_api_calls": 0,
+            "input_tokens": 150400,
+            "output_tokens": 3604,
+            "total_tokens": 154004,
+            "n_api_calls": 14,
             "has_patch": false,
-            "mtime": 1796693992.1780574,
+            "mtime": 1796860408.5715666,
             "file": "zhulong-policy__django__django-13346.json"
           },
           {
@@ -14139,32 +14319,32 @@
       "failed": 130,
       "error_count": 0,
       "absent": 0,
-      "empty_patch": 72,
-      "empty_infra": 71,
-      "empty_ability": 1,
+      "empty_patch": 50,
+      "empty_infra": 46,
+      "empty_ability": 4,
       "eval_n": 200,
       "pass_pct": 35.0,
-      "has_patch": 128,
-      "has_usage": 62,
-      "input_tokens": 212450998,
-      "output_tokens": 7307635,
-      "total_tokens": 219758633,
-      "n_api_calls": 10550,
-      "tok_per_solve": 3139409.0428571426,
-      "mean_tokens": 1098793.165,
+      "has_patch": 150,
+      "has_usage": 65,
+      "input_tokens": 212760559,
+      "output_tokens": 7316752,
+      "total_tokens": 220077311,
+      "n_api_calls": 10560,
+      "tok_per_solve": 3143961.5857142857,
+      "mean_tokens": 1100386.555,
       "median_tokens": 0.0,
       "usage_info": {
         "records_total": 200,
         "records_unique": 200,
         "dup_dropped": 0,
         "actual_dupes": {},
-        "has_usage": 62,
-        "has_patch": 128,
-        "input_tokens": 212450998,
-        "output_tokens": 7307635,
-        "total_tokens": 219758633,
-        "n_api_calls": 10550,
-        "mean_tokens": 1098793.165,
+        "has_usage": 65,
+        "has_patch": 150,
+        "input_tokens": 212760559,
+        "output_tokens": 7316752,
+        "total_tokens": 220077311,
+        "n_api_calls": 10560,
+        "mean_tokens": 1100386.555,
         "median_tokens": 0.0,
         "per_case": [
           {
@@ -14353,8 +14533,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796821724.831635,
+            "has_patch": true,
+            "mtime": 1796850698.6926925,
             "file": "zhulong-policy__astropy__astropy-7606.json"
           },
           {
@@ -14614,7 +14794,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796829549.4057574,
+            "mtime": 1796851101.8058856,
             "file": "zhulong-policy__django__django-11292.json"
           },
           {
@@ -14623,8 +14803,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796676201.3139172,
+            "has_patch": true,
+            "mtime": 1796831354.3698697,
             "file": "zhulong-policy__django__django-11299.json"
           },
           {
@@ -14633,8 +14813,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796676201.2555497,
+            "has_patch": true,
+            "mtime": 1796833161.4062126,
             "file": "zhulong-policy__django__django-11333.json"
           },
           {
@@ -14804,7 +14984,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796692896.8206592,
+            "mtime": 1796851407.2515852,
             "file": "zhulong-policy__django__django-11848.json"
           },
           {
@@ -14813,8 +14993,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796692919.7367332,
+            "has_patch": true,
+            "mtime": 1796834034.3559566,
             "file": "zhulong-policy__django__django-11880.json"
           },
           {
@@ -14824,7 +15004,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796692939.893301,
+            "mtime": 1796851647.5377727,
             "file": "zhulong-policy__django__django-11885.json"
           },
           {
@@ -14833,8 +15013,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796692960.2925925,
+            "has_patch": true,
+            "mtime": 1796835576.073691,
             "file": "zhulong-policy__django__django-11951.json"
           },
           {
@@ -14843,8 +15023,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796692981.1227171,
+            "has_patch": true,
+            "mtime": 1796837376.712308,
             "file": "zhulong-policy__django__django-11964.json"
           },
           {
@@ -14853,8 +15033,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693001.9025333,
+            "has_patch": true,
+            "mtime": 1796837801.5853934,
             "file": "zhulong-policy__django__django-11999.json"
           },
           {
@@ -14863,8 +15043,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693364.8806045,
+            "has_patch": true,
+            "mtime": 1796838527.6116474,
             "file": "zhulong-policy__django__django-12039.json"
           },
           {
@@ -14874,7 +15054,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693725.4190898,
+            "mtime": 1796851887.597272,
             "file": "zhulong-policy__django__django-12050.json"
           },
           {
@@ -14884,7 +15064,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693748.3660266,
+            "mtime": 1796852127.6174967,
             "file": "zhulong-policy__django__django-12125.json"
           },
           {
@@ -14893,8 +15073,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693772.2130055,
+            "has_patch": true,
+            "mtime": 1796841196.639152,
             "file": "zhulong-policy__django__django-12143.json"
           },
           {
@@ -14903,8 +15083,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693794.879117,
+            "has_patch": true,
+            "mtime": 1796841975.228443,
             "file": "zhulong-policy__django__django-12155.json"
           },
           {
@@ -14913,8 +15093,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693816.627184,
+            "has_patch": true,
+            "mtime": 1796842533.4835079,
             "file": "zhulong-policy__django__django-12193.json"
           },
           {
@@ -14923,8 +15103,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693838.5415642,
+            "has_patch": true,
+            "mtime": 1796844286.3310137,
             "file": "zhulong-policy__django__django-12209.json"
           },
           {
@@ -14933,8 +15113,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693859.9416354,
+            "has_patch": true,
+            "mtime": 1796844371.3884273,
             "file": "zhulong-policy__django__django-12262.json"
           },
           {
@@ -14943,8 +15123,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693883.4028513,
+            "has_patch": true,
+            "mtime": 1796844839.1782312,
             "file": "zhulong-policy__django__django-12273.json"
           },
           {
@@ -14953,8 +15133,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693906.3571417,
+            "has_patch": true,
+            "mtime": 1796845196.9383712,
             "file": "zhulong-policy__django__django-12276.json"
           },
           {
@@ -14963,8 +15143,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693927.46892,
+            "has_patch": true,
+            "mtime": 1796845510.599061,
             "file": "zhulong-policy__django__django-12304.json"
           },
           {
@@ -14973,8 +15153,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693949.7499712,
+            "has_patch": true,
+            "mtime": 1796847311.5611632,
             "file": "zhulong-policy__django__django-12308.json"
           },
           {
@@ -14983,8 +15163,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693971.7648325,
+            "has_patch": true,
+            "mtime": 1796847683.4494727,
             "file": "zhulong-policy__django__django-12325.json"
           },
           {
@@ -14994,7 +15174,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693994.914401,
+            "mtime": 1796852367.6673083,
             "file": "zhulong-policy__django__django-12406.json"
           },
           {
@@ -15004,7 +15184,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796694016.9239326,
+            "mtime": 1796852608.1443477,
             "file": "zhulong-policy__django__django-12419.json"
           },
           {
@@ -15013,8 +15193,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796694038.6840808,
+            "has_patch": true,
+            "mtime": 1796852968.3558226,
             "file": "zhulong-policy__django__django-12663.json"
           },
           {
@@ -15024,7 +15204,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796694060.403042,
+            "mtime": 1796853207.9845848,
             "file": "zhulong-policy__django__django-12708.json"
           },
           {
@@ -15034,7 +15214,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796694083.511197,
+            "mtime": 1796853448.573324,
             "file": "zhulong-policy__django__django-12713.json"
           },
           {
@@ -15053,8 +15233,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796694502.375516,
+            "has_patch": true,
+            "mtime": 1796849243.8479166,
             "file": "zhulong-policy__django__django-12754.json"
           },
           {
@@ -15063,8 +15243,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796694525.1879082,
+            "has_patch": true,
+            "mtime": 1796849486.1626456,
             "file": "zhulong-policy__django__django-12774.json"
           },
           {
@@ -15074,7 +15254,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796694548.4581225,
+            "mtime": 1796853688.6000175,
             "file": "zhulong-policy__django__django-12858.json"
           },
           {
@@ -15084,7 +15264,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796694571.2072148,
+            "mtime": 1796853926.9648223,
             "file": "zhulong-policy__django__django-12965.json"
           },
           {
@@ -15094,7 +15274,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796694593.562845,
+            "mtime": 1796854166.8429322,
             "file": "zhulong-policy__django__django-13012.json"
           },
           {
@@ -15104,7 +15284,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796694616.7146797,
+            "mtime": 1796854407.172025,
             "file": "zhulong-policy__django__django-13023.json"
           },
           {
@@ -15114,7 +15294,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796694638.8176782,
+            "mtime": 1796854647.3239338,
             "file": "zhulong-policy__django__django-13028.json"
           },
           {
@@ -15124,7 +15304,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796694661.193939,
+            "mtime": 1796854887.3760364,
             "file": "zhulong-policy__django__django-13033.json"
           },
           {
@@ -15134,7 +15314,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796694684.893281,
+            "mtime": 1796855127.6518338,
             "file": "zhulong-policy__django__django-13089.json"
           },
           {
@@ -15144,7 +15324,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796694707.613883,
+            "mtime": 1796855367.5515163,
             "file": "zhulong-policy__django__django-13109.json"
           },
           {
@@ -15154,7 +15334,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796694729.6460807,
+            "mtime": 1796855605.9172332,
             "file": "zhulong-policy__django__django-13112.json"
           },
           {
@@ -15164,7 +15344,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796694752.7597792,
+            "mtime": 1796855846.1819353,
             "file": "zhulong-policy__django__django-13121.json"
           },
           {
@@ -15174,7 +15354,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796694775.1783304,
+            "mtime": 1796856086.2647367,
             "file": "zhulong-policy__django__django-13128.json"
           },
           {
@@ -15184,7 +15364,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796694799.4266772,
+            "mtime": 1796857647.1170905,
             "file": "zhulong-policy__django__django-13158.json"
           },
           {
@@ -15194,7 +15374,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796694822.7580326,
+            "mtime": 1796857887.3091455,
             "file": "zhulong-policy__django__django-13195.json"
           },
           {
@@ -15204,7 +15384,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796694845.0380704,
+            "mtime": 1796858127.4309566,
             "file": "zhulong-policy__django__django-13212.json"
           },
           {
@@ -15214,7 +15394,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796694868.891358,
+            "mtime": 1796858367.5889678,
             "file": "zhulong-policy__django__django-13279.json"
           },
           {
@@ -15224,37 +15404,37 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796694892.4140568,
+            "mtime": 1796858607.776374,
             "file": "zhulong-policy__django__django-13297.json"
           },
           {
             "instance_id": "django__django-13315",
-            "input_tokens": 0,
-            "output_tokens": 0,
-            "total_tokens": 0,
-            "n_api_calls": 0,
+            "input_tokens": 301638,
+            "output_tokens": 8439,
+            "total_tokens": 310077,
+            "n_api_calls": 8,
             "has_patch": false,
-            "mtime": 1796694906.4773622,
+            "mtime": 1796858967.9129484,
             "file": "zhulong-policy__django__django-13315.json"
           },
           {
             "instance_id": "django__django-13343",
-            "input_tokens": 0,
-            "output_tokens": 0,
-            "total_tokens": 0,
-            "n_api_calls": 0,
+            "input_tokens": 3303,
+            "output_tokens": 259,
+            "total_tokens": 3562,
+            "n_api_calls": 1,
             "has_patch": false,
-            "mtime": 1796694929.9586062,
+            "mtime": 1796859208.092242,
             "file": "zhulong-policy__django__django-13343.json"
           },
           {
             "instance_id": "django__django-13344",
-            "input_tokens": 0,
-            "output_tokens": 0,
-            "total_tokens": 0,
-            "n_api_calls": 0,
+            "input_tokens": 4620,
+            "output_tokens": 419,
+            "total_tokens": 5039,
+            "n_api_calls": 1,
             "has_patch": false,
-            "mtime": 1796694952.579146,
+            "mtime": 1796859447.9333699,
             "file": "zhulong-policy__django__django-13344.json"
           },
           {
@@ -15264,7 +15444,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796694975.5425472,
+            "mtime": 1796859688.1757414,
             "file": "zhulong-policy__django__django-13346.json"
           },
           {
@@ -15273,8 +15453,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796694997.93789,
+            "has_patch": true,
+            "mtime": 1796860288.3739707,
             "file": "zhulong-policy__django__django-13363.json"
           },
           {
@@ -15344,7 +15524,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796760550.0263975,
+            "mtime": 1796860528.631204,
             "file": "zhulong-policy__django__django-13513.json"
           },
           {
@@ -16183,32 +16363,32 @@
       "failed": 141,
       "error_count": 0,
       "absent": 0,
-      "empty_patch": 98,
-      "empty_infra": 92,
+      "empty_patch": 77,
+      "empty_infra": 71,
       "empty_ability": 6,
       "eval_n": 200,
       "pass_pct": 29.5,
-      "has_patch": 102,
-      "has_usage": 97,
-      "input_tokens": 217259361,
-      "output_tokens": 2912878,
-      "total_tokens": 220172239,
-      "n_api_calls": 4771,
-      "tok_per_solve": 3731732.86440678,
-      "mean_tokens": 1100861.195,
+      "has_patch": 123,
+      "has_usage": 98,
+      "input_tokens": 217390638,
+      "output_tokens": 2916317,
+      "total_tokens": 220306955,
+      "n_api_calls": 4783,
+      "tok_per_solve": 3734016.186440678,
+      "mean_tokens": 1101534.775,
       "median_tokens": 0.0,
       "usage_info": {
         "records_total": 200,
         "records_unique": 200,
         "dup_dropped": 0,
         "actual_dupes": {},
-        "has_usage": 97,
-        "has_patch": 102,
-        "input_tokens": 217259361,
-        "output_tokens": 2912878,
-        "total_tokens": 220172239,
-        "n_api_calls": 4771,
-        "mean_tokens": 1100861.195,
+        "has_usage": 98,
+        "has_patch": 123,
+        "input_tokens": 217390638,
+        "output_tokens": 2916317,
+        "total_tokens": 220306955,
+        "n_api_calls": 4783,
+        "mean_tokens": 1101534.775,
         "median_tokens": 0.0,
         "per_case": [
           {
@@ -16448,7 +16628,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796821916.8162882,
+            "mtime": 1796850447.0707989,
             "file": "cline-patched__django__django-10554.json"
           },
           {
@@ -16888,7 +17068,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796829223.9643657,
+            "mtime": 1796850686.9564495,
             "file": "cline-patched__django__django-11964.json"
           },
           {
@@ -16908,7 +17088,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796829848.8079379,
+            "mtime": 1796850927.2105908,
             "file": "cline-patched__django__django-12039.json"
           },
           {
@@ -16918,7 +17098,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796830213.0004234,
+            "mtime": 1796851167.2568524,
             "file": "cline-patched__django__django-12050.json"
           },
           {
@@ -16928,7 +17108,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796830577.6295297,
+            "mtime": 1796851407.3572247,
             "file": "cline-patched__django__django-12125.json"
           },
           {
@@ -16937,8 +17117,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693064.4846954,
+            "has_patch": true,
+            "mtime": 1796831243.2076075,
             "file": "cline-patched__django__django-12143.json"
           },
           {
@@ -16947,8 +17127,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693085.5703695,
+            "has_patch": true,
+            "mtime": 1796832091.137237,
             "file": "cline-patched__django__django-12155.json"
           },
           {
@@ -16957,8 +17137,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693106.0492253,
+            "has_patch": true,
+            "mtime": 1796832480.6578078,
             "file": "cline-patched__django__django-12193.json"
           },
           {
@@ -16968,7 +17148,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693126.5284529,
+            "mtime": 1796851647.6966436,
             "file": "cline-patched__django__django-12209.json"
           },
           {
@@ -16978,7 +17158,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693148.2370117,
+            "mtime": 1796851887.3690264,
             "file": "cline-patched__django__django-12262.json"
           },
           {
@@ -16988,7 +17168,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693169.1324387,
+            "mtime": 1796852127.593429,
             "file": "cline-patched__django__django-12273.json"
           },
           {
@@ -16997,8 +17177,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693189.8883471,
+            "has_patch": true,
+            "mtime": 1796834722.2062604,
             "file": "cline-patched__django__django-12276.json"
           },
           {
@@ -17008,7 +17188,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693211.5905247,
+            "mtime": 1796852367.793968,
             "file": "cline-patched__django__django-12304.json"
           },
           {
@@ -17018,7 +17198,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693233.1712854,
+            "mtime": 1796857647.1167521,
             "file": "cline-patched__django__django-12308.json"
           },
           {
@@ -17027,8 +17207,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693255.0270987,
+            "has_patch": true,
+            "mtime": 1796836238.5064085,
             "file": "cline-patched__django__django-12325.json"
           },
           {
@@ -17037,8 +17217,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693276.6339736,
+            "has_patch": true,
+            "mtime": 1796836843.9655795,
             "file": "cline-patched__django__django-12406.json"
           },
           {
@@ -17047,8 +17227,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693297.4886937,
+            "has_patch": true,
+            "mtime": 1796837150.949911,
             "file": "cline-patched__django__django-12419.json"
           },
           {
@@ -17058,7 +17238,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693318.790435,
+            "mtime": 1796852608.196248,
             "file": "cline-patched__django__django-12663.json"
           },
           {
@@ -17067,8 +17247,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693339.5831125,
+            "has_patch": true,
+            "mtime": 1796837873.706175,
             "file": "cline-patched__django__django-12708.json"
           },
           {
@@ -17077,8 +17257,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693360.539102,
+            "has_patch": true,
+            "mtime": 1796838238.153986,
             "file": "cline-patched__django__django-12713.json"
           },
           {
@@ -17087,8 +17267,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693381.919966,
+            "has_patch": true,
+            "mtime": 1796839171.1162968,
             "file": "cline-patched__django__django-12741.json"
           },
           {
@@ -17098,7 +17278,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693402.8273098,
+            "mtime": 1796852848.03407,
             "file": "cline-patched__django__django-12754.json"
           },
           {
@@ -17108,7 +17288,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693425.5891225,
+            "mtime": 1796853088.3687358,
             "file": "cline-patched__django__django-12774.json"
           },
           {
@@ -17118,7 +17298,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693446.8785617,
+            "mtime": 1796853328.1567047,
             "file": "cline-patched__django__django-12858.json"
           },
           {
@@ -17128,7 +17308,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693467.719752,
+            "mtime": 1796853568.3431447,
             "file": "cline-patched__django__django-12965.json"
           },
           {
@@ -17138,7 +17318,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693489.236194,
+            "mtime": 1796853806.855509,
             "file": "cline-patched__django__django-13012.json"
           },
           {
@@ -17147,8 +17327,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693510.2178636,
+            "has_patch": true,
+            "mtime": 1796853867.7367604,
             "file": "cline-patched__django__django-13023.json"
           },
           {
@@ -17157,8 +17337,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693531.46886,
+            "has_patch": true,
+            "mtime": 1796842262.0803332,
             "file": "cline-patched__django__django-13028.json"
           },
           {
@@ -17167,8 +17347,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693552.7706685,
+            "has_patch": true,
+            "mtime": 1796842946.072514,
             "file": "cline-patched__django__django-13033.json"
           },
           {
@@ -17177,8 +17357,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693573.843408,
+            "has_patch": true,
+            "mtime": 1796843285.6502464,
             "file": "cline-patched__django__django-13089.json"
           },
           {
@@ -17187,8 +17367,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693595.1460135,
+            "has_patch": true,
+            "mtime": 1796843566.712405,
             "file": "cline-patched__django__django-13109.json"
           },
           {
@@ -17197,8 +17377,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693615.8850062,
+            "has_patch": true,
+            "mtime": 1796844336.819498,
             "file": "cline-patched__django__django-13112.json"
           },
           {
@@ -17207,8 +17387,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693636.6823823,
+            "has_patch": true,
+            "mtime": 1796846026.9459887,
             "file": "cline-patched__django__django-13121.json"
           },
           {
@@ -17217,8 +17397,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693657.9544396,
+            "has_patch": true,
+            "mtime": 1796846693.0664618,
             "file": "cline-patched__django__django-13128.json"
           },
           {
@@ -17228,7 +17408,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693679.0833735,
+            "mtime": 1796854166.9467275,
             "file": "cline-patched__django__django-13158.json"
           },
           {
@@ -17238,7 +17418,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693699.946098,
+            "mtime": 1796854407.1524565,
             "file": "cline-patched__django__django-13195.json"
           },
           {
@@ -17248,7 +17428,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693721.1067128,
+            "mtime": 1796854647.3738394,
             "file": "cline-patched__django__django-13212.json"
           },
           {
@@ -17258,7 +17438,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693745.2800314,
+            "mtime": 1796854887.5276527,
             "file": "cline-patched__django__django-13279.json"
           },
           {
@@ -17268,7 +17448,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693771.508649,
+            "mtime": 1796855127.5115576,
             "file": "cline-patched__django__django-13297.json"
           },
           {
@@ -17278,7 +17458,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693795.5651524,
+            "mtime": 1796855367.8488393,
             "file": "cline-patched__django__django-13315.json"
           },
           {
@@ -17288,7 +17468,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693816.7055893,
+            "mtime": 1796855605.9692123,
             "file": "cline-patched__django__django-13343.json"
           },
           {
@@ -17298,7 +17478,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693837.4361815,
+            "mtime": 1796855846.1757882,
             "file": "cline-patched__django__django-13344.json"
           },
           {
@@ -17308,7 +17488,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693861.2703872,
+            "mtime": 1796856086.2756789,
             "file": "cline-patched__django__django-13346.json"
           },
           {
@@ -17317,8 +17497,8 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796693885.6483016,
+            "has_patch": true,
+            "mtime": 1796857887.3722258,
             "file": "cline-patched__django__django-13363.json"
           },
           {
@@ -17328,7 +17508,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693908.633008,
+            "mtime": 1796858127.5318694,
             "file": "cline-patched__django__django-13401.json"
           },
           {
@@ -17338,7 +17518,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693929.180636,
+            "mtime": 1796858487.6681616,
             "file": "cline-patched__django__django-13406.json"
           },
           {
@@ -17348,7 +17528,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693950.1440291,
+            "mtime": 1796858967.9205523,
             "file": "cline-patched__django__django-13410.json"
           },
           {
@@ -17358,7 +17538,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693971.1332836,
+            "mtime": 1796859208.0156965,
             "file": "cline-patched__django__django-13417.json"
           },
           {
@@ -17368,7 +17548,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796693992.2021756,
+            "mtime": 1796859448.0734117,
             "file": "cline-patched__django__django-13449.json"
           },
           {
@@ -17378,7 +17558,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796694014.331298,
+            "mtime": 1796859688.2109094,
             "file": "cline-patched__django__django-13512.json"
           },
           {
@@ -17388,7 +17568,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796694035.2478433,
+            "mtime": 1796859928.2449193,
             "file": "cline-patched__django__django-13513.json"
           },
           {
@@ -17398,7 +17578,7 @@
             "total_tokens": 0,
             "n_api_calls": 0,
             "has_patch": false,
-            "mtime": 1796694056.3836877,
+            "mtime": 1796860168.4018993,
             "file": "cline-patched__django__django-13516.json"
           },
           {
@@ -17407,18 +17587,18 @@
             "output_tokens": 0,
             "total_tokens": 0,
             "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796694077.3102787,
+            "has_patch": true,
+            "mtime": 1796860225.589899,
             "file": "cline-patched__django__django-13551.json"
           },
           {
             "instance_id": "django__django-13568",
-            "input_tokens": 0,
-            "output_tokens": 0,
-            "total_tokens": 0,
-            "n_api_calls": 0,
-            "has_patch": false,
-            "mtime": 1796694098.1936135,
+            "input_tokens": 131277,
+            "output_tokens": 3439,
+            "total_tokens": 134716,
+            "n_api_calls": 12,
+            "has_patch": true,
+            "mtime": 1796860528.6019137,
             "file": "cline-patched__django__django-13568.json"
           },
           {
@@ -18220,45 +18400,45 @@
   "key_mcnemar": [
     {
       "label": "arm0 vs arm8",
-      "b": 10,
-      "c": 24,
-      "chi2": 5.765,
-      "p": 0.0164
+      "b": 19,
+      "c": 15,
+      "chi2": 0.471,
+      "p": 0.4927
     },
     {
       "label": "arm1 vs arm8",
-      "b": 10,
-      "c": 26,
-      "chi2": 7.111,
-      "p": 0.0077
+      "b": 24,
+      "c": 18,
+      "chi2": 0.857,
+      "p": 0.3545
     },
     {
       "label": "arm2 vs arm8",
-      "b": 54,
-      "c": 25,
-      "chi2": 10.646,
-      "p": 0.0011
+      "b": 67,
+      "c": 21,
+      "chi2": 24.045,
+      "p": 0.0
     },
     {
       "label": "arm3 vs arm8",
-      "b": 9,
-      "c": 26,
-      "chi2": 8.257,
-      "p": 0.0041
+      "b": 17,
+      "c": 21,
+      "chi2": 0.421,
+      "p": 0.5164
     },
     {
       "label": "arm4 vs arm8",
-      "b": 33,
-      "c": 24,
-      "chi2": 1.421,
-      "p": 0.2332
+      "b": 72,
+      "c": 13,
+      "chi2": 40.953,
+      "p": 0.0
     },
     {
       "label": "arm5 vs arm8",
-      "b": 22,
-      "c": 25,
-      "chi2": 0.191,
-      "p": 0.6617
+      "b": 36,
+      "c": 12,
+      "chi2": 12.0,
+      "p": 0.0005
     },
     {
       "label": "arm6 vs arm8",
@@ -18276,80 +18456,80 @@
     },
     {
       "label": "arm0 vs arm4 (policy)",
-      "b": 24,
-      "c": 47,
-      "chi2": 7.451,
-      "p": 0.0063
+      "b": 14,
+      "c": 69,
+      "chi2": 36.446,
+      "p": 0.0
     },
     {
       "label": "arm1 vs arm5 (policy)",
-      "b": 16,
-      "c": 29,
-      "chi2": 3.756,
-      "p": 0.0526
+      "b": 13,
+      "c": 31,
+      "chi2": 7.364,
+      "p": 0.0067
     },
     {
       "label": "arm2 vs arm6 (policy)",
-      "b": 20,
-      "c": 21,
-      "chi2": 0.024,
-      "p": 0.8759
+      "b": 30,
+      "c": 14,
+      "chi2": 5.818,
+      "p": 0.0159
     },
     {
       "label": "arm3 vs arm7 (policy)",
-      "b": 12,
-      "c": 40,
-      "chi2": 15.077,
-      "p": 0.0001
+      "b": 22,
+      "c": 37,
+      "chi2": 3.814,
+      "p": 0.0508
     },
     {
       "label": "arm0 vs arm2 (compaction)",
-      "b": 22,
-      "c": 65,
-      "chi2": 21.253,
+      "b": 20,
+      "c": 62,
+      "chi2": 21.512,
       "p": 0.0
     },
     {
       "label": "arm1 vs arm3 (compaction)",
-      "b": 10,
+      "b": 19,
       "c": 9,
-      "chi2": 0.0,
-      "p": 1.0
+      "chi2": 3.571,
+      "p": 0.0588
     },
     {
       "label": "arm4 vs arm6 (compaction)",
-      "b": 23,
-      "c": 44,
-      "chi2": 6.582,
-      "p": 0.0103
+      "b": 39,
+      "c": 10,
+      "chi2": 17.163,
+      "p": 0.0
     },
     {
       "label": "arm5 vs arm7 (compaction)",
-      "b": 7,
-      "c": 21,
-      "chi2": 7.0,
-      "p": 0.0082
+      "b": 33,
+      "c": 20,
+      "chi2": 3.189,
+      "p": 0.0741
     },
     {
       "label": "arm0 vs arm1 (thinking)",
-      "b": 16,
-      "c": 14,
-      "chi2": 0.133,
-      "p": 0.715
+      "b": 17,
+      "c": 19,
+      "chi2": 0.111,
+      "p": 0.7389
     },
     {
       "label": "arm2 vs arm3 (thinking)",
-      "b": 60,
-      "c": 14,
-      "chi2": 28.595,
+      "b": 61,
+      "c": 11,
+      "chi2": 34.722,
       "p": 0.0
     },
     {
       "label": "arm4 vs arm5 (thinking)",
-      "b": 39,
-      "c": 27,
-      "chi2": 2.182,
-      "p": 0.1396
+      "b": 47,
+      "c": 12,
+      "chi2": 20.763,
+      "p": 0.0
     },
     {
       "label": "arm6 vs arm7 (thinking)",
@@ -18362,234 +18542,234 @@
   "all_mcnemar": [
     {
       "label": "arm0 vs arm1",
-      "b": 16,
-      "c": 14,
-      "chi2": 0.133,
-      "p": 0.715
+      "b": 17,
+      "c": 19,
+      "chi2": 0.111,
+      "p": 0.7389
     },
     {
       "label": "arm0 vs arm2",
-      "b": 22,
-      "c": 65,
-      "chi2": 21.253,
+      "b": 20,
+      "c": 62,
+      "chi2": 21.512,
       "p": 0.0
     },
     {
       "label": "arm0 vs arm3",
-      "b": 15,
+      "b": 20,
       "c": 12,
-      "chi2": 0.333,
-      "p": 0.5637
+      "chi2": 2.0,
+      "p": 0.1573
     },
     {
       "label": "arm0 vs arm4",
-      "b": 24,
-      "c": 47,
-      "chi2": 7.451,
-      "p": 0.0063
+      "b": 14,
+      "c": 69,
+      "chi2": 36.446,
+      "p": 0.0
     },
     {
       "label": "arm0 vs arm5",
-      "b": 6,
-      "c": 17,
-      "chi2": 0.0,
-      "p": 0.03468966484069824
+      "b": 10,
+      "c": 30,
+      "chi2": 10.0,
+      "p": 0.0016
     },
     {
       "label": "arm0 vs arm6",
-      "b": 18,
-      "c": 62,
-      "chi2": 24.2,
-      "p": 0.0
+      "b": 22,
+      "c": 48,
+      "chi2": 9.657,
+      "p": 0.0019
     },
     {
       "label": "arm0 vs arm7",
-      "b": 3,
-      "c": 28,
-      "chi2": 20.161,
-      "p": 0.0
+      "b": 19,
+      "c": 26,
+      "chi2": 1.089,
+      "p": 0.2967
     },
     {
       "label": "arm0 vs arm8",
-      "b": 10,
-      "c": 24,
-      "chi2": 5.765,
-      "p": 0.0164
+      "b": 19,
+      "c": 15,
+      "chi2": 0.471,
+      "p": 0.4927
     },
     {
       "label": "arm1 vs arm2",
       "b": 12,
-      "c": 57,
-      "chi2": 29.348,
+      "c": 52,
+      "chi2": 25.0,
       "p": 0.0
     },
     {
       "label": "arm1 vs arm3",
-      "b": 10,
+      "b": 19,
       "c": 9,
-      "chi2": 0.0,
-      "p": 1.0
+      "chi2": 3.571,
+      "p": 0.0588
     },
     {
       "label": "arm1 vs arm4",
-      "b": 11,
-      "c": 36,
-      "chi2": 13.298,
-      "p": 0.0003
+      "b": 8,
+      "c": 61,
+      "chi2": 40.71,
+      "p": 0.0
     },
     {
       "label": "arm1 vs arm5",
-      "b": 16,
-      "c": 29,
-      "chi2": 3.756,
-      "p": 0.0526
+      "b": 13,
+      "c": 31,
+      "chi2": 7.364,
+      "p": 0.0067
     },
     {
       "label": "arm1 vs arm6",
-      "b": 10,
-      "c": 56,
-      "chi2": 32.061,
-      "p": 0.0
-    },
-    {
-      "label": "arm1 vs arm7",
-      "b": 14,
-      "c": 41,
-      "chi2": 13.255,
-      "p": 0.0003
-    },
-    {
-      "label": "arm1 vs arm8",
-      "b": 10,
-      "c": 26,
-      "chi2": 7.111,
-      "p": 0.0077
-    },
-    {
-      "label": "arm2 vs arm3",
-      "b": 60,
-      "c": 14,
-      "chi2": 28.595,
-      "p": 0.0
-    },
-    {
-      "label": "arm2 vs arm4",
-      "b": 41,
-      "c": 21,
-      "chi2": 6.452,
-      "p": 0.0111
-    },
-    {
-      "label": "arm2 vs arm5",
-      "b": 64,
-      "c": 32,
+      "b": 15,
+      "c": 39,
       "chi2": 10.667,
       "p": 0.0011
     },
     {
+      "label": "arm1 vs arm7",
+      "b": 31,
+      "c": 36,
+      "chi2": 0.373,
+      "p": 0.5413
+    },
+    {
+      "label": "arm1 vs arm8",
+      "b": 24,
+      "c": 18,
+      "chi2": 0.857,
+      "p": 0.3545
+    },
+    {
+      "label": "arm2 vs arm3",
+      "b": 61,
+      "c": 11,
+      "chi2": 34.722,
+      "p": 0.0
+    },
+    {
+      "label": "arm2 vs arm4",
+      "b": 14,
+      "c": 27,
+      "chi2": 4.122,
+      "p": 0.0423
+    },
+    {
+      "label": "arm2 vs arm5",
+      "b": 48,
+      "c": 26,
+      "chi2": 6.541,
+      "p": 0.0105
+    },
+    {
       "label": "arm2 vs arm6",
-      "b": 20,
-      "c": 21,
-      "chi2": 0.024,
-      "p": 0.8759
+      "b": 30,
+      "c": 14,
+      "chi2": 5.818,
+      "p": 0.0159
     },
     {
       "label": "arm2 vs arm7",
-      "b": 54,
-      "c": 36,
-      "chi2": 3.6,
-      "p": 0.0578
+      "b": 59,
+      "c": 24,
+      "chi2": 14.759,
+      "p": 0.0001
     },
     {
       "label": "arm2 vs arm8",
-      "b": 54,
-      "c": 25,
-      "chi2": 10.646,
-      "p": 0.0011
+      "b": 67,
+      "c": 21,
+      "chi2": 24.045,
+      "p": 0.0
     },
     {
       "label": "arm3 vs arm4",
-      "b": 13,
-      "c": 39,
-      "chi2": 13.0,
-      "p": 0.0003
+      "b": 7,
+      "c": 70,
+      "chi2": 51.545,
+      "p": 0.0
     },
     {
       "label": "arm3 vs arm5",
-      "b": 16,
-      "c": 30,
-      "chi2": 4.261,
-      "p": 0.039
+      "b": 11,
+      "c": 39,
+      "chi2": 15.68,
+      "p": 0.0001
     },
     {
       "label": "arm3 vs arm6",
-      "b": 11,
-      "c": 58,
-      "chi2": 32.014,
+      "b": 13,
+      "c": 47,
+      "chi2": 19.267,
       "p": 0.0
     },
     {
       "label": "arm3 vs arm7",
-      "b": 12,
-      "c": 40,
-      "chi2": 15.077,
-      "p": 0.0001
+      "b": 22,
+      "c": 37,
+      "chi2": 3.814,
+      "p": 0.0508
     },
     {
       "label": "arm3 vs arm8",
-      "b": 9,
-      "c": 26,
-      "chi2": 8.257,
-      "p": 0.0041
+      "b": 17,
+      "c": 21,
+      "chi2": 0.421,
+      "p": 0.5164
     },
     {
       "label": "arm4 vs arm5",
-      "b": 39,
-      "c": 27,
-      "chi2": 2.182,
-      "p": 0.1396
+      "b": 47,
+      "c": 12,
+      "chi2": 20.763,
+      "p": 0.0
     },
     {
       "label": "arm4 vs arm6",
-      "b": 23,
-      "c": 44,
-      "chi2": 6.582,
-      "p": 0.0103
+      "b": 39,
+      "c": 10,
+      "chi2": 17.163,
+      "p": 0.0
     },
     {
       "label": "arm4 vs arm7",
-      "b": 26,
-      "c": 28,
-      "chi2": 0.074,
-      "p": 0.7855
+      "b": 61,
+      "c": 13,
+      "chi2": 31.135,
+      "p": 0.0
     },
     {
       "label": "arm4 vs arm8",
-      "b": 33,
-      "c": 24,
-      "chi2": 1.421,
-      "p": 0.2332
+      "b": 72,
+      "c": 13,
+      "chi2": 40.953,
+      "p": 0.0
     },
     {
       "label": "arm5 vs arm6",
-      "b": 30,
-      "c": 63,
-      "chi2": 11.71,
-      "p": 0.0006
+      "b": 33,
+      "c": 39,
+      "chi2": 0.5,
+      "p": 0.4795
     },
     {
       "label": "arm5 vs arm7",
-      "b": 7,
-      "c": 21,
-      "chi2": 7.0,
-      "p": 0.0082
+      "b": 33,
+      "c": 20,
+      "chi2": 3.189,
+      "p": 0.0741
     },
     {
       "label": "arm5 vs arm8",
-      "b": 22,
-      "c": 25,
-      "chi2": 0.191,
-      "p": 0.6617
+      "b": 36,
+      "c": 12,
+      "chi2": 12.0,
+      "p": 0.0005
     },
     {
       "label": "arm6 vs arm7",
@@ -18617,30 +18797,25 @@
   "denom": 200,
   "sha256": "77468ac1212e8e4ef3c245354cf224c2bdd37e473cc737456a2094d6bb02e5fb",
   "run_tag": "run3",
-  "generated": "2026-12-09 23:43",
+  "generated": "2026-12-10 07:57",
   "dedup_global": {
-    "records_total": 1782,
-    "records_unique": 1782,
+    "records_total": 1800,
+    "records_unique": 1800,
     "dup_dropped": 0,
-    "all_ok": false,
-    "offenders": [
-      "arm4: 182!=200"
-    ]
+    "all_ok": true,
+    "offenders": []
   },
   "empty_scan": {
     "0": {
-      "total_empty": 118,
-      "ability_fail": 2,
-      "infra": 116,
+      "total_empty": 99,
+      "ability_fail": 4,
+      "infra": 95,
       "cases": [
         "astropy__astropy-14369",
         "astropy__astropy-7671",
         "django__django-11265",
-        "django__django-11276",
         "django__django-11292",
         "django__django-11299",
-        "django__django-11333",
-        "django__django-11400",
         "django__django-11433",
         "django__django-11728",
         "mwaskom__seaborn-3069",
@@ -18660,31 +18835,18 @@
         "pylint-dev__pylint-4661",
         "pylint-dev__pylint-4970",
         "pylint-dev__pylint-6386",
-        "django__django-11790",
-        "django__django-11815",
-        "django__django-11820",
-        "django__django-11848",
-        "django__django-11880",
         "django__django-11885",
         "django__django-11951",
-        "django__django-11964",
-        "django__django-11999",
-        "django__django-12039",
         "django__django-13821",
-        "django__django-12050",
-        "django__django-12125",
         "django__django-13837",
-        "django__django-12143",
         "django__django-12155",
         "django__django-13925",
-        "django__django-12193",
         "django__django-12209",
         "django__django-13933",
         "django__django-12262",
         "django__django-12273",
         "django__django-13964",
         "django__django-12276",
-        "django__django-12304",
         "django__django-14007",
         "django__django-12308",
         "django__django-12325",
@@ -18696,7 +18858,6 @@
         "django__django-12708",
         "django__django-14034",
         "django__django-12713",
-        "django__django-12741",
         "django__django-14053",
         "django__django-12754",
         "django__django-12774",
@@ -18704,8 +18865,6 @@
         "django__django-12858",
         "django__django-12965",
         "django__django-14122",
-        "django__django-13012",
-        "django__django-13023",
         "django__django-14140",
         "django__django-13028",
         "django__django-13033",
@@ -18754,17 +18913,14 @@
       ]
     },
     "1": {
-      "total_empty": 117,
-      "ability_fail": 3,
-      "infra": 114,
+      "total_empty": 95,
+      "ability_fail": 5,
+      "infra": 90,
       "cases": [
         "django__django-11276",
         "django__django-11490",
-        "django__django-11532",
-        "django__django-11551",
         "django__django-11555",
         "django__django-11603",
-        "django__django-11728",
         "psf__requests-1724",
         "pydata__xarray-3095",
         "pydata__xarray-3305",
@@ -18784,28 +18940,14 @@
         "scikit-learn__scikit-learn-10908",
         "scikit-learn__scikit-learn-11310",
         "scikit-learn__scikit-learn-11578",
-        "django__django-11790",
         "django__django-11815",
         "django__django-11820",
-        "django__django-11848",
-        "django__django-11880",
         "django__django-11885",
         "django__django-11951",
-        "django__django-11964",
-        "django__django-11999",
-        "django__django-12039",
         "django__django-13821",
-        "django__django-12050",
-        "django__django-12125",
         "django__django-13837",
-        "django__django-12143",
-        "django__django-12155",
         "django__django-13925",
-        "django__django-12193",
-        "django__django-12209",
         "django__django-13933",
-        "django__django-12262",
-        "django__django-12273",
         "django__django-13964",
         "django__django-12276",
         "django__django-12304",
@@ -18813,14 +18955,9 @@
         "django__django-12308",
         "django__django-12325",
         "django__django-14011",
-        "django__django-12406",
-        "django__django-12419",
         "django__django-14017",
-        "django__django-12663",
         "django__django-12708",
         "django__django-14034",
-        "django__django-12713",
-        "django__django-12741",
         "django__django-14053",
         "django__django-12754",
         "django__django-12774",
@@ -18878,14 +19015,13 @@
       ]
     },
     "2": {
-      "total_empty": 54,
+      "total_empty": 29,
       "ability_fail": 1,
-      "infra": 53,
+      "infra": 28,
       "cases": [
         "astropy__astropy-14598",
         "django__django-11477",
         "django__django-11490",
-        "django__django-11532",
         "django__django-11551",
         "django__django-11555",
         "pydata__xarray-3095",
@@ -18900,54 +19036,28 @@
         "pytest-dev__pytest-10081",
         "pytest-dev__pytest-10356",
         "pytest-dev__pytest-5262",
-        "pytest-dev__pytest-5631",
         "scikit-learn__scikit-learn-10297",
         "scikit-learn__scikit-learn-10844",
         "scikit-learn__scikit-learn-10908",
         "scikit-learn__scikit-learn-11310",
-        "scikit-learn__scikit-learn-11578",
-        "sphinx-doc__sphinx-10466",
         "django__django-13513",
         "django__django-13820",
-        "django__django-13821",
-        "django__django-13837",
-        "django__django-13925",
-        "django__django-13933",
         "django__django-13964",
         "django__django-14007",
         "django__django-14011",
-        "django__django-14017",
-        "django__django-14034",
-        "django__django-14053",
-        "django__django-14089",
-        "django__django-14122",
-        "django__django-14140",
-        "django__django-14155",
-        "django__django-14170",
-        "django__django-14238",
-        "django__django-14311",
-        "django__django-14315",
-        "django__django-14349",
-        "django__django-14351",
-        "django__django-14373",
-        "django__django-14376",
-        "django__django-14404",
         "django__django-14434",
-        "django__django-14493",
         "django__django-14500",
         "django__django-14534"
       ]
     },
     "3": {
-      "total_empty": 117,
+      "total_empty": 100,
       "ability_fail": 0,
-      "infra": 117,
+      "infra": 100,
       "cases": [
         "astropy__astropy-8707",
         "django__django-11433",
-        "django__django-11477",
         "django__django-11490",
-        "django__django-11532",
         "django__django-11551",
         "django__django-11555",
         "django__django-11603",
@@ -18971,33 +19081,19 @@
         "scikit-learn__scikit-learn-10297",
         "sphinx-doc__sphinx-10614",
         "django__django-11790",
-        "django__django-11815",
         "django__django-11820",
-        "django__django-11848",
-        "django__django-11880",
         "django__django-11885",
-        "django__django-11951",
         "django__django-11964",
         "django__django-11999",
-        "django__django-12039",
         "django__django-13821",
-        "django__django-12050",
         "django__django-12125",
         "django__django-13837",
-        "django__django-12143",
-        "django__django-12155",
         "django__django-13925",
-        "django__django-12193",
-        "django__django-12209",
         "django__django-13933",
-        "django__django-12262",
-        "django__django-12273",
         "django__django-13964",
         "django__django-12276",
-        "django__django-12304",
         "django__django-14007",
         "django__django-12308",
-        "django__django-12325",
         "django__django-14011",
         "django__django-12406",
         "django__django-12419",
@@ -19020,7 +19116,6 @@
         "django__django-13028",
         "django__django-13033",
         "django__django-14155",
-        "django__django-13089",
         "django__django-13109",
         "django__django-14170",
         "django__django-13112",
@@ -19063,32 +19158,31 @@
       ]
     },
     "4": {
-      "total_empty": 10,
+      "total_empty": 12,
       "ability_fail": 0,
-      "infra": 10,
+      "infra": 12,
       "cases": [
-        "django__django-11728",
+        "pytest-dev__pytest-10356",
+        "pytest-dev__pytest-5631",
+        "scikit-learn__scikit-learn-10297",
+        "scikit-learn__scikit-learn-10908",
+        "scikit-learn__scikit-learn-11578",
         "django__django-11734",
-        "django__django-11820",
         "django__django-11885",
         "django__django-11999",
         "django__django-13112",
         "django__django-13121",
         "django__django-13158",
-        "django__django-13513",
-        "pytest-dev__pytest-10356"
+        "django__django-13513"
       ]
     },
     "5": {
-      "total_empty": 95,
-      "ability_fail": 2,
-      "infra": 93,
+      "total_empty": 69,
+      "ability_fail": 6,
+      "infra": 63,
       "cases": [
         "astropy__astropy-14508",
-        "django__django-11292",
         "django__django-11299",
-        "django__django-11333",
-        "django__django-11734",
         "matplotlib__matplotlib-14623",
         "matplotlib__matplotlib-20676",
         "mwaskom__seaborn-3069",
@@ -19109,42 +19203,19 @@
         "pytest-dev__pytest-10051",
         "django__django-11820",
         "django__django-13670",
-        "django__django-11848",
-        "django__django-11880",
         "django__django-11885",
         "django__django-13741",
         "django__django-11951",
         "django__django-11964",
         "django__django-13786",
-        "django__django-11999",
-        "django__django-12039",
         "django__django-13794",
-        "django__django-12050",
-        "django__django-12125",
         "django__django-13807",
-        "django__django-12143",
-        "django__django-12155",
         "django__django-13809",
-        "django__django-12193",
         "django__django-13810",
-        "django__django-12209",
-        "django__django-12262",
-        "django__django-12273",
         "django__django-13821",
-        "django__django-12276",
-        "django__django-12304",
         "django__django-13837",
-        "django__django-12308",
-        "django__django-12325",
         "django__django-13925",
-        "django__django-12406",
-        "django__django-12419",
-        "django__django-12663",
-        "django__django-12708",
-        "django__django-12713",
         "django__django-12741",
-        "django__django-12754",
-        "django__django-12774",
         "django__django-12858",
         "django__django-12965",
         "django__django-13012",
@@ -19154,7 +19225,6 @@
         "django__django-13089",
         "django__django-13109",
         "django__django-13112",
-        "django__django-13121",
         "django__django-13128",
         "django__django-13158",
         "django__django-13195",
@@ -19164,6 +19234,7 @@
         "django__django-13315",
         "django__django-13343",
         "django__django-13344",
+        "django__django-13121",
         "django__django-13346",
         "django__django-13363",
         "django__django-13401",
@@ -19190,14 +19261,11 @@
       ]
     },
     "7": {
-      "total_empty": 72,
-      "ability_fail": 1,
-      "infra": 71,
+      "total_empty": 50,
+      "ability_fail": 4,
+      "infra": 46,
       "cases": [
-        "astropy__astropy-7606",
         "django__django-11292",
-        "django__django-11299",
-        "django__django-11333",
         "matplotlib__matplotlib-20676",
         "mwaskom__seaborn-3069",
         "mwaskom__seaborn-3187",
@@ -19218,32 +19286,14 @@
         "pylint-dev__pylint-6386",
         "pytest-dev__pytest-10051",
         "django__django-11848",
-        "django__django-11880",
         "django__django-11885",
-        "django__django-11951",
-        "django__django-11964",
-        "django__django-11999",
-        "django__django-12039",
         "django__django-12050",
         "django__django-12125",
-        "django__django-12143",
-        "django__django-12155",
-        "django__django-12193",
-        "django__django-12209",
-        "django__django-12262",
-        "django__django-12273",
-        "django__django-12276",
-        "django__django-12304",
-        "django__django-12308",
-        "django__django-12325",
         "django__django-14534",
-        "django__django-12406",
         "django__django-12419",
-        "django__django-12663",
+        "django__django-12406",
         "django__django-12708",
         "django__django-12713",
-        "django__django-12754",
-        "django__django-12774",
         "django__django-12858",
         "django__django-12965",
         "django__django-13012",
@@ -19264,14 +19314,13 @@
         "django__django-13343",
         "django__django-13344",
         "django__django-13346",
-        "django__django-13363",
         "django__django-13513"
       ]
     },
     "8": {
-      "total_empty": 98,
+      "total_empty": 77,
       "ability_fail": 6,
-      "infra": 92,
+      "infra": 71,
       "cases": [
         "astropy__astropy-13236",
         "django__django-10554",
@@ -19284,35 +19333,17 @@
         "django__django-12039",
         "django__django-12050",
         "django__django-12125",
-        "django__django-12143",
-        "django__django-12155",
-        "django__django-12193",
         "django__django-12209",
         "django__django-12262",
         "django__django-12273",
-        "django__django-12276",
         "django__django-12304",
         "django__django-12308",
-        "django__django-12325",
-        "django__django-12406",
-        "django__django-12419",
         "django__django-12663",
-        "django__django-12708",
-        "django__django-12713",
-        "django__django-12741",
         "django__django-12754",
         "django__django-12774",
         "django__django-12858",
         "django__django-12965",
         "django__django-13012",
-        "django__django-13023",
-        "django__django-13028",
-        "django__django-13033",
-        "django__django-13089",
-        "django__django-13109",
-        "django__django-13112",
-        "django__django-13121",
-        "django__django-13128",
         "django__django-13158",
         "django__django-13195",
         "django__django-13212",
@@ -19322,7 +19353,6 @@
         "django__django-13343",
         "django__django-13344",
         "django__django-13346",
-        "django__django-13363",
         "django__django-13401",
         "django__django-13406",
         "django__django-13410",
@@ -19331,8 +19361,6 @@
         "django__django-13512",
         "django__django-13513",
         "django__django-13516",
-        "django__django-13551",
-        "django__django-13568",
         "django__django-13569",
         "django__django-13590",
         "django__django-13658",

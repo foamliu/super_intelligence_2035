@@ -17,7 +17,7 @@ from collections import Counter
 BASE = os.path.dirname(os.path.abspath(__file__))
 SVF  = os.path.join(BASE, "swebench_verified_full")
 EVAL_DIR  = os.path.join(SVF, "reports")
-OUT_HTML  = os.path.join(BASE, "..", "..", "reports",
+OUT_HTML  = os.path.join(BASE, "..", "reports",
                          "report_harness_9way_200_run3_zh.html")
 OUT_JSON  = os.path.join(BASE, "reports", "ablation_9way_200_run3_summary.json")
 
