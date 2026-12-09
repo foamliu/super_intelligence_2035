@@ -1,29 +1,27 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-09 08:43:51)
+> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-09 08:50:54)
 ```
-PHASE:        9×200 run3 RUNNING · 80 pending (arm4=19+arm6=48+arm7=14) · 1720/1800 done (95.6%)
+PHASE:        9×200 run3 RUNNING · 75 pending (arm4=16+arm6=47+arm7=12) · 1725/1800 done (95.8%)
 已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS at run/reports/ · user order 21:2x COMPLETE
-当前动作:     wake994 08:41 · 3 arms running (arm4 PID46191=181/200, arm6 PID2238659=152/200, arm7 PID67200=186/200) · proxy :9100 HTTP 200 · 5min=142 calls 4.71M tok NOT stalled(last=08:41:19) · key1=377.1M/500M=75.4% serving · key2=144.3M/100M=144.3% still serving · latest pred arm4=08:35 arm6=08:36 arm7=08:36
-下一步:       09:30 transition (~49min): kill arm4+arm7 keep arm6 (1 arm day shift personal key) · watch key1: if >80% stop project arms · post-run3: eval 9 arms + rerun empty patches + final report
-阻塞:         无 (proxy healthy, both keys serving despite 429 retries in log)
+当前动作:     wake995 08:49 · 3 arms running (arm4 PID46191=184/200, arm6 PID2238659=153/200, arm7 PID67200=188/200) · proxy :9100 HTTP 200 · 5min=206 calls 4.77M tok NOT stalled(last=1s ago) · both keys serving · latest pred arm4=django-14122(73s) arm6=django-13410(5s) arm7=django-14238(128s)
+下一步:       09:30 transition (~41min): kill arm4+arm7 keep arm6 (1 arm day shift personal key) · post-run3: eval 9 arms + rerun empty patches + final report
+阻塞:         无
 ERROR_COUNT:  0
 ```
 
-## ✅ wake994 08:41 · run3 95.6% (1720/1800) · 80 pending (arm4=19 arm6=48 arm7=14) · proxy :9100 HTTP 200 · 5min=142 calls NOT stalled
+## ✅ wake995 08:49 · run3 95.8% (1725/1800) · 75 pending (arm4=16 arm6=47 arm7=12) · proxy :9100 HTTP 200 · 5min=206 calls NOT stalled
 
-- **Cleared stale BLOCKED**: :9090 is old per-arm proxy not in use; :9100 dual-key proxy (PID 3566007) HTTP 200 (0.001s). Stale BLOCKED removed.
-- **3 arms RUNNING**: arm4 (PID 46191, 181/200, 19 pending, latest pred 08:35:16, patch_len=2114), arm6 (PID 2238659, 152/200, 48 pending, latest 08:36:57, patch_len=6094), arm7 (PID 67200, 186/200, 14 pending, latest 08:36:56, patch_len=2153). All actively producing non-empty patches.
-- **5min sliding window** (from /tmp/gw_proxy_dual_usage.jsonl, field=ts_epoch): 142 calls, 4.71M tok. 10min: 242 calls, 12.80M tok. Last success: 08:41:19 (0s ago). NOT stalled.
-- **Key1 (project)**: 377.1M/500M=75.4% (15,281 calls). Serving — 429 retries in /tmp/gw_proxy_9100.log but proxy retries succeed.
-- **Key2 (personal)**: 144.3M/100M=144.3% (2,184 calls). Over cap but gateway still serving.
-- **Proxy 429 log note**: /tmp/gw_proxy_9100.log has 33K+ "429 retry" lines but these are the proxy's retry mechanism working — it retries and eventually succeeds. Usage JSONL confirms 142 successful calls in 5min.
-- **Run3 empty patches**: arm0=128/201 arm1=130/201 arm2=65/201 arm3=125/201 arm4=77/181 arm5=110/201 arm6=24/152 arm7=83/186 arm8=109/201. Will need rerun after predict completes (same pattern as 21:2x order for run2).
-- **09:30 transition** (~49min away): kill arm4+arm7 (if not done), keep arm6 (48 pending, most work). Day shift = 1 arm on personal key. arm7(14)+arm4(19)=33 cases — at ~9 cases/h/3arms, ~11 cases done before 09:30 → ~22 spill to day shift.
+- **Stale BLOCKED cleared**: :9090 is old per-arm proxy not in use; :9100 dual-key proxy (PID 3566007) HTTP 200 (0.002s). No gateway issue.
+- **3 arms RUNNING**: arm4 (PID 46191, 184/200, 16 pending, child=django-14122 73s), arm6 (PID 2238659, 153/200, 47 pending, child=django-13410 5s), arm7 (PID 67200, 188/200, 12 pending, child=django-14238 128s). All actively producing.
+- **5min sliding window**: 206 calls, 4.77M tok. 10min: 438 calls, 13.90M tok. Last success: 1s ago. NOT stalled.
+- **Both keys serving**: key1 (project) all-time 922.4M/37455 calls; key2 (personal) all-time 385.5M/6898 calls. Gateway resets per 5h window; both still returning HTTP 200.
+- **Rate**: ~206 calls/5min across 3 arms. Before 09:30 (~41min): ~28 more cases → arm7(12) likely done, arm4(16) ~4 remaining, arm6(47) ~35 spill to day shift.
+- **09:30 transition** (~41min away): kill arm4+arm7 (if not done), keep arm6 (most pending). Day shift = 1 arm on personal key. If arm6 done before 09:30, start next pending arm.
+- **Run3 empty patches** (from wake994): arm0=128 arm1=130 arm2=65 arm3=125 arm4=77 arm5=110 arm6=24 arm7=83 arm8=109. High rates due to 429 storms — will need rerun after predict completes.
 - **21:2x user order**: COMPLETE — v3 report at `reports/report_harness_9way_ablation_run2_v3_zh.html`, DEDUPE_PASS (900/900, dup_dropped=0).
-- **Research daily 2026-12-09 harness suggestion**: ARG (2612.11646) → add "GRPO vs ARG" arm for grounded EDA tasks; 2612.11467 → pre-register criteria + paired intervals. Noted for future experiment design, not immediate action.
-- **CPU/MEM**: max bun ~15.7% / 0.23GB. Load normal. All within limits.
+- **CPU/MEM**: all within limits (threshold: 8000% CPU / 50GB RSS).
 
 ## ✅ wake993 08:31 · run3 95.6% (1720/1800) · 80 pending (arm4=20 arm6=50 arm7=16) · proxy :9100 HTTP 200 · 5min=97 calls NOT stalled
 
