@@ -9,6 +9,7 @@
 > ⚠️ 首轮（11:3x）`api.semanticscholar.org` 连续返回 `HTTP 429 Too Many Requests`（两次实测）⇒ **S2 未查**，不写估算值；第二轮**未再请求 S2**（仍记为「未查」）。Google Scholar 本机不可达。**不同来源被引数口径不同，禁止跨源比较**。
 >
 > **元数据核验**：标题 / 首次提交日 均取自 arXiv 官方 API（`export.arxiv.org/api/query?id_list=...`，2026-11-11 两轮实测 `HTTP 200` + `application/atom+xml; charset=utf-8`，首轮 4/4、第二轮 4/4 = 累计 8/8）。
+**本轮快照**：累计 **730** 条（**r377 · 2026-12-09 09:0x +4 → 730**（承接 r376 的 #723–#726 = 726；B 轨补「寄存器重定时 / 吞吐性能模型 / 存储冗余可靠性 / 现代解析布局」四处空白，均非 arXiv、OpenAlex+Crossref 双源被引 + DOI，条目级查重 0 命中）：Retiming synchronous circuitry `10.1007/BF01759032`（**1,073** / Crossref 741，Algorithmica 1991，MIT / Defense Engineering Corp；跨组合逻辑搬移寄存器以最小化时钟周期/寄存器数/功耗的时序优化，差分约束 / 最小周期比多项式解，designflow/harness/zhulong）/ Roofline: an insightful visual performance model for multicore architectures `10.1145/1498765.1498785`（**3,539** / Crossref 2,224，Communications of the ACM 2009，LBNL / UC Berkeley；可达 FLOP/s = min(峰值算力, 带宽 × 算术强度)，用算术强度定位 compute-bound vs memory-bound，pretrain/harness/data）/ A case for redundant arrays of inexpensive disks (RAID) `10.1145/50202.50214`（**1,851** / Crossref 1,278，SIGMOD 1988，UC Berkeley；RAID 1–5 冗余配方 + MTTF/MTTDL 独立故障可靠性分析，data/harness）/ ePlace: Electrostatics-Based Placement Using Fast Fourier Transform and Nesterov's Method `10.1145/2699873`（**228** / Crossref 173，ACM TODAES 2015，UCSD / NCHU / Cadence；把 cell 当带电粒子求静电平衡，Poisson 方程 FFT 求解 + Nesterov 加速梯度做密度驱动全局布局，RePlAce/OpenROAD 现代解析布局方法学源头，Crossref<500 但按「方法论常青/本领域权威」收，designflow/zhulong/harness）；本轮归属：designflow +2 · zhulong +2 · harness +4 · data +2 · pretrain +1 · posttrain/vision/SLM 各 +0）
 **本轮快照**：累计 **726** 条（**r376 · 2026-12-09 06:0x +4 → 726**（承接 r375 的 #719–#722 = 722；B 轨补「组合 ATPG(PODEM/FAN) / 器件级功率-延迟模型(α 幂律) / 时钟分布网络」三处真空白，均非 arXiv、OpenAlex+Crossref 双源被引 + DOI，条目级查重 0 命中）：An Implicit Enumeration Algorithm to Generate Tests for Combinational Logic Circuits〔PODEM〕`10.1109/tc.1981.1675757`（**1,146** / Crossref 841，IEEE Trans. Computers 1981，IBM；path-oriented decision making 隐式枚举 + 从目标回溯到 PI，组合 ATPG 经典，designflow/harness/zhulong）/ On the Acceleration of Test Generation Algorithms〔FAN〕`10.1109/tc.1983.1676174`（**812** / Crossref 593，IEEE Trans. Computers 1983，Osaka/NEC；多次回溯 + 唯一敏化 + head line，把回溯停在 fanout 主干，ATPG 加速，designflow/zhulong/harness）/ Alpha-Power Law MOSFET Model and its Applications to CMOS Inverter Delay `10.1109/4.52187`（**1,834** / Crossref 1,309，IEEE JSSC 1990，Toshiba/UC Berkeley；α 幂律迁移率退化 + 统一延迟/功耗公式，早期时序-功耗估算，designflow/harness/data）/ Clock distribution networks in synchronous digital integrated circuits `10.1109/5.929649`（**528** / Crossref 362，Proc. IEEE 2001，U Rochester；H-tree/mesh/grid、skew/jitter、缓冲与 gating 的系统综述，时钟树/CTS 方法学常青，Crossref<500 但 OpenAlex>500、按「方法论常青/本领域权威」收，designflow/zhulong/harness）；本轮归属：designflow +4 · harness +4 · zhulong +3 · data +1 · pretrain/posttrain/vision/SLM 各 +0）
 **本轮快照（前一）**：累计 **722** 条（**r375 · 2026-12-09 03:0x +4 → 722**（承接 r374 的 #716–#718 = 718；B 轨补「存储可靠性/ECC / 可测性设计(扫描) / 电路仿真(SPICE2) / 时序 ATPG」四处真空白，均非 arXiv、OpenAlex+Crossref 双源被引 + DOI，条目级查重 0 命中）：Error Detecting and Error Correcting Codes〔Hamming〕`10.1002/j.1538-7305.1950.tb00463.x`（**7,517** / Crossref 4,498，Bell System Technical Journal 1950，Bell Labs；校验矩阵 + 最小汉明距离 + 单纠双检 SECDED 前身，ECC/存储可靠性源头，data/harness）/ A Logic Design Structure for LSI Testability〔LSSD〕`W2004437077`（**794**〔1988 重印 DOI `10.1145/62882.62924` 被引 30，同一工作不叠计〕，DAC 1977，IBM；扫描链 + 电平敏感无竞争时钟，DFT 奠基，designflow/harness/zhulong）/ The Simulation of MOS Integrated Circuits Using SPICE2 `10.21236/ada606827`（**363** / Crossref 231，UC Berkeley ERL M80/7 报告 1980；MNA + Newton-Raphson + 瞬态积分仿真 MOS 电路，补模拟/晶体管级仿真空白，designflow/harness/data）/ HITEC: A Test Generation Package for Sequential Circuits `10.1109/edac.1991.206393`（**573** / Crossref 509，EDAC 1991，UIUC；逆向时间处理 + 支配/必要赋值 + 静动态学习，时序 ATPG 经典基线，designflow/zhulong/harness）；本轮归属：designflow +4 · harness +4 · zhulong +2 · data +2 · pretrain/posttrain/vision/SLM 各 +0）
 **本轮快照（前一）**：累计 **718** 条（**r374 · 2026-12-09 00:0x +3 → 718**（承接 r373 的 #713–#715 = 715；B 轨补「ATPG 测试生成 / 网表划分 / 版图压缩」三处 EDA 验证-物理真空白，三篇均**非 arXiv**、OpenAlex + Crossref 双源被引 + DOI，条目级查重 0 命中）：Diagnosis of Automata Failures: A Calculus and a Method〔D-algorithm〕`10.1147/rd.104.0278`（**1,013** / Crossref 641，IBM J. Research and Development 1966，IBM Research；D 立方体代数 + D-drive/一致性/回溯的组合电路 ATPG 奠基，designflow/harness/zhulong）/ A Linear-Time Heuristic for Improving Network Partitions〔FM〕`10.1109/dac.1982.1585498`（**2,749** / Crossref 1,230，DAC 1982，General Electric；线性时间 min-cut 划分 + 增益桶数据结构，designflow/zhulong/harness）/ An Algorithm to Compact a VLSI Symbolic Layout with Mixed Constraints〔Liao-Wong〕`10.1109/tcad.1983.1270022`（**127** / Crossref 77，IEEE TCAD 1983，IBM Research；约束图最长路径 + 支持下界/上界/等式混合约束的一维符号版图压缩，被引<500 按「开创范式/本领域权威」收，designflow/zhulong/harness）；本轮归属：designflow +3 · zhulong +3 · harness +3 · pretrain/posttrain/vision/data 各 +0）
@@ -12043,3 +12044,63 @@
 | 与我们工作的关系 | **designflow（主 · 时钟树/CTS 类题的 skew/jitter 预算与拓扑 ground truth）/ zhulong（次 · 物理设计类评测基线）/ harness（次 · 可判分的 skew/插损断言）**。<b>动作</b>：① CTS 类 EDA 题「skew 预算、插入延迟、拓扑选择」的判分可参照本综述的 skew/jitter 分解与 H-tree/mesh 权衡语义；② 与已收 #709 精确零偏斜 CTS 路由、#712 HotSpot 热模型、#725 α 幂律延迟模型互补，覆盖「时钟分布」从拓扑到偏斜预算的方法链；③ 判分时把「skew/jitter 是否落在声明预算内」写成显式数值断言。 |
 | 首次收录 | **2026-12-09**（r376 · 06:0x） |
 | 核验状态 | OpenAlex **`200`**（528；article，Proceedings of the IEEE；2001；U Rochester）+ Crossref **`200`**（362，2001）+ DOI `10.1109/5.929649`；无 arXiv；PDF 因 IEEE 付费墙**未取**（一句话贡献据 OpenAlex/Crossref 题名 + 时钟分布网络公认表述，未据原文逐字核数）；条目级查重 0 命中。 |
+
+## 727. Retiming synchronous circuitry（寄存器重定时 · 时序优化）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Retiming synchronous circuitry |
+| 作者（前 3） | Charles E. Leiserson · James B. Saxe（**共 2 位**；Massachusetts Institute of Technology · Defense Engineering Corporation〔OpenAlex 机构核〕） |
+| 年份 | **1991**（Algorithmica, Vol. 6） |
+| 会议 / 期刊 | **Algorithmica**（OpenAlex source；Crossref 题名一致） |
+| 被引数 | **1,073**（OpenAlex `10.1007/BF01759032`，查询日 **2026-12-09**；Crossref `is-referenced-by-count` = 741） |
+| arXiv / DOI | 无 arXiv（1991 年）｜DOI <https://doi.org/10.1007/BF01759032> |
+| 一句话贡献 | 系统化**寄存器重定时（retiming）**：在不改变电路功能的前提下把寄存器跨组合逻辑前后**搬移**，以**最小化时钟周期**（或减少寄存器数/功耗）。把「时钟周期能否压到 T」转化为**差分约束 / 最小周期比（minimum cycle ratio）**问题并给出多项式算法；是时序优化与「用寄存器换延迟」方法学的奠基工作。 |
+| 与我们工作的关系 | **designflow（主 · 时序优化/重定时类题的 ground truth + 等价性判据）/ harness（次 · 重定时后顺序等价的可判分断言）/ zhulong（次 · 时序优化消融）**。<b>动作</b>：① 重定时类题可用其「最优时钟周期界」作为可执行判分（判「T ≤ 最优」而不只是跑通）；② 判分须含**行为等价**检查（含初始状态/retimed state mapping），否则「功能不同但时序等价」会被误判为过；③ 多周期路径 / 现代多 Vt + clock gating 下经典单位延迟假设需显式声明，否则界不可直接套。 |
+| 首次收录 | **2026-12-09**（r377 · 09:0x） |
+| 核验状态 | OpenAlex **`200`**（1,073；article，Algorithmica；1991；MIT / Defense Engineering Corporation）+ Crossref **`200`**（741，1991）+ DOI `10.1007/BF01759032`；无 arXiv；OpenAlex **无** `abstract_inverted_index`；PDF 因 Springer 付费墙**未取**（一句话贡献据题名 + 重定时公认表述，未据原文逐字核数）；条目级查重 0 命中。 |
+
+## 728. Roofline: an insightful visual performance model for multicore architectures（Roofline · 吞吐性能模型）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Roofline: an insightful visual performance model for multicore architectures |
+| 作者（前 3） | Samuel Williams · Andrew S. Waterman · David A. Patterson（**共 3 位**；Lawrence Berkeley National Laboratory · UC Berkeley · UC Berkeley〔OpenAlex 机构核〕） |
+| 年份 | **2009**（Communications of the ACM, Vol. 52, No. 4） |
+| 会议 / 期刊 | **Communications of the ACM**（OpenAlex source；Crossref 题名一致） |
+| 被引数 | **3,539**（OpenAlex `10.1145/1498765.1498785`，查询日 **2026-12-09**；Crossref `is-referenced-by-count` = 2,224） |
+| arXiv / DOI | 无 arXiv（2009 年 CACM）｜DOI <https://doi.org/10.1145/1498765.1498785> |
+| 一句话贡献 | 提出 **Roofline 性能模型**：把可达到的算力上界写成 **min(峰值算力, 内存带宽 × 算术强度)**——以「算术强度（FLOP/byte）」为横轴、性能为纵轴的「屋顶线」图，直观判定一个 kernel 处于**compute-bound 还是 memory-bound**、离屋顶还有多少可优化空间。是把「性能优化该往哪使劲」量化的经典模型。 |
+| 与我们工作的关系 | **pretrain（主 · 训练/推理吞吐 roofline 判定 compute-bound vs memory-bound）/ harness（次 · 吞吐/成本口径一致性）/ data（次 · 数据搬运与访存强度）**。<b>动作</b>：① 报 tok/s 时给出算术强度并标出在 roofline 上的位置，区分「算力受限」还是「带宽受限」，避免把访存瓶颈误当模型弱；② KV-cache 量化（FP16→int8）会改 bytes 轴 → 跨拐点，须在口径里写清按逐层流量还是整模型 footprint；③ ceiling 按 kernel 还是端到端模型计算须显式声明（多核流水每 kernel 近最优但整模型可远离可达界）。 |
+| 首次收录 | **2026-12-09**（r377 · 09:0x） |
+| 核验状态 | OpenAlex **`200`**（3,539；article，Communications of the ACM；2009；LBNL / UC Berkeley；有 `abstract_inverted_index`）+ Crossref **`200`**（2,224，2009）+ DOI `10.1145/1498765.1498785`；无 arXiv；PDF 因 ACM 付费墙**未取**（一句话贡献据 OpenAlex 摘要 + roofline 公认表述）；条目级查重 0 命中。 |
+
+## 729. A case for redundant arrays of inexpensive disks (RAID)（RAID · 存储冗余与可靠性）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | A case for redundant arrays of inexpensive disks (RAID) |
+| 作者（前 3） | David A. Patterson · Garth A. Gibson · Randy Howard Katz（**共 3 位**；University of California, Berkeley〔OpenAlex 机构核〕） |
+| 年份 | **1988**（ACM SIGMOD International Conference on Management of Data） |
+| 会议 / 期刊 | **ACM SIGMOD**（OpenAlex source；Crossref 题名一致） |
+| 被引数 | **1,851**（OpenAlex `10.1145/50202.50214`，查询日 **2026-12-09**；Crossref `is-referenced-by-count` = 1,278） |
+| arXiv / DOI | 无 arXiv（1988 年）｜DOI <https://doi.org/10.1145/50202.50214> |
+| 一句话贡献 | 提出并论证 **RAID（廉价磁盘冗余阵列）**：用 **striping + parity / mirroring** 把多块廉价盘组成不同冗余级别（RAID 1–5），在成本/可靠性/性能间权衡；给出 **MTTF / MTTDL（平均数据丢失时间）**分析，论证「多块廉价盘阵列」在性价比与可靠性上可胜过单块昂贵大盘。是存储冗余与可靠性建模的奠基文献。 |
+| 与我们工作的关系 | **data（主 · 存储冗余/可靠性建模与故障口径）/ harness（次 · 存储类评测的正确性口径）**。<b>动作</b>：① 讨论 NAND/SSD 冗余与寿命时可引其 RAID 级别与 MTTDL 框架作基线；② 其**独立故障假设**在磨损均衡 / 擦写寿命限制下失效（故障时间相关），引用时须补「相关故障」修正，不可直接套 MTTDL；③ parity 下沉到 SSD 控制器（FTL）时「失败单元」改变，造题/评测须声明失败单元是盘还是块。 |
+| 首次收录 | **2026-12-09**（r377 · 09:0x） |
+| 核验状态 | OpenAlex **`200`**（1,851；article，SIGMOD；1988；UC Berkeley；有 `abstract_inverted_index`）+ Crossref **`200`**（1,278，1988；SIGMOD '88 proceedings）+ DOI `10.1145/50202.50214`；无 arXiv；PDF 因 ACM 付费墙**未取**（一句话贡献据 OpenAlex 摘要 + RAID 公认表述）；条目级查重 0 命中。 |
+
+## 730. ePlace: Electrostatics-Based Placement Using Fast Fourier Transform and Nesterov's Method（ePlace · 静电学解析布局）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | ePlace: Electrostatics-Based Placement Using Fast Fourier Transform and Nesterov's Method |
+| 作者（前 3） | Jingwei Lu · Pengwen Chen · Chin-Chih Chang（**共 7 位**；University of California San Diego · National Chung Hsing University · Cadence Design Systems〔OpenAlex 机构核〕） |
+| 年份 | **2015**（ACM Transactions on Design Automation of Electronic Systems, Vol. 20） |
+| 会议 / 期刊 | **ACM TODAES**（OpenAlex source；Crossref 题名一致） |
+| 被引数 | **228**（OpenAlex `10.1145/2699873`，查询日 **2026-12-09**；Crossref `is-referenced-by-count` = 173；Crossref<500 但按「方法论常青 / 本领域权威」收——RePlAce / OpenROAD 现代解析布局方法学源头） |
+| arXiv / DOI | 无 arXiv（2015 年）｜DOI <https://doi.org/10.1145/2699873> |
+| 一句话贡献 | 把布局单元视作**带电粒子**，用**静电平衡**（密度 = 电荷、势能可微）来建模密度驱动的全局布局：Poisson 方程用 **FFT** 快速求解，再用 **Nesterov 加速梯度**优化线长 + 密度；可扩展到大设计并支持混合尺寸。是 **RePlAce / OpenROAD** 现代解析布局器的算法源头。 |
+| 与我们工作的关系 | **designflow（主 · 布局题与 OpenROAD 基线一致性）/ zhulong（次 · 物理设计消融）/ harness（次 · 布局合法性 + HPWL/密度判分）**。<b>动作</b>：① designflow 若用 OpenROAD/RePlAce 出基线，其密度溢出与 HPWL 语义即来自 ePlace 的静电学 + Fourier 表述，判分须与之一致；② 布局类题判「合法（无重叠、在版图内）+ HPWL ≤ 基线 + 密度达目标」，并声明基线复现的是哪个 placer；③ 与已收 #702 GORDIAN（解析二次规划布局）互补，覆盖「经典解析布局 → 现代静电学布局」方法链。 |
+| 首次收录 | **2026-12-09**（r377 · 09:0x） |
+| 核验状态 | OpenAlex **`200`**（228；article，ACM TODAES；2015；UCSD / NCHU / Cadence；有 `abstract_inverted_index`）+ Crossref **`200`**（173，2015）+ DOI `10.1145/2699873`；无 arXiv；PDF 因 ACM 付费墙**未取**（一句话贡献据 OpenAlex 摘要 + ePlace 公认表述）；条目级查重 0 命中。 |

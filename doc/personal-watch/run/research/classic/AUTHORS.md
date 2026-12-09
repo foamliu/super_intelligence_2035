@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-09 09:0x · r377 · 09:00 时窗）**：作者 **698** 人（编号最大 **698**，本轮 **+5**：Charles E. Leiserson〔MIT CSAIL，重定时 #727 一作；`cel@csail.mit.edu` MIT CSAIL 官方 person 页明文 A 级，已发信 #308〕/ David A. Patterson〔UC Berkeley EECS emeritus，Roofline #728 资深 + RAID #729 一作；`pattrsn@cs.berkeley.edu` Berkeley EECS 官方页明文 A 级，已发信 #309〕/ Garth A. Gibson〔CMU / Vector Institute，RAID #729 二作；主页未核、邮箱不猜待跟踪〕/ Randy H. Katz〔UC Berkeley EECS，RAID #729 三作；`randy@cs.berkeley.edu` Berkeley EECS 官方页明文 A 级，已发信 #310〕/ Jingwei Lu〔UCSD，ePlace #730 一作；邮箱未核不猜待跟踪〕；X 均未找到不猜）· X 已核验 **239**（+0）· 已发信 **310**（本轮 **+3**：#308 Leiserson / #309 Patterson / #310 Katz，均英文，`SENT OK`；今日 **7/12**）· 实质回信 **14 封 / 13 位作者**（发出口径 14/310 ≈**4.52%**；IMAP 只读 INBOX **99**，`SINCE 08-Dec-2026` = 8 全已知，[97] Xiaobo Chen「明日回复」仍承接待答 ⇒ **0 新实质回信、0 新退信**）· 自动 1 · 退信 **24** · 无应答(>14d) 32 · 未到期 **239**（#308/#309/#310 +3）⇒ 实质14+自动1+退信24+无应答32+未到期239=**310** ✔
 > **当前计数（2026-12-09 06:0x · r376 · 06:00 时窗）**：作者 **693** 人（编号最大 **693**，本轮 **+4**：Prabhakar Goel〔IBM，PODEM 独著；历史作者，无现邮箱〕/ Hideo Fujiwara〔Osaka/NEC → NAIST，FAN 一作；`isw3.naist.jp/~fujiwara/` 实测 404 ⇒ 邮箱未核待跟踪〕/ Takayasu Sakurai〔Toshiba/UTokyo IIS，α 幂律一作；`iis.u-tokyo.ac.jp/~sakurai/` 实测 404 ⇒ 待跟踪〕/ Eby G. Friedman〔U Rochester，时钟分布综述独著；`eby.friedman@rochester.edu` 官方院系页明文 A 级，已发信 #307〕；X 均未找到不猜）· X 已核验 **239**（+0）· 已发信 **307**（本轮 **+1**：**#307 Eby G. Friedman**〔时钟分布 #726，英文 **176 词**，`eby.friedman@rochester.edu` A 级，`SENT OK 06:0x`〕；另**回复 Satyam Rai 致谢 + 追问 1 封**〔非新请教信、不计 #〕；今日 **4/12**）· 实质回信 **14 封 / 13 位作者**（发出口径 14/307 ≈**4.56%**；IMAP 只读 INBOX **99**，`SINCE 09-Dec-2026` = 2 均已知〔[98] Satyam Rai 已摘录 + [99] Facebook 提醒非学术〕⇒ **0 新实质回信、0 新退信**）· 自动 1 · 退信 **24** · 无应答(>14d) 32 · 未到期 **236**（#307 未到期 +1）⇒ 实质14+自动1+退信24+无应答32+未到期236=**307** ✔
 > **当前计数（2026-12-09 03:0x · r375 · 03:00 时窗）**：作者 **689** 人（编号最大 **689**，本轮 **+6**：Richard W. Hamming〔Bell Labs，ECC 独著；历史作者、1998 逝世，无现邮箱〕/ Edward B. Eichelberger〔IBM，LSSD 一作〕/ T.W. Williams〔IBM，LSSD 二作，与 #119 Samuel Williams **非同一人**〕/ Andrei Vladimirescu〔UC Berkeley ERL，SPICE2 一作；主页 `404`〕/ T.M. Niermann〔UIUC，HITEC 一作〕/ Janak H. Patel〔UIUC，HITEC 资深；目录页 `200` 但无明文邮箱 ⇒ 待跟踪不猜〕；X 均未找到不猜）· X 已核验 **239**（+0）· 已发信 **306**（本轮 **+0**：六位经典作者均无当前明文邮箱 ⇒ 只建档不发；今日 **3/12**）· 🆕 实质回信 **+1**（Satyam Rai／CalKV `2612.11620`〔#306〕技术回信，摘录 `replies/2612.11620.md`）⇒ 实质回信 **14 封 / 13 位作者**（发出口径 14/306 ≈**4.58%**；IMAP 只读 INBOX **98**，`SINCE 08-Dec-2026` 全已知：[90] Chengxi Li〔recruit〕/ [92][93] 已摘录 / [94] 招行营销 / [95] 退信 / [96] Facebook 营销 / [97] Xiaobo Chen 承接 / 🆕 [98] Satyam Rai 实质回信）· 自动 1 · 退信 **24** · 无应答(>14d) 32 · 未到期 **235**（Satyam Rai 由未到期迁出）⇒ 14+1+24+32+235=**306** ✔
 > **当前计数（2026-12-09 00:0x · r374 · 00:00 时窗）**：作者 **683** 人（编号最大 **683**，本轮 **+6**：J. Paul Roth〔IBM Research，D-algorithm 独著；无当前邮箱〕/ Charles M. Fiduccia〔GE，FM 一作；无明文邮箱〕/ Yuh-Zen Liao〔IBM Research，版图压缩一作；无明文邮箱〕/Chengzhu Zhang〔CUFE，四跑综合 `2612.11467` 对应作者；`chase.z.zhang@gmail.com` PDF 明文 A 级，已发信 #304〕/ Jinyuan Zhang〔Hubei Univ，ARG `2612.11646`；`jinyuanzhang@stu.hubu.edu.cn` PDF 明文 A 级，已发信 #305〕/ Satyam Rai〔CalKV `2612.11620`；`satyamrai@kyouma45.com` PDF 明文 A 级，已发信 #306〕；X 均未找到不猜）· X 已核验 **239**（+0）· 已发信 **306**（本轮 **+3**：#304/#305 中文、#306 英文，`SENT OK`；今日 **3/12**）· 实质回信 **13 封 / 12 位作者**（发出口径 13/306 ≈**4.25%**；IMAP 只读 INBOX **97**，`SINCE 08-Dec-2026` = 6 全已知，[97] Xiaobo Chen 承接待答 ⇒ **0 新实质回信、0 新退信**）· 自动 1 · 退信 **24** · 无应答(>14d) 32 · 未到期 **236** ⇒ 13+1+24+32+236=**306** ✔
@@ -9558,3 +9559,68 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **已发信（#307，2026-12-09 06:0x）** |
 | 备注 | 价值点：**时钟分布 / CTS（skew/jitter 预算、H-tree vs mesh）** → serves **designflow / zhulong / harness**；信侧重「经典论文启发 + 可判分的 skew 分解/gating 口径」，非追问新论文。 |
+
+### 694. Charles E. Leiserson（`语言=英文(判据=英文姓名族属+美国机构 MIT)`）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Charles E. Leiserson（`语言=英文(判据=英文姓名族属+美国机构 MIT CSAIL)`） |
+| 机构 | Massachusetts Institute of Technology, CSAIL（Cambridge, MA；OpenAlex 机构核） |
+| 代表论文 | Retiming synchronous circuitry（Algorithmica 1991，B 轨 #727，**一作**）；Cilk / cache-oblivious 算法（背景） |
+| 邮箱 | `cel@csail.mit.edu`（**A 级**；MIT CSAIL 官方 person 页 `https://www.csail.mit.edu/person/charles-e-leiserson` 明文，实测 `HTTP 200`，2026-12-09） |
+| 主页 | <https://people.csail.mit.edu/cel/>（`HTTP 200`） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **已发信（#308，2026-12-09 09:0x）** |
+| 备注 | 价值点：**寄存器重定时 / 时序优化（最优时钟周期界 + 顺序等价）** → serves **designflow / harness / zhulong**；信侧重「经典论文启发 + 可判分的等价/多周期口径」，非追问新论文。 |
+
+### 695. David A. Patterson（`语言=英文(判据=英文姓名族属+美国机构 UC Berkeley)`）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | David A. Patterson（`语言=英文(判据=英文姓名族属+美国机构 UC Berkeley)`） |
+| 机构 | University of California, Berkeley, EECS（emeritus；OpenAlex 机构核） |
+| 代表论文 | Roofline（CACM 2009，B 轨 #728，**三作/资深**）；A case for RAID（SIGMOD 1988，B 轨 #729，**一作**） |
+| 邮箱 | `pattrsn@cs.berkeley.edu`（**A 级**；Berkeley EECS 官方 faculty 页 `https://www2.eecs.berkeley.edu/Faculty/Homepages/patterson.html` 明文，实测 `HTTP 200`，2026-12-09） |
+| 主页 | <https://people.eecs.berkeley.edu/~pattrsn/>（`HTTP 200`） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **已发信（#309，2026-12-09 09:0x）** |
+| 备注 | 价值点：**吞吐性能模型（Roofline）+ 存储冗余可靠性（RAID）** → serves **pretrain / harness / data**；信侧重「Roofline 在 LLM KV-cache 场景的适用性（bytes 轴/ceiling 粒度/recompute）」，非追问新论文。 |
+
+### 696. Garth A. Gibson（`语言=英文(判据=英文姓名族属+美国机构 CMU)`）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Garth A. Gibson（`语言=英文(判据=英文姓名族属+美国机构 CMU / Vector Institute)`） |
+| 机构 | Carnegie Mellon University / Vector Institute（Pittsburgh；OpenAlex 机构核 RAID 时为 UC Berkeley） |
+| 代表论文 | A case for RAID（SIGMOD 1988，B 轨 #729，**二作**） |
+| 邮箱 | 未核（本轮未取当前主页；不猜） |
+| 主页 | 未核 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（仅建档）** |
+| 备注 | 价值点：**存储冗余/可靠性（RAID）** → serves **data / harness**；因本轮发信额已用 3 封（Leiserson/Patterson/Katz），仅建档。 |
+
+### 697. Randy H. Katz（`语言=英文(判据=英文姓名族属+美国机构 UC Berkeley)`）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Randy H. Katz（`语言=英文(判据=英文姓名族属+美国机构 UC Berkeley)`） |
+| 机构 | University of California, Berkeley, EECS（OpenAlex 机构核） |
+| 代表论文 | A case for RAID（SIGMOD 1988，B 轨 #729，**三作**） |
+| 邮箱 | `randy@cs.berkeley.edu`（**A 级**；Berkeley EECS 官方 faculty 页 `https://www2.eecs.berkeley.edu/Faculty/Homepages/katz.html` 明文，实测 `HTTP 200`，2026-12-09） |
+| 主页 | <https://people.eecs.berkeley.edu/~randy/>（`HTTP 200`） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **已发信（#310，2026-12-09 09:0x）** |
+| 备注 | 价值点：**存储/RAID 可靠性建模** → serves **data / harness**；信侧重「RAID 独立性假设在现代 NAND/SSD（磨损均衡、FTL）下的适用性与最小诚实假设集」，非追问新论文。 |
+
+### 698. Jingwei Lu（`语言=英文(判据=英文姓名族属〔华人拼音〕+美国机构 UCSD；按机构用英文)`）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jingwei Lu（`语言=英文(判据=华人拼音姓名但留美 UCSD / 工业界 Cadence，无中文机构；按英文兜底)`） |
+| 机构 | University of California San Diego（OpenAlex 机构核；共同作者含 Cadence） |
+| 代表论文 | ePlace（ACM TODAES 2015，B 轨 #730，**一作**） |
+| 邮箱 | 未核（本轮未取当前主页；不猜） |
+| 主页 | 未核 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（仅建档）** |
+| 备注 | 价值点：**静电学解析布局（ePlace → RePlAce / OpenROAD）** → serves **designflow / zhulong / harness**；本轮仅建档。 |

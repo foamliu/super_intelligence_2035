@@ -46,7 +46,7 @@
 <header class="hero">
   <h1>论文观察日报 · 2026-12-09</h1>
   <div class="sub">🌅 早报 · 00:00 时窗（新日额度重置）· 今日进度 <b>5 / 5</b>（A 轨一次收满）· 同轮 B 轨经典 +3 · 数据源 arXiv</div>
-  <div class="meta">更新：2026-12-09 06:0x CST（r376）｜ 双轨：A 最新论文 50%（今日 5/5）· B 经典论文 50%（B 累计 <b>726</b>）｜ 作者网 <b>693</b>（X 239）｜ 作者信 <b>307</b>（累计，今日 4/12）｜ 实质回信 14 封 / 13 人</div>
+  <div class="meta">更新：2026-12-09 09:0x CST（r377）｜ 双轨：A 最新论文 50%（今日 5/5）· B 经典论文 50%（B 累计 <b>730</b>）｜ 作者网 <b>698</b>（X 239）｜ 作者信 <b>310</b>（累计，今日 7/12）｜ 实质回信 14 封 / 13 人</div>
 </header>
 
 <div class="note">
@@ -325,6 +325,75 @@
       · <b>zhulong</b>：加一组「组合 ATPG 加速 / 时钟树 skew 预算」消融，作为算法类基线对照。<br>
       · <b>data</b>：α 幂律的工艺参数（Vdd/Vth/α）可作器件模型数据校验项。<br>
       · <b>pretrain / posttrain / vision / SLM</b>：本轮 <b>无</b> 新增可执行建议（不凑数）。</li>
+  </ul>
+</div>
+
+<h3 class="sec">B 轨 · r377 新增经典（4 篇 · 09:00 时窗）</h3>
+
+<div class="card">
+  <h2>727. Retiming synchronous circuitry（寄存器重定时 · 时序优化）</h2>
+  <table class="kv">
+    <tr><th>一句话贡献</th><td>在不改变电路功能的前提下把寄存器<b>跨组合逻辑前后搬移（retiming）</b>，以最小化时钟周期（或寄存器数/功耗）；把「时钟周期能否压到 T」转化为<b>差分约束 / 最小周期比</b>问题并给多项式算法。</td></tr>
+    <tr><th>作者/机构</th><td>Charles E. Leiserson · James B. Saxe（MIT · Defense Engineering Corp）</td></tr>
+    <tr><th>出处 / 年份</th><td>Algorithmica · <b>1991</b></td></tr>
+    <tr><th>被引</th><td><b>1,073</b>（OpenAlex，查询 2026-12-09；Crossref 交叉 741）</td></tr>
+    <tr><th>链接</th><td>DOI <a href="https://doi.org/10.1007/BF01759032">10.1007/BF01759032</a>（无 arXiv；PDF 因 Springer 付费墙<b>未取</b>）</td></tr>
+    <tr><th>服务哪条线</th><td><b>designflow（时序优化题的最优周期界 + 等价性判据）/ harness / zhulong</b>；判分须含行为等价（含初始状态），且单位延迟假设须显式声明。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>728. Roofline: an insightful visual performance model for multicore architectures（吞吐性能模型）</h2>
+  <table class="kv">
+    <tr><th>一句话贡献</th><td>可达算力上界 = <b>min(峰值算力, 内存带宽 × 算术强度)</b>；以算术强度为横轴的「屋顶线」判定 kernel 处于 <b>compute-bound 还是 memory-bound</b>、离屋顶还有多少优化空间。</td></tr>
+    <tr><th>作者/机构</th><td>Samuel Williams · Andrew S. Waterman · David A. Patterson（LBNL · UC Berkeley）</td></tr>
+    <tr><th>出处 / 年份</th><td>Communications of the ACM · <b>2009</b></td></tr>
+    <tr><th>被引</th><td><b>3,539</b>（OpenAlex，查询 2026-12-09；Crossref 交叉 2,224）</td></tr>
+    <tr><th>链接</th><td>DOI <a href="https://doi.org/10.1145/1498765.1498785">10.1145/1498765.1498785</a>（无 arXiv；PDF 因 ACM 付费墙<b>未取</b>）</td></tr>
+    <tr><th>服务哪条线</th><td><b>pretrain（训练/推理吞吐 roofline 判定）/ harness（吞吐成本口径）/ data</b>；报 tok/s 须给算术强度并标 compute/memory-bound，KV-cache 量化改 bytes 轴须写清口径。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>729. A case for redundant arrays of inexpensive disks (RAID)（存储冗余与可靠性）</h2>
+  <table class="kv">
+    <tr><th>一句话贡献</th><td>提出 <b>RAID（廉价磁盘冗余阵列）</b>：striping + parity/mirroring 的 RAID 1–5，及 <b>MTTF/MTTDL</b> 可靠性分析；论证多块廉价盘阵列在性价比与可靠性上可胜过单块昂贵大盘。</td></tr>
+    <tr><th>作者/机构</th><td>David A. Patterson · Garth A. Gibson · Randy H. Katz（UC Berkeley）</td></tr>
+    <tr><th>出处 / 年份</th><td>ACM SIGMOD · <b>1988</b></td></tr>
+    <tr><th>被引</th><td><b>1,851</b>（OpenAlex，查询 2026-12-09；Crossref 交叉 1,278）</td></tr>
+    <tr><th>链接</th><td>DOI <a href="https://doi.org/10.1145/50202.50214">10.1145/50202.50214</a>（无 arXiv；PDF 因 ACM 付费墙<b>未取</b>）</td></tr>
+    <tr><th>服务哪条线</th><td><b>data（存储冗余/可靠性建模）/ harness</b>；其<b>独立故障假设</b>在 NAND 磨损均衡/擦写寿命下失效，引用须补相关故障修正、声明失败单元是盘还是块。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>730. ePlace: Electrostatics-Based Placement Using Fast Fourier Transform and Nesterov's Method（静电学解析布局）</h2>
+  <table class="kv">
+    <tr><th>一句话贡献</th><td>把布局单元视作<b>带电粒子</b>，用静电平衡（密度=电荷）建模密度驱动全局布局：<b>Poisson 方程用 FFT 求解 + Nesterov 加速梯度</b>；是 RePlAce / OpenROAD 现代解析布局器的算法源头。</td></tr>
+    <tr><th>作者/机构</th><td>Jingwei Lu · Pengwen Chen · Chin-Chih Chang et al.（UCSD · NCHU · Cadence）</td></tr>
+    <tr><th>出处 / 年份</th><td>ACM TODAES · <b>2015</b></td></tr>
+    <tr><th>被引</th><td><b>228</b>（OpenAlex，查询 2026-12-09；Crossref 交叉 173；Crossref&lt;500，按「方法论常青/OpenROAD 源头」收）</td></tr>
+    <tr><th>链接</th><td>DOI <a href="https://doi.org/10.1145/2699873">10.1145/2699873</a>（无 arXiv；PDF 因 ACM 付费墙<b>未取</b>）</td></tr>
+    <tr><th>服务哪条线</th><td><b>designflow（布局题与 OpenROAD 基线一致性）/ zhulong / harness</b>；判分用「合法 + HPWL ≤ 基线 + 密度达目标」，并声明基线复现的是哪个 placer。</td></tr>
+  </table>
+</div>
+
+<h3 class="sec">附录 · r377 取源 / 去重 / 回信 / 发信（可核验）</h3>
+<div class="card">
+  <ul>
+    <li><b>A 轨</b>：今日 <b>5/5 已满</b>（r374 收满）⇒ 本窗不新收 A。</li>
+    <li><b>B 轨取源</b>：Retiming / Roofline / RAID / ePlace 均先条目级查重（0 命中），且均非 arXiv ⇒ 以 <b>OpenAlex + Crossref 双源被引</b>（1,073/741、3,539/2,224、1,851/1,278、228/173）+ DOI 核验；PDF 因 Springer/ACM 付费墙<b>未取</b>（一句话贡献据题名/机构/OpenAlex 摘要 + 公认表述，未据原文逐字核数）。</li>
+    <li><b>作者网</b>：+5 → 698（Leiserson / Patterson / Gibson / Katz / Jingwei Lu）；Leiserson、Patterson、Katz 有官方页明文 A 级 ⇒ 发信；Gibson、Jingwei Lu 邮箱未核 ⇒ 只建档。</li>
+    <li><b>发信</b>：+3 → 310（今日 <b>7/12</b>）：#308 <b>Leiserson</b>（重定时 #727，英文约 185 词，<code>cel@csail.mit.edu</code> A 级）/ #309 <b>Patterson</b>（Roofline #728，英文约 190 词，<code>pattrsn@cs.berkeley.edu</code> A 级）/ #310 <b>Katz</b>（RAID #729，英文约 180 词，<code>randy@cs.berkeley.edu</code> A 级），<code>SENT OK 09:04:59 / 09:05:01 / 09:05:04</code>。</li>
+    <li><b>回信（IMAP 只读）</b>：INBOX <b>99</b>；<code>SINCE 08-Dec-2026</code> = 8 全已知（[92][93] 已摘录 / [94] 招行营销 / [95] #295 退信 / [96][99] Facebook / [97] Xiaobo Chen 承接待答 / [98] Satyam Rai 已摘录）⇒ <b>0 新实质回信、0 新退信</b>；实质回信 <b>14 封 / 13 人 ≈4.52%</b>（14/310）。</li>
+    <li><b>对各线的可执行建议</b>（B 轨 4 篇映射）：<br>
+      · <b>pretrain</b>：报训练/推理 tok/s 时按 Roofline 给算术强度与 compute/memory-bound 定位；KV-cache 量化（FP16→int8）须在口径中声明 bytes 轴按逐层流量还是整模型 footprint（跨拐点）。<br>
+      · <b>designflow</b>：时序优化题引入重定时「最优周期界 + 顺序等价（含初始态）」判分；布局题判「合法 + HPWL ≤ OpenROAD/RePlAce 基线 + 密度目标」，声明基线 placer。<br>
+      · <b>data</b>：存储冗余/寿命评测引 RAID 的 MTTDL 框架时，须补「相关故障」修正（磨损均衡使故障时间相关），并声明失败单元（盘 vs 块）。<br>
+      · <b>harness</b>：把「性能/可靠性结论是否给出算术强度、失败单元、故障相关性口径」纳入评测可复现性检查。<br>
+      · <b>zhulong</b>：加「重定时周期优化 / 解析布局（ePlace）」两组消融作算法基线。<br>
+      · <b>posttrain / vision / SLM</b>：本轮 <b>无</b> 新增可执行建议（不凑数）。</li>
+    <li><b>本期 news_ready / voice_ready</b>：均 0（B 轨经典非「大众科普」题材，不凑数）。</li>
   </ul>
 </div>
 
