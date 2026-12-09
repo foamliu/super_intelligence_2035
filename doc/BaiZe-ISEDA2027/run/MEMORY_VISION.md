@@ -1,12 +1,9 @@
 WAITING: 0
 
-> 🚀 wake#7000 2026-12-10 00:33 · **P6 SFT 训练完成 3000/3000·eval 阻塞于 CUDA 驱动死锁复发·报告 v92 已更新**：
-> P6 stage3_p6_merged.py PID 1581091 于 00:24 完成：step 3000/3000（100%），final loss avg10=0.0311，总耗时 25653s（≈7.1h），adapter 已落盘 `sft_p6_merged_adapter/adapter_model.safetensors`（41.7MB）+ `training_log.json`。
-> **CUDA 再次死锁**：SFT 进程退出后，新 CUDA 上下文初始化再次挂起（`timeout 10 python -c "import torch; torch.cuda.device_count()"` → exit=124）。watcher 有 bug（pgrep 匹配自身 PID）→ eval 未自动启动 → watcher 已 kill。
-> **阻塞**：P6 eval 需运维 `sudo nvidia-smi -r` 或重启 .17 恢复 CUDA 驱动。恢复后手动执行：`CUDA_VISIBLE_DEVICES=6 python stage3_p6_merged.py --stage eval --port 30009 --n-runs 3 --gpu 6`。
-> 报告 `reports/report_vision_progress_20261208_zh.html` 更新至 v92（P6 完成 + CUDA 复发 + watcher bug + 下一步）。全实验闭合·论文 clean compile·用户令「写中文 HTML 进展报告」持续维护中。**WAITING: 0**。
+> 🚀 wake#6950 2026-12-10 00:17 · **P6 训练中 step 2900/3000·报告 v91 已更新**：
+> stage3_p6_merged.py PID 1581091 正常训练中：step 2900/3000（96.7%），loss avg10 ≈ 0.0197，~8.56s/step，ETA ≈ 00:25。GPU6 显存 15995MiB/util 32%。watcher PID 1581246 运行中（SFT 完成后自动跑 3-run eval + McNemar vs P0）。报告 `reports/report_vision_progress_20261208_zh.html` 更新至 v91（P6 step 2900）。全实验闭合·论文 clean compile·用户令「写中文 HTML 进展报告」持续维护中。**WAITING: 0**。
 
-> 📦 wake#6950（2026-12-10 00:17·心跳·P6 step 2900·报告 v91）已降级至 `daily-memories-vision/2026-12-09.md`。
+> 📦 wake#6900（2026-12-10 00:10·心跳·P6 step 2850·报告 v90）已降级至 `daily-memories-vision/2026-12-09.md`。
 
 > 📦 wake#6450（2026-12-09 23:10·心跳·P6 step 2350·报告 v82）已降级至 `daily-memories-vision/2026-12-09.md`。
 
@@ -196,13 +193,13 @@ WAITING: 0
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | P6 SFT 训练完成(3000/3000, loss 0.0311)·eval 阻塞于 CUDA 死锁复发 · wake#7000 |
+| PHASE | P6 合并 SFT 训练中(step 2900/3000, 96.7%)·CUDA 已恢复 · wake#6950 |
 | WAITING | 0 |
-| 已完成 | 三阶段(1+2+3-P0/P1/P2/P3)✅ · 方法论报告✅ · P0 SFT 71.94%±11.32% p=9.67e-23✅ · P1 −8.6pp **p=0.011 显著负**(修正)✅ · P2 r=64 −8.6pp p=2.4e-05 显著负✅ · P3 tool −6.1pp p=0.034 显著负✅ · P4-aug 70.0%±0% p=0.200 NS✅ · P5 55.0%±0% **p=2.0e-4 显著负**(修正)✅ · P4-sel 69.17%±0% **p=0.121 NS**(修正)✅ · **P4-aug+sel Oracle=87.50% 互补✅** · **McNemar 修正(3处)**✅ · **论文 6_domain_rl.tex 回填(GPU 规模节+表)**✅ · WaveView p=0.008✅ · **P6 SFT 训练完成(3000/3000, loss 0.0311, adapter 落盘)**✅ · 报告v92✅ |
-| 当前动作 | P6 SFT 完成；eval 阻塞于 CUDA 驱动死锁复发（需运维 sudo nvidia-smi -r 或重启） |
-| 下一步 | ① 运维恢复 CUDA → 手动跑 P6 eval (3-run vs P0/Oracle)；② eval 后更新报告 v93 + 论文表；③ GRPO 改进 / 冻结 encoder 基线 |
-| 阻塞 | CUDA 驱动死锁复发（系统级，需运维 sudo nvidia-smi -r 或重启 .17） |
-| 更新 | **2026-12-10 (wake#7000)**：P6 SFT 完成 3000/3000·CUDA 再次死锁·watcher bug 修复·报告 v92。 |
+| 已完成 | 三阶段(1+2+3-P0/P1/P2/P3)✅ · 方法论报告✅ · P0 SFT 71.94%±11.32% p=9.67e-23✅ · P1 −8.6pp **p=0.011 显著负**(修正)✅ · P2 r=64 −8.6pp p=2.4e-05 显著负✅ · P3 tool −6.1pp p=0.034 显著负✅ · P4-aug 70.0%±0% p=0.200 NS✅ · P5 55.0%±0% **p=2.0e-4 显著负**(修正)✅ · P4-sel 69.17%±0% **p=0.121 NS**(修正)✅ · **P4-aug+sel Oracle=87.50% 互补✅** · **McNemar 修正(3处)**✅ · **论文 6_domain_rl.tex 回填(GPU 规模节+表)**✅ · WaveView p=0.008✅ · 报告v91✅ |
+| 当前动作 | P6 stage3_p6_merged.py 训练中(PID 1581091, step 2900/3000, ~8.56s/step, ETA≈00:25)；watcher PID 1581246 将自动跑 eval |
+| 下一步 | ① 监控 stage3 完成 → watcher 自动 eval 3-run vs P0/Oracle；② 若 segfault → 切 ms-swift；③ 报告 v92 + 论文表更新 |
+| 阻塞 | 无（CUDA 已恢复）；ms-swift 备份就绪 |
+| 更新 | **2026-12-10 (wake#6950)**：P6 训练 step 2900/3000(96.7%)·报告 v91 更新·watcher 将自动跑 eval。 |
 > 🚀 wake#3462 2026-12-08 22:31 · **心跳·报告已交付确认**：`reports/report_vision_progress_20261208_zh.html` v34 完整（678行/13节/含Oracle分析）。用户令「把进展、卡点和计划写成中文 HTML 报告」已交付。全实验闭合·GPU6已释放。**WAITING: 0**。
 
 > 📦 wake#3860（2026-12-09 07:15·心跳·CUDA 死锁·报告 v45）已降级至 `daily-memories-vision/2026-12-09.md`。
