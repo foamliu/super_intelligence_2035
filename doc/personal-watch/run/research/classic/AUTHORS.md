@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-10 03:0x · r383 · 03:00 时窗）**：作者 **751** 人（编号最大 **751**，本轮 **+5**：Carl Sechen〔UC Berkeley 论文时，TimberWolf #750 一作；UT Dallas 个人页仅通用模板无明文邮箱 ⇒ 待跟踪〕/ Alberto L. Sangiovanni-Vincentelli〔UC Berkeley，TimberWolf #750 通讯 + WR #752 末位；`alberto@eecs.berkeley.edu` 本人主页 title.html 明文 **A 级，已发信 #318**〕/ Takeshi Yoshimura〔NEC/UC Berkeley 论文时，channel routing #751 一作；邮箱未核 ⇒ 待跟踪〕/ Albert E. Ruehli〔IBM Watson 论文时，WR #752 二作；邮箱未核 ⇒ 待跟踪〕/ E. Lelarasmee〔UC Berkeley 论文时，WR #752 一作；邮箱未核 ⇒ 待跟踪〕；X 均未找到不猜）· X 已核验 **239**（+0）· 已发信 **316**（本轮 **+1**：**#318 Alberto Sangiovanni-Vincentelli**〔TimberWolf #750，意大利语问候 + 英文 192 词，`alberto@eecs.berkeley.edu` A 级，`SENT OK 03:02:55`〕；今日 **4/12**）· 实质回信 **14 封 / 13 位作者**（发出口径 14/316 ≈**4.43%**；IMAP 只读 INBOX **103**，`SINCE 10-Dec-2026` = **0** ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 24 · 无应答(>14d) 32 · 未到期 **243**（#318 +1）⇒ 实质14+婉拒2+自动1+退信24+无应答32+未到期243=**316** ✔；回复合计 16 封/15 人 ≈**5.06%**（16/316）
 > **当前计数（2026-12-10 00:0x · r382 · 00:00 时窗）**：作者 **746** 人（编号最大 **746**，本轮 **+11**：L. D. Smith / R. E. Anderson / D. Forehand / Tom Pelc / T. Roy〔PDN #747 五位工业界作者，无现明文邮箱只建档〕/ Phillip J. Restle〔IBM Watson，时钟分布 #748 一作，工业界无现邮箱只建档〕/ Zhou Yang〔U Alberta，流程合规 `2612.12229` 通讯；`zy25@ualberta.ca` PDF 明文 **A 级，已发信 #315**〕/ Tanmoy Chakraborty〔IIT Delhi，失败评估 `2612.10794` 通讯；`tanchak@iitd.ac.in` PDF 明文 **A 级，已发信 #316**〕/ Yicheng Tao〔CMU，Agentic-Grep `2612.13150` 一作；`yichengtao@cmu.edu` PDF 明文 **A 级，已发信 #317**〕/ Jun Araki〔Bosch，Agentic-Grep 二作；`Jun.Araki@us.bosch.com` PDF 明文 A 级，同论文已发一作不重复〕/ Lukas Lange〔Bosch 德国，Agentic-Grep 末位；`Lukas.Lange@de.bosch.com` PDF 明文 A 级，不重复发〕；FastRoute #749 作者 Min Pan #704 / Chris Chu #706 均已建档不重复；X 均未找到不猜）· X 已核验 **239**（+0）· 已发信 **315**（本轮 **+3**：**#315 Zhou Yang**〔中文 ≤300 字，`zy25@ualberta.ca` A 级〕/ **#316 Tanmoy Chakraborty**〔英文 ≤200 词，`tanchak@iitd.ac.in` A 级〕/ **#317 Yicheng Tao**〔中文 ≤300 字，`yichengtao@cmu.edu` A 级〕；今日 **3/12**）· 实质回信 **14 封 / 13 位作者**（发出口径 14/315 ≈**4.44%**）· 婉拒 **2** · 自动 1 · 退信 24 · 无应答(>14d) 32 · 未到期 **242**（#315–#317 +3）⇒ 实质14+婉拒2+自动1+退信24+无应答32+未到期242=**315** ✔；回复合计 16 封/15 人 ≈**5.08%**（16/315）
 > **当前计数（2026-12-09 21:0x · r381 · 21:00 时窗）**：作者 **735** 人（编号最大 **735**，本轮 **+10**：George Karypis〔Univ. Minnesota，METIS #743 一作；主页未取到明文邮箱 ⇒ 待跟踪〕/ Vipin Kumar〔Univ. Minnesota，METIS #743 二作；待跟踪〕/ C. Y. Lee〔Lee 迷宫布线 #744 独著；机构未核，待跟踪〕/ Yun-Chih Chang〔NYCU，B*-tree #745 一作；待跟踪〕/ Yao-Wen Chang 張耀文〔NTU，B*-tree #745 资深；`ywchang@ntu.edu.tw` 本人 NTU 主页明文 **A 级，已发信 #312**〕/ Guang-Ming Wu〔NYCU，B*-tree #745；待跟踪〕/ Shu-Wei Wu〔NYCU，B*-tree #745；待跟踪〕/ Peter Spindler〔TU Munich，Abacus #746 一作；待跟踪〕/ Ulf Schlichtmann〔TU Munich，Abacus #746 资深；待跟踪〕/ Frank M. Johannes〔TU Munich，Abacus #746；待跟踪〕；X 均未找到不猜）· X 已核验 **239**（+0）· 已发信 **312**（本轮 **+1**：**#312 Yao-Wen Chang**〔B*-tree #745，中文 **252 汉字**，`ywchang@ntu.edu.tw` A 级，`SENT OK 21:03:51`；今日 **9/12**）· 实质回信 **14 封 / 13 位作者**（发出口径 14/312 ≈**4.49%**；🆕 [104] **Brian Kernighan**／Kernighan-Lin #741（#311）**婉拒**，INBOX **104**，`SINCE 09-Dec-2026` = 7 全已知 ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2**（Weinberger + Kernighan）· 自动 1 · 退信 **24** · 无应答(>14d) 32 · 未到期 **239**（#312 +1，Kernighan 迁出）⇒ 实质14+婉拒2+自动1+退信24+无应答32+未到期239=**312** ✔；回复合计 16 封/15 人 ≈**5.13%**（16/312）
 > **当前计数（2026-12-09 18:0x · r380 · 18:00 时窗）**：作者 **725** 人（编号最大 **725**，本轮 **+9**：Wilm E. Donath〔IBM Research，线长估计 #739 独著；历史作者只建档〕/ Michael R. Garey〔Bell Labs→AT&T，RST-NP #740 一作；历史作者只建档〕/ David S. Johnson〔Bell Labs→Columbia，RST-NP #740 二作；只建档〕/ Brian W. Kernighan〔Princeton emeritus，KL #741 一作；`bwk@cs.princeton.edu` Princeton 官方 profile 明文 **A 级，已发信 #311**〕/ Shang-Min Lin〔Bell Labs，KL #741 二作；中文姓但无当前机构信号，按英文兜底只建档〕/ Hiroshi Murata〔JAIST，序列对 #742 一作；日文姓名只建档〕/ Kunihiro Fujiyoshi〔JAIST→TUAT，#742 二作〕/ Shigetoshi Nakatake〔Tokyo Tech→Univ. Kitakyushu，#742 三作〕/ Yoji Kajitani〔Tokyo Tech emeritus，#742 末位〕；X 均未找到不猜）· X 已核验 **239**（+0）· 已发信 **311**（本轮 **+1**：**#311 Brian W. Kernighan**〔KL #741，英文 **≈190 词**，`bwk@cs.princeton.edu` A 级，`SENT OK`；今日 **8/12**）· 实质回信 **14 封 / 13 位作者**（发出口径 14/311 ≈**4.50%**；IMAP 只读 INBOX **103**，`SINCE 08-Dec-2026` = 12、`SINCE 09-Dec-2026` = 6，新增 [102] Facebook 营销 / [103] ModelScope 营销，均非学术 ⇒ **0 新实质回信、0 新退信**）· 自动 1 · 退信 **24** · 无应答(>14d) 32 · 未到期 **240**（#311 +1）⇒ 实质14+自动1+退信24+无应答32+未到期240=**311** ✔
@@ -10251,3 +10252,68 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（仅建档；同论文已发 #317，不重复发）** |
 | 备注 | 价值点：**代码检索 / reranker** → serves **harness / zhulong**。 |
+
+### 747. Carl Sechen（`语言=English(判据=英语姓名族属 + 美国机构 UC Berkeley)）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Carl Sechen |
+| 机构 | University of California, Berkeley（TimberWolf #750 论文时；现所属未核） |
+| 代表论文 | The TimberWolf placement and routing package（JSSC 1985，#750；一作） |
+| 邮箱 | **未找到**（UT Dallas 个人页 `/~sechen/` 仅通用模板，无明文邮箱；不猜） |
+| 主页 | 未核（`personal.utdallas.edu/~sechen/` 为通用模板，未见个人页） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（仅建档；邮箱未核 ⇒ 本轮不发信）** |
+| 备注 | 价值点：**模拟退火布局/布线（range limiter + 冷却调度）** → serves **designflow / zhulong / harness**。 |
+
+### 748. Alberto L. Sangiovanni-Vincentelli（`语言=Italiano问候+English正文(判据=意大利姓名族属 + UC Berkeley)）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Alberto L. Sangiovanni-Vincentelli |
+| 机构 | University of California, Berkeley（EECS；主页 `people.eecs.berkeley.edu/~alberto/` 明文） |
+| 代表论文 | The TimberWolf placement and routing package（JSSC 1985，#750；通讯）· The Waveform Relaxation Method（IEEE TCAD 1982，#752；末位） |
+| 邮箱 | `alberto@eecs.berkeley.edu`（本人主页 `title.html` 明文，`HTTP 200` / 52,429 B，2026-12-10 实测，**A 级**） |
+| 主页 | <https://people.eecs.berkeley.edu/~alberto/> |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **已发信 #318（2026-12-10 03:0x · TimberWolf）** |
+| 备注 | 价值点：**退火布局/布线 + 波形松弛（WR）仿真** → serves **designflow / zhulong / harness**；意大利语称谓问候 + 英文正文（192 词）。 |
+
+### 749. Takeshi Yoshimura（`语言=日本語(判据=日文姓名 Yoshimura + 日本机构 NEC)）`
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Takeshi Yoshimura（吉村 猛） |
+| 机构 | NEC (Japan) / University of California, Berkeley（channel routing #751 论文时；现所属未核） |
+| 代表论文 | Efficient Algorithms for Channel Routing（IEEE TCAD 1982，#751；一作） |
+| 邮箱 | **未找到**（Waseda/个人页未核到明文；不猜） |
+| 主页 | 未核 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（仅建档；邮箱未核 ⇒ 本轮不发信）** |
+| 备注 | 价值点：**通道布线（合并网络而非逐网分配轨道）+ 轨道/过孔判分** → serves **designflow / zhulong / harness**。 |
+
+### 750. Albert E. Ruehli（`语言=English(判据=德语/卢森堡裔姓名 + IBM；姓名族属中性，按英文兜底)）`
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Albert E. Ruehli |
+| 机构 | IBM Research - Thomas J. Watson Research Center（WR #752 论文时；现所属未核） |
+| 代表论文 | The Waveform Relaxation Method for Time-Domain Analysis of Large Scale ICs（IEEE TCAD 1982，#752；二作） |
+| 邮箱 | **未找到**（IBM/MST 页面未核到明文；不猜） |
+| 主页 | 未核 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（仅建档；邮箱未核 ⇒ 本轮不发信）** |
+| 备注 | 价值点：**波形松弛 / 电路瞬态分析 / 并行仿真** → serves **designflow / harness / zhulong**。 |
+
+### 751. E. Lelarasmee（`语言=English(判据=姓名族属中性 + UC Berkeley；英文兜底)）`
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | E. Lelarasmee |
+| 机构 | University of California, Berkeley（WR #752 论文时；现所属未核） |
+| 代表论文 | The Waveform Relaxation Method for Time-Domain Analysis of Large Scale ICs（IEEE TCAD 1982，#752；一作） |
+| 邮箱 | **未找到**（不猜） |
+| 主页 | 未核 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（仅建档；邮箱未核 ⇒ 本轮不发信）** |
+| 备注 | 价值点：**波形松弛（WR）时域分解** → serves **designflow / harness**。 |

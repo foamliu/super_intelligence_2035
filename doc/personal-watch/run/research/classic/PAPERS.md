@@ -9,6 +9,7 @@
 > ⚠️ 首轮（11:3x）`api.semanticscholar.org` 连续返回 `HTTP 429 Too Many Requests`（两次实测）⇒ **S2 未查**，不写估算值；第二轮**未再请求 S2**（仍记为「未查」）。Google Scholar 本机不可达。**不同来源被引数口径不同，禁止跨源比较**。
 >
 > **元数据核验**：标题 / 首次提交日 均取自 arXiv 官方 API（`export.arxiv.org/api/query?id_list=...`，2026-11-11 两轮实测 `HTTP 200` + `application/atom+xml; charset=utf-8`，首轮 4/4、第二轮 4/4 = 累计 8/8）。
+**本轮快照**：累计 **752** 条（**r383 · 2026-12-10 03:0x +3 → 752**（承接 r382 的 #747–#749 = 749；B 轨补「模拟退火布局/布线 TimberWolf / 通道布线 Yoshimura-Kuh / 波形松弛 WR」三处真空白，均非 arXiv、OpenAlex+Crossref 双源被引 + DOI，条目级查重 0 命中）：The TimberWolf placement and routing package〔Sechen-Sangiovanni〕`10.1109/jssc.1985.1052337`（**548**/Crossref 351，IEEE JSSC 20(2):510–522，1985，UC Berkeley；模拟退火统一驱动标准单元/宏单元/门阵列布局 + 全局布线，工业电路面积节省 15%–62%，designflow/zhulong/harness）/ Efficient Algorithms for Channel Routing〔Yoshimura-Kuh〕`10.1109/tcad.1982.1269993`（**558**/Crossref 430，IEEE TCAD 1(1):25–35，1982，NEC/UC Berkeley；合并网络而非逐网分配轨道，8 算例 6 最优，designflow/zhulong/harness）/ The Waveform Relaxation Method for Time-Domain Analysis of Large Scale ICs〔Lelarasmee-Ruehli-Sangiovanni〕`10.1109/tcad.1982.1270004`（**917**/Crossref 658，IEEE TCAD 1(3):131–145，1982，UC Berkeley/IBM Watson；子系统分解 + 整段时间积分迭代求解，收敛充分条件，designflow/harness/zhulong）；本轮归属：designflow +3 · zhulong +3 · harness +3 · data/pretrain/posttrain/vision/SLM 各 +0）
 **本轮快照**：累计 **749** 条（**r382 · 2026-12-10 00:0x +3 → 749**（承接 r381 的 #743–#746 = 746；B 轨补「电源分配网络 PDN / 微处理器时钟分布 / 全局布线 FastRoute」三处真空白，均非 arXiv、OpenAlex+Crossref 双源被引 + DOI，条目级查重 0 命中）：Power distribution system design methodology and capacitor selection for modern CMOS technology〔Smith et al.〕`10.1109/6040.784476`（**529**/Crossref 429，IEEE Trans. Advanced Packaging 22(3):284–291，1999；目标阻抗 + ESR/ESL 决定去耦电容数，SPICE 瞬态核验，designflow/harness/data）/ A clock distribution network for microprocessors〔Restle et al.〕`10.1109/4.918917`（**310**/Crossref 219，IEEE JSSC 36(5):792–799，2001，IBM Watson；缓冲可调树 + 全局网格、实测偏斜 22 ps，Crossref<500 按「本领域权威/方法论常青」收，designflow/zhulong/harness）/ FastRoute: A Step to Integrate Global Routing into Placement〔Pan-Chu〕`10.1109/iccad.2006.320159`（**104**/Crossref 72，ICCAD 2006 pp.464–471，Iowa State；拥塞驱动 Steiner 拓扑 + 边移动，快到可集成进布局，Crossref<500 按「本领域权威/方法论常青」收，designflow/zhulong/harness）；本轮归属：designflow +3 · harness +3 · zhulong +2 · data +1 · pretrain/posttrain/vision/SLM 各 +0）
 **本轮快照**：累计 **746** 条（**r381 · 2026-12-09 21:0x +4 → 746**（承接 r380 的 #739–#742 = 742；B 轨补「多级图划分 METIS / 网格迷宫布线 Lee / 非切片布图 B*-tree / 布局合法化 Abacus」四处真空白，均非 arXiv、OpenAlex+Crossref 双源被引 + DOI，条目级查重 0 命中）：A Fast and High Quality Multilevel Scheme for Partitioning Irregular Graphs〔METIS · Karypis-Kumar〕`10.1137/S1064827595287997`（**6,752**/Crossref 4,251，SIAM J. Sci. Comput. 20(1):359–392，1998，Univ. Minnesota；coarsen→initial partition→uncoarsen/refine 多级划分，质量-速度兼具的 de-facto 基线，designflow/zhulong/harness）/ An Algorithm for Path Connections and Its Applications〔Lee maze routing〕`10.1109/TEC.1961.5219222`（**1,850**/Crossref 1,115，IRE/IEEE Trans. Electronic Computers EC-10(3):346–365，1961，MIT；网格障碍上 BFS 求最短路径的迷宫布线奠基，rip-up&reroute 的种子，designflow/zhulong/harness）/ B*-Trees: A New Representation for Non-Slicing Floorplans〔Chang et al.〕`10.1145/337292.337541`（**575**/Crossref 406，DAC 2000，pp.458–463，National Taiwan University；有序二叉树表示非切片布图 + contour 维护 O(n) 打包 + SA 搜索，与 #742 序列对互补，designflow/zhulong/harness）/ Abacus: Fast Legalization of Standard Cell Circuits with Minimal Movement〔Spindler et al.〕`10.1145/1353629.1353640`（**213**/Crossref 166，ISPD 2008，pp.47–53，TU Munich；行内插入 + 动态规划做最小位移合法化，全局布局后合法化标准基线，Crossref<500 按「本领域权威/方法论常青」收，designflow/zhulong/harness）；本轮归属：designflow +4 · harness +4 · zhulong +4 · pretrain/posttrain/vision/data/SLM 各 +0）
 **本轮快照**：累计 **742** 条（**r380 · 2026-12-09 18:0x +4 → 742**（承接 r379 的 #735–#738 = 738；B 轨补「平均互连线长/HPWL 估计 / 直角斯坦纳树 NP-完全性 / 图划分 KL / 布图规划序列对」四处真空白，均非 arXiv、OpenAlex+Crossref 双源被引 + DOI，条目级查重 0 命中）：Placement and average interconnection lengths of computer logic〔Donath〕`10.1109/tcs.1979.1084635`（**466**/Crossref 328，IEEE TCAS 1979，IBM Research；基于划分的期望平均线长上界，实际≈上界一半，线长/HPWL 估计奠基，data/harness/designflow）/ The Rectilinear Steiner Tree Problem is NP-Complete〔Garey-Johnson〕`10.1137/0132071`（**1,255**/Crossref 860，SIAM J. Appl. Math. 1977，Bell Labs；直角斯坦纳树最小长度 NP-完全，布线启发式正当性，designflow/harness/zhulong）/ An Efficient Heuristic Procedure for Partitioning Graphs〔Kernighan-Lin〕`10.1002/j.1538-7305.1970.tb01770.x`（**6,068**/Crossref 3,892，BSTJ 1970，Bell Labs；swap-pair 贪心 min-cut 划分，graph/hypergraph 划分奠基，designflow/zhulong/harness）/ VLSI module placement based on rectangle-packing by the sequence-pair〔Murata et al.〕`10.1109/43.552084`（**826**/Crossref 613，IEEE TCAD 1996，JAIST/Tokyo Tech；序列对有限解空间 + 模拟退火布图，ami49 验证，布图规划表示奠基，designflow/zhulong/harness）；本轮归属：designflow +4 · harness +4 · zhulong +3 · data +1 · pretrain/posttrain/vision/SLM 各 +0）
@@ -12393,3 +12394,48 @@
 | 与我们工作的关系 | **designflow（主 · 全局布线题判分基线）/ zhulong（次 · 布线-布局耦合消融）/ harness（次 · 拥塞/溢出口径可复算）**。<b>动作</b>：① 布线题可把「拥塞驱动的 Steiner 拓扑 + 边移动」作为**可复算基线**，判分须声明 gcell 网格与溢出（overflow）口径；② 与 #704 PathFinder（协商拥塞）、#740 RST-NP（布线 NP-完全性）、#744 Lee 迷宫布线合成「最短路径 → 拓扑生成/边移动 → 协商消解」布线轴；③ 提示 zhulong 做「布线集成进布局」消融时，须固定 FastRoute 版本与调用频率，避免口径漂移。 |
 | 首次收录 | **2026-12-10**（r382 · 00:0x） |
 | 核验状态 | OpenAlex **`200`**（104；conference-paper；ICCAD 2006 pp.464–471；有 `abstract_inverted_index`）+ Crossref **`200`**（72；题名一致）+ DOI `10.1109/iccad.2006.320159`（`302`）；无 arXiv；PDF 因 IEEE/ACM 付费墙**未取**；条目级查重 0 命中（与 #704/#705 FlowMap/PathFinder 为不同工作）。 |
+
+## 750. The TimberWolf placement and routing package（VLSI 模拟退火布局/布线 · 首个通用退火布局器）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | The TimberWolf placement and routing package |
+| 作者（前 3） | Carl Sechen · Alberto L. Sangiovanni-Vincentelli（共 **2** 位；University of California, Berkeley〔OpenAlex 机构逐条核〕） |
+| 年份 | **1985**（IEEE Journal of Solid-State Circuits, 20(2):510–522） |
+| 会议 / 期刊 | **IEEE Journal of Solid-State Circuits 1985**（OpenAlex source；Crossref 题名一致） |
+| 被引数 | **548**（OpenAlex `10.1109/jssc.1985.1052337`，查询日 **2026-12-10**；Crossref = 351；≥500，高引） |
+| arXiv / DOI | 无 arXiv（1985 年）｜DOI <https://doi.org/10.1109/jssc.1985.1052337> |
+| 一句话贡献 | 提出 **TimberWolf**：一组用**模拟退火（simulated annealing）**统一驱动的布局与布线优化程序，覆盖 **standard-cell / macro-custom-cell / gate-array 布局**与 **standard-cell 全局布线**；在工业电路上相对既有布局程序取得 **15%–62% 的面积节省**。是把「通用组合优化退火」而非特例启发式用于 VLSI 物理设计的奠基性工作。 |
+| 与我们工作的关系 | **designflow（主 · 布局/布线题与退火基线）/ zhulong（次 · 布局阶段消融与成本口径）/ harness（次 · 退火流程可复算）**。<b>动作</b>：① 可作「布局/布线 agent」的**可复现基线（模拟退火 + range limiter）**，判分须声明初始温度、冷却调度与移动窗口口径；② 其「同一退火器同时处理 placement 与 routing」提示 designflow 造题可设计**跨阶段耦合**任务（布局质量影响布线拥塞），而非只考单阶段；③ 提示 zhulong 做布局消融时须固定退火调度与随机种子，否则面积/线长结论随调度漂移。 |
+| 首次收录 | **2026-12-10**（r383 · 03:0x） |
+| 核验状态 | OpenAlex **`200`**（548；article；JSSC 20(2):510–522；有 `abstract_inverted_index`）+ Crossref **`200`**（351；题名一致）+ DOI `10.1109/jssc.1985.1052337`（`302`）；无 arXiv；PDF 因 IEEE 付费墙**未取**；条目级查重 0 命中（TimberWolf 0 / Sechen 未被单列为条目）。 |
+
+## 751. Efficient Algorithms for Channel Routing（通道布线 · 合并网络而非逐网分配轨道）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Efficient Algorithms for Channel Routing |
+| 作者（前 3） | Takeshi Yoshimura · E. S. Kuh（共 **2** 位；NEC (Japan) / University of California, Berkeley〔OpenAlex 机构逐条核〕） |
+| 年份 | **1982**（IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems, 1(1):25–35） |
+| 会议 / 期刊 | **IEEE Transactions on CAD 1982**（创刊卷；OpenAlex source；Crossref 题名一致） |
+| 被引数 | **558**（OpenAlex `10.1109/tcad.1982.1269993`，查询日 **2026-12-10**；Crossref = 430；≥500，高引） |
+| arXiv / DOI | 无 arXiv（1982 年）｜DOI <https://doi.org/10.1109/tcad.1982.1269993> |
+| 一句话贡献 | 面向 LSI 版图的**通道布线（channel routing）**：在两层通道内把给定网表布在两排端子之间（水平段一层、竖直段另一层、层间过孔连接）。提出两个**合并网络（merge nets）而非把水平轨道逐网分配**的算法（实现于 VAX 11/780），在 8 个已发表算例中 **6 个取得最优解**，是通道布线/轨道分配方法学的奠基工作。 |
+| 与我们工作的关系 | **designflow（主 · 通道/轨道布线题与可执行判分）/ zhulong（次 · 布线消融轴）/ harness（次 · 轨道数/过孔数口径）**。<b>动作</b>：① 通道布线天然**可执行判分**——轨道数、过孔数、无重叠/无短路可精确复算，可作布线题的 reference check；② 「合并网络（interval/graph 合并）而非逐网贪心」提示 designflow 在布线题里要防**只做贪心轨道分配**的伪解；③ 与 #749 FastRoute、#744 Lee 迷宫布线、#704 PathFinder 合成「通道轨道分配 → 全局 Steiner → 迷宫/协商」布线谱系。 |
+| 首次收录 | **2026-12-10**（r383 · 03:0x） |
+| 核验状态 | OpenAlex **`200`**（558；article；IEEE TCAD 1(1):25–35；有 `abstract_inverted_index`）+ Crossref **`200`**（430；题名一致）+ DOI `10.1109/tcad.1982.1269993`（`302`）；无 arXiv；PDF 因 IEEE 付费墙**未取**；条目级查重 0 命中（channel routing 0 / Yoshimura 0；Kuh 仅 #713 人物档，不重复条目）。 |
+
+## 752. The Waveform Relaxation Method for Time-Domain Analysis of Large Scale Integrated Circuits（波形松弛 · 大规模电路时域分析）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | The Waveform Relaxation Method for Time-Domain Analysis of Large Scale Integrated Circuits |
+| 作者（前 3） | E. Lelarasmee · Albert E. Ruehli · Alberto L. Sangiovanni-Vincentelli（共 **3** 位；UC Berkeley / IBM Research - Thomas J. Watson Research Center〔OpenAlex 机构逐条核〕） |
+| 年份 | **1982**（IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems, 1(3):131–145） |
+| 会议 / 期刊 | **IEEE Transactions on CAD 1982**（OpenAlex source；Crossref 题名一致） |
+| 被引数 | **917**（OpenAlex `10.1109/tcad.1982.1270004`，查询日 **2026-12-10**；Crossref = 658；≥500，高引） |
+| arXiv / DOI | 无 arXiv（1982 年）｜DOI <https://doi.org/10.1109/tcad.1982.1270004> |
+| 一句话贡献 | 提出**波形松弛（Waveform Relaxation, WR）**：一种在时域分析非线性动态系统的迭代法——每次迭代把大系统分解成若干子系统，各自在整个时间区间上积分求解；给出 WR 收敛的充分条件，并用 MOS 数字电路示例说明条件在实践中很宽松。是把「大规模电路按时域波形分块松弛」系统化的奠基工作，后续 SPICE 类并行/分层瞬态分析的思想源头之一。 |
+| 与我们工作的关系 | **designflow（主 · 电路仿真/时域分析题与可复算基线）/ harness（次 · 仿真收敛与精度口径）/ zhulong（次 · 仿真阶段成本）**。<b>动作</b>：① 电路仿真是 EDA agent 任务里最重、最需可复算的一环；WR 的「子系统分解 + 整段时间积分」给出**可并行的仿真骨架**，可作 designflow 仿真题的 reference 实现与收敛判据来源；② 判分须声明**收敛容差、时间步长、分解粒度**，否则「仿真通过」不可比；③ 与 #721 SPICE2（电路仿真方法学）互补，覆盖「瞬态分析算法/并行分解」而非「器件模型」。 |
+| 首次收录 | **2026-12-10**（r383 · 03:0x） |
+| 核验状态 | OpenAlex **`200`**（917；article；IEEE TCAD 1(3):131–145；有 `abstract_inverted_index`）+ Crossref **`200`**（658；题名一致）+ DOI `10.1109/tcad.1982.1270004`（`302`）；无 arXiv；PDF 因 IEEE 付费墙**未取**；条目级查重 0 命中（waveform relaxation 0 / Lelarasmee 0 / Ruehli 0）。 |
