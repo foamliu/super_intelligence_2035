@@ -1,7 +1,7 @@
 WAITING: 0
 
-> 🚀 wake#6050 2026-12-09 21:55 · **P6 训练中 step 1850/3000·报告 v72 已更新**：
-> stage3_p6_merged.py PID 1581091 正常训练中：step 1850/3000（61.7%），loss avg10 ≈ 0.0108，~8.80s/step，ETA ≈ 00:33（12-10）。GPU6 显存 15993MiB/util 31%。ms-swift 4.6.2 备份就绪。报告 `reports/report_vision_progress_20261208_zh.html` 更新至 v72（P6 训练进度 step 1850）。全实验闭合·论文 clean compile·用户令「写中文 HTML 进展报告」持续维护中。**WAITING: 0**。
+> 🚀 wake#6050 2026-12-09 21:58 · **P6 训练中 step 1900/3000·报告 v73 已更新**：
+> stage3_p6_merged.py PID 1581091 正常训练中：step 1900/3000（63.3%），loss avg10 ≈ 0.0062，~8.78s/step，ETA ≈ 00:39（12-10）。GPU6 显存 15993MiB/util 31%。ms-swift 4.6.2 备份就绪。报告 `reports/report_vision_progress_20261208_zh.html` 更新至 v73（P6 训练进度 step 1900）。全实验闭合·论文 clean compile·用户令「写中文 HTML 进展报告」持续维护中。**WAITING: 0**。
 
 > 📦 wake#5950（2026-12-09 21:14·心跳·P6 step 1600）已降级至 `daily-memories-vision/2026-12-09.md`。
 
