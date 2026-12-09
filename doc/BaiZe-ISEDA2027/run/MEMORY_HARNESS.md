@@ -1,17 +1,17 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-<!-- HEALTH: 9×200 eval arm5 running (arm0-4 DONE). 429-poison rerun 7 arms active, ~514 remaining. ETA eval ~08:42, rerun ~24h. Phase 0 report blocked on eval completion. -->
+<!-- HEALTH: Phase 0 DONE (report pushed 7011aeca2a). 429-poison rerun 6 arms active, ~505 remaining. ETA ~24h. Next: 09:30 day-mode switch → continue rerun → re-eval+update report → Phase 1 Qiming. -->
 ```
-PHASE:        9×200 run3 · Phase-0 RE-EVAL (arm0-4 DONE, arm5 running, arm6-8 queued) + 429-POISON RERUN (7 arms, ~514 remaining)
-已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS · 9×200 predict 200/200 all arms · is_predicted() patched · gen_report_9way_200_run3.py ready · eval arm0-4 FRESH (63/65/105/55/118)
-当前动作:     wake1145 07:48: eval arm5 running (PID 1272631, 8 docker containers, started 07:42). Rerun 7 arms active (PIDs 296813/297365/300862/307700/310334/310998/311274). 5min window: arm2=20s arm5=108s arm3=287s ago (active); arm0/1/7 ~13-22min (processing long cases). 429poison remaining: ~514 total.
-下一步:       eval finishes ~08:42 (arms 6-8 remaining ~55min) → run gen_report_9way_200_run3.py → commit+push+verify (git show origin/main) → at 09:30 reduce rerun to 3 arms (2 project+1 personal) → continue rerun → re-eval+update report → Phase 1 Qiming
-阻塞:         无（eval + rerun parallel; eval=docker, rerun=API via per-arm gw_proxy）
+PHASE:        9×200 run3 · Phase-0 COMPLETE (report pushed) + 429-POISON RERUN (6 arms, ~505 remaining)
+已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS · 9×200 predict 200/200 all arms · 9-arm eval ALL DONE (63/65/105/55/118/83/89/70/59) · report_harness_9way_200_run3_zh.html PUSHED (commit 7011aeca2a, verified origin/main) · ablation_9way_200_run3_summary.json PUSHED
+当前动作:     wake1146 07:58: Phase 0 report committed+pushed+verified. Rerun 6 run_single procs active (arms 0,1,3,5,7,8). gw_proxy ports 9100-9105 (project key) active (age 74-198s); port 9106 (personal key) stuck on 429 (age 919s). 505 infra-poison remaining.
+下一步:       09:30 day-mode switch → reduce to 3 arms (2 project + 1 personal) → continue rerun → after rerun complete: re-eval changed arms → update report → Phase 1 Qiming
+阻塞:         无（rerun=API via gw_proxy; 505 cases / ~21 cases/h night rate ≈ 24h ETA）
 ERROR_COUNT:  0
 ```
 
-## ✅ wake1145 07:48 · eval arm0-4 DONE (63/65/105/55/118), arm5 running; rerun 7 arms active, ~514 429-poison remaining
+## ✅ wake1146 07:58 · Phase 0 COMPLETE: 9×200 report pushed (7011aeca2a); rerun 6 arms, ~505 infra-poison remaining
 
 - **Eval progress** (eval_all_arms_run3.sh, PID 1272631):
   | arm | status | resolved | 
