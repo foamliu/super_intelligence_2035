@@ -1,17 +1,26 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-09 09:02:00)
 ```
-PHASE:        9×200 run3 RUNNING · 69 pending (arm4=15+arm6=45+arm7=9) · 1731/1800 done (96.2%)
+PHASE:        9×200 run3 RUNNING · 66 pending (arm4=13+arm6=44+arm7=9) · 1734/1800 done (96.3%)
 已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS at run/reports/ · user order 21:2x COMPLETE
-当前动作:     wake997 08:59 · 3 arms alive (arm4 PID46191=185/200, arm6 PID2238659=155/200, arm7 PID67200=191/200) · proxy localhost:9100 HTTP 200 (0.0015s) · 10 preds in 15min NOT stalled · 429 storm both keys but arms producing (latest pred 08:55) · 09:30 transition in ~31min
+当前动作:     wake998 09:04 · 3 arms alive (arm4 PID46191=187/200, arm6 PID2238659=156/200, arm7 PID67200=191/200) · proxy localhost:9100 HTTP 200 (0.0017s) · 5min=209 success calls 3.27M tok NOT stalled · latest success 09:05:51 · 429 storm both keys · key1=73.3% key2=110.2% · 09:30 transition in ~25min
 下一步:       09:30 transition: kill arm4+arm7 keep arm6 (1 arm day shift personal key) · post-run3: eval 9 arms + rerun empty patches + final report
 阻塞:         无
 ERROR_COUNT:  0
 ```
 
-## ✅ wake997 08:59 · run3 96.2% (1731/1800) · 69 pending (arm4=15 arm6=45 arm7=9) · proxy localhost:9100 HTTP 200 · 10 preds/15min NOT stalled · 429 storm both keys
+## ✅ wake998 09:04 · run3 96.3% (1734/1800) · 66 pending (arm4=13 arm6=44 arm7=9) · proxy :9100 HTTP 200 · 5min=209 calls NOT stalled · key1=73.3% key2=110.2%
+
+- **3 arms RUNNING**: arm4 (PID 46191, 187/200, 13 pending, child PID 89223 49s on django-14140), arm6 (PID 2238659, 156/200, 44 pending, child PID 4007547 284s on django-13449), arm7 (PID 67200, 191/200, 9 pending, child PID 3572050 649s on django-14349). All actively producing.
+- **5min sliding window**: 209 success requests, 3.27M tokens, all on key1. NOT stalled. Latest success 09:05:51 (key1).
+- **Key budgets (5h window)**: key1 (project) 366.5M/500M = 73.3% ✅; key2 (personal) 110.2M/100M = 110.2% ⚠️ over cap but gateway still serving intermittently.
+- **429 storm**: proxy log 33266 429 lines total; arms still producing via cached context between API calls.
+- **09:30 transition** (~25min away): kill arm4+arm7 (project key arms), keep arm6 (44 pending, most remaining). Day shift = 1 arm. arm7(9) may finish before 09:30; arm4(13) likely spills ~5-8 cases.
+- **21:2x user order**: COMPLETE — v3 report at `reports/report_harness_9way_ablation_run2_v3_zh.html`, DEDUPE_PASS (900/900, dup_dropped=0).
+- **CPU/MEM**: max bun ~11.4% / 0.2GB. Load 24.6. All within limits (threshold: 8000% CPU / 50GB RSS).
+
+## ✅ wake997 08:59 · run3 96.2% (1731/1800) · 69 pending (arm4=15 arm6=45 arm7=9) · proxy :9100 HTTP 200 · 10 preds/15min NOT stalled · 429 storm both keys
 
 - **Stale BLOCKED cleared**: previous "gateway down (9090 unreachable)" was false alarm — :9090 is old per-arm proxy not in use; :9100 dual-key proxy (PID 3566007, uptime 19.5h) bound to 127.0.0.1:9100, HTTP 200 (0.0015s). Healthy.
 - **3 arms RUNNING**: arm4 (PID 46191, 185/200, 15 pending, bun PID 3820627 70s 11.4% CPU on django-14140), arm6 (PID 2238659, 155/200, 45 pending, bun PID 3134025 645s 10.1% CPU on django-13417), arm7 (PID 67200, 191/200, 9 pending, bun PID 3572059 278s 7.1% CPU on django-14349). All actively producing.
