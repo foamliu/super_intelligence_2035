@@ -43,7 +43,7 @@
 
 <div class="summary-box">
 <p><strong>报告日期</strong>：2026-12-09　<strong>影响范围</strong>：zhulong 体温计 r36 干预臂（doubao-pro + research_fastmcp）<br>
-<strong>结论</strong>：<span class="red">cline 3.0.51 的 streamableHttp MCP client 在构造 <code>tools/call</code> 请求时篡改了参数</span>——将 <code>cimi_search</code> 的 <code>{query: "..."}</code> 替换为 cline 内置 <code>read_files</code> tool 的 <code>{files: [{path: "/dev/null"}]}</code>，导致 server 端 pydantic 校验全部失败（44 error / 0 success）。<strong>服务端完全正常</strong>，bug 在 cline client 侧。</p>
+<strong>结论</strong>：<span class="red">cline <strong>3.0.51</strong> 的 streamableHttp MCP client 在构造 <code>tools/call</code> 请求时篡改了参数</span>——将 <code>cimi_search</code> 的 <code>{query: "..."}</code> 替换为 cline 内置 <code>read_files</code> tool 的 <code>{files: [{path: "/dev/null"}]}</code>，导致 server 端 pydantic 校验全部失败（44 error / 0 success）。<strong>服务端完全正常</strong>，bug 在 cline 3.0.51 client 侧。<span class="green">cline 3.0.66（陈熙元所用）已修复此 bug</span>。</p>
 </div>
 
 <h2>1. 背景与现象</h2>
@@ -139,7 +139,8 @@ research__cimi_search, research__cimi_fetch</code></pre>
 <h2>3. 根因定位</h2>
 
 <div class="callout callout-red">
-<strong>根因</strong>：cline 3.0.51 的 streamableHttp MCP client 在构造 <code>tools/call</code> 请求时篡改了参数——对带 <code>outputSchema</code> 的 MCP tool（cimi_search/cimi_fetch），cline 用内置 <code>read_files</code> tool 的 inputSchema（<code>{files:[{path:"/dev/null"}]}</code>）替代了 tool 自己的 inputSchema（<code>{query:"..."}</code>），导致 server 端 pydantic 校验失败。
+<strong>根因</strong>：cline <strong>3.0.51</strong>（zhulong 所用版本，ELF binary，2026-08-07 构建）的 streamableHttp MCP client 在构造 <code>tools/call</code> 请求时篡改了参数——对带 <code>outputSchema</code> 的 MCP tool（cimi_search/cimi_fetch），cline 用内置 <code>read_files</code> tool 的 inputSchema（<code>{files:[{path:"/dev/null"}]}</code>）替代了 tool 自己的 inputSchema（<code>{query:"..."}</code>），导致 server 端 pydantic 校验失败。<br><br>
+<strong>已修复</strong>：cline <strong>3.0.66</strong>（陈熙元所用版本，npm 包，2026-11-24 安装）无此 bug，cimi_search/cimi_fetch 调用正常。修复方式 = 升级 cline。
 </div>
 
 <h3>证据链</h3>
@@ -185,13 +186,25 @@ research__cimi_search, research__cimi_fetch</code></pre>
 
 <h2>5. 修复方案</h2>
 
+<div class="callout callout-green">
+<strong>已确认的修复方案</strong>：升级 cline 3.0.51 → 3.0.66。陈熙元（app.t0002147）使用 cline 3.0.66（npm 包）+ 同一个 research_fastmcp 服务，cimi_search/cimi_fetch 调用完全正常，无参数篡改问题。
+</div>
+
 <table>
-<tr><th>#</th><th>方案</th><th>可行性</th><th>优先级</th></tr>
-<tr><td>1</td><td><strong>升级 cline</strong>：查 cline >3.0.51 是否已修此 bug（upstream changelog）</td><td>需验证不破坏 eda_flow 通路</td><td><span class="badge badge-blue">优先</span></td></tr>
-<tr><td>2</td><td><strong>改用 opencode 跑干预臂</strong>：opencode 已验证能成功调 cimi（opencode MCP client 无此 bug）</td><td>改变 harness，需用户令</td><td><span class="badge badge-blue">优先</span></td></tr>
-<tr><td>3</td><td><strong>去掉 outputSchema</strong>：改 research_fastmcp 的 tool 函数，去掉返回类型注解（不生成 outputSchema）</td><td>需进一步测试确认</td><td><span class="badge badge-orange">待验证</span></td></tr>
-<tr><td>4</td><td><strong>改 tool name / server name</strong>：避开 cline 内部 name 冲突（如 <code>research__cimi_search</code> → <code>web__search</code>）</td><td>需进一步测试确认</td><td><span class="badge badge-orange">待验证</span></td></tr>
-<tr><td>5</td><td><strong>canary 加强</strong>（必做）：起干预臂前 canary 必须验 <code>cimi_search</code> 返回<strong>非 error 的真实结果</strong>，而非只验 tool_use 发起</td><td>立即落地</td><td><span class="badge badge-red">必做</span></td></tr>
+<tr><th>#</th><th>方案</th><th>状态</th><th>说明</th></tr>
+<tr><td>1</td><td><strong>升级 cline 3.0.51 → 3.0.66</strong></td><td><span class="badge badge-green">已确认</span></td><td>陈熙元用 3.0.66 正常。需验证不破坏 eda_flow 通路</td></tr>
+<tr><td>2</td><td><strong>canary 加强</strong>（必做）</td><td><span class="badge badge-red">必做</span></td><td>起干预臂前 canary 必须验 <code>cimi_search</code> 返回<strong>非 error 的真实结果</strong>，而非只验 tool_use 发起</td></tr>
+<tr><td>3</td><td>改用 opencode 跑干预臂</td><td><span class="badge badge-orange">备选</span></td><td>opencode MCP client 无此 bug，但改变 harness，需用户令</td></tr>
+</table>
+
+<h3>5.1 cline 版本对比</h3>
+<table>
+<tr><th></th><th>zhulong（r36）</th><th>陈熙元</th></tr>
+<tr><td>cline 版本</td><td><span class="red">3.0.51</span></td><td><span class="green">3.0.66</span></td></tr>
+<tr><td>安装方式</td><td>ELF binary（148MB）</td><td>npm 包</td></tr>
+<tr><td>构建/安装日期</td><td>2026-08-07</td><td>2026-11-24</td></tr>
+<tr><td>配置目录</td><td><code>~/.cline/data/settings/</code></td><td><code>~/.cline_research/data/settings/</code></td></tr>
+<tr><td>cimi_search</td><td><span class="red">❌ 参数被篡改</span></td><td><span class="green">✅ 正常</span></td></tr>
 </table>
 
 <h2>6. 时间线</h2>
@@ -209,7 +222,7 @@ research__cimi_search, research__cimi_fetch</code></pre>
 <h2>7. 一句话结论</h2>
 
 <div class="callout callout-red">
-<p>r36 的 cimi 联网检索干预因 <strong>cline 3.0.51 streamableHttp MCP client 的参数篡改 bug</strong>（将 <code>cimi_search</code> 的 <code>{query:"..."}</code> 替换为内置 <code>read_files</code> 的 <code>{files:[{path:"/dev/null"}]}</code>）而<strong>全数失败</strong>（44 error / 0 success / 0 cheat）。服务端完全正常（opencode/curl/stdio 三路验证通过）。canary 过弱（只验调用发起、未验调用成功）是漏网的直接原因。<strong>修复优先级</strong>：①升级 cline 或 ②改用 opencode 跑干预臂；canary 加强为必做项。</p>
+<p>r36 的 cimi 联网检索干预因 <strong>cline 3.0.51（zhulong 所用旧版本）的 streamableHttp MCP client 参数篡改 bug</strong>（将 <code>cimi_search</code> 的 <code>{query:"..."}</code> 替换为内置 <code>read_files</code> 的 <code>{files:[{path:"/dev/null"}]}</code>）而<strong>全数失败</strong>（44 error / 0 success / 0 cheat）。服务端完全正常（opencode/curl/stdio 三路验证通过）。<strong>cline 3.0.66（陈熙元所用）已修复此 bug</strong>。canary 过弱（只验调用发起、未验调用成功）是漏网的直接原因。<strong>修复</strong>：升级 cline 3.0.51 → 3.0.66 + canary 加强。</p>
 </div>
 
 <hr>
