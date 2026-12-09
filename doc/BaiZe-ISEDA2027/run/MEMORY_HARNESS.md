@@ -1,34 +1,35 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-<!-- HEALTH: gw_proxy ports 9100-9106 all UP HTTP 200. 7 arms active (0,1,2,3,5,7,8). arm4 DONE (188/200). arm6 DONE (200/200). 1254/1800 has_patch, 555 empty. Throughput ~180/h. All run_single fresh (17-144s). -->
+<!-- HEALTH: gw_proxy ports 9100-9106 all UP HTTP 200. 7 arms active (0,1,2,3,5,7,8). arm4 DONE (187/200). arm6 DONE (199/200). 1250/1800 has_patch, 550 empty. Throughput ~102/h (17 files/10min). Token: personal 10.3%/100M, project 27.6%/500M. -->
 ```
-PHASE:        9×200 run3 · Phase-0 429-poison rerun IN PROGRESS · arm4+arm6 DONE · 555 empty remaining · Qiming Phase-1 READY (blocked on Phase-0)
+PHASE:        9×200 run3 · Phase-0 429-poison rerun IN PROGRESS · arm4+arm6 DONE · 550 empty remaining · Qiming Phase-1 READY (blocked on Phase-0)
 已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS · run3 eval arm0-8 done · is_predicted() patched · Qiming env prep (bun 1.4.5 + clone + install + typecheck + 71 tests pass) · Qiming glue scripts · gen_report_9way_200_run3.py · arm4 rerun DONE · arm6 DONE
-当前动作:     wake1124 05:21: 7 arms active (0,1,2,3,5,7,8). 1254/1800 has_patch, 555 empty (+9 since wake1123 3min ago = 180/h). All 7 run_single fresh (17-144s). gw_proxy ports 9100-9106 all HTTP 200. Night mode until 09:30 (~4.1h left). At 180/h → 555/180 ≈ 3.1h → done ~08:30. Per-arm: arm0 98/200 arm1 102/200 arm2 167/200 arm3 99/200 arm4 188/200(DONE) arm5 131/200 arm6 200/200(DONE) arm7 149/200 arm8 120/200.
+当前动作:     wake1125 05:52: 7 arms active (0,1,2,3,5,7,8). 1250/1800 has_patch, 550 empty. 17 files modified in 10min = ~102/h. gw_proxy ports 9100-9106 all HTTP 200. arm0 usage log: 24 reqs/5min (552K tok). Night mode until 09:30 (~3.6h left). At 102/h → 550/102 ≈ 5.4h → done ~11:15 (may extend if day mode reduces arms at 09:30). Per-arm: arm0 98 arm1 101 arm2 168 arm3 98 arm4 187(DONE) arm5 131 arm6 199(DONE) arm7 149 arm8 119.
 下一步:       monitor 7 arms → rerun complete → 重评 9 臂 → gen_report_9way_200_run3.py → final 9×200 report → Phase 1 Qiming
-阻塞:         无（7 arms active, gateway healthy, project key quota available）
+阻塞:         无（7 arms active, gateway healthy, token budget healthy: personal 10.3%, project 27.6%）
 ERROR_COUNT:  0
 ```
 
-## ✅ wake1124 05:21 · 7 arms active · 1254/1800 has_patch · 555 empty · throughput ~180/h · ETA ~08:30
+## ✅ wake1125 05:52 · 7 arms active · 1250/1800 has_patch · 550 empty · throughput ~102/h · ETA ~11:15
 
-- **429-poison rerun PROGRESS** (Python scan 05:21, per-case files, list-aware):
+- **429-poison rerun PROGRESS** (Python scan 05:52, per-case files, list-aware):
   | arm | has_patch | empty | status |
   |:--|:--|:--|:--|
-  | 0 | 98 | 103 | active (django-11885, 144s) |
-  | 1 | 102 | 99 | active (django-11603, 25s) |
-  | 2 | 167 | 34 | active (django-11555, 24s) |
-  | 3 | 99 | 102 | active (django-11555, 25s) |
-  | 4 | 188 | 13 | **DONE ✅** (13 ability_fail) |
-  | 5 | 131 | 70 | active (django-11964, 25s) |
-  | 6 | 200 | 1 | **DONE ✅** (1 ability_fail: django-11749) |
-  | 7 | 149 | 52 | active (django-11848, 25s) |
-  | 8 | 120 | 81 | active (django-12125, 25s) |
-  | **TOTAL** | **1254** | **555** | **ETA ~08:30** |
-- **Throughput**: +9 has_patch in 3min since wake1123 = 180/h. 18 files modified in last 10min across 7 arms.
-- **Gateway**: gw_proxy ports 9100-9106 all UP (HTTP 200). 7 gw_proxy procs (PIDs 3334288-3336849, running ~65min). CPU/mem normal.
-- **ETA**: 555 empty. Night mode until 09:30 (~4.1h left). At 180/h → 555/180 ≈ 3.1h → done ~08:30.
+  | 0 | 98 | 102 | active (django-12304) |
+  | 1 | 101 | 99 | active (django-12325) |
+  | 2 | 168 | 32 | active (django-14011) |
+  | 3 | 98 | 102 | active (django-12276) |
+  | 4 | 187 | 13 | **DONE ✅** (13 ability_fail) |
+  | 5 | 131 | 69 | active (django-13033) |
+  | 6 | 199 | 1 | **DONE ✅** (1 ability_fail: django-11749) |
+  | 7 | 149 | 51 | active (django-12708) |
+  | 8 | 119 | 81 | active (django-12858) |
+  | **TOTAL** | **1250** | **550** | **ETA ~11:15** |
+- **Throughput**: 17 files modified in 10min = ~102/h. arm0 usage log: 24 reqs/5min (552K tok).
+- **Gateway**: gw_proxy ports 9100-9106 all UP (HTTP 200). 7 gw_proxy procs (PIDs 3334288-3336849, running ~96min). CPU/mem normal.
+- **Token budget**: personal key 10.3M/100M = 10.3%; project key 138M/500M = 27.6%. Both healthy.
+- **ETA**: 550 empty. Night mode until 09:30 (~3.6h left). At 102/h → 550/102 ≈ 5.4h → done ~11:15. Day mode at 09:30 may reduce to 3 arms, extending ETA.
 - **Phase-0 workflow**: rerun complete → 重评 9 臂 → `python3 gen_report_9way_200_run3.py` → commit+push → `git show origin/main:` verify.
 - **Qiming Phase-1** prep done (bun 1.4.5, clone at /nas_train/app.e0031982/code/Qiming, install, typecheck, 71 tests pass), blocked on Phase-0 per user令.
 
