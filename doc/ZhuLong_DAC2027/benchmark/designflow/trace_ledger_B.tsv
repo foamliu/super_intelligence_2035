@@ -2108,8 +2108,8 @@ a36vu					parked		2026-12-03 13:05	r1745: a36vu real session (39msgs) = Aether v
 1796368367625_1zqee.messages.json	joeyl	hfeg0pkn002	302	spice_sim	case	EDA-Eval-DesignFlow-DelvtoNetlistEdit-001	2026-12-09 20:02	1zqee is source session of DelvtoNetlistEdit-001 (cased); earlier near-dup-park vs gas3x was incorrect (gas3x=UlvtDelvtoNetlistProduce-001 is a sibling joeyl delvto case, not the same); 1zqee has its own distinct case; corrected by r2226 concurrent session
 1796022766701_rc0v1	tongni	hfeg0plg65	169	characterization	case	EDA-Eval-DesignFlow-TtNetlistLogicVerifyProduce-001	2026-12-09 20:06	r2225 synthesized; L1 spice_sim gate-level netlist truth-table exhaustive verify; 12 conds; e2e GREEN via ref solution; hidden B/NOR+AND diff from A; 2 negs; 3-seed idem
 1796464290859_lihm1	vincentz	hfeg0plg58	119	spice_sim	case	EDA-Eval-DesignFlow-RblDeckGenConsolidate-001	2026-12-09 23:37	r2231: stale claim fix; concurrent session delivered RblDeckGenConsolidate-001 (commit 08e771edf 20:38) but ledger never marked; marking now
-1796381691205_atk3w	wendy1w	hfeg0plg74	83	spice_sim	claimed		2026-12-09 20:14	finesim sw0 DC-sweep waveform Y-value extraction at 19 load points
-1788485208249_1slv0	e0019581	hfeg0plg49	304	spice_sim	claimed		2026-12-09 20:17	
+1796381691205_atk3w	wendy1w	hfeg0plg74	83	spice_sim	case	EDA-Eval-DesignFlow-FinesimSweepIdsExtractProduce-001	2026-12-10 04:15	finesim sw0 DC-sweep waveform Y-value extraction at 19 load points
+1788485208249_1slv0	e0019581	hfeg0plg49	304	spice_sim	case	EDA-Eval-DesignFlow-FinesimSimDeckAssembleProduce-001	2026-12-10 04:16	
 1796114022642_q6xmw	vicyu	hfeg0plg97	98	spice_sim	case	EDA-Eval-DesignFlow-LstbBodeExtractProduce-001	2026-12-10 01:35	
 1796297290766_977uc	hhao	hfeg0plg36	97	spice_sim	claimed		2026-12-09 20:53	
 1796365332398_6umg5	joeyl	hfeg0pkn002	302	spice_sim	parked		2026-12-09 23:48	DUP of DelvtoNetlistEdit-001 family (joeyl ULVT delvto netlist-edit, 8+ existing cases)
