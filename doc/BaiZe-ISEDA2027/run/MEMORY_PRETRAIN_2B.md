@@ -1,8 +1,8 @@
-WAITING: 0 — **🟢 训练长跑健康(iter≈429907/700k·step≈7.95s·0NaN·16GPU全活(.12 8×100%/.29 8×97-100%)·ckpt=428000(09:24)·next=430000(~13:49·93步×7.95s)·next10k=430k·L1 420k=59.38%·L2 420k=21.0%·L1autoqueue(PID3110126)+L2autoqueue(PID1025597)alive sleeping等430k·disk /nas_train 89%(24T)/nas_user 81%(23T)·S1S2 overlap实测4.848%·ETA~2027-01-03(24.5d)·下轮:等430k(~13:49)→L1+L2 eval**
+WAITING: 0 — **🟢 训练长跑健康(iter≈429940/700k·step≈7.9s·0NaN·16GPU全活(.12 8×96-100%/.29 8×97-100%)·ckpt=428000·next=430000(~13:50·~70步×7.9s)·next10k=430k·L1 420k=59.38%·L2 420k=21.0%·L1autoqueue(PID3110126)+L2autoqueue(PID1025597)alive sleeping等430k·disk /nas_train 89%(24T)/nas_user 81%(23T)·S1S2 overlap实测4.848%·ETA~2027-01-03(24.5d)·下轮:等430k(~13:50)→L1+L2 eval**
 
-> 📋 **#76600 心跳（13:37）· ✅ 监控轮·训练健康·两autoqueue alive等430k** · iter≈429907/700k(master.log step≈7.95s·0NaN/0OOM·NCCL NVLS warning=benign) · .12 8×100%/75GB + .29 8×97-100%/75GB · ckpt=428000(09:24)·next=430000(~13:49·93步×7.95s)·next10k=430k · L2 autoqueue(PID1025597·alive·last poll 13:36·done 410k/420k)·L1 autoqueue(PID3110126·alive·last poll 13:34·done 420k)·等430k · L2 trend:410k=18.2%→420k=21.0%(+2.8pp) · L1 trend:410k=59.00%→420k=59.38% · S1S2 overlap实测=4.848%(理论4.85%✅) · disk /nas_train 89%(24T free)/nas_user 81%(23T free) · **下轮**:等430k(~13:49)→autoqueue自动启动L1+L2 eval
+> 📋 **#76700 心跳（13:42）· ✅ 监控轮·训练健康·两autoqueue alive等430k** · iter≈429940/700k(master.log step≈7.75-8.27s·avg~7.95s·0NaN[仅config flags check_for_nan_in_grad/loss=true]·0OOM) · .12 8×96-100%/75GB + .29 8×97-100%/75GB · ckpt=428000·next=430000(~13:50·~70步×7.9s)·next10k=430k · L2 autoqueue(PID1025597·alive·13:41 poll·skip 410k/420k done·sleeping 300s)·L1 autoqueue(PID3110126·alive·13:39 poll·done 420k·sleeping 300s)·等430k · L2 trend:410k=18.2%→420k=21.0%(+2.8pp) · L1 trend:410k=59.00%→420k=59.38% · S1S2 overlap实测=4.848%(理论4.85%✅) · disk /nas_train 89%(24T free)/nas_user 81%(23T free) · **下轮**:等430k(~13:50)→autoqueue自动启动L1+L2 eval
 
-> 📦 #76400~#76200 心跳（13:31~13:22, 2轮监控 iter 429810→429888·step~7.9-8.1s·0NaN·两autoqueue存活等430k） → 已归档
+> 📦 #76600~#76200 心跳（13:37~13:22, 3轮监控 iter 429810→429907·step~7.9-8.1s·0NaN·两autoqueue存活等430k） → 已归档
 
 > 📋 **#76000 心跳（13:16）· ✅ 监控轮·训练健康·两autoqueue alive等430k** · iter=429767/700k(TB@13:15·loss1.48·grad-norm0.10·0NaN) · .12 8×96-100%/75GB + .29 8×94-100%/75GB · step≈7.9s · ckpt=428000(09:24)·next=430000(~13:46) → 已归档
 
