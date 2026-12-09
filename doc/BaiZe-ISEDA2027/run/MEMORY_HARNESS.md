@@ -3,13 +3,29 @@
 WAITING: 0
 <!-- HEALTH: live gateway = :9100 (gw_proxy_dual PID 3566007). :9090 is RETIRED but has a port-forward to :9100 (HTTP 200). Do NOT restart :9090. -->
 ```
-PHASE:        9×200 run3 · predict RUNNING (arm4 165/200 ACTIVE, 35 pending) · eval ALL 9 arms DONE · 1773/1800 predict (98.5%)
-已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS · run3 eval arm0-8 done · run3 predict 8 arms DONE (arm0-3,5,6,7,8=200/200)
-当前动作:     wake1066: arm4=164 individual case files (159 has_patch, 5 empty+0tok=429-poison auto-rerun via is_predicted) · 36 pending · run_single PID 3121443 on django-13112 (~7min/30min) · latest file @20:24 (django-13109) · :9100 gw_proxy PID 3566007 healthy · key2 429 auto-retry→key1 OK · is_predicted fix verified (run_verified_full.py:327-362) · 用户询问4问已答(wake1039-1065)
-下一步:       arm4(36 pending) predict 续跑 → arm4 完成后 re-eval arm4 → final 9×200 report
+PHASE:        9×200 run3 · arm4 predict RUNNING (165/200, 35 pending) · ⚠️ 7 arms have 429-poison pollution (32-64% empty+0tok)
+已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS · run3 eval arm0-8 done · run3 predict arm4 ACTIVE + arms0-3,5-8 have 200 files but heavily 429-poisoned
+当前动作:     wake1067: arm4=165 files (159 has_patch, 6 empty+0tok) · 35 pending · run_single PID 3121443 on django-13112 (15min/30min) · :9100 healthy · 发现严重问题：arms0,1,2,3,5,7,8 共742个429-poison(empty+0tok)，predict已完成不会自动rerun，需手动重启predict
+下一步:       arm4 predict 完成后 → 重跑7个429-poison臂(empty+0tok cases via is_predicted fix) → re-eval → final 9×200 report
 阻塞:         无 · :9100 gw_proxy_dual PID 3566007 healthy
 ERROR_COUNT:  0
 ```
+
+## ✅ wake1067 20:37 · arm4=165 ACTIVE (35 pending) · ⚠️ 7 arms 429-poison CRITICAL (742 cases empty+0tok) · :9100 healthy
+
+- **arm4**: PID 370617 (~6.7h). 165 files (159 has_patch, 6 empty+0tok). 35 pending. run_single PID 3121443 on django-13112 (15min/30min timeout). Latest @20:24. ETA ~2h.
+- **🔴 CRITICAL: 429-poison in "DONE" arms** — opencode scan reveals massive 429-poisoning:
+  - arm0: 126/200 (63%) · arm1: 127/200 (64%) · arm2: 64/200 (32%) · arm3: 125/200 (62%)
+  - arm5: 108/200 (54%) · arm6: 0/200 (0% OK) · arm7: 83/200 (42%) · arm8: 103/200 (52%)
+  - **Total: 742 cases across 7 arms** have empty_patch + 0 tokens (cline silent exit, never called API)
+  - These arms' predict already completed → `is_predicted()` fix does NOT auto-rerun them
+  - **Action needed**: re-run predict for arms 0,1,2,3,5,7,8 after arm4 completes (or in parallel at night)
+  - At night 7-arm parallel: 742 cases ÷ 162 cases/5h ≈ 4.6 windows ≈ 23h. But with 7 arms, each arm ~106 cases ÷ 27 cases/5h ≈ 2 windows ≈ 10h.
+- **用户询问4问答案** (verified wake1039-1067):
+  1. arm4 195→119 = wake1019 deleted 77 429-poison files (empty+0tok, cline rc=0 silent exit, never called API). Old `is_predicted()` only checked rc/returncode/error keys → missed 429-poison → resume skipped them → only fix = delete files to force rerun.
+  2. **Non-empty patches NOT deleted**: Python scan verified all deleted files were empty+0token (never called API, **zero token waste**).
+  3. `is_predicted()` now patched: checks `model_patch` directly → empty+0tok → return False (infra, auto-rerun). **No more file deletion needed.**
+  4. **3-arm parallel**: 8 arms have 200 files (though 429-poisoned), only arm4 has pending (35 cases) → can't parallelize a single arm. But after arm4 completes, 7 arms need 429-poison rerun → that's when 7-arm parallel kicks in.
 
 ## ✅ wake1066 20:30 · arm4=164 individual files (35 pending) arm4 ACTIVE · 1773/1800 (98.5%) · django-13112 ~7min/30min · :9100 healthy · is_predicted fix verified
 
