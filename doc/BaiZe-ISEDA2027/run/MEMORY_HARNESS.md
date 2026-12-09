@@ -1,15 +1,30 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-09 10:24:42)
+> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-09 10:31:45)
 ```
-PHASE:        9×200 run3 RUNNING · 46 pending (arm4=8+arm6=42+arm7=2) · 1754/1800 done (97.4%)
+PHASE:        9×200 run3 RUNNING · 50 pending (arm4=6+arm6=42+arm7=2) · 1750/1800 done (97.2%)
 已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS at run/reports/ · user order 21:2x COMPLETE
-当前动作:     wake1010 10:22 · 3 arms active (arm4 192/200 bun elapsed 763s / arm6 158/200 bun elapsed 1061s / arm7 198/200 bun elapsed 62s) · proxy :9100 HTTP 200 · 152 calls/5min NOT stalled · key1 project 54.5% no 429 · key2 personal exhausted resets 11:31
-下一步:       monitor 3 arms · arm7 nearly done (2 pending) ~10:30 then arm4 (8) ~11:30 then arm6 (42) bottleneck ~17:00 · 429 detection on key1 (5min 0 success → drop to 1 project arm → stop project) · key2 resets 11:31 · post-run3: eval 9 arms + rerun empty patches + final 9×200 report
+当前动作:     wake1011 10:28 · 3 arms active (arm4 194/200 last pred 10:26 / arm6 158/200 bun django-13513 elapsed 1500s/1800s ~5min to timeout / arm7 198/200 last pred 10:19) · proxy :9100 HTTP 200 · 172 calls/5min 4.74M tok NOT stalled · key1 project 263.5M/500M (52.7%) no 429 test-call OK · key2 personal 100.1M/100M exhausted resets 11:31
+下一步:       monitor 3 arms · arm7 (2 pending) ~10:40 then arm4 (6) ~11:30 then arm6 (42) bottleneck ~17:00 · 429 detection on key1 (5min 0 success → drop to 1 project arm → stop project) · key2 resets 11:31 · post-run3: eval 9 arms + rerun empty patches + final 9×200 report
 阻塞:         无
 ERROR_COUNT:  0
 ```
+
+## ✅ wake1011 10:28 · run3 97.2% (1750/1800) · 50 pending (arm4=6 arm6=42 arm7=2) · 3-arm day shift · proxy healthy 172 calls/5min · key1 52.7% no 429 · arm0-3/5/8 done
+
+- **Stale BLOCKED cleared**: top had "gateway down 9090 unreachable" — false alarm (:9090 is old per-arm proxy not in use). :9100 dual-key proxy (PID 3566007, uptime 75704s≈21h) HTTP 200 + test API call succeeded (deepseek-v4-flash returned 89 tokens, no 429).
+- **Arms DONE**: arm0/1/2/3/5/8 = 200/200 each. Still running: arm4 (PID 2723765), arm6 (PID 2238659), arm7 (PID 2735572). All `GW_PROXY_PORT=9100`.
+- **3 arms RUNNING** (per 09:3x user order — personal 1 + project 2; all on key1 since key2 exhausted):
+  - arm4: 194/200 (6 pending), last prediction 10:26:13 (1.5 min ago) — ACTIVE
+  - arm6: 158/200 (42 pending), child bun PID 4098718 on django-13513 elapsed 1500s/1800s (~5min to timeout) — ACTIVE
+  - arm7: 198/200 (2 pending), last prediction 10:19:50 (8 min ago) — ACTIVE (long case)
+- **5min sliding window**: 172 successful API calls, 4.74M tokens, last 10:28:56. NOT stalled.
+- **Key status**: key1 (project) 263.5M/500M (52.7%) in 5h window — well under 80%. key2 (personal) 100.1M/100M (100% exhausted), resets 11:31:54.
+- **429 detection**: key1 not 429ing (test call OK + 172 calls/5min on key1). If key1 429s → drop to 1 project arm → stop project.
+- **ETA**: arm7 (2) ~10:45. arm4 (6) ~11:30. arm6 (42) ~17:00 (bottleneck).
+- **Post-run3 plan**: eval 9 arms → rerun empty patches → final 9×200 report.
+- **CPU/MEM**: max bun ~3.2% / 0.23GB. All within limits.
 
 ## ✅ wake1010 10:22 · run3 97.4% (1754/1800) · 46 pending (arm4=8 arm6=42 arm7=2) · 3-arm day shift · proxy healthy 152 calls/5min · key1 54.5% no 429 · arm7 nearly done
 
