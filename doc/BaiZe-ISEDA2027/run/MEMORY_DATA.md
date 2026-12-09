@@ -70,7 +70,7 @@ WAITING: 1
 ```
 PHASE:        S3 分词已暂停（avg10≥8.0s，按用户令暂停，等 S2 训练完成后恢复）
 已完成:       S3 调研报告(HTML+JSON+TSV) · UFW-L3去重验证0.0% · UFW-L3 symlink · D1+D2全部完成 · S3部分分词(FW 93/590=72.89B, Code-nothink 24/309=35.81B, Math 48/1184=70.81B, think-v0 20/352=29.75B) · UFW-L3(264B). 总~473.3B/1.5T(31.5%). 限流两轮后avg10仍≥8.0→暂停.
-当前动作:     R3340 Dec9 17:55：S3分词已暂停。两轮限流(8w→4w→2w, 4w→2w→1w)后avg10=8.0s≥8.0阈值→按用户令kill全部4源进程(.12+.29)，产物保留。S2训练健康(ckpt430k, 16GPU, step~8.0s, 0NaN, ETA~2027-01-03). 磁盘: /nas_inference 28T free(40%), /nas_train 24T(89%), /nas_user 23T(81%).
+当前动作:     R3360 Dec9 18:09：监控轮。S3分词保持暂停（无zombie进程，产物完整在/nas_inference）。S2训练健康(iter=431897/700k, step=7.94s恢复, 16GPU alive, ckpt=430k, 0NaN, ETA~2027-01-03). 磁盘: /nas_inference 28T free(40%), /nas_train 24T(89%), /nas_user 23T(81%). 无异常.
 下一步:       等S2训练完成(~2027-01-03)后恢复S3分词，从低并发(2w total)开始逐步加并发并监控step time. 恢复后继续分词剩余shard(FW 497/590, Code 285/309, Math 1136/1184, think-v0 332/352).
 阻塞:         S3分词被S2训练I/O阻塞（step≥8.0s），等S2训练完成后恢复
 ERROR_COUNT:  0
