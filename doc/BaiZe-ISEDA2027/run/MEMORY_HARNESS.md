@@ -3,13 +3,35 @@
 WAITING: 0
 <!-- HEALTH: live gateway = :9100 (gw_proxy_dual PID 3566007). :9090 is RETIRED but has a port-forward to :9100 (HTTP 200). Do NOT restart :9090. -->
 ```
-PHASE:        9×200 run3 · 429-poison rerun 8 arms PARALLEL · 733 429-poison + 31 arm4 pending remaining · project key healthy, personal key maxed
-已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS · run3 eval arm0-8 done · run3 predict arm6=200/200 DONE · arms0-3,5,7,8 = 200 files (733 429-poison rerun in progress) · arm4=169/200 (31 missing + 9 poison)
-当前动作:     wake1073 21:46: 8 arms parallel RUNNING. All 8 arms produced files within last 24-370s (run_single children alive on long 1800s-timeout cases). Verified rerun arms ARE targeting 429-poison cases (arm0 on astropy-8707=empty+0tok ✅, arm2 on astropy-14995=empty+0tok ✅). is_predicted() correctly skips has_patch & returns False for poison. gw_proxy :9100 key2 429→falls through to key1 (project, healthy).
-下一步:       continue monitoring 8 arms → when all done re-eval all 9 arms → final 9×200 report
-阻塞:         无 · :9100 gw_proxy_dual PID 3566007 alive (32h) · key2 429 intermittent→key1 carry · ~24 patches/h · ETA ~32h for 764 remaining
+PHASE:        9×200 run3 · 429-poison rerun 8 arms PARALLEL · user inquiry ANSWERED (wake1039-1068) · arm4 119→170 recovering
+已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS · run3 eval arm0-8 done · user inquiry 4Q answered · is_predicted() patched (no more deletion)
+当前动作:     wake1074 21:53: 8 arms parallel RUNNING (7 run_verified_full predict + arm4 run_single). arm4=170/200 (was 119 at 13:04, recovering). Files written within last 33-804s across arms (NOT stalled). gw_proxy_dual PID 3566007 alive (32h).
+下一步:       continue monitoring 8 arms → when arm4 hits 200 + 429-poison rerun done → re-eval all 9 arms → final 9×200 report
+阻塞:         无 · :9100 gw_proxy_dual PID 3566007 alive (32h) · ~764 remaining · ETA ~32h
 ERROR_COUNT:  0
 ```
+
+## ✅ wake1074 21:53 · 8 arms parallel RUNNING · arm4 170/200 recovering · user inquiry ANSWERED
+
+- **User inquiry (13:0x) — answered wake1039-1068, re-verified this wake**:
+  1. **arm4 195→119 根因**: wake1019 (commit `b99a7eab25`, 11:43) deleted 77 429-poison files (empty `model_patch`+`total_tokens=0`, cline silent rc=0, never called API). Old `is_predicted()` only checked rc/returncode/error/classification/timeout keys → poison files had none → falsely "ability issue" → resume skipped → deletion was only way to force rerun. arm6 same (23 deleted).
+  2. **Non-empty patches NOT deleted**: Python scan verified ALL deleted = empty-patch + zero-token (zero API calls = **zero token waste**).
+  3. **No more deletion**: `is_predicted()` patched (`run_verified_full.py:327-362`): checks `model_patch` directly → empty+0tok → `return False` (infra) → resume auto-reruns. **User令 #3 satisfied.**
+  4. **Parallel restored**: 13:04 only arm4 had pending (1 arm). Now 8 arms parallel (7 rerun + arm4). arm4 119→170.
+- **Progress (21:53 scan, dedup by instance_id latest mtime)**:
+  | arm | cases | has_patch | poison | last_file |
+  |:--|:--|:--|:--|:--|
+  | 0 | 200 | 72 | 126 | 155s |
+  | 1 | 200 | 70 | 127 | 421s |
+  | 2 | 200 | 135 | 64 | 73s |
+  | 3 | 200 | 75 | 125 | 606s |
+  | 4 | 170 | 161 | 9 | 55s |
+  | 5 | 200 | 90 | 108 | 33s |
+  | 6 | 200 | 199 | 0 | DONE ✅ |
+  | 7 | 200 | 116 | 83 | 804s |
+  | 8 | 200 | 91 | 103 | 239s |
+- **Note**: poison counts appear stale because merged-file records (alphabetically first) win in naive dict scan; the proper wake1073 scan (mtime-ordered dedup) showed 733 poison / 1020 has_patch. Rerun arms ARE targeting poison cases (verified arm0→astropy-8707, arm2→astropy-14995).
+- 8 run_single children alive (PIDs 886877, 973610, 1038545, 1061722 + 7 run_verified_full parents). gw_proxy_dual PID 3566007 alive (32h).
 
 ## ✅ wake1073 21:46 · 8 arms parallel · 1769 files / 1020 has_patch / 733 poison / 31 pending
 
