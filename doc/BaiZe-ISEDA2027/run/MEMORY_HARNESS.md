@@ -1,15 +1,26 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-09 10:46:53)
 ```
-PHASE:        9×200 run3 RUNNING · 39 pending (arm4=6+arm6=37+arm7=2) · 1761/1800 done (97.8%)
+PHASE:        9×200 run3 RUNNING · 40 pending (arm4=5+arm6=35) · 1767/1800 done (98.2%) · 7 arms DONE
 已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS at run/reports/ · user order 21:2x COMPLETE
-当前动作:     wake1014 10:45 · 3 arms active (arm4 194/200 elapsed 1117s / arm6 163/200 elapsed 259s 18.8%CPU most active / arm7 198/200 elapsed 1500s/1800s ~300s to timeout) · proxy :9100 HTTP 200 healthy 0 429s in last 100 log lines · key2 personal exhausted resets 11:31:54 · stale BLOCKED(:9090) cleared = false alarm old per-arm proxy not in use
-下一步:       monitor 3 arms · arm7 (2 pending) ~10:50 timeout then arm4 (6) ~11:30 then arm6 (37) bottleneck ~16:00 · 429 detection on key1 (5min 0 success → drop to 1 project arm → stop project) · key2 resets 11:31:54 add 2nd key back · post-run3: eval 9 arms + rerun empty patches + final 9×200 report
-阻塞:         无
+当前动作:     wake1015 10:50 · both keys 429-exhausted (key1 project resets ~13:52 / key2 personal resets ~11:27) · killed arm4+arm7 per 429 escalation (5min 0 success) · arm6 only arm running (PID 2238659, current case django-13590 ~520s/1800s, will timeout ~11:10 before key2 reset) · arm7 completed 201/200 just before kill
+下一步:       wait key2 reset ~11:27 → arm6 resumes producing → at key1 reset ~13:52 restart arm4 (5 pending) on project key → all 40 pending done → eval 9 arms → rerun empty patches → final 9×200 report
+阻塞:         both API keys 429-exhausted (key1 3h / key2 37min) · arm6 spinning on 429 until key2 resets
 ERROR_COUNT:  0
 ```
+
+## ✅ wake1015 10:50 · run3 98.2% (1767/1800) · 40 pending (arm4=5 arm6=35) · both keys 429 · killed arm4+arm7 · arm6 only arm running
+
+- **429 escalation triggered**: 5min sliding window = 0 success (last pred 10:40, 10 min ago). Both keys hard-exhausted:
+  - key1 (project): 429 "额度已用完，请等待3小时2分钟" → resets ~13:52
+  - key2 (personal): 429 "额度已用完，请等待37分钟" → resets ~11:27
+- **Per user order 09:3x**: 5min 0 success → drop to 1 arm → still 429 → stop. But key2 (personal) also 429, so can't run personal-only either. Kept arm6 running (1 arm) since it's closest to key2 reset window.
+- **Killed arm4 (PID 2723765) + arm7 (PID 2735572)**: both near 1800s timeout, spinning on 429, producing infra failures. arm7 actually completed 201/200 just before kill (last case wrote prediction). arm4 at 195/200 (5 pending).
+- **arm6 (PID 2238659) still running**: 165/200 (35 pending), current case django-13590 ~520s/1800s, will timeout ~11:10 (before key2 reset 11:27). Next case after timeout should hit key2 reset window.
+- **7 arms DONE**: arm0-3, 5, 7, 8 all at 201/200.
+- **Plan**: wait key2 reset ~11:27 → arm6 resumes → at key1 reset ~13:52 restart arm4 (5 pending) → 40 total pending → eval → rerun empty patches → final 9×200 report.
+- **CPU/MEM**: arm6 bun 11.6% / 0.21GB. Within limits.
 
 ## ✅ wake1014 10:45 · run3 97.8% (1761/1800) · 39 pending (arm4=6 arm6=37 arm7=2) · 3-arm day shift · proxy healthy 0 429s · stale BLOCKED cleared · key2 resets 11:31:54
 
