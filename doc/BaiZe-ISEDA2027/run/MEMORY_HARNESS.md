@@ -3,13 +3,33 @@
 WAITING: 0
 <!-- HEALTH: live gateway = :9100 (gw_proxy_dual PID 3566007). :9090 is RETIRED but has a port-forward to :9100 (HTTP 200). Do NOT restart :9090. -->
 ```
-PHASE:        9×200 run3 · 429-poison rerun 8 arms PARALLEL · Qiming Phase-1 PREP done (bun+clone+typecheck+test pass)
+PHASE:        9×200 run3 · Phase-0 429-poison rerun 8 arms PARALLEL (report NOT tonight) · Qiming Phase-1 PREP done
 已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS · run3 eval arm0-8 done · user inquiry 4Q answered · is_predicted() patched · Qiming env prep (bun 1.4.5 + clone + install + typecheck + 71 tests pass + docs/benchmarks.md read)
-当前动作:     wake1077 22:27: 8 predict processes RUNNING (orphaned ppid=1, alive). watcher died but not needed while processes alive. arm4=174/200 (26 pending). arm6 DONE. 705 429poison + 16 ability_fail + 26 pending = 731 remaining. gw_proxy_dual PID 3566007 alive (33h). key2 429 → key1 carrying (HTTP 200 confirmed, intermittent conn-reset). Rate ~26 cases/h. ETA ~28h.
-下一步:       monitor 8 arms → if any predict crashes, restart via serial_arm_runner.sh → when all 9 arms 200/200 + 0 poison → re-eval all 9 → final 9×200 report → then Phase 1 Qiming batch (env ready)
-阻塞:         无 · ETA ~28h (731 cases / ~26 cases/h)
+当前动作:     wake1078 22:31: 8 predict procs RUNNING (10 run_single children active). arm4=174/200 (26 pending + 9 poison). arm6 DONE. 699 poison + 16 ability_fail + 26 pending = 725 remaining. 10min窗口=10 cases → ~60/h. gw_proxy_dual PID 3566007 alive (33h). ETA ~12-20h → 9×200 final report NOT tonight (如实报 ETA，不凑数).
+下一步:       monitor 8 arms → crash 则 serial_arm_runner.sh 重启 → 全 9 臂 200/200 + 0 poison → 重评 9 臂 → final 9×200 report → Phase 1 Qiming batch (env ready)
+阻塞:         无 · ETA ~12-20h (725 cases / ~60 cases/h 短窗)；report NOT tonight
 ERROR_COUNT:  0
 ```
+
+## ✅ wake1078 22:31 · 8 predict procs RUNNING (10 run_single active) · 699 poison + 26 pending = 725 remaining · ETA ~12-20h · report NOT tonight
+
+- **429-poison rerun PROGRESS** (Python scan 22:31, last-entry-of-list口径):
+  | arm | cases | has_patch | 429poison | ability_fail | pending | newest_age | status |
+  |:--|:--|:--|:--|:--|:--|:--|:--|
+  | 0 | 200 | 76 | 122 | 2 | 0 | 534s (django-10554, 696s elapsed) | active long case |
+  | 1 | 200 | 78 | 119 | 3 | 0 | 151s | active |
+  | 2 | 200 | 141 | 58 | 1 | 0 | 931s | active long case |
+  | 3 | 200 | 79 | 121 | 0 | 0 | 1004s | active long case |
+  | 4 | 174 | 165 | 9 | 0 | 26 | 1290s (pylint-4551, 1350s elapsed) | active long case |
+  | 5 | 200 | 99 | 99 | 2 | 0 | 3s | active |
+  | 6 | 200 | 199 | 0 | 1 | 0 | 12076s | **DONE ✅** |
+  | 7 | 200 | 124 | 75 | 1 | 0 | 293s | active |
+  | 8 | 200 | 98 | 96 | 6 | 0 | 222s | active |
+  | **TOTAL** | | **1059** | **699** | **16** | **26** | | 725 remaining |
+- **10min sliding window**: arm1/2/3/5/7/8 produced files (10 total) → ~60 cases/h 短窗吞吐. arm0/4 on long cases (11-22min elapsed, <30min timeout, will produce soon). NOT stalled.
+- **Gateway**: gw_proxy_dual PID 3566007 alive (33h). HTTP 200. key2 (personal) 429 → key1 (project) carrying.
+- **Phase-0 判据**: 全 9 臂 200/200 + 0 poison → 重评 9 臂 → final report. 当前 725 remaining ⇒ **report NOT tonight**（如实报 ETA，🚫 不凑数 / 不缩分母 / 不跳重评）。
+- **Qiming Phase-1 PREP** done (env ready, blocked on Phase-0).
 
 ## ✅ wake1077 22:27 · 8 predict processes RUNNING (orphaned) · watcher died · 705 poison + 26 pending = 731 remaining · ETA ~28h
 
