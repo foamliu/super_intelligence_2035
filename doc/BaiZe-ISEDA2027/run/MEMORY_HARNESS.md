@@ -3,15 +3,22 @@
 WAITING: 0
 <!-- HEALTH: live gateway = :9100 (gw_proxy_dual PID 3566007). :9090 is RETIRED but has a port-forward to :9100 (HTTP 200). Do NOT restart :9090. -->
 ```
-PHASE:        9×200 run3 · predict RUNNING (arm4 156/200 ACTIVE, arm6=201 DONE) · eval ALL 9 arms DONE (45/43/88/42/68/56/89/70/59) · 1764/1800 predict (98.0%)
-已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS · run3 eval arm0-8 done · run3 predict 8 arms DONE (arm0-3,5,6,7,8=201/200)
-当前动作:     wake1060: arm4=156(+1) arm6=201(DONE) · arm4 ACTIVE (PID 370617 ~5.6h, run_single on django-12774) · 151 nonempty + 5 empty/0tok · :9100 HTTP 200 · no 429 · 用户询问4问独立验证确认
-下一步:       arm4(44 pending) predict 续跑 → arm4 完成后 re-eval arm4 → final 9×200 report
+PHASE:        9×200 run3 · predict RUNNING (arm4 157/200 ACTIVE, arm6=200 DONE) · eval ALL 9 arms DONE (45/43/88/42/68/56/89/70/59) · 1757/1800 predict (97.6%)
+已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS · run3 eval arm0-8 done · run3 predict 8 arms DONE (arm0-3,5,6,7,8=200/200)
+当前动作:     wake1061: arm4=157(+1) arm6=200(DONE) · arm4 ACTIVE (PID 370617 ~5.7h, run_single on django-12965) · 152 nonempty + 5 empty/0tok · :9100 HTTP 200 · no 429
+下一步:       arm4(43 pending) predict 续跑 → arm4 完成后 re-eval arm4 → final 9×200 report
 阻塞:         无 · :9100 gw_proxy_dual PID 3566007 HTTP 200 healthy
 ERROR_COUNT:  0
 ```
 
-## ✅ wake1060 19:27 · arm4=156(+1) arm6=201(DONE) arm4 ACTIVE · 1764/1800 (98.0%) · :9100 HTTP 200 · 用户询问4问独立验证确认
+## ✅ wake1061 19:31 · arm4=157(+1) arm6=200(DONE) arm4 ACTIVE · 1757/1800 (97.6%) · :9100 HTTP 200 · no 429
+
+- **arm4**: PID 370617 (~5.7h, etimes=20503). 157/200 individual case files, 43 pending. Python scan: 152 nonempty_patch + 5 empty/0tok(429-poison, auto-rerun via is_predicted fix). Latest pred @19:31 (django-12858). run_single on django-12965 (PID 3484151, ~103s, glm-5.3-flash=project key). ACTIVE ✅.
+- **arm6**: 200/200 DONE ✅. (200 individual case files + 1 aggregate).
+- **Other 7 arms**: arm0-3,5,7,8 = 200/200 DONE each.
+- **gw_proxy**: :9100 HTTP 200 healthy (PID 3566007). No 429.
+- **ETA**: 43 pending ÷ ~0.3/min (single arm, ~3min/case) ≈ 2.4h → finish ~22:00.
+- **用户询问4问** (answered wake1039-1060, still valid): ① arm4 195→119 = wake1019 deleted 77 429-poison files (old is_predicted couldn't detect them); ② non-empty patches NOT deleted (all deleted were empty+0token, no waste); ③ is_predicted patched (run_verified_full.py:327-362) → no more deletion needed; ④ 3-arm parallel impossible (8 arms DONE, only arm4 has pending).
 
 - **arm4**: PID 370617 (~5.6h, etimes=20080). 156/200, 44 pending. Python scan: 151 nonempty_patch + 5 empty/0tok(429-poison) + 0 empty/hastok. run_single PID 3161367 on django-12774 (71s, glm-5.3-flash=project key). ACTIVE ✅.
 - **arm6**: 201/200 DONE ✅. Python scan: 200 nonempty + 0 empty/0tok + 1 empty/hastok(ability_fail, has tokens).
