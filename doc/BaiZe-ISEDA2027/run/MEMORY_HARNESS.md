@@ -5,36 +5,35 @@ WAITING: 0
 ```
 PHASE:        9×200 run3 · Phase-0 429-poison rerun 8 arms RUNNING · arm6 DONE · Qiming Phase-1 glue scripts READY · run3 report script READY
 已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS · run3 eval arm0-8 done · user inquiry 4Q answered · is_predicted() patched · Qiming env prep (bun 1.4.5 + clone + install + typecheck + 71 tests pass) · Qiming glue scripts (run_qiming_predict.py + run_qiming_eval.py) · gen_report_9way_200_run3.py written + tested
-当前动作:     wake1104 02:29: 8 arms RUNNING (0,1,2,3,4,5,7,8). arm6 DONE. 645 empty + 2 pending (arm4). gw_proxy 32 API calls/5min (key=1 project). 7 files/10min. ETA ~15h → ~17:30 12-10.
+当前动作:     wake1105 02:42: 8 arms RUNNING (0,1,2,3,4,5,7,8). arm6 DONE. 642 empty + 1 pending (arm4 on astropy-8872). gw_proxy 55 API calls/5min (key=1 project). ETA ~17h → ~19:30 12-10.
 下一步:       monitor 8 arms → 全 9 臂 200/200 + 0 empty → 重评 9 臂 → run gen_report_9way_200_run3.py → final 9×200 report → Phase 1 Qiming canary + batch
-阻塞:         无（processes healthy, throughput steady ~42 files/h）
+阻塞:         无（processes healthy, throughput steady ~38 files/h）
 ERROR_COUNT:  0
 ```
 
-## ✅ wake1104 02:29 · 8 arms RUNNING · arm6 DONE · 645 empty + 2 pending · 32 API calls/5min · ETA ~15h
+## ✅ wake1105 02:42 · 8 arms RUNNING · arm6 DONE · 642 empty + 1 pending · 55 API calls/5min · ETA ~17h
 
-- **429-poison rerun PROGRESS** (Python scan 02:29, list-aware JSON parse, individual case files):
-  | arm | has_patch | empty | pending | newest_file_age | status |
+- **429-poison rerun PROGRESS** (Python scan 02:42, list-aware JSON parse, individual case files):
+  | arm | has_patch | empty | pending | child_elapsed | status |
   |:--|:--|:--|:--|:--|:--|
-  | 0 | 90 | 110 | 0 | 1.4min | active |
-  | 1 | 88 | 112 | 0 | 17.9min | active (long case) |
-  | 2 | 150 | 50 | 0 | 19.7min | active (long case) |
-  | 3 | 89 | 111 | 0 | 4.7min | active |
-  | 4 | 177 | 21 | 2 | 21.1min | active (child 392s on astropy-8707) |
-  | 5 | 113 | 87 | 0 | 5.6min | active |
-  | 6 | 199 | 1 | 0 | 439min | **DONE ✅** (1 ability_fail) |
-  | 7 | 135 | 65 | 0 | 22.9min | active (long case) |
-  | 8 | 112 | 88 | 0 | 2.2min | active |
-  | **TOTAL** | **1153** | **645** | **2** | | **ETA ~15h** |
-- **Progress since wake1103 (02:21)**: arm5 has_patch 112→113 (+1). 7 files modified in 10min, 3 gained PATCH, 4 still EMPTY (ability_fail or infra).
-- **Gateway**: gw_proxy_dual PID 1565519 alive. Port 9100 HTTP 200. key=1 (project) working, no 429. 32 API calls in 5min, 49 in 10min.
-- **5min sliding window**: 32 calls/5min → NOT stalled. Throughput ~42 files/h. ETA 645/42 ≈ 15.4h. Report ETA ~12-10 17:30.
-- **Predict processes**: 8 run_verified_full.py predict (arms 0,1,2,3,4,5,7,8) + 8 run_single.py children. arm6 DONE (not running).
-- **arm4**: setsid restart PID 3498165 alive, child PID 3498172 running 392s on astropy__astropy-8707. 2 pending cases remaining. Not stuck — processing a long case.
+  | 0 | 90 | 110 | 0 | 429s | active |
+  | 1 | 88 | 112 | 0 | 1783s ⚠️ | active (near 1800s timeout) |
+  | 2 | 151 | 49 | 0 | 93s | active (new case) |
+  | 3 | 91 | 109 | 0 | 265s | active |
+  | 4 | 177 | 22 | 1 | 364s | active (processing astropy-8872) |
+  | 5 | 113 | 87 | 0 | 1049s | active |
+  | 6 | 199 | 1 | 0 | — | **DONE ✅** (1 ability_fail) |
+  | 7 | 136 | 64 | 0 | 455s | active |
+  | 8 | 112 | 88 | 0 | 111s | active (new case) |
+  | **TOTAL** | **1157** | **642** | **1** | | **ETA ~17h** |
+- **Progress since wake1104 (02:29)**: +4 has_patch (arm2 150→151, arm3 89→91, arm7 135→136, +1 other), -3 empty, -1 pending. 19 files modified in 30min = 38 files/h.
+- **Gateway**: gw_proxy_dual PID 1565519 alive. Port 9100 HTTP 200. key=1 (project) working. 55 API calls in 5min, 91 in 10min. Some ConnectionResetError on key1 but functional (dual-key fallback handles it).
+- **5min sliding window**: 55 calls/5min → NOT stalled. Throughput ~38 files/h. ETA 643/38 ≈ 16.9h. Report ETA ~12-10 19:30. ⚠️ 09:30 daytime switch (3 arms) will slow throughput; realistic ETA may extend to ~12-11 06:00.
+- **arm1**: child PID 2734240 at 1783s on django__django-11964, approaching 1800s timeout — will complete soon (patch or timeout).
 - **Phase-0 workflow**: 全 9 臂 200/200 + 0 empty → 重评 9 臂 → `python3 gen_report_9way_200_run3.py` → commit+push → `git show origin/main:` verify.
 - **Qiming Phase-1** prep done (bun 1.4.5 + clone + glue scripts run_qiming_predict.py + run_qiming_eval.py), blocked on Phase-0 per user令 (「没做完不许起 Qiming」).
 
-> 📦 wake1103~wake1068 (02:21~20:54 12-09) 心跳原文 → daily-memories-harness/2026-12-09-late.md
+> 📦 wake1104~wake1068 (02:29~20:54 12-09) 心跳原文 → daily-memories-harness/2026-12-09-late.md
 
 ### 每轮唤醒必检
 
