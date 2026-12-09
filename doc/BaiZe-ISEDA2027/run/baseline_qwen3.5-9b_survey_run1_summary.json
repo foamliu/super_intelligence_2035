@@ -1,0 +1,17 @@
+{
+  "arm": "qwen3.5-9b_survey",
+  "model": "Qwen3.5-9B",
+  "model_path": "/nas_data/app.e0031982/models/Qwen3.5-9B",
+  "served_model_name": "qwen3.5-9b",
+  "endpoint": "http://127.0.0.1:8097/v1",
+  "gpu": "GPU4(:8097)",
+  "parser": "qwen3_coder",
+  "serving_engine": "sglang",
+  "run": 1,
+  "n_tasks": 158,
+  "n_pass": 0,
+  "pass_rate_pct": "N/A",
+  "pass_rate_fraction": "N/A",
+  "caliber": "A0_base_ragfix (has-RAG :9003 + sandbox reachable + no_sandbox prompt + cline harness + PreToolUse hook + -p 8 -n + 158 tasks + Pass@1 + 2500s + 1-run)",
+  "timestamp": "2026-12-09T13:04:26+08:00"
+}
