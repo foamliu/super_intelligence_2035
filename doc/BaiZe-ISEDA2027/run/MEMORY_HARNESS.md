@@ -3,13 +3,23 @@
 WAITING: 0
 <!-- HEALTH: live gateway = :9100 (gw_proxy_dual PID 3566007). :9090 is RETIRED but has a port-forward to :9100 (HTTP 200). Do NOT restart :9090. -->
 ```
-PHASE:        9×200 run3 · predict RUNNING (arm4 157/200 ACTIVE, arm6=200 DONE) · eval ALL 9 arms DONE (45/43/88/42/68/56/89/70/59) · 1757/1800 predict (97.6%)
-已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS · run3 eval arm0-8 done · run3 predict 8 arms DONE (arm0-3,5,6,7,8=200/200)
-当前动作:     wake1061: arm4=157(+1) arm6=200(DONE) · arm4 ACTIVE (PID 370617 ~5.7h, run_single on django-12965) · 152 nonempty + 5 empty/0tok · :9100 HTTP 200 · no 429
-下一步:       arm4(43 pending) predict 续跑 → arm4 完成后 re-eval arm4 → final 9×200 report
+PHASE:        9×200 run3 · predict RUNNING (arm4 162/200 ACTIVE, arm6=201 DONE) · eval ALL 9 arms DONE · 1770/1800 predict (98.3%)
+已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS · run3 eval arm0-8 done · run3 predict 8 arms DONE (arm0-3,5,6,7,8=201/201)
+当前动作:     wake1062: arm4=162(+5) arm6=201(DONE) · arm4 ACTIVE (PID 370617 ~6h, run_single PID 831719 on django-13089, 29s) · 157 nonempty + 5 empty/0tok · is_predicted fix verified in-place · :9100 HTTP 200 · no 429
+下一步:       arm4(38 pending) predict 续跑 → arm4 完成后 re-eval arm4 → final 9×200 report
 阻塞:         无 · :9100 gw_proxy_dual PID 3566007 HTTP 200 healthy
 ERROR_COUNT:  0
 ```
+
+## ✅ wake1062 19:42 · arm4=162(+5) arm6=201(DONE) arm4 ACTIVE · 1770/1800 (98.3%) · is_predicted fix verified · :9100 HTTP 200 · no 429
+
+- **arm4**: PID 370617 (~6h, etimes=21604). 162/200 individual case files, 38 pending. Python scan: 157 nonempty_patch + 5 empty/0tok(429-poison, auto-rerun via is_predicted fix). run_single PID 831719 on django-13089 (29s, glm-5.3-flash=project key). ACTIVE ✅.
+- **arm6**: 201/200 DONE ✅.
+- **Other 7 arms**: arm0-3,5,7,8 = 201/201 DONE each.
+- **is_predicted() fix verified in-place** (`run_verified_full.py:327-336`): `return bool(preds) and bool(preds[0].get("model_patch", "").strip())` → empty-patch files return False → auto-rerun on resume. 429-poison (empty patch + 0 token) correctly detected as infra, no more file deletion needed.
+- **gw_proxy**: :9100 HTTP 200 healthy (PID 3566007). No 429.
+- **ETA**: 38 pending ÷ ~0.3/min (single arm, ~3min/case) ≈ 2.1h → finish ~21:45.
+- **用户询问4问答案** (verified wake1039-1062, still valid): ① arm4 195→119 = wake1019 deleted 77 429-poison files (old is_predicted checked rc/returncode/error/classification/timeout keys → missed 429-poison → resume skipped them → only fix = delete files); ② non-empty patches NOT deleted (all deleted were empty+0token, no waste); ③ is_predicted patched (line 334 checks model_patch directly) → no more deletion needed; ④ only arm4 has pending (8 arms DONE) → max 1 arm parallel, already running.
 
 ## ✅ wake1061 19:31 · arm4=157(+1) arm6=200(DONE) arm4 ACTIVE · 1757/1800 (97.6%) · :9100 HTTP 200 · no 429
 
