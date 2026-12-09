@@ -1,14 +1,25 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
+> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-09 13:55:48)
 ```
-PHASE:        9×200 run3 · predict RUNNING (arm6 160/200 on key2, arm4 119/200 blocked key1-429) · eval arm7 RUNNING · 1686/1800 predict done (93.7%)
+PHASE:        9×200 run3 · predict RUNNING (arm4 118/200 + arm6 160/200 on dual-key proxy) · eval arm7 RUNNING · 1678/1800 predict done (93.2%)
 已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS · run3 eval arm0-6 done (resolved: 45/43/88/42/68/56/89) · run3 predict 7 arms DONE (arm0-3,5,7,8=200/200)
-当前动作:     wake1037: arm6 RUNNING (PID 2925077, 160/200, django-13933 in progress bun 2% CPU) · eval arm7 RUNNING (PID 1552159 78.7% CPU 27min) · key1 429 resets ~13:50 · watcher PID 180243 armed for arm4 (81 pending)
-下一步:       key1 恢复(~13:50) → watcher 启动 arm4 (81 pending, 2臂并行) → arm6 完成 → eval arm4+arm6 → eval arm8 → final 9×200 report
-阻塞:         key1 (project) 429 resets ~13:50 · key2 (personal) OK · eval is local
+当前动作:     wake1038: arm4 STARTED (PID 370617, git fetch in progress) · arm6 RUNNING (PID 2925077, 160/200, 40 pending) · eval arm7 RUNNING · key1 RECOVERED · only 2 arms have pending (arm4=82, arm6=40)
+下一步:       arm4+arm6 并行 predict → 完成后 eval arm4+arm6+arm8 → final 9×200 report · 今后不许删除已有 prediction 文件
+阻塞:         无 · key1 recovered · key2 OK · eval is local
 ERROR_COUNT:  0
 ```
+
+## ✅ wake1038 13:57 · arm4 STARTED (PID 370617) + arm6 RUNNING (160/200) · eval arm7 RUNNING · key1 RECOVERED · 2 arms parallel · 122 pending total
+
+- **用户询问回答**: arm4 195→118 根因 = wake1019 (~11:43) 删除 77 个 429-affected 空patch文件（tokens=0=没调过API）。删除的是全部空patch，非空patch未被删。今后不许删除已有 prediction 文件，只补跑 pending。
+- **arm4**: PID 370617 (started ~90s ago, GW_PROXY_PORT=9100 dual-key, git fetch in progress). 118/200, 82 pending. Resume机制会跳过已有118个文件。
+- **arm6**: PID 2925077 (~2.1h elapsed). 160/200, 40 pending. Last pred django-13933 @13:42. Currently doing git fetch.
+- **eval arm7**: PID 1543593 (running, 8 docker workers).
+- **key1 (project)**: RECOVERED at ~13:55 (HTTP 200 confirmed). key2 (personal): OK via dual-key proxy PID 3566007.
+- **watcher**: DEAD (PID 180243 not found). arm4 was started manually via serial_arm_runner.sh. Only 2 arms have pending → max 2 arms parallel (not 3 as user requested — all other arms at 200/200).
+- **今后规则**: 不许删除已有 prediction 文件（包括空patch）。只补跑 pending case。resume 机制自动跳过已有文件。
 
 ## ✅ wake1037 13:42 · arm6 RUNNING (160/200, django-13933 active) · eval arm7 RUNNING (27min) · key1 429 ~13:50 · watcher armed · all healthy
 
