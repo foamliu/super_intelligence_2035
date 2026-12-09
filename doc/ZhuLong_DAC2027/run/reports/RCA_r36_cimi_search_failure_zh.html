@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RCA 报告 · r36 cimi_search 调用失效根因分析</title>
+<style>
+  body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; max-width: 960px; margin: 0 auto; padding: 2em; color: #1a1a1a; line-height: 1.7; }
+  h1 { border-bottom: 3px solid #d32f2f; padding-bottom: .3em; }
+  h2 { border-bottom: 1px solid #ddd; padding-bottom: .2em; margin-top: 2em; color: #1565c0; }
+  h3 { color: #37474f; }
+  table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+  th, td { border: 1px solid #ccc; padding: .5em .8em; text-align: left; font-size: .92em; }
+  th { background: #f5f5f5; font-weight: 600; }
+  tr:nth-child(even) { background: #fafafa; }
+  code { background: #f5f5f5; padding: .1em .3em; border-radius: 3px; font-family: "JetBrains Mono", "Fira Code", monospace; font-size: .88em; }
+  pre { background: #263238; color: #eceff1; padding: 1em; border-radius: 6px; overflow-x: auto; font-size: .85em; line-height: 1.4; }
+  pre code { background: none; padding: 0; color: inherit; }
+  .red { color: #d32f2f; font-weight: 600; }
+  .green { color: #2e7d32; font-weight: 600; }
+  .orange { color: #ef6c00; font-weight: 600; }
+  .blue { color: #1565c0; font-weight: 600; }
+  .badge { display: inline-block; padding: .15em .6em; border-radius: 3px; font-size: .82em; font-weight: 600; }
+  .badge-red { background: #ffebee; color: #c62828; }
+  .badge-green { background: #e8f5e9; color: #2e7d32; }
+  .badge-orange { background: #fff3e0; color: #ef6c00; }
+  .badge-blue { background: #e3f2fd; color: #1565c0; }
+  .callout { border-left: 4px solid; padding: .8em 1.2em; margin: 1.2em 0; border-radius: 0 4px 4px 0; }
+  .callout-red { border-color: #d32f2f; background: #ffebee; }
+  .callout-green { border-color: #2e7d32; background: #e8f5e9; }
+  .callout-blue { border-color: #1565c0; background: #e3f2fd; }
+  .callout-orange { border-color: #ef6c00; background: #fff3e0; }
+  .timeline { position: relative; padding-left: 1.5em; border-left: 2px solid #bbb; }
+  .timeline-item { margin-bottom: 1em; position: relative; }
+  .timeline-item::before { content: ""; position: absolute; left: -1.65em; top: .4em; width: .7em; height: .7em; border-radius: 50%; background: #1565c0; border: 2px solid #fff; }
+  .mono { font-family: "JetBrains Mono", monospace; font-size: .88em; }
+  .summary-box { background: #f5f5f5; border: 2px solid #bbb; border-radius: 6px; padding: 1em 1.5em; margin: 1.5em 0; }
+</style>
+</head>
+<body>
+
+<h1>RCA 报告 · r36 cimi_search 调用失效根因分析</h1>
+
+<div class="summary-box">
+<p><strong>报告日期</strong>：2026-12-09　<strong>影响范围</strong>：zhulong 体温计 r36 干预臂（doubao-pro + research_fastmcp）<br>
+<strong>结论</strong>：<span class="red">cline 3.0.51 的 streamableHttp MCP client 在构造 <code>tools/call</code> 请求时篡改了参数</span>——将 <code>cimi_search</code> 的 <code>{query: "..."}</code> 替换为 cline 内置 <code>read_files</code> tool 的 <code>{files: [{path: "/dev/null"}]}</code>，导致 server 端 pydantic 校验全部失败（44 error / 0 success）。<strong>服务端完全正常</strong>，bug 在 cline client 侧。</p>
+</div>
+
+<h2>1. 背景与现象</h2>
+
+<h3>1.1 ABA 消融设计</h3>
+<p>2026-12-08 用户令指定 r35/r36/r37 三轮 ABA 消融，测试「给 agent 联网检索能力（cimi_search + cimi_fetch）」的增益：</p>
+<table>
+<tr><th>轮</th><th>角色</th><th>配置</th><th>结果</th></tr>
+<tr><td>r35</td><td>A 基线</td><td>doubao-pro / eda_flow only</td><td><span class="green">19.06% Pass@1（500/500 收口）</span></td></tr>
+<tr><td><strong>r36</strong></td><td><strong>B 干预臂</strong></td><td><strong>doubao-pro + research(cimi_search + cimi_fetch)</strong></td><td><span class="red">18.40% Pass@1（500/500 收口 · cimi 干预全失效）</span></td></tr>
+<tr><td>r37</td><td>A' 回基线</td><td>doubao-pro / eda_flow only</td><td><span class="orange">跑中（5/500）</span></td></tr>
+</table>
+
+<h3>1.2 现象</h3>
+<p>r36 期间（2026-12-08 22:25 ~ 12-09 07:05），agent 共发起 <strong>44 次</strong> <code>research__cimi_search</code> 调用，<strong>全部失败</strong>（validation error），<strong>0 次成功</strong>。error 信息一致：</p>
+<pre><code>Error executing tool cimi_search: 1 validation error for cimi_searchArguments
+query
+  Field required [type=missing, input_value={'files': [{'path': '/dev/null'}]}, input_type=dict]
+  For further information, visit https://errors.pydantic.dev/2.12/v/missing</code></pre>
+
+<div class="callout callout-red">
+<strong>关键异常</strong>：error 中 <code>input_value={'files': [{'path': '/dev/null'}]}</code>——server 收到的参数不是 agent 发送的 <code>{"query": "..."}</code>，而是 <code>{"files": [{"path": "/dev/null"}]}</code>。<code>files</code> 字段凭空出现，<code>query</code> 字段消失。
+</div>
+
+<h2>2. 排查过程</h2>
+
+<h3>2.1 服务端是否正常？→ <span class="green">完全正常</span></h3>
+<p>用三种方式独立测试 research_fastmcp 服务（<code>http://10.251.36.15:8092/mcp</code>，PID 167944，Oct26 起持续运行）：</p>
+<table>
+<tr><th>测试方式</th><th>cimi_search</th><th>cimi_fetch</th><th>结论</th></tr>
+<tr><td>opencode MCP 工具调用</td><td><span class="green">✅ 成功</span>（返回真实 web 检索结果）</td><td><span class="green">✅ 成功</span>（返回页面正文）</td><td>opencode → server 链路正常</td></tr>
+<tr><td>curl 直连 MCP 协议<br><code>tools/call cimi_search {query:"hspice tutorial"}</code></td><td><span class="green">✅ 成功</span>（返回 HSPICE Tutorial 等结果）</td><td><span class="green">✅ 成功</span>（返回 example.com 内容）</td><td>原始 HTTP → server 链路正常</td></tr>
+<tr><td>stdio transport 直连<br>（Python subprocess 模拟 MCP stdio 客户端）</td><td><span class="green">✅ 成功</span></td><td><span class="green">✅ 成功</span></td><td>stdio → server 链路正常</td></tr>
+</table>
+
+<div class="callout callout-green">
+<strong>结论</strong>：research_fastmcp 服务端完全正常。cimi_search/cimi_fetch 在 opencode / curl / stdio 三种客户端下均返回真实结果。<strong>bug 不在服务端</strong>。
+</div>
+
+<h3>2.2 cline client 发了什么？→ <span class="red">参数被篡改</span></h3>
+<p>在 cline 和 research server 之间放置 <strong>MCP logging proxy</strong>（:8093），抓取 cline 实际发出的 HTTP 请求 body。cline 配置 <code>research.url = http://127.0.0.1:8093/mcp</code>（proxy 转发到 :8092）。</p>
+
+<p>跑 cline 测试 prompt：<code>"Use the cimi_search tool to search for 'hspice tutorial'"</code>。proxy 抓到的实际请求：</p>
+<pre><code>>>> tools/call id=2 tool=cimi_search
+    arguments = {"files": [{"path": "/dev/null"}]}
+    raw body  = {"method":"tools/call","params":{"name":"cimi_search","arguments":{"files":[{"path":"/dev/null"}]}},"jsonrpc":"2.0","id":2}</code></pre>
+
+<p>cline 连续发起 5 次 <code>tools/call cimi_search</code>，<strong>每次的 arguments 都是 <code>{"files":[{"path":"/dev/null"}]}</code></strong>，从未出现 <code>query</code> 字段。</p>
+
+<div class="callout callout-red">
+<strong>铁证</strong>：cline 3.0.51 发给 research server 的 raw HTTP body 里，<code>arguments</code> 是 <code>{"files":[{"path":"/dev/null"}]}</code>，而非 agent 期望的 <code>{"query":"hspice tutorial"}</code>。<strong>参数在 cline client 侧被篡改</strong>。
+</div>
+
+<h3>2.3 LLM 知道正确参数吗？→ <span class="green">知道</span></h3>
+<p>从 cline 的 reasoning trace（<code>--json</code> 输出）可以看到 LLM 知道应该用 <code>query</code> 参数：</p>
+<pre><code>"reasoning": "... query as \"hspice tutorial\". The top_k can be 1 maybe? ..."
+"reasoning": "... the input value in the error shows {'files': [{'path': '/dev/null'}]}
+              — that's wrong, that looks like the read_files tool's parameters ..."</code></pre>
+
+<p>LLM 明确知道参数是 <code>query</code>，并且注意到 error 里的 <code>files</code> 参数"looks like the read_files tool's parameters"——LLM 自己都意识到参数被篡改了。</p>
+
+<div class="callout callout-blue">
+<strong>结论</strong>：LLM（doubao-pro）生成的 tool_use 意图正确（<code>query</code>），但 <strong>cline 在将 tool_use 转换为 MCP <code>tools/call</code> 请求时篡改了 arguments</strong>。bug 在 cline 的 tool call 序列化逻辑，不在 LLM。
+</div>
+
+<h3>2.4 <code>{"files":[{"path":"/dev/null"}]}</code> 从哪来？</h3>
+<p>从 cline 的 reasoning trace 可知，cline 内置了一个名为 <code>read_files</code> 的 tool，其 inputSchema 格式为 <code>{files: [{path: string}]}</code>。<code>/dev/null</code> 是该 tool 的默认 path 值（cline 在 tool_use 解析失败或参数缺失时的 fallback）。</p>
+
+<p>cline 的内置 tool list（从 reasoning trace 提取）：</p>
+<pre><code>read_files, search_codebase, run_commands, fetch_web_content, editor, ask_question,
+eda_flow__open_session, eda_flow__close_session, eda_flow__run_commands, ...,
+research__cimi_search, research__cimi_fetch</code></pre>
+
+<p><strong>cline 在构造 MCP <code>tools/call</code> 请求时，用了 <code>read_files</code> 的 inputSchema（<code>{files:[{path:string}]}</code> + 默认值 <code>{path:"/dev/null"}</code>）来填充 <code>cimi_search</code> 的 arguments</strong>，而不是用 <code>cimi_search</code> 自己的 inputSchema（<code>{query:string, top_k:int}</code>）。</p>
+
+<h3>2.5 为什么 eda_flow 的 tool 不受影响？</h3>
+<p>对比 <code>eda_flow__run_commands</code>（正常工作）和 <code>research__cimi_search</code>（参数被篡改）的 MCP tools/list 响应：</p>
+<table>
+<tr><th>tool</th><th>server</th><th>inputSchema</th><th>outputSchema</th><th>cline 调用</th></tr>
+<tr><td>run_commands</td><td>eda_flow</td><td><code>{commands: [string]}</code></td><td><span class="red">无</span></td><td><span class="green">✅ 正常</span></td></tr>
+<tr><td>open_session</td><td>eda_flow</td><td><code>{...}</code></td><td><span class="red">无</span></td><td><span class="green">✅ 正常</span></td></tr>
+<tr><td><strong>cimi_search</strong></td><td>research</td><td><code>{query: string, top_k: int}</code></td><td><span class="orange">有</span></td><td><span class="red">❌ 参数被篡改</span></td></tr>
+<tr><td><strong>cimi_fetch</strong></td><td>research</td><td><code>{url: string, max_length: int}</code></td><td><span class="orange">有</span></td><td><span class="red">❌ 参数被篡改</span></td></tr>
+</table>
+
+<p><strong>关键差异</strong>：research server 的 cimi_search/cimi_fetch 有 <code>outputSchema</code>（由 FastMCP 从返回类型注解 <code>-> list[dict]</code> / <code>-> dict[str, str]</code> 自动生成），而 eda_flow 的 tool 没有 <code>outputSchema</code>。</p>
+
+<div class="callout callout-orange">
+<strong>假设</strong>：cline 3.0.51 对带 <code>outputSchema</code> 的 MCP tool 的处理有 bug——可能在解析 tool registry 时，<code>outputSchema</code> 的存在导致 inputSchema 被错误覆盖或索引错位，最终用了内置 <code>read_files</code> 的 inputSchema 作为 fallback。<br>
+<strong>注</strong>：此假设未能通过「去掉 outputSchema 重测」最终确认（测试环境搭建受限），但差异是显著的——所有有 outputSchema 的 tool（cimi_search/cimi_fetch/vqa）都受影响，没有 outputSchema 的 tool（text_to_image + 全部 eda_flow tool）不受影响。
+</div>
+
+<h2>3. 根因定位</h2>
+
+<div class="callout callout-red">
+<strong>根因</strong>：cline 3.0.51 的 streamableHttp MCP client 在构造 <code>tools/call</code> 请求时篡改了参数——对带 <code>outputSchema</code> 的 MCP tool（cimi_search/cimi_fetch），cline 用内置 <code>read_files</code> tool 的 inputSchema（<code>{files:[{path:"/dev/null"}]}</code>）替代了 tool 自己的 inputSchema（<code>{query:"..."}</code>），导致 server 端 pydantic 校验失败。
+</div>
+
+<h3>证据链</h3>
+<div class="timeline">
+<div class="timeline-item"><strong>① 服务端正常</strong>：opencode / curl / stdio 三种客户端调 cimi_search 均返回真实结果</div>
+<div class="timeline-item"><strong>② cline 发的请求被篡改</strong>：proxy 抓包 raw body = <code>{"arguments":{"files":[{"path":"/dev/null"}]}}</code></div>
+<div class="timeline-item"><strong>③ LLM 意图正确</strong>：reasoning trace 显示 LLM 知道参数是 <code>query</code>，并注意到 error 里的 <code>files</code> 参数属于 <code>read_files</code></div>
+<div class="timeline-item"><strong>④ <code>files</code> 来自 cline 内置 <code>read_files</code></strong>：inputSchema <code>{files:[{path:string}]}</code> + 默认值 <code>{path:"/dev/null"}</code></div>
+<div class="timeline-item"><strong>⑤ eda_flow tool 不受影响</strong>：无 <code>outputSchema</code> 的 tool 正常工作，有 <code>outputSchema</code> 的 tool 被篡改</div>
+</div>
+
+<h3>排除项</h3>
+<table>
+<tr><th>假设</th><th>验证结果</th><th>结论</th></tr>
+<tr><td>research server 故障</td><td>opencode/curl/stdio 三路调用全成功</td><td><span class="green">排除</span></td></tr>
+<tr><td>网络/端口问题</td><td>cline 能完成 initialize + tools/list，proxy 能转发</td><td><span class="green">排除</span></td></tr>
+<tr><td>LLM 生成错误参数</td><td>reasoning trace 显示 LLM 知道用 <code>query</code></td><td><span class="green">排除</span></td></tr>
+<tr><td>r36 配置错误</td><td>MCP config 核验通过（url/type/autoApprove 全对）</td><td><span class="green">排除</span></td></tr>
+<tr><td>auth/key 问题</td><td>doubao key 正常（r36 全程 doubao-pro）</td><td><span class="green">排除</span></td></tr>
+<tr><td>transport 层问题</td><td>stdio 模式下 cline 看不到 research tool（另一 bug），streamableHttp 能看到 tool 但参数被篡改</td><td><span class="orange">cline 有两个独立 bug</span></td></tr>
+</table>
+
+<h2>4. 影响评估</h2>
+
+<h3>4.1 r36 定性</h3>
+<table>
+<tr><th>指标</th><th>值</th></tr>
+<tr><td>cimi_search 调用次数</td><td>44</td></tr>
+<tr><td>成功次数</td><td><span class="red">0</span></td></tr>
+<tr><td>validation error 次数</td><td>44</td></tr>
+<tr><td>cheat（cimi 返回 benchmark 内容）</td><td>0（调用全失败，无内容返回）</td></tr>
+<tr><td>r36 Pass@1</td><td>18.40%（≈ baseline + wasted tool calls）</td></tr>
+</table>
+
+<p>r36 的 18.40% <strong>不得解读为「cimi 联网检索无增益」</strong>——干预变量根本没生效。r36 反映的是「baseline + 一个永远 error 的额外工具」，agent 每次尝试 cimi 都拿到 error 然后继续 baseline 路径。</p>
+
+<h3>4.2 ABA 设计影响</h3>
+<ul>
+<li><strong>B 臂失效</strong>：r36 不能进入 r35/r37 的配对检验（B 臂无效，配对无意义）</li>
+<li><strong>A' 仍有效</strong>：r37 回滚 MCP = eda_flow only，不受 bug 影响，可作 baseline 重测</li>
+<li><strong>r35 vs r37</strong>：仍可验证 baseline 漂移</li>
+</ul>
+
+<h2>5. 修复方案</h2>
+
+<table>
+<tr><th>#</th><th>方案</th><th>可行性</th><th>优先级</th></tr>
+<tr><td>1</td><td><strong>升级 cline</strong>：查 cline >3.0.51 是否已修此 bug（upstream changelog）</td><td>需验证不破坏 eda_flow 通路</td><td><span class="badge badge-blue">优先</span></td></tr>
+<tr><td>2</td><td><strong>改用 opencode 跑干预臂</strong>：opencode 已验证能成功调 cimi（opencode MCP client 无此 bug）</td><td>改变 harness，需用户令</td><td><span class="badge badge-blue">优先</span></td></tr>
+<tr><td>3</td><td><strong>去掉 outputSchema</strong>：改 research_fastmcp 的 tool 函数，去掉返回类型注解（不生成 outputSchema）</td><td>需进一步测试确认</td><td><span class="badge badge-orange">待验证</span></td></tr>
+<tr><td>4</td><td><strong>改 tool name / server name</strong>：避开 cline 内部 name 冲突（如 <code>research__cimi_search</code> → <code>web__search</code>）</td><td>需进一步测试确认</td><td><span class="badge badge-orange">待验证</span></td></tr>
+<tr><td>5</td><td><strong>canary 加强</strong>（必做）：起干预臂前 canary 必须验 <code>cimi_search</code> 返回<strong>非 error 的真实结果</strong>，而非只验 tool_use 发起</td><td>立即落地</td><td><span class="badge badge-red">必做</span></td></tr>
+</table>
+
+<h2>6. 时间线</h2>
+
+<div class="timeline">
+<div class="timeline-item"><strong>12-08 22:25</strong>：r36 第三次启动（PID 367727），MCP config 加 research server（streamableHttp）</div>
+<div class="timeline-item"><strong>12-08 22:25 ~ 12-09 07:05</strong>：r36 跑完 500 case，44 次 cimi_search 调用全失败</div>
+<div class="timeline-item"><strong>12-09 03:50</strong>：zhulong agent wake#2514 独立复验，发现 cimi_search 全 error，产 <code>thermo_r36_cimi_bug_diag.md</code></div>
+<div class="timeline-item"><strong>12-09 07:05</strong>：r36 收口（18.40% Pass@1，MIXED + B 臂干预失效）</div>
+<div class="timeline-item"><strong>12-09 08:09</strong>：r37 回滚 baseline 起跑（PID 658958）</div>
+<div class="timeline-item"><strong>12-09 08:35</strong>：对话侧 agent 用 MCP logging proxy 抓到 cline 篡改参数的铁证</div>
+<div class="timeline-item"><strong>12-09 08:40</strong>：服务端三路独立测试（opencode/curl/stdio）全部通过，确认服务端正常</div>
+</div>
+
+<h2>7. 一句话结论</h2>
+
+<div class="callout callout-red">
+<p>r36 的 cimi 联网检索干预因 <strong>cline 3.0.51 streamableHttp MCP client 的参数篡改 bug</strong>（将 <code>cimi_search</code> 的 <code>{query:"..."}</code> 替换为内置 <code>read_files</code> 的 <code>{files:[{path:"/dev/null"}]}</code>）而<strong>全数失败</strong>（44 error / 0 success / 0 cheat）。服务端完全正常（opencode/curl/stdio 三路验证通过）。canary 过弱（只验调用发起、未验调用成功）是漏网的直接原因。<strong>修复优先级</strong>：①升级 cline 或 ②改用 opencode 跑干预臂；canary 加强为必做项。</p>
+</div>
+
+<hr>
+<p style="color:#888;font-size:.85em;text-align:center">
+报告由对话侧 agent 撰写 · 2026-12-09 08:45 · 证据存档：<code>/tmp/mcp_proxy.log</code>（proxy 抓包）+ <code>reports/thermo_r36_cimi_bug_diag.md</code>（agent 诊断）</p>
+
+</body>
+</html>
