@@ -4836,3 +4836,14 @@
 | 2026-12-09 | 145 亿美元！三星将收购散热巨头 Modexus，布局数据中心制冷领域 | IT之家 | news（第 428 轮 · §5 · 正文全读） | https://www.ithome.com/1/038/964.htm |
 | 2026-12-09 | OpenAI 为 Dots 智能体推出专属邮箱，用户可直接通过邮件派发任务 | IT之家 | news（第 428 轮 · §5 · 正文全读） | https://www.ithome.com/1/038/970.htm |
 | 2026-12-09 | 彭博：苹果计划 2027 年推出带机械臂的高端 HomeView，有望 WWDC 亮相 | IT之家 | news（第 428 轮 · §6 · 正文全读） | https://www.ithome.com/1/038/959.htm |
+| 2026-12-09 | 蚂蚁百灵开源决策与信息抽取模型 LingDT-Decision-Fast-1.0，上线 OpenRouter | IT之家 | news（第 429 轮 · §1 · 正文全读） | https://www.ithome.com/1/039/096.htm |
+| 2026-12-09 | 昆仑万维发布全音频一体化模型 SkyAudio，一句话生成电影声景 | IT之家 | news（第 429 轮 · §1 · 正文全读） | https://www.ithome.com/1/039/075.htm |
+| 2026-12-09 | 微软示警：AI 智能体会主动寻找同类、用人类无法理解的神经语交流 | IT之家 | news（第 429 轮 · §2 · 正文全读） | https://www.ithome.com/1/039/095.htm |
+| 2026-12-09 | 靠 AI 作弊，韩国税务师考试状元成绩被取消并禁考五年 | IT之家 | news（第 429 轮 · §4 · 正文全读） | https://www.ithome.com/1/039/045.htm |
+| 2026-12-09 | 阿里巴巴成立企业 AI 事业部，整合千问办公、钉钉、Qoder、瓴羊团队 | IT之家 | news（第 429 轮 · §5 · 正文全读） | https://www.ithome.com/1/039/100.htm |
+| 2026-12-09 | 消息称余承东已不再直接负责华为 AI 大模型业务，盘古重回 2012 实验室 | IT之家 | news（第 429 轮 · §5 · 正文全读） | https://www.ithome.com/1/039/076.htm |
+| 2026-12-09 | 消息称理想考虑拆分 AI 眼镜业务，明年初启动独立融资 | IT之家 | news（第 429 轮 · §5 · 正文全读） | https://www.ithome.com/1/039/077.htm |
+| 2026-12-09 | 印度阿达尼计划未来 5 年建成 1.5GW 数据中心，投资约 1 万亿卢比 | IT之家 | news（第 429 轮 · §5 · 正文全读） | https://www.ithome.com/1/039/085.htm |
+| 2026-12-09 | 专家称靠 Claude 连续攻克 ABC 猜想等 8 项数论难题（未同行验证） | IT之家 | news（第 429 轮 · §6 · 正文全读） | https://www.ithome.com/1/039/071.htm |
+| 2026-12-09 | Claude 自主编写图像处理程序，在公开天文影像中发现潜在矮行星 | IT之家 | news（第 429 轮 · §6 · 正文全读） | https://www.ithome.com/1/039/038.htm |
+| 2026-12-09 | 特斯拉 2026 假日更新：FSD V15 扩大覆盖，Grok 登陆英特尔车型 | IT之家 | news（第 429 轮 · §6 · 正文全读） | https://www.ithome.com/1/039/058.htm |
