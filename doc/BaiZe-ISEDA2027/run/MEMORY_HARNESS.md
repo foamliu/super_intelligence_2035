@@ -3,35 +3,39 @@
 WAITING: 0
 <!-- HEALTH: live gateway = :9100 (gw_proxy_dual PID 3566007). :9090 is RETIRED but has a port-forward to :9100 (HTTP 200). Do NOT restart :9090. -->
 ```
-PHASE:        9×200 run3 · 429-poison rerun 8 arms PARALLEL · user inquiry ANSWERED (wake1039-1068) · arm4 119→170 recovering
+PHASE:        9×200 run3 · 429-poison rerun 8 arms PARALLEL · user inquiry ANSWERED (wake1039-1068) · arm4 119→171 recovering
 已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS · run3 eval arm0-8 done · user inquiry 4Q answered · is_predicted() patched (no more deletion)
-当前动作:     wake1074 21:53: 8 arms parallel RUNNING (7 run_verified_full predict + arm4 run_single). arm4=170/200 (was 119 at 13:04, recovering). Files written within last 33-804s across arms (NOT stalled). gw_proxy_dual PID 3566007 alive (32h).
+当前动作:     wake1075 22:06: 8 arms parallel RUNNING (7 run_verified_full predict + arm4 run_single). arm4=171/200 (was 119 at 13:04, recovering). All 8 run_single children alive (elapsed 35-1424s, all <1800s timeout). gw_proxy_dual PID 3566007 alive (32h). key2 429 intermittent → falls through to key1.
 下一步:       continue monitoring 8 arms → when arm4 hits 200 + 429-poison rerun done → re-eval all 9 arms → final 9×200 report
-阻塞:         无 · :9100 gw_proxy_dual PID 3566007 alive (32h) · ~764 remaining · ETA ~32h
+阻塞:         无 · :9100 gw_proxy_dual PID 3566007 alive (32h) · ~711 poison + 29 arm4 pending = ~740 remaining · ETA ~32h
 ERROR_COUNT:  0
 ```
 
-## ✅ wake1074 21:53 · 8 arms parallel RUNNING · arm4 170/200 recovering · user inquiry ANSWERED
+## ✅ wake1075 22:06 · 8 arms parallel RUNNING · arm4 171/200 recovering · user inquiry ANSWERED
 
 - **User inquiry (13:0x) — answered wake1039-1068, re-verified this wake**:
   1. **arm4 195→119 根因**: wake1019 (commit `b99a7eab25`, 11:43) deleted 77 429-poison files (empty `model_patch`+`total_tokens=0`, cline silent rc=0, never called API). Old `is_predicted()` only checked rc/returncode/error/classification/timeout keys → poison files had none → falsely "ability issue" → resume skipped → deletion was only way to force rerun. arm6 same (23 deleted).
   2. **Non-empty patches NOT deleted**: Python scan verified ALL deleted = empty-patch + zero-token (zero API calls = **zero token waste**).
   3. **No more deletion**: `is_predicted()` patched (`run_verified_full.py:327-362`): checks `model_patch` directly → empty+0tok → `return False` (infra) → resume auto-reruns. **User令 #3 satisfied.**
   4. **Parallel restored**: 13:04 only arm4 had pending (1 arm). Now 8 arms parallel (7 rerun + arm4). arm4 119→170.
-- **Progress (21:53 scan, dedup by instance_id latest mtime)**:
-  | arm | cases | has_patch | poison | last_file |
+- **Progress (22:06 scan, per-case files only)**:
+  | arm | cases | has_patch | poison | last_file_age |
   |:--|:--|:--|:--|:--|
-  | 0 | 200 | 72 | 126 | 155s |
-  | 1 | 200 | 70 | 127 | 421s |
-  | 2 | 200 | 135 | 64 | 73s |
-  | 3 | 200 | 75 | 125 | 606s |
-  | 4 | 170 | 161 | 9 | 55s |
-  | 5 | 200 | 90 | 108 | 33s |
+  | 0 | 200 | 75 | 123 | 775s |
+  | 1 | 200 | 75 | 122 | 337s |
+  | 2 | 200 | 138 | 61 | 90s |
+  | 3 | 200 | 77 | 123 | 1226s |
+  | 4 | 171 | 162 | 9 | 251s |
+  | 5 | 200 | 95 | 103 | 47s |
   | 6 | 200 | 199 | 0 | DONE ✅ |
-  | 7 | 200 | 116 | 83 | 804s |
-  | 8 | 200 | 91 | 103 | 239s |
-- **Note**: poison counts appear stale because merged-file records (alphabetically first) win in naive dict scan; the proper wake1073 scan (mtime-ordered dedup) showed 733 poison / 1020 has_patch. Rerun arms ARE targeting poison cases (verified arm0→astropy-8707, arm2→astropy-14995).
-- 8 run_single children alive (PIDs 886877, 973610, 1038545, 1061722 + 7 run_verified_full parents). gw_proxy_dual PID 3566007 alive (32h).
+  | 7 | 200 | 119 | 80 | 1424s |
+  | 8 | 200 | 95 | 99 | 859s |
+  | **TOTAL** | | **1035** | **711** | arm4 pending=29 |
+- All 8 run_single children alive (PIDs 168572/403351/886877/973610/1468082/1570159/1766764/1821118). Elapsed 35-1424s, all <1800s timeout. NOT stalled.
+- Gateway: gw_proxy_dual PID 3566007 alive (32h). key2 (personal) 429 intermittent → falls through to key1 (project). Some ConnectionResetError on key1 (client disconnect after streaming, normal).
+
+## ✅ wake1074 21:53 · 8 arms parallel RUNNING · arm4 170/200 recovering · user inquiry ANSWERED
+- Same as wake1075, arm4 was 170/200 at this point. All 8 arms active. Gateway healthy.
 
 ## ✅ wake1073 21:46 · 8 arms parallel · 1769 files / 1020 has_patch / 733 poison / 31 pending
 
