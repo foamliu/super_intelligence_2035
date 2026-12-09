@@ -1,6 +1,14 @@
 # MEMORY_DATA.md — BaiZe 正式训练数据准备 · 运行时状态
 
-WAITING: 1
+WAITING: 0
+
+> 🔴 **用户令 2026-12-09 · 放行 S3 数据下载 → /nas_inference**（本轮最高优先）：
+> **✅ 已开工分词（R2801, Dec9 11:11）**：
+> - **优先源全部已在盘**（无需新下载）：FineWeb-Edu(1.3TB parquet @/nas_train) / IFM-Code-Reasoning(3TB @/nas_user) / IFM-Math-Reasoning(4.1TB @/nas_user) / UFW-L3(990GB 已分词 264B tok @/nas_env)
+> - **FineWeb-Edu 分词已启动**：590 parquet × 8 workers, `nice -n 19 ionice -c 3`, 输出 `/nas_inference/app.e0031982/s3_tokenized/fineweb_edu/`, .bin 正在写入(~350MB/shard), PID 623752
+> - **IFM Code (code-no-thinking) 分词已启动**：309 parquet × 4 workers, 输出 `/nas_inference/app.e0031982/s3_tokenized/ifm_code_no_thinking/`, PID 948274
+> - **S2 训练未受影响**：8 GPU 100% util, step time baseline ~7.8s（监控中, 阈值<8.0s）
+> - **下一步**：① 等首批 shard 完成验证 token 数 ② 启动 IFM Math (math-dialogue, 1184 parquet) ③ 启动更多 IFM Code 子集 ④ UFW-L3 symlink 到 /nas_inference ⑤ pre-blend
 
 > 🔴 **用户令 2026-12-08 22:0x（本轮最高优先）**：**S3 调研与准备 —— 1.5T tok，web:code:math = 4:4:2（web 600B / code 600B / math 300B）**。
 > **✅ 调研报告已交付（R2787, Dec8 22:15）**：
@@ -53,10 +61,10 @@ WAITING: 1
 > 📦 旧心跳 R1893~R2130 已归档 `ARCHIVE_OPERATOR_DATA.md`「归档 2026-12-07 22:2x」与 `daily-memories-data/2026-12-{03,04,05,06}.md`。
 
 ```
-PHASE:        S3 数据调研完成 · 等用户批准分词清单（WAITING:1 真外部阻塞）
-已完成:       S3 调研报告(HTML 8节全齐+JSON 10未用源+TSV 26候选) · UFW-L3去重验证0.0% · D1+D2 全部完成 · S2 iter ~429k/700k
-当前动作:     R7100 Dec9 11:01：健康复验。S2训练健康(torchrun PID2003902 + pretrain_launcher 4proc PID2011677-682 alive etimes~194400s≈2.25d, 8 GPU 99-100% util ~75GB/卡, pretrain heartbeat iter≈428640)。S3三件套全在盘(report 27327B + inventory 9840B + candidates 3956B)。无S3下载/分词进程(符合§D.9未批不下载)。/nas_user 91T/23T free(81%) /nas_train 184T/24T free(89%)。ops inbox无新S3批准令(最新RUN_ID 357 ssh探活)。git origin/main HEAD=80856f4 无新data相关令。状态无变化，维持WAITING:1。
-下一步:       等用户批准分词清单后开工分词。UFW-L3 去重已通过(0.0% overlap)，可直接用。优先 FineWeb-Edu(web) + IFM Code/Math 子集。分词 nice -n 19 ionice -c3，监控 S2 step time。S2 ETA~2027-01-03。
-阻塞:         真外部阻塞：等用户批准 S3 下载/分词清单（用户令§D.9 明令未经批准不得开始T级下载）
+PHASE:        S3 数据分词进行中（2026-12-09 用户令放行）
+已完成:       S3 调研报告(HTML+JSON+TSV) · UFW-L3去重验证0.0% · D1+D2全部完成 · S2 iter ~428k/700k
+当前动作:     R2801 Dec9 11:11：用户令放行S3分词。FineWeb-Edu分词启动(590 parquet/8 workers→/nas_inference, PID623752) + IFM Code code-no-thinking分词启动(309 parquet/4 workers→/nas_inference, PID948274)。S2训练健康(8 GPU 100% util, step ~7.8s)。nice -n 19 ionice -c 3。首批shard正在写入(.bin ~350MB, 无.json完成)。
+下一步:       ①验证首批shard token数 ②启动IFM Math(math-dialogue 1184 parquet) ③启动更多IFM Code子集 ④UFW-L3 symlink到/nas_inference ⑤pre-blend ⑥持续监控S2 step time
+阻塞:         无
 ERROR_COUNT:  0
 ```
