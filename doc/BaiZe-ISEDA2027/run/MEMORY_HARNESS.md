@@ -3,34 +3,34 @@
 WAITING: 0
 <!-- HEALTH: live gateway = :9100 (gw_proxy_dual PID 3566007). :9090 is RETIRED but has a port-forward to :9100 (HTTP 200). Do NOT restart :9090. -->
 ```
-PHASE:        9×200 run3 · Phase-0 429-poison rerun 8 arms PARALLEL (report NOT tonight) · Qiming Phase-1 glue scripts READY
-已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS · run3 eval arm0-8 done · user inquiry 4Q answered · is_predicted() patched · Qiming env prep (bun 1.4.5 + clone + install + typecheck + 71 tests pass) · Qiming glue scripts written (run_qiming_predict.py + run_qiming_eval.py)
-当前动作:     wake1086 23:31: 8 predict procs RUNNING (arms 0,1,2,3,4,5,7,8). 702 remaining (683 empty + 19 pending arm4). arm6 DONE(200 patch+1 ability_fail). arm4 closest(28 remaining). gw_proxy_dual PID 3566007 alive (34h), HTTP 200. 5min窗口=2 files(arm4/8), 30min窗口=14 files(8 arms active). 6 arms on long cases(359-1185s, within 1800s timeout). ETA ~25h → report NOT tonight (ETA ~tomorrow ~24:30). Qiming prep done, blocked on Phase-0.
-下一步:       monitor 8 arms → 全 9 臂 200/200 + 0 empty → 重评 9 臂 → final 9×200 report → Phase 1 Qiming canary + batch (glue scripts ready)
+PHASE:        9×200 run3 · Phase-0 429-poison rerun 8 arms PARALLEL (report NOT tonight) · Qiming Phase-1 glue scripts READY · run3 report script READY
+已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS · run3 eval arm0-8 done · user inquiry 4Q answered · is_predicted() patched · Qiming env prep (bun 1.4.5 + clone + install + typecheck + 71 tests pass) · Qiming glue scripts (run_qiming_predict.py + run_qiming_eval.py) · gen_report_9way_200_run3.py written + tested
+当前动作:     wake1087 23:37: 8 predict procs RUNNING (arms 0,1,2,3,4,5,7,8). 702 remaining (683 empty + 19 pending arm4). arm6 DONE. gw_proxy HTTP 200. 5min window=0 (all on long cases 300-1500s). 15min window=4 files (arm0/4/8). NOT stalled. gen_report_9way_200_run3.py tested OK with stale eval data. ETA ~25h.
+下一步:       monitor 8 arms → 全 9 臂 200/200 + 0 empty → 重评 9 臂 → run gen_report_9way_200_run3.py → final 9×200 report → Phase 1 Qiming canary + batch
 阻塞:         无 · ETA ~25h (702 cases / ~28 cases/h)；report NOT tonight
 ERROR_COUNT:  0
 ```
 
-## ✅ wake1086 23:31 · 8 predict procs RUNNING · 702 remaining · ETA ~25h · report NOT tonight
+## ✅ wake1087 23:37 · 8 predict procs RUNNING · 702 remaining · ETA ~25h · report script READY
 
-- **429-poison rerun PROGRESS** (Python scan 23:31):
-  | arm | files | has_patch | empty | pending | remaining | newest_s | status |
-  |:--|:--|:--|:--|:--|:--|:--|:--|
-  | 0 | 201 | 82 | 119 | 0 | 119 | 493s | active long case |
-  | 1 | 201 | 83 | 118 | 0 | 118 | 1185s | active long case |
-  | 2 | 201 | 147 | 54 | 0 | 54 | 1027s | active long case |
-  | 3 | 201 | 84 | 117 | 0 | 117 | 672s | active |
-  | 4 | 182 | 173 | 9 | 19 | 28 | 43s | active closest |
-  | 5 | 201 | 106 | 95 | 0 | 95 | 722s | active long case |
-  | 6 | 201 | 200 | 1 | 0 | 1 | DONE | **DONE ✅** (1 ability_fail) |
-  | 7 | 201 | 129 | 72 | 0 | 72 | 659s | active |
-  | 8 | 201 | 103 | 98 | 0 | 98 | 27s | active |
-  | **TOTAL** | | **1107** | **683** | **19** | **702** | | **ETA ~25h** |
-- **5min window**: 2 files (arm4, arm8). 30min window: 14 files, all 8 arms active. NOT stalled.
-- **Gateway**: gw_proxy_dual PID 3566007 alive (34h). HTTP 200 (curl test OK).
-- **Throughput**: ~28 cases/h (14 files / 30min). ETA 702/28 ≈ 25h → report NOT tonight (ETA ~tomorrow ~24:30).
-- **Phase-0 判据**: 全 9 臂 200/200 + 0 empty → 重评 9 臂 → final report. 当前 702 remaining ⇒ report NOT tonight.
-- **Qiming Phase-1** prep done (bun 1.4.5 + clone + glue scripts syntax-checked), blocked on Phase-0.
+- **429-poison rerun PROGRESS** (Python scan 23:37):
+  | arm | files | has_patch | empty | pending | remaining | status |
+  |:--|:--|:--|:--|:--|:--|:--|
+  | 0 | 200 | 81 | 119 | 0 | 119 | active (1505s case) |
+  | 1 | 200 | 82 | 118 | 0 | 118 | active (1341s case) |
+  | 2 | 200 | 146 | 54 | 0 | 54 | active (1505s case) |
+  | 3 | 200 | 83 | 117 | 0 | 117 | active (992s case) |
+  | 4 | 181 | 172 | 9 | 19 | 28 | active closest (317s case) |
+  | 5 | 200 | 105 | 95 | 0 | 95 | active (1041s case) |
+  | 6 | 200 | 199 | 1 | 0 | 1 | **DONE ✅** (1 ability_fail) |
+  | 7 | 200 | 128 | 72 | 0 | 72 | active (976s case) |
+  | 8 | 200 | 102 | 98 | 0 | 98 | active (809s case) |
+  | **TOTAL** | | **1098** | **683** | **19** | **702** | **ETA ~25h** |
+- **5min window**: 0 files (all on long cases 317-1505s, within 1800s timeout). 15min window: 4 files. NOT stalled.
+- **Gateway**: gw_proxy HTTP 200 (curl test OK).
+- **gen_report_9way_200_run3.py**: tested OK with stale eval data. Produces `report_harness_9way_200_run3_zh.html` + `ablation_9way_200_run3_summary.json`. Columns: n/resolved/Pass@1/ERROR/ABSENT/空patch(infra)/token. Dedup self-check. McNemar. Ready for when predict+eval complete.
+- **Phase-0 workflow**: 全 9 臂 200/200 + 0 empty → 重评 9 臂 → `python3 gen_report_9way_200_run3.py` → commit+push.
+- **Qiming Phase-1** prep done, blocked on Phase-0.
 
 ## ✅ wake1085 00:01 · 8 predict procs RUNNING · 702 remaining · ETA ~20.6h · report NOT tonight
 
