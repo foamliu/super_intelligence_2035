@@ -4,11 +4,23 @@ WAITING: 0
 ```
 PHASE:        9×200 run3 RUNNING · 64 pending (arm4=11+arm6=44+arm7=9) · 1742/1800 done (96.8%)
 已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS at run/reports/ · user order 21:2x COMPLETE
-当前动作:     wake1000 09:15 · 09:30 transition done early (429 storm both keys) · arm4+arm7 killed (project key) · arm6 only arm alive (PID2238659 personal key day shift) · arm6 child django-13449 at 1256s/1800s timeout · proxy :9100 alive but 0 success in 5min (both keys 429ing)
-下一步:       arm6 continues day shift (personal key 1 arm) · 18:30 restart arm4+arm7 (project key night window) · post-run3: eval 9 arms + rerun empty patches + final report
+当前动作:     wake1001 09:29 · stale BLOCKED cleared (false alarm :9090 old proxy) · arm6 only arm (PID2238659 day shift) · arm6 child django-13449 at 1699s/1800s (~101s left) · proxy :9100 HTTP 200 healthy · 5min=76 calls 1.3M tok on key1 (key2 over cap resets 11:31) · NOT stalled
+下一步:       arm6 continues day shift (key1 failover serving) · key2 resets 11:31 · 18:30 restart arm4+arm7 (project key night window) · post-run3: eval 9 arms + rerun empty patches + final report
 阻塞:         无
 ERROR_COUNT:  0
 ```
+
+## ✅ wake1001 09:29 · run3 96.8% (1742/1800) · 64 pending (arm4=11 arm6=44 arm7=9) · stale BLOCKED cleared · arm6 day shift · proxy healthy key1 serving
+
+- **Stale BLOCKED cleared**: wake1000's "gateway down 9090 unreachable" was false alarm — :9090 is old per-arm proxy not in use; :9100 dual-key proxy (PID 3566007, uptime 20h+) HTTP 200 (0.002s). Healthy.
+- **5min sliding window**: 76 successful calls, 1.3M tokens — all on key1 (project). NOT stalled. Last success 09:28:02.
+- **Key status**: key1 (project) = 324.0M/500M (64.8%) in 5h window, actively serving. key2 (personal) = 100.1M/100M (100.1% — over cap), 429ing. key2 5h window resets at **11:31:54**. Proxy failovers key2→key1, so arm6 gets served via key1.
+- **arm6 status**: 156/200 (44 pending). Child PID 4007547 on django-13449 at 1699s/1800s (~101s left). bun PID 4007562 at 6.1% CPU, 237MB RSS. Will finish/timeout soon, then next pending case.
+- **arm4 + arm7**: killed for day shift (arm4=189/200 11 pending, arm7=191/200 9 pending). Will restart at 18:30 night window on project key.
+- **ETA**: arm6 at ~6.7 cases/h → 44 remaining ≈ 6.6h → finish ~16:00. arm4+arm7 (20 cases) at night window <1h. Total run3 predict done ~19:30.
+- **Post-run3 plan**: eval 9 arms → rerun empty patches (same as 21:2x order for run2) → final 9×200 report.
+- **21:2x user order**: COMPLETE — v3 report at `reports/report_harness_9way_ablation_run2_v3_zh.html`, DEDUPE_PASS (900/900, dup_dropped=0).
+- **CPU/MEM**: max bun ~6.1% / 0.24GB. All within limits (threshold: 8000% CPU / 50GB RSS).
 
 ## ✅ wake1000 09:15 · run3 96.8% (1742/1800) · 64 pending (arm4=11 arm6=44 arm7=9) · 09:30 transition done early · arm6 only arm (day shift)
 
