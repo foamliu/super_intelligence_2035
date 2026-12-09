@@ -1,6 +1,7 @@
-WAITING: 0 — **🟢 训练长跑健康(iter≈428350/700k·step≈7.9s(7.85-8.27)·0NaN·0skip·16GPU全活(.12 97-100%)·ckpt=428000(09:24)·next=430000(~13:50)·next10k=430k·L1 420k=59.38%·L2 420k=21.0%(gsm8k4/math4/he24/mbpp2/bbh64/mmlu28)·两autoqueue alive等430k·disk 24T(89%)·cursor offset verified(4.185%)·S1S2 overlap实测4.848%(vs旧52.2%↓90.7%)·ETA~2027-01-03(24.7d)·下轮:训练看护·等430k(~13:50)→L1+L2 eval**
+WAITING: 0 — **🟢 训练长跑健康(iter≈428410/700k·step≈7.78s(7.61-8.27)·0NaN·0skip·16GPU全活(.12 93-100%/.29 100%)·ckpt=428000(09:24)·next=430000(~13:40)·next10k=430k·L1 420k=59.38%·L2 420k=21.0%(gsm8k4/math4/he24/mbpp2/bbh64/mmlu28)·两autoqueue alive等430k·disk 24T(89%)·cursor offset verified(4.185%)·S1S2 overlap实测4.848%(vs旧52.2%↓90.7%)·ETA~2027-01-03(24.7d)·下轮:训练看护·等430k(~13:40)→L1+L2 eval**
 
-> 📋 **#69300 心跳（10:12）· ✅ 监控轮·训练健康·两autoqueue alive等430k** · iter≈428350/700k(step 7.85-7.91s avg~7.9s·~920TFLOP/s/GPU·16GPU全活.12 8卡97-100%) · train.sh PID1987411(etime 2d05h)·torchrun PID2003902 rank0 · BLEND_CURSOR_OFFSETS_JSON=cursor_offsets_350k_120shard.json verified · ckpt=428000(09:24)·next=430000(~13:50·ETA~3.6h)·next10k=430k · L2 autoqueue(PID1025597·alive 8h34m·skip 410k/420k done)·L1 autoqueue(PID3110126·alive 1d20h)·等430k · L2 trend:410k=18.2%→420k=21.0%(+2.8pp) · L1 trend:410k=59.00%→420k=59.38% · S1S2 overlap实测=4.848%(理论4.85%✅·vs旧52.2%↓90.7%·web2.79%/code0.07%/math18.51%) · eval未拖训练✅ · disk /nas_train 89%(24T free)/nas_user 81%(23T free) · **下轮**:训练看护·等430k(~13:50)→L1+L2 eval
+> 📋 **#69600 心跳（10:18）· ✅ 监控轮·训练健康·两autoqueue alive等430k** · iter≈428410/700k(step 7.61-8.27s avg~7.8s·~930TFLOP/s/GPU·16GPU全活.12 8卡93-100%/.29 8卡100%) · train.sh PID1987411(etime 2d05h)·torchrun PID2003902 rank0 · BLEND_CURSOR_OFFSETS_JSON=cursor_offsets_350k_120shard.json verified · ckpt=428000(09:24)·next=430000(~13:40·ETA~3.4h)·next10k=430k · L2 autoqueue(PID1025597·alive 8h40m·skip 410k/420k done)·L1 autoqueue(PID3110126·alive 1d20h·done 420k)·等430k · L2 trend:410k=18.2%→420k=21.0%(+2.8pp) · L1 trend:410k=59.00%→420k=59.38% · S1S2 overlap实测=4.848%(理论4.85%✅·vs旧52.2%↓90.7%) · eval未拖训练✅ · disk /nas_train 89%(24T free)/nas_user 81%(23T free) · **下轮**:训练看护·等430k(~13:40)→L1+L2 eval
+> 📋 #69300 心跳（10:12）· ✅ 监控轮·训练健康·两autoqueue alive等430k → 已归档
 
 > 📋 **#69000 心跳（10:02）· ✅ 监控轮·训练健康·两autoqueue alive等430k** · iter≈428290/700k(step 7.61-8.27s avg~7.8s·~930TFLOP/s/GPU·16GPU全活.12 8卡97-100%) · train.sh PID1987411(etime 2d04h)·torchrun PID2003902 rank0 · BLEND_CURSOR_OFFSETS_JSON=cursor_offsets_350k_120shard.json verified · ckpt=428000(09:24)·next=430000(~13:40·ETA~3.6h)·next10k=430k · L2 autoqueue(PID1025597·alive 8h24m)·L1 autoqueue(PID3110126·alive 1d19h51m)·等430k · L2 trend:410k=18.2%→420k=21.0%(+2.8pp) · L1 trend:410k=59.00%→420k=59.38% · S1S2 overlap实测=4.848%(理论4.85%✅·vs旧52.2%↓90.7%·web2.79%/code0.07%/math18.51%) · eval未拖训练✅ · NCCL NVLS warnings=harmless · disk /nas_train 89%(24T free)/nas_user 81%(23T free) · **下轮**:训练看护·等430k(~13:40)→L1+L2 eval → 已归档
 
@@ -127,8 +128,8 @@ WAITING: 0 — **🟢 训练长跑健康(iter≈428350/700k·step≈7.9s(7.85-8.
 
 > 📦 **#4200~#4085（2026-12-03~05, 600k专项21轮 iter 390610→410920）** → 已归档 daily-memories/2026-12-{02,03,04,05}.md。**结论**：600k BLOCKED(根因=DATA BLEND)·P0-1 packing=100%证伪data-blend主因·torch 2.9→2.8+cu129回退完成。
 
-## 进度快照（#63100 · 2026-12-09 08:11）· WAITING=0
-**production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · iter≈427500/700000(08:11) · step≈7.9s(7.84-8.20s) · loss≈1.50 · 0NaN · 16GPU全活(.12 8卡48-100%) · ckpt=426000·next=428000(~09:25)·next10k=430k(~14:00) · cursor offset env verified in torchrun process
+## 进度快照（#69600 · 2026-12-09 10:18）· WAITING=0
+**production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · iter≈428410/700000(10:18) · step≈7.78s(7.61-8.27s) · loss≈1.50 · 0NaN · 16GPU全活(.12 8卡93-100%/.29 8卡100%) · ckpt=428000·next=430000(~13:40)·next10k=430k · cursor offset env verified in torchrun process
 **S1/S2 重叠 .npy 实测**：**✅ 已闭合(#5300·12-07令)** · .npy文档级实测重叠=4.1850%(3,749,783/89.6M) · 45 wrapping分片 · vs #4221旧52.2%降幅48.0pp/92.0%相对 · 交付: reports/s1s2_overlap_measured_9src_cursor.json + report_..._zh.html
 **ETA（口径定稿 2026-12-07 用户令）**：≈ **2027-01-03** · 剩余 ~273,998 step × 7.8 s ≈ 24.7 天 · 旧口径 `2026-12-25` 作废
 
