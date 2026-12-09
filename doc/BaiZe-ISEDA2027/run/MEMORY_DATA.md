@@ -68,10 +68,10 @@ WAITING: 1
 > 📦 旧心跳 R1893~R2130 已归档 `ARCHIVE_OPERATOR_DATA.md`「归档 2026-12-07 22:2x」与 `daily-memories-data/2026-12-{03,04,05,06}.md`。
 
 ```
-PHASE:        S3 分词已暂停（avg10≥8.0s，按用户令暂停，等 S2 训练完成后恢复）
-已完成:       S3 调研报告(HTML+JSON+TSV) · UFW-L3去重验证0.0% · UFW-L3 symlink · D1+D2全部完成 · S3部分分词(FW 93/590=72.89B, Code-nothink 24/309=35.81B, Math 48/1184=70.81B, think-v0 20/352=29.75B) · UFW-L3(264B). 总~473.3B/1.5T(31.5%). 限流两轮后avg10仍≥8.0→暂停.
-当前动作:     R3360 Dec9 18:09：监控轮。S3分词保持暂停（无zombie进程，产物完整在/nas_inference）。S2训练健康(iter=431897/700k, step=7.94s恢复, 16GPU alive, ckpt=430k, 0NaN, ETA~2027-01-03). 磁盘: /nas_inference 28T free(40%), /nas_train 24T(89%), /nas_user 23T(81%). 无异常.
+PHASE:        S3 分词已暂停（按用户令，等 S2 训练完成后恢复）
+已完成:       S3 调研报告(HTML+JSON+TSV) · UFW-L3去重验证0.0% · UFW-L3 symlink · D1+D2全部完成 · S3部分分词(FW 93/590=72.89B, Code-nothink 24/309=35.81B, Math 48/1184=70.81B, think-v0 20/352=29.75B) · UFW-L3(264B). 总~473.3B/1.5T(31.5%). 限流两轮后avg10≥8.0→暂停(Dec9 17:55).
+当前动作:     R3380 Dec9 18:20：监控轮。S3分词保持暂停（无zombie进程，产物完整~1.8TB在/nas_inference: FW 280G/code-nothink 144G/think-v0 124G/math 284G/ufw_l3 990G）。S2训练健康(iter~432k+/700k, step avg~7.9s[7.64-8.45范围,偶有ckpt save 8.89s outlier], 16GPU alive .12+.29, ckpt=iter_0432000, 0NaN, ETA~2027-01-03). 磁盘: /nas_inference 28T free(40%), /nas_train 24T(89%), /nas_user 23T(81%). 无异常.
 下一步:       等S2训练完成(~2027-01-03)后恢复S3分词，从低并发(2w total)开始逐步加并发并监控step time. 恢复后继续分词剩余shard(FW 497/590, Code 285/309, Math 1136/1184, think-v0 332/352).
-阻塞:         S3分词被S2训练I/O阻塞（step≥8.0s），等S2训练完成后恢复
+阻塞:         S3分词被用户令暂停（等S2训练完成~2027-01-03后恢复）
 ERROR_COUNT:  0
 ```
