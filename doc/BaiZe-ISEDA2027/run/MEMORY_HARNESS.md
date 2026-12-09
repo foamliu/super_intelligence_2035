@@ -1,14 +1,28 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
+> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-09 08:27:43)
 ```
-PHASE:        9×200 run3 RUNNING · 87 pending (arm4=22+arm6=52+arm7=19) · 1713/1800 done (95.2%)
+PHASE:        9×200 run3 RUNNING · 90 pending (arm4=21+arm6=51+arm7=18) · 1716/1800 done (95.3%)
 已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS at run/reports/ · user order 21:2x COMPLETE
-当前动作:     wake991 08:18 · 3 arms running (arm4 PID46191, arm6 PID2238659, arm7 PID67200) · proxy :9100 HTTP 200 · 5min=96 calls 8.77M tok 0 errors NOT stalled · key1=375.5M/500M=75.1% idle(0 calls/30min) · key2=120.1M/100M=120.1% still serving(555 calls/30min last=08:18:17) · latest pred arm4=08:14 arm6=08:14 arm7=08:13
-下一步:       09:30 transition (~72min): kill arm4+arm7 keep arm6 (1 arm day shift personal key) · watch key2: if 429 → proxy failover to key1(75.1%) · post-run3: eval 9 arms + rerun 851 empty patches + final report
-阻塞:         无 (proxy healthy, key2 over cap but still serving, key1 idle at 75.1%)
+当前动作:     wake992 08:26 · 3 arms running (arm4 PID46191, arm6 PID2238659, arm7 PID67200) · proxy :9100 HTTP 200 · 5min=35 calls all key2 NOT stalled · key1=375.5M/500M=75.1% idle(429 since 07:32) · key2=126.5M/100M=126.5% still serving(35 calls/5min last=08:25:53) · latest pred arm4=08:21 arm6=08:20 arm7=08:19
+下一步:       09:30 transition (~64min): kill arm4+arm7 keep arm6 (1 arm day shift personal key) · watch key2: if 429 → proxy failover to key1(75.1%) · post-run3: eval 9 arms + rerun empty patches + final report
+阻塞:         无 (proxy healthy, key2 over cap but still serving, key1 idle at 75.1% recovering)
 ERROR_COUNT:  0
 ```
+
+## ✅ wake992 08:26 · run3 95.3% (1716/1800) · 90 pending (arm4=21 arm6=51 arm7=18) · proxy :9100 HTTP 200 · 5min=35 calls NOT stalled
+
+- **Cleared stale BLOCKED**: :9090 is old per-arm proxy not in use; :9100 dual-key proxy (PID 3566007) HTTP 200 (0.001s). No gateway issue.
+- **3 arms RUNNING**: arm4 (PID 46191, 179/200, 21 pending, latest pred 08:21:00), arm6 (PID 2238659, 149/200, 51 pending, latest 08:20:15), arm7 (PID 67200, 182/200, 18 pending, latest 08:19:33). All actively producing.
+- **5min sliding window**: 35 calls, all on key2. NOT stalled. Last success 08:25:53.
+- **Key1 (project)**: 375.5M/500M=75.1%. 0 calls in last 30+min (429'd since 07:32 by coworkers). Budget recovering, will be available for failover.
+- **Key2 (personal)**: 126.5M/100M=126.5% — over calculated cap but gateway still serving (35 calls/5min, last=08:25:53). If key2 429s, proxy failovers to key1 (75.1%).
+- **Run3 empty patches**: arm0=128/200 arm1=130/200 arm2=65/200 arm3=125/200 arm4=77/179 arm5=110/201 arm6=24/149 arm7=83/182 arm8=109/200. High rates due to 429 storms — will need rerun after predict completes (same pattern as 21:2x order for run2).
+- **09:30 transition** (~64min away): kill arm4+arm7, keep arm6 (51 pending, most work). Day shift = 1 arm on personal key. arm4(21)+arm7(18)=39 cases — at night rate ~9 cases/h/3arms, ~13 cases done before 09:30 → ~26 spill to day shift.
+- **21:2x user order**: COMPLETE — v3 report at `reports/report_harness_9way_ablation_run2_v3_zh.html`, DEDUPE_PASS (900/900, dup_dropped=0).
+- **Research daily 2026-12-09 harness suggestion**: ARG (2612.11646) → add "GRPO vs ARG" arm for grounded EDA tasks; 2612.11467 → pre-register criteria + paired intervals for composite tasks. Noted for future experiment design, not immediate action.
+- **CPU/MEM**: max bun ~12% / 0.25GB. Load normal. All within limits.
 
 ## ✅ wake991 08:18 · run3 95.2% (1713/1800) · 87 pending (arm4=22 arm6=52 arm7=19) · proxy :9100 HTTP 200 · 5min=96 calls NOT stalled
 
