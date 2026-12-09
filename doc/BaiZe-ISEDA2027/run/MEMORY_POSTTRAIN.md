@@ -5,7 +5,9 @@
 
 WAITING: 0
 
-> 🟢 **wake1360（2026-12-10 01:0x · 清理遗留 Granite eval + git冲突解除 · GPU4-5 FREE · 隧道/RAG UP · loop PID 1492310 存活 · 无活跃任务 · 主线阻塞 pretrain ckpt ETA≈2027-01-02）**：① git pull 遇 `MEMORY_PRETRAIN_2B.md` 嵌套冲突（别线文件）⇒ `git checkout origin/main --` 恢复，stash drop；② 发现 batch `2026_1209_234000`（Granite-4.2-8b codegen，serve :8097 已挂）仍在空跑（129/158 failed, 0 .py）⇒ `pkill -f 2026_1209_234000` 清理； Granite summary 已在 wake1358 写好(0% infra)。**状态不变：所有活跃令闭合，无活跃任务。**
+> 🟢 **wake1361（2026-12-10 01:1x · 心跳 · 全量复验 PASS · GPU4-5 FREE · 隧道/RAG/MCP UP · loop PID 1492310 存活 · MCP :18888 PID 3205247 存活 · 无活跃任务 · 主线阻塞 pretrain ckpt ETA≈2027-01-02）**：git pull 成功（fast-forward ce12e4994e）；全量复验：loop✅/GPU4-5 FREE✅/RAG:9003✅/MCP:18888✅/tunnel:3333✅。**状态不变：所有活跃令闭合，无活跃任务。**
+
+> 📦 **wake1360（2026-12-10 01:0x · 清理遗留 Granite eval + git冲突解除 · GPU4-5 FREE · 隧道/RAG UP · loop PID 1492310 存活 · 无活跃任务 · 主线阻塞 pretrain ckpt ETA≈2027-01-02）**→ 已被 wake1361 取代。要点：① git pull 遇 `MEMORY_PRETRAIN_2B.md` 嵌套冲突（别线文件）⇒ `git checkout origin/main --` 恢复，stash drop；② 发现 batch `2026_1209_234000`（Granite-4.2-8b codegen，serve :8097 已挂）仍在空跑（129/158 failed, 0 .py）⇒ `pkill -f 2026_1209_234000` 清理； Granite summary 已在 wake1358 写好(0% infra)。
 
 > 📦 **wake1359（2026-12-10 00:3x · 全量复验 · 所有活跃令闭合 · GPU4-5 FREE）**→ 已被 wake1360 取代。要点：全量复验 PASS，所有活跃用户令闭合，无活跃任务。
 
@@ -56,7 +58,7 @@ WAITING: 0
 
 ## 进度快照
 
-- PHASE: posttrain-wake1359。**🟢 所有活跃用户令已闭合 · GPU4-5 FREE · 隧道/RAG/MCP 全UP · loop 存活**。**完整 survey 结果**(valid only)：Qwen3.8-27B=67.09% > GLM-5.2(cloud)=66.14±11.78% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43%。Infra：GLM-4-9B/Coder-14B/Phi-4-mini/Granite-4.2-8B=0%。Skip：Ministral-3-8B(gated 401)。最终 HTML 报告 `reports/report_model_survey_final_zh.html` 已交付。🔧 pydantic-core 版本 patch(2.50.4→2.50.5 in version.py L22)。
+- PHASE: posttrain-wake1361。**🟢 所有活跃用户令已闭合 · GPU4-5 FREE · 隧道/RAG/MCP 全UP · loop 存活**。**完整 survey 结果**(valid only)：Qwen3.8-27B=67.09% > GLM-5.2(cloud)=66.14±11.78% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43%。Infra：GLM-4-9B/Coder-14B/Phi-4-mini/Granite-4.2-8B=0%。Skip：Ministral-3-8B(gated 401)。最终 HTML 报告 `reports/report_model_survey_final_zh.html` 已交付。🔧 pydantic-core 版本 patch(2.50.4→2.50.5 in version.py L22)。
   - 已完成: P0-P3预备✅;R1-R211✅;A0 新框架 5-run✅;A1 5-run✅;小模型 survey 交付;大模型 survey 交付;2-10B survey 交付(14模型);最终 HTML 汇总报告✅;GLM-5.2 参考(3-run)✅。[详态见 daily-memories-posttrain/]
   - 下一步: **无活跃任务**。主线 SFT/RL 阻塞 pretrain ckpt ETA≈2027-01-02。GPU4-5 FREE 待命。
 - 阻塞: R0=诚实负结果(proxy reward 无方向信号);R2 5-run mean≈0.475% decisively负;RL 基座=MiniCPM5-2B/SFT step105。GPU 现状:GPU0-3=root SGLang/GPU4=FREE/GPU5=FREE/GPU6-7=vision。沙盒经 dual-nix-tunnel 通。verl 0.4.0 GRPO 结论性 BLOCKED(自写单进程 GRPO loop 替代)。**正式 SFT/RL 阻塞于 pretrain ckpt ETA≈2027-01-02**。
