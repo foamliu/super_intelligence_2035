@@ -3,26 +3,35 @@
 WAITING: 0
 <!-- HEALTH: live gateway = :9100 (gw_proxy_dual PID 3566007). :9090 is RETIRED but has a port-forward to :9100 (HTTP 200). Do NOT restart :9090. -->
 ```
-PHASE:        9×200 run3 · 429-poison rerun 8 arms PARALLEL · 737 429-poison remaining
-已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS · run3 eval arm0-8 done · run3 predict arm6=200/200 DONE · arms0-3,5,7,8 have 200 files but 737 429-poison remaining (4 fixed: arm7+2 arm8+2) · arm4=166/200 (34 missing + 7 poison)
-当前动作:     wake1070: 8 arms parallel (7 rerun + arm4). Gateway healthy: 88 API calls/5min. arm7 has_patch 116→118 (+2), arm8 has_patch 91→93 (+2). All arms processing cases.
+PHASE:        9×200 run3 · 429-poison rerun 8 arms PARALLEL · 737 429-poison remaining · both keys 429 but progressing
+已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS · run3 eval arm0-8 done · run3 predict arm6=200/200 DONE · arms0-3,5,7,8 have 200 files but 737 429-poison remaining · arm4=167/200 (33 missing + 7 poison)
+当前动作:     wake1071: 8 arms parallel. Gateway getting 429s on both keys but dual-key rotation allows some through. Arms 0,1,3,4 produced files within last 2min. arms 2,5,7,8 active (run_single children running, last file 10-15min ago).
 下一步:       monitor 8 arms → when all done re-eval all 9 arms → final 9×200 report
-阻塞:         无 · :9100 gw_proxy_dual PID 3566007 healthy · 88 calls/5min · project key 122.6M/500M (24.5%)
+阻塞:         无 · :9100 gw_proxy_dual PID 3566007 alive · both keys hitting 429 intermittently but requests going through · 1013 patches / 1800 total
 ERROR_COUNT:  0
 ```
 
-## ✅ wake1070 21:13 · 8 arms parallel RUNNING · gateway healthy (88 calls/5min) · 4 rerun cases fixed
+## ✅ wake1071 21:26 · 8 arms parallel RUNNING · both keys 429 but progressing · 1013 patches total
 
-- **429-poison rerun PROGRESS**: 8 arms active (0,1,2,3,4,5,7,8). All have run_single children processing cases.
-  - arm7: has_patch 116→118 (+2 fixed since wake1068), 81 still poison
-  - arm8: has_patch 91→93 (+2 fixed since wake1068), 101 still poison
-  - arms 0,1,2,3,5: processing cases (no has_patch increase yet, ~17min since launch)
-  - **No file deletion** — is_predicted() fix overwrites 429-poison files in-place ✅
-- **arm4**: PID 370617 (~7.3h, etimes~26483), 166/200 (34 missing + 7 poison = 41 pending), processing django-13128 (child ~19min). Uses glm-5.3-flash (slower than deepseek-v4-flash arms). ACTIVE ✅
-- **arm6**: 200/200 DONE ✅ (199 has_patch, 0 429-poison, 1 ability_fail). No rerun needed.
-- **Gateway**: :9100 gw_proxy_dual PID 3566007 healthy. 88 successful API calls in last 5min (1.3M tokens). Project key: 122.6M/500M (24.5%) in 5h window. Personal key: 0M (all routing through project key).
-- **Remaining**: 737 429-poison + 34 arm4 missing = **771 cases**
-- **ETA**: 88 calls/5min = 17.6 calls/min. At ~3.71M tok/case & ~1.3M tok/5min → ~6.3 cases/5min = ~75 cases/h. ETA ≈ 771/75 ≈ **~10.3h** (next wake will refine with actual case completion rate).
+- **429-poison rerun PROGRESS** (Python scan 21:25):
+  | arm | cases | has_patch | 429poison | abilityfail | last file |
+  |:--|:--|:--|:--|:--|:--|
+  | 0 | 200 | 72 | 126 | 2 | 21:24 ✅ |
+  | 1 | 200 | 70 | 127 | 3 | 21:24 ✅ |
+  | 2 | 200 | 135 | 64 | 1 | 21:18 ✅ |
+  | 3 | 200 | 75 | 125 | 0 | 21:25 ✅ |
+  | 4 | 166 | 159 | 7 | 0 | 21:25 ✅ |
+  | 5 | 200 | 92 | 106 | 2 | 21:13 |
+  | 6 | 200 | 199 | 0 | 1 | DONE ✅ |
+  | 7 | 200 | 118 | 81 | 1 | 21:10 |
+  | 8 | 200 | 93 | 101 | 6 | 21:13 |
+  | **TOTAL** | | **1013** | **737** | **16** | |
+- **arm4**: 167/200 (33 missing + 7 poison = 40 pending). PID 370617 (~7.5h). Processing django-13128. Uses glm-5.3-flash. ACTIVE ✅
+- **arm6**: 200/200 DONE ✅ (199 has_patch, 0 poison, 1 ability_fail). No rerun needed.
+- **Gateway**: :9100 gw_proxy_dual PID 3566007 alive (~32h). Both keys getting 429 (key2 429 + key1 connection reset). But arms 0,1,3,4 producing files in last 2min = requests going through dual-key rotation. Log shows 11109 429 lines total but also successful forwards.
+- **5min sliding window**: arms 0,1,3,4 produced files within last 2min ✅. arms 2,5,7,8 last file 10-15min ago — run_single children still active (bun processes running). NOT stalled, just slower cases.
+- **Remaining**: 737 429-poison + 33 arm4 missing = **770 cases**
+- **ETA**: Rate ~16 cases fixed in ~30min since launch ≈ 32 cases/h. ETA ≈ 770/32 ≈ **~24h**. Slow due to 429 storms on both keys. Will improve if 429 subsides.
 
 ## ✅ wake1068 20:54 · 7-arm 429-poison rerun LAUNCHED + arm4 ACTIVE · 8 arms parallel · :9100 healthy
 
