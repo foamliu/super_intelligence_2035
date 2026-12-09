@@ -1,17 +1,27 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-09 12:19:49)
+> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-09 12:25:53)
 ```
-PHASE:        9×200 run3 · predict RUNNING (arm6 145/200 on key2, arm4 118/200 blocked key1-429) · eval RUNNING (arm5, chain PID 1089054) · 1663/1800 predict done (92.4%)
-已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS · run3 eval arm0-4 done (resolved: 45/43/88/42/68) · run3 predict 7 arms DONE (arm0-3,5,7,8=200/200)
-当前动作:     wake1025 12:18 · arm6 RUNNING (PID 2925077, 145/200, run_single on django-11880 PID 1645502, last pred django-11848 @12:05) · eval arm5 RUNNING (8 docker workers, 90 inst, chain PID 1089054) · key1 (project) 429 resets ~13:51 · key2 (personal) OK · watcher PID 180243 armed for arm4 (82 pending)
-下一步:       arm6 completes ~13:05 (55×50s) → key1 recovers ~13:51 → watcher starts arm4 (82 pending) → eval chain finishes arm5-8 → re-eval arm4+arm6 → rerun empty patches → final 9×200 report
-阻塞:         key1 (project) 429 until ~13:51 · key2 (personal) OK · eval is local (no key needed)
+PHASE:        9×200 run3 · predict RUNNING (arm6 147/200 on key2, arm4 119/200 blocked key1-429) · eval RUNNING (arm6, chain PID 1089054) · 1666/1800 predict done (92.6%)
+已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS · run3 eval arm0-5 done (resolved: 45/43/88/42/68/56) · run3 predict 7 arms DONE (arm0-3,5,7,8=200/200)
+当前动作:     wake1026 12:22 · arm6 RUNNING (PID 2925077, 147/200, git fetch for next case, last pred django-11880 @12:19) · eval arm6 RUNNING (PID 1824366, 8 docker workers, chain PID 1089054, 140s elapsed) · key1 (project) 429 resets ~13:52 · key2 (personal) OK · watcher PID 180243 armed for arm4 (81 pending)
+下一步:       arm6 completes ~13:10 (53×50s) → key1 recovers ~13:52 → watcher starts arm4 (81 pending) → eval chain finishes arm6-8 → re-eval arm4+arm6 → rerun empty patches → final 9×200 report
+阻塞:         key1 (project) 429 until ~13:52 · key2 (personal) OK · eval is local (no key needed)
 ERROR_COUNT:  0
 ```
 
-## ✅ wake1025 12:18 · arm6 RUNNING (django-11880, 145/200) · eval arm5 RUNNING (8 workers) · key1 429 ~13:51 · all healthy
+## ✅ wake1026 12:22 · arm6 RUNNING (147/200, git fetch) · eval arm6 RUNNING (8 workers) · arm5 eval DONE (56/200) · key1 429 ~13:52 · all healthy
+
+- **Stale BLOCKED cleared**: "gateway down 9090 unreachable" was a false alarm again (:9090 old proxy not in use; :9100 dual-key proxy PID 3566007 HTTP 200 healthy).
+- **Predict progress**: arm0-3/5/7/8 = 200/200 each (DONE). arm4 = 119/200 (81 pending, blocked — key1 429). arm6 = 147/200 (53 pending, RUNNING on key2). Total 1666/1800 (92.6%).
+- **arm6 health**: last prediction django-11880 at 12:19 (2182B patch, 3min ago). Currently doing `git fetch --depth=1` for next case (PID 1748503, 193s elapsed). ~50s/case → 53 × 50s ≈ 44min → ETA ~13:06.
+- **Eval progress**: arm0 resolved=45/200 ✅, arm1=43 ✅, arm2=88 ✅, arm3=42 ✅, arm4=68 ✅ (partial 119 patches, will re-eval after predict completes), **arm5=56 ✅ (NEW, just completed)**. arm6 RUNNING (PID 1824366, 8 docker workers, 140s elapsed). arm7-8 pending in eval chain.
+- **Key status (12:22 direct gateway test)**: key1 (project) 429 "等待1小时30分钟" → resets ~13:52. key2 (personal) OK (gw_proxy :9100 healthy, arm6 actively producing patches).
+- **Watcher** (PID 180243, `wait_and_restart_arms.sh`, uptime 4650s): armed for arm4 (81 pending) when key1 recovers. Polling every 30s.
+- **Day shift** (09:3x user order): personal key 1 arm + project key 2 arms = 3 arms max. Currently 1 arm (arm6 on key2). key1 429 → arm4 can't start. Only arm4+arm6 have pending; no 3rd arm needed. When key1 recovers ~13:52 → arm4 starts = 2 arms total.
+- **5min sliding window**: arm6 last pred 12:19 (3min ago), git fetch ACTIVE (193s, index-pack) → NOT stalled ✅. eval docker workers running arm6.
+- **CPU/MEM**: arm6 git fetch 0.1% CPU / low RSS. eval docker workers running. All within limits (threshold: 8000% CPU / 50GB RSS).
 
 - **Predict progress**: arm0-3/5/7/8 = 200/200 each (DONE). arm4 = 118/200 (82 pending, blocked — key1 429). arm6 = 145/200 (55 pending, RUNNING on key2). Total 1663/1800 (92.4%).
 - **arm6 health**: git fetch for django_django completed (~10min, slow but normal). Now run_single on django-11880 (PID 1645502, 30s elapsed, ACTIVE). Last completed prediction django-11848 @12:05. ~50s/case → 55 × 50s ≈ 46min → ETA ~13:05.
