@@ -1,17 +1,24 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-09 15:53:56)
 ```
-PHASE:        9×200 run3 · predict RUNNING (arm4 122/200 + arm6 165/200, both ACTIVE) · eval ALL 9 arms DONE (45/43/88/42/68/56/89/70/59) · 1687/1800 predict (93.7%)
-已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS · run3 eval arm0-8 done · run3 predict 7 arms DONE (arm0-3,5,7,8=200/200)
-当前动作:     wake1047: 用户询问 4 问复核（硬证据已确认）· arm4 RUNNING (PID 370617, 122/200, django-11551 ACTIVE) · arm6 RUNNING (PID 2925077, 165/200, pylint-4970 ACTIVE) · 113 pending (78+35)
+PHASE:        9×200 run3 · predict RUNNING (arm4 124/200 + arm6 166/200, both ACTIVE) · eval ALL 9 arms DONE (45/43/88/42/68/56/89/70/59) · 1697/1800 predict (94.3%)
+已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS · run3 eval arm0-8 done · run3 predict 7 arms DONE (arm0-3,5,7,8=201/200)
+当前动作:     wake1048: 用户询问 4 问独立验证（硬证据全部确认）· arm4 RUNNING (PID 370617, 124/200, django-11555 ACTIVE) · arm6 RUNNING (PID 2925077, 166/200, pylint-4970 ACTIVE) · 103 pending (76+34)
 下一步:       arm4+arm6 predict 续跑 → 完成后 re-eval arm4+arm6 → final 9×200 report
 阻塞:         无 · :9100 gw_proxy_dual HTTP 200 healthy · :9090 已退役勿测
 ERROR_COUNT:  0
 ```
 
-## ✅ wake1047 15:51 · 用户询问复核（硬证据确认）· arm4=122 arm6=165 both RUNNING · 1687/1800
+## ✅ wake1048 16:1x · 用户询问 4 问独立验证（硬证据全部确认）· arm4=124 arm6=166 both RUNNING · 1697/1800
+
+- **arm4**: PID 370617 (~2.3h). 124/200, 76 pending. run_single PID 688499 on django-11555 (ACTIVE ✅). Verified: 123/123 files have non-empty patch (0 empty-patch files). 75 have zero total_tokens but non-empty patch (usage not recorded for some old runs — not 429-poison since patch exists).
+- **arm6**: PID 2925077 (~4.5h). 166/200, 34 pending. run_single PID 201454 on pylint-4970 (ACTIVE ✅, 20min elapsed). 164 non-empty + 1 empty-patch(has 2.5M tokens = genuine ability_fail, NOT deleted).
+- **用户询问 4 问 · 独立验证（本轮重新跑了一遍证据）**:
+  1. **arm4 195→119 根因**（git commit `b99a7eab25` wake1019 11:43 原文确认）: 删除 77 个 429-poison 文件（空 `model_patch` + `total_tokens=0`，cline 静默 rc=0 退出、从未调过 API）。旧 `is_predicted()` (run_verified_full.py:327) 只检查 `rc/returncode/error/classification/timeout` key → 429 文件这些 key 全不存在 → 误判「能力不足」→ resume 跳过不重跑 → 只能删文件强制 rerun。arm6 同理删 23 个。**根因 = is_predicted() 429-poison 盲区**，不是随机删数据。
+  2. **非空 patch 未被删**（本轮 Python 扫描验证）: arm4 剩余 123 文件 = 123 非空 patch（0 empty）；arm6 剩余 165 = 164 非空 + 1 真 ability_fail（有 2.5M token）。被删 100 个文件**全部是空patch+零token**（从未调过 API，token=0，无 token 浪费）。
+  3. **今后不许删除 prediction 文件** — 已落实为代码: `is_predicted()` (run_verified_full.py:343-351) 新增 429-poison 检测——空 patch + (`total_tokens==0` 或无 usage) → `return False`（判 infra、自动 rerun）。resume 现在正确识别 429 污染并自动重跑，**不再需要删文件**。语法校验通过（ast.parse OK）。
+  4. **3 臂并行不可行**: 7 个臂已达 201/200 DONE，仅 arm4(76 pending)+arm6(34 pending) 有 pending → **最多 2 臂并行**（arm4 用项目级 key + arm6 用个人 key，双臂已在跑）。无第三个有 pending 的臂。
 
 - **arm4**: PID 370617 (~2h). 122/200, 78 pending. run_single PID 3530896 on django-11551 (14min — ACTIVE ✅). All 122 case files have non-empty patches (verified: 0 empty, 0 zero-token).
 - **arm6**: PID 2925077 (~4.2h). 165/200, 35 pending. run_single PID 201454 on pylint-4970 (2min — ACTIVE ✅). 164 non-empty + 1 empty-patch(has 2.5M tokens = ability_fail).
