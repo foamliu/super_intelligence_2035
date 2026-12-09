@@ -1,5 +1,25 @@
 # BAIZE_DESIGNFLOW_BENCH_TASK.md — 设计流 Benchmark 任务书（2026-10-30 重构版）
 
+> ## 🚨 2026-12-09 运维令 · **P0 · forge 修复队列**（每轮唤醒第一件事，插队造题/non-lite 审视/去重）
+>
+> **背景**：核验员在 forge 平台打回 case（action=revise）→ forge DB status=fixing →
+> 21:00 cron 把 fixing case 按 shard 写入 `designflow/forge_fix_queue_<shard>.tsv`。
+> designflow agent **每轮唤醒必须先读这个 TSV**，有未处理项就修，修完回推 forge。
+> **现状（2026-12-09）**：C shard TSV 里躺着 **5 条**待修（核验员 12-08 打回，agent 至今未修），
+> 卡了 forge 流转，是这几天的连环故障根因之一。
+>
+> **每轮动作（最高优先，先于造题/扩池/non-lite/去重）**：
+> 1. **数据源（实时，以 API 为准）**：调 `GET http://10.251.36.15:8890/api/fixing`，header `Authorization: Bearer forge-agent-2026`，返回 `{"cases":[{case_id, shard, domain, revise_comment, revise_at}, ...]}`，按 `shard=='C'` 过滤。`designflow/forge_fix_queue_C.tsv` 是 21:00 cron 快照（含 judge_layers/assertion_count/revise_by 等辅助列），可作交叉参考但**以 API 为准**（TSV 可能滞后）。
+> 2. 对每一条：深读 `revise_comment`（核验员打回意见）→ 在 EDA-Flow-Bench 主仓改 case（`cases/C/<cid>.json` / `assets/<cid>/...` / `check.py` / `task_brief.md` / `hidden_manifest.json` 等，按 comment 指明的对象改）。
+> 3. **修复红线**（铁律）：断言条数只增不减、阈值不放宽、条件不删；🚫 不把 `L2.live` 降级 `L1`；🚫 不为「好跑」把 required 降 optional；🚫 `try/except: pass` 包实跑断言。改完跑 `EDA-Flow-Bench/scripts/fixture_norm_gate.py`（若涉及 fixture）+ `negative_selftest`（若涉及 negative/）。
+> 4. 同步到 Lite 仓：`cases/C/<cid>.json` + 涉及的 `assets/`（按 `BAIZE_DESIGNFLOW_LIVE_EVAL_ORDER.md` 同款同步规则）。提交信息前缀 `designflow C: forge-fix <cid>`。
+> 5. 往 `designflow/live_eval_changes.tsv` 登记一行（`ts/shard/case_id/变更/jl_before/jl_after/commit/reason`）——口径变更必须登记。
+> 6. **回推 forge**：调 `POST http://10.251.36.15:8890/api/cases/<case_id>/fix`（注意 case_id 用 forge 里的全名，通常是 `EDA-Eval-DesignFlow-<cid>`），header `Authorization: Bearer forge-agent-2026` + `Content-Type: application/json`，body `{"fix_note":"<改了什么，对应 comment 的哪几条>"}`。成功后 forge status: fixing→pending，6AM cron 自动翻给核验员复审。
+> 7. MEMORY 记一行：`FORGE-FIX: C 修 <cid> · comment=<要点> · fix_note=<要点> · commit=<short> · 推送 OK`。
+>
+> **判据**：`GET /api/fixing` 返回的 cases 中 `shard=='C'` 的条数 = 0 才算本 shard P0 清空。清空后回到原工作流。
+> **infra 纪律**：.75 缺工具/许可/超时 ⇒ 记 `infra`（铁律 2），该条降级本轮跳过、下轮重试，🚫 写成能力结论。
+
 > ## 🚨 2026-12-03 运维令 · 请 C 正式核查「lite-500 任务描述审计」8 条改动 · 最高优先（插队，先于造题/non-lite 审视/去重）
 >
 > **背景（如实告知，含我方失误）**：陈熙元（你）此前出过一份 lite-500 任务描述审计报告，覆盖 4 domain（layout_virtuoso / pg_layout / layout_aether / physical_verify）126 case，定级 S1×2 / S2×7 / S3×22 / OK×95。用户令原意是「把报告保存成 markdown 给到 designflow C，由 C 判断是否需要修；如需修就在 EDA-Flow-Bench 仓操作并提交推送」。

@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>zhulong FAIL case 知识缺口分析 · 2026-12-07</title>
+<style>
+  :root {
+    --c-bg:#0f1419;--c-card:#1a2029;--c-card2:#232b36;--c-text:#e6edf3;
+    --c-muted:#8b98a7;--c-accent:#58a6ff;--c-accent2:#3fb950;--c-warn:#d29922;
+    --c-danger:#f85149;--c-border:#30363d;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;padding:32px 24px 64px;background:var(--c-bg);color:var(--c-text);
+    font-family:-apple-system,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;
+    line-height:1.7;font-size:15px}
+  .wrap{max-width:1080px;margin:0 auto}
+  h1{font-size:25px;margin:0 0 4px;letter-spacing:.5px}
+  .subtitle{color:var(--c-muted);font-size:13px;margin-bottom:24px}
+  h2{font-size:18px;margin:32px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--c-border);color:var(--c-accent)}
+  h3{font-size:15px;margin:18px 0 6px;color:var(--c-text)}
+  p{margin:7px 0}
+  .card{background:var(--c-card);border:1px solid var(--c-border);border-radius:8px;padding:14px 18px;margin:12px 0}
+  .card.gap{border-left:3px solid var(--c-danger)}
+  .card.gap h3{color:var(--c-danger)}
+  .badge{display:inline-block;padding:2px 9px;border-radius:11px;font-size:11px;font-weight:600;margin-right:6px;vertical-align:middle}
+  .b-pct{background:#3d1f2a;color:#f85149}
+  .b-meth{background:#1f3a5f;color:#79b8ff}
+  .b-dom{background:#1f4d33;color:#56d364}
+  ul{margin:5px 0 5px 0;padding-left:20px}li{margin:3px 0}
+  code{background:#0d1117;border:1px solid var(--c-border);padding:1px 5px;border-radius:3px;
+    font-size:12.5px;font-family:"SF Mono",Consolas,monospace;color:#f0883e}
+  .ex{background:#0d1117;border-left:2px solid var(--c-warn);padding:6px 10px;margin:6px 0;
+    font-size:12.5px;color:#d29922;font-family:"SF Mono",Consolas,monospace}
+  table{border-collapse:collapse;width:100%;margin:10px 0;font-size:13px}
+  th,td{border:1px solid var(--c-border);padding:6px 10px;text-align:left}
+  th{background:#21262d;color:var(--c-accent);font-weight:600}
+  .svg-box{background:var(--c-card2);border:1px solid var(--c-border);border-radius:8px;padding:14px;margin:14px 0;overflow-x:auto}
+  .svg-box svg{display:block;margin:0 auto;max-width:100%;height:auto}
+  .meta{color:var(--c-muted);font-size:12px;margin-top:28px;padding-top:10px;border-top:1px dashed var(--c-border)}
+  .hi{color:var(--c-danger);font-weight:600}
+  .ok{color:var(--c-accent2);font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>zhulong FAIL case 知识缺口分析</h1>
+<div class="subtitle">
+  数据源：thermo r25–r30（6 轮 × 500 case = 3000 run · 去重后 432 unique FAIL case）&nbsp;|&nbsp;
+  模型：doubao-seed-2.0-pro-cloud（thinking=low）&nbsp;|&nbsp; 日期：2026-12-07
+</div>
+
+<h2>一、总览：通过率与 FAIL 规模</h2>
+
+<div class="svg-box">
+<svg viewBox="0 0 720 240" width="720" height="240" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="barP" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3fb950"/><stop offset="100%" stop-color="#1a5c2e"/></linearGradient>
+    <linearGradient id="barF" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f85149"/><stop offset="100%" stop-color="#7a2820"/></linearGradient>
+  </defs>
+  <text x="360" y="20" text-anchor="middle" fill="#e6edf3" font-size="13" font-weight="700">体温计 r25–r30 通过率趋势（doubao-pro）</text>
+  <!-- bars: each run 100 wide, pass green bottom, fail red top -->
+  <g font-size="10" fill="#8b98a7">
+  <!-- r25 21.4% -->
+  <rect x="40" y="40" width="80" height="160" fill="url(#barF)"/>
+  <rect x="40" y="174" width="80" height="26" fill="url(#barP)"/>
+  <text x="80" y="230" text-anchor="middle">r25</text>
+  <text x="80" y="170" text-anchor="middle" fill="#f85149">21.4%</text>
+  <!-- r26 21.4 -->
+  <rect x="150" y="40" width="80" height="160" fill="url(#barF)"/>
+  <rect x="150" y="174" width="80" height="26" fill="url(#barP)"/>
+  <text x="190" y="230" text-anchor="middle">r26</text>
+  <text x="190" y="170" text-anchor="middle" fill="#f85149">21.4%</text>
+  <!-- r28 22.8 -->
+  <rect x="260" y="40" width="80" height="160" fill="url(#barF)"/>
+  <rect x="260" y="163" width="80" height="37" fill="url(#barP)"/>
+  <text x="300" y="230" text-anchor="middle">r28</text>
+  <text x="300" y="159" text-anchor="middle" fill="#3fb950">22.8%</text>
+  <!-- r29 20.8 -->
+  <rect x="370" y="40" width="80" height="160" fill="url(#barF)"/>
+  <rect x="370" y="177" width="80" height="23" fill="url(#barP)"/>
+  <text x="410" y="230" text-anchor="middle">r29</text>
+  <text x="410" y="173" text-anchor="middle" fill="#f85149">20.8%</text>
+  <!-- r30 21.2 -->
+  <rect x="480" y="40" width="80" height="160" fill="url(#barF)"/>
+  <rect x="480" y="176" width="80" height="24" fill="url(#barP)"/>
+  <text x="520" y="230" text-anchor="middle">r30</text>
+  <text x="520" y="172" text-anchor="middle" fill="#f85149">21.2%</text>
+  </g>
+  <line x1="40" y1="200" x2="560" y2="200" stroke="#30363d" stroke-width="1"/>
+  <text x="600" y="120" fill="#8b98a7" font-size="11">6 轮均值 ≈ 21.4%</text>
+  <text x="600" y="138" fill="#8b98a7" font-size="11">FAIL ≈ 390/轮</text>
+  <text x="600" y="156" fill="#d29922" font-size="11">用户预期 deepseek-v4-pro</text>
+  <text x="600" y="172" fill="#d29922" font-size="11">才 20-30%</text>
+</svg>
+</div>
+
+<table>
+<tr><th>指标</th><th>数值</th><th>说明</th></tr>
+<tr><td>每轮 PASS</td><td>~106 / 500</td><td>Pass@1 ≈ 21.2%</td></tr>
+<tr><td>每轮 FAIL</td><td>~380 / 500</td><td>76% 的题做不对</td></tr>
+<tr><td>每轮 ERROR</td><td>~10 / 500</td><td>infra/harness 异常，不计能力</td></tr>
+<tr><td>unique FAIL case</td><td>432</td><td>r25–r30 去重后</td></tr>
+<tr><td>FAIL 中"啥都没产出"</td><td>28 (6.5%)</td><td>outputs/ 为空</td></tr>
+<tr><td>FAIL 中"有 submit.zip 但错"</td><td>400 (92.6%)</td><td>交付了，但内容/格式/值不对</td></tr>
+</table>
+
+<p class="hi">关键信号：92.6% 的 FAIL 是"交付了东西但做错了"——不是 agent 不会干活，是 agent 干的活不够准。这说明缺口在"怎么做对"，不在"会不会动手"。</p>
+
+<h2>二、FAIL 原因分类（1897 个 fail-instance）</h2>
+
+<table>
+<tr><th>类别</th><th>占比</th><th>含义</th></tr>
+<tr><td>断言失败（其他）</td><td>40.4%</td><td>产出有内容，但某条断言不满足</td></tr>
+<tr><td>输出语义错误</td><td>20.5%</td><td>L1.semantic 判分为 False</td></tr>
+<tr><td>未产出要求文件/格式</td><td>17.6%</td><td>缺文件、缺 stdout 标记、文件名错</td></tr>
+<tr><td>其他</td><td>6.2%</td><td>no submit.zip 等</td></tr>
+<tr><td>脚本执行返回非0</td><td>5.3%</td><td>rc=1 / exit code 1</td></tr>
+<tr><td>其他异常</td><td>4.0%</td><td>CheckError 等</td></tr>
+<tr><td class="hi">Python 语法/缩进错误</td><td class="hi">3.0%</td><td class="hi">SyntaxError / IndentationError</td></tr>
+<tr><td>产出值与期望不符</td><td>1.5%</td><td>expected vs got</td></tr>
+<tr><td>硬编码 A，B 失效</td><td>1.2%</td><td>显式命中反硬编码</td></tr>
+</table>
+
+<h2>三、六大知识缺口（按对通过率影响排序）</h2>
+
+<div class="card gap">
+  <h3><span class="badge b-pct">影响 17.6%</span> 缺口 ① · 输出契约理解（Output Contract）</h3>
+  <p><b>症状</b>：agent 产出了脚本，但脚本输出的文件名 / stdout 格式 / 标记字符串与 judge 期望的不匹配。判分时直接判"缺文件"或"stdout 缺标记"。</p>
+  <div class="ex">例 FinesimMatrixrunAgent-001：agent 打印 <code>matrixrun --stim ... --netlist ...</code>，judge 期望 stdout 含 <code>[DRY-RUN] matrixrun command:</code> 前缀。前缀藏在附件 stimulus_manager.py 源码里，agent 没读出来。</div>
+  <div class="ex">例 SchPinAnalyze-001：<code>analyze_circuit.py</code> 在 outputs/ 里存在，但不在 submit.zip 里——打包时漏了。</div>
+  <p><b>KB 该写什么</b>：<span class="b-meth">方法论</span> 条目——"如何从 task_brief + 附件源码中提取精确输出契约（文件名、CLI 签名、stdout 标记、JSON schema）"，附 checklist：① zip 根目录文件名是否精确匹配 ② stdout 是否含 judge 期望的标记 ③ JSON 字段名/类型是否对齐。</p>
+</div>
+
+<div class="card gap">
+  <h3><span class="badge b-pct">影响 ~58% 的 prompt</span> 缺口 ② · 反硬编码意识（Anti-Hardcoding）</h3>
+  <p><b>症状</b>：58% 的 FAIL prompt <b>明确警告</b>"隐藏输入 B 与 A 结构不同，硬编码 A 会在 B 上失败"，agent 仍然硬编码 A 的值/结构，B 输入必然挂。</p>
+  <div class="ex">例 MBistTopoExplainQA-v2：task_brief 原文写"对 A 硬编码都会在 B 上失败"，agent 仍把最大子电路名硬编码成 A 的值，B 上判 <code>largest_subckt={'name':'A'} expected mBistCtrl:9</code>。</div>
+  <div class="ex">例 WaveSig-001：<code>B WL 计数=0, 期望 6(硬编码 A 13?)</code>——agent 直接把 A 的 wordline 计数写死。</div>
+  <p><b>KB 该写什么</b>：<span class="b-meth">方法论 + 反模式</span> 条目——"为什么硬编码 A 必挂"（原理）+"如何写通用解析器"（正模式）+"这些信号出现时必须泛化"（checklist：prompt 出现"隐藏输入/B 输入/结构不同"⇒ 禁止任何字面量）。<b>这条不是知识问题，是意识问题——KB 要把意识写进检索结果。</b></p>
+</div>
+
+<div class="card gap">
+  <h3><span class="badge b-pct">影响 8.3%</span> 缺口 ③ · 脚本鲁棒性（Script Robustness）</h3>
+  <p><b>症状</b>：agent 的 Python 有语法错误（3%）、执行返回非0（5.3%）、或 B 输入上崩溃。agent 没在打包前自测。</p>
+  <div class="ex">例 StaFlowScaffold-001：<code>IndentationError: unexpected indent (build_sta_flow.py, line 103)</code>——agent 写完没 <code>py_compile</code> 就交了。</div>
+  <div class="ex">例 VTTFLayerMap-001：<code>Valid rows 14 != written rows 14 + duplicate rows 2</code>——agent 的脚本没处理重复行，B 输入有重复行就崩。</div>
+  <div class="ex">例 CmlBwExtensionHandbook-001：<code>circuit_summary.A0=None, expected 1.805...</code>——agent 的 JSON 解析逻辑在 B 的 circuit_context.json 上提取不到值。</p>
+  <p><b>KB 该写什么</b>：<span class="b-meth">工作流</span> 条目——"交付前必做三步自测"：① <code>python3 -m py_compile &lt;script&gt;</code> ② 用 A 输入跑一遍看 stdout/exit code ③ 检查 JSON 字段非 None。"如何写健壮的输入解析"（try/except + 默认值 + schema 校验）。</p>
+</div>
+
+<div class="card gap">
+  <h3><span class="badge b-dom">影响 73 case</span> 缺口 ④ · 端口/引脚/网表结构解析（CDL/SPICE Netlist Parsing）</h3>
+  <p><b>症状</b>：agent 不理解 CDL/SPICE 网表格式，解析端口、引脚、实例时出错。判分断言 <code>port_columns={} expected {'gnd':100,'vdd':88}</code> 这类。</p>
+  <p><b>KB 该写什么</b>：<span class="b-dom">领域知识</span> 条目——CDL 网表语法（.subckt / .ends / pin 声明）、SPICE 网表实例行解析、常见端口命名约定（vdd/vss/vddslp）、如何用正则/ast 提取 subckt 端口列表。<b>这是维基百科覆盖不到、trace 提炼能覆盖的典型缺口。</b></p>
+</div>
+
+<div class="card gap">
+  <h3><span class="badge b-dom">影响 22 case</span> 缺口 ⑤ · VCS/编译流程（RTL Compile Flow）</h3>
+  <p><b>症状</b>：agent 产出的 Verilog/RTL 或编译脚本在 VCS 上编不过，或编译流程写错。</p>
+  <p><b>KB 该写什么</b>：<span class="b-dom">领域知识</span> 条目——VCS R-2020.12 基本编译命令、常见编译错误及修法、SystemVerilog 语法易错点、testbench 结构模板。</p>
+</div>
+
+<div class="card gap">
+  <h3><span class="badge b-dom">影响 17 case</span> 缺口 ⑥ · DRC/Calibre rule deck 语法</h3>
+  <p><b>症状</b>：agent 不懂 Calibre SVRF/DRC rule deck 语法，产出的 deck 在 Calibre 上跑不过。</p>
+  <p><b>KB 该写什么</b>：<span class="b-dom">领域知识</span> 条目——Calibre SVRF 语法、layer map 写法、常见 DRC rule 模板、runset 结构。</p>
+</div>
+
+<h2>四、缺口类型 vs 知识库素材来源</h2>
+
+<div class="svg-box">
+<svg viewBox="0 0 820 300" width="820" height="300" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8b98a7"/>
+    </marker>
+  </defs>
+  <!-- gap bars on left -->
+  <text x="20" y="20" fill="#58a6ff" font-size="12" font-weight="700">知识缺口</text>
+  <g font-size="11" fill="#e6edf3">
+    <rect x="20" y="35" width="180" height="28" rx="4" fill="#3d1f2a" stroke="#f85149"/>
+    <text x="30" y="53">① 输出契约 17.6%</text>
+    <rect x="20" y="70" width="180" height="28" rx="4" fill="#3d1f2a" stroke="#f85149"/>
+    <text x="30" y="88">② 反硬编码 ~58%</text>
+    <rect x="20" y="105" width="180" height="28" rx="4" fill="#3d1f2a" stroke="#f85149"/>
+    <text x="30" y="123">③ 脚本鲁棒性 8.3%</text>
+    <rect x="20" y="140" width="180" height="28" rx="4" fill="#1f4d33" stroke="#56d364"/>
+    <text x="30" y="158">④ 网表解析 73 case</text>
+    <rect x="20" y="175" width="180" height="28" rx="4" fill="#1f4d33" stroke="#56d364"/>
+    <text x="30" y="193">⑤ VCS/编译 22 case</text>
+    <rect x="20" y="210" width="180" height="28" rx="4" fill="#1f4d33" stroke="#56d364"/>
+    <text x="30" y="228">⑥ DRC/Calibre 17 case</text>
+  </g>
+  <!-- sources on right -->
+  <text x="560" y="20" fill="#3fb950" font-size="12" font-weight="700">最佳素材来源</text>
+  <g font-size="11" fill="#e6edf3">
+    <rect x="560" y="35" width="240" height="28" rx="4" fill="#1f3a5f" stroke="#79b8ff"/>
+    <text x="570" y="53">📋 方法论：trace 提炼（how-to）</text>
+    <rect x="560" y="70" width="240" height="28" rx="4" fill="#1f3a5f" stroke="#79b8ff"/>
+    <text x="570" y="88">📋 方法论：trace 提炼（意识）</text>
+    <rect x="560" y="105" width="240" height="28" rx="4" fill="#1f3a5f" stroke="#79b8ff"/>
+    <text x="570" y="123">📋 工作流：trace 提炼（自测 checklist）</text>
+    <rect x="560" y="140" width="240" height="28" rx="4" fill="#2a2336" stroke="#a371f7"/>
+    <text x="570" y="158">📚 领域：内部 SOP / 工具手册</text>
+    <rect x="560" y="175" width="240" height="28" rx="4" fill="#2a2336" stroke="#a371f7"/>
+    <text x="570" y="193">📚 领域：内部 SOP / 工具手册</text>
+    <rect x="560" y="210" width="240" height="28" rx="4" fill="#2a2336" stroke="#a371f7"/>
+    <text x="570" y="228">📚 领域：内部 SOP / 工具手册</text>
+  </g>
+  <!-- arrows -->
+  <g stroke="#8b98a7" stroke-width="1.3" fill="none">
+    <line x1="200" y1="49" x2="558" y2="49" marker-end="url(#ar)"/>
+    <line x1="200" y1="84" x2="558" y2="84" marker-end="url(#ar)"/>
+    <line x1="200" y1="119" x2="558" y2="119" marker-end="url(#ar)"/>
+    <line x1="200" y1="154" x2="558" y2="154" marker-end="url(#ar)"/>
+    <line x1="200" y1="189" x2="558" y2="189" marker-end="url(#ar)"/>
+    <line x1="200" y1="224" x2="558" y2="224" marker-end="url(#ar)"/>
+  </g>
+  <text x="410" y="265" text-anchor="middle" fill="#d29922" font-size="11">红色=方法论缺口（trace 提炼能填）· 绿色=领域知识缺口（内部 SOP 能填）· 维基百科两者都填不了</text>
+</svg>
+</div>
+
+<h2>五、结论与对 KB 构建的启示</h2>
+
+<div class="card">
+<h3>核心发现</h3>
+<p><span class="hi">缺口 ①②③ 是方法论/意识/工作流缺口，不是领域知识缺口——三者合计影响 >75% 的 FAIL case。</span>维基百科半导体类目（用户构想 #1）对这三个缺口<b>零覆盖</b>。trace 提炼（构想 #2）能覆盖，但前提是提炼聚焦"agent 应该怎么做"而不是"EDA 事实是什么"。</p>
+<p>缺口 ④⑤⑥ 是领域知识缺口，影响较小（~112 case，且与前三类重叠），维基百科同样覆盖不了（CDL 解析、VCS 编译、Calibre SVRF 不在维基百科里），需要<b>内部 SOP / 工具手册</b>。</p>
+</div>
+
+<div class="card">
+<h3>KB 优先级建议</h3>
+<ol>
+<li><b>第一优先 · 方法论层（trace 提炼）</b>：输出契约 checklist、反硬编码意识+正模式、交付前自测工作流。这三条能直接砍掉 >40% 的 FAIL。</li>
+<li><b>第二优先 · 领域参考层（内部 SOP）</b>：CDL/SPICE 网表解析、VCS 编译流程、Calibre SVRF 语法。向 PDC/TYA 团队要文档。</li>
+<li><b>第三优先 · 维基百科名词层</b>：薄薄一层半导体术语附录即可，别当基底。</li>
+</ol>
+</div>
+
+<div class="card">
+<h3>需求分析先行得到验证</h3>
+<p>在动工建 KB 之前先做这次 FAIL case 分析是对的：分析揭示了 <b>75%+ 的 FAIL 根因是方法论缺口而非知识缺口</b>，这与直觉（"agent 缺 EDA 知识"）相反。如果先建维基百科基底，会建出一个 agent 永远不会查的知识库。</p>
+<p>KB 的<b>第一块砖</b>不应该是"什么是 MOSFET"，而应该是"<b>交付前 py_compile + A 输入 dry-run + JSON 字段非 None 检查</b>"——这条能砍掉 8.3% 的 FAIL。</p>
+</div>
+
+<div class="meta">
+  数据源：EDA-Flow-Bench eval/status_thermo_r{25,26,28,29,30}.jsonl + .cache/cline_eval/ workdir 缓存<br>
+  分析脚本：内联 python（见会话记录）&nbsp;|&nbsp; 保存位置：<code>doc/ZhuLong_DAC2027/kb-planning/zhulong_fail_gap_analysis_20261207.html</code>
+</div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>zhulong 评测 Agent 内部知识库 · 构想 v0</title>
+<style>
+  :root {
+    --c-bg: #0f1419;
+    --c-card: #1a2029;
+    --c-card2: #232b36;
+    --c-text: #e6edf3;
+    --c-muted: #8b98a7;
+    --c-accent: #58a6ff;
+    --c-accent2: #3fb950;
+    --c-warn: #d29922;
+    --c-border: #30363d;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 32px 24px 64px;
+    background: var(--c-bg); color: var(--c-text);
+    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+    line-height: 1.7; font-size: 15px;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  h1 { font-size: 26px; margin: 0 0 4px; letter-spacing: 0.5px; }
+  .subtitle { color: var(--c-muted); font-size: 14px; margin-bottom: 28px; }
+  h2 {
+    font-size: 19px; margin: 36px 0 12px; padding-bottom: 8px;
+    border-bottom: 1px solid var(--c-border); color: var(--c-accent);
+  }
+  h3 { font-size: 16px; margin: 20px 0 8px; color: var(--c-text); }
+  p { margin: 8px 0; }
+  .card {
+    background: var(--c-card); border: 1px solid var(--c-border);
+    border-radius: 8px; padding: 18px 22px; margin: 14px 0;
+  }
+  .card.stage { border-left: 3px solid var(--c-accent); }
+  .badge {
+    display: inline-block; padding: 2px 10px; border-radius: 12px;
+    font-size: 12px; font-weight: 600; margin-right: 8px; vertical-align: middle;
+  }
+  .badge-1 { background: #1f3a5f; color: #79b8ff; }
+  .badge-2 { background: #1f4d33; color: #56d364; }
+  .badge-3 { background: #4d3d1f; color: #e3b341; }
+  ul { margin: 6px 0 6px 0; padding-left: 22px; }
+  li { margin: 4px 0; }
+  code {
+    background: #0d1117; border: 1px solid var(--c-border);
+    padding: 1px 6px; border-radius: 4px; font-size: 13px;
+    font-family: "SF Mono", Consolas, "Liberation Mono", monospace;
+    color: #f0883e;
+  }
+  .svg-box {
+    background: var(--c-card2); border: 1px solid var(--c-border);
+    border-radius: 8px; padding: 16px; margin: 18px 0; overflow-x: auto;
+  }
+  .svg-box svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+  .meta {
+    color: var(--c-muted); font-size: 13px; margin-top: 32px;
+    padding-top: 12px; border-top: 1px dashed var(--c-border);
+  }
+  .quote {
+    border-left: 3px solid var(--c-warn); padding: 8px 14px;
+    background: rgba(210, 153, 34, 0.08); color: #e6edf3;
+    margin: 12px 0; font-style: italic;
+  }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 14px; }
+  th, td { border: 1px solid var(--c-border); padding: 8px 12px; text-align: left; }
+  th { background: #21262d; color: var(--c-accent); font-weight: 600; }
+  .tag { color: var(--c-muted); font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>zhulong 评测 Agent 内部知识库 · 构想 v0</h1>
+<div class="subtitle">
+  作者：用户原始构想 &nbsp;|&nbsp; 整理日期：2026-12-07 &nbsp;|&nbsp;
+  状态：<span class="tag">idea · 待讨论</span> &nbsp;|&nbsp; 受众：电路设计背景员工 + zhulong agent
+</div>
+
+<div class="quote">
+  给 zhulong 评测的 agent 加一个知识库。原始想法分三步：①维基百科半导体类目英文文档翻译成中文打底；
+  ②派 N 个 agent 去 deepread zhulong 线上 trace，带入解决（可用 cimi search），不管是否成功，
+  复盘提取有用的 what / how 知识整理成 markdown；③把 #1 和 #2 的 markdown 做成网站，
+  自动转 HTML + 搜索，给公司内部员工（电路设计背景）使用，员工可更新维护，
+  zhulong agent 线上解决问题时也可查询此内部知识库。
+</div>
+
+<h2>整体架构</h2>
+
+<div class="svg-box">
+<svg viewBox="0 0 1000 460" width="1000" height="460" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#58a6ff"/>
+    </marker>
+    <marker id="arrG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#3fb950"/>
+    </marker>
+    <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1f3a5f"/><stop offset="100%" stop-color="#16263d"/>
+    </linearGradient>
+    <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1f4d33"/><stop offset="100%" stop-color="#143023"/>
+    </linearGradient>
+    <linearGradient id="g3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4d3d1f"/><stop offset="100%" stop-color="#302513"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Stage 1 -->
+  <rect x="20" y="40" width="280" height="200" rx="10" fill="url(#g1)" stroke="#79b8ff" stroke-width="1.5"/>
+  <text x="160" y="68" text-anchor="middle" fill="#79b8ff" font-size="16" font-weight="700">阶段 ① · 维基百科打底</text>
+  <text x="160" y="92" text-anchor="middle" fill="#8b98a7" font-size="12">Foundation Layer</text>
+  <text x="40" y="120" fill="#e6edf3" font-size="12.5">• 抓取 Wikipedia「半导体」类目</text>
+  <text x="40" y="140" fill="#e6edf3" font-size="12.5">• 英文文档 → 翻译成中文</text>
+  <text x="40" y="160" fill="#e6edf3" font-size="12.5">• 输出 Markdown 文件</text>
+  <text x="40" y="184" fill="#8b98a7" font-size="11.5">作用：通用术语 / 器件物理 / 工艺</text>
+  <text x="40" y="202" fill="#8b98a7" font-size="11.5">节点背景知识打底</text>
+  <text x="40" y="222" fill="#56d364" font-size="11" font-weight="600">产出：foundation/*.md</text>
+
+  <!-- Stage 2 -->
+  <rect x="360" y="40" width="280" height="200" rx="10" fill="url(#g2)" stroke="#56d364" stroke-width="1.5"/>
+  <text x="500" y="68" text-anchor="middle" fill="#56d364" font-size="16" font-weight="700">阶段 ② · Trace 深读提炼</text>
+  <text x="500" y="92" text-anchor="middle" fill="#8b98a7" font-size="12">Extraction Layer</text>
+  <text x="380" y="120" fill="#e6edf3" font-size="12.5">• 分派 N 个 agent</text>
+  <text x="380" y="140" fill="#e6edf3" font-size="12.5">• 各 agent deepread 一条 zhulong</text>
+  <text x="380" y="158" fill="#e6edf3" font-size="12.5">  线上 trace，带入解决（可用 cimi search）</text>
+  <text x="380" y="180" fill="#e6edf3" font-size="12.5">• 不论成功失败，复盘过程</text>
+  <text x="380" y="200" fill="#e6edf3" font-size="12.5">• 提炼 what / how 知识 → Markdown</text>
+  <text x="380" y="222" fill="#56d364" font-size="11" font-weight="600">产出：extracted/*.md</text>
+
+  <!-- Stage 3 -->
+  <rect x="700" y="40" width="280" height="200" rx="10" fill="url(#g3)" stroke="#e3b341" stroke-width="1.5"/>
+  <text x="840" y="68" text-anchor="middle" fill="#e3b341" font-size="16" font-weight="700">阶段 ③ · Wiki 网站 + 协同</text>
+  <text x="840" y="92" text-anchor="middle" fill="#8b98a7" font-size="12">Application Layer</text>
+  <text x="720" y="120" fill="#e6edf3" font-size="12.5">• Markdown → 自动转 HTML</text>
+  <text x="720" y="140" fill="#e6edf3" font-size="12.5">• 加搜索功能</text>
+  <text x="720" y="160" fill="#e6edf3" font-size="12.5">• 公司内部员工使用</text>
+  <text x="720" y="180" fill="#e6edf3" font-size="12.5">• 员工可更新维护</text>
+  <text x="720" y="200" fill="#e6edf3" font-size="12.5">• zhulong agent 在线查询</text>
+  <text x="720" y="222" fill="#56d364" font-size="11" font-weight="600">产出：内部 KB 站点</text>
+
+  <!-- arrows between stages -->
+  <line x1="300" y1="140" x2="358" y2="140" stroke="#58a6ff" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="640" y1="140" x2="698" y2="140" stroke="#58a6ff" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- KB merge node -->
+  <rect x="360" y="290" width="280" height="60" rx="10" fill="#232b36" stroke="#58a6ff" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="500" y="316" text-anchor="middle" fill="#58a6ff" font-size="14" font-weight="700">知识库统一仓库（Markdown 源）</text>
+  <text x="500" y="336" text-anchor="middle" fill="#8b98a7" font-size="11.5">foundation/ + extracted/ → 统一目录树</text>
+
+  <line x1="160" y1="242" x2="430" y2="288" stroke="#58a6ff" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="500" y1="242" x2="500" y2="288" stroke="#58a6ff" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="840" y1="242" x2="570" y2="288" stroke="#58a6ff" stroke-width="1.5" marker-end="url(#arr)" stroke-dasharray="3 3"/>
+
+  <!-- downstream consumers -->
+  <rect x="120" y="400" width="320" height="50" rx="8" fill="#1f3a5f" stroke="#79b8ff" stroke-width="1.2"/>
+  <text x="280" y="422" text-anchor="middle" fill="#79b8ff" font-size="13" font-weight="600">公司内部员工（电路设计背景）</text>
+  <text x="280" y="440" text-anchor="middle" fill="#8b98a7" font-size="11">浏览 / 搜索 / 更新维护</text>
+
+  <rect x="560" y="400" width="320" height="50" rx="8" fill="#1f4d33" stroke="#56d364" stroke-width="1.2"/>
+  <text x="720" y="422" text-anchor="middle" fill="#56d364" font-size="13" font-weight="600">zhulong agent（线上 SUT）</text>
+  <text x="720" y="440" text-anchor="middle" fill="#8b98a7" font-size="11">解决问题时在线查询 KB</text>
+
+  <line x1="430" y1="350" x2="280" y2="398" stroke="#3fb950" stroke-width="2" marker-end="url(#arrG)"/>
+  <line x1="570" y1="350" x2="720" y2="398" stroke="#3fb950" stroke-width="2" marker-end="url(#arrG)"/>
+
+  <!-- feedback loop -->
+  <path d="M 880 425 C 980 425, 980 140, 640 140" fill="none" stroke="#d29922" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+  <text x="965" y="285" fill="#d29922" font-size="11" font-style="italic" transform="rotate(-90 965 285)">员工维护回流 → KB 持续更新</text>
+</svg>
+</div>
+
+<h2>三段式构想</h2>
+
+<div class="card stage">
+  <span class="badge badge-1">阶段 ①</span>
+  <strong>维基百科半导体类目 → 中文翻译打底</strong>
+  <ul>
+    <li>抓取 Wikipedia「Semiconductor」类目下的英文文档（器件物理、工艺节点、EDA 概念等）。</li>
+    <li>批量翻译成中文，统一术语。</li>
+    <li>输出为 Markdown 文件，作为知识库的<b>基础常识层</b>。</li>
+    <li>目的：让 KB 一开始就有"底盘"，覆盖通用术语与背景知识，不至于开局空仓。</li>
+  </ul>
+</div>
+
+<div class="card stage">
+  <span class="badge badge-2">阶段 ②</span>
+  <strong>N 个 agent deepread zhulong 线上 trace → 提炼 what / how</strong>
+  <ul>
+    <li>分派 N 个 agent，每个 agent 拿到一条 zhulong 线上真实 trace。</li>
+    <li>agent 带入解题（可用 <code>cimi search</code> 联网检索佐证），尝试复现/解决。</li>
+    <li>无论是否成功解决，都对过程做<b>复盘</b>。</li>
+    <li>提炼出有用的<b>what 知识</b>（是什么：概念、命令、参数含义）和 <b>how 知识</b>（怎么做：操作流程、调试步骤）。</li>
+    <li>整理成 Markdown 格式落盘。</li>
+  </ul>
+  <div class="tag">核心价值：把线上真实经验沉淀为可检索、可复用的结构化知识。</div>
+</div>
+
+<div class="card stage">
+  <span class="badge badge-3">阶段 ③</span>
+  <strong>Markdown → HTML 网站 + 搜索 + 人机协同</strong>
+  <ul>
+    <li>把 ① 和 ② 产出的 Markdown 自动转换为人类可读的 HTML 网站。</li>
+    <li>加搜索功能（关键词 / 语义）。</li>
+    <li>面向公司内部员工（电路设计背景）使用。</li>
+    <li>员工可<b>更新维护</b>这个 wiki 网站（纠错、补充、版本同步）。</li>
+    <li>zhulong agent 在线上解决问题时，也可以<b>查询这个内部知识库</b>。</li>
+  </ul>
+  <div class="tag">形成"人维护 + agent 查询"的闭环，KB 越用越准。</div>
+</div>
+
+<h2>闭环视图：人 × Agent × 知识库</h2>
+
+<div class="svg-box">
+<svg viewBox="0 0 760 360" width="760" height="360" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#e6edf3"/>
+    </marker>
+  </defs>
+
+  <!-- KB center -->
+  <circle cx="380" cy="180" r="80" fill="#232b36" stroke="#58a6ff" stroke-width="2"/>
+  <text x="380" y="172" text-anchor="middle" fill="#58a6ff" font-size="15" font-weight="700">内部知识库</text>
+  <text x="380" y="194" text-anchor="middle" fill="#8b98a7" font-size="11">Markdown 源 + HTML 站 + 搜索</text>
+
+  <!-- Human node -->
+  <rect x="40" y="60" width="180" height="80" rx="10" fill="#1f3a5f" stroke="#79b8ff" stroke-width="1.5"/>
+  <text x="130" y="92" text-anchor="middle" fill="#79b8ff" font-size="14" font-weight="700">公司 DE 员工</text>
+  <text x="130" y="112" text-anchor="middle" fill="#8b98a7" font-size="11">电路设计背景</text>
+  <text x="130" y="128" text-anchor="middle" fill="#8b98a7" font-size="11">浏览 / 搜索 / 维护</text>
+
+  <!-- Extraction agent node -->
+  <rect x="540" y="60" width="180" height="80" rx="10" fill="#1f4d33" stroke="#56d364" stroke-width="1.5"/>
+  <text x="630" y="92" text-anchor="middle" fill="#56d364" font-size="14" font-weight="700">提炼 agent 群</text>
+  <text x="630" y="112" text-anchor="middle" fill="#8b98a7" font-size="11">deepread trace</text>
+  <text x="630" y="128" text-anchor="middle" fill="#8b98a7" font-size="11">+ cimi search 复盘</text>
+
+  <!-- zhulong agent node -->
+  <rect x="540" y="220" width="180" height="80" rx="10" fill="#4d3d1f" stroke="#e3b341" stroke-width="1.5"/>
+  <text x="630" y="252" text-anchor="middle" fill="#e3b341" font-size="14" font-weight="700">zhulong agent</text>
+  <text x="630" y="272" text-anchor="middle" fill="#8b98a7" font-size="11">线上 SUT</text>
+  <text x="630" y="288" text-anchor="middle" fill="#8b98a7" font-size="11">查询 KB 解题</text>
+
+  <!-- Wikipedia node -->
+  <rect x="40" y="220" width="180" height="80" rx="10" fill="#2a2336" stroke="#a371f7" stroke-width="1.5"/>
+  <text x="130" y="252" text-anchor="middle" fill="#a371f7" font-size="14" font-weight="700">维基百科半导体</text>
+  <text x="130" y="272" text-anchor="middle" fill="#8b98a7" font-size="11">英文 → 中文翻译</text>
+  <text x="130" y="288" text-anchor="middle" fill="#8b98a7" font-size="11">基础常识层</text>
+
+  <!-- arrows: 写入 KB -->
+  <line x1="220" y1="100" x2="320" y2="155" stroke="#79b8ff" stroke-width="1.8" marker-end="url(#arr2)"/>
+  <text x="240" y="118" fill="#79b8ff" font-size="10.5">维护/纠错</text>
+
+  <line x1="540" y1="100" x2="440" y2="155" stroke="#56d364" stroke-width="1.8" marker-end="url(#arr2)"/>
+  <text x="470" y="118" fill="#56d364" font-size="10.5">写入 what/how</text>
+
+  <line x1="220" y1="260" x2="320" y2="205" stroke="#a371f7" stroke-width="1.8" marker-end="url(#arr2)"/>
+  <text x="240" y="248" fill="#a371f7" font-size="10.5">翻译入库</text>
+
+  <!-- arrows: 查询 KB -->
+  <line x1="320" y1="190" x2="220" y2="115" stroke="#e6edf3" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#arr2)"/>
+  <text x="225" y="178" fill="#8b98a7" font-size="10.5">查询</text>
+
+  <line x1="440" y1="200" x2="540" y2="255" stroke="#e3b341" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arr2)"/>
+  <text x="470" y="248" fill="#e3b341" font-size="10.5">在线查询</text>
+
+  <!-- zhulong trace feed to extraction agents -->
+  <path d="M 630 300 C 630 340, 380 340, 380 260" fill="none" stroke="#d29922" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arr2)"/>
+  <text x="380" y="345" text-anchor="middle" fill="#d29922" font-size="11" font-style="italic">zhulong 线上 trace 喂给提炼 agent</text>
+</svg>
+</div>
+
+<h2>三段产出与角色一览</h2>
+<table>
+  <thead>
+    <tr><th>阶段</th><th>输入</th><th>动作</th><th>产出</th><th>主要执行者</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><span class="badge badge-1">①</span> 维基打底</td>
+      <td>Wikipedia 半导体类目英文文档</td>
+      <td>抓取 → 翻译成中文 → 转 Markdown</td>
+      <td><code>foundation/*.md</code></td>
+      <td>批处理脚本 + 翻译模型</td>
+    </tr>
+    <tr>
+      <td><span class="badge badge-2">②</span> Trace 提炼</td>
+      <td>zhulong 线上 trace（N 条）</td>
+      <td>agent deepread + 带入解题（cimi search）→ 复盘 → 提炼 what/how → Markdown</td>
+      <td><code>extracted/*.md</code></td>
+      <td>N 个提炼 agent</td>
+    </tr>
+    <tr>
+      <td><span class="badge badge-3">③</span> 网站协同</td>
+      <td>① + ② 全部 Markdown</td>
+      <td>Markdown → HTML + 搜索 + 上线</td>
+      <td>内部 KB 站点</td>
+      <td>建站脚本 + DE 员工维护</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>预期效益</h2>
+<ul>
+  <li><b>对 zhulong agent</b>：线上解题时有可检索的内部知识库兜底，减少幻觉、提升通过率与稳定性。</li>
+  <li><b>对 DE 员工</b>：把零散在线上 trace、个人经验里的 know-how 沉淀为团队可复用资产，新人上手更快。</li>
+  <li><b>对公司</b>：形成"线上实战 → 知识提炼 → 反哺线上"的飞轮，工具/版本升级时知识可同步更新。</li>
+</ul>
+
+<h2>待想清楚的问题（留白）</h2>
+<ul>
+  <li>知识库的<b>基底</b>是否应该是维基百科？还是公司内部 SOP / 流程文档 / 工具手册更合适？</li>
+  <li>提炼 agent 的<b>采样策略</b>：从哪些 trace 提取？全量还是高价值采样？</li>
+  <li>条目是否需要<b> schema / 模板</b>？自由发挥会不会变成噪声堆？</li>
+  <li><b>质量门</b>：agent 提炼的知识是否需要人工审核才能入库？</li>
+  <li>zhulong agent <b>检索机制</b>：MCP 工具 / RAG / system prompt？这决定 KB 的结构。</li>
+  <li><b>知识新鲜度</b>：工具版本升级后老条目如何复验、降权、淘汰？</li>
+  <li><b>需求分析先行</b>：先看 zhulong 最近 FAIL case 缺什么知识，再决定 KB scope？</li>
+</ul>
+
+<div class="meta">
+  本文档仅记录用户原始构想（v0），不含评估意见。<br>
+  保存位置：<code>doc/ZhuLong_DAC2027/kb-planning/zhulong_kb_idea_v0.html</code> &nbsp;|&nbsp;
+  整理：assistant &nbsp;|&nbsp; 2026-12-07
+</div>
+
+</div>
+</body>
+</html>
