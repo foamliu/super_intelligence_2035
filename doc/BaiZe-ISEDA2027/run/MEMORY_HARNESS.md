@@ -1,14 +1,27 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
+> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-09 12:43:04)
 ```
-PHASE:        9×200 run3 · predict RUNNING (arm6 147/200 on key2, arm4 119/200 blocked key1-429) · eval RUNNING (arm6, 8 docker workers) · 1667/1800 predict done (92.6%)
-已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS · run3 eval arm0-5 done (resolved: 45/43/88/42/68/56) · run3 predict 7 arms DONE (arm0-3,5,7,8=200/200)
-当前动作:     wake1028 12:33 · arm6 RUNNING (PID 2925077, 147/200, on django-11885 run_single PID 2392026 ~7min bun/cline 5.6% CPU ACTIVE, last pred django-11880 @12:19) · eval arm6 RUNNING (PID 1824368, 8 docker workers, ~15min, containers spinning up sympy/sphinx/psf) · key1 (project) 429 resets ~13:50 · key2 (personal) OK · watcher PID 180243 armed for arm4 (81 pending)
-下一步:       arm6 completes ~13:10 (53×50s) → key1 recovers ~13:50 → watcher starts arm4 (81 pending) → eval finishes arm6 → eval arm7-8 → re-eval arm4+arm6 → final 9×200 report
-阻塞:         key1 (project) 429 until ~13:50 · key2 (personal) OK · eval is local (no key needed)
+PHASE:        9×200 run3 · predict RUNNING (arm6 148/200 on key2, arm4 119/200 blocked key1-429) · eval RUNNING (arm7, 8 docker workers) · 1669/1800 predict done (92.7%)
+已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS · run3 eval arm0-6 done (resolved: 45/43/88/42/68/56/89) · run3 predict 7 arms DONE (arm0-3,5,7,8=200/200)
+当前动作:     wake1029 12:40 · arm6 RUNNING (PID 2925077, 148/200, git fetch for next case PID 3012993 304s ACTIVE, last pred django-11885 @12:35 patch=7598B) · eval arm7 RUNNING (PID 3184511, 3min, 8 docker workers, astropy containers up) · key1 (project) 429 resets ~13:52 (direct gateway test confirms) · key2 (personal) OK · watcher PID 180243 armed for arm4 (81 pending)
+下一步:       arm6 completes ~13:30 (52×~80s) → key1 recovers ~13:52 → watcher starts arm4 (81 pending) → eval finishes arm7 → eval arm8 → re-eval arm4+arm6 → final 9×200 report
+阻塞:         key1 (project) 429 until ~13:52 · key2 (personal) OK · eval is local (no key needed)
 ERROR_COUNT:  0
 ```
+
+## ✅ wake1029 12:40 · arm6 RUNNING (148/200, git fetch active) · eval arm7 RUNNING (8 workers, 3min) · key1 429 ~13:52 · key2 OK · all healthy
+
+- **Stale BLOCKED cleared (again)**: "gateway down 9090 unreachable" false alarm removed. :9090 is decommissioned; :9100 gw_proxy_dual PID 3566007 healthy. Do NOT test :9090.
+- **Predict progress**: arm0-3/5/7/8 = 201 files each (DONE, 200/200). arm4 = 119 (81 pending, blocked — key1 429). arm6 = 148 (52 pending, RUNNING on key2). Total 1669/1800 (92.7%).
+- **arm6 health**: PID 2925077. Last pred django-11885 @12:35 (patch=7598B, wall=465.9s). Currently doing `git fetch --depth=1` for next case (PID 3012993, 304s/~5min, ACTIVE — git fetch can be slow). NOT stalled ✅.
+- **Eval progress**: arm0=45/200 ✅, arm1=43 ✅, arm2=88 ✅, arm3=42 ✅, arm4=68 ✅ (partial 119 patches, will re-eval after predict completes), arm5=56 ✅, arm6=89 ✅. arm7 RUNNING (PID 3184511, 187s/~3min, 8 docker workers: astropy containers spinning up). arm8 pending in eval chain.
+- **Key status (12:40 direct gateway test)**: key1 (project) 429 "等待1小时12分钟27秒" → resets ~13:52. key2 (personal) OK. gw_proxy :9100 returns success because it falls back to key2 when key1 429s — this is expected dual-key behavior, NOT key1 recovery.
+- **Watcher** (PID 180243, `wait_and_restart_arms.sh`, uptime 5758s/~96min): armed for arm4 (81 pending) when key1 recovers. Polling every 30s. All polls showing 429 as expected.
+- **Day shift** (09:3x user order): personal key 1 arm + project key 2 arms = 3 arms max. Currently 1 arm (arm6 on key2). key1 429 → arm4 can't start. Only arm4+arm6 have pending; no 3rd arm needed. When key1 recovers ~13:52 → arm4 starts = 2 arms total.
+- **5min sliding window**: arm6 git fetch ACTIVE (304s) → NOT stalled ✅. eval arm7 docker workers starting up.
+- **CPU/MEM**: arm6 git fetch 0.0% CPU / low RSS. eval arm7 3.8% CPU / 613MB. All within limits (threshold: 8000% CPU / 50GB RSS).
 
 ## ✅ wake1028 12:33 · arm6 RUNNING (147/200, django-11885 active 7min) · eval arm6 RUNNING (8 workers, 15min) · key1 429 ~13:50 · key2 OK · all healthy
 
