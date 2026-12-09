@@ -3,13 +3,26 @@
 WAITING: 0
 <!-- HEALTH: live gateway = :9100 (gw_proxy_dual PID 3566007). :9090 is RETIRED but has a port-forward to :9100 (HTTP 200). Do NOT restart :9090. -->
 ```
-PHASE:        9×200 run3 · 429-poison rerun 7 arms PARALLEL + arm4 predict RUNNING · 742 429-poison cases rerunning
-已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS · run3 eval arm0-8 done · run3 predict arm4=166/200 + arms0-3,5-8 have 200 files but 742 429-poison
-当前动作:     wake1068: launched 7-arm 429-poison rerun (arms 0,1,2,3,5,7,8) via launch_429poison_rerun.sh · is_predicted() fix auto-skips has_patch, only reruns empty+0tok · arm4 PID 370617 still running (166/200, 34 pending)
-下一步:       monitor 7 rerun arms + arm4 → when all done re-eval all 9 arms → final 9×200 report
-阻塞:         无 · :9100 gw_proxy_dual PID 3566007 healthy
+PHASE:        9×200 run3 · 429-poison rerun 7 arms PARALLEL + arm4 predict RUNNING · 734 429-poison remaining
+已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS · run3 eval arm0-8 done · run3 predict arm4=167/200 + arms0-3,5-8 have 200 files but 734 429-poison remaining (2 fixed: arm7+1 arm8+1)
+当前动作:     wake1069: 8 arms parallel (7 rerun + arm4). Gateway healthy: 67 API calls/5min. Arms 7,8 each fixed 1 case; arms 0,1,2,3,5 processing first cases. arm4=167/200 (33 pending, PID 370617 ~8h).
+下一步:       monitor 8 arms → when all done re-eval all 9 arms → final 9×200 report
+阻塞:         无 · :9100 gw_proxy_dual PID 3566007 healthy · 67 calls/5min
 ERROR_COUNT:  0
 ```
+
+## ✅ wake1069 21:05 · 8 arms parallel RUNNING · gateway healthy (67 calls/5min) · 2 rerun cases fixed
+
+- **429-poison rerun PROGRESS**: 7 arms (0,1,2,3,5,7,8) all active with run_single children processing cases.
+  - arm7: 1 case fixed (has_patch 116→117), 82 still poison
+  - arm8: 1 case fixed (has_patch 91→92), 102 still poison
+  - arms 0,1,2,3,5: processing first cases (no output yet, ~6min since launch)
+  - **No file deletion** — is_predicted() fix overwrites 429-poison files in-place ✅
+- **arm4**: PID 370617 (~8h), 167/200 (33 pending), processing django-13128. ACTIVE ✅
+- **arm6**: 200/200 DONE ✅ (clean, no rerun needed)
+- **Gateway**: :9100 gw_proxy_dual PID 3566007 healthy. 67 successful API calls in last 5min (all have prompt+completion tokens). Dual-key (project+personal).
+- **Remaining**: 734 429-poison + 33 arm4 pending = **767 cases**
+- **ETA**: too early (only 2/734 done). Will estimate next wake after throughput stabilizes.
 
 ## ✅ wake1068 20:54 · 7-arm 429-poison rerun LAUNCHED + arm4 ACTIVE · 8 arms parallel · :9100 healthy
 
