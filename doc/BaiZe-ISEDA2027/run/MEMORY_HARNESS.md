@@ -5,31 +5,31 @@ WAITING: 0
 ```
 PHASE:        9×200 run3 · Phase-0 429-poison rerun 8 arms PARALLEL (report NOT tonight) · Qiming Phase-1 glue scripts READY · run3 report script READY
 已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS · run3 eval arm0-8 done · user inquiry 4Q answered · is_predicted() patched · Qiming env prep (bun 1.4.5 + clone + install + typecheck + 71 tests pass) · Qiming glue scripts (run_qiming_predict.py + run_qiming_eval.py) · gen_report_9way_200_run3.py written + tested
-当前动作:     wake1093 00:25: 8 predict procs RUNNING (arms 0,1,2,3,4,5,7,8). 686 remaining (671 empty + 14 pending arm4 + 1 ability_fail arm6). arm6 DONE. arm2 on long case (850s/1800s). gw_proxy HTTP 200 (port 9100, PID 3566007, 35h). 2 files in 5min / 8 in 10min (~30 cases/h). key1 project (connection resets, retries OK), key2 personal 429. NOT stalled. ETA ~23h.
+当前动作:     wake1094 00:38: 8 predict procs RUNNING (arms 0,1,2,3,4,5,7,8). 669 rerun_needed (642 infra_empty + 15 pending arm4 + 12 infra_empty arm4). arm6 DONE. 3 arms on long cases (arm2 24min, arm4 21min, arm5 20min, approaching 30min timeout). gw_proxy HTTP 200 (port 9100, PID 3566007, 35h). 33 API calls in 5min / 417K tokens. Throughput low due to long cases (4 files in 10min). NOT stalled. ETA ~22h.
 下一步:       monitor 8 arms → 全 9 臂 200/200 + 0 empty → 重评 9 臂 → run gen_report_9way_200_run3.py → final 9×200 report → Phase 1 Qiming canary + batch
-阻塞:         无 · ETA ~23h (686 cases / ~30 cases/h)；report NOT tonight (ETA ~12-10 23:00)
+阻塞:         无 · ETA ~22h (669 cases)；report NOT tonight (ETA ~12-10 22:00)
 ERROR_COUNT:  0
 ```
 
-## ✅ wake1093 00:25 · 8 predict procs RUNNING · 686 remaining · 2 files/5min · NOT stalled · ETA ~23h
+## ✅ wake1094 00:38 · 8 predict procs RUNNING · 669 remaining · 33 API calls/5min · NOT stalled · ETA ~22h
 
-- **429-poison rerun PROGRESS** (Python scan 00:25, list-aware JSON parse):
-  | arm | files | has_patch | empty | pending | remaining | newest_age | status |
+- **429-poison rerun PROGRESS** (Python scan 00:38, list-aware JSON parse):
+  | arm | files | has_patch | ability_empty | infra_empty | pending | rerun_needed | status |
   |:--|:--|:--|:--|:--|:--|:--|:--|
-  | 0 | 200 | 83 | 117 | 0 | 117 | 366s | active |
-  | 1 | 200 | 84 | 116 | 0 | 116 | 179s | active |
-  | 2 | 200 | 147 | 53 | 0 | 53 | 689s | active (long case 850s/1800s) |
-  | 3 | 200 | 85 | 115 | 0 | 115 | 411s | active |
-  | 4 | 185 | 173 | 12 | 15 | 27 | 513s | active closest to done |
-  | 5 | 200 | 108 | 92 | 0 | 92 | 433s | active |
-  | 6 | 200 | 199 | 1 | 0 | 1 | DONE | **DONE ✅** (1 ability_fail) |
-  | 7 | 200 | 130 | 70 | 0 | 70 | 410s | active |
-  | 8 | 200 | 105 | 95 | 0 | 95 | 361s | active |
-  | **TOTAL** | | **1114** | **671** | **15** | **686** | | **ETA ~23h** |
-- **Gateway**: gw_proxy_dual PID 3566007 alive (35h). Port 9100 HTTP 200. key1 project (connection resets, retries OK), key2 personal 429 (over limit, not used). All traffic on project key1.
-- **5min sliding window**: 2 files completed. 10min: 8 files. NOT stalled.
-- **Throughput**: ~30 cases/h (8 in 10min × 6). ETA 686/30 ≈ 23h → report NOT tonight (ETA ~12-10 23:00).
-- **arm4 metadata note**: 67/185 files have model_name=zhulong-policy-glm-5.3-flash (mislabeled); actual model via gateway = deepseek-v4-flash. Report script must normalize this label.
+  | 0 | 200 | 83 | 2 | 115 | 0 | 115 | active |
+  | 1 | 200 | 84 | 3 | 113 | 0 | 113 | active |
+  | 2 | 200 | 147 | 1 | 52 | 0 | 52 | active (24min case) |
+  | 3 | 200 | 85 | 0 | 115 | 0 | 115 | active |
+  | 4 | 185 | 173 | 0 | 12 | 15 | 27 | active closest (21min case) |
+  | 5 | 200 | 108 | 2 | 90 | 0 | 90 | active (20min case) |
+  | 6 | 200 | 199 | 1 | 0 | 0 | 0 | **DONE ✅** |
+  | 7 | 200 | 131 | 1 | 68 | 0 | 68 | active |
+  | 8 | 200 | 105 | 6 | 89 | 0 | 89 | active |
+  | **TOTAL** | | **1115** | **16** | **654** | **15** | **669** | **ETA ~22h** |
+- **Gateway**: gw_proxy_dual PID 3566007 alive (35h). Port 9100 HTTP 200. 33 API calls in 5min / 417K tokens. key1 project, key2 personal 429 (not used).
+- **5min sliding window**: 33 successful API calls → NOT stalled. 1 file in 5min / 4 in 10min (throughput low due to 3 arms on long 20+min cases approaching 30min timeout).
+- **Throughput**: ~4 cases/10min currently (long cases). ETA 669/~24 ≈ 28h worst case; ~22h if throughput recovers after long cases finish.
+- **Predict processes**: 8 run_verified_full.py predict + 7 run_single.py children (arm7 between cases). PIDs: predict 1035568/1047680/1055450/1066396/1080262/1093844/370617/1106125.
 - **Phase-0 workflow**: 全 9 臂 200/200 + 0 empty → 重评 9 臂 → `python3 gen_report_9way_200_run3.py` → commit+push → `git show origin/main:` verify.
 - **Qiming Phase-1** prep done (bun 1.4.5 + clone + glue scripts run_qiming_predict.py + run_qiming_eval.py), blocked on Phase-0 per user令 (「没做完不许起 Qiming」).
 
