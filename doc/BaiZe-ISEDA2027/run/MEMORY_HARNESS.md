@@ -74,4 +74,4 @@ ERROR_COUNT:  0
 - **报告**：`reports/report_harness_9way_ablation_100_{,run2_}zh.html`
 - **429-poison rerun 脚本**：`run/harness/launch_429poison_rerun.sh`
 - **9 路消融配置**：arm0-7=zhulong(policy×compact×thinking); arm8=cline-patched 3.0.76; model=deepseek-v4-flash
-- **金标清单 sha256**：`a88158d237824dfbd2fb780eabefe0fdc4c2a29862eb9fa38872b2a3e09c01ec`
+- **金标清单 sha256**：`a88158d237824dfbd2fb780eabefe0fdc4c2a29862eb9fa388
