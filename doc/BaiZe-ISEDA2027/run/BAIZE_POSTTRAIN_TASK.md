@@ -1,25 +1,43 @@
 # BAIZE_POSTTRAIN_TASK.md
 
 
-> ## 🔴🔴🔴 用户令 · 2026-12-09 09:1x（**测 GLM-5.2 作为参考模型**）
+> ## 🔴🔴🔴 用户令 · 2026-12-09 10:0x（**扩展 2-10B 小模型 survey**）
+>
+> **用户原话**：「再找几个 2-10B 的模型来测。比如：Qwen3.5-4B、Qwen3.5-9B、Gemma 4 E4B/E2B、Phi-4-mini-instruct、Granite 4.2 8B、Ministral 3 8B」
+>
+> **任务**：在 EDA-Eval-PyAether 158 用例上测以下模型，1-run，同口径（cline harness / RAG :9003 / 沙盒 MCP :18888 / PreToolUse hook）。
+>
+> **模型清单与本地状态**（已查 `/nas_data/app.e0031982/models/`）：
+>
+> | # | 模型 | 本地路径 | 状态 |
+> |:--|:--|:--|:--|
+> | 1 | Qwen3.5-4B | 需下载（HF: `Qwen/Qwen3.5-4B-Instruct`） | ⬜ |
+> | 2 | Qwen3.5-9B | 需下载（HF: `Qwen/Qwen3.5-9B-Instruct`） | ⬜ |
+> | 3 | Gemma 4 E2B | `/nas_data/app.e0031982/models/gemma-4-E2B-it` | ✅ 已有 |
+> | 4 | Gemma 4 E4B | 需下载（HF: `google/gemma-4-E4B-it`） | ⬜ |
+> | 5 | Phi-4-mini-instruct | `/nas_data/app.e0031982/models/Phi-4-mini-instruct` | ✅ 已有（上次 0% infra，这次修 parser） |
+> | 6 | Granite 4.2 8B | 需下载（HF: `ibm-granite/granite-4.2-8b-instruct`） | ⬜ |
+> | 7 | Ministral 3 8B | 需下载（HF: `mistralai/Ministral-3-8B-Instruct-2412`） | ⬜ |
+>
+> **执行要点**：
+> - **本地已有模型优先测**（Gemma 4 E2B、Phi-4-mini），同时后台下载其他模型
+> - **本地 serve**：SGLang 优先（dense 模型），SGLang 不支持的用 vLLM
+> - **GPU 4-5 可用**（posttrain 自有），2-10B 模型单卡可 serve
+> - ⚠️ **CUDA 初始化慢（~100s）**，serve 脚本 timeout 需 ≥120s，不要因慢判失败
+> - **逐个 serve → eval → 下一个**（串行，避免 GPU 冲突）
+> - **Phi-4-mini**：上次 0% 是 parser 不兼容，这次试不同 `--tool-call-parser`（`llama3_json` / `hermes` / `mistral`）或 `--enable-auto-tool-choice` 不带 parser
+> - **Granite**：上次 infra 失败，排查 serve 是否正常启动
+> - **落盘**：`baseline_<model>_survey_run1_summary.json` + `_pertask.jsonl`，label = `<model>-survey`
+> - **负结果照写**：infra 失败的标注 infra 原因，不猜能力结论
+>
+> **WAITING: 0**（GLM-5.2 eval 在跑但可并行准备模型下载 + serve）
+
+
+> ## 🔴🔴🔴 用户令 · 2026-12-09 09:1x（**测 GLM-5.2 作为参考模型**）— 进行中
 >
 > **用户原话**：「安排 posttrain 测一下 GLM-5.2 吧，作为参考，我测得的分数是 83.3 ± 3.1」
 >
-> **任务**：在 EDA-Eval-PyAether 158 用例上测 **GLM-5.2**（云端模型，`cxmt/glm-5.2`），作为大模型 survey 的参考对照。
->
-> **口径**：与已有 survey 完全一致——158 任务 / Pass@1 / cline harness / RAG :9003 / 沙盒 MCP :18888 / PreToolUse hook。**1-run** 即可（用户已有 5-run 数据，此次仅作口径对照）。
->
-> **实现要点**：
-> - GLM-5.2 是**云端模型**，通过 `agi-gateway.cxmt.com` API 访问，**不需要本地 serve**。
-> - `baize_posttrain_survey_eval.sh` 的 preflight 会拦截非 localhost endpoint → **需要绕过**：
->   方案 A：复制脚本改 preflight（允许 cloud endpoint）；方案 B：手动配置 `CLI_DATA_DIR` + providers.json 指向 cloud API，直接跑 `run_cline_script.sh`。
-> - API key 从 `doc/keys.txt` 获取（loop 已有 `llm_rotate.sh` 机制）；baseUrl = `https://agi-gateway.cxmt.com/v1`（或 loop 使用的实际地址）。
-> - model id = `cxmt/glm-5.2`（与 opencode 编排模型一致）。
-> - **不需要 GPU**（云端模型），不受 CUDA 死锁影响。
->
-> **落盘**：`baseline_glm-5.2_cloud_survey_run1_summary.json` + `_pertask.jsonl`，label = `glm-5.2-cloud`。
->
-> **WAITING: 0**（无阻塞，立即执行）。
+> GLM-5.2 cloud eval codegen 进行中（batch 2026_1209_092425）。落盘 `baseline_glm-5.2_cloud_survey_run1_summary.json`。
 
 
 > ## 📦 已闭合令（2026-12-08 及更早）— 原文见 `ARCHIVE_OPERATOR_POSTTRAIN.md`
