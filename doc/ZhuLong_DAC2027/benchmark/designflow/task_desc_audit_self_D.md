@@ -1,0 +1,55 @@
+# Lite-500 D shard 任务描述自查报告（AUDIT-SELF）
+
+> **执行令**：2026-12-03 运维通知（参照 shard C 方法论自查 D shard Lite-500 case 128 条）
+> **方法论**：`/nasdata/app.e0031982/code/EDA-Flow-Bench/case_review_domains/task_desc_audit/task_desc_audit_methodology_for_ABD.md`
+> **本轮抽样**：13 条（覆盖 3 domain × L1-only / L2.live 两类 judge_layers），不插队、与既有工作流并行
+> **证据源**：case JSON（prompt / attachments / metadata.trace_source / test_rationale）双源核对；trace 全文回溯标注 evidence-limited（session 在 hfhds211/hfeg0plg* 等远端机，非 .75 本地，本轮未 ssh relay，anchor 以 trace_source metadata 一致性为准，方法论 §7.2）
+
+## 一、总览
+
+| 严重度 | 数量 | 说明 |
+|:--|:--|:--|
+| S1 | 0 | 无锚点伪造/缺失、无 EDA 核心能力未披露剥离 |
+| S2 | 0 | 无核心推理预喂、无错误事实断言、无 trace_source 冲突、无任务陈述缺失 |
+| S3 | 2 | 观察项（题面过薄依赖 task_brief / 意图部分收窄），不阻塞 |
+| OK | 11 | — |
+
+**问题率**：S1+S2 = 0/13 = 0%（本轮抽样）。C 外推期望 7-9 条 S1/S2；本轮抽样未命中，后续轮次继续补抽至 10-15 条覆盖更广。
+
+**重点结论（waveform 看图红线）**：D shard waveform 域的 vision 题（WaveView-002 / TempSelWaveform-001）为**真·看图题**——prompt 显式「请直接看图」「图中无任何数据标签」「不要尝试用脚本解析图中的原始数据」，判分器校验读图数值（容差）。**未发现「看图被降级成读 .rep/CSV/Tcl」的 S1 红线问题**（AGENTS.md §7.4 红线第 1 条守住）。
+
+## 二、逐条审定表
+
+| case_id | domain | jl | 判据1锚点 | 判据2剥离 | 判据3预喂/硬伤 | 判据4自含 | 判定 | 说明 |
+|:--|:--|:--|:--|:--|:--|:--|:--|:--|
+| WaveView-002 | waveform | L1 | ✓easont@hfhds211 mc786 | n/a(本即vision) | ✓ | ✓schema 全 | OK | 真·看图题，5 信号判型/边沿/电平从 PNG 坐标读；reframe(FSDB→PNG)为 vision 线有意升级，§7.4 红线守住 |
+| TempSelWaveform-001 | waveform | L1 | ✓easont@hfeg0plg58 mc590 | n/a(本即vision) | ✓ | ✓csv schema 全 | OK | 真·看图题，v(sel54) 激活特征量从图读；anchor(sel54/30us/1.25V)与 trace 一致 |
+| WvEdgeTiming-001 | waveform | L1,L2.live | ✓e0039602@hfeg0plg85 mc685 | ✓如实(代码增强) | ✓ | ✓CLI/schema 全 | OK | 真实 trace 即 waveview-fsdb-readerV2.py 增强（高/低电平时长+上升/下降沿），benchmark 忠实复刻；非看图题，real trace 亦为代码工作 |
+| FsdbMeasRunGen-001 | waveform | L1 | ✓johnl@hfeg0pkn001 mc188 | ✓如实(代码生成) | ✓ | ✓CLI/schema 全 | OK | FineSim 测量链路 runner 生成器；johnl 原话三轮引用，/rundata 路径作场景+附件指引 |
+| LatchListMatch-001 | schematic_netlist | L1,L2.live | ✓ethanw@hfhds201 mc2068 | ✓如实(网表匹配) | ✓ | ✓ | OK | .list↔netlist 精确匹配；trace_source 注明 B-grade 合成资产(/rundata 不可读，诚实披露) |
+| NetlistTailStripProduce-001 | schematic_netlist | L1,L2.live | ✓wellesc@hfeg0plg17 mc359 | ✓如实(纯 Python 剥离) | ✓ | ✓spec/report schema 全+anti-hardcode | OK | result_map 尾噪声剥离器；reframe 忠实，hidden B token-disjoint 披露 |
+| PortMismatchDiag-001 | schematic_netlist | L1 | ✓johnl@hfeg0pfn119 mc352 | ✓如实(离线诊断器) | ✓ | ✓out.json schema 全 | OK | SGE Port map mismatch 系统性诊断；6 组判别实验的智力核心(系统性问题)保留 |
+| MillerOpampTopoAudit-001 | schematic_netlist | L1 | ✓zhukaic@hfeahpc503 mc397 | ✓如实(离线拓扑审计) | ✓ | ✓JSON schema 全 | OK(lean) | ota_2stg sizing 迭代→静态拓扑审计+finger约束检查；sizing 迭代(gain/PM/gbw)未含，但所选子任务真实有锚点。意图部分收窄→S3 倾向，本轮判 OK |
+| ClampLeakPwrAnalyze-001 | analog_context | L1,L2.live | ✓harrywu@hfeg0pkn002 mc728 | ✓如实披露(自含漏电模型,无 SPICE) | ✓ | ✓report schema 全 | OK | DecEn_PwrUpLock 钳位管漏电分析；离线化诚实披露，且已有 CDL DC 交叉核验 live 牙(r2338) |
+| CTLEAcMetric-001 | waveform | L1 | ✓alenxu@hfeg0plg94 mc755 | ✓如实(.pa0 解析) | ✓ | ✓JSON schema 全+anti-hardcode | OK | CTLE AC 指标提取器；real trace 即 .pa0 整理，benchmark 读 .pa0 文本一致，无降级 |
+| RonMismatchMd0-001 | waveform | L1 | ✓clarawu@hfeg0pkn004 mc839 | ✓如实(.md0 解析) | ✓ | ✓ | OK | RON mismatch 从 FineSim 蒙卡 .md0 计算；anchor(/proj 路径+定义)忠实 |
+| WvDispCfg-001 | waveform | L1 | ✓jackjia@hfeg0pkn003 mc385 | ✓如实(配置生成) | ✓ | ✓三件套 schema 全 | OK | WaveView 信号显示配置生成器；jackjia 两痛点原话引用 |
+| DDR5CmdSeqFind-001 | analog_context | L1 | ✓t0002470@hfeg0pkn004 mc379 | ✓如实(pattern 解析) | ✓任务陈述在(找 VrefCS→MRR) | △prompt 仅 103 字符 | S3 | prompt=用户原话一句+引用 /proj 生产路径，未在 prompt 内指引附件位置(§1 软约束，旧题不追溯)；deliverable schema 在 task_brief.md(随附件给 SUT)。任务陈述本身存在，非 S2 缺失。建议后续补一句附件指引 |
+
+## 三、四类判据自查结论
+
+- **判据1（trace 锚点）**：13/13 case 均带真实 trace_source（user@host + session_file + match_count + real_task_summary），prompt 中用户原话/路径/工具/指标与 metadata 一致。无伪造/缺失/冲突。
+- **判据2（EDA 退化纯 Python）**：离线化 case（ClampLeakPwrAnalyze / MillerOpampTopoAudit / PortMismatchDiag 等）均在 prompt 中诚实披露「离线 Python / 自含模型 / 无需 SPICE」，无错误事实断言辩护。waveform vision 题保留真·看图，未剥离。
+- **判据3（核心推理预喂 / 锚点硬伤）**：未发现预喂。reframe 理由均基于可验证事实（/rundata 不可读→B-grade 资产，诚实标注）。trace_source 与题面引用一致。任务陈述自含（DDR5CmdSeqFind 的陈述在用户原话里，schema 在 task_brief）。
+- **判据4（题面过薄 / 意图缩水）**：DDR5CmdSeqFind-001 prompt 偏薄（S3，task_brief 补全）；MillerOpampTopoAudit-001 意图部分收窄（lean OK）。其余题面自含。
+
+## 四、修复
+
+- 本轮 0 条 S1/S2，无需修复。
+- 2 条 S3 为观察项不阻塞：DDR5CmdSeqFind-001 建议后续补一句附件指引（§1 软约束，旧题不追溯，不强改）；MillerOpampTopoAudit-001 保持观察。
+- **waveform 看图红线守住**——D shard vision 线评测对象完整，无需改动。
+
+## 五、后续
+
+- 本轮 13/128，后续轮次继续抽 2-3 条（优先补 schematic_netlist 老题 k<12 与 analog_context 分析题），目标累计 30+ 条覆盖更广后再下结论。
+- 若有条件，对 waveform vision 题（WaveView-002 / TempSelWaveform-001）做一次 .75→hfhds211 ssh relay 的 trace 全文回溯，把 evidence-limited 升级为 fully-verified。
