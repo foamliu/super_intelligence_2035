@@ -4826,3 +4826,13 @@
 | 2026-12-09 | 天翼电信终端公司联合优必选发布人形机器人营业员“小优”，计划向全国数万家电信营业厅拓展 | IT之家 | news | https://www.ithome.com/1/038/935.htm |
 | 2026-12-09 | SIA & WSTS：全球半导体产业连续 20 个月扩张，10 月销售额环比增长 5.9% | IT之家 | news | https://www.ithome.com/1/038/922.htm |
 | 2026-12-09 | 全球智算网络跑出杭州黑马！95后团队手握超20万卡智算实战，带智算网络全链路硬核亮相迪拜 | 量子位 | news | https://www.qbitai.com/2026/12/516051.html |
+| 2026-12-09 | 0.3.20 版 Magnitude 发布：本地提速阿里 Qwen4 模型近 3 倍，RTX 5090 每秒生成 710 个 AI 词元 | IT之家 | news（第 428 轮 · §1 · 正文全读） | https://www.ithome.com/1/038/982.htm |
+| 2026-12-09 | Meta 发布 Muse Ember 1.1 模型：处理商业任务能力提升，成本降低 30% | IT之家 | news（第 428 轮 · §1 · 正文全读） | https://www.ithome.com/1/038/977.htm |
+| 2026-12-09 | 苹果推出 FastFrames 实验模型，让 AI 生成视频支持低延迟实时交互 | IT之家 | news（第 428 轮 · §1 · 正文全读） | https://www.ithome.com/1/038/969.htm |
+| 2026-12-09 | 曝中科曙光将发布搭载国产全新 GPU 的系列超节点产品，峰值算力等可部分对标英伟达 NVL72 | IT之家 | news（第 428 轮 · §1 · 正文全读） | https://www.ithome.com/1/038/984.htm |
+| 2026-12-09 | 微软总裁史密斯喊话美国政府：应强制对先进 AI 模型开展安全测试 | IT之家 | news（第 428 轮 · §3 · 正文全读） | https://www.ithome.com/1/038/975.htm |
+| 2026-12-09 | 美国五州财政官员要求暂缓将 Anthropic 纳入指数：SpaceX 股价波动大是前车之鉴 | IT之家 | news（第 428 轮 · §3 · 正文全读） | https://www.ithome.com/1/038/978.htm |
+| 2026-12-09 | Nothing 推出其首款 AI 设备 Ear (note)：199 美元耳机支持会议录音转录 | IT之家 | news（第 428 轮 · §4 · 正文全读） | https://www.ithome.com/1/038/957.htm |
+| 2026-12-09 | 145 亿美元！三星将收购散热巨头 Modexus，布局数据中心制冷领域 | IT之家 | news（第 428 轮 · §5 · 正文全读） | https://www.ithome.com/1/038/964.htm |
+| 2026-12-09 | OpenAI 为 Dots 智能体推出专属邮箱，用户可直接通过邮件派发任务 | IT之家 | news（第 428 轮 · §5 · 正文全读） | https://www.ithome.com/1/038/970.htm |
+| 2026-12-09 | 彭博：苹果计划 2027 年推出带机械臂的高端 HomeView，有望 WWDC 亮相 | IT之家 | news（第 428 轮 · §6 · 正文全读） | https://www.ithome.com/1/038/959.htm |
