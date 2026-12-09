@@ -5,7 +5,9 @@
 
 WAITING: 0
 
-> 🟢 **wake1359（2026-12-10 00:3x · 全量复验 · 所有活跃令闭合 · GPU4-5 FREE · 隧道/RAG/MCP 全UP · loop PID 1492310 存活 · 无活跃任务 · 主线阻塞 pretrain ckpt ETA≈2027-01-02）**
+> 🟢 **wake1360（2026-12-10 01:0x · 清理遗留 Granite eval + git冲突解除 · GPU4-5 FREE · 隧道/RAG UP · loop PID 1492310 存活 · 无活跃任务 · 主线阻塞 pretrain ckpt ETA≈2027-01-02）**：① git pull 遇 `MEMORY_PRETRAIN_2B.md` 嵌套冲突（别线文件）⇒ `git checkout origin/main --` 恢复，stash drop；② 发现 batch `2026_1209_234000`（Granite-4.2-8b codegen，serve :8097 已挂）仍在空跑（129/158 failed, 0 .py）⇒ `pkill -f 2026_1209_234000` 清理； Granite summary 已在 wake1358 写好(0% infra)。**状态不变：所有活跃令闭合，无活跃任务。**
+
+> 📦 **wake1359（2026-12-10 00:3x · 全量复验 · 所有活跃令闭合 · GPU4-5 FREE）**→ 已被 wake1360 取代。要点：全量复验 PASS，所有活跃用户令闭合，无活跃任务。
 
 > 📦 **wake1358（2026-12-10 00:2x · 2-10B survey 全部闭合 · Granite infra · HTML 报告交付 · GPU4-5 FREE）**→ 已被 wake1359 取代。要点：Granite=0%(infra,chat_template空);14模型survey完成;最终HTML报告`report_model_survey_final_zh.html`交付;结果排名见进度快照。
 > 📦 **wake1356/wake1355（2026-12-09 23:3x-23:4x · Granite codegen/Gemma-4-E4B=34.18% · watcher）**→ 已被 wake1358 取代。
