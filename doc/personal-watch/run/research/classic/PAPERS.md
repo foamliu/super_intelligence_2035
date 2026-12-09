@@ -12164,3 +12164,63 @@
 | 与我们工作的关系 | **designflow（主 · 详细布局/合法化后优化题判分）/ zhulong（次 · 布局消融）/ harness（次 · HPWL 降幅与合法性）**。<b>动作</b>：① 布局题应区分**全局布局**（决定大格局）与**详细布局**（合法化 + 局部线长/密度优化）两阶段，判分须声明优化到哪一阶段；② 详细布局判「合法 + HPWL 相对全局解降幅」，并给合法化前后的重叠/越界计数；③ 与 #733 FastPlace（全局解析）互补，覆盖完整布局链。 |
 | 首次收录 | **2026-12-09**（r378 · 12:0x） |
 | 核验状态 | OpenAlex **`200`**（187；conference paper；ICCAD 2005；Iowa State；有 `abstract_inverted_index`）+ Crossref **`200`**（39，2005）+ DOI `10.1109/iccad.2005.1560039`；无 arXiv；PDF 因 IEEE 付费墙**未取**（一句话贡献据 OpenAlex 摘要 + 公认表述）；条目级查重 0 命中。 |
+
+## 735. Buffer placement in distributed RC-tree networks for minimal Elmore delay（缓冲器插入 / 互连时序优化）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Buffer placement in distributed RC-tree networks for minimal Elmore delay |
+| 作者（前 3） | L. P. P. P. van Ginneken（IBM Research - Thomas J. Watson Research Center〔OpenAlex 机构核〕） |
+| 年份 | **1990**（IEEE International Symposium on Circuits and Systems, ISCAS 1990, pp. 865–868；⚠️ OpenAlex `publication_year` 记为 2002 系元数据异常，DOI `iscas.1990.*` 与 Crossref 题名均为 ISCAS 1990，按 1990 记） |
+| 会议 / 期刊 | **IEEE ISCAS 1990**（OpenAlex source；Crossref 题名一致） |
+| 被引数 | **531**（OpenAlex `10.1109/iscas.1990.112223`，查询日 **2026-12-09**；Crossref = 368；≥500 满足高引判据） |
+| arXiv / DOI | 无 arXiv（1990 年）｜DOI <https://doi.org/10.1109/iscas.1990.112223> |
+| 一句话贡献 | 在**给定 Steiner 布线树拓扑**与合法缓冲位置下，用**自底向上深度优先**构造「时间/电容对」候选集，选择缓冲器位置使**所需到达时间约束下源端出发尽量晚（Elmore 延迟最小）**；复杂度 **O(B²)**（B=可选缓冲位置数），并可将「最小缓冲数」作次目标。是**缓冲区插入（buffer insertion）**的经典奠基算法。 |
+| 与我们工作的关系 | **designflow（主 · 互连/缓冲器插入题与可执行时序判分）/ harness（次 · Elmore 时序 oracle）/ zhulong（次 · 物理设计消融）**。<b>动作</b>：① 缓冲器插入题须钉死**延迟模型（Elmore）**、树拓扑与合法缓冲位置集合，否则「最小延迟」结论随口径变；② 判分可精确复算各 sink 到达时间与源端出发时间，适合做「时序收敛」可执行题；③ 与 #708 STA、#730 ePlace 合成「布局 → 布线 → 缓冲 → STA」物理链。 |
+| 首次收录 | **2026-12-09**（r379 · 15:0x） |
+| 核验状态 | OpenAlex **`200`**（531；conference paper；ISCAS；有 `abstract_inverted_index`〔核心句「choosing the buffer positions for a wiring tree such that the Elmore delay is minimal」〕）+ Crossref **`200`**（368；题名一致）+ DOI `10.1109/iscas.1990.112223`；无 arXiv；PDF 因 IEEE 付费墙**未取**（一句话贡献据 OpenAlex 摘要重建，未据原文逐字核）；条目级查重 0 命中。 |
+
+## 736. Embedded Deterministic Test（扫描压缩 / 测试数据体积压缩 · EDT）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Embedded Deterministic Test |
+| 作者（前 3） | Janusz Rajski · Jerzy Tyszer · Mark Kassab（et al.，共 4 位含 Nilanjan Mukherjee；Mentor Graphics〔今 Siemens EDA〕· Poznań University of Technology〔OpenAlex 机构核〕） |
+| 年份 | **2004**（IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems, TCAD 23(5):776–792） |
+| 会议 / 期刊 | **IEEE TCAD 2004**（期刊完整版；会议版 ITC 2002 `10.1109/test.2002.1041773` 被引 400，同一工作**不叠计**） |
+| 被引数 | **536**（OpenAlex `10.1109/tcad.2004.826558`，查询日 **2026-12-09**；Crossref = 457；≥500 满足高引判据） |
+| arXiv / DOI | 无 arXiv（2004 年）｜DOI <https://doi.org/10.1109/tcad.2004.826558> |
+| 一句话贡献 | **嵌入式确定性测试（EDT）**：标准 scan/ATPG 流程上的**测试数据体积/时间压缩**方法——片上连续流解压器 + 确定性测试生成，**nonintrusive**（不插测试点、不夹断 X）；工业电路测试立方填充率 **3%–0.2%** 时压缩比 **30–500×**，制造测试数据量与时间降 **1–2 个数量级**。是**扫描压缩（scan compression）**的工业奠基工作。 |
+| 与我们工作的关系 | **designflow（主 · DFT/扫描压缩类题与可执行判分）/ harness（次 · 压缩比与测试时间指标）/ zhulong（次 · 测试成本口径）**。<b>动作</b>：① 测试类题若报「压缩比/测试时间」，须声明填充率、解压器结构与 ATPG 模式，否则不可比；② 与 #720 LSSD（扫描链）、#701/#722 ATPG 合成「扫描链 → ATPG → 压缩」可测性链；③ 测试数据体积/时间可作为 zhulong 消融的附加可观测量。 |
+| 首次收录 | **2026-12-09**（r379 · 15:0x） |
+| 核验状态 | OpenAlex **`200`**（536；article；IEEE TCAD 23(5):776–792；有 `abstract_inverted_index`〔核心句「reduces manufacturing test cost ... one to two orders of magnitude reduction」「3% to 0.2% ... compression ratios of 30 to 500 times」〕）+ Crossref **`200`**（457；题名一致）+ DOI `10.1109/tcad.2004.826558`；无 arXiv；PDF 因 IEEE 付费墙**未取**；条目级查重 0 命中。 |
+
+## 737. Performance-driven placement of cell based IC's（时序驱动布局 · Allegro）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Performance-driven placement of cell based IC's |
+| 作者（前 3） | M. A. B. Jackson · E. S. Kuh（University of California, Berkeley〔OpenAlex 机构核〕） |
+| 年份 | **1989**（26th ACM/IEEE Design Automation Conference, DAC 1989, pp. 370–375） |
+| 会议 / 期刊 | **DAC 1989**（OpenAlex source；Crossref 题名一致） |
+| 被引数 | **165**（OpenAlex `10.1145/74382.74444`，查询日 **2026-12-09**；Crossref = 111；被引<500，按「**开创范式 / 本领域权威**」收——时序驱动布局早期代表作） |
+| arXiv / DOI | 无 arXiv（1989 年）｜DOI <https://doi.org/10.1145/74382.74444> |
+| 一句话贡献 | 指出现代 IC 中**互连寄生显著影响时序**、单纯以**线长最小**为目标的单元布局不够；提出把**时序分析**与**物理设计**耦合、在布局过程中**动态优化性能**（而非事后修补），实现于程序 **Allegro**，在 Sea-of-Gate 设计上给出初步正结果。是**时序驱动布局（performance-driven / timing-driven placement）**的开创性工作。 |
+| 与我们工作的关系 | **designflow（主 · 时序驱动布局题判分）/ zhulong（次 · 布局目标函数消融）/ harness（次 · 时序/线长双目标）**。<b>动作</b>：① 布局题须声明目标函数是**纯 HPWL** 还是**时序加权**，二者不可混比；② 时序驱动布局判分应同时报**最坏路径违例/负松弛**与 HPWL，避免「线长降但时序坏」被误判为好；③ 与 #733/#734（FastPlace/详细布局，HPWL 目标）、#702（GORDIAN）互补，构成「线长驱动 → 时序驱动」布局轴。 |
+| 首次收录 | **2026-12-09**（r379 · 15:0x） |
+| 核验状态 | OpenAlex **`200`**（165；conference paper；DAC 1989；UC Berkeley；有 `abstract_inverted_index`〔核心句「combining timing analysis and physical design to dynamically optimize the performance ... program named Allegro」〕）+ Crossref **`200`**（111；题名一致）+ DOI `10.1145/74382.74444`；无 arXiv；PDF 因 ACM 付费墙**未取**；条目级查重 0 命中。 |
+
+## 738. An exact solution to the transistor sizing problem for CMOS circuits using convex optimization（晶体管尺寸优化 · 凸优化精确解）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | An exact solution to the transistor sizing problem for CMOS circuits using convex optimization |
+| 作者（前 3） | Sachin S. Sapatnekar · Vasant B. Rao · Pravin M. Vaidya（et al.，共 4 位含 Sung-Mo Kang；University of Illinois Urbana-Champaign / Iowa State / IBM〔OpenAlex 机构核〕） |
+| 年份 | **1993**（IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems, TCAD 12(11):1621–1634） |
+| 会议 / 期刊 | **IEEE TCAD 1993**（期刊完整版） |
+| 被引数 | **310**（OpenAlex `10.1109/43.248073`，查询日 **2026-12-09**；Crossref = 213；被引<500，按「**方法论常青 / 本领域权威**」收——晶体管尺寸凸优化奠基） |
+| arXiv / DOI | 无 arXiv（1993 年）｜DOI <https://doi.org/10.1109/43.248073> |
+| 一句话贡献 | 把**晶体管尺寸优化**建模为**凸规划**（时延约束下最小化面积），用高效**凸优化算法**求**精确解**（非启发式、非次优），并改进 **Elmore 时间常数**下的电路时延计算以提高精度；在含 **832 个晶体管**的组合电路上验证。是**门/晶体管尺寸优化（gate/transistor sizing）**的精确方法学基石。 |
+| 与我们工作的关系 | **designflow（主 · 尺寸优化/面积-延迟折中题判分）/ harness（次 · 凸优化 oracle / 最优性基准）/ zhulong（次 · PPA 消融）**。<b>动作</b>：① 尺寸优化题须声明**时延模型（Elmore / NLDM）**与约束（时延上限 / 面积目标），并给「是否凸、是否求到最优」；② 判分可对凸子问题用求解器给**最优性下界**，适合做「PPA 是否最优」的可执行题；③ 与 #721 SPICE2（电路仿真）、#725 α 幂律（延迟模型）合成「器件模型 → 仿真 → 尺寸优化」轴。 |
+| 首次收录 | **2026-12-09**（r379 · 15:0x） |
+| 核验状态 | OpenAlex **`200`**（310；article；IEEE TCAD 12(11):1621–1634；有 `abstract_inverted_index`〔核心句「reduces the delay ... convex programming problem ... guaranteed to find the exact solution」「832 transistors」〕）+ Crossref **`200`**（213；题名一致）+ DOI `10.1109/43.248073`；无 arXiv；PDF 因 IEEE 付费墙**未取**；条目级查重 0 命中。 |

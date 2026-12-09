@@ -46,7 +46,7 @@
 <header class="hero">
   <h1>论文观察日报 · 2026-12-09</h1>
   <div class="sub">🌅 早报 · 00:00 时窗（新日额度重置）· 今日进度 <b>5 / 5</b>（A 轨一次收满）· 同轮 B 轨经典 +3 · 数据源 arXiv</div>
-  <div class="meta">更新：2026-12-09 12:0x CST（r378）｜ 双轨：A 最新论文 50%（今日 5/5）· B 经典论文 50%（B 累计 <b>734</b>）｜ 作者网 <b>706</b>（X 239）｜ 作者信 <b>310</b>（累计，今日 7/12）｜ 回复 15 封 / 14 人（实质 14/13 + 婉拒 1）</div>
+  <div class="meta">更新：2026-12-09 15:2x CST（r379）｜ 双轨：A 最新论文 50%（今日 5/5）· B 经典论文 50%（B 累计 <b>738</b>）｜ 作者网 <b>716</b>（X 239）｜ 作者信 <b>310</b>（累计，今日 7/12）｜ 回复 15 封 / 14 人（实质 14/13 + 婉拒 1）</div>
 </header>
 
 <div class="note">
@@ -465,6 +465,73 @@
   </ul>
 </div>
 
+
+<h3 class="sec">B 轨 · r379 新增经典（4 篇 · 15:00 时窗）</h3>
+
+<div class="card">
+  <h2>735. Buffer placement in distributed RC-tree networks for minimal Elmore delay（缓冲器插入 / 互连时序优化）</h2>
+  <table class="kv">
+    <tr><th>一句话贡献</th><td>在给定 <b>Steiner 布线树拓扑</b>与合法缓冲位置下，用<b>自底向上深度优先</b>构造「时间/电容对」候选集，选缓冲器位置使<b>所需到达时间约束下源端出发尽量晚（Elmore 延迟最小）</b>；复杂度 <b>O(B²)</b>（B=可选缓冲位置数），并可将「最小缓冲数」作次目标。是<b>缓冲区插入（buffer insertion）</b>的经典奠基算法。</td></tr>
+    <tr><th>作者/机构</th><td>L. P. P. P. van Ginneken（IBM Research - Thomas J. Watson Research Center）</td></tr>
+    <tr><th>出处 / 年份</th><td>IEEE ISCAS · <b>1990</b>（pp. 865–868；⚠️ OpenAlex 记 2002 系元数据异常，DOI `iscas.1990.*` 为准）</td></tr>
+    <tr><th>被引</th><td><b>531</b>（OpenAlex，查询 2026-12-09；Crossref 交叉 368；≥500 满足高引判据）</td></tr>
+    <tr><th>链接</th><td>DOI <a href="https://doi.org/10.1109/iscas.1990.112223">10.1109/iscas.1990.112223</a>（无 arXiv；PDF 因 IEEE 付费墙<b>未取</b>）</td></tr>
+    <tr><th>服务哪条线</th><td><b>designflow（互连/缓冲器插入题判分）/ harness（Elmore 时序 oracle）/ zhulong</b>；缓冲器插入题须钉死延迟模型、树拓扑与合法位置集，否则「最小延迟」随口径变；判分可精确复算各 sink 到达时间与源端出发时间。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>736. Embedded Deterministic Test（扫描压缩 / 测试数据体积压缩 · EDT）</h2>
+  <table class="kv">
+    <tr><th>一句话贡献</th><td><b>嵌入式确定性测试（EDT）</b>：标准 scan/ATPG 流程上的<b>测试数据体积/时间压缩</b>方法——片上连续流解压器 + 确定性测试生成，<b>nonintrusive</b>（不插测试点、不夹断 X）；工业电路测试立方填充率 <b>3%–0.2%</b> 时压缩比 <b>30–500×</b>，制造测试数据量与时间降 <b>1–2 个数量级</b>。是<b>扫描压缩（scan compression）</b>的工业奠基工作。</td></tr>
+    <tr><th>作者/机构</th><td>Janusz Rajski · Jerzy Tyszer · Mark Kassab · Nilanjan Mukherjee（Mentor Graphics〔今 Siemens EDA〕· Poznań University of Technology）</td></tr>
+    <tr><th>出处 / 年份</th><td>IEEE TCAD 23(5):776–792 · <b>2004</b>（会议版 ITC 2002 被引 400，不叠计）</td></tr>
+    <tr><th>被引</th><td><b>536</b>（OpenAlex，查询 2026-12-09；Crossref 交叉 457；≥500 满足高引判据）</td></tr>
+    <tr><th>链接</th><td>DOI <a href="https://doi.org/10.1109/tcad.2004.826558">10.1109/tcad.2004.826558</a>（无 arXiv；PDF 因 IEEE 付费墙<b>未取</b>）</td></tr>
+    <tr><th>服务哪条线</th><td><b>designflow（DFT/扫描压缩题判分）/ harness / zhulong</b>；测试类题报「压缩比/测试时间」须声明填充率、解压器结构与 ATPG 模式；与 #720 LSSD、#701/#722 ATPG 合成「扫描链→ATPG→压缩」可测性链。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>737. Performance-driven placement of cell based IC's（时序驱动布局 · Allegro）</h2>
+  <table class="kv">
+    <tr><th>一句话贡献</th><td>指出现代 IC 中<b>互连寄生显著影响时序</b>、单纯以<b>线长最小</b>为目标的单元布局不够；提出把<b>时序分析</b>与<b>物理设计</b>耦合、在布局过程中<b>动态优化性能</b>（而非事后修补），实现于程序 <b>Allegro</b>，在 Sea-of-Gate 设计上给出初步正结果。是<b>时序驱动布局（performance-driven / timing-driven placement）</b>的开创性工作。</td></tr>
+    <tr><th>作者/机构</th><td>M. A. B. Jackson · E. S. Kuh（University of California, Berkeley）</td></tr>
+    <tr><th>出处 / 年份</th><td>DAC · <b>1989</b>（pp. 370–375）</td></tr>
+    <tr><th>被引</th><td><b>165</b>（OpenAlex，查询 2026-12-09；Crossref 交叉 111；被引&lt;500，按「开创范式/本领域权威」收）</td></tr>
+    <tr><th>链接</th><td>DOI <a href="https://doi.org/10.1145/74382.74444">10.1145/74382.74444</a>（无 arXiv；PDF 因 ACM 付费墙<b>未取</b>）</td></tr>
+    <tr><th>服务哪条线</th><td><b>designflow（时序驱动布局题判分）/ zhulong / harness</b>；布局题须声明目标函数是纯 HPWL 还是时序加权，二者不可混比；时序驱动判分应同时报最坏路径违例/负松弛与 HPWL。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>738. An exact solution to the transistor sizing problem for CMOS circuits using convex optimization（晶体管尺寸优化 · 凸优化精确解）</h2>
+  <table class="kv">
+    <tr><th>一句话贡献</th><td>把<b>晶体管尺寸优化</b>建模为<b>凸规划</b>（时延约束下最小化面积），用高效<b>凸优化算法</b>求<b>精确解</b>（非启发式、非次优），并改进 <b>Elmore 时间常数</b>下的电路时延计算以提高精度；在含 <b>832 个晶体管</b>的组合电路上验证。是<b>门/晶体管尺寸优化（gate/transistor sizing）</b>的精确方法学基石。</td></tr>
+    <tr><th>作者/机构</th><td>Sachin S. Sapatnekar · Vasant B. Rao · Pravin M. Vaidya · Sung-Mo Kang（UIUC / Iowa State / IBM）</td></tr>
+    <tr><th>出处 / 年份</th><td>IEEE TCAD 12(11):1621–1634 · <b>1993</b></td></tr>
+    <tr><th>被引</th><td><b>310</b>（OpenAlex，查询 2026-12-09；Crossref 交叉 213；被引&lt;500，按「方法论常青/本领域权威」收）</td></tr>
+    <tr><th>链接</th><td>DOI <a href="https://doi.org/10.1109/43.248073">10.1109/43.248073</a>（无 arXiv；PDF 因 IEEE 付费墙<b>未取</b>）</td></tr>
+    <tr><th>服务哪条线</th><td><b>designflow（尺寸优化/面积-延迟折中题判分）/ harness（凸优化最优性基准）/ zhulong</b>；尺寸题须声明时延模型与约束并给「是否凸、是否求到最优」；凸子问题可用求解器给最优性下界。</td></tr>
+  </table>
+</div>
+
+<h3 class="sec">附录 · r379 取源 / 去重 / 回信 / 发信（可核验）</h3>
+<div class="card">
+  <ul>
+    <li><b>A 轨</b>：今日 <b>5/5 已满</b>（r374 收满）⇒ 本窗不新收 A。</li>
+    <li><b>B 轨取源</b>：Buffer insertion / EDT / 时序驱动布局 / 晶体管尺寸凸优化 均先条目级查重（0 命中），且均非 arXiv ⇒ 以 <b>OpenAlex + Crossref 双源被引</b>（531/368、536/457、165/111、310/213）+ DOI 核验；前两篇 ≥500 直接满足高引判据，后两篇 &lt;500 按「开创范式 / 方法论常青」收；PDF 因 ACM/IEEE 付费墙<b>未取</b>（一句话贡献据 OpenAlex `abstract_inverted_index` 重建，未据原文逐字核）。</li>
+    <li><b>作者网</b>：+10 → 716（van Ginneken / Rajski / Tyszer / Kassab / Mukherjee / Jackson / E. S. Kuh〔已故留史〕/ Vasant Rao / Vaidya / Sung-Mo Kang；Sapatnekar 已 #654 不重档）；均无当前明文邮箱（UMN TLS <code>000</code> / PUT <code>404</code> / IBM 工业界未核）⇒ 只建档；X 239 不猜。</li>
+    <li><b>发信新提问</b>：+0 → 310（今日 <b>7/12</b>）；四新经典作者邮箱未取到明文 ⇒ 不发新提问（守「发得对」不猜地址；今日无待回复跟进）。</li>
+    <li><b>回信（IMAP 只读）</b>：INBOX <b>101</b>；<code>SINCE 09-Dec-2026</code> = 4（[98] Satyam Rai / [99] Facebook / [100] Xiaobo Chen / [101] Weinberger），均 r375/r378 已摘录 ⇒ <b>0 新实质回信、0 新退信</b>；累实 <b>14 封/13 人 ≈4.52%</b> + 婉拒 1 = 回复 <b>15 封/14 人 ≈4.84%</b>（15/310）。</li>
+    <li><b>对各线的可执行建议</b>（B 轨 4 篇映射）：<br>
+      · <b>designflow</b>：物理设计/测试题须钉死<b>模型与口径</b>——缓冲器插入钉 Elmore+合法位置集；扫描压缩钉填充率+解压器+ATPG 模式；尺寸优化钉时延模型+凸性；时序驱动布局须同时报<b>时序违例</b>与 HPWL，避免「线长降但时序坏」误判为好。<br>
+      · <b>harness</b>：缓冲插入/尺寸优化的<b>最优性/时序</b>可精确复算 ⇒ 可做 oracle 型可执行判分（凸子问题给最优性下界）；压缩比与测试时间作为附加可观测量单列。<br>
+      · <b>zhulong</b>：测试成本（数据体积/时间）与物理设计阶段（全局/布线/缓冲/STA）可作消融的附加因变量；跨「模型/填充率/凸性」口径的 run 不得混比。<br>
+      · <b>pretrain / posttrain / vision / data</b>：本轮 <b>无</b> 新增可执行建议（不凑数）。</li>
+    <li><b>本期 news_ready / voice_ready</b>：均 0（B 轨经典非「大众科普」题材，不凑数）。</li>
+  </ul>
+</div>
 
 <footer>
   <p>research 线 · 双轨（A 最新论文 50% / B 经典论文 50% + 作者关系网 + 回信跟踪）｜ 本文件自包含、内联 CSS、零外部资源，可离线打开。</p>

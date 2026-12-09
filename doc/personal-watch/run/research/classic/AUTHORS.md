@@ -9728,3 +9728,133 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（仅建档；华人姓名，未来发信应用中文）** |
 | 备注 | 价值点：**解析布局 / 详细布局 PI（FastPlace + Global Swap）** → serves **designflow / zhulong / harness**；本轮仅建档；下次可换主页/PDF 页脚核当前邮箱再发中文信。 |
+
+### 707. L. P. P. P. van Ginneken（`语言=英文(判据=荷兰/欧洲姓名族属〔van Ginneken〕+ IBM Research 美国机构)`）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | L. P. P. P. van Ginneken |
+| 机构 | IBM Research - Thomas J. Watson Research Center（OpenAlex 机构核，论文时） |
+| 代表论文 | Buffer placement in distributed RC-tree networks for minimal Elmore delay（ISCAS 1990，B 轨 #735，**独著**） |
+| 邮箱 | 未核（不猜） |
+| 主页 | 未核 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（仅建档）** |
+| 备注 | 价值点：**缓冲器插入（Elmore 最小延迟）/ 互连时序优化** → serves **designflow / harness / zhulong**；本轮仅建档。 |
+
+### 708. Janusz Rajski（`语言=波兰文问候+英文(判据=波兰姓名族属 Rajski〔-ski〕+ Poznań/Mentor 波兰裔)`）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Janusz Rajski |
+| 机构 | Mentor Graphics（今 Siemens EDA）· 与 Poznań University of Technology 合作（OpenAlex 机构核） |
+| 代表论文 | Embedded Deterministic Test（IEEE TCAD 2004，B 轨 #736，**一作**） |
+| 邮箱 | 未核（不猜；工业界，通常无公开明文） |
+| 主页 | 未核 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（仅建档）** |
+| 备注 | 价值点：**扫描压缩 / EDT / DFT** → serves **designflow / harness / zhulong**；本轮仅建档。 |
+
+### 709. Jerzy Tyszer（`语言=波兰文问候+英文(判据=波兰姓名族属〔-er〕+ Poznań University of Technology)`）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jerzy Tyszer |
+| 机构 | Poznań University of Technology（OpenAlex 机构核） |
+| 代表论文 | Embedded Deterministic Test（IEEE TCAD 2004，B 轨 #736，**二作**） |
+| 邮箱 | 未核（`cs.put.poznan.pl/tyszer/` 实测 404，本轮未取到明文；不猜） |
+| 主页 | 未核（旧页 301→404） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（仅建档）** |
+| 备注 | 价值点：**EDT / 扫描压缩 / BIST** → serves **designflow / harness / zhulong**；本轮仅建档。 |
+
+### 710. Mark Kassab（`语言=英文(判据=阿拉伯/中东姓名族属 + 美国工业界 Mentor Graphics)`）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Mark Kassab |
+| 机构 | Mentor Graphics（今 Siemens EDA）（OpenAlex 机构核） |
+| 代表论文 | Embedded Deterministic Test（IEEE TCAD 2004，B 轨 #736，三作） |
+| 邮箱 | 未核（不猜） |
+| 主页 | 未核 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（仅建档）** |
+| 备注 | 价值点：**EDT / DFT 工业实现** → serves **designflow / harness**；本轮仅建档。 |
+
+### 711. Nilanjan Mukherjee（`语言=英文(判据=印度裔姓名族属 + 美国工业界 Mentor Graphics)`）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Nilanjan Mukherjee |
+| 机构 | Mentor Graphics（今 Siemens EDA）（OpenAlex 机构核） |
+| 代表论文 | Embedded Deterministic Test（IEEE TCAD 2004，B 轨 #736，末位） |
+| 邮箱 | 未核（不猜） |
+| 主页 | 未核 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（仅建档）** |
+| 备注 | 价值点：**EDT / 扫描压缩 / 低功耗测试** → serves **designflow / harness**；本轮仅建档。 |
+
+### 712. M. A. B. Jackson（`语言=英文(判据=英语姓名族属 + 美国机构 UC Berkeley)`）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | M. A. B. Jackson |
+| 机构 | University of California, Berkeley（OpenAlex 机构核，论文时） |
+| 代表论文 | Performance-driven placement of cell based IC's（DAC 1989，B 轨 #737，**一作**） |
+| 邮箱 | 未核（不猜） |
+| 主页 | 未核 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（仅建档）** |
+| 备注 | 价值点：**时序驱动布局（Allegro）** → serves **designflow / zhulong / harness**；本轮仅建档。 |
+
+### 713. Ernest S. Kuh（`语言=中文(判据=华人姓名族属〔葛守仁，已故〕+ 美国机构 UC Berkeley；🚫 不因论文英文/美国机构判英文)`）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ernest S. Kuh（葛守仁，1928–2015，EDA 学界泰斗，已故） |
+| 机构 | University of California, Berkeley（OpenAlex 机构核，论文时；曾任 EECS 系主任） |
+| 代表论文 | Performance-driven placement of cell based IC's（DAC 1989，B 轨 #737，末位/资深） |
+| 邮箱 | 未核（已故，不再发信） |
+| 主页 | — |
+| X 账号 | —（已故） |
+| 状态 | **已故 · 不跟踪（仅建档留史）** |
+| 备注 | 价值点：**时序驱动布局 / 电路与系统 / EDA 方法学奠基** → serves **designflow / zhulong / harness**；仅建档，不拟发信。 |
+
+### 714. Vasant B. Rao（`语言=英文(判据=印度裔姓名族属 + IBM/UIUC 美国机构)`）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Vasant B. Rao |
+| 机构 | IBM（US）· University of Illinois Urbana-Champaign（OpenAlex 机构核，论文时） |
+| 代表论文 | An exact solution to the transistor sizing problem ...（IEEE TCAD 1993，B 轨 #738，二作） |
+| 邮箱 | 未核（不猜） |
+| 主页 | 未核 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（仅建档）** |
+| 备注 | 价值点：**时序/功耗建模、晶体管尺寸凸优化** → serves **designflow / harness / zhulong**；本轮仅建档。 |
+
+### 715. Pravin M. Vaidya（`语言=英文(判据=印度裔姓名族属 + UIUC 美国机构)`）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Pravin M. Vaidya |
+| 机构 | University of Illinois Urbana-Champaign（OpenAlex 机构核，论文时；算法/优化专家） |
+| 代表论文 | An exact solution to the transistor sizing problem ...（IEEE TCAD 1993，B 轨 #738，三作） |
+| 邮箱 | 未核（不猜） |
+| 主页 | 未核 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（仅建档）** |
+| 备注 | 价值点：**凸优化 / 线性规划算法（EDA 优化内核）** → serves **designflow / harness**；本轮仅建档。 |
+
+### 716. Sung-Mo Kang（`语言=韩文问候+英文(判据=韩裔姓名族属〔姜声模〕+ 韩国机构/曾任 KAIST 院长；🚫 不因美国机构/英文论文判英文)`）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Sung-Mo Kang（姜声模，Steve Kang） |
+| 机构 | University of Illinois Urbana-Champaign（论文时，OpenAlex 机构核）→ UC Santa Cruz → KAIST（曾任院长） |
+| 代表论文 | An exact solution to the transistor sizing problem ...（IEEE TCAD 1993，B 轨 #738，末位） |
+| 邮箱 | 未核（不猜） |
+| 主页 | 未核 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（仅建档；韩裔姓名，未来发信宜用韩文问候 + 英文正文）** |
+| 备注 | 价值点：**CMOS 数字电路 / 时序与功耗 / 尺寸优化** → serves **designflow / harness / pretrain（精简）**；本轮仅建档。 |
