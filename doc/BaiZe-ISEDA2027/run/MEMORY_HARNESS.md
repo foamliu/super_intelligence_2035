@@ -3,35 +3,35 @@
 WAITING: 0
 <!-- HEALTH: live gateway = :9100 (gw_proxy_dual PID 3566007). :9090 is RETIRED but has a port-forward to :9100 (HTTP 200). Do NOT restart :9090. -->
 ```
-PHASE:        9×200 run3 · 429-poison rerun 8 arms PARALLEL · 737 429-poison remaining · both keys 429 but progressing
-已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS · run3 eval arm0-8 done · run3 predict arm6=200/200 DONE · arms0-3,5,7,8 have 200 files but 737 429-poison remaining · arm4=167/200 (33 missing + 7 poison)
-当前动作:     wake1071: 8 arms parallel. Gateway getting 429s on both keys but dual-key rotation allows some through. Arms 0,1,3,4 produced files within last 2min. arms 2,5,7,8 active (run_single children running, last file 10-15min ago).
+PHASE:        9×200 run3 · 429-poison rerun 8 arms PARALLEL · 734 429-poison remaining · project key healthy (2% used), personal key maxed (100%)
+已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS · run3 eval arm0-8 done · run3 predict arm6=200/200 DONE · arms0-3,5,7,8 have 200 files but 734 429-poison remaining · arm4=167/200 (33 missing + 7 poison)
+当前动作:     wake1072: 8 arms parallel. 27 successful API calls in last 5min (gw_proxy :9100 healthy). arm4 produced file 0min ago; arms 0,1,3 ~11min; arms 2,5,7,8 ~18-25min (long cases in progress, run_single children alive). Personal key (key2) 5h window at 100% → requests falling through to project key (key1, 2% used). User 4-question inquiry already answered in wake1039.
 下一步:       monitor 8 arms → when all done re-eval all 9 arms → final 9×200 report
-阻塞:         无 · :9100 gw_proxy_dual PID 3566007 alive · both keys hitting 429 intermittently but requests going through · 1013 patches / 1800 total
+阻塞:         无 · :9100 gw_proxy_dual PID 3566007 alive (32h uptime) · 27 req/5min · project key 10M/500M=2% · personal key maxed but dual-key rotation handles it
 ERROR_COUNT:  0
 ```
 
-## ✅ wake1071 21:26 · 8 arms parallel RUNNING · both keys 429 but progressing · 1013 patches total
+## ✅ wake1072 21:36 · 8 arms parallel RUNNING · 27 req/5min · project key healthy · 1017 patches total
 
-- **429-poison rerun PROGRESS** (Python scan 21:25):
+- **429-poison rerun PROGRESS** (Python scan 21:36):
   | arm | cases | has_patch | 429poison | abilityfail | last file |
   |:--|:--|:--|:--|:--|:--|
-  | 0 | 200 | 72 | 126 | 2 | 21:24 ✅ |
-  | 1 | 200 | 70 | 127 | 3 | 21:24 ✅ |
-  | 2 | 200 | 135 | 64 | 1 | 21:18 ✅ |
-  | 3 | 200 | 75 | 125 | 0 | 21:25 ✅ |
-  | 4 | 166 | 159 | 7 | 0 | 21:25 ✅ |
-  | 5 | 200 | 92 | 106 | 2 | 21:13 |
+  | 0 | 200 | 73 | 125 | 2 | 11min ago |
+  | 1 | 200 | 71 | 126 | 3 | 11min ago |
+  | 2 | 200 | 135 | 64 | 1 | 18min ago |
+  | 3 | 200 | 76 | 124 | 0 | 11min ago |
+  | 4 | 167 | 160 | 7 | 0 | 0min ago ✅ |
+  | 5 | 200 | 92 | 106 | 2 | 22min ago |
   | 6 | 200 | 199 | 0 | 1 | DONE ✅ |
-  | 7 | 200 | 118 | 81 | 1 | 21:10 |
-  | 8 | 200 | 93 | 101 | 6 | 21:13 |
-  | **TOTAL** | | **1013** | **737** | **16** | |
-- **arm4**: 167/200 (33 missing + 7 poison = 40 pending). PID 370617 (~7.5h). Processing django-13128. Uses glm-5.3-flash. ACTIVE ✅
+  | 7 | 200 | 118 | 81 | 1 | 25min ago |
+  | 8 | 200 | 93 | 101 | 6 | 23min ago |
+  | **TOTAL** | | **1017** | **734** | **16** | |
+- **arm4**: 167/200 (33 missing + 7 poison = 40 pending). PID 370617 (~7.5h). Just produced django-13158 file. Uses glm-5.3-flash. ACTIVE ✅
 - **arm6**: 200/200 DONE ✅ (199 has_patch, 0 poison, 1 ability_fail). No rerun needed.
-- **Gateway**: :9100 gw_proxy_dual PID 3566007 alive (~32h). Both keys getting 429 (key2 429 + key1 connection reset). But arms 0,1,3,4 producing files in last 2min = requests going through dual-key rotation. Log shows 11109 429 lines total but also successful forwards.
-- **5min sliding window**: arms 0,1,3,4 produced files within last 2min ✅. arms 2,5,7,8 last file 10-15min ago — run_single children still active (bun processes running). NOT stalled, just slower cases.
-- **Remaining**: 737 429-poison + 33 arm4 missing = **770 cases**
-- **ETA**: Rate ~16 cases fixed in ~30min since launch ≈ 32 cases/h. ETA ≈ 770/32 ≈ **~24h**. Slow due to 429 storms on both keys. Will improve if 429 subsides.
+- **Gateway**: :9100 gw_proxy_dual PID 3566007 alive (32h, HTTP 403=alive). 27 successful API calls in last 5min. Project key (key1) 10M/500M=2% ✅. Personal key (key2) 100M/100M=100% (maxed, dual-key rotation falls through to key1).
+- **5min sliding window**: 27 successful requests ✅. arm4 produced file 0min ago. arms 0,1,3 ~11min (run_single children alive on long cases). arms 2,5,7,8 ~18-25min (bun processes running, 1800s timeout cases in progress). NOT stalled.
+- **Remaining**: 734 429-poison + 33 arm4 missing = **767 cases**
+- **ETA**: Rate ~4 patches gained in ~10min ≈ 24 patches/h. ETA ≈ 767/24 ≈ **~32h**. Slow due to 429 storms + long cases. Project key has plenty budget (498M remaining).
 
 ## ✅ wake1068 20:54 · 7-arm 429-poison rerun LAUNCHED + arm4 ACTIVE · 8 arms parallel · :9100 healthy
 
