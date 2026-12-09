@@ -2,15 +2,25 @@
 
 WAITING: 0
 ```
-PHASE:        9×200 run3 · predict RUNNING (arm6 147/200 on key2, arm4 119/200 blocked key1-429) · eval RUNNING (arm6, chain PID 1089054) · 1667/1800 predict done (92.6%)
+PHASE:        9×200 run3 · predict RUNNING (arm6 147/200 on key2, arm4 119/200 blocked key1-429) · eval RUNNING (arm6, 8 docker workers) · 1667/1800 predict done (92.6%)
 已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS · run3 eval arm0-5 done (resolved: 45/43/88/42/68/56) · run3 predict 7 arms DONE (arm0-3,5,7,8=200/200)
-当前动作:     wake1027 12:28 · arm6 RUNNING (PID 2925077, 147/200, actively on django-11885 run_single PID 2392026 bun/cline active, last pred django-11880 @12:19) · eval arm6 RUNNING (PID 1824366, 8 docker workers, chain PID 1089054, ~7min elapsed) · key1 (project) 429 resets ~13:53 · key2 (personal) OK · watcher PID 180243 armed for arm4 (81 pending)
-下一步:       arm6 completes ~13:10 (53×50s) → key1 recovers ~13:53 → watcher starts arm4 (81 pending) → eval chain finishes arm6-8 → re-eval arm4+arm6 → rerun empty patches → final 9×200 report
-阻塞:         key1 (project) 429 until ~13:53 · key2 (personal) OK · eval is local (no key needed)
+当前动作:     wake1028 12:33 · arm6 RUNNING (PID 2925077, 147/200, on django-11885 run_single PID 2392026 ~7min bun/cline 5.6% CPU ACTIVE, last pred django-11880 @12:19) · eval arm6 RUNNING (PID 1824368, 8 docker workers, ~15min, containers spinning up sympy/sphinx/psf) · key1 (project) 429 resets ~13:50 · key2 (personal) OK · watcher PID 180243 armed for arm4 (81 pending)
+下一步:       arm6 completes ~13:10 (53×50s) → key1 recovers ~13:50 → watcher starts arm4 (81 pending) → eval finishes arm6 → eval arm7-8 → re-eval arm4+arm6 → final 9×200 report
+阻塞:         key1 (project) 429 until ~13:50 · key2 (personal) OK · eval is local (no key needed)
 ERROR_COUNT:  0
 ```
 
-## ✅ wake1027 12:28 · arm6 RUNNING (147/200, actively on django-11885) · eval arm6 RUNNING (8 docker workers) · key1 429 ~13:53 · key2 OK · all healthy
+## ✅ wake1028 12:33 · arm6 RUNNING (147/200, django-11885 active 7min) · eval arm6 RUNNING (8 workers, 15min) · key1 429 ~13:50 · key2 OK · all healthy
+
+- **Stale BLOCKED cleared (again)**: "gateway down 9090 unreachable" was a false alarm (:9090 = old proxy not in use; :9100 dual-key proxy PID 3566007 HTTP 200 healthy, key2 returns valid response). Removed from top. This false alarm keeps recurring — :9090 is decommissioned, do not test it.
+- **Predict progress**: arm0-3/5/7/8 = 201 files each (DONE, 200/200). arm4 = 119 (81 pending, blocked — key1 429). arm6 = 147 (53 pending, RUNNING on key2). Total 1667/1800 (92.6%).
+- **arm6 health**: PID 2925077. Currently on django-11885 (run_single PID 2392026, 408s/~7min, bun/cline PID 2392035 5.6% CPU — ACTIVE). Last completed prediction django-11880 @12:19 (2182B patch, 14min ago). ~50s/case → 53 × 50s ≈ 44min → ETA ~13:15.
+- **Eval progress**: arm0 resolved=45/200 ✅, arm1=43 ✅, arm2=88 ✅, arm3=42 ✅, arm4=68 ✅ (partial 119 patches, will re-eval after predict completes), arm5=56 ✅. arm6 RUNNING (PID 1824368, 934s/~15min, 8 docker workers up: sympy/sphinx/psf-requests containers spinning up). arm7-8 pending in eval chain.
+- **Key status (12:33 direct gateway test)**: key1 (project) 429 "等待1小时18分钟31秒" → resets ~13:50. key2 (personal) OK (valid response, total_tokens=10).
+- **Watcher** (PID 180243, `wait_and_restart_arms.sh`, uptime 5428s/~90min): armed for arm4 (81 pending) when key1 recovers. Polling every 30s.
+- **Day shift** (09:3x user order): personal key 1 arm + project key 2 arms = 3 arms max. Currently 1 arm (arm6 on key2). key1 429 → arm4 can't start. Only arm4+arm6 have pending; no 3rd arm needed (all others DONE). When key1 recovers ~13:50 → arm4 starts = 2 arms total.
+- **5min sliding window**: arm6 actively running django-11885 (bun/cline 5.6% CPU, run_single 408s) → ACTIVE, not stalled ✅. eval docker workers spinning up containers.
+- **CPU/MEM**: arm6 run_single/bun low CPU (5.6%). eval docker workers running. All within limits (threshold: 8000% CPU / 50GB RSS).
 
 - **Stale BLOCKED cleared**: "gateway down 9090 unreachable" was a false alarm (:9090 old proxy not in use; :9100 dual-key proxy PID 3566007 HTTP 200 healthy). Removed from top.
 - **Predict progress**: arm0-3/5/7/8 = 201 files each (DONE, 200/200). arm4 = 119 (81 pending, blocked — key1 429). arm6 = 147 (53 pending, RUNNING on key2). Total 1667/1800 (92.6%).
