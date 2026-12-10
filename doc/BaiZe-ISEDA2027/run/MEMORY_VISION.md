@@ -1,8 +1,11 @@
 WAITING: 0
 
-> 🚀 wake#10600 2026-12-11 03:15 · **P8 GRPO step 250/300 logged·报告 v165 更新**：
-> P8 GRPO（PID 3934064, GPU7）训练中。step 250/300 logged（wall time ~6.4h, 91.7s/step avg），ETA ~04:31。reward step 250=1.000（连续两步 1.000），exact=1.000。loss=0.0（结构限制）。adapter saved@250。watcher PID 4024531 监控中，训练完成后自动 eval（3-run, port 30011, GPU7）+ McNemar vs P7/P0。GPU6 已空闲。
-> **下一步**：① P8 eval 完成后更新报告+论文；② token 选择器实验。**WAITING: 0**。
+> 🚀 wake#10700 2026-12-11 03:5x · **P8 GRPO step 260/300·token 选择器实验脚本就绪·已提交**：
+> P8 GRPO（PID 3934064, GPU7）训练中。step 260/300 logged（91.4s/step avg），ETA ~04:35。reward 1.000@step260，loss=0.0（结构限制）。adapter saved@250。watcher PID 4024531 监控中。进程正常（Rl/103%CPU/GPU7=34%util/20GB），日志 step 260 后暂无新条目（疑慢 rollout step）。
+> **token 选择器实验脚本**（`token_selector_experiment.py`）已编写并提交（commit a842f86）：基于 arXiv:2612.13312（AI-Math-AI），实现 RARS/Leverage/FPS 三个视觉 token 选择器 + forward hook（zero-out 非选中 token），支持 5%/10%/25% 预算。语法+单元测试通过（300×2048, k=15: RARS=0.8s/Leverage=0.15s/FPS=0.002s）。待 P8 eval 完成后 GPU7 空闲时运行。
+> **下一步**：① P8 eval 完成后更新报告+论文；② 运行 token 选择器实验。**WAITING: 0**。
+
+> 📦 wake#10600（2026-12-11 03:15·P8 GRPO step 250/300·报告 v165）已降级至 `daily-memories-vision/2026-12-10.md`。
 
 > 📦 wake#10500（2026-12-11 02:58·P8 GRPO step 230/300 logged·报告 v163）已降级至 `daily-memories-vision/2026-12-10.md`。
 
@@ -228,13 +231,13 @@ WAITING: 0
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | P8 GRPO 训练中 (PID 3934064, GPU7, step 250/300 logged, 91.7s/step avg, ETA ~04:31, reward 1.000@step250, adapter saved@250) · watcher PID 4024531 自动 eval · 报告 v165 · wake#10600 |
+| PHASE | P8 GRPO 训练中 (PID 3934064, GPU7, step 260/300 logged, 91.4s/step avg, ETA ~04:35, reward 1.000@step260, adapter saved@250) · watcher PID 4024531 自动 eval · token 选择器实验脚本就绪 · 报告 v165 · wake#10700 |
 | WAITING | 0 |
 | 已完成 | 三阶段(1+2+3-P0/P1/P2/P3)✅ · 方法论报告✅ · P0 SFT 71.94%±11.32% p=9.67e-23✅ · P1 −8.6pp **p=0.011 显著负**(修正)✅ · P2 r=64 −8.6pp p=2.4e-05 显著负✅ · P3 tool −6.1pp p=0.034 显著负✅ · P4-aug 70.0%±0% p=0.200 NS✅ · P5 55.0%±0% **p=2.0e-4 显著负**(修正)✅ · P4-sel 69.17%±0% **p=0.121 NS**(修正)✅ · **P4-aug+sel Oracle=87.50% 互补✅** · **McNemar 修正(3处)**✅ · **论文 6_domain_rl.tex 回填(GPU 规模节+表+P6行+P7行+叙事+honest status)**✅ · WaveView p=0.008✅ · **P6 SFT 训练完成(3000/3000)**✅ · **P6 eval 76.67%±0% p=0.000621 显著正(首个超越 P0)**✅ · **P7 targeted SFT 训练完成(2406/2406, avg10=0.0040, 5.3h)**✅ · **P7 eval 3-run=82.5%±0% 新高**✅ · **P7 McNemar vs P0 p=1.3e-5 高度显著✅ · vs P6 p=0.065 双尾NS/单尾p=0.033**✅ · **P7 论文回填(P7 表行+叙事段+Honest status 更新+clean compile)**✅ · 报告v132✅ |
 | 当前动作 | P8 GRPO 训练中（GPU7, step 250/300 logged, 91.7s/step avg, shaped reward, G=4, lr=1e-5, reward 1.000@step250, adapter saved@250）· watcher 自动 eval |
-| 下一步 | ① P8 eval 完成后更新报告+论文；② token 选择器实验（research 日报 12-10: arXiv:2612.13312） |
-| 阻塞 | 无（GPU6 空闲 · GPU7 训练中 · 步速稳定 91.7s/step avg） |
-| 更新 | **2026-12-11 (wake#10600)**：P8 GRPO step 250/300 logged · ETA ~04:31 · reward 1.000@step250（连续两步 1.000） · adapter saved@250 · 报告 v165 已提交。 |
+| 下一步 | ① P8 eval 完成后更新报告+论文；② 运行 token 选择器实验（RARS/Leverage/FPS @ 5%/10%/25%，脚本已就绪） |
+| 阻塞 | 无（GPU6 空闲 · GPU7 训练中 · token 选择器脚本已就绪待 GPU7 空闲） |
+| 更新 | **2026-12-11 (wake#10700)**：P8 GRPO step 260/300 logged · token 选择器实验脚本就绪并提交（commit a842f86） · ETA ~04:35。 |
 > 🚀 wake#3462 2026-12-08 22:31 · **心跳·报告已交付确认**：`reports/report_vision_progress_20261208_zh.html` v34 完整（678行/13节/含Oracle分析）。用户令「把进展、卡点和计划写成中文 HTML 报告」已交付。全实验闭合·GPU6已释放。**WAITING: 0**。
 
 > 📦 wake#3860（2026-12-09 07:15·心跳·CUDA 死锁·报告 v45）已降级至 `daily-memories-vision/2026-12-09.md`。
