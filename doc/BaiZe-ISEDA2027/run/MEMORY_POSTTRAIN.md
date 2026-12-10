@@ -5,7 +5,7 @@
 
 WAITING: 0
 
-> 🟢 **wake1424（2026-12-10 08:50 · 心跳 · 全量复验 PASS · GPU4-5 FREE · 隧道/RAG/MCP UP · loop PID 1492310 存活 · 无活跃任务 · 主线阻塞 pretrain ckpt ETA≈2027-01-03）**：全量复验：loop✅(PID1492310,etimes=61445s)/GPU4=0MiB FREE✅/GPU5=4MiB FREE✅/RAG:9003=404✅/MCP:18888=404✅/tunnel:3333=SSH OK→hfeg0tedaap02✅。git fetch+merge origin/main→f2ec570f31(fast-forward,13 files非本线)。ops inbox RUN_ID357=只读探测无新令。**状态不变：所有活跃令闭合，无活跃任务。**
+> 🟢 **wake1425（2026-12-10 08:56 · 心跳 · 全量复验 PASS · GPU4-5 FREE · 隧道/RAG/MCP UP · loop PID 1492310 存活 · 无活跃任务 · 主线阻塞 pretrain ckpt ETA≈2027-01-03）**：全量复验：loop✅(PID1492310,etimes=61661s)/GPU4=0MiB FREE✅/GPU5=4MiB FREE✅/RAG:9003=404✅/MCP:18888=404✅/tunnel:3333=SSH OK→hfeg0tedaap02✅。git fetch origin/main OK；ops inbox RUN_ID357=只读SSH探测无新令。**状态不变：所有活跃令闭合，无活跃任务。**
 
 > 📦 **wake1383-1422（2026-12-10 00:3x–08:39 · 多轮心跳 · 全量复验 PASS · 均已被取代）**→ 要点：GPU4-5 FREE；tunnel/RAG/MCP UP；pretrain iter~437-438k；2-10B survey 全闭合(wake1358)；状态不变。
 
