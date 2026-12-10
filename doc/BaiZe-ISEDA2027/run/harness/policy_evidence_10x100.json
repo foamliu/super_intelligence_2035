@@ -6,7 +6,19 @@
   "gate_reason": "B4 case级负例未做(等predict收口)；B6 config-hash清单为事后补写(机制⑤在21:46晚于launch 17:48落地)。B1/B2/B3/B5 全绿。arm9曾崩溃已修复重启。",
   "ETA": {
     "measured_at": "2026-12-10 22:14:33",
-    "method": "两时点计数 T0=22:01:42 / T1=22:12:11 + mtime 20/40min 窗口吞吐；命令: ls predictions_ablate_{a}_doubao10x100/*__*__*.json | wc -l 与 find ... -mmin -20",
+    "latest_check": {
+      "measured_at": "2026-12-10 22:21:36 (T2, wake1206 只读监测)",
+      "per_arm_done": {
+        "arm0": 93, "arm1": 76, "arm2": 92, "arm3": 96,
+        "arm4": 100, "arm5": 100, "arm6": 100, "arm7": 100, "arm8": 100, "arm9": 94
+      },
+      "total_done": 951,
+      "total_rem": 49,
+      "active_workers": "run_single: arm0×1 arm1×2 arm2×1 arm3×1; arm9 qiming×1",
+      "arm1_rate": "近30min产3文件(find -mmin -30)≈0.1/min ⇒ 24剩≈240min",
+      "predict_complete_eta_refined": "点估计≈02:20 Dec 11 (arm1最后); 乐观≈01:00; 悲观≈04:00 (1800s超时题/429)"
+    },
+    "method": "两时点计数 T0=22:01:42 / T1=22:12:11 (+T2=22:21:36) + mtime 20/40min 窗口吞吐；命令: ls predictions_ablate_{a}_doubao10x100/*__*__*.json | wc -l 与 find ... -mmin -20",
     "per_arm_done_rem": {
       "arm0": {
         "done": 90,

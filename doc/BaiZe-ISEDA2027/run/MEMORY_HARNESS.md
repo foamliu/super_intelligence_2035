@@ -1,16 +1,25 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-<!-- HEALTH: 2026-12-10 22:1x: 10×100 predict: arm4-8=100 DONE, arm0=90 arm1=76 arm2=87 arm3=94 arm9=91(曾崩UnicodeDecodeError已修复errors=replace+重启22:09). ETA predict≈00:50 Dec11(arm1瓶颈24剩). 证据B1/B2/B3/B5全绿、B6 config-hash已补写(机制⑤晚于launch、追溯式)、B4 case负例仍等predict收口. 落盘 harness/policy_evidence_10x100.json. gate仍PARTIAL — PILOT/CONFIG-DRIFT. -->
+<!-- HEALTH: 2026-12-10 22:2x: 10×100 predict 951/1000=arm0=93 arm1=76 arm2=92 arm3=96 arm4-8=100 DONE arm9=94. 瓶颈arm1(24剩,~2 worker,近30min产出3≈0.1/min⇒ETA≈02:20,乐观01:00/悲观04:00). 证据B1-B6已落盘 harness/policy_evidence_10x100.json; B4 case负例仍等predict收口. gate仍PARTIAL — PILOT/CONFIG-DRIFT. 不打断predict,只读监测. -->
 <!-- ⚠️ 历史 policy 口径作废（2026-12-10）：arm4-7 修复前 policy 引擎未加载(轴1,缺 CLINE_REQUIRED_PLUGINS)、arm8 误带 policy(轴2)。run3/run1/run2 的 policy 结论全部作废，已加 INVALID 水印。以 10×100 修复后重跑为准。RCA: reports/report_harness_policy_config_rca_zh.html -->
 ```
-PHASE:        Phase 3 · 10×100 doubao-pro predict running + 22:0x用户令(报ETA+报正确性验证证据) (wake1205)
+PHASE:        Phase 3 · 10×100 doubao-pro predict running (951/1000) + 22:0x用户令已交付 (wake1206)
 已完成:       Step1 kill · Step2 policy fix · Step3 predict · RCA v1/v2 · 防再犯①-⑤ · 报ETA+证据B1-B6(落盘policy_evidence_10x100.json) · arm9崩溃修复(errors=replace)+重启
-当前动作:     wake1205 22:1x: 用户令「报ETA+报正确性验证证据」。A(ETA)实测两时点计数 T0 22:01:42/T1 22:12:11；B(证据) B1 arm4-7 audit=100/ready=100/rac deny>0/run_commands=0 · B2 arm8 audit=0(393旧文件全≤12-07) · B3 [E18] run_commands+RAW_SHELL_TOOLS源码 · B5 19:09(8ed4fee064)前后arm8 66/34均0audit · B6 config-hash已补写manifest。arm9 21:25崩UnicodeDecodeError→run_qiming_predict.py加errors=replace→22:09重启resume(pending=10→已过10449)。gate仍PARTIAL(缺B4 case负例)。
-下一步:       predict收口(arm0-3+arm9满100) → B4 case级负例(起1臂去CLINE_REQUIRED_PLUGINS贴ABORT) → bash eval_doubao_10x100.sh → gen_report → PARTIAL→VERIFIED → commit+push
+当前动作:     wake1206 22:2x: 只读监测predict(951/1000,49剩)。T2实测22:21:36=arm0=93 arm1=76 arm2=92 arm3=96 arm4-8=100 arm9=94。arm1瓶颈24剩~2worker近30min产3(0.1/min)⇒ETA≈02:20(乐观01:00/悲观04:00)。arm9剩6(serial~5min/题≈22:50收)。证据B1-B6已在policy_evidence_10x100.json,不重做。
+下一步:       predict收口(arm1为最后) → B4 case级负例(起1臂去CLINE_REQUIRED_PLUGINS贴ABORT) → bash eval_doubao_10x100.sh → gen_report → PARTIAL→VERIFIED → commit+push
 阻塞:         无（B4 case级负例等 predict 收口；predict 不打断）
 ERROR_COUNT:  0
 ```
+
+## wake1206 22:2x · 只读监测 predict 951/1000 + T2 实测 ETA
+
+- 用户令 22:0x（报ETA+报证据）已在 wake1205 交付（policy_evidence_10x100.json B1-B6 全落盘）；本轮只做只读监测 + 更新 ETA，不打断 predict。
+- **T2 实测（22:21:36）**：arm0=93 arm1=76 arm2=92 arm3=96 arm4-8=100 DONE arm9=94 ⇒ 951/1000，49 剩。命令 `ls predictions_ablate_{a}_doubao10x100/*__*__*.json | wc -l`。
+- **arm1 瓶颈**：24 剩、当前 2 个 run_single worker、近 30min 产出 3 文件（`find -mmin -30`）≈0.1/min ⇒ ETA≈02:20 Dec 11（乐观 01:00 / 悲观 04:00）。arm0=7/arm2=8/arm3=4/arm9=6 各 1 worker，预计 arm9 22:50 收、arm0/2/3 约 23:00-23:30。
+- **活跃 worker 实测**：run_single 共 5 进程 = arm0×1 / arm1×2 / arm2×1 / arm3×1 + arm9 qiming×1。无 429 风暴、无 infra 失败。
+- 证据 B1-B6 无变化，不重写 policy_evidence_10x100.json；B4 case 负例仍 TODO(BLOCKED) 等 predict 收口。gate 仍 `PARTIAL — PILOT/CONFIG-DRIFT`。
+- **Next**：继续监测 → 收口 → B4 负例 → eval → report → VERIFIED → commit+push。
 
 ## wake1205 22:1x · 报 ETA + 报正确性验证证据（用户令 22:0x）
 
