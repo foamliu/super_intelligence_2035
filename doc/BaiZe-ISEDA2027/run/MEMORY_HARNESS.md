@@ -1,16 +1,26 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
-WAITING: 0
-<!-- HEALTH: 2026-12-10 22:33: 10×100 predict 963/1000=arm0=93 arm1=77 arm2=95 arm3=100 arm4-8=100 DONE arm9=98. 37剩. 瓶颈arm1(23剩,2worker,近30min产4≈0.13/min⇒ETA点估计≈01:30 Dec11,乐观23:50/悲观03:00). arm0=7(2w,~0.1/min≈23:45)/arm2=5(4w,0.4/min≈22:45)/arm9=2(serial≈22:40)各短. 无429风暴/无infra. 证据B1-B6落盘 policy_evidence_10x100.json(22:33更新ETA), B1/B2/B3/B5绿+B6追溯式+B4 TODO等predict收口. gate仍PARTIAL — PILOT/CONFIG-DRIFT. 不打断predict,只读监测. -->
+WAITING: 1
+<!-- HEALTH: 2026-12-10 22:36: 10×100 predict 966/1000=arm0=93 arm1=77 arm2=96 arm3-8=100 DONE arm9=100 DONE(22:34收口). 34剩. 瓶颈arm1(23剩,2worker,近40min产4≈0.1/min⇒ETA点估计≈01:00 Dec11,乐观00:00/悲观03:00). arm0=7(2w,~0.1/min≈23:50)/arm2=4(4w,0.33/min≈22:50)各短. 无429风暴/无infra. 证据B1-B6落盘 policy_evidence_10x100.json(22:36更新ETA), B1/B2/B3/B5绿+B6追溯式+B4 TODO等predict收口. gate仍PARTIAL — PILOT/CONFIG-DRIFT. 不打断predict,只读监测. -->
 <!-- ⚠️ 历史 policy 口径作废（2026-12-10）：arm4-7 修复前 policy 引擎未加载(轴1,缺 CLINE_REQUIRED_PLUGINS)、arm8 误带 policy(轴2)。run3/run1/run2 的 policy 结论全部作废，已加 INVALID 水印。以 10×100 修复后重跑为准。RCA: reports/report_harness_policy_config_rca_zh.html -->
 ```
-PHASE:        Phase 3 · 10×100 doubao-pro predict running (963/1000) + 22:0x用户令已交付 (wake1209)
+PHASE:        Phase 3 · 10×100 doubao-pro predict running (966/1000) + 22:0x用户令已交付 (wake1210)
 已完成:       Step1 kill · Step2 policy fix · Step3 predict · RCA v1/v2 · 防再犯①-⑤ · 报ETA+证据B1-B6(落盘policy_evidence_10x100.json) · arm9崩溃修复(errors=replace)+重启
-当前动作:     wake1209 22:33: 只读监测predict(963/1000,37剩)。T实测22:33:04=arm0=93 arm1=77 arm2=95 arm3=100 arm4-8=100 DONE arm9=98。arm1瓶颈23剩现2worker(近30min产4≈0.13/min⇒ETA≈01:30 Dec11,乐观23:50/悲观03:00,arm1最后文件22:23说明正跑长/难case)。arm0=7(2w~0.1/min≈23:45)/arm2=5(4w0.4/min≈22:45)/arm9=2(serial≈22:40)各短。无429风暴/无infra。证据B1-B6复核:B1/B2/B3/B5绿+B6追溯式+B4 TODO(policy_evidence_10x100.json 22:33已更新ETA)。arm3本轮已DONE(22:29时99→22:33时100)。
+当前动作:     wake1210 22:36: 只读监测predict(966/1000,34剩)。T实测22:36:40=arm0=93 arm1=77 arm2=96 arm3-8=100 DONE arm9=100 DONE(22:34收口,98→100)。arm1瓶颈23剩现2worker(近40min产4≈0.1/min⇒ETA点估计≈01:00 Dec11,乐观00:00/悲观03:00,astropy-14598已跑26min)。arm0=7(2w~0.1/min≈23:50)/arm2=4(4w0.33/min≈22:50)各短。无429风暴/无infra。证据B1-B6复核:B1/B2/B3/B5绿+B6追溯式+B4 TODO(policy_evidence_10x100.json 22:36已更新ETA)。
 下一步:       predict收口(arm1为最后) → B4 case级负例(起1臂去CLINE_REQUIRED_PLUGINS贴ABORT) → bash eval_doubao_10x100.sh → gen_report → PARTIAL→VERIFIED → commit+push
 阻塞:         无（B4 case级负例等 predict 收口；predict 不打断）
 ERROR_COUNT:  0
 ```
+
+## wake1210 22:36 · 只读监测 predict 966/1000 + 更新 ETA
+
+- 只读监测，不打断 predict。T 实测 22:36:40：arm0=93 arm1=77 arm2=96 arm3-8=100 DONE arm9=100 DONE ⇒ 966/1000，34 剩。命令 `ls swebench_verified_full/predictions_ablate_{a}_doubao10x100/*__*__*.json | wc -l`（arm9 目录名 `arm9`）。
+- **本轮新进展**：arm9 22:34 收口（98→100，qiming 进程已退出）；arm2 95→96。arm3/arm4-8 维持 DONE。
+- **arm1 瓶颈**：23 剩、当前 2 run_single worker（wake1209 时 2 个，本轮实测 2 个）。近 40min 产 4 文件≈0.1/min（单 worker 口径）⇒ 23÷0.1≈230min；2 worker 下乐观 ~150min。astropy__astropy-14598 已跑 26min（长/难 case）。点估计 ≈01:00 Dec 11（乐观 00:00 / 悲观 03:00）。
+- **其余臂**：arm0=7 剩(2w, -30min=3≈0.1/min ⇒ ≈23:50)；arm2=4 剩(4w, -30min=10≈0.33/min ⇒ ≈22:50)。均非瓶颈。
+- **活跃 worker 实测**：run_single 共 8 进程 = arm0×2 / arm1×2 / arm2×4；arm9 qiming 已退出。无 429 风暴、无 infra 失败。
+- **证据 B1-B6 复核无变化**（policy_evidence_10x100.json 22:36 已更新 ETA）：B1 arm4-7 audit=100/ready=100/deny>0 绿；B2 arm8 audit=0 绿；B3 源码 run_commands 硬编码 deny 绿；B5 arm8 66(前)+34(后) 均 0 audit 绿；B6 config-hash 追溯式(事后补写)；B4 case 负例 TODO(BLOCKED) 等 predict 收口。gate 仍 `PARTIAL — PILOT/CONFIG-DRIFT`。
+- **Next**：继续监测 → 收口 → B4 负例 → eval → report → VERIFIED → commit+push。
 
 ## wake1209 22:33 · 只读监测 predict 963/1000 + 更新 ETA
 
