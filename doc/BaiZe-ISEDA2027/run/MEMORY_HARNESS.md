@@ -1,15 +1,27 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-<!-- HEALTH: Phase 0 DONE (report 36ef9e7c91). Phase 1 Qiming canary PASSED (patch=2231B, 510k tok, 41 API calls). Batch 200 STARTED (PID 3179291, 199 pending, personal key port 9108, ~510k tok/case → ~100M tok for 200 cases → fits 1 personal key 5h window). Glue git_patch fix: exclude qiming.json/.qiming.json.bak from diff. Next: monitor batch → eval → 10×200 report. -->
+<!-- HEALTH: Phase 0 DONE (report 36ef9e7c91, verified on remote). Phase 1 Qiming batch 200 RUNNING (PID 3179291, case 1/199 at turn 17, 91k tok, 65 API calls, personal key port 9108, 660k/100M=0.66% budget). Killed 2 stuck find procs from canary. ETA ~50-100h at 1 worker day mode. Next: monitor batch → eval → 10×200 report. -->
 ```
-PHASE:        Phase 1 Qiming batch 200 running (199 pending, personal key)
-已完成:       9×200 report committed (36ef9e7c91) · canary PASSED (astropy-12907, 2231B patch, 510k tok) · glue git_patch fix (exclude qiming config from diff) · gw_proxy 9108 personal key running
-当前动作:     wake1156 10:54: Qiming batch 200 started (PID 3179291, 199 pending, case 2/200 running, personal key port 9108, ETA ~10-15h at 1 worker)
+PHASE:        Phase 1 Qiming batch 200 running (case 1/199, personal key)
+已完成:       9×200 report committed (36ef9e7c91, verified on remote) · canary PASSED (astropy-12907, 2231B patch, 510k tok) · glue git_patch fix · gw_proxy 9108 personal key running · 2 stuck find procs killed
+当前动作:     wake1157 11:04: Qiming batch 200 running (PID 3179291, case 1/199 astropy-13033 at turn 17, 91k tok used, 65 API calls, personal key port 9108, 660k/100M=0.66% budget used)
 下一步:       monitor batch progress → when 200/200 done → eval (workers=8) → 10×200 report
 阻塞:         无
 ERROR_COUNT:  0
 ```
+
+## wake1157 11:04 · Qiming batch healthy, case 1/199 at turn 17
+
+- **Phase 0 COMPLETE** (verified on remote): 9×200 report committed (36ef9e7c91), `git show origin/main:` confirms HTML on remote.
+- **Phase 1 Qiming batch RUNNING** (PID 3179291, started 10:54:43):
+  - Case 1/199 (`astropy__astropy-13033`) at turn 17, 91k tokens used (83k input + 8k output), 65 API calls
+  - gw_proxy :9108 personal key working (HTTP 200, no 429), 660k/100M = 0.66% budget used
+  - `pip download astropy==5.1` took 6.3 min (bashTimeoutMs=600000=10min, completed within limit)
+  - Killed 2 stuck `find / -name erfa*` processes (PIDs 304144, 304153) leftover from canary run
+  - Config: maxTurns=400, bashTimeoutMs=600000, maxOutputTokens=32000, contextWindow=1M
+  - ETA: ~15-30 min/case × 199 remaining = ~50-100h (day mode, 1 worker, personal key only)
+- **Next**: monitor batch → 200/200 → eval (workers=8) → 10×200 report
 
 ## wake1156 10:54 · Phase 1 Qiming canary PASSED, batch 200 STARTED
 
