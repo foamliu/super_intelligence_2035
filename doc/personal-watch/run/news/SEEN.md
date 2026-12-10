@@ -4978,3 +4978,16 @@
 | 2026-12-10 | 36 岁的宇树王兴兴当选浙江省科协副主席 | IT之家 | news（第 438 轮 · §5） | https://www.ithome.com/1/040/141.htm |
 | 2026-12-10 | 百度上市以来首次现金分红：计划派发约 1.5 亿美元 | IT之家 | news（第 438 轮 · §5） | https://www.ithome.com/1/040/107.htm |
 | 2026-12-10 | 联发科 11 月销售额 715 亿元新台币，同比增长 52.5% | IT之家 | news（第 438 轮 · §5） | https://www.ithome.com/1/040/079.htm |
+| 2026-12-11 | Anthropic 开放主动式 AI 工作智能体 Claude Duet，结束研究预览、取消等候名单 | IT之家 | news（第 439 轮 · §1） | https://www.ithome.com/1/040/203.htm |
+| 2026-12-10 | 谷歌、三星合作智能眼镜登陆美韩市场：支持 Gemini，售 395 美元起 | IT之家 | news（第 439 轮 · §1） | https://www.ithome.com/1/040/182.htm |
+| 2026-12-10 | 亚马逊计划 2027 年起推出新款移动设备，搭载 Alexa | IT之家 | news（第 439 轮 · §1） | https://www.ithome.com/1/040/179.htm |
+| 2026-12-10 | 国产触觉灵巧操作模型 TouchWAM 全栈开源，四大榜单登顶 | 量子位 | news（第 439 轮 · §1） | https://www.qbitai.com/2026/12/516393.html |
+| 2026-12-10 | 斯坦福等联合出题 RoboMME-Plus 难倒机器人，清华系千诀科技登顶 | 量子位 | news（第 439 轮 · §1） | https://www.qbitai.com/2026/12/516244.html |
+| 2026-12-11 | 苹果 HomeView 智能家居显示屏推 27.3 版本：新增 Soundscapes、支持第三方 AI 应用 | IT之家 | news（第 439 轮 · §1） | https://www.ithome.com/1/040/205.htm |
+| 2026-12-10 | Siri 联合创始人拟制定 AI 购物智能体开放协议 Agentic Ecommerce Commons | IT之家 | news（第 439 轮 · §1） | https://www.ithome.com/1/040/189.htm |
+| 2026-12-10 | 技嘉董事长回应英伟达 Blackwell 服务器疑似流入上海：合约禁止转运、违规将追责 | IT之家 | news（第 439 轮 · §3） | https://www.ithome.com/1/040/187.htm |
+| 2026-12-10 | 英伟达黄仁勋年薪被降至 1 美元，奖金停发、新股票激励也没了 | 量子位 | news（第 439 轮 · §5） | https://www.qbitai.com/2026/12/516403.html |
+| 2026-12-10 | Anthropic CEO 达里奥·阿莫代伊当选《时代》2026 年度人物 | IT之家 | news（第 439 轮 · §5） | https://www.ithome.com/1/040/150.htm |
+| 2026-12-10 | 华为小艺输入法安装量突破 1 亿次，成为首款「破亿」鸿蒙应用 | IT之家 | news（第 439 轮 · §5） | https://www.ithome.com/1/040/195.htm |
+| 2026-12-10 | 宇树王兴兴：非常看好太空算力，它能让人类文明真正变成星际文明 | IT之家 | news（第 439 轮 · §6） | https://www.ithome.com/1/040/196.htm |
+| 2026-12-10 | 前 iOS 灵魂设计师 Alan Dye 加入 Meta，提出以用户意图为中心的 Intent OS 纲要 | 爱范儿 | news（第 439 轮 · §6） | https://www.ifanr.com/1700177 |
