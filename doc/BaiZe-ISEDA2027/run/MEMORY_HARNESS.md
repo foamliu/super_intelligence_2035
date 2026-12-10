@@ -1,17 +1,17 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-<!-- HEALTH: Eval arms 0-6 done (arm6=126 not 89!), arm7 running. Rerun 500 poison remaining. Qiming canary running on port 9107. Report 7011aeca2a has WRONG arm6=89 → must update after eval completes. Next: eval arm7+8 → update report → check canary → batch Qiming. -->
+<!-- HEALTH: Eval arms 0-6 done (arm6=126 not 89!), arm7 running. Rerun 500 poison remaining. Qiming manual test PASSED (2 API calls, bash, usage). Canary1 failed (no API calls). Canary2 running with fixed glue. Next: check canary2 → batch Qiming → re-gen report. -->
 ```
-PHASE:        9×200 run3 · EVAL IN PROGRESS (arm7 running) + 429-POISON RERUN (500 remaining) + QIMING CANARY RUNNING
-已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS · 9×200 predict 200/200 all arms · eval arms 0-6 done (63/65/105/55/118/83/126) · report pushed 7011aeca2a BUT arm6=89 is WRONG (actual=126) → must re-gen after eval completes · Qiming: Bun installed, cloned, bun test 71/71 pass, typecheck BLOCKED (Node.js too old for tsc 5.9.3), canary running
-当前动作:     wake1148 08:14: eval arm7 running (started 08:09). Rerun 7 arms active, 500 poison remaining. Qiming canary (astropy__astropy-12907) running on gw_proxy port 9107 (started 08:11).
-下一步:       eval arm7+8 complete → re-gen report with correct arm6=126 → commit+push → check canary result → if pass: batch Qiming 200 cases → 10×200 report
-阻塞:         无（eval=local docker; rerun=API via gw_proxy; canary=API via gw_proxy:9107）
+PHASE:        9×200 run3 · EVAL arm7 running + 429-POISON RERUN 500 + QIMING CANARY2 RUNNING
+已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS · 9×200 predict 200/200 · eval arms 0-6 (63/65/105/55/118/83/126) · report pushed 7011aeca2a (arm6=89 WRONG, actual=126) · Qiming: Bun+clone+test OK, manual test PASSED, canary1 FAILED (no API calls), glue fixed (exclude qiming.json + stderr logging), canary2 running
+当前动作:     wake1148 08:22: eval arm7 running. Rerun 7 arms, 500 poison. Qiming canary2 running (astropy__astropy-12907, gw_proxy:9107, started 08:21).
+下一步:       check canary2 result → if pass: batch Qiming 200 cases → eval arm7+8 complete → re-gen report with correct arm6=126 → 10×200 report
+阻塞:         无
 ERROR_COUNT:  0
 ```
 
-## wake1148 08:14 · Eval arm7 running (arm6=126 not 89!) + rerun 500 poison + Qiming canary started
+## wake1148 08:22 · Eval arm7 running + rerun 500 poison + Qiming canary2 (manual test PASSED, canary1 failed)
 
 - **Eval progress** (eval_all_arms_run3.sh, PID 1272631):
   | arm | status | resolved |
@@ -42,8 +42,11 @@ ERROR_COUNT:  0
   - `bun run typecheck`: BLOCKED — system Node.js too old for TypeScript 5.9.3 (`??` operator not supported). Not a Qiming code issue; bun runtime works fine.
   - Glue script `run_qiming_predict.py` committed (0fe4966c5f) ✅
   - gw_proxy on port 9107 started (project key, HTTP 200) ✅
-  - **Canary running**: `astropy__astropy-12907` on gw_proxy:9107, started 08:11, PID 3951363. Timeout 1800s.
-  - Next: check canary result → if pass (non-empty patch + usage) → batch 200 cases
+  - **Canary1 FAILED**: astropy__astropy-12907, 233s, rc=1, tok_in=0, patch=462B (was just qiming.json config, NOT a real solution). No API calls through gw_proxy.
+  - **Manual test PASSED**: Qiming with simple prompt → 2 API calls, bash tool calls (echo+cat), usage captured (833+911 input, 82+62 output). gw_proxy:9107 works.
+  - **Glue fixes applied**: (1) exclude qiming.json from git patch (2) add stderr/stdout logging on failure
+  - **Canary2 RUNNING**: re-run with fixed glue, started 08:21, PID 555761
+  - Next: check canary2 result → if pass (non-empty real patch + usage) → batch 200 cases
 
 - **09:30 day-mode switch**: reduce rerun from 7→3 arms (2 project + 1 personal per user令 09:3x). Keep arms with most pending. Qiming canary/batch continues on port 9107 (project key).
 

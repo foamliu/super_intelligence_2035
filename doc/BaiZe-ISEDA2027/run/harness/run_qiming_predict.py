@@ -102,8 +102,20 @@ def reset_workdir(workdir: Path, base_commit: str):
 
 
 def git_patch(workdir: Path) -> str:
+    qiming_cfg = workdir / "qiming.json"
+    had_cfg = qiming_cfg.exists()
+    if had_cfg:
+        try:
+            qiming_cfg.rename(workdir / ".qiming.json.bak")
+        except OSError:
+            pass
     run(["git", "add", "-N", "."], workdir, timeout=60, with_proxy=False)
     r = run(["git", "--no-pager", "diff", "HEAD"], workdir, timeout=120, with_proxy=False)
+    if had_cfg:
+        try:
+            (workdir / ".qiming.json.bak").rename(qiming_cfg)
+        except OSError:
+            pass
     return r[0]
 
 
@@ -370,6 +382,9 @@ def main():
             f"rc={r['returncode']} tok_in={tok} "
             f"{'TIMEOUT' if r.get('timeout') else ''} "
             f"{'429' if r.get('rate_limited') else ''}")
+        if r['returncode'] != 0 or r['model_patch_len'] == 0 or not tok:
+            log(f"  STDERR: {r.get('stderr_tail', '')[:500]}")
+            log(f"  STDOUT: {r.get('stdout_tail', '')[:500]}")
 
     total = len(ids)
     done = sum(1 for iid in ids if is_predicted(out_dir, out_dir and Path(out_dir) / f"qiming__{iid}.json"))
