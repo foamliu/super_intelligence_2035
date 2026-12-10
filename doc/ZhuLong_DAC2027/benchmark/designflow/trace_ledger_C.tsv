@@ -1676,6 +1676,6 @@ agent_1796282773921_dcbpgu	lein	hfeg0pgn145	161	layout_aether	case	EDA-Eval-Desi
 1796295678949_nszt2.messages.json	test	test	80	physical_verify	parked		2026-12-10 00:03	wrong placeholder claim - releasing, not deepread this round
 1796027116934_32vqo.messages.json	test	test	80	physical_verify	parked		2026-12-10 00:03	wrong placeholder claim - releasing, not deepread this round
 1796347527620_2sd1o.messages.json					parked		2026-12-10 04:49	infra: hfeg0plg49:/home/e0019581 autofs inconsistency — glob ls shows 143KB 2sd1o.messages.json but cd+cat/exact-path cat/scp all fail (No such file); different mount views per access pattern. Retry next round, consider alt host or pyAether-side read.
-1796088413105_5dy52	oliver1s	hfeg0plg87	40	physical_verify	claimed		2026-12-10 08:03	
+1796088413105_5dy52	oliver1s	hfeg0plg87	40	physical_verify	case	EDA-Eval-DesignFlow-CcRepSortFilterDedup-001	2026-12-10 10:24	
 1796296924034_xu31c.messages.json					case	EDA-Eval-DesignFlow-SpfAbusCapExtract-001	2026-12-10 08:12	
 1794814550267_x1ekr.messages.json	shanliny	hfeg0pkn054	49	physical_verify	deepread		2026-12-10 08:56	PEX rc_viz DSPF res-log PNG fix; 7.8MB/187msgs; deepread-done BUILD-deferred DEBT r2415
