@@ -5,14 +5,14 @@
 
 WAITING: 0
 
-> 🟡 **wake1447（2026-12-10 13:0x · 🔴 wake1440 用户令执行中 · GLM-5.2 rerun4 DONE=73.42% · 2路 eval 仍跑）**：
-> - **✅ GLM-5.2 rerun4 = 73.42%(116/158)** — eval DONE, 落盘 `baseline_glm-5.2_cloud_survey_rerun4_summary.json`。4-run 历史：run1=77.22%(122)/run2=55.06%(87,沙盒间歇断)/rerun2=74.05%(117)/rerun4=73.42%(116)。Clean 3-run( excl sandbox-affected run2)=74.9±1.7%。用户实测 83.3±3.1，gap≈8pp（可能 harness/RAG 差异）。
-> - **MiniCPM5-2B survey 进行中**：vLLM GPU5:8098, batch 2026_1210_110359, 79/158 .py, 8 cline procs
-> - **Ministral-3-8B survey 进行中**：vLLM GPU4:8097(mistral parser patched), batch 2026_1210_122155, 35/158 .py, 6 cline procs
-> - **MiniCPM5-1B 已下载**(2.1G) — 需等 GPU 空位(GPU4-5 均占)。MiniCPM5-15B-A2.5B 跳过(vLLM+SGLang 均不支持 MiniCPM5MoEForCausalLM)。
+> 🟡 **wake1448（2026-12-10 13:2x · 🔴 wake1440 用户令执行中 · MiniCPM5-2B codegen 155/158 快完 · Ministral 74/158 · 2 个 autoscore watcher 已起）**：
+> - **✅ GLM-5.2 rerun4 = 73.42%(116/158)** — eval DONE, 落盘 `baseline_glm-5.2_cloud_survey_rerun4_summary.json`。4-run 历史：run1=77.22%/run2=55.06%(沙盒断)/rerun2=74.05%/rerun4=73.42%。Clean 3-run(excl sandbox-affected run2)=74.9±1.7%。用户实测 83.3±3.1，gap≈8pp。
+> - **MiniCPM5-2B survey codegen 155/158**(success=86/failure=69/timeout=0, 3 remaining) — vLLM GPU5:8098, batch 2026_1210_110359。**autoscore watcher 已起**(PID 3166034, /tmp/autoscore_minicpm5_2b.log)，完即自动 run_eval.py 评分+落盘 `baseline_minicpm5-2b-survey_survey_run1_summary.json`。
+> - **Ministral-3-8B survey codegen 74/158**(success=72/failure=2/timeout=0) — vLLM GPU4:8097(mistral parser patched), batch 2026_1210_122155。**autoscore watcher 已起**(PID ~3168980, /tmp/autoscore_ministral.log)。
+> - **MiniCPM5-1B 已下载**(2.1G) — 需等 GPU 空位(GPU4-5 均占)。MiniCPM5-15B-A2.5B 跳过(vLLM+SGLang 均不支持)。
 > - **✅ Qwen3.5-2B survey=3.80%**(6/158) — 已落盘
-> - **RAG :9003 UP** / **MCP :18888 UP** / **tunnel :3333 UP**
-> - **下一步**：等 MiniCPM5-2B/Ministral codegen 完→评分→trace 审查→infra 清零→更新 HTML 报告。MiniCPM5-1B 需等 GPU 空位重跑。MiniCPM5-15B 最终跳过。
+> - **RAG :9003 UP** / **MCP :18888 UP** / **tunnel :3333 UP** / vLLM :8098 + :8097 UP
+> - **下一步**：等 autoscore watcher 评分完→检查 summary→trace 审查→infra 清零→更新 HTML 报告。MiniCPM5-1B 需等 GPU 空位重跑(MiniCPM5-2B 完后 GPU5 可空)。
 >
 > 📦 **wake1442-1445（2026-12-10 10:4x–12:2x · GLM-5.2 rerun4 + Qwen3.5-2B/MiniCPM5-2B/Ministral 并行 + vLLM mistral parser bug 修复 · 均已被 wake1446 取代）**→ 要点：GLM-5.2 方差根因=沙盒评分非确定性(28/158 间歇连不上沙盒); rerun2 沙盒全通=74.05%; 用户实测 83.3±3.1; Ministral vLLM mistral parser bug=`GrammarFactory.get_lark_from_jinja()`缺`force_tool_names`。
 
@@ -89,10 +89,10 @@ WAITING: 0
 
 ## 进度快照
 
-- PHASE: posttrain-wake1447。**🟡 wake1440 用户令执行中 · GLM-5.2 rerun4 DONE=73.42% · 2路 eval 仍跑(MiniCPM5-2B 79/158 + Ministral 35/158)**。**完整 survey 结果**(valid only,14模型+1新增)：Qwen3.8-27B=67.09% > GLM-5.2(cloud)=74.9±1.7%(clean 3-run,excl sandbox-affected) > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43% > **Qwen3.5-2B=3.80%(新增)**。Infra：GLM-4-9B/Coder-14B/Phi-4-mini/Granite-4.2-8B=0%。🔧 SGLang env 坏→用 `/tmp/vllm_local_venv` vLLM。pretrain iter≈438971/700k step~7.89s ETA≈2027-01-03。
-  - 已完成: P0-P3预备✅;R1-R211✅;A0 新框架 5-run✅;A1 5-run✅;小模型 survey 交付;大模型 survey 交付;2-10B survey 交付(14模型);最终 HTML 汇总报告✅;GLM-5.2 参考(4-run,rerun4=73.42%)✅;GLM-5.2 方差根因查明✅;**Qwen3.5-2B survey=3.80%✅**;**vLLM mistral parser bug 修复✅**;**MiniCPM5-1B kill(GPU6违规)✅**;**MiniCPM5-15B 跳过(vLLM+SGLang 均不支持)✅**。[详态见 daily-memories-posttrain/]
-  - 下一步: **等 MiniCPM5-2B/Ministral codegen 完→评分→trace 审查→infra 清零→更新 HTML 报告**。MiniCPM5-1B(已下载2.1G) 需等 GPU 空位重跑。主线 SFT/RL 阻塞 pretrain ckpt ETA≈2027-01-04。
-  - 进行中: MiniCPM5-2B survey(GPU5:8098, 79/158 .py) / Ministral-3-8B survey(GPU4:8097 mistral parser patched, 35/158 .py)
+- PHASE: posttrain-wake1448。**🟡 wake1440 用户令执行中 · MiniCPM5-2B codegen 155/158(autoscore watcher 起中) · Ministral 74/158(autoscore watcher 起中)**。**完整 survey 结果**(valid only,14模型+1新增)：Qwen3.8-27B=67.09% > GLM-5.2(cloud)=74.9±1.7%(clean 3-run) > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43% > **Qwen3.5-2B=3.80%(新增)**。Infra：GLM-4-9B/Coder-14B/Phi-4-mini/Granite-4.2-8B=0%。pretrain iter≈438971/700k step~7.89s ETA≈2027-01-03。
+  - 已完成: P0-P3预备✅;R1-R211✅;A0 新框架 5-run✅;A1 5-run✅;小模型 survey 交付;大模型 survey 交付;2-10B survey 交付(14模型);最终 HTML 汇总报告✅;GLM-5.2 参考(4-run,rerun4=73.42%)✅;GLM-5.2 方差根因查明✅;**Qwen3.5-2B survey=3.80%✅**;**vLLM mistral parser bug 修复✅**;**MiniCPM5-1B kill(GPU6违规)✅**;**MiniCPM5-15B 跳过(vLLM+SGLang 均不支持)✅**;**autoscore watcher 起中(MiniCPM5-2B+Ministral)✅**。
+  - 下一步: **等 autoscore watcher 评分完→检查 summary→trace 审查→infra 清零→更新 HTML 报告**。MiniCPM5-1B(已下载2.1G) 需等 GPU5 空位重跑(MiniCPM5-2B codegen 快完)。主线 SFT/RL 阻塞 pretrain ckpt ETA≈2027-01-04。
+  - 进行中: MiniCPM5-2B survey(GPU5:8098, batch 2026_1210_110359, 155/158, autoscore watcher PID 3166034) / Ministral-3-8B survey(GPU4:8097, batch 2026_1210_122155, 74/158, autoscore watcher PID ~3168980)
 - 阻塞: R0=诚实负结果(proxy reward 无方向信号);R2 5-run mean≈0.475% decisively负;RL 基座=MiniCPM5-2B/SFT step105。GPU 现状:GPU0-3=root SGLang/GPU4=Ministral:8097/GPU5=MiniCPM5-2B:8098/GPU6=FREE(vision)/GPU7=FREE(vision)。沙盒经 dual-nix-tunnel 通。verl 0.4.0 GRPO 结论性 BLOCKED(自写单进程 GRPO loop 替代)。**正式 SFT/RL 阻塞于 pretrain ckpt ETA≈2027-01-04**。
 - 未完成指令: **wake1440 用户令**(survey 复测+infra 清零+补充5模型)。A=GLM-5.2 rerun4✅73.42%; B=14模型 trace 审查+infra 清零(Phi-4-mini/Granite 已诊断为 tool-call template 不兼容,非能力); C=补充5模型(Qwen3.5-2B✅3.80%/MiniCPM5-2B 进行中79/158/MiniCPM5-1B 已下载待GPU/MiniCPM5-15B 跳过(vLLM+SGLang不支持)/Ministral-3-8B 进行中35/158)。
 - git 铁律(condensed):⚠ NFS stale-ref:`git fetch`后**绝不用符号 ref `origin/main` read-tree**,改用**显式 hash**(`git rev-parse FETCH_HEAD`),read-tree 带 `--reset <hash>`+verify `diff --cached <hash>` 为空;⚠ 工作树在 NFS 巨大,`pull --rebase`/`reset --mixed` hang D-state⇒**纯对象库提交法**:temp-index(`GIT_INDEX_FILE=/tmp/idx git read-tree --reset <显式hash>`→`hash-object -w`+`update-index --add --cacheinfo` 仅本线文件→`write-tree`→`commit-tree -p <显式hash>`→`update-ref`→`git push`)+verify diff 只含本线文件否则 abort;⚠ push 前重 fetch+用最新 origin 重建 tree(wake687 force-push 教训)。提交前缀 posttrain;不用 -A,用 `git add -- <本线路径>`。
