@@ -4,7 +4,7 @@ WAITING: 1
 
 > 🔴 **用户令 2026-12-09 · 放行 S3 数据下载 → /nas_inference**（本轮最高优先）：
 > **🔴 S3 分词已暂停（R3340, Dec9 17:55）· avg10=8.0s ≥8.0s 阈值 → 按用户令暂停 → 等待 S2 训练完成后恢复**：
-> - **本轮复验（R10012, Dec11 06:12 实测）**：S2 训练全活（.12: pretrain_launcher PID 2011681-684 + torchrun .29 PID alive since Dec07）。latest ckpt=iter_0448000, iter~447.5k/700k=63.9%, 剩余~252.5k step×7.86s≈23天→ETA~2027-01-03。avg15 step≈7860ms（7.67-8.00s, S3暂停后稳定<8.0s, 确认暂停正确）。loss~1.49-1.53 stable, 0 nan/skip。S3 产物 4 源 bin==idx==json 全 CLEAN（FW 93/93, code-nothink 24/24, code-think 20/20, math 48/48）。UFW-L3 154 idx confirmed。0 S3 分词进程（按用户令暂停）。磁盘: /nas_inference 40%(28T free), /nas_user 81%(23T free), /nas_train 89%(24T free)。ops inbox 无 data 线新令（latest RUN_ID 362 = harness线）。git up to date。S3_RESUME_PLAN.md 就绪（`data/S3_RESUME_PLAN.md`）。状态无变化。
+> - **本轮复验（R10056, Dec11 06:30 实测）**：S2 训练全活（.12: torchrun PID 2003902 + pretrain_launcher PID 2011677-680 alive since Dec07; .29: torchrun PID 3337202 + pretrain_launcher PID 3355903-908 alive）。latest ckpt=iter_0448000, iter~448k/700k=64.0%, 剩余~252k step×7.87s≈23天→ETA~2027-01-03。step time 实测 tail: 7.89/7.93/7.89/8.19/8.13/7.79/7.82/7.67/7.72/7.89 → avg10≈7.87s（S3暂停后稳定<8.0s, 确认暂停正确）。8 GPU util 55-100%, ~75GB/卡。S3 产物 4 源 bin==idx==json 全 CLEAN（FW 93/93, code-nothink 24/24, code-think 20/20, math 48/48）。UFW-L3 154 idx confirmed。0 S3 分词进程（按用户令暂停, pgrep 确认）。磁盘: /nas_inference 40%(28T free), /nas_user 81%(23T free), /nas_train 89%(24T free)。ops inbox 无 data 线新令（latest RUN_ID 362 = harness线）。git up to date。S3_RESUME_PLAN.md 就绪（`data/S3_RESUME_PLAN.md`）。状态无变化。
 > - **暂停原因**：两轮限流（8w→4w, 4w→2w）后 avg10 仍 ≥8.0s（8.001s→8.029s）。用户令明确：「如限流后 step 仍 ≥8.0s：暂停 S3 分词（kill 进程，保留已有产物），等 S2 训练完成后再恢复」。S3 不急（ETA ~2027-01-03 + S3 需求在 1 月中旬后）。
 > - **已 kill 全部 4 源分词进程**（.12 + .29），已分词产物保留不动。0 实际分词进程。
 > - **FineWeb-Edu**: 93/590 json DONE (72.89B tok) + 93 .bin + 93 .idx. 输出 `/nas_inference/app.e0031982/s3_tokenized/fineweb_edu/`
@@ -70,8 +70,8 @@ WAITING: 1
 ```
 PHASE:        S3 分词已暂停（按用户令，等 S2 训练完成后恢复）
 已完成:       S3 调研报告 · D1+D2全部完成 · S3部分分词(4源~473.3B/1.5T=31.5%) · UFW-L3(264B) · partial清理 · S3_RESUME_PLAN.md · parquet验证(2435)
-当前动作:     本轮复验(R10012, Dec11 06:12)：S2训练健康(.12 pretrain_launcher PID2011681-684 alive since Dec07, latest ckpt=iter_0448000, iter~447.5k/700k=63.9%, avg15 step≈7.86s, ETA~2027-01-03). S3产物4源bin==idx==json全CLEAN(FW93/code-no24/code-think20/math48)+UFW-L3 154idx. 0 S3分词进程(按用户令暂停). 磁盘: /nas_inference 40%(28T), /nas_user 81%(23T), /nas_train 89%(24T). ops inbox无data线新令(RUN_ID362=harness线). git up to date. 状态无变化。
+当前动作:     本轮复验(R10056, Dec11 06:30)：S2训练健康(.12 torchrun PID2003902+pretrain_launcher PID2011677-680 alive since Dec07, .29 torchrun PID3337202+pretrain_launcher PID3355903-908, latest ckpt=iter_0448000, iter~448k/700k=64.0%, avg10 step≈7.87s, GPU util 55-100%, ETA~2027-01-03). S3产物4源bin==idx==json全CLEAN(FW93/code-no24/code-think20/math48)+UFW-L3 154idx. 0 S3分词进程(按用户令暂停, pgrep确认). 磁盘: /nas_inference 40%(28T), /nas_user 81%(23T), /nas_train 89%(24T). ops inbox无data线新令(RUN_ID362=harness线). git up to date. 状态无变化。
 下一步:       等S2训练完成(~2027-01-03)后恢复S3分词，从低并发(2w total)开始，逐步加并发并监控step time。
-阻塞:         S3分词被用户令暂停（等S2训练完成~2027-01-03后恢复）。S2训练健康运行中（iter~447.5k/700k=63.9%, avg step≈7.86s, ETA~2027-01-03）。
+阻塞:         S3分词被用户令暂停（等S2训练完成~2027-01-03后恢复）。S2训练健康运行中（iter~448k/700k=64.0%, avg step≈7.87s, ETA~2027-01-03）。
 ERROR_COUNT:  0
 ```
