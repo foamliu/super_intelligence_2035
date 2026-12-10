@@ -55,7 +55,6 @@ if [ "$SHOULD_HAVE_POLICY" -eq 1 ]; then
   fi
 
   # Check at least 1 deny on run_approved_command
-  DENY_COUNT=$(echo "$AUDIT_FILES" | xargs grep -c 'run_approved_command' 2>/dev/null | awk -F: '{s+=$NF} END{print s+0}' || true)
   DENY_COUNT=$(echo "$AUDIT_FILES" | xargs grep '"decision":"deny"' 2>/dev/null | grep -c 'run_approved_command' || true)
   DENY_COUNT=${DENY_COUNT// /}
   if [ "${DENY_COUNT:-0}" -lt 1 ]; then
@@ -63,7 +62,29 @@ if [ "$SHOULD_HAVE_POLICY" -eq 1 ]; then
     echo "[preflight] Policy may be loaded but not enforcing (permissive template)."
   fi
 
-  echo "[preflight] PASS: arm$ARM_ID ($HARNESS_TYPE) audit_files=$AUDIT_COUNT plugin.ready_files=${READY_COUNT:-N/A} deny=${DENY_COUNT:-N/A}"
+  # run_commands ABORT check (2026-12-10 user令):
+  # run_commands is a real tool (sdk/packages/core/src/extensions/tools/definitions.ts:326)
+  # The policy engine denies it via RAW_SHELL_TOOLS (agent-policy-engine/index.ts:112).
+  # If run_commands appears with decision=allow on a policy arm, the policy engine
+  # is NOT enforcing RAW_SHELL_TOOLS → ABORT.
+  RC_ALLOW=$(echo "$AUDIT_FILES" | xargs grep '"toolName":"run_commands"' 2>/dev/null | grep -c '"decision":"allow"' || true)
+  RC_ALLOW=${RC_ALLOW// /}
+  RC_DENY=$(echo "$AUDIT_FILES" | xargs grep '"toolName":"run_commands"' 2>/dev/null | grep -c '"decision":"deny"' || true)
+  RC_DENY=${RC_DENY// /}
+  if [ "${RC_ALLOW:-0}" -gt 0 ]; then
+    echo "[preflight] ABORT: arm$ARM_ID ($HARNESS_TYPE) has run_commands allow=$RC_ALLOW"
+    echo "[preflight] run_commands is in RAW_SHELL_TOOLS (agent-policy-engine/index.ts:112) and must ALWAYS be denied."
+    echo "[preflight] allow>0 means policy engine is not enforcing raw shell tool denial."
+    exit 1
+  fi
+
+  if [ "${RC_DENY:-0}" -gt 0 ]; then
+    RC_STATUS="deny=$RC_DENY (policy enforcing RAW_SHELL_TOOLS)"
+  else
+    RC_STATUS="N/A (0 run_commands calls in audit — model used run_approved_command instead; tool exists: sdk/packages/core/src/extensions/tools/definitions.ts:326)"
+  fi
+
+  echo "[preflight] PASS: arm$ARM_ID ($HARNESS_TYPE) audit_files=$AUDIT_COUNT plugin.ready_files=${READY_COUNT:-N/A} deny=${DENY_COUNT:-N/A} run_commands_allow=${RC_ALLOW:-0} run_commands={$RC_STATUS}"
 
 elif [ "$SHOULD_HAVE_POLICY" -eq 0 ]; then
   # No-policy arm: must NOT have audit files
