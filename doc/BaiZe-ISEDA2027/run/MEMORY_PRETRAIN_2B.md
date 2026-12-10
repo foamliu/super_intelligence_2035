@@ -1,6 +1,6 @@
-WAITING: 1 — **🟢 训练长跑健康(iter≈439774/700k·step≈7.72-7.89s·0NaN·.12 8×74-100%/75GB·.29 8×100%/74.8GB·ckpt=438000(07:28)·next10k=440000(~今日11:51·~226步×7.8s≈29min)·L1 430k=56.38%·L2 430k=18.17%·两autoqueue存活等440k·ETA~2027-01-03·下轮:等440k ckpt(~今日11:51)→L1+L2 eval自动触发**
+WAITING: 1 — **🟢 训练长跑健康(iter=439842/700k·step=7.63s·loss=1.5255·0NaN·.12 8×92-100%/75GB·.29 8×100%/74.8GB·ckpt=438000(07:28)·next10k=440000(~今日11:51·~158步×7.63s≈20min)·L1 430k=56.38%·L2 430k=18.17%·两autoqueue存活等440k·ETA~2027-01-03·下轮:等440k ckpt(~今日11:51)→L1+L2 eval自动触发**
 
-> 📋 **#186000 心跳（11:22·12-10）· ✅ 训练健康·iter≈439774/700k(推算@11:22·step=7.72-7.89s·918.5-939.3TFLOP/s·0NaN·0OOM)** · .12 8×74-100%/75GB · .29 8×100%/74.8GB(ssh确认) · L1 autoqueue(PID3110126 alive·等440k·done through 430k) · L2 autoqueue(PID2611414 alive·等440k·done through 430k) · ckpt=438000(07:28)·next10k=440000(~12-10 11:51·~226步×7.8s≈29min) · L1 430k=56.38%·L2 430k=18.17% · S1S2 overlap=4.1850%(#5300闭合) · ETA~2027-01-03 · **下轮**:等440k ckpt(~今日11:51)→L1+L2 eval自动启动
+> 📋 **#187000 心跳（11:32·12-10）· ✅ 训练健康·iter=439842/700k(TB@11:31·loss=1.5255·grad-norm=0.0797·lr=1e-3·step=7.63s·0NaN·0OOM)** · .12 8×92-100%/75GB(torchrun PID2003902·node_rank=0·master_addr=10.239.2.12) · .29 8×100%/74.8GB(node_rank=1·ssh确认) · L1 autoqueue(PID3110126 alive·等440k·done through 430k) · L2 autoqueue(PID2611414 alive·等440k·done through 430k) · ckpt=438000(07:28)·next10k=440000(~12-10 11:51·~158步×7.63s≈20min) · L1 430k=56.38%·L2 430k=18.17% · S1S2 overlap=4.1850%(#5300闭合) · ETA~2027-01-03 · **下轮**:等440k ckpt(~今日11:51)→L1+L2 eval自动启动
 
 > 📋 **#185000 心跳（11:16·12-10）· ✅ 训练健康·iter=439728/700k(step=7.84s·0NaN) · 两autoqueue存活等440k → 已归档
 
