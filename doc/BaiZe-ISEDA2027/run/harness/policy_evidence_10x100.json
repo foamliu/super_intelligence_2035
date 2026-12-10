@@ -4,7 +4,7 @@
   "model": "doubao-seed-2.0-pro-cloud",
   "gate_status": "VERIFIED",
   "gate_reason": "B1-B6 全绿 + case级负例 ABORT 原文已落盘 + 每臂 100/100 (predict 1000/1000 收口 01:33)。policy 修复充分验证完成。剩余: eval_doubao_10x100.sh 运行中(arm0 起) + 10way 报告待生成。",
-  "reverified_at": "2026-12-11 01:41:29 wake1236: predict 1000/1000 全收口。B4 case级负例完成(policy_negative_test.py)。",
+  "reverified_at": "2026-12-11 01:55:01 wake1237: predict 1000/1000 收口(01:33)；eval 进行中 arm0 DONE(55) arm1 DONE(63) arm2进行中。报 eval ETA。",
   "ETA": {
     "measured_at": "2026-12-11 01:24:24",
     "latest_check": {
@@ -90,6 +90,20 @@
       "pessimistic": "约 03:30"
     },
     "eval_report_eta": "predict 收口后 eval_doubao_10x100.sh ~1-2h -> report ~02:30-03:30 Dec 11",
+    "eval_eta_current": {
+      "measured_at": "2026-12-11 01:54:54",
+      "completed_arms": {
+        "arm0": "DONE resolved=55 (01:44:57)",
+        "arm1": "DONE resolved=63 (01:54:46)"
+      },
+      "in_progress": "arm2 (zhulong, 01:54:46 起)",
+      "remaining_arms": 8,
+      "per_arm_wall_measured": "arm0 11.3min (01:33:40->01:44:57) / arm1 9.8min (01:44:57->01:54:46) => ~10min/臂",
+      "eval_point": "约 2026-12-11 03:15",
+      "eval_optimistic": "约 02:45",
+      "eval_pessimistic": "约 04:30",
+      "report_eta": "约 03:20 (eval 收口后 +3-5min gen_report_10way)"
+    },
     "confirm_round_eta": "case 级负例(起1臂去 CLINE_REQUIRED_PLUGINS 跑 N case) predict 收口后 ~30-60min -> PARTIAL->VERIFIED"
   },
   "evidence": {

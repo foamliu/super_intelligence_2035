@@ -1,16 +1,24 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 1
-<!-- HEALTH: 2026-12-11 01:49: predict 1000/1000 全收口(01:33)。B4 case级负例完成→gate VERIFIED(B1-B6全绿)。修preflight bug(改*__*__*.json)。eval_doubao_10x100.sh 运行中(arm0 DONE resolved=55, arm1 进行中, 01:33起~1.8h/10臂)。全部产物已 commit+push。WAITING:1=eval running(30min轮询)。下一步:eval收口后 gen_report_10way 自动生成→检查报告→commit。 -->
+<!-- HEALTH: 2026-12-11 01:55: eval_doubao_10x100.sh 运行中 arm0 DONE resolved=55 arm1 DONE resolved=63 arm2 进行中(01:54:46起)。实测速率~10min/臂(arm0 11.3min arm1 9.8min)。剩8臂(arm2-9) ⇒ eval 收口点估~03:15(乐观02:45/悲观04:30) + report ~03:20。gate=VERIFIED(B1-B6全绿+case负例ABORT)。WAITING:1=eval running(30min轮询)。下一步:eval收口→gen_report_10way自动生成→检查→commit。 -->
 <!-- ⚠️ 历史 policy 口径作废（2026-12-10）：arm4-7 修复前 policy 引擎未加载(轴1,缺 CLINE_REQUIRED_PLUGINS)、arm8 误带 policy(轴2)。run3/run1/run2 的 policy 结论全部作废，已加 INVALID 水印。以 10×100 修复后重跑为准。RCA: reports/report_harness_policy_config_rca_zh.html（已 VERIFIED） -->
 ```
-PHASE:        Phase 4 · eval_doubao_10x100.sh running (arm0起) + policy修复 VERIFIED (wake1236)
+PHASE:        Phase 4 · eval_doubao_10x100.sh running (arm0/1 DONE, arm2进行中) + policy修复 VERIFIED
 已完成:       Step1 kill · Step2 policy fix · Step3 predict 1000/1000 · RCA v1/v2/v3(VERIFIED) · 防再犯①-⑤ · B1-B6全绿(落盘policy_evidence_10x100.json gate=VERIFIED) · B4 case级负例(policy_negative_test.py+ABORT)
-当前动作:     wake1236 01:44: predict 1000/1000 收口。B4 case级负例完成(真实case运行 sympy__sympy-11618 rc0/63.7s/audit_files=0 + preflight ABORT EXIT=1)。修preflight bug(launch/eval脚本 case_count 用 *__*__*.json 排除 summary 文件，否则 101>100 误ABORT)。eval_doubao_10x100.sh 后台运行中(arm0 zhulong workers=8, 01:33起, ~1-2h)。gate=B1-B6全绿+case负例ABORT+每臂100 ⇒ VERIFIED。RCA报告水印 PARTIAL→VERIFIED([E19] §4.6)。
-下一步:       eval 10臂收口 → gen_report_10way_doubao_pro_100.py 自动生成 → 检查报告 → commit+push → 下轮等eval
-阻塞:         无（eval 后台运行，1-2h）
+当前动作:     wake1237 01:55: 只读监测 eval。arm0 DONE resolved=55(01:44:57)、arm1 DONE resolved=63(01:54:46)、arm2 进行中(01:54:46起)。实测速率 arm0 11.3min / arm1 9.8min ≈ 10min/臂。剩 8 臂(arm2-9) ⇒ eval 收口点估 ~03:15(乐观02:45/悲观04:30)。gate=VERIFIED 不变。predict 已 1000/1000 收口，无需再报 predict ETA。
+下一步:       等 eval 8 臂收口 → gen_report_10way_doubao_pro_100.py 自动生成 → 检查报告 → commit+push
+阻塞:         无（eval 后台运行，剩~80min）
 ERROR_COUNT:  0
 ```
+
+## wake1237 01:55 · 只读监测 eval（arm0/1 DONE, arm2 进行中）+ 报 eval ETA
+
+- 只读监测，不打断 eval。T 实测 01:54:54：arm0 DONE resolved=55（01:44:57 完成）、arm1 DONE resolved=63（01:54:46 完成）、arm2 进行中（01:54:46 起）。
+- 实测每臂 eval wall：arm0 = 01:33:40→01:44:57 ≈ 11.3min；arm1 = 01:44:57→01:54:46 ≈ 9.8min ⇒ 平均 ~10min/臂。
+- **eval ETA**：剩 8 臂（arm2-9，含 arm9 qiming），点估计 ≈ **03:15 Dec 11**（乐观 02:45 若各臂 ~7min / 悲观 04:30 若遇 1800s 超时慢题）。report 生成 ≈ +3-5min ⇒ 整体 ~03:20。
+- **用户令 A（ETA）**：predict 已 1000/1000 收口（01:33），无需再报 predict ETA；本轮报 eval+report ETA（如上）。B1-B6 证据不变（gate=VERIFIED，见 policy_evidence_10x100.json）。
+- **Next**：继续 30min 轮询监测 eval 收口 → gen_report 自动生成 → 检查 → commit+push。WAITING:1（eval running）。
 
 ## wake1236 01:44 · predict 1000/1000 收口 + B4 case 级负例完成 + gate VERIFIED + eval 启动
 
