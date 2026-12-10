@@ -1,11 +1,12 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-<!-- HEALTH: User令 2026-12-10: 10×100 doubao-pro predict RUNNING (240/1000). Policy fix verified. All 10 arms+gateways UP. No 429 storm. Next: monitor → eval → report. -->
+<!-- HEALTH: 2026-12-10 18:30: 10×100 doubao predict RUNNING (301/1000). Policy RCA delivered (Q0-Q5). 历史 policy 口径作废. -->
+<!-- ⚠️ 历史 policy 口径作废（2026-12-10）：arm4-7 policy 引擎从未加载(BUG#1)、arm8 误带 policy(BUG#2)。run3/run1/run2 的 policy 结论全部作废，已加 INVALID 水印。以 10×100 修复后重跑为准。RCA: reports/report_harness_policy_config_rca_zh.html -->
 ```
-PHASE:        Phase 3 · 10×100 doubao-pro predict running (240/1000, all 10 arms active)
-已完成:       Step1 kill · Step2 policy fix verified (arm4-7 plugin.ready+deny 189 audit files, arm8 no audit since 12-10) · Step3 predict launched (10 arms) · eval_doubao_10x100.sh + gen_report_10way_doubao_pro_100.py created
-当前动作:     wake1199 18:22: Monitoring 10×100 predict. 240/1000 done (arm0=16 arm1=14 arm2=16 arm3=13 arm4=46 arm5=30 arm6=32 arm7=35 arm8=31 arm9=7). All 10 arms RUN, all 10 gw_proxy UP (9100-9109). No 429 storm. 0 infra failures.
+PHASE:        Phase 3 · 10×100 doubao-pro predict running (301/1000) + Policy RCA delivered
+已完成:       Step1 kill · Step2 policy fix (arm4-7 CLINE_REQUIRED_PLUGINS added, arm8 env removed) · Step3 predict launched (10 arms) · Policy RCA Q0-Q5 delivered (report + evidence + preflight + watermarks)
+当前动作:     wake1200 18:30: Policy RCA complete (Q0=②只有加载级观测非smoke test; Q1根因=03077a5f8a+d1796bc448; Q2修复=97860acb360+c0f1675f22; Q3逐臂audit统计216files; Q4历史数据作废+水印; Q5 preflight脚本). 10×100 predict 301/1000 (arm0=20 arm1=23 arm2=18 arm3=20 arm4=56 arm5=40 arm6=42 arm7=43 arm8=39 arm9=0).
 下一步:       Wait for 100/100 per arm → bash eval_doubao_10x100.sh → gen_report_10way_doubao_pro_100.py → commit+push
 阻塞:         无
 ERROR_COUNT:  0
