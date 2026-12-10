@@ -1,15 +1,29 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-<!-- HEALTH: Phase 0 DONE (report 36ef9e7c91). Phase 1 Qiming batch 200 RUNNING (PID 3179291, case 1/199 astropy-13033, 85 API calls, 957k tok, personal key port 9108, 0.96% budget. Last API call 11:23. 9 calls in 5min window = healthy. 10-way report script prepared (gen_report_10way_200.py, commit fbbee141f4). ETA ~50-100h at 1 worker day mode. Next: monitor batch → eval → 10×200 report. -->
+<!-- HEALTH: Phase 0 DONE (report 36ef9e7c91). Phase 1 Qiming batch 200 RUNNING (PID 3179291, case 3/199 astropy-13236, 133 API calls, 1.51M tok, personal key port 9108, 1.51% budget. Last API call 11:30. Canary patch cleaned (.qiming.json.bak leak stripped). Case 2 (astropy-13033) TIMEOUT rc=-1 but produced 2180B real patch. ETA ~66-106h at 1 worker. Next: monitor batch → eval → 10×200 report. -->
 ```
-PHASE:        Phase 1 Qiming batch 200 running (case 1/199, personal key)
-已完成:       9×200 report committed (36ef9e7c91, verified on remote) · canary PASSED (astropy-12907, 2231B patch, 510k tok) · glue git_patch fix · gw_proxy 9108 personal key running · 10-way report script prepared (gen_report_10way_200.py, commit fbbee141f4)
-当前动作:     wake1160 11:23: Qiming batch 200 running (PID 3179291, case 1/199 astropy-13033, 85 API calls, 957k tok total, personal key port 9108, 0.96M/100M=0.96% budget, last API call 11:23:16, 9 calls in 5min window = healthy)
+PHASE:        Phase 1 Qiming batch 200 running (case 3/199, personal key)
+已完成:       9×200 report committed (36ef9e7c91, verified on remote) · canary PASSED + cleaned (astropy-12907, 1753B patch, 510k tok) · case 2 done (astropy-13033, TIMEOUT 2180B patch, 397k tok) · glue git_patch fix · gw_proxy 9108 personal key running · 10-way report script prepared (gen_report_10way_200.py, commit fbbee141f4)
+当前动作:     wake1161 11:30: Qiming batch 200 running (PID 3179291, case 3/199 astropy-13236, 133 API calls, 1.51M tok total, personal key port 9108, 1.51M/100M=1.51% budget, last API call 11:30:11, healthy)
 下一步:       monitor batch progress → when 200/200 done → eval (workers=8) → run gen_report_10way_200.py → 10×200 report
 阻塞:         无
 ERROR_COUNT:  0
 ```
+
+## wake1161 11:30 · Qiming batch healthy, canary patch cleaned
+
+- **Phase 0 COMPLETE** (unchanged): 9×200 report committed (36ef9e7c91), verified on remote.
+- **Phase 1 Qiming batch RUNNING** (PID 3179291, started 10:54:43):
+  - 2/200 predictions done: canary (astropy-12907, cleaned) + case 2 (astropy-13033, TIMEOUT rc=-1, 2180B real patch)
+  - Case 3 (astropy-13236) started 11:27:03, ~3 min in, actively making API calls
+  - gw_proxy :9108 personal key healthy (HTTP 200, no 429), 1.51M/100M = 1.51% budget
+  - 133 API calls logged, last call 11:30:11 → healthy, not stuck
+  - Canary patch cleaned: stripped leaked `.qiming.json.bak` diff (pre-fix canary had Qiming config in patch; now 1753B clean patch with real fix `1`→`right` + regression test)
+  - Case 2 TIMEOUT but produced real patch (astropy/timeseries/core.py modification) — will be eval'd normally
+  - ETA: ~20-32 min/case × 197 remaining = ~66-106h at 1 worker (day mode, personal key only)
+- **Phase 2 prep**: 10-way report script `gen_report_10way_200.py` committed (fbbee141f4). Ready to run once batch + eval complete.
+- **Next**: monitor batch → 200/200 → eval (workers=8) → `python3 gen_report_10way_200.py` → commit + push 10×200 report
 
 ## wake1160 11:23 · Qiming batch healthy, 10-way report script prepared
 
