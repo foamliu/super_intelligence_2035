@@ -1,6 +1,6 @@
-WAITING: 0 — **🟢 训练健康(iter=447066/700k·loss avg20=1.502·grad-norm avg20=0.086·lr=1e-3·loss-scale=1.0·step~8s·0NaN·0Skip·batch=256·.12 8×65-100%/75GB+.29 8×91-100%/75GB·ckpt=446000✅·next ckpt=448000(~934步×8s≈2.1h→~05:30)·L1+L2 autoqueue alive(done 440k·下次450k)·SVG✅+S2健康✅)**
+WAITING: 0 — **🟢 训练健康(iter=447110/700k·loss=1.502·grad-norm=0.093·lr=1e-3·loss-scale=1.0·step~7.9s·0NaN·0Skip·batch=256·.12 8×96-100%/75GB+.29 8×96-100%/75GB·ckpt=446000✅·next ckpt=448000(~890步×8s≈2h→~05:35)·L1+L2 autoqueue alive(done 440k·下次450k)·SVG✅+S2健康✅)**
 
-> 📋 **#288000 心跳（03:35·12-11）· ✅ 训练健康·iter=447066/700k(TB step=447066·lm loss avg20=1.502359·grad-norm avg20=0.086397·lr=0.001·loss-scale=1.0·step~8s·0NaN·0Skip·batch-size=256·43066采样点)** · .12 8×65-100%/75GB + .29 8×91-100%/75GB(16GPU全活) · L1 autoqueue(PID3110126 alive·3d13h·done 440k·sleeping 300s→下次450k) · L2 autoqueue(PID2611414 alive·1d13h·done 440k·sleeping 300s→下次450k) · **ckpt=446000(✅01:05落盘)** · next ckpt=448000(~934步×8s≈2.1h→~05:30) · next eval=450k(~10:00) · SVG修复✅+S2健康检查✅(两用户令已闭合) · ETA~2027-01-03 · **下轮**:监控训练等448k ckpt落盘→450k L1+L2 eval
+> 📋 **#289000 心跳（03:40·12-11）· ✅ 训练健康·iter=447110/700k(TB step=447110·lm loss=1.502482·grad-norm=0.093·lr=0.001·loss-scale=1.0·step~7.9s·0NaN·0Skip·batch-size=256)** · .12 8×96-100%/75GB + .29 8×96-100%/75GB(16GPU全活) · L1 autoqueue(PID3110126 alive·done 440k·sleeping 300s→下次450k) · L2 autoqueue(PID2611414 alive·done 440k·sleeping 300s→下次450k) · **ckpt=446000(✅01:05落盘)** · next ckpt=448000(~890步×8s≈2h→~05:35) · next eval=450k(~10:00) · SVG修复✅+S2健康检查✅(两用户令已闭合) · ETA~2027-01-03 · **下轮**:监控训练等448k ckpt落盘→450k L1+L2 eval
 
 > 📋 **#287000 心跳（03:24·12-11）· ✅ 训练健康·iter=447040/700k(TB step=447040·lm loss avg20=1.504319·grad-norm avg20=0.101359·lr=0.001·loss-scale=1.0·step~8s·0NaN·0Skip·batch-size=256·43040采样点)** · .12 8×85-100%/75GB + .29 8×92-100%/75GB(16GPU全活) · L1 autoqueue(PID3110126 alive·done 440k·sleeping 300s→下次450k) · L2 autoqueue(PID2611414 alive·done 440k·sleeping 300s→下次450k) · **ckpt=446000(✅01:05落盘)** · next ckpt=448000(~960步×8s≈2.1h→~05:30) · next eval=450k(~10:00) · SVG修复✅+S2健康检查✅(两用户令已闭合) · ETA~2027-01-03 · **下轮**:监控训练等448k ckpt落盘→450k L1+L2 eval → 已归档
 
@@ -54,8 +54,8 @@ WAITING: 0 — **🟢 训练健康(iter=447066/700k·loss avg20=1.502·grad-norm
 
 > 📋 **#5300 心跳（13:24·12-07）· ✅ S1/S2 重叠.npy文档级实测任务闭合** · 实测重叠=4.1850%(3,749,783/89.6M) · 45 wrapping分片 · 逐类web 1.14%/code 0.07%/math 18.51% · vs #4221旧52.16%→降幅48.0pp · **交付**：reports/s1s2_overlap_measured_9src_cursor.json + report_..._zh.html(22KB) + pretrain/measure_s1s2_overlap_npy.py
 
-## 进度快照（#288000 · 2026-12-11 03:35）· WAITING=0
-**production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · iter=447066/700000(TB step=447066·loss avg20=1.5024·grad-norm avg20=0.0864·lr=0.001·loss-scale=1.0·step~8s·0NaN·0Skip·batch=256) · 16GPU全活(.12 8×65-100%/75GB + .29 8×91-100%/75GB) · 拓扑核验:master_addr=10.239.2.12·.12=node_rank0·.29=node_rank1·blockwise FP8·flash · **ckpt=446000(✅01:05落盘)** · next=448000(~934步×8s≈2.1h→~05:30)
+## 进度快照（#289000 · 2026-12-11 03:40）· WAITING=0
+**production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · iter=447110/700000(TB step=447110·loss=1.502·grad-norm=0.093·lr=0.001·loss-scale=1.0·step~7.9s·0NaN·0Skip·batch=256) · 16GPU全活(.12 8×96-100%/75GB + .29 8×96-100%/75GB) · 拓扑核验:master_addr=10.239.2.12·.12=node_rank0·.29=node_rank1·blockwise FP8·flash · **ckpt=446000(✅01:05落盘)** · next=448000(~890步×8s≈2h→~05:35)
 **S1/S2 重叠 .npy 实测**：**✅ 已闭合(#5300·12-07令)** · .npy文档级实测重叠=4.1850%(3,749,783/89.6M) · 45 wrapping分片 · vs #4221旧52.2%降幅48.0pp/92.0%相对 · 交付: reports/s1s2_overlap_measured_9src_cursor.json + report_..._zh.html
 **ETA（口径定稿 2026-12-07 用户令）**：≈ **2027-01-03** · 剩余 ~252,934 step × 8 s ≈ 23.4 天 · 旧口径 `2026-12-25` 作废
 
