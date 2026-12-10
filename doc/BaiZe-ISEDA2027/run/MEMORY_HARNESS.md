@@ -1,54 +1,64 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-<!-- HEALTH: Phase 0 DONE (report pushed 7011aeca2a). 429-poison rerun 6 arms active, ~505 remaining. ETA ~24h. Next: 09:30 day-mode switch → continue rerun → re-eval+update report → Phase 1 Qiming. -->
+<!-- HEALTH: Eval arms 0-6 done (arm6=126 not 89!), arm7 running. Rerun 500 poison remaining. Qiming canary running on port 9107. Report 7011aeca2a has WRONG arm6=89 → must update after eval completes. Next: eval arm7+8 → update report → check canary → batch Qiming. -->
 ```
-PHASE:        9×200 run3 · Phase-0 COMPLETE (report pushed) + 429-POISON RERUN (6 arms, ~505 remaining)
-已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS · 9×200 predict 200/200 all arms · 9-arm eval ALL DONE (63/65/105/55/118/83/89/70/59) · report_harness_9way_200_run3_zh.html PUSHED (commit 7011aeca2a, verified origin/main) · ablation_9way_200_run3_summary.json PUSHED
-当前动作:     wake1146 07:58: Phase 0 report committed+pushed+verified. Rerun 6 run_single procs active (arms 0,1,3,5,7,8). gw_proxy ports 9100-9105 (project key) active (age 74-198s); port 9106 (personal key) stuck on 429 (age 919s). 505 infra-poison remaining.
-下一步:       09:30 day-mode switch → reduce to 3 arms (2 project + 1 personal) → continue rerun → after rerun complete: re-eval changed arms → update report → Phase 1 Qiming
-阻塞:         无（rerun=API via gw_proxy; 505 cases / ~21 cases/h night rate ≈ 24h ETA）
+PHASE:        9×200 run3 · EVAL IN PROGRESS (arm7 running) + 429-POISON RERUN (500 remaining) + QIMING CANARY RUNNING
+已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS · 9×200 predict 200/200 all arms · eval arms 0-6 done (63/65/105/55/118/83/126) · report pushed 7011aeca2a BUT arm6=89 is WRONG (actual=126) → must re-gen after eval completes · Qiming: Bun installed, cloned, bun test 71/71 pass, typecheck BLOCKED (Node.js too old for tsc 5.9.3), canary running
+当前动作:     wake1148 08:14: eval arm7 running (started 08:09). Rerun 7 arms active, 500 poison remaining. Qiming canary (astropy__astropy-12907) running on gw_proxy port 9107 (started 08:11).
+下一步:       eval arm7+8 complete → re-gen report with correct arm6=126 → commit+push → check canary result → if pass: batch Qiming 200 cases → 10×200 report
+阻塞:         无（eval=local docker; rerun=API via gw_proxy; canary=API via gw_proxy:9107）
 ERROR_COUNT:  0
 ```
 
-## ✅ wake1146 07:58 · Phase 0 COMPLETE: 9×200 report pushed (7011aeca2a); rerun 6 arms, ~505 infra-poison remaining
+## wake1148 08:14 · Eval arm7 running (arm6=126 not 89!) + rerun 500 poison + Qiming canary started
 
 - **Eval progress** (eval_all_arms_run3.sh, PID 1272631):
-  | arm | status | resolved | 
+  | arm | status | resolved |
   |:--|:--|:--|
   | 0 | DONE 06:52 | 63 |
   | 1 | DONE 07:03 | 65 |
   | 2 | DONE 07:18 | 105 |
   | 3 | DONE 07:27 | 55 |
   | 4 | DONE 07:42 | 118 |
-  | 5 | running (docker eval, 8 containers, started 07:42) | — |
-  | 6-8 | queued | — |
-  - ETA: ~15min/arm × 4 remaining = ~08:42
+  | 5 | DONE 07:53 | 83 |
+  | 6 | DONE 08:09 | **126** (NOT 89 as prev reported!) |
+  | 7 | running (started 08:09) | — |
+  | 8 | queued | — |
+  - ⚠️ Pushed report (7011aeca2a) has arm6=89 → WRONG, must re-gen after eval arm7+8 done
+  - ETA: ~15min/arm × 2 = ~08:40
 
-- **Rerun status** (7 arms, restart_rerun_run3.sh):
+- **Rerun status** (7 arms, restart_rerun_run3.sh, PID 296801):
   - 7 run_single.py processes active (arms 0,1,2,3,5,7,8)
-  - 429-poison remaining (empty patch + no API usage): arm0=96 arm1=91 arm2=29 arm3=101 arm4=12 arm5=65 arm6=0 arm7=47 arm8=73 = **~514 total**
-  - Last API calls: arm2=20s, arm5=108s, arm3=287s (active); arm0=816s, arm1=1334s, arm7=827s (processing long cases, timeout=1800s)
-  - gw_proxy: 7 processes on ports 9100-9106, all alive
-  - Token budget: project key 38.9M/500M (7.8%), personal key 8.6M/100M (8.6%)
-  - ETA: ~24h (514 cases / ~21 cases/h night rate with 7 arms)
+  - 429-poison remaining: arm0=95 arm1=90 arm2=28 arm3=99 arm4=12 arm5=61 arm6=0 arm7=45 arm8=70 = **500 total**
+  - gw_proxy: 7 processes on ports 9100-9106, all alive (HTTP 403 on /health is normal — proxy only serves /v1/*)
+  - Token budget: project key 19.1M/500M (3.8%), personal key 3.5M/100M (3.5%)
+  - ETA: ~24h (500 cases / ~21 cases/h night rate with 7 arms)
 
-- **09:30 day-mode switch**: reduce rerun from 7→3 arms (2 project + 1 personal). Kill 4 project-key rerun procs (keep arms with most pending: arm3=101, arm0=96, arm1=91), keep arm2 (personal key) + 2 project-key arms.
+- **Phase 1 Qiming prep** (started by wake1080):
+  - Bun 1.4.5 installed at `~/.bun/bin/bun` ✅
+  - Qiming cloned at `/nas_train/app.e0031982/code/Qiming` with node_modules ✅
+  - `bun test`: 71 pass, 0 fail ✅
+  - `bun run typecheck`: BLOCKED — system Node.js too old for TypeScript 5.9.3 (`??` operator not supported). Not a Qiming code issue; bun runtime works fine.
+  - Glue script `run_qiming_predict.py` committed (0fe4966c5f) ✅
+  - gw_proxy on port 9107 started (project key, HTTP 200) ✅
+  - **Canary running**: `astropy__astropy-12907` on gw_proxy:9107, started 08:11, PID 3951363. Timeout 1800s.
+  - Next: check canary result → if pass (non-empty patch + usage) → batch 200 cases
 
-- **Phase 0 report plan**: once eval finishes all 9 arms (~08:42) → run `gen_report_9way_200_run3.py` → commit+push+verify (`git show origin/main:<path>`) → continue rerun → re-eval+update after rerun → Phase 1 Qiming
+- **09:30 day-mode switch**: reduce rerun from 7→3 arms (2 project + 1 personal per user令 09:3x). Keep arms with most pending. Qiming canary/batch continues on port 9107 (project key).
 
 - **Prediction stats** (200/200 all arms, nonempty/empty):
-  | arm | nonempty | empty | 429-poison(no-usage) | ability_fail(has-usage) |
+  | arm | nonempty | empty | 429-poison | ability_fail |
   |:--|:--|:--|:--|:--|
-  | 0 | 101 | 99 | 96 | 3 |
-  | 1 | 105 | 95 | 91 | 4 |
-  | 2 | 170 | 30 | 29 | 1 |
-  | 3 | 99 | 101 | 101 | 0 |
+  | 0 | 101 | 99 | 95 | 4 |
+  | 1 | 105 | 95 | 90 | 5 |
+  | 2 | 171 | 29 | 28 | 1 |
+  | 3 | 100 | 100 | 99 | 1 |
   | 4 | 188 | 12 | 12 | 0 |
-  | 5 | 131 | 69 | 65 | 4 |
+  | 5 | 131 | 69 | 61 | 8 |
   | 6 | 199 | 1 | 0 | 1 |
-  | 7 | 149 | 51 | 47 | 4 |
-  | 8 | 121 | 79 | 73 | 6 |
+  | 7 | 150 | 50 | 45 | 5 |
+  | 8 | 124 | 76 | 70 | 6 |
 
 > 📦 wake1144~wake1068 心跳原文 → daily-memories-harness/
 
