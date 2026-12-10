@@ -1,16 +1,27 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 1
-<!-- HEALTH: 2026-12-11 02:02: eval_doubao_10x100.sh 运行中 arm0 DONE(55) arm1 DONE(63) arm2 进行中(01:54:46起,已~6.5min)。实测速率~10min/臂(arm0 11.3min arm1 9.8min)。剩8臂(arm2-9) ⇒ eval 收口点估~03:15(乐观02:45/悲观04:30) + report ~03:20。B1/B2 02:01 实扫绿(arm4-7 plugin.ready=100/run_commands=0/deny>0; arm8 audit=0)。gate=VERIFIED。WAITING:1=eval running(30min轮询)。下一步:eval收口→gen_report_10way自动生成→检查→commit。 -->
+<!-- HEALTH: 2026-12-11 02:06: eval_doubao_10x100.sh 运行中 arm0 DONE(55) arm1 DONE(63) arm2 DONE(52) arm3 进行中(02:04:25起,~1.5min)。实测速率~10min/臂(arm0 11.3min arm1 9.8min arm2 9.6min)。剩7臂(arm3-9) ⇒ eval 收口点估~03:15(乐观02:45/悲观04:30) + report ~03:20。B1/B2 02:06 实扫绿(arm4-7 audit=100/100/100/100; arm8 audit=0)。gate=VERIFIED。WAITING:1=eval running(30min轮询)。下一步:eval收口→gen_report_10way自动生成→检查→commit。 -->
 <!-- ⚠️ 历史 policy 口径作废（2026-12-10）：arm4-7 修复前 policy 引擎未加载(轴1,缺 CLINE_REQUIRED_PLUGINS)、arm8 误带 policy(轴2)。run3/run1/run2 的 policy 结论全部作废，已加 INVALID 水印。以 10×100 修复后重跑为准。RCA: reports/report_harness_policy_config_rca_zh.html（已 VERIFIED） -->
 ```
-PHASE:        Phase 4 · eval_doubao_10x100.sh running (arm0/1 DONE, arm2进行中) + policy修复 VERIFIED
+PHASE:        Phase 4 · eval_doubao_10x100.sh running (arm0/1/2 DONE, arm3进行中) + policy修复 VERIFIED
 已完成:       Step1 kill · Step2 policy fix · Step3 predict 1000/1000 · RCA v1/v2/v3(VERIFIED) · 防再犯①-⑤ · B1-B6全绿(落盘policy_evidence_10x100.json gate=VERIFIED) · B4 case级负例(policy_negative_test.py+ABORT)
-当前动作:     wake1238 02:02: 只读监测 eval。arm0 DONE(55) arm1 DONE(63) arm2 进行中(01:54:46起,~6.5min)。两时点计数 T0=01:54:54(arm0/1 done) T1=02:01:15(无新臂收口) 一致于~10min/臂。B1/B2 02:01 实扫绿。gate=VERIFIED。predict 已 1000/1000 收口，无需再报 predict ETA。
-下一步:       等 eval 8 臂收口 → gen_report_10way_doubao_pro_100.py 自动生成 → 检查报告 → commit+push
-阻塞:         无（eval 后台运行，剩~75min）
+当前动作:     wake1239 02:06: 只读监测 eval。arm0 DONE(55) arm1 DONE(63) arm2 DONE(52) arm3 进行中(02:04:25起,~1.5min)。两时点计数 T0=01:54:54(arm0/1 done) T1=02:04:24(arm2 done) 速率~10min/臂。B1/B2 02:06 实扫绿(arm4-7 audit=100/100/100/100; arm8 audit=0)。gate=VERIFIED。predict 已 1000/1000 收口，无需再报 predict ETA。
+下一步:       等 eval 7 臂收口 → gen_report_10way_doubao_pro_100.py 自动生成 → 检查报告 → commit+push
+阻塞:         无（eval 后台运行，剩~70min）
 ERROR_COUNT:  0
 ```
+
+## wake1239 02:06 · 只读监测 eval（arm0/1/2 DONE, arm3 进行中）+ 报 eval ETA + 实扫 B1/B2
+
+- 只读监测，不打断 eval。T 实测 02:05:55：arm0 DONE resolved=55（01:44:57）、arm1 DONE resolved=63（01:54:45）、arm2 DONE resolved=52（02:04:24）、arm3 进行中（02:04:25 起，`run_evaluation` 子进程活跃，`ablate_3_doubao10x100`）。
+- **两时点计数（近 30min）**：T0=01:54:54（arm0/1 done，arm2 刚起）→ T1=02:04:24（arm2 DONE）。命令 `grep -E 'arm[0-9].*(resolved|starting eval)' harness/logs_doubao_pro/eval_doubao_10x100.log`。arm2 wall=9.6min，与 arm0 11.3min / arm1 9.8min 一致 ⇒ 平均 ~10min/臂。
+- **eval ETA（点估计）**：剩 7 臂（arm3-9，含 arm9 qiming）⇒ 收口点估 **~03:15 Dec 11**（乐观 02:45 若各臂 ~7min / 悲观 04:30 若触 1800s 超时）。report（`gen_report_10way_doubao_pro_100.py`，eval 收口后自动）+3-5min ⇒ 整体 **~03:20**。
+- **证据 B1/B2 本轮实扫（02:06）**：
+  - **B1 GREEN**：arm4-7 audit 文件各 100（`grep -l ablate_{4,5,6,7}_doubao10x100 /tmp/zhulong_policy_*/policy_audit.ndjson | wc -l`=100/100/100/100）。
+  - **B2 GREEN**：arm8 audit=0（`grep -l ablate_8_doubao10x100 /tmp/{zhulong,cline}_policy_*/policy_audit.ndjson | wc -l`=0）。
+  - B3-B6 原样绿（见 policy_evidence_10x100.json gate=VERIFIED）。用户令 A（ETA）predict 已 1000/1000 收口无需再报；本轮报 eval ETA 如上。
+- **Next**：继续 30min 轮询监测 eval 收口 → gen_report 自动生成 → 检查 → commit+push。WAITING:1（eval running）。
 
 ## wake1238 02:02 · 只读监测 eval（arm2 进行中 ~6.5min）+ 报 ETA 证据（B1/B2 实扫）
 
