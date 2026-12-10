@@ -1,6 +1,8 @@
-WAITING: 1 — **🟢 训练长跑健康(iter≈440507/700k·step~7.8-8.3s·loss1.48·0NaN·.12 8×91-100%/75GB·.29 8×96-100%/75GB·ckpt=440000·L1 440k eval运行中(llama-server PID3058361@11:55·step5/6·~63min·results dir空·ETA~13:20)·L2 440k gsm8k运行中(47/100·acc=0/47=0.0%·CPU~71s/prob·ETA~14:00)·L1 430k=56.38%·L2 430k=18.17%·ETA~2027-01-03·下轮:监控440k L1+L2 eval进度**
+WAITING: 1 — **🟢 训练长跑健康(iter≈440560/700k·step~7.8-8.6s·0NaN·.12 8×96-100%/75GB·.29 8×100%/75GB·ckpt=440000·L1 440k eval运行中(llama-server PID3058361@11:55·health=ok·8task×limit100·results dir空·ETA~13:20)·L2 440k gsm8k运行中(53/100@13:03·acc=0/53=0.0%·CPU~71s/prob·ETA~14:00)·L1 430k=56.38%·L2 430k=18.17%·ETA~2027-01-03·下轮:监控440k L1+L2 eval进度**
 
-> 📋 **#199000 心跳（12:58·12-10）· ✅ 训练健康·iter≈440507/700k(TB step=440507·loss1.4835·grad-norm0.0785·lr1e-3·step avg=7.8-8.3s·0NaN·0OOM)** · .12 8×91-100%/75GB(torchrun PID2003902) · .29 8×96-100%/75GB(ssh确认) · L1 autoqueue(PID3110126 alive·440k eval RUNNING step5/6@11:55·llama-server PID3058361 health=ok elapsed~63min·results dir仍空·8task×limit100·ETA~13:20) · L2 autoqueue(PID2611414 alive·**440k gsm8k RUNNING 47/100@12:58**·CPU HF直跑~71s/prob·acc=0/47=0.0%·ETA~14:00) · **ckpt=440000(11:52落盘✅)** · next ckpt=442000(~16:15) · L1 trend:410k=59.00%→420k=59.38%→430k=56.38% · L2 trend:410k=18.17%→420k=21.0%→430k=18.17% · S1S2 overlap=4.1850% · ETA~2027-01-03 · **下轮**:监控440k L1+L2 eval进度
+> 📋 **#200000 心跳（13:05·12-10）· ✅ 训练健康·iter≈440560/700k(step~7.8-8.6s·0NaN·0OOM)** · .12 8×96-100%/75GB(torchrun PID2003902) · .29 8×100%/75GB(ssh确认) · L1 autoqueue(PID3110126 alive·440k eval RUNNING@11:55·llama-server PID3058361 health=ok elapsed~70min·gguf_lmeval PID3072191 alive·8task×limit100·results dir仍空·ETA~13:20) · L2 autoqueue(PID2611414 alive·**440k gsm8k RUNNING 53/100@13:03**·CPU HF直跑+mamba ref fallback~71s/prob·acc=0/53=0.0%·ETA~14:00) · **ckpt=440000(11:52落盘✅)** · next ckpt=442000(~16:15) · L1 trend:410k=59.00%→420k=59.38%→430k=56.38% · L2 trend:410k=18.17%→420k=21.0%→430k=18.17% · S1S2 overlap=4.1850% · ETA~2027-01-03 · **下轮**:监控440k L1+L2 eval进度
+
+> 📋 **#199000 心跳（12:58·12-10）· ✅ 训练健康·iter≈440507/700k(TB step=440507·step avg=7.8-8.3s·0NaN·0OOM)** · .12 8×91-100%/75GB · .29 8×96-100%/75GB · L1 440k eval RUNNING(llama-server health=ok elapsed~63min) · L2 440k gsm8k 47/100 acc=0.0% · ckpt=440000 · ETA~2027-01-03 → 已归档
 
 > 📋 **#198000 心跳（12:50·12-10）· ✅ 训练健康·iter≈440450/700k(step~7.7s·loss~1.53·0NaN·0OOM)** · .12 8×59-100%/75GB · .29 8×100%/75GB · L1 440k eval RUNNING · L2 gsm8k 43/100 acc=0.0% · ckpt=440000 · ETA~2027-01-03 → 已归档
 
@@ -45,23 +47,23 @@ WAITING: 1 — **🟢 训练长跑健康(iter≈440507/700k·step~7.8-8.3s·loss
 
 > 📦 **#4200~#4085（2026-12-03~05, 600k专项21轮 iter 390610→410920）** → 已归档 daily-memories/2026-12-{02,03,04,05}.md。**结论**：600k BLOCKED(根因=DATA BLEND)·P0-1 packing=100%证伪data-blend主因·torch 2.9→2.8+cu129回退完成。
 
-## 进度快照（#199000 · 2026-12-10 12:58）· WAITING=1
-**production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · iter≈440507/700000(TB step=440507·step~7.8-8.3s·0NaN·0OOM) · 16GPU全活(.12 8×91-100%/75GB + .29 8×96-100%/75GB) · 拓扑核验:master_addr=10.239.2.12·.12=node_rank0·.29=node_rank1·blockwise FP8·flash · **ckpt=440000(11:52落盘✅)**
+## 进度快照（#200000 · 2026-12-10 13:05）· WAITING=1
+**production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · iter≈440560/700000(step~7.8-8.6s·0NaN·0OOM) · 16GPU全活(.12 8×96-100%/75GB + .29 8×100%/75GB) · 拓扑核验:master_addr=10.239.2.12·.12=node_rank0·.29=node_rank1·blockwise FP8·flash · **ckpt=440000(11:52落盘✅)**
 **S1/S2 重叠 .npy 实测**：**✅ 已闭合(#5300·12-07令)** · .npy文档级实测重叠=4.1850%(3,749,783/89.6M) · 45 wrapping分片 · vs #4221旧52.2%降幅48.0pp/92.0%相对 · 交付: reports/s1s2_overlap_measured_9src_cursor.json + report_..._zh.html
-**ETA（口径定稿 2026-12-07 用户令）**：≈ **2027-01-03** · 剩余 ~259,493 step × 8.0 s ≈ 24.0 天 · 旧口径 `2026-12-25` 作废
+**ETA（口径定稿 2026-12-07 用户令）**：≈ **2027-01-03** · 剩余 ~259,440 step × 8.0 s ≈ 24.0 天 · 旧口径 `2026-12-25` 作废
 
 **L2 六集 eval（12-07令·每整万ckpt·limit=100）**：
 - **@410k ✅ COMPLETE**: Avg=18.17% · gsm8k=8.0%·math=4.0%·humaneval=18.0%·mbpp=0.0%·bbh=57.0%·mmlu=22.0%
 - **@420k ✅ COMPLETE**: Avg=21.0% · gsm8k=4.0%·math=4.0%·humaneval=24.0%·mbpp=2.0%·bbh=64.0%·mmlu=28.0% · vs 410k +2.83pp
 - **@430k ✅ COMPLETE**: Avg=18.17% · gsm8k=1.0%·math=5.0%·humaneval=21.0%·mbpp=0.0%·bbh=60.0%·mmlu=22.0% · vs 420k −2.83pp(回到410k水平·limit=100噪声大)
 
-**L1 eval**：L1 autoqueue(PID3110126 alive·440k eval RUNNING step5/6@11:55·llama-server PID3058361 health=ok elapsed~63min·results dir仍空·8task×limit100·ETA~13:20) · **410k=59.00%** · **420k=59.38%** · **@430k ✅ COMPLETE Avg=56.38%**(arc_ch=32%/arc_e=60%/boolq=58%/hellaswag=52%/obqa=37%/piqa=75%/sciq=80%/winogrande=57% · ↓3.0pp vs 420k · S2 data shift code/math↑ 语言/知识↓)
+**L1 eval**：L1 autoqueue(PID3110126 alive·440k eval RUNNING@11:55·llama-server PID3058361 health=ok elapsed~70min·gguf_lmeval PID3072191 alive·results dir仍空·8task×limit100·ETA~13:20) · **410k=59.00%** · **420k=59.38%** · **@430k ✅ COMPLETE Avg=56.38%**(arc_ch=32%/arc_e=60%/boolq=58%/hellaswag=52%/obqa=37%/piqa=75%/sciq=80%/winogrande=57% · ↓3.0pp vs 420k · S2 data shift code/math↑ 语言/知识↓)
 
-**L2 eval**：L2 autoqueue(PID2611414 alive·440k gsm8k RUNNING 47/100@12:58·CPU HF直跑+mamba ref fallback~71s/prob·acc=0/47=0.0%·不拖训练) · @410k=18.17%·@420k=21.0%·@430k=18.17%
+**L2 eval**：L2 autoqueue(PID2611414 alive·440k gsm8k RUNNING 53/100@13:03·CPU HF直跑+mamba ref fallback~71s/prob·acc=0/53=0.0%·不拖训练·ETA~14:00) · @410k=18.17%·@420k=21.0%·@430k=18.17%
 
 **当前数据口径**: TSV=`configs/blend_s2_preblend.tsv`(9src) · cursor=`cursor_offsets_350k_120shard.json` · 9src/120shard/web40/code40/math20
 
-**下一步**: 监控440k L1+L2 eval进度（L1 ~11:55启动·ETA~13:20 | L2 gsm8k 47/100·ETA~14:00）
+**下一步**: 监控440k L1+L2 eval进度（L1 ~11:55启动·ETA~13:20 | L2 gsm8k 53/100·ETA~14:00）
 
 ---
 
