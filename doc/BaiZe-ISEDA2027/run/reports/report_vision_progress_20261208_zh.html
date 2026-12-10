@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vision 线进展报告 · 2026-12-10（v139 · P8 GRPO 训练中 · GPU7 · step ~59/300 (est · 无新 log 自 22:29 · step time 增至 ~145s/step) · reward 0.775@step50 · adapter saved@50 · loss=0.0 结构限制）</title>
+<title>Vision 线进展报告 · 2026-12-10（v140 · P8 GRPO 训练中 · GPU7 · step 60/300 logged · reward 0.550@step60 · 98.6s/step avg · ~step 72 est · ETA ~05:15 · loss=0.0 结构限制）</title>
 <style>
 :root{
   --bg:#0d1117; --card:#161b22; --border:#30363d; --text:#c9d1d9;
@@ -50,7 +50,7 @@ tr:hover{background:rgba(88,166,255,0.06)}
 
 <h1>Vision 线进展报告</h1>
 <div class="subtitle">
-  生成时间：2026-12-10 22:4x（v139 · <strong>P8 GRPO 训练中</strong> · GPU7 · PID 3934064 · step ~59/300 (est · 无新 log 自 22:29 · step time 从 ~101s/step 增至 ~145s/step · GRPO 生成变长导致减速) · ETA 修正 ~08:30 · reward <strong>0.775@step50</strong>（step 30-40 低谷 0.3 后回升） · exact=0.75@step50 · adapter saved@step50 · loss=0.0（结构限制·ref=logprobs.detach 导致 ratio=1.0 退化 REINFORCE） · 从 P7 adapter 继续 · shaped reward · G=4 · lr=1e-5 · watcher PID 4024531） ·
+  生成时间：2026-12-10 22:5x（v140 · <strong>P8 GRPO 训练中</strong> · GPU7 · PID 3934064 · step 60/300 logged（reward=0.550 · exact=0.500 · 98.6s/step avg · steps 51-60 实际 87.3s/step） · 当前 ~step 72/300 (est) · ETA ~05:15 · reward <strong>0.775@step50 → 0.550@step60</strong>（step 30-40 低谷 0.3 后震荡） · exact=0.50@step60 · adapter saved@step50 · loss=0.0（结构限制·ref=logprobs.detach 导致 ratio=1.0 退化 REINFORCE） · 从 P7 adapter 继续 · shaped reward · G=4 · lr=1e-5 · watcher PID 4024531） ·
   模型：Qwen3.5-2B（多模态 VLM） ·
   GPU：.17 GPU6-7 ·
   评测服务：:30001（基线 VQA）/ :30008（P4-selective eval） ·
@@ -578,7 +578,7 @@ tr:hover{background:rgba(88,166,255,0.06)}
 <!-- 12. 阻塞与下一步 -->
 <h2>12. 阻塞与下一步</h2>
 <div class="card">
-  <div class="card-title">当前状态：P8 GRPO 训练中 step ~59/300 (est) · GPU7 · PID 3934064 · ~101→145s/step (减速) · ETA 修正 ~08:30 · reward 0.775@step50 · watcher PID 4024531 · 全实验 P0-P7 闭合 · 论文 clean compile ✅</div>
+  <div class="card-title">当前状态：P8 GRPO 训练中 step 60/300 logged · ~step 72 est · GPU7 · PID 3934064 · 98.6s/step avg（steps 51-60 实际 87.3s/step · v139 的 ~145s/step 减速估计有误） · ETA ~05:15 · reward 0.550@step60 · watcher PID 4024531 · 全实验 P0-P7 闭合 · 论文 clean compile ✅</div>
   <div class="positive" style="margin-bottom:14px">
     <strong>🎉 P7 eval 3-run = 82.5% ± 0%（99/120 × 3）—— 新高！</strong> Δ=+10.56pp vs P0（71.94%），Δ=+5.83pp vs P6（76.67%）。<strong>5 个 P6 退化技能全部回升</strong>：amplitude_pp 0%→50%（+50pp）、amplitude_read 25%→50%（+25pp）、duty_cycle 12.5%→25%（+12.5pp）、high_time_fraction 12.5%→25%（+12.5pp）、protocol_ack 14.3%→42.86%（+28.56pp）。同时 12 个技能维持 100%。<br>
     <strong>分层</strong>：L1=89.74%（35/39）、L2=70.73%（29/41）、L3=87.50%（35/40）。L3 从 P6 的 72.5% 提升至 87.50%（+15pp）。<br>
@@ -601,7 +601,7 @@ tr:hover{background:rgba(88,166,255,0.06)}
   </div>
   <table>
     <tr><th>阻塞项</th><th>状态</th><th>影响</th><th>预计解除</th></tr>
-    <tr><td>P8 GRPO 训练</td><td><span class="badge badge-yellow">🔄 训练中</span></td><td>step ~59/300 (est · 无新 log 自 22:29 · step time 从 101 增至 ~145s/step · GRPO 生成变长) · GPU7 · PID 3934064 · ETA 修正 ~08:30 · reward 0.775@step50（step 30-40 低谷 0.3 后回升） · exact=0.75@step50 · adapter saved@50 · watcher PID 4024531 自动 eval</td><td>~08:30</td></tr>
+    <tr><td>P8 GRPO 训练</td><td><span class="badge badge-yellow">🔄 训练中</span></td><td>step 60/300 logged（reward=0.550 · exact=0.500 · 98.6s/step avg） · ~step 72 est · GPU7 · PID 3934064 · ETA ~05:15 · adapter saved@50 · watcher PID 4024531 自动 eval</td><td>~05:15</td></tr>
     <tr><td>GPU6 被 posttrain survey 占用</td><td><span class="badge badge-gray">观察</span></td><td>posttrain Llama-3.2-3B survey PID 3779493 port 8096</td><td>非 vision 线进程，不碰</td></tr>
     <tr><td>BaiZe-MLLM 训完</td><td><span class="badge badge-gray">等待</span></td><td>正式基座未就绪，当前用 Qwen3.5-2B 替身</td><td>未知（不在 vision 线控制内）</td></tr>
   </table>
@@ -611,8 +611,8 @@ tr:hover{background:rgba(88,166,255,0.06)}
     <tr><th>#</th><th>任务</th><th>触发条件</th><th>预计耗时</th></tr>
     <tr><td>1</td><td><strong>✅ P7 eval 3-run 完成 + McNemar</strong>——82.5%±0% ✅ · vs P0 p=1.3e-5 ✅ · vs P6 p=0.065 NS(双尾) / p=0.033 SIG(单尾)</td><td>已完成</td><td>—</td></tr>
     <tr><td>2</td><td><strong>✅ 论文回填 P7 行</strong>——6_domain_rl.tex 表 + 叙事 + clean compile 0 undefined 0 error</td><td>已完成</td><td>—</td></tr>
-    <tr><td>3</td><td><strong>🔄 P8 GRPO</strong>——shaped reward · G=4 · 300 steps · 从 P7 adapter 继续 · step ~59/300 (est) · ETA 修正 ~08:30 · reward 0.775@step50 · step time 减速 ~145s/step</td><td>训练中</td><td>~08:30</td></tr>
-    <tr><td>4</td><td>P8 eval 3-run + McNemar vs P7/P0 + 报告/论文更新（watcher 自动执行）</td><td>P8 完成后（ETA ~08:30）</td><td>~1h</td></tr>
+    <tr><td>3</td><td><strong>🔄 P8 GRPO</strong>——shaped reward · G=4 · 300 steps · 从 P7 adapter 继续 · step 60/300 logged · ~step 72 est · ETA ~05:15 · reward 0.550@step60 · 98.6s/step avg</td><td>训练中</td><td>~05:15</td></tr>
+    <tr><td>4</td><td>P8 eval 3-run + McNemar vs P7/P0 + 报告/论文更新（watcher 自动执行）</td><td>P8 完成后（ETA ~05:15）</td><td>~1h</td></tr>
     <tr><td>5</td><td>token 选择器实验（research 日报 12-10: arXiv:2612.13312 AI-Math-AI）</td><td>P8 完成后</td><td>~半天</td></tr>
     <tr><td>6</td><td>方案 A/F 升级（HSPICE/FineSim SPICE 仿真 → 真实模拟波形 → PNG）</td><td>需 SSH 隧道 + MCP 配置前置</td><td>~半天</td></tr>
   </table>
@@ -629,7 +629,7 @@ tr:hover{background:rgba(88,166,255,0.06)}
     8. <strong>P4-aug 与 P4-selective 互补</strong>：P4-aug 强在 L3（80.0%）/ duty_cycle（62.5%）/ high_time_fraction（37.5%）；P4-selective 强在 L1（84.62%）/ rise_edge（77.78%）/ fall_edge（100%）——<strong>P6 合并训练验证完成</strong>。<br>
     9. 所有主结果 <span class="cheat-badge">cheat_rate = 0</span>，反作弊合规。<br>
     10. <strong>🎉 P7 targeted SFT 3-run=82.5%±0%——新高</strong>：从 P6 adapter 继续训练 2,406 条针对性数据，5 个退化技能全部回升（amplitude_pp +50pp、protocol_ack +28.56pp、amplitude_read +25pp、duty_cycle +12.5pp、high_time_fraction +12.5pp），同时保留 P6 的 TOOL_ON 增益（12 技能维持 100%）。L3 从 72.5%→87.50%（+15pp）。<strong>McNemar（pass_rate, 3-run 最终, 双尾 exact binomial）</strong>：vs P0 Δ=+10.56pp b=45 c=12 p=1.3e-5 高度显著 ✅；vs P6 Δ=+5.83pp b=9 c=2 p=0.065 双尾不显著 / 单尾 p=0.033 方向性显著。距 Oracle 87.50% 仅剩 5pp gap。<br>
-    11. <strong>下阶段方向</strong>：① 3-run 完成后 McNemar vs P6/P0 + 论文回填 P7 行；② GRPO 改进（harder prompts / reward reshaping）；③ token 选择器实验（arXiv:2612.13312）；④ 方案 A/F 升级（HSPICE/FineSim 真实 SPICE 仿真波形）。
+    11. <strong>下阶段方向</strong>：① P8 GRPO eval 完成后 McNemar vs P7/P0 + 报告/论文更新；② token 选择器实验（arXiv:2612.13312）；③ 方案 A/F 升级（HSPICE/FineSim 真实 SPICE 仿真波形）。
   </div>
 </div>
 
@@ -804,7 +804,7 @@ tr:hover{background:rgba(88,166,255,0.06)}
 </div>
 
 <div class="footer">
-  Vision 线进展报告 · 生成于 2026-12-10 22:4x · v139（P8 GRPO 训练中 · step ~59/300 (est) · PID 3934064 · GPU7 · ~101→145s/step (减速) · ETA 修正 ~08:30 · reward 0.775@step50（step 30-40 低谷 0.3 后回升） · exact=0.75@step50 · adapter saved@50 · loss=0.0 结构限制 · watcher 监控中 · P7 论文回填完成 ✅ · 6_domain_rl.tex P7 行+叙事+Honest status · clean compile 0 undefined 0 error · P7 eval 3-run=82.5%±0% 🎉 · McNemar vs P0 p=1.3e-5 ✅ · vs P6 p=0.065 双尾NS/单尾p=0.033 · 5 退化技能全部回升 · 全实验闭合） ·
+  Vision 线进展报告 · 生成于 2026-12-10 22:5x · v140（P8 GRPO 训练中 · step 60/300 logged · ~step 72 est · PID 3934064 · GPU7 · 98.6s/step avg · ETA ~05:15 · reward 0.550@step60 · exact=0.50 · adapter saved@50 · loss=0.0 结构限制 · watcher 监控中 · P7 论文回填完成 ✅ · 6_domain_rl.tex P7 行+叙事+Honest status · clean compile 0 undefined 0 error · P7 eval 3-run=82.5%±0% 🎉 · McNemar vs P0 p=1.3e-5 ✅ · vs P6 p=0.065 双尾NS/单尾p=0.033 · 5 退化技能全部回升 · 全实验闭合） ·
   数据源：vision/waveform_vqa_bench/ + vision/vqa_tool/p5_runs/ + vision/vqa_tool/waveview_selftest/<br>
   遵守：负结果照写 · cheat_rate=0 · 跨口径不混比 · 证据三件套（口径+落盘+复现）
 </div>
@@ -933,13 +933,13 @@ tr:hover{background:rgba(88,166,255,0.06)}
 </div>
 
 <div class="card">
-  <div class="card-title">🔄 P8 GRPO 训练中（2026-12-10 20:53 启动 · PID 3934064 · step ~59/300 (est · 无新 log 自 22:29 · step time 增至 ~145s/step) · reward 0.775@step50 · adapter saved@50 · watcher 监控中）</div>
+  <div class="card-title">🔄 P8 GRPO 训练中（2026-12-10 20:53 启动 · PID 3934064 · step 60/300 logged · ~step 72 est · 98.6s/step avg · reward 0.550@step60 · adapter saved@50 · watcher 监控中）</div>
   <p><strong>P8 GRPO with shaped rewards</strong> — 从 P7 adapter（82.5%）继续训练，尝试用 RL 突破 SFT 平台。</p>
   <div class="metric-row">
     <div class="metric"><div class="label">基座 adapter</div><div class="value accent">P7 (82.5%)</div></div>
-    <div class="metric"><div class="label">当前 step</div><div class="value accent">~59/300 (est)</div></div>
-    <div class="metric"><div class="label">速度</div><div class="value yellow">101→145s/step</div></div>
-    <div class="metric"><div class="label">ETA</div><div class="value yellow">~08:30</div></div>
+    <div class="metric"><div class="label">当前 step</div><div class="value accent">60 logged / ~72 est</div></div>
+    <div class="metric"><div class="label">速度</div><div class="value green">98.6s/step avg</div></div>
+    <div class="metric"><div class="label">ETA</div><div class="value yellow">~05:15</div></div>
     <div class="metric"><div class="label">GPU</div><div class="value accent">GPU7</div></div>
     <div class="metric"><div class="label">PID</div><div class="value accent">3934064</div></div>
     <div class="metric"><div class="label">cheat_rate</div><div class="value green">0 (by construction)</div></div>
@@ -953,10 +953,11 @@ tr:hover{background:rgba(88,166,255,0.06)}
     <tr><td>30</td><td>0.0000</td><td class="red">0.300</td><td class="red">0.000</td><td>3086s</td><td>102.9s/step</td></tr>
     <tr><td>40</td><td>0.0000</td><td class="red">0.300</td><td class="red">0.000</td><td>4112s</td><td>102.8s/step</td></tr>
     <tr><td>50</td><td>0.0000</td><td class="green">0.775</td><td class="green">0.750</td><td>5044s</td><td>100.9s/step</td></tr>
-    <tr><td>~59 (est)</td><td colspan="5" class="yellow">⏳ 无新 log 自 22:29（step 50 后 ~13 min 无 step 60 log）· step time 从 ~101s/step 增至 ~145s/step · GRPO 生成变长导致减速 · 进程仍活跃（PID 3934064 · CPU 90% · GPU7 34% util）</td></tr>
+    <tr><td>60</td><td>0.0000</td><td>0.550</td><td>0.500</td><td>5917s</td><td>98.6s/step</td></tr>
+    <tr><td>~72 (est)</td><td colspan="5" class="yellow">⏳ 基于 wall time 估算（进程运行 ~121min · 减去 setup ~2min · ~7140s / ~100s/step ≈ step 72）· 步速稳定（steps 51-60 实际 87.3s/step · v139 的 ~145s/step 减速估计有误）· 进程活跃（PID 3934064 · CPU 92% · GPU7 34% util）</td></tr>
   </table>
-  <div class="warn"><strong>⚠️ step time 减速</strong>：step 50 后无新 log（13+ min），estimated step ~59。step time 从平均 ~101s/step 增至 ~145s/step。原因：GRPO rollout 生成变长（max_new_tokens=300, G=4, B=2 → 8 generations/step），弱技能加权采样导致部分 batch 生成耗时增加。ETA 从 ~05:30 修正为 ~08:30。进程仍活跃（CPU 90% · GPU7 34% util · STAT=Rl）。</div>
-  <div class="note"><strong>🔄 reward 反弹@step50</strong>：reward 从 step 30-40 的低谷 0.3 <strong>反弹回 0.775</strong>，exact 同步回升至 0.75。这表明 reward 的下降并非单调——弱技能 2-3x 加权采样导致<strong>批次间难度波动</strong>：hard batch（step 30-40）→ easy batch（step 50），reward 随之震荡。adapter 已在 step 50 保存（<code>sft_p8_grpo_adapter/</code>）。</div>
+  <div class="warn"><strong>⚠️ v139 减速估计已修正</strong>：v139 报告因 step 50 后 13 min 无新 log 而估计 step time 增至 ~145s/step。实际 step 60 已于 22:43 logged（elapsed=5917s），steps 51-60 实际仅 87.3s/step——<strong>未减速</strong>，反而略快于平均。当前基于 wall time 估算 ~step 72/300。ETA 修正为 ~05:15（剩余 ~228 steps × ~100s/step ≈ 6.3h）。</div>
+  <div class="note"><strong>🔄 reward 震荡</strong>：reward 从 step 50 的 0.775 <strong>下降至 step 60 的 0.550</strong>（exact 同步降至 0.500）。整体趋势：step 1=1.0 → step 10=0.775 → step 20=0.600 → step 30-40=0.3（低谷）→ step 50=0.775（反弹）→ step 60=0.550（再次下降）。弱技能 2-3x 加权采样导致<strong>批次间难度波动</strong>，reward 随之震荡。adapter 已在 step 50 保存（<code>sft_p8_grpo_adapter/</code>）。</div>
   <div class="warn"><strong>⚠️ loss 始终为 0.0</strong>——由于 ref_log_probs = log_probs.detach()（非独立冻结模型），ratio 恒等于 1.0，PPO clipping 退化为无操作，等效 REINFORCE-with-group-baseline。当组内所有 rollout 奖励相同（如全失败=0.0/0.1）时，group baseline = reward，advantage = 0，梯度为零。这是当前实现的结构性局限，如实记录，结果照写。</div>
   <h3>预注册判据</h3>
   <table>
@@ -990,10 +991,10 @@ tr:hover{background:rgba(88,166,255,0.06)}
     <tr><td>P4</td><td><strong>P7 targeted SFT（缓解 P6 遗忘 trade-off）</strong>——2,406 条 · GPU7</td><td class="green">✅ 训练完成（2406/2406, final avg10=0.0040, 5.3h, adapter 已保存）</td><td>—</td></tr>
     <tr><td>P5</td><td><strong>P7 eval 3-run + 最终 McNemar vs P6/P0</strong> + 报告/论文更新</td><td class="green">✅ 完成（82.5%±0% · vs P0 p=1.3e-5 ✅ · vs P6 p=0.065 双尾NS/单尾p=0.033）</td><td>—</td></tr>
     <tr><td>P6</td><td>论文回填 6_domain_rl.tex（P7 行 + 叙事更新）+ clean compile</td><td class="green">✅ 完成（P7 表行 + 叙事段 + Honest status 更新 · clean compile 0 undefined 0 error）</td><td>—</td></tr>
-    <tr><td>P7</td><td>GRPO 改进（reward shaping / curriculum / harder prompts）</td><td class="yellow">🔄 <strong>训练中</strong>（P8 GRPO · step ~59/300 (est) · GPU7 · PID 3934064 · ~101→145s/step (减速) · ETA 修正 ~08:30 · reward 0.775@step50 · exact=0.75 · adapter saved@50 · loss=0.0（结构限制） · watcher PID 4024531）</td><td>—</td></tr>
+    <tr><td>P7</td><td>GRPO 改进（reward shaping / curriculum / harder prompts）</td><td class="yellow">🔄 <strong>训练中</strong>（P8 GRPO · step 60/300 logged · ~step 72 est · GPU7 · PID 3934064 · 98.6s/step avg · ETA ~05:15 · reward 0.550@step60 · exact=0.50 · adapter saved@50 · loss=0.0（结构限制） · watcher PID 4024531）</td><td>—</td></tr>
     <tr><td>P8</td><td>token 选择器实验（research 日报 12-10: arXiv:2612.13312）</td><td class="yellow">⬜ 待 GRPO 完成</td><td>—</td></tr>
   </table>
-    <div class="note"><strong>总结</strong>：三阶段任务（评测集构建 → 基线评测 → 效果提升）<strong>全部闭合</strong>。核心发现：合成 SFT 主导（+64.2pp），六适配臂无一显著超越 SFT（4 显著负 / 2 NS），<strong>P6 合并训练 76.67% ± 0% 首次显著超越 P0（p=0.000621）</strong>。<strong>🎉 P7 targeted SFT 82.5% ± 0% 再创新高</strong>——McNemar vs P0 p=1.3e-5 高度显著 ✅、vs P6 p=0.065 双尾不显著（单尾 p=0.033 方向性显著）。5 个退化技能全部回升，12 技能维持 100%，L3 +15pp。距 Oracle 87.50% 仅剩 5pp gap。<strong>✅ P7 论文回填完成</strong>。<strong>🔄 P8 GRPO 训练中</strong>（shaped reward · G=4 · 300 steps · step ~59/300 (est) · GPU7 · PID 3934064 · ~101→145s/step (减速) · ETA 修正 ~08:30 · reward 0.775@step50 · exact=0.75 · adapter saved@50 · loss=0.0 结构限制 · watcher PID 4024531 自动 eval）。下一步：P8 eval → token 选择器实验。</div>
+    <div class="note"><strong>总结</strong>：三阶段任务（评测集构建 → 基线评测 → 效果提升）<strong>全部闭合</strong>。核心发现：合成 SFT 主导（+64.2pp），六适配臂无一显著超越 SFT（4 显著负 / 2 NS），<strong>P6 合并训练 76.67% ± 0% 首次显著超越 P0（p=0.000621）</strong>。<strong>🎉 P7 targeted SFT 82.5% ± 0% 再创新高</strong>——McNemar vs P0 p=1.3e-5 高度显著 ✅、vs P6 p=0.065 双尾不显著（单尾 p=0.033 方向性显著）。5 个退化技能全部回升，12 技能维持 100%，L3 +15pp。距 Oracle 87.50% 仅剩 5pp gap。<strong>✅ P7 论文回填完成</strong>。<strong>🔄 P8 GRPO 训练中</strong>（shaped reward · G=4 · 300 steps · step 60/300 logged · ~step 72 est · GPU7 · PID 3934064 · 98.6s/step avg · ETA ~05:15 · reward 0.550@step60 · exact=0.50 · adapter saved@50 · loss=0.0 结构限制 · watcher PID 4024531 自动 eval）。下一步：P8 eval → token 选择器实验。</div>
 </div>
 
 <div class="card">
