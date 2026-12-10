@@ -1,16 +1,27 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 1
-<!-- HEALTH: 2026-12-11 03:23: eval 进程原于 arm8 收口(03:09:48 resolved=59)后异常退出(arm9起评前,无OOM/无脚本错误),03:18:30 已 setsid 重启 ⇒ preflight PASS+SKIP arm0-8(JSON已存在)+arm9(qiming) 正常起评(100 preds, docker swebench workers=8)。arm0-8 DONE resolved=55/63/52/59/56/60/54/59/59 infra全0。arm9 03:23:15 已 41/99 report.json,~7-8s/it ⇒ 收口点估~03:35(乐观03:30/悲观04:00)+report~03:40。gate=VERIFIED。WAITING:1=eval running。下一步:eval收口→gen_report_10way自动生成→检查→commit。 -->
+<!-- HEALTH: 2026-12-11 03:28: eval_doubao_10x100.sh ALL DONE(10臂全收口,arm9 qiming resolved=37)。gen_report_10way 自动生成 report_harness_10way_doubao_pro_100_zh.html(20232B) + ablation_10way_doubao_pro_100_summary.json(373704B)。dedup 1000/1000 unique dup=0。policy_audit: arm0-3/arm8/arm9 无audit, arm4-7 ready=100 deny>0。gate=VERIFIED。10×100 全链路(predict 1000 + eval 1000 + 报告)闭环。WAITING:1=等用户令。 -->
 <!-- ⚠️ 历史 policy 口径作废（2026-12-10）：arm4-7 修复前 policy 引擎未加载(轴1,缺 CLINE_REQUIRED_PLUGINS)、arm8 误带 policy(轴2)。run3/run1/run2 的 policy 结论全部作废，已加 INVALID 水印。以 10×100 修复后重跑为准。RCA: reports/report_harness_policy_config_rca_zh.html（已 VERIFIED） -->
 ```
-PHASE:        Phase 4 · eval_doubao_10x100.sh 重启后运行 (arm0-8 DONE, arm9 qiming 41/99进行中) + policy修复 VERIFIED
-已完成:       Step1 kill · Step2 policy fix · Step3 predict 1000/1000 · RCA v1/v2/v3(VERIFIED) · 防再犯①-⑤ · B1-B6全绿(gate=VERIFIED) · B4 case级负例 · eval arm0-8 DONE
-当前动作:     wake1253 03:23: 发现 eval 进程在 arm8 收口后异常退出 → 03:18:30 重启。arm0-8 DONE(resolved 55/63/52/59/56/60/54/59/59 infra全0) arm9(qiming) 41/99进行中。gate=VERIFIED。
-下一步:       等 eval arm9(qiming) 收口 → gen_report_10way_doubao_pro_100.py 自动生成 → 检查报告 → commit+push
-阻塞:         无（eval arm9 后台运行，剩~12min）
+PHASE:        Phase 5 · 10×100 全链路闭环 (predict 1000 + eval 1000 + 10way 报告生成) + policy修复 VERIFIED
+已完成:       Step1 kill · Step2 policy fix · Step3 predict 1000/1000 · RCA v1/v2/v3(VERIFIED) · 防再犯①-⑤ · B1-B6全绿(gate=VERIFIED) · B4 case级负例 · eval 10臂全收口 · 10way报告
+当前动作:     wake1254 03:28: eval ALL DONE。arm0-9 resolved=55/63/52/59/56/60/54/59/59/37。报告+summary 已生成。gate=VERIFIED。
+下一步:       commit+push(本线文件) → 待用户下一令
+阻塞:         无
 ERROR_COUNT:  0
 ```
+
+## wake1254 03:28 · eval ALL DONE（10 臂全收口）→ 10way 报告生成 → commit
+
+- **eval 终值**（10 臂全收口，03:28:01）：arm0-9 resolved = **55/63/52/59/56/60/54/59/59/37**（zhulong×8 + cline-patched + qiming），failed 45/37/48/41/44/40/46/41/41/63，**infra 全 0**。
+- **10way 报告**（03:28:03 自动生成，rc=0）：`reports/report_harness_10way_doubao_pro_100_zh.html`（20232B）+ `harness/reports/ablation_10way_doubao_pro_100_summary.json`（373704B）。dedup `1000/1000 unique, dup=0`。排序：arm1 63.0% > arm5 60.0% > arm3=arm7=arm8 59.0% > arm4 56.0% > arm0 55.0% > arm6 54.0% > arm2 52.0% > arm9(qiming) 37.0%。
+- **policy_audit 复核**（gate=VERIFIED 不变）：arm0-3 / arm8 / arm9 **无 audit 文件**（无 policy ✓）；arm4-7 `files=100 plugin_ready=100 deny=83/119/83/115`（policy 生效 ✓）。deny_rc/allow_rc 全 0（run_commands 无黑洞）。
+- **arm9 核对**（wake1253 遗留）：swebench 显示 "Running 99 instances" 但 merged=100 唯一 ID；最终 results.json "Total instances: 100"、parse `all_ids_file`=100 ⇒ n=100 一致。**2 例无 report.json** = `psf__requests-1766`（空 patch，ability fail）+ `sphinx-doc__sphinx-10449`（Patch Apply Failed，ability fail），均按 **failed** 计数，**非 infra**，无需重跑。
+- **McNemar**：arm0-8 vs arm8(gold) 全 **不显著**（p≥0.14，policy/compaction/thinking 对 zhulong 无显著增益）；arm9(qiming) vs 各臂全 **显著**（p<0.0015，qiming 显著更弱 37%）。负结果如实落报告。
+- **22:0x 用户令（报 ETA + 正确性验证证据）**：全部闭环。`policy_evidence_10x100.json` gate=VERIFIED，本轮更新 `reverified_at`+`eval_eta_current`=ALL DONE。
+- **ops**：inbox 最新 RUN_ID 362（吞吐测，只读，无新令）。git ahead/behind=0/0。本线待提交 = MEMORY_HARNESS.md + policy_evidence_10x100.json + 2 个报告产物。`harness/swebench_verified_full/{django,...}` 的 `m` 是 eval 子仓库改动，🚫 不提交。
+- **Next**：commit+push 本线文件 → 待用户下一令。WAITING:1（等用户令）。
 
 ## wake1253 03:23 · 发现 eval 进程异常退出 → 重启 → arm9(qiming) 正常起评
 
