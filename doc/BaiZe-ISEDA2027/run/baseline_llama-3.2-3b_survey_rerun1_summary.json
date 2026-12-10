@@ -1,0 +1,20 @@
+{
+  "arm": "llama-3.2-3b_survey_rerun1",
+  "model": "Llama-3.2-3B-Instruct",
+  "model_path": "/nas_data/app.e0031982/models/Llama-3.2-3B-Instruct",
+  "served_model_name": "llama-3.2-3b",
+  "endpoint": "http://127.0.0.1:8096/v1",
+  "gpu": "GPU6(:8096)",
+  "parser": "llama3_json",
+  "serving_engine": "vllm",
+  "run": 1,
+  "n_tasks": 158,
+  "n_pass": 0,
+  "pass_rate_pct": 0.0,
+  "pass_rate_fraction": 0.0,
+  "n_code_generated": 10,
+  "caliber": "A0_base_ragfix (has-RAG :9003 + sandbox reachable + no_sandbox prompt + cline harness + PreToolUse hook + -p 8 -n + 158 tasks + Pass@1 + 2500s + 1-run)",
+  "infra_fail": true,
+  "infra_reason": "vLLM server crashed after ~10 codegens (GPU6:8096). 146/158 tasks had no code generated. 10 generated codes all failed tests.",
+  "timestamp": "2026-12-10T18:05:26+08:00"
+}
