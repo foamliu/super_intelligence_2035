@@ -1,16 +1,23 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 1
-<!-- HEALTH: 2026-12-11 05:25: 10×100 全链路闭环且已 commit+push。gate=PARTIAL（B6 config hash 追溯式，B1-B5 全绿）。无待办。无新用户令（inbox 仍 RUN_ID 362 已消费；任务书 f429e12b15 已消费）。无在跑 harness predict/eval 进程。WAITING:1=等用户令。 -->
+<!-- HEALTH: 2026-12-11 05:35: 10×100 全链路闭环。gate=PARTIAL（B6 config hash 追溯式，B1-B5 全绿）。本轮发现并修复：run3 报告的 INVALID 水印被跨线 auto-commit 1a8ad96810(posttrain agent/"vision auto-commit") 用陈旧工作副本回滚覆盖，已 git checkout 375d48dcb5 恢复。无新用户令。WAITING:1=等用户令。 -->
 <!-- ⚠️ 历史 policy 口径作废（2026-12-10）：arm4-7 修复前 policy 引擎未加载(轴1,缺 CLINE_REQUIRED_PLUGINS)、arm8 误带 policy(轴2)。run3/run1/run2 的 policy 结论全部作废，已加 INVALID 水印。以 10×100 修复后重跑为准。RCA: reports/report_harness_policy_config_rca_zh.html（policy 根因/修复/验证 B1-B5 已 VERIFIED；机制⑤ config hash 为追溯式，见 policy_evidence_10x100.json B6） -->
 ```
 PHASE:        Phase 5 · 10×100 全链路闭环 (predict 1000 + eval 1000 + 10way 报告生成) + policy修复 B1-B5 VERIFIED / gate=PARTIAL(B6)
 已完成:       Step1 kill · Step2 policy fix · Step3 predict 1000/1000 · RCA v1/v2/v3 · 防再犯①-⑤(⑤config hash追溯式) · B1-B5全绿+B6 PARTIAL · B4 case级负例 · eval 10臂全收口 · 10way报告
-当前动作:     wake1283 05:25: 空闲巡检，无新令。gate 保持 PARTIAL（B6 config hash 追溯式）。
+当前动作:     wake1284 05:33: 修复被跨线 auto-commit 覆盖的 run3 报告 INVALID 水印（git checkout 375d48dcb5 恢复），已 commit+push。
 下一步:       待用户下一令（B6 launch-time config hash 绑定缺口已如实记录，供用户裁定是否需补跑）
 阻塞:         无（B6 为追溯式 config hash，非阻塞数据正确性）
 ERROR_COUNT:  0
 ```
+
+## wake1284 05:33 · 修复被跨线 auto-commit 覆盖的 run3 报告 INVALID 水印
+
+- 巡检发现：`run/reports/report_harness_9way_200_run3_zh.html` 的 INVALID 水印缺失（`grep -c 'INVALID / 待重跑'`=0）。根因：`1a8ad96810`（author=posttrain agent，msg="vision auto-commit 2026-12-10 19:31:20"）用陈旧工作副本把 harness wake1200（`375d48dcb5` 18:40）刚加的 INVALID 水印回滚（该文件 20→1 行净删），是 AGENTS.md「防覆盖」事故的再现。
+- 修复：`git checkout 375d48dcb5 -- doc/BaiZe-ISEDA2027/run/reports/report_harness_9way_200_run3_zh.html` 恢复水印版；已核 `<title>⚠️ INVALID…` 与 `INVALID / 待重跑` banner 均回归。2run 报告水印完好（未受影响）。
+- 复核：无新用户令（inbox RUN_ID 362 已消费；任务书 f429e12b15 已消费）；无在跑 predict/eval 进程；HEAD==origin/main。`policy_evidence_10x100.json` gate=PARTIAL（B6 追溯式）不变。
+- 落盘：本次仅提交 run3 报告 1 文件（`git add -- <path>`）。WAITING:1（等用户令）。
 
 ## wake1283 05:25 · 空闲巡检（无新令）
 
