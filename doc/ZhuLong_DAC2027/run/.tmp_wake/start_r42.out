@@ -29,3 +29,9 @@ status=/nasdata/app.e0031982/code/EDA-Flow-Bench/eval/status_thermo_r42.jsonl
 [worker 10] START EDA-Eval-DesignFlow-SiInpTokenRm-001
 [7/500] [░░░░░░░░░░░░░░░░░░░░] 1% | PASS:2 FAIL:5 | 4:57<5:45:06, 0.02/s, 42.4s/it | running: EDA-Eval-DesignFlow-BridgeCfgDiag-001, EDA-Eval-DesignFlow-RunsetVer-001, EDA-Eval-DesignFlow-SiInpTokenRm-001 | EDA-Eval-DesignFlow-ConnPriorityDupCheck-001 -> FAIL
 [worker 11] START EDA-Eval-DesignFlow-ToolchainID-001
+[8/500] [░░░░░░░░░░░░░░░░░░░░] 1% | PASS:2 FAIL:6 | 5:49<5:52:36, 0.02/s, 43.6s/it | running: EDA-Eval-DesignFlow-BridgeCfgDiag-001, EDA-Eval-DesignFlow-SiInpTokenRm-001, EDA-Eval-DesignFlow-ToolchainID-001 | EDA-Eval-DesignFlow-RunsetVer-001 -> FAIL
+[worker 12] START EDA-Eval-DesignFlow-VTTFLayerMap-001
+[9/500] [░░░░░░░░░░░░░░░░░░░░] 1% | PASS:3 FAIL:6 | 6:00<5:27:20, 0.03/s, 40.0s/it | running: EDA-Eval-DesignFlow-BridgeCfgDiag-001, EDA-Eval-DesignFlow-ToolchainID-001, EDA-Eval-DesignFlow-VTTFLayerMap-001 | EDA-Eval-DesignFlow-SiInpTokenRm-001 -> PASS
+[worker 13] START EDA-Eval-DesignFlow-DbcVaractorSpTestGen-001
+[10/500] [░░░░░░░░░░░░░░░░░░░░] 2% | PASS:3 FAIL:7 | 6:28<5:10:20, 0.03/s, 38.8s/it | running: EDA-Eval-DesignFlow-BridgeCfgDiag-001, EDA-Eval-DesignFlow-VTTFLayerMap-001, EDA-Eval-DesignFlow-DbcVaractorSpTestGen-001 | EDA-Eval-DesignFlow-ToolchainID-001 -> FAIL
+[worker 14] START EDA-Eval-DesignFlow-MillerOpampTopoAudit-001
