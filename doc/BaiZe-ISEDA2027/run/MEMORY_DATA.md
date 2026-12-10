@@ -4,7 +4,7 @@ WAITING: 1
 
 > 🔴 **用户令 2026-12-09 · 放行 S3 数据下载 → /nas_inference**（本轮最高优先）：
 > **🔴 S3 分词已暂停（R3340, Dec9 17:55）· avg10=8.0s ≥8.0 阈值 → 按用户令暂停 → 等待 S2 训练完成后恢复**：
-> - **R21500 复验（Dec10 09:17）**：状态无变化。S2 训练全活（.12 pretrain_launcher PID 2011677-679, Dec07启动, 8×GPU），latest ckpt=iter_0438000（Dec10 07:28）。iter=438791/700k(62.7%), step~7.9s, 剩余~261k step×7.9s≈23.9天, ETA~2027-01-03。S3 产物 4 源 bin==idx==json 全 CLEAN（FW 93/93/93, code-nothink 24/24/24, code-think-v0 20/20/20, math-dialogue 48/48/48）。UFW-L3 symlink 154 idx intact。0 实际分词进程(按用户令暂停)。S3 raw parquets 全验证在盘(2435)。磁盘: /nas_inference 40%(28T free), /nas_train 89%(24T free), /nas_user 81%(23T free)。S3_RESUME_PLAN.md 就绪。
+> - **R22000 复验（Dec10 09:25）**：状态无变化。S2 训练全活（.12 pretrain_launcher PID 2130279/290/325/368, Dec07启动, 8×GPU 88-100%/75GB），latest ckpt=iter_0438000（Dec10 07:28, next 440000~11:50今日）。iter=438834/700k(62.7%), step~7.9s, loss~1.44, 0NaN/0OOM, 剩余~261k step×7.9s≈23.9天, ETA~2027-01-03。S3 产物 4 源 bin==idx==json 全 CLEAN（FW 93/93/93, code-nothink 24/24/24, code-think-v0 20/20/20, math-dialogue 48/48/48）。UFW-L3 symlink 154 idx intact。0 实际分词进程(按用户令暂停)。S3 raw parquets 全验证在盘(2435)。磁盘: /nas_inference 40%(28T free), /nas_train 89%(24T free), /nas_user 81%(23T free)。S3_RESUME_PLAN.md 就绪。
 > - **暂停原因**：两轮限流（8w→4w, 4w→2w）后 avg10 仍 ≥8.0s（8.001s→8.029s）。用户令明确：「如限流后 step 仍 ≥8.0s：暂停 S3 分词（kill 进程，保留已有产物），等 S2 训练完成后再恢复」。S3 不急（ETA ~2027-01-03 + S3 需求在 1 月中旬后）。
 > - **已 kill 全部 4 源分词进程**（.12 + .29），已分词产物保留不动。**R3756 复验：0 实际分词进程**（ps 中的 46 匹配均为 pretrain_launcher 的 tokenizer-path 参数误匹配）。
 > - **FineWeb-Edu**: 93/590 json DONE (72.89B tok) + 93 .bin + 93 .idx. 输出 `/nas_inference/app.e0031982/s3_tokenized/fineweb_edu/`
@@ -22,6 +22,7 @@ WAITING: 1
 > - **磁盘**：/nas_inference 18T/45T(40%, 28T free), /nas_train 184T/207T(89%, 24T free), /nas_user 91T/113T(81%, 23T free)。
 > - **research 日报 12-10 建议（data 线）**：S3 代码语料可按「过程文档」单独建档（2612.12725 显示 procedure 类文本决定 agent 能否把缺陷转修复），作为 code 语料可追溯子集。非紧急，S3 恢复后考虑。
 > - **下一步**：等 S2 训练完成(~2027-01-03)后恢复 S3 分词，从低并发(2w total)开始，逐步加并发并监控 step time。
+> - **R22000 动作**：例行心跳复验 — git pull, S2 训练健康确认(iter=438834/700k, step~7.9s), S3 产物全 CLEAN, 0 分词进程, 磁盘充足。状态无变化，S3 按用户令暂停等 S2 完成。
 
 > 🔴 **用户令 2026-12-08 22:0x（本轮最高优先）**：**S3 调研与准备 —— 1.5T tok，web:code:math = 4:4:2（web 600B / code 600B / math 300B）**。
 > **✅ 调研报告已交付（R2787, Dec8 22:15）**：
