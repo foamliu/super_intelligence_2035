@@ -1,6 +1,7 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
+> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-10 13:58:55)
 <!-- HEALTH: Phase 0 DONE (report 36ef9e7c91). Phase 1 Qiming batch 200 RUNNING: 31/200 done (30 non-empty + 1 ability_fail). W1 personal key (port 9108, PID 3179291) HEALTHY — bun child (PID 2800701) ~773s into django-10554 (queryset ordering). gw_proxy 9108 (PID 94920) confirmed HTTP 200 + deepseek-v4-flash working via curl test. Project key still 429 ("wait 1h8m" → recovers ~15:01). Token: total 46.9M across 31 predictions (personal ~17M + project ~30M pre-429); personal key ~17M/100M=17%. Next: monitor W1 → ~15:01 project key recovers → restart 2 project workers (3 arms daytime) → 18:30 scale to 7 arms → 200/200 → eval → 10×200 report. -->
 ```
 PHASE:        Phase 1 Qiming batch 200 running (31/200 done, 1 worker — personal key; project key 429 until ~15:01)
