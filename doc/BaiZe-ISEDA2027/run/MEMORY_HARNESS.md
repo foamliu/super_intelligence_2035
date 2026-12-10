@@ -1,47 +1,45 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-<!-- HEALTH: User令 2026-12-10: 10×100 doubao-pro predict RUNNING (169/1000). Policy fix verified. All 10 arms+gateways UP. No 429 storm. Next: monitor → eval → report. -->
+<!-- HEALTH: User令 2026-12-10: 10×100 doubao-pro predict RUNNING (240/1000). Policy fix verified. All 10 arms+gateways UP. No 429 storm. Next: monitor → eval → report. -->
 ```
-PHASE:        Phase 3 · 10×100 doubao-pro predict running (169/1000, all 10 arms active)
-已完成:       Step1 kill · Step2 policy fix verified (arm4-7 plugin.ready+deny, arm8 no audit since 12-10) · Step3 predict launched (10 arms) · eval_doubao_10x100.sh + gen_report_10way_doubao_pro_100.py created
-当前动作:     wake1198 18:17: Monitoring 10×100 predict. 169/1000 done (arm0=9 arm1=10 arm2=10 arm3=4 arm4=33 arm5=23 arm6=22 arm7=29 arm8=24 arm9=5). All 10 arms RUN, all 10 gateways UP. Rate ~61/10min → ETA ~20:30.
+PHASE:        Phase 3 · 10×100 doubao-pro predict running (240/1000, all 10 arms active)
+已完成:       Step1 kill · Step2 policy fix verified (arm4-7 plugin.ready+deny 189 audit files, arm8 no audit since 12-10) · Step3 predict launched (10 arms) · eval_doubao_10x100.sh + gen_report_10way_doubao_pro_100.py created
+当前动作:     wake1199 18:22: Monitoring 10×100 predict. 240/1000 done (arm0=16 arm1=14 arm2=16 arm3=13 arm4=46 arm5=30 arm6=32 arm7=35 arm8=31 arm9=7). All 10 arms RUN, all 10 gw_proxy UP (9100-9109). No 429 storm. 0 infra failures.
 下一步:       Wait for 100/100 per arm → bash eval_doubao_10x100.sh → gen_report_10way_doubao_pro_100.py → commit+push
 阻塞:         无
 ERROR_COUNT:  0
 ```
 
-## wake1198 18:17 · 10×100 predict RUNNING (169/1000, all arms+gateways healthy, no 429 storm)
+## wake1199 18:22 · 10×100 predict RUNNING (240/1000, all arms+gateways healthy, no 429 storm)
 
 - **User令 2026-12-10 三步状态**:
   1. **Step1 kill**: ✅ Done. Old processes killed, predictions read-only preserved.
-  2. **Step2 policy fix**: ✅ Done + verified (code confirmed in run_single.py).
-     - arm4-7 (zhulong-policy): `run_zhulong_policy()` sets `CLINE_REQUIRED_PLUGINS=agent-policy-engine` + `CLINE_AGENT_POLICY_PATH` (run_single.py:338-339). 154 audit files exist, all with `plugin.ready`, 113 with `deny` on `run_approved_command` (filePath must end with .sh).
-     - arm8 (cline-patched): `run_cline_patched()` env has NO `CLINE_REQUIRED_PLUGINS`, NO `CLINE_AGENT_POLICY_PATH` (run_single.py:179-182). No new `/tmp/cline_policy_*` audit files since 12-10 (old ones from 12-05/12-06 pre-fix).
-  3. **Step3 10×100 predict**: ✅ Running, 169/1000 done.
-     - All 10 arms active (53 workers), all 10 gw_proxy (9100-9109) UP confirmed via `ss -tlnp`.
-     - 0 infra failures. API calls active on all arms (last call 1-23s ago).
-     - Rate ~61 predictions / 10 min → ETA ~20:30 for all 1000.
-     - Per-arm: arm0=9 arm1=10 arm2=10 arm3=4 arm4=33 arm5=23 arm6=22 arm7=29 arm8=24 arm9=5.
-     - arm0-3 slow (long cases 1000-1700s wall each); arm4-8 faster. No 429 storm (all arms getting 200s).
-     - arm9 (qiming) 3 workers, 5/100 done, working on case 6.
+  2. **Step2 policy fix**: ✅ Done + verified (code + audit files).
+     - arm4-7 (zhulong-policy): `run_zhulong_policy()` sets `CLINE_REQUIRED_PLUGINS=agent-policy-engine` (run_single.py:338) + `CLINE_AGENT_POLICY_PATH` (run_single.py:339). 189 audit files in /tmp/zhulong_policy_*/, all with `plugin.ready`, deny on `run_approved_command` (filePath must end with .sh).
+     - arm8 (cline-patched): `run_cline_patched()` env has NO `CLINE_REQUIRED_PLUGINS`, NO `CLINE_AGENT_POLICY_PATH` (run_single.py:182). No new `/tmp/cline_policy_*` audit files since 12-10 (old ones from 12-05/12-06 pre-fix). Fix #3-revert comment at run_single.py:96-105.
+  3. **Step3 10×100 predict**: ✅ Running, 240/1000 done.
+     - All 10 arms active (RUN), all 10 gw_proxy (9100-9109) UP confirmed via `ss -tlnp`.
+     - 0 infra failures. API calls active on all arms (last call 18:22).
+     - Per-arm: arm0=16 arm1=14 arm2=16 arm3=13 arm4=46 arm5=30 arm6=32 arm7=35 arm8=31 arm9=7.
+     - arm0-3 slow (long cases, 8 workers each); arm4-8 faster; arm9 (qiming) 1 worker ~5min/case.
+     - No 429 storm — all arms getting 200s, gw_proxy usage logs show healthy token flow.
   - **Scripts ready**: `eval_doubao_10x100.sh` (handles arm0-8 + arm9 qiming eval) + `gen_report_10way_doubao_pro_100.py` (10-arm, DENOM=100, McNemar, token tracking, all required metrics).
-  - **ETA**: ~169/1000 at 18:17 → ~1000 by ~20:30. Eval ~1-2h → report ~22:00-23:00.
+  - **ETA**: arm9 is bottleneck (~5min/case × 93 remaining ≈ 8h → ~02:00 Dec 11). arm0-3 ~3h. Predict complete ~02:00. Eval ~1-2h → report ~04:00-05:00.
 - **Next**: Monitor predict → 100/100 per arm → `bash eval_doubao_10x100.sh` → report auto-generated → commit+push
 
 - **User令 2026-12-10 三步状态**:
   1. **Step1 kill**: ✅ Done. Old processes killed, predictions read-only preserved.
   2. **Step2 policy fix**: ✅ Done + verified.
-     - arm4-7 (zhulong-policy): `policy_audit.ndjson` has `plugin.ready` + `deny` on `run_approved_command` (filePath must end with .sh).
+     - arm4-7 (zhulong-policy): 189 audit files with `plugin.ready` + `deny` on `run_approved_command` (filePath must end with .sh).
      - arm8 (cline-patched): No new audit files since 12-10 fix (old `/tmp/cline_policy_*` dirs are from 12-05/12-06 pre-fix runs).
-  3. **Step3 10×100 predict**: ✅ Running, 147/1000 done.
+  3. **Step3 10×100 predict**: ✅ Running, 240/1000 done.
      - All 10 arms active (RUN), 0 infra failures, all patches non-empty.
      - All 10 gw_proxy (9100-9109) UP confirmed via `ss -tlnp`.
-     - 429s heavy across all arms (80 concurrent reqs on same key) but gw_proxy retries (up to 5 with backoff) succeed. arm3 slowest (4/100, stuck on 429 retries ~11min). arm9 (qiming) also slow (4/100).
-     - 61 predictions in last 10 min → rate ~6/min → ETA ~2.5h → predict done ~21:00.
-     - Per-arm: arm0=9 arm1=9 arm2=9 arm3=4 arm4=29 arm5=22 arm6=19 arm7=23 arm8=19 arm9=4.
+     - No 429 storm — all arms getting 200s, gw_proxy usage logs show healthy flow.
+     - Per-arm: arm0=16 arm1=14 arm2=16 arm3=13 arm4=46 arm5=30 arm6=32 arm7=35 arm8=31 arm9=7.
   - **Scripts ready**: `eval_doubao_10x100.sh` + `gen_report_10way_doubao_pro_100.py` (10-arm, DENOM=100, McNemar, token tracking).
-  - **ETA**: ~147/1000 at 18:42 → ~1000 in ~2.5h → predict done ~21:00. Eval ~1-2h → report ~22:00-23:00.
+  - **ETA**: arm9 bottleneck (~5min/case × 93 ≈ 8h → ~02:00). Predict done ~02:00. Eval ~1-2h → report ~04:00-05:00.
 - **Next**: Monitor predict → 100/100 per arm → `bash eval_doubao_10x100.sh` → report auto-generated → commit+push
 
 > 📦 wake~1197 ~ wake1156 心跳原文 → daily-memories-harness/2026-12-10.md（含 canary PASS、race condition fix fad02ca4bf、429 恢复、project key 昼夜切换、Qiming 200 batch 等历史细节）
