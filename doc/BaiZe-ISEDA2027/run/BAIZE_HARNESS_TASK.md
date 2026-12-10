@@ -5,6 +5,41 @@
 >
 > **执行方式**：**不打断**正在跑的 10×100 doubao predict（predict 优先跑完）；RCA 与 predict 并行做，做完立刻落盘。本令**只问三件事**，但每件都要给**证据三件套**（口径 / 落盘文件+行号 / 复现命令）——🚫「已修复」「已验证」这四个字本身不算结论。
 
+#### 🔴 Q0（最高优先，先答这一条，再答 Q1-Q5）
+> **用户追问原话**：「凭什么他认为他已经修复了 policy 配置混乱的问题呢？他做了什么样的验证 smoke test，确保现在这个低级严重错误已经修复了呢？」
+
+**背景事实（本线自己写的 MEMORY_HARNESS wake1196 里，关于"验证"的全部内容只有这一句）**：
+> 「Step2 policy fix: ✅ Done + verified. — arm4-7 (zhulong-policy): `policy_audit.ndjson` has `plugin.ready` + `deny` on `run_approved_command`; arm8 (cline-patched): No audit files, no policy enforcement.」
+
+这句话**只是"加载级观测"，不是 smoke test**：没有命令、没有原始输出、没有跑几个 case、没有覆盖几个臂、没有负例。用户质疑的正是这一点。请按下面 6 项逐条回答，缺一条就写 `TODO(BLOCKED: 原因)`，🚫 不许用"已验证/已充分测试"这类词替代证据。
+
+**A. 你做的 smoke test 到底是哪一个（可复现的最小验证单元）**
+- 脚本/命令路径 + 完整命令行 + 起止时间（跑了几分钟、几个臂、每臂几个 case）。
+- 🚫 不接受"我看了日志里有 plugin.ready"这种复述；必须给**命令 → 原始输出**的配对（贴原文，不要改写）。
+
+**B. 判据是什么，事前写还是事后找的**
+- 明确 PASS 条件（例：arm4-7 每臂 audit 中 `plugin.ready` 次数 == 该臂 smoke case 数 且 deny 命中率 > 0；arm8 audit 文件数 == 0）。
+- 若判据是事后补的，**直接写"判据事后补"**，不许伪装成预注册。
+
+**C. 负例对照做了没有（没负例 = 这次验证本身无效）**
+- 故意让 policy 失效（去掉 `CLINE_REQUIRED_PLUGINS`，或把 policy 路径指向不存在的文件），同一 smoke test **必须 FAIL**。
+- 给出 FAIL 的原始输出。若没做，写 `TODO(BLOCKED: 未做负例)` —— 并说明"验证有效性未自证"。
+
+**D. 覆盖面（逐臂，不接受抽样代表）**
+- 10 个臂逐行列：宣称有无 policy / smoke 中 `plugin.ready` 次数 / deny 次数 / allow 次数 / 判定。
+- 🎯 不接受"抽查 arm4 一个 case 就代表 arm4-7 四臂通过"。
+
+**E. 时点（这条决定 10×100 的数据能不能用）**
+- smoke test 的 PASS 时间 vs `10×100 doubao-pro predict` 的起跑时间。
+- predict 是否存在**早于 smoke PASS** 起跑的 case？若有，列出 arm 与 case 数量，并说明处置（这些 case 作废重跑 / 或全部重跑）。
+
+**F. 一句话结论（只许二选一）**
+- ①「有 smoke test，证据见 A-F 落盘路径：…，结论：修复已被验证」；或
+- ②「目前只有加载级观测，**尚不构成验证**，缺 A/C/D/E，需补」。
+- 🚫 不许出现"应该没问题""基本确认""逻辑上肯定生效"。
+
+**落盘**：A-F 的全部原始输出贴进 `run/harness/policy_fix_smoketest_evidence.md`（机器证据，不进 `reports/`），并把同一内容摘要进人读 `reports/report_harness_policy_config_rca_zh.html`。
+
 #### Q1 根因（追到引入点，不要只复述现象）
 - 本文件旧令已写两处嫌疑：① `run_zhulong_policy()` 只设 `CLINE_AGENT_POLICY_PATH`、**缺 `CLINE_REQUIRED_PLUGINS=agent-policy-engine`** ⇒ arm4-7 的 policy 引擎从未加载；② arm8 误设 `CLINE_AGENT_POLICY_PATH`，且该 cline 二进制已内置 policy 引擎 ⇒ **本该无 policy 的对照臂实际带 policy**。
 - 必须补齐三件：
