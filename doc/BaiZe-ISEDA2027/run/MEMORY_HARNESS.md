@@ -1,15 +1,28 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-<!-- HEALTH: Phase 0 DONE (report 36ef9e7c91). Phase 1 Qiming batch 200 RUNNING with 3 workers: W1 personal key (port 9108, PID 3179291, 26/200 done 25 non-empty), W2 project key (port 9100, PID 1157122), W3 project key (port 9101, PID 1157124). No 429. Token: 44.4M total (personal ~15.5M/100M=15.5%, project ~28.8M/500M=5.8%). Mean 1.71M tok/case. ETA ~23:30 at 3 workers daytime, faster if scaled to 7 arms at 18:30. Next: monitor → 18:30 scale to 7 arms → 200/200 → eval → 10×200 report. -->
+<!-- HEALTH: Phase 0 DONE (report 36ef9e7c91). Phase 1 Qiming batch 200 RUNNING: 28/200 done (27 non-empty + 1 ability_fail). W1 personal key (port 9108, PID 3179291) HEALTHY (44 req/5min). W2+W3 project key KILLED — both stuck in 429 retry loops (1 req/5min each, 5/5 retries exhausted). Per user 429 protocol: project key 429 → stop project → personal key only. Token: 45.4M/100M=45.4% personal. Mean 1.62M tok/case. Next: monitor W1 → if 429 clears restart project arms → 18:30 scale to 7 arms → 200/200 → eval → 10×200 report. -->
 ```
-PHASE:        Phase 1 Qiming batch 200 running (26/200 done, 3 workers active — personal + project key)
-已完成:       9×200 report committed (36ef9e7c91, verified on remote) · canary PASSED · 26 predictions (25 non-empty + 1 ability_fail astropy-13579) · 10-way report script prepared (gen_report_10way_200.py, commit fbbee141f4) · run_qiming_predict.py multi-worker ready · case list split W2(100)/W3(94)
-当前动作:     wake1176 13:06: All 3 workers alive — W1 (port 9108 personal, PID 3179291→3611909 bun, 440s, on astropy unit-equality case), W2 (port 9100 project, PID 1157122→3279318 bun, 710s, on django pk-default case), W3 (port 9101 project, PID 1157124→4112941 bun, 16s just started, on django LiveServerTestCase case). No 429 (0 in gw_proxy usage log). CPU/mem clean. Token: 44.4M total (personal ~15.5%/100M, project ~5.8%/500M). Daytime 3-arm config. 26 cases done, mean 1.71M tok/case.
-下一步:       monitor 3 workers (5min sliding 429 check) → 18:30 scale to 7 arms (project 6 + personal 1) → 200/200 → eval (workers=8) → gen_report_10way_200.py → 10×200 report → commit+push
-阻塞:         无
+PHASE:        Phase 1 Qiming batch 200 running (28/200 done, 1 worker — personal key only; project key killed for 429)
+已完成:       9×200 report committed (36ef9e7c91, verified on remote) · canary PASSED · 28 predictions (27 non-empty + 1 ability_fail astropy-13579) · 10-way report script prepared (gen_report_10way_200.py, commit fbbee141f4) · run_qiming_predict.py multi-worker ready
+当前动作:     wake1177 13:16: Project key 429 storm detected — ports 9100/9101 both stuck (1 success req/5min each, 5/5 429 retries exhausted). Per user protocol killed W2 (PID 1157122) + W3 (PID 1157124) + gw_proxy 9100/9101. W1 (personal key, port 9108, PID 3179291) still HEALTHY — 44 req/5min, 8538s runtime, on astropy case (git fetch phase). Token: 45.4M/100M=45.4% personal. 28 cases done, mean 1.62M tok/case. 172 remaining.
+下一步:       monitor W1 (5min sliding 429 check) → if project key 429 clears before 18:30, restart 2 project arms → 18:30 scale to 7 arms (project 6 + personal 1) → 200/200 → eval (workers=8) → gen_report_10way_200.py → 10×200 report → commit+push
+阻塞:         项目级 key 429（同事白天抢额度），已按协议停项目臂只跑个人 key
 ERROR_COUNT:  0
 ```
+
+## wake1177 13:16 · Project key 429 storm — killed W2/W3, W1 personal key healthy (28/200 done)
+
+- **Phase 0 COMPLETE** (unchanged): 9×200 report committed (36ef9e7c91), verified on remote.
+- **Phase 1 Qiming batch — 1 worker active** (project key killed for 429):
+  - **W1** (PID 3179291, port 9108 personal key, full 200 list): HEALTHY. 8538s runtime. 44 req/5min. On astropy case (git fetch phase — bun child spawned git fetch). ~18 cases done by W1.
+  - **W2** (PID 1157122, port 9100 project key): **KILLED** — stuck in 429 retry loop (5/5 retries exhausted, 1 success req in 5min). Did 4 cases before 429.
+  - **W3** (PID 1157124, port 9101 project key): **KILLED** — same 429 storm (5/5 retries exhausted, 1 success req in 5min). Did 3 cases before 429.
+  - gw_proxy 9100/9101 also killed (PIDs 1136228, 1136229).
+  - **Total**: 28/200 done (27 non-empty + 1 ability_fail astropy-13579). Token: 45.4M/100M=45.4% personal. Mean 1.62M tok/case.
+  - **429 root cause**: project key shared with colleagues, daytime contention. Per user protocol: project key 429 → stop project arms → personal key only.
+  - **ETA**: 172 remaining. Personal-only daytime: ~34 more cases before 80% budget (54.6M left / 1.62M). At 18:30 night 7-arm: ~162 cases/5h → ~5.3h → finish ~23:30.
+- **Next**: monitor W1 → if 429 clears restart project arms → 18:30 scale to 7 arms → 200/200 → eval → 10×200 report
 
 ## wake1176 13:06 · 3 workers healthy, 26/200 done (25 non-empty), no 429, CPU/mem clean
 
