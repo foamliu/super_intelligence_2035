@@ -9,6 +9,7 @@
 > ⚠️ 首轮（11:3x）`api.semanticscholar.org` 连续返回 `HTTP 429 Too Many Requests`（两次实测）⇒ **S2 未查**，不写估算值；第二轮**未再请求 S2**（仍记为「未查」）。Google Scholar 本机不可达。**不同来源被引数口径不同，禁止跨源比较**。
 >
 > **元数据核验**：标题 / 首次提交日 均取自 arXiv 官方 API（`export.arxiv.org/api/query?id_list=...`，2026-11-11 两轮实测 `HTTP 200` + `application/atom+xml; charset=utf-8`，首轮 4/4、第二轮 4/4 = 累计 8/8）。
+**本轮快照**：累计 **758** 条（**r385 · 2026-12-10 09:0x +3 → 758**（承接 r384 的 #753–#755 = 755；B 轨补「多阈值电压 CMOS 电源门控 / 动态电压频率调节 DVFS / 内建自测试 BIST」三处真空白，均非 arXiv、OpenAlex+Crossref 双源被引 + DOI，条目级查重 0 命中）：1-V power supply high-speed digital circuit technology with multithreshold-voltage CMOS〔Mutoh et al.〕`10.1109/4.400426`（**1,204**/Crossref 784，IEEE JSSC 30(8):847–854，1995，NTT；低阈值管保 1V 速度、高阈值管作 sleep 开关抑漏电，1.7ns/0.3µW/MHz/gate，designflow/harness/data）/ A dynamic voltage scaled microprocessor system〔Burd-Pering-Stratakos-Brodersen〕`10.1109/4.881202`（**813**/Crossref 541，IEEE JSSC 35(11):1571–1580，2000，UC Berkeley；1.2–3.8V <70µs 切换、6–85 MIPS、最高 26200 MIPS/W，DVFS 系统代表作，designflow/harness/data）/ Built-In Self-Test Techniques〔McCluskey〕`10.1109/mdt.1985.294856`（**432**/Crossref 283，IEEE Design & Test 2(2):21–28，1985，Stanford；片上向量生成 + 响应签名 LFSR、扫描/边界扫描，Crossref<500 按「开创范式/方法论常青」收，designflow/harness/zhulong）；本轮归属：designflow +3 · harness +3 · data +2 · zhulong +1 · pretrain/posttrain/vision/SLM 各 +0）
 **本轮快照**：累计 **755** 条（**r384 · 2026-12-10 06:0x +3 → 755**（承接 r383 的 #750–#752 = 752；B 轨补「有用时钟偏斜 / 工艺绑定 DAG 匹配 / 3-D 全局布线层分配」三处真空白，均非 arXiv、OpenAlex+Crossref 双源被引 + DOI，条目级查重 0 命中）：Clock skew optimization〔Fishburn〕`10.1109/12.55696`（**549**/Crossref 405，IEEE Trans. Computers 39(7):945–951，1990，Bell Labs；把时钟路径延迟当作可调量（useful skew），两个线性规划分别最小化时钟周期/最大化安全裕度，并处理 CMOS N/P 驱动不对称引起的偏斜，designflow/harness/zhulong）/ DAGON: technology binding and local optimization by DAG matching〔Keutzer〕`10.1145/37888.37940`（**522**/Crossref 285，DAC 1987 pp.341–347，UC Berkeley〔论文时 AT&T Bell Labs〕；把工艺无关电路表示为 DAG、对 >3000 库模式做 DAG 匹配得到局部最优技术绑定的奠基工作，designflow/zhulong/harness）/ NCTU-GR〔Dai-Liu-Li〕`10.1109/tvlsi.2010.2102780`（**81**/Crossref 66，IEEE TVLSI 20(3):459–472，2012，NCTU；拥塞驱动 2-D 全局布线 + 演化式 rip-up/reroute + 层移动松弛的过孔最小化层分配，ISPD-2008 前二同等质量且 18.47× 更快；Crossref<500 按「本领域权威/方法论常青」收，designflow/zhulong/harness）；本轮归属：designflow +3 · zhulong +3 · harness +3 · data/pretrain/posttrain/vision/SLM 各 +0）
 **本轮快照**：累计 **752** 条（**r383 · 2026-12-10 03:0x +3 → 752**（承接 r382 的 #747–#749 = 749；B 轨补「模拟退火布局/布线 TimberWolf / 通道布线 Yoshimura-Kuh / 波形松弛 WR」三处真空白，均非 arXiv、OpenAlex+Crossref 双源被引 + DOI，条目级查重 0 命中）：The TimberWolf placement and routing package〔Sechen-Sangiovanni〕`10.1109/jssc.1985.1052337`（**548**/Crossref 351，IEEE JSSC 20(2):510–522，1985，UC Berkeley；模拟退火统一驱动标准单元/宏单元/门阵列布局 + 全局布线，工业电路面积节省 15%–62%，designflow/zhulong/harness）/ Efficient Algorithms for Channel Routing〔Yoshimura-Kuh〕`10.1109/tcad.1982.1269993`（**558**/Crossref 430，IEEE TCAD 1(1):25–35，1982，NEC/UC Berkeley；合并网络而非逐网分配轨道，8 算例 6 最优，designflow/zhulong/harness）/ The Waveform Relaxation Method for Time-Domain Analysis of Large Scale ICs〔Lelarasmee-Ruehli-Sangiovanni〕`10.1109/tcad.1982.1270004`（**917**/Crossref 658，IEEE TCAD 1(3):131–145，1982，UC Berkeley/IBM Watson；子系统分解 + 整段时间积分迭代求解，收敛充分条件，designflow/harness/zhulong）；本轮归属：designflow +3 · zhulong +3 · harness +3 · data/pretrain/posttrain/vision/SLM 各 +0）
 **本轮快照**：累计 **749** 条（**r382 · 2026-12-10 00:0x +3 → 749**（承接 r381 的 #743–#746 = 746；B 轨补「电源分配网络 PDN / 微处理器时钟分布 / 全局布线 FastRoute」三处真空白，均非 arXiv、OpenAlex+Crossref 双源被引 + DOI，条目级查重 0 命中）：Power distribution system design methodology and capacitor selection for modern CMOS technology〔Smith et al.〕`10.1109/6040.784476`（**529**/Crossref 429，IEEE Trans. Advanced Packaging 22(3):284–291，1999；目标阻抗 + ESR/ESL 决定去耦电容数，SPICE 瞬态核验，designflow/harness/data）/ A clock distribution network for microprocessors〔Restle et al.〕`10.1109/4.918917`（**310**/Crossref 219，IEEE JSSC 36(5):792–799，2001，IBM Watson；缓冲可调树 + 全局网格、实测偏斜 22 ps，Crossref<500 按「本领域权威/方法论常青」收，designflow/zhulong/harness）/ FastRoute: A Step to Integrate Global Routing into Placement〔Pan-Chu〕`10.1109/iccad.2006.320159`（**104**/Crossref 72，ICCAD 2006 pp.464–471，Iowa State；拥塞驱动 Steiner 拓扑 + 边移动，快到可集成进布局，Crossref<500 按「本领域权威/方法论常青」收，designflow/zhulong/harness）；本轮归属：designflow +3 · harness +3 · zhulong +2 · data +1 · pretrain/posttrain/vision/SLM 各 +0）
@@ -12485,3 +12486,48 @@
 | 与我们工作的关系 | **designflow（主 · 全局布线题判分 / ISPD-2008 基线）/ zhulong（次 · 布线消融轴）/ harness（次 · overflow/线长/过孔口径）**。<b>动作</b>：① 全局布线题判「可布通 / 线长 / 过孔」须声明 **overflow、wirelength、via 计数口径与层数**，否则不可比；② 可作 ISPD-2008 类算例的**可复算基线**（布通 + 线长 + 过孔）；③ 与 #704 PathFinder（FPGA 协商拥塞）、#749 FastRoute（拥塞驱动 Steiner）、#744 Lee（迷宫）、#751 通道布线合成「全局 → 层分配 → 详细」布线谱系。 |
 | 首次收录 | **2026-12-10**（r384 · 06:0x） |
 | 核验状态 | OpenAlex **`200`**（81；article；IEEE TVLSI 20(3):459–472；有 `abstract_inverted_index`）+ Crossref **`200`**（66；卷期/页码一致）+ DOI `10.1109/tvlsi.2010.2102780`；无 arXiv；PDF 因 IEEE 付费墙**未取**；条目级查重 0 命中（NCTU-GR 0 / 3-D global routing 0 / layer assignment 0）。 |
+
+## 756. 1-V power supply high-speed digital circuit technology with multithreshold-voltage CMOS（MTCMOS · 多阈值电压 CMOS 电源门控 / 低功耗）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | 1-V power supply high-speed digital circuit technology with multithreshold-voltage CMOS |
+| 作者（前 3） | S. Mutoh · T. Douseki · Y. Matsuya（共 **6** 位，另 T. Aoki · S. Shigematsu · J. Yamada；NTT〔OpenAlex 机构核〕） |
+| 年份 | **1995**（IEEE Journal of Solid-State Circuits, 30(8):847–854） |
+| 会议 / 期刊 | **IEEE JSSC 1995**（OpenAlex source；Crossref 卷期页码一致） |
+| 被引数 | **1,204**（OpenAlex `10.1109/4.400426`，查询日 **2026-12-10**；Crossref = 784；≥500，高引） |
+| arXiv / DOI | 无 arXiv（1995 年）｜DOI <https://doi.org/10.1109/4.400426> |
+| 一句话贡献 | 提出 **MTCMOS（multithreshold-voltage CMOS）**：在同一 LSI 内并用**低阈值电压**与**高阈值电压** MOSFET —— 低阈值管在 ≤1 V 低压下保证速度，高阈值管作为**电源开关（sleep transistor）**抑制休眠期漏电；给出 1.7 ns 传播延迟 / 0.3 µW/MHz/gate 的门级特性，并开发 MTCMOS 标准单元库使常规 CAD 可用；以 0.5 µm 工艺的 PLL LSI 演示 1 V / 18 MHz 工作。是**电源门控（power gating）/ 多阈值低功耗**的奠基工作。 |
+| 与我们工作的关系 | **designflow（主 · 低功耗 / 电源门控题判分）/ harness（次 · 功耗-漏电口径）/ data（次 · 存储低功耗）**。<b>动作</b>：① 低功耗题判分须声明是**动态功耗、漏电、休眠功耗**还是**能量×延迟积**，否则「省多少」不可比；② MTCMOS 的 **sleep-transistor 面积/唤醒开销 vs 漏电收益**是可考的设计权衡，不能只比静态漏电；③ 与 #725 α 幂律延迟模型（器件级时延）、#712/#726 时钟树、#753 useful skew 合成「性能-时序-功耗」低功耗轴。 |
+| 首次收录 | **2026-12-10**（r385 · 09:0x） |
+| 核验状态 | OpenAlex **`200`**（1,204；article；IEEE JSSC 30(8):847–854；有 `abstract_inverted_index`）+ Crossref **`200`**（784；卷期页码一致）+ DOI `10.1109/4.400426`；无 arXiv；PDF 因 IEEE 付费墙**未取**（一句话贡献据 OpenAlex 摘要，未据原文逐字核数）；条目级查重 0 命中（MTCMOS 0 / multithreshold-voltage 0 / 4.400426 0）。 |
+
+## 757. A dynamic voltage scaled microprocessor system（DVFS · 动态电压频率调节微处理器系统）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | A dynamic voltage scaled microprocessor system |
+| 作者（前 3） | T. D. Burd · T. A. Pering · A. J. Stratakos（共 **4** 位，另 R. W. Brodersen；University of California, Berkeley〔OpenAlex 机构核〕） |
+| 年份 | **2000**（IEEE Journal of Solid-State Circuits, 35(11):1571–1580） |
+| 会议 / 期刊 | **IEEE JSSC 2000**（OpenAlex source；Crossref 卷期页码一致） |
+| 被引数 | **813**（OpenAlex `10.1109/4.881202`，查询日 **2026-12-10**；Crossref = 541；≥500，高引） |
+| arXiv / DOI | 无 arXiv（2000 年）｜DOI <https://doi.org/10.1109/4.881202> |
+| 一句话贡献 | 给出**可动态调节供电电压与时钟频率**的微处理器系统：DC-DC 开关稳压器 + ARM V4 微处理器（16 kB cache）+ 64 kB SRAM + I/O 接口四颗定制芯片（0.6 µm 3-metal CMOS）；供电 **1.2–3.8 V 可在 <70 µs 内切换**，吞吐 **6–85 MIPS**、能耗 **0.54–5.6 mW/MIP**，能效最高 **26200 MIPS/W**。是 **DVFS（动态电压频率调节）** 的系统级代表作。 |
+| 与我们工作的关系 | **designflow（主 · 低功耗 / 能耗-性能权衡题）/ harness（次 · 能耗指标口径）/ data（次 · 存储/处理器能效）**。<b>动作</b>：① 能耗题判分要钉死 **MIPS/W、mW/MIP、或 energy×delay** 口径与是否含稳压器损耗，跨文不可混比；② DVFS 的「空闲降频降压」是**系统级调度**而非单点电路技巧，造题若只给门级功耗会漏掉主要收益；③ 与 #756 MTCMOS（漏电门控）、#728 Roofline（性能上界）合成「能效」评估轴。 |
+| 首次收录 | **2026-12-10**（r385 · 09:0x） |
+| 核验状态 | OpenAlex **`200`**（813；article；IEEE JSSC 35(11):1571–1580；有 `abstract_inverted_index`）+ Crossref **`200`**（541；卷期页码一致）+ DOI `10.1109/4.881202`；无 arXiv；PDF 因 IEEE 付费墙**未取**（一句话贡献据 OpenAlex 摘要，未据原文逐字核数）；条目级查重 0 命中（dynamic voltage scaled 0 / DVFS 0 / 4.881202 0）。 |
+
+## 758. Built-In Self-Test Techniques（BIST · 内建自测试技术综述）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Built-In Self-Test Techniques |
+| 作者（前 3） | Edward J. McCluskey（**共 1 位**；Stanford University〔OpenAlex 机构核〕） |
+| 年份 | **1985**（IEEE Design & Test of Computers, 2(2):21–28） |
+| 会议 / 期刊 | **IEEE Design & Test of Computers 1985**（OpenAlex source；Crossref 卷期页码一致） |
+| 被引数 | **432**（OpenAlex `10.1109/mdt.1985.294856`，查询日 **2026-12-10**；Crossref = 283；被引<500，按「开创范式 / 方法论常青 / 本领域权威」收，同 #712/#746/#755 先例） |
+| arXiv / DOI | 无 arXiv（1985 年）｜DOI <https://doi.org/10.1109/mdt.1985.294856> |
+| 一句话贡献 | **内建自测试（BIST）** 综述：一个含自测特征的系统需要**片上测试向量生成**与**响应分析**两类设施；讨论把系统双稳态元件改造成**扫描路径**、经 I/O 焊盘双稳态接入**外部/边界扫描**，并系统介绍用**线性反馈移位寄存器（LFSR）**做**伪随机 / 伪穷举输入向量生成**与**输出响应签名分析**。是 BIST 方法学的经典综述。 |
+| 与我们工作的关系 | **designflow（主 · BIST / 扫描 / 测试题判分）/ harness（次 · 覆盖率与签名口径）/ zhulong（次 · EDA 评测轴）**。<b>动作</b>：① 自测题判分须声明**故障模型（stuck-at / transition / 桥接）、覆盖率口径、伪随机种子**，否则「测到多少」不可比；② BIST 的**签名分析存在混叠（aliasing）**——「零误判」是伪命题，判分要允许/复核混叠概率；③ 与扫描 LSSD、ATPG（D-algorithm/PODEM/FAN/HITEC）合成「测试生成 → 施加 → 响应判定」的完整 DFT 轴。 |
+| 首次收录 | **2026-12-10**（r385 · 09:0x） |
+| 核验状态 | OpenAlex **`200`**（432；article；IEEE Design & Test of Computers 2(2):21–28；有 `abstract_inverted_index`）+ Crossref **`200`**（283；卷期页码一致）+ DOI `10.1109/mdt.1985.294856`；无 arXiv；PDF 因 IEEE 付费墙**未取**（一句话贡献据 OpenAlex 摘要，未据原文逐字核数）；条目级查重 0 命中（built-in self-test 0 / BIST 0 / 294856 0）。 |

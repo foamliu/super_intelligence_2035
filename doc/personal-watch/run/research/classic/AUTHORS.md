@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-10 09:0x · r385 · 09:00 时窗）**：作者 **760** 人（编号最大 **760**，本轮 **+4**：Shin'ichiro Mutoh〔NTT，MTCMOS #756 一作；无公开邮箱 ⇒ 待跟踪〕/ Takakuni Douseki〔NTT→立命馆，#756 二作；邮箱未核 ⇒ 待跟踪〕/ Thomas D. Burd〔UC Berkeley 论文时，DVFS #757 一作；邮箱未核 ⇒ 待跟踪〕/ Edward J. McCluskey〔Stanford，BIST #758 独著；2016 逝世 ⇒ 留史不跟踪〕；X 均未找到不猜）· X 已核验 **239**（+0）· 已发信 **317**（本轮 **+0**：三新经典作者均无 A 级明文邮箱 ⇒ 只建档、守「发得对」不猜地址；今日 **5/12**）· 实质回信 **14 封 / 13 位作者**（发出口径 14/317 ≈**4.42%**；IMAP 只读 INBOX **103**，`SINCE 10-Dec-2026` = **0** ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 24 · 无应答(>14d) 32 · 未到期 **244** ⇒ 实质14+婉拒2+自动1+退信24+无应答32+未到期244=**317** ✔；回复合计 16 封/15 人 ≈**5.05%**（16/317）
 > **当前计数（2026-12-10 06:0x · r384 · 06:00 时窗）**：作者 **756** 人（编号最大 **756**，本轮 **+5**：John P. Fishburn〔Bell Labs 论文时，Clock skew optimization #753 独著；无现明文邮箱 ⇒ 待跟踪〕/ Kurt Keutzer〔UC Berkeley EECS 现，DAGON #754 独著；`keutzer@berkeley.edu` 官方教师页 `mailto:` 明文 **A 级，已发信 #319**〕/ Ke-Ren Dai〔NCTU/NYCU 论文时，NCTU-GR #755 一作；邮箱未核 ⇒ 待跟踪〕/ Wenhao Liu〔NCTU/NYCU 论文时，#755 二作；邮箱未核 ⇒ 待跟踪〕/ Yih-Lang Li〔NYCU 现，NCTU-GR #755 末位/通讯；个人页仅系办邮箱、无明文本人邮箱 ⇒ 待跟踪〕；X 均未找到不猜）· X 已核验 **239**（+0）· 已发信 **317**（本轮 **+1**：**#319 Kurt Keutzer**〔DAGON #754，英文 **179 词**（≤200），`keutzer@berkeley.edu` A 级，`SENT OK 06:03:20`〕；今日 **5/12**）· 实质回信 **14 封 / 13 位作者**（发出口径 14/317 ≈**4.42%**；IMAP 只读 INBOX **103**，`SINCE 10-Dec-2026` = **0** ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 24 · 无应答(>14d) 32 · 未到期 **244**（#319 +1）⇒ 实质14+婉拒2+自动1+退信24+无应答32+未到期244=**317** ✔；回复合计 16 封/15 人 ≈**5.05%**（16/317）
 > **当前计数（2026-12-10 03:0x · r383 · 03:00 时窗）**：作者 **751** 人（编号最大 **751**，本轮 **+5**：Carl Sechen〔UC Berkeley 论文时，TimberWolf #750 一作；UT Dallas 个人页仅通用模板无明文邮箱 ⇒ 待跟踪〕/ Alberto L. Sangiovanni-Vincentelli〔UC Berkeley，TimberWolf #750 通讯 + WR #752 末位；`alberto@eecs.berkeley.edu` 本人主页 title.html 明文 **A 级，已发信 #318**〕/ Takeshi Yoshimura〔NEC/UC Berkeley 论文时，channel routing #751 一作；邮箱未核 ⇒ 待跟踪〕/ Albert E. Ruehli〔IBM Watson 论文时，WR #752 二作；邮箱未核 ⇒ 待跟踪〕/ E. Lelarasmee〔UC Berkeley 论文时，WR #752 一作；邮箱未核 ⇒ 待跟踪〕；X 均未找到不猜）· X 已核验 **239**（+0）· 已发信 **316**（本轮 **+1**：**#318 Alberto Sangiovanni-Vincentelli**〔TimberWolf #750，意大利语问候 + 英文 192 词，`alberto@eecs.berkeley.edu` A 级，`SENT OK 03:02:55`〕；今日 **4/12**）· 实质回信 **14 封 / 13 位作者**（发出口径 14/316 ≈**4.43%**；IMAP 只读 INBOX **103**，`SINCE 10-Dec-2026` = **0** ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 24 · 无应答(>14d) 32 · 未到期 **243**（#318 +1）⇒ 实质14+婉拒2+自动1+退信24+无应答32+未到期243=**316** ✔；回复合计 16 封/15 人 ≈**5.06%**（16/316）
 > **当前计数（2026-12-10 00:0x · r382 · 00:00 时窗）**：作者 **746** 人（编号最大 **746**，本轮 **+11**：L. D. Smith / R. E. Anderson / D. Forehand / Tom Pelc / T. Roy〔PDN #747 五位工业界作者，无现明文邮箱只建档〕/ Phillip J. Restle〔IBM Watson，时钟分布 #748 一作，工业界无现邮箱只建档〕/ Zhou Yang〔U Alberta，流程合规 `2612.12229` 通讯；`zy25@ualberta.ca` PDF 明文 **A 级，已发信 #315**〕/ Tanmoy Chakraborty〔IIT Delhi，失败评估 `2612.10794` 通讯；`tanchak@iitd.ac.in` PDF 明文 **A 级，已发信 #316**〕/ Yicheng Tao〔CMU，Agentic-Grep `2612.13150` 一作；`yichengtao@cmu.edu` PDF 明文 **A 级，已发信 #317**〕/ Jun Araki〔Bosch，Agentic-Grep 二作；`Jun.Araki@us.bosch.com` PDF 明文 A 级，同论文已发一作不重复〕/ Lukas Lange〔Bosch 德国，Agentic-Grep 末位；`Lukas.Lange@de.bosch.com` PDF 明文 A 级，不重复发〕；FastRoute #749 作者 Min Pan #704 / Chris Chu #706 均已建档不重复；X 均未找到不猜）· X 已核验 **239**（+0）· 已发信 **315**（本轮 **+3**：**#315 Zhou Yang**〔中文 ≤300 字，`zy25@ualberta.ca` A 级〕/ **#316 Tanmoy Chakraborty**〔英文 ≤200 词，`tanchak@iitd.ac.in` A 级〕/ **#317 Yicheng Tao**〔中文 ≤300 字，`yichengtao@cmu.edu` A 级〕；今日 **3/12**）· 实质回信 **14 封 / 13 位作者**（发出口径 14/315 ≈**4.44%**）· 婉拒 **2** · 自动 1 · 退信 24 · 无应答(>14d) 32 · 未到期 **242**（#315–#317 +3）⇒ 实质14+婉拒2+自动1+退信24+无应答32+未到期242=**315** ✔；回复合计 16 封/15 人 ≈**5.08%**（16/315）
@@ -10383,3 +10384,55 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（仅建档；邮箱未核 ⇒ 本轮不发信）** |
 | 备注 | 价值点：**全局布线 / 层分配 / ISPD-2008 基线** → serves **designflow / zhulong / harness**。 |
+
+### 757. Shin'ichiro Mutoh（`语言=日本語(判据=日文姓名族属 Mutoh/武藤 + 日本 NTT 机构，若发信按日文)）`
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Shin'ichiro Mutoh（武藤 愼一郎） |
+| 机构 | NTT（日本电信电话；MTCMOS 1995 论文时 NTT LSI 研究所） |
+| 代表论文 | 1-V power supply high-speed digital circuit technology with multithreshold-voltage CMOS（IEEE JSSC 1995，#756；一作） |
+| 邮箱 | **未找到**（NTT 工业界，无公开个人邮箱；不猜） |
+| 主页 | 未核 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（仅建档；邮箱未核 ⇒ 本轮不发信）** |
+| 备注 | 价值点：**MTCMOS / 电源门控 / 多阈值低功耗** → serves **designflow / harness / data**。 |
+
+### 758. Takakuni Douseki（`语言=日本語(判据=日文姓名族属 Douseki/道関 + 日本 NTT 机构，若发信按日文)）`
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Takakuni Douseki（道関 隆国） |
+| 机构 | NTT（MTCMOS 1995 论文时）→ 立命馆大学（现，未逐字核） |
+| 代表论文 | 1-V power supply high-speed digital circuit technology with multithreshold-voltage CMOS（IEEE JSSC 1995，#756；二作） |
+| 邮箱 | **未找到**（公开主页未核到明文；不猜） |
+| 主页 | 未核 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（仅建档；邮箱未核 ⇒ 本轮不发信）** |
+| 备注 | 价值点：**MTCMOS / 低功耗 CMOS** → serves **designflow / harness**。 |
+
+### 759. Thomas D. Burd（`语言=English(判据=英文姓名族属 Burd + 美国 UC Berkeley 机构)）`
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Thomas D. Burd |
+| 机构 | University of California, Berkeley（DVFS 2000 论文时；现职未逐字核） |
+| 代表论文 | A dynamic voltage scaled microprocessor system（IEEE JSSC 2000，#757；一作） |
+| 邮箱 | **未找到**（毕业后转工业界，无公开个人邮箱；不猜） |
+| 主页 | 未核 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（仅建档；邮箱未核 ⇒ 本轮不发信）** |
+| 备注 | 价值点：**DVFS / 能耗-性能权衡** → serves **designflow / harness / data**。 |
+
+### 760. Edward J. McCluskey（`语言=English(判据=英文姓名族属 McCluskey + 美国 Stanford 机构)）`
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Edward J. McCluskey |
+| 机构 | Stanford University（CRC / Center for Reliable Computing 主任；**2016 年逝世**） |
+| 代表论文 | Built-In Self-Test Techniques（IEEE Design & Test 1985，#758；独著）；另著有逻辑设计/可测性设计经典教材 |
+| 邮箱 | 无（已故，**留史不跟踪**） |
+| 主页 | 无（已故） |
+| X 账号 | 无（已故） |
+| 状态 | **留史不跟踪（已故；仅建档）** |
+| 备注 | 价值点：**BIST / DFT / 可测性设计** → serves **designflow / harness / zhulong**。 |

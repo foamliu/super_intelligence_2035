@@ -43,8 +43,8 @@
 
 <header class="hero">
   <h1>论文观察日报 · 2026-12-10</h1>
-  <div class="sub">🌅 早报 · 00:00 时窗（新日额度重置）· 今日进度 <b>5 / 5</b>（A 轨一次收满）· B 轨经典累计 <b>+9</b>（r382 +3 · r383 +3 · r384 +3）· 数据源 arXiv / OpenAlex / Crossref</div>
-  <div class="meta">更新：2026-12-10 06:0x CST（r384）｜ 双轨：A 最新论文 50%（今日 5/5）· B 经典论文 50%（B 累计 <b>755</b>）｜ 作者网 <b>756</b>（X 239）｜ 作者信 <b>317</b>（累计，今日 5/12）｜ 回复合计 16 封 / 15 人（实质 14/13 + 婉拒 2）</div>
+  <div class="sub">🌅 早报 · 今日进度 <b>5 / 5</b>（A 轨一次收满）· B 轨经典累计 <b>+12</b>（r382 +3 · r383 +3 · r384 +3 · r385 +3）· 数据源 arXiv / OpenAlex / Crossref</div>
+  <div class="meta">更新：2026-12-10 09:0x CST（r385）｜ 双轨：A 最新论文 50%（今日 5/5）· B 经典论文 50%（B 累计 <b>758</b>）｜ 作者网 <b>760</b>（X 239）｜ 作者信 <b>317</b>（累计，今日 5/12）｜ 回复合计 16 封 / 15 人（实质 14/13 + 婉拒 2）</div>
 </header>
 
 <div class="note">
@@ -221,6 +221,52 @@
   </table>
 </div>
 
+<h3 class="sec">B 轨 · 经典论文（r385 · 09:00 时窗 +3 → 758）</h3>
+
+<div class="card">
+  <h2>756. 1-V power supply high-speed digital circuit technology with multithreshold-voltage CMOS（MTCMOS · 电源门控 / 低功耗）</h2>
+  <table class="kv">
+    <tr><th>出处 / 年份</th><td>IEEE Journal of Solid-State Circuits 30(8):847–854 · <b>1995</b> · S. Mutoh · T. Douseki · Y. Matsuya 等 · NTT</td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>1,204</b> / Crossref 784（查询日 2026-12-10）</td></tr>
+    <tr><th>DOI</th><td><a href="https://doi.org/10.1109/4.400426">10.1109/4.400426</a></td></tr>
+    <tr><th>一句话贡献</th><td><b>MTCMOS</b>：同一 LSI 内并用<b>低阈值</b>与<b>高阈值</b> MOSFET —— 低阈值管在 ≤1 V 低压保速度、高阈值管作<b>电源开关（sleep transistor）</b>抑休眠漏电；门级 1.7 ns / 0.3 µW/MHz/gate，0.5 µm 工艺 PLL LSI 演示 1 V·18 MHz。</td></tr>
+    <tr><th>服务线</th><td>designflow（低功耗/电源门控题：动态/漏电/休眠口径；sleep 面积-唤醒 vs 漏电收益权衡）/ harness（功耗-漏电指标）/ data（存储低功耗）</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>757. A dynamic voltage scaled microprocessor system（DVFS · 动态电压频率调节）</h2>
+  <table class="kv">
+    <tr><th>出处 / 年份</th><td>IEEE Journal of Solid-State Circuits 35(11):1571–1580 · <b>2000</b> · T. D. Burd · T. A. Pering · A. J. Stratakos · R. W. Brodersen · UC Berkeley</td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>813</b> / Crossref 541（查询日 2026-12-10）</td></tr>
+    <tr><th>DOI</th><td><a href="https://doi.org/10.1109/4.881202">10.1109/4.881202</a></td></tr>
+    <tr><th>一句话贡献</th><td><b>DVFS</b> 系统：DC-DC 开关稳压器 + ARM V4 + SRAM + I/O 四芯片（0.6 µm CMOS）；供电 <b>1.2–3.8 V 可在 &lt;70 µs 内切换</b>，吞吐 <b>6–85 MIPS</b>、能耗 <b>0.54–5.6 mW/MIP</b>，能效最高 <b>26200 MIPS/W</b>。动态电压频率调节的系统级代表作。</td></tr>
+    <tr><th>服务线</th><td>designflow（能耗-性能题：MIPS/W、mW/MIP、energy×delay 口径与是否含稳压器损耗）/ harness（能效指标）/ data（处理器/存储能效）</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>758. Built-In Self-Test Techniques（BIST · 内建自测试技术综述）</h2>
+  <table class="kv">
+    <tr><th>出处 / 年份</th><td>IEEE Design &amp; Test of Computers 2(2):21–28 · <b>1985</b> · Edward J. McCluskey · Stanford University</td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>432</b> / Crossref 283（查询日 2026-12-10；&lt;500 按「开创范式/方法论常青/本领域权威」收）</td></tr>
+    <tr><th>DOI</th><td><a href="https://doi.org/10.1109/mdt.1985.294856">10.1109/mdt.1985.294856</a></td></tr>
+    <tr><th>一句话贡献</th><td><b>BIST</b> 综述：含自测的系统需<b>片上测试向量生成</b>与<b>响应分析</b>；把双稳态改造成<b>扫描路径</b>、经 I/O 焊盘接入<b>外部/边界扫描</b>；系统介绍用 <b>LFSR</b> 做伪随机/伪穷举输入生成与输出响应签名分析。</td></tr>
+    <tr><th>服务线</th><td>designflow（BIST/扫描/测试题：故障模型、覆盖率口径、伪随机种子；<b>签名混叠</b>是判分陷阱）/ harness（覆盖率/签名口径）/ zhulong（EDA 评测轴）</td></tr>
+  </table>
+</div>
+
+<h3 class="sec">对各线的可执行建议（6 线全覆盖 · r385）</h3>
+<table class="lines">
+  <tr><th>线</th><th>建议（可落地）</th></tr>
+  <tr><td><b>pretrain</b></td><td>无（本轮 A 轨未新收、B 轨为 EDA 低功耗/测试经典，对预训练配方无直接结论）。</td></tr>
+  <tr><td><b>vision</b></td><td>无（同上；本轮经典与视觉编码器/图文对无直接关系）。</td></tr>
+  <tr><td><b>harness</b></td><td>① 若评测涉及低功耗/能效题，先钉死指标口径（动态功耗 / 漏电 / 休眠功耗 / energy×delay，MIPS/W 是否含稳压器损耗），再跨方案比较（<code>10.1109/4.400426</code>、<code>10.1109/4.881202</code>）；② 测试类题加一列<b>故障模型 + 覆盖率口径 + 随机种子</b>，并允许/复核 BIST 签名混叠概率（<code>10.1109/mdt.1985.294856</code>）。</td></tr>
+  <tr><td><b>data</b></td><td>无（存储低功耗仅作背景参考，无直接数据配方结论）。</td></tr>
+  <tr><td><b>zhulong</b></td><td>可将「测试/BIST 覆盖率」作为新的<b>单列</b>纵轴（不并入 3-run 论文数字），口径写清故障模型与种子（<code>10.1109/mdt.1985.294856</code>）。</td></tr>
+  <tr><td><b>designflow</b></td><td>① 低功耗题判分须声明功耗/能效口径，并把 <b>sleep-transistor 面积-唤醒开销 vs 漏电收益</b> 作为可考权衡（<code>10.1109/4.400426</code>）；② 测试题判分要允许「BIST 签名混叠」——「零误判」是伪命题，判分应复核混叠概率（<code>10.1109/mdt.1985.294856</code>）。</td></tr>
+</table>
+
 <h3 class="sec">对各线的可执行建议（6 线全覆盖）</h3>
 <table class="lines">
   <tr><th>线</th><th>建议（可落地）</th></tr>
@@ -244,7 +290,7 @@
 </div>
 
 <footer>
-  research 线 · 双轨（A 最新论文 50% / B 经典论文 50% + 作者关系网 + 回信跟踪）· 生成于 2026-12-10 06:0x CST（r384；含 r382 早报 + r383/r384 B 轨补录）<br>
+  research 线 · 双轨（A 最新论文 50% / B 经典论文 50% + 作者关系网 + 回信跟踪）· 生成于 2026-12-10 09:0x CST（r385；含 r382 早报 + r383/r384/r385 B 轨补录）<br>
   产物：<code>research/daily/2026-12-10.html</code>（本文件，自包含、零外链）· 索引 <code>research/daily/index.html</code> · 台账 <code>research/SEEN.md</code> / <code>research/papers.jsonl</code> / <code>research/classic/PAPERS.md</code> / <code>research/classic/AUTHORS.md</code> / <code>research/mail/发送记录.md</code>
 </footer>
 
