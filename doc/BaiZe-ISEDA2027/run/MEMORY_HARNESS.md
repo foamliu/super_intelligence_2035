@@ -1,16 +1,29 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-<!-- HEALTH: 2026-12-10 21:5x: 10×100 doubao predict RUNNING (arm4-8=101, arm0=88 arm1=71 arm2=78 arm3=89 arm9=90). 防再犯机制①②④⑤全部落地(commit待push): ①gen_report动态policy列②env快照打印④preflight接launch/eval⑤config hash。case级负例仍等predict收口。 -->
+<!-- HEALTH: 2026-12-10 22:1x: 10×100 predict: arm4-8=100 DONE, arm0=90 arm1=76 arm2=87 arm3=94 arm9=91(曾崩UnicodeDecodeError已修复errors=replace+重启22:09). ETA predict≈00:50 Dec11(arm1瓶颈24剩). 证据B1/B2/B3/B5全绿、B6 config-hash已补写(机制⑤晚于launch、追溯式)、B4 case负例仍等predict收口. 落盘 harness/policy_evidence_10x100.json. gate仍PARTIAL — PILOT/CONFIG-DRIFT. -->
 <!-- ⚠️ 历史 policy 口径作废（2026-12-10）：arm4-7 修复前 policy 引擎未加载(轴1,缺 CLINE_REQUIRED_PLUGINS)、arm8 误带 policy(轴2)。run3/run1/run2 的 policy 结论全部作废，已加 INVALID 水印。以 10×100 修复后重跑为准。RCA: reports/report_harness_policy_config_rca_zh.html -->
 ```
-PHASE:        Phase 3 · 10×100 doubao-pro predict running + 用户追问19:1x 四机制落地 (wake1204)
-已完成:       Step1 kill · Step2 policy fix · Step3 predict · RCA v1/v2 · arm8 None pop(8ed4fee064) · run_commands preflight ABORT(4b05b1bd92) · 勘误 zhulong 有 run_commands(wake1203) · 防再犯机制①②④⑤落地(wake1204)
-当前动作:     wake1204 21:5x: §6 机制 ①动态policy列(gen_report.scan_policy_audit) ②env快照打印(run_single.py) ④preflight接launch/eval ⑤config hash(policy_config_hash.py) 全部落地。preflight 实测 arm4-7 各100 audit/ready=100/deny>0/allow_rc=0 全PASS、arm8 0 audit PASS。
-下一步:       10×100 跑完(100/臂) → case 级负例(起1臂去掉CLINE_REQUIRED_PLUGINS贴ABORT原文) → bash eval_doubao_10x100.sh → gen_report → PARTIAL→VERIFIED → commit+push
-阻塞:         无（case 级负例等 predict 收口）
+PHASE:        Phase 3 · 10×100 doubao-pro predict running + 22:0x用户令(报ETA+报正确性验证证据) (wake1205)
+已完成:       Step1 kill · Step2 policy fix · Step3 predict · RCA v1/v2 · 防再犯①-⑤ · 报ETA+证据B1-B6(落盘policy_evidence_10x100.json) · arm9崩溃修复(errors=replace)+重启
+当前动作:     wake1205 22:1x: 用户令「报ETA+报正确性验证证据」。A(ETA)实测两时点计数 T0 22:01:42/T1 22:12:11；B(证据) B1 arm4-7 audit=100/ready=100/rac deny>0/run_commands=0 · B2 arm8 audit=0(393旧文件全≤12-07) · B3 [E18] run_commands+RAW_SHELL_TOOLS源码 · B5 19:09(8ed4fee064)前后arm8 66/34均0audit · B6 config-hash已补写manifest。arm9 21:25崩UnicodeDecodeError→run_qiming_predict.py加errors=replace→22:09重启resume(pending=10→已过10449)。gate仍PARTIAL(缺B4 case负例)。
+下一步:       predict收口(arm0-3+arm9满100) → B4 case级负例(起1臂去CLINE_REQUIRED_PLUGINS贴ABORT) → bash eval_doubao_10x100.sh → gen_report → PARTIAL→VERIFIED → commit+push
+阻塞:         无（B4 case级负例等 predict 收口；predict 不打断）
 ERROR_COUNT:  0
 ```
+
+## wake1205 22:1x · 报 ETA + 报正确性验证证据（用户令 22:0x）
+
+- **A ETA（实测）**：两时点计数 T0=22:01:42 / T1=22:12:11（命令 `ls predictions_ablate_{a}_doubao10x100/*__*__*.json | wc -l` + `find -mmin -20`）。当前 done/rem：arm0=90/10 · arm1=76/24 · arm2=87/13 · arm3=94/6 · arm4-8=100 DONE · arm9=91/9。**瓶颈 arm1**（24 剩，rate≈0.15/min）⇒ predict 点估计 **≈00:50 Dec 11**（乐观 23:40 / 悲观 02:30，大量 1800s 超时题+429 降并发）。eval+report ≈03:00-04:00；CONFIRM 轮（case 负例）≈30-60min。
+- **B1 arm4-7 audit（全绿）**：每臂 audit_files=100、plugin.ready=100（==完成 case 数）；run_commands attempt=0/deny=0/allow=0（模型未调该 tool）；run_approved_command deny>0（arm4 78/arm5 112/arm6 80/arm7 109）证明引擎 enforcing。
+- **B2 arm8 audit（全绿）**：引用 ablate_8 的 audit=0；全量 393 个 cline_policy audit mtime 全 ≤12-07（16:35 修复后 0 新增）。
+- **B3 源码 [E18]（全绿）**：run_commands 一等 tool（constants.ts:15 / runtime.ts:43 / definitions.ts:326）；RAW_SHELL_TOOLS=Set(["bash","execute_command","run_commands"])（agent-policy-engine/index.ts:112）+ 硬编码 deny（index.ts:1414-1418）。
+- **B4 case 级负例**：`TODO(BLOCKED)` — 等 predict 收口（不打断）。
+- **B5 版本一致性（全绿）**：8ed4fee064（19:09:41）arm8 显式 None pop；arm8 66 题(19:09 前)+34 题(后) 均 0 audit，行为一致（None pop 为防御性）。
+- **B6 config hash（部分）**：机制⑤ policy_config_hash.py 21:46 落地晚于 launch 17:48 ⇒ launch 未写 manifest，22:12 事后补写 `reports/config_hash_doubao10x100.json`（ids_sha256=a88158d2…，每臂 hash 已录）。绑定为追溯式。
+- **arm9 崩溃修复**：21:25 case 91/100 sphinx-10449 崩 UnicodeDecodeError（run_qiming_predict.py:121 git diff 非 UTF8 字节 0x90）。修复：run() 加 `errors="replace"`。22:09 重启 resume，22:12 case 10449 成功（patch=571885B rc=0）。
+- **落盘**：`harness/policy_evidence_10x100.json`（含全部 B1-B6 + ETA 口径与命令）。gate 仍 `PARTIAL — PILOT/CONFIG-DRIFT`（缺 B4）。
+- **Next**：predict 收口 → B4 负例 → eval → report → VERIFIED → commit+push。
 
 ## wake1204 21:5x · 防再犯机制①②④⑤全部落地（用户追问19:1x item 4）
 

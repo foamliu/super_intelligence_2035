@@ -57,7 +57,7 @@ def run(cmd, cwd=None, timeout=300, with_proxy=True, extra_env=None):
     if extra_env:
         e.update(extra_env)
     p = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True,
-                       timeout=timeout, env=e)
+                       errors="replace", timeout=timeout, env=e)
     return p.stdout, p.stderr, p.returncode
 
 
