@@ -1,16 +1,25 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 1
-<!-- HEALTH: 2026-12-11 02:48: eval_doubao_10x100.sh 运行中 arm0 DONE(55) arm1 DONE(63) arm2 DONE(52) arm3 DONE(59) arm4 DONE(56) arm5 DONE(60) arm6 DONE(54) arm7 进行中(02:47起~1min,report.json已8/100@02:48,worker活跃无卡死)。速率~9.7min/臂(7臂实测)。剩3臂(arm7收尾+arm8+arm9 qiming) ⇒ eval 收口点估~03:17(乐观03:05/悲观04:00) + report ~03:22。gate=VERIFIED。WAITING:1=eval running(30min轮询)。下一步:eval收口→gen_report_10way自动生成→检查→commit。 -->
+<!-- HEALTH: 2026-12-11 02:53: eval_doubao_10x100.sh 运行中 arm0 DONE(55) arm1 DONE(63) arm2 DONE(52) arm3 DONE(59) arm4 DONE(56) arm5 DONE(60) arm6 DONE(54) arm7 进行中(02:47起~6min,实例目录65/100@02:53,mtime活跃无卡死)。速率~9.7min/臂。剩3臂(arm7收尾+arm8+arm9 qiming) ⇒ eval 收口点估~03:17(乐观03:05/悲观04:00) + report自动生成 ~03:22。gate=VERIFIED。WAITING:1=eval running(30min轮询)。下一步:eval收口→gen_report_10way自动生成→检查→commit。 -->
 <!-- ⚠️ 历史 policy 口径作废（2026-12-10）：arm4-7 修复前 policy 引擎未加载(轴1,缺 CLINE_REQUIRED_PLUGINS)、arm8 误带 policy(轴2)。run3/run1/run2 的 policy 结论全部作废，已加 INVALID 水印。以 10×100 修复后重跑为准。RCA: reports/report_harness_policy_config_rca_zh.html（已 VERIFIED） -->
 ```
-PHASE:        Phase 4 · eval_doubao_10x100.sh running (arm0-6 DONE, arm7进行中8/100) + policy修复 VERIFIED
+PHASE:        Phase 4 · eval_doubao_10x100.sh running (arm0-6 DONE, arm7进行中65/100) + policy修复 VERIFIED
 已完成:       Step1 kill · Step2 policy fix · Step3 predict 1000/1000 · RCA v1/v2/v3(VERIFIED) · 防再犯①-⑤ · B1-B6全绿(落盘policy_evidence_10x100.json gate=VERIFIED) · B4 case级负例(policy_negative_test.py+ABORT)
-当前动作:     wake1248 02:48: 只读监测 eval。arm0-6 DONE(resolved 55/63/52/59/56/60/54) arm7 进行中(02:47起~1min,report.json已8/100@02:48)。速率~9.7min/臂。gate=VERIFIED。
+当前动作:     wake1249 02:53: 只读监测 eval。arm0-6 DONE(resolved 55/63/52/59/56/60/54) arm7 进行中(02:47起~6min,实例目录65/100@02:53,mtime活跃)。速率~9.7min/臂。gate=VERIFIED。
 下一步:       等 eval 3 臂收口 → gen_report_10way_doubao_pro_100.py 自动生成 → 检查报告 → commit+push
-阻塞:         无（eval 后台运行，剩~30min）
+阻塞:         无（eval 后台运行，剩~25min）
 ERROR_COUNT:  0
 ```
+
+## wake1249 02:53 · 只读监测 eval（arm0-6 DONE, arm7 进行中 65/100 ~6min）
+
+- 只读监测，不打断 eval。T 实测 02:53:20：arm0 DONE resolved=55、arm1=63、arm2=52、arm3=59、arm4=56、arm5=60、arm6=54；arm7 进行中（02:47 起 ~6min，实例目录 65/100，最新实例 mtime 02:53:20 活跃，swebench eval 子进程 3.3%CPU，无卡死）。
+- eval 正常无异常：无 429、无 infra、无 OOM。速率实测 ~9.7min/臂（稳定）。
+- **eval ETA**：剩 3 臂（arm7 收尾 + arm8 + arm9 qiming）⇒ 收口点估 **~03:17 Dec 11**（乐观 03:05 / 悲观 04:00）。gen_report 自动生成 +3-5min ⇒ 整体 **~03:22**。
+- **22:0x 用户令（报 ETA + 正确性验证证据）**：持续闭环 —— `policy_evidence_10x100.json` gate=VERIFIED；B1-B6 全绿；B4 case 级负例 ABORT 完成。本轮仅更新 eval 进度。
+- **ops**：inbox 最新 RUN_ID 362（吞吐测，predict 已收口，本轮无新令）。git ahead/behind=0/0。本线无待提交改动（`harness/swebench_verified_full/{django,...}` 的 M 是 eval 工作目录子仓库，随 eval 改动，🚫 不提交）。
+- **Next**：继续 30min 轮询监测 eval 收口 → gen_report 自动生成 → 检查 → commit+push。WAITING:1（eval running）。
 
 ## wake1248 02:48 · 只读监测 eval（arm0-6 DONE, arm7 进行中 8/100 ~1min）
 
