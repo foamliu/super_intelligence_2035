@@ -1,0 +1,20 @@
+{
+  "arm": "glm-5.2_cloud_survey_rerun4",
+  "model": "GLM-5.2 (cloud, cxmt/glm-5.2)",
+  "served_model_name": "cxmt/glm-5.2",
+  "endpoint": "cloud API",
+  "gpu": "cloud (no local GPU)",
+  "serving_engine": "cloud API",
+  "run": 4,
+  "n_tasks": 158,
+  "n_pass": 116,
+  "pass_rate_pct": 73.42,
+  "pass_rate_fraction": 0.7342,
+  "n_code_generated": 158,
+  "caliber": "A0_base_ragfix (has-RAG :9003 + sandbox reachable + no_sandbox prompt + cline harness + PreToolUse hook + -p 8 -n + 158 tasks + Pass@1 + 2500s + 1-run)",
+  "infra_fail": false,
+  "batch_id": "2026_1210_103145",
+  "timestamp": "2026-12-10T12:59:00+08:00",
+  "note": "rerun4. Previous runs: run1=60.1%(95/158), run2=55.06%(87/158), rerun2=74.05%(117/158). User measurement=83.3±3.1. Variance from sandbox non-determinism (28/158 intermittent sandbox failures in some runs).",
+  "final_report_path": "/nas_data/app.e0031982/posttrain_5run_eval/glm-5.2-cloud-rerun4_survey/run1/final_report.json"
+}
