@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vision 线进展报告 · 2026-12-10（v131 · P7 eval 3-run=82.5%±0% 🎉 · McNemar vs P0 p=1.3e-5 ✅ · vs P6 p=0.065 NS(双尾) / p=0.033 SIG(单尾)）</title>
+<title>Vision 线进展报告 · 2026-12-10（v132 · P7 论文回填完成 ✅ · 6_domain_rl.tex P7 行+叙事+Honest status 更新 · clean compile 0 undefined 0 error）</title>
 <style>
 :root{
   --bg:#0d1117; --card:#161b22; --border:#30363d; --text:#c9d1d9;
@@ -50,7 +50,7 @@ tr:hover{background:rgba(88,166,255,0.06)}
 
 <h1>Vision 线进展报告</h1>
 <div class="subtitle">
-  生成时间：2026-12-10 19:35（v131 · P7 eval <strong>3-run=82.5%±0% 完成</strong> · McNemar vs P0 <strong>p=1.3e-5 ✅高度显著(双尾)</strong> · vs P6 <strong>p=0.065 NS(双尾) / p=0.033 ✅显著(单尾·方向性预注册)</strong> · 5 退化技能全部回升 · cheat rate=0） ·
+  生成时间：2026-12-10 20:0x（v132 · <strong>P7 论文回填完成</strong> · <code>6_domain_rl.tex</code> 新增 P7 表行 + 叙事段 + Honest status 更新 · clean compile ✅ 0 undefined 0 error · P7 eval 3-run=82.5%±0% · McNemar vs P0 p=1.3e-5 ✅ · vs P6 p=0.065 NS(双尾) / p=0.033 SIG(单尾)） ·
   模型：Qwen3.5-2B（多模态 VLM） ·
   GPU：.17 GPU6-7 ·
   评测服务：:30001（基线 VQA）/ :30008（P4-selective eval） ·
@@ -803,7 +803,7 @@ tr:hover{background:rgba(88,166,255,0.06)}
 </div>
 
 <div class="footer">
-  Vision 线进展报告 · 生成于 2026-12-10 19:35 · v131（P7 eval 3-run=82.5%±0% 🎉 · McNemar vs P0 p=1.3e-5 ✅ · vs P6 p=0.065 双尾NS/单尾p=0.033 · 5 退化技能全部回升 · 全实验闭合） ·
+  Vision 线进展报告 · 生成于 2026-12-10 20:0x · v132（P7 论文回填完成 ✅ · 6_domain_rl.tex P7 行+叙事+Honest status · clean compile 0 undefined 0 error · P7 eval 3-run=82.5%±0% 🎉 · McNemar vs P0 p=1.3e-5 ✅ · vs P6 p=0.065 双尾NS/单尾p=0.033 · 5 退化技能全部回升 · 全实验闭合） ·
   数据源：vision/waveform_vqa_bench/ + vision/vqa_tool/p5_runs/ + vision/vqa_tool/waveview_selftest/<br>
   遵守：负结果照写 · cheat_rate=0 · 跨口径不混比 · 证据三件套（口径+落盘+复现）
 </div>
@@ -941,11 +941,11 @@ tr:hover{background:rgba(88,166,255,0.06)}
     <tr><td>P3</td><td>论文回填 6_domain_rl.tex（P6 行 + 叙事更新）</td><td class="green">✅ 完成（commit 35d3099a92）</td><td>—</td></tr>
     <tr><td>P4</td><td><strong>P7 targeted SFT（缓解 P6 遗忘 trade-off）</strong>——2,406 条 · GPU7</td><td class="green">✅ 训练完成（2406/2406, final avg10=0.0040, 5.3h, adapter 已保存）</td><td>—</td></tr>
     <tr><td>P5</td><td><strong>P7 eval 3-run + 最终 McNemar vs P6/P0</strong> + 报告/论文更新</td><td class="green">✅ 完成（82.5%±0% · vs P0 p=1.3e-5 ✅ · vs P6 p=0.065 双尾NS/单尾p=0.033）</td><td>—</td></tr>
-    <tr><td>P6</td><td>论文回填 6_domain_rl.tex（P7 行 + 叙事更新）+ clean compile</td><td class="yellow">⬜ 下一步（P7 3-run + McNemar 已完成）</td><td>—</td></tr>
-    <tr><td>P7</td><td>GRPO 改进（reward shaping / curriculum / harder prompts）</td><td class="yellow">⬜ 待论文回填后</td><td>—</td></tr>
+    <tr><td>P6</td><td>论文回填 6_domain_rl.tex（P7 行 + 叙事更新）+ clean compile</td><td class="green">✅ 完成（P7 表行 + 叙事段 + Honest status 更新 · clean compile 0 undefined 0 error）</td><td>—</td></tr>
+    <tr><td>P7</td><td>GRPO 改进（reward shaping / curriculum / harder prompts）</td><td class="yellow">⬜ 下一步</td><td>—</td></tr>
     <tr><td>P8</td><td>token 选择器实验（research 日报 12-10: arXiv:2612.13312）</td><td class="yellow">⬜ 待 GRPO</td><td>—</td></tr>
   </table>
-    <div class="note"><strong>总结</strong>：三阶段任务（评测集构建 → 基线评测 → 效果提升）<strong>全部闭合</strong>。核心发现：合成 SFT 主导（+64.2pp），六适配臂无一显著超越 SFT（4 显著负 / 2 NS），<strong>P6 合并训练 76.67% ± 0% 首次显著超越 P0（p=0.000621）</strong>。<strong>🎉 P7 targeted SFT 82.5% ± 0% 再创新高</strong>——McNemar vs P0 p=1.3e-5 高度显著 ✅、vs P6 p=0.065 双尾不显著（单尾 p=0.033 方向性显著）。5 个退化技能全部回升，12 技能维持 100%，L3 +15pp。距 Oracle 87.50% 仅剩 5pp gap。下一步：论文回填 P7 行 → GRPO 改进 → token 选择器实验。</div>
+    <div class="note"><strong>总结</strong>：三阶段任务（评测集构建 → 基线评测 → 效果提升）<strong>全部闭合</strong>。核心发现：合成 SFT 主导（+64.2pp），六适配臂无一显著超越 SFT（4 显著负 / 2 NS），<strong>P6 合并训练 76.67% ± 0% 首次显著超越 P0（p=0.000621）</strong>。<strong>🎉 P7 targeted SFT 82.5% ± 0% 再创新高</strong>——McNemar vs P0 p=1.3e-5 高度显著 ✅、vs P6 p=0.065 双尾不显著（单尾 p=0.033 方向性显著）。5 个退化技能全部回升，12 技能维持 100%，L3 +15pp。距 Oracle 87.50% 仅剩 5pp gap。<strong>✅ P7 论文回填完成</strong>（6_domain_rl.tex P7 表行 + 叙事段 + Honest status 更新 · clean compile 0 undefined 0 error）。下一步：GRPO 改进 → token 选择器实验。</div>
 </div>
 
 <div class="card">
