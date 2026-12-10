@@ -1,0 +1,109 @@
+{
+  "generated": "2026-12-10 22:12:05",
+  "model": "doubao-seed-2.0-pro-cloud",
+  "run_tag": "doubao10x100",
+  "ids_file": "/nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/harness/swebench_verified_full/ablation_set_100.txt",
+  "ids_sha256": "a88158d237824dfbd2fb780eabefe0fdc4c2a29862eb9fa38872b2a3e09c01ec",
+  "arms": {
+    "0": {
+      "config": {
+        "arm": 0,
+        "harness": "zhulong",
+        "policy": "none",
+        "compaction": "basic",
+        "thinking": "low"
+      },
+      "config_hash": "be3544fcc79a31e9"
+    },
+    "1": {
+      "config": {
+        "arm": 1,
+        "harness": "zhulong",
+        "policy": "none",
+        "compaction": "basic",
+        "thinking": "medium"
+      },
+      "config_hash": "212e955ca7533720"
+    },
+    "2": {
+      "config": {
+        "arm": 2,
+        "harness": "zhulong",
+        "policy": "none",
+        "compaction": "agentic",
+        "thinking": "low"
+      },
+      "config_hash": "f5f61a8d931d85e0"
+    },
+    "3": {
+      "config": {
+        "arm": 3,
+        "harness": "zhulong",
+        "policy": "none",
+        "compaction": "agentic",
+        "thinking": "medium"
+      },
+      "config_hash": "2eddbd8bf5da4162"
+    },
+    "4": {
+      "config": {
+        "arm": 4,
+        "harness": "zhulong",
+        "policy": "policy",
+        "compaction": "basic",
+        "thinking": "low"
+      },
+      "config_hash": "a0056c61d02c6e0a"
+    },
+    "5": {
+      "config": {
+        "arm": 5,
+        "harness": "zhulong",
+        "policy": "policy",
+        "compaction": "basic",
+        "thinking": "medium"
+      },
+      "config_hash": "7f9f4d97f97d87e4"
+    },
+    "6": {
+      "config": {
+        "arm": 6,
+        "harness": "zhulong",
+        "policy": "policy",
+        "compaction": "agentic",
+        "thinking": "low"
+      },
+      "config_hash": "c98c99f3cf04150f"
+    },
+    "7": {
+      "config": {
+        "arm": 7,
+        "harness": "zhulong",
+        "policy": "policy",
+        "compaction": "agentic",
+        "thinking": "medium"
+      },
+      "config_hash": "6d10599c7ae954e6"
+    },
+    "8": {
+      "config": {
+        "arm": 8,
+        "harness": "cline-patched",
+        "policy": "none",
+        "compaction": "basic",
+        "thinking": "medium"
+      },
+      "config_hash": "956ae37207cf13c0"
+    },
+    "9": {
+      "config": {
+        "arm": 9,
+        "harness": "qiming",
+        "policy": "none",
+        "compaction": "none",
+        "thinking": "none"
+      },
+      "config_hash": "3fb66c469a10ca16"
+    }
+  }
+}
