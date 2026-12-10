@@ -4,7 +4,7 @@ WAITING: 1
 
 > 🔴 **用户令 2026-12-09 · 放行 S3 数据下载 → /nas_inference**（本轮最高优先）：
 > **🔴 S3 分词已暂停（R3340, Dec9 17:55）· avg10=8.0s ≥8.0 阈值 → 按用户令暂停 → 等待 S2 训练完成后恢复**：
-> - **R19500 复验（Dec10 08:16）**：状态无变化。S2 训练全活（pretrain_launcher PID 2011677-682 on .12, Dec07启动全活），latest ckpt=iter_0438000（Dec10 07:28 saved, mtime confirmed）。step time ~7.92s（ckpt delta 436k→438k=264min/2000step=7.92s, <8.0阈正常）。iter≈438k/700k, 剩余~262k step×7.92s≈24.0天, ETA~2027-01-03。S3 产物 4 源 bin==idx==json 全 CLEAN（FW 93/93/93, code-nothink 24/24/24, code-think-v0 20/20/20, math-dialogue 48/48/48）。UFW-L3 symlink 154 idx intact。0 实际分词进程(按用户令暂停)。磁盘: /nas_inference 40%(28T free), /nas_train 89%(24T free), /nas_user 81%(23T free)。S3_RESUME_PLAN.md 就绪。
+> - **R19600 复验（Dec10 08:27）**：状态无变化。S2 训练全活（pretrain_launcher PID 2011677 on .12, torchrun PID 2003902, Dec07启动全活），latest ckpt=iter_0438000（Dec10 07:28 saved）。step time ~7.91s（ckpt delta 436k→438k=263.6min/2000step=7.91s, <8.0阈正常）。iter≈438k/700k, 剩余~262k step×7.91s≈24.0天, ETA~2027-01-03。S3 产物 4 源 bin==idx==json 全 CLEAN（FW 93/93/93, code-nothink 24/24/24, code-think-v0 20/20/20, math-dialogue 48/48/48）。UFW-L3 symlink 154 idx intact。0 实际分词进程(按用户令暂停)。磁盘: /nas_inference 40%(28T free), /nas_train 89%(24T free), /nas_user 81%(23T free)。S3_RESUME_PLAN.md 就绪。
 > - **暂停原因**：两轮限流（8w→4w, 4w→2w）后 avg10 仍 ≥8.0s（8.001s→8.029s）。用户令明确：「如限流后 step 仍 ≥8.0s：暂停 S3 分词（kill 进程，保留已有产物），等 S2 训练完成后再恢复」。S3 不急（ETA ~2027-01-03 + S3 需求在 1 月中旬后）。
 > - **已 kill 全部 4 源分词进程**（.12 + .29），已分词产物保留不动。**R3756 复验：0 实际分词进程**（ps 中的 46 匹配均为 pretrain_launcher 的 tokenizer-path 参数误匹配）。
 > - **FineWeb-Edu**: 93/590 json DONE (72.89B tok) + 93 .bin + 93 .idx. 输出 `/nas_inference/app.e0031982/s3_tokenized/fineweb_edu/`
