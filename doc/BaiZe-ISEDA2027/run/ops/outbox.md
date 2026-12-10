@@ -12114,3 +12114,125 @@ committed
 push_ok
 === DONE 360 | 2026-12-10 21:25:36 ===
 ```
+
+---
+
+## RUN_ID 361 · 2026-12-10 21:26:44 · host=`whag0pgpuap29` · exit=0
+
+**命令**
+```bash
+set -u
+h=$(hostname 2>/dev/null || echo '?')
+case "$h" in
+  *ap29*) ;;
+  *) echo "SKIP: harness loop lives on .29 (host=$h)"; echo "=== DONE 361 | $(date '+%F %T') ==="; exit 0 ;;
+esac
+echo "[host] $h $(date '+%F %T')"
+R=/nas_train/app.e0031982/code/super_intelligence_2035
+[ -d "$R" ] || R=/nas_data/app.e0031982/code/super_intelligence_2035
+cd "$R" 2>/dev/null || { echo NO_REPO; exit 0; }
+echo "== [1] loop/agent =="
+pgrep -af 'baize_harness_loop.sh' | cut -c1-160
+pgrep -af 'opencode run --auto' | cut -c1-200 | head -5
+echo "== [2] log tail =="
+tail -45 /tmp/baize_harness_loop.log | cut -c1-200
+echo "== [3] model evidence =="
+echo "deepseek_mentions=$(grep -c 'deepseek-v4-pro-cloud' /tmp/baize_harness_loop.log 2>/dev/null || echo 0)"
+grep -n 'build ·' /tmp/baize_harness_loop.log 2>/dev/null | tail -3 | cut -c1-160
+grep -nE 'Too Many Requests|额度已用完|Error:' /tmp/baize_harness_loop.log 2>/dev/null | tail -5 | cut -c1-200
+echo "== [4] memory/git =="
+ls -l --time-style=+%F_%T doc/BaiZe-ISEDA2027/run/MEMORY_HARNESS.md | awk '{print $6,$7}'
+sed -n '1,8p' doc/BaiZe-ISEDA2027/run/MEMORY_HARNESS.md | cut -c1-200
+git log -3 --format='%h %ad %s' --date=format:'%H:%M'
+echo "== [5] predict =="
+echo "predict_procs=$(pgrep -fc 'run_verified_full.py predict' 2>/dev/null || echo 0) run_single=$(pgrep -fc 'run_single.py' 2>/dev/null || echo 0)"
+for d in doc/BaiZe-ISEDA2027/run/harness/swebench_verified_full/predictions_ablate_*_doubao10x100; do [ -d "$d" ] || continue; echo "  $(basename "$d")=$(ls "$d"/*.json 2>/dev/null | wc -l)"; done
+echo "=== DONE 361 | $(date '+%F %T') ==="
+```
+
+**输出**
+```
+[host] whag0pgpuap29 2026-12-10 21:26:44
+== [1] loop/agent ==
+2453600 bash doc/BaiZe-ISEDA2027/run/baize_harness_loop.sh
+2453616 timeout -k 15 2400 nice -n 19 ionice -c 3 opencode run --auto -m agi/deepseek-v4-pro-cloud # BAIZE_HARNESS_TASK.md ### 🔴 用户追问（2026-12-10 1
+2453617 opencode run --auto -m agi/deepseek-v4-pro-cloud # BAIZE_HARNESS_TASK.md ### 🔴 用户追问（2026-12-10 19:1x · **最高优先**）· **「真真�
+2453616 timeout -k 15 2400 nice -n 19 ionice -c 3 opencode run --auto -m agi/deepseek-v4-pro-cloud # BAIZE_HARNESS_TASK.md ### 🔴 用户追问（2026-12-10 19:1x · **最高优先**）· **「真�
+2453617 opencode run --auto -m agi/deepseek-v4-pro-cloud # BAIZE_HARNESS_TASK.md ### 🔴 用户追问（2026-12-10 19:1x · **最高优先**）· **「真真切切已修复」做过充分的验证�
+== [2] log tail ==
+		const requestedProfile =
+			typeof record?.profile === "string" ? record.profile.trim() : "";
+		const profile = policy.profiles.find(
+			(item) => item.id === requestedProfile,
+		);
+		if (!profile) {
+			return {
+				allowed: false,
+				reason: `Unknown command profile: ${requestedProfile}`,
+			};
+		}
+		if (profile.dynamic) {
+			const filePath =
+				typeof record?.filePath === "string" ? record.filePath : undefined;
+			if (!filePath) {
+				return {
+					allowed: false,
+					reason: `Dynamic profile '${profile.id}' requires filePath`,
+				};
+			}
+			const resolvedFilePath = await realpath(filePath).catch(() => null);
+			if (!resolvedFilePath) {
+				return {
+					allowed: false,
+					reason: `filePath is not a regular file: ${filePath}`,
+				};
+			}
+			const allowedRoot = chooseContainingRoot(
+				profile.dynamicFileRoots ?? [],
+				resolvedFilePath,
+			);
+			if (!allowedRoot) {
+				return {
+					allowed: false,
+					reason: `filePath is outside profile.dynamicFileRoots: ${resolvedFilePath}`,
+				};
+			}
+			const extensions = profile.dynamicFileExtensions ?? [];
+			if (!extensions.some((ext) => resolvedFilePath.endsWith(ext))) {
+				return {
+					allowed: false,
+					reason: `filePath must end with one of: ${extensions.join(", ")}`,
+				};
+			}
+[0m
+== [3] model evidence ==
+deepseek_mentions=1
+3:> build · deepseek-v4-pro-cloud
+1308:  2226			loadError: "Agent policy has not been loaded",
+== [4] memory/git ==
+2026-12-10_19:09:33 doc/BaiZe-ISEDA2027/run/MEMORY_HARNESS.md
+# MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
+
+WAITING: 0
+<!-- HEALTH: 2026-12-10 19:10: 10×100 doubao predict RUNNING (~530/1000). arm8 env 显式 pop policy 变量(RCA §6② 修复). 周会事故复盘 RCA v2 已交付. 历史 policy 口径作废. -->
+<!-- ⚠️ 历史 policy 口径作废（2026-12-10）：arm4-7 policy 引擎虽加载但 run_commands 不拦(轴3)、arm8 误带 policy(轴2)。run3/run1/run2 的 policy 结论全部作废，已加 I
+```
+PHASE:        Phase 3 · 10×100 doubao-pro predict running (~530/1000) + arm8 env explicit None pop fix
+已完成:       Step1 kill · Step2 policy fix · Step3 predict launched · RCA v1 (wake1200) · RCA v2 周会事故复盘 (四轴根因+负例+5min复核清单+provenance+逐臂10行表) · arm8 env
+cb8d1dbd2a 21:26 ops: RUN_ID 361 - verify deepseek loop is live
+946558b8bb 21:25 baize-ops-relay: result @ 2026-12-10 21:25:36
+9aaac3a970 21:25 ops: harness loop model -> agi/deepseek-v4-pro-cloud (glm-5.2 quota 429 workaround)
+== [5] predict ==
+predict_procs=4 run_single=8
+  predictions_ablate_0_doubao10x100=82
+  predictions_ablate_1_doubao10x100=69
+  predictions_ablate_2_doubao10x100=76
+  predictions_ablate_3_doubao10x100=89
+  predictions_ablate_4_doubao10x100=101
+  predictions_ablate_5_doubao10x100=101
+  predictions_ablate_6_doubao10x100=101
+  predictions_ablate_7_doubao10x100=101
+  predictions_ablate_8_doubao10x100=101
+  predictions_ablate_arm9_doubao10x100=90
+=== DONE 361 | 2026-12-10 21:26:44 ===
+```
