@@ -1,33 +1,28 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-<!-- HEALTH: Phase 0 DONE (report 36ef9e7c91). Phase 1 Qiming batch 200 RUNNING with 2 workers: W1 PID 3179291 port 9108 personal key (5/200 done, 5.90M/100M=5.9%, last API 11:55, healthy) + W2 PID 3172889 port 9100 project key (0/100, django__django-13128 git checkout in progress). ETA ~25-50h at 2 workers. Next: monitor → eval → 10×200 report. -->
+<!-- HEALTH: Phase 0 DONE (report 36ef9e7c91). Phase 1 Qiming batch 200 RUNNING with 3 workers: W1 PID 3179291 port 9108 personal key (5/200 done, 7.1M/100M=7.1%, last API 12:06, healthy, on case astropy__astropy-13579) + W2 PID 3172889 port 9100 project key (0/100, django__django-13128 git fetch in progress) + W3 PID 83651 port 9101 project key (0/94, on case astropy__astropy-13977, just started). ETA ~16-25h at 3 workers. Next: monitor → eval → 10×200 report. -->
 ```
-PHASE:        Phase 1 Qiming batch 200 running (5/200 done, 2 workers active)
+PHASE:        Phase 1 Qiming batch 200 running (5/200 done, 3 workers active)
 已完成:       9×200 report committed (36ef9e7c91, verified on remote) · canary PASSED · 5 predictions done · 10-way report script prepared (gen_report_10way_200.py, commit fbbee141f4)
-当前动作:     wake1164 11:55: 2 Qiming workers running — W1 (PID 3179291, port 9108 personal key, cases 1-100): 5/200 done, 5.90M/100M=5.9% budget, healthy. W2 (PID 3172889, port 9100 project key, cases 101-200): 0/100, django__django-13128 git checkout in progress. Added W2 per user directive "白天项目key能跑还是尽量跑".
-下一步:       monitor both workers → when 200/200 done → eval (workers=8) → run gen_report_10way_200.py → 10×200 report
+当前动作:     wake1165 12:08: 3 Qiming workers running per user 09:3x directive (personal 1 + project 2 = 3 arms). W1 (PID 3179291, port 9108 personal key): 5/200 done, 7.1M/100M=7.1% budget, on case astropy__astropy-13579, last API 12:06, healthy. W2 (PID 3172889, port 9100 project key): 0/100, django__django-13128 git fetch still in progress. W3 (PID 83651, port 9101 project key): 0/94, just started on astropy__astropy-13977.
+下一步:       monitor 3 workers → when 200/200 done → eval (workers=8) → run gen_report_10way_200.py → 10×200 report
 阻塞:         无
 ERROR_COUNT:  0
 ```
 
-## wake1164 11:55 · 2 Qiming workers running, 5/200 done, added project key worker
+## wake1165 12:08 · 3 Qiming workers running (personal 1 + project 2), 5/200 done
 
 - **Phase 0 COMPLETE** (unchanged): 9×200 report committed (36ef9e7c91), verified on remote.
-- **Phase 1 Qiming batch RUNNING with 2 workers** (added W2 per user 09:3x directive "白天项目key能跑还是尽量跑"):
-  - **W1** (PID 3179291, port 9108 personal key, cases 1-100 from ablation_set_200.txt):
-    - 5/200 predictions done (astropy-12907 1753B, astropy-13033 2180B, astropy-13236 1844B, +2 more)
-    - 5.90M/100M = 5.9% personal key budget, last API call 11:55, healthy
-    - Started 10:54:43, running ~61 min
-  - **W2** (PID 3172889, port 9100 project key, cases 101-200 from /tmp/qiming_batch_part2.txt):
-    - 0/100 done, django__django-13128 git checkout in progress (Django repo large)
-    - gw_proxy :9100 verified HTTP 200 + test API call returned valid response
-    - Started 11:53:15, no API calls yet (git setup phase)
-  - Both write to same output dir, resume mechanism prevents collision
-  - ETA: ~25-50h at 2 workers (was ~50-100h at 1 worker)
+- **Phase 1 Qiming batch RUNNING with 3 workers** (per user 09:3x directive "白天项目key能跑还是尽量跑" = personal 1 + project 2 = 3 arms):
+  - **W1** (PID 3179291, port 9108 personal key, full 200 list): 5/200 done, on case astropy__astropy-13579 (started 11:52, ~16 min in, within 32 min timeout). 365 API calls, 7.09M/100M=7.1% budget, last API 12:06, healthy.
+  - **W2** (PID 3172889, port 9100 project key, part2=100 cases): 0/100, django__django-13128 git fetch in progress (Django repo large, ~15 min). No API calls yet.
+  - **W3** (PID 83651, port 9101 project key, part3=94 cases): 0/94, just started on astropy__astropy-13977. gw_proxy :9101 HTTP 200.
+  - Case split: W1=full 200 (resume skips done), W2=part2 (cases 101-200), W3=part3 (cases 6-100 minus W1's current case). Resume prevents collision.
+  - ETA: 5 cases in 74 min at 1 worker = ~4 cases/h/worker. At 3 workers ≈ 12 cases/h → 195/12 ≈ 16h (optimistic). Realistic ~16-25h.
 - **Phase 2 prep**: 10-way report script `gen_report_10way_200.py` committed (fbbee141f4). Ready to run once batch + eval complete.
-- **429 monitoring**: W1 personal key no 429. W2 project key will be monitored — if 5min sliding window 0 success requests, will kill W2 and continue W1 only.
-- **Next**: monitor both workers → 200/200 → eval (workers=8) → `python3 gen_report_10way_200.py` → commit + push 10×200 report
+- **429 monitoring**: W1 personal key no 429. W2/W3 project key — if 5min sliding window 0 success requests on either, will kill that worker.
+- **Next**: monitor 3 workers → 200/200 → eval (workers=8) → `python3 gen_report_10way_200.py` → commit + push 10×200 report
 
 ## wake1163 11:43 · Qiming batch healthy, 3/200 done, case 4 predicting
 
