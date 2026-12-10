@@ -299,7 +299,10 @@ def predict_one(inst: dict, out_dir: Path, timeout: int) -> dict:
         pred["usage"] = usage
 
     pred_file = out_dir / f"qiming__{iid}.json"
-    pred_file.write_text(json.dumps([pred], indent=2))
+    if patch.strip() or not is_predicted(out_dir, iid):
+        pred_file.write_text(json.dumps([pred], indent=2))
+    else:
+        log(f"  SKIP WRITE: existing valid prediction for {iid}, not overwriting with empty patch")
 
     reset_workdir(workdir, bc)
 
@@ -378,6 +381,9 @@ def main():
     log(f"pending: {len(pending)} / {len(ids)}")
 
     for idx, iid in enumerate(pending):
+        if is_predicted(out_dir, iid):
+            log(f"[{idx+1}/{len(pending)}] {iid} SKIP (completed by another worker)")
+            continue
         inst = insts.get(iid)
         if not inst:
             instance_json = INSTANCE_DIR / f"{iid}.json"
