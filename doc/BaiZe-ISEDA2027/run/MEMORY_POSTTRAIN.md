@@ -5,19 +5,21 @@
 
 WAITING: 0
 
-> 🟡 **wake1450（2026-12-10 14:0x · 🔴 wake1440 用户令执行中 · 三路并行 eval · Llama-3.2-3B 新增 GPU6）**：
+> 🟡 **wake1451（2026-12-10 14:2x · 🔴 wake1440 用户令执行中 · 三路并行 eval 进行中 · codegen 推进中）**：
 > - **🔴 wake1449 用户令：GPU 分配变更**：posttrain 可用 GPU = **GPU4 + GPU5 + GPU6**（三卡）。GPU7 归 vision（P7 SFT 训练中）。
 > - **✅ GLM-5.2 rerun4 = 73.42%(116/158)** — Clean 3-run=74.9±1.7%。用户实测 83.3±3.1，gap≈8pp。
 > - **✅ MiniCPM5-2B survey=39.87%(63/158)** — 落盘 `baseline_minicpm5-2b-survey_survey_run1_summary.json`。
 > - **✅ Qwen3.5-2B survey=3.80%**(6/158) — 已落盘
-> - **三路并行 eval 进行中**：
->   1. **Ministral-3-8B** (GPU4:8097, batch 2026_1210_122155, 107/158 .py, autoscore PID 3181332)
->   2. **MiniCPM5-1B** (GPU5:8098, batch 2026_1210_134333, 64/158 .py, autoscore PID 3185709)
->   3. **Llama-3.2-3B** (GPU6:8096, batch 2026_1210_140928, codegen 刚起, autoscore PID 3233085) — **新增**，vLLM llama3_json parser
+> - **三路并行 eval codegen 进行中**（autoscore watcher 自动评分）：
+>   1. **Ministral-3-8B** (GPU4:8097, batch 2026_1210_122155, 112/158 stats / 115 .py, autoscore PID 3181332) — ETA~1h
+>   2. **MiniCPM5-1B** (GPU5:8098, batch 2026_1210_134333, 82/158 stats / 90 .py, autoscore PID 3185709) — ETA~30min
+>   3. **Llama-3.2-3B** (GPU6:8096, batch 2026_1210_140928, 5/158 stats / 0 .py, autoscore PID 3233085) — 刚起，ETA~2h
 > - **MiniCPM5-15B-A2.5B 跳过**(vLLM+SGLang 均不支持)。
 > - **RAG :9003 UP** / **MCP :18888 UP** / **tunnel :3333 UP** / vLLM :8097+8098+8096 UP
-> - **下一步**：等三路 autoscore 评分完→检查 summary→trace 审查→infra 清零→更新 HTML 报告。wake1440 用户令 C 部分全部闭合后可归档。
+> - **待测模型已就位**（本地已有）：Phi-4-mini-instruct（上次 0% parser 不兼容，重试不同 parser）/ granite-4.2-8b（上次 0% infra）。等 GPU 释放后串行 serve→eval。
+> - **下一步**：等 Ministral/MCP5-1B codegen 完→autoscore→检查 summary→trace 审查→infra 清零。GPU 释放后测 Phi-4-mini（试 hermes/llama3_json parser）和 Granite-4.2-8b。全部完成后更新 HTML 报告。
 >
+> 📦 **wake1450（2026-12-10 14:0x · 三路并行 eval 启动 · Llama-3.2-3B 新增 GPU6）**→ 要点：wake1449 GPU 分配变更（GPU4+5+6）；Ministral 107/158 + MCP5-1B 64/158 + Llama-3.2-3B 刚起。已被 wake1451 取代。
 > 📦 **wake1442-1445（2026-12-10 10:4x–12:2x · GLM-5.2 rerun4 + Qwen3.5-2B/MiniCPM5-2B/Ministral 并行 + vLLM mistral parser bug 修复 · 均已被 wake1446 取代）**→ 要点：GLM-5.2 方差根因=沙盒评分非确定性(28/158 间歇连不上沙盒); rerun2 沙盒全通=74.05%; 用户实测 83.3±3.1; Ministral vLLM mistral parser bug=`GrammarFactory.get_lark_from_jinja()`缺`force_tool_names`。
 
 > 📦 **wake1440（2026-12-10 10:3x · 🔴 用户令：survey 复测 + infra 清零 + 补充模型）** → 已归入 wake1441 执行
@@ -93,10 +95,10 @@ WAITING: 0
 
 ## 进度快照
 
-- PHASE: posttrain-wake1450。**🟡 wake1440 用户令执行中 · 三路并行 eval（Ministral 107/158 · MiniCPM5-1B 64/158 · Llama-3.2-3B 刚起）**。**完整 survey 结果**(valid only)：GLM-5.2(cloud)=74.9±1.7% > Qwen3.8-27B=67.09% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > **MiniCPM5-2B=39.87%** > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43% > Qwen3.5-2B=3.80%。Infra：GLM-4-9B/Coder-14B/Phi-4-mini/Granite-4.2-8B=0%。pretrain iter≈438971/700k ETA≈2027-01-03。
+- PHASE: posttrain-wake1451。**🟡 wake1440 用户令执行中 · 三路并行 eval codegen 进行中（Ministral 112/158 · MiniCPM5-1B 82/158 · Llama-3.2-3B 5/158）**。**完整 survey 结果**(valid only)：GLM-5.2(cloud)=74.9±1.7% > Qwen3.8-27B=67.09% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > **MiniCPM5-2B=39.87%** > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43% > Qwen3.5-2B=3.80%。Infra：GLM-4-9B/Coder-14B/Phi-4-mini/Granite-4.2-8B=0%。pretrain iter≈438971/700k ETA≈2027-01-03。
   - 已完成: P0-P3预备✅;R1-R211✅;A0 5-run✅;A1 5-run✅;survey 14模型✅;GLM-5.2 4-run✅;Qwen3.5-2B=3.80%✅;MiniCPM5-2B=39.87%✅;vLLM mistral parser fix✅;autoscore watcher 框架✅。
-  - 下一步: **等三路 autoscore 完→检查 summary→trace 审查→infra 清零→更新 HTML 报告**。主线 SFT/RL 阻塞 pretrain ckpt ETA≈2027-01-04。
-  - 进行中: Ministral-3-8B survey(GPU4:8097, batch 2026_1210_122155, 107/158, autoscore PID 3181332) / MiniCPM5-1B survey(GPU5:8098, batch 2026_1210_134333, 64/158, autoscore PID 3185709) / **Llama-3.2-3B survey(GPU6:8096, batch 2026_1210_140928, codegen 刚起, autoscore PID 3233085)**
+  - 下一步: **等三路 autoscore 完→检查 summary→trace 审查→infra 清零→GPU 释放后测 Phi-4-mini+Granite→更新 HTML 报告**。主线 SFT/RL 阻塞 pretrain ckpt ETA≈2027-01-04。
+  - 进行中: Ministral-3-8B survey(GPU4:8097, batch 2026_1210_122155, 112/158, autoscore PID 3181332) / MiniCPM5-1B survey(GPU5:8098, batch 2026_1210_134333, 82/158, autoscore PID 3185709) / Llama-3.2-3B survey(GPU6:8096, batch 2026_1210_140928, 5/158, autoscore PID 3233085)
 - 阻塞: R0=诚实负结果(proxy reward 无方向信号);R2 5-run mean≈0.475% decisively负;RL 基座=MiniCPM5-2B/SFT step105。GPU 现状:GPU0-3=root SGLang/GPU4=Ministral:8097/GPU5=MiniCPM5-1B:8098/GPU6=Llama-3.2-3B:8096/GPU7=vision。沙盒经 dual-nix-tunnel 通。verl 0.4.0 GRPO 结论性 BLOCKED(自写单进程 GRPO loop 替代)。**正式 SFT/RL 阻塞于 pretrain ckpt ETA≈2027-01-04**。
 - 未完成指令: **wake1440 用户令**(survey 复测+infra 清零+补充5模型)。A=GLM-5.2 rerun4✅73.42%; B=14模型 trace 审查+infra 清零(Phi-4-mini/Granite 已诊断为 tool-call template 不兼容,非能力); C=补充5模型(Qwen3.5-2B✅3.80%/MiniCPM5-2B✅39.87%/MiniCPM5-1B 进行中64/158/MiniCPM5-15B 跳过(vLLM+SGLang不支持)/Ministral-3-8B 进行中107/158)。**+Llama-3.2-3B 新增(GPU6, codegen 刚起)**。
 - git 铁律(condensed):⚠ NFS stale-ref:`git fetch`后**绝不用符号 ref `origin/main` read-tree**,改用**显式 hash**(`git rev-parse FETCH_HEAD`),read-tree 带 `--reset <hash>`+verify `diff --cached <hash>` 为空;⚠ 工作树在 NFS 巨大,`pull --rebase`/`reset --mixed` hang D-state⇒**纯对象库提交法**:temp-index(`GIT_INDEX_FILE=/tmp/idx git read-tree --reset <显式hash>`→`hash-object -w`+`update-index --add --cacheinfo` 仅本线文件→`write-tree`→`commit-tree -p <显式hash>`→`update-ref`→`git push`)+verify diff 只含本线文件否则 abort;⚠ push 前重 fetch+用最新 origin 重建 tree(wake687 force-push 教训)。提交前缀 posttrain;不用 -A,用 `git add -- <本线路径>`。
