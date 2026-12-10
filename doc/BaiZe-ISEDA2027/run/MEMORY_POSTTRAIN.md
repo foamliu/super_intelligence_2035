@@ -5,18 +5,18 @@
 
 WAITING: 0
 
-> 🟡 **wake1445（2026-12-10 11:5x · 🔴 wake1440 用户令执行中 · 4路 eval 并行 + Qwen3.5-2B 已出分 · MiniCPM5-15B MoE 跳过）**：
-> - **✅ Qwen3.5-2B survey=3.80%**(6/158) — vLLM GPU4:8097 qwen3_coder parser, batch 2026_1210_101701, 已落盘 `baseline_qwen3.5-2b_survey_rerun1_summary.json`。GPU4 vLLM 已 kill 腾出给 Ministral
-> - **GLM-5.2 rerun4 codegen 进行中**：cloud API, batch 2026_1210_103145, PID 2843480, 127/158 .py, 8 cline procs
-> - **MiniCPM5-2B survey codegen 进行中**：vLLM GPU5:8098(minicpm5 parser), batch 2026_1210_110359, 39/158 .py
-> - **MiniCPM5-1B survey codegen 进行中**：vLLM GPU6:8096(minicpm5 parser), batch 2026_1210_110813, 9/158 .py — ⚠️ **GPU6=vision 线 GPU，违规占用**（loop agent 启动，vision 当前未用 GPU6 但可能冲突）
-> - **Ministral-3-8B survey 刚启动**：vLLM GPU4:8097(mistral parser, `Mistral3ForConditionalGeneration`), batch 2026_1210_114748, codegen 刚开始
-> - **MiniCPM5-15B-A2.5B 跳过**：vLLM 0.33.0 不支持 `MiniCPM5MoEForCausalLM` 架构（支持列表无此 arch），标 `TODO(BLOCKED: 需更新 vLLM 或用 SGLang)`
-> - **5 补充模型全部下载完成**：Ministral-3-8B(20G✅) / MiniCPM5-1B(2.1G✅) / MiniCPM5-15B-A2.5B(28G✅) / Qwen3.5-2B(已有✅) / MiniCPM5-2B(已有✅)
+> 🟡 **wake1446（2026-12-10 12:2x · 🔴 wake1440 用户令执行中 · 3路 eval 并行 · vLLM mistral parser bug 已修 · MiniCPM5-1B 已 kill）**：
+> - **🔧 Ministral vLLM bug 已修**：`/tmp/vllm_local_venv/.../vllm/parser/mistral.py` L475 `GrammarFactory.get_lark_from_jinja()` 缺 `force_tool_names` arg → patch 加 `force_tool_names=None,`。vLLM serve GPU4:8097 重启 OK。
+> - **GLM-5.2 rerun4 codegen 完成**(158/158) — cloud API, batch 2026_1210_103145, 脚本 PID 2843480 仍在跑(trace copy→eval 自动进行)。首次 run=60.1%(95/158)，用户实测 83.3±3.1。
+> - **MiniCPM5-2B survey 进行中**：vLLM GPU5:8098, batch 2026_1210_110359, 67/158 .py, 8 cline procs
+> - **Ministral-3-8B survey 进行中**：vLLM GPU4:8097(mistral parser patched), batch 2026_1210_122155, 12/158 .py, 8 cline procs, 生成有效 Python 代码
+> - **MiniCPM5-1B 已 kill**：原在 GPU6(⚠️vision GPU 违规), batch 2026_1210_110813, 仅 13/158 .py, vLLM+cline procs 全部清除。需 GPU 空位后重跑。
+> - **MiniCPM5-15B-A2.5B 跳过**：vLLM 0.33.0 不支持 `MiniCPM5MoEForCausalLM` 架构
+> - **✅ Qwen3.5-2B survey=3.80%**(6/158) — 已落盘
 > - **RAG :9003 UP** / **MCP :18888 UP** / **tunnel :3333 UP**
-> - **下一步**：等 4 路 codegen 完→逐个 eval→trace 审查→infra 清零→更新 HTML 报告。MiniCPM5-15B 需找替代 serve 方案或跳过
+> - **下一步**：等 3路 codegen/eval 完→trace 审查→infra 清零→更新 HTML 报告。MiniCPM5-1B 需等 GPU 空位重跑。
 >
-> 📦 **wake1442-1444（2026-12-10 10:4x–11:3x · GLM-5.2 rerun4 + Qwen3.5-2B/MiniCPM5-2B/MiniCPM5-1B 并行启动 · 均已被 wake1445 取代）**→ 要点：GLM-5.2 方差根因=沙盒评分非确定性(28/158 间歇连不上沙盒); rerun2 沙盒全通=74.05%; 用户实测 83.3±3.1。
+> 📦 **wake1442-1445（2026-12-10 10:4x–12:2x · GLM-5.2 rerun4 + Qwen3.5-2B/MiniCPM5-2B/Ministral 并行 + vLLM mistral parser bug 修复 · 均已被 wake1446 取代）**→ 要点：GLM-5.2 方差根因=沙盒评分非确定性(28/158 间歇连不上沙盒); rerun2 沙盒全通=74.05%; 用户实测 83.3±3.1; Ministral vLLM mistral parser bug=`GrammarFactory.get_lark_from_jinja()`缺`force_tool_names`。
 
 > 📦 **wake1440（2026-12-10 10:3x · 🔴 用户令：survey 复测 + infra 清零 + 补充模型）** → 已归入 wake1441 执行
 > **用户原话**：「模型 survey 安排复测一下 GLM-5.2，方差太大，跟我评测结果（83.3 ± 3.1）差距较大。看一下各模型评测轨迹。如果有 infra 问题（大模型问题、MCP 工具问题等）就重跑有问题的 Case，把 failures 中的 infra 问题清零。再补充一个 model（Qwen3.5-2B）。Ministral-3-8B 我看可以下载：https://huggingface.co/mistralai/Ministral-3-8B-Instruct-2512。MiniCPM5-2B 再测一遍。补一个 MiniCPM5-15B-A2.5B 和 MiniCPM5-1B。」
@@ -56,21 +56,8 @@ WAITING: 0
 >
 > **WAITING: 0**
 >
-> 📦 **wake1383-1432（2026-12-10 00:3x–09:45 · 多轮心跳 · 全量复验 PASS · 均已被取代）**→ 要点：GPU4-5 FREE；tunnel/RAG/MCP UP；pretrain iter~437-438k；2-10B survey 全闭合(wake1358)；状态不变。
-
-> 📦 **wake1355-1358（2026-12-09 23:3x–12-10 00:2x · 2-10B survey 收口 · 均已被取代）**→ 要点：Granite=0%(infra,chat_template空)；Gemma-4-E4B=34.18%；14模型survey完成；最终HTML报告`report_model_survey_final_zh.html`交付；结果排名见进度快照。
-> 📦 **wake1349（2026-12-09 19:0x · Qwen3.5-9B eval 启动 + pydantic fix）**→ 已被 wake1351 取代。要点：pydantic-core 版本 patch(2.50.4→2.50.5)；Qwen3.5-9B SGLang serve :8097 GPU4 qwen3_coder parser；eval batch 2026_1209_191721 codegen 完成 118/158 success → scoring 73/158=46.20%（wake1350 修正 premature summary）。
-> 📦 **wake1346（2026-12-09 13:46 · survey2 rerun 脚本在跑 · Phi-4-mini 0 .py · hermes parser 不兼容）**→ 已被 wake1347 取代。要点：rerun 脚本 PID 1300732 后死亡；Phi-4-mini codegen 0 .py 文件确认(hermes parser 不兼容)；GLM-5.2 3 runs=77.22%/55.06%/74.05%；Gemma-4-E2B=4.43%；模型全下载完成。
-> 📦 **wake1344/wake1343/wake1342/wake1341（2026-12-09 12:24-12:46 · survey2 启动+进度盘点）**→ 已被 wake1346 取代。
-> 📦 wake1340（2026-12-09 09:10 · 运维令重启后首次执行 · 三项活跃任务全闭合）→ 已被 wake1341 取代。要点：Qwen4=44.30%；大模型 survey 全部收口；HTML 报告完整。
-> 📦 wake1339/wake1338（2026-12-09 08:50-09:00 · standby 心跳）→ 已被 wake1340 取代。
-> 📦 wake1336-1339（2026-12-09 08:23-09:00 · standby 心跳 · 全量复验 PASS）→ 已被 wake1340 取代。
-> 📦 wake1320-1335（2026-12-09 05:00-08:17 · standby 心跳 · 均已归档）→ 要点：复验一致，三项活跃任务全闭合（Qwen4=44.30%/Qwen3.8=67.09%/Mistral=7.0%）；survey 汇总报告 `reports/report_model_survey_zh.html` 交付；GLM-5.2 沙盒评分非确定性（波动17pp）。已被 wake1340 取代。
-> 📦 wake1311-1317（2026-12-09 03:20-04:20 · Mistral rerun 完成/survey报告交付 · 均已归档）→ 要点：Mistral rerun(batch 212855) 逐步完成 76→158；survey 汇总报告交付。已被 wake1320 取代。
-> 📦 wake1283-1298（2026-12-08 23:10~12-09 01:38 · HTML报告刷新/Mistral rerun进度/GLM-5.2非确定性发现 · 均已归档）→ 要点：GLM-5.2 沙盒评分非确定性（波动达17pp）；Mistral rerun 逐步推进。已被 wake1311 取代。
-> 📦 wake1277（2026-12-08 21:15 · GLM-5.2 两批评分完成 · HTML报告更新 · 已被 wake1278 取代）→ 要点：GLM-5.2 codegen 158/158 完成；评分启动 PID 4159761/4173060（注意：需 `--benchmark` 显式指定 pyAether benchmark；PYTHON env var 需指向 `.venv/bin/python` 有 tqdm）。GLM-5.2 run1=77.22%/run2=55.06%。
-> 📦 wake942-1198（2026-12-06 00:1x ~ 12-07 04:19 · 隧道DOWN 24-278轮 + 大模型survey铺设 · 均已被取代）→ 详 daily-memories-posttrain/2026-12-{05,06,07}.md。**合并要点**：GLM-4-9B/Coder-14B/Mistral-24B 下载+serve；编排脚本 `baize_posttrain_large_survey_eval.sh`；端口漂移专项报告。**eval BLOCKED by tunnel :3333 DOWN >24h**。
-> 📦 wake942-1022（同上，重复条目）→ 已被 wake942-1198 合并取代。
+> 📦 **wake1383-1445（2026-12-10 00:3x–12:2x · 多轮心跳+survey并行+vLLM bug 修复 · 均已被 wake1446 取代）**→ 要点：GPU4-5 serving; tunnel/RAG/MCP UP; pretrain iter~438k; 2-10B survey 闭合(wake1358); Ministral vLLM mistral parser bug 修复; MiniCPM5-1B kill(GPU6违规); GLM-5.2 rerun4 codegen done.
+> 📦 **wake1283-1378（2026-12-08 23:10~12-10 00:2x · HTML报告/Mistral rerun/GLM-5.2方差/2-10B survey收口 · 均已归档）**→ 详 daily-memories-posttrain/2026-12-{08,09,10}.md。要点：GLM-5.2 沙盒评分非确定性(波动17pp); survey 汇总报告交付; 14模型survey完成。
 
 > 📦 **wake912-913（2026-12-05 16:1x-3x · 小模型 survey 盘点+Phi-4-mini parser 修复受阻 · 均已归档）**→ 原文见 daily-memories-posttrain/2026-12-05.md。**要点**：Qwen3-4B=15.82%✅ / Phi-4-mini=0%❌(parser 不兼容) / Granite=0%❌ / LFM2=SKIP；A0 新框架 5-run=39.37%±4.33%(wake911 收口)；A1=2.15%±1.06%；配对 Δ=−37.22pp p=0。汇总报告 `reports/report_small_model_survey_zh.html` 已交付。
 
@@ -104,12 +91,12 @@ WAITING: 0
 
 ## 进度快照
 
-- PHASE: posttrain-wake1445。**🟡 wake1440 用户令执行中 · 4路 eval 并行(Qwen3.5-2B 已出分=3.80%) · MiniCPM5-15B MoE 跳过(vLLM 不支持)**。**完整 survey 结果**(valid only,14模型+1新增)：Qwen3.8-27B=67.09% > GLM-5.2(cloud)=66.14±11.78%(方差来自沙盒,非模型) > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43% > **Qwen3.5-2B=3.80%(新增)**。Infra：GLM-4-9B/Coder-14B/Phi-4-mini/Granite-4.2-8B=0%。🔧 SGLang env 坏→用 `/tmp/vllm_local_venv` vLLM。pretrain iter≈438971/700k step~7.89s ETA≈2027-01-03。
-  - 已完成: P0-P3预备✅;R1-R211✅;A0 新框架 5-run✅;A1 5-run✅;小模型 survey 交付;大模型 survey 交付;2-10B survey 交付(14模型);最终 HTML 汇总报告✅;GLM-5.2 参考(3-run)✅;GLM-5.2 方差根因查明✅;**Qwen3.5-2B survey=3.80%✅**。[详态见 daily-memories-posttrain/]
-  - 下一步: **等 4路 codegen 完→逐个 eval→trace 审查→infra 清零→更新 HTML 报告**。MiniCPM5-15B-A2.5B 需更新 vLLM 或跳过。主线 SFT/RL 阻塞 pretrain ckpt ETA≈2027-01-04。
-  - 进行中: GLM-5.2 rerun4(cloud codegen, 127/158 .py, 8 cline) / MiniCPM5-2B survey(GPU5:8098, 39/158 .py) / MiniCPM5-1B survey(GPU6:8096⚠️, 9/158 .py) / Ministral-3-8B survey(GPU4:8097, 刚启动)
-- 阻塞: R0=诚实负结果(proxy reward 无方向信号);R2 5-run mean≈0.475% decisively负;RL 基座=MiniCPM5-2B/SFT step105。GPU 现状:GPU0-3=root SGLang/GPU4=Ministral:8097/GPU5=MiniCPM5-2B:8098/GPU6=MiniCPM5-1B:8096(⚠️违规)/GPU7=FREE。沙盒经 dual-nix-tunnel 通。verl 0.4.0 GRPO 结论性 BLOCKED(自写单进程 GRPO loop 替代)。**正式 SFT/RL 阻塞于 pretrain ckpt ETA≈2027-01-04**。
-- 未完成指令: **wake1440 用户令**(survey 复测+infra 清零+补充5模型)。A=GLM-5.2 rerun4(进行中); B=14模型 trace 审查+infra 清零; C=补充5模型(Qwen3.5-2B✅3.80%/MiniCPM5-2B 进行中/MiniCPM5-1B 进行中/MiniCPM5-15B 跳过(vLLM不支持)/Ministral-3-8B 进行中)。
+- PHASE: posttrain-wake1446。**🟡 wake1440 用户令执行中 · 3路 eval 并行(Ministral/MiniCPM5-2B codegen + GLM-5.2 rerun4 eval) · MiniCPM5-1B 已 kill(GPU6违规) · vLLM mistral parser bug 已修**。**完整 survey 结果**(valid only,14模型+1新增)：Qwen3.8-27B=67.09% > GLM-5.2(cloud)=66.14±11.78%(方差来自沙盒,非模型) > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43% > **Qwen3.5-2B=3.80%(新增)**。Infra：GLM-4-9B/Coder-14B/Phi-4-mini/Granite-4.2-8B=0%。🔧 SGLang env 坏→用 `/tmp/vllm_local_venv` vLLM。pretrain iter≈438971/700k step~7.89s ETA≈2027-01-03。
+  - 已完成: P0-P3预备✅;R1-R211✅;A0 新框架 5-run✅;A1 5-run✅;小模型 survey 交付;大模型 survey 交付;2-10B survey 交付(14模型);最终 HTML 汇总报告✅;GLM-5.2 参考(3-run+rerun4 eval中)✅;GLM-5.2 方差根因查明✅;**Qwen3.5-2B survey=3.80%✅**;**vLLM mistral parser bug 修复✅**;**MiniCPM5-1B kill(GPU6违规)✅**。[详态见 daily-memories-posttrain/]
+  - 下一步: **等 3路 codegen/eval 完→trace 审查→infra 清零→更新 HTML 报告**。MiniCPM5-1B 需等 GPU 空位重跑。MiniCPM5-15B-A2.5B 需更新 vLLM 或跳过。主线 SFT/RL 阻塞 pretrain ckpt ETA≈2027-01-04。
+  - 进行中: GLM-5.2 rerun4(cloud, codegen 158/158 done, eval 自动进行中) / MiniCPM5-2B survey(GPU5:8098, 67/158 .py) / Ministral-3-8B survey(GPU4:8097 mistral parser patched, 12/158 .py)
+- 阻塞: R0=诚实负结果(proxy reward 无方向信号);R2 5-run mean≈0.475% decisively负;RL 基座=MiniCPM5-2B/SFT step105。GPU 现状:GPU0-3=root SGLang/GPU4=Ministral:8097/GPU5=MiniCPM5-2B:8098/GPU6=FREE(vision)/GPU7=FREE(vision)。沙盒经 dual-nix-tunnel 通。verl 0.4.0 GRPO 结论性 BLOCKED(自写单进程 GRPO loop 替代)。**正式 SFT/RL 阻塞于 pretrain ckpt ETA≈2027-01-04**。
+- 未完成指令: **wake1440 用户令**(survey 复测+infra 清零+补充5模型)。A=GLM-5.2 rerun4(eval 自动进行中); B=14模型 trace 审查+infra 清零; C=补充5模型(Qwen3.5-2B✅3.80%/MiniCPM5-2B 进行中/MiniCPM5-1B killed需重跑/MiniCPM5-15B 跳过(vLLM不支持)/Ministral-3-8B 进行中)。
 - git 铁律(condensed):⚠ NFS stale-ref:`git fetch`后**绝不用符号 ref `origin/main` read-tree**,改用**显式 hash**(`git rev-parse FETCH_HEAD`),read-tree 带 `--reset <hash>`+verify `diff --cached <hash>` 为空;⚠ 工作树在 NFS 巨大,`pull --rebase`/`reset --mixed` hang D-state⇒**纯对象库提交法**:temp-index(`GIT_INDEX_FILE=/tmp/idx git read-tree --reset <显式hash>`→`hash-object -w`+`update-index --add --cacheinfo` 仅本线文件→`write-tree`→`commit-tree -p <显式hash>`→`update-ref`→`git push`)+verify diff 只含本线文件否则 abort;⚠ push 前重 fetch+用最新 origin 重建 tree(wake687 force-push 教训)。提交前缀 posttrain;不用 -A,用 `git add -- <本线路径>`。
 - 🔧 fixes(condensed):SDPA patch(verl fsdp_sft L199 fa2→sdpa,venv 重建重打);verl0.4.0 GRPO 结论性 BLOCKED(list_named_actors 死锁)→wake412 自写单进程 GRPO loop `baize_posttrain_rl_grpo_loop.py`(纯 HF+torch 无 Ray,smoke PASS);torchrun --nproc_per_node=1;NCCL SOCKET_IFNAME=bond0+IB_DISABLE;R2 OOM 修复=`--batch-prompts 1`(Gtot=8/step)+expandable_segments;kill_gpu_serve child-PID bug wake634 已修(walk ppid 到 vLLM serve 祖先)。
 
@@ -122,9 +109,9 @@ WAITING: 0
 | GPU | 端口 | served-model-name | 用途 | VRAM | 状态 |
 |:--:|:--:|:--|:--|:--:|:--|
 | 0-3 | 8099 | qwen3.8-27b | root SGLang Qwen3.8-27B TP4 | ~44GB/卡 | ✅ root 占用，**可消费 API 做评测** |
-| 4 | 8097 | ministral-3-8b-survey | Ministral-3-8B survey (vLLM `/tmp/vllm_local_venv`, mistral parser, max_model_len=32768) | ~38GB | ✅ UP(PID 2987082, codegen 刚启动) |
-| 5 | 8098 | minicpm5-2b-survey | MiniCPM5-2B survey (vLLM `/tmp/vllm_local_venv`, minicpm5 parser, skip_special_tokens=false) | ~38GB | ✅ UP(PID 2874243, codegen 39/158) |
-| 6 | 8096 | minicpm5-1b-survey | MiniCPM5-1B survey (vLLM `/tmp/vllm_local_venv`, minicpm5 parser) | ~38GB | ⚠️ UP(PID 2912531, codegen 9/158) **违规占用 vision GPU6** |
+| 4 | 8097 | ministral-3-8b-survey | Ministral-3-8B survey (vLLM `/tmp/vllm_local_venv`, mistral parser **patched** L475, max_model_len=32768) | ~38GB | ✅ UP(PID 3059807, codegen 12/158) |
+| 5 | 8098 | minicpm5-2b-survey | MiniCPM5-2B survey (vLLM `/tmp/vllm_local_venv`, minicpm5 parser, skip_special_tokens=false) | ~38GB | ✅ UP(PID 2874243, codegen 67/158) |
+| 6 | — | — | vision (freed, MiniCPM5-1B killed) | ~0GB | 🚫 不碰 |
 | 7 | — | — | vision | ~0GB | 🚫 不碰 |
 
 > **GLM-4-9B-Chat**：`/nas_data/app.e0031982/models/glm-4-9b-chat`（model_type=chatglm, vLLM 0.33.0 原生支持）。⚠ vLLM serve 用 `--tool-call-parser glm45`（应为 `glm4`）⇒ **全 158 题 0 py files=INFRA(parser mismatch)**, 非能力结论。batch 113123 providers.json 正确(glm-4-9b-chat@:8096), 但 parser 错误致 tool call 不工作。
