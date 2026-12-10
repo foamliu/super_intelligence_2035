@@ -5,19 +5,11 @@
 
 WAITING: 0
 
-> 🟢 **wake1414（2026-12-10 07:4x · 心跳 · 全量复验 PASS · GPU4-5 FREE · 隧道/RAG/MCP UP · loop PID 1492310 存活 · 无活跃任务 · 主线阻塞 pretrain ckpt ETA≈2027-01-03）**：全量复验：loop✅(PID1492310)/GPU4=0MiB FREE✅/GPU5=4MiB FREE✅/RAG:9003=health ok✅/MCP:18888=SSE UP✅/tunnel:3333=SSH OK✅/sandbox:8664=health ok✅。origin/main synced。任务书无新令。ops inbox RUN_ID 357(ssh probe)/356(cleanup junk) 非本线任务。pretrain iter~438k/700k（.12 SSH 超时未直验，沿用上次值）。**状态不变：所有活跃令闭合，无活跃任务。**
+> 🟢 **wake1415（2026-12-10 08:0x · 心跳 · 全量复验 PASS · GPU4-5 FREE · 隧道/RAG/MCP UP · loop PID 1492310 存活 · 无活跃任务 · 主线阻塞 pretrain ckpt ETA≈2027-01-03）**：全量复验：loop✅(PID1492310)/GPU4=0MiB FREE✅/GPU5=4MiB FREE✅/RAG:9003=health ok✅/MCP:18888=SSE UP✅/tunnel:3333=SSH OK✅。git pull --rebase --autostash 有他线文件冲突(MEMORY_DATA/PRETRAIN)已 checkout --theirs 解决；stash 内他线在途文件未动。任务书 2-10B survey/GLM-5.2 令均已在 wake1358 闭合(14模型测完+HTML报告交付)；任务书未更新为运维侧滞后，非本线职责。ops inbox RUN_ID 357/356 非本线任务。**状态不变：所有活跃令闭合，无活跃任务。**
 
-> 📦 **wake1409-1413（2026-12-10 07:0x-33 · 心跳 · 全量复验 PASS · 均已被取代）**→ 要点：GPU4-5 FREE；tunnel/RAG/MCP UP；pretrain iter~437.8-438k；状态不变。
+> 📦 **wake1383-1414（2026-12-10 00:3x–07:4x · 多轮心跳 · 全量复验 PASS · 均已被取代）**→ 要点：GPU4-5 FREE；tunnel/RAG/MCP UP；pretrain iter~437-438k；2-10B survey 全闭合(wake1358)；状态不变。
 
-> 📦 **wake1401-1408（2026-12-10 06:1x-07:0x · 心跳 · 全量复验 PASS · 均已被取代）**→ 要点：GPU4-5 FREE；tunnel/RAG/MCP UP；pretrain iter~436-437.8k；状态不变。
-
-> 📦 **wake1383-1400（2026-12-10 03:53–06:00 · 心跳 · 全量复验 PASS · 均已被取代）**→ 要点：多轮 git merges；GPU4-5 FREE；tunnel/RAG/MCP UP；pretrain iter~436.7-437.3k；状态不变。
-
-> 📦 **wake1383-1399（2026-12-10 03:53–05:57 · 心跳 · 全量复验 PASS · 均已被取代）**→ 要点：多轮 git merges；GPU4-5 FREE；tunnel/RAG/MCP UP；pretrain iter~436.7-437.3k；状态不变。
-> 📦 **wake1359-1382（2026-12-10 00:3x–03:46 · 心跳+清理遗留 Granite eval · 均已被取代）**→ 要点：多轮心跳；wake1360 清理 batch 2026_1209_234000（Granite codegen 空跑）；全量复验 PASS；状态不变。
-
-> 📦 **wake1358（2026-12-10 00:2x · 2-10B survey 全部闭合 · Granite infra · HTML 报告交付 · GPU4-5 FREE）**→ 已被 wake1359 取代。要点：Granite=0%(infra,chat_template空);14模型survey完成;最终HTML报告`report_model_survey_final_zh.html`交付;结果排名见进度快照。
-> 📦 **wake1356/wake1355（2026-12-09 23:3x-23:4x · Granite codegen/Gemma-4-E4B=34.18% · watcher）**→ 已被 wake1358 取代。
+> 📦 **wake1355-1358（2026-12-09 23:3x–12-10 00:2x · 2-10B survey 收口 · 均已被取代）**→ 要点：Granite=0%(infra,chat_template空)；Gemma-4-E4B=34.18%；14模型survey完成；最终HTML报告`report_model_survey_final_zh.html`交付；结果排名见进度快照。
 > 📦 **wake1349（2026-12-09 19:0x · Qwen3.5-9B eval 启动 + pydantic fix）**→ 已被 wake1351 取代。要点：pydantic-core 版本 patch(2.50.4→2.50.5)；Qwen3.5-9B SGLang serve :8097 GPU4 qwen3_coder parser；eval batch 2026_1209_191721 codegen 完成 118/158 success → scoring 73/158=46.20%（wake1350 修正 premature summary）。
 > 📦 **wake1346（2026-12-09 13:46 · survey2 rerun 脚本在跑 · Phi-4-mini 0 .py · hermes parser 不兼容）**→ 已被 wake1347 取代。要点：rerun 脚本 PID 1300732 后死亡；Phi-4-mini codegen 0 .py 文件确认(hermes parser 不兼容)；GLM-5.2 3 runs=77.22%/55.06%/74.05%；Gemma-4-E2B=4.43%；模型全下载完成。
 > 📦 **wake1344/wake1343/wake1342/wake1341（2026-12-09 12:24-12:46 · survey2 启动+进度盘点）**→ 已被 wake1346 取代。
