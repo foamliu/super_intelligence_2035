@@ -55,6 +55,7 @@ _pv.Version = _StubVersion
 _pv.parse = lambda v: _pv.Version(v)
 
 import torch
+torch.backends.cudnn.enabled = False
 from transformers import AutoProcessor, Qwen3_5ForConditionalGeneration
 from peft import LoraConfig, get_peft_model, PeftModel
 import peft.import_utils as _peft_iu
@@ -595,7 +596,7 @@ def stage_sft(seed=42, epochs=1, lr=3e-5, rank=16, alpha=32, max_steps=None):
     }
     with open(os.path.join(ADAPTER_DIR, "training_log.json"), "w") as f:
         json.dump(training_log, f, ensure_ascii=False, indent=2)
-    print(json.dumps(training_log, f, ensure_ascii=False, indent=2))
+    print(json.dumps(training_log, ensure_ascii=False, indent=2))
 
     del model
     torch.cuda.empty_cache()
