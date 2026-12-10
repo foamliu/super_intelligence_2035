@@ -1,26 +1,29 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-10 14:35:13)
-<!-- HEALTH: Phase 0 DONE (report 36ef9e7c91). Phase 1 Qiming batch 200 RUNNING: 33/200 done. W1 (PID 3179291, port 9108 personal key) HEALTHY — working on django-10914 (started 14:25). gw_proxy 9108 (PID 94920) HTTP 200. Project key 429 (recovers ~15:02). Personal key ~20M/100M=20%. Next: ~15:02 project key recovers → restart 2 project workers (3 arms daytime) → 18:30 scale to 7 arms → 200/200 → eval → 10×200 report. -->
+> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-10 15:16:33)
+<!-- HEALTH: Phase 0 DONE (report 36ef9e7c91). Phase 1 Qiming batch 200 RUNNING: 42/200 done. 3 workers HEALTHY (W1 personal 9108 + W2 project 9100 + W3 project 9101). Both keys HTTP 200, no 429. Token: personal 22.7M/100M=23%, project 27.7M/500M=6%. ETA ~20:30 (3 arms daytime → 18:30 scale to 7 arms). Next: monitor workers → 18:30 scale to 7 arms → 200/200 → eval (workers=8) → 10×200 report. -->
 ```
-PHASE:        Phase 1 Qiming batch 200 running (33/200 done, 1 worker — personal key; project key 429 until ~15:02)
-已完成:       9×200 report committed (36ef9e7c91, verified on remote) · canary PASSED · 33 predictions (31 non-empty + 2 ability_fail/timeout) · 10-way report script prepared (gen_report_10way_200.py, commit fbbee141f4) · run_qiming_predict.py multi-worker ready
-当前动作:     wake1186 14:33: W1 healthy on django-10914 (case 34, started 14:25:37). gw_proxy 9108 (PID 94920) HTTP 200 confirmed. Project key still 429 (recovers ~15:02). Personal key ~20M/100M=20%. Waiting for project key recovery to restart 2 project workers.
-下一步:       ~15:02 project key recovers → restart gw_proxy 9100/9101 (project key) + 2 Qiming workers (3 arms daytime per 09:3x user令) → 18:30 scale to 7 arms → 200/200 → eval (workers=8) → gen_report_10way_200.py → 10×200 report → commit+push
-阻塞:         无（W1 正常运行；项目 key 429 按协议停项目臂，~15:02 恢复后重启）
+PHASE:        Phase 1 Qiming batch 200 running (42/200 done, 3 workers — personal+project keys both healthy)
+已完成:       9×200 report committed (36ef9e7c91, verified on remote) · canary PASSED · 42 predictions (40 non-empty + 2 ability_fail/timeout, 0 duplicates) · 10-way report script prepared (gen_report_10way_200.py, commit fbbee141f4) · run_qiming_predict.py multi-worker ready
+当前动作:     wake1187 15:12: 3 workers healthy. W1 (PID 3179291, personal 9108, 4.3h) on django timezone case. W2 (PID 253334, project 9100, ~5min) 7 req/5min. W3 (PID 255554, project 9101, ~5min) 10 req/5min. Both keys HTTP 200, no 429. Project key recovered from 429 at ~15:02.
+下一步:       Monitor 3 workers → 18:30 scale to 7 arms (project 6 + personal 1) → 200/200 → eval (workers=8) → gen_report_10way_200.py → 10×200 report → commit+push
+阻塞:         无
 ERROR_COUNT:  0
 ```
 
-## wake1186 14:33 · W1 healthy (33/200), django-10914 in progress, project key 429 (~15:02)
+## wake1187 15:12 · 3 workers healthy (42/200), both keys 200, no 429, project key recovered
 
 - **Phase 0 COMPLETE** (unchanged): 9×200 report committed (36ef9e7c91), verified on remote via `git show origin/main:`.
-- **Phase 1 Qiming batch — 1 worker active**:
-  - **W1** (PID 3179291, port 9108 personal key, full 200 list): HEALTHY. Working on django__django-10914 (started 14:25:37, ~8 min in). gw_proxy 9108 (PID 94920) HTTP 200 confirmed via curl. 33/200 done (31 non-empty + 2 ability_fail/timeout).
-  - **Project key**: still 429 — curl returns "额度用完，等待29分钟3秒" → recovers ~15:02. Per user protocol: project key 429 → stop project arms → personal key only.
-  - **Token**: personal key ~20M/100M=20%. Plenty of budget.
-  - **ETA**: 167 remaining. Personal-only daytime (~12 cases/h): by 15:02 ~5 more → ~38 done. If project key recovers 15:02: 3 arms 15:02-18:30 (~3.5h × ~30/h) → ~105 more → ~143 done by 18:30. Night 7-arm: ~57 remaining → finish ~20:30.
-- **Next**: ~15:02 restart project gw_proxy 9100/9101 + 2 project workers → 18:30 scale to 7 arms → 200/200 → eval → 10×200 report
+- **Phase 1 Qiming batch — 3 workers active** (all healthy, no 429):
+  - **W1** (PID 3179291, port 9108 personal key): HEALTHY, 15403s (~4.3h) runtime. Bun child 683s on django timezone case (django__django-11133). gw_proxy 9108 (PID 94920) HTTP 200. Last API call 15:03 (long-running multi-turn case, calls in bursts).
+  - **W2** (PID 253334, port 9100 project key): HEALTHY, ~5min runtime. 7 requests in last 5min (249K tokens). gw_proxy 9100 (PID 57049) HTTP 200.
+  - **W3** (PID 255554, port 9101 project key): HEALTHY, ~5min runtime. 10 requests in last 5min (291K tokens). gw_proxy 9101 (PID 65223) HTTP 200.
+  - **Project key recovered**: was 429 until ~15:02, now HTTP 200. W2/W3 started ~15:07 per 09:3x user令 (daytime 3 arms = personal 1 + project 2).
+  - **Predictions**: 42/200 done (40 non-empty + 2 ability_fail/timeout, 0 duplicates ✅). Mean 1.23M tok/case.
+  - **Token**: personal 22.7M/100M=23% ✅. Project (9100+9101 combined) 27.7M/500M=6% ✅.
+  - **ETA**: 158 remaining. 3 arms daytime (~30 cases/h): by 18:30 ~99 more → ~141 done. Night 7-arm (~162 cases/5h): ~59 remaining → finish ~20:18. **ETA ~20:30**.
+- **Next**: Monitor 3 workers → 18:30 scale to 7 arms (project 6 + personal 1) → 200/200 → eval (workers=8) → gen_report_10way_200.py → 10×200 report → commit+push
 
 ## wake1184 14:17 · W1 healthy (32/200), django-10554 timed out, new case started, project key 429 (~15:01)
 
