@@ -1,16 +1,27 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-10 15:42:46)
-<!-- HEALTH: Phase 0 DONE (report 36ef9e7c91). Phase 1 Qiming batch 200 RUNNING: 49/200 done (47 non-empty + 2 ability_fail). 3 workers (W1 personal 9108 + W2 project 9100 + W3 project 9101). Fixed race condition (per-case skip + write safety, commit fad02ca4bf). All gateways HTTP 200, no 429. Token ~65M total. ETA ~21:00 (3 arms daytime → 18:30 scale to 7 arms). Next: monitor → 18:30 scale → 200/200 → eval → 10×200 report. -->
+<!-- HEALTH: Phase 0 DONE (report 36ef9e7c91). Phase 1 Qiming batch 200 RUNNING: 51/200 done (48 non-empty + 3 ability_fail). 3 workers all healthy (W1 personal 9108 PID 3179291 4.8h + W2 project 9100 PID 2610857 + W3 project 9101 PID 2644215). All gateways HTTP 200, no 429. Token 66.4M total, 1.30M tok/case avg. Last prediction 15:42. ETA ~20:30 (3 arms daytime → 18:30 scale to 7 arms). Next: monitor → 18:30 scale → 200/200 → eval → 10×200 report. -->
 ```
-PHASE:        Phase 1 Qiming batch 200 running (49/200 done, 3 workers, race condition fixed)
-已完成:       9×200 report committed (36ef9e7c91) · canary PASSED · 49 predictions (47 non-empty + 2 ability_fail) · 10-way report script ready (gen_report_10way_200.py) · race condition fixed (per-case skip + write safety, commit fad02ca4bf pushed to main)
-当前动作:     wake~1188 15:42: 3 workers active. W1 (PID 3179291, personal 9108, 4.7h) steady. W2 (PID 2610857, project 9100, restarted 15:39 with fixed script). W3 (PID 2644215, project 9101, restarted 15:39 with fixed script). All gw_proxy HTTP 200, no 429. 49/200 done, 65M tokens, 1.3M tok/case avg.
+PHASE:        Phase 1 Qiming batch 200 running (51/200 done, 3 workers healthy)
+已完成:       9×200 report committed (36ef9e7c91) · canary PASSED · 51 predictions (48 non-empty + 3 ability_fail) · 10-way report script ready (gen_report_10way_200.py) · race condition fixed (commit fad02ca4bf)
+当前动作:     wake~1190 15:46: 3 workers active & healthy. W1 (PID 3179291, personal 9108, 4.8h). W2 (PID 2610857, project 9100, 6.5min). W3 (PID 2644215, project 9101, 6min). All gw_proxy HTTP 200, no 429. 51/200 done, 66.4M tokens, 1.30M tok/case. Last prediction 15:42:47.
 下一步:       Monitor 3 workers → 18:30 scale to 7 arms (project 6 + personal 1) → 200/200 → eval (workers=8) → gen_report_10way_200.py → 10×200 report → commit+push
-阻塞:         无
+阻塞:         无 (prior "gateway down" was stale — 9090 was old port_forward, real gateways 9100/9101/9108 all HTTP 200)
 ERROR_COUNT:  0
 ```
+
+## wake~1190 15:46 · 3 workers healthy (51/200), gateways all HTTP 200, prior BLOCKED was stale
+
+- **Phase 0 COMPLETE** (unchanged): 9×200 report committed (36ef9e7c91), verified on remote.
+- **Phase 1 Qiming batch — 3 workers active & healthy** (all HTTP 200, no 429):
+  - **W1** (PID 3179291, port 9108 personal key): running 17438s (~4.8h). Still alive, gw_proxy 9108 HTTP 200.
+  - **W2** (PID 2610857, port 9100 project key): running 389s (~6.5min), bun child working on django GFK case. gw_proxy 9100 HTTP 200.
+  - **W3** (PID 2644215, port 9101 project key): running 359s (~6min), bun child working on django dbshell case. gw_proxy 9101 HTTP 200.
+  - **Prior "BLOCKED: gateway down" was STALE**: port 9090 was an old port_forward, not a real gateway. Real gateways 9100/9101/9108 all return HTTP 200. Cleared BLOCKED line.
+  - **Predictions**: 51/200 done (48 non-empty + 3 ability_fail). 66.4M tokens total, 1.30M tok/case avg. Last prediction 15:42:47.
+  - **ETA**: 149 remaining. 3 arms daytime (~30 cases/h): by 18:30 (~2.75h) → ~82 more → ~133 done. Night 7-arm (~45 cases/h): ~67 remaining → finish ~20:30.
+- **Next**: Monitor 3 workers → 18:30 scale to 7 arms (project 6 + personal 1) → 200/200 → eval (workers=8) → gen_report_10way_200.py → 10×200 report → commit+push
 
 ## wake~1188 15:42 · 3 workers running (49/200), race condition fixed, all gateways healthy
 
