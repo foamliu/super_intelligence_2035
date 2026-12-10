@@ -1,16 +1,26 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 1
-<!-- HEALTH: 2026-12-10 23:26: 10×100 predict 985/1000=arm0=100 DONE arm1=85 arm2=100 DONE arm3-9=100 DONE. 15剩(全arm1). 本轮arm1 82→85(django-11299@23:22/11333@23:23/11400@23:24收口,各~1-5min). 瓶颈arm1(15剩=4astropy+11django,现2worker跑astropy-7606~9min/django-11433~1min)⇒ETA点估计≈00:25 Dec11,乐观00:00/悲观02:00. 无429风暴/无infra. 证据B1/B2/B3/B5本轮23:26复扫原样GREEN(arm4-7 audit=100/100+plugin.ready=100, arm8=0, B3源码constants.ts:15+runtime.ts:43+index.ts:112/1414-1418已复核原文) + B6追溯式 + B4 TODO等predict收口, 全落盘 policy_evidence_10x100.json(23:26更新). gate仍PARTIAL — PILOT/CONFIG-DRIFT. 不打断predict,只读监测. -->
+<!-- HEALTH: 2026-12-10 23:37: 10×100 predict 989/1000=arm0=100 DONE arm1=89 arm2=100 DONE arm3-9=100 DONE. 11剩(全arm1=1astropy 8872+10django). 本轮arm1 85→89(astropy 7606@23:28/7671@23:30/8707@23:32+django 11433@23:28收口). astropy全清仅剩8872. 现2worker跑django-11451~9min/astropy-8872~5min⇒ETA点估计≈00:00 Dec11,乐观23:50/悲观01:00. 无429风暴/无infra. 证据B1/B2/B3/B5本轮23:37复扫原样GREEN(arm4-7 audit=100/100+plugin.ready=100+run_commands attempt=0, arm8=0, B3源码constants.ts:15+runtime.ts:43+definitions.ts:326+index.ts:112/1414-1418已复核原文) + B6追溯式 + B4 TODO等predict收口, 全落盘 policy_evidence_10x100.json(23:37更新). gate仍PARTIAL — PILOT/CONFIG-DRIFT. 不打断predict,只读监测. -->
 <!-- ⚠️ 历史 policy 口径作废（2026-12-10）：arm4-7 修复前 policy 引擎未加载(轴1,缺 CLINE_REQUIRED_PLUGINS)、arm8 误带 policy(轴2)。run3/run1/run2 的 policy 结论全部作废，已加 INVALID 水印。以 10×100 修复后重跑为准。RCA: reports/report_harness_policy_config_rca_zh.html -->
 ```
-PHASE:        Phase 3 · 10×100 doubao-pro predict running (985/1000) + 22:0x用户令已交付 (wake1217)
+PHASE:        Phase 3 · 10×100 doubao-pro predict running (989/1000) + 22:0x用户令已交付 (wake1218)
 已完成:       Step1 kill · Step2 policy fix · Step3 predict · RCA v1/v2 · 防再犯①-⑤ · 报ETA+证据B1-B6(落盘policy_evidence_10x100.json) · arm9崩溃修复(errors=replace)+重启
-当前动作:     wake1217 23:26: 只读监测predict(985/1000,15剩)+复扫B1/B2/B3/B5确认GREEN。T实测23:26:16=arm0=100 DONE arm1=85 arm2=100 DONE arm3-9=100 DONE。本轮arm1 82→85(django-11299@23:22+11333@23:23+11400@23:24收口)。arm1唯一瓶颈15剩(4astropy 7606运行中/7671/8707/8872+11django 11433运行中/11451/11477/11490/11532/11551/11555/11603/11728/11734/11740)现2worker跑astropy-7606~9min/django-11433~1min⇒ETA点估计≈00:25 Dec11,乐观00:00/悲观02:00。无429风暴/无infra。证据B1/B2/B3/B5本轮复扫原样GREEN(arm4-7 audit=100/100+plugin.ready=100, arm8=0, B3源码constants.ts:15+runtime.ts:43+index.ts:112/1414-1418已复核原文)+B6追溯式+B4 TODO(等predict收口),policy_evidence_10x100.json 23:26已更新ETA。
+当前动作:     wake1218 23:37: 只读监测predict(989/1000,11剩)+复扫B1/B2/B3/B5确认GREEN。T实测23:37:24=arm0=100 DONE arm1=89 arm2=100 DONE arm3-9=100 DONE。本轮arm1 85→89(astropy 7606@23:28/7671@23:30/8707@23:32+django 11433@23:28收口)。arm1唯一瓶颈11剩(1astropy 8872运行中+10django 11451运行中/11477/11490/11532/11551/11555/11603/11728/11734/11740)现2worker跑django-11451~9min/astropy-8872~5min⇒ETA点估计≈00:00 Dec11,乐观23:50/悲观01:00。无429风暴/无infra。证据B1/B2/B3/B5本轮复扫原样GREEN(arm4-7 audit=100/100+plugin.ready=100+run_commands attempt=0, arm8=0, B3源码constants.ts:15+runtime.ts:43+definitions.ts:326+index.ts:112/1414-1418已复核原文)+B6追溯式+B4 TODO(等predict收口),policy_evidence_10x100.json 23:37已更新ETA。
 下一步:       predict收口(arm1为最后) → B4 case级负例(起1臂去CLINE_REQUIRED_PLUGINS贴ABORT) → bash eval_doubao_10x100.sh → gen_report → PARTIAL→VERIFIED → commit+push
 阻塞:         无（B4 case级负例等 predict 收口；predict 不打断）
 ERROR_COUNT:  0
 ```
+
+## wake1218 23:37 · 只读监测 predict 989/1000 + 复扫 B1/B2/B3/B5
+
+- 只读监测，不打断 predict。T 实测 23:37:24：arm0=100 DONE arm1=89 arm2=100 DONE arm3-8=100 DONE arm9=100 DONE ⇒ 989/1000，11 剩（全在 arm1）。命令 `ls swebench_verified_full/predictions_ablate_{a}_doubao10x100/*__*__*.json | wc -l`（arm9 目录名 `ablate_arm9`）。
+- **本轮新进展**：arm1 85→89（+4）。astropy-7606（23:28:53）+ astropy-7671（23:30:48）+ astropy-8707（23:32:22）+ django-11433（23:28:18）收口。**astropy 全部清空，仅剩 astropy-8872 运行中**。
+- **剩余精确清单（仅 arm1=11）**：1 astropy（8872 运行中）+ 10 django（11451 运行中/11477/11490/11532/11551/11555/11603/11728/11734/11740）。用 arm0(已完成100) vs arm1(89) 差集反查确认。
+- **活跃 worker 实测**：run_single 2 进程 = arm1×2（django-11451 已 ~9min / astropy-8872 已 ~5min）。其余臂 worker 已退（DONE）。无 429 风暴、无 infra 失败。
+- **ETA（两时点实测）**：T0=23:26:16(arm1=85) → T1=23:32:16(arm1=89)，+4 文件 ≈0.67/min（2 worker）；23:32→23:37 无新增（2 worker 各占慢题）。点估计 ≈00:00 Dec 11（乐观 23:50：astropy-8872 ~8min + 10 django ~3min/条 ≈20min / 悲观 01:00：django-11451 等多条触 1800s 超时）。
+- **证据 B1-B6 复扫（本轮 23:37 原样确认）**：B1 arm4-7 audit 文件各 100 / plugin.ready=100 / run_commands attempt=0 / run_approved_command deny>0 绿；B2 arm8 audit=0 绿（424 个 /tmp/zhulong_policy_*/policy_audit.ndjson，arm4-7 各 100、arm8 0）；B3 源码 constants.ts:15(RUN_COMMANDS)+runtime.ts:43(id:"run_commands")+definitions.ts:326(name:"run_commands")+agent-policy-engine index.ts:112(RAW_SHELL_TOOLS 含 run_commands)+index.ts:1414-1418(硬编码 deny) 原文已复核 绿；B5 arm8 66(前)+34(后) 均 0 audit 绿；B6 config-hash 追溯式(22:12 补写 manifest, ids_sha256=a88158d2)；B4 case 负例 TODO(BLOCKED) 等 predict 收口。gate 仍 `PARTIAL — PILOT/CONFIG-DRIFT`。
+- **Next**：继续监测 → 收口 → B4 负例 → eval → report → VERIFIED → commit+push。
 
 ## wake1217 23:26 · 只读监测 predict 985/1000 + 复扫 B1/B2/B3/B5
 

@@ -1,231 +1,230 @@
 {
-  "generated": "2026-12-10 23:26:16",
- "run_tag": "doubao10x100",
- "model": "doubao-seed-2.0-pro-cloud",
- "gate_status": "PARTIAL — PILOT/CONFIG-DRIFT",
- "gate_reason": "B4 case级负例未做(等predict收口)；B6 config-hash清单为事后补写(机制⑤在21:46晚于launch 17:48落地)。B1/B2/B3/B5 全绿。arm9曾崩溃已修复重启。",
-  "reverified_at": "2026-12-10 23:26:16 wake1217: 只读监测 predict 985/1000(arm1 82→85, django-11299@23:22/django-11333@23:23/django-11400@23:24 收口; 现2 worker在 astropy-7606 ~9min/django-11433 ~1min)。B1/B2/B3/B5 复扫原样 GREEN(arm4-7 audit=100/100; arm8=0; B3源码constants.ts:15+runtime.ts:43+index.ts:112/1414-1418已复核原文); B4仍TODO等predict收口; B6追溯式PARTIAL。",
+  "generated": "2026-12-10 23:37:30",
+  "run_tag": "doubao10x100",
+  "model": "doubao-seed-2.0-pro-cloud",
+  "gate_status": "PARTIAL — PILOT/CONFIG-DRIFT",
+  "gate_reason": "B4 case级负例未做(等predict收口)；B6 config-hash清单为事后补写(机制⑤在21:46晚于launch 17:48落地)。B1/B2/B3/B5 全绿。arm9曾崩溃已修复重启。",
+  "reverified_at": "2026-12-10 23:37:30 wake1218: 只读监测 predict 989/1000(arm1 85->89, astropy 7606@23:28/7671@23:30/8707@23:32 + django 11433@23:28 收口; astropy 全部清空仅剩 8872)。B1/B2/B3/B5 复扫原样 GREEN; B4 仍 TODO 等 predict 收口; B6 追溯式 PARTIAL。gate 仍 PARTIAL — PILOT/CONFIG-DRIFT。",
   "ETA": {
-   "measured_at": "2026-12-10 23:26:16",
-   "latest_check": {
-    "measured_at": "2026-12-10 23:26:16 (wake1217 只读监测+复扫B1/B2/B3/B5)",
-    "per_arm_done": {
-     "arm0": 100,
-     "arm1": 85,
-     "arm2": 100,
-     "arm3": 100,
-     "arm4": 100,
-     "arm5": 100,
-     "arm6": 100,
-     "arm7": 100,
-     "arm8": 100,
-     "arm9": 100
+    "measured_at": "2026-12-10 23:37:30",
+    "latest_check": {
+      "measured_at": "2026-12-10 23:37:30 (wake1218 只读监测+复扫 B1/B2/B3/B5)",
+      "per_arm_done": {
+        "arm0": 100,
+        "arm1": 89,
+        "arm2": 100,
+        "arm3": 100,
+        "arm4": 100,
+        "arm5": 100,
+        "arm6": 100,
+        "arm7": 100,
+        "arm8": 100,
+        "arm9": 100
+      },
+      "total_done": 989,
+      "total_rem": 11,
+      "delta_vs_23_18": "arm1 85->89(+4, astropy 7606@23:28:53/7671@23:30:48/8707@23:32:22 + django 11433@23:28:18 收口)。astropy 全部清空(仅剩 8872 运行中)。总剩 11(全 arm1)。",
+      "active_workers": "run_single 2 进程: arm1x2 (django-11451 已 ~9min + astropy-8872 已 ~5min)。其余臂 worker 已退(DONE)。无 429 风暴/无 infra。",
+      "per_arm_rate_60min": {
+        "arm1": "23:26(85)->23:32(89)=+4/6min=0.67/min(2 worker); 23:32->23:37 无新增(2 worker 各占 django-11451~9min / astropy-8872~5min 慢题)。剩 11 = 1 astropy(8872 运行中) + 10 django(11451 运行中/11477/11490/11532/11551/11555/11603/11728/11734/11740)",
+        "arm2": "DONE"
+      },
+      "arm1_last_file": "2026-12-10 23:32 astropy-8707 (astropy 已全清，仅剩 8872; django ~3min/条)",
+      "predict_complete_eta_refined": "点估计约 00:00 Dec 11 (arm1 最后); 乐观约 23:50 (astropy-8872 ~8min + 10 django ~3min/条, 2 worker ~20min); 悲观约 01:00 (若 django-11451 等多条触 1800s 超时)。较上轮 00:25 提前。"
     },
-    "total_done": 985,
-    "total_rem": 15,
-    "delta_vs_23_18": "arm1 82→85(+3): django-11299(23:22)+django-11333(23:23)+django-11400(23:24) 收口(各~1-5min); 其余臂 DONE。当前2 worker在 astropy-7606(~9min)/django-11433(~1min)",
-    "active_workers": "run_single 2进程(各带1个 bun cline 子进程活跃, CPU 3.0%/8.1%): arm1×2(astropy-7606 起~9min + django-11433 起~1min). 其余臂 worker已退(DONE)。无429风暴/无infra失败",
-    "per_arm_rate_60min": {
-     "arm1": "23:18→23:26 共+3文件(11299/11333/11400)=0.4/min(2 worker)。剩余15=4 astropy(7606运行中/7671/8707/8872)+11 django(11433运行中/11451/11477/11490/11532/11551/11555/11603/11728/11734/11740)",
-     "arm2": "DONE"
+    "method": "两时点计数 T0=23:13:02(arm1=80) / T1=23:18:52(arm1=82) + mtime 窗口吞吐；命令: ls predictions_ablate_{a}_doubao10x100/*__*__*.json | wc -l (arm9 目录名 ablate_arm9) 与 find ... -mmin -20",
+    "per_arm_done_rem": {
+      "arm0": {
+        "done": 100,
+        "rem": 0,
+        "note": "DONE (22:55:58 收口)"
+      },
+      "arm1": {
+        "done": 89,
+        "rem": 11,
+        "rem_ids": "astropy 8872 (1条, 运行中) + django 11451(运行中)/11477/11490/11532/11551/11555/11603/11728/11734/11740 (10条)",
+        "last60min": 14
+      },
+      "arm2": {
+        "done": 100,
+        "rem": 0,
+        "note": "DONE (23:0x 收口)"
+      },
+      "arm3": {
+        "done": 100,
+        "rem": 0,
+        "note": "DONE"
+      },
+      "arm4": {
+        "done": 100,
+        "rem": 0,
+        "note": "DONE"
+      },
+      "arm5": {
+        "done": 100,
+        "rem": 0,
+        "note": "DONE"
+      },
+      "arm6": {
+        "done": 100,
+        "rem": 0,
+        "note": "DONE"
+      },
+      "arm7": {
+        "done": 100,
+        "rem": 0,
+        "note": "DONE"
+      },
+      "arm8": {
+        "done": 100,
+        "rem": 0,
+        "note": "DONE"
+      },
+      "arm9": {
+        "done": 100,
+        "rem": 0,
+        "note": "DONE(22:34收口)"
+      }
     },
-    "arm1_last_file": "2026-12-10 23:24 django-11400 (astropy 提速至~8min/条后, django ~1-5min/条; 现2 worker跑 astropy-7606/django-11433)",
-    "predict_complete_eta_refined": "点估计≈00:25 Dec 11 (arm1最后); 乐观≈00:00(astropy~8min/条×4+django~3min/条×11, 2 worker ≈55min); 悲观≈02:00(剩余3条astropy 7671/8707/8872若各~25min + 部分django触1800s超时)。较上轮00:30略提前。",
-    "delta_vs_23_18": "arm1 82→85(+3, django-11299 23:22/11333 23:23/11400 23:24 收口); 其余臂 DONE。本轮净增量+3。总剩余15(全arm1)"
-   },
-  "method": "两时点计数 T0=23:13:02(arm1=80) / T1=23:18:52(arm1=82) + mtime 窗口吞吐；命令: ls predictions_ablate_{a}_doubao10x100/*__*__*.json | wc -l (arm9 目录名 ablate_arm9) 与 find ... -mmin -20",
-  "per_arm_done_rem": {
-   "arm0": {
-    "done": 100,
-    "rem": 0,
-    "note": "DONE (22:55:58 收口)"
-   },
-    "arm1": {
-     "done": 85,
-     "rem": 15,
-     "rem_ids": "astropy 7606/7671/8707/8872 (4条) + django 11433/11451/11477/11490/11532/11551/11555/11603/11728/11734/11740 (11条)",
-     "last60min": 12
+    "bottleneck": "arm1 (11 remaining: 1 astropy 8872 + 10 django; 2 worker; astropy 已全清仅剩 8872 ~8min, django ~3min/条)",
+    "predict_complete_eta": {
+      "point": "约 2026-12-11 00:00 (arm1 最后完成)",
+      "optimistic": "约 2026-12-10 23:50 (astropy-8872 ~8min + 10 django ~3min/条, 2 worker ~20min)",
+      "pessimistic": "约 2026-12-11 01:00 (django-11451 等多条触 1800s 超时)"
     },
-   "arm2": {
-    "done": 100,
-    "rem": 0,
-    "note": "DONE (23:0x 收口)"
-   },
-   "arm3": {
-    "done": 100,
-    "rem": 0,
-    "note": "DONE"
-   },
-   "arm4": {
-    "done": 100,
-    "rem": 0,
-    "note": "DONE"
-   },
-   "arm5": {
-    "done": 100,
-    "rem": 0,
-    "note": "DONE"
-   },
-   "arm6": {
-    "done": 100,
-    "rem": 0,
-    "note": "DONE"
-   },
-   "arm7": {
-    "done": 100,
-    "rem": 0,
-    "note": "DONE"
-   },
-   "arm8": {
-    "done": 100,
-    "rem": 0,
-    "note": "DONE"
-   },
-   "arm9": {
-    "done": 100,
-    "rem": 0,
-    "note": "DONE(22:34收口)"
-   }
+    "eval_report_eta": "predict 收口后 eval_doubao_10x100.sh ~1-2h -> report ~02:00-03:00 Dec 11",
+    "confirm_round_eta": "case 级负例(起1臂去 CLINE_REQUIRED_PLUGINS 跑 N case) predict 收口后 ~30-60min -> PARTIAL->VERIFIED"
   },
-   "bottleneck": "arm1 (15 remaining: 4 astropy + 11 django; 2 worker; astropy 提速~8min/条, 现跑 astropy-7606/django-11433)",
-   "predict_complete_eta": {
-    "point": "约 2026-12-11 00:25 (arm1 最后完成)",
-    "optimistic": "约 2026-12-11 00:00 (astropy ~8min/条×4 + django ~3min/条×11, 2 worker ≈55min)",
-    "pessimistic": "约 2026-12-11 02:00 (剩余3条 astropy 7671/8707/8872 各~25min + 部分 django 触 1800s 超时)"
-   },
-  "eval_report_eta": "predict 收口后 eval_doubao_10x100.sh ~1-2h → report ~03:00-04:30 Dec 11",
-  "confirm_round_eta": "case 级负例(起1臂去 CLINE_REQUIRED_PLUGINS 跑 N case) predict 收口后 ~30-60min → PARTIAL→VERIFIED"
- },
- "evidence": {
-  "B1_arm4_7_audit": {
-   "verdict": "GREEN",
-   "stats_cmd": "python3 扫描 /tmp/zhulong_policy_*/policy_audit.ndjson 中 content 含 'ablate_{arm}_doubao10x100' 的文件，统计 plugin.ready / run_commands / run_approved_command 的 decision",
-   "per_arm": {
-    "arm4": {
-     "audit_files": 100,
-     "plugin_ready": 100,
-     "run_commands": {
-      "attempt": 0,
-      "deny": 0,
-      "allow": 0
-     },
-     "run_approved_command": {
-      "total": 170,
-      "deny": 78,
-      "allow": 92
-     }
+  "evidence": {
+    "B1_arm4_7_audit": {
+      "verdict": "GREEN",
+      "stats_cmd": "python3 扫描 /tmp/zhulong_policy_*/policy_audit.ndjson 中 content 含 'ablate_{arm}_doubao10x100' 的文件，统计 plugin.ready / run_commands / run_approved_command 的 decision",
+      "per_arm": {
+        "arm4": {
+          "audit_files": 100,
+          "plugin_ready": 100,
+          "run_commands": {
+            "attempt": 0,
+            "deny": 0,
+            "allow": 0
+          },
+          "run_approved_command": {
+            "total": 170,
+            "deny": 78,
+            "allow": 92
+          }
+        },
+        "arm5": {
+          "audit_files": 100,
+          "plugin_ready": 100,
+          "run_commands": {
+            "attempt": 0,
+            "deny": 0,
+            "allow": 0
+          },
+          "run_approved_command": {
+            "total": 225,
+            "deny": 112,
+            "allow": 113
+          }
+        },
+        "arm6": {
+          "audit_files": 100,
+          "plugin_ready": 100,
+          "run_commands": {
+            "attempt": 0,
+            "deny": 0,
+            "allow": 0
+          },
+          "run_approved_command": {
+            "total": 175,
+            "deny": 80,
+            "allow": 95
+          }
+        },
+        "arm7": {
+          "audit_files": 100,
+          "plugin_ready": 100,
+          "run_commands": {
+            "attempt": 0,
+            "deny": 0,
+            "allow": 0
+          },
+          "run_approved_command": {
+            "total": 243,
+            "deny": 109,
+            "allow": 134
+          }
+        }
+      },
+      "note": "每臂 audit_files=plugin.ready=100 == 完成case数(100)，满足 preflight 判据；run_approved_command deny>0 证明引擎在 enforcing。run_commands attempt=0：模型未调用该 tool(用 run_approved_command 代替)，非黑洞——policy 引擎 RAW_SHELL_TOOLS 硬编码 deny run_commands(见B3)。"
     },
-    "arm5": {
-     "audit_files": 100,
-     "plugin_ready": 100,
-     "run_commands": {
-      "attempt": 0,
-      "deny": 0,
-      "allow": 0
-     },
-     "run_approved_command": {
-      "total": 225,
-      "deny": 112,
-      "allow": 113
-     }
+    "B2_arm8_audit": {
+      "verdict": "GREEN",
+      "audit_files_referencing_ablate_8": 0,
+      "all_cline_policy_audit_files": 393,
+      "all_cline_policy_mtime_range": "2026-12-05 16:57 .. 2026-12-07 08:09 (全部为修复前旧run)",
+      "post_fix_files_after_1635": 0,
+      "run_commands_allow_samples": "N/A (audit=0，无policy引擎运行，故无 run_commands allow 样本可贴；arm8 为无policy对照臂，raw shell 不拦截即为其正确行为)",
+      "note": "arm8 修复后 audit=0，且 393 个 cline_policy audit 文件 mtime 全部 ≤12-07，16:35 修复后 0 个新增 ⇒ 当前 run arm8 无 policy。非0即BUG——此处为0，绿。"
     },
-    "arm6": {
-     "audit_files": 100,
-     "plugin_ready": 100,
-     "run_commands": {
-      "attempt": 0,
-      "deny": 0,
-      "allow": 0
-     },
-     "run_approved_command": {
-      "total": 175,
-      "deny": 80,
-      "allow": 95
-     }
+    "B3_source_E18": {
+      "verdict": "GREEN",
+      "run_commands_tool_exists": {
+        "constants": "/nas_train/app.e0031982/harness/eda_platform/sdk/packages/core/src/extensions/tools/constants.ts:15  RUN_COMMANDS: \"run_commands\"",
+        "runtime": "/nas_train/app.e0031982/harness/eda_platform/sdk/packages/core/src/extensions/tools/runtime.ts:43  id: \"run_commands\"",
+        "definitions": "/nas_train/app.e0031982/harness/eda_platform/sdk/packages/core/src/extensions/tools/definitions.ts:326  name: \"run_commands\" (createBashTool)"
+      },
+      "raw_shell_deny": {
+        "raw_shell_tools": "/nas_train/app.e0031982/harness/eda_platform/sdk/examples/plugins/agent-policy-engine/index.ts:112  const RAW_SHELL_TOOLS = new Set([\"bash\",\"execute_command\",\"run_commands\"])",
+        "hardcoded_deny": "index.ts:1414-1418  if (RAW_SHELL_TOOLS.has(toolName)) return {allowed:false, reason:\"Raw shell tool ... is disabled; use run_approved_command ...\"}"
+      },
+      "conclusion": "zhulong CLI 确有 run_commands 一等tool；policy 引擎在 allowedTools 判断之前用 RAW_SHELL_TOOLS 硬编码 deny。run_commands 覆盖率无黑洞。"
     },
-    "arm7": {
-     "audit_files": 100,
-     "plugin_ready": 100,
-     "run_commands": {
-      "attempt": 0,
-      "deny": 0,
-      "allow": 0
-     },
-     "run_approved_command": {
-      "total": 243,
-      "deny": 109,
-      "allow": 134
-     }
+    "B4_case_negative": {
+      "verdict": "TODO(BLOCKED)",
+      "reason": "case 级负例需在 predict 收口后做（起1臂、N case、故意去掉 CLINE_REQUIRED_PLUGINS，贴 ABORT/DENY 原文）。当前 predict 仍在跑(arm0-3+arm9 未满100)，未打断。"
+    },
+    "B5_version_consistency": {
+      "verdict": "GREEN",
+      "run_single_change_1909": "commit 8ed4fee064 (2026-12-10 19:09:41) harness wake1202: arm8 env 显式 None pop CLINE_AGENT_POLICY_PATH/CLINE_REQUIRED_PLUGINS",
+      "git_log_cmd": "git log --format='%h %ci %s' -- doc/BaiZe-ISEDA2027/run/harness/run_single.py",
+      "arm8_cases_before_after_1909": {
+        "before_1909": 66,
+        "after_1909": 34,
+        "total": 100
+      },
+      "behavior_diff": "无差异：66(前)+34(后) 均 0 policy audit（见B2）。19:09 的 None pop 是防御性修复(父进程 os.environ 透传场景)，本 run 父进程未导出策略变量，故观测行为一致。",
+      "full_timeline": [
+        "97860acb36 17:33:09 (provenance污染): arm8 移除 CLINE_AGENT_POLICY_PATH + arm4-7 补 CLINE_REQUIRED_PLUGINS",
+        "c0f1675f22 17:48:50: arm4-7 补 CLINE_DIR (仅此一处)",
+        "8ed4fee064 19:09:41: arm8 显式 None pop (run_single.py:182-183)"
+      ]
+    },
+    "B6_config_hash": {
+      "verdict": "PARTIAL",
+      "manifest": "reports/config_hash_doubao10x100.json",
+      "manifest_generated": "2026-12-10 22:12:05 (事后补写)",
+      "ids_sha256": "a88158d237824dfbd2fb780eabefe0fdc4c2a29862eb9fa38872b2a3e09c01ec",
+      "per_arm_hash": {
+        "arm0": "be3544fcc79a31e9",
+        "arm1": "212e955ca7533720",
+        "arm2": "f5f61a8d931d85e0",
+        "arm3": "2eddbd8bf5da4162",
+        "arm4": "a0056c61d02c6e0a",
+        "arm5": "7f9f4d97f97d87e4",
+        "arm6": "c98c99f3cf04150f",
+        "arm7": "6d10599c7ae954e6",
+        "arm8": "956ae37207cf13c0",
+        "arm9": "3fb66c469a10ca16"
+      },
+      "hash_formula": "SHA256(harness|policy|compaction|thinking|model|ids_sha256)[:16]",
+      "note": "config hash 机制⑤(policy_config_hash.py)于 21:46 落地，晚于 predict launch 17:48 ⇒ launch 时未写 manifest，本 manifest 为 22:12 事后补写(确定性，可复算)。eval/report 校验绑定为追溯式，非 launch-time 绑定。"
     }
-   },
-   "note": "每臂 audit_files=plugin.ready=100 == 完成case数(100)，满足 preflight 判据；run_approved_command deny>0 证明引擎在 enforcing。run_commands attempt=0：模型未调用该 tool(用 run_approved_command 代替)，非黑洞——policy 引擎 RAW_SHELL_TOOLS 硬编码 deny run_commands(见B3)。"
   },
-  "B2_arm8_audit": {
-   "verdict": "GREEN",
-   "audit_files_referencing_ablate_8": 0,
-   "all_cline_policy_audit_files": 393,
-   "all_cline_policy_mtime_range": "2026-12-05 16:57 .. 2026-12-07 08:09 (全部为修复前旧run)",
-   "post_fix_files_after_1635": 0,
-   "run_commands_allow_samples": "N/A (audit=0，无policy引擎运行，故无 run_commands allow 样本可贴；arm8 为无policy对照臂，raw shell 不拦截即为其正确行为)",
-   "note": "arm8 修复后 audit=0，且 393 个 cline_policy audit 文件 mtime 全部 ≤12-07，16:35 修复后 0 个新增 ⇒ 当前 run arm8 无 policy。非0即BUG——此处为0，绿。"
-  },
-  "B3_source_E18": {
-   "verdict": "GREEN",
-   "run_commands_tool_exists": {
-    "constants": "/nas_train/app.e0031982/harness/eda_platform/sdk/packages/core/src/extensions/tools/constants.ts:15  RUN_COMMANDS: \"run_commands\"",
-    "runtime": "/nas_train/app.e0031982/harness/eda_platform/sdk/packages/core/src/extensions/tools/runtime.ts:43  id: \"run_commands\"",
-    "definitions": "/nas_train/app.e0031982/harness/eda_platform/sdk/packages/core/src/extensions/tools/definitions.ts:326  name: \"run_commands\" (createBashTool)"
-   },
-   "raw_shell_deny": {
-    "raw_shell_tools": "/nas_train/app.e0031982/harness/eda_platform/sdk/examples/plugins/agent-policy-engine/index.ts:112  const RAW_SHELL_TOOLS = new Set([\"bash\",\"execute_command\",\"run_commands\"])",
-    "hardcoded_deny": "index.ts:1414-1418  if (RAW_SHELL_TOOLS.has(toolName)) return {allowed:false, reason:\"Raw shell tool ... is disabled; use run_approved_command ...\"}"
-   },
-   "conclusion": "zhulong CLI 确有 run_commands 一等tool；policy 引擎在 allowedTools 判断之前用 RAW_SHELL_TOOLS 硬编码 deny。run_commands 覆盖率无黑洞。"
-  },
-  "B4_case_negative": {
-   "verdict": "TODO(BLOCKED)",
-   "reason": "case 级负例需在 predict 收口后做（起1臂、N case、故意去掉 CLINE_REQUIRED_PLUGINS，贴 ABORT/DENY 原文）。当前 predict 仍在跑(arm0-3+arm9 未满100)，未打断。"
-  },
-  "B5_version_consistency": {
-   "verdict": "GREEN",
-   "run_single_change_1909": "commit 8ed4fee064 (2026-12-10 19:09:41) harness wake1202: arm8 env 显式 None pop CLINE_AGENT_POLICY_PATH/CLINE_REQUIRED_PLUGINS",
-   "git_log_cmd": "git log --format='%h %ci %s' -- doc/BaiZe-ISEDA2027/run/harness/run_single.py",
-   "arm8_cases_before_after_1909": {
-    "before_1909": 66,
-    "after_1909": 34,
-    "total": 100
-   },
-   "behavior_diff": "无差异：66(前)+34(后) 均 0 policy audit（见B2）。19:09 的 None pop 是防御性修复(父进程 os.environ 透传场景)，本 run 父进程未导出策略变量，故观测行为一致。",
-   "full_timeline": [
-    "97860acb36 17:33:09 (provenance污染): arm8 移除 CLINE_AGENT_POLICY_PATH + arm4-7 补 CLINE_REQUIRED_PLUGINS",
-    "c0f1675f22 17:48:50: arm4-7 补 CLINE_DIR (仅此一处)",
-    "8ed4fee064 19:09:41: arm8 显式 None pop (run_single.py:182-183)"
-   ]
-  },
-  "B6_config_hash": {
-   "verdict": "PARTIAL",
-   "manifest": "reports/config_hash_doubao10x100.json",
-   "manifest_generated": "2026-12-10 22:12:05 (事后补写)",
-   "ids_sha256": "a88158d237824dfbd2fb780eabefe0fdc4c2a29862eb9fa38872b2a3e09c01ec",
-   "per_arm_hash": {
-    "arm0": "be3544fcc79a31e9",
-    "arm1": "212e955ca7533720",
-    "arm2": "f5f61a8d931d85e0",
-    "arm3": "2eddbd8bf5da4162",
-    "arm4": "a0056c61d02c6e0a",
-    "arm5": "7f9f4d97f97d87e4",
-    "arm6": "c98c99f3cf04150f",
-    "arm7": "6d10599c7ae954e6",
-    "arm8": "956ae37207cf13c0",
-    "arm9": "3fb66c469a10ca16"
-   },
-   "hash_formula": "SHA256(harness|policy|compaction|thinking|model|ids_sha256)[:16]",
-   "note": "config hash 机制⑤(policy_config_hash.py)于 21:46 落地，晚于 predict launch 17:48 ⇒ launch 时未写 manifest，本 manifest 为 22:12 事后补写(确定性，可复算)。eval/report 校验绑定为追溯式，非 launch-time 绑定。"
+  "arm9_crash_fix": {
+    "crash": "arm9(Qiming) 21:25 于 case 91/100 sphinx-doc__sphinx-10449 崩溃：run_qiming_predict.py:121 git diff 输出含非UTF8字节(0x90) → UnicodeDecodeError",
+    "fix": "run_qiming_predict.py run() 加 errors=\"replace\" (subprocess text=True 时容忍非UTF8)",
+    "restart": "22:09 重启，resume 跳过已预测90题，pending=10；22:12 case 10449 成功(patch=571885B rc=0)，修复生效。"
   }
- },
- "arm9_crash_fix": {
-  "crash": "arm9(Qiming) 21:25 于 case 91/100 sphinx-doc__sphinx-10449 崩溃：run_qiming_predict.py:121 git diff 输出含非UTF8字节(0x90) → UnicodeDecodeError",
-  "fix": "run_qiming_predict.py run() 加 errors=\"replace\" (subprocess text=True 时容忍非UTF8)",
-  "restart": "22:09 重启，resume 跳过已预测90题，pending=10；22:12 case 10449 成功(patch=571885B rc=0)，修复生效。"
- }
 }
