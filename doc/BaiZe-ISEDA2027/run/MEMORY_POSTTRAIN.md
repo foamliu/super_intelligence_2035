@@ -6,16 +6,18 @@
 WAITING: 0
 
 > 🟡 **wake1454（2026-12-10 14:5x · 🔴 wake1440 用户令执行中 · 三路 codegen 进行中 · parser 确认 · 脚本就绪）**：
-> - **三路 codegen 进行中**（autoscore watcher 自动评分，14:55 快照）：
->   1. **Ministral-3-8B** (GPU4:8097, batch 2026_1210_122155, 129/158=112ok+15fail+2timeout, 132 .py, autoscore PID 3181332) — 剩余 29 题，ETA~20min
->   2. **MiniCPM5-1B** (GPU5:8098, batch 2026_1210_134333, 122/158=122ok+0fail+0timeout, 122 .py, autoscore PID 3185709) — 剩余 36 题，ETA~40min（0 failure！）
->   3. **Llama-3.2-3B** (GPU6:8096, batch 2026_1210_140928, 47/158=35ok+12fail+0timeout, 4 .py, autoscore PID 3233085) — 剩余 111 题，ETA~2h
-> - **🔧 parser 确认**：vLLM 0.33.0 `/tmp/vllm_local_venv` 内置 `granite4`→granite4_tool_parser.py + `phi4_mini_json`→phi4mini_tool_parser.py（`__init__.py` 已注册）。
-> - **MiniCPM5-15B-A2.5B 确认 SKIP**：model_type=`minicpm5_moe`(MiniCPM5MoEForCausalLM)，vLLM 0.33.0 不支持（`MiniCPM5MoEForCausalLM` not in ModelRegistry）。
-> - **survey2_single.sh 已改**：接受 `SURVEY_GPU` / `SURVEY_PORT` 环境变量（默认 GPU4/8097），可在任意 GPU 跑。
+> - **三路 codegen 进行中**（autoscore watcher 自动评分，15:25 快照）：
+>   1. **Ministral-3-8B** (GPU4:8097, batch 2026_1210_122155, 150/158=130ok+18fail+2timeout, autoscore PID 3181332) — 剩余 8 题，ETA~10min
+>   2. **MiniCPM5-1B** (GPU5:8098, batch 2026_1210_134333, 140/158=140ok+0fail+0timeout, autoscore PID 3185709) — 剩余 18 题，ETA~25min（0 failure！）
+>   3. **Llama-3.2-3B** (GPU6:8096, batch 2026_1210_140928, 67/158=47ok+20fail+0timeout, 8 .py, autoscore PID 3233085) — 剩余 91 题，ETA~2h。**tool calling 已验证正常**（API test 返回正确 tool_calls），低 .py 产量=能力问题（3B 太小）
+> - **🔧 parser 确认**：vLLM 0.33.0 `/tmp/vllm_local_venv` 内置 `granite4`→granite4_tool_parser.py（用 ` wiretap`/`</function_call>` 分隔符）+ `phi4_mini_json`→phi4mini_tool_parser.py（用 `functools[...]` 模式）。
+> - **🔧 Granite chat_template 修复**：`tokenizer_config.json` 的 `chat_template` 为空（length=0），但模型目录有独立 `chat_template.jinja`（184行，含完整 tool-calling 支持）。vLLM 默认加载空的 ⇒ 必须加 `--chat-template /nas_data/app.e0031982/models/granite-4.2-8b/chat_template.jinja`。上次 0% infra 失败根因即此。
+> - **🔧 Phi-4-mini parser 修复**：上次试了 `hermes`(wrong format) + `phi4mini_native`(`<|tool_call|>` tags)。`phi4_mini_json` 用 `functools[...]` 模式——与模型 chat_template 配对（template 把 tools 格式化进 system message 用 `<|tool|>` tags），**尚未试过**，是正确 parser。
+> - **MiniCPM5-15B-A2.5B 确认 SKIP**：model_type=`minicpm5_moe`(MiniCPM5MoEForCausalLM)，vLLM 0.33.0 不支持。
+> - **survey2_single.sh 已改**：接受 `SURVEY_GPU` / `SURVEY_PORT` 环境变量（默认 GPU4/8097），可在任意 GPU 跑。EXTRA_ARGS 直传 vLLM。
 > - **下一步命令**（GPU 释放后执行）：
 >   - GPU4 释放后：`bash baize_posttrain_survey2_single.sh phi-4-mini /nas_data/app.e0031982/models/Phi-4-mini-instruct phi-4-mini-survey phi4_mini_json`
->   - GPU5 释放后：`SURVEY_GPU=5 SURVEY_PORT=8098 bash baize_posttrain_survey2_single.sh granite-4.2-8b /nas_data/app.e0031982/models/granite-4.2-8b granite-4.2-8b-survey granite4`
+>   - GPU5 释放后：`SURVEY_GPU=5 SURVEY_PORT=8098 bash baize_posttrain_survey2_single.sh granite-4.2-8b /nas_data/app.e0031982/models/granite-4.2-8b granite-4.2-8b-survey granite4 --chat-template /nas_data/app.e0031982/models/granite-4.2-8b/chat_template.jinja`
 > - **🔴 wake1449 用户令：GPU 分配变更**：posttrain 可用 GPU = **GPU4 + GPU5 + GPU6**（三卡）。GPU7 归 vision。
 > - **✅ 已完成 survey**：GLM-5.2=74.9±1.7%(cloud) / Qwen3.8-27B=67.09% / Qwen3.5-9B=46.20% / Qwen4-35B=44.30% / MiniCPM5-2B=39.87% / Gemma-4-E4B=34.18% / Qwen3.5-4B=33.54% / Qwen3-4B=15.82% / Mistral-24B=7.0% / Gemma-4-E2B=4.43% / Qwen3.5-2B=3.80%
 > - **RAG :9003 UP** / **MCP :18888 UP** / **tunnel :3333 UP** / 沙盒 UP / vLLM :8097+8098+8096 UP
