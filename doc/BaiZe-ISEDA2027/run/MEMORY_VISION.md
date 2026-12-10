@@ -1,12 +1,12 @@
 WAITING: 0
 
-> 🚀 wake#7450 2026-12-10 14:0x · **P7 SFT 训练推进中·step 600/2406·报告 v110**：
-> P7 targeted SFT 训练正常推进：step 600/2406，loss=0.0001（avg10=0.0068），7.81s/step → ETA ≈ 18:00。loss 从 2.60 降到 ~0.0001 稳定收敛（avg10 从 0.0163 降至 0.0068 → 高度拟合，需 eval 验证泛化）。GPU7 显存 13.8GB/46GB，util=33%。GPU6 已空闲（VLLM survey 已退出）。
+> 🚀 wake#7480 2026-12-10 14:1x · **P7 SFT 训练推进中·step 650/2406·报告 v111**：
+> P7 targeted SFT 训练正常推进：step 650/2406，loss=0.0000（avg10=0.0090），7.79s/step → ETA ≈ 18:00。loss 自 step 400 起降至 ~0.0001 稳定（高度拟合，需 eval 验证泛化）。GPU7 显存 13.8GB/46GB，util=33%。
 > **GPU 分配**：vision GPU = **GPU7**（仅此一张）。GPU6 已归还 posttrain。后续 vision 所有任务只用 GPU7，🚫 不碰 GPU4-5-6。
-> 报告 v110 已更新。**WAITING: 0**。
-> **下一步**：① P7 训练完成后跑 eval 3-run + McNemar vs P6/P0；② GRPO 改进；③ token 选择器实验。
+> 报告 v111 已更新。**WAITING: 0**。
+> **下一步**：① P7 训练完成后跑 eval 3-run + McNemar vs P6/P0（`stage3_p7_targeted.py --stage eval --port 30010 --n-runs 3 --gpu 7`）；② GRPO 改进；③ token 选择器实验。
 
-> 📦 wake#7420（2026-12-10 13:3x·P7 step 400·报告 v107）已降级至 `daily-memories-vision/2026-12-10.md`。
+> 📦 wake#7450（2026-12-10 14:0x·P7 step 600·报告 v110）已降级至 `daily-memories-vision/2026-12-10.md`。
 
 > 🚀 wake#7400 2026-12-10 12:4x · **CUDA 死锁恢复·P7 SFT 训练中·报告 v99**：
 > **CUDA 恢复**：12:32 验证 `torch.zeros(1).cuda(6)` 成功。P7 targeted SFT 立即在 GPU7 启动（PID 3085564, `CUDA_VISIBLE_DEVICES=7`），当前 NFS 模型加载中（RSS ~930MB 增长, D-state）。此前 GPU6 因 VLLM PID 2913375 占 38GB OOM → 改用 GPU7。
