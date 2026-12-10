@@ -1,17 +1,37 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-<!-- HEALTH: Phase 0 DONE: 9×200 report regenerated + committed. Re-eval 8/9 arms (arm7 used prev eval, stuck on django-10999). 471 infra (429-poison) cases classified honestly. Predict processes killed (429 active). Next: Phase 1 Qiming canary → batch 200 → 10×200 report. -->
+<!-- HEALTH: Phase 0 DONE (report committed 36ef9e7c91). Phase 1 Qiming canary partial: 3 API turns, usage captured (7257+1764 tok), but no patch produced (model still exploring). No prediction file created — patch capture debug needed. Next: fix patch capture → retry canary → batch 200 → 10×200 report. -->
 ```
-PHASE:        Phase 0 DONE → Phase 1 Qiming canary next
-已完成:       9×100 run1+run2 · v3 report · 9×200 predict 200/200 · re-eval 8/9 arms (arm7 prev eval) · 9×200 report regenerated (65/69/107/60/118/85/126/87/85) · Qiming: Bun+clone+test OK, manual test PASSED, canary failed (transient)
-当前动作:     wake1150 09:55: Phase 0 report committed. Re-eval done 8/9 arms (arm7 stuck on django-10999, used prev eval 08:45). All predict processes killed (429 active, project key 0 success 5min). 471 infra cases honestly classified.
-下一步:       commit+push report → verify on remote → Phase 1: retry Qiming canary → batch 200 → 10×200 report
+PHASE:        Phase 0 DONE → Phase 1 Qiming canary PARTIAL (no patch, need debug)
+已完成:       9×200 report committed (36ef9e7c91) · re-eval 8/9 arms · 471 infra honestly classified · Qiming canary: API works, usage captured, but no patch produced
+当前动作:     wake1150 10:02: Qiming canary ran 3 turns (bash tool calls OK, usage=9021 tok), but model didn't produce a patch before session ended. No prediction file created. Need to debug patch capture in glue script.
+下一步:       debug patch capture → retry canary with longer timeout → batch 200 → 10×200 report
 阻塞:         无
 ERROR_COUNT:  0
 ```
 
-## wake1149 09:25 · Eval ALL 9 done · Rerun 5 arms (159 remaining) · Qiming canary2 FAILED (transient)
+## wake1150 10:02 · Phase 0 DONE (report 36ef9e7c91) · Qiming canary PARTIAL (3 turns, no patch)
+
+- **Phase 0 COMPLETE**:
+  - 9×200 report committed + pushed (commit 36ef9e7c91)
+  - Re-eval 8/9 arms (arm7 used prev eval 08:45, stuck on django-10999)
+  - Results: arm0=65 arm1=69 arm2=107 arm3=60 arm4=118 arm5=85 arm6=126 arm7=87 arm8=85
+  - 471 infra (429-poison) + 46 ability_fail, honestly classified
+  - Dedup: 1800/1800 unique, 0 dropped
+
+- **Phase 1 Qiming canary PARTIAL**:
+  - gw_proxy:9107 works (HTTP 200)
+  - Qiming ran 3 API turns: bash tool calls OK (find/cat/python), usage=7257 input + 1764 output
+  - BUT: model didn't produce a file change → no patch captured → no prediction file created
+  - Session log: turn 3 tried `python -c "..."` (exit 127 = python not in PATH)
+  - Turn 4 request sent but no reply captured (session ended)
+  - Issue: model needs more turns to produce a patch; session may have hit maxTurns or internal timeout
+  - Next: check Qiming maxTurns default, increase if needed, retry with longer timeout
+
+- **429 status**: project key 429'd (0 success 5min window for all arms). Personal key works (tested 200). All predict processes killed.
+
+- **Day-mode**: 09:30 transition done. All predict killed (429). No arms running.
 
 - **Eval progress** (ALL 9 DONE):
   | arm | harness | resolved | nonempty | empty | 429-poison(no_rerun) |
