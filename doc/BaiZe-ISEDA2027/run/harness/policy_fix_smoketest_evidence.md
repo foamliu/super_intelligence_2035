@@ -6,6 +6,74 @@
 
 ---
 
+## 🔴 勘误（2026-12-10 21:3x · 用户追问 19:1x 第 1 条）：「zhulong 没有 run_commands tool」是错误结论
+
+> 前版 RCA v2（f868d44bd7）与 MEMORY wake1201 声称「zhulong 二进制不使用 run_commands tool」，据此把 arm5 反例解释成「tool 不存在、policy 名义开启实际不拦」。**这是错的**。同事「arm5 能看到 run_commands 成功执行」是对的。本节给出源码级双重证据并纠正根因。
+
+### 结论一句话
+
+**zhulong harness 就是 eda_platform CLI（Cline fork），它有 `run_commands` tool；policy 引擎用硬编码的 `RAW_SHELL_TOOLS` 集合无条件 deny 它（与 `allowedTools` 无关）。arm5 反例的真实原因是「policy 引擎在那个 run 里根本没加载」（轴1 加载开关），不是「zhulong 无 run_commands tool」。**
+
+### 证据 1：zhulong harness = eda_platform CLI
+
+`run_single.py:316`（`run_zhulong_policy()` 与 `run_zhulong()` 同用）：
+```
+ZHULONG_BIN = [_bun, "run", "/nas_train/app.e0031982/harness/eda_platform/apps/cli/src/index.ts"]
+```
+zhulong 与 cline-patched 跑的是**同一套 SDK**（`/nas_train/app.e0031982/harness/eda_platform/sdk/`），区别只在 env（是否设 policy 变量），不在二进制 tool 集。
+
+### 证据 2：`run_commands` 是 zhulong 的一等 tool（tool 注册表 / 工具名清单）
+
+| 位置 | 原文 | 说明 |
+|:--|:--|:--|
+| `eda_platform/sdk/packages/core/src/extensions/tools/constants.ts:15` | `RUN_COMMANDS: "run_commands"` | 工具名常量 |
+| `eda_platform/sdk/packages/core/src/extensions/tools/runtime.ts:43` | `id: "run_commands"` | 默认工具清单（headless 也注册） |
+| `eda_platform/sdk/packages/core/src/extensions/tools/definitions.ts:326` | `createBashTool(...)` → `name: "run_commands"` | Bash 执行工具定义 |
+| `eda_platform/apps/cli/src/acp/tool-utils.ts:16` | `run_commands: "execute"` | CLI 工具 kind 映射 |
+
+`runtime.ts:43` 描述原文：`"Run shell commands from the root of the workspace for listing files, checking git status, builds, tests, and similar tasks."`
+
+### 证据 3：policy 引擎**硬编码** deny `run_commands`（与 allowedTools 无关）
+
+`eda_platform/sdk/examples/plugins/agent-policy-engine/index.ts`：
+- **L112**：`const RAW_SHELL_TOOLS = new Set(["bash", "execute_command", "run_commands"]);`
+- **L1413-1418**（`evaluateToolCall` 顶部，先于 allowedTools 判断）：
+  ```
+  if (RAW_SHELL_TOOLS.has(toolName)) {
+      return {
+          allowed: false,
+          reason: `Raw shell tool ${toolName} is disabled; use ${APPROVED_COMMAND_TOOL} with a configured profile`,
+      };
+  }
+  ```
+- **L2893-2904**（`beforeTool` hook）：对**每一个** tool call 都调用 `evaluateToolCall`，无例外。
+
+⇒ **policy 引擎一旦加载，`run_commands` 无条件 deny**。这不由 `allowedTools` 决定（`agent-policy-template.json` 的 `allowedTools` 里有没有 `run_commands` 都无所谓——RAW_SHELL_TOOLS 判断在 allowedTools 判断**之前**）。
+
+### 证据 4：前版报告自己的 E1 证据已自证「run_commands 是被 deny 的 tool」
+
+前版 RCA §1.2 引用的 arm8 旧 audit `/tmp/cline_policy_1004595/policy_audit.ndjson` L4 原文：
+```
+{"decision":"deny","action":"tool.before","reason":"Raw shell tool run_commands is disabled; use run_approved_command with a configured profile","toolName":"run_commands",...}
+```
+这行恰恰证明 `run_commands` 是 policy 引擎拦截的目标 tool（`RAW_SHELL_TOOLS`），而非「不存在的 tool」。前版报告 §1.3 说「zhulong 无 run_commands tool」与它自己 §1.2 的证据自相矛盾。
+
+### 纠正后的 arm5 反例解释
+
+- **同事看到的**：arm5（zhulong-policy）的 trace 里 `run_commands` 成功执行。
+- **正确解释**：那批 run 的 `run_zhulong_policy()` 代码路径**没有真正加载 policy 引擎**——`03077a5f8a`（12-04）只设了 `CLINE_AGENT_POLICY_PATH`、**缺 `CLINE_REQUIRED_PLUGINS=agent-policy-engine`**（轴1），policy 引擎未加载 → `run_commands` 自由执行。
+- **修复后**（`run_single.py:339-341` 已补 `CLINE_REQUIRED_PLUGINS`）：policy 引擎加载，`run_commands` 被 RAW_SHELL_TOOLS deny；模型在 policy rule（`index.ts:2428`「Raw shell execution is disabled」）指导下改用 `run_approved_command`，所以修复后 audit 里 `run_commands` 0 条（不是「tool 不存在」，而是「模型不调用 + 若调用必 deny」）。
+
+### 由此引入的根因修正（对比前版 RCA v2）
+
+| 轴 | 前版结论 | 修正后结论 |
+|:--|:--|:--|
+| 轴3 策略覆盖面 | 「run_commands 不在 allowedTools → 对 zhulong 不拦（黑洞）」 | **错**。run_commands 由 RAW_SHELL_TOOLS 硬编码 deny，覆盖率无黑洞。真正的洞是轴1（引擎未加载）。 |
+| 反例2 arm5 | 「zhulong 无 run_commands tool」 | **错**。zhulong 有 run_commands；arm5 反例 = 轴1 引擎未加载。 |
+| 轴4 假验证 | 未查 allow 侧 / 未做负例 | **加重**：前版把「audit 里 0 条 run_commands」误读成「tool 不存在」，这正是「以缺失当证据」的假验证，导致轴3 也跟着错。 |
+
+---
+
 ## Q0-F 一句话结论
 
 **② 目前只有加载级观测 + preflight 脚本级负例，尚不构成完整验证，缺 A/D(case级)/E。**

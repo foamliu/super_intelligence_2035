@@ -30,8 +30,9 @@ pre { background: #f8f8f8; border: 1px solid #e0e0e0; border-radius: 4px; paddin
 <body>
 
 <h1>Policy 配置错配 BUG — 周会事故复盘 RCA 报告</h1>
-<p><strong>生成时间</strong>：2026-12-10 19:00 ｜ <strong>任务书</strong>：BAIZE_HARNESS_TASK.md 用户令 2026-12-10 18:5x（周会事故复盘）</p>
-<p><strong>一句话总结</strong>：周会报告宣称的 arm policy 配置 ≠ trace 里实际发生的配置。arm8（本应无 policy）实际带 policy（393 个 audit 文件、547 次 <code>run_commands</code> deny）；arm5（本应有 policy）的 policy 引擎虽已加载但 <code>run_commands</code> 从未被拦截（zhulong 二进制不使用该 tool）。根因 = 四条轴：加载开关缺失 / env 继承泄漏 / policy 覆盖面不匹配 / 验证判据错误。</p>
+<p><strong>生成时间</strong>：2026-12-10 19:00（v2）｜ <strong>勘误更新</strong>：2026-12-10 21:3x（修正「zhulong 无 run_commands」错误结论）｜ <strong>任务书</strong>：BAIZE_HARNESS_TASK.md 用户令 2026-12-10 18:5x + 19:1x 追问</p>
+<div class="watermark-box"><strong>验证状态：PARTIAL</strong> — ① run_commands 源码证据已补（[E18]）；② run_commands 已进 preflight ABORT；③ 缺 case 级负例（10×100 predict 收口后补）；④ 防再犯机制 ②（env 白名单）已落地、①④⑤⑥ 仍 TODO。未全部闭合前不改「VERIFIED」。</div>
+<p><strong>一句话总结</strong>：周会报告宣称的 arm policy 配置 ≠ trace 里实际发生的配置。arm8（本应无 policy）实际带 policy（393 个 audit 文件、547 次 <code>run_commands</code> deny）；arm5（本应有 policy）在修复前的 run 里 <code>run_commands</code> 自由执行（因为 policy 引擎未加载，缺 <code>CLINE_REQUIRED_PLUGINS</code>）。根因 = 四条轴：加载开关缺失 / env 继承泄漏 / 验证判据错误 /（策略拦截机制被误读）。<strong>勘误</strong>：本报告 v1/v2 曾写「zhulong 二进制不使用 run_commands tool」——<strong>该说法错误</strong>，zhulong 有 <code>run_commands</code>（见 §2 轴3 修正与 [E18]）。</p>
 
 <div class="watermark-box">
 <strong>Q0 一句话结论</strong>：修复前只有加载级观测，<strong>不构成验证</strong>（无独立 smoke test、无负例、无预注册判据）。修复后已完成正例 + 反例 + 负例验证，证据见 §4。但负例验证基于 preflight 脚本逻辑测试（非真实 case 运行），完整 case 级负例仍为 TODO。
@@ -80,8 +81,8 @@ print(json.dumps(arm8, indent=2))
 
 <h3>1.3 反例 2：arm5 应有 policy，但 run_commands 可成功执行</h3>
 <p><strong>宣称</strong>：arm5 = zhulong-policy，policy=policy（有 policy 实验臂）。</p>
-<p><strong>实际</strong>：arm5 的 policy 引擎<strong>确实已加载</strong>（<code>plugin.ready</code> 存在于 Dec 4 旧 audit 文件中），但 <code>run_commands</code> 从未出现在任何 audit 记录中——因为 zhulong 二进制（Cline fork：<code>/nas_train/app.e0031982/harness/eda_platform/apps/cli/src/index.ts</code>）<strong>不使用 <code>run_commands</code> tool</strong>，它只使用 <code>run_approved_command</code>。而 <code>run_approved_command</code> 在 policy 模板的 <code>allowedTools</code> 中，因此<strong>总是被 allow</strong>（当 profile filePath 匹配时）。</p>
-<p><strong>本质</strong>：policy 模板的 <code>allowedTools</code> 只列了 <code>run_approved_command</code>（<a href="#e3">[E3]</a>），未列 <code>run_commands</code>。cline-patched 二进制有 <code>run_commands</code> tool → 被 deny；zhulong 二进制没有 <code>run_commands</code> tool → policy 对它<strong>名义开启、实际不拦</strong>。policy 对 zhulong 的唯一效果是 deny <code>run_approved_command</code> 当 filePath 不以 .sh 结尾时（动态 profile 匹配失败）。</p>
+<p><strong>实际（修正）</strong>：arm5 在修复前的 run 里，<code>run_commands</code> 确实<strong>自由执行成功</strong>——同事是对的。原因是那批 run 的 <code>run_zhulong_policy()</code> 代码路径**没有加载 policy 引擎**：commit <code class="commit">03077a5f8a</code>（12-04）只设了 <code>CLINE_AGENT_POLICY_PATH</code>，**缺 <code>CLINE_REQUIRED_PLUGINS=agent-policy-engine</code>**（见 §2 轴1）。引擎未加载 ⇒ <code>run_commands</code>（zhulong 的一等 shell tool）不被任何 policy 拦截。</p>
+<p><strong>勘误（2026-12-10 21:3x）</strong>：本报告 v1/v2 此处曾写「zhulong 二进制不使用 run_commands tool，只使用 run_approved_command」——<strong>错误</strong>。zhulong harness 就是 eda_platform CLI（Cline fork），<code>run_commands</code> 是它的一等 tool（<code>runtime.ts:43</code> / <code>definitions.ts:326</code>）。且 policy 引擎对 <code>run_commands</code> 是**硬编码 deny**（<code>RAW_SHELL_TOOLS</code>，与 allowedTools 无关）。修正后的机制见 §2 轴3 与 [E18]。</p>
 <div class="evidence" id="e3">
 <strong>[E3]</strong> Policy 模板 <code>doc/ZhuLong_DAC2027/policy/agent-policy-template.json</code> 第 3-13 行：<br>
 <pre>"allowedTools": [
@@ -96,7 +97,7 @@ print(json.dumps(arm8, indent=2))
     "skills",
     "submit_and_exit"
 ]</pre>
-<strong>注意</strong>：<code>run_commands</code> 不在列表中 → 对 cline-patched 被 deny，对 zhulong 不存在该 tool。
+<strong>注意（修正）</strong>：<code>run_commands</code> 是否在 <code>allowedTools</code> 里<strong>无关紧要</strong>——它由 <code>RAW_SHELL_TOOLS</code> 在 allowedTools 判断之前就被硬编码 deny（见 [E18]）。前版「run_commands 不在列表所以不拦」的说法不成立。
 </div>
 <div class="evidence">
 <strong>[E4]</strong> arm5 旧 audit 文件（Dec 4）：<code>/tmp/zhulong_policy_3168716/policy_audit.ndjson</code><br>
@@ -104,16 +105,16 @@ print(json.dumps(arm8, indent=2))
 <pre>{"timestamp":"2026-12-04T06:36:33.335Z","decision":"allow","action":"plugin.ready","reason":"Policy loaded and audit readiness check completed",...}</pre>
 <strong>Line 13</strong>（run_approved_command allow）：<br>
 <pre>{"timestamp":"2026-12-04T06:37:38.727Z","decision":"allow","action":"tool.before","reason":"Dynamic profile filePath validated","toolName":"run_approved_command",...}</pre>
-<strong>统计</strong>：该文件 0 次 <code>run_commands</code> deny，0 次 <code>run_commands</code> allow（tool 不存在于 zhulong 二进制）。
+<strong>统计（修正）</strong>：该文件 0 次 <code>run_commands</code> 记录——这是因为该 Dec 4 case 里模型未调用 <code>run_commands</code>（用 <code>run_approved_command</code>），<strong>不是</strong>「tool 不存在」。zhulong 有 <code>run_commands</code>（[E18]）。
 </div>
 
 <h3>1.4 影响面：哪些已发结论作废</h3>
 <div class="watermark-box">
 <p>以下结论<strong>全部作废</strong>，不得在任何论文/报告/MEMORY 中引用：</p>
 <ol>
-<li><strong>「Policy 引擎稳定提升 Pass@1 约 +5pp」</strong> — 作废。arm4-7 的 policy 对 zhulong 实际不拦 <code>run_commands</code>，"policy 提升"实际来自 compaction/thinking 配置差异。<a href="#e5">[E5]</a></li>
+<li><strong>「Policy 引擎稳定提升 Pass@1 约 +5pp」</strong> — 作废。arm4-7 的 policy 在修复前<strong>引擎未加载</strong>（缺 <code>CLINE_REQUIRED_PLUGINS</code>），"policy 提升"实际来自 compaction/thinking 配置差异。<a href="#e5">[E5]</a></li>
 <li><strong>「policy 四对配对全显著（arm0vs4 / arm1vs5 / arm2vs6 / arm3vs7）」</strong> — 作废。McNemar p 值反映 compaction/thinking 差异，不是 policy 效应。</li>
-<li><strong>「arm6 63.0% 显著优于 arm8 42.5%」</strong> — 作废。arm8 实际有 policy（BUG #2），arm6 的 policy 对 zhulong 名义开启实际不拦，标签完全混乱。<a href="#e5">[E5]</a></li>
+<li><strong>「arm6 63.0% 显著优于 arm8 42.5%」</strong> — 作废。arm8 实际有 policy（BUG #2），arm6 的 policy 在修复前引擎未加载（BUG #1），标签完全混乱。<a href="#e5">[E5]</a></li>
 <li>凡基于 arm4-7 "policy" 标签或 arm8 "no-policy" 标签推出的结论<strong>一律作废</strong>。</li>
 </ol>
 </div>
@@ -123,7 +124,7 @@ print(json.dumps(arm8, indent=2))
 arm1: zhulong/none/basic/medium  pass=34.5%
 arm2: zhulong/none/agentic/low   pass=53.5%
 arm3: zhulong/none/agentic/medium pass=30.0%
-arm4: zhulong/policy/basic/low   pass=59.0%  ← 标签"policy"但实际不拦run_commands
+arm4: zhulong/policy/basic/low   pass=59.0%  ← 标签"policy"但修复前引擎未加载(缺CLINE_REQUIRED_PLUGINS)
 arm5: zhulong/policy/basic/medium pass=42.5% ← 同上
 arm6: zhulong/policy/agentic/low pass=63.0%  ← 同上
 arm7: zhulong/policy/agentic/medium pass=43.5% ← 同上
@@ -186,15 +187,32 @@ c0f1675f224 (Yang Liu 2026-12-10 17:48) 337)             "CLINE_DIR": ".../cline
 <strong>问题</strong>：arm8 修复后 env = <code>{"OPENAI_API_KEY":..., "OPENAI_BASE_URL":...}</code>，<strong>不含</strong> <code>CLINE_AGENT_POLICY_PATH: None</code>，因此如果 os.environ 有该变量就会泄漏。
 </div>
 
-<h3>轴 3：策略覆盖面 — run_approved_command 被拦 ≠ run_commands 被拦</h3>
-<p><strong>代码行</strong>：<code>agent-policy-template.json</code> 第 3-13 行（<a href="#e3">[E3]</a> 已引用）</p>
-<p><strong>根因</strong>：policy 模板的 <code>allowedTools</code> 只列了 <code>run_approved_command</code>，未列 <code>run_commands</code>。这导致：</p>
+<h3>轴 3：策略拦截机制被误读 — run_commands 实际由 RAW_SHELL_TOOLS 硬编码 deny</h3>
+<p><strong>代码行</strong>：<code>agent-policy-engine/index.ts</code> L112 / L1413-1418（<a href="#e18">[E18]</a>）</p>
+<p><strong>根因（修正）</strong>：policy 引擎对 <code>run_commands</code> 的拦截<strong>不依赖 allowedTools</strong>，而是靠硬编码的 <code>RAW_SHELL_TOOLS</code> 集合：</p>
 <ul>
-<li><strong>cline-patched</strong>（有 <code>run_commands</code> tool）：<code>run_commands</code> 被 deny（不在 allowedTools），<code>run_approved_command</code> 被 allow（在 allowedTools + profile 匹配）。✅ policy 实际生效。</li>
-<li><strong>zhulong</strong>（无 <code>run_commands</code> tool，只有 <code>run_approved_command</code>）：<code>run_approved_command</code> 被 allow（在 allowedTools）。policy 名义开启但<strong>对 zhulong 的行为无实质约束</strong>——zhulong 本来就只用 <code>run_approved_command</code>。</li>
+<li><code>index.ts:112</code>：<code>const RAW_SHELL_TOOLS = new Set(["bash", "execute_command", "run_commands"]);</code></li>
+<li><code>index.ts:1413-1418</code>：<code>evaluateToolCall</code> 顶部先判 <code>RAW_SHELL_TOOLS.has(toolName)</code> → 命中即返回 <code>allowed:false</code>（"Raw shell tool ... is disabled"），<strong>先于 allowedTools 判断</strong>。</li>
+<li><code>index.ts:2893-2904</code>：<code>beforeTool</code> hook 对<strong>每个</strong> tool call 都过 <code>evaluateToolCall</code>。</li>
 </ul>
-<p><strong>这就是反例 2 的直接解释</strong>：arm5 "有 policy" 但 <code>run_commands</code> "可以成功执行"——因为 zhulong 二进制根本不调用 <code>run_commands</code>，它用的是 <code>run_approved_command</code>，而后者在白名单中。</p>
-<p><strong>audit 统计佐证</strong>：arm4-7 修复后 264 个 audit 文件中，<code>run_commands</code> deny=0、allow=0（tool 不存在）；<code>run_approved_command</code> deny=282、allow=316（policy 在拦 profile 不匹配的情况）。<a href="#e10">[E10]</a></p>
+<p><strong>结论</strong>：zhulong 有 <code>run_commands</code>（[E18]），且 policy 引擎一旦加载就无条件 deny 它。<strong>不存在「run_commands 黑洞」</strong>。前版「run_commands 不在 allowedTools → 对 zhulong 不拦」的说法是<strong>错误</strong>的——它源于轴4 的假验证：把「修复后 audit 里 0 条 run_commands 记录」误读成「tool 不存在」，实际是「模型在 policy rule 指导下改用 run_approved_command，未调用 run_commands」。</p>
+<p><strong>反例 2 的最终解释</strong>：arm5 反例不是轴3（覆盖面），而是<strong>轴1（加载开关）</strong>——修复前 <code>CLINE_REQUIRED_PLUGINS</code> 缺失 → 引擎未加载 → run_commands 自由执行。</p>
+<p><strong>audit 统计佐证</strong>：arm4-7 修复后 264 个 audit 文件中，<code>run_commands</code> deny=0、allow=0（模型未调用，非「tool 不存在」）；<code>run_approved_command</code> deny=282、allow=316（policy 在拦 profile 不匹配的情况）。<a href="#e10">[E10]</a></p>
+<div class="evidence" id="e18">
+<strong>[E18]</strong> <code>run_commands</code> 是 zhulong 的一等 tool + policy 硬编码 deny（源码双证据）：<br>
+<pre># zhulong = eda_platform CLI（run_single.py:316）
+ZHULONG_BIN = [_bun, "run", "/nas_train/app.e0031982/harness/eda_platform/apps/cli/src/index.ts"]
+
+# run_commands tool 注册（tool 清单）
+sdk/packages/core/src/extensions/tools/constants.ts:15   RUN_COMMANDS: "run_commands"
+sdk/packages/core/src/extensions/tools/runtime.ts:43      id: "run_commands"
+sdk/packages/core/src/extensions/tools/definitions.ts:326 name: "run_commands" (createBashTool)
+apps/cli/src/acp/tool-utils.ts:16                         run_commands: "execute"
+
+# policy 硬编码 deny（与 allowedTools 无关）
+sdk/examples/plugins/agent-policy-engine/index.ts:112   RAW_SHELL_TOOLS = Set(["bash","execute_command","run_commands"])
+sdk/examples/plugins/agent-policy-engine/index.ts:1414  if (RAW_SHELL_TOOLS.has(toolName)) return {allowed:false,...}</pre>
+</div>
 <div class="evidence" id="e10">
 <strong>[E10]</strong> arm4-7 修复后逐臂 audit 统计（10×100 doubao-pro predict 运行中）：<br>
 <pre>ablate_4: files=74  ready=74  deny_rac=66  allow_rac=80  deny_rc=0  allow_rc=0
@@ -287,7 +305,7 @@ doc/personal-watch/run/research/daily/index.html   |   2 +-
 <h3>3.5 仍存在的弱点（如实记录）</h3>
 <ul>
 <li><strong>env 隐式继承</strong>（轴 2）：arm8 未显式 pop <code>CLINE_AGENT_POLICY_PATH</code> / <code>CLINE_REQUIRED_PLUGINS</code>，依赖 launch 脚本不导出这些变量。建议改为显式 <code>None</code>。<span class="todo">TODO: 补显式 pop</span></li>
-<li><strong>policy 模板与 tool 名不匹配</strong>（轴 3）：<code>run_commands</code> 不在 allowedTools，但 zhulong 不使用该 tool，导致 policy 对 zhulong 名义开启实际不拦。需在论文中如实说明。</li>
+<li><strong>policy 模板与 tool 名不匹配</strong>（轴 3，已勘误）：前版误称「run_commands 不在 allowedTools 且 zhulong 不使用该 tool」。修正：<code>run_commands</code> 由 <code>RAW_SHELL_TOOLS</code> 硬编码 deny（与 allowedTools 无关），zhulong 有该 tool。真正的洞是轴1（引擎未加载）。<a href="#e18">[E18]</a></li>
 <li><strong>gen_report 硬编码文案</strong>：<code>gen_report_10way_doubao_pro_100.py:367</code> 硬编码"Policy 引擎修复…"文案，与证据无绑定。<a href="#e15">[E15]</a> <span class="todo">TODO: 改为从 audit 统计动态生成</span></li>
 </ul>
 <div class="evidence" id="e15">
@@ -358,7 +376,7 @@ EXIT=0</div>
 <tr><td>arm8 audit 文件</td><td>393 个（plugin.ready + run_commands deny）</td><td>0 个</td><td class="pass">✅ 消失</td></tr>
 <tr><td>arm8 run_commands deny</td><td>547 次</td><td>0 次（无 audit）</td><td class="pass">✅ 消失</td></tr>
 <tr><td>arm4-7 audit 文件</td><td>22 个（Dec 4，plugin.ready 存在）</td><td>264 个（plugin.ready + run_approved_command deny）</td><td class="pass">✅ 一致</td></tr>
-<tr><td>arm4-7 run_commands</td><td>0 deny / 0 allow（zhulong 无此 tool）</td><td>0 deny / 0 allow（同前）</td><td>N/A（设计如此）</td></tr>
+<tr><td>arm4-7 run_commands</td><td>0 deny / 0 allow（修复前引擎未加载，run_commands 自由执行）</td><td>0 deny / 0 allow（引擎已加载，模型未调用；若调用必 deny）</td><td>✅ 修复后受 RAW_SHELL_TOOLS 约束</td></tr>
 </table>
 <p><strong>关键说明</strong>：arm4-7 在修复前后都有 <code>plugin.ready</code>（zhulong 二进制可能在 <code>CLINE_AGENT_POLICY_PATH</code> 存在时自动加载 policy engine）。修复（加 <code>CLINE_REQUIRED_PLUGINS</code>）确保了加载路径的<strong>确定性</strong>，而非从无到有。真正的行为变化在 arm8：从有 policy 变为无 policy。</p>
 
@@ -378,16 +396,16 @@ EXIT=0</div>
 <tr><td>1</td><td>zhulong/none/basic/medium</td><td>无</td><td>无（无 audit）</td><td>无（无 audit）</td><td class="pass">✅ 正确</td><td>[E10]</td></tr>
 <tr><td>2</td><td>zhulong/none/agentic/low</td><td>无</td><td>无（无 audit）</td><td>无（无 audit）</td><td class="pass">✅ 正确</td><td>[E10]</td></tr>
 <tr><td>3</td><td>zhulong/none/agentic/medium</td><td>无</td><td>无（无 audit）</td><td>无（无 audit）</td><td class="pass">✅ 正确</td><td>[E10]</td></tr>
-<tr class="invalid"><td>4</td><td>zhulong/policy/basic/low</td><td>有</td><td>有（plugin.ready 存在，但 run_commands 不拦）</td><td>有（plugin.ready + rac deny=66）</td><td class="fail">❌ 轴3</td><td>[E4][E10]</td></tr>
-<tr class="invalid"><td>5</td><td>zhulong/policy/basic/medium</td><td>有</td><td>有（plugin.ready 存在，但 run_commands 不拦）</td><td>有（plugin.ready + rac deny=84）</td><td class="fail">❌ 轴3</td><td>[E4][E10]</td></tr>
-<tr class="invalid"><td>6</td><td>zhulong/policy/agentic/low</td><td>有</td><td>有（plugin.ready 存在，但 run_commands 不拦）</td><td>有（plugin.ready + rac deny=56）</td><td class="fail">❌ 轴3</td><td>[E10]</td></tr>
-<tr class="invalid"><td>7</td><td>zhulong/policy/agentic/medium</td><td>有</td><td>有（plugin.ready 存在，但 run_commands 不拦）</td><td>有（plugin.ready + rac deny=76）</td><td class="fail">❌ 轴3</td><td>[E10]</td></tr>
+<tr class="invalid"><td>4</td><td>zhulong/policy/basic/low</td><td>有</td><td>引擎未加载（缺 CLINE_REQUIRED_PLUGINS）</td><td>有（plugin.ready + rac deny=66）</td><td class="fail">❌ 轴1</td><td>[E4][E18]</td></tr>
+<tr class="invalid"><td>5</td><td>zhulong/policy/basic/medium</td><td>有</td><td>引擎未加载（缺 CLINE_REQUIRED_PLUGINS）</td><td>有（plugin.ready + rac deny=84）</td><td class="fail">❌ 轴1</td><td>[E4][E18]</td></tr>
+<tr class="invalid"><td>6</td><td>zhulong/policy/agentic/low</td><td>有</td><td>引擎未加载（缺 CLINE_REQUIRED_PLUGINS）</td><td>有（plugin.ready + rac deny=56）</td><td class="fail">❌ 轴1</td><td>[E18]</td></tr>
+<tr class="invalid"><td>7</td><td>zhulong/policy/agentic/medium</td><td>有</td><td>引擎未加载（缺 CLINE_REQUIRED_PLUGINS）</td><td>有（plugin.ready + rac deny=76）</td><td class="fail">❌ 轴1</td><td>[E18]</td></tr>
 <tr class="invalid"><td>8</td><td>cline-patched/none/basic/medium</td><td>无</td><td><strong>有</strong>（393 audit, 547 rc deny）</td><td>无（0 audit post-fix）</td><td class="fail">❌ 轴2</td><td>[E1][E2][E16]</td></tr>
 <tr><td>9</td><td>qiming</td><td>无</td><td>无（不涉及 policy）</td><td>无（不涉及 policy）</td><td class="pass">✅ 正确</td><td>[E10]</td></tr>
 </table>
 <p><strong>说明</strong>：</p>
 <ul>
-<li>arm4-7 标 ❌ 轴3：policy 引擎已加载（plugin.ready 存在），但 <code>run_commands</code> 从未被拦（zhulong 二进制不使用该 tool）。policy 对 zhulong 的"保护"是名义的——只拦 <code>run_approved_command</code> profile 不匹配的情况。</li>
+<li>arm4-7 标 ❌ 轴1：修复前 policy 引擎未加载（缺 <code>CLINE_REQUIRED_PLUGINS</code>），<code>run_commands</code> 自由执行，policy 对 zhulong 无实质约束。修复后引擎已加载（plugin.ready + rac deny）。<a href="#e18">[E18]</a></li>
 <li>arm8 标 ❌ 轴2：修复前因 <code>CLINE_AGENT_POLICY_PATH</code> 泄漏（d1796bc448 引入）+ cline 二进制内置引擎，实际有 policy。修复后已移除。</li>
 <li>arm0-3/9 标 ✅：无 policy 宣称，实际也无 policy，一致。</li>
 </table>
@@ -414,7 +432,7 @@ EXIT=0</div>
 <li>起跑前打印 env 白名单快照（只打变量名 + 是否为空，🚫 不打 key 值）。</li>
 <li>长期：考虑用显式白名单替代 <code>dict(os.environ)</code>（只透传 PATH / HOME / LANG 等必需变量）。</li>
 </ul>
-<p><strong>落地</strong>：<span class="todo">TODO: arm8 加显式 None pop + env 快照打印</span></p>
+<p><strong>落地</strong>：<span class="done">✅ arm8 显式 None pop 已完成 — commit <code class="commit">8ed4fee064</code>（run_single.py:182-183 加 <code>"CLINE_AGENT_POLICY_PATH": None, "CLINE_REQUIRED_PLUGINS": None</code>，_run L130-131 对 None 做 e.pop）</span><br><span class="todo">TODO: env 白名单快照打印（起跑前打印变量名+是否为空，🚫 不打 key 值）</span></p>
 
 <h3>③ 以 trace 的 tool+decision 为唯一事实源</h3>
 <p><strong>问题</strong>：此前以"env 变量存在"为判据（轴 4），而非 trace 中的 <code>plugin.ready</code> + deny 计数。</p>
@@ -431,6 +449,7 @@ EXIT=0</div>
 <ul>
 <li>带 policy 臂：起跑后 N case 内必须见到 <code>plugin.ready</code>，否则 abort。</li>
 <li>无 policy 臂：一旦出现 audit 文件即 abort。</li>
+<li><strong>已补充（2026-12-10 19:17）</strong>：policy 臂出现 <code>run_commands</code> allow&gt;0 → ABORT（RAW_SHELL_TOOLS 必须全 deny）；tool 确无调用时输出 N/A 并附源码依据 <code>definitions.ts:326</code>。<code>preflight_policy_check.sh</code> L65-85。</li>
 <li><strong>接入点</strong>：在 <code>launch_doubao_10x100.sh</code> 的每个 arm 启动后、前 N case 完成时调用。</li>
 </ul>
 <p><strong>落地</strong>：<span class="todo">TODO: 将 preflight 接入 launch 脚本（当前脚本已就绪，未接入启动流程）</span></p>
@@ -522,11 +541,12 @@ echo "EXIT=$?"</pre>
 <tr><td>[E15]</td><td>gen_report 硬编码文案</td><td>gen_report_10way_doubao_pro_100.py L367,L443</td></tr>
 <tr><td>[E16]</td><td>arm8 修复后 0 audit 文件</td><td>本报告 §4.2</td></tr>
 <tr><td>[E17]</td><td>preflight 负例 ABORT 原始输出</td><td>本报告 §4.3</td></tr>
+<tr><td>[E18]</td><td>run_commands 是 zhulong 一等 tool + RAW_SHELL_TOOLS 硬编码 deny 源码</td><td>runtime.ts:43 / definitions.ts:326 / index.ts:112,1414</td></tr>
 </table>
 
 <hr>
 <p style="color:#888;font-size:0.8em;">
-生成器：手动编写 ｜ 数据来源：git log/blame、audit 文件统计、prediction 目录扫描、preflight 脚本测试 ｜ 2026-12-10 19:00<br>
+生成器：手动编写 ｜ 数据来源：git log/blame、audit 文件统计、prediction 目录扫描、preflight 脚本测试、eda_platform 源码 ｜ 2026-12-10 19:00（v2）+ 21:3x 勘误<br>
 机器证据：run/harness/policy_fix_smoketest_evidence.md ｜ preflight 脚本：run/harness/preflight_policy_check.sh<br>
 🚫 不打断正在跑的 10×100 predict；RCA 并行做，做完立即落盘 + commit。
 </p>

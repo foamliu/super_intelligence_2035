@@ -1,16 +1,27 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-<!-- HEALTH: 2026-12-10 19:10: 10×100 doubao predict RUNNING (~530/1000). arm8 env 显式 pop policy 变量(RCA §6② 修复). 周会事故复盘 RCA v2 已交付. 历史 policy 口径作废. -->
-<!-- ⚠️ 历史 policy 口径作废（2026-12-10）：arm4-7 policy 引擎虽加载但 run_commands 不拦(轴3)、arm8 误带 policy(轴2)。run3/run1/run2 的 policy 结论全部作废，已加 INVALID 水印。以 10×100 修复后重跑为准。RCA: reports/report_harness_policy_config_rca_zh.html -->
+<!-- HEALTH: 2026-12-10 21:3x: 10×100 doubao predict RUNNING. 勘误已落盘: 前版"zhulong 无 run_commands tool"错误→zhulong 有 run_commands(runtime.ts:43), policy 用 RAW_SHELL_TOOLS 硬编码 deny. arm5 反例=轴1引擎未加载. RCA v2 已勘误. -->
+<!-- ⚠️ 历史 policy 口径作废（2026-12-10）：arm4-7 修复前 policy 引擎未加载(轴1,缺 CLINE_REQUIRED_PLUGINS)、arm8 误带 policy(轴2)。run3/run1/run2 的 policy 结论全部作废，已加 INVALID 水印。以 10×100 修复后重跑为准。RCA: reports/report_harness_policy_config_rca_zh.html -->
 ```
-PHASE:        Phase 3 · 10×100 doubao-pro predict running (~530/1000) + arm8 env explicit None pop fix
-已完成:       Step1 kill · Step2 policy fix · Step3 predict launched · RCA v1 (wake1200) · RCA v2 周会事故复盘 (四轴根因+负例+5min复核清单+provenance+逐臂10行表) · arm8 env 显式 pop CLINE_AGENT_POLICY_PATH/CLINE_REQUIRED_PLUGINS
-当前动作:     wake1202 19:10: arm8 env 显式 None pop (run_single.py L181-182) 修复 RCA §6② TODO. 10×100 predict ~530/1000 (arm0-3 ~40/100, arm4-8 ~66-82/100, arm9 15/100).
-下一步:       Wait for 100/100 per arm → bash eval_doubao_10x100.sh → gen_report_10way_doubao_pro_100.py → commit+push
+PHASE:        Phase 3 · 10×100 doubao-pro predict running + 用户追问19:1x 勘误(zhulong 有 run_commands)已落盘
+已完成:       Step1 kill · Step2 policy fix · Step3 predict launched · RCA v1 (wake1200) · RCA v2 周会事故复盘 (wake1201) · arm8 env 显式 None pop (8ed4fee064) · run_commands 进 preflight ABORT · 勘误: zhulong 有 run_commands + RAW_SHELL_TOOLS 硬编码 deny (wake1203)
+当前动作:     wake1203 21:3x: 修正 RCA v2 错误结论(zhulong 无 run_commands→有)。补源码证据 [E18]。run_commands 已进 preflight ABORT。case 级负例等 predict 收口。
+下一步:       10×100 跑完(100/臂) → case 级负例 → bash eval_doubao_10x100.sh → gen_report → 防再犯机制 ①④⑤ 落地 → commit+push
 阻塞:         无
 ERROR_COUNT:  0
 ```
+
+## wake1203 21:3x · 勘误：zhulong 有 run_commands tool（前版 RCA "无 run_commands" 是错的）
+
+- **用户追问 19:1x 第 1 条（arm5 反例）**：报告称「zhulong 没有 run_commands tool」与同事「arm5 能看到 run_commands 成功执行」冲突。已查源码，**前版结论是错的**。
+- **源码证据（[E18]）**：zhulong = eda_platform CLI（run_single.py:316 `ZHULONG_BIN=[bun, run, eda_platform/apps/cli/src/index.ts]`）。`run_commands` 是它的一等 tool：constants.ts:15 / runtime.ts:43（`id:"run_commands"`）/ definitions.ts:326（createBashTool）/ tool-utils.ts:16。policy 引擎用 `RAW_SHELL_TOOLS=Set(["bash","execute_command","run_commands"])`（agent-policy-engine/index.ts:112）在 allowedTools 判断**之前**硬编码 deny（index.ts:1414-1418）。⇒ run_commands 覆盖率无黑洞。
+- **arm5 反例正确解释**：修复前 `run_zhulong_policy()` 缺 `CLINE_REQUIRED_PLUGINS`（03077a5f8a 只设 CLINE_AGENT_POLICY_PATH）→ 引擎未加载 → run_commands 自由执行。同事对。
+- **修正动作**：policy_fix_smoketest_evidence.md 加「勘误」节；RCA 报告修正 §1.3 / 轴3 / 逐臂表 / 证据表，顶部标 PARTIAL。前版「zhulong 无 run_commands」是「以缺失当证据」的假验证（轴4）导致的二级错误。
+- **run_commands 进 preflight ABORT（item 2）**：preflight_policy_check.sh L65-85 已加 run_commands allow>0→ABORT + N/A 附源码依据（definitions.ts:326）。已提交（4b05b1bd92）。
+- **arm8 None pop（item 4 ②）**：8ed4fee064（run_single.py:182-183）。env 快照打印仍 TODO。
+- **10×100 predict**：运行中，不打断。case 级负例（item 3）等收口后补。
+- **Next**: 10×100 跑完 → case 级负例 → eval → report → 防再犯 ①④⑤ → commit+push。
 
 ## wake1202 19:10 · arm8 env 显式 None pop fix (RCA §6②) + predict ~530/1000
 
