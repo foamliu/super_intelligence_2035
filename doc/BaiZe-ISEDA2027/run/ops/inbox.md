@@ -1,10 +1,46 @@
 # OPS INBOX — 运维下发命令（外部运维编辑，中继只读）
+<!-- RUN_ID: 361 -->## RUN_ID 361 — 只读复核：deepseek loop 是否真正跑起来（loop/agent/日志/模型/提交）
+
+> 承接 RUN 360（29 上 MODEL 已切 agi/deepseek-v4-pro-cloud）。不启停任何进程。
+
+```bash
+set -u
+h=$(hostname 2>/dev/null || echo '?')
+case "$h" in
+  *ap29*) ;;
+  *) echo "SKIP: harness loop lives on .29 (host=$h)"; echo "=== DONE 361 | $(date '+%F %T') ==="; exit 0 ;;
+esac
+echo "[host] $h $(date '+%F %T')"
+R=/nas_train/app.e0031982/code/super_intelligence_2035
+[ -d "$R" ] || R=/nas_data/app.e0031982/code/super_intelligence_2035
+cd "$R" 2>/dev/null || { echo NO_REPO; exit 0; }
+echo "== [1] loop/agent =="
+pgrep -af 'baize_harness_loop.sh' | cut -c1-160
+pgrep -af 'opencode run --auto' | cut -c1-200 | head -5
+echo "== [2] log tail =="
+tail -45 /tmp/baize_harness_loop.log | cut -c1-200
+echo "== [3] model evidence =="
+echo "deepseek_mentions=$(grep -c 'deepseek-v4-pro-cloud' /tmp/baize_harness_loop.log 2>/dev/null || echo 0)"
+grep -n 'build ·' /tmp/baize_harness_loop.log 2>/dev/null | tail -3 | cut -c1-160
+grep -nE 'Too Many Requests|额度已用完|Error:' /tmp/baize_harness_loop.log 2>/dev/null | tail -5 | cut -c1-200
+echo "== [4] memory/git =="
+ls -l --time-style=+%F_%T doc/BaiZe-ISEDA2027/run/MEMORY_HARNESS.md | awk '{print $6,$7}'
+sed -n '1,8p' doc/BaiZe-ISEDA2027/run/MEMORY_HARNESS.md | cut -c1-200
+git log -3 --format='%h %ad %s' --date=format:'%H:%M'
+echo "== [5] predict =="
+echo "predict_procs=$(pgrep -fc 'run_verified_full.py predict' 2>/dev/null || echo 0) run_single=$(pgrep -fc 'run_single.py' 2>/dev/null || echo 0)"
+for d in doc/BaiZe-ISEDA2027/run/harness/swebench_verified_full/predictions_ablate_*_doubao10x100; do [ -d "$d" ] || continue; echo "  $(basename "$d")=$(ls "$d"/*.json 2>/dev/null | wc -l)"; done
+echo "=== DONE 361 | $(date '+%F %T') ==="
+```
+
+---
+
 <!-- RUN_ID: 360 -->## RUN_ID 360 — 仅 .29：把 harness loop 编排模型 glm-5.2 → agi/deepseek-v4-pro-cloud 并重启
 
 > 依据 RUN_ID 359：`agi/deepseek-v4-pro-cloud` canary rc=0/PONG；`agi-gateway/...` rc=1 不可用。
 > 安全：先备份 loop 脚本；只杀 harness loop + 其 opencode（按 BAIZE_HARNESS_TASK 匹配）；`.12` 直接 SKIP。
 
-```bash
+```text
 set -u
 h=$(hostname 2>/dev/null || echo '?')
 case "$h" in
