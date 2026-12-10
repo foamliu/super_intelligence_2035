@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vision 线进展报告 · 2026-12-10（v126 · P7 targeted SFT 训练中 · step 2250/2406 · loss=0.0058 · GPU7 · eval watcher 已启动）</title>
+<title>Vision 线进展报告 · 2026-12-10（v127 · P7 targeted SFT 训练 98% · step 2350/2406 · loss=0.0000 · GPU7 · eval watcher 已启动）</title>
 <style>
 :root{
   --bg:#0d1117; --card:#161b22; --border:#30363d; --text:#c9d1d9;
@@ -50,7 +50,7 @@ tr:hover{background:rgba(88,166,255,0.06)}
 
 <h1>Vision 线进展报告</h1>
 <div class="subtitle">
-  生成时间：2026-12-10 17:45（v126 · P7 targeted SFT 训练中 · step 2250/2406 · 93% · loss=0.0058 · avg10=0.0062 · 7.90s/step · GPU7 · ETA≈17:5x 训练完成 + ~1h eval · eval watcher PID 3542750 已启动自动衔接） ·
+  生成时间：2026-12-10 18:00（v127 · P7 targeted SFT 训练 98% · step 2350/2406 · loss=0.0000 · avg10=0.0018 · 7.89s/step · GPU7 · ETA≈18:0x 训练完成 + ~1h eval · eval watcher PID 3542750 已启动自动衔接） ·
   模型：Qwen3.5-2B（多模态 VLM） ·
   GPU：.17 GPU6-7 ·
   评测服务：:30001（基线 VQA）/ :30008（P4-selective eval） ·
@@ -796,7 +796,7 @@ tr:hover{background:rgba(88,166,255,0.06)}
 </div>
 
 <div class="footer">
-  Vision 线进展报告 · 生成于 2026-12-10 17:45 · v126（P7 targeted SFT 训练中 · step 2250/2406 · loss=0.0058 · avg10=0.0062 · GPU7 · eval watcher 已启动） ·
+  Vision 线进展报告 · 生成于 2026-12-10 18:00 · v127（P7 targeted SFT 训练 98% · step 2350/2406 · loss=0.0000 · avg10=0.0018 · GPU7 · eval watcher 已启动） ·
   数据源：vision/waveform_vqa_bench/ + vision/vqa_tool/p5_runs/ + vision/vqa_tool/waveview_selftest/<br>
   遵守：负结果照写 · cheat_rate=0 · 跨口径不混比 · 证据三件套（口径+落盘+复现）
 </div>
@@ -845,12 +845,12 @@ tr:hover{background:rgba(88,166,255,0.06)}
     <tr><td>判据</td><td>McNemar per-question（run1）p&lt;0.05 AND delta&gt;0 vs P6 ⇒ P7 wins；同时报 vs P0</td></tr>
     <tr><td>cheat_rate</td><td>0 by construction（train seeds 3000-3004 ≠ eval seed 42）</td></tr>
     <tr><td>脚本</td><td><code>stage3_p7_targeted.py</code>（prep ✅ / sft 🔄 step 1400/2406 / eval ⬜）</td></tr>
-    <tr><td>当前状态</td><td><strong>step 2250/2406</strong>, loss=0.0058, avg10=0.0062, 7.90s/step</td></tr>
+    <tr><td>当前状态</td><td><strong>step 2350/2406</strong>, loss=0.0000, avg10=0.0018, 7.89s/step</td></tr>
     <tr><td>GPU</td><td>GPU7（15.5 GB / 46 GB）, util=33%</td></tr>
     <tr><td>ETA</td><td>~21min 训练（~17:5x 完成）+ ~1h eval</td></tr>
   </table>
   <div class="positive" style="margin-top:10px">
-    <strong>🟢 P7 训练正常推进中（93% 完成）</strong>：12:32 启动 → 12:37 模型加载完成（21.9s）→ P6 adapter 加载成功 → 12:42 step 1/2406 logged（loss=2.5962, 102s/step 首步含编译）→ step 50（loss=0.0838, 9.68s/step）→ step 100（loss=0.0413, 8.71s/step）→ step 200（loss=0.0378, 8.16s/step）→ step 300（loss=0.0173, 7.99s/step）→ step 400（loss=0.0001, 7.91s/step）→ step 500（loss=0.0001, 7.85s/step）→ step 600（loss=0.0001, 7.81s/step）→ step 800（loss=0.0001, 7.76s/step）→ step 1000（loss=0.0190, 7.91s/step）→ step 1200（loss=0.0126, 8.02s/step）→ step 1400（loss=0.0000, avg10=0.0053, 7.96s/step）→ step 1600（loss=0.0000, avg10=0.0053, 7.91s/step）→ step 1800（loss=0.0000, avg10=0.0134, 7.88s/step）→ step 2000（loss=0.0000, avg10=0.0082, 7.94s/step）→ step 2100（loss=0.0000, avg10=0.0045, 7.92s/step）→ step 2200（loss=0.0025, avg10=0.0161, 7.91s/step）→ <strong>step 2250/2406（loss=0.0058, avg10=0.0062, 7.90s/step, ETA≈17:5x）</strong>。loss 自 step 400 起降至 ~0.0001 稳定，偶有波动（step 950 loss=0.0536 / step 1150 loss=0.0474）但 avg10 快速收敛——高度拟合需 eval 验证泛化。<br>
+    <strong>🟢 P7 训练接近完成（98% 完成）</strong>：12:32 启动 → 12:37 模型加载完成（21.9s）→ P6 adapter 加载成功 → 12:42 step 1/2406 logged（loss=2.5962, 102s/step 首步含编译）→ step 50（loss=0.0838, 9.68s/step）→ step 100（loss=0.0413, 8.71s/step）→ step 200（loss=0.0378, 8.16s/step）→ step 300（loss=0.0173, 7.99s/step）→ step 400（loss=0.0001, 7.91s/step）→ step 500（loss=0.0001, 7.85s/step）→ step 600（loss=0.0001, 7.81s/step）→ step 800（loss=0.0001, 7.76s/step）→ step 1000（loss=0.0190, 7.91s/step）→ step 1200（loss=0.0126, 8.02s/step）→ step 1400（loss=0.0000, avg10=0.0053, 7.96s/step）→ step 1600（loss=0.0000, avg10=0.0053, 7.91s/step）→ step 1800（loss=0.0000, avg10=0.0134, 7.88s/step）→ step 2000（loss=0.0000, avg10=0.0082, 7.94s/step）→ step 2200（loss=0.0025, avg10=0.0161, 7.91s/step）→ <strong>step 2350/2406（loss=0.0000, avg10=0.0018, 7.89s/step, ETA≈18:0x）</strong>。loss 自 step 400 起降至 ~0.0001 稳定，偶有波动（step 950 loss=0.0536 / step 1150 loss=0.0474）但 avg10 快速收敛——高度拟合需 eval 验证泛化。<br>
     <strong>✅ eval watcher 已启动</strong>（PID 3542750）：监控 P7 训练进程退出 → 自动启动 eval（3-run, GPU7, port 30010）→ 结果写入 <code>/tmp/p7_eval.log</code>。
   </div>
 </div>
@@ -892,7 +892,7 @@ tr:hover{background:rgba(88,166,255,0.06)}
     <tr><td>4</td><td>39 GB</td><td>未测</td><td>vLLM 占用（posttrain 线）</td></tr>
     <tr><td>5</td><td>39 GB</td><td>未测</td><td>vLLM 占用（posttrain 线）</td></tr>
     <tr><td>6</td><td>39 GB</td><td class="green"><strong>✅ 正常</strong></td><td>vLLM survey 占用（38GB, 100% util）</td></tr>
-    <tr><td>7</td><td>15.5 GB</td><td class="green">✅ 正常</td><td><strong>🔄 P7 SFT 训练中（PID 3085564, step 2250/2406, loss=0.0058, avg10=0.0062, util=33%）</strong></td></tr>
+    <tr><td>7</td><td>15.5 GB</td><td class="green">✅ 正常</td><td><strong>🔄 P7 SFT 训练 98%（PID 3085564, step 2350/2406, loss=0.0000, avg10=0.0018, util=34%）</strong></td></tr>
   </table>
 </div>
 
@@ -904,7 +904,7 @@ tr:hover{background:rgba(88,166,255,0.06)}
     <tr><td>P1</td><td>论文 6_domain_rl.tex 回填 + clean compile</td><td class="green">✅ 完成</td><td>—</td></tr>
     <tr><td>P2</td><td>P6 eval 3-run + McNemar vs P0 → 更新报告 + 论文表</td><td class="green">✅ 完成（76.67% p=0.000621）</td><td>—</td></tr>
     <tr><td>P3</td><td>论文回填 6_domain_rl.tex（P6 行 + 叙事更新）</td><td class="green">✅ 完成（commit 35d3099a92）</td><td>—</td></tr>
-    <tr><td>P4</td><td><strong>P7 targeted SFT（缓解 P6 遗忘 trade-off）</strong>——2,406 条 · PID 3085564 · GPU7</td><td class="green">🔄 训练中（step 2250/2406, loss=0.0058, avg10=0.0062, 7.90s/step, ETA≈17:5x）· eval watcher PID 3542750 已启动</td><td>—</td></tr>
+    <tr><td>P4</td><td><strong>P7 targeted SFT（缓解 P6 遗忘 trade-off）</strong>——2,406 条 · PID 3085564 · GPU7</td><td class="green">🔄 训练 98%（step 2350/2406, loss=0.0000, avg10=0.0018, 7.89s/step, ETA≈18:0x）· eval watcher PID 3542750 已启动</td><td>—</td></tr>
     <tr><td>P5</td><td>P7 eval 3-run + McNemar vs P6/P0 + 报告/论文更新</td><td class="yellow">⬜ 待 P4 训练完成（~17:5x+1h eval）</td><td>—</td></tr>
     <tr><td>P6</td><td>GRPO 改进（reward shaping / curriculum / harder prompts）</td><td class="yellow">⬜ 待 P5</td><td>—</td></tr>
     <tr><td>P7</td><td>token 选择器实验（research 日报 12-10: arXiv:2612.13312）</td><td class="yellow">⬜ 待 P6</td><td>—</td></tr>
