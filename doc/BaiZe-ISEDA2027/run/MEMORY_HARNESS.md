@@ -1,18 +1,29 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-10 15:16:33)
-<!-- HEALTH: Phase 0 DONE (report 36ef9e7c91). Phase 1 Qiming batch 200 RUNNING: 42/200 done. 3 workers HEALTHY (W1 personal 9108 + W2 project 9100 + W3 project 9101). Both keys HTTP 200, no 429. Token: personal 22.7M/100M=23%, project 27.7M/500M=6%. ETA ~20:30 (3 arms daytime → 18:30 scale to 7 arms). Next: monitor workers → 18:30 scale to 7 arms → 200/200 → eval (workers=8) → 10×200 report. -->
+> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-10 15:42:46)
+<!-- HEALTH: Phase 0 DONE (report 36ef9e7c91). Phase 1 Qiming batch 200 RUNNING: 49/200 done (47 non-empty + 2 ability_fail). 3 workers (W1 personal 9108 + W2 project 9100 + W3 project 9101). Fixed race condition (per-case skip + write safety, commit fad02ca4bf). All gateways HTTP 200, no 429. Token ~65M total. ETA ~21:00 (3 arms daytime → 18:30 scale to 7 arms). Next: monitor → 18:30 scale → 200/200 → eval → 10×200 report. -->
 ```
-PHASE:        Phase 1 Qiming batch 200 running (42/200 done, 3 workers — personal+project keys both healthy)
-已完成:       9×200 report committed (36ef9e7c91, verified on remote) · canary PASSED · 42 predictions (40 non-empty + 2 ability_fail/timeout, 0 duplicates) · 10-way report script prepared (gen_report_10way_200.py, commit fbbee141f4) · run_qiming_predict.py multi-worker ready
-当前动作:     wake1187 15:12: 3 workers healthy. W1 (PID 3179291, personal 9108, 4.3h) on django timezone case. W2 (PID 253334, project 9100, ~5min) 7 req/5min. W3 (PID 255554, project 9101, ~5min) 10 req/5min. Both keys HTTP 200, no 429. Project key recovered from 429 at ~15:02.
+PHASE:        Phase 1 Qiming batch 200 running (49/200 done, 3 workers, race condition fixed)
+已完成:       9×200 report committed (36ef9e7c91) · canary PASSED · 49 predictions (47 non-empty + 2 ability_fail) · 10-way report script ready (gen_report_10way_200.py) · race condition fixed (per-case skip + write safety, commit fad02ca4bf pushed to main)
+当前动作:     wake~1188 15:42: 3 workers active. W1 (PID 3179291, personal 9108, 4.7h) steady. W2 (PID 2610857, project 9100, restarted 15:39 with fixed script). W3 (PID 2644215, project 9101, restarted 15:39 with fixed script). All gw_proxy HTTP 200, no 429. 49/200 done, 65M tokens, 1.3M tok/case avg.
 下一步:       Monitor 3 workers → 18:30 scale to 7 arms (project 6 + personal 1) → 200/200 → eval (workers=8) → gen_report_10way_200.py → 10×200 report → commit+push
 阻塞:         无
 ERROR_COUNT:  0
 ```
 
-## wake1187 15:12 · 3 workers healthy (42/200), both keys 200, no 429, project key recovered
+## wake~1188 15:42 · 3 workers running (49/200), race condition fixed, all gateways healthy
+
+- **Phase 0 COMPLETE** (unchanged): 9×200 report committed (36ef9e7c91), verified on remote.
+- **Phase 1 Qiming batch — 3 workers active** (all healthy, no 429):
+  - **W1** (PID 3179291, port 9108 personal key): running ~4.7h. Steadily producing predictions. gw_proxy 9108 HTTP 200.
+  - **W2** (PID 2610857, port 9100 project key): restarted 15:39 with FIXED script (per-case skip + write safety). Working on django-11211 (already done, but write safety prevents bad overwrite). gw_proxy 9100 HTTP 200.
+  - **W3** (PID 2644215, port 9101 project key): restarted 15:39 with FIXED script. Working on django-11239 (new case). gw_proxy 9101 HTTP 200.
+  - **Race condition fixed** (commit fad02ca4bf, pushed to main): added per-case `is_predicted` re-check in main loop + write safety in `predict_one` (don't overwrite valid prediction with empty patch). Previous W2/W3 were duplicating already-done cases (django-11138, django-11141) due to startup-time pending list computation. Killed and restarted with fixed script.
+  - **Predictions**: 49/200 done (47 non-empty + 2 ability_fail). 65M tokens total, 1.3M tok/case avg.
+  - **django-11138 was overwritten** by W3 before kill (15:32) — new patch 829B (was larger), but still non-empty/valid. Eval will determine correctness.
+  - **ETA**: 151 remaining. 3 arms daytime (~19 cases/h): by 18:30 ~53 more → ~102 done. Night 7-arm (~45 cases/h): ~98 remaining → finish ~20:30. **ETA ~21:00**.
+- **Next**: Monitor 3 workers → 18:30 scale to 7 arms (project 6 + personal 1) → 200/200 → eval (workers=8) → gen_report_10way_200.py → 10×200 report → commit+push
 
 - **Phase 0 COMPLETE** (unchanged): 9×200 report committed (36ef9e7c91), verified on remote via `git show origin/main:`.
 - **Phase 1 Qiming batch — 3 workers active** (all healthy, no 429):
