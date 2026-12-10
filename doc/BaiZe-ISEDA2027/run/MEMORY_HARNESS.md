@@ -14,6 +14,8 @@ ERROR_COUNT:  0
 
 ## wake1204 21:5x · 防再犯机制①②④⑤全部落地（用户追问19:1x item 4）
 
+> ⚠️ commit provenance：本 wake 的 9 个文件在共享 NFS 上被别线（data wake3348 `a7337a58bc`）的 `git add -A` 卷入其 heartbeat 提交，非独立 harness 提交。内容已全部进 origin/main 并 push（已逐文件验证 policy_config_hash.py / run_single.py env_snapshot / preflight RUN_TAG / launch+eval preflight / RCA 已落地 / MEMORY wake1204 / 任务书红队复核）。提交信息与内容不符系共享索引竞争所致，无内容丢失。
+
 - **① 报告动态 policy 列**：`gen_report_10way_doubao_pro_100.py` 新增 `scan_policy_audit(run_tag)` — 从 `/tmp/*_policy_*/policy_audit.ndjson` 按 run_tag 统计每臂 files/plugin.ready/deny/allow/run_commands deny·allow，动态生成 policy 状态列（OK/INVALID/MISMATCH/WARN），替换原硬编码「Policy 引擎修复」文案（原 L367/L443）。缺 audit 的 policy 臂自动 INVALID。
 - **② env 快照打印**：`run_single.py` main() 起跑前打印 `CLINE_REQUIRED_PLUGINS / CLINE_AGENT_POLICY_PATH / CLINE_DIR` 变量名+是否为空（🚫 不打 key 值）。
 - **④ preflight 接 launch/eval**：`launch_doubao_10x100.sh` 新增 `preflight` 子命令；`eval_doubao_10x100.sh` eval 前强制 preflight（FAIL 即 ABORT 拒绝出分）。`preflight_policy_check.sh` 加第 5 参 `run_tag`（跨 run 隔离 /tmp 累积的旧 audit）。实测 arm4-7 各 100 audit / ready=100 / deny>0 / run_commands allow=0 全 PASS；arm8 0 audit PASS。
