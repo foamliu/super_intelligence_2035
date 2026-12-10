@@ -1,14 +1,11 @@
 WAITING: 0
 
-> 🚀 wake#7405 2026-12-10 13:1x · **P7 SFT 训练推进中·step 200/2406·报告 v104**：
-> P7 targeted SFT 训练正常推进：step 200/2406，loss=0.0378（avg10=0.0270），8.16s/step → ETA ≈ 18:16。loss 从 2.60 降到 ~0.04 并稳定，收敛正常。GPU7 显存 12.1GB/46GB，util=33%。
-> 报告 v104 已更新 + push（commit 80a91e2a37）。**WAITING: 0**。
+> 🚀 wake#7410 2026-12-10 13:3x · **P7 SFT 训练推进中·step 300/2406·报告 v105**：
+> P7 targeted SFT 训练正常推进：step 300/2406，loss=0.0173（avg10=0.0162），7.99s/step → ETA ≈ 18:10。loss 从 2.60 降到 ~0.02 并持续稳定收敛，步速稳定加速（9.68→7.99s/step）。GPU7 显存 12.1GB/46GB，util=33%。
+> 报告 v105 已更新。**WAITING: 0**。
 > **下一步**：① P7 训练完成后跑 eval 3-run + McNemar vs P6/P0；② GRPO 改进；③ token 选择器实验。
 
-> 🚀 wake#7401 2026-12-10 12:5x · **P7 SFT 训练推进中·step 50/2406·报告 v101**：
-> P7 targeted SFT 训练正常推进：step 50/2406，loss=0.0838（avg10=0.2459），9.68s/step → ETA ≈ 19:10。loss 从 2.60 快速降到 0.084，收敛正常。GPU7 显存 12.1GB/46GB，util=33%。
-> 报告 v101 已更新 + push（commit 84f7092169）。**WAITING: 0**。
-> **下一步**：① P7 训练完成后跑 eval 3-run + McNemar vs P6/P0；② GRPO 改进；③ token 选择器实验。
+> 📦 wake#7405（2026-12-10 13:1x·P7 step 200·报告 v104）已降级至 `daily-memories-vision/2026-12-10.md`。
 
 > 🚀 wake#7400 2026-12-10 12:4x · **CUDA 死锁恢复·P7 SFT 训练中·报告 v99**：
 > **CUDA 恢复**：12:32 验证 `torch.zeros(1).cuda(6)` 成功。P7 targeted SFT 立即在 GPU7 启动（PID 3085564, `CUDA_VISIBLE_DEVICES=7`），当前 NFS 模型加载中（RSS ~930MB 增长, D-state）。此前 GPU6 因 VLLM PID 2913375 占 38GB OOM → 改用 GPU7。
@@ -213,13 +210,13 @@ WAITING: 0
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | P7 SFT 训练中（GPU7 PID 3085564 step 200/2406）·报告 v104 · wake#7405 |
+| PHASE | P7 SFT 训练中（GPU7 PID 3085564 step 300/2406）·报告 v105 · wake#7410 |
 | WAITING | 0 |
 | 已完成 | 三阶段(1+2+3-P0/P1/P2/P3)✅ · 方法论报告✅ · P0 SFT 71.94%±11.32% p=9.67e-23✅ · P1 −8.6pp **p=0.011 显著负**(修正)✅ · P2 r=64 −8.6pp p=2.4e-05 显著负✅ · P3 tool −6.1pp p=0.034 显著负✅ · P4-aug 70.0%±0% p=0.200 NS✅ · P5 55.0%±0% **p=2.0e-4 显著负**(修正)✅ · P4-sel 69.17%±0% **p=0.121 NS**(修正)✅ · **P4-aug+sel Oracle=87.50% 互补✅** · **McNemar 修正(3处)**✅ · **论文 6_domain_rl.tex 回填(GPU 规模节+表+P6行+叙事+honest status)**✅ · WaveView p=0.008✅ · **P6 SFT 训练完成(3000/3000)**✅ · **P6 eval 76.67%±0% p=0.000621 显著正(首个超越 P0)**✅ · 报告v99✅ · **P7 targeted SFT 数据就绪(2406条)**✅ · **P7 SFT 训练启动(PID 3085564 GPU7)**✅ |
-| 当前动作 | P7 targeted SFT 训练中（GPU7, step 200/2406, loss=0.038, 8.16s/step） |
+| 当前动作 | P7 targeted SFT 训练中（GPU7, step 300/2406, loss=0.017, 7.99s/step） |
 | 下一步 | ① P7 eval 3-run + McNemar vs P6/P0；② GRPO 改进；③ token 选择器实验 |
 | 阻塞 | 无（CUDA 已恢复） |
-| 更新 | **2026-12-10 (wake#7405)**：P7 step 200/2406 loss=0.038·报告 v104。 |
+| 更新 | **2026-12-10 (wake#7410)**：P7 step 300/2406 loss=0.017·报告 v105。 |
 > 🚀 wake#3462 2026-12-08 22:31 · **心跳·报告已交付确认**：`reports/report_vision_progress_20261208_zh.html` v34 完整（678行/13节/含Oracle分析）。用户令「把进展、卡点和计划写成中文 HTML 报告」已交付。全实验闭合·GPU6已释放。**WAITING: 0**。
 
 > 📦 wake#3860（2026-12-09 07:15·心跳·CUDA 死锁·报告 v45）已降级至 `daily-memories-vision/2026-12-09.md`。
