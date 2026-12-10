@@ -68,8 +68,30 @@
 ## 下轮接续动作（full-budget session + pyAether 服务恢复后）
 
 1. 先 `GET /api/fixing` 确认这 2 条仍在（或核验员是否新打回）。
-2. 验 .75 pyAether APIs（经 eda_flow run_code host=aether）：跑 dbNewCV/dbCrtInst/dbCrtRect/
-   dbCheckAndSaveDesign 最小探针，确认 sandbox 可建 cell（遇 techfile/许可坑 ⇒ 继续 infra 记录，不写能力结论）。
+2. ~~验 .75 pyAether APIs~~ **已验（r2427 fresh-session 2026-12-11 00:20，经 eda_flow run_code host=aether）**：
+   - **5 build APIs ALL CALLABLE via pyAether**: dbNewCellView / dbCrtInst / dbCrtRect /
+     dbCheckAndSaveDesign / aeCheckAndSaveDesign（`__import__("pyAether")` 直接 getattr 命中）。
+   - **read/verify APIs**: Cadence SKILL 名 (dbOpenCellViewByType/dbGetInstList/dbGetShapes/dbClose/
+     dbGetCellView/dbCreateCellView) **MISSING**（A r1292 先例同：沙盒缺部分 SKILL API），但
+     **pyAether 有等价 read 路径**（search_apis 命中）：`aeGetCellView`（按 drawarea+lib/cell/view 开
+     design）、`aeCellViewBBox`（返回 cellview bbox）、emyDesign 对象方法（aeGetCurDesign() 返回，见
+     eda-emydesign-attributes skill：含 instance/shape 迭代方法）、`mdeGetCurrentLibCellView`、
+     「command to get a list of nearby shapes based on condition」。
+   - **结论：L2.live 升级 = FEASIBLE（非 infra-blocked）**。check_live 可走：候选脚本 build →
+     aeGetCellView 重开 → emyDesign 迭代 instances/shapes 断言（x 递增/y 一致/间距=20/3 rect 不重叠/只动新 cell）。
+   - **剩余未知**（下轮实跑时确认）：建 lib/cell 需 techfile + 许可（遇「no technology」类坑 ⇒ infra 记录，不写能力结论）。
 3. 优先做 Case1（AetherCellInstPatternBuild，更自包含，不需外部 .oa）。
 4. 每条按「prompt 重写 + check_live + 非侵入包装 + reference + negative + .75 自验」单轮闭环。
 5. 修完推 forge fix_note（POST /api/cases/<cid>/fix）+ Lite 同步 + live_eval_changes 登记（jl [L1]→[L0,L1,L2.live] 口径变更必登记）。
+
+## r2427 deferral 记录（2026-12-11 00:20，fresh-session）
+
+- **P0 forge-fix 2 case 仍 fixing**（AetherCellInstPatternBuild-001 + AutoViaPFAudit-001，L1→L2.live）。
+- **本轮产出**：① fixture_norm_gate GDS HEADER datatype relaxation（gate-script-only FP fix，clears 8
+  fixtures across 3 C cases: AutoViaYlayerPlanGen/M6MatchM5CoverageDrc/GdsUnusedTripletAnalyze；C-shard
+  inventory 5→2 flagged，2 余 = 真截断 Gds2Lef/GdsLvlStructDiff；regression std GDS PASS；EDA-Flow-Bench
+  commit b0d6f4caf on origin）② 本设计笔记补 feasibility 探针结果（5 build API callable + read 路径确认）。
+- **2 L2-upgrade defer 原因 = effort/scope**（非 infra、非能力）：单条 L2 rebuild = prompt 重写 +
+  check_live（非侵入包装）+ reference 脚本 + ≥2 negative + .75 实跑自验 + Lite sync + forge 回推 ≈
+  40min/full-session；本 session 接续时剩 ~12min 预算，强产 = 质量红线风险（🚫 半成品 fix_note per r2426）。
+- **下轮 full-budget session 直接接 Case1**（API 已验、设计已备、reference 模板 = trace build_cell_script.py 语义复刻）。
