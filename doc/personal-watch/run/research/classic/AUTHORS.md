@@ -6,6 +6,8 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-11 01:3x · r392 · 补时窗〔01:00 后重复唤醒〕）**：作者 **792** 人（编号最大 **792**，本轮 **+5**：Andreas Kuehlmann〔DAC 1997 论文时机构未核；CEC #777 一作；邮箱未核 ⇒ 只建档〕/ Florian Krohm〔机构未核；#777 二作；邮箱未核〕/ Banqiu Wu〔Applied Materials，EUV 综述 #778 一作；邮箱未核〕/ Ajay Kumar〔Applied Materials，#778 二作；邮箱未核〕/ J. R. Black〔机构未核；EM #779 独著；1969 历史作者 ⇒ 只留史〕；X 均未找到、不猜）· X 已核验 **239**（+0）· 已发信 **321**（本轮 **+0**：五新经典作者均无 A 级明文邮箱 ⇒ 只建档、守「发得对」不猜地址；今日仍 **2/12**）· 实质回信 **15 封 / 14 位作者**（发出口径 15/321 ≈**4.67%**；IMAP 只读 INBOX **103**，`SINCE 10-Dec-2026` = **3** 全已知〔huggingface 登录 / Facebook 营销 / Mishchenko 已摘录〕⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 24 · 无应答(>14d) 32 · 未到期 **247** ⇒ 15+2+1+24+32+247=**321** ✔；回复合计 17 封/15 人 ≈**5.30%**（17/321）
+> **当前计数（2026-12-11 00:0x · r391 · 00:00 时窗）**：作者 **787** 人（编号最大 **787**，本轮 **+6**：M. G. R. Degrauwe〔CSEM，IDAC #774 一作；邮箱未核 ⇒ 待跟踪〕/ Olivier Nys〔CSEM，#774 二作；邮箱未核〕/ Evert Dijkstra〔CSEM，#774 三作；邮箱未核〕/ Nicolas B. Cobb〔UC Berkeley 论文时，OPC #775 一作；邮箱未核 ⇒ 待跟踪〕/ Avideh Zakhor〔UC Berkeley EECS，OPC #775 二作；`avz@eecs.berkeley.edu` Berkeley EECS 官方页 `mailto:` 明文 **A 级，已发信 #322**〕/ Siegfried Selberherr〔TU Wien IuE，MINIMOS #776 一作；`Selberherr@TUWien.ac.at` TU Wien 官方页混淆 `data-mailto-token` 解码 **A 级，已发信 #323**〕；X 均未读到可核验本人外链、不猜）· X 已核验 **239**（+0）· 已发信 **321**（本轮 **+2**：#322 Zakhor〔英文〕/ #323 Selberherr〔德语称谓 + 英文正文〕；今日 **2/12**）· 实质回信 **15 封 / 14 位作者**（发出口径 15/321 ≈**4.67%**；IMAP 只读 INBOX **103**，`SINCE 09-Dec-2026` = **10** 全已知〔Satyam Rai / Xiaobo Chen / Weinberger / Kernighan / Mishchenko 已摘录 + Facebook×3 / ModelScope / huggingface 登录〕⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 24 · 无应答(>14d) 32 · 未到期 **247**（#322–#323 +2）⇒ 15+2+1+24+32+247=**321** ✔；回复合计 17 封/15 人 ≈**5.30%**（17/321）
 > **当前计数（2026-12-10 22:3x · r390 · 22:00 时窗〔补〕）**：作者 **781** 人（编号最大 **781**，本轮 **+4**：M. D. Levenson〔IBM〔US〕论文时，Phase-shifting mask #771 一作；邮箱未核 ⇒ 待跟踪〕/ N. S. Viswanathan〔IBM 论文时，#771 二作；邮箱未核〕/ R. A. Simpson〔IBM 论文时，#771 三作；邮箱未核〕/ Wojciech P. Maly〔Warsaw Tech/CMU 论文时，Lithography yield #772 独著；邮箱未核〕；triple patterning #773 作者 Bei Yu 已档〔已发信〕、David Z. Pan 已 #103，其余为在读学生不单独建档；X 未找到不猜）· X 已核验 **239**（+0）· 已发信 **319**（本轮 **+0**：四新经典作者均无 A 级明文邮箱、且均为早期/历史作者 ⇒ 只建档、守「发得对」不猜地址；今日 **7/12**）· 实质回信 **15 封 / 14 位作者**（发出口径 15/319 ≈**4.70%**；IMAP 只读 INBOX **106**，`SINCE 09-Dec-2026` = 10 全已知〔Satyam Rai / Xiaobo Chen / Weinberger / Kernighan / Mishchenko 已摘录 + Facebook×3 / ModelScope / huggingface 登录〕⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 24 · 无应答(>14d) 32 · 未到期 **245** ⇒ 15+2+1+24+32+245=**319** ✔；回复合计 17 封/15 人 ≈**5.33%**（17/319）
 > **当前计数（2026-12-10 21:0x · r389 · 21:00 时窗）**：作者 **777** 人（编号最大 **777**，本轮 **+4**：Kenneth L. Shepard〔Columbia Univ. 现 / IBM Watson 论文时，Noise #768 一作；Columbia 官方页本轮直连 `403` 不可达 ⇒ 邮箱未核、待跟踪〕/ Vijay Narayanan〔IBM Watson 论文时，#768 二作；邮箱未核 ⇒ 待跟踪〕/ Pierre G. Paulin〔Bell-Northern Research/Bell Canada 论文时，#769 一作；邮箱未核 ⇒ 待跟踪〕/ John P. Knight〔Carleton University，#769 二作；邮箱未核 ⇒ 待跟踪〕；Ruehli 已于 #750 建档不重复；X 均未找到不猜）· X 已核验 **239**（+0）· 已发信 **319**（本轮 **+0**：四新经典作者均无 A 级明文邮箱〔Columbia 页 `403`〕⇒ 只建档、守「发得对」不猜地址；今日 **7/12**）· 实质回信 **15 封 / 14 位作者**（发出口径 15/319 ≈**4.70%**；IMAP 只读 INBOX **106**，`SINCE 09-Dec-2026` = **10** 全已知〔Satyam Rai / Xiaobo Chen / Weinberger / Kernighan / Mishchenko 已摘录 + Facebook×3 / ModelScope / huggingface 登录〕⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 24 · 无应答(>14d) 32 · 未到期 **245** ⇒ 15+2+1+24+32+245=**319** ✔；回复合计 17 封/15 人 ≈**5.33%**（17/319）
 > **当前计数（2026-12-10 15:0x · r387 · 15:00 时窗）**：作者 **769** 人（编号最大 **769**，本轮 **+3**：Aaron R. Bradley〔CU Boulder，IC3/PDR #763 独著；主页 `ecee.colorado.edu/~bradleya/` 本轮直连 `502` / 代理 `000` 不可达 ⇒ 邮箱未核、待跟踪〕/ Jung Ho Ahn〔Seoul National University，McPAT #762 二作；邮箱未核 ⇒ 待跟踪〕/ Dean Michael Tullsen〔UC San Diego，McPAT #762 五作；主页 `cseweb.ucsd.edu/~tullsen/` `200` 但页内无明文邮箱 ⇒ 待跟踪〕；X 均未找到不猜）· X 已核验 **239**（+0）· 已发信 **318**（本轮 **+0**：三新经典作者均无 A 级明文邮箱 ⇒ 只建档、守「发得对」不猜地址；今日 **6/12**）· 🆕 **实质回信 +1**：**Alan Mishchenko**〔ABC #709，r371 #301，`alanmi@berkeley.edu`〕于 2026-12-09 22:36 −0800（≈12-10 14:36 +08）回信，摘录 `replies/abc-cav2010.md` ⇒ 实质回信 **15 封 / 14 位作者**（发出口径 15/318 ≈**4.72%**；IMAP 只读 INBOX **106**，`SINCE 10-Dec-2026` = **3**：[104] huggingface 登录 / [105] Facebook 营销 / [106] Mishchenko 实质回信 ⇒ **0 新退信**）· 婉拒 **2** · 自动 1 · 退信 24 · 无应答(>14d) 32 · 未到期 **244**（#301 由未到期迁出到已回复）⇒ 实质15+婉拒2+自动1+退信24+无应答32+未到期244=**318** ✔；回复合计 17 封/15 人 ≈**5.35%**（17/318）
@@ -10713,3 +10715,146 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：**DFM / 光刻良率 / critical area 建模** → serves **designflow / data / harness / zhulong**。 |
+
+### 782. M. G. R. Degrauwe（语言=英文；判据=瑞士 CSEM 机构，以英文发表）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | M. G. R. Degrauwe |
+| 机构 | CSEM（Centre Suisse d'Electronique et de Microtechnique）〔OpenAlex 机构核〕（论文时；现所属未核） |
+| 代表论文 | IDAC: an interactive design tool for analog CMOS circuits（IEEE JSSC 1987，**#774**，一作） |
+| 邮箱 | 未核（不猜） |
+| 主页 | 未核 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**模拟/AMS 尺寸综合 + 网表/版图接口** → serves **designflow / harness / zhulong**。 |
+
+### 783. Olivier Nys（语言=英文；判据=瑞士 CSEM 机构，以英文发表）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Olivier Nys |
+| 机构 | CSEM〔OpenAlex 机构核〕（论文时；现所属未核） |
+| 代表论文 | IDAC: an interactive design tool for analog CMOS circuits（IEEE JSSC 1987，**#774**，二作） |
+| 邮箱 | 未核（不猜） |
+| 主页 | 未核 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**模拟电路 sizing / 设计自动化** → serves **designflow / harness**。 |
+
+### 784. Evert Dijkstra（语言=英文；判据=瑞士 CSEM 机构，以英文发表）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Evert Dijkstra |
+| 机构 | CSEM〔OpenAlex 机构核〕（论文时；现所属未核） |
+| 代表论文 | IDAC: an interactive design tool for analog CMOS circuits（IEEE JSSC 1987，**#774**，三作） |
+| 邮箱 | 未核（不猜） |
+| 主页 | 未核 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**模拟电路 sizing / 设计自动化** → serves **designflow / harness**。 |
+
+### 785. Nicolas B. Cobb（语言=英文；判据=美国 UC Berkeley 机构，以英文发表）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Nicolas B. Cobb |
+| 机构 | University of California, Berkeley（论文时；现所属未核） |
+| 代表论文 | Mathematical and CAD framework for proximity correction（SPIE Proc. 2726, 1996，**#775**，一作） |
+| 邮箱 | 未核（不猜） |
+| 主页 | 未核 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**模型式 OPC / 快速光刻成像 / resist 模型** → serves **designflow / data / harness / zhulong**。 |
+
+### 786. Avideh Zakhor（语言=英文；判据=美国 UC Berkeley 机构 + 英文姓名，以英文发表）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Avideh Zakhor |
+| 机构 | University of California, Berkeley（EECS）〔官方页核〕 |
+| 代表论文 | Mathematical and CAD framework for proximity correction（SPIE Proc. 2726, 1996，**#775**，二作）；另有 OPC/成像与 3D 视觉多方向工作 |
+| 邮箱 | `avz@eecs.berkeley.edu`（Berkeley EECS 官方 Homepages 页 `mailto:` 明文，**A 级**，2026-12-11 实测 `HTTP 200`） |
+| 主页 | <https://www2.eecs.berkeley.edu/Faculty/Homepages/zakhor.html> |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **已发信 #322**（2026-12-11 00:0x；英文 ≤200 词）· 回信状态 **未到期**（到期 2026-12-25） |
+| 备注 | 价值点：**OPC / 光刻成像 / 快速仿真** → serves **designflow / data / harness / zhulong**。 |
+
+### 787. Siegfried Selberherr（语言=德语称谓+英文正文；判据=奥地利 TU Wien 机构 + 德文姓名）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Siegfried Selberherr |
+| 机构 | Technische Universität Wien（Institute for Microelectronics）〔官方页核〕 |
+| 代表论文 | MINIMOS—A two-dimensional MOS transistor analyzer（IEEE TED 1980，**#776**，一作）；器件/工艺 TCAD 方向长期工作 |
+| 邮箱 | `Selberherr@TUWien.ac.at`（TU Wien IuE 官方 staff 页 `data-mailto-token` 解码，**A 级**，2026-12-11 实测 `HTTP 200`） |
+| 主页 | <https://www.iue.tuwien.ac.at/staff/selberherr/> |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **已发信 #323**（2026-12-11 00:0x；德语称谓问候 + 英文正文 ≤200 词）· 回信状态 **未到期**（到期 2026-12-25） |
+| 备注 | 价值点：**器件级 TCAD / 2D MOS 数值仿真 / 迁移率模型** → serves **designflow / data / harness / zhulong**。 |
+
+### 788. Andreas Kuehlmann（未发信 · 邮箱未核）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Andreas Kuehlmann |
+| 机构 | **未核**（DAC 1997 论文时；Crossref/S2 均未给机构，OpenAlex 当日 `429`） |
+| 代表论文 | Equivalence Checking Using Cuts and Heaps（DAC 1997，**#777**，一作） |
+| 邮箱 | 未核（不猜；无 A 级明文来源 ⇒ 不发信） |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪**（只建档） |
+| 备注 | 价值点：**组合等价检查 CEC / cut-heap / BDD-SAT 混合** → serves **designflow / harness / zhulong**。 |
+
+### 789. Florian Krohm（未发信 · 邮箱未核）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Florian Krohm |
+| 机构 | **未核**（DAC 1997 论文时；Crossref/S2 均未给机构，OpenAlex 当日 `429`） |
+| 代表论文 | Equivalence Checking Using Cuts and Heaps（DAC 1997，**#777**，二作） |
+| 邮箱 | 未核（不猜） |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪**（只建档） |
+| 备注 | 价值点：**CEC / 形式等价验证** → serves **designflow / harness / zhulong**。 |
+
+### 790. Banqiu Wu（未发信 · 邮箱未核）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Banqiu Wu |
+| 机构 | **Applied Materials, Inc.**（Santa Clara, CA〔Crossref 机构字段〕，2007 论文时） |
+| 代表论文 | Extreme ultraviolet lithography: A review（JVST B 2007，**#778**，一作） |
+| 邮箱 | 未核（企业邮箱不公开，不猜） |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪**（只建档） |
+| 备注 | 价值点：**EUV 光源/光学/掩模/resist/计量** → serves **designflow / data / harness / zhulong**。 |
+
+### 791. Ajay Kumar（未发信 · 邮箱未核）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ajay Kumar |
+| 机构 | **Applied Materials, Inc.**（Santa Clara, CA〔Crossref 机构字段〕，2007 论文时） |
+| 代表论文 | Extreme ultraviolet lithography: A review（JVST B 2007，**#778**，二作） |
+| 邮箱 | 未核（企业邮箱不公开，不猜） |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪**（只建档） |
+| 备注 | 价值点：**EUVL 工艺/掩模** → serves **designflow / data / harness**。 |
+
+### 792. J. R. Black（历史作者 · 只留史不跟踪）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | J. R. Black（James R. Black） |
+| 机构 | **未核**（1969 论文时；Crossref/S2 均未给机构，OpenAlex 当日 `429`） |
+| 代表论文 | Electromigration—A brief survey and some recent results（IEEE TED 1969，**#779**，独著） |
+| 邮箱 | 未核（历史作者，不猜） |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **只留史**（1969 历史作者，不跟踪、不发信） |
+| 备注 | 价值点：**电迁移 / Black 方程 / 电流密度设计规则** → serves **designflow / data / harness / zhulong**。 |

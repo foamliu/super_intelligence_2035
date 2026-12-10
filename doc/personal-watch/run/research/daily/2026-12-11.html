@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>论文观察日报 · 2026-12-11 · research 线</title>
+<style>
+  :root { --primary:#0b3d6e; --accent:#1f6feb; --bg:#f6f8fa; --card:#fff; --border:#d0d7de; --text:#1f2328; --muted:#59636e; --ok:#1a7f37; --warn:#9a6700; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+         color:var(--text); background:var(--bg); line-height:1.72; font-size:15px; }
+  .wrap { max-width:980px; margin:0 auto; padding:30px 20px 80px; }
+  header.hero { background:linear-gradient(135deg,#0b3d6e 0%,#1f6feb 100%); color:#fff; border-radius:14px;
+                padding:26px 30px; margin-bottom:20px; box-shadow:0 8px 24px rgba(11,61,110,.18); }
+  header.hero h1 { margin:0 0 7px; font-size:24px; }
+  header.hero .sub { font-size:14px; opacity:.95; }
+  header.hero .meta { margin-top:10px; font-size:13px; opacity:.92; }
+  .note { background:#fff8ef; border:1px solid #f0d9b5; border-left:4px solid #9a6700; border-radius:8px;
+          padding:10px 16px; font-size:13px; color:#6a4a00; margin-bottom:18px; }
+  h3.sec { color:var(--primary); border-bottom:2px solid #d8e3ef; padding-bottom:6px; margin:30px 0 16px; font-size:18px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px 20px; margin:14px 0;
+          box-shadow:0 1px 3px rgba(0,0,0,.04); }
+  .card h2 { font-size:16.5px; margin:0 0 10px; color:var(--primary); line-height:1.5; }
+  table.kv { border-collapse:collapse; width:100%; font-size:14px; }
+  table.kv th, table.kv td { border:1px solid var(--border); padding:8px 11px; text-align:left; vertical-align:top; }
+  table.kv th { width:112px; background:#eef3f8; color:var(--primary); font-weight:600; white-space:nowrap; }
+  table.lines { border-collapse:collapse; width:100%; font-size:14px; }
+  table.lines th, table.lines td { border:1px solid var(--border); padding:8px 11px; text-align:left; vertical-align:top; }
+  table.lines th { background:#eef3f8; color:var(--primary); font-weight:600; }
+  a { color:var(--accent); text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  .tag { display:inline-block; padding:1px 8px; border-radius:999px; font-size:12.5px; background:#e8f0fe; color:#1a4d8f; }
+  .tag.sci { background:#eef7ee; color:#1a7f37; }
+  ul { margin:8px 0 4px 20px; padding:0; }
+  li { margin:4px 0; }
+  .small { font-size:13.5px; color:var(--muted); }
+  code { background:#f0f3f6; padding:1px 5px; border-radius:4px; font-size:13px; }
+  footer { margin-top:36px; padding-top:14px; border-top:1px solid var(--border); color:var(--muted); font-size:12.5px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <h1>论文观察日报 · 2026-12-11</h1>
+  <div class="sub">📄 早报（r391 · 00:00 时窗）+ 补充（r392 · 01:3x 补时窗）· 今日进度 <b>5 / 5</b>（新日 A 轨一次收满）· B 轨经典 <b>+6 → 779</b>（#774–#779）· 数据源 arXiv / Crossref / Semantic Scholar（OpenAlex 当日 429）</div>
+  <div class="meta">更新：2026-12-11 01:4x CST（r392）｜ 双轨：A 最新论文 50%（今日 5/5）· B 经典论文 50%（累计 <b>779</b>）｜ 作者网 <b>792</b>（X 239）｜ 作者信 <b>321</b>（累计，今日 2/12）｜ 回复合计 17 封 / 15 人（实质 15/14 + 婉拒 2）</div>
+</header>
+
+<div class="note">
+  <b>免责</b>：推荐 = <b>待读线索，非结论</b>；所有数字均为<b>论文作者自报、本线未复现</b>。标题照抄英文原题（不改写/不翻译），摘要为自写中文一句话。
+  本期 5 篇均经 arXiv API <code>200</code> + <code>application/atom+xml</code> + 真实 <code>published</code> 校验；abs 5/5 <code>200</code>；PDF 5/5 <code>application/pdf</code> 且均 <code>&lt;5MB</code>（仅 /tmp，不入 git）。
+  去重：与 <code>SEEN.md</code> / <code>papers.jsonl</code> / <code>TOP_K.jsonl</code> / 近 7 天 <code>daily/</code> 比对，5 个 arXiv ID 均 <b>0 命中</b>。
+  标签：本期 5 篇均<b>借鉴</b>（harness / zhulong / designflow / posttrain / vision / data / pretrain）；<b>news_ready 0 条</b>（本期为方法/评测/综述研究，无发布/首次/开源事件，不硬凑）、<b>voice_ready 0 条</b>（本轮未做 X 抓取）。
+</div>
+
+<h3 class="sec">A 轨 · 今日推荐（5 / 5）</h3>
+
+<div class="card">
+  <h2>1. HarnessWorld: Learning to Look Ahead for Efficient Recursive Self-Improvement of Agent Harnesses</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>把 <b>agent harness 的编辑</b>建模为<b>状态转移</b>，用世界模型同时预测「agent 行为」与「任务得分」；多步前瞻时只把最高分路径的<b>第一步编辑</b>放到真实任务上验证，并用接受/拒绝编辑的观测<b>在线更新</b>世界模型。相比穷举评估，在 AppWorld 上得到更高 Task Goal Completion、ScienceWorld 上更高 Mean Final Score，同时<b>减少 &gt;60%</b> 的计分任务执行，端到端 GPU 小时下降 <b>44.2%</b>（AppWorld）/ <b>42.9%</b>（ScienceWorld）。</td></tr>
+    <tr><th>作者/机构</th><td>Jiakang Yu · Yun Chen · Jian Yang（et al.，Pinyan Lu · Guanhua Chen；南方科技大学 / 江汉大学 / 上海财经大学 / 北京航空航天大学）</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-09（v1）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.AI</code> · <span class="tag">借鉴</span> · agent harness / 递归自我改进</td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.15249">arxiv.org/abs/2612.15249</a></td></tr>
+    <tr><th>推荐理由</th><td>直接服务 <b>harness / zhulong / designflow</b>：① 我们改 harness（prompt、工具路由、上下文策略）通常靠人工试错，本文给出「先预测再实测」的省算力框架，可作为 harness 迭代的<b>预注册评估流程</b>；② 只验证最高分路径第一步，天然适配「一次只改一个旋钮」的消融纪律；③ 其「世界模型随分布漂移在线更新」提示我们：固定离线预测器会过期，必须用最新 accepted/rejected 编辑回流；④ 若在 EDA harness 上复现，可把「编辑效果预测」作为 designflow/harness 的元评测题。⚠️ 作者自报、未复现。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>2. Six Pitfalls in Measuring the Cost of Coding Agents: Evidence from a Cross-provider Study of Code Mode</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>在<b>预注册协议</b>下比较 <code>code mode</code>（程序化工具调用）与原生工具调用：6 个模型 / 5 家 provider / 4 个开源 harness / 2 个任务套件，共 <b>8,520</b> 个计划单元，所有请求经网关计量（含 cache 记账）。第二个套件上 code mode 对 DeepSeek 便宜 <b>21.8%</b>、对 gpt-6-luna 便宜 <b>16.6%</b>（区间不含 0、通过 Holm 校正、平衡重跑复现）；第一个套件上两项节省都消失。作者据此量化 <b>6 个成本测量陷阱</b>：token 量≠成本、cache 配置属于处理变量（同一矩阵改 cache breakpoint 便宜 <b>3.4×</b>）、记账可能缺失（一个兼容端点 <b>128.1M</b> 输入 token 无 cache 拆分）、执行顺序带成本（<b>1.75–3.82×</b>）、脱离质量的成本误导（按 solved task 计贵 <b>101%</b>）、单一套件不够（同请求两次收集差 <b>5.3%</b>，第二套件复现对 4 家 provider 全部失败）。</td></tr>
+    <tr><th>作者/机构</th><td>Max Reischl · Alexander Feurer（PDF 明示联系邮箱；机构未在首页明示）</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-09（v1）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.SE</code> · <span class="tag">借鉴</span> · 成本计量 / 预注册评测</td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.15434">arxiv.org/abs/2612.15434</a></td></tr>
+    <tr><th>推荐理由</th><td>直接服务 <b>zhulong / harness / data</b>：① 体温计与 3-run 报告目前只报 Pass@1，本文给出「成本必须带 cache/顺序/每 solved 成本」的硬口径，可直接变成报告必填列；② 「预注册 + 平衡重跑 + 第二套件复现」正是我们冻结评测协议该抄的方法；③ 6 个陷阱可逐条写成 harness 评测 checklist，防止把 token 下降误报成成本下降；④ 8,520 单元与 5 家 provider 的规模说明「单 provider 价目表估成本」不可信。⚠️ 作者自报、未复现。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>3. Variance-Aware Sequence Policy Optimization</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>指出 DAPO / GSPO 等策略优化用<b>固定 clipping 范围</b>的「静态困境」：同一阈值无法适配多模态 prompt 的难度差异，复杂任务探索被截断、简单任务噪声又压不住。提出 <b>VA-SPO</b>：用 <b>Policy Ratio Variance（σ_r）</b>作为实时置信度监控，对正优势<b>动态放宽上界</b>以保留稀有正确路径，对负优势<b>严格压低下界</b>过滤错误推理。在 Qwen3-VL <b>2B / 8B</b> 上、MathVision / MathVista / DynaMath / WeMath 四个基准显著优于 DAPO / GSPO（代码已开源）。</td></tr>
+    <tr><th>作者/机构</th><td>Fangxun Shu · Yue Liao · Lei Zhang（et al.，Shuicheng Yan · Julian McAuley · Chao Feng；字节跳动 / UC San Diego / 新加坡国立大学）</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-09（v1）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.LG</code> · <span class="tag">借鉴</span> · 视觉推理 RL / 策略优化</td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.14253">arxiv.org/abs/2612.14253</a>（代码 github.com/shufangxun/vaspo）</td></tr>
+    <tr><th>推荐理由</th><td>服务 <b>posttrain / vision</b>：① vision 线用 Qwen3.5-2B + self-play RL 提升波形图理解，本文正好在 Qwen3-VL 2B/8B 上验证「按 prompt 方差调 clipping」，可直接作为 RL 旋钮候选；② σ_r 是<b>无参考、可实时算</b>的监控量，适合在 EDA 环境内 RL 中记录并按难度分层分析；③ 对正/负优势<b>非对称</b>处理，提醒我们 GRPO 的对称 clipping 可能同时损害难例探索与简单例稳定；④ 代码开源，复现成本低。⚠️ 作者自报、未复现。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>4. MIRA: Multimodal Interleaved Reasoning with Adaptive Visual Tokens</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>针对 VLM 依赖离散语言 token、在空间定位 / 深度估计 / 细粒度识别等视觉中心任务上受限的问题，提出 <b>MIRA</b>：把视觉基础模型蒸馏出的<b>连续视觉 latent token</b>加入词表，让生成序列在<b>文本 token 与视觉 token 之间交替</b>，形成可解释的交错推理链；再用 <b>IRPO</b>（Interleaved Reasoning Policy Optimization）激励模型主动选择与任务相关的视觉 token、同时保持感知保真度。在多个视觉中心基准上显著提升空间与功能推理。</td></tr>
+    <tr><th>作者/机构</th><td>Kuei-Chun Wang · Hung-Kai Chung · Chang-Hsun Wu（et al.，Chi-Pin Huang · Yu-Chiang Frank Wang；台湾大学 / NVIDIA）</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-09（v1）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.CV</code> · <span class="tag">借鉴</span> · 视觉 token / 交错推理</td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.15131">arxiv.org/abs/2612.15131</a></td></tr>
+    <tr><th>推荐理由</th><td>服务 <b>vision / pretrain / harness</b>：① 波形图判读需要「看局部边沿 + 读坐标 + 推理」的交错过程，连续视觉 token 比固定模板更接近真实判读；② 「按任务自适应选择视觉 token」直接对应 vision 线的 token 预算问题，可与已推荐的视觉 token 削减工作互补；③ IRPO 的「选择相关 token」目标可作为 RL 奖励设计参考（但需防模型只选容易 token 的捷径）；④ 「交错链」天然可解释，便于 harness 做过程判分。⚠️ 作者自报、未复现。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>5. Spec2Repo: Benchmarking Coding Agents on Software Generation from Behavioral Specifications</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>提出 <b>Spec2Repo</b>：只给<b>行为规格</b> + <b>空工作区</b>，让 coding agent 从零生成软件仓库，覆盖 <b>150</b> 个任务、<b>5</b> 种语言、<b>16,597</b> 个测试用例；测试只通过<b>声明的公共接口</b>验证，按 <b>1,962</b> 个 capability 聚合，用 <b>FCR</b>（通过全部测试的 capability 比例）评分。大规模评测 6 个前沿模型 × 2 种 agent scaffold：最好模型能解决 <b>73.2%</b> 的 capability，但只完整解决 <b>8.7%</b> 的问题；失败集中在<b>组件交接处</b>的一两个行为，代码往往存在但语义错误——因为 agent 用与实现相同的规格理解写单元测试，测试一过就停。</td></tr>
+    <tr><th>作者/机构</th><td>Chuan Xiao · Zhengbo Jiao · Yiming Cheng（et al.，共 46 位；PDF 明示联系邮箱含 Alibaba）</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-08（v1；12-09 更新）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.SE</code> · <span class="tag">借鉴</span> · 代码生成评测 / 规格驱动</td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.13254">arxiv.org/abs/2612.13254</a></td></tr>
+    <tr><th>推荐理由</th><td>直接服务 <b>designflow / zhulong / harness</b>：① 「规格 + 空工作区 + 公共接口测试」是造 EDA 流程题的理想形态，可直接借鉴到 designflow 的「从规格到仓库」类题；② 能力级 FCR 比 Pass@1 更细，适合 zhulong 作为第二指标，避免「会写一点就得分」；③ 「组件交接处一两个行为错」提示判分要加<b>跨组件行为断言</b>，不能只测单函数；④ 「agent 用自己写的测试判停」是严重失败模式，designflow 应强制用独立测试集判分。⚠️ 作者自报、未复现。</td></tr>
+  </table>
+</div>
+
+<h3 class="sec">B 轨 · 经典论文（r391 +3 → 776；r392 +3 → 779）</h3>
+
+<div class="card">
+  <h2>774. IDAC: an interactive design tool for analog CMOS circuits（模拟/AMS 设计自动化 · 尺寸综合奠基）</h2>
+  <table class="kv">
+    <tr><th>出处 / 年份</th><td>IEEE Journal of Solid-State Circuits 22(6):1106–1116 · <b>1987</b> · Degrauwe, Nys, Dijkstra et al.（CSEM）</td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>423</b> / Crossref 305（查询日 2026-12-11；&lt;500 按「开创范式/本领域权威」收）</td></tr>
+    <tr><th>一句话贡献</th><td>从单元库/工艺规格出发，对 &gt;40 个模拟 schematic（运放、基准、振荡器、比较器、过采样 ADC 等）做<b>尺寸综合</b>，并输出数据表 + SPICE2 网表 + ILAC 版图输入——模拟/AMS 设计自动化奠基。</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>designflow（主）/ harness / zhulong</b>：模拟题判分须固定工艺模型、性能指标与容差；可把「规格 → 网表 + 数据表」作为端到端可执行基线，与 #721 SPICE2 合成「sizing → 网表 → 仿真」链。</td></tr>
+    <tr><th>核验</th><td>OpenAlex 200（423；JSSC 22/6/1106–1116）+ Crossref 200（305）+ DOI；无 arXiv；PDF 付费墙未取；查重 0。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>775. Mathematical and CAD framework for proximity correction（模型式 OPC · 光刻邻近效应修正奠基）</h2>
+  <table class="kv">
+    <tr><th>出处 / 年份</th><td>SPIE Proceedings 2726:208–222 · <b>1996</b> · Cobb, Zakhor, Miloslavsky（UC Berkeley）</td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>128</b> / Crossref 52（查询日 2026-12-11；&lt;500 按「开创范式/本领域权威」收）</td></tr>
+    <tr><th>一句话贡献</th><td>用 <b>SOCS 近似 Hopkins 部分相干 + LUT 快速稀疏航空像</b>，再以物理参数化 resist 模型由像强度定边缘，形成<b>仿真在环</b>的掩模修正；48×27 µm² 区域 6 次迭代、96 秒/迭代——模型式 OPC 奠基。</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>designflow（主）/ data / harness / zhulong</b>：OPC 类题判分须固定照明、resist 模型、边缘阈值；SOCS 近似误差应作为显式指标；与 #771 PSM、#772 良率、#776 器件仿真合成「成像 → 掩模修正 → 器件/良率」链。</td></tr>
+    <tr><th>核验</th><td>OpenAlex 200（128；SPIE 2726/208–222）+ Crossref 200（52）+ DOI；无 arXiv；PDF 付费墙未取；查重 0。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>776. MINIMOS—A two-dimensional MOS transistor analyzer（器件级 TCAD · 二维 MOS 仿真奠基）</h2>
+  <table class="kv">
+    <tr><th>出处 / 年份</th><td>IEEE Transactions on Electron Devices 27(8):1540–1550 · <b>1980</b> · Selberherr, Schütz, Pötzl（TU Wien）</td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>287</b> / Crossref 207（查询日 2026-12-11；&lt;500 按「开创范式/本领域权威」收）</td></tr>
+    <tr><th>一句话贡献</th><td>二维数值求解半导体方程 + 由工艺参数推掺杂剖面 + 含<b>到 Si–SiO2 界面距离</b>项的迁移率模型；用 1 µm MOST 验证阈值漂移、穿通抑制、亚阈值短沟道效应——器件级 TCAD 奠基。</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>designflow（主）/ data / harness / zhulong</b>：器件仿真题判分须固定网格、迁移率/复合模型、掺杂与边界；「界面距离项」可作模型保真度断言；与 #775 OPC、#771 PSM、#772 良率合成「图形 → 器件」链。</td></tr>
+    <tr><th>核验</th><td>OpenAlex 200（287；TED 27/8/1540–1550）+ Crossref 200（207）+ DOI；无 arXiv；PDF 付费墙未取；查重 0。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>777. Equivalence Checking Using Cuts and Heaps（组合等价检查 CEC · cut/heap 经典）</h2>
+  <table class="kv">
+    <tr><th>出处 / 年份</th><td>DAC '97 pp.263–268 · <b>1997</b> · Kuehlmann, Krohm（机构未核）</td></tr>
+    <tr><th>被引</th><td>Semantic Scholar <b>311</b> / Crossref 98（查询日 2026-12-11；OpenAlex 当日 <code>429</code> 日额度耗尽，记 infra、不写估算；&lt;500 按「开创范式」收）</td></tr>
+    <tr><th>一句话贡献</th><td>把 miter 的扇入锥在 <b>cut</b> 处分割成较小子问题，用 <b>heap</b> 组织/优先选择候选分割点，从而不必对整段锥一次性判定（配合 BDD/SAT 混合决策）——组合等价检查走向可扩展实现的经典方法。</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>designflow（主）/ harness / zhulong</b>：等价类题判分须固定是否允许重定时/重命名、黑盒与 don't-care、cut 粒度；与 ABC(#709) + Mishchenko 回信合成「综合 → cec/dsec」链；cut/heap 可作大 miter 分解基线。</td></tr>
+    <tr><th>核验</th><td>Semantic Scholar 200（311）+ Crossref 200（98）+ DOI；OpenAlex 429；无 arXiv；PDF 因 ACM 付费墙未取（贡献据题名 + 公认表述，未逐字核）；查重 0。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>778. Extreme ultraviolet lithography: A review（EUV 光刻 · 领域权威综述）</h2>
+  <table class="kv">
+    <tr><th>出处 / 年份</th><td>J. Vac. Sci. Technol. B 25(6):1743–1761 · <b>2007</b> · Wu, Kumar（Applied Materials）</td></tr>
+    <tr><th>被引</th><td>Semantic Scholar <b>402</b> / Crossref 352（查询日 2026-12-11；OpenAlex 429，不写估算；&lt;500 按「本领域权威」收）</td></tr>
+    <tr><th>一句话贡献</th><td>系统综述 EUVL 的历史、工具、光源、计量、聚光/投影光学、resist 与掩模；IF 功率约 <b>55–62 W</b>（目标 180 W）、resist 达 <b>25 nm 1:1 L/S、LER≈2.7 nm (3σ)</b>；无缺陷 EUV 掩模是最大障碍之一，COO 是关键。</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>designflow（主）/ data / harness / zhulong</b>：EUV 题须固定 13.5 nm、NA/照明、resist 模型、掩模 3D 效应；把 IF 功率 / LER / 缺陷密度作为显式指标；与 PSM(#771)、OPC(#775)、良率(#772) 合成「EUV 成像 → 掩模修正 → 良率」链。</td></tr>
+    <tr><th>核验</th><td>Semantic Scholar 200（402）+ Crossref 200（352，Applied Materials）+ DOI；OpenAlex 429；无 arXiv；PDF 因 AIP 付费墙未取（贡献据 Crossref 摘要）；查重 0。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>779. Electromigration—A brief survey and some recent results（电迁移 · Black 方程源头）</h2>
+  <table class="kv">
+    <tr><th>出处 / 年份</th><td>IEEE Trans. Electron Devices 16(4):338–347 · <b>1969</b> · J. R. Black（机构未核）</td></tr>
+    <tr><th>被引</th><td>Semantic Scholar <b>1,408</b> / Crossref 1,296（查询日 2026-12-11；OpenAlex 429，不写估算；≥500）</td></tr>
+    <tr><th>一句话贡献</th><td>综述铝薄膜互连的电迁移：电子–离子动量交换驱动迁移，形成空洞/开路与小丘/短路；给出 <b>Black 经验寿命模型 MTF ∝ J^−n·exp(Ea/kT)（n≈2）</b>——EM 设计规则 / 电流密度上限的源头。</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>designflow（主）/ data / harness / zhulong</b>：EM 题须固定温度、电流波形、n 与 Ea、几何/材料；与 PDN(#747)/IR-drop(#732)/Noise(#768) 合成「供电 → 电流密度 → 可靠性」链；可作「签核报告给出可复算 MTTF」的 check。</td></tr>
+    <tr><th>核验</th><td>Semantic Scholar 200（1,408）+ Crossref 200（1,296）+ DOI；OpenAlex 429；无 arXiv；PDF 因 IEEE 付费墙未取（贡献据题名 + 公认表述，未逐字核）；查重 0。</td></tr>
+  </table>
+</div>
+
+<h3 class="sec">对各线的可执行建议（r391）</h3>
+<table class="lines">
+  <tr><th>线</th><th>可执行建议</th></tr>
+  <tr><td><b>pretrain</b></td><td>① 吞吐/成本实验直接套用 Six Pitfalls 的六条陷阱：报告必须同时记录 <code>cache 配置</code>、<code>执行顺序</code>、<code>per-solved cost</code>，否则「提速/降本」可能是测量假象；② HarnessWorld 的「先预测再实测」可先用于小规模数据配比搜索（用轻量代理预测候选配方），减少真实训练试错——但须预注册代理误差阈值。</td></tr>
+  <tr><td><b>vision</b></td><td>① 在 WaveView 子集上做一次「视觉 token 预算」扫描（如 25% / 50% / 100%），预注册判据后再跑；MIRA 的连续视觉 token + IRPO 可作为方法候选；② VA-SPO 的 σ_r（policy ratio variance）可在 self-play RL 中记录并按题难度分层，检验对称 clipping 是否压制难例探索。</td></tr>
+  <tr><td><b>harness</b></td><td>① 把 Six Pitfalls 的 6 条写成 harness 评测 checklist（token≠cost / cache 是处理变量 / 记账缺失 / 顺序效应 / per-solved cost / 单套件不足）；② HarnessWorld 的「编辑→预测→只验第一步」可先在一个受限 harness 编辑空间试点，比较「穷举 vs 前瞻」的真实 GPU 小时。</td></tr>
+  <tr><td><b>data</b></td><td>① 数据流水线记录 token 用量时同步记录 <code>cache split</code> 与 <code>provider 计量口径</code>，否则无法与 zhulong 成本报告对齐；② Spec2Repo 的「1,962 capability / 16,597 tests」可作为数据侧能力覆盖统计模板：按 capability 聚合而非按样本数报覆盖。</td></tr>
+  <tr><td><b>zhulong</b></td><td>① 体温计每轮报告新增三列：<code>cache 配置</code>、<code>执行顺序</code>、<code>cost_per_solved</code>；跨 provider 时禁止用单家价目表估算；② 除 Pass@1 外增加「能力级通过率」（借鉴 Spec2Repo FCR）作为第二指标，减少「部分正确」被计为通过。</td></tr>
+  <tr><td><b>designflow</b></td><td>① 借 Spec2Repo 的「行为规格 + 空工作区 + 公共接口测试」形态造「规格→仓库」类题；判分必须用<b>独立测试集</b>，禁止用 agent 自写测试判停；② 增加跨组件 hand-off 行为断言（Spec2Repo 显示失败集中在这里）；③ 物理层可先用 #775 OPC / #776 MINIMOS 的可解析输出做真值（EPE、I-V、阈值），但须固定模型与容差。</td></tr>
+</table>
+
+<h3 class="sec">对各线的可执行建议（r392 · B 轨补充）</h3>
+<table class="lines">
+  <tr><th>线</th><th>可执行建议</th></tr>
+  <tr><td><b>pretrain</b></td><td>无（本轮经典论文均不触及预训练配方/吞吐）。</td></tr>
+  <tr><td><b>vision</b></td><td>无（本轮不涉多模态波形/视觉编码）。</td></tr>
+  <tr><td><b>harness</b></td><td>① 在综合类评测里增加两段式断言：先跑 <code>cec</code>（组合等价），再跑 <code>dsec</code>（时序等价），并记录 cut/黑盒/don't-care 口径（借 #777）；② 评测报告须显式区分 <code>infra</code> 与 <code>能力</code> 失败，EUV/EM 类物理题把「模型参数缺失」单列为不可判分。</td></tr>
+  <tr><td><b>data</b></td><td>① 互连/工艺可靠性数据入库时保留 <code>温度、电流密度、波形、Ea、n</code> 五元组（#779）；② EUV 相关样本登记 <code>波长/NA/照明/resist/掩模 3D</code> 元数据（#778），否则无法与 OPC/PSM 样本对齐。</td></tr>
+  <tr><td><b>zhulong</b></td><td>① 若引入等价/物理类题，报告口径加「<code>cec/dsec</code> 是否必过」「EM 寿命模型参数」「EUV 功率/LER」；② 这些指标不得与 Pass@1 混表，须分节呈现。</td></tr>
+  <tr><td><b>designflow</b></td><td>① 造「RTL→网表等价」题：以 #777 的 cut/heap 为基线，判分固定 cut 粒度、黑盒与 don't-care，并要求可复算的反例；② 造「互连可靠性」题：用 #779 的 Black 方程作真值，固定 J/T/波形/Ea/n，禁止只填「通过/失败」；③ 造「EUV 成像/掩模」题：用 #778 的 55–62 W、25 nm 1:1、2.7 nm LER 做量级校验，但须标注为作者自报、未复现。</td></tr>
+</table>
+
+<h3 class="sec">附录 · 本轮检索与核验</h3>
+<ul class="small">
+  <li><b>检索式（6 条，arXiv API，间隔 ≥3.2s）</b>：<code>cs.CL AND (agent OR reasoning)</code>；<code>cs.SE AND (agent OR LLM)</code>；<code>cs.LG AND ("language model" OR scaling)</code>；<code>cs.CV AND (multimodal OR vision-language)</code>；<code>cs.AI AND (agent OR "tool use")</code>；<code>cs.CL AND (instruction OR RLHF OR post-training)</code>。</li>
+  <li><b>命中</b>：单条分别 40 / 20 / 37 / 37 / 30 / 11，去重后 <b>175</b> 个候选；按 72h 窗口（≥2026-12-08）与关注领域筛出 5 篇；与 SEEN / papers.jsonl / 近 7 天 daily 比对 <b>0 命中</b>。</li>
+  <li><b>实测证据</b>：arXiv API <code>200</code> + <code>application/atom+xml; charset=utf-8</code> + 每条有 <code>published</code>；abs 5/5 <code>200</code>；PDF 5/5 <code>application/pdf</code>（496,939 / 431,094 / 426,617 / 1,973,001 / 1,361,226 B，均 &lt;5MB，仅 /tmp）。</li>
+  <li><b>B 轨核验</b>：r391 = OpenAlex 3/3 <code>200</code> + Crossref 3/3 <code>200</code> + DOI 3/3；r392 = <b>OpenAlex 当日 <code>429</code>（日额度耗尽 ⇒ 记 infra）</b>，改用 <b>Semantic Scholar 3/3 <code>200</code> + Crossref 3/3 <code>200</code> + DOI 3/3</b>（被引口径：S2 311 / 402 / 1,408，Crossref 98 / 352 / 1,296；不写 OpenAlex 估算）；6 篇均非 arXiv；PDF 付费墙未取（贡献据摘要/题名 + 公认表述，未逐字核原文，已标注）。</li>
+</ul>
+
+<footer>
+  research 线 · 双轨（A 最新论文 50% / B 经典论文 50%）· 本页自包含、离线可开 · 推荐 = 待读线索，非结论 · 所有论文数字均为作者自报、本线未复现。
+</footer>
+
+</div>
+</body>
+</html>

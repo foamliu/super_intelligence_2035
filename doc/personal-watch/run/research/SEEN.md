@@ -5804,3 +5804,8 @@
 | 2026-12-10 | 2612.13150 | Agentic-Grep: Grep-Centric Context Management with Feedback-Trained Reranking for Software Issue Localization | cs.SE | 收录 |
 | 2026-12-10 | 2612.13312 | Mathematics as a Search Space: Discovering Algorithms for Visual Token Reduction | cs.AI | 收录 |
 | 2026-12-10 | 2612.12725 | What Makes an Agent Skill Effective? | cs.AI | 收录 |
+| 2026-12-11 | 2612.15249 | HarnessWorld: Learning to Look Ahead for Efficient Recursive Self-Improvement of Agent Harnesses | cs.AI | 收录 |
+| 2026-12-11 | 2612.15434 | Six Pitfalls in Measuring the Cost of Coding Agents: Evidence from a Cross-provider Study of Code Mode | cs.SE | 收录 |
+| 2026-12-11 | 2612.14253 | Variance-Aware Sequence Policy Optimization | cs.LG | 收录 |
+| 2026-12-11 | 2612.15131 | MIRA: Multimodal Interleaved Reasoning with Adaptive Visual Tokens | cs.CV | 收录 |
+| 2026-12-11 | 2612.13254 | Spec2Repo: Benchmarking Coding Agents on Software Generation from Behavioral Specifications | cs.SE | 收录 |
