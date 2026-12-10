@@ -1,5 +1,23 @@
 # BAIZE_PRETRAIN_2B_TASK.md
 
+> ## 🔴 用户令 · 2026-12-10 · **检查 S2 以来训练指标是否正常**
+>
+> **背景**：L1 连续下降（420k 59.38% → 430k 56.38% → 440k 54.75%），需确认训练本身是否健康。S2 从 iter 350k 起跑（9src/120shard + cursor offset），当前 iter ~441k。
+>
+> **任务**：检查 S2 以来（iter 350k→441k）的训练指标，判断是否正常：
+> 1. **loss 趋势**：从 TensorBoard 或 worker log 提取 lm loss 的 avg20 趋势，看是否有异常上升或停滞。对比 S1 同期（iter 350k 附近）的 loss 水平。
+> 2. **grad norm 趋势**：是否有 spike 或持续增大。
+> 3. **NaN/skip 统计**：S2 以来累计 NaN/skip 次数。
+> 4. **LR schedule**：确认 WSD schedule 执行正确（warmup 2000 步到 peak 1e-3，当前应已 stable）。
+> 5. **S1 vs S2 loss 对比**：S1 在 iter 350k 的 loss 水平 vs S2 在 iter 350k 的 loss 水平——如果 S2 切换时 loss 跳变，说明数据分布变化大（S2 code/math 比例高）。
+>
+> **交付**：
+> - `reports/s2_training_health_check_zh.html`（中文报告，含 loss/grad-norm 趋势图 + S1/S2 对比 + 异常判断）
+> - MEMORY 一行：S2 训练健康/异常 + 关键数字
+>
+> **只读操作**：从 TB / worker log 提取数据，不影响训练。
+> **WAITING=0**：立即执行。
+
 > ## 🔴 用户令 · 2026-12-07 · **整万 ckpt 跑 L2 评测（limit=100），与 L1 同节奏**
 >
 > **背景**：S2 大幅增加了 code/math 数据（code 40% + math 20%），而 L2 六集（GSM8K/MATH/MMLU/BBH/HumanEval/MBPP）正是 code/math 能力。160k 时 L2 只有 HF 五重验证（HumanEval=15%/GSM8K=10%/MBPP=5%/BBH=3.3%/MATH=0%），此后再没跑过。现在训练已到 407k（58%），需要跟踪 L2 趋势。
