@@ -4,31 +4,31 @@
  "model": "doubao-seed-2.0-pro-cloud",
  "gate_status": "PARTIAL — PILOT/CONFIG-DRIFT",
  "gate_reason": "B4 case级负例未做(等predict收口)；B6 config-hash清单为事后补写(机制⑤在21:46晚于launch 17:48落地)。B1/B2/B3/B5 全绿。arm9曾崩溃已修复重启。",
-  "reverified_at": "2026-12-11 01:18:30 wake1234: 只读监测 predict 997/1000(arm0-9=100/97/100/100/100/100/100/100/100/100)。01:06(arm1=97)→01:18(arm1=97,+0/12min)。剩3(全django):11728运行中(etime~833s,db-wal 01:18仍在写,bun 2.7%活跃)/11734/11740。无429/无infra。B1(arm4-7 audit各100/plugin.ready各100/run_commands=0/rac deny=78/112/80/109 allow=92/113/95/134,01:18精确JSON重扫一致)/B2(arm8 audit=0)本轮01:18实扫绿;B3源码实扫绿(agent-policy-engine/index.ts:112 RAW_SHELL_TOOLS含run_commands + :1414-1418 hardcoded deny);B5绿(8ed4fee064 19:09 arm8 66前+34后均0 audit);B6追溯式(ids_sha256=a88158d2);B4 TODO等predict收口。gate仍PARTIAL — PILOT/CONFIG-DRIFT。",
+   "reverified_at": "2026-12-11 01:24:24 wake1235: 只读监测 predict 998/1000(arm0-9=100/98/100/100/100/100/100/100/100/100)。01:18(arm1=97)→01:24(arm1=98,+1/6min,11728收口)。剩2(全django):11734运行中(etime~110s,bun 8.5%活跃,db-wal 01:23:14写)/11740。无429/无infra。B1(arm4-7 audit各100/plugin.ready各100/run_commands=0/rac deny=78/112/80/109 allow=92/113/95/134)/B2(arm8 audit=0)本轮01:24实扫绿;B3源码实扫绿(agent-policy-engine/index.ts:112 RAW_SHELL_TOOLS含run_commands + :1414-1418 hardcoded deny);B5绿(8ed4fee064 19:09 arm8 66前+34后均0 audit);B6追溯式(ids_sha256=a88158d2);B4 TODO等predict收口。gate仍PARTIAL — PILOT/CONFIG-DRIFT。",
  "ETA": {
-   "measured_at": "2026-12-11 01:18:30",
-   "latest_check": {
-    "measured_at": "2026-12-11 01:18:30",
-   "per_arm_done": {
-    "arm0": 100,
-    "arm1": 97,
-    "arm2": 100,
-    "arm3": 100,
-    "arm4": 100,
-    "arm5": 100,
-    "arm6": 100,
-    "arm7": 100,
-    "arm8": 100,
-    "arm9": 100
-   },
-   "total_done": 997,
-   "total_rem": 3,
-    "active_workers": "run_single 1进程: arm1(django-11728 etime 00:13:53,bun活跃)。其余臂worker已退(DONE)。无429/无infra。并发1(django共用单一workdir串行)。",
-    "remaining_django": "11728(运行中)/11734/11740 (3条全django)",
-    "ETA_predict_point": "≈01:32 Dec11(11728已~14min活跃,1800s超时触≈01:34;再2条各~2min)",
-    "ETA_predict_opt": "01:24",
-    "ETA_predict_pes": "03:30(若11728/11734/11740多触1800s超时)"
-   },
+   "measured_at": "2026-12-11 01:24:24",
+    "latest_check": {
+     "measured_at": "2026-12-11 01:24:24",
+    "per_arm_done": {
+     "arm0": 100,
+     "arm1": 98,
+     "arm2": 100,
+     "arm3": 100,
+     "arm4": 100,
+     "arm5": 100,
+     "arm6": 100,
+     "arm7": 100,
+     "arm8": 100,
+     "arm9": 100
+    },
+    "total_done": 998,
+    "total_rem": 2,
+     "active_workers": "run_single 1进程: arm1(django-11734 etime~110s,bun 8.5%活跃,db-wal 01:23:14写)。其余臂worker已退(DONE)。无429/无infra。并发1(django共用单一workdir串行)。",
+     "remaining_django": "11734(运行中)/11740 (2条全django)",
+     "ETA_predict_point": "≈01:35 Dec11(11734已~2min活跃;再1条11740 ~2-5min)",
+     "ETA_predict_opt": "01:30",
+     "ETA_predict_pes": "03:30(若11734/11740触1800s超时)"
+    },
   "method": "两时点计数 T0=23:56:23(arm1=89) / T1=00:04:46(arm1=91) + mtime 窗口吞吐；命令: ls predictions_ablate_{a}_doubao10x100/*__*__*.json | wc -l 与 comm -23 差集反查剩余 id",
   "per_arm_done_rem": {
    "arm0": {
@@ -36,12 +36,12 @@
     "rem": 0,
     "note": "DONE (22:55:58 收口)"
    },
-   "arm1": {
-    "done": 97,
-    "rem": 3,
-    "rem_ids": "django 11728(运行中)/11734/11740 (3条全django)",
-    "last6min": 3
-   },
+    "arm1": {
+     "done": 98,
+     "rem": 2,
+     "rem_ids": "django 11734(运行中)/11740 (2条全django)",
+     "last6min": 1
+    },
    "arm2": {
     "done": 100,
     "rem": 0,
@@ -84,11 +84,11 @@
    }
   },
   "bottleneck": "arm1 (6 remaining: 全 django; 串行 1 worker 因共用单一 django_django workdir; 近期 django wall 57s~751s 偶触 1800s)",
-   "predict_complete_eta": {
-    "point": "约 2026-12-11 01:32",
-    "optimistic": "约 01:24",
-    "pessimistic": "约 03:30"
-   },
+    "predict_complete_eta": {
+     "point": "约 2026-12-11 01:35",
+     "optimistic": "约 01:30",
+     "pessimistic": "约 03:30"
+    },
   "eval_report_eta": "predict 收口后 eval_doubao_10x100.sh ~1-2h -> report ~02:30-03:30 Dec 11",
   "confirm_round_eta": "case 级负例(起1臂去 CLINE_REQUIRED_PLUGINS 跑 N case) predict 收口后 ~30-60min -> PARTIAL->VERIFIED"
  },
