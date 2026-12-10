@@ -1,6 +1,8 @@
-WAITING: 1 — **🟢 训练长跑健康(iter≈438880/700k·step~7.9s·0NaN·0OOM·.12 8×89-100%/75GB·ckpt=438000(07:28)·next10k=440000(~11:54今日·~1120步×7.9s≈2.5h)·L1 430k=56.38%·L2 430k=18.17%·L2报告已建·两autoqueue存活等440k·ETA~2027-01-03·下轮:等440k ckpt(~今日11:54)→L1+L2 eval自动触发**
+WAITING: 1 — **🟢 训练长跑健康(iter≈438930/700k·step~7.9s·0NaN·0OOM·.12 8×89-100%/75GB·ckpt=438000(07:28)·next10k=440000(~11:51今日·~1070步×7.9s≈2.35h)·L1 430k=56.38%·L2 430k=18.17%·L2报告已建·两autoqueue存活等440k·ETA~2027-01-03·下轮:等440k ckpt(~今日11:51)→L1+L2 eval自动触发**
 
-> 📋 **#169000 心跳（09:24·12-10）· ✅ 训练健康·iter≈438880/700k(master_log step 7.64-8.49s avg~7.9s·TFLOP~854-949·0NaN·0OOM·log mtime=09:23活跃)** · .12 8×89-100%/75GB(PID2011677-84·master_addr=10.239.2.12·.12=rank0/.29=rank1·train.sh PID1987411·torchrun PID2003902) · L1 autoqueue(PID3110126 alive·etime2d19h13m·等440k) · L2 autoqueue(PID2611414 alive·etime18h51m·等440k·done through 430k) · **L2报告已建**: `reports/report_pretrain_l2_hf_zh.html`（410k/420k/430k 三点六集+Avg趋势图） · ckpt=438000(07:28)·next10k=440000(~12-10 11:54·~1120步×7.9s≈2.5h) · L1 430k=56.38%·L2 430k=18.17%(gsm8k=1/math=5/humaneval=21/mbpp=0/bbh=60/mmlu=22) · S1S2 overlap=4.1850%(#5300闭合) · ETA~2027-01-03 · **下轮**:等440k ckpt(~今日11:54)→L1+L2 eval自动启动
+> 📋 **#170000 心跳（09:30·12-10）· ✅ 训练健康·iter≈438930/700k(master_log step 7.70-8.11s avg~7.9s·TFLOP~916-942·0NaN·0OOM·log mtime=09:29活跃)** · .12 8×89-100%/75GB(PID2011677-84·master_addr=10.239.2.12·.12=rank0/.29=rank1·train.sh PID1987411·torchrun PID2003902) · L1 autoqueue(PID3110126 alive·etime2d19h18m·等440k) · L2 autoqueue(PID2611414 alive·etime18h56m·等440k·done through 430k) · **L2报告已建**: `reports/report_pretrain_l2_hf_zh.html`（410k/420k/430k 三点六集+Avg趋势图） · ckpt=438000(07:28)·next10k=440000(~12-10 11:51·~1070步×7.9s≈2.35h) · L1 430k=56.38%·L2 430k=18.17%(gsm8k=1/math=5/humaneval=21/mbpp=0/bbh=60/mmlu=22) · S1S2 overlap=4.1850%(#5300闭合) · ETA~2027-01-03 · **下轮**:等440k ckpt(~今日11:51)→L1+L2 eval自动启动
+
+> 📋 **#169000 心跳（09:24·12-10）· ✅ 训练健康·iter≈438880/700k(step~7.9s·0NaN·0OOM) → 已归档
 
 > 📋 **#168000 心跳（09:16·12-10）· ✅ 训练健康·iter=438834/700k·step~7.9s·0NaN·等440k → 已归档
 
