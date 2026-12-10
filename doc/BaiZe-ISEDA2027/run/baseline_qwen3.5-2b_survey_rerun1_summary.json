@@ -1,0 +1,12 @@
+{
+  "model": "Qwen3.5-2B",
+  "label": "qwen35-2b-survey-rerun",
+  "caliber": "survey (A0_base_ragfix: has-RAG :9003 + sandbox MCP :18888 + cline harness + PreToolUse hook)",
+  "pass_rate": 0.0379746835443038,
+  "pass_count": 6,
+  "total": 158,
+  "run": 1,
+  "batch_id": "2026_1210_101701",
+  "serving": "vLLM GPU4 :8097, qwen3_coder parser, max_model_len=32768",
+  "timestamp": "2026-12-10"
+}
