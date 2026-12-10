@@ -333,6 +333,8 @@ def main():
     ap.add_argument("--out-dir", default=str(SWB_DIR / "predictions_ablate_arm9_qiming"))
     ap.add_argument("--timeout", type=int, default=1800)
     ap.add_argument("--canary", default=None, help="run single instance_id for canary test")
+    ap.add_argument("--shard-id", type=int, default=0, help="shard index (0-based)")
+    ap.add_argument("--num-shards", type=int, default=1, help="total number of shards")
     args = ap.parse_args()
 
     out_dir = Path(args.out_dir)
@@ -368,7 +370,10 @@ def main():
     else:
         ids = Path(args.ids_file).read_text().split()
 
-    log(f"total ids: {len(ids)}, out_dir: {out_dir}")
+    if args.num_shards > 1:
+        ids = [iid for idx, iid in enumerate(ids) if idx % args.num_shards == args.shard_id]
+
+    log(f"total ids: {len(ids)}, out_dir: {out_dir}, shard {args.shard_id}/{args.num_shards}")
 
     results = []
     pending = []
