@@ -1,5 +1,13 @@
 WAITING: 0
 
+> 🚀 wake#10950 2026-12-11 06:4x · **token 选择器实验运行中 · 报告 v173 一致性修正 · GPU6 占用**：
+> token 选择器实验（PID 269473, GPU6, `token_selector_experiment.py`）于 06:23 启动，当前 baseline @ 40/120（acc=75%），ETA ~3h（baseline + 9 臂 = 10 轮 × ~20min）。
+> 配置：RARS/Leverage/FPS × 5%/10%/25% · P7 targeted adapter · forward hook 零化非选中 token（保持序列长度，测信息保留）。
+> 预注册（探索性）：baseline = P7 full tokens = 82.5%，假设波形 VQA 在 ≤25% token 下保留 ≥90% 性能。
+> 报告 v173 已修正：P8 eval 状态 → ✅ 完成 · GPU6 状态 → token selector 运行中 · footer v171→v173 · 下一步计划表更新。
+> GPU：6=token selector(99%) · 7=空闲 · 0-3=sglang(不碰) · 5=vLLM posttrain(不碰)。
+> **下一步**：① token selector 完成后分析结果 + 更新报告/论文；② 方案 A/F 升级。**WAITING: 0**。
+
 > 🚀 wake#10900 2026-12-11 06:3x · **P8 GRPO 3-run eval 全部完成 · McNemar done · 论文回填 P8 行 + clean compile ✅**：
 > **P8 GRPO 3-run eval**：70.83%±0%（85/120 × 3 完全一致）· cheat_rate=0。
 > **McNemar**（113 共同题，majority vote）：vs P7 b=17 c=3 **p=0.0026 显著负**（Δ=−12.39pp）；vs P0 b=19 c=11 p=0.200 NS（Δ=−7.08pp）。

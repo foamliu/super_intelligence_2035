@@ -50,8 +50,8 @@ tr:hover{background:rgba(88,166,255,0.06)}
 
 <h1>Vision 线进展报告</h1>
 <div class="subtitle">
-  生成时间：2026-12-11 06:30（v172 · <strong>P8 GRPO 3-run eval 全部完成</strong> · 70.83%±0%（85/120 × 3 完全一致） · McNemar vs P7: b=17, c=3, <strong>p=0.0026 显著负</strong> · vs P0: b=19, c=11, p=0.200 NS · 从 P7 adapter 继续 · shaped reward · G=4 · lr=1e-5 · loss=0.0 结构限制 · adapter saved@step50/100/150/200/250/300） ·
-  <strong>token 选择器实验已启动 ✅</strong>（GPU6 · PID 269473 · RARS/Leverage/FPS · 5%/10%/25% 预算 · baseline 进行中） ·
+  生成时间：2026-12-11 06:4x（v173 · <strong>P8 GRPO 3-run eval 全部完成</strong> · 70.83%±0%（85/120 × 3 完全一致） · McNemar vs P7: b=17, c=3, <strong>p=0.0026 显著负</strong> · vs P0: b=19, c=11, p=0.200 NS · 从 P7 adapter 继续 · shaped reward · G=4 · lr=1e-5 · loss=0.0 结构限制 · adapter saved@step50/100/150/200/250/300） ·
+  <strong>token 选择器实验 🔄 进行中</strong>（GPU6 · PID 269473 · RARS/Leverage/FPS · 5%/10%/25% 预算 · baseline @ 40/120 · ETA ~3h） ·
   模型：Qwen3.5-2B（多模态 VLM） ·
   GPU：.17 GPU6-7 ·
   评测服务：:30001（基线 VQA）/ :30008（P4-selective eval） ·
@@ -652,8 +652,8 @@ tr:hover{background:rgba(88,166,255,0.06)}
   </div>
   <table>
     <tr><th>阻塞项</th><th>状态</th><th>影响</th><th>预计解除</th></tr>
-    <tr><td>P8 GRPO eval run2/3</td><td><span class="badge badge-yellow">🔄 进行中</span></td><td>run1=70.83%（85/120）· Δ=−11.67pp vs P7（82.5%）· PID 186232 · port 30011 · GPU7 · run2 @ q90/120 · 3-run eval 完成后做 McNemar vs P7/P0</td><td>~30min</td></tr>
-    <tr><td>GPU6 被 posttrain survey 占用</td><td><span class="badge badge-gray">观察</span></td><td>posttrain Llama-3.2-3B survey PID 3779493 port 8096</td><td>非 vision 线进程，不碰</td></tr>
+    <tr><td>P8 GRPO 3-run eval</td><td><span class="badge badge-green">✅ 完成</span></td><td>70.83%±0%（85/120 × 3 完全一致） · McNemar vs P7 p=0.0026 显著负 · vs P0 p=0.200 NS · 负结果照写 · 论文 P8 行已回填 + clean compile ✅</td><td>—</td></tr>
+    <tr><td>token 选择器实验</td><td><span class="badge badge-yellow">🔄 进行中</span></td><td>GPU6 · PID 269473 · RARS/Leverage/FPS · 5%/10%/25% 预算 · baseline @ 40/120 · ETA ~3h</td><td>~3h</td></tr>
     <tr><td>BaiZe-MLLM 训完</td><td><span class="badge badge-gray">等待</span></td><td>正式基座未就绪，当前用 Qwen3.5-2B 替身</td><td>未知（不在 vision 线控制内）</td></tr>
   </table>
 
@@ -663,9 +663,9 @@ tr:hover{background:rgba(88,166,255,0.06)}
     <tr><td>1</td><td><strong>✅ P7 eval 3-run 完成 + McNemar</strong>——82.5%±0% ✅ · vs P0 p=1.3e-5 ✅ · vs P6 p=0.065 NS(双尾) / p=0.033 SIG(单尾)</td><td>已完成</td><td>—</td></tr>
     <tr><td>2</td><td><strong>✅ 论文回填 P7 行</strong>——6_domain_rl.tex 表 + 叙事 + clean compile 0 undefined 0 error</td><td>已完成</td><td>—</td></tr>
     <tr><td>3</td><td><strong>✅ P8 GRPO 训练完成</strong>——300/300 steps · final reward avg10=0.8163 · loss=0.0（结构限制） · 总耗时 7.5h（27118s） · adapter saved@300</td><td>已完成</td><td>—</td></tr>
-    <tr><td>4</td><td><strong>🔄 P8 eval 3-run</strong>——run1=70.83%（85/120）· run2 进行中（q90/120）· PID 186232 · port 30011 · GPU7</td><td>进行中</td><td>~30min</td></tr>
-    <tr><td>5</td><td>P8 McNemar vs P7/P0 + 报告/论文更新（GRPO 负结果照写）</td><td>eval 完成后</td><td>~30min</td></tr>
-    <tr><td>6</td><td><strong>token 选择器实验</strong>（research 日报 12-10: arXiv:2612.13312 AI-Math-AI）——<strong>脚本就绪 ✅</strong>（RARS/Leverage/FPS · 5%/10%/25% · commit a842f86）</td><td>P8 eval 后</td><td>~半天</td></tr>
+    <tr><td>4</td><td><strong>✅ P8 eval 3-run 完成</strong>——70.83%±0%（85/120 × 3 完全一致） · 3-run 全部于 06:00 完成</td><td>已完成</td><td>—</td></tr>
+    <tr><td>5</td><td><strong>✅ P8 McNemar vs P7/P0 + 论文回填</strong>——vs P7 p=0.0026 显著负 · vs P0 p=0.200 NS · P8 行 + 叙事 + clean compile 0 undefined 0 error</td><td>已完成</td><td>—</td></tr>
+    <tr><td>6</td><td><strong>🔄 token 选择器实验</strong>（research 日报 12-10: arXiv:2612.13312 AI-Math-AI）——<strong>已启动 ✅</strong>（GPU6 · PID 269473 · RARS/Leverage/FPS · 5%/10%/25% · baseline @ 40/120 · ETA ~3h）</td><td>进行中</td><td>~3h</td></tr>
     <tr><td>7</td><td>方案 A/F 升级（HSPICE/FineSim SPICE 仿真 → 真实模拟波形 → PNG）</td><td>需 SSH 隧道 + MCP 配置前置</td><td>~半天</td></tr>
   </table>
 
@@ -681,7 +681,7 @@ tr:hover{background:rgba(88,166,255,0.06)}
     8. <strong>P4-aug 与 P4-selective 互补</strong>：P4-aug 强在 L3（80.0%）/ duty_cycle（62.5%）/ high_time_fraction（37.5%）；P4-selective 强在 L1（84.62%）/ rise_edge（77.78%）/ fall_edge（100%）——<strong>P6 合并训练验证完成</strong>。<br>
     9. 所有主结果 <span class="cheat-badge">cheat_rate = 0</span>，反作弊合规。<br>
     10. <strong>🎉 P7 targeted SFT 3-run=82.5%±0%——新高</strong>：从 P6 adapter 继续训练 2,406 条针对性数据，5 个退化技能全部回升（amplitude_pp +50pp、protocol_ack +28.56pp、amplitude_read +25pp、duty_cycle +12.5pp、high_time_fraction +12.5pp），同时保留 P6 的 TOOL_ON 增益（12 技能维持 100%）。L3 从 72.5%→87.50%（+15pp）。<strong>McNemar（pass_rate, 3-run 最终, 双尾 exact binomial）</strong>：vs P0 Δ=+10.56pp b=45 c=12 p=1.3e-5 高度显著 ✅；vs P6 Δ=+5.83pp b=9 c=2 p=0.065 双尾不显著 / 单尾 p=0.033 方向性显著。距 Oracle 87.50% 仅剩 5pp gap。<br>
-    11. <strong>下阶段方向</strong>：① P8 eval 3-run 完成后 McNemar vs P7/P0（run1=70.83% 预计负结果，照写入论文）；② token 选择器实验（arXiv:2612.13312 · 脚本就绪 ✅ · RARS/Leverage/FPS · 5%/10%/25% 预算）；③ 方案 A/F 升级（HSPICE/FineSim 真实 SPICE 仿真波形）。P8 训练完成 300/300，reward 持续震荡（0.3~1.0）无上升趋势，eval run1=70.83%（Δ=−11.67pp vs P7）——<strong>GRPO 负结果确认</strong>，将如实写入论文。当前 run2 @ q90/120 进行中。
+    11. <strong>下阶段方向</strong>：① <strong>✅ P8 GRPO 3-run eval 完成</strong>——70.83%±0%（3-run 完全一致），McNemar vs P7 p=0.0026 显著负，vs P0 p=0.200 NS——<strong>GRPO 负结果确认，已如实写入论文</strong>；② <strong>🔄 token 选择器实验进行中</strong>（GPU6 · PID 269473 · RARS/Leverage/FPS · 5%/10%/25% 预算 · baseline @ 40/120）；③ 方案 A/F 升级（HSPICE/FineSim 真实 SPICE 仿真波形）。
   </div>
 </div>
 
@@ -856,7 +856,7 @@ tr:hover{background:rgba(88,166,255,0.06)}
 </div>
 
 <div class="footer">
-  Vision 线进展报告 · 生成于 2026-12-11 05:55 · v171（P8 GRPO 训练完成 300/300 · eval run2 进行中（q90/120）· run1=70.83% · Δ=−11.67pp vs P7 · 负结果照写 · loss=0.0 结构限制 · final reward avg10=0.8163 · adapter saved@300 · PID 186232 · port 30011 · GPU7 · token 选择器实验脚本就绪 ✅ · P7 论文回填完成 ✅ · 6_domain_rl.tex P7 行+叙事+Honest status · clean compile 0 undefined 0 error · P7 eval 3-run=82.5%±0% 🎉 · McNemar vs P0 p=1.3e-5 ✅ · vs P6 p=0.065 双尾NS/单尾p=0.033 · 5 退化技能全部回升 · 全实验闭合） ·
+  Vision 线进展报告 · 生成于 2026-12-11 06:4x · v173（P8 GRPO 3-run eval 全部完成 · 70.83%±0% · McNemar vs P7 p=0.0026 显著负 · vs P0 p=0.200 NS · 负结果照写 · 论文 P8 行回填 + clean compile 0 undefined 0 error ✅ · P7 targeted SFT 82.5%±0% 🎉 · McNemar vs P0 p=1.3e-5 ✅ · token 选择器实验 🔄 进行中 GPU6 PID 269473 · 全实验 P0-P8 闭合） ·
   数据源：vision/waveform_vqa_bench/ + vision/vqa_tool/p5_runs/ + vision/vqa_tool/waveview_selftest/<br>
   遵守：负结果照写 · cheat_rate=0 · 跨口径不混比 · 证据三件套（口径+落盘+复现）
 </div>
@@ -975,11 +975,11 @@ tr:hover{background:rgba(88,166,255,0.06)}
   <p><strong>现有进程不受影响</strong>：GPU0-4（sglang/vLLM）和 GPU7（posttrain Mistral-24B，100% util）的已有 CUDA 上下文正常工作——它们在驱动状态损坏前已完成初始化。<strong>仅新 CUDA 上下文创建死锁</strong>。</p>
   <p><strong>✅ 2026-12-10 ~12:32 死锁再次恢复</strong>：<code>torch.zeros(1).cuda(6)</code> 成功返回 tensor。P7 targeted SFT 立即在 GPU7 启动（PID 3085564, <code>CUDA_VISIBLE_DEVICES=7</code>）。此前 GPU6 因 VLLM survey PID 2913375 占用 38GB 导致 OOM，改用 GPU7（4MiB 空闲）。</p>
   <table>
-    <tr><th>GPU</th><th>显存（当前）</th><th>新 CUDA init</th><th>当前状态（06:30）</th></tr>
+    <tr><th>GPU</th><th>显存（当前）</th><th>新 CUDA init</th><th>当前状态（06:4x）</th></tr>
     <tr><td>0-3</td><td>~44 GB</td><td>未测</td><td>sglang 占用（不碰）</td></tr>
-    <tr><td>4</td><td>—</td><td>未测</td><td>posttrain（不碰）</td></tr>
+    <tr><td>4</td><td>0 MiB</td><td>未测</td><td>空闲</td></tr>
     <tr><td>5</td><td>~39 GB</td><td>未测</td><td>vLLM 占用（posttrain 线 · 不碰）</td></tr>
-    <tr><td>6</td><td>0 MiB</td><td class="green"><strong>✅ 正常</strong></td><td>空闲（token 选择器实验待用）</td></tr>
+    <tr><td>6</td><td>~10 GB</td><td class="green"><strong>✅ 正常</strong></td><td><strong>token 选择器实验运行中</strong>（PID 269473 · 99% util）</td></tr>
     <tr><td>7</td><td>0 MiB</td><td class="green"><strong>✅ 正常</strong></td><td>P8 eval 已完成 · 空闲</td></tr>
   </table>
 </div>
@@ -1102,7 +1102,7 @@ tr:hover{background:rgba(88,166,255,0.06)}
 </div>
 
 <div class="card">
-  <div class="card-title">📋 下一步计划（v172 · 2026-12-11 06:30）</div>
+  <div class="card-title">📋 下一步计划（v173 · 2026-12-11 06:4x）</div>
   <table>
     <tr><th>优先级</th><th>任务</th><th>状态</th><th>阻塞</th></tr>
     <tr><td>P0</td><td>报告已交付（v102）</td><td class="green">✅ 完成</td><td>—</td></tr>
