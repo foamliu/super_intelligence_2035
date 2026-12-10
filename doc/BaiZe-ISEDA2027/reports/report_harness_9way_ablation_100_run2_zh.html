@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>9-way 消融实验报告 run2 v2（固定 100 清单 · 含 Token 采集 · 已修复 429 污染）</title>
+<title>⚠️ INVALID — 9-way 消融实验报告 run2 v2（固定 100 清单 · 含 Token 采集 · 已修复 429 污染）</title>
 <style>
 body { font-family: -apple-system, "Segoe UI", Roboto, "Noto Sans SC", sans-serif;
        max-width: 1300px; margin: 0 auto; padding: 20px; color: #222; line-height: 1.6; }
@@ -16,7 +16,22 @@ tr:nth-child(even) { background: #f4f7fa; }
 .obs { background: #e8f5e9; border-left: 4px solid #4caf50; padding: 10px 14px; margin: 10px 0; font-size: 0.9em; }
 .meta { color: #666; font-size: 0.85em; margin-bottom: 16px; }
 .tok-highlight { background: #e3f2fd; }
+</style><style>
+.invalid-watermark {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 9999;
+  background: #ff4444; color: white; text-align: center;
+  padding: 8px; font-size: 14px; font-weight: bold;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+.invalid-watermark a { color: #ffeb3b; text-decoration: underline; }
+body { padding-top: 40px !important; }
 </style></head><body>
+<div class="invalid-watermark">
+  ⚠️ INVALID / 待重跑 — 本报告的 policy 标签口径作废（arm4-7 policy 引擎从未加载、arm8 误带 policy）。
+  详见 RCA 报告：<a href="report_harness_policy_config_rca_zh.html">policy_config_rca</a>。
+  数据保留只读，不得作为论文/报告结论引用。2026-12-10。
+</div>
+
 <h1>9-way 消融实验报告 run2 v2（固定 100 清单 · 含 Token 采集）</h1>
 <div class="note" style="background:#fff3cd;border-left-color:#ffc107;font-size:1.1em">
   <strong>run2 v2：已修复 429 污染，重跑 121 case</strong>（arm0=17 arm1=14 arm2=10 arm3=11 arm4=20 arm5=21 arm6=9 arm7=16 arm8=3）。

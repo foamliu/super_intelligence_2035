@@ -1,16 +1,28 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 1
-<!-- HEALTH: 2026-12-11 05:35: 10×100 全链路闭环。gate=PARTIAL（B6 config hash 追溯式，B1-B5 全绿）。本轮发现并修复：run3 报告的 INVALID 水印被跨线 auto-commit 1a8ad96810(posttrain agent/"vision auto-commit") 用陈旧工作副本回滚覆盖，已 git checkout 375d48dcb5 恢复。无新用户令。WAITING:1=等用户令。 -->
+<!-- HEALTH: 2026-12-11 05:36: 10×100 全链路闭环。gate=PARTIAL（B6 config hash 追溯式，B1-B5 全绿）。本轮巡检发现 MEMORY 声称「run1/run2/run3 policy 结论全作废已加水印」与事实不符：实仅 run3(200)+2run汇总 2 文件有水印，另有 5 个 policy-label 报告缺 INVALID 水印，已按 run3 同款补齐（title 前缀+banner+CSS，原始内容未删）。无新用户令。WAITING:1=等用户令。 -->
 <!-- ⚠️ 历史 policy 口径作废（2026-12-10）：arm4-7 修复前 policy 引擎未加载(轴1,缺 CLINE_REQUIRED_PLUGINS)、arm8 误带 policy(轴2)。run3/run1/run2 的 policy 结论全部作废，已加 INVALID 水印。以 10×100 修复后重跑为准。RCA: reports/report_harness_policy_config_rca_zh.html（policy 根因/修复/验证 B1-B5 已 VERIFIED；机制⑤ config hash 为追溯式，见 policy_evidence_10x100.json B6） -->
 ```
 PHASE:        Phase 5 · 10×100 全链路闭环 (predict 1000 + eval 1000 + 10way 报告生成) + policy修复 B1-B5 VERIFIED / gate=PARTIAL(B6)
 已完成:       Step1 kill · Step2 policy fix · Step3 predict 1000/1000 · RCA v1/v2/v3 · 防再犯①-⑤(⑤config hash追溯式) · B1-B5全绿+B6 PARTIAL · B4 case级负例 · eval 10臂全收口 · 10way报告
-当前动作:     wake1284 05:33: 修复被跨线 auto-commit 覆盖的 run3 报告 INVALID 水印（git checkout 375d48dcb5 恢复），已 commit+push。
+当前动作:     wake1285 05:36: 补齐 5 个缺失 INVALID 水印的 policy-label 报告（run1/run2 v2/run2 v3×2/policy_ablation_analysis），已 commit+push。
 下一步:       待用户下一令（B6 launch-time config hash 绑定缺口已如实记录，供用户裁定是否需补跑）
 阻塞:         无（B6 为追溯式 config hash，非阻塞数据正确性）
 ERROR_COUNT:  0
 ```
+
+## wake1285 05:36 · 巡检发现 5 个 policy-label 报告缺 INVALID 水印，补齐
+
+- 巡检发现：MEMORY ⚠️ 行声称「run3/run1/run2 的 policy 结论全部作废，已加 INVALID 水印」，与实际不符——实仅 run3(200) 与 `reports/..._100_2run_zh.html`（两轮汇总）2 文件带水印，另有 5 个 policy-label 报告无 INVALID 水印（用户 18:5x 令「旧报告顶部加 INVALID 水印」未完全落实）：
+  1. `run/reports/report_harness_9way_ablation_run2_v3_zh.html`
+  2. `reports/report_harness_9way_ablation_100_zh.html`（run1）
+  3. `reports/report_harness_9way_ablation_100_run2_zh.html`（run2 v2）
+  4. `reports/report_harness_9way_ablation_run2_v3_zh.html`（run2 v3 副本）
+  5. `reports/report_harness_policy_ablation_analysis_zh.html`（Policy 引擎消融分析，纯 policy 结论，最危险）
+- 修复：按 run3 同款水印补齐——`<title>` 前缀 `⚠️ INVALID — ` + `<head>` 末尾注入 `.invalid-watermark` CSS + `<body>` 后注入红色 banner（RCA 链接 + 数据只读声明）；原始内容一字未删（只增不改）。
+- 复核：无新用户令（inbox RUN_ID 362 已消费；任务书 f429e12b15 已消费）；无在跑 predict/eval 进程；HEAD==origin/main。`policy_evidence_10x100.json` gate=PARTIAL（B6 追溯式）不变。
+- 落盘：本次仅提交上述 5 报告文件（`git add -- <path>`）。WAITING:1（等用户令）。
 
 ## wake1284 05:33 · 修复被跨线 auto-commit 覆盖的 run3 报告 INVALID 水印
 

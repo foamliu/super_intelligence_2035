@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Policy 引擎消融分析报告</title>
+<title>⚠️ INVALID — Policy 引擎消融分析报告</title>
 <style>
 body { font-family: -apple-system, "Segoe UI", Roboto, "Noto Sans SC", sans-serif;
        max-width: 1100px; margin: 0 auto; padding: 20px; color: #222; line-height: 1.6; }
@@ -20,7 +20,22 @@ tr:nth-child(even) { background: #f4f7fa; }
 .code { background: #f5f5f5; padding: 8px 12px; border-radius: 4px; font-family: monospace; font-size: 0.85em; margin: 8px 0; }
 .allow { color: #2e7d32; font-weight: 600; }
 .deny { color: #c62828; font-weight: 600; }
+</style><style>
+.invalid-watermark {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 9999;
+  background: #ff4444; color: white; text-align: center;
+  padding: 8px; font-size: 14px; font-weight: bold;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+.invalid-watermark a { color: #ffeb3b; text-decoration: underline; }
+body { padding-top: 40px !important; }
 </style></head><body>
+<div class="invalid-watermark">
+  ⚠️ INVALID / 待重跑 — 本报告的 policy 标签口径作废（arm4-7 policy 引擎从未加载、arm8 误带 policy）。
+  详见 RCA 报告：<a href="report_harness_policy_config_rca_zh.html">policy_config_rca</a>。
+  数据保留只读，不得作为论文/报告结论引用。2026-12-10。
+</div>
+
 <h1>Policy 引擎消融分析报告</h1>
 <div class="meta">
   生成时间：2026-12-08 ｜ 模型：deepseek-v4-flash ｜ 基准：SWE-bench Verified（固定子集 N=100）<br>
