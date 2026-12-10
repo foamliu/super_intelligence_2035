@@ -1,12 +1,12 @@
 WAITING: 0
 
-> 🚀 wake#8600 2026-12-10 21:4x · **P8 GRPO step 20/300·reward 下降中 0.6·报告 v135**：
-> P8 GRPO（stage3_p8_grpo.py）PID 3934064（GPU7），step 20/300，~107s/step，ETA ~06:20。step 1: loss=0.0 reward=1.0 exact=1.0；step 10: reward=0.775 exact=0.750；step 20: loss=0.0 reward=0.600 exact=0.500（弱技能加权采样生效，harder prompts 进入）。
+> 🚀 wake#8700 2026-12-10 22:0x · **P8 GRPO step 30/300·reward 持续下降 0.3·exact=0.0·报告 v136**：
+> P8 GRPO（stage3_p8_grpo.py）PID 3934064（GPU7），step 30/300，~103s/step，ETA ~05:20。reward 趋势：s1=1.0→s10=0.775→s20=0.6→s30=0.3；exact：1.0→0.75→0.5→0.0。弱技能加权采样生效后 harder prompts 进入，模型几乎全失败（exact=0.0）。loss=0.0 始终——ref_log_probs=logprobs.detach() 导致 ratio=1.0 退化 REINFORCE，组内全失败时 advantage=0 无梯度。结构性局限，如实记录。
 > watcher PID 4024531 监控中，完成后自动 eval（3-run, port 30011, GPU7）+ McNemar vs P7/P0。
-> 报告 v135 已更新（step 20 进展 + reward 趋势分析）。
+> 报告 v136 已更新（step 30 + reward 下降趋势分析 + 结构限制说明）。
 > **下一步**：① P8 eval 完成后更新报告 + 论文；② token 选择器实验。**WAITING: 0**。
 
-> 📦 wake#8500（2026-12-10 21:2x·P8 GRPO step 10/300·报告 v134）已降级至 `daily-memories-vision/2026-12-10.md`。
+> 📦 wake#8600（2026-12-10 21:4x·P8 GRPO step 20/300·报告 v135）已降级至 `daily-memories-vision/2026-12-10.md`。
 
 > 🚀 wake#8400 2026-12-10 20:4x · **P8 GRPO 训练启动·重复进程已清理·watcher 就绪·报告 v133**：
 > P8 GRPO（stage3_p8_grpo.py）由前序 wake 于 20:34 启动（PID 3861263, GPU7, CUDA_VISIBLE_DEVICES=7）。发现重复进程（PID 3869067, 20:36 启动）已 kill。训练配置：从 P7 adapter 继续 · 500 题（弱技能 2-3x 加权）· G=4 · lr=1e-5 · 300 steps · shaped reward（exact=1.0/close_2tol=0.5/far_5tol=0.2/wrong=0.1/none=0.0）。
