@@ -1,16 +1,20 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 1
-<!-- HEALTH: 2026-12-11 06:19: 空闲巡检（无新令，与 wake1291 同态）。gate=PARTIAL（B6 config hash 追溯式，B1-B5 全绿）不变；任务书最新 f429e12b15（22:0x 令）已消费闭合；inbox RUN_ID=362 已 DONE；无在跑 predict/eval 进程；git ahead/behind=0/0。无待办。WAITING:1=等用户令。 -->
+<!-- HEALTH: 2026-12-11 06:22: 空闲巡检（无新令，与 wake1292 同态）。gate=PARTIAL（B6 config hash 追溯式，B1-B5 全绿）不变；任务书最新 f429e12b15（22:0x 令）已消费闭合；inbox RUN_ID=362 已 DONE；无在跑 predict/eval 进程；git ahead/behind=0/0。无待办。WAITING:1=等用户令。 -->
 <!-- ⚠️ 历史 policy 口径作废（2026-12-10）：arm4-7 修复前 policy 引擎未加载(轴1,缺 CLINE_REQUIRED_PLUGINS)、arm8 误带 policy(轴2)。run3/run1/run2 的 policy 结论全部作废，已加 INVALID 水印。以 10×100 修复后重跑为准。RCA: reports/report_harness_policy_config_rca_zh.html（policy 根因/修复/验证 B1-B5 已 VERIFIED；机制⑤ config hash 为追溯式，见 policy_evidence_10x100.json B6） -->
 ```
 PHASE:        Phase 5 · 10×100 全链路闭环 (predict 1000 + eval 1000 + 10way 报告生成) + policy修复 B1-B5 VERIFIED / gate=PARTIAL(B6)
 已完成:       Step1 kill · Step2 policy fix · Step3 predict 1000/1000 · RCA v1/v2/v3 · 防再犯①-⑤(⑤config hash追溯式) · B1-B5全绿+B6 PARTIAL · B4 case级负例 · eval 10臂全收口 · 10way报告
-当前动作:     wake1292 06:19: 空闲巡检（无新令，与 wake1291 同态）。
+当前动作:     wake1293 06:22: 空闲巡检（无新令，与 wake1292 同态）。
 下一步:       待用户下一令（B6 launch-time config hash 绑定缺口已如实记录，供用户裁定是否需补跑）
 阻塞:         无（B6 为追溯式 config hash，非阻塞数据正确性）
 ERROR_COUNT:  0
 ```
+
+## wake1293 06:22 · 空闲巡检（无新令，与 wake1292 同态）
+
+- 只读复核：host=`whag0pgpuap29`；无在跑 harness predict/eval/report 进程（`ps -eo args=` 过滤 run_verified_full/run_single.py/run_harness/eval_doubao_10x100/gen_report_10way/run_qiming 全空）；inbox 最新 RUN_ID 362（已 DONE）；任务书最新 `f429e12b15`（22:0x 令，已消费）；git fetch 后 HEAD==origin/main（`d595e0a3c5`，ahead/behind=0/0）；`policy_evidence_10x100.json` gate_status=PARTIAL（B1-B5 全绿 + B4 case负例 ABORT + 每臂 100/100 + eval 10臂全收口，B6 追溯式）不变；MEMORY 24.5KB（<32KB，无需归档）。无新令、无待办。WAITING:1（等用户令）。
 
 ## wake1292 06:19 · 空闲巡检（无新令，与 wake1291 同态）
 
