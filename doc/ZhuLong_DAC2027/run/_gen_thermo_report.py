@@ -64,6 +64,7 @@ ROUND_META = {
     40: ("12-10 16:35", "fcb45b6c3"),  # 正常温度计循环 · 16.70% · MIXED
     41: ("12-10 17:47", "f2e4166f2"),  # VOID·额度耗尽·仅 21/500 judged·infra(铁律2)·不拼接不计入
     42: ("12-11 00:58", "fc3383a01"),  # 正常温度计循环 · 17.35% · CLEAN（Lite-500 check.py 总哈希不变·0 Lite-500 live_eval 行·0 FUSE）
+    43: ("12-11 06:13", "f56fe577d16b"),  # 正常温度计循环 · 17.31% · MIXED（21 commit 中 8 触及 Lite-500 判分·4 改 check.py·designflow forge-fix）·r43 vs r42 McNemar p=1.0 无漂移
 }
 
 def count_status(r):

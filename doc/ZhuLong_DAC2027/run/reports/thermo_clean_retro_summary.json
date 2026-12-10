@@ -512,6 +512,19 @@
       "old_status": "CLEAN",
       "new_status": "CLEAN",
       "note": "r42 收口 17.35%(85/490)·CLEAN(Lite-500 check.py 总哈希 baseline==HEAD·0 Lite-500 live_eval 行·0 FUSE)·doubao-pro·r42 vs r40(上一完整轮) McNemar p=0.7608 无漂移(b=20/c=23)·r41 VOID 额度耗尽故对比 r40"
+    },
+    {
+      "round": 43,
+      "start_commit": "302df3817",
+      "end_commit": "f56fe577d16b",
+      "start_ts": "2026-12-11T01:18:00+08:00",
+      "end_ts": "2026-12-11T06:13:00+08:00",
+      "total_commits": 21,
+      "lite_touch_commits": 8,
+      "le_lite_count": 0,
+      "old_status": "MIXED",
+      "new_status": "MIXED",
+      "note": "r43 收口 17.31%(85/491)·MIXED(21 commit 中 8 触及 Lite-500 判分·4 改 check.py·designflow forge-fix RailCollapseCheck/RedhawkGenInputs/PortCatch/AetherCellInstPatternBuild/RandStimVecFix/PkgVarPassDutTb)·0 FUSE·doubao-pro·r43 vs r42 McNemar p=1.0000(b=21/c=21 完美对称 无漂移)·9 ERROR 全 early exit(6 在 A)·0 new ERROR vs r42"
     }
   ],
   "clean_count": 5,
