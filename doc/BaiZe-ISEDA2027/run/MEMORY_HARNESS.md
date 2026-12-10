@@ -1,20 +1,32 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-<!-- HEALTH: Phase 0 DONE (report 36ef9e7c91). Phase 1 Qiming batch 200 RUNNING with 3 workers: W1 personal key (port 9108, PID 3179291, 22/200 done 21 non-empty), W2 project key (port 9100, PID 1157122, on django pk-default case), W3 project key (port 9101, PID 1157124, on django from_db_value case). No 429. Token: 37.2M total (personal ~13.7M/100M=13.7%, project ~23.5M/500M=4.7%). Mean 1.69M tok/case. ETA ~22:00 tonight. Next: monitor → 18:30 scale to 7 arms → 200/200 → eval → 10×200 report. -->
+<!-- HEALTH: Phase 0 DONE (report 36ef9e7c91). Phase 1 Qiming batch 200 RUNNING with 3 workers: W1 personal key (port 9108, PID 3179291, 25/200 done 24 non-empty), W2 project key (port 9100, PID 1157122), W3 project key (port 9101, PID 1157124). No 429. Token: 37.9M total (personal ~13.7M/100M=13.7%, project ~24.3M/500M=4.9%). Mean 1.52M tok/case. ETA ~17:50 at 3 workers, faster if scaled at 18:30. Next: monitor → 18:30 scale to 7 arms → 200/200 → eval → 10×200 report. -->
 ```
-PHASE:        Phase 1 Qiming batch 200 running (22/200 done, 3 workers active — personal + project key)
-已完成:       9×200 report committed (36ef9e7c91, verified on remote) · canary PASSED · 22 predictions (21 non-empty + 1 ability_fail astropy-13579) · 10-way report script prepared (gen_report_10way_200.py, commit fbbee141f4) · run_qiming_predict.py multi-worker ready · case list split W2(100)/W3(94)
-当前动作:     wake1172 12:52: All 3 workers alive — W1 (port 9108 personal, PID 3179291→3093057 bun, ~2h, on astropy-14539 running pytest to verify fix, subprocess active), W2 (port 9100 project, PID 1157122→3279318 bun, 15s, on django pk-default case, just started), W3 (port 9101 project, PID 1157124→3151211 bun, 124s, on django from_db_value case). No 429. CPU/mem clean (all <2% CPU, <60MB RSS). Token: personal 13.7%/100M, project 4.7%/500M. Daytime 3-arm config. 22 cases done, mean 1.69M tok/case.
+PHASE:        Phase 1 Qiming batch 200 running (25/200 done, 3 workers active — personal + project key)
+已完成:       9×200 report committed (36ef9e7c91, verified on remote) · canary PASSED · 25 predictions (24 non-empty + 1 ability_fail astropy-13579) · 10-way report script prepared (gen_report_10way_200.py, commit fbbee141f4) · run_qiming_predict.py multi-worker ready · case list split W2(100)/W3(94)
+当前动作:     wake1175 13:00: All 3 workers alive — W1 (port 9108 personal, PID 3179291→3511375 bun, 54s, on astropy quantity_input decorator case), W2 (port 9100 project, PID 1157122→3279318 bun, 244s, on django pk-default case), W3 (port 9101 project, PID 1157124→3151211 bun, 353s, on django from_db_value case). No 429 (0 actual HTTP 429 in debug log). CPU/mem clean. Token: personal 13.7%/100M, project 4.9%/500M. Daytime 3-arm config. 25 cases done, mean 1.52M tok/case. Recent throughput ~3 cases/5min.
 下一步:       monitor 3 workers (5min sliding 429 check) → 18:30 scale to 7 arms (project 6 + personal 1) → 200/200 → eval (workers=8) → gen_report_10way_200.py → 10×200 report → commit+push
 阻塞:         无
 ERROR_COUNT:  0
 ```
 
-## wake1172 12:52 · 3 workers healthy, 22/200 done (21 non-empty), no 429, CPU/mem clean
+## wake1175 13:00 · 3 workers healthy, 25/200 done (24 non-empty), no 429, CPU/mem clean
 
 - **Phase 0 COMPLETE** (unchanged): 9×200 report committed (36ef9e7c91), verified on remote.
-- **Phase 1 Qiming batch RUNNING — 3 workers** (all alive, confirmed via `ps` + `pstree`):
+- **Phase 1 Qiming batch RUNNING — 3 workers** (all alive, confirmed via `ps -eo`):
+  - **W1** (PID 3179291→3511375 bun, port 9108 personal key, full 200 list): **~16 cases done** (15 OK + 1 ability_fail astropy-13579). Running ~2h. On astropy quantity_input decorator case (54s in). Active.
+  - **W2** (PID 1157122→3279318 bun, port 9100 project key, 100 cases): **~5 cases done**. 244s into django pk-default case. Active.
+  - **W3** (PID 1157124→3151211 bun, port 9101 project key, 94 cases): **~5 cases done**. 353s into django from_db_value case. Active.
+  - **No 429**: grep for actual HTTP 429 in gw_proxy_debug.log = 0 hits. gw_proxy logs show only ConnectionResetError (normal client disconnect).
+  - Token budgets: personal 13.7%/100M ✅, project 4.9%/500M ✅. Total 37.9M across 25 cases.
+  - CPU: all harness <1% (I/O bound). Memory: all <60MB RSS. Clean.
+  - **Prediction quality**: 25 total (24 non-empty + 1 empty ability_fail). Correct schema (instance_id + model_patch + usage). Mean 1.52M tok/case.
+  - **ETA**: 175 remaining. Recent throughput ~3 cases/5min = ~36 cases/h at 3 workers. Daytime until 18:30 (~5.5h): ~198 cases capacity → should finish ~17:50. If not done by 18:30, scale to 7 workers for faster completion.
+- **Phase 2 prep**: 10-way report script `gen_report_10way_200.py` committed (fbbee141f4). Ready once batch+eval complete.
+- **Next**: monitor 3 workers → 18:30 scale to 7 arms if not done → 200/200 → eval (workers=8) → `python3 gen_report_10way_200.py` → 10×200 report → commit+push
+
+## wake1172 12:52 · 3 workers healthy, 22/200 done (21 non-empty), no 429, CPU/mem clean
   - **W1** (PID 3179291→3093057 bun, port 9108 personal key, full 200 list): **~14 cases done** (13 OK + 1 ability_fail astropy-13579). Running ~2h, ~13.7M/100M tok = 13.7%. On astropy-14539, running pytest via bash→python3 to verify fix (subtree active: bun→bash→python3+tail). Not stuck — in test-execution phase (no API calls during test run, explains 9108 log staleness since 12:35).
   - **W2** (PID 1157122→3279318 bun, port 9100 project key, 100 cases): **~4 cases done**. 15s into new case (django pk-default with explicit pk). Active.
   - **W3** (PID 1157124→3151211 bun, port 9101 project key, 94 cases): **~4 cases done** (incl django-13933, django-13128, django-13964). 124s into django from_db_value case. Active.
