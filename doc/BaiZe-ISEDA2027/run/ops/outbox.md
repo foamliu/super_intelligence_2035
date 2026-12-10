@@ -11828,3 +11828,136 @@ rc=1
 }
 === DONE 359 | 2026-12-10 21:23:49 ===
 ```
+
+---
+
+## RUN_ID 359 · 2026-12-10 21:23:55 · host=`whag0pgpuap12` · exit=0
+
+**命令**
+```bash
+set -u
+echo "[host] $(hostname) $(date '+%F %T')"
+CFG=$HOME/.config/opencode/opencode.json
+echo "== [1] opencode config (REDACTED) =="
+python3 - <<'PY'
+import json, os
+p = os.path.expanduser('~/.config/opencode/opencode.json')
+try:
+    d = json.load(open(p))
+except Exception as e:
+    print('ERR', e); raise SystemExit
+def red(o):
+    if isinstance(o, dict):
+        return {k: ('***' if any(s in k.lower() for s in ('key','token','secret','password')) else red(v)) for k, v in o.items()}
+    if isinstance(o, list):
+        return [red(x) for x in o]
+    return o
+print(json.dumps(red(d), indent=1)[:3500])
+PY
+echo "== [2] models =="
+timeout 25 opencode models 2>&1 | head -30
+echo "== [3] MODEL line =="
+grep -n '^MODEL=' /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/baize_harness_loop.sh 2>/dev/null
+echo "== [4] canary =="
+for M in agi/deepseek-v4-pro-cloud agi-gateway/deepseek-v4-pro-cloud; do
+  echo "-- $M --"
+  out=$(env -u http_proxy -u https_proxy -u HTTP_PROXY -u HTTPS_PROXY timeout -k 5 75 nice -n 19 opencode run --auto -m "$M" "只回复 PONG" </dev/null 2>&1); rc=$?
+  echo "rc=$rc"
+  printf '%s\n' "$out" | tail -4 | cut -c1-180
+done
+echo "=== DONE 359 | $(date '+%F %T') ==="
+```
+
+**输出**
+```
+[host] whag0pgpuap12 2026-12-10 21:23:56
+== [1] opencode config (REDACTED) ==
+{
+ "$schema": "https://opencode.ai/config.json",
+ "provider": {
+  "agi-gateway": {
+   "npm": "@ai-sdk/openai-compatible",
+   "name": "AGI Gateway (Cline)",
+   "options": {
+    "baseURL": "http://agi-gateway.cxmt.com/cloud/v1",
+    "apiKey": "***",
+    "headers": {
+     "api-key": "***"
+    }
+   },
+   "models": {
+    "deepseek-v4-pro-cloud": {
+     "name": "DeepSeek V4 Pro (cloud)",
+     "reasoning": true,
+     "tool_call": true
+    },
+    "deepseek-v4-pro-fp4": {
+     "name": "DeepSeek V4 Pro (fp4)",
+     "reasoning": true,
+     "tool_call": true
+    },
+    "glm-5.2": {
+     "name": "GLM 5.2",
+     "reasoning": true,
+     "tool_call": true
+    }
+   }
+  }
+ },
+ "model": "agi-gateway/deepseek-v4-pro-cloud",
+ "mcp": {
+  "cimi": {
+   "type": "remote",
+   "url": "http://10.239.2.29:8092/mcp",
+   "enabled": true
+  }
+ }
+}
+== [2] models ==
+opencode/big-pickle
+opencode/deepseek-v4.1-flash-free
+opencode/flint-v1.1-free
+opencode/hy4-flash-free
+opencode/iceman-free
+opencode/mimo-v2.6-flash-free
+opencode/muse-ember-1.1-free
+opencode/nemotron-3.5-lightning-free
+opencode/nemotron-3.5-super-vl-free
+opencode/seaglass-alpha-free
+opencode/subq-savant-1.4-free
+opencode/tidepool-alpha-free
+opencode/tinsel-alpha-free
+agi-gateway/deepseek-v4-pro-cloud
+agi-gateway/deepseek-v4-pro-fp4
+agi-gateway/glm-5.2
+openai/gpt-5.2
+openai/gpt-5.2-fast
+openai/gpt-5.2-flex
+openai/gpt-5.2-pro
+openai/gpt-5.4
+openai/gpt-5.4-fast
+openai/gpt-5.4-flex
+openai/gpt-5.4-mini
+openai/gpt-5.4-mini-fast
+openai/gpt-5.4-mini-flex
+openai/gpt-5.4-pro
+openai/gpt-5.5
+openai/gpt-5.5-fast
+openai/gpt-5.5-flex
+== [3] MODEL line ==
+36:MODEL="agi/glm-5.2"                 # 编排模型（.29 opencode config 的 provider 名 = agi；.12 是 agi-gateway，pretrain/data 在 .12 跑用 agi-gateway/glm-5.2）
+== [4] canary ==
+-- agi/deepseek-v4-pro-cloud --
+rc=1
+    "message": "Unexpected server error. Check server logs for details.",
+    "ref": "err_ae5b04cc"
+  }
+}
+-- agi-gateway/deepseek-v4-pro-cloud --
+rc=0
+[0m
+> build · deepseek-v4-pro-cloud
+[0m
+PONG
+=== DONE 359 | 2026-12-10 21:24:12 ===
+```
