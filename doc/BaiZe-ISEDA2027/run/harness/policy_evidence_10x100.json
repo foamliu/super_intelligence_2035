@@ -1,17 +1,17 @@
 {
-  "generated": "2026-12-10 23:56:00",
+  "generated": "2026-12-11 00:04:00",
   "run_tag": "doubao10x100",
   "model": "doubao-seed-2.0-pro-cloud",
   "gate_status": "PARTIAL — PILOT/CONFIG-DRIFT",
   "gate_reason": "B4 case级负例未做(等predict收口)；B6 config-hash清单为事后补写(机制⑤在21:46晚于launch 17:48落地)。B1/B2/B3/B5 全绿。arm9曾崩溃已修复重启。",
-  "reverified_at": "2026-12-10 23:56:23 wake1221: 只读监测 predict 989/1000(arm1=89; 23:32:22后24min无新增, 2 worker各占慢题 django-11451已27.2min/astropy-8872已23.2min 均未超1800s)。B1/B2/B3/B5 复扫原样 GREEN(arm4-7 zhulong_policy audit=100×4共400全refer doubao10x100+plugin.ready+run_commands attempt=0+deny>0; arm8 audit=0[cline_policy 393个全旧run1/run2, 0个refer doubao10x100]; 源码 agent-policy-engine/index.ts:112 RAW_SHELL_TOOLS含run_commands + :1414 硬编码deny + helpers.ts:133/tool-utils.ts:16 复核)。B4 仍 TODO 等 predict 收口。gate 仍 PARTIAL — PILOT/CONFIG-DRIFT。",
+  "reverified_at": "2026-12-11 00:04:46 wake1222: 只读监测 predict 991/1000(arm1=91; astropy已清空 8872于00:02:26触1800s收口+django-11451于23:58:22触1800s收口)。B1/B2 复扫原样 GREEN(arm4-7 zhulong_policy audit=100/100/100/100全refer doubao10x100; arm8 audit=0[cline_policy 393个全旧run1/run2, 0个refer doubao10x100])。B3/B5 原样绿。B4 仍 TODO 等 predict 收口。gate 仍 PARTIAL — PILOT/CONFIG-DRIFT。",
   "ETA": {
-    "measured_at": "2026-12-10 23:56:23",
+    "measured_at": "2026-12-11 00:04:46",
     "latest_check": {
-      "measured_at": "2026-12-10 23:56:23 (wake1221 只读监测+复扫 B1/B2/B3/B5)",
+      "measured_at": "2026-12-11 00:04:46 (wake1222 只读监测+复扫 B1/B2)",
       "per_arm_done": {
         "arm0": 100,
-        "arm1": 89,
+        "arm1": 91,
         "arm2": 100,
         "arm3": 100,
         "arm4": 100,
@@ -21,18 +21,18 @@
         "arm8": 100,
         "arm9": 100
       },
-      "total_done": 989,
-      "total_rem": 11,
-      "delta_vs_23_49": "arm1 维持 89 (23:32:22 后 24min 无新增; 2 worker 各占慢题 django-11451 27.2min/astropy-8872 23.2min, 均 <1800s 超时)。总剩 11 (全 arm1)。",
-      "active_workers": "run_single 2 进程: arm1x2 (django-11451 etime 27:15≈1635s 触1800s于~23:58 + astropy-8872 etime 23:11≈1391s 触1800s于~00:02; 各带 1 bun cline 子进程 2.2%/2.3% CPU 未卡死)。其余臂 worker 已退(DONE)。无 429 风暴/无 infra。",
+      "total_done": 991,
+      "total_rem": 9,
+      "delta_vs_23_56": "arm1 89->91(+2); astropy-8872 于 00:02:26 触 1800s 收口、django-11451 于 23:58:22 触 1800s 收口。astropy 全部清空，总剩 9 (全 arm1, 全 django)。",
+      "active_workers": "run_single 1 进程: arm1 (django-11477 etime ~5.4min, bun 子进程 3.4% CPU 未卡死)。其余臂 worker 已退(DONE)。无 429 风暴/无 infra。关键: django 全部共用单一 django_django workdir ⇒ run_verified_full 对同 repo 用例串行化调度，astropy 清空后无跨 workdir 并行，并发 2->1 (串行调度，非卡死)。",
       "per_arm_rate_60min": {
-        "arm1": "23:49:31(89)->23:56:23(89)=+0/7min(2 worker 各占慢题)。23:32:22 后 24min 0 新增。剩 11 = 1 astropy(8872 运行中) + 10 django(11451 运行中/11477/11490/11532/11551/11555/11603/11728/11734/11740)",
+        "arm1": "23:56:23(89)->00:04:46(91)=+2/~8.4min(2 worker 各占慢题各触 1800s)。现 1 worker 串行 9 django。剩 9 = django 11477(运行中)/11490/11532/11551/11555/11603/11728/11734/11740",
         "arm2": "DONE"
       },
-      "arm1_last_file": "2026-12-10 23:32:22 astropy-8707 (此后 24min 无新增，2 worker 各占慢题未超 1800s)",
-      "predict_complete_eta_refined": "点估计约 00:15 Dec 11 (arm1 最后); 乐观约 00:10 (django-11451 触 1800s 于 ~23:58、astropy-8872 触 1800s 于 ~00:02 后 9 django ~3min/条/2worker ~14min); 悲观约 01:00 (若剩余 django 再出慢题或触超时)。较上轮不变(24min 零新增)。"
+      "arm1_last_file": "2026-12-11 00:02:26 astropy-8872 (触 1800s 收口; 此后仅 django 串行)",
+      "predict_complete_eta_refined": "点估计约 00:50 Dec 11 (arm1 最后); 乐观约 00:35 (9 django 全 ~3min/条串行); 悲观约 01:30 (若 2-3 条 django 再触 1800s 超时)。较上轮 00:15 显著推迟(并发 2->1 + 慢题各触 1800s)。"
     },
-    "method": "两时点计数 T0=23:13:02(arm1=80) / T1=23:18:52(arm1=82) + mtime 窗口吞吐；命令: ls predictions_ablate_{a}_doubao10x100/*__*__*.json | wc -l (arm9 目录名 ablate_arm9) 与 find ... -mmin -20",
+    "method": "两时点计数 T0=23:56:23(arm1=89) / T1=00:04:46(arm1=91) + mtime 窗口吞吐；命令: ls predictions_ablate_{a}_doubao10x100/*__*__*.json | wc -l 与 comm -23 差集反查剩余 id",
     "per_arm_done_rem": {
       "arm0": {
         "done": 100,
@@ -40,10 +40,10 @@
         "note": "DONE (22:55:58 收口)"
       },
       "arm1": {
-        "done": 89,
-        "rem": 11,
-        "rem_ids": "astropy 8872 (1条, 运行中) + django 11451(运行中)/11477/11490/11532/11551/11555/11603/11728/11734/11740 (10条)",
-        "last60min": 14
+        "done": 91,
+        "rem": 9,
+        "rem_ids": "django 11477(运行中)/11490/11532/11551/11555/11603/11728/11734/11740 (9条全django)",
+        "last60min": 11
       },
       "arm2": {
         "done": 100,
@@ -86,13 +86,13 @@
         "note": "DONE(22:34收口)"
       }
     },
-    "bottleneck": "arm1 (11 remaining: 1 astropy 8872 + 10 django; 2 worker; 当前 2 worker 各被慢题 django-11451 14.3min / astropy-8872 10.3min 占用)",
+    "bottleneck": "arm1 (9 remaining: 全 django; 串行 1 worker 因共用单一 django_django workdir; 近期 django wall 57s~751s 偶触 1800s)",
     "predict_complete_eta": {
-      "point": "约 2026-12-11 00:15 (arm1 最后完成)",
-      "optimistic": "约 2026-12-11 00:10 (django-11451 ~23:58 触 1800s + astropy-8872 ~00:02 收口后 9 django ~3min/条/2worker)",
-      "pessimistic": "约 2026-12-11 01:00 (剩余 django 中再出现慢题或触 1800s 超时)"
+      "point": "约 2026-12-11 00:50 (arm1 最后完成)",
+      "optimistic": "约 2026-12-11 00:35 (9 django 全 ~3min/条串行)",
+      "pessimistic": "约 2026-12-11 01:30 (2-3 条 django 再触 1800s 超时)"
     },
-    "eval_report_eta": "predict 收口后 eval_doubao_10x100.sh ~1-2h -> report ~02:00-03:00 Dec 11",
+    "eval_report_eta": "predict 收口后 eval_doubao_10x100.sh ~1-2h -> report ~02:30-03:30 Dec 11",
     "confirm_round_eta": "case 级负例(起1臂去 CLINE_REQUIRED_PLUGINS 跑 N case) predict 收口后 ~30-60min -> PARTIAL->VERIFIED"
   },
   "evidence": {
