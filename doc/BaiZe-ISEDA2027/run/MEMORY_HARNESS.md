@@ -1,28 +1,28 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-10 14:05:58)
-<!-- HEALTH: Phase 0 DONE (report 36ef9e7c91). Phase 1 Qiming batch 200 RUNNING: 31/200 done. W1 (PID 3179291→2800701 bun, port 9108 personal key) HEALTHY — ~1115s into django-10554. gw_proxy 9108 (PID 94920) HTTP 200, 11 calls in last 10min (last 14:02:17). Project key 429 (recovers ~15:00, "wait 57min35s"). Personal key ~17M/100M=17%. Next: monitor W1 → ~15:00 project key recovers → restart 2 project workers (3 arms daytime) → 18:30 scale to 7 arms → 200/200 → eval → 10×200 report. -->
+> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-10 14:19:05)
+<!-- HEALTH: Phase 0 DONE (report 36ef9e7c91). Phase 1 Qiming batch 200 RUNNING: 32/200 done. W1 (PID 3179291→900945 bun, port 9108 personal key) HEALTHY — ~70s into new case (django query syntax). django-10554 TIMED OUT (1920s, 1.79M tok, 56 calls, empty patch = ability_fail). gw_proxy 9108 (PID 94920) HTTP 200. Project key 429 (recovers ~15:01, "wait 53min"). Personal key ~19M/100M=19%. Cleaned 4 stale gw_proxy (9102/9103/9104/9106). Next: ~15:01 project key recovers → restart 2 project workers (3 arms daytime) → 18:30 scale to 7 arms → 200/200 → eval → 10×200 report. -->
 ```
-PHASE:        Phase 1 Qiming batch 200 running (31/200 done, 1 worker — personal key; project key 429 until ~15:00)
-已完成:       9×200 report committed (36ef9e7c91, verified on remote) · canary PASSED · 31 predictions (30 non-empty + 1 ability_fail astropy-13579) · 10-way report script prepared (gen_report_10way_200.py, commit fbbee141f4) · run_qiming_predict.py multi-worker ready
-当前动作:     wake1183 14:02: W1 (PID 3179291→2800701, port 9108 personal key) healthy — ~1115s into django-10554. gw_proxy 9108 confirmed working (11 calls in last 10min, last at 14:02:17). Project key still 429 (curl: "等待57分钟35秒" → ~15:00). Personal key ~17M/100M=17%.
-下一步:       monitor W1 → ~15:00 project key recovers → restart gw_proxy 9100/9101 + 2 project workers (3 arms daytime per 09:3x user令) → 18:30 scale to 7 arms → 200/200 → eval (workers=8) → gen_report_10way_200.py → 10×200 report → commit+push
-阻塞:         无（W1 正常运行；项目 key 429 按协议停项目臂，~15:00 恢复后重启）
+PHASE:        Phase 1 Qiming batch 200 running (32/200 done, 1 worker — personal key; project key 429 until ~15:01)
+已完成:       9×200 report committed (36ef9e7c91, verified on remote) · canary PASSED · 32 predictions (30 non-empty + 2 ability_fail/timeout) · 10-way report script prepared (gen_report_10way_200.py, commit fbbee141f4) · run_qiming_predict.py multi-worker ready · cleaned 4 stale gw_proxy
+当前动作:     wake1184 14:17: django-10554 timed out (1920s, 1.79M tok, 56 API calls, empty patch). W1 now on next case (PID 900945, ~70s in, django query syntax). gw_proxy 9108 (PID 94920) HTTP 200, active upstream connection. Project key 429 (curl: "等待53分钟" → ~15:01). Personal key ~19M/100M=19%.
+下一步:       monitor W1 → ~15:01 project key recovers → restart gw_proxy 9100/9101 + 2 project workers (3 arms daytime per 09:3x user令) → 18:30 scale to 7 arms → 200/200 → eval (workers=8) → gen_report_10way_200.py → 10×200 report → commit+push
+阻塞:         无（W1 正常运行；项目 key 429 按协议停项目臂，~15:01 恢复后重启）
 ERROR_COUNT:  0
 ```
 
-## wake1183 14:02 · W1 healthy (31/200), django-10554 in progress (~1115s), project key 429 (~15:00), 11 API calls in last 10min
+## wake1184 14:17 · W1 healthy (32/200), django-10554 timed out, new case started, project key 429 (~15:01)
 
 - **Phase 0 COMPLETE** (unchanged): 9×200 report committed (36ef9e7c91), verified on remote.
 - **Phase 1 Qiming batch — 1 worker active**:
-  - **W1** (PID 3179291→2800701 bun, port 9108 personal key, full 200 list): HEALTHY. ~11286s runtime (~3.1h). Bun child PID 2800701 ~1115s into django-10554 (queryset ordering with union). gw_proxy 9108 (PID 94920) HTTP 200, confirmed active: 11 API calls in last 10min (13:54–14:02), last call 14:02:17 (48K tok). 31/200 done (30 non-empty + 1 ability_fail astropy-13579).
-  - **Project key**: still 429 — curl returns "额度用完，等待57分钟35秒" → recovers ~15:00. Per user protocol: project key 429 → stop project arms → personal key only.
-  - **Token**: total 46.9M across 31 predictions (personal ~17M + project ~30M pre-429). Mean 1.51M tok/case. Personal key ~17M/100M=17% (plenty of budget).
+  - **W1** (PID 3179291→900945 bun, port 9108 personal key, full 200 list): HEALTHY. django-10554 timed out at 1920s (timeout=1800+120). Prediction saved: empty patch, 1.79M tok, 56 API calls = ability_fail/timeout. New bun child (PID 900945, ~70s) now on next case (django query syntax error). gw_proxy 9108 (PID 94920) HTTP 200, active upstream connection to gateway. 32/200 done (30 non-empty + 2 ability_fail/timeout).
+  - **Project key**: still 429 — curl returns "额度用完，等待53分钟" → recovers ~15:01. Per user protocol: project key 429 → stop project arms → personal key only.
+  - **Token**: total 48.7M across 32 predictions (personal ~19M + project ~30M pre-429). Mean 1.52M tok/case. Personal key ~19M/100M=19% (plenty of budget).
   - **gw_proxy 9100/9101**: dead (killed earlier when 429 hit). Need restart when project key recovers.
-  - **Stale gw_proxy**: 4 old harness_work proxies (PIDs 3336741/3336785/3336819/3336849, ~10h old, ports 9102/9103/9104/9106) — leftover from 9-arm run, harmless.
-  - **ETA**: 169 remaining. Personal-only daytime (~10 cases/h): by 15:00 ~10 more → ~41 done. If project key recovers 15:00: 3 arms 15:00-18:30 (~3.5h × ~30/h) → ~105 more → ~146 done by 18:30. Night 7-arm: ~54 remaining → finish ~20:30.
-- **Next**: monitor W1 → ~15:00 restart project gw_proxy 9100/9101 + 2 project workers (3 arms daytime) → 18:30 scale to 7 arms → 200/200 → eval → 10×200 report
+  - **Stale gw_proxy**: CLEANED — killed 4 old harness_work proxies (PIDs 3336741/3336785/3336819/3336849, ports 9102/9103/9104/9106) at 14:15.
+  - **ETA**: 168 remaining. Personal-only daytime (~10 cases/h): by 15:01 ~8 more → ~40 done. If project key recovers 15:01: 3 arms 15:01-18:30 (~3.5h × ~30/h) → ~105 more → ~145 done by 18:30. Night 7-arm: ~55 remaining → finish ~20:30.
+- **Next**: monitor W1 → ~15:01 restart project gw_proxy 9100/9101 + 2 project workers (3 arms daytime) → 18:30 scale to 7 arms → 200/200 → eval → 10×200 report
 
 ## wake1181 13:45 · W1 healthy (31/200), django-10097 done, project key 429 (~15:00), token 46.9M total
 
