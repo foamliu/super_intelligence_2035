@@ -5,9 +5,9 @@
 
 WAITING: 0
 
-> 🟢 **wake1420（2026-12-10 09:0x · 心跳 · 全量复验 PASS · GPU4-5 FREE · 隧道/RAG/MCP UP · loop PID 1492310 存活 · 无活跃任务 · 主线阻塞 pretrain ckpt ETA≈2027-01-03）**：全量复验：loop✅(PID1492310,etimes~60081s)/GPU4=0MiB FREE✅/GPU5=4MiB FREE✅/RAG:9003=404✅/MCP:18888=404✅/tunnel:3333=SSH OK→hfeg0tedaap02✅。git pull→5004e3803c(origin/main, data heartbeat)。ops inbox RUN_ID 357(SSH probe .12→.17)非本线任务。**状态不变：所有活跃令闭合，无活跃任务。**
+> 🟢 **wake1421（2026-12-10 08:35 · 心跳 · 全量复验 PASS · GPU4-5 FREE · 隧道/RAG/MCP UP · loop PID 1492310 存活 · 无活跃任务 · 主线阻塞 pretrain ckpt ETA≈2027-01-03）**：全量复验：loop✅(PID1492310,etimes~60345s)/GPU4=0MiB FREE✅/GPU5=4MiB FREE✅/RAG:9003=404✅/MCP:18888=404✅/tunnel:3333=SSH OK→hfeg0tedaap02✅。git fetch→9f6735c405(origin/main, data heartbeat: pretrain iter~438k/700k step~7.91s)。ops inbox RUN_ID 357/356(SSH probe+cleanup,非本线)。⚠ git working tree 有冲突(MEMORY_DATA.md/MEMORY_PRETRAIN_2B.md UU,别线文件不碰),用纯对象库法提交。**状态不变：所有活跃令闭合，无活跃任务。**
 
-> 📦 **wake1383-1419（2026-12-10 00:3x–08:42 · 多轮心跳 · 全量复验 PASS · 均已被取代）**→ 要点：GPU4-5 FREE；tunnel/RAG/MCP UP；pretrain iter~437-438k；2-10B survey 全闭合(wake1358)；状态不变。
+> 📦 **wake1383-1420（2026-12-10 00:3x–09:0x · 多轮心跳 · 全量复验 PASS · 均已被取代）**→ 要点：GPU4-5 FREE；tunnel/RAG/MCP UP；pretrain iter~437-438k；2-10B survey 全闭合(wake1358)；状态不变。
 
 > 📦 **wake1355-1358（2026-12-09 23:3x–12-10 00:2x · 2-10B survey 收口 · 均已被取代）**→ 要点：Granite=0%(infra,chat_template空)；Gemma-4-E4B=34.18%；14模型survey完成；最终HTML报告`report_model_survey_final_zh.html`交付；结果排名见进度快照。
 > 📦 **wake1349（2026-12-09 19:0x · Qwen3.5-9B eval 启动 + pydantic fix）**→ 已被 wake1351 取代。要点：pydantic-core 版本 patch(2.50.4→2.50.5)；Qwen3.5-9B SGLang serve :8097 GPU4 qwen3_coder parser；eval batch 2026_1209_191721 codegen 完成 118/158 success → scoring 73/158=46.20%（wake1350 修正 premature summary）。
