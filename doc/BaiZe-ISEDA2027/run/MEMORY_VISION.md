@@ -1,9 +1,9 @@
 WAITING: 0
 
-> 🚀 wake#8000 2026-12-10 17:45 · **P7 SFT step 2250/2406 93%·eval watcher 已启动·报告 v126**：
-> P7 targeted SFT 训练继续推进：step 2250/2406（93%），loss=0.0058（avg10=0.0062），7.90s/step → ETA ≈ 17:5x。GPU7 显存 15.5GB/46GB，util=33%。
-> **eval watcher PID 3542750 已启动**：监控 P7 训练进程退出 → 自动启动 eval（3-run, GPU7, port 30010）→ 结果写入 `/tmp/p7_eval.log`。
-> 报告 v126 已更新并推送（commit b319e32a87）。GPU6 被 VLLM PID 3226392 占用 38.6GB（非 vision 线，不碰）。**WAITING: 0**。
+> 🚀 wake#8050 2026-12-10 18:00 · **P7 SFT step 2350/2406 98%·报告 v127**：
+> P7 targeted SFT 训练接近完成：step 2350/2406（98%），loss=0.0000（avg10=0.0018），7.89s/step → ETA ≈ 18:0x。GPU7 显存 15.5GB/46GB，util=34%。
+> **eval watcher PID 3542750 运行中**：监控 P7 训练退出 → 自动启动 eval（3-run, GPU7, port 30010）→ 结果写入 `/tmp/p7_eval.log`。
+> 报告 v127 已更新并推送（commit 4995266997）。**WAITING: 0**。
 > **下一步**：① eval watcher 自动跑完 P7 eval → McNemar vs P6/P0；② GRPO 改进；③ token 选择器实验。
 
 > 📦 wake#7900（2026-12-10 18:3x·P7 step 1900·报告 v122）已降级至 `daily-memories-vision/2026-12-10.md`。
@@ -211,13 +211,13 @@ WAITING: 0
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | P7 SFT 训练中（GPU7 PID 3085564 step 2250/2406 93%）·eval watcher PID 3542750 ·报告 v126 · wake#8000 |
+| PHASE | P7 SFT 训练 98%（GPU7 PID 3085564 step 2350/2406）·eval watcher PID 3542750 ·报告 v127 · wake#8050 |
 | WAITING | 0 |
 | 已完成 | 三阶段(1+2+3-P0/P1/P2/P3)✅ · 方法论报告✅ · P0 SFT 71.94%±11.32% p=9.67e-23✅ · P1 −8.6pp **p=0.011 显著负**(修正)✅ · P2 r=64 −8.6pp p=2.4e-05 显著负✅ · P3 tool −6.1pp p=0.034 显著负✅ · P4-aug 70.0%±0% p=0.200 NS✅ · P5 55.0%±0% **p=2.0e-4 显著负**(修正)✅ · P4-sel 69.17%±0% **p=0.121 NS**(修正)✅ · **P4-aug+sel Oracle=87.50% 互补✅** · **McNemar 修正(3处)**✅ · **论文 6_domain_rl.tex 回填(GPU 规模节+表+P6行+叙事+honest status)**✅ · WaveView p=0.008✅ · **P6 SFT 训练完成(3000/3000)**✅ · **P6 eval 76.67%±0% p=0.000621 显著正(首个超越 P0)**✅ · 报告v99✅ · **P7 targeted SFT 数据就绪(2406条)**✅ · **P7 SFT 训练启动(PID 3085564 GPU7)**✅ |
-| 当前动作 | P7 targeted SFT 训练中（GPU7, step 2250/2406, 93%, loss=0.0058, avg10=0.0062, 7.90s/step）· eval watcher PID 3542750 自动衔接 |
+| 当前动作 | P7 targeted SFT 训练 98%（GPU7, step 2350/2406, loss=0.0000, avg10=0.0018, 7.89s/step）· eval watcher PID 3542750 自动衔接 |
 | 下一步 | ① eval watcher 自动跑 P7 eval 3-run + McNemar vs P6/P0；② GRPO 改进；③ token 选择器实验 |
 | 阻塞 | 无（CUDA 已恢复） |
-| 更新 | **2026-12-10 (wake#8000)**：P7 step 2250/2406 93% loss=0.0058 avg10=0.0062·eval watcher PID 3542750 已启动·报告 v126。 |
+| 更新 | **2026-12-10 (wake#8050)**：P7 step 2350/2406 98% loss=0.0000 avg10=0.0018·eval watcher PID 3542750 运行中·报告 v127。 |
 > 🚀 wake#3462 2026-12-08 22:31 · **心跳·报告已交付确认**：`reports/report_vision_progress_20261208_zh.html` v34 完整（678行/13节/含Oracle分析）。用户令「把进展、卡点和计划写成中文 HTML 报告」已交付。全实验闭合·GPU6已释放。**WAITING: 0**。
 
 > 📦 wake#3860（2026-12-09 07:15·心跳·CUDA 死锁·报告 v45）已降级至 `daily-memories-vision/2026-12-09.md`。
