@@ -1,21 +1,29 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-<!-- HEALTH: Phase 0 DONE (report 36ef9e7c91). Phase 1 Qiming batch 200 RUNNING with 3 workers: W1 personal key (port 9108, PID 3179291, 9/200 done), W2 project key (port 9100, PID 1157122, 0/63), W3 project key (port 9101, PID 1157124, 0/65). Project key 429 resolved — both keys returning 200. ETA ~11h at 3 workers. Next: monitor 3 workers → 200/200 → eval → 10×200 report. -->
+<!-- HEALTH: Phase 0 DONE (report 36ef9e7c91). Phase 1 Qiming batch 200 RUNNING with 3 workers: W1 personal key (port 9108, PID 3179291, 13/200 done), W2 project key (port 9100, PID 1157122, ~1/63), W3 project key (port 9101, PID 1157124, ~1/65). All 3 healthy, no 429, last API calls within 30s. Token budgets: W1 11.9M/100M, W2 0.98M/500M, W3 2.53M/500M. ETA ~15h at 3 workers. Next: monitor → 200/200 → eval → 10×200 report. -->
 ```
-PHASE:        Phase 1 Qiming batch 200 running (9/200 done, 3 workers active — personal + project key)
-已完成:       9×200 report committed (36ef9e7c91, verified on remote) · canary PASSED · 9 predictions done · 10-way report script prepared (gen_report_10way_200.py, commit fbbee141f4) · run_qiming_predict.py modified for multi-worker (env var WORKDIRS/HOME_ROOT) · case list split W2(63)/W3(65)
-当前动作:     wake1167 12:24: Project key 429 cleared (both keys return 200). Started W2 (PID 1157122, port 9100 project key, 63 cases) + W3 (PID 1157124, port 9101 project key, 65 cases). W1 (PID 3179291, port 9108 personal key) still running, 9/200 done. All 3 workers making API calls, no 429. Per 09:3x directive: daytime = personal 1 + project 2 = 3 arms.
+PHASE:        Phase 1 Qiming batch 200 running (13/200 done, 3 workers active — personal + project key)
+已完成:       9×200 report committed (36ef9e7c91, verified on remote) · canary PASSED · 13 predictions done (12 OK + 1 ability_fail) · 10-way report script prepared (gen_report_10way_200.py, commit fbbee141f4) · run_qiming_predict.py modified for multi-worker (env var WORKDIRS/HOME_ROOT) · case list split W2(63)/W3(65)
+当前动作:     wake1168 12:30: All 3 workers healthy — W1 (port 9108 personal, 13/200, 11.9M tok), W2 (port 9100 project, ~1/63, 0.98M tok), W3 (port 9101 project, ~1/65, 2.53M tok). No 429 on any port (5min sliding window all >0 success). Latest prediction 12:28 django-13933. Daytime 3-arm config per 09:3x directive.
 下一步:       monitor 3 workers (5min sliding window 429 check) → when 200/200 done → eval (workers=8) → run gen_report_10way_200.py → 10×200 report → commit+push
-阻塞:         无 (project key 429 resolved)
+阻塞:         无
 ERROR_COUNT:  0
 ```
 
-## wake1167 12:24 · Project key 429 cleared → 3 workers active (personal 1 + project 2)
+## wake1168 12:30 · 3 workers healthy, 13/200 done, no 429
 
 - **Phase 0 COMPLETE** (unchanged): 9×200 report committed (36ef9e7c91), verified on remote.
-- **Phase 1 Qiming batch RUNNING — 3 workers** (project key 429 cleared):
-  - **W1** (PID 3179291, port 9108 personal key, full 200 list): **9/200 done**, healthy. Running ~89min.
+- **Phase 1 Qiming batch RUNNING — 3 workers**:
+  - **W1** (PID 3179291, port 9108 personal key, full 200 list): **13/200 done** (12 OK + 1 ability_fail astropy-13579). Running ~93min, 11.88M/100M tok = 11.9%. Working on django-13158.
+  - **W2** (PID 1157122, port 9100 project key, 63 cases): ~1/63 done, just started ~5min ago. 0.98M/500M tok = 0.2%.
+  - **W3** (PID 1157124, port 9101 project key, 65 cases): ~1/65 done, just started ~5min ago. 2.53M/500M tok = 0.5%.
+  - All gw_proxy ports (9108/9100/9101) returning 200, API calls within last 30s, no 429.
+  - Daytime 3-arm config per 09:3x directive (personal 1 + project 2).
+  - **ETA**: (200-13)/3 × ~15 min/case ≈ **~15h**.
+- **Prediction quality**: 12 non-empty patches + 1 empty (astropy-13579, 3.1M tok consumed → ability_fail, not infra).
+- **Phase 2 prep**: 10-way report script `gen_report_10way_200.py` committed (fbbee141f4). Ready to run once batch + eval complete.
+- **Next**: monitor 3 workers (5min sliding window 429 check) → 200/200 → eval (workers=8) → `python3 gen_report_10way_200.py` → commit + push 10×200 report
   - **W2** (PID 1157122, port 9100 project key, 63 cases from middle third): just started, predicting django-12125. gw_proxy 9100 healthy (200, API calls flowing).
   - **W3** (PID 1157124, port 9101 project key, 65 cases from last third): just started, predicting django-13933. gw_proxy 9101 healthy (200, API calls flowing).
   - Both project + personal keys return 200 (canary tested). 429 storm from wake1166 has cleared.
