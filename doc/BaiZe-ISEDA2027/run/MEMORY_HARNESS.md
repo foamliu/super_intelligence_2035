@@ -1,17 +1,33 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-<!-- HEALTH: User令 2026-12-10: 10×100 doubao-pro predict RUNNING (147/1000). Policy fix verified. All 10 arms+gateways UP. 429s heavy but retries working. Next: monitor → eval → report. -->
+<!-- HEALTH: User令 2026-12-10: 10×100 doubao-pro predict RUNNING (169/1000). Policy fix verified. All 10 arms+gateways UP. No 429 storm. Next: monitor → eval → report. -->
 ```
-PHASE:        Phase 3 · 10×100 doubao-pro predict running (147/1000, all 10 arms active)
-已完成:       Step1 kill · Step2 policy fix verified (arm4-7 plugin.ready+deny, arm8 no audit) · Step3 predict launched (10 arms) · eval_doubao_10x100.sh + gen_report_10way_doubao_pro_100.py created
-当前动作:     wake1197 18:42: Monitoring 10×100 predict. 147/1000 done (arm0=9 arm1=9 arm2=9 arm3=4 arm4=29 arm5=22 arm6=19 arm7=23 arm8=19 arm9=4). All 10 arms RUN, all 10 gateways UP (ss confirmed), infra=0. 429s heavy but retries succeed.
+PHASE:        Phase 3 · 10×100 doubao-pro predict running (169/1000, all 10 arms active)
+已完成:       Step1 kill · Step2 policy fix verified (arm4-7 plugin.ready+deny, arm8 no audit since 12-10) · Step3 predict launched (10 arms) · eval_doubao_10x100.sh + gen_report_10way_doubao_pro_100.py created
+当前动作:     wake1198 18:17: Monitoring 10×100 predict. 169/1000 done (arm0=9 arm1=10 arm2=10 arm3=4 arm4=33 arm5=23 arm6=22 arm7=29 arm8=24 arm9=5). All 10 arms RUN, all 10 gateways UP. Rate ~61/10min → ETA ~20:30.
 下一步:       Wait for 100/100 per arm → bash eval_doubao_10x100.sh → gen_report_10way_doubao_pro_100.py → commit+push
 阻塞:         无
 ERROR_COUNT:  0
 ```
 
-## wake1197 18:42 · 10×100 predict RUNNING (147/1000, all arms+gateways healthy)
+## wake1198 18:17 · 10×100 predict RUNNING (169/1000, all arms+gateways healthy, no 429 storm)
+
+- **User令 2026-12-10 三步状态**:
+  1. **Step1 kill**: ✅ Done. Old processes killed, predictions read-only preserved.
+  2. **Step2 policy fix**: ✅ Done + verified (code confirmed in run_single.py).
+     - arm4-7 (zhulong-policy): `run_zhulong_policy()` sets `CLINE_REQUIRED_PLUGINS=agent-policy-engine` + `CLINE_AGENT_POLICY_PATH` (run_single.py:338-339). 154 audit files exist, all with `plugin.ready`, 113 with `deny` on `run_approved_command` (filePath must end with .sh).
+     - arm8 (cline-patched): `run_cline_patched()` env has NO `CLINE_REQUIRED_PLUGINS`, NO `CLINE_AGENT_POLICY_PATH` (run_single.py:179-182). No new `/tmp/cline_policy_*` audit files since 12-10 (old ones from 12-05/12-06 pre-fix).
+  3. **Step3 10×100 predict**: ✅ Running, 169/1000 done.
+     - All 10 arms active (53 workers), all 10 gw_proxy (9100-9109) UP confirmed via `ss -tlnp`.
+     - 0 infra failures. API calls active on all arms (last call 1-23s ago).
+     - Rate ~61 predictions / 10 min → ETA ~20:30 for all 1000.
+     - Per-arm: arm0=9 arm1=10 arm2=10 arm3=4 arm4=33 arm5=23 arm6=22 arm7=29 arm8=24 arm9=5.
+     - arm0-3 slow (long cases 1000-1700s wall each); arm4-8 faster. No 429 storm (all arms getting 200s).
+     - arm9 (qiming) 3 workers, 5/100 done, working on case 6.
+  - **Scripts ready**: `eval_doubao_10x100.sh` (handles arm0-8 + arm9 qiming eval) + `gen_report_10way_doubao_pro_100.py` (10-arm, DENOM=100, McNemar, token tracking, all required metrics).
+  - **ETA**: ~169/1000 at 18:17 → ~1000 by ~20:30. Eval ~1-2h → report ~22:00-23:00.
+- **Next**: Monitor predict → 100/100 per arm → `bash eval_doubao_10x100.sh` → report auto-generated → commit+push
 
 - **User令 2026-12-10 三步状态**:
   1. **Step1 kill**: ✅ Done. Old processes killed, predictions read-only preserved.
@@ -28,40 +44,7 @@ ERROR_COUNT:  0
   - **ETA**: ~147/1000 at 18:42 → ~1000 in ~2.5h → predict done ~21:00. Eval ~1-2h → report ~22:00-23:00.
 - **Next**: Monitor predict → 100/100 per arm → `bash eval_doubao_10x100.sh` → report auto-generated → commit+push
 
-## wake1193 16:35 · 3 workers healthy (58/200), all gateways HTTP 200, all 3 on same case (duplicate)
-
-- **Phase 0 COMPLETE** (unchanged): 9×200 report committed (36ef9e7c91), verified on remote.
-- **Phase 1 Qiming batch — 3 workers active & healthy** (all HTTP 200, no 429):
-  - **W1** (PID 3179291, port 9108 personal key): running ~5.7h. Bun child PID 1831295, 670s, working on translate_url django case. gw_proxy 9108 HTTP 200.
-  - **W2** (PID 2610857, port 9100 project key): running ~56min. Bun child PID 2133736, 428s, SAME case as W1 (duplicate — write safety prevents bad overwrite). gw_proxy 9100 HTTP 200.
-  - **W3** (PID 2644215, port 9101 project key): running ~56min. Bun child PID 2076549, 471s, SAME case (duplicate). gw_proxy 9101 HTTP 200.
-  - **Predictions**: 58/200 done (55 non-empty + 3 ability_fail). 86.9M tokens total, 1.50M tok/case avg. Last prediction 16:30:01.
-  - **Duplicate issue**: All 3 workers picked same case (translate_url) — known limitation without inter-worker locking. Write safety (commit fad02ca4bf) prevents bad overwrite. ~2x token waste on this case.
-  - **ETA**: 142 remaining. 3 arms daytime effective ~20/h (with duplication): by 18:30 ~30 more → ~88 done. Night 7-arm (~45/h effective): ~54 remaining → finish ~21:00–23:30 depending on duplication rate.
-- **Next**: Monitor 3 workers → 18:30 scale to 7 arms (project 6 + personal 1) → 200/200 → eval (workers=8) → gen_report_10way_200.py → 10×200 report → commit+push
-
-## wake1192 15:53 · 3 workers healthy (51/200), all gateways HTTP 200, token budget OK
-
-- **Phase 0 COMPLETE** (unchanged): 9×200 report committed (36ef9e7c91), verified on remote via `git show origin/main:`.
-- **Phase 1 Qiming batch — 3 workers active & healthy** (all HTTP 200, no 429):
-  - **W1** (PID 3179291, port 9108 personal key): running 17770s (~4.9h). Bun child PID 2871304, 585s, working on django html.escape case. gw_proxy 9108 HTTP 200, last API call 15:52:47.
-  - **W2** (PID 2610857, port 9100 project key): running 706s (~12min). Bun child PID 2613966, 805s, working on django GFK UUID case. gw_proxy 9100 HTTP 200, last API call 15:53:10.
-  - **W3** (PID 2644215, port 9101 project key): running 676s (~11min). Bun child PID 3322691, 216s, working on django html.escape case (same as W1 — duplicate, write safety prevents bad overwrite). gw_proxy 9101 HTTP 200, last API call 15:53:26.
-  - **Token**: personal (9108) 29.0M/100M=29% ✅. Project (9100+9101) 52.7M/500M=10.5% ✅.
-  - **Predictions**: 51/200 done (48 non-empty + 3 ability_fail). 81.7M tokens total, 1.60M tok/case avg. Last prediction 15:48:47.
-  - **ETA**: 149 remaining. 3 arms daytime (~15 cases/h): by 18:30 (~2.6h) → ~39 more → ~90 done. Night 7-arm (~45 cases/h): ~110 remaining → finish ~21:00.
-  - **Note**: W1/W3 duplicate on html.escape case is minor token waste (~200K), write safety prevents bad overwrite. Inherent limitation without inter-worker locking.
-- **Next**: Monitor 3 workers → 18:30 scale to 7 arms (project 6 + personal 1) → 200/200 → eval (workers=8) → gen_report_10way_200.py → 10×200 report → commit+push
-- **Phase 1 Qiming batch — 3 workers active & healthy** (all HTTP 200, no 429):
-  - **W1** (PID 3179291, port 9108 personal key): running 17438s (~4.8h). Still alive, gw_proxy 9108 HTTP 200.
-  - **W2** (PID 2610857, port 9100 project key): running 389s (~6.5min), bun child working on django GFK case. gw_proxy 9100 HTTP 200.
-  - **W3** (PID 2644215, port 9101 project key): running 359s (~6min), bun child working on django dbshell case. gw_proxy 9101 HTTP 200.
-  - **Prior "BLOCKED: gateway down" was STALE**: port 9090 was an old port_forward, not a real gateway. Real gateways 9100/9101/9108 all return HTTP 200. Cleared BLOCKED line.
-  - **Predictions**: 51/200 done (48 non-empty + 3 ability_fail). 66.4M tokens total, 1.30M tok/case avg. Last prediction 15:42:47.
-  - **ETA**: 149 remaining. 3 arms daytime (~30 cases/h): by 18:30 (~2.75h) → ~82 more → ~133 done. Night 7-arm (~45 cases/h): ~67 remaining → finish ~20:30.
-- **Next**: Monitor 3 workers → 18:30 scale to 7 arms (project 6 + personal 1) → 200/200 → eval (workers=8) → gen_report_10way_200.py → 10×200 report → commit+push
-
-> 📦 wake~1188 ~ wake1156 心跳原文 → daily-memories-harness/2026-12-10.md（含 canary PASS、race condition fix fad02ca4bf、429 恢复、project key 昼夜切换等历史细节）
+> 📦 wake~1197 ~ wake1156 心跳原文 → daily-memories-harness/2026-12-10.md（含 canary PASS、race condition fix fad02ca4bf、429 恢复、project key 昼夜切换、Qiming 200 batch 等历史细节）
 
 > 📦 wake1144~wake1068 心跳原文 → daily-memories-harness/
 
