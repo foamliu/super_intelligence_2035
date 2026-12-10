@@ -17,8 +17,8 @@ BENCHMARK="/nas_data/app.e0031982/code/EDA-Eval-Framework/benchmarks/EDA-Eval-py
 CLINE_MCP_MASTER="$RUN_DIR/cline_mcp_settings.master.json"
 VENV_PY="$EDA_BASE/.venv/bin/python"
 VLLM_VENV="/tmp/vllm_local_venv"
-GPU=4
-PORT=8097
+GPU="${SURVEY_GPU:-4}"
+PORT="${SURVEY_PORT:-8097}"
 ORCH_LOG="/tmp/survey2_${LABEL}.log"
 SERVE_TIMEOUT=600
 
