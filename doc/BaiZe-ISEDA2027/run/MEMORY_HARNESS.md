@@ -1,16 +1,31 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 1
-<!-- HEALTH: 2026-12-11 01:00: 10×100 predict 994/1000(arm0-9=100/94/100/100/100/100/100/100/100/100). 6剩(全django,全arm1). django-11551运行中(etime 28:01,db/sessions.db-wal 00:58:58仍在写,bun 2.3%CPU未卡死,<1800s超时~01:02). 00:54→01:00 arm1=94无新增(~6min). 并发1(django共用单一workdir串行). ⇒predict点估计≈01:15 Dec11,乐观01:05(11551~01:02触超时+5条~2-3min)/悲观03:30(多触1800s). 无429/无infra. B1(arm4-7 audit=100/100 plugin.ready=100 run_commands=0 rac deny=78/112/80/109 allow=92/113/95/134)/B2(arm8 audit=0)本轮01:00实扫绿,B3/B5原样绿+B6追溯式+B4 TODO等predict收口. gate仍PARTIAL — PILOT/CONFIG-DRIFT. 不打断predict,只读监测. -->
+<!-- HEALTH: 2026-12-11 01:07: 10×100 predict 997/1000(arm0-9=100/97/100/100/100/100/100/100/100/100). 3剩(全django,全arm1). 01:00(arm1=94,11551运行28min)→01:06(arm1=97,11728运行). +3/6min. 剩3:11728运行中/11734/11740. 并发1(django共用单一workdir串行). ⇒predict点估计≈01:12 Dec11,乐观01:09(近期django~1-2min/条)/悲观03:30(多触1800s). 无429/无infra. B1(arm4-7 audit=100/100 plugin.ready=100 run_commands=0 rac deny=78/112/80/109)/B2(arm8 audit=0)本轮01:06实扫绿,B3源码实扫绿(agent-policy-engine/index.ts:112+1414-1418 hardcoded deny run_commands),B5绿(8ed4fee064 19:09 arm8 66前+34后均0 audit),B6追溯式,B4 TODO等predict收口. gate仍PARTIAL — PILOT/CONFIG-DRIFT. 不打断predict,只读监测. -->
 <!-- ⚠️ 历史 policy 口径作废（2026-12-10）：arm4-7 修复前 policy 引擎未加载(轴1,缺 CLINE_REQUIRED_PLUGINS)、arm8 误带 policy(轴2)。run3/run1/run2 的 policy 结论全部作废，已加 INVALID 水印。以 10×100 修复后重跑为准。RCA: reports/report_harness_policy_config_rca_zh.html -->
 ```
-PHASE:        Phase 3 · 10×100 doubao-pro predict running (994/1000) + 22:0x用户令已交付 (wake1232)
+PHASE:        Phase 3 · 10×100 doubao-pro predict running (997/1000) + 22:0x用户令已交付 (wake1233)
 已完成:       Step1 kill · Step2 policy fix · Step3 predict · RCA v1/v2 · 防再犯①-⑤ · 报ETA+证据B1-B6(落盘policy_evidence_10x100.json) · arm9崩溃修复(errors=replace)+重启
-当前动作:     wake1232 01:00: 只读监测predict(994/1000,6剩全django arm1)。T实测01:00:05: arm0-9=100/94/100/100/100/100/100/100/100/100。现1 worker(django-11551,etime 28:01,db/sessions.db-wal 00:58:58仍在写,bun 2.3%CPU未卡死,<1800s超时~01:02)。00:54→01:00 arm1=94无新增(~6min 0新增)。剩余6(全django):11551运行中/11555/11603/11728/11734/11740⇒ETA点估计≈01:15 Dec11,乐观01:05(11551~01:02触超时+5条~2-3min)/悲观03:30(多触1800s)。无429/无infra。B1(arm4-7 audit各100 plugin.ready各100 run_commands=0 rac deny=78/112/80/109 allow=92/113/95/134)/B2(arm8 audit=0)本轮01:00实扫绿,B3/B5原样绿,B6追溯式,B4 TODO(等predict收口),policy_evidence_10x100.json 01:00已更新。
-下一步:       predict收口(arm1为最后,预计~01:15) → B4 case级负例(起1臂去CLINE_REQUIRED_PLUGINS贴ABORT) → bash eval_doubao_10x100.sh → gen_report → PARTIAL→VERIFIED → commit+push
+当前动作:     wake1233 01:07: 只读监测predict(997/1000,3剩全django arm1)。T实测01:06:45: arm0-9=100/97/100/100/100/100/100/100/100/100。01:00(arm1=94,11551运行28min)→01:06(arm1=97,11728运行)=+3/6min。剩3(全django):11728运行中/11734/11740。无429/无infra。B1(arm4-7 audit各100 plugin.ready各100 run_commands=0 rac deny=78/112/80/109)/B2(arm8 audit=0)本轮01:06实扫绿,B3源码实扫绿(agent-policy-engine/index.ts:112 RAW_SHELL_TOOLS含run_commands + :1414-1418 hardcoded deny),B5绿(8ed4fee064 19:09 arm8 66前+34后均0 audit),B6追溯式,B4 TODO(等predict收口),policy_evidence_10x100.json 01:07已更新。
+下一步:       predict收口(arm1为最后,剩3条~01:12) → B4 case级负例(起1臂去CLINE_REQUIRED_PLUGINS贴ABORT) → bash eval_doubao_10x100.sh → gen_report → PARTIAL→VERIFIED → commit+push
 阻塞:         无（B4 case级负例等 predict 收口；predict 不打断）
 ERROR_COUNT:  0
 ```
+
+## wake1233 01:07 · 只读监测 predict 997/1000（01:00→01:06 arm1 94→97 +3）+ 实扫 B1/B2/B3/B5
+
+- 只读监测，不打断 predict。T 实测 01:06:45：arm0=100 DONE arm1=97 arm2-9=100 DONE ⇒ 997/1000，3 剩（全 arm1，全 django）。01:00→01:06 arm1 94→97（+3/6min，含 11551 慢题收口）。
+- 现 1 worker：django-11728（etime 00:27，bun 活跃）。其余臂 worker 已退（DONE）。无 429 / 无 infra。并发仍 1（django 全共用单一 `django_django` workdir 串行）。
+- **剩余精确清单（仅 arm1=3，全 django）**：11728（运行中）/11734/11740（`comm -23` arm0-vs-arm1 差集反查确认）。
+- **ETA**：近期 django ~1-2min/条（11551 慢题已收口）。3 条串行，点估计 ≈01:12 Dec 11（乐观 01:09 / 悲观 03:30：若某条触 1800s）。较 01:00 显著缩短。
+- **证据 B1/B2/B3/B5 本轮实扫（01:06，精确 JSON 解析 `action`/`toolName`/`decision`）**：
+  - **B1**：arm4-7 audit 各 100、`plugin.ready` 各 100、`run_commands`=0、`run_approved_command` deny=78/112/80/109（>0 引擎 enforcing）allow=92/113/95/134。绿。
+  - **B2**：arm8 audit=0。绿。
+  - **B3**：源码实扫确认 `sdk/examples/plugins/agent-policy-engine/index.ts:112`（`RAW_SHELL_TOOLS = Set(["bash","execute_command","run_commands"])`）+ `:1414-1418`（`RAW_SHELL_TOOLS.has(toolName)` → `allowed:false`，hardcoded deny）。绿。
+  - **B5**：`8ed4fee064`（19:09:41）arm8 显式 None pop；arm8 66 前+34 后均 0 audit（见 B2）。绿。
+  - **B6** 追溯式（ids_sha256=a88158d2）；**B4** case 级负例 TODO(BLOCKED) 等 predict 收口。gate 仍 `PARTIAL — PILOT/CONFIG-DRIFT`。
+- 全落盘 `policy_evidence_10x100.json`（01:07 更新 ETA + reverified_at）。
+- **Next**：继续监测 → 收口（~01:12）→ B4 负例 → eval → report → VERIFIED → commit+push。
 
 ## wake1232 01:00 · 只读监测 predict 994/1000（00:54→01:00 arm1=94 无新增）+ 实扫 B1/B2
 
