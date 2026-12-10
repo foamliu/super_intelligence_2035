@@ -1,18 +1,28 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-10 13:23:37)
-<!-- HEALTH: Phase 0 DONE (report 36ef9e7c91). Phase 1 Qiming batch 200 RUNNING: 29/200 done (28 non-empty + 1 ability_fail). W1 personal key (port 9108, PID 3179291) HEALTHY — actively working on astropy-8872 (8805s runtime). Project key still 429 (quota exhausted, ETA ~15:00 recovery). Per user 429 protocol: project key 429 → stop project → personal key only. Token: ~44M/100M=44% personal. Mean 1.52M tok/case. Next: monitor W1 → ~15:00 project key recovers → restart 2 project arms → 18:30 scale to 7 arms → 200/200 → eval → 10×200 report. -->
+> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-10 13:28:39)
+<!-- HEALTH: Phase 0 DONE (report 36ef9e7c91). Phase 1 Qiming batch 200 RUNNING: 30/200 done (29 non-empty + 1 ability_fail). W1 personal key (port 9108, PID 3179291) HEALTHY — actively working on django-10097 (9121s runtime, bun child 24s into case). Project key still 429 (quota exhausted, tested HTTP 429 at 13:26). Per user 429 protocol: project key 429 → stop project → personal key only. Token: 46.3M/100M=46.3% personal. Mean 1.54M tok/case. Next: monitor W1 → ~15:00 project key recovers → restart 2 project arms → 18:30 scale to 7 arms → 200/200 → eval → 10×200 report. -->
 ```
-PHASE:        Phase 1 Qiming batch 200 running (29/200 done, 1 worker — personal key; project key 429 until ~15:00)
-已完成:       9×200 report committed (36ef9e7c91, verified on remote) · canary PASSED · 29 predictions (28 non-empty + 1 ability_fail astropy-13579) · 10-way report script prepared (gen_report_10way_200.py, commit fbbee141f4) · run_qiming_predict.py multi-worker ready
-当前动作:     wake1178 13:22: W1 (PID 3179291, port 9108 personal key) actively working on astropy-8872 — 8805s runtime, 29/200 done. Project key still 429 (HTTP 429 "额度用完，等待1h40m"). gw_proxy_debug.log truncated (was 360M→0). 9108 healthy (HTTP 200). 9090 intentionally killed (project key 429). Token ~44M/100M=44% personal.
-下一步:       monitor W1 → ~15:00 project key recovers → restart gw_proxy 9090 + 2 project workers → 18:30 scale to 7 arms (project 6 + personal 1) → 200/200 → eval (workers=8) → gen_report_10way_200.py → 10×200 report → commit+push
+PHASE:        Phase 1 Qiming batch 200 running (30/200 done, 1 worker — personal key; project key 429 until ~15:00)
+已完成:       9×200 report committed (36ef9e7c91, verified on remote) · canary PASSED · 30 predictions (29 non-empty + 1 ability_fail astropy-13579) · 10-way report script prepared (gen_report_10way_200.py, commit fbbee141f4) · run_qiming_predict.py multi-worker ready
+当前动作:     wake1179 13:26: W1 (PID 3179291, port 9108 personal key) actively working on django-10097 URLValidator — 9121s runtime, bun child 24s into case. Project key tested 429 at 13:26 (still exhausted). Personal key 200. Token 46.3M/100M=46.3%. gw_proxy 9108 (PID 94920) listening + active (debug log shows API calls at 13:26).
+下一步:       monitor W1 → ~15:00 project key recovers → restart gw_proxy + 2 project workers → 18:30 scale to 7 arms (project 6 + personal 1) → 200/200 → eval (workers=8) → gen_report_10way_200.py → 10×200 report → commit+push
 阻塞:         项目级 key 429（额度用完，~15:00 恢复），按协议停项目臂只跑个人 key
 ERROR_COUNT:  0
 ```
 
-## wake1178 13:22 · W1 healthy (29/200), project key 429 until ~15:00, debug log truncated
+## wake1179 13:26 · W1 healthy (30/200), project key 429, token 46.3M/100M
+
+- **Phase 0 COMPLETE** (unchanged): 9×200 report committed (36ef9e7c91), verified on remote.
+- **Phase 1 Qiming batch — 1 worker active**:
+  - **W1** (PID 3179291, port 9108 personal key, full 200 list): HEALTHY. 9121s runtime (~2.5h). Bun child (PID 1486380) 24s into django-10097 URLValidator case. gw_proxy 9108 (PID 94920) listening + active (debug log shows API calls at 13:26:17). 30/200 done (29 non-empty + 1 ability_fail astropy-13579).
+  - **Project key**: still 429 — tested HTTP 429 at 13:26. Per user protocol: project key 429 → stop project arms → personal key only. Recovery ETA ~15:00.
+  - **Token**: 46.3M/100M=46.3% personal. Mean 1.54M tok/case.
+  - **gw_proxy_debug.log**: 448K (was truncated to 0 in wake1178, growing slowly — not a problem).
+  - **Stale gw_proxy**: 4 old harness_work proxies (PIDs 3336741/3336785/3336819/3336849, ~9h old, ports 9102/9103/9104/9106) — leftover from 9-arm run, harmless.
+  - **ETA**: 170 remaining. Personal-only daytime (~12 cases/h): by 18:30 ~36 more → ~66 done. If project key recovers at 15:00: 3 arms 15:00-18:30 → ~126 more → ~155 done by 18:30. Night 7-arm: ~45 remaining → finish ~19:30.
+- **Next**: monitor W1 → ~15:00 restart project gw_proxy+2 workers → 18:30 scale to 7 arms → 200/200 → eval → 10×200 report
 
 - **Phase 0 COMPLETE** (unchanged): 9×200 report committed (36ef9e7c91), verified on remote via `git show origin/main:`.
 - **Phase 1 Qiming batch — 1 worker active**:
