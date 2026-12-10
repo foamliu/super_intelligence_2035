@@ -1,0 +1,288 @@
+#!/bin/bash
+# launch_doubao_10x100.sh — SWE-bench Verified 100 × 10 arms with doubao-seed-2.0-pro-cloud
+#
+# User order 2026-12-10: 10×100 evaluation (arm0-8 + arm9 Qiming), doubao-pro, workers=8.
+# Policy engine fix applied: arm4-7 have CLINE_REQUIRED_PLUGINS=agent-policy-engine;
+# arm8 (cline-patched) has no policy env.
+#
+# Usage:
+#   bash launch_doubao_10x100.sh                # launch all 10 arms
+#   bash launch_doubao_10x100.sh status         # show progress
+#   bash launch_doubao_10x100.sh stop           # kill all 10 + proxies
+#
+
+set -euo pipefail
+
+HERE="$(cd "$(dirname "$0")" && pwd)"
+VF_DIR="$HERE/swebench_verified_full"
+LOGDIR="$HERE/logs_doubao_pro"
+mkdir -p "$LOGDIR"
+
+DOUBAO_MODEL="doubao-seed-2.0-pro-cloud"
+DOUBAO_UPSTREAM="http://agi-gateway.cxmt.com/cloud"
+GW_PROXY_PY="/nas_train/app.e0031982/harness_work/gw_proxy.py"
+
+# Read doubao key from providers.json (not hardcoded, not in repo)
+DOUBAO_KEY=$(python3 -c "
+import json, os
+p = os.path.expanduser('~/.cline/data/settings/providers.json')
+d = json.load(open(p))
+for name, prov in d.get('providers', {}).items():
+    s = prov.get('settings', {})
+    if s.get('model') == '$DOUBAO_MODEL':
+        print(s.get('apiKey', ''))
+        break
+" 2>/dev/null || echo "")
+
+if [ -z "$DOUBAO_KEY" ]; then
+  echo "ERROR: could not read doubao key from ~/.cline/data/settings/providers.json" >&2
+  exit 1
+fi
+echo "Doubao key read (length=${#DOUBAO_KEY})"
+
+# 10 arms: id:harness:policy:compaction:thinking
+CONFIGS=(
+  "0:zhulong:none:basic:low"
+  "1:zhulong:none:basic:medium"
+  "2:zhulong:none:agentic:low"
+  "3:zhulong:none:agentic:medium"
+  "4:zhulong:policy:basic:low"
+  "5:zhulong:policy:basic:medium"
+  "6:zhulong:policy:agentic:low"
+  "7:zhulong:policy:agentic:medium"
+  "8:cline-patched:none:basic:medium"
+)
+
+IDS_FILE="$VF_DIR/ablation_set_100.txt"
+RUN_TAG="doubao10x100"
+
+export HARNESS_MODEL="$DOUBAO_MODEL"
+export MODEL_SUFFIX="$DOUBAO_MODEL"
+export PATH="$HOME/.bun/bin:$PATH"
+export PYTHONUNBUFFERED=1
+export no_proxy="127.0.0.1,localhost,agi-gateway.cxmt.com"
+export NO_PROXY="127.0.0.1,localhost,agi-gateway.cxmt.com"
+unset http_proxy https_proxy HTTP_PROXY HTTPS_PROXY 2>/dev/null || true
+export OPENAI_API_KEY="dummy-key-for-proxy"
+export PREDICT_WORKERS="${PREDICT_WORKERS:-8}"
+
+# ── status ──
+if [ "${1:-}" = "status" ]; then
+  echo "=== SWE-bench Verified · doubao-pro 10×100 status ==="
+  for cfg in "${CONFIGS[@]}"; do
+    IFS=':' read -r id h pol comp think <<< "$cfg"
+    if [ "$h" = "zhulong" ] && [ "$pol" = "policy" ]; then
+      hn="zhulong-policy"
+    elif [ "$h" = "zhulong" ]; then
+      hn="zhulong"
+    else
+      hn="$h"
+    fi
+    pf="$VF_DIR/reports/progress_ablate_${id}_${RUN_TAG}_${hn}.json"
+    done_n=0; patch_n=0; infra_n=0; tok_in=0; tok_out=0
+    if [ -f "$pf" ]; then
+      read -r done_n patch_n infra_n tok_in tok_out < <(python3 -c "
+import json
+d=json.load(open('$pf'))
+r=d.get('results',[])
+print(len(r), sum(1 for x in r if x.get('model_patch_len',0)>0), sum(1 for x in r if x.get('classification') in ('infra','blocked')), sum(x.get('input_tokens',0) or 0 for x in r), sum(x.get('output_tokens',0) or 0 for x in r))
+" 2>/dev/null || echo "0 0 0 0 0")
+    fi
+    LOG_FILE="$LOGDIR/ablate_${id}_${RUN_TAG}.log"
+    if [ -f "$LOG_FILE" ]; then
+      age=$(( $(date +%s) - $(stat -c %Y "$LOG_FILE" 2>/dev/null || echo 0) ))
+      running=$( [ "$age" -lt 300 ] && echo "RUN" || echo "idle" )
+    else
+      running="idle"
+    fi
+    printf '  [%s] %-16s pol=%-6s comp=%-7s think=%-6s  %3s/100 done | patch=%3s infra=%3s | tok_in=%s tok_out=%s | %s\n' \
+      "$id" "$h" "$pol" "$comp" "$think" "$done_n" "$patch_n" "$infra_n" "$tok_in" "$tok_out" "$running"
+  done
+  # arm9 (Qiming)
+  QIMING_DIR="$VF_DIR/predictions_ablate_arm9_${RUN_TAG}"
+  q_done=$(ls "$QIMING_DIR"/*.json 2>/dev/null | wc -l || echo 0)
+  LOG_FILE="$LOGDIR/arm9_qiming_${RUN_TAG}.log"
+  if [ -f "$LOG_FILE" ]; then
+    age=$(( $(date +%s) - $(stat -c %Y "$LOG_FILE" 2>/dev/null || echo 0) ))
+    running=$( [ "$age" -lt 300 ] && echo "RUN" || echo "idle" )
+  else
+    running="idle"
+  fi
+  printf '  [9] %-16s %-22s  %3s/100 done | %s\n' "qiming" "" "$q_done" "$running"
+  echo ""
+  echo "Per-arm gw_proxy status:"
+  for i in $(seq 0 9); do
+    p=$((9100 + i))
+    echo "  arm$i gw_proxy:$p $(ss -tlnp 2>/dev/null | grep -q \":${p} \" && echo UP || echo DOWN)"
+  done
+  exit 0
+fi
+
+# ── stop ──
+if [ "${1:-}" = "stop" ]; then
+  echo "Stopping all 10 arms + proxies..."
+  for cfg in "${CONFIGS[@]}"; do
+    IFS=':' read -r id _ _ _ _ <<< "$cfg"
+    pkill -f "predictions_ablate_${id}_${RUN_TAG}" 2>/dev/null || true
+  done
+  pkill -f "run_qiming_predict.*arm9_${RUN_TAG}" 2>/dev/null || true
+  for i in $(seq 0 9); do
+    p=$((9100 + i))
+    fuser -k ${p}/tcp 2>/dev/null || true
+  done
+  echo "Done."
+  exit 0
+fi
+
+# ── launch ──
+echo "========================================"
+echo "Step 0: doubao-pro API connectivity probe"
+echo "========================================"
+HTTP_CODE=$(curl -sS -m 60 -o /tmp/doubao_probe_resp.txt -w '%{http_code}' \
+  -X POST "${DOUBAO_UPSTREAM}/v1/chat/completions" \
+  -H 'Content-Type: application/json' \
+  -H "Authorization: Bearer ${DOUBAO_KEY}" \
+  -d "{\"model\":\"${DOUBAO_MODEL}\",\"messages\":[{\"role\":\"user\",\"content\":\"Say hello\"}],\"max_tokens\":10}" 2>&1 || echo "000")
+echo "  HTTP response code: $HTTP_CODE"
+if [ "$HTTP_CODE" != "200" ]; then
+  echo "ERROR: doubao-pro API probe failed (HTTP $HTTP_CODE)"
+  echo "  Response: $(cat /tmp/doubao_probe_resp.txt 2>/dev/null | head -5)"
+  exit 1
+fi
+echo "API probe passed (HTTP 200)"
+
+echo ""
+echo "========================================"
+echo "Step 1: Start 10 per-arm gw_proxy (9100-9109) with doubao-pro"
+echo "========================================"
+cd /nas_train/app.e0031982/harness_work
+for i in $(seq 0 9); do
+  port=$((9100 + i))
+  fuser -k ${port}/tcp 2>/dev/null || true
+  sleep 0.3
+  : > "/tmp/gw_proxy_usage_arm${i}.jsonl"
+  GW_API_KEY="$DOUBAO_KEY" GW_UPSTREAM="$DOUBAO_UPSTREAM" \
+    GW_PROXY_PORT="$port" GW_PROXY_HOST=127.0.0.1 \
+    GW_USAGE_LOG="/tmp/gw_proxy_usage_arm${i}.jsonl" \
+    setsid python3 "$GW_PROXY_PY" > "/tmp/gw_proxy_arm${i}.log" 2>&1 &
+  echo "  arm$i port=$port PID=$!"
+  sleep 0.5
+done
+sleep 2
+echo ""
+echo "=== Proxy status ==="
+for i in $(seq 0 9); do
+  port=$((9100 + i))
+  echo "  arm$i port=$port $(ss -tlnp 2>/dev/null | grep -q \":${port} \" && echo UP || echo DOWN)"
+done
+
+cd "$HERE"
+
+echo ""
+echo "========================================"
+echo "Step 2: Update cline/zhulong configs for doubao-pro"
+echo "========================================"
+CLINE_HARNESS_GS="/nas_train/app.e0031982/harness_work/cline_harness_data/globalState.json"
+if [ -f "$CLINE_HARNESS_GS" ]; then
+  python3 -c "
+import json, pathlib
+p = pathlib.Path('$CLINE_HARNESS_GS')
+d = json.loads(p.read_text())
+d['openAiBaseUrl'] = 'http://127.0.0.1:9100/v1'
+d['openAiApiKey'] = 'dummy-key-for-proxy'
+d['actModeOpenAiModelId'] = '${DOUBAO_MODEL}'
+d['planModeOpenAiModelId'] = '${DOUBAO_MODEL}'
+p.write_text(json.dumps(d, indent=2))
+print(f'  cline harness GS → model ${DOUBAO_MODEL}')
+"
+fi
+# Also update providers.json in cline data dir
+CLINE_HARNESS_PV="/nas_train/app.e0031982/harness_work/cline_harness_data/settings/providers.json"
+if [ -f "$CLINE_HARNESS_PV" ]; then
+  python3 -c "
+import json, pathlib
+p = pathlib.Path('$CLINE_HARNESS_PV')
+d = json.loads(p.read_text())
+for name, prov in d.get('providers', {}).items():
+    s = prov.get('settings', {})
+    if 'baseUrl' in s:
+        s['baseUrl'] = 'http://127.0.0.1:9100/v1'
+    if 'apiKey' in s:
+        s['apiKey'] = 'dummy-key-for-proxy'
+    if 'model' in s:
+        s['model'] = '${DOUBAO_MODEL}'
+p.write_text(json.dumps(d, indent=2))
+print(f'  cline harness providers.json → model ${DOUBAO_MODEL}')
+"
+fi
+
+echo ""
+echo "========================================"
+echo "Step 3: Launch 10 arms × 100 cases | doubao-pro | Start: $(date)"
+echo "  Model: $DOUBAO_MODEL"
+echo "  Cases: $IDS_FILE ($(wc -l < "$IDS_FILE" 2>/dev/null) ids)"
+echo "  Workers per arm: $PREDICT_WORKERS"
+echo "  Per-arm proxy: 9100-9109"
+echo "========================================"
+
+export WORKDIR_TAG="_${RUN_TAG}"
+
+# Launch arm0-8
+for cfg in "${CONFIGS[@]}"; do
+  IFS=':' read -r id h pol comp think <<< "$cfg"
+
+  export ZHULONG_THINKING="$think"
+  export ZHULONG_COMPACTION="$comp"
+  export CLINE_THINKING="$think"
+  export CLINE_COMPACTION="$comp"
+  export GW_PROXY_PORT=$((9100 + id))
+  export GW_USAGE_LOG="/tmp/gw_proxy_usage_arm${id}.jsonl"
+  export PRED_SUBDIR="predictions_ablate_${id}_${RUN_TAG}"
+  export WORKDIR_TAG="_ablate_${id}_${RUN_TAG}"
+  export EVAL_TAG="ablate_${id}_${RUN_TAG}_"
+  export RUN_ID_PREFIX="verified_full_ablate_${id}_${RUN_TAG}"
+
+  if [ "$h" = "zhulong" ] && [ "$pol" = "policy" ]; then
+    HARNESS_NAME="zhulong-policy"
+  elif [ "$h" = "zhulong" ]; then
+    HARNESS_NAME="zhulong"
+  else
+    HARNESS_NAME="$h"
+  fi
+
+  LOG="$LOGDIR/ablate_${id}_${RUN_TAG}.log"
+
+  EXISTING_PID=$(pgrep -f "predictions_ablate_${id}_${RUN_TAG}" 2>/dev/null || true)
+  if [ -n "$EXISTING_PID" ]; then
+    echo "SKIP [#$id] already running (PID=$EXISTING_PID)"
+    continue
+  fi
+
+  echo "Starting [#$id] $HARNESS_NAME pol=$pol comp=$comp think=$think workers=$PREDICT_WORKERS -> $LOG"
+  nice -n 19 setsid python3 "$VF_DIR/run_verified_full.py" predict \
+    --harness "$HARNESS_NAME" --workers "$PREDICT_WORKERS" \
+    --ids-file "$IDS_FILE" \
+    > "$LOG" 2>&1 &
+  echo "  PID=$!"
+  sleep 5
+done
+
+# Launch arm9 (Qiming)
+export GW_PROXY_PORT=9109
+export HARNESS_MODEL="$DOUBAO_MODEL"
+QIMING_OUT="$VF_DIR/predictions_ablate_arm9_${RUN_TAG}"
+mkdir -p "$QIMING_OUT"
+LOG="$LOGDIR/arm9_qiming_${RUN_TAG}.log"
+echo "Starting [#9] qiming workers=3 -> $LOG"
+nice -n 19 setsid python3 "$HERE/run_qiming_predict.py" \
+  --ids-file "$IDS_FILE" \
+  --out-dir "$QIMING_OUT" \
+  --timeout 1800 \
+  --shard-id 0 --num-shards 1 \
+  > "$LOG" 2>&1 &
+echo "  PID=$!"
+
+echo ""
+echo "All 10 arms launched. Monitor: bash $0 status"
+echo "Stop: bash $0 stop"
+echo "Logs: $LOGDIR/"

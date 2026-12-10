@@ -33,7 +33,7 @@ BUN_BIN = os.path.expanduser("~/.bun/bin/bun")
 PROXY = "http://172.19.92.25:13128"
 GW_PROXY_PORT = os.environ.get("GW_PROXY_PORT", "9100")
 DUMMY_KEY = "dummy-key-for-proxy"
-MODEL_NAME = "deepseek-v4-flash"
+MODEL_NAME = os.environ.get("HARNESS_MODEL", "deepseek-v4-flash")
 
 PREDICTION_SCHEMA_VERSION = 1
 

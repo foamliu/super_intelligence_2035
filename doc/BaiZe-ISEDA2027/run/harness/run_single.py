@@ -334,6 +334,7 @@ def run_zhulong_policy(instance, workdir, timeout):
         r = _run(cmd, workdir, timeout, env={
             "OPENAI_API_KEY": DUMMY_KEY,
             "OPENAI_BASE_URL": f"http://127.0.0.1:{os.environ.get('GW_PROXY_PORT', '9090')}/v1",
+            "CLINE_DIR": "/nas_train/app.e0031982/harness_work/cline_policy_home",
             "CLINE_REQUIRED_PLUGINS": "agent-policy-engine",
             "CLINE_AGENT_POLICY_PATH": _policy_path,
         })

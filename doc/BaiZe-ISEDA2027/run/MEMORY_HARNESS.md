@@ -1,23 +1,25 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-<!-- HEALTH: Phase 0 DONE (report 36ef9e7c91). Phase 1 Qiming batch 200 RUNNING: 59/200 done (56 non-empty + 3 ability_fail), 93.6M tokens. 3 workers with SHARDING (no duplicates!): W1 shard0 personal 9108 PID 100540, W2 shard1 project 9100 PID 347864, W3 shard2 project 9101 PID 384414. All gateways HTTP 200, no 429. Each worker on DIFFERENT case (django-11490/11532/11551). Last prediction 16:48. ETA ~20:30 (3 arms daytime → 18:30 scale to 7 arms). Next: monitor → 18:30 scale → 200/200 → eval → 10×200 report. -->
+<!-- HEALTH: User令 2026-12-10: policy fix + 10×100 doubao-pro RUNNING. Step1 kill done. Step2 policy fix done (arm4-7 add CLINE_REQUIRED_PLUGINS+CLINE_DIR, arm8 remove CLINE_AGENT_POLICY_PATH, plugin installed to cline_policy_home). Step3 10 arms launched (arm0-8 workers=8, arm9 qiming), per-arm gw_proxy 9100-9109 doubao-pro. First patch at arm5 84s. Next: monitor → eval → gen report. -->
 ```
-PHASE:        Phase 1 Qiming batch 200 running (59/200 done, 3 workers with sharding, no duplicates)
-已完成:       9×200 report committed (36ef9e7c91) · canary PASSED · 59 predictions (56 non-empty + 3 ability_fail) · 10-way report script ready (gen_report_10way_200.py) · sharding fix committed (2c84232275)
-当前动作:     wake1194 17:04: Restarted all 3 workers with --shard-id/--num-shards to eliminate duplicate work. W1 (PID 100540, shard0, personal 9108) on django-11490. W2 (PID 347864, shard1, project 9100) on django-11532. W3 (PID 384414, shard2, project 9101) on django-11551. All gw_proxy HTTP 200, no 429. 59/200 done, 93.6M tokens, 1.59M tok/case avg. 141 pending (48+47+46).
-下一步:       Monitor 3 workers → 18:30 scale to 7 arms (project 6 + personal 1) → 200/200 → eval (workers=8) → gen_report_10way_200.py → 10×200 report → commit+push
+PHASE:        Phase 2 · 10×100 doubao-pro running (policy fix applied, 10 arms launched)
+已完成:       Step1 kill old processes · Step2 policy engine fix (arm4-7 CLINE_REQUIRED_PLUGINS+CLINE_DIR, arm8 remove policy env, plugin installed to cline_policy_home) · Step3 10 arms launched with doubao-seed-2.0-pro-cloud
+当前动作:     wake1195 17:46: 10×100 evaluation running. arm0-8 workers=8, arm9 qiming. Per-arm gw_proxy 9100-9109. First patch produced (arm5, 84s). Policy engine verified: arm4-7 audit files have plugin.ready, arm8 no audit.
+下一步:       Monitor 10 arms → 100/100 per arm → eval (r1_eval) → gen_report_10way with McNemar → commit+push
 阻塞:         无
 ERROR_COUNT:  0
 ```
 
-## wake1194 17:04 · 3 workers with SHARDING (59/200, no duplicates), all gateways HTTP 200
+## wake1195 17:46 · 10×100 doubao-pro RUNNING (policy fix applied, all 10 arms active)
 
-- **Phase 0 COMPLETE** (unchanged): 9×200 report committed (36ef9e7c91), verified on remote.
-- **Sharding fix** (commit 2c84232275): Added `--shard-id`/`--num-shards` to `run_qiming_predict.py`. Each worker only processes `ids[idx % num_shards == shard_id]`. Eliminates the duplicate work issue where all 3 workers picked the same case.
-- **Phase 1 Qiming batch — 3 workers active & healthy** (all HTTP 200, no 429, NO duplicates):
-  - **W1** (PID 100540, shard 0, port 9108 personal key): 67 ids, 48 pending. Working on django__django-11490.
-  - **W2** (PID 347864, shard 1, port 9100 project key): 67 ids, 47 pending. Working on django__django-11532.
+- **User令 2026-12-10 三步完成**:
+  1. **Step1 kill**: All predict/eval/qiming/watcher processes killed. Old predictions read-only preserved.
+  2. **Step2 policy fix**:
+     - arm4-7 (zhulong-policy): Added `CLINE_REQUIRED_PLUGINS=agent-policy-engine` + `CLINE_DIR=cline_policy_home` (plugin installed there). Verified: audit files have `plugin.ready`.
+     - arm8 (cline-patched): Removed `CLINE_AGENT_POLICY_PATH` from env. Verified: no audit file, no policy enforcement.
+     - Plugin installed at `/nas_train/app.e0031982/harness_work/cline_policy_home/plugins/agent-policy-engine/`.
+  3. **Step3 10×100 launched**: `launch_doubao_10x100.sh` started 10 per-arm gw_proxy (9100-9109) with doubao key + 10 arms (arm0-8 workers=8, arm9 qiming). First patch at arm5 in 84s.
   - **W3** (PID 384414, shard 2, port 9101 project key): 66 ids, 46 pending. Working on django__django-11551.
   - **Predictions**: 59/200 done (56 non-empty + 3 ability_fail). 93.6M tokens total, 1.59M tok/case avg. Last prediction 16:48.
   - **Token**: personal ~50M/100M=50% ✅. Project ~44M/500M=9% ✅.
