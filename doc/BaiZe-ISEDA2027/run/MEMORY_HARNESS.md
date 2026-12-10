@@ -20,6 +20,7 @@ ERROR_COUNT:  0
 - **gate → VERIFIED**：B1-B6 全绿 + case 负例 ABORT + 每臂 100 ⇒ 满足用户令闸门。`policy_evidence_10x100.json` gate_status=VERIFIED（01:44）。RCA 报告 `reports/report_harness_policy_config_rca_zh.html` 顶部水印 PARTIAL→VERIFIED，新增 §4.6 case 级负例 + [E19] + §4.7 局限。
 - **eval 启动**：`setsid bash -lc "exec bash eval_doubao_10x100.sh"` 后台运行（01:33 起，arm0 zhulong workers=8 进行中，config hash manifest 校验通过）。预计 10 臂 ~1-2h，收口后自动 `gen_report_10way_doubao_pro_100.py`。
 - **Next**：等 eval 收口 → 报告生成 → commit+push。本轮先提交 B4/VERIFIED/preflight-fix 三个产物。
+- **⚠️ provenance 污染（如实记录）**：本轮 wake1236 的 harness 文件（MEMORY_HARNESS/eval/launch/policy_evidence/policy_negative_test/report）最终被 **data 线 auto-commit `d1cd6c2f75`（R6780 heartbeat）用 `git add -A` 扫进同一提交**（该 commit 同时含 MEMORY_DATA.md）。内容已安全入 origin/main（ahead/behind=0/0），但提交信息错标为「data R6780」。与 `97860acb36` 同类 provenance 问题，不改历史，仅在此留档。后续 harness 提交继续用 `git add -- <明确路径>`。
 
 ## wake1235 01:24 · 只读监测 predict 998/1000（01:18→01:24 arm1 97→98 +1，11728 收口）+ 实扫 B1/B2
 
