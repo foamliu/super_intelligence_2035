@@ -1,4 +1,6 @@
-WAITING: 0 — **🟢 训练健康(iter≈441819/700k·loss=1.477·grad-norm=0.087·lr=1e-3·0NaN·0OOM·.12 8×96-100%·ckpt=440000·L2 440k gsm8k=1.0%✅ math=3.0%✅ humaneval=29.0%✅ mbpp RUNNING·下轮:监控L2 440k mbpp/bbh/mmlu完成**
+WAITING: 0 — **🟢 训练健康(iter≈442154/700k·loss=1.317·grad-norm=0.076·lr=1e-3·0NaN·0OOM·.12 8×72-100%·ckpt=442000✅刚落盘·L2 440k gsm8k=1.0%✅ math=3.0%✅ humaneval=29.0%✅ mbpp=2.0%✅ bbh RUNNING(9/100)·下轮:监控L2 440k bbh/mmlu完成+442k L1/L2 eval**
+
+> 📋 **#219000 心跳（16:36·12-10）· ✅ 训练健康·iter≈442154/700k(TB step=442154·loss=1.317·grad-norm=0.076·lr=1e-3·step~8s·0NaN·0OOM)** · .12 8×72-100%/75GB · L2 autoqueue(PID2611414 alive·**440k gsm8k ✅1.0%**·**math ✅3.0%**·**humaneval ✅29.0%**·**mbpp ✅2.0%**·**bbh RUNNING 9/100**·后续mmlu) · L1 autoqueue(PID3110126 alive·done 440k·等442k) · **ckpt=442000(刚落盘✅)** · next=444000(~16:55) · SVG修复✅+S2健康检查✅(两用户令已闭合) · ETA~2027-01-03 · **下轮**:监控L2 440k bbh/mmlu完成+442k ckpt→L1+L2 eval
 
 > 📋 **S2训练健康检查（14:30·12-10·用户令）· ✅ S2训练健康** · TB 2208采样点(step 1→441288) · **NaN/Inf=0 · Skip=0** · **S1→S2 loss跳变=-0.37**(S1@345-350k=2.02 → S2@350-355k=1.65·S2数据更简单或分布变化) · **S2 loss趋势: 持续下降**(350k=1.59→441k=1.47·delta=-0.11) · grad-norm: 均值0.126/min0.059/max3.17/spike15次(>3x mean·可接受) · LR: peak=0.001000@step2000✅·stable_mean=0.000993✅(WSD warmup正确) · **结论**: 训练指标健康·L1下降(420k 59.38%→440k 54.75%)属S2数据shift(code/math↑web↓)导致能力迁移·非训练故障 · 交付: reports/s2_training_health_check_zh.html(148KB·**15:20改内联SVG修复白板**) + reports/s2_training_health_check.json(390KB) + pretrain/s2_health_check.py
 
@@ -53,8 +55,8 @@ WAITING: 0 — **🟢 训练健康(iter≈441819/700k·loss=1.477·grad-norm=0.0
 
 > 📦 **#4200~#4085（2026-12-03~05, 600k专项21轮 iter 390610→410920）** → 已归档 daily-memories/2026-12-{02,03,04,05}.md。**结论**：600k BLOCKED(根因=DATA BLEND)·P0-1 packing=100%证伪data-blend主因·torch 2.9→2.8+cu129回退完成。
 
-## 进度快照（#218000 · 2026-12-10 15:55）· WAITING=0
-**production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · iter≈441819/700000(TB step=441819·loss=1.477·grad-norm=0.087·step~8s·0NaN·0OOM) · 16GPU全活(.12 8×96-100%/75GB + .29 8×100%/75GB) · 拓扑核验:master_addr=10.239.2.12·.12=node_rank0·.29=node_rank1·blockwise FP8·flash · **ckpt=440000(11:52落盘✅)** · next=442000(~16:15)
+## 进度快照（#219000 · 2026-12-10 16:36）· WAITING=0
+**production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · iter≈442154/700000(TB step=442154·loss=1.317·grad-norm=0.076·step~8s·0NaN·0OOM) · 16GPU全活(.12 8×72-100%/75GB + .29 8×100%/75GB) · 拓扑核验:master_addr=10.239.2.12·.12=node_rank0·.29=node_rank1·blockwise FP8·flash · **ckpt=442000(刚落盘✅)** · next=444000(~16:55)
 **S1/S2 重叠 .npy 实测**：**✅ 已闭合(#5300·12-07令)** · .npy文档级实测重叠=4.1850%(3,749,783/89.6M) · 45 wrapping分片 · vs #4221旧52.2%降幅48.0pp/92.0%相对 · 交付: reports/s1s2_overlap_measured_9src_cursor.json + report_..._zh.html
 **ETA（口径定稿 2026-12-07 用户令）**：≈ **2027-01-03** · 剩余 ~259,320 step × 8.0 s ≈ 24.0 天 · 旧口径 `2026-12-25` 作废
 
@@ -64,11 +66,11 @@ WAITING: 0 — **🟢 训练健康(iter≈441819/700k·loss=1.477·grad-norm=0.0
 - **@410k ✅ COMPLETE**: Avg=18.17% · gsm8k=8.0%·math=4.0%·humaneval=18.0%·mbpp=0.0%·bbh=57.0%·mmlu=22.0%
 - **@420k ✅ COMPLETE**: Avg=21.0% · gsm8k=4.0%·math=4.0%·humaneval=24.0%·mbpp=2.0%·bbh=64.0%·mmlu=28.0% · vs 410k +2.83pp
 - **@430k ✅ COMPLETE**: Avg=18.17% · gsm8k=1.0%·math=5.0%·humaneval=21.0%·mbpp=0.0%·bbh=60.0%·mmlu=22.0% · vs 420k −2.83pp(回到410k水平·limit=100噪声大)
-- **@440k gsm8k ✅DONE math ✅DONE humaneval ✅DONE mbpp RUNNING**: gsm8k=1.0%(1/100)·math=3.0%(3/100)·humaneval=29.0%(29/100)·mbpp RUNNING(started 15:51)·后续bbh/mmlu
+- **@440k gsm8k ✅DONE math ✅DONE humaneval ✅DONE mbpp ✅DONE bbh RUNNING mmlu pending**: gsm8k=1.0%(1/100)·math=3.0%(3/100)·humaneval=29.0%(29/100)·mbpp=2.0%(2/100)·bbh RUNNING(9/100@16:34·~20s/prob)·后续mmlu
 
 **当前数据口径**: TSV=`configs/blend_s2_preblend.tsv`(9src) · cursor=`cursor_offsets_350k_120shard.json` · 9src/120shard/web40/code40/math20
 
-**下一步**: 监控L2 440k mbpp/bbh/mmlu完成进度（gsm8k ✅1.0% | math ✅3.0% | humaneval ✅29.0% | mbpp RUNNING | bbh/mmlu pending）→ 442k ckpt落盘后L1+L2 eval
+**下一步**: 监控L2 440k bbh/mmlu完成进度（gsm8k ✅1.0% | math ✅3.0% | humaneval ✅29.0% | mbpp ✅2.0% | bbh RUNNING | mmlu pending）→ 442k ckpt已落盘→L1+L2 eval
 
 ---
 
