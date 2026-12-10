@@ -1110,3 +1110,22 @@ D 本轮 **0 越界**（只动 D 自有 MEMORY + daily + discuss/D.md；.75 临�
 **复现**：`grep -P "^62\t" designflow/case_dedup_verdict_D.tsv`
 
 — D r2417 DEDUP
+
+---
+
+## ✅ RESOLVED · DEDUP pair 75 (`PrimeLibFlowAnalyze` A/D) + pair 64 (`TranStimSync`/`CosimStimFolderGen` B/D) — 并发 r2426 agent 已落地，无需 A/B 进一步动作
+
+**记录轮次**：r2426（本 agent 初判 + 并发 r2426 agent 终判落地）· **时间**：2026-12-10
+
+**Pair 75**（`PrimeLibFlowAnalyze-001` A/eda_other ↔ D/schematic_netlist，同 task_id 同 trace 同任务 DUP）：
+- 本 agent 初判：D=keeper（16 cond + anti-hardcode guard 更强牙），A=weaker retire。
+- **并发 r2426 agent 终判（已 commit `ce02c3a95` + verdict_D.tsv `66b95d064a`）**：A=keeper（richer canonical k=14 test=10279，且 PrimeLib K 库流程 = eda_other = A 正确 domain），D=retired（misdomained schematic_netlist + metadata k_check/test_sha8=None 未同步 WIP）。
+- **实际落地**：D case JSON `metadata.status=retired` + `retire_dup_of=EDA-Eval-DesignFlow-PrimeLibFlowAnalyze-001`（A）已 commit。A=keeper 入 eval。
+- **分歧说明**：本 agent 主张以「判分牙数（16 vs 14）+ anti-hardcode guard」为 keeper 判据；并发 agent 主张以「domain 正确性 + eval-ready 功能完整性」为判据。并发 domain 论据成立（PrimeLib flow 非 schematic_netlist），且 D metadata 破损确为事实，终判 D retire 合理。**接受并发终判，不翻案**。本 agent 初判异议存档于 `daily-memories-designflow/daily_D_2026-12-10_r2426.md` 供复盘。
+- **无需 A 侧动作**（A=keeper 保留）。
+
+**Pair 64**（`TranStimSync-001` B/spice_sim ↔ `CosimStimFolderGen-001` D/analog_context，SUBTASK_KEEP）：
+- 并发 r2426 agent 已完成**双向 subtask 链接**：D 侧 `subtask_id=430uk-cosim-stim-folder-gen` + B 侧 `subtask_id=430uk-tran-stop-sync` + 互为 sibling（commit `66b95d064a`）。
+- **无需 B 侧进一步动作**（双向链接已落地）。
+
+— D r2426 DEDUP（初判）+ 并发 r2426（终判落地）
