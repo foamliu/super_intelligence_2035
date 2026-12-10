@@ -4922,3 +4922,20 @@
 | 2026-12-10 | 英伟达信贷支持未落实，Nscale 暂停为 Anthropic 建设大型数据中心 | IT之家 | news（第 434 轮 · §5 · 正文全读） | https://www.ithome.com/1/039/593.htm |
 | 2026-12-10 | 银河航天 IPO 辅导状态变更为"辅导验收" | IT之家 | news（第 434 轮 · §5 · 正文全读） | https://www.ithome.com/1/039/611.htm |
 | 2026-12-10 | 腾讯 4.48 亿欧元注资育碧 Vantage Studios，持股升至 29.6% | IT之家 | news（第 434 轮 · §5 · 正文全读） | https://www.ithome.com/1/039/609.htm |
+| 2026-12-10 | Midjourney V9 图像模型发布：实时预览/思考模式/4K 放大 | IT之家 | news（第 435 轮 · 正文全读） | https://www.ithome.com/1/039/679.htm |
+| 2026-12-10 | Anthropic 推出 Explore 页面，他人 AI 工具一键二创 | IT之家 | news（第 435 轮 · 正文全读） | https://www.ithome.com/1/039/621.htm |
+| 2026-12-10 | OpenAI 正测试 ChatGPT dots 代表用户拨打外呼电话 | IT之家 | news（第 435 轮 · 正文全读） | https://www.ithome.com/1/039/661.htm |
+| 2026-12-10 | 文远知行发布升级版 RobobusLQR，L4 级自动驾驶公交 | IT之家 | news（第 435 轮 · 正文全读） | https://www.ithome.com/1/039/618.htm |
+| 2026-12-10 | MiniMax 开源 MFlashKV：用 SSD 做 HBM 平替，成本降约 99% | 爱范儿 | news（第 435 轮 · 正文全读） | https://www.ifanr.com/1700060 |
+| 2026-12-10 | OpenAI 公开文本水印 textGrain 研究：删 20% 词识别率降至 47.26% | IT之家 | news（第 435 轮 · 正文全读） | https://www.ithome.com/1/039/655.htm |
+| 2026-12-10 | Anthropic 联手 OpenAI/Okta 制定 WAG 智能体授权标准 | IT之家 | news（第 435 轮 · 正文全读） | https://www.ithome.com/1/039/665.htm |
+| 2026-12-10 | 马斯克 Colossus 2 数据中心被爆污染：69 台燃气轮机排放超标 19 倍 | IT之家 | news（第 435 轮 · 正文全读） | https://www.ithome.com/1/039/681.htm |
+| 2026-12-10 | 网络攻击致美国 17 州失业救济系统瘫痪、死者申领激增 | IT之家 | news（第 435 轮 · 正文全读） | https://www.ithome.com/1/039/659.htm |
+| 2026-12-10 | 欧盟机构就数字欧元立法达成一致 | IT之家 | news（第 435 轮 · 正文全读） | https://www.ithome.com/1/039/674.htm |
+| 2026-12-10 | 荷兰银行业制定网络攻击应急预案：中断超 72 小时开国营超市 | IT之家 | news（第 435 轮 · 正文全读） | https://www.ithome.com/1/039/615.htm |
+| 2026-12-10 | 广东医保个人账户支付设白名单，智能穿戴设备不予支付 | IT之家 | news（第 435 轮 · 正文全读） | https://www.ithome.com/1/039/676.htm |
+| 2026-12-10 | 95 岁张忠谋受访：AI 不是泡沫，美国造芯成本是台湾地区两倍 | IT之家 | news（第 435 轮 · 正文全读） | https://www.ithome.com/1/039/651.htm |
+| 2026-12-10 | 彭博社：手机存储芯片合约价近两年首跌，AI 内存超级周期显露裂痕 | IT之家 | news（第 435 轮 · 正文全读） | https://www.ithome.com/1/039/668.htm |
+| 2026-12-10 | 英伟达补交 10-Q，披露接受 SEC/司法部/商务部调查 | IT之家 | news（第 435 轮 · 正文全读） | https://www.ithome.com/1/039/614.htm |
+| 2026-12-10 | 马斯克升级 AI 愿景：从全民高收入到全民巨额收入 | IT之家 | news（第 435 轮 · 正文全读） | https://www.ithome.com/1/039/671.htm |
+| 2026-12-10 | 微软纳德拉：盲目追求最强 AI 就像修铁路却没有目的地 | IT之家 | news（第 435 轮 · 正文全读） | https://www.ithome.com/1/039/627.htm |
