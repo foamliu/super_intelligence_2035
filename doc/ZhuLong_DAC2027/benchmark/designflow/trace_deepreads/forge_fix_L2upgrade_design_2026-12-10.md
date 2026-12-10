@@ -35,8 +35,8 @@
   6. **自验**：.75 实跑 check_live(reference) PASS + negative 全 FAIL + §4.9 三假 FAIL。
 - **judge_layers**：['L0','L1','L2.live']（L0/L1 保留既有静态校验，L2.live 新增真跑）。
 - **红线**：断言只增（13→13+≥8 live）；🚫 不删静态条件；🚫 不降级。
-- **infra 阻断**：pyAether :8651 connection refused（2026-12-10 实测）。eda_flow MCP open_session GREEN，
-  但 L2.live Aether 校验需 pyAether 执行 → 待服务恢复。
+- **非 infra-blocked**：r2425 探针确认 4 API 经 eda_flow run_code(host=aether) 全 CALLABLE。本 session 直连
+  pyAether MCP :8651 曾 transient refused，但 L2.live 走 eda_flow 路径。待 full-budget session rebuild。
 
 ## Case 2: EDA-Eval-DesignFlow-AutoViaPFAudit-001 (layout_virtuoso)
 
@@ -62,13 +62,14 @@
 - **judge_layers**：['L0','L1','L2.live']。
 - **依赖**：.75 Virtuoso 可用性 + 一份可 copy 的 .oa layout（需在 .75 准备 fixture .oa，或用 pyAether/SKILL
   生成一个含 autovia/powerfill instance 的测试 cellview 作 B）。Virtuoso SKILL 在沙盒跑需 OA 库 + techfile。
-- **infra 阻断**：pyAether :8651 down（同上）；Virtuoso 沙盒跑 .oa 删除操作需额外验证 OA 库可达性。
+- **非 infra-blocked**：同 Case1（pyAether APIs callable via eda_flow）；需 full-budget session + Virtuoso SKILL
+  sandbox 可用性验证 + .oa fixture 准备。
 
 ## 下轮接续动作（full-budget session + pyAether 服务恢复后）
 
 1. 先 `GET /api/fixing` 确认这 2 条仍在（或核验员是否新打回）。
-2. 验 .75 pyAether :8651 恢复：`run_code(host=aether)` 跑 dbNewCV/dbCrtInst/dbCrtRect/dbCheckAndSaveDesign
-   最小探针，确认 sandbox 可建 cell（遇 techfile/许可坑 ⇒ 继续 infra 记录，不写能力结论）。
+2. 验 .75 pyAether APIs（经 eda_flow run_code host=aether）：跑 dbNewCV/dbCrtInst/dbCrtRect/
+   dbCheckAndSaveDesign 最小探针，确认 sandbox 可建 cell（遇 techfile/许可坑 ⇒ 继续 infra 记录，不写能力结论）。
 3. 优先做 Case1（AetherCellInstPatternBuild，更自包含，不需外部 .oa）。
 4. 每条按「prompt 重写 + check_live + 非侵入包装 + reference + negative + .75 自验」单轮闭环。
 5. 修完推 forge fix_note（POST /api/cases/<cid>/fix）+ Lite 同步 + live_eval_changes 登记（jl [L1]→[L0,L1,L2.live] 口径变更必登记）。
