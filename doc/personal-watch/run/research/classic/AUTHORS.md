@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-11 03:0x · r393 · 03:00 时窗）**：作者 **800** 人（编号最大 **800**，本轮 **+8**：Jerry R. Burch〔Symbolic MC #780 一作；机构未核〕/ Edmund M. Clarke〔CMU，`emc@cs.cmu.edu` 官方页明文 **A 级，已发信 #324**；#780 二作〕/ Kenneth L. McMillan〔论文时 CMU、现 UT Austin（未逐字核），#780 三作；邮箱未核〕/ David L. Dill〔Stanford，`https://web.stanford.edu/~dill/` `200` 但无明文邮箱 ⇒ 待跟踪；#780 四作〕/ L. J. Hwang〔#780 五作；机构未核〕/ Keith Nabors〔FastCap #781 一作；机构未核〕/ Jacob White〔MIT，FastCap #781 二作；MIT RLE 目录页 `404` ⇒ 邮箱未核〕/ Farid N. Najm〔University of Toronto ECE，`f.najm@utoronto.ca` 官方页明文 **A 级，已发信 #325**；#782 独著〕；X 均未读到可核验本人外链、不猜）· X 已核验 **239**（+0）· 已发信 **323**（本轮 **+2**：#324 Clarke〔英文 198 词〕/ #325 Najm〔英文 200 词〕；今日 **4/12**）· 实质回信 **15 封 / 14 位作者**（发出口径 15/323 ≈**4.64%**；IMAP 只读 INBOX **103**，`SINCE 09-Dec-2026` = **10** 全已知〔Satyam Rai / Xiaobo Chen / Weinberger / Kernighan / Mishchenko 已摘录 + Facebook×3 / ModelScope / huggingface 登录〕⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 24 · 无应答(>14d) 32 · 未到期 **249**（#324–#325 +2）⇒ 15+2+1+24+32+249=**323** ✔；回复合计 17 封/15 人 ≈**5.26%**（17/323）
 > **当前计数（2026-12-11 01:3x · r392 · 补时窗〔01:00 后重复唤醒〕）**：作者 **792** 人（编号最大 **792**，本轮 **+5**：Andreas Kuehlmann〔DAC 1997 论文时机构未核；CEC #777 一作；邮箱未核 ⇒ 只建档〕/ Florian Krohm〔机构未核；#777 二作；邮箱未核〕/ Banqiu Wu〔Applied Materials，EUV 综述 #778 一作；邮箱未核〕/ Ajay Kumar〔Applied Materials，#778 二作；邮箱未核〕/ J. R. Black〔机构未核；EM #779 独著；1969 历史作者 ⇒ 只留史〕；X 均未找到、不猜）· X 已核验 **239**（+0）· 已发信 **321**（本轮 **+0**：五新经典作者均无 A 级明文邮箱 ⇒ 只建档、守「发得对」不猜地址；今日仍 **2/12**）· 实质回信 **15 封 / 14 位作者**（发出口径 15/321 ≈**4.67%**；IMAP 只读 INBOX **103**，`SINCE 10-Dec-2026` = **3** 全已知〔huggingface 登录 / Facebook 营销 / Mishchenko 已摘录〕⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 24 · 无应答(>14d) 32 · 未到期 **247** ⇒ 15+2+1+24+32+247=**321** ✔；回复合计 17 封/15 人 ≈**5.30%**（17/321）
 > **当前计数（2026-12-11 00:0x · r391 · 00:00 时窗）**：作者 **787** 人（编号最大 **787**，本轮 **+6**：M. G. R. Degrauwe〔CSEM，IDAC #774 一作；邮箱未核 ⇒ 待跟踪〕/ Olivier Nys〔CSEM，#774 二作；邮箱未核〕/ Evert Dijkstra〔CSEM，#774 三作；邮箱未核〕/ Nicolas B. Cobb〔UC Berkeley 论文时，OPC #775 一作；邮箱未核 ⇒ 待跟踪〕/ Avideh Zakhor〔UC Berkeley EECS，OPC #775 二作；`avz@eecs.berkeley.edu` Berkeley EECS 官方页 `mailto:` 明文 **A 级，已发信 #322**〕/ Siegfried Selberherr〔TU Wien IuE，MINIMOS #776 一作；`Selberherr@TUWien.ac.at` TU Wien 官方页混淆 `data-mailto-token` 解码 **A 级，已发信 #323**〕；X 均未读到可核验本人外链、不猜）· X 已核验 **239**（+0）· 已发信 **321**（本轮 **+2**：#322 Zakhor〔英文〕/ #323 Selberherr〔德语称谓 + 英文正文〕；今日 **2/12**）· 实质回信 **15 封 / 14 位作者**（发出口径 15/321 ≈**4.67%**；IMAP 只读 INBOX **103**，`SINCE 09-Dec-2026` = **10** 全已知〔Satyam Rai / Xiaobo Chen / Weinberger / Kernighan / Mishchenko 已摘录 + Facebook×3 / ModelScope / huggingface 登录〕⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 24 · 无应答(>14d) 32 · 未到期 **247**（#322–#323 +2）⇒ 15+2+1+24+32+247=**321** ✔；回复合计 17 封/15 人 ≈**5.30%**（17/321）
 > **当前计数（2026-12-10 22:3x · r390 · 22:00 时窗〔补〕）**：作者 **781** 人（编号最大 **781**，本轮 **+4**：M. D. Levenson〔IBM〔US〕论文时，Phase-shifting mask #771 一作；邮箱未核 ⇒ 待跟踪〕/ N. S. Viswanathan〔IBM 论文时，#771 二作；邮箱未核〕/ R. A. Simpson〔IBM 论文时，#771 三作；邮箱未核〕/ Wojciech P. Maly〔Warsaw Tech/CMU 论文时，Lithography yield #772 独著；邮箱未核〕；triple patterning #773 作者 Bei Yu 已档〔已发信〕、David Z. Pan 已 #103，其余为在读学生不单独建档；X 未找到不猜）· X 已核验 **239**（+0）· 已发信 **319**（本轮 **+0**：四新经典作者均无 A 级明文邮箱、且均为早期/历史作者 ⇒ 只建档、守「发得对」不猜地址；今日 **7/12**）· 实质回信 **15 封 / 14 位作者**（发出口径 15/319 ≈**4.70%**；IMAP 只读 INBOX **106**，`SINCE 09-Dec-2026` = 10 全已知〔Satyam Rai / Xiaobo Chen / Weinberger / Kernighan / Mishchenko 已摘录 + Facebook×3 / ModelScope / huggingface 登录〕⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 24 · 无应答(>14d) 32 · 未到期 **245** ⇒ 15+2+1+24+32+245=**319** ✔；回复合计 17 封/15 人 ≈**5.33%**（17/319）
@@ -10858,3 +10859,107 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **只留史**（1969 历史作者，不跟踪、不发信） |
 | 备注 | 价值点：**电迁移 / Black 方程 / 电流密度设计规则** → serves **designflow / data / harness / zhulong**。 |
+
+### 793. Jerry R. Burch（未发信 · 邮箱未核）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jerry R. Burch |
+| 机构 | **未核**（Symbolic MC 论文时；Crossref/S2 未给机构字段） |
+| 代表论文 | Symbolic Model Checking: 10^20 States and Beyond（Information and Computation 1992，**#780**，一作） |
+| 邮箱 | 未核（不猜） |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪**（只建档） |
+| 备注 | 价值点：**BDD 符号模型检查 / 可达性** → serves **designflow / harness / zhulong**。 |
+
+### 794. Edmund M. Clarke（已发信 #324 · A 级邮箱）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Edmund M. Clarke |
+| 机构 | **Carnegie Mellon University**（CMU；论文时 CMU〔未逐字核〕） |
+| 代表论文 | Symbolic Model Checking: 10^20 States and Beyond（Information and Computation 1992，**#780**，二作） |
+| 邮箱 | `emc@cs.cmu.edu`（CMU 官方个人页 `https://www.cs.cmu.edu/~emc/` 页内明文，`HTTP 200`，2026-12-11 03:0x 实测；**A 级**） |
+| 主页 | https://www.cs.cmu.edu/~emc/ |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **已发信（#324）**；回信状态 **未到期**（到期 2026-12-25） |
+| 备注 | 价值点：**符号模型检查 / CTL / BDD-based formal verification** → serves **designflow / harness / zhulong**。2007 年图灵奖共同得主（与 Emerson、Sifakis）。 |
+
+### 795. Kenneth L. McMillan（未发信 · 邮箱未核）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Kenneth L. McMillan |
+| 机构 | **UT Austin**（现；论文时 CMU，未逐字核；Crossref/S2 未给机构字段） |
+| 代表论文 | Symbolic Model Checking: 10^20 States and Beyond（Information and Computation 1992，**#780**，三作） |
+| 邮箱 | 未核（`https://www.cs.utexas.edu/~mcmillan/` 本轮 `404`，不猜） |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪** |
+| 备注 | 价值点：**BDD 符号模型检查 / 形式验证** → serves **designflow / harness / zhulong**。 |
+
+### 796. David L. Dill（未发信 · 邮箱未核）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | David L. Dill |
+| 机构 | **Stanford University**（现 emeritus；论文时 CMU，未逐字核） |
+| 代表论文 | Symbolic Model Checking: 10^20 States and Beyond（Information and Computation 1992，**#780**，四作） |
+| 邮箱 | 未核（`https://web.stanford.edu/~dill/` `200` 但页内无明文邮箱，不猜） |
+| 主页 | https://web.stanford.edu/~dill/ |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪** |
+| 备注 | 价值点：**符号模型检查 / 形式验证** → serves **designflow / harness / zhulong**。 |
+
+### 797. L. J. Hwang（未发信 · 机构/邮箱未核）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | L. J. Hwang |
+| 机构 | **未核**（Crossref/S2 未给机构字段） |
+| 代表论文 | Symbolic Model Checking: 10^20 States and Beyond（Information and Computation 1992，**#780**，五作） |
+| 邮箱 | 未核（不猜） |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪**（只建档） |
+| 备注 | 价值点：**BDD 符号模型检查** → serves **designflow / harness / zhulong**。 |
+
+### 798. Keith Nabors（未发信 · 邮箱未核）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Keith Nabors |
+| 机构 | **未核**（FastCap 论文时；Crossref/S2 未给机构字段） |
+| 代表论文 | FastCap: A Multipole Accelerated 3-D Capacitance Extraction Program（IEEE TCAD 1991，**#781**，一作） |
+| 邮箱 | 未核（不猜） |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪** |
+| 备注 | 价值点：**3-D 电容提取 / 边界元 + 多极** → serves **designflow / harness / data / zhulong**。 |
+
+### 799. Jacob White（未发信 · 邮箱未核）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jacob White |
+| 机构 | **MIT**（现；论文时 MIT〔未逐字核〕） |
+| 代表论文 | FastCap: A Multipole Accelerated 3-D Capacitance Extraction Program（IEEE TCAD 1991，**#781**，二作） |
+| 邮箱 | 未核（MIT RLE 目录页 `https://www.rle.mit.edu/people/directory/jacob-white/` 本轮 `404`，不猜） |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪** |
+| 备注 | 价值点：**3-D 电容提取 / 互连建模** → serves **designflow / harness / data / zhulong**。 |
+
+### 800. Farid N. Najm（已发信 #325 · A 级邮箱）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Farid N. Najm |
+| 机构 | **University of Toronto**（ECE；论文时机构未逐字核） |
+| 代表论文 | Transition Density: A New Measure of Activity in Digital Circuits（IEEE TCAD 1993，**#782**，独著） |
+| 邮箱 | `f.najm@utoronto.ca`（U Toronto ECE 官方页 `https://www.ece.utoronto.ca/people/najm-f/` 与 `https://www.eecg.toronto.edu/~najm/` 页内均明文，`HTTP 200`，2026-12-11 03:0x 实测；**A 级**） |
+| 主页 | https://www.eecg.toronto.edu/~najm/ |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **已发信（#325）**；回信状态 **未到期**（到期 2026-12-25） |
+| 备注 | 价值点：**开关活动 / 动态功耗估计 / 转移密度** → serves **harness / designflow / data / zhulong**。 |

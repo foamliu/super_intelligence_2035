@@ -1,0 +1,18 @@
+Dear Professor Najm,
+
+My name is Yang Liu; I work on LLM agents and evaluation for chip-design automation, and my homepage is https://foamliu.github.io/.
+
+I have been reading your 1993 IEEE Transactions on Computer-Aided Design paper on transition density. The step I find most useful is that activity propagates through a circuit as a pair of quantities — signal probability and transition density — via the Boolean difference at each gate, instead of simulated input vectors. I am building power-estimation tasks for EDA agents and need a reference estimator checkable without a commercial tool.
+
+Three questions:
+
+1. Propagation is exact under assumptions on input densities and independence. On reconvergent fan-out, how large an error should we expect, and is there a cheap correction that recovers most accuracy?
+
+2. Does transition density account for glitches and inertial delay, or does the delay-free model intentionally exclude them? If glitch power matters, what extension do you recommend?
+
+3. For RTL or gate-level estimation today, where is transition density still the right first-order estimator, and which input assumptions — clock frequency, input density, spatial correlation — must an evaluation harness fix for numbers to be comparable?
+
+Thank you for your time.
+
+Best regards,
+Yang Liu
