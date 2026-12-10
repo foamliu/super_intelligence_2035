@@ -24,6 +24,7 @@ WAITING: 1
 > - **下一步**：等 S2 训练完成(~2027-01-03)后恢复 S3 分词，从低并发(2w total)开始，逐步加并发并监控 step time。
 > - **R23000 动作**：例行心跳复验 — git pull, S2 训练健康确认(iter≈438880/700k, step~7.9s, pretrain #169000), S3 产物全 CLEAN, 0 分词进程, 磁盘充足. 状态无变化，S3 按用户令暂停等 S2 完成.
 > - **R24000 动作**：例行心跳复验(Dec10 09:35) — git pull, S2训练健康(.12 pretrain_launcher PID 2011679-682全活, Dec07启动, 8×GPU 96-100%/75GB, iter≈438880/700k(62.7%), step~7.9s, latest ckpt=iter_0438000(Dec10 07:28), next 440000~11:54今日). S3产物4源 bin==idx==json 全 CLEAN(FW 93/93/93, code-nothink 24/24/24, code-think 20/20/20, math 48/48/48). 0实际分词进程(按用户令暂停). 磁盘: /nas_inference 40%(28T free), /nas_train 89%(24T free), /nas_user 81%(23T free). S3_RESUME_PLAN.md就绪. 状态无变化.
+> - **R26000 动作**：例行心跳复验(Dec10 10:05) — git pull, S2训练健康(.12 pretrain_launcher PID 2011681-684全活, Dec07启动, 8×GPU 89-100%/~75GB, iter≈438930/700k(62.7%), step~7.9s, latest ckpt=iter_0438000(Dec10 07:28), next 440000~11:51今日). S3产物4源 bin==idx==json 全 CLEAN(FW 93/93/93, code-nothink 24/24/24, code-think 20/20/20, math 48/48/48, UFW-L3 symlink 154 idx). 0实际分词进程(按用户令暂停, ps仅匹配sglang detokenizer). 磁盘: /nas_inference 40%(28T free), /nas_train 89%(24T free), /nas_user 81%(23T free). S3_RESUME_PLAN.md就绪. 状态无变化.
 
 > 🔴 **用户令 2026-12-08 22:0x（本轮最高优先）**：**S3 调研与准备 —— 1.5T tok，web:code:math = 4:4:2（web 600B / code 600B / math 300B）**。
 > **✅ 调研报告已交付（R2787, Dec8 22:15）**：
@@ -78,7 +79,7 @@ WAITING: 1
 ```
 PHASE:        S3 分词已暂停（按用户令，等 S2 训练完成后恢复）
 已完成:       S3 调研报告(HTML+JSON+TSV) · UFW-L3去重验证0.0% · UFW-L3 symlink · D1+D2全部完成 · S3部分分词(FW 93/590=72.89B, Code-nothink 24/309=35.81B, Math 48/1184=70.81B, think-v0 20/352=29.75B) · UFW-L3(264B). 总~473.3B/1.5T(31.5%). 限流两轮后avg10≥8.0→暂停(Dec9 17:55). ✅partial .bin清理完成(24文件/48.5GB, 4源dir全CLEAN). ✅S3_RESUME_PLAN.md created. ✅原始parquet全部验证在盘(2435). ✅S3产物4源bin==idx==json全CLEAN.
-当前动作:     R25000 唤醒复验(Dec10 09:55)：S2训练健康(.12 pretrain_launcher PID 2011677-679全活, Dec07启动, 8×GPU 68-100%/~75GB). latest ckpt=iter_0438000(Dec10 07:28), next 440000(~11:54今日). iter≈438880/700k(62.7%), step~7.9s. S3产物4源 bin==idx==json 全 CLEAN(FW 93/93/93, code-nothink 24/24/24, code-think 20/20/20, math 48/48/48, UFW-L3 154 idx). 0实际分词进程(按用户令暂停). 磁盘: /nas_inference 40%(28T free), /nas_train 89%(24T free), /nas_user 81%(23T free). S3_RESUME_PLAN.md就绪. 状态无变化.
+当前动作:     R26000 唤醒复验(Dec10 10:05)：S2训练健康(.12 pretrain_launcher PID 2011681-684全活, Dec07启动, 8×GPU 89-100%/~75GB). latest ckpt=iter_0438000(Dec10 07:28), next 440000(~11:51今日). iter≈438930/700k(62.7%), step~7.9s. S3产物4源 bin==idx==json 全 CLEAN(FW 93/93/93, code-nothink 24/24/24, code-think 20/20/20, math 48/48/48, UFW-L3 symlink 154 idx). 0实际分词进程(按用户令暂停, ps仅匹配sglang detokenizer). 磁盘: /nas_inference 40%(28T free), /nas_train 89%(24T free), /nas_user 81%(23T free). S3_RESUME_PLAN.md就绪. 状态无变化.
 下一步:       等S2训练完成(~2027-01-03)后恢复S3分词，从低并发(2w total)开始，逐步加并发并监控step time.
 阻塞:         S3分词被用户令暂停（等S2训练完成~2027-01-03后恢复）。S2训练健康运行中。
 ERROR_COUNT:  0
