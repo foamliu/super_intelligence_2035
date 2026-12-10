@@ -54,6 +54,13 @@ ROUND_META = {
     31: ("12-07 15:49", "90db3f41d9"),
     32: ("12-08 00:05", "VOID"),     # r32 VOID·deepseek-v4-pro-cloud 临时轮·FUSE/额度·无 live status
     33: ("12-08 09:07", "f9f7e391d3"),
+    34: ("12-08 10:55", "VOID"),     # r34 VOID·auth-mismatch infra 腐败（rogue auth_guard 切 deepseek key）·仅 10 行·不入曲线
+    35: ("12-08 21:22", "cf8fe949e5"),  # ABA baseline A · 19.06% · MIXED
+    36: ("12-09 08:01", "20b7af2e23"),  # cimi 干预失效（hook 白名单缺 research__）·不得作有效 B 臂·r36b 替代
+    "36b": ("12-09 20:17", "34b721f7e9"),  # ABA 干预臂 B 重跑（hook 已修+cline 3.0.76）·16.94% · MIXED
+    37: ("12-09 14:00", "f836d3c8bf"),  # ABA 回基线 A' · 18.16% · MIXED
+    38: ("12-10 02:18", "19e29c203"),  # 正常温度计循环 · 18.70% · MIXED
+    39: ("12-10 09:59", "ceefb26e2"),  # 正常温度计循环 · 17.14% · MIXED
 }
 
 def count_status(r):
@@ -118,6 +125,9 @@ def main():
         r = rd["round"]
         end_ts, commit = ROUND_META.get(r, ("?", "?" * 12))
         pas, fai, err, ab, rate = count_status(r)
+        # VOID 轮按 0% 绘制（不入曲线），即便有 poisoned/部分 status 文件也不计
+        if rd.get("new_status") == "VOID":
+            pas = fai = err = ab = 0; rate = 0.0
         rounds_data.append({
             "r": r, "end_ts": end_ts, "commit": commit,
             "pas": pas, "fai": fai, "err": err, "ab": ab,

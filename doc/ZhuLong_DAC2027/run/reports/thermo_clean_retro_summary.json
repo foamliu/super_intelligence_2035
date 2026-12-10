@@ -1,6 +1,6 @@
 {
-  "audit_time": "2026-12-05T15:20:00+08:00",
-  "head": "6b3da3b6b",
+  "audit_time": "2026-12-10T11:00:00+08:00",
+  "head": "333fddc0b",
   "rounds": [
     {
       "round": 1,
@@ -390,6 +390,89 @@
       "old_status": "MIXED",
       "new_status": "MIXED",
       "note": "r33 收口 20.58%·MIXED(49 Lite-500 触及 commit·32 check.py·0 live_eval Lite-500 行·0 FUSE)·doubao-pro·r32 后回 doubao-pro"
+    },
+    {
+      "round": 34,
+      "new_status": "VOID",
+      "note": "r34 VOID·auth-mismatch infra 腐败（rogue auth_guard 切 deepseek key + doubao model 不匹配·93 no-submit FAIL·仅 10 行被备份保留）·不入曲线·2026-12-08"
+    },
+    {
+      "round": 35,
+      "start_commit": "21fa3a47bb30",
+      "end_commit": "cf8fe949e5",
+      "start_ts": "2026-12-08T11:19:00+08:00",
+      "end_ts": "2026-12-08T21:22:00+08:00",
+      "total_commits": 0,
+      "lite_touch_commits": 8,
+      "le_lite_count": 0,
+      "old_status": "MIXED",
+      "new_status": "MIXED",
+      "note": "r35 收口 19.06%·MIXED(8 Lite-500 check.py 改动)·doubao-pro·ABA baseline A"
+    },
+    {
+      "round": 36,
+      "start_commit": "8bf43ed8a2",
+      "end_commit": "20b7af2e23",
+      "start_ts": "2026-12-08T21:22:00+08:00",
+      "end_ts": "2026-12-09T08:01:00+08:00",
+      "total_commits": 0,
+      "lite_touch_commits": 0,
+      "le_lite_count": 0,
+      "old_status": "MIXED",
+      "new_status": "MIXED",
+      "note": "r36 收口 18.40%·MIXED·cimi 干预失效（PreToolUse hook 白名单缺 research__ 前缀·44 error/0 success）·不得作有效 B 臂·详见 RCA_r36_cimi_search_failure_zh.html·r36b 重跑替代"
+    },
+    {
+      "round": "36b",
+      "start_commit": "f836d3c8bf",
+      "end_commit": "34b721f7e9",
+      "start_ts": "2026-12-09T14:00:00+08:00",
+      "end_ts": "2026-12-09T20:17:00+08:00",
+      "total_commits": 0,
+      "lite_touch_commits": 10,
+      "le_lite_count": 0,
+      "old_status": "MIXED",
+      "new_status": "MIXED",
+      "note": "r36b 收口 16.94%(83/490)·cheat-excluded 17.18%·MIXED(10 Lite-500 case 触及)·doubao-pro·ABA 干预臂 B（hook 已修+cline 3.0.76）·cimi_search vs r35/r37 无显著增益"
+    },
+    {
+      "round": 37,
+      "start_commit": "f1f638d6871a",
+      "end_commit": "f836d3c8bf",
+      "start_ts": "2026-12-09T08:01:00+08:00",
+      "end_ts": "2026-12-09T14:00:00+08:00",
+      "total_commits": 0,
+      "lite_touch_commits": 0,
+      "le_lite_count": 0,
+      "old_status": "MIXED",
+      "new_status": "MIXED",
+      "note": "r37 收口 18.16%·MIXED·doubao-pro·ABA 回基线 A'·r35 vs r37 p=0.79 无漂移（ABA 有效）"
+    },
+    {
+      "round": 38,
+      "start_commit": "099ec356bf",
+      "end_commit": "19e29c203",
+      "start_ts": "2026-12-09T20:35:00+08:00",
+      "end_ts": "2026-12-10T02:18:00+08:00",
+      "total_commits": 0,
+      "lite_touch_commits": 0,
+      "le_lite_count": 0,
+      "old_status": "MIXED",
+      "new_status": "MIXED",
+      "note": "r38 收口 18.70%·MIXED·doubao-pro·ABA 收口后正常温度计循环"
+    },
+    {
+      "round": 39,
+      "start_commit": "605f13aa1",
+      "end_commit": "ceefb26e2",
+      "start_ts": "2026-12-10T03:57:00+08:00",
+      "end_ts": "2026-12-10T09:59:00+08:00",
+      "total_commits": 19,
+      "lite_touch_commits": 2,
+      "le_lite_count": 2,
+      "old_status": "MIXED",
+      "new_status": "MIXED",
+      "note": "r39 收口 17.14%·MIXED(2 Lite-500 case 触及·NetCellMap-001/MuxForceSynthScript-001)·doubao-pro·r39 vs r38 McNemar p=0.3713 无漂移"
     }
   ],
   "clean_count": 4,
