@@ -1,0 +1,25 @@
+{
+  "n_p7_runs": 2,
+  "p7_vs_p6": {
+    "n_common": 120,
+    "a_acc_pct": 82.5,
+    "b_acc_pct": 76.67,
+    "delta_pp": 5.83,
+    "b_count": 9,
+    "c_count": 2,
+    "p_value": 0.03271484375,
+    "significant": true,
+    "method": "pass_rate comparison (project standard, matches stage3_p6/p7 scripts)"
+  },
+  "p7_vs_p0": {
+    "n_common": 120,
+    "a_acc_pct": 82.5,
+    "b_acc_pct": 71.94,
+    "delta_pp": 10.56,
+    "b_count": 45,
+    "c_count": 12,
+    "p_value": 6.563721582142356e-06,
+    "significant": true,
+    "method": "pass_rate comparison (project standard, matches stage3_p6/p7 scripts)"
+  }
+}

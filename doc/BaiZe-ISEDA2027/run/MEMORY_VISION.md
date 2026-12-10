@@ -1,12 +1,12 @@
 WAITING: 0
 
-> 🚀 wake#8100 2026-12-10 18:40 · **P7 eval run1=82.5% 新高·报告 v129**：
-> P7 eval run1 完成：**82.5%（99/120）**——Δ=+10.56pp vs P0（71.94%）、+5.83pp vs P6（76.67%）。
-> **5 个 P6 退化技能全部回升**：amplitude_pp 0%→50%（+50pp）、amplitude_read 25%→50%（+25pp）、duty_cycle 12.5%→25%（+12.5pp）、high_time_fraction 12.5%→25%（+12.5pp）、protocol_ack 14.3%→42.86%（+28.56pp）。
-> **12 技能维持 100%**（freq_ratio/period_compare/freq_compare/cycle_count/rise_edge/fall_edge/delay_measure/setup_violation/counter_final_value/glitch_detect/glitch_position/period_read）。L3 从 72.5%→87.50%（+15pp）。距 Oracle 87.50% 仅剩 5pp。
-> run2 进行中（q86/120），run3 待跑（PID 3585481, GPU7, port 30010, ~85 min ETA）。3-run 完成后做 McNemar vs P6/P0 + 论文回填。
-> 报告 v129 已更新（P7 run1 结果 + 技能对比表 + GPU 表 + 下一步表）。**WAITING: 0**。
-> **下一步**：① run2+run3 完成 → McNemar vs P6/P0；② 论文回填 P7 行；③ GRPO 改进；④ token 选择器实验。
+> 🚀 wake#8150 2026-12-10 19:05 · **P7 McNemar 预分析显著·run3 进行中·报告 v130**：
+> P7 eval run1+2 均为 82.5%（99/120），完全一致。**McNemar 预分析（pass_rate 方法，2-run 初步）**：
+> • vs P0: b=45, c=12, **p=7e-6 → 高度显著 ✅**（Δ=+10.56pp）
+> • vs P6: b=9, c=2, **p=0.033 → 显著 ✅**（Δ=+5.83pp）
+> run3 进行中（q45/120, PID 3585481, GPU7, port 30010, ~41 min ETA）。完成后脚本自动生成最终 comparison JSON。
+> 报告 v130 已更新（McNemar 预分析 + 技能对比表 + run3 进度）。**WAITING: 0**。
+> **下一步**：① run3 完成 → 最终 3-run McNemar + 论文回填 P7 行；② GRPO 改进；③ token 选择器实验。
 
 > 📦 wake#7900（2026-12-10 18:3x·P7 step 1900·报告 v122）已降级至 `daily-memories-vision/2026-12-10.md`。
 
@@ -213,13 +213,13 @@ WAITING: 0
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | P7 eval run1=82.5%(99/120) 🎉 新高 · run2 q86/120 · run3 待跑 · PID 3585481 GPU7 port 30010 · 报告 v129 · wake#8100 |
+| PHASE | P7 eval run1+2=82.5% 🎉 · McNemar vs P0 p=7e-6 ✅ · vs P6 p=0.033 ✅ · run3 q45/120 · PID 3585481 GPU7 port 30010 · 报告 v130 · wake#8150 |
 | WAITING | 0 |
-| 已完成 | 三阶段(1+2+3-P0/P1/P2/P3)✅ · 方法论报告✅ · P0 SFT 71.94%±11.32% p=9.67e-23✅ · P1 −8.6pp **p=0.011 显著负**(修正)✅ · P2 r=64 −8.6pp p=2.4e-05 显著负✅ · P3 tool −6.1pp p=0.034 显著负✅ · P4-aug 70.0%±0% p=0.200 NS✅ · P5 55.0%±0% **p=2.0e-4 显著负**(修正)✅ · P4-sel 69.17%±0% **p=0.121 NS**(修正)✅ · **P4-aug+sel Oracle=87.50% 互补✅** · **McNemar 修正(3处)**✅ · **论文 6_domain_rl.tex 回填(GPU 规模节+表+P6行+叙事+honest status)**✅ · WaveView p=0.008✅ · **P6 SFT 训练完成(3000/3000)**✅ · **P6 eval 76.67%±0% p=0.000621 显著正(首个超越 P0)**✅ · **P7 targeted SFT 训练完成(2406/2406, avg10=0.0040, 5.3h)**✅ · **P7 eval run1=82.5%(99/120) 新高(+10.56pp vs P0)**✅ · 报告v129✅ |
-| 当前动作 | P7 eval run2 进行中（q86/120）+ run3 待跑（PID 3585481, GPU7, port 30010）· ~85 min ETA |
-| 下一步 | ① run2+run3 完成 → McNemar vs P6/P0 + 论文回填 P7 行；② GRPO 改进；③ token 选择器实验 |
+| 已完成 | 三阶段(1+2+3-P0/P1/P2/P3)✅ · 方法论报告✅ · P0 SFT 71.94%±11.32% p=9.67e-23✅ · P1 −8.6pp **p=0.011 显著负**(修正)✅ · P2 r=64 −8.6pp p=2.4e-05 显著负✅ · P3 tool −6.1pp p=0.034 显著负✅ · P4-aug 70.0%±0% p=0.200 NS✅ · P5 55.0%±0% **p=2.0e-4 显著负**(修正)✅ · P4-sel 69.17%±0% **p=0.121 NS**(修正)✅ · **P4-aug+sel Oracle=87.50% 互补✅** · **McNemar 修正(3处)**✅ · **论文 6_domain_rl.tex 回填(GPU 规模节+表+P6行+叙事+honest status)**✅ · WaveView p=0.008✅ · **P6 SFT 训练完成(3000/3000)**✅ · **P6 eval 76.67%±0% p=0.000621 显著正(首个超越 P0)**✅ · **P7 targeted SFT 训练完成(2406/2406, avg10=0.0040, 5.3h)**✅ · **P7 eval run1+2=82.5%(99/120) 新高**✅ · **P7 McNemar vs P0 p=7e-6 高度显著✅ · vs P6 p=0.033 显著✅** · 报告v130✅ |
+| 当前动作 | P7 eval run3 进行中（q45/120, PID 3585481, GPU7, port 30010）· ~41 min ETA · 脚本自动生成 comparison JSON |
+| 下一步 | ① run3 完成 → 最终 3-run McNemar + 论文回填 P7 行；② GRPO 改进；③ token 选择器实验 |
 | 阻塞 | 无 |
-| 更新 | **2026-12-10 (wake#8100)**：P7 eval run1=82.5%(99/120) 新高·5 退化技能全部回升·报告 v129。 |
+| 更新 | **2026-12-10 (wake#8150)**：P7 McNemar 预分析 vs P0 p=7e-6 ✅ vs P6 p=0.033 ✅ · run3 q45/120 · 报告 v130。 |
 > 🚀 wake#3462 2026-12-08 22:31 · **心跳·报告已交付确认**：`reports/report_vision_progress_20261208_zh.html` v34 完整（678行/13节/含Oracle分析）。用户令「把进展、卡点和计划写成中文 HTML 报告」已交付。全实验闭合·GPU6已释放。**WAITING: 0**。
 
 > 📦 wake#3860（2026-12-09 07:15·心跳·CUDA 死锁·报告 v45）已降级至 `daily-memories-vision/2026-12-09.md`。
