@@ -2130,3 +2130,4 @@ a36vu					parked		2026-12-03 13:05	r1745: a36vu real session (39msgs) = Aether v
 1796024448800_o73uq.messages.json	e0044979	hfeg0plg79	31	spice_sim	case	EDA-Eval-DesignFlow-SramTrimCfgParityVerifyProduce-001	2026-12-10 21:19	r2237: config-default-resolution parity verifier (sram_trim_C simple vs full cfg, EDGE_COUNT threshold defaulting), pure Python L1 produce; o73uq trace e0044979@hfeg0plg79 spectre:324+hspice:1 spice_sim
 1796722365282_hscd7.messages.json	weiyue	hfeg0plg79	694	spice_sim	claimed		2026-12-10 21:20	
 1796799213437_23lav.messages.json	e0012583	hfeg0plg99	381	spice_sim	claimed		2026-12-10 23:09	
+1796607295490_d2tek.messages.json	ziangw	hfeg0plg79	293	spice_sim	claimed		2026-12-11 02:37	
