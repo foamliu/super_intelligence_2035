@@ -1,6 +1,6 @@
-WAITING: 1 — **🟢 训练长跑健康(iter≈439954/700k·step=7.68s·loss=1.5375·0NaN·.12 8×71-100%/75GB·.29 8×95-100%/74.8GB·ckpt=438000(07:28)·next10k=440000(~今日11:51·~6min)·L1 430k=56.38%·L2 430k=18.17%·两autoqueue存活等440k·ETA~2027-01-03·下轮:等440k ckpt(~今日11:51)→L1+L2 eval自动触发**
+WAITING: 1 — **🟢 训练长跑健康(iter≈440007/700k·step=7.85s·loss=1.5034·0NaN·.12 8×100%/75GB·.29 8×96-100%/74.8GB·ckpt=440000(11:52落盘)·L1+L2 autoqueue存活·等下次poll(~11:55)自动触发440k eval·L1 430k=56.38%·L2 430k=18.17%·ETA~2027-01-03·下轮:监控440k L1+L2 eval进度**
 
-> 📋 **#190000 心跳（11:45·12-10）· ✅ 训练健康·iter≈439954/700k(last_log@10:26:iter=439350·step=7678ms·loss=1.5375·grad-norm=0.121·0NaN·0OOM·推算+604步到11:45)** · .12 8×71-100%/75GB(torchrun PID2003902·node_rank=0·master_addr=10.239.2.12) · .29 8×95-100%/74.8GB(node_rank=1·ssh确认) · L1 autoqueue(PID3110126 alive·等440k·done through 430k) · L2 autoqueue(PID2611414 alive·等440k·done through 430k) · ckpt=438000(07:28)·next10k=440000(~12-10 11:51·~46步×7.8s≈6min) · L1 430k=56.38%·L2 430k=18.17% · S1S2 overlap=4.1850% · ETA~2027-01-03 · **下轮**:等440k ckpt(~今日11:51)→L1+L2 eval自动启动
+> 📋 **#191000 心跳（11:52·12-10）· ✅ 训练健康·iter≈440007/700k(TB@11:52·step=7.85s·loss=1.5034·grad-norm=0.0913·0NaN·0OOM)** · .12 8×100%/75GB(torchrun PID2003902·node_rank=0·master_addr=10.239.2.12) · .29 8×96-100%/74.8GB(node_rank=1·ssh确认) · L1 autoqueue(PID3110126 alive·done 430k·next poll~11:55→触发440k) · L2 autoqueue(PID2611414 alive·done 430k·next poll~11:55→触发440k) · **ckpt=440000(11:52落盘✅)** · L1 trend:410k=59.00%→420k=59.38%→430k=56.38% · L2 trend:410k=18.17%→420k=21.0%→430k=18.17% · S1S2 overlap=4.1850% · ETA~2027-01-03 · **下轮**:监控440k L1+L2 eval进度(autoqueue即将自动触发)
 
 > 📦 **#189000~#170000 心跳（09:30~11:35·12-10, ~20轮监控心跳 iter 438930→439887·step~7.7-8.3s·0NaN·ckpt=438000·两autoqueue存活等440k·eval未拖训练）** → 已归档
 
@@ -39,8 +39,8 @@ WAITING: 1 — **🟢 训练长跑健康(iter≈439954/700k·step=7.68s·loss=1.
 
 > 📦 **#4200~#4085（2026-12-03~05, 600k专项21轮 iter 390610→410920）** → 已归档 daily-memories/2026-12-{02,03,04,05}.md。**结论**：600k BLOCKED(根因=DATA BLEND)·P0-1 packing=100%证伪data-blend主因·torch 2.9→2.8+cu129回退完成。
 
-## 进度快照（#190000 · 2026-12-10 11:45）· WAITING=1
-**production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · iter≈439954/700000(step=7.68s·0NaN·0OOM) · 16GPU全活(.12 8×71-100%/75GB + .29 8×95-100%/74.8GB) · 拓扑核验:master_addr=10.239.2.12·.12=node_rank0·.29=node_rank1·blockwise FP8·flash · ckpt=438000(07:28落盘)·next10k=440k(~12-10 11:51·~6min)
+## 进度快照（#191000 · 2026-12-10 11:52）· WAITING=1
+**production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · iter≈440007/700000(step=7.85s·0NaN·0OOM) · 16GPU全活(.12 8×100%/75GB + .29 8×96-100%/74.8GB) · 拓扑核验:master_addr=10.239.2.12·.12=node_rank0·.29=node_rank1·blockwise FP8·flash · **ckpt=440000(11:52落盘✅)**
 **S1/S2 重叠 .npy 实测**：**✅ 已闭合(#5300·12-07令)** · .npy文档级实测重叠=4.1850%(3,749,783/89.6M) · 45 wrapping分片 · vs #4221旧52.2%降幅48.0pp/92.0%相对 · 交付: reports/s1s2_overlap_measured_9src_cursor.json + report_..._zh.html
 **ETA（口径定稿 2026-12-07 用户令）**：≈ **2027-01-03** · 剩余 ~261,029 step × 7.9 s ≈ 23.9 天 · 旧口径 `2026-12-25` 作废
 
@@ -53,7 +53,7 @@ WAITING: 1 — **🟢 训练长跑健康(iter≈439954/700k·step=7.68s·loss=1.
 
 **当前数据口径**: TSV=`configs/blend_s2_preblend.tsv`(9src) · cursor=`cursor_offsets_350k_120shard.json` · 9src/120shard/web40/code40/math20
 
-**下一步**: 等440k ckpt(~今日11:51·~6min)→L1+L2 eval自动启动（autoqueue存活，无需人工触发）
+**下一步**: 监控440k L1+L2 eval进度（autoqueue ~11:55 自动触发，无需人工干预）
 
 ---
 
