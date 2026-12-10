@@ -12023,3 +12023,94 @@ echo "=== DONE 360 | $(date '+%F %T') ==="
 SKIP: harness loop lives on .29 (host=whag0pgpuap12)
 === DONE 360 | 2026-12-10 21:24:55 ===
 ```
+
+---
+
+## RUN_ID 360 · 2026-12-10 21:24:55 · host=`whag0pgpuap29` · exit=0
+
+**命令**
+```bash
+set -u
+h=$(hostname 2>/dev/null || echo '?')
+case "$h" in
+  *ap29*) ;;
+  *) echo "SKIP: harness loop lives on .29 (host=$h)"; echo "=== DONE 360 | $(date '+%F %T') ==="; exit 0 ;;
+esac
+echo "[host] $h $(date '+%F %T')"
+R=/nas_train/app.e0031982/code/super_intelligence_2035
+[ -d "$R" ] || R=/nas_data/app.e0031982/code/super_intelligence_2035
+cd "$R" 2>/dev/null || { echo NO_REPO; exit 0; }
+F=doc/BaiZe-ISEDA2027/run/baize_harness_loop.sh
+TS=$(date '+%Y%m%d_%H%M%S')
+echo "== [1] backup + switch MODEL =="
+cp -a "$F" "$F.bak.deepseek.$TS" && echo "backup=$F.bak.deepseek.$TS"
+sed -i 's|^MODEL="agi/glm-5.2"|MODEL="agi/deepseek-v4-pro-cloud"|' "$F"
+grep -n '^MODEL=' "$F"
+echo "== [2] stop old loop/agent =="
+pgrep -af 'baize_harness_loop.sh' | cut -c1-150
+pkill -f 'opencode run --auto.*BAIZE_HARNESS_TASK' 2>/dev/null || true
+pkill -f 'baize_harness_loop.sh' 2>/dev/null || true
+sleep 3
+pkill -KILL -f 'baize_harness_loop.sh' 2>/dev/null || true
+pkill -KILL -f 'opencode run --auto.*BAIZE_HARNESS_TASK' 2>/dev/null || true
+sleep 2
+echo "remaining_loop=$(pgrep -fc 'baize_harness_loop.sh' 2>/dev/null || echo 0) remaining_agent=$(pgrep -fc 'opencode run --auto.*BAIZE_HARNESS_TASK' 2>/dev/null || echo 0)"
+mv /tmp/baize_harness_loop.log /tmp/baize_harness_loop.glm.log 2>/dev/null || true
+echo "== [3] start new loop =="
+setsid bash "$F" > /tmp/baize_harness_loop.log 2>&1 < /dev/null &
+NP=$!
+echo "new_pid=$NP"
+sleep 8
+ps -p "$NP" -o pid,etimes,args | cut -c1-160
+sleep 25
+tail -14 /tmp/baize_harness_loop.log | cut -c1-190
+echo "== [4] commit script change =="
+git add -- "$F"
+if git diff --cached --quiet; then
+  echo "nothing to commit"
+else
+  git commit -m "ops: harness loop model -> agi/deepseek-v4-pro-cloud (glm-5.2 quota 429 workaround)" >/dev/null 2>&1 && echo committed || echo commit_failed
+fi
+for i in 1 2 3; do
+  if git push origin main >/dev/null 2>&1; then echo "push_ok"; break; fi
+  echo "push_retry_$i"
+  sleep 3
+  git pull --rebase --autostash origin main >/dev/null 2>&1 || git rebase --abort >/dev/null 2>&1 || true
+done
+echo "=== DONE 360 | $(date '+%F %T') ==="
+```
+
+**输出**
+```
+[host] whag0pgpuap29 2026-12-10 21:24:55
+== [1] backup + switch MODEL ==
+backup=doc/BaiZe-ISEDA2027/run/baize_harness_loop.sh.bak.deepseek.20261210_212455
+36:MODEL="agi/deepseek-v4-pro-cloud"                 # 编排模型（.29 opencode config 的 provider 名 = agi；.12 是 agi-gateway，pretrain/data 在 .12 跑用 agi-gateway/glm-5.2）
+== [2] stop old loop/agent ==
+3395129 bash /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/baize_harness_loop.sh
+remaining_loop=0
+0 remaining_agent=0
+0
+== [3] start new loop ==
+new_pid=2453600
+    PID ELAPSED COMMAND
+2453600       8 bash doc/BaiZe-ISEDA2027/run/baize_harness_loop.sh
+    68				await runCli();
+    69			} catch (err) {
+    70				logCliProcessError("runCli", err);
+    71				writeErr(err instanceof Error ? err.message : String(err));
+    72				cleanupActiveRuntime();
+    73				abortActiveRuntime();
+    74				exitCode = 1;
+    75			} finally {
+    76				await disposeAll();
+    77			}
+    78			process.exit(exitCode || (process.exitCode as number) || 0);
+    79		})();
+    80	}
+[0m
+== [4] commit script change ==
+committed
+push_ok
+=== DONE 360 | 2026-12-10 21:25:36 ===
+```
