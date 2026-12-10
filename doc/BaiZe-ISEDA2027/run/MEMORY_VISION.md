@@ -1,14 +1,16 @@
 WAITING: 0
 
-> 🚀 wake#8150 2026-12-10 19:05 · **P7 McNemar 预分析显著·run3 进行中·报告 v130**：
-> P7 eval run1+2 均为 82.5%（99/120），完全一致。**McNemar 预分析（pass_rate 方法，2-run 初步）**：
-> • vs P0: b=45, c=12, **p=7e-6 → 高度显著 ✅**（Δ=+10.56pp）
-> • vs P6: b=9, c=2, **p=0.033 → 显著 ✅**（Δ=+5.83pp）
-> run3 进行中（q45/120, PID 3585481, GPU7, port 30010, ~41 min ETA）。完成后脚本自动生成最终 comparison JSON。
-> 报告 v130 已更新（McNemar 预分析 + 技能对比表 + run3 进度）。**WAITING: 0**。
-> **下一步**：① run3 完成 → 最终 3-run McNemar + 论文回填 P7 行；② GRPO 改进；③ token 选择器实验。
+> 🚀 wake#8200 2026-12-10 19:3x · **P7 eval 3-run 最终结果·报告 v131·McNemar 双尾修正**：
+> P7 eval 3-run 全部完成：run1=run2=run3=82.5%（99/120），std=0，cheat_rate=0。
+> **McNemar 最终（3-run, pass_rate, 双尾 exact binomial）**：
+> • vs P0: b=45, c=12, **p=1.3e-5 → 高度显著 ✅**（Δ=+10.56pp）
+> • vs P6: b=9, c=2, **p=0.065 → 双尾不显著 ❌** / 单尾 p=0.033 方向性显著
+> **⚠️ 修正**：之前 MEMORY 用的「2-run 初步 p=7e-6 / p=0.033」已被 3-run 最终替代。vs P6 双尾 p=0.065 **不显著**——如实记录。
+> 报告 v131 已更新（全文统一为 3-run 最终结果，清除所有 2-run 初步引用）。
+> GPU7 VQA server 已 kill（PID 3599617），GPU6+7 均空闲。
+> **下一步**：① 论文回填 P7 行（6_domain_rl.tex）；② GRPO 改进；③ token 选择器实验。**WAITING: 0**。
 
-> 📦 wake#7900（2026-12-10 18:3x·P7 step 1900·报告 v122）已降级至 `daily-memories-vision/2026-12-10.md`。
+> 📦 wake#8150（2026-12-10 19:05·P7 McNemar 预分析·run3 进行中·报告 v130）已降级至 `daily-memories-vision/2026-12-10.md`。
 
 > 🚀 wake#7400 2026-12-10 12:4x · **CUDA 死锁恢复·P7 SFT 训练中·报告 v99**：
 > **CUDA 恢复**：12:32 验证 `torch.zeros(1).cuda(6)` 成功。P7 targeted SFT 立即在 GPU7 启动（PID 3085564, `CUDA_VISIBLE_DEVICES=7`），当前 NFS 模型加载中（RSS ~930MB 增长, D-state）。此前 GPU6 因 VLLM PID 2913375 占 38GB OOM → 改用 GPU7。
@@ -213,13 +215,13 @@ WAITING: 0
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | P7 eval run1+2=82.5% 🎉 · McNemar vs P0 p=7e-6 ✅ · vs P6 p=0.033 ✅ · run3 q45/120 · PID 3585481 GPU7 port 30010 · 报告 v130 · wake#8150 |
+| PHASE | P7 eval 3-run=82.5%±0% 🎉 · McNemar vs P0 p=1.3e-5 ✅ · vs P6 p=0.065 双尾NS/单尾p=0.033 · 全实验闭合 · GPU6+7 空闲 · 报告 v131 · wake#8200 |
 | WAITING | 0 |
-| 已完成 | 三阶段(1+2+3-P0/P1/P2/P3)✅ · 方法论报告✅ · P0 SFT 71.94%±11.32% p=9.67e-23✅ · P1 −8.6pp **p=0.011 显著负**(修正)✅ · P2 r=64 −8.6pp p=2.4e-05 显著负✅ · P3 tool −6.1pp p=0.034 显著负✅ · P4-aug 70.0%±0% p=0.200 NS✅ · P5 55.0%±0% **p=2.0e-4 显著负**(修正)✅ · P4-sel 69.17%±0% **p=0.121 NS**(修正)✅ · **P4-aug+sel Oracle=87.50% 互补✅** · **McNemar 修正(3处)**✅ · **论文 6_domain_rl.tex 回填(GPU 规模节+表+P6行+叙事+honest status)**✅ · WaveView p=0.008✅ · **P6 SFT 训练完成(3000/3000)**✅ · **P6 eval 76.67%±0% p=0.000621 显著正(首个超越 P0)**✅ · **P7 targeted SFT 训练完成(2406/2406, avg10=0.0040, 5.3h)**✅ · **P7 eval run1+2=82.5%(99/120) 新高**✅ · **P7 McNemar vs P0 p=7e-6 高度显著✅ · vs P6 p=0.033 显著✅** · 报告v130✅ |
-| 当前动作 | P7 eval run3 进行中（q45/120, PID 3585481, GPU7, port 30010）· ~41 min ETA · 脚本自动生成 comparison JSON |
-| 下一步 | ① run3 完成 → 最终 3-run McNemar + 论文回填 P7 行；② GRPO 改进；③ token 选择器实验 |
+| 已完成 | 三阶段(1+2+3-P0/P1/P2/P3)✅ · 方法论报告✅ · P0 SFT 71.94%±11.32% p=9.67e-23✅ · P1 −8.6pp **p=0.011 显著负**(修正)✅ · P2 r=64 −8.6pp p=2.4e-05 显著负✅ · P3 tool −6.1pp p=0.034 显著负✅ · P4-aug 70.0%±0% p=0.200 NS✅ · P5 55.0%±0% **p=2.0e-4 显著负**(修正)✅ · P4-sel 69.17%±0% **p=0.121 NS**(修正)✅ · **P4-aug+sel Oracle=87.50% 互补✅** · **McNemar 修正(3处)**✅ · **论文 6_domain_rl.tex 回填(GPU 规模节+表+P6行+叙事+honest status)**✅ · WaveView p=0.008✅ · **P6 SFT 训练完成(3000/3000)**✅ · **P6 eval 76.67%±0% p=0.000621 显著正(首个超越 P0)**✅ · **P7 targeted SFT 训练完成(2406/2406, avg10=0.0040, 5.3h)**✅ · **P7 eval 3-run=82.5%±0% 新高**✅ · **P7 McNemar vs P0 p=1.3e-5 高度显著✅ · vs P6 p=0.065 双尾NS/单尾p=0.033**✅ · 报告v131✅ |
+| 当前动作 | 论文回填 P7 行（6_domain_rl.tex 表 + 叙事）· GRPO 改进 · token 选择器实验 |
+| 下一步 | ① 论文回填 P7 行 + clean compile；② GRPO 改进；③ token 选择器实验 |
 | 阻塞 | 无 |
-| 更新 | **2026-12-10 (wake#8150)**：P7 McNemar 预分析 vs P0 p=7e-6 ✅ vs P6 p=0.033 ✅ · run3 q45/120 · 报告 v130。 |
+| 更新 | **2026-12-10 (wake#8200)**：P7 eval 3-run 最终=82.5%±0% · McNemar vs P0 p=1.3e-5 ✅ · vs P6 p=0.065 双尾NS · 报告 v131 · GPU7 VQA server 已清理。 |
 > 🚀 wake#3462 2026-12-08 22:31 · **心跳·报告已交付确认**：`reports/report_vision_progress_20261208_zh.html` v34 完整（678行/13节/含Oracle分析）。用户令「把进展、卡点和计划写成中文 HTML 报告」已交付。全实验闭合·GPU6已释放。**WAITING: 0**。
 
 > 📦 wake#3860（2026-12-09 07:15·心跳·CUDA 死锁·报告 v45）已降级至 `daily-memories-vision/2026-12-09.md`。

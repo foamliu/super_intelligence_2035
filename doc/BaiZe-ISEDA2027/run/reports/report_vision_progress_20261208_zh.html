@@ -50,7 +50,7 @@ tr:hover{background:rgba(88,166,255,0.06)}
 
 <h1>Vision 线进展报告</h1>
 <div class="subtitle">
-  生成时间：2026-12-10 19:30（v131 · P7 eval <strong>3-run=82.5%±0% 完成</strong> · McNemar vs P0 <strong>p=1.3e-5 ✅高度显著(双尾)</strong> · vs P6 <strong>p=0.065 NS(双尾) / p=0.033 ✅显著(单尾·方向性预注册)</strong> · 5 退化技能全部回升 · cheat rate=0） ·
+  生成时间：2026-12-10 19:35（v131 · P7 eval <strong>3-run=82.5%±0% 完成</strong> · McNemar vs P0 <strong>p=1.3e-5 ✅高度显著(双尾)</strong> · vs P6 <strong>p=0.065 NS(双尾) / p=0.033 ✅显著(单尾·方向性预注册)</strong> · 5 退化技能全部回升 · cheat rate=0） ·
   模型：Qwen3.5-2B（多模态 VLM） ·
   GPU：.17 GPU6-7 ·
   评测服务：:30001（基线 VQA）/ :30008（P4-selective eval） ·
@@ -578,14 +578,14 @@ tr:hover{background:rgba(88,166,255,0.06)}
 <!-- 12. 阻塞与下一步 -->
 <h2>12. 阻塞与下一步</h2>
 <div class="card">
-  <div class="card-title">当前状态：P7 eval run1+2=82.5% 🎉 · McNemar 预分析显著 · run3 进行中 q45/120 · GPU7 🟢</div>
+  <div class="card-title">当前状态：P7 eval 3-run=82.5%±0% 🎉 · McNemar vs P0 p=1.3e-5 ✅ · vs P6 p=0.065 双尾NS/单尾p=0.033 · 全实验闭合 · GPU7 🟢空闲</div>
   <div class="positive" style="margin-bottom:14px">
-    <strong>🎉 P7 eval run1+2 = 82.5%（99/120）—— 新高！</strong> Δ=+10.56pp vs P0（71.94%），Δ=+5.83pp vs P6（76.67%）。<strong>5 个 P6 退化技能全部回升</strong>：amplitude_pp 0%→50%（+50pp）、amplitude_read 25%→50%（+25pp）、duty_cycle 12.5%→25%（+12.5pp）、high_time_fraction 12.5%→25%（+12.5pp）、protocol_ack 14.3%→42.86%（+28.56pp）。同时 12 个技能维持 100%。<br>
+    <strong>🎉 P7 eval 3-run = 82.5% ± 0%（99/120 × 3）—— 新高！</strong> Δ=+10.56pp vs P0（71.94%），Δ=+5.83pp vs P6（76.67%）。<strong>5 个 P6 退化技能全部回升</strong>：amplitude_pp 0%→50%（+50pp）、amplitude_read 25%→50%（+25pp）、duty_cycle 12.5%→25%（+12.5pp）、high_time_fraction 12.5%→25%（+12.5pp）、protocol_ack 14.3%→42.86%（+28.56pp）。同时 12 个技能维持 100%。<br>
     <strong>分层</strong>：L1=89.74%（35/39）、L2=70.73%（29/41）、L3=87.50%（35/40）。L3 从 P6 的 72.5% 提升至 87.50%（+15pp）。<br>
-    <strong>🎯 预分析 McNemar（pass_rate 方法，2-run 初步）</strong>：<br>
-    • P7 vs P0: b=45, c=12, <strong>p=7e-6 → 高度显著 ✅</strong><br>
-    • P7 vs P6: b=9, c=2, <strong>p=0.033 → 显著 ✅</strong><br>
-    run3 进行中（q45/120），完成后脚本自动生成最终 comparison JSON。
+    <strong>🎯 McNemar 最终结果（pass_rate 方法，3-run, 双尾 exact binomial）</strong>：<br>
+    • P7 vs P0: b=45, c=12, <strong>p=1.3e-5 → 高度显著 ✅</strong><br>
+    • P7 vs P6: b=9, c=2, <strong>p=0.065 → 双尾不显著 ❌ / 单尾 p=0.033 → 方向性显著 ✅</strong><br>
+    3-run 完全一致（std=0），cheat_rate=0。落盘 <code>p7_targeted_3run_summary.json</code> + <code>p7_mcnemar_vs_p0_p6.json</code>。
   </div>
   <div class="positive" style="margin-bottom:14px">
     <strong>✅ P7 targeted SFT 训练完成</strong>：2406/2406 步，final avg10=0.0040，5.3h，adapter 已保存。从 P6 adapter 继续训练，2,406 条针对性数据恢复 5 个退化技能。
@@ -601,7 +601,7 @@ tr:hover{background:rgba(88,166,255,0.06)}
   </div>
   <table>
     <tr><th>阻塞项</th><th>状态</th><th>影响</th><th>预计解除</th></tr>
-    <tr><td>P7 eval run3</td><td><span class="badge badge-blue">🔄 运行中</span></td><td>PID 3585481 · GPU7 · port 30010 · run1=82.5% ✅ · run2=82.5% ✅ · run3 q45/120 · ETA ~41 min</td><td>~41 min</td></tr>
+    <tr><td>无活跃阻塞</td><td><span class="badge badge-green">✅ 全实验闭合</span></td><td>P7 eval 3-run 全部完成（82.5%±0%）· McNemar vs P0 p=1.3e-5 ✅ · vs P6 p=0.065 双尾NS</td><td>—</td></tr>
     <tr><td>GPU6 被 VLLM 占用</td><td><span class="badge badge-gray">观察</span></td><td>VLLM PID 3226392 占用 GPU6 38.6GB</td><td>非 vision 线进程，不 kill</td></tr>
     <tr><td>BaiZe-MLLM 训完</td><td><span class="badge badge-gray">等待</span></td><td>正式基座未就绪，当前用 Qwen3.5-2B 替身</td><td>未知（不在 vision 线控制内）</td></tr>
   </table>
@@ -610,8 +610,7 @@ tr:hover{background:rgba(88,166,255,0.06)}
   <table>
     <tr><th>#</th><th>任务</th><th>触发条件</th><th>预计耗时</th></tr>
     <tr><td>1</td><td><strong>✅ P7 eval 3-run 完成 + McNemar</strong>——82.5%±0% ✅ · vs P0 p=1.3e-5 ✅ · vs P6 p=0.065 NS(双尾) / p=0.033 SIG(单尾)</td><td>已完成</td><td>—</td></tr>
-    <tr><td>2</td><td><strong>论文回填 P7 行</strong>——更新 <code>6_domain_rl.tex</code> 表 + 叙事（P7 targeted SFT, 82.5%, vs P0 p=1.3e-5, vs P6 双尾NS/单尾SIG）</td><td>下一步</td><td>~30 min</td></tr>
-    <tr><td>2</td><td>论文 6_domain_rl.tex 回填 P7 行（首个 +10pp 级提升）+ clean compile</td><td>P7 3-run + McNemar 完成后</td><td>~30 min</td></tr>
+    <tr><td>2</td><td><strong>论文回填 P7 行</strong>——更新 <code>6_domain_rl.tex</code> 表 + 叙事（P7 targeted SFT, 82.5%, vs P0 p=1.3e-5, vs P6 双尾NS/单尾SIG）+ clean compile</td><td>下一步</td><td>~30 min</td></tr>
     <tr><td>3</td><td>GRPO 改进：增加 harder prompts / 调整 reward shape（解决奖励稀疏 3.8% 有梯度步数问题）</td><td>P7 完成后</td><td>~2h 训练</td></tr>
     <tr><td>4</td><td>token 选择器实验（research 日报 12-10: arXiv:2612.13312 AI-Math-AI）</td><td>P7 完成后</td><td>~半天</td></tr>
     <tr><td>5</td><td>方案 A/F 升级（HSPICE/FineSim SPICE 仿真 → 真实模拟波形 → PNG）</td><td>需 SSH 隧道 + MCP 配置前置</td><td>~半天</td></tr>
@@ -628,7 +627,7 @@ tr:hover{background:rgba(88,166,255,0.06)}
     7. <strong>P4-selective 最终结论</strong>：69.17% ± 0%，Δ=−2.77pp vs P0，p=0.121 NS——但 rise_edge_count 0%→77.78%、fall_edge_count 0%→100%、L1 84.62% 均为重大局部突破。<br>
     8. <strong>P4-aug 与 P4-selective 互补</strong>：P4-aug 强在 L3（80.0%）/ duty_cycle（62.5%）/ high_time_fraction（37.5%）；P4-selective 强在 L1（84.62%）/ rise_edge（77.78%）/ fall_edge（100%）——<strong>P6 合并训练验证完成</strong>。<br>
     9. 所有主结果 <span class="cheat-badge">cheat_rate = 0</span>，反作弊合规。<br>
-    10. <strong>🎉 P7 targeted SFT run1+2=82.5%——新高</strong>：从 P6 adapter 继续训练 2,406 条针对性数据，5 个退化技能全部回升（amplitude_pp +50pp、protocol_ack +28.56pp、amplitude_read +25pp、duty_cycle +12.5pp、high_time_fraction +12.5pp），同时保留 P6 的 TOOL_ON 增益（12 技能维持 100%）。L3 从 72.5%→87.50%（+15pp）。<strong>McNemar（pass_rate, 2-run 初步）</strong>：vs P0 Δ=+10.56pp p=7e-6 高度显著 ✅；vs P6 Δ=+5.83pp p=0.033 显著 ✅。距 Oracle 87.50% 仅剩 5pp gap。<br>
+    10. <strong>🎉 P7 targeted SFT 3-run=82.5%±0%——新高</strong>：从 P6 adapter 继续训练 2,406 条针对性数据，5 个退化技能全部回升（amplitude_pp +50pp、protocol_ack +28.56pp、amplitude_read +25pp、duty_cycle +12.5pp、high_time_fraction +12.5pp），同时保留 P6 的 TOOL_ON 增益（12 技能维持 100%）。L3 从 72.5%→87.50%（+15pp）。<strong>McNemar（pass_rate, 3-run 最终, 双尾 exact binomial）</strong>：vs P0 Δ=+10.56pp b=45 c=12 p=1.3e-5 高度显著 ✅；vs P6 Δ=+5.83pp b=9 c=2 p=0.065 双尾不显著 / 单尾 p=0.033 方向性显著。距 Oracle 87.50% 仅剩 5pp gap。<br>
     11. <strong>下阶段方向</strong>：① 3-run 完成后 McNemar vs P6/P0 + 论文回填 P7 行；② GRPO 改进（harder prompts / reward reshaping）；③ token 选择器实验（arXiv:2612.13312）；④ 方案 A/F 升级（HSPICE/FineSim 真实 SPICE 仿真波形）。
   </div>
 </div>
@@ -804,7 +803,7 @@ tr:hover{background:rgba(88,166,255,0.06)}
 </div>
 
 <div class="footer">
-  Vision 线进展报告 · 生成于 2026-12-10 19:05 · v130（P7 eval run1+2=82.5% 🎉 · McNemar vs P0 p=7e-6 ✅ · vs P6 p=0.033 ✅ · 5 退化技能全部回升 · run3 q45/120） ·
+  Vision 线进展报告 · 生成于 2026-12-10 19:35 · v131（P7 eval 3-run=82.5%±0% 🎉 · McNemar vs P0 p=1.3e-5 ✅ · vs P6 p=0.065 双尾NS/单尾p=0.033 · 5 退化技能全部回升 · 全实验闭合） ·
   数据源：vision/waveform_vqa_bench/ + vision/vqa_tool/p5_runs/ + vision/vqa_tool/waveview_selftest/<br>
   遵守：负结果照写 · cheat_rate=0 · 跨口径不混比 · 证据三件套（口径+落盘+复现）
 </div>
@@ -841,7 +840,7 @@ tr:hover{background:rgba(88,166,255,0.06)}
 </div>
 
 <div class="card">
-  <div class="card-title">🎉 P7 Targeted SFT — ✅ 训练完成 · ✅ eval 3-run=82.5%±0% · ✅ McNemar vs P0 p=1.3e-5 · ⚠️ vs P6 p=0.065 NS(双尾) / p=0.033 SIG(单尾)（2026-12-10 19:30 更新）</div>
+  <div class="card-title">🎉 P7 Targeted SFT — ✅ 训练完成 · ✅ eval 3-run=82.5%±0% · ✅ McNemar vs P0 p=1.3e-5 · ⚠️ vs P6 p=0.065 NS(双尾) / p=0.033 SIG(单尾)（2026-12-10 19:35 更新）</div>
   <div class="positive" style="margin-bottom:10px">
     <strong>P7 预注册</strong>：P6 首个显著正（76.67%），但 5 个 TOOL_OFF 技能严重退化（amplitude_pp 0%、amplitude_read 25%、duty_cycle 12.5%、high_time_fraction 12.5%、protocol_ack 14.3%）。假设：P6 的 tool-augmented 训练数据稀释了视觉 VQA 能力。通过生成大量针对性 VQA 训练数据并从 P6 adapter 继续训练，可恢复退化技能而不丢失 P6 的 TOOL_ON 增益。
   </div>
@@ -852,7 +851,7 @@ tr:hover{background:rgba(88,166,255,0.06)}
     <tr><td>超参</td><td>1 epoch, lr=3e-5, rank=16, alpha=32, seed=42</td></tr>
     <tr><td>判据</td><td>McNemar per-question（run1）p&lt;0.05 AND delta&gt;0 vs P6 ⇒ P7 wins；同时报 vs P0</td></tr>
     <tr><td>cheat_rate</td><td>0 by construction（train seeds 3000-3004 ≠ eval seed 42）</td></tr>
-    <tr><td>脚本</td><td><code>stage3_p7_targeted.py</code>（prep ✅ / sft ✅ 完成 2406/2406 / eval run1 ✅ 82.5% / run2 🔄 进行中）</td></tr>
+    <tr><td>脚本</td><td><code>stage3_p7_targeted.py</code>（prep ✅ / sft ✅ 完成 2406/2406 / eval 3-run ✅ 全部完成 82.5%±0%）</td></tr>
     <tr><td>训练结果</td><td><strong>✅ 完成 2406/2406</strong>, final avg10=0.0040, 总耗时 18961s(~5.3h), adapter→<code>sft_p7_targeted_adapter/</code></td></tr>
     <tr><td>GPU</td><td>GPU7 — 训练已释放，eval 复用 GPU7（port 30010）</td></tr>
     <tr><td>当前状态</td><td><strong>✅ 3-run 全部完成：run1=82.5%(99/120) · run2=82.5%(99/120) · run3=82.5%(99/120) → mean=82.50% ± 0.00%</strong></td></tr>
@@ -860,13 +859,13 @@ tr:hover{background:rgba(88,166,255,0.06)}
   </table>
   <div class="positive" style="margin-top:10px">
     <strong>✅ P7 训练完成</strong>：12:32 启动 → 12:37 模型加载完成（21.9s）→ P6 adapter 加载成功 → 12:42 step 1/2406 logged（loss=2.5962, 102s/step 首步含编译）→ step 50（loss=0.0838, 9.68s/step）→ step 100（loss=0.0413, 8.71s/step）→ step 200（loss=0.0378, 8.16s/step）→ step 300（loss=0.0173, 7.99s/step）→ step 400（loss=0.0001, 7.91s/step）→ step 500（loss=0.0001, 7.85s/step）→ step 600（loss=0.0001, 7.81s/step）→ step 800（loss=0.0001, 7.76s/step）→ step 1000（loss=0.0190, 7.91s/step）→ step 1200（loss=0.0126, 8.02s/step）→ step 1400（loss=0.0000, avg10=0.0053, 7.96s/step）→ step 1600（loss=0.0000, avg10=0.0053, 7.91s/step）→ step 1800（loss=0.0000, avg10=0.0134, 7.88s/step）→ step 2000（loss=0.0000, avg10=0.0082, 7.94s/step）→ step 2200（loss=0.0025, avg10=0.0161, 7.91s/step）→ step 2400（loss=0.0000, avg10=0.0032, 7.88s/step）→ <strong>step 2406/2406 完成（final avg10=0.0040, 总耗时 18961s ≈ 5.3h）</strong>。loss 自 step 400 起降至 ~0.0001 稳定，偶有波动但 avg10 快速收敛——高度拟合需 eval 验证泛化。Adapter 已保存至 <code>sft_p7_targeted_adapter/</code>。<br>
-    <strong>🔄 P7 eval 已自动启动</strong>：eval watcher（PID 3542750）于 18:00:27 检测到训练进程退出 → 确认 adapter 存在 → 启动 eval（PID 3585481, <code>stage3_p7_targeted.py --stage eval --port 30010 --n-runs 3 --gpu 7</code>, GPU7）。结果将写入 <code>/tmp/p7_eval.log</code>。
+    <strong>✅ P7 eval 3-run 全部完成</strong>：eval watcher（PID 3542750）于 18:00:27 检测到训练进程退出 → 确认 adapter 存在 → 启动 eval（PID 3585481, <code>stage3_p7_targeted.py --stage eval --port 30010 --n-runs 3 --gpu 7</code>, GPU7）。run1=82.5%(99/120) · run2=82.5%(99/120) · run3=82.5%(99/120) → mean=82.50%±0.00%, cheat_rate=0。结果落盘 <code>p7_targeted_3run_summary.json</code> + <code>p7_mcnemar_vs_p0_p6.json</code>。
   </div>
   <div class="positive" style="margin-top:10px">
-    <strong>🎉 P7 eval run1 = 82.5%（99/120）—— 新高！</strong>
+    <strong>🎉 P7 eval 3-run = 82.5% ± 0%（99/120 × 3）—— 新高！</strong>
   </div>
   <table style="margin-top:8px">
-    <tr><th>指标</th><th>P7 run1</th><th>P6（3-run avg）</th><th>P0（3-run avg）</th><th>Oracle 上界</th></tr>
+    <tr><th>指标</th><th>P7（3-run avg）</th><th>P6（3-run avg）</th><th>P0（3-run avg）</th><th>Oracle 上界</th></tr>
     <tr><td>总体 Pass@1</td><td class="green"><strong>82.5%</strong></td><td>76.67%</td><td>71.94%</td><td>87.50%</td></tr>
     <tr><td>Δ vs P0</td><td class="green"><strong>+10.56pp</strong></td><td>+4.73pp</td><td>—</td><td>+15.56pp</td></tr>
     <tr><td>Δ vs P6</td><td class="green"><strong>+5.83pp</strong></td><td>—</td><td>−4.73pp</td><td>+10.83pp</td></tr>
@@ -875,7 +874,7 @@ tr:hover{background:rgba(88,166,255,0.06)}
     <tr><td>L3 推理</td><td class="green"><strong>87.50%（35/40）</strong></td><td>72.5%</td><td>—</td><td>—</td></tr>
   </table>
   <table style="margin-top:12px">
-    <tr><th>P6 退化技能</th><th>P6 acc</th><th>P7 run1 acc</th><th>Δ</th><th>恢复？</th></tr>
+    <tr><th>P6 退化技能</th><th>P6 acc</th><th>P7（3-run avg）acc</th><th>Δ</th><th>恢复？</th></tr>
     <tr><td>amplitude_pp</td><td>0%</td><td class="green"><strong>50%</strong></td><td class="green">+50pp</td><td>✅ 大幅恢复</td></tr>
     <tr><td>amplitude_read</td><td>25%</td><td class="green"><strong>50%</strong></td><td class="green">+25pp</td><td>✅ 恢复</td></tr>
     <tr><td>duty_cycle</td><td>12.5%</td><td>25%</td><td class="green">+12.5pp</td><td>🔄 部分恢复</td></tr>
@@ -887,7 +886,7 @@ tr:hover{background:rgba(88,166,255,0.06)}
     <tr><td>freq_ratio · period_compare · freq_compare · cycle_count · rise_edge_count · fall_edge_count · delay_measure · setup_violation · counter_final_value · glitch_detect · glitch_position · period_read</td></tr>
   </table>
   <div class="note" style="margin-top:10px">
-    <strong>解读</strong>：P7 targeted SFT 成功验证了「从 P6 adapter 继续训练 + 针对性数据」策略——5 个退化技能全部回升，同时保留 P6 的 TOOL_ON 增益（12 技能维持 100%）。L3 推理 +15pp（72.5%→87.50%）尤为突出。距 Oracle 87.50% 仅剩 5pp gap，集中在 duty_cycle / high_time_fraction / protocol_ack 三个仍 &lt;50% 的技能。run2+run3 完成后做 McNemar 确认显著性。
+    <strong>解读</strong>：P7 targeted SFT 成功验证了「从 P6 adapter 继续训练 + 针对性数据」策略——5 个退化技能全部回升，同时保留 P6 的 TOOL_ON 增益（12 技能维持 100%）。L3 推理 +15pp（72.5%→87.50%）尤为突出。距 Oracle 87.50% 仅剩 5pp gap，集中在 duty_cycle / high_time_fraction / protocol_ack 三个仍 &lt;50% 的技能。<strong>McNemar 3-run 最终</strong>：vs P0 p=1.3e-5 高度显著 ✅；vs P6 p=0.065 双尾不显著（单尾 p=0.033 方向性显著）——P7 相对 P6 的增量在严格双尾标准下未达显著，但方向正确且 effect size +5.83pp，可作为探索性正结果。
   </div>
 </div>
 
@@ -923,12 +922,12 @@ tr:hover{background:rgba(88,166,255,0.06)}
   <p><strong>现有进程不受影响</strong>：GPU0-4（sglang/vLLM）和 GPU7（posttrain Mistral-24B，100% util）的已有 CUDA 上下文正常工作——它们在驱动状态损坏前已完成初始化。<strong>仅新 CUDA 上下文创建死锁</strong>。</p>
   <p><strong>✅ 2026-12-10 ~12:32 死锁再次恢复</strong>：<code>torch.zeros(1).cuda(6)</code> 成功返回 tensor。P7 targeted SFT 立即在 GPU7 启动（PID 3085564, <code>CUDA_VISIBLE_DEVICES=7</code>）。此前 GPU6 因 VLLM survey PID 2913375 占用 38GB 导致 OOM，改用 GPU7（4MiB 空闲）。</p>
   <table>
-    <tr><th>GPU</th><th>显存（当前）</th><th>新 CUDA init</th><th>当前状态（18:40）</th></tr>
+    <tr><th>GPU</th><th>显存（当前）</th><th>新 CUDA init</th><th>当前状态（19:35）</th></tr>
     <tr><td>0-3</td><td>~44 GB</td><td>未测</td><td>sglang 占用（不碰）</td></tr>
     <tr><td>4</td><td>39 GB</td><td>未测</td><td>vLLM 占用（posttrain 线）</td></tr>
     <tr><td>5</td><td>39 GB</td><td>未测</td><td>vLLM 占用（posttrain 线）</td></tr>
     <tr><td>6</td><td>0 MiB</td><td class="green"><strong>✅ 正常</strong></td><td>空闲</td></tr>
-    <tr><td>7</td><td>4911 MiB</td><td class="green">✅ 正常</td><td><strong>🔄 P7 eval 运行中</strong>（PID 3585481, run2 q86/120, port 30010, 26% util）</td></tr>
+    <tr><td>7</td><td>0 MiB</td><td class="green"><strong>✅ 正常</strong></td><td>空闲（P7 eval 已完成，GPU 已释放）</td></tr>
   </table>
 </div>
 
@@ -941,12 +940,12 @@ tr:hover{background:rgba(88,166,255,0.06)}
     <tr><td>P2</td><td>P6 eval 3-run + McNemar vs P0 → 更新报告 + 论文表</td><td class="green">✅ 完成（76.67% p=0.000621）</td><td>—</td></tr>
     <tr><td>P3</td><td>论文回填 6_domain_rl.tex（P6 行 + 叙事更新）</td><td class="green">✅ 完成（commit 35d3099a92）</td><td>—</td></tr>
     <tr><td>P4</td><td><strong>P7 targeted SFT（缓解 P6 遗忘 trade-off）</strong>——2,406 条 · GPU7</td><td class="green">✅ 训练完成（2406/2406, final avg10=0.0040, 5.3h, adapter 已保存）</td><td>—</td></tr>
-    <tr><td>P5</td><td><strong>P7 eval 3-run + 最终 McNemar vs P6/P0</strong> + 报告/论文更新</td><td class="yellow">🔄 run1+2=82.5% ✅ · McNemar vs P0 p=7e-6 ✅ · vs P6 p=0.033 ✅ · run3 q45/120</td><td>—</td></tr>
-    <tr><td>P6</td><td>论文回填 6_domain_rl.tex（P7 行 + 叙事更新）+ clean compile</td><td class="yellow">⬜ 待 P5 3-run + McNemar 完成</td><td>—</td></tr>
-    <tr><td>P7</td><td>GRPO 改进（reward shaping / curriculum / harder prompts）</td><td class="yellow">⬜ 待 P5 完成</td><td>—</td></tr>
-    <tr><td>P8</td><td>token 选择器实验（research 日报 12-10: arXiv:2612.13312）</td><td class="yellow">⬜ 待 P7</td><td>—</td></tr>
+    <tr><td>P5</td><td><strong>P7 eval 3-run + 最终 McNemar vs P6/P0</strong> + 报告/论文更新</td><td class="green">✅ 完成（82.5%±0% · vs P0 p=1.3e-5 ✅ · vs P6 p=0.065 双尾NS/单尾p=0.033）</td><td>—</td></tr>
+    <tr><td>P6</td><td>论文回填 6_domain_rl.tex（P7 行 + 叙事更新）+ clean compile</td><td class="yellow">⬜ 下一步（P7 3-run + McNemar 已完成）</td><td>—</td></tr>
+    <tr><td>P7</td><td>GRPO 改进（reward shaping / curriculum / harder prompts）</td><td class="yellow">⬜ 待论文回填后</td><td>—</td></tr>
+    <tr><td>P8</td><td>token 选择器实验（research 日报 12-10: arXiv:2612.13312）</td><td class="yellow">⬜ 待 GRPO</td><td>—</td></tr>
   </table>
-    <div class="note"><strong>总结</strong>：三阶段任务（评测集构建 → 基线评测 → 效果提升）<strong>全部闭合</strong>。核心发现：合成 SFT 主导（+64.2pp），六适配臂无一显著超越 SFT（4 显著负 / 2 NS），<strong>P6 合并训练 76.67% ± 0% 首次显著超越 P0（p=0.000621）</strong>。<strong>🎉 P7 targeted SFT 82.5% ± 0% 再创新高</strong>——McNemar vs P0 p=7e-6 高度显著、vs P6 p=0.033 显著。5 个退化技能全部回升，12 技能维持 100%，L3 +15pp。距 Oracle 87.50% 仅剩 5pp gap。run3 完成后回填论文 P7 行。</div>
+    <div class="note"><strong>总结</strong>：三阶段任务（评测集构建 → 基线评测 → 效果提升）<strong>全部闭合</strong>。核心发现：合成 SFT 主导（+64.2pp），六适配臂无一显著超越 SFT（4 显著负 / 2 NS），<strong>P6 合并训练 76.67% ± 0% 首次显著超越 P0（p=0.000621）</strong>。<strong>🎉 P7 targeted SFT 82.5% ± 0% 再创新高</strong>——McNemar vs P0 p=1.3e-5 高度显著 ✅、vs P6 p=0.065 双尾不显著（单尾 p=0.033 方向性显著）。5 个退化技能全部回升，12 技能维持 100%，L3 +15pp。距 Oracle 87.50% 仅剩 5pp gap。下一步：论文回填 P7 行 → GRPO 改进 → token 选择器实验。</div>
 </div>
 
 <div class="card">
