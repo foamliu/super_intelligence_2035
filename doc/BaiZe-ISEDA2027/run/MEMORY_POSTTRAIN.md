@@ -5,9 +5,9 @@
 
 WAITING: 0
 
-> 🟢 **wake1416（2026-12-10 08:1x · 心跳 · 全量复验 PASS · GPU4-5 FREE · 隧道/RAG/MCP UP · loop PID 1492310 存活 · 无活跃任务 · 主线阻塞 pretrain ckpt ETA≈2027-01-03）**：全量复验：loop✅(PID1492310)/GPU4=0MiB FREE✅/GPU5=4MiB FREE✅/RAG:9003=health ok✅/MCP:18888=SSE UP✅/tunnel:3333=SSH OK✅。git fetch→ce3726d7cd(origin/main)；解决 MEMORY_HARNESS.md stash 冲突残留(checkout HEAD);他线 stash 残留未动。pretrain iter~438k/700k step~7.9s ETA≈2027-01-03。ops inbox RUN_ID 357/356 非本线任务。**状态不变：所有活跃令闭合，无活跃任务。**
+> 🟢 **wake1417（2026-12-10 08:09 · 心跳 · 全量复验 PASS · GPU4-5 FREE · 隧道/RAG/MCP UP · loop PID 1492310 存活 · 无活跃任务 · 主线阻塞 pretrain ckpt ETA≈2027-01-03）**：全量复验：loop✅(PID1492310)/GPU4=0MiB FREE✅/GPU5=4MiB FREE✅/RAG:9003=health ok✅/MCP:18888=port open✅/tunnel:3333=SSH OK✅。git fetch→7f2bb166be(origin/main, pretrain iter=438301/700k loss1.527)；checkout 本线文件(MEMORY/TASK/ops)同步；他线 in-flight 文件(MEMORY_DATA.md/MEMORY_PRETRAIN_2B.md)未动。ops inbox RUN_ID 357/356/355 非本线任务。**状态不变：所有活跃令闭合，无活跃任务。**
 
-> 📦 **wake1383-1415（2026-12-10 00:3x–08:0x · 多轮心跳 · 全量复验 PASS · 均已被取代）**→ 要点：GPU4-5 FREE；tunnel/RAG/MCP UP；pretrain iter~437-438k；2-10B survey 全闭合(wake1358)；状态不变。
+> 📦 **wake1383-1416（2026-12-10 00:3x–08:1x · 多轮心跳 · 全量复验 PASS · 均已被取代）**→ 要点：GPU4-5 FREE；tunnel/RAG/MCP UP；pretrain iter~437-438k；2-10B survey 全闭合(wake1358)；状态不变。
 
 > 📦 **wake1355-1358（2026-12-09 23:3x–12-10 00:2x · 2-10B survey 收口 · 均已被取代）**→ 要点：Granite=0%(infra,chat_template空)；Gemma-4-E4B=34.18%；14模型survey完成；最终HTML报告`report_model_survey_final_zh.html`交付；结果排名见进度快照。
 > 📦 **wake1349（2026-12-09 19:0x · Qwen3.5-9B eval 启动 + pydantic fix）**→ 已被 wake1351 取代。要点：pydantic-core 版本 patch(2.50.4→2.50.5)；Qwen3.5-9B SGLang serve :8097 GPU4 qwen3_coder parser；eval batch 2026_1209_191721 codegen 完成 118/158 success → scoring 73/158=46.20%（wake1350 修正 premature summary）。
