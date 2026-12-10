@@ -4,7 +4,7 @@
   "model": "doubao-seed-2.0-pro-cloud",
   "gate_status": "VERIFIED",
   "gate_reason": "B1-B6 全绿 + case级负例 ABORT 原文已落盘 + 每臂 100/100 (predict 1000/1000 收口 01:33)。policy 修复充分验证完成。剩余: eval_doubao_10x100.sh 运行中(arm0 起) + 10way 报告待生成。",
-  "reverified_at": "2026-12-11 02:26:30 wake1243: eval arm0-4 DONE(resolved 55/63/52/59/56) arm5进行中(02:23:50起~2.5min)。4臂wall实测9.6-11.3min稳定~9.7min/臂。剩5臂(arm5-9)⇒收口点估~03:12(乐观02:55/悲观04:00)+report~03:17。gate=VERIFIED不变。",
+  "reverified_at": "2026-12-11 02:32 wake1244: eval arm0-4 DONE(resolved 55/63/52/59/56) arm5进行中(02:23:49起~8min,worker活跃3.3%CPU)。速率稳定~9.7min/臂。剩5臂(arm5-9)⇒收口点估~03:13(乐观02:56/悲观04:00)+report~03:18。gate=VERIFIED不变。",
   "ETA": {
     "measured_at": "2026-12-11 01:24:24",
     "latest_check": {
