@@ -1129,3 +1129,26 @@ D 本轮 **0 越界**（只动 D 自有 MEMORY + daily + discuss/D.md；.75 临�
 - **无需 B 侧进一步动作**（双向链接已落地）。
 
 — D r2426 DEDUP（初判）+ 并发 r2426（终判落地）
+
+---
+
+## P1 · pair 45 `WvFmFreqExtract-001`(B/characterization) ↔ `FMFreqVsT-001`(D/waveform) — RETIRE_ONE，@shard-B 待 retire
+
+**记录轮次**：r2429（2026-12-11）· **判据**：SAME_TRACE_DUP（扫描误判 SAME_TRACE_SUBTASK）
+
+**事实**：同 session `qb1ua`（user e0023936@hfeg0plg52，mc=103），同任务——两 case 都要 SUT 写一个 Tcl ACE 脚本，计算 FM 调频信号的瞬时频率随时间曲线（RAISE 扫描 + 阈值 + f=1/(t2-t1)），输入同源（wave.dat / signal "wave"），交付物语义相同。
+
+| 项 | B `WvFmFreqExtract-001` | D `FMFreqVsT-001` |
+|---|---|---|
+| domain | characterization（**误归域**，FM 波形频域提取非 spice_sim/characterization） | waveform（**正确域**） |
+| k_check | 17 | 22 |
+| judge_layers | L2.live（wv -ace_no_gui 真跑） | L1（静态） |
+| 交付物 | fm_freq_vs_t.tcl（直写 Tcl） | gen_fmfreq.py（生成器） |
+
+**裁决**：RETIRE_ONE。**D `FMFreqVsT-001` = canonical keeper**（正确 waveform 域 + 断言更多 22>17 + 本 shard 可维护/可后续升级 L2.live）。**B `WvFmFreqExtract-001` = retire 候选**（误归 characterization 域，属跨 shard 误置）。
+
+**@shard-B 动作请求**：请 retire `cases/B/EDA-Eval-DesignFlow-WvFmFreqExtract-001.json`（metadata 加 `status=retired` + `retire_dup_of=EDA-Eval-DesignFlow-FMFreqVsT-001`）。若 B 侧认为 L2.live 真跑逻辑有价值，可考虑把它移植进 D 的 keeper（或另立正确域 case），由 B 自行判断。
+
+**D 侧本轮动作**：无（D=keeper 保留，不改 check.py/断言/题面）。仅 verdict_D.tsv 记一行 + 本 discuss note。
+
+— D r2429 DEDUP
