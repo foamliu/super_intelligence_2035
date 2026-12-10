@@ -4,7 +4,7 @@
   "model": "doubao-seed-2.0-pro-cloud",
   "gate_status": "VERIFIED",
   "gate_reason": "B1-B6 全绿 + case级负例 ABORT 原文已落盘 + 每臂 100/100 (predict 1000/1000 收口 01:33)。policy 修复充分验证完成。剩余: eval_doubao_10x100.sh 运行中(arm0 起) + 10way 报告待生成。",
-  "reverified_at": "2026-12-11 02:02:15 wake1238: eval 进行中 arm0 DONE(55) arm1 DONE(63) arm2进行中(~6.5min)。B1/B2 02:01 实扫绿。报 eval ETA 点估~03:15。",
+  "reverified_at": "2026-12-11 02:20:33 wake1242: eval 运行中 arm0 DONE(55) arm1 DONE(63) arm2 DONE(52) arm3 DONE(59) arm4 进行中(02:14:06起,~6min)。B1/B2 02:19 实扫绿，数字与 JSON 完全一致。剩6臂(arm4-9) ⇒ eval 收口点估~03:15(乐观02:45/悲观04:30)+report~03:20。",
   "ETA": {
     "measured_at": "2026-12-11 01:24:24",
     "latest_check": {
@@ -91,18 +91,22 @@
     },
     "eval_report_eta": "predict 收口后 eval_doubao_10x100.sh ~1-2h -> report ~02:30-03:30 Dec 11",
     "eval_eta_current": {
-      "measured_at": "2026-12-11 02:01:15",
+      "measured_at": "2026-12-11 02:20:33",
       "completed_arms": {
         "arm0": "DONE resolved=55 (01:44:57)",
-        "arm1": "DONE resolved=63 (01:54:46)"
+        "arm1": "DONE resolved=63 (01:54:46)",
+        "arm2": "DONE resolved=52 (02:04:24)",
+        "arm3": "DONE resolved=59 (02:14:06)"
       },
-      "in_progress": "arm2 (zhulong, 01:54:46起, ~6.5min, swebench eval 子进程活跃)",
-      "remaining_arms": 8,
-      "per_arm_wall_measured": "arm0 11.3min / arm1 9.8min => ~10min/臂 (两时点 T0=01:54:54 T1=02:01:15 无新臂收口,一致)",
+      "in_progress": "arm4 (zhulong-policy, 02:14:06起, ~6min, swebench eval 子进程活跃)",
+      "remaining_arms": 6,
+      "remaining_list": "arm4(进行中)/arm5/arm6/arm7/arm8/arm9",
+      "per_arm_wall_measured": "arm0 11.3min / arm1 9.8min / arm2 9.6min / arm3 9.7min => ~10min/臂 (实测,4臂)",
       "eval_point": "约 2026-12-11 03:15",
       "eval_optimistic": "约 02:45",
       "eval_pessimistic": "约 04:30",
-      "report_eta": "约 03:20 (eval 收口后 +3-5min gen_report_10way)"
+      "report_eta": "约 03:20 (eval 收口后 +3-5min gen_report_10way 自动生成)",
+      "confirm_round_eta": "N/A — CONFIRM 轮(B4 case级负例)已于 01:44 完成并 VERIFIED；本轮无 CONFIRM 待办"
     },
     "confirm_round_eta": "case 级负例(起1臂去 CLINE_REQUIRED_PLUGINS 跑 N case) predict 收口后 ~30-60min -> PARTIAL->VERIFIED"
   },

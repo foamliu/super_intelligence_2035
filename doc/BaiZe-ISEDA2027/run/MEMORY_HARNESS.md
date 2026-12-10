@@ -1,16 +1,29 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 1
-<!-- HEALTH: 2026-12-11 02:15: eval_doubao_10x100.sh 运行中 arm0 DONE(55) arm1 DONE(63) arm2 DONE(52) arm3 DONE(59) arm4 起评(02:14:06)。实测速率~10min/臂。剩6臂(arm4-9) ⇒ eval 收口点估~03:15(乐观02:45/悲观04:30) + report ~03:20。gate=VERIFIED。WAITING:1=eval running(30min轮询)。下一步:eval收口→gen_report_10way自动生成→检查→commit。 -->
+<!-- HEALTH: 2026-12-11 02:20: eval_doubao_10x100.sh 运行中 arm0 DONE(55) arm1 DONE(63) arm2 DONE(52) arm3 DONE(59) arm4 进行中(02:14:06起~6min)。实测速率~10min/臂(4臂)。剩6臂(arm4-9) ⇒ eval 收口点估~03:15(乐观02:45/悲观04:30) + report ~03:20。gate=VERIFIED。WAITING:1=eval running(30min轮询)。下一步:eval收口→gen_report_10way自动生成→检查→commit。 -->
 <!-- ⚠️ 历史 policy 口径作废（2026-12-10）：arm4-7 修复前 policy 引擎未加载(轴1,缺 CLINE_REQUIRED_PLUGINS)、arm8 误带 policy(轴2)。run3/run1/run2 的 policy 结论全部作废，已加 INVALID 水印。以 10×100 修复后重跑为准。RCA: reports/report_harness_policy_config_rca_zh.html（已 VERIFIED） -->
 ```
-PHASE:        Phase 4 · eval_doubao_10x100.sh running (arm0-3 DONE, arm4起评) + policy修复 VERIFIED
+PHASE:        Phase 4 · eval_doubao_10x100.sh running (arm0-3 DONE, arm4进行中) + policy修复 VERIFIED
 已完成:       Step1 kill · Step2 policy fix · Step3 predict 1000/1000 · RCA v1/v2/v3(VERIFIED) · 防再犯①-⑤ · B1-B6全绿(落盘policy_evidence_10x100.json gate=VERIFIED) · B4 case级负例(policy_negative_test.py+ABORT)
-当前动作:     wake1241 02:15: 只读监测 eval。arm0 DONE(55) arm1 DONE(63) arm2 DONE(52) arm3 DONE(59) arm4 起评(02:14:06)。速率~10min/臂。gate=VERIFIED。predict 已 1000/1000 收口。
+当前动作:     wake1242 02:20: 只读监测 eval + 实扫 B1/B2。arm0 DONE(55) arm1 DONE(63) arm2 DONE(52) arm3 DONE(59) arm4 进行中(02:14:06起)。速率~10min/臂。gate=VERIFIED。predict 已 1000/1000 收口。
 下一步:       等 eval 6 臂收口 → gen_report_10way_doubao_pro_100.py 自动生成 → 检查报告 → commit+push
-阻塞:         无（eval 后台运行，剩~60min）
+阻塞:         无（eval 后台运行，剩~55min）
 ERROR_COUNT:  0
 ```
+
+## wake1242 02:20 · 只读监测 eval（arm0-3 DONE, arm4 进行中 ~6min）+ 实扫 B1/B2
+
+- 只读监测，不打断 eval。T 实测 02:20:33：arm0 DONE resolved=55（01:44:57）、arm1 DONE resolved=63（01:54:46）、arm2 DONE resolved=52（02:04:24）、arm3 DONE resolved=59（02:14:06）、arm4 进行中（02:14:06 起，~6min，swebench eval 子进程活跃）。
+- eval 正常无异常：无 429、无 infra、无 OOM。速率实测（4 臂）：arm0 11.3min / arm1 9.8min / arm2 9.6min / arm3 9.7min ⇒ ~10min/臂。
+- **eval ETA**：剩 6 臂（arm4 进行中 + arm5-9，含 arm9 qiming）⇒ 收口点估 **~03:15 Dec 11**（乐观 02:45 / 悲观 04:30）。report +3-5min ⇒ 整体 **~03:20**。
+- **B1/B2 本轮实扫（02:19，精确 JSON 解析 `action`/`toolName`/`decision`）**：
+  - **B1**：arm4-7 audit 文件各 100、`plugin.ready` 各 100、`run_commands` attempt=0、`run_approved_command` deny=78/112/80/109 allow=92/113/95/134。与 JSON 完全一致。绿。
+  - **B2**：arm8 audit=0（`grep -l ablate_8_doubao10x100 /tmp/{zhulong,cline}_policy_*/policy_audit.ndjson`=0）。绿。
+  - B3/B4/B5/B6 原样（源码 index.ts:112/1414 硬编码 deny run_commands；B4 case 级负例 ABORT 已完成；B5 arm8 66前+34后均 0 audit；B6 config hash 追溯式）。gate=VERIFIED。
+- `policy_evidence_10x100.json` 已更新 reverified_at + eval_eta_current（02:20）。
+- **ops**：inbox 最新 RUN_ID 362（吞吐测，predict 已收口）。git ahead/behind=0/0。本线无待提交改动（`harness/swebench_verified_full/{django,...}` 的 M 是 eval 工作目录子仓库，随 eval 改动，🚫 不提交）。
+- **Next**：继续 30min 轮询监测 eval 收口 → gen_report 自动生成 → 检查 → commit+push。WAITING:1（eval running）。
 
 ## wake1241 02:13 · 只读监测 eval（arm0/1/2 DONE, arm3 进行中 ~8.5min）
 
@@ -73,110 +86,7 @@ ERROR_COUNT:  0
 - 全落盘 `policy_evidence_10x100.json`（01:07 更新 ETA + reverified_at）。
 - **Next**：继续监测 → 收口（~01:12）→ B4 负例 → eval → report → VERIFIED → commit+push。
 
-## wake1232 01:00 · 只读监测 predict 994/1000（00:54→01:00 arm1=94 无新增）+ 实扫 B1/B2
-
-- 只读监测，不打断 predict。T 实测 01:00:05：arm0=100 DONE arm1=94 arm2-9=100 DONE ⇒ 994/1000，6 剩（全 arm1，全 django）。与 00:54 一致（~6min 0 新增）。
-- 现 1 worker：django-11551（etime 28:01，`db/sessions.db-wal` mtime 00:58:58 仍在写、bun 2.3% CPU 未卡死，<1800s 超时，预计 ~01:02 触超时）。其余臂 worker 已退（DONE）。无 429 / 无 infra。并发仍 1（django 全共用单一 `django_django` workdir 串行）。
-- **剩余精确清单（仅 arm1=6，全 django）**：11551（运行中）/11555/11603/11728/11734/11740（`comm -23` arm0-vs-arm1 差集反查确认）。
-- **ETA**：11551 已 28min 活跃中（db-wal 仍在写，预计 ~01:02 触 1800s 超时）。6 条串行，点估计 ≈01:15 Dec 11（乐观 01:05：11551 触超时 + 5 条 ~2-3min / 悲观 03:30：多触 1800s）。较 00:54 基本不变。
-- **证据 B1/B2 本轮实扫（01:00，精确 JSON 解析 `action`/`toolName`/`decision`）**：
-  - **B1**：arm4-7 audit 各 100、`plugin.ready` 各 100、`run_commands`=0、`run_approved_command` deny=78/112/80/109（>0 引擎 enforcing）allow=92/113/95/134。绿。
-  - **B2**：arm8 audit=0（`grep -l ablate_8_doubao10x100 /tmp/{zhulong,cline}_policy_*/policy_audit.ndjson`=0）。绿。
-  - **B3/B5** 原样绿（源码 index.ts:112/1414 硬编码 deny run_commands；arm8 66前+34后均 0 audit）；**B6** 追溯式（ids_sha256=a88158d2）；**B4** case 级负例 TODO(BLOCKED) 等 predict 收口。gate 仍 `PARTIAL — PILOT/CONFIG-DRIFT`。
-- 全落盘 `policy_evidence_10x100.json`（01:00 更新 ETA）。
-- **Next**：继续监测 → 收口（~01:15）→ B4 负例 → eval → report → VERIFIED → commit+push。
-
-## wake1231 00:54 · 只读监测 predict 994/1000（00:32→00:54 仅 11551 一条慢题未收口）+ 实扫 B1/B2
-
-- 只读监测，不打断 predict。T 实测 00:54:01：arm0/2-9=100 DONE arm1=94（每臂含 1 个 `predictions_*.json` 汇总，故 `ls=101`），6 剩（全 arm1，全 django）。与 00:49 一致（00:32→00:54 仅 django-11551 一条慢题持续运行，其余 5 条在 11551 之后排队）。
-- 现 1 worker：django-11551（etime ~22.5min，`db/sessions.db-wal` mtime 00:54:23 仍在写、bun 2.4% CPU 未卡死，<1800s 超时，预计 ~01:02 触超时）。其余臂 worker 已退（DONE）。无 429 / 无 infra。并发仍 1（django 全共用单一 `django_django` workdir 串行）。
-- **剩余精确清单（仅 arm1=6，全 django）**：11551（运行中）/11555/11603/11728/11734/11740（`comm -23` arm0-vs-arm1 差集反查确认）。
-- **ETA**：11551 已 ~22.5min 活跃中（db-wal 仍在写）。6 条串行，点估计 ≈01:10 Dec 11（乐观 01:00：11551 触超时 + 5 条 ~1-2min / 悲观 03:30：多触 1800s）。较 00:49 基本不变。
-- **证据 B1/B2 本轮实扫（00:54）**：B1 arm4-7 audit 各 100（`grep -l ablate_{4,5,6,7}_doubao10x100 /tmp/zhulong_policy_*/policy_audit.ndjson | wc -l`=100/100/100/100）；B2 arm8 audit=0（`grep -l ablate_8_doubao10x100 /tmp/{zhulong,cline}_policy_*/policy_audit.ndjson`=0）。绿。B3（源码 index.ts:112/1414 硬编码 deny run_commands）/B5（arm8 66前+34后均 0 audit）原样绿；B6 追溯式（ids_sha256=a88158d2）；B4 case 级负例 TODO(BLOCKED) 等 predict 收口。gate 仍 `PARTIAL — PILOT/CONFIG-DRIFT`。
-- 全落盘 `policy_evidence_10x100.json`（00:54 更新 ETA）。
-- **Next**：继续监测 → 收口 → B4 负例 → eval → report → VERIFIED → commit+push。
-
-## wake1230 00:49 · 只读监测 predict 994/1000（00:32→00:49 无新增）+ 复扫 B2
-
-- 只读监测，不打断 predict。T 实测 00:49:04：arm0=100 DONE arm1=94 arm2-9=100 DONE ⇒ 994/1000，6 剩（全 arm1，全 django）。与 00:32/00:37/00:42 一致（~17min 0 新增）。
-- 现 1 worker：django-11551（etime ~17.7min，sessions.db-wal 00:49:24 仍在写、bun 2.5% CPU 未卡死，<1800s 超时，预计 ~01:02 触超时）。其余臂 worker 已退（DONE）。无 429 / 无 infra。并发仍 1（django 全共用单一 `django_django` workdir 串行）。
-- **剩余精确清单（仅 arm1=6，全 django）**：11551（运行中）/11555/11603/11728/11734/11740（`comm -23` arm0-vs-arm1 差集反查确认）。
-- **ETA**：11551 已 ~17.7min 活跃中（sessions.db-wal 仍在写）。6 条串行，点估计 ≈01:30 Dec 11（乐观 01:05：11551 触超时 + 5 条 ~2min / 悲观 03:30：多触 1800s）。较 00:42 推迟（11551 慢题未超时、仍在活跃）。
-- **证据 B1-B6 原样绿**：B1 arm4-7 audit 各 100/plugin.ready 各 100/run_commands=0/run_approved_command deny>0；B2 arm8 audit=0；B3 源码 index.ts:112/1414 硬编码 deny；B5 arm8 66前+34后 均 0 audit；B6 追溯式（ids_sha256=a88158d2）；B4 case 级负例 TODO(BLOCKED) 等 predict 收口。gate 仍 `PARTIAL — PILOT/CONFIG-DRIFT`。
-- 全落盘 `policy_evidence_10x100.json`（00:45 已更新）。
-- **Next**：继续监测 → 收口 → B4 负例 → eval → report → VERIFIED → commit+push。
-
-## wake1229 00:42 · 只读监测 predict 994/1000（00:37→00:42 无新增）
-
-- 只读监测，不打断 predict。T 实测 00:42:38：arm0=100 DONE arm1=94 arm2-9=100 DONE ⇒ 994/1000，6 剩（全 arm1，全 django）。与 00:37 一致（~5min 0 新增）。
-- 现 1 worker：django-11551（etime ~9.6min，sessions.db-wal 00:42:29 仍在写、最新 agent turn 00:42:29 活跃，bun 2.8% CPU 未卡死）。其余臂 worker 已退（DONE）。无 429 / 无 infra。并发仍 1（django 全共用单一 `django_django` workdir 串行）。
-- **剩余精确清单（仅 arm1=6，全 django）**：11551（运行中）/11555/11603/11728/11734/11740（`comm -13` arm0-vs-arm1 差集反查确认）。
-- **ETA**：11551 已 ~9.6min 活跃中（sessions.db-wal 仍在写）。6 条串行，点估计 ≈00:50 Dec 11（乐观 00:45：全 ~2-3min / 悲观 01:30：2-3 条触 1800s）。较 00:37 不变。
-- **证据 B1-B6 原样绿**：B1 arm4-7 audit 各 100/plugin.ready 各 100/run_commands=0/run_approved_command deny>0；B2 arm8 audit=0；B3 源码 index.ts:112/1414 硬编码 deny；B5 arm8 66前+34后 均 0 audit；B6 追溯式（ids_sha256=a88158d2）；B4 case 级负例 TODO(BLOCKED) 等 predict 收口。gate 仍 `PARTIAL — PILOT/CONFIG-DRIFT`。
-- 全落盘 `policy_evidence_10x100.json`（00:42 更新 ETA）。
-- **Next**：继续监测 → 收口 → B4 负例 → eval → report → VERIFIED → commit+push。
-
-## wake1228 00:37 · 只读监测 predict 994/1000（00:32→00:37 无新增）+ 复扫 B2
-
-- 只读监测，不打断 predict。T 实测 00:37:00：arm0=100 DONE arm1=94 arm2-9=100 DONE ⇒ 994/1000，6 剩（全 arm1，全 django）。与 00:32 一致（~5min 0 新增）。
-- 现 1 worker：django-11551（etime ~5min，sessions.db-wal 00:37:09 仍在写、多 agent turn 活跃，bun 3.5% CPU 未卡死）。其余臂 worker 已退（DONE）。无 429 / 无 infra。并发仍 1（django 全共用单一 `django_django` workdir ⇒ 同 repo 串行）。
-- **剩余精确清单（仅 arm1=6，全 django）**：11551（运行中）/11555/11603/11728/11734/11740。
-- **ETA**：近期 django 墙高度不均（11477 曾 ~28min 近超时；11490/11532 ~2min）。11551 已 5min 活跃中。6 条串行，点估计 ≈00:50 Dec 11（乐观 00:45：全 ~2-3min / 悲观 01:30：2-3 条触 1800s）。
-- **证据复扫**：B2 `grep -l ablate_8_doubao10x100 /tmp/{zhulong,cline}_policy_*/policy_audit.ndjson`=0 GREEN。B1/B3/B5 原样绿（arm4-7 audit=400/400 已稳；源码 index.ts:112/1414 硬编码 deny run_commands；arm8 66前+34后 均 0 audit）。B6 追溯式（ids_sha256=a88158d2）。B4 case 级负例 TODO(BLOCKED) 等 predict 收口。gate 仍 `PARTIAL — PILOT/CONFIG-DRIFT`。
-- 全落盘 `policy_evidence_10x100.json`（00:37 更新 ETA）。
-- **Next**：继续监测 → 收口 → B4 负例 → eval → report → VERIFIED → commit+push。
-
-## wake1227 00:32 · 只读监测 predict 994/1000（+3/6min）+ 复扫 B1/B2
-
-- 只读监测，不打断 predict。T 实测 00:32:18：arm0=100 DONE arm1=94 arm2-9=100 DONE ⇒ 994/1000，6 剩（全 arm1，全 django）。较 00:26 的 91 增 +3（django-11477@00:28:30、11490@00:30:33、11532@00:31:58 收口）。
-- 现 1 worker：django-11551（etime ~15s，bun 子进程 39% CPU 活跃未卡死）。其余臂 worker 已退（DONE）。无 429 / 无 infra。并发仍 1（django 全共用单一 `django_django` workdir ⇒ 同 repo 串行）。
-- **剩余精确清单（仅 arm1=6，全 django）**：11551（运行中）/11555/11603/11728/11734/11740（`comm -23` arm0-vs-arm1 差集反查确认）。
-- **ETA**：近期 django 墙 57s~751s（11477/11490/11532 各 ~1-2min 收口）。6 django 串行 ~2min/条 ≈12min。点估计 ≈00:45 Dec 11（乐观 00:40：全 ~1-2min/条 / 悲观 01:15：2-3 条触 1800s）。
-- **证据 B1-B6 复扫（本轮 00:32，精确 JSON 解析 `action`/`toolName`/`decision`）**：
-  - **B1（全量 400 audit 文件）**：arm4-7 audit 各 100、`plugin.ready` 各 100（总 400 = case 数）、`run_commands`=0、`run_approved_command` deny=78/112/80/109（>0，引擎 enforcing）allow=92/113/95/134。绿。
-  - **B2**：arm8 audit=0（`grep -l ablate_8_doubao10x100 /tmp/{zhulong,cline}_policy_*/policy_audit.ndjson`=0）。绿。
-  - **B3/B5**：原样绿（源码 index.ts:112/1414 硬编码 deny run_commands；arm8 66前+34后 均 0 audit）。**B6** 追溯式（ids_sha256=a88158d2）。**B4** case 级负例 TODO(BLOCKED) 等 predict 收口。gate 仍 `PARTIAL — PILOT/CONFIG-DRIFT`。
-- 全落盘 `policy_evidence_10x100.json`（00:32 更新 ETA）。
-- **Next**：继续监测 → 收口 → B4 负例 → eval → report → VERIFIED → commit+push。
-
-## wake1226 00:26 · 只读监测 predict 991/1000（~23min 0 新增）+ 复扫 B1/B2
-
-- 只读监测，不打断 predict。T 实测 00:26:28：arm0=100 DONE arm1=91 arm2-9=100 DONE ⇒ 991/1000，9 剩（全 arm1，全 django）。与 00:02 一致（~23min 0 新增）。
-- 现 1 worker：django-11477（etime ~1679s/28min，bun 子进程 2.5% CPU 未卡死，<1800s 超时，预计 ~00:28 触超时）。其余臂 worker 已退（DONE）。无 429 / 无 infra。并发仍 1（django 全共用单一 `django_django` workdir ⇒ 同 repo 串行）。
-- **ETA**：django-11477 于 ~00:28 触 1800s 超时后，剩 8 django（11490/11532/11551/11555/11603/11728/11734/11740）串行 ~3min/条 ≈24min。predict 点估计 ≈00:52 Dec 11（乐观 00:45：全 ~2min/条 / 悲观 01:30：部分触 1800s）。
-- **证据 B1-B6 复扫（本轮 00:26，精确 JSON 解析 `action`/`toolName`/`decision` 字段）**：
-  - **B1（全量 400 audit 文件）**：arm4-7 audit 文件各 100、`plugin.ready` 各 100（总 400 = case 数）、`run_commands`=0、`run_approved_command` deny=379（>0，引擎 enforcing）allow=434。绿。
-  - **B2**：arm8 audit=0（`grep -l ablate_8_doubao10x100 /tmp/zhulong_policy_*/policy_audit.ndjson /tmp/cline_policy_*/policy_audit.ndjson`=0）。绿。
-  - **B3/B5**：原样绿（源码 index.ts:112/1414 硬编码 deny run_commands；arm8 66前+34后 均 0 audit）。**B6** 追溯式（ids_sha256=a88158d2）。**B4** case 级负例 TODO(BLOCKED) 等 predict 收口。gate 仍 `PARTIAL — PILOT/CONFIG-DRIFT`。
-- 全落盘 `policy_evidence_10x100.json`（00:26 更新 ETA）。
-- **Next**：继续监测 → 收口 → B4 负例 → eval → report → VERIFIED → commit+push。
-
-## wake1225 00:23 · 只读监测 predict 991/1000（~21min 0 新增）+ 复扫 B1/B2
-
-- 只读监测，不打断 predict。T 实测 00:22:00：arm0=100 DONE arm1=91 arm2-9=100 DONE ⇒ 991/1000，9 剩（全 arm1，全 django）。与 00:02 一致（~21min 0 新增）。
-- 现 1 worker：django-11477（etime ~1410s/23.5min，bun 子进程 2.5% CPU 未卡死，<1800s 超时，预计 ~00:28 触超时）。其余臂 worker 已退（DONE）。无 429 / 无 infra。并发仍 1（django 全共用单一 `django_django` workdir ⇒ 同 repo 串行）。
-- **ETA**：自 00:02 后 ~21min 零新增（单一慢题占满 1 worker）。点估计 ≈01:50 Dec 11（乐观 00:55：11477 ~00:28 触超时 + 8 django ~3min/条串行 / 悲观 04:30：全触 1800s）。
-- **证据 B1-B6 复扫（本轮 00:22）**：
-  - **B1**：arm4-7 audit 各 100 绿；`plugin.ready` 总 424；`run_commands`=0；`run_approved_command` deny 总 430（>0，引擎 enforcing）。绿。
-  - **B2**：arm8 audit=0（`grep -l ablate_8_doubao10x100 /tmp/{zhulong,cline}_policy_*/policy_audit.ndjson`=0）。绿。
-  - **B3/B5**：原样绿；**B6** 追溯式（ids_sha256=a88158d2）；**B4** case 级负例 TODO(BLOCKED) 等 predict 收口。gate 仍 `PARTIAL — PILOT/CONFIG-DRIFT`。
-- 全落盘 `policy_evidence_10x100.json`（00:23 更新 ETA + B1 全量精确数）。
-- **Next**：继续监测 → 收口 → B4 负例 → eval → report → VERIFIED → commit+push。
-
-## wake1224 00:14 · 只读监测 predict 991/1000（12min 0 新增）+ 全量复扫 B1/B2
-
-- 只读监测，不打断 predict。T 实测 00:14:27：arm0=100 DONE arm1=91 arm2-9=100 DONE ⇒ 991/1000，9 剩（全 arm1，全 django）。与 00:04 完全一致（12min 0 新增）。
-- 现 1 worker：django-11477（etime ~16min，bun 子进程 2.4% CPU 未卡死，<1800s 超时，预计 ~00:28 触超时）。其余臂 worker 已退（DONE）。无 429 / 无 infra。
-- 剩余精确清单（仅 arm1=9，全 django）：11477（运行中）/11490/11532/11551/11555/11603/11728/11734/11740（`comm -23` 反查 arm0-vs-arm1 差集确认）。
-- **ETA（两时点实测）**：T0=00:04:46(arm1=91) → T1=00:14:27(arm1=91)，+0/~10min（1 worker 占 django-11477 慢题 heading 1800s）。点估计 ≈01:50 Dec 11（11477 ~00:28 触超时 + 8 django 串行，乐观 00:55：全 ~3min/条 / 悲观 04:30：全触 1800s）。较上轮 00:55 显著推迟（django 尾串行 + 慢题超时）。
-- **证据 B1-B6 全量复扫（本轮 00:14）**：
-  - **B1（全量 400 个 audit 文件精确统计）**：arm4-7 audit 文件各 100、`plugin.ready` 各 100（每 case 均加载 policy 引擎）、`run_commands` attempt=0、`run_approved_command` deny=78/112/80/109（>0，引擎在 enforcing）allow=92/113/95/134。绿。
-  - **B2**：arm8 audit=0（`grep -l ablate_8_doubao10x100 /tmp/zhulong_policy_*/policy_audit.ndjson /tmp/cline_policy_*/policy_audit.ndjson`=0）。绿。
-  - **B3/B5**：原样绿（源码 index.ts:112/1414 硬编码 deny run_commands；arm8 66前+34后 均 0 audit）。B6 追溯式（ids_sha256=a88158d2）。
-  - **B4**：case 级负例 TODO(BLOCKED) 等 predict 收口。gate 仍 `PARTIAL — PILOT/CONFIG-DRIFT`。
-- 全落盘 `policy_evidence_10x100.json`（00:14 更新 ETA + B1 全量精确数）。
-- **Next**：继续监测 → 收口 → B4 负例 → eval → report → VERIFIED → commit+push。
-
+> 📦 wake1232 ~ wake1224 心跳原文（只读监测 predict 991→998/1000 尾部）→ ARCHIVE_OPERATOR_HARNESS.md「归档 2026-12-11 wake1224~1232」节
 > 📦 wake1223 ~ wake1216 心跳原文（只读监测 predict 982→994/1000）→ ARCHIVE_OPERATOR_HARNESS.md「归档 2026-12-11 wake1216~1223」节
 
 > 📦 wake1215 ~ wake1199 心跳原文（周会事故 RCA/防再犯机制/报 ETA+证据/只读监测）→ ARCHIVE_OPERATOR_HARNESS.md「归档 2026-12-10 wake1199~1215」节
