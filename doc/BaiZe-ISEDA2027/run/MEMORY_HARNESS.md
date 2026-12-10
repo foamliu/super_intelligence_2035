@@ -1,78 +1,42 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-<!-- HEALTH: Phase 0 DONE (report committed 36ef9e7c91). Phase 1 Qiming canary partial: 3 API turns, usage captured (7257+1764 tok), but no patch produced (model still exploring). No prediction file created — patch capture debug needed. Next: fix patch capture → retry canary → batch 200 → 10×200 report. -->
+<!-- HEALTH: Phase 0 DONE (report 36ef9e7c91). Phase 1 Qiming canary RETRY running (10:33 start, 900s timeout). Fixes applied: (1) gw_proxy port 9108 with personal key (project key 429'd), (2) glue proxy fix — pip install now works via proxy, API calls bypass via no_proxy=localhost, (3) python symlink in ~/.local/bin. Canary made 7 turns: installed erfa, analyzed code, started editing separable.py, then stuck on `find / -name erfa*` (bash timeout 600s will kill it). Glue fix committed a78e6836db. Next: check if canary produced patch → if yes start batch 200 → 10×200 report. -->
 ```
-PHASE:        Phase 0 DONE → Phase 1 Qiming canary PARTIAL (no patch, need debug)
-已完成:       9×200 report committed (36ef9e7c91) · re-eval 8/9 arms · 471 infra honestly classified · Qiming canary: API works, usage captured, but no patch produced
-当前动作:     wake1150 10:02: Qiming canary ran 3 turns (bash tool calls OK, usage=9021 tok), but model didn't produce a patch before session ended. No prediction file created. Need to debug patch capture in glue script.
-下一步:       debug patch capture → retry canary with longer timeout → batch 200 → 10×200 report
+PHASE:        Phase 1 Qiming canary RETRY running (fixes applied, waiting for completion)
+已完成:       9×200 report committed (36ef9e7c91) · glue proxy fix committed (a78e6836db) · gw_proxy 9108 personal key started · python symlink created
+当前动作:     wake1155 10:42: Qiming canary retry running (started 10:33, 7 turns done, model edited separable.py, stuck on find / bash timeout will kill at ~10:44:36, canary timeout ~10:50)
+下一步:       check canary result → if patch produced, start batch 200 → 10×200 report
 阻塞:         无
 ERROR_COUNT:  0
 ```
 
-## wake1150 10:02 · Phase 0 DONE (report 36ef9e7c91) · Qiming canary PARTIAL (3 turns, no patch)
+## wake1155 10:42 · Phase 1 Qiming canary RETRY running (fixes applied, 7 turns, model editing code)
 
-- **Phase 0 COMPLETE**:
-  - 9×200 report committed + pushed (commit 36ef9e7c91)
-  - Re-eval 8/9 arms (arm7 used prev eval 08:45, stuck on django-10999)
-  - Results: arm0=65 arm1=69 arm2=107 arm3=60 arm4=118 arm5=85 arm6=126 arm7=87 arm8=85
-  - 471 infra (429-poison) + 46 ability_fail, honestly classified
-  - Dedup: 1800/1800 unique, 0 dropped
+- **Phase 0 COMPLETE** (unchanged): 9×200 report committed (36ef9e7c91), 471 infra + 46 ability_fail classified.
 
-- **Phase 1 Qiming canary PARTIAL**:
-  - gw_proxy:9107 works (HTTP 200)
-  - Qiming ran 3 API turns: bash tool calls OK (find/cat/python), usage=7257 input + 1764 output
-  - BUT: model didn't produce a file change → no patch captured → no prediction file created
-  - Session log: turn 3 tried `python -c "..."` (exit 127 = python not in PATH)
-  - Turn 4 request sent but no reply captured (session ended)
-  - Issue: model needs more turns to produce a patch; session may have hit maxTurns or internal timeout
-  - Next: check Qiming maxTurns default, increase if needed, retry with longer timeout
+- **Phase 1 Qiming canary RETRY** (previous canary failed: project key 429 + no proxy for pip):
+  - **Fix 1**: gw_proxy port 9108 started with personal key (`11_54973_…` @ `http://agi-gateway.cxmt.com/token/v1`), HTTP 200, no 429
+  - **Fix 2**: Glue script proxy fix (commit a78e6836db) — changed `with_proxy=False` to `with_proxy=True` + set `no_proxy=127.0.0.1,localhost` in env_extra, so pip install uses proxy while API calls bypass it
+  - **Fix 3**: `python` symlink created at `~/.local/bin/python` → `/usr/bin/python3` (model's `python -c` was getting exit 127)
+  - **Canary progress** (started 10:33:27, timeout 900s+120s):
+    - Turn 1-2: git log + cat separable.py (exit 0)
+    - Turn 3: python -c reproduce bug (exit 1, missing erfa)
+    - Turn 4: pip install erfa (exit 0 ✅, proxy fix works!) + verify import
+    - Turn 5: grep tests, reply 297 chars (model explaining plan)
+    - Turn 6: python script to modify separable.py (exit 0), reply 361 chars
+    - Turn 7: `find / -name erfa* -maxdepth 8` — STUCK (searching entire FS, bash timeout 600s will kill at ~10:44:36)
+    - 13 API calls, ~25k tokens used so far
+  - Canary will either produce patch after find is killed, or timeout at ~10:50:27 and glue captures whatever file changes exist
 
-- **429 status**: project key 429'd (0 success 5min window for all arms). Personal key works (tested 200). All predict processes killed.
+- **Next steps**:
+  1. Check canary result (prediction file in `predictions_ablate_arm9_qiming/`)
+  2. If patch produced → canary PASSED → start batch 200 (personal key, 1 worker, day mode)
+  3. If no patch → investigate and retry with different case or longer timeout
+  4. Batch 200 → eval → 10×200 report
 
-- **Day-mode**: 09:30 transition done. All predict killed (429). No arms running.
-
-- **Eval progress** (ALL 9 DONE):
-  | arm | harness | resolved | nonempty | empty | 429-poison(no_rerun) |
-  |:--|:--|:--|:--|:--|:--|
-  | 0 | zhulong | 63/200 | 101 | 99 | 45 |
-  | 1 | zhulong | 65/200 | 107 | 93 | 42 |
-  | 2 | zhulong | 105/200 | 171 | 29 | 0 ✅ |
-  | 3 | zhulong | 55/200 | 102 | 98 | 46 |
-  | 4 | zhulong-policy | 118/200 | 188 | 12 | 0 ✅ (7 quota-blocked, need retry) |
-  | 5 | zhulong-policy | 83/200 | 133 | 67 | 15 |
-  | 6 | zhulong-policy | 126/200 | 199 | 1 | 0 ✅ |
-  | 7 | zhulong-policy | 87/200 | 151 | 49 | 0 ✅ |
-  | 8 | cline-patched | 85/200 | 125 | 75 | 11 |
-  - ⚠️ These eval results are on PARTIALLY POISONED data → must re-eval after rerun completes
-  - ⚠️ Pushed report (7011aeca2a) has arm6=89 → WRONG (actual=126), must re-gen
-
-- **Rerun status** (5 arms active: 0,1,3,5,8 on ports 9100-9104):
-  - 5 run_verified_full.py predict processes active (arms 0,1,3,5,8)
-  - Throughput: ~12 cases / 15 min = ~48 cases/h (5 arms, project key)
-  - 429-poison no_rerun remaining: arm0=45 arm1=42 arm3=46 arm5=15 arm8=11 = **159 total**
-  - Arms 2,6,7: DONE (0 no_rerun). Arm4: 7 cases quota-blocked, need retry later.
-  - gw_proxy: ports 9100-9104 active (project key). Port 9105 dead (killed, needs restart). Port 9106 personal key (429). Port 9107 Qiming (works).
-  - Resume logic bug: `_rerun_done=True` with `wall>10` skips infra failures (rc≠0 or tok=0). ~307 such cases exist but per task "每case只跑一遍" they should be classified as `infra` in report, not re-predicted.
-  - ETA: 159 / 48 = ~3.3h night mode. At 09:30 → 3 arms (~29/h) → ~5.5h → done ~15:00.
-
-- **09:30 day-mode transition plan**:
-  - Keep 2 project arms (highest pending: arm3 port9102, arm0 port9100) + 1 personal arm (port 9106)
-  - Kill arms on ports 9101 (arm1), 9103 (arm8), 9104 (arm5)
-  - Arm4's 7 quota-blocked cases: retry during next night mode or when a port frees up
-
-- **Phase 1 Qiming** (NOT started — Phase 0 not complete):
-  - Bun 1.4.5 ✅, Qiming cloned+tested ✅, glue script committed (0fe4966c5f) ✅
-  - Manual test PASSED ✅ (2 API calls, bash, usage)
-  - Canary2 FAILED: `InvalidHTTPResponse` on gw_proxy:9107 — transient, proxy works now (tested HTTP 200)
-  - Next: retry canary after Phase 0 complete (rerun done + re-eval + 9×200 report)
-  - gw_proxy on port 9107 started (project key, HTTP 200) ✅
-  - Canary1 FAILED (no API calls), canary2 FAILED (transient InvalidHTTPResponse, proxy works now)
-  - Glue fixes: (1) exclude qiming.json from git patch (2) add stderr/stdout logging
-  - Next: retry canary after Phase 0 complete
-
-- **09:30 day-mode switch**: reduce rerun from 5→3 arms (2 project + 1 personal per user令 09:3x). Keep arms with most pending (arm3=46, arm0=45). Kill arms on ports 9101(arm1), 9103(arm8), 9104(arm5). Restart personal key gw_proxy on 9106 if 429 cleared.
+- **429 status**: project key 429'd (0 success 5min window). Personal key on port 9108 works (no 429). All old predict processes killed.
+- **Token budget**: personal key 100M/5h. Canary used ~25k tokens. Batch 200 cases × ~3.7M tok/case = 740M — exceeds personal key budget. Need project key at night mode (18:30) for batch.
 
 > 📦 wake1144~wake1068 心跳原文 → daily-memories-harness/
 
