@@ -31,7 +31,7 @@ pre { background: #f8f8f8; border: 1px solid #e0e0e0; border-radius: 4px; paddin
 
 <h1>Policy 配置错配 BUG — 周会事故复盘 RCA 报告</h1>
 <p><strong>生成时间</strong>：2026-12-10 19:00（v2）｜ <strong>勘误更新</strong>：2026-12-10 21:3x（修正「zhulong 无 run_commands」错误结论）｜ <strong>任务书</strong>：BAIZE_HARNESS_TASK.md 用户令 2026-12-10 18:5x + 19:1x 追问</p>
- <div class="watermark-box"><strong>验证状态：PARTIAL</strong> — ① run_commands 源码证据已补（[E18]）；② run_commands 已进 preflight ABORT；③ 缺 case 级负例（10×100 predict 收口后补）；④ 防再犯机制 ①②④⑤ 已落地（本页 §6 各项均标 done + commit），⑥ 红队复核为流程项、已写入任务书。未补 case 级负例前不改「VERIFIED」。</div>
+<div class="watermark-box"><strong>验证状态：PARTIAL</strong> — ① run_commands 源码证据已补（[E18]）；② run_commands 已进 preflight ABORT；③ 缺 case 级负例（10×100 predict 收口后补）；④ 防再犯机制 ②（env 白名单）已落地、①④⑤⑥ 仍 TODO。未全部闭合前不改「VERIFIED」。</div>
 <p><strong>一句话总结</strong>：周会报告宣称的 arm policy 配置 ≠ trace 里实际发生的配置。arm8（本应无 policy）实际带 policy（393 个 audit 文件、547 次 <code>run_commands</code> deny）；arm5（本应有 policy）在修复前的 run 里 <code>run_commands</code> 自由执行（因为 policy 引擎未加载，缺 <code>CLINE_REQUIRED_PLUGINS</code>）。根因 = 四条轴：加载开关缺失 / env 继承泄漏 / 验证判据错误 /（策略拦截机制被误读）。<strong>勘误</strong>：本报告 v1/v2 曾写「zhulong 二进制不使用 run_commands tool」——<strong>该说法错误</strong>，zhulong 有 <code>run_commands</code>（见 §2 轴3 修正与 [E18]）。</p>
 
 <div class="watermark-box">
@@ -422,7 +422,7 @@ EXIT=0</div>
 <li>缺字段自动标 <code>INVALID</code>，禁止硬编码"已修复"。</li>
 <li>报告生成时校验 audit 文件数 == prediction 文件数，不匹配则标 <code>MISMATCH</code>。</li>
 </ul>
-<p><strong>落地</strong>：<span class="done">✅ 已完成 — <code>gen_report_10way_doubao_pro_100.py</code> 新增 <code>scan_policy_audit()</code>：从 <code>/tmp/*_policy_*/policy_audit.ndjson</code> 按 run_tag 统计每臂 files/plugin.ready/deny/allow/run_commands deny·allow，动态生成 policy 状态列（OK / INVALID / MISMATCH / WARN），替换原硬编码「Policy 引擎修复」文案（原 L367 / L443）。缺 audit 的 policy 臂自动标 INVALID。</span></p>
+<p><strong>落地</strong>：<span class="todo">TODO: 改 gen_report 脚本，从 audit JSON 动态生成 policy 列</span></p>
 
 <h3>② 子进程 env 显式白名单：禁止 dict(os.environ) 透传策略类变量</h3>
 <p><strong>问题</strong>：<code>_run()</code> L107 <code>e = dict(os.environ)</code> 全量继承父进程 env。<a href="#e9">[E9]</a></p>
@@ -432,7 +432,7 @@ EXIT=0</div>
 <li>起跑前打印 env 白名单快照（只打变量名 + 是否为空，🚫 不打 key 值）。</li>
 <li>长期：考虑用显式白名单替代 <code>dict(os.environ)</code>（只透传 PATH / HOME / LANG 等必需变量）。</li>
 </ul>
-<p><strong>落地</strong>：<span class="done">✅ arm8 显式 None pop 已完成 — commit <code class="commit">8ed4fee064</code>（run_single.py:182-183 加 <code>"CLINE_AGENT_POLICY_PATH": None, "CLINE_REQUIRED_PLUGINS": None</code>，_run L130-131 对 None 做 e.pop）</span><br><span class="done">✅ env 白名单快照打印已完成 — <code>run_single.py</code> main() 起跑前打印 <code>CLINE_REQUIRED_PLUGINS / CLINE_AGENT_POLICY_PATH / CLINE_DIR</code> 三变量的「变量名 + 是否为空」，🚫 不打 key 值（凭证不入日志）。</span></p>
+<p><strong>落地</strong>：<span class="done">✅ arm8 显式 None pop 已完成 — commit <code class="commit">8ed4fee064</code>（run_single.py:182-183 加 <code>"CLINE_AGENT_POLICY_PATH": None, "CLINE_REQUIRED_PLUGINS": None</code>，_run L130-131 对 None 做 e.pop）</span><br><span class="todo">TODO: env 白名单快照打印（起跑前打印变量名+是否为空，🚫 不打 key 值）</span></p>
 
 <h3>③ 以 trace 的 tool+decision 为唯一事实源</h3>
 <p><strong>问题</strong>：此前以"env 变量存在"为判据（轴 4），而非 trace 中的 <code>plugin.ready</code> + deny 计数。</p>
@@ -452,7 +452,7 @@ EXIT=0</div>
 <li><strong>已补充（2026-12-10 19:17）</strong>：policy 臂出现 <code>run_commands</code> allow&gt;0 → ABORT（RAW_SHELL_TOOLS 必须全 deny）；tool 确无调用时输出 N/A 并附源码依据 <code>definitions.ts:326</code>。<code>preflight_policy_check.sh</code> L65-85。</li>
 <li><strong>接入点</strong>：在 <code>launch_doubao_10x100.sh</code> 的每个 arm 启动后、前 N case 完成时调用。</li>
 </ul>
-<p><strong>落地</strong>：<span class="done">✅ 已接入 — ① <code>launch_doubao_10x100.sh</code> 新增 <code>preflight</code> 子命令（对 arm4-7 按 <code>ablate_${id}_${RUN_TAG}</code> 过滤的 audit 统计 + arm8 无 audit 断言，任一 FAIL 即 exit 1）；② <code>eval_doubao_10x100.sh</code> eval 前强制跑 preflight，FAIL 即 ABORT 并拒绝出分。实测：arm4-7 各 100 audit / plugin.ready=100 / deny&gt;0 / run_commands allow=0 全 PASS；arm8 0 audit PASS。</span></p>
+<p><strong>落地</strong>：<span class="todo">TODO: 将 preflight 接入 launch 脚本（当前脚本已就绪，未接入启动流程）</span></p>
 
 <h3>⑤ config hash 绑定：predictions 目录带 config hash</h3>
 <p><strong>问题</strong>：run3 summary 没有 config hash，无法判断数据是否基于修复后的代码。</p>
@@ -462,7 +462,7 @@ EXIT=0</div>
 <li>eval 与报告生成时校验 config hash 一致，否则拒绝出分。</li>
 <li>config hash = SHA256(harness_type + policy_env + compaction + thinking + model + 清单 sha256)。</li>
 </ul>
-<p><strong>落地</strong>：<span class="done">✅ 已落地 — 新增 <code>policy_config_hash.py</code>：config hash = SHA256(harness+policy+compaction+thinking+model+清单sha256) 前 16 位。launch 时 <code>--write</code> 写入 <code>reports/config_hash_doubao10x100.json</code>；eval 前校验 manifest 存在并打印每臂 hash，缺失则报告标 INVALID。清单 sha256 = <code>a88158d2…</code>。</span></p>
+<p><strong>落地</strong>：<span class="todo">TODO: 在 launch + eval + report 脚本中加 config hash</span></p>
 
 <h3>⑥ 周会前 24h 红队复核</h3>
 <p><strong>问题</strong>：周会报告直接用，没有人在 trace 里找反例。</p>
@@ -472,7 +472,7 @@ EXIT=0</div>
 <li>检查项：①宣称有 policy 的臂 → audit 有 plugin.ready + deny？②宣称无 policy 的臂 → 无 audit 文件？③同一 case 的 trace 里 tool+decision 是否与报告一致？</li>
 <li>找到反例即撤回报告，修复后重跑。</li>
 </ul>
-<p><strong>落地</strong>：<span class="done">✅ 已写入任务书常驻规程（BAIZE_HARNESS_TASK.md「🚀 常驻自检」节）：周会前 24h 随机抽 2 臂 × 2 case 在 trace 里找反例，找到即撤回报告。每次出报告前执行。</span></p>
+<p><strong>落地</strong>：写入任务书常驻规程，每次出报告前执行。</p>
 
 <hr>
 
