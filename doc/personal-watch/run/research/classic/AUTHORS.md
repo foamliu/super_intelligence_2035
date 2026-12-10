@@ -6,6 +6,8 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-11 06:0x · r394 · 06:00 时窗）**：作者 **811** 人（编号最大 **811**，本轮 **+11**：Matthew W. Moskewicz / Conor F. Madigan / Ying Zhao / Lintao Zhang / Sharad Malik〔Chaff #783 五作者，Princeton 论文时；邮箱均未核 ⇒ 只建档〕/ Kaustav Banerjee〔UC Santa Barbara ECE，3-D ICs #784 一作，`kaustav@ece.ucsb.edu` 官方教师页明文 **A 级，已发信 #326**〕/ S. J. Souri / P. Kapur / K. C. Saraswat〔3-D ICs #784 其余三作者；未核 ⇒ 只建档〕/ William J. Dally / Brian Towles〔Route packets #785 两作者，Stanford 论文时；未核 ⇒ 只建档〕；X 均未读到可核验本人外链、不猜）· X 已核验 **239**（+0）· 已发信 **324**（本轮 **+1**：**#326 Kaustav Banerjee**〔3-D ICs #784，英文 198 词，`kaustav@ece.ucsb.edu` A 级，`SENT OK 06:04:57`〕；今日 **5/12**）· 实质回信 **15 封 / 14 位作者**（发出口径 15/324 ≈**4.63%**；IMAP 只读 INBOX **104**，`SINCE 10-Dec-2026` = **4**：huggingface 登录 / Facebook 营销 / Mishchenko 已摘录 + **[104] Postmaster 系统退信** ⇒ **0 新实质回信**）· 婉拒 **2** · 自动 1 · 退信 **25**（🆕 **#324 Clarke `emc@cs.cmu.edu` 退信**：`550 5.1.1 user unknown`，2026-12-11 03:02:18 系统退信；官方页虽列该地址但服务器拒收 ⇒ 由「未到期」改记「退信」，不重发、不猜替代地址）· 无应答(>14d) 32 · 未到期 **249**（#324 退信 −1、#325 未变、#326 +1）⇒ 实质15+婉拒2+自动1+退信25+无应答32+未到期249=**324** ✔；回复合计 17 封/15 人 ≈**5.25%**（17/324）
+
 > **当前计数（2026-12-11 03:0x · r393 · 03:00 时窗）**：作者 **800** 人（编号最大 **800**，本轮 **+8**：Jerry R. Burch〔Symbolic MC #780 一作；机构未核〕/ Edmund M. Clarke〔CMU，`emc@cs.cmu.edu` 官方页明文 **A 级，已发信 #324**；#780 二作〕/ Kenneth L. McMillan〔论文时 CMU、现 UT Austin（未逐字核），#780 三作；邮箱未核〕/ David L. Dill〔Stanford，`https://web.stanford.edu/~dill/` `200` 但无明文邮箱 ⇒ 待跟踪；#780 四作〕/ L. J. Hwang〔#780 五作；机构未核〕/ Keith Nabors〔FastCap #781 一作；机构未核〕/ Jacob White〔MIT，FastCap #781 二作；MIT RLE 目录页 `404` ⇒ 邮箱未核〕/ Farid N. Najm〔University of Toronto ECE，`f.najm@utoronto.ca` 官方页明文 **A 级，已发信 #325**；#782 独著〕；X 均未读到可核验本人外链、不猜）· X 已核验 **239**（+0）· 已发信 **323**（本轮 **+2**：#324 Clarke〔英文 198 词〕/ #325 Najm〔英文 200 词〕；今日 **4/12**）· 实质回信 **15 封 / 14 位作者**（发出口径 15/323 ≈**4.64%**；IMAP 只读 INBOX **103**，`SINCE 09-Dec-2026` = **10** 全已知〔Satyam Rai / Xiaobo Chen / Weinberger / Kernighan / Mishchenko 已摘录 + Facebook×3 / ModelScope / huggingface 登录〕⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 24 · 无应答(>14d) 32 · 未到期 **249**（#324–#325 +2）⇒ 15+2+1+24+32+249=**323** ✔；回复合计 17 封/15 人 ≈**5.26%**（17/323）
 > **当前计数（2026-12-11 01:3x · r392 · 补时窗〔01:00 后重复唤醒〕）**：作者 **792** 人（编号最大 **792**，本轮 **+5**：Andreas Kuehlmann〔DAC 1997 论文时机构未核；CEC #777 一作；邮箱未核 ⇒ 只建档〕/ Florian Krohm〔机构未核；#777 二作；邮箱未核〕/ Banqiu Wu〔Applied Materials，EUV 综述 #778 一作；邮箱未核〕/ Ajay Kumar〔Applied Materials，#778 二作；邮箱未核〕/ J. R. Black〔机构未核；EM #779 独著；1969 历史作者 ⇒ 只留史〕；X 均未找到、不猜）· X 已核验 **239**（+0）· 已发信 **321**（本轮 **+0**：五新经典作者均无 A 级明文邮箱 ⇒ 只建档、守「发得对」不猜地址；今日仍 **2/12**）· 实质回信 **15 封 / 14 位作者**（发出口径 15/321 ≈**4.67%**；IMAP 只读 INBOX **103**，`SINCE 10-Dec-2026` = **3** 全已知〔huggingface 登录 / Facebook 营销 / Mishchenko 已摘录〕⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 24 · 无应答(>14d) 32 · 未到期 **247** ⇒ 15+2+1+24+32+247=**321** ✔；回复合计 17 封/15 人 ≈**5.30%**（17/321）
 > **当前计数（2026-12-11 00:0x · r391 · 00:00 时窗）**：作者 **787** 人（编号最大 **787**，本轮 **+6**：M. G. R. Degrauwe〔CSEM，IDAC #774 一作；邮箱未核 ⇒ 待跟踪〕/ Olivier Nys〔CSEM，#774 二作；邮箱未核〕/ Evert Dijkstra〔CSEM，#774 三作；邮箱未核〕/ Nicolas B. Cobb〔UC Berkeley 论文时，OPC #775 一作；邮箱未核 ⇒ 待跟踪〕/ Avideh Zakhor〔UC Berkeley EECS，OPC #775 二作；`avz@eecs.berkeley.edu` Berkeley EECS 官方页 `mailto:` 明文 **A 级，已发信 #322**〕/ Siegfried Selberherr〔TU Wien IuE，MINIMOS #776 一作；`Selberherr@TUWien.ac.at` TU Wien 官方页混淆 `data-mailto-token` 解码 **A 级，已发信 #323**〕；X 均未读到可核验本人外链、不猜）· X 已核验 **239**（+0）· 已发信 **321**（本轮 **+2**：#322 Zakhor〔英文〕/ #323 Selberherr〔德语称谓 + 英文正文〕；今日 **2/12**）· 实质回信 **15 封 / 14 位作者**（发出口径 15/321 ≈**4.67%**；IMAP 只读 INBOX **103**，`SINCE 09-Dec-2026` = **10** 全已知〔Satyam Rai / Xiaobo Chen / Weinberger / Kernighan / Mishchenko 已摘录 + Facebook×3 / ModelScope / huggingface 登录〕⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 24 · 无应答(>14d) 32 · 未到期 **247**（#322–#323 +2）⇒ 15+2+1+24+32+247=**321** ✔；回复合计 17 封/15 人 ≈**5.30%**（17/321）
@@ -10963,3 +10965,146 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **已发信（#325）**；回信状态 **未到期**（到期 2026-12-25） |
 | 备注 | 价值点：**开关活动 / 动态功耗估计 / 转移密度** → serves **harness / designflow / data / zhulong**。 |
+
+### 801. Matthew W. Moskewicz（未发信 · 邮箱未核）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Matthew W. Moskewicz |
+| 机构 | **Princeton University**（论文时，据作者组；现机构未核） |
+| 代表论文 | Chaff: Engineering an Efficient SAT Solver（DAC 2001，**#783**，一作） |
+| 邮箱 | 未核（不猜） |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪**（只建档） |
+| 备注 | 价值点：**SAT 求解器工程（watched literals + VSIDS）** → serves **designflow / harness / zhulong**。 |
+
+### 802. Conor F. Madigan（未发信 · 邮箱未核）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Conor F. Madigan |
+| 机构 | **Princeton University**（论文时，据作者组；现机构未核） |
+| 代表论文 | Chaff: Engineering an Efficient SAT Solver（DAC 2001，**#783**，二作） |
+| 邮箱 | 未核（不猜） |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪**（只建档） |
+| 备注 | 价值点：**SAT/BCP 工程实现** → serves **designflow / harness**。 |
+
+### 803. Ying Zhao（未发信 · 机构/邮箱未核）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ying Zhao |
+| 机构 | **未核**（Crossref/S2 未给机构字段） |
+| 代表论文 | Chaff: Engineering an Efficient SAT Solver（DAC 2001，**#783**，三作） |
+| 邮箱 | 未核（不猜） |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪**（只建档） |
+| 备注 | 价值点：**SAT 求解器工程** → serves **designflow / harness**。 |
+
+### 804. Lintao Zhang（未发信 · 邮箱未核）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Lintao Zhang |
+| 机构 | **未核**（论文时 Princeton；后曾在 Microsoft Research，未逐字核） |
+| 代表论文 | Chaff: Engineering an Efficient SAT Solver（DAC 2001，**#783**，四作） |
+| 邮箱 | 未核（不猜） |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪**（只建档） |
+| 备注 | 价值点：**SAT/VSIDS** → serves **designflow / harness / zhulong**。 |
+
+### 805. Sharad Malik（未发信 · 邮箱未核）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Sharad Malik |
+| 机构 | **Princeton University**（论文时，据作者组；现 emeritus 状态未逐字核） |
+| 代表论文 | Chaff: Engineering an Efficient SAT Solver（DAC 2001，**#783**，五作 / PI） |
+| 邮箱 | 未核（`https://www.cs.princeton.edu/~malik/` 本轮 `404`、Princeton ECE/目录页 `403`〔Cloudflare〕不可达 ⇒ 不猜） |
+| 主页 | 未找到可用（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪**（只建档） |
+| 备注 | 价值点：**SAT/形式验证/硬件安全** → serves **designflow / harness / zhulong**。 |
+
+### 806. Kaustav Banerjee（已发信 #326 · A 级邮箱）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Kaustav Banerjee |
+| 机构 | **University of California, Santa Barbara**（ECE；论文时 Stanford，未逐字核） |
+| 代表论文 | 3-D ICs: A Novel Chip Design for Improving Deep-Submicrometer Interconnect Performance and Systems-on-Chip Integration（Proc. IEEE 2001，**#784**，一作） |
+| 邮箱 | `kaustav@ece.ucsb.edu`（UCSB ECE 官方教师页 `https://www.ece.ucsb.edu/people/faculty/kaustav-banerjee` 页内明文，`HTTP 200`，2026-12-11 06:0x 实测；**A 级**） |
+| 主页 | https://www.ece.ucsb.edu/people/faculty/kaustav-banerjee |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **已发信（#326）**；回信状态 **未到期**（到期 2026-12-25） |
+| 备注 | 价值点：**3-D IC / 垂直集成 / 互连与热建模** → serves **designflow / harness / data / zhulong**。 |
+
+### 807. S. J. Souri（未发信 · 机构/邮箱未核）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | S. J. Souri |
+| 机构 | **未核**（Crossref/S2 未给机构字段；论文时 Stanford 未逐字核） |
+| 代表论文 | 3-D ICs: A Novel Chip Design…（Proc. IEEE 2001，**#784**，二作） |
+| 邮箱 | 未核（不猜） |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪**（只建档） |
+| 备注 | 价值点：**3-D 互连/垂直集成** → serves **designflow / harness / data**。 |
+
+### 808. P. Kapur（未发信 · 机构/邮箱未核）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | P. Kapur |
+| 机构 | **未核**（Crossref/S2 未给机构字段；论文时 Stanford 未逐字核） |
+| 代表论文 | 3-D ICs: A Novel Chip Design…（Proc. IEEE 2001，**#784**，三作） |
+| 邮箱 | 未核（不猜） |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪**（只建档） |
+| 备注 | 价值点：**3-D 热/互连建模** → serves **designflow / data / harness**。 |
+
+### 809. K. C. Saraswat（未发信 · 邮箱未核）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Krishna C. Saraswat |
+| 机构 | **Stanford University**（论文时，据作者组；现 emeritus 状态未逐字核） |
+| 代表论文 | 3-D ICs: A Novel Chip Design…（Proc. IEEE 2001，**#784**，四作 / PI） |
+| 邮箱 | 未核（Stanford profile `https://profiles.stanford.edu/krishna-saraswat` `200` 但页面无明文邮箱；`web.stanford.edu/~saraswat/` `404` ⇒ 不猜） |
+| 主页 | https://profiles.stanford.edu/krishna-saraswat |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪**（只建档） |
+| 备注 | 价值点：**3-D IC / 器件与互连** → serves **designflow / data / harness / zhulong**。 |
+
+### 810. William J. Dally（未发信 · 邮箱未核）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | William J. Dally |
+| 机构 | **Stanford University**（论文时；现亦 NVIDIA，未逐字核） |
+| 代表论文 | Route Packets, Not Wires: On-Chip Interconnection Networks（DAC 2001，**#785**，一作） |
+| 邮箱 | 未核（Stanford profile `https://profiles.stanford.edu/william-dally` `200` 但页面无明文邮箱；`web.stanford.edu/~dally/` `403` ⇒ 不猜） |
+| 主页 | https://profiles.stanford.edu/william-dally |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪**（只建档） |
+| 备注 | 价值点：**NoC / 互连架构 / GPU 体系结构** → serves **designflow / harness / data / zhulong**。 |
+
+### 811. Brian Towles（未发信 · 机构/邮箱未核）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Brian Towles |
+| 机构 | **未核**（论文时 Stanford；现机构未核） |
+| 代表论文 | Route Packets, Not Wires: On-Chip Interconnection Networks（DAC 2001，**#785**，二作） |
+| 邮箱 | 未核（不猜） |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪**（只建档） |
+| 备注 | 价值点：**NoC / 互连网络** → serves **designflow / harness / data**。 |

@@ -43,8 +43,8 @@
 
 <header class="hero">
   <h1>论文观察日报 · 2026-12-11</h1>
-  <div class="sub">📄 早报（r391 · 00:00 时窗）+ 补充（r392 · 01:3x / r393 · 03:00 时窗）· 今日进度 <b>5 / 5</b>（新日 A 轨一次收满）· B 轨经典 <b>+9 → 782</b>（#774–#782）· 数据源 arXiv / OpenAlex / Crossref / Semantic Scholar</div>
-  <div class="meta">更新：2026-12-11 03:0x CST（r393）｜ 双轨：A 最新论文 50%（今日 5/5）· B 经典论文 50%（累计 <b>782</b>）｜ 作者网 <b>800</b>（X 239）｜ 作者信 <b>323</b>（累计，今日 4/12）｜ 回复合计 17 封 / 15 人（实质 15/14 + 婉拒 2）</div>
+  <div class="sub">📄 早报（r391 · 00:00 时窗）+ 补充（r392 · 01:3x / r393 · 03:00 / r394 · 06:00 时窗）· 今日进度 <b>5 / 5</b>（新日 A 轨一次收满）· B 轨经典 <b>+12 → 785</b>（#774–#785）· 数据源 arXiv / OpenAlex / Crossref / Semantic Scholar</div>
+  <div class="meta">更新：2026-12-11 06:0x CST（r394）｜ 双轨：A 最新论文 50%（今日 5/5）· B 经典论文 50%（累计 <b>785</b>）｜ 作者网 <b>811</b>（X 239）｜ 作者信 <b>324</b>（累计，今日 5/12）｜ 回复合计 17 封 / 15 人（实质 15/14 + 婉拒 2）· 退信 25</div>
 </header>
 
 <div class="note">
@@ -219,6 +219,41 @@
   </table>
 </div>
 
+<h3 class="sec">B 轨 · 经典论文（r394 +3 → 785）</h3>
+
+<div class="card">
+  <h2>783. Chaff: Engineering an Efficient SAT Solver（SAT 求解器工程 · watched literals + VSIDS）</h2>
+  <table class="kv">
+    <tr><th>出处 / 年份</th><td>DAC 2001 pp.530–535 · <b>2001</b> · Moskewicz, Madigan, Zhao, Zhang, Malik（Princeton，论文时）</td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>3,229</b> / Semantic Scholar 3,914 / Crossref 1,519（查询日 2026-12-11；≥500）</td></tr>
+    <tr><th>一句话贡献</th><td>以 <b>watched-literal</b> 数据结构把 <b>BCP（布尔约束传播）</b>做到极低开销，配 <b>VSIDS</b> 低开销决策启发式，困难 SAT 基准上比 GRASP/SATO 快 <b>1–2 个数量级</b>；现代 <b>CDCL SAT</b> 求解器工程原型。</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>designflow（主）/ harness / zhulong</b>：SAT 类题须固定求解器版本、preprocessing、随机种子、超时；与 GRASP(#703)、IC3/PDR(#763)、Symbolic MC(#780) 合成「SAT 引擎 → 无展开模型检测 → 符号验证」链；BCP 冲突数/决策数可作可复算中间指标。</td></tr>
+    <tr><th>核验</th><td>OpenAlex 200（3,229）+ S2 200（3,914）+ Crossref 200（1,519）+ DOI；无 arXiv；PDF 因 ACM 付费墙未取（贡献据摘要 + 公认表述，未逐字核）；查重 0。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>784. 3-D ICs: A Novel Chip Design…（3-D 垂直集成 · VILIC）</h2>
+  <table class="kv">
+    <tr><th>出处 / 年份</th><td>Proceedings of the IEEE 89(5):602–633 · <b>2001</b> · Banerjee, Souri, Kapur, Saraswat（Stanford，论文时）</td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>1,123</b> / Semantic Scholar 1,080 / Crossref 863（查询日 2026-12-11；≥500）</td></tr>
+    <tr><th>一句话贡献</th><td>把平面芯片切成块放到<b>不同物理层</b>、用短<b>垂直层间互连（VILIC）</b>连接，跨 tier 优化互连分布并把 repeaters 迁到上层 Si，并给出<b>各 active layer 温度解析模型</b>（散热为前提）；3-D/垂直集成奠基分析。</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>designflow（主）/ harness / data / zhulong</b>：3-D 题须固定层数、块划分、线距、VILIC pitch/keep-out；判分须同时报互连收益与热约束；与 PEEC(#770)/AWE(#764)/FastCap(#781) 合成「几何 → 垂直互连 → 寄生/时序/热」链。</td></tr>
+    <tr><th>核验</th><td>OpenAlex 200（1,123）+ S2 200（1,080）+ Crossref 200（863）+ DOI；无 arXiv；PDF 因 IEEE 付费墙未取（贡献据摘要 + 公认表述，未逐字核）；查重 0。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>785. Route Packets, Not Wires: On-Chip Interconnection Networks（片上网络 NoC 奠基）</h2>
+  <table class="kv">
+    <tr><th>出处 / 年份</th><td>DAC 2001 pp.684–689 · <b>2001</b> · W. J. Dally, B. Towles（Stanford，论文时）</td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>3,416</b> / Crossref 2,029（查询日 2026-12-11；S2 该 DOI <code>404</code> ⇒ 未查；≥500）</td></tr>
+    <tr><th>一句话贡献</th><td>用<b>分组交换的片上网络</b>替代 ad-hoc 全局布线：模块以发分组通信，结构化网络布线给<b>可控电参数</b>、免时序迭代，降时延提带宽，估计面积开销约 <b>6.6%</b>；<b>NoC</b> 奠基。</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>designflow（主）/ harness / data / zhulong</b>：NoC 题须固定拓扑、路由、流控、分组宽度、面积模型；判分报时延+吞吐+面积/功耗并区分网络 vs ad-hoc 基线；与 McPAT(#762)、3-D ICs(#784) 合成「NoC → 功耗-面积-时序」链。</td></tr>
+    <tr><th>核验</th><td>OpenAlex 200（3,416）+ Crossref 200（2,029）+ DOI；⚠️ S2 该 DOI <code>404</code> ⇒ 记「未查」（只用 OA+CR 双源）；无 arXiv；PDF 因 ACM 付费墙未取（贡献据摘要 + 公认表述，未逐字核）；查重 0。</td></tr>
+  </table>
+</div>
+
 <h3 class="sec">对各线的可执行建议（r391）</h3>
 <table class="lines">
   <tr><th>线</th><th>可执行建议</th></tr>
@@ -252,12 +287,24 @@
   <tr><td><b>designflow</b></td><td>① 造「RTL→不变式/等价」题：以 #780 的 BDD 可达性为基线，要求 proof 或可复现反例；② 造「3-D 寄生提取」题：以 #781 的电容矩阵为真值，固定几何/介质/容差并检查矩阵性质；③ 造「开关活动/功耗」题：以 #782 的转移密度传播为参考一阶估计，显式报告与向量仿真偏差。</td></tr>
 </table>
 
+<h3 class="sec">对各线的可执行建议（r394 · B 轨补充）</h3>
+<table class="lines">
+  <tr><th>线</th><th>可执行建议</th></tr>
+  <tr><td><b>pretrain</b></td><td>无（本轮经典论文不触及预训练配方/吞吐）。</td></tr>
+  <tr><td><b>vision</b></td><td>无（本轮不涉多模态波形/视觉编码）。</td></tr>
+  <tr><td><b>harness</b></td><td>① SAT/形式验证题固定求解器版本、preprocessing、种子、超时，并记录 BCP 冲突/决策/传播比作为可复算中间指标（#783）；② 3-D/NoC 类题同时报「性能 + 面积 + 功耗/热」多维，禁止只报单一性能数（#784/#785）。</td></tr>
+  <tr><td><b>data</b></td><td>① 3-D 样本登记层数、块划分、线距、VILIC pitch/keep-out（#784）；② NoC 样本登记拓扑、路由、流控、分组宽度、面积模型（#785）。</td></tr>
+  <tr><td><b>zhulong</b></td><td>① SAT/形式、3-D、NoC 三类题与 Pass@1 分节，不混表；② 每类题记录后端（BDD/SAT）、容差、拓扑/层数等轴，保证跨轮可比。</td></tr>
+  <tr><td><b>designflow</b></td><td>① 造「SAT 求解」题：以 #783 的 watched-literal + VSIDS 为基线，固定种子/超时/预处理并判 sat/unsat + 时间；② 造「3-D 垂直集成」题：以 #784 的 VILIC/互连分布/温度为真值，检查互连收益与热约束两面；③ 造「NoC 评估」题：以 #785 的分组交换 + 6.6% 面积开销为量级校验，区分网络 vs ad-hoc 基线。</td></tr>
+</table>
+
 <h3 class="sec">附录 · 本轮检索与核验</h3>
 <ul class="small">
   <li><b>检索式（6 条，arXiv API，间隔 ≥3.2s）</b>：<code>cs.CL AND (agent OR reasoning)</code>；<code>cs.SE AND (agent OR LLM)</code>；<code>cs.LG AND ("language model" OR scaling)</code>；<code>cs.CV AND (multimodal OR vision-language)</code>；<code>cs.AI AND (agent OR "tool use")</code>；<code>cs.CL AND (instruction OR RLHF OR post-training)</code>。</li>
   <li><b>命中</b>：单条分别 40 / 20 / 37 / 37 / 30 / 11，去重后 <b>175</b> 个候选；按 72h 窗口（≥2026-12-08）与关注领域筛出 5 篇；与 SEEN / papers.jsonl / 近 7 天 daily 比对 <b>0 命中</b>。</li>
   <li><b>实测证据</b>：arXiv API <code>200</code> + <code>application/atom+xml; charset=utf-8</code> + 每条有 <code>published</code>；abs 5/5 <code>200</code>；PDF 5/5 <code>application/pdf</code>（496,939 / 431,094 / 426,617 / 1,973,001 / 1,361,226 B，均 &lt;5MB，仅 /tmp）。</li>
   <li><b>B 轨核验（r393）</b>：OpenAlex 3/3 <code>200</code>（2,223 / 980 / 451）+ Semantic Scholar 3/3 <code>200</code>（1,209 / 743 / 446）+ Crossref 3/3 <code>200</code>（1,207 / 707 / 296）+ DOI 3/3；三篇均非 arXiv；PDF 未取（Elsevier/IEEE 付费墙；贡献据摘要 + 公认表述，未逐字核原文，已标注）；3 条条目级查重 0 命中。</li>
+  <li><b>B 轨核验（r394）</b>：OpenAlex 3/3 <code>200</code>（3,229 / 1,123 / 3,416）+ Crossref 3/3 <code>200</code>（1,519 / 863 / 2,029）+ Semantic Scholar 2/3 <code>200</code>（3,914 / 1,080；Route packets 的 DOI 返回 <code>404</code> ⇒ 记「未查」）+ DOI 3/3；三篇均非 arXiv；PDF 未取（ACM/IEEE 付费墙；贡献据摘要 + 公认表述，未逐字核原文，已标注）；3 条条目级查重 0 命中。</li>
 <li><b>B 轨核验</b>：r391 = OpenAlex 3/3 <code>200</code> + Crossref 3/3 <code>200</code> + DOI 3/3；r392 = <b>OpenAlex 当日 <code>429</code>（日额度耗尽 ⇒ 记 infra）</b>，改用 <b>Semantic Scholar 3/3 <code>200</code> + Crossref 3/3 <code>200</code> + DOI 3/3</b>（被引口径：S2 311 / 402 / 1,408，Crossref 98 / 352 / 1,296；不写 OpenAlex 估算）；6 篇均非 arXiv；PDF 付费墙未取（贡献据摘要/题名 + 公认表述，未逐字核原文，已标注）。</li>
 </ul>
 
