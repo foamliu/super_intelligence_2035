@@ -12,7 +12,7 @@
   "caliber": "A0_base_ragfix (has-RAG :9003 + sandbox reachable + no_sandbox prompt + cline harness + PreToolUse hook + -p 8 -n + 158 tasks + Pass@1 + 2500s + 1-run)",
   "infra_fail": false,
   "infra_reason": "",
-  "n_pass": 0,
+  "n_pass": 62,
   "pass_rate_pct": 39.24,
   "pass_rate_fraction": 0.3924050632911392,
   "n_code_generated": 134
