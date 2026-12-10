@@ -1,10 +1,10 @@
 WAITING: 0
 
-> 🚀 wake#10000 2026-12-11 01:30 · **P8 GRPO step 170/300 logged·报告 v156 更新**：
-> P8 GRPO（PID 3934064, GPU7）训练中。step 170/300 logged（最后 logged），wall time 估算 ~step 178/300，ETA ~04:39。reward step 170=1.000（首次连续两步 1.000：step 160+170），但整体仍震荡（0.3~1.0），无上升趋势。loss=0.0（结构限制）。watcher PID 4024531 监控中，训练完成后自动 eval（3-run, port 30011, GPU7）+ McNemar vs P7/P0。
+> 🚀 wake#10100 2026-12-11 01:48 · **P8 GRPO step 180/300 logged·报告 v157 更新**：
+> P8 GRPO（PID 3934064, GPU7）训练中。step 180/300 logged（wall time 4h38m, 92.8s/step avg），ETA ~04:50。reward step 180=0.500（从 step 170 的 1.000 回落，exact=0.000），震荡持续无上升趋势。loss=0.0（结构限制）。watcher PID 4024531 监控中，训练完成后自动 eval（3-run, port 30011, GPU7）+ McNemar vs P7/P0。
 > **下一步**：① P8 eval 完成后更新报告+论文；② token 选择器实验。**WAITING: 0**。
 
-> 📦 wake#9900（2026-12-11 01:16·P8 GRPO step 160 logged·报告 v155）已降级至 `daily-memories-vision/2026-12-10.md`。
+> 📦 wake#10000（2026-12-11 01:30·P8 GRPO step 170 logged·报告 v156）已降级至 `daily-memories-vision/2026-12-10.md`。
 
 > 📦 wake#9700（2026-12-11 01:09·P8 GRPO step 150 logged·报告 v154）已降级至 `daily-memories-vision/2026-12-10.md`。
 
@@ -228,13 +228,13 @@ WAITING: 0
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | P8 GRPO 训练中 (PID 3934064, GPU7, step 170/300 logged, ~step 178 est, 93.1s/step avg, ETA ~04:39, reward 1.000@step170, adapter saved@150) · watcher PID 4024531 自动 eval · 报告 v156 · wake#10000 |
+| PHASE | P8 GRPO 训练中 (PID 3934064, GPU7, step 180/300 logged, 92.8s/step avg, ETA ~04:50, reward 0.500@step180, adapter saved@150) · watcher PID 4024531 自动 eval · 报告 v157 · wake#10100 |
 | WAITING | 0 |
 | 已完成 | 三阶段(1+2+3-P0/P1/P2/P3)✅ · 方法论报告✅ · P0 SFT 71.94%±11.32% p=9.67e-23✅ · P1 −8.6pp **p=0.011 显著负**(修正)✅ · P2 r=64 −8.6pp p=2.4e-05 显著负✅ · P3 tool −6.1pp p=0.034 显著负✅ · P4-aug 70.0%±0% p=0.200 NS✅ · P5 55.0%±0% **p=2.0e-4 显著负**(修正)✅ · P4-sel 69.17%±0% **p=0.121 NS**(修正)✅ · **P4-aug+sel Oracle=87.50% 互补✅** · **McNemar 修正(3处)**✅ · **论文 6_domain_rl.tex 回填(GPU 规模节+表+P6行+P7行+叙事+honest status)**✅ · WaveView p=0.008✅ · **P6 SFT 训练完成(3000/3000)**✅ · **P6 eval 76.67%±0% p=0.000621 显著正(首个超越 P0)**✅ · **P7 targeted SFT 训练完成(2406/2406, avg10=0.0040, 5.3h)**✅ · **P7 eval 3-run=82.5%±0% 新高**✅ · **P7 McNemar vs P0 p=1.3e-5 高度显著✅ · vs P6 p=0.065 双尾NS/单尾p=0.033**✅ · **P7 论文回填(P7 表行+叙事段+Honest status 更新+clean compile)**✅ · 报告v132✅ |
-| 当前动作 | P8 GRPO 训练中（GPU7, step 170/300 logged, ~step 178 est, 93.1s/step avg, shaped reward, G=4, lr=1e-5, reward 1.000@step170, adapter saved@150）· watcher 自动 eval |
+| 当前动作 | P8 GRPO 训练中（GPU7, step 180/300 logged, 92.8s/step avg, shaped reward, G=4, lr=1e-5, reward 0.500@step180, adapter saved@150）· watcher 自动 eval |
 | 下一步 | ① P8 eval 完成后更新报告+论文；② token 选择器实验（research 日报 12-10: arXiv:2612.13312） |
-| 阻塞 | 无（GPU6 被 posttrain survey 占用，不碰；GPU7 训练中 · 步速稳定 93.1s/step avg） |
-| 更新 | **2026-12-11 (wake#10000)**：P8 GRPO step 170/300 logged · ~step 178 est · ETA ~04:39 · reward 1.000@step170（首次连续两步 1.000） · adapter saved@150 · 报告 v156 已提交。 |
+| 阻塞 | 无（GPU6 被 posttrain survey 占用，不碰；GPU7 训练中 · 步速稳定 92.8s/step avg） |
+| 更新 | **2026-12-11 (wake#10100)**：P8 GRPO step 180/300 logged · ETA ~04:50 · reward 0.500@step180（从 1.000 回落·震荡持续） · adapter saved@150 · 报告 v157 已提交。 |
 > 🚀 wake#3462 2026-12-08 22:31 · **心跳·报告已交付确认**：`reports/report_vision_progress_20261208_zh.html` v34 完整（678行/13节/含Oracle分析）。用户令「把进展、卡点和计划写成中文 HTML 报告」已交付。全实验闭合·GPU6已释放。**WAITING: 0**。
 
 > 📦 wake#3860（2026-12-09 07:15·心跳·CUDA 死锁·报告 v45）已降级至 `daily-memories-vision/2026-12-09.md`。
