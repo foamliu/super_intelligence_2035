@@ -11447,3 +11447,149 @@ Filesystem                     Size  Used Avail Use% Mounted on
 7, 100 %, 74961 MiB
 === DONE 358 | 2026-12-10 21:19:25 ===
 ```
+
+---
+
+## RUN_ID 358 · 2026-12-10 21:19:24 · host=`whag0pgpuap29` · exit=0
+
+**命令**
+```bash
+set -u
+echo "[host] $(hostname) $(date '+%F %T')"
+R=/nas_train/app.e0031982/code/super_intelligence_2035
+[ -d "$R" ] || R=/nas_data/app.e0031982/code/super_intelligence_2035
+cd "$R" 2>/dev/null || { echo NO_REPO; exit 0; }
+echo "== [1] repo =="
+git log -1 --format='%h %ad %s' --date=iso
+echo "unpushed=$(git rev-list --count origin/main..HEAD 2>/dev/null || echo '?')"
+git status --porcelain 2>/dev/null | head -15
+echo "== [2] harness procs =="
+ps -eo pid,etimes,args | grep -E '[b]aize_harness_loop|[h]arness_loop\.sh' | cut -c1-170
+echo "predict_procs=$(pgrep -fc 'run_verified_full.py predict' 2>/dev/null || echo 0) run_single_procs=$(pgrep -fc 'run_single.py' 2>/dev/null || echo 0)"
+pgrep -af 'opencode run --auto' 2>/dev/null | grep -iE 'harness|swebench|verified' | cut -c1-150 | head -3
+echo "== [3] harness logs =="
+ls -lt /tmp/*harness* 2>/dev/null | head -6
+tail -10 /tmp/baize_harness_loop.log 2>/dev/null | cut -c1-190
+echo "== [4] 10x100 predictions =="
+for d in doc/BaiZe-ISEDA2027/run/harness/swebench_verified_full/predictions_ablate_*_doubao10x100; do
+  [ -d "$d" ] || continue
+  n=$(ls "$d"/*.json 2>/dev/null | wc -l)
+  echo "  $(basename "$d") json=$n"
+done
+ls -lt doc/BaiZe-ISEDA2027/run/harness/swebench_verified_full/reports/progress_ablate_*doubao10x100*.json 2>/dev/null | head -10 | awk '{print $6,$7,$8,$9}'
+echo "== [5] eval/report =="
+pgrep -af 'eval_doubao_10x100|gen_report_10way_doubao' 2>/dev/null | cut -c1-150
+ls -lt doc/BaiZe-ISEDA2027/run/reports/*doubao*10way* doc/BaiZe-ISEDA2027/reports/*doubao*10way* 2>/dev/null | head -4 | awk '{print $6,$7,$8,$9}'
+echo "== [6] MEMORY =="
+ls -l --time-style=+%F_%T doc/BaiZe-ISEDA2027/run/MEMORY_HARNESS.md 2>/dev/null | awk '{print $6,$7}'
+sed -n '1,10p' doc/BaiZe-ISEDA2027/run/MEMORY_HARNESS.md 2>/dev/null | cut -c1-200
+echo "== [7] ops =="
+for f in doc/BaiZe-ISEDA2027/run/ops/.last_run_id doc/BaiZe-ISEDA2027/run/ops/.last_run_id.12 doc/BaiZe-ISEDA2027/run/ops/.last_run_id.17; do echo "$f=$(cat "$f" 2>/dev/null)"; done
+head -2 doc/BaiZe-ISEDA2027/run/ops/inbox.md | cut -c1-120
+echo "== [8] system =="
+uptime
+df -h /nas_train /nas_data 2>/dev/null | tail -3
+nvidia-smi --query-gpu=index,utilization.gpu,memory.used --format=csv,noheader 2>/dev/null | head -8
+echo "=== DONE 358 | $(date '+%F %T') ==="
+```
+
+**输出**
+```
+[host] whag0pgpuap29 2026-12-10 21:19:24
+== [1] repo ==
+ef3666e832 2026-12-10 21:18:29 +0800 ops: RUN_ID 358 - read-only harness liveness/progress probe (via ops relay)
+unpushed=0
+ M doc/BaiZe-ISEDA2027/run/harness/swebench_verified_full/alibi-detect
+ M doc/BaiZe-ISEDA2027/run/harness/swebench_verified_full/django
+ M doc/BaiZe-ISEDA2027/run/harness/swebench_verified_full/matplotlib
+ M doc/BaiZe-ISEDA2027/run/harness/swebench_verified_full/scikit_learn_repo
+ M doc/BaiZe-ISEDA2027/run/harness/swebench_verified_full/sphinx-issue-examples
+ M doc/BaiZe-ISEDA2027/run/harness/swebench_verified_full/sphinx-test-locale-override
+ M doc/BaiZe-ISEDA2027/run/harness/swebench_verified_full/sphinx_repo
+ M doc/BaiZe-ISEDA2027/run/harness/swebench_verified_full/sympy_fix
+ M doc/BaiZe-ISEDA2027/run/harness/swebench_verified_full/xarray
+?? code/baize-llm/configs/blend_s2_preblend.tsv.bak_5src_20261206_1830
+?? code/baize-llm/configs/blend_s2_preblend.tsv.bak_preblend
+?? code/baize-llm/configs/blend_s2_preblend_9src_zerovlap.tsv
+?? code/baize-llm/configs/s1.env.bak_cursor_deploy_20261206_213555
+?? code/baize-llm/scripts/harness/
+?? django_count_distinct_case_fix.patch
+== [2] harness procs ==
+1994283      56 timeout -k 15 2400 nice -n 19 ionice -c 3 opencode run --auto -m agi/glm-5.2 # BAIZE_HARNESS_TASK.md? ### 🔴 用户追问（2026-12-10 19:1x · **最高
+1994284      56 opencode run --auto -m agi/glm-5.2 # BAIZE_HARNESS_TASK.md? ### 🔴 用户追问（2026-12-10 19:1x · **最高优先**）· **「真真切切已修复�
+3395129  450283 bash /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/baize_harness_loop.sh
+predict_procs=4 run_single_procs=6
+1994283 timeout -k 15 2400 nice -n 19 ionice -c 3 opencode run --auto -m agi/glm-5.2 # BAIZE_HARNESS_TASK.md ### 🔴 用户追问（2026-12-10 19:1x
+1994284 opencode run --auto -m agi/glm-5.2 # BAIZE_HARNESS_TASK.md ### 🔴 用户追问（2026-12-10 19:1x · **最高优先**）· **「真真切�
+== [3] harness logs ==
+-rw-r----- 1 app.e0031982 app.adm 102658152 Dec 10 21:18 /tmp/baize_harness_loop.log
+-rw-r----- 1 app.e0031982 app.adm         0 Dec 10 21:15 /tmp/baize_harness_sentinel.lock
+-rw-r----- 1 app.e0031982 app.adm        11 Dec 10 21:12 /tmp/baize_harness_last_push
+-rw-r----- 1 app.e0031982 app.adm     10466 Dec 10 17:11 /tmp/memory_harness_clean.md
+-rw-r----- 1 app.e0031982 app.adm        76 Dec 10 16:42 /tmp/baize_harness_sentinel.log
+-rw-r----- 1 app.e0031982 app.adm    108643 Dec 10 16:42 /tmp/baize_harness_health.jsonl
+[0m
+> build · glm-5.2
+[0m
+[91m[1mError: [0mToo Many Requests: 本次Token额度已用完，请等待17分钟37秒后重试
+[loop] 2026-12-10 21:17:29 opencode returned (exit 1), checking git sync ...
+[loop] 2026-12-10 21:17:29 WAITING=0 (no blocker) → sleep 60s
+[loop] 2026-12-10 21:18:29 wake up, invoking opencode ...
+[0m
+> build · glm-5.2
+[0m
+== [4] 10x100 predictions ==
+  predictions_ablate_0_doubao10x100 json=82
+  predictions_ablate_1_doubao10x100 json=69
+  predictions_ablate_2_doubao10x100 json=75
+  predictions_ablate_3_doubao10x100 json=89
+  predictions_ablate_4_doubao10x100 json=101
+  predictions_ablate_5_doubao10x100 json=101
+  predictions_ablate_6_doubao10x100 json=101
+  predictions_ablate_7_doubao10x100 json=101
+  predictions_ablate_8_doubao10x100 json=101
+  predictions_ablate_arm9_doubao10x100 json=86
+Dec 10 21:19 doc/BaiZe-ISEDA2027/run/harness/swebench_verified_full/reports/progress_ablate_3_doubao10x100_zhulong.json
+Dec 10 21:16 doc/BaiZe-ISEDA2027/run/harness/swebench_verified_full/reports/progress_ablate_1_doubao10x100_zhulong.json
+Dec 10 21:13 doc/BaiZe-ISEDA2027/run/harness/swebench_verified_full/reports/progress_ablate_0_doubao10x100_zhulong.json
+Dec 10 20:55 doc/BaiZe-ISEDA2027/run/harness/swebench_verified_full/reports/progress_ablate_2_doubao10x100_zhulong.json
+Dec 10 20:03 doc/BaiZe-ISEDA2027/run/harness/swebench_verified_full/reports/progress_ablate_8_doubao10x100_cline-patched.json
+Dec 10 19:57 doc/BaiZe-ISEDA2027/run/harness/swebench_verified_full/reports/progress_ablate_7_doubao10x100_zhulong-policy.json
+Dec 10 19:54 doc/BaiZe-ISEDA2027/run/harness/swebench_verified_full/reports/progress_ablate_5_doubao10x100_zhulong-policy.json
+Dec 10 19:44 doc/BaiZe-ISEDA2027/run/harness/swebench_verified_full/reports/progress_ablate_6_doubao10x100_zhulong-policy.json
+Dec 10 19:32 doc/BaiZe-ISEDA2027/run/harness/swebench_verified_full/reports/progress_ablate_4_doubao10x100_zhulong-policy.json
+== [5] eval/report ==
+1994283 timeout -k 15 2400 nice -n 19 ionice -c 3 opencode run --auto -m agi/glm-5.2 # BAIZE_HARNESS_TASK.md ### 🔴 用户追问（2026-12-10 19:1x
+1994284 opencode run --auto -m agi/glm-5.2 # BAIZE_HARNESS_TASK.md ### 🔴 用户追问（2026-12-10 19:1x · **最高优先**）· **「真真切�
+== [6] MEMORY ==
+2026-12-10_19:09:33 doc/BaiZe-ISEDA2027/run/MEMORY_HARNESS.md
+# MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
+
+WAITING: 0
+<!-- HEALTH: 2026-12-10 19:10: 10×100 doubao predict RUNNING (~530/1000). arm8 env 显式 pop policy 变量(RCA §6② 修复). 周会事故复盘 RCA v2 已交付. 历史 policy 口径作废. -->
+<!-- ⚠️ 历史 policy 口径作废（2026-12-10）：arm4-7 policy 引擎虽加载但 run_commands 不拦(轴3)、arm8 误带 policy(轴2)。run3/run1/run2 的 policy 结论全部作废，已加 I
+```
+PHASE:        Phase 3 · 10×100 doubao-pro predict running (~530/1000) + arm8 env explicit None pop fix
+已完成:       Step1 kill · Step2 policy fix · Step3 predict launched · RCA v1 (wake1200) · RCA v2 周会事故复盘 (四轴根因+负例+5min复核清单+provenance+逐臂10行表) · arm8 env
+当前动作:     wake1202 19:10: arm8 env 显式 None pop (run_single.py L181-182) 修复 RCA §6② TODO. 10×100 predict ~530/1000 (arm0-3 ~40/100, arm4-8 ~66-82/100, arm9 15/100).
+下一步:       Wait for 100/100 per arm → bash eval_doubao_10x100.sh → gen_report_10way_doubao_pro_100.py → commit+push
+== [7] ops ==
+doc/BaiZe-ISEDA2027/run/ops/.last_run_id=357
+doc/BaiZe-ISEDA2027/run/ops/.last_run_id.12=357
+doc/BaiZe-ISEDA2027/run/ops/.last_run_id.17=357
+# OPS INBOX — 运维下发命令（外部运维编辑，中继只读）
+<!-- RUN_ID: 358 -->## RUN_ID 358 — 只读探 harness 状态（loop / predict 进度 / eval / 推送；不启停任何
+== [8] system ==
+ 21:19:25 up 20 days,  7:15,  8 users,  load average: 26.71, 26.36, 25.94
+Filesystem                     Size  Used Avail Use% Mounted on
+10.239.23.31:/vol_CTE0_data01  207T  184T   24T  89% /nas_train
+0, 100 %, 74855 MiB
+1, 100 %, 74847 MiB
+2, 100 %, 74913 MiB
+3, 100 %, 74849 MiB
+4, 100 %, 74971 MiB
+5, 100 %, 74847 MiB
+6, 100 %, 74831 MiB
+7, 100 %, 74833 MiB
+=== DONE 358 | 2026-12-10 21:19:26 ===
+```
