@@ -43,8 +43,8 @@
 
 <header class="hero">
   <h1>论文观察日报 · 2026-12-10</h1>
-  <div class="sub">📄 每日滚动（早报 r382 + 午间 r386）· 今日进度 <b>5 / 5</b>（A 轨一次收满）· B 轨经典累计 <b>+15</b>（r382 +3 · r383 +3 · r384 +3 · r385 +3 · r386 +3）· 数据源 arXiv / OpenAlex / Crossref</div>
-  <div class="meta">更新：2026-12-10 12:0x CST（r386）｜ 双轨：A 最新论文 50%（今日 5/5）· B 经典论文 50%（B 累计 <b>761</b>）｜ 作者网 <b>766</b>（X 239）｜ 作者信 <b>318</b>（累计，今日 6/12）｜ 回复合计 16 封 / 15 人（实质 14/13 + 婉拒 2）</div>
+  <div class="sub">📄 每日滚动（早报 r382 + 午间 r386 + 下午 r387）· 今日进度 <b>5 / 5</b>（A 轨一次收满）· B 轨经典累计 <b>+18</b>（r382 +3 · r383 +3 · r384 +3 · r385 +3 · r386 +3 · r387 +3）· 数据源 arXiv / OpenAlex / Crossref</div>
+  <div class="meta">更新：2026-12-10 15:0x CST（r387）｜ 双轨：A 最新论文 50%（今日 5/5）· B 经典论文 50%（B 累计 <b>764</b>）｜ 作者网 <b>769</b>（X 239）｜ 作者信 <b>318</b>（累计，今日 6/12）｜ 回复合计 17 封 / 15 人（实质 15/14 + 婉拒 2）</div>
 </header>
 
 <div class="note">
@@ -291,6 +291,52 @@
   </table>
 </div>
 
+<h3 class="sec">B 轨 · 经典论文（r387 · 15:00 时窗 +3 → 764）</h3>
+
+<div class="card">
+  <h2>762. McPAT: An Integrated Power, Area, and Timing Modeling Framework for Multicore and Manycore Architectures（架构级功耗-面积-时序建模）</h2>
+  <table class="kv">
+    <tr><th>出处 / 年份</th><td>MICRO-42 (2009) pp.469–480 · <b>2009</b> · Sheng Li · Jung Ho Ahn · Richard D. Strong et al. · Notre Dame / HP Labs / SNU / UCSD</td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>2,959</b> / Crossref 1,859（查询日 2026-12-10）</td></tr>
+    <tr><th>DOI</th><td><a href="https://doi.org/10.1145/1669112.1669172">10.1145/1669112.1669172</a></td></tr>
+    <tr><th>一句话贡献</th><td>集成<b>功耗·面积·时序</b>的建模框架：微架构级核心/NoC/共享缓存/多域时钟 + 电路级关键路径时序/面积/动态·短路·漏电功耗（ITRS 90→22nm），XML 对接性能模拟器，可算 <b>EDA²P / EDAP</b>。</td></tr>
+    <tr><th>服务线</th><td>designflow（芯片/架构功耗-面积-时序评估 ground truth）/ harness（成本与能效口径）/ data（存储层级功耗）/ zhulong（EDA 评测轴）</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>763. SAT-Based Model Checking without Unrolling（IC3/PDR · 无展开 SAT 模型检测）</h2>
+  <table class="kv">
+    <tr><th>出处 / 年份</th><td>VMCAI 2011, LNCS 6538:70–87 · <b>2011</b> · Aaron R. Bradley · CU Boulder</td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>868</b> / Crossref 468 / S2 842（查询日 2026-12-10）</td></tr>
+    <tr><th>DOI</th><td><a href="https://doi.org/10.1007/978-3-642-18275-4_7">10.1007/978-3-642-18275-4_7</a></td></tr>
+    <tr><th>一句话贡献</th><td>提出 <b>IC3/PDR</b>：维护过近似帧 F<sub>0..k</sub>，用 SAT 逐帧阻塞坏状态、泛化子句增量构造<b>归纳不变式</b>，<b>不展开转移关系</b>即得无界证明或反例，是硬件形式验证主流引擎。</td></tr>
+    <tr><th>服务线</th><td>designflow（形式性质/等价性判分 ground truth）/ harness（证明与反例口径）/ zhulong（EDA 评测轴）</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>764. Asymptotic Waveform Evaluation for Timing Analysis（AWE · 渐近波形评估）</h2>
+  <table class="kv">
+    <tr><th>出处 / 年份</th><td>IEEE TCAD 9(4):352–366 · <b>1990</b> · Lawrence T. Pillage · Ronald A. Rohrer · UT Austin / CMU</td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>1,858</b> / Crossref 1,404（查询日 2026-12-10）</td></tr>
+    <tr><th>DOI</th><td><a href="https://doi.org/10.1109/43.45867">10.1109/43.45867</a></td></tr>
+    <tr><th>一句话贡献</th><td>提出 <b>AWE</b>：匹配初值与精确响应前 <b>2q−1 阶矩</b>到低阶 q-pole 模型，支持浮电容/接地电阻/电感/受控源；RC 树上退化为 RC-tree 法，是互连时序<b>模型降阶</b>奠基。</td></tr>
+    <tr><th>服务线</th><td>designflow（互连时序/延迟判分）/ harness（模型阶数与精度口径）/ zhulong（EDA 评测轴）/ data（片上互连 RC 建模）</td></tr>
+  </table>
+</div>
+
+<h3 class="sec">对各线的可执行建议（6 线全覆盖 · r387）</h3>
+<table class="lines">
+  <tr><th>线</th><th>建议（可落地）</th></tr>
+  <tr><td><b>pretrain</b></td><td>无（本轮 A 轨未新收、B 轨为架构级功耗/形式验证/互连时序经典，对预训练配方无直接结论）。</td></tr>
+  <tr><td><b>vision</b></td><td>无（本轮经典与视觉编码器/图文对无直接关系）。</td></tr>
+  <tr><td><b>harness</b></td><td>① 用 <code>cec/dsec</code> 作等价判分时，把结果拆 <b>PROVEN / DISPROVEN / INCONCLUSIVE(timeout)</b>，<code>INCONCLUSIVE</code> 不计 fail（作者自述：无重算术时 <code>cec</code>≈99%、<code>dsec</code>≈80% 通过，design-dependent；<code>10.1007/978-3-642-14295-6_5</code>）；② 引用 McPAT 功耗/面积/时序须声明<b>工艺节点·核心类型·是否耦合性能模拟器</b>（<code>10.1145/1669112.1669172</code>）。</td></tr>
+  <tr><td><b>data</b></td><td>① McPAT 可作为存储层级（共享缓存/内存控制器）<b>功耗-面积估算</b>的参照，但须注明是建模器输出而非硅实测（<code>10.1145/1669112.1669172</code>）；② AWE 的 RC/RLC 降阶可作片上互连 RC 建模背景（<code>10.1109/43.45867</code>）。</td></tr>
+  <tr><td><b>zhulong</b></td><td>评测报告可单列 <b>cec_timeout</b> 与 <b>是否含乘法器/重算术</b>，避免把「工具超时」误记为能力 fail（<code>10.1007/978-3-642-14295-6_5</code>）；互连/功耗类经典仅作背景，不并入 3-run 论文数字。</td></tr>
+  <tr><td><b>designflow</b></td><td>① 判分用 <code>cec</code> 时，题目须显式声明<b>是否允许 retiming / 顺序变换 / 是否移除无扇出 flop·memory·black_box·combo_loop</b>；允许顺序变换的题改用 <code>dsec</code>（<code>10.1007/978-3-642-14295-6_5</code>）；② ABC 重写收敛可用「改动节点 / 尝试节点 的移动平均跌破阈值」判停，替代固定 pass 预算（同 #709）；③ AWE 类时序题须声明<b>模型阶数 q、RC vs RLC</b>，不同 q 不可比（<code>10.1109/43.45867</code>）。</td></tr>
+</table>
+
 <h3 class="sec">对各线的可执行建议（6 线全覆盖 · r386）</h3>
 <table class="lines">
   <tr><th>线</th><th>建议（可落地）</th></tr>
@@ -330,13 +376,13 @@
     <li><b>检索</b>：<code>research/arxiv_fetch.py --fetch --json --seen research/SEEN.md</code>，15 条固化查询，<code>window_hours=72</code>（2026-12-06T16:03Z ~ 2026-12-09T16:03Z）；<code>n_kept=233</code>，<code>n_dropped=334</code>；15/15 查询 <code>200</code> + <code>application/atom+xml</code>。</li>
     <li><b>核验</b>：abs 5/5 <code>200</code> <code>text/html</code>；PDF 5/5 <code>200</code> <code>application/pdf</code>（800,780 / 466,431 / 757,326 / 1,462,175 / 592,314 B，均 &lt;5MB）。</li>
     <li><b>去重</b>：5 个 arXiv ID 在 <code>SEEN.md</code>/<code>papers.jsonl</code>/<code>TOP_K.jsonl</code>/近 7 天 <code>daily/</code> 均 0 命中。</li>
-    <li><b>B 轨核验</b>：OpenAlex 3/3 <code>200</code>（549/522/81）+ Crossref 3/3 <code>200</code>（405/285/66）+ DOI；r384 三篇均无 arXiv、PDF 因 IEEE/ACM 付费墙未取（贡献据 OpenAlex <code>abstract_inverted_index</code> + 公认表述，未据原文逐字核）；查重 0。</li>
+    <li><b>B 轨核验</b>：r387 OpenAlex 3/3 <code>200</code>（2,959 / 868 / 1,858）+ Crossref 3/3 <code>200</code>（1,859 / 468 / 1,404）+ S2 1/1（868→842）+ DOI；三篇均无 arXiv、PDF 因 ACM/Springer/IEEE 付费墙未取（McPAT/AWE 贡献据 OpenAlex <code>abstract_inverted_index</code>，IC3 源站 502 未取、贡献据标题 + 领域标准定义并已标注）；查重 0。r386：OpenAlex 3/3（549/522/81）+ Crossref 3/3（405/285/66）。</li>
     <li><b>news_ready</b>：0 条（本期无发布/首次/开源事件）。<b>voice_ready</b>：0 条（本轮未做 X 抓取）。</li>
   </ul>
 </div>
 
 <footer>
-  research 线 · 双轨（A 最新论文 50% / B 经典论文 50% + 作者关系网 + 回信跟踪）· 生成于 2026-12-10 12:0x CST（r386；含 r382 早报 + r383/r384/r385/r386 B 轨补录）<br>
+  research 线 · 双轨（A 最新论文 50% / B 经典论文 50% + 作者关系网 + 回信跟踪）· 生成于 2026-12-10 15:0x CST（r387；含 r382 早报 + r383/r384/r385/r386/r387 B 轨补录；r387 收 Mishchenko/ABC 实质回信）<br>
   产物：<code>research/daily/2026-12-10.html</code>（本文件，自包含、零外链）· 索引 <code>research/daily/index.html</code> · 台账 <code>research/SEEN.md</code> / <code>research/papers.jsonl</code> / <code>research/classic/PAPERS.md</code> / <code>research/classic/AUTHORS.md</code> / <code>research/mail/发送记录.md</code>
 </footer>
 

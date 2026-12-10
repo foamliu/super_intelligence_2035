@@ -9,6 +9,7 @@
 > ⚠️ 首轮（11:3x）`api.semanticscholar.org` 连续返回 `HTTP 429 Too Many Requests`（两次实测）⇒ **S2 未查**，不写估算值；第二轮**未再请求 S2**（仍记为「未查」）。Google Scholar 本机不可达。**不同来源被引数口径不同，禁止跨源比较**。
 >
 > **元数据核验**：标题 / 首次提交日 均取自 arXiv 官方 API（`export.arxiv.org/api/query?id_list=...`，2026-11-11 两轮实测 `HTTP 200` + `application/atom+xml; charset=utf-8`，首轮 4/4、第二轮 4/4 = 累计 8/8）。
+**本轮快照**：累计 **764** 条（**r387 · 2026-12-10 15:0x +3 → 764**（承接 r386 的 #759–#761 = 761；B 轨补「架构级功耗-面积-时序建模 McPAT / SAT 无展开模型检测 IC3(PDR) / 渐近波形评估 AWE」三处真空白，均非 arXiv、OpenAlex+Crossref 双源被引 + DOI，条目级查重 0 命中）：McPAT: An Integrated Power, Area, and Timing Modeling Framework for Multicore and Manycore Architectures〔Li-Ahn-Strong et al.〕`10.1145/1669112.1669172`（**2,959**/Crossref 1,859，MICRO-42 2009 pp.469–480，Notre Dame/HP Labs/SNU/UCSD；微架构级核心/NoC/共享缓存/多域时钟 + 电路级关键路径时序/面积/动态·短路·漏电功耗（ITRS 90→22nm，bulk/SOI/双栅），XML 接口配性能模拟器，提出 EDA²P/EDAP；designflow/harness/data/zhulong）/ SAT-Based Model Checking without Unrolling〔IC3/PDR · Bradley〕`10.1007/978-3-642-18275-4_7`（**868**/Crossref 468/S2 842，VMCAI 2011 LNCS 6538 pp.70–87，CU Boulder；按帧 F_0..F_k 增量学习归纳不变式、SAT 逐帧阻塞坏状态并泛化到子句，不展开转移关系即得无界证明或反例，IC3/PDR 奠基；designflow/harness/zhulong）/ Asymptotic waveform evaluation for timing analysis〔AWE · Pillage-Rohrer〕`10.1109/43.45867`（**1,858**/Crossref 1,404，IEEE TCAD 9(4):352–366，1990，UT Austin/CMU；匹配初值与精确响应前 2q−1 阶矩到低阶 q-pole 模型，支持浮电容/接地电阻/电感/受控源，RC 树上退化为 RC-tree 法，互连时序模型降阶奠基；designflow/harness/zhulong/data）；本轮归属：designflow +3 · harness +3 · zhulong +3 · data +2 · pretrain/posttrain/vision/SLM/recruit 各 +0）
 **本轮快照**：累计 **758** 条（**r385 · 2026-12-10 09:0x +3 → 758**（承接 r384 的 #753–#755 = 755；B 轨补「多阈值电压 CMOS 电源门控 / 动态电压频率调节 DVFS / 内建自测试 BIST」三处真空白，均非 arXiv、OpenAlex+Crossref 双源被引 + DOI，条目级查重 0 命中）：1-V power supply high-speed digital circuit technology with multithreshold-voltage CMOS〔Mutoh et al.〕`10.1109/4.400426`（**1,204**/Crossref 784，IEEE JSSC 30(8):847–854，1995，NTT；低阈值管保 1V 速度、高阈值管作 sleep 开关抑漏电，1.7ns/0.3µW/MHz/gate，designflow/harness/data）/ A dynamic voltage scaled microprocessor system〔Burd-Pering-Stratakos-Brodersen〕`10.1109/4.881202`（**813**/Crossref 541，IEEE JSSC 35(11):1571–1580，2000，UC Berkeley；1.2–3.8V <70µs 切换、6–85 MIPS、最高 26200 MIPS/W，DVFS 系统代表作，designflow/harness/data）/ Built-In Self-Test Techniques〔McCluskey〕`10.1109/mdt.1985.294856`（**432**/Crossref 283，IEEE Design & Test 2(2):21–28，1985，Stanford；片上向量生成 + 响应签名 LFSR、扫描/边界扫描，Crossref<500 按「开创范式/方法论常青」收，designflow/harness/zhulong）；本轮归属：designflow +3 · harness +3 · data +2 · zhulong +1 · pretrain/posttrain/vision/SLM 各 +0）
 **本轮快照**：累计 **755** 条（**r384 · 2026-12-10 06:0x +3 → 755**（承接 r383 的 #750–#752 = 752；B 轨补「有用时钟偏斜 / 工艺绑定 DAG 匹配 / 3-D 全局布线层分配」三处真空白，均非 arXiv、OpenAlex+Crossref 双源被引 + DOI，条目级查重 0 命中）：Clock skew optimization〔Fishburn〕`10.1109/12.55696`（**549**/Crossref 405，IEEE Trans. Computers 39(7):945–951，1990，Bell Labs；把时钟路径延迟当作可调量（useful skew），两个线性规划分别最小化时钟周期/最大化安全裕度，并处理 CMOS N/P 驱动不对称引起的偏斜，designflow/harness/zhulong）/ DAGON: technology binding and local optimization by DAG matching〔Keutzer〕`10.1145/37888.37940`（**522**/Crossref 285，DAC 1987 pp.341–347，UC Berkeley〔论文时 AT&T Bell Labs〕；把工艺无关电路表示为 DAG、对 >3000 库模式做 DAG 匹配得到局部最优技术绑定的奠基工作，designflow/zhulong/harness）/ NCTU-GR〔Dai-Liu-Li〕`10.1109/tvlsi.2010.2102780`（**81**/Crossref 66，IEEE TVLSI 20(3):459–472，2012，NCTU；拥塞驱动 2-D 全局布线 + 演化式 rip-up/reroute + 层移动松弛的过孔最小化层分配，ISPD-2008 前二同等质量且 18.47× 更快；Crossref<500 按「本领域权威/方法论常青」收，designflow/zhulong/harness）；本轮归属：designflow +3 · zhulong +3 · harness +3 · data/pretrain/posttrain/vision/SLM 各 +0）
 **本轮快照**：累计 **752** 条（**r383 · 2026-12-10 03:0x +3 → 752**（承接 r382 的 #747–#749 = 749；B 轨补「模拟退火布局/布线 TimberWolf / 通道布线 Yoshimura-Kuh / 波形松弛 WR」三处真空白，均非 arXiv、OpenAlex+Crossref 双源被引 + DOI，条目级查重 0 命中）：The TimberWolf placement and routing package〔Sechen-Sangiovanni〕`10.1109/jssc.1985.1052337`（**548**/Crossref 351，IEEE JSSC 20(2):510–522，1985，UC Berkeley；模拟退火统一驱动标准单元/宏单元/门阵列布局 + 全局布线，工业电路面积节省 15%–62%，designflow/zhulong/harness）/ Efficient Algorithms for Channel Routing〔Yoshimura-Kuh〕`10.1109/tcad.1982.1269993`（**558**/Crossref 430，IEEE TCAD 1(1):25–35，1982，NEC/UC Berkeley；合并网络而非逐网分配轨道，8 算例 6 最优，designflow/zhulong/harness）/ The Waveform Relaxation Method for Time-Domain Analysis of Large Scale ICs〔Lelarasmee-Ruehli-Sangiovanni〕`10.1109/tcad.1982.1270004`（**917**/Crossref 658，IEEE TCAD 1(3):131–145，1982，UC Berkeley/IBM Watson；子系统分解 + 整段时间积分迭代求解，收敛充分条件，designflow/harness/zhulong）；本轮归属：designflow +3 · zhulong +3 · harness +3 · data/pretrain/posttrain/vision/SLM 各 +0）
@@ -12576,3 +12577,48 @@
 | 与我们工作的关系 | **designflow（主 · 低功耗时序题/判分）/ harness（次 · 功耗口径）/ data（次 · 处理器低功耗）/ zhulong（次 · EDA 评测轴）**。<b>动作</b>：① 低功耗题判分须声明**动态功耗 vs 漏电、是否计门控开销（ICG 面积/延迟）**；② 派生时钟必须**功能等价**——判分要能检出「省电但改功能」的门控；③ 与 DVFS(#757)/MTCMOS(#756) 合成能效轴。 |
 | 首次收录 | **2026-12-10**（r386 · 12:0x） |
 | 核验状态 | OpenAlex **`200`**（322；article；IEEE TCAS-I 47(3):415–420；有 `abstract_inverted_index`）+ Crossref **`200`**（164；卷期页码一致）+ DOI `10.1109/81.841927`；无 arXiv；PDF 因 IEEE 付费墙**未取**（一句话贡献据 OpenAlex 摘要，未据原文逐字核数）；条目级查重 0 命中（Clock-gating and its application 0 / 841927 0）。 |
+
+## 762. McPAT: An Integrated Power, Area, and Timing Modeling Framework for Multicore and Manycore Architectures（架构级功耗-面积-时序建模）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | McPAT: An Integrated Power, Area, and Timing Modeling Framework for Multicore and Manycore Architectures |
+| 作者（前 3） | Sheng Li · Jung Ho Ahn · Richard D. Strong（共 **6** 位，含 Jay B. Brockman / Dean Michael Tullsen / Norman Paul Jouppi；University of Notre Dame / Hewlett-Packard Labs / Seoul National University / UC San Diego〔OpenAlex 机构逐条核〕） |
+| 年份 | **2009**（MICRO-42: Proceedings of the 42nd Annual IEEE/ACM International Symposium on Microarchitecture, pp.469–480） |
+| 会议 / 期刊 | **MICRO 2009**（OpenAlex source；Crossref 页码 469–480 一致） |
+| 被引数 | **2,959**（OpenAlex `10.1145/1669112.1669172`，查询日 **2026-12-10**；Crossref = 1,859；≥500） |
+| arXiv / DOI | 无 arXiv（2009 年）｜DOI <https://doi.org/10.1145/1669112.1669172> |
+| 一句话贡献 | 一个**集成功率、面积、时序**的建模框架：微架构级覆盖**顺序/乱序核心、片上网络、共享缓存、集成内存控制器、多域时钟**；电路/工艺级支持**关键路径时序、面积、动态·短路·漏电功耗**建模，覆盖 ITRS 路线图 90nm→22nm 的 bulk CMOS / SOI / 双栅器件；以**灵活 XML 接口**对接多种性能模拟器，并可算 **EDA²P / EDAP** 等能效-面积复合指标（22nm PARSEC 案例：不计成本聚 8 核能耗-延迟最优，计成本聚 4 核 EDA²P/EDAP 最优）。 |
+| 与我们工作的关系 | **designflow（主 · 芯片/架构级功耗-面积-时序评估 ground truth）/ harness（次 · 成本与能效口径）/ data（次 · 存储层级功耗）/ zhulong（次 · EDA 评测轴）**。<b>动作</b>：① 凡引用 McPAT 数字，判分/报告须声明**工艺节点、核心类型、NoC/缓存配置、是否耦合性能模拟器**——McPAT 是**建模器输出**，不是硅实测；② 「能效更优」须固定**指标（EDP/EDA²P/EDAP）与成本是否计入**，否则结论不可比；③ 与 CACTI(#713 缓存)、HotSpot(#711 热)、CACTI/DRAM 轴合成「性能-功耗-面积-温度」评估链。 |
+| 首次收录 | **2026-12-10**（r387 · 15:0x） |
+| 核验状态 | OpenAlex **`200`**（2,959；MICRO；有 `abstract_inverted_index`，贡献据此重建）+ Crossref **`200`**（1,859；页码 469–480）+ DOI `10.1145/1669112.1669172`；无 arXiv；PDF 因 ACM 付费墙**未取**；条目级查重 0 命中（McPAT 0 / Power, Area, and Timing Modeling 0 / 1669172 0）。 |
+
+## 763. SAT-Based Model Checking without Unrolling（IC3/PDR · 无展开 SAT 模型检测）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | SAT-Based Model Checking without Unrolling |
+| 作者（前 3） | Aaron R. Bradley（**独著**；University of Colorado Boulder〔OpenAlex 机构核〕） |
+| 年份 | **2011**（VMCAI 2011: Verification, Model Checking, and Abstract Interpretation, LNCS 6538, pp.70–87） |
+| 会议 / 期刊 | **VMCAI 2011**（OpenAlex source = Lecture Notes in Computer Science；Crossref 页码 70–87 一致） |
+| 被引数 | **868**（OpenAlex `10.1007/978-3-642-18275-4_7`，查询日 **2026-12-10**；Crossref = 468；Semantic Scholar = 842；≥500） |
+| arXiv / DOI | 无 arXiv（2011 年）｜DOI <https://doi.org/10.1007/978-3-642-18275-4_7> |
+| 一句话贡献 | 提出 **IC3（后称 PDR, Property Directed Reachability）**：维护一串**过近似帧 F_0..F_k**，用 **SAT 查询逐帧阻塞可达坏状态**、把反例子句**泛化后加入相邻帧**，从而**增量构造归纳不变式**——**不展开转移关系**即得到**无界安全性证明或反例**，通常比 BMC / k-归纳更具可扩展性，是硬件形式验证的主流引擎之一。 |
+| 与我们工作的关系 | **designflow（主 · 形式性质/等价性判分 ground truth）/ harness（次 · 证明与反例口径）/ zhulong（次 · EDA 评测轴）**。<b>动作</b>：① 判分必须区分 **bounded BMC 通过**（只证到 k 步）与 **unbounded 证明**（IC3 之类给出归纳不变式）——两者不可混为「verified」；② 反例须可**回放**（给定输入序列在 RTL/网表上复现），否则不算证据；③ 与 ROBDD(#699)、SAT/GRASP(#703)、ABC(#722) 合成「等价性检查 / 性质验证」链。 |
+| 首次收录 | **2026-12-10**（r387 · 15:0x） |
+| 核验状态 | OpenAlex **`200`**（868；LNCS；**无 `abstract_inverted_index`**）+ Crossref **`200`**（468；页码 70–87；VMCAI）+ Semantic Scholar **`200`**（842；`openAccessPdf` GREEN，但 `abstract` 被出版方 elide）；无 arXiv；PDF 源站 `ecee.colorado.edu/~bradleya/ic3/ic3_bradley.pdf` 本轮直连 `502` / 代理 `000` **未取**（一句话贡献据论文标题 + IC3/PDR 领域标准定义，已如实标注未逐字核原文）；条目级查重 0 命中（SAT-Based Model Checking 0 / without Unrolling 0 / 18275 0）。 |
+
+## 764. Asymptotic Waveform Evaluation for Timing Analysis（AWE · 渐近波形评估）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Asymptotic Waveform Evaluation for Timing Analysis |
+| 作者（前 3） | Lawrence T. Pillage · Ronald A. Rohrer（共 **2** 位；The University of Texas at Austin / Carnegie Mellon University〔OpenAlex 机构核〕） |
+| 年份 | **1990**（IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems, 9(4):352–366） |
+| 会议 / 期刊 | **IEEE TCAD 1990**（OpenAlex source；Crossref 卷期页码一致 9(4):352–366） |
+| 被引数 | **1,858**（OpenAlex `10.1109/43.45867`，查询日 **2026-12-10**；Crossref = 1,404；≥500） |
+| arXiv / DOI | 无 arXiv（1990 年）｜DOI <https://doi.org/10.1109/43.45867> |
+| 一句话贡献 | 提出 **AWE（渐近波形评估）**：对**线性 RLC 电路**响应做广义近似——匹配**初始边界条件**与**精确响应的前 2q−1 阶矩**到**低阶 q-pole 模型**；RLC 互连可含**浮电容、接地电阻、电感、线性受控源**；对 **RC 树**，一阶 AWE 即退化为经典 RC-tree 法。为**互连/时序分析**提供了矩匹配式**模型降阶**奠基。 |
+| 与我们工作的关系 | **designflow（主 · 互连时序/延迟判分）/ harness（次 · 模型阶数与精度口径）/ zhulong（次 · EDA 评测轴）/ data（次 · 片上互连 RC 建模）**。<b>动作</b>：① 引用 AWE 类时序结果须声明**模型阶数 q（矩数 2q−1）、RC 还是 RLC、是否含受控源/电感**——不同 q 的精度与稳定性不可比；② 「延迟更小」须固定**线长/寄生提取/驱动负载**；③ 与 Elmore/RC-tree、SPICE2(#718)、波形松弛 WR(#752) 合成「互连-时序仿真」链。 |
+| 首次收录 | **2026-12-10**（r387 · 15:0x） |
+| 核验状态 | OpenAlex **`200`**（1,858；IEEE TCAD 9(4):352–366；有 `abstract_inverted_index`，贡献据此重建）+ Crossref **`200`**（1,404；卷期页码一致）+ DOI `10.1109/43.45867`；无 arXiv；PDF 因 IEEE 付费墙**未取**；条目级查重 0 命中（Asymptotic Waveform 0 / 45867 0）。 |

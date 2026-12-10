@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-10 15:0x · r387 · 15:00 时窗）**：作者 **769** 人（编号最大 **769**，本轮 **+3**：Aaron R. Bradley〔CU Boulder，IC3/PDR #763 独著；主页 `ecee.colorado.edu/~bradleya/` 本轮直连 `502` / 代理 `000` 不可达 ⇒ 邮箱未核、待跟踪〕/ Jung Ho Ahn〔Seoul National University，McPAT #762 二作；邮箱未核 ⇒ 待跟踪〕/ Dean Michael Tullsen〔UC San Diego，McPAT #762 五作；主页 `cseweb.ucsd.edu/~tullsen/` `200` 但页内无明文邮箱 ⇒ 待跟踪〕；X 均未找到不猜）· X 已核验 **239**（+0）· 已发信 **318**（本轮 **+0**：三新经典作者均无 A 级明文邮箱 ⇒ 只建档、守「发得对」不猜地址；今日 **6/12**）· 🆕 **实质回信 +1**：**Alan Mishchenko**〔ABC #709，r371 #301，`alanmi@berkeley.edu`〕于 2026-12-09 22:36 −0800（≈12-10 14:36 +08）回信，摘录 `replies/abc-cav2010.md` ⇒ 实质回信 **15 封 / 14 位作者**（发出口径 15/318 ≈**4.72%**；IMAP 只读 INBOX **106**，`SINCE 10-Dec-2026` = **3**：[104] huggingface 登录 / [105] Facebook 营销 / [106] Mishchenko 实质回信 ⇒ **0 新退信**）· 婉拒 **2** · 自动 1 · 退信 24 · 无应答(>14d) 32 · 未到期 **244**（#301 由未到期迁出到已回复）⇒ 实质15+婉拒2+自动1+退信24+无应答32+未到期244=**318** ✔；回复合计 17 封/15 人 ≈**5.35%**（17/318）
 > **当前计数（2026-12-10 12:0x · r386 · 12:00 时窗）**：作者 **766** 人（编号最大 **766**，本轮 **+6**：Wu-Tung Cheng〔UIUC→Siemens EDA，PROOFS #759 二作〕/ Subhasish Mitra〔Stanford/Intel，X-Compact #760 一作〕/ Kun Suk Kim〔Intel，#760 二作〕/ Qing Wu〔Ningbo Univ，#761 一作〕/ Massoud Pedram〔USC，`pedram@ceng.usc.edu` 官方目录 **A 级，已发信 #320**，#761 二作〕/ Xunwei Wu〔Ningbo Univ，#761 三作〕；Cheng/Mitra/Kim/Wu×2 无 A 级明文邮箱 ⇒ 只建档；X 均未找到不猜）· X 已核验 **239**（+0）· 已发信 **318**（本轮 **+1**：**#320 Massoud Pedram**〔Clock-gating #761，英文 **198 词**（≤200），`pedram@ceng.usc.edu` A 级，`SENT OK 12:05:16`〕；今日 **6/12**）· 实质回信 **14 封 / 13 位作者**（发出口径 14/318 ≈**4.40%**；IMAP 只读 INBOX **105**，`SINCE 09-Dec-2026` = 9 全已知 ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 24 · 无应答(>14d) 32 · 未到期 **245**（#320 +1）⇒ 实质14+婉拒2+自动1+退信24+无应答32+未到期245=**318** ✔；回复合计 16 封/15 人 ≈**5.03%**（16/318）
 > **当前计数（2026-12-10 09:0x · r385 · 09:00 时窗）**：作者 **760** 人（编号最大 **760**，本轮 **+4**：Shin'ichiro Mutoh〔NTT，MTCMOS #756 一作；无公开邮箱 ⇒ 待跟踪〕/ Takakuni Douseki〔NTT→立命馆，#756 二作；邮箱未核 ⇒ 待跟踪〕/ Thomas D. Burd〔UC Berkeley 论文时，DVFS #757 一作；邮箱未核 ⇒ 待跟踪〕/ Edward J. McCluskey〔Stanford，BIST #758 独著；2016 逝世 ⇒ 留史不跟踪〕；X 均未找到不猜）· X 已核验 **239**（+0）· 已发信 **317**（本轮 **+0**：三新经典作者均无 A 级明文邮箱 ⇒ 只建档、守「发得对」不猜地址；今日 **5/12**）· 实质回信 **14 封 / 13 位作者**（发出口径 14/317 ≈**4.42%**；IMAP 只读 INBOX **103**，`SINCE 10-Dec-2026` = **0** ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 24 · 无应答(>14d) 32 · 未到期 **244** ⇒ 实质14+婉拒2+自动1+退信24+无应答32+未到期244=**317** ✔；回复合计 16 封/15 人 ≈**5.05%**（16/317）
 > **当前计数（2026-12-10 06:0x · r384 · 06:00 时窗）**：作者 **756** 人（编号最大 **756**，本轮 **+5**：John P. Fishburn〔Bell Labs 论文时，Clock skew optimization #753 独著；无现明文邮箱 ⇒ 待跟踪〕/ Kurt Keutzer〔UC Berkeley EECS 现，DAGON #754 独著；`keutzer@berkeley.edu` 官方教师页 `mailto:` 明文 **A 级，已发信 #319**〕/ Ke-Ren Dai〔NCTU/NYCU 论文时，NCTU-GR #755 一作；邮箱未核 ⇒ 待跟踪〕/ Wenhao Liu〔NCTU/NYCU 论文时，#755 二作；邮箱未核 ⇒ 待跟踪〕/ Yih-Lang Li〔NYCU 现，NCTU-GR #755 末位/通讯；个人页仅系办邮箱、无明文本人邮箱 ⇒ 待跟踪〕；X 均未找到不猜）· X 已核验 **239**（+0）· 已发信 **317**（本轮 **+1**：**#319 Kurt Keutzer**〔DAGON #754，英文 **179 词**（≤200），`keutzer@berkeley.edu` A 级，`SENT OK 06:03:20`〕；今日 **5/12**）· 实质回信 **14 封 / 13 位作者**（发出口径 14/317 ≈**4.42%**；IMAP 只读 INBOX **103**，`SINCE 10-Dec-2026` = **0** ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 24 · 无应答(>14d) 32 · 未到期 **244**（#319 +1）⇒ 实质14+婉拒2+自动1+退信24+无应答32+未到期244=**317** ✔；回复合计 16 封/15 人 ≈**5.05%**（16/317）
@@ -10515,3 +10516,42 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：**时钟门控 / 低功耗时序设计** → serves **designflow / harness / data**。 |
+
+### 767. Aaron R. Bradley（语言=英文；判据=英语姓名族属 Bradley + 美国 CU Boulder 机构）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Aaron R. Bradley |
+| 机构 | University of Colorado Boulder |
+| 代表论文 | SAT-Based Model Checking without Unrolling（IC3/PDR，VMCAI 2011，LNCS 6538:70–87，**#763**，独著） |
+| 邮箱 | 未核（主页 `ecee.colorado.edu/~bradleya/` 本轮直连 `502` / 代理 `000` 不可达 ⇒ 不猜） |
+| 主页 | `ecee.colorado.edu/~bradleya/`（本轮不可达） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）**；S2 记录其论文 `openAccessPdf` GREEN = `ecee.colorado.edu/~bradleya/ic3/ic3_bradley.pdf`（源站本轮 502 未取） |
+| 备注 | 价值点：**形式验证 / SAT 模型检测 / 归纳不变式（IC3/PDR）** → serves **designflow / harness / zhulong**。 |
+
+### 768. Jung Ho Ahn（语言=한국어；判据=韩文姓名族属 Ahn + 韩国 Seoul National University 机构）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jung Ho Ahn |
+| 机构 | Seoul National University（McPAT 论文时亦挂 Hewlett-Packard Labs） |
+| 代表论文 | McPAT: An Integrated Power, Area, and Timing Modeling Framework for Multicore and Manycore Architectures（MICRO 2009，**#762**，二作） |
+| 邮箱 | 未核（本轮未取到本人官方页明文 ⇒ 不猜） |
+| 主页 | 未核到可访问本人页（`snucm.github.io` `404`、`jhang.com` 无有效身份信息，均不采用） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**架构级功耗/面积/时序建模、内存系统** → serves **designflow / harness / data**。 |
+
+### 769. Dean Michael Tullsen（语言=英文；判据=英语姓名族属 Tullsen + 美国 UC San Diego 机构）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Dean Michael Tullsen |
+| 机构 | UC San Diego（Computer Science and Engineering，Distinguished Professor） |
+| 代表论文 | McPAT: An Integrated Power, Area, and Timing Modeling Framework for Multicore and Manycore Architectures（MICRO 2009，**#762**，五作） |
+| 邮箱 | 未核（主页 `cseweb.ucsd.edu/~tullsen/` 本轮 `HTTP 200`，但页内无可解析明文 `mailto:` / 邮箱 ⇒ 不猜） |
+| 主页 | `cseweb.ucsd.edu/~tullsen/`（`200`） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**多核/众核架构、能效（energy-delay）、功耗建模** → serves **designflow / harness / data**。 |
