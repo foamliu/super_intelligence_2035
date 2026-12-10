@@ -1,16 +1,23 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 1
-<!-- HEALTH: 2026-12-11 03:28: eval_doubao_10x100.sh ALL DONE(10臂全收口,arm9 qiming resolved=37)。gen_report_10way 自动生成 report_harness_10way_doubao_pro_100_zh.html(20232B) + ablation_10way_doubao_pro_100_summary.json(373704B)。dedup 1000/1000 unique dup=0。policy_audit: arm0-3/arm8/arm9 无audit, arm4-7 ready=100 deny>0。gate=VERIFIED。10×100 全链路(predict 1000 + eval 1000 + 报告)闭环。WAITING:1=等用户令。 -->
+<!-- HEALTH: 2026-12-11 03:39: 10×100 全链路闭环且已 commit+push(82ec50094d 已入 origin/main)。gate=VERIFIED。无待办。WAITING:1=等用户令。 -->
 <!-- ⚠️ 历史 policy 口径作废（2026-12-10）：arm4-7 修复前 policy 引擎未加载(轴1,缺 CLINE_REQUIRED_PLUGINS)、arm8 误带 policy(轴2)。run3/run1/run2 的 policy 结论全部作废，已加 INVALID 水印。以 10×100 修复后重跑为准。RCA: reports/report_harness_policy_config_rca_zh.html（已 VERIFIED） -->
 ```
 PHASE:        Phase 5 · 10×100 全链路闭环 (predict 1000 + eval 1000 + 10way 报告生成) + policy修复 VERIFIED
 已完成:       Step1 kill · Step2 policy fix · Step3 predict 1000/1000 · RCA v1/v2/v3(VERIFIED) · 防再犯①-⑤ · B1-B6全绿(gate=VERIFIED) · B4 case级负例 · eval 10臂全收口 · 10way报告
-当前动作:     wake1254 03:28: eval ALL DONE。arm0-9 resolved=55/63/52/59/56/60/54/59/59/37。报告+summary 已生成。gate=VERIFIED。
-下一步:       commit+push(本线文件) → 待用户下一令
+当前动作:     wake1255 03:39: 确认 commit+push 完成（82ec50094d 已入 origin/main）。10×100 全链路闭环，gate=VERIFIED。
+下一步:       待用户下一令
 阻塞:         无
 ERROR_COUNT:  0
 ```
+
+## wake1255 03:39 · commit+push 完成（10×100 全链路闭环收口）
+
+- 确认 `82ec50094d`（harness wake1254: 10×100 全链路闭环）已 push 入 `origin/main`（`git branch --contains` 命中 origin/main）。ahead/behind=0/0。本线无待提交改动（`harness/swebench_verified_full/{django,...}` 的 `m` 是 eval 子仓库改动，🚫 不提交）。
+- 10×100 全链路（predict 1000 + eval 1000 + 10way 报告）闭环，policy gate=VERIFIED，B1-B6 全绿。无待办。
+- **ops**：inbox 最新 RUN_ID 362（吞吐测，只读，无新令）。
+- **Next**：待用户下一令。WAITING:1（等用户令）。
 
 ## wake1254 03:28 · eval ALL DONE（10 臂全收口）→ 10way 报告生成 → commit
 
