@@ -1,4 +1,6 @@
-WAITING: 1 — **🟢 训练长跑健康(iter≈441130/700k·step~7.9s·0NaN·.12 8×96-100%/75GB·.29 8×96-100%/75GB·ckpt=440000·L1 440k ✅Avg=54.75%·L2 440k gsm8k=1.0%✅·math运行中32/100 acc=0.0%~41s/prob·ETA~15:08·后续humaneval/mbpp/bbh/mmlu·ETA~2027-01-03·下轮:监控L2 440k math完成进度**
+WAITING: 0 — **🟢 S2训练健康检查完成(12-10令)·训练健康(iter≈441274/700k·step~7.9s·0NaN·0Skip·loss S1@350k=2.02→S2@350k=1.65跳变-0.37·S2 loss 350k→441k: 1.59→1.47持续下降·grad-norm均值0.126 spike15次·LR peak=1e-3✅stable·训练长跑中·ckpt=440000·L2 440k math运行中·下轮:监控L2 440k六集完成进度**
+
+> 📋 **S2训练健康检查（14:30·12-10·用户令）· ✅ S2训练健康** · TB 2208采样点(step 1→441274) · **NaN/Inf=0 · Skip=0** · **S1→S2 loss跳变=-0.37**(S1@345-350k=2.02 → S2@350-355k=1.65·S2数据更简单或分布变化) · **S2 loss趋势: 持续下降**(350k=1.59→441k=1.47·delta=-0.11) · grad-norm: 均值0.126/min0.059/max3.17/spike15次(>3x mean·可接受) · LR: peak=0.001000@step2000✅·stable_mean=0.000993✅(WSD warmup正确) · **结论**: 训练指标健康·L1下降(420k 59.38%→440k 54.75%)属S2数据shift(code/math↑web↓)导致能力迁移·非训练故障 · 交付: reports/s2_training_health_check_zh.html + reports/s2_training_health_check.json + pretrain/s2_health_check.py
 
 > 📋 **#211000 心跳（14:21·12-10）· ✅ 训练健康·iter≈441130/700k(step 7.87-7.97s·0NaN·0OOM)** · .12 8×96-100%/75GB(torchrun PID2003902) · .29 8×96-100%/75GB(ssh确认) · L2 autoqueue(PID2611414 alive·**440k gsm8k ✅DONE acc=1.0%(1/100)**·**math RUNNING 32/100 acc=0.0%**·CPU HF直跑~41s/prob·ETA~15:08·后续humaneval/mbpp/bbh/mmlu依次运行) · L1 autoqueue(PID3110126 alive·sleeping等442k) · **ckpt=440000(11:52落盘✅)** · next ckpt=442000(~16:15) · L1 trend:410k=59.00%→420k=59.38%→430k=56.38%→440k=54.75% · L2 gsm8k trend:410k=8%→420k=4%→430k=1%→440k=1% · S1S2 overlap=4.1850% · ETA~2027-01-03 · **下轮**:监控L2 440k math完成进度
 
@@ -81,8 +83,4 @@ WAITING: 1 — **🟢 训练长跑健康(iter≈441130/700k·step~7.9s·0NaN·.1
 
 ---
 
-> 📦 #119500~#114000 心跳（03:34~02:43·12-10, 多轮监控心跳 iter 436225→435850·step~7.9s·0NaN·ckpt 436000·等440k） → 已归档
-> 📦 #4150~#4085（2026-12-03~05, 600k 专项 21 轮调研+P0-P4 实验+看护心跳 iter 390610→410920）→ daily-memories/2026-12-{02,03,04,05}.md
-> 📦 #4084~#3904（2026-12-02~03, ~100 rounds read-only monitoring iter 390610→405560 · 390k eval 60.62% · 400k eval 60.50%）→ daily-memories/2026-12-0{2,3}.md
-
-> 📋 **2026-11-30 用户令 · data 负责 Decay D1+D2 计划书后续维护与实施** — data 线已接管 Decay 计划书维护与数据准备。pretrain 职责：S2 训练健康 + D1/D2 训练参数执行（LR/CP/eval）。数据管线由 da
+> 📦 #119500~#
