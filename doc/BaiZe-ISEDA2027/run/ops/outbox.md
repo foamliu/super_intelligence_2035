@@ -12321,3 +12321,71 @@ echo "=== DONE 362 | $(date '+%F %T') ==="
 SKIP: predict runs on .29 (host=whag0pgpuap12)
 === DONE 362 | 2026-12-10 21:53:30 ===
 ```
+
+---
+
+## RUN_ID 362 · 2026-12-10 21:53:31 · host=`whag0pgpuap29` · exit=0
+
+**命令**
+```bash
+set -u
+h=$(hostname 2>/dev/null || echo '?')
+case "$h" in
+  *ap29*) ;;
+  *) echo "SKIP: predict runs on .29 (host=$h)"; echo "=== DONE 362 | $(date '+%F %T') ==="; exit 0 ;;
+esac
+echo "[host] $h $(date '+%F %T')"
+R=/nas_train/app.e0031982/code/super_intelligence_2035
+[ -d "$R" ] || R=/nas_data/app.e0031982/code/super_intelligence_2035
+cd "$R" 2>/dev/null || { echo NO_REPO; exit 0; }
+D=doc/BaiZe-ISEDA2027/run/harness/swebench_verified_full
+cnt() {
+  for d in "$D"/predictions_ablate_*_doubao10x100; do
+    [ -d "$d" ] || continue
+    printf '%s=%s ' "$(basename "$d" | sed 's/predictions_ablate_//;s/_doubao10x100//')" "$(ls "$d"/*.json 2>/dev/null | wc -l)"
+  done
+  echo
+}
+echo "== [1] t0 counts =="; cnt
+echo "== [2] live procs =="
+echo "predict=$(pgrep -fc 'run_verified_full.py predict' 2>/dev/null || echo 0) run_single=$(pgrep -fc 'run_single.py' 2>/dev/null || echo 0)"
+pgrep -af 'run_single.py' 2>/dev/null | sed -n '1,12p' | cut -c1-170
+echo "== [3] 120s throughput =="
+sleep 120
+echo "== [4] t1 counts =="; cnt
+echo "== [5] progress mtimes =="
+ls -lt "$D"/reports/progress_ablate_*doubao10x100*.json 2>/dev/null | head -6 | awk '{print $6,$7,$8,$9}'
+echo "== [6] eval/report =="
+pgrep -af 'eval_doubao_10x100|gen_report_10way_doubao' 2>/dev/null | cut -c1-150
+echo "=== DONE 362 | $(date '+%F %T') ==="
+```
+
+**输出**
+```
+[host] whag0pgpuap29 2026-12-10 21:53:31
+== [1] t0 counts ==
+0=90 1=73 2=79 3=90 4=101 5=101 6=101 7=101 8=101 arm9=90 
+== [2] live procs ==
+predict=4 run_single=7
+38471 /usr/bin/python3 /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/harness/run_single.py --harness zhulong --instance-json /nas_train/app
+2649446 /usr/bin/python3 /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/harness/run_single.py --harness zhulong --instance-json /nas_train/a
+3405028 /usr/bin/python3 /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/harness/run_single.py --harness zhulong --instance-json /nas_train/a
+3498342 timeout -k 15 2400 nice -n 19 ionice -c 3 opencode run --auto -m agi/deepseek-v4-pro-cloud # BAIZE_HARNESS_TASK.md ### 🔴 用户追问（2026-12-10 19:1x · **
+3498343 opencode run --auto -m agi/deepseek-v4-pro-cloud # BAIZE_HARNESS_TASK.md ### 🔴 用户追问（2026-12-10 19:1x · **最高优先**）· **「真真切切已�
+3884412 /usr/bin/python3 /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/harness/run_single.py --harness zhulong --instance-json /nas_train/a
+4015392 /usr/bin/python3 /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/harness/run_single.py --harness zhulong --instance-json /nas_train/a
+== [3] 120s throughput ==
+== [4] t1 counts ==
+0=90 1=73 2=79 3=90 4=101 5=101 6=101 7=101 8=101 arm9=90 
+== [5] progress mtimes ==
+Dec 10 21:49 doc/BaiZe-ISEDA2027/run/harness/swebench_verified_full/reports/progress_ablate_3_doubao10x100_zhulong.json
+Dec 10 21:46 doc/BaiZe-ISEDA2027/run/harness/swebench_verified_full/reports/progress_ablate_2_doubao10x100_zhulong.json
+Dec 10 21:44 doc/BaiZe-ISEDA2027/run/harness/swebench_verified_full/reports/progress_ablate_0_doubao10x100_zhulong.json
+Dec 10 21:44 doc/BaiZe-ISEDA2027/run/harness/swebench_verified_full/reports/progress_ablate_1_doubao10x100_zhulong.json
+Dec 10 20:03 doc/BaiZe-ISEDA2027/run/harness/swebench_verified_full/reports/progress_ablate_8_doubao10x100_cline-patched.json
+Dec 10 19:57 doc/BaiZe-ISEDA2027/run/harness/swebench_verified_full/reports/progress_ablate_7_doubao10x100_zhulong-policy.json
+== [6] eval/report ==
+3498342 timeout -k 15 2400 nice -n 19 ionice -c 3 opencode run --auto -m agi/deepseek-v4-pro-cloud # BAIZE_HARNESS_TASK.md ### 🔴 用户追问（20
+3498343 opencode run --auto -m agi/deepseek-v4-pro-cloud # BAIZE_HARNESS_TASK.md ### 🔴 用户追问（2026-12-10 19:1x · **最高优先**）· **
+=== DONE 362 | 2026-12-10 21:55:32 ===
+```
