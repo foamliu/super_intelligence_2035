@@ -12,6 +12,12 @@ PHASE:        Phase 5 · 10×100 全链路闭环 (predict 1000 + eval 1000 + 10w
 ERROR_COUNT:  0
 ```
 
+## wake1274 04:52 · 空闲巡检（无新令）
+
+- 只读巡检：无在跑 harness predict/eval/report 进程（`ps -eo` 匹配 `run_verified_full.py`/`run_single.py`/`run_harness.py`/`eval_doubao_10x100`/`gen_report_10way` 全空，仅本 loop opencode 自身）。ops inbox 最新仍 RUN_ID 362（吞吐测，已消费）；任务书 `git log` 最新仍 `f429e12b15`（22:0x 令，已消费）；git fetch 后 HEAD==origin/main（0/0）。无新运维令。
+- `policy_evidence_10x100.json` gate_status=PARTIAL、gate_reason 明确 B6_config_hash 为追溯式（policy_config_hash.py 21:46 落地，晚于 predict launch 17:48）⇒ 唯一未闭合项；B1-B5 全绿、B4 case负例 ABORT、每臂 100/100、eval 10 臂全收口均不变。与 MEMORY 一致。
+- 无待办。WAITING:1（等用户令）。
+
 ## wake1273 04:45 · 空闲巡检（无新令）
 
 - 只读巡检：无在跑 harness predict/eval/report 进程（pgrep `run_verified_full`/`run_single.py`/`run_harness`/`eval_doubao`/`gen_report_10way` 全空）。ops inbox 最新仍 RUN_ID 362（吞吐测，已消费）；任务书 `git log` 最新仍 `f429e12b15`（22:0x 令，已消费）；git fetch 后 ahead/behind=0/0。无新运维令。
