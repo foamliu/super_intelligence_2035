@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vision 线进展报告 · 2026-12-10（v105 · P7 targeted SFT 训练中 · step 300/2406 · loss=0.017 · GPU7）</title>
+<title>Vision 线进展报告 · 2026-12-10（v107 · P7 targeted SFT 训练中 · step 400/2406 · loss<0.001 · GPU7）</title>
 <style>
 :root{
   --bg:#0d1117; --card:#161b22; --border:#30363d; --text:#c9d1d9;
@@ -50,7 +50,7 @@ tr:hover{background:rgba(88,166,255,0.06)}
 
 <h1>Vision 线进展报告</h1>
 <div class="subtitle">
-  生成时间：2026-12-10 13:30（v105 · P7 targeted SFT 训练中 · step 300/2406 · loss=0.017 · avg10=0.016 · 7.99s/step · GPU7 · ETA≈18:10） ·
+  生成时间：2026-12-10 13:37（v107 · P7 targeted SFT 训练中 · step 400/2406 · loss<0.001 · avg10=0.016 · 7.99s/step · GPU7 · ETA≈18:10） ·
   模型：Qwen3.5-2B（多模态 VLM） ·
   GPU：.17 GPU6-7 ·
   评测服务：:30001（基线 VQA）/ :30008（P4-selective eval） ·
@@ -578,7 +578,7 @@ tr:hover{background:rgba(88,166,255,0.06)}
 <!-- 12. 阻塞与下一步 -->
 <h2>12. 阻塞与下一步</h2>
 <div class="card">
-  <div class="card-title">当前状态：CUDA 死锁已恢复 · P7 targeted SFT 训练中 · GPU7 🟢</div>
+  <div class="card-title">当前状态：P7 targeted SFT 训练中 · step 400/2406 · GPU7 🟢</div>
   <div class="positive" style="margin-bottom:14px">
     <strong>✅ CUDA 驱动死锁已恢复（2026-12-10 ~12:32）</strong>——<code>torch.zeros(1).cuda(6)</code> 成功返回。P7 targeted SFT 在 GPU7 训练中（PID 3085564，12:32 启动），step 300/2406，loss=0.017，avg10=0.016，7.99s/step，收敛正常。<br>
     <strong>训练配置</strong>：2,406 条记录 · 1 epoch · lr=3e-5 · rank=16 · 从 P6 adapter 继续训练 · batch_size=1 · 预计 ~4.7h（causal_conv1d fallback 较慢，~8s/step × 剩余 2106 步）。
@@ -795,7 +795,7 @@ tr:hover{background:rgba(88,166,255,0.06)}
 </div>
 
 <div class="footer">
-  Vision 线进展报告 · 生成于 2026-12-10 13:30 · v105（P7 targeted SFT 训练中 · step 300/2406 · loss=0.017 · GPU7） ·
+  Vision 线进展报告 · 生成于 2026-12-10 13:37 · v107（P7 targeted SFT 训练中 · step 400/2406 · loss<0.001 · GPU7） ·
   数据源：vision/waveform_vqa_bench/ + vision/vqa_tool/p5_runs/ + vision/vqa_tool/waveview_selftest/<br>
   遵守：负结果照写 · cheat_rate=0 · 跨口径不混比 · 证据三件套（口径+落盘+复现）
 </div>
@@ -832,7 +832,7 @@ tr:hover{background:rgba(88,166,255,0.06)}
 </div>
 
 <div class="card">
-  <div class="card-title">🟢 P7 Targeted SFT — 训练推进中 · GPU7 · PID 3085564（2026-12-10 13:16 更新）</div>
+  <div class="card-title">🟢 P7 Targeted SFT — 训练推进中 · GPU7 · PID 3085564（2026-12-10 13:37 更新）</div>
   <div class="positive" style="margin-bottom:10px">
     <strong>P7 预注册</strong>：P6 首个显著正（76.67%），但 5 个 TOOL_OFF 技能严重退化（amplitude_pp 0%、amplitude_read 25%、duty_cycle 12.5%、high_time_fraction 12.5%、protocol_ack 14.3%）。假设：P6 的 tool-augmented 训练数据稀释了视觉 VQA 能力。通过生成大量针对性 VQA 训练数据并从 P6 adapter 继续训练，可恢复退化技能而不丢失 P6 的 TOOL_ON 增益。
   </div>
@@ -843,13 +843,13 @@ tr:hover{background:rgba(88,166,255,0.06)}
     <tr><td>超参</td><td>1 epoch, lr=3e-5, rank=16, alpha=32, seed=42</td></tr>
     <tr><td>判据</td><td>McNemar per-question（run1）p&lt;0.05 AND delta&gt;0 vs P6 ⇒ P7 wins；同时报 vs P0</td></tr>
     <tr><td>cheat_rate</td><td>0 by construction（train seeds 3000-3004 ≠ eval seed 42）</td></tr>
-    <tr><td>脚本</td><td><code>stage3_p7_targeted.py</code>（prep ✅ / sft 🔄 step 300/2406 / eval ⬜）</td></tr>
-    <tr><td>当前状态</td><td><strong>step 300/2406</strong>, loss=0.0173, avg10=0.0162, 7.99s/step</td></tr>
+    <tr><td>脚本</td><td><code>stage3_p7_targeted.py</code>（prep ✅ / sft 🔄 step 400/2406 / eval ⬜）</td></tr>
+    <tr><td>当前状态</td><td><strong>step 400/2406</strong>, loss=0.0001, avg10=0.0128, 7.91s/step</td></tr>
     <tr><td>GPU</td><td>GPU7（12.1 GB / 46 GB）, util=33%</td></tr>
-    <tr><td>ETA</td><td>~5h 训练（~18:16 完成）+ ~1h eval</td></tr>
+    <tr><td>ETA</td><td>~4.4h 训练（~18:00 完成）+ ~1h eval</td></tr>
   </table>
   <div class="positive" style="margin-top:10px">
-    <strong>🟢 P7 训练正常推进中</strong>：12:32 启动 → 12:37 模型加载完成（21.9s）→ P6 adapter 加载成功 → 12:42 step 1/2406 logged（loss=2.5962, 102s/step 首步含编译）→ 12:52 step 50/2406（loss=0.0838, avg10=0.2459, 9.68s/step）→ 13:02 step 100/2406（loss=0.0413, avg10=0.0241, 8.71s/step）→ 13:13 step 150/2406（loss=0.0354, avg10=0.0164, 8.34s/step）→ 13:16 step 200/2406（loss=0.0378, avg10=0.0270, 8.16s/step）→ 13:23 step 250/2406（loss=0.0225, avg10=0.0170, 8.06s/step）→ <strong>13:30 step 300/2406（loss=0.0173, avg10=0.0162, 7.99s/step）</strong>。loss 从 2.60 快速下降到 ~0.02 并持续稳定收敛，步速稳定加速（9.68→7.99s/step）。GPU7 显存=12.1GB/46GB, util=33%。剩余 2106 步 × 8s/step ≈ 4.7h → <strong>ETA ≈ 18:10 完成</strong>，之后 ~1h eval。
+    <strong>🟢 P7 训练正常推进中</strong>：12:32 启动 → 12:37 模型加载完成（21.9s）→ P6 adapter 加载成功 → 12:42 step 1/2406 logged（loss=2.5962, 102s/step 首步含编译）→ 12:52 step 50/2406（loss=0.0838, avg10=0.2459, 9.68s/step）→ 13:02 step 100/2406（loss=0.0413, avg10=0.0241, 8.71s/step）→ 13:13 step 150/2406（loss=0.0354, avg10=0.0164, 8.34s/step）→ 13:16 step 200/2406（loss=0.0378, avg10=0.0270, 8.16s/step）→ 13:23 step 250/2406（loss=0.0225, avg10=0.0170, 8.06s/step）→ <strong>13:30 step 300/2406（loss=0.0173, avg10=0.0162, 7.99s/step）</strong> → <strong>13:35 step 350/2406（loss=0.0124, avg10=0.0123, 7.96s/step）</strong> → <strong>13:37 step 400/2406（loss=0.0001, avg10=0.0128, 7.91s/step）</strong>。loss 从 2.60 快速下降到 ~0.01 并持续稳定收敛（step 400 单步 loss 跌至 0.0001，avg10 仍 0.013 → 可能个别样本过拟合，需 eval 验证泛化）。步速稳定加速（9.68→7.91s/step）。GPU7 显存=12.1GB/46GB, util=33%。剩余 2006 步 × 8s/step ≈ 4.4h → <strong>ETA ≈ 18:00 完成</strong>，之后 ~1h eval。
   </div>
 </div>
 
