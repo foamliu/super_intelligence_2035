@@ -1,4 +1,26 @@
 # BAIZE_HARNESS_TASK.md
+### 🔴 用户追问（2026-12-10 19:1x · **最高优先**）· **「真真切切已修复」做过充分的验证了吗？**
+
+> **用户原话**：「好的 追加补充令 『真真切切已修复』 做过充分的验证了吗」
+
+**当前答复只能是 PARTIAL，不能是 VERIFIED**：配置已改、加载已观测、脚本级负例已过；以下 4 条未闭合，逐条补：
+
+1. **arm5 反例（最高优先）**：报告称「zhulong 没有 `run_commands` tool」，与同事「arm5 能看到 `run_commands` 成功执行」**直接冲突**。补：① zhulong CLI 源码 `grep -n "run_commands"`（`/nas_train/app.e0031982/harness/eda_platform/apps/cli/src/index.ts`）原文；② tool 注册表 / 工具名清单；③ 同事所指那条 arm5 trace 的文件 + 行号原文。若那条 trace 实为错标签，给出真实来源与错标原因。
+2. **`run_commands` 进 preflight 断言**：现脚本只对 `run_approved_command` 0 deny 打 WARN。改为：policy 臂出现 `run_commands` allow>0 → **ABORT**；若该 tool 确不存在，输出 `N/A` 并附源码依据。
+3. **case 级负例**：predict 收口后补 1 条真实负例（起 1 臂、N case、故意去掉 `CLINE_REQUIRED_PLUGINS`），贴 ABORT 原文。未补前报告顶部标 `PARTIAL — 缺 case 级负例`。
+4. **防再犯机制落地**：§6 中仍为 TODO 的条目（报告动态 policy 列 / preflight 接 `launch` / config hash 绑定 / env 快照）逐条给实现 commit 或 `TODO(BLOCKED: 原因)`；已完成的 arm8 显式 `None` pop（`8ed4fee064`）复核后写 sha。
+
+**判据（全绿才可写「充分验证 / VERIFIED」）**：
+- [ ] arm5 有 trace + 源码双证据，或改判为「标签错误」并给真实来源；
+- [ ] `run_commands` 已进 preflight ABORT 条件；
+- [ ] case 级负例 1 条 ABORT 原文；
+- [ ] 4 条机制有 commit 或 BLOCKED 说明；
+- [ ] 报告顶部 `PARTIAL` → `VERIFIED` 只在以上全绿后改。
+🚫 不打断 10×100 predict；1/2/4 先做，3 等 predict 收口。
+
+---
+
+
 ### 🔴 用户令（2026-12-10 18:5x · **最新·最高优先**）· **周会事故复盘：交一份「能被同事当场复核」的中文 HTML 报告 + 防再犯机制**
 
 > **用户原话（一字不改）**：「安排 harness 写个中文HTML报告，详细的阐述policy BUG的根因，修复，验证的全过程，要能够令人信服的说明，为什么他认为这个BUG真真切切的，已经修复了。今天周会上我拿着有严重问题的报告给大家讲，结果被同事在trace中挑出policy的问题：arm8应该没有policy，但trace里看到已生效；arm5应该有policy，但可以成功执行run_commands, 这种极其丢脸的事情。到底该如何避免？」
