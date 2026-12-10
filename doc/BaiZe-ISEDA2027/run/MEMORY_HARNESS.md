@@ -1,32 +1,31 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-<!-- HEALTH: User令 2026-12-10: 10×100 doubao-pro predict RUNNING (95/1000). Policy fix verified. Eval+report scripts created. Next: monitor predict → eval → gen report. -->
+<!-- HEALTH: User令 2026-12-10: 10×100 doubao-pro predict RUNNING (147/1000). Policy fix verified. All 10 arms+gateways UP. 429s heavy but retries working. Next: monitor → eval → report. -->
 ```
-PHASE:        Phase 3 · 10×100 doubao-pro predict running (95/1000, all 10 arms active)
+PHASE:        Phase 3 · 10×100 doubao-pro predict running (147/1000, all 10 arms active)
 已完成:       Step1 kill · Step2 policy fix verified (arm4-7 plugin.ready+deny, arm8 no audit) · Step3 predict launched (10 arms) · eval_doubao_10x100.sh + gen_report_10way_doubao_pro_100.py created
-当前动作:     wake1196 18:05: Monitoring 10×100 predict. 95/1000 done (arm0=7 arm1=9 arm2=4 arm3=4 arm4=17 arm5=13 arm6=11 arm7=16 arm8=11 arm9=3). All RUN, infra=0, 429s retried OK.
+当前动作:     wake1197 18:42: Monitoring 10×100 predict. 147/1000 done (arm0=9 arm1=9 arm2=9 arm3=4 arm4=29 arm5=22 arm6=19 arm7=23 arm8=19 arm9=4). All 10 arms RUN, all 10 gateways UP (ss confirmed), infra=0. 429s heavy but retries succeed.
 下一步:       Wait for 100/100 per arm → bash eval_doubao_10x100.sh → gen_report_10way_doubao_pro_100.py → commit+push
 阻塞:         无
 ERROR_COUNT:  0
 ```
 
-## wake1196 18:05 · 10×100 predict RUNNING (95/1000, all arms healthy, scripts ready)
+## wake1197 18:42 · 10×100 predict RUNNING (147/1000, all arms+gateways healthy)
 
 - **User令 2026-12-10 三步状态**:
   1. **Step1 kill**: ✅ Done. Old processes killed, predictions read-only preserved.
   2. **Step2 policy fix**: ✅ Done + verified.
      - arm4-7 (zhulong-policy): `policy_audit.ndjson` has `plugin.ready` + `deny` on `run_approved_command` (filePath must end with .sh).
-     - arm8 (cline-patched): No audit files, no policy enforcement.
-  3. **Step3 10×100 predict**: ✅ Running, 95/1000 done.
+     - arm8 (cline-patched): No new audit files since 12-10 fix (old `/tmp/cline_policy_*` dirs are from 12-05/12-06 pre-fix runs).
+  3. **Step3 10×100 predict**: ✅ Running, 147/1000 done.
      - All 10 arms active (RUN), 0 infra failures, all patches non-empty.
-     - gw_proxy 9100-9109 all HTTP 200 (ss false-negative but curl confirms UP).
-     - 429 retries handled by gw_proxy (up to 5 retries with backoff).
-     - Per-arm progress: arm0=7 arm1=9 arm2=4 arm3=4 arm4=17 arm5=13 arm6=11 arm7=16 arm8=11 arm9=3.
-  - **Scripts created this wake**:
-    - `eval_doubao_10x100.sh`: evals all 10 arms (arm0-8 via run_verified_full.py, arm9 qiming via direct swebench), then auto-generates report.
-    - `gen_report_10way_doubao_pro_100.py`: 10-way HTML report with McNemar (adapted from gen_report_10way_200.py, DENOM=100, RUN_TAG=doubao10x100).
-  - **ETA**: ~95/1000 in ~20min → ~1000 in ~3.5h → predict done ~21:00. Eval ~1-2h → report ~22:00-23:00.
+     - All 10 gw_proxy (9100-9109) UP confirmed via `ss -tlnp`.
+     - 429s heavy across all arms (80 concurrent reqs on same key) but gw_proxy retries (up to 5 with backoff) succeed. arm3 slowest (4/100, stuck on 429 retries ~11min). arm9 (qiming) also slow (4/100).
+     - 61 predictions in last 10 min → rate ~6/min → ETA ~2.5h → predict done ~21:00.
+     - Per-arm: arm0=9 arm1=9 arm2=9 arm3=4 arm4=29 arm5=22 arm6=19 arm7=23 arm8=19 arm9=4.
+  - **Scripts ready**: `eval_doubao_10x100.sh` + `gen_report_10way_doubao_pro_100.py` (10-arm, DENOM=100, McNemar, token tracking).
+  - **ETA**: ~147/1000 at 18:42 → ~1000 in ~2.5h → predict done ~21:00. Eval ~1-2h → report ~22:00-23:00.
 - **Next**: Monitor predict → 100/100 per arm → `bash eval_doubao_10x100.sh` → report auto-generated → commit+push
 
 ## wake1193 16:35 · 3 workers healthy (58/200), all gateways HTTP 200, all 3 on same case (duplicate)
