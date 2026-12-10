@@ -4949,3 +4949,32 @@
 | 2026-12-10 | 台积电 2026 年 11 月营收 5619.07 亿新台币，同比增长 63.5% | IT之家 | news（第 436 轮 · 正文全读） | https://www.ithome.com/1/039/752.htm |
 | 2026-12-10 | 中国核心资产权重之首：优必选入列中东首只人形机器人 ETF 前十 | IT之家 | news（第 436 轮 · 正文全读） | https://www.ithome.com/1/039/761.htm |
 | 2026-12-10 | 消息称小米正研发代号 Leeds 的新机，将首发高通 Firewheel AI 协处理器 | IT之家 | news（第 436 轮 · 正文全读） | https://www.ithome.com/1/039/748.htm |
+| 2026-12-10 | 广汽传祺向往 S7 PHEV 推送 OTA 7.0：同级首搭 Momenta R7 世界模型 | IT之家 | news（第 437 轮 · §1） | https://www.ithome.com/1/040/039.htm |
+| 2026-12-10 | 雷军晒小米 AI 眼镜 Pro 智能识别：金融级虹膜支付，支付宝确认支持 AI 付 | IT之家 | news（第 437 轮 · §1） | https://www.ithome.com/1/040/023.htm |
+| 2026-12-10 | 火山引擎否认要求客户「二选一」：未发通知，Seedance 3.0 无首发权 | IT之家 | news（第 437 轮 · §1） | https://www.ithome.com/1/039/928.htm |
+| 2026-12-10 | 微软公布 Win11 与 iOS 版 OneNote 全新视觉设计：Copilot AI 功能进一步增强 | IT之家 | news（第 437 轮 · §1） | https://www.ithome.com/1/039/944.htm |
+| 2026-12-09 | 浙大校友三年两夺 NeurIPS 最佳论文：英伟达开源推理模型 Nemotron-Cascade 获奖 | 量子位 | news（第 437 轮 · §1） | https://www.qbitai.com/2026/12/516163.html |
+| 2026-12-10 | Cygames 确认数据泄露：托管商 NHN Techorus 遭未经授权访问，将迁移运行环境 | IT之家 | news（第 437 轮 · §2） | https://www.ithome.com/1/039/948.htm |
+| 2026-12-10 | 红果短剧从严整治拜金炫富、不良婚恋、渲染暴力、封建糟粕等违规内容 | IT之家 | news（第 437 轮 · §3） | https://www.ithome.com/1/040/025.htm |
+| 2026-12-10 | Sensor Tower：2027 年 App Store 预计迎来近 300 万款新应用 | IT之家 | news（第 437 轮 · §4） | https://www.ithome.com/1/040/036.htm |
+| 2026-12-10 | DeepSeek 被曝寻求约 2500 亿美元 IPO 估值：计划春节前递交上市申请，2027 冲刺科创板 | IT之家 | news（第 437 轮 · §5） | https://www.ithome.com/1/040/041.htm |
+| 2026-12-10 | CDPR 确认生成式 AI 工具可提升开发效率：《赛博朋克 2077》暂时不会有新 DLC | IT之家 | news（第 437 轮 · §5） | https://www.ithome.com/1/040/057.htm |
+| 2026-12-10 | 每小时入账 7.7 万美元：英伟达 CFO 克雷斯代班黄仁勋 11 天获价值 2025 万美元奖励 | IT之家 | news（第 437 轮 · §5） | https://www.ithome.com/1/040/005.htm |
+| 2026-12-10 | Omdia：2027 年全球智能手机出货量将跌破 10 亿部，均价创 636 美元新高 | IT之家 | news（第 437 轮 · §5） | https://www.ithome.com/1/040/000.htm |
+| 2026-12-10 | 雷神科技确认参展 CES 2027：电竞与 AI 算力硬件同台亮相 | IT之家 | news（第 437 轮 · §5） | https://www.ithome.com/1/040/024.htm |
+| 2026-12-10 | OpenAI、Notion、微软、英伟达联合发起「Interoperable Context（上下文互通）」倡议 | 爱范儿 | news（第 437 轮 · §6） | https://www.ifanr.com/1699637 |
+| 2026-12-10 | 大疆农业发布 T120 农业无人机、智能补给站与 SV 智能灌溉系统 | IT之家 | news（第 437 轮 · §6） | https://www.ithome.com/1/040/012.htm |
+| 2026-12-10 | 通义千问发布 Qwen-SVG：用纯 SVG 代码统一生成图像、视频、文字与音频 | IT之家 | news（第 438 轮 · §1） | https://www.ithome.com/1/040/101.htm |
+| 2026-12-10 | 消息称月之暗面 Kimi 近期将发布旗下首款 Flash 模型，能用国产芯片推理 | IT之家 | news（第 438 轮 · §1） | https://www.ithome.com/1/040/134.htm |
+| 2026-12-10 | 江波龙：已实现 30B-MoE 模型在智能手机上完整部署，PC 端 AI 模型规模提升 3.2 倍 | IT之家 | news（第 438 轮 · §1） | https://www.ithome.com/1/040/145.htm |
+| 2026-12-10 | 游戏延迟最高降低 74%，英伟达 Reflex 2 新技术可“提前展示”下一帧 | IT之家 | news（第 438 轮 · §1） | https://www.ithome.com/1/040/138.htm |
+| 2026-12-10 | 2799 元小米 AI 眼镜 Pro 发布：1/2.76″大底传感器、支持 4K 全场景录制 | IT之家 | news（第 438 轮 · §1） | https://www.ithome.com/1/040/115.htm |
+| 2026-12-10 | 新加坡樟宜机场遭网络攻击，170 万名乘客护照信息泄露 | IT之家 | news（第 438 轮 · §2） | https://www.ithome.com/1/040/133.htm |
+| 2026-12-10 | 雀巢确认数据泄露，涉及员工、消费者、合作伙伴 | IT之家 | news（第 438 轮 · §2） | https://www.ithome.com/1/040/109.htm |
+| 2026-12-10 | 苹果发布最后通牒：证书颁发机构需在 2027 年 3 月 15 日前抛弃 P-256 密钥 | IT之家 | news（第 438 轮 · §2） | https://www.ithome.com/1/040/114.htm |
+| 2026-12-10 | 美国 FCC 启动 6G 探索计划，AT&T、Verizon、T-Mobile 和 SpaceX 均表态支持 | IT之家 | news（第 438 轮 · §3） | https://www.ithome.com/1/040/104.htm |
+| 2026-12-10 | 固态锂电池安全国标启动会召开：宁德时代、比亚迪等参会，针刺测试判据成争议焦点 | IT之家 | news（第 438 轮 · §3） | https://www.ithome.com/1/040/103.htm |
+| 2026-12-10 | 英伟达成立内部情报团队 GINS：避免被媒体记者打个措手不及，负责人拥有 30 年情报工作经验 | IT之家 | news（第 438 轮 · §5） | https://www.ithome.com/1/040/113.htm |
+| 2026-12-10 | 36 岁的宇树王兴兴当选浙江省科协副主席 | IT之家 | news（第 438 轮 · §5） | https://www.ithome.com/1/040/141.htm |
+| 2026-12-10 | 百度上市以来首次现金分红：计划派发约 1.5 亿美元 | IT之家 | news（第 438 轮 · §5） | https://www.ithome.com/1/040/107.htm |
+| 2026-12-10 | 联发科 11 月销售额 715 亿元新台币，同比增长 52.5% | IT之家 | news（第 438 轮 · §5） | https://www.ithome.com/1/040/079.htm |
