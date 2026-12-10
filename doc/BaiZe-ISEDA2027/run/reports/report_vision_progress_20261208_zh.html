@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vision 线进展报告 · 2026-12-11（v175 · rars@0.05 进行中 40/120=45% · 重复进程已清理 · P8 GRPO 论文回填完成 · clean compile ✅）</title>
+<title>Vision 线进展报告 · 2026-12-11（v176 · rars@0.05=51.67% −17.5pp · rars@0.1 进行中 · 方案 F 阻塞(.75超时) · P8 GRPO 论文回填完成 · clean compile ✅）</title>
 <style>
 :root{
   --bg:#0d1117; --card:#161b22; --border:#30363d; --text:#c9d1d9;
@@ -50,8 +50,8 @@ tr:hover{background:rgba(88,166,255,0.06)}
 
 <h1>Vision 线进展报告</h1>
 <div class="subtitle">
-  生成时间：2026-12-11 07:3x（v175 · <strong>P8 GRPO 3-run eval 全部完成</strong> · 70.83%±0% · McNemar vs P7 p=0.0026 显著负 · 论文回填 + clean compile ✅） ·
-  <strong>token 选择器实验 🔄 进行中</strong>（GPU6 · PID 269473 · baseline 完成 <strong>69.17%（83/120 纯 VQA 无工具增强）</strong> · rars@0.05 运行中 40/120=45% · 9 臂 × ~48min/臂 · ETA ~6h · ⚠️ 重复进程已清理：PID 267183+267160 与 269473 同跑同 GPU 同日志，已 kill 267183 保留 269473） ·
+  生成时间：2026-12-11 07:4x（v176 · <strong>P8 GRPO 3-run eval 全部完成</strong> · 70.83%±0% · McNemar vs P7 p=0.0026 显著负 · 论文回填 + clean compile ✅） ·
+  <strong>token 选择器实验 🔄 进行中</strong>（GPU6 · PID 269473 · baseline <strong>69.17%（83/120 纯 VQA）</strong> · <strong>rars@0.05=51.67%（62/120 · −17.5pp · 308→15 tokens · L3 −27.5pp 最重）</strong> · rars@0.1 进行中 · 9 臂 · ETA ~5h · ⚠️ 方案 F 阻塞：.75 沙盒超时） ·
   <strong>⚠️ baseline 口径差异</strong>：token 选择器实验 baseline=69.17%（纯 VQA，<code>do_sample=False</code>，无 TOOL_ON 技能增强）vs P7 eval=82.5%（含 TOOL_ON 9 技能增强 + VQA server）。两者<strong>不可混比</strong>，token 选择器实验的对比基准是其自身 baseline。
   模型：Qwen3.5-2B（多模态 VLM） ·
   GPU：.17 GPU6-7 ·
@@ -627,6 +627,40 @@ tr:hover{background:rgba(88,166,255,0.06)}
   </div>
 </div>
 
+<!-- 12b. Token 选择器实验结果（P9） -->
+<h2>12b. Token 选择器实验（P9 · 🔄 进行中 · rars@0.05 完成）</h2>
+<div class="card">
+  <div class="card-title">P9 Token Selector — baseline 完成 + rars@0.05 完成 · rars@0.1 进行中（2026-12-11 07:3x 更新）</div>
+  <div class="note" style="margin-bottom:14px">
+    <strong>实验设计</strong>：research 日报 12-10 建议（arXiv:2612.13312 AI-Math-AI token 选择器）。3 种选择器（RARS / Leverage / FPS）× 3 种 token 预算（5% / 10% / 25%）= 9 臂 + 1 baseline。<br>
+    <strong>⚠️ 口径差异</strong>：baseline = 纯 VQA（<code>do_sample=False</code>，无 TOOL_ON 技能增强）= <strong>69.17%（83/120）</strong>。≠ P7 eval 82.5%（含 TOOL_ON 9 技能 + VQA server）。token 选择器实验的对比基准是其自身 baseline。<br>
+    <strong>⚠️ 重复进程已清理</strong>：PID 267183+267160 与 269473 同跑同 GPU6 同日志同结果目录，已 kill 267183 保留 269473。
+  </div>
+  <table>
+    <tr><th>臂</th><th>准确率</th><th>Δ vs baseline</th><th>token 数</th><th>状态</th></tr>
+    <tr><td><strong>baseline (full)</strong></td><td><strong>69.17%</strong> (83/120)</td><td>—</td><td>308</td><td>✅ 完成</td></tr>
+    <tr><td>rars@0.05</td><td><strong>51.67%</strong> (62/120)</td><td class="delta-neg">−17.50pp</td><td>308→15</td><td>✅ 完成</td></tr>
+    <tr><td>rars@0.1</td><td>—</td><td>—</td><td>308→31</td><td>🔄 进行中</td></tr>
+    <tr><td>rars@0.25</td><td>—</td><td>—</td><td>308→77</td><td>⏳ 排队</td></tr>
+    <tr><td>leverage@0.05/0.1/0.25</td><td>—</td><td>—</td><td>—</td><td>⏳ 排队</td></tr>
+    <tr><td>fps@0.05/0.1/0.25</td><td>—</td><td>—</td><td>—</td><td>⏳ 排队</td></tr>
+  </table>
+  <h3>rars@0.05 逐层级分析</h3>
+  <table>
+    <tr><th>层级</th><th>baseline</th><th>rars@0.05</th><th>Δ</th><th>题数</th></tr>
+    <tr><td>L1 识别</td><td>64.1%</td><td>46.2%</td><td class="delta-neg">−17.9pp</td><td>39</td></tr>
+    <tr><td>L2 测量</td><td>65.9%</td><td>58.5%</td><td class="delta-neg">−7.4pp</td><td>41</td></tr>
+    <tr><td>L3 推理</td><td>77.5%</td><td>50.0%</td><td class="delta-neg">−27.5pp</td><td>40</td></tr>
+  </table>
+  <div class="note">
+    <strong>关键发现</strong>：5% token 预算（308→15）下保留 74.7% 性能（51.67/69.17）。L3 推理受影响最大（−27.5pp）——hex 计数 / 延迟测量 / 毛刺检测等需要全波形信息的任务退化严重。L2 测量最鲁棒（−7.4pp）。11 题反而改善（token 选择器过滤了噪声/混淆视觉信息）。<br>
+    <strong>lost 32 / gained 11</strong>：lost 集中在 counter_hex(6) / cycle_count(8) / delay_measure(5) / rise_edge(3) / fall_edge(3)；gained 分散在 amplitude / duty / edge_count 等。
+  </div>
+  <div class="warn" style="margin-top:10px">
+    <strong>方案 F（HSPICE/FineSim）阻塞</strong>：MCP <code>run_code</code> 到 .75 沙盒超时（<code>Request timeout (150s) when calling http://10.129.32.75:8668/v1/run_code</code>）。.75 EDA 沙盒不响应——<strong>infra 失败</strong>（非能力结论）。Scheme F 暂时阻塞，待 .75 恢复后重试。
+  </div>
+</div>
+
 <!-- 12. 阻塞与下一步 -->
 <h2>12. 阻塞与下一步</h2>
 <div class="card">
@@ -857,7 +891,7 @@ tr:hover{background:rgba(88,166,255,0.06)}
 </div>
 
 <div class="footer">
-  Vision 线进展报告 · 生成于 2026-12-11 07:3x · v175（rars@0.05 进行中 40/120=45% · 重复进程已清理 · P8 GRPO 3-run eval 70.83%±0% · vs P7 p=0.0026 显著负 · 负结果照写 · 论文 P8 行回填 + clean compile ✅ · P7 targeted SFT 82.5%±0% 🎉 · McNemar vs P0 p=1.3e-5 ✅ · 全实验 P0-P8 闭合） ·
+  Vision 线进展报告 · 生成于 2026-12-11 07:4x · v176（rars@0.05=51.67% −17.5pp · 308→15 tokens · L3 −27.5pp 最重 · rars@0.1 进行中 · 方案 F 阻塞(.75超时) · P8 GRPO 3-run eval 70.83%±0% · vs P7 p=0.0026 显著负 · 负结果照写 · 论文 P8 行回填 + clean compile ✅ · P7 targeted SFT 82.5%±0% 🎉 · McNemar vs P0 p=1.3e-5 ✅ · 全实验 P0-P8 闭合） ·
   数据源：vision/waveform_vqa_bench/ + vision/vqa_tool/p5_runs/ + vision/vqa_tool/waveview_selftest/<br>
   遵守：负结果照写 · cheat_rate=0 · 跨口径不混比 · 证据三件套（口径+落盘+复现）
 </div>
@@ -1115,9 +1149,9 @@ tr:hover{background:rgba(88,166,255,0.06)}
     <tr><td>P6</td><td>论文回填 6_domain_rl.tex（P7 行 + 叙事更新）+ clean compile</td><td class="green">✅ 完成（P7 表行 + 叙事段 + Honest status 更新 · clean compile 0 undefined 0 error）</td><td>—</td></tr>
     <tr><td>P7</td><td><strong>P8 GRPO（shaped reward / 从 P7 继续）</strong></td><td class="green">✅ <strong>3-run eval 完成（70.83%±0% · vs P7 p=0.0026 显著负 · vs P0 p=0.200 NS · 负结果照写）</strong></td><td>—</td></tr>
     <tr><td>P8</td><td>论文更新 6_domain_rl.tex（P8 GRPO 负结果行）+ clean compile</td><td class="green">✅ 完成（P8 表行 + 叙事段 + Honest status 更新 · clean compile 0 undefined 0 error）</td><td>—</td></tr>
-    <tr><td>P9</td><td>token 选择器实验（research 日报 12-10: arXiv:2612.13312）</td><td class="yellow">🔄 <strong>baseline 完成</strong>（69.17% 纯 VQA · 83/120）· rars@0.05 进行中 40/120=45% · ⚠️ 重复进程已清理 · ⚠️ 纯 VQA 口径 ≠ P7 eval 82.5%</td><td>—</td></tr>
+    <tr><td>P9</td><td>token 选择器实验（research 日报 12-10: arXiv:2612.13312）</td><td class="yellow">🔄 <strong>baseline 完成</strong>（69.17% 纯 VQA · 83/120）· <strong>rars@0.05 完成</strong>（51.67% · −17.5pp · 308→15 tokens · L3 −27.5pp 最重）· rars@0.1 进行中 · ⚠️ 方案 F 阻塞（.75 沙盒超时）</td><td>—</td></tr>
   </table>
-  <div class="note"><strong>总结</strong>：三阶段任务（评测集构建 → 基线评测 → 效果提升）<strong>全部闭合</strong>。核心发现：合成 SFT 主导（+64.2pp），六适配臂无一显著超越 SFT（4 显著负 / 2 NS），<strong>P6 合并训练 76.67% ± 0% 首次显著超越 P0（p=0.000621）</strong>。<strong>🎉 P7 targeted SFT 82.5% ± 0% 再创新高</strong>——McNemar vs P0 p=1.3e-5 高度显著 ✅。距 Oracle 87.50% 仅剩 5pp gap。<strong>✅ P8 GRPO 3-run eval 完成</strong>（70.83%±0% · vs P7 p=0.0026 显著负 · vs P0 p=0.200 NS · <strong>负结果照写</strong>）。<strong>✅ P8 论文回填完成</strong>（P8 行 + 叙事 + Honest status · clean compile 0 undefined 0 error）。<strong>🔄 token 选择器实验</strong>（baseline 完成 69.17% 纯 VQA · rars@0.05 进行中 40/120=45% · 重复进程已清理 · ⚠️ 纯 VQA 口径 ≠ P7 eval 82.5%）。下一步：token 选择器结果 → 方案 A/F 升级。</div>
+  <div class="note"><strong>总结</strong>：三阶段任务（评测集构建 → 基线评测 → 效果提升）<strong>全部闭合</strong>。核心发现：合成 SFT 主导（+64.2pp），六适配臂无一显著超越 SFT（4 显著负 / 2 NS），<strong>P6 合并训练 76.67% ± 0% 首次显著超越 P0（p=0.000621）</strong>。<strong>🎉 P7 targeted SFT 82.5% ± 0% 再创新高</strong>——McNemar vs P0 p=1.3e-5 高度显著 ✅。距 Oracle 87.50% 仅剩 5pp gap。<strong>✅ P8 GRPO 3-run eval 完成</strong>（70.83%±0% · vs P7 p=0.0026 显著负 · vs P0 p=0.200 NS · <strong>负结果照写</strong>）。<strong>✅ P8 论文回填完成</strong>（P8 行 + 叙事 + Honest status · clean compile 0 undefined 0 error）。<strong>🔄 token 选择器实验</strong>（baseline 69.17% 纯 VQA · <strong>rars@0.05=51.67% −17.5pp（308→15 tokens · L3 −27.5pp 最重 · 保留 74.7% 性能）</strong>· rars@0.1 进行中 · ⚠️ 方案 F 阻塞：.75 沙盒超时）。下一步：token 选择器结果 → 方案 A/F 升级（待 .75 恢复）。</div>
 </div>
 
 <div class="card">

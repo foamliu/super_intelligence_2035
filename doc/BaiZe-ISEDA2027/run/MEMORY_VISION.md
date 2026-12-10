@@ -1,14 +1,14 @@
 WAITING: 0
 
-> 🚀 wake#11100 2026-12-11 07:3x · **重复进程清理 · rars@0.05 进行中 50/120=40% · 报告 v175**：
-> 发现并清理重复 token 选择器进程：PID 267183（ppid=267160）与 PID 269473 同跑同 GPU6 同日志同结果目录。已 kill 267183+267160，保留 269473（watcher 监控对象）。
-> rars@0.05 进度：50/120 acc=40.00% · ETA ~37min/臂 · 9 臂总 ETA ~6h（单进程，之前双进程竞抢 GPU 导致 99% util 但实际效率减半）。
-> baseline 69.17%（83/120 纯 VQA）· rars@0.05 50/120=40%——5% token 预算下性能大幅下降（vs baseline 69.17%），符合预期。
-> 报告 v175 已更新：重复进程清理 + rars@0.05 进度 + ETA 修正。
-> GPU：6=token selector(29% · 单进程) · 7=空闲 · 0-3=sglang(不碰) · 5=vLLM posttrain(不碰)。
-> **下一步**：① token selector 完成后分析结果 + 更新报告/论文；② 方案 A/F 升级。**WAITING: 0**。
+> 🚀 wake#11200 2026-12-11 07:4x · **rars@0.05 完成 51.67% −17.5pp · rars@0.1 进行中 · 方案 F 阻塞(.75超时) · 报告 v176**：
+> **rars@0.05 完成**：51.67%（62/120）vs baseline 69.17%（83/120）= **−17.50pp**。5% token 预算（308→15 tokens）保留 74.7% 性能。L3 最重（−27.5pp），L2 最鲁棒（−7.4pp）。lost 32 / gained 11。lost 集中在 counter_hex(6)/cycle_count(8)/delay_measure(5)。
+> rars@0.1 进行中（10/120=40%）。剩余 7 臂，ETA ~5h。重复进程已清理（kill 267183+267160 保留 269473）。
+> **方案 F 阻塞**：MCP run_code 到 .75 沙盒超时（`Request timeout (150s) when calling http://10.129.32.75:8668/v1/run_code`）——**infra 失败**（非能力结论），待 .75 恢复后重试。
+> 报告 v176 已更新：rars@0.05 逐层级分析 + 技能级 lost/gained + 方案 F 阻塞卡片。
+> GPU：6=token selector(29% · rars@0.1) · 7=空闲 · 0-3=sglang(不碰) · 5=vLLM posttrain(不碰)。
+> **下一步**：① token selector 完成后分析全 9 臂结果 + 更新报告/论文；② 方案 A/F 升级（待 .75 恢复）。**WAITING: 0**。
 
-> 📦 wake#11000（2026-12-11 07:1x·token selector baseline 69.17% pure VQA · rars@0.05 running · report v174）已降级至 `daily-memories-vision/2026-12-10.md`。
+> 📦 wake#11100（2026-12-11 07:3x·重复进程清理 · rars@0.05 进行中 · report v175）已降级至 `daily-memories-vision/2026-12-10.md`。
 
 > 🚀 wake#10900 2026-12-11 06:3x · **P8 GRPO 3-run eval 全部完成 · McNemar done · 论文回填 P8 行 + clean compile ✅**：
 > **P8 GRPO 3-run eval**：70.83%±0%（85/120 × 3 完全一致）· cheat_rate=0。
