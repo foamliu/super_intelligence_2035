@@ -1,7 +1,6 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-10 16:39:17)
 <!-- HEALTH: Phase 0 DONE (report 36ef9e7c91). Phase 1 Qiming batch 200 RUNNING: 58/200 done (55 non-empty + 3 ability_fail), 86.9M tokens. 3 workers all healthy (W1 personal 9108 PID 3179291 ~5.7h + W2 project 9100 PID 2610857 ~56min + W3 project 9101 PID 2644215 ~56min). All gateways HTTP 200, no 429. All 3 workers on same case (translate_url django, duplicate — known issue, write safety prevents bad overwrite). Last prediction 16:30. ETA ~23:30 (3 arms daytime, ~20/h effective → 18:30 scale to 7 arms speeds up). Next: monitor → 18:30 scale → 200/200 → eval → 10×200 report. -->
 ```
 PHASE:        Phase 1 Qiming batch 200 running (58/200 done, 3 workers healthy)
