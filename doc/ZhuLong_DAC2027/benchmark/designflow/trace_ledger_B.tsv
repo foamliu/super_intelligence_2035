@@ -2118,12 +2118,14 @@ a36vu					parked		2026-12-03 13:05	r1745: a36vu real session (39msgs) = Aether v
 1796277355307_gketi	joeyl	hfeg0pkn002	302	spice_sim	parked		2026-12-09 23:08	dup sibling of 6umg5 (same joeyl ULVT delvto netlist-edit task)
 1796380721362_03999					parked		2026-12-10 01:47	r2232: trace evaporated (scan 20261207 stale 3d); ssh hfeg0plg74/49/36/pkn004 find *03999* = 0 on all 4 hosts (sessions dir shows other files); same evaporation as omzbr/wellesc; e0030760 rtl:1400+hspice:1244 mixed, hspice high but rtl dominant; unclaimable
 1796029251159_wyyjf					parked		2026-12-10 09:14	r2238 peek: alan17z ibis-extract skill session, env-coupled (/rundata/SIPI hspice queue LPDDR6 source), not self-contained-reframable
-1796195961396_ow9iy	alan17z	hfhds201	104	spice_sim	case	EDA-Eval-DesignFlow-ZqCalibCodeSelectProduce-001	2026-12-10 19:57	r2233 override r2238 park: reframe=Stage3-only (.mt0 parse->code select->corner gen) is pure Python L1, NOT env-coupled (full pipeline w/LSF/t2b was parked but sub-task portable)
+1796195961396_ow9iy	alan17z	hfhds201	104	spice_sim	case	EDA-Eval-DesignFlow-ZqCalibCodeSelectProduce-001	2026-12-10 21:22	r2233 override r2238 park: reframe=Stage3-only (.mt0 parse->code select->corner gen) is pure Python L1, NOT env-coupled (full pipeline w/LSF/t2b was parked but sub-task portable)
 1796383032153_inml5	mingyu1l	hfeg0plg75	160	spice_sim	parked		2026-12-10 09:14	r2238 peek: mingyu1l /proj/drdxq sim debug+iteration 393msg, env-coupled sprawling, not self-contained
 1795836656486_8pwji	e0039396	hfeg0pkn003	36	spice_sim	parked		2026-12-10 19:40	near-dup of EDA-Eval-DesignFlow-OcsaSweepDeckGen-001 (same user e0039396 same OCSA sweep task, existing case from sibling session 2lqjn@hfeg0pkn002 is comprehensive 18-cond); fixed existing case metadata gaps instead
-1796536649338_0e4rq	shanmei	hfeg0pkn005	30	spice_sim	claimed		2026-12-10 12:00	
+1796536649338_0e4rq	shanmei	hfeg0pkn005	30	spice_sim	case	EDA-Eval-DesignFlow-SimOrchPvtQueueProduce-001	2026-12-10 21:47	
 1796362601430_5jdy8					case	EDA-Eval-DesignFlow-WeakcellModelIncSwapProduce-001	2026-12-10 12:40	
 1796090242633_qss7u.messages.json	dsgao	hfeg0pkn005	285	spice_sim	case	EDA-Eval-DesignFlow-RaLatchMeasPipelineProduce-001	2026-12-10 14:00	r2244 forge: RA-latch PVT meas 后处理流水线 produce (split/analyze/spread/fix-trig); 12 conds + §4.9 三假全FAIL; ref golden PASS, negative_selftest 4/4 REJECT; A不可行(FSDB/prod perm-denied)→synth_mt0; 1-trace-1-case OK (qss7u fresh, 无 sibling)
 1796624075681_26yac.messages.json	weiyue	hfeg0plg79	244	characterization	case	EDA-Eval-DesignFlow-McVtgmDeckGenProduce-001	2026-12-10 21:06	
 1796349313459_36vy2.messages.json	rachely	hfeg0plg94	30	spice_sim	claimed		2026-12-10 17:26	
 1796088334787_ri1m4.messages.json	zlhou	hfeg0plg53	49	spice_sim	claimed		2026-12-10 18:50	
+1796024448800_o73uq.messages.json	e0044979	hfeg0plg79	31	spice_sim	case	EDA-Eval-DesignFlow-SramTrimCfgParityVerifyProduce-001	2026-12-10 21:19	r2237: config-default-resolution parity verifier (sram_trim_C simple vs full cfg, EDGE_COUNT threshold defaulting), pure Python L1 produce; o73uq trace e0044979@hfeg0plg79 spectre:324+hspice:1 spice_sim
+1796722365282_hscd7.messages.json	weiyue	hfeg0plg79	694	spice_sim	claimed		2026-12-10 21:20	
