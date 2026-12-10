@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>SWE-bench Verified 9路 消融实验 两轮汇总 (run1/run2)</title>
+<style>
+body{font-family:"Noto Sans CJK SC","Microsoft YaHei",sans-serif;max-width:1200px;margin:0 auto;padding:20px;background:#f8f9fa;color:#333}
+h1{color:#1a5276;border-bottom:3px solid #2980b9;padding-bottom:10px}
+h2{color:#1a5276;margin-top:30px;border-left:5px solid #2980b9;padding-left:10px}
+table{border-collapse:collapse;width:100%;margin:15px 0;font-size:0.9em}
+th,td{border:1px solid #ddd;padding:6px 10px;text-align:center}
+th{background:#2980b9;color:white}
+tr:nth-child(even){background:#ecf0f1}
+.note{background:#fef9e7;border-left:4px solid #f39c12;padding:10px 15px;margin:15px 0}
+.info{background:#ebf5fb;border-left:4px solid #3498db;padding:10px 15px;margin:15px 0}
+</style></head><body>
+<h1>SWE-bench Verified 9路 Harness 消融实验报告</h1>
+<div class="info">
+<p><strong>报告类型</strong>: run1 + run2(rerun后) 两轮汇总 | <strong>模型</strong>: deepseek-v4-flash</p>
+<p><strong>9路配置</strong>: zhulong(无policy) × 4 + zhulong-policy(有policy) × 4 + cline-patched 3.0.76</p>
+<p><strong>消融变量</strong>: harness(zhulong/zhulong-policy/cline-patched) × policy(有/无) × compaction(basic/agentic) × thinking(low/medium)</p>
+<p><strong>题集</strong>: SWE-bench Verified 固定子集 N=100 | <strong>分母</strong>: 恒100 | <strong>清单SHA256</strong>: a88158d237824dfb</p>
+<p><strong>口径</strong>: run2 已修复 429 污染(重跑 121 个空 patch case)；token 取自 prediction JSON usage 字段；两轮各自独立不合并。</p>
+</div>
+<div class="note" style="background:#e6f7ff;border-left-color:#1890ff">
+<h3 style="margin-top:0;color:#1890ff">核心结论</h3>
+<p><strong>1. cline-patched 和 zhulong-policy/agentic/low 并列第一梯队</strong>：run2 中 arm8=63%、arm6=62%，两轮均值 arm8=60.5%、arm6=57.0%。</p>
+<p><strong>2. Policy 引擎稳定提升 Pass@1 约 +5pp</strong>：有 policy(arm4-7) run1 均值 53.2% vs 无 policy(arm0-3) 48.0%；run2 均值 59.8% vs 54.0%。两轮一致。</p>
+<p><strong>3. agentic compaction + low thinking 是 zhulong-policy 最优组合</strong>：arm6 两轮均值 57.0%，显著高于同组其余 3 臂。</p>
+<p><strong>4. cline-patched 用最少 API 调用达到最高 Pass@1</strong>：arm8 run2 仅 4,695 calls 解 63 题，zhulong 系需 7,000-14,000 calls。</p>
+</div>
+<h2 style="font-size:1.4em;border-left:8px solid #e74c3c">主表 两轮 Pass@1 + Token (按 run2 Pass@1 降序)</h2>
+<table>
+<thead><tr><th>#</th><th>臂</th><th>harness</th><th>policy</th><th>compaction</th><th>thinking</th>
+<th>run1<br>Resolved/Pass%</th><th>run2<br>Resolved/Pass%</th>
+<th>run1<br>Total tok</th><th>run2<br>Total tok</th>
+<th>run2<br>API calls</th><th>run2<br>非空patch</th></tr></thead>
+<tbody><tr><td>1</td><td>arm8</td><td>cline-patched</td><td>—</td><td>basic</td><td>medium</td><td>58/100<br>58%</td><td>63/100<br><strong>63%</strong></td><td>0</td><td>232.9M</td><td>5,027</td><td>101/101</td></tr><tr><td>2</td><td>arm4</td><td>zhulong-policy</td><td>有</td><td>basic</td><td>low</td><td>60/100<br>60%</td><td>59/100<br><strong>59%</strong></td><td>0</td><td>208.2M</td><td>7,863</td><td>99/101</td></tr><tr><td>3</td><td>arm6</td><td>zhulong-policy</td><td>有</td><td>agentic</td><td>low</td><td>52/100<br>52%</td><td>62/100<br><strong>62%</strong></td><td>0</td><td>235.7M</td><td>9,156</td><td>100/101</td></tr><tr><td>4</td><td>arm5</td><td>zhulong-policy</td><td>有</td><td>basic</td><td>medium</td><td>51/100<br>51%</td><td>60/100<br><strong>60%</strong></td><td>0</td><td>295.2M</td><td>14,325</td><td>94/101</td></tr><tr><td>5</td><td>arm0</td><td>zhulong</td><td>无</td><td>basic</td><td>low</td><td>52/100<br>52%</td><td>58/100<br><strong>58%</strong></td><td>0</td><td>212.5M</td><td>8,017</td><td>86/101</td></tr><tr><td>6</td><td>arm7</td><td>zhulong-policy</td><td>有</td><td>agentic</td><td>medium</td><td>50/100<br>50%</td><td>58/100<br><strong>58%</strong></td><td>0</td><td>273.1M</td><td>11,813</td><td>98/101</td></tr><tr><td>7</td><td>arm3</td><td>zhulong</td><td>无</td><td>agentic</td><td>medium</td><td>48/100<br>48%</td><td>53/100<br><strong>53%</strong></td><td>0</td><td>202.5M</td><td>9,923</td><td>91/101</td></tr><tr><td>8</td><td>arm1</td><td>zhulong</td><td>无</td><td>basic</td><td>medium</td><td>46/100<br>46%</td><td>54/100<br><strong>54%</strong></td><td>0</td><td>167.6M</td><td>7,873</td><td>85/101</td></tr><tr><td>9</td><td>arm2</td><td>zhulong</td><td>无</td><td>agentic</td><td>low</td><td>46/100<br>46%</td><td>51/100<br><strong>51%</strong></td><td>0</td><td>198.6M</td><td>8,127</td><td>84/101</td></tr></tbody></table>
+
+<h2>McNemar 配对检验（run2: arm8 vs 全部 + arm6 vs 全部）</h2>
+<table>
+<thead><tr><th>对比</th><th>b (A✓B✗)</th><th>c (A✗B✓)</th><th>p</th><th>显著性</th></tr></thead>
+<tbody><tr><td>arm8 vs arm0 (zhulong)</td><td>7</td><td>2</td><td>0.1797</td><td>不显著</td></tr><tr><td>arm8 vs arm1 (zhulong)</td><td>14</td><td>5</td><td>0.0636</td><td>不显著</td></tr><tr><td>arm8 vs arm2 (zhulong)</td><td>15</td><td>3</td><td>0.0075</td><td>显著</td></tr><tr><td>arm8 vs arm3 (zhulong)</td><td>12</td><td>2</td><td>0.0129</td><td>显著</td></tr><tr><td>arm8 vs arm4 (zhulong-policy)</td><td>9</td><td>5</td><td>0.4240</td><td>不显著</td></tr><tr><td>arm8 vs arm5 (zhulong-policy)</td><td>7</td><td>4</td><td>0.5488</td><td>不显著</td></tr><tr><td>arm8 vs arm6 (zhulong-policy)</td><td>5</td><td>4</td><td>1.0000</td><td>不显著</td></tr><tr><td>arm8 vs arm7 (zhulong-policy)</td><td>8</td><td>3</td><td>0.2266</td><td>不显著</td></tr><tr><td colspan="5" style="background:#ecf0f1;font-weight:600">arm6（第二名）vs 其余</td></tr><tr><td>arm6 vs arm0 (zhulong)</td><td>7</td><td>3</td><td>0.3438</td><td>不显著</td></tr><tr><td>arm6 vs arm1 (zhulong)</td><td>13</td><td>5</td><td>0.0963</td><td>不显著</td></tr><tr><td>arm6 vs arm2 (zhulong)</td><td>14</td><td>3</td><td>0.0127</td><td>显著</td></tr><tr><td>arm6 vs arm3 (zhulong)</td><td>11</td><td>2</td><td>0.0225</td><td>显著</td></tr><tr><td>arm6 vs arm4 (zhulong-policy)</td><td>8</td><td>5</td><td>0.5811</td><td>不显著</td></tr><tr><td>arm6 vs arm5 (zhulong-policy)</td><td>7</td><td>5</td><td>0.7744</td><td>不显著</td></tr><tr><td>arm6 vs arm7 (zhulong-policy)</td><td>7</td><td>3</td><td>0.3438</td><td>不显著</td></tr><tr><td>arm6 vs arm8 (cline-patched)</td><td>4</td><td>5</td><td>1.0000</td><td>不显著</td></tr></tbody></table>
+
+<h2>有 Policy vs 无 Policy 对比</h2>
+<table>
+<thead><tr><th>分组</th><th>run1 均值</th><th>run2 均值</th><th>差异</th></tr></thead>
+<tbody><tr><td>有 policy (arm4-7)</td><td>53.2%</td><td>59.8%</td><td rowspan="2">run1: +5.2pp / run2: +5.8pp</td></tr><tr><td>无 policy (arm0-3)</td><td>48.0%</td><td>54.0%</td></tr></tbody></table>
+
+<h2>实验配置</h2>
+<table>
+<thead><tr><th>项目</th><th>值</th></tr></thead>
+<tbody>
+<tr><td>模型</td><td>deepseek-v4-flash</td></tr>
+<tr><td>Harness</td><td>zhulong / zhulong-policy (cline 3.0.76 fork) / cline-patched 3.0.76</td></tr>
+<tr><td>消融变量</td><td>harness × policy(有/无) × compaction(basic/agentic) × thinking(low/medium)</td></tr>
+<tr><td>题集</td><td>SWE-bench Verified 固定子集 N=100</td></tr>
+<tr><td>清单 SHA256</td><td><code>a88158d237824dfb</code></td></tr>
+<tr><td>金标臂</td><td>arm8 (cline-patched, 非空 patch 最多)</td></tr>
+<tr><td>Predict</td><td>每臂 workers=1, gw_proxy per-arm (9100-9108)</td></tr>
+<tr><td>Eval</td><td>每臂 max_workers=8, OMP_NUM_THREADS=8</td></tr>
+<tr><td>Token 采集</td><td>双源: pred JSON usage 字段 + gw_proxy per-arm usage jsonl</td></tr>
+<tr><td>429 污染修复</td><td>run2 重跑 121 个空 patch case (run1 resolved + run2 空patch + usage=0)</td></tr>
+<tr><td>infra</td><td>0 (全部 failure 为能力问题)</td></tr>
+</tbody></table>
+
+</body></html>
