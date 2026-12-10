@@ -33,7 +33,7 @@ CWD="$SCRIPT_DIR"
 GIT_ROOT="$(git -C "$SCRIPT_DIR" rev-parse --show-toplevel 2>/dev/null || echo '/nas_train/app.e0031982/code/super_intelligence_2035')"
 REL="doc/BaiZe-ISEDA2027/run"
 
-MODEL="agi/glm-5.2"                 # 编排模型（.29 opencode config 的 provider 名 = agi；.12 是 agi-gateway，pretrain/data 在 .12 跑用 agi-gateway/glm-5.2）
+MODEL="agi/deepseek-v4-pro-cloud"                 # 编排模型（.29 opencode config 的 provider 名 = agi；.12 是 agi-gateway，pretrain/data 在 .12 跑用 agi-gateway/glm-5.2）
 # 🔑 key 不再传命令行：opencode 从 ~/.config/opencode/opencode.json 的 agi provider 读
 #    （该 provider 的 apiKey 与原 CLINE_KEY 同值，2026-12-05 冒烟测试通过）
 
