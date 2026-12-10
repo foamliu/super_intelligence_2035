@@ -1,5 +1,19 @@
 # BAIZE_PRETRAIN_2B_TASK.md
 
+> ## 🔴 用户令 · 2026-12-10（追加）· **修复 s2_training_health_check 报告：图表改内联 SVG**
+>
+> **问题**：`reports/s2_training_health_check_zh.html` 的图表显示为白板——报告依赖 CDN 的 Chart.js（`<script src="https://cdn.jsdelivr.net/...">`），在无网络环境下无法加载，`<canvas>` 空白。
+>
+> **任务**：把报告中的 3 个图表（lossChart / gradChart / lrChart）从 `<canvas>` + Chart.js 改成**内联 SVG**，不依赖任何外部资源。
+>
+> **要求**：
+> 1. 用纯 Python 生成内联 SVG（`<svg>` 标签直接嵌入 HTML），不依赖 JS 库。
+> 2. 图表内容不变：loss 趋势图 / grad norm 趋势图 / LR schedule 图。
+> 3. SVG 包含坐标轴、标签、数据线、标题，自包含在 HTML 文件中。
+> 4. 原地覆盖 `reports/s2_training_health_check_zh.html`。
+>
+> **WAITING=0**：立即执行。
+
 > ## 🔴 用户令 · 2026-12-10 · **检查 S2 以来训练指标是否正常**
 >
 > **背景**：L1 连续下降（420k 59.38% → 430k 56.38% → 440k 54.75%），需确认训练本身是否健康。S2 从 iter 350k 起跑（9src/120shard + cursor offset），当前 iter ~441k。
