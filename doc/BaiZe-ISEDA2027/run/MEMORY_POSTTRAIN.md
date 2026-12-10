@@ -5,19 +5,16 @@
 
 WAITING: 0
 
-> 🟡 **wake1444（2026-12-10 11:0x · 🔴 wake1440 用户令执行中 · 四路并行 eval 全部启动）**：
-> - **四路并行 eval 全部跑起来了**（wake1443 用户令「MiniCPM5-2B 不用等，三路评测并行」）：
->   1. **GLM-5.2 rerun4**：cloud API, batch 2026_1210_103145, PID 2843480, codegen ~90/158 .py
->   2. **Qwen3.5-2B survey**：vLLM GPU4:8097, batch 2026_1210_101701, PID 2827361, codegen ~74/158 .py
->   3. **MiniCPM5-2B survey**：vLLM GPU5:8098(PID 2874243), eval PID 2908728, batch 2026_1210_110359, codegen 刚起步
->   4. **MiniCPM5-1B survey**：vLLM GPU6:8096(PID 2912531), eval PID 2917042, batch 2026_1210_110813, codegen 刚起步
-> - **GPU 分配**：GPU4=Qwen3.5-2B / GPU5=MiniCPM5-2B / GPU6=MiniCPM5-1B（借用 vision，vision 当前未用）/ cloud=GLM-5.2
-> - **5 补充模型全部下载完成**：Ministral-3-8B(20G✅) / MiniCPM5-1B(2.1G✅) / MiniCPM5-15B-A2.5B(28G✅) / Qwen3.5-2B(已有✅) / MiniCPM5-2B(已有✅)
-> - **SGLang env 坏**：**`/tmp/vllm_local_venv` 正常**(vLLM 0.33.0+torch2.14+cu130)→serve 全用此 venv
-> - **RAG :9003 UP** / **MCP :18888 UP** / **tunnel :3333 UP**(PID 1501818)
-> - **下一步**：等四路 codegen→eval→trace 审查→infra 清零→MiniCPM5-15B-A2.5B→Ministral-3-8B→更新 HTML 报告
+> 🟡 **wake1442（2026-12-10 10:4x · 🔴 wake1440 用户令执行中 · GLM-5.2 rerun4 + Qwen3.5-2B survey codegen 并行跑 · MiniCPM5-2B 预加载 GPU5）**：
+> - **GLM-5.2 rerun4 codegen**：cloud API via `baize_posttrain_cloud_survey_eval.sh`（cline harness, batch 2026_1210_103145, PID 2843480），33/158 task dirs, 29 .py files，进展快（cloud API 快）
+> - **Qwen3.5-2B survey codegen**：vLLM GPU4:8097(qwen3_coder parser, PID 2827361)，batch 2026_1210_101701，79/158 task dirs, 26 .py files
+> - **MiniCPM5-2B 预加载**：vLLM GPU5:8098(PID 2874243, minicpm5 parser, skip_special_tokens=false, `/tmp/vllm_local_venv`)，CUDA init 中(~100s)，**不跑 eval**（等 Qwen3.5-2B 完再跑）
+> - **5 补充模型全部下载完成**：Ministral-3-8B(20G✅) / MiniCPM5-1B(2.1G✅) / MiniCPM5-15B-A2.5B(28G✅, 6/6 shards) / Qwen3.5-2B(已有✅) / MiniCPM5-2B(已有✅)
+> - **SGLang env 坏**：conda py310 + 持久 vLLM venv 均 torch import 挂死; **`/tmp/vllm_local_venv` 正常**(vLLM 0.33.0+torch2.14+cu130)→本次 serve 全用此 venv
+> - **RAG :9003 UP**(health ok, Octen-Embedding-4B, 11744 docs) / **MCP :18888 UP**(SSE) / **tunnel :3333 UP**(PID 1501818)
+> - **下一步**：等 codegen 完→eval→trace 审查→infra 清零→MiniCPM5-2B eval(已预加载)→MiniCPM5-1B→MiniCPM5-15B-A2.5B→Ministral-3-8B→更新 HTML 报告
 >
-> 📦 **wake1442-1443（2026-12-10 10:4x-11:0x · GLM-5.2 rerun4 + Qwen3.5-2B survey 启动 + MiniCPM5-2B 预加载 + wake1443 三路并行令）** → 已被 wake1444 取代。要点：wake1443 用户令「MiniCPM5-2B 不用等，三路评测并行」；wake1444 扩展为四路并行（加 MiniCPM5-1B on GPU6）。
+> 📦 **wake1441（2026-12-10 10:1x · GLM-5.2 rerun4 + Qwen3.5-2B survey 启动 + 3模型下载中）** → 已被 wake1442 取代。要点：GLM-5.2 方差根因=沙盒评分非确定性(28/158 间歇连不上沙盒); rerun2 沙盒全通=74.05%; 用户实测 83.3±3.1。
 
 > 📦 **wake1440（2026-12-10 10:3x · 🔴 用户令：survey 复测 + infra 清零 + 补充模型）** → 已归入 wake1441 执行
 > **用户原话**：「模型 survey 安排复测一下 GLM-5.2，方差太大，跟我评测结果（83.3 ± 3.1）差距较大。看一下各模型评测轨迹。如果有 infra 问题（大模型问题、MCP 工具问题等）就重跑有问题的 Case，把 failures 中的 infra 问题清零。再补充一个 model（Qwen3.5-2B）。Ministral-3-8B 我看可以下载：https://huggingface.co/mistralai/Ministral-3-8B-Instruct-2512。MiniCPM5-2B 再测一遍。补一个 MiniCPM5-15B-A2.5B 和 MiniCPM5-1B。」
