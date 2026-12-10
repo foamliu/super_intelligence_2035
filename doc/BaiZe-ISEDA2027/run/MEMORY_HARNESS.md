@@ -1,16 +1,32 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 1
-<!-- HEALTH: 2026-12-10 23:49: 10×100 predict 989/1000=arm0=100 DONE arm1=89 arm2=100 DONE arm3-9=100 DONE. 11剩(全arm1=1astropy 8872+10django). 23:32:22后17min无新增(2worker各占慢题django-11451已21.4min/astropy-8872已17.3min,均<1800s超时,子进程CPU 2.2%/2.4%未卡死).⇒ETA点估计≈00:15 Dec11,乐观00:10/悲观01:00. 无429风暴/无infra. 证据B1/B2/B3/B5本轮23:49复扫原样GREEN(arm4-7 audit=100/100+plugin.ready=100+run_commands attempt=0, arm8=0, B3源码constants.ts:15+runtime.ts:43+definitions.ts:326+index.ts:112/1414已复核) + B6追溯式 + B4 TODO等predict收口, 全落盘 policy_evidence_10x100.json(23:49更新). gate仍PARTIAL — PILOT/CONFIG-DRIFT. 不打断predict,只读监测. -->
+<!-- HEALTH: 2026-12-10 23:56: 10×100 predict 989/1000=arm0=100 DONE arm1=89 arm2=100 DONE arm3-9=100 DONE. 11剩(全arm1=1astropy 8872+10django). 23:32:22后24min无新增(2worker各占慢题django-11451已27.2min/astropy-8872已23.2min,均<1800s超时,子进程CPU 2.2%/2.3%未卡死).⇒ETA点估计≈00:15 Dec11,乐观00:10(django-11451~23:58触1800s)/悲观01:00. 无429风暴/无infra. 证据B1/B2/B3/B5本轮23:56复扫原样GREEN(arm4-7 zhulong_policy audit=100×4共400全refer doubao10x100+plugin.ready+run_commands attempt=0+deny>0, arm8 audit=0[cline_policy 393个全旧run1/run2,0个refer doubao10x100], B3源码agent-policy-engine/index.ts:112 RAW_SHELL_TOOLS含run_commands+:1414硬编码deny+helpers.ts:133/tool-utils.ts:16已复核) + B6追溯式 + B4 TODO等predict收口, 全落盘 policy_evidence_10x100.json(23:56更新). gate仍PARTIAL — PILOT/CONFIG-DRIFT. 不打断predict,只读监测. -->
 <!-- ⚠️ 历史 policy 口径作废（2026-12-10）：arm4-7 修复前 policy 引擎未加载(轴1,缺 CLINE_REQUIRED_PLUGINS)、arm8 误带 policy(轴2)。run3/run1/run2 的 policy 结论全部作废，已加 INVALID 水印。以 10×100 修复后重跑为准。RCA: reports/report_harness_policy_config_rca_zh.html -->
 ```
-PHASE:        Phase 3 · 10×100 doubao-pro predict running (989/1000) + 22:0x用户令已交付 (wake1220)
+PHASE:        Phase 3 · 10×100 doubao-pro predict running (989/1000) + 22:0x用户令已交付 (wake1221)
 已完成:       Step1 kill · Step2 policy fix · Step3 predict · RCA v1/v2 · 防再犯①-⑤ · 报ETA+证据B1-B6(落盘policy_evidence_10x100.json) · arm9崩溃修复(errors=replace)+重启
-当前动作:     wake1220 23:49: 只读监测predict(989/1000,11剩)+复扫B1/B2/B3/B5确认GREEN。T实测23:49:31=arm0=100 DONE arm1=89 arm2=100 DONE arm3-9=100 DONE。23:32:22后17min无新增(2worker各占慢题django-11451已21.4min/astropy-8872已17.3min,均<1800s超时,子进程2.2%/2.4%未卡死)。arm1唯一瓶颈11剩(1astropy 8872运行中+10django 11451运行中/11477/11490/11532/11551/11555/11603/11728/11734/11740)⇒ETA点估计≈00:15 Dec11,乐观00:10(django-11451~23:58触1800s+astropy-8872~00:02收口后9django~3min/条/2worker)/悲观01:00(再出慢题)。无429风暴/无infra。证据B1/B2/B3/B5本轮复扫原样GREEN(arm4-7 audit=100/100+plugin.ready=100+run_commands attempt=0, arm8=0, B3源码constants.ts:15+runtime.ts:43+definitions.ts:326+index.ts:112/1414已复核)+B6追溯式+B4 TODO(等predict收口),policy_evidence_10x100.json 23:49已更新ETA。
+当前动作:     wake1221 23:56: 只读监测predict(989/1000,11剩)+复扫B1/B2/B3/B5确认GREEN。T实测23:56:23=arm0=100 DONE arm1=89 arm2=100 DONE arm3-9=100 DONE。23:32:22后24min无新增(2worker各占慢题django-11451已27.2min/astropy-8872已23.2min,均<1800s超时,子进程2.2%/2.3%未卡死)。arm1唯一瓶颈11剩(1astropy 8872运行中+10django 11451运行中/11477/11490/11532/11551/11555/11603/11728/11734/11740)⇒ETA点估计≈00:15 Dec11,乐观00:10(django-11451~23:58触1800s)/悲观01:00(再出慢题)。无429风暴/无infra。证据B1/B2/B3/B5本轮复扫原样GREEN(arm4-7 zhulong_policy audit=100×4共400全refer doubao10x100, arm8 audit=0[cline_policy 393个全旧run1/run2], B3源码agent-policy-engine/index.ts:112 RAW_SHELL_TOOLS含run_commands+:1414硬编码deny+helpers.ts:133/tool-utils.ts:16已复核)+B6追溯式+B4 TODO(等predict收口),policy_evidence_10x100.json 23:56已更新ETA。
 下一步:       predict收口(arm1为最后) → B4 case级负例(起1臂去CLINE_REQUIRED_PLUGINS贴ABORT) → bash eval_doubao_10x100.sh → gen_report → PARTIAL→VERIFIED → commit+push
 阻塞:         无（B4 case级负例等 predict 收口；predict 不打断）
 ERROR_COUNT:  0
 ```
+
+## wake1221 23:56 · 只读监测 predict 989/1000 + 复扫 B1/B2/B3/B5
+
+- 只读监测，不打断 predict。T 实测 23:56:23：arm0=100 DONE arm1=89 arm2=100 DONE arm3-9=100 DONE ⇒ 989/1000，11 剩（全在 arm1）。命令 `ls swebench_verified_full/predictions_ablate_{a}_doubao10x100/*__*__*.json | wc -l`（arm9 目录名 `predictions_ablate_arm9_doubao10x100`）。
+- **本轮新进展**：无新增（23:32:22 后 24min 0 文件）。2 worker 仍各占同一对慢题：django-11451（run_single etime 27:15 ≈1635s）+ astropy-8872（etime 23:11 ≈1391s），均 <1800s 超时，bun 子进程 2.2%/2.3% CPU 未卡死。
+- **剩余精确清单（仅 arm1=11）**：1 astropy（8872 运行中）+ 10 django（11451 运行中/11477/11490/11532/11551/11555/11603/11728/11734/11740）。用 arm0(100) vs arm1(89) 差集反查确认（comm -13）。
+- **ETA（两时点实测）**：T0=23:49:31(arm1=89) → T1=23:56:23(arm1=89)，+0/~7min（2 worker 各占慢题）。django-11451 起 ~23:28 ⇒ 触 1800s 于 ~23:58；astropy-8872 起 ~23:32 ⇒ 触 1800s 于 ~00:02。点估计 ≈00:15 Dec 11（乐观 00:10：两慢题各触超时后 9 django ~3min/条/2worker ≈14min / 悲观 01:00：剩余 django 再出慢题或触超时）。较上轮不变（24min 零新增）。
+- **证据 B1-B6 复扫（本轮 23:56 原样确认）**：
+  - **B1**：arm4-7 zhulong_policy audit 文件各 100（`grep -l ablate_{4,5,6,7}_doubao10x100 /tmp/zhulong_policy_*/policy_audit.ndjson | wc -l`=100/100/100/100，共 400 个 audit 全部 refer doubao10x100）。每臂首个 audit：plugin.ready=1、run_commands attempt=0、run_approved_command deny>0（arm5 deny=1/allow=11、arm7 deny=1/allow=16）。绿。
+  - **B2**：arm8 audit=0。`grep -l ablate_8_doubao10x100 /tmp/zhulong_policy_*/policy_audit.ndjson`=0 且 `/tmp/cline_policy_*/policy_audit.ndjson`=0。⚠️ 更正上轮表述：cline_policy 目录 mtime 实为 Dec-10 ~19:56-20:01（非 ≤12-07），但其 393 个 audit 全部 refer `ablate_8_run1`/`ablate_8_run2`（旧 9×100 run），**0 个 refer doubao10x100**。B2 判据「arm8 doubao10x100 audit=0」仍绿。
+  - **B3**：源码复核绿。`agent-policy-engine/index.ts:112` `RAW_SHELL_TOOLS = new Set(["bash","execute_command","run_commands"])`；`:1414` `if (RAW_SHELL_TOOLS.has(toolName))` 硬编码 deny；`:2428` "Raw shell execution is disabled... run_approved_command for configured command profiles"。run_commands 工具名注册于 CLI `utils/helpers.ts:133`（`if (toolName === "run_commands")`）与 `acp/tool-utils.ts:16`（`run_commands: "execute"`）。
+  - **B5**：arm8 前 66 + 后 34 均 0 audit（run_single.py 19:09 改动后行为一致）。绿。
+  - **B6**：config-hash 追溯式（ids_sha256=a88158d2，22:12 补写 manifest）。绿（非预注册）。
+  - **B4**：case 级负例 TODO(BLOCKED) 等 predict 收口。gate 仍 `PARTIAL — PILOT/CONFIG-DRIFT`。
+- 全落盘 `policy_evidence_10x100.json`（23:56 更新 ETA）。
+- **Next**：继续监测 → 收口 → B4 负例 → eval → report → VERIFIED → commit+push。
 
 ## wake1220 23:49 · 只读监测 predict 989/1000 + 复扫 B1/B2/B3/B5
 
