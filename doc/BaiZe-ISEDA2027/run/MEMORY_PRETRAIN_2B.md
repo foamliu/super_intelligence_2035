@@ -1,6 +1,8 @@
-WAITING: 1 — **🟢 训练长跑健康(iter=438536/700k·loss1.5876·grad-norm0.087·lr1e-3·step~8.1s·0NaN·0OOM·.12 8×97-100%/75GB·.29 8×97-100%/75GB·ckpt=438000(07:28)·next10k=440000(~12:00今日·~1464步×8.1s≈3.3h)·L1 430k=56.38%·L2 430k=18.17%·两autoqueue存活等440k·ETA~2027-01-03·下轮:等440k ckpt(~今日12:00)→L1+L2 eval自动触发**
+WAITING: 1 — **🟢 训练长跑健康(iter=438575/700k·loss1.4292·grad-norm0.084·lr1e-3·step~7.9s·0NaN·0OOM·.12 8×97-100%/75GB·.29 8×97-100%/75GB·ckpt=438000(07:28)·next10k=440000(~11:50今日·~1425步×7.9s≈3.1h)·L1 430k=56.38%·L2 430k=18.17%·两autoqueue存活等440k·ETA~2027-01-03·下轮:等440k ckpt(~今日11:50)→L1+L2 eval自动触发**
 
-> 📋 **#162000 心跳（08:39·12-10）· ✅ 训练健康·iter=438536/700k(TB scalars: lm loss=1.5876·grad-norm=0.0873·lr=1e-3·step~8.1s·0NaN·0OOM·TB mtime=08:39活跃)** · .12 8×97-100%/75GB + .29 8×97-100%/75GB(master_addr=10.239.2.12·.12=rank0/.29=rank1·train.sh PID1987411·torchrun PID2003902) · L1 autoqueue(PID3110126 alive·etime2d18h24m·等440k) · L2 autoqueue(PID2611414 alive·etime18h02m·等440k·done through 430k) · ckpt=438000(07:28)·next10k=440000(~12-10 12:00·~1464步×8.1s≈3.3h) · disk=89%(24TB free) · L1 430k=56.38%·L2 430k=18.17%(gsm8k=1/math=5/humaneval=21/mbpp=0/bbh=60/mmlu=22) · canary PASS(4.185%实测·#5300闭合) · ETA~2027-01-03 · **下轮**:等440k ckpt(~今日12:00)→L1+L2 eval自动启动
+> 📋 **#163000 心跳（08:44·12-10）· ✅ 训练健康·iter=438575/700k(TB scalars: lm loss=1.4292·grad-norm=0.0835·lr=1e-3·step~7.9s·0NaN·0OOM·TB mtime=08:44活跃)** · .12 8×97-100%/75GB + .29 8×97-100%/75GB(master_addr=10.239.2.12·.12=rank0/.29=rank1·train.sh PID1987411·torchrun PID2003902) · L1 autoqueue(PID3110126 alive·etime2d18h32m·等440k) · L2 autoqueue(PID2611414 alive·etime18h10m·等440k·done through 430k) · ckpt=438000(07:28)·next10k=440000(~12-10 11:50·~1425步×7.9s≈3.1h) · L1 430k=56.38%·L2 430k=18.17%(gsm8k=1/math=5/humaneval=21/mbpp=0/bbh=60/mmlu=22) · canary PASS(4.185%实测·#5300闭合) · ETA~2027-01-03 · **下轮**:等440k ckpt(~今日11:50)→L1+L2 eval自动启动
+
+> 📋 **#162000 心跳（08:39·12-10）· ✅ 训练健康·iter=438536/700k·step~8.1s·0NaN·等440k → 已归档
 
 > 📋 **#161000 心跳（08:31·12-10）· ✅ 训练健康·iter=438475/700k·step~7.9s·0NaN·等440k → 已归档
 
