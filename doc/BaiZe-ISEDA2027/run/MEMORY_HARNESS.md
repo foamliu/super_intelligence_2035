@@ -1,16 +1,22 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 1
-<!-- HEALTH: 2026-12-11 05:18: 10×100 全链路闭环且已 commit+push。gate=PARTIAL（B6 config hash 追溯式，B1-B5 全绿）。无待办。无新用户令（inbox 仍 RUN_ID 362 已消费；任务书 f429e12b15 已消费）。无在跑 harness predict/eval 进程。WAITING:1=等用户令。 -->
+<!-- HEALTH: 2026-12-11 05:21: 10×100 全链路闭环且已 commit+push。gate=PARTIAL（B6 config hash 追溯式，B1-B5 全绿）。无待办。无新用户令（inbox 仍 RUN_ID 362 已消费；任务书 f429e12b15 已消费）。无在跑 harness predict/eval 进程。WAITING:1=等用户令。 -->
 <!-- ⚠️ 历史 policy 口径作废（2026-12-10）：arm4-7 修复前 policy 引擎未加载(轴1,缺 CLINE_REQUIRED_PLUGINS)、arm8 误带 policy(轴2)。run3/run1/run2 的 policy 结论全部作废，已加 INVALID 水印。以 10×100 修复后重跑为准。RCA: reports/report_harness_policy_config_rca_zh.html（policy 根因/修复/验证 B1-B5 已 VERIFIED；机制⑤ config hash 为追溯式，见 policy_evidence_10x100.json B6） -->
 ```
 PHASE:        Phase 5 · 10×100 全链路闭环 (predict 1000 + eval 1000 + 10way 报告生成) + policy修复 B1-B5 VERIFIED / gate=PARTIAL(B6)
 已完成:       Step1 kill · Step2 policy fix · Step3 predict 1000/1000 · RCA v1/v2/v3 · 防再犯①-⑤(⑤config hash追溯式) · B1-B5全绿+B6 PARTIAL · B4 case级负例 · eval 10臂全收口 · 10way报告
-当前动作:     wake1259 03:54: 巡检发现 gate_status=VERIFIED 与 B6_config_hash.verdict=PARTIAL 矛盾，违反用户 C 闸门。已降 gate 为 PARTIAL（policy_evidence_10x100.json）。10×100 数据本身闭环不变。
+当前动作:     wake1282 05:20: 空闲巡检，无新令。gate 保持 PARTIAL（B6 config hash 追溯式）。
 下一步:       待用户下一令（B6 launch-time config hash 绑定缺口已如实记录，供用户裁定是否需补跑）
 阻塞:         无（B6 为追溯式 config hash，非阻塞数据正确性）
 ERROR_COUNT:  0
 ```
+
+## wake1282 05:20 · 空闲巡检（无新令）
+
+- 只读巡检：无在跑 harness predict/eval/report 进程（`ps -eo` 精确过滤 `run_verified_full`/`run_single.py`/`run_harness.py`/`eval_doubao_10x100`/`gen_report_10way`/`run_qiming` 并剔除 opencode 自身，全空）。ops inbox 最新仍 RUN_ID 362（吞吐测，已消费）；任务书 `git log` 最新仍 `f429e12b15`（22:0x 令，已消费）；git fetch 后 ahead/behind=0/0，HEAD==origin/main。无新运维令。
+- `policy_evidence_10x100.json` gate_status=PARTIAL、B6_config_hash.verdict=PARTIAL（追溯式唯一未闭合项），B1-B5 全绿、B4 case负例 ABORT、每臂 100/100、eval 10臂全收口（55/63/52/59/56/60/54/59/59/37）、10way 报告已生成均不变。与 MEMORY 一致。
+- 无待办。WAITING:1（等用户令）。
 
 ## wake1281 05:18 · 空闲巡检（无新令）
 
