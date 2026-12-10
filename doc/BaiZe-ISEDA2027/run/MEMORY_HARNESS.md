@@ -1,29 +1,30 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-<!-- HEALTH: Phase 0 DONE (report 36ef9e7c91). Phase 1 Qiming batch 200 RUNNING with 1 worker (W1 personal key, 7/200 done, 9.5M/100M=9.5%, last API 12:13, healthy). Project key workers KILLED: W2 port 9100 had 33K 429 retries / 0 success in 18min, W3 port 9101 had connection errors. Per user directive: project key 429 → stop project arms, only personal key. Retry project key at 18:30 night window. ETA ~36h at 1 worker. Next: monitor W1 → retry project key at 18:30 → eval → 10×200 report. -->
+<!-- HEALTH: Phase 0 DONE (report 36ef9e7c91). Phase 1 Qiming batch 200 RUNNING with 3 workers: W1 personal key (port 9108, PID 3179291, 9/200 done), W2 project key (port 9100, PID 1157122, 0/63), W3 project key (port 9101, PID 1157124, 0/65). Project key 429 resolved — both keys returning 200. ETA ~11h at 3 workers. Next: monitor 3 workers → 200/200 → eval → 10×200 report. -->
 ```
-PHASE:        Phase 1 Qiming batch 200 running (7/200 done, 1 worker active — personal key only)
-已完成:       9×200 report committed (36ef9e7c91, verified on remote) · canary PASSED · 7 predictions done (6 non-empty patch + 1 empty) · 10-way report script prepared (gen_report_10way_200.py, commit fbbee141f4)
-当前动作:     wake1166 12:13: Project key 429 storm detected — W2 (port 9100) had 33,266 429 retries with 0 successful requests in 18min, W3 (port 9101) had connection reset errors. Killed both project key workers + gw_proxies per user directive ("429 → stop project arms, only personal key"). W1 (PID 3179291, port 9108, personal key) still healthy: 7/200 done, 9.45M/100M=9.5% budget, 427 API calls, last call 12:13:12, actively predicting.
-下一步:       monitor W1 (personal key) → retry project key workers at 18:30 night window (6 arms) → when 200/200 done → eval (workers=8) → run gen_report_10way_200.py → 10×200 report
-阻塞:         project key 429 (daytime, colleagues using quota) — expected, will retry at 18:30
+PHASE:        Phase 1 Qiming batch 200 running (9/200 done, 3 workers active — personal + project key)
+已完成:       9×200 report committed (36ef9e7c91, verified on remote) · canary PASSED · 9 predictions done · 10-way report script prepared (gen_report_10way_200.py, commit fbbee141f4) · run_qiming_predict.py modified for multi-worker (env var WORKDIRS/HOME_ROOT) · case list split W2(63)/W3(65)
+当前动作:     wake1167 12:24: Project key 429 cleared (both keys return 200). Started W2 (PID 1157122, port 9100 project key, 63 cases) + W3 (PID 1157124, port 9101 project key, 65 cases). W1 (PID 3179291, port 9108 personal key) still running, 9/200 done. All 3 workers making API calls, no 429. Per 09:3x directive: daytime = personal 1 + project 2 = 3 arms.
+下一步:       monitor 3 workers (5min sliding window 429 check) → when 200/200 done → eval (workers=8) → run gen_report_10way_200.py → 10×200 report → commit+push
+阻塞:         无 (project key 429 resolved)
 ERROR_COUNT:  0
 ```
 
-## wake1166 12:13 · Project key 429 storm → killed project workers, W1 personal key only
+## wake1167 12:24 · Project key 429 cleared → 3 workers active (personal 1 + project 2)
 
 - **Phase 0 COMPLETE** (unchanged): 9×200 report committed (36ef9e7c91), verified on remote.
-- **Phase 1 Qiming batch RUNNING — 1 worker only** (project key 429):
-  - **W1** (PID 3179291, port 9108 personal key, full 200 list): **7/200 done**, healthy. 427 API calls, 9.45M/100M=9.5% budget, last API 12:13:12. Currently predicting case 8.
-    - 7 predictions: 6 non-empty patches (astropy-12907/13033/13236/13398/13453 + django-13128) + 1 empty patch (astropy-13579, 3.1M tok used = ability fail not infra).
-  - **W2** (port 9100 project key): **KILLED** — 33,266 lines of "429 retry" in gw_proxy log, 0 successful API requests in 18 minutes. gw_proxy PID 3334288 killed.
-  - **W3** (port 9101 project key): **KILLED** — ConnectionResetError in gw_proxy log, no successful requests. gw_proxy PID 3336609 killed.
-  - Per user 09:3x directive: "项目级 key 如果 429（5min 滑动窗口 0 成功请求），立即降到 1 臂项目级，再 429 就停项目级只跑个人 key" — both project arms had 0 success → killed both, only personal key running.
-  - **Rate**: 7 cases in 79 min = ~5.3 cases/h. Remaining 193 / 5.3 ≈ 36h at 1 worker.
-  - **Plan**: Retry project key at 18:30 night window (per directive, 6 project arms + 1 personal = 7 arms). If project key still 429 at night, continue personal key only.
+- **Phase 1 Qiming batch RUNNING — 3 workers** (project key 429 cleared):
+  - **W1** (PID 3179291, port 9108 personal key, full 200 list): **9/200 done**, healthy. Running ~89min.
+  - **W2** (PID 1157122, port 9100 project key, 63 cases from middle third): just started, predicting django-12125. gw_proxy 9100 healthy (200, API calls flowing).
+  - **W3** (PID 1157124, port 9101 project key, 65 cases from last third): just started, predicting django-13933. gw_proxy 9101 healthy (200, API calls flowing).
+  - Both project + personal keys return 200 (canary tested). 429 storm from wake1166 has cleared.
+  - Per 09:3x directive: daytime = personal 1 + project 2 = 3 arms.
+  - **ETA**: 191 remaining / 3 workers × ~10 min/case ≈ **~11h** (vs 36h at 1 worker).
+  - **429 guard**: 5min sliding window check on both project key gw_proxy logs. If 0 success → kill that worker, continue others.
+- **Script change**: `run_qiming_predict.py` lines 29-30 now use env vars `QIMING_WORKDIRS` / `QIMING_HOME_ROOT` for multi-worker isolation. W2/W3 use separate `/dev/shm/harness_qiming_w{2,3}/workdirs` and `/dev/shm/qiming_w{2,3}_sessions`.
 - **Phase 2 prep**: 10-way report script `gen_report_10way_200.py` committed (fbbee141f4). Ready to run once batch + eval complete.
-- **Next**: monitor W1 → retry project key at 18:30 → 200/200 → eval (workers=8) → `python3 gen_report_10way_200.py` → commit + push 10×200 report
+- **Next**: monitor 3 workers → 200/200 → eval (workers=8) → `python3 gen_report_10way_200.py` → commit + push 10×200 report
 
 ## wake1163 11:43 · Qiming batch healthy, 3/200 done, case 4 predicting
 
