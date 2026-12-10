@@ -1,12 +1,13 @@
 WAITING: 0
 
-> 🚀 wake#10950 2026-12-11 06:4x · **token 选择器实验运行中 · 报告 v173 一致性修正 · GPU6 占用**：
-> token 选择器实验（PID 269473, GPU6, `token_selector_experiment.py`）于 06:23 启动，当前 baseline @ 40/120（acc=75%），ETA ~3h（baseline + 9 臂 = 10 轮 × ~20min）。
-> 配置：RARS/Leverage/FPS × 5%/10%/25% · P7 targeted adapter · forward hook 零化非选中 token（保持序列长度，测信息保留）。
-> 预注册（探索性）：baseline = P7 full tokens = 82.5%，假设波形 VQA 在 ≤25% token 下保留 ≥90% 性能。
-> 报告 v173 已修正：P8 eval 状态 → ✅ 完成 · GPU6 状态 → token selector 运行中 · footer v171→v173 · 下一步计划表更新。
+> 🚀 wake#11000 2026-12-11 07:1x · **token 选择器 baseline 完成 · rars@0.05 运行中 · 报告 v174**：
+> token 选择器实验 baseline 完成：**69.17%（83/120）**——纯 VQA（`do_sample=False`，无 TOOL_ON 技能增强），**≠ P7 eval 82.5%**（含 TOOL_ON 9 技能 + VQA server）。口径不可混比。
+> rars@0.05 第一臂运行中（PID 269473, GPU6, 99%）。9 臂 × ~20min，ETA ~3h。
+> 报告 v174 已更新：baseline 结果 + 口径差异警告 + 下一步表。
 > GPU：6=token selector(99%) · 7=空闲 · 0-3=sglang(不碰) · 5=vLLM posttrain(不碰)。
 > **下一步**：① token selector 完成后分析结果 + 更新报告/论文；② 方案 A/F 升级。**WAITING: 0**。
+
+> 📦 wake#10950（2026-12-11 06:4x·token 选择器实验启动·报告 v173）已降级至 `daily-memories-vision/2026-12-10.md`。
 
 > 🚀 wake#10900 2026-12-11 06:3x · **P8 GRPO 3-run eval 全部完成 · McNemar done · 论文回填 P8 行 + clean compile ✅**：
 > **P8 GRPO 3-run eval**：70.83%±0%（85/120 × 3 完全一致）· cheat_rate=0。
@@ -242,13 +243,13 @@ WAITING: 0
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | P8 GRPO 3-run eval 完成 (70.83%±0%, vs P7 p=0.0026 显著负, vs P0 p=0.200 NS) · 论文 P8 行回填 + clean compile ✅ · token 选择器实验脚本就绪 · 报告 v172 · wake#10900 |
+| PHASE | token 选择器实验 baseline 完成 69.17% 纯 VQA · rars@0.05 运行中 · P8 GRPO 3-run eval 完成 (70.83%±0%, vs P7 p=0.0026 显著负) · 论文 P8 回填 + clean compile ✅ · 报告 v174 · wake#11000 |
 | WAITING | 0 |
-| 已完成 | 三阶段(1+2+3-P0/P1/P2/P3)✅ · 方法论报告✅ · P0 SFT 71.94%±11.32% p=9.67e-23✅ · P1 −8.6pp **p=0.011 显著负**(修正)✅ · P2 r=64 −8.6pp p=2.4e-05 显著负✅ · P3 tool −6.1pp p=0.034 显著负✅ · P4-aug 70.0%±0% p=0.200 NS✅ · P5 55.0%±0% **p=2.0e-4 显著负**(修正)✅ · P4-sel 69.17%±0% **p=0.121 NS**(修正)✅ · **P4-aug+sel Oracle=87.50% 互补✅** · **McNemar 修正(3处)**✅ · **论文 6_domain_rl.tex 回填(P0-P8 + 叙事 + clean compile)**✅ · WaveView p=0.008✅ · **P6 SFT 76.67%±0% p=0.000621 显著正✅** · **P7 targeted SFT 82.5%±0% 新高 p=1.3e-5✅** · **P8 GRPO 70.83%±0% vs P7 p=0.0026 显著负 · 负结果照写✅** · **P8 论文回填✅** · 报告v172✅ |
-| 当前动作 | token 选择器实验（脚本就绪 · GPU6 空闲待启动） |
-| 下一步 | ① token 选择器实验（RARS/Leverage/FPS @ 5%/10%/25% · P7 adapter · GPU6）；② 方案 A/F 升级（HSPICE/FineSim SPICE 仿真→波形→PNG） |
-| 阻塞 | 无（GPU6 空闲 · GPU7 P8 eval server 待清理） |
-| 更新 | **2026-12-11 (wake#10900)**：P8 GRPO 3-run eval 完成 · McNemar done · 论文 P8 回填 + clean compile ✅。 |
+| 已完成 | 三阶段(1+2+3-P0/P1/P2/P3)✅ · 方法论报告✅ · P0 SFT 71.94%±11.32% p=9.67e-23✅ · P1 −8.6pp p=0.011 显著负(修正)✅ · P2 r=64 −8.6pp p=2.4e-05 显著负✅ · P3 tool −6.1pp p=0.034 显著负✅ · P4-aug 70.0%±0% p=0.200 NS✅ · P5 55.0%±0% p=2.0e-4 显著负(修正)✅ · P4-sel 69.17%±0% p=0.121 NS(修正)✅ · P4-aug+sel Oracle=87.50% 互补✅ · McNemar 修正(3处)✅ · 论文 6_domain_rl.tex 回填(P0-P8 + 叙事 + clean compile)✅ · WaveView p=0.008✅ · P6 SFT 76.67%±0% p=0.000621 显著正✅ · P7 targeted SFT 82.5%±0% 新高 p=1.3e-5✅ · P8 GRPO 70.83%±0% vs P7 p=0.0026 显著负 · 负结果照写✅ · P8 论文回填✅ · token selector baseline 69.17% 纯VQA✅ · 报告v174✅ |
+| 当前动作 | token 选择器实验 rars@0.05 运行中（GPU6 · PID 269473 · baseline 完成 69.17% 纯 VQA） |
+| 下一步 | ① token 选择器实验完成（9 臂 · RARS/Leverage/FPS @ 5%/10%/25% · ETA ~3h）；② 方案 A/F 升级（HSPICE/FineSim SPICE 仿真→波形→PNG） |
+| 阻塞 | 无（GPU6 token selector 运行中 · GPU7 空闲） |
+| 更新 | **2026-12-11 (wake#11000)**：token 选择器 baseline 完成 69.17% 纯 VQA · rars@0.05 运行中 · 报告 v174。 |
 > 🚀 wake#3462 2026-12-08 22:31 · **心跳·报告已交付确认**：`reports/report_vision_progress_20261208_zh.html` v34 完整（678行/13节/含Oracle分析）。用户令「把进展、卡点和计划写成中文 HTML 报告」已交付。全实验闭合·GPU6已释放。**WAITING: 0**。
 
 > 📦 wake#3860（2026-12-09 07:15·心跳·CUDA 死锁·报告 v45）已降级至 `daily-memories-vision/2026-12-09.md`。
