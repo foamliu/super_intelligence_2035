@@ -4,11 +4,11 @@
   "model": "doubao-seed-2.0-pro-cloud",
   "gate_status": "PARTIAL — PILOT/CONFIG-DRIFT",
   "gate_reason": "B4 case级负例未做(等predict收口)；B6 config-hash清单为事后补写(机制⑤在21:46晚于launch 17:48落地)。B1/B2/B3/B5 全绿。arm9曾崩溃已修复重启。",
-  "reverified_at": "2026-12-11 00:32:18 wake1227: 只读监测 predict 994/1000(arm1=94,6剩全django)。+3/6min(00:26=91→00:32=94)。django-11477@00:28:30/11490@00:30:33/11532@00:31:58收口,django-11551运行中(etime~15s,bun 39%CPU未卡死)。B1精确JSON复扫GREEN(arm4-7 audit=400/400,plugin.ready=400,run_commands=0,run_approved_command deny=78/112/80/109>0 allow=92/113/95/134);B2 arm8 audit=0 GREEN。B3/B5原样绿。B4仍TODO等predict收口。gate仍PARTIAL — PILOT/CONFIG-DRIFT。",
+  "reverified_at": "2026-12-11 00:37:00 wake1228: 只读监测 predict 994/1000(arm0-9=100/94/100/100/100/100/100/100/100/100)。00:32→00:37 arm1=94无新增。django-11551运行中(etime~5min,sessions.db-wal 00:37:09仍在写,多agent turn活跃,未卡死)。无429/无infra。B1/B2/B3/B5原样绿(B2 grep -l ablate_8=0;B1 audit=400/400已稳)。B4仍TODO等predict收口。gate仍PARTIAL — PILOT/CONFIG-DRIFT。",
   "ETA": {
     "measured_at": "2026-12-11 00:04:46",
     "latest_check": {
-      "measured_at": "2026-12-11 00:32:18",
+      "measured_at": "2026-12-11 00:37:00",
       "per_arm_done": {
         "arm0": 100,
         "arm1": 94,
@@ -23,11 +23,11 @@
       },
       "total_done": 994,
       "total_rem": 6,
-      "active_workers": "run_single 1进程: arm1(django-11551 etime~15s,bun 39%CPU未卡死)。其余臂worker已退(DONE)。无429/无infra。并发仍1(django共用单一workdir串行)。",
+      "active_workers": "run_single 1进程: arm1(django-11551 etime~5min,sessions.db-wal 00:37仍在写,多agent turn活跃,未卡死)。其余臂worker已退(DONE)。无429/无infra。并发仍1(django共用单一workdir串行)。",
       "remaining_django": "11551(运行中)/11555/11603/11728/11734/11740 (6条全django)",
-      "ETA_predict_point": "≈00:45 Dec11(6 django ~2min/条串行)",
-      "ETA_predict_opt": "00:40",
-      "ETA_predict_pes": "01:15(部分触1800s)"
+      "ETA_predict_point": "≈00:50 Dec11(11551~5min已活跃,余5条~2-3min/条串行)",
+      "ETA_predict_opt": "00:45",
+      "ETA_predict_pes": "01:30(2-3条触1800s,如11477曾~28min)"
     },
     "method": "两时点计数 T0=23:56:23(arm1=89) / T1=00:04:46(arm1=91) + mtime 窗口吞吐；命令: ls predictions_ablate_{a}_doubao10x100/*__*__*.json | wc -l 与 comm -23 差集反查剩余 id",
     "per_arm_done_rem": {
@@ -85,9 +85,9 @@
     },
     "bottleneck": "arm1 (6 remaining: 全 django; 串行 1 worker 因共用单一 django_django workdir; 近期 django wall 57s~751s 偶触 1800s)",
     "predict_complete_eta": {
-      "point": "约 2026-12-11 00:45",
-      "optimistic": "约 00:40",
-      "pessimistic": "约 01:15"
+      "point": "约 2026-12-11 00:50",
+      "optimistic": "约 00:45",
+      "pessimistic": "约 01:30"
     },
     "eval_report_eta": "predict 收口后 eval_doubao_10x100.sh ~1-2h -> report ~02:30-03:30 Dec 11",
     "confirm_round_eta": "case 级负例(起1臂去 CLINE_REQUIRED_PLUGINS 跑 N case) predict 收口后 ~30-60min -> PARTIAL->VERIFIED"
