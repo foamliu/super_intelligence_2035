@@ -1,6 +1,6 @@
-WAITING: 1 — **🟢 训练长跑健康(iter≈440007/700k·step=7.85s·loss=1.5034·0NaN·.12 8×100%/75GB·.29 8×96-100%/74.8GB·ckpt=440000(11:52落盘)·L1+L2 autoqueue存活·等下次poll(~11:55)自动触发440k eval·L1 430k=56.38%·L2 430k=18.17%·ETA~2027-01-03·下轮:监控440k L1+L2 eval进度**
+WAITING: 1 — **🟢 训练长跑健康(iter≈440050/700k·step~7.9s·loss=1.50·0NaN·.12 8×100%/75GB·.29 8×100%/75GB·ckpt=440000·L1 440k eval运行中(step5/6)·L2 autoqueue下次poll(~11:59)触发440k·L1 430k=56.38%·L2 430k=18.17%·ETA~2027-01-03·下轮:监控440k L1+L2 eval进度**
 
-> 📋 **#191000 心跳（11:52·12-10）· ✅ 训练健康·iter≈440007/700k(TB@11:52·step=7.85s·loss=1.5034·grad-norm=0.0913·0NaN·0OOM)** · .12 8×100%/75GB(torchrun PID2003902·node_rank=0·master_addr=10.239.2.12) · .29 8×96-100%/74.8GB(node_rank=1·ssh确认) · L1 autoqueue(PID3110126 alive·done 430k·next poll~11:55→触发440k) · L2 autoqueue(PID2611414 alive·done 430k·next poll~11:55→触发440k) · **ckpt=440000(11:52落盘✅)** · L1 trend:410k=59.00%→420k=59.38%→430k=56.38% · L2 trend:410k=18.17%→420k=21.0%→430k=18.17% · S1S2 overlap=4.1850% · ETA~2027-01-03 · **下轮**:监控440k L1+L2 eval进度(autoqueue即将自动触发)
+> 📋 **#192000 心跳（11:58·12-10）· ✅ 训练健康·iter≈440050/700k(TB@11:58·step~7.9s·loss=1.5065·grad-norm=0.0767·0NaN·0OOM)** · .12 8×100%/75GB(torchrun PID2003902·node_rank=0·master_addr=10.239.2.12) · .29 8×100%/75GB(node_rank=1·ssh确认) · L1 autoqueue(PID3110126 alive·440k eval RUNNING step5/6@11:55) · L2 autoqueue(PID2611414 alive·done 430k·next poll~11:59→触发440k) · **ckpt=440000(11:52落盘✅)** · L1 trend:410k=59.00%→420k=59.38%→430k=56.38% · L2 trend:410k=18.17%→420k=21.0%→430k=18.17% · S1S2 overlap=4.1850% · ETA~2027-01-03 · **下轮**:监控440k L1+L2 eval进度
 
 > 📦 **#189000~#170000 心跳（09:30~11:35·12-10, ~20轮监控心跳 iter 438930→439887·step~7.7-8.3s·0NaN·ckpt=438000·两autoqueue存活等440k·eval未拖训练）** → 已归档
 
