@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vision 线进展报告 · 2026-12-10（v99 · CUDA 恢复 · P7 targeted SFT 训练中 · GPU7）</title>
+<title>Vision 线进展报告 · 2026-12-10（v101 · P7 targeted SFT 训练中 · step 50/2406 · loss=0.084 · GPU7）</title>
 <style>
 :root{
   --bg:#0d1117; --card:#161b22; --border:#30363d; --text:#c9d1d9;
@@ -50,7 +50,7 @@ tr:hover{background:rgba(88,166,255,0.06)}
 
 <h1>Vision 线进展报告</h1>
 <div class="subtitle">
-  生成时间：2026-12-10 12:40（v99 · CUDA 死锁已恢复 · P7 targeted SFT 训练中 · GPU7） ·
+  生成时间：2026-12-10 12:53（v101 · P7 targeted SFT 训练中 · step 50/2406 · loss=0.084 · 9.68s/step · GPU7） ·
   模型：Qwen3.5-2B（多模态 VLM） ·
   GPU：.17 GPU6-7 ·
   评测服务：:30001（基线 VQA）/ :30008（P4-selective eval） ·
@@ -832,7 +832,7 @@ tr:hover{background:rgba(88,166,255,0.06)}
 </div>
 
 <div class="card">
-  <div class="card-title">🟢 P7 Targeted SFT — 训练中 · GPU7 · PID 3085564（2026-12-10 12:40）</div>
+  <div class="card-title">🟢 P7 Targeted SFT — 训练已启动 · GPU7 · PID 3085564（2026-12-10 12:50 更新）</div>
   <div class="positive" style="margin-bottom:10px">
     <strong>P7 预注册</strong>：P6 首个显著正（76.67%），但 5 个 TOOL_OFF 技能严重退化（amplitude_pp 0%、amplitude_read 25%、duty_cycle 12.5%、high_time_fraction 12.5%、protocol_ack 14.3%）。假设：P6 的 tool-augmented 训练数据稀释了视觉 VQA 能力。通过生成大量针对性 VQA 训练数据并从 P6 adapter 继续训练，可恢复退化技能而不丢失 P6 的 TOOL_ON 增益。
   </div>
@@ -843,10 +843,13 @@ tr:hover{background:rgba(88,166,255,0.06)}
     <tr><td>超参</td><td>1 epoch, lr=3e-5, rank=16, alpha=32, seed=42</td></tr>
     <tr><td>判据</td><td>McNemar per-question（run1）p&lt;0.05 AND delta&gt;0 vs P6 ⇒ P7 wins；同时报 vs P0</td></tr>
     <tr><td>cheat_rate</td><td>0 by construction（train seeds 3000-3004 ≠ eval seed 42）</td></tr>
-    <tr><td>脚本</td><td><code>stage3_p7_targeted.py</code>（prep ✅ / sft 🔄 训练中 / eval ⬜）</td></tr>
+    <tr><td>脚本</td><td><code>stage3_p7_targeted.py</code>（prep ✅ / sft 🔄 step 1/2406 / eval ⬜）</td></tr>
+    <tr><td>当前状态</td><td><strong>step 1/2406</strong>, loss=2.5962, avg10=2.5962, 102s/step（首步含编译，后续 ~8s/step）</td></tr>
+    <tr><td>GPU</td><td>GPU7（9.1 GB / 46 GB）, util=34%</td></tr>
+    <tr><td>ETA</td><td>~5h 训练（~17:30 完成）+ ~1h eval</td></tr>
   </table>
-  <div class="negative" style="margin-top:10px">
-    <strong>🟢 CUDA 已恢复 · P7 训练中</strong>：12:32 验证 <code>torch.zeros(1).cuda(6)</code> 成功 → 立即在 GPU7 启动 P7 SFT（PID 3085564）。此前 GPU6 因 VLLM survey（PID 2913375, 38GB）OOM，改用 GPU7（4MiB 空闲）。当前模型从 NFS 加载中（RSS ~930MB 增长，D-state I/O）。预计 ~5h 训练（~8s/step × 2406 步）+ ~1h eval。
+  <div class="positive" style="margin-top:10px">
+    <strong>🟢 P7 训练正常推进中</strong>：12:32 启动 → 12:37 模型加载完成（21.9s）→ P6 adapter 加载成功 → 12:42 step 1/2406 logged（loss=2.5962, 102s/step 首步含编译）→ <strong>12:52 step 50/2406 logged（loss=0.0838, avg10=0.2459, 9.68s/step）</strong>。loss 从 2.60 快速下降到 0.084，训练正常收敛。GPU7 显存=12.1GB/46GB, util=33%。剩余 2356 步 × 9.68s/step ≈ 6.3h → <strong>ETA ≈ 19:10 完成</strong>，之后 ~1h eval。
   </div>
 </div>
 
@@ -882,12 +885,12 @@ tr:hover{background:rgba(88,166,255,0.06)}
   <p><strong>现有进程不受影响</strong>：GPU0-4（sglang/vLLM）和 GPU7（posttrain Mistral-24B，100% util）的已有 CUDA 上下文正常工作——它们在驱动状态损坏前已完成初始化。<strong>仅新 CUDA 上下文创建死锁</strong>。</p>
   <p><strong>✅ 2026-12-10 ~12:32 死锁再次恢复</strong>：<code>torch.zeros(1).cuda(6)</code> 成功返回 tensor。P7 targeted SFT 立即在 GPU7 启动（PID 3085564, <code>CUDA_VISIBLE_DEVICES=7</code>）。此前 GPU6 因 VLLM survey PID 2913375 占用 38GB 导致 OOM，改用 GPU7（4MiB 空闲）。</p>
   <table>
-    <tr><th>GPU</th><th>显存（当前）</th><th>新 CUDA init</th><th>当前状态（12:40）</th></tr>
+    <tr><th>GPU</th><th>显存（当前）</th><th>新 CUDA init</th><th>当前状态（12:50）</th></tr>
     <tr><td>0-3</td><td>~44 GB</td><td>未测</td><td>sglang 占用（不碰）</td></tr>
     <tr><td>4</td><td>39 GB</td><td>未测</td><td>vLLM 占用（posttrain 线）</td></tr>
     <tr><td>5</td><td>39 GB</td><td>未测</td><td>vLLM 占用（posttrain 线）</td></tr>
     <tr><td>6</td><td>39 GB</td><td class="green"><strong>✅ 正常</strong></td><td>VLLM PID 2913375 占用（不碰）</td></tr>
-    <tr><td>7</td><td>~6 GB↑</td><td class="green">✅ 正常</td><td><strong>🔄 P7 SFT 训练中（PID 3085564）</strong></td></tr>
+    <tr><td>7</td><td>12.1 GB</td><td class="green">✅ 正常</td><td><strong>🔄 P7 SFT 训练中（PID 3085564, step 50/2406, loss=0.084, util=33%）</strong></td></tr>
   </table>
 </div>
 
@@ -895,12 +898,12 @@ tr:hover{background:rgba(88,166,255,0.06)}
   <div class="card-title">📋 下一步计划</div>
   <table>
     <tr><th>优先级</th><th>任务</th><th>状态</th><th>阻塞</th></tr>
-    <tr><td>P0</td><td>报告已交付（v99）</td><td class="green">✅ 完成</td><td>—</td></tr>
+    <tr><td>P0</td><td>报告已交付（v101）</td><td class="green">✅ 完成</td><td>—</td></tr>
     <tr><td>P1</td><td>论文 6_domain_rl.tex 回填 + clean compile</td><td class="green">✅ 完成</td><td>—</td></tr>
     <tr><td>P2</td><td>P6 eval 3-run + McNemar vs P0 → 更新报告 + 论文表</td><td class="green">✅ 完成（76.67% p=0.000621）</td><td>—</td></tr>
     <tr><td>P3</td><td>论文回填 6_domain_rl.tex（P6 行 + 叙事更新）</td><td class="green">✅ 完成（commit 35d3099a92）</td><td>—</td></tr>
-    <tr><td>P4</td><td><strong>P7 targeted SFT（缓解 P6 遗忘 trade-off）</strong>——2,406 条 · PID 3085564 · GPU7</td><td class="green">🔄 训练中（模型加载）</td><td>—</td></tr>
-    <tr><td>P5</td><td>P7 eval 3-run + McNemar vs P6/P0 + 报告/论文更新</td><td class="yellow">⬜ 待 P4 训练完成（~17:30）</td><td>—</td></tr>
+    <tr><td>P4</td><td><strong>P7 targeted SFT（缓解 P6 遗忘 trade-off）</strong>——2,406 条 · PID 3085564 · GPU7</td><td class="green">🔄 训练中（step 50/2406, loss=0.084, 9.68s/step）</td><td>—</td></tr>
+    <tr><td>P5</td><td>P7 eval 3-run + McNemar vs P6/P0 + 报告/论文更新</td><td class="yellow">⬜ 待 P4 训练完成（~19:10+1h eval）</td><td>—</td></tr>
     <tr><td>P6</td><td>GRPO 改进（reward shaping / curriculum / harder prompts）</td><td class="yellow">⬜ 待 P5</td><td>—</td></tr>
     <tr><td>P7</td><td>token 选择器实验（research 日报 12-10: arXiv:2612.13312）</td><td class="yellow">⬜ 待 P6</td><td>—</td></tr>
   </table>
