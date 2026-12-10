@@ -75,7 +75,7 @@ if [ "${1:-}" = "preflight" ]; then
   PFC="$HERE/preflight_policy_check.sh"
   FAIL=0
   for id in 4 5 6 7; do
-    n=$(ls "$VF_DIR/predictions_ablate_${id}_${RUN_TAG}"/*.json 2>/dev/null | wc -l || echo 0)
+    n=$(ls "$VF_DIR/predictions_ablate_${id}_${RUN_TAG}"/*__*__*.json 2>/dev/null | wc -l || echo 0)
     bash "$PFC" "$id" "zhulong-policy" "/tmp/zhulong_policy_*/policy_audit.ndjson" "$n" "ablate_${id}_${RUN_TAG}" \
       || { echo "  arm${id} preflight FAILED"; FAIL=1; }
   done

@@ -75,7 +75,7 @@ CONFIG_HASH_MANIFEST="$HARNESS_DIR/reports/config_hash_doubao10x100.json"
 echo "[$(date '+%T')] preflight policy check (arm4-7 policy / arm8 no-policy)..." | tee -a "$LOG"
 PF_FAIL=0
 for id in 4 5 6 7; do
-  n=$(ls "$HERE/predictions_ablate_${id}_${RUN_TAG}"/*.json 2>/dev/null | wc -l || echo 0)
+  n=$(ls "$HERE/predictions_ablate_${id}_${RUN_TAG}"/*__*__*.json 2>/dev/null | wc -l || echo 0)
   bash "$PFC" "$id" "zhulong-policy" "/tmp/zhulong_policy_*/policy_audit.ndjson" "$n" "ablate_${id}_${RUN_TAG}" \
     || { echo "[preflight] arm${id} FAILED" | tee -a "$LOG"; PF_FAIL=1; }
 done

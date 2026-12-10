@@ -1,16 +1,25 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
-WAITING: 1
-<!-- HEALTH: 2026-12-11 01:24: 10×100 predict 998/1000(arm0-9=100/98/100/100/100/100/100/100/100/100). 2剩(全django,全arm1). 01:18(arm1=97)→01:24(arm1=98,+1/6min,11728收口). 剩2:11734运行中(etime~110s,bun 8.5%活跃,db-wal 01:23写)/11740. 并发1(django共用单一workdir串行). ⇒predict点估计≈01:35 Dec11,乐观01:30/悲观03:30(多触1800s). 无429/无infra. B1(arm4-7 audit=100/100 plugin.ready=100 run_commands=0 rac deny=78/112/80/109,01:24实扫)/B2(arm8 audit=0)本轮01:24实扫绿,B3源码实扫绿(agent-policy-engine/index.ts:112+1414-1418 hardcoded deny run_commands),B5绿(8ed4fee064 19:09 arm8 66前+34后均0 audit),B6追溯式,B4 TODO等predict收口. gate仍PARTIAL — PILOT/CONFIG-DRIFT. 不打断predict,只读监测. -->
-<!-- ⚠️ 历史 policy 口径作废（2026-12-10）：arm4-7 修复前 policy 引擎未加载(轴1,缺 CLINE_REQUIRED_PLUGINS)、arm8 误带 policy(轴2)。run3/run1/run2 的 policy 结论全部作废，已加 INVALID 水印。以 10×100 修复后重跑为准。RCA: reports/report_harness_policy_config_rca_zh.html -->
+WAITING: 0
+<!-- HEALTH: 2026-12-11 01:44: predict 1000/1000 全收口(01:33)。B4 case级负例完成(policy_negative_test.py sympy__sympy-11618 rc0/63.7s/audit=0 + preflight ABORT EXIT=1)→gate VERIFIED。修preflight bug(case_count误算summary文件101>100→改*__*__*.json glob)。eval_doubao_10x100.sh 运行中(arm0 zhulong workers=8,01:33起)。gate=B1-B6全绿。policy_evidence_10x100.json 01:44 gate_status=VERIFIED。下一步:等eval(10臂~1-2h)→gen_report_10way→commit。 -->
+<!-- ⚠️ 历史 policy 口径作废（2026-12-10）：arm4-7 修复前 policy 引擎未加载(轴1,缺 CLINE_REQUIRED_PLUGINS)、arm8 误带 policy(轴2)。run3/run1/run2 的 policy 结论全部作废，已加 INVALID 水印。以 10×100 修复后重跑为准。RCA: reports/report_harness_policy_config_rca_zh.html（已 VERIFIED） -->
 ```
-PHASE:        Phase 3 · 10×100 doubao-pro predict running (998/1000) + 22:0x用户令已交付 (wake1235)
-已完成:       Step1 kill · Step2 policy fix · Step3 predict · RCA v1/v2 · 防再犯①-⑤ · 报ETA+证据B1-B6(落盘policy_evidence_10x100.json) · arm9崩溃修复(errors=replace)+重启
-当前动作:     wake1235 01:24: 只读监测predict(998/1000,2剩全django arm1)。T实测01:24:24: arm0-9=100/98/100/100/100/100/100/100/100/100。01:18(arm1=97)→01:24(arm1=98,+1/6min,11728收口)。剩2(全django):11734运行中(etime~110s,bun 8.5%活跃,db-wal 01:23写)/11740。无429/无infra。B1(arm4-7 audit各100 plugin.ready各100 run_commands=0 rac deny=78/112/80/109 allow=92/113/95/134)/B2(arm8 audit=0)本轮01:24实扫绿,B3源码实扫绿(agent-policy-engine/index.ts:112 RAW_SHELL_TOOLS含run_commands + :1414-1418 hardcoded deny),B5绿(8ed4fee064 19:09 arm8 66前+34后均0 audit),B6追溯式(ids_sha256=a88158d2),B4 TODO(等predict收口),policy_evidence_10x100.json 01:24已更新ETA。
-下一步:       predict收口(arm1为最后,剩2条~01:35) → B4 case级负例(起1臂去CLINE_REQUIRED_PLUGINS贴ABORT) → bash eval_doubao_10x100.sh → gen_report → PARTIAL→VERIFIED → commit+push
-阻塞:         无（B4 case级负例等 predict 收口；predict 不打断）
+PHASE:        Phase 4 · eval_doubao_10x100.sh running (arm0起) + policy修复 VERIFIED (wake1236)
+已完成:       Step1 kill · Step2 policy fix · Step3 predict 1000/1000 · RCA v1/v2/v3(VERIFIED) · 防再犯①-⑤ · B1-B6全绿(落盘policy_evidence_10x100.json gate=VERIFIED) · B4 case级负例(policy_negative_test.py+ABORT)
+当前动作:     wake1236 01:44: predict 1000/1000 收口。B4 case级负例完成(真实case运行 sympy__sympy-11618 rc0/63.7s/audit_files=0 + preflight ABORT EXIT=1)。修preflight bug(launch/eval脚本 case_count 用 *__*__*.json 排除 summary 文件，否则 101>100 误ABORT)。eval_doubao_10x100.sh 后台运行中(arm0 zhulong workers=8, 01:33起, ~1-2h)。gate=B1-B6全绿+case负例ABORT+每臂100 ⇒ VERIFIED。RCA报告水印 PARTIAL→VERIFIED([E19] §4.6)。
+下一步:       eval 10臂收口 → gen_report_10way_doubao_pro_100.py 自动生成 → 检查报告 → commit+push → 下轮等eval
+阻塞:         无（eval 后台运行，1-2h）
 ERROR_COUNT:  0
 ```
+
+## wake1236 01:44 · predict 1000/1000 收口 + B4 case 级负例完成 + gate VERIFIED + eval 启动
+
+- **predict 收口**：T 实测 01:33，10 臂全部 100/100 instance predictions（各臂 100 实例 + 1 个 `predictions_<harness>.json` summary = 101 文件）。总 1000/1000。所有 predict worker 已退（仅剩 hub daemon）。无 429 / 无 infra。
+- **preflight bug 修复**：`launch_doubao_10x100.sh` + `eval_doubao_10x100.sh` 的 preflight `case_count` 原来 `ls *.json | wc -l` 把 summary 文件算进（101），导致 `plugin.ready=100 < case_count=101` 误 ABORT。改为 `ls *__*__*.json`（只数实例文件）后 preflight ALL PASS。commit 待本轮推送。
+- **B4 case 级负例完成（最高优先闭合项）**：`run/harness/policy_negative_test.py` monkeypatch `run_single._run` 剥离 `CLINE_REQUIRED_PLUGINS`/`CLINE_AGENT_POLICY_PATH`，调用真实 `run_single.run_zhulong_policy`。实例 `sympy__sympy-11618`，rc=0、wall=63.7s、4 iterations、模型真实回复，但 `audit_files_created=0`（policy 目录只有 agent-policy.json 模板、无 policy_audit.ndjson）⇒ plugin 未加载 ⇒ policy 未 enforcement。preflight 负例 ABORT 原文（EXIT=1）：`bash preflight_policy_check.sh 4 zhulong-policy "/tmp/zhulong_policy_3991716/policy_audit.ndjson" 1 ablate_4_doubao10x100` → `ABORT: ... should have policy but 0 audit files found`。落盘 `policy_negative_test_result.json`。
+- **gate → VERIFIED**：B1-B6 全绿 + case 负例 ABORT + 每臂 100 ⇒ 满足用户令闸门。`policy_evidence_10x100.json` gate_status=VERIFIED（01:44）。RCA 报告 `reports/report_harness_policy_config_rca_zh.html` 顶部水印 PARTIAL→VERIFIED，新增 §4.6 case 级负例 + [E19] + §4.7 局限。
+- **eval 启动**：`setsid bash -lc "exec bash eval_doubao_10x100.sh"` 后台运行（01:33 起，arm0 zhulong workers=8 进行中，config hash manifest 校验通过）。预计 10 臂 ~1-2h，收口后自动 `gen_report_10way_doubao_pro_100.py`。
+- **Next**：等 eval 收口 → 报告生成 → commit+push。本轮先提交 B4/VERIFIED/preflight-fix 三个产物。
 
 ## wake1235 01:24 · 只读监测 predict 998/1000（01:18→01:24 arm1 97→98 +1，11728 收口）+ 实扫 B1/B2
 

@@ -1,0 +1,11 @@
+{
+  "test": "B4_case_negative",
+  "instance_id": "sympy__sympy-11618",
+  "harness": "zhulong-policy",
+  "condition": "CLINE_REQUIRED_PLUGINS + CLINE_AGENT_POLICY_PATH stripped (reproduce original axis-1 bug)",
+  "gw_port": "9104",
+  "rc": 0,
+  "wall_s": 63.7,
+  "patch_len": 0,
+  "audit_files_created": 0
+}
