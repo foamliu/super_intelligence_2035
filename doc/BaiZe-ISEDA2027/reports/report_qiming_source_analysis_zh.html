@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Qiming（启明）源码分析报告</title>
+<style>
+body{font-family:"Noto Sans CJK SC","Microsoft YaHei",sans-serif;max-width:1100px;margin:0 auto;padding:20px;background:#f8f9fa;color:#333;line-height:1.7}
+h1{color:#1a5276;border-bottom:3px solid #2980b9;padding-bottom:10px}
+h2{color:#1a5276;margin-top:30px;border-left:5px solid #2980b9;padding-left:10px}
+h3{color:#2c3e50;margin-top:20px}
+table{border-collapse:collapse;width:100%;margin:15px 0;font-size:0.9em}
+th,td{border:1px solid #ddd;padding:6px 10px;text-align:left}
+th{background:#2980b9;color:white}
+tr:nth-child(even){background:#ecf0f1}
+.note{background:#fef9e7;border-left:4px solid #f39c12;padding:10px 15px;margin:15px 0}
+.info{background:#ebf5fb;border-left:4px solid #3498db;padding:10px 15px;margin:15px 0}
+.prompt-box{background:#f5f5f5;border:1px solid #ddd;border-radius:4px;padding:12px 16px;margin:10px 0;font-family:"SF Mono",Consolas,monospace;font-size:0.85em;white-space:pre-wrap;line-height:1.5;overflow-x:auto}
+code{background:#eee;padding:1px 4px;border-radius:2px;font-size:0.9em}
+.svg-container{text-align:center;margin:20px 0}
+</style></head><body>
+<h1>Qiming（启明）源码分析报告</h1>
+<div class="info">
+<p><strong>项目</strong>: <a href="https://github.com/foamliu/Qiming">Qiming</a> v0.1.0 | <strong>语言</strong>: TypeScript (Bun runtime) | <strong>定位</strong>: 极简 agent harness</p>
+<p><strong>一句话</strong>: 一个循环、一个工具（bash）、上下文由模型自己编辑。系统提示词仅约 400 tokens。</p>
+</div>
+
+<h2>一、架构总览</h2>
+<div class="svg-container">
+<svg width="700" height="400" viewBox="0 0 700 400" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrow" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#333"/></marker>
+</defs>
+<!-- CLI -->
+<rect x="20" y="20" width="120" height="40" rx="5" fill="#ebf5fb" stroke="#3498db" stroke-width="2"/>
+<text x="80" y="45" text-anchor="middle" font-size="13" font-family="sans-serif">CLI (tui/headless)</text>
+<!-- Agent -->
+<rect x="200" y="80" width="120" height="50" rx="5" fill="#fef9e7" stroke="#f39c12" stroke-width="2"/>
+<text x="260" y="110" text-anchor="middle" font-size="13" font-family="sans-serif" font-weight="bold">Agent Loop</text>
+<text x="260" y="125" text-anchor="middle" font-size="10" font-family="sans-serif">agent.ts</text>
+<!-- Provider -->
+<rect x="200" y="180" width="120" height="40" rx="5" fill="#e8f8f5" stroke="#1abc9c" stroke-width="2"/>
+<text x="260" y="205" text-anchor="middle" font-size="13" font-family="sans-serif">Provider</text>
+<text x="260" y="217" text-anchor="middle" font-size="10" font-family="sans-serif">OpenAI / Anthropic</text>
+<!-- LLM -->
+<rect x="200" y="270" width="120" height="40" rx="5" fill="#fadbd8" stroke="#e74c3c" stroke-width="2"/>
+<text x="260" y="295" text-anchor="middle" font-size="13" font-family="sans-serif">LLM API</text>
+<!-- Bash -->
+<rect x="420" y="80" width="120" height="50" rx="5" fill="#fdebd0" stroke="#e67e22" stroke-width="2"/>
+<text x="480" y="110" text-anchor="middle" font-size="13" font-family="sans-serif" font-weight="bold">bash 工具</text>
+<text x="480" y="125" text-anchor="middle" font-size="10" font-family="sans-serif">tools/bash.ts</text>
+<!-- Session -->
+<rect x="420" y="180" width="120" height="50" rx="5" fill="#eaecee" stroke="#95a5a6" stroke-width="2"/>
+<text x="480" y="205" text-anchor="middle" font-size="13" font-family="sans-serif">Session</text>
+<text x="480" y="220" text-anchor="middle" font-size="10" font-family="sans-serif">transcript.json</text>
+<!-- Prompt -->
+<rect x="420" y="270" width="120" height="40" rx="5" fill="#d6eaf8" stroke="#2e86c1" stroke-width="2"/>
+<text x="480" y="295" text-anchor="middle" font-size="13" font-family="sans-serif">System Prompt</text>
+<text x="480" y="307" text-anchor="middle" font-size="10" font-family="sans-serif">PROMPT.md</text>
+<!-- Arrows -->
+<line x1="140" y1="40" x2="200" y2="90" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
+<line x1="260" y1="130" x2="260" y2="180" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
+<line x1="260" y1="220" x2="260" y2="270" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
+<line x1="320" y1="105" x2="420" y2="105" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
+<line x1="320" y1="105" x2="420" y2="195" stroke="#333" stroke-width="1" stroke-dasharray="4" marker-end="url(#arrow)"/>
+<line x1="320" y1="105" x2="420" y2="285" stroke="#333" stroke-width="1" stroke-dasharray="4" marker-end="url(#arrow)"/>
+<line x1="260" y1="310" x2="260" y2="130" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)" stroke-dasharray="2"/>
+<text x="270" y="220" font-size="11" fill="#666">请求</text>
+<text x="270" y="250" font-size="11" fill="#666">响应</text>
+<text x="370" y="100" font-size="11" fill="#666">执行</text>
+<text x="370" y="170" font-size="11" fill="#aaa">读写</text>
+<text x="370" y="250" font-size="11" fill="#aaa">注入</text>
+</svg>
+</div>
+
+<p>Qiming 的核心是一个 <code>packages/core/</code> 包，包含 Agent 循环、Provider 抽象、Session 持久化、Prompt 构建和唯一的 bash 工具。<code>packages/cli/</code> 是终端 UI，<code>apps/desktop/</code> 是 Tauri 桌面应用。整个项目无运行时依赖，只靠 Bun 原生能力。</p>
+
+<h2>二、Agent 循环（agent.ts）</h2>
+<p>Agent 的核心循环在 <code>runTurn()</code> 方法中，逻辑极其简洁：</p>
+<div class="svg-container">
+<svg width="500" height="420" viewBox="0 0 500 420" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="arrow2" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#333"/></marker></defs>
+<!-- start -->
+<rect x="180" y="10" width="120" height="35" rx="15" fill="#1abc9c" stroke="none"/>
+<text x="240" y="32" text-anchor="middle" font-size="13" fill="white" font-family="sans-serif">用户发送消息</text>
+<!-- sync -->
+<rect x="170" y="70" width="140" height="35" rx="5" fill="#ebf5fb" stroke="#3498db" stroke-width="1.5"/>
+<text x="240" y="92" text-anchor="middle" font-size="12" font-family="sans-serif">syncFromDisk（采纳编辑）</text>
+<!-- call model -->
+<rect x="150" y="130" width="180" height="40" rx="5" fill="#fef9e7" stroke="#f39c12" stroke-width="1.5"/>
+<text x="240" y="155" text-anchor="middle" font-size="12" font-family="sans-serif">调用 LLM（流式）</text>
+<!-- decision -->
+<polygon points="240,200 320,240 240,280 160,240" fill="#fdebd0" stroke="#e67e22" stroke-width="1.5"/>
+<text x="240" y="235" text-anchor="middle" font-size="12" font-family="sans-serif">有 tool_call?</text>
+<!-- tool -->
+<rect x="100" y="310" width="120" height="35" rx="5" fill="#e8f8f5" stroke="#1abc9c" stroke-width="1.5"/>
+<text x="160" y="332" text-anchor="middle" font-size="12" font-family="sans-serif">执行 bash</text>
+<!-- status -->
+<rect x="250" y="310" width="120" height="35" rx="5" fill="#eaecee" stroke="#95a5a6" stroke-width="1.5"/>
+<text x="310" y="332" text-anchor="middle" font-size="12" font-family="sans-serif">追加状态行</text>
+<!-- done -->
+<rect x="340" y="200" width="100" height="35" rx="15" fill="#e74c3c" stroke="none"/>
+<text x="390" y="222" text-anchor="middle" font-size="12" fill="white" font-family="sans-serif">任务结束</text>
+<!-- arrows -->
+<line x1="240" y1="45" x2="240" y2="70" stroke="#333" stroke-width="1.5" marker-end="url(#arrow2)"/>
+<line x1="240" y1="105" x2="240" y2="130" stroke="#333" stroke-width="1.5" marker-end="url(#arrow2)"/>
+<line x1="240" y1="170" x2="240" y2="200" stroke="#333" stroke-width="1.5" marker-end="url(#arrow2)"/>
+<line x1="160" y1="240" x2="160" y2="310" stroke="#333" stroke-width="1.5" marker-end="url(#arrow2)"/>
+<text x="110" y="280" font-size="11" fill="#666">是</text>
+<line x1="320" y1="240" x2="390" y2="220" stroke="#333" stroke-width="1.5" marker-end="url(#arrow2)"/>
+<text x="350" y="235" font-size="11" fill="#666">否→结束</text>
+<line x1="160" y1="345" x2="160" y2="370" stroke="#333" stroke-width="1.5"/>
+<line x1="160" y1="370" x2="310" y2="370" stroke="#333" stroke-width="1.5" marker-end="url(#arrow2)"/>
+<line x1="310" y1="345" x2="310" y2="370" stroke="#333" stroke-width="1.5"/>
+<line x1="240" y1="370" x2="240" y2="400" stroke="#333" stroke-width="1.5" marker-end="url(#arrow2)"/>
+<text x="250" y="390" font-size="11" fill="#666">回到 syncFromDisk</text>
+</svg>
+</div>
+
+<h3>关键设计决策</h3>
+<table>
+<thead><tr><th>决策</th><th>实现</th><th>对比 cline</th></tr></thead>
+<tbody>
+<tr><td>工具数量</td><td>仅 <code>bash</code> 一个</td><td>cline 有 read_file/write_file/search/execute/etc 多个</td></tr>
+<tr><td>上下文管理</td><td>模型编辑 <code>transcript.json</code>，harness 采纳其版本</td><td>cline 用 compaction 策略自动压缩</td></tr>
+<tr><td>审批流程</td><td>无，命令以用户权限直接运行</td><td>cline 有 PreToolUse hook + 审批弹窗</td></tr>
+<tr><td>计划/Todo</td><td>无，模型自行决定</td><td>cline 有 plan mode + todo list</td></tr>
+<tr><td>状态反馈</td><td>每轮追加一行 <code>[harness]</code> 状态</td><td>cline 通过 UI 实时展示</td></tr>
+<tr><td>结束条件</td><td>模型不调用工具、直接回复文本</td><td>cline 由用户或 submit_and_exit 决定</td></tr>
+</tbody></table>
+
+<h2>三、系统提示词</h2>
+<p>Qiming 的系统提示词仅约 400 tokens，是 cline（数千 tokens）的零头。完整内容如下：</p>
+<div class="prompt-box">你是一个编程智能体。你运行在一个极简框架里：只有一轮循环——
+把这段对话发给你，执行你调用的工具，再把结果追加回来。
+除此之外不替你决定任何事。如何推进任务、如何使用你的上下文，
+全部由你管理。我们不限制你完成任务的方式；你的目标是在尽可能
+高效、准确的前提下完成任务，拿出最好的表现。
+
+工具：bash。
+
+你的可编辑上下文保存在 {transcript_path}。框架每轮结束后都会写入
+这个文件。你可以编辑它来删除、缩短或重组任何内容；如果文件发生
+变化，下一轮发送的就是你的版本。好的上下文管理应当降低开销、
+去掉无关信息，让你更专注、做得更好。要查看图片，把它作为
+{image_part} 加到 {transcript_path} 里的某条用户消息中；
+下一轮你就能看到。
+
+每轮结束后，框架会追加一行：轮次、当前上下文大小、累计 tokens
+与花费、已经过的时间。任务完成时，不要调用工具，直接回复：
+这条回复会结束任务，所以要说明你产出了什么、放在哪里。</div>
+
+<div class="note">
+<strong>设计哲学</strong>：提示词刻意不告诉模型"怎么做"——没有搜索策略建议、没有代码风格要求、没有工具使用技巧。它只说了三件事：(1) 你有一个 bash 工具；(2) 你可以编辑自己的上下文文件；(3) 不调用工具就结束。模型自己决定一切。这与 cline 的"贴心指令"形成鲜明对比。
+</div>
+
+<h2>四、Bash 工具（tools/bash.ts）</h2>
+<p>唯一工具，但有工程细节：</p>
+<ul>
+<li><strong>进程组杀</strong>：<code>detached: true</code> + <code>process.kill(-pid, SIGKILL)</code>，超时时杀整个进程树</li>
+<li><strong>中间截断</strong>：输出超 <code>toolOutputMaxChars</code>（默认 60000）时，保留头 60% + 尾 40%，中间写入 <code>outputs/</code> 文件</li>
+<li><strong>流式输出</strong>：通过 <code>onOutput</code> 回调实时推送给 UI</li>
+<li><strong>超时可配</strong>：默认 <code>bashTimeoutMs</code>（600000ms=10min），单次调用可用 <code>timeout_s</code> 覆盖</li>
+<li><strong>缓冲区上限</strong>：4M 字符，超出部分丢弃并告知</li>
+</ul>
+
+<h2>五、Session 与可编辑上下文（session.ts）</h2>
+<div class="svg-container">
+<svg width="600" height="200" viewBox="0 0 600 200" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="arrow3" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#333"/></marker></defs>
+<!-- Harness -->
+<rect x="20" y="70" width="120" height="50" rx="5" fill="#ebf5fb" stroke="#3498db" stroke-width="2"/>
+<text x="80" y="95" text-anchor="middle" font-size="13" font-family="sans-serif">Harness</text>
+<text x="80" y="110" text-anchor="middle" font-size="10" font-family="sans-serif">save() 写入</text>
+<!-- transcript -->
+<rect x="200" y="70" width="140" height="50" rx="5" fill="#fef9e7" stroke="#f39c12" stroke-width="2"/>
+<text x="270" y="95" text-anchor="middle" font-size="13" font-family="sans-serif">transcript.json</text>
+<text x="270" y="110" text-anchor="middle" font-size="10" font-family="sans-serif">磁盘上的会话</text>
+<!-- Model -->
+<rect x="420" y="70" width="120" height="50" rx="5" fill="#e8f8f5" stroke="#1abc9c" stroke-width="2"/>
+<text x="480" y="95" text-anchor="middle" font-size="13" font-family="sans-serif">模型 (via bash)</text>
+<text x="480" y="110" text-anchor="middle" font-size="10" font-family="sans-serif">编辑文件</text>
+<!-- Arrows -->
+<line x1="140" y1="95" x2="200" y2="95" stroke="#333" stroke-width="1.5" marker-end="url(#arrow3)"/>
+<line x1="340" y1="95" x2="420" y2="95" stroke="#333" stroke-width="1.5" marker-end="url(#arrow3)"/>
+<line x1="420" y1="110" x2="340" y2="110" stroke="#e67e22" stroke-width="2" marker-end="url(#arrow3)"/>
+<text x="375" y="105" font-size="11" fill="#666">写入</text>
+<text x="375" y="128" font-size="11" fill="#e67e22">编辑（通过 bash）</text>
+<!-- Adopt -->
+<rect x="180" y="150" width="180" height="35" rx="5" fill="#fdebd0" stroke="#e67e22" stroke-width="1.5"/>
+<text x="270" y="172" text-anchor="middle" font-size="12" font-family="sans-serif">reloadIfEdited: 采纳或拒绝</text>
+<line x1="270" y1="120" x2="270" y2="150" stroke="#333" stroke-width="1" stroke-dasharray="3" marker-end="url(#arrow3)"/>
+</svg>
+</div>
+
+<p>这是 Qiming 最独特的设计：<code>transcript.json</code> 是模型和 harness 共享的"黑板"。每轮开始前，harness 检查文件是否被模型（通过 bash）修改过——如果修改了且格式合法，就采纳模型的版本作为下一轮的上下文；如果不合法，保留 harness 自己的副本并告知模型。这让模型可以主动管理自己的上下文窗口，而不是依赖 harness 的 compaction 策略。</p>
+
+<h3>原子写入与安全</h3>
+<ul>
+<li>写入用 <code>writeFileSync(tmp) + renameSync(tmp → final)</code> 实现原子性</li>
+<li>写入后计算 SHA256 记录 <code>fileHash</code>，避免把自己的写入误判为外部编辑</li>
+<li>外部编辑的 JSON 必须通过结构校验（<code>isMessage()</code>），否则拒绝采纳</li>
+</ul>
+
+<h2>六、Provider 层</h2>
+<table>
+<thead><tr><th>特性</th><th>OpenAI Provider</th><th>Anthropic Provider</th></tr></thead>
+<tbody>
+<tr><td>API 协议</td><td>Chat Completions (SSE 流式)</td><td>Messages (SSE 流式)</td></tr>
+<tr><td>Tool 格式</td><td><code>tool_choice: "auto"</code></td><td>原生 tool_use blocks</td></tr>
+<tr><td>Reasoning</td><td>解析 <code>reasoning_content</code>（仅展示，不回传）</td><td>解析 <code>thinking</code> blocks</td></tr>
+<tr><td>Usage</td><td>从 SSE <code>usage</code> 字段提取</td><td>从 <code>message_delta</code> 提取</td></tr>
+<tr><td>重试</td><td colspan="2"><code>maxRetries</code>（默认 3），指数退避</td></tr>
+</tbody></table>
+
+<h2>七、与其他 Harness 对比</h2>
+<table>
+<thead><tr><th>维度</th><th>Qiming</th><th>cline (zhulong)</th><th>cline-patched</th></tr></thead>
+<tbody>
+<tr><td>系统提示词</td><td>~400 tokens</td><td>~3000+ tokens</td><td>~3000+ tokens</td></tr>
+<tr><td>工具数量</td><td>1 (bash)</td><td>7+ (read/write/search/exec/etc)</td><td>7+ + policy 限制</td></tr>
+<tr><td>上下文管理</td><td>模型自编辑 transcript</td><td>compaction (basic/agentic)</td><td>compaction + policy 限制</td></tr>
+<tr><td>审批</td><td>无</td><td>PreToolUse hook</td><td>policy engine deny/allow</td></tr>
+<tr><td>沙箱</td><td>无（用户权限直接运行）</td><td>无</td><td>policy readableRoots/writableRoots</td></tr>
+<tr><td>结束方式</td><td>模型不调用工具</td><td>submit_and_exit 工具</td><td>submit_and_exit 工具</td></tr>
+<tr><td>状态反馈</td><td>追加 [harness] 文本行</td><td>UI 实时渲染</td><td>UI 实时渲染</td></tr>
+<tr><td>运行时依赖</td><td>0 (纯 Bun)</td><td>Node/Bun + VSCode API</td><td>Node/Bun + VSCode API</td></tr>
+</tbody></table>
+
+<h2>八、关键文件清单</h2>
+<table>
+<thead><tr><th>文件</th><th>行数</th><th>职责</th></tr></thead>
+<tbody>
+<tr><td><code>packages/core/src/agent.ts</code></td><td>~300</td><td>核心循环：模型调用→工具→结果→状态行</td></tr>
+<tr><td><code>packages/core/src/session.ts</code></td><td>~250</td><td>transcript.json 持久化 + 原子写入 + 编辑采纳</td></tr>
+<tr><td><code>packages/core/src/prompt.ts</code></td><td>~80</td><td>系统提示词 + <code>&lt;context&gt;</code> 块构建</td></tr>
+<tr><td><code>packages/core/src/tools/bash.ts</code></td><td>~180</td><td>bash 执行：超时、进程组杀、截断、流式</td></tr>
+<tr><td><code>packages/core/src/tools/index.ts</code></td><td>~50</td><td>工具定义 + 参数校验</td></tr>
+<tr><td><code>packages/core/src/providers/openai.ts</code></td><td>~150</td><td>OpenAI Chat Completions 流式 + tool call 解析</td></tr>
+<tr><td><code>packages/core/src/config.ts</code></td><td>~120</td><td>配置解析：flags→env→qiming.json→cline providers.json</td></tr>
+<tr><td><code>packages/core/src/types.ts</code></td><td>~80</td><td>类型定义（Message/Usage/Config 等）</td></tr>
+<tr><td><code>packages/cli/src/index.ts</code></td><td>~100</td><td>CLI 入口：参数解析 + headless/TUI 分发</td></tr>
+</tbody></table>
+
+<h2>九、总结</h2>
+<div class="info">
+<p>Qiming 的设计哲学是<strong>"把决策权交给模型"</strong>——这与 cline 的"替模型做决定"形成鲜明对比。</p>
+<p><strong>优势</strong>：极简、无运行时依赖、系统提示词极短（省 token）、模型可以自主管理上下文（可能更适合强模型）。</p>
+<p><strong>风险</strong>：无沙箱/审批（命令以用户权限直接运行）、无自动 compaction（弱模型可能上下文溢出）、单工具设计可能导致模型在复杂操作时效率低（如读文件也要用 bash 而非专用工具）。</p>
+<p><strong>在 SWE-bench 评测中的定位</strong>：作为第 10 路 harness 加入 10×200 消融实验，唯一自变量是 harness——Qiming 的极简设计 vs cline 的丰富工具/策略，看"少即是多"还是"工具越多越好"。</p>
+</div>
+
+<h2>归档信息</h2>
+<div class="note"><p>本报告基于 Qiming 源码（<code>/nas_train/app.e0031982/code/Qiming/</code>，commit at 2026-12-09）分析生成。<br>• <strong>源码版本</strong>: v0.1.0<br>• <strong>分析范围</strong>: packages/core（agent/session/prompt/tools/providers）+ packages/cli + docs/benchmarks.md<br>• <strong>评测状态</strong>: Qiming 正在跑 200 case batch（Phase 1），结果待出后合入 10×200 报告<br>如需深入分析某个模块，请联系 Paul Liu。</p></div>
+
+</body></html>
