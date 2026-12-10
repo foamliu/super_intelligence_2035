@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-10 22:14:33",
+  "generated": "2026-12-10 22:33:04",
   "run_tag": "doubao10x100",
   "model": "doubao-seed-2.0-pro-cloud",
   "gate_status": "PARTIAL — PILOT/CONFIG-DRIFT",
@@ -7,16 +7,30 @@
   "ETA": {
     "measured_at": "2026-12-10 22:14:33",
     "latest_check": {
-      "measured_at": "2026-12-10 22:21:36 (T2, wake1206 只读监测)",
+      "measured_at": "2026-12-10 22:33:04 (wake1209 只读监测)",
       "per_arm_done": {
-        "arm0": 93, "arm1": 76, "arm2": 92, "arm3": 96,
-        "arm4": 100, "arm5": 100, "arm6": 100, "arm7": 100, "arm8": 100, "arm9": 94
+        "arm0": 93,
+        "arm1": 77,
+        "arm2": 95,
+        "arm3": 100,
+        "arm4": 100,
+        "arm5": 100,
+        "arm6": 100,
+        "arm7": 100,
+        "arm8": 100,
+        "arm9": 98
       },
-      "total_done": 951,
-      "total_rem": 49,
-      "active_workers": "run_single: arm0×1 arm1×2 arm2×1 arm3×1; arm9 qiming×1",
-      "arm1_rate": "近30min产3文件(find -mmin -30)≈0.1/min ⇒ 24剩≈240min",
-      "predict_complete_eta_refined": "点估计≈02:20 Dec 11 (arm1最后); 乐观≈01:00; 悲观≈04:00 (1800s超时题/429)"
+      "total_done": 963,
+      "total_rem": 37,
+      "active_workers": "run_single: arm0×2 arm1×2 arm2×4; arm9 qiming×1 (serial)",
+      "per_arm_rate_30min": {
+        "arm0": "3文件≈0.1/min 7剩≈70min",
+        "arm1": "4文件≈0.13/min 23剩≈177min",
+        "arm2": "12文件≈0.4/min 5剩≈12min",
+        "arm9": "8文件(serial) 2剩≈5min"
+      },
+      "arm1_last_file": "2026-12-10 22:23:09 (10min无新文件，正在跑长/难case)",
+      "predict_complete_eta_refined": "点估计≈01:30 Dec 11 (arm1最后); 乐观≈23:50(arm1 2worker ramp); 悲观≈03:00(1800s超时题)"
     },
     "method": "两时点计数 T0=22:01:42 / T1=22:12:11 (+T2=22:21:36) + mtime 20/40min 窗口吞吐；命令: ls predictions_ablate_{a}_doubao10x100/*__*__*.json | wc -l 与 find ... -mmin -20",
     "per_arm_done_rem": {
@@ -72,14 +86,14 @@
         "note": "曾崩溃UnicodeDecodeError已修复重启22:09"
       }
     },
-    "bottleneck": "arm1 (24 remaining, rate ~0.15/min → ~160min)",
+    "bottleneck": "arm1 (23 remaining, rate ~0.13/min → ~177min ≈ 01:30 Dec 11)",
     "predict_complete_eta": {
-      "point": "约 2026-12-11 00:50 (arm1 为最后完成臂)",
-      "optimistic": "约 2026-12-10 23:40 (arm1 并发ramp+剩余题偏快)",
-      "pessimistic": "约 2026-12-11 02:30 (大量1800s超时题+429降并发)"
+      "point": "约 2026-12-11 01:30 (arm1 最后完成)",
+      "optimistic": "约 2026-12-10 23:50 (arm1 2 worker 提速)",
+      "pessimistic": "约 2026-12-11 03:00 (大量 1800s 超时题/429 降并发)"
     },
-    "eval_report_eta": "predict收口后 eval_doubao_10x100.sh ~1-2h → report ~03:00-04:00 Dec 11",
-    "confirm_round_eta": "case级负例(起1臂去掉CLINE_REQUIRED_PLUGINS跑N case)在predict收口后 ~30-60min → PARTIAL→VERIFIED"
+    "eval_report_eta": "predict 收口后 eval_doubao_10x100.sh ~1-2h → report ~03:00-04:30 Dec 11",
+    "confirm_round_eta": "case 级负例(起1臂去 CLINE_REQUIRED_PLUGINS 跑 N case) predict 收口后 ~30-60min → PARTIAL→VERIFIED"
   },
   "evidence": {
     "B1_arm4_7_audit": {
