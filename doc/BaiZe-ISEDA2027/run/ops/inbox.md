@@ -1,7 +1,54 @@
 # OPS INBOX — 运维下发命令（外部运维编辑，中继只读）
-<!-- RUN_ID: 357 -->## RUN_ID 357 — 从 .12 ssh 探 .17 的 vision/posttrain loop 是否存活（只读，不动任何进程）
+<!-- RUN_ID: 358 -->## RUN_ID 358 — 只读探 harness 状态（loop / predict 进度 / eval / 推送；不启停任何进程）
+
+> 目的：确认为何 19:21 后 harness 零提交；10×100 是否仍在推进。
+> 🚫 只读：不 kill、不重启、不改配置、不删数据。
 
 ```bash
+set -u
+echo "[host] $(hostname) $(date '+%F %T')"
+R=/nas_train/app.e0031982/code/super_intelligence_2035
+[ -d "$R" ] || R=/nas_data/app.e0031982/code/super_intelligence_2035
+cd "$R" 2>/dev/null || { echo NO_REPO; exit 0; }
+echo "== [1] repo =="
+git log -1 --format='%h %ad %s' --date=iso
+echo "unpushed=$(git rev-list --count origin/main..HEAD 2>/dev/null || echo '?')"
+git status --porcelain 2>/dev/null | head -15
+echo "== [2] harness procs =="
+ps -eo pid,etimes,args | grep -E '[b]aize_harness_loop|[h]arness_loop\.sh' | cut -c1-170
+echo "predict_procs=$(pgrep -fc 'run_verified_full.py predict' 2>/dev/null || echo 0) run_single_procs=$(pgrep -fc 'run_single.py' 2>/dev/null || echo 0)"
+pgrep -af 'opencode run --auto' 2>/dev/null | grep -iE 'harness|swebench|verified' | cut -c1-150 | head -3
+echo "== [3] harness logs =="
+ls -lt /tmp/*harness* 2>/dev/null | head -6
+tail -10 /tmp/baize_harness_loop.log 2>/dev/null | cut -c1-190
+echo "== [4] 10x100 predictions =="
+for d in doc/BaiZe-ISEDA2027/run/harness/swebench_verified_full/predictions_ablate_*_doubao10x100; do
+  [ -d "$d" ] || continue
+  n=$(ls "$d"/*.json 2>/dev/null | wc -l)
+  echo "  $(basename "$d") json=$n"
+done
+ls -lt doc/BaiZe-ISEDA2027/run/harness/swebench_verified_full/reports/progress_ablate_*doubao10x100*.json 2>/dev/null | head -10 | awk '{print $6,$7,$8,$9}'
+echo "== [5] eval/report =="
+pgrep -af 'eval_doubao_10x100|gen_report_10way_doubao' 2>/dev/null | cut -c1-150
+ls -lt doc/BaiZe-ISEDA2027/run/reports/*doubao*10way* doc/BaiZe-ISEDA2027/reports/*doubao*10way* 2>/dev/null | head -4 | awk '{print $6,$7,$8,$9}'
+echo "== [6] MEMORY =="
+ls -l --time-style=+%F_%T doc/BaiZe-ISEDA2027/run/MEMORY_HARNESS.md 2>/dev/null | awk '{print $6,$7}'
+sed -n '1,10p' doc/BaiZe-ISEDA2027/run/MEMORY_HARNESS.md 2>/dev/null | cut -c1-200
+echo "== [7] ops =="
+for f in doc/BaiZe-ISEDA2027/run/ops/.last_run_id doc/BaiZe-ISEDA2027/run/ops/.last_run_id.12 doc/BaiZe-ISEDA2027/run/ops/.last_run_id.17; do echo "$f=$(cat "$f" 2>/dev/null)"; done
+head -2 doc/BaiZe-ISEDA2027/run/ops/inbox.md | cut -c1-120
+echo "== [8] system =="
+uptime
+df -h /nas_train /nas_data 2>/dev/null | tail -3
+nvidia-smi --query-gpu=index,utilization.gpu,memory.used --format=csv,noheader 2>/dev/null | head -8
+echo "=== DONE 358 | $(date '+%F %T') ==="
+```
+
+---
+
+<!-- RUN_ID: 357 -->## RUN_ID 357 — 从 .12 ssh 探 .17 的 vision/posttrain loop 是否存活（只读，不动任何进程）
+
+```text
 set -u
 H=$(hostname 2>/dev/null || echo '?')
 echo "[0] host=$H date=$(date '+%F %T')"
