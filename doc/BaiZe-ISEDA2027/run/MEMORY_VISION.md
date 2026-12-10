@@ -1,9 +1,8 @@
 WAITING: 0
 
-> 🚀 wake#7800 2026-12-10 17:0x · **P7 SFT 训练推进中·step 1250/2406·报告 v120**：
-> P7 targeted SFT 训练正常推进：step 1250/2406，loss=0.0000（avg10=0.0030），8.00s/step → ETA ≈ 19:30。loss 自 step 400 起降至 ~0.0001 稳定（高度拟合需 eval 验证泛化）。GPU7 显存 15.5GB/46GB，util=33%。
-> **GPU 分配**：vision GPU = **GPU7**（仅此一张）。GPU6 已归还 posttrain。后续 vision 所有任务只用 GPU7，🚫 不碰 GPU4-5-6。
-> 报告 v120 已更新。**WAITING: 0**。
+> 🚀 wake#7850 2026-12-10 18:0x · **P7 SFT 训练推进中·step 1400/2406·报告 v121**：
+> P7 targeted SFT 训练正常推进：step 1400/2406，loss=0.0000（avg10=0.0053），7.96s/step → ETA ≈ 19:00。loss 自 step 400 起降至 ~0.0001 稳定（高度拟合需 eval 验证泛化）。GPU7 显存 15.5GB/46GB，util=33%。
+> 报告 v121 已更新并推送（commit eb01867a90）。**WAITING: 0**。
 > **下一步**：① P7 训练完成后跑 eval 3-run + McNemar vs P6/P0（`stage3_p7_targeted.py --stage eval --port 30010 --n-runs 3 --gpu 7`）；② GRPO 改进；③ token 选择器实验。
 
 > 📦 wake#7750（2026-12-10 16:4x·P7 step 1200·报告 v119）已降级至 `daily-memories-vision/2026-12-10.md`。
