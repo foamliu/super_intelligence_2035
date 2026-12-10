@@ -1,5 +1,14 @@
 WAITING: 0
 
+> 🚀 wake#8400 2026-12-10 20:4x · **P8 GRPO 训练启动·重复进程已清理·watcher 就绪·报告 v133**：
+> P8 GRPO（stage3_p8_grpo.py）由前序 wake 于 20:34 启动（PID 3861263, GPU7, CUDA_VISIBLE_DEVICES=7）。发现重复进程（PID 3869067, 20:36 启动）已 kill。训练配置：从 P7 adapter 继续 · 500 题（弱技能 2-3x 加权）· G=4 · lr=1e-5 · 300 steps · shaped reward（exact=1.0/close_2tol=0.5/far_5tol=0.2/wrong=0.1/none=0.0）。
+> step 1/300 完成（91s/step, loss=0.0, reward=1.0, exact=1.0）——首 batch 易题全对导致零梯度。ETA ~04:00（~7.5h）。
+> **实现说明**：ref_log_probs = log_probs.detach()（非独立冻结模型）⇒ ratio 恒=1.0 ⇒ PPO clipping 退化，等效 REINFORCE-with-group-baseline。仍为有效 RL 信号，探索性实验结果照写。
+> watcher PID 3915338 监控训练进程，完成后自动 eval（3-run, port 30011, GPU7）+ McNemar vs P7/P0。
+> GPU6 被 posttrain survey（Llama-3.2-3B, PID 3779493, port 8096）占用——不碰。
+> 报告 v133 已更新（P8 GRPO 训练中 card + 计划表 + 实现说明）。
+> **下一步**：① P8 eval 完成后更新报告 + 论文；② token 选择器实验。**WAITING: 0**。
+
 > 🚀 wake#8300 2026-12-10 20:0x · **P7 论文回填完成·报告 v132·clean compile ✅**：
 > `6_domain_rl.tex` 已回填 P7：① 表 `tab:waveform-vqa-gpu` 新增 P7 行（Targeted rescue SFT, 82.50±0, +10.6, p=1.3e-5, Sig. positive）；② P6 段后新增 P7 叙事段（2406 条·从 P6 adapter·1 epoch·lr=3e-5·5.3h·vs P0 +10.56pp p=1.3e-5·vs P6 +5.83pp 双尾 p=0.065/单尾 p=0.033·捕获 oracle 68%·剩余 ~5pp）；③ Honest status 段更新（P0→P6→P7 迭代组合叙事·剩余 ~5pp）。
 > Clean compile：`rm aux/bbl → pdflatex×2 + bibtex + pdflatex` → round 3 `grep -ci undefined = 0`、`grep -c '^!' = 0` ✅。
@@ -211,13 +220,13 @@ WAITING: 0
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | P7 论文回填完成 ✅ · 6_domain_rl.tex P7 行+叙事+Honest status · clean compile 0 undefined 0 error · P7 eval 3-run=82.5%±0% · McNemar vs P0 p=1.3e-5 ✅ · vs P6 p=0.065 双尾NS/单尾p=0.033 · 全实验闭合 · GPU6+7 空闲 · 报告 v132 · wake#8300 |
+| PHASE | P8 GRPO 训练中 (PID 3861263, GPU7, step 1/300, 90.6s/step, ETA ~04:00) · watcher PID 3915338 自动 eval · 报告 v133 · wake#8400 |
 | WAITING | 0 |
 | 已完成 | 三阶段(1+2+3-P0/P1/P2/P3)✅ · 方法论报告✅ · P0 SFT 71.94%±11.32% p=9.67e-23✅ · P1 −8.6pp **p=0.011 显著负**(修正)✅ · P2 r=64 −8.6pp p=2.4e-05 显著负✅ · P3 tool −6.1pp p=0.034 显著负✅ · P4-aug 70.0%±0% p=0.200 NS✅ · P5 55.0%±0% **p=2.0e-4 显著负**(修正)✅ · P4-sel 69.17%±0% **p=0.121 NS**(修正)✅ · **P4-aug+sel Oracle=87.50% 互补✅** · **McNemar 修正(3处)**✅ · **论文 6_domain_rl.tex 回填(GPU 规模节+表+P6行+P7行+叙事+honest status)**✅ · WaveView p=0.008✅ · **P6 SFT 训练完成(3000/3000)**✅ · **P6 eval 76.67%±0% p=0.000621 显著正(首个超越 P0)**✅ · **P7 targeted SFT 训练完成(2406/2406, avg10=0.0040, 5.3h)**✅ · **P7 eval 3-run=82.5%±0% 新高**✅ · **P7 McNemar vs P0 p=1.3e-5 高度显著✅ · vs P6 p=0.065 双尾NS/单尾p=0.033**✅ · **P7 论文回填(P7 表行+叙事段+Honest status 更新+clean compile)**✅ · 报告v132✅ |
-| 当前动作 | GRPO 改进（reward shaping / harder prompts）· token 选择器实验 |
-| 下一步 | ① GRPO 改进；② token 选择器实验 |
-| 阻塞 | 无 |
-| 更新 | **2026-12-10 (wake#8300)**：P7 论文回填完成 · 6_domain_rl.tex P7 行+叙事+Honest status · clean compile 0 undefined 0 error · 报告 v132。 |
+| 当前动作 | P8 GRPO 训练中（GPU7, 300 steps, shaped reward, G=4, lr=1e-5）· watcher 自动 eval |
+| 下一步 | ① P8 eval 完成后更新报告+论文；② token 选择器实验 |
+| 阻塞 | 无（GPU6 被 posttrain survey 占用，不碰；GPU7 训练中） |
+| 更新 | **2026-12-10 (wake#8400)**：P8 GRPO 训练启动 · 重复进程已清理 · watcher 就绪 · 报告 v133。 |
 > 🚀 wake#3462 2026-12-08 22:31 · **心跳·报告已交付确认**：`reports/report_vision_progress_20261208_zh.html` v34 完整（678行/13节/含Oracle分析）。用户令「把进展、卡点和计划写成中文 HTML 报告」已交付。全实验闭合·GPU6已释放。**WAITING: 0**。
 
 > 📦 wake#3860（2026-12-09 07:15·心跳·CUDA 死锁·报告 v45）已降级至 `daily-memories-vision/2026-12-09.md`。
