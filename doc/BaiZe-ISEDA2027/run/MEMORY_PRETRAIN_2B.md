@@ -1,6 +1,8 @@
-WAITING: 0 — **🟢 训练健康(iter=448690/700k·step~7.9s·0NaN·0Skip·loss avg20=1.4882·grad avg20=0.0797·.12 8×100%/75GB·ckpt=448000✅·next ckpt=450000(~1310步×7.9s≈2.9h→~09:50)·L1+L2 autoqueue alive(done 440k·下次450k)·SVG✅+S2健康✅)**
+WAITING: 0 — **🟢 训练健康(iter=448754/700k·step~7.9s·0NaN·0Skip·loss avg20=1.4823·grad avg20=0.0852·.12 8×90-100%/75GB+.29 8×86-100%/75GB·ckpt=448000✅·next ckpt=450000(~1246步×7.9s≈2.7h→~09:50)·L1+L2 autoqueue alive(done 440k·下次450k)·SVG✅+S2健康✅)**
 
-> 📋 **#332000 心跳（07:08·12-11）· ✅ 训练健康·训练长跑中(PID1987411 train.sh alive·PID2003902 torchrun alive·.29 torchrun node_rank1 alive·16GPU全活)·.12 8×100%/75GB·step~7.9s·0NaN·0Skip** · TB step=448690·loss=1.4608(last5=[1.5088,1.4377,1.5366,1.4913,1.4608]正常·avg20=1.4882)·grad-norm last5=[0.0829,0.0808,0.0781,0.0878,0.0832](正常·avg20=0.0797)·lr=0.001·loss-scale=1.0·0NaN·0Skip · L1 autoqueue(PID3110126 alive·3d17h·done 440k·sleeping→下次450k) · L2 autoqueue(PID2611414 alive·1d17h·done 440k·sleeping→下次450k) · **ckpt=448000(✅05:32落盘)** · next ckpt=450000(ETA~09:50·~1310步×7.9s) · next eval=450k(~10:00) · SVG修复✅(3 SVG/0 canvas/0 CDN·已验证)·S2健康检查✅(两用户令已闭合) · ETA~2027-01-03 · **下轮**:监控训练等450k ckpt落盘→L1+L2 eval
+> 📋 **#334000 心跳（07:12·12-11）· ✅ 训练健康·训练长跑中(PID1987411 train.sh alive·PID2003902 torchrun alive·.29 torchrun node_rank1 alive·16GPU全活)·.12 8×90-100%/75GB+.29 8×86-100%/75GB·step~7.9s·0NaN·0Skip** · TB step=448754·loss=1.4483(last5=[1.476,1.3795,1.5212,1.5184,1.4483]正常·avg20=1.4823)·grad-norm last5=[0.0955,0.0923,0.087,0.0882,0.0787](正常·avg20=0.0852)·lr=0.001·loss-scale=1.0·0NaN·0Skip · L1 autoqueue(PID3110126 alive·done 440k·sleeping→下次450k) · L2 autoqueue(PID2611414 alive·done 440k·sleeping→下次450k) · **ckpt=448000(✅05:32落盘)** · next ckpt=450000(ETA~09:50·~1246步×7.9s) · next eval=450k(~10:00) · SVG修复✅(3 SVG/0 canvas/0 CDN·已验证)·S2健康检查✅(两用户令已闭合) · ETA~2027-01-03 · **下轮**:监控训练等450k ckpt落盘→L1+L2 eval
+
+> 📋 **#332000 心跳（07:08·12-11）· ✅ 训练健康 → 已归档
 
 > 📋 **#330000 心跳（07:02·12-11）· ✅ 训练健康 → 已归档
 
