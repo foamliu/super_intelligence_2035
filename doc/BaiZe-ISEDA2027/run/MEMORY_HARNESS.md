@@ -1,17 +1,36 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-<!-- HEALTH: Phase 0 DONE (report 36ef9e7c91). Phase 1 Qiming canary RETRY running (10:33 start, 900s timeout). Fixes applied: (1) gw_proxy port 9108 with personal key (project key 429'd), (2) glue proxy fix — pip install now works via proxy, API calls bypass via no_proxy=localhost, (3) python symlink in ~/.local/bin. Canary made 7 turns: installed erfa, analyzed code, started editing separable.py, then stuck on `find / -name erfa*` (bash timeout 600s will kill it). Glue fix committed a78e6836db. Next: check if canary produced patch → if yes start batch 200 → 10×200 report. -->
+<!-- HEALTH: Phase 0 DONE (report 36ef9e7c91). Phase 1 Qiming canary PASSED (patch=2231B, 510k tok, 41 API calls). Batch 200 STARTED (PID 3179291, 199 pending, personal key port 9108, ~510k tok/case → ~100M tok for 200 cases → fits 1 personal key 5h window). Glue git_patch fix: exclude qiming.json/.qiming.json.bak from diff. Next: monitor batch → eval → 10×200 report. -->
 ```
-PHASE:        Phase 1 Qiming canary RETRY running (fixes applied, waiting for completion)
-已完成:       9×200 report committed (36ef9e7c91) · glue proxy fix committed (a78e6836db) · gw_proxy 9108 personal key started · python symlink created
-当前动作:     wake1155 10:42: Qiming canary retry running (started 10:33, 7 turns done, model edited separable.py, stuck on find / bash timeout will kill at ~10:44:36, canary timeout ~10:50)
-下一步:       check canary result → if patch produced, start batch 200 → 10×200 report
+PHASE:        Phase 1 Qiming batch 200 running (199 pending, personal key)
+已完成:       9×200 report committed (36ef9e7c91) · canary PASSED (astropy-12907, 2231B patch, 510k tok) · glue git_patch fix (exclude qiming config from diff) · gw_proxy 9108 personal key running
+当前动作:     wake1156 10:54: Qiming batch 200 started (PID 3179291, 199 pending, case 2/200 running, personal key port 9108, ETA ~10-15h at 1 worker)
+下一步:       monitor batch progress → when 200/200 done → eval (workers=8) → 10×200 report
 阻塞:         无
 ERROR_COUNT:  0
 ```
 
-## wake1155 10:42 · Phase 1 Qiming canary RETRY running (fixes applied, 7 turns, model editing code)
+## wake1156 10:54 · Phase 1 Qiming canary PASSED, batch 200 STARTED
+
+- **Phase 0 COMPLETE** (unchanged): 9×200 report committed (36ef9e7c91), 471 infra + 46 ability_fail classified.
+
+- **Phase 1 Qiming canary PASSED** (completed 10:50:25):
+  - Case: `astropy__astropy-12907` — patch=2231B (real fix: separable.py `1`→`right` + regression test), usage=510k tok (41 API calls)
+  - All 3 canary criteria met: ✅ real bash tool_call ✅ non-empty model_patch ✅ usage captured
+  - Earlier canaries (08:11, 08:21) failed with InvalidHTTPResponse (wrong gw_proxy port/key); fixed by switching to port 9108 + personal key
+
+- **Glue script fix** (run_qiming_predict.py git_patch): 
+  - Old: renamed qiming.json → .qiming.json.bak (leaked into diff!)
+  - New: move qiming.json to /dev/shm before diff, exclude qiming.json/.qiming.json.bak via pathspec
+
+- **Batch 200 RUNNING** (PID 3179291, started 10:54:43):
+  - 1/200 canary case SKIP (already predicted), 199 pending
+  - gw_proxy :9108 personal key (HTTP 200, no 429)
+  - Token estimate: ~510k tok/case × 200 = ~102M → fits personal key 100M/5h budget
+  - ETA: ~10-15h at 1 worker (day mode, personal key only)
+  - Log: `/tmp/qiming_batch_200.log`
+  - Resume logic: skips already-predicted cases (non-empty patch or usage>0)
 
 - **Phase 0 COMPLETE** (unchanged): 9×200 report committed (36ef9e7c91), 471 infra + 46 ability_fail classified.
 

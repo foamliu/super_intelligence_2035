@@ -103,17 +103,28 @@ def reset_workdir(workdir: Path, base_commit: str):
 
 def git_patch(workdir: Path) -> str:
     qiming_cfg = workdir / "qiming.json"
-    had_cfg = qiming_cfg.exists()
-    if had_cfg:
+    qiming_bak = workdir / ".qiming.json.bak"
+    saved = None
+    if qiming_cfg.exists():
+        saved = Path("/dev/shm") / f"qiming_cfg_{os.getpid()}.json"
         try:
-            qiming_cfg.rename(workdir / ".qiming.json.bak")
+            shutil.copy2(qiming_cfg, saved)
+            qiming_cfg.unlink()
+        except OSError:
+            pass
+    if qiming_bak.exists():
+        try:
+            qiming_bak.unlink()
         except OSError:
             pass
     run(["git", "add", "-N", "."], workdir, timeout=60, with_proxy=False)
-    r = run(["git", "--no-pager", "diff", "HEAD"], workdir, timeout=120, with_proxy=False)
-    if had_cfg:
+    r = run(["git", "--no-pager", "diff", "HEAD", "--",
+             ":(exclude)qiming.json", ":(exclude).qiming.json.bak"],
+            workdir, timeout=120, with_proxy=False)
+    if saved:
         try:
-            (workdir / ".qiming.json.bak").rename(qiming_cfg)
+            shutil.copy2(saved, qiming_cfg)
+            saved.unlink()
         except OSError:
             pass
     return r[0]
