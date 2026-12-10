@@ -1,7 +1,7 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 1
-<!-- HEALTH: 2026-12-11 05:46: 10×100 全链路闭环。gate=PARTIAL（B6 config hash 追溯式，B1-B5 全绿）。本轮为空闲巡检：无新用户令、无在跑 predict/eval 进程、inbox/任务书均无新增。体积维护：wake1266~1283 共 18 条「空闲巡检」心跳已归档至 ARCHIVE，MEMORY 32KB→20KB。无新令。WAITING:1=等用户令。 -->
+<!-- HEALTH: 2026-12-11 05:51: 空闲巡检（无新令）。gate=PARTIAL（B6 config hash 追溯式，B1-B5 全绿）不变；任务书最新 f429e12b15（22:0x 令）已消费闭合；inbox .last_run_id=362 已消费；无在跑 predict/eval 进程（仅 loop 自身）；git ahead/behind=0/0。无待办。WAITING:1=等用户令。 -->
 <!-- ⚠️ 历史 policy 口径作废（2026-12-10）：arm4-7 修复前 policy 引擎未加载(轴1,缺 CLINE_REQUIRED_PLUGINS)、arm8 误带 policy(轴2)。run3/run1/run2 的 policy 结论全部作废，已加 INVALID 水印。以 10×100 修复后重跑为准。RCA: reports/report_harness_policy_config_rca_zh.html（policy 根因/修复/验证 B1-B5 已 VERIFIED；机制⑤ config hash 为追溯式，见 policy_evidence_10x100.json B6） -->
 ```
 PHASE:        Phase 5 · 10×100 全链路闭环 (predict 1000 + eval 1000 + 10way 报告生成) + policy修复 B1-B5 VERIFIED / gate=PARTIAL(B6)
