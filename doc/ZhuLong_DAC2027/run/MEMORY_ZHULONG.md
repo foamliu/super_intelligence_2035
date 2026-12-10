@@ -28,7 +28,7 @@
 > - **统计**：r36b vs (r35, r37) 配对检验（McNemar / paired bootstrap）；r35 与 r37 应无显著差异（否则 baseline 漂移）。
 >
 > **r32 处置**：r32 由陈熙元接管，zhulong 不碰 r32。
-> **当前 zhulong 职责**：r38 正常温度计循环跑中（doubao-pro baseline）→ 持续循环直到用户令停。ABA 三轮（r35/r36b/r37）已收口，cimi_search 干预无显著增益（详见 `reports/thermo_feedback_r36b.md`）。
+> **当前 zhulong 职责**：r39 正常温度计循环跑中（doubao-pro baseline · 423/500 mid 17.1% · 0 FUSE · MCP=eda_flow only · ETA ~55min）→ 持续循环直到用户令停。r38 已收口（18.70% / MIXED · 详见 `reports/thermo_feedback_r38.md`）。ABA 三轮（r35/r36b/r37）已收口，cimi_search 干预无显著增益（详见 `reports/thermo_feedback_r36b.md`）。
 
 > ## 🔴 2026-12-07 用户令更新（历史） · deepseek key 已就位 · r32 插入 deepseek 临时轮 · r33 起回 doubao-pro
 > **背景**：12-05 用户令原计划 r27=deepseek-v4-pro-cloud，因缺 key BLOCKED 跳过（r28~r31 均为 doubao-pro）。**用户已于 12-07 补 key**（canary ✅ curl /cloud/v1 deepseek-v4-pro-cloud 200 PONG）。key 已存进非 repo 脚本（铁律：key 不入 repo/MEMORY）：
@@ -102,3 +102,5 @@ WAITING: 1（2026-12-10 08:27 wake#2553 r39 mid-run·376/500(75%)·PASS=61 FAIL=
 > [wake#2484 维护·2026-12-08 08:01] r14/r15/r16 中段监控 pointer 块（wake#2192~wake#2216·共 16 行）已滚出至各自 `daily-memories/2026-11-30.md` 与 `daily-memories/2026-12-01.md`（原文未改·仅 MEMORY 内 pointer 行合并）。r14 收口 MIXED / r15 收口 MIXED + r16 起跑 / r16 中段监控（CLEAN→MIXED 候选复算纠正）历史可查 `daily-memories/2026-11-30.md`§[wake#2192~wake#2209] + `daily-memories/2026-12-01.md`§[wake#2211~wake#2216]。原文不改。
 
 > [wake#2305 维护·2026-12-03 15:10] MEMORY 超 40KB 硬限，wake#2187 及更早 pointer 行已滚入 `daily-memories/2026-12-03.md`§[MEMORY rollout · wake#2305 维护]。原文不改。
+
+- [wake#2554 r39 mid-run 监控·2026-12-10 09:10] thermo r39 正常温度计轮 mid-run 健康监控（423/500 judged·84%·PASS=71 FAIL=343 ERROR=9·mid Pass@1=17.14%(71/414)·0 FUSE·不干预）。环境核验：model=doubao-seed-2.0-pro-cloud✓·MCP=eda_flow only(research server 已回滚)✓·cline 3.0.76✓·roster_sha 11a4e1d14f51 锁定✓·PID 2744848 活·ETA ~55min。r38 已收口 18.70%/MIXED（`thermo_feedback_r38.md`）·HTML 已含 r38。ABA（r35/r36b/r37）已收口无显著增益。pgrep 有输出→不干预、不起 batch、不 kill，待 r39 自然收口后下一 wake 处理。
