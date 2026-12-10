@@ -1,7 +1,7 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
-WAITING: 0
-<!-- HEALTH: 2026-12-11 01:44: predict 1000/1000 全收口(01:33)。B4 case级负例完成(policy_negative_test.py sympy__sympy-11618 rc0/63.7s/audit=0 + preflight ABORT EXIT=1)→gate VERIFIED。修preflight bug(case_count误算summary文件101>100→改*__*__*.json glob)。eval_doubao_10x100.sh 运行中(arm0 zhulong workers=8,01:33起)。gate=B1-B6全绿。policy_evidence_10x100.json 01:44 gate_status=VERIFIED。下一步:等eval(10臂~1-2h)→gen_report_10way→commit。 -->
+WAITING: 1
+<!-- HEALTH: 2026-12-11 01:49: predict 1000/1000 全收口(01:33)。B4 case级负例完成→gate VERIFIED(B1-B6全绿)。修preflight bug(改*__*__*.json)。eval_doubao_10x100.sh 运行中(arm0 DONE resolved=55, arm1 进行中, 01:33起~1.8h/10臂)。全部产物已 commit+push。WAITING:1=eval running(30min轮询)。下一步:eval收口后 gen_report_10way 自动生成→检查报告→commit。 -->
 <!-- ⚠️ 历史 policy 口径作废（2026-12-10）：arm4-7 修复前 policy 引擎未加载(轴1,缺 CLINE_REQUIRED_PLUGINS)、arm8 误带 policy(轴2)。run3/run1/run2 的 policy 结论全部作废，已加 INVALID 水印。以 10×100 修复后重跑为准。RCA: reports/report_harness_policy_config_rca_zh.html（已 VERIFIED） -->
 ```
 PHASE:        Phase 4 · eval_doubao_10x100.sh running (arm0起) + policy修复 VERIFIED (wake1236)
