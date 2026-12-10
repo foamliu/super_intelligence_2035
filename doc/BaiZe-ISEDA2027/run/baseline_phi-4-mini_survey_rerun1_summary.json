@@ -2,10 +2,10 @@
   "arm": "phi-4-mini_survey_rerun1",
   "model": "Phi-4-mini-instruct",
   "model_path": "/nas_data/app.e0031982/models/Phi-4-mini-instruct",
-  "served_model_name": "phi-4-mini",
+  "served_model_name": "phi-4-mini-survey",
   "endpoint": "http://127.0.0.1:8097/v1",
   "gpu": "GPU4(:8097)",
-  "parser": "phi4_mini_json",
+  "parser": "hermes",
   "serving_engine": "vllm",
   "run": 1,
   "n_tasks": 158,
@@ -15,5 +15,5 @@
   "caliber": "A0_base_ragfix",
   "infra_fail": true,
   "infra_reason": "no codegen JSONL output — likely parser incompatibility (0 .py files generated)",
-  "timestamp": "2026-12-10T18:19:48+08:00"
+  "timestamp": "2026-12-10T19:50:27+08:00"
 }

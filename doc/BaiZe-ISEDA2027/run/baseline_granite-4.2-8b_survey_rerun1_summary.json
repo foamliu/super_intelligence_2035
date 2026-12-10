@@ -2,10 +2,10 @@
   "arm": "granite-4.2-8b_survey_rerun1",
   "model": "granite-4.2-8b",
   "model_path": "/nas_data/app.e0031982/models/granite-4.2-8b",
-  "served_model_name": "granite-4.2-8b",
+  "served_model_name": "granite-4.2-8b-survey",
   "endpoint": "http://127.0.0.1:8098/v1",
   "gpu": "GPU5(:8098)",
-  "parser": "granite4",
+  "parser": "hermes",
   "serving_engine": "vllm",
   "run": 1,
   "n_tasks": 158,
@@ -15,5 +15,5 @@
   "caliber": "A0_base_ragfix",
   "infra_fail": true,
   "infra_reason": "no codegen JSONL output — likely parser incompatibility (0 .py files generated)",
-  "timestamp": "2026-12-10T18:19:48+08:00"
+  "timestamp": "2026-12-10T19:50:27+08:00"
 }
