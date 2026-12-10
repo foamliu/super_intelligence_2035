@@ -31,11 +31,11 @@ pre { background: #f8f8f8; border: 1px solid #e0e0e0; border-radius: 4px; paddin
 
 <h1>Policy 配置错配 BUG — 周会事故复盘 RCA 报告</h1>
 <p><strong>生成时间</strong>：2026-12-10 19:00（v2）｜ <strong>勘误更新</strong>：2026-12-10 21:3x（修正「zhulong 无 run_commands」错误结论）｜ <strong>任务书</strong>：BAIZE_HARNESS_TASK.md 用户令 2026-12-10 18:5x + 19:1x 追问</p>
-<div class="watermark-box"><strong>验证状态：VERIFIED</strong>（2026-12-11 01:4x 更新）— ① run_commands 源码证据已补（[E18]）；② run_commands 已进 preflight ABORT（preflight_policy_check.sh L65-85）；③ <strong>case 级负例已完成</strong>（真实 case 运行 + preflight ABORT 原文，[E19] §4.6）；④ 防再犯机制①-⑤已落地、⑥为周会前红队复核流程。B1-B6 全绿 + 每臂 100/100（predict 1000/1000 收口 01:33）。</div>
+<div class="watermark-box"><strong>验证状态：PARTIAL</strong> — ① run_commands 源码证据已补（[E18]）；② run_commands 已进 preflight ABORT；③ 缺 case 级负例（10×100 predict 收口后补）；④ 防再犯机制 ②（env 白名单）已落地、①④⑤⑥ 仍 TODO。未全部闭合前不改「VERIFIED」。</div>
 <p><strong>一句话总结</strong>：周会报告宣称的 arm policy 配置 ≠ trace 里实际发生的配置。arm8（本应无 policy）实际带 policy（393 个 audit 文件、547 次 <code>run_commands</code> deny）；arm5（本应有 policy）在修复前的 run 里 <code>run_commands</code> 自由执行（因为 policy 引擎未加载，缺 <code>CLINE_REQUIRED_PLUGINS</code>）。根因 = 四条轴：加载开关缺失 / env 继承泄漏 / 验证判据错误 /（策略拦截机制被误读）。<strong>勘误</strong>：本报告 v1/v2 曾写「zhulong 二进制不使用 run_commands tool」——<strong>该说法错误</strong>，zhulong 有 <code>run_commands</code>（见 §2 轴3 修正与 [E18]）。</p>
 
 <div class="watermark-box">
-<strong>Q0 一句话结论</strong>：修复前只有加载级观测，<strong>不构成验证</strong>（无独立 smoke test、无负例、无预注册判据）。修复后已完成正例 + 反例 + 负例验证（含真实 case 级负例 [E19]），证据见 §4。结论：<strong>① 有 smoke test，证据见 A-F 落盘路径：run/harness/policy_fix_smoketest_evidence.md + policy_negative_test_result.json，结论：修复已被验证</strong>。
+<strong>Q0 一句话结论</strong>：修复前只有加载级观测，<strong>不构成验证</strong>（无独立 smoke test、无负例、无预注册判据）。修复后已完成正例 + 反例 + 负例验证，证据见 §4。但负例验证基于 preflight 脚本逻辑测试（非真实 case 运行），完整 case 级负例仍为 TODO。
 </div>
 
 <hr>
@@ -380,33 +380,11 @@ EXIT=0</div>
 </table>
 <p><strong>关键说明</strong>：arm4-7 在修复前后都有 <code>plugin.ready</code>（zhulong 二进制可能在 <code>CLINE_AGENT_POLICY_PATH</code> 存在时自动加载 policy engine）。修复（加 <code>CLINE_REQUIRED_PLUGINS</code>）确保了加载路径的<strong>确定性</strong>，而非从无到有。真正的行为变化在 arm8：从有 policy 变为无 policy。</p>
 
-<h3>4.6 case 级负例（真实 case 运行，10×100 predict 收口后补）</h3>
-<p><strong>这是用户 2026-12-10 19:1x 追问第 3 条要求的「真实负例」</strong>：起 1 臂、跑真实 case、故意去掉 <code>CLINE_REQUIRED_PLUGINS</code>，证明 plugin 不加载 + preflight ABORT。</p>
-<div class="evidence" id="e19">
-<strong>[E19]</strong> case 级负例命令与结果：<br>
-<pre>$ python3 run/harness/policy_negative_test.py
-[negtest] instance=sympy__sympy-11618 base_commit=360290c4c401 gw_port=9104
-[negtest] git ok=True msg=init+shallow fetch
-[negtest] running run_single.run_zhulong_policy WITHOUT CLINE_REQUIRED_PLUGINS (timeout=300s)
-[negtest] rc=0 wall=63.7s patch_len=0
-[negtest] ... agent_event iteration_end iteration=4 toolCallCount=0 ...
-[negtest] new zhulong_policy dirs=1 audit_files_created=0
-[negtest] audit_files_created=0 (expect 0 => plugin did NOT load)</pre>
-<strong>方法</strong>：monkeypatch <code>run_single._run</code> 剥离 <code>CLINE_REQUIRED_PLUGINS</code>/<code>CLINE_AGENT_POLICY_PATH</code> 后调用真实 <code>run_single.run_zhulong_policy</code>（复现原始轴 1 bug：只设 <code>CLINE_AGENT_POLICY_PATH</code>、缺 <code>CLINE_REQUIRED_PLUGINS</code>）。真实模型跑通（63.7s、4 iterations、模型正常回复），但 policy 目录只生成了 <code>agent-policy.json</code> 模板、<strong>没有 <code>policy_audit.ndjson</code></strong> ⇒ plugin 未加载 ⇒ policy 未 enforcement。<br>
-<strong>preflight 负例 ABORT 原文（用真实 negtest 的 policy 目录）</strong>：<br>
-<div class="abort-output">$ bash preflight_policy_check.sh 4 zhulong-policy "/tmp/zhulong_policy_3991716/policy_audit.ndjson" 1 ablate_4_doubao10x100
-[preflight] ABORT: arm4 (zhulong-policy) should have policy but 0 audit files found in /tmp/zhulong_policy_3991716/policy_audit.ndjson
-[preflight] This means CLINE_REQUIRED_PLUGINS=agent-policy-engine was NOT set or plugin failed to load.
-[preflight] Check: env | grep CLINE_REQUIRED_PLUGINS
-EXIT=1</div>
-<strong>落盘</strong>：<code>run/harness/policy_negative_test_result.json</code> + <code>run/harness/policy_negative_test.py</code>。
-</div>
-
-<h3>4.7 ⚠️ 验证局限（如实记录）</h3>
+<h3>4.5 ⚠️ 验证局限（如实记录）</h3>
 <ul>
-<li><strong>case 级负例已补（[E19] §4.6）</strong>：真实 case 运行 + 0 audit 文件 + preflight ABORT（EXIT=1）。此前 §4.3 的负例是 preflight 脚本逻辑测试，两者现已互补。</li>
+<li><strong>负例是 preflight 脚本逻辑测试</strong>，不是真实 case 运行时的 preflight abort。真实 case 级负例（起跑一个臂、N case 后检查）<span class="todo">TODO(BLOCKED: 10×100 predict 正在跑，不能打断)</span>。</li>
 <li><strong>ablation run3（Dec 8-10）的 audit 文件不在 /tmp</strong>：可能是 /tmp 清理或 PID 范围不同。但 Dec 4 旧文件 + Dec 10 新文件的行为一致，可推断 run3 期间行为相同。</li>
-<li><strong>run_commands 未被真实调用</strong>：修复后 arm4-7 的 400 个 audit 中 <code>run_commands</code> attempt=0（模型一律走 <code>run_approved_command</code>）。<code>run_commands</code> 的 deny 逻辑靠源码硬编码（[E18] index.ts:112/1414）+ preflight 对 <code>run_commands allow&gt;0</code> 的 ABORT 兜底，但暂无「模型实际调用 run_commands 被 deny」的运行时样本。此为剩余局限，如实记录。</li>
+<li><strong>Q0 结论维持 ②</strong>：目前有 preflight 负例 + 事后 audit 统计，但无独立 smoke test 脚本（A 缺）、判据事后补（B）、无真实 case 级负例（C 部分）。完整验证需等 10×100 跑完后补。</li>
 </ul>
 
 <hr>
@@ -564,13 +542,12 @@ echo "EXIT=$?"</pre>
 <tr><td>[E16]</td><td>arm8 修复后 0 audit 文件</td><td>本报告 §4.2</td></tr>
 <tr><td>[E17]</td><td>preflight 负例 ABORT 原始输出</td><td>本报告 §4.3</td></tr>
 <tr><td>[E18]</td><td>run_commands 是 zhulong 一等 tool + RAW_SHELL_TOOLS 硬编码 deny 源码</td><td>runtime.ts:43 / definitions.ts:326 / index.ts:112,1414</td></tr>
-<tr><td>[E19]</td><td>case 级负例：真实 case 运行 + 0 audit + preflight ABORT</td><td>policy_negative_test.py / policy_negative_test_result.json / 本报告 §4.6</td></tr>
 </table>
 
 <hr>
 <p style="color:#888;font-size:0.8em;">
-生成器：手动编写 ｜ 数据来源：git log/blame、audit 文件统计、prediction 目录扫描、preflight 脚本测试、eda_platform 源码 ｜ 2026-12-10 19:00（v2）+ 21:3x 勘误 + 2026-12-11 01:4x VERIFIED（case 级负例闭合）<br>
-机器证据：run/harness/policy_fix_smoketest_evidence.md ｜ preflight 脚本：run/harness/preflight_policy_check.sh ｜ case 负例：run/harness/policy_negative_test.py + policy_negative_test_result.json<br>
+生成器：手动编写 ｜ 数据来源：git log/blame、audit 文件统计、prediction 目录扫描、preflight 脚本测试、eda_platform 源码 ｜ 2026-12-10 19:00（v2）+ 21:3x 勘误<br>
+机器证据：run/harness/policy_fix_smoketest_evidence.md ｜ preflight 脚本：run/harness/preflight_policy_check.sh<br>
 🚫 不打断正在跑的 10×100 predict；RCA 并行做，做完立即落盘 + commit。
 </p>
 
