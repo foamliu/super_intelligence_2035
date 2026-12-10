@@ -98,6 +98,12 @@ def run_cline_patched(instance, workdir, timeout):
     agent-policy.json is found → all tool calls denied → silent exit rc=0
     with 0 patch on every instance.  Fix: generate a permissive policy file
     (same template as zhulong-policy) and set CLINE_AGENT_POLICY_PATH.
+
+    Fix #3-revert (2026-12-10 user令): arm8 is the no-policy CONTROL arm.
+    Setting CLINE_AGENT_POLICY_PATH causes the cline binary (which has the
+    policy engine integrated) to actually enforce policy — contaminating
+    the control.  Revert: remove CLINE_AGENT_POLICY_PATH from env entirely.
+    The policy template file is still generated (harmless, never loaded).
     """
     import types
     from run_harness import CLINE_BIN, UNIFIED_MODEL, ClineDriver
@@ -173,7 +179,6 @@ def run_cline_patched(instance, workdir, timeout):
         r = _run(cmd, workdir, timeout, env={
             "OPENAI_API_KEY": DUMMY_KEY,
             "OPENAI_BASE_URL": f"http://127.0.0.1:{os.environ.get('GW_PROXY_PORT', '9090')}/v1",
-            "CLINE_AGENT_POLICY_PATH": _policy_path,
         })
         r.harness = self.name
         r.model_patch = git_patch(workdir)  # R1744 fix: always extract patch; rc!=0 may still have real edits
@@ -329,6 +334,7 @@ def run_zhulong_policy(instance, workdir, timeout):
         r = _run(cmd, workdir, timeout, env={
             "OPENAI_API_KEY": DUMMY_KEY,
             "OPENAI_BASE_URL": f"http://127.0.0.1:{os.environ.get('GW_PROXY_PORT', '9090')}/v1",
+            "CLINE_REQUIRED_PLUGINS": "agent-policy-engine",
             "CLINE_AGENT_POLICY_PATH": _policy_path,
         })
         r.harness = "zhulong-policy"
