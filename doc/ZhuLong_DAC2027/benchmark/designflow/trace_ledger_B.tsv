@@ -2131,6 +2131,6 @@ a36vu					parked		2026-12-03 13:05	r1745: a36vu real session (39msgs) = Aether v
 1796722365282_hscd7.messages.json	weiyue	hfeg0plg79	694	spice_sim	case	EDA-Eval-DesignFlow-AcCapToxiExtractProduce-001	2026-12-11 05:30	
 1796799213437_23lav.messages.json	e0012583	hfeg0plg99	381	spice_sim	case	EDA-Eval-DesignFlow-Sram6tCharDeckGen-001	2026-12-11 05:55	
 1796607295490_d2tek.messages.json	ziangw	hfeg0plg79	293	spice_sim	parked		2026-12-11 03:41	DUP-AVERT: sibling of ls2n2 (ziangw same user same DSPF cell INVD1DBCP51H180L6W25T5LVT.dspf.CMAX_ccworst_0 same 8-corner sweep same .measure rise/fall 10-90 same per-dir corner sub). ls2n2 already cased as EDA-Eval-DesignFlow-CornerCharSimProduce-001 (char L1+L2.live). 1-trace-1-case duplicate, parked.
-1796716064749_bnqqp.messages.json	weiyue	hfeg0plg79	34	characterization	claimed		2026-12-11 04:17	
+1796716064749_bnqqp.messages.json	weiyue	hfeg0plg79	34	characterization	case	EDA-Eval-DesignFlow-ToxiAcCapExtractProduce-001	2026-12-11 07:32	
 1796785245132_qxrrj.messages.json	renjiec	hfeg0plg75	196	spice_sim	claimed		2026-12-11 06:55	
 1796641897461_yj1xz.messages.json	zhililu	hfeg0pkn035	279	spice_sim	claimed		2026-12-11 07:03	
