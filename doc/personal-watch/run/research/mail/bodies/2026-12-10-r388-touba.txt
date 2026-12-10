@@ -1,0 +1,18 @@
+Dear Professor Touba,
+
+I am Yang Liu, a researcher working on LLM agents for EDA and chip-design automation; my work is at https://foamliu.github.io/.
+
+I have been reading your 1996 VTS paper with McCluskey on test-point insertion based on path tracing. The idea of tracing signal paths to decide where a control or observation point most improves testability, instead of relying on random sampling, is the abstraction I keep returning to when judging testability insertion.
+
+I would value your view on three points.
+
+1. In the path-tracing formulation, how is the gain of a candidate test point computed: a probabilistic testability measure such as 1-controllability and observability, or a fault-count estimate? How sensitive is the selected set to that cost metric?
+
+2. When test points are added together with scan and test-data compression, does the drop in pattern count actually become test-data volume savings, or does the control/observe overhead dominate in practice?
+
+3. For today's deterministic ATPG on transition and delay faults, does path-tracing insertion still add value over plain deterministic test generation, and for which fault models would you expect it to?
+
+Thank you for your time.
+
+Best regards,
+Yang Liu

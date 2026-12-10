@@ -9,7 +9,9 @@
 > ⚠️ 首轮（11:3x）`api.semanticscholar.org` 连续返回 `HTTP 429 Too Many Requests`（两次实测）⇒ **S2 未查**，不写估算值；第二轮**未再请求 S2**（仍记为「未查」）。Google Scholar 本机不可达。**不同来源被引数口径不同，禁止跨源比较**。
 >
 > **元数据核验**：标题 / 首次提交日 均取自 arXiv 官方 API（`export.arxiv.org/api/query?id_list=...`，2026-11-11 两轮实测 `HTTP 200` + `application/atom+xml; charset=utf-8`，首轮 4/4、第二轮 4/4 = 累计 8/8）。
-**本轮快照**：累计 **773** 条（**r390 · 2026-12-10 22:3x +3 → 773**（承接 r389 的 #768–#770 = 770；B 轨补「光刻相移掩模 RET / 光刻相关良率 CAD / 三重曝光版图分解」三处真空白，均非 arXiv、OpenAlex+Crossref 双源被引 + DOI，条目级查重 0 命中）：Improving resolution in photolithography with a phase-shifting mask〔Levenson-Viswanathan-Simpson〕`10.1109/t-ed.1982.21037`（**747**/Crossref 450，IEEE Trans. Electron Devices 29(12):1828–1836，1982，IBM；相移掩模以交替 0/180° 相位使相邻透光区衍射相消恢复对比度，分辨率增强技术 RET / PSM 奠基，designflow/data/harness/zhulong）/ Modeling of Lithography Related Yield Losses for CAD of VLSI Circuits〔Maly〕`10.1109/tcad.1985.1270112`（**199**/Crossref 143，IEEE TCAD 4(3):166–177，1985，Warsaw Tech/CMU；缺陷密度 + 临界面积 critical area 解析建模并接入 CAD，DFM/lithography-aware yield 奠基，<500 按开创范式收，designflow/data/harness/zhulong）/ Layout decomposition for triple patterning lithography〔Bei Yu 等〕`10.1109/iccad.2011.6105297`（**109**/Crossref 70，ICCAD 2011 pp.1–8，UT Austin David Z. Pan 组〔论文时，OpenAlex 未给机构〕；冲突图 + 3-coloring 兼顾着色可行性与缝线 stitch/密度代价，多重曝光版图分解奠基，<500 按开创范式/本领域权威收，designflow/harness/zhulong/data）；本轮归属：designflow +3 · harness +3 · zhulong +3 · data +2 · pretrain/posttrain/vision/SLM 各 +0）
+**本轮快照**：累计 **779** 条（**r392 · 2026-12-11 01:3x +3 → 779**（承接 r391 的 #774–#776 = 776；B 轨补「组合等价检查 CEC / EUV 光刻综述 / 电迁移可靠性」三处真空白，均非 arXiv、Crossref + Semantic Scholar 双源被引 + DOI〔**OpenAlex 当日 `429` 日额度耗尽 ⇒ 记 infra，不用它写被引估算**〕，条目级查重 0 命中）：Equivalence Checking Using Cuts and Heaps〔Kuehlmann-Krohm〕`10.1145/266021.266090`（S2 **311** / Crossref 98，DAC '97 pp.263–268，机构未核；cut 分割扇入锥 + heap 组织候选分割点、配合 BDD/SAT 做组合等价检查，CEC 经典，<500 按「开创范式」收，designflow/harness/zhulong）/ Extreme ultraviolet lithography: A review〔Wu-Kumar〕`10.1116/1.2794048`（S2 **402** / Crossref 352，JVST B 25(6):1743–1761，2007，Applied Materials；EUVL 源/光学/掩模/resist/计量系统综述，IF 功率 55–62W vs 180W 目标、25nm 1:1 L/S 约 2.7nm 3σ LER，EUV 领域权威，designflow/data/harness/zhulong）/ Electromigration—A brief survey and some recent results〔Black〕`10.1109/t-ed.1969.16754`（S2 **1,408** / Crossref 1,296，IEEE TED 16(4):338–347，1969，机构未核；铝互连电迁移 + Black 经验寿命模型 MTF∝J^−n·exp(Ea/kT)，EM 设计规则/电流密度上限源头，designflow/data/harness/zhulong）；本轮归属：designflow +3 · harness +3 · zhulong +2 · data +2 · pretrain/posttrain/vision/SLM 各 +0）
+**本轮快照（前一）**：累计 **776** 条（**r391 · 2026-12-11 00:0x +3 → 776**（承接 r390 的 #771–#773 = 773；B 轨补「模拟/AMS 电路设计自动化 / 模型式 OPC / 二维器件 TCAD 仿真」三处真空白，均非 arXiv、OpenAlex+Crossref 双源被引 + DOI，条目级查重 0 命中）：IDAC: an interactive design tool for analog CMOS circuits〔Degrauwe et al.〕`10.1109/jssc.1987.1052861`（**423**/Crossref 305，IEEE JSSC 22(6):1106–1116，1987，CSEM；从 building-block/工艺规格出发对 >40 个模拟 schematic 做尺寸综合，输出数据表 + SPICE2 网表 + ILAC 版图输入，模拟/AMS 设计自动化奠基，<500 按本领域权威/开创范式收，designflow/harness/zhulong）/ Mathematical and CAD framework for proximity correction〔Cobb-Zakhor-Miloslavsky〕`10.1117/12.240907`（**128**/Crossref 52，SPIE Proc. 2726:208–222，1996，UC Berkeley；SOCS 近似 Hopkins 部分相干 + LUT 快速稀疏航空像 + 物理参数化 resist 模型，OPC 闭环修正 48×27 µm² / 6 迭代，模型式 OPC 奠基，<500 按开创范式收，designflow/data/harness/zhulong）/ MINIMOS—A two-dimensional MOS transistor analyzer〔Selberherr-Schütz-Pötzl〕`10.1109/t-ed.1980.20068`（**287**/Crossref 207，IEEE TED 27(8):1540–1550，1980，TU Vienna；二维数值求解半导体方程 + 工艺参数推掺杂 + 含界面距离项的迁移率模型，1 µm MOST 阈值/穿通/亚阈值验证，器件级 TCAD 仿真奠基，<500 按开创范式/本领域权威收，designflow/data/harness/zhulong）；本轮归属：designflow +3 · harness +3 · zhulong +2 · data +1 · pretrain/posttrain/vision/SLM 各 +0）
+**本轮快照（前一）**：累计 **773** 条（**r390 · 2026-12-10 22:3x +3 → 773**（承接 r389 的 #768–#770 = 770；B 轨补「光刻相移掩模 RET / 光刻相关良率 CAD / 三重曝光版图分解」三处真空白，均非 arXiv、OpenAlex+Crossref 双源被引 + DOI，条目级查重 0 命中）：Improving resolution in photolithography with a phase-shifting mask〔Levenson-Viswanathan-Simpson〕`10.1109/t-ed.1982.21037`（**747**/Crossref 450，IEEE Trans. Electron Devices 29(12):1828–1836，1982，IBM；相移掩模以交替 0/180° 相位使相邻透光区衍射相消恢复对比度，分辨率增强技术 RET / PSM 奠基，designflow/data/harness/zhulong）/ Modeling of Lithography Related Yield Losses for CAD of VLSI Circuits〔Maly〕`10.1109/tcad.1985.1270112`（**199**/Crossref 143，IEEE TCAD 4(3):166–177，1985，Warsaw Tech/CMU；缺陷密度 + 临界面积 critical area 解析建模并接入 CAD，DFM/lithography-aware yield 奠基，<500 按开创范式收，designflow/data/harness/zhulong）/ Layout decomposition for triple patterning lithography〔Bei Yu 等〕`10.1109/iccad.2011.6105297`（**109**/Crossref 70，ICCAD 2011 pp.1–8，UT Austin David Z. Pan 组〔论文时，OpenAlex 未给机构〕；冲突图 + 3-coloring 兼顾着色可行性与缝线 stitch/密度代价，多重曝光版图分解奠基，<500 按开创范式/本领域权威收，designflow/harness/zhulong/data）；本轮归属：designflow +3 · harness +3 · zhulong +3 · data +2 · pretrain/posttrain/vision/SLM 各 +0）
 **本轮快照**：累计 **770** 条（**r389 · 2026-12-10 21:0x +3 → 770**（承接 r388 的 #765–#767 = 767；B 轨补「互连串扰/信号完整性 / 高层综合力导向调度 / 互连电感 PEEC 建模」三处真空白，均非 arXiv、OpenAlex+Crossref 双源被引 + DOI，条目级查重 0 命中）：Noise in deep submicron digital design〔Shepard-Narayanan〕`10.1109/iccad.1996.569906`（**233**/Crossref 230，ICCAD 1996 pp.524–531，IBM Watson；深亚微米串扰噪声建模与最坏情况分析，signal integrity 奠基，designflow/data/harness/zhulong）/ Force-directed scheduling for the behavioral synthesis of ASICs〔Paulin-Knight〕`10.1109/43.31522`（**1,162**/Crossref 782，IEEE TCAD 8(6):661–679，1989，Bell Canada/Carleton；力导向调度按操作移动平衡资源压力，高层综合 HLS 奠基，designflow/harness/zhulong）/ Inductance Calculations in a Complex Integrated Circuit Environment〔Ruehli〕`10.1147/rd.165.0470`（**1,129**/Crossref 850，IBM J. Res. Dev. 16(5):470–481，1972，IBM Watson；PEEC 部分元等效电路，互连电感/传输线建模奠基，designflow/data/harness/zhulong）；本轮归属：designflow +3 · harness +3 · zhulong +3 · data +2 · pretrain/posttrain/vision/SLM 各 +0）
 **本轮快照**：累计 **767** 条（**r388 · 2026-12-10 18:0x +3 → 767**（承接 r387 的 #762–#764 = 764；B 轨补「可测性插入 test point insertion / 扫描测试时间压缩 Illinois scan / 测试数据压缩 Golomb 码」三处真空白，均非 arXiv、OpenAlex+Crossref 双源被引 + DOI，条目级查重 0 命中）：Test point insertion based on path tracing〔Touba-McCluskey〕`10.1109/vtest.1996.510828`（**119**/Crossref 94，VTS 1996 pp.2–8，Stanford；按路径追踪选控制/观测点以提升可测性，test-point insertion 经典，designflow/harness/zhulong）/ Reducing test application time for full scan embedded cores〔Illinois scan · Hamzaoğlu-Patel〕`10.1109/ftcs.1999.781060`（**323**/Crossref 255，FTCS-29 1999 pp.260–267，UIUC；扫描输入并联/广播式全扫描降测试应用时间，designflow/harness/zhulong）/ Test data compression for system-on-a-chip using Golomb codes〔Chandra-Chakrabarty〕`10.1109/vtest.2000.843834`（**126**/Crossref 98，VTS 2000 pp.113–120，Duke；Golomb 码按游程压缩测试数据 + 片上解码器，降 volume/测试时间；Crossref<500 按「方法论常青/本领域权威」收，designflow/harness/zhulong）；本轮归属：designflow +3 · harness +3 · zhulong +3 · pretrain/posttrain/vision/data/SLM 各 +0）
 **本轮快照**：累计 **764** 条（**r387 · 2026-12-10 15:0x +3 → 764**（承接 r386 的 #759–#761 = 761；B 轨补「架构级功耗-面积-时序建模 McPAT / SAT 无展开模型检测 IC3(PDR) / 渐近波形评估 AWE」三处真空白，均非 arXiv、OpenAlex+Crossref 双源被引 + DOI，条目级查重 0 命中）：McPAT: An Integrated Power, Area, and Timing Modeling Framework for Multicore and Manycore Architectures〔Li-Ahn-Strong et al.〕`10.1145/1669112.1669172`（**2,959**/Crossref 1,859，MICRO-42 2009 pp.469–480，Notre Dame/HP Labs/SNU/UCSD；微架构级核心/NoC/共享缓存/多域时钟 + 电路级关键路径时序/面积/动态·短路·漏电功耗（ITRS 90→22nm，bulk/SOI/双栅），XML 接口配性能模拟器，提出 EDA²P/EDAP；designflow/harness/data/zhulong）/ SAT-Based Model Checking without Unrolling〔IC3/PDR · Bradley〕`10.1007/978-3-642-18275-4_7`（**868**/Crossref 468/S2 842，VMCAI 2011 LNCS 6538 pp.70–87，CU Boulder；按帧 F_0..F_k 增量学习归纳不变式、SAT 逐帧阻塞坏状态并泛化到子句，不展开转移关系即得无界证明或反例，IC3/PDR 奠基；designflow/harness/zhulong）/ Asymptotic waveform evaluation for timing analysis〔AWE · Pillage-Rohrer〕`10.1109/43.45867`（**1,858**/Crossref 1,404，IEEE TCAD 9(4):352–366，1990，UT Austin/CMU；匹配初值与精确响应前 2q−1 阶矩到低阶 q-pole 模型，支持浮电容/接地电阻/电感/受控源，RC 树上退化为 RC-tree 法，互连时序模型降阶奠基；designflow/harness/zhulong/data）；本轮归属：designflow +3 · harness +3 · zhulong +3 · data +2 · pretrain/posttrain/vision/SLM/recruit 各 +0）
@@ -12760,3 +12762,93 @@
 | 与我们工作的关系 | **designflow（主 · 多重曝光 / 版图分解 / 可制造性判分 ground truth）/ harness（次）/ zhulong（次 · EDA 评测轴）/ data（次）**。<b>动作</b>：① 版图分解类题判分须固定**冲突图构造（间距阈值 / 最小间距规则）、着色数（2/3/4）、缝线代价模型**，否则分解质量不可比；② 与 Levenson(#771 RET)、Maly(#772 良率) 合成「光刻 RET → 多重曝光分解 → 良率」链；③ **3-coloring 可行性 + stitch 最小化**可作为可验证的 EDA 优化题真值。 |
 | 首次收录 | **2026-12-10**（r390 · 22:3x） |
 | 核验状态 | OpenAlex **`200`**（109；ICCAD；biblio 1–8）+ Crossref **`200`**（70；pages 1–8；conference）+ DOI `10.1109/iccad.2011.6105297`；无 arXiv；PDF 因 IEEE/ACM 付费墙**未取**（一句话贡献据 OpenAlex 题名 + 多重曝光分解公认表述，未据原文逐字核数）；条目级查重 0 命中（triple patterning 0 / iccad.2011.6105297 0）；Bei Yu 与 David Z. Pan 作者网已建档不重复。 |
+
+## 774. IDAC: an interactive design tool for analog CMOS circuits（模拟/AMS 设计自动化 · 尺寸综合奠基）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | IDAC: an interactive design tool for analog CMOS circuits |
+| 作者（前 3） | M. G. R. Degrauwe · O. Nys · E. Dijkstra（et al.，共 **6** 位，含 J. Rijmenants · S. Bitz · B. L. A. G. Goffart；CSEM〔Centre Suisse d'Electronique et de Microtechnique〕〔OpenAlex 机构核〕） |
+| 年份 | **1987**（IEEE Journal of Solid-State Circuits 22(6):1106–1116） |
+| 会议 / 期刊 | **IEEE JSSC**（vol. 22, no. 6；Crossref 与 OpenAlex 卷期页码一致） |
+| 被引数 | **423**（OpenAlex `10.1109/jssc.1987.1052861`，查询日 **2026-12-11**；Crossref = 305；<500 但按「开创范式 / 本领域权威」收：模拟/AMS 设计自动化奠基之一） |
+| arXiv / DOI | 无 arXiv（1987 年）｜DOI <https://doi.org/10.1109/jssc.1987.1052861> |
+| 一句话贡献 | 提出 **IDAC**：从**单元库/工艺规格**出发，对**跨导放大器、运放、低噪声 BiMOS 放大器、电压/电流基准、石英振荡器、比较器、过采样 A/D 及其数字抽取滤波器**在 **>40 个模拟 schematic** 上做**尺寸综合**（p-well / n-well CMOS），并自动生成**数据表 + SPICE2 输入网表 + ILAC 模拟版图程序输入**——是**模拟/AMS 电路设计自动化（sizing + 网表/版图接口）**的奠基工作。 |
+| 与我们工作的关系 | **designflow（主 · 模拟/AMS 电路设计题的可验证真值：sizing、SPICE 网表、数据表）/ harness（次 · 网表生成正确性与收敛判分）/ zhulong（次 · 模拟 EDA 评测轴）**。<b>动作</b>：① 模拟类题判分应固定**工艺模型（p/n-well、晶体管模型卡）、性能指标（增益/带宽/相位裕度/功耗）与容差**，否则「综合结果更好」不可比；② 可把 IDAC 的「规格 → 网表 + 数据表」作为**端到端可执行基线**（输出可交给 SPICE 复核）；③ 与已收 SPICE2（#721）合成「模拟 sizing → 网表 → 仿真」链。 |
+| 首次收录 | **2026-12-11**（r391 · 00:0x） |
+| 核验状态 | OpenAlex **`200`**（423；IEEE JSSC；biblio 22/6/1106–1116；机构 CSEM）+ Crossref **`200`**（305；vol 22 iss 6 pages 1106–1116）+ DOI `10.1109/jssc.1987.1052861`；无 arXiv；PDF 因 IEEE 付费墙**未取**（一句话贡献据 OpenAlex `abstract_inverted_index` 摘要，未据原文逐字核数）；条目级查重 0 命中（IDAC 0 / 1052861 0）。 |
+
+## 775. Mathematical and CAD framework for proximity correction（模型式 OPC · 光刻邻近效应修正奠基）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Mathematical and CAD framework for proximity correction |
+| 作者（前 3） | Nicolas B. Cobb · Avideh Zakhor · Eugene A. Miloslavsky（共 **3** 位；University of California, Berkeley〔据作者组，OpenAlex 未逐条给机构，如实标注〕） |
+| 年份 | **1996**（SPIE Proceedings 2726:208–222；Crossref `published` = 1996-06-07） |
+| 会议 / 期刊 | **SPIE Proc.**（vol. 2726；Crossref 与 OpenAlex 卷期页码一致） |
+| 被引数 | **128**（OpenAlex `10.1117/12.240907`，查询日 **2026-12-11**；Crossref = 52；<500 但按「开创范式 / 本领域权威」收：模型式 OPC 奠基之一） |
+| arXiv / DOI | 无 arXiv（1996 年）｜DOI <https://doi.org/10.1117/12.240907> |
+| 一句话贡献 | 给出**模型式 OPC（model-based optical proximity correction）**的数学与 CAD 框架：用 **SOCS（sum of coherent systems）近似 Hopkins 部分相干成像模型** + **查找表快速稀疏航空像仿真**（单点 O(Me)，>10,000 点/秒），再以**物理参数化 resist 模型**由像强度定边缘位置，形成**仿真在环（simulation-in-the-loop）**的掩模修正；48×27 µm² 区域 6 次迭代、96 秒/迭代——是**基于仿真的 OPC / 快速光刻成像**的奠基工作之一。 |
+| 与我们工作的关系 | **designflow（主 · OPC/光刻成像/掩模修正类任务的 ground truth 与判分口径）/ data（次 · 掩模-成像样本）/ harness（次 · 迭代收敛与图像误差判分）/ zhulong（次 · EDA 评测轴）**。<b>动作</b>：① 光刻/OPC 类题判分须固定**照明条件（NA/σ/光源）、resist 模型、像强度采样与边缘判定阈值**，否则「修正更准」不可比；② SOCS + LUT 的**近似误差**应作为显式指标（不能只看最终 CD）；③ 与 Levenson(#771 PSM)、Maly(#772 良率)、MINIMOS(#776 器件仿真) 合成「成像 → 掩模修正 → 器件/良率」链。 |
+| 首次收录 | **2026-12-11**（r391 · 00:0x） |
+| 核验状态 | OpenAlex **`200`**（128；SPIE Proc.；biblio 2726/208–222）+ Crossref **`200`**（52；vol 2726 pages 208–222；SPIE）+ DOI `10.1117/12.240907`；无 arXiv；PDF 因 SPIE 付费墙**未取**（一句话贡献据 OpenAlex `abstract_inverted_index` 摘要，未据原文逐字核数）；条目级查重 0 命中（Mathematical and CAD framework 0 / 240907 0）。 |
+
+## 776. MINIMOS—A two-dimensional MOS transistor analyzer（器件级 TCAD · 二维 MOS 仿真奠基）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | MINIMOS—A two-dimensional MOS transistor analyzer |
+| 作者（前 3） | S. Selberherr · A. Schütz · H. W. Pötzl（共 **3** 位；Technische Universität Wien〔OpenAlex 机构核〕） |
+| 年份 | **1980**（IEEE Transactions on Electron Devices 27(8):1540–1550） |
+| 会议 / 期刊 | **IEEE Trans. Electron Devices**（vol. 27, no. 8；Crossref 与 OpenAlex 卷期页码一致） |
+| 被引数 | **287**（OpenAlex `10.1109/t-ed.1980.20068`，查询日 **2026-12-11**；Crossref = 207；<500 但按「开创范式 / 本领域权威」收：二维器件 TCAD 仿真奠基） |
+| arXiv / DOI | 无 arXiv（1980 年）｜DOI <https://doi.org/10.1109/t-ed.1980.20068> |
+| 一句话贡献 | 提出面向用户的二维 MOS 晶体管数值仿真器 **MINIMOS**：求解**半导体基本方程**（Poisson + 连续性方程），由**工艺参数**推掺杂剖面，并实现含**杂质浓度、电场、温度与到 Si–SiO₂ 界面距离**依赖的**迁移率模型**；用 1 µm 栅长、不同离子注入的 3 个 MOST 验证**阈值漂移 / 穿通抑制 / 亚阈值短沟道效应**——是**器件级 TCAD（2D 数值器件仿真）**的奠基工作。 |
+| 与我们工作的关系 | **designflow（主 · 器件/TCAD 类任务的可验证真值：I-V、阈值、穿通、亚阈值）/ data（次 · 器件/工艺样本）/ harness（次 · 数值收敛与容差判分）/ zhulong（次 · EDA 评测轴）**。<b>动作</b>：① 器件仿真类题判分须固定**网格、迁移率/复合模型、掺杂剖面与边界条件**，否则 I-V 不可比；② 「界面距离项」迁移率是 MINIMOS 的关键物理细节，可作为**模型保真度**断言；③ 与 OPC(#775)、PSM(#771)、良率(#772) 合成「图形 → 器件」链；④ 可作 designflow 中「器件仿真输出是否物理合理」的判分依据。 |
+| 首次收录 | **2026-12-11**（r391 · 00:0x） |
+| 核验状态 | OpenAlex **`200`**（287；IEEE TED；biblio 27/8/1540–1550；机构 TU Wien）+ Crossref **`200`**（207；vol 27 iss 8 pages 1540–1550）+ DOI `10.1109/t-ed.1980.20068`；无 arXiv；PDF 因 IEEE 付费墙**未取**（一句话贡献据 OpenAlex `abstract_inverted_index` 摘要，未据原文逐字核数）；条目级查重 0 命中（MINIMOS 0 / t-ed.1980.20068 0）。 |
+
+## 777. Equivalence Checking Using Cuts and Heaps（组合等价检查 CEC · cut/heap 经典）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Equivalence Checking Using Cuts and Heaps |
+| 作者（前 3） | Andreas Kuehlmann · Florian Krohm（共 **2** 位；机构**未核**〔Crossref/S2 均未给机构，OpenAlex 当日 `429`〕） |
+| 年份 | **1997**（Proceedings of the 34th Design Automation Conference, DAC '97, pp.263–268） |
+| 会议 / 期刊 | **DAC '97**（ACM/IEEE Design Automation Conference；Crossref 卷期页码 263–268） |
+| 被引数 | **311**（Semantic Scholar `10.1145/266021.266090`，查询日 **2026-12-11**；Crossref = 98；OpenAlex 当日 `429` 日额度耗尽、未取，**不写估算**；<500 但按「开创范式」收：CEC 工程化经典） |
+| arXiv / DOI | 无 arXiv（1997 年）｜DOI <https://doi.org/10.1145/266021.266090> |
+| 一句话贡献 | 给出**基于 cut 与 heap 的组合等价检查（CEC）**：把 miter 的扇入锥在 **cut** 处分割成较小子问题，用 **heap** 组织/优先选择候选分割点，从而不必对整段锥一次性做判定（配合 BDD/SAT 的混合决策）——是**组合等价检查从理论走向可扩展实现**的经典方法。（据题名 + CEC 领域公认表述，**未据原文逐字核**） |
+| 与我们工作的关系 | **designflow（主 · RTL vs 综合网表等价检查的判分/真值口径）/ harness（次 · 综合-验证闭环、`cec/dsec` 类断言）/ zhulong（次 · EDA 评测轴）**。<b>动作</b>：① 等价类题判分须固定**是否允许重定时/重命名、黑盒与 don't-care 约束、cut 粒度**；② 与 ABC(#709)/Mishchenko 回信（见 `replies/abc-cav2010.md`）合成「综合 → CEC」链：先报告 `cec` 通过率，再报 `dsec`；③ cut/heap 思路可作为「大 miter 分解」类题的基线算法。 |
+| 首次收录 | **2026-12-11**（r392 · 01:3x） |
+| 核验状态 | Semantic Scholar **`200`**（311；DAC '97，pages 263–268）+ Crossref **`200`**（98；pages 263–268）+ DOI `10.1145/266021.266090`；OpenAlex **`429`**（日额度耗尽，记 infra）；无 arXiv；PDF 因 ACM 付费墙**未取**（贡献据题名 + 公认表述，未逐字核原文）；条目级查重 0 命中（266021.266090 0 / cuts and heaps 0）。 |
+
+## 778. Extreme ultraviolet lithography: A review（EUV 光刻 · 领域权威综述）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Extreme ultraviolet lithography: A review |
+| 作者（前 3） | Banqiu Wu · Ajay Kumar（共 **2** 位；Applied Materials, Inc., Santa Clara〔Crossref 机构核〕） |
+| 年份 | **2007**（Journal of Vacuum Science & Technology B 25(6):1743–1761） |
+| 会议 / 期刊 | **J. Vac. Sci. Technol. B**（vol. 25, no. 6；Crossref 与 S2 卷期页码一致） |
+| 被引数 | **402**（Semantic Scholar `10.1116/1.2794048`，查询日 **2026-12-11**；Crossref = 352；OpenAlex 当日 `429` 未取，**不写估算**；<500 但按「本领域权威」收：EUVL 系统综述） |
+| arXiv / DOI | 无 arXiv（2007 年）｜DOI <https://doi.org/10.1116/1.2794048> |
+| 一句话贡献 | 系统综述 **EUVL** 的历史、工具、光源、计量、聚光/投影光学、resist 与掩模：自 1988 年起北美/欧洲/日本的国家计划与产业联盟推进；截至成文**未发现「show stopper」但几乎每个环节都有挑战**；alpha 步进扫描工具已具全视场能力，而 **IF 功率仅约 55–62 W**（目标 180 W）；resist 已达 **25 nm 1:1 线/空、LER≈2.7 nm (3σ)**；**无缺陷 EUV 掩模**被视为最大障碍之一，COO 是关键考量。（据 Crossref 摘要，未逐字核原文） |
+| 与我们工作的关系 | **designflow（主 · EUV 成像/掩模/resist 类任务的物理口径与判分基线）/ data（次 · 光刻/掩模样本）/ harness（次 · 功率、LER、缺陷等可复算指标）/ zhulong（次 · EDA 评测轴）**。<b>动作</b>：① 造 EUV 相关题须固定**波长 13.5 nm、NA/照明、resist 模型、掩模 3D 效应**；② 可把「IF 功率 / LER / 缺陷密度」作为显式判分指标，禁止只报最终 CD；③ 与 PSM(#771)、OPC(#775)、良率(#772) 合成「EUV 成像 → 掩模修正 → 良率」链。 |
+| 首次收录 | **2026-12-11**（r392 · 01:3x） |
+| 核验状态 | Semantic Scholar **`200`**（402）+ Crossref **`200`**（352；vol 25 iss 6 pages 1743–1761；Applied Materials）+ DOI `10.1116/1.2794048`；OpenAlex **`429`**（日额度耗尽，记 infra）；无 arXiv；PDF 因 AIP 付费墙**未取**（贡献据 Crossref 摘要，未逐字核原文）；条目级查重 0 命中（2794048 0 / Extreme ultraviolet lithography 0）。 |
+
+## 779. Electromigration—A brief survey and some recent results（电迁移可靠性 · Black 方程源头）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Electromigration—A brief survey and some recent results |
+| 作者（前 3） | J. R. Black（**唯一作者**；机构**未核**〔Crossref/S2 均未给机构，OpenAlex 当日 `429`〕） |
+| 年份 | **1969**（IEEE Transactions on Electron Devices 16(4):338–347） |
+| 会议 / 期刊 | **IEEE Trans. Electron Devices**（vol. 16, no. 4；Crossref 卷期页码 338–347） |
+| 被引数 | **1,408**（Semantic Scholar `10.1109/t-ed.1969.16754`，查询日 **2026-12-11**；Crossref = 1,296；OpenAlex 当日 `429` 未取，**不写估算**；≥500） |
+| arXiv / DOI | 无 arXiv（1969 年）｜DOI <https://doi.org/10.1109/t-ed.1969.16754> |
+| 一句话贡献 | 综述**铝薄膜互连的电迁移（electromigration）**：导通电子与金属离子动量交换驱动离子迁移，形成**空洞/开路**与**小丘/短路**两类失效；并给出以**电流密度 J、激活能 Ea、温度 T** 表示的**中位寿命经验模型（Black 方程，MTF ∝ J^−n·exp(Ea/kT)，n≈2）**——是 **EM 设计规则 / 电流密度上限**的源头工作。（据题名 + 领域公认表述，**未据原文逐字核**） |
+| 与我们工作的关系 | **designflow（主 · EM/IR 签核类任务的判分基线：电流密度上限、寿命模型）/ data（次 · 互连/工艺可靠性数据）/ harness（次 · 温度与电流口径）/ zhulong（次 · EDA 评测轴）**。<b>动作</b>：① EM 类题判分须固定**温度、电流波形（DC/AC/pulsed）、n 与 Ea 取值、几何/材料**，否则寿命不可比；② 与 PDN(#747)/IR-drop(#732)/Noise(#768) 合成「供电 → 电流密度 → 可靠性」链；③ 可作为「签核报告是否给出可复算 MTTF」的 check。 |
+| 首次收录 | **2026-12-11**（r392 · 01:3x） |
+| 核验状态 | Semantic Scholar **`200`**（1,408）+ Crossref **`200`**（1,296；vol 16 iss 4 pages 338–347）+ DOI `10.1109/t-ed.1969.16754`；OpenAlex **`429`**（日额度耗尽，记 infra）；无 arXiv；PDF 因 IEEE 付费墙**未取**（贡献据题名 + 公认表述，未逐字核原文）；条目级查重 0 命中（Electromigration 0 / t-ed.1969.16754 0）。 |
