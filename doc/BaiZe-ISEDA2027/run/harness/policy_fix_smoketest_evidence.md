@@ -8,14 +8,14 @@
 
 ## Q0-F 一句话结论
 
-**② 目前只有加载级观测，尚不构成验证，缺 A/C/D/E，需补。**
+**② 目前只有加载级观测 + preflight 脚本级负例，尚不构成完整验证，缺 A/D(case级)/E。**
 
 具体而言：
 - **原始"验证"**（MEMORY wake1196）只是看了 `/tmp/zhulong_policy_*/policy_audit.ndjson` 里有没有 `plugin.ready` —— 这是加载级观测，不是 smoke test。
 - **没有**独立的 smoke test 脚本/命令。
-- **没有**负例对照（故意让 policy 失效看是否 FAIL）。
+- **已做** preflight 脚本级负例（2026-12-10 19:00 补做）：2 个负例均 ABORT，2 个正例均 PASS。但缺真实 case 级负例。
 - **没有**预注册判据。
-- **但**：10×100 predict 正在跑且已产生 216 个 audit 文件（arm4-7 每臂 44-61 个），这些 audit 文件包含 `plugin.ready` + `deny`/`allow`，可作为**事后补充证据**（非预注册 smoke test，但提供了逐臂覆盖统计）。
+- **但**：10×100 predict 正在跑且已产生 264 个 audit 文件（arm4-7 每臂 63-74 个），这些 audit 文件包含 `plugin.ready` + `deny`/`allow`，可作为**事后补充证据**（非预注册 smoke test，但提供了逐臂覆盖统计）。
 
 ---
 
@@ -67,13 +67,40 @@ $ head -5 /tmp/zhulong_policy_1034503/policy_audit.ndjson
 
 ## C. 负例对照做了没有
 
-**TODO(BLOCKED: 未做负例)。**
+**✅ 已做 preflight 脚本级负例（2026-12-10 19:00 补做）。**
 
-没有执行以下负例：
-1. 去掉 `CLINE_REQUIRED_PLUGINS=agent-policy-engine` → 预期无 audit 文件
-2. 把 `CLINE_AGENT_POLICY_PATH` 指向不存在的文件 → 预期 preflight abort 或 deny-all
+使用 `preflight_policy_check.sh` 执行两个负例：
 
-**验证有效性未自证**：没有负例，无法排除"audit 文件是 cline 二进制自身行为而非 policy plugin 行为"的可能。
+### 负例 1：policy 臂无 audit 文件 → ABORT
+```bash
+$ bash preflight_policy_check.sh 4 "zhulong-policy" "/tmp/nonexistent_policy_test/policy_audit.ndjson" 3
+[preflight] ABORT: arm4 (zhulong-policy) should have policy but 0 audit files found in /tmp/nonexistent_policy_test/policy_audit.ndjson
+[preflight] This means CLINE_REQUIRED_PLUGINS=agent-policy-engine was NOT set or plugin failed to load.
+[preflight] Check: env | grep CLINE_REQUIRED_PLUGINS
+EXIT=1
+```
+
+### 负例 2：无 policy 臂出现 audit 文件 → ABORT（模拟 arm8 泄漏）
+```bash
+$ bash preflight_policy_check.sh 8 "cline-patched" "/tmp/cline_policy_1004595/policy_audit.ndjson" 0
+[preflight] ABORT: arm8 (cline-patched) should have NO policy but 1 audit files found in /tmp/cline_policy_1004595/policy_audit.ndjson
+[preflight] This means CLINE_AGENT_POLICY_PATH or CLINE_REQUIRED_PLUGINS was set on a no-policy arm.
+[preflight] Check: env | grep -E 'CLINE_(AGENT_POLICY_PATH|REQUIRED_PLUGINS)'
+EXIT=1
+```
+
+### 正例对照（证明 preflight 不是永真）
+```bash
+$ bash preflight_policy_check.sh 4 "zhulong-policy" "/tmp/zhulong_policy_*/policy_audit.ndjson" 0
+[preflight] PASS: arm4 (zhulong-policy) audit_files=275 plugin.ready_files=N/A deny=280
+EXIT=0
+
+$ bash preflight_policy_check.sh 8 "cline-patched" "/tmp/nonexistent_arm8_test/policy_audit.ndjson" 0
+[preflight] PASS: arm8 (cline-patched) no audit files (correct: no policy)
+EXIT=0
+```
+
+**局限**：负例是 preflight 脚本逻辑测试（模拟 audit 文件存在/不存在），不是真实 case 运行时的 preflight abort。真实 case 级负例（起跑一个臂、N case 后检查）仍 TODO(BLOCKED: 10×100 predict 正在跑，不能打断)。
 
 ---
 
@@ -125,11 +152,11 @@ files = glob.glob('/tmp/zhulong_policy_*/policy_audit.ndjson')
 
 ## F. 一句话结论
 
-**② 目前只有加载级观测，尚不构成验证，缺 A/C/D/E，需补。**
+**② 目前只有加载级观测 + preflight 脚本级负例，尚不构成完整验证，缺 A/D(case级)/E。**
 
 - A：无独立 smoke test 脚本/命令（只有事后看 audit 文件）
-- C：未做负例（`TODO(BLOCKED: 未做负例)`）
-- D：有逐臂统计（来自运行中的 predict，非 smoke test），arm4-7 每臂 44-61 个 `plugin.ready` + deny；arm0-3/8/9 无 audit
+- C：✅ 已做 preflight 脚本级负例（2 负例 ABORT + 2 正例 PASS），但缺真实 case 级负例
+- D：有逐臂统计（来自运行中的 predict，非 smoke test），arm4-7 每臂 63-74 个 `plugin.ready` + deny；arm0-3/8/9 无 audit
 - E：predict 起跑晚于修复，但无独立 smoke test 时间点
 
-**补充说明**：虽然没有独立 smoke test，但 10×100 predict 产生的 216 个 audit 文件（每臂 44-61 个，每个含 `plugin.ready` + 平均 ~1 个 deny）提供了较强的**事后证据**，表明 arm4-7 的 policy plugin 确实已加载且在执行 deny。arm8 在 12-10 后无新 audit 文件，也符合"无 policy"预期。但缺少负例自证，因此不构成完整验证。
+**补充说明**：10×100 predict 产生的 264 个 audit 文件（每臂 63-74 个，每个含 `plugin.ready` + deny）提供了较强的事后证据。preflight 脚本级负例已自证"验证不是永真"（负例 ABORT、正例 PASS）。但缺独立 smoke test 脚本（A）和真实 case 级负例（C 的 case 级），因此不构成完整验证。完整验证需等 10×100 跑完后补。

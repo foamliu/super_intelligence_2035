@@ -1,16 +1,30 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-<!-- HEALTH: 2026-12-10 18:30: 10×100 doubao predict RUNNING (301/1000). Policy RCA delivered (Q0-Q5). 历史 policy 口径作废. -->
-<!-- ⚠️ 历史 policy 口径作废（2026-12-10）：arm4-7 policy 引擎从未加载(BUG#1)、arm8 误带 policy(BUG#2)。run3/run1/run2 的 policy 结论全部作废，已加 INVALID 水印。以 10×100 修复后重跑为准。RCA: reports/report_harness_policy_config_rca_zh.html -->
+<!-- HEALTH: 2026-12-10 19:00: 10×100 doubao predict RUNNING (~350/1000). 周会事故复盘 RCA v2 交付（四轴根因+负例+5min复核清单+provenance说明）. 历史 policy 口径作废. -->
+<!-- ⚠️ 历史 policy 口径作废（2026-12-10）：arm4-7 policy 引擎虽加载但 run_commands 不拦(轴3)、arm8 误带 policy(轴2)。run3/run1/run2 的 policy 结论全部作废，已加 INVALID 水印。以 10×100 修复后重跑为准。RCA: reports/report_harness_policy_config_rca_zh.html -->
 ```
-PHASE:        Phase 3 · 10×100 doubao-pro predict running (301/1000) + Policy RCA delivered
-已完成:       Step1 kill · Step2 policy fix (arm4-7 CLINE_REQUIRED_PLUGINS added, arm8 env removed) · Step3 predict launched (10 arms) · Policy RCA Q0-Q5 delivered (report + evidence + preflight + watermarks)
-当前动作:     wake1200 18:30: Policy RCA complete (Q0=②只有加载级观测非smoke test; Q1根因=03077a5f8a+d1796bc448; Q2修复=97860acb360+c0f1675f22; Q3逐臂audit统计216files; Q4历史数据作废+水印; Q5 preflight脚本). 10×100 predict 301/1000 (arm0=20 arm1=23 arm2=18 arm3=20 arm4=56 arm5=40 arm6=42 arm7=43 arm8=39 arm9=0).
+PHASE:        Phase 3 · 10×100 doubao-pro predict running (~350/1000) + 周会事故复盘 RCA v2 delivered
+已完成:       Step1 kill · Step2 policy fix · Step3 predict launched · RCA v1 (wake1200) · RCA v2 周会事故复盘 (四轴根因+负例+5min复核清单+provenance+逐臂10行表)
+当前动作:     wake1201 19:00: 周会事故复盘 RCA v2 complete. 四轴根因(加载开关/env继承/策略覆盖面/验证判据). 负例2个均ABORT+正例2个均PASS. 5min复核清单3条命令. provenance(97860acb36 污染)说明. 逐臂10行表. 10×100 predict ~350/1000.
 下一步:       Wait for 100/100 per arm → bash eval_doubao_10x100.sh → gen_report_10way_doubao_pro_100.py → commit+push
 阻塞:         无
 ERROR_COUNT:  0
 ```
+
+## wake1201 19:00 · 周会事故复盘 RCA v2 delivered (四轴根因+负例+5min复核清单)
+
+- **用户令 18:5x（周会事故复盘）**：交一份「能被同事当场复核」的中文 HTML 报告 + 防再犯机制。
+- **交付**：`reports/report_harness_policy_config_rca_zh.html`（v2，覆盖 v1）。含 6 节 + 17 条证据 [E1]-[E17] + 5min 复核清单（3 条命令）。
+- **四轴根因**：①加载开关（CLINE_REQUIRED_PLUGINS 缺失，03077a5f8a）②env继承泄漏（_run dict(os.environ) 透传）③策略覆盖面（allowedTools 不含 run_commands，zhulong 不用该 tool → policy 名义开启实际不拦）④验证判据错误（env存在≠已生效，无负例）。
+- **两条周会反例定位**：反例1 arm8 = /tmp/cline_policy_1004595/policy_audit.ndjson L1(plugin.ready)+L4(run_commands deny)。反例2 arm5 = /tmp/zhulong_policy_3168716/policy_audit.ndjson L1(plugin.ready)+L13(rac allow)，0 rc entries（zhulong 无 run_commands tool）。
+- **负例**：preflight 脚本 2 负例均 ABORT + 2 正例均 PASS（EXIT=1 vs EXIT=0）。负例1=policy臂无audit→ABORT；负例2=无policy臂有audit→ABORT。
+- **provenance**：97860acb36 commit message 说 "no changes" 但实际改了 run_single.py（arm8 移除+arm4-7 补 CLINE_REQUIRED_PLUGINS），同提交卷入别线文件。c0f1675f22 只加 CLINE_DIR。如实记录，不改 git 历史。
+- **6 条避免机制**：①证据驱动报告(禁硬编码) ②env显式白名单(禁dict(os.environ)透传) ③以trace tool+decision为唯一事实源 ④preflight自动abort ⑤config hash绑定 ⑥周会前24h红队复核。
+- **Q0 结论**：② 有 preflight 脚本级负例 + 事后 audit 统计，但无独立 smoke test(A)、无真实 case 级负例(C 部分)、判据事后补(B)。完整验证需等 10×100 跑完。
+- **10×100 predict**：~350/1000，arm4-7 共 264 audit files（每臂 63-74），arm8 0 post-fix audit。
+- **preflight_policy_check.sh** 已修复 grep pattern（decision 在 toolName 之前）+ xargs pipefail 问题。
+- **Next**: 10×100 跑完 → eval → report → commit+push。
 
 ## wake1199 18:22 · 10×100 predict RUNNING (240/1000, all arms+gateways healthy, no 429 storm)
 
