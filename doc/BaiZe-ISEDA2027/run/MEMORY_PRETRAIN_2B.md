@@ -1,6 +1,8 @@
-WAITING: 0 — **🟢 训练健康(iter≈444485/700k·step~8s·loss=1.502·grad=0.081·lr=1e-3·0NaN·0OOM·.12 8×95-100%/75GB·ckpt=444000✅·L1+L2 done 440k·下次=450k·next ckpt=446000(~2.3h)·SVG修复✅+S2健康检查✅)**
+WAITING: 0 — **🟢 训练健康(iter≈444548/700k·step~8s·0NaN·0OOM·.12 8×100%/75GB·ckpt=444000✅·L1+L2 done 440k·下次=450k·next ckpt=446000(~3.0h→~01:00)·SVG修复✅+S2健康检查✅)**
 
-> 📋 **#239000 心跳（21:44·12-10）· ✅ 训练健康·iter≈444485/700k(TB step=444485·loss=1.502·grad-norm=0.081·lr=0.001·step~8s·0NaN·0OOM)** · .12 8×95-100%/75GB · L1 autoqueue(PID3110126 alive·done 440k·sleeping→下次450k) · L2 autoqueue(PID2611414 alive·done 440k·sleeping→下次450k) · **ckpt=444000(✅已落盘)** · next ckpt=446000(~1515步×8s≈3.4h→~01:00) · next eval=450k(~明日10:00) · SVG修复✅+S2健康检查✅(两用户令已闭合) · ETA~2027-01-03 · **下轮**:监控训练等450k ckpt落盘→L1+L2 eval
+> 📋 **#243000 心跳（22:01·12-10）· ✅ 训练健康·iter≈444548/700k(step~7.9-8.2s·0NaN·0OOM)** · .12 8×67-100%/75GB · L1 autoqueue(PID3110126 alive·done 440k·sleeping→下次450k) · L2 autoqueue(PID2611414 alive·done 440k·sleeping→下次450k) · **ckpt=444000(✅已落盘·73min前)** · next ckpt=446000(~1452步×8s≈3.2h→~01:15) · next eval=450k(~明日10:00) · SVG修复✅(0 canvas/0 CDN/9 svg)+S2健康检查✅(两用户令已闭合) · ETA~2027-01-03 · **下轮**:监控训练等446k ckpt落盘→450k L1+L2 eval
+
+> 📋 **#241000 心跳（21:50·12-10）· ✅ 训练健康·iter=444520/700k(TB step=444520·loss=1.544·grad-norm=0.101·lr=0.001·loss-scale=1.0·step~8s·0NaN·0OOM)** · .12 8×95-100%/75GB · L1 autoqueue(PID3110126 alive·done 440k·sleeping→下次450k) · L2 autoqueue(PID2611414 alive·done 440k·sleeping→下次450k) · **ckpt=444000(✅已落盘)** · next ckpt=446000(~1480步×8s≈3.3h→~01:00) · next eval=450k(~明日10:00) · SVG修复✅+S2健康检查✅(两用户令已闭合) · ETA~2027-01-03 · **下轮**:监控训练等446k ckpt落盘→450k L1+L2 eval → 已归档
 
 > 📋 **#237000 心跳（19:15·12-10）· ✅ 训练健康·iter≈443353/700k(TB step=443353·loss=1.651·grad-norm=0.097·lr=0.001·step~8s·0NaN·0OOM·loss-scale=1.0恒定)** · .12 8×64-100%/75GB · L1 autoqueue(PID3110126 alive·done 440k·sleeping→下次450k) · L2 autoqueue(PID2611414 alive·done 440k·sleeping→下次450k) · **ckpt=442000(✅)** · next ckpt=444000(~647步×8s≈1.44h→~20:48) · next eval=450k(~明日10:00) · SVG修复✅+S2健康检查✅(两用户令已闭合) · ETA~2027-01-03 · **下轮**:监控训练等444k ckpt落盘→450k L1+L2 eval → 已归档
 
