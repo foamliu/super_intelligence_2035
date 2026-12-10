@@ -1,4 +1,23 @@
 # BAIZE_HARNESS_TASK.md
+### 🔴 用户令（2026-12-10 22:0x · **最新**）· **报 ETA + 报「正确性验证」的证据**
+
+> **用户原话**：「给harness下发指令让它报EDA，报正确性验证的证据」（EDA 按 ETA 理解）
+
+**A. ETA（必须实测）**：10×100 每臂完成数/总数、最近 30min 两次计数+时间戳+命令、剩余数、ETA（点估计+乐观/悲观）；再给 eval+报告、CONFIRM 轮 ETA。无实测写 `TODO(BLOCKED)`。
+
+**B. 证据（结论标编号）**：
+1. arm4-7 当前 audit：每臂文件数 / `plugin.ready` / `run_commands` attempt·deny·allow / `run_approved_command` deny·allow + 统计命令。
+2. arm8：修复后 audit 数（应 0）+ `run_commands` allow 样本；非 0 直接报 BUG。
+3. 源码 [E18]：zhulong 有 `run_commands` + `RAW_SHELL_TOOLS` 硬编码 deny 的文件/行号。
+4. case 级负例：去掉 `CLINE_REQUIRED_PLUGINS` 跑 N case 必须 ABORT/DENY，贴原始输出；未做标 `TODO(BLOCKED)`。
+5. 版本一致性：`run_single.py` 19:09 改过 ⇒ 列出 arm8 在 19:09 前/后的 case 数与行为差异（`git log --since` + per-case 时间）。
+6. config hash：harness+policy_env+compact+thinking+model+清单 sha；没有标 `TODO(BLOCKED)`。
+
+**C. 闸门**：B1–B6 全绿 + case 负例 ABORT + 每臂 100 才可写 `VERIFIED`；否则顶部保持 `PARTIAL — PILOT/CONFIG-DRIFT`。落盘 `run/harness/policy_evidence_10x100.json` + RCA 证据表 + MEMORY。🚫 不打断 predict，只读。
+
+---
+
+
 ### 🔴 用户追问（2026-12-10 19:1x · **最高优先**）· **「真真切切已修复」做过充分的验证了吗？**
 
 > **用户原话**：「好的 追加补充令 『真真切切已修复』 做过充分的验证了吗」
