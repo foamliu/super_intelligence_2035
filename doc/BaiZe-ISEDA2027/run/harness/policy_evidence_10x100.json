@@ -4,7 +4,7 @@
   "model": "doubao-seed-2.0-pro-cloud",
   "gate_status": "VERIFIED",
   "gate_reason": "B1-B6 全绿 + case级负例 ABORT 原文已落盘 + 每臂 100/100 (predict 1000/1000 收口 01:33)。policy 修复充分验证完成。剩余: eval_doubao_10x100.sh 运行中(arm0 起) + 10way 报告待生成。",
-  "reverified_at": "2026-12-11 02:48 wake1248: eval arm0-6 DONE(resolved 55/63/52/59/56/60/54) arm7进行中(02:47起~1min,已8/100@02:48)。速率~9.7min/臂(7臂实测)。剩3臂(arm7收尾+arm8+arm9 qiming)⇒收口点估~03:17(乐观03:05/悲观04:00)+report~03:22。gate=VERIFIED不变。",
+  "reverified_at": "2026-12-11 02:58 wake1250: eval arm0-6 DONE(resolved 55/63/52/59/56/60/54) arm7 97/100(56res/41fail/0infra,收尾中) arm8/arm9未起。速率~9.7min/臂。剩2.03臂(arm7收尾+arm8+arm9 qiming)⇒收口点估~03:20(乐观03:10/悲观04:00)+report~03:25。gate=VERIFIED不变。",
   "ETA": {
     "measured_at": "2026-12-11 01:24:24",
     "latest_check": {
@@ -262,5 +262,6 @@
     "crash": "arm9(Qiming) 21:25 于 case 91/100 sphinx-doc__sphinx-10449 崩溃：run_qiming_predict.py:121 git diff 输出含非UTF8字节(0x90) → UnicodeDecodeError",
     "fix": "run_qiming_predict.py run() 加 errors=\"replace\" (subprocess text=True 时容忍非UTF8)",
     "restart": "22:09 重启，resume 跳过已预测90题，pending=10；22:12 case 10449 成功(patch=571885B rc=0)，修复生效。"
-  }
+  },
+  "eval_eta_current": "2026-12-11 02:58: eval收口点估~03:20(乐观03:10/悲观04:00)+report~03:25"
 }
