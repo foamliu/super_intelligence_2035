@@ -1,7 +1,7 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 1
-<!-- HEALTH: 2026-12-11 04:02: 10×100 全链路闭环且已 commit+push。gate=PARTIAL（降级：B6 config hash 绑定为追溯式，未满足用户 C 闸门 'B1-B6 全绿才可 VERIFIED'）。无待办。无新用户令（inbox 仍 RUN_ID 362 已消费）。无在跑 predict/eval 进程。WAITING:1=等用户令。 -->
+<!-- HEALTH: 2026-12-11 04:06: 10×100 全链路闭环且已 commit+push。gate=PARTIAL（降级：B6 config hash 绑定为追溯式，未满足用户 C 闸门 'B1-B6 全绿才可 VERIFIED'）。无待办。无新用户令（inbox 仍 RUN_ID 362 已消费）。无在跑 predict/eval 进程。WAITING:1=等用户令。 -->
 <!-- ⚠️ 历史 policy 口径作废（2026-12-10）：arm4-7 修复前 policy 引擎未加载(轴1,缺 CLINE_REQUIRED_PLUGINS)、arm8 误带 policy(轴2)。run3/run1/run2 的 policy 结论全部作废，已加 INVALID 水印。以 10×100 修复后重跑为准。RCA: reports/report_harness_policy_config_rca_zh.html（policy 根因/修复/验证 B1-B5 已 VERIFIED；机制⑤ config hash 为追溯式，见 policy_evidence_10x100.json B6） -->
 ```
 PHASE:        Phase 5 · 10×100 全链路闭环 (predict 1000 + eval 1000 + 10way 报告生成) + policy修复 B1-B5 VERIFIED / gate=PARTIAL(B6)
@@ -11,6 +11,10 @@ PHASE:        Phase 5 · 10×100 全链路闭环 (predict 1000 + eval 1000 + 10w
 阻塞:         无（B6 为追溯式 config hash，非阻塞数据正确性）
 ERROR_COUNT:  0
 ```
+
+## wake1262 04:06 · 空闲巡检（无新令，全链路已闭环，gate=PARTIAL 不变）
+
+- 只读巡检：无在跑 harness predict/eval/report 进程（pgrep 精确匹配空，仅 baize_harness_loop.sh 自身 + pretrain 线）；ops inbox 最新仍 RUN_ID 362（吞吐测，已消费，无新令）；git fetch 后 ahead/behind=0/0。`policy_evidence_10x100.json` gate_status=PARTIAL（B6 追溯式 config hash 为唯一未闭合项）与 MEMORY 一致。无待办。WAITING:1（等用户令）。
 
 ## wake1261 04:02 · 空闲巡检（无新令，全链路已闭环，gate=PARTIAL 不变）
 
