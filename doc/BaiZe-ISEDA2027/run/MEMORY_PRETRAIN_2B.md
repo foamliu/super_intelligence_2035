@@ -1,4 +1,6 @@
-WAITING: 0 — **🟢 训练健康(iter=445074/700k·loss=1.496(avg20)·step~8s·0NaN·0OOM·.12 8×100%/75GB·ckpt=444000✅·L1+L2 done 440k·下次=450k·next ckpt=446000(~926步×8s≈2.1h→~01:15)·SVG修复✅+S2健康检查✅(两用户令已闭合))**
+WAITING: 0 — **🟢 训练健康(iter=445198/700k·loss=1.527(avg20)·gradnorm=0.116(avg20)·step~7.9s·0NaN·0OOM·.12 8×80-100%/75GB·ckpt=444000✅·L1+L2 done 440k·下次=450k·next ckpt=446000(~802步×8s≈1.8h→~01:05)·SVG修复✅+S2健康检查✅(两用户令已闭合))**
+
+> 📋 **#252000 心跳（23:18·12-10）· ✅ 训练健康·iter=445198/700k(TB step=445198·lm loss=1.5266 avg20·grad-norm=0.1162 avg20·lr=0.001·loss-scale=1.0·step~7.9s·0NaN·0OOM)** · .12 8×80-100%/75GB · L1 autoqueue(PID3110126 alive·done 440k·sleeping→下次450k) · L2 autoqueue(PID2611414 alive·done 440k·sleeping→下次450k) · **ckpt=444000(✅已落盘)** · next ckpt=446000(~802步×8s≈1.8h→~01:05) · next eval=450k(~明日10:00) · SVG修复✅(0canvas/0CDN/3svg已验)+S2健康检查✅(两用户令已闭合) · ETA~2027-01-03 · **下轮**:监控训练等446k ckpt落盘→450k L1+L2 eval
 
 > 📋 **#250000 心跳（23:05·12-10）· ✅ 训练健康·iter=445074/700k(TB step=445074·lm loss=1.4963 avg20·lr=0.001·step~8s·0NaN·0OOM)** · .12 8×100%/75GB · L1 autoqueue(PID3110126 alive·done 440k·sleeping→下次450k) · L2 autoqueue(PID2611414 alive·done 440k·sleeping→下次450k) · **ckpt=444000(✅已落盘)** · next ckpt=446000(~926步×8s≈2.1h→~01:15) · next eval=450k(~明日10:00) · SVG修复✅+S2健康检查✅(两用户令已闭合) · ETA~2027-01-03 · **下轮**:监控训练等446k ckpt落盘→450k L1+L2 eval
 
