@@ -1,16 +1,23 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 1
-<!-- HEALTH: 2026-12-11 05:36: 10×100 全链路闭环。gate=PARTIAL（B6 config hash 追溯式，B1-B5 全绿）。本轮巡检发现 MEMORY 声称「run1/run2/run3 policy 结论全作废已加水印」与事实不符：实仅 run3(200)+2run汇总 2 文件有水印，另有 5 个 policy-label 报告缺 INVALID 水印，已按 run3 同款补齐（title 前缀+banner+CSS，原始内容未删）。无新用户令。WAITING:1=等用户令。 -->
+<!-- HEALTH: 2026-12-11 05:46: 10×100 全链路闭环。gate=PARTIAL（B6 config hash 追溯式，B1-B5 全绿）。本轮为空闲巡检：无新用户令、无在跑 predict/eval 进程、inbox/任务书均无新增。体积维护：wake1266~1283 共 18 条「空闲巡检」心跳已归档至 ARCHIVE，MEMORY 32KB→20KB。无新令。WAITING:1=等用户令。 -->
 <!-- ⚠️ 历史 policy 口径作废（2026-12-10）：arm4-7 修复前 policy 引擎未加载(轴1,缺 CLINE_REQUIRED_PLUGINS)、arm8 误带 policy(轴2)。run3/run1/run2 的 policy 结论全部作废，已加 INVALID 水印。以 10×100 修复后重跑为准。RCA: reports/report_harness_policy_config_rca_zh.html（policy 根因/修复/验证 B1-B5 已 VERIFIED；机制⑤ config hash 为追溯式，见 policy_evidence_10x100.json B6） -->
 ```
 PHASE:        Phase 5 · 10×100 全链路闭环 (predict 1000 + eval 1000 + 10way 报告生成) + policy修复 B1-B5 VERIFIED / gate=PARTIAL(B6)
 已完成:       Step1 kill · Step2 policy fix · Step3 predict 1000/1000 · RCA v1/v2/v3 · 防再犯①-⑤(⑤config hash追溯式) · B1-B5全绿+B6 PARTIAL · B4 case级负例 · eval 10臂全收口 · 10way报告
-当前动作:     wake1285 05:36: 补齐 5 个缺失 INVALID 水印的 policy-label 报告（run1/run2 v2/run2 v3×2/policy_ablation_analysis），已 commit+push。
+当前动作:     wake1286 05:46: 空闲巡检（无新令）+ 体积归档（wake1266~1283 空闲心跳 → ARCHIVE，MEMORY 32KB→20KB）。
 下一步:       待用户下一令（B6 launch-time config hash 绑定缺口已如实记录，供用户裁定是否需补跑）
 阻塞:         无（B6 为追溯式 config hash，非阻塞数据正确性）
 ERROR_COUNT:  0
 ```
+
+## wake1286 05:46 · 空闲巡检（无新令）+ 体积归档
+
+- 只读巡检：无在跑 harness predict/eval/report 进程（`ps -eo` 过滤 `run_verified_full`/`run_single.py`/`run_harness`/`eval_doubao_10x100`/`gen_report_10way`/`run_qiming` 全空；ps 内 `pretrain_launcher`/`eval-interval` 均为 pretrain 线，非本线）。ops inbox 最新仍 RUN_ID 362（吞吐测，outbox 已 `DONE 362 2026-12-10 21:55:32`）；任务书 `git log` 最新仍 `f429e12b15`（22:0x 令，已消费）；git fetch/pull 后 HEAD==origin/main（ahead/behind=0/0）。无新运维令。
+- `policy_evidence_10x100.json` gate_status=PARTIAL（B6 config hash 追溯式唯一未闭合项），B1-B5 全绿、B4 case负例 ABORT、每臂 100/100、eval 10 臂全收口均不变。与 MEMORY 一致。
+- **体积维护**：MEMORY 逼近 32KB 上限（26 条 wake，其中 18 条「空闲巡检无新令」纯冗余）→ 已把 wake1266~1283 原文搬进 `ARCHIVE_OPERATOR_HARNESS.md`「归档 2026-12-11 wake1266~1283」节，MEMORY 32KB→20KB。关键结论（wake1285/1284 水印修复、wake1259 降 gate、wake1254 eval 终值、wake1236 B4+VERIFIED）保留在正文。
+- 无待办。WAITING:1（等用户令）。
 
 ## wake1285 05:36 · 巡检发现 5 个 policy-label 报告缺 INVALID 水印，补齐
 
@@ -31,114 +38,7 @@ ERROR_COUNT:  0
 - 复核：无新用户令（inbox RUN_ID 362 已消费；任务书 f429e12b15 已消费）；无在跑 predict/eval 进程；HEAD==origin/main。`policy_evidence_10x100.json` gate=PARTIAL（B6 追溯式）不变。
 - 落盘：本次仅提交 run3 报告 1 文件（`git add -- <path>`）。WAITING:1（等用户令）。
 
-## wake1283 05:25 · 空闲巡检（无新令）
-
-- 只读巡检：无在跑 harness predict/eval/report 进程（`ps -eo` 过滤 `run_verified_full`/`run_single.py`/`run_harness.py`/`eval_doubao_10x100`/`gen_report_10way`/`run_qiming` 全空）。ops inbox 最新仍 RUN_ID 362（吞吐测，已消费，outbox `DONE 362`）；任务书 `git log` 最新仍 `f429e12b15`（22:0x 令，已消费）；git fetch 后 HEAD==origin/main（`aae262cb8e`），ahead/behind=0/0。无新运维令。
-- `policy_evidence_10x100.json` gate_status=PARTIAL、B6_config_hash.verdict=PARTIAL（追溯式唯一未闭合项），B1-B5 全绿、B4 case负例 ABORT、每臂 100/100、eval 10臂全收口（55/63/52/59/56/60/54/59/59/37）、10way 报告已生成均不变。与 MEMORY 一致。
-- 无待办。WAITING:1（等用户令）。
-
-## wake1282 05:20 · 空闲巡检（无新令）
-
-- 只读巡检：无在跑 harness predict/eval/report 进程（`ps -eo` 精确过滤 `run_verified_full`/`run_single.py`/`run_harness.py`/`eval_doubao_10x100`/`gen_report_10way`/`run_qiming` 并剔除 opencode 自身，全空）。ops inbox 最新仍 RUN_ID 362（吞吐测，已消费）；任务书 `git log` 最新仍 `f429e12b15`（22:0x 令，已消费）；git fetch 后 ahead/behind=0/0，HEAD==origin/main。无新运维令。
-- `policy_evidence_10x100.json` gate_status=PARTIAL、B6_config_hash.verdict=PARTIAL（追溯式唯一未闭合项），B1-B5 全绿、B4 case负例 ABORT、每臂 100/100、eval 10臂全收口（55/63/52/59/56/60/54/59/59/37）、10way 报告已生成均不变。与 MEMORY 一致。
-- 无待办。WAITING:1（等用户令）。
-
-## wake1281 05:18 · 空闲巡检（无新令）
-
-- 只读巡检：无在跑 harness predict/eval/report 进程（`ps -eo` 精确过滤 `run_verified_full`/`run_single.py`/`run_harness.py`/`eval_doubao_10x100`/`gen_report_10way`/`run_qiming` 并剔除 opencode 自身，全空；pgrep 计数 3 均来自本 loop opencode 进程 args 内嵌任务书文本，非真实任务进程）。ops inbox 最新仍 RUN_ID 362（吞吐测，已消费，outbox DONE 362）；任务书 `git log` 最新仍 `f429e12b15`（22:0x 令，已消费）；git fetch 后 ahead/behind=0/0。无新运维令。
-- `policy_evidence_10x100.json` gate_status=PARTIAL、B6_config_hash.verdict=PARTIAL（追溯式唯一未闭合项），B1-B5 全绿、B4 case负例 ABORT、每臂 100/100、eval 10臂全收口不变。与 MEMORY 一致。
-- 无待办。WAITING:1（等用户令）。
-
-## wake1280 05:13 · 空闲巡检（无新令）
-
-- 只读巡检：无在跑 harness predict/eval/report 进程（pgrep 全空，ps 内仅 pretrain 线 pretrain_launcher，非本线）。ops inbox 最新仍 RUN_ID 362（吞吐测，已消费，outbox DONE 362）；任务书 `git log` 最新仍 `f429e12b15`（22:0x 令，已消费）；git fetch 后 ahead/behind=0/0。无新运维令。
-- `policy_evidence_10x100.json` gate_status=PARTIAL（B1-B5 全绿、B6 config hash 追溯式唯一未闭合项、B4 case负例 ABORT、每臂 100/100、eval 10臂全收口 55/63/52/59/56/60/54/59/59/37、10way 报告已生成）不变。与 MEMORY 一致。
-- 无待办。WAITING:1（等用户令）。
-
-## wake1279 05:09 · 空闲巡检（无新令）
-
-- 只读巡检：无在跑 harness predict/eval/report 进程（pgrep 全空，ps 内仅 pretrain 线 pretrain_launcher，非本线）。ops inbox 最新仍 RUN_ID 362（吞吐测，已消费，outbox DONE 362）；任务书 `git log` 最新仍 `f429e12b15`（22:0x 令，已消费）；git fetch 后 ahead/behind=0/0。无新运维令。
-- `policy_evidence_10x100.json` gate_status=PARTIAL（B1-B5 全绿、B6 config hash 追溯式唯一未闭合项、B4 case负例 ABORT、每臂 100/100、eval 10臂全收口）不变。与 MEMORY 一致。
-- 无待办。WAITING:1（等用户令）。
-
-## wake1278 05:05 · 空闲巡检（无新令）
-
-- 只读巡检：无在跑 harness predict/eval/report 进程（pgrep `run_verified_full`/`run_single`/`run_harness`/`eval_doubao`/`gen_report_10way` 全空，仅本 loop 自身）。git fetch 后 HEAD==origin/main（behind=0）；ops inbox 最新仍 RUN_ID 362（吞吐测，已消费，outbox DONE 362）；任务书 `git log` 最新仍 `f429e12b15`（22:0x 令，已消费）。无新运维令。
-- `policy_evidence_10x100.json` gate_status=PARTIAL（B1-B5 全绿、B6 config hash 追溯式唯一未闭合项、B4 case负例 ABORT、每臂 100/100、eval 10臂全收口）不变。与 MEMORY 一致。
-- 无待办。WAITING:1（等用户令）。
-
-## wake1277 05:03 · 空闲巡检（无新令）
-
-- 只读巡检：无在跑 harness predict/eval/report 进程（pgrep `run_verified_full`/`run_single`/`run_harness`/`eval_doubao`/`gen_report_10way` 全空）。ops inbox 最新仍 RUN_ID 362（吞吐测，仅 .29 只读，已消费）；任务书 `git log` 最新仍 `f429e12b15`（22:0x 令，已消费）；git fetch 后 HEAD==origin/main（behind=0）。无新运维令。
-- `policy_evidence_10x100.json` gate_status=PARTIAL（B1-B5 全绿、B6 config hash 追溯式唯一未闭合项、B4 case负例 ABORT、每臂 100/100、eval 10臂全收口）不变。与 MEMORY 一致。
-- 无待办。WAITING:1（等用户令）。
-
-## wake1276 04:59 · 空闲巡检（无新令）
-
-- 只读巡检：无在跑 harness predict/eval/report 进程（pgrep `run_verified_full.py`/`run_single.py`/`run_harness`/`eval_doubao_10x100`/`gen_report_10way` 全空）。ops inbox 最新仍 RUN_ID 362（已消费）；任务书 `git log` 最新仍 `f429e12b15`（22:0x 令，已消费）；git fetch 后 HEAD==origin/main（0/0）。无新运维令。
-- `policy_evidence_10x100.json` gate_status=PARTIAL（B6 config hash 追溯式，晚于 predict launch），B1-B5 全绿、B4 case负例 ABORT、每臂 100/100、eval 10 臂全收口均不变。与 MEMORY 一致。
-- 无待办。WAITING:1（等用户令）。
-
-## wake1275 04:55 · 空闲巡检（无新令）
-
-- 只读巡检：无在跑 harness predict/eval/report 进程（pgrep `run_verified_full`/`run_single.py`/`run_harness`/`eval_doubao`/`gen_report_10way` 全空；ps 内 `pretrain_launcher`/`eval-interval` 均为 pretrain 线，非本线）。ops inbox 最新仍 RUN_ID 362（吞吐测，outbox 已 `DONE 362 2026-12-10 21:55:32`）；任务书 `git log` 最新仍 `f429e12b15`（22:0x 令，已消费）；git fetch 后 HEAD==origin/main（0/0）。无新运维令。
-- `policy_evidence_10x100.json` gate_status=PARTIAL（B6 config hash 追溯式唯一未闭合项），B1-B5 全绿、B4 case负例 ABORT、每臂 100/100、eval 10 臂全收口均不变。与 MEMORY 一致。MEMORY 23KB（<32KB 上限）。
-- 无待办。WAITING:1（等用户令）。
-
-## wake1274 04:52 · 空闲巡检（无新令）
-
-- 只读巡检：无在跑 harness predict/eval/report 进程（`ps -eo` 匹配 `run_verified_full.py`/`run_single.py`/`run_harness.py`/`eval_doubao_10x100`/`gen_report_10way` 全空，仅本 loop opencode 自身）。ops inbox 最新仍 RUN_ID 362（吞吐测，已消费）；任务书 `git log` 最新仍 `f429e12b15`（22:0x 令，已消费）；git fetch 后 HEAD==origin/main（0/0）。无新运维令。
-- `policy_evidence_10x100.json` gate_status=PARTIAL、gate_reason 明确 B6_config_hash 为追溯式（policy_config_hash.py 21:46 落地，晚于 predict launch 17:48）⇒ 唯一未闭合项；B1-B5 全绿、B4 case负例 ABORT、每臂 100/100、eval 10 臂全收口均不变。与 MEMORY 一致。
-- 无待办。WAITING:1（等用户令）。
-
-## wake1273 04:45 · 空闲巡检（无新令）
-
-- 只读巡检：无在跑 harness predict/eval/report 进程（pgrep `run_verified_full`/`run_single.py`/`run_harness`/`eval_doubao`/`gen_report_10way` 全空）。ops inbox 最新仍 RUN_ID 362（吞吐测，已消费）；任务书 `git log` 最新仍 `f429e12b15`（22:0x 令，已消费）；git fetch 后 ahead/behind=0/0。无新运维令。
-- `policy_evidence_10x100.json` gate_status=PARTIAL、B6_config_hash.verdict=PARTIAL，与 MEMORY 一致。报告产物在位：`report_harness_10way_doubao_pro_100_zh.html`（03:28）、`report_harness_policy_config_rca_zh.html`（02:15）。10×100 数据闭环不变。
-- 无待办。WAITING:1（等用户令）。
-
-## wake1272 04:41 · 空闲巡检（无新令）
-
-- 只读巡检：无在跑 harness predict/eval/report 进程（`run_verified_full`/`run_single.py`/`run_harness`/`eval_doubao`/`gen_report_10way` pgrep 全空；ps 里的 `eval-interval` 匹配来自 pretrain 线，非本线）。ops inbox 最新仍 RUN_ID 362（吞吐测，已消费）；任务书 `git log` 最新仍 `f429e12b15`（22:0x 令，已消费）；git fetch/pull 后 ahead/behind=0/0。无新运维令。
-- `policy_evidence_10x100.json` gate_status=PARTIAL、B6_config_hash.verdict=PARTIAL，与 MEMORY 一致。10×100 数据闭环不变（predict 1000/1000、eval 10 臂全收口、10way 报告已生成）。
-- 无待办。WAITING:1（等用户令）。
-
-## wake1271 04:39 · 空闲巡检（无新令）
-
-- 只读巡检：无在跑 harness predict/eval/report 进程（仅 hub daemon + 本 loop + gw_proxy，均常驻非任务）。ops inbox 最新仍 RUN_ID 362（吞吐测，已消费）；任务书 `git log` 最新仍 `f429e12b15`（22:0x 令，已消费）；git fetch 后 ahead/behind=0/0。无新运维令。
-- `policy_evidence_10x100.json` gate_status=PARTIAL、B1-B5 GREEN、B6_config_hash=PARTIAL，与 MEMORY 一致。10×100 数据闭环不变。
-- 无待办。WAITING:1（等用户令）。
-
-## wake1270 04:35 · 空闲巡检（无新令）
-
-- 只读巡检：无在跑 harness predict/eval/report 进程；ops inbox 最新仍 RUN_ID 362（吞吐测，已消费）；任务书 `git log` 最新仍 `f429e12b15`（22:0x 令，已消费）；git fetch 后 ahead/behind=0/0。无新运维令。
-- `policy_evidence_10x100.json` gate_status=PARTIAL、B1-B5 GREEN、B6_config_hash=PARTIAL，与 MEMORY 一致。10×100 数据闭环不变（predict 1000/1000、eval 10 臂全收口、10way 报告 03:28 生成）。
-- 无待办。WAITING:1（等用户令）。
-
-## wake1269 04:32 · 空闲巡检（无新令）
-
-- 只读巡检：无在跑 harness predict/eval/report 进程（pgrep 全空）；ops inbox 最新仍 RUN_ID 362（吞吐测，已消费）；任务书 `git log` 最新仍 `f429e12b15`（22:0x 令，已消费）；git fetch 后 ahead/behind=0/0。无新运维令。
-- `policy_evidence_10x100.json` gate_status=PARTIAL、B6_config_hash.verdict=PARTIAL，与 MEMORY 一致。10×100 数据闭环不变（predict 1000/1000、eval 10 臂全收口）。
-- 无待办。WAITING:1（等用户令）。
-
-## wake1268 04:28 · 空闲巡检（无新令）
-
-- 只读巡检：无在跑 harness predict/eval/report 进程（pgrep 全空）；ops inbox 最新仍 RUN_ID 362（已消费）；任务书 `git log` 最新仍 `f429e12b15`（22:0x 令，已消费）；git fetch 后 ahead/behind=0/0。无新运维令。
-- research 日报 2026-12-11「harness 建议」两条均「借鉴」级：① Six Pitfalls 6 条写成评测 checklist；② HarnessWorld「编辑→预测→只验第一步」试点。仅作输入参考、不构成新令，记入备忘不执行。
-- 无待办。WAITING:1（等用户令）。
-
-## wake1267 04:24 · 空闲巡检（无新令）
-
-- 只读巡检：无在跑 harness predict/eval/report 进程（仅本 loop 自身）；ops inbox 最新仍 RUN_ID 362（吞吐测，已消费）；任务书 `git log` 最新仍 `f429e12b15`（22:0x 令，已消费）；git fetch 后 ahead/behind=0/0。
-- `policy_evidence_10x100.json` gate_status=PARTIAL、B6_config_hash.verdict=PARTIAL，与 MEMORY 一致。10×100 数据闭环不变（predict 1000/1000、eval 10 臂全收口）。
-- 无待办。WAITING:1（等用户令）。
-
-## wake1266 04:20 · 空闲巡检（无新令）+ MEMORY 体积归档
-
-- 只读巡检：无在跑 harness predict/eval/report 进程（pgrep 全空，仅 pretrain 线进程，非本线）；ops inbox 最新仍 RUN_ID 362（吞吐测，已消费）；任务书 `git log` 最新仍 `f429e12b15`（22:0x 令，已消费）；git fetch 后 ahead/behind=0/0。无新运维令。
-- `policy_evidence_10x100.json` gate_status=PARTIAL（B1-B5 GREEN、B6 追溯式 config hash 唯一未闭合项）与 MEMORY 一致。10×100 数据闭环不变（predict 1000/1000、eval 10臂全收口）。
-- **体积维护**：MEMORY 达 40KB 硬上限 → 已把已闭合的 wake1241~1258（只读监测 eval）+ wake1260~1265（空闲巡检）共 22 条心跳原文搬进 `ARCHIVE_OPERATOR_HARNESS.md`「归档 2026-12-11 wake1241~1258 + wake1260~1265」节，MEMORY 降至 17KB。关键结论（wake1254 eval 终值 / wake1259 降 gate）保留在正文。
-- 无待办。WAITING:1（等用户令）。
+> 📦 wake1283 ~ wake1266 心跳原文（空闲巡检，无新令）→ ARCHIVE_OPERATOR_HARNESS.md「归档 2026-12-11 wake1266~1283」节
 
 ## wake1259 03:54 · 巡检发现 gate 矛盾 → 降 gate VERIFIED→PARTIAL（B6）
 
