@@ -1,15 +1,30 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-<!-- HEALTH: Phase 0 DONE (report 36ef9e7c91). Phase 1 Qiming batch 200 RUNNING with 3 workers: W1 personal key (port 9108, PID 3179291, 14/200 done), W2 project key (port 9100, PID 1157122, 0/63 still on case 1), W3 project key (port 9101, PID 1157124, 1/65 done). All 3 healthy, no 429, API calls within 30s. Token: W1 13.23M/100M=13.2%, project 7.58M/500M=1.5%. ETA ~8-15h. Next: monitor → 200/200 → eval → 10×200 report. -->
+<!-- HEALTH: Phase 0 DONE (report 36ef9e7c91). Phase 1 Qiming batch 200 RUNNING with 3 workers: W1 personal key (port 9108, PID 3179291, ~14 cases done), W2 project key (port 9100, PID 2433026 bun, on django-12125), W3 project key (port 9101, still on case 1 astropy-13977). 17/200 predictions (16 non-empty + 1 empty). No 429. Token: W1 13.7M/100M=13.7%, project 12.1M/500M=2.4%. ETA ~9-14h. Next: monitor → 18:30 scale to 7 arms → 200/200 → eval → 10×200 report. -->
 ```
-PHASE:        Phase 1 Qiming batch 200 running (14/200 done, 3 workers active — personal + project key)
-已完成:       9×200 report committed (36ef9e7c91, verified on remote) · canary PASSED · 14 predictions (13 non-empty + 1 ability_fail) · 10-way report script prepared (gen_report_10way_200.py, commit fbbee141f4) · run_qiming_predict.py multi-worker ready · case list split W2(63)/W3(65)
-当前动作:     wake1169 12:36: All 3 workers alive and healthy — W1 (port 9108 personal, PID 3179291, 101min, 13.23M tok, ~13 cases done, working on astropy-14369 completed at 12:34), W2 (port 9100 project, PID 1157122, 12min, 4.49M tok, still on case 1/63 django-12125), W3 (port 9101 project, PID 1157124, 12min, 3.09M tok, 1/65 done django-13933, now on case 2 django-13964). 5min sliding window: 9100=55 success, 9101=13 success, 9108=49 success — no 429. Daytime 3-arm config.
+PHASE:        Phase 1 Qiming batch 200 running (17/200 done, 3 workers active — personal + project key)
+已完成:       9×200 report committed (36ef9e7c91, verified on remote) · canary PASSED · 17 predictions (16 non-empty + 1 ability_fail) · 10-way report script prepared (gen_report_10way_200.py, commit fbbee141f4) · run_qiming_predict.py multi-worker ready · case list split W2(100)/W3(94)
+当前动作:     wake1170 12:42: All 3 workers alive and healthy — W1 (port 9108 personal, PID 3179291, 108min, 13.7M tok, ~14 cases done, on astropy-14539), W2 (port 9100 project, PID 2433026 bun, 39min, 8.4M tok, on django-12125), W3 (port 9101 project, 34min, 3.7M tok, still on case 1 astropy-13977). 5min sliding: 9100=71 success, 9101=19 success, 9108=32 success — no 429. CPU/mem clean. Token: personal 13.7%/100M, project 2.4%/500M. Daytime 3-arm config.
 下一步:       monitor 3 workers (5min sliding 429 check) → 18:30 scale to 7 arms (project 6 + personal 1) → 200/200 → eval (workers=8) → gen_report_10way_200.py → 10×200 report → commit+push
 阻塞:         无
 ERROR_COUNT:  0
 ```
+
+## wake1170 12:42 · 3 workers healthy, 17/200 done (16 non-empty), no 429, CPU/mem clean
+
+- **Phase 0 COMPLETE** (unchanged): 9×200 report committed (36ef9e7c91), verified on remote.
+- **Phase 1 Qiming batch RUNNING — 3 workers** (all alive, confirmed via `ps -eo`):
+  - **W1** (PID 3179291, port 9108 personal key, full 200 list): **~14 cases done** (13 OK + 1 ability_fail). Running 108min, 13.7M/100M tok = 13.7%. Latest: astropy-14508 completed 12:39 (2.5KB patch). Currently on astropy-14539.
+  - **W2** (PID 2433026 bun, port 9100 project key, 100 cases): **~2 cases done** (django-13128, django-12143). On case 3 django-12125, 39min in, 8.4M tok. API calls flowing (71 in 5min).
+  - **W3** (port 9101 project key, 94 cases): **0-1 cases done**, still on case 1 (astropy-13977), 34min in, 3.7M tok. API calls flowing (19 in 5min, last 7s ago) — complex case taking time, not stuck.
+  - 5min sliding window: port 9100=71 success, 9101=19 success, 9108=32 success — **no 429**.
+  - Token budgets: personal 13.7%/100M ✅, project 2.4%/500M ✅.
+  - CPU: no harness process >1% (pretrain at 126% is not our line). Memory: all harness <60MB RSS. Clean.
+  - **ETA**: 183 remaining. Recent throughput ~0.22 cases/min (3 workers). Daytime until 18:30 (~5.8h): ~77 cases → 106 remaining. At 7 workers night: ~0.51 cases/min → ~3.5h. Total ETA ~9h → ~22:00 tonight.
+- **Prediction quality**: 17 total (16 non-empty patches + 1 empty ability_fail). Correct schema (list[1] with instance_id/model_patch/usage). No infra failures.
+- **Phase 2 prep**: 10-way report script `gen_report_10way_200.py` committed (fbbee141f4). Ready once batch+eval complete.
+- **Next**: monitor 3 workers → 18:30 scale to 7 arms → 200/200 → eval (workers=8) → `python3 gen_report_10way_200.py` → 10×200 report → commit+push
 
 ## wake1169 12:36 · 3 workers healthy, 14/200 done, no 429
 
