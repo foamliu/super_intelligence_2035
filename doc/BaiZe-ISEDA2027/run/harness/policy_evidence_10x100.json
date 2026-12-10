@@ -1,16 +1,16 @@
 {
-  "generated": "2026-12-10 22:55:29",
+  "generated": "2026-12-10 23:00:06",
   "run_tag": "doubao10x100",
   "model": "doubao-seed-2.0-pro-cloud",
   "gate_status": "PARTIAL — PILOT/CONFIG-DRIFT",
   "gate_reason": "B4 case级负例未做(等predict收口)；B6 config-hash清单为事后补写(机制⑤在21:46晚于launch 17:48落地)。B1/B2/B3/B5 全绿。arm9曾崩溃已修复重启。",
-  "reverified_at": "2026-12-10 22:55:29 wake1212: B1(arm4-7 audit=100/ready=100/rac deny>0) B2(arm8 audit=0) B3(source L15/L112/L1414-1418) B5(arm8 66前+34后 均0 audit) 全部原样复扫确认 GREEN；B4仍TODO等predict收口；B6仍追溯式PARTIAL。",
+  "reverified_at": "2026-12-10 23:00:06 wake1213: 只读监测 predict 976/1000(arm0收口100 DONE; arm1=78 22剩; arm2=98 2剩)。B1/B2/B3/B5 复扫原样 GREEN；B4仍TODO等predict收口；B6仍追溯式PARTIAL。",
   "ETA": {
-    "measured_at": "2026-12-10 22:42:07",
+    "measured_at": "2026-12-10 23:00:06",
     "latest_check": {
-      "measured_at": "2026-12-10 22:55:29 (wake1212 只读监测+复扫B1/B2/B3/B5)",
+      "measured_at": "2026-12-10 23:00:06 (wake1213 只读监测+复扫B1/B2/B3/B5)",
       "per_arm_done": {
-        "arm0": 98,
+        "arm0": 100,
         "arm1": 78,
         "arm2": 98,
         "arm3": 100,
@@ -21,37 +21,35 @@
         "arm8": 100,
         "arm9": 100
       },
-      "total_done": 974,
-      "total_rem": 26,
-      "delta_vs_22_42": "arm0 93→98(+5, django慢题22:48后连过); arm1 78(0); arm2 98(0); 其余DONE",
-      "active_workers": "run_single 4进程: arm0×1(django-11734, 22:52起) arm1×2(astropy-14995已跑~14min + django-11292~14min) arm2×1(django-11734已跑~20min); arm9 qiming已退出(DONE)",
-      "per_arm_rate_30min": {
-        "arm0": "2剩(django-11734/11740) 1worker, 近10min产5 ≈ 00:00-00:30",
-        "arm1": "22剩(7astropy慢~25min/条 + 15django) 2worker 近30min产1(长题占位) 点估计≈01:30",
-        "arm2": "2剩(django-11734/11740) 1worker(django-11734已20min慢) ≈ 23:00-23:30"
+      "total_done": 976,
+      "total_rem": 24,
+      "delta_vs_22_55": "arm0 98→100 DONE(22:55:58 django-11740 收口); arm1 78(0); arm2 98(0); 其余DONE",
+      "active_workers": "run_single 3进程(各带1个 bun cline 子进程, 均~2-3% CPU活跃, data-dir 近3min有写): arm1×2(astropy-14995 21min + django-11292 21min) + arm2×1(django-11734 27min). arm0 worker已退。arm9 qiming已退(DONE)",
+      "per_arm_rate_60min": {
+        "arm1": "5 files/60min (2 worker, 被2条~21min长题占位) 22剩 ⇒ 偏悲观",
+        "arm2": "17 files/60min(含早期多worker) 但现仅1 worker跑2条慢django"
       },
-      "arm1_last_file": "2026-12-10 22:39:20 astropy-14598 (26min长case刚完成)",
-      "predict_complete_eta_refined": "点估计≈01:30 Dec 11 (arm1最后); 乐观≈23:50(arm1 2worker+astropy提速); 悲观≈03:30(7条astropy各~25min+1800s超时题)"
+      "arm1_last_file": "2026-12-10 22:39:37 astropy-14598 (此后20min无产出, 2条长题在跑)",
+      "predict_complete_eta_refined": "点估计≈02:00 Dec 11 (arm1最后); 乐观≈01:00(astropy提速/worker恢复); 悲观≈03:30(7条astropy各~25min+1800s超时)"
     },
     "method": "两时点计数 T0=22:01:42 / T1=22:12:11 (+T2=22:21:36) + mtime 20/40min 窗口吞吐；命令: ls predictions_ablate_{a}_doubao10x100/*__*__*.json | wc -l 与 find ... -mmin -20",
     "per_arm_done_rem": {
       "arm0": {
-        "done": 98,
-        "rem": 2,
-        "rem_ids": "django__django-11734, django__django-11740",
-        "last30min": 5
+        "done": 100,
+        "rem": 0,
+        "note": "DONE (22:55:58 收口)"
       },
       "arm1": {
         "done": 78,
         "rem": 22,
-        "last30min": 1,
-        "note": "7 astropy(慢~25min/条) + 15 django"
+        "rem_ids": "astropy 14995/7166/7336/7606/7671/8707/8872 (7条) + django 11292/11299/11333/11400/11433/11451/11477/11490/11532/11551/11555/11603/11728/11734/11740 (15条)",
+        "last60min": 5
       },
       "arm2": {
         "done": 98,
         "rem": 2,
         "rem_ids": "django__django-11734, django__django-11740",
-        "last30min": 1
+        "last60min": 17
       },
       "arm3": {
         "done": 100,
@@ -89,13 +87,13 @@
         "note": "DONE(22:34收口)"
       }
     },
-    "bottleneck": "arm1 (22 remaining: 7 astropy慢题 + 15 django, 2 worker; 近30min产1因当前2长题各~14min未收)",
+    "bottleneck": "arm1 (22 remaining: 7 astropy慢题 + 15 django; 2 worker; 当前2条长题各~21min未收)",
     "predict_complete_eta": {
-      "point": "约 2026-12-11 01:30 (arm1 最后完成)",
-      "optimistic": "约 2026-12-10 23:50 (arm1 2 worker + astropy 提速)",
+      "point": "约 2026-12-11 02:00 (arm1 最后完成)",
+      "optimistic": "约 2026-12-11 01:00 (astropy 提速 / worker 恢复)",
       "pessimistic": "约 2026-12-11 03:30 (7条 astropy 各~25min + 1800s 超时题/429 降并发)"
     },
-    "eval_report_eta": "predict 收口后 eval_doubao_10x100.sh ~1-2h → report ~04:00-05:00 Dec 11",
+    "eval_report_eta": "predict 收口后 eval_doubao_10x100.sh ~1-2h → report ~05:00-06:00 Dec 11",
     "confirm_round_eta": "case 级负例(起1臂去 CLINE_REQUIRED_PLUGINS 跑 N case) predict 收口后 ~30-60min → PARTIAL→VERIFIED"
   },
   "evidence": {
