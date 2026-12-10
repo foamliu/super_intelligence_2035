@@ -1,9 +1,48 @@
 # OPS INBOX — 运维下发命令（外部运维编辑，中继只读）
+<!-- RUN_ID: 362 -->## RUN_ID 362 — 只读测吞吐：10×100 当前计数 + 120s 增量（用于 ETA）
+
+> 仅 .29；不改文件、不启停进程。
+
+```bash
+set -u
+h=$(hostname 2>/dev/null || echo '?')
+case "$h" in
+  *ap29*) ;;
+  *) echo "SKIP: predict runs on .29 (host=$h)"; echo "=== DONE 362 | $(date '+%F %T') ==="; exit 0 ;;
+esac
+echo "[host] $h $(date '+%F %T')"
+R=/nas_train/app.e0031982/code/super_intelligence_2035
+[ -d "$R" ] || R=/nas_data/app.e0031982/code/super_intelligence_2035
+cd "$R" 2>/dev/null || { echo NO_REPO; exit 0; }
+D=doc/BaiZe-ISEDA2027/run/harness/swebench_verified_full
+cnt() {
+  for d in "$D"/predictions_ablate_*_doubao10x100; do
+    [ -d "$d" ] || continue
+    printf '%s=%s ' "$(basename "$d" | sed 's/predictions_ablate_//;s/_doubao10x100//')" "$(ls "$d"/*.json 2>/dev/null | wc -l)"
+  done
+  echo
+}
+echo "== [1] t0 counts =="; cnt
+echo "== [2] live procs =="
+echo "predict=$(pgrep -fc 'run_verified_full.py predict' 2>/dev/null || echo 0) run_single=$(pgrep -fc 'run_single.py' 2>/dev/null || echo 0)"
+pgrep -af 'run_single.py' 2>/dev/null | sed -n '1,12p' | cut -c1-170
+echo "== [3] 120s throughput =="
+sleep 120
+echo "== [4] t1 counts =="; cnt
+echo "== [5] progress mtimes =="
+ls -lt "$D"/reports/progress_ablate_*doubao10x100*.json 2>/dev/null | head -6 | awk '{print $6,$7,$8,$9}'
+echo "== [6] eval/report =="
+pgrep -af 'eval_doubao_10x100|gen_report_10way_doubao' 2>/dev/null | cut -c1-150
+echo "=== DONE 362 | $(date '+%F %T') ==="
+```
+
+---
+
 <!-- RUN_ID: 361 -->## RUN_ID 361 — 只读复核：deepseek loop 是否真正跑起来（loop/agent/日志/模型/提交）
 
 > 承接 RUN 360（29 上 MODEL 已切 agi/deepseek-v4-pro-cloud）。不启停任何进程。
 
-```bash
+```text
 set -u
 h=$(hostname 2>/dev/null || echo '?')
 case "$h" in
