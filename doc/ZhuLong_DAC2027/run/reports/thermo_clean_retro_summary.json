@@ -1,5 +1,5 @@
 {
-  "audit_time": "2026-12-10T11:00:00+08:00",
+  "audit_time": "2026-12-10T18:12:00+08:00",
   "head": "333fddc0b",
   "rounds": [
     {
@@ -486,6 +486,19 @@
       "old_status": "MIXED",
       "new_status": "MIXED",
       "note": "r40 收口 16.70%(82/491)·MIXED(6 Lite-500 触及 commit·2 check.py·0 live_eval Lite-500 行·0 FUSE)·doubao-pro·r40 vs r39 McNemar p=0.883 无漂移(b=24/c=22)"
+    },
+    {
+      "round": 41,
+      "start_commit": "4f2d265cc",
+      "end_commit": "f2e4166f2",
+      "start_ts": "2026-12-10T17:30:00+08:00",
+      "end_ts": "2026-12-10T17:47:00+08:00",
+      "total_commits": 0,
+      "lite_touch_commits": 0,
+      "le_lite_count": 0,
+      "old_status": "VOID",
+      "new_status": "VOID",
+      "note": "r41 VOID FUSE(额度耗尽/熔断) 仅21/500 judged(5 PASS/16 FAIL) cline_stderr 当前请求额度已用完请等待Ns后重试@17:46 run_batch熔断停止剩余worker chat canary 18:12仍返回额度耗尽(非一次性36s限流 持续再触发) infra(铁律2) 不拼接不计入 等额度恢复起r42"
     }
   ],
   "clean_count": 4,
