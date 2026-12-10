@@ -1,16 +1,28 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-10 15:55:53)
-<!-- HEALTH: Phase 0 DONE (report 36ef9e7c91). Phase 1 Qiming batch 200 RUNNING: 51/200 done (48 non-empty + 3 ability_fail). 3 workers all healthy (W1 personal 9108 PID 3179291 4.9h + W2 project 9100 PID 2610857 + W3 project 9101 PID 2644215). All gateways HTTP 200, no 429. Token: personal 29M/100M=29%, project 52.7M/500M=10.5%. Last API call 15:53. ETA ~21:00 (3 arms daytime → 18:30 scale to 7 arms). Next: monitor → 18:30 scale → 200/200 → eval → 10×200 report. -->
+> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-10 16:39:17)
+<!-- HEALTH: Phase 0 DONE (report 36ef9e7c91). Phase 1 Qiming batch 200 RUNNING: 58/200 done (55 non-empty + 3 ability_fail), 86.9M tokens. 3 workers all healthy (W1 personal 9108 PID 3179291 ~5.7h + W2 project 9100 PID 2610857 ~56min + W3 project 9101 PID 2644215 ~56min). All gateways HTTP 200, no 429. All 3 workers on same case (translate_url django, duplicate — known issue, write safety prevents bad overwrite). Last prediction 16:30. ETA ~23:30 (3 arms daytime, ~20/h effective → 18:30 scale to 7 arms speeds up). Next: monitor → 18:30 scale → 200/200 → eval → 10×200 report. -->
 ```
-PHASE:        Phase 1 Qiming batch 200 running (51/200 done, 3 workers healthy)
-已完成:       9×200 report committed (36ef9e7c91) · canary PASSED · 51 predictions (48 non-empty + 3 ability_fail) · 10-way report script ready (gen_report_10way_200.py) · race condition fixed (commit fad02ca4bf)
-当前动作:     wake1192 15:53: 3 workers active & healthy. W1 (PID 3179291, personal 9108, 4.9h, bun child 585s on django html.escape). W2 (PID 2610857, project 9100, 12min, bun child 805s on django GFK UUID). W3 (PID 2644215, project 9101, 11min, bun child 216s on django html.escape — duplicate with W1, write safety prevents bad overwrite). All gw_proxy HTTP 200, no 429. Last API call 15:53:26 (port 9101). 51/200 done, 81.7M tokens total (personal 29M + project 52.7M).
+PHASE:        Phase 1 Qiming batch 200 running (58/200 done, 3 workers healthy)
+已完成:       9×200 report committed (36ef9e7c91) · canary PASSED · 58 predictions (55 non-empty + 3 ability_fail) · 10-way report script ready (gen_report_10way_200.py) · race condition fixed (commit fad02ca4bf)
+当前动作:     wake1193 16:35: 3 workers alive & healthy. W1 (PID 3179291, personal 9108, ~5.7h, bun child 670s on translate_url django). W2 (PID 2610857, project 9100, ~56min, bun child 428s same case — duplicate). W3 (PID 2644215, project 9101, ~56min, bun child 471s same case — duplicate). All gw_proxy HTTP 200 (9100/9101/9108), no 429. 58/200 done, 86.9M tokens total. Last prediction 16:30:01. No CPU/mem issues (max bun 0.3% CPU, 0.1GB RSS).
 下一步:       Monitor 3 workers → 18:30 scale to 7 arms (project 6 + personal 1) → 200/200 → eval (workers=8) → gen_report_10way_200.py → 10×200 report → commit+push
 阻塞:         无
 ERROR_COUNT:  0
 ```
+
+## wake1193 16:35 · 3 workers healthy (58/200), all gateways HTTP 200, all 3 on same case (duplicate)
+
+- **Phase 0 COMPLETE** (unchanged): 9×200 report committed (36ef9e7c91), verified on remote.
+- **Phase 1 Qiming batch — 3 workers active & healthy** (all HTTP 200, no 429):
+  - **W1** (PID 3179291, port 9108 personal key): running ~5.7h. Bun child PID 1831295, 670s, working on translate_url django case. gw_proxy 9108 HTTP 200.
+  - **W2** (PID 2610857, port 9100 project key): running ~56min. Bun child PID 2133736, 428s, SAME case as W1 (duplicate — write safety prevents bad overwrite). gw_proxy 9100 HTTP 200.
+  - **W3** (PID 2644215, port 9101 project key): running ~56min. Bun child PID 2076549, 471s, SAME case (duplicate). gw_proxy 9101 HTTP 200.
+  - **Predictions**: 58/200 done (55 non-empty + 3 ability_fail). 86.9M tokens total, 1.50M tok/case avg. Last prediction 16:30:01.
+  - **Duplicate issue**: All 3 workers picked same case (translate_url) — known limitation without inter-worker locking. Write safety (commit fad02ca4bf) prevents bad overwrite. ~2x token waste on this case.
+  - **ETA**: 142 remaining. 3 arms daytime effective ~20/h (with duplication): by 18:30 ~30 more → ~88 done. Night 7-arm (~45/h effective): ~54 remaining → finish ~21:00–23:30 depending on duplication rate.
+- **Next**: Monitor 3 workers → 18:30 scale to 7 arms (project 6 + personal 1) → 200/200 → eval (workers=8) → gen_report_10way_200.py → 10×200 report → commit+push
 
 ## wake1192 15:53 · 3 workers healthy (51/200), all gateways HTTP 200, token budget OK
 
