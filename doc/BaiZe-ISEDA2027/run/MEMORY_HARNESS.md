@@ -1,7 +1,7 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 1
-<!-- HEALTH: 2026-12-11 03:39: 10×100 全链路闭环且已 commit+push(82ec50094d 已入 origin/main)。gate=VERIFIED。无待办。WAITING:1=等用户令。 -->
+<!-- HEALTH: 2026-12-11 03:42: 10×100 全链路闭环且已 commit+push。gate=VERIFIED。无待办。无新用户令（inbox 仍 RUN_ID 362 已消费）。无在跑 predict/eval 进程。WAITING:1=等用户令。 -->
 <!-- ⚠️ 历史 policy 口径作废（2026-12-10）：arm4-7 修复前 policy 引擎未加载(轴1,缺 CLINE_REQUIRED_PLUGINS)、arm8 误带 policy(轴2)。run3/run1/run2 的 policy 结论全部作废，已加 INVALID 水印。以 10×100 修复后重跑为准。RCA: reports/report_harness_policy_config_rca_zh.html（已 VERIFIED） -->
 ```
 PHASE:        Phase 5 · 10×100 全链路闭环 (predict 1000 + eval 1000 + 10way 报告生成) + policy修复 VERIFIED
@@ -11,6 +11,11 @@ PHASE:        Phase 5 · 10×100 全链路闭环 (predict 1000 + eval 1000 + 10w
 阻塞:         无
 ERROR_COUNT:  0
 ```
+
+## wake1256 03:42 · 空闲巡检（无新令，全链路已闭环）
+
+- 只读巡检：无在跑 predict/eval/report 进程（pgrep 全空）；ops inbox 仍 RUN_ID 362（吞吐测，已消费），无新用户令；git ahead/behind=0/0，本线无待提交改动（仅 eval 子仓库 `m`，🚫 不提交）。
+- 10×100 全链路闭环、gate=VERIFIED、B1-B6 全绿不变。无待办。WAITING:1（等用户令）。
 
 ## wake1255 03:39 · commit+push 完成（10×100 全链路闭环收口）
 
