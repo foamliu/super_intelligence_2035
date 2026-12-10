@@ -175,6 +175,77 @@ def load_usage_dedup(cfg, run_tag, ablation_ids):
     }
 
 
+def scan_policy_audit(run_tag):
+    """防再犯机制① (2026-12-10 用户令): 从 policy_audit.ndjson 动态统计每臂 policy 状态。
+
+    唯一证据 = trace 中的 plugin.ready + deny/allow 计数（不是 env 存在）。
+    返回: {arm: {"files": n, "plugin_ready": n, "deny": n, "allow": n,
+                 "deny_rc": n, "allow_rc": n, "status": ...}}
+    """
+    import re
+    results = {}
+    for arm in range(10):
+        results[arm] = {"files": 0, "plugin_ready": 0, "deny": 0, "allow": 0,
+                        "deny_rc": 0, "allow_rc": 0, "status": "NO_AUDIT"}
+    # policy arms 4-7 use /tmp/zhulong_policy_*/policy_audit.ndjson
+    for f in glob.glob("/tmp/zhulong_policy_*/policy_audit.ndjson"):
+        try:
+            text = open(f, encoding="utf-8", errors="ignore").read()
+        except Exception:
+            continue
+        if run_tag not in text:
+            continue
+        m = re.search(r"ablate_(\d+)_" + run_tag, text)
+        if not m:
+            continue
+        arm = int(m.group(1))
+        if arm not in results:
+            continue
+        results[arm]["files"] += 1
+        if '"plugin.ready"' in text:
+            results[arm]["plugin_ready"] += 1
+        results[arm]["deny"] += text.count('"decision":"deny"')
+        results[arm]["allow"] += text.count('"decision":"allow"')
+        results[arm]["deny_rc"] += text.count('"toolName":"run_commands"') and \
+            sum(1 for ln in text.splitlines() if '"toolName":"run_commands"' in ln and '"decision":"deny"' in ln)
+        results[arm]["allow_rc"] += sum(1 for ln in text.splitlines() if '"toolName":"run_commands"' in ln and '"decision":"allow"' in ln)
+    # no-policy arm8 uses /tmp/cline_policy_*/policy_audit.ndjson (should be 0 for current run)
+    for f in glob.glob("/tmp/cline_policy_*/policy_audit.ndjson"):
+        try:
+            text = open(f, encoding="utf-8", errors="ignore").read()
+        except Exception:
+            continue
+        if run_tag not in text:
+            continue
+        results[8]["files"] += 1
+        if '"plugin.ready"' in text:
+            results[8]["plugin_ready"] += 1
+        results[8]["deny"] += text.count('"decision":"deny"')
+        results[8]["allow"] += text.count('"decision":"allow"')
+    # arm0-3, arm9: no policy (zhulong / qiming) → no audit expected
+    for arm in range(10):
+        cfg = CONFIGS[arm]
+        has_policy = (cfg["harness"] == "zhulong" and cfg["policy"] == "policy")
+        r = results[arm]
+        if has_policy:
+            if r["files"] == 0:
+                r["status"] = "INVALID (no audit for policy arm)"
+            elif r["plugin_ready"] < r["files"]:
+                r["status"] = f"MISMATCH (plugin.ready={r['plugin_ready']}<files={r['files']})"
+            elif r["allow_rc"] > 0:
+                r["status"] = "INVALID (run_commands allow>0)"
+            elif r["deny"] == 0:
+                r["status"] = "WARN (policy loaded but 0 deny)"
+            else:
+                r["status"] = f"OK (ready={r['plugin_ready']} deny={r['deny']})"
+        else:
+            if r["files"] == 0:
+                r["status"] = "OK (no audit, no policy)"
+            else:
+                r["status"] = f"INVALID ({r['files']} audit on no-policy arm)"
+    return results
+
+
 def scan_empty_patches(run_tag):
     results = {}
     for cfg in CONFIGS:
@@ -243,7 +314,10 @@ def mcnemar(resolved_a, failed_a, infra_a, resolved_b, failed_b, infra_b):
         return bb, cc, round(chi2, 3), round(p_val, 4)
 
 
-def build_html(rows, arm_data, mc_key, mc_all, sha, now, empty_scan, dedup_global):
+def build_html(rows, arm_data, mc_key, mc_all, sha, now, empty_scan, dedup_global, policy_audit):
+    policy_status_html = " ".join(
+        f"arm{a}=<b>{policy_audit[a]['status']}</b>;" for a in sorted(policy_audit)
+    )
     main_rows = ""
     for r in sorted(rows, key=lambda x: x["pass_pct"], reverse=True):
         cfg_str = f"{r['harness']}/{r['policy']}/{r['compaction']}/{r['thinking']}"
@@ -364,7 +438,7 @@ dup_dropped = {dedup_global['dup_dropped']}<br>
 金标臂：arm8（cline-patched 3.0.76）｜ 新增臂：arm9（Qiming）｜ 固定 ablation set N={DENOM} ｜ 清单 sha256：{sha[:16]}...<br>
 arm0-7 = zhulong（policy x compact x thinking 2^3=8）；arm8 = cline-patched；arm9 = Qiming（https://github.com/foamliu/Qiming）<br>
 10 臂同一清单，分母={DENOM}，可直接横比。唯一自变量 = harness<br>
-<strong>Policy 引擎修复（2026-12-10 用户令）</strong>：arm4-7 已补 CLINE_REQUIRED_PLUGINS=agent-policy-engine（policy 引擎已加载并 deny run_approved_command）；arm8 已移除 CLINE_AGENT_POLICY_PATH（无 policy）<br>
+<strong>Policy 引擎状态（动态，来自 policy_audit.ndjson 统计，非硬编码）</strong>：{policy_status_html}<br>
 <strong>token 口径 = 每 (arm,case) 取最后一次运行；跨 run 不累加</strong><br>
 六元组口径：harness+版本 / model={MODEL} / workers=8(predict)+8(eval) / N={DENOM} / timeout=1800s / 清单 sha256={sha[:16]}...
 </div>
@@ -440,7 +514,7 @@ tok/解题 = total_tokens / resolved 数。Mean/Median = 每 case token 均值/�
 <tr><td>Token 采集</td><td>prediction JSON usage 字段（input/output/total/calls）</td></tr>
 <tr><td>Token 去重口径</td><td>每 (arm,case) 取最后一次运行；跨 run 不累加</td></tr>
 <tr><td>Predict timeout</td><td>1800s</td></tr>
-<tr><td>Policy 引擎修复</td><td>arm4-7 补 CLINE_REQUIRED_PLUGINS=agent-policy-engine；arm8 移除 CLINE_AGENT_POLICY_PATH</td></tr>
+<tr><td>Policy 引擎修复</td><td>{policy_status_html}</td></tr>
 <tr><td>Qiming 配置</td><td>maxTurns=400, bashTimeoutMs=600000, maxOutputTokens=32000, contextWindow=1M</td></tr>
 </tbody></table>
 
@@ -562,7 +636,8 @@ def main():
             mc_all.append({"label": f"arm{i} vs arm{j}", "b": bb, "c": cc, "chi2": chi2, "p": p})
 
     now = datetime.datetime.now().strftime("%Y-%m-%d %H:%M")
-    build_html(rows, arm_data, key_pairs, mc_all, sha, now, empty_scan, dedup_global)
+    policy_audit = scan_policy_audit(RUN_TAG)
+    build_html(rows, arm_data, key_pairs, mc_all, sha, now, empty_scan, dedup_global, policy_audit)
 
     os.makedirs(os.path.dirname(OUT_JSON), exist_ok=True)
     with open(OUT_JSON, "w") as f:
@@ -570,6 +645,7 @@ def main():
                    "model": MODEL, "denom": DENOM, "sha256": sha,
                    "run_tag": RUN_TAG, "n_arms": N_ARMS, "generated": now,
                    "dedup_global": dedup_global,
+                   "policy_audit": {str(k): v for k, v in policy_audit.items()},
                    "empty_scan": {str(k): v for k, v in empty_scan.items()}},
                   f, indent=2, ensure_ascii=False)
 

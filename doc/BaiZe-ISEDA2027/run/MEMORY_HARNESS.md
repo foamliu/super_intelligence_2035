@@ -1,16 +1,26 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-<!-- HEALTH: 2026-12-10 21:3x: 10×100 doubao predict RUNNING. 勘误已落盘: 前版"zhulong 无 run_commands tool"错误→zhulong 有 run_commands(runtime.ts:43), policy 用 RAW_SHELL_TOOLS 硬编码 deny. arm5 反例=轴1引擎未加载. RCA v2 已勘误. -->
+<!-- HEALTH: 2026-12-10 21:5x: 10×100 doubao predict RUNNING (arm4-8=101, arm0=88 arm1=71 arm2=78 arm3=89 arm9=90). 防再犯机制①②④⑤全部落地(commit待push): ①gen_report动态policy列②env快照打印④preflight接launch/eval⑤config hash。case级负例仍等predict收口。 -->
 <!-- ⚠️ 历史 policy 口径作废（2026-12-10）：arm4-7 修复前 policy 引擎未加载(轴1,缺 CLINE_REQUIRED_PLUGINS)、arm8 误带 policy(轴2)。run3/run1/run2 的 policy 结论全部作废，已加 INVALID 水印。以 10×100 修复后重跑为准。RCA: reports/report_harness_policy_config_rca_zh.html -->
 ```
-PHASE:        Phase 3 · 10×100 doubao-pro predict running + 用户追问19:1x 勘误(zhulong 有 run_commands)已落盘
-已完成:       Step1 kill · Step2 policy fix · Step3 predict launched · RCA v1 (wake1200) · RCA v2 周会事故复盘 (wake1201) · arm8 env 显式 None pop (8ed4fee064) · run_commands 进 preflight ABORT · 勘误: zhulong 有 run_commands + RAW_SHELL_TOOLS 硬编码 deny (wake1203)
-当前动作:     wake1203 21:3x: 修正 RCA v2 错误结论(zhulong 无 run_commands→有)。补源码证据 [E18]。run_commands 已进 preflight ABORT。case 级负例等 predict 收口。
-下一步:       10×100 跑完(100/臂) → case 级负例 → bash eval_doubao_10x100.sh → gen_report → 防再犯机制 ①④⑤ 落地 → commit+push
-阻塞:         无
+PHASE:        Phase 3 · 10×100 doubao-pro predict running + 用户追问19:1x 四机制落地 (wake1204)
+已完成:       Step1 kill · Step2 policy fix · Step3 predict · RCA v1/v2 · arm8 None pop(8ed4fee064) · run_commands preflight ABORT(4b05b1bd92) · 勘误 zhulong 有 run_commands(wake1203) · 防再犯机制①②④⑤落地(wake1204)
+当前动作:     wake1204 21:5x: §6 机制 ①动态policy列(gen_report.scan_policy_audit) ②env快照打印(run_single.py) ④preflight接launch/eval ⑤config hash(policy_config_hash.py) 全部落地。preflight 实测 arm4-7 各100 audit/ready=100/deny>0/allow_rc=0 全PASS、arm8 0 audit PASS。
+下一步:       10×100 跑完(100/臂) → case 级负例(起1臂去掉CLINE_REQUIRED_PLUGINS贴ABORT原文) → bash eval_doubao_10x100.sh → gen_report → PARTIAL→VERIFIED → commit+push
+阻塞:         无（case 级负例等 predict 收口）
 ERROR_COUNT:  0
 ```
+
+## wake1204 21:5x · 防再犯机制①②④⑤全部落地（用户追问19:1x item 4）
+
+- **① 报告动态 policy 列**：`gen_report_10way_doubao_pro_100.py` 新增 `scan_policy_audit(run_tag)` — 从 `/tmp/*_policy_*/policy_audit.ndjson` 按 run_tag 统计每臂 files/plugin.ready/deny/allow/run_commands deny·allow，动态生成 policy 状态列（OK/INVALID/MISMATCH/WARN），替换原硬编码「Policy 引擎修复」文案（原 L367/L443）。缺 audit 的 policy 臂自动 INVALID。
+- **② env 快照打印**：`run_single.py` main() 起跑前打印 `CLINE_REQUIRED_PLUGINS / CLINE_AGENT_POLICY_PATH / CLINE_DIR` 变量名+是否为空（🚫 不打 key 值）。
+- **④ preflight 接 launch/eval**：`launch_doubao_10x100.sh` 新增 `preflight` 子命令；`eval_doubao_10x100.sh` eval 前强制 preflight（FAIL 即 ABORT 拒绝出分）。`preflight_policy_check.sh` 加第 5 参 `run_tag`（跨 run 隔离 /tmp 累积的旧 audit）。实测 arm4-7 各 100 audit / ready=100 / deny>0 / run_commands allow=0 全 PASS；arm8 0 audit PASS。
+- **⑤ config hash 绑定**：新增 `policy_config_hash.py`（config hash=SHA256(harness+policy+compaction+thinking+model+清单sha) 前16位）。launch `--write` 写 `reports/config_hash_doubao10x100.json`；eval 前校验 manifest 存在，缺失报告标 INVALID。清单 sha=a88158d2。
+- **⑥ 红队复核**：写入任务书常驻自检节（周会前 24h 抽 2臂×2case 在 trace 找反例）。
+- **RCA 报告**：§6 六项全部标 done + 顶部 PARTIAL 水印更新（仍缺 case 级负例，不改 VERIFIED）。
+- **Next**：10×100 收口 → case 级负例 → eval → report → VERIFIED → commit+push。
 
 ## wake1203 21:3x · 勘误：zhulong 有 run_commands tool（前版 RCA "无 run_commands" 是错的）
 

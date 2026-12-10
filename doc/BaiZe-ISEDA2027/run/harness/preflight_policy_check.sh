@@ -1,19 +1,21 @@
 #!/bin/bash
 # preflight_policy_check.sh — Policy engine preflight assertion
 # 用法: source preflight_policy_check.sh <arm_id> <harness_type> <audit_glob>
-# 或直接运行: bash preflight_policy_check.sh <arm_id> <harness_type> <audit_glob> <case_count>
+# 或直接运行: bash preflight_policy_check.sh <arm_id> <harness_type> <audit_glob> <case_count> [run_tag]
 #
 # arm_id: 0-9
 # harness_type: "zhulong-policy" or "zhulong" or "cline-patched" or "qiming"
 # audit_glob: audit 文件 glob（如 /tmp/zhulong_policy_*/policy_audit.ndjson）
 # case_count: 已完成 case 数（用于判断 plugin.ready >= case_count）
+# run_tag: 可选。提供时只统计内容含该 run_tag 的 audit 文件（跨 run 隔离，避免旧文件误判）。
 
 set -euo pipefail
 
-ARM_ID="${1:?usage: preflight_policy_check.sh <arm_id> <harness_type> <audit_glob> [case_count]}"
+ARM_ID="${1:?usage: preflight_policy_check.sh <arm_id> <harness_type> <audit_glob> [case_count] [run_tag]}"
 HARNESS_TYPE="${2:?}"
 AUDIT_GLOB="${3:?}"
 CASE_COUNT="${4:-0}"
+RUN_TAG="${5:-}"
 
 SHOULD_HAVE_POLICY=0
 case "$HARNESS_TYPE" in
@@ -31,6 +33,10 @@ esac
 
 # Count audit files matching glob
 AUDIT_FILES=$(ls $AUDIT_GLOB 2>/dev/null || true)
+if [ -n "$RUN_TAG" ]; then
+  # 只保留内容含 run_tag 的文件（跨 run 隔离：/tmp 目录会累积历史 run 的 audit 文件）
+  AUDIT_FILES=$(echo "$AUDIT_FILES" | xargs grep -l "$RUN_TAG" 2>/dev/null || true)
+fi
 AUDIT_COUNT=$(echo "$AUDIT_FILES" | grep -c '.' || true)
 
 if [ "$SHOULD_HAVE_POLICY" -eq 1 ]; then

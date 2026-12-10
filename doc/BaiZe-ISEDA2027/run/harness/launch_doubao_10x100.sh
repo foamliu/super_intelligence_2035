@@ -66,6 +66,30 @@ unset http_proxy https_proxy HTTP_PROXY HTTPS_PROXY 2>/dev/null || true
 export OPENAI_API_KEY="dummy-key-for-proxy"
 export PREDICT_WORKERS="${PREDICT_WORKERS:-8}"
 
+# ── preflight ──（防再犯机制④ · 2026-12-10 用户令）
+# 用法: bash launch_doubao_10x100.sh preflight
+# 对 arm4-7（应带 policy）与 arm8（应无 policy）跑 preflight_policy_check.sh，
+# 未满足则 ABORT（exit 1）。可在 predict 起跑后、eval 前随时调用。
+if [ "${1:-}" = "preflight" ]; then
+  echo "=== preflight policy check ==="
+  PFC="$HERE/preflight_policy_check.sh"
+  FAIL=0
+  for id in 4 5 6 7; do
+    n=$(ls "$VF_DIR/predictions_ablate_${id}_${RUN_TAG}"/*.json 2>/dev/null | wc -l || echo 0)
+    bash "$PFC" "$id" "zhulong-policy" "/tmp/zhulong_policy_*/policy_audit.ndjson" "$n" "ablate_${id}_${RUN_TAG}" \
+      || { echo "  arm${id} preflight FAILED"; FAIL=1; }
+  done
+  # arm8 应无 policy：audit glob 应 0 匹配（限定当前 run_tag）
+  bash "$PFC" "8" "cline-patched" "/tmp/cline_policy_*/policy_audit.ndjson" "0" "ablate_8_${RUN_TAG}" \
+    || { echo "  arm8 preflight FAILED"; FAIL=1; }
+  if [ "$FAIL" -eq 1 ]; then
+    echo "PREFLIGHT RESULT: ABORT (some arm failed)"
+    exit 1
+  fi
+  echo "PREFLIGHT RESULT: ALL PASS"
+  exit 0
+fi
+
 # ── status ──
 if [ "${1:-}" = "status" ]; then
   echo "=== SWE-bench Verified · doubao-pro 10×100 status ==="
@@ -286,3 +310,10 @@ echo ""
 echo "All 10 arms launched. Monitor: bash $0 status"
 echo "Stop: bash $0 stop"
 echo "Logs: $LOGDIR/"
+
+# ── 防再犯机制⑤ config hash 绑定（2026-12-10 用户令）──
+# 把每臂「实际声明配置」的 config hash 写入 manifest，eval/report 时校验。
+CONFIG_HASH_MANIFEST="$HERE/reports/config_hash_doubao10x100.json"
+mkdir -p "$HERE/reports"
+python3 "$HERE/policy_config_hash.py" --write "$CONFIG_HASH_MANIFEST" >> "$LOGDIR/config_hash.log" 2>&1
+echo "config hash manifest -> $CONFIG_HASH_MANIFEST"

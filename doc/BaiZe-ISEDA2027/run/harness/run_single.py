@@ -366,6 +366,13 @@ def main():
     print(f"[run_single] base_commit={inst.get('base_commit', 'N/A')}")
     print(f"[run_single] ps_len={len(inst.get('problem_statement', ''))}")
 
+    # 防再犯机制② (2026-12-10 用户令): 起跑前打印 policy env 白名单快照
+    # 只打变量名 + 是否为空，🚫 不打 key 值（凭证不入日志）。
+    for _k in ("CLINE_REQUIRED_PLUGINS", "CLINE_AGENT_POLICY_PATH", "CLINE_DIR"):
+        _v = os.environ.get(_k)
+        _state = "EMPTY" if (_v is None or _v == "") else "set"
+        print(f"[env_snapshot] {_k}={_state}")
+
     workdir = Path(args.workdir)
     base_commit = args.base_commit or inst.get("base_commit", "")
 

@@ -69,6 +69,39 @@ fi
 
 echo "=== eval_doubao_10x100 START $(date '+%F %T') ===" | tee -a "$LOG"
 
+# ── 防再犯机制④+⑤ (2026-12-10 用户令): eval 前 preflight + config hash 校验 ──
+PFC="$HARNESS_DIR/preflight_policy_check.sh"
+CONFIG_HASH_MANIFEST="$HARNESS_DIR/reports/config_hash_doubao10x100.json"
+echo "[$(date '+%T')] preflight policy check (arm4-7 policy / arm8 no-policy)..." | tee -a "$LOG"
+PF_FAIL=0
+for id in 4 5 6 7; do
+  n=$(ls "$HERE/predictions_ablate_${id}_${RUN_TAG}"/*.json 2>/dev/null | wc -l || echo 0)
+  bash "$PFC" "$id" "zhulong-policy" "/tmp/zhulong_policy_*/policy_audit.ndjson" "$n" "ablate_${id}_${RUN_TAG}" \
+    || { echo "[preflight] arm${id} FAILED" | tee -a "$LOG"; PF_FAIL=1; }
+done
+bash "$PFC" "8" "cline-patched" "/tmp/cline_policy_*/policy_audit.ndjson" "0" "ablate_8_${RUN_TAG}" \
+  || { echo "[preflight] arm8 FAILED" | tee -a "$LOG"; PF_FAIL=1; }
+if [ "$PF_FAIL" -eq 1 ]; then
+  echo "[preflight] ABORT eval — policy preflight failed. 修复后重跑 eval。" | tee -a "$LOG"
+  echo "[preflight] 检查: bash launch_doubao_10x100.sh preflight" | tee -a "$LOG"
+  exit 1
+fi
+echo "[$(date '+%T')] preflight ALL PASS" | tee -a "$LOG"
+
+if [ -f "$CONFIG_HASH_MANIFEST" ]; then
+  echo "[$(date '+%T')] config hash manifest present: $CONFIG_HASH_MANIFEST" | tee -a "$LOG"
+  python3 -c "
+import json, sys
+m = json.load(open('$CONFIG_HASH_MANIFEST'))
+print(f\"  model={m['model']} run_tag={m['run_tag']} ids_sha={m['ids_sha256'][:16]}...\")
+for a, v in m['arms'].items():
+    c = v['config']
+    print(f\"  arm{a}: {c['harness']}/{c['policy']}/{c['compaction']}/{c['thinking']} -> {v['config_hash']}\")
+" | tee -a "$LOG"
+else
+  echo "[config_hash] WARNING: manifest missing — 本次 eval 无 config hash 绑定，报告将标 INVALID" | tee -a "$LOG"
+fi
+
 # ── Eval arm0-8 ──
 for cfg in "${ARMS[@]}"; do
   IFS=':' read -r id hname <<< "$cfg"
